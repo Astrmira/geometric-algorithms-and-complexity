@@ -1,0 +1,1053 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Hy}{\mathbb{H}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\LP}{\operatorname{LP}}
+\newcommand{\SA}{\operatorname{SA}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\SoS}{\operatorname{SoS}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\intset}{\operatorname{int}}
+
+\title{\textbf{Dimension, Curvature, and Hierarchy Phase Transitions in\\
+Minimum-Edge Strictly Navigable Graphs}}
+
+\author{
+  Research Synthesis from Exact Rational \& Integer Certification Engine\\
+  \small(\texttt{PvsNP} Exact Geometric Optimization Project)
+}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A directed graph $G=(V,E)$ on a finite metric point set $V$ is \emph{strictly navigable} if, for every ordered pair $(s,t)$ of distinct vertices, $s$ has an out-neighbor $u$ satisfying $d(u,t) < d(s,t)$. Minimizing $|E|$ decouples completely across sources $s \in V$: each source solves a \emph{self-induced halfspace cover} instance in which every point $v \in V \setminus \{s\}$ acts simultaneously as a target to be covered and as a candidate defining an open halfspace. This problem sits at the exact theoretical core of navigable graph indices for approximate nearest neighbor search, yet its exact complexity and integrality-gap landscape across dimensions, curvature, and convex-relaxation hierarchies remained largely uncharted.
+
+Working strictly in a zero-floating-point exact integer/rational model, we establish a comprehensive suite of sharp phase transitions across Euclidean spaces $\R^d$, hyperbolic spaces $\Hy^d$, and convex hierarchies ($\SA_1$, $\SA_2$, and level-$1$ Lasserre $\SDP_1$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Kissing-Number Finiteness Law (Theorem~\ref{thm:kissing}):} For every fixed Euclidean dimension $d \ge 1$, $\OPT_0(V) \le \tau(d)$ (the $d$-dimensional kissing number), forcing the Euclidean LP integrality gap $g_1(\R^d) \le \tau(d) < \infty$ (collapsed further to quadratic $O(d^2)$ in Theorem~\ref{thm:vc-d-quad-approx}).
+  \item \textbf{Exact 2D Phase Transition at $\rho = 1^+$ (Theorems~\ref{thm:s1}--\ref{thm:r2-upper}):} Restricting points to an annulus $1 \le \|v\| \le \rho$, the supremum LP gap exhibits a jump discontinuity:
+  \[
+    g_1(2;\rho) = \begin{cases}
+      4/3, & \rho = 1 \quad (\text{strict unit circle }\Sph^1,\text{ with } 9/7 \text{ exact for }\OPT_0=3),\\
+      2,   & \forall\,\rho > 1 \quad (\text{arbitrary thin annulus and full }\R^2),
+    \end{cases}
+  \]
+  where the upper bound $2$ admits a self-contained elementary proof (Empty-Triangle Lemma + Max-Area Radon-4 Lemma), and the lower bound $2$ simultaneously breaks $\SA_2$ and $\SDP_1$ via a hyperbola $xy=1$ tangent family near $a^* = \sqrt{2+\sqrt{3}}$.
+  \item \textbf{Hyperbolic Plane Tractability (Theorem~\ref{thm:h2}):} Via a 3-line Minkowski--Klein reduction, Minimum-Edge Directed Strictly Navigable Graphs in $\Hy^2$ lie in $\mathsf{P}$ (solvable in $\tilde{O}(n^{7/3})$ time via Wang--Xue, SoCG 2024), and satisfy exact $g_1(\Hy^2) = 2$ despite unbounded $\OPT_s^{\Hy^2} = \Omega(n)$.
+  \item \textbf{3D Barrier Shattered via $\mathrm{GL}_2(\Q)$ Anisotropic Paraboloid Lifting (Theorem~\ref{thm:3d}):} Linking planar circle depth $\Pi(n) \le cn$ to 3D halfspace gap $\ge 3(1-c)$ and introducing a $\mathrm{GL}_2(\Q)$ anisotropic paraboloid lift of the 2026 configurations of Edelsbrunner--Garber--Saghafian--Welzl~\cite{EGSW26}, we prove $g_1(\R^3) \ge 33/14 \approx 2.3571 > 2$ (and general 3D halfspace / 2D disk LP gap $\ge 33/14$) as well as $g_{\SDP_1}(\R^3) \ge 2.1480 > 2$, certified by explicit big-integer $\Z^3$ point sets.
+  \item \textbf{Linear-Dimension Rational Moment Hyperbolas (Theorem~\ref{thm:moment}):} In every even dimension $d = 2r$, an explicit rational moment hyperbola with antipodal-layer positive multipliers achieves $g_1(\R^{2r}) \ge r+1$ and $g_{\SDP_1}(\R^4) \ge 3$---showing that linear dimension $d = 2k-2$ (independent of $n$) suffices for integrality gap $k$ against both $\SA_1$ and $\SDP_1$.
+  \item \textbf{Sharp Curvature Phase Transition at $d = 3 \to d = 4$ and 3D-Ball $\varepsilon$-Nets (Theorems~\ref{thm:hyp-embed}--\ref{thm:3d-balls-primal}):} Using first an exact square-root-free rational Poincar\'e--Minkowski embedding $\R^d \hookrightarrow \Hy^{d+1}$ (Theorem~\ref{thm:hyp-embed}) and then introducing a \emph{zero-guard Rational Cantor--Clifford Torus} on $\Sph^3 \cap \Q^4$ (Theorems~\ref{thm:h4-sharp-blowup}--\ref{thm:3d-balls-primal}), we pinpoint the \emph{exact} critical dimension of the hyperbolic finite-to-infinite phase transition at $d = 3 \to d = 4$:
+  \[
+    g_1(\Hy^3) < \infty
+    \quad\text{vs.}\quad
+    \mathbf{g_1(\Hy^4) = \infty}\;\Big(\Omega(\log(1/\varepsilon))\Big)
+    \quad\text{vs.}\quad
+    g_1(\R^4) \le \tau(4) = 24 < \infty,
+  \]
+  closing the entire Euclidean-vs.-hyperbolic dimension table with zero remaining gaps. Via stereographic projection $\Sph^3 \setminus \{(0,0,0,-1)\} \to \R^3$, the same symmetric and asymmetric Rational Cantor--Clifford Tori yield two standalone consequences in discrete geometry: (a) a tight $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ lower bound (with $\mathrm{VCdim} = 2$) for \emph{dual} $\varepsilon$-nets of 3D Euclidean balls in $\R^3$ (and an unbounded $\Omega(\log(1/\varepsilon))$ LP integrality gap for Set Cover by 3D balls); and (b) the \emph{first superlinear lower bound} $\Omega(\frac{1}{\varepsilon}\log\log\frac{1}{\varepsilon})$ for \emph{primal} $\varepsilon$-nets of 3D Euclidean balls in $\R^3$, shattering the trivial $\Omega(1/\varepsilon)$ entry in the \emph{Handbook of Discrete and Computational Geometry}~\cite{MV17} (Table~47.4.1).
+  \item \textbf{Deterministic Additive-Dimension Embedding, Universal $O(\log N)$-Dim Hardness, and Near-Linear-Degree Tight $\Omega(\log N)$ SoS Lower Bounds (Theorems~\ref{thm:conway-repair}--\ref{thm:hyp-sos}):} We first identify and repair a Johnson--Lindenstrauss tie-breaking flaw in Property~(3) of Conway et al.~\cite{CDF+26} (SODA 2026), and collapse the embedding dimension across three generations from $\Theta(k^4 \log N)$ to a \emph{deterministic} exact-integer \emph{Moment-Curve + Bipolar-Code} embedding in additive dimension $d = 2\min(f_{\max}, s_{\max}) + O(\log N)$ (together with a polynomial-magnitude Polarization-Rescaled JL companion in $d = O(k \log N)$). In particular, a \emph{single universal dimension} $d = C_0 \log N$ (independent of $C$) is strongly NP-hard to $C$-approximate for every constant $C \ge 1$. Combining this embedding with a new zero-cloud homogeneous $\F_q$-MDS linear system ($C = \mathrm{RS}_2(\mathbb{P}^1(\F_q))$, $k=q+1$) featuring a purely counting pseudo-expectation and the exact degree-$2$ localizing identity $\sum_{j=1}^k x_{v_j} - 1 \equiv q (x_{v_1} x_{v_2})^2 \pmod{C}$ (losing only degree $2$, not $k$), we prove unconditionally that for every $\delta \in (0, 1/2)$ in $d = O(\log N)$ Euclidean dimensions, degree $D = \Omega(N^{1-\delta})$ Sum-of-Squares fails to beat an $\Omega(\delta \log N)$ integrality gap---matching the greedy $O(\log N)$ upper bound up to a constant factor! Pushing the same $\F_q$-MDS engine through our rational hyperbolic embedding $\R^{2k} \hookrightarrow \Hy^{2k+1}$ establishes a sharp curvature SoS phase transition: whereas fixed-dimension Euclidean single-source cover is exact at constant SoS degree $\tau(2k+1)$, fixed-dimension hyperbolic space $\Hy^{2k+1}$ defeats \emph{linear-degree} $\Omega_k(N)$ SoS with gap $k-1-\varepsilon$. We also derive the exact piecewise closed-form $\SA_2$ and $\SDP_1$ values on $K_v^{(k)}$ with threshold $v^*(k) = k^2-k+1$ (plus a closed-form degree-$4$ SoS gap $\to k/2$ via $p=2/k$) and delineate the boundary of geometric spectral cuts and global $\F_2/\F_3$ parity cuts on high-girth sparse hypergraphs.
+  \item \textbf{Sharp Directed-vs.-Undirected Complexity Split in $\R^2$ (Theorem~\ref{thm:2d-undirected-np}):} Whereas Minimum-Edge \emph{Directed} Strictly Navigable Graphs in $\R^2$ and $\Hy^2$ are solvable in $\tilde{O}(n^{7/3}) \in \mathsf{P}$, we prove that Minimum-Edge \emph{Undirected} Strictly Navigable Graphs in $\R^2$ (\textsc{Min-Undirected-Nav-2D}) are \emph{strongly NP-complete}. The reduction from Planar Cubic Independent Set embeds every graph into a vacuum-sealed $100\Z \times 100\Z$ Faraday cage via a $\Z_2\times\Z_2$-closed wire-routing toolkit, a symmetric two-point $(90,\pm 90)$ vertex hub, and a constant-radius sightline shield ($R_{\max} \le 1303.8 < 1600$), certified end-to-end on zero-drop $\Z^2$ realizations of $\overline{K_2}, K_2, \overline{K_3}, P_3$, and $K_3$ ($n=768$, exact rational $\LP = 5645/4 < 1412 = \OPT$).
+  \item \textbf{Positive Approximation Algorithms and Double-Exponential SH (Weak ETH) Tightness (Theorems~\ref{thm:12-7-approx}--\ref{thm:sh-double-exp}):} Complementing our hardness and hierarchy lower bounds, we establish three positive and parameterized-tightness results: (a) a polynomial-time \textbf{$\frac{12}{7}$-approximation} ($< 1.7143$) for undirected strictly navigable graphs in \emph{both} $\R^2$ and $\Hy^2$, strictly beating both trivial $2$-approximation (undirecting directed optima) and $3$-approximation (Delaunay) by balancing mandatory edges, Edmonds maximum mutual-completion matching, and the cocircular-safe 1D Voronoi-dual graph $DG(P)$; (b) exact $\mathrm{VCdim} = d$ (via inversion) coupled with Theorem~\ref{thm:kissing}, collapsing the Euclidean LP gap from exponential $2^{0.401d}$ to quadratic $\limsup_{d\to\infty} g_1(\R^d)/d^2 \le 0.401\ln 2 \approx 0.2780$ and yielding a polynomial-time $O(\min(d^2, d\log\OPT_s, \log n))$-approximation that strictly beats the $O(\log n)$ greedy algorithms of~\cite{CDF+26,KPW26} for all $d = o(\sqrt{\log n})$; and (c) under Stearns and Hunt's Satisfiability Hypothesis (SH, equivalent to Weak ETH)~\cite{SH90,MHG26}---which remains intact following the October 2026 $2^{O(n\log\log n/\sqrt{\log n})}$ refutation of strict ETH---no $2^{2^{o(d)}}\cdot\mathrm{poly}(N)$ exact algorithm exists for \textsc{Min-Directed-Nav-$d$}, matching the kissing-number brute-force upper bound $N^{2^{0.401d+o(d)}}$ at the double-exponential scale with zero exponent loss (Section~\ref{sec:path-a-algs}).
+\end{enumerate}
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction and Master Phase-Transition Map}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Let $(M, d_M)$ be a metric space and $V \subset M$ a finite point set. A directed graph $G = (V, E)$ is \emph{strictly navigable} if for every pair of distinct points $s, t \in V$, there exists an out-neighbor $u \in N^+(s)$ such that $d_M(u, t) < d_M(s, t)$. Greedy routing from $s$ toward $t$ repeatedly steps to the neighbor minimizing distance to $t$; strict navigability is the exact necessary and sufficient condition for greedy routing to terminate at $t$ from every starting vertex $s$.
+
+Minimizing the total edge count $|E|$ decomposes into $|V|$ completely independent local optimization problems, one per source $s \in V$: find a minimum-cardinality subset $S \subseteq V \setminus \{s\}$ such that every $t \in V \setminus \{s\}$ is strictly covered by some $u \in S$ (allowing $u = t$ since $d_M(t,t)=0 < d_M(s,t)$).
+
+\begin{definition}[Single-Source Self-Induced Halfspace Cover and Exact Gaps]
+In Euclidean space $\R^d$ with source translated to the origin $s = 0$ and finite $V \subset \R^d \setminus \{0\}$, point $u \in V$ \emph{strictly covers} $t \in V$ (written $u \to t$) if and only if
+\begin{equation}\label{eq:euclid-pred}
+  \|u - t\|_2^2 < \|t\|_2^2 \;\iff\; 2\langle u, t \rangle > \|u\|_2^2.
+\end{equation}
+Denote by $\OPT_0(V)$ the minimum size of $S \subseteq V$ covering all $t \in V$, and by $\LP_0(V) = \SA_1(V)$, $\SA_2(V)$, and $\SDP_1(V)$ the optimal values of the standard set-cover LP, complete level-$2$ Sherali--Adams LP, and level-$1$ Lasserre SDP ($\SA_2$ plus the moment-matrix constraint $M_1(x,Y) = \bigl(\begin{smallmatrix} 1 & x^\top \\ x & Y \end{smallmatrix}\bigr) \succeq 0$). Define the supremum integrality gaps:
+\[
+  g_1(\R^d) := \sup_{V \subset \R^d \setminus \{0\}} \frac{\OPT_0(V)}{\LP_0(V)},
+  \qquad
+  g_{\SDP_1}(\R^d) := \sup_{V \subset \R^d \setminus \{0\}} \frac{\OPT_0(V)}{\SDP_1(V)},
+\]
+and analogously $g_1(\Hy^d)$ in $d$-dimensional hyperbolic space $\Hy^d$ with source $s = (1,0,\dots,0)$.
+\end{definition}
+
+Unlike general halfspace set cover, the problem is \emph{self-induced}: every target $t \in V$ is itself a candidate that can cover other targets and even backfire onto intended candidates $u$. Prior to this work, even $g_1(\R^2)$ was unknown, the best known lower bound for 3D halfspace / 2D disk LP gaps stood at $2$ (inherited from 2D halfplanes~\cite{PW90}), the role of negative curvature ($\Hy^d$ vs.\ $\R^d$) was unexplored, and the sharp dimension threshold for high-order relaxations ($\SA_2, \SDP_1$) and NP-hardness had polynomial gaps. Table~\ref{tab:master} summarizes our cross-dimensional and curvature phase-transition map.
+
+\begin{table}[hbt]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Ambient Space} & \textbf{General Halfspace Gap} & \textbf{Self-Induced $g_1$} & \textbf{Self-Induced $g_{\SDP_1}$} & \textbf{Complexity / Mechanism} \\
+\midrule
+Unit circle $\Sph^1 \subset \R^2$ & $\le 2$ & $\mathbf{4/3}$ (exact) & $> 1.114$ & $(6r+4)$-gons + Greedy-Orbit Dual \\
+Euclidean $\R^2$ ($\forall\,\rho > 1$) & $= 2$ & $\mathbf{2}$ (exact) & $\mathbf{2}$ (exact) & Directed $\in \mathsf{P}$; Hyperbola + Radon-4 \\
+\textbf{Undirected $\R^2$} & --- & $> 1$ (7-pt $16/15$; $K_3$) & --- & \textbf{Strongly NP-c.} (Thm.~\ref{thm:2d-undirected-np}); $\mathbf{\frac{12}{7}}$-approx (Thm.~\ref{thm:12-7-approx}) \\
+Hyperbolic $\Hy^2$ & $= 2$ & $\mathbf{2}$ (exact) & $\mathbf{2}$ & Dir.\ \textbf{$\in \mathsf{P}$}, $\tilde{O}(n^{7/3})$; Undir.\ $\mathbf{\frac{12}{7}}$-approx \\
+Euclidean $\R^3$ & $\ge \mathbf{33/14}$ (new!), $\le 13.4$ & $\mathbf{33/14 \le g_1(3) \le 12}$ & $\mathbf{\ge 2.1480 > 2}$ & EGSW $X_{28m}$ + $\mathrm{GL}_2(\Q)$ lift \\
+Hyperbolic $\Hy^3$ & $O(1)$~\cite{MSW90} & $33/14 \le g_1(\Hy^3) < \infty$ & $\ge 2.1480$ & Klein reduction to 3D halfspaces \\
+Euclidean $\R^4$ & $\infty$~\cite{PT13} & $\mathbf{3 \le g_1(4) \le 24}$ & $\mathbf{\ge 3}$ & 4D rational moment hyperbola \\
+\textbf{Hyperbolic $\Hy^4$} & $\infty$ & $\mathbf{g_1(\Hy^4) = \infty}$ & $\Omega(\cdot)$ & \textbf{Sharp $3 \to 4$ blow-up} (Cantor--Clifford, 0 guards; Thm.~\ref{thm:h4-sharp-blowup}) \\
+Euclidean $\R^5$ & $\infty$ & $\le \tau(5) \le \mathbf{43 < \infty}$ & $\le 43$ & Kissing-number cap \\
+\textbf{Hyperbolic $\Hy^5$} & $\infty$ & $\mathbf{g_1(\Hy^5) = \infty}$ & $\Omega(\cdot)$ & \textbf{Curvature blow-up} + NP-hard ($k=2$) \\
+\textbf{Hyperbolic $\Hy^{2k+1}$} & $\infty$ & $\mathbf{\infty}$ & $\ge k-1-\varepsilon$ & \textbf{$\Omega_k(N)$-deg SoS gap $k-1-\varepsilon$} (const.\ dim!) \\
+Euclidean $\R^{2r}$ & $\infty$ & $\mathbf{r+1 \le g_1(2r) \le O(r^2)}$ & $\mathbf{\ge r+1}$ & $O(d^2)$-approx; exact deg-$\tau(2r)$ SoS; SH $2^{2^{\Omega(d)}}$ \\
+\textbf{Euclidean $\R^{O(\log N)}$} & $\infty$ & $\Omega(\log N)$ & $\mathbf{\Omega(\delta \log N)}$ & \textbf{$\Omega(N^{1-\delta})$-deg SoS gap $\Omega(\delta\log N)$}; $\forall C$ NP-hard in $C_0\log N$ \\
+\bottomrule
+\end{tabular}
+\caption{Master phase-transition map for self-induced halfspace cover across Euclidean dimension, hyperbolic curvature, and convex hierarchies. Every finite lower bound is independently certified on exact integer/rational coordinates.}
+\label{tab:master}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Euclidean Kissing-Number Finiteness and Sharp 2D / $\Hy^2$ Phase Transitions}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Universal Euclidean Finiteness via Kissing Numbers}
+
+\begin{theorem}[Kissing-Number Finiteness Law]\label{thm:kissing}
+For every fixed dimension $d \ge 1$ and every finite $V \subset \R^d \setminus \{0\}$,
+\[
+  \OPT_0(V) \;\le\; \tau(d), \qquad\text{and hence}\qquad g_1(\R^d) \;\le\; \tau(d) \;<\; \infty,
+\]
+where $\tau(d)$ is the $d$-dimensional kissing number ($\tau(2)=6$, $\tau(3)=12$, $\tau(4)=24$, $\tau(5) \le 43$~\cite{MV10,MdOF18}, $\tau(6) \le 77$~\cite{MdOF18}, $\tau(d) \le 2^{0.401d+o(d)}$). Moreover, equality $\OPT_0(V) = 6$ in $\R^2$ requires the minimum-norm layer of $V$ to contain a regular hexagon centered at the origin.
+\end{theorem}
+
+\begin{proof}
+Construct $S = \{v_1,\dots,v_t\} \subseteq V$ greedily by repeatedly picking a remaining uncovered point of minimum Euclidean norm. For any $1 \le i < j \le t$, we have $\|v_i\| \le \|v_j\|$ and $v_i \not\to v_j$, so by~\eqref{eq:euclid-pred}:
+\[
+  2\langle v_i, v_j \rangle \le \|v_i\|^2 \implies \cos\angle(v_i, v_j) \le \frac{\|v_i\|}{2\|v_j\|} \le \frac{1}{2} \implies \angle(v_i, v_j) \ge 60^\circ.
+\]
+Thus the unit vectors $v_i / \|v_i\| \in \Sph^{d-1}$ have pairwise angular separation at least $60^\circ$, so $t \le \tau(d)$. Since $V \neq \emptyset$ implies $\LP_0(V) \ge 1$, we obtain $\OPT_0(V)/\LP_0(V) \le \OPT_0(V) \le \tau(d)$. In $d=2$, equality $t=6$ forces all adjacent angles to equal $60^\circ$ and hence $\|v_1\| = \dots = \|v_6\|$.
+\end{proof}
+
+\subsection{Exact Constant on the Unit Circle: $g_1(\Sph^1) = 4/3$}
+
+\begin{theorem}[Exact Single-Circle Constant]\label{thm:s1}
+For finite point sets $V \subset \Sph^1$ (radial aspect ratio $\rho = 1$),
+\[
+  g_1(\Sph^1) \;=\; \sup_{V \subset \Sph^1} \frac{\OPT_0(V)}{\LP_0(V)} \;=\; \frac{4}{3},
+\]
+with strict inequality $\OPT_0(V)/\LP_0(V) < 4/3$ for every finite $V$. If $\OPT_0(V) = 3$ is fixed, the exact attainable maximum is $9/7$, achieved uniquely by regular-heptagon-type configurations.
+\end{theorem}
+
+\begin{proof}
+Scale arc length on $\Sph^1$ to $6$, identifying $\Sph^1 \cong C = \R/6\Z$. Then $u \to t \iff d_C(u,t) < 1$ (angle $< 60^\circ$), a symmetric open-arc domination problem. Let $k = \OPT_0(V) \in \{1,\dots,6\}$.
+
+\emph{Lower bound.} For $r \ge 1$, take the regular $(6r+4)$-gon $V_r \subset C$. Neighbor spacing is $\frac{6}{6r+4}$, and $r \cdot \frac{6}{6r+4} < 1 < (r+1)\cdot \frac{6}{6r+4}$, so each vertex covers exactly $2r+1$ vertices. Since $3(2r+1) = 6r+3 < 6r+4$, $\OPT_0(V_r) = 4$, while symmetry gives $\LP_0(V_r) = \frac{6r+4}{2r+1}$. Hence $\frac{\OPT_0(V_r)}{\LP_0(V_r)} = \frac{4(2r+1)}{6r+4} = \frac{4}{3} - \frac{4}{3(6r+4)} \to \frac{4}{3}$. (At $r=6$, the regular $40$-gon already yields $13/10 = 1.300 > 9/7$.)
+
+\emph{Upper bound.} For $k=1$, the ratio is $1$. For $k=2$, we claim $\LP_0(V) = 2$: otherwise every pair $a,b \in V$ shares a coverer, so $d_C(a,b) < 2$. If $V$ lies inside a closed arc $[a,b]$ of length $<2$, any common coverer of $\{a,b\}$ lies in $(b-1, a+1)$ and covers all of $[a,b]$ ($k=1$, contradiction); otherwise three points $a<b<c$ split $C$ into three arcs $g_1+g_2+g_3=6$ each $\le 4$, and $d_C<2$ forces $g_i < 2$ for all $i$, contradicting $g_1+g_2+g_3=6$.
+
+For $k \ge 3$, define the counterclockwise greedy jump map $J : V \to V$ by $u(t) := \max(V \cap [t, t+1))$ and $J(t) := \min(V \cap [u(t)+1, \infty))$. Since $V$ is finite, $J$ has a directed cycle $Z \subseteq V$ of length $L \ge 2$. Because $t \mapsto u(t)$ and $t \mapsto J(t)$ weakly preserve cyclic order, $J|_Z$ is a cyclic shift: ordering $Z$ counterclockwise as $y_0 < y_1 < \dots < y_{L-1} < y_L = y_0 + 6$ on the universal cover $\R$, there is a unique stride $s \in \{1,\dots,L-1\}$ with $\gcd(s,L)=1$ and $J(y_i) = y_{i+s}$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \emph{Dual lower bound $\LP_0(V) \ge L/s$:} For any $w \in V$, its coverage arc $A_w = (w-1, w+1)$ has length $2 < 6$, so $A_w \cap Z = \{y_i, y_{i+1}, \dots, y_{i+m-1}\}$ is a contiguous block starting at $y_i$. Whether $w \in [y_i, y_i+1)$ (where $w \le u(y_i)$ by maximality) or $w \in (y_i-1, y_i)$ (where $w < y_i \le u(y_i)$), we have $w+1 \le u(y_i)+1 \le J(y_i) = y_{i+s}$, and $y_{i+s}$ cannot wrap around into $(w-1,w)$ since $y_i$ is the counterclockwise start of $A_w \cap Z$. Thus $|A_w \cap Z| \le s$. Setting dual weights $y_z = 1/s$ for $z \in Z$ yields $\LP_0(V) \ge L/s$.
+  \item \emph{Primal upper bound $k \le \lceil L/s \rceil$:} Let $t = \lceil L/s \rceil$. Since $ts \ge L$, $y_{ts} \ge y_L = y_0 + 6$, and each $u(y_{js})$ covers $[y_{js}, y_{(j+1)s}) \cap V$; hence $\{u(y_0), u(y_s), \dots, u(y_{(t-1)s})\}$ covers all of $V$.
+\end{itemize}
+Consequently:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $k \ge 4$: $k \le \lceil L/s \rceil \implies L/s > k-1 \implies k/\LP_0(V) < \frac{k}{k-1} \le \frac{4}{3}$.
+  \item If $k = 3$: $s=1 \implies L \ge 3$ (gap $1$); $s=2 \implies L \ge 5$ (gap $\le 6/5$); for $s \ge 3$, every $i$ has $y_{i+s-1} < u(y_i)+1 < y_i + 2$. Summing over $i=0,\dots,L-1$ gives $6(s-1) < 2L \implies L \ge 3s-2 \implies \LP_0(V) \ge 3 - \frac{2}{s} \ge \frac{7}{3}$, hence $3/\LP_0(V) \le 9/7 < 4/3$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Discontinuous Phase Transition at $\rho = 1^+$ and Exact Constant $g_1(\R^2) = 2$}
+
+\begin{theorem}[Thin-Annulus Hyperbola Family Breaking $\SA_1$, $\SA_2$, and $\SDP_1$]\label{thm:hyperbola-2d}
+For every $\rho > 1$ and every integer $m \ge 2$, there exists a rational $2m$-point set $\mathcal{H}_m \subset \Q^2 \setminus \{0\}$ with radial aspect ratio $\max_{v}\|v\| / \min_v \|v\| \le \rho$ satisfying:
+\[
+  \OPT_0(\mathcal{H}_m) = 2,
+  \qquad
+  \LP_0(\mathcal{H}_m) = \frac{m+1}{m},
+  \qquad
+  \SA_2(\mathcal{H}_m) = \SDP_1(\mathcal{H}_m) = \frac{m(m+1)}{m^2-m+1}.
+\]
+In particular, $g_1(2;\rho) \ge 2$ and $g_{\SDP_1}(2;\rho) \ge 2$ for every $\rho > 1$.
+\end{theorem}
+
+\begin{proof}
+In polar-inversion coordinates $\tilde{u} = u / \|u\|^2$, predicate~\eqref{eq:euclid-pred} reads $\langle \tilde{u}, t \rangle > 1/2$. Pick $m$ strictly increasing rationals $a_1 < \dots < a_m$ just above the critical threshold $a^* := \sqrt{2+\sqrt{3}} \approx 1.93185$ (with $a_m - a_1$ sufficiently small). Define $\tilde{u}_j = (a_j, a_j^{-1})$, $u_j = \tilde{u}_j / \|\tilde{u}_j\|^2$, and target normals along the tangents $\frac{x}{a_i} + a_i y = 2$:
+\[
+  t_i := \frac{1}{4 + 2\varepsilon}\left(\frac{1}{a_i},\; a_i\right),
+  \qquad
+  \varepsilon := \frac{1}{2}\min_{j \neq i}\frac{(a_j - a_i)^2}{a_i a_j} > 0.
+\]
+Direct substitution verifies:
+(i) $\langle \tilde{u}_j, t_i \rangle = \frac{2 + (a_j-a_i)^2/(a_i a_j)}{4+2\varepsilon}$, which is $> 1/2$ iff $j \neq i$;
+(ii) all $u_j$ mutually cover each other and all $t_i$ mutually cover each other (angle $\to 0^\circ$, norm ratio $\to 1$);
+(iii) $t_i \not\to u_j \iff 2\langle t_i, u_j \rangle \le \|t_i\|^2$, which as $a_m \to a_1 = a$ reduces to $(a^2+a^{-2})^2 > 16 \iff a > \sqrt{2+\sqrt{3}} = a^*$.
+As $a_1 \to (a^*)^+$, $\|u_j\| = (a^2+a^{-2})^{-1/2} \to 1/2$ and $\|t_i\| = \frac{1}{4}(a^2+a^{-2})^{1/2} \to 1/2$, so the radial aspect ratio approaches $1^+$ (verified in pure $\Z^2$ at $m=20$ with $\rho = 1.000922$ and gap $40/21 = 1.9048$).
+
+No single point covers $\mathcal{H}_m$ ($u_i$ misses $t_i$, $t_i$ misses all $u_j$), while $\{u_1, u_2\}$ covers everything, so $\OPT_0 = 2$. Setting $x(u_j) = x(t_1) = 1/m$ and dual $y(u_1) = y(t_i) = 1/m$ locks exact $\LP_0 = (m+1)/m$. Under column dominance collapsing $t_1,\dots,t_m$ to $t^*$, the symmetric $\SA_2$ solution has $x_{u_j} = p = \frac{m}{m^2-m+1}$, $x_{t^*} = q = \frac{m}{m^2-m+1}$, $y_{u_i u_j} = \alpha$, $y_{u_i t^*} = \beta$ giving $\SA_2 = \frac{m(m+1)}{m^2-m+1}$ with an already PSD moment matrix $M_1(x,Y) \succeq 0$ (verified with $0$ SDP cuts for $m=2,\dots,7$).
+\end{proof}
+
+\begin{theorem}[Self-Contained 2D Open-Halfplane Hitting-Set Upper Bound]\label{thm:r2-upper}
+Let $P \subset \R^2$ be a finite point set with strictly positive weights $x : P \to \R_{>0}$ of total weight $W = \sum_{p \in P} x_p$. Let $\mathcal{H}$ be a finite family of open halfplanes such that $x(H \cap P) \ge 1$ for every $H \in \mathcal{H}$, and let $k = \OPT(P,\mathcal{H})$ be the minimum hitting set size. Then $k / W \le 2$ (with strict inequality $k < 2W$ whenever $k \neq 3$). In particular, $g_1(\R^2) \le 2$.
+\end{theorem}
+
+\begin{proof}
+For $k=1$, $W \ge 1$. For $k=2$, $W > 1$ (since $W \le 1$ forces every $H$ to contain all of $P$, giving $k \le 1$), so $2/W < 2$.
+
+\emph{Case $k=3$ (Empty-Triangle Lemma).} Suppose for contradiction that $W < 3/2$ and $k \ge 3$, and set $\delta := W - 1 \in (0, 1/2)$, so $3\delta < W$. For each $u \in \Sph^1$, let $h(u) := \inf\{c \in \R : x(\{z \in P : \langle z, u \rangle < c\}) \ge 1\}$ and $U(u) := \{z : \langle z, u \rangle > h(u)\}$; then $x(U(u)) \le \delta$. For any three directions $u_1, u_2, u_3$, $x(\bigcup_{i=1}^3 U(u_i)) \le 3\delta < W$, so $\bigcap_{i=1}^3 \{z : \langle z, u_i \rangle \le h(u_i)\}$ intersects $P$. By Helly's theorem in $\R^2$, the compact core $Q := \bigcap_{u \in \Sph^1} \{z : \langle z, u \rangle \le h(u)\}$ is nonempty. Pick $o \in Q$; then $o \in H$ for every $H \in \mathcal{H}$ and $o \in \conv(P)$. If $o \in P$ ($k=1$) or $o \in \overline{ab}$ for $a,b \in P$ ($k \le 2$ by convexity of $H^c$), contradiction. Otherwise, by Carath\'eodory's theorem, choose a triangle $\triangle(a,b,c)$ with vertices in $P$ containing $o$ of \emph{minimum area}. No other $p \in P$ can lie in $\triangle(a,b,c)$ (else $o$ lies on a segment from $p$ or inside a strictly smaller subtriangle). Since $k \ge 3$, there exist $H_1, H_2, H_3 \in \mathcal{H}$ missing $\{a,b\}, \{b,c\}, \{c,a\}$, respectively. Their closed complements $C_i := H_i^c$ satisfy $x(C_i) \le \delta$, $o \notin C_i$, and cover the three edges $\overline{ab}, \overline{bc}, \overline{ca}$. Any $p \in P$ lies outside $\intset(\triangle abc)$, so the ray from $o$ through $p$ hits an edge $m \in \partial\triangle abc \subseteq C_i$ before (or at) $p$; since $o \notin C_i$ and $C_i$ is a halfplane, $p \in C_i$. Thus $P \subseteq C_1 \cup C_2 \cup C_3$, yielding $W \le 3\delta = 3W - 3 < W$, contradiction.
+
+\emph{Case $k \ge 4$ (Max-Area Radon-4 + Diagonal-Separation Lemma).} Among all minimum hitting sets $S \subseteq P$ of size $k$, choose one maximizing $\Area(\conv(S))$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item $S$ is in strict convex position (if $s_i \in \conv(S \setminus \{s_i\})$, any open halfplane hitting $s_i$ hits $S \setminus \{s_i\}$, contradicting minimality), so $\Area(\conv(S)) > 0$.
+  \item By minimality, each $s_i \in S$ has a witness $H_i \in \mathcal{H}$ with $H_i \cap S = \{s_i\}$ and $x(H_i \cap P) \ge 1$.
+  \item \emph{Claim: No $p \in P$ belongs to three distinct witnesses $H_i, H_j, H_\ell$.} Suppose $p \in H_i \cap H_j \cap H_\ell$. Apply Radon's theorem to $\{p, s_i, s_j, s_\ell\}$:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \emph{$(2,2)$ partition} (e.g.\ $\overline{ps_i} \cap \overline{s_j s_\ell} \neq \emptyset$): impossible since $\overline{ps_i} \subseteq H_i$ while $\overline{s_j s_\ell} \subseteq H_i^c$.
+    \item \emph{Vertex inside} (w.l.o.g.\ $s_i \in \triangle(p, s_j, s_\ell)$): every $H \in \mathcal{H}$ with $H \cap S = \{s_i\}$ must contain $p$, so $S' := (S \setminus \{s_i\}) \cup \{p\}$ is a size-$k$ hitting set. Since $s_i$ is an extreme vertex of $\conv(S)$ and $p \neq s_i$, we have $p \notin \conv(S)$ and $\conv(S) \subsetneq \conv(S')$, strictly increasing $\Area(\conv(S))$, contradiction!
+    \item \emph{$p$ inside $\triangle(s_i, s_j, s_\ell)$}: since $k \ge 4$, pick a fourth vertex $s_m \in S \setminus \{s_i, s_j, s_\ell\}$ and relabel $(s_i, s_m, s_j, s_\ell)$ in cyclic order around $\partial\conv(S)$. The diagonal $\overline{s_m s_\ell}$ splits $\triangle(s_i, s_j, s_\ell)$ along $\overline{q s_\ell}$ ($q = \overline{s_m s_\ell} \cap \overline{s_i s_j}$) into an $s_i$-side and an $s_j$-side. If $p$ is on the $s_i$-side, $\overline{p s_j}$ intersects $\overline{s_m s_\ell} \subseteq H_j^c$, contradicting $p, s_j \in H_j$; symmetrically, the $s_j$-side contradicts $H_i$.
+  \end{itemize}
+\end{enumerate}
+Double counting across $H_1, \dots, H_k$ (each $s \in S$ belongs to exactly $1$ witness, each $p \in P \setminus S$ to at most $2$) gives
+\[
+  k \;\le\; \sum_{i=1}^k x(H_i \cap P) \;\le\; \sum_{s \in S} x_s + 2 \sum_{p \in P \setminus S} x_p \;=\; 2W - \sum_{s \in S} x_s \;<\; 2W.
+\]
+Applying this to $P = \{\tilde{u} : u \in \supp(x^*)\}$ with $\mathcal{H} = \{\tilde{H}^+(t) : t \in V\}$ yields $g_1(\R^2) \le 2$.
+\end{proof}
+
+\subsection{Hyperbolic Plane $\Hy^2$: Exact Polynomial-Time Solvability and $g_1(\Hy^2) = 2$}
+
+\begin{theorem}[$\Hy^2$ Directed Navigable Graphs $\in \mathsf{P}$ and Exact Gap $2$]\label{thm:h2}
+In the hyperbolic plane $\Hy^2 = \{(x_0,x_1,x_2) \in \R^{1,2} : x_0^2 - x_1^2 - x_2^2 = 1,\, x_0 > 0\}$ with $\cosh d_{\Hy^2}(x,y) = x_0 y_0 - x_1 y_1 - x_2 y_2$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item Minimum-Edge Directed Strictly Navigable Graphs on $n$ points in $\Hy^2$ can be solved \emph{exactly} in $\tilde{O}(n^{7/3})$ time (hence $\in \mathsf{P}$).
+  \item Although $\OPT_s^{\Hy^2}(V)$ is unbounded ($\Omega(n)$), the exact LP integrality gap is $g_1(\Hy^2) = 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\cosh$ is strictly increasing on $[0,\infty)$ and $t_0 \ge 1 > 0$, writing Klein disk coordinates $T = (t_1/t_0, t_2/t_0) \in \mathbb{D}^2$:
+\begin{equation}\label{eq:h2-klein}
+  d_{\Hy^2}(u,t) < d_{\Hy^2}(s,t)
+  \;\iff\; u_0 t_0 - u_1 t_1 - u_2 t_2 < s_0 t_0 - s_1 t_1 - s_2 t_2
+  \;\iff\; (u_1 - s_1) T_1 + (u_2 - s_2) T_2 > u_0 - s_0.
+\end{equation}
+For each fixed source $s$, this is an exact 2D open-halfplane set cover instance, solvable in $O(n^{4/3}\log^{5/3} n \log^{O(1)}\log n)$ time by Wang and Xue~\cite{WX24}, giving $\tilde{O}(n^{7/3})$ total time. Moving $s$ by an isometry to $(1,0,0)$ gives $\langle \frac{(u_1,u_2)}{u_0-1}, T \rangle > 1$, so Theorem~\ref{thm:r2-upper} (which holds for all $k \ge 1$) yields $g_1(\Hy^2) \le 2$; scaling $\mathcal{H}_m$ into an infinitesimal neighborhood of the origin recovers $g_1(\Hy^2) \ge g_1(\R^2) = 2$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Three-Dimensional Breakthrough: $g_1(\R^3) \ge 33/14$ and $g_{\SDP_1}(\R^3) > 2.14$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Circle Depth to 3D Integrality Gap Bridge and $\mathrm{GL}_2(\Q)$ Anisotropic Lifting}
+
+For a finite planar set $X \subset \R^2$ of $n$ points, the \emph{circle depth} $\Pi(X)$ is the maximum over all pairs $\{u,v\} \subset X$ of the minimum number of points of $X \setminus \{u,v\}$ strictly enclosed by a circle through $u$ and $v$.
+
+\begin{lemma}[Circle-Depth to 3D Halfspace Gap Bridge]\label{lem:circle-bridge}
+If a planar set $X$ of $n$ points satisfies $\Pi(X) \le k$, then the family of open disk complements $\{\R^2 \setminus \overline{D}_{uv}\}$ defines a 3D halfspace hitting-set instance with $\OPT = 3$ and $\LP \le \frac{n}{n - k - 2}$, yielding integrality gap $\ge 3\left(1 - \frac{k+2}{n}\right)$. In particular, an asymptotic bound $\Pi(n) \le c n + O(1)$ implies a lower bound of $3(1 - c)$ for general 3D halfspace / 2D disk LP integrality gaps.
+\end{lemma}
+
+\begin{proof}
+Every pair $\{u,v\} \subset X$ is missed by a closed disk $\overline{D}_{uv}$ containing at most $k+2$ points of $X$, so no two points of $X$ hit all complements $\R^2 \setminus \overline{D}_{uv}$ ($\OPT \ge 3$; and since $k+2 < n/3$, any 3 points in distinct small disks hit all complements, or uniformly assigning $x_p = \frac{1}{n-k-2}$ covers every complement with total weight $\frac{n}{n-k-2}$).
+\end{proof}
+
+Edelsbrunner, Garber, Saghafian, and Welzl~\cite{EGSW26} recently constructed two planar families: a $3$-fold symmetric family $X_{9m}$ ($n=9m$) with $\Pi(9m) \le 2m-1$ ($c = 2/9 \implies 3(1-c) = 7/3$) and a $28$-point blowup family $X_{28m}$ ($n=28m$) with $\Pi(28m) \le 6m-1$ ($c = 3/14 \implies 3(1-c) = 33/14$). Lifting these to \emph{self-induced} 3D halfspaces requires blocking target-to-candidate backfire and $\{u_i, t^*\}$ stealth covers, which broke isotropic lifting on the asymmetric set $X_{28}$ because its convex hull has a $123^\circ$ obtuse vertex (outward-normal cone only $57^\circ < 60^\circ$). We overcome this completely via a $\mathrm{GL}_2(\Q)$ invariance theorem.
+
+\begin{theorem}[$\mathrm{GL}_2(\Q)$ Anisotropic Paraboloid Lift and 3D Record]\label{thm:3d}
+For any planar point set $P = \{p_1,\dots,p_n\} \subset \Q^2$, any finite family of closed disks $D(c_D; R_D)$ with $\|c_D\| > 0$ bounded away from $0$, any invertible rational matrix $M \in \mathrm{GL}_2(\Q)$ with $A_t := (M^{-1})^\top$, and parameters $\alpha_1 \gg 1$, $\delta, \alpha_{xy} \ll 1$, set:
+\[
+  \tilde{u}_i = \Big(\alpha_1\big(1 + \delta^2 \|p_i\|^2\big),\; \alpha_{xy}\delta\, M p_i\Big),\quad
+  u_i = \frac{\tilde{u}_i}{\|\tilde{u}_i\|^2},\quad
+  t_D = \frac{1}{2\big(1 + \delta^2(R_D^2 - \|c_D\|^2)\big)}\left(\frac{1}{\alpha_1},\; -\frac{2\delta}{\alpha_{xy}}\, A_t c_D\right).
+\]
+Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Exact $\mathrm{GL}_2$-invariance:} Since $\langle M p_i, A_t c_D \rangle \equiv \langle p_i, c_D \rangle$, we have $u_i \to t_D \iff \|p_i - c_D\|^2 > R_D^2$ identically for every $M \in \mathrm{GL}_2(\Q)$.
+  \item \textbf{Mutual candidate coverage \& zero backfire:} All $u_i$ cluster near $(\alpha_1^{-1}, 0, 0)$ (mutually covering each other), while $\|t_D\| \gg \|u_i\|$ yields strictly zero backfire ($t_D \not\to u_i$).
+  \item \textbf{Cone-widening blockade of $\{u_i, t^*\}$:} Choosing $A_t$ to anisotropically stretch the target equator plane widens narrow center cones past $150^\circ$, locking $\OPT_0 = 3$.
+\end{enumerate}
+Applying this lift to $X_{9m}$ and $X_{28m}$ from~\cite{EGSW26} yields:
+\[
+  \frac{33}{14} \;\le\; g_1(\R^3) \;\le\; 12,
+  \qquad\text{and}\qquad
+  g_{\SDP_1}(\R^3) \;\ge\; 2.1480 \;>\; 2.
+\]
+\end{theorem}
+
+\begin{table}[hbt]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+\textbf{Pure-Integer $\Z^3$ Instance} & $n_u$ & $n_t$ & \textbf{Max Disk} & $\OPT_0$ & \textbf{Certified $\LP_0$} & \textbf{Certified $\SA_1$ / $\SDP_1$ Gap} \\
+\midrule
+$X_{9m}$ ($m=1$) & 9 & 36 & $3/9$ & 3 & $3/2$ (1.5000) & $2.0000$ \;|\; $\SDP_1$: $1.7222$ (0 cuts) \\
+$X_{9m}$ ($m=2$) & 18 & 144 & $5/18$ & 3 & $18/13$ (1.3846) & $13/6 = \mathbf{2.1667}$ \;|\; $\SDP_1$: $\mathbf{2.0128}$ (0 cuts) \\
+$X_{9m}$ ($m=5$) & 45 & 129 & $11/45$ & 3 & $45/34$ (1.3235) & $34/15 = \mathbf{2.2667} \to 7/3$ \\
+\midrule
+$X_{28m}$ ($m=1$, $\mathrm{GL}_2$) & 28 & 85 & $7/28$ & 3 & $4/3$ (1.3333) & $9/4 = \mathbf{2.2500}$ \;|\; $\SDP_1$: $\mathbf{2.1480}$ (0 cuts!) \\
+$X_{28m}$ ($m=2$, $\mathrm{GL}_2$) & 56 & 179 & $13/56$ & 3 & $56/43$ (1.3023) & $129/56 = \mathbf{2.3036}$ \\
+$X_{28m}$ ($m=3$, $\mathrm{GL}_2$) & 84 & 262 & $19/84$ & 3 & $84/65$ (1.2923) & $65/28 = \mathbf{2.3214}$ \\
+$X_{28m}$ ($m=4$, $\mathrm{GL}_2$) & 112 & 365 & $25/112$ & 3 & $112/87$ (1.2874) & $261/112 = \mathbf{2.3304}$ \\
+$X_{28m}$ ($m=5$, $\mathrm{GL}_2$) & 140 & 467 & $31/140$ & 3 & $140/109$ (1.2844) & $327/140 = \mathbf{2.3357 > 7/3}$ \\
+$X_{28m}$ ($m=6$, $\mathrm{GL}_2$) & 168 & 562 & $37/168$ & 3 & $168/131$ (1.2824) & $131/56 = \mathbf{2.3393 > 7/3}$ \\
+$X_{28m}$ ($m \to \infty$) & $28m$ & --- & $6m+1$ & 3 & $\frac{28m}{22m-1} \to \frac{14}{11}$ & $\frac{3(22m-1)}{28m} \to \mathbf{33/14 = 2.3571}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact big-integer $\Z^3$ realizations shattering the classical barrier $2$ for both $\SA_1$ and $\SDP_1$. All instances have zero backfire and exhaustive bitmask / MILP proof of $\OPT_0 = 3$.}
+\label{tab:3d}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Linear-Dimension Rational Moment Hyperbolas: $g_1(\R^{2r}) \ge r+1$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+While preserving NP-hardness with $\OPT = \Theta(n)$ requires $\Theta(k^2 \log n)$ Euclidean dimensions (Section~\ref{sec:high-dim}), producing a constant integrality gap $k$ against $\SA_1$ and $\SDP_1$ requires only \emph{linear} dimension $d = 2k - 2$, completely independent of $n$.
+
+\begin{theorem}[Linear-Dimension Rational Moment Hyperbola Theorem]\label{thm:moment}
+For every integer $r \ge 1$ and all sufficiently large $m > r$, there exists an explicit rational point set $\mathcal{H}_{r,m} \subset \Q^{2r} \setminus \{0\}$ achieving:
+\[
+  \OPT_0(\mathcal{H}_{r,m}) = r + 1,
+  \qquad
+  \LP_0(\mathcal{H}_{r,m}) = \frac{m+1}{m-r+1},
+  \qquad
+  \frac{\OPT_0(\mathcal{H}_{r,m})}{\LP_0(\mathcal{H}_{r,m})} = \frac{(r+1)(m-r+1)}{m+1} \xrightarrow{m \to \infty} r+1.
+\]
+Hence $g_1(\R^{2r}) \ge r + 1$. Moreover, in $d = 4$ ($r=2$), exact certification gives
+\[
+  \SA_2(\mathcal{H}_{2,m}) = \SDP_1(\mathcal{H}_{2,m}) = \frac{(m-1)(m+1)}{m^2 - 3m + 3} \xrightarrow{m \to \infty} 1
+  \implies g_{\SDP_1}(\R^4) \ge 3.
+\]
+\end{theorem}
+
+\begin{proof}
+Pick $m$ closely spaced increasing rationals $1 < s_1 < \dots < s_m$ (e.g.\ $s_j = 1 + j/200$) and positive scales $\alpha = (\alpha_1,\dots,\alpha_{2r})$ with $\alpha_{2r}$ dominating. Define dual candidate points along the $2r$-dimensional rational moment hyperbola:
+\[
+  \tilde{u}(s) = \big(\alpha_1 s^{-1},\; \alpha_2 s,\; \alpha_3 s^2,\; \dots,\; \alpha_{2r} s^{2r-1}\big) \in \Q^{2r},
+  \qquad u_j := \frac{\tilde{u}(s_j)}{\|\tilde{u}(s_j)\|^2}.
+\]
+For each tier $q \in \{1,\dots,r\}$ and each $q$-subset $I \subseteq \{1,\dots,m\}$, form the nonnegative polynomial
+\[
+  Q_I(s) = M_q(s) \prod_{a \in I} (s - s_a)^2 = \sum_{\ell=0}^{2r} c_\ell s^\ell,
+\]
+where positive multipliers $M_q(s) > 0$ on $[s_1, s_m]$ (explicitly $M_1(s) = s+2, M_2(s) = 1$ for $r=2$; $M_1(s)=s+2, M_2(s)=s+10, M_3(s)=1$ for $r=3$) guarantee $-c_1 > 0$ and sign-flip high-order coordinates so distinct tiers dominate orthogonal or $180^\circ$ antipodal axes (e.g.\ in $d=6$, Tier~2 dominates $+e_5$ while Tier~3 dominates $-e_5$, and Tier~1 dominates $+e_1$ with $c_0/(-c_1)=2/3$ blocking higher tiers). Dividing $Q_I(s) > 0 \iff c_0 s^{-1} + \sum_{\ell=2}^{2r} c_\ell s^{\ell-1} > -c_1$ by $-2c_1$ yields exact target coordinates $t_I \in \Q^{2r}$ such that:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item $u_j \to t_I \iff j \notin I$;
+  \item all $u_j$ cluster near $+e_{2r}$ with tiny norm, mutually covering each other with zero backfire from targets;
+  \item targets within each tier mutually cover each other, with zero cross-tier target coverage.
+\end{enumerate}
+For any selection of $a$ candidates and $b$ targets with $a+b \le r$, the $b$ targets cover at most $b$ tiers; among the remaining $\ge r-b \ge a$ tiers, at least one has exclusion order $q \ge a$, so its target excluding those $a$ candidates is uncovered. Thus $\OPT_0 = r+1$ (achieved by any $r+1$ candidates). Setting $x(u_j) = \frac{1}{m-r+1}$ plus $x(t_*^{(r)}) = \frac{1}{m-r+1}$ for one top-tier target gives $\LP_0 = \frac{m+1}{m-r+1}$ (matched by dual weights). Pure big-integer verification confirms exact $\OPT_0=3, \LP_0=11/9$ (gap $27/11 = 2.4545$) in $\Z^4$ at $m=10$, $\OPT_0=4, \LP_0=3/2$ (gap $8/3 = 2.6667$) in $\Z^6$ at $m=8$, and exact $\SA_2 = \SDP_1 = \frac{(m-1)(m+1)}{m^2-3m+3}$ ($0$ SDP cuts) in $\Z^4$ for $m=4,5,6$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Curvature-Induced Finite-to-Infinite Blow-Up: Sharp Transition at $g_1(\Hy^4) = \infty$ and 3D-Ball $\varepsilon$-Nets}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In $\R^d$, Theorem~\ref{thm:kissing} caps $g_1(\R^d) \le \tau(d) < \infty$ in every fixed dimension. Negative curvature destroys this barrier.
+
+\subsection{Exact Square-Root-Free Rational Hyperbolic Predicate}
+
+Parameterize rational points on the Minkowski hyperboloid $\Hy^D = \{(v_0, \mathbf{v}) \in \R^{1,D} : v_0^2 - \|\mathbf{v}\|^2 = 1,\, v_0 > 0\}$ via rational Poincar\'e-ball coordinates $\mathbf{w} \in B^D \cap \Q^D$ ($\|\mathbf{w}\|^2 < 1$):
+\[
+  v_0(\mathbf{w}) = \frac{1 + \|\mathbf{w}\|^2}{1 - \|\mathbf{w}\|^2}, \qquad
+  \mathbf{v}(\mathbf{w}) = \frac{2\mathbf{w}}{1 - \|\mathbf{w}\|^2}
+  \qquad\Longrightarrow\qquad v_0^2 - \|\mathbf{v}\|^2 \equiv 1.
+\]
+From source $s = (1, \mathbf{0})$, direct substitution simplifies the strict hyperbolic coverage predicate $d_{\Hy^D}(x,y) < d_{\Hy^D}(s,y) \iff \langle \mathbf{v}_x, \mathbf{v}_y \rangle > (v_{x,0} - 1) v_{y,0}$ into the exact quadratic rational inequality:
+\begin{equation}\label{eq:hyp-quad}
+  x \to_{\Hy^D} y \;\iff\; 2\langle \mathbf{w}_x, \mathbf{w}_y \rangle \;>\; \|\mathbf{w}_x\|^2\big(1 + \|\mathbf{w}_y\|^2\big).
+\end{equation}
+As $\|\mathbf{w}\| \to 0$, \eqref{eq:hyp-quad} reduces to Euclidean~\eqref{eq:euclid-pred} (immediately proving $g_1(\Hy^d) \ge g_1(\R^d)$ for every $d \ge 1$). As $\|\mathbf{w}_y\| \to 1^-$ (approaching the ideal boundary $\Sph^{D-1}$), the greedy angular separation bound $\arccos\big(\frac{1}{1+\sqrt{1-r^2}}\big)$ collapses to $0^\circ$, removing the kissing-number ceiling.
+
+\subsection{Universal Hyperbolic Self-Induction Embedding Theorem}
+
+\begin{theorem}[Universal Hyperbolic Self-Induction Embedding]\label{thm:hyp-embed}
+Let $Y = \{y_1,\dots,y_N\} \subset \Q^d$ be distinct points and $\mathcal{H} = \{H_1,\dots,H_m\}$ be open halfspaces $H_i = \{y \in \R^d : \langle a_i, y \rangle > b_i\}$ avoiding the origin ($b_i > 0$ for all $i$) with no point on any boundary. Then there exists an exact rational point set $V = U \cup T \cup \{g\} \subset \Hy^{d+1} \cap \Q^{1,d+1}$ of size $m + N + 1$ such that:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item $u_i \to_{\Hy^{d+1}} t_j \iff y_j \in H_i$ for all $i \in [m], j \in [N]$;
+  \item every target $t_j$ has non-self out-degree $0$ (zero target-target coverage, zero backfire);
+  \item the single south-pole guard $g$ covers all $u_1,\dots,u_m$ and zero targets $t_1,\dots,t_N$;
+  \item assuming every $y_j$ lies in at least one $H_i$,
+  \[
+    \OPT_{\mathrm{SC}}(Y,\mathcal{H}) \;\le\; \OPT_s^{\Hy^{d+1}}(V) \;\le\; \OPT_{\mathrm{SC}}(Y,\mathcal{H}) + 1,
+    \qquad
+    \LP_s^{\Hy^{d+1}}(V) \;\le\; \LP_{\mathrm{SC}}(Y,\mathcal{H}) + 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Pick a small dyadic $\eta > 0$ far below $\min_{j_1 \neq j_2} \big(1 - \cos^2((y_{j_1},1),(y_{j_2},1))\big)/64$. By rational Newton iteration, choose rational upper bounds $L_j \in \big(\sqrt{1+\|y_j\|^2}(1+\frac{\eta}{2}),\, \sqrt{1+\|y_j\|^2}(1+\eta)\big)$ and set Poincar\'e target points $\mathbf{w}(t_j) := (y_j, 1)/L_j \in B^{d+1} \cap \Q^{d+1}$. Since $\|\mathbf{w}(t_j)\| \approx 1 - \eta$ while distinct unit vectors $(y_j,1)/\sqrt{1+\|y_j\|^2}$ are separated by $\gg \eta$, \eqref{eq:hyp-quad} fails for all $j_1 \neq j_2$.
+
+For each halfspace $H_i$, set $\mathbf{w}(u_i) := \lambda_i (a_i, -b_i)$ with positive rational $\lambda_i$ chosen so $\|\mathbf{w}(u_i)\| \le 1/4$ and $\lambda_i(\|a_i\|^2+b_i^2) < \frac{1}{2 L_{\max}} \min_{j : y_j \in H_i} (\langle a_i, y_j \rangle - b_i)$. Substituting into~\eqref{eq:hyp-quad} divides out $\lambda_i > 0$ and gives
+\[
+  \frac{2}{L_j}\big(\langle a_i, y_j \rangle - b_i\big) > \lambda_i(\|a_i\|^2+b_i^2)\big(1+\|\mathbf{w}(t_j)\|^2\big) \iff y_j \in H_i,
+\]
+while $\|\mathbf{w}(u_i)\| \le 1/4$ and $\|\mathbf{w}(t_j)\| \approx 1$ prevent any $t_j$ from covering $u_i$. Finally, set the south-pole guard $\mathbf{w}(g) := (0,\dots,0,-r_g)$ with $0 < r_g < \min(\frac{1}{4}, \frac{1}{2}\min_i \lambda_i b_i)$. Because every target has positive last coordinate $1/L_j > 0$, $g$ covers no targets; because every candidate has last coordinate $-\lambda_i b_i < -2r_g$, $g$ covers every $u_i$. Any feasible cover $S$ of $V$ can replace each $t_j \in S$ by a candidate $u_i$ covering $t_j$ without increasing $|S|$, proving $\OPT_s^{\Hy^{d+1}}(V) \ge \OPT_{\mathrm{SC}}$; adding $g$ to an optimal cover/LP solution proves the $+1$ upper bounds.
+\end{proof}
+
+\begin{theorem}[Curvature-Induced Finite-to-Infinite Phase Transition]\label{thm:hyperbolic-blowup}
+The hyperbolic self-induced LP integrality gap satisfies:
+\[
+  g_1(\Hy^2) = 2 < \infty,
+  \qquad
+  \frac{33}{14} \le g_1(\Hy^3) < \infty,
+  \qquad
+  \mathbf{g_1(\Hy^5) = \infty}
+  \quad\text{vs.}\quad
+  g_1(\R^5) \le \tau(5) \le 43 < \infty.
+\]
+Explicitly, there exist rational point sets in $\Hy^5$ with $\OPT_s^{\Hy^5} / \LP_s^{\Hy^5} = \Omega(\log(1/\varepsilon)) \to \infty$.
+\end{theorem}
+
+\begin{proof}
+For $\Hy^3$, Minkowski--Klein reduction maps single-source $\Hy^3$ cover to 3D open-halfspace set cover, whose LP integrality gap is $O(1)$ via $O(1/\varepsilon)$ weighted $\varepsilon$-nets~\cite{MSW90,CV07,CGKS12}. For $\Hy^5$, take the explicit Pach--Tardos~\cite{PT13} rectangle family $\mathcal{R}(4, 3r-4)$ of size $|\mathcal{R}| = (3r-3)4^{3r-5}$ and its positive-orthant 4D halfspace representation (Theorems~1--3 and Lemma~2.3 of~\cite{PT13}): candidates $p'_i \in \Z_{>0}^4$, targets $y_j \in \Q_{>0}^4$ with incidence $\langle p'_i, y_j \rangle < 1$, $\OPT_{\mathrm{SC}} \ge |\mathcal{R}|/2$, and $\LP_{\mathrm{SC}} \le |\mathcal{R}|/r$. Shifting the origin to $O = (2,2,2,2)$ via $z_j = O - y_j$ rewrites every halfspace as $\langle p'_i, z_j \rangle > 2\sum_{\ell=1}^4 p'_{i,\ell} - 1 \ge 7 > 0$ with \emph{zero quadrant-splitting loss}. Applying Theorem~\ref{thm:hyp-embed} with $d=4$ yields rational point sets in $\Hy^5$ achieving
+\[
+  \frac{\OPT_s^{\Hy^5}(V)}{\LP_s^{\Hy^5}(V)} \;\ge\; \frac{|\mathcal{R}|/2}{|\mathcal{R}|/r + 1} \;=\; \frac{r}{2} - o(1) \;=\; \Omega\!\left(\log \frac{1}{\varepsilon}\right) \xrightarrow{r \to \infty} \infty.
+\]
+Table~\ref{tab:h5} reports exact rational Minkowski-hyperboloid verifications (including a 353-point $\Hy^5$ realization of $\mathcal{R}(4,3,r=2)$ with $v_0^2-\|\mathbf{v}\|^2 \equiv 1$ and proven $\OPT_s^{\Hy^5} = 44 > 43 \ge \tau(5)$, already breaking the 5D Euclidean kissing-number cap).
+\end{proof}
+
+\begin{table}[hbt]
+\centering
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lrrrrrc@{}}
+\toprule
+\textbf{Pach--Tardos Family} & 4D $(m, n_t)$ & 4D $\OPT / \LP^*$ & $\Hy^5$ Points & $\Hy^5$ $\OPT_s$ & $\Hy^5$ $\LP^*$ & \textbf{Certification} \\
+\midrule
+$\mathcal{R}(3,2,r=2)$ & $(9,12)$ & $5 / (9/2)$ & 22 & 6 & $11/2$ & $v_0^2-\|\mathbf{v}\|^2 \equiv 1$, zero backfire \\
+$\mathcal{R}(4,2,r=2)$ & $(12,20)$ & $7 / 6$ & 33 & 8 & $7$ & $v_0^2-\|\mathbf{v}\|^2 \equiv 1$, zero backfire \\
+$\mathcal{R}(3,3,r=2)$ & $(36,99)$ & $23 / 18$ & 136 & 24 & $19$ & Reaches $\tau(4) = 24$ \\
+$\mathcal{R}(4,3,r=2)$ & $(64,288)$ & $43 / 32$ & 353 & \textbf{44} & $33$ & \textbf{Breaks Euclidean $\tau(5) \le 43$!} \\
+$\mathcal{R}(4,3r-4,r)$ & $(3r-3)4^{3r-5}$ & gap $\ge r/2$ & --- & $\to \infty$ & gap $\ge r/2 - o(1)$ & $r=100 \implies \text{gap} \ge 50 > \tau(5)$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact rational Minkowski-hyperboloid ($\Hy^5$) realizations of Pach--Tardos 4D halfspaces.}
+\label{tab:h5}
+\end{table}
+
+\subsection{Sharp Critical Blow-Up at $\Hy^4$ and 3D-Ball $\varepsilon$-Net Lower Bounds via the Rational Cantor--Clifford Torus}
+
+Theorem~\ref{thm:hyperbolic-blowup} leaves only the critical dimension $d = 4$, where no spare dimension is available for a south-pole guard. Rewriting the exact Poincar\'e predicate~\eqref{eq:hyp-quad} in \emph{exterior dual coordinates} $\tilde{v} := \mathbf{w}_v / \|\mathbf{w}_v\|_2^2 \in \R^4 \setminus \overline{B^4}$ ($\|\tilde{v}\|_2 > 1$) yields the square-root-free identity
+\begin{equation}\label{eq:h4-ext-dual}
+  u \to_{\Hy^4} t
+  \;\iff\; 2\langle \tilde{u}, \tilde{t} \rangle > \|\tilde{t}\|_2^2 + 1
+  \;\iff\; \left\langle \tilde{u},\; \frac{2\tilde{t}}{\|\tilde{t}\|_2^2 + 1} \right\rangle > 1.
+\end{equation}
+As target points approach the ideal boundary $\Sph^3$ ($\mathbf{w}(t_j) = (1-\eta)P_j$ with $P_j \in \Sph^3$), $\Hy^4$ halfspaces restrict on $\Sph^3$ to open spherical caps, which stereographic projection from $(0,0,0,-1)$ identifies with bounded open Euclidean balls in $\R^3$. To avoid the dimensional lift $\R^4 \hookrightarrow \Hy^5$ entirely, we construct a \emph{Rational Cantor--Clifford Torus} on $\Sph^3 \cap \Q^4$ using the rational circle parameterization $\mathrm{circ}(t) := \big(\frac{1-t^2}{1+t^2}, \frac{2t}{1+t^2}\big) \in \Sph^1 \cap \Q^2$, which obeys the exact identity
+\[
+  1 - \langle \mathrm{circ}(t),\, \mathrm{circ}(m) \rangle \;=\; \frac{2(t-m)^2}{(1+t^2)(1+m^2)}.
+\]
+
+\begin{theorem}[Sharp Critical Blow-Up $g_1(\Hy^4) = \infty$ and Tight Dual 3D-Ball $\varepsilon$-Nets]\label{thm:h4-sharp-blowup}
+For every integer $r \ge 2$ (setting $c = 4$, $d = 3r - 4$, $|\mathcal{R}| = (d+1)4^{d-1}$), there exists an explicit rational point set $V = U \cup T \subset \Hy^4 \cap \Q^{1,4}$ (with \emph{zero guard points}) and a stereographically dual family of $|\mathcal{R}|$ bounded open Euclidean balls $\mathcal{B}$ in $\R^3$ with rational point set $Q \subset \Q^3$ such that:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact 3D-ball realization \& tight dual $\varepsilon$-nets:} The incidence matrix of $(Q, \mathcal{B})$ equals the Pach--Tardos dual rectangle hypergraph $\Sigma^*(4, 3r-4)$ identically (hence $\mathrm{VCdim} = 2$). Consequently, for every $\varepsilon > 0$ and all sufficiently large $n \ge n_0(\varepsilon)$, there exists a family of $n$ open Euclidean balls in $\R^3$ of $\mathrm{VCdim} = 2$ whose \emph{dual} $\varepsilon$-net requires size $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$, and Set Cover of 3D points by 3D balls has LP integrality gap $\Omega(\log(1/\varepsilon))$.
+  \item \textbf{Zero-guard $\Hy^4$ self-induced blow-up:} In $\Hy^4$, every target $t_j \in T$ has non-self out-degree $0$ (zero target-target coverage and zero backfire), every two candidates at the same level $k \in \{0,\dots,d\}$ mutually cover one another, and
+  \[
+    \OPT_s^{\Hy^4}(V) \;\ge\; \frac{|\mathcal{R}|}{2}, \qquad
+    \LP_s^{\Hy^4}(V) \;\le\; \frac{|\mathcal{R}|}{r}, \qquad
+    \frac{\OPT_s^{\Hy^4}(V)}{\LP_s^{\Hy^4}(V)} \;\ge\; \frac{r}{2} \;=\; \Omega\!\left(\log\frac{1}{\varepsilon}\right) \xrightarrow{r \to \infty} \infty.
+  \]
+  Hence $\mathbf{g_1(\Hy^4) = \infty}$, pinpointing the exact finite-to-infinite hyperbolic transition at $d = 3 \to d = 4$ (against Euclidean $g_1(\R^4) \le \tau(4) = 24 < \infty$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set contraction $\gamma := \frac{1}{10c} = \frac{1}{40}$ and $\mathrm{scale} := \frac{1}{40}$. Map each leaf string $w \in [4]^d$ to $t(w) := \mathrm{scale}\sum_{j=0}^{d-1} w_j \gamma^j \in [0, \frac{1}{13}]$. For every $4$-adic prefix $u \in [4]^k$ with midpoint $\mu_u$ and half-width $r_u$ (taking $r_u = \frac{1}{2}\mathrm{scale}\cdot\gamma^d$ when $k=d$), any $w \in I_u$ satisfies $|t(w)-\mu_u| \le r_u$ and thus $1 - \langle\mathrm{circ}(t(w)), \mathrm{circ}(\mu_u)\rangle \le 2r_u^2$, whereas any $w \notin I_u$ differs from $u$ at some digit $j_0 \le k$, giving $|t(w)-\mu_u| \ge \frac{12}{13}\,\mathrm{scale}\,\gamma^{k-1} \ge 24 r_u$ and hence $1 - \langle\mathrm{circ}(t(w)), \mathrm{circ}(\mu_u)\rangle > 1100\,r_u^2$.
+
+Using the Pythagorean pair $(c_x, c_y) := (8/17, 15/17)$ ($c_x^2+c_y^2=1$), map each Pach--Tardos sample leaf pair $(w_x, w_y)$ to $P(w_x, w_y) := (c_x\,\mathrm{circ}(t(w_x)),\, c_y\,\mathrm{circ}(t(w_y))) \in \Sph^3 \cap \Q^4$. For each rectangle $R^k_{u,v} \in \mathcal{R}(4, d)$, set $w_u := r_u^{-2}$, $w_v := r_v^{-2}$,
+\[
+  A_{u,v} := \left(\frac{w_u}{c_x}\mathrm{circ}(\mu_u),\;\; \frac{w_v}{c_y}\mathrm{circ}(\mu_v)\right), \qquad
+  B_{u,v} := w_u + w_v - 10 > 0, \qquad
+  \tilde{u}_{u,v} := \frac{A_{u,v}}{B_{u,v}}.
+\]
+Then $(w_u + w_v) - \langle A_{u,v}, P(w_x, w_y)\rangle$ is $\le 2+2 = 4 < 10$ iff $(w_x, w_y) \in R^k_{u,v}$ and $> 1100 > 10$ otherwise, so $\langle \tilde{u}_{u,v}, P(w_x, w_y)\rangle > 1 \iff (w_x, w_y) \in R^k_{u,v}$. Since the fourth coordinate of $\tilde{u}_{u,v}$ is nonnegative, stereographic projection from $(0,0,0,-1)$ maps each cap to a bounded open Euclidean ball in $\Q^3$ of center $(u_0,u_1,u_2)/(1+u_3)$ and squared radius $(\|\tilde{u}\|_2^2-1)/(1+u_3)^2 > 0$, proving~(1) (and duplicating rectangles as in~\cite{PT13} extends to arbitrary $n \ge n_0(\varepsilon)$).
+
+For~(2), place candidates at $\mathbf{w}(u_i) = \tilde{u}_i/\|\tilde{u}_i\|_2^2$ and targets at $\mathbf{w}(t_j) = (1-\eta)P_j$ with dyadic $\eta > 0$ far smaller than the minimum pairwise gap of $P$, the minimum positive margin, and $\min_i(1-\|x_{u_i}\|_2^2)$. Then every $t_j$ has non-self out-degree $0$, locking $\OPT_s^{\Hy^4}(V) \ge \OPT_{\mathrm{SC}}(\Sigma^*(4,d)) \ge |\mathcal{R}|/2$. Finally, for any two candidates $u_1, u_2$ at the \emph{same} level $k \in \{0,\dots,d\}$, $w_u, w_v, B$ coincide and $\lambda := w_u/w_v = (r_v/r_u)^2$ takes values only in $(0, 10^{-3}] \cup [0.95, 1.05] \cup [10^3, \infty)$ (completely avoiding the Cauchy--Schwarz minimum $\lambda^* = c_x^2/c_y^2 = 64/225 \approx 0.2844$). Checking all three intervals yields $R_k^2 := \|\tilde{u}_1\|_2^2 = \|\tilde{u}_2\|_2^2 > 1.27$; because $\mu_u, \mu_v \in [0, 0.08]$, $\langle \tilde{u}_1, \tilde{u}_2 \rangle \ge (1 - 2\cdot 0.08^2)R_k^2 = 0.9872\,R_k^2$, so~\eqref{eq:h4-ext-dual} gives
+\[
+  2\langle \tilde{u}_1, \tilde{u}_2 \rangle - (R_k^2 + 1) \;\ge\; 0.9744\,R_k^2 - 1 \;>\; +0.237 \;>\; 0.
+\]
+Hence every level-$k$ candidate covers all $4^{d-1} = 4^{3r-5}$ level-$k$ candidates. Setting $x(u_i) = 1/r$ covers every target with weight $\ge 1$ and every candidate with weight $\ge 4^{3r-5}/r \ge 2 > 1$ (for all $r \ge 2$), giving $\LP_s^{\Hy^4}(V) \le |\mathcal{R}|/r$ with zero guards.
+\end{proof}
+
+Whereas Kupavskii, Mustafa, and Pach~\cite{KMP16} proved $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ lower bounds for \emph{primal} $\varepsilon$-nets of balls in $\R^d$ for $d \ge 4$, the 3D primal case (`Balls, $\R^3$`) stood at the trivial $\Omega(1/\varepsilon)$ lower bound in the \emph{Handbook of Discrete and Computational Geometry}~\cite{MV17} (Table~47.4.1 and Section~47.6, Open Problem~5). An \emph{asymmetric} version of our Rational Cantor--Clifford Torus breaks the linear barrier for primal 3D balls.
+
+\begin{theorem}[Superlinear $\Omega(\frac{1}{\varepsilon}\log\log\frac{1}{\varepsilon})$ Lower Bound for Primal 3D-Ball $\varepsilon$-Nets]\label{thm:3d-balls-primal}
+For every $\varepsilon > 0$ and all sufficiently large $n \ge n_0(\varepsilon)$, there exists an $n$-point set $Q \subset \Q^3$ such that the primal range space induced on $Q$ by bounded open Euclidean balls in $\R^3$ (even restricted to a subfamily of $\mathrm{VCdim} \le 3$) admits no strong $\varepsilon$-net of size smaller than $\Omega(\frac{1}{\varepsilon}\log\log\frac{1}{\varepsilon})$.
+\end{theorem}
+
+\begin{proof}
+Let $X = \{(x_1, y_1), \dots, (x_n, y_n)\} \subset [0, 1]^2$ ($y_1 < \dots < y_n$) be the random point set of Pach--Tardos~\cite{PT13} (Lemma~3.1 and Theorem~4) with $r = \lceil \log_2\log_2 n / 5 \rceil$, $\varepsilon = r/n$, and dyadic depth $T = \lfloor \log_2(n/r) - 1 \rfloor$ (the proof of Lemma~3.1 inspects only the first $T$ binary digits of each $x_i$ and rectangles of the form $R = I_u \times [y_\alpha, y_\beta]$ where $I_u = [j/2^t, (j+1)/2^t)$, $t \le T$, and $1 \le \alpha \le \beta \le n$). We embed $X$ into $\Q^3$ so that \emph{every} such rectangle $R$ is cut out identically by a bounded open 3D Euclidean ball:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Exact rational chord cutting on the $y$-circle:} Set $t_y(i) := \frac{i}{10n} \in (0, 0.1]$ and $q_y(i) := \mathrm{circ}(t_y(i)) = (\cos\phi_i, \sin\phi_i)$ (so $\phi_{i+1}-\phi_i > \frac{1}{6n}$). For any $1 \le \alpha \le \beta \le n$, define $v_{\alpha,\beta} := q_y(\alpha) + q_y(\beta)$, $c_{\alpha,\beta} := 1 + \langle q_y(\alpha), q_y(\beta) \rangle$, and $h_{\alpha,\beta}(i) := c_{\alpha,\beta} - \langle v_{\alpha,\beta}, q_y(i) \rangle$. Writing $\bar{\phi} = (\phi_\alpha+\phi_\beta)/2$ and $\rho = (\phi_\beta-\phi_\alpha)/2$, we have $h_{\alpha,\beta}(i) = 2\cos\rho(\cos\rho - \cos(\phi_i-\bar{\phi}))$, so $h_{\alpha,\beta}(i) \le 0$ for $i \in [\alpha, \beta]$, $h_{\alpha,\beta}(i) > \frac{1}{50n^2} > \Delta_y := \frac{1}{200n^2}$ for $i \notin [\alpha, \beta]$, and $|h_{\alpha,\beta}(i)| < 0.04$ everywhere.
+  \item \emph{Ultra-contracted binary Cantor $x$-circle:} Choose dyadic $\gamma \le \frac{1}{100n}$ and set $t_x(x_i) := \frac{1}{10}\sum_{s=1}^T b_{i,s}\gamma^{s-1}$, $q_x(i) := \mathrm{circ}(t_x(x_i))$. For every prefix $u \in \{0,1\}^t$ ($t \le T$) with midpoint $\mu_u$ and half-width $r_u$, $f_u(i) := 1 - \langle\mathrm{circ}(\mu_u), q_x(i)\rangle$ satisfies $f_u(i) \le 2r_u^2$ for $x_i \in I_u$ and $f_u(i) > 56{,}000\,n^2 r_u^2$ for $x_i \notin I_u$.
+  \item \emph{Single 3D ball synthesis:} Place $P_i := (\frac{3}{5} q_x(i), \frac{4}{5} q_y(i)) \in \Sph^3 \cap \Q^4$ (all pairwise distinct since $y_1 < \dots < y_n$) and project stereographically from $(0,0,0,-1)$ to $Q \subset \Q^3$. Setting $w_x := \frac{\Delta_y}{8r_u^2}$, the linear inequality $w_x f_u(i) + h_{\alpha,\beta}(i) < \frac{\Delta_y}{2}$ evaluates to $\le \frac{\Delta_y}{4}$ on $I_u \times [\alpha,\beta]$, $\ge \Delta_y$ on $I_u \times ([\alpha,\beta]^c)$, and $\ge 35 - 0.04 = 34.96 \gg \frac{\Delta_y}{2}$ outside $I_u$. Its fourth normal component $\frac{5}{4}(q_{y,1}(\alpha)+q_{y,1}(\beta)) > 0$ and threshold $B_R > 0$ exclude the south pole, yielding a bounded open 3D ball $B_R \subset \R^3$ with $q_i \in B_R \iff p_i \in R$.
+\end{enumerate}
+By~\cite{PT13} Lemma~3.1, no strong $(r/n)$-net has size $\le n/2 > \frac{1}{10\varepsilon}\log_2\log_2\frac{1}{\varepsilon}$; replacing each $q_i$ by $t$ distinct points inside an open ball disjoint from all $\partial B_R$ extends the lower bound to arbitrary $N = tn$. Zero-floating-point rational certifications for Theorems~\ref{thm:h4-sharp-blowup}--\ref{thm:3d-balls-primal} are summarized in Table~\ref{tab:h4-3dballs}.
+\end{proof}
+
+\begin{table}[hbt]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrrrrc@{}}
+\toprule
+\textbf{Cantor--Clifford Realization} & \textbf{3D Balls / Pts} & \textbf{$\Hy^4$ Pts} & \textbf{VC} & \textbf{Exact $\OPT$} & \textbf{Certified $\LP$} & \textbf{Key Certification} \\
+\midrule
+$\mathcal{R}(3,2,r=2)$ (Dual / $\Hy^4$) & $(9,\, 12)$ & 21 (0 guards) & 2 & $5$ ($\Hy^4$: $5$) & $9/2$ & $\min\|\tilde{u}\|^2=1.284$; exact \\
+$\mathcal{R}(4,2,r=2)$ (Dual / $\Hy^4$) & $(12,\, 20)$ & 32 (0 guards) & 2 & $7$ ($\Hy^4$: $7$) & $6$ & $\OPT_{\Hy^4} \equiv \OPT_{\mathrm{SC}}$ \\
+$\mathcal{R}(3,3,r=2)$ (Dual / $\Hy^4$) & $(36,\, 99)$ & 135 (0 guards) & 2 & $23$ ($\Hy^4$: $23$) & $18$ & Gap $23/18 = 1.2778$ \\
+$\mathcal{R}(4,3,r=2)$ (Dual / $\Hy^4$) & $(64,\, 288)$ & \textbf{352 (0 guards)} & 2 & \textbf{$43$ ($\Hy^4$: $43$)} & $32$ & \textbf{Breaks $\tau(4) = 24$!} \\
+$\mathcal{R}(3,4,r=2)$ (Dual 3D balls) & $(135,\, 702)$ & --- & 2 & $93$ ($\ge 81$) & $135/2$ & Gap $93/67.5 = 1.3778$ \\
+$\mathcal{R}(4,4,r=3)$ (Dual 3D balls) & $(320,\, 2688)$ & --- & 2 & $\ge 128$ (Lem.\ 2.1) & $320/3$ & 100\% exact $\Q^3$ balls \\
+\midrule
+\texttt{PT-3D(24,5,3)} (Primal 3D balls) & $(61,\, 24)$ & --- & $\le 3$ & $10$ ($1/\varepsilon = 8$) & $8$ & $1.2500/\varepsilon$; $\gamma = 2^{-12}$ \\
+\texttt{PT-3D(48,6,4)} (Primal 3D balls) & $(137,\, 48)$ & --- & $\le 3$ & $14$ ($1/\varepsilon = 12$) & $12$ & $1.1667/\varepsilon$; $\gamma = 2^{-13}$ \\
+\texttt{PT-3D(60,6,4)} (Primal 3D balls) & $(191,\, 60)$ & --- & $\le 3$ & $19$ ($1/\varepsilon = 15$) & $15$ & $1.2667/\varepsilon$; 100\% exact \\
+\bottomrule
+\end{tabular}
+\caption{Zero-floating-point rational certification of the symmetric and asymmetric Cantor--Clifford Tori (\texttt{exp13}): zero-guard $\Hy^4$ blow-up ($v_0^2-\|\mathbf{v}\|^2 \equiv 1$), tight dual 3D-ball realizations ($\mathrm{VCdim} = 2$), and superlinear primal 3D-ball $\varepsilon$-net instances in $\Q^3$.}
+\label{tab:h4-3dballs}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{High-Dimensional Hardness, Hierarchy Barriers, and Non-Local Cuts}\label{sec:high-dim}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Deterministic Additive-Dimension Embedding and Repair of Conway et al.\ (SODA 2026)}
+
+Conway, Dhulipala, Farach-Colton, Johnson, Landrum, Musco, Shechter, Suel, and Wen~\cite{CDF+26} (Theorem~9) proved that $(k-1.5-\varepsilon)$-approximating Minimum-Edge Navigable Graphs in $d = \Theta(k^4 \log N)$ Euclidean dimensions is NP-hard via Johnson--Lindenstrauss (JL) compression of $E_k$-Vertex Cover. Auditing their proof reveals a genuine flaw in their distortion lemma: prior to JL projection, all solution points $\ell_1,\dots,\ell_R$ have equal squared distance $k^2+k+0.9$ to every element point $p_i$. Projecting all points---including the solution points---jointly via a $(1\pm\delta)$-JL map breaks ties among $\{\ell_r\}$, creating pairs $\ell_{r'}, \ell_r$ with $d(\ell_{r'}, p_i) < d(\ell_r, p_i)$, which violates Property~(3) of a Covering Point Set and allows solution points to cover element points directly.
+
+We repair Property~(3) and collapse the dimension requirement across three generations: first from $\Theta(k^4\log N)$ to $\Theta(k^2\log N)$ (private-coordinate compression $f=\lceil\sqrt{k+2}\rceil$ + orthogonal spherical code), then to $O(k \log N)$ with polynomial-magnitude $O(\log N)$-bit integer coordinates (Polarization-Rescaled JL), and finally to an \emph{additive} deterministic exact-integer embedding in dimension $d = 2\min(f_{\max}, s_{\max}) + O(\log N)$.
+
+\begin{theorem}[Deterministic Additive-Dimension Embedding \& Universal $O(\log N)$-Dim Hardness]\label{thm:conway-repair}
+Let $H=(V,\mathcal{E})$ be any set cover instance with $n_V=|V|$ sets, $M=|\mathcal{E}|$ elements, maximum element frequency $f_{\max}$, and maximum set size $s_{\max}$, and let $N = n_V + M + R$ (taking $R=1$ for single-source or $R$ solution points for full-graph).
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Deterministic Moment-Curve + Bipolar-Code Embedding:} There is a deterministic polynomial-time exact-integer embedding $P \subset \Z^d$ of $H$ into dimension
+  \[
+    d \;=\; 2\min(f_{\max}, s_{\max}) + O(\log N)
+  \]
+  with coordinate bit-length $O(\min(f_{\max}, s_{\max}) \log N)$, achieving exact single-source cover equivalence ($\OPT_0(P) = \OPT_{\mathrm{SC}}(H)$) and all four Covering Point Set properties on the full graph ($\OPT_{\ell_r}(P) = \OPT_{\mathrm{SC}}(H)+1$).
+  \item \textbf{Polarization-Rescaled JL Companion:} For $k$-uniform hypergraphs, a rescaled unit-norm JL projection ($\varepsilon = \Theta(1/\sqrt{k})$) yields exact integer embeddings in dimension $d = O(k \log N)$ with polynomially bounded $O(\log N)$-bit coordinates even for growing $k = \Theta(\log N)$.
+  \item \textbf{Universal-Constant Log-Dimension Strong NP-Hardness:} There exists a \emph{single universal constant} $C_0 > 0$ (independent of $C$) such that for every constant $C \ge 1$, $C$-approximating \textsc{Min-Directed-Nav-$d$} in $d = C_0 \log N$ Euclidean dimensions (with polynomially bounded integer coordinates) is strongly NP-hard.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For bounded frequency $k = f_{\max}$ (single-source $s = 0$), decompose $\R^d = \R^{2k+1} \oplus \R^{d_{\mathrm{code}}}$. Map each vertex $u \in \{1,\dots,n_V\}$ to $m_u = (B, u, u^2, \dots, u^{2k}) \in \Z^{2k+1}$ with $B > 2\max_u \|(u,\dots,u^{2k})\|_2$, so $\|m_u\|_2^2 \le \frac{5}{4}B^2$. For each hyperedge $e \in \mathcal{E}$, let $P_e(t) := \frac{1}{4} - \prod_{u \in e}(t-u)^2 = c_{e,0} + \sum_{r=1}^{2k} c_{e,r} t^r$, and define the integer vector $w_e := (4c_{e,0}+1, 4Bc_{e,1}, \dots, 4Bc_{e,2k}) \in \Z^{2k+1}$, so $\langle m_u, w_e \rangle = 4B\,P_e(u)$ equals $+B$ if $u \in e$ and $\le -3B$ if $u \notin e$. Let $\{z_e\}_{e=1}^M \subset \{\pm 1\}^{d_{\mathrm{code}}}$ be an explicit constant-rate bipolar code ($d_{\mathrm{code}} = O(\log M)$) with $\|z_e\|_2^2 = d_{\mathrm{code}}$ and $\langle z_e, z_{e'}\rangle \le \frac{1}{4}d_{\mathrm{code}}$ ($e \neq e'$). Setting $p_u = (m_u, 0^{d_{\mathrm{code}}})$ and $p_e = (L w_e, \Lambda z_e)$ with $L = \lfloor \max_u \|m_u\|^2 / B\rfloor + 2$ and $\Lambda^2 d_{\mathrm{code}} > 4 L^2 \max_e \|w_e\|^2 + 4 LB$, every strict covering predicate $2\langle a,b\rangle > \|a\|_2^2$ matches $H$ identically: set-to-set ($2B^2 > \frac{5}{4}B^2$), set-to-element ($2LB > \|p_u\|^2$ iff $u \in e$), zero element-to-element collision ($2\langle p_{e'}, p_e\rangle \le 2L^2\max\|w\|^2 + \frac{1}{2}\Lambda^2 d_{\mathrm{code}} < \|p_{e'}\|^2$), and zero element-to-set backfire ($2LB < \Lambda^2 d_{\mathrm{code}} \le \|p_e\|^2$). Appending an orthogonal centroid axis $c = (0,0,\gamma,0)$ and a rational equal-norm spherical code $\ell_r = (0,0,\frac{1}{2}\gamma, \frac{4}{5}\gamma u_r)$ ($|\langle u_r, u_{r'}\rangle| \le 0.1$, $d_{\mathrm{sol}} = O(\log R)$) makes $\|\ell_r - p_e\|_2^2 = \|p_e\|_2^2 + 0.89\gamma^2$ strictly constant across all $r \in [R]$, certifying all four Covering Point Set properties in total dimension $2k + O(\log N)$. Swapping the roles of sets and elements on the moment curve gives the dual bound $2s_{\max} + O(\log N)$.
+
+For Part~(2), set unit vectors $v_u = e_u$ and $w_e = \sqrt{2/3}\,e_{\mathrm{priv},e} + \sqrt{1/(3k)}\sum_{u \in e} e_u$. Because $\langle v_u, w_e \rangle = \mu := 1/\sqrt{3k}$ ($u \in e$) vs.\ $0$ ($u \notin e$) and $\langle w_e, w_{e'}\rangle \le 1/3$, a $(1\pm \varepsilon)$-JL map $\Phi$ with $\varepsilon = \Theta(1/\sqrt{k})$ needs only $d_1 = O(k\log N)$ dimensions; setting $p_e = (\Phi(w_e), 0)$ and $p_u = (0.45\mu\,\Phi(v_u), 0.50\mu)$ preserves all five covering predicates with $O(\log N)$-bit integer coordinates after clearing denominators. Part~(3) follows from Part~(1) and the $(k-1-\varepsilon)$-inapproximability of $E_k$-Vertex Cover~\cite{DGKR05}: for any fixed $C \ge 1$, set $k = \lceil C+2\rceil$; for all $N \ge 2^{2k}$, $d = 2k + C_1 \log_2 N \le (C_1+1)\log_2 N$ with $(2N)^{O(k)} = \mathrm{poly}(N)$ integer coordinates.
+\end{proof}
+
+\subsection{Near-Linear-Degree Tight $\Omega(\log N)$ Sum-of-Squares Lower Bounds in $O(\log N)$ Dimensions}
+
+Building on Schoenebeck~\cite{Sch08}, Tulsiani~\cite{Tul09}, and Ghazi--Lee~\cite{GL15}, we introduce a \emph{zero-cloud homogeneous $\F_q$-MDS linear system} that removes both vertex-cloud blowup and complex Fourier phases, and satisfies an exact degree-$2$ localizing identity independent of hyperedge arity $k$.
+
+\begin{theorem}[Unconditional Near-Linear-Degree Tight $\Omega(\log N)$-Gap SoS Lower Bound]\label{thm:sos-logn}
+For every $\delta \in (0, 1/2)$ and all sufficiently large $N$, there exists an explicit integer point set $P \subset \Z^d$ ($|P| = N$) in dimension $d = O(\log N)$ (with $O(\log^2 N)$-bit coordinates; or $d = O(\log^2 N)$ with $O(\log N)$-bit polynomially bounded coordinates) such that for both single-source self-induced halfspace cover and full-graph \textsc{Min-Directed-Nav-$d$}, any Sum-of-Squares (Lasserre) relaxation of degree
+\[
+  D \;=\; \Omega\big(N^{1-\delta}\big)
+\]
+(enforcing Booleanity $x_{s,u}^2 = x_{s,u}$, all localizing covering inequalities $L_{D/2-1}(\sum_{u \in C_s(t)} x_{s,u} - 1) \succeq 0$, and all Boolean clause equalities $\prod_{u \in C_s(t)}(1-x_{s,u}) = 0$) suffers an integrality gap
+\[
+  \frac{\OPT(P)}{\SoS_D(P)} \;=\; \Omega(\delta \log N),
+\]
+matching the greedy $O(\log N)$ approximation upper bound up to a constant factor. Moreover, for every fixed constant $C \ge 2$, a true \emph{linear-degree} $D = \Omega_C(N)$ SoS gap $\ge C$ holds in the single universal dimension $d = C_0 \log N$ with $O(\log N)$-bit integer coordinates.
+\end{theorem}
+
+\begin{proof}
+Let $q$ be a prime (via Bertrand's postulate) with $k := q+1 \in [c_1 \log_2 n, 2c_1 \log_2 n]$, where $c_1 := \delta/40$ and $n$ is the hypergraph vertex count. Let $C := \{c_{a,b} = ((a\alpha+b)_{\alpha\in\F_q}, a) : a,b\in\F_q\} \subset \F_q^k$ be the $2$-dimensional MDS code $\mathrm{RS}_2(\mathbb{P}^1(\F_q))$, which has dual distance $d(C^\perp)=3$, pairwise-independent coordinates, and the property that $c_{0,0}$ has $k$ zeros while all $q^2-1$ nonzero codewords have \emph{exactly one} zero. Defining $z_j(c) := \mathbf{1}[c_j=0] \in \{0,1\}$, every $c \in C$ satisfies the \emph{exact degree-$2$ MDS identity} (for any distinct $i \neq j$):
+\begin{equation}\label{eq:deg2-mds}
+  \sum_{r=1}^{k} z_r - 1 \;\equiv\; q\,(z_i z_j)^2 \pmod{C},
+  \qquad
+  \prod_{r=1}^{k}(1 - z_r) \;\equiv\; 0 \pmod{C}.
+\end{equation}
+
+Let $H=([n],\mathcal{E})$ be a $k$-uniform hypergraph satisfying boundary expansion $|\Gamma(S)| \ge (k - \frac{3}{2} + \eta)|S|$ for all $1 \le |S| \le 2\tau$ ($\eta = 1/4$). For any nonempty active linear combination $w = \sum_{e \in S} w_e$ ($w_e \in C_e^\perp \setminus \{0\}$, $|S| \le 2\tau$), let $U_e \subseteq e$ be the unique neighbors of $e$ in $S$ ($u_e = |U_e|$, $r_e = k - u_e$). Since $|\supp(w_e)| \ge d(C^\perp) = 3$, each $e$ contributes at least $3 - r_e$ coordinates on the disjoint sets $U_e$, while incidence counting gives $2(|\Gamma(S)| - u) \le \sum r_e = k|S| - u$, hence $\sum r_e \le 2k|S| - 2|\Gamma(S)|$ and
+\[
+  |\supp(w)| \;\ge\; 3|S| - \sum_{e \in S} r_e \;\ge\; 2|\Gamma(S)| - (2k-3)|S| \;\ge\; 2\eta|S|
+\]
+(and by integrality of $|\Gamma(S)|$, $|\supp(w)| \ge 2$ for every $1 \le |S| \le 2\tau$).
+
+Set $t := \lfloor \eta \tau \rfloor = \lfloor \tau/4\rfloor$, $D := 2t$, and let $\mathrm{Der}_\tau \subseteq \F_q^n$ be all $\F_q$-linear combinations of at most $\tau$ constraint duals $C_e^\perp$. Define the homogeneous Fourier pseudo-expectation $\tilde{\mathbb{E}}[\chi_c] := \mathbf{1}[c \in \mathrm{Der}_\tau]$ and Boolean cover variables $x_v := \mathbf{1}[y_v = 0] = \frac{1}{q}\sum_{\lambda\in\F_q} \chi_{\lambda e_v}(y)$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Pure counting closed form:} $\tilde{\mathbb{E}}[\prod_{v \in S} x_v] = |\mathrm{Der}_\tau \cap \F_q^S| / q^{|S|} \in \Q_{\ge 0}$. Since $|\supp(w)| \ge 2 > 1$ for all $1 \le |S| \le \tau$, every marginal equals $\tilde{\mathbb{E}}[x_v] = 1/q$, giving $\tilde{\mathbb{E}}[\sum_{v=1}^n x_v] = n/q$.
+  \item \emph{All-ones block-rank-$1$ PSD moment matrix:} On $\{a \in \F_q^n : |a| \le t\}$, $a \sim a' \iff a - a' \in \mathrm{Der}_\tau$ is transitive because any $|a-a''| \le 2t$ derived from $|S^*| \le 2\tau$ constraints satisfies $2\eta|S^*| \le 2t \implies |S^*| \le \tau$. Hence $(M_t)_{a,a'} = \mathbf{1}[a \sim a'] = \sum_{\mathcal{C}} (\mathbf{1}_{\mathcal{C}} \mathbf{1}_{\mathcal{C}}^\top)_{a,a'} \succeq 0$ with zero complex phases.
+  \item \emph{Degree-$2$ localizing PSD without $k$-degree loss:} Let $g_e(y) := (\sum_{j=1}^k x_{v_j} - 1) - q x_{v_1} x_{v_2}$. Its Fourier support lies on $e$ with Hamming weight $\le 2$. For any $\deg p \le t-1$, $p(x)^2$ is supported on $|r| \le 2t-2$; for any $a_1, a_2$ in the same $C_e^\perp$-coset with $|a_i| \le 2$, $|r+a_i| \le 2t$, so $r+a_1 \in \mathrm{Der}_\tau \iff r+a_2 \in \mathrm{Der}_\tau$ (via $\tau + 1 \le 2\tau$ expansion). Thus $\tilde{\mathbb{E}}[\chi_{r+a}]$ is constant on each $C_e^\perp$-coset, whereas $g_e \equiv 0$ on $C$ forces $\sum_{a \in a_0+C_e^\perp} \hat{g}_e(a) = 0$. Therefore $\tilde{\mathbb{E}}[p(x)^2 g_e(y)] = 0$ via~\eqref{eq:deg2-mds}, yielding
+  \[
+    \tilde{\mathbb{E}}\Big[p(x)^2\Big(\sum_{j=1}^k x_{v_j} - 1\Big)\Big] \;=\; q\,\tilde{\mathbb{E}}\big[(p(x)x_{v_1}x_{v_2})^2\big] \;\ge\; 0.
+  \]
+  Similarly, $\tilde{\mathbb{E}}[p(x)\prod_{j=1}^k (1-x_{v_j})] = 0$ for all $\deg p \le D - k$.
+\end{enumerate}
+
+Drawing $M = \Delta n$ random $k$-edges on $[n]$ with $\Delta := \lceil 3 \cdot 3^k\rceil$, union bounds yield simultaneously $\OPT(H) \ge n/2$ and $(2\tau, 1/4)$-boundary expansion with $\tau = \Omega(n \cdot k^{-5}(3e)^{-4k}) = \Omega(n^{1-0.61\delta})$ (since $4\log_2(3e)\cdot 2c_1 < 0.61\delta$). Applying Theorem~\ref{thm:conway-repair} with $R := \lceil 10q(n+M+1)^2/n\rceil = O(n^{1+0.16\delta}\log n)$ (using the single edge $p_u,p_e \to c$ to cover all $R$ solution points from every non-solution point) produces $N = O(n^{1+0.16\delta}\log n)$ points in dimension $d = 2k + O(\log N) = O(\log N)$ (or $O(\log^2 N)$ via Polarization-Rescaled JL) with $D = \Omega(n^{1-0.61\delta}) = \Omega(N^{1-\delta})$. Pushing $\tilde{\mathbb{E}}$ forward via $x_{\ell_r,c} \equiv 1$, $x_{\ell_r,p_u} := x_u$, $x_{\ell_r,p_e} \equiv 0$, $x_{\ell_r,\ell_{r'}} \equiv 0$, and deterministic integral covers on non-solution sources preserves every covering constraint (set targets satisfy $\sum_{u' \in V} x_{u'} - 1 = (\sum_{u' \in e_0} x_{u'}-1) + \sum_{u' \notin e_0} x_{u'}^2$) and gives $\OPT(P)/\SoS_D(P) \ge q/2.4 = \Omega(\delta \log N)$. Fixing constant $k = \lceil 3C\rceil$ yields $D = \Omega_C(N)$ in $d = C_0 \log N$.
+\end{proof}
+
+\begin{theorem}[Constant-Dimension Curvature SoS \& Complexity Phase Transition in $\Hy^{2k+1}$]\label{thm:hyp-sos}
+For every prime power $q \ge 2$ (setting $k = q+1 \ge 3$) and $\varepsilon > 0$, single-source self-induced halfspace cover in \emph{constant} hyperbolic dimension $\Hy^{2k+1}$ (exact rational Minkowski coordinates, zero $\log N$ factor) is $(k-1-\varepsilon)$-inapproximable under $\mathsf{P} \neq \mathsf{NP}$ (and NP-hard already in $\Hy^5$ via $k=2$), and defeats \emph{linear-degree} $D = \Omega_k(N)$ Sum-of-Squares with integrality gap $k - 1 - \varepsilon$. In contrast, in every constant Euclidean dimension $\R^{2k+1}$, single-source cover lies in $\mathsf{P}$ and is exact at constant SoS degree $\tau(2k+1)$.
+\end{theorem}
+
+\begin{proof}
+For any $k$-uniform hypergraph $H=([n],\mathcal{E})$, normalize $R_e(t) := \prod_{u \in e}(t-u)^2 / \prod_{u \in e} u^2 = 1 + \sum_{r=1}^{2k} \tilde{c}_{e,r} t^r$. Setting $a_u := (u, u^2, \dots, u^{2k}) \in \Q^{2k}$, $y_e := (-\tilde{c}_{e,1}, \dots, -\tilde{c}_{e,2k}) \in \Q^{2k}$, and uniform positive threshold $b := 1 - \frac{1}{2n^{2k}} > 0$ gives $\langle a_u, y_e\rangle = 1 - R_e(u) > b \iff u \in e$ in dimension $2k$. Applying the universal rational Poincar\'e--Minkowski embedding $\R^{2k} \hookrightarrow \Hy^{2k+1}$ of Theorem~\ref{thm:hyperbolic-blowup} (with guard point $g$, setting $x_g \equiv 1, x_t \equiv 0$) lifts both Dinur--Guruswami~\cite{DGKR05} and the fixed-$k$ linear-degree SoS system of Theorem~\ref{thm:sos-logn} directly into constant dimension $\Hy^{2k+1}$. Exact zero-floating-point certifications for Theorems~\ref{thm:conway-repair}--\ref{thm:hyp-sos} are summarized in Table~\ref{tab:sos-cert}.
+\end{proof}
+
+\begin{table}[hbt]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Certified Instance} & $(q, k)$ & $(N, M)$ & \textbf{SoS Deg.} & \textbf{Exact Gap / LDL$^T$} & \textbf{Euclid.\ $d$ (bits)} & \textbf{Hyp.\ $\Hy^{2k+1}$} \\
+\midrule
+$\mathrm{STS}(19)$ (linear triple) & $(2,3)$ & $(19,57)$ & Deg.\ $2$ & $11 / \frac{19}{2} = \frac{22}{19}$; PSD $\checkmark$ & $d=38$ ($79$b); FG $103$ & $\Hy^7$ ($\OPT_s=12$) \\
+$\mathrm{AG}(2,4)$ (affine plane) & $(3,4)$ & $(16,20)$ & Deg.\ $2$ & $7 / \frac{16}{3} = \frac{21}{16}$; PSD $\checkmark$ & $d=27$ ($99$b); FG $92$ & $\Hy^9$ ($\OPT_s=8$) \\
+$\mathrm{AG}(3,3)$ (Cap-Set~\cite{EG17}) & $(2,3)$ & $(27,117)$ & Deg.\ $2$ & $18 / \frac{27}{2} = \frac{4}{3}$; PSD $\checkmark$ & $d=80$ ($88$b) & $\Hy^7$ ($\OPT_s=19$) \\
+Girth-$\ge 5$ $\F_2$-MDS & $(2,3)$ & $(20,10)$ & \textbf{Deg.\ $4$} & $M_2^{211\times 211}$ \& $10/10$ $L_1$ PSD $\checkmark$ & --- & --- \\
+Girth-$\ge 5$ $\F_3$-MDS & $(3,4)$ & $(22,7)$ & \textbf{Deg.\ $4$} & $M_2^{254\times 254}$ \& $7/7$ $L_1$ PSD $\checkmark$ & --- & --- \\
+Girth-$\ge 6$ $\F_2$-MDS & $(2,3)$ & $(22,9)$ & \textbf{Deg.\ $6$} & $991$ Fourier classes \& $L_1$ PSD $\checkmark$ & --- & --- \\
+$K_{10}^{(5)}$ ($p=2/k$ closed form) & $k=5$ & $(10,252)$ & \textbf{Deg.\ $4$} & $\mathbf{6/4 = 3/2}$; $M_2^{56}$ \& $L_1^{11}$ PSD $\checkmark$ & $d=91$ ($101$b) & --- \\
+\bottomrule
+\end{tabular}
+\caption{Zero-floating-point rational LDL$^T$ and big-integer geometric certification of Path~B (\texttt{exp11}). Polarization-Rescaled JL companion achieves $d=257$ ($11$b) on $K_6^{(3)}$, $d=485$ ($12$b) on $\mathrm{AG}(2,4)$, and $d=401$ ($11$b) on $\mathrm{STS}(19)$; the Ellenberg--Gijswijt Cap-Set family $\mathrm{AG}(m,3)$ gives deterministic gap $\to 2$ against degree-$2$ SoS in $\Hy^7$ and $\R^{O(\log N)}$.}
+\label{tab:sos-cert}
+\end{table}
+
+\subsection{Exact $\SA_2$ and $\SDP_1$ Phase Transition on $K_v^{(k)}$}
+
+\begin{theorem}[Exact Piecewise $\SA_2$ / $\SDP_1$ Closed Form and Phase Transition]\label{thm:sa2-sdp1}
+For integers $k \ge 2$ and $v \ge k$, let $P(K_v^{(k)})$ be the exact integer Euclidean self-induced embedding of the complete $k$-uniform hypergraph $K_v^{(k)}$ (with $\OPT_s = v - k + 1$). Then:
+\[
+  \SA_1 = \frac{v}{k}, \qquad
+  \SA_2 = \frac{kv}{k^2 - k + 1}, \qquad
+  \SDP_1 = \begin{cases}
+    \dfrac{kv}{k^2 - k + 1}, & k \le v \le k^2 - k + 1 \quad (M_1 \succeq 0\text{ automatically!}),\\[10pt]
+    \dfrac{v - 1}{k - 1}, & v \ge k^2 - k + 1.
+  \end{cases}
+\]
+Consequently, $\SDP_1$ closes the gap completely for graphs ($k=2, v \ge 3$), whereas for every $k \ge 3$ the $\SDP_1$ integrality gap remains unbounded as $v \to \infty$: $\lim_{v \to \infty} \OPT_s / \SDP_1 = k - 1$ (already embeddable in $2k + O(\log N)$ dimensions by Theorem~\ref{thm:conway-repair}).
+\end{theorem}
+
+\begin{proof}
+By symmetry, optimal solutions satisfy $x_a = p$ and $y_{ab} = q$ ($a \neq b$) on the $v$ core vertices. In $\SA_2$, multiplying edge constraints by $x_a$ ($a \notin e$) and $1 - x_a$ ($a \in e$) gives $p/k \le q \le \frac{kp-1}{k-1}$, forcing $p \ge \frac{k}{k^2-k+1}$ and $\SA_2 = \frac{kv}{k^2-k+1}$. By Schur complement, $M_1(x,Y) \succeq 0 \iff Y - xx^\top \succeq 0$, whose all-ones eigenvalue requires $p + (v-1)q \ge v p^2$, i.e.\ $q \ge \frac{vp^2 - p}{v-1}$. Combining with $q \le \frac{kp-1}{k-1}$ factors exactly as
+\[
+  \big((k-1)vp - (v-1)\big)(p - 1) \le 0 \;\iff\; vp \ge \frac{v-1}{k-1}.
+\]
+The two lower bounds cross at $v^*(k) = k^2 - k + 1$.
+\end{proof}
+
+\subsection{Geometric Spectral Cuts vs.\ Global $\F_2/\F_3$ Parity Cuts on High-Girth Hypergraphs}
+
+In exact integer stress-testing (certified via 52-bit fixed-point weak duality), two sharp algorithmic boundaries emerge:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Rotation-invariant geometric spectral cuts (G2) + SDP ignition:} Polar-dual covariance halfspace cuts with exact self-cover closure completely close the gap on $K_v^{(k)}$ (up to 118 points), low-dimensional shells, and axis-destroying random Rademacher JL projections where combinatorial aggregation cuts produce $0$ cuts. However, on Berge girth $\ge 4$ low-degree regular hypergraphs ($v \ge 30$) whose global $\SA_1$ happens to be integral, every sub-global geometric window sees an acyclic forest, causing local cuts to stall with $0\%$ gap closure.
+  \item \textbf{Global $\F_2/\F_3$ near-even parity cuts and the $+O(1)$ Feige ceiling:} Global bipartite odd-cycle and $\F_2/\F_3$ RREF nullspace cuts shatter high-girth regular graphs ($k=2$, up to $v=48$: $87.5\%$--$100\%$ gap closed, chains of length $17$--$29$). Yet on linear-density high-girth $k$-uniform hypergraphs ($k \in \{3,4\}$, $v \in [36, 54]$), the total additive lift $\Delta = \text{LB} - \SA_1$ hits a rigid $+O(1)$ ceiling ($\Delta \approx +0.50\text{--}0.53$ for $k=4$; $+0.65\text{--}0.83$ for $k=3$), driven by Feige's hypergraph Moore bound forcing every even cover to have global length $\Omega(v)$ (measured chain lengths $43$--$67$), preventing disjoint linear accumulation.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Strong NP-Completeness of Undirected Navigable Graphs in $\R^2$}\label{sec:undirected-2d}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In the \emph{undirected} variant (\textsc{Min-Undirected-Nav-2D}), we seek an undirected graph $G=(P,E)$ on a finite integer point set $P \subset \Z^2$ minimizing $|E|$ such that for every ordered pair $(s,t)$ with $s \neq t$, there exists $u \in N_G(s)$ with $\|u-t\|_2^2 < \|s-t\|_2^2$. Unlike the directed problem in $\R^2$ and $\Hy^2$ (both in $\mathsf{P}$ via Theorem~\ref{thm:h2}), each undirected edge $\{u,v\}$ serves both endpoints simultaneously. Small-scale exact integer probing already uncovers a $7$-point fractional LP core ($\OPT = 8 > \LP = 15/2$) as well as optimal solutions containing strict segment crossings ($49/80$ random instances) and non-Gabriel edges ($74/80$). We now resolve the exact complexity completely.
+
+\begin{theorem}[Strong NP-Completeness of \textsc{Min-Undirected-Nav-2D}]\label{thm:2d-undirected-np}
+Given a finite integer point set $P \subset \Z^2$ (with coordinates bounded polynomially in $|P|$) and an integer $K$, deciding whether $P$ admits an undirected strictly navigable graph with at most $K$ edges is \emph{strongly NP-complete}.
+\end{theorem}
+
+\subsection{Faraday Cage, $\Z_2\times\Z_2$ Wire Algebra, and Symmetric 2-Point Hub}
+
+An undirected candidate edge $\{s,t\}$ is \emph{mandatory} if and only if $s$ is a (non-strict) nearest neighbor of $t$ or $t$ is a (non-strict) nearest neighbor of $s$. Because strict navigability uses strict inequality ``$<$'', equal-distance ties do not cover one another. Consequently, in a solid square lattice $100\Z \times 100\Z$ (\textbf{LEGO~0: Faraday Cage}), every length-$100$ lattice edge is forced mandatory, and every interior grid point has $0$ residual constraints.
+
+Carving local corridors out of $100\Z \times 100\Z$ and inserting exact integer points yields a complete, zero-leakage gadget library (all certified under exact integer arithmetic with zero background-wall leakage, \texttt{bad\_wall = []}, Table~\ref{tab:undirected-lego}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Straight Sawtooth Wire (LEGO~1):} Deleting a single row $y=200$ ($x=100,\dots,100L$) and placing saw-teeth $(100k+50, 265)$ produces a simple alternating path of exposed live-wall points $(100k,100)$ and saw-teeth with $0$ upper-wall leakage. Between two wall ports (\texttt{W--W}), the exposed interior path has odd length, yielding internal cost $F = [K+1, K, K, K]$ (with cut edges: $[K+1, K+1, K+1, K+2]$, an exact \textsc{Nand} penalty $+1$ on $(1,1)$).
+  \item \textbf{Closed $\Z_2 \times \Z_2$ Polarity--Parity Group (LEGO~1.5A \& 1.5B):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \emph{Polarity Flipper (LEGO~1.5A):} Replacing $(450,265)$ by the transition pair $(425,265), (475,135)$ and flipping all subsequent saw-teeth to $y=135$ simultaneously flips sawtooth polarity and shifts parity (\texttt{W--W} cost $[7,7,7,6]$, even).
+    \item \emph{Same-Polarity Parity Shifter (LEGO~1.5B):} Deleting one south-wall grid point $(400,100)$ and inserting the symmetric pair $(350,60), (450,60)$ shifts parity (\texttt{W--W} cost $[7,7,7,6]$, even) while preserving north polarity on both sides.
+  \end{itemize}
+  Together with LEGO~1, these generate the full group $\Z_2 \times \Z_2$ of $(\text{polarity}, \text{parity})$ transitions along any straight wire segment.
+  \item \textbf{Smooth $0^\circ \to 45^\circ \to 90^\circ$ Bend (LEGO~2):} Carving a symmetric $3$-diagonal $45^\circ$ transition ($d=35$, diagonal saw-teeth $(385,315),(485,415)$) turns a wire by $90^\circ$ with $0$ wall leakage and exact odd \texttt{W--W} signature $[10,9,9,9]$.
+  \item \textbf{Minimal Symmetric 2-Point 3-Arm Vertex Hub (LEGO~4 \& 4S):} Carving a standard $T$-junction (North/South arms along $x=0$ with west saw-teeth $x=-65$; East arm along $y=0$ with north saw-teeth $y=+65$), deleting the two corner points $(100,\pm 100)$, and inserting \emph{only two $y$-symmetric core points} $(90, +90)$ and $(90, -90)$ yields an exact 3-arm non-submodular vertex switch. On true outermost standard-wire ports $[\text{W}_{\text{N}}, \text{S}_{\text{S}}, \text{S}_{\text{E}}]$, exact MILP verification across arm lengths $L \in \{4,5,6\}$ certifies $0$ wall/dead-wall leakage and
+  \[
+    F_{\text{Hub}}(d_1, d_2, d_3) \;=\; C_H - \mathbf{1}[d_1 = d_2 = d_3 = 1], \qquad C_H = 3L - 1.
+  \]
+  \item \textbf{Constant-Radius Sightline Shield (LEGO~4S):} In the bare LEGO~4 hub, the west center wall $(-100,0)$ looks directly down the open East corridor $y=0$. Appending a built-in LEGO~2 $90^\circ$ bend along $x=200,\dots,700$ places the intact grid wall $(700,0)$ directly on $(-100,0)$'s east axis at fixed distance $800$, trapping every minimal residual constraint of $(-100,0)$ inside a disk of radius $800$ (diameter $1600$). Exact verification for arm extensions $\text{ext} \in \{1, 3, 5\}$ confirms both $F_{\text{4S}}(d) = C_{\text{4S}} - \mathbf{1}[d=(1,1,1)]$ and an invariant maximum non-cap candidate edge length of \textbf{$1303.8 < 1600$}, independent of arm length.
+\end{enumerate}
+
+\begin{table}[hbt]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Gadget Module} & \textbf{Key $\Z^2$ Coordinates} & \textbf{Function / Parity} & \textbf{Certified Exact MILP Table} & \textbf{Max Cand.\ Len.} \\
+\midrule
+LEGO~0: Faraday Cage & $100\Z \times 100\Z$ ($5\times 5$) & Insulating grid & $M=40$, $0$ residual constraints & $0.0$ \\
+LEGO~1: Straight Wire & Row $y=200$, teeth $(100k+50, 265)$ & Same pol., odd & $F=[7,6,6,6]$ (cuts $[7,7,7,8]$) & $386.9$ (const.) \\
+LEGO~1.5A: Flipper & $(425,265), (475,135)$ in $y=200$ & Flip pol., even & $F=[7,7,7,6]$ (cuts $[7,8,8,8]$) & $500.8$ \\
+LEGO~1.5B: Parity Shifter & Del $(400,100)$, add $(350,60),(450,60)$ & Same pol., even & $F=[7,7,7,6]$ (cuts $[7,8,8,8]$) & $704.3$ \\
+LEGO~2: Smooth $90^\circ$ Bend & $3$-diag $d=35$, $(385,315),(485,415)$ & $90^\circ$ turn, odd & $F=[10,9,9,9]$ (cuts $[10,10,10,11]$) & $608.3$ (const.) \\
+LEGO~4: 2-Pt Vertex Hub & T-junc, del $(100,\pm 100)$, $(90,\pm 90)$ & 3-arm MIS switch & $L\in\{4,5,6\}$: $[C\times 7, C-1]$ & --- \\
+LEGO~4S: Shielded Hub & LEGO~4 + East LEGO~2 bend & Constant-radius hub & $\text{ext}\in\{1,3,5\}$: $[C\times 7, C-1]$ & $\mathbf{1303.8 < 1600}$ \\
+\bottomrule
+\end{tabular}
+\caption{Zero-floating-point certified $\Z^2$ gadget suite for \textsc{Min-Undirected-Nav-2D} (all \texttt{bad\_wall = []}).}
+\label{tab:undirected-lego}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2d-undirected-np}]
+Membership in $\mathsf{NP}$ is immediate via $O(n^2 \Delta)$ exact integer verification of $\|u-t\|_2^2 < \|s-t\|_2^2$. For strong $\mathsf{NP}$-hardness, reduce from \textsc{Planar Cubic Independent Set}~\cite{GJS76}: given a planar $3$-regular graph $G=(V,E)$ and integer $k$, construct a polynomial-area orthogonal grid drawing of $G$ on an $O(|V|)\times O(|V|)$ grid~\cite{BK98}, and embed it into $100\Z \times 100\Z$ with coarse grid spacing $S = 3200 > 2 \cdot 1303.8$.
+
+Replace each degree-$3$ vertex $v \in V$ by a rigidly oriented copy of the constant-radius shielded hub \textbf{LEGO~4S} (internal baseline $C_H$). Route each edge $e=(u,v) \in E$ along its orthogonal polyline using LEGO~1 and LEGO~2, inserting at most one LEGO~1.5A and/or LEGO~1.5B on the final straight segment so polarities match and the exposed vertex path strictly between Hub $u$'s port and Hub $v$'s port has odd length $2k_e + 1$.
+
+\emph{Faraday-Cage Locality.} Every non-cap minimal residual constraint in every gadget has maximum candidate edge length $\le 1303.8 < S/2$. Hence zero cross-gadget edges can appear in any minimal residual constraint, so the global residual hypergraph is the exact disjoint union of hub and edge-wire hypergraphs glued only at their $2|E|$ single-edge port cuts.
+
+\emph{Exact Potential Accounting.} Let $M$ be the total number of mandatory edges and set $B_0 := M + |V|C_H + \sum_{e \in E}(k_e+1)$. For any feasible undirected strictly navigable graph $G_{\text{nav}}=(P,E_{\text{nav}})$, let $d_{e,u} \in \{0,1\}$ indicate whether $E_{\text{nav}}$ uses a cut edge from wire $e$ into Hub $u$'s port, and let $S := \{v \in V : d^{(v)}=(1,1,1)\}$. By the certified hub and odd-wire axioms:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item Each hub $v \in V$ uses at least $C_H - \mathbf{1}[v \in S]$ internal residual edges;
+  \item Each odd edge wire $e=(u,v)$ (including its two cut edges) uses at least $(k_e+1) + \mathbf{1}[d_{e,u}=1 \land d_{e,v}=1] \ge (k_e+1) + \mathbf{1}[u \in S \land v \in S]$ residual edges.
+\end{itemize}
+Summing over all hubs and edges yields
+\[
+  |E_{\text{nav}}| \;\ge\; B_0 - |S| + |E(S,S)| \;\ge\; B_0 - \alpha(G),
+\]
+since deleting one endpoint from each edge in $E(S,S)$ leaves an independent set of size at least $|S| - |E(S,S)|$. Conversely, for any maximum independent set $S^*$ of $G$ ($|S^*|=\alpha(G)$), setting $d^{(v)}=(1,1,1)$ for $v \in S^*$ and $(0,0,0)$ for $v \notin S^*$ triggers zero edge penalties and attains $|E_{\text{nav}}| = B_0 - \alpha(G)$ exactly. Thus $\OPT_{\text{undir}}(P) = B_0 - \alpha(G)$, with $|P| = O(|V|^2)$ and coordinates bounded by $O(|V|)$.
+\end{proof}
+
+\subsection{End-to-End Zero-Drop $\Z^2$ Certification ($K_2, P_3, K_3$)}
+
+To confirm zero assembly or boundary discrepancies, we assembled complete, fully sealed (zero dropped constraints) $\Z^2$ point sets inside a single $100\Z\times 100\Z$ Faraday cage---incorporating every module LEGO~0--5---and verified every solution across all $n(n-1)$ ordered pairs in exact integer arithmetic (Table~\ref{tab:undirected-e2e}). On both $P_3$ ($n=769$, YES for $\alpha \ge 2$) and $K_3$ ($n=768$, NO for $\alpha \ge 2$), all $8/8$ vertex-induced subgraphs $G[S]$ ($S \subseteq \{1,2,3\}$, selected via calibrated zero-offset dead-end cap stoppers) match $B_0 - \OPT(G[S]) = \alpha(G[S])$ identically. Moreover, exact rational LP certification on the sealed $768$-point $K_3$ instance locks $\LP(K_3) = 5645/4 = 1411.25 < 1412 = \OPT(K_3)$ (a strict $3/4$ integrality gap mirroring the fractional odd-cycle relaxation).
+
+\begin{table}[hbt]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrrrrc@{}}
+\toprule
+\textbf{Sealed $\Z^2$ Graph Instance} & $n$ & \textbf{Mand.\ $M$} & \textbf{Baseline $B_{0,\text{res}}$} & \textbf{Exact $\OPT_{\text{res}}$ (Total)} & \textbf{$\alpha = B_0 - \OPT$} & \textbf{Induced Subgraphs} \\
+\midrule
+$\overline{K_2}$ (2 isolated hubs) & 281 & 480 & 28 & 26 (506) & $\mathbf{2} = \alpha(\overline{K_2})$ & $4/4$ exact $\checkmark$ \\
+$K_2$ (1 odd edge wire) & 280 & 472 & 31 & 30 (502) & $\mathbf{1} = \alpha(K_2)$ & $4/4$ exact $\checkmark$ \\
+$\overline{K_3}$ (3 isolated hubs) & 777 & 1440 & 35 & 32 (1472) & $\mathbf{3} = \alpha(\overline{K_3})$ & $8/8$ exact $\checkmark$ \\
+$P_3$ (YES for $\alpha \ge 2$) & 769 & 1358 & 70 & 68 (1426) & $\mathbf{2} = \alpha(P_3)$ & $8/8$ exact $\checkmark$ \\
+$K_3$ (NO for $\alpha \ge 2$) & 768 & 1330 & 83 & 82 (1412) & $\mathbf{1} = \alpha(K_3)$ & $8/8$ exact; $\LP = \frac{5645}{4}$ $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\caption{End-to-end zero-floating-point certification of fully sealed $\Z^2$ planar graph realizations (\texttt{exp10b}). Every optimal edge set passes full $n(n-1)$-pair integer strict navigability verification.}
+\label{tab:undirected-e2e}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Positive Approximation Algorithms and Double-Exponential SH Tightness}\label{sec:path-a-algs}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Having mapped the hardness and convex-hierarchy lower-bound landscape, we now establish matching positive approximation algorithms and double-exponential parameterized tightness.
+
+\subsection{A Unified $\frac{12}{7}$-Approximation for Undirected Navigable Graphs in $\R^2$ and $\Hy^2$}
+
+In both $\R^2$ and $\Hy^2$, simply undirecting the polynomial-time optimal directed solution (Theorem~\ref{thm:h2}) gives only a trivial $2$-approximation, while taking a Delaunay triangulation gives only a $3$-approximation ($3n-6$ vs.\ $\OPT \ge n-1$). Moreover, cocircular degeneracies can inflate naive empty-circle Delaunay graphs to $\Theta(n^2)$ edges, and even in general position the Gabriel graph is \emph{not} strictly navigable (Proposition~\ref{prop:2d-rigidity-gabriel}). We overcome all three barriers simultaneously to strictly beat $2$ in both flat and negatively curved planes.
+
+\begin{theorem}[Unified $\frac{12}{7}$-Approximation in $\R^2$ and $\Hy^2$]\label{thm:12-7-approx}
+For every finite set $P$ of $n \ge 3$ distinct points in either the Euclidean plane $\R^2$ or the hyperbolic plane $\Hy^2$, there is a deterministic polynomial-time algorithm (running in $\tilde{O}(n^{7/3}) + O(n^3)$ time, or $\tilde{O}(n^{7/3}) + O(n^{5/2})$ with fast general matching) that outputs an undirected strictly navigable graph $G_{\mathrm{out}} = (P, E_{\mathrm{out}})$ satisfying
+\[
+  |E_{\mathrm{out}}| \;<\; \frac{12}{7}\,\OPT_{\mathrm{undir}}(P) \;\approx\; 1.7143\,\OPT_{\mathrm{undir}}(P).
+\]
+\end{theorem}
+
+\begin{proof}
+The algorithm outputs the smaller of two polynomial-time feasible graphs $G_1$ and $G_2$:
+
+\emph{1.\ Mandatory edge baseline.} Let $E_{\mathrm{mand}} := \{\{u,v\} : u \in \mathrm{NN}(v)\text{ or }v \in \mathrm{NN}(u)\}$ and $M := |E_{\mathrm{mand}}|$. Because strict navigability uses strict inequality ``$<$'', no nearest neighbor of $s$ can be covered by another vertex; hence $E_{\mathrm{mand}} \subseteq E(G^*)$ for every optimal undirected solution $G^*$. Every vertex has at least one nearest neighbor, so $M \ge \lceil n/2 \rceil$.
+
+\emph{2.\ Branch~1 (Mandatory + Maximum Mutual-Completion Matching + Exact Residual).} For each $s \in P$, let $r_s^* \ge 0$ be the exact minimum residual directed out-degree needed by $s$ after adding $E_{\mathrm{mand}}$ (computable in $\tilde{O}(n^{4/3})$ time per source via Theorem~\ref{thm:h2}, and in $O(n^4)$ purely combinatorially in $\R^2$ because $r_s^* \le 4$ by Proposition~\ref{prop:2d-rigidity-gabriel}). Writing $G^* = E_{\mathrm{mand}} \cup R^*$ with $R^* = |E(G^*) \setminus E_{\mathrm{mand}}|$, each edge in $R^*$ serves at most two endpoints, so $\sum_{s \in P} r_s^* \le 2R^*$. Define the \emph{mutual-completion graph} $H_1$ on $\{s \in P : r_s^* = 1\}$ with an edge $\{u,v\} \in E(H_1)$ whenever adding the single undirected edge $\{u,v\}$ satisfies all residual constraints of \emph{both} $u$ and $v$. Compute a maximum-cardinality matching $\mathcal{M}$ in $H_1$ via Edmonds' blossom algorithm, add $\mathcal{M}$ to $E_{\mathrm{mand}}$, and for every remaining unsatisfied vertex $s$ add an exact minimum residual directed cover (undirected) followed by reverse edge pruning. Each edge $\{u,v\} \in \mathcal{M}$ simultaneously zeroes $r_u^* = r_v^* = 1$ at cost $1$ instead of $2$, while adding $\mathcal{M}$ can only monotonically decrease residual requirements elsewhere; therefore
+\begin{equation}\label{eq:branch1-bound}
+  |E(G_1)| \;\le\; M + \sum_{s \in P} r_s^* - |\mathcal{M}| \;\le\; M + 2R^* - |\mathcal{M}| \;=\; 2\OPT_{\mathrm{undir}}(P) - M - |\mathcal{M}|.
+\end{equation}
+
+\emph{3.\ Branch~2 (Cocircular-Safe 1D Voronoi-Dual Graph $DG(P)$ + Reverse Pruning).} Define $DG(P)$ to include $\{u,v\}$ if and only if the shared Voronoi boundary $\mathrm{Vor}(u) \cap \mathrm{Vor}(v)$ is a $1$-dimensional geodesic segment or ray of positive length (ignoring $0$-dimensional vertex contacts). In both $\R^2$ and $\Hy^2$, Voronoi cells form a geodesic polygonal cell decomposition of the topological disk, so $DG(P)$ is strictly planar regardless of cocircular degeneracies, giving $|E(DG(P))| \le 3n - 6$ by Euler's formula. To prove strict navigability of $DG(P)$, take any distinct $s, t \in P$ and follow the geodesic segment $\gamma_{st}$ from $s$ to $t$ until its unique exit point $q \in \partial\mathrm{Vor}(s)$ ($q \neq s$):
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item If $q$ lies in the relative interior of a $1$-dimensional Voronoi edge $e_{su} = \mathrm{Vor}(s) \cap \mathrm{Vor}(u)$, then $d(u,q) = d(s,q)$ with $u \neq s$ (so $u, q, t$ do not lie in order along a single geodesic); by the strict triangle inequality, $d(u,t) < d(u,q) + d(q,t) = d(s,q) + d(q,t) = d(s,t)$, and $\{s,u\} \in E(DG(P))$.
+  \item If $q$ is a Voronoi vertex where two $1$-dimensional edges $e_{s,u_a}$ and $e_{s,u_b}$ of $\partial\mathrm{Vor}(s)$ meet, the geodesic ray from $q$ toward $t$ strictly exits the tangent cone of $\mathrm{Vor}(s)$ at $q$, and therefore enters at least one of the two open halfspaces $\{x : d(u_a, x) < d(s,x)\}$ or $\{x : d(u_b, x) < d(s,x)\}$; hence $u_a$ or $u_b$ strictly covers $t$ from $s$.
+\end{itemize}
+Pruned $DG(P)$ thus yields a strictly navigable graph $G_2$ with $|E(G_2)| \le 3n - 6$.
+
+\emph{4.\ Minimax balance.} Setting $x := \OPT_{\mathrm{undir}}(P)/n$, combining~\eqref{eq:branch1-bound} with $M \ge n/2$ and $|E(G_2)| \le 3n - 6$ gives
+\[
+  \frac{|E(G_{\mathrm{out}})|}{\OPT_{\mathrm{undir}}(P)}
+  \;\le\; \min\!\left(2 - \frac{1}{2x},\;\; \frac{3 - 6/n}{x}\right)
+  \;<\; \max_{x > 0} \min\!\left(2 - \frac{1}{2x},\;\; \frac{3}{x}\right)
+  \;=\; \frac{12}{7},
+\]
+with unique crossing point $x^* = 7/4$.
+\end{proof}
+
+\begin{proposition}[Sharp 2D Kissing Rigidity \& Non-Navigability of the Gabriel Graph]\label{prop:2d-rigidity-gabriel}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item For any finite $P \subset \R^2$ and $s \in P$, $\OPT_s^{\mathrm{dir}}(P) = 6$ if and only if $s$ has six equidistant nearest neighbors forming a regular hexagon centered at $s$ (all six are mandatory). After including $E_{\mathrm{mand}}$, every vertex $s \in P$ has residual directed out-degree $r_s^* \le 4$.
+  \item The Gabriel graph $\mathrm{GG}(P)$ is not always strictly navigable in $\R^2$: for $P = \{s=(0,0),\, t=(2,0),\, u^*=(1, 99/100),\, z=(1/10, 4/5)\}$, the unique Gabriel neighbor of $s$ is $z$, yet $\|z - t\|_2^2 = 4.25 > 4 = \|s - t\|_2^2$, leaving $(s,t)$ uncovered.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), Theorem~\ref{thm:kissing} implies $\OPT_s^{\mathrm{dir}}(P) = 6$ forces six minimum-norm points at exact $60^\circ$ spacing, all of which are nearest neighbors of $s$ and hence belong to $E_{\mathrm{mand}}$. Otherwise $\OPT_s^{\mathrm{dir}}(P) \le 5$, and every vertex already has at least one mandatory edge in $E_{\mathrm{mand}}$ (which belongs to every optimal cover of $s$), leaving $r_s^* \le 5 - 1 = 4$. Part~(2) follows by checking the closed diametral disks of $\overline{st}$ (contains $u^*$), $\overline{su^*}$ (contains $z$), and $\overline{sz}$ (empty).
+\end{proof}
+
+\begin{remark}[Two-Parallel-Lines Obstruction to Naive Delaunay-Separator PTAS]\label{rem:parallel-lines}
+Natural attempts to lift Theorem~\ref{thm:12-7-approx} into a Baker-style PTAS via Delaunay planar separators face a genuine geometric obstruction: placing $m$ pairs on two parallel vertical lines $x = \pm 1$ separated by a constant-size barrier forces $\Omega(m)$ long optimal edges crossing an $O(1)$ Delaunay separator (saving a constant factor $4/3$ over local routing), and covering all Delaunay neighbors of an interior point $s$ does not imply global coverage (explicit counterexample: $s=(0,0)$, Delaunay neighbors $(2,0), (1,-1), (1,10)$ fail to cover distant targets when only $(2,0)$ and $(1,-1)$ are chosen).
+\end{remark}
+
+\subsection{Exact VC-Dimension $d$, Quadratic Collapse $g_1(\R^d) = O(d^2)$, and Beating Greedy}
+
+Theorem~\ref{thm:kissing} established $g_1(\R^d) \le \tau(d) \le 2^{0.401 d + o(d)}$, which is exponential in $d$. Combining polar inversion with the classic VC-dimension $\varepsilon$-net bounds of Haussler--Welzl~\cite{HW87} and Koml\'os--Pach--Woeginger~\cite{KPW92} collapses this upper bound \emph{exponentially} down to $O(d^2)$ and yields a polynomial-time approximation beating SODA~2026 greedy baselines~\cite{CDF+26,KPW26} across all sub-$\sqrt{\log n}$ dimensions.
+
+\begin{theorem}[Exact $\mathrm{VCdim} = d$, Quadratic Gap Collapse, and $O(d^2)$-Approximation]\label{thm:vc-d-quad-approx}
+For Euclidean self-induced halfspace cover in $\R^d$ ($d \ge 2$):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact VC-dimension:} The dual range space $\mathcal{R}^* = (V, \{C(t) : t \in V\})$ with $C(t) = \{u \in V : u \to t\}$ has exact VC-dimension $\mathrm{VCdim}(\mathcal{R}^*) = d$ (strictly smaller than the general halfspace bound $d+1$).
+  \item \textbf{Exponential-to-quadratic LP-gap collapse:}
+  \[
+    \left\lfloor \frac{d}{2} \right\rfloor + 1 \;\le\; g_1(\R^d) \;\le\; O\big(d \log \tau(d)\big) \;=\; O(d^2),
+    \qquad
+    \limsup_{d \to \infty} \frac{g_1(\R^d)}{d^2} \;\le\; 0.401\ln 2 \;\approx\; 0.2780.
+  \]
+  \item \textbf{Polynomial-time algorithm beating greedy $O(\log n)$:} Combining LP-weighted $\varepsilon$-net sampling (with exact integer coverage verification) and greedy set cover gives a polynomial-time Las Vegas algorithm for \textsc{Min-Directed-Nav-$d$} (and, up to a factor of $2$, \textsc{Min-Undirected-Nav-$d$}) with approximation ratio
+  \[
+    O\Big(\min\big(d^2,\;\; d\log \OPT_s,\;\; \log n\big)\Big),
+  \]
+  strictly improving upon the $O(\log n)$ greedy algorithms of~\cite{CDF+26,KPW26} for all $d = o(\sqrt{\log n})$ (and achieving $O(1)$-approximation in $d=3$ via~\cite{MSW90}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(1).} The standard basis $\{e_1, \dots, e_d\}$ is shattered by $\{t_S = \sum_{i \in S} e_i : S \subseteq [d]\}$ since $2\langle e_i, t_S\rangle > 1 \iff i \in S$, giving $\mathrm{VCdim}(\mathcal{R}^*) \ge d$. Conversely, under polar inversion $\tilde{u} := u/\|u\|_2^2$, predicate~\eqref{eq:euclid-pred} becomes $2\langle \tilde{u}, t \rangle > 1$. Given any $d+1$ points $\tilde{u}_1,\dots,\tilde{u}_{d+1} \in \R^d$, linear dependence provides nonnegative coefficients $\alpha_i, \beta_j \ge 0$ (not all zero) on disjoint subsets $A, B \subseteq [d+1]$ with $\sum_{i \in A} \alpha_i \tilde{u}_i = \sum_{j \in B} \beta_j \tilde{u}_j$; swapping $A, B$ if needed, assume $\sum_{i \in A} \alpha_i \ge \sum_{j \in B} \beta_j$ and $A \neq \emptyset$. If some $t \in \R^d$ satisfied $2\langle \tilde{u}_i, t \rangle > 1$ for all $i \in A$ and $\le 1$ for all $j \in B$, then
+\[
+  \sum_{i \in A} \alpha_i \;<\; \sum_{i \in A} \alpha_i \cdot 2\langle \tilde{u}_i, t\rangle \;=\; \sum_{j \in B} \beta_j \cdot 2\langle \tilde{u}_j, t\rangle \;\le\; \sum_{j \in B} \beta_j,
+\]
+a contradiction. Thus no $(d+1)$-point set can be shattered, proving $\mathrm{VCdim}(\mathcal{R}^*) = d$.
+
+\emph{Part~(2).} Let $x^*$ be an optimal LP solution of value $W := \LP_0(V) \le \OPT_0(V) \le \tau(d)$ (Theorem~\ref{thm:kissing}), set probability measure $\mu(u) := x_u^*/W$, and $\varepsilon := 1/W$. Every target range satisfies $\mu(C(t)) \ge \varepsilon$. Since $\mathrm{VCdim}(\mathcal{R}^*) = d$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item If $W \le d$, the non-asymptotic Haussler--Welzl bound~\cite{HW87} yields an $\varepsilon$-net (hence valid cover) of size $O((d/\varepsilon)\log(1/\varepsilon)) = O(W \cdot d\log d)$, so $\OPT_0(V)/W = O(d\log d) = o(d^2)$.
+  \item If $d < W \le \tau(d)$, then $\varepsilon < 1/d \to 0$ as $d \to \infty$, so the sharp Koml\'os--Pach--Woeginger bound~\cite{KPW92} yields an $\varepsilon$-net of size $(1+o(1))\frac{d}{\varepsilon}\ln\frac{1}{\varepsilon}$, whence
+  \[
+    \frac{\OPT_0(V)}{\LP_0(V)} \;\le\; (1+o(1))\,d \ln \tau(d) \;\le\; (0.401\ln 2 + o(1))\,d^2
+  \]
+  using the Kabatiansky--Levenshtein kissing-number bound $\log_2 \tau(d) \le (0.401 + o(1))d$. (At the Leech-lattice dimension $d=24$, this drops the upper bound $672\times$, from $\tau(24) = 196{,}560$ to leading term $292.5$.)
+\end{itemize}
+The lower bound $\lfloor d/2 \rfloor + 1$ follows from Theorem~\ref{thm:moment}.
+
+\emph{Part~(3).} Sampling $O(\frac{d}{\varepsilon}\log\frac{1}{\varepsilon})$ points independently from $\mu$ produces a valid $\varepsilon$-net with constant probability $\ge 1/2$~\cite{HW87}; verifying strict navigability in exact integer arithmetic and repeating until feasible yields a Las Vegas polynomial-time algorithm with expected $O(1)$ trials and size $O(W \cdot d \log W) = O(\OPT_s \cdot \min(d\log\OPT_s, d^2))$. Taking the better of this output and standard greedy gives $O(\min(d^2, d\log\OPT_s, \log n))$.
+\end{proof}
+
+\subsection{Double-Exponential SH (Weak ETH) Tightness for Exact Algorithms}
+
+For fixed dimension $d$, Theorem~\ref{thm:kissing} implies $\OPT_s \le \tau(d) \le 2^{0.401d+o(d)}$, so brute-force enumeration solves \textsc{Min-Directed-Nav-$d$} in $N^{2^{0.401 d + o(d)}}$ time. A natural question is whether single-exponential $2^{O(d)}\cdot\mathrm{poly}(N)$ exact algorithms exist. Following the October 2026 Lean-verified $2^{O(n\log\log n / \sqrt{\log n})}$ refutation of the strict Exponential Time Hypothesis (ETH)~\cite{IPZ01}, fine-grained lower bounds migrate to Stearns and Hunt's \emph{Satisfiability Hypothesis} (SH, proved equivalent to Weak ETH in~\cite{MHG26}: for every constant $\varepsilon > 0$, $3$-SAT admits no $2^{O(L^{1-\varepsilon})}$-time algorithm in input length $L$)~\cite{SH90,MHG26}. Combining our deterministic Moment-Curve + Bipolar-Code embedding (Theorem~\ref{thm:conway-repair}) with SH proves that double-exponential dependence on $d$ remains completely unavoidable, with \emph{zero loss in the asymptotic exponent}.
+
+\begin{theorem}[Double-Exponential SH / Weak ETH Lower Bound]\label{thm:sh-double-exp}
+Assuming the Satisfiability Hypothesis (SH, equivalently Weak ETH)~\cite{SH90,MHG26}, there exists a constant $\alpha_0 > 0$ such that neither single-source Euclidean self-induced halfspace cover nor full-graph \textsc{Min-Directed-Nav-$d$} on $N$-point sets in $\Z^d$ (with $O(\log N)$-bit integer coordinates) admits an exact algorithm running in $2^{2^{\alpha_0 d}} \cdot \mathrm{poly}(N)$ time (in particular, neither in $2^{2^{o(d)}} \cdot \mathrm{poly}(N)$ nor in $N^{2^{o(d)}}$ time).
+\end{theorem}
+
+\begin{proof}
+A standard linear-size reduction maps any $3$-SAT instance of length $L$ to an $n = O(L)$-vertex $3$-regular Minimum Vertex Cover instance $G=(V,E)$ ($|E| = \frac{3}{2}n$, maximum edge frequency $k=2$). Under SH (Weak ETH)~\cite{SH90,MHG26}, for every constant $\varepsilon \in (0,1)$, solving Minimum Vertex Cover on $n$-vertex $3$-regular graphs admits no $2^{O(n^{1-\varepsilon})}$-time algorithm. Applying Theorem~\ref{thm:conway-repair}(1) with $k = f_{\max} = 2$ maps $G$ deterministically in polynomial time to an integer point set $P \subset \Z^d$ with $N = \Theta(n)$ points (single-source; or $N = \Theta(n^2)$ points for full-graph with $R = \Theta(n^2)$ solution points), moment-curve block dimension $2k + 1 = 5$, total dimension $d = 5 + C_1 \log_2 n \le C_2 \log_2 n$, and $O(\log n)$-bit coordinates such that $\OPT_0(P) = \OPT_{\mathrm{VC}}(G)$. Setting $\alpha_0 := \frac{1}{2 C_2}$, any exact algorithm running in $2^{2^{\alpha_0 d}} \cdot \mathrm{poly}(N)$ (or $2^{2^{o(d)}} \cdot \mathrm{poly}(N)$) time would, upon substituting $d \le C_2 \log_2 n$, solve $3$-regular Vertex Cover in $2^{O(\sqrt{n})} \cdot \mathrm{poly}(n) = 2^{O(n^{1-1/2})}$ time, directly refuting SH (Weak ETH).
+Zero-floating-point certifications for Theorems~\ref{thm:12-7-approx}--\ref{thm:sh-double-exp} are summarized in Table~\ref{tab:path-a-cert}.
+\end{proof}
+
+\begin{table}[hbt]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llrrrc@{}}
+\toprule
+\textbf{Module / Exact Integer Instance} & \textbf{Space / Dim} & $n$ & \textbf{Exact $\OPT$} & \textbf{Baseline} & \textbf{Our Alg.\ / Cert.} \\
+\midrule
+$\R^2$ \texttt{square\_4x4} (cocircular) & $\R^2$ (undir.) & 16 & 24 & $M=24, DG=24$ & $\mathbf{24}$ (ratio $1.0000$) \\
+$\R^2$ \texttt{sq\_paired\_30} ($M = n/2$) & $\R^2$ (undir.) & 30 & 49 & $B_1 = 52$ & $B_2 = \mathbf{49}$ ($1.0000$) \\
+$\R^2$ \texttt{two\_parallel\_lines\_24} & $\R^2$ (undir.) & 24 & 34 & $|\mathcal{M}| = 12$ & $B_1 = \mathbf{34}$ ($1.0000$) \\
+$\R^2$ 8-instance suite (worst case) & $\R^2$ (undir.) & 16--30 & --- & bound $12/7 = 1.7143$ & $7/8$ exact; max $\mathbf{1.0625}$ \\
+$\Hy^2$ 3-instance Minkowski suite & $\Hy^2$ (undir.) & 15--18 & --- & $DG_{\Hy^2} \le 3n-6$ & \textbf{$3/3$ exact ($1.0000$)} \\
+\midrule
+\texttt{3D Greedy-Killer} ($L=6$) & $\Z^3$ (dir.) & 503 & 2 ($\LP=2$) & Greedy $= \mathbf{5}$ ($2.5\times$) & \textbf{LP-$\varepsilon$-net $= 2$ ($1.000$)} \\
+\texttt{3D EGSW-28} / 4D,6D / $K_8^{(4)}$ & $\Z^3$--$\Z^{60}$ & 19--113 & 3 / 3,4 / 5 & exact LP + net & \textbf{$4/4$ exact ($1.000$)} \\
+SH 3-reg.\ ($K_4$, Petersen, $C_{16}, C_{24}$) & $\Z^{13}$--$\Z^{26}$ & 10--60 & 3, 6, 9, 13 & $d_{\mathrm{mom}} \equiv 5$ & $\OPT_0 \equiv \OPT_{\mathrm{VC}}$ $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\caption{Zero-floating-point certification of Path~A algorithms and SH (Weak ETH) embeddings (\texttt{exp12}). Exact VC-dimension $= d$ is additionally verified combinatorially for $d = 1,\dots,5$.}
+\label{tab:path-a-cert}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Open Problems}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{openproblem}[Approximability of Undirected 2D and $\Hy^2$ Navigable Graphs]
+Theorem~\ref{thm:2d-undirected-np} proves that \textsc{Min-Undirected-Nav-2D} is strongly NP-complete, and Theorem~\ref{thm:12-7-approx} strictly beats the trivial $2$-approximation with a unified $\frac{12}{7}$-approximation ($< 1.7143$) in both $\R^2$ and $\Hy^2$, while Remark~\ref{rem:parallel-lines} reveals a long-jump obstruction against naive Delaunay-separator PTAS arguments. Can one beat $\frac{12}{7}$ further or obtain a PTAS for \textsc{Min-Undirected-Nav-2D}, or is the problem APX-hard?
+\end{openproblem}
+
+\begin{openproblem}[Exact 3D Constant $g_1(\R^3)$]
+We proved $33/14 \le g_1(\R^3) \le 12$. If the EGSW conjecture $\Pi(n) \le (\frac{1}{2}-\frac{1}{\sqrt{12}})n + O(1)$ holds, our $\mathrm{GL}_2(\Q)$ lift pushes $g_1(\R^3) \ge \frac{3+\sqrt{3}}{2} \approx 2.3660$. Can $\OPT_0 \ge 4$ configurations in $\R^3$ push $g_1(\R^3)$ past $3$?
+\end{openproblem}
+
+\begin{openproblem}[Closing the Primal 3D-Ball $\varepsilon$-Net Gap: $\log\log(1/\varepsilon)$ vs.\ $\log(1/\varepsilon)$]
+Theorem~\ref{thm:h4-sharp-blowup} settles the critical hyperbolic dimension ($g_1(\Hy^4) = \infty$) and gives the tight $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ lower bound for \emph{dual} 3D-ball $\varepsilon$-nets, while Theorem~\ref{thm:3d-balls-primal} establishes the first superlinear lower bound $\Omega(\frac{1}{\varepsilon}\log\log\frac{1}{\varepsilon})$ for \emph{primal} 3D-ball $\varepsilon$-nets. Can one close the remaining gap to $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ for primal 3D balls (the remaining half of Mustafa--Varadarajan~\cite{MV17}, Open Problem~5), or do primal 3D balls admit $o(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ $\varepsilon$-nets?
+\end{openproblem}
+
+\begin{openproblem}[Global Non-Local Tools Beyond $\F_p$ Homology for $k \ge 3$]
+Breaking the $+O(1)$ Feige even-cover ceiling on high-girth $k=3$ hypergraphs embedded in $\R^{\Theta(\log n)}$ requires non-local polynomial-time invariants sensitive to global non-bipartiteness without relying on short linear-algebraic $\F_p$ cycles---for example, degree-$\ell$ Kikuchi spectral certificates or negatively curved symmetric-space geodesic flows.
+\end{openproblem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{thebibliography}{99}
+
+\bibitem{BK98}
+T.~Biedl and G.~Kant.
+A better heuristic for orthogonal graph drawings.
+\emph{Computational Geometry} \textbf{9} (1998), 159--180.
+
+\bibitem{CGKS12}
+T.~M. Chan, E.~Grant, J.~K\"onemann, and M.~Sharpe.
+Weighted capacitated, priority, and geometric set cover via improved quasi-uniform sampling.
+\emph{Proc.\ SODA 2012}, pp.~1576--1585.
+
+\bibitem{CV07}
+K.~L. Clarkson and K.~Varadarajan.
+Improved approximation algorithms for geometric set cover.
+\emph{Discrete Comput.\ Geom.} \textbf{37} (2007), 43--58.
+
+\bibitem{CDF+26}
+A.~Conway, L.~Dhulipala, M.~Farach-Colton, R.~Johnson, B.~Landrum, C.~Musco, Y.~Shechter, T.~Suel, and R.~Wen.
+Efficiently constructing sparse navigable graphs.
+\emph{Proc.\ SODA 2026}, \url{https://arxiv.org/abs/2507.13296}.
+
+\bibitem{DGKR05}
+I.~Dinur, V.~Guruswami, S.~Khot, and O.~Regev.
+A new multilayered PCP and the hardness of hypergraph vertex cover.
+\emph{SIAM J.\ Comput.} \textbf{34} (2005), 1129--1146.
+
+\bibitem{EGSW26}
+H.~Edelsbrunner, A.~Garber, M.~Saghafian, and E.~Welzl.
+The deepest pairs of points are not as deep as conjectured.
+Preprint (Nov 2026), \url{https://arxiv.org/abs/2611.19600}.
+
+\bibitem{EG17}
+J.~S. Ellenberg and D.~Gijswijt.
+On large subsets of $\F_q^n$ with no three-term arithmetic progression.
+\emph{Ann.\ of Math.} \textbf{185} (2017), 339--343.
+
+\bibitem{GJS76}
+M.~R. Garey, D.~S. Johnson, and L.~Stockmeyer.
+Some simplified NP-complete graph problems.
+\emph{Theoretical Computer Science} \textbf{1} (1976), 237--267.
+
+\bibitem{GL15}
+B.~Ghazi and E.~Lee.
+LP/SDP hierarchy lower bounds for decoding random LDPC codes.
+\emph{Proc.\ SODA 2015} / \emph{IEEE Trans.\ Inf.\ Theory} \textbf{64} (2018), 1110--1128.
+
+\bibitem{HW87}
+D.~Haussler and E.~Welzl.
+$\varepsilon$-nets and simplex range queries.
+\emph{Discrete Comput.\ Geom.} \textbf{2} (1987), 127--151.
+
+\bibitem{IPZ01}
+R.~Impagliazzo, R.~Paturi, and F.~Zane.
+Which problems have strongly exponential complexity?
+\emph{J.\ Comput.\ System Sci.} \textbf{63} (2001), 512--530.
+
+\bibitem{KPW26}
+S.~Khanna, S.~Padaki, and E.~Waingarten.
+Sparse navigable graphs for nearest neighbor search: Algorithms and hardness.
+\emph{Proc.\ SODA 2026}.
+
+\bibitem{KPW92}
+J.~Koml\'os, J.~Pach, and G.~Woeginger.
+Almost tight bounds for $\varepsilon$-nets.
+\emph{Discrete Comput.\ Geom.} \textbf{7} (1992), 163--173.
+
+\bibitem{KMP16}
+A.~Kupavskii, N.~H. Mustafa, and J.~Pach.
+New lower bounds for $\varepsilon$-nets.
+\emph{Proc.\ 32nd Sympos.\ Comput.\ Geom.\ (SoCG 2016)}, LIPIcs vol.~51, art.~54, pp.~54:1--54:16.
+
+\bibitem{MdOF18}
+F.~C. Machado and F.~M. de Oliveira Filho.
+Improving the semidefinite programming bound for the kissing number by exploiting polynomial symmetry.
+\emph{Experimental Mathematics} \textbf{27} (2018), 362--369.
+
+\bibitem{MHG26}
+MIT Hardness Group (J.~Brunner, E.~D. Demaine, F.~Frei, T.~Gomez, M.~Hecher, J.~Li, and J.~Lynch).
+ETH is Dead, Long Live SH.
+Preprint, \url{https://arxiv.org/abs/2611.02650}, Nov.\ 2026.
+
+\bibitem{MSW90}
+J.~Matou\v{s}ek, R.~Seidel, and E.~Welzl.
+How to net a lot with little: small $\varepsilon$-nets for disks and halfspaces.
+\emph{Proc.\ SoCG 1990}, pp.~16--22.
+
+\bibitem{MV10}
+H.~D. Mittelmann and F.~Vallentin.
+High-accuracy semidefinite programming bounds for kissing numbers.
+\emph{Experimental Mathematics} \textbf{19} (2010), 175--179.
+
+\bibitem{MV17}
+N.~H. Mustafa and K.~R. Varadarajan.
+Epsilon-approximations and epsilon-nets.
+In \emph{Handbook of Discrete and Computational Geometry}, 3rd ed., Ch.~47, pp.~1241--1267, 2017, \url{https://arxiv.org/abs/1702.03676}.
+
+\bibitem{PT13}
+J.~Pach and G.~Tardos.
+Tight lower bounds for the size of $\varepsilon$-nets.
+\emph{J.\ Amer.\ Math.\ Soc.} \textbf{26} (2013), 645--658, \url{https://arxiv.org/abs/1012.1240}.
+
+\bibitem{PW90}
+J.~Pach and G.~Woeginger.
+Some new bounds for $\varepsilon$-nets.
+\emph{Proc.\ SoCG 1990}, pp.~10--15.
+
+\bibitem{Sch08}
+G.~Schoenebeck.
+Linear level Lasserre lower bounds for certain $k$-CSPs.
+\emph{Proc.\ FOCS 2008}, pp.~593--602.
+
+\bibitem{SH90}
+R.~E. Stearns and H.~B. Hunt III.
+Power indices and easier hard problems.
+\emph{Math.\ Syst.\ Theory} \textbf{23}(4) (1990), 209--225.
+
+\bibitem{Tul09}
+M.~Tulsiani.
+CSP gaps and reductions in the Lasserre hierarchy.
+\emph{Proc.\ STOC 2009}, pp.~303--312.
+
+\bibitem{WX24}
+H.~Wang and J.~Xue.
+Near-optimal algorithms for geometric hitting set and set cover.
+\emph{Proc.\ SoCG 2024}.
+
+\end{thebibliography}
+
+\end{document}

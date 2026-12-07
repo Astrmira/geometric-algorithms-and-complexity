@@ -1,0 +1,12 @@
+[project]
+name = "pvsnp-navigable-graphs"
+version = "0.1.0"
+description = "欧氏自诱导半空间覆盖与最少边严格可导航图的纯 TCS 复杂性研究工作区"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0.0",
+    "scipy>=1.14.0",
+]
+
+[tool.uv]
+package = false
