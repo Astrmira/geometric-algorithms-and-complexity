@@ -1,7 +1,7 @@
 # 笔记 32　椭圆弱网、四维富维面计数与三维球强网下界
 
 > **核心定位与打磨目标**：
-> 本篇分别给出普适计数定理、强网的渐近存在性证明和有限点集证书。程序可复核具体实例；渐近结论的概率估计见 §2.2。
+> 本篇分别给出普适计数定理、强网的渐近存在性证明和有限点集证书。程序可复核具体实例；渐近结论的概率估计见 §2.2。全篇四大板块的核心定理均已在 [`lean/`](../lean/README.md)（Lean `v4.36.0` 核心库 + Mathlib 实数分析层，共 36 条公理审计定理）完成形式化验证，逐项映射与边界见 §5.1。
 >
 > 1. **定理 32.1（二进纵横比晒网法：$c$-胖轴平行椭圆的 $O\big(\frac{1 + \log c}{\varepsilon}\big)$ 弱网与紧致胖度缩放谱）**：通过公比 $2$ 的二进纵横比桶分解与线性重标度，将笔记 27–28 的弱 $\varepsilon$-net（及准均匀局部核吸附强网）上界从多项式四次方 $O\big(\frac{c^4}{\varepsilon}\big)$ **指数级坍缩至对数依赖**
 >    $$|N_{\mathrm{weak}}| \;\le\; 625 \max\!\big(1, \lceil 2\log_2 c\rceil\big) \Big\lfloor \frac{1}{\varepsilon} \Big\rfloor \;=\; O\!\left(\frac{1 + \log c}{\varepsilon}\right),$$
@@ -23,7 +23,7 @@
 
 1. **二进晒网确定性弱 $\varepsilon$-net**：对任意 $\varepsilon \in (0, 1]$，存在多项式时间确定性构造的弱 $\varepsilon$-net $N_{\mathrm{weak}} \subset \mathbb{R}^2$，命中一切满足 $|E \cap P| > \varepsilon n$ 的 $E \in \mathcal{E}_{[1/c, c]}$，且其点数满足
    $$|N_{\mathrm{weak}}| \;\le\; 625 \cdot \max\!\big(1,\; \lceil 2\log_2 c \rceil\big) \cdot \Big\lfloor \frac{1}{\varepsilon} \Big\rfloor \;=\; O\!\left(\frac{1 + \log c}{\varepsilon}\right).$$
-2. **准均匀局部核吸附强网推论**：若各桶重标度后的点集均满足笔记 28 定理 28.2 的密度条件，且参数统一不超过 $\kappa$，对每个二进桶分别运行半径放大 $2$ 倍的贪心核吸附强网（局部胖度恒锁死为 $c_{\mathrm{loc}} = 2$，吸附盒面积至多 $(6 \cdot 2^2 R'_*)^2 = 576 R_*'^2$），合并各桶强网后直接将强网大小从 $O(\kappa c^4 / \varepsilon)$ 压降至 **$O\!\big(\frac{\kappa(1 + \log c)}{\varepsilon}\big)$**。
+2. **准均匀局部核吸附强网推论**：若各桶重标度后的点集满足局部核准均匀条件——即存在尺度 $\delta_m > 0$ 与统一重数上界 $\kappa \ge 1$，使任意半宽 $\delta_m$ 闭方盒至多含 $\kappa$ 个样本点，且凡完全落入某个重 $2$-胖开椭圆内部的半宽 $h \ge \delta_m$ 闭方盒均至少含 $1$ 个样本点——则对每个二进桶运行基于四点包围盒代理圆盘的局部核心吸附循环（当极小重代理圆盘半径 $R'_* < 16\delta_m$ 时直接收入盘内至多 $256\kappa$ 个样本点；当 $R'_* \ge 16\delta_m$ 时利用 $625$ 微格整胞内含引理在半宽 $R'_*/16 \ge \delta_m$ 的母格内各拾取至多 $1$ 个样本点），合并各桶后直接从输入点集选出大小至多 $625\kappa M(c)\lfloor |P|/\lceil \varepsilon |P|\rceil \rfloor = O\!\big(\frac{\kappa(1 + \log c)}{\varepsilon}\big)$ 的强 $\varepsilon$-网（Lean 4 形式化见 [`Ellipses.lean`](../lean/analysis/EpsNetsAnalysis/Ellipses.lean) 中的 `direct_cfat_weak_net_poly_candidates`、`two_fat_grid625_cell_contained` 与 `quasi_uniform_cfat_strong_net`）。
 
 #### 严格证明
 令 $M=\max(1,\lceil 2\log_2 c\rceil)$，$a_m=2^m/c$。区间 $I_m=[a_m,2a_m]$，$0\le m<M$，覆盖 $[1/c,c]$。端点重叠不影响上界。对桶内半轴为 $(a,b)$ 的椭圆，施以线性变换
@@ -35,7 +35,7 @@ $$1\le a/(a_m b)\le2.$$
 ### 1.2 定理 32.1b（胖度参数对对偶下界与原始强网的影响）
 
 审查前序护城河与康托尔缓冲构造中用到的最大半轴比，分别追踪对偶与原始构造中 $c\ge2$ 的作用：
-- **对偶 $\varepsilon$-net 的胖度下界**：在定理 28.1 深度为 $d$ 的三十二进制多尺度护城河族中，第 $k$ 层椭圆（$0 \le k \le d$）的半轴为 $(a_k, b_k) = (32^{-k}, 32^{k - d})$，故全族最大纵横比为 $\max_{0 \le k \le d} 32^{|d - 2k|} = 32^d$。只要 $32^d \le c$（即取 $d = \lfloor \log_{32} c \rfloor$），全部椭圆均严格属于 $\mathcal{E}_{[1/c, c]}$，直接给出对偶 $\varepsilon$-net 下界 **$\Omega\!\left(\frac{\min(1 + \log c,\; \log(1/\varepsilon))}{\varepsilon}\right)$**。是否有匹配的对偶上界需要对偶网自己的论证；此处的原始弱网上界不提供该结论。
+- **对偶 $\varepsilon$-net 的胖度下界**：在定理 28.1 深度为 $d$ 的三十二进制多尺度护城河族中，第 $k$ 层椭圆（$0 \le k \le d$）的半轴为 $(a_k, b_k) = (32^{-k}, 32^{k - d})$，故全族最大纵横比为 $\max_{0 \le k \le d} 32^{|d - 2k|} = 32^d$。只要 $32^d \le c$（即取 $d = \lfloor \log_{32} c \rfloor$），全部椭圆均严格属于 $\mathcal{E}_{[1/c, c]}$，结合 Pach–Tardos 引理 2.1 的水平平移副本拼装，直接给出对偶 $\varepsilon$-net 下界 **$\Omega\!\left(\frac{\min(1 + \log c,\; \log(1/\varepsilon))}{\varepsilon}\right)$**（Lean 4 端到端形式化见 [`DualEllipses.lean`](../lean/analysis/EpsNetsAnalysis/DualEllipses.lean) 中的 `pach_tardos_lemma_2_1`、`cfat_dual_net_lower_bound_strict` 与 `cfat_dual_net_lower_bound`，对任意 $c \ge 1,\; 0 < \varepsilon \le 1/32$ 给出显式常数 $1/72$）。是否有匹配的对偶上界需要对偶网自己的论证；此处的原始弱网上界不提供该结论。
 - **原始强网的胖度。** 对有限的树构造，可先计算该实例所有见证椭圆的最大半轴比，再得到对应胖度区间的强网下界。把深度换成 $\log c$ 时需保留基数 $B$、样本量和半轴尺度的依赖。§2.2 中 $B=4qn+2$ 随 $n$ 变化；直接把它当成固定常数不能证明任意 $(c,\varepsilon)$ 的统一估计。
 
 > **实验 31 模块 A 零浮点实证**：在 $c = 16$（$M(16) = 8$ 个二进桶）、$n = 48, r = 8$ 的跨桶多尺度有理椭圆集（`72` 条重 16-胖椭圆）上，二进晒网仅生成 **`1250` 个有理弱网点**即 `100%` 精确命中全部重椭圆，较原 $O(c^4/\varepsilon)$ 公式（单轮 `2,362,369` 点，总上界 `14,174,214` 点）实现 **`11,339.4 倍`** 压缩！
@@ -202,9 +202,24 @@ $$\mathcal{B}_2 \;\subsetneq_{n_{\min}^* = 4}\; \mathcal{E}_{[1/c,\, c]}\;(c > 1
 - [富维面计数核验](../src/facet_pair_budget.py)从完整维面表重建棱和二维面，再核对顶点对计数。
 - [有限实例引擎](../src/tightening_four_pillars.py)调用[整数球迹枚举](../src/radon_layer_certificates.py)，并逐条检查有限鞍面提升。
 - [实验 31](../experiments/exp31_tightening_four_pillars.py)与[核心回归](../tests/test_exact_engine.py)分别运行实例和核对预期结果。数值法仅用于部分候选的生成，整数或有理证书负责复核；渐近存在性与普适计数见 §2。
-- 参考文献
+
+### 5.1 Lean 4（`v4.36.0`）形式化验证映射与理论边界
+
+双层形式化工程位于 [`lean/`](../lean/README.md)，通过 [`lean/check.ps1`](../lean/check.ps1) 统一构建并审计全部 **36 条旗舰定理**（核心库 15 条 + Mathlib 实数分析层 21 条，仅依赖标准公理 `propext`、`Classical.choice`、`Quot.sound`，零 `sorry`、零自定义公理）：
+
+| 本篇章节 | 对应 Lean 4 模块与核心定理 | 机器验证覆盖范围与显式边界 |
+|---|---|---|
+| **§1.1 定理 32.1a** | [`Ellipses.lean`](../lean/analysis/EpsNetsAnalysis/Ellipses.lean)：`all_cfat_real_weak_net`、`direct_cfat_weak_net_poly_candidates`、`two_fat_grid625_cell_contained`、`quasi_uniform_cfat_strong_net` | 覆盖全连续不可数重 $c$-胖开椭圆族的 $625 M \lfloor n/r \rfloor$ 弱网（含直接由四点包围盒代理圆盘贪心构造且候选圆盘评估次数 $\le M(\lfloor n/r \rfloor + 1)n^4$ 的无 `sInf` 版本，未建立实数图灵机位复杂度模型），以及微格整胞内含定理与 $(\delta_m, \kappa)$-准均匀局部核吸附 $625\kappa M / \varepsilon$ 强网推论。 |
+| **§1.2 定理 32.1b** | [`DualEllipses.lean`](../lean/analysis/EpsNetsAnalysis/DualEllipses.lean)：`pach_tardos_lemma_2_1`、`cfat_dual_net_lower_bound_strict`、`cfat_dual_net_lower_bound` | 完整形式化 Pach–Tardos 引理 2.1（坏兄弟剪枝与四元纤维错排双射）及 Base-32 护城河实椭圆平移嵌入，对所有 $c \ge 1,\; 0 < \varepsilon \le 1/32$ 证明严格与非严格阈值对偶网下界 $\frac{1}{72}\min(1 + \ln c, \ln(1/\varepsilon)) \le \varepsilon |N|$。 |
+| **§2.1 定理 32.2a & 笔记 14.6** | [`FacetCounts.lean`](../lean/analysis/EpsNetsAnalysis/FacetCounts.lean)、[`ExposedFaces.lean`](../lean/analysis/EpsNetsAnalysis/ExposedFaces.lean)、[`EmptyBalls.lean`](../lean/analysis/EpsNetsAnalysis/EmptyBalls.lean)：`rich_facets_of_affine_supports`、`moment4Curve_exposedPairs`、`moment4_unconditional_exposed_facets`、`sharp_constant_eight_unconditional`、`all_empty_ball_boundaries_strong_net` | 从实四维仿射支撑形式推出非棱顶点对至多共属两个不可比维面；一般点集定理将四维 Euler 关系与脊面入射数作为显式前提（未从任意四维凸包自动导出），而在实四维矩曲线 `moment4Curve n`（$n \ge 5$）上无条件证明 2-邻接性、构造 $n(n-3)/2$ 个暴露四面体维面、核验全部 Euler 前提并证出常数 $8$ 的无条件紧性。三维空球边界由五维齐次秩排除 $K_{3,3}$，导出 $n\varepsilon^3 \ge 9$ 时的 $3/\varepsilon$ 与大尺度 $(2+\eta)/\varepsilon$ 强网。 |
+| **§2.2 定理 32.2b** | [`EpsNetsAnalysis.lean`](../lean/analysis/EpsNetsAnalysis.lean)、[`Scales.lean`](../lean/analysis/EpsNetsAnalysis/Scales.lean)、[`ProbabilisticLimInf.lean`](../lean/EpsNets3D/ProbabilisticLimInf.lean)：`manuscript_theorem_32_2b`、`all_small_epsilon_finsets`、`real_standard_threshold_liminf` | 覆盖 $q$-元分层条件概率、共同鞍面提升至三维有界开球，以及离散层到全部充分小连续实数 $\varepsilon > 0$ 的整数倍数桥接，在严格与非严格重范围阈值下均证出 $\liminf_{\varepsilon \downarrow 0} \frac{\varepsilon F(\varepsilon)}{\ln\ln(1/\varepsilon)} \ge 1$。 |
+| **§3 定理 32.3a/b** | [`MainTheorems.lean`](../lean/EpsNets3D/MainTheorems.lean)、[`Certificates.lean`](../lean/checks/Certificates.lean)：`holy_grail_continuous_3d_balls_ladderF`、`exact_continuous_H6_H7_H8_theoremF` | 校验器强制核对球在整个样本上的完整交集（含三点漏报拒绝测试与输入点无重测试），完整验证 $r = 4, 5, 6$ 圣杯阶梯 $\frac{40}{19} < \frac{15}{7} < \frac{54}{25}$、有理对偶满载匹配与 $r = 3$ 时 $(H_6, H_7, H_8) = (3, 4, 5)$ 及 $H_N \le N - 3$。 |
+| **§4 定理 32.4** | [`GaussianAndSeparations.lean`](../lean/EpsNets3D/GaussianAndSeparations.lean)、[`Certificates.lean`](../lean/checks/Certificates.lean) | 12 条正面有理实现、普适不可实现（含 26 边超图 $\mathcal{H}_{5,\le 3}$ 在任意平面 5 点下轴平行椭圆不可实现、25 边核在 $\mathbb{S}^3$ 任意 6 点下球冠不可实现）与最小顶点数定理全部通过自动公理审计。 |
+
+### 5.2 参考文献
   1. N. H. Mustafa and K. Varadarajan (2017), *Epsilon-approximations and epsilon-nets*, Handbook of DCG Ch. 47: `https://arxiv.org/abs/1702.03676v3`
-  2. J. Pach and G. Tardos (2013), *Tight lower bounds for the size of epsilon-nets*: `https://arxiv.org/abs/1012.1240`
-  3. B. Aronov, E. Ezra, and M. Sharir (2010), *Small-size epsilon-nets for axis-parallel rectangles and boxes*, SIAM J. Comput. 39(7): 3248–3282.
-  4. A. Kupavskii, N. H. Mustafa, and J. Pach (2018), *New lower bounds for epsilon-nets*: `https://arxiv.org/abs/1807.07924v1`
-  5. Y. Hoshen and W. Samotij (2026), *Optimal lower bounds for epsilon-nets for lines in the plane*: `https://arxiv.org/abs/2608.11457`
+  2. X. Chen, J. Pach, M. Szegedy, and G. Tardos (2009), *Delaunay graphs of point sets in the plane with respect to axis-parallel rectangles*, Random Struct. Algorithms 34(1): 11–23: `https://doi.org/10.1002/rsa.20246`
+  3. J. Pach and G. Tardos (2013), *Tight lower bounds for the size of epsilon-nets*, J. Amer. Math. Soc. 26: 645–658: `https://arxiv.org/abs/1012.1240` (`https://doi.org/10.1090/S0894-0347-2012-00759-0`)
+  4. B. Aronov, E. Ezra, and M. Sharir (2010), *Small-size epsilon-nets for axis-parallel rectangles and boxes*, SIAM J. Comput. 39(7): 3248–3282: `https://doi.org/10.1137/090762968`
+  5. A. Kupavskii, N. H. Mustafa, and J. Pach (2016), *New Lower Bounds for epsilon-Nets*, SoCG 2016 (LIPIcs, Vol. 51, pp. 54:1–54:13): `https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2016.54`
+  6. Y. Hoshen and W. Samotij (2026), *Optimal lower bounds for epsilon-nets for lines in the plane*: `https://arxiv.org/abs/2608.11457`

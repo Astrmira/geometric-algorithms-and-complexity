@@ -1,7 +1,7 @@
 # 笔记 33：全景战略地图、七大公开开放问题与下一阶段高阶攻坚路线图
 
-> **阶段定位（截至笔记 32 四大板块终极紧化 & 笔记 29–31 独立整数证书合龙）**：
-> 本路线图以[笔记 32 修订稿](32_tightening_four_pillars.md)为基线。计数定理、渐近存在性定理、有限实例及待证问题分别标注。
+> **阶段定位（截至笔记 32 四大板块终极紧化、笔记 29–31 独立整数证书合龙 & `lean/` 双层 36 定理形式化闭环）**：
+> 本路线图以[笔记 32 修订稿](32_tightening_four_pillars.md)及其 [Lean 4 形式化工程](../lean/README.md)为基线。计数定理、渐近存在性定理、有限实例、形式化覆盖边界及待证问题分别标注。
 > - 本笔记专门作为**全局战略档案**，系统封存：
 >   1. 当前距离三维球 $\Theta\big(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon}\big)$ 终极猜想的**零水分渐近坐标评估与双向悬案研判**；
 >   2. 面前摆着的 **两大类共 7 个高含金量开放问题**（4 个《离散与计算几何手册》官方公开题 + 3 个工作区原研孵化的新开放题）；
@@ -117,10 +117,43 @@ $$\liminf_{\varepsilon\downarrow0}\frac{\varepsilon F_{\mathcal B_3}(\varepsilon
 
 ---
 
-## 4. 核心参考文献完整链接（经 `literature-search-arxiv` 核对）
+## 4. 第一篇独立论文的文献坐标、两段式叙事架构与引用避坑指南（整合 2026-12-07 文献调研结论）
+
+结合截至 2026 年 12 月 7 日的系统文献与正向引文筛查（对照《离散与计算几何手册》第 47 章表 47.4.1 及开放问题 5、OpenAlex 引文网与 2024–2026 年最新预印本），在撰写第一篇计算与离散几何独立论文时，严格遵循以下四项高标准学术规范：
+
+1. **主结果的严谨学术定位与审慎优先权措辞**：
+   - 在已检索的公开期刊、会议与预印本中，未发现此前已对**三维欧氏有界球的原始强 $\varepsilon$-net** 公开证明超线性下界的工作（手册表 47.4.1 记录下界为 $\Omega(1/\varepsilon)$，第 47.6 节问题 5 目标为 $\Omega(\varepsilon^{-1}\log(1/\varepsilon))$；手册中固定维欧氏球 $O(1/\varepsilon)$ 上界仅针对**弱 $\varepsilon$-net**）。
+   - 行文时采取严谨、克制的学术表述（如 *"To the best of our knowledge, this breaks the linear $\Omega(1/\varepsilon)$ barrier tabulated in the Handbook [MV17, Table 47.4.1] for primal strong $\varepsilon$-nets of balls in $\mathbb{R}^3$, while leaving an asymptotic gap to the $\Omega(\varepsilon^{-1}\log(1/\varepsilon))$ target of Open Problem 5"*），不使用绝对化的“全球首次”口号；对三维球**对偶网**亦如实说明是将 Pach–Tardos (2013) 对偶矩形关联矩阵零误差实现为三维有界开球（且指明 $\operatorname{VC-dim} = 2$ 系针对有限见证查询点子集，允许全空间 $\mathbb{R}^3$ 查询只会扩大范围族而不会削弱下界）。
+2. **最具说服力的「先几何实现、后概率提常数」两段式证明架构（已同步固化至笔记 32 §2.2）**：
+   - 明确交代随机矩形构造的思想谱系：**Chen–Pach–Szegedy–Tardos (2009, Theorem 9)** $\to$ **Pach–Tardos (2013, Lemma 3.1 / Theorem 4)**；
+   - **第一步先给纯确定性几何定理**：证明 Pach–Tardos 引理 3.1 实际用到的特殊条带族（横坐标为前缀区间、纵坐标为任意区间）无需实现全部平面矩形，就能在同一组点上先转为严格分离的轴平行椭圆、再由笔记 32 §2.2 的共同鞍面提升 $\Phi_h(x, y) = (x, y, h(x^2 - y^2))$（或定理 24.2 有理 Clifford 环面立体投影）**全部精确切出为三维有界开球**——读者一旦确认这一步，黑盒代入引理 3.1 即可无争议接受 $\Omega(\varepsilon^{-1}\log\log(1/\varepsilon))$ 超线性下界！
+   - **第二步再给 $q$-元分阶段二项分布 + Jensen 凸不等式初等证明**：透明展示为何将二进字母表升为大叉数 $q$-元字母表可消除内点 $2^{-r}$ 指数损耗，严格推出连续全量词下的 $\liminf_{\varepsilon \to 0^+} \frac{\varepsilon F(\mathcal{B}_3, \varepsilon)}{\ln\ln(1/\varepsilon)} \ge 1$（避免把整篇论文的可信度绑在常数优化上，同时严格区分二进对数 $\log_2$ 与自然对数 $\ln$ 换算）。
+3. **用 Hoshen–Samotij (2026) 直线突破点明「轴平行（共用主轴）」的几何分水岭**：
+   - 在引言中给出一个一针见血的对比观察：由 **Hoshen–Samotij (2026)** 平面直线的 $\Omega(\varepsilon^{-1}\log(1/\varepsilon))$ 强网下界，立即推出**允许任意旋转且不限纵横比的平面一般椭圆**同样具有 $\Omega(\varepsilon^{-1}\log(1/\varepsilon))$ 单对数强网下界（在有限样本上，沿每条直线取覆盖全部线上点且短轴小于一切线外点正距离的扁长椭圆即可精确复现线迹！）。
+   - 然而，将二维椭圆经抛物面/鞍面或 Clifford 环面提升为三维欧氏有界球时，二次项各向同性迫使**所有椭圆必须共用同一组正交主轴（即 $\mathcal{E}_{\mathrm{axis}}$）**！这一对比极为清晰地向审稿人揭示了从平面直线/任意旋转椭圆跨越到 $\mathcal{E}_{\mathrm{axis}}$ 与 $\mathcal{B}_3$ 的本质几何鸿沟：**能否在不允许逐条旋转主轴的前提下，依然保留足够稠密的低共度困难关联？**
+4. **近期（2025–2026）相邻工作的精确边界区分（严防误引与混排）**：
+   - **Keller & Smorodinsky (2025/2026, `arXiv:2507.07269`)**：给出从遗传图类关联边数界导出线性强网的充分条件，其中涉及**无 $K_{2, t}$** 的线性 Zarankiewicz 界；而我们的四维球内接多胞体点-维面关联图仅保证**无 $K_{3, 3}$**（不满足无 $K_{2, t}$ 条件），因此我们基于 2-面支撑槽位互斥不等式 $4a + b \le 2f_2(\operatorname{conv}(S))$ 的直接 Clarkson–Shor 证明不可或缺，同时该文可作为空球与受限椭圆上界讨论的重要参照。
+   - **Bhore, Browne & Zheng (2026-10, `arXiv:2610.40982`) 与 Rubin (2026, `DCG`)**：研究**三维一般凸集族的弱 $\varepsilon$-net**（下界 $\Omega(\varepsilon^{-3/2})$），其范围族（任意凸集 vs 欧氏球）与选点规则（样本外弱网 vs 样本内强网）均与本文不同。
+   - **Bertschinger et al. (2025, `Innov. Graph Theory`)**：证明球与椭球若干平移/位似族的超图几何可实现性识别是 $\exists\mathbb{R}$-完全的——恰可用来印证为何从抽象超图回到三维球坐标（如 135 点跨层实例从 6 点局部可实现粘合到全局坐标）是一道实质性的代数几何关口，但不将其误用为具体有限实例或 $\varepsilon$-net 规模的直接推论。
+   - **Ajwani et al. (2026, `arXiv:2606.17854`) 与 Bal (2026, `arXiv:2607.11318`)**：研究平面矩形 Wegner 猜想反例与矩形刺穿/打包（独立集 LP）比值（最高 $5/2$）；这与我们在固定 25 点三维整数集上球迹横截数与分数横截数的精确 LP 整性间隙 $54/25 = 2.16$ 属于不同优化对偶量，绝不混排在同一张纪录表中。
+   - **Kim & Park (`Contrib. Discrete Math.`)、Chan & Grant (2014) 与 Ashok, Azmi & Govindarajan (`arXiv:1208.2785`)**：严格区分线性点面关联和 $\sum k_F$ 与二次富面计数、区分对象集合覆盖 APX-困难性与点强/弱网规模增长阶、区分固定小预算强网与固定 $N$ 点三维球横截比。
+5. **Lean 4（`v4.36.0`）机器验证证据的精确论文表述规范**：
+   - 第一篇论文可在引言与正文对应定理处说明核心结果已由 [`lean/`](../lean/README.md)（共 36 条经 [`lean/check.ps1`](../lean/check.ps1) 自动审计公理的定理，仅依赖标准经典公理 `propext`、`Classical.choice`、`Quot.sound`）完成形式化核验：包括全尺度实数下极限 $\liminf_{\varepsilon \downarrow 0} \frac{\varepsilon F(\varepsilon)}{\ln\ln(1/\varepsilon)} \ge 1$（`manuscript_theorem_32_2b`，覆盖三维有界开球、平面轴平行开椭圆与矩形的严格/非严格重范围阈值）、三维空球边界 $K_{3,3}$-自由性与 $3/\varepsilon$ 及 $(2+\eta)/\varepsilon$ 强网（`all_empty_ball_boundaries_strong_net`）、平面 $c$-胖椭圆直接点集多项式候选弱网与 $(\delta_m,\kappa)$-准均匀强网（`direct_cfat_weak_net_poly_candidates`、`quasi_uniform_cfat_strong_net`）、对偶 $c$-胖椭圆端到端下界 $\frac{1}{72}\min(1+\ln c, \ln(1/\varepsilon))$（`cfat_dual_net_lower_bound`）、完整样本交集契约下的有限球横截证书（$\frac{40}{19} < \frac{15}{7} < \frac{54}{25}$ 与 $(H_6,H_7,H_8)=(3,4,5)$）以及定理 32.4 的四级普适分离最小顶点数。
+   - 同时须在论文形式化说明段**如实披露两项显式边界**：(i) 一般四维仿射支撑富维面定理 `rich_facets_of_affine_supports` 仍将任意四维多胞体的 Euler 关系与脊面双计数作为显式前提输入（尚未从任意四维凸包自动导出面格 Euler 公式），而在极值紧例实四维矩曲线 `moment4Curve n`（$n \ge 5$）上已无条件核验全部前提并证出最佳常数 $8$ 不可压低（`moment4_unconditional_exposed_facets`、`sharp_constant_eight_unconditional`）；(ii) `direct_cfat_weak_net_poly_candidates` 形式化的是确定性函数的 $M(\lfloor n/r\rfloor+1)n^4$ 候选圆盘评估次数界，而非实数域上的图灵机位复杂度模型。
+
+---
+
+## 5. 核心参考文献完整链接（经 2026-12-07 文献调研与 DOI 交叉核对）
 
 1. N. H. Mustafa and K. Varadarajan (2017), *Epsilon-approximations and epsilon-nets*, Handbook of Discrete and Computational Geometry, Ch. 47: `https://arxiv.org/abs/1702.03676v3`
-2. Y. Hoshen and W. Samotij (2026), *Optimal lower bounds for epsilon-nets for lines in the plane*: `https://arxiv.org/abs/2608.11457`
-3. J. Pach and G. Tardos (2013), *Tight lower bounds for the size of epsilon-nets*, J. Amer. Math. Soc. 26: 645–658: `https://arxiv.org/abs/1012.1240`
-4. A. Kupavskii, N. H. Mustafa, and J. Pach (2018), *New lower bounds for epsilon-nets*: `https://arxiv.org/abs/1807.07924v1`
-5. B. Aronov, E. Ezra, and M. Sharir (2010), *Small-size epsilon-nets for axis-parallel rectangles and boxes*, SIAM J. Comput. 39(7): 3248–3282.
+2. X. Chen, J. Pach, M. Szegedy, and G. Tardos (2009), *Delaunay graphs of point sets in the plane with respect to axis-parallel rectangles*, Random Struct. Algorithms 34(1): 11–23: `https://doi.org/10.1002/rsa.20246`
+3. J. Pach and G. Tardos (2013), *Tight lower bounds for the size of epsilon-nets*, J. Amer. Math. Soc. 26: 645–658: `https://arxiv.org/abs/1012.1240` (`https://doi.org/10.1090/S0894-0347-2012-00759-0`)
+4. B. Aronov, E. Ezra, and M. Sharir (2010), *Small-size epsilon-nets for axis-parallel rectangles and boxes*, SIAM J. Comput. 39(7): 3248–3282: `https://doi.org/10.1137/090762968`
+5. A. Kupavskii, N. H. Mustafa, and J. Pach (2016), *New Lower Bounds for epsilon-Nets*, SoCG 2016 (LIPIcs, Vol. 51, pp. 54:1–54:13): `https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2016.54`
+6. Y. Hoshen and W. Samotij (2026), *Optimal lower bounds for epsilon-nets for lines in the plane*: `https://arxiv.org/abs/2608.11457`
+7. C. Keller and S. Smorodinsky (2025/2026), *New Sufficient Conditions for Linear-Sized Epsilon-Nets and $(p,2)$-Theorems*: `https://arxiv.org/abs/2507.07269`
+8. D. Bertschinger, T. Miltzow, et al. (2025), *The Complexity of Recognizing Geometric Hypergraphs*, Innovations in Graph Theory: `https://doi.org/10.5802/igt.9`
+9. S. Bhore, A. Browne, and D. Zheng (2026), *Lower bounds for weak epsilon-nets for convex sets*: `https://arxiv.org/abs/2610.40982` (with upper-bound counterpart N. Rubin, *Stronger Bounds for Weak Epsilon-Nets in Higher Dimensions*, Discrete Comput. Geom. 2026: `https://doi.org/10.1007/s00454-026-00878-y`)
+10. D. Ajwani et al. (2026), *Counterexamples to Wegner's Conjecture for Rectangles*: `https://arxiv.org/abs/2606.17854` & K. Bal (2026), *A 64-Rectangle Counterexample to Wegner's Conjecture and LP Gaps up to $5/2$*: `https://arxiv.org/abs/2607.11318`
+11. T. M. Chan and E. Grant (2014), *Exact algorithms and APX-hardness results for geometric packing and covering problems*, Comput. Geom. 47(2): 112–124: `https://doi.org/10.1016/j.comgeo.2012.04.001`
+12. P. Ashok, U. Azmi, and S. Govindarajan (2014), *Small strong epsilon nets*, Comput. Geom. 47(9): 899–909: `https://arxiv.org/abs/1208.2785`

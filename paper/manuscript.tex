@@ -67,7 +67,7 @@ Working strictly in a zero-floating-point exact integer/rational model, we estab
     \quad\text{vs.}\quad
     g_1(\R^4) \le \tau(4) = 24 < \infty,
   \]
-  closing the entire Euclidean-vs.-hyperbolic dimension table with zero remaining gaps. Via stereographic projection $\Sph^3 \setminus \{(0,0,0,-1)\} \to \R^3$, the same symmetric and asymmetric Rational Cantor--Clifford Tori yield two standalone consequences in discrete geometry: (a) a tight $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ lower bound (with $\mathrm{VCdim} = 2$) for \emph{dual} $\varepsilon$-nets of 3D Euclidean balls in $\R^3$ (and an unbounded $\Omega(\log(1/\varepsilon))$ LP integrality gap for Set Cover by 3D balls); and (b) the \emph{first superlinear lower bound} $\Omega(\frac{1}{\varepsilon}\log\log\frac{1}{\varepsilon})$ for \emph{primal} $\varepsilon$-nets of 3D Euclidean balls in $\R^3$, shattering the trivial $\Omega(1/\varepsilon)$ entry in the \emph{Handbook of Discrete and Computational Geometry}~\cite{MV17} (Table~47.4.1).
+  closing the entire Euclidean-vs.-hyperbolic dimension table with zero remaining gaps. Via stereographic projection $\Sph^3 \setminus \{(0,0,0,-1)\} \to \R^3$, the same symmetric and asymmetric Rational Cantor--Clifford Tori yield two standalone consequences in discrete geometry: (a) a tight $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ lower bound (with $\mathrm{VCdim} = 2$) for \emph{dual} $\varepsilon$-nets of 3D Euclidean balls in $\R^3$ (and an unbounded $\Omega(\log(1/\varepsilon))$ LP integrality gap for Set Cover by 3D balls); and (b) a superlinear lower bound $\Omega(\frac{1}{\varepsilon}\log\log\frac{1}{\varepsilon})$---tightened to unit natural-logarithm constant $\liminf_{\varepsilon \downarrow 0} \varepsilon F_{\mathcal{B}_3}(\varepsilon)/\ln\ln(1/\varepsilon) \ge 1$ and machine-verified in Lean~4 (Remark~\ref{rem:3d-balls-lean})---for \emph{primal} strong $\varepsilon$-nets of 3D Euclidean balls in $\R^3$, breaking the linear $\Omega(1/\varepsilon)$ bound tabulated in the \emph{Handbook of Discrete and Computational Geometry}~\cite{MV17} (Table~47.4.1).
   \item \textbf{Deterministic Additive-Dimension Embedding, Universal $O(\log N)$-Dim Hardness, and Near-Linear-Degree Tight $\Omega(\log N)$ SoS Lower Bounds (Theorems~\ref{thm:conway-repair}--\ref{thm:hyp-sos}):} We first identify and repair a Johnson--Lindenstrauss tie-breaking flaw in Property~(3) of Conway et al.~\cite{CDF+26} (SODA 2026), and collapse the embedding dimension across three generations from $\Theta(k^4 \log N)$ to a \emph{deterministic} exact-integer \emph{Moment-Curve + Bipolar-Code} embedding in additive dimension $d = 2\min(f_{\max}, s_{\max}) + O(\log N)$ (together with a polynomial-magnitude Polarization-Rescaled JL companion in $d = O(k \log N)$). In particular, a \emph{single universal dimension} $d = C_0 \log N$ (independent of $C$) is strongly NP-hard to $C$-approximate for every constant $C \ge 1$. Combining this embedding with a new zero-cloud homogeneous $\F_q$-MDS linear system ($C = \mathrm{RS}_2(\mathbb{P}^1(\F_q))$, $k=q+1$) featuring a purely counting pseudo-expectation and the exact degree-$2$ localizing identity $\sum_{j=1}^k x_{v_j} - 1 \equiv q (x_{v_1} x_{v_2})^2 \pmod{C}$ (losing only degree $2$, not $k$), we prove unconditionally that for every $\delta \in (0, 1/2)$ in $d = O(\log N)$ Euclidean dimensions, degree $D = \Omega(N^{1-\delta})$ Sum-of-Squares fails to beat an $\Omega(\delta \log N)$ integrality gap---matching the greedy $O(\log N)$ upper bound up to a constant factor! Pushing the same $\F_q$-MDS engine through our rational hyperbolic embedding $\R^{2k} \hookrightarrow \Hy^{2k+1}$ establishes a sharp curvature SoS phase transition: whereas fixed-dimension Euclidean single-source cover is exact at constant SoS degree $\tau(2k+1)$, fixed-dimension hyperbolic space $\Hy^{2k+1}$ defeats \emph{linear-degree} $\Omega_k(N)$ SoS with gap $k-1-\varepsilon$. We also derive the exact piecewise closed-form $\SA_2$ and $\SDP_1$ values on $K_v^{(k)}$ with threshold $v^*(k) = k^2-k+1$ (plus a closed-form degree-$4$ SoS gap $\to k/2$ via $p=2/k$) and delineate the boundary of geometric spectral cuts and global $\F_2/\F_3$ parity cuts on high-girth sparse hypergraphs.
   \item \textbf{Sharp Directed-vs.-Undirected Complexity Split in $\R^2$ (Theorem~\ref{thm:2d-undirected-np}):} Whereas Minimum-Edge \emph{Directed} Strictly Navigable Graphs in $\R^2$ and $\Hy^2$ are solvable in $\tilde{O}(n^{7/3}) \in \mathsf{P}$, we prove that Minimum-Edge \emph{Undirected} Strictly Navigable Graphs in $\R^2$ (\textsc{Min-Undirected-Nav-2D}) are \emph{strongly NP-complete}. The reduction from Planar Cubic Independent Set embeds every graph into a vacuum-sealed $100\Z \times 100\Z$ Faraday cage via a $\Z_2\times\Z_2$-closed wire-routing toolkit, a symmetric two-point $(90,\pm 90)$ vertex hub, and a constant-radius sightline shield ($R_{\max} \le 1303.8 < 1600$), certified end-to-end on zero-drop $\Z^2$ realizations of $\overline{K_2}, K_2, \overline{K_3}, P_3$, and $K_3$ ($n=768$, exact rational $\LP = 5645/4 < 1412 = \OPT$).
   \item \textbf{Positive Approximation Algorithms and Double-Exponential SH (Weak ETH) Tightness (Theorems~\ref{thm:12-7-approx}--\ref{thm:sh-double-exp}):} Complementing our hardness and hierarchy lower bounds, we establish three positive and parameterized-tightness results: (a) a polynomial-time \textbf{$\frac{12}{7}$-approximation} ($< 1.7143$) for undirected strictly navigable graphs in \emph{both} $\R^2$ and $\Hy^2$, strictly beating both trivial $2$-approximation (undirecting directed optima) and $3$-approximation (Delaunay) by balancing mandatory edges, Edmonds maximum mutual-completion matching, and the cocircular-safe 1D Voronoi-dual graph $DG(P)$; (b) exact $\mathrm{VCdim} = d$ (via inversion) coupled with Theorem~\ref{thm:kissing}, collapsing the Euclidean LP gap from exponential $2^{0.401d}$ to quadratic $\limsup_{d\to\infty} g_1(\R^d)/d^2 \le 0.401\ln 2 \approx 0.2780$ and yielding a polynomial-time $O(\min(d^2, d\log\OPT_s, \log n))$-approximation that strictly beats the $O(\log n)$ greedy algorithms of~\cite{CDF+26,KPW26} for all $d = o(\sqrt{\log n})$; and (c) under Stearns and Hunt's Satisfiability Hypothesis (SH, equivalent to Weak ETH)~\cite{SH90,MHG26}---which remains intact following the October 2026 $2^{O(n\log\log n/\sqrt{\log n})}$ refutation of strict ETH---no $2^{2^{o(d)}}\cdot\mathrm{poly}(N)$ exact algorithm exists for \textsc{Min-Directed-Nav-$d$}, matching the kissing-number brute-force upper bound $N^{2^{0.401d+o(d)}}$ at the double-exponential scale with zero exponent loss (Section~\ref{sec:path-a-algs}).
@@ -534,6 +534,18 @@ $\mathcal{R}(4,4,r=3)$ (Dual 3D balls) & $(320,\, 2688)$ & --- & 2 & $\ge 128$ (
 \label{tab:h4-3dballs}
 \end{table}
 
+\begin{remark}[Unit Natural-Logarithm Constant, Empty-Ball Dichotomy, and Lean~4 Formalization]\label{rem:3d-balls-lean}
+Replacing the binary digit alphabet in Theorem~\ref{thm:3d-balls-primal} (cf.~\cite{CPST09,PT13}) by a large $q$-ary alphabet with staged conditional binomial concentration and a uniform saddle lift $\Phi_h(x,y) = (x,y,h(x^2-y^2))$ eliminates the binary constant loss and bridges discrete scales to all sufficiently small real $\varepsilon > 0$: for bounded open Euclidean balls in $\R^3$, planar axis-parallel open ellipses, and planar axis-parallel open rectangles, the worst-case minimum strong $\varepsilon$-net size $F(\varepsilon)$ over nonempty finite point sets satisfies
+\[
+  \liminf_{\varepsilon \downarrow 0} \frac{\varepsilon F(\varepsilon)}{\ln\ln(1/\varepsilon)} \;\ge\; 1.
+\]
+This full-scale limit and its companion structural dichotomies are formally verified in the accompanying two-layer Lean~4 (\texttt{v4.36.0} + Mathlib) development (\texttt{lean/}, 36 axiom-audited theorems depending only on standard classical axioms):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Empty-ball ceiling vs.\ nonempty-ball shattering:} In 5D homogeneous lifting coordinates, pairwise incomparable boundary traces of empty 3D balls are $K_{3,3}$-free, yielding strong $\varepsilon$-nets of size $\le 3/\varepsilon$ for $n\varepsilon^3 \ge 9$ and $(2+o(1))/\varepsilon$ as $n\varepsilon^3 \to \infty$; similarly, 4D polytope facets satisfy $\sum_F k_F(k_F-3) \le 2n(n-3)$ and $|\{F : k_F \ge r\}| \le 8n(n-3)/r^2$ ($r \ge 3$), where the sharp universal constant $8$ is proved unconditionally on the real 4D moment curve for all $n \ge 5$ (for arbitrary 4D point sets, the 4D Euler and ridge-incidence identities enter as explicit hypotheses). In contrast, nonempty open 3D balls on explicit integer sets in $\Z^3$ strictly exceed $2/\varepsilon$, achieving certified full-intersection LP integrality gaps $\tau/\tau_{\LP} = \tau\varepsilon = 40/19 < 15/7 < 54/25 = 2.16$ for $r=4,5,6$ and exact worst-case $3$-point hitting numbers $(3,4,5)$ on $(6,7,8)$ points.
+  \item \textbf{Planar $c$-fat axis-parallel ellipses:} Dyadic aspect-ratio bucketing constructs weak $\varepsilon$-nets of size $\le 625\max(1,\lceil 2\log_2 c\rceil)\lfloor 1/\varepsilon \rfloor = O((1+\log c)/\varepsilon)$ piercing all continuous heavy $c$-fat open ellipses within $O(M(n/r+1)n^4)$ candidate proxy-disk evaluations (and $O(\kappa(1+\log c)/\varepsilon)$ strong $\varepsilon$-nets under local-core $(\delta,\kappa)$-quasi-uniformity), paired with a Base-32 moat embedding of Pach--Tardos Lemma~2.1 establishing the dual $\varepsilon$-net lower bound $\varepsilon |N| \ge \frac{1}{72}\min(1 + \ln c, \ln(1/\varepsilon))$ for all $c \ge 1$ and $0 < \varepsilon \le 1/32$.
+\end{enumerate}
+\end{remark}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{High-Dimensional Hardness, Hierarchy Barriers, and Non-Local Cuts}\label{sec:high-dim}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -913,7 +925,7 @@ We proved $33/14 \le g_1(\R^3) \le 12$. If the EGSW conjecture $\Pi(n) \le (\fra
 \end{openproblem}
 
 \begin{openproblem}[Closing the Primal 3D-Ball $\varepsilon$-Net Gap: $\log\log(1/\varepsilon)$ vs.\ $\log(1/\varepsilon)$]
-Theorem~\ref{thm:h4-sharp-blowup} settles the critical hyperbolic dimension ($g_1(\Hy^4) = \infty$) and gives the tight $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ lower bound for \emph{dual} 3D-ball $\varepsilon$-nets, while Theorem~\ref{thm:3d-balls-primal} establishes the first superlinear lower bound $\Omega(\frac{1}{\varepsilon}\log\log\frac{1}{\varepsilon})$ for \emph{primal} 3D-ball $\varepsilon$-nets. Can one close the remaining gap to $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ for primal 3D balls (the remaining half of Mustafa--Varadarajan~\cite{MV17}, Open Problem~5), or do primal 3D balls admit $o(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ $\varepsilon$-nets?
+Theorem~\ref{thm:h4-sharp-blowup} settles the critical hyperbolic dimension ($g_1(\Hy^4) = \infty$) and gives the tight $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ lower bound for \emph{dual} 3D-ball $\varepsilon$-nets, while Theorem~\ref{thm:3d-balls-primal} and Remark~\ref{rem:3d-balls-lean} establish the Lean~4-verified lower bound $\liminf_{\varepsilon \downarrow 0} \varepsilon F_{\mathcal{B}_3}(\varepsilon)/\ln\ln(1/\varepsilon) \ge 1$ for \emph{primal} strong 3D-ball $\varepsilon$-nets. Notably, Hoshen and Samotij~\cite{HS26} recently proved an $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ primal strong $\varepsilon$-net lower bound for lines in $\R^2$ (and hence for arbitrarily rotated planar ellipses), pinpointing the shared-axis constraint of axis-parallel ellipses and 3D balls as the exact geometric bottleneck. Can one close the remaining gap to $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ for primal 3D balls (Mustafa--Varadarajan~\cite{MV17}, Open Problem~5), or do primal 3D balls admit $o(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$ strong $\varepsilon$-nets?
 \end{openproblem}
 
 \begin{openproblem}[Global Non-Local Tools Beyond $\F_p$ Homology for $k \ge 3$]
@@ -937,6 +949,11 @@ Weighted capacitated, priority, and geometric set cover via improved quasi-unifo
 K.~L. Clarkson and K.~Varadarajan.
 Improved approximation algorithms for geometric set cover.
 \emph{Discrete Comput.\ Geom.} \textbf{37} (2007), 43--58.
+
+\bibitem{CPST09}
+X.~Chen, J.~Pach, M.~Szegedy, and G.~Tardos.
+Delaunay graphs of point sets in the plane with respect to axis-parallel rectangles.
+\emph{Random Struct.\ Algorithms} \textbf{34}(1) (2009), 11--23.
 
 \bibitem{CDF+26}
 A.~Conway, L.~Dhulipala, M.~Farach-Colton, R.~Johnson, B.~Landrum, C.~Musco, Y.~Shechter, T.~Suel, and R.~Wen.
@@ -973,6 +990,11 @@ D.~Haussler and E.~Welzl.
 $\varepsilon$-nets and simplex range queries.
 \emph{Discrete Comput.\ Geom.} \textbf{2} (1987), 127--151.
 
+\bibitem{HS26}
+Y.~Hoshen and W.~Samotij.
+Optimal lower bounds for $\varepsilon$-nets for lines in the plane.
+Preprint (2026), \url{https://arxiv.org/abs/2608.11457}.
+
 \bibitem{IPZ01}
 R.~Impagliazzo, R.~Paturi, and F.~Zane.
 Which problems have strongly exponential complexity?
@@ -991,7 +1013,7 @@ Almost tight bounds for $\varepsilon$-nets.
 \bibitem{KMP16}
 A.~Kupavskii, N.~H. Mustafa, and J.~Pach.
 New lower bounds for $\varepsilon$-nets.
-\emph{Proc.\ 32nd Sympos.\ Comput.\ Geom.\ (SoCG 2016)}, LIPIcs vol.~51, art.~54, pp.~54:1--54:16.
+\emph{Proc.\ 32nd Sympos.\ Comput.\ Geom.\ (SoCG 2016)}, LIPIcs vol.~51, art.~54, pp.~54:1--54:13.
 
 \bibitem{MdOF18}
 F.~C. Machado and F.~M. de Oliveira Filho.

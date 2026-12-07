@@ -117,5 +117,5 @@ P_19^* = [
 - 文献检索说明（通过 `literature-search-arxiv` 技能核对的完整论文链接）：
   1. N. H. Mustafa and K. Varadarajan (2017), *Epsilon-approximations and epsilon-nets*, Handbook of DCG Ch. 47: `https://arxiv.org/abs/1702.03676v3`
   2. J. Pach and G. Tardos (2013), *Tight lower bounds for the size of epsilon-nets*: `https://arxiv.org/abs/1012.1240`
-  3. A. Kupavskii, N. H. Mustafa, and J. Pach (2018), *New lower bounds for epsilon-nets*: `https://arxiv.org/abs/1807.07924v1`
+  3. A. Kupavskii, N. H. Mustafa, and J. Pach (2016), *New Lower Bounds for epsilon-Nets*, SoCG 2016 (LIPIcs, Vol. 51, pp. 54:1–54:13): `https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2016.54`
   4. Y. Hoshen and W. Samotij (2026), *Optimal lower bounds for epsilon-nets for lines in the plane*: `https://arxiv.org/abs/2608.11457`

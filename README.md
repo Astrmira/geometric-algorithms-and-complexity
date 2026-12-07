@@ -82,8 +82,8 @@ PvsNP/
 │   ├── 29_last_breath_alteration_and_s3_frontiers.md # 去 log|V| 截断版 Hoshen-Samotij 主定理、深度 d=4 满秩 S^3/Q^3 球面突破、球冠与有界球的 Radon 分离及六点跨层证书与四重非常规几何屏障
 │   ├── 30_volumetric_paradox_and_moat_collapse.md # 双线总攻：超图容器 k-影空阈值屏障、S^3 体积壳层度数坍缩悖论（路线2），及有界跳层护城河定理与 tau*eps=11/6 新纪录（路线1）
 │   ├── 31_holy_grail_3d_ball_breaking_2.md # 圣杯告破：三维开球四面体+平面完备分片定理、19点整数构造 tau*eps=40/19>2.10、r=5 突破与空球坍缩相变
-│   ├── 32_tightening_four_pillars.md # 椭圆弱网、四维富维面最佳统一常数 8、强网双对数下界的单位系数、六至八点精确极值
-│   └── 33_open_problems_and_next_frontiers_roadmap.md # 三维球强网的单对数缺口、九点三元球迹的未决极值与后续方向
+│   ├── 32_tightening_four_pillars.md # 椭圆弱网与准均匀强网、四维富维面最佳统一常数 8、强网双对数下界单位系数、六至八点极值与 Lean 4 映射表
+│   └── 33_open_problems_and_next_frontiers_roadmap.md # 三维球强网的单对数缺口、九点三元球迹的未决极值、后续方向与形式化论文表述规范
 ├── src/                       # 精确整数算术引擎、高阶松弛与几何/非局部割认证器
 │   ├── exact_nav.py           # 精确大整数覆盖矩阵与全图/单点可行性核验
 │   ├── lp_cert.py             # SA_1 求解 + 纯有理数对偶下界严格认证器
@@ -156,6 +156,11 @@ PvsNP/
     ├── exp29_volumetric_paradox_and_moat_collapse.py # 实验 29：笔记 30 —— 路线 2 (容器空影屏障 & 体积壳层度数悖论) 与路线 1 (护城河坍缩 & N=36,r=3 横截 11/6 新纪录) 认证
     ├── exp30_holy_grail_3d_ball_breaking_2.py # 实验 30：笔记 31 —— 330子集双向完备证书、r=3 新纪录 60/31、19点整数构造 40/19>2.10 与 r=5 及空球坍缩纯整数认证
     └── exp31_tightening_four_pillars.py # 复核笔记 32 的有限见证，输出具体球迹数、最小网和 LP 值
+└── lean/                      # Lean 4.36.0 双层形式化工程（36 条公理审计定理；详见 lean/README.md）
+    ├── EpsNets3D.lean         # 强网有限完整交集证书、连续开球、鞍面概率核与四级分离层级（Lean 核心库，15 条审计定理）
+    ├── EpsNets3D/             # 几何、分阶段二项概率、胖椭圆微格与精确证书模块
+    ├── analysis/              # 锁定 Mathlib 的实数全尺度 liminf、c-胖椭圆构造弱网/准均匀强网、对偶下界、三维空球与四维矩曲线紧常数 8（21 条审计定理）
+    └── check.ps1              # 统一构建两层工程、运行反例语义契约检查并审计全部 36 条最终定理的公理依赖
 ```
 
 ---
@@ -168,4 +173,7 @@ uv sync
 
 # 运行首批精确整数覆盖与 LP 证书核验实验
 uv run python experiments/exp01_conway_gap.py
+
+# 构建 ε-网的核心库和实数分析层，并检查语义契约
+& ./lean/check.ps1
 ```

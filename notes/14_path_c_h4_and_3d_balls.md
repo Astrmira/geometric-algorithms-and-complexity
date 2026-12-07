@@ -3,6 +3,7 @@
 > 对应核心引擎：`src/path_c_h4_and_3d_balls.py`
 > 对应端到端零浮点认证脚本：`experiments/exp13_path_c_h4_and_3d_balls.py`（4 大模块 100% 零浮点通过，总耗时 `9.26 s`）
 > 对应单元测试：`tests/test_exact_engine.py` 中的 `test_path_c_h4_and_3d_balls()`
+> 后续紧化与 Lean 4 形式化：本篇定理 14.3 的强网双对数下界已在[笔记 32 §2.2](32_tightening_four_pillars.md) 推进至单位自然对数前导系数 $\liminf_{\varepsilon \downarrow 0} \frac{\varepsilon F(\varepsilon)}{\ln\ln(1/\varepsilon)} \ge 1$，定理 14.5 的四维富维面计数常数 $31.47$ 已在[笔记 32 §2.1](32_tightening_four_pillars.md) 紧化至最佳统一常数 $8$，连同定理 14.6 的三维空球 $K_{3,3}$-自由性与线性强网上界均已在 [`lean/`](../lean/README.md)（`manuscript_theorem_32_2b`、`rich_facets_of_affine_supports`、`sharp_constant_eight_unconditional`、`all_empty_ball_boundaries_strong_net`）完成 Lean 4（`v4.36.0`）机器验证。
 > 参考核心文献：
 > - Pach & Tardos, *Tight lower bounds for the size of $\varepsilon$-nets*, JAMS 26 (2013), 645–658 (`arXiv:1012.1240`)
 > - Kupavskii, Mustafa & Pach, *New lower bounds for $\varepsilon$-nets*, SoCG 2016

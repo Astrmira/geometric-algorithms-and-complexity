@@ -88,4 +88,4 @@ $$M_s \;:=\; \bigcup \big\{ V_k : (k - s) \bmod P \in \{0, 1, \dots, G - 1\} \bi
   2. J. Pach and G. Tardos (2013), *Tight lower bounds for the size of epsilon-nets*: `https://arxiv.org/abs/1012.1240`
   3. Y. Hoshen and W. Samotij (2026), *Optimal lower bounds for epsilon-nets for lines in the plane*: `https://arxiv.org/abs/2608.11457`
   4. J. Balogh and J. Solymosi (2018), *On the number of points in general position in the plane*: `https://arxiv.org/abs/1711.10414v3`
-  5. A. Kupavskii, N. H. Mustafa, and J. Pach (2018/2016), *New lower bounds for epsilon-nets*: `https://arxiv.org/abs/1807.07924v1`
+  5. A. Kupavskii, N. H. Mustafa, and J. Pach (2016), *New Lower Bounds for epsilon-Nets*, SoCG 2016 (LIPIcs, Vol. 51, pp. 54:1–54:13): `https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2016.54`
