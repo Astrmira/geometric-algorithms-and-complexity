@@ -4,7 +4,10 @@ Title
 Superlinear Strong $\varepsilon$-Nets for Three-Dimensional Euclidean Balls and Axis-Parallel Ellipses
 
 Authors
-Wenxuan Xiao (Astrmira Tech.), Xu Cao (Astrmira Tech.)
+Wenxuan Xiao (Astrmira Tech.), Xu Cao (Astrmira Tech.), Wenrui Zhao (Shandong University)
+
+作者邮箱（按提供信息）
+Wenrui Zhao <infinite-vector@outlook.com>
 
 Abstract
 Let $F_{\mathcal{F}}(\varepsilon)$ be the largest minimum size of a strong $\varepsilon$-net on a finite point set for the range family $\mathcal{F}$. For bounded open Euclidean balls in $\mathbb{R}^3$, we prove $\liminf_{\varepsilon\downarrow0} \frac{\varepsilon F_{\mathcal{B}_3}(\varepsilon)} {\ln\ln(1/\varepsilon)} \ge 1$. This improves the linear lower bound recorded in the Handbook of Discrete and Computational Geometry. Whether three-dimensional balls require $\Omega(\varepsilon^{-1}\log(1/\varepsilon))$ points remains open. The construction uses planar points indexed by digit strings. On this sample, an axis-parallel ellipse can select a prescribed digit prefix and an interval of vertical ranks. A single lift to a saddle surface realizes all these ellipse traces by bounded open balls. A probabilistic choice of digits gives the lower bound, and a choice of sample size extends it to every sufficiently small real $\varepsilon$. The same leading constant holds for planar axis-parallel ellipses and rectangles. For the dual problem, a separate construction gives a tight $\Theta(\varepsilon^{-1}\log(1/\varepsilon))$ worst-case bound. We also give bounds for heavy boundary traces of empty balls, rich facets of convex $4$-polytopes, and ellipses of bounded aspect ratio, together with exact finite hitting-set examples. Lean 4 proofs accompany the primal and dual lower bounds, the four-dimensional facet bound, and the finite hitting-number certificates.
@@ -25,6 +28,6 @@ License
 由有权投稿的作者在 arXiv 页面选择，本包未预选。
 
 打包记录
-基准提交 fc3f1d6fb32a88eade60fc72aa295e13ee883cd0f96c30b1ae64521d531afb0e
+基准提交 4333c02cba4a0f2d51ce4911fde09d9f17d678503ede0e32648370216f3bf5a0
 主文件 main.tex；编译器 pdfLaTeX。
-首页列出两位作者的单位，不列邮箱。请在最终提交前确认作者顺序、授权以及 arXiv 生成的预览。
+请在最终提交前确认作者顺序、授权以及 arXiv 生成的预览。
