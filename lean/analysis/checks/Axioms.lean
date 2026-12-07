@@ -23,3 +23,12 @@ open EpsNets3D
 #print axioms moment4Curve_exposedPairs
 #print axioms moment4_unconditional_exposed_facets
 #print axioms sharp_constant_eight_unconditional
+
+-- 同时审计局部条件的正例及其在最终强网定理中的实例。
+#print axioms horizontalMesh_card
+#print axioms horizontalMesh_quasi_uniform
+#print axioms horizontalMesh_strong_net
+#print axioms squareMesh_card
+#print axioms squareMesh_quasi_uniform
+#print axioms squareMesh_disk_strong_net
+#print axioms squareMesh_large_proxy_round

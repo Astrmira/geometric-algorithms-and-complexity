@@ -1,7 +1,7 @@
 module
 
 public import EpsNetsAnalysis.Scales
-public import EpsNetsAnalysis.Ellipses
+public import EpsNetsAnalysis.LocalSampling
 public import EpsNetsAnalysis.DualEllipses
 public import EpsNetsAnalysis.EmptyBalls
 public import EpsNetsAnalysis.ExposedFaces

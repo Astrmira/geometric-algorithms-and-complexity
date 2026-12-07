@@ -1,7 +1,7 @@
 # 笔记 32　椭圆弱网、四维富维面计数与三维球强网下界
 
 > **核心定位与打磨目标**：
-> 本篇分别给出普适计数定理、强网的渐近存在性证明和有限点集证书。程序可复核具体实例；渐近结论的概率估计见 §2.2。全篇四大板块的核心定理均已在 [`lean/`](../lean/README.md)（Lean `v4.36.0` 核心库 + Mathlib 实数分析层，共 36 条公理审计定理）完成形式化验证，逐项映射与边界见 §5.1。
+> 本篇分别给出普适计数定理、强网的渐近存在性证明和有限点集证书。程序可复核具体实例；渐近结论的概率估计见 §2.2。各板块已有定理在 [`lean/`](../lean/README.md)（Lean `v4.36.0` 核心库 + Mathlib 实数分析层，共 43 条公理审计定理）通过验证，具体签名和仍需提供的几何前提见 §5.1。
 >
 > 1. **定理 32.1（二进纵横比晒网法：$c$-胖轴平行椭圆的 $O\big(\frac{1 + \log c}{\varepsilon}\big)$ 弱网与紧致胖度缩放谱）**：通过公比 $2$ 的二进纵横比桶分解与线性重标度，将笔记 27–28 的弱 $\varepsilon$-net（及准均匀局部核吸附强网）上界从多项式四次方 $O\big(\frac{c^4}{\varepsilon}\big)$ **指数级坍缩至对数依赖**
 >    $$|N_{\mathrm{weak}}| \;\le\; 625 \max\!\big(1, \lceil 2\log_2 c\rceil\big) \Big\lfloor \frac{1}{\varepsilon} \Big\rfloor \;=\; O\!\left(\frac{1 + \log c}{\varepsilon}\right),$$
@@ -23,7 +23,7 @@
 
 1. **二进晒网确定性弱 $\varepsilon$-net**：对任意 $\varepsilon \in (0, 1]$，存在多项式时间确定性构造的弱 $\varepsilon$-net $N_{\mathrm{weak}} \subset \mathbb{R}^2$，命中一切满足 $|E \cap P| > \varepsilon n$ 的 $E \in \mathcal{E}_{[1/c, c]}$，且其点数满足
    $$|N_{\mathrm{weak}}| \;\le\; 625 \cdot \max\!\big(1,\; \lceil 2\log_2 c \rceil\big) \cdot \Big\lfloor \frac{1}{\varepsilon} \Big\rfloor \;=\; O\!\left(\frac{1 + \log c}{\varepsilon}\right).$$
-2. **准均匀局部核吸附强网推论**：若各桶重标度后的点集满足局部核准均匀条件——即存在尺度 $\delta_m > 0$ 与统一重数上界 $\kappa \ge 1$，使任意半宽 $\delta_m$ 闭方盒至多含 $\kappa$ 个样本点，且凡完全落入某个重 $2$-胖开椭圆内部的半宽 $h \ge \delta_m$ 闭方盒均至少含 $1$ 个样本点——则对每个二进桶运行基于四点包围盒代理圆盘的局部核心吸附循环（当极小重代理圆盘半径 $R'_* < 16\delta_m$ 时直接收入盘内至多 $256\kappa$ 个样本点；当 $R'_* \ge 16\delta_m$ 时利用 $625$ 微格整胞内含引理在半宽 $R'_*/16 \ge \delta_m$ 的母格内各拾取至多 $1$ 个样本点），合并各桶后直接从输入点集选出大小至多 $625\kappa M(c)\lfloor |P|/\lceil \varepsilon |P|\rceil \rfloor = O\!\big(\frac{\kappa(1 + \log c)}{\varepsilon}\big)$ 的强 $\varepsilon$-网（Lean 4 形式化见 [`Ellipses.lean`](../lean/analysis/EpsNetsAnalysis/Ellipses.lean) 中的 `direct_cfat_weak_net_poly_candidates`、`two_fat_grid625_cell_contained` 与 `quasi_uniform_cfat_strong_net`）。
+2. **在局部取样条件下的强网。** 取 $r=\lceil\varepsilon n\rceil$。在每个重标度桶中，记 $D$ 为样本 $P_m$ 的闭轴平行包围盒。取尺度 $\delta_m>0$，要求每个半宽 $\delta_m$ 的闭方格至多含 $\kappa$ 个样本。覆盖条件仅涉及由 $P_m$ 中四点生成的代理圆盘 $C$ 及其 $625$ 个微格。设盘半径为 $R\ge16\delta_m$。对每个含至少 $r$ 个样本的二胖椭圆 $E$，若 $C$ 与 $E$ 共享样本，且 $E$ 内有两样本的 $\ell_\infty$ 距离至少为 $R$，则要求存在 $C$ 的一个半宽 $R/16$ 的闭微格 $Q$，使 $Q\cap P_m\ne\varnothing$ 且 $Q\cap D\subseteq E$。若各桶均满足这两项条件，则存在强网 $N\subseteq P$，击中所有含至少 $\varepsilon n$ 个样本的 $c$-胖椭圆，且 $|N|\le625\kappa M(c)\lfloor n/r\rfloor\le625\kappa M(c)/\varepsilon$。
 
 #### 严格证明
 令 $M=\max(1,\lceil 2\log_2 c\rceil)$，$a_m=2^m/c$。区间 $I_m=[a_m,2a_m]$，$0\le m<M$，覆盖 $[1/c,c]$。端点重叠不影响上界。对桶内半轴为 $(a,b)$ 的椭圆，施以线性变换
@@ -31,6 +31,10 @@ $$\Phi_m(x,y)=(x,a_my).$$
 变换后的半轴比满足
 $$1\le a/(a_m b)\le2.$$
 即 $\Phi_m(E)$ **恒为局部胖度 $c_{\mathrm{loc}} = 2$ 的轴平行椭圆（位于基准桶 $\mathcal{E}_{[1, 2]}$ 内，与全局胖度 $c$ 完全解耦！）**。在 $\Phi_m(P)$ 上以固定局部常数 $c_{\mathrm{loc}} = 2$ 执行定理 27.1 的最小最大半轴贪心剥离：每轮仅需铺设 $(6 c_{\mathrm{loc}}^2 + 1)^2 = 25 \times 25 = 625$ 个微格点并删去至少 $\lfloor \varepsilon n\rfloor + 1$ 个剩余点，至多 $\lfloor 1/\varepsilon \rfloor$ 轮终止；通过 $\Phi_m^{-1}(x, y') = (x, y'/a_m)$ 映回原平面并对全部 $M(c)$ 个桶取并集，总点数严格 $\le 625 M(c)\lfloor 1/\varepsilon \rfloor$。$\blacksquare$
+
+**强网证明及适用范围。** 每轮从剩余样本的重代理盘中取半径最小的 $C$，删去其中至少 $r$ 个点。若 $R<16\delta_m$，至多 $256$ 个半宽 $\delta_m$ 的方格覆盖圆盘，直接收录盘内剩余样本。若 $R\ge16\delta_m$，从每个有样本的微格中各取一点，至多取 $625$ 点。对与本轮共享样本的重椭圆 $E$，由 $E$ 内剩余样本的包围盒可造一个重代理盘，其半径等于这批样本的 $\ell_\infty$ 直径；最小性给出该直径至少为 $R$。局部条件因此给出一个有样本且与 $D$ 的交完全落在 $E$ 内的微格。所取样本在 $D$ 内，必命中 $E$。没有共享样本的椭圆在删点后保留原计数。每桶至多 $\lfloor n/r\rfloor$ 轮。
+
+[可满足的样本族](../lean/analysis/EpsNetsAnalysis/LocalSampling.lean)包括任意长水平整数点列，取 $\delta=1,\kappa=3$ 对所有阈值和所有纵向重标度都成立。完整二维整数方格在未重标度的桶中取 $\delta=1,\kappa=9$，已验证的阈值为 $r\ge |P|-1$。因此一桶圆盘情形可直接使用该二维实例。在 $65\times65$ 方格与 $r=4224$ 时，存在重代理圆盘，且每个重代理盘半径都至少为 16，故实际需要微格分支。一般二维点集或其他阈值仍须验证局部条件。旧版要求重椭圆内每个足够大的方格都含点；包住有限样本和远处空方格的大圆盘即排除该条件。
 
 ### 1.2 定理 32.1b（胖度参数对对偶下界与原始强网的影响）
 
@@ -205,11 +209,11 @@ $$\mathcal{B}_2 \;\subsetneq_{n_{\min}^* = 4}\; \mathcal{E}_{[1/c,\, c]}\;(c > 1
 
 ### 5.1 Lean 4（`v4.36.0`）形式化验证映射与理论边界
 
-双层形式化工程位于 [`lean/`](../lean/README.md)，通过 [`lean/check.ps1`](../lean/check.ps1) 统一构建并审计全部 **36 条旗舰定理**（核心库 15 条 + Mathlib 实数分析层 21 条，仅依赖标准公理 `propext`、`Classical.choice`、`Quot.sound`，零 `sorry`、零自定义公理）：
+双层形式化工程位于 [`lean/`](../lean/README.md)，通过 [`lean/check.ps1`](../lean/check.ps1) 统一构建并审计全部 **43 条定理**（核心库 15 条 + Mathlib 实数分析层 28 条，仅依赖标准公理 `propext`、`Classical.choice`、`Quot.sound`，零 `sorry`、零自定义公理）：
 
 | 本篇章节 | 对应 Lean 4 模块与核心定理 | 机器验证覆盖范围与显式边界 |
 |---|---|---|
-| **§1.1 定理 32.1a** | [`Ellipses.lean`](../lean/analysis/EpsNetsAnalysis/Ellipses.lean)：`all_cfat_real_weak_net`、`direct_cfat_weak_net_poly_candidates`、`two_fat_grid625_cell_contained`、`quasi_uniform_cfat_strong_net` | 覆盖全连续不可数重 $c$-胖开椭圆族的 $625 M \lfloor n/r \rfloor$ 弱网（含直接由四点包围盒代理圆盘贪心构造且候选圆盘评估次数 $\le M(\lfloor n/r \rfloor + 1)n^4$ 的无 `sInf` 版本，未建立实数图灵机位复杂度模型），以及微格整胞内含定理与 $(\delta_m, \kappa)$-准均匀局部核吸附 $625\kappa M / \varepsilon$ 强网推论。 |
+| **§1.1 定理 32.1a** | [`Ellipses.lean`](../lean/analysis/EpsNetsAnalysis/Ellipses.lean)：`all_cfat_real_weak_net`、`direct_cfat_weak_net_poly_candidates`、`two_fat_grid625_cell_contained`、`quasi_uniform_cfat_strong_net` | 覆盖全连续不可数重 $c$-胖开椭圆族的 $625 M \lfloor n/r \rfloor$ 弱网（含直接由四点包围盒代理圆盘贪心构造且候选圆盘评估次数 $\le M(\lfloor n/r \rfloor + 1)n^4$ 的无 `sInf` 版本，未建立实数图灵机位复杂度模型），以及在 §1.1 的代理盘微格取样条件下的 $625\kappa M/\varepsilon$ 强网；正例及各自适用阈值见 [LocalSampling](../lean/analysis/EpsNetsAnalysis/LocalSampling.lean)。 |
 | **§1.2 定理 32.1b** | [`DualEllipses.lean`](../lean/analysis/EpsNetsAnalysis/DualEllipses.lean)：`pach_tardos_lemma_2_1`、`cfat_dual_net_lower_bound_strict`、`cfat_dual_net_lower_bound` | 完整形式化 Pach–Tardos 引理 2.1（坏兄弟剪枝与四元纤维错排双射）及 Base-32 护城河实椭圆平移嵌入，对所有 $c \ge 1,\; 0 < \varepsilon \le 1/32$ 证明严格与非严格阈值对偶网下界 $\frac{1}{72}\min(1 + \ln c, \ln(1/\varepsilon)) \le \varepsilon |N|$。 |
 | **§2.1 定理 32.2a & 笔记 14.6** | [`FacetCounts.lean`](../lean/analysis/EpsNetsAnalysis/FacetCounts.lean)、[`ExposedFaces.lean`](../lean/analysis/EpsNetsAnalysis/ExposedFaces.lean)、[`EmptyBalls.lean`](../lean/analysis/EpsNetsAnalysis/EmptyBalls.lean)：`rich_facets_of_affine_supports`、`moment4Curve_exposedPairs`、`moment4_unconditional_exposed_facets`、`sharp_constant_eight_unconditional`、`all_empty_ball_boundaries_strong_net` | 从实四维仿射支撑形式推出非棱顶点对至多共属两个不可比维面；一般点集定理将四维 Euler 关系与脊面入射数作为显式前提（未从任意四维凸包自动导出），而在实四维矩曲线 `moment4Curve n`（$n \ge 5$）上无条件证明 2-邻接性、构造 $n(n-3)/2$ 个暴露四面体维面、核验全部 Euler 前提并证出常数 $8$ 的无条件紧性。三维空球边界由五维齐次秩排除 $K_{3,3}$，导出 $n\varepsilon^3 \ge 9$ 时的 $3/\varepsilon$ 与大尺度 $(2+\eta)/\varepsilon$ 强网。 |
 | **§2.2 定理 32.2b** | [`EpsNetsAnalysis.lean`](../lean/analysis/EpsNetsAnalysis.lean)、[`Scales.lean`](../lean/analysis/EpsNetsAnalysis/Scales.lean)、[`ProbabilisticLimInf.lean`](../lean/EpsNets3D/ProbabilisticLimInf.lean)：`manuscript_theorem_32_2b`、`all_small_epsilon_finsets`、`real_standard_threshold_liminf` | 覆盖 $q$-元分层条件概率、共同鞍面提升至三维有界开球，以及离散层到全部充分小连续实数 $\varepsilon > 0$ 的整数倍数桥接，在严格与非严格重范围阈值下均证出 $\liminf_{\varepsilon \downarrow 0} \frac{\varepsilon F(\varepsilon)}{\ln\ln(1/\varepsilon)} \ge 1$。 |

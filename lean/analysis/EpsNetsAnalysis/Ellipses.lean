@@ -22,6 +22,14 @@ private theorem countPts_filter (E : SemiAxisEllipse2 ℝ) (ps : List (ℝ × �
   | nil => rfl
   | cons a l ih => by_cases h : E.contains a <;> simp [countPtsIn, h, ih, Nat.add_comm]
 
+/-- 在无重点表上，用有限集合过滤后的基数计算椭圆内的样本数。 -/
+theorem countPtsIn_card_filter (E : SemiAxisEllipse2 ℝ) (ps : List (ℝ × ℝ)) (hd : ps.Nodup) :
+    countPtsIn E ps = (ps.toFinset.filter E.contains).card := by
+  rw [countPts_filter, ← List.toFinset_card_of_nodup (List.Pairwise.filter _ hd)]
+  congr 1
+  ext z
+  simp
+
 /-- 两个不同样本点的坐标差有统一的正下界。 -/
 private theorem sep_of_finite (s : Finset (ℝ × ℝ)) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ a ∈ s, ∀ b ∈ s, a ≠ b →
@@ -303,14 +311,14 @@ private theorem countPtsIn_mono {A B : SemiAxisEllipse2 ℝ} (xs : List (ℝ × 
       simp [hAx, hBx]; omega
     · by_cases hBx : B.contains x <;> simp [hAx, hBx] <;> omega
 
-/-- **四点包围盒圆盘代理逼近引理**：
-    对无重点表 `s`、`r ≥ 2` 及**任意**连续开椭圆 `E`（满足 `r ≤ countPtsIn E s`），
-    `candidateDisksFromPts s` 中必存在一颗显式开圆盘 `C`，包含 `E ∩ s` 的全部样本点（故 `r ≤ countPtsIn C s`），
-    且半径满足二近似界 `C.maxAxis ≤ 2 * E.maxAxis`！ -/
-theorem exists_proxy_disk_of_heavy (s : List (ℝ × ℝ)) (hd : s.Nodup)
+/-- 目标椭圆内有两个样本，其无穷范数距离至少为给定半径。 -/
+def HasSampleSpan (ps : List (ℝ × ℝ)) (E : SemiAxisEllipse2 ℝ) (R : ℝ) : Prop :=
+  ∃ a ∈ ps, ∃ b ∈ ps, E.contains a ∧ E.contains b ∧ R ≤ max |b.1-a.1| |b.2-a.2|
+
+private theorem proxy_with_span (s : List (ℝ × ℝ)) (hd : s.Nodup)
     (r : ℕ) (hr2 : 2 ≤ r) (E : SemiAxisEllipse2 ℝ) (hE : r ≤ countPtsIn E s) :
     ∃ C ∈ candidateDisksFromPts s,
-      C.a = C.b ∧ r ≤ countPtsIn C s ∧ C.maxAxis ≤ 2 * E.maxAxis := by
+      C.a = C.b ∧ r ≤ countPtsIn C s ∧ C.maxAxis ≤ 2 * E.maxAxis ∧ HasSampleSpan s E C.maxAxis := by
   classical
   have h_filt_len : r ≤ (s.filter (fun x => decide (E.contains x))).length := by
     rwa [← countPts_filter]
@@ -412,7 +420,24 @@ theorem exists_proxy_disk_of_heavy (s : List (ℝ × ℝ)) (hd : s.Nodup)
     have b_u2 := sq_bound _ _ hR (E.coord_offset_lt_maxAxis u2 (mem_l u2 hu2_in).2).2
     have b_v2 := sq_bound _ _ hR (E.coord_offset_lt_maxAxis v2 (mem_l v2 hv2_in).2).2
     exact max_le (abs_le.mpr ⟨by linarith, by linarith⟩) (abs_le.mpr ⟨by linarith, by linarith⟩)
-  exact ⟨C, hC_cand, rfl, le_trans hE (countPtsIn_mono s h_sub_C), hC_max ▸ hD_le_2R⟩
+  refine ⟨C,hC_cand,rfl,le_trans hE (countPtsIn_mono s h_sub_C),hC_max ▸ hD_le_2R,?_⟩
+  rw [hC_max]
+  by_cases hxy : |v2.2-u2.2| ≤ |v1.1-u1.1|
+  · exact ⟨u1,(mem_l _ hu1_in).1,v1,(mem_l _ hv1_in).1,(mem_l _ hu1_in).2,
+      (mem_l _ hv1_in).2,by simp [D,max_eq_left hxy]⟩
+  · exact ⟨u2,(mem_l _ hu2_in).1,v2,(mem_l _ hv2_in).1,(mem_l _ hu2_in).2,
+      (mem_l _ hv2_in).2,by simp [D,max_eq_right (le_of_not_ge hxy)]⟩
+
+/-- **四点包围盒圆盘代理逼近引理**：
+    对无重点表 `s`、`r ≥ 2` 及**任意**连续开椭圆 `E`（满足 `r ≤ countPtsIn E s`），
+    `candidateDisksFromPts s` 中必存在一颗显式开圆盘 `C`，包含 `E ∩ s` 的全部样本点（故 `r ≤ countPtsIn C s`），
+    且半径满足二近似界 `C.maxAxis ≤ 2 * E.maxAxis`！ -/
+theorem exists_proxy_disk_of_heavy (s : List (ℝ × ℝ)) (hd : s.Nodup)
+    (r : ℕ) (hr2 : 2 ≤ r) (E : SemiAxisEllipse2 ℝ) (hE : r ≤ countPtsIn E s) :
+    ∃ C ∈ candidateDisksFromPts s,
+      C.a = C.b ∧ r ≤ countPtsIn C s ∧ C.maxAxis ≤ 2 * E.maxAxis := by
+  obtain ⟨C,h1,h2,h3,h4,_⟩ := proxy_with_span s hd r hr2 E hE
+  exact ⟨C,h1,h2,h3,h4⟩
 
 /-- 直接从点表运行的 `2`-胖椭圆弱网贪心剥离循环，同时统计实际评估的候选圆盘总数 -/
 def directTwoFatLoop : ℕ → List (ℝ × ℝ) → ℕ → List (ℝ × ℝ) × ℕ
@@ -823,17 +848,36 @@ private theorem pickCellSample_spec (q : ℝ × ℝ) (h : ℝ) (allPts : List (�
         · exact False.elim (hp ⟨hw1, hw2⟩)
         · exact ih3 ⟨w, h_tail, hw1, hw2⟩
 
-/-- 单桶 `(δ, κ)`-准均匀局部核密度条件（针对有限样本点集 `ps` 与重范围阈值 `r`）：
-    1. **上密度打包界（Packing）**：平面上任意半宽 `δ` 的闭方盒至多包含 `κ` 个 `ps` 中的样本点；
-    2. **活跃内缩核非空界（Covering）**：凡半宽 `h ≥ δ` 的闭方盒 `B_∞(q, h)` 完全包含在某颗含至少 `r` 个 `ps` 样本点的
-       `2`-胖开椭圆内部（即落入数据分布的活跃区内部），则 `B_∞(q, h)` 内至少包含 `ps` 中 1 个样本点。 -/
+/-- 样本的闭轴平行包围盒，允许点集共线。 -/
+def InSampleBox (ps : List (ℝ × ℝ)) (w : ℝ × ℝ) : Prop :=
+  (∃ a ∈ ps, a.1 ≤ w.1) ∧ (∃ b ∈ ps, w.1 ≤ b.1) ∧
+  (∃ a ∈ ps, a.2 ≤ w.2) ∧ (∃ b ∈ ps, w.2 ≤ b.2)
+
+theorem mem_sample_box {ps : List (ℝ × ℝ)} {z : ℝ × ℝ} (hz : z ∈ ps) : InSampleBox ps z :=
+  ⟨⟨z,hz,le_rfl⟩,⟨z,hz,le_rfl⟩,⟨z,hz,le_rfl⟩,⟨z,hz,le_rfl⟩⟩
+
+/-- 仅对输入四点生成的代理圆盘检查覆盖。大圆盘与重椭圆共享样本且其半径
+    不超过椭圆内样本跨度时，要求有一个含样本的微格，其与样本包围盒的交包含在椭圆内。
+    半宽 δ 的盒内点数上界用于小圆盘分支。 -/
 def IsBucketQuasiUniform (δ : ℝ) (κ r : ℕ) (ps : List (ℝ × ℝ)) : Prop :=
   0 < δ ∧
   (∀ x0 y0 : ℝ, (ps.filter (fun p => decide (|p.1 - x0| ≤ δ ∧ |p.2 - y0| ≤ δ))).length ≤ κ) ∧
-  (∀ (q : ℝ × ℝ) (h : ℝ), δ ≤ h →
-    (∃ E : SemiAxisEllipse2 ℝ, E.isTwoFat ∧ r ≤ countPtsIn E ps ∧
-      ∀ w : ℝ × ℝ, |w.1 - q.1| ≤ h → |w.2 - q.2| ≤ h → E.contains w) →
-    ∃ z ∈ ps, |z.1 - q.1| ≤ h ∧ |z.2 - q.2| ≤ h)
+  (∀ C ∈ candidateDisksFromPts ps, δ ≤ C.maxAxis / 16 →
+    ∀ E : SemiAxisEllipse2 ℝ, E.isTwoFat → r ≤ countPtsIn E ps →
+    (∃ p ∈ ps, C.contains p ∧ E.contains p) → HasSampleSpan ps E C.maxAxis →
+    ∃ q ∈ microGrid625 C,
+      (∃ z ∈ ps, |z.1-q.1| ≤ C.maxAxis/16 ∧ |z.2-q.2| ≤ C.maxAxis/16) ∧
+      ∀ w : ℝ × ℝ, InSampleBox ps w → |w.1-q.1| ≤ C.maxAxis/16 →
+        |w.2-q.2| ≤ C.maxAxis/16 → E.contains w)
+
+private theorem proxy_candidates_mono {s ps : List (ℝ × ℝ)} (h : ∀ p ∈ s, p ∈ ps)
+    {C : SemiAxisEllipse2 ℝ} (hC : C ∈ candidateDisksFromPts s) : C ∈ candidateDisksFromPts ps := by
+  obtain ⟨u,hu,h₁⟩ := List.mem_flatMap.mp hC
+  obtain ⟨v,hv,h₂⟩ := List.mem_flatMap.mp h₁
+  obtain ⟨x,hx,h₃⟩ := List.mem_flatMap.mp h₂
+  obtain ⟨y,hy,h₄⟩ := List.mem_flatMap.mp h₃
+  exact List.mem_flatMap.mpr ⟨u,h _ hu,List.mem_flatMap.mpr ⟨v,h _ hv,
+    List.mem_flatMap.mpr ⟨x,h _ hx,List.mem_flatMap.mpr ⟨y,h _ hy,h₄⟩⟩⟩⟩
 
 /-- 由半宽 `δ` 单盒重数 `≤ κ` 自动推出：任何半轴 `R < 16 * δ` 的开圆盘内部至多包含 `256 * κ` 个互异样本点！ -/
 private theorem small_disk_pts_le_256_kappa (δ : ℝ) (hδ : 0 < δ) (κ : ℕ) (ps : List (ℝ × ℝ)) (hd : ps.Nodup)
@@ -911,6 +955,16 @@ private theorem small_disk_pts_le_256_kappa (δ : ℝ) (hδ : 0 < δ) (κ : ℕ)
       _ = (K * K) * κ := by rw [Finset.sum_const, Finset.card_product, Finset.card_range, smul_eq_mul]
   rw [← List.toFinset_card_of_nodup (List.Pairwise.filter _ hd)]
   exact h_gen 16 (le_refl 16)
+
+/-- 在上密度条件下，超过小盘容量的重圆盘必进入微格分支。 -/
+theorem heavy_disk_radius_lower {δ : ℝ} (hδ : 0 < δ) (κ r : ℕ) (ps : List (ℝ × ℝ)) (hd : ps.Nodup)
+    (hp : ∀ x y : ℝ, (ps.filter (fun p => decide (|p.1-x| ≤ δ ∧ |p.2-y| ≤ δ))).length ≤ κ)
+    (hr : 256 * κ < r) (C : SemiAxisEllipse2 ℝ) (hC : C.a = C.b) (h : r ≤ countPtsIn C ps) :
+    16*δ ≤ C.maxAxis := by
+  by_contra! hs
+  have hbound := small_disk_pts_le_256_kappa δ hδ κ ps hd hp C hC hs
+  rw [countPts_filter] at h
+  omega
 
 /-- 单桶局部核心吸附强网循环：
     - 当最小重圆盘半径 `R* < 16 * δ` 时，直接吸干圆盘内的样本点（至多 `256 * κ ≤ 625 * κ` 个真实样本点）；
@@ -1079,16 +1133,19 @@ private theorem directAdsorbTwoFatStrongNet_sound (δ : ℝ) (κ : ℕ) (hκ : 1
               split_ifs with h_sm
               · refine ⟨p, List.mem_append_left _ (List.mem_filter.mpr ⟨hp_rem, decide_eq_true hp_Cs⟩), hp_E⟩
               · have h_ge_delta : δ ≤ Cs.maxAxis / 16 := by linarith
-                obtain ⟨CE, hCE_in, hCE_eq, hCE_cnt, hCE_2E⟩ := exists_proxy_disk_of_heavy remPts h_nd r hr2 E hE_rem
+                obtain ⟨CE,hCE_in,hCE_eq,hCE_cnt,_,a,ha,b,hb,hEa,hEb,hspan⟩ :=
+                  proxy_with_span remPts h_nd r hr2 E hE_rem
                 have hCE_cons : CE ∈ C0 :: rest := by
-                  rw [← h_act]; exact List.mem_filter.mpr ⟨hCE_in, decide_eq_true ⟨hCE_eq, hCE_cnt⟩⟩
-                have hCs_2E : Cs.maxAxis ≤ 2 * E.maxAxis := le_trans (hCs_min CE hCE_cons) hCE_2E
-                obtain ⟨q, hq_grid, hq_box_E⟩ := two_fat_grid625_cell_contained Cs E p hE2 hCs_2E hp_Cs hp_E
-                have h_ex_sample : ∃ z ∈ ps, |z.1 - q.1| ≤ Cs.maxAxis / 16 ∧ |z.2 - q.2| ≤ Cs.maxAxis / 16 :=
-                  h_cov q (Cs.maxAxis / 16) h_ge_delta ⟨E, hE2, hE_ps, hq_box_E⟩
-                obtain ⟨z, hz_pick, hz1, hz2⟩ :=
-                  (pickCellSample_spec q (Cs.maxAxis / 16) ps).2.2 h_ex_sample
-                exact ⟨z, List.mem_append_left _ (List.mem_flatMap.mpr ⟨q, hq_grid, hz_pick⟩), hq_box_E z hz1 hz2⟩
+                  rw [← h_act]; exact List.mem_filter.mpr ⟨hCE_in, decide_eq_true ⟨hCE_eq,hCE_cnt⟩⟩
+                have hs : HasSampleSpan ps E Cs.maxAxis :=
+                  ⟨a,h_sub_ps _ ha,b,h_sub_ps _ hb,hEa,hEb,(hCs_min CE hCE_cons).trans hspan⟩
+                obtain ⟨q,hq_grid,h_occ,h_cell⟩ := h_cov Cs
+                  (proxy_candidates_mono h_sub_ps (List.mem_filter.mp hCs_act).1)
+                  h_ge_delta E hE2 hE_ps ⟨p,h_sub_ps _ hp_rem,hp_Cs,hp_E⟩ hs
+                obtain ⟨z,hz_pick,hz1,hz2⟩ := (pickCellSample_spec q (Cs.maxAxis/16) ps).2.2 h_occ
+                have hzps := ((pickCellSample_spec q (Cs.maxAxis/16) ps).2.1 z hz_pick).1
+                exact ⟨z,List.mem_append_left _ (List.mem_flatMap.mpr ⟨q,hq_grid,hz_pick⟩),
+                  h_cell z (mem_sample_box hzps) hz1 hz2⟩
             · -- 若 E 与 Cs ∩ remPts 无任何公共点，则删去 Cs 内部点不改变 E 在 remPts' 中的样本点数！
               have h_cnt_eq : countPtsIn E remPts' = countPtsIn E remPts :=
                 countPtsIn_filter_disjoint Cs E remPts (fun p hp hCp hEp => h_share ⟨p, hp, hCp, hEp⟩)
