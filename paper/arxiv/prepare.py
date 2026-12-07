@@ -12,14 +12,29 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 OUT = Path(__file__).resolve().parent
 ROOT = OUT.parents[1]
 PAPER = "paper/focs26_3d_balls_eps_nets.tex"
-AUTHORS = ("Wenxuan Xiao", "Xu Cao")
-AFFILIATION = "Astrmira Tech."
 TITLE = r"Superlinear Strong $\varepsilon$-Nets for Three-Dimensional Euclidean Balls and Axis-Parallel Ellipses"
 PACKAGE = OUT / "3d-balls-epsilon-nets-arxiv.zip"
 
 
 def git(*args: str) -> bytes:
     return subprocess.check_output(["git", *args], cwd=ROOT)
+
+
+def authors(tex: str) -> list[tuple[str, str, str]]:
+    # 从具名版作者栏读取姓名、单位及可选邮箱，供 PDF 和表单共用。
+    lines = re.findall(r"(?m)^\\author\{(.+)\}$", tex)
+    if len(lines) != 1:
+        raise ValueError("未找到唯一的具名作者栏。")
+    records = []
+    for entry in re.split(r"\s+\\and\s+", lines[0]):
+        match = re.fullmatch(
+            r"([^{}\\]+)\\\\\{\\small ([^{}\\]+)\}"
+            r"(?:\\\\\{\\small\\href\{mailto:([^{}]+)\}\{\\nolinkurl\{\3\}\}\})?", entry)
+        if not match:
+            raise ValueError(f"无法读取作者的姓名、单位或邮箱：{entry}")
+        name, affiliation, email = match.groups()
+        records.append((name, affiliation, email or ""))
+    return records
 
 
 def preprint(source: str) -> str:
@@ -34,13 +49,13 @@ def preprint(source: str) -> str:
         if source.count(old) != 1:
             raise ValueError("独立稿的标题页已变化，请重新核对 arXiv 转换。")
         source = source.replace(old, new)
-    matcher = r"(?ms)^\\iffocssubmission\n\\author\{.*?^\\fi$"
-    author = r"\author{" + r" \and ".join(name + r"\\{\small " + AFFILIATION + "}" for name in AUTHORS) + "}"
-    source, n = re.subn(matcher, lambda _: author, source)
+    matcher = r"(?m)^\\iffocssubmission\n\\author\{Anonymous Author\(s\)\}\n\\else\n(\\author\{.+\})\n\\fi$"
+    source, n = re.subn(matcher, lambda m: m[1], source)
     if n != 1:
         raise ValueError("无法确定匿名作者栏。")
     pdf_title = TITLE.replace(r"$\varepsilon$", "epsilon")
-    pdf_meta = r"\hypersetup{pdftitle={" + pdf_title + "},pdfauthor={" + ", ".join(AUTHORS) + "}}"
+    names = ", ".join(name for name, _, _ in authors(source))
+    pdf_meta = r"\hypersetup{pdftitle={" + pdf_title + "},pdfauthor={" + names + "}}"
     return source.replace(r"\date{}", pdf_meta + "\n" + r"\date{}")
 
 
@@ -54,16 +69,18 @@ def metadata(tex: str, revision: str) -> str:
     abstract = " ".join(abstract.replace("~", " ").split()).replace("$ \\liminf", "$\\liminf").replace("1 . $", "1$.")
     if len(abstract) > 1920:
         raise ValueError("摘要超过 arXiv 的 1920 字符上限。")
+    records = authors(tex)
     return "\n".join([
         "以下文本用于 arXiv 表单，不随源码 ZIP 上传。", "",
-        "Title", TITLE, "", "Authors", ", ".join(f"{name} ({AFFILIATION})" for name in AUTHORS), "",
+        "Title", TITLE, "", "Authors", ", ".join(f"{name} ({aff})" for name, aff, _ in records), "",
+        "作者邮箱（按提供信息）", *(f"{name} <{email}>" for name, _, email in records if email), "",
         "Abstract", abstract, "", "Primary category（建议）", "cs.CG (Computational Geometry)", "",
         "Cross-list（可选）", "math.CO (Combinatorics)，需要时再选。", "",
         "Comments（可直接粘贴）", "Includes Lean 4 proofs and finite geometric certificates as ancillary files.", "",
         "Journal reference / DOI", "无已确认的正式发表信息，留空。", "",
         "License", "由有权投稿的作者在 arXiv 页面选择，本包未预选。", "",
         "打包记录", "基准提交 " + revision, "主文件 main.tex；编译器 pdfLaTeX。",
-        "首页列出两位作者的单位，不列邮箱。请在最终提交前确认作者顺序、授权以及 arXiv 生成的预览。", "",
+        "请在最终提交前确认作者顺序、授权以及 arXiv 生成的预览。", "",
     ])
 
 
