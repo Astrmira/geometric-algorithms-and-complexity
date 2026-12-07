@@ -1,6 +1,6 @@
 # 笔记 33：全景战略地图、七大公开开放问题与下一阶段高阶攻坚路线图
 
-> **阶段定位（截至笔记 32 四大板块终极紧化、笔记 29–31 独立整数证书合龙 & `lean/` 双层 43 定理形式化闭环）**：
+> **阶段定位（截至笔记 32 四大板块终极紧化、笔记 29–31 独立整数证书合龙 & `lean/` 双层 67 条定理公理审计）**：
 > 本路线图以[笔记 32 修订稿](32_tightening_four_pillars.md)及其 [Lean 4 形式化工程](../lean/README.md)为基线。计数定理、渐近存在性定理、有限实例、形式化覆盖边界及待证问题分别标注。
 > - 本笔记专门作为**全局战略档案**，系统封存：
 >   1. 当前距离三维球 $\Theta\big(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon}\big)$ 终极猜想的**零水分渐近坐标评估与双向悬案研判**；
@@ -138,8 +138,8 @@ $$\liminf_{\varepsilon\downarrow0}\frac{\varepsilon F_{\mathcal B_3}(\varepsilon
    - **Ajwani et al. (2026, `arXiv:2606.17854`) 与 Bal (2026, `arXiv:2607.11318`)**：研究平面矩形 Wegner 猜想反例与矩形刺穿/打包（独立集 LP）比值（最高 $5/2$）；这与我们在固定 25 点三维整数集上球迹横截数与分数横截数的精确 LP 整性间隙 $54/25 = 2.16$ 属于不同优化对偶量，绝不混排在同一张纪录表中。
    - **Kim & Park (`Contrib. Discrete Math.`)、Chan & Grant (2014) 与 Ashok, Azmi & Govindarajan (`arXiv:1208.2785`)**：严格区分线性点面关联和 $\sum k_F$ 与二次富面计数、区分对象集合覆盖 APX-困难性与点强/弱网规模增长阶、区分固定小预算强网与固定 $N$ 点三维球横截比。
 5. **Lean 4（`v4.36.0`）机器验证证据的精确论文表述规范**：
-   - 第一篇论文可在引言与正文对应定理处说明核心结果已由 [`lean/`](../lean/README.md)（共 43 条经 [`lean/check.ps1`](../lean/check.ps1) 自动审计公理的定理，仅依赖标准经典公理 `propext`、`Classical.choice`、`Quot.sound`）完成形式化核验：包括全尺度实数下极限 $\liminf_{\varepsilon \downarrow 0} \frac{\varepsilon F(\varepsilon)}{\ln\ln(1/\varepsilon)} \ge 1$（`manuscript_theorem_32_2b`，覆盖三维有界开球、平面轴平行开椭圆与矩形的严格/非严格重范围阈值）、三维空球边界 $K_{3,3}$-自由性与 $3/\varepsilon$ 及 $(2+\eta)/\varepsilon$ 强网（`all_empty_ball_boundaries_strong_net`）、平面 $c$-胖椭圆直接点集多项式候选弱网与代理盘微格局部取样条件下的强网及无穷正例族（`direct_cfat_weak_net_poly_candidates`、`quasi_uniform_cfat_strong_net`、[LocalSampling.lean](../lean/analysis/EpsNetsAnalysis/LocalSampling.lean)）、对偶 $c$-胖椭圆端到端下界 $\frac{1}{72}\min(1+\ln c, \ln(1/\varepsilon))$（`cfat_dual_net_lower_bound`）、完整样本交集契约下的有限球横截证书（$\frac{40}{19} < \frac{15}{7} < \frac{54}{25}$ 与 $(H_6,H_7,H_8)=(3,4,5)$）以及定理 32.4 的四级普适分离最小顶点数。
-   - 同时须在论文形式化说明段**如实披露两项显式边界**：(i) 一般四维仿射支撑富维面定理 `rich_facets_of_affine_supports` 仍将任意四维多胞体的 Euler 关系与脊面双计数作为显式前提输入（尚未从任意四维凸包自动导出面格 Euler 公式），而在极值紧例实四维矩曲线 `moment4Curve n`（$n \ge 5$）上已无条件核验全部前提并证出最佳常数 $8$ 不可压低（`moment4_unconditional_exposed_facets`、`sharp_constant_eight_unconditional`）；(ii) `direct_cfat_weak_net_poly_candidates` 形式化的是确定性函数的 $M(\lfloor n/r\rfloor+1)n^4$ 候选圆盘评估次数界，而非实数域上的图灵机位复杂度模型。
+   - 第一篇论文（[`paper/focs26_3d_balls_eps_nets.tex`](../paper/focs26_3d_balls_eps_nets.tex)）在论文附录列出的数学结论与有限证书已由 [`lean/`](../lean/README.md)（共 **67 条**经 [`lean/check.ps1`](../lean/check.ps1) 自动审计公理的定理：基础层 19 条 + 分析层 48 条，仅依赖标准经典公理 `propext`、`Classical.choice`、`Quot.sound`）无条件完成端到端形式化核验：包括全尺度实数下极限 $\liminf_{\varepsilon \downarrow 0} \frac{\varepsilon F(\varepsilon)}{\ln\ln(1/\varepsilon)} \ge 1$（`manuscript_theorem_32_2b`）、对偶三维有界开球的有理 Cantor–Clifford 球极实现与精确 $\operatorname{VCdim}=2$ 及重需求 Set Cover $r/2$ 间隙与全尺度对偶下界（`DualBalls.lean`）、三维空球边界 $K_{3,3}$-自由性与 $(2+\eta)/\varepsilon$ 强网（`EmptyBalls.lean`）、任意满维四维点集凸包的无条件四维 Euler 关系与脊面双计数及最佳富维面常数 $8$（`Polytope4DEuler.lean`）、多项式矩曲线与 $\mathbb{S}^3$ 三角矩曲线的 Gale 四面体维面精确穷尽性与无公共球极投影极点障碍（`MomentCurveS3.lean`）、平面 $c$-胖椭圆直接点集弱网与局部取样条件下的强网及无穷正例族与 Base-32 对偶下界（`Ellipses.lean`、`LocalSampling.lean`、`DualEllipses.lean`）、七组完整样本交集契约有限球横截证书（含 $5 \le H_9 \le 6$、$P_{19,4}$ 空球折叠 $\tau_{\mathrm{empty}}=7$ 与任意 $t \ge 1$ 平移族 $\tau\varepsilon \ge 54/25$）、一般位置四面体外接球完全分解与二次项对消有理微扰（`TetrahedralAndTranslates.lean`）以及定理 32.4 的四级普适分离最小顶点数。
+   - 论文形式化说明段仅保留唯一一项计算模型说明：`direct_cfat_weak_net_poly_candidates` 形式化的是确定性纯函数的 $M(\lfloor n/r\rfloor+1)n^4$ 候选圆盘评估次数界，而非实数域上的图灵机位复杂度模型。
 
 ---
 

@@ -42,6 +42,16 @@ def main():
     # 源码取自论文已验证过的上传包，只允许有意公开的 Lean 文件进入分仓。
     with ZipFile(BytesIO(blob(ARXIV + "3d-balls-epsilon-nets-arxiv.zip"))) as package:
         files["paper/main.tex"] = package.read("main.tex")
+        for target in (key for key in mapping if key.startswith("code/")):
+            if package.read("anc/" + target) != files[target]:
+                raise ValueError(f"整数复核程序或数据与投稿包版本不同：{target}")
+        tracked = git("ls-tree", "-rz", "--name-only", rev, "lean").decode().split("\0")
+        expected = {"anc/" + p for p in tracked if p and (p.endswith(".lean") or
+                    Path(p).name in {"lakefile.toml", "lake-manifest.json", "lean-toolchain"} or
+                    p in {"lean/README.md", "lean/check.ps1"})}
+        actual = [p for p in package.namelist() if p.startswith("anc/lean/")]
+        if len(actual) != len(expected) or set(actual) != expected:
+            raise ValueError("投稿包与该提交的 Lean 文件清单不一致。")
         for name in package.namelist():
             if not name.startswith("anc/lean/"):
                 continue

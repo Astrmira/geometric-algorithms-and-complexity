@@ -76,6 +76,8 @@ def main() -> None:
     source = git("show", f"{rev}:{PAPER}").decode("utf-8")
     provenance = rev
     if args.working_paper:
+        if git("diff", "--name-only", rev, "--", "lean").strip() or git("ls-files", "--others", "--exclude-standard", "--", "lean").strip():
+            raise ValueError("Lean 工程与指定提交不同。请先提交本次证明，再从同一版本打包。")
         source = (ROOT / PAPER).read_text(encoding="utf-8")
         digest = hashlib.sha256(source.encode("utf-8")).hexdigest()
         provenance += "\n论文取自工作区，源码 SHA-256（UTF-8、LF）为 " + digest
@@ -84,6 +86,12 @@ def main() -> None:
     # 显式固定主文件和编译器；Lean 项目中的 JSON 文件不参与 TeX 处理。
     cfg = {"spec_version": 1, "process": {"compiler": "pdflatex"}, "sources": [{"filename": "main.tex", "usage": "toplevel"}]}
     files["00README.json"] = (json.dumps(cfg, indent=2) + "\n").encode()
+    for target, name in {
+        "facet_pair_budget.py": "src/facet_pair_budget.py",
+        "verify_certificates.py": "publications/strong-epsilon-nets-3d-balls/verify_certificates.py",
+        "extra-balls.json": "publications/strong-epsilon-nets-3d-balls/extra-balls.json",
+    }.items():
+        files["anc/code/" + target] = git("show", f"{rev}:{name}")
     paths = git("ls-tree", "-r", "-z", "--name-only", rev, "lean").decode().split("\0")
     for name in filter(None, paths):
         p = Path(name)
@@ -98,6 +106,8 @@ def main() -> None:
         "run ./check.ps1 from lean/ using PowerShell. On a fresh checkout, dependency\n"
         "downloads require network access. No generated files or dependencies are vendored.\n"
         "See lean/README.md for the correspondence to the theorem statements.\n"
+        "From the extracted submission root, run python anc/code/verify_certificates.py\n"
+        "for an independent integer enumeration of all seven finite trace sets.\n"
     ).encode("utf-8")
     form = metadata(tex, provenance)
     with ZipFile(PACKAGE.with_suffix(".tmp"), "w") as z:
