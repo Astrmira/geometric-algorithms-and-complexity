@@ -1,6 +1,7 @@
 """用整数重算论文所列六组球迹，并核对三组分数匹配及论文附录的十行权重项。"""
 from ast import literal_eval
 from fractions import Fraction
+import json
 from pathlib import Path
 import re
 
@@ -34,6 +35,7 @@ def paper_matching():
 
 
 def run():
+    extra = json.loads((ROOT / "code/extra-balls.json").read_text(encoding="utf8"))
     for n, r, count in CASES:
         prefix = f"n{n}r{r}_"
         file = "CertDataSmall.lean" if r < 5 else "CertDataGrail56.lean"
@@ -42,15 +44,17 @@ def run():
         require(len(pts) == len(set(pts)) == n, "点集基数或互异性不符")
         tree = declaration(text, prefix + "traceBST")
         traces = set()
-        for raw, values in NODE.findall(tree):
-            edge = tuple(literal_eval(raw))
-            d, cx, cy, cz, m = literal_eval("(" + values + ")")
+        nodes = [(literal_eval(raw), literal_eval("(" + values + ")")) for raw, values in NODE.findall(tree)]
+        require(len(nodes) == tree.count(".node"), "未能读取全部证明树节点")
+        for indices, ball in [*nodes, *extra[prefix[:-1]]]:
+            edge = tuple(indices)
+            d, cx, cy, cz, m = ball
             require(d > 0 and m > 0, "缩放或平方半径无效")
             actual = tuple(i for i, (x, y, z) in enumerate(pts)
                            if (d*x-cx)**2 + (d*y-cy)**2 + (d*z-cz)**2 < m)
             require(len(edge) == r and actual == edge and edge not in traces, "完整球迹不一致或重复")
             traces.add(edge)
-        require(len(traces) == tree.count(".node") == count, "球迹数目不符")
+        require(len(traces) == count, "球迹数目不符")
         if r >= 4:
             weights = literal_eval(declaration(text, prefix + "dualWeights"))
             scale = int(declaration(text, prefix + "dualScale"))

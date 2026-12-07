@@ -34,6 +34,7 @@ def main():
         "paper/main.pdf": ARXIV + "preview.pdf",
         "code/facet_pair_budget.py": "src/facet_pair_budget.py",
         "code/verify_certificates.py": HERE + "verify_certificates.py",
+        "code/extra-balls.json": HERE + "extra-balls.json",
         "README.md": HERE + "README.public.md",
         ".gitignore": HERE + ".gitignore.public",
     }
