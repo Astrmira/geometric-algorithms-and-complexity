@@ -34,6 +34,7 @@ def main():
         "paper/main.pdf": ARXIV + "preview.pdf",
         "code/facet_pair_budget.py": "src/facet_pair_budget.py",
         "code/verify_certificates.py": HERE + "verify_certificates.py",
+        "code/finite-supplement.json": HERE + "finite-supplement.json",
         "code/extra-balls.json": HERE + "extra-balls.json",
         "README.md": HERE + "README.public.md",
         ".gitignore": HERE + ".gitignore.public",
@@ -48,7 +49,7 @@ def main():
         tracked = git("ls-tree", "-rz", "--name-only", rev, "lean").decode().split("\0")
         expected = {"anc/" + p for p in tracked if p and (p.endswith(".lean") or
                     Path(p).name in {"lakefile.toml", "lake-manifest.json", "lean-toolchain"} or
-                    p in {"lean/README.md", "lean/check.ps1"})}
+                    p in {"lean/README.md", "lean/check.ps1", "lean/critical/README.md"})}
         actual = [p for p in package.namelist() if p.startswith("anc/lean/")]
         if len(actual) != len(expected) or set(actual) != expected:
             raise ValueError("投稿包与该提交的 Lean 文件清单不一致。")

@@ -49,7 +49,7 @@ def preprint(source: str) -> str:
         if source.count(old) != 1:
             raise ValueError("独立稿的标题页已变化，请重新核对 arXiv 转换。")
         source = source.replace(old, new)
-    matcher = r"(?m)^\\iffocssubmission\n\\author\{Anonymous Author\(s\)\}\n\\else\n(\\author\{.+\})\n\\fi$"
+    matcher = r"(?m)^\\iffocssubmission\n\\author\{Anonymous Author\(s\)\}\n\\else\n(\\author\{.+\}\n\\renewcommand\{\\witnessauthor\}\{[^{}\n]+\})\n\\fi$"
     source, n = re.subn(matcher, lambda m: m[1], source)
     if n != 1:
         raise ValueError("无法确定匿名作者栏。")
@@ -106,25 +106,27 @@ def main() -> None:
     for target, name in {
         "facet_pair_budget.py": "src/facet_pair_budget.py",
         "verify_certificates.py": "publications/strong-epsilon-nets-3d-balls/verify_certificates.py",
+        "finite-supplement.json": "publications/strong-epsilon-nets-3d-balls/finite-supplement.json",
         "extra-balls.json": "publications/strong-epsilon-nets-3d-balls/extra-balls.json",
     }.items():
         files["anc/code/" + target] = git("show", f"{rev}:{name}")
     paths = git("ls-tree", "-r", "-z", "--name-only", rev, "lean").decode().split("\0")
     for name in filter(None, paths):
         p = Path(name)
-        if p.suffix == ".lean" or p.name in {"lakefile.toml", "lake-manifest.json", "lean-toolchain"} or name in {"lean/check.ps1", "lean/README.md"}:
+        if p.suffix == ".lean" or p.name in {"lakefile.toml", "lake-manifest.json", "lean-toolchain"} or name in {"lean/check.ps1", "lean/README.md", "lean/critical/README.md"}:
             files["anc/" + name] = git("show", f"{rev}:{name}")
     files["anc/README.txt"] = (
         "Lean 4 formalization for " + TITLE.replace(r"$\varepsilon$", "epsilon") + "\n\n"
-        "The lean/ directory contains the two Lean projects, the exact finite certificates,\n"
+        "The lean/ directory contains the original two Lean projects and the critical three-point project, the exact finite certificates,\n"
         "the dependency manifests, and the audit entry points cited in the appendix.\n"
         "The core project uses Lean 4.36.0. Its analysis subproject uses Mathlib.\n"
-        "Install the pinned Lean toolchain with elan. For the full build and axiom audit,\n"
+        "Install the pinned Lean toolchain with elan. For the original 67-declaration audit,\n"
         "run ./check.ps1 from lean/ using PowerShell. On a fresh checkout, dependency\n"
         "downloads require network access. No generated files or dependencies are vendored.\n"
-        "See lean/README.md for the correspondence to the theorem statements.\n"
+        "See lean/README.md for the original theorem map. Build and check the new three-point\n"
+        "certificate separately following lean/critical/README.md.\n"
         "From the extracted submission root, run python anc/code/verify_certificates.py\n"
-        "for an independent integer enumeration of all seven finite trace sets.\n"
+        "to check the nine table rows, the eleven- and twelve-point bounds, and the matchings.\n"
     ).encode("utf-8")
     form = metadata(tex, provenance)
     with ZipFile(PACKAGE.with_suffix(".tmp"), "w") as z:
