@@ -49,7 +49,7 @@ def preprint(source: str) -> str:
         if source.count(old) != 1:
             raise ValueError("独立稿的标题页已变化，请重新核对 arXiv 转换。")
         source = source.replace(old, new)
-    matcher = r"(?m)^\\iffocssubmission\n\\author\{Anonymous Author\(s\)\}\n\\else\n(\\author\{.+\}\n\\renewcommand\{\\witnessauthor\}\{[^{}\n]+\})\n\\fi$"
+    matcher = r"(?m)^\\iffocssubmission\n\\author\{Anonymous Author\(s\)\}\n\\else\n(\\author\{.+\})\n\\fi$"
     source, n = re.subn(matcher, lambda m: m[1], source)
     if n != 1:
         raise ValueError("无法确定匿名作者栏。")
