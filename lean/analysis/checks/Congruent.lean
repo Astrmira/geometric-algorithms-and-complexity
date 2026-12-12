@@ -1,0 +1,6 @@
+import EpsNetsAnalysis.CongruentBalls
+
+#check EpsNets3D.Congruent.tangent_unit_lower_bound_strict
+#print axioms EpsNets3D.Congruent.tangent_unit_lower_bound_strict
+#check EpsNets3D.Congruent.tangent_unit_lower_bound
+#print axioms EpsNets3D.Congruent.tangent_unit_lower_bound
