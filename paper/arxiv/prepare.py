@@ -1,23 +1,21 @@
-"""从同一个 Git 版本导出 arXiv 投稿源码、Lean 附件和表单字段。"""
+"""从 Git 提交或当前工作区生成 v2 具名稿、Lean 附件、表单及可复现的 PDF。"""
 from __future__ import annotations
 
 import argparse
 import hashlib
+from io import BytesIO
 import json
+import os
+from pathlib import Path
 import re
 import subprocess
-from pathlib import Path
+import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from bundle import ARCHIVE, PAPER, ROOT, V2, Source, digest, lean_files
+
 OUT = Path(__file__).resolve().parent
-ROOT = OUT.parents[1]
-PAPER = "paper/focs26_3d_balls_eps_nets.tex"
-TITLE = r"Superlinear Strong $\varepsilon$-Nets for Three-Dimensional Euclidean Balls and Axis-Parallel Ellipses"
-PACKAGE = OUT / "3d-balls-epsilon-nets-arxiv.zip"
-
-
-def git(*args: str) -> bytes:
-    return subprocess.check_output(["git", *args], cwd=ROOT)
+PACKAGE = ROOT / ARCHIVE
 
 
 def authors(tex: str) -> list[tuple[str, str, str]]:
@@ -37,107 +35,189 @@ def authors(tex: str) -> list[tuple[str, str, str]]:
     return records
 
 
+def title(tex: str) -> str:
+    match = re.search(r"(?m)^\\title\{\\textbf\{(.+)\}\}$", tex)
+    if not match:
+        raise ValueError("无法从论文读取标题。")
+    return match[1].replace(r"\\", " ")
+
+
 def preprint(source: str) -> str:
-    # 只改投稿外壳。保留研究正文、附录、参考文献和原有标签。
+    # 只切换作者和页码，正文和证明保持一致。
     source = "\n".join(line for line in source.splitlines() if not line.lstrip().startswith("%")) + "\n"
-    for old, new in [
-        (r"\usepackage[T1]{fontenc}", r"\usepackage[T1]{fontenc}" + "\n" + r"\usepackage{lmodern}"),
-        (r"\newif\iffocssubmission" + "\n" + r"\focssubmissiontrue", ""),
-        (r"\renewcommand{\thepage}{\roman{page}}" + "\n", ""),
-        ("\n" + r"\newpage" + "\n" + r"\setcounter{page}{1}" + "\n" + r"\renewcommand{\thepage}{\arabic{page}}" + "\n", "\n"),
+    for old in [
+        r"\newif\iffocssubmission" + "\n" + r"\focssubmissiontrue",
+        r"\renewcommand{\thepage}{\roman{page}}" + "\n",
+        "\n" + r"\newpage" + "\n" + r"\setcounter{page}{1}" + "\n" + r"\renewcommand{\thepage}{\arabic{page}}" + "\n",
     ]:
         if source.count(old) != 1:
-            raise ValueError("独立稿的标题页已变化，请重新核对 arXiv 转换。")
-        source = source.replace(old, new)
-    matcher = r"(?m)^\\iffocssubmission\n\\author\{Anonymous Author\(s\)\}\n\\else\n(\\author\{.+\})\n\\fi$"
-    source, n = re.subn(matcher, lambda m: m[1], source)
-    if n != 1:
-        raise ValueError("无法确定匿名作者栏。")
-    pdf_title = TITLE.replace(r"$\varepsilon$", "epsilon")
+            raise ValueError("匿名稿页码或开关已变化，请核对转换。")
+        source = source.replace(old, "\n")
+    source, count = re.subn(r"(?ms)^\\iffocssubmission\n\\author\{Anonymous Author\(s\)\}\n"
+                            r"\\else\n(.*?)\n\\fi$", lambda m: m[1], source)
+    if count != 1 or "focssubmission" in source or "Anonymous Author(s)" in source:
+        raise ValueError("匿名稿的作者分支未正确转换。")
     names = ", ".join(name for name, _, _ in authors(source))
-    pdf_meta = r"\hypersetup{pdftitle={" + pdf_title + "},pdfauthor={" + names + "}}"
+    plain_title = title(source).replace(r"$\varepsilon$", "Epsilon")
+    pdf_meta = r"\hypersetup{pdftitle={" + plain_title + "},pdfauthor={" + names + "}}"
     return source.replace(r"\date{}", pdf_meta + "\n" + r"\date{}")
 
 
-def metadata(tex: str, revision: str) -> str:
-    abstract = tex.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
-    # 网页摘要独立于论文序言，使用标准的行内数学和显式字体命令。
-    abstract = abstract.replace(r"\[", "$").replace(r"\]", "$")
-    abstract = re.sub(r"\\R\b", lambda _: r"\mathbb{R}", abstract)
-    abstract = abstract.replace(r"\mathcal F", r"\mathcal{F}").replace(r"\mathcal B", r"\mathcal{B}")
-    abstract = abstract.replace(r"\emph{Handbook of Discrete and Computational Geometry}", "Handbook of Discrete and Computational Geometry")
-    abstract = " ".join(abstract.replace("~", " ").split()).replace("$ \\liminf", "$\\liminf").replace("1 . $", "1$.")
-    if len(abstract) > 1920:
-        raise ValueError("摘要超过 arXiv 的 1920 字符上限。")
-    records = authors(tex)
+def abstract(tex: str) -> str:
+    value = tex.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
+    # 所有投稿字段共用纯文本。保留原稿分段，续段缩进两个空格。
+    paragraphs = re.split(r"\n[ \t]*\n+", value.strip().replace("~", " "))
+    value = "\n  ".join(" ".join(p.split()) for p in paragraphs)
+    # 用 r 表示 epsilon 的倒数，避免把上下标和分式源码带进表单。
+    for old, new in [
+        (r"$\varepsilon$", "epsilon"),
+        (r"We prove that the worst-case minimum is $\Theta\!\left(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon}\right)$",
+         "Let r be the reciprocal of epsilon. We prove that the worst-case minimum grows on the order of r times the logarithm of r"),
+        (r"For every $0 < \varepsilon \le 1/2$, we obtain the lower bound $\frac{\log_2(1/\varepsilon)}{9\varepsilon}$.",
+         "For every real r greater than or equal to two, our lower bound is one ninth of the product of r and its base-two logarithm."),
+        (r"and have radii in $(1-\delta, 1)$ for any fixed $\delta > 0$.",
+         "and have radii arbitrarily close to one from below."),
+    ]:
+        value = value.replace(old, new)
+    if any(c in value for c in "\\$^_{}"):
+        raise ValueError("纯文本摘要遇到未转换的数学记号。")
+    if not value or len(value) > 1920:
+        raise ValueError("请核对纯文本摘要长度。")
+    return value
+
+
+def plain_abstract(tex: str) -> str:
+    return abstract(tex).replace("\n  ", "\n\n") + "\n"
+
+
+def form_fields(tex: str) -> dict:
+    # JSON 和可直接粘贴的表单共用同一组字段，不将本地构建信息写进元数据。
+    return {
+        "title": title(tex).replace(r"$\varepsilon$", "Epsilon"),
+        "authors": [{"name": name, "affiliation": aff, "email": email}
+                    for name, aff, email in authors(tex)],
+        "abstract": abstract(tex),
+        "primary_category": "cs.CG",
+        "comments": "Includes Lean 4 proofs and an exact finite checker as ancillary files.",
+        "journal_ref": None,
+        "doi": None,
+    }
+
+
+def metadata(fields: dict, source: Source, fingerprint: str) -> str:
+    records = fields["authors"]
     return "\n".join([
         "以下文本用于 arXiv 表单，不随源码 ZIP 上传。", "",
-        "Title", TITLE, "", "Authors", ", ".join(f"{name} ({aff})" for name, aff, _ in records), "",
-        "作者邮箱（按提供信息）", *(f"{name} <{email}>" for name, _, email in records if email), "",
-        "Abstract", abstract, "", "Primary category（建议）", "cs.CG (Computational Geometry)", "",
-        "Cross-list（可选）", "math.CO (Combinatorics)，需要时再选。", "",
-        "Comments（可直接粘贴）", "Includes Lean 4 proofs and finite geometric certificates as ancillary files.", "",
-        "Journal reference / DOI", "无已确认的正式发表信息，留空。", "",
-        "License", "由有权投稿的作者在 arXiv 页面选择，本包未预选。", "",
-        "打包记录", "基准提交 " + revision, "主文件 main.tex；编译器 pdfLaTeX。",
-        "请在最终提交前确认作者顺序、授权以及 arXiv 生成的预览。", "",
+        "Title", fields["title"], "",
+        "Authors", ", ".join(f"{r['name']} ({r['affiliation']})" for r in records), "",
+        "作者邮箱（按原署名顺序）", *(f"{r['name']} <{r['email']}>" for r in records if r["email"]), "",
+        "Abstract", fields["abstract"], "",
+        "Primary category", fields["primary_category"] + " (Computational Geometry)", "",
+        "Comments", fields["comments"], "",
+        "Journal reference / DOI", "没有已确认的正式发表信息，留空。", "",
+        "打包记录", ("基准提交 " + source.rev if source.rev else "取自工作区，尚未绑定 Git 提交。"),
+        "包内文件内容摘要 SHA-256 " + fingerprint, "主文件 main.tex，编译器 pdfLaTeX。", "",
     ])
+
+
+def contents(source: Source) -> dict[str, bytes]:
+    tex = preprint(source.normalized(PAPER).decode("utf-8"))
+    cfg = {"spec_version": 1, "process": {"compiler": "pdflatex"},
+           "sources": [{"filename": "main.tex", "usage": "toplevel"}]}
+    files = {
+        "main.tex": tex.encode("utf-8"),
+        "00README.json": (json.dumps(cfg, indent=2) + "\n").encode(),
+        "anc/code/verify_grid.py": source.normalized(V2 + "verify_grid.py"),
+        "anc/README.txt": (
+            "Companion material for " + title(tex).replace(r"$\varepsilon$", "Epsilon") + "\n\n"
+            "From anc/lean/ run ./check.ps1 with PowerShell and Lean 4.36.0 via elan.\n"
+            "See lean/README.md for the theorem map and shell commands. A first build\n"
+            "requires network access for Mathlib and its pinned dependencies.\n"
+            "From the submission root run python anc/code/verify_grid.py with Python 3.10+\n"
+            "to check all entries and all candidate nets at depths 1, 2 and 3 using exact arithmetic.\n"
+            "The finite checks are independent of the formal proof.\n"
+        ).encode("utf-8"),
+    }
+    files.update({"anc/" + path: data for path, data in lean_files(source).items()})
+    return files
+
+
+def archive(files: dict[str, bytes]) -> bytes:
+    stream = BytesIO()
+    with ZipFile(stream, "w") as package:
+        for name, data in sorted(files.items()):
+            item = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            item.create_system = 3
+            item.external_attr = 0o100644 << 16
+            package.writestr(item, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+    return stream.getvalue()
+
+
+def compile_pdf(path: Path) -> bytes:
+    env = dict(os.environ, SOURCE_DATE_EPOCH="1797033600", FORCE_SOURCE_DATE="1")
+    for _ in range(3):
+        result = subprocess.run(
+            ["pdflatex", "-halt-on-error", "-file-line-error", "-interaction=nonstopmode",
+             "-no-shell-escape", path.name], cwd=path.parent, env=env,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if result.returncode:
+            raise RuntimeError("编译失败。\n" + result.stdout[-2000:].decode("utf-8", "replace"))
+    log = path.with_suffix(".log").read_text(encoding="utf-8", errors="replace")
+    if re.search(r"undefined (references|citations)|multiply defined|Rerun to get|LaTeX Error", log):
+        raise ValueError("编译后仍有未解析的引用、重复的标签或排版错误。")
+    return path.with_suffix(".pdf").read_bytes()
+
+
+def write_outputs(outputs: dict[Path, bytes]) -> None:
+    for path, data in outputs.items():
+        pending = path.with_suffix(path.suffix + ".tmp")
+        pending.write_bytes(data)
+        pending.replace(path)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--revision", default="HEAD", help="独立稿与 Lean 附件的 Git 版本")
-    parser.add_argument("--working-paper", action="store_true", help="用工作区的论文源码打包，Lean 附件仍取自指定提交")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--revision", help="选择论文及随附证明的 Git 版本，默认 HEAD")
+    group.add_argument("--worktree", action="store_true", help="用工作区内本篇所需的全部文件生成快照")
+    group.add_argument("--working-paper", action="store_true", help="仅用工作区论文，证明须与 HEAD 相同")
+    parser.add_argument("--compile", action="store_true", help="从打包结果用 pdfLaTeX 编译具名版和匿名版")
     args = parser.parse_args()
-    rev = git("rev-parse", "--verify", args.revision + "^{commit}").decode().strip()
-    source = git("show", f"{rev}:{PAPER}").decode("utf-8")
-    provenance = rev
+    source = Source(None if args.worktree or args.working_paper else (args.revision or "HEAD"))
+    files = contents(source)
     if args.working_paper:
-        if git("diff", "--name-only", rev, "--", "lean").strip() or git("ls-files", "--others", "--exclude-standard", "--", "lean").strip():
-            raise ValueError("Lean 工程与指定提交不同。请先提交本次证明，再从同一版本打包。")
-        source = (ROOT / PAPER).read_text(encoding="utf-8")
-        digest = hashlib.sha256(source.encode("utf-8")).hexdigest()
-        provenance += "\n论文取自工作区，源码 SHA-256（UTF-8、LF）为 " + digest
-    tex = preprint(source)
-    files = {"main.tex": tex.encode("utf-8")}
-    # 显式固定主文件和编译器；Lean 项目中的 JSON 文件不参与 TeX 处理。
-    cfg = {"spec_version": 1, "process": {"compiler": "pdflatex"}, "sources": [{"filename": "main.tex", "usage": "toplevel"}]}
-    files["00README.json"] = (json.dumps(cfg, indent=2) + "\n").encode()
-    for target, name in {
-        "facet_pair_budget.py": "src/facet_pair_budget.py",
-        "verify_certificates.py": "publications/strong-epsilon-nets-3d-balls/verify_certificates.py",
-        "finite-supplement.json": "publications/strong-epsilon-nets-3d-balls/finite-supplement.json",
-        "extra-balls.json": "publications/strong-epsilon-nets-3d-balls/extra-balls.json",
-    }.items():
-        files["anc/code/" + target] = git("show", f"{rev}:{name}")
-    paths = git("ls-tree", "-r", "-z", "--name-only", rev, "lean").decode().split("\0")
-    for name in filter(None, paths):
-        p = Path(name)
-        if p.suffix == ".lean" or p.name in {"lakefile.toml", "lake-manifest.json", "lean-toolchain"} or name in {"lean/check.ps1", "lean/README.md", "lean/critical/README.md"}:
-            files["anc/" + name] = git("show", f"{rev}:{name}")
-    files["anc/README.txt"] = (
-        "Lean 4 formalization for " + TITLE.replace(r"$\varepsilon$", "epsilon") + "\n\n"
-        "The lean/ directory contains the original two Lean projects and the critical three-point project, the exact finite certificates,\n"
-        "the dependency manifests, and the audit entry points cited in the appendix.\n"
-        "The core project uses Lean 4.36.0. Its analysis subproject uses Mathlib.\n"
-        "Install the pinned Lean toolchain with elan. For the original 67-declaration audit,\n"
-        "run ./check.ps1 from lean/ using PowerShell. On a fresh checkout, dependency\n"
-        "downloads require network access. No generated files or dependencies are vendored.\n"
-        "See lean/README.md for the original theorem map. Build and check the new three-point\n"
-        "certificate separately following lean/critical/README.md.\n"
-        "From the extracted submission root, run python anc/code/verify_certificates.py\n"
-        "to check the nine table rows, the eleven- and twelve-point bounds, and the matchings.\n"
-    ).encode("utf-8")
-    form = metadata(tex, provenance)
-    with ZipFile(PACKAGE.with_suffix(".tmp"), "w") as z:
-        for name, b in sorted(files.items()):
-            item = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
-            item.create_system = 3
-            item.external_attr = 0o100644 << 16
-            z.writestr(item, b, compress_type=ZIP_DEFLATED, compresslevel=9)
-    PACKAGE.with_suffix(".tmp").replace(PACKAGE)
-    (OUT / "submission-fields.txt").write_text(form, encoding="utf-8", newline="\n")
-    print(f"已打包 {len(files)} 个文件，版本 {rev[:12]}。")
+        old = contents(Source("HEAD"))
+        if any(old.get(k) != v for k, v in files.items() if k.startswith(("anc/lean/", "anc/code/"))):
+            raise ValueError("附件与 HEAD 不符，请用 --worktree 核对同一份工作区快照。")
+    fingerprint = digest(files)
+    tex = files["main.tex"].decode("utf-8")
+    data = archive(files)
+    fields = form_fields(tex)
+    outputs = {
+        PACKAGE: data,
+        OUT / "submission-fields.txt": metadata(fields, source, fingerprint).encode("utf-8"),
+        OUT / "metadata.json": (json.dumps(fields, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
+        OUT / "abstract-arxiv.txt": (fields["abstract"] + "\n").encode("utf-8"),
+        OUT / "abstract-plain.txt": plain_abstract(tex).encode("utf-8"),
+    }
+    if args.compile:
+        with tempfile.TemporaryDirectory(prefix="eps-v2-") as tmp:
+            directory = Path(tmp)
+            with ZipFile(BytesIO(data)) as z:
+                z.extractall(directory)
+            pdf = compile_pdf(directory / "main.tex")
+            original = directory / Path(PAPER).name
+            original.write_bytes(source.normalized(PAPER))
+            anonymous = compile_pdf(original)
+        outputs[OUT / "preview.pdf"] = pdf
+        outputs[(ROOT / PAPER).with_suffix(".pdf")] = anonymous
+        outputs[OUT / "build.json"] = (json.dumps({
+            "contents_sha256": fingerprint,
+            "preview_sha256": hashlib.sha256(pdf).hexdigest(),
+            "anonymous_sha256": hashlib.sha256(anonymous).hexdigest(),
+        }, indent=2) + "\n").encode()
+    write_outputs(outputs)
+    print(f"分篇已打包，共 {len(files)} 个文件，内容摘要 {fingerprint[:12]}。")
 
 
 if __name__ == "__main__":

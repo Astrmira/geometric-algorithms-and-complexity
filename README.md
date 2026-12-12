@@ -4,6 +4,8 @@
 
 ---
 
+**三维球与轴平行椭圆的强网**　[具名预印本](paper/arxiv/preview.pdf) · [匿名稿](paper/focs26_3d_balls_eps_nets.pdf) · [形式化定理](lean/analysis/EpsNetsAnalysis/TightBounds.lean) · [打包和分仓说明](paper/arxiv/README.md)
+
 ## 1. 精确数学模型（纯离散、零浮点噪声）
 
 - **输入**：整数坐标点集 $P = \{p_1, \dots, p_n\} \subset \mathbb{Z}^d$，输入规模按比特长度计。
@@ -84,7 +86,7 @@ PvsNP/
 │   ├── 31_holy_grail_3d_ball_breaking_2.md # 圣杯告破：三维开球四面体+平面完备分片定理、19点整数构造 tau*eps=40/19>2.10、r=5 突破与空球坍缩相变
 │   ├── 32_tightening_four_pillars.md # 椭圆弱网与准均匀强网、四维富维面最佳统一常数 8、强网双对数下界单位系数、六至八点极值与 Lean 4 映射表
 │   ├── 33_open_problems_and_next_frontiers_roadmap.md # 三维球强网的单对数缺口、九点与十点三元球迹极值及后续问题、后续方向与形式化论文表述规范
-│   ├── 34_unconditional_cfat_ellipses_zarankiewicz_and_cubic_barriers.md # 开放问题 2b 终局：c-胖椭圆任意点集强网彻底消去 log log(1/eps) 尾项、代数三次曲线屏障与 26 条 Lean 4 定理
+│   ├── 34_unconditional_cfat_ellipses_zarankiewicz_and_cubic_barriers.md # 固定胖度椭圆的分层上界和三次曲线障碍，一般固定胖度族的线性强网上界仍待解决
 │   ├── 35_general_axis_ellipses_holy_grail_and_bisection_frontiers.md # 开放问题 2a 四大支柱：中心二分的范围交界与有门槛的点对共度推论、双层护卫圆弧抛物屏障、极点 O(B^-4) 退化与 29 点 tau*eps=60/29>2 圣杯
 │   └── 36_t2_star_packing_aes_peeling_and_column0_frontiers.md # 开放问题 2a 上界深潜：二进壳层常数重叠打包元定理、自对偶核 T_2^* 一维刺穿双射、对数核 pi^2/6 定律与 Column-0 祖先计数与未决的范围侧求和
 ├── src/                       # 精确整数算术引擎、高阶松弛与几何/非局部割认证器
@@ -162,11 +164,11 @@ PvsNP/
     ├── exp29_volumetric_paradox_and_moat_collapse.py # 实验 29：笔记 30 —— 路线 2 (容器空影屏障 & 体积壳层度数悖论) 与路线 1 (护城河坍缩 & N=36,r=3 横截 11/6 新纪录) 认证
     ├── exp30_holy_grail_3d_ball_breaking_2.py # 实验 30：笔记 31 —— 330子集双向完备证书、r=3 新纪录 60/31、19点整数构造 40/19>2.10 与 r=5 及空球坍缩纯整数认证
     └── exp31_tightening_four_pillars.py # 复核笔记 32 的有限见证，输出具体球迹数、最小网和 LP 值
-└── lean/                      # Lean 4.36.0 双层形式化工程（67 条公理审计定理；详见 lean/README.md）
+└── lean/                      # Lean 4.36.0 双层形式化工程（共审计 233 项，详见 lean/README.md）
     ├── EpsNets3D.lean         # 强网有限完整交集证书（7 组整数实例含 H_9 与空球折叠）、连续开球、鞍面概率核与四级分离层级（Lean 核心库，19 条审计定理）
     ├── EpsNets3D/             # 几何、分阶段二项概率、胖椭圆微格与精确证书模块
-    ├── analysis/              # 锁定 Mathlib 的实数全尺度 liminf、对偶三维球、无条件四维多胞体 Euler 与 Gale 穷尽性、四面体分解与 c-胖椭圆谱（48 条审计定理）
-    └── check.ps1              # 统一构建两层工程、运行反例语义契约检查并审计全部 67 条最终定理的公理依赖
+    ├── analysis/              # 锁定 Mathlib 的实数分析层，含强网单对数紧界、四维多胞体及受限椭圆等（214 项审计）
+    └── check.ps1              # 统一构建两层工程、运行反例语义契约检查并审计全部 233 项定理的公理依赖
 ```
 
 ---

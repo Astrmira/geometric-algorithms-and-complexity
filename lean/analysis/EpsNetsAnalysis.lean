@@ -15,6 +15,16 @@ public import EpsNetsAnalysis.AxisEllipsesGrailCert
 public import EpsNetsAnalysis.AxisEllipsesGeneral
 public import EpsNetsAnalysis.VertexPairCodegree
 public import EpsNetsAnalysis.GeometricNets
+public import EpsNetsAnalysis.BinaryPrimal
+public import EpsNetsAnalysis.TightBounds
+public import EpsNetsAnalysis.PrescribedSize
+public import EpsNetsAnalysis.TangentNets
+public import EpsNetsAnalysis.GridMetric
+public import EpsNetsAnalysis.RationalWitness
+public import EpsNetsAnalysis.MissingScale
+public import EpsNetsAnalysis.BinaryAspect
+public import EpsNetsAnalysis.NearCircleNets
+public import EpsNetsAnalysis.EmptyMatching
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Order.LiminfLimsup
 public import Mathlib.Topology.Order.LeftRightNhds
@@ -78,16 +88,6 @@ def worstNormalizedNet {α ρ : Type} (ranges : ρ → α → Prop) (ε : ℝ) :
 def worstNormalizedNetAtLeast {α ρ : Type} (ranges : ρ → α → Prop) (ε : ℝ) : EReal :=
   ⨆ P : {S : Finset α // S.Nonempty}, ⨅ N : {A : Finset α // StrongNetAtLeast ranges ε P.val A},
     ((ε*(N.val.card:ℝ)/log (log (1/ε)) : ℝ) : EReal)
-
-theorem self_strong_net_at_least {α ρ : Type} (ranges : ρ → α → Prop)
-    {ε : ℝ} (he : 0 < ε) {P : Finset α} (hne : P.Nonempty) : StrongNetAtLeast ranges ε P P := by
-  classical
-  refine ⟨Finset.Subset.refl _, ?_⟩
-  intro A hA
-  have h : 0 < (P.filter (ranges A)).card := by
-    exact_mod_cast lt_of_lt_of_le (mul_pos he (by exact_mod_cast Finset.card_pos.mpr hne)) hA
-  obtain ⟨z,hz⟩ := Finset.card_pos.mp h
-  exact ⟨z,(Finset.mem_filter.mp hz).1,(Finset.mem_filter.mp hz).2⟩
 
 private theorem unit_liminf_of_all_scales (G : ℝ → EReal)
     (h : ∀ a : ℝ, a < 1 → ∃ δ : ℝ, 0 < δ ∧ ∀ ε : ℝ, 0 < ε → ε < δ → (a:EReal) ≤ G ε) :
@@ -163,14 +163,6 @@ theorem real_standard_threshold_liminf :
     exact ⟨δ,hδ,fun ε h₁ h₂ => ⟨(H ε h₁ h₂).1,(H ε h₁ h₂).2.2.1⟩⟩
   · obtain ⟨δ,hδ,H⟩ := all_small_epsilon_finsets a ha
     exact ⟨δ,hδ,fun ε h₁ h₂ => ⟨(H ε h₁ h₂).1,(H ε h₁ h₂).2.2.2⟩⟩
-/-- 常用非严格阈值下，一份输入上最小强网的实际整数大小。 -/
-def smallestStrongNet {α ρ : Type} (ranges : ρ → α → Prop) (ε : ℝ) (P : Finset α) : ℕ :=
-  sInf {k : ℕ | ∃ N : Finset α, StrongNetAtLeast ranges ε P N ∧ N.card = k}
-
-/-- 论文的 F(ε)，先在每个非空有限点集上取最小网，再对点集取上确界。 -/
-def extremalStrongNetSize {α ρ : Type} (ranges : ρ → α → Prop) (ε : ℝ) : EReal :=
-  ⨆ P : {S : Finset α // S.Nonempty}, ((smallestStrongNet ranges ε P.val : ℝ) : EReal)
-
 private theorem extremal_liminf_from_witnesses {α ρ : Type} (ranges : ρ → α → Prop)
     (h : ∀ a : ℝ, a < 1 → ∃ δ : ℝ, 0 < δ ∧ ∀ ε : ℝ, 0 < ε → ε < δ →
       0 < log (log (1/ε)) ∧ ∃ P : Finset α, P.Nonempty ∧ ∀ N, StrongNet ranges ε P N →
@@ -209,6 +201,63 @@ theorem manuscript_theorem_32_2b :
     exact ⟨δ,hδ,fun ε h₁ h₂ => ⟨(H ε h₁ h₂).1,(H ε h₁ h₂).2.2.1⟩⟩
   · obtain ⟨δ,hδ,H⟩ := all_small_epsilon_finsets a ha
     exact ⟨δ,hδ,fun ε h₁ h₂ => ⟨(H ε h₁ h₂).1,(H ε h₁ h₂).2.1⟩⟩
+
+open BinaryGrid in
+theorem aspect_extremal {ε c : ℝ} (he : 0 < ε) (hu : ε ≤ 1/4) (hc : 1 ≤ c) :
+    ((aspectFactor ε c / (224*ε) : ℝ) : EReal) ≤ extremalStrongNetSize (fatContains c) ε ∧
+    ((aspectFactor ε c / (224*ε) : ℝ) : EReal) ≤ extremalStrongNetSize (ftContains c) ε := by
+  obtain ⟨P,hP,h1,h2⟩ := aspect_lower he hu hc
+  exact ⟨extremal_from_strict he hP h2,extremal_from_strict he hP h1⟩
+
+theorem near_circle_liminf {η : ℝ} (hη : 0 < η) :
+    (4:EReal) ≤ Filter.liminf (fun ε : ℝ =>
+      (ε:EReal)*extremalStrongNetSize (NearCircle.contains η) ε) (𝓝[>] 0) := by
+  by_contra! bad
+  obtain ⟨a,ha,ha4⟩ := EReal.lt_iff_exists_real_btwn.mp bad
+  have ha' : a < (4:ℝ) := EReal.coe_lt_coe_iff.mp ha4
+  apply (not_lt_of_ge ?_) ha
+  apply Filter.le_liminf_of_le (by isBoundedDefault)
+  filter_upwards [Ioo_mem_nhdsGT (show 0 < min 1 ((4-a)/4) by exact lt_min zero_lt_one (by linarith))]
+    with ε hε
+  obtain ⟨he,hu⟩ := hε
+  obtain ⟨P,hP,hN⟩ := NearCircle.all_epsilon_lower hη he (lt_min_iff.mp hu).1
+  have h : ∀ N, StrongNet (NearCircle.contains η) ε P N → a/ε ≤ N.card := by
+    intro N hn
+    rw [div_le_iff₀ he]
+    linarith [(hN N hn).2,(lt_min_iff.mp hu).2]
+  have e : (a:EReal) = ε * ((a/ε : ℝ):EReal) := by
+    rw [← EReal.coe_mul,mul_div_cancel₀ _ he.ne']
+  exact e.le.trans (mul_le_mul_of_nonneg_left (extremal_from_strict he hP h) (EReal.coe_nonneg.mpr he.le))
+
+open BinaryGrid in
+/-- 先固定胖度，随后令实阈值从右趋于零。 -/
+theorem aspect_liminf {c : ℝ} (hc : 1 ≤ c) :
+    (((1+lg (1+lg c))/224 : ℝ) : EReal) ≤ Filter.liminf (fun ε : ℝ =>
+      (ε:EReal)*extremalStrongNetSize (fatContains c) ε) (𝓝[>] 0) ∧
+    (((1+lg (1+lg c))/224 : ℝ) : EReal) ≤ Filter.liminf (fun ε : ℝ =>
+      (ε:EReal)*extremalStrongNetSize (ftContains c) ε) (𝓝[>] 0) := by
+  have p : 0 < 1 + lg c := by
+    have h : 0 ≤ lg c := by simpa [lg] using lg_mono zero_lt_one hc
+    linarith
+  have h : ∀ᶠ ε : ℝ in 𝓝[>] (0:ℝ), (((1+lg (1+lg c))/224 : ℝ) : EReal) ≤
+      (ε:EReal) * ((aspectFactor ε c/(224*ε) : ℝ) : EReal) ∧
+      0 < ε ∧ ε ≤ 1/4 := by
+    filter_upwards [Ioo_mem_nhdsGT (show 0 < min (1/4:ℝ) (1/(1+lg c)) by positivity)] with ε hε
+    obtain ⟨he,hu⟩ := hε
+    obtain ⟨a,b⟩ := lt_min_iff.mp hu
+    have g : 1+lg c ≤ 1/ε := (le_div_iff₀ he).mpr (by rw [mul_comm]; exact ((lt_div_iff₀ p).mp b).le)
+    refine ⟨?_,he,a.le⟩
+    rw [← EReal.coe_mul,aspectFactor,min_eq_right (lg_mono p g)]
+    exact le_of_eq (congrArg (fun y : ℝ => (y : EReal)) (by field_simp))
+  constructor
+  · apply Filter.le_liminf_of_le (by isBoundedDefault)
+    filter_upwards [h] with ε e
+    exact e.1.trans (mul_le_mul_of_nonneg_left (aspect_extremal e.2.1 e.2.2 hc).1
+      (EReal.coe_nonneg.mpr e.2.1.le))
+  apply Filter.le_liminf_of_le (by isBoundedDefault)
+  filter_upwards [h] with ε e
+  exact e.1.trans (mul_le_mul_of_nonneg_left (aspect_extremal e.2.1 e.2.2 hc).2
+    (EReal.coe_nonneg.mpr e.2.1.le))
 
 end
 end EpsNets3D

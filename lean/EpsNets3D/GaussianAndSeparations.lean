@@ -344,21 +344,6 @@ def ContinuousDisk2.contains {F : Type} [Lean.Grind.Field F] [LT F]
     (D : ContinuousDisk2 F) (p : F × F) : Prop :=
   (p.1 - D.cx) * (p.1 - D.cx) + (p.2 - D.cy) * (p.2 - D.cy) < D.rSq
 
-/-- 平面连续轴平行开椭圆 `E_axis(F)`：`al * (x - cx)² + bt * (y - cy)² < rSq`（`al > 0, bt > 0, rSq > 0`） -/
-structure ContinuousAxisEllipse2 (F : Type) [Lean.Grind.Field F] [LT F] where
-  al : F
-  bt : F
-  cx : F
-  cy : F
-  rSq : F
-  al_pos : (0 : F) < al
-  bt_pos : (0 : F) < bt
-  rSq_pos : (0 : F) < rSq
-
-def ContinuousAxisEllipse2.contains {F : Type} [Lean.Grind.Field F] [LT F]
-    (E : ContinuousAxisEllipse2 F) (p : F × F) : Prop :=
-  E.al * ((p.1 - E.cx) * (p.1 - E.cx)) + E.bt * ((p.2 - E.cy) * (p.2 - E.cy)) < E.rSq
-
 /-- `6/5`-胖轴平行椭圆判据：长短半轴比 `∈ [5/6, 6/5]` 等价于系数比 `al / bt ∈ [25/36, 36/25]` -/
 def ContinuousAxisEllipse2.isSixFifthsFat {F : Type} [Lean.Grind.Field F] [LE F] [LT F]
     (E : ContinuousAxisEllipse2 F) : Prop :=
