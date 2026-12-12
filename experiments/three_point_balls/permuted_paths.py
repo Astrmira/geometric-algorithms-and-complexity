@@ -1,4 +1,4 @@
-"""Small exact switch networks for note 99, including their Euclidean traces."""
+"""Small exact switch networks for notes 99 and 101, including Euclidean traces."""
 
 from collections import Counter
 from fractions import Fraction as Q
@@ -53,7 +53,17 @@ def depth(lines, mask):
     return 1+max(score.values(), default=-1)
 
 
-def verify(bases):
+def free_depth(lines, mask):
+    score = [0] * (1 + max(max(line) for line in lines))
+    for x, y in lines:
+        u, v = score[x], score[y]
+        score[x] = max(u, v)
+        if mask >> y & 1:
+            score[y] = max(v, u+1)
+    return max(score)
+
+
+def verify(bases, omit_start=False):
     sizes = list(accumulate(bases, mul, initial=1))
     radii = list(accumulate((2*m-1 for m in bases), mul, initial=1))
     D, n = 64*max(bases), sizes[-1]
@@ -77,18 +87,19 @@ def verify(bases):
     paths, monotone = set(), set()
     for a, t in product(range(n), repeat=2):
         route = [row[a-a%s+t%s] for row, s in zip(states, sizes, strict=True)]
-        expected = {v for v in route if v >= a}
+        expected = {v for v in route if v >= a+int(omit_start)}
         trace = sum(1 << v for v in expected)
         paths.add(trace)
         if all(i <= j for i, j in zip(route, route[1:])):
             monotone.add(trace)
 
-        A, B = positions[a][0], 1+angle[t]
+        u = w[a]/8 if omit_start else w[a]
+        A, B = circle(u)[1], 1+angle[t]
         for i, (x, y) in positions.items():
             power = (x/A-1)**2+(y/B-1)**2-1
             require(power < 0 if i in expected else power > 0, "ellipse sign")
 
-        rho = 2*w[a]**2/(1+w[a]**2)
+        rho = 2*u**2/(1+u**2)
         C = A, *(rho*u for u in circle(angle[t]))
         require(dot(C, C) < 1, "common point")
         check_ball(sites, C, Q(1), expected)
@@ -100,9 +111,11 @@ def verify(bases):
 
     masks = range(1 << n) if n <= 16 else [rnd.randrange(1 << n) for _ in range(2000)]
     for mask in masks:
-        wanted = max((p.bit_count() for p in monotone if p & mask == p), default=0)
-        require(depth(lines, mask) == wanted, "dynamic path length")
-    print(f"{bases}: {len(paths)} traces, {len(monotone)} increasing, "
+        options = paths if omit_start else monotone
+        wanted = max((p.bit_count() for p in options if p & mask == p), default=0)
+        got = free_depth(lines, mask) if omit_start else depth(lines, mask)
+        require(got == wanted, "dynamic path length")
+    print(f"{bases}, omit start={omit_start}: {len(paths)} traces, {len(monotone)} increasing, "
           f"{3*n**3} signs, {len(masks)} subset checks")
 
 
