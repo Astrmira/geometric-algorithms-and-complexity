@@ -1,12 +1,12 @@
 # 本轮研究结果与复核入口
 
-研究笔记 55，2026-12-12。这里沿用[项目路线图](33_open_problems_and_next_frontiers_roadmap.md)的编号，另标 [Mustafa–Varadarajan 手册 §47.6](https://arxiv.org/pdf/1702.03676#page=21) 和[三维球预印本](https://arxiv.org/abs/2612.15139)的题号。以下均为内部研究稿。已有来源、推导、有限计算和形式化证明分开列出。
+研究笔记 55，更新至 2026-12-13。这里沿用[项目路线图](33_open_problems_and_next_frontiers_roadmap.md)的编号，另标 [Mustafa–Varadarajan 手册 §47.6](https://arxiv.org/pdf/1702.03676#page=21) 和[三维球预印本](https://arxiv.org/abs/2612.15139)的题号。以下均为内部研究稿。已有来源、推导、有限计算和形式化证明分开列出。
 
 ## 1. 建议审阅顺序
 
 | 入口 | 优先核对 | 详细推导 |
 |---|---|---|
-| [三维球与半空间强网](../output/pdf/strong-nets.pdf) | 第 2–5 页十一点上界，第 6 页十九点样本，第 7–9 页超 3 构造。第 13–14 页讨论半空间首项，第 17–18 页改进三点球网漏选数，第 19–23 页处理五维全部门槛和固定点列，第 24–29 页给出网格熵及点间距上界。 | [39](39_three_point_ball_extremals.md)、[57](57_nineteen_point_triples.md)、[54](54_moment_curve_clusters.md)、[44](44_halfspace_leading_constants.md)、[60](60_tree_triple_traces.md)、[65](65_paired_ball_scales.md)、[66](66_universal_ball_sequence.md)、[67](67_entropy_ball_nets.md)、[68](68_spread_ball_nets.md) |
+| [三维球与半空间强网](../output/pdf/strong-nets.pdf) | 第 2–5 页十一点上界，第 6 页十九点样本，第 7–9 页超 3 构造。第 13–14 页讨论半空间首项，第 17–18 页改进三点球网漏选数，第 19–23 页处理五维全部门槛和固定点列，第 24–29 页给出网格熵及点间距上界。第 30–33 页将三点漏选数的系数降至 0.83 以下。 | [39](39_three_point_ball_extremals.md)、[57](57_nineteen_point_triples.md)、[54](54_moment_curve_clusters.md)、[44](44_halfspace_leading_constants.md)、[60](60_tree_triple_traces.md)、[65](65_paired_ball_scales.md)、[66](66_universal_ball_sequence.md)、[67](67_entropy_ball_nets.md)、[68](68_spread_ball_nets.md)、[70](70_interval_triple_traces.md) |
 | [三维单位球与凸体平移](../output/pdf/congruent-balls.pdf) | 第 3–4 页等半径、共切直线的有理参数。第 5–6 页给出正曲率情形。 | [49](49_congruent_balls_tangent_to_a_line.md)、[50](50_translates_and_lp_balls.md)、[51](51_lean_congruent_balls.md) |
 | [欧氏导航图](../output/pdf/euclidean-navigation.pdf) | 第 2–7 页的分组复制和第 8–10 页的八方向构造。第 12–15 页的平方和模型关系到原稿中的精确性陈述。第 16–18 页给出一般覆盖的最坏次数，第 19–24 页处理三维几何，第 25–29 页给出点对深度和第一次抽样上界，第 30–33 页将上界降至 5.30。第 34–37 页把高维上下界都写成吻数的函数。 | [40](40_quadratic_euclidean_self_cover.md)、[56](56_navigation_sector_bound.md)、[46](46_fixed_dimension_sos_rank.md)、[59](59_symmetric_cover_exact_rank.md)、[42](42_euclidean_three_dimensional_gap.md)、[47](47_egsw28_all_m_certificate.md)、[58](58_egsw28_orientation_limit.md)、[61](61_plane_depth_sweep.md)、[63](63_halfspace_sampling_gap.md)、[64](64_kissing_navigation_blocks.md)、[69](69_anchor_moment_halfspaces.md) |
 | [平面矩形穿刺](../output/pdf/rectangle-piercing.pdf) | 第 4–5 页共用实参数的抽样与四项计数。第 6–7 页质量下界与递推。 | [53](53_rectangle_piercing_and_weak_nets.md) |
@@ -19,7 +19,7 @@ $H_N$ 是 $N$ 点样本中，命中所有至少含三点的三维球所需最小
 $$
           (H_{11},H_{12},H_{13},H_{14},H_{15})=(7,8,9,10,11).
 $$
-[笔记 39](39_three_point_ball_extremals.md)给出两个独立的有限上界证明入口和十五点整数见证。七种情形分别保留、去掉多边形对称性约束，共十四份不可满足性证明均通过独立的 DRAT 检查。[笔记 57](57_nineteen_point_triples.md)得到 $16\le N\le19$ 时 $N-5\le H_N\le N-4$，Lean 同时验证这四组样本的整数值 $N-5$ 和分数值 $N/3$。[笔记 62](62_sixteen_sign_obstruction.md)给出十六点的一份符号解，用十条行列式不等式证明它没有实数实现。[笔记 45](45_joint_sample_threshold_bounds.md)还给出 $H_N/N\to1$。[笔记 60](60_tree_triple_traces.md)用五叉树改进上界系数，得到 $\Omega(\sqrt N)\le N-H_N\le (2\log_2 5/3+o(1))N/\log_2 N$，其中 $H_{1000}\ge835$。
+[笔记 39](39_three_point_ball_extremals.md)给出两个独立的有限上界证明入口和十五点整数见证。七种情形分别保留、去掉多边形对称性约束，共十四份不可满足性证明均通过独立的 DRAT 检查。[笔记 57](57_nineteen_point_triples.md)得到 $16\le N\le19$ 时 $N-5\le H_N\le N-4$，Lean 同时验证这四组样本的整数值 $N-5$ 和分数值 $N/3$。[笔记 62](62_sixteen_sign_obstruction.md)给出十六点的一份符号解，用十条行列式不等式证明它没有实数实现。[笔记 45](45_joint_sample_threshold_bounds.md)还给出 $H_N/N\to1$。[笔记 60](60_tree_triple_traces.md)用五叉树改进上界系数，得到 $\Omega(\sqrt N)\le N-H_N\le (2\log_2 5/3+o(1))N/\log_2 N$，其中 $H_{1000}\ge835$。[笔记 70](70_interval_triple_traces.md)用连续空段和错开尺度进一步得到 $H_{1000}\ge860$ 和 $\limsup (N-H_N)\log_2(N)/N\le0.82901963$。对任意略大的系数，整点坐标只需 $O(\log N)$ 位。
 
 ### 路线图 6
 
@@ -67,6 +67,7 @@ python -B experiments/three_point_balls/lower.py
 python -B experiments/three_point_balls/nineteen.py
 python -B experiments/three_point_balls/sign_obstruction.py
 python -B experiments/three_point_balls/tree_triples.py
+python -B experiments/three_point_balls/interval_triples.py
 python -B experiments/three_point_balls/moment_clusters.py
 python -B experiments/three_point_balls/finite_scales.py
 python -B experiments/verify_short_ball_grid.py

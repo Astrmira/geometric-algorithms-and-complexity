@@ -795,7 +795,144 @@ In fixed dimension $d\ge4$ restrict the sample to the integer box $[0,A]^d$ with
 \]
 For the upper bound use separation at least one. For the lower bound the scaled construction spans $O_d(B_t n^{1/d})$ per axis. Use $S=A/n^{1/d}$ and increase $C$ to allow translation into the box. Note 68 gives the details.
 
-\sectionpage{29  /  CONTEXT AND VERIFICATION}{Lower coefficients and reproducibility}{credits}
+\sectionpage{29  /  THREE-POINT TRACES}{Charging omissions to empty intervals}{intervals}
+We improve the five-ary construction on pages 17--18. Keep the same two base slots, the common supporting spheres and the two kinds of triples. Now the clusters are ordered. A positive slot targets an interval to its right. An empty run may then receive charges from many distances, but the sum is small.
+
+\claim{\textbf{Interval construction.} Put $\Delta_N=N-H_N$. Then $H_{1000}\ge860$ and
+\[
+ \limsup_{N\to\infty}\frac{\Delta_N\log_2 N}{N}\le\log_2 b_*<0.82901963,
+\quad
+ \sum_{r=1,3,\ldots}\ln\left(1+\frac1{b_*+\dots+b_*^r}\right)=\ln b_* .
+\]
+For any fixed coefficient strictly larger than $\log_2 b_*$, integer coordinates with $O(\log N)$ bits suffice for all sufficiently large $N$.}
+
+\heading{The finite bound}
+Take $m$ clusters $i=0,\ldots,m-1$. At $i$ use slots $-1,0$ and one positive slot $h$ for every $t=2^{h-1}$ with $i+2t\le m$. Require all triples
+\[
+ \{(i,a),(i,h),(j,v)\}\quad\text{if }a<h,\quad t\le j-i\le2t-1 ,
+\]
+with any slot $v$ at $j$. For every $i<j$ also require the base triple $\{(i,-1),(j,-1),(j,0)\}$. The realization follows on page 33.
+
+\begin{center}
+\begin{tikzpicture}[x=.64cm,y=.5cm]
+\foreach \i in {0,...,14}{
+  \node[lab] at (\i,-.63) {\i};
+  \ifnum\i<6 \node[pt] at (\i,0) {};
+  \else \ifnum\i>12 \node[pt] at (\i,0) {};
+  \else \draw[Sea,thick,fill=white] (\i,0) circle (2pt);\fi\fi}
+\draw[group] (2.62,1.34) rectangle (6.38,2.16);
+\node[lab] at (4.5,1.75) {source $i=3$};
+\draw[arc] (6.4,1.75) -- (8.8,1.75);
+\draw[Sea,thick] (7,1) -- (7,1.25) -- (10,1.25) -- (10,1);
+\node[lab] at (10.75,1.75) {$t=4$};
+\draw[Line] (6,-1.12) -- (6,-1.45) -- (12,-1.45) -- (12,-1.12);
+\node[lab] at (9,-2.04) {seven empty clusters};
+\end{tikzpicture}
+\end{center}
+Let $U$ be the clusters with omissions. Discard the first omission at each. At most one nonpositive slot remains. Each remaining slot must target an entirely empty run. For $g$ empty clusters after $u\in U$, the possible sources for scale $t$ satisfy
+\[
+           \max(0,2t-1-g)\le u-i\le t-1 .
+\]
+Summing $\min(t,g-t+1)$ over powers of two $t\le g$ gives exactly $g$. Hence at most $m+1$ sites can be omitted. With $k=\floor{\log_2 m}$ there are $(m+1)(k+2)-2^{k+1}$ sites. At $m=139$ this is 1004. Delete four arbitrary sites. All surviving triples keep their spheres, giving the asserted bound.
+
+\sectionpage{30  /  THREE-POINT TRACES}{Forbidding adjacent omissions}{shifted}
+The next construction uses one extra type of triple. When $\abs{i-j}>m/8$, any adjacent slots at $i$ and any slot at $j$ must be a trace. This restriction applies in both directions. It will reduce the charge of a long string of eligible slots by nearly half.
+
+\heading{Scales in different residue classes}
+Fix $1.77<b<2$ above the root $b_*$ on page 30. Choose $\eta\in(0,1/100)$ small and let $A=1+\eta$, $B=b-\eta$. For a large integer $p$ and a large starting scale $t_0$ take slots $h=1,2,\ldots$ with
+\[
+  t=t_0 b^{(i\bmod p)/p+h-1},\qquad
+  bt\le\min(m/16,m-1-i).
+\]
+Require the target triples on page 30 for $At\le j-i\le Bt$, as well as all base triples. The targets contain integers since $(B-A)t_0>1$. Allow a small change in $b$ after fixing $p$ so that $b^{1/p}$ is rational.
+
+Consider a run of $L-1$ empty clusters starting just after $u\in U$. Allow a sentinel at $m$ in place of a final occupied cluster. For a source at $i=u-x$ the requirement for a charge is
+\[
+                       x<At,\qquad Bt<x+L .
+\]
+For fixed $x$ the eligible slots form a consecutive string. Write $e_x$ for its length, ignoring the upper cutoff on $t$ and allowing all integers $x\ge0$, with the phase still given by $(u-x)\bmod p$. We prove on the next page that the parameters can be chosen so that
+\[
+                       \sum_{x\ge0}\ceil{e_x/2}\le L-1
+\]
+for every run, uniformly in $u$ and $m$.
+
+\heading{Counting near and far sources}
+If $\max U-\min U>m/4$, every occupied cluster has an occupied partner farther than $m/8$. Hence two adjacent slots cannot both be omitted in any cluster. In particular the two base slots cannot both occur. Each source contributes at most $\ceil{e_x/2}$ extra omissions, so the total number omitted is at most $m$.
+
+If the span of $U$ is at most $m/4$, all relevant sources and targets lie in a window of at most $5m/16+1$ clusters. Truncate the last run at its right edge. Without any adjacency restriction a run contributes at most $2(L-1)$. Adding $\abs U+1$ for the first omissions and the possible extra base slot gives at most $5m/8+2\le m$ for large $m$. Empty $U$ needs no bound.
+
+\heading{Passing to arbitrary sizes}
+The number of sites is $m\log_b m+O(m)$. For the lower estimate sum the logarithms of $(m-1-i)/16$ over $i\le m-2$. Take the first $m$ giving at least $N$ sites and trim. Then $m\sim N/\log_b N$. Letting $b$ approach the root from above proves the claim.
+
+\sectionpage{31  /  THREE-POINT TRACES}{An integral for the odd positions}{oddcharges}
+The charge of one source is bounded by the number of odd positive integers $r\le e_x$. Fix such an $r$ and a residue class of sources. Write $C_r=Bb^{r-1}$. If $t$ is the first scale with $x<At$, at least $r$ scales are eligible exactly when
+\[
+                 At/b\le x<At,\qquad C_r t-L<x.
+\]
+Replace the left endpoint $At/b$ by zero at the very first available scale. An interval of length $s$ contains at most $s/p+1$ integers of the given residue.
+
+\heading{The length contribution}
+Extend the scales indefinitely downwards for the length estimate only. This cannot decrease the total length. Each positive $x$ using the exceptional left endpoint still works at its new, smaller first scale. With
+\[
+                   f_r(t)=[At-\max(At/b,C_rt-L)]_+
+\]
+the $p$ residue classes combined have length contribution at most
+\[
+\begin{aligned}
+ \frac1p\sum_{j\in\Z} f_r(t_0 b^{j/p})
+ &\le\frac1{\ln b}\int_0^\infty f_r(t)\,\frac{dt}{t}
+                  +\frac{2L}p\frac{A-A/b}{C_r-A/b}\\
+ &=\frac{L}{\ln b}\ln\frac{C_r-A/b}{C_r-A}
+                  +\frac{2L}p\frac{A-A/b}{C_r-A/b}.
+\end{aligned}
+\]
+Indeed $f_r$ rises linearly to $t=L/(C_r-A/b)$, then falls linearly to zero at $L/(C_r-A)$. On the logarithmic axis the error of the rectangular sum is bounded by the mesh size times total variation. The variation is twice the peak. Integrating the two pieces gives the logarithm.
+
+\heading{A strict saving independent of the run}
+Sum over odd $r$. The last terms total $O_b(L/p)$. As $\eta\to0$ the logarithmic terms divided by $L$ sum to
+\[
+ \mathcal C(b)=\frac1{\ln b}\sum_{r=1,3,\ldots}
+       \ln\frac{b^r-1/b}{b^r-1}.
+\]
+The tails are uniformly geometric near each $b>1$. The expression on page 30 shows that $\mathcal C$ decreases continuously from infinity to zero. Thus for $b>b_*$, first choosing $\eta$ small, then $p$ large, leaves a fixed positive fraction of $L$ to spare. The strict inequality persists under the rational adjustment of $b^{1/p}$.
+
+For an actual contribution at slot $h$ we need $L>(C_r-A)t\ge (B-A)t_0 b^{h+r-2}$. Hence all additive ones from counting integers cost $O_b(p(1+\ln^2(2+L)))$. By increasing $t_0$ we may assume every contributing run is long enough for the saving to absorb this cost and one more unit. This proves the required $L-1$ estimate.
+
+\sectionpage{32  /  THREE-POINT TRACES}{Realizing intervals by integer sites}{intervalgeometry}
+Use the construction on page 18 with cluster parameter $y=i/D$. For each positive slot give two roots $l,r$ in units of cluster separation.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $l$ & $r$ & $\gamma$\\
+\midrule
+Dyadic scales & $t-1/2$ & $2t-1/2$ & $1/(100m^2)$\\
+Shifted scales & $t$ & $bt$ & $\eta/100$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a required target pair, with signed difference $z=j-i$, the distinguished slot has $(z-l)(z-r)\le-\gamma(z^2+t^2)$. All other positive slots, including those at the receiving cluster, have product at least $\gamma(z^2+t^2)$ in their own orientation. This also holds at both ends of a far pair. For the dyadic scales use integrality. In the shifted case the distinguished ratio $z/t$ lies in $[1+\eta,b-\eta]$, while the others lie below $1-\eta/b$ or above $b(1+\eta)$, allowing equality.
+
+Take $D=\ceil{1000m/\gamma}$, $R=\ceil{10000/\gamma}$, $x_h=D^2R^h$ for $h>0$, $T=D^2 R^{1+\max k_i}$ with $k_i$ the number of positive slots at $i$. Retain $x_{-1},x_0,\delta,S=T^{24}$ and the rounding rule. Modify the vector at $h$ to
+\[
+ \lambda=y+\frac{l+r}{2D},\quad w=\frac{r-l}{2D},\quad
+ v_{ih}=(1+w^2)\norm{u_y}^2\frac{o(\lambda)-o(y)}{\norm{o(\lambda)-o(y)}^2}.
+\]
+For $y'=j/D$ the slope divided by $x_h\norm{u_y}^2$ is
+\[
+ (1+w^2)G(\lambda-y')^2-w^2,\qquad
+ G=\frac{1+3(y+y')^2-2yy'+2(y+y')\lambda+\lambda^2}
+          {1+(\lambda+y)^2+(\lambda^2+\lambda y+y^2)^2}.
+\]
+Indeed this follows by expanding the sphere at $y$. We have $\abs{(1+w^2)G-1}\le500(m/D)^2$. Replacing that factor by one and multiplying by $D^2$ gives $(z-l)(z-r)$ with error below half the margin. Ordinary slopes lie between $\gamma R^h(z^2+t^2)/2$ and $32R^h(z^2+t^2)$, growing by factors above 16. The distinguished slope is negative.
+
+Use the single-slot choices of page 18. For a base triple choose $(-8T,1/2)$ at the source. For adjacent slots at an ordinary end take $Y_h=x_hs_h$, $Y_{-1}=0$, and
+\[
+ \sigma=(Y_{a+1}-Y_a)/(x_{a+1}-x_a),\qquad
+ \theta=Y_a-x_a\sigma+1/4 .
+\]
+Both scores are $-1/4$ and growth makes every other score at least $1/4$. Since $\norm v\le4T$, $\abs{\sigma}\le8T$ and $\abs{\theta}\le3T^2$, the error bounds of page 18 apply. Now $\log T=O(\log m)$ for fixed shifted parameters. Note 70 and \file{interval_triples.py} give the estimates and rational checks.
+
+\sectionpage{33  /  CONTEXT AND VERIFICATION}{Lower coefficients and reproducibility}{credits}
 \heading{A lower coefficient for halfspaces}
 Following the coordinate reuse idea of [5], take $h-1$ copies of the grid with common horizontal coordinate and independent vertical coordinates. For inverse threshold $t$ set $Q=2\ceil{t/2}$, $a=\ceil{\log_2Q}$ and delete level zero. Retain all eligible blocks inside the prefix. There are $M\ge(h-1)(a-4)Q/4$ labels. The routing lemma starts from the same even columns in all copies. Combining paths with the same start gives $Q/2$ queries partitioning the unselected labels. Hence a net needs
 \[
