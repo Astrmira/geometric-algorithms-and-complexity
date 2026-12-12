@@ -8,7 +8,7 @@
 |---|---|---|
 | [三维球与半空间强网](../output/pdf/strong-nets.pdf) | 第 2–5 页十一点上界，第 6 页十九点样本，第 7–9 页超 3 构造。第 13–14 页讨论半空间首项，第 17–18 页改进三点球网漏选数。 | [39](39_three_point_ball_extremals.md)、[57](57_nineteen_point_triples.md)、[54](54_moment_curve_clusters.md)、[44](44_halfspace_leading_constants.md)、[60](60_tree_triple_traces.md) |
 | [三维单位球与凸体平移](../output/pdf/congruent-balls.pdf) | 第 3–4 页等半径、共切直线的有理参数。第 5–6 页给出正曲率情形。 | [49](49_congruent_balls_tangent_to_a_line.md)、[50](50_translates_and_lp_balls.md)、[51](51_lean_congruent_balls.md) |
-| [欧氏导航图](../output/pdf/euclidean-navigation.pdf) | 第 2–7 页的分组复制和第 8–10 页的八方向构造。第 12–15 页的平方和模型关系到原稿中的精确性陈述。第 16–18 页给出一般覆盖的最坏次数，第 19–24 页处理三维几何，第 25–29 页给出点对深度和 5.59 上界。 | [40](40_quadratic_euclidean_self_cover.md)、[56](56_navigation_sector_bound.md)、[46](46_fixed_dimension_sos_rank.md)、[59](59_symmetric_cover_exact_rank.md)、[42](42_euclidean_three_dimensional_gap.md)、[47](47_egsw28_all_m_certificate.md)、[58](58_egsw28_orientation_limit.md)、[61](61_plane_depth_sweep.md)、[63](63_halfspace_sampling_gap.md) |
+| [欧氏导航图](../output/pdf/euclidean-navigation.pdf) | 第 2–7 页的分组复制和第 8–10 页的八方向构造。第 12–15 页的平方和模型关系到原稿中的精确性陈述。第 16–18 页给出一般覆盖的最坏次数，第 19–24 页处理三维几何，第 25–29 页给出点对深度和 5.59 上界。第 30–33 页把高维上下界都写成吻数的函数。 | [40](40_quadratic_euclidean_self_cover.md)、[56](56_navigation_sector_bound.md)、[46](46_fixed_dimension_sos_rank.md)、[59](59_symmetric_cover_exact_rank.md)、[42](42_euclidean_three_dimensional_gap.md)、[47](47_egsw28_all_m_certificate.md)、[58](58_egsw28_orientation_limit.md)、[61](61_plane_depth_sweep.md)、[63](63_halfspace_sampling_gap.md)、[64](64_kissing_navigation_blocks.md) |
 | [平面矩形穿刺](../output/pdf/rectangle-piercing.pdf) | 第 4–5 页共用实参数的抽样与四项计数。第 6–7 页质量下界与递推。 | [53](53_rectangle_piercing_and_weak_nets.md) |
 
 ## 2. 逐题对照
@@ -43,7 +43,7 @@ $$
 
 ### 路线图 7
 
-* **维数增长。** [笔记 40](40_quadratic_euclidean_self_cover.md)给出 $g_1(\mathbb R^d)=\Theta(d^2)$。指定总点数 $n$ 时，单源、全图有向、全图无向的自然覆盖线性规划最坏间隙都是 $\Theta(\min\{d^2,\log n\})$。[笔记 56](56_navigation_sector_bound.md)把单源二次项的下极限系数提高到 $0.0120944\ldots$，并给出三种问题的联合下界系数。
+* **维数增长。** [笔记 40](40_quadratic_euclidean_self_cover.md)给出 $g_1(\mathbb R^d)=\Theta(d^2)$。指定总点数 $n$ 时，单源、全图有向、全图无向的自然覆盖线性规划最坏间隙都是 $\Theta(\min\{d^2,\log n\})$。[笔记 56](56_navigation_sector_bound.md)给出有限参数条件。[笔记 64](64_kissing_navigation_blocks.md)用同维吻数 $\kappa(d)$ 把单源间隙夹在 $d\log_2\kappa(d)$ 的 $1/16$ 倍和 $(\ln 2)/2$ 倍之间（忽略低阶项）。三种问题同时有 $(1-o(1))\min\{d\log_2\kappa(d)/16,(\log_2 n)/8\}$ 的下界。单源二次项的下极限系数至少为 $0.0129699\ldots$。
 * **三维。** [抽样上界](63_halfspace_sampling_gap.md)和[全参数下界证书](47_egsw28_all_m_certificate.md)给出 $33/14\le g_1(\mathbb R^3)\le5.59$。这里用到最小网规模至多 12 时三维半空间分数间隙小于 5.59。[按距离贪心](42_euclidean_three_dimensional_gap.md)的最坏比值恰为 6。[笔记 58](58_egsw28_orientation_limit.md)排除了在指定 28 点构造内重新分配端点和权重来突破 $33/14$ 的可能。三维最优整数解相对分数解的上确界仍然开放。
 * **点对深度。** [笔记 61](61_plane_depth_sweep.md)处理 [EGSW §6](https://arxiv.org/pdf/2611.19600#page=16) 的非凸位置问题，将双侧平面深度的线性下界系数提高到 $0.1089596426\ldots$。在有内点时，经过两点的平面与包含两点的半空间需要分别处理。
 * **需与原稿作者优先核对。** [笔记 46](46_fixed_dimension_sos_rank.md)处理[导航图稿的平方和次数陈述](../paper/manuscript.tex#L588)。在该笔记列出的逐条覆盖、布尔条件及从句等式下，无额外预算的优化问题在任一固定 $d\ge2$ 维的最坏精确次数为 $\Theta_d(\sqrt n)$，这里 $n$ 是非源点数。加入显式预算的判定版有常数层数证明。平面例子可直接核对次数 6、12 的失败。原稿保留原文。作为一般覆盖结果，[笔记 59](59_symmetric_cover_exact_rank.md)给出 $k\ge2$ 时最坏精确次数 $\Theta(\min\{\sqrt{nk},n-k+1\})$，$k$ 是最少选择数。
@@ -73,6 +73,7 @@ python -B experiments/verify_congruent_balls.py
 python -B experiments/verify_simultaneous_scales.py
 python -B experiments/verify_quadratic_self_cover.py
 python -B experiments/verify_navigation_sectors.py
+python -B experiments/verify_navigation_blocks.py
 python -B experiments/verify_cover_sos_rank.py
 python -B experiments/verify_symmetric_cover_rank.py
 python -B experiments/verify_egsw28_all_m.py

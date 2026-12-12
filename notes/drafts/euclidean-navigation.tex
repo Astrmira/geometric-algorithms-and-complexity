@@ -17,7 +17,7 @@ Let $\OPT$ be the fewest candidates covering all targets, and $W$ the minimum of
 The same joint order holds for the directed and undirected full-graph covering LPs. The three lower bounds hold on a common integer sample with $O(\log n)$ bits per coordinate.}
 
 \heading{What drives the lower bound}
-A geometric embedding must account for the option of selecting the target sites themselves. We copy the entire query family within each of several separated groups. Missing one query then forces a purchase in every group. Pages 8--10 give a stronger construction in which the queries themselves encode the groups.
+An omitted query forces a purchase in every copy of the query family. Pages 8--10 place these copies in the coordinates of the queries. Pages 30--33 use any kissing configuration and give $g_1(\R^d)\ge(1/16-o(1))d\log_2\kappa(d)$, where $\kappa(d)$ is the kissing number.
 
 \heading{What happens in low dimension}
 In $\R^3$ the greedy algorithm processing targets by increasing distance has worst-case ratio exactly 6 against both the fractional and integer optima. The upper bound is a finite integer calculation on directions. Seven integer sites attain the ratio. An independent sampling bound gives $33/14\le g_1(\R^3)\le5.59$. Pages 25--29 use repeated pairs in three-dimensional projections to control the separation of random samples. For $W<3/2$, three neighbors always suffice.
@@ -815,7 +815,111 @@ This proves the halfspace statement and hence the navigation bound. Pages 25--29
 \refrow{[9]}{E. Welzl, \href{https://people.inf.ethz.ch/emo/PublFiles/EnterLeave_DCG25_01.orig.pdf}{\emph{Entering and leaving j-facets}}, Discrete Comput. Geom. 25, 2001.}
 \refrow{[10]}{O. R. Musin, \href{https://arxiv.org/abs/math/0410324}{\emph{The kissing problem in three dimensions}}.}}
 
-\sectionpage{29  /  CONSEQUENCES AND CHECKS}{Scope and reproducibility}{checks}
+\sectionpage{29  /  THE KISSING NUMBER}{A bound from any kissing configuration}{blocks}
+Write $\lambda_d=\log_2\kappa(d)$, where $\kappa(d)$ is the maximum size of a unit vector set with pairwise inner products at most $1/2$. The following estimate uses the actual kissing number in each dimension.
+\claim{We have
+\[
+ \frac{d\lambda_d}{16}-O(d^{3/2}\log d)\ \le\ g_1(\R^d)\
+       \le\ \frac{\ln 2}{2}d\lambda_d+O(d\ln(2d)).
+\]
+In particular, $\liminf g_1(\R^d)/d^2\ge\log_2(4/3)/32=0.01296992185\ldots$.}
+The upper estimate follows from page 7 with $W\le\kappa(d)$. A cap of angular radius $60^\circ$ has measure at most $(3/4)^{(d-1)/2}$. Indeed, for independent standard Gaussians $G_i$, condition on $G_2,\ldots,G_d$ and bound the probability that $G_1\ge(\sum_{i>1}G_i^2/3)^{1/2}$ by $\exp(-\sum_{i>1}G_i^2/6)$. Thus a maximal separated set gives $\lambda_d\ge(d-1)\log_2(4/3)/2-1$. No limiting rate for the kissing number is assumed.
+
+\heading{Six coordinates buy strict separation}
+Start with $L_0$ directions in dimension $D$, where $\log_2 L_0=\Theta(D)$ and all pairwise inner products are at most $1/2$. Keep at least $L_0/D$ directions with first coordinate of magnitude at least $1/\sqrt D$, after a permutation. Restrict the first six coordinates to one common cell of side $D^{-4}$, losing only another polynomial factor. For retained directions $(u,v),(u',v')$, with $u,u'\in\R^6$ and $a=\norm u^2\ge1/D$,
+\[
+  v\cdot v'\le 1/2-a+O(D^{-4}),\qquad
+  \norm v\norm{v'}=1-a+O(D^{-4}).
+\]
+Indeed $\norm{v-v'}^2\ge1-O(D^{-8})$ and the squared norms differ by $O(D^{-4})$, so both norms exceed $1/3$. Normalizing the tails gives pairwise inner products at most $1/2-1/(3D)$ for large $D$.
+
+\heading{Common lengths in short blocks}
+Take the least $t\ge\sqrt D$ of the same parity as $D$. Split the $D-6$ coordinates into $t$ blocks of nearly equal odd sizes $2r_\ell+1$, with $b=\sum r_\ell=(D-6-t)/2$. Round to a grid of step $D^{-5}$, replacing a zero block by one grid step. Total displacement is at most $2\sqrt D\,D^{-5}$. There are at most $2D^{10}$ choices per squared block length. Retain a common list of lengths and renormalize. The remaining $L$ words satisfy
+\[
+ \log_2 L\ge\log_2 L_0-O(\sqrt D\log D),\qquad
+ \text{pairwise inner products}\le 1/2-1/(4D).
+\]
+
+\sectionpage{30  /  THE KISSING NUMBER}{Balancing the use of each table}{balance}
+In block $\ell$ all words have length $R_\ell>D^{-6}$, with $\sum R_\ell^2=1$. Distinct unit directions in the block have chordal distance at least $D^{-6}$ by the grid spacing. There are at most $q=D^{15\ceil{\sqrt D}}$ of them since $(3D^5)^{2r_\ell+1}\le q$.
+
+\heading{Split heavily used directions}
+Set $H=D^{40\ceil{\sqrt D}}$. In each block separately, split the $c$ occurrences of each direction as evenly as possible among $\ceil{Hc/L}$ nonempty parts. This gives
+\[
+    H\le H_\ell\le H+q\ \text{ parts},\qquad
+    \text{at most } L/H+1\ \text{words per part}.
+\]
+Give the parts of a direction distinct centers on a great circle, spaced evenly over an arc of length $D^{-8}$ starting at that direction. Keep an unsplit direction fixed. The new centers within each block are separated by at least $\zeta=D^{-10}/H$, since $c\le L$. A word $\nu$ now uses the list of centers $e_\ell(\nu)$ and is represented by $z_\nu=(R_\ell e_\ell(\nu))_\ell$. Its displacement is at most $D^{-8}$, so
+\[
+   \norm{z_\nu}=1,\qquad z_\nu\cdot z_\mu\le1/2-1/(5D)
+                  \quad(\nu\ne\mu).
+\]
+
+\heading{Active tables and the cost of omitting a word}
+Take $k=\floor{\log_2 L-\log_2 H-4\log_2 D}$ and $n=2^k$. Each block has $r_\ell$ components, each with one table per center. Each table has $m_0=(k+1)n/4$ labels as on page 8. Word $\nu$ activates the table at $e_\ell(\nu)$ for each component in block $\ell$. Use one shared even column $s$ and arbitrary vertical indices $t_j$ in the $b$ active tables. Keep queries taking at least $a=bm_0/n$ labels.
+
+Every label covers all labels and precisely the queries taking it. Queries cannot cover queries of different words. We prove these requirements on page 32. Weight $1/a$ on each label costs $F=m_0\sum_\ell r_\ell H_\ell/a\le n(H+q)$. Consider any solution with $A$ labels and $J$ queries. For each word with no selected query the $n/2$ paths from the even columns partition its unselected active labels as on page 8. All paths take fewer than $a$ labels, forcing at least $bm_0/2$ selected active labels. Count across these words to obtain
+\[
+     (L/H+1)A\ge(L-J)bm_0/2,\qquad
+     A+J\ge\min\{L,bm_0H/(2+2H/L)\}.
+\]
+The second term is smaller since $Hn\le L/D^4$ and $bk=O(D^2)$. No independence of the block directions is required.
+
+\sectionpage{31  /  THE KISSING NUMBER}{The tangent space holds the table}{tangents}
+For each center $e$ choose a linear isometry $T_e:\R^{2r_\ell}\to e^\perp$ within its block. Write $C=8^k$ and use the binary digits of $s$ as octal digits to get $[s]_8$. Set
+\[
+ \begin{gathered}
+ X_s=[s]_8/C,\quad Y_t=[t]_8/C,\quad U_i=8^i/C,\quad
+ h_i=8^{-i},\quad \gamma_i=(h_i/U_i)^2,\\
+ \rho=D^{-12},\qquad \eta=D^{-40}H^{-4}C^{-2},\qquad B=D^{120}H^{12}C^{10}.
+ \end{gathered}
+\]
+Within each block let $V_\ell$ have pairs $(Y_{t_j},Y_{t_j}^2)$ for its components $j$. Let $u_{j,w}$ have just the pair $(2Y_w,-1)$ in position $j$, zero elsewhere. Use three common coordinates and the blocks, giving dimension $D-3$. A label in component $j$ with center $e$ and rectangle $(i,u,w)$ has common coordinates
+\[
+ \rho^{-1}\big(-1+\eta^2(-Y_w^2+h_i^2/4-\gamma_i X_u^2),\
+                       2\eta^2\gamma_i X_u,-\eta^2\gamma_i\big)
+\]
+and just one nonzero block $e/R_\ell+\eta T_e u_{j,w}$. Call the site $P$. Each query has site
+\[
+ Q=B\big((\rho,\rho X_s,\rho X_s^2),\
+         (R_\ell e_\ell(\nu)+\eta T_{e_\ell(\nu)}V_\ell)_\ell\big).
+\]
+
+\heading{Three kinds of separation}
+The scaled labels $\rho P$ lie within $4\eta^2 C^2+\rho(D^6+2\eta)<1/6$ of the negative first unit vector, so cover one another. Since $\norm Q\ge B>2\norm P$, queries cannot cover labels. For a matching center, orthogonality gives
+\[
+ P\cdot Q/B=\eta^2\big(h_i^2/4-\gamma_i(X_s-X_u)^2-(Y_{t_j}-Y_w)^2\big).
+\]
+The two normalized deviations are below $1/7$ for a match. At least one exceeds $6/7$ for a miss. In the former case $2P\cdot Q>2B\eta^2/(5C^2)>2/\rho^2>\norm P^2$. In the latter the dot product is negative.
+
+For a different center $f$ the main term in $P\cdot Q/B$ is $e\cdot f-1\le-\zeta^2/2$. The remaining terms have total magnitude at most
+\[
+        4\eta^2 C^2+\eta(D^6\sqrt D+2)+2\eta^2\sqrt D<\zeta^2/4.
+\]
+Finally $Q/B$ lies within $2\rho+\eta\sqrt D=o(1/D)$ of $(0,0,0,z_\nu)$. Scaled queries of different words have inner product at most $1/2-1/(6D)$ and norm at least one. Hence neither covers the other.
+
+\sectionpage{32  /  THE KISSING NUMBER}{Bit complexity and joint parameters}{blocklimits}
+All required comparisons have absolute margin greater than one and all sites have norm at most $2B=2^{O(D)}$. Distinct labels in different blocks are separated by their nonzero blocks. Within a block, distinct centers give separation at least $\zeta/R_\ell-4\eta$. At a common center, different components or different $w$ give tangent distance at least $\eta/C$. The remaining distinctions are detected by $\gamma_i$ or $\gamma_i X_u$, with separation in the common coordinates at least $\eta^2/(\rho C^3)$. Queries of the same word are separated by $B\min(\rho,\eta)/C$ and those of different words by their directions. Labels and queries have first coordinates of opposite sign.
+
+Thus the minimum separation is at least $2^{-O(D)}$. Moving each site by $\delta$ changes a comparison by at most $12B\delta+3\delta^2$. Rounding to step $2^{-cD}$ for a sufficiently large absolute $c$ and clearing denominators gives $O(D)$ bits per integer coordinate.
+
+\heading{From the word count to the gap}
+The count on page 31 gives
+\[
+  \frac{\OPT}{F}\ge\frac{b(k+1)}{8(1+H/L)(1+q/H)}
+             \ge \frac{D\log_2 L_0}{16}-O(D^{3/2}\log D).
+\]
+Use $D=d$ and $L_0=\kappa(d)$. To impose $W\le w$ with $\log_2 w\ge d/10$, use $L_0=\min(\kappa(d),\floor w)$, since $F\le(1+q/H)L/D^4$. For smaller budgets use page 8 with $k=\floor{\log_2 w-3}$ and $b=\floor{(d-3)/2}$. Together these give $(1-o(1))d\min(\lambda_d,\log_2 w)/16$ as $\min(d,w)\to\infty$.
+
+\heading{Exactly $m$ sites}
+Put $T=\log_2 m$, $D=\min(d,\ceil{4\sqrt T})$ and $L_0=2^{\floor{\min(\lambda_D,2T/D)}}$. By the cap bound $D\log_2 L_0=\min(d\lambda_d,2T)+O(D)$ and $\log_2 L_0=\Theta(D)$. There are at most $m_0\sum r_\ell H_\ell+L(n/2)n^b$ core sites. The base-two logarithm of this count is at most $bk+O(D)\le T-\Omega(D^{3/2}\log D)$. Use the three spare coordinates as on page 6. All required signs persist, and the extra fractional cost per source is at most $28=o(F)$. On a common $m$-site sample with $O(\log m)$ bits per coordinate, all three gaps are at least
+\[
+          (1-o(1))\min\{d\lambda_d/16,(\log_2 m)/8\}
+                     \qquad(\min(d,m)\to\infty).
+\]
+Note 64 gives details. Run \file{verify_navigation_blocks.py} for 765,156 strict comparisons and all 512 selections on three small tables.
+
+\sectionpage{33  /  CONSEQUENCES AND CHECKS}{Scope and reproducibility}{checks}
 \heading{What the sharp example settles}
 The seven-point construction makes the distance-ordered algorithm attain the factor six. Its integer and fractional optima coincide. Their worst possible ratio in dimension three lies between $33/14$ and $5.59$. The small-value theorem rules out a gap greater than three for integer optima of size at most four.
 
