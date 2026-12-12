@@ -5,6 +5,7 @@
 -/
 module
 
+public import EpsNets3D.ContinuousRanges
 public import EpsNets3D.Defs
 public import EpsNets3D.VerifierSoundness
 
@@ -134,19 +135,6 @@ theorem sq_nonneg_F {F : Type}
       grind
 
 /-! ### 2. 不可数连续实空间 F³ 中的开球与 Farkas-抛物面阻碍定理 -/
-
-/-- 连续空间 F³ 中的有界开球（允许任意无理球心坐标与任意正实数半径平方） -/
-structure ContinuousBall3 (F : Type) [Lean.Grind.Field F] [LT F] where
-  cx : F
-  cy : F
-  cz : F
-  rSq : F
-  rSq_pos : (0 : F) < rSq
-
-/-- 连续点 p ∈ F³ 位于开球内部 -/
-def ContinuousBall3.contains {F : Type} [Lean.Grind.Field F] [LT F]
-    (B : ContinuousBall3 F) (p : F × F × F) : Prop :=
-  (p.1 - B.cx) * (p.1 - B.cx) + (p.2.1 - B.cy) * (p.2.1 - B.cy) + (p.2.2 - B.cz) * (p.2.2 - B.cz) < B.rSq
 
 /-- 整数点 p ∈ ℤ³（嵌入 F³）位于连续开球 B 内部 -/
 def ContinuousBall3.containsInt {F : Type} [Lean.Grind.Field F] [LT F]

@@ -258,9 +258,82 @@
 
 [38gr](38gr_parity_annihilation_anti_hj_laws_q421_resonance_and_buffered_helly.md) 三路同步击穿反 Hamilton–Jacobi 嵌套层、竖切四次核共振剥离与半凸弧双阈值分段：第一，在正半轴三点上构造**双自由参数精确湮灭线性泛函谱系** \(\mathcal L_{b,d},\mathcal L_{a,c},\mathcal L_{a,d}\)（分别消去 \((x^3,x)\)、\((x^2,1)\) 与 \((x^2,x)\)），利用四守卫内外嵌套配对**首次正面攻克含全实轴严格内包链、一切半正定二次矩探针均失效的反 Hamilton–Jacobi 二元函数律**——证明对 \(\mathbb R\) 上**任意凸函数** \(d_E=h(b_E)\)（涵盖 \(d=+b^2,+b^{2k},e^b,|b|\)）及任意单调非增函数，\((a_E,c_E)\in\mathbb R^2\) 完全自由的子族满足全平面无四圈界 \(I\le 110n+125m\)（非增时 \(\le 55n+117m\)）与绝对常数 \(O(1/\varepsilon)\) 原始/对偶强网，并导出全平面奇次非增律 \(a_E=\psi(c_E)\)（如 \(-c_E^3,-\sinh c_E\)）、右半平面凸律 \(a_E=h(c_E)\) 与非凸单调非减律 \(d_E=\psi(a_E)\)（如 \(\frac{a_E}{1+|a_E|}\)）的免分块 \(O(1/\varepsilon)\) 坍缩；第二，在 \(\mathcal Q_{4,2,1}\) 上发现**精确韦达共振切点** \(\tau_E^*=2^{-4/3}s_E^{-1/3}\)，由五次全正多项式恒等式证明外半轴 \(X\ge\tau_E^*\) 跨全无界尺度 \(s_E\in(0,\infty)\) 单色私有弦零交错、内半轴 \(0<X<\tau_E^*\) 在每一 \(\frac{343}{125}=2.744\) 倍尺度带上单色零交错（从而任意 \(K\) 个宽乘法尺度带无条件拥有 \(O(K/\varepsilon)\) 原始强网），并由无左端八倍窄带界证明按内域倒数第三真点 \(R_E^{(3)}\) 排序时任何伪交点右真拥有者 \(H_R\) 被迫严格尺度反转 \(s_{H_R}<\frac{1}{1097}s_D\)；第三，将 \(\frac{3}{4}\) 紧 Helly 覆盖推广至 [38av](38av_compact_semiconvex_data_and_query_arcs.md) 椭圆半凸数据弧四维空间 \(V_f=\operatorname{span}\{f(x),x^2,x,1\}\)（\(k>\frac{3}{4}m\) 时 \(\le 4\) 枚原真实椭圆覆盖全弧重数据点），并对一般深度 \(1\le k\le m\) 建立**双阈值缓冲 \((k,M_0)\) 自适应 Helly 贪心分段定理**（全实轴 \(\le 4(T+1)\) 条原曲线支配，且每次切分在浅层带 \([k,M_0]\) 上强制消耗至少 \(q_0(M_0-k+1)=\Omega(k^2)\) 次轮廓向上穿越；核验脚本见 [`verify_parity_annihilation_q421_peeling_and_buffered_helly.py`](../experiments/ellipse_evidence/verify_parity_annihilation_q421_peeling_and_buffered_helly.py)）。
 
-[38gs](38gs_unified_scale_coupled_cores_all_binary_laws_and_corridor_splines.md) 将战线 A 与战线 B 统一收束于单尺度耦合双核并建立无切触假设的四阶变差走廊定理：第一，提取递增凹二元多项式支（如 \(d_E=-b_E^2,\ b_E<0\) 及 \(a_E=-c_E^2,\ c_E<0\)）的共同三次核 \(\mathcal C_{3,2,1}=\{y<-s^2 x^3+b x^2-s x+d:x>0,s>0\}\)，在精确共振半径 \(\tau_E^{\mathcal C}=6^{-1/2}s_E^{-1/2}\) 处证明外半轴跨全无界尺度单色零交错与内半轴 \(\frac{49}{16}=3.0625\) 倍带单色零交错，从而给出 \(\mathcal P_3\) **全部 \(12\) 个有向任意 \(D\) 次二元多项式律**的完备复杂度分类表与去 \(\alpha\) 界 \(O_D\bigl((1+\log(2+\min(\Delta,\Delta_x)))/\varepsilon\bigr)\)；第二，在双核 \(\mathcal Q_{4,2,1}\) 与 \(\mathcal C_{3,2,1}\) 内域按**倒数第二真点尾锚 \(R_E^{(2)}\)** 排序，利用外域缝隙唯一交点耗尽机制证明核心竖段任何伪交点的**每一个**右真拥有者（零例外！）被迫发生严格尺度跃迁（\(\mathcal Q_{4,2,1}\) 上 \(s_D/s_{H_R}>1097\)，\(\mathcal C_{3,2,1}\) 上 \(>240.25\)），一举将 [38gq](38gq_hamilton_jacobi_hypersurfaces_helly_thresholds_and_q421_bands.md) 在宽尺度带上的超线性跨越数界 \(O(n^{2/3}m_{\mathrm{band}}^{2/3})\) **升级为严格纯线性无四圈关联界 \(I\le 56n+62m_{\mathrm{band}}\)**，并建立列径向跳变 \(\ell_D\) 与行内域紧致簇 \(c_p^{\mathrm{tight}}\) 的双正交联锁上界；第三，彻底移除一切外部导引相切或空四支撑假设，证明全四维 \(\mathcal P_3\) 任意内部自由三交的三次多项式族只要在双阈值缓冲走廊 \(\bigl[f_{(\lfloor 9k/8\rfloor)},f_{(k)}\bigr]\) 的切分节点上存在一条 **\(S\)-段四阶差商保号函数**（含 \(S\) 段三次样条或 \(B^{(4)}\) 保号曲线），单段每条曲线至多跃升 \(2\) 次，全实轴上 \(k\)-层支配集大小无条件不超过 \(56S\frac{m}{k}\)（核验脚本见 [`verify_c321_binary_laws_linear_bands_and_corridors.py`](../experiments/ellipse_evidence/verify_c321_binary_laws_linear_bands_and_corridors.py)）。
+[38gs 定理 2.1](38gs_unified_scale_coupled_cores_all_binary_laws_and_corridor_splines.md) 给出三次与四次耦合核的尾锚跃迁、单宽带 \(20n+30m\) 无四圈关联界和两侧分簇计数。[38gt](38gt_amortized_corridor_participation_semiconvex_cones_and_micropockets.md) 证明三次走廊的局部支配界与五点分裂判据、半凸数据弧的游程界、双核的差商限制及固定假洞的容量界。
 
-[38gt](38gt_amortized_corridor_participation_semiconvex_cones_and_micropockets.md) 按“先全四维 \(\mathcal P_3\) 与 [38av](38av_compact_semiconvex_data_and_query_arcs.md) 半凸数据弧、后单尺度耦合双核跨无界尺度层精细结构”的顺序完成三组突破：第一，击穿 [38gs](38gs_unified_scale_coupled_cores_all_binary_laws_and_corridor_splines.md) 未摊销公式 \(56S\frac{m}{k}\) 在局部尖峰包与天顶常驻曲线下的二次虚增，证明自由三次走廊 \(f_{(k)}\le P_\sigma\le f_{(r)}\)（无需 \(P_\sigma\in\operatorname{conv}(\mathcal F)\)，无需段间连续）的**贯穿段剥离与局部穿插参与度 \(2\)-区间精确贪心消去定理** \(|\mathcal N|\le|\Sigma_{\mathrm{span}}|+\sum_{\sigma\in\Sigma_{\mathrm{cross}}}\lfloor 2m_\sigma^{\mathrm{cross}}/r\rfloor\le S+\frac{2}{r}\sum_{i=1}^m\operatorname{deg}_{\mathrm{cross}}(f_i)\)，给出五点 Farkas–Helly 走廊分裂充要判据与 \(\Omega(k)\) 深度滑落锁（`|E_0∩E_2∩E_4|<=2r-2` 与 `|E_1∩E_3|<=3r-3`），并在 [38av](38av_compact_semiconvex_data_and_query_arcs.md) 半凸数据弧 \(\Gamma_f\)（\(f(x)+K_0 x^2\) 凸）上建立连通碎裂度抽样界 \(\lfloor\frac{1}{k}\sum\beta_S(E_i)\rfloor\) 与**反半凸斜率锥** \(\frac{s_i-s_j}{2(k_i-k_j)}<-K_0\) 内的免高频尖峰干扰双交伪圆盘 \(O(1/\varepsilon)\) 强网坍缩；第二，在保迹变换 \((Z,Y)=(X^2,Y)\) 下将双核 \(\mathcal Q_{4,2,1}/\mathcal C_{3,2,1}\) 化归为严格下凸无量纲母函数减法半平面（\(\mathcal Q_{4,2,1}\) 内域 \(h_E''(Z)>+126s_E^2>0\)，全正半轴 \(h_E'''(Z)\equiv-\frac{3}{8}s_E Z^{-5/2}<0\)），证明跨越无穷多小尺度层直达 \(0^+\) 的半无界族 \(\mathcal F_{\mathrm{low}}=\{\tau_E>X_{\max}\}\) 不仅构成双伪圆盘（\(O(1/\varepsilon)\) 强网）且满足**跨无穷小尺度的严格纯线性无四圈关联界 \(I(S,\mathcal F_{\mathrm{low}})\le 55n+60|\mathcal F_{\mathrm{low}}|\)**，并导出全平面四点三列五项循环二阶差商桥接不等式；第三，在全无界尺度 \(s_E\in(0,\infty)\) 内域无四圈表 \(\mathcal I_3\) 上证明**左拥有者零尺度限制两步窄隙禁闭与不交容量打包定理**（无论 \(s_{H_L}\gtrless s_D\) 恒有 \(X_{e_{k_{H_L}-2}(H_L)}<X_{e_{t+2}(D)}\) 且 \(\sum\max(0,q_{H_L}(p)-2)\le|S\cap(X_p,X_{e_{t+2}(D)})|\)）及**右拥有者三步微口袋双墙禁闭定理**（左铁墙 \(X_{e_2(H_R)}\ge X_{e_{t-1}(D)}\) 与中禁区沙漠 \(|S\cap E_{H_R}\cap[X_{e_{t+2}(D)},\gamma\tau_D]|\le 1\)；核验脚本见 [`verify_amortized_corridors_semiconvex_cones_and_micropockets.py`](../experiments/ellipse_evidence/verify_amortized_corridors_semiconvex_cones_and_micropockets.py)）。
+[38gu](38gu_corridor_cost_fragmentation_and_pocket_checks.md) 区分全域自由三次的走廊段数与支配集大小，证明一般共振族总游程可达二次，并给出三步口袋不自动层流的有理反例。
+
+**Target 1 的全尺度结果。** [38gv](38gv_affine_envelope_deletions_and_scale_free_coupled_kernels.md) 对 \(x>0,\ y<b x^2+d-sx-s^2 x^{p+1}\)，\(s>0\)，分别取 \(p=2,3\)，以旧直线上包络的断点删除给出无四圈关联界 \(22n+98m\)、原始和对偶 \(O(1/\varepsilon)\) 强网，以及线性上包络和 \(O(m/k)\) 段的原曲线走廊。一般轴平行椭圆、完整固定胖度问题与全四维自由三次仍需独立论证。
+
+**Target 2 的直接上层支配路线，完整结论仍开放。** 对 \(m\) 条任意自由三次式、\(1\le k\le m\)，只按所选不同原曲线计费。当前结论如下。
+
+* [38gw](38gw_free_cubic_intervals_and_secant_windows.md) 扣除每列由实际根决定的两个区间，给出带独立二阶误差的系数族和一类非多项式增长律的全域线性结论。一阶相对间距误差已可编码任意有限表。
+* [38gx](38gx_product_cubics_cut_obstruction_and_logarithmic_dominators.md) 的直积例迫使常数色逐对消交替使用 \(\Omega(m\log m)\) 总段数，完整对称直积本身只需 \(O(1+\log(m/k))\) 条原曲线。[38gy](38gy_cubic_height_slope_packets_and_partial_products.md) 处理缺列时保留母集规模，并给出自由输入的高度、斜率与删列递推。
+* [38gz](38gz_binary_cubic_discriminant_and_level_clusters.md) 证明取 \(O(r)\) 条原曲线后，任意漏点的全部超出者，其二元三次型差集凸包的最大绝对判别式至多为全族的 \(O(r^{-2})\)，该阶有紧例。
+* [38ha](38ha_bilateral_switches_in_small_discriminant_clusters.md) 将上式与实际左右私行同时保留。若一般上界失败，困难行可以取为每行拥有者数在 \([k,2k)\) 内、几乎每个固定大小的元组在先前一轮有双侧私行的有限表。仍需控制这些行跨不同位置的原列复用。取 \(r\asymp m/k\) 时，若判别式严格为正且低于定位阈值的列对图最大团有界，已可得到 \(O(m/k)\)。
+
+**完整 2b 的真实椭圆上界路线，仍未闭合。** 下列结果直接在 38v 的真实近圆窗内处理原列，不作三次截断。
+
+* [38hb](38hb_projective_ellipse_packets_and_pencil_discriminants.md) 用矩阵铅笔和归一化的包络变差，取 \(O(r)\) 条原弧及 \(O(r)\) 段。每段内所有漏行的拥有者并集，相对全族的混合判别式至多 \(O(r^{-2})\)，五维系数行列式至多 \(O(r^{-3})\)。
+* [38hc](38hc_charging_repeated_ellipse_owners_by_exterior_rows.md) 证明在 \(O(W^{1-\nu})\) 段内，完整真权有常数上界时，复用权占固定门槛的行可共用 \(O(W)\) 条原弧覆盖。剩余每份左右标签权只归一段。若整数横截数相对于分侧分数解的最大比值 \(G\) 很大，可将分数规模从 \(W\) 压至 \(\Theta(W^\nu)\)，仍保持至少 \((1-\theta)G\) 的比值。这里 \(0<\nu<1,\ 0<\theta<1/2\) 均预先固定。
+* [38hd](38hd_sixth_power_packing_of_real_ellipse_triple_crossings.md) 对两两不交的同侧三交区间证明 \(\sum_u\mathscr D(Q_u,\widehat Q_u)^{1/6}\le C D(F)^{1/6}\)。用 \(O(r)\) 刀可使段内每一同侧三交对都有 \(0<\mathscr D\le D(F)/r^6\)，六次幂有真实椭圆紧例。段内三交图团数有界给出线性覆盖。若 2b 失败，则任意固定团大小 \(t\) 下，必须出现 \(\Omega(W^{1-\nu})\) 个分离困难窗，每窗有 \(\Omega(GW^\nu)\) 个这样的 \(t\) 团，各有两轮同序私行，跨全部所选团的原列编号及指定需求行均互不复用。§6.4 对任意 \(\rho>1\) 给出 \(\tau\le C_{\rho,t}(\tau^*+P_t^\rho)\)，其中 \(P_t\) 只统计横窗及原列同时不交的两轮私行。仍需处理删去易覆盖行后的 \(P_t\)，或统一控制逐层补足剩余行权的损失。[符号及有理核验](../experiments/ellipse_evidence/verify_real_ellipse_pencil_bounds.py)。
+* [38he](38he_half_arc_visits_and_single_step_localization.md) 把分段费用降至 \(W+qL_j(q)\)，任意固定 \(j\) 均可。\(L_2\) 为迭代对数。分侧极值表一步可压至 \(\Theta(L_j(\lceil W\rceil))\)，代价常数依赖 \(j\)，不能直接取随输入增长的级数。
+* [38hf](38hf_common_row_packing_for_ordered_private_blocks.md) 改用普通极值比值，证明若 \(G\) 足够大，一份接近最优的行对偶权可按多种指定分布分别分解为两轮私行组。每枚原列的**全部真行**负载至多一，含没有被指定或原权为零的列。
+* [38hg](38hg_endpoint_anchors_and_pair_capacity.md) 以全表首末真行作锚，控制共同作证的列对权。任意保序坐标下，中段关联足够重的行有线性覆盖。余下同侧同端部的组要求各列支撑跨度逐级放大。
+* [38hh](38hh_multiscale_private_returns_and_fractional_cuts.md) 证明逐列两次作证之间的区间可用切点计费，跨所有层仅付 \(\sum_i w_i\|\mu_i\|+\sum_{i<l}w_iw_l c_{il}\)。只要每组收到一个单位且总价 \(O(W)\)，就有线性覆盖。该区间与列的完整首末支撑不同。
+* [38hi](38hi_shape_secants_for_separated_real_ellipse_returns.md) 证明端部组的真实形状点形成严格凸链。变化的割线斜率与端点曲率之差在水平切线附近仍满足二次尺度估计。每列每个割线差档可用两刀支付中间名次。
+* [38hj](38hj_rational_ellipses_with_many_returns_at_one_column.md) 给出任意多次分离返回的单列有理椭圆构造，甚至第三列的候选斜率区间可两两不交，但 \(\tau=\tau^*\)。[有理核验](../experiments/ellipse_evidence/verify_private_returns_and_shape_secants.py)。
+* [38hk](38hk_terminal_slopes_and_balanced_shape_laws.md) 用第三列的候选斜率证明真实近圆图窗及全轴三次子类的线性无四圈关联、两侧强网和上包络界。包括任意固定割线平衡比的凸形状律，允许 \(F''\) 几乎处处介于任意两个固定正数之间。一般形状不保证这一性质。
+* [38hl](38hl_hereditary_return_weights_and_internal_partners.md) 证明大间隙还要求在**任意固定正权比例的列子族内部**，删去小部分权之后，每列都能反复找到内部伙伴，几乎全部权还必须反复担任第三或更后名次。若能找到占固定权比例的统一线性可覆盖子族，或按逐列切点及禁用伙伴的规则删去固定正比例权，便能推出完整 2b。自由形状上这一步仍开放。
+
+**完整 2b 的局部估计、适用范围与剩余问题。**
+
+* [38hm](38hm_dense_terminal_obstruction_with_a_common_cut.md) 给出所有三列都实际能作证的有理椭圆表。旧的末列候选数在每个正比例子族中几乎处处至少为对数级，但全部作证区间有一个共同横截，且整数与分数代价相同。
+* [38hn](38hn_two_endpoint_scales_and_joint_cut_prices.md) 由一次项定位前两根的平均位置，早列和晚列可以分摊覆盖费用。把两类尺度档分别置于二分图两侧，得到一个最大流充分条件。
+* [38ho](38ho_horizontal_projection_and_global_balanced_center_laws.md) 证明水平投影距离本列临界值的三次尺度估计，允许端点就在水平切线上。若横中心关于逆度量的割线平衡，换轴和不换轴两种真实窗都得到线性界，推回任意绝对尺寸的完整椭圆。
+* [38hp](38hp_balanced_planes_for_ellipse_parameter_surfaces.md) 允许每列自己的投影方向。逐列支撑余量可比且平面方向变化受控时，两侧均有单桶线性强网。包括 \(\alpha\gamma h+\beta k=F(\gamma)\) 的任意固定次数多项式，常数与系数和方向无关，也包括归一桶中某些真正弯曲的二维参数曲面。
+* [38hq](38hq_obstruction_to_balanced_planes_on_actual_pairs.md) 证明即便只检查真实作证三列上的相邻对，38hm 的变体也只允许 \(O_R(1+\log m)\) 列通过逐列支撑余量检验。此处没有大覆盖间隙。
+* [38hr](38hr_nested_empty_gaps_with_two_sided_branching.md) 直接针对自由形状。若 2b 失败，同一批已配弦必须产生任意固定深度的双向嵌套空隙，沿每个固定名次的换弦近乎双射。反向的两批父弦能拼成共同私行组，父弧与子弧的高度差之比在整个子弦上严格递增并有定量增长。§§8–9 将同一对父列固定到整段，得到任意倍率的近、远假列分离。可抽出任意大最小度的诱导子表，每个真关联都满足该约束，证据允许用原表的外部列。**完整 2b 仍开放。**
+* [38hs](38hs_small_common_family_of_empty_reference_ellipses.md) 把大量不同见证压到同一批空参考椭圆 \(S\)。反设下对任意 \(\eta>0\) 和大最小度 \(d_0\)，可令 \(|S|\le\eta |F|/d_0\)，全部参考在全部保留行上为假。每个目标列至多八段，每段由固定两批参考弧在整个连续区间夹住。§6 还可强制两批参考在相反方向三交，同一侧同一端的不同目标不能共用一对异批参考。还缺跨参考组合的总关联界。
+* [38ht](38ht_private_reference_alternations_between_retained_rows.md) 重新联合抽样后，小批参考在被删原行上还必须对目标和参考全体独占。每个同色相邻保留真行间都穿插两批交错的独占弦，且弦不重复收费。参考最高者记录长度至少 \(2K(I-4|F|)\)，\(K\) 可任意预定。仅有近线性包络界仍不足以产生矛盾。
+* [38hu](38hu_common_intervals_and_private_reference_pairs.md) 把保留真关联分给 \(O(n+m)\) 个公共区间。每组早、晚两批独占参考的最高弧有一个共同换序点，**全部**中间目标在该点同时高于这两批参考。未选参考不受该结论限制。
+* [38hv](38hv_common_tangents_and_ordered_derivatives.md) 证明同一组两批参考和任意中列在同一闭段上有严格的二阶导数次序。另有整段切线截距比较，并在共同右端固定一枚早参考同时比较全部中列与晚参考的高度和前两阶导数。
+* [38hw](38hw_fixed_reference_anchors_and_all_gap_pairs.md) 利用无四圈将同一行两侧的全部空隙配对，得到 \(K^2d_0^3 I\lesssim |S|^2\)。每个空隙还含一对固定参考锚，同名用途对应的目标前缀或后缀两两分离。单独依赖这种分离的线性猜想已被下一篇否定。
+* [38hx](38hx_ordered_anchor_counterexample_and_pairwise_pruning.md) 构造可任意加密的平移层，满足固定锚、分离及任意端部倍率，却无法补成真实的三交弦。每一对实际参考名的探针各删至多一次后只剩四段，整段前缀、后缀也适用。另有逐参考宽度区间和 Lipschitz 函数可支付条件。
+* [38hy](38hy_local_probe_counts_and_sparse_translation_layers.md) 对 \(g\) 个名字在 \(r\) 个不交区间内的非空对数证明上界 \(8g+r\lceil\log_2 r\rceil\)。对 \(h\le t^c\) 的 38hx 平移层，哪怕任意删边并重配弦，三交条件下也至多留 \(O_c(N)\) 条边。任意层数下按原记录数 \(M\) 计还有 \(O(N+M)\) 界。**完整 2b 仍开放**，§5 只需对固定正比例的用途同时控制分批规模与区间数。
+* [固定端点有限核验](../experiments/ellipse_evidence/verify_anchor_paths.py) 检查切口、探针极值、分层构造、贪心分段与计数常数，未将有限枚举当作一般定理。
+* [38hz](38hz_dense_ordered_probe_systems_beyond_translation_layers.md) 回答 38hx §5。三阶词表能同时通过整段双向探针、原弦、三交顺序、任意横距倍率和近正则核的组合检查，边数仍超线性。故仅凭这些条件不能推出 38hy 的分批覆盖。
+* [38ia](38ia_large_girth_with_chosen_reference_edges.md) 让保留行、目标和已选参考边组成的图同时有任意预定围长。这个加强也适用于从完整 2b 失败出发的真实表。
+* [38ib](38ib_fixed_shapes_and_local_ellipse_realizations.md) 先固定轴比、纵中心与横标，任意预定大小的作证三列批次都能以真实近圆椭圆通过局部比较。每批可重选横中心和尺寸，未要求无关列全部满足行阈值。
+* [38ic](38ic_path_costs_and_global_failure_of_the_local_lift.md) 在同一套特选形状和横距上，用路径高度差证明全体晚参考边如能同时实现就必须是森林。由此将局部可行和全局不可行严格分开。该排除依赖特选的尾和界。
+* [38id](38id_three_derivatives_and_reusable_reference_forests.md) 回到自由形状。高度、斜率、二阶导数至少两项分离，任意多个预定顺序都可提取多批不共用目标的旧路径。
+* [38ie](38ie_one_spanning_tree_for_all_rows_and_orders.md) 对各行在同一参考集上定义的伪度量，证明单行在全表总距离中所占最大份额之和至多 \(s-1\)（\(s\ge1\)）。未按行高归一的三项导数差有绝对常数界。
+* [38if](38if_repeated_late_references_force_large_cross_losses.md) 对同一晚参考的多个借用者给出共同排序和交叉高度乘积界。取每枚参考的前 \(h\) 名为辅助列，可令其在所有余行都为空，同时至少保留 \(I/4\) 枚真关联。
+* [38ig](38ig_unique_mixed_pairs_and_cross_row_mass.md) 来自不同目标的混合对仅共同出场一次。若完整 2b 失败，则全部这些点对在其他行上的截断对数距离还必须满足同一份分布下的下界 (5)。§4 又把 (6) 化为任意概率分布下只需找一个正质量行和一对列的 (8)，并给出谱半径和线性判据。**完整 2b 仍开放**，尚未从真实高度证明正比例行集上的 (8)。
+* [38ih](38ih_squared_influence_and_signed_tests.md) 用半正定二次型的迹界，将 38ig 原候选的充分条件放宽成跨行误差的逐项平方和。还允许一批参考作带符号的联合检验，并给出共同分布的矩阵不等式。
+* [38ii](38ii_anchor_coordinates_and_localized_cancellation.md) 在同一目标的左锚读取三个仿射量，区分整批晚参考。其他间隙中同一目标的代价为零，每个外目标的总代价至多 2；多项式消去允许任意预定阶的局部误差衰减。
+* [38ij](38ij_shared_references_and_geodesic_transport.md) 另用最短路传送读数，把预定图距离内的复用全部清零。远处的正贡献要求两条内部不交最短路在同一点汇合。这种延伸不能直接保留上一项的几何误差估计。
+* [38ik](38ik_exact_spectral_cost_of_free_pair_distances.md) 对 38ig 固定选边、各行自由选择伪度量的放宽问题，求出最小平方谱半径恰为最大边数与森林秩之比减一。逐行可挑选时给出精确取整界。这不是固定真实高度的最优谱半径。
+* [38il](38il_common_private_probes_and_interval_localization.md) 每枚参考只取最早的独占标记，所有目标共同使用一张秩至多五的非负矩阵。两种读取方向都能定位，使用相同前置参考的间隙互斥。§5 的光滑截断让部分进入的批次也能作高阶估计。
+* [38im](38im_obstruction_to_first_probe_compression.md) 用真椭圆实现最早独占点、共同矩阵、间隙分离和三交的投影，但第三根在错误位置。故只用该投影不足以闭合。同篇 §5 把每次私弦两端和中间的正负正检验装回，严格排除该构造。**完整 2b 仍开放**，缺少许多不同前置参考同时回返时的加权总量界。
+* [38in](38in_projecting_private_gaps_and_regrouping_references.md) 将独占标记间的原私弦投影到首末标记，证明投影是单射。任意子族都能按指定大小重新取两两内交组，只余线性于参考名数的例外。
+* [38io](38io_right_end_order_and_curvature_amplitudes.md) 对同一目标的晚参考比较曲率幅度、纵中心与实际右端，将长列序分成幅度不增、严格交错及幅度递增而右端逆序三类。
+* [38ip](38ip_nearly_equal_amplitudes_and_a_common_slope_matrix.md) 在第三类中把误差尺度推至实际右端，给出共同的秩四以内斜率矩阵和跨目标的读数振幅上界。同名的不同用途在长度轴上占不交区间。
+* [38iq](38iq_arbitrarily_long_reversed_returns_with_private_guards.md) 用真实近圆椭圆给出任意长的第三类，含第三根、私标和两侧守卫。每行仅一枚真关联，未实现跨目标复用。
+* [38ir](38ir_linear_tails_for_private_height_margins.md) 用三根插值和首末投影证明独占高度相对量的任意固定正次幂总和为 \(O(s)\)。这是带权界，权重没有统一正下界。
+* [38is](38is_comparing_private_slopes_at_foreign_crossings.md) 在逆序列的较长横窗中控制实际导数。外来伙伴左标的先后给出两向斜率阈值，后一方向带横距条件。
+* [38it](38it_all_orders_localization_of_crossing_partners.md) 对三类次序共同证明定位定理。满足两项小量条件时，左伙伴全部同色晚标进入目标同一保留间隙。其全部借用者的后缀仅落入至多两个相邻原间隙。§§3–4 给出带权例外界与整组同时定位。
+* [38iu](38iu_four_orders_for_a_reference_and_a_retained_gap.md) 去除小量假设后，按参考首末标与保留间隙分四类。包含次序确定前两根区间的包含方向，交错次序确定形状割线的不等式。
+* [38iv](38iv_two_independent_orders_and_vanishing_relative_slopes.md) 同一批近圆椭圆可同时实现两套独立直线的有限严格比较。四类都能有任意大的单组，第三根位置正常时相对斜率仍可趋于零。需要约束同名参考在不同组中的重复使用，单组长度与上述权重尚不足以控制无权总数。
+* [38iw](38iw_quadratic_comparisons_across_repeated_borrowers.md) 同名复用时按纵中心差归一化，两次隐式差相减精确消去共同根式。较大根定位到第二根附近，根距有逐项相对误差的分离变量公式与交叉比约束。
+* [38ix](38ix_quadratic_gap_tests_and_two_record_conditions.md) 用此前的空参考生成二次检验。整个正区间若向左越出，当前目标的纵中心差和第一根到参考左锚的距离都须超过所有这些旧伙伴。
+* [38iy](38iy_radius_free_gap_centers_and_line_plane_intersections.md) 二次式顶点在目标原间隙内，等于一条固定参考直线和目标平面的交点横坐标。中心不用半轴绝对大小，分子与分母矩阵拼接秩至多四。缩取正区间中段即可避开越界。
+* [38iz](38iz_uniform_quadratic_exclusions_for_all_pairs.md) 两端 Taylor 抛物线给出全部配对都可靠的假行检验，指定用途可保住参考左锚至第二根的几乎全长。只用真实割线的版本至多舍去每名最早两次。
+* [38ja](38ja_full_window_quadratic_exclusions_and_shared_envelopes.md) 把可靠的检验扩至目标整窗。每个窗内独占探针对应一个完整二次式正区间，指定配对保住两根间 \(1-O(\theta)\) 的长度。§4 将全部参考同时化为真行导数必须满足的上下界。尚缺纵中心参数、横窗尺度和共享下包络变化时的全表计数。
+* [38jb](38jb_triangular_signs_on_all_retained_suffixes.md) 同名借用者的保留后缀在二次式上给出严格三角形符号。后缀段与所有后来借用者的笛卡尔积在整张表中两两不交。§4 得到逐横标的总容量和后缀分离数下界。**完整 2b 仍开放**，需进一步控制分离区间上的参考复用。
+* [私弦、复用与整窗排除的精确核验](../experiments/ellipse_evidence/verify_private_return_orders.py) 检查首末投影、真实守卫、两轮排列、同名复用的二次根与交叉比、三平面交点、双端夹逼、整窗导数次序和后缀三角形符号。有限核验不代替一般证明。
+* [局部化与谱半径的精确核验](../experiments/ellipse_evidence/verify_localized_spectral_tests.py) 检查有理平方核、近圆锚点、最短路、四点图最优值、共同矩阵、部分进入和第三根越界；有限实例不代替一般证明。
+* [参考森林与真实椭圆核验](../experiments/ellipse_evidence/verify_reference_forests.py) 检查三列局部赋值、真实椭圆上弧和导数区间、森林与尾和、伪度量、两种轴侧的交叉高度、唯一共同出场、二值割、三行谱半径与线性可行性。有限样本不代替一般证明。
+* [有理数及有限枚举核验](../experiments/ellipse_evidence/verify_two_endpoint_ellipse_scales.py) 检查真实多列构造、两端投影、支撑方向分解、五列方向锥、三交限制下的父弦拼接、两批固定父弧的高度比以及单目标参考交替。有限核验不代替一般证明。
 
 
 

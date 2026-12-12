@@ -107,3 +107,145 @@ open EpsNets3D
 #print axioms n29r4_elli_cert_ok
 #print axioms planar_axis_ellipses_holy_grail_dual_lp
 #print axioms planar_axis_ellipses_infinite_translates_60_29
+
+-- 第二版的二进表、真实几何、强网上下界和各项加强结论。
+#print axioms BinaryGrid.labels_card
+#print axioms BinaryGrid.paths_cover
+#print axioms BinaryGrid.separated
+#print axioms BinaryGrid.Represents.bound
+#print axioms BinaryGrid.choose_depth
+#print axioms BinaryGrid.Z_bound
+#print axioms BinaryGrid.margins
+#print axioms BinaryGrid.triangle_iff
+#print axioms BinaryGrid.ellipse_signs
+#print axioms BinaryGrid.ellipse_iff
+#print axioms BinaryGrid.cap_identity
+#print axioms BinaryGrid.cap_restricted
+#print axioms BinaryGrid.tangent_unique
+#print axioms BinaryGrid.uniform_scale
+#print axioms BinaryGrid.ball_signs
+#print axioms BinaryGrid.ball_rep
+#print axioms BinaryGrid.Represents.vc_two
+#print axioms BinaryGrid.Represents.witness
+#print axioms BinaryGrid.primal_logarithmic
+#print axioms BinaryGrid.Hard.standard
+#print axioms primal_logarithmic_extremal
+#print axioms SampleBound.total_hits
+#print axioms SampleBound.many_pairs
+#print axioms SampleBound.few_pairs
+#print axioms SampleBound.trace_growth_to_net
+#print axioms SampleBound.LinearTest.vc
+#print axioms SampleBound.Growth.net
+#print axioms SampleBound.balls
+#print axioms SampleBound.ellipses
+#print axioms SampleBound.triangles
+#print axioms SampleBound.trimmed
+#print axioms primal_tight_logarithmic
+#print axioms BinaryGrid.V_budget
+#print axioms BinaryGrid.independent_copies
+#print axioms BinaryGrid.aspect_lower
+#print axioms aspect_extremal
+#print axioms NearCircle.simultaneous_cubics
+#print axioms NearCircle.realisation
+#print axioms NearCircle.minimum
+#print axioms NearCircle.optimum
+#print axioms NearCircle.fractional_optimum
+#print axioms NearCircle.all_epsilon_lower
+#print axioms near_circle_liminf
+#print axioms Substitution.ProductTable.project
+#print axioms Substitution.ProductTable.sum_children
+#print axioms Substitution.Model.closed
+#print axioms Substitution.simultaneous_scales
+#print axioms Substitution.scale_constant
+#print axioms Substitution.prescribed_size
+
+-- 共切线、固定水平半轴的单桶强网。
+#print axioms Alternation.sweep
+#print axioms Alternation.incidence
+#print axioms Alternation.Sparse.net
+#print axioms TangentBucket.ridge
+#print axioms TangentBucket.ends_ordered
+#print axioms TangentBucket.strip_ordered
+#print axioms TangentBucket.sparse
+#print axioms TangentBucket.bucket_net
+#print axioms TangentBucket.bucket_lower
+#print axioms TangentBucket.fixed_net
+
+-- 二进表的删失稳定性与任意重新布点的纵横比限制。
+#print axioms DenseGrid.duplicate
+#print axioms DenseGrid.rectangle
+#print axioms DenseGrid.extract
+#print axioms DenseGrid.rare
+#print axioms DenseGrid.row_mass
+#print axioms DenseGrid.deletion_sum
+#print axioms DenseGrid.buffer
+#print axioms DenseGrid.retained_pattern
+#print axioms DenseGrid.induced
+#print axioms DenseGrid.dyadic_density
+#print axioms DenseGrid.real_density
+#print axioms BlockCount.bound
+#print axioms BlockCount.polar
+#print axioms DenseGrid.visit_iff
+#print axioms DenseGrid.visit_unique
+#print axioms DenseGrid.visits
+#print axioms DenseGrid.polar_budget
+#print axioms DenseGrid.no_pole
+#print axioms DenseGrid.threshold
+#print axioms DenseGrid.quarter
+#print axioms DenseGrid.gather
+#print axioms DenseGrid.anchor_fraction
+#print axioms DenseGrid.no_two_fat
+#print axioms DenseGrid.forbidden
+#print axioms DenseGrid.dense_forbidden
+#print axioms DenseGrid.many_buckets
+#print axioms DenseGrid.Many.spread
+
+-- 坐标有理性、固定胖度的极限、倍增尺度与内部测试积分。
+#print axioms BinaryGrid.Bits.numerator
+#print axioms BinaryGrid.planar_bits
+#print axioms BinaryGrid.fine_safe
+#print axioms BinaryGrid.rational_grid
+#print axioms BinaryGrid.rational_hard
+#print axioms aspect_liminf
+#print axioms Substitution.count_bounds
+#print axioms Substitution.den_strict
+#print axioms Substitution.den_bound
+#print axioms Substitution.doubling_scales
+#print axioms Substitution.Internal.best
+#print axioms Substitution.Internal.sum_bound
+#print axioms Substitution.cert_integrable
+#print axioms Substitution.cert_identity
+#print axioms Substitution.Internal.integral_bound
+
+-- 每列允许同时漏认和错添的有限关联表。
+#print axioms DenseGrid.clean_pair
+#print axioms DenseGrid.clean_rectangle
+#print axioms DenseGrid.safe_expand
+#print axioms DenseGrid.safe_extract
+#print axioms DenseGrid.discard_bound
+#print axioms DenseGrid.exact_after_noise
+#print axioms DenseGrid.noisy_dyadic
+#print axioms DenseGrid.noisy_density
+#print axioms DenseGrid.noisy_forbidden
+
+-- 内部测试的尺度限制与椭圆度量系数的显式跨度。
+#print axioms Substitution.dyadic_integral
+#print axioms Substitution.missing_scale
+#print axioms DenseGrid.metric_form
+#print axioms DenseGrid.actual_grid
+#print axioms DenseGrid.MetricBucket.one
+#print axioms DenseGrid.Many.metric_count
+#print axioms DenseGrid.Many.metric_spread
+#print axioms DenseGrid.metric_rigidity
+
+-- 十一、十二点的完整三点球迹证书与十九点空球边界分数最优值。
+#print axioms Supplement.check11
+#print axioms Supplement.check12
+#print axioms Supplement.verified.trace
+#print axioms Supplement.verified.inventory
+#print axioms Supplement.verified.lower
+#print axioms Supplement.eleven_twelve
+#print axioms Supplement.valid19
+#print axioms Supplement.support19
+#print axioms Supplement.load19
+#print axioms Supplement.fractional_empty19

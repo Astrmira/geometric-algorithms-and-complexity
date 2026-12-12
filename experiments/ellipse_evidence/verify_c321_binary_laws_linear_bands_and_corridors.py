@@ -11,12 +11,12 @@
         6*(1+eta)^2 - (3+2*eta)*(1+(1+eta)^2) === eta*(2 - eta - 2*eta^2) > 0，并在跨 10^{12} 倍 s-尺度实例上核验；
   1.2 精确核验递增凹二元抛物律 d_E = -b_E^2 (b_E < 0) 经 x -> 1/X 有理反演至 C_{3,2,1} 的 100% 保迹同构；
   1.3 在 C_{3,2,1} 单一 240 倍尺度带 s in [1, 240] (< (31/2)^2 = 240.25) 的含内部假洞无四圈表（列度 >= 7）上，
-      按内域 (0 < x < (1/8)*s^{-1/2}) 倒数第二真点尾锚 R_E^{(2)} 排序，核验横竖秩线段 100% 零伪交点（纯线性界 <= 56*n + 62*m）！
+      按内域 (0 < x < (1/8)*s^{-1/2}) 倒数第二真点尾锚 R_E^{(2)} 排序，核验横竖秩线段 100% 零伪交点（纯线性界 <= 20*n + 30*m）！
 
-模块 2（战线 A 跃升 —— Q_{4,2,1} 1097倍尺度带无四圈纯线性界 56*n + 62*m 零伪交点核验与跨多尺度零例外尾锚跃迁锁）：
+模块 2（战线 A 跃升 —— Q_{4,2,1} 1097倍尺度带无四圈纯线性界 20*n + 30*m 零伪交点核验与跨多尺度零例外尾锚跃迁锁）：
   2.1 在 Q_{4,2,1} 单一 1097 倍尺度带 s in [1, 1089.5] 的含内部假洞高密度无四圈表（列度 7~9）上，
       将列按内域 I_3 = {0 < X < (1/8)*s^{-1/3}} 倒数第二真点尾锚 R_E^{(2)} 非减排序，每列剥首3末3画单条竖段、每行零剥除画单条横段，
-      100% 精确核验全网格零伪交点（一举将 38gq 的 O(n^{2/3}*m^{2/3}) 跨越数界升级为纯线性 56*n + 62*m）！
+      100% 精确核验全网格零伪交点（一举将 38gq 的 O(n^{2/3}*m^{2/3}) 跨越数界升级为纯线性 20*n + 30*m）！
   2.2 在跨 10^7 倍 s-尺度的多带无四圈 Q_{4,2,1} 表上，精确核验核心竖段任何伪交点 (p, D) 的每一个右真拥有者 H_R（零例外！）
       均满足严格尺度跃迁 s_D / s_{H_R} > 1097。
 
@@ -163,15 +163,18 @@ def verify_module_1_c321_resonance_and_240band_linear() -> None:
                 assert r_idx in in_set, f"C_{{3,2,1}} 240倍带尾锚网格出现伪交点: row={r_idx}, col={c_idx}"
 
     tot_c3 = sum(len(item[4]) for item in c3_cols)
-    assert tot_c3 <= 56 * n_c3 + 62 * len(c3_cols)
+    assert tot_c3 <= 2 * n_c3 + 3 * len(c3_cols)
+    full_c3 = sum(map(len, c3_full_traces))
+    assert full_c3 <= 20 * n_c3 + 30 * len(c3_cols)
+    shared_c3 = sum(len(owners) for owners in row_core_owners if len(owners) >= 2)
     print(
         f"  [1.3 通过] C_{{3,2,1}} 240倍尺度带无四圈表 ({n_c3}x{len(c3_cols)}，含内部假洞)："
-        f"尾锚 R_E^(2) 排序网格 100% 零伪交点，纯线性关联 {tot_c3} <= 56n+62m！"
+        f"共用行核心交点 {shared_c3}，内域 {tot_c3}，全表 {full_c3}。"
     )
 
 
 # ==============================================================================
-# 模块 2：Q_{4,2,1} 1097 倍带纯线性关联坍缩 (56n+62m) 与跨尺度零例外尾锚跃迁锁
+# 模块 2：Q_{4,2,1} 1097 倍带纯线性关联坍缩 (20n+30m) 与跨尺度零例外尾锚跃迁锁
 # ==============================================================================
 
 def verify_module_2_q421_1097band_pure_linear_and_jumps() -> None:
@@ -243,10 +246,13 @@ def verify_module_2_q421_1097band_pure_linear_and_jumps() -> None:
                 assert r_idx in in_s, f"Q_{{4,2,1}} 1097倍带尾锚网格出现非法伪交点: row={r_idx}, col={c_idx}"
 
     tot_q = sum(len(item[4]) for item in q_cols)
-    assert tot_q <= 56 * n_q + 62 * len(q_cols)
+    assert tot_q <= 2 * n_q + 3 * len(q_cols)
+    full_q = sum(map(len, q_full_traces))
+    assert full_q <= 20 * n_q + 30 * len(q_cols)
+    shared_q = sum(len(owners) for owners in row_owners_q if len(owners) >= 2)
     print(
         f"  [2.1 通过] Q_{{4,2,1}} 1097倍尺度带 [1, 1089.5] 无四圈表 ({n_q}x{len(q_cols)}，列度 7~9 含假洞)："
-        f"尾锚 R_E^(2) 排序单段横竖网格 100% 零伪交点（纯线性界 {tot_q} <= 56n+62m）！"
+        f"共用行核心交点 {shared_q}，内域 {tot_q}，全表 {full_q}。"
     )
 
     # 2.2 跨 10^7 倍 s-尺度的零例外尾锚跃迁核验（包含 R_{H_R}^{(2)} 落在 [tau_D, gamma*tau_D] 外域缝隙的微妙边界情形！）
@@ -571,6 +577,8 @@ def verify_module_3_fourth_order_corridor_theorem() -> None:
 
 
 def main() -> None:
+    if not __debug__:
+        raise RuntimeError("本核验需要启用断言。")
     print("==========================================================================")
     print(" 开始执行 38gs 精确有理算术验证（fractions.Fraction / int，零浮点判定）")
     print("==========================================================================")

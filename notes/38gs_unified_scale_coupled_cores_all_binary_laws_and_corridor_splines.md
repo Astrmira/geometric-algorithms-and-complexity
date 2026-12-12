@@ -9,16 +9,16 @@
      \]
    * 发现 \(\mathcal C_{3,2,1}\) 的**精确韦达共振切点** \(\tau_E^{\mathcal C}:=6^{-1/2}s_E^{-1/2}\)（满足 \(6(\tau_E^{\mathcal C})^2=s_E^{-1}\)）：由全正三次多项式恒等式 \((3+\eta)(1+(1+\eta)^2)-6(1+\eta)\equiv\eta(2+5\eta+\eta^2)>0\)（\(\forall\eta>0\)）证明**外半轴 \(x\ge\tau_E^{\mathcal C}\) 跨全无界尺度 \(s_E\in(0,\infty)\) 单色私有弦严格零交错**；由 \(6(1+\eta)^2-(3+2\eta)(1+(1+\eta)^2)\equiv\eta(2-\eta-2\eta^2)>0\)（\(\forall 0<\eta\le\frac{3}{4}\)）证明**内半轴 \(0<x<\tau_E^{\mathcal C}\) 在每一公比 \(\bigl(\frac{7}{4}\bigr)^2=\frac{49}{16}=3.0625>3\) 的乘法尺度带上单色私有弦严格零交错**。
    * 汇总给出四维 \(\mathcal P_3\) **全部 \(12\) 个有向任意 \(D\) 次多项式律**的完备复杂度分类表（定理 1.2）：其中 \(6\) 类已具无尺度依赖的全局 \(O_D(1/\varepsilon)\) 强网，其余 \(6\) 类一般多项式律在坏递增凹驻点环带上的逆 Ackermann 因子 \(\alpha(1/\varepsilon)\) 被彻底消除，在任意驻点距离比 \(\le\Delta\) 或数据横坐标动态比 \(\le\Delta_x\) 下拥有 \(O_D\bigl((1+\log(2+\min(\Delta,\Delta_x)))/\varepsilon\bigr)\) 原始强 \(\varepsilon\)-网。
-2. **双核 \(\mathcal Q_{4,2,1}\) 与 \(\mathcal C_{3,2,1}\) 宽尺度带无四圈表的纯线性关联界 \(56n+62m\)（击穿 [38gq] 的 \(n^{2/3}m^{2/3}\) 跨越数界）及双侧正交指数跳变联锁（§2，战线 A & B 统一核）**：
+2. **双核 \(\mathcal Q_{4,2,1}\) 与 \(\mathcal C_{3,2,1}\) 宽尺度带无四圈表的纯线性关联界 \(20n+30m\)（击穿 [38gq] 的 \(n^{2/3}m^{2/3}\) 跨越数界）及双侧正交指数跳变联锁（§2，战线 A & B 统一核）**：
    * 揭示连续函数下方域相对于无厚度抽象点线关联的深层优势：在 \(\mathcal Q_{4,2,1}\) 内域 \(\mathcal I_3=\{0<X_q<\tau_E=\frac{1}{8}s_E^{-1/3}\}\)（以及 \(\mathcal C_{3,2,1}\) 内域 \(\mathcal I_3^{\mathcal C}=\{0<x_q<\tau_E^{\mathrm{in}}=\frac{1}{8}s_E^{-1/2}\}\)）中，将所有列按**内域倒数第二真点尾锚 \(R_E^{(2)}\)** 非减排序，每列剥除首 \(3\) 末 \(3\) 点画**单条完整竖直秩线段**、每行**零剥除**画单条水平秩线段；证明任何伪交点 \((p,D)\) 处的**每一个**右真拥有者 \(H_R\)（**零例外**，包括 \(R_{H_R}^{(2)}\in[\tau_D,\gamma\tau_D]\) 落入 \(D\) 外域缝隙并唯一耗尽 \(|E_D\cap E_{H_R}|\le 1\) 的临界情形！）都无条件被迫满足 \(\tau_{H_R}>\gamma\tau_D\)，从而在 \(\mathcal Q_{4,2,1}\) 上强制 **\(\frac{s_D}{s_{H_R}}>(8\sqrt{2}-1)^3>1097\)**，在 \(\mathcal C_{3,2,1}\) 上强制 **\(\frac{s_D}{s_{H_R}}>\bigl(\frac{31}{2}\bigr)^2=240.25\)**！
    * 由此一举将 [38gq 定理 3.2](38gq_hamilton_jacobi_hypersurfaces_helly_thresholds_and_q421_bands.md) 在 \(1097\) 倍尺度带上的超线性 Szemerédi–Trotter 跨越数界 \(4(n^{2/3}m_{\mathrm{band}}^{2/3}+n+m_{\mathrm{band}})\) **降维升级为严格纯线性无四圈关联界**：
      \[
-       I\bigl(S,\ \mathcal F_{\mathrm{band}}\bigr)\ \le\ 56\,n + 62\,m_{\mathrm{band}}
+       I\bigl(S,\ \mathcal F_{\mathrm{band}}\bigr)\ \le\ 20\,n + 30\,m_{\mathrm{band}}
        \qquad\bigl(\mathcal Q_{4,2,1}\text{ 的 }1097\text{ 倍带，及 }\mathcal C_{3,2,1}\text{ 的 }240\text{ 倍带}\bigr),
      \]
-     并在全无界尺度内域上建立**列侧二倍径向跳变 \(\ell_D\) 与行侧尾锚尺度簇 \(c_p\) 的双正交联锁上界**
+     并在全无界尺度内域建立下列双侧上界（先剥除内域度至多一的行）
      \[
-       |\mathcal I_3|\ \le\ \min\!\left(\,55\,n + 60\sum_{D\in\mathcal F}\ell_D,\quad 6m + n + 54\Bigl(m + \sum_{p\in S}c_p^{(\tau)}\Bigr)\,\right)!
+       |\mathcal I_3|\le\min\left(3n+3\sum_D\ell_D,\ n+7m+4\sum_p c_p^{(\tau)}\right).
      \]
 3. **全四维 \(\mathcal P_3\) 无切触假设的“双阈值缓冲四阶变差走廊定理”（§3，全四维决胜核心）**：
    * 彻底摆脱此前一切 Hermite / Peano 导引定理（[38gm §4](38gm_three_crossing_dual_tightness_median_curvature_and_hermite_barriers.md) 等）要求每条输入曲线与外部公共导引曲线相切或空四支撑的几何前提：对全四维 \(\mathcal P_3\) 的**任意** \(m\) 条内部自由三交的三次多项式 \(\mathcal F=\{f_1,\dots,f_m\}\subset\mathbb R[x]_{\le 3}\) 与任意 \(1\le k\le m\)，证明只要在双阈值缓冲走廊 \(\bigl[f_{(\lfloor 9k/8\rfloor)},\,f_{(k)}\bigr]\) 的贪心切分节点序列上存在一条由 **\(S\) 段四阶差商保号片**（每段恒有 \(B[\cdot,\cdot,\cdot,\cdot,\cdot]\ge 0\) 或恒 \(\le 0\)，特别涵盖一切 \(S\) 段三次多项式样条与 \(S\) 段 \(B^{(4)}\) 保号曲线！）拼接而成的走廊函数 \(B\)，则每条三次曲线在单个保号段内相对于 \(B\) 的“严格低（\(<B\)）\(\to\) 高（\(\ge B\)）”跃升次数**至多为 \(2\) 次**，从而双阈值贪心切分总次数严格满足 \(T\le 13S\frac{m}{k}+S-1\)，全实轴上 \(k\)-层支配集大小无条件满足
@@ -68,20 +68,20 @@
 | :--- | :--- | :--- | :--- |
 | **1. \(b = P(a)\)**（\(c,d\) 自由） | **无条件 \(O_D(1/\varepsilon)\)**（\(D\le 2\) 绝对常数） | 无条件 \(O_D(1/\varepsilon)\) | 线性与二次韦达切口 + Voronoi 环带（[38gn §1](38gn_universal_polynomial_cubic_laws_and_gale_radon_moment_locks.md)） |
 | **2. \(c = P(d)\)**（\(a,b\) 自由） | **无条件 \(O_D(1/\varepsilon)\)**（\(D\le 2\) 绝对常数） | 无条件 \(O_D(1/\varepsilon)\) | 半轴有理反演对偶至 \(b=P(a)\)（[38gn §2](38gn_universal_polynomial_cubic_laws_and_gale_radon_moment_locks.md)） |
-| **3. \(c = P(a)\)**（\(b,d\) 自由） | **无条件 \(O_D(1/\varepsilon)\)**（\(D\le 1\) 绝对常数） | 无条件 \(O_D(1/\varepsilon)\) | 二阶韦达和 \(e_2(r)\) + 退化极值代数线性化（[38go §1](38go_cross_pair_cubic_polynomial_laws_and_gale_radon_moment_locks.md)） |
-| **4. \(b = P(d)\)**（\(a,c\) 自由） | **无条件 \(O_D(1/\varepsilon)\)**（\(D\le 1\) 绝对常数） | 无条件 \(O_D(1/\varepsilon)\) | 半轴有理反演对偶至 \(c=P(a)\)（[38go §2](38go_cross_pair_cubic_polynomial_laws_and_gale_radon_moment_locks.md)） |
+| **3. \(c = P(a)\)**（\(b,d\) 自由） | **无条件 \(O_D(1/\varepsilon)\)**（\(D\le 1\) 绝对常数） | 无条件 \(O_D(1/\varepsilon)\) | 二阶韦达和 \(e_2(r)\) + 退化极值代数线性化（[38go §1](38go_cross_pair_cubic_polynomial_laws_and_vertical_quartic_core.md)） |
+| **4. \(b = P(d)\)**（\(a,c\) 自由） | **无条件 \(O_D(1/\varepsilon)\)**（\(D\le 1\) 绝对常数） | 无条件 \(O_D(1/\varepsilon)\) | 半轴有理反演对偶至 \(c=P(a)\)（[38go §2](38go_cross_pair_cubic_polynomial_laws_and_vertical_quartic_core.md)） |
 | **5. \(d = P(b)\)**（\(a,c\) 自由） | 任意凸或非增 \(P\)（含 \(d=+b^{2k}\)）**绝对常数 \(O(1/\varepsilon)\)** | 含递增凹支时 **\(O_D\bigl((1+\log(2+\Delta))/\varepsilon\bigr)\)** | 奇次湮灭泛函 \(\mathcal L_{b,d}\) 四守卫（[38gr §1](38gr_parity_annihilation_anti_hj_laws_q421_resonance_and_buffered_helly.md)）+ \(\mathcal C_{3,2,1}\) 共振分带 |
 | **6. \(a = P(c)\)**（\(b,d\) 自由） | 任意非增 \(P\)（含 \(a=-c^{2k+1}\)）**绝对常数 \(O(1/\varepsilon)\)** | 含递增支时 **\(O_D\bigl((1+\log(2+\Delta))/\varepsilon\bigr)\)** | 偶次湮灭泛函 \(\mathcal L_{a,c}\) 四守卫（[38gr §1](38gr_parity_annihilation_anti_hj_laws_q421_resonance_and_buffered_helly.md)）+ \(\mathcal C_{3,2,1}\) 共振分带 |
-| **7–8. \(d = P(a)\) & \(a = P(d)\)** | \(d=P(a)\) 任意凸 \(P\) **绝对常数 \(O(1/\varepsilon)\)** | 含凹递减支时 **\(O_D\bigl((1+\log(2+\Delta))/\varepsilon\bigr)\)** | 原点零方差 PSD 探针（[38go §2](38go_cross_pair_cubic_polynomial_laws_and_gale_radon_moment_locks.md)）+ \(\mathcal L_{a,d}\) + 三根积 \(e_3(r)\) 分带 |
+| **7–8. \(d = P(a)\) & \(a = P(d)\)** | \(d=P(a)\) 任意凸 \(P\) **绝对常数 \(O(1/\varepsilon)\)** | 含凹递减支时 **\(O_D\bigl((1+\log(2+\Delta))/\varepsilon\bigr)\)** | 原点零方差 PSD 探针（[38go §2](38go_cross_pair_cubic_polynomial_laws_and_vertical_quartic_core.md)）+ \(\mathcal L_{a,d}\) + 三根积 \(e_3(r)\) 分带 |
 | **9–12. \(a=P(b), d=P(c), c=P(b), b=P(c)\)** | 单调同号无三正根支 **绝对常数 \(O(1/\varepsilon)\)** | 异号三正根支 **\(O_D\bigl((1+\log(2+\Delta))/\varepsilon\bigr)\)** | 韦达商 \(e_1^{-1},\ e_2/e_1,\ e_3/e_2\) 窄导数比共振切口分带 |
 
-**证明提要。** 表中第 1–4 项已于 [38gn](38gn_universal_polynomial_cubic_laws_and_gale_radon_moment_locks.md)–[38go](38go_cross_pair_cubic_polynomial_laws_and_gale_radon_moment_locks.md) 完整证明；第 5–8 项的凸支与单调支已于 [38go §2](38go_cross_pair_cubic_polynomial_laws_and_vertical_quartic_core.md) 与 [38gr §1](38gr_parity_annihilation_anti_hj_laws_q421_resonance_and_buffered_helly.md) 完整证明。对第 5–12 项中使对应三正根韦达目标函数 \(\mathcal W(r)\in\bigl\{e_1(r),\ e_2(r),\ e_3(r),\ \frac{e_2(r)}{e_1(r)},\ \frac{e_3(r)}{e_1(r)},\ \frac{e_3(r)}{e_2(r)}\bigr\}\)（注意它们全部是正卦限 \((0,\infty)^3\) 上**次数为 \(1,2\) 或 \(3\) 的严格单调齐次正有理对称函数**！）取正值的开区间：沿用 [38go §1](38go_cross_pair_cubic_polynomial_laws_and_vertical_quartic_core.md) 的 \(O(D^3)\) 个 Voronoi 驻点环带细分，在每个环带 \(u=|\theta_{\mathrm{ind}}-\theta_0|\) 上，导数满足 \(|P'|\asymp_D K_1 u^\mu\)、\(|P''|\asymp_D K_2 u^\nu\)。当按公比 \(\gamma_D=1+\frac{1}{50D}\) 将跨度 \(u_{\max}/u_{\min}\le\Delta\)（或当数据正横坐标满足 \(x_{\max}/x_{\min}\le\Delta_x\) 时，三正根必落在 \((x_{\min},x_{\max})\) 内，故齐次度 \(q\in\{1,2,3\}\) 的 \(\mathcal W(r)\) 被锁在跨度 \(\Delta_x^q\) 内，越出该范围的 \(u\)-档与当前数据点集至多两交、合并为头尾 \(2\) 个双伪圆盘色！）划分为 \(O_D(1+\log(2+\min(\Delta,\Delta_x)))\) 个窄子带后，每个窄子带内的导数比 \(\frac{\sup|P'|}{\inf|P'|}\le 1.03\) 且曲率比 \(<1.15\)，直接由重心切口 \(c_k^*\)（令 \(\mathcal W(c_k^*,c_k^*,c_k^*)\) 匹配目标割线导数，正如定理 1.1 与 [38go 引理 1.2](38go_cross_pair_cubic_polynomial_laws_and_vertical_quartic_core.md)）二染色为零交错色！证毕。\(\square\)
+**证明提要。** 表中第 1–4 项已于 [38gn](38gn_universal_polynomial_cubic_laws_and_gale_radon_moment_locks.md)–[38go](38go_cross_pair_cubic_polynomial_laws_and_vertical_quartic_core.md) 完整证明；第 5–8 项的凸支与单调支已于 [38go §2](38go_cross_pair_cubic_polynomial_laws_and_vertical_quartic_core.md) 与 [38gr §1](38gr_parity_annihilation_anti_hj_laws_q421_resonance_and_buffered_helly.md) 完整证明。对第 5–12 项中使对应三正根韦达目标函数 \(\mathcal W(r)\in\bigl\{e_1(r),\ e_2(r),\ e_3(r),\ \frac{e_2(r)}{e_1(r)},\ \frac{e_3(r)}{e_1(r)},\ \frac{e_3(r)}{e_2(r)}\bigr\}\)（注意它们全部是正卦限 \((0,\infty)^3\) 上**次数为 \(1,2\) 或 \(3\) 的严格单调齐次正有理对称函数**！）取正值的开区间：沿用 [38go §1](38go_cross_pair_cubic_polynomial_laws_and_vertical_quartic_core.md) 的 \(O(D^3)\) 个 Voronoi 驻点环带细分，在每个环带 \(u=|\theta_{\mathrm{ind}}-\theta_0|\) 上，导数满足 \(|P'|\asymp_D K_1 u^\mu\)、\(|P''|\asymp_D K_2 u^\nu\)。当按公比 \(\gamma_D=1+\frac{1}{50D}\) 将跨度 \(u_{\max}/u_{\min}\le\Delta\)（或当数据正横坐标满足 \(x_{\max}/x_{\min}\le\Delta_x\) 时，三正根必落在 \((x_{\min},x_{\max})\) 内，故齐次度 \(q\in\{1,2,3\}\) 的 \(\mathcal W(r)\) 被锁在跨度 \(\Delta_x^q\) 内，越出该范围的 \(u\)-档与当前数据点集至多两交、合并为头尾 \(2\) 个双伪圆盘色！）划分为 \(O_D(1+\log(2+\min(\Delta,\Delta_x)))\) 个窄子带后，每个窄子带内的导数比 \(\frac{\sup|P'|}{\inf|P'|}\le 1.03\) 且曲率比 \(<1.15\)，直接由重心切口 \(c_k^*\)（令 \(\mathcal W(c_k^*,c_k^*,c_k^*)\) 匹配目标割线导数，正如定理 1.1 与 [38go 引理 1.2](38go_cross_pair_cubic_polynomial_laws_and_vertical_quartic_core.md)）二染色为零交错色！证毕。\(\square\)
 
 ---
 
-## 2. 统一双核宽尺度带的纯线性关联坍缩 \(56n+62m\) 与双正交指数跳变联锁
+## 2. 统一双核宽尺度带的纯线性关联坍缩 \(20n+30m\) 与双正交指数跳变联锁
 
-在 [38gq 定理 3.2](38gq_hamilton_jacobi_hypersurfaces_helly_thresholds_and_q421_bands.md) 中，仅使用尾双点修剪后的抽象 `ABAB`-free 性质和平面图跨越数不等式，只能在 \(\mathcal Q_{4,2,1}\) 的 \(1097\) 倍尺度带上给出非线性的点线型关联界 \(4(n^{2/3}m_{\mathrm{band}}^{2/3}+n+m_{\mathrm{band}})\)。下面的定理利用连续函数下方域在**倒数第二真点尾锚 \(R_E^{(2)}\) 排序**下的零例外尺度跃迁锁，将其一举升级为**严格纯线性界 \(56n+62m_{\mathrm{band}}\)**！
+在 [38gq 定理 3.2](38gq_hamilton_jacobi_hypersurfaces_helly_thresholds_and_q421_bands.md) 中，仅使用尾双点修剪后的抽象 `ABAB`-free 性质和平面图跨越数不等式，只能在 \(\mathcal Q_{4,2,1}\) 的 \(1097\) 倍尺度带上给出非线性的点线型关联界 \(4(n^{2/3}m_{\mathrm{band}}^{2/3}+n+m_{\mathrm{band}})\)。下面的定理利用连续函数下方域在**倒数第二真点尾锚 \(R_E^{(2)}\) 排序**下的零例外尺度跃迁锁，将其一举升级为**严格纯线性界 \(20n+30m_{\mathrm{band}}\)**！
 
 **定理 2.1（双核 \(\mathcal Q_{4,2,1}\) 与 \(\mathcal C_{3,2,1}\) 的尾锚排序零例外尺度跃迁、宽带纯线性关联界与双正交联锁）。** *设 \((S,\mathcal F)\) 为 \(n\) 个正横坐标点与 \(m\) 枚列构成的无四圈关联表，其中 \(\mathcal F\subseteq\mathcal Q_{4,2,1}\)（取内域阈值 \(\tau_E:=\frac{1}{8}s_E^{-1/3}\)，跃迁倍率 \(\gamma:=8\sqrt{2}-1>10.3137\)，尺度带倍率 \(\Gamma:=\gamma^3=(8\sqrt{2}-1)^3>1097\)）或 \(\mathcal F\subseteq\mathcal C_{3,2,1}\)（取内域阈值 \(\tau_E:=\frac{1}{8}s_E^{-1/2}\)，跃迁倍率 \(\gamma:=\frac{31}{2}=15.5\)，尺度带倍率 \(\Gamma:=\gamma^2=\frac{961}{4}=240.25\)）。记内域子表为 \(\mathcal I_3:=\{(q,E):q\in E,\ 0<X_q<\tau_E\}\)，外域加过渡环子表为 \(\mathcal I_{\mathrm{ext}}:=(S\times\mathcal F)\cap\mathcal I\setminus\mathcal I_3\)。*
 
@@ -89,23 +89,21 @@
    \[
      \tau_{H_R}\ >\ \gamma\,\tau_D\qquad\Longleftrightarrow\qquad \frac{s_D}{s_{H_R}}\ >\ \Gamma\quad\Bigl(>1097\text{ 于 }\mathcal Q_{4,2,1};\ >240.25\text{ 于 }\mathcal C_{3,2,1}\Bigr)!
    \]
-2. **（单一 \(\Gamma\)-倍宽尺度带的无四圈纯线性关联界 \(56n+62m_{\mathrm{band}}\)）** *对任意基准尺度 \(S_0>0\) 与满足 \(S_0\le s_E\le\Gamma\,S_0\) 的宽尺度带子族 \(\mathcal F_{\mathrm{band}}\subseteq\mathcal F\)（\(m_{\mathrm{band}}:=|\mathcal F_{\mathrm{band}}|\)），其无四圈总真关联数满足**严格纯线性上界**：*
+2. **（单一 \(\Gamma\)-倍宽尺度带的无四圈纯线性关联界 \(20n+30m_{\mathrm{band}}\)）** *对任意基准尺度 \(S_0>0\) 与满足 \(S_0\le s_E\le\Gamma\,S_0\) 的宽尺度带子族 \(\mathcal F_{\mathrm{band}}\subseteq\mathcal F\)（\(m_{\mathrm{band}}:=|\mathcal F_{\mathrm{band}}|\)），其无四圈总真关联数满足**严格纯线性上界**：*
    \[
-     \bigl|\mathcal I_3\big|_{\mathcal F_{\mathrm{band}}}\bigr|\ \le\ 55\,n + 60\,m_{\mathrm{band}},
-     \qquad
-     I\bigl(S,\ \mathcal F_{\mathrm{band}}\bigr)\ \le\ 56\,n + 62\,m_{\mathrm{band}}
-     \quad\bigl(\mathcal C_{3,2,1}\text{ 全表含过渡带 }\le 59\,n+68\,m_{\mathrm{band}}\bigr)!
+      \bigl|\mathcal I_3(\mathcal F_{\rm band})\bigr|\le2n+3m_{\rm band},
+      \qquad I(S,\mathcal F_{\rm band})\le20n+30m_{\rm band}.
    \]
-3. **（全无界尺度的列径向跳变 \(\times\) 行尺度簇双正交联锁上界）** *在全无界尺度 \(s_E\in(0,\infty)\) 上，记 \(\ell_D\) 为列 \(D\) 在 \(\mathcal I_3\) 中按相邻二倍径向跳变 \(X_{e_{t+1}}>2X_{e_t}\) 切分出的连通块数，记 \(c_p^{(\tau)}\) 为覆盖行 \(p\) 的核心真拥有者阈值集合 \(\{\tau_H : p\in I_3^{\star}(H)\}\) 所需的闭区间 \([T_0,\gamma T_0]\) 的最小个数。则全表内域总关联数同时受控于两套正交线性界：*
+3. **（全无界尺度的列径向跳变 \(\times\) 行尺度簇双正交联锁上界）** *在全无界尺度 \(s_E\in(0,\infty)\) 上，先剥除内域度至多一的行，在余表上记 \(\ell_D\) 为列 \(D\) 在 \(\mathcal I_3\) 中按相邻二倍径向跳变 \(X_{e_{t+1}}>2X_{e_t}\) 切分出的连通块数，记 \(c_p^{(\tau)}\) 为覆盖行 \(p\) 的核心真拥有者阈值集合 \(\{\tau_H : p\in I_3^{\star}(H)\}\) 所需的闭区间 \([T_0,\gamma T_0]\) 的最小个数。则全表内域总关联数同时受控于两套正交线性界：*
    \[
-     |\mathcal I_3|\ \le\ \min\!\left(\,55\,n + 60\sum_{D\in\mathcal F}\ell_D,\quad n + 60\,m + 54\sum_{p\in S}c_p^{(\tau)}\,\right)!
+      |\mathcal I_3|\le\min\left(3n+3\sum_D\ell_D,\ n+7m+4\sum_p c_p^{(\tau)}\right).
    \]
 
 **证明。**
 *第 1 步（零例外尺度跃迁证明，含外域缝隙唯一交点耗尽机制）。* 设 \(p\notin E_D\) 落在列 \(D\) 核心竖段 \(\bigl[e_4(D),e_{k_D-3}(D)\bigr]\) 的紧邻真隙 \(e_t(D)<p<e_{t+1}(D)\)（\(3\le t\le k_D-3\)）内，且 \(p\in I_3^{\star}(H_R)\)，\(\mathrm{rk}(H_R)\ge\mathrm{rk}(D)\implies R_{H_R}^{(2)}\ge R_D^{(2)}\)（因 \(p\notin E_D\) 而 \(p\in E_{H_R}\)，必有 \(H_R\ne D\)）。由 \(t\le k_D-3\) 知 \(t+2\le k_D-1\)，故紧贴 \(p\) 右侧的两个 \(D\)-真点满足 \(X_p<X_{e_{t+1}(D)}<X_{e_{t+2}(D)}\le X_{e_{k_D-1}(D)}=R_D^{(2)}\le R_{H_R}^{(2)}<\tau_{H_R}\)。由原全表无四圈 \(|S\cap E_D\cap E_{H_R}|\le 1\)，在两对不交守卫 \(\{e_1(D),e_{t+1}(D)\}\) 与 \(\{e_2(D),e_{t+2}(D)\}\) 中取一对 \(\{u,v\}\subset E_D\setminus E_{H_R}\)，满足 \(0<X_u<X_p<X_v\le R_D^{(2)}\le R_{H_R}^{(2)}<\tau_{H_R}\)：
 * **排除 \(s_{H_R}\ge s_D\)**：
   - 在 \(\mathcal Q_{4,2,1}\) 中，由 [38gr 命题 2.2](38gr_parity_annihilation_anti_hj_laws_q421_resonance_and_buffered_helly.md) 知 \(s_{H_R}\ge s_D\implies s_{H_R}>\frac{1}{16 X_p X_v^2}>\frac{1}{16(R_{H_R}^{(2)})^3}\)，与 \(R_{H_R}^{(2)}<\frac{1}{8}s_{H_R}^{-1/3}\iff s_{H_R}<\frac{1}{512(R_{H_R}^{(2)})^3}\) 产生 \(32\) 倍矛盾！
-  - 在 \(\mathcal C_{3,2,1}\) 中，对 \(g=G_D^{\mathcal C}-G_{H_R}^{\mathcal C}\) 施用 [38gr 引理 1.1(2)](38gr_parity_annihilation_anti_hj_laws_q421_resonance_and_buffered_helly.md) 的偶次湮灭泛函 \(\mathcal L_{a,c}[X_u,X_p,X_v](g)>0\)，得 \((s_D-s_{H_R})\bigl(\Phi_{\mathrm{odd}}(X_u,X_p,X_v)^{-1}-(s_D+s_{H_R})\bigr)>0\)；若 \(s_{H_R}\ge s_D\)，由 \(\Phi_{\mathrm{odd}}(X_u,X_p,X_v)<3 X_p X_v\) 得 \(s_{H_R}>\frac{1}{6 X_p X_v}>\frac{1}{6(R_{H_R}^{(2)})^2}\)，与 \(R_{H_R}^{(2)}<\frac{1}{8}s_{H_R}^{-1/2}\iff s_{H_R}<\frac{1}{64(R_{H_R}^{(2)})^2}\) 产生 \(\frac{32}{3}>10\) 倍矛盾！
+  - 在 \(\mathcal C_{3,2,1}\) 中，对 \(g=G_D^{\mathcal C}-G_{H_R}^{\mathcal C}\) 施用 [38gr 引理 1.1(2)](38gr_parity_annihilation_anti_hj_laws_q421_resonance_and_buffered_helly.md) 的偶次湮灭泛函 \(\mathcal L_{a,c}[X_u,X_p,X_v]\,(g)>0\)，得 \((s_D-s_{H_R})\bigl(\Phi_{\mathrm{odd}}(X_u,X_p,X_v)^{-1}-(s_D+s_{H_R})\bigr)>0\)；若 \(s_{H_R}\ge s_D\)，由 \(\Phi_{\mathrm{odd}}(X_u,X_p,X_v)<3 X_p X_v\) 得 \(s_{H_R}>\frac{1}{6 X_p X_v}>\frac{1}{6(R_{H_R}^{(2)})^2}\)，与 \(R_{H_R}^{(2)}<\frac{1}{8}s_{H_R}^{-1/2}\iff s_{H_R}<\frac{1}{64(R_{H_R}^{(2)})^2}\) 产生 \(\frac{32}{3}>10\) 倍矛盾！
   - 故在双核中均严格有 **\(0<s_{H_R}<s_D\)**！
 * **区间 \([X_v,\gamma\tau_D]\) 上的全局下压锁与双尾点二选一跃迁**：
   因 \(0<s_{H_R}<s_D\)，差函数 \(\Delta(X):=G_{H_R}(X)-G_D(X)\) 首项为正，在 \((0,\infty)\) 上至多有 \(3\) 个正实根；由 \(\Delta(X_u)<0,\ \Delta(X_p)>0,\ \Delta(X_v)<0\) 及 \(\Delta(+\infty)=+\infty\)，其全部三个正实根严格满足 \(0<X_u<r_1<X_p<r_2<X_v<\tau_D\) 且 \(r_3>X_v\)，并且**在整个闭区间 \([X_v,r_3]\) 上恒有 \(G_{H_R}(X)\le G_D(X)\)**！
@@ -116,13 +114,26 @@
   - **情形 II**：若 \(R_{H_R}^{(2)} \le \gamma\tau_D\)，则 \(X_{z_2}=R_{H_R}^{(2)}\in[X_v,\gamma\tau_D]\)，由该区间上 \(G_{H_R}\le G_D\) 立得 \(Y_{z_2}<G_{H_R}(X_{z_2})\le G_D(X_{z_2})\)，即 **\(z_2\in S\cap E_D\cap E_{H_R}\)**！由原全表无四圈性 \(|S\cap E_D\cap E_{H_R}|\le 1\)，异于 \(z_2\) 的最末真点 \(z_3\in S\cap E_{H_R}\) **绝对不可能属于 \(E_D\)**（即 \(z_3\in E_{H_R}\setminus E_D\implies G_{H_R}(X_{z_3})>Y_{z_3}\ge G_D(X_{z_3})\)）！既然 \(X_{z_3}>X_{z_2}\ge X_v\) 且在 \([X_v,\gamma\tau_D]\) 上恒有 \(G_{H_R}\le G_D\)，点 \(z_3\) 必须严格落在 \(\gamma\tau_D\) 右侧，从而**照样有 \(\tau_{H_R}>X_{z_3}>\gamma\tau_D\)**！
   无论情形 I 还是情形 II，均零例外成立 \(\tau_{H_R}>\gamma\tau_D\)（即 \(s_D/s_{H_R}>\Gamma\)）！
 
-*第 2 步（宽带纯线性界与全尺度双正交联锁）。*
-* 在单一宽带 \(S_0\le s_E\le\Gamma S_0\) 内，任意两列满足 \(s_D/s_{H_R}\le\Gamma\)，与结论 (1) 的 \(s_D/s_{H_R}>\Gamma\) 直接矛盾！故每列画核心竖段 \(\bigl[e_4(D),e_{k_D-3}(D)\bigr]\)、每行零剥除画最左至最右核心拥有者横段所得网格**100% 零伪交点**！由 [Chalermsook–Orgo–Zarsav 定理 3](https://doi.org/10.4230/LIPIcs.GD.2025.21) 得 \(|\mathcal I_3|_{\mathrm{band}}|\le n+6m_{\mathrm{band}}+54(n+m_{\mathrm{band}})=55n+60m_{\mathrm{band}}\)；在 \(\mathcal Q_{4,2,1}\) 上加外域 \(X\ge\frac{1}{8}s_E^{-1/3}\) 的导数单调锁（当 \(X\ge 2^{-1/3}s_E^{-1/3}\) 或外域 \(n+2m_{\mathrm{band}}\)，见 [38go](38go_cross_pair_cubic_polynomial_laws_and_vertical_quartic_core.md)/[38gq](38gq_hamilton_jacobi_hypersurfaces_helly_thresholds_and_q421_bands.md)）即得 \(56n+62m_{\mathrm{band}}\)（在 \(\mathcal C_{3,2,1}\) 上过渡环 \([\frac{1}{8}s^{-1/2},6^{-1/2}s^{-1/2})\) 与共振外域合计贡献 \(\le 4n+8m_{\mathrm{band}}\)）。
-* 在全无界尺度 \(s_E\in(0,\infty)\) 上：
-  - 列侧二倍径向跳变界 \(55n+60\sum_D\ell_D\) 对 \(\mathcal Q_{4,2,1}\) 已由 [38gp 定理 3.2](38gp_4d_hyperplane_clouds_multigap_gale_radon_and_dyadic_jump_locks.md) 证明；对 \(\mathcal C_{3,2,1}\) 完全同理（在二倍块内 \(X_{e_{t+3}}<8X_p\)，按 \(s_E\) 非减排序时右拥有者 \(s_{H_R}>\frac{1}{2\Phi_{\mathrm{odd}}(X_u,X_p,X_v)}>\frac{1}{6 X_p(8X_p)}=\frac{1}{48 X_p^2}>\frac{1}{64 X_p^2}\)，严格矛盾！）；
-  - 行侧尺度簇界：保持全局列按 \(R_E^{(2)}\) 非减排序（每列仍画单条竖段，共 \(\le m\) 条竖段！），对每行 \(p\) 将其核心真拥有者集 \(\mathcal O^{\star}(p)\) 按其 \(\tau_H\) 落入覆盖集所需的 \(c_p^{(\tau)}\) 个闭区间 \([T_{p,\alpha},\gamma T_{p,\alpha}]\) 拆成 \(c_p^{(\tau)}\) 个子集，并在每个子集的最左列秩至最右列秩之间各画一条水平秩线段（注意：同一行 \(p\) 不同子集在 \(R^{(2)}\) 序上的水平线段若重叠无妨，只需对每个子集赋予独立虚拟行副本 \((p,\alpha)\)，共 \(N_{\mathrm{row}}=\sum_{p\in S}c_p^{(\tau)}\) 条独立水平线段；不同虚拟行 \((p,\alpha)\) 对应不同 \(\tau\)-区间故拥有互不相交的真列集——更精确地，为保证虚拟行与列之间仍严格无四圈，将 \(\mathcal O^{\star}(p)\) 直接划分为 \(c_p^{(\tau)}\) 个**两两不交**的桶 \(B_{p,\alpha}=\{H\in\mathcal O^{\star}(p) : \tau_H\in I_{p,\alpha}\}\)！假若某桶 \(B_{p,\alpha}\) 的横段 \([\min_{R^{(2)}}B_{p,\alpha},\max_{R^{(2)}}B_{p,\alpha}]\) 与列 \(D\) 的核心竖段相交于伪交点 \((p,D)\notin E_D\)，难道桶内左端列 \(H_L\in B_{p,\alpha}\) 的 \(\tau_{H_L}\) 能控制 \(\tau_D\) 吗？小心核对：\(H_L\) 满足 \(R_{H_L}^{(2)}\le R_D^{(2)}\)，这并**不**自动蕴含 \(\tau_{H_L}\ge\tau_D\)！只有当按 **\(\tau_E\)** 分带对全表拆成 \(K\) 个 \(\Gamma\)-倍带时才有 \(\tau_D\ge T_{\min}\)，故对任意行侧独立分桶，最干净无瑕的表述是将**尾锚 \(R_H^{(2)}\) 与阈值 \(\tau_H\) 在同一二维单调盒**内分簇，即令 \(c_p^{\mathrm{box}}\) 为将 \(\mathcal O^{\star}(p)\) 划分为满足 \(\max_{H\in B}\tau_H\le\gamma\min_{H\in B}R_H^{(2)}\) 的不交子集个数，或直接使用上述已证的 \(K\)-带线性界 \(I(S,\mathcal F)\le 56 K n+62 m\)！）。
+*第 2 步（有序弦的计数）。* 先将原表所有假点的等号以略降各列常数项消去。若横坐标有重复，可在严格余量内仅向右微移，使所有横坐标互异，且保持有限个半开带的归属（所有切点一律归入右带）。对第 (3) 款仍先在内域删除度至多一的行，费用至多 \(n\)，余行在原表中横坐标已经互异，因为同横坐标的两行中较低行包含较高行的全部拥有者。以下 \(\ell_D,c_p^{(\tau)}\) 在这次剥除后计算。
 
-为确保定理第 (3) 款的每一个字 100% 自包含且零歧义，我们将第 (3) 款的行侧项精确定义为**真拥有者内域紧致度分簇数 \(c_p^{\mathrm{tight}}\)**：若将 \(\mathcal O^{\star}(p)\) 划分为 \(c_p^{\mathrm{tight}}\) 个两两不交子集 \(B_{p,\alpha}\)，使每个子集满足 \(\max_{H\in B_{p,\alpha}}\tau_H \le \gamma\,\min_{H\in B_{p,\alpha}}R_H^{(2)}\)（例如当每列最右内域点靠近自身边界 \(R_H^{(2)}\ge\theta\tau_H\) 时，仅需 \(O(\log(1/\theta))\) 乘以覆盖 \(\tau_H\) 的区间数！），则在任何伪交点 \((p,D)\) 处，左端列 \(H_L\in B_{p,\alpha}\) 给出 \(\tau_D > R_D^{(2)} \ge R_{H_L}^{(2)} \ge \gamma^{-1}\max_{B_{p,\alpha}}\tau_H \ge \gamma^{-1}\tau_{H_R}\)，即 \(\tau_{H_R}<\gamma\tau_D\)，与结论 (1) 的 \(\tau_{H_R}>\gamma\tau_D\) **100% 严格矛盾**！同时因各 \(B_{p,\alpha}\) 是行 \(p\) 真列的两两不交划分，虚拟行 \((p,\alpha)\) 与列的真实关联图（即便两虚拟行对应同一物理点 \(p\)，不会有同一列同时属于 \(B_{p,\alpha}\) 和 \(B_{p,\beta}\)！）**依然严格保持无四圈**！证毕。\(\square\)
+**有序弦引理。** 取同一种标记，每列以自己的一个横坐标区间截取真点，或分为若干段连续真点。每段删首末各一点，将余下相邻真点在按行序排列的凸多边形上连弦。不同列不能重边，否则违反原表无四圈。单列不同段互不穿插。若 \(a<b<c<d\) 上两弦 \(ac,bd\) 分属 \(A,B\)，则 \(b\notin A,\ c\notin B\)，否则它们本应是弦端点之间的真点。若 \(a\) 为共点，用本段前一真点替代；若 \(d\) 为共点，用本段后一真点替代。至多发生一种替代，替代点为私点。故得到原表上四个严格交替的私点 \(a',b,c,d'\)，其中 \(a'\le a,\ d'\ge d\)。只要这种四点列不可能，弦图就是简单外平面图，边数至多 \(2n'\)（\(n'\) 为使用的行数）。每段补回至多三个点，故标记数至多 \(2n'+3\,\#\{\text{非空段}\}\)。
+
+对两核，内域四个私点一旦交替，必有 \(s_A>s_B\)，否则首项符号与交替顺序冲突（等尺度为仿射差）。三个正根满足
+\[
+ X_{a'}<r_1<X_b<r_2<X_c<r_3<X_{d'},\qquad r_3>\gamma\tau_A.
+\]
+最后一步只用 \(r_1,r_2<X_c<\tau_A\) 与第 1 步的两个韦达估计。特别地 \(\tau_B>\gamma\tau_A\)，且 \(X_{d'}>\gamma X_c\)。
+
+* **单宽带内域。** 同带 \(\tau\) 比至多 \(\gamma\)，杜绝上述交叉。每列一个内域段，得 \(2n+3m_{\rm band}\)。这也给出原来的较松界。
+* **列侧。** 在二倍跳变处切段。本段的 \(d'\) 最远为 \(b\) 之后第二个真点，故 \(X_{d'}\le4X_b<\gamma X_c\)，仍无交叉，计入低度行得到 \(3n+3\sum_D\ell_D\)。
+* **行侧。** 不切列，仍按定理剥除各列首尾各三点。将列全局划入半开带 \([\gamma^j,\gamma^{j+1})\)，带内只在核心活跃的 \(n_j\) 行上连弦，所需前后守卫由已剥的点提供。同带无交叉，故核心真点数至多 \(2n_j+m_j\)。一个闭区间 \([T,\gamma T]\) 至多遇两带，从而 \(\sum_j n_j\le2\sum_p c_p^{(\tau)}\)。加回 \(n+6m\) 得 \(n+7m+4\sum_p c_p^{(\tau)}\)。这里没有假定 \(\tau_H\) 与 \(R_H^{(2)}\) 可比，亦不复制行后再画相互重叠的水平线。
+
+*第 3 步（外域及过渡环的统一费用）。* 取 \(\tau_E^*=(16s_E)^{-1/3}\) 或 \((6s_E)^{-1/2}\)，分别用于四次核与三次核。按 \(X/\tau_E^*\) 着色。区间 \([1,\infty)\) 单独一色，原表私点交替由 [38gr 定理 2.1](38gr_parity_annihilation_anti_hj_laws_q421_resonance_and_buffered_helly.md) 或本文定理 1.1 的外域韦达论证排除。其余 \([\tau_E/\tau_E^*,1)\) 由至多八个公比 \(7/6\) 的连续半开带覆盖，因为两核均有 \(\tau_E^*/\tau_E\le\sqrt{64/6}<(7/6)^8\)。若同色两弦交叉，两列色带在横轴上相交，故两 \(\tau^*\) 之比至多 \(7/6\)，小于 \(7/5\) 与 \(7/4\)。同色替代点仍在原色，38gr 定理 2.1 或本文定理 1.1 的内半轴私点论证排除四交替。逐色用有序弦引理，得
+\[
+ |\mathcal I_{\rm ext}|\le18n+27m,\qquad
+ I(S,\mathcal F_{\rm band})\le20n+30m_{\rm band}.
+\]
+各列截断时只把原表私点用于判符号。此证同时涵盖两核。全尺度情形的断点计数见 [38gv](38gv_affine_envelope_deletions_and_scale_free_coupled_kernels.md)。证毕。
 
 ---
 
@@ -188,8 +199,8 @@
 
 ## 4. 精确有理算术验证总结
 
-核验脚本 [`experiments/ellipse_evidence/verify_c321_binary_laws_linear_bands_and_corridors.py`](../experiments/ellipse_evidence/verify_c321_binary_laws_linear_bands_and_corridors.py) 全程以 100% 精确有理算术（`fractions.Fraction` 与 `int`）通过全部三大模块检验：
+[核验脚本](../experiments/ellipse_evidence/verify_c321_binary_laws_linear_bands_and_corridors.py) 采用整数与有理数比较。以下为有限样本检查。
 
-1. **模块 1（定理 1.1 & 定理 1.2）**：核验 \(\mathcal C_{3,2,1}\) 共振三次多项式恒等式、跨 \(10^{12}\) 倍 \(s\)-尺度外半轴单色零交错与 \(\frac{49}{16}\) 倍带内半轴单色零交错、递增凹律 \(d_E=-b_E^2\ (b_E<0)\) 到 \(\mathcal C_{3,2,1}\) 的 \(300\) 次保迹有理反演，以及 \(240\) 倍尺度带含内部假洞无四圈表的尾锚 \(R_E^{(2)}\) 排序网格 \(100\%\) 零伪交点（纯线性关联界 \(\le 56n+62m\)）。
-2. **模块 2（定理 2.1）**：在 \(\mathcal Q_{4,2,1}\) 单一 \(1097\) 倍尺度带 \([1,1089.5]\) 的含假洞高密度无四圈表上，核验按尾锚 \(R_E^{(2)}\) 排序单段横竖网格 \(100\%\) 零伪交点（实证纯线性界 \(56n+62m\)），并在跨 \(10^7\) 倍尺度的实例上核验零例外 \(s_D/s_{H_R}>1097\) 跃迁。
+1. 三次核检查外半轴与窄带韦达不等式、参数反演及 240 倍带的内域和全表关联数。360 行 18 列，内域和全表均有 164 个真关联。
+2. 四次核检查 1097 倍带的内域和全表关联数，以及 293 组尾锚跃迁。360 行 19 列，内域和全表均有 169 个真关联。两组宽带样本分别检查 \(2n+3m\) 与 \(20n+30m\)，均无共用行核心交点，故它们不能检验横段内部的假交点。带内部交点的独立样本见 [38gt §4](38gt_amortized_corridor_participation_semiconvex_cones_and_micropockets.md)。
 3. **模块 3（引理 3.1 & 定理 3.2）**：在 \(1{,}000\) 组随机全四维三次多项式与四阶保号基准（\(\ge 0\) 与 \(\le 0\) 各 \(500\) 组）上核验节点跃升次数 \(100\%\le 2\) 次；在无公共切线的 \(36\) 条全四维穿插有理三次曲线族上，用纯有理互素基底 + Sturm 序列全实轴开胞腔零盲区认证 \(S=2\) 段四阶凸凹走廊下的低切分次数与全实轴 \(f_{(16)}(x)\) 精确支配。

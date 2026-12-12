@@ -1,49 +1,84 @@
 # -*- coding: utf-8 -*-
 """
-精确有理验证脚本：自由三次走廊局部参与度消去、半凸弧弯曲锥坍缩、双核双端无界尺度吞噬与微口袋双墙禁闭定理 (38gt)
-========================================================================================================================
-100% 使用 fractions.Fraction 与 int 精确算术（零浮点判定，含纯有理互素基底 Sturm 序列全实轴开胞腔零盲区认证），
-逐项严格核验笔记 38gt 在 Target 2（全四维 P_3 与 38av 半凸数据弧）与 Target 1（双核 Q_{4,2,1}/C_{3,2,1}）上的全部核心定理：
-
-模块 1（Target 2 —— 自由三次走廊贯穿/穿插分解、五点 Farkas-Helly 深度滑落锁与 38av 半凸弧弯曲锥伪圆盘坍缩）：
-  1.1 定理 1.1 核验：构造含天顶贯穿曲线与多段局部穿插曲线的 m = 48 条全四维有理三次多项式族 F ⊂ Q[x]_{<=3}（k = 12, r = 6）
-      及 S = 4 段自由三次走廊样条 {P_sigma}（不要求连续、不要求属于 conv(F)）；
-      将全体 {f_i - f_j} 与 {f_i - P_sigma} 纳入纯有理互素无平方因子基底并用 Sturm 序列切分整条实轴 R：
-      - 全实轴零盲区认证每段 I_sigma 上处处成立 f_{(k)}(x) <= P_sigma(x) <= f_{(r)}(x)；
-      - 认证每条曲线在 I_sigma 上的非负水平集 {x in I_sigma : f_i(x) >= P_sigma(x)} 至多含 2 个连通分量；
-      - 执行贯穿段 (Sigma_span) 单曲统治剥离 + 纯穿插段 (Sigma_cross) 离散原子胞腔 2-区间最右端点贪心消去，
-        认证选出的原曲线子集 N 严格满足 |N| <= |Sigma_span| + sum_{sigma in Sigma_cross} floor(2 * m_sigma^{cross} / r) << m，
-        且在整条实轴 R 上 100% 处处支配 f_{(k)}(x)！
-  1.2 定理 1.2 核验：在 600 组精确有理三次族与 5 点严格递增节点 u_0 < u_1 < u_2 < u_3 < u_4 上，
-      核验四阶差商精确湮灭、偶峰超载 (Obs+) 下 |E_0 ∩ E_2 ∩ E_4| <= 2r - 2（r = 1 时交集严格为空 ∅！）
-      以及奇峰超载 (Obs-) 下 |E_1 ∩ E_3| <= 3r - 3（r = 1 时交集严格为空 ∅！）。
-  1.3 定理 1.3 核验：在带高频尖峰正曲率突变的精确有理分片二次半凸数据弧 f(x)（f(x) + K_0*x^2 凸）上，
-      核验一般有理轴平行开椭圆族的连通游程碎裂度贪心界 |N| <= floor((1/k) * sum beta_S(E_i))，
-      并在 600 对满足反半凸斜率锥 (s_i - s_j)/(2*(k_i - k_j)) < -K_0（或 k_i = k_j）的椭圆上 100% 精确验证
-      迹交错变号次数 <= 2（零 3-交替假洞之外的四交错，严格退化为一维双交伪圆盘）！
-
-模块 2（Target 1 —— 双核 Z = X^2 凸化母函数、双端半无界尺度纯线性坍缩与四点三列五项循环桥接不等式）：
-  2.1 定理 2.1 核验：在有界横坐标跨度点集 S ⊂ [X_min, X_max] x Q 上，
-      构造尺度横跨 10^{24} 倍（跨越 > 8 个 1097 倍指数尺度层！）的超小尺度族 F_low（tau_E > X_max，含真实内部假洞的无四圈表）
-      与跨越 10^{24} 倍尺度的超大尺度族 F_high（tau_E^* <= X_min）：
-      - 在 Q_{4,2,1} 与 C_{3,2,1} 上同时精确验证 F_low 跨 10^{24} 倍尺度任意两列 100% 零 4-交替，
-        且按尾锚 R_E^{(2)} 排序的单段横竖网格 100% 零伪交点（跨无穷小尺度严格纯线性关联界 <= 55n + 60|F_low|）！
-      - 精确验证 F_high 跨 10^{24} 倍尺度单色私有弦 100% 零交错！
-  2.2 定理 2.2 核验：在 Q_{4,2,1} 与 C_{3,2,1} 各 800 组跨无界尺度的精确有理四点三列五项循环关联构型
-      （a in C\\A, b in A\\(B∪C), c in B\\A, d in C\\B）上，100% 精确断言三体二阶差商桥接不等式严格 < 0 零违例！
-
-模块 3（Target 1 —— 全无界尺度内域 I_3 左拥有者两步窄隙不交打包与右拥有者三步微口袋双墙禁闭定理）：
-  3.1 定理 3.1 核验：在 Q_{4,2,1} 与 C_{3,2,1} 跨 10^9 倍尺度的多带含假洞无四圈精确有理表上，
-      遍历全部核心假洞 (p, D)（p in (e_t(D), e_{t+1}(D))）：
-      - 核验每一枚满足 R_{H_L}^{(2)} <= R_D^{(2)} 的左真拥有者 H_L（同时覆盖 s_{H_L} > s_D 与 s_{H_L} < s_D 两种情形！）
-        零例外满足 X_{e_{k_{H_L}-2}(H_L)} < X_{e_{t+2}(D)}，且各左拥有者在 (X_p, X_{e_{t+2}(D)}) 内的非尾真点集两两不交、
-        容量打包不等式 sum max(0, q_{H_L}(p) - 2) <= |S ∩ (X_p, X_{e_{t+2}(D)})| 100% 成立！
-      - 核验每一枚满足 s_{H_R} <= s_D 的右真拥有者 H_R 零例外满足 0 < s_{H_R} < s_D、
-        左铁墙 X_{e_2(H_R)} >= X_{e_{t-1}(D)} 与中禁区沙漠 |S ∩ E_{H_R} ∩ [X_{e_{t+2}(D)}, gamma * tau_D]| <= 1！
+38gt 的有限实例核验，全部几何判定采用 Fraction 或 int。
+模块一检查三次走廊、五点分裂与半凸锥；模块二检查双核两端与循环差商；
+模块三检查左右拥有者的定位和打包。样本核验不代替全称证明。
+须保留断言运行。
 """
 
 from fractions import Fraction
 import random
+
+
+def within_desert_limit(mode: str, s: Fraction, x: Fraction) -> bool:
+    """按未截断的正横坐标精确比较 x 与 γτ。"""
+    assert s > 0 and x > 0
+    if mode == "C_{3,2,1}":
+        return 256 * s * x**2 <= 961
+    assert mode == "Q_{4,2,1}"
+    # (8√2−1)³ = 1048√2−385，两边移项后均为正。
+    return (512 * s * x**3 + 385) ** 2 <= 2 * 1048**2
+
+
+def verify_exact_limits() -> None:
+    # 直接用有理 τ 对照通式。含旧展开误判的 u=1024 及无理阈值两侧。
+    for tau in (Fraction(1, 3), Fraction(1), Fraction(71, 2)):
+        for t in (Fraction(1), Fraction(10), Fraction(10313708, 10**6),
+                  Fraction(10313709, 10**6), Fraction(31, 2), Fraction(16)):
+            x = t * tau
+            assert within_desert_limit("Q_{4,2,1}", 1 / (512 * tau**3), x) == ((x + tau)**2 <= 128 * tau**2)
+            assert within_desert_limit("C_{3,2,1}", 1 / (64 * tau**2), x) == (2 * x <= 31 * tau)
+    assert within_desert_limit("Q_{4,2,1}", Fraction(2), Fraction(1))
+    assert not within_desert_limit("Q_{4,2,1}", Fraction(3), Fraction(1))
+    print("双核阈值通式与有理基准、边界和旧判据反例核对通过。")
+
+
+def grid_counts(traces: list[list[int]], n: int) -> tuple[int, int, int]:
+    """分别计入全部核心点、至少两列共用的行、共用行的横段内部。"""
+    traces = sorted(traces, key=lambda v: v[-2])
+    owners = [[] for _ in range(n)]
+    for j, tr in enumerate(traces):
+        for row in tr[3:-3]:
+            owners[row].append(j)
+    total = shared = interior = 0
+    for j, tr in enumerate(traces):
+        for row in range(tr[3], tr[-4] + 1):
+            ids = owners[row]
+            if ids and ids[0] <= j <= ids[-1]:
+                assert row in tr, "出现伪交点"
+                total += 1
+                shared += len(ids) >= 2
+                interior += ids[0] < j < ids[-1]
+    assert total == sum(len(tr) - 6 for tr in traces)
+    return total, shared, interior
+
+
+def verify_shared_row(power: int) -> None:
+    # 三列以 x=1 为共同驻点，三种半径上的唯一胜者分别不同。
+    f = Fraction
+    scales = [f(1, 10**j) for j in (6, 7, 8)]
+    shifts = [f(0), f(40, 10**9), f(42, 10**9)]
+
+    def height(i: int, x: Fraction) -> Fraction:
+        s = scales[i]
+        return (shifts[i] + s * (x - 1)**2 / 2
+                - s**2 * (x**power - 1 - f(power, 2) * (x**2 - 1)))
+
+    points = [(f(1), f(-1))]
+    for i, radius in enumerate([400, 250, 100]):
+        for offset in (-1, 0, 1):
+            for sign in (-1, 1):
+                x = 1 + sign * f(radius + offset, 1000)
+                upper = height(i, x)
+                lower = max(height(j, x) for j in range(3) if j != i)
+                assert lower < upper
+                points.append((x, (lower + upper) / 2))
+    points.sort()
+    assert 8**(power - 1) * max(scales) * points[-1][0]**(power - 1) < 1
+    traces = [[r for r, (x, y) in enumerate(points) if y < height(j, x)] for j in range(3)]
+    assert all(len(tr) == 7 and tr[3] == 9 for tr in traces)
+    assert all(set(traces[i]) & set(traces[j]) == {9} for i in range(3) for j in range(i))
+    assert grid_counts(traces, len(points)) == (3, 3, 1)
 
 
 # ==============================================================================
@@ -697,44 +732,22 @@ def verify_module_2_unbounded_ends_and_three_body_bridge() -> None:
                         seq.append(sym)
                 assert len(seq) <= 3, f"[{mode}] 超小尺度半无界族出现 4-交替！"
 
-        # (2) 按尾锚 R_E^{(2)} = xs[cand[-2]] 非减排序，每列剥首3末3画单段竖线、每行零剥除画单段横线，断言 100% 零伪交点！
-        cols_sorted = sorted(cols_low, key=lambda item: xs[item[3][-2]])
-        core_owners: list[list[int]] = [[] for _ in range(n_pts)]
-        for rk_c, (_, _, _, cand) in enumerate(cols_sorted):
-            for p_i in cand[3:-3]:
-                core_owners[p_i].append(rk_c)
+        verify_shared_row(4 if mode == "Q_{4,2,1}" else 3)
+        total, shared, interior = grid_counts([c[3] for c in cols_low], n_pts)
+        total_inc = sum(len(c[3]) for c in cols_low)
+        assert total_inc <= 2 * n_pts + 3 * m_low
+        print(f"  [2.1a | {mode}] {m_low} 列，跨度至少 10^{len(str(int(s_ratio_span)))-1} 倍，"
+              f"关联数 {total_inc}，核心交点 {total}，共用行交点 {shared}，横段内部交点 {interior}。"
+              "独立三列例另有 3 个共用行交点，含 1 个内部交点。")
 
-        false_crossings = 0
-        grid_crossings = 0
-        for rk_c, (_, _, _, cand) in enumerate(cols_sorted):
-            c_set = set(cand)
-            lo_r, hi_r = cand[3], cand[-4]
-            for p_i in range(lo_r, hi_r + 1):
-                if len(core_owners[p_i]) >= 2 and core_owners[p_i][0] <= rk_c <= core_owners[p_i][-1]:
-                    grid_crossings += 1
-                    if p_i not in c_set:
-                        false_crossings += 1
-        assert false_crossings == 0
-        total_inc = sum(len(c[3]) for c in cols_sorted)
-        assert total_inc <= 55 * n_pts + 60 * m_low
-        print(
-            f"  [2.1a 通过 | {mode}] 超小尺度半无界族 F_low（m={m_low} 列含内部假洞，s 跨度 >= 10^{int(len(str(int(s_ratio_span)))-1)} 倍）："
-            f"两两 100% 零 4-交替，尾锚排序网格交点={grid_crossings} 处 100% 零伪交点（总边数 {total_inc} <= 55n+60m）！"
-        )
-
-    # --------------------------------------------------------------------------
-    # 2.1b 超大尺度半无界族 F_high（tau_E^* <= X_min，s 横跨 10^6 到 10^{30}）：跨 10^{24} 倍尺度单色私有弦 100% 零交错
-    # --------------------------------------------------------------------------
+    # 外域只核验两个韦达恒等式与同一下界的矛盾，不称为大跨度外域关联表。
     for _ in range(400):
-        # Q_{4,2,1}: 共振外半轴 X >= 2^{-4/3} s^{-1/3} <=> 16 * s * X^3 >= 1 (于 X >= X_min = 1 即 s >= 1)
-        r1 = Fraction(1, 1) + Fraction(rng.randint(1, 500), 100)
+        r1 = Fraction(1) + Fraction(rng.randint(1, 500), 100)
         r2 = r1 + Fraction(rng.randint(1, 800), 100)
         r3 = r2 + Fraction(rng.randint(1, 2000), 100)
-        v_prod = (r1 + r2) * (r1 + r3) * (r2 + r3)
-        s_sum = Fraction(1) / v_prod
-        # 若两列都在 X >= 1 的共振外半轴，则 si, sj >= 1/16，从而 s_sum >= 1/8；但此处 r1 > 1 => v_prod > 8 => s_sum < 1/8！
-        # 这直接代数印证：当 si, sj >= 1/16 且 X_min = 1 时，在 [1, +inf) 上甚至连 3 个正交根都不可能同时出现（故 100% 零四交替）！
-        assert s_sum < Fraction(1, 8)
+        assert 1 / ((r1 + r2) * (r1 + r3) * (r2 + r3)) < Fraction(1, 8)
+        assert 1 / (r1*r2 + r2*r3 + r3*r1) < Fraction(1, 3)
+    print("  [2.1b] 两核各 400 组外域三根判据通过。")
 
     # --------------------------------------------------------------------------
     # 2.2 定理 2.2 核验：双核四点三列五项循环二阶差商桥接不等式（各 800 组跨无界尺度精确有理检验）
@@ -1052,29 +1065,15 @@ def verify_module_3_two_step_packing_and_micropocket_confinement() -> None:
                                 right_wall_checks += 1
                                 assert 0 < sH_cur < sD_cur
                                 assert g_pts[i3H[1]][0] >= g_pts[et_m1][0]
-                                # 对 d_id == 0 使用精确有理 tau_D，对一般 d_id 用纯有理幂次不等式判定中禁区沙漠！
+                                # 所有列走相同的精确阈值函数，有理基准列再独立对照。
                                 desert_c = 0
                                 for q_pt in full_tr[h_id]:
                                     xq = g_pts[q_pt][0]
                                     if xq < g_pts[et_2][0]:
                                         continue
-                                    # xq <= gamma * tau_{d_id}：
-                                    # 于 C: xq <= (31/2) * (1/8) * sD^{-1/2} <=> 16 * xq <= 31 * sD^{-1/2} <=> 256 * sD * xq^2 <= 961！
-                                    # 于 Q: tau = (512*sD)^{-1/3}，当 d_id == 0 时 tau == tau_D 有理精确；一般情形 xq + tau <= 8*sqrt(2)*tau
-                                    if mode == "C_{3,2,1}":
-                                        in_des = (256 * sD_cur * xq * xq) <= 961
-                                    else:
-                                        if d_id == 0:
-                                            in_des = ((xq + tau_D) ** 2) <= 128 * (tau_D ** 2)
-                                        else:
-                                            # (xq/tau + 1) <= 8*sqrt(2)：因 8*sqrt(2)-1 < 10.31371，先用精确三次有理不等式：
-                                            # 设 gamma = 8*sqrt(2)-1，gamma^3 = 1024*sqrt(2) - 1 + ... 更精确：
-                                            # t := xq / tau > 0 (t^3 = 512 * sD * xq^3 in Q!)。
-                                            # t <= 8*sqrt(2) - 1 <=> t + 1 <= 8*sqrt(2) <=> (t+1)^2 <= 128 <=> t^3 <= (sqrt(128)-1)^3！
-                                            # 用纯有理多项式消除根号：u = t^3 = 512*sD*xq^3 > 0，t <= 8*sqrt(2)-1 <=> u <= (8*sqrt(2)-1)^3 = 1344*sqrt(2) - 895
-                                            # <=> u + 895 <= 1344*sqrt(2) <=> (u + 895)^2 <= 1344^2 * 2 = 3,612,672！（100% 零误差充要纯有理判据！！）
-                                            u_rat = 512 * sD_cur * (xq ** 3)
-                                            in_des = ((u_rat + 895) ** 2) <= 3612672
+                                    in_des = within_desert_limit(mode, sD_cur, xq)
+                                    if mode == "Q_{4,2,1}" and d_id == 0:
+                                        assert in_des == ((xq + tau_D)**2 <= 128 * tau_D**2)
                                     if in_des:
                                         desert_c += 1
                                 assert desert_c <= 1
@@ -1098,6 +1097,9 @@ def main() -> None:
     print("==========================================================================")
     print(" 开始执行 38gt 精确有理算术验证（fractions.Fraction / int，零浮点判定）")
     print("==========================================================================")
+    if not __debug__:
+        raise RuntimeError("本核验需要启用断言，请勿使用优化模式。")
+    verify_exact_limits()
     verify_module_1_corridor_participation_and_semiconvex_cone()
     verify_module_2_unbounded_ends_and_three_body_bridge()
     verify_module_3_two_step_packing_and_micropocket_confinement()
