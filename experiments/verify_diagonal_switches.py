@@ -151,6 +151,11 @@ def navigation():
                     y = yy(t, k, False)
                     p += frame(l, w[l], RADIUS[l], [eta*y, eta*y*y, eta*x*y])
                 queries[i, s, ts] = tuple(round(a*scale*step) for a in p)
+    check_navigation(data, queries, words)
+
+
+def check_navigation(data, queries, words):
+    """Check against the expected part of each active table in a word."""
     Z = set(data.values()) | set(queries.values())
     require(len(Z) == len(data)+len(queries) and (0,)*(D-3) not in Z, "collision")
     norm = {v: dot(v, v) for v in Z}
