@@ -13,6 +13,28 @@ def path(a, b, places):
     return {a+(b-a) % z for z in places}
 
 
+def composition(paths, sizes):
+    """All splits into consecutive blocks, including steps with a carry."""
+    count = 0
+    for (a, b), whole in paths.items():
+        for z in sizes[1:-1]:
+            mid = a+(b-a) % z
+            require(paths[a, mid] | paths[mid, b] == whole, "concatenation")
+            count += 1
+    for low, high in combinations(range(len(sizes)), 2):
+        if high == low+1:
+            continue
+        first, last = sizes[low+1], sizes[high-1]
+        for (a, b), whole in paths.items():
+            if a//sizes[high] != b//sizes[high] or (b-a) % sizes[low]:
+                continue
+            for i in whole-{a, b}:
+                require(i % first == b % first and 0 <= i//last-a//last <= 1,
+                        "prefix and suffix of intermediate address")
+                count += 1
+    return count
+
+
 def verify(bases):
     sizes = list(accumulate(bases, mul, initial=1))
     n = sizes[-1]
@@ -28,10 +50,10 @@ def verify(bases):
         parabola[i] = clear((2*tau**2*lam*x, 2*tau*lam*y, 2*tau**2*lam**2*y*y))
     for data in (unit, parabola, xy):
         require(len(set(data.values())) == n, "duplicate site")
-    checks, longest = 0, set()
+    checks, longest, paths = 0, set(), {}
     for a in range(n):
         for b in range(a, n):
-            expected = path(a, b, sizes)
+            expected = paths[a, b] = path(a, b, sizes)
             A, B = xy[a][0], xy[b][1]
             for i, (x, y) in xy.items():
                 e = (x/A-1)**2+(y/B-1)**2-1
@@ -64,7 +86,7 @@ def verify(bases):
                     if not any(s & e == e for e in edges))
         require(alpha == n-prod(m-1 for m in bases), "independence number")
     print(f"{bases}: {n} sites, {checks} signs, {len(edges)} monotone chains, "
-          f"{len(longest)} longest traces")
+          f"{len(longest)} longest traces, {composition(paths, sizes)} block checks")
 
 
 if __name__ == "__main__":
