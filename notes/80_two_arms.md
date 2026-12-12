@@ -4,7 +4,7 @@
 $$
           O_k\!\left(N^{\lceil k/2\rceil/k}\log N\right)\ \text{位}.
 $$
-特别地，三点时从 $O(N\log N)$ 降到 $O(\sqrt N\log N)$。单位球沿用 78。
+特别地，三点时从 $O(N\log N)$ 降到 $O(\sqrt N\log N)$。[84](84_one_tangent_to_unit_balls.md) 将同一位数界转给单位球。
 
 ## 做法
 
