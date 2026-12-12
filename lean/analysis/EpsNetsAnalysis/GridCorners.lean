@@ -12,13 +12,13 @@ noncomputable section
 open Finset
 open scoped Classical
 
-private def ax (w : ℝ) := (circR w).2
-private def radial (u : ℝ) := 2*u^2/(1+u^2)
+def ax (w : ℝ) := (circR w).2
+def radial (u : ℝ) := 2*u^2/(1+u^2)
 
-private def ball (u s : ℝ) : ContinuousBall3 ℝ :=
+def ball (u s : ℝ) : ContinuousBall3 ℝ :=
   ⟨ax u, radial u*(circR s).1, radial u*(circR s).2, 1, by norm_num⟩
 
-private lemma axis_bounds {w : ℝ} (hw : 0 < w) (hl : w ≤ 1) :
+lemma axis_bounds {w : ℝ} (hw : 0 < w) (hl : w ≤ 1) :
     w ≤ ax w ∧ ax w ≤ 2*w := by
   have h : 0 < 1+w^2 := by positivity
   simp only [ax, circR, le_div_iff₀ h, div_le_iff₀ h]
@@ -26,7 +26,7 @@ private lemma axis_bounds {w : ℝ} (hw : 0 < w) (hl : w ≤ 1) :
   · nlinarith [mul_le_mul_of_nonneg_left (show w^2 ≤ 1 by nlinarith) hw.le]
   · nlinarith [show 0 ≤ w^3 by positivity]
 
-private lemma circle (z : ℝ) : (circR z).1^2 + (circR z).2^2 = 1 := by
+lemma circle (z : ℝ) : (circR z).1^2 + (circR z).2^2 = 1 := by
   have h : 0 < 1+z^2 := by positivity
   simp only [circR]
   field_simp
@@ -60,7 +60,7 @@ private lemma radial_id (u : ℝ) :
   simp only [radial, ax, circR]
   constructor <;> field_simp
 
-private lemma power {x u s t : ℝ} (hx : 0 < x) (hu : 0 < u) (hu' : u ≤ 1)
+lemma power {x u s t : ℝ} (hx : 0 < x) (hu : 0 < u) (hu' : u ≤ 1)
     (hs : 0 ≤ s ∧ s ≤ 1/4) (ht : 0 ≤ t ∧ t ≤ 1/4) :
     let A := ax u
     let hit := (ball u s).contains (x, circR t)
@@ -399,7 +399,7 @@ def commonUnits
     (B : {B : ContinuousBall3 ℝ // B.rSq = 1 ∧ B.contains (0,0,0)}) :=
   B.val.contains
 
-private lemma origin {u : ℝ} (s : ℝ) (hu : 0 < u) (h : u ≤ 1/64) :
+lemma origin {u : ℝ} (s : ℝ) (hu : 0 < u) (h : u ≤ 1/64) :
     (ball u s).contains (0,0,0) := by
   let r := radial u
   have hr : 2*r < 1 := by

@@ -63,3 +63,5 @@ $$
 下界前的因子在 $r\to\infty$ 时趋于一，上面构造的系数目前依赖 $r$。
 
 [整数核验](../experiments/three_point_balls/digit_paths.py) 覆盖六种进制、所有地址对，含进位和零步。三种几何共 72,186 次判别，至多 18 点的各表另穷举无进位路径独立数。
+
+[Lean 一般证明](../lean/analysis/EpsNetsAnalysis/DigitPaths.lean) 已验证等进制 $m$、任意位数 $k$ 的全部路径可由共含原点的单位球实现，以及任意 $0<N\le m^k$ 的 $N+(m-1)^k\le\tau_{k+1}+m^k$。形式化把单个低位换成截至该位的余数，并相应缩小几何参数。`thousand_four` 取 $m=10,k=3,N=1000$。在 `lean/analysis` 下执行 `lake build EpsNetsAnalysis.DigitPaths` 和 `lake env lean checks/DigitPaths.lean`，四项审计均通过。混合进制与反向计数见上文。
