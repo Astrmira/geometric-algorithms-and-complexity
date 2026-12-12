@@ -1,4 +1,4 @@
-"""Exact lower-support checks for notes 87/88, on a two-digit subtable.
+"""Exact lower-support checks for notes 87/88 and 95, on a two-digit subtable.
 
 The alphabet sizes model the limiting separations. Only the listed
 letters and leaves are instantiated. The Lean lemma applies from the
@@ -34,14 +34,16 @@ def key(level, own, other, target, x, err):
 
 def leaf(level, log_ratio, branch, child):
     k, h, _, _, keep, omega = level
-    base, sites = child
+    origin = base = child[keep[0]][0]
     out = {}
     for rank, g in enumerate(keep, 1):
         T = 2**(rank*log_ratio)
-        sign, u, D = branch if g == h else (1, Q(0), Q(3*k, 128))
+        old_base, sites = child[g]
+        require(old_base == origin, "leaf parameter depends on word")
+        sign, u, w, D = branch if g == h else (1, Q(0), Q(0), Q(3*k, 128))
         base -= sign*T*(Q(1, 2)+omega*u)
-        C = D + 2*E/omega - 2*E*u
-        B = -2*D + 2*E*u - C
+        C = D + 2*E/omega - 2*E*(u+w)
+        B = -2*D + 2*E*(u+w) - C
         for word, (x, lin, const) in sites.items():
             X = g+E*x
             L = sign*T*(-D**2-D/4+E*x*B) + E**2*lin
@@ -68,15 +70,26 @@ def check(site, other, pairs):
     return len(P)*len(pairs)
 
 
-def verify():
+def verify(shifted):
     top, bottom = alphabet(176), alphabet(24)
     _, h, a, b, prefixes, _ = top
     _, g, c, d, tails, _ = bottom
+    roots = dict.fromkeys(tails, (Q(0), ZERO))
     inner = []
-    for sign, target in ((1, c), (-1, d)):
-        D = key(bottom, Q(0), Q(0), target, Q(0), Q(sign, 2**14))
-        inner.append(leaf(bottom, 80, (sign, Q(0), D), (Q(0), ZERO)))
-    xpos = {j: inner[0][1][(j,)][0] for j in tails}
+    targets = {}
+    for side, sign in enumerate((1, -1)):
+        u, v = (Q(1, 4), Q(3, 4)) if shifted else (Q(0), Q(0))
+        if side:
+            u, v = v, u
+        row = {}
+        for index, p in enumerate(prefixes):
+            target = (c, d)[(side + index*shifted) % 2]
+            targets[side, p] = target
+            D = key(bottom, u, v, target, Q(0), Q(sign, 2**14))
+            row[p] = leaf(bottom, 80, (sign, u, v, D), roots)
+        inner.append(row)
+    _, example = inner[0][prefixes[0]]
+    xpos = {j: example[(j,)][0] for j in tails}
     sigma = Q(1, 2**38)
     require(100*sigma < E*min(xpos[j]-xpos[i] for i, j in zip(tails, tails[1:])),
             "suffix spacing")
@@ -87,22 +100,28 @@ def verify():
         left, right = tails[r], tails[-1-r]
         low, high = tails[(r+3) % len(tails)], tails[(2*r+1) % len(tails)]
         # 'own' is the position used for the opposite endpoint.
-        u, v = xpos[right]+sign*shift, xpos[left]-sign*shift
+        if shifted:
+            u, v = Q(17+r, 64), Q(49-r, 64)
+            w_l, w_r = v-xpos[left]+sign*shift, u-xpos[right]-sign*shift
+        else:
+            u, v = xpos[right]+sign*shift, xpos[left]-sign*shift
+            w_l = w_r = Q(0)
         L = key(top, u, v, a, xpos[low], sign*sigma)
         R = key(top, v, u, b, xpos[high], -sign*sigma)
-        group_l = [leaf(top, 1300, (1, u, L), f) for f in inner]
-        group_r = [leaf(top, 1300, (-1, v, R), f) for f in inner]
+        group_l = [leaf(top, 1300, (1, u, w_l, L), f) for f in inner]
+        group_r = [leaf(top, 1300, (-1, v, w_r, R), f) for f in inner]
         for group in (group_l, group_r):
-            for f, f2, st in ((0, 1, c), (1, 0, d)):
-                pairs = [((p, st), (p, g)) for p in prefixes]
+            for f, f2 in ((0, 1), (1, 0)):
+                pairs = [((p, targets[f, p]), (p, g)) for p in prefixes]
                 total += check(group[f], group[f2], pairs)
                 edges += len(pairs)
         for i, j in product(group_l, group_r):
             total += check(i, j, [((a, low), (h, left))])
             total += check(j, i, [((b, high), (h, right))])
             edges += 2
-    print(f"lower edges: {edges}, exact signed areas: {total}")
+    print(f"shifted={shifted}: lower edges: {edges}, exact signed areas: {total}")
 
 
 if __name__ == "__main__":
-    verify()
+    verify(False)
+    verify(True)
