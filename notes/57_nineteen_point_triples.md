@@ -86,3 +86,21 @@ $$
 ~~~sh
 python -B experiments/three_point_balls/nineteen.py
 ~~~
+
+## 5. Lean 中的连续整数与分数最优性
+
+[证书数据](../lean/analysis/EpsNetsAnalysis/NineteenData.lean)保留十九点表、四个阻碍核和 213 个有理球。后者从 272 条三点迹中选取，重新求了参数较小的球。选取方式和数值搜索不进入证明。内核用精确整数平方距离确认每个球的三点迹，对 $2^{19}$ 个遗漏模式同时检验所有至少六点的子集。球的编号只在数据文件内部使用，样本点的编号与本文相同。
+
+[连续证明](../lean/analysis/EpsNetsAnalysis/NineteenExact.lean)给出以下三条定理。
+
+* `nineteen_site_obstruction` 在十九点中任取至少六点，必有其中三点构成相对于原十九点的完整球迹。
+* `integral_optimum` 同时给出四组 $P_n$ 上至多 $n-5$ 点的可行选点和每个强网至少 $n-5$ 点的证明。上界使用项目已有的实数球 Radon 阻碍定理，分别排除漏选三点组和两点组中的两两共现。
+* `fractional_optimum` 允许任意实数非负点权，对所有实数开球施加分数覆盖约束。把三点块的见证球重复三次，四点块的四个见证各用一次，每个样本点恰好出现三次。对偶约束与均匀权重证明最优值为 $n/3$。
+
+下列命令在项目固定的 Lean 4.36.0 环境中通过。[审计文件](../lean/analysis/checks/Nineteen.lean)对三条定理仅列出 `propext`、`Classical.choice`、`Quot.sound`。
+
+~~~sh
+cd lean/analysis
+lake build EpsNetsAnalysis.NineteenExact
+lake env lean checks/Nineteen.lean
+~~~

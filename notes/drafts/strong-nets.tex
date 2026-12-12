@@ -175,7 +175,7 @@ $(7,1413337),(12,356115)$ & $(1,-342707),(9,-1348111),(14,-78634)$\\
 For each row, $\sum_i c_i=0$, $\sum_i c_i p_i=0$ and $\sum_i c_i\norm{p_i}^2>0$. Thus $\sum_i c_i(\norm{p_i-z}^2-R^2)>0$ for all $z,R$. A ball avoiding the selected sites and containing both positive sites would give a negative sum. Every triple in $F$ contains one of the four positive pairs. Hence the displayed selection suffices on all four samples.
 
 \heading{Fractional equality}
-The program verifies the partitions of Note 57 into three- and four-site blocks. Give the triple in each three-block dual weight one. Give each triple in each four-block weight $1/3$. All these triples are certified and each site has unit dual load. The uniform primal weight $1/3$ attains the dual value $N/3$.
+The program verifies the partitions of Note 57 into three- and four-site blocks. Give the triple in each three-block dual weight one. Give each triple in each four-block weight $1/3$. All these triples are certified and each site has unit dual load. The uniform primal weight $1/3$ attains the dual value $N/3$. Lean verifies both optima in \file{NineteenExact} using 213 full-sample balls.
 
 \sectionpage{06  /  FINITE SCALES}{A family with gaps tending to four}{clusters}
 Put $M,t\ge3$ and $N=Mt$. There are integer samples arranged in $M$ clusters of $t$ sites for which, on the same sample at every integer threshold $t\le r\le2t-2$,

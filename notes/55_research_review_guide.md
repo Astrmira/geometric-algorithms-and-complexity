@@ -19,7 +19,7 @@ $H_N$ 是 $N$ 点样本中，命中所有至少含三点的三维球所需最小
 $$
           (H_{11},H_{12},H_{13},H_{14},H_{15})=(7,8,9,10,11).
 $$
-[笔记 39](39_three_point_ball_extremals.md)给出两个独立的有限上界证明入口和十五点整数见证。七个直接布尔公式均通过独立的 DRAT 不可满足性证明检查。[笔记 57](57_nineteen_point_triples.md)得到 $16\le N\le19$ 时 $N-5\le H_N\le N-4$，其中十九点样本的最小网恰为 14。[笔记 45](45_joint_sample_threshold_bounds.md)还给出 $H_N/N\to1$。[笔记 60](60_tree_triple_traces.md)用五叉树改进上界系数，得到 $\Omega(\sqrt N)\le N-H_N\le (2\log_2 5/3+o(1))N/\log_2 N$，其中 $H_{1000}\ge835$。
+[笔记 39](39_three_point_ball_extremals.md)给出两个独立的有限上界证明入口和十五点整数见证。七个直接布尔公式均通过独立的 DRAT 不可满足性证明检查。[笔记 57](57_nineteen_point_triples.md)得到 $16\le N\le19$ 时 $N-5\le H_N\le N-4$，Lean 同时验证这四组样本的整数值 $N-5$ 和分数值 $N/3$。[笔记 45](45_joint_sample_threshold_bounds.md)还给出 $H_N/N\to1$。[笔记 60](60_tree_triple_traces.md)用五叉树改进上界系数，得到 $\Omega(\sqrt N)\le N-H_N\le (2\log_2 5/3+o(1))N/\log_2 N$，其中 $H_{1000}\ge835$。
 
 ### 路线图 6
 
@@ -80,14 +80,15 @@ python -B experiments/verify_plane_depth.py
 python -B experiments/verify_rectangle_piercing.py
 ~~~
 
-[单位球形式化](51_lean_congruent_balls.md)、[十五点与 115 点形式化](52_lean_finite_ball_witnesses.md)、[66 点形式化](54_moment_curve_clusters.md)采用项目现有 Lean 4.36.0 环境。以下入口是独立新增模块。
+[单位球形式化](51_lean_congruent_balls.md)、[十五点与 115 点形式化](52_lean_finite_ball_witnesses.md)、[十六至十九点形式化](57_nineteen_point_triples.md)、[66 点形式化](54_moment_curve_clusters.md)采用项目现有 Lean 4.36.0 环境。以下入口是独立新增模块。
 
 ~~~sh
 cd lean/analysis
 lake exe cache get
-lake build EpsNetsAnalysis.CongruentBalls EpsNetsAnalysis.ThreePointWitness EpsNetsAnalysis.BridgeWitness EpsNetsAnalysis.MomentExact
+lake build EpsNetsAnalysis.CongruentBalls EpsNetsAnalysis.ThreePointWitness EpsNetsAnalysis.BridgeWitness EpsNetsAnalysis.MomentExact EpsNetsAnalysis.NineteenExact
 lake env lean checks/Congruent.lean
 lake env lean checks/FiniteBalls.lean
+lake env lean checks/Nineteen.lean
 lake env lean checks/MomentClusters.lean
 ~~~
 
