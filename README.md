@@ -83,7 +83,10 @@ PvsNP/
 │   ├── 30_volumetric_paradox_and_moat_collapse.md # 双线总攻：超图容器 k-影空阈值屏障、S^3 体积壳层度数坍缩悖论（路线2），及有界跳层护城河定理与 tau*eps=11/6 新纪录（路线1）
 │   ├── 31_holy_grail_3d_ball_breaking_2.md # 圣杯告破：三维开球四面体+平面完备分片定理、19点整数构造 tau*eps=40/19>2.10、r=5 突破与空球坍缩相变
 │   ├── 32_tightening_four_pillars.md # 椭圆弱网与准均匀强网、四维富维面最佳统一常数 8、强网双对数下界单位系数、六至八点极值与 Lean 4 映射表
-│   └── 33_open_problems_and_next_frontiers_roadmap.md # 三维球强网的单对数缺口、九点三元球迹的未决极值、后续方向与形式化论文表述规范
+│   ├── 33_open_problems_and_next_frontiers_roadmap.md # 三维球强网的单对数缺口、九点与十点三元球迹极值及后续问题、后续方向与形式化论文表述规范
+│   ├── 34_unconditional_cfat_ellipses_zarankiewicz_and_cubic_barriers.md # 开放问题 2b 终局：c-胖椭圆任意点集强网彻底消去 log log(1/eps) 尾项、代数三次曲线屏障与 26 条 Lean 4 定理
+│   ├── 35_general_axis_ellipses_holy_grail_and_bisection_frontiers.md # 开放问题 2a 四大支柱：中心二分的范围交界与有门槛的点对共度推论、双层护卫圆弧抛物屏障、极点 O(B^-4) 退化与 29 点 tau*eps=60/29>2 圣杯
+│   └── 36_t2_star_packing_aes_peeling_and_column0_frontiers.md # 开放问题 2a 上界深潜：二进壳层常数重叠打包元定理、自对偶核 T_2^* 一维刺穿双射、对数核 pi^2/6 定律与 Column-0 祖先计数与未决的范围侧求和
 ├── src/                       # 精确整数算术引擎、高阶松弛与几何/非局部割认证器
 │   ├── exact_nav.py           # 精确大整数覆盖矩阵与全图/单点可行性核验
 │   ├── lp_cert.py             # SA_1 求解 + 纯有理数对偶下界严格认证器
@@ -117,6 +120,9 @@ PvsNP/
 │   ├── radon_layer_certificates.py # 笔记 29-31 独立修订证书：六点跨层球迹模板、25 边 S^3/H_4 最小核与 19 点 10 边精确分数匹配
 │   ├── tightening_four_pillars.py # 笔记 32 的有限几何实例、鞍面提升和分数匹配
 │   ├── facet_pair_budget.py # 从完整四维维面表检查顶点对计数和 Euler 关系
+│   ├── fat_ellipses_unconditional_op2b.py # 笔记 34：开放问题 2b 任意点集无条件消除 log log(1/eps)、二次代数刚性与 Farkas 证书引擎
+│   ├── axis_ellipses_general_op2a.py # 笔记 35：开放问题 2a 29 点二维圣杯 tau=15 对偶 LP 证书、双层护卫圆弧屏障与中心二分与有限线性子族核验
+│   ├── t2_star_packing_and_column0_op2a.py # 笔记 36：T_2^* 自对偶性、一维区间刺穿双射、pi^2/6 对数面积、范围树三参数壁垒与 Column-0 压缩字典树 HLD 精确核验引擎
 │   └── constructions.py       # Conway 归约 / 正交球面码 / 高围长超图 / 精确 JL 压缩器
 ├── tests/                     # 精确算术与证书核验单元测试
 │   └── test_exact_engine.py

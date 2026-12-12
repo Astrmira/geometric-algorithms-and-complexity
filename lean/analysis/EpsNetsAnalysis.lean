@@ -10,6 +10,10 @@ public import EpsNetsAnalysis.Polytope4DEuler
 public import EpsNetsAnalysis.MomentCurveS3
 public import EpsNetsAnalysis.DualBalls
 public import EpsNetsAnalysis.TetrahedralAndTranslates
+public import EpsNetsAnalysis.FatEllipsesUnconditional
+public import EpsNetsAnalysis.AxisEllipsesGrailCert
+public import EpsNetsAnalysis.AxisEllipsesGeneral
+public import EpsNetsAnalysis.VertexPairCodegree
 public import EpsNetsAnalysis.GeometricNets
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Order.LiminfLimsup

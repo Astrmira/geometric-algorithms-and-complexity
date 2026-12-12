@@ -1,0 +1,27 @@
+=== 关键判别实验：AES 剥离前后 T_2^* 的 K_{2,2}-free 最大平均度数 I(n, n)/n 渐近对比 ===
+
+--- 1. 对数空间经典位反转网格 L = ln(n) (未剥离时复现 Θ(log n / log log n) 爬升！) ---
+  [LogBitRev L=ln(n)] n= 16 | 迹数 raw=   86, t1<2=  14, t1<3=   86 | K22平均度: raw=2.812  ||  surv(t1=2)=1.438  |  surv(t1=3)=2.812
+  [LogBitRev L=ln(n)] n= 32 | 迹数 raw=  364, t1<2=  35, t1<3=  306 | K22平均度: raw=3.219  ||  surv(t1=2)=2.031  |  surv(t1=3)=3.281
+  [LogBitRev L=ln(n)] n= 64 | 迹数 raw= 1375, t1<2=  27, t1<3=  695 | K22平均度: raw=3.453  ||  surv(t1=2)=0.828  |  surv(t1=3)=3.422
+  [LogBitRev L=ln(n)] n=128 | 迹数 raw= 5485, t1<2=  83, t1<3=  505 | K22平均度: raw=2.750  ||  surv(t1=2)=1.156  |  surv(t1=3)=2.867
+  [LogBitRev L=ln(n)] n=256 | 迹数 raw=21736, t1<2= 149, t1<3=  891 | K22平均度: raw=2.477  ||  surv(t1=2)=1.094  |  surv(t1=3)=1.707
+  [LogBitRev L=ln(n)] n=512 | 迹数 raw=80631, t1<2= 528, t1<3= 1962 | K22平均度: raw=2.496  ||  surv(t1=2)=1.580  |  surv(t1=3)=1.922
+
+--- 2. Column-0 半对数位反转网格 X in [1, 2), Y = 2^{-log2(n) * BitRev} ---
+  [SemiLog_BitRev]   n= 16 | 迹数 raw=  128, t1<2=   1, t1<3=   32 | K22平均度: raw=1.438  ||  surv(t1=2)=0.125  |  surv(t1=3)=2.125
+  [SemiLog_BitRev]   n= 32 | 迹数 raw=  505, t1<2=   9, t1<3=   71 | K22平均度: raw=2.000  ||  surv(t1=2)=0.469  |  surv(t1=3)=2.250
+  [SemiLog_BitRev]   n= 64 | 迹数 raw= 1877, t1<2=  36, t1<3=  160 | K22平均度: raw=2.297  ||  surv(t1=2)=0.797  |  surv(t1=3)=2.250
+  [SemiLog_BitRev]   n=128 | 迹数 raw= 6676, t1<2=  70, t1<3=  326 | K22平均度: raw=2.148  ||  surv(t1=2)=0.727  |  surv(t1=3)=2.211
+  [SemiLog_BitRev]   n=256 | 迹数 raw=24863, t1<2= 130, t1<3=  679 | K22平均度: raw=2.023  ||  surv(t1=2)=0.680  |  surv(t1=3)=2.113
+  [SemiLog_BitRev]   n=512 | 迹数 raw=87212, t1<2= 263, t1<3= 1219 | K22平均度: raw=1.881  ||  surv(t1=2)=0.664  |  surv(t1=3)=1.891
+
+--- 3. 多尺度凹边界带 exp(u) + exp(v) ≈ 1 + 位反转厚度 ---
+  [SigmoidBand]      n= 16 | 迹数 raw=   82, t1<2=  54, t1<3=   82 | K22平均度: raw=2.750  ||  surv(t1=2)=2.375  |  surv(t1=3)=2.750
+  [SigmoidBand]      n= 32 | 迹数 raw=  340, t1<2= 124, t1<3=  312 | K22平均度: raw=3.031  ||  surv(t1=2)=1.719  |  surv(t1=3)=2.844
+  [SigmoidBand]      n= 64 | 迹数 raw= 1296, t1<2= 182, t1<3=  524 | K22平均度: raw=2.234  ||  surv(t1=2)=0.719  |  surv(t1=3)=2.469
+  [SigmoidBand]      n=128 | 迹数 raw= 5144, t1<2= 237, t1<3=  996 | K22平均度: raw=1.852  ||  surv(t1=2)=0.617  |  surv(t1=3)=1.195
+  [SigmoidBand]      n=256 | 迹数 raw=21507, t1<2= 238, t1<3= 1102 | K22平均度: raw=1.535  ||  surv(t1=2)=0.539  |  surv(t1=3)=0.992
+  [SigmoidBand]      n=512 | 迹数 raw=66217, t1<2= 374, t1<3= 1567 | K22平均度: raw=1.350  ||  surv(t1=2)=0.543  |  surv(t1=3)=0.898
+
+=== 实验结束，总耗时 15.08 秒 ===

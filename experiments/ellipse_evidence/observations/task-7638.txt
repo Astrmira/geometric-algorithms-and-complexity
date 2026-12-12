@@ -1,0 +1,30 @@
+Installed 1 package in 843ms
+=== 启动大尺度精确对数空间与多尺度触手 AES 剥离存活打包侦察 ===
+
+--- 测试族 1：超大跨度 L = 1.5 * r * ln(2) 对数空间 BitRev 网格 ---
+[LogBitRev_L16.6] n=128, r=16 (1/eps=8.0), t0=4, t1=4 | 重迹=0 -> 存活=0 (0.0%) | m_raw=0 (B_raw=0.000) -> m_surv=0 (B_surv=0.000)
+[LogBitRev_L16.6] n=256, r=16 (1/eps=16.0), t0=4, t1=4 | 重迹=0 -> 存活=0 (0.0%) | m_raw=0 (B_raw=0.000) -> m_surv=0 (B_surv=0.000)
+[LogBitRev_L16.6] n=512, r=16 (1/eps=32.0), t0=4, t1=4 | 重迹=0 -> 存活=0 (0.0%) | m_raw=0 (B_raw=0.000) -> m_surv=0 (B_surv=0.000)
+[LogBitRev_L16.6] n=1024, r=16 (1/eps=64.0), t0=4, t1=4 | 重迹=0 -> 存活=0 (0.0%) | m_raw=0 (B_raw=0.000) -> m_surv=0 (B_surv=0.000)
+
+--- 测试族 2：多尺度凹边界带 exp(u) + exp(v) ≈ 1 + 位反转厚度层 ---
+[MultiScale_SigmoidBand] n=128, r=16 (1/eps=8.0), t0=4, t1=4 | 重迹=22 -> 存活=2 (9.1%) | m_raw=1 (B_raw=0.125) -> m_surv=1 (B_surv=0.125)
+[MultiScale_SigmoidBand] n=256, r=16 (1/eps=16.0), t0=4, t1=4 | 重迹=12106 -> 存活=1891 (15.6%) | m_raw=15 (B_raw=0.938) -> m_surv=1 (B_surv=0.062)
+[MultiScale_SigmoidBand] n=512, r=16 (1/eps=32.0), t0=4, t1=4 | 重迹=37465 -> 存活=1684 (4.5%) | m_raw=27 (B_raw=0.844) -> m_surv=1 (B_surv=0.031)
+[MultiScale_SigmoidBand] n=1024, r=16 (1/eps=64.0), t0=4, t1=4 | 重迹=51106 -> 存活=719 (1.4%) | m_raw=44 (B_raw=0.688) -> m_surv=2 (B_surv=0.031)
+
+--- 测试族 3：对角剪切对数空间 BitRev (反链主轴 + 多尺度跨度) ---
+[ShearedLogBitRev_w0.5] n=128, r=16 (1/eps=8.0), t0=4, t1=4 | 重迹=0 -> 存活=0 (0.0%) | m_raw=0 (B_raw=0.000) -> m_surv=0 (B_surv=0.000)
+[ShearedLogBitRev_w0.5] n=256, r=16 (1/eps=16.0), t0=4, t1=4 | 重迹=0 -> 存活=0 (0.0%) | m_raw=0 (B_raw=0.000) -> m_surv=0 (B_surv=0.000)
+[ShearedLogBitRev_w0.5] n=512, r=16 (1/eps=32.0), t0=4, t1=4 | 重迹=973 -> 存活=3 (0.3%) | m_raw=25 (B_raw=0.781) -> m_surv=3 (B_surv=0.094)
+[ShearedLogBitRev_w0.5] n=1024, r=16 (1/eps=64.0), t0=4, t1=4 | 重迹=4524 -> 存活=2 (0.0%) | m_raw=91 (B_raw=1.422) -> m_surv=2 (B_surv=0.031)
+[ShearedLogBitRev_w2.0] n=128, r=16 (1/eps=8.0), t0=4, t1=4 | 重迹=0 -> 存活=0 (0.0%) | m_raw=0 (B_raw=0.000) -> m_surv=0 (B_surv=0.000)
+[ShearedLogBitRev_w2.0] n=256, r=16 (1/eps=16.0), t0=4, t1=4 | 重迹=0 -> 存活=0 (0.0%) | m_raw=0 (B_raw=0.000) -> m_surv=0 (B_surv=0.000)
+[ShearedLogBitRev_w2.0] n=512, r=16 (1/eps=32.0), t0=4, t1=4 | 重迹=0 -> 存活=0 (0.0%) | m_raw=0 (B_raw=0.000) -> m_surv=0 (B_surv=0.000)
+[ShearedLogBitRev_w2.0] n=1024, r=16 (1/eps=64.0), t0=4, t1=4 | 重迹=1043 -> 存活=3 (0.3%) | m_raw=80 (B_raw=1.250) -> m_surv=3 (B_surv=0.047)
+[ShearedLogBitRev_w8.0] n=128, r=16 (1/eps=8.0), t0=4, t1=4 | 重迹=0 -> 存活=0 (0.0%) | m_raw=0 (B_raw=0.000) -> m_surv=0 (B_surv=0.000)
+[ShearedLogBitRev_w8.0] n=256, r=16 (1/eps=16.0), t0=4, t1=4 | 重迹=0 -> 存活=0 (0.0%) | m_raw=0 (B_raw=0.000) -> m_surv=0 (B_surv=0.000)
+[ShearedLogBitRev_w8.0] n=512, r=16 (1/eps=32.0), t0=4, t1=4 | 重迹=0 -> 存活=0 (0.0%) | m_raw=0 (B_raw=0.000) -> m_surv=0 (B_surv=0.000)
+[ShearedLogBitRev_w8.0] n=1024, r=16 (1/eps=64.0), t0=4, t1=4 | 重迹=0 -> 存活=0 (0.0%) | m_raw=0 (B_raw=0.000) -> m_surv=0 (B_surv=0.000)
+
+=== 侦察完成，总耗时 27.26 秒 ===

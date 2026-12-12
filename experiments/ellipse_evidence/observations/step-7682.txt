@@ -1,0 +1,20 @@
+=== 修复均匀度窗口偏差后的 K_{2,2}-free 极值平均度与跨桶覆盖重数 μ(p) 审计 ===
+  [LogBitRev] n= 16 | raw_deg=2.562 (avg_μ=2.06) || surv2_deg=1.375 (avg_μ=1.25) | surv3_deg=2.562 (avg_μ=2.06)
+  [LogBitRev] n= 32 | raw_deg=3.219 (avg_μ=2.59) || surv2_deg=1.906 (avg_μ=1.72) | surv3_deg=3.188 (avg_μ=2.62)
+  [LogBitRev] n= 64 | raw_deg=3.344 (avg_μ=2.88) || surv2_deg=0.969 (avg_μ=0.78) | surv3_deg=3.328 (avg_μ=2.88)
+  [LogBitRev] n=128 | raw_deg=3.062 (avg_μ=2.73) || surv2_deg=1.492 (avg_μ=1.20) | surv3_deg=3.203 (avg_μ=2.73)
+  [LogBitRev] n=256 | raw_deg=2.930 (avg_μ=2.63) || surv2_deg=1.895 (avg_μ=1.57) | surv3_deg=2.133 (avg_μ=1.91)
+
+--- Column-0 半对数位反转 ---
+  [SemiLog]   n= 16 | raw_deg=1.938 (avg_μ=1.81) || surv2_deg=0.750 (avg_μ=0.69) | surv3_deg=2.438 (avg_μ=2.19)
+  [SemiLog]   n= 32 | raw_deg=2.250 (avg_μ=2.03) || surv2_deg=0.594 (avg_μ=0.56) | surv3_deg=2.312 (avg_μ=2.09)
+  [SemiLog]   n= 64 | raw_deg=2.359 (avg_μ=2.12) || surv2_deg=0.891 (avg_μ=0.72) | surv3_deg=2.484 (avg_μ=2.14)
+  [SemiLog]   n=128 | raw_deg=2.234 (avg_μ=2.06) || surv2_deg=0.773 (avg_μ=0.72) | surv3_deg=2.188 (avg_μ=1.87)
+  [SemiLog]   n=256 | raw_deg=2.020 (avg_μ=1.96) || surv2_deg=0.695 (avg_μ=0.63) | surv3_deg=1.871 (avg_μ=1.79)
+
+--- 进化对抗最大化 t1=3 存活族的 K_{2,2}-free 平均度 ---
+  [EvoAdversary] n= 16 | max surv2_deg=1.625 | max surv3_deg=2.750 (avg_μ=2.38)
+  [EvoAdversary] n= 32 | max surv2_deg=2.125 | max surv3_deg=2.844 (avg_μ=2.38)
+  [EvoAdversary] n= 64 | max surv2_deg=1.641 | max surv3_deg=2.734 (avg_μ=2.27)
+
+=== 审计完成，耗时 3.25 秒 ===

@@ -1,0 +1,25 @@
+=== 启动 Column-0 半对数位反转与二进级联极限对抗测试 ===
+
+--- 构型 A：Column-0 半对数位反转 X in [1, 2), Y = 2^{-D * BitRev} ---
+[SemiLog_BitRev_D_logN] n=128, r=12 (1/eps=10.7), t0=3, t1=3 | 重迹=7713 -> 存活=0 | B_raw=1.031 (m=11) -> B_surv=0.000 (m=0)
+[SemiLog_BitRev_D_2.5logN] n=128, r=12 (1/eps=10.7), t0=3, t1=3 | 重迹=5358 -> 存活=0 | B_raw=0.750 (m=8) -> B_surv=0.000 (m=0)
+[SemiLog_BitRev_D_logN] n=256, r=12 (1/eps=21.3), t0=3, t1=3 | 重迹=26542 -> 存活=0 | B_raw=0.844 (m=18) -> B_surv=0.000 (m=0)
+[SemiLog_BitRev_D_2.5logN] n=256, r=12 (1/eps=21.3), t0=3, t1=3 | 重迹=21240 -> 存活=0 | B_raw=1.031 (m=22) -> B_surv=0.000 (m=0)
+[SemiLog_BitRev_D_logN] n=512, r=12 (1/eps=42.7), t0=3, t1=3 | 重迹=50369 -> 存活=0 | B_raw=0.891 (m=38) -> B_surv=0.000 (m=0)
+[SemiLog_BitRev_D_2.5logN] n=512, r=12 (1/eps=42.7), t0=3, t1=3 | 重迹=42321 -> 存活=0 | B_raw=0.914 (m=39) -> B_surv=0.000 (m=0)
+[SemiLog_BitRev_D_logN] n=1024, r=12 (1/eps=85.3), t0=3, t1=3 | 重迹=63059 -> 存活=0 | B_raw=0.762 (m=65) -> B_surv=0.000 (m=0)
+[SemiLog_BitRev_D_2.5logN] n=1024, r=12 (1/eps=85.3), t0=3, t1=3 | 重迹=58805 -> 存活=0 | B_raw=0.656 (m=56) -> B_surv=0.000 (m=0)
+
+--- 构型 B：二进密度级联层 M_s = 2^s, X in [1, 2), Y ≈ 2^{-s} ---
+[DyadicCascade_D7] n=127, r=12 (1/eps=10.6), t0=3, t1=3 | 重迹=6472 -> 存活=0 | B_raw=0.850 (m=9) -> B_surv=0.000 (m=0)
+[DyadicCascade_D8] n=255, r=12 (1/eps=21.2), t0=3, t1=3 | 重迹=24335 -> 存活=0 | B_raw=0.847 (m=18) -> B_surv=0.000 (m=0)
+[DyadicCascade_D9] n=511, r=12 (1/eps=42.6), t0=3, t1=3 | 重迹=49294 -> 存活=0 | B_raw=0.775 (m=33) -> B_surv=0.000 (m=0)
+[DyadicCascade_D10] n=1023, r=12 (1/eps=85.2), t0=3, t1=3 | 重迹=63056 -> 存活=0 | B_raw=0.610 (m=52) -> B_surv=0.000 (m=0)
+
+--- 构型 C：多列耦合半对数位反转 (u in [-6, 0], v = -20 * BitRev) ---
+[Anisotropic_LogBitRev_6x20] n=128, r=12 (1/eps=10.7), t0=3, t1=3 | 重迹=0 -> 存活=0 | B_raw=0.000 (m=0) -> B_surv=0.000 (m=0)
+[Anisotropic_LogBitRev_6x20] n=256, r=12 (1/eps=21.3), t0=3, t1=3 | 重迹=0 -> 存活=0 | B_raw=0.000 (m=0) -> B_surv=0.000 (m=0)
+[Anisotropic_LogBitRev_6x20] n=512, r=12 (1/eps=42.7), t0=3, t1=3 | 重迹=0 -> 存活=0 | B_raw=0.000 (m=0) -> B_surv=0.000 (m=0)
+[Anisotropic_LogBitRev_6x20] n=1024, r=12 (1/eps=85.3), t0=3, t1=3 | 重迹=36902 -> 存活=0 | B_raw=1.664 (m=142) -> B_surv=0.000 (m=0)
+
+=== 极限探测完成，耗时 36.73 秒 ===
