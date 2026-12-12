@@ -39,7 +39,7 @@ $$
 ### 路线图 4、手册第 4 和第 6 题
 
 * **固定维半空间。** 令 $h=\lfloor d/2\rfloor$。按自然对数，$d\ge4$ 固定时强网相对于 $\varepsilon^{-1}\ln(1/\varepsilon)$ 的上极限至多 $h-1$，下极限至少 $(h-1)/(8\ln2)$。这排除了手册提出的固定维 $d/2$ 首项。精确常数有待确定。[证明与量词](44_halfspace_leading_constants.md)
-* **全尺度同一样本。** [笔记 41](41_simultaneous_strong_nets.md)在同一个五维 $n$ 点整数样本上对所有 $0<\varepsilon\le1$ 同时达到 $\Omega(\min\{n,(1+\log(1/\varepsilon))/\varepsilon\})$，每个点可被查询区分。[笔记 65](65_paired_ball_scales.md)把位数从 $O(\log^2 n)$ 降到最优阶 $O(\log n)$，下界因子为 $1/7680$。三维已得到同一样本上全部 $r=o(\log n)$ 门槛的近全选下界。三维的全区间版本仍待证明。
+* **全尺度同一样本。** [笔记 41](41_simultaneous_strong_nets.md)在同一个五维 $n$ 点整数样本上对所有 $0<\varepsilon\le1$ 同时达到 $\Omega(\min\{n,(1+\log(1/\varepsilon))/\varepsilon\})$，每个点可被查询区分。[笔记 65](65_paired_ball_scales.md)把位数从 $O(\log^2 n)$ 降到最优阶 $O(\log n)$，下界因子为 $1/7680$。[笔记 66](66_universal_ball_sequence.md)进一步固定一条五维无限点列，任意连续 $n$ 项均满足同一下界。对一个固定的无原子分布，独立同分布样本几乎必然在所有充分大的前缀上同时达到正确阶。三维已得到同一样本上全部 $r=o(\log n)$ 门槛的近全选下界。三维的全区间版本仍待证明。
 
 ### 路线图 7
 
@@ -72,6 +72,7 @@ python -B experiments/verify_short_ball_grid.py
 python -B experiments/verify_congruent_balls.py
 python -B experiments/verify_simultaneous_scales.py
 python -B experiments/verify_paired_scales.py
+python -B experiments/universal_ball_sequence.py
 python -B experiments/verify_quadratic_self_cover.py
 python -B experiments/verify_navigation_sectors.py
 python -B experiments/verify_navigation_blocks.py
