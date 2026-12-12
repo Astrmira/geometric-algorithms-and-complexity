@@ -15,7 +15,7 @@ WORK = ROOT / "tmp" / "pdfs"
 OUT = ROOT / "output" / "pdf"
 PAPERS = (
     ("rectangle-piercing", "Explicit bounds for piercing rectangles", 7),
-    ("congruent-balls", "Strong nets for translates in three dimensions", 7),
+    ("congruent-balls", "Strong nets for translates in three dimensions", 13),
     ("strong-nets", "Strong nets for balls and halfspaces", 34),
     ("euclidean-navigation", "Integrality gaps for Euclidean navigation", 38),
 )

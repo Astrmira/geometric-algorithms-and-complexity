@@ -2,13 +2,13 @@
 
 ## 1. 结果
 
-记 $P\subset\mathbb R^3$ 为 $N$ 个互异点。对所有至少含三个样本点的有界开球，从 $P$ 中选点逐球命中，最少要选的点数记为 $\tau_3(P)$。令 $H_N=\max_{|P|=N}\tau_3(P)$。本文回答[三维球预印本第 7.3 问](https://arxiv.org/pdf/2612.15139#page=32)。
+记 $P\subset\mathbb R^3$ 为 $N$ 个互异点。对所有至少含三个样本点的有界开球，从 $P$ 中选点逐球命中，最少要选的点数记为 $\tau_3(P)$。令 $H_N=\max_{|P|=N}\tau_3(P)$。本文回答[三维球预印本 v1 第 7.3 问](https://arxiv.org/pdf/2612.15139v1#page=32)。
 
 **定理 1（计算机辅助证明）。** 对所有 $N\ge11$，
 $$
                          H_N\le N-4 .
 $$
-在 $11\le N\le15$ 上均有等号。结合[原有的六至十点结果](../paper/focs26_3d_balls_eps_nets.tex#L753)，得到
+在 $11\le N\le15$ 上均有等号。结合[原有的六至十点结果](https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/1f165fc1e24def9b4f8351e642c5ffdff5b67292ab506236f33cd4f75d8abbdb/paper/focs26_3d_balls_eps_nets.tex#L753)，得到
 
 | $N$ | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
 |---|---|---|---|---|---|---|---|---|---|---|

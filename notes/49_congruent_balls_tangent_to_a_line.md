@@ -1,6 +1,6 @@
 # 三维单位球的强网是单对数阶，即使球面与同一条直线相切
 
-研究笔记 49，2026-12-12。记录[三维球论文 §7.1](../paper/focs26_3d_balls_eps_nets.tex#L955)及[手册 §47.6 第 5 题](https://arxiv.org/pdf/1702.03676#page=21)的一个限制更强的版本。[笔记 48](48_short_integer_ball_grid.md)把二维块的第二个判别条件写进球的平方距离。把该构造中的纵坐标换成圆上的一串有理方向，就能精确固定半径。
+研究笔记 49，2026-12-12。记录[三维球原稿 v1 §7.1](https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/1f165fc1e24def9b4f8351e642c5ffdff5b67292ab506236f33cd4f75d8abbdb/paper/focs26_3d_balls_eps_nets.tex#L955)及[手册 §47.6 第 5 题](https://arxiv.org/pdf/1702.03676#page=21)的一个限制更强的版本。[笔记 48](48_short_integer_ball_grid.md)把二维块的第二个判别条件写进球的平方距离。把该构造中的纵坐标换成圆上的一串有理方向，就能精确固定半径。
 
 ## 1. 结论
 

@@ -133,7 +133,7 @@ $$
 $$
         F(1/r)\le r\ln r+O(r(1+\ln\ln(4r))).
 $$
-这将[三维球主稿问题 7.1](../paper/focs26_3d_balls_eps_nets.tex#L950)中引用的上界进一步压低。[笔记 36x](36x_multiscale_triangle_packing.md) 的严格几何实现也适用于第 5 节的单份截取表，故二者都至少为 $(r/8)\log_2 r-O(r)$。这些结论没有对椭圆的轴比加固定上限。
+这将[三维球原稿 v1 问题 7.1](https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/1f165fc1e24def9b4f8351e642c5ffdff5b67292ab506236f33cd4f75d8abbdb/paper/focs26_3d_balls_eps_nets.tex#L950)中引用的上界进一步压低。[笔记 36x](36x_multiscale_triangle_packing.md) 的严格几何实现也适用于第 5 节的单份截取表，故二者都至少为 $(r/8)\log_2 r-O(r)$。这些结论没有对椭圆的轴比加固定上限。
 
 **高维欧氏导航图。** 对单源问题，把候选 $p$ 反演为 $p/\|p\|^2$，覆盖固定目标的候选便是一个开半空间。以 $W$ 记分数最优值，归一化最优权重后可在 (1) 中取 $r=W$。按距离贪心的方向两两至少相隔 $60^\circ$，故 $W$ 至多为吻数。由 Kabatiansky–Levenshtein 界的[精确公式，Cohn–Zhao 式 (2.6)](https://arxiv.org/pdf/1212.5966#page=5)，取 $x=1/\sqrt3-1/2$，有
 $$

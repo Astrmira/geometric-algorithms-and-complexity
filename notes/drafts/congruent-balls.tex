@@ -1,4 +1,5 @@
 % Compile with pdflatex in this directory or run build_reviews.py.
+\newcommand{\ReviewDate}{13 DECEMBER 2026}
 \input{research-style.tex}
 \begin{document}
 \front{Strong nets for translates in three dimensions}{Strong nets for translates\\in three dimensions}{Congruent balls, a common tangent line and a local curvature criterion}
@@ -11,7 +12,7 @@ For a fixed convex body $C$ in $\R^3$ and a finite nonempty point set $P$, a str
 \]
 The lower bound uses $O(r\log r)$ distinct sites. Every witnessing sphere is tangent to one line. Its center can be required to lie in an arbitrarily small neighborhood of a fixed point common to all the open balls.}
 
-This resolves the lower-bound question for three-dimensional balls in [1, Problem 5] under a fixed-radius restriction. The recent project preprint [2] gives a double-logarithmic factor for general balls. Our proof realizes the binary rectangle table of Pach and Tardos [3] directly, using a short horizontal offset and a sequence of rational directions. After a common scaling, the sites, centers and common radius are integers of $O(\log^2 r)$ bits for any fixed center neighborhood.
+This gives the lower bound of [1, Problem 5] with equal radii. The revised manuscript [7] uses varying radii on a parabolic cylinder. Pages 8--13 prove a sharp bound there in terms of the number of radii. Our proof realizes the binary rectangle table of Pach and Tardos [3] directly, using a short horizontal offset and a sequence of rational directions. After a common scaling, the sites, centers and common radius are integers of $O(\log^2 r)$ bits for any fixed center neighborhood.
 
 \heading{The role of the boundary}
 The same lower bound holds for translates of every $C^3$ convex body of strictly positive Gaussian curvature. It also holds for every three-dimensional $\ell_p$ unit ball with $1<p<\infty$, including exponents for which curvature along a coordinate direction vanishes or fails to exist. For these balls the upper estimate is uniform in $p$. At $p=1$ and $p=\infty$ the linear upper bound for polytope translates in [4] applies.
@@ -191,11 +192,170 @@ When replicating a site, keep all centers and the radius unchanged and place dis
 \heading{References and verification}
 {\small
 \refrow{[1]}{N. H. Mustafa and K. Varadarajan, \href{https://arxiv.org/abs/1702.03676}{\emph{Epsilon-Approximations and Epsilon-Nets}}, Handbook of Discrete and Computational Geometry, 3rd ed., Ch.~47.}
-\refrow{[2]}{\href{https://arxiv.org/abs/2612.15139}{\emph{Superlinear Strong Epsilon-Nets for Three-Dimensional Euclidean Balls and Axis-Parallel Ellipses}}, arXiv:2612.15139, Section 7.1.}
+\refrow{[2]}{\href{https://arxiv.org/abs/2612.15139v1}{\emph{Superlinear Strong Epsilon-Nets for Three-Dimensional Euclidean Balls and Axis-Parallel Ellipses}}, arXiv:2612.15139v1, Section 7.1.}
 \refrow{[3]}{J. Pach and G. Tardos, \href{https://math.nyu.edu/~pach/publications/EpsilonNetAMS041311.pdf}{\emph{Tight lower bounds for the size of epsilon-nets}}, binary version, Lemma 2.1.}
 \refrow{[4]}{S. Laue, \href{https://arxiv.org/abs/0802.2861}{\emph{Geometric Set Cover and Hitting Sets for Polytopes in $\R^3$}}, Theorem 1.14.}
 \refrow{[5]}{A. J. Wilkie, \href{https://smf.emath.fr/system/files/2017-08/smf_ast_326_131-142.pdf}{\emph{O-minimal structures}}, Ast\'erisque 326, 2009, Theorem 5.2.}
 \refrow{[6]}{M. Aschenbrenner, A. Dolich, D. Haskell, D. Macpherson and S. Starchenko, \href{https://arxiv.org/abs/1109.5438}{\emph{Vapnik--Chervonenkis density in some theories without the independence property, I}}, Theorem 1.1.}
 
 A separate Lean proof in \file{CongruentBalls.lean} certifies $\eps\abs S\ge\ln(1/\eps)/48$ for $0<\eps\le1/3$ with the project's quaternary tree, for both threshold conventions. Notes 45 and 49--51 give proofs, program names and the exact scope of the formal checks.}
+
+\sectionpage{07  /  DATA ON A CYLINDER}{How many radii are needed?}{radii}
+The revised project manuscript [7] uses a parabolic cylinder and radii in an arbitrarily small interval. The unit balls on pages 3--4 use unrestricted sites. We now impose both the cylinder and the common tangent line and vary the number of available radii.
+
+\claim{\textbf{Radius theorem.} Let $F(N,R,m)$ be the worst minimum strong $1/R$-net on $N$ sites of $\Sigma=\{2z=y^2\}$ for balls tangent to the $x$-axis with at most $m$ distinct radii in $(0,1]$. Take the worst case over the allowed radii as well. For $R\ge 1$ and positive integers $N,m$,
+\[
+        F(N,R,m)=\Theta\!\left(\min\{N,R(1+\ln\min(R,m))\}\right).
+\]
+The constants are absolute. The lower witnesses may all contain $(0,0,1)$ and have radii in any prescribed window $(1-\delta,1)$, $\delta>0$.}
+
+Thus a single radius gives linear nets on this cylinder. To force $\Omega(R\ln R)$ one needs polynomially many radii. Any fixed positive power of $R$ suffices when the sample size permits.
+
+\heading{Replicating a table without new radii}
+For $R\ge8$ and $m\ge2$ take the largest power of two $D=2^d\le\min(m,R/4)$ and $q=\floor{R/(4D)}$. Use $q$ copies of the $M=(d+3)D/4$ sites of [7, Section 5]. With $0<\tau\le1/2$ and $\tau^2<\delta$ its sites and centers are
+\[
+ (2\tau^2\lambda X,2\tau\lambda Y,2\tau^2\lambda^2Y^2),\qquad
+ (2\tau^2\lambda a,2\tau^3\lambda v,1-\tau^2 v^2).
+\]
+The squared radius is the sum of the squares of the last two center coordinates. Only $D$ values of $v$ are used. Translate copy $j$ along the axis by $j/(4q)$, $0\le j<q$. As $\lambda$ decreases to zero, powers at other copies tend to the squared separation of the translations. At the common point they tend to $(j/(4q))^2+2\tau^2v^2-1<0$. Decreasing $\lambda$ preserves the strict local comparisons in [7].
+
+Trim or distribute $N$ sites evenly among the $qM$ labels, perturbing duplicates horizontally. A net of size less than $N/(2V)$ with $V=\ceil{N/(qM)}$ leaves more than $N/2$ sites on unselected labels. The $qD/2$ avoiding queries from page 2 cover them, forcing a missed range of size above $N/R$. Thus the minimum is at least $\min(N,qM)/4$, and $qD\ge R/8$.
+
+For the linear bound take $\rho\in(\max(3/4,1-\delta),1)$ and $t\in(1/(2\rho),1)$. Use $\min(N,\max(1,\floor{R/2}))$ centers $(a,\rho\sqrt{1-t^2},\rho t)$ at distinct $a$ close to zero. At a small positive $y$, their radius-$\rho$ balls cut disjoint nonempty intervals on the ruling of $\Sigma$. Divide the sites evenly there. This also handles $m=1$ or $R<8$.
+
+\sectionpage{08  /  DATA ON A CYLINDER}{Counting small traces of auxiliary ranges}{shallowradii}
+For one radius we will cover the trace of each ball by at most $C$ auxiliary traces contained in it. We bound the number of distinct nonempty auxiliary traces of size at most $k$ on every $n$-point subset by $O(n(1+k))$. All constants are uniform in the radius.
+
+\heading{Two types of planar diagrams}
+In a dual diagram each site is a region in the query plane. A point of the diagram reads off the list of regions containing it. We will use two cases.
+\begin{itemize}
+\item Any two simple closed boundaries meet at most twice. The union of any $n$ such pseudo-disks has $O(n)$ vertices by [8].
+\item All regions lie on the same side of their respective graphs over a common interval. Each pair of graphs meets at most twice. The union boundary in the strip is an envelope with at most $2n-1$ pieces. Its label sequence, after coalescing equal neighbors, has no $abab$ subsequence. Splitting at the occurrences of the first label gives the bound by induction.
+\end{itemize}
+In general position, sample regions independently with probability $1/(k+2)$. Any crossing covered by at most $k$ other regions appears on the union boundary with probability $\Omega((k+2)^{-2})$. The linear union bound then gives $O(n(k+1))$ shallow crossings. Each shallow face is incident to such a vertex, apart from $O(n)$ possibilities from uncrossed boundaries and strip ends. We address strict inequalities on page 13.
+
+\heading{Cost of the radius parameter}
+Each site belongs to a bounded number of diagrams per radius. Thus on any $n$ sites the auxiliary family for $m$ radii has $O(mn(k+1))$ shallow traces. It also has a uniform polynomial trace bound. The predicates have bounded algebraic complexity, even allowing the endpoints of the grouping intervals as parameters. In particular the square roots and the $5/2$ power below admit elimination by sign tests and squaring. A bounded list of monomials suffices.
+
+By [1, Theorem 47.4.5] with shallow-cell complexity $O(\min(m,n^{O(1)}))$, a strong net at threshold $1/(CR)$ for the auxiliary traces has size $O(R(1+\ln\min(R,m)))$. It hits every required original ball. Taking all sites gives the other upper bound.
+
+\heading{Normalized coordinates}
+Divide all coordinates by the radius $0<\rho\le1$. The sites are now $(x,y,\rho y^2/2)$. Those at $y=0$ are never hit. By reflection consider $y>0$. A hitting center must have positive second coordinate, so write it as $(a,s,t)$ with $s=\sqrt{1-t^2}$, $-1<t<1$. The test is
+\[
+   (a-x)^2<f(y,t)=y h(y,t),\qquad h=2s-(1-\rho t)y-\rho^2y^3/4 .
+\]
+
+\sectionpage{09  /  DATA ON A CYLINDER}{Two ways of closing strips}{caps}
+A site defines an interval of possible $a$ at every $t$ with $f>0$. Write $w=\sqrt f$ for its half-width. The interval is centered at $x$. The function $f$ is strictly concave in $t$, and $h$ decreases strictly in $y$. We split the proof near the axis, at the far end of the support, and on the compact part between them.
+
+\heading{A reason for splitting}
+The full diagrams need not be pseudo-disks. At $\rho=1$ choose equal $x$ and heights $y_1=1/4$, $y_2=1/2$. The difference of squared widths divided by the height difference equals
+\[
+ 2s-(1-t)(y_1+y_2)-(y_1+y_2)(y_1^2+y_2^2)/4.
+\]
+It is negative at both ends and positive at zero. Each of its two roots has both widths positive, giving four intersections in total.
+
+\heading{Two sufficient conditions}
+The following rules give pseudo-disks after closing the intervals outside the parameter strip. In each case run time horizontally in the diagram.
+\begin{enumerate}
+\item Widths start at zero at individual times and increase strictly until a common end. During coexistence the later starter gains strictly on the earlier one. Close the final intervals by semicircles on their diameters.
+\item Widths increase strictly from a common time until individual ends. The later finisher is wider and its advantage increases. Close at the start by semicircles and finish each region by its own straight segment.
+\end{enumerate}
+In the first case a new interval starts either disjoint or contained. It can proceed to partial overlap and then contain the earlier interval. Indeed the sum of half-widths and the signed difference both increase. A partial overlap at the end leaves just one previous intersection and adds one cap crossing. In the second case the possible states in order are disjoint, partially overlapping, and contained. A partial overlap at either end adds one crossing there. In both cases the total is at most two.
+
+\heading{Small heights}
+Take $0<y\le\eta=10^{-4}$. Differentiation gives
+\[
+             w_t=\sqrt y\,(\rho y/2-t/s)/\sqrt h .
+\]
+For $t<0$ this is positive and increases with $y$. Greater heights start later since $h$ decreases with $y$. Use the first rule. At $t=0$ the intervals themselves suffice. For $0<t<c\rho y$, $c=1/8$, the derivative is again positive and increases with $y$. Also $w(y,0)$ increases with $y$. The second rule applies with cutoff $c\rho y$.
+
+\sectionpage{10  /  DATA ON A CYLINDER}{Continuing the wider strips inward}{continuation}
+For small $y$ set $u=64\rho y$. To cover $t\ge u$ we extend the dual region towards $t=0$ inside the true range. Keep the original half-width for $t\ge u$ up to its zero. Put
+\[
+ Q_y(t)=(t/s-\rho y/2)/\sqrt h,\qquad
+ \widetilde w(y,t)=w(y,u)+\frac25 u\sqrt y\,Q_y(u)
+                 \left(1-(t/u)^{5/2}\right) \quad (0\le t\le u).
+\]
+This continuation avoids ending a wide interval too early when running time backwards.
+
+\heading{Containment and order}
+On $[0,u]$ we have $u\le0.0064$, $Q_y(u)>0.69u$ and
+\[
+ Q'_y(t)=\frac1{s^3\sqrt h}+\frac{(t/s-\rho y/2)^2}{h^{3/2}}<0.72 .
+\]
+Indeed $s>0.9999$ and $1.99<h\le2$. Integrating $-w_t=\sqrt y\, Q_y$ gives
+\[
+ w(y,t)-w(y,u)\ge\sqrt y\,(u-t)\big(Q_y(u)-0.36(u-t)\big).
+\]
+For $v=t/u$, convexity gives $v^{3/2}\ge(3v-1)/2$, so
+$(2/5)(1-v^{5/2})\le(1-v)(1-3(1-v)/5)$. This proves $\widetilde w\le w$.
+
+For fixed $t>0$ the speed $-w_t$ on the original part increases with $y$, since $t/s>3\rho y/2$. On the continuation the speed is
+\[
+ \frac{t^{3/2}}{\sqrt{64\rho}}\,
+ \frac{1/\sqrt{1-u^2}-1/128}
+      {\sqrt{2\sqrt{1-u^2}-y(1-\rho u)-\rho^2y^3/4}} .
+\]
+This too increases with $y$. The expressions agree at $t=u$. The positive support ends earlier at greater heights. Running backwards, the first rule on page 10 now applies.
+
+\heading{The intermediate strip}
+Group heights by $Y\le y<2Y$ for dyadic $Y$. Use each group only for $c\rho Y\le t\le128\rho Y$. This covers $c\rho y\le t\le u$, with bounded overlap in $t$. Here $\sqrt Y\le w\le3\sqrt Y$ and $w_{tt}=-\sqrt y\,Q'_y(t)$. On this larger strip $Q'_y>1/2$ and $\abs{\partial_y Q'_y}<2$ by the displayed derivative, hence $w_{ytt}<0$. Same-side boundary graphs intersect at most twice.
+
+Group $x$ into cells of length $\sqrt Y/2$. Only a bounded number matter for any $a$. For $a$ to the right of the cell midpoint all left boundaries are automatic. Check only the right boundaries, and conversely on the other side. Each site belongs to one cell at one scale.
+
+\sectionpage{11  /  DATA ON A CYLINDER}{The far support and regular graphs}{farheight}
+Let $b(y)=y\sqrt{1+\rho^2 y^2/4}$. Then
+\[
+ \max_t f(y,t)=2b(y)-b(y)^2,\qquad
+ t_{\rm peak}(y)=\rho y/\sqrt{4+\rho^2y^2}.
+\]
+We need only $0<y<y_*(\rho)$ where $b(y_*)=2$. All compactness arguments here allow $0\le\rho\le1$, so constants are uniform.
+
+\heading{Where the two ends meet}
+Take $y_1<y_2$ sufficiently close to $y_*$ and let $w_i=w(y_i,t)$, $S=w_1+w_2$. On their common support set
+\[
+          G=\frac{f(y_1,t)-f(y_2,t)}{y_2-y_1}.
+\]
+This support shrinks uniformly to the peak at $y_*$. There $-f_y>0$ because $b'(y_*)>0$. Thus $G$ is bounded below by a positive constant and its first two derivatives are bounded. Since $f_{tt}=-2y/s^3$ and $S$ tends uniformly to zero, $-S''/S$ tends uniformly to infinity. Completing a square gives
+\[
+      S(G/S)''\ge G''-\frac{(G')^2}{2G}-G S''/S>0 .
+\]
+Thus the difference $w_1-w_2=(y_2-y_1)G/S$ is strictly convex and the sum strictly concave. At both ends of the shorter support the two functions agree. A horizontal line at the center distance intersects them at most twice in total. If its height lies between the two end values, each contributes at most once. Otherwise only one contributes. This gives pseudo-disks.
+
+\heading{The remaining positive widths}
+On the remaining compact set with $f\ge0$ we stay away from $t=\pm1$. At $f>0$ at least one of $w_{yt},w_{ytt}$ is nonzero. To see this substitute $t=(1-v^2)/(1+v^2)$ and $s=2v/(1+v^2)$ for $v>0$. Direct differentiation gives
+\[
+\begin{aligned}
+ 4 f^{3/2}w_{yv}&=2f f_{yv}-f_y f_v=-2yp(v)/(1+v^2)^3,\\
+ p(v)&=\rho^2 y^3(v^4-1)+[8-4\rho(1+\rho)y^2]v^3\\
+     &\hspace{12mm}+24\rho yv^2-[8+4\rho(1-\rho)y^2]v,\\
+ p''(v)/12&=\rho y(\sqrt\rho\, yv-2)^2+[4-2\rho(1-\sqrt\rho)^2y^2]v>0.
+\end{aligned}
+\]
+Use $\rho(1-\sqrt\rho)^2\le1/16$ and $y\le2$. Since $p(0)\le0$ and $p'(0)<0$, positive roots are simple. In a small parameter box one of the two mixed derivatives has strict constant sign. Differences of same-side graphs are strictly monotone or strictly convex or concave for different heights. Use the cells on page 11 with length below the local width bound.
+
+\sectionpage{12  /  DATA ON A CYLINDER}{Support endpoints and open boundaries}{cylinderchecks}
+At a remaining point with $f=0$ we have $f_t\ne0$ since the peak is positive. Also
+\[
+                 f_y=-(1-\rho t)y-3\rho^2y^3/4<0.
+\]
+In a small box both derivatives are bounded away from zero. Require $\sqrt{[f]_+}<\xi$ and group $x$ into cells of length $\xi$. Consider $a$ within distance $\xi$ of a cell. By the implicit function theorem $f(y,t)=(a-x)^2$ has a common branch $t=\psi(y,a-x)$ for $\abs{a-x}\le2\xi$ when $\xi$ is small. Take the branch in a larger neighborhood and use only a smaller box of queries. Membership now uses one side of this graph.
+
+If two graphs intersect, subtracting their equations gives $\abs{y_1-y_2}\le C\xi\abs{x_1-x_2}$. Along the first graph $t_1(a)$ the difference of equations has derivative
+\[
+  \big(f_t(y_1,t_1)-f_t(y_2,t_1)\big)t'_1(a)+2(x_1-x_2)
+              =2(x_1-x_2)+O(\xi^2\abs{x_1-x_2}).
+\]
+Here $t'_1=2(a-x_1)/f_t(y_1,t_1)$. The bound holds on the entire relevant interval once an intersection exists. Thus distinct graphs intersect at most once. Compactness gives a finite cover by the two kinds of boxes. Each site belongs to a bounded number of diagrams and each query uses a bounded number, as required on page 9.
+
+\heading{Strict signs}
+For any finite restriction choose one query per distinct trace. In a graph diagram move each query slightly towards exclusion, then perturb the sites generically. This preserves the finite incidences. For pseudo-disks multiply all widths by the same factor just below one. Positive-width boundary ties are now strictly excluded. The open cutoff $c\rho y$ may be shifted slightly inwards since equality is handled by the intermediate strip. Move the $x$ coordinates slightly to avoid any zero-width tip coincidences before perturbing heights. All width-order and convexity arguments still apply. Generic shifts avoid triple crossings. The estimates therefore apply to the original open balls.
+
+\heading{Sources and checks}
+{\small
+\refrow{[7]}{Project manuscript at revision \file{52d1bf7}, Sections 2 and 5--6. The lower bound on page 8 uses its grid with varying radii.}
+\refrow{[8]}{K. Kedem, R. Livne, J. Pach and M. Sharir, \href{https://doi.org/10.1007/BF02187683}{\emph{On the union of Jordan regions and collision-free translational motion amidst polygonal obstacles}}, Discrete Comput. Geom. 1 (1986), 59--71.}
+
+Note 71 gives the complete estimates. The program \file{verify_cylinder_radii.py} checks the derivative identities by polynomial interpolation, the continuation with rational bounds on radicals and replicated tables by exact distances. The radius theorem is separate from the Lean checks on page 7.}
 \end{document}

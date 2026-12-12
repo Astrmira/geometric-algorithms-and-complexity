@@ -1,19 +1,33 @@
 # 本轮研究结果与复核入口
 
-研究笔记 55，更新至 2026-12-13。这里沿用[项目路线图](33_open_problems_and_next_frontiers_roadmap.md)的编号，另标 [Mustafa–Varadarajan 手册 §47.6](https://arxiv.org/pdf/1702.03676#page=21) 和[三维球预印本](https://arxiv.org/abs/2612.15139)的题号。以下均为内部研究稿。已有来源、推导、有限计算和形式化证明分开列出。
+研究笔记 55，更新至 2026-12-13。这里沿用[项目路线图](33_open_problems_and_next_frontiers_roadmap.md)的编号，另标 [Mustafa–Varadarajan 手册 §47.6](https://arxiv.org/pdf/1702.03676#page=21) 和[三维球预印本 v1](https://arxiv.org/abs/2612.15139v1)的题号。以下均为内部研究稿。已有来源、推导、有限计算和形式化证明分开列出。
 
 ## 1. 建议审阅顺序
 
 | 入口 | 优先核对 | 详细推导 |
 |---|---|---|
 | [三维球与半空间强网](../output/pdf/strong-nets.pdf) | 第 2–5 页十一点上界，第 6 页十九点样本，第 7–9 页超 3 构造。第 13–14 页讨论半空间首项，第 17–18 页改进三点球网漏选数，第 19–23 页处理五维全部门槛和固定点列，第 24–29 页给出网格熵及点间距上界。第 30–33 页将三点漏选数的系数降至 0.83 以下。 | [39](39_three_point_ball_extremals.md)、[57](57_nineteen_point_triples.md)、[54](54_moment_curve_clusters.md)、[44](44_halfspace_leading_constants.md)、[60](60_tree_triple_traces.md)、[65](65_paired_ball_scales.md)、[66](66_universal_ball_sequence.md)、[67](67_entropy_ball_nets.md)、[68](68_spread_ball_nets.md)、[70](70_interval_triple_traces.md) |
-| [三维单位球与凸体平移](../output/pdf/congruent-balls.pdf) | 第 3–4 页等半径、共切直线的有理参数。第 5–6 页给出正曲率情形。 | [49](49_congruent_balls_tangent_to_a_line.md)、[50](50_translates_and_lp_balls.md)、[51](51_lean_congruent_balls.md) |
+| [三维单位球与凸体平移](../output/pdf/congruent-balls.pdf) | 第 3–4 页等半径、共切直线的有理参数。第 5–6 页给出正曲率情形。第 8–13 页给出柱面上半径种数的紧界。 | [49](49_congruent_balls_tangent_to_a_line.md)、[50](50_translates_and_lp_balls.md)、[51](51_lean_congruent_balls.md)、[71](71_radius_counts_on_a_cylinder.md) |
 | [欧氏导航图](../output/pdf/euclidean-navigation.pdf) | 第 2–7 页的分组复制和第 8–10 页的八方向构造。第 12–15 页的平方和模型关系到原稿中的精确性陈述。第 16–18 页给出一般覆盖的最坏次数，第 19–24 页处理三维几何，第 25–29 页给出点对深度和第一次抽样上界，第 30–33 页将上界降至 5.30。第 34–37 页把高维上下界都写成吻数的函数。 | [40](40_quadratic_euclidean_self_cover.md)、[56](56_navigation_sector_bound.md)、[46](46_fixed_dimension_sos_rank.md)、[59](59_symmetric_cover_exact_rank.md)、[42](42_euclidean_three_dimensional_gap.md)、[47](47_egsw28_all_m_certificate.md)、[58](58_egsw28_orientation_limit.md)、[61](61_plane_depth_sweep.md)、[63](63_halfspace_sampling_gap.md)、[64](64_kissing_navigation_blocks.md)、[69](69_anchor_moment_halfspaces.md) |
 | [平面矩形穿刺](../output/pdf/rectangle-piercing.pdf) | 第 4–5 页共用实参数的抽样与四项计数。第 6–7 页质量下界与递推。 | [53](53_rectangle_piercing_and_weak_nets.md) |
 
 ## 2. 逐题对照
 
-### 路线图 5、预印本 §7.3
+### 同步到主线 52d1bf7 后的交叉核对
+
+[主线新版第 1 节](../paper/focs26_3d_balls_eps_nets.tex#L100)与 [v1 第 7 节](https://arxiv.org/pdf/2612.15139v1#page=32)的编号不同。这里继续用 v1 的 7.1、7.3 标出问题来源。新版主定理给出三维球和轴平行椭圆的单对数阶，允许输入随门槛改变。见证球共切横轴、共含 $(0,0,1)$，半径在任意预定窄窗中，数据在 $2z=y^2$ 上。VC 维二是指定有限迹族的性质。
+
+| 新版内容 | 与本分支的关系 |
+|---|---|
+| [第 6 节，半径](../paper/focs26_3d_balls_eps_nets.tex#L647) | [49](49_congruent_balls_tangent_to_a_line.md)在自由三维点上只用等半径球。[71](71_radius_counts_on_a_cylinder.md)同时保留柱面与共切横轴，设 $R=1/\varepsilon$，允许 $m$ 种不超过一的半径，最坏网大小是 $\Theta(\min\{N,R(1+\ln\min(R,m))\})$。固定一个半径时为线性阶。 |
+| [同一样本的门槛](../paper/focs26_3d_balls_eps_nets.tex#L653) | 主线 [CommonScales](../lean/analysis/EpsNetsAnalysis/CommonScales.lean)、[MissingScale](../lean/analysis/EpsNetsAnalysis/MissingScale.lean)证明多个指定尺度及只用节点内部测试的限制。第 65–66 篇在五维覆盖全部尺度。三维全区间仍开放。 |
+| [坐标位数](../paper/focs26_3d_balls_eps_nets.tex#L660) | 主线二进表的有理参数预算为 $O_\delta(R^3)$ 位。[48](48_short_integer_ball_grid.md)、[49](49_congruent_balls_tangent_to_a_line.md)在三维自由数据上达到 $O(\log^2 R)$。第 70 篇的对数位结果专门处理三点门槛。主线 [GridMetric](../lean/analysis/EpsNetsAnalysis/GridMetric.lean) 对完整椭圆表的度量跨度下界不直接约束所有球构造。 |
+| [11、12 点](../lean/analysis/EpsNetsAnalysis/ThresholdExamples.lean#L97) | 主线 Lean 验证 81、97 个指定三点迹，给出下界 7、8。第 39 篇的普遍上界使两者成为等号，并确定至 15 点。 |
+| [近圆与固定胖度](../lean/README.md#L43) | 主线得到任意固定近圆窗的下极限至少 4，以及固定下切线和水平半轴的单桶线性上界。[38jb](38jb_triangular_signs_on_all_retained_suffixes.md)给出保留后缀的逐横标容量，完整 2b 仍缺跨分离区间的复用总数界。 |
+
+[独立投稿包](../paper/arxiv/README.md)只包含本篇依赖。按提交号导出通过文件与双 PDF 校验，分篇 37 项和总工程 233 项 Lean 审计均已通过，两份清单有重合。合并后另行编译本分支的四组证书，13 项公理检查通过。13 个新增或修改的椭圆核验程序均已运行成功，其中若干用到 NumPy、SciPy 或 SymPy。第 71 篇的上界使用几何分析和浅层计数，未纳入这些 Lean 清单。
+
+### 路线图 5、预印本 v1 §7.3
 
 $H_N$ 是 $N$ 点样本中，命中所有至少含三点的三维球所需最小样本点数的最大值。原稿的 $N-3$ 等号到十点为止。对 $N\ge11$ 有 $H_N\le N-4$，其中
 $$
@@ -72,6 +86,7 @@ python -B experiments/three_point_balls/moment_clusters.py
 python -B experiments/three_point_balls/finite_scales.py
 python -B experiments/verify_short_ball_grid.py
 python -B experiments/verify_congruent_balls.py
+python -B experiments/verify_cylinder_radii.py
 python -B experiments/verify_simultaneous_scales.py
 python -B experiments/verify_paired_scales.py
 python -B experiments/universal_ball_sequence.py
