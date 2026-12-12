@@ -31,7 +31,7 @@ Eleven clusters of six integer sites give
 Here $\tau^*$ is the minimum total fractional weight. Lean verifies both optima for all real open balls on these 66 sites. A larger member with 175 sites achieves $576/175$ at threshold 12.
 
 \heading{The role of the scale}
-Writing $k=N/r$, we obtain $H(N,r)=\Theta(\min\{N,k(1+\ln k)\})$ uniformly. For halfspaces in fixed dimension $d\ge4$, we bound the leading coefficient of $\eps^{-1}\ln(1/\eps)$ above by $\floor{d/2}-1$. This excludes the coefficient $d/2$ proposed in [1, Problem 4]. One sample in $\Z^5$ of any prescribed size $n$ attains the optimal order for all thresholds using $O(\log(2n))$ bits per coordinate, addressing [1, Problem 6]. The simultaneous statement for three-dimensional balls remains open.
+Writing $k=N/r$, we obtain $H(N,r)=\Theta(\min\{N,k(1+\ln k)\})$ uniformly. For halfspaces in fixed dimension $d\ge4$, we bound the leading coefficient of $\eps^{-1}\ln(1/\eps)$ above by $\floor{d/2}-1$. This excludes the coefficient $d/2$ proposed in [1, Problem 4]. One sample in $\Z^5$ of any prescribed size $n$ attains the optimal order for all thresholds using $O(\log(2n))$ bits per coordinate, addressing [1, Problem 6]. The simultaneous statement for three-dimensional balls remains open. Pages 22--23 give a fixed infinite sequence and an atomless law. Pages 24--29 show how the entropy of grid masses and the separation of the sites affect the answer.
 
 \sectionpage{01  /  THREE-POINT TRACES}{From balls to four-dimensional cuts}{lifting}
 A triple is \term{cuttable} if some affine function is positive on its three points and negative everywhere else in the sample. Call a four-set \term{free} if it contains no cuttable triple. The cut is always tested against the entire sample.
@@ -591,7 +591,211 @@ Summing (7) across the $2^p$ parents gives $2^z$ queries avoiding the net. Their
 \heading{Placing the trees}
 Use disjoint unit root balls with integer centers. Each local model fits in radius $8^{9L}$ and has site denominators dividing $8^{4L}$. Its power margin gives distance to the test spheres greater than $8^{-10L}$. Shrink by $8^{-10L}$ and use balls of radius $8^{-22L}$ around the children as containers for the next models. These disjoint containers preserve all ancestor signs. Since $\sum L=O(\log n)$, clearing dyadic denominators costs $O(\log n)$ bits. Note 65 and \file{verify_paired_scales.py} give details.
 
-\sectionpage{21  /  CONTEXT AND VERIFICATION}{Lower coefficients and reproducibility}{credits}
+\sectionpage{21  /  ONE FIXED SEQUENCE}{All consecutive segments at once}{sequence}
+Write $L_\eps=(1+\log_2(1/\eps))/\eps$ and let $\tau_P(\eps)$ be the minimum size of a strong ball net at fractional threshold $\eps$. The construction on pages 19--21 allows the points to be specified even before the sample size is known.
+
+\claim{There is a bounded sequence of distinct dyadic points $x_0,x_1,\ldots$ in $\R^5$ such that for any integers $a\ge0$, $n\ge1$ and $h\ge1$ coprime to 10, the sample $P=\{x_{a+ih}:0\le i<n\}$ satisfies
+\[
+       \tau_P(\eps)\ge\frac1{7680}\min\{n,L_\eps\}\quad(0<\eps\le1).
+\]
+The coordinates of $x_i$ have $O(\log(i+2))$ bits.}
+
+\heading{An infinite address with only finitely many nonzero bits}
+Run the cycle of five trees forever. Put the root centers at $(4s,0,0,0,0)$ for $s=0,\ldots,4$. At every node translate the entire local model, including the tests, so that child zero lies at the origin before scaling. Its initial enclosing radius at most doubles, so the scale $8^{-10L}$ and the child radii $8^{-22L}$ from page 21 still work. Infinite paths determine points in the nested closed containers. Distinct paths split into disjoint containers.
+
+For index $i$ use tree $i\bmod5$. Read the bits of $\floor{i/5}$ from least significant upwards, padding by zeros. On each turn of this tree take the next $a_0+\log_2 k$ bits in order, most significant first within the resulting child index, where $a_0=k+2m$. Once the remaining address is zero the centers no longer move. Each noninitial $L$ used before exhaustion is at most $16p$, since there are four turns of other trees and the previous endpoint is at most the number $p$ of bits already read. The first $L$ is at most 64. The geometric growth of $L$ gives the bit bound.
+
+\heading{A block fixes a residue}
+In the progression each tree receives $n_s=\floor{n/5}$ or $\ceil{n/5}$ terms. Within a given tree the quotients by five have common difference $h$. Each of the $K=k2^z$ blocks at the specified turn and scale on page 21 fixes the first $\log_2 K$ address bits. Indeed the last $j$ bits in the child index are free, and the block is aligned. It therefore fixes one residue of the quotient modulo $K$. The step $h$ is odd, so each block receives $\floor{n_s/K}$ or $\ceil{n_s/K}$ terms. The proof on page 21 now applies unchanged.
+
+\sectionpage{22  /  ONE FIXED DISTRIBUTION}{Independent samples from a fixed law}{fixedlaw}
+Give each tree probability $1/5$ and use independent fair bits along the address. Write $\mu$ for the law of the resulting point. This is an atomless probability with compact support equal to the closure of the sequence on page 22. Indeed the address map is continuous and injective, every prefix has positive probability and eventually zero strings are dense. At each split the total volume of the new containers relative to the parent is $k2^{k+2m}8^{-110L}<1/2$, so the support has zero volume.
+
+\heading{Nets selected from the support}
+For the minimum size $\tau_\mu(\eps)$ of a net in the support hitting every ball of mass at least $\eps$, we have
+\[
+                    \tau_\mu(\eps)\ge L_\eps/3200.
+\]
+For $\eps\le1/160$ take $z=\floor{\log_2(1/(10\eps))}$. Each of the $K=k2^z$ blocks has probability $1/(5K)$. After selecting $S$ sites, the $2^z$ queries in (7) have total mass at least $1/5-2S/(5K)$. For a net this is at most $\eps 2^z\le1/10$. Hence $S\ge K/4$. Use $k>z/16>(1+\log_2(1/\eps))/40$ and $2^z>1/(20\eps)$. One large ball deals with the remaining thresholds.
+
+\heading{Random prefixes}
+Take an infinite independent sample from $\mu$. With probability one all sufficiently long prefixes of size $n$ satisfy
+\[
+        \tau_P(\eps)\ge\min\{n,L_\eps\}/122880
+                        \quad\text{for every }0<\eps\le1 .
+\]
+For $n\ge30$ each tree receives at least $n/6$ points except with probability at most $5e^{-n/360}$. For each $4\le z\le\floor{\log_2 n}$ fix one turn, put $u=\min(K,n)$ and $q=\floor{u/64}$. If $q>0$, the probability that some $q$ blocks together receive at least $n/16$ points is at most
+\[
+ \binom Kq\left(\frac{16eq}{5K}\right)^{n/16}
+ \le\left(\frac{64eK}{u}\right)^{u/64}
+                \left(\frac{eu}{20K}\right)^{n/16}\le e^{-n/25}.
+\]
+Otherwise there is no such event. Thus $S\le u/128$ loses fewer than $n/16$ points, leaving total mass in sample counts greater than $n/12$. Take $z$ as on page 21. Since $K\ge n/2$ at the cap and $K>L_\eps/960$ otherwise, this proves the claim. The bound $5e^{-n/360}+(1+\log_2 n)e^{-n/25}$ is summable in $n$. Note 66 and \file{universal_ball_sequence.py} give the proof and a direct point generator.
+
+\sectionpage{23  /  DISTRIBUTION AND SCALE}{An upper bound from grid entropy}{entropy}
+Put the support $X$ of a probability $\mu$ inside $[0,1]^d$ by a similarity. Write $r=1/\eps$ and take $h=\ceil{(\log_2 r)/d}$, $b=2^{-h}$, $N=b^{-d}$. The fine grid has $N$ cubes of side $b$, with boundaries assigned consistently and $r\le N<2^dr$. If $p_i$ is the mass of cell $i$, put
+\[
+                   D_\eps(\mu)=\sum_{p_i>0}p_i\ln(Np_i).
+\]
+This is the relative entropy of the grid masses with respect to uniform masses. It lies between zero and $\ln N$.
+
+\claim{For every fixed $d\ge1$ and any such probability, the strong ball net on the support satisfies
+\[
+                    \tau_\mu(\eps)\le C_d r(1+D_\eps(\mu)).
+\]
+For fixed $d\ge3$ and $0\le D\le\ln N$,
+\[
+       \sup_{\mu:\,D_\eps(\mu)\le D}\tau_\mu(\eps)=\Theta_d(r(1+D)).
+\]
+Finite uniform samples suffice for the lower bound.}
+
+\heading{Why measure concentration at this scale?}
+First take one representative in $X$ from each fine cell meeting $X$. Write $\delta=\sqrt d\,b$. If a ball of center $c$ and radius $R$ misses these representatives, then
+\[
+                 \norm{x-c}\ge R-\delta\qquad (x\in X).            \tag{8}
+\]
+Even when such a ball cuts many cells, only a thin part of each larger cube is relevant. We will reuse sample points across all the larger grid scales and pay for their maximum local sampling rate.
+
+\begin{center}
+\begin{tikzpicture}[scale=.82]
+\begin{scope}
+\clip (0,0) rectangle (5,4);
+\fill[Ice] (4.55,1.95) circle (3.45);
+\draw[step=.5,Line,thin] (0,0) grid (5,4);
+\foreach \x/\y in {.2/.4,.65/1.15,.85/1.8,1.25/2.32,.3/3.3,.95/2.7,1.19/.73,1.65/3.68,1.04/2.45,1.51/3.92}
+   \node[pt] at (\x,\y) {};
+\draw[Sea,very thick] (4.55,1.95) circle (3.45);
+\draw[Sea,densely dashed] (4.55,1.95) circle (2.74);
+\end{scope}
+\draw[Ink] (0,0) rectangle (5,4);
+\draw[arc] (1.25,2.32) -- (2.84,2.32) node[above,lab] {$e$};
+\draw[Slate,thin] (1.9,1.1)--(5.4,.65) node[right,lab] {Boundary layer of width $\delta$};
+\draw[Slate,thin] (3.4,2.85)--(5.4,3.17) node[right,lab] {No support point this far inside};
+\draw[Slate,thin] (1.25,2.32)--(5.4,1.92) node[right,lab] {A point in a missed ball};
+\end{tikzpicture}
+\end{center}
+{\small The solid arc is the sphere. The dashed arc bounds its core. The column argument on page 25 allows a different missed ball at every witness cell.}
+
+\sectionpage{24  /  DISTRIBUTION AND SCALE}{Counting cells near missed balls}{columns}
+Level $j=0,\ldots,h$ uses cubes $Q$ of side $s_j=2^j b$. Set $A=16d$. Class zero has $R<2Ab$, class $1\le j<h$ has $A s_j\le R<2As_j$ and class $h$ has $R\ge A$ when $h\ge1$. If $h=0$ use only class zero. A class $j$ ball meets at most $B_d=(4A+3)^d$ cubes of its level, including the top case with just one cube.
+
+In a level $j$ cube $Q$, let $U_Q$ be the union of the fine cells containing a support point in some missed ball of class $j$. At level zero simply take $U_Q=Q$. Then
+\[
+                         |U_Q|\le C_d 2^{-j}|Q| ,                   \tag{9}
+\]
+where bars denote volume.
+
+\heading{One column in one signed coordinate direction}
+For $j\ge1$ choose a witness $x$ and a missed ball for each relevant cell. Set $a=\norm{x-c}\ge R/2$ by (8) and $u=(c-x)/a$. Take a signed coordinate vector $e$ with $u\cdot e\ge1/\sqrt d$. Fix the fine cell indices transverse to $e$. If a support point $y$ in this column in $Q$ were ahead by $t=(y-x)\cdot e\ge4db$, the vector $v=y-x$ would satisfy
+\[
+ \norm{v-te}\le\delta,\quad \norm v\le2t,\quad
+ \norm v\le\sqrt d\,s_j\le R/(16\sqrt d).
+\]
+Consequently $\norm v^2/(2a)\le t/(8\sqrt d)$ and
+\[
+ \norm{y-c}\le a-u\cdot v+\norm v^2/(2a)
+          \le a-7t/(8\sqrt d)+\delta<R-\delta .
+\]
+This violates (8). Thus at most $4d+2$ cells per column use $e$. There are $2d$ directions with $2^{(d-1)j}$ columns each, proving (9).
+
+\heading{A power moment over the fine grid}
+Let $\eta=\eps/B_d$, $a_Q=\mu(U_Q)/\eta$, and $M_i=\max(\{1\}\cup\{a_Q:i\subseteq U_Q\})$ for each fine cell $i$. With $\beta=1/(2d)$ and $n_j=N2^{-dj}$, concavity and $\sum_{Q\text{ at }j}a_Q\le1/\eta$ give
+\[
+ \frac1N\sum_i M_i^\beta
+ \le 1+\sum_Q |U_Q|a_Q^\beta
+ \le 1+C_d\sum_{j=0}^h 2^{-j}(\eta n_j)^{-\beta}=O_d(1).
+\]
+The last step uses $N\eps\ge1$ and sums a geometric series in $2^{-j/2}$.
+
+\sectionpage{25  /  DISTRIBUTION AND SCALE}{A shared sample and local repairs}{entropyproof}
+A heavy missed ball has at least $\eta$ mass in one level cube and that mass belongs to $U_Q$. We must solve the local task for each $a_Q\ge1$. Give cell $i$ weight $w_i=1+\ln M_i$ and put $W=\sum_i p_i w_i$. By concavity of the logarithm and the previous page,
+\[
+ \beta\sum_i p_i\ln M_i-D_\eps(\mu)
+    =\sum_{p_i>0}p_i\ln\frac{M_i^\beta}{Np_i}
+       \le\ln\left(\frac1N\sum_i M_i^\beta\right)=O_d(1).
+\]
+Thus $W=O_d(1+D_\eps(\mu))$.
+
+\heading{A local sampling estimate}
+For $a\ge1$, take $m=\ceil{Ca(1+\ln a)}$ independent points from any probability in $\R^d$. For $C$ large depending only on $d$, the chance of missing a ball of mass at least $1/a$ is at most $1/(4a^2)$. One can test just the countable rational balls at threshold $1/(2a)$, approximating an open ball from within.
+
+For completeness, if the first sample fails, take the first rational witness. A fresh sample of the same size contains at least $m/(4a)$ points of the witness with probability at least $1/2$. After a random split of the combined sample, a given trace of that size lies entirely in the second part with probability at most $2^{-m/(4a)}$. Lifting to the paraboloid bounds the number of traces by $(2m+1)^{d+2}$. The usual double sampling argument [1] gives the stated estimate by taking $C$ large.
+
+\heading{Charge a sample point only once}
+Draw $\ceil{4CW/\eta}$ independent points with density $w_i/W$ relative to $\mu$. For the analysis of a task $Q$, retain points in $U_Q$ independently with probability $(1+\ln a_Q)/w_i\le1$. Conditional on the number retained these are independent samples from $\mu$ conditioned on $U_Q$. Their expected number is at least $4Ca_Q(1+\ln a_Q)$.
+
+The binomial lower tail together with the local estimate bounds the failure probability by
+\[
+                 e^{-Ca_Q(1+\ln a_Q)/2}+1/(4a_Q^2)
+                       \le1/(2a_Q^2).
+\]
+The original sample contains every retained point. A failed task needs at most $\ceil{Ca_Q(1+\ln a_Q)}$ additional points by the same local estimate, so each task costs $O_d(1)$ in expected repairs. There are at most $N/(1-2^{-d})$ tasks. Including the representatives, the total expected size is $O_d(N+W/\eta)$, proving the upper bound.
+
+\sectionpage{26  /  DISTRIBUTION AND SCALE}{Sharpness and absolute continuity}{lawsharp}
+For a given entropy budget $0\le D\le\ln N$, use $q=\ceil{Ne^{-D}}$ fine cells with equal mass. This has relative entropy $\ln(N/q)\le D$. Set $K=r/q$, so $K\ge e^D/2^{d+1}$. For $D\ge2(d+3)\ln2$, we have $K\ge4$ and $\ln K\ge D/2$. In each chosen cell put an identical scaled copy of the finite three-dimensional sample for inverse threshold $K$ from the companion draft \emph{Strong nets for translates in three dimensions}. All its witness balls fit inside the cell. In higher dimension extend sites and centers by zeros before placing the copies.
+
+Each local test has mass at least $1/(qK)=\eps$. Disjoint cells require disjoint sets of choices, giving at least $(qK/8)\log_2 K=\Omega_d(rD)$ points. For bounded $D$ take the centers of all the fine cells, of relative entropy zero. A ball of radius $\sqrt d\,b$ around the center of a two-by-two block in all axes contains its $2^d$ sites, enough for mass $\eps$. Spacing such blocks every $\ceil{4\sqrt d}$ cells gives $\Omega_d(N)$ disjoint heavy balls. If $N=1$ use one ball.
+
+\heading{A fixed density}
+For a probability density $f$ on the cube, convexity of $x\ln x$ gives $D_\eps(\mu)\le\int f\ln f$. Thus finite entropy gives a linear bound. More generally, for any fixed absolutely continuous probability, even on unbounded support,
+\[
+                    \tau_\mu(\eps)=o\big(r\ln r\big).
+\]
+Truncate to a bounded density on a bounded box leaving mass $\alpha$ arbitrarily small. Apply the linear bound to the normalized truncated part at absolute mass threshold $\eps/2$ and the usual sampling bound to the tail at the same absolute threshold. The tail costs $O_d(\alpha r(1+\ln(2\alpha r)))$ when $\alpha r\ge1/2$ and zero otherwise. Divide by $r\ln r$ and then let $\alpha$ tend to zero.
+
+\heading{The rate can be arbitrarily slow}
+For any $g(\eps)>0$ tending to zero and $d\ge3$, take disjoint small boxes converging to a single external accumulation point. Give box $i$ mass $p_i=2^{-i}$, $i\ge1$. Choose $K_i\ge\max(4,2^i)$ with $g(p_i/K_i)\le p_i^2$. Thicken every site of the local sample to a small closed ball of uniform density, preserving all strict signs. At $\eps_i=p_i/K_i$ the net still needs at least $(K_i/8)\log_2 K_i$ sites. Hence $\tau_\mu(\eps_i)/(g(\eps_i)\eps_i^{-1}\ln(1/\eps_i))$ is unbounded. See Note 67.
+
+\sectionpage{27  /  POINT SEPARATION}{How spread limits strong nets}{spread}
+For $n\ge2$ distinct sites write $T$ for their diameter, $s$ for their minimum separation and $\sigma=T/(s n^{1/d})$. Write $F_d(n,r,S)$ for the worst net size on $n$ sites at inverse threshold $r\ge1$, subject to $\sigma\le S$.
+
+\claim{For fixed $d\ge4$ and $S$ above a dimensional constant,
+\[
+ F_d(n,r,S)=\Theta_d\!\left(\min\{n,\ r(1+\min\{\ln r,\ln S\})\}\right).
+\]
+In dimension three the same upper bound holds. The lower bound holds with $\ln S$ replaced by $\sqrt{\ln S}$.}
+
+\heading{An upper bound from the cell masses}
+Enclose the sample in a box of side $T$. Each fine cell contains at most $C_d(1+bT/s)^d$ sites by packing disjoint open balls of radius $s/2$. For $r\le n$ we have $N\le 2^dn$, so $N\max_i p_i\le C'_d(1+\sigma^d)$. Now $D_\eps\le\min\{\ln N,\ln(N\max_i p_i)\}$ gives the upper estimate by page 24. For $r>n$ select all points.
+
+\heading{The geometric cost of a local table}
+Take $K=2^t$ with $t\ge2$. We need $m=(t+3)K/4$ sites and a finite family of balls, each containing at least $m/K$ sites, requiring at least $m/2$ sites to hit. Use the even-block grid on page 10. Require minimum separation four, distance at least two from every test sphere and an enclosing ball of radius $B_t$ containing the sites and all test balls.
+
+In dimension four use just the four grid coordinates $p_R$ on page 15. Take $\delta=1/(1024D'^5)$ and use sites $\delta p_R$, centers $c=b/(2\delta)$ and squared radii $\norm c^2-9X_s^2$, where $b$ here is the query vector on that page. The power is $F_R-\delta^2\norm{p_R}^2$, of absolute value greater than $1/2$. The radii, site and center norms and dyadic denominators are at most $2^{O(t)}$. Clearing denominators and scaling to achieve the required separation therefore gives $B_t=2^{O(t)}$. Extend sites and centers by zeros for $d>4$.
+
+In dimension three page 11 gives integer coordinates and squared radii with $O(t^2)$ bits and strict signs. Divide the power margin by the sum of radius and distance to the center. Scaling by $2^{O(t^2)}$ suffices, so $B_t=2^{O(t^2)}$.
+
+\sectionpage{28  /  POINT SEPARATION}{Fitting the sample to a prescribed box}{spreadlower}
+Take $K\le r/8$ and $2\le t\le n/r$. Use $q=\floor{r/(4K)}$ copies of the local table, each in a separate cube of side $4B_t$. Choose the enclosing radius to be integral. Arrange the cubes on a grid with at most $\ceil{q^{1/d}}$ cubes per axis. There are
+\[
+                   M=qm\le r(t+3)/16\le n
+\]
+original sites. Divide $n$ as evenly as possible among them. Replace each original site by the required number of sites within distance one, using a translated subset of
+\[
+       \{0,\ldots,J-1\}^d/(2dJ),\qquad J=\ceil{\ceil{n/M}^{1/d}}.
+\]
+All test signs are preserved. Each test contains at least
+\[
+               \frac mK\floor{\frac nM}\ge\frac{n}{2qK}
+                         \ge\frac{2n}r
+\]
+sites. Projecting a net to the original sites shows that its size is at least $qm/2\ge r(t+3)/64$. The diameter is $O_d(B_t q^{1/d})$ and the separation is $\Omega_d((M/n)^{1/d})$, so $\sigma\le C_d B_t/m^{1/d}$. Multiplication by $2dJ$ yields integers.
+
+\heading{Choosing the depth}
+Write $e=1$ in dimensions at least four and $e=2$ in dimension three. Increasing a dimensional constant $C$ if necessary gives $\sigma\le 2^{Ct^e}$. Take
+\[
+            t=\floor{\min\{\log_2(r/8),n/r,((\log_2 S)/C)^{1/e}\}}.
+\]
+This proves the lower bound when $t\ge2$. Otherwise the desired bound is at most a constant times $\min(n,r)$. Put $q_0=\max(1,\floor{\min(n,r)/4})$ unit balls at grid centers of spacing four and divide the sites evenly among them using the same small grids. Every ball is heavy and $\sigma$ is bounded in terms of $d$ alone.
+
+\heading{An integer box}
+In fixed dimension $d\ge4$ restrict the sample to the integer box $[0,A]^d$ with $A\ge C_d n^{1/d}$. The worst net size is
+\[
+            \Theta_d\big(\min\{n,r(1+\ln\min\{r,A/n^{1/d}\})\}\big).
+\]
+For the upper bound use separation at least one. For the lower bound the scaled construction spans $O_d(B_t n^{1/d})$ per axis. Use $S=A/n^{1/d}$ and increase $C$ to allow translation into the box. Note 68 gives the details.
+
+\sectionpage{29  /  CONTEXT AND VERIFICATION}{Lower coefficients and reproducibility}{credits}
 \heading{A lower coefficient for halfspaces}
 Following the coordinate reuse idea of [5], take $h-1$ copies of the grid with common horizontal coordinate and independent vertical coordinates. For inverse threshold $t$ set $Q=2\ceil{t/2}$, $a=\ceil{\log_2Q}$ and delete level zero. Retain all eligible blocks inside the prefix. There are $M\ge(h-1)(a-4)Q/4$ labels. The routing lemma starts from the same even columns in all copies. Combining paths with the same start gives $Q/2$ queries partitioning the unselected labels. Hence a net needs
 \[
