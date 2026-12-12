@@ -1,6 +1,6 @@
 # 三维半空间覆盖的有限最优值与导航图上界 5.59
 
-研究笔记 63，2026-12-12。处理[路线图第 7 题](33_open_problems_and_next_frontiers_roadmap.md)的三维部分。使用[笔记 61](61_plane_depth_sweep.md)的逐点投影恒等式、[Welzl 的累积浅面定理](https://people.inf.ethz.ch/emo/PublFiles/EnterLeave_DCG25_01.orig.pdf)和三维接吻数。下文的有限计算是 7 个有理多项式的符号核验。
+研究笔记 63，2026-12-12。处理[路线图第 7 题](33_open_problems_and_next_frontiers_roadmap.md)的三维部分。使用[笔记 61](61_plane_depth_sweep.md)的逐点投影恒等式、[Welzl 的累积浅面定理](https://people.inf.ethz.ch/emo/PublFiles/EnterLeave_DCG25_01.orig.pdf)和三维接吻数。下文的有限计算是 7 个有理多项式的符号核验。 后续[笔记 69](69_anchor_moment_halfspaces.md)加强了第 2–4 节的抽样论证，将上界降至 5.30。
 
 ## 1. 结论
 

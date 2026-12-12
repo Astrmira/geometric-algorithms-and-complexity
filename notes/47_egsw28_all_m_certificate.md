@@ -6,7 +6,7 @@
 $$
                    \mathrm{OPT}=3,\qquad W=\frac{28m}{22m-1}.
 $$
-可用每个坐标 $O(\log(2m))$ 位的整点。因而 $g_1(\mathbb R^3)\ge33/14$。[笔记 63](63_halfspace_sampling_gap.md)给出上界 5.59，[笔记 46](46_fixed_dimension_sos_rank.md)将同一上确界保留到任意固定次数的无预算平方和优化松弛。
+可用每个坐标 $O(\log(2m))$ 位的整点。因而 $g_1(\mathbb R^3)\ge33/14$。[笔记 69](69_anchor_moment_halfspaces.md)给出上界 5.30，[笔记 46](46_fixed_dimension_sos_rank.md)将同一上确界保留到任意固定次数的无预算平方和优化松弛。
 
 ## 1. 只在 28 点底集上核验的事实
 

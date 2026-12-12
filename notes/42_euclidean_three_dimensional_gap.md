@@ -11,7 +11,7 @@ $W$ 为标准覆盖线性规划的最优值。
 $$
                     \mathrm{OPT}\le |G|\le6W .
 $$
-特别地 $g_1(\mathbb R^3)\le6$。结合[主稿已有的下界](../paper/manuscript.tex#L291)及[笔记 47 的全参数证书](47_egsw28_all_m_certificate.md)，项目中的区间缩小为 $[33/14,6]$。[笔记 63](63_halfspace_sampling_gap.md)随后绕开距离贪心，把最优整数解相对于分数解的上界降到 5.59。第 5 节另证在 $W<3/2$ 时 $\mathrm{OPT}\le3$，这部分无需枚举。第 6 节给出的七点例子说明 $|G|/W$ 与 $|G|/\mathrm{OPT}$ 两个比值都能取到 6。
+特别地 $g_1(\mathbb R^3)\le6$。结合[主稿已有的下界](../paper/manuscript.tex#L291)及[笔记 47 的全参数证书](47_egsw28_all_m_certificate.md)，项目中的区间缩小为 $[33/14,6]$。[笔记 63](63_halfspace_sampling_gap.md)随后绕开距离贪心，把最优整数解相对于分数解的上界降到 5.59。[笔记 69](69_anchor_moment_halfspaces.md)进一步把上界降至 5.30。第 5 节另证在 $W<3/2$ 时 $\mathrm{OPT}\le3$，这部分无需枚举。第 6 节给出的七点例子说明 $|G|/W$ 与 $|G|/\mathrm{OPT}$ 两个比值都能取到 6。
 
 ## 1. 把总量估计改为每个候选点的局部问题
 
