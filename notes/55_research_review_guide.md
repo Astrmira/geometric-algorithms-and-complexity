@@ -21,7 +21,7 @@
 |---|---|
 | [第 6 节，半径](../paper/focs26_3d_balls_eps_nets.tex#L647) | [49](49_congruent_balls_tangent_to_a_line.md)在自由三维点上只用等半径球。[71](71_radius_counts_on_a_cylinder.md)同时保留柱面与共切横轴，设 $R=1/\varepsilon$，允许 $m$ 种不超过一的半径，最坏网大小是 $\Theta(\min\{N,R(1+\ln\min(R,m))\})$。固定一个半径时为线性阶。 |
 | [同一样本的门槛](../paper/focs26_3d_balls_eps_nets.tex#L653) | 主线 [CommonScales](../lean/analysis/EpsNetsAnalysis/CommonScales.lean)、[MissingScale](../lean/analysis/EpsNetsAnalysis/MissingScale.lean)证明多个指定尺度及只用节点内部测试的限制。第 65–66 篇在五维覆盖全部尺度。三维全区间仍开放。 |
-| [坐标位数](../paper/focs26_3d_balls_eps_nets.tex#L660) | 主线二进表的有理参数预算为 $O_\delta(R^3)$ 位。[48](48_short_integer_ball_grid.md)、[49](49_congruent_balls_tangent_to_a_line.md)在三维自由数据上达到 $O(\log^2 R)$。第 70 篇的对数位结果专门处理三点门槛。主线 [GridMetric](../lean/analysis/EpsNetsAnalysis/GridMetric.lean) 对完整椭圆表的度量跨度下界不直接约束所有球构造。 |
+| [坐标位数](../paper/focs26_3d_balls_eps_nets.tex#L660) | 主线二进表的有理参数预算为 $O_\delta(R^3)$ 位。[48](48_short_integer_ball_grid.md)、[49](49_congruent_balls_tangent_to_a_line.md)在三维自由数据上达到 $O(\log^2 R)$。第 70 篇的对数位结果专门处理三点门槛。[72](72_grid_precision_obstruction.md) 用新主线的分块和移位计数证明，柱面球或平面轴平行椭圆逐项实现完整表，数据、查询各自至少需要 $N^{\Omega(1)}$ 位，允许部分错项时也有界。自由三维的对数位问题仍开放。 |
 | [11、12 点](../lean/analysis/EpsNetsAnalysis/ThresholdExamples.lean#L97) | 主线 Lean 验证 81、97 个指定三点迹，给出下界 7、8。第 39 篇的普遍上界使两者成为等号，并确定至 15 点。 |
 | [近圆与固定胖度](../lean/README.md#L43) | 主线得到任意固定近圆窗的下极限至少 4，以及固定下切线和水平半轴的单桶线性上界。[38jb](38jb_triangular_signs_on_all_retained_suffixes.md)给出保留后缀的逐横标容量，完整 2b 仍缺跨分离区间的复用总数界。 |
 
