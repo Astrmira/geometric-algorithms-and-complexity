@@ -19,7 +19,7 @@ $H_N$ 是 $N$ 点样本中，命中所有至少含三点的三维球所需最小
 $$
           (H_{11},H_{12},H_{13},H_{14},H_{15})=(7,8,9,10,11).
 $$
-[笔记 39](39_three_point_ball_extremals.md)给出两个独立的有限上界证明入口和十五点整数见证。七个直接布尔公式均通过独立的 DRAT 不可满足性证明检查。[笔记 57](57_nineteen_point_triples.md)得到 $16\le N\le19$ 时 $N-5\le H_N\le N-4$，Lean 同时验证这四组样本的整数值 $N-5$ 和分数值 $N/3$。[笔记 45](45_joint_sample_threshold_bounds.md)还给出 $H_N/N\to1$。[笔记 60](60_tree_triple_traces.md)用五叉树改进上界系数，得到 $\Omega(\sqrt N)\le N-H_N\le (2\log_2 5/3+o(1))N/\log_2 N$，其中 $H_{1000}\ge835$。
+[笔记 39](39_three_point_ball_extremals.md)给出两个独立的有限上界证明入口和十五点整数见证。七个直接布尔公式均通过独立的 DRAT 不可满足性证明检查。[笔记 57](57_nineteen_point_triples.md)得到 $16\le N\le19$ 时 $N-5\le H_N\le N-4$，Lean 同时验证这四组样本的整数值 $N-5$ 和分数值 $N/3$。[笔记 62](62_sixteen_sign_obstruction.md)给出十六点的一份符号解，用十条行列式不等式证明它没有实数实现。[笔记 45](45_joint_sample_threshold_bounds.md)还给出 $H_N/N\to1$。[笔记 60](60_tree_triple_traces.md)用五叉树改进上界系数，得到 $\Omega(\sqrt N)\le N-H_N\le (2\log_2 5/3+o(1))N/\log_2 N$，其中 $H_{1000}\ge835$。
 
 ### 路线图 6
 
@@ -64,6 +64,7 @@ g++ -std=c++20 -O3 experiments/verify_three_dimensional_cover.cpp -o /tmp/cover
 /tmp/cover
 python -B experiments/three_point_balls/lower.py
 python -B experiments/three_point_balls/nineteen.py
+python -B experiments/three_point_balls/sign_obstruction.py
 python -B experiments/three_point_balls/tree_triples.py
 python -B experiments/three_point_balls/moment_clusters.py
 python -B experiments/three_point_balls/finite_scales.py
