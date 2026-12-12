@@ -20,7 +20,7 @@ The same joint order holds for the directed and undirected full-graph covering L
 A geometric embedding must account for the option of selecting the target sites themselves. We copy the entire query family within each of several separated groups. Missing one query then forces a purchase in every group. Pages 8--10 give a stronger construction in which the queries themselves encode the groups.
 
 \heading{What happens in low dimension}
-In $\R^3$ the greedy algorithm processing targets by increasing distance has worst-case ratio exactly 6 against both the fractional and integer optima. The upper bound is a finite integer calculation on directions. Seven integer sites attain the ratio. This improves the project interval for the optimal LP gap to $33/14\le g_1(\R^3)\le6$, with an all-size certificate for the lower bound in [1]. For $W<3/2$, three neighbors always suffice.
+In $\R^3$ the greedy algorithm processing targets by increasing distance has worst-case ratio exactly 6 against both the fractional and integer optima. The upper bound is a finite integer calculation on directions. Seven integer sites attain the ratio. An independent sampling bound gives $33/14\le g_1(\R^3)\le5.59$. Pages 25--29 use repeated pairs in three-dimensional projections to control the separation of random samples. For $W<3/2$, three neighbors always suffice.
 
 For the covering model with no explicit budget, the worst degree of sum of squares needed for exact optimization is $\Theta_d(\sqrt n)$ in fixed dimension $d\ge2$. Adding a budget restores a constant bound.
 
@@ -657,9 +657,167 @@ The verifier in Note 58 checks 189 integer rows and confirms at least one compat
 
 For each six-set carrying mass, put that mass on one of its witness targets. Every candidate misses at least $3/14$ of the measure, so $W\ge14/11$. If three sites still cover, the gap is at most $33/14$. The sequence of Note 47 attains this supremum in the limit.
 
-\sectionpage{24  /  CONSEQUENCES AND CHECKS}{Scope and reproducibility}{checks}
+\sectionpage{24  /  PLANE DEPTH}{Counting repeated pairs at one level}{levels}
+The next two pages address the nonconvex-position question of [7, Sec.~6]. The local identity will also be used for a new upper bound on the navigation gap. In a generic $m$-point sample in $\R^3$, the plane depth of $p,q$ is the minimum number of sites in either open side of any plane through them. Allow interior sites. Write $D_r$ for the number of pairs of depth at most $r$, and $e_r$ for the number of triples whose plane has exactly $r$ sites on its smaller open side. Take $0\le 2r\le m-4$.
+
+\claim{If $v_r$ sites can each rank among the first $r+1$ on some projection, then
+\[
+                    D_r\le e_r+(r+1)(v_r-r-2).
+\]
+The projection direction can be different for each site.}
+
+\heading{Rotating about a pair}
+Write $2t_{pq}$ for the number of triples at level $r$ containing $p,q$. Rotate a unit normal in $(p-q)^\perp$. Let $a$ count sites strictly above $p,q$, away from ties. It changes by one at a crossing, and goes to $m-2-a$ at the opposite direction. Each level-$r$ triple corresponds to one crossing between $r$ and $r+1$, and one at the opposite end. Thus $t_{pq}$ is an integer, positive exactly when the pair has depth at most $r$. In particular
+\[
+             \sum_{p<q}(t_{pq}-1)_+=3e_r/2-D_r .
+\]
+Among the $2t_{pq}$ third sites, the number above the pair is
+\[
+                g=t_{pq}-[a\le r]+[a\ge m-2-r].
+\]
+Both sides have identical changes at each crossing. At the antipodal direction each side is replaced by twice $t_{pq}$ minus itself, proving equality.
+
+\heading{A direction-independent quantity}
+Let $G_p$ join $q,x$ when $p,q,x$ is a level-$r$ triple. For any projection without ties let $B$ be the $b$ sites above $p$ and let $c_p(B)$ count edges crossing the cut $B$. Put
+\[
+          F_p=(r+1-b)_+ +(r+2+b-m)_+ + c_p(B)/2 .
+\]
+When $q$ enters $B$, the change in the last term is $t_{pq}-g$, with $a$ equal to the old $b$. The first two terms cancel it. A generic path of directions crosses one tie at a time, proving invariance.
+
+Use the same direction at all sites. Each triple contributes at its middle site only, so
+\[
+                 \sum_p F_p=(r+1)(r+2)+e_r/2 .                      \tag{7}
+\]
+
+\sectionpage{25  /  PLANE DEPTH}{A deeper pair without convex position}{deep}
+Choose for each $p$ a direction minimizing $b$, and write $d_p$ for this minimum and $B_p$ for its predecessors. If $d_p>r$, no level-$r$ triple contains $p$. Otherwise a small tilt would put $p$ first in the tie. Hence $F_p=0$ in this case. For $d_p\le r$, counting cut edges by degrees gives
+\[
+ F_p=r+1-d_p+\sum_{q\in B_p}t_{pq}-\abs{E(G_p[B_p])}
+       \le r+1+\sum_{q\in B_p}(t_{pq}-1)_+ .
+\]
+Since $q\in B_p$ implies $d_q<d_p$, each pair occurs in at most one such sum. Therefore (7) gives
+\[
+ (r+1)(r+2)+e_r/2\le(r+1)v_r+3e_r/2-D_r ,
+\]
+as claimed. This improves $D_r\le3e_r/2$ whenever $e_r$ exceeds its convex-position value.
+
+\heading{Summing the inequalities}
+Put $E_\ell=\sum_{r=0}^\ell e_r$ and $M_{m,\ell}=2\binom{\ell+2}2 m-4\binom{\ell+3}3$. The cumulative bounds [8,9] give
+\[
+ 4\binom{j+2}3\le E_{j-1},\qquad E_\ell\le M_{m,\ell}
+\]
+for $0\le j\le\ell<m/4-1$, using $E_{-1}=0$. If $j$ is the largest pair depth, then summing the new bound with $v_r\le m$ yields
+\[
+ (\ell+1-j)\binom m2
+ \le E_\ell-E_{j-1}+(M_{m,\ell}-M_{m,j-1})/2
+ \le \tfrac32M_{m,\ell}-\tfrac12M_{m,j-1}-4\binom{j+2}3.
+\]
+Take $\beta=1/2-1/\sqrt{12}$ and $\ell=\floor{\beta m}$ for large $m$. If $j>\ell$ there is nothing to prove. Otherwise dividing by $m^3$ and writing $x=j/m$ gives
+\[
+                     3x-3x^2-2x^3\ge 1/(2\sqrt3)-O(1/m).
+\]
+The derivative is at least $9/8$ on $[0,1/4]$.
+
+\claim{Every generic sample has a pair of plane depth at least $c m-O(1)$ with
+\[
+          3c-3c^2-2c^3=1/(2\sqrt3),\qquad
+                   0.1089596426<c<0.1089596427 .
+\]
+Section 6.4 of [7] obtains about $0.0981$ after optimizing its parameter.}
+
+An open halfspace containing a pair can be shallower than a plane through it. For example, place one point inside a tetrahedron near a vertex. These two sites can be isolated, but a plane through both must cut the opposite triangle.
+
+\sectionpage{26  /  THE OPTIMAL GAP}{Two samples separated by a plane}{separation}
+\claim{For a finite feasible instance of hitting open halfspaces in $\R^3$ with unit costs and integral optimum $1\le K\le12$, the fractional optimum $W$ satisfies $K/W<5.59$. In particular
+\[
+                   33/14\le g_1(\R^3)\le 5.59 .
+\]}
+For navigation, invert each candidate $w$ to $w/\norm{w}^2$. The condition for covering $p$ becomes a halfspace test. The greedy directions on page 19 are separated by $60^\circ$, so the three-dimensional kissing number [10] gives $K\le12$.
+
+\heading{Smoothing the fractional solution}
+Suppose $K/W\ge5.59$, so $K\ge6$ since $W\ge1$. Set $k=K-1$, $q=559/(100K)$. Move each boundary inward to make the finite tests strict without changing incidences. Divide the optimal weights by $W$ and spread each probability uniformly over a small ball around its site preserving all tests. This gives an absolutely continuous measure $\mu$. Every set of at most $k$ points from these balls misses a target of mass at least $1/W\ge q$.
+
+For $m=t+s\ge4$ independent draws, let $A_{t,s}$ be the probability of strictly separating the last $s$ from the first $t$ by a plane. After the first $k$ draws, choose a missed target. The probability that the next $s$ draws all lie in it gives $A_{k,s}\ge q^s$.
+
+\heading{All these probabilities are moments of one law}
+Let $X$ be the mass on the smaller side of the plane spanned by three independent draws. Put $b_{d,i}(x)=\binom di x^i(1-x)^{d-i}$, with invalid indices giving zero, and
+\[
+ \begin{aligned}
+ T_{m,r}(x)&=\binom m3\big(b_{m-3,r}(x)+b_{m-3,m-3-r}(x)\big),\\
+ P_{t,s}(x)&=\frac{4+T_{m,s-1}(x)+T_{m,s-2}(x)}{2\binom ms}.
+ \end{aligned}
+\]
+Then $A_{t,s}=\mathbb E P_{t,s}(X)$. To see this, partition the direction sphere by the top $s$ sites in projection. Every separated subset gives one convex spherical polygon. Its closure has no antipodal pair since the sample spans space. At a vertex three sites tie across the threshold, preceded by $s-1$ or $s-2$ sites. Four tied sites are excluded almost surely. Each vertex is trivalent, so Euler gives $2+V/2$ cells for $V$ vertices. Conditioning on each triple gives the expected $V$ as the expectation of the two $T$ terms, counting both orientations. Exchangeability gives the denominator $\binom ms$.
+
+\sectionpage{27  /  THE OPTIMAL GAP}{Using the interior points of the sample}{hullmoments}
+Let $h_m$ be the number of extreme sites among $m$ draws. Isolating a specified point is equivalent to its being extreme. Thus $\mathbb E h_m=m\mathbb E P_{m-1,1}(X)$. The two refinements on this page are needed only when $K=12$.
+
+\heading{The lower tail of the number of vertices}
+If $h_{12}\le11-i$, append any $i$ more draws. The original vertices together with the new draws miss a target of mass at least $q$. Its complement is convex, so it misses all $12+i$ draws. Testing against another $s$ independent draws gives
+\[
+                 q^s\Pr(h_{12}\le11-i)\le A_{12+i,s}.
+\]
+Take $s=8+i$ and sum over $i=0,\ldots,7$. Since $4\le h_{12}\le12$ almost surely, the sum of the probabilities equals $12-\mathbb E h_{12}$. Hence $\mathbb E L(X)\ge0$ for
+\[
+ L=12P_{11,1}-12+\sum_{i=0}^7 q^{-8-i}P_{12+i,8+i}.                 \tag{8}
+\]
+
+\heading{Restrictions on the triple moments}
+Return to the notation on pages 25--26 for an auxiliary sample of $m$ draws. Write $a_{m,r}=2(r+1)(m-r-2)$, so that $M_{m,r}=\sum_{j=0}^r a_{m,j}$. For $0\le2r\le m-4$ define
+\[
+ \begin{aligned}
+ U_{m,r}&=M_{m,r}-\sum_{j=0}^r T_{m,j},\\
+ D_{m,r}&=\frac{1}{a_{m,r}}\left(T_{m,r}-a_{m,r}
+                +2\sum_{j=0}^r\frac{U_{m,j}}{(j+1)(j+2)}\right).
+ \end{aligned}
+\]
+Both have nonnegative expectation. For $U$ this follows from the upper bound in [9] and $\mathbb E e_j=\mathbb E T_{m,j}(X)$. In fact the first $j+1$ ranks contain every site needed to retain the triples at levels at most $j$, since each member of a triple can rank first in the tie. Deleting all sites with $d_p>j$ preserves these triples and their shallow-side counts. At least $2j+4$ sites remain. Rotate a supporting plane around a hull edge until $j$ sites are above a triple, and take also the last $j+1$ sites. Applying [9] to the remaining sites yields
+\[
+         (j+1)(j+2)(m-v_j)\le M_{m,j}-E_j .
+\]
+Now (7) gives $(r+1)(r+2)+e_r/2\ge\sum_p(r+1-d_p)_+=\sum_{j=0}^r v_j$. Combining the inequalities and taking expectations proves the claim for $D$.
+
+\sectionpage{28  /  THE OPTIMAL GAP}{Seven exact polynomial certificates}{polys}
+Set $J_{k,s}=P_{k,s}/q^s-1$. The separation inequality gives $\mathbb E J_{k,s}(X)\ge0$. At $K=12$ use the additional polynomial
+\[
+ B=2725J_{11,6}+100L+173D_{38,5}+40D_{55,10}
+                              +830U_{55,21}/M_{55,21}.
+\]
+All coefficients in this combination are positive. Thus the corresponding row in the table must have nonnegative expectation for each possible $K$. In fact each polynomial is strictly negative everywhere on $[0,1]$.
+
+\begin{center}
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+$K$ & Polynomial & Degree used & Pieces & Upper bound\\
+\midrule
+6 & $J_{5,9}$ & 11 & 1 & $-0.826216$\\
+7 & $J_{6,10}$ & 13 & 1 & $-0.666122$\\
+8 & $J_{7,11}$ & 15 & 1 & $-0.335509$\\
+9 & $J_{8,5}$ & 10 & 2 & $-0.208450$\\
+10 & $J_{9,5}$ & 11 & 2 & $-0.057857$\\
+11 & $9J_{10,3}+16J_{10,7}$ & 14 & 4 & $-0.837110$\\
+12 & $B$ & 52 & 8 & $-12.292487$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Checking a whole interval with integer arithmetic}
+Use the Bernstein basis $b_{d,i}$. To raise the common degree to $D\ge d$, multiply by $(x+(1-x))^{D-d}$. The contribution of $b_{d,i}$ to the coefficient at $i+j$ becomes
+\[
+                    \binom di\binom{D-d}j\bigg/\binom{D}{i+j}.
+\]
+Clear denominators. To halve an interval, repeatedly average adjacent coefficients. Reading the first entries in order and the last entries in reverse order gives the two coefficient lists. This is also obtained by substituting $x/2$ and $(1+x)/2$. The Bernstein basis is nonnegative and sums to one on each rescaled interval, so the largest coefficient bounds the entire polynomial. The last column rounds these bounds upward.
+
+This proves the halfspace statement and hence the navigation bound. Pages 25--29 are detailed in Notes 61 and 63. Run \file{verify_plane_depth.py} for the local counts and \file{verify_halfspace_gap.py} for the polynomial certificate.
+
+{\small
+\refrow{[8]}{O. Aichholzer, J. García, D. Orden and P. Ramos, \href{https://arxiv.org/abs/0801.1036}{\emph{New results on lower bounds for the number of (at most k)-facets}}.}
+\refrow{[9]}{E. Welzl, \href{https://people.inf.ethz.ch/emo/PublFiles/EnterLeave_DCG25_01.orig.pdf}{\emph{Entering and leaving j-facets}}, Discrete Comput. Geom. 25, 2001.}
+\refrow{[10]}{O. R. Musin, \href{https://arxiv.org/abs/math/0410324}{\emph{The kissing problem in three dimensions}}.}}
+
+\sectionpage{29  /  CONSEQUENCES AND CHECKS}{Scope and reproducibility}{checks}
 \heading{What the sharp example settles}
-The seven-point construction makes the distance-ordered algorithm attain the factor six. Its integer and fractional optima coincide. Determining their worst possible ratio in dimension three remains a separate question. The small-value theorem rules out a gap greater than three for integer optima of size at most four.
+The seven-point construction makes the distance-ordered algorithm attain the factor six. Its integer and fractional optima coincide. Their worst possible ratio in dimension three lies between $33/14$ and $5.59$. The small-value theorem rules out a gap greater than three for integer optima of size at most four.
 
 \heading{Reproducing the calculations}
 The checks are in the repository's \file{experiments/} directory.
