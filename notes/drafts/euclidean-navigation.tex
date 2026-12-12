@@ -1,0 +1,693 @@
+% Compile from this directory with pdflatex. See build_reviews.py for the PDF edition.
+\input{research-style.tex}
+\begin{document}
+\front{Integrality gaps for Euclidean navigation}{Integrality gaps for\\Euclidean navigation}{Quadratic growth in dimension and a sharp greedy ratio in three dimensions}
+
+Given a finite set of sites in $\R^d$, a strictly navigable graph gives every source $s$ an outgoing neighbor strictly closer to each target $t\ne s$ than $s$ is. For a fixed source translated to zero, the remaining sites form a nonempty set $V$. Every site is both a candidate and a target. Selection of $u$ covers $v$ when
+\[
+                \Delta(u,v)=\norm v^2-\norm{u-v}^2
+                            =2u\cdot v-\norm u^2>0.
+\]
+Let $\OPT$ be the fewest candidates covering all targets, and $W$ the minimum of $\sum_u x_u$ subject to $0\le x_u\le1$ and $\sum_{u:\Delta(u,v)>0} x_u\ge1$ for each $v$. We study the supremum $g_1(\R^d)$ of $\OPT/W$.
+
+\claim{\textbf{Main result.} The worst single-source gap is $\Theta(d^2)$. On exactly $n\ge2$ sites, including the source, the worst gap is
+\[
+                         \Theta\big(\min\{d^2,\ln n\}\big).
+\]
+The same joint order holds for the directed and undirected full-graph covering LPs. The three lower bounds hold on a common integer sample with $O(\log n)$ bits per coordinate.}
+
+\heading{What drives the lower bound}
+A geometric embedding must account for the option of selecting the target sites themselves. We copy the entire query family within each of several separated groups. Missing one query then forces a purchase in every group. Pages 8--10 give a stronger construction in which the queries themselves encode the groups.
+
+\heading{What happens in low dimension}
+In $\R^3$ the greedy algorithm processing targets by increasing distance has worst-case ratio exactly 6 against both the fractional and integer optima. The upper bound is a finite integer calculation on directions. Seven integer sites attain the ratio. This improves the project interval for the optimal LP gap to $33/14\le g_1(\R^3)\le6$, with an all-size certificate for the lower bound in [1]. For $W<3/2$, three neighbors always suffice.
+
+For the covering model with no explicit budget, the worst degree of sum of squares needed for exact optimization is $\Theta_d(\sqrt n)$ in fixed dimension $d\ge2$. Adding a budget restores a constant bound.
+
+\sectionpage{01  /  THE TRANSFER}{Copy every query in every group}{copy}
+A hitting problem has rows $i\in[M]$ and nonempty queries $e\in\mathcal E$, each a subset of the rows. Write $\tau,\tau^*$ for its integral and fractional optima. Assume that distinct integer row vectors $u_i$ and distinct integer column vectors $w_e$ in dimension $r$ satisfy
+\[
+               u_i\cdot w_e\ge1\quad(i\in e),\qquad
+               u_i\cdot w_e\le-1\quad(i\notin e).
+\]
+The family is nonempty. Different columns may induce identical subsets.
+
+\claim{Given $g\ge\tau$ and $1\le b$ with $g\le4^b$, one can realize an instance on $M+g|\mathcal E|$ non-source sites of $\Z^{r+1+16b}$ with $\OPT=\tau$ and $W=\tau^*$.}
+
+\heading{Coordinates and all four types of comparison}
+Choose $g$ sign vectors $z_j\in\{-1,1\}^{16b}$ with pairwise inner products at most $7b$. A uniform sign vector has probability at most $\exp(-49b/32)$ of exceeding this threshold against any fixed word, by the exponential moment bound $(\cosh t)^{16b}\le e^{8bt^2}$ at $t=7/16$. Since $4^b e^{-49b/32}<1$, successive choices are possible. Set
+\[
+ \begin{aligned}
+ B&=1+2\max_i\norm{u_i}_1,& a_i&=(B,u_i),&v_e&=(0,B^2w_e),\\
+ A&=1+\max_{i,e}\{\norm{a_i}_1,\norm{v_e}_1\},&
+ L&=4A .
+ \end{aligned}
+\]
+Use row sites $p_i=(a_i,0)$ and query sites $q_{e,j}=(v_e,Lz_j)$. All are nonzero and distinct. Direct comparison gives
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Selected site & Target $p_h$ & Target $q_{f,l}$\\
+\midrule
+$p_i$ & Always covered & Covered exactly when $i\in f$\\
+$q_{e,j}$ & Never covered & Covered exactly when $j=l$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $2a_i\cdot a_h>3B^2/2$, $\norm{a_i}^2<5B^2/4$ and $2a_i\cdot v_f=2B^2u_i\cdot w_f$. A query site has squared norm at least $16bL^2$. Between different groups twice the inner product is at most $2A^2+14bL^2<16bL^2$. In one group it is at least $-2A^2+32bL^2>A^2+16bL^2$. All comparisons have nonzero integer margins.
+
+\sectionpage{02  /  THE TRANSFER}{The cost of a missed query}{optimality}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\x in {0/1,1/2,2/3,3/4} {
+  \node[draw=Ink,circle,inner sep=3pt,lab] (p\x) at (0,-.78*\y) {$p_{\x}$};
+}
+\foreach \x in {1,...,3}{
+ \draw[group] (2.2*\x+.45,.45) rectangle (2.2*\x+2.15,-2.8);
+ \node[lab] at (2.2*\x+1.3,.79) {Group \x};
+ \foreach \y/\e in {0/1,1/2,2/3,3/4}{
+   \node[lab] (q\x\e) at (2.2*\x+1.3,-.78*\y) {$q_{\e,\x}$};
+ }
+ \draw[Sea,thick,rounded corners=2pt] (2.2*\x+.62,-.49) rectangle (2.2*\x+1.98,-1.07);
+}
+\draw[arc] (p1.east)--(q11.west);
+\draw[arc] (p1.east)--(q13.west);
+\draw[arc] (p3.east)--(q14.west);
+\node[lab,align=left,anchor=west] at (9.25,-1.12) {Each outline marks\\the same query.\\A row solution missing\\it needs one selection\\in every group.};
+\end{tikzpicture}
+\end{center}
+
+\lead{Integral value} A hitting set using only row sites covers all targets, including the rows. If the row part of a solution misses $e$, each $q_{e,j}$ must be served from its own group. This costs at least $g\ge\tau$.
+
+\lead{Fractional value} The original fractional solution on row sites alone is feasible, since it has total weight at least one. Conversely take any feasible solution and let $y$ be the smallest total weight of a query group. If $y\ge1$, the total cost is at least $g$. Otherwise the constraints in a lightest group require at least $1-y$ from row sites on every original query. Divide the row weights by $1-y$, capping at one. The result is feasible for the original LP. The total cost is at least
+\[
+                        (1-y)\tau^*+gy\ge\tau^* .
+\]
+This proves exact preservation. One can always take $g=M$.
+
+\heading{A version using arbitrary spherical codes}
+If $g$ unit vectors in dimension $l$ have pairwise inner products strictly below $1/2$, they can replace the sign vectors at the cost of $l$ coordinates. Increase the common scale until its square times the smallest positive margin $1-2z_j\cdot z_k$ dominates $3A^2$. All four comparison types persist. Finitely many strict comparisons survive rational approximation and common clearing of denominators. This version improves the asymptotic constant. The explicit integer version above controls coordinate length in the joint result.
+
+\sectionpage{03  /  HIGH DIMENSION}{A large gap with a short sign factorization}{grid}
+Let $k\ge1$, $N=2^k$. In the integer grid $[0,N)^2$, labels are the aligned rectangles of width $2^i$ and height $2^{k-i}$ for $0\le i\le k$ whose two block numbers are even, counted from zero. There are $m=(k+3)N/4$ labels. Each grid cell queries all labels containing it. We use the dual rectangle construction of Pach and Tardos [2] and the product idea of Kupavskii, Mustafa and Pach [3].
+
+\heading{Routing around a chosen set}
+Given a set $S$ of labels, round the indices of each block down to even numbers to obtain its representative. Mark the block when its indices have equal parity if the representative is outside $S$, and opposite parity otherwise. At consecutive levels, exactly one input $(2a+e,b)$ and one output $(a,2b+f)$ are marked, where $e,f\in\{0,1\}$. Connect them. The $N/2$ resulting disjoint paths run through all levels. Horizontal blocks increase by inclusion and vertical ones decrease. The first column and last row specify a cell contained in exactly the blocks on that path. These cell queries partition the unselected labels, avoiding $S$.
+
+Take $h$ disjoint copies. A query chooses a cell independently in each and takes the union. With $M=hm$, retain queries containing at least $M/N$ labels. A choice of fewer than $M/2$ rows leaves a missed query of size greater than $M/N$, by choosing a largest avoiding cell in each copy. Giving each row weight $N/M$ is feasible. Thus
+\[
+                   \tau\ge M/2,\qquad \tau^*\le N,\qquad
+                   \tau/\tau^*\ge h(k+3)/8 .                     \tag{1}
+\]
+
+\heading{An integer sign test}
+Read the binary digits of $s$ in base four to obtain $X_s$. Set $D=4^k$. For a label $(i,a,b)$ take $U=4^i$, $V=4^{k-i}$, $X=X_{a2^i}$, $Y=X_{b2^{k-i}}$. The score on its own cell $(s,t)$ is
+\[
+        3D^2-9(D/U)^2(X_s-X)^2-9(D/V)^2(X_t-Y)^2 .
+\]
+The horizontal distance is below $U/3$ for a match and above $2U/3$ otherwise. The vertical rule is identical. Hence scores exceed $D^2$ on incidence and are below $-D^2$ otherwise. Expand the squares using a common 1 and the four coordinates $(X_s,X_s^2,X_t,X_t^2)$ per copy. The sign dimension is $4h+1$. Nonzero quadratic coefficients identify the copy and level, linear coefficients recover block numbers, and distinct cells give distinct columns. Every coordinate uses $O(k)$ bits.
+
+\sectionpage{04  /  HIGH DIMENSION}{Dimension and prescribed LP value}{dimension}
+\lead{An explicit bound} Take $h=k$ in (1). Then $M=k(k+3)2^k/4\le4^k$, as follows by induction for $k\ge2$ with the first two cases checked directly. Apply the transfer with $g=M$ and $b=k$. The dimension is $20k+2$. With at most $N^{2k}$ queries, the core of non-source sites has size
+\[
+                    n_0\le M(1+N^{2k})\le 2^{2k^2+2k+1}.          \tag{2}
+\]
+All its coordinates still use $O(k)$ bits. In particular
+\[
+                 g_1(\R^{20k+2})\ \ge\ k(k+3)/8 .
+\]
+Allowing extra zero coordinates gives $\Omega(d^2)$ in every sufficiently large dimension.
+
+\lead{Prescribing a budget} For $w\ge2$, restrict the supremum to $W\le w$. Take $h=\floor{d/25}$ and $k=\min(h,\floor{\log_2 w})$. For $h\ge1$ we have $M\le4^h$. Taking $b=h$ gives dimension $20h+2\le d$ and $W\le2^k\le w$. This yields the lower bound $\Omega(d\min\{d,\ln w\})$. Bounded small dimensions follow from a gap of one.
+
+\heading{Improving the asymptotic coefficient}
+Drop level zero and share one horizontal cell coordinate across all copies. Mark level zero with the unused representatives unselected. Every copy now has exactly the even starting columns. Combining paths with the same start gives $N/2$ queries partitioning all unselected labels. Thus with $M=h(k+1)N/4$ the argument of (1) gives a gap of at least $h(k+1)/8$. Sharing the horizontal features lowers the sign dimension to $2h+3$.
+
+Put $l=\floor{d/2}$ and $a=\tfrac12\ln(4/3)$. A uniform direction in dimension $l$ has inner product at least $1/2$ with a fixed direction with probability at most $e^{-a(l-1)}$. Indeed, using independent standard Gaussians $G_i$, this probability is
+\[
+ \Pr\left(G_1\ge\sqrt{\tfrac13\sum_{j=2}^l G_j^2}\right)
+ \le \mathbb E e^{-\sum_{j=2}^lG_j^2/6}=(3/4)^{(l-1)/2}.
+\]
+Greedy selection gives at least $\floor{e^{a(l-1)}}$ unit directions with pairwise inner products strictly below $1/2$. Take $h=\floor{(d-l-4)/2}$ and $k=\floor{(a(l-1)-3\ln d)/\ln2}$. For large $d$ this gives $M\le e^{a(l-1)}$. The spherical variant uses $2h+4+l\le d$ dimensions. Consequently
+\[
+               \liminf_{d\to\infty}\frac{g_1(\R^d)}{d^2}
+                  \ge\frac{\log_2(4/3)}{128}=0.00324248\ldots .
+\]
+
+\sectionpage{05  /  FULL GRAPHS}{Many sources sharing one hard core}{graph}
+In the directed LP each ordered pair has its own variable. In the undirected LP one variable is shared by the two orientations. At every source, for every other site considered as a target, the sum of the incident choices providing strict progress must be at least one.
+
+\heading{An elementary packing bound}
+Process potential neighbors by nondecreasing distance from a source and select every uncovered site. If $u$ is selected before $v$, then $2u\cdot v\le\norm u^2$ and $\norm u\le\norm v$. Their unit directions have inner product at most $1/2$. In dimension $D$ the open balls of radius $1/2$ about these directions are disjoint inside a ball of radius $3/2$. At most $3^D$ selections suffice. This argument works separately within an affine subspace containing the source.
+
+\heading{Preserving comparisons at exactly $n$ sites}
+Choose $k\ge1$ with $25k\le d$ and $48k^2\le\log_2 n$. Use the integer core from (2) and remove the original source. With $D_0=20k+5$,
+\[
+ \log_2((1+3^{D_0})n_0)\le 2k^2+2k+2+1.6(20k+5)\le48k^2.
+\]
+Thus $s=n-n_0\ge3^{D_0}n_0$. Add $s$ distinct sources of equal norm in three new orthogonal coordinates. In the cube $\{1,\ldots,H\}^3$ with $H=3s$ there are at most $3H^2$ squared norms, so some value $\rho^2$ occurs at least $s$ times. Scale the core by $2H$. For any new source the core comparison becomes
+\[
+                  (2H)^2\Delta(u,v)+\rho^2 .
+\]
+The original margin is a nonzero integer, and $\rho^2\le3H^2$. Thus all signs persist. Other sources are tied in distance to each core target and cannot serve it. Every added source requires $\tau$ distinct edges to the core. These $s\tau$ edges are distinct even without orientations.
+
+Each new source can pay at most $N$ fractionally for the core and $27$ integrally for the other sources. Each core source can serve everything for at most $3^{D_0}$. Total fractional cost is at most $s(N+28)$. Taking the maximum of opposite directions gives an undirected solution of no greater cost. Both graphs therefore have gap at least
+\[
+                     \frac{k(k+3)}8\frac{N}{N+28}.
+\]
+The specified-source gap is at least as large. Take $k=\floor{\min(d/25,\sqrt{(\log_2 n)/48})}$. For $k=0$ the desired order is bounded by an absolute constant and a line sample suffices. Coordinates use $O(\log n)$ bits. This argument uses exact distance ties among the new sources.
+
+\sectionpage{06  /  MATCHING UPPER BOUNDS}{Rounding by sampling halfspaces}{upper}
+Normalize an optimal fractional solution to a distribution. Each target is covered with probability at least $1/W$ per draw. With $\ceil{W\ln(2n)}$ independent draws the union bound gives a cover with positive probability. This proves $O(\ln n)$.
+
+\heading{An upper bound independent of $n$}
+Set $m=\ceil{128dW\log_2(2W)}$. If a first batch misses a target, choose one by a fixed order. In a second independent batch the number covering it has mean $\mu\ge m/W$ and variance at most $\mu$. Chebyshev's inequality gives probability at least $1/2$ of reaching $m/(2W)$.
+
+Condition instead on $2m$ draws and split them uniformly. Their coverage patterns as a function of a variable target $v$ are the cells cut by $2u\cdot v=\norm u^2$. Boundary patterns occur in full-dimensional cells, by moving the target slightly toward the origin. The number of patterns is at most $\sum_{i=0}^d\binom{2m}i\le(2em/d)^d$ by the hyperplane arrangement recursion. A fixed pattern of $l$ positions falls wholly in the second batch with probability at most $2^{-l}$. Hence the first failure probability is at most
+\[
+                 2(2em/d)^d\,2^{-m/(2W)}<1 .
+\]
+Indeed, for $a=\log_2(2W)\ge1$, one has $\log_2(2em/d)\le10+2a$ and $m/(2W)\ge64da$. Since $W\le3^d$, the gap is $O(d\log(2W))=O(d^2)$. This proves both joint orders by comparison with the lower bounds.
+
+The directed problem decomposes by source. An undirected fractional solution can be copied into both directions at twice the cost. Combine opposite orientations after rounding. The undirected upper bound loses at most a factor two.
+
+\heading{A more precise coefficient}
+Inverting only the candidates makes each target an affine halfspace. Apply (3) of the companion draft \emph{Strong nets for balls and halfspaces} at inverse threshold $W$. The kissing number bounds $W$. The Kabatiansky--Levenshtein estimate [4, Eq.~(2.6)] gives $\ln W\le ((1+x)\ln(1+x)-x\ln x+o(1))d$ with $x=1/\sqrt3-1/2$. The uniform error in the companion estimate contributes $O(d\ln(2d))$ to the gap. Thus
+\[
+             \limsup_{d\to\infty}\frac{g_1(\R^d)}{d^2}
+            \le \tfrac12((1+x)\ln(1+x)-x\ln x)=0.13911933\ldots .
+\]
+
+\sectionpage{07  /  SHARING COORDINATES}{Eight choices in each coordinate pair}{sectors}
+In this construction, the same pair of coordinates tests a vertical interval and distinguishes groups of query sites. We count the fraction of the possible groups that one selected query can cover. We no longer need a separate block of coordinates for spherical codes.
+
+Let $a=101/99$, $C_j=(a^j+a^{-j})/2$ and
+\[
+    C=\frac{4a^{29}}{1+C_{40}+C_{42}+C_{58}},
+       \qquad \alpha=\log_2 C=0.38702124\ldots .
+\]
+\claim{For positive integers $b,k$, write $n=2^k$, $N=8n$. If $Nbk\le C^b$, there is an integer instance in dimension $2b+3$ with
+\[
+         W\le N,\qquad \OPT\ge b(k+1)N/8 .
+\]
+In particular $\liminf_{d\to\infty}g_1(\R^d)/d^2\ge\alpha/32=0.01209441\ldots$.}
+
+\heading{Average over choices after seeing the selected labels}
+Let $E$ comprise the four quarter-turns of each of $(1,0)$ and $(20/29,21/29)$. For each $e\in E$ and uniform $f\in E$ the multiset of $29e\cdot f$ is
+\[
+                         29,-29,20,-20,21,-21,0,0 .
+\]
+For each of $b$ components and each direction $e\in E$ take an $n\times n$ binary table from page 4, dropping level zero. Its labels are blocks $R$ at levels $i=1,\ldots,k$ with both block numbers even. The total number of labels is $M=2b(k+1)n=b(k+1)N/4$. A query chooses one shared even horizontal cell index $s$ and a direction $e_j$ and vertical index $t_j$ in each component. It takes the labels containing $(s,t_j)$ in the corresponding tables. Include a query as a site only when it takes at least $M/N$ labels. Its size is at most $bk$.
+
+Fix any $A$ selected labels. In each table separately use the path partition. Its starting columns are exactly the even $s$, since level zero has no selected representative. Thus we can choose $t_{j,e}(s)$ so that the corresponding queries partition the unselected labels in that table, missing all selected ones.
+
+For fixed $s$ choose the $e_j$ independently and uniformly, taking $t_j=t_{j,e_j}(s)$. Let $Z_s$ be the number of labels in this query. Each unselected label is counted for one start and one direction in its component. Hence
+\[
+                \frac2n\sum_{s\ {\rm even}}\mathbb E Z_s
+                  =\frac{2(M-A)}N .                                \tag{S1}
+\]
+
+\sectionpage{08  /  SHARING COORDINATES}{The sites and their coverage tests}{sectorform}
+Put $D=8^k$, $\rho=1/(bD)$, $X_s=[s]_8/D$ and $y_t=\rho X_t$, reading the binary digits of $s$ as octal digits. Treat planar vectors as complex numbers in the formula
+\[
+ z(e,t)=e\,(1-y_t^2/2+\mathrm i y_t),\qquad
+ \norm{z(e,t)}^2=1+y_t^4/4,\qquad \norm{z(e,t)-e}<2\rho/7.
+\]
+For a block $R$ of level $i$ beginning at $(u,w)$ let $U_i=8^i/D$, $h_i=\rho\,8^{-i}$ and $\gamma_i=(h_i/U_i)^2$. The label and query sites are
+\[
+\begin{aligned}
+ P&=\big(\rho^{-1}(-1+h_i^2/4-\gamma_i X_u^2),\,
+       2\rho^{-1}\gamma_i X_u,-\rho^{-1}\gamma_i,\,
+          0,\ldots,z(e,w),\ldots,0\big),\\
+ Q&=B\big(\rho,\rho X_s,\rho X_s^2,z(e_1,t_1),\ldots,z(e_b,t_b)\big),
+              \qquad B=16b^4D^6 .
+\end{aligned}
+\]
+The nonzero planar pair in $P$ is at component $j$. The sites are distinct. Indeed, the direction neighborhoods are disjoint, the local second coordinate recovers the vertical index, and the quadratic and linear coefficients recover the level and horizontal block. Multiplying all coordinates by $116b^2D^5$ gives integers of $O(k+\log(2b))$ bits.
+
+\heading{Comparisons involving a label}
+Since $\rho\le1/8$, $h_i\le1/64$, $\gamma_i\le1/4096$ and $0\le X_s<1/7$, the point $\rho P$ is within $1/6$ of the negative first unit vector. Thus all labels cover one another. A query covers no label since $\norm Q\ge B\sqrt b>2\norm P$. For the opposite direction,
+\[
+ \frac{P\cdot Q}{B}
+     =z(e,w)\cdot z(e_j,t_j)-1+
+         h_i^2\left(\frac14-\left(\frac{X_s-X_u}{U_i}\right)^2\right).
+\]
+For different directions the first dot product is at most $21/29+4\rho/7+4\rho^2/49<4/5$. For equal directions,
+\[
+ z(e,w)\cdot z(e,t)-1=-\tfrac12(y_t-y_w)^2+y_t^2y_w^2/4,
+               \qquad y_t^2y_w^2/4<h_i^2/9604.
+\]
+The last estimate uses $h_i\ge1/(bD^2)$. For a matching horizontal block, $|X_s-X_u|<U_i/7$, and outside it this distance exceeds $6U_i/7$. The vertical inequalities for $|y_t-y_w|$ use $h_i$ in place of $U_i$. Both follow by summing the octal suffix.
+
+The score exceeds $h_i^2(1/4-1/49-1/98)>h_i^2/5$ for a match and is below $-h_i^2/10$ otherwise. Since $2Bh_i^2/5>2/\rho^2>\norm P^2$, the incidence test is exact.
+
+\sectionpage{09  /  SHARING COORDINATES}{What one selected query can do}{sectorcost}
+Fix a query site $Q'$ with directions $f_j$. Generate a random query $Q$ as on page 8, using its coordinates even if its size is below the threshold. Uniformly over all vertical indices,
+\[
+ \left|\frac{Q'\cdot Q}{B^2}-\sum_j f_j\cdot e_j\right|
+    \le b(4\rho/7+4\rho^2/49)+2\rho^2<1/D.
+\]
+Therefore $2Q'\cdot Q\ge\norm{Q'}^2$ requires $\sum_j f_j\cdot e_j>b/2-1/D$. Only the independent directions remain in this condition. Taking $\lambda=58\ln a$ gives
+\[
+ \mathbb E e^{\lambda f_j\cdot e_j}=(1+C_{40}+C_{42}+C_{58})/4 .
+\]
+The exponential moment bound on the required event is $e^{\lambda/D} C^{-b}<2C^{-b}$, since $a^{58}<4$ and $D\ge8$.
+
+\heading{Both kinds of selections}
+Suppose a solution takes $A$ labels and $J$ queries. Every query generated by the path partition misses the selected labels. When $Z_s\ge M/N$, one of the $J$ selected queries must cover it. Thus
+\[
+        \Pr[Z_s\ge M/N]\le 2J C^{-b},
+           \qquad \mathbb E Z_s\le M/N+2bkJ C^{-b}.
+\]
+Use (S1) to obtain $A+Nbk C^{-b}J\ge M/2$. By hypothesis the second coefficient is at most one. Giving each label weight $N/M$ covers all sites. This proves the finite bounds, even allowing ties between queries.
+
+\heading{The joint coefficient}
+For the single-source limit take $b=\floor{(d-3)/2}$ and $k=\floor{\alpha b-4\log_2 b}$. Then $Nbk\le 8C^b k/b^3\le C^b$ for all large $b$. For exactly $m$ sites, use the same $k$ rule with
+\[
+ b=\left\lfloor\min\{(d-6)/2,\sqrt{\log_2 m/\alpha}\}\right\rfloor .
+\]
+There are at most $M+(n/2)N^b$ core sites. The base-two logarithm of this count is at most $\alpha b^2-4b\log_2 b+O(b)$. This leaves room for the three-coordinate source construction on page 6, with at least $3^{2b+6}$ additional sources per core site. Its possible ties between queries have already been accounted for. The extra fractional cost of at most 28 per source is $o(N)$. All three gaps on the common sample are at least
+\[
+       (1-o(1))\min\{\alpha d^2/32,\,(\log_2 m)/8\},
+                           \qquad \min(d,m)\to\infty .
+\]
+
+\sectionpage{10  /  STRONGER RELAXATIONS}{Which moment constraints survive?}{hierarchy}
+We use the convention that $\mathrm{SA}_1$ is the basic LP. Level $\ell$ of Sherali--Adams multiplies each inequality by products of up to $\ell-1$ variables or complements and multilinearizes. The project relaxation $\mathrm{SDP}_1$ adds first moment positive semidefiniteness to $\mathrm{SA}_2$.
+
+In the construction $h=k$ let $a=\ceil{M/N}$. Each demand contains at least $a$ row choices. Set query variables to zero and use independent Bernoulli row variables with probability $\pi$. Use the moments of this actual product distribution.
+
+\lead{Conditioning} For $\ell\le a$ set $\pi=1/(a-\ell+1)$. Condition on any assignment to at most $\ell-1$ variables with positive probability. Every demand is already met or has at least $a-\ell+1$ independent choices left. The conditional expectation is at least one. This verifies all level-$\ell$ constraints. Actual moments are positive semidefinite, so $\ell=2$ works for $\mathrm{SDP}_1$ as well. The cost is $M/(a-\ell+1)$.
+
+\lead{Fixed degree sum of squares} For the Boolean constraints, box bounds and individual covering inequalities at degree $2t$, take $a\ge16t$ and $\pi=8t/a$. For a polynomial $f$ of degree at most $t-1$, write $f=\sum_{|S|<t}c_S\chi_S$ in the orthonormal basis
+\[
+                  \chi_S=\prod_{i\in S}\frac{X_i-\pi}{\sqrt{\pi(1-\pi)}}.
+\]
+Multiplication by $X_i$ on $\chi_S,\chi_{S\cup\{i\}}$, $i\notin S$, has diagonal entries $\pi,1-\pi$ and off-diagonal entries $\sqrt{\pi(1-\pi)}$. On a demand containing $m\ge a$ independent choices indexed by $I$ this gives
+\[
+ \mathbb E\!\left[f^2\sum_{i\in I} X_i\right]
+  \ge\big(m\pi-2\sqrt{m\pi(t-1)}\big)\mathbb E[f^2]\ge\mathbb E[f^2].
+\]
+For the cross terms, apply Cauchy--Schwarz, using
+$\sum_{i\in I,S\not\ni i}c_S^2\le m\sum_S c_S^2$ and
+$\sum_{i\in I,S\not\ni i}c_{S\cup\{i\}}^2\le(t-1)\sum_S c_S^2$.
+All other constraints hold for actual moments. Cost is at most $8tN$.
+
+For each new source use independent row choices. Edges covering other sources and all edges selected out of the core can be deterministic. Upon merging orientations each edge is deterministic or still an independent Bernoulli variable. Every unsatisfied deterministic demand retains at least $a$ independent choices. Thus both graph bounds and the single-source order hold for each fixed degree.
+
+\sectionpage{11  /  EXACTNESS OF THE RELAXATION}{The budget changes the degree}{rankmodel}
+This section addresses the constant-degree statement for the Euclidean case in [1]. Let $n$ now count the variables of a unit-cost cover instance. In the single-source problem it excludes the source. Write $S=\sum_i x_i$ and $g_e=\sum_{i\in e}x_i-1$ for a demand $e$.
+
+\claim{\textbf{Degree theorem.} In the optimization model below, an instance of integer optimum $k$ is exact by degree $O(\sqrt{nk})$. For Euclidean single-source cover in every fixed dimension $d\ge2$, the worst degree needed for the exact objective is $\Theta_d(\sqrt n)$. An explicit cardinality bound gives a different model.}
+
+We minimize $\widetilde{\mathbb E}S$ over normalized degree-$2t$ functionals with Boolean equations, nonnegative squares through degree $2t$, and $\widetilde{\mathbb E}(g f^2)\ge0$ for every original covering or box inequality $g$ and $\deg f\le t-1$. One may include the clause equations $\prod_{i\in e}(1-x_i)=0$ and their multiples within the degree bound. There is no separate constraint on $S$. See [5,6] for related rank bounds for a symmetric family of set cover instances.
+
+\heading{A distribution preserving any fractional solution}
+Take a rational optimal solution $x_i=a_i/D$, $D\ge2$, of value $W$. Make $m$ copies per choice. Each original demand now contains all copies of its original choices. Duplicate or weaker demands are harmless as long as the original ones are retained. Projecting back to labels preserves both optima.
+
+Choose $t$ distinct positive integers $q_j$, $0\le j<t$, and let $m\ge\max(D\max q_j,2t+1)$. Write
+\[
+ \lambda_j=\prod_{i\ne j}\frac{q_i}{q_i-q_j},\quad L=\sum_j|\lambda_j|,
+ \quad b_j=\frac{L|\lambda_j|}{Dq_j-1},\quad P_0=(1+\textstyle\sum_j b_j)^{-1}.
+\]
+Take the empty assignment with probability $P_0$. With probability $P_0b_j$, choose exactly $a_i q_j$ copies uniformly in each group $i$, independently across groups.
+
+For $\deg f\le t-1$, its conditional mean at node $j$ has the form $F(q_j)$ where $\deg F\le t-1$ and $F(0)=f(0)$. A multilinear monomial using $h_i$ copies in each group has conditional mean $\prod_i (a_i q_j)_{\underline{h_i}}/(m)_{\underline{h_i}}$ in falling factorial notation. Each demand receives at least $Dq_j$ at node $j$. Jensen and interpolation at zero give
+\[
+ \mathbb E[g_e f^2]/P_0\ge -f(0)^2+L\sum_j|\lambda_j| F(q_j)^2
+               \ge -f(0)^2+\left(\sum_j\lambda_j F(q_j)\right)^2=0.
+\]
+
+\sectionpage{12  /  EXACTNESS OF THE RELAXATION}{Two planar counterexamples}{ranklower}
+All Boolean and moment conditions hold for an actual distribution. Every clause has degree above the truncation. The expected objective is
+\[
+                  W P_0\sum_j D q_j b_j
+                       =W\big(1+P_0(L^2-1)\big)\le W L^2 .        \tag{3}
+\]
+Take $q_j=1+Bj^2$ for a positive integer $B$. With $u=t-1$, factoring $i^2-j^2$ in the interpolation products yields
+\[
+ |\lambda_0|\le e^{2/B},\qquad
+ |\lambda_j|\le\frac{e^{2/B}}{Bj^2}\frac{2(u!)^2}{(u-j)!(u+j)!}
+    \quad(j\ge1),\qquad L\le e^{6/B}.
+\]
+Here $\sum_{j\ge1}1/j^2\le2$ and $(u!)^2\le (u-j)!(u+j)!$.
+
+Euclidean copies are realized along each original ray at distinct multiples $\alpha p_i$ with $\alpha\ge1$ close to one, including $\alpha=1$. All strict positive comparisons persist. If $2p_i\cdot p_j\le\norm{p_i}^2$, then $2p_i\cdot p_j\le\alpha\norm{p_i}^2$. Thus the retained original target $p_j$ has exactly its old neighborhood of choices, with every copy included. Other targets can have weaker demands. Taking $B$ large in (3) shows that the supremal degree-$2t$ gap equals $g_1(\R^d)$ for every fixed $t$ and $d$.
+
+\heading{Integer sites with a square-root degree obstruction}
+Use the seven sites in cyclic order
+\[
+         (10,0),\ (6,8),\ (-2,10),\ (-9,4),\ (-9,-4),\ (-2,-10),\ (6,-8).
+\]
+Each covers itself and its two neighbors, with no equality. Split $n$ points evenly into seven groups of sizes $m_i\in\{m,m+1\}$, $m=\floor{n/7}$. Place copy $j$ of $p_i$ at $H p_i+(j,0)$, $1\le j\le m_i$, with $H=100(m+1)$. The change in a comparison is at most $60H(m+1)+3(m+1)^2<H^2$. All signs persist. Two choices cover at most six groups. Groups $0,2,4$ suffice. Summing the seven constraints and using uniform group weights gives $W=7/3$.
+
+Take $D=3,a_i=1,B=64$. It suffices that $m\ge1+64(t-1)^2$, since the node sizes fit and $3m>2t$. By (3), the feasible cost is at most $(7/3)e^{12/64}<3$. This proves the lower degree bound. Smaller examples follow from other node choices.
+\begin{center}
+\small
+\begin{tabular}{@{}rrll@{}}
+\toprule
+Degree & Sites & Nodes & Feasible cost\\
+\midrule
+6 & 336 & $1,15,48$ & $419895/141059<3$\\
+12 & 1,820 & $1,25,91,170,236,260$ & $<2.956$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\sectionpage{13  /  EXACTNESS OF THE RELAXATION}{A certificate for unit-cost covers}{rankupper}
+Work modulo $x_i^2=x_i$. Write $X_I=\prod_{i\in I}x_i$ and $\binom sj=s_{\underline j}/j!$. Suppose the minimum cover size is $1\le k<n$. For $|I|=j<k$ choose a demand $e$ missed by $I$. The identity
+\[
+    X_I(S-j-1)=X_I g_e+\sum_{i\notin I\cup e} X_{I\cup\{i\}}
+\]
+expresses the left side by allowed terms since every $X_I$ is its own square. Summing over $I$ of size $j$ gives $G_j(S)=\binom Sj(S-j-1)\ge0$ in the relaxation. After multiplying by $q(S)^2$, level $j+\deg q+1$ suffices.
+
+\heading{A polynomial small beyond the first few integers}
+Let $\mathcal A$ contain the powers of two from 1 through $k$, and $k$ itself, without repetitions. With $T_m(\cos\theta)=\cos(m\theta)$ use
+\[
+ \begin{aligned}
+  m_a&=\ceil{2\sqrt{n/a}},& p_a&=\ceil{4a(1+\log_2(k/a))},\\
+  B_a(z)&=\frac{1-T_{m_a}(1-2z/n)}{2m_a^2 z/n},&
+  F(z)&=\prod_{a\in\mathcal A}B_a(z)^{p_a}.
+ \end{aligned}
+\]
+Each $B_a$ is a polynomial with value one at zero. For $0<z\le n$ and $\cos\theta=1-2z/n$ it equals $(\sin(m_a\theta/2)/(m_a\sin(\theta/2)))^2$. Hence $0\le B_a(z)\le\min(1,a/(4z))$. The degree $D_0$ of $F$ is at most $\sum_a 10\sqrt{na}(1+\log_2(k/a))=O(\sqrt{nk})$ by the convergence of $\sum_{i\ge0}(i+2)2^{-i/2}$.
+
+\heading{Correcting the value at each low integer}
+For $j<k$, put $h=k-j$ and define
+\[
+ q_j(s)=\sqrt h\,F(s-j)\prod_{b=1}^h\frac{b-(s-j)}b,\qquad
+ R(s)=s-k-\sum_{j<k}q_j(s)^2 G_j(s).
+\]
+At an integer $s<k$, $s\ge0$, the only nonzero summand is the one with $j=s$ and its value is $s-k$. At $s=k$ all multipliers vanish. Thus $R$ vanishes on $0,\ldots,k$.
+
+For $k<s\le n$ put $z=s-j>h$. The absolute value of the product in $q_j$ is $(z-h)\binom zh/z$. Using $(z-1)(z-h)\le z^2$ gives
+\[
+       \frac{q_j(s)^2G_j(s)}{s-k}
+           \le h\binom zh^{\!2}\binom{j+z}j F(z)^2 .                 \tag{4}
+\]
+We bound (4) by $1/k$ in both ranges of $z$ on the next page.
+
+\sectionpage{14  /  EXACTNESS OF THE RELAXATION}{From one variable to Boolean squares}{rankfinish}
+For $z<k$ take dyadic $a\le z<2a$. Then $\binom zh\le4^a$ and $\binom{j+z}j\le \binom{k+2a}{2a}\le (3ek/(2a))^{2a}$. Using the factor at $a$ bounds (4) by
+\[
+ k\big(512(k/a)^2\big)^a16^{-p_a}
+        \le k\big(2^{-7}(a/k)^{14}\big)^a\le \frac{a^2}{k\,128^a}<\frac1k.
+\]
+For $z\ge k$ set $u=z/k$. We have $\binom zh\le(eu)^k$ and $\binom{j+z}j\le(2eu)^k$ by $m!\ge(m/e)^m$ and monotonicity of $(ez/m)^m$ up to $m=z$. Since $p_k=4k$, (4) is at most $k(64u^3)^k(4u)^{-8k}\le k\,2^{-10k}<1/k$. Summing proves $R\ge0$ on $[k,n]$.
+
+\heading{An exact sum of squares}
+Write $R(s)=s_{\underline k}P(s)$. Then $P\ge0$ on $[k,n]$. Factor over the reals to express $P$ as a sum of terms $H(s)^2(s-k)^\alpha(n-s)^\beta$ with $\alpha,\beta\in\{0,1\}$ and each degree at most $\deg P$. Indeed interior roots have even multiplicity, nonreal pairs yield a square plus a positive constant, and each remaining real linear factor can be signed to equal an endpoint factor plus a nonnegative constant. Absorb even powers into squares.
+
+Now $S_{\underline k}=k!\sum_{|I|=k}X_I$. Beside $X_I$, the factors $S-k$ and $n-S$ become $\sum_{i\notin I}x_i$ and $\sum_{i\notin I}(1-x_i)$. Every product of literals is its own square. Since $\deg R\le2D_0+2k+1$, the resulting square roots have degree at most
+\[
+ k+\alpha+\beta+\floor{(2D_0+k+1-\alpha-\beta)/2}\le D_0+2k+1.
+\]
+Together with the $q_j^2G_j$ terms this certifies $S-k\ge0$ at level $O(\sqrt{nk})$. If $k=n$, each choice is required by a singleton demand. The packing bound $k\le3^d$ completes the fixed-dimensional result.
+
+\heading{Adding an explicit bound}
+If no cover of size $K$ exists, add $K-S\ge0$ with $0\le K<k$. Its localization and the first identity on the preceding page force $\widetilde{\mathbb E}X_I=0$ for $|I|=K$ at level $K+1$. Descend to the empty set using $\widetilde{\mathbb E}X_I\le\sum_{i\notin I}\widetilde{\mathbb E}X_{I\cup\{i\}}$ on every missed selection. This contradicts normalization.
+
+For optimization add $S\le B$ with $B\ge k$ an integer. Level $B+2$ forces all moments at sizes $B+1$ to vanish by localization. Cauchy--Schwarz then kills moments through size $2B+1$ above $B$. Thus expectations through degree $2B+1$ depend only on values on sets of size at most $B$, by subset inversion. On these sets the degree-$B$ polynomials $\sum_{J\supseteq I,\,|J|\le B}(-1)^{|J|-|I|}X_J$ are exact indicators. The expectations of their squares are nonnegative and sum to one. Localizing the demands with each indicator forces zero mass on every noncover. Hence the objective is exact.
+
+\sectionpage{15  /  EXACTNESS OF THE RELAXATION}{The two parameters of set cover}{symmetric}
+Return to general unit-cost set cover on $n$ variables. Let $R(n,k)$ be the maximum first exact level of the unbudgeted optimization relaxation among instances with integer optimum $k$. As before, the level is half the total degree.
+
+\claim{For $2\le k\le n$,
+\[
+ R(n,k)=\Theta\left(\min\{\sqrt{nk},\,n-k+1\}\right).
+\]
+At $k=1$ level one is exact. These statements hold with or without the additional Boolean clause equalities. The symmetric instance $\mathcal S(n,k)$ consisting of all $(n-k+1)$-subsets attains the worst rank.}
+
+\heading{Why the symmetric instance suffices}
+For each $(k-1)$-set $B$ there is some original demand $e$ disjoint from $B$. The symmetric constraint on $[n]\setminus B$ follows by adding the lower bounds on $x_i$ for $i\notin B\cup e$ to the constraint on $e$. This works for every localizing square. The corresponding clause equality is a multiple of the original one within the same degree limit. Hence a feasible functional for the original instance works for the symmetric one. Both have integer optimum $k$. The case $k=2$ is the instance studied in [5,6].
+
+\heading{The other upper bound}
+Pages 14--15 prove $R=O(\sqrt{nk})$. To see the second bound let $r=n-k$, $y_i=1-x_i$ and $Y_A=\prod_{i\in A} y_i$. Every $(r+1)$-set $T$ contains a demand $e$. At level $r+2$, localize by $Y_T^2$ to obtain $\widetilde{\mathbb E}Y_T=0$ since $Y_T^2g_e=-Y_T$ and $Y_T^2=Y_T$ on the cube. Cauchy--Schwarz gives the same conclusion for every $Y_A$ of degree between $r+1$ and $2r$. For $|I|\le r$ put
+\[
+        D_I=\sum_{I\subseteq A,\ |A|\le r}(-1)^{|A|-|I|}Y_A .
+\]
+On supports of $y$ of size at most $r$ this is the indicator of support $I$. Hence the multilinear reduction of $D_I^2-D_I$ has no coefficients of degrees at most $r$, by substituting these supports in increasing order. The other coefficients have zero expectation. Thus $\widetilde{\mathbb E}D_I=\widetilde{\mathbb E}D_I^2\ge0$. By inclusion--exclusion,
+\[
+             \sum_I D_I=1,\qquad \sum_I |I|D_I=\sum_i y_i
+\]
+for $r\ge1$. Consequently $\widetilde{\mathbb E}S\ge n-r=k$. For $r=0$, singleton constraints suffice.
+
+\sectionpage{16  /  EXACTNESS OF THE RELAXATION}{Extending a uniform small set}{extend}
+Take $0\le l<k$, distinct integer nodes $k<s_j\le n$ with $t$ nodes in total, and
+\[
+ \lambda_j=\prod_{i\ne j}\frac{s_i-l}{s_i-s_j},
+ \qquad r_j\ge\sqrt{\frac{\binom{k-1}l}{\binom{s_j}l}},
+ \qquad L=\sum_j|\lambda_j|r_j .
+\]
+\claim{If $L^2<k-l$ and $2t<n-k+1$, the level-$t$ relaxation of $\mathcal S(n,k)$ has value strictly below $k$.}
+
+Let $\mathbb E_s$ denote expectation under a uniform $s$-subset of $[n]$. Use the true distribution with unnormalized mass one at size $l$ and mass
+\[
+                b_j=\frac{L|\lambda_j|r_j}{s_j-k}
+\]
+at size $s_j$, uniform within each size. Only the small sets can violate a demand. The unnormalized mean of $S-k$ is $l-k+\sum_j b_j(s_j-k)=l-k+L^2<0$.
+
+Fix a demand $e=[n]\setminus B$ where $|B|=k-1$, and $\deg f\le t-1$. For each $l$-set $I\subseteq B$, let $F_I(s)$ be the conditional mean of $f$ on a uniform $s$-set containing $I$. A multilinear monomial with $h$ indices outside $I$ has conditional mean $(s-l)_{\underline h}/(n-l)_{\underline h}$. Thus $F_I$ has degree at most $t-1$ and interpolation gives
+\[
+                        f(I)=\sum_j\lambda_j F_I(s_j).
+\]
+On this vector space use squared norm $\|v\|^2=\sum_I v_I^2/\binom nl$, normalizing by the number of \emph{all} $l$-sets. Conditional Jensen and double counting at $s=s_j$ give
+\[
+ \|F(s)\|^2\le
+     \frac{\sum_{|J|=s}\binom{|J\cap B|}{l}f(J)^2}
+          {\binom nl\binom{n-l}{s-l}}
+         \le \frac{\binom{k-1}l}{\binom sl}\,\mathbb E_s f^2.
+\]
+By the triangle and weighted Cauchy--Schwarz inequalities,
+\[
+   \frac{\sum_{I\subseteq B,\ |I|=l} f(I)^2}{\binom nl}
+    \le\left(\sum_j|\lambda_j|r_j\sqrt{\mathbb E_{s_j} f^2}\right)^2
+    \le L\sum_j|\lambda_j|r_j\,\mathbb E_{s_j} f^2 .
+\]
+The left bounds all negative contributions to $g_e f^2$ at size $l$. At size $s_j$, $g_e\ge s_j-k$, so the right is at most the positive contribution. All other constraints hold by the true distribution or the degree cutoff for the clauses. Normalize to conclude.
+
+\sectionpage{17  /  EXACTNESS OF THE RELAXATION}{Choosing the high layers}{nodes}
+For $k\ge64$, $n\ge512k$, take
+\[
+ l=\floor{k/2},\quad m=\ceil{k/32},\quad
+ A=2^{16}/k,\quad b=\floor{\sqrt{(n-l)/A}},
+ \qquad m\le j\le b,
+\]
+\[
+               s_j=l+\floor{A j^2},\qquad r_j=(m/(8j))^l .
+\]
+We have $Am\ge2048$, $s_m\ge64k$, and $s_j\ge A j^2$. Thus $\binom{k-1}l/\binom{s_j}l\le(k/s_j)^l\le r_j^2$. The number $t=b-m+1$ is between $\sqrt{nk}/1024$ and $\sqrt{nk}/256$. In particular $2t<n-k+1$.
+
+Without rounding and starting at one, the product for $|\lambda_j|$ equals
+\[
+  \prod_{1\le i\le b,\ i\ne j}\frac{i^2}{|i^2-j^2|}
+           =\frac{2(b!)^2}{(b-j)!(b+j)!}\le2 .
+\]
+Removing $i<m$ costs at most $j^{2(m-1)}/((m-1)!)^2\le(ej/m)^{2m}$ by the factorial bound and monotonicity of $(ej/x)^x$ for $x\le j$. Rounding the numerators down only helps. The denominator loss is at most
+\[
+ \exp\left(\frac2A\sum_{i\ge m,\ i\ne j}\frac1{|i^2-j^2|}\right)
+   \le\exp\left(\frac{4(1+\ln(2j))}{Aj}\right)\le 2j.
+\]
+Indeed the sum below $j$ is at most $H_{j-1}/j$, and the sum above it equals $H_{2j}/(2j)$ by partial fractions, with $H_s$ the harmonic number. Thus $|\lambda_j|\le4j(ej/m)^{2m}$. Since $l\ge8m$ and $m\ge2$, integral comparison gives
+\[
+ L\le4e^{2m}8^{-l}\sum_{j=m}^\infty j(m/j)^{l-2m}
+        \le8m^2e^{2m}8^{-l}<1 .
+\]
+This proves the lower bound in this regime.
+
+For $2\le k<64$ and $n\ge512k$, take $l=0$, $r_j=1$, $s_j=(k+1)(1+128j^2)$ for $0\le j<\floor{\sqrt{n/(128(k+1))}}$. The product estimate on page 13 gives $L\le e^{6/128}$, so $L^2<2$. This yields $\Omega(\sqrt{nk})$ for these bounded $k$.
+
+For $n<512k$ write $r=n-k$. If $r<1024$ the trivial lower bound one suffices. Otherwise take $k'=\floor{r/512}$, $n'=r+k'$. Apply the preceding construction to $\mathcal S(n',k')$ and set the remaining $k-k'$ variables to one. Each demand either contains a fixed one or belongs to the smaller system. This preserves feasibility at the same level and a strict objective gap, giving the required $\Omega(r+1)$.
+
+\sectionpage{18  /  THREE DIMENSIONS}{A local bound for distance-ordered greedy}{charge}
+Let $G$ be the set selected in order of increasing distance. For distinct $p,q\in G$ the earlier choice did not cover the later, so
+\[
+             2p\cdot q\le\min(\norm p^2,\norm q^2).                \tag{5}
+\]
+Their directions are separated by at least $60^\circ$. We prove that each candidate covers at most six members of $G$. Placing dual weight $1/6$ on every selected target then proves $|G|\le6W$.
+
+For a given candidate $w$, let $h$ be the first selected point covering it, possibly $w$ itself. Then $\norm h\le\norm w$. Any earlier selected point covered by $w$ would also cover $w$, contradicting this choice. Every later selected point $p$ covered by $w$ satisfies
+\[
+         \norm p\ge\norm h,\quad 2w\cdot p>\norm w^2,\quad
+                                     2h\cdot p\le\norm h^2 .
+\]
+If $h,w$ are collinear, they point the same way and no such $p$ exists. Otherwise take the first axis along $w$ and the second toward the transverse component of $h$. Write $p=(X,Y,Z)$.
+
+\heading{When the first choice and the candidate cover each other}
+Scale so that $\norm h=1$. Then $w=(L,0,0)$, $L\ge1$, and $h=(a,\sqrt{1-a^2},0)$ with $a>L/2$. We obtain
+\[
+       X>L/2,\qquad Y\le\frac{1/2-aX}{\sqrt{1-a^2}}
+                         \le\frac{1-X}{\sqrt3},\qquad \norm p\ge1 .
+\]
+The derivative of the middle expression in $a$ has the sign of $a/2-X<0$. Since $w$ also covers $h$, it suffices to exclude six later points.
+
+\heading{When only the first choice covers the candidate}
+Scale so that $\norm w=1$, and put $h=(a,\sqrt{l^2-a^2},0)$, $l\le1$. We have $a>l^2/2$ and $X>1/2$. The same derivative test gives
+\[
+ Y\le\frac{l^2/2-aX}{\sqrt{l^2-a^2}}\le
+          \frac{l(1-X)}{\sqrt{4-l^2}}\le\max\{0,(1-X)/\sqrt3\}.
+\]
+In particular $X+\sqrt3Y\le1$ whenever $Y>0$. This time it suffices to exclude seven later points. The next page gives a finite covering of the continuous parameter space in both cases.
+
+\sectionpage{19  /  THREE DIMENSIONS}{A finite certificate and a sharp example}{gridtest}
+Write $p=u/(2s)$ with $s>0$, where $u=(x,y,z)$ lies on the surface of $[-16,16]^3$. Similarly write $q=v/(2t)$. In both cases $s<x$. In the mutual case $2s\le\norm u$ and $2s\ge x+\sqrt3y$. In the one-way case the latter is required only for $y>0$. Equation (5) implies
+\[
+ 2u\cdot v\le\norm u\norm v,\qquad
+ 2(u\cdot v)s\le\norm u^2 t,\qquad
+ 2(u\cdot v)t\le\norm v^2 s .                                      \tag{6}
+\]
+
+Divide each cube face into closed squares of side 8. One square cannot contain two selected directions. The distance between their cube representatives would be at least 16 by the angular condition. For square $A$ bound $2000s$ below by $L_A=0$ and above by $H_A=2000\max_A x$. In the mutual case also impose $H_A\le\ceil{1000\max_A\norm u}$. When the lower inequality involving $y$ applies everywhere, raise $L_A$ to at least $1000\min_A x+c\min_A y$, with $c=1700$ for nonnegative minimum $y$, otherwise $1800$.
+
+Discard impossibilities. On a pair of squares $A,B$, test the first inequality of (6) by sign and squaring. In the second replace $s,t$ by $L_A,H_B$ respectively, and similarly in the third. Each inequality must pass on some pair of corners. Indeed the left side minus the right is separately concave in each argument. If all corner pairs fail, the relaxed inequality fails over the whole product, and the dot product is positive. Outward bounds then preserve the contradiction.
+
+Choose all pairwise compatible initial squares, one per desired point. Repeatedly replace each by one of its four children, testing compatibility at each step. Any actual tuple has a surviving refinement. The verification counts are
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Case & Required & Side 8 & Side 4 & Side 2 & Side 1\\
+\midrule
+Mutual & 6 &127,594&400,357&18,586&\textbf{0}\\
+One-way &7&427,976&275,262&7,754&\textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus each candidate covers at most six greedy choices.
+
+\lead{Sharpness} Take $w=(11,18,0)$ and the six points
+\[
+             (21,0,0),\quad(10,39,0),\quad(9,7,\pm38),\quad(-22,26,\pm21).
+\]
+The margins of $w$ against them are $17,1179,5,5,7,7$. The first point is shortest and covers $w$. Between distinct members of the six all margins are at most $-10$. Hence greedy takes all six, while $w$ alone gives $\OPT=W=1$.
+
+\sectionpage{20  /  SMALL FRACTIONAL VALUES}{A volume obstruction from a simplex}{volume}
+\claim{\textbf{Small-value theorem.} In any dimension $d\ge2$, if $W<d/(d-1)$ then $\OPT\le d$. In particular, three choices suffice in $\R^3$ whenever $W<3/2$.}
+
+Invert every point, as both a candidate and a target, by $p\mapsto p/\norm p^2$. With the new site set denoted by $V$, selection of $y$ covers $u$ exactly when $2y\cdot u>\norm u^2$. Each demand has probability greater than $(d-1)/d$ under the normalized optimal weights. Thus every collection of at most $d$ demands has a common covering site.
+
+Suppose $0\in\conv V$. A minimal subset containing the origin in its hull has exactly $d+1$ members, by Carathéodory and the common covering property. Choose a maximum volume simplex containing the origin in its interior, with vertices $u_i\in V$. Write
+\[
+ \sum_i\lambda_i u_i=0,\qquad \sum_i\lambda_i=1,\quad \lambda_i>0,
+ \qquad C=\sum_i\lambda_i u_i u_i^{\mathsf T},\qquad R=\operatorname{tr} C .
+\]
+The matrix $C$ is positive definite. Use the affine coordinates
+\[
+                   b_i(z)=\lambda_i(\norm{u_i}^2-2u_i\cdot z)/R .
+\]
+Their sum is one and the map is bijective onto that affine hyperplane because the vertices span. Thus $K=\{z:b_i(z)\ge0\ \forall i\}$ is a simplex about zero with vertices $z_i$ corresponding to the unit coordinate vectors. Multiplying the defining equations by $u_j$ and summing gives
+\[
+ C z_i=\tfrac12\sum_j\lambda_j\norm{u_j}^2u_j-\tfrac R2u_i.
+\]
+The ratio of the volume of $K$ to that of the original simplex is $(R/2)^d/\det C\ge(d/2)^d\ge1$ by the arithmetic and geometric mean inequality on the eigenvalues.
+
+For each $i$ choose $y_i\in V$ covering all $u_j$ with $j\ne i$. The matrix $B_{ij}=b_j(y_i)$ has strictly negative off-diagonal entries and row sums one. For $Bx\ge0$ and $x_i$ minimal,
+\[
+             0\le(Bx)_i=x_i+\sum_{j\ne i}B_{ij}(x_j-x_i)\le x_i.
+\]
+Applying this to both signs of a kernel vector proves invertibility. Applying it to $Bx=e_j$ gives a strictly positive solution, since a zero minimum would force $x=0$. Thus $B^{-1}$ is positive with row sums one. Each $z_i$ lies strictly inside the simplex of the $y_i$. This contradicts maximum volume.
+
+\heading{Converting a common point to at most $d$ choices}
+We have proved $0\notin\conv V$. Strict separation and scaling provide a point common to all $H_u=\{y:2y\cdot u>\norm u^2\}$. Add $\conv V$ to these halfspaces. Every $d+1$ sets intersect, since any subfamily using the hull contains at most $d$ demands. Helly's theorem now gives a common point in the hull. Scale it outward along the ray from the origin until it reaches the boundary. All strict halfspace tests persist. A boundary point is a convex combination of at most $d$ sites, and each halfspace contains at least one of them. The same conclusion is immediate for a lower-dimensional hull. This proves the small-value theorem.
+
+\sectionpage{21  /  THREE DIMENSIONS}{A certificate for every cluster size}{lower}
+The lower endpoint $33/14$ in [1] uses the planar construction of Edelsbrunner, Garber, Saghafian and Welzl [7]. Here is a version with one family of integer dual weights valid at all sizes. A few extra disks prevent mixed pairs from covering every site.
+
+\claim{For each $m\ge1$, at most $82m+380$ non-source sites in $\R^3$ suffice to achieve $\OPT=3$ and $W=28m/(22m-1)$. The resulting ratios tend to $33/14$.}
+
+\heading{Finite input to the construction}
+Translate the 28 sites in Table 3 of [7] horizontally by $42\cdot10^{12}$, writing them as $p_i$ in order from zero. The certificate in \file{verify_egsw28_all_m.py} specifies a normal $v_i$ at each point and 54 ordered pairs $(i,j)$, each for a different unordered pair. It checks these properties by rational arithmetic.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item For every other pair a disk contains both endpoints and at most six sites in total. For each $i$ two probe disks containing $p_i$ have centers on opposite sides of the vertical axis, each with at most four sites inside.
+\item For each ordered pair $e=(i,j)$ a circle through $p_i$ has center on $p_i+\R v_i$. It encloses exactly six other labels $J_e$, including $j$.
+\item Centers avoid the vertical axis. Only the stated tangencies are on boundaries. No closed disk used here contains all of labels $0,1,4$.
+\end{itemize}
+For the ordinary disks, search a perpendicular bisector or, for probes, the vertical axis. Squared-distance differences are affine in the line parameter. Test the intervals between zeros and enlarge the radius slightly. Move centers off the axis using the strict margins. For a tangent disk start at $p_i+v_i\norm{p_j-p_i}^2/(2v_i\cdot(p_j-p_i))$ with both sites on the boundary. Move slightly farther along that ray, keeping $p_i$ on the circle and bringing $p_j$ inside.
+
+\heading{Only one disk per copy for each ordered pair}
+Put $p_{i,a}=p_i+a\eta w_i/m$ for $0\le a<m$, with $w_i$ perpendicular to $v_i$ and $\norm{w_i}_\infty=1$. For each $e=(i,j)$ translate the center by $a\eta w_i/m$ and increase the squared radius by $\eta^2/(2m^2)$. The original tangency excludes every other member of cluster $i$. The disk takes precisely $p_{i,a}$ and all six clusters in $J_e$. Leave the other disks unchanged. A single small rational $\eta>0$ works for every $m$ since all other signs have fixed margins. Every pair of sites now shares a disk. There are $324+56+54m$ disks.
+
+\sectionpage{22  /  THREE DIMENSIONS}{A planar test and its dual weights}{dual}
+For a planar site $p$ and a disk of center $c$ and squared radius $r^2$, use $M=\operatorname{diag}(1/L,1)$ and the following sites, with source zero.
+\[
+ \widetilde u_p=(1+\delta\norm p^2,\delta Mp),\qquad
+ u_p=\frac{\widetilde u_p}{\norm{\widetilde u_p}^2},\qquad
+ t_D=\frac{(1,-2M^{-\mathsf T}c)}{2(1+\delta(r^2-\norm c^2))}.
+\]
+Take $L\ge1$ large enough that $L\min\abs{c_x}>8(1+\max\abs{c_y})$, then take $\delta>0$ sufficiently small. All choices and targets are the same set of $u$ and $t$ sites. All $u$ sites approach $(1,0,0)$ and mutually cover one another. No $t$ site covers any $u$ since $\norm{t_D}>2\ge 2\norm{u_p}$. Sites $t$ whose centers have opposite horizontal signs have negative inner product. Finally
+\[
+       2\widetilde u_p\cdot t_D-1
+      =\frac{\delta(\norm{p-c}^2-r^2)}{1+\delta(r^2-\norm c^2)} .
+\]
+Thus $u_p$ covers $t_D$ exactly when $p$ is outside the disk.
+
+Two $u$ sites miss a disk containing their two planar points. Two $t$ sites miss all $u$. For the mixed pair $u_p,t_D$, use a probe containing $p$ on the side opposite to $D$. Three $u$ sites from clusters $0,1,4$ cover everything. This proves $\OPT=3$.
+
+\heading{An exact fractional value}
+Each disk contains at most $6m+1$ sites. Weight $1/(22m-1)$ on every $u$ is feasible. For the reverse inequality write $y=m-1$. Give each translated disk from $e=(i,j)$ multiplicity $a_e+b_e y$, and all others zero. The two lists of integers from 0 to 6 appear in the certificate as \file{A} and \file{B}. Summation over the 54 pairs gives
+\[
+ \begin{aligned}
+ \sum_e (a_e+b_e y)&=56+84y,\\
+ \sum_{e:\,c_x>0}(a_e+b_e y)&=33+43y,\\
+ \sum_{e:\,i\in J_e}(1+y)(a_e+b_e y)+\sum_{e=(i,j)}(a_e+b_e y)&=14+33y+18y^2
+ \quad(0\le i<28).
+ \end{aligned}
+\]
+Normalize by $m(56+84y)$. The last line counts the weight missed by any $u$ of cluster $i$, since just one translated disk per outgoing pair takes that copy. Its normalized value is $(6m+1)/(28m)$. Each $t$ misses at least the opposite side, of probability at least $1/4$. Averaging the constraints gives $W\ge28m/(22m-1)$. All signs used in this proof have absolute margins $\Omega(m^{-2})$ with bounded coordinates. Rounding and scaling give integer coordinates of $O(\log(2m))$ bits. Coincident disks can be merged by adding their weights.
+
+\sectionpage{23  /  THREE DIMENSIONS}{A limit of the 28-site construction}{barrier}
+We give a finite obstruction to improving $33/14$ by varying the tangent assignments in the preceding construction. The hypotheses concern this particular family of instances.
+
+\heading{What is fixed}
+Keep the 54 unordered pairs. For a pair $e=\{i,j\}$ let $T_e$ consist of its two endpoints and the five strict interior labels in [7] as reconstructed in Note 47. Assign the pair to one endpoint $i$ and put $J=T_e\setminus\{i\}$. A center is admissible if the circle through $p_i$ has exactly $J$ strictly inside and all other sites except $p_i$ strictly outside. Use the same vertical axis as before.
+
+For every assigned pair require a target missed by all candidates of the six clusters in $J$. Its side must be attainable by an admissible center. Every non-label candidate belongs to a side and misses all such targets on the opposite side. All candidates, including targets, may carry fractional weight. Each unit of weight has unit cost.
+
+\heading{At most two assignments per endpoint}
+Suppose all the centers assigned to $i$ lie on one affine line, even one that need not pass through $p_i$. Along this line every difference of squared distances to $p_i$ and another label changes sign at most once. Thus three sets $A,B,C$ at successive centers must satisfy $A\cap C\subseteq B\subseteq A\cup C$. For each endpoint, checking all possible middle sets among triples of incident pairs excludes this condition.
+
+\heading{A balanced measure for every assignment}
+Use only the restriction of at most two assignments per endpoint. Across the 108 ordered pairs there are 72 possible six-sets. Call a side forced for $J$ if every admissible center for any occurrence of $J$ is on that side. Strict linear inequalities in the two center coordinates give 34 forced negative, 33 forced positive and five flexible sets.
+
+\claim{For each of the 186,820 assignments, there is a probability measure on its six-sets giving every label marginal $3/14$ and each forced side total mass at least $3/14$.}
+
+The verifier in Note 58 checks 189 integer rows and confirms at least one compatible row for each assignment. It branches on the unresolved edges of a vertex, discarding choices that exhaust more than its two available positions or waste more positions than the total slack. Initially there are $56-54=2$ spare positions.
+
+For each six-set carrying mass, put that mass on one of its witness targets. Every candidate misses at least $3/14$ of the measure, so $W\ge14/11$. If three sites still cover, the gap is at most $33/14$. The sequence of Note 47 attains this supremum in the limit.
+
+\sectionpage{24  /  CONSEQUENCES AND CHECKS}{Scope and reproducibility}{checks}
+\heading{What the sharp example settles}
+The seven-point construction makes the distance-ordered algorithm attain the factor six. Its integer and fractional optima coincide. Determining their worst possible ratio in dimension three remains a separate question. The small-value theorem rules out a gap greater than three for integer optima of size at most four.
+
+\heading{Reproducing the calculations}
+The checks are in the repository's \file{experiments/} directory.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.45\linewidth}p{.48\linewidth}@{}}
+\toprule
+\file{verify_quadratic_self_cover.py} & Python 3.11 or later. Checks all 1,612,900 ordered comparisons for the depth-two core, routing through depth three and sign tests and codes through depth six.\\
+\midrule
+\file{verify_navigation_sectors.py} & Verifies the exponential moment, the finite parameter choices and 368,896 geometric tests.\\
+\midrule
+\file{verify_egsw28_all_m.py} & Verifies the 28-site data, coefficient identities and full instances at cluster sizes 1, 2 and 7.\\
+\midrule
+\file{verify_cover_sos_rank.py} & Checks the two finite counterexamples with exact fractions and tests the certificate polynomials on small cases.\\
+\midrule
+\file{verify_three_dimensional_cover.cpp} & Standard C++20. Reconstructs the two cube searches by integer arithmetic. A surviving tuple gives a nonzero exit status.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Notes 40, 42, 44, 46, 47, 56, 58 and 59 give proofs and commands, including the two further checks \file{verify_egsw28_orientation_limit.py} and \file{verify_symmetric_cover_rank.py}.
+
+\heading{References}
+{\small
+\refrow{[1]}{Project manuscript, \emph{Dimension, Curvature, and Hierarchy Phase Transitions in Minimum-Edge Strictly Navigable Graphs}, Section on the three-dimensional lower bound.}
+\refrow{[2]}{J. Pach and G. Tardos, \href{https://math.nyu.edu/~pach/publications/EpsilonNetAMS041311.pdf}{\emph{Tight lower bounds for the size of epsilon-nets}}, binary version, Lemma 2.1.}
+\refrow{[3]}{A. Kupavskii, N. H. Mustafa and J. Pach, \href{https://doi.org/10.4230/LIPIcs.SoCG.2016.54}{\emph{New Lower Bounds for Epsilon-Nets}}, SoCG 2016, Art.~54.}
+\refrow{[4]}{H. Cohn and Y. Zhao, \href{https://arxiv.org/abs/1212.5966}{\emph{Sphere packing bounds via spherical codes}}, Duke Mathematical Journal, 2014, Eq.~(2.6).}
+\refrow{[5]}{A. Kurpisz, \href{https://doi.org/10.4230/LIPIcs.ICALP.2019.79}{\emph{Sum-of-Squares Bounds via Boolean Function Analysis}}, ICALP 2019, Art.~79.}
+\refrow{[6]}{A. Kurpisz, A. Potechin and E. S. Wirth, \href{https://arxiv.org/abs/2107.04100}{\emph{SoS certification for symmetric quadratic functions and its connection to constrained Boolean hypercube optimization}}, Theorem 3.}
+\refrow{[7]}{H. Edelsbrunner, A. Garber, M. Saghafian and E. Welzl, \href{https://arxiv.org/abs/2611.19600}{\emph{The Deepest Pairs of Points Are Not as Deep as Conjectured}}, Section 5.1, Table 3.}}
+\end{document}

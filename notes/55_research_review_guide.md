@@ -1,0 +1,97 @@
+# 本轮研究结果与复核入口
+
+研究笔记 55，2026-12-12。这里沿用[项目路线图](33_open_problems_and_next_frontiers_roadmap.md)的编号，另标 [Mustafa–Varadarajan 手册 §47.6](https://arxiv.org/pdf/1702.03676#page=21) 和[三维球预印本](https://arxiv.org/abs/2612.15139)的题号。以下均为内部研究稿。已有来源、推导、有限计算和形式化证明分开列出。
+
+## 1. 建议审阅顺序
+
+| 入口 | 优先核对 | 详细推导 |
+|---|---|---|
+| [三维球与半空间强网](../output/pdf/strong-nets.pdf) | 第 2–5 页十一点上界，第 6 页十九点样本，第 7–9 页超 3 构造。第 13–14 页讨论半空间首项。 | [39](39_three_point_ball_extremals.md)、[57](57_nineteen_point_triples.md)、[54](54_moment_curve_clusters.md)、[44](44_halfspace_leading_constants.md) |
+| [三维单位球与凸体平移](../output/pdf/congruent-balls.pdf) | 第 3–4 页等半径、共切直线的有理参数。第 5–6 页给出正曲率情形。 | [49](49_congruent_balls_tangent_to_a_line.md)、[50](50_translates_and_lp_balls.md)、[51](51_lean_congruent_balls.md) |
+| [欧氏导航图](../output/pdf/euclidean-navigation.pdf) | 第 2–7 页的分组复制和第 8–10 页的八方向构造。第 12–15 页的平方和模型关系到原稿中的精确性陈述。第 16–18 页给出一般覆盖的最坏次数，第 19–24 页处理三维。 | [40](40_quadratic_euclidean_self_cover.md)、[56](56_navigation_sector_bound.md)、[46](46_fixed_dimension_sos_rank.md)、[59](59_symmetric_cover_exact_rank.md)、[42](42_euclidean_three_dimensional_gap.md)、[47](47_egsw28_all_m_certificate.md)、[58](58_egsw28_orientation_limit.md) |
+| [平面矩形穿刺](../output/pdf/rectangle-piercing.pdf) | 第 4–5 页共用实参数的抽样与四项计数。第 6–7 页质量下界与递推。 | [53](53_rectangle_piercing_and_weak_nets.md) |
+
+## 2. 逐题对照
+
+### 路线图 5、预印本 §7.3
+
+$H_N$ 是 $N$ 点样本中，命中所有至少含三点的三维球所需最小样本点数的最大值。原稿的 $N-3$ 等号到十点为止。对 $N\ge11$ 有 $H_N\le N-4$，其中
+$$
+          (H_{11},H_{12},H_{13},H_{14},H_{15})=(7,8,9,10,11).
+$$
+[笔记 39](39_three_point_ball_extremals.md)给出两个独立的有限上界证明入口和十五点整数见证。七个直接布尔公式均通过独立的 DRAT 不可满足性证明检查。[笔记 57](57_nineteen_point_triples.md)得到 $16\le N\le19$ 时 $N-5\le H_N\le N-4$，其中十九点样本的最小网恰为 14。[笔记 45](45_joint_sample_threshold_bounds.md)还给出 $H_N/N\to1$。当前 $N-H_N$ 的上下界为 $\Omega(\sqrt N)$ 与 $O(N/\log N)$。
+
+### 路线图 6
+
+这里 $r$ 表示球内需要的最少点数，$k=N/r$。同一组三维整点有一段连续的整数门槛，最小网和最优分数权重都能精确计算。[笔记 54](54_moment_curve_clusters.md)中 $6\le k\le15$ 的结果为
+
+| $r$ | $N$ | 最小网 | 最优分数权重 | 归一化值 |
+|---:|---:|---:|---:|---:|
+| 6 | 88 | 42 | $44/3$ | $63/22$ |
+| 7 | 105 | 40 | $15$ | $8/3$ |
+| 8 | 120 | 46 | $15$ | $46/15$ |
+| 10 | 66 | 20 | $33/5$ | $100/33$ |
+| 10 | 150 | 48 | $15$ | $16/5$ |
+| 12 | 175 | 48 | $175/12$ | $576/175$ |
+
+[笔记 43](43_finite_ball_scale_above_five_halves.md)保留了不同机制的 115 点证书。一般参数下，[笔记 45](45_joint_sample_threshold_bounds.md)证明最坏命中数是 $\Theta(\min\{N,k(1+\ln k)\})$。固定有理 $k$ 再让 $N,r$ 同比例取遍整数，归一化上确界为 $\Theta(1+\ln k)$。
+
+### 路线图 4、手册第 4 和第 6 题
+
+* **固定维半空间。** 令 $h=\lfloor d/2\rfloor$。按自然对数，$d\ge4$ 固定时强网相对于 $\varepsilon^{-1}\ln(1/\varepsilon)$ 的上极限至多 $h-1$，下极限至少 $(h-1)/(8\ln2)$。这排除了手册提出的固定维 $d/2$ 首项。精确常数有待确定。[证明与量词](44_halfspace_leading_constants.md)
+* **全尺度同一样本。** [笔记 41](41_simultaneous_strong_nets.md)在同一个五维 $n$ 点整数样本上对所有 $0<\varepsilon\le1$ 同时达到 $\Omega(\min\{n,(1+\log(1/\varepsilon))/\varepsilon\})$，每个点可被查询区分。三维已得到同一样本上全部 $r=o(\log n)$ 门槛的近全选下界。三维的全区间版本仍待证明。
+
+### 路线图 7
+
+* **维数增长。** [笔记 40](40_quadratic_euclidean_self_cover.md)给出 $g_1(\mathbb R^d)=\Theta(d^2)$。指定总点数 $n$ 时，单源、全图有向、全图无向的自然覆盖线性规划最坏间隙都是 $\Theta(\min\{d^2,\log n\})$。[笔记 56](56_navigation_sector_bound.md)把单源二次项的下极限系数提高到 $0.0120944\ldots$，并给出三种问题的联合下界系数。
+* **三维。** [上界](42_euclidean_three_dimensional_gap.md)和[全参数下界证书](47_egsw28_all_m_certificate.md)给出 $33/14\le g_1(\mathbb R^3)\le6$。按距离贪心的最坏比值恰为 6。[笔记 58](58_egsw28_orientation_limit.md)排除了在指定 28 点构造内重新分配端点和权重来突破 $33/14$ 的可能。三维最优整数解相对分数解的上确界仍然开放。
+* **需与原稿作者优先核对。** [笔记 46](46_fixed_dimension_sos_rank.md)处理[导航图稿的平方和次数陈述](../paper/manuscript.tex#L588)。在该笔记列出的逐条覆盖、布尔条件及从句等式下，无额外预算的优化问题在任一固定 $d\ge2$ 维的最坏精确次数为 $\Theta_d(\sqrt n)$，这里 $n$ 是非源点数。加入显式预算的判定版有常数层数证明。平面例子可直接核对次数 6、12 的失败。原稿保留原文。作为一般覆盖结果，[笔记 59](59_symmetric_cover_exact_rank.md)给出 $k\ge2$ 时最坏精确次数 $\Theta(\min\{\sqrt{nk},n-k+1\})$，$k$ 是最少选择数。
+
+### 已有结果的加强与来源
+
+* [36x](36x_multiscale_triangle_packing.md)已解决一般轴平行椭圆和三维球的单对数阶。[48](48_short_integer_ball_grid.md)给出平方对数位的整点实现。[49](49_congruent_balls_tangent_to_a_line.md)进一步把见证限制到半径相同、球面与同一直线相切、全族有公共点的单位球，可用于强网和指定列表覆盖。[50](50_translates_and_lp_balls.md)给出光滑正曲率凸体平移和 $1<p<\infty$ 的 $\ell_p$ 单位球推广。固定胖度椭圆另由原项目推进。
+* 手册第 3 题的线性阶已可从 [Zerbib 的预印本](https://hexagonmath.org/2612.01301v1)推出。[笔记 53](53_rectangle_piercing_and_weak_nets.md)重推所需步骤，沿用标号、移除和赋权结构，以及 [Rao–Eom–Kim 的抽样思路](https://arxiv.org/pdf/2610.16703#page=5)，修改计数和递推后得到加权弱网至多 $74/\varepsilon$ 点。
+
+## 3. 证据怎样复核
+
+以下命令从仓库根目录运行。Python 校验用标准库，C++ 使用 C++20。Windows 的 MSVC 命令和可独立核验的布尔证明流程见[笔记 39 第 9–10 节](39_three_point_ball_extremals.md)和[笔记 42 第 4 节](42_euclidean_three_dimensional_gap.md)。
+
+~~~sh
+g++ -std=c++20 -O3 experiments/three_point_balls/upper.cpp -o /tmp/ball_upper
+/tmp/ball_upper
+g++ -std=c++20 -O3 experiments/verify_three_dimensional_cover.cpp -o /tmp/cover
+/tmp/cover
+python -B experiments/three_point_balls/lower.py
+python -B experiments/three_point_balls/nineteen.py
+python -B experiments/three_point_balls/moment_clusters.py
+python -B experiments/three_point_balls/finite_scales.py
+python -B experiments/verify_short_ball_grid.py
+python -B experiments/verify_congruent_balls.py
+python -B experiments/verify_simultaneous_scales.py
+python -B experiments/verify_quadratic_self_cover.py
+python -B experiments/verify_navigation_sectors.py
+python -B experiments/verify_cover_sos_rank.py
+python -B experiments/verify_symmetric_cover_rank.py
+python -B experiments/verify_egsw28_all_m.py
+python -B experiments/verify_egsw28_orientation_limit.py
+python -B experiments/verify_rectangle_piercing.py
+~~~
+
+[单位球形式化](51_lean_congruent_balls.md)、[十五点与 115 点形式化](52_lean_finite_ball_witnesses.md)、[66 点形式化](54_moment_curve_clusters.md)采用项目现有 Lean 4.36.0 环境。以下入口是独立新增模块。
+
+~~~sh
+cd lean/analysis
+lake exe cache get
+lake build EpsNetsAnalysis.CongruentBalls EpsNetsAnalysis.ThreePointWitness EpsNetsAnalysis.BridgeWitness EpsNetsAnalysis.MomentExact
+lake env lean checks/Congruent.lean
+lake env lean checks/FiniteBalls.lean
+lake env lean checks/MomentClusters.lean
+~~~
+
+审计输出应仅含 `propext`、`Classical.choice`、`Quot.sound` 中的公理。十一点普遍上界、一般矩曲线簇定理、导航覆盖和矩形穿刺的证明范围见对应笔记。
+
+英文稿源文件见 [drafts](drafts)。在有 pdfLaTeX、ReportLab 和 pypdf 的环境中，用下列命令生成带目录和页码的四份阅读版。
+
+~~~sh
+python -B notes/drafts/build_reviews.py
+~~~

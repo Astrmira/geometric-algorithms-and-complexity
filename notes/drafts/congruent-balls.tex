@@ -1,0 +1,201 @@
+% Compile with pdflatex in this directory or run build_reviews.py.
+\input{research-style.tex}
+\begin{document}
+\front{Strong nets for translates in three dimensions}{Strong nets for translates\\in three dimensions}{Congruent balls, a common tangent line and a local curvature criterion}
+
+For a fixed convex body $C$ in $\R^3$ and a finite nonempty point set $P$, a strong $\eps$-net is a subset of $P$ meeting every translate of $C$ that contains at least $\eps\abs P$ points. Write $F_C(\eps)$ for the supremum of the minimum size over all $P$. The witnesses below also work for open translates and for the strict threshold $>\eps\abs P$.
+
+\claim{\textbf{Theorem A.} For the Euclidean unit ball $U$ and all real $r\ge4$,
+\[
+           \frac r8\log_2 r \ \le\ F_U(1/r)\ \le\ O(r\log r).
+\]
+The lower bound uses $O(r\log r)$ distinct sites. Every witnessing sphere is tangent to one line. Its center can be required to lie in an arbitrarily small neighborhood of a fixed point common to all the open balls.}
+
+This resolves the lower-bound question for three-dimensional balls in [1, Problem 5] under a fixed-radius restriction. The recent project preprint [2] gives a double-logarithmic factor for general balls. Our proof realizes the binary rectangle table of Pach and Tardos [3] directly, using a short horizontal offset and a sequence of rational directions. After a common scaling, the sites, centers and common radius are integers of $O(\log^2 r)$ bits for any fixed center neighborhood.
+
+\heading{The role of the boundary}
+The same lower bound holds for translates of every $C^3$ convex body of strictly positive Gaussian curvature. It also holds for every three-dimensional $\ell_p$ unit ball with $1<p<\infty$, including exponents for which curvature along a coordinate direction vanishes or fails to exist. For these balls the upper estimate is uniform in $p$. At $p=1$ and $p=\infty$ the linear upper bound for polytope translates in [4] applies.
+
+\heading{Selection from a prescribed list}
+In our finite examples a point outside the sample suffices to hit every test ball. Requiring a choice from the sample leads to a logarithmic integrality gap. Interchanging points and centers gives the same gap for covering points by a prescribed list of unit balls. The construction supplies no computational hardness assumption.
+
+\sectionpage{01  /  COMBINATORIAL INPUT}{How the binary grid forces a large net}{grid}
+For $N=2^k$ number the rows and columns from zero. At level $i$, $0\le i\le k$, partition the grid into aligned blocks of width $2^i$ and height $2^{k-i}$. Each block has a pair of indices $(a,b)$. Retain as labels only blocks with both indices even and with the entire horizontal interval inside the first $Q$ columns, for an even $Q\le N$. Let $M$ be the number retained. A cell queries the labels containing it.
+
+\heading{Routing lemma}
+Given any set $S$ of selected labels, there are $Q/2$ cell queries avoiding $S$ and partitioning all the other labels. To see this, apply the binary switching rule in [3]. Round the two indices of any block down to even numbers to obtain its representative. If the representative lies in $S$, mark the blocks with opposite parities. Otherwise mark those with equal parities. A discarded representative is outside $S$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\t in {0/{(2a,b)},1/{(2a+1,b)}} {
+ \draw[group] (0,-.80*\i) rectangle (2.4,.56-.80*\i);
+ \node[lab] at (1.2,.28-.80*\i) {$\t$};
+}
+\foreach \i/\t in {0/{(a,2b)},1/{(a,2b+1)}} {
+ \draw[group] (5,-.80*\i) rectangle (7.4,.56-.80*\i);
+ \node[lab] at (6.2,.28-.80*\i) {$\t$};
+}
+\draw[arc] (2.5,.28)--(4.9,-.52);
+\node[lab,align=left,anchor=west] at (7.86,-.1) {One input and one output are marked.\\Joining them at every switch gives\\paths from columns to rows.};
+\end{tikzpicture}
+\end{center}
+
+Successive horizontal intervals on a path increase by inclusion, and vertical intervals decrease. The starting column and final row determine one cell whose unique block at every level belongs to the path. Exactly one of every consecutive pair of columns starting at an even index is used as a starting column. Thus $Q/2$ paths start inside the prefix. They cover every unselected label and no selected one. A net hitting every query of size strictly above $M/r$ must therefore have size at least $M(1-Q/(2r))$.
+
+\heading{All real thresholds}
+Take $Q=2\ceil{r/2}$ and $k=\ceil{\log_2 Q}$. Decompose $Q$ into decreasing powers $2^{d_j}$, starting at $j=1$. These give the maximal aligned intervals of the prefix. Each starts at a multiple of twice its length. In a piece of length $2^{d_j}$ the two end levels each contribute half the length in labels, and each intermediate level contributes a quarter. For $p_j=2^{d_j}/Q$,
+\[
+ M=\sum_j 2^{d_j}(d_j+3)/4
+   =\tfrac Q4(\log_2 Q+3-\sum_j p_j\log_2(1/p_j)).
+\]
+By concavity of the logarithm and $\sum_j2^{-j}\le1$, entropy is at most $\sum_j jp_j\le2$, since each tail after $j$ has mass at most $p_j$. Consequently for $r\ge4$,
+\[
+ M(1-Q/(2r))\ge\tfrac r8(1-4/r^2)(\log_2 r+1)\ge\tfrac r8\log_2 r .
+\]
+
+\sectionpage{02  /  CONGRUENT BALLS}{Encoding a block by a direction}{angles}
+Let $K\ge1$ be an integer controlling the size of the center neighborhood. Encode each row $t$ by its $k$ binary digits, numbered from the most significant. Set
+\[
+ u_j=K8^j,\qquad \zeta_j=\frac{u_j^2-1+2u_j\mathrm i}{u_j^2+1},
+ \qquad v_t=\prod_{j:\ t_j=1}\zeta_j .
+\]
+Identify the complex unit circle with unit vectors in the plane. All $v_t$ have common denominator $H=\prod_{j=1}^k(u_j^2+1)$. One bit changes the direction by a chord of length
+\[
+                  \frac{15}{8u_j}\le\abs{\zeta_j-1}
+                            =\frac{2}{\sqrt{u_j^2+1}}<\frac2{u_j}.
+\]
+A vertical block of length $2^{k-i}$ starting at $w$ fixes the first $i$ bits. Write $h=1/(K8^i)$. Inside this block the chord distance to $v_w$ is at most $\sum_{j>i}2/u_j\le 2h/7$. Outside, the first differing bit $j\le i$ gives distance at least $(15/8-2/7)/u_j>3h/2$, by subtracting all later changes. Thus
+\[
+            1-v_t\cdot v_w=\tfrac12\norm{v_t-v_w}^2
+              \begin{cases}
+               \le 2h^2/49 &\text{inside},\\
+               >9h^2/8 &\text{outside}.
+              \end{cases}                                           \tag{1}
+\]
+In particular every direction is within $2/(7K)$ of $(1,0)$.
+
+\heading{A common radius and a common tangent line}
+Set $D=K8^k$, $B=4096D^2$, $R=DB^k$ and let $A_s$ read the binary digits of $s$ in base $B$. For a block starting at $(u,w)$ at level $i$, put $\theta=B^i/16$ and $m=1-h^2/4$. Assign the following point to the block and center to the cell $(s,t)$.
+\[
+        p=\left(A_u+\theta m,\frac{\theta^2}{2R}v_w\right),\qquad
+        c_{s,t}=(A_s,Rv_t).
+\]
+Use radius $R$ at every center. Each sphere is tangent to the first coordinate axis at $(A_s,0,0)$. Write $x=(A_s-A_u)/\theta$. The signed membership test reduces to
+\[
+ F=\frac{R^2-\norm{p-c_{s,t}}^2}{\theta^2}
+          =v_t\cdot v_w-(m-x)^2-\frac{\theta^2}{4R^2}.               \tag{2}
+\]
+The horizontal shift $\theta m$ is small compared with the gap between horizontal blocks but large compared with the spread within a block. Its square provides the threshold against which the vertical dot product is tested.
+
+\sectionpage{03  /  CONGRUENT BALLS}{Strict margins and integer data}{margins}
+Outside the horizontal block, $\abs{A_s-A_u}\ge B^i(1-1/(B-1))$. Hence $\abs x>15$ and $F<-1$. Inside it the lower digits sum to less than $B^i/(B-1)$. Thus $0\le x<16/(B-1)<1/(128D^2)$. Since $1/D\le h\le1$,
+\[
+  \abs{2mx-x^2}<h^2/32,\qquad
+  \frac{\theta^2}{4R^2}\le\frac{h^2}{1024},\qquad
+  \frac{7h^2}{16}\le1-m^2=\frac{h^2}{2}-\frac{h^4}{16}\le\frac{h^2}{2}.
+\]
+When the horizontal block matches, (1) and (2) now give
+\[
+ \begin{array}{ll}
+ \text{vertical match}&F\ge h^2(7/16-2/49-1/32-1/1024)>h^2/3,\\
+ \text{vertical mismatch}&F<h^2(1/2-9/8+1/32)<-h^2/3.
+ \end{array}
+\]
+All grid comparisons are strict. Distinct blocks have different cell sets, so their sites are distinct. The restriction to eligible labels now proves the lower bound of Theorem A. For the upper bound, balls lift to halfspaces via $p\mapsto(p,\norm p^2)$. Apply the finite VC-dimension net theorem [1].
+
+\heading{Two normalizations}
+Divide by $R$ to obtain unit balls. With $q=(0,1,0)$ we have
+\[
+       \norm{c_{s,t}/R-q}<1/(D(B-1))+2/(7K)<1/(3K).
+\]
+Alternatively, multiply the original coordinates and radius by $L=512RD^2H$. As $Dh=8^{k-i}$, all data, centers and the common radius $LR$ are integers. The bit bound follows from $\log_2(LR)=O(k(k+\log(2K)))$. In these coordinates every signed squared-distance margin has magnitude greater than $(L\theta h)^2/3$.
+
+\heading{Exact checks}
+The script \file{experiments/verify_congruent_balls.py} builds integer directions by complex multiplication. It compares original three-dimensional squared distances with the same squared radius at every cell. This includes all blocks before parity filtering. The recorded runs check 2,074,832 comparisons.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Depth & $K$ & Blocks & Centers & Radius bits\\
+\midrule
+4 &1&80&256&406\\
+5 &1&192&1,024&580\\
+6 &1&448&4,096&784\\
+4 &1,000&80&256&685\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sectionpage{04  /  A LOCAL CRITERION}{Which other translates realize the grid?}{criterion}
+Fix a unit vector $e$ in $\R^3$ and write $V=e^\perp$. Suppose that for arbitrarily large $N=2^k$ there are boundary points $b_t$ of the same body $C$ with local defining functions $f_t$, positive inside and negative outside, satisfying
+\[
+ f_t(b_t+ze+y)=u_t\cdot y-a_t\abs z^\alpha+o(\norm y+\abs z^\alpha),
+ \qquad y\in V,\quad a_t>0,\quad\alpha>1 .                           \tag{3}
+\]
+The exponent is common to the points. Suppose also that $q_t=u_t/a_t$ are distinct extreme points of a common planar convex body containing zero in its interior. Their directions lie in an open arc of length less than $\pi$. Number them in angular order. One can discard points to obtain any smaller required power of two.
+
+\heading{Separating each interval}
+For any nonempty interval $I$ of labels there exists $d_I\in V$ such that
+\[
+          q_t\cdot d_I>1\quad(t\in I),\qquad q_t\cdot d_I<1\quad(t\notin I).
+\]
+For a singleton, separate the point from the hull of zero and the others. Otherwise take the linear form equal to one at the two endpoints. Any intervening point is a positive linear combination of them with coefficient sum greater than one, by extremality. If a point before the interval had value at least one, the first endpoint would be in the triangle formed by zero, that point and the last endpoint. The same reasoning holds after the interval. Lower the threshold slightly, then rescale.
+
+\heading{A change of scale}
+Write $A_s$ for the binary digits of $s$ read in base $B$. For a level $i$ block with horizontal start $u$ and vertical interval $I$, put $\theta=B^{i-1/2}$. The ratio $\abs{A_u-A_s}/\theta$ is at most $\sqrt B/(B-1)$ inside the horizontal block, and at least $\sqrt B(1-1/(B-1))$ outside. Choose $B$ large enough that the expression
+\[
+                       q_t\cdot d_I-\abs{1+(A_u-A_s)/\theta}^{\alpha}
+\]
+is strictly positive for incidence and strictly negative otherwise. This is possible simultaneously since the table is finite. With $\delta>0$ use
+\[
+ P_{u,I}=\delta(A_u+\theta)e+\delta^\alpha\theta^\alpha d_I,\qquad
+ C_{s,t}=C-b_t+\delta A_s e .
+\]
+Move the translation to the point in (3), then divide by $a_t\delta^\alpha\theta^\alpha$. The limit is the preceding expression. A single sufficiently small $\delta$ preserves every comparison. The translates touch the line $\R e$ at $\delta A_s e$. If all $b_t$ can be chosen arbitrarily close, the translates have a common interior point.
+
+\sectionpage{05  /  APPLICATIONS}{Curvature and the full range of exponents}{smooth}
+\claim{\textbf{Theorem B.} The lower bound of Theorem A holds for the translates of each $C^3$ convex body of everywhere positive Gaussian curvature in $\R^3$. It also holds for every $\ell_p$ unit ball with $1<p<\infty$.}
+
+\heading{A regular planar curve}
+For unit $n\in V$, take the support point $b(n)$ with inward normal $n$. Positive curvature rules out a boundary segment, so this point is unique. The inverse function theorem for the Gauss map gives $C^2$ dependence on $n$. The positive normal curvature $\kappa(n)$ at that point in the tangent direction $e$ is $C^1$. Writing the boundary as an inward height over its tangent plane gives
+\[
+          f_n(b(n)+ze+y)=n\cdot y-\tfrac12\kappa(n)z^2+o(\norm y+z^2).
+\]
+The mixed and transverse quadratic terms are $O(\abs z\norm y+\norm y^2)$. Thus (3) gives the radial curve $q(n)=2n/\kappa(n)$. Its convex hull contains zero in its interior. In the angle parameter the derivative has transverse component $2/\kappa(n)>0$.
+
+The hull has infinitely many extreme points. Otherwise it would be a polygon with vertices on the curve. At a vertex, two independent supporting normals would each be perpendicular to the derivative, contradicting regularity. Choose $N$ extreme points arbitrarily close in angle to an accumulation direction. Their support points can also be taken arbitrarily close. The local criterion applies, whether or not the entire radial curve is convex.
+
+\heading{A direct computation for $\ell_p$}
+For $1<p<\infty$, choose the first coordinate as $e$ and $\norm b_p=1$ in the transverse plane. At $(0,b)$,
+\[
+ 1-\abs z^p-\norm{b+y}_p^p
+     =-p\sum_{j=1}^2\operatorname{sgn}(b_j)\abs{b_j}^{p-1}y_j-\abs z^p+o(\norm y).
+\]
+The exponent in (3) is $p$. The planar vectors $q$ traverse the $\ell_{p/(p-1)}$ circle of radius $p$. Every point is extreme by strict convexity. This proves Theorem B.
+
+Finite VC dimension suffices for the matching upper bound. This includes fixed semialgebraic bodies. Even allowing the exponent and all three translation coordinates to vary together gives one definable family in the real exponential field. For $a>0$ use $a^p=\exp(p\log a)$ and define the value at zero separately. By [5, Thm.~5.2] and [6, Thm.~1.1] the number of traces on $s$ sites is $O(s^4)$, giving a uniform upper bound. At the two polyhedral endpoints $p=1,\infty$, [4] gives $O(r)$. Separated points give $\Omega(r)$.
+
+\sectionpage{06  /  CONSEQUENCES}{Discrete covering and further bounds}{consequences}
+\heading{A logarithmic gap with a prescribed list}
+Use the $M$ eligible sites and the witnessing balls containing more than $M/r$ sites. Giving each site weight $r/M$ is feasible for the fractional hitting problem, of total cost $r$. The integer optimum is at least $(r/8)\log_2 r$. With $n$ the total number of sites and balls, $M\le n\le M+N^2$ and $N=O(r)$. The gap is $\Omega(\log n)$. Conversely, from a fractional solution of cost $W$ draw $\ceil{W\ln(2n)}$ candidates independently according to their normalized weights. Each constraint is missed with probability at most $1/(2n)$, so some sample covers everything.
+
+Because $\norm{p-c}<1$ is symmetric, exchanging points and unit-ball centers gives the same incidence table for covering a given point set by a subfamily of a prescribed list of unit balls. For other translates use $x\in c+C$ if and only if $c\in x-C$. These arguments concern the natural fractional relaxation.
+
+\heading{Controlling sample size}
+The grid realization works before any parity filtering. Thus the deletion and replication argument in the companion draft \emph{Strong nets for balls and halfspaces} applies to unit balls as well. With $n$ sites and an integer threshold $s$, $1\le s\le n$, the worst minimum net size is
+\[
+            \Theta\big(\min\{n,(n/s)(1+\ln(n/s))\}\big).
+\]
+When replicating a site, keep all centers and the radius unchanged and place distinct copies in a neighborhood preserving the strict comparisons. One $n$-site instance simultaneously needs $(1-o(1))n$ selections for every $s=o(\log n)$. The general estimate above allows the sample to depend on $s$.
+
+\heading{References and verification}
+{\small
+\refrow{[1]}{N. H. Mustafa and K. Varadarajan, \href{https://arxiv.org/abs/1702.03676}{\emph{Epsilon-Approximations and Epsilon-Nets}}, Handbook of Discrete and Computational Geometry, 3rd ed., Ch.~47.}
+\refrow{[2]}{\href{https://arxiv.org/abs/2612.15139}{\emph{Superlinear Strong Epsilon-Nets for Three-Dimensional Euclidean Balls and Axis-Parallel Ellipses}}, arXiv:2612.15139, Section 7.1.}
+\refrow{[3]}{J. Pach and G. Tardos, \href{https://math.nyu.edu/~pach/publications/EpsilonNetAMS041311.pdf}{\emph{Tight lower bounds for the size of epsilon-nets}}, binary version, Lemma 2.1.}
+\refrow{[4]}{S. Laue, \href{https://arxiv.org/abs/0802.2861}{\emph{Geometric Set Cover and Hitting Sets for Polytopes in $\R^3$}}, Theorem 1.14.}
+\refrow{[5]}{A. J. Wilkie, \href{https://smf.emath.fr/system/files/2017-08/smf_ast_326_131-142.pdf}{\emph{O-minimal structures}}, Ast\'erisque 326, 2009, Theorem 5.2.}
+\refrow{[6]}{M. Aschenbrenner, A. Dolich, D. Haskell, D. Macpherson and S. Starchenko, \href{https://arxiv.org/abs/1109.5438}{\emph{Vapnik--Chervonenkis density in some theories without the independence property, I}}, Theorem 1.1.}
+
+A separate Lean proof in \file{CongruentBalls.lean} certifies $\eps\abs S\ge\ln(1/\eps)/48$ for $0<\eps\le1/3$ with the project's quaternary tree, for both threshold conventions. Notes 45 and 49--51 give proofs, program names and the exact scope of the formal checks.}
+\end{document}
