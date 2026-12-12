@@ -1,4 +1,4 @@
-import EpsNetsAnalysis.MomentClusters
+import EpsNetsAnalysis.MomentExact
 
 open EpsNets3D
 
@@ -6,3 +6,7 @@ open EpsNets3D
 #print axioms MomentClusters.threshold_ten
 #check MomentClusters.above_three
 #print axioms MomentClusters.above_three
+#check MomentClusters.integral_optimum
+#print axioms MomentClusters.integral_optimum
+#check MomentClusters.fractional_optimum
+#print axioms MomentClusters.fractional_optimum

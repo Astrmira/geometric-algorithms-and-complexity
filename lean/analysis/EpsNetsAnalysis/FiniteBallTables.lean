@@ -139,7 +139,7 @@ open scoped Classical
 def embed (p : IntPt3) : ℝ × ℝ × ℝ :=
   (zCast p.1, zCast p.2.1, zCast p.2.2)
 
-private theorem embed_injective : Function.Injective embed := by
+theorem embed_injective : Function.Injective embed := by
   rintro ⟨a, b, c⟩ ⟨x, y, z⟩ h
   change ((a : ℝ), (b : ℝ), (c : ℝ)) = ((x : ℝ), (y : ℝ), (z : ℝ)) at h
   simpa using h
@@ -170,12 +170,10 @@ theorem omitted_length {ps : List IntPt3} (hn : ps.Nodup)
         (List.mem_filter.mpr ⟨List.mem_toFinset.mp hp, decide_eq_true hx⟩), rfl⟩
   rw [← card_sites (hn.filter (flags A)), he]
 
-theorem realize {ps : List IntPt3} (hn : ps.Nodup)
-    (A : Finset (ℝ × ℝ × ℝ)) {r : ℕ} {b : ScaledBall3}
-    (hv : valid ps b r) (hsub : ∀ p ∈ ps, inside b p = true → flags A p = true) :
-    ∃ B : ContinuousBall3 ℝ,
-      ((sites ps).filter B.contains).card = r ∧ (sites ps).filter B.contains ⊆ A := by
-  obtain ⟨hd, hm, hlen⟩ := hv
+theorem continuous_trace (ps : List IntPt3) (b : ScaledBall3)
+    (hd : 0 < b.1) (hm : 0 < b.2.2.2.2) :
+    (sites ps).filter (scaledToContinuousBall (F := ℝ) b hd hm).contains =
+      sites (ps.filter (inside b)) := by
   let B := scaledToContinuousBall (F := ℝ) b hd hm
   have hi : ∀ p, B.contains (embed p) ↔ inside b p = true :=
     fun p => scaledToContinuousBall_iff b hd hm p
@@ -192,6 +190,19 @@ theorem realize {ps : List IntPt3} (hn : ps.Nodup)
       obtain ⟨hmem, hit⟩ := List.mem_filter.mp (List.mem_toFinset.mp hp)
       exact mem_filter.mpr ⟨mem_image.mpr ⟨p, List.mem_toFinset.mpr hmem, rfl⟩,
         (hi p).mpr hit⟩
+  exact ht
+
+theorem realize {ps : List IntPt3} (hn : ps.Nodup)
+    (A : Finset (ℝ × ℝ × ℝ)) {r : ℕ} {b : ScaledBall3}
+    (hv : valid ps b r) (hsub : ∀ p ∈ ps, inside b p = true → flags A p = true) :
+    ∃ B : ContinuousBall3 ℝ,
+      ((sites ps).filter B.contains).card = r ∧ (sites ps).filter B.contains ⊆ A := by
+  obtain ⟨hd, hm, hlen⟩ := hv
+  let B := scaledToContinuousBall (F := ℝ) b hd hm
+  have hi : ∀ p, B.contains (embed p) ↔ inside b p = true :=
+    fun p => scaledToContinuousBall_iff b hd hm p
+  have ht : (sites ps).filter B.contains = sites (ps.filter (inside b)) :=
+    continuous_trace ps b hd hm
   refine ⟨B, ?_, ?_⟩
   · rw [ht, card_sites (hn.filter (inside b)), hlen]
   · intro x hx

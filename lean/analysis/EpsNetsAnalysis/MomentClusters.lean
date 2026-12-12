@@ -94,13 +94,12 @@ noncomputable section
 open scoped Classical
 
 /-- All sets of at most 19 choices miss a ten-site open ball. -/
-theorem threshold_ten :
-    ∃ P : Finset (ℝ × ℝ × ℝ), P.card = 66 ∧
-      ∀ S ⊆ P, S.card < 20 → ∃ B : ContinuousBall3 ℝ,
-        (P.filter B.contains).card = 10 ∧ Disjoint S (P.filter B.contains) := by
+theorem lower_fixed :
+    ∀ S ⊆ sites full, S.card < 20 → ∃ B : ContinuousBall3 ℝ,
+      ((sites full).filter B.contains).card = 10 ∧
+      Disjoint S ((sites full).filter B.contains) := by
   have hn := sample_ok.1
   have hc : (sites full).card = 66 := (card_sites hn).trans sample_ok.2
-  refine ⟨sites full, hc, ?_⟩
   intro S hS hs
   let A := sites full \ S
   let f := flags A
@@ -123,6 +122,12 @@ theorem threshold_ten :
   refine ⟨B, hsize, disjoint_left.mpr ?_⟩
   intro p hp ht
   exact (mem_sdiff.mp (hsub ht)).2 hp
+
+theorem threshold_ten :
+    ∃ P : Finset (ℝ × ℝ × ℝ), P.card = 66 ∧
+      ∀ S ⊆ P, S.card < 20 → ∃ B : ContinuousBall3 ℝ,
+        (P.filter B.contains).card = 10 ∧ Disjoint S (P.filter B.contains) :=
+  ⟨sites full, (card_sites sample_ok.1).trans sample_ok.2, lower_fixed⟩
 
 /-- The normalized size is strictly above three in the prescribed window. -/
 theorem above_three :

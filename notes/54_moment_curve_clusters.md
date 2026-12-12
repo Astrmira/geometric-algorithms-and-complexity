@@ -168,7 +168,7 @@ python -B experiments/three_point_balls/moment_clusters.py
 
 66 点实例上的单点删去球有 1,980 个，仿射阻碍有 960 个。175 点实例上的单点删去球有 14,700 个，仿射阻碍有 7,740 个。表中所有点坐标绝对值最多用 54 位。
 
-## 7. 超过三的 Lean 4 形式化
+## 7. 66 点实例两个精确值的 Lean 4 形式化
 
 [整数构造模块](../lean/analysis/EpsNetsAnalysis/MomentClusterData.lean)直接从式 (2)、(3) 生成 $M=11,t=6,L=2^{20}$ 的整点和单点删去球。内核检查全部 $55\cdot36=1980$ 个球在 66 点上的完整迹，以及点不重复。[实数结论模块](../lean/analysis/EpsNetsAnalysis/MomentClusters.lean)将该计算转为实数开球命中下界，并使用仓库的强网定义推出
 $$
@@ -177,12 +177,16 @@ $$
                       \frac{10}{66}|S|>3 .
 $$
 
+[仿射阻碍模块](../lean/analysis/EpsNetsAnalysis/MomentUpper.lean)用叉积和整数行列式生成全部 960 对跨簇未选点的系数，调用仓库已有的 `radonCore_blocks_any_continuous_ballF` 检查器及其可靠性定理。任意避开所选 20 个端点的实数开球只能在一个簇内取点，最多含六点。[精确值模块](../lean/analysis/EpsNetsAnalysis/MomentExact.lean)将它和下界合并成同一个显式点集上的最优值定理，同时证明了分数最优值。
+
+分数下界也可用比第 5 节更短的论证。设第 $i$ 簇的总权为 $w_i$。在任意两簇各删去权重最大的一个点，所余十点构成球迹，其权重至多为 $5(w_i+w_j)/6$。可行性给出 $w_i+w_j\ge6/5$。取四组不交的簇对，在剩余三簇上把三条不等式各乘 $1/2$ 相加，得到总权重至少 $33/5$。每点赋权 $1/10$ 达到此值。
+
 在 `lean/analysis` 中以仓库固定的 Lean 4.36.0 复核
 
 ~~~sh
 lake exe cache get
-lake build EpsNetsAnalysis.MomentClusters
+lake build EpsNetsAnalysis.MomentExact
 lake env lean checks/MomentClusters.lean
 ~~~
 
-[审计](../lean/analysis/checks/MomentClusters.lean)中 `threshold_ten` 和 `above_three` 均仅依赖 `propext`、`Classical.choice`、`Quot.sound`。两个证明文件和审计入口与实际编译的版本逐字节相同。此形式化覆盖 66 点下界和超过三的结论。连续上界、分数最优值、其余样本及参数化证明见前六节。
+[审计](../lean/analysis/checks/MomentClusters.lean)中 `threshold_ten`、`above_three`、`integral_optimum` 和 `fractional_optimum` 均仅依赖 `propext`、`Classical.choice`、`Quot.sound`。仓库文件与实际编译的版本逐字节核对。其余样本和参数化定理由前六节给出证明。
