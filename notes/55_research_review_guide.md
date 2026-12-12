@@ -20,7 +20,7 @@
 | 新版内容 | 与本分支的关系 |
 |---|---|
 | [第 6 节，半径](../paper/focs26_3d_balls_eps_nets.tex#L647) | [49](49_congruent_balls_tangent_to_a_line.md)在自由三维点上只用等半径球。[71](71_radius_counts_on_a_cylinder.md)同时保留柱面与共切横轴，设 $R=1/\varepsilon$，允许 $m$ 种不超过一的半径，最坏网大小是 $\Theta(\min\{N,R(1+\ln\min(R,m))\})$。固定一个半径时为线性阶。 |
-| [同一样本的门槛](../paper/focs26_3d_balls_eps_nets.tex#L653) | 主线 [CommonScales](../lean/analysis/EpsNetsAnalysis/CommonScales.lean)、[MissingScale](../lean/analysis/EpsNetsAnalysis/MissingScale.lean)证明多个指定尺度及只用节点内部测试的限制。第 65–66 篇在五维覆盖全部尺度。三维全区间仍开放。 |
+| [同一样本的门槛](../paper/focs26_3d_balls_eps_nets.tex#L653) | 主线 [CommonScales](../lean/analysis/EpsNetsAnalysis/CommonScales.lean)、[MissingScale](../lean/analysis/EpsNetsAnalysis/MissingScale.lean)证明多个指定尺度及只用节点内部测试的限制。[75](75_strips_and_four_dimensional_scales.md) 把全部尺度推进到四维球和二维条带。三维全区间仍开放。 |
 | [坐标位数](../paper/focs26_3d_balls_eps_nets.tex#L660) | 主线二进表的有理参数预算为 $O_\delta(R^3)$ 位。[48](48_short_integer_ball_grid.md)、[49](49_congruent_balls_tangent_to_a_line.md)在三维自由数据上达到 $O(\log^2 R)$。第 70 篇的对数位结果专门处理三点门槛。[72](72_grid_precision_obstruction.md) 用新主线的分块和移位计数证明，柱面球或平面轴平行椭圆逐项实现完整表，数据、查询各自至少需要 $N^{\Omega(1)}$ 位，允许部分错项时也有界。[73](73_bit_bounds_for_cylinder_and_ellipses.md) 进一步对原柱面上的任意球及一般轴平行椭圆给出精度紧界。限制数据或查询任一端为 $B$ 位时，上界为 $O(R(1+\ln\min(R,B)))$。自由三维的对数位问题仍开放。 |
 | [11、12 点](../lean/analysis/EpsNetsAnalysis/ThresholdExamples.lean#L97) | 主线 Lean 验证 81、97 个指定三点迹，给出下界 7、8。第 39 篇的普遍上界使两者成为等号，并确定至 15 点。 |
 | [近圆与固定胖度](../lean/README.md#L43) | 主线得到任意固定近圆窗的下极限至少 4，以及固定下切线和水平半轴的单桶线性上界。[38jb](38jb_triangular_signs_on_all_retained_suffixes.md)给出保留后缀的逐横标容量，完整 2b 仍缺跨分离区间的复用总数界。[74](74_combining_aspect_buckets.md) 将多桶合并成本改为对数，结合主线下界得到 $c=R^a$（固定 $a>0$）时的双对数紧阶。 |
@@ -53,7 +53,7 @@ $$
 ### 路线图 4、手册第 4 和第 6 题
 
 * **固定维半空间。** 令 $h=\lfloor d/2\rfloor$。按自然对数，$d\ge4$ 固定时强网相对于 $\varepsilon^{-1}\ln(1/\varepsilon)$ 的上极限至多 $h-1$，下极限至少 $(h-1)/(8\ln2)$。这排除了手册提出的固定维 $d/2$ 首项。精确常数有待确定。[证明与量词](44_halfspace_leading_constants.md)
-* **全尺度同一样本。** [笔记 41](41_simultaneous_strong_nets.md)在同一个五维 $n$ 点整数样本上对所有 $0<\varepsilon\le1$ 同时达到 $\Omega(\min\{n,(1+\log(1/\varepsilon))/\varepsilon\})$，每个点可被查询区分。[笔记 65](65_paired_ball_scales.md)把位数从 $O(\log^2 n)$ 降到最优阶 $O(\log n)$，下界因子为 $1/7680$。[笔记 66](66_universal_ball_sequence.md)进一步固定一条五维无限点列，任意连续 $n$ 项均满足同一下界。对一个固定的无原子分布，独立同分布样本几乎必然在所有充分大的前缀上同时达到正确阶。三维已得到同一样本上全部 $r=o(\log n)$ 门槛的近全选下界。三维的全区间版本仍待证明。
+* **全尺度同一样本。** [笔记 41](41_simultaneous_strong_nets.md)在同一个五维 $n$ 点整数样本上对所有 $0<\varepsilon\le1$ 同时达到 $\Omega(\min\{n,(1+\log(1/\varepsilon))/\varepsilon\})$，每个点可被查询区分。[笔记 65](65_paired_ball_scales.md)把位数从 $O(\log^2 n)$ 降到最优阶 $O(\log n)$，下界因子为 $1/7680$。[笔记 66](66_universal_ball_sequence.md)进一步固定一条五维无限点列，任意连续 $n$ 项均满足同一下界。对一个固定的无原子分布，独立同分布样本几乎必然在所有充分大的前缀上同时达到正确阶。[75](75_strips_and_four_dimensional_scales.md) 用直线抽样和条带前缀把维数降到四维球，保留对数位与固定序列，基表依赖概率存在性。三维已得到同一样本上全部 $r=o(\log n)$ 门槛的近全选下界。三维的全区间版本仍待证明。
 * **分布和点间距。** [笔记 67](67_entropy_ball_nets.md)将支撑所在立方体等分成约 $1/\varepsilon$ 格，以 $D_\varepsilon$ 表示各格概率相对均匀分布的相对熵。在固定 $d\ge3$ 维，给定 $D_\varepsilon\le D$，最坏球强网是 $\Theta_d((1+D)/\varepsilon)$，其中 $D$ 不超过格数的自然对数。固定的有界支撑、有限熵密度有线性上界。[笔记 68](68_spread_ball_nets.md)还给出四维以上最坏网大小与点数、门槛、直径和最小间距的联合紧界。三维在间距比的对数和平方根对数之间仍有差距。
 
 ### 路线图 7
