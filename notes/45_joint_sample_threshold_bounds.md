@@ -13,7 +13,7 @@ $$
     \frac{rH(N,r)}{N}=\Theta\!\left(\min\{r,\ 1+\ln k\}\right).
                                                                     \tag{1}
 $$
-特别地，对每个有理数 $k\ge1$，只在正整数比 $N/r=k$ 的样本中取归一化上确界，其随 $k$ 的增长阶为 $\Theta(1+\ln k)$。这给出[问题 6](33_open_problems_and_next_frontiers_roadmap.md#L58)的增长阶部分；指定小窗口内超过 $5/2$ 的证书另见[笔记 43](43_finite_ball_scale_above_five_halves.md)。
+特别地，对每个有理数 $k\ge1$，只在正整数比 $N/r=k$ 的样本中取归一化上确界，其随 $k$ 的增长阶为 $\Theta(1+\ln k)$。这给出[问题 6](33_open_problems_and_next_frontiers_roadmap.md#L58)的增长阶部分；指定小窗口内超过 $5/2$ 的证书另见[笔记 43](43_finite_ball_scale_above_five_halves.md)。[笔记 54](54_moment_curve_clusters.md)进一步在该窗口取得严格超过三的精确实例和 Lean 下界。
 
 **定理 2.** 对每个 $N\ge64$，有同一组 $N$ 个三维整数点 $P_N$，同时对所有 $1\le r\le N$ 满足
 $$
