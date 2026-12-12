@@ -45,6 +45,7 @@ $$
 
 * **维数增长。** [笔记 40](40_quadratic_euclidean_self_cover.md)给出 $g_1(\mathbb R^d)=\Theta(d^2)$。指定总点数 $n$ 时，单源、全图有向、全图无向的自然覆盖线性规划最坏间隙都是 $\Theta(\min\{d^2,\log n\})$。[笔记 56](56_navigation_sector_bound.md)把单源二次项的下极限系数提高到 $0.0120944\ldots$，并给出三种问题的联合下界系数。
 * **三维。** [上界](42_euclidean_three_dimensional_gap.md)和[全参数下界证书](47_egsw28_all_m_certificate.md)给出 $33/14\le g_1(\mathbb R^3)\le6$。按距离贪心的最坏比值恰为 6。[笔记 58](58_egsw28_orientation_limit.md)排除了在指定 28 点构造内重新分配端点和权重来突破 $33/14$ 的可能。三维最优整数解相对分数解的上确界仍然开放。
+* **点对深度。** [笔记 61](61_plane_depth_sweep.md)处理 [EGSW §6](https://arxiv.org/pdf/2611.19600#page=16) 的非凸位置问题，将双侧平面深度的线性下界系数提高到 $0.1089596426\ldots$。在有内点时，经过两点的平面与包含两点的半空间需要分别处理。
 * **需与原稿作者优先核对。** [笔记 46](46_fixed_dimension_sos_rank.md)处理[导航图稿的平方和次数陈述](../paper/manuscript.tex#L588)。在该笔记列出的逐条覆盖、布尔条件及从句等式下，无额外预算的优化问题在任一固定 $d\ge2$ 维的最坏精确次数为 $\Theta_d(\sqrt n)$，这里 $n$ 是非源点数。加入显式预算的判定版有常数层数证明。平面例子可直接核对次数 6、12 的失败。原稿保留原文。作为一般覆盖结果，[笔记 59](59_symmetric_cover_exact_rank.md)给出 $k\ge2$ 时最坏精确次数 $\Theta(\min\{\sqrt{nk},n-k+1\})$，$k$ 是最少选择数。
 
 ### 已有结果的加强与来源
@@ -75,6 +76,7 @@ python -B experiments/verify_cover_sos_rank.py
 python -B experiments/verify_symmetric_cover_rank.py
 python -B experiments/verify_egsw28_all_m.py
 python -B experiments/verify_egsw28_orientation_limit.py
+python -B experiments/verify_plane_depth.py
 python -B experiments/verify_rectangle_piercing.py
 ~~~
 
