@@ -66,3 +66,5 @@ $$
 用 [Caro–Tuza 界](https://ajc.maths.uq.edu.au/pdf/52/ajc_v52_p235.pdf#page=2)。给顶点独立的均匀 $[0,1]$ 标记，保留没有在任何关联边上取得最大标记的点，得到独立集。给定本点标记 $t$，每条关联边的另两点至少一个标记大于 $t$ 的概率是 $1-t^2$。这些递增事件正相关（逐坐标条件化，单变量同增函数协方差非负）。故度数 $d$ 的点保留概率至少是 $\int_0^1(1-t^2)^d\,dt$。它对 $d$ 凸且递减，平均度小于 $6N$，即得开头的左端。对等半径球或其他子族，直接用全族的网。
 
 [整数复核](../experiments/three_point_balls/grid_corners.py) 逐点检查六张表的 216 个拐角，三种实现共 16,083 次判别。至多 16 个点的各表另穷举拐角独立数。这里只要求严格三点迹，[76](76_empty_sphere_triangles.md) 另讨论空球面。
+
+[Lean](../lean/analysis/EpsNetsAnalysis/GridCorners.lean) 用项目的 `StrongNetAtLeast` 验证单位球方向。对所有 $0<N\le mn$，圆柱面上存在 $N$ 点，命中所有含原点的三点以上单位球需至少 $N+1-m-n$ 点。`thousand` 取 $m=n=32$。在 `lean/analysis` 运行 `lake build EpsNetsAnalysis.GridCorners` 和 `lake env lean checks/GridCorners.lean`。三项审计通过。另一侧的通用计数、椭圆和变半径提升用上面的数学证明。
