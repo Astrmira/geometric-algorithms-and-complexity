@@ -6,7 +6,7 @@
 
 | 入口 | 优先核对 | 详细推导 |
 |---|---|---|
-| [三维球与半空间强网](../output/pdf/strong-nets.pdf) | 第 2–5 页十一点上界，第 6 页十九点样本，第 7–9 页超 3 构造。第 13–14 页讨论半空间首项，第 17–18 页改进三点球网漏选数。 | [39](39_three_point_ball_extremals.md)、[57](57_nineteen_point_triples.md)、[54](54_moment_curve_clusters.md)、[44](44_halfspace_leading_constants.md)、[60](60_tree_triple_traces.md) |
+| [三维球与半空间强网](../output/pdf/strong-nets.pdf) | 第 2–5 页十一点上界，第 6 页十九点样本，第 7–9 页超 3 构造。第 13–14 页讨论半空间首项，第 17–18 页改进三点球网漏选数，第 19–21 页用对数位整点实现五维全门槛下界。 | [39](39_three_point_ball_extremals.md)、[57](57_nineteen_point_triples.md)、[54](54_moment_curve_clusters.md)、[44](44_halfspace_leading_constants.md)、[60](60_tree_triple_traces.md)、[65](65_paired_ball_scales.md) |
 | [三维单位球与凸体平移](../output/pdf/congruent-balls.pdf) | 第 3–4 页等半径、共切直线的有理参数。第 5–6 页给出正曲率情形。 | [49](49_congruent_balls_tangent_to_a_line.md)、[50](50_translates_and_lp_balls.md)、[51](51_lean_congruent_balls.md) |
 | [欧氏导航图](../output/pdf/euclidean-navigation.pdf) | 第 2–7 页的分组复制和第 8–10 页的八方向构造。第 12–15 页的平方和模型关系到原稿中的精确性陈述。第 16–18 页给出一般覆盖的最坏次数，第 19–24 页处理三维几何，第 25–29 页给出点对深度和 5.59 上界。第 30–33 页把高维上下界都写成吻数的函数。 | [40](40_quadratic_euclidean_self_cover.md)、[56](56_navigation_sector_bound.md)、[46](46_fixed_dimension_sos_rank.md)、[59](59_symmetric_cover_exact_rank.md)、[42](42_euclidean_three_dimensional_gap.md)、[47](47_egsw28_all_m_certificate.md)、[58](58_egsw28_orientation_limit.md)、[61](61_plane_depth_sweep.md)、[63](63_halfspace_sampling_gap.md)、[64](64_kissing_navigation_blocks.md) |
 | [平面矩形穿刺](../output/pdf/rectangle-piercing.pdf) | 第 4–5 页共用实参数的抽样与四项计数。第 6–7 页质量下界与递推。 | [53](53_rectangle_piercing_and_weak_nets.md) |
@@ -39,7 +39,7 @@ $$
 ### 路线图 4、手册第 4 和第 6 题
 
 * **固定维半空间。** 令 $h=\lfloor d/2\rfloor$。按自然对数，$d\ge4$ 固定时强网相对于 $\varepsilon^{-1}\ln(1/\varepsilon)$ 的上极限至多 $h-1$，下极限至少 $(h-1)/(8\ln2)$。这排除了手册提出的固定维 $d/2$ 首项。精确常数有待确定。[证明与量词](44_halfspace_leading_constants.md)
-* **全尺度同一样本。** [笔记 41](41_simultaneous_strong_nets.md)在同一个五维 $n$ 点整数样本上对所有 $0<\varepsilon\le1$ 同时达到 $\Omega(\min\{n,(1+\log(1/\varepsilon))/\varepsilon\})$，每个点可被查询区分。三维已得到同一样本上全部 $r=o(\log n)$ 门槛的近全选下界。三维的全区间版本仍待证明。
+* **全尺度同一样本。** [笔记 41](41_simultaneous_strong_nets.md)在同一个五维 $n$ 点整数样本上对所有 $0<\varepsilon\le1$ 同时达到 $\Omega(\min\{n,(1+\log(1/\varepsilon))/\varepsilon\})$，每个点可被查询区分。[笔记 65](65_paired_ball_scales.md)把位数从 $O(\log^2 n)$ 降到最优阶 $O(\log n)$，下界因子为 $1/7680$。三维已得到同一样本上全部 $r=o(\log n)$ 门槛的近全选下界。三维的全区间版本仍待证明。
 
 ### 路线图 7
 
@@ -71,6 +71,7 @@ python -B experiments/three_point_balls/finite_scales.py
 python -B experiments/verify_short_ball_grid.py
 python -B experiments/verify_congruent_balls.py
 python -B experiments/verify_simultaneous_scales.py
+python -B experiments/verify_paired_scales.py
 python -B experiments/verify_quadratic_self_cover.py
 python -B experiments/verify_navigation_sectors.py
 python -B experiments/verify_navigation_blocks.py

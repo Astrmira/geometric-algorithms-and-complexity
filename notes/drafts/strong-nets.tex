@@ -31,7 +31,7 @@ Eleven clusters of six integer sites give
 Here $\tau^*$ is the minimum total fractional weight. Lean verifies both optima for all real open balls on these 66 sites. A larger member with 175 sites achieves $576/175$ at threshold 12.
 
 \heading{The role of the scale}
-Writing $k=N/r$, we obtain $H(N,r)=\Theta(\min\{N,k(1+\ln k)\})$ uniformly. For halfspaces in fixed dimension $d\ge4$, we bound the leading coefficient of $\eps^{-1}\ln(1/\eps)$ above by $\floor{d/2}-1$. This excludes the coefficient $d/2$ proposed in [1, Problem 4]. An independent construction in $\R^5$ attains the optimal order for all thresholds on the same sample of any prescribed size, addressing [1, Problem 6]. The simultaneous statement for three-dimensional balls remains open.
+Writing $k=N/r$, we obtain $H(N,r)=\Theta(\min\{N,k(1+\ln k)\})$ uniformly. For halfspaces in fixed dimension $d\ge4$, we bound the leading coefficient of $\eps^{-1}\ln(1/\eps)$ above by $\floor{d/2}-1$. This excludes the coefficient $d/2$ proposed in [1, Problem 4]. One sample in $\Z^5$ of any prescribed size $n$ attains the optimal order for all thresholds using $O(\log(2n))$ bits per coordinate, addressing [1, Problem 6]. The simultaneous statement for three-dimensional balls remains open.
 
 \sectionpage{01  /  THREE-POINT TRACES}{From balls to four-dimensional cuts}{lifting}
 A triple is \term{cuttable} if some affine function is positive on its three points and negative everywhere else in the sample. Call a four-set \term{free} if it contains no cuttable triple. The cut is always tested against the entire sample.
@@ -521,7 +521,77 @@ As on page 8 use $F_0+\delta H^\flat+\delta^2 J^\flat$ with cubic $H$ and linear
 
 For arbitrary $N$, take $k=\floor{\log_5 N-2\log_5\log_5 N}$ for large $N$. Fill with separated copies of size $n_0=(2k+2)5^k=o(N)$, trimming the last one. Surviving triples keep their witnesses, so at most $\ceil{N/n_0}(B_k+1)$ sites can be omitted. This gives the claimed coefficient.
 
-\sectionpage{18  /  CONTEXT AND VERIFICATION}{Lower coefficients and reproducibility}{credits}
+\sectionpage{18  /  ALL THRESHOLDS}{A logarithmic bit bound}{paired}
+The prefix construction on pages 15--16 uses $O(\log^2 n)$ bits per coordinate. The next construction changes the two resolutions in opposite directions. It keeps one effective binary condition at every scale.
+
+\claim{For every $n\ge1$ one sample in $\Z^5$ with $O(\log(2n))$ bits per coordinate satisfies, for all $0<\eps\le1$,
+\[
+        \tau_P(\eps)\ \ge\
+        \frac{1}{7680}\min\{n,(1+\log_2(1/\eps))/\eps\}.
+\]
+The tests separate every pair of sites. The bit bound is optimal in order by counting integer points in a box.}
+
+\heading{One surviving equality}
+Take positive integers $k,m$ and set $a=k+2m$, $b=k+m$. The query variables are a scale $0\le j\le m$ and binary strings $s_1,\ldots,s_a$ and $t_1,\ldots,t_b$. In each layer $1\le i\le k$ use labels given by two partial binary strings
+\[
+   u_i,\ldots,u_a,\qquad w_1,\ldots,w_{i+m},
+    \qquad u_{i+2h}=w_{i+h}\quad(0\le h\le m).
+\]
+There are $a$ independent bits, namely all the $u$ bits and $w_1,\ldots,w_{i-1}$. A query takes a label precisely when
+\[
+              s_r=u_r\ (r\ge i+2j),\qquad
+              t_r=w_r\ (r\le i+j).                                  \tag{6}
+\]
+At scale $j$, of each pair indexed by $h<j$ only the vertical bit is visible. For $h>j$ only the horizontal bit is visible. Exactly the pair at $h=j$ is fully visible. A block specified by the bits read in (6) thus has labels exactly when $s_{i+2j}=t_{i+j}$. It then has $2^j$ of them.
+
+\heading{The same leaf ordering for all scales}
+The hidden independent bits in such a block are precisely $u_{i+1},u_{i+3},\ldots,u_{i+2j-1}$. List all independent bits except $u_{i+1},u_{i+3},\ldots,u_{i+2m-1}$ first. Append those $m$ bits in reverse order. In this lexicographic ordering, every nonempty block at scale $j$ is an interval of $2^j$ labels. This lets us round to any prescribed number of sites without needing all labels to have descendants.
+
+\sectionpage{19  /  ALL THRESHOLDS}{Routes at changing resolutions}{pairroutes}
+Fix a scale $j$ and any selection of labels. At each layer $i$, hold fixed all the visible bits except $s_{i+2j}$ and $t_{i+j}$. Of these four blocks only $00,11$ carry labels. Mark these two blocks if neither contains a selection. Otherwise mark $01,10$.
+
+Between layers $i$ and $i+1$ hold fixed the bits visible at both, namely the horizontal bits starting at $i+2j+1$ and the vertical bits up to $i+j$. There is one more horizontal bit at layer $i$ and one more vertical bit at layer $i+1$. Exactly one of the two options at each layer is marked. Join them. This gives $2^{a-j}$ paths from the first layer to the last. The first horizontal string and the last vertical string of each path, completed by zeros, specify a query tracing the path.
+
+Each such query avoids all selected labels. Every group of four blocks with a selected label loses two nonempty blocks. All other nonempty blocks occur once. If a label represents a set of descendants, mark it as selected whenever at least one descendant is selected. For a bound $V$ on descendants per nonempty block, selecting $S$ descendants therefore leaves path queries of total size at least
+\[
+                      \text{total descendants}-2VS .                \tag{7}
+\]
+
+\heading{One geometric model for all the scales}
+Take $L\ge4$ with $k\le L/4$ and $k+m\le L$. Set $X_s=\sum_{r=1}^a s_r8^r$ and $Y_t=\sum_{r=1}^b t_r8^{-r}$, completing partial strings by zeros. Write $\delta=8^{-2L}$. Use sites $p=(X_u,\delta v)$ and balls of center $(X_s,z)$ and radius $\norm z$, where
+\[
+ \begin{aligned}
+ v&=(8^{2i},8^{4i},8^{4i}Y_w,8^{4i}Y_w^2),\\
+ z&=(8^{4j}/4,-8^{6j}Y_t^2,2\cdot8^{6j}Y_t,-8^{6j})/(2\delta).
+ \end{aligned}
+\]
+The squared radius minus squared distance equals
+\[
+ 8^{2i+4j}\left(\frac14-\frac{(X_s-X_u)^2}{8^{2(i+2j)}}
+                    -8^{2(i+j)}(Y_t-Y_w)^2\right)-\delta^2\norm v^2.
+\]
+Both normalized deviations are below $1/7$ on a match. On a miss at least one exceeds $6/7$, by the leading unmatched digit. As $\delta^2\norm v^2\le4\cdot8^{-2L}$, the margin in absolute value is greater than one. The tests at $j=0$ distinguish all labels, using the differing lengths read across layers and all independent bits within a layer.
+
+\sectionpage{20  /  ALL THRESHOLDS}{Five trees without gaps in scale}{pairedtrees}
+For $n\ge30$ divide the sites as evenly as possible among five trees of sizes $n_s\ge n/6$. Tree $s$ starts with one node. Write $2^{p_s}$ for its current node count. Start at $L=4$ and use the trees in cyclic order. For a turn of tree $s$ set $p=p_s$, take the largest power of two $k\le L/4$ and put $m=L-p-k$. Give each node $k2^a$ children as on page 19. The scales $j=m,\ldots,0$ give precisely
+\[
+              z=p+a-j\in[L,L+m].
+\]
+Update $p_s$ to $L+m+\log_2 k$ and $L$ to $L+m$. After first covering $\floor{\log_2 n}$ take five more turns. All final node counts then exceed $n$.
+
+At the beginning of each turn $p_s\le L/2$. Initially this holds. Assuming the bound, $m\ge L/4$ and the new $p_s$ is at most $9/8$ times the new $L$ since $\log_2 k\le k/2$. Four intervening turns increase $L$ by a factor at least $(5/4)^4>9/4$, proving the induction. In particular $k>L/8\ge z/16$.
+
+\heading{Rounding and counting}
+Split $[0,1)$ equally at each node, ordering children by layer and then as on page 19. Retain the leaves containing $(r+1/2)/n_s$ for $0\le r<n_s$. A nonempty block at a given parent occupies an interval of length $1/(k2^z)$, so it contains at most $V=\ceil{n_s/(k2^z)}$ retained sites. For $\eps\le1/192$ take
+\[
+         z=\min\{\floor{\log_2(1/(12\eps))},\floor{\log_2 n}\}.
+\]
+Summing (7) across the $2^p$ parents gives $2^z$ queries avoiding the net. Their total size is at least $n_s-2VS$ and at most $2^z\eps n\le n_s/2$. Hence $S\ge\min(n_s,k2^z)/8$. At the cap $z=\floor{\log_2 n}$ this is at least $n/48$. Otherwise $2^z>1/(24\eps)$ and $1+\log_2(1/\eps)<z+6\le5z/2$. This proves the claim on page 19. For smaller $n$ or larger $\eps$, one selected point suffices as a lower bound.
+
+\heading{Placing the trees}
+Use disjoint unit root balls with integer centers. Each local model fits in radius $8^{9L}$ and has site denominators dividing $8^{4L}$. Its power margin gives distance to the test spheres greater than $8^{-10L}$. Shrink by $8^{-10L}$ and use balls of radius $8^{-22L}$ around the children as containers for the next models. These disjoint containers preserve all ancestor signs. Since $\sum L=O(\log n)$, clearing dyadic denominators costs $O(\log n)$ bits. Note 65 and \file{verify_paired_scales.py} give details.
+
+\sectionpage{21  /  CONTEXT AND VERIFICATION}{Lower coefficients and reproducibility}{credits}
 \heading{A lower coefficient for halfspaces}
 Following the coordinate reuse idea of [5], take $h-1$ copies of the grid with common horizontal coordinate and independent vertical coordinates. For inverse threshold $t$ set $Q=2\ceil{t/2}$, $a=\ceil{\log_2Q}$ and delete level zero. Retain all eligible blocks inside the prefix. There are $M\ge(h-1)(a-4)Q/4$ labels. The routing lemma starts from the same even columns in all copies. Combining paths with the same start gives $Q/2$ queries partitioning the unselected labels. Hence a net needs
 \[
