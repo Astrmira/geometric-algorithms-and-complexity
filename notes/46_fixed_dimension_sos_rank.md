@@ -24,7 +24,7 @@ $$
            \sup_P\frac{\mathrm{OPT}(P)}{\mathrm{SoS}_{2t}(P)}
                         =g_1(\mathbb R^d).
 $$
-这包括基础线性规划有距离等号的原始构型。结合[笔记 40](40_quadratic_euclidean_self_cover.md)，每个固定次数的维数增长阶均为 $\Theta(d^2)$。固定 $t$ 时，二维上确界为 2，三维至少为 $33/14$，这里使用[项目原来的 LP 下界](../paper/manuscript.tex#L184)。
+这包括基础线性规划有距离等号的原始构型。结合[笔记 40](40_quadratic_euclidean_self_cover.md)，每个固定次数的维数增长阶均为 $\Theta(d^2)$。固定 $t$ 时，二维上确界为 2，三维至少为 $33/14$，这里使用[项目原来的 LP 下界](../paper/manuscript.tex#L291)及[笔记 47 的全参数证书](47_egsw28_all_m_certificate.md)。
 
 相关结果包括 [Kurpisz，ICALP 2019](https://doi.org/10.4230/LIPIcs.ICALP.2019.79) 对一个对称集合覆盖实例的平方根阶下界，以及 [Kurpisz、Potechin、Wirth，式 (3) 和定理 3](https://arxiv.org/pdf/2107.04100#page=3) 对同一实例的上界。以下把一般覆盖、欧氏自诱导实现和预算的作用分别证明。这里的精确性只指最小目标值，未要求恢复整个整数凸包。
 
