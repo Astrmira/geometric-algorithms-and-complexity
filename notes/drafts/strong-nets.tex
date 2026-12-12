@@ -371,7 +371,7 @@ For $N\ge64$ put $L=\log_2 N$, $Q=2\ceil{2N/(L-\log_2 L-3)}$, and $a=\ceil{\log_
 \[
  \tau_r(P_N)\ge N-(r-1)\ceil{\frac{2N}{L-\log_2 L-3}} .
 \]
-In particular $H_N\ge N-(4+o(1))N/\log_2 N$.
+In particular $H_N\ge N-(4+o(1))N/\log_2 N$. Pages 17--18 improve the coefficient for triples.
 
 \heading{How many points can be omitted?}
 In a perturbed four-dimensional hull with $e$ edges there are $2(e-N)$ triangular faces. Each nonedge $ab$ meets the convex hull of at most four other vertices. Project along its line and apply Carathéodory in three dimensions. An intersection outside the segment would contradict extremality, and separation of the line would expose an edge. Thus a cuttable triple containing $ab$ must take its third member from these four vertices. The edge lemma gives fewer than $2N^2$ triple traces. Sample points with probability $1/\sqrt{6N}$ and discard one per surviving triple. The expected size left is at least $2\sqrt N/(3\sqrt6)$. Its complement is a net, so $N-H_N$ grows at least as fast as $\sqrt N$.
@@ -470,7 +470,58 @@ For $(1+\log_2 n)/n\le\eps\le1/24$, place $L=\log_2(1/(6\eps))$ in such an inter
 \]
 So the level exists and every group count is at least half its mean. A heavy grid test in a prefix has at least $n/(6T2^l2^a)\ge\eps n$ points. Summing disjoint groups gives $T2^lm_a/2>(a+3)/(96\eps)\ge(1+\log_2(1/\eps))/(3168\eps)$ since $L\le33a$. For larger $\eps$ one point suffices for this lower estimate. Below the cutoff, monotonicity gives at least $n/9504$ using $\log_2 x/x\le1/(e\ln2)$ for $x=1+\log_2 n$.
 
-\sectionpage{16  /  CONTEXT AND VERIFICATION}{Lower coefficients and reproducibility}{credits}
+\sectionpage{16  /  THREE-POINT TRACES}{One exceptional site per leaf pair}{tree}
+Write $\alpha(P)=\abs P-\tau_3(P)$ for the largest number of omissions. The routing estimate on page 12 treats all thresholds. For triples we can lower its asymptotic coefficient by using a different sample.
+\claim{For all $N$, there are integer samples with $O(\log^2(2N))$ bits per coordinate giving
+\[
+ N-H_N\le \left(\frac{2\log_2 5}{3}+o(1)\right)\frac N{\log_2 N}.
+\]
+At $N=(2k+2)5^k$ the upper bound on the number omitted is $(4\cdot5^k-2^k)/3+1$. In particular $H_{1000}\ge835$.}
+
+\heading{The required triples}
+Index clusters by leaves $i$ of a complete 5-ary tree of depth $k$, with digits modulo 5. Within each cluster use slots $-1,0,1,\ldots,2k$. Slot $h=2(r-1)+b$ with $b=1,2$ targets the entire sibling subtree obtained by adding $b$ to digit $r$, keeping the earlier digits. For two distinct leaves exactly one direction $i\xrightarrow{h}j$ holds, at the first difference. We require the traces
+\[
+ \{(i,a),(i,h),(j,c)\}\quad(-1\le a<h,\ -1\le c\le2k),\qquad
+ \{(i,-1),(j,-1),(j,0)\}.
+\]
+
+\heading{Counting omissions}
+Let $U$ be the leaves with omissions. At most one leaf can omit both base slots $-1,0$. Except for the first omission in each leaf, any omitted positive slot points to a subtree disjoint from $U$. Hence $\alpha\le 1+\max_U\Phi(U)$ where $\Phi$ counts $\abs U$ plus all positive slots at $U$ pointing to empty subtrees. This is tight for the listed triples. Omit slot 0 at each leaf of $U$, all the counted positive slots and one copy of $-1$.
+
+Charge each counted slot to the empty leaf obtained by changing just its assigned digit. A leaf can receive at most two charges at one level. A deeper source for the same leaf would be in an empty subtree. Thus $\Phi(U)+\abs U\le 2\cdot5^k$.
+
+Put $m=5^{k-1}$, $B=\max\Phi$ at height $k-1$. If an occupied child points to $e$ empty siblings, its contribution is at most $B$ for $e=0$ and at most $(1+e)m$ otherwise by the charging inequality. With $s$ occupied children, $\sum e=2s-\binom{s}{2}$. For $s=1,\ldots,5$ the respective bounds are
+\[
+         3m,\qquad 5m,\qquad 5m+B,\qquad 4m+2B,\qquad 5B .
+\]
+Since $m\le B\le4m/3$, the fourth wins. Leave one child empty, fill its two predecessors and optimize the remaining two children to attain it. Starting at $B_0=1$ this gives $B_k=(4\cdot5^k-2^k)/3$.
+
+\sectionpage{17  /  THREE-POINT TRACES}{Realizing the tree by strict balls}{treespheres}
+Put $R=4096$, $d_r=R^{-r(r+1)/2}$ and identify $i$ with $\sum i_rd_r$. Write $\lambda_{ih}$ for the first leaf in the target subtree. With $o(i)=(i,i^2,i^3)$ and $u_i=o'(i)$ take
+\[
+ \begin{gathered}
+ x_{-1}=0,\qquad x_0=1,\qquad x_h=R^h/d_r^2\quad(h=2(r-1)+b),\\
+ T=x_{2k},\qquad \delta=T^{-10},\qquad
+ v_{ih}=\norm{u_i}^2\frac{o(\lambda_{ih})-o(i)}{\norm{o(\lambda_{ih})-o(i)}^2},\\
+ P_{ih}=o(i)+\delta x_hu_i+\delta^2 x_h^2v_{ih},\qquad
+ Z_{ih}=\floor{T^{24}P_{ih}} .
+ \end{gathered}
+\]
+Set $v=0$ for both base slots. Fix $i\xrightarrow h j$. Use the polynomial $Q$ and sphere function $F_0$ on page 7. At $P_{i\ell}$ the constant and linear terms of $F_0$ vanish. The quadratic coefficient is $x_\ell s_{i\ell}$ with $s_{i0}=\norm{u_i}^2$ and, for $\ell>0$, $\lambda=\lambda_{i\ell}$,
+\[
+ s_{i\ell}=x_\ell \norm{u_i}^2\frac{Q(\lambda)}{\norm{o(\lambda)-o(i)}^2}
+      \ \in\ x_\ell(\lambda-j)^2 [1/2,4] .
+\]
+Use the same identity at $j$. If the first difference is at $D$, then $s_{ih}\le 100R^{h-2(D+1)}<1/4$. For every other positive slot at either leaf the parameter gap to the other leaf lies between $d_{\min(r,D)}/2$ and $5d_{\min(r,D)}$. Thus after skipping $h$ the slopes increase by factors at least $R/800>4$, starting from slot 0.
+
+\heading{Selecting slots}
+At each leaf $w$ use the score $x_\ell(s_{w\ell}-\sigma_w)-\theta_w$, with score $-\theta_w$ at $-1$. To select ordinary slot $a\ge0$ take $(\sigma,\theta)=(2s_{wa},-3x_as_{wa}/4)$. For $-1$ take $(1/2,1/4)$. The growth of $x$ and the ordinary slopes gives exactly the requested negative scores, including $h$ on the first side since $a<h$. For the second triple take $(-1,1/2)$ at $i$ and $(s_{j0},1/2)$ at $j$. Every absolute score is at least $1/4$.
+
+As on page 8 use $F_0+\delta H^\flat+\delta^2 J^\flat$ with cubic $H$ and linear $J$ satisfying $H(w)=0$, $H'(w)=-\sigma_w$, $J(w)=-\theta_w$. The scores are the quadratic coefficients. Since $\norm v\le4T$ and $\abs{i-j}\ge1/(2T)$, the higher terms are at most $4096\delta^3 T^6$. Elsewhere $Q\ge 1/(16T^4)$ and the change is at most $4000\delta T^3$. Rounding costs at most $300T^{-24}$, preserving all signs. Note 60 details these bounds.
+
+For arbitrary $N$, take $k=\floor{\log_5 N-2\log_5\log_5 N}$ for large $N$. Fill with separated copies of size $n_0=(2k+2)5^k=o(N)$, trimming the last one. Surviving triples keep their witnesses, so at most $\ceil{N/n_0}(B_k+1)$ sites can be omitted. This gives the claimed coefficient.
+
+\sectionpage{18  /  CONTEXT AND VERIFICATION}{Lower coefficients and reproducibility}{credits}
 \heading{A lower coefficient for halfspaces}
 Following the coordinate reuse idea of [5], take $h-1$ copies of the grid with common horizontal coordinate and independent vertical coordinates. For inverse threshold $t$ set $Q=2\ceil{t/2}$, $a=\ceil{\log_2Q}$ and delete level zero. Retain all eligible blocks inside the prefix. There are $M\ge(h-1)(a-4)Q/4$ labels. The routing lemma starts from the same even columns in all copies. Combining paths with the same start gives $Q/2$ queries partitioning the unselected labels. Hence a net needs
 \[
@@ -494,7 +545,7 @@ The programs in \file{experiments/three_point_balls/} can be run independently. 
 In \file{experiments/}, use the following two scripts for the coordinate constructions.\\
 \file{verify_short_ball_grid.py} checks the three-dimensional grid.\\
 \file{verify_simultaneous_scales.py} checks the prefix construction.\\
-Notes 39, 41, 44, 45, 48, 52, 54 and 57 contain full arguments and commands. Lean checks the 15-site lower bound in \file{ThreePointWitness} and both 66-site optima in \file{MomentExact}.
+Notes 39, 41, 44, 45, 48, 52, 54, 57 and 60 contain full arguments and commands. Lean checks the 15-site lower bound in \file{ThreePointWitness} and both 66-site optima in \file{MomentExact}.
 
 \heading{References}
 {\small

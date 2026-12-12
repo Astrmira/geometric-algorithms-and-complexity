@@ -6,7 +6,7 @@
 
 | 入口 | 优先核对 | 详细推导 |
 |---|---|---|
-| [三维球与半空间强网](../output/pdf/strong-nets.pdf) | 第 2–5 页十一点上界，第 6 页十九点样本，第 7–9 页超 3 构造。第 13–14 页讨论半空间首项。 | [39](39_three_point_ball_extremals.md)、[57](57_nineteen_point_triples.md)、[54](54_moment_curve_clusters.md)、[44](44_halfspace_leading_constants.md) |
+| [三维球与半空间强网](../output/pdf/strong-nets.pdf) | 第 2–5 页十一点上界，第 6 页十九点样本，第 7–9 页超 3 构造。第 13–14 页讨论半空间首项，第 17–18 页改进三点球网漏选数。 | [39](39_three_point_ball_extremals.md)、[57](57_nineteen_point_triples.md)、[54](54_moment_curve_clusters.md)、[44](44_halfspace_leading_constants.md)、[60](60_tree_triple_traces.md) |
 | [三维单位球与凸体平移](../output/pdf/congruent-balls.pdf) | 第 3–4 页等半径、共切直线的有理参数。第 5–6 页给出正曲率情形。 | [49](49_congruent_balls_tangent_to_a_line.md)、[50](50_translates_and_lp_balls.md)、[51](51_lean_congruent_balls.md) |
 | [欧氏导航图](../output/pdf/euclidean-navigation.pdf) | 第 2–7 页的分组复制和第 8–10 页的八方向构造。第 12–15 页的平方和模型关系到原稿中的精确性陈述。第 16–18 页给出一般覆盖的最坏次数，第 19–24 页处理三维。 | [40](40_quadratic_euclidean_self_cover.md)、[56](56_navigation_sector_bound.md)、[46](46_fixed_dimension_sos_rank.md)、[59](59_symmetric_cover_exact_rank.md)、[42](42_euclidean_three_dimensional_gap.md)、[47](47_egsw28_all_m_certificate.md)、[58](58_egsw28_orientation_limit.md) |
 | [平面矩形穿刺](../output/pdf/rectangle-piercing.pdf) | 第 4–5 页共用实参数的抽样与四项计数。第 6–7 页质量下界与递推。 | [53](53_rectangle_piercing_and_weak_nets.md) |
@@ -19,7 +19,7 @@ $H_N$ 是 $N$ 点样本中，命中所有至少含三点的三维球所需最小
 $$
           (H_{11},H_{12},H_{13},H_{14},H_{15})=(7,8,9,10,11).
 $$
-[笔记 39](39_three_point_ball_extremals.md)给出两个独立的有限上界证明入口和十五点整数见证。七个直接布尔公式均通过独立的 DRAT 不可满足性证明检查。[笔记 57](57_nineteen_point_triples.md)得到 $16\le N\le19$ 时 $N-5\le H_N\le N-4$，其中十九点样本的最小网恰为 14。[笔记 45](45_joint_sample_threshold_bounds.md)还给出 $H_N/N\to1$。当前 $N-H_N$ 的上下界为 $\Omega(\sqrt N)$ 与 $O(N/\log N)$。
+[笔记 39](39_three_point_ball_extremals.md)给出两个独立的有限上界证明入口和十五点整数见证。七个直接布尔公式均通过独立的 DRAT 不可满足性证明检查。[笔记 57](57_nineteen_point_triples.md)得到 $16\le N\le19$ 时 $N-5\le H_N\le N-4$，其中十九点样本的最小网恰为 14。[笔记 45](45_joint_sample_threshold_bounds.md)还给出 $H_N/N\to1$。[笔记 60](60_tree_triple_traces.md)用五叉树改进上界系数，得到 $\Omega(\sqrt N)\le N-H_N\le (2\log_2 5/3+o(1))N/\log_2 N$，其中 $H_{1000}\ge835$。
 
 ### 路线图 6
 
@@ -63,6 +63,7 @@ g++ -std=c++20 -O3 experiments/verify_three_dimensional_cover.cpp -o /tmp/cover
 /tmp/cover
 python -B experiments/three_point_balls/lower.py
 python -B experiments/three_point_balls/nineteen.py
+python -B experiments/three_point_balls/tree_triples.py
 python -B experiments/three_point_balls/moment_clusters.py
 python -B experiments/three_point_balls/finite_scales.py
 python -B experiments/verify_short_ball_grid.py
