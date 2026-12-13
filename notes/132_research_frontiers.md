@@ -410,7 +410,9 @@ $$
 
 **141 条同步实现。** [双线加离线中层](../experiments/frontier_followup/c7-141-mixed-off-line/README.md)保留指定层 2 的 108 条，同时增加层 1 的 18 条和层 3 的 15 条；完整表未解。
 
-**单一 135 点布局已覆盖 513/621。** [保留全部端点迹并加入 189 个非端点迹](../experiments/frontier_followup/c7-513-three-traces/README.md)通过 69,255 个严格符号检查。[双线承载中层的结构障碍](../experiments/frontier_followup/c7-middle-carrier-obstruction/README.md)保证该拓扑至少漏掉 27 个，完整构造仍开放。
+**固定的完整端点布局恰好覆盖 516/621。** [任意球心与半径的完整精确分类](../experiments/frontier_followup/c7-516-exact-layout/README.md)排除了余下 105 个迹在这一组坐标上的可行性；不是任意布局的上界。
+
+**另一单一 135 点布局已覆盖 513/621。** [保留全部端点迹并加入 189 个非端点迹](../experiments/frontier_followup/c7-513-three-traces/README.md)通过 69,255 个严格符号检查。[双线承载中层的结构障碍](../experiments/frontier_followup/c7-middle-carrier-obstruction/README.md)保证该拓扑至少漏掉 27 个，完整构造仍开放。
 
 **全部 324 个指定端点三元迹已实现。** [有符号中心微偏移与单侧投影](../experiments/frontier_followup/c7-all-324-endpoint/README.md)在同一组 135 点上完成，逐项验证 43,740 个严格距离条件；完整 621 三元迹仍开放。
 
