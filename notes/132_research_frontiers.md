@@ -410,6 +410,8 @@ $$
 
 **141 条同步实现。** [双线加离线中层](../experiments/frontier_followup/c7-141-mixed-off-line/README.md)保留指定层 2 的 108 条，同时增加层 1 的 18 条和层 3 的 15 条；完整表未解。
 
+**全部 324 个指定端点三元迹已实现。** [有符号中心微偏移与单侧投影](../experiments/frontier_followup/c7-all-324-endpoint/README.md)在同一组 135 点上完成，逐项验证 43,740 个严格距离条件；完整 621 三元迹仍开放。
+
 **指定中层 108/108 已实现。** [逐块重排与双线中点](../experiments/frontier_followup/c7-layer2-complete/README.md)在同一 135 点布局实现全部指定层 2 端点三元迹；两条端点直线若还承载所有中层点，仍不可能完成 324 个端点三元迹。
 
 **自由投影构造。** [135 点上实现指定的 90/108 个中层三元迹](../experiments/frontier_followup/c7-free-projections-middle/README.md)，超过精确投影家族上限 81；中层无限制布局和其他层组合尚不完整。
