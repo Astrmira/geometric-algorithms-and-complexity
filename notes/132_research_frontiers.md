@@ -254,7 +254,7 @@ $$
 
 ### C2　自由三维球的精度、间距与低共度构造
 
-**直接压缩的障碍。** [两种等面积椭圆轴比](../experiments/frontier_followup/c2-two-ellipse-score-barrier/README.md)已足以排除正行列重权后保留完整分数的三维球表示，并有量化残差下界。不排除只保留符号的转换。
+**直接压缩的障碍。** [两种等面积椭圆轴比](../experiments/frontier_followup/c2-two-ellipse-score-barrier/README.md)已足以排除正行列重权后保留完整分数的三维球表示，并有量化残差下界。不排除只保留符号的转换。[三直轨九球](../experiments/frontier_followup/c2-three-rail-width/README.md)另给该窄弦模型的精确下确界，约束直轨方案，不约束一般自由点集。
 
 **分支部分结果。** [自由球关联表的双向位长转移](../experiments/frontier_followup/ball-thresholds-and-precision/C2.md) 将数据端与查询端的短位表示存在性联系起来；有边界非命中时允许统一微缩球，未构造新的短位困难表。
 
