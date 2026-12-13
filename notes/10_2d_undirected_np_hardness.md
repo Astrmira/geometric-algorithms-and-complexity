@@ -63,6 +63,8 @@ $$\{s, t\} \text{ 必选} \;\iff\; s \text{ 是 } t \text{ 的（非严格）最
 
 ---
 
+> **分支复核说明：** [现有直线导线的整数反例](../experiments/frontier_followup/planar-wire-cut-interface/README.md)否定上面固定切口只剩一个变量的字面主张。下文继续作为单端口代价等价的条件推导；尚非全局归约。
+
 ## 3. 假设接口分解成立时的独立集归约
 
 设 $G = (V, E)$ 为任意平面立方图（每个顶点度数恒为 $3$），由 Biedl–Kant (1998) 在多项式时间构造 $G$ 的 $O(|V|) \times O(|V|)$ 正交格线嵌入，按步长 $S = 3200$ 放缩至 $100\mathbb{Z} \times 100\mathbb{Z}$ 法拉第笼中：

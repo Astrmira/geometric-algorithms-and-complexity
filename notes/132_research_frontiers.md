@@ -60,6 +60,8 @@
 
 ### A2　二维无向最少边可导航图的精确复杂性
 
+**分支反例。** [原直线导线固定切口](../experiments/frontier_followup/planar-wire-cut-interface/README.md) 留下两条不可用行包含消去的跨缝变量，否定了字面单端口分解。有限局部性和自适应选缝给出一条修补路线，但不证明代价等价或全局困难性。
+
 **原归约有条件，精确分类仍待完成。** 在平面整数点集上，问能否用至多 $K$ 条无向边满足每个有序点对的严格下降要求。验证给定边集可以逐对检查。无向边能让两端同时获益，逐源最优值相加不能求无向最优值。
 
 [10](10_2d_undirected_np_hardness.md) 和 [15 §2](15_route1_low_dim_dichotomy.md#L106) 保存局部装置、网格和去平局方案。综合稿第 19 章将一般归约写成条件命题，所缺条件在这里完整列出。
@@ -120,7 +122,7 @@ $$
 
 ### B1　从导航预算到 P 与 NP
 
-**分支证据。** [二十点 dodecahedral 图](../experiments/frontier_followup/cubic-representatives/b1_batching_cubic.md) 的 \(q_{\min}=3\) 覆盖全部 10,350 种合法切分；另在连通三正则非二部无孪生图族上给出坏切分指数下界和好切分线性生成。它们不证明一般最坏运行时间界。
+**分支证据。** [二十点 dodecahedral 图](../experiments/frontier_followup/cubic-representatives/b1_batching_cubic.md) 的 \(q_{\min}=3\) 覆盖全部 10,350 种合法切分；另在连通三正则非二部无孪生图族上给出坏切分指数下界和好切分线性生成。[完整三正则图枚举](../experiments/frontier_followup/cubic-minimum-census/generation.md)进一步排除所有更小的连通、非二部、无重复开邻域实例，所以 20 是这个限定类的最小阶。它们不证明一般最坏运行时间界。
 
 **长期目标。** 给定二进制编码的整数点集和边数预算，判定是否存在满足要求的图。这与检查一张给定图、求一般近似最近邻或在固定维数枚举有区别。[01](01_conway_theorem9_anatomy.md)、[12](12_path_b_sos_and_moment_embedding.md) 与[早期导航稿](../paper/manuscript.tex) 记录了由覆盖到几何的归约。
 
@@ -141,6 +143,8 @@ $$
 <a id="b2"></a>
 
 ### B2　重量受限的最坏情形奇偶判定
+
+**分支结论。** [严格双正则、固定围长的正比例残差间隙](../experiments/frontier_followup/parity-regular-gap-and-saturation/README.md) 可在同一固定重量比例下成立，常数随指定围长变化。原两种零残差装置的饱和区间也已分类：二部源在第一个奇数门槛就是旧仿射猜想的反例。
 
 对简单三一致超图 $H$，令 $B_H$ 的每一行代表一条边。给定整数 $W,t$，判定
 
@@ -253,6 +257,8 @@ $$
 
 ### C3　覆盖一段门槛最少要准备多少套样本
 
+**分支部分结果。** [共同线序、可任意拼接的区间层模型](../experiments/frontier_followup/common-order-sample-menu/README.md) 得到多项式门槛带的极值与最少样本菜单的容量判据。[临界门槛的常数和同指数双样本障碍](../experiments/frontier_followup/common-order-critical-scale/README.md)也可精确给出。 两个具体临界门槛的[最优单样本比例](../experiments/frontier_followup/common-order-critical-joint/README.md)为 \((7+3\sqrt3)/22\)。不声称这些查询组合能由三维球或椭圆全部实现。
+
 在给定的输入类 $\mathcal A_N$ 内计算逐门槛极值 $H(N,r)$。固定 $0<\eta<1$，令 $K_\eta(I)$ 为最小的 $k$，使存在 $P_1,\ldots,P_k\in\mathcal A_N$，每个 $r\in I$ 都有 $\max_i\tau_r(P_i)\ge\eta H(N,r)$。可按门槛选套，不能按门槛另造输入。
 
 **统一比较。** 令 $U_I=N^{-1}\sum_{r\in I}H(N,r)$，$V_I=N^{-1}\max_{P\in\mathcal A_N}\sum_{r\in I}\tau_r(P)$。当 $V_I>0$ 时有
@@ -314,6 +320,8 @@ $$
 
 ### C6　空球接触、空单形与多胞体刻面
 
+**分支进展。** [每对一层树证书的精确独立数](../experiments/frontier_followup/facet-method-boundaries/TREE.md) 给出该方法的首项障碍；[五维维修限制](../experiments/frontier_followup/facet-method-boundaries/FIVE.md) 只计含辅助顶点的刻面，不数辅助点；[高维瘦格](../experiments/frontier_followup/facet-method-boundaries/GRID.md) 改善对数因子，不变幂次。
+
 令 $\alpha(Q)$ 是不包含任何完整刻面的最大顶点子集大小，横截比为 $1-\alpha(Q)/N$。这一节的 $\alpha(Q)$ 是独立数。严格空球接触要求内部无样本，边界恰含指定顶点，不能和 C5 普通开球迹互换。
 
 - **趋近一的速度。** [104](104_pair_branch_tetrahedra.md)、[105](105_formal_branch_tetrahedra.md) 给出四维内接单纯多胞体横截比可趋于一，书面构造的独立数上界为 $(1+o(1))N\sqrt{\ln\ln N/(2\ln N)}$。[107](107_polynomial_facet_decay.md) 在固定 $d\ge5$ 给出 $O_d(N^{1-1/((d-1)^2+1)}(\ln N)^2)$。两者都是构造侧。需给普遍下界或更快的构造，特别是四维能否有多项式改进。对应 Dobbins–Lee 1.9。
@@ -323,6 +331,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**分支结论。** [全轴三次式包络的最短反例](../experiments/frontier_followup/cubic-envelope-words/README.md) 是 `ACBCBA`，恰可在六个固定横标严格取样，却不能成为整个实轴的包络词。两端同胜者时已有充要分类；不同端点的一般判定仍开放。 对指定的球面径向相对单纯形，[无共同投影极点](../experiments/frontier_followup/radial-simplex-pole-obstruction/README.md) 的障碍允许任意严格内点，仍不决定自由十点 20 条标签。
 
 1. **三阶 Davenport–Schinzel 词。** [38jp](38jp_depth_two_pairs_and_real_envelopes.md) 已给全实轴三次多项式包络严格胜者换名次数 $\Theta(n(1+\alpha(n)))$，以及固定桶椭圆并集复杂度和二重覆盖列对数的紧阶。新题是给定一个具体三阶词，如何判定它是否可由全轴三次式实现？必须说明要求恰好实现整个词，还是只在有限横标上读出子序列。先求最小不可实现词或一个充分条件。
 2. **135 点跨层表。** [29 §3.3](29_last_breath_alteration_and_s3_frontiers.md#L99) 的 $R(3,4,3)$ 有 621 条三元边。任取至多六点限制可实现，整体坐标仍待确定。先找七点以上共享多条边的障碍，或给同一组点的全部严格球迹证书。$R(3,4,4)$ 的 216 条四元边是另一问题。这个遗留构型不影响 C1 之前已完成的逐门槛下界。
