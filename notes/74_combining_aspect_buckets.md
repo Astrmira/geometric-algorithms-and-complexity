@@ -1,5 +1,7 @@
 # 74　轴比可以增长时，合并多个桶的代价
 
+**后续。** [129](129_uniform_ellipse_aspect_bound.md) 补齐 $[1/c,c]$ 随门槛增长时的中间区间。这里的式 (1) 仍适用于任意放置的 $m$ 个桶，不要求相邻。对偶问题见 [130](130_uniform_dual_ellipse_aspect_bound.md)。
+
 接 [73 的低重叠计数](73_bit_bounds_for_cylinder_and_ellipses.md)。用主线 [BinaryAspect.aspect_lower](../lean/analysis/EpsNetsAnalysis/BinaryAspect.lean) 对比。$R=1/\varepsilon\ge 2$，本篇不限制坐标精度。
 
 若轴平行椭圆的横纵半轴比落入 $m$ 个区间 $[s_i,2s_i]$ 的并，则原始强网只需

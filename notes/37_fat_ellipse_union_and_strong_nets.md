@@ -1,5 +1,14 @@
 # 固定胖度椭圆的并集复杂度与任意点集上的强网
 
+**可变轴比的后续结果。** [129](129_uniform_ellipse_aspect_bound.md) 和 [130](130_uniform_dual_ellipse_aspect_bound.md) 给出对 $R=1/\varepsilon\ge2$ 和 $c>1$ 一致的书面证明。允许轴比落在整个 $[1/c,c]$ 内，常数与 $c,R$ 都无关。
+
+| 选取对象 | 最坏强网大小 |
+|---|---|
+| 输入点，命中重椭圆 | $\Theta(R[\alpha(R)+\min\{\ln R,\ln(1+\ln c)\}])$ |
+| 输入椭圆，覆盖深点 | $\Theta(R[\ln(2+\alpha(R))+\min\{\ln R,\ln c\}])$ |
+
+单一轴比另计，两者均为线性阶。下文固定区间的 Lean 证明范围保持不变。
+
 令 \(F_c(\varepsilon)\) 为半轴比落在 \([1/c,c]\) 内的轴平行开椭圆在任意非空有限平面点集上所需的最坏原始强网大小。记 \(r=1/\varepsilon\)，\(L(r)=1+\log^*(2+r)\)，\(\alpha\) 为逆 Ackermann 函数。
 
 **完整 2b 的精确阶。** 对任意固定 \(c>1\)，

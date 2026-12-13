@@ -4,6 +4,8 @@
 
 ## 合并后逐题统计
 
+**统计之后的进展。** 第 2 项的加强版见 [129 原始方向](129_uniform_ellipse_aspect_bound.md) 与 [130 对偶方向](130_uniform_dual_ellipse_aspect_bound.md)。两篇研究轴比区间长度也可依赖门槛时的统一数量级。重点检查 129 的长弦去重、截断首项替换、只重选列而不重置副本，以及 130 的四交公共内盘半径与浅层打包常数。[有限核验程序](../experiments/ellipse_evidence/verify_growing_aspect.py) 单独运行。以下原题统计不变。
+
 2026-12-13 按 `0ebb050` 核对。主线 `4e7d271` 已含完整 2b。本次合入 `df4642e` 和 `1bf2161`，补入 [36z](36z_uniform_eighth_and_shorter_coordinates.md) 和笔记 39–128。下表只统计原问题有没有对应解答，肯定证明和反例均计入。论文、文献与路线图之间有重合，三组数字不能相加。这里不判断发表优先权或同行评审结果。记 $R=1/\varepsilon$，$r$ 表示范围内需要的最少样本点数，$\alpha$ 表示逆 Ackermann 函数。
 
 ### 预印本第 7 节的三问
