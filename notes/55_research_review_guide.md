@@ -1,7 +1,7 @@
 # 本轮研究结果与复核入口
-
+**禁止单纯形刻面。** [106](106_no_simplex_facets.md) 给出 [Dobbins–Lee 问题 1.6](https://arxiv.org/pdf/2603.16298#page=3) 的肯定例子。在每个固定的 $d\ge6$，所有刻面至少有 $d+1$ 个顶点，横截比仍可任意接近一。用密度 Hales–Jewett 定理、五维块及一份共用的辅助多面体。
 研究笔记 55，更新至 2026-12-13。这里沿用[项目路线图](33_open_problems_and_next_frontiers_roadmap.md)的编号，另标 [Mustafa–Varadarajan 手册 §47.6](https://arxiv.org/pdf/1702.03676#page=21) 和[三维球预印本 v1](https://arxiv.org/abs/2612.15139v1)的题号。以下均为内部研究稿。已有来源、推导、有限计算和形式化证明分开列出。
-
+**五维以上的速度。** [107](107_polynomial_facet_decay.md) 对 [问题 1.9](https://arxiv.org/pdf/2603.16298#page=4) 给出多项式速度。令 $D=(d-1)^2+1$，在 $d\ge5$ 固定时，内接单纯 $d$ 维多胞体与 $d-1$ 维严格空单形的独立数可降到 $O_d(n^{1-1/D}(\ln n)^2)$。
 ## 1. 建议审阅顺序
 
 | 入口 | 优先核对 | 详细推导 |
