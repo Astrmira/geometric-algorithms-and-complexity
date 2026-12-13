@@ -6,6 +6,8 @@
 
 **三维球与轴平行椭圆的强网**　[具名预印本](paper/arxiv/preview.pdf) · [匿名稿](paper/focs26_3d_balls_eps_nets.pdf) · [形式化定理](lean/analysis/EpsNetsAnalysis/TightBounds.lean) · [打包和分仓说明](paper/arxiv/README.md)
 
+**固定轴比桶的后续研究（完整 2b）**　令 $r=1/\varepsilon$。任意固定正宽有界轴比桶内，轴平行椭圆的最坏原始强网大小为 $\Theta(r\alpha(r))$，其中 $\alpha$ 是逆 Ackermann 函数。固定单一轴比时为 $\Theta(r)$。[结论与复核方法](notes/38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md) · [展开后的原命题](lean/analysis/EpsNetsAnalysis/TwoB/Question.lean) · [独立复核](lean/analysis/checks/TwoB.md) · [Lean 4 匹配定理](lean/analysis/EpsNetsAnalysis/TwoB/Sharp.lean) · [精确分界](notes/38jw_single_ratio_and_exact_finite_extrema.md) · [线性界的否定](lean/analysis/EpsNetsAnalysis/TwoB/Goal.lean) · [整数证书](notes/38jx_integral_certificates_and_arbitrarily_narrow_buckets.md) · [固定光滑弧的反例](notes/38jz_one_smooth_arc_for_all_thresholds.md) · [解析弧的线性界](notes/38ka_analytic_arcs_and_infinite_order_contact.md) · [研究索引](notes/37_fat_ellipse_union_and_strong_nets.md)
+
 ## 1. 精确数学模型（纯离散、零浮点噪声）
 
 - **输入**：整数坐标点集 $P = \{p_1, \dots, p_n\} \subset \mathbb{Z}^d$，输入规模按比特长度计。
@@ -86,7 +88,7 @@ PvsNP/
 │   ├── 31_holy_grail_3d_ball_breaking_2.md # 圣杯告破：三维开球四面体+平面完备分片定理、19点整数构造 tau*eps=40/19>2.10、r=5 突破与空球坍缩相变
 │   ├── 32_tightening_four_pillars.md # 椭圆弱网与准均匀强网、四维富维面最佳统一常数 8、强网双对数下界单位系数、六至八点极值与 Lean 4 映射表
 │   ├── 33_open_problems_and_next_frontiers_roadmap.md # 三维球强网的单对数缺口、九点与十点三元球迹极值及后续问题、后续方向与形式化论文表述规范
-│   ├── 34_unconditional_cfat_ellipses_zarankiewicz_and_cubic_barriers.md # 固定胖度椭圆的分层上界和三次曲线障碍，一般固定胖度族的线性强网上界仍待解决
+│   ├── 34_unconditional_cfat_ellipses_zarankiewicz_and_cubic_barriers.md # 固定胖度椭圆的分层上界和三次曲线障碍，一般固定胖度族的线性强网已由 38jl–38jn 否定（c>1）
 │   ├── 35_general_axis_ellipses_holy_grail_and_bisection_frontiers.md # 开放问题 2a 四大支柱：中心二分的范围交界与有门槛的点对共度推论、双层护卫圆弧抛物屏障、极点 O(B^-4) 退化与 29 点 tau*eps=60/29>2 圣杯
 │   └── 36_t2_star_packing_aes_peeling_and_column0_frontiers.md # 开放问题 2a 上界深潜：二进壳层常数重叠打包元定理、自对偶核 T_2^* 一维刺穿双射、对数核 pi^2/6 定律与 Column-0 祖先计数与未决的范围侧求和
 ├── src/                       # 精确整数算术引擎、高阶松弛与几何/非局部割认证器

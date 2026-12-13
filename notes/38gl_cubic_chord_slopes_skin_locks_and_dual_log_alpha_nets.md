@@ -46,15 +46,15 @@
 \]
 *其中 \(C_0>0\) 为绝对常数。*
 
-**证明。** 先证单桶等权情形（\(q_E=(b_E/a_E)^2\in[q_0,4q_0]\)，\(|\mathcal E|=m\)，\(w\equiv 1\)）。由 [38e §§1–3](38e_quadrant_union_bound.md) 的遗传真实并集复杂度界，任意 \(m'\) 枚同桶开椭圆的并集边界顶点数至多 \(C_1 m'(1+\alpha(m'))\)，无交点的整椭圆边界分量至多 \(m'\) 个，故深度为 \(0\) 的外部面边界复杂度（从而与并集边界关联的二维/一维/零维浅层结构）满足 \(\mathcal U(m')\le C_1' m'(1+\alpha(m'))\)。对任意 \(m'\) 枚同桶椭圆组成的子族 \(\mathcal F\) 及整数 \(1\le k\le m'\)，在 \(\mathcal F\) 的平面排列中应用 Clarkson–Shor 随机抽样引理（以概率 \(p=1/k\) 独立抽样将深度 \(\le k\) 的排列单元提升至并集边界）：深度 \(\le k\) 的二维开面总数至多 \(C_2 k^2\cdot \mathcal U(\lceil m'/k\rceil)\le C_2' m'\,k\,(1+\alpha(m'))\)。对任意平面点 \(p\)（即使落在边界曲线或交点上），因所有 \(E\in\mathcal F\) 为开集，\(\mathcal F_p=\{E\in\mathcal F:p\in E\}\) 在 \(p\) 的足够小邻域内单调不减，取向所有含 \(p\) 于闭包的相邻二维开面偏置即可见：任意点诱导的刺穿集 \(\mathcal F_p\) 恰等于包含 \(p\) 的某个开排列单元（面、开弧或顶点）的覆盖集；而平面曲线排列中两两至多四交的欧拉关系保证深度 \(\le k\) 的顶点、开弧与二维面总数同阶于 \(O(m'\,k\,(1+\alpha(m')))\)。因此，单桶对偶集系统的浅层复杂度（shallow-cell complexity）满足
+**证明。** 先证单桶等权情形（\(q_E=(b_E/a_E)^2\in[q_0,4q_0]\)，\(|\mathcal E|=m\)，\(w\equiv 1\)）。先为每个出现的覆盖型选一名见证点，逐枚微缩椭圆并作一般位置扰动，保留全部见证点的真假关系和所属轴比桶。每个子族原有的覆盖型仍能由原来的见证点给出。由 [38e §§1–3](38e_quadrant_union_bound.md) 的世袭并集复杂度界，扰动后每个 \(m'\) 元子族的并集复杂度至多 \(C_1 m'(1+\alpha(m'))\)。曲线为 Jordan 曲线，交点由两条边界确定。应用 [Mustafa–Varadarajan 的引理 47.1.7](https://arxiv.org/pdf/1702.03676#page=4) 可取对偶浅层复杂度函数
 \[
-  \varphi_{\mathrm{dual}}(m')\ \le\ C_3\bigl(1+\alpha(m')\bigr).
+  \varphi_{\mathrm{dual}}(m')=C_2\bigl(2+\alpha(m')\bigr).
 \]
-由准均匀采样定理（Varadarajan, STOC 2010; Chan–Grant–Könemann–Sharpe, SICOMP 2012；配合标准 \(\varepsilon/2\)-逼近集将底集规模先行压缩至 \(O(\varepsilon^{-2}\log(1/\varepsilon))\) 后将浅层复杂度自变量约化至 \(1/\varepsilon\)，见 *Handbook of Discrete and Computational Geometry* 第 47 章定理 47.4.3 与表 47.4.1），单桶等权对偶系统存在大小至多 \(C_4\,\varepsilon^{-1}\log\bigl(2+\alpha(1/\varepsilon)\bigr)\) 的对偶强 \(\varepsilon\)-网。
+它多项式有界。由[同一版定理 47.4.5](https://arxiv.org/pdf/1702.03676#page=14)，单桶等权对偶系统存在大小至多 \(C_4\,\varepsilon^{-1}\log\bigl(2+\alpha(1/\varepsilon)\bigr)\) 的对偶强 \(\varepsilon\)-网。采用严格重门槛的版本时将参数换为 \(\varepsilon/2\) 即可。下界与精确阶见 [38jo](38jo_transposed_tables_and_sharp_dual_nets.md)。
 
 对单桶一般正权 \(w\)，令单位量子 \(\eta_0:=\frac{\varepsilon W}{2m}\)，取整数重数 \(k_E:=\lfloor w(E)/\eta_0\rfloor\)。丢弃 \(k_E=0\) 的元素至多损失总权 \(m\eta_0=\varepsilon W/2\)，故每个原重刺穿点 \(w(\mathcal E_p)\ge\varepsilon W\) 在克隆多重集 \(\widetilde{\mathcal E}\)（将 \(E\) 复制 \(k_E\) 份，总份数 \(M=\sum_E k_E\le 2m/\varepsilon\)；完全相同的椭圆拷贝不增加不同投影子集，故克隆后浅层复杂度不变！）上至少命中 \(\frac{\varepsilon W/2}{\eta_0}=\frac{\varepsilon}{2}\cdot\frac{2m}{\varepsilon}=m\ge\frac{\varepsilon}{2}M\) 份拷贝。在等权多重集 \(\widetilde{\mathcal E}\) 上取对偶强 \((\varepsilon/2)\)-网并投回原椭圆，即得大小 \(\le 2C_4\,\varepsilon^{-1}\log\bigl(2+\alpha(2/\varepsilon)\bigr)\) 的单桶带权对偶强 \(\varepsilon\)-网。
 
-最后处理一般 \(c\)-胖族 \(\mathcal E\subseteq\mathcal E_{[1/c,c]}\)。因 \(q_E\in[c^{-2},c^2]\)，按 \(q_E\) 的因子 \(4\) 二进区间划分为 \(B=\max\{1,\lceil\log_2 c\rceil\}\) 个不交单桶 \(\mathcal E_1\sqcup\cdots\sqcup\mathcal E_B\)，记 \(W_j=w(\mathcal E_j)\)，\(\sum_{j=1}^B W_j=W\)。对所有满足 \(W_j\ge\frac{\varepsilon W}{B}\) 的桶 \(j\)，令局部相对门槛 \(\varepsilon_j:=\frac{\varepsilon W}{B W_j}\in[\varepsilon/B,1]\)，取单桶带权对偶强 \(\varepsilon_j\)-网 \(\mathcal N_j\subseteq\mathcal E_j\)；对其余轻桶取 \(\mathcal N_j=\varnothing\)。若 \(w(\mathcal E_p)\ge\varepsilon W\)，由抽屉原理必有某桶 \(j^*\) 满足 \(w((\mathcal E_{j^*})_p)\ge\frac{\varepsilon W}{B}=\varepsilon_{j^*}W_{j^*}\)，故 \(p\) 被 \(\mathcal N_{j^*}\) 命中。由 \(\varepsilon_j^{-1}=\frac{B W_j}{\varepsilon W}\le\frac{B}{\varepsilon}\) 及 \(\sum_{j=1}^B\frac{W_j}{W}=1\)，总基数满足
+最后处理一般 \(c\)-胖族 \(\mathcal E\subseteq\mathcal E_{[1/c,c]}\)。因 \(q_E\in[c^{-2},c^2]\)，按 \(q_E\) 的因子 \(4\) 二进区间划分为 \(B=\max\{1,\lceil 2\log_2 c\rceil\}\) 个不交单桶 \(\mathcal E_1\sqcup\cdots\sqcup\mathcal E_B\)，记 \(W_j=w(\mathcal E_j)\)，\(\sum_{j=1}^B W_j=W\)。对所有满足 \(W_j\ge\frac{\varepsilon W}{B}\) 的桶 \(j\)，令局部相对门槛 \(\varepsilon_j:=\frac{\varepsilon W}{B W_j}\in[\varepsilon/B,1]\)，取单桶带权对偶强 \(\varepsilon_j\)-网 \(\mathcal N_j\subseteq\mathcal E_j\)；对其余轻桶取 \(\mathcal N_j=\varnothing\)。若 \(w(\mathcal E_p)\ge\varepsilon W\)，由抽屉原理必有某桶 \(j^*\) 满足 \(w((\mathcal E_{j^*})_p)\ge\frac{\varepsilon W}{B}=\varepsilon_{j^*}W_{j^*}\)，故 \(p\) 被 \(\mathcal N_{j^*}\) 命中。由 \(\varepsilon_j^{-1}=\frac{B W_j}{\varepsilon W}\le\frac{B}{\varepsilon}\) 及 \(\sum_{j=1}^B\frac{W_j}{W}=1\)，总基数满足
 \[
   \sum_{j=1}^B|\mathcal N_j|
   \ \le\ \sum_{j:\,W_j\ge\varepsilon W/B} C_5\,\frac{B W_j}{\varepsilon W}\log\!\left(2+\alpha\!\left(\frac{2 B W_j}{\varepsilon W}\right)\right)
@@ -66,7 +66,7 @@
 
 定理 2.1 引出一个根本对比：为何不能在**原始系统** \((S,\{E\cap S\}_{E\in\mathcal E_{[1,1+\eta]}})\) 上直接调用浅层复杂度定理得到 \(O(\varepsilon^{-1}\log\alpha(1/\varepsilon))\) 原始强网？
 
-* 当 \(\eta=0\)（正圆盘 \(q\equiv 1\)）时，任意开圆盘在 \(n\) 点集 \(S\) 上单独切出的恰二点对 \(\{p,q\}=D\cap S\) 必为 \(S\) 的 Gabriel 图（从而 Delaunay 三角剖分）的边，总数不超过 \(3n-6\)，原始浅层复杂度确为 \(O(1)\)。
+* 当 \(\eta=0\)（正圆盘 \(q\equiv 1\)）时，任意开圆盘在 \(n\) 点集 \(S\) 上单独切出的恰二点对 \(\{p,q\}=D\cap S\) 必为 \(S\) 的 Delaunay 边。先在原盘内同心缩小至较远一点到达边界，再以这个边界点为中心作位似收缩，直至另一点也到达边界。所得闭盘位于原开盘内且只含这两点。故 \(n\ge3\) 时总数不超过 \(3n-6\)。这一步没有要求以 \(pq\) 为直径的圆盘为空。圆盘的原始浅层复杂度为 \(O(1)\)，见 [Handbook 第 47 章](https://arxiv.org/pdf/1702.03676)。
 * 下面的闭式定理证明：**一旦允许任意微小的有理轴比松动 \(\eta>0\)**，单桶 \((1+\eta)\)-胖轴平行开椭圆在深度 \(k=2\) 处的原始投影子集数立刻跃升至二次量级 \(n^2/4\)，故原始浅层复杂度 \(\varphi_{\mathrm{primal}}(n)=\Theta(n)\)（代入浅层复杂度定理仅能给出平凡的 \(O(\varepsilon^{-1}\log(1/\varepsilon))\)）。
 
 **定理 2.2（双极抛物弧 \(3\times 3\) 有理闭式相变）。** *对任意有理数 \(\eta>0\) 及任意正整数 \(s\)，存在平面有理点集 \(S=L\sqcup R\)（\(|L|=|R|=s,\ n=2s\)），使得对每一对 \((p_i,q_j)\in L\times R\)，均存在显式有理系数的开轴平行椭圆 \(E_{i,j}\in\mathcal E_{[1,1+\eta]}\)（即 \(1<q_{i,j}\le(1+\eta)^2\)）精确满足*
@@ -282,7 +282,7 @@
 
 ## 5. 超越抛物线极限的 \(Z_2(7)\) 真 3-Core 精确有理实现与非对称核边界
 
-结合精确线性规划求解与有理化投影检验，我们对有限射影/仿射配置及未切分 Nivasch 阶 \(3\) 块序列 \(Z_d(m)\) 的普通块子表（[38dk §4](38dk_monotone_interval_chains_and_nivasch_cores.md) 已证未切分普通块本身严格无四圈且保原序 `ABABA`-free）进行了系统剥离与 \(\mathcal P_3\) 实现核验：
+结合精确线性规划求解与有理化投影检验，我们对有限射影/仿射配置及未切分 Nivasch 阶 \(3\) 块序列 \(Z_d(m)\) 的普通块子表（[38ar §§1、3](38ar_empty_support_star_barrier.md) 已证未切分普通块本身严格无四圈且保原序 `ABABA`-free）进行了系统剥离与 \(\mathcal P_3\) 实现核验：
 
 1. **`AG(2,3)` 双侧 3-正则无四圈核的精确有理实现**：三阶仿射平面的三族非竖直平行线给出 \(9\) 行 \(9\) 列、\(27\) 条边的双侧 \(3\)-正则无四圈二部图。穷举固定首行后的 \(8!=40{,}320\) 种行排列检出 `ABABA`-free 行序 `(0, 1, 3, 2, 6, 5, 7, 4, 8)`，在等距整数横坐标 \(x_i=i\in\{0,\dots,8\}\) 上获得 \(\mathbb Q\) 上的精确三次实现（\(81/81\) 个有理严格/非严格不等式零误差成立）。相反，四阶射影平面 `PG(2,3)`（\(13\times 13\) 双侧 \(4\)-正则无四圈图）与 `AG(2,5)` 四平行族（\(25\times 20\)）均非 `ABABA`-free。
 2. **超越一切抛物线下方域极限的 Nivasch \(Z_2(7)\) 真 3-Core（\(99\times 120\)，\(360\) 边）精确有理实现**：

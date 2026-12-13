@@ -47,7 +47,14 @@ $$
 | 任意固定的近圆窗口 | [`NearCircle.realisation`](analysis/EpsNetsAnalysis/NearCircleCubic.lean) 使所有椭圆包含原点且 $1\le a/b\le 1+\eta$。对任意 $\eta>0$ 和 $0<\varepsilon<1$，[`all_epsilon_lower`](analysis/EpsNetsAnalysis/NearCircleNets.lean) 给出 $2\lceil 2/\varepsilon\rceil-4$，总入口 `near_circle_liminf` 给出 $\varepsilon F(\varepsilon)$ 的下极限至少 4。每次查询选择两簇。该有限查询族的横截数是 $2(K-1)$，分数横截数是 $Kq/(2(q-1))$，后式要求 $K,q\ge 2$。 |
 | 允许胖度 $c\ge 1$ 变化 | [`BinaryGrid.aspect_lower`](analysis/EpsNetsAnalysis/BinaryAspect.lean) 给出 $\varepsilon F_c(\varepsilon)\ge (1+\min\{\lg(1/\varepsilon),\lg(1+\lg c)\})/224$，其中 $0<\varepsilon\le 1/4$。总入口 `aspect_liminf` 先固定 $c$ 再取下极限。 |
 
-一般固定胖度椭圆同时允许水平半轴和下切线高度随查询变化。这里没有证明该完整族的线性强网上界，也没有给出反例。
+### 固定胖度的一般轴平行椭圆（完整 2b）
+
+一般固定胖度的族同时允许水平半轴和下切线高度随查询变化。令 $r=1/\varepsilon$。对每个 $0<\varepsilon<1$，公共轴比固定时最坏最小网大小为 $\Theta(r)$。对每个固定的 $c>1$，轴比在 $[1/c,c]$ 内时为 $\Theta_c(r\alpha(r))$，其中 $\alpha$ 为逆 Ackermann 函数。任意有界正宽轴比桶 $0<l<h<\infty$ 都有同一最坏阶。上面的近圆常数下界对小规模仍有独立意义。
+
+- [直接展开的题面](analysis/EpsNetsAnalysis/TwoB/Question.lean) 中 `question` 给出线性上界的精确分界，`counterexample` 给出量词取反后的严格几何见证。
+- [精确阶与最坏值](analysis/EpsNetsAnalysis/TwoB/Maximum.lean) 的 `exact_order` 和[胖度版本](analysis/EpsNetsAnalysis/TwoB/RangeBoundary.lean) 的 `fat_exact_order` 都证明最坏值可取到。[整数证书](analysis/EpsNetsAnalysis/TwoB/GridHard.lean) 只用整数及有限集表述反例。
+- [光滑弧上的反例](analysis/EpsNetsAnalysis/TwoB/SmoothArc.lean) 的 `Patch.arc_failure` 对全部门槛先固定一条光滑弧。[解析上界](analysis/EpsNetsAnalysis/TwoB/CarrierEllipse.lean) 的 `Carrier.analytic_linear` 对固定实解析紧弧上的全部轴平行椭圆成立。[接触条件](analysis/EpsNetsAnalysis/TwoB/CarrierContact.lean) 的 `Carrier.contact` 说明非零曲率的固定光滑弧上，单桶线性界失败需要真实椭圆与弧无限阶接触。
+- 以上声明位于 `EpsNets3D.TwoB` 下。请按[专用复核方法](analysis/checks/TwoB.md)指定 `EpsNetsAnalysis.TwoB.All` 构建并重放。这批结果未纳入前述分篇的打包清单。
 
 ### 诱导子表、逐列错误和重新布点
 

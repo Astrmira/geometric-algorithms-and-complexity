@@ -1,8 +1,26 @@
 # 固定胖度椭圆的并集复杂度与任意点集上的强网
 
-令 \(F_c(\varepsilon)\) 为半轴比落在 \([1/c,c]\) 内的轴平行开椭圆在任意有限平面点集上所需的最坏原始强网大小。记 \(r=1/\varepsilon\)，\(L(r)=1+\log^*(2+r)\)，\(\alpha\) 为逆 Ackermann 函数。
+令 \(F_c(\varepsilon)\) 为半轴比落在 \([1/c,c]\) 内的轴平行开椭圆在任意非空有限平面点集上所需的最坏原始强网大小。记 \(r=1/\varepsilon\)，\(L(r)=1+\log^*(2+r)\)，\(\alpha\) 为逆 Ackermann 函数。
 
-**目前的界。** 令 \(a(r)=1+\alpha(\max\{2,r\})\)。[深度二列对的原始网证明](38u_primal_nets_from_depth_two_pairs.md)给出 \(F_c(\varepsilon)=O((1+\log c)r\,a(r)\log(2+a(r)))\)，同一证明还有递推改进（[完全展开到底消去全部对数因子，并附对偶强网的 \(O((1+\log c)r\log(2+\alpha((1+\log c)r)))\) 上界](38gl_cubic_chord_slopes_skin_locks_and_dual_log_alpha_nets.md)）。单桶是否线性，等价于能否排除[两侧度同阶增长的无四圈点–椭圆关联图](38t_regular_incidence_obstruction.md)。[两点抽样与共刺局部化](38v_sampling_two_points_localizes_single_bucket.md)进一步把实几何问题缩到同一窄角窗内的近圆族。
+**完整 2b 的精确阶。** 对任意固定 \(c>1\)，
+\[
+                       F_c(\varepsilon)=\Theta_c(r\alpha(r)).
+\]
+更一般地，任意事先固定的正宽轴比桶 \(0<l<h<\infty\) 都有同样的最坏阶。上界允许端点和开闭混合查询，且可取 \(O((1+\log(h/l))r\alpha(r))\)。下界在限制轴比严格位于桶内、全族共含原点且只要求命中严格重范围时仍成立。见 [定理、证明路线和复核表](38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md) 与 [Lean 上下界统一命题](../lean/analysis/EpsNetsAnalysis/TwoB/Sharp.lean)。固定单一轴比时最坏值为 \(\Theta(r)\)，参见[精确分界和最坏值的取得](38jw_single_ratio_and_exact_finite_extrema.md)。
+
+**否定线性界。** [38jl](38jl_recursive_realization_by_full_cubics.md) 证明一族具有共同二次截距律的全轴三次式可严格实现任意深度的单侧递归切表。[38jm](38jm_superlinear_strong_nets_in_every_ellipse_bucket.md) 给出抽样和三次式到真实椭圆的直接代换。[38jn 的定量证明与 Lean 复核](38jn_formal_proof_and_second_moment_for_full_2b.md) 覆盖任意预先固定的正宽轴比桶和全部 \(0<\varepsilon<1\)。在相应的互异有限点集上，每张原始强网均满足 \(\varepsilon|N|>\alpha(1/\varepsilon)/1\,600\,000\)。全部见证椭圆可共含原点，开闭两种边界均成立。[原问题的量词取反](../lean/analysis/EpsNetsAnalysis/TwoB/Goal.lean) 直接否定了桶常数依赖轴比区间的线性界。
+
+**整数证书。** [38jx](38jx_integral_certificates_and_arbitrarily_narrow_buckets.md) 证明正宽桶中的最坏值可在整数点、整数中心和正整数半轴上精确取得。另有一个只用整数和有限集合表述的下界，允许所有列严格含原点且无触边。给定待排除的线性常数后，充分小的倒数门槛可先于桶宽选定。见 [Lean 整数下界](../lean/analysis/EpsNetsAnalysis/TwoB/GridHard.lean) 与[十五点样例](../experiments/ellipse_evidence/verify_integer_2b.py)。
+
+**点集的几何限制。** [38jy](38jy_local_ellipses_and_exposed_convex_data.md) 用另一条圆弧代换，把所有中心和半轴限制到一枚预定椭圆的任意小参数邻域。[38jz](38jz_one_smooth_arc_for_all_thresholds.md) 证明门槛选取前就能固定一条处处非零曲率的光滑弧，使任意短的初始段都达到同阶下界。[38ka](38ka_analytic_arcs_and_infinite_order_contact.md) 则证明固定实解析紧弧对全部轴平行椭圆有线性强网。对固定的非零曲率光滑紧弧，单桶线性界若失败，就有一枚真实桶内椭圆与弧无限阶接触。
+
+**同一构造的推论。** [38jo](38jo_transposed_tables_and_sharp_dual_nets.md) 得到固定桶对偶强网的精确阶 \(\Theta(r\log(2+\alpha(r)))\)。[38jp](38jp_depth_two_pairs_and_real_envelopes.md) 给出二重覆盖列对数、全轴三次式包络以及固定桶椭圆并集复杂度的同阶上下界 \(\Theta(n(1+\alpha(n)))\)。这些下界及主结论均可从 [Lean 统一入口](../lean/analysis/EpsNetsAnalysis/TwoB/All.lean) 构建。
+
+**阅读顺序。** 38jl 与 38jn 证明下界。上界可读 38jq–38js 的书面证明，也可按 38jv 的路线读 38jt、38jr、38ju 及对应形式证明。两端均不依赖下列历史上界路线。此前关于探索状态的文字按各篇的研究阶段记录。凡以“完整 2b 失败”为前提的必要条件，现在都有相应的反例族可供检验。
+
+**回看谱半径与后缀计数。** 在 [38ig §3](38ig_unique_mixed_pairs_and_cross_row_mass.md) 所述提取成立的前提下，\(|Y|/s_+\) 可任意大。于是对每个固定 \(c>0\)，在 \(|Z|\ge c|Y|\) 上选对所得的谱半径下界 \(|Z|/(s_+-1)-1\) 也可任意大，无法统一压成常数。[38ja](38ja_full_window_quadratic_exclusions_and_shared_envelopes.md) 给出的共同二次比较可以导出 [38jb (4)](38jb_triangular_signs_on_all_retained_suffixes.md) 的逐横标容量界。若一批用途满足 \(E\ge c m\) 且 \(E/s\) 很大，则同篇 (5) 强迫至少 \(c(E/s-1)/2\) 个两两不交的正权后缀段。因而在这种规模下，逐横标容量仍允许总量很大。这里是对旧推导的条件解读。反例与匹配上界均不依赖这两条提取路线。
+
+**早期上界。** 令 \(a(r)=1+\alpha(\max\{2,r\})\)。[深度二列对的原始网证明](38u_primal_nets_from_depth_two_pairs.md)给出 \(F_c(\varepsilon)=O((1+\log c)r\,a(r)\log(2+a(r)))\)，同一证明还有递推改进（[完全展开到底消去全部对数因子，并附对偶强网的 \(O((1+\log c)r\log(2+\alpha((1+\log c)r)))\) 上界](38gl_cubic_chord_slopes_skin_locks_and_dual_log_alpha_nets.md)）。单桶是否线性，等价于能否排除[两侧度同阶增长的无四圈点–椭圆关联图](38t_regular_incidence_obstruction.md)。[两点抽样与共刺局部化](38v_sampling_two_points_localizes_single_bucket.md)进一步把实几何问题缩到同一窄角窗内的近圆族。
 
 [原始与对偶的等价](38x_duality_of_linear_strong_nets.md)表明，对输入椭圆作线性规模的深点覆盖也足以解决完整问题。[形状参数的上凸层定理](38y_upper_envelope_of_shape_lines.md)给出一类允许任意多个轴比和任意中心的线性子情形。[六点分离证书](38w_no_common_cubic_coordinates.md)说明任意窄窗内的全部真实迹可能无法用同一组三次多项式坐标表示。
 
@@ -142,7 +160,7 @@
 * [四点翻转的精确归约](37c_ellipse_flip_cores.md)表明，针对 \(k=\lceil\varepsilon n\rceil\) 只需在一般位置点集上处理内部恰有 \(k-2\) 点的那些四点临界椭圆。此处需要估计不同内点集合的横截数。
 * [胖度与阈值的联合下界](37d_primal_aspect_ratio_lower_bound.md)表明，面向所有胖度的线性上界，其系数必须至少增长到 \(\Omega(\log(1+\log c))\)。
 
-后续的[偏心角象限论证](38e_quadrant_union_bound.md)把本页 §2 的单桶并集界改进为 \(O(m(1+\alpha(m)))\)。[四阶分块表不可实现定理](38f_no_single_bucket_realization_of_order_four_blocks.md)据此排除了把相应的[近圆光滑凸体强网反例](38a_three_crossing_obstruction.md)直接移植为真椭圆，包含固定正比例行上再删选重列的情形。对上界，[按方向修补空翻转](38_kinetic_flip_direction_cuts.md)、[共刺族角窗](38b_angular_sectors_for_stabbed_ellipses.md)、[抛物线附近的稳定范围](38c_parabolic_pencils_and_conic_limits.md)、[分离同心层及三次临界顺序](38d_separated_radial_levels.md)和[三段均有重数据的共刺迹](38g_heavy_mass_on_separated_arcs.md)分别给出可以线性处理的实例或事件。一般点集的单桶原始强网仍未得到与线性下界匹配的上界。
+后续的[偏心角象限论证](38e_quadrant_union_bound.md)把本页 §2 的单桶并集界改进为 \(O(m(1+\alpha(m)))\)。[四阶分块表不可实现定理](38f_no_single_bucket_realization_of_order_four_blocks.md)据此排除了把相应的[近圆光滑凸体强网反例](38a_three_crossing_obstruction.md)直接移植为真椭圆，包含固定正比例行上再删选重列的情形。对上界，[按方向修补空翻转](38_kinetic_flip_direction_cuts.md)、[共刺族角窗](38b_angular_sectors_for_stabbed_ellipses.md)、[抛物线附近的稳定范围](38c_parabolic_pencils_and_conic_limits.md)、[分离同心层及三次临界顺序](38d_separated_radial_levels.md)和[三段均有重数据的共刺迹](38g_heavy_mass_on_separated_arcs.md)分别给出可以线性处理的实例或事件。一般点集的单桶原始强网由 38jl–38jn 排除线性上界。
 
 继续沿真实点集研究时，可以从下列三个入口核对量词。
 
@@ -264,14 +282,14 @@
 
 **Target 1 的全尺度结果。** [38gv](38gv_affine_envelope_deletions_and_scale_free_coupled_kernels.md) 对 \(x>0,\ y<b x^2+d-sx-s^2 x^{p+1}\)，\(s>0\)，分别取 \(p=2,3\)，以旧直线上包络的断点删除给出无四圈关联界 \(22n+98m\)、原始和对偶 \(O(1/\varepsilon)\) 强网，以及线性上包络和 \(O(m/k)\) 段的原曲线走廊。一般轴平行椭圆、完整固定胖度问题与全四维自由三次仍需独立论证。
 
-**Target 2 的直接上层支配路线，完整结论仍开放。** 对 \(m\) 条任意自由三次式、\(1\le k\le m\)，只按所选不同原曲线计费。当前结论如下。
+**Target 2 的直接上层支配路线，以下记录当时的进展。** 对 \(m\) 条任意自由三次式、\(1\le k\le m\)，只按所选不同原曲线计费。当前结论如下。
 
 * [38gw](38gw_free_cubic_intervals_and_secant_windows.md) 扣除每列由实际根决定的两个区间，给出带独立二阶误差的系数族和一类非多项式增长律的全域线性结论。一阶相对间距误差已可编码任意有限表。
 * [38gx](38gx_product_cubics_cut_obstruction_and_logarithmic_dominators.md) 的直积例迫使常数色逐对消交替使用 \(\Omega(m\log m)\) 总段数，完整对称直积本身只需 \(O(1+\log(m/k))\) 条原曲线。[38gy](38gy_cubic_height_slope_packets_and_partial_products.md) 处理缺列时保留母集规模，并给出自由输入的高度、斜率与删列递推。
 * [38gz](38gz_binary_cubic_discriminant_and_level_clusters.md) 证明取 \(O(r)\) 条原曲线后，任意漏点的全部超出者，其二元三次型差集凸包的最大绝对判别式至多为全族的 \(O(r^{-2})\)，该阶有紧例。
 * [38ha](38ha_bilateral_switches_in_small_discriminant_clusters.md) 将上式与实际左右私行同时保留。若一般上界失败，困难行可以取为每行拥有者数在 \([k,2k)\) 内、几乎每个固定大小的元组在先前一轮有双侧私行的有限表。仍需控制这些行跨不同位置的原列复用。取 \(r\asymp m/k\) 时，若判别式严格为正且低于定位阈值的列对图最大团有界，已可得到 \(O(m/k)\)。
 
-**完整 2b 的真实椭圆上界路线，仍未闭合。** 下列结果直接在 38v 的真实近圆窗内处理原列，不作三次截断。
+**完整 2b 的早期真实椭圆上界路线。** 下列结果直接在 38v 的真实近圆窗内处理原列，不作三次截断。
 
 * [38hb](38hb_projective_ellipse_packets_and_pencil_discriminants.md) 用矩阵铅笔和归一化的包络变差，取 \(O(r)\) 条原弧及 \(O(r)\) 段。每段内所有漏行的拥有者并集，相对全族的混合判别式至多 \(O(r^{-2})\)，五维系数行列式至多 \(O(r^{-3})\)。
 * [38hc](38hc_charging_repeated_ellipse_owners_by_exterior_rows.md) 证明在 \(O(W^{1-\nu})\) 段内，完整真权有常数上界时，复用权占固定门槛的行可共用 \(O(W)\) 条原弧覆盖。剩余每份左右标签权只归一段。若整数横截数相对于分侧分数解的最大比值 \(G\) 很大，可将分数规模从 \(W\) 压至 \(\Theta(W^\nu)\)，仍保持至少 \((1-\theta)G\) 的比值。这里 \(0<\nu<1,\ 0<\theta<1/2\) 均预先固定。
@@ -292,14 +310,14 @@
 * [38ho](38ho_horizontal_projection_and_global_balanced_center_laws.md) 证明水平投影距离本列临界值的三次尺度估计，允许端点就在水平切线上。若横中心关于逆度量的割线平衡，换轴和不换轴两种真实窗都得到线性界，推回任意绝对尺寸的完整椭圆。
 * [38hp](38hp_balanced_planes_for_ellipse_parameter_surfaces.md) 允许每列自己的投影方向。逐列支撑余量可比且平面方向变化受控时，两侧均有单桶线性强网。包括 \(\alpha\gamma h+\beta k=F(\gamma)\) 的任意固定次数多项式，常数与系数和方向无关，也包括归一桶中某些真正弯曲的二维参数曲面。
 * [38hq](38hq_obstruction_to_balanced_planes_on_actual_pairs.md) 证明即便只检查真实作证三列上的相邻对，38hm 的变体也只允许 \(O_R(1+\log m)\) 列通过逐列支撑余量检验。此处没有大覆盖间隙。
-* [38hr](38hr_nested_empty_gaps_with_two_sided_branching.md) 直接针对自由形状。若 2b 失败，同一批已配弦必须产生任意固定深度的双向嵌套空隙，沿每个固定名次的换弦近乎双射。反向的两批父弦能拼成共同私行组，父弧与子弧的高度差之比在整个子弦上严格递增并有定量增长。§§8–9 将同一对父列固定到整段，得到任意倍率的近、远假列分离。可抽出任意大最小度的诱导子表，每个真关联都满足该约束，证据允许用原表的外部列。**完整 2b 仍开放。**
+* [38hr](38hr_nested_empty_gaps_with_two_sided_branching.md) 直接针对自由形状。若 2b 失败，同一批已配弦必须产生任意固定深度的双向嵌套空隙，沿每个固定名次的换弦近乎双射。反向的两批父弦能拼成共同私行组，父弧与子弧的高度差之比在整个子弦上严格递增并有定量增长。§§8–9 将同一对父列固定到整段，得到任意倍率的近、远假列分离。可抽出任意大最小度的诱导子表，每个真关联都满足该约束，证据允许用原表的外部列。**当时完整 2b 仍开放。**
 * [38hs](38hs_small_common_family_of_empty_reference_ellipses.md) 把大量不同见证压到同一批空参考椭圆 \(S\)。反设下对任意 \(\eta>0\) 和大最小度 \(d_0\)，可令 \(|S|\le\eta |F|/d_0\)，全部参考在全部保留行上为假。每个目标列至多八段，每段由固定两批参考弧在整个连续区间夹住。§6 还可强制两批参考在相反方向三交，同一侧同一端的不同目标不能共用一对异批参考。还缺跨参考组合的总关联界。
 * [38ht](38ht_private_reference_alternations_between_retained_rows.md) 重新联合抽样后，小批参考在被删原行上还必须对目标和参考全体独占。每个同色相邻保留真行间都穿插两批交错的独占弦，且弦不重复收费。参考最高者记录长度至少 \(2K(I-4|F|)\)，\(K\) 可任意预定。仅有近线性包络界仍不足以产生矛盾。
 * [38hu](38hu_common_intervals_and_private_reference_pairs.md) 把保留真关联分给 \(O(n+m)\) 个公共区间。每组早、晚两批独占参考的最高弧有一个共同换序点，**全部**中间目标在该点同时高于这两批参考。未选参考不受该结论限制。
 * [38hv](38hv_common_tangents_and_ordered_derivatives.md) 证明同一组两批参考和任意中列在同一闭段上有严格的二阶导数次序。另有整段切线截距比较，并在共同右端固定一枚早参考同时比较全部中列与晚参考的高度和前两阶导数。
 * [38hw](38hw_fixed_reference_anchors_and_all_gap_pairs.md) 利用无四圈将同一行两侧的全部空隙配对，得到 \(K^2d_0^3 I\lesssim |S|^2\)。每个空隙还含一对固定参考锚，同名用途对应的目标前缀或后缀两两分离。单独依赖这种分离的线性猜想已被下一篇否定。
 * [38hx](38hx_ordered_anchor_counterexample_and_pairwise_pruning.md) 构造可任意加密的平移层，满足固定锚、分离及任意端部倍率，却无法补成真实的三交弦。每一对实际参考名的探针各删至多一次后只剩四段，整段前缀、后缀也适用。另有逐参考宽度区间和 Lipschitz 函数可支付条件。
-* [38hy](38hy_local_probe_counts_and_sparse_translation_layers.md) 对 \(g\) 个名字在 \(r\) 个不交区间内的非空对数证明上界 \(8g+r\lceil\log_2 r\rceil\)。对 \(h\le t^c\) 的 38hx 平移层，哪怕任意删边并重配弦，三交条件下也至多留 \(O_c(N)\) 条边。任意层数下按原记录数 \(M\) 计还有 \(O(N+M)\) 界。**完整 2b 仍开放**，§5 只需对固定正比例的用途同时控制分批规模与区间数。
+* [38hy](38hy_local_probe_counts_and_sparse_translation_layers.md) 对 \(g\) 个名字在 \(r\) 个不交区间内的非空对数证明上界 \(8g+r\lceil\log_2 r\rceil\)。对 \(h\le t^c\) 的 38hx 平移层，哪怕任意删边并重配弦，三交条件下也至多留 \(O_c(N)\) 条边。任意层数下按原记录数 \(M\) 计还有 \(O(N+M)\) 界。**当时完整 2b 仍开放**，§5 只需对固定正比例的用途同时控制分批规模与区间数。
 * [固定端点有限核验](../experiments/ellipse_evidence/verify_anchor_paths.py) 检查切口、探针极值、分层构造、贪心分段与计数常数，未将有限枚举当作一般定理。
 * [38hz](38hz_dense_ordered_probe_systems_beyond_translation_layers.md) 回答 38hx §5。三阶词表能同时通过整段双向探针、原弦、三交顺序、任意横距倍率和近正则核的组合检查，边数仍超线性。故仅凭这些条件不能推出 38hy 的分批覆盖。
 * [38ia](38ia_large_girth_with_chosen_reference_edges.md) 让保留行、目标和已选参考边组成的图同时有任意预定围长。这个加强也适用于从完整 2b 失败出发的真实表。
@@ -308,13 +326,13 @@
 * [38id](38id_three_derivatives_and_reusable_reference_forests.md) 回到自由形状。高度、斜率、二阶导数至少两项分离，任意多个预定顺序都可提取多批不共用目标的旧路径。
 * [38ie](38ie_one_spanning_tree_for_all_rows_and_orders.md) 对各行在同一参考集上定义的伪度量，证明单行在全表总距离中所占最大份额之和至多 \(s-1\)（\(s\ge1\)）。未按行高归一的三项导数差有绝对常数界。
 * [38if](38if_repeated_late_references_force_large_cross_losses.md) 对同一晚参考的多个借用者给出共同排序和交叉高度乘积界。取每枚参考的前 \(h\) 名为辅助列，可令其在所有余行都为空，同时至少保留 \(I/4\) 枚真关联。
-* [38ig](38ig_unique_mixed_pairs_and_cross_row_mass.md) 来自不同目标的混合对仅共同出场一次。若完整 2b 失败，则全部这些点对在其他行上的截断对数距离还必须满足同一份分布下的下界 (5)。§4 又把 (6) 化为任意概率分布下只需找一个正质量行和一对列的 (8)，并给出谱半径和线性判据。**完整 2b 仍开放**，尚未从真实高度证明正比例行集上的 (8)。
+* [38ig](38ig_unique_mixed_pairs_and_cross_row_mass.md) 来自不同目标的混合对仅共同出场一次。若完整 2b 失败，则全部这些点对在其他行上的截断对数距离还必须满足同一份分布下的下界 (5)。§4 又把 (6) 化为任意概率分布下只需找一个正质量行和一对列的 (8)，并给出谱半径和线性判据。**当时完整 2b 仍开放**，尚未从真实高度证明正比例行集上的 (8)。
 * [38ih](38ih_squared_influence_and_signed_tests.md) 用半正定二次型的迹界，将 38ig 原候选的充分条件放宽成跨行误差的逐项平方和。还允许一批参考作带符号的联合检验，并给出共同分布的矩阵不等式。
 * [38ii](38ii_anchor_coordinates_and_localized_cancellation.md) 在同一目标的左锚读取三个仿射量，区分整批晚参考。其他间隙中同一目标的代价为零，每个外目标的总代价至多 2；多项式消去允许任意预定阶的局部误差衰减。
 * [38ij](38ij_shared_references_and_geodesic_transport.md) 另用最短路传送读数，把预定图距离内的复用全部清零。远处的正贡献要求两条内部不交最短路在同一点汇合。这种延伸不能直接保留上一项的几何误差估计。
 * [38ik](38ik_exact_spectral_cost_of_free_pair_distances.md) 对 38ig 固定选边、各行自由选择伪度量的放宽问题，求出最小平方谱半径恰为最大边数与森林秩之比减一。逐行可挑选时给出精确取整界。这不是固定真实高度的最优谱半径。
 * [38il](38il_common_private_probes_and_interval_localization.md) 每枚参考只取最早的独占标记，所有目标共同使用一张秩至多五的非负矩阵。两种读取方向都能定位，使用相同前置参考的间隙互斥。§5 的光滑截断让部分进入的批次也能作高阶估计。
-* [38im](38im_obstruction_to_first_probe_compression.md) 用真椭圆实现最早独占点、共同矩阵、间隙分离和三交的投影，但第三根在错误位置。故只用该投影不足以闭合。同篇 §5 把每次私弦两端和中间的正负正检验装回，严格排除该构造。**完整 2b 仍开放**，缺少许多不同前置参考同时回返时的加权总量界。
+* [38im](38im_obstruction_to_first_probe_compression.md) 用真椭圆实现最早独占点、共同矩阵、间隙分离和三交的投影，但第三根在错误位置。故只用该投影不足以闭合。同篇 §5 把每次私弦两端和中间的正负正检验装回，严格排除该构造。**当时完整 2b 仍开放**，缺少许多不同前置参考同时回返时的加权总量界。
 * [38in](38in_projecting_private_gaps_and_regrouping_references.md) 将独占标记间的原私弦投影到首末标记，证明投影是单射。任意子族都能按指定大小重新取两两内交组，只余线性于参考名数的例外。
 * [38io](38io_right_end_order_and_curvature_amplitudes.md) 对同一目标的晚参考比较曲率幅度、纵中心与实际右端，将长列序分成幅度不增、严格交错及幅度递增而右端逆序三类。
 * [38ip](38ip_nearly_equal_amplitudes_and_a_common_slope_matrix.md) 在第三类中把误差尺度推至实际右端，给出共同的秩四以内斜率矩阵和跨目标的读数振幅上界。同名的不同用途在长度轴上占不交区间。
@@ -329,7 +347,35 @@
 * [38iy](38iy_radius_free_gap_centers_and_line_plane_intersections.md) 二次式顶点在目标原间隙内，等于一条固定参考直线和目标平面的交点横坐标。中心不用半轴绝对大小，分子与分母矩阵拼接秩至多四。缩取正区间中段即可避开越界。
 * [38iz](38iz_uniform_quadratic_exclusions_for_all_pairs.md) 两端 Taylor 抛物线给出全部配对都可靠的假行检验，指定用途可保住参考左锚至第二根的几乎全长。只用真实割线的版本至多舍去每名最早两次。
 * [38ja](38ja_full_window_quadratic_exclusions_and_shared_envelopes.md) 把可靠的检验扩至目标整窗。每个窗内独占探针对应一个完整二次式正区间，指定配对保住两根间 \(1-O(\theta)\) 的长度。§4 将全部参考同时化为真行导数必须满足的上下界。尚缺纵中心参数、横窗尺度和共享下包络变化时的全表计数。
-* [38jb](38jb_triangular_signs_on_all_retained_suffixes.md) 同名借用者的保留后缀在二次式上给出严格三角形符号。后缀段与所有后来借用者的笛卡尔积在整张表中两两不交。§4 得到逐横标的总容量和后缀分离数下界。**完整 2b 仍开放**，需进一步控制分离区间上的参考复用。
+* [38jb](38jb_triangular_signs_on_all_retained_suffixes.md) 同名借用者的保留后缀在二次式上给出严格三角形符号。后缀段与所有后来借用者的笛卡尔积在整张表中两两不交。§4 得到逐横标的总容量和后缀分离数下界。**当时完整 2b 仍开放**，需进一步控制分离区间上的参考复用。
+* [38jc](38jc_supporting_lines_for_all_earlier_returns.md) 用同一参考的两侧标记作二阶差商，再以原右守卫保留末次。经过参考与本次目标的形状直线，把全部早后缀上的真列和后来借用者严格分开，只用 \(c=\sigma C,\gamma\)。
+* [38jd](38jd_intersections_of_shape_segments_and_return_intervals.md) 若形状线段横截相交且先前横段重叠，横段必严格嵌套。固定外层参考后，对应的内层用途在目标和参考两侧构成匹配。
+* [38je](38je_terminal_private_chords_and_weighted_return_forests.md) 让同位置的早晚参考共同计数，得到逐横标的有根森林。38jb 后缀重数可以再乘接收目标的位置数，容量从目标数 \(m\) 降到两类参考总名数 \(s\)。分支由末次晚弦、首次早弦逐点支付。
+* [38jf](38jf_terminal_sets_and_telescoping_angle_bound.md) 同一位置两侧的分离私弦有完全相同的终端集合。任意共同正权下，每目标的两侧质量占比几何平均之和至多 \(\pi/2\)。沿名字相消到每名两组边界叶子的总对数代价。
+* [38jg](38jg_fixed_terminal_multiplicities_and_cycle_covers.md) 用 Gurvits 容量界将总对数代价换成固定终点使用次数的分配数比，误差至多 \(s\)。等价的永久式比只需要考虑强连通分量内的箭头。
+* [38jh](38jh_disjoint_intervals_in_terminal_exchanges.md) 固定一致选路，重叠起点若交换到不同终点，必向严格更大区间走。**当时完整 2b 仍开放**。若其失败，每一种选路都需要在某个强连通分量中出现 (5) 所要求的大匹配，且匹配每对的分离闭段必须由同一个终端私弦跨越。
+* [38ji](38ji_private_crossing_groups_and_concatenated_chains.md) 抽出整组独占弦，按同一名从晚弦接回早弦。跨组后每对名字仍有三交、共同形状支撑与反向连续胜出窗。若完整 2b 失败，链与内部名的无四圈关联密度无界。
+* [38jj](38jj_two_probes_expose_entire_chains_globally.md) 每条链只需两个共同横标，全部内部名在全体名字的二维弧高投影中都严格暴露，暴露权区间的端点比可以统一预定。同组各条边对应的探针对本身也交错。
+* [38jk](38jk_fixed_parabolic_witnesses_for_sliding_prefixes.md) 每名只用一条固定二次曲线，支持该名经由所有路径产生的连续截面，余量对旧标记竞争者统一。尚缺不同探针对或不同旧窗之间的总量界。
+* [接续链的真实椭圆精确核验](../experiments/ellipse_evidence/verify_two_probe_chains.py) 用有理包围区间检查两侧及靠近水平切点的跨组次序、两探针全局暴露与二次支撑带。各样例只检验单链及子链。
+* [38jl](38jl_recursive_realization_by_full_cubics.md) 用 \(-\kappa b^2\) 同时排除尚未出现的列和切开旧端口。每列只用同一条全轴三次式。
+* [38jm](38jm_superlinear_strong_nets_in_every_ellipse_bucket.md) 从冻结行表推出原始强网超线性，并以多项式代换严格实现任意预设正宽桶中的真实椭圆。
+* [38jn](38jn_formal_proof_and_second_moment_for_full_2b.md) 用二阶矩和单次半抽样给出全门槛定量下界，覆盖严格重与非严格重、开与闭椭圆、共同内点。附完整 Lean 4 证明和独立重放入口。
+* [38jo](38jo_transposed_tables_and_sharp_dual_nets.md) 转置冻结表并只保留满行，证明对偶强网下界，与已有对偶上界匹配。
+* [38jp](38jp_depth_two_pairs_and_real_envelopes.md) 从二重覆盖型的同时分离推导全轴三次式和真实椭圆径长的换名下界，同时给出并集边界上互异交点的下界。
+* [38jq](38jq_mixed_cover_sampling_and_linear_repairs.md) 分离计数迹与待命中的真实迹，以有限 LP 和两层抽样给出局部线性修补。
+* [38jr](38jr_marked_alternations_and_one_sided_repairs.md) 从五项交替禁形导出单侧四项禁形，修补预算对交量门槛的倒数仅线性增长。
+* [38js](38js_sharp_primal_strong_nets_in_fixed_ellipse_buckets.md) 以分组、跨尺度计数和修补证明固定桶原始强网的匹配上界。
+* [38jt](38jt_integer_reweighting_and_blocked_alternation_bounds.md) 给出整数重加权版本，直接证明所需的三阶词长界及分组计数准则。
+* [38ju](38ju_chord_gradient_and_first_vertex_charging.md) 用二次型沿弦的取值排除跨尺度交叉，以角隙的首个顶点计费，并用有限映射抽行控制重边。
+* [38jv](38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md) 通过四条割线的斜率、微移副本与严格化，完成全门槛上界及上下界统一的 Lean 4 形式化。
+* [38jw](38jw_single_ratio_and_exact_finite_extrema.md) 以圆盘的仿射幂差处理零宽桶，证明线性界的精确分界、逐迹等价以及最坏最小网大小的实际取得。
+* [38jx](38jx_integral_certificates_and_arbitrarily_narrow_buckets.md) 保留整个有限迹表并同时取整，给出纯整数反例与可任意指定窄桶的十五点例子。
+* [38jy](38jy_local_ellipses_and_exposed_convex_data.md) 由圆上的四个函数实现严格凸位置的三次式判定表，保留正系数支撑线和任意小参数邻域。
+* [38jz](38jz_one_smooth_arc_for_all_thresholds.md) 可数拼合各张有限表，得到同一条光滑反例弧和全门槛下界。
+* [38ka](38ka_analytic_arcs_and_infinite_order_contact.md) 用紧性与逐次 Rolle 定理证明解析弧上的线性强网，并排除退化接触方程。
+* [递归实现、全表真假项及真实椭圆的精确核验](../experiments/ellipse_evidence/verify_recursive_cubic_ellipses.py)。核验有限实例，任意规模由上述证明处理。
+* [形状支撑线、终端森林与圈覆盖的精确核验](../experiments/ellipse_evidence/verify_shape_return_forests.py) 分别检查真实圆弧插值、横截次序、森林与终端集合、正权相消、固定次数的永久式比和一致选路。纯次序样例不声称能同时实现为真实椭圆。
 * [私弦、复用与整窗排除的精确核验](../experiments/ellipse_evidence/verify_private_return_orders.py) 检查首末投影、真实守卫、两轮排列、同名复用的二次根与交叉比、三平面交点、双端夹逼、整窗导数次序和后缀三角形符号。有限核验不代替一般证明。
 * [局部化与谱半径的精确核验](../experiments/ellipse_evidence/verify_localized_spectral_tests.py) 检查有理平方核、近圆锚点、最短路、四点图最优值、共同矩阵、部分进入和第三根越界；有限实例不代替一般证明。
 * [参考森林与真实椭圆核验](../experiments/ellipse_evidence/verify_reference_forests.py) 检查三列局部赋值、真实椭圆上弧和导数区间、森林与尾和、伪度量、两种轴侧的交叉高度、唯一共同出场、二值割、三行谱半径与线性可行性。有限样本不代替一般证明。
