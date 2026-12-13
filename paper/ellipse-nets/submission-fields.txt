@@ -1,0 +1,12 @@
+Title
+Envelopes of Cubic Polynomials and Strong Epsilon-Nets for Axis-Parallel Ellipses
+
+Authors
+Xu Cao, Wenxuan Xiao, Wenrui Zhao
+
+Abstract
+We construct $n$ cubic polynomials whose lower envelope on the real line has $\Omega(n\alpha(n))$ pieces, where $\alpha$ is the inverse Ackermann function. This attains the order-three Davenport--Schinzel bound and answers a question of Wiernik and Sharir from 1988. The same construction forces superlinear strong $\varepsilon$-nets even for axis-parallel ellipses arbitrarily close to circles.
+  Write $R=1/\varepsilon$ and restrict the horizontal-to-vertical semiaxis ratio to $[1/c,c]$. To hit every heavy ellipse one needs $\Theta(R[\alpha(R)+\min\{\ln R,\ln(1+\ln c)\}])$ input points in the worst case. To cover every deep point one needs $\Theta(R[\ln(2+\alpha(R))+\min\{\ln R,\ln c\}])$ input ellipses. The constants are uniform for $R\ge2$ and $c>1$. At $c=1$ both bounds drop to $\Theta(R)$. For example, when $c=R$ the primal bound grows as $R\ln\ln R$ and the dual bound as $R\ln R$. For each fixed $c>1$ we also obtain the sharp union complexity $\Theta(n\alpha(n))$, even when all ellipses contain the origin.
+
+Comments
+23 pages, 4 figures. Ancillary files include Lean proofs of selected results and Python checks.

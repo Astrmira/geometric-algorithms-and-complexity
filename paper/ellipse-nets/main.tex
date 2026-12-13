@@ -1,0 +1,1774 @@
+% Standalone preprint. Compile with pdfLaTeX. Figures and references are included.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{tikz,booktabs,xcolor}
+\definecolor{ink}{HTML}{173951}
+\definecolor{sea}{HTML}{006B60}
+\definecolor{rust}{HTML}{9A442C}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Envelopes of Cubic Polynomials and Strong Epsilon-Nets for Axis-Parallel Ellipses},
+pdfauthor={Xu Cao, Wenxuan Xiao, Wenrui Zhao}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\du}{\mathrm{du}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=6000
+\widowpenalty=6000
+\raggedbottom
+\title{\bfseries\LARGE Envelopes of Cubic Polynomials and\\[3pt]Strong $\eps$-Nets for Axis-Parallel Ellipses}
+\author{Xu Cao\\{\small Astrmira Tech.}\\
+ \small\href{mailto:x.cao@astrmira.com}{\nolinkurl{x.cao@astrmira.com}}
+ \and Wenxuan Xiao\\{\small Astrmira Tech.}\\
+ \small\href{mailto:w.xiao@astrmira.com}{\nolinkurl{w.xiao@astrmira.com}}
+ \and Wenrui Zhao\\{\small Shandong University}\\
+ \small\href{mailto:infinite-vector@outlook.com}{\nolinkurl{infinite-vector@outlook.com}}}
+\date{}
+\pagestyle{myheadings}
+\markright{\small\itshape Cubic envelopes and strong $\eps$-nets for ellipses}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We construct $n$ cubic polynomials whose lower envelope on the real
+line has $\Omega(n\alpha(n))$ pieces, where $\alpha$ is the inverse
+Ackermann function. This attains the order-three Davenport--Schinzel
+bound and answers a question of Wiernik and Sharir from 1988.
+The same construction forces superlinear strong $\varepsilon$-nets
+even for axis-parallel ellipses arbitrarily close to circles.
+
+Write $R=1/\varepsilon$ and restrict the horizontal-to-vertical
+semiaxis ratio to $[1/c,c]$. To hit every heavy ellipse one needs
+$\Theta(R[\alpha(R)+\min\{\ln R,\ln(1+\ln c)\}])$ input points
+in the worst case. To cover every deep point one needs
+$\Theta(R[\ln(2+\alpha(R))+\min\{\ln R,\ln c\}])$ input ellipses.
+The constants are uniform for $R\ge2$ and $c>1$. At $c=1$ both
+bounds drop to $\Theta(R)$. For example, when $c=R$ the primal
+bound grows as $R\ln\ln R$ and the dual bound as $R\ln R$.
+For each fixed $c>1$ we also obtain the sharp union complexity
+$\Theta(n\alpha(n))$, even when all ellipses contain the origin.
+\end{abstract}
+
+\section{Introduction}
+
+Two cubic polynomials can exchange order three times. How often can
+the minimum of $n$ cubics change its defining polynomial? The
+Davenport--Schinzel bound gives $O(n\alpha(n))$. A construction by
+Wiernik and Sharir~\cite{WS} attains this order with line segments.
+In that construction a segment may leave the envelope simply by
+ending. Wiernik and Sharir~\cite[p.~44]{WS} asked whether a superlinear sequence can
+be realized by cubic polynomials defined on the whole real line.
+We answer this question affirmatively.
+
+\begin{theorem}[Cubic envelopes]\label{thm:cubic}
+The maximum number of changes of the strict minimizer of $n$ distinct
+real cubic polynomials on $\R$ is $\Theta(n\alpha(n))$. The lower
+bound can be attained by polynomials of degree exactly three, with
+all the witnessing changes in a bounded interval.
+\end{theorem}
+
+We count successive different winners in increasing order of the
+argument, omitting ties. In the construction indicated changes are
+witnessed by strict inequalities at finitely many arguments. They
+therefore survive a sufficiently small perturbation of the coefficients.
+
+The same polynomials give a distinction between two forms of geometric
+sampling. Imagine a finite set of sites and a family of ellipses.
+One may select sites to meet every ellipse rich in sites. Alternatively,
+one may select ellipses to cover every point lying in many ellipses.
+For disks the two questions have the same answer up to constants.
+Even an arbitrarily small interval of allowed aspect ratios separates
+them.
+
+\subsection{Two laws for the aspect ratio}
+
+Let $\cE_c$ consist of the interiors of axis-parallel ellipses with
+horizontal and vertical semiaxes $a,b>0$ satisfying
+$1/c\le a/b\le c$. For $R\ge2$ define
+\begin{align*}
+ F_{\pr}(R,c)&=\sup_P\min\bigl\{|S|: S\subseteq P,\
+       S\cap E\ne\varnothing\ \text{if } E\in\cE_c,\
+                                      |P\cap E|\ge |P|/R\bigr\},\\
+ F_{\du}(R,c)&=\sup_{\cF\subseteq\cE_c}
+       \min\bigl\{|\mathcal S|:\mathcal S\subseteq\cF,\
+       \{x:d_{\cF}(x)\ge|\cF|/R\}\subseteq\textstyle\bigcup\mathcal S\bigr\}.
+\end{align*}
+Here $P$ ranges over nonempty finite point sets in the plane,
+$\cF$ over nonempty finite families of distinct ellipses, and
+$d_{\cF}(x)=|\{E\in\cF:x\in E\}|$. These are the primal and dual
+strong $\eps$-net problems for $\eps=1/R$. In each, the net must
+be chosen from the input.
+
+\begin{theorem}[Uniform bounds]\label{thm:nets}
+For all real $R\ge2$ and $c>1$, with absolute implicit constants,
+\begin{align}
+ F_{\pr}(R,c)&=\Theta\!\left(
+     R\left[\alpha(R)+\min\{\ln R,\ln(1+\ln c)\}\right]\right),
+             \label{eq:primal}\\
+ F_{\du}(R,c)&=\Theta\!\left(
+     R\left[\ln(2+\alpha(R))+\min\{\ln R,\ln c\}\right]\right).
+             \label{eq:dual}
+\end{align}
+For $c=1$ both quantities are $\Theta(R)$. The upper bounds allow
+open and closed ellipses together. For $c>1$ the lower bounds hold
+with strict depth thresholds and aspect ratios strictly inside
+the interval.
+\end{theorem}
+
+A diagonal change of coordinates gives the result on any interval
+$[l,h]\subset(0,\infty)$ by setting $c=\sqrt{h/l}$. The interval
+may shrink with $\eps$. We impose no bound on coordinate precision.
+Every positive width forces superlinear growth as $R\to\infty$.
+At the other extreme the dual bound reaches order $R\ln R$ as soon
+as $c\ge R^\gamma$ for a fixed $\gamma>0$. The primal bound needs
+$\ln c\ge R^\gamma$ for some fixed $\gamma>0$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Aspect parameter & $F_{\pr}(R,c)/R$ & $F_{\du}(R,c)/R$\\
+\midrule
+$c=1$ & $1$ & $1$\\
+$1<c\le 2$ & $\alpha(R)$ & $\ln(2+\alpha(R))$\\
+$c=\ln R$ & $\ln\ln\ln R$ & $\ln\ln R$\\
+$c=R^\gamma$ & $\ln\ln R$ & $\ln R$\\
+$c=\exp(R^\gamma)$ & $\ln R$ & $\ln R$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Entries are orders of growth as $R\to\infty$, for fixed $\gamma>0$.
+In particular the larger of the two net sizes depends on the width
+of the interval.
+
+\begin{theorem}[Unions and a common interior point]\label{thm:union}
+For every fixed $c>1$ the maximum union complexity of $n$ ellipses
+from $\cE_c$ in general position is $\Theta_c(n\alpha(n))$.
+If all ellipses contain the origin, the same order holds with
+absolute constants even without an upper bound on $c$.
+Under this common-point restriction the dual net size is
+$\Theta(R\ln(2+\alpha(R)))$ uniformly for $c>1$. The primal
+lower bound $\Omega(R\alpha(R))$ also holds using only ellipses
+containing the origin.
+\end{theorem}
+
+We count vertices and arcs on the union boundary, allowing an
+entire boundary component with no vertex to count as one arc.
+General position means transverse intersections, no coincident
+boundaries and no triple intersections. In statements about a common
+interior point the origin need not belong to the input point set.
+
+\subsection{Background and approach}
+
+An order-three Davenport--Schinzel sequence has no adjacent repetitions
+and no alternating subsequence $ababa$ with $a\ne b$.
+Hart and Sharir~\cite{HS} determined the extremal length
+$\lambda_3(n)=\Theta(n\alpha(n))$. The distinction between abstract
+sequences and their realization by low-degree polynomials is discussed
+by Pettie~\cite{Pettie}. We use the block substitution idea of
+Nivasch~\cite{Niv}. We keep just one distinguished block for each
+symbol. This permits the coefficients of a single polynomial to
+meet all conditions imposed on that symbol.
+
+The strong net theorem of Haussler and Welzl~\cite{HW} gives
+$O(R\ln R)$ for both problems. For disks the primal linear bound
+goes back to Matou\v sek, Seidel and Welzl~\cite{MSW}.
+Our earlier paper~\cite{CXZ} gives the logarithmic order for
+unrestricted axis-parallel ellipses. Our companion paper~\cite{Sharp}
+obtains the leading term $R\ln R$ in both unrestricted problems.
+To quantify the effect of restricting aspect ratios, we revisit
+the primal binary encoding of~\cite{CXZ} in Section~\ref{sec:binary}.
+For the dual problem the link between union complexity and
+nets is central to work of Varadarajan~\cite{Var} and subsequent
+work surveyed in~\cite{MV}. Efrat and Sharir~\cite{ES} proved a
+near-linear union bound for fat convex objects with bounded pairwise
+boundary intersections. Here the alignment of the axes will let us
+use order three even though two ellipses can intersect four times.
+
+\paragraph{One table, three uses.}
+Sections~\ref{sec:table} and~\ref{sec:transfer} construct a table of
+points and cubic subgraphs. No two columns occur together in more
+than one row. A row with just two entries then certifies a distinct
+pair of polynomials above all the others. A random subfamily turns
+many such pairs into changes of the winner. With larger row sizes
+the same table gives a hitting lower bound, and transposing the
+table after selecting rows of maximum size gives the dual lower
+bound. A local substitution near a circle transfers every prescribed
+strict comparison to ellipses.
+
+\paragraph{Where the two logarithms come from.}
+The geometric cost in the dual upper bound is polynomial in $c$
+before sampling. In the primal problem we separate ellipses according
+to whether many of their points fit in a small square. For the
+dispersed part we count representatives with a loss polynomial in
+$1+\ln c$. For the concentrated part a common ordering in each
+square removes the dependence on $c$. Sampling takes the logarithm
+of the representative count, accounting for the different terms in
+Theorem~\ref{thm:nets}. We give the upper bounds in
+Sections~\ref{sec:unions}--\ref{sec:concentrated}. The part of the
+primal proof inside a single square uses just an ordering of the
+points and a forbidden alternation. In Section~\ref{sec:concentrated}
+we isolate this step, which also yields sharp bounds for cubic
+subgraphs in Corollary~\ref{cor:cubics}.
+
+\paragraph{Conventions.}
+Write $A_1(j)=2j$, $A_{i+1}(1)=2$ and
+$A_{i+1}(j+1)=A_i(A_{i+1}(j))$ for $i,j\ge1$. We use
+$\alpha(x)=\min\{i\ge1:A_i(3)\ge x\}$ as in~\cite{Niv}.
+In particular $A_i(2)=4$, $A_{i+1}(3)=A_i(4)$, and for $i\ge2$
+we have $A_i(j+1)\ge2A_i(j)$. Thus
+$\alpha(Cx)=O_C(\alpha(x))$ for fixed $C\ge1$.
+We use natural logarithms unless a base is indicated.
+
+\section{A recursive incidence table for full cubics}\label{sec:table}
+
+A row is a set of symbols. Its realization consists of a point
+$(x,y)$ such that precisely the symbols in the row have polynomial
+value greater than $y$ at $x$. All comparisons, including exclusions,
+will be strict.
+
+The two applications ask for different row sizes. For an envelope
+we want many rows containing exactly two symbols, each certifying
+a different pair. For a hitting problem we want many incidences
+per symbol even after restricting the rows to a random subset.
+The parameter $M$ below lets us change the row sizes while keeping
+the rule that a pair can occur only once.
+
+\begin{lemma}[Incidence table]\label{lem:table}
+For integers $r,m,M\ge1$ there is a table with $L=ms$ symbols and
+$N$ rows, where $s\ge2$, with the following properties.
+\begin{enumerate}
+\item Each symbol belongs to exactly $r$ rows. Every row has size
+at most $M$. Two distinct symbols occur together in at most one row.
+\item The sizes satisfy
+\begin{equation}\label{eq:count}
+       MN\le rL+2rM(s-1),\qquad s\le A_{r+1}(2m).
+\end{equation}
+In particular, for all sufficiently large $r$ and $m\le2^{r+1}$,
+\begin{equation}\label{eq:ack}
+                     8\max\{N,L\}\le A_{r+4}(3).
+\end{equation}
+\item Distinct positive abscissae realize the rows with polynomials
+\begin{equation}\label{eq:cubic}
+          P_v(x)=-c_vx^3-a_vx^2+b_vx-\kappa b_v^2,
+       \qquad a_v,b_v,\kappa>0,\quad c_v\ge0 ,
+\end{equation}
+where $\kappa$ is common to all symbols.
+\end{enumerate}
+\end{lemma}
+
+\subsection{The recursion and its size}\label{sec:rec}
+
+Temporarily include additional ordered rows, called \emph{active
+blocks}, each of length $m$. These partition the symbols. All other
+rows are called ordinary. We build an ordered list $T(r,m)$ of
+both kinds of rows, with $M$ fixed. The parameter $s=s(r,m)$ counts
+active blocks. Only ordinary rows are counted by $N$.
+
+For $r=0$ take two disjoint active blocks and no other rows.
+For $m=1$ take two singleton active blocks and follow each by $r$
+ordinary copies of itself. For the induction step let the inner
+table be $T(r,m-1)$ with $f$ active blocks and the outer table
+be $T(r-1,f)$ with $g$ active blocks. Replace each outer active
+block $(v_1,\ldots,v_f)$ as follows.
+\begin{enumerate}
+\item Insert a fresh copy of the inner table, appending $v_i$ to
+its $i$th active block for each $i$.
+\item After this copy insert the list $(v_1,\ldots,v_f)$ cut into
+consecutive chunks of size $M$, with a possibly shorter last chunk.
+Insert these chunks as ordinary rows in reverse order of the chunks.
+\end{enumerate}
+Keep the original outer ordinary rows in place. A pair of outer
+symbols can share a new ordinary row only if it shared the old
+active block, which has now disappeared. An inner and an outer
+symbol meet only in an active block. Induction therefore gives
+the pair property even when active blocks are counted. Every outer
+symbol gains one ordinary occurrence and the inner symbols keep all
+of theirs. This proves the first part of Lemma~\ref{lem:table}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+ \node[anchor=east,ink] at (-.15,2.33) {Outer block};
+ \foreach \i in {1,...,4}{
+    \node[draw=ink,fill=ink!5,minimum width=1cm,minimum height=.61cm]
+        (o\i) at ({1.02*\i-.5},2.33) {$v_{\i}$};
+    \node[draw=sea,fill=sea!5,rounded corners=1.6pt,minimum width=1.40cm,minimum height=.63cm]
+        (a\i) at ({1.57*\i-.84},.54) {$A_{\i},v_{\i}$};
+    \draw[->,ink!65] (o\i.south)--(a\i.north);
+    \node[ink] at ({1.57*\i-.84},-.13) {$u_{\i}$};
+ }
+ \node[anchor=east,sea] at (-.15,.54) {New blocks};
+ \draw[ink!50,densely dashed] (6.3,1.12)--(6.3,-.31);
+ \node[draw=rust,fill=rust!5,rounded corners=1.6pt,minimum width=1.45cm,minimum height=.63cm]
+       at (7.3,.54) {$v_3,v_4$};
+ \node[draw=rust,fill=rust!5,rounded corners=1.6pt,minimum width=1.45cm,minimum height=.63cm]
+       at (8.97,.54) {$v_1,v_2$};
+ \node[rust] at (8.12,1.30) {New ordinary rows};
+ \node[ink] at (7.3,-.13) {$x_{34}$};
+ \node[ink] at (8.97,-.13) {$x_{12}$};
+ \draw[->,ink] (0,-.55)--(9.95,-.55) node[right] {$x$};
+\end{tikzpicture}
+\caption{Replacing one block when $f=4$ and $M=2$. The $A_i$ are the
+inner active blocks. Ordinary rows inherited from the inner table
+are suppressed. The new ordinary rows occur in reverse order because
+the larger ranks are selected farther to the left of the old abscissa.}
+\label{fig:block}
+\end{figure}
+
+We have $s=fg$, $L=mfg$ and
+$N=N_{\rm out}+gN_{\rm in}+g\ceil{f/M}$. Substituting the two
+inductive bounds for the row counts and using
+$M\ceil{f/M}\le f+M$ gives
+\[
+                MN\le rL+2rM(fg-1)+(2-g)M.
+\]
+Both base cases satisfy the count directly. For $r=1$,
+$s(1,m)=2^m$. For $m=2$ we have $s(r,2)=2^{r+1}$.
+These bounds and $s(r,1)=2$ give the base cases for the second
+inequality of~\eqref{eq:count}. For $r\ge2$, $m\ge3$ we have $f\ge4$,
+and induction first on $r$, then on $m$, gives
+\[
+  s\le f A_r(2f)\le A_r(3f)\le A_r(A_r(f))\le A_{r+1}(2m).
+\]
+Here $A_r(f)\ge2^f\ge3f$. For $m\le2^{r+1}$ and large $r$,
+$2m\le A_{r+1}(4)$, so $s\le A_{r+2}(4)=:X$.
+As $N\le3rL$ and $24rmX\le2^X$ for large $r$, we obtain
+\[
+              8\max\{N,L\}\le 2^X\le A_{r+3}(4)=A_{r+4}(3).
+\]
+The growth used here follows from $A_{j+1}(4)=A_j(A_j(4))$
+and $A_j(z)\ge2^z$ for $j\ge2$.
+
+\subsection{The invariant for the coefficients}
+
+To prove the realization part of Lemma~\ref{lem:table}, we assign
+two scores to a symbol $v$ at a positive abscissa $x$. Define
+\[
+       q_v(x)=b_v-a_vx-c_vx^2,\qquad
+       S_v(x)=P_v(x)/x^2=q_v(x)/x-\kappa(b_v/x)^2.
+\]
+At an active block the values of $q_v$ will tie. The quadratic
+penalty in $S_v$ breaks this tie at nearby arguments, selecting one
+chunk at a time. The same penalty makes symbols assigned to much
+later blocks harmless at earlier arguments.
+
+Prescribe ranks $0<\lambda_1<\cdots<\lambda_m=1$ spaced by factors
+of at least $100$, and parameters
+\[
+    0<\kappa,\eta\le\lambda_1/1000,\qquad G>1.
+\]
+We claim that all rows, including active blocks, can be given
+strictly increasing positive abscissae in their list order, subject
+to the following conditions.
+\begin{enumerate}
+\item Every active abscissa differs by a factor at least $G$ from
+every other row abscissa.
+\item At an active abscissa $t$ the members have equal $q_v(t)/t$.
+For its member of rank $i$,
+\begin{equation}\label{eq:interface}
+ |b_v/t-\lambda_i|\le\eta,\qquad
+ |a_v-\lambda_i|\le\eta,\qquad 0\le c_v t\le\eta .
+\end{equation}
+\item At each row the $S$-score of every member exceeds that of
+every nonmember and is at least $-2$.
+\end{enumerate}
+Increasing $G$ is allowed, so assume $G\ge100/(\kappa\lambda_1)$.
+Rescaling all abscissae and all $b_v$ by the same factor, and
+dividing $c_v$ by it, preserves these conditions.
+
+For a symbol at $t$,~\eqref{eq:interface} yields
+\begin{equation}\label{eq:tails}
+ \begin{aligned}
+ x\ge Gt &: \quad S_v(x)\le 2/G-\lambda_1+\eta<-\lambda_1/2,\\
+ x\le t/G &: \quad S_v(x)\le u-\kappa u^2<-10,\qquad
+                                      u=b_v/x\ge G\lambda_1/2.
+ \end{aligned}
+\end{equation}
+At its own active block the score is at least
+$-3\eta-4\kappa>-\lambda_1/2$. Thus separation and the coefficient
+conditions already verify all active rows.
+
+For either base case, assign successive rows abscissae increasing by
+a factor $G$ and take $b_v=\lambda_i t$, $a_v=\lambda_i$, $c_v=0$.
+When $m=1$, after the active abscissa $t$ a member's score is
+$-1+t/x-\kappa(t/x)^2\ge-1$. It beats a later symbol
+by~\eqref{eq:tails} and an earlier one by strict monotonicity of
+$u-\kappa u^2$ on $[0,1]$.
+
+\subsection{Fitting an inner table into an outer block}
+
+Suppose $r\ge1$ and $m\ge2$. Put $\sigma=\lambda_{m-1}\le1/100$.
+Realize the inner table first, with ranks $\lambda_i/\sigma$ for
+$i<m$, penalty $\kappa_A=\kappa\sigma$, tolerance $\eta_A=\eta/100$
+and separation at least $\max\{G,1000\}$. Scale its abscissae into
+$(0,1]$. Write $X_1<\cdots<X_f$ for its active abscissae, and $r_i$
+for the common value of $q_v^A(X_i)/X_i$ at the $i$th active block.
+Thus $|r_i|\le3\eta_A$. Set
+\begin{equation}\label{eq:rank}
+    D_i=X_i(1+\sigma r_i),\qquad D=D_f,\qquad \mu_i=D_i/D .
+\end{equation}
+Then $D\le2$ and the $\mu_i$ satisfy the rank conditions for the
+outer table. Using the actual $r_i$ in this formula allows us to
+preserve even very small score gaps in the inner table.
+
+Let $\rho$ be the minimum of one and all member--nonmember gaps in
+ordinary rows of the inner table. For each chunk $[l,j]$ of an
+outer block set $\tau_{lj}=\mu_l+\mu_j$. The function
+$F_{lj}(y)=\tau_{lj}y-y^2$ separates its ranks from all others,
+since
+\[
+                  F_{lj}(y)-\mu_l\mu_j=-(y-\mu_l)(y-\mu_j).
+\]
+Let $\omega$ be the minimum of one and all strictly positive gaps
+between a rank in a chunk and a rank outside it, measured by that
+chunk's $F_{lj}$. Empty lists of comparisons impose no condition.
+
+Choose the positive parameters successively from top to bottom.
+\begin{align*}
+ \xi&=\min\{\eta,\sigma\rho\}/100,\\
+ \delta&\le\min\{\xi/100,\ 1/(100G),\
+                \mu_1/(10^4\kappa),\ \omega/(1000\kappa)\},\\
+ K&=\delta D,\qquad \kappa_O=\kappa K,\\
+ \eta_O&\le\min\{\mu_1/1000,\ \xi X_1/(100D),\ \omega/1000\},\\
+ G_O&\ge\max\{100/(\kappa_O\mu_1),\ 4G/(\delta X_1)\}.
+\end{align*}
+Only now realize the outer table with ranks $\mu_i$ and parameters
+$\kappa_O,\eta_O,G_O$. Its first recursion parameter is smaller,
+irrespective of its width $f$.
+
+For an outer active block at $t_g$ put $h_g=\delta t_g$.
+An inner abscissa $X$ becomes $h_gX$. In particular the $i$th
+new active abscissa is $u_{gi}=h_g X_i$. The new ordinary row for
+chunk $[l,j]$ has abscissa
+\begin{equation}\label{eq:chunk}
+                       x_{lj}=t_g(1-\kappa_O\tau_{lj}).
+\end{equation}
+These abscissae lie in $[0.9t_g,t_g)$ in reverse chunk order.
+The first inner row is active, so the whole replacement lies in
+$[\delta X_1t_g,t_g]$. The choice of $G_O$ separates replacements
+from each other and from unchanged outer rows by factors at least
+$G$. Within a replacement the last inner abscissa is at most
+$\delta t_g$, giving the required separation from the chunks.
+
+For every outer symbol $v$ use
+\[
+                 q_v(x)=Kq_v^O(x)-x,\qquad S_v(x)=KS_v^O(x)-1 .
+\]
+The second identity follows from $\kappa_O=\kappa K$.
+For the $i$th symbol $v_{gi}$ of the old block,~\eqref{eq:rank}
+gives
+\[
+ \left|b_{v_{gi}}/u_{gi}-(1+\sigma r_i)\right|
+       \le D\eta_O/X_i\le\xi/100 .
+\]
+Its new $a$ is between $1$ and $1+2K$, and its new $c$ times
+$u_{gi}$ is at most $K\eta_O$. Thus it has rank $m$ as required.
+
+For an inner symbol $w$ belonging to block $i$ of copy $g$, set
+\begin{align*}
+ \Delta_{gi}&=q_{v_{gi}}(u_{gi})/u_{gi}-\sigma r_i+4\delta X_i,\\
+ q_w(x)&=\sigma h_g q_w^A(x/h_g)-4x^2/t_g+\Delta_{gi}x.
+\end{align*}
+Each symbol has only one active block, so this defines one polynomial
+globally. We have $|\Delta_{gi}|\le\xi/100+2K+K\eta_O+4\delta<\xi$.
+At $u_{gi}$ the desired tie is exact. The errors
+in~\eqref{eq:interface} for the three coefficients are bounded by
+$\sigma\eta_A,\sigma\eta_A+\xi,\sigma\eta_A+4\delta$, respectively.
+The signs of the coefficients are preserved. Since $\kappa_A=\kappa\sigma$,
+\begin{equation}\label{eq:inner}
+              S_w(x)=\sigma S_w^A(x/h_g)-4x/t_g+\Delta_{gi}.
+\end{equation}
+For $x\ge0.9t_g$, the bounds $b_w\le2\delta t_g$ and $c_w\ge4/t_g$
+give $S_w(x)\le 2\delta t_g/x-4x/t_g<-3$.
+
+\subsection{Checking all ordinary rows}
+
+At an inherited outer row the order of the outer scores is preserved
+and members score at least $-1-2K$. Inner symbols from earlier copies
+score below $-3$, and those from later copies score below $-10$
+by~\eqref{eq:tails}.
+
+At an inherited inner row, the gap within its own copy is at least
+$\sigma\rho-2\xi>0$ by~\eqref{eq:inner}. Its members score at least
+$-2\sigma-4\delta-\xi>-1/10$. Other copies are excluded as before.
+Every outer symbol has its new active abscissa separated from this
+row by a factor at least $G$. A later symbol scores below $-10$,
+and an earlier one scores at most $2/G-1$ since its $a$ is at least one.
+
+At a new ordinary row put $z=1-\kappa_O\tau_{lj}$ and write
+$\beta_i=b^O_{v_{gi}}/t_g$, $\gamma_i=c^O_{v_{gi}}t_g$.
+Subtracting the common outer value $r_g^O$ of $q_v^O(t_g)/t_g$
+gives the exact identity
+\[
+ \frac{S_{v_{gi}}^O(zt_g)-r_g^O}{\kappa_O}
+      =\tau_{lj}(\beta_i/z+\gamma_i)-\beta_i^2/z^2.
+\]
+Its right side differs from $F_{lj}(\mu_i)$ by at most
+$30(\eta_O+\kappa_O)<\omega/3$, using $z\ge0.9$,
+$|\beta_i/z-\mu_i|\le(\eta_O+2\kappa_O)/0.9$ and $\gamma_i\le\eta_O$.
+This selects exactly the chunk within its block. Every symbol of the
+block has outer score at least $-3\eta_O-4\kappa_O>-\mu_1/2$ there.
+Earlier outer blocks score at most $2/(0.9G_O)-\mu_1+\eta_O<-\mu_1/2$,
+and later ones score below $-10$. Rescaling the outer scores gives
+member scores above $-2$. The inner copy at $t_g$ and earlier copies
+score below $-3$, and later ones below $-10$.
+
+This proves the invariant. Discard the active blocks and, at each
+ordinary row, choose a level strictly separating the members from
+the nonmembers in $S$-score. Multiplying the level by $x^2$ gives
+the required ordinate. This proves Lemma~\ref{lem:table}.
+
+\section{What the table realizes}\label{sec:transfer}
+
+We first record two operations on finite incidence tables. The first
+lets us adjust their size. The second changes the geometry while
+preserving every entry.
+
+\begin{lemma}[Copies and transfer]\label{lem:transfer}
+Any finite number of disjoint copies of the ordinary incidence table
+in Lemma~\ref{lem:table} can be realized with full cubics of degree
+exactly three. There are no incidences between different copies.
+Moreover, every finite strict incidence table of points and cubic
+subgraphs can be realized by distinct points and axis-parallel ellipses
+containing the origin, with all aspect ratios in any prescribed open
+interval $(l,h)\subset(0,\infty)$. All signs are strict.
+\end{lemma}
+\begin{proof}
+First subtract $x^3$ both from each polynomial and from each ordinate
+at its abscissa. The resulting polynomials $C$ have negative constant
+and leading coefficients. In a copy of scale $s>0$ use the points
+$(sx,s^2y)$ and polynomials $s^2C(X/s)$. Each $C(X)/X^2$ tends to
+$-\infty$ both at zero from the right and at positive infinity.
+Taking the scales in a geometric progression with sufficiently large
+ratio separates the abscissae of the copies and makes all cross
+comparisons negative. There are only finitely many original rows
+and columns.
+
+For the second assertion consider one finite table with strict tests
+$y<P(x)$, where $P(x)=\sum_{i=0}^3p_ix^i$. Near $(1,1)$ on the circle
+$U^2+V^2=2$ put, for a common small $t>0$,
+\[
+ u=tx,\quad U=1+u,\quad
+ W(u)=1-u-u^2-u^3-\tfrac32u^4,\qquad V=W(u)+t^4y .
+\]
+The map on points is injective. Define
+\begin{align*}
+ H_P(U,V)&=t^4p_0+t^3p_1(U-1)+t^2p_2(U-1)^2\\
+         &\hspace{12mm}-t p_3\bigl(V-1+(U-1)+(U-1)^2\bigr),\\
+ Q_P(U,V)&=U^2+V^2-2-2H_P(U,V).
+\end{align*}
+Indeed, $(1+u)^2+W(u)^2-2=O(u^5)$ and at the displayed point
+$H_P=t^4P(x)+t^5p_3(3x^4/2-y)$. Hence
+\begin{equation}\label{eq:transfer}
+                 Q_P(U,V)=2t^4(y-P(x))+O(t^5).
+\end{equation}
+One choice of $t$ preserves all signs. There is no mixed term,
+the quadratic coefficients are $1-2t^2p_2+2tp_3$ and $1$, and
+$Q_P(0,0)<0$ for small $t$. Thus $Q_P<0$ defines an ellipse containing
+the origin. Its aspect ratio tends to one. Stretch the horizontal
+axis by any factor strictly between $l$ and $h$ and take $t$ small
+enough for the whole table. Distinct columns with distinct traces
+necessarily give distinct ellipses. If needed, a small perturbation
+separates any remaining duplicates.
+\end{proof}
+
+\subsection{Pairs with exactly two covering objects}
+
+We call a pair of columns \emph{exposed at a row} if these are the
+only columns containing it. Two applications of the following
+observation link pair counts to envelopes.
+
+\begin{lemma}[From pairs to changes]\label{lem:switch}
+Suppose $p$ ordered rows have distinct two-element sets of covering
+columns. Some subfamily gives at least $(p-1)/16$ adjacent pairs of
+rows each of which has just one covering column in the subfamily,
+with the two columns different.
+\end{lemma}
+\begin{proof}
+Keep columns independently with probability $1/2$. For two consecutive
+pairs retain one element unique to each and omit all remaining elements
+of their union. This specifies at most four independent bits. Sum the
+success probabilities over adjacencies.
+\end{proof}
+
+Take $r=\alpha(n)-5$ for large $n$, $M=2$ and $m=16$. Let $H$ count
+the rows of size exactly two. More generally, for any $M$ and
+$m=4M^2$, the number $H$ of size-$M$ rows satisfies
+\begin{equation}\label{eq:full}
+                           rL\le 2MH .
+\end{equation}
+Indeed each row degree $d_x\le M$ satisfies
+$(M+1)d_x\le M^2+M\ind_{\{d_x=M\}}$. Sum over the rows and
+use~\eqref{eq:count} to obtain
+$(M+1)rL\le MrL+2rM^2s+MH$. Now use $L=4M^2s$.
+
+Returning to $M=2$, all $H$ pairs are different. By~\eqref{eq:ack},
+$8L\le A_{\alpha(n)-1}(3)<n$. Use $\floor{n/L}$ disjoint copies
+in Lemma~\ref{lem:transfer}. Together they have at most $n$ columns
+and $\Omega(n\alpha(n))$ distinct exposed pairs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic}]
+Order the pair witnesses by abscissa. At a row with one remaining
+column, its cubic is strictly above the other retained cubics.
+Lemma~\ref{lem:switch} forces a change of upper-envelope winner
+in each of $\Omega(n\alpha(n))$ intervals with disjoint interiors.
+The cubics are distinct since in the full table each symbol occurs
+at least twice and distinct symbols meet at most once. Pad to
+exactly $n$ cubics, if necessary, with distinct downward translates
+of one retained cubic below all the strict witnesses. Negate to get
+a lower envelope.
+
+Conversely, five alternating wins of two distinct cubics would give
+at least four distinct zeros of their difference. The upper bound
+is therefore $\lambda_3(n)$ for the number of pieces.
+\end{proof}
+
+Transfer the same pair table to ellipses before selecting a subfamily.
+Every witness is different from the origin for large $n$. On a ray
+from the origin the sets of covering ellipses are nested, so witnesses
+of different pairs have distinct polar angles. Cut the circle between
+witnesses and apply Lemma~\ref{lem:switch} in angular order. The
+single remaining ellipse at a witness has strictly largest radial
+extent along its ray. Each indicated change therefore forces a vertex
+on the union boundary. Strict comparisons persist under small generic
+perturbations, preserving the common interior point and the open
+aspect interval. We may fill out the family with smaller ellipses
+strictly inside a retained one. This proves the union lower bound in
+Theorem~\ref{thm:union}.
+
+\subsection{Turning incidences into a large hitting number}
+
+For the net problems, a column should contain many rows even after
+we restrict the input. We choose this restriction only after fixing
+the table. The following elementary sampling lemma works in both
+directions.
+
+\begin{lemma}\label{lem:sample}
+Let an $r$-uniform hypergraph have $N$ vertices and $L$ edges,
+two edges meeting in at most one vertex. Suppose its maximum degree
+is at most $M=2^r$, its average degree is at least $M/2$, and
+$N$ is sufficiently large. There is a nonempty subset $P$ of the
+vertices such that every $S\subseteq P$ of size at most $N/10^5$
+misses an edge with at least $r/4$ vertices in $P$.
+\end{lemma}
+\begin{proof}
+Choose a uniform random subset $T$ of the vertices. Let $D_x$ count
+the edges through $x$ disjoint from $T$. Every edge survives with
+probability $1/M$, and two distinct edges survive together with
+probability at most $2/M^2$. Thus
+\[
+          \E\sum_xD_x=rL/M\ge N/2,\qquad \E D_x^2\le3 .
+\]
+Put $w_x(T)=D_x/32$ and $G(w)=\sum_x(w_x-2w_x^2)$. We have
+$G(w)\le N$ and $\E G(w(T))\ge N/64-6N/1024\ge N/128$.
+In particular the probability of $G(w(T))\ge N/256$ is at least
+$1/256$.
+
+For each $S$ of size at most $N/10^5$ admitting a superset $T_S$
+with $G(w(T_S))\ge N/256$, fix one such superset now.
+Take a fresh uniform subset $P$. For each fixed $w=w(T_S)$,
+\[
+ \Pr\left\{\sum_{x\in P}w_x\le\tfrac14\sum_xw_x\right\}
+ \le \prod_x e^{w_x/4}\frac{1+e^{-w_x}}2
+ \le e^{-G(w)/4}\le e^{-N/1024}.
+\]
+We used $e^{-u}\le1-u+u^2$ for $u\ge0$. The number of possible $S$
+is at most $e^{12N/10^5}(1+e^{-12})^N$, by weighting subsets
+with $e^{-12|S|}$. The failure probability summed over them is
+less than $1/256$ for large $N$. We can therefore choose $P$ with
+$G(w(P))\ge N/256$ and none of these failures.
+
+Every small $S\subseteq P$ was included, since $P$ itself is an
+eligible superset. For its previously fixed $T_S$ expand the strict
+inequality $\sum_{x\in P} w_x>\frac14\sum_x w_x$ over surviving
+edges. One of the edges disjoint from $T_S$ has more than $r/4$
+vertices in $P$. In particular $P$ is nonempty.
+\end{proof}
+
+\paragraph{Primal nets.}
+Let $r=\alpha(R)-5$ for large enough $\alpha(R)$. Use
+$M=2^r$, $m=2M$. On the $N$ rows take one edge per symbol.
+Equation~\eqref{eq:count} gives $MN\le2rL$, and $N\ge r$.
+Thus Lemma~\ref{lem:sample} applies. Moreover $8N<R$
+by~\eqref{eq:ack}. Choose the least positive integer $q$ with
+$qN/R>r/8$. Then
+\begin{equation}\label{eq:copies}
+                      r/8<qN/R<r/4
+\end{equation}
+for large $r$. Take $q$ disjoint copies of the full table and then
+transfer to ellipses. Restrict the point set in each copy to the
+set $P$ in the lemma. If at most $qN/10^5$ points are selected,
+some copy has at most $N/10^5$ selected points. Its missed edge
+has depth at least $r/4>q|P|/R$. Hence the net has size
+$\Omega(R\alpha(R))$. The ellipses all contain the origin, no
+matter how narrow the prescribed interval is.
+
+\paragraph{Dual nets.}
+Let $D=\floor{\log_2(2+\alpha(R))}$, $s_0=D-1$ and assume $D$
+is sufficiently large. Take the table with
+\[
+                r=2^{s_0},\qquad M=s_0,\qquad m=4s_0^2 .
+\]
+Use its $L$ symbols as vertices and only the rows of size $s_0$
+as edges. These edges meet pairwise in at most one vertex by the
+pair property of the original table. Their maximum vertex degree is
+at most $2^{s_0}$ and their average degree is at least $2^{s_0}/2$
+by~\eqref{eq:full}. Thus Lemma~\ref{lem:sample} applies with edge
+size $s_0$. Since $2r\le2+\alpha(R)$, we have
+$r+4<\alpha(R)$ and $8L<R$. Choose $q$ as in~\eqref{eq:copies}
+with $N,r$ replaced by $L,s_0$. Realize all copies of the full table
+first, so different symbols give distinct ellipses. Retain as input
+ellipses the vertices supplied by Lemma~\ref{lem:sample} in each copy.
+A selection of at most $qL/10^5$ leaves an uncovered point of depth
+at least $s_0/4>qL/R$ in one copy. This gives
+$\Omega(R\ln(2+\alpha(R)))$.
+
+For bounded values of $\alpha(R)$ or $D$, respectively, only a
+linear lower bound is needed. Use $\ceil R-1$ points $(j,0)$ and
+the same number of polynomials $1/2-(x-j)^2$ for consecutive integer
+indices $j$. The table is the identity, and Lemma~\ref{lem:transfer}
+preserves it even with a common interior point. The bounds therefore
+hold with absolute constants throughout the stated range.
+
+\section{How much aspect ratio buys a logarithm}\label{sec:binary}
+
+Both aspect-dependent lower bounds use the same finite relation.
+The cost of reversing its geometric realization changes the answer.
+We recall the binary block construction of Pach and Tardos~\cite{PT}
+in the form used in~\cite{CXZ}.
+
+Let $n=2^d$, $d\ge1$. At level $i$, $0\le i\le d$, partition the
+grid $\{0,\ldots,n-1\}^2$ into aligned blocks of width $2^i$ and
+height $2^{d-i}$. Keep as labels only blocks whose horizontal and
+vertical block indices are even, starting the indices at zero.
+There are $n/2$ labels at each end level and $n/4$ at each interior
+level, hence $M=(d+3)n/4$ labels.
+
+\begin{lemma}\label{lem:grid}
+For any choice of fewer than $M/2$ labels, some grid cell belongs
+to more than $M/n$ labels and to no chosen label.
+\end{lemma}
+\begin{proof}
+Round both indices of every block down to even integers. If the
+resulting representative label is unchosen, mark the block when
+its original indices have equal parity. If the representative is
+chosen, mark it when they have different parity. The marked labels
+are precisely the unchosen ones.
+
+Between levels $i$ and $i+1$, the two input blocks with indices
+$(2a+e,b)$ and the two output blocks $(a,2b+f)$, $e,f\in\{0,1\}$,
+each have exactly one marked block on their side. Join the marked
+input to the marked output. This gives $n/2$ disjoint paths through
+the levels. Along each path the horizontal intervals expand and
+the vertical intervals shrink, both by nesting. The first horizontal
+coordinate and last vertical coordinate determine a cell whose blocks
+are exactly the path. The cells avoid the chosen labels and have
+total depth greater than $M/2$. Averaging proves the claim.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=.69cm,y=.69cm]
+ \foreach \off/\lev/\w/\h in {0/0/1/4,6/1/2/2,12/2/4/1}{
+   \begin{scope}[shift={(\off,0)}]
+    \ifnum\lev=0
+       \fill[rust!19] (0,0) rectangle (1,4);
+       \fill[sea!16] (2,0) rectangle (3,4);
+    \fi
+    \ifnum\lev=1
+       \fill[sea!16] (0,0) rectangle (2,2);
+    \fi
+    \ifnum\lev=2
+       \fill[sea!16] (0,0) rectangle (4,1);
+       \fill[sea!16] (0,2) rectangle (4,3);
+    \fi
+    \draw[step=1,ink!18] (0,0) grid (4,4);
+    \draw[xstep=\w,ystep=\h,ink,thick] (0,0) grid (4,4);
+    \draw[ink,thick] (0,0) rectangle (4,4);
+    \fill[sea] (1.5,.5) circle(2.5pt);
+    \fill[sea] (2.5,2.5) circle(2.5pt);
+    \node[below] at (2,-.14) {Level $\lev$};
+   \end{scope}
+ }
+ \draw[rust,thick] (.12,.12)--(.88,3.88) (.88,.12)--(.12,3.88);
+\end{tikzpicture}
+\caption{Five labels for $n=4$. The crossed block is chosen. The two
+cells $(1,0)$ and $(2,2)$ avoid it and partition the four remaining
+shaded labels between them. Coordinates start at the lower left.}
+\label{fig:grid}
+\end{figure}
+
+\subsection{Labels as ellipses}
+
+Read the binary digits of $j$ as octal digits to obtain $[j]_8$.
+Place the grid cells at $([x]_8,[y]_8)$. A label with lower left
+corner $(u,w)$ at level $i$ is the ellipse centered at
+$([u]_8,[w]_8)$ with semiaxes $8^i/2$ and $8^{d-i}/2$.
+Inside the horizontal block the displacement is less than $8^i/7$.
+Outside it the displacement exceeds $6\cdot8^i/7$, since the high
+digits differ and the tail is smaller than $8^i/7$. The vertical test
+is identical. Consequently the sum of the two normalized squares is
+less than $8/49$ inside and greater than $144/49$ outside.
+Every ratio lies in $[n^{-3},n^3]$.
+
+When possible take $n\ge2$ to be the largest power of two at most
+$\min\{R,c^{1/3}/2\}$. Place $q=\floor{R/n}$ copies by translations
+so far apart that no test point is covered by an ellipse from
+another copy. Since $qM/R\le M/n$, Lemma~\ref{lem:grid} forces
+at least $qM/2\ge R(d+3)/16$ selections. This gives
+$\Omega(R\min\{\ln R,\ln c\})$ when the minimum of the logarithms
+is large. Otherwise the linear bound suffices.
+
+\subsection{Labels as points}
+
+For clarity we include the quantitative dependence in the primal
+encoding of~\cite{CXZ}. Write binary words with the most significant
+bit first. For a cell $(s,t)$ use
+\[
+  \sigma_j=2^{-4\cdot8^j},\qquad
+  A_s=1+2\sum_{h=1}^d s_h\sigma_h,\qquad
+  B_t=2^{18\sum_{h=1}^d t_h8^{d-h}} .
+\]
+Its ellipse has center $(A_s,B_t^2)$ and semiaxes $1,B_t^2$.
+For a block at level $i$ with lower left corner $(u,w)$ let
+$j=d-i$, $\sigma=\sigma_j$. Put the label at
+\[
+                      (A_u-\sigma^3/4,\ B_w^2\sigma^4).
+\]
+Setting $\Delta=A_s-A_u+\sigma^3/4$ and $z=\sigma^2 B_w/B_t$,
+the membership test is $\Delta^2+z^4-2z^2<0$.
+
+Agreement in the first $j$ horizontal bits leaves a tail at most
+$4\sigma_{j+1}\le\sigma^3/4$. A first disagreement at bit $h\le j$
+gives absolute difference at least $\sigma_h\ge\sigma$. Thus in
+the correct horizontal block $\sigma^3/4\le\Delta\le\sigma^3/2$,
+and outside it $|\Delta|\ge\sigma-\sigma^3/4$.
+In the exponent of $B_t$ the last $j$ digits contribute at most
+$18(8^j-1)/7<4\cdot8^j$. An earlier disagreement gives an exponent
+gap greater than $12\cdot8^j$. It follows that in the correct vertical
+block $\sigma^3\le z\le\sigma^2$, in a later one $z\le\sigma^5$,
+and in an earlier one $z\ge1/\sigma$. Inside the block,
+$\Delta^2\le z^2/4$ and $z^4<z^2$, so membership is strict.
+Outside it either $z\ge2$ or $|\Delta|\ge2z$, giving strict
+exclusion. Different blocks have different cell sets,
+so the sites are distinct.
+
+Here $B_t^2\le2^{6\cdot 8^d}=2^{6n^3}$. Taking $n=2^d$ maximal with
+$n\le R$ and $2^{6n^3}<c$, and using $q$ separated copies as above,
+we obtain $\Omega(R\min\{\ln R,\ln(1+\ln c)\})$ whenever this
+minimum is sufficiently large. Smaller parameters again require
+only the linear bound. In both problems we take the larger of this
+section's lower bound and the one in Section~\ref{sec:transfer}.
+This proves the lower halves of~\eqref{eq:primal} and~\eqref{eq:dual}.
+
+\section{Unions of aligned ellipses}\label{sec:unions}
+
+We now turn to upper bounds. A diagonal scaling preserves the axes
+and all incidences. Two consequences of this alignment will be used
+repeatedly.
+
+\begin{lemma}[Four intersections]\label{lem:four}
+Two distinct axis-parallel ellipses have at most four boundary
+intersections. Four distinct intersections cannot all lie in one
+closed quadrant of either ellipse about its center. If there are
+four and the ellipses belong to $\cE_c$, their horizontal semiaxes
+$a_0\le a_1$ satisfy
+\[
+                             a_1/a_0\le 2c^4 .
+\]
+\end{lemma}
+\begin{proof}
+Normalize the first ellipse to the unit disk. Write the second
+boundary as $(x-b)^\top D(x-b)=1$ with
+$D=\operatorname{diag}(u,v)$ positive. Substitute
+$x=(\cos\theta,\sin\theta)$ and multiply by $z^2$ with $z=e^{i\theta}$.
+If $u=v$ there are at most two intersections. Otherwise the leading
+and constant coefficients of the resulting quartic both equal
+$(u-v)/4$. Four roots on the unit circle have product one. Four
+distinct angles in a single interval $[j\pi/2,(j+1)\pi/2]$ have
+sum strictly between $2j\pi$ and $2(j+1)\pi$, which is impossible.
+
+The coefficient of $z^3$ is $-ub_1+\mathrm i vb_2$. The root sum
+gives $\norm{Db}\le |u-v|$. Let $M=\max(u,v)$, $\mu=\min(u,v)$.
+At a point $x$ of intersection we have
+\[
+ 1=\norm{D^{1/2}(x-b)}
+   \le\sqrt M+\norm{Db}/\sqrt\mu
+   \le\sqrt M(1+\sqrt{M/\mu}).
+\]
+Here $\sqrt u=a_0/a_1$, and $\sqrt v$ is the corresponding ratio
+of vertical semiaxes. Thus $\sqrt{M/\mu}\le c^2$ and
+$\sqrt M\le c^2 a_0/a_1$, proving the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:common}
+The union complexity of $n$ axis-parallel ellipses in general
+position containing a common interior point is $O(n\alpha(n))$,
+with an absolute constant independent of all aspect ratios.
+\end{lemma}
+\begin{proof}
+Along each ray from the common point, take the farthest boundary
+point. The radial function of every ellipse is continuous on the
+whole circle. Split each boundary at the endpoints of its principal
+axes, and cut the angular order at a generic ray. This gives at
+most five labels per ellipse, each with an interval of directions.
+
+Read the winning labels in angular order and suppress consecutive
+repetitions. If two labels alternate five times, the underlying
+ellipses are different since the labels of one ellipse have disjoint
+domain interiors. At the five strict witnesses the two radial functions
+exchange order four times. All four intersections lie in the quadrant
+of the first ellipse specified by the label occurring three times.
+This contradicts Lemma~\ref{lem:four}. The resulting order-three
+sequence bounds the number of exposed vertices, because a transverse
+crossing on the union boundary changes the winner.
+\end{proof}
+
+For a general family we need to account for pairs from \emph{different}
+aspect intervals as well. The following estimate will let us do this
+using a common point for each of several subfamilies.
+
+\begin{lemma}[A disk in a fourfold crossing]\label{lem:disk}
+If two ellipses in $\cE_c$ have four transverse boundary
+intersections and $a_0$ is the smaller horizontal semiaxis,
+their common interior contains a closed disk of radius $a_0/(4c^2)$.
+\end{lemma}
+\begin{proof}
+At each crossing take the smaller angle between the two outward unit
+normals. The corresponding open arcs of normal directions on the
+unit circle are disjoint for the four crossings. Indeed every
+direction in such an arc gives the crossing as the unique support
+point of the intersection in that direction. Hence at some crossing
+$p$ the outward unit normals $n_0,n_1$ satisfy $n_0\cdot n_1\ge0$.
+
+At $p$ each ellipse contains an internally tangent open disk of
+radius $r=a_0/c^2$. To see this, for semiaxes of minimum $l$ and
+maximum $L$ write its defining quadratic as
+$f(x)=(x-z)^\top B(x-z)-1$. At the boundary $\norm{\nabla f(p)}\ge2/L$
+and $\norm B=1/l^2$. For outward unit normal $n$, if
+$\norm{v+rn}<r$ then $n\cdot v<-\norm v^2/(2r)$, so
+\[
+             f(p+v)<(1/l^2-1/(Lr))\norm v^2\le0
+\]
+since $l^2/L\ge l/c\ge a_0/c^2$. The centers $p-rn_i$ of the
+two disks have distance at most $\sqrt2 r$. Their midpoint is the
+center of a closed disk of radius $r/4$ inside both.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+ \begin{scope}[scale=.88]
+  \draw[ink,very thick] (0,0) ellipse (2.5 and 1.25);
+  \draw[sea,very thick] (0,0) ellipse (1.25 and 2.5);
+  \foreach \x in {-1,1} \foreach \y in {-1,1}
+     \fill[rust] ({1.118*\x},{1.118*\y}) circle(2pt);
+  \node[above right,rust] at (1.118,1.118) {$p$};
+  \draw[ink!55,dashed] (0,0)--(1.118,1.118);
+  \fill[ink] (0,0) circle(1.3pt);
+ \end{scope}
+ \begin{scope}[shift={(6.65,.6)},scale=1.38]
+  \coordinate (p) at (0,0);
+  \coordinate (a) at (-.242536,-.970143);
+  \coordinate (b) at (-.970143,-.242536);
+  \coordinate (h) at (-.60634,-.60634);
+  \draw[ink,thick] (a) circle(1);
+  \draw[sea,thick] (b) circle(1);
+  \draw[ink!45,dashed] (a)--(b);
+  \filldraw[fill=rust!25,draw=rust,thick] (h) circle(.25);
+  \draw[ink] (a)--(p);
+  \draw[sea] (b)--(p);
+  \draw[ink,thick,->] (p)--(.18,.72) node[above] {$n_0$};
+  \draw[sea,thick,->] (p)--(.72,.18) node[right] {$n_1$};
+  \fill[rust] (p) circle(1.5pt) node[above right] {$p$};
+  \fill[ink] (a) circle(1.1pt);
+  \fill[sea] (b) circle(1.1pt);
+  \node[rust] at (h) {\scriptsize $r/4$};
+  \node[ink,anchor=north west] at (-.12,-.49) {$r$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Left, four transverse intersections. Right, the two internally
+tangent disks at a crossing with a nonobtuse angle between normals,
+drawn at a larger scale. A disk of radius $r/4$ fits in both.}
+\label{fig:disk}
+\end{figure}
+
+\begin{proposition}\label{prop:union}
+Every family of $n$ ellipses from $\cE_c$ in general position has
+union complexity $O(c^{13}n\alpha(n))$.
+\end{proposition}
+\begin{proof}
+For every dyadic $s$ use a square lattice of mesh $s/(8c^2)$.
+For each lattice point form a group of the ellipses containing that
+point with horizontal semiaxis in $[s,4c^4s)$. If two boundaries
+cross four times, choose $s\le a_0<2s$. Lemmas~\ref{lem:four}
+and~\ref{lem:disk} put the pair together in at least one group.
+
+An ellipse of semiaxes $a,b$ occurs in $O(c^4 ab/s^2)$ groups at an
+eligible scale, since $a\ge s$ and $b\ge s/c$. Summing the geometric
+series over $a/(4c^4)<s\le a$ gives $O(c^{12}b/a)=O(c^{13})$
+occurrences. A globally exposed crossing of a four-intersection pair
+is still exposed in a group containing the pair. By
+Lemma~\ref{lem:common} the number $I$ of these vertices is
+$O(c^{13}n\alpha(n))$. The theorem of Pach and Sharir~\cite{PS}
+bounds the number of exposed vertices of two-intersection pairs by
+$2I+6n-12$ for $n\ge3$. Adding boundary components without vertices
+proves the proposition.
+\end{proof}
+
+Together with Section~\ref{sec:transfer}, this proves the union
+claims in Theorem~\ref{thm:union}. The exponent 13 will enter the
+net bound only through a logarithm.
+
+\section{The dual net bound}\label{sec:dual}
+
+We use a sampling observation in both directions. A trace is a
+subset of the ground set induced by a query. The VC dimensions
+involved here are bounded by an absolute constant. In the primal
+problem lift $(x,y)$ to $(1,x,y,x^2,y^2)$ and use linear inequalities.
+In the dual use the five coefficients of the quadratic inequality as
+the point and the same monomials as the normal. Mixed open and
+closed tests can be made strict on a given finite incidence matrix.
+For the dual, select a witness of every realized coverage pattern
+and slightly shrink open ellipses and enlarge closed ones. All
+incidences of those witnesses persist. A small generic perturbation
+preserves those signs and the allowed ratios. Every old pattern
+on a subfamily is a restriction of such a full pattern.
+For disks perturb within the disks. In the primal direction we may
+take a representative of each trace and make its signs strict in
+the same way.
+
+\begin{lemma}[Sampling representatives]\label{lem:rep}
+On $n$ elements let the traces of interest have size in $[k,2k)$.
+Suppose every subfamily with pairwise intersections of size less
+than $\zeta k$ has at most $Br$ members, where $r=n/k$, $B\ge1$
+and $0<\zeta<1$ is fixed. For bounded VC dimension there is a
+hitting set of size $O_\zeta(r(1+\ln B))$.
+\end{lemma}
+\begin{proof}
+Take a maximal such subfamily. Every trace meets a representative
+in at least a $\zeta/2$ fraction of the representative.
+Draw $\ceil{Cr}$ independent uniform elements with replacement.
+For any one representative the expected number of draws in it is
+at least $C$. Conditional on the count these draws are independent
+and uniform there. A binomial tail bound and the random net theorem
+of Haussler and Welzl~\cite{HW} show that, for a sufficiently large
+constant $C$, they form a $\zeta/2$-net on that representative with
+probability at least $1/2$. Use $1+\ceil{\log_2 B}$ independent
+rounds. The expected number of representatives still lacking a
+successful round is at most $r$. Add a constant-size local net for
+each of these.
+\end{proof}
+
+\subsection{Counting shallow patterns}
+
+For $s$ input ellipses the number of distinct coverage patterns of
+size at most a fixed $K$ is
+\begin{equation}\label{eq:shallow}
+                          O_K(c^{13}s\alpha(s)).
+\end{equation}
+After the perturbation it suffices to count open arrangement faces
+of depth at most $K$. Each such face with a vertex on its boundary
+can be charged to a crossing covered by at most $K$ other ellipses.
+There are at most four charges per crossing. Keeping each ellipse
+independently with probability $1/2$ exposes each such crossing on
+the union with probability at least $2^{-K-2}$. Apply
+Proposition~\ref{prop:union} and count faces without vertices by
+the two sides of each uncut boundary and the unbounded face.
+For a list with repetitions merge identical occurrences.
+Distinct projected patterns remain distinct, and depth can only
+decrease. If all ellipses share an interior point we can preserve
+it in the perturbation and omit $c^{13}$ by Lemma~\ref{lem:common}.
+
+\subsection{From shallow patterns to representatives}
+
+Consider $p$ patterns of sizes in $[k,2k)$ with pairwise intersections
+smaller than $k/4$, on $n$ ellipses. Put $r=n/k$. We claim
+\begin{equation}\label{eq:pack}
+                          p=O(c^{13} r\alpha(r)).
+\end{equation}
+We detail the size-sensitive packing argument of Haussler and
+Mustafa~\cite{Haussler,Mustafa} to keep constants independent of $c$.
+Let $v$ be an absolute upper bound on the VC dimension and draw
+$s=\ceil{8(v+1)r}$ independent uniform elements. Give each distinct
+projection weight equal to the number of patterns projecting to it.
+Join binary projections differing in one coordinate, with edge weight
+the smaller of their weights.
+
+The sum of edge weights is at most $vp$. In fact the unweighted
+unit-distance graph on a family $\mathcal H$ of dimension at most $v$
+has at most $v|\mathcal H|$ edges. Split at the last coordinate and
+delete it. The within-layer edge count is at most the sum for the
+union and intersection of the two projected layers. The cross-layer
+count is the size of their intersection, which has VC dimension at
+most $v-1$ when nonempty. Induction gives the bound, with dimension
+zero immediate. Apply it to every positive integer weight threshold
+and sum to get the weighted bound.
+
+Given the first $s-1$ draws, a class of $a$ patterns splits on the
+last draw into parts of sizes $a_0,a_1$. Their contribution is
+$\min(a_0,a_1)\ge a_0a_1/a$. Pairwise symmetric differences have
+size at least $k$, so $\E(a_0a_1)\ge\binom a2/r$ conditionally.
+By symmetry over the $s$ sampled coordinates, if $P_j$ counts
+distinct projections on $j$ draws then
+\[
+                        vp\ge\frac{s}{2r}(p-\E P_{s-1}).
+\]
+Thus $\E P_s\ge3p/4$. Each pattern has expected projected size
+less than $2s/r\le18(v+1)$. Taking $K=100(v+1)$, the expected
+number of patterns projecting to more than $K$ elements is at most
+$p/4$. Some sample therefore has at least $p/2$ distinct shallow
+projections. This proves~\eqref{eq:pack} by~\eqref{eq:shallow}.
+
+Apply Lemma~\ref{lem:rep} starting at $k=\ceil{n/R}$ and doubling
+$k$ up to $n$. The sum of $r=n/k$ over the layers is at most $2R$.
+We obtain $O(R[\ln(2+\alpha(R))+\ln c])$. Taking the smaller of
+this and the general VC bound proves~\eqref{eq:dual}. With a
+common interior point we omit $\ln c$, completing
+Theorem~\ref{thm:union}. At $c=1$ the linear union bound for disks
+also follows from~\cite{PS} with $I=0$. This yields $O(R)$ in the
+dual. The primal disk bound is~\cite{MSW}. Disjoint disks and one
+site per disk give the linear lower bounds in both directions.
+
+\section{The primal bound and dispersed point sets}\label{sec:primal}
+
+Why does the primal estimate involve $\ln(1+\ln c)$? There are
+$O(1+\ln c)$ dyadic aspect classes. The obvious way to combine
+their nets would pay for each class separately. We instead count
+representatives across classes. The count is polynomial in the
+number of classes, so Lemma~\ref{lem:rep} gives the desired logarithm.
+This argument works only for ellipses whose points are sufficiently
+dispersed. A concentration of points at a much smaller scale can
+already support the cubic construction. In Section~\ref{sec:concentrated}
+we handle all aspects at such a scale together.
+
+\subsection{One choice of weights and one point set}
+
+Fix a finite input $P$ and keep one ellipse for each distinct heavy
+trace. Call these ellipses columns, indexed by $I$. Assume $I$ is
+nonempty. For $J\subseteq I$ let $\tau(J)$ be its hitting number
+on $P$ and $W(J)$ the minimum of $\sum_{p\in P}w_p$ over nonnegative
+weights giving each column of $J$ weight at least one. Put
+\[
+  G=\max_{\emptyset\ne J\subseteq I}\frac{\tau(J)}{W(J)} .
+\]
+Uniform weights give $W(I)\le R$. We will bound $G$.
+
+Take rational optimal weights $w$ on a maximizing subfamily, of
+total weight $w_*$. Divide its columns by weight into layers
+$[2^j,2^{j+1})$, $j\ge0$. Some layer $I_0$ has hitting number at
+least $G w_* /(3\cdot 2^j)$. Otherwise the union of the layerwise
+hitting sets would cost at most $2G w_*/3$. Take $Dw_p$ copies of
+each point, choosing the common denominator $D$ divisible by $2^{16}$.
+Set $n=Dw_*$, $k=D2^j$ and $W=n/k$. We now have on the set $X$ of
+$n$ copies, with $C_i$ denoting the full trace of column $i$ on $X$,
+\begin{equation}\label{eq:layer}
+  1\le W\le R,\qquad k\le |C_i|<2k\quad(i\in I_0),\qquad
+                       \tau(I_0)\ge GW/3 .
+\end{equation}
+As in Section~\ref{sec:dual}, make the signs strict and the boundaries
+generic. Separate copies in small neighborhoods preserving all
+incidences, with all abscissae distinct, all ordinates distinct,
+and no three points collinear. We keep $X$ fixed from now on.
+A hitting set on $X$ projects to one on $P$. Both $\tau(J)$ and
+$W(J)$ continue to refer to $P$, including points with no copies.
+
+\subsection{Alternations on an ordered set}
+
+For two sets in a linear order, an exclusive alternation uses
+successive elements of their two differences in turn. Elements of
+the subsequence need not be consecutive in the underlying order.
+
+\begin{lemma}\label{lem:abab}
+Suppose $T_1,\ldots,T_N$ have no exclusive alternation of length
+four between any two of them, and $|T_i\cap T_j|\le s$ for $i\ne j$.
+Then
+\[
+             \sum_i |T_i|\le \left|\bigcup_iT_i\right|+5sN .
+\]
+In particular if all sizes are at least $t>0$ and pairwise
+intersections are smaller than $t/6$, then $N\le6|\bigcup_iT_i|/t$.
+\end{lemma}
+\begin{proof}
+We can take $s$ to be an integer, assume $s>0$ and set aside sets of
+size at most $5s$. Let $J_i$ be the closed interval spanned by $T_i$
+after deleting $s$ elements at each end. Let $S_i$ be the set left
+after deleting $2s$ at each end of the original $T_i$.
+
+On $J_i\cap J_j$ the two original sets are comparable by inclusion.
+Otherwise, interchanging indices if needed, take $p<q$ in this
+intersection, with $p$ only in $T_i$ and $q$ only in $T_j$.
+Since $p\notin T_j$, at least $s+1$ elements of $T_j$ precede $p$,
+including the left endpoint of $J_j$. One is outside $T_i$.
+Likewise some element of $T_i\setminus T_j$ follows $q$, a contradiction.
+
+If $p\in S_i\cap S_j$, the intervals $J_i,J_j$ must be nested.
+Indeed, if $J_i$ starts and ends earlier, the overlap contains at
+least $s+1$ elements of $T_i$ at or after $p$, and at least $s+1$
+elements of $T_j$ at or before $p$. Comparability would give too
+many common elements.
+
+Insert the $S_i$ in an order with larger intervals first under
+inclusion. All previous sets meeting $S_i$ have intervals containing
+$J_i$. Their original sets restricted to $J_i$ form a chain, so
+their union there is covered by just one of them when the chain
+is nonempty. They cover at most $s$ elements of $S_i$. Thus $S_i$
+contributes at least $|T_i|-5s$ new elements.
+\end{proof}
+
+We use eight choices of coordinates, obtained by swapping axes and
+reflecting them. In the chosen coordinates write $(h_i,t_i)$ for a
+center and $a_i,b_i$ for the corresponding semiaxes. Suppose a group
+of columns has a common set $Y\subseteq X$ on which, for every column,
+\begin{equation}\label{eq:window}
+                    |x-h_i|\le 3a_i/4,\qquad y\ge t_i-b_i/16 .
+\end{equation}
+Membership on $Y$ is then exactly $y<f_i(x)$ for
+$f_i(x)=t_i+b_i\sqrt{1-((x-h_i)/a_i)^2}$. Order $Y$ by $x$ and put
+\[
+                       B_i=Y\cap C_i\cap\{x\ge h_i\}.
+\]
+There is no alternation of length five between
+$B_i\setminus C_j$ and $B_j\setminus C_i$. Indeed the two graphs
+would have four crossings to the right of the smaller horizontal
+center coordinate. All four lie in the upper right quadrant of the
+corresponding ellipse, contrary to Lemma~\ref{lem:four}.
+We call this the five-term property.
+
+\paragraph{Cutting a suffix.}
+For a common ordered subset $U$ let $T_i=U\cap C_i\cap[s_i,\infty)
+\subseteq B_i$, with intervals interpreted in the order on $Y$.
+Suppose $p_1<p_2<p_3<p_4$ alternate exclusively as $i,j,i,j$ for
+$T_i,T_j$. The first row might belong to $C_j$. But both cutoffs
+have been reached by $p_2$, so the last three rows really do belong
+in turn to $B_j\setminus C_i$, $B_i\setminus C_j$, $B_j\setminus C_i$.
+It suffices to find a row of $B_i\setminus C_j$ before $p_2$ and
+another after $p_4$ to contradict the five-term property
+(Figure~\ref{fig:cut}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.22cm,y=.63cm,font=\small]
+\fill[ink!5] (.55,-.48) rectangle (4.45,2.48);
+\draw[densely dashed,ink!60] (.55,-.55)--(.55,2.55) (4.45,-.55)--(4.45,2.55);
+\foreach \i/\s in {0/\ell,1/p_1,2/p_2,3/p_3,4/p_4,5/r}
+   \node[ink] at (\i,3) {$\s$};
+\foreach \i/\s in {2/i,1/j,0/{\text{after cuts}}}
+   \node[anchor=east] at (-.5,\i) {$\s$};
+\foreach \i in {0,1,3,5} \fill[sea] (\i,2) circle (3pt);
+\foreach \i in {1,2,4} \fill[rust] (\i,1) circle (3pt);
+\draw[rust,thick] (.87,.78)--(1.13,1.22);
+\foreach \i in {1,3} \node[sea] at (\i,0) {$i$};
+\foreach \i in {2,4} \node[rust] at (\i,0) {$j$};
+\draw[->,ink,thin] (0,1.68)--(2,1.32);
+\draw[->,ink,thin] (2.15,1.18)--(2.85,1.82);
+\draw[->,ink,thin] (3.15,1.82)--(3.85,1.18);
+\draw[->,ink,thin] (4.15,1.18)--(4.85,1.82);
+\end{tikzpicture}
+\caption{Why the first row of a clipped alternation needs care.
+The cut for $j$ removes a shared row at $p_1$. The arrows use the
+two reserved rows $\ell,r$ and only the last three rows of the
+alternation in the shaded window. Together they would give five
+genuinely exclusive rows.}\label{fig:cut}
+\end{figure}
+
+\subsection{Comparing scales by sampled chords}
+
+Set $m=1+\ceil{\log_2 c}$ and $Q=2^m\ge2c$. Using the original
+horizontal semiaxis $a$, assign each column to a band $j\in\Z$ by
+\begin{equation}\label{eq:band}
+        S=Q^{16j},\qquad S\le a<Q^{16}S,\qquad h=S/(64Q).
+\end{equation}
+Both semiaxes lie in $[S/Q,Q^{17}S]$. Color the bands by parity.
+Different bands of one color have horizontal semiaxis ratio at
+least $Q^{16}$, hence at most two boundary intersections by
+Lemma~\ref{lem:four} and transversality.
+
+Sample each point independently with probability $1/k$ to form $Z$.
+For each column containing exactly two sample points draw the chord
+between them. We may omit any of these chords. Fix one color and
+retain one chord per unordered pair of endpoints. Chords crossing
+in their relative interiors come from the same band. Indeed the
+four endpoints are distinct and each lies outside the other ellipse,
+which already has its two sample points. For two convex regions
+whose boundaries cross twice the line through the crossings separates
+their exclusive parts. To see this, each of the two arcs between
+crossings lies on one side of the line, and on that side one arc
+lies inside the other region. Taking the convex hull with the
+common chord gives containment of the corresponding caps. With
+disjoint or nested boundaries the claim about chords is immediate.
+
+The sum over bands of this color of the numbers of distinct endpoints
+is at most $12|Z|$. Group open chords by connected component of
+their union. Each component uses one band. Planarize the drawing,
+subdivide isolated chords once, contract each connected interior to
+a vertex and remove parallel edges. No sample point lies in a chord
+interior. The resulting simple planar bipartite graph records the
+distinct endpoints of each component. If $b$ component vertices
+have degree at least three, their degree sum is at most $2(|Z|+b)$,
+so $b\le2|Z|$ and the sum is at most $6|Z|$. The components of
+degree two are single chords forming a simple plane graph, hence
+contribute at most $6|Z|$ more.
+
+Call a column \emph{concentrated} if a closed axis-parallel square
+of side $h$ contains at least $\eta k$ of its points, where
+$\eta=2^{-10}$. All other columns are \emph{dispersed}. For any
+subfamily write $P_j$ for the union of its full traces in band $j$
+and $d_x$ for the number of its full traces containing $x$.
+
+\begin{lemma}\label{lem:bands}
+For dispersed columns $\sum_j|P_j|\le768n$.
+For arbitrary columns with $|C_i\cap C_l|<\gamma k$ for $i\ne l$,
+\[
+               \sum_j|P_j|\le768n+32\gamma\sum_{x\in X}d_x^2 .
+\]
+\end{lemma}
+\begin{proof}
+For $x\in P_j$ fix a witnessing column. In the dispersed case keep
+only chords longer than $h/2$. Outside the square of side $h$ centered
+at $x$ are at least $(1-\eta)k$ points of that column. Conditional
+on $x\in Z$, the probability of sampling exactly one of these and
+no other point of the column besides $x$ is at least
+$(1-\eta)(1-1/k)^{2k}\ge1/32$. The resulting chord survives as
+an endpoint pair in the band. Indeed for a larger band of the same
+color its minimum permitted length exceeds the smaller band's
+diameter bound $3Q^{17}S$, since $Q^{32}/(128Q)>3Q^{17}$.
+Applying the plane graph bound to both colors gives
+$\sum_j|P_j|/(32k)\le24n/k$.
+
+In the general case allow all lengths. The same probability bound
+holds since a column has at least $k-1$ other points. Before removing
+duplicates we have the same lower bound on expected endpoint counts.
+Each removal costs at most two incidences of a point with a band.
+Writing $u_{il}=|C_i\cap C_l|$, the expected number removed is at most
+\[
+ \sum_{i<l}\binom{u_{il}}2 k^{-2}
+    \le \frac{\gamma}{2k}\sum_x\binom{d_x}2 .
+\]
+Multiplying the resulting estimate by $32k$ proves the lemma.
+\end{proof}
+
+\subsection{Packing the dispersed columns}
+
+\begin{proposition}\label{prop:dispersed}
+The dispersed columns of $I_0$ can be hit by $O(W(1+\ln m))$ points.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:rep} it suffices to bound by $O(m^3 W)$ the size
+of any dispersed subfamily with pairwise intersections smaller than
+$\zeta k$, where $\zeta=2^{-14}$. Work with such a subfamily.
+
+For each column choose one of the eight orientations so at least
+$k/8$ points satisfy
+\[
+                   0\le (x-h_i)/a_i\le (y-t_i)/b_i .
+\]
+Within each band and orientation, group columns by the dyadic
+intervals $[A,2A),[B,2B)$ containing $a_i,b_i$. Refine further by
+the bins of width $A/100$ containing $h_i,a_i$ respectively,
+and of width $B/100$ containing $t_i,b_i$. Let $Y_g$ be the union
+of the chosen sector points of group $g$. For every point of $Y_g$
+and every column of $g$,
+\[
+     |x-h_i|/a_i\le .01+1.01/\sqrt2<3/4,\qquad y\ge t_i-.01b_i .
+\]
+Thus~\eqref{eq:window} holds and $|B_i|\ge k/8$. In a given band
+each semiaxis has $O(m)$ dyadic scales. At fixed scales and orientation
+only constantly many bin tuples can occur for ellipses containing
+a given point. Lemma~\ref{lem:bands} therefore gives
+\begin{equation}\label{eq:sectors}
+                            \sum_g |Y_g|=O(m^2 n).
+\end{equation}
+
+Fix a group and write $Y=Y_g$. Delete the first $k/64$ members
+of each $B_i$, leaving $D_i$. This is the restriction of $C_i$
+to a suffix of $Y$. The abscissae of $Y$ fit in an interval of
+length $4Q^{17}S$ by the common center bin. Bisect this interval
+for $20m+16$ levels, assigning ties consistently. The final
+intervals have width at most $h/(16Q)$.
+
+If a leaf contains at least $k/32$ members of $D_i$, assign $i$
+to one such leaf. No two columns can be assigned to the same leaf.
+Otherwise take the highest marked point of each in the leaf, with
+$i$'s no higher than $l$'s. Over the span of the relevant abscissae
+we have $|f'_l|\le 2c\le2Q$ by~\eqref{eq:window}. Thus $f_l$ stays
+above the height of $i$'s highest mark minus $h/2$. The top strip
+of height $h/2$ below that mark fits in a square of side $h$, so
+it contains fewer than $\eta k$ of $i$'s marks. All remaining
+marks of $i$ in the leaf belong to $C_l$, contradicting the
+intersection bound. This accounts for at most $32|Y|/k$ columns.
+
+For each remaining column choose a deepest node containing at least
+$k/32$ members of $D_i$, and let $U$ be its heavier child, identified
+with the rows of $Y$ in that interval. Then
+\[
+       k/64\le |T_i|<k/32,\qquad T_i=D_i\cap U,\qquad |D_i|\ge7k/64 .
+\]
+Record a side of $U$ on which at least $k/32$ members of $D_i$ lie
+outside $U$. For fixed $U$ and side the sets $T_i$ have no exclusive
+alternation $i,l,i,l$.
+If the side is left, both suffixes start before $U$. All four
+rows are genuinely exclusive and some earlier member of
+$D_l\setminus C_i$ extends them to five. If the side is right,
+use the suffix argument of Figure~\ref{fig:cut}. Among the $k/64$
+members deleted from $B_i$ one lies outside $C_l$, and among
+the $k/32$ to the right another lies outside $C_l$. This again
+contradicts the five-term property.
+
+Lemma~\ref{lem:abab} now bounds the number for $U$ and this side
+by $O(|U|/k)$ since $\zeta<1/(6\cdot64)$. At each depth the
+intervals are disjoint. Summing over levels gives $O(m|Y|/k)$
+columns per group, and~\eqref{eq:sectors} gives the claimed packing
+bound. Project the hitting set of Lemma~\ref{lem:rep} back to $P$.
+\end{proof}
+
+\section{Concentrated columns}\label{sec:concentrated}
+
+We will show that if the concentrated columns account for at
+least half of the lower bound in~\eqref{eq:layer}, then
+$G=O(\alpha(R))$. The key step is to find many pairs of columns
+that occur together on a row with no other selected column. Their
+number is limited by the same Davenport--Schinzel argument that
+gave the cubic envelope.
+
+\subsection{Combining aspects in a small square}
+
+In each band take the grid of mesh $h$ and extend each cell to a
+half-open square of side $2h$ with the same lower left corner.
+Every closed square of side $h$ lies in such a tile, and each point
+belongs to at most four tiles. Assign each concentrated column to
+a tile containing at least $\eta k$ of its points. Use a point of
+the trace in the tile to choose axes and a vertical reflection so
+its normalized coordinates satisfy $|u|\le1/\sqrt2$, $v\ge0$.
+The coordinate variation across the tile in either normalized
+coordinate is at most $2hQ/S=1/32$. Hence~\eqref{eq:window} holds
+throughout the tile. Choose the horizontal reflection so at least
+half of the column's points in the tile lie at $x\ge h_i$.
+
+Group columns only by band, tile and orientation. Take $Y_g$ to be
+all points of $X$ in the tile, ordered in the chosen coordinates.
+Define $B_i$ as before. Now set
+\[
+        q=k/2^{14},\qquad \rho=6/2^{14},\qquad  |B_i|\ge\eta k/2=8q .
+\]
+In this section the marked set $D_i$ is obtained by deleting $q$
+members at \emph{each} end of $B_i$. Thus $|D_i|\ge\rho k$.
+
+For any selection of concentrated columns with full pairwise
+intersections smaller than $\gamma k$, Lemma~\ref{lem:bands} gives
+\begin{equation}\label{eq:marks}
+ \sum_g\left|\bigcup_{i\in g}D_i\right|
+    \le32\sum_j |P_j|\le C_2 n+C_3\gamma\sum_x d_x^2
+\end{equation}
+with absolute constants. Indeed a marked point contributes to at
+most four tiles and eight orientations per band. The left side counts
+only points actually marked in a group. Charging every point of a
+column to its assigned tile would lose this bounded multiplicity.
+
+\subsection{Hitting the neighbors of one column}
+
+\begin{lemma}\label{lem:repair}
+Fix $0<\gamma<2^{-17}$ and $0<\delta<1$. For each concentrated
+column $E$ at most $K_\gamma/\delta$ points suffice to hit $E$ and
+all concentrated columns $F$ satisfying either condition
+\begin{equation}\label{eq:near}
+ |C_E\cap C_F|\ge\gamma k
+ \quad\text{or}\quad
+ E,F\text{ in the same group and }|D_E\cap D_F|\ge\delta k .
+\end{equation}
+The constant $K_\gamma$ is independent of $\delta,k,R,c$.
+\end{lemma}
+\begin{proof}
+Take a net on $C_E$ at relative threshold $\gamma/2$ for the full
+traces, of constant size depending only on $\gamma$. It deals with
+the first condition. On $B_E$ take its first and last rows $a,b$
+and every $\max(1,\floor{\delta k})$-th row. This costs $O(1/\delta)$.
+
+Consider a still unhit $F$ satisfying the second condition. If $u,w$
+are the first and last common marks, then $a<u<z<w<b$ for some
+chosen row $z$. Indeed the interval $[u,w]$ contains at least
+$\ceil{\delta k}$ rows of $B_E$ and a chosen row cannot belong to
+$C_F$. We claim that $B_F$ has at least $q/2$ members before $a$
+or at least $q/2$ after $b$. Otherwise of the $q$ members reserved
+before $u$, fewer than $q/2$ precede $a$ and fewer than $\gamma k<q/2$
+lie in $C_E$. This leaves a row of $B_F\setminus C_E$ in $(a,u)$.
+Likewise one lies in $(w,b)$. Together with $a,z,b$ these give a
+forbidden five-term alternation.
+
+Separate the columns by a side on which they extend. For the left
+side reverse the order and rename $a,b$ so that in both cases the
+extension is beyond $b$. In the resulting order put
+\[
+                T_F=B_E\cap C_F\cap[\min D_F,\infty).
+\]
+This contains the common marks and is contained in $B_F$. For the
+reversed order the original suffix condition for $B_F$ is now a
+prefix condition. It holds beyond the new $b$ at an extending row,
+so holds throughout $[\min D_F,b]$.
+
+For two columns $F,L$ extending to the same side and satisfying
+$|C_F\cap C_L|<\gamma k$, the sets $T_F,T_L$ have no exclusive
+alternation of length four. For an alternation $F,L,F,L$ apply
+Figure~\ref{fig:cut} on $B_E$. The $q$ rows reserved before
+$\min D_F$ and the $q/2$ or more beyond $b$ each supply a row
+of $B_F\setminus C_L$. The five-term property is invariant under
+reversal, giving the contradiction.
+
+Divide each side into layers $t\le |T_F|<2t$, where
+$t=2^j\delta k$, $j\ge0$. Take a maximal subfamily in each layer
+subject to both pairwise inequalities
+\[
+                  |C_F\cap C_L|<\gamma k,\qquad
+                  |T_F\cap T_L|<t/8 .
+\]
+By Lemma~\ref{lem:abab} the subfamily has size $O(|B_E|/t)$.
+For each of its members take nets at relative thresholds $\gamma/2$
+on $C_F$ and $1/16$ on $T_F$, always for restrictions of the full
+traces. Maximality ensures that they hit the entire layer.
+The geometric sum over $j$ costs $O_\gamma(|B_E|/(\delta k))$.
+Projecting all points back to $P$ proves the lemma.
+\end{proof}
+
+\subsection{Selecting columns while controlling their degrees}
+
+By~\eqref{eq:layer} and subadditivity, either the dispersed columns
+have hitting number at least $GW/6$, giving $G=O(1+\ln m)$ by
+Proposition~\ref{prop:dispersed}, or the concentrated columns have
+hitting number at least $GW/6$. Assume the latter.
+
+Choose an integer $A\ge1$ so large that $C_2\le \rho A/4$.
+Next fix $\gamma$ as in Lemma~\ref{lem:repair} so small that
+$100 C_3\gamma A^2\le\rho A/4$. We set $\delta$ below.
+Suppose
+\begin{equation}\label{eq:contradiction}
+                           G>24 A K_\gamma/\delta .
+\end{equation}
+We select $M=\ceil{AW}\le2AW$ concentrated columns successively.
+After each choice apply Lemma~\ref{lem:repair} and discard every
+column hit by its points. All repairs together cost less than
+$GW/12$. At every stage the remaining family $J$ therefore satisfies
+\[
+                      \tau(J)>GW/12,\qquad W(J)>W/12 .
+\]
+In particular another choice is possible. Any two selected columns
+have full intersection smaller than $\gamma k$ and, if in the same
+group, marked intersection smaller than $\delta k$.
+
+After $j$ choices let $d_x$ be the current full degree at copy $x$.
+Choose a remaining column minimizing $b=\sum_{x\in C_i}d_x$.
+If $b>0$, giving $p\in P$ weight $\sum_{x\mapsto p}d_x/b$ covers
+every column of $J$ fractionally. Consequently
+\[
+          b\le\frac{\sum_x d_x}{W(J)}\le 24jk/W ,
+\]
+also valid when $b=0$. Adding this column increases the sum of
+squared degrees by $2b+|C_i|$. The final degrees satisfy
+\begin{equation}\label{eq:degree}
+            \sum_x d_x^2\le 24M(M-1)k/W+2Mk\le100 A^2 n .
+\end{equation}
+The fractional cover used to estimate $b$ leaves the geometry,
+the groups, and all the marks unchanged.
+
+\subsection{Counting exposed pairs twice}
+
+Write $e_{xg}$ for the number of selected columns of group $g$
+marking $x$. There are at least $\rho kM\ge\rho An$ marks.
+By~\eqref{eq:marks}, \eqref{eq:degree} and our choices of constants,
+the number of pairs $(x,g)$ receiving a mark is at most $\rho An/2$.
+Thus
+\[
+                     \sum_{x,g}(e_{xg}-1)_+\ge \rho An/2 .
+\]
+Fix an integer $H\ge400/\rho$. Rows with $d_x>HA$ contribute at
+most $\sum_x d_x^2/(HA)\le\rho An/4$ to this sum. Hence at least
+$\rho n/(4H)$ distinct rows have $d_x\le HA$ and two marks from
+one group. Designate such a pair in each of those rows.
+
+Retain each selected column independently with probability $1/2$.
+At each designated row the probability that just its designated
+pair survives among \emph{all} columns covering it is at least
+$2^{-HA}$. Each pair was designated at fewer than $\delta k$ rows.
+Some outcome therefore exposes at least
+\begin{equation}\label{eq:pairlower}
+                          \frac{2^{-HA}\rho W}{4H\delta}
+\end{equation}
+distinct pairs, each witnessed by a row marked by both members.
+
+In group $g$ with $M_g>0$ retained columns, choose one such row
+per distinct exposed pair and sort them in the group's order.
+By Lemma~\ref{lem:switch} a further subfamily turns a constant
+fraction of the adjacencies into changes between single winners.
+Read just the rows with a single winner and compress repetitions.
+Every winning entry is marked, and any other column in this
+subfamily is absent from the row even in its full trace. A subsequence
+$ijiji$ would violate the five-term property. Thus the number of
+pairs in the group is $O(M_g\alpha(M_g))$. Summing gives at most
+$O(M\alpha(M))=O_A(W\alpha(R))$ pairs.
+
+We may now take $\delta=c_0/\alpha(R)$ with a sufficiently small
+absolute $c_0>0$. The last bound contradicts~\eqref{eq:pairlower},
+so~\eqref{eq:contradiction} fails and $G=O(\alpha(R))$ in this
+case. Combining the two cases gives
+\[
+            \tau(I)\le G W(I)=O\bigl(R[\alpha(R)+\ln m]\bigr).
+\]
+Since $\ln m=O(1+\ln(1+\ln c))$, taking the smaller of this estimate
+and the general VC bound proves~\eqref{eq:primal}. This completes
+the proof of Theorem~\ref{thm:nets}.
+
+\section{Consequences and questions}
+
+The last argument also applies directly to an ordered incidence
+matrix. This gives another interpretation of the table from
+Section~\ref{sec:table}.
+
+\begin{corollary}\label{cor:cubics}
+For subgraphs of polynomials of degree at most three on $\R$,
+the worst-case primal and dual strong $1/R$-net sizes are,
+respectively, $\Theta(R\alpha(R))$ and
+$\Theta(R\ln(2+\alpha(R)))$. The primal upper bound holds for
+every finite ordered set system with no five-term exclusive
+alternation between two sets.
+\end{corollary}
+\begin{proof}
+The lower bounds in Section~\ref{sec:transfer} apply before transfer.
+For the dual upper bound choose one witness for each coverage pattern
+on the finite family. Lower the constant terms slightly to make
+open tests strict on these witnesses, preserving all incidences.
+Perturb the polynomials if necessary to distinguish their images.
+Lemma~\ref{lem:transfer} and Theorem~\ref{thm:union} now apply.
+
+For the primal problem order points by abscissa. After strictifying
+the finite tests, a five-term alternation requires four distinct
+zeros of a nonzero difference of cubics, since opposite exclusive
+signs cannot occur at one abscissa. In any ordered system with this
+forbidden alternation the VC dimension is at most four, as shattering
+five rows would realize the two alternating subsets. In the reduction
+to~\eqref{eq:layer} place copies consecutively. Use a single group,
+$Y=X$, and $B_i=C_i$ for every column. The five-term property
+persists and the left side of~\eqref{eq:marks} is at most $n$.
+The repair proof uses only the five-term property, the suffix
+condition (now vacuous), and bounded VC dimension. The selection
+and pair count therefore apply unchanged with $C_2=1,C_3=0$.
+\end{proof}
+
+The uniform estimates leave two distinctions worth investigating.
+First, how does the leading constant vary when the width grows
+with $R$? In particular, the orders coincide with the unrestricted
+ones in the last row of the table in the introduction. It would be
+useful to know when the leading constants also agree. Second, for
+a sparse set of allowed aspect ratios, the span and the number of
+ratios can be very different. A union of the nets for $s$ individual
+ratios costs $O(sR)$ in either direction, by applying the single-ratio
+bound in each class. The interval bounds give a different estimate
+in terms of the extreme ratios. Which configurations of the $s$
+ratios maximize the required size?
+
+\section*{Verification material}
+The ancillary files include exact finite checks of the recursive
+cubic comparisons, the transfer to ellipses, the octal realization
+of the binary grid and the two uses of clipped alternations.
+They also provide Lean
+sources for the cubic and union lower bounds, the fixed-interval
+primal result, the fixed-interval dual lower bound and the primal
+lower bound from growing aspect ratios. The proofs of the uniform
+upper bounds, the dual construction with growing aspect ratios and
+the union upper bound are given here in mathematical form. The
+ancillary guide identifies the precise statements and dependencies.
+
+\section*{Use of generative AI}
+The authors acknowledge the use of generative artificial intelligence
+in this work. They take full responsibility for the entire paper,
+including the validity of the mathematical arguments, the proper
+attribution of prior work, and the accuracy of the accompanying
+verification programs. For results formalized in Lean, this
+responsibility includes ensuring that the formal statements faithfully
+express the corresponding claims in the paper.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{CXZ} X.~Cao, W.~Xiao and W.~Zhao.
+\emph{Tight bounds for strong $\varepsilon$-nets for three-dimensional
+balls and axis-parallel ellipses}. Revised manuscript, 2026.
+Earlier version at \href{https://arxiv.org/abs/2612.15139}{arXiv:2612.15139}.
+
+\bibitem{Sharp} X.~Cao, W.~Xiao and W.~Zhao.
+\emph{Sharp asymptotics for strong $\varepsilon$-nets of halfspaces and balls}.
+Companion manuscript, 2026.
+
+\bibitem{ES} A.~Efrat and M.~Sharir.
+\href{https://doi.org/10.1007/s004549910012}{On the complexity of the union of fat convex objects in the plane}.
+\emph{Discrete Comput. Geom.} \textbf{23} (2000), 171--189.
+
+\bibitem{HS} S.~Hart and M.~Sharir.
+\href{https://doi.org/10.1007/BF02579170}{Nonlinearity of Davenport--Schinzel sequences and of generalized path compression schemes}.
+\emph{Combinatorica} \textbf{6} (1986), 151--177.
+
+\bibitem{Haussler} D.~Haussler.
+\href{https://doi.org/10.1016/0097-3165(95)90052-7}{Sphere packing numbers for subsets of the Boolean $n$-cube with bounded Vapnik--Chervonenkis dimension}.
+\emph{J. Combin. Theory Ser. A} \textbf{69} (1995), 217--232.
+
+\bibitem{HW} D.~Haussler and E.~Welzl.
+\href{https://doi.org/10.1007/BF02187876}{$\varepsilon$-nets and simplex range queries}.
+\emph{Discrete Comput. Geom.} \textbf{2} (1987), 127--151.
+
+\bibitem{MSW} J.~Matou\v sek, R.~Seidel and E.~Welzl.
+How to net a lot with little: small $\varepsilon$-nets for disks and halfspaces.
+In \emph{Proceedings of the 6th Annual Symposium on Computational Geometry},
+ACM, 1990, 16--22.
+
+\bibitem{Mustafa} N.~H.~Mustafa.
+\href{https://arxiv.org/abs/1509.04020}{A note on the size-sensitive packing lemma}.
+arXiv:1509.04020, 2015.
+
+\bibitem{MV} N.~H.~Mustafa and K.~R.~Varadarajan.
+\href{https://arxiv.org/abs/1702.03676}{$\varepsilon$-approximations and $\varepsilon$-nets}.
+In J.~E.~Goodman, J.~O'Rourke and C.~D.~T\'oth, eds.,
+\emph{Handbook of Discrete and Computational Geometry}, 3rd ed.,
+CRC Press, 2017, Chapter 47.
+
+\bibitem{Niv} G.~Nivasch.
+\href{https://doi.org/10.1145/1706591.1706597}{Improved bounds and new techniques for Davenport--Schinzel sequences and their generalizations}.
+\emph{J. ACM} \textbf{57} (2010), Article 17.
+
+\bibitem{PS} J.~Pach and M.~Sharir.
+\href{https://doi.org/10.1007/PL00009424}{On the boundary of the union of planar convex sets}.
+\emph{Discrete Comput. Geom.} \textbf{21} (1999), 321--328.
+
+\bibitem{PT} J.~Pach and G.~Tardos.
+\href{https://doi.org/10.1090/S0894-0347-2012-00759-0}{Tight lower bounds for the size of epsilon-nets}.
+\emph{J. Amer. Math. Soc.} \textbf{26} (2013), 645--658.
+
+\bibitem{Pettie} S.~Pettie.
+\href{https://doi.org/10.1145/2794075}{Sharp bounds on Davenport--Schinzel sequences of every order}.
+\emph{J. ACM} \textbf{62} (2015), Article 36.
+
+\bibitem{Var} K.~R.~Varadarajan.
+\href{https://doi.org/10.1145/1542362.1542366}{Epsilon nets and union complexity}.
+In \emph{Proceedings of the 25th Annual Symposium on Computational Geometry},
+ACM, 2009, 11--16.
+
+\bibitem{WS} A.~Wiernik and M.~Sharir.
+\href{https://doi.org/10.1007/BF02187894}{Planar realizations of nonlinear Davenport--Schinzel sequences by segments}.
+\emph{Discrete Comput. Geom.} \textbf{3} (1988), 15--47.
+\end{thebibliography}
+\end{document}
