@@ -202,6 +202,8 @@ $$
 
 ### B3　只观察无序超边时的强检测与恢复
 
+**精确找回原超边的擦除阈值。** [双点投影的临界恢复定理](../experiments/frontier_followup/b3-critical-pair-erasure/README.md)给出阈值 n(1−h)²，并钉住无种植模型的临界成功率；不是标签恢复。
+
 **全输入度数记录不够。** [任意预定近均匀的 o(√n) 批次](../experiments/frontier_followup/b3-degree-history-square-root/README.md)即使保留所有带标签顶点度数也不能区分种植和空模型；不排除使用原始边的全输入算法。
 
 **线性访问下界。** [任意交错星查询与槽查询](../experiments/frontier_followup/b3-linear-star-barrier/README.md)需线性访问才有非消失检测优势；半径接近 log₍₂₄₎n 的纯局部标签估计仍失败。不排除全输入高效算法。
@@ -407,6 +409,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**同一布局 536/621。** [变更宏块布局与三层有向高移](../experiments/frontier_followup/c7-macro-536/README.md)保留全部 324 个端点迹，另实现 212 个非端点迹；85 个负判只针对该固定布局。
 
 **141 条同步实现。** [双线加离线中层](../experiments/frontier_followup/c7-141-mixed-off-line/README.md)保留指定层 2 的 108 条，同时增加层 1 的 18 条和层 3 的 15 条；完整表未解。
 
