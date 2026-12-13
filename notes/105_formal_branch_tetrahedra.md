@@ -31,8 +31,20 @@ $e>0$ 很小。旧支撑式在另一份处的极限余量为 $1-(c_2,c_3)\cdot D
 
 每次复制，独立集在至多一份里能有叶同时取到目标对。形式化中对 $k=2d$ 个编号的每个有序异号对重复复制 $k^2$ 次，使该对的出现比例至多 $2^{-k^2}$。每叶的入选数至多一加所含异号对数，合计至多两倍叶数。最后把所有点送到 $(x,ry,rz)$，平方范数在 $r\to0$ 时趋于 $x^2$。解非奇异的四点方程，得到同一批严格空球。
 
+## 一般位置和刻面横截
+
+[BranchPerturb](../lean/analysis/EpsNetsAnalysis/BranchPerturb.lean) 在小扰动后重解球方程，保持每个已有的严格空四面体。[BranchGeneral](../lean/analysis/EpsNetsAnalysis/BranchGeneral.lean) 对所有互异的四元组、五元组逐个排除行列式为零。沿通往一个非退化标准配置的线段取参数，非零多项式在零的右邻域中没有其他根。定理 `general_forcing` 给出一般位置版本。
+
+[BranchInscribed](../lean/analysis/EpsNetsAnalysis/BranchInscribed.lean) 用逆立体投影，证明下列有限点集形式的 [Dobbins–Lee 猜想 1.4](https://arxiv.org/pdf/2603.16298#page=3)。对每个正整数 $d$，存在 $n\ge5$ 个互异的四维单位球面点，每个点单独可由支撑超平面切出，任五点仿射张成四维。若 $S$ 命中每个能由一个支撑超平面恰好切出的四点集，则
+$$
+                         d(n-|S|)\le n .
+$$
+入口为 `facet_transversal`。上述条件使凸包满维且单纯，恰切四点的支撑面就是它的刻面。Lean 直接使用这些点与仿射函数的条件，不依赖多胞体库对面格的定义。
+
+[十项审计](../lean/analysis/checks/BranchTetrahedra.lean) 仅含 `propext`、`Classical.choice`、`Quot.sound`。
+
 ~~~sh
 cd lean/analysis
-lake build EpsNetsAnalysis.BranchCounts
+lake build EpsNetsAnalysis.BranchInscribed
 lake env lean checks/BranchTetrahedra.lean
 ~~~
