@@ -6,6 +6,8 @@
 
 **三维球与轴平行椭圆的强网**　[具名预印本](paper/arxiv/preview.pdf) · [匿名稿](paper/focs26_3d_balls_eps_nets.pdf) · [形式化定理](lean/analysis/EpsNetsAnalysis/TightBounds.lean) · [打包和分仓说明](paper/arxiv/README.md)
 
+**内接四维多胞体的刻面横截数与三维 Delaunay 四面体**　[具名预印本](paper/facet-transversals/main.pdf) · [TeX 源码](paper/facet-transversals/main.tex) · [arXiv 投稿包](paper/facet-transversals/facet-transversals-arxiv.zip) · [投稿字段](paper/facet-transversals/submission-fields.txt) · [构建与复核](paper/facet-transversals/README.md)
+
 **固定轴比桶的后续研究（完整 2b）**　令 $r=1/\varepsilon$。任意固定正宽有界轴比桶内，轴平行椭圆的最坏原始强网大小为 $\Theta(r\alpha(r))$，其中 $\alpha$ 是逆 Ackermann 函数。固定单一轴比时为 $\Theta(r)$。[结论与复核方法](notes/38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md) · [展开后的原命题](lean/analysis/EpsNetsAnalysis/TwoB/Question.lean) · [独立复核](lean/analysis/checks/TwoB.md) · [Lean 4 匹配定理](lean/analysis/EpsNetsAnalysis/TwoB/Sharp.lean) · [精确分界](notes/38jw_single_ratio_and_exact_finite_extrema.md) · [线性界的否定](lean/analysis/EpsNetsAnalysis/TwoB/Goal.lean) · [整数证书](notes/38jx_integral_certificates_and_arbitrarily_narrow_buckets.md) · [固定光滑弧的反例](notes/38jz_one_smooth_arc_for_all_thresholds.md) · [解析弧的线性界](notes/38ka_analytic_arcs_and_infinite_order_contact.md) · [研究索引](notes/37_fat_ellipse_union_and_strong_nets.md)
 
 ## 1. 精确数学模型（纯离散、零浮点噪声）

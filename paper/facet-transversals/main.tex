@@ -1,0 +1,1150 @@
+% Self-contained preprint. Compile with pdfLaTeX. All figures are drawn in TikZ.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{xcolor,tikz,booktabs}
+\definecolor{ink}{HTML}{15384B}
+\definecolor{teal}{HTML}{00665F}
+\usepackage[colorlinks,linkcolor=ink,citecolor=teal,urlcolor=teal,
+ pdftitle={Hitting Every Facet of an Inscribed 4-Polytope Can Require Almost Every Vertex}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\br}[2]{[#1,#2]}
+\newcommand{\ind}{\alpha}
+\newcommand{\simp}{\Delta}
+\newcommand{\spc}{\mathbb S}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=6500
+\widowpenalty=6500
+\raggedbottom
+\title{\bfseries\LARGE Hitting Every Facet of an Inscribed 4-Polytope\\[3pt]
+       Can Require Almost Every Vertex}
+% BEGIN AUTHORS
+\author{Xu Cao\\{\small Astrmira Tech.}\\
+ \small\href{mailto:x.cao@astrmira.com}{\nolinkurl{x.cao@astrmira.com}}
+ \and Wenxuan Xiao\\{\small Astrmira Tech.}\\
+ \small\href{mailto:w.xiao@astrmira.com}{\nolinkurl{w.xiao@astrmira.com}}
+ \and Wenrui Zhao\\{\small Shandong University}\\
+ \small\href{mailto:infinite-vector@outlook.com}{\nolinkurl{infinite-vector@outlook.com}}}
+\hypersetup{pdfauthor={Xu Cao, Wenxuan Xiao, Wenrui Zhao}}
+% END AUTHORS
+\date{}
+\pagestyle{myheadings}
+\markright{\small\itshape Facet transversals and Delaunay tetrahedra}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Half the vertices of a planar triangulation suffice to meet every triangle.
+For every sufficiently large $n$ we construct a Delaunay triangulation
+of any prescribed tetrahedron in which meeting every tetrahedron requires
+$n-o(n)$ of the $n$ vertices. In particular, no fixed number of vertex
+colors suffices to avoid a monochromatic tetrahedron. Inverse stereographic
+projection gives inscribed simplicial $4$-polytopes with facet transversal
+ratio tending to one, proving a conjecture of Dobbins and Lee.
+
+In both settings the number of vertices one can omit is at most
+$(1+o(1))n\sqrt{\ln\ln n/(2\ln n)}$ in our examples. We assign a pair of
+labels to each level of a tree. The first level separating two leaves
+specifies four sites that we place on a strictly empty sphere.
+In every fixed dimension $d\ge5$, a different construction gives inscribed
+simplicial polytopes for which one can omit only
+$O_d(n^{1-1/((d-1)^2+1)}(\ln n)^2)$ vertices.
+For $d\ge6$ we also construct polytopes with transversal ratio arbitrarily
+close to one and no simplex facets.
+\end{abstract}
+
+\section{Introduction}
+
+Triangulate a triangle, allowing interior vertices. How many vertices
+must one mark so that every small triangle has a marked corner?
+By the four-color theorem~\cite{four}, we can color adjacent vertices
+differently with four colors. Every triangle then uses three colors,
+so marking the two smallest color classes suffices. At least half the
+vertices can remain unmarked.
+
+Now triangulate a tetrahedron. Require all new vertices to be interior
+and the open circumball of each small tetrahedron to contain no vertex.
+We will see that the proportion one can leave unmarked can tend to zero.
+Thus fixing the boundary and imposing the Euclidean Delaunay condition
+still allow a sharp change between dimensions two and three.
+
+For a hypergraph $H$ on $n$ vertices, write $\tau(H)$ for the minimum
+size of a \emph{transversal}, a vertex set meeting every edge. The
+\emph{independence number} $\ind(H)$ is the largest size of a set
+containing no edge. Complementation gives
+\[
+                   \tau(H)+\ind(H)=n .
+\]
+For a polytope $P$, we use the vertex sets of its facets as edges and
+write $\rho(P)=\tau(P)/|V(P)|$. A polytope is \emph{simplicial} if
+every facet is a simplex and \emph{inscribed} if all vertices lie on a sphere.
+For finite $X\subset\R^s$ in general position, $\cD(X)$ has as edges
+the vertex sets of the full-dimensional cells of the Delaunay triangulation.
+We require every $s+1$ sites to be affinely independent and no $s+2$
+to be cospherical. An edge then consists of $s+1$ sites on a sphere
+with all other sites strictly outside. All logarithms are natural.
+
+\subsection{The dimension threshold}
+
+Briggs, Dobbins and Lee~\cite{BDL} established the sharp bound
+$\rho(P)\le1/2$ for simplicial $3$-polytopes. Novik and Zheng
+\cite[Problems 6.1 and 6.3]{NZ} asked whether the asymptotic maximum
+stays below one in each fixed dimension, and whether passing from
+polytope boundaries to arbitrary simplicial spheres changes that maximum.
+Dobbins and Lee~\cite[Theorem 1.1]{DL} constructed simplicial
+$d$-polytopes with transversal ratio arbitrarily close to one for every
+$d\ge5$. They conjectured the same for $d=4$. We prove this even
+for inscribed polytopes.
+
+\begin{theorem}[Four-dimensional polytopes and spatial triangulations]\label{thm:main}
+For every sufficiently large $n$, there exist an inscribed simplicial
+$4$-polytope $P$ on $n$ vertices and an $n$-point set $X\subset\R^3$
+in general position such that
+\begin{equation}\label{eq:rate}
+ \ind(P)\ \le\ \ind(\cD(X))\ \le\
+ (1+o(1))\,n\sqrt{\frac{\ln\ln n}{2\ln n}} .
+\end{equation}
+One may take $X$ to have $O(\log n)$-bit integer coordinates.
+Alternatively, for any prescribed tetrahedron $\simp$, one may require
+$\conv X=\simp$ with exactly four sites on its boundary.
+\end{theorem}
+
+In particular, fix any $\delta>0$. For sufficiently large $n$, every
+subset of at least $\delta n$ sites contains all four vertices of a
+tetrahedron of the \emph{original} triangulation. Its circumball is
+empty with respect to all $n$ sites, including the discarded ones.
+
+The connection between the two assertions in Theorem~\ref{thm:main}
+is quantitative. At fixed $n$, the largest possible transversal
+numbers for inscribed simplicial $4$-polytopes and for spatial Delaunay
+triangulations differ by at most one (Proposition~\ref{prop:one}).
+The main difficulty is realizing the tetrahedra. The construction
+of~\cite{DL} uses five coordinates to turn planar conics into supporting
+hyperplanes. In dimension four we arrange for a support to make
+two double contacts. Each contact then splits into a pair of sites.
+
+\subsection{Rates and consequences}
+
+\begin{theorem}[Higher dimensions]\label{thm:high}
+Fix $d\ge5$ and put $D=(d-1)^2+1$. For every sufficiently large $n$ there
+exists an $n$-point set $X\subset\Z^{d-1}$ in general position with
+$O_d(\log n)$ bits per coordinate such that
+\[
+ \ind(\cD(X))=O_d\bigl(n^{1-1/D}(\ln n)^2\bigr).
+\]
+The same bound holds for the facet independence number of an inscribed
+simplicial $d$-polytope on $n$ vertices.
+\end{theorem}
+
+Write $I_d(n)$, $P_d(n)$ and $S_d(n)$ for the largest transversal
+\emph{numbers} on $n$ vertices among inscribed simplicial $d$-polytopes,
+all simplicial $d$-polytopes and simplicial $(d-1)$-spheres, respectively.
+Since $I_d(n)\le P_d(n)\le S_d(n)\le n$, the preceding results give
+\begin{equation}\label{eq:limits}
+ \lim_{n\to\infty}\frac{I_d(n)}n
+ =\lim_{n\to\infty}\frac{P_d(n)}n
+ =\lim_{n\to\infty}\frac{S_d(n)}n=1
+ \qquad(d\ge4).
+\end{equation}
+This proves Conjecture 1.4 of~\cite{DL} in dimension four and shows
+that the upper limits in~\cite{NZ} are limits. The quantitative estimates
+address Question 1.9 of~\cite{DL}. They bound the deficit from above.
+The optimal order of that deficit remains open.
+
+\paragraph{Weak colorings.}
+A weak coloring forbids monochromatic hyperedges. Since every color
+class is independent, $\chi(H)\ge n/\ind(H)$. Thus the examples of
+Theorem~\ref{thm:main} require at least
+$(1-o(1))\sqrt{2\ln n/\ln\ln n}$ colors. Pairing the four planar
+colors, by contrast, gives a weak two-coloring of the triangles.
+
+The maximal simplices of a Delaunay triangulation form a linearly
+embedded hypergraph. Hence even this restricted class answers the
+boundedness question of Heise et al.~\cite[Section 4]{HPPT}. In the
+notation of Lee and Nevo~\cite[Problem 1.2]{LN}, the conclusions are
+\[
+ \chi_L(s+1,s)=\infty\quad(s\ge3),\qquad
+ \chi_P(d)=\infty\quad(d\ge4).
+\]
+The first supremum concerns linearly embedded $(s+1)$-uniform
+hypergraphs in $\R^s$, the second facet hypergraphs of $d$-polytopes.
+The cases $s\ge4$ and $d\ge5$ already follow from~\cite{DL}.
+The coloring problem studied in~\cite{triangles} concerns triangular
+faces in space. Even if a triangle is monochromatic, the fourth vertex
+of each incident tetrahedron can have another color. In our examples every vertex subset larger than the
+bound in~\eqref{eq:rate} contains an entire tetrahedron.
+
+\subsection{Forbidding simplex facets}
+Dobbins and Lee~\cite[Remark 1.5 and Question 1.6]{DL} show how to force
+a large transversal using only selected large facets. They ask whether
+\emph{every} facet can be required to have more than $d$ vertices.
+\begin{theorem}\label{thm:non}
+For each $d\ge6$ and $\eps>0$ there is a $d$-polytope $P$ with
+$\rho(P)\ge1-\eps$ in which every facet has at least $d+1$ vertices.
+\end{theorem}
+This result concerns general polytopes. In Appendix~\ref{sec:no} we
+replicate a five-dimensional block from~\cite{DL} and use a common
+auxiliary polytope to control the facets between copies. The cost in
+auxiliary vertices is independent of the number of copies.
+
+\subsection{Proof strategy}
+
+We start with a counting argument in which the geometry is absent.
+There are $k$ sites at each leaf of a tree, one for each label.
+Every pair of labels has a level of its own. Whenever two leaves
+first separate at that level, the four sites bearing the two labels
+must form a tetrahedron. An independent set can repeat the pair
+in just one child of each branching node. Summing over pairs gives
+the entire combinatorial bound (Section~\ref{sec:tree}).
+
+Section~\ref{sec:realize} realizes all these requests simultaneously.
+At the level of the first split, a quartic with two double roots
+separates the two chosen children from every other child. At different
+levels a square of a difference of scale parameters supplies the
+separation. Finally we replace each leaf by a small cluster, arranged
+so that the supporting sphere picks out just the desired pair of
+labels in each cluster.
+
+In higher dimensions, Section~\ref{sec:poly} combines hypergraph
+containers on a thin planar grid with a lifting that turns selected
+lines into Delaunay simplices. In Appendix~\ref{sec:no} we address
+a different difficulty. Keeping many prescribed large facets leaves
+open the possibility of unintended simplex facets. We arrange that
+every such candidate contains an affine dependence.
+
+\clearpage
+\section{From empty balls to facets and back}\label{sec:transfer}
+
+For $s\ge2$, let $T_s(n)$ be the largest value of $\tau(\cD(X))$ over $n$ sites in
+general position in $\R^s$. The following comparison accounts for
+the projection pole in the classical stereographic correspondence
+described in~\cite[Lemma 3.4]{GP}.
+
+\begin{proposition}\label{prop:one}
+For $d\ge3$ and $n\ge d+1$,
+\[
+ T_{d-1}(n)\ \le\ I_d(n)\ \le\ T_{d-1}(n-1)+1\
+ \le\ T_{d-1}(n)+1.
+\]
+The additive one is necessary at $n=d+1$.
+\end{proposition}
+\begin{proof}
+Let $u(x)$ be the inverse stereographic image of $x\in\R^{d-1}$ and
+let $e_d$ be the north pole. Put
+\[
+ u(x)=\frac{(2x,\|x\|^2-1)}{1+\|x\|^2},\qquad
+ L(y)=\tfrac12(1+y_d)-a\cdot(y_1,\ldots,y_{d-1})
+       +\tfrac12(\|a\|^2-r^2)(1-y_d).
+\]
+Here $a$ and $r$ are the center and radius of a Delaunay circumball.
+Then
+\[
+ L(u(x))=\frac{\|x-a\|^2-r^2}{1+\|x\|^2},\qquad L(e_d)=1.
+\]
+Thus the images of its $d$ contact sites form an exposed set. The
+images of any $d+1$ sites are affinely independent. Otherwise a
+hyperplane cutting the sphere through those images would project to
+a sphere or a hyperplane containing the $d+1$ sites, contrary to
+general position. Every image is extreme by strict convexity.
+The convex hull of the $n$ images alone is therefore a simplicial
+$d$-polytope $P$ on $n$ vertices, with every Delaunay simplex realized
+as a facet. This proves $\ind(P)\le\ind(\cD(X))$ and the first inequality.
+
+Conversely, project from a vertex $v$ of an inscribed simplicial polytope.
+Rotate the sphere so $v=e_d$. For a facet missing $v$ take the
+supporting affine function positive at $v$ and normalize its value
+there to one. Substitution of $u(x)$ and multiplication by
+$1+\|x\|^2$ gives $\|x\|^2$ plus an affine function. This cuts out a
+strictly empty ball through the $d$ projected vertices. If they lay
+in an affine hyperplane, its inverse image would put the original
+facet and the pole in a common hyperplane, which is impossible.
+A small generic perturbation preserves these strict circumball tests
+by continuity of the centers. Hit the resulting Delaunay simplices
+and add $v$ to cover all remaining facets. Finally, a generic point
+outside all old circumballs preserves all their simplices. This proves
+monotonicity in the number of sites and the last inequality.
+
+At $n=d+1$ a $d$-simplex requires two vertices. In $\R^{d-1}$ some
+$d$-set must be absent, or the triangulation would contain the entire
+boundary of a $d$-simplex. Indeed the two sides of the unique affine
+dependence would give disjoint faces with intersecting convex hulls.
+The site outside an absent $d$-set belongs to every simplex present.
+\end{proof}
+
+\begin{lemma}[Prescribing the boundary]\label{lem:boundary}
+Fix any $s$-simplex $\simp$. An $N$-point set $X$ in general position
+in $\R^s$ gives a Delaunay triangulation of $\simp$ on $N+s+1$ vertices
+whose independence number is at most $\ind(\cD(X))+s+1$.
+\end{lemma}
+\begin{proof}
+Scale and translate $X$ so all its closed Delaunay circumballs lie strictly inside
+$\simp$. Add the corners and perturb only the interior sites into general
+position, preserving the strict empty-ball tests. Removing the corners
+from an independent set leaves an independent set of the old simplices.
+\end{proof}
+
+\section{The first differing digit}\label{sec:tree}
+
+Write $[k]=\{1,\ldots,k\}$. Take a complete $m$-ary tree of height
+$H=\binom{k}{2}$, with $m,k\ge2$. Assign each two-element subset of
+$[k]$ to exactly one of the $H$ branching levels. The leaves are the
+words in $[m]^H$. Place $k$ vertices at each leaf $i$, indexed by
+$(i,b)$ for $b\in[k]$. If $i$ and $j$ are distinct leaves, let
+$\{a,h\}$ be the pair assigned to the first position at which their
+words differ. Prescribe the edge
+\begin{equation}\label{eq:rule}
+              \{(i,a),(i,h),(j,a),(j,h)\}.
+\end{equation}
+Each pair of leaves prescribes precisely one edge. We will realize these
+edges among the Delaunay tetrahedra. Extra tetrahedra can only
+decrease the independence number.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \node[above,ink] at (0,2.20) {common prefix};
+ \draw[ink,thick] (0,2.16)--(-2.25,1.34) (0,2.16)--(2.25,1.34);
+ \fill[ink] (0,2.16) circle(2pt);
+ \node[right,teal] at (1.14,2.06) {level $\{a,h\}$};
+ \foreach \x/\name in {-2.25/i,2.25/j}{
+    \fill[ink] (\x,1.34) circle(2pt);
+    \draw[densely dotted,ink,thick] (\x,1.34)--(\x,.59);
+    \node[above right,ink] at (\x,.57) {leaf $\name$};
+    \draw[ink!40] (\x-1.4,.45)--(\x+1.4,.45);
+    \foreach \u in {-1.4,-.84,-.28,.28,.84,1.4}
+      \fill[ink!45] (\x+\u,.45) circle(1.7pt);
+    \foreach \u/\v in {-.84/a,.84/h}{
+      \fill[teal] (\x+\u,.45) circle(3pt);
+      \node[below,teal] at (\x+\u,.36) {$\v$};
+    }
+ }
+ \draw[ink!25] (4,-.15)--(4,2.60);
+ \begin{scope}[shift={(6.65,.15)}]
+    \coordinate (A) at (-1.59,.22); \coordinate (B) at (-.52,2.04);
+    \coordinate (C) at (.57,-.04); \coordinate (D) at (1.55,1.34);
+    \fill[teal!7] (A)--(B)--(D)--(C)--cycle;
+    \draw[ink!70,dashed] (A)--(D);
+    \draw[ink!75] (A)--(C)--(B)--(D);
+    \draw[teal,line width=1.45pt] (A)--(B) (C)--(D);
+    \foreach \pt in {A,B,C,D} \fill[teal] (\pt) circle(2.1pt);
+    \node[left] at (A) {$(i,a)$}; \node[above] at (B) {$(i,h)$};
+    \node[below] at (C) {$(j,a)$}; \node[right] at (D) {$(j,h)$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The first split chooses two labels. The corresponding two
+pairs become opposite edges of one tetrahedron. The remaining labels
+in both leaves, and all sites at other leaves, must lie strictly outside
+its circumsphere.}\label{fig:tree}
+\end{figure}
+
+\begin{lemma}\label{lem:count}
+Any set avoiding the edges in~\eqref{eq:rule} has at most
+$m^H+H m^{H-1}$ sites.
+\end{lemma}
+\begin{proof}
+Fix a pair of labels. At each node on its level, at most one child has a
+descendant leaf in which both labels are selected. Hence at most $m^{H-1}$
+leaves contain this pair. If $s_i$ sites are selected at leaf $i$, then
+\[
+ \sum_i s_i\ \le\ m^H+\sum_i\binom{s_i}{2}
+ \ \le\ m^H+H m^{H-1}.\qedhere
+\]
+\end{proof}
+
+Taking $m=k^2\lceil\ln(2k)\rceil$ makes $H/m=o(1)$. Thus among the
+$N_k=k m^H$ vertices the largest independent set has size at most
+$(1+o(1))N_k/k$. Since $\ln N_k\sim k^2\ln k$, this already explains
+the scale of~\eqref{eq:rate}.
+
+\section{Realizing the prescribed tetrahedra}\label{sec:realize}
+
+We prove the following realization statement. Once it is available, we
+will remove the restriction on the sample size.
+
+\begin{proposition}\label{prop:real}
+Take $m=k^2\lceil\ln(2k)\rceil$ and order the pairs $(a,h)$, $a<h$,
+by decreasing $h$ and, for fixed $h$, by increasing $h-a$.
+For all sufficiently large $k$, the $N_k$ vertices admit a realization
+in $\Z^3$ in general position with $O(\ln N_k)$ bits per coordinate
+in which every edge~\eqref{eq:rule} is a Delaunay tetrahedron.
+\end{proposition}
+
+Put $M=k+m$. All estimates in this section are uniform in the nodes,
+leaves and labels as $k$ tends to infinity. We will work first with
+a height function $x^2$ on sites $(x,Y)\in\R\times\R^2$. At the end
+we compress the two $Y$-coordinates to replace the height by a squared
+Euclidean norm.
+
+\subsection{Selecting two labels}
+
+For planar vectors write $\br{w}{Y}=py-qz$ when $w=(p,q)$ and $Y=(y,z)$.
+Set
+\[
+ Q_b=M^{12(k-b)},\qquad
+ B_b=(16k^2/Q_b,1/Q_b^2),\qquad
+ T_{ah}=\frac{Q_h(h-a)^2}{16k^2}.
+\]
+The parameters $T_{ah}$ increase strictly in our order. Two different
+ones have ratio separated from one by at least a constant times $1/k$,
+as is seen by comparing consecutive squares within a fixed $h$ and
+successive powers of $M^{12}$ between groups.
+
+\begin{lemma}\label{lem:labels}
+Let $T=T_{ah}$ and suppose
+\begin{equation}\label{eq:window}
+ p/T=1+O(M^{-10}),\qquad q/T^2=1+O(M^{-10}).
+\end{equation}
+The line through labels $a,h$ in the planar configuration
+$(b,b^2-\br{w}{B_b})$, $1\le b\le k$, lies strictly below every other point.
+\end{lemma}
+\begin{proof}
+Subtract the tangent $2ab-a^2$ from the heights. The residual is
+\[
+ (b-a)^2-16k^2\frac{p}{T}\frac{T}{Q_b}
+                  +\frac{q}{T^2}\left(\frac{T}{Q_b}\right)^2 .
+\]
+For $b<h$ we have $T/Q_b\le M^{-12}/16$, giving
+$(b-a)^2+o(1)$. At $h$ the residual is
+$(h-a)^4/(256k^4)+o(1)$ since the term $16k^2p/Q_h$ cancels
+$(h-a)^2$ up to $o(1)$. For $b>h$ it is at least $(b-a)^2$, as
+$T/Q_b$ exceeds $16k^2$ by a factor tending to infinity.
+The line has height $o(1)$ at $a$ and slope of absolute value less than
+$1/16$. At each remaining label $|b-a|\ge1$, so the quadratic term
+dominates the height of the line strictly.
+\end{proof}
+
+\subsection{A supporting function at two leaves}
+
+First place one point $(x_i,Y_i)\in\R\times\R^2$ at each leaf and give it
+a tangent vector $(1,V_i)$. For any two leaves we will find a function
+\[
+ f(x,Y)=x^2-\br{w}{Y}-\ell x-c
+\]
+that vanishes with its tangential derivative at both leaves and is positive
+at every other leaf. For the level where the two paths first differ, $w$
+must also fall in the window~\eqref{eq:window}.
+
+Start with $x=0$, $Y=V=0$ at the root. At level $j$, starting at zero,
+write $s=M^{-200j}$ and let $T$ be its parameter. Use the $m$ digits
+$u=1+r/(mM^{10})$, $0\le r<m$. Pass to child $u$ the data
+\begin{equation}\label{eq:child}
+ \left(x+su,\ Y+suV+s^2 F_T(u),\ V+sF_T'(u)\right),
+ \qquad F_T(u)=\left(\frac{2u^3}{3T},\frac{u^4}{6T^2}\right).
+\end{equation}
+To see the choice of the cubic and quartic terms, consider first the
+immediate children of a single node. After subtracting an affine function
+of the digit and dividing by $s^2$, the available test functions are
+\[
+  z^2-\frac{2p}{3T}z^3+\frac{q}{6T^2}z^4 \quad\text{up to affine terms in }z.
+\]
+We can make two given children $u,v$ double roots. Indeed the coefficient
+of $z^2$ in $(z-u)^2(z-v)^2$ is $L=u^2+4uv+v^2$. Dividing by $L$
+gives just such a test with $p/T=3(u+v)/L$ and $q/T^2=6/L$.
+These ratios are close to one since both digits are close to one.
+It remains to check that passage to the leaves preserves the two
+contacts after a small adjustment, and keeps all other leaves strictly
+on the required side.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=3.55cm,y=1.52cm]
+  \draw[ink!65,->] (-.405,0)--(1.42,0) node[below] {$t$};
+  \draw[ink!35,densely dotted] (.5,0)--(.5,1);
+  \draw[teal,very thick,domain=-.295:1.295,samples=121,smooth,variable=\t]
+    plot (\t,{16*(\t*(1-\t))^2});
+  \foreach \x/\lab in {0/u,1/v}{
+    \fill[ink] (\x,0) circle(1.8pt);
+    \node[below] at (\x,0) {$z=\lab$};
+  }
+  \node[above,teal] at (.5,1.02) {$16t^2(1-t)^2$};
+  \node[above,ink] at (.50,1.68) {Same branching node};
+\end{scope}
+\begin{scope}[shift={(6.95,0)},x=2.48cm,y=1.52cm]
+  \draw[ink!65,->] (-.12,0)--(2.30,0) node[below] {$r$};
+  \draw[teal,very thick,domain=0:2.17,samples=100,smooth,variable=\x]
+    plot (\x,{(1-\x)^2});
+  \fill[ink] (1,0) circle(1.8pt);
+  \node[below] at (1,0) {$T'=T$};
+  \node[above,teal] at (1,1.02) {$(1-r)^2$};
+  \node[above,ink] at (1,1.68) {Different branching levels};
+\end{scope}
+\end{tikzpicture}
+\caption{The two separation tests in Lemma~\ref{lem:two}, before
+perturbation. Left, the supporting quartic in the coordinate
+$t=(z-u)/(v-u)$, rescaled to have value one at the midpoint.
+Right, the leading term at a different split with $r=T/T'$.
+Distinct level parameters keep $r$ away from its only zero.}
+\label{fig:gaps}
+\end{figure}
+
+For distinct leaves $i,j$ define
+\[
+ C_{ij}=\frac{Y_j-Y_i-(x_j-x_i)V_i}{(x_j-x_i)^2}.
+\]
+If the first different digits are $u,v$ at parameter $T$, then
+\begin{equation}\label{eq:C}
+ (T C_{ij,1},T^2 C_{ij,2})=
+ \left(\frac{2(2u+v)}3,\frac{3u^2+2uv+v^2}6\right)+O(M^{-150}).
+\end{equation}
+Indeed, subtract the common position and tangent at the branching node.
+Divide horizontal coordinates by $s$, vertical coordinates by $s^2$
+and slopes by $s$, multiplying the two vertical components and their
+slopes by $T,T^2$, respectively. In these coordinates the immediate
+children give the two displayed divided differences of $F_T$ exactly.
+All later parameters are larger. Formula~\eqref{eq:child} therefore
+changes each normalized coordinate and slope by $O(M^{-200})$ in total.
+Since $|u-v|\ge M^{-11}$, the leaf abscissae are distinct, and division
+by their squared difference gives the stated error.
+
+\begin{lemma}\label{lem:two}
+There is a unique choice of $w,\ell,c$ for which $f$ vanishes at leaves
+$i,j$ with zero derivative along their assigned tangents. It satisfies
+\eqref{eq:window} for the first split and $f(x_l,Y_l)>0$ for $l\ne i,j$.
+\end{lemma}
+\begin{proof}
+Eliminate $\ell,c$ by setting $\ell=2x_i-\br{w}{V_i}$ and
+$c=x_i^2-\br{w}{Y_i}-\ell x_i$. Both leaves have the required
+contacts exactly when
+\begin{equation}\label{eq:contacts}
+ \br{w}{C_{ij}}=\br{w}{C_{ji}}=1 .
+\end{equation}
+Indeed, the first equality gives the value at $j$, and the second then
+gives its derivative. Put $L=u^2+4uv+v^2$. Ignoring the errors
+in~\eqref{eq:C}, the determinant in variables $(p/T,q/T^2)$ has absolute
+value $|u-v|L/9$ and the solution is
+\[
+ p/T=3(u+v)/L,\qquad q/T^2=6/L.
+\]
+The perturbation of this bounded solution is $O(M^{-130})$ since the
+inverse matrix has norm $O(M^{11})$. Both digits are $1+O(M^{-10})$,
+giving~\eqref{eq:window}.
+
+We check the two cases in Figure~\ref{fig:gaps}.
+For a third leaf $l$, divide $f(x_l,Y_l)$ by $(x_l-x_i)^2$ to obtain
+$1-\br{w}{C_{il}}$. If $l$ enters a third child at digit $z$ of the
+same node, substitution gives
+\[
+ 1-\br{w}{C_{il}}=\frac{(z-v)^2}{L}+O(M^{-130})>0.
+\]
+Equivalently, the supporting polynomial on the immediate children is
+$(z-u)^2(z-v)^2/L$ after normalization. The leading term in the last
+display is at least a constant times $M^{-22}$.
+
+Otherwise choose as base the endpoint $i$ or $j$ whose first split
+from $l$ has parameter $T'\ne T$. Such an endpoint exists because $l$
+either leaves the common path earlier or follows one of the two children.
+With $r=T/T'$ the normalized value is
+\[
+ (1-r)^2+O(M^{-10})(r+r^2).
+\]
+For $1/2\le r\le2$ use $|1-r|=\Omega(1/k)$. Outside this interval
+$(1-r)^2$ bounds $r+r^2$ from below up to an absolute factor.
+Both cases give strict positivity.
+\end{proof}
+
+\subsection{Opening each contact into an edge}
+
+At each leaf introduce $k$ sites. For a common small $\lambda>0$ set
+\begin{align*}
+ X_{ib}&=x_i+\lambda b,& Z_{ib}&=Y_i+\lambda b V_i+\lambda^2B_b,\\
+ P_{ib}&=(X_{ib},\lambda^2 Z_{ib,1},\lambda^2 Z_{ib,2}).
+\end{align*}
+Consider the four sites in~\eqref{eq:rule} and solve the four equations
+\begin{equation}\label{eq:sphere}
+ X^2+\lambda^4\|Z\|^2-\br{w_\lambda}{Z}
+                      -\ell_\lambda X-c_\lambda=0.
+\end{equation}
+Within each leaf replace the second row by its difference from the first,
+divided by $\lambda(h-a)$. At $\lambda=0$ the transformed system is
+exactly the nonsingular contact system of Lemma~\ref{lem:two}. Thus for
+small positive $\lambda$ the four sites are affinely independent and
+the coefficients tend to $w,\ell,c$. Equation~\eqref{eq:sphere} is a
+sphere equation in the coordinates of $P_{ib}$, with positive radius
+because it passes through distinct sites.
+
+Every site at a third leaf has positive power by Lemma~\ref{lem:two}.
+At an endpoint leaf, subtract from the left side of~\eqref{eq:sphere}
+its affine interpolant in $b$ at $a,h$. This interpolant vanishes.
+Writing $E$ for subtraction of this interpolant, we have
+$E(1)=E(b)=0$. After division by $\lambda^2$ the residual is
+\[
+ E\bigl(b^2-\br{w_\lambda}{B_b}\bigr)
+        +\lambda^2 E\bigl(\|Z_{ib}\|^2\bigr)
+\]
+at leaf $i$, and similarly at $j$. Lemma~\ref{lem:labels} gives a strictly
+positive limit at every remaining label. Finiteness allows a common
+positive $\lambda$ for all the prescribed tetrahedra.
+
+\subsection{Coordinate size and general position}\label{sec:bits}
+
+We record a perturbation fact for use here and in the next section.
+In fixed dimension $s$, suppose $N$ sites have polynomially bounded
+coordinates and a list of affinely independent $(s+1)$-tuples with
+strictly empty circumballs. Suppose also that the absolute affine
+determinants and the nonzero powers at other sites are bounded below
+by $N^{-O_s(1)}$. The list survives rounding and perturbation to
+general position on an integer grid of polynomial size, up to scaling.
+Indeed, the affine and in-sphere determinants have polynomially bounded
+derivatives on the relevant box, and each in-sphere determinant is,
+up to sign, the affine determinant times a power. Thus a box of
+inverse-polynomial side around each site preserves the prescribed signs.
+Choose successively in these boxes on a common fine grid. Earlier sites
+forbid $O_s(N^{s+1})$ proper affine spans and spheres. Each forbids
+$O_s(L^{s-1})$ sites of a local grid with $L$ choices per coordinate,
+by solving a linear or quadratic equation in one coordinate.
+Taking $L$ a sufficiently large multiple of $N^{s+1}$ suffices.
+Clearing the grid denominator gives the claim.
+
+Here $N=N_k=k m^H$. We check that the rational data admit a common
+denominator with $O(H\log M)=O(\log N)$ bits. Along one root-to-leaf
+path, denote the scale, digit and parameter at level $j$ by $s_j,u_j,T_j$.
+Expanding~\eqref{eq:child} gives
+\[
+ Y_i=\sum_j s_j^2 F_{T_j}(u_j)
+       +\sum_{l<j}s_j u_j s_l F'_{T_l}(u_l).
+\]
+Each summand therefore uses at most one inverse level parameter squared.
+The powers of $M$ in the denominators have maximum exponent $O(H+k)$,
+the digits contribute a bounded power of $m$, and all remaining
+denominators divide $6\prod_{a<h}(h-a)^4$. The same denominator, with
+the power of $M$ enlarged if necessary, works for $x_i,V_i,B_b$.
+The numerators have the same bit bound since the absolute values are
+polynomially bounded in $N$. The affine and in-sphere
+determinants for the prescribed tuples and all other sites are now
+fixed-degree polynomials in $\lambda$ with rational coefficients of
+$O(\log N)$ bits. Their first nonzero terms determine the signs at
+$\lambda=N^{-C}$ for an absolute sufficiently large $C$. This gives
+inverse-polynomial margins and polynomially bounded radii by Cramer's rule.
+
+Apply the grid perturbation to the set of $N_k$ sites. This proves
+Proposition~\ref{prop:real}. After this perturbation the circumballs
+still have polynomially bounded radii, since the coordinates are
+polynomially bounded integers and the affine determinants are nonzero
+integers.
+
+\subsection{Proof of Theorem~\ref{thm:main} for every sufficiently large $n$}
+
+For any sufficiently large $n$, choose the largest $k$ with $k N_k\le n$.
+Take $b=\lceil n/N_k\rceil$ integer translates far enough apart that
+no designated ball meets another copy, then delete excess sites.
+Polynomial separation suffices. Within a copy, nonzero powers at
+integer sites are bounded away from zero by an inverse polynomial
+by Cramer's rule. Between copies we can arrange for all these powers
+to exceed one. Apply the grid perturbation again to the surviving
+list, this time with $n$ sites. Restricting an independent set to a
+single copy gives an independent set of the original prescribed
+hypergraph, since each edge with four surviving sites still has a
+strictly empty sphere. By Lemma~\ref{lem:count} and
+$bN_k/n\le 1+N_k/n\le 1+1/k$,
+\[
+ \frac{\ind(\cD(X))}{n}\le
+ \left(1+\frac1k\right)\frac{1+H/m}{k}.
+\]
+Now $\ln N_k\sim k^2\ln k$, and the same asymptotic holds for
+$\ln((k+1)N_{k+1})$. Thus $\ln n\sim k^2\ln k$ and
+$1/k\sim\sqrt{\ln\ln n/(2\ln n)}$. This proves~\eqref{eq:rate}.
+Apply Lemma~\ref{lem:boundary} to $n-4$ sites to obtain the prescribed
+tetrahedron assertion. In either case the inverse stereographic
+construction in Proposition~\ref{prop:one} gives $P$ on the same
+number of vertices, proving Theorem~\ref{thm:main}.
+
+\paragraph{Independent checks.}
+The supplement contains a Lean~4 proof of the qualitative statements
+and a separate exact calculation for small instances. We specify their
+scope in Appendix~\ref{sec:verification}.
+
+\clearpage
+\section{A polynomial saving in higher dimensions}\label{sec:poly}
+
+We prove Theorem~\ref{thm:high}. The construction has two steps. We
+first select planar points so that every large subset contains $d$
+points on a line from a specified list and no listed line contains
+more than $d$ selected points. Then we lift these $d$-tuples to
+Delaunay simplices. The distinction between listed and unlisted lines
+lets us exploit a rectangular grid with long vertical columns. None
+of the vertical lines needs to survive the lifting.
+
+\subsection{A family of lines in a thin grid}
+
+Fix $d\ge5$ and let $q$ tend to infinity through integers. Put
+\[
+ b=d(d-1)+1,\quad D=b-d+1,\quad M=q^b,\quad H=M/q,\quad
+ G=[q]\times[M].
+\]
+We use the slope and intercept grid of Roche-Newton~\cite[Section 2]{RN},
+with dimensions adjusted to $d$. Specify the lines $y=jx+c$ with
+$j\in[H]$ and integer $c$ which meet $G$. For each slope there are at
+most $2M$ lines, each containing at most $q$ grid points.
+
+\begin{lemma}\label{lem:grid}
+There is a subset $A\subset G$ of size $\Omega_d(q^D)$ meeting each
+specified line in at most $d$ points. Every subset of $A$ containing
+no $d$ points on a specified line has size $O_d(q^{D-1}(\ln q)^2)$.
+\end{lemma}
+\begin{proof}
+Given $U\subset G$ with $|U|\ge16dM$, put $a=\lfloor |U|/(4M)\rfloor$.
+For each slope separately, partition the points of $U$ on each line
+into groups of $a$ points, discarding fewer than $a$ points per line.
+At least half the points are grouped for each slope. Take all $d$-sets
+within groups as edges of a hypergraph on $U$. Two points determine
+at most one specified line. The average degree $s$ and maximum
+$j$-vertex degrees $\Delta_j$ therefore satisfy
+\[
+ s\asymp_d H a^{d-1},\quad \Delta_1=O_d(s),\qquad
+ \Delta_j\le a^{d-j}\quad(2\le j\le d).
+\]
+We use the Saxton--Thomason container theorem~\cite{ST} as stated
+by Balogh and Solymosi~\cite[Theorem 3.1]{BS}. For fixed uniformity
+$d$ and edge fraction $1/4$, its hypothesis holds when the positive
+parameter $\theta$ and all the ratios $\Delta_j/(s\theta^{j-1})$,
+$2\le j\le d$, are sufficiently small in terms of $d$. The co-degree function
+in that theorem is bounded by a weighted sum of these ratios with
+weights depending only on $d$. Take
+$\theta=C_d/(aH^{1/(d-1)})=C_d/(a q^d)$. Indeed,
+\[
+ \frac{\Delta_j}{s\theta^{j-1}}=
+ O_d\bigl(C_d^{1-j}H^{(j-1)/(d-1)-1}\bigr).
+\]
+The exponent of $H$ is nonpositive for every $2\le j\le d$.
+Thus a sufficiently large fixed $C_d$ works, since $\theta\to0$ as
+$q\to\infty$. We obtain at most
+$\exp(O_d(|U|\theta\ln(1/\theta)))$ subsets of $U$ covering all
+independent sets, each retaining at most a quarter of the edges.
+Since $\Delta_1=O_d(s)$, each has lost a positive fraction of the vertices.
+
+Repeat inside each subset, regrouping its points at every step.
+A set avoiding $d$ collinear points in the specified directions is
+independent at every step in which it occurs. The depth is $O_d(\ln q)$
+and $|U|\theta=O_d(q^{b-d})$. Thus there are at most
+$\exp(O_d(q^{D-1}(\ln q)^2))$ final containers, each of size below $16dM$.
+
+Retain grid points independently with probability $p=c_d q^{-d}$.
+The expected size is $c_d q^D$, while the expected number of retained
+$(d+1)$-sets on specified lines is at most
+\[
+  2MH q^{d+1} p^{d+1}=2c_d^{d+1}q^D.
+\]
+Each final container has expected occupancy at most $16dc_d q^{D-1}$.
+The binomial tail bound $\Pr(Z\ge t)\le(e\mathbb EZ/t)^t$ above the
+mean and a union bound give occupancy $O_d(q^{D-1}(\ln q)^2)$ in
+every container with probability tending to one. The total size is at
+least half its mean with probability tending to one. For small fixed
+$c_d$, Markov's inequality gives positive probability that both conclusions
+hold with at most $c_d q^D/4$ offending $(d+1)$-sets. Delete one point
+from each such set, if still present. At least $c_d q^D/4$ sites
+remain. Any subset of these sites avoiding the specified $d$-tuples
+was already contained in one final container before the random
+selection, and so is bounded by its occupancy.
+\end{proof}
+
+\subsection{From collinear points to empty spheres}
+
+Choose $q\asymp_d n^{1/D}$ large enough to retain exactly $n$ points
+from $A$. For each specified line still containing $d$ points, we
+will make these $d$ sites a Delaunay simplex. Following the square-root
+perturbation of Dobbins and Lee~\cite[Section 2.2]{DL}, set
+$z=\sqrt{x}$, $t=q^{-3}$ and $Y=y+tz$. For a specified line,
+\[
+ (Y-jx-c)^2-t^2x=(y-jx-c)^2+2tz(y-jx-c)
+\]
+vanishes on the line and exceeds $1/2$ at every other retained point
+for large $q$, since $y-jx-c$ is an integer. Use the $d-1$ coordinates
+\[
+ U=(Y,x,x^2,xY,z^5,\ldots,z^{d-1}),
+\]
+omitting the last string for $d=5$. On the line, the constant and these
+coordinates span the powers $1,z,\ldots,z^{d-1}$ since $Y=jz^2+c+tz$.
+In the contact matrix, subtract $jx+c$ from $Y$ and $jx^2+cx$ from
+$xY$. The resulting columns are $tz$ and $tz^3$. Thus the absolute
+affine determinant is
+\[
+   t^2\prod_{i<j}|z_i-z_j|\ \ge\
+   t^2(2\sqrt q)^{-\binom d2}.
+\]
+Here distinct sites on a nonvertical line have distinct integer
+abscissae.
+
+The displayed test is $Y^2$ plus an affine function of $U$. Replace
+$Y^2$ by the squared norm of the site
+$(Y,\lambda U_2,\ldots,\lambda U_{d-1})$. Recompute the affine function
+in $U$ by interpolation at the $d$ contacts. The change in height is
+$O_d(\lambda^2q^{O_d(1)})$ on the entire grid, and the inverse contact
+matrix has entries bounded by $q^{O_d(1)}$. A single choice
+$\lambda=q^{-C_d'}$ therefore preserves strict positivity at every
+noncontact. After scaling the affine determinants are still bounded
+below by inverse polynomials. The grid perturbation of
+Section~\ref{sec:bits} now gives integer sites in general position with
+$O_d(\ln q)$ bits per coordinate. An independent set avoids all the
+specified $d$-tuples, so Lemma~\ref{lem:grid} bounds its size by
+$O_d(q^{D-1}(\ln q)^2)=O_d(n^{1-1/D}(\ln n)^2)$.
+Proposition~\ref{prop:one} transfers the bound to polytopes, proving
+Theorem~\ref{thm:high}.
+
+\section{Further questions}
+
+What is the smallest possible independence number of the tetrahedra in
+an $n$-site Delaunay triangulation in $\R^3$? In particular, can one achieve
+$O(n^{1-\eta})$ for an absolute $\eta>0$? Proposition~\ref{prop:one}
+makes this equivalent to the same question for the facets of inscribed
+simplicial $4$-polytopes. The tree construction uses two labels at a
+time and pays one level for each pair. The grid construction gives a
+polynomial saving but uses four site coordinates already before any
+extra powers of $z$ are added.
+
+A separate question concerns the restriction in Theorem~\ref{thm:non}.
+Can one force the transversal ratio to tend to one in dimension five
+while forbidding simplex facets? Our construction uses an extra
+coordinate beyond the five coordinates of the initial block.
+
+\clearpage
+\appendix
+\section{Large transversals with no simplex facets}\label{sec:no}
+
+We prove Theorem~\ref{thm:non}. The block in Section~\ref{sec:block}
+has two types of facets. The large ones force any transversal to
+take almost all the vertices, while the small ones may be simplices.
+We give each vertex extra coordinates so that only the large faces
+can span facets in the new dimension under a normal supported on the
+original coordinates. A new difficulty is that other normals can
+expose facets between copies of the block. We add a zonotope, a
+Minkowski sum of segments, whose directions force an affine dependence
+on every such facet. Its number of vertices stays bounded as the
+number of copies grows.
+
+\subsection{A five-dimensional block}\label{sec:block}
+
+It suffices to treat $0<\eps<1$. Set $r=d-5\ge1$ and $k=d+1$.
+By the density Hales--Jewett theorem~\cite{FK,DHJ}, choose $N\ge2$ such
+that every subset of $[k]^N$ of density at least $\eps/2$ contains
+a combinatorial line. Such a line fixes some coordinates and fills
+all remaining coordinates, a nonempty set, by one common letter in $[k]$.
+
+We refine the block of~\cite[Section 2.2]{DL} by controlling its
+unprescribed facets. Take jointly algebraically independent reals
+$\theta_1,\ldots,\theta_k,c_0,u_1,\ldots,u_N,v_1,\ldots,v_N$ and set
+\[
+ x_w=c_0+\sum_i u_i\theta_{w_i}>0,\qquad y_w=\sum_i v_i\theta_{w_i}.
+\]
+Choose $c_0$ sufficiently large. Abscissae are distinct. A collinear
+triple comes from a combinatorial line. Indeed the coefficients of
+$u_i v_j$ in the collinearity determinant force the two difference
+vectors of the original words encoded by $\theta$ to be proportional.
+At any varying position the three letters must be distinct since the
+proportionality factor is neither zero nor one. The quotient
+$(\theta_b-\theta_a)/(\theta_c-\theta_a)$, with $a,b,c$ here letter
+indices, determines the ordered triple by unique factorization of
+the two linear forms. Thus the ordered triple agrees at all varying
+positions. Conversely each combinatorial line is collinear. Two
+distinct words on such a line determine its varying positions, so
+no other word lies on the same planar line.
+
+For small $t>0$ lift to
+\[
+ (x,x^2,Y,xY,Y^2),\qquad Y=y+t\sqrt{x}.
+\]
+As before, $(Y-ax-b)^2-t^2x$ vanishes precisely on the words of the
+line $y=ax+b$ and is strictly positive elsewhere for sufficiently
+small $t$. The coefficient of $Y^2$ is one for all these tests.
+
+We check that every five lifted points are affinely independent and
+that any six in a hyperplane come from a single combinatorial line.
+Over the rational function field of our independent parameters,
+the $x_w$ are distinct monic linear primes in $c_0$. The products of
+square roots over distinct subsets are linearly independent. Indeed,
+adjoin the roots one at a time. If the next root already lay in the
+preceding field, it would be an eigenvector for every independent
+sign change. In the product basis it would thus be a scalar multiple
+of one basis element. Squaring contradicts the odd valuation at
+the new prime. This proves the assertion by induction.
+
+No three $(x,Y)$ are collinear for small $t>0$, since the coefficient
+of $t$ in their determinant is a nonzero combination of three square
+roots. Each of any five planar points can therefore be isolated
+from the other four by the product of two line equations. These
+quadratics are affine on the lift, proving independence. For six
+points consider the determinant with columns $1,x,x^2,Y,xY,Y^2$.
+Subtract $t^2x$ from the last column. In the coefficient of $t^3$ the
+multiplier of $\prod_{i\in S}\sqrt{x_i}$ for a three-element row set
+$S$ is
+\[
+ \pm\det[1,x,2y]_S\,\det[1,x,x^2]_{S^c}.
+\]
+The second determinant is nonzero. If the six original points are
+not collinear, at least one first determinant is nonzero. The product
+basis precludes cancellation. All tests hold at once for sufficiently
+small positive $t$. There are six points off a common line, so the
+block is full-dimensional. Squared distance in the plane exposes
+each lifted point. Each facet is now either a five-vertex simplex or
+the $k$ points of a combinatorial line. Call the latter facets designated.
+
+\subsection{Replicating the block}
+
+For each block vertex $p$, choose $z_p\in\R^r$ generically so any $d$
+points $(p,z_p)$ on one designated facet are affinely independent.
+Indeed, their first five coordinates together with the constant column
+have rank five, and the remaining $r=d-5$ columns can complete the
+rank. All the finitely many nonvanishing conditions hold simultaneously.
+
+Use new linear coordinates $(x,y,u)$ in the five-dimensional block,
+where $u\in\R^3$. Let $U,U'$ range over spaces spanned by differences
+within sets of at most five vertices. Choose the vertical direction
+$v$ near the old last axis so that every designated outward normal
+evaluates negatively on $v$ and so that $v$ avoids every proper sum
+$U+U'$, including $U$ itself. Next choose a linear functional $x$
+annihilating $v$, taking
+distinct values on the vertices, and nonzero as a functional on every
+nonzero intersection $U\cap U'$. These choices avoid finitely many
+proper subspaces. Complete the coordinates with $v$ as the unit
+$y$-direction.
+
+For $B\ge4$ copies, $1\le j\le B$, set
+\[
+ X_{jp}=(j+\sigma x_p,\ j^2+\eta_j+2j\sigma x_p+\sigma^2 y_p,\ \sigma u_p),
+ \qquad A_{jp}=(X_{jp},z_p),
+\]
+where $|\eta_j|<1/100$ and $\sigma>0$ is small, with $B$ fixed.
+Let $Q$ be the convex hull of the $X_{jp}$. All designated facets survive
+in $Q$. Indeed, if the original outward normal in the chosen coordinates
+is $(\xi,-1,\zeta)$, the transformed normal can be taken to be
+$(2j+\sigma\xi,-1,\sigma\zeta)$. Its limit $(2j,-1,0)$ has advantage
+$(j-l)^2+\eta_l-\eta_j>0$ at center $j$ over any other center $l$.
+The gap is uniform over the permitted $\eta_j$. Choose $\sigma$ small
+enough to preserve all designated faces and to have
+$2\sigma\max_p |x_p|<1/4$. Each label belongs to a designated facet,
+so every copy of every original vertex survives.
+
+Consider maximizing a nonzero functional $(a,b)\in\R^5\times\R^r$
+over the $A_{jp}$. If $a_y>0$, each fixed $p$ gives a strictly convex
+sequence in $j$, so only the two extreme copies can maximize.
+If $a_y<0$, divide by $|a_y|$. Apart from $-j^2-\eta_j$ and a common
+linear term, the maximum over $p$ is a maximum of affine functions
+with slopes at most $2\sigma\max_p|x_p|$ in absolute value.
+The absolute value of each successive difference of this maximum
+is less than $1/4$, whereas the second difference of $-j^2-\eta_j$
+is at most $-2+4/100$. Thus the whole sequence is strictly concave. Only adjacent copies can tie. If $a_y=0$ and
+$a_x\ne0$, just one copy maximizes. If both vanish, each maximizing
+label occurs in every copy, giving at least four coplanar points and
+hence an affine dependence.
+
+We can choose the $\eta_j$ so that when $b=0$, $a_y\ne0$ and two
+copies maximize, they give at most five points altogether. Otherwise
+take six, with between one and five in each copy. The two original
+difference spaces $U,U'$ have dimensions summing to four, by affine
+independence within each group.
+The pullbacks of $a$ to copies $j,l$ differ by $2(j-l)\sigma a_y x$,
+so $U\cap U'=0$ by the choice of $x$. Projection along $v$ is injective
+on the four-dimensional sum. The transformed differences project
+to the old ones scaled by $\sigma$, hence remain independent. They
+fix a single normal direction independent of the $\eta_j$. A tie
+between copies imposes a nontrivial equation on $\eta_j-\eta_l$
+because $a_y\ne0$. Avoid the finitely many such equations.
+
+\subsection{An auxiliary polytope shared by the copies}
+
+Translate $Q$ to put zero in its interior and translate all $A_{jp}$
+accordingly. For $p\ne q$ write
+\[
+ D_{pq}(j)=\frac{A_{jp}-A_{jq}}{x_p-x_q}=D_{pq}(0)+2j\sigma e_y.
+\]
+Take the directions of all nonzero vectors
+\begin{equation}\label{eq:dirs}
+ D_{pq}(0)-D_{st}(0)+2l\sigma e_y,\qquad
+ l\in\{0,1,-1,B-1,1-B\}.
+\end{equation}
+These directions may depend on $B$, but their number is at most
+$5k^{4N}$, independently of $B$. If at least
+four original vertices maximize, they are either affinely dependent
+or their difference space contains a listed direction. Indeed, if
+three occur in one copy, subtract two normalized differences with a
+common endpoint. Otherwise, apart from the already dependent case of
+a repeated label in every copy, there must be two points in each of
+two copies. Subtract the corresponding normalized differences. Their
+copy indices differ by one or $B-1$ in absolute value. A zero vector
+in either subtraction gives an affine dependence.
+
+Let $Z$ be the Minkowski sum of a centered unit segment along each
+listed direction and each coordinate axis. Define
+\[
+ G=\gamma Z+(\{0\}^5\times[-R,R]^r),\qquad
+ P=\conv\bigl(G\cup\{A_{jp}\}\bigr).
+\]
+Choose $\gamma>0$ small enough that the projection of $G$ lies in the
+interior of $Q$, then take $R$ sufficiently large. All original points
+$A_{jp}$ remain exposed, since each projects to a distinct exposed
+vertex of $Q$. The coordinate generators make $P$ full-dimensional.
+The number of vertices
+of $G$ is bounded by $L=L(k,N,d)$ independently of $B$, since a vertex
+selects an endpoint of each generating segment. Every such vertex
+remains exposed in $P$. For each realizable strict sign pattern of
+the scalar products with the generators, fix one exposing direction
+$(a,b)$. These patterns are independent of positive $R$, and $b\ne0$
+by the coordinate generators. For large $R$ the support value is at
+least $R\|b\|_1$ and exceeds the values at all original vertices.
+A generic direction in the open normal cone of any vertex gives
+one of the patterns.
+
+\subsection{Checking every facet}
+
+A normal $(a,0)$ exposes no auxiliary vertices. In a single maximizing
+copy the designated faces span dimension $d-1$ by the choice of $z_p$
+and each contains $d+1$ vertices. Every other proper face of a single block
+has at most five vertices. Indeed a proper subface of a designated
+facet has dimension at most three and every five block vertices are
+affinely independent. If two copies tie with $a_y\ne0$, the choice
+of the $\eta_j$ gives at most five vertices. In either case five
+vertices cannot span a facet in dimension $d\ge6$. A tie across all
+copies gives an affine dependence as shown above.
+
+For a normal $(a,b)$ with $b\ne0$, all maximizing original vertices,
+if any, project into a common proper face of $Q$ for sufficiently
+large $R$. Otherwise pass to a sequence $R\to\infty$ with a fixed
+offending set of maximizers and unit normals. The original vertices
+are fixed, so comparison with $R\|b\|_1$ forces $b\to0$.
+A subsequential limit $(a',0)$ with $\|a'\|=1$ then exposes such a
+face, a contradiction. If no auxiliary vertex maximizes, the exposed
+face is contained in two supporting hyperplanes with nonparallel
+normals and cannot be a facet.
+
+It remains to consider a facet meeting $G$. The exposed part of $G$
+is a translate of the sum of its generating segments perpendicular
+to the normal. If its dimension is at least two, central symmetry
+gives an affine dependence among its vertices, which remain vertices
+of $P$. Otherwise it contributes at most two vertices, so at least
+$d-2\ge4$ original vertices occur. Unless these are already dependent,
+their differences span a direction in~\eqref{eq:dirs} perpendicular
+to the normal. The exposed part of $G$ must then be a segment in
+that direction. Its two endpoints give an affine dependence together
+with the original vertices. Thus no facet of $P$ is a simplex.
+
+Finally each designated facet still consists of its $k$ original
+vertices. Its exposing functional on $Q$ extends by zero in the last
+$r$ coordinates, and the choice of the $z_p$ gives affine dimension $d-1$. Write $n_0=k^N$. A transversal takes at least
+$(1-\eps/2)n_0$ vertices from each copy by the choice of $N$.
+Consequently $\rho(P)\ge B(1-\eps/2)n_0/(Bn_0+L)$, which is at least
+$1-\eps$ for large $B$. This proves Theorem~\ref{thm:non}.
+
+\section{Formal statements and finite verification}\label{sec:verification}
+
+\paragraph{Qualitative theorem.}
+The accompanying Lean~4 development gives an alternative proof with
+binary branching. It uses repeated levels for each label pair. If a pair
+has $t$ levels, the leaves where an independent set uses that pair
+have density at most $2^{-t}$, by applying the one-child restriction at
+each of those levels. This suffices for the qualitative conclusion.
+
+More precisely, take $k=2q$ and repeat each ordered pair of distinct
+labels $k^2$ times. If there are $L$ leaves, the total number of
+ordered pairs selected within leaves is at most $k(k-1)2^{-k^2}L\le L$.
+Counting one further site per leaf gives at most $2L$ sites out of
+$2qL$. This is the counting argument used for the two declarations
+below in the namespace \texttt{EpsNets3D.Branch}.
+\begin{itemize}
+\item \texttt{general\_forcing} gives, for every positive integer $q$,
+a finite set of $n\ge5$ sites in $\R^3$ in general position such that
+every subset of more than $n/q$ sites contains four affinely independent
+sites on a sphere with all other sites strictly outside.
+\item \texttt{facet\_transversal} gives $n\ge5$ distinct points of
+$\spc^3$ with every five affinely spanning $\R^4$. For each set $S$
+meeting every strictly exposed four-set it proves
+$q(n-|S|)\le n$. Every point is exposed, and in this position the
+exposed four-sets are precisely the facets of the convex hull.
+\end{itemize}
+Here $n$ may depend on $q$. The estimates for prescribed $n$, the
+coordinate and boundary assertions, the higher-dimensional construction
+and Appendix~\ref{sec:no} rely on the mathematical proofs above.
+
+The audit in \path{checks/BranchTetrahedra.lean} reports the axiom
+dependencies of ten declarations, including both results above.
+With Lean~4.36.0~\cite{lean} and the pinned version of Mathlib~\cite{mathlib},
+the only dependencies reported are propositional extensionality,
+classical choice and quotient soundness.
+
+\paragraph{Integer checks.}
+The script \texttt{branch\_tetrahedra.py} uses smaller scale ratios
+for finite examples. It clears denominators, solves for each
+circumsphere using integer determinants, and checks zero power at
+the four assigned sites and strictly positive power everywhere else.
+The following counts concern the configurations before perturbation.
+For each of the $\binom{m^H}{2}$ leaf pairs we test all $km^H$ sites.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Labels $k$ & Children $m$ & Sites & Spheres & Power tests\\
+\midrule
+2 & 5 & 10 & 10 & 100\\
+3 & 2 & 24 & 28 & 672\\
+3 & 3 & 81 & 351 & $28\,431$\\
+4 & 2 & 256 & $2\,016$ & $516\,096$\\
+\midrule
+\multicolumn{3}{@{}l}{Total} & $2\,405$ & $545\,299$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proof of Proposition~\ref{prop:real} is independent of this computation.
+
+\section*{Use of generative AI}
+The authors acknowledge the use of generative artificial intelligence in this work.
+They take full responsibility for the entire paper, including the validity of the mathematical arguments and the proper attribution of prior work.
+For results formalized in Lean, this responsibility includes ensuring that the formal statements faithfully express the corresponding claims in the paper.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{BS} J.~Balogh and J.~Solymosi.
+\href{https://arxiv.org/abs/1704.05089}{On the number of points in general position in the plane}.
+\emph{Discrete Analysis} (2018), Paper 16.
+\bibitem{BDL} J.~Briggs, M.~G.~Dobbins and S.~Lee.
+\href{https://arxiv.org/abs/2111.06560}{Transversals and colorings of simplicial spheres}.
+\emph{Discrete Comput. Geom.} \textbf{71} (2024), 738--763.
+\bibitem{lean} L.~de Moura and S.~Ullrich.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}.
+In \emph{Automated Deduction -- CADE 28}, LNCS \textbf{12699} (2021), 625--635.
+\bibitem{DL} M.~G.~Dobbins and S.~Lee.
+\href{https://arxiv.org/abs/2603.16298}{Polytopes with large transversal ratio}.
+arXiv:2603.16298 (2026).
+\bibitem{FK} H.~Furstenberg and Y.~Katznelson.
+\href{https://doi.org/10.1007/BF03041066}{A density version of the Hales--Jewett theorem}.
+\emph{J. Anal. Math.} \textbf{57} (1991), 64--119.
+\bibitem{GP} B.~Gonska and A.~Padrol.
+\href{https://arxiv.org/abs/1308.5798}{Neighborly inscribed polytopes and Delaunay triangulations}.
+\emph{Adv. Geom.} \textbf{16} (2016), 349--360.
+\bibitem{HPPT} C.~G.~Heise, K.~Panagiotou, O.~Pikhurko and A.~Taraz.
+\href{https://arxiv.org/abs/1209.4879}{Coloring $d$-embeddable $k$-uniform hypergraphs}.
+\emph{Discrete Comput. Geom.} \textbf{52} (2014), 663--679.
+\bibitem{LN} S.~Lee and E.~Nevo.
+\href{https://arxiv.org/abs/2307.14195v3}{On colorings of hypergraphs embeddable in $\R^d$}.
+\emph{Discrete Comput. Geom.} \textbf{76} (2026), 1942--1959.
+\bibitem{mathlib} The mathlib Community.
+\href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}.
+In \emph{Proc. 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}
+(2020), 367--381.
+\bibitem{NZ} I.~Novik and H.~Zheng.
+\href{https://arxiv.org/abs/2407.19693v2}{Transversal numbers of simplicial polytopes, spheres, and pure complexes}.
+\emph{SIAM J. Discrete Math.} \textbf{40} (2026), 192--213.
+\bibitem{DHJ} D.~H.~J.~Polymath.
+\href{https://arxiv.org/abs/0910.3926}{A new proof of the density Hales--Jewett theorem}.
+\emph{Ann. of Math.} \textbf{175} (2012), 1283--1327.
+\bibitem{four} N.~Robertson, D.~P.~Sanders, P.~Seymour and R.~Thomas.
+\href{https://doi.org/10.1090/S1079-6762-96-00003-0}{A new proof of the four-colour theorem}.
+\emph{Electron. Res. Announc. Amer. Math. Soc.} \textbf{2} (1996), 17--25.
+\bibitem{RN} O.~Roche-Newton.
+\href{https://arxiv.org/abs/2607.25742}{A general-position problem for planar line arrangements}.
+arXiv:2607.25742 (2026).
+\bibitem{ST} D.~Saxton and A.~Thomason.
+\href{https://arxiv.org/abs/1204.6595}{Hypergraph containers}.
+\emph{Invent. Math.} \textbf{201} (2015), 925--992.
+\bibitem{triangles} Talia.
+\href{https://projectdiderot.com/papers/7303c200-2be0-4428-a425-421c4a183348}{Unbounded weak chromatic number of four-polytopes and spatial Delaunay triangulations}.
+Diderot, OA:7303c200 (2026).
+\end{thebibliography}
+\end{document}

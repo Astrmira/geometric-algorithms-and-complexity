@@ -1,0 +1,16 @@
+EpsNets3D.Branch.arbitrarily_small_independence (d : ℕ) (hd : 0 < d) :
+  ∃ ι x p, 0 < Fintype.card ι ∧ Function.Injective p ∧ Forces p d
+'EpsNets3D.Branch.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Branch.Split.cross_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Branch.Split.duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Branch.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Branch.arbitrarily_small_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+EpsNets3D.Branch.general_forcing (d : ℕ) (hd : 0 < d) :
+  ∃ ι x P, 5 ≤ Fintype.card ι ∧ Function.Injective P ∧ General P ∧ Forces P d
+EpsNets3D.Branch.facet_transversal (d : ℕ) (hd : 0 < d) :
+  ∃ ι x V, Inscribed V ∧ ∀ (S : Finset ι), HitsFacets V S → d * (Fintype.card ι - S.card) ≤ Fintype.card ι
+'EpsNets3D.Branch.general_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Branch.general_forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Branch.sphere_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Branch.independent_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Branch.facet_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]

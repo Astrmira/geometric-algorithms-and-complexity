@@ -1,14 +1,21 @@
-"""Integer circumsphere checks for the ordered branch construction of note 104.
+"""Integer circumsphere checks for the first-split construction.
 
 Use smaller scale ratios than in its uniform bounds. No limiting signs
-or floating point operations enter the emptiness test.
+or floating point operations enter the emptiness test. No dependencies
+outside the Python standard library are required.
 """
 
 from fractions import Fraction as Q
 from itertools import combinations, product
 from math import gcd, lcm
 
-from lower import dot, require
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def dot(a, b):
+    return sum(x*y for x, y in zip(a, b, strict=True))
 
 
 def add(a, b):
