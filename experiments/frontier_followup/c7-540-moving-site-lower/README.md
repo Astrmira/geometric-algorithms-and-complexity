@@ -1,0 +1,13 @@
+# At least 25 labelled sites must move to complete the current 540-trace design
+
+Start with the exact [540/621 layout](../c7-two-middle-540/README.md), with its 135 labelled sites and 324 endpoint witnesses. Any redesign realizing all 621 prescribed strict bounded open-ball traces must change the coordinates of **at least 25 sites** of that layout. No restrictions are placed on new coordinates, new centers, radii, or whether old endpoint balls remain. This is a movement lower bound relative to one exact layout, not a bound on the best attainable trace count and not an existence result at 25 moves.
+
+## Five-site barycentric certificates
+
+For a prescribed insider set T, a blocker consists of points in T and not in T, with positive coefficients of total one on each side. Let p be the common weighted Euclidean barycenter. If the outside weighted average of ||v||² is no larger than the inside average, then for every center c the outside average of ||v−c||² is also no larger: the −2 c·p and ||c||² terms cancel. No ball can include all inside points and exclude all outside points of that blocker. If all its labelled sites stay fixed, this remains an obstruction even when every other point moves.
+
+There are 25 **pairwise disjoint** blockers here, each independently certified on at most five points. Therefore each requires moving a different point. DISJOINT.json contains the exact rational convex-combination coefficients, expressed using the exact common integer scale of the cited layout. PACKED.json gives a separate fractional packing of total 25: at each point the sum of weights of blockers mentioning it is at most one, so it can pay at most one unit of the overall movement requirement. Only the integral packing is needed for the headline.
+
+To discover the witnesses, we used true distance inequalities for each currently missing trace, exact projection cuts, and deletion of unneeded point constraints. We gathered 553 distinct rationally validated support patterns and searched for packings. Neither a search optimum nor a numerical solver is needed for verification. Independently replay all barycenters, signs, label membership, disjointness and fractional packing loads with python -B check.py | diff - CHECK.txt. By default the verifier regenerates the latest fixed site coordinates from the adjacent 540 packet; a local path to that packet may be supplied as the sole argument.
+
+Unlike a test on one family of centers, a barycentric blocker rules out a ball with an arbitrary center. Unlike an impossibility on all geometries, these blockers are invalidated by moving their sites.
