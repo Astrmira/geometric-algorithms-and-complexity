@@ -1,9 +1,11 @@
 # 本轮研究结果与复核入口
-**禁止单纯形刻面。** [106](106_no_simplex_facets.md) 给出 [Dobbins–Lee 问题 1.6](https://arxiv.org/pdf/2603.16298#page=3) 的肯定例子。在每个固定的 $d\ge6$，所有刻面至少有 $d+1$ 个顶点，横截比仍可任意接近一。用密度 Hales–Jewett 定理、五维块及一份共用的辅助多面体。
+
 研究笔记 55，更新至 2026-12-13。这里沿用[项目路线图](33_open_problems_and_next_frontiers_roadmap.md)的编号，另标 [Mustafa–Varadarajan 手册 §47.6](https://arxiv.org/pdf/1702.03676#page=21) 和[三维球预印本 v1](https://arxiv.org/abs/2612.15139v1)的题号。以下均为内部研究稿。已有来源、推导、有限计算和形式化证明分开列出。
-**五维以上的速度。** [107](107_polynomial_facet_decay.md) 对 [问题 1.9](https://arxiv.org/pdf/2603.16298#page=4) 给出多项式速度。令 $D=(d-1)^2+1$，在 $d\ge5$ 固定时，内接单纯 $d$ 维多胞体与 $d-1$ 维严格空单形的独立数可降到 $O_d(n^{1-1/D}(\ln n)^2)$。
+
 ## 1. 建议审阅顺序
-[110](110_threshold_profile.md) 将联合阶数细化为渐近公式。$R=N/r\to\infty$ 时，三维球、单位球及轴平行椭圆有 $H(N,r)\sim N(1-\exp(-\ln R/r))$，$r\ge2$ 时还有 $\ln(N/(N-H(N,r)))\sim\ln R/(r-1)$。在 $d\ge4$ 维半空间、$d-1$ 维球及单位球中，第一式的指数乘 $\lfloor d/2\rfloor-1$，误差对维数一致。临界区间可以共用样本。
+
+[108–111 复核](116_interval_review.md) 记录独立的尾概率推导、随机量的揭开顺序、短坐标和共用边计费。下表列出的 PDF 保留较早版本，更新的界见第 2 节。
+
 | 入口 | 优先核对 | 详细推导 |
 |---|---|---|
 | [三维球与半空间强网](../output/pdf/strong-nets.pdf) | 第 2–5 页十一点上界，第 6 页十九点样本，第 7–9 页超 3 构造。第 13–14 页讨论半空间首项，第 17–18 页改进三点球网漏选数，第 19–23 页处理五维全部门槛和固定点列，第 24–29 页给出网格熵及点间距上界。第 30–33 页将三点漏选数的系数降至 0.83 以下。 | [39](39_three_point_ball_extremals.md)、[57](57_nineteen_point_triples.md)、[54](54_moment_curve_clusters.md)、[44](44_halfspace_leading_constants.md)、[60](60_tree_triple_traces.md)、[65](65_paired_ball_scales.md)、[66](66_universal_ball_sequence.md)、[67](67_entropy_ball_nets.md)、[68](68_spread_ball_nets.md)、[70](70_interval_triple_traces.md) |
@@ -37,7 +39,13 @@ $$
 
 **从三角面到四面体。** 建议优先看 [104](104_pair_branch_tetrahedra.md)。每次分叉只指定一对编号，重写了 [Dobbins–Lee 猜想 1.4](https://arxiv.org/pdf/2603.16298#page=3) 的证明，三维一般位置对数位整点上四面体独立数至多 $(1+o(1))n\sqrt{\ln\ln n/(2\ln n)}$，同样适用于内接四维多胞体的刻面。[105](105_formal_branch_tetrahedra.md) 的二叉版本已用 Lean 证明三维一般位置点集的严格空四面体独立数可至多 $n/d$，并证到四维单位球面点集的[刻面横截定理](../lean/analysis/EpsNetsAnalysis/BranchInscribed.lean)，适用于任意正整数 $d$。[87](87_two_sided_facet_table.md)、[88](88_empty_tetrahedra.md) 给出 [Dobbins–Lee 猜想 1.4](https://arxiv.org/pdf/2603.16298#page=3) 的内部证明。三维 Delaunay 四面体、内接单纯四维多胞体的刻面都可以要求命中集占比任意接近一。复核重点是 87 式 (2) 的平均估计、空字母的计数和 88 式 (2) 的两处严格支撑。[Lean](../lean/analysis/EpsNetsAnalysis/EmptyTetrahedra.lean) 已验证从有限的两端支撑条件到同一组三维点上严格空四面体的转换。[89](89_quantitative_empty_tetrahedra.md) 把规模定量化，$n$ 点、对数位的三维整点上可以做到四面体独立数 $O(n/\ln\ln\ln n)$。[95](95_independent_prefix_tetrahedra.md) 为不同字前缀分别取参数，把上界改进到 $n/(\ln\ln n)^c$，$c>0$ 为绝对常数。
 
+**禁止单纯形刻面。** [106](106_no_simplex_facets.md) 给出 [Dobbins–Lee 问题 1.6](https://arxiv.org/pdf/2603.16298#page=3) 的肯定例子。在每个固定的 $d\ge6$，所有刻面至少有 $d+1$ 个顶点，横截比仍可任意接近一。用密度 Hales–Jewett 定理、五维块及一份共用的辅助多面体。
+
+**五维以上的速度。** [107](107_polynomial_facet_decay.md) 对 [问题 1.9](https://arxiv.org/pdf/2603.16298#page=4) 给出多项式速度。令 $D=(d-1)^2+1$，在 $d\ge5$ 固定时，内接单纯 $d$ 维多胞体与 $d-1$ 维严格空单形的独立数可降到 $O_d(n^{1-1/D}(\ln n)^2)$。
+
 ### 路线图 6
+
+[110](110_threshold_profile.md) 将联合阶数细化为渐近公式。$R=N/r\to\infty$ 时，三维球、单位球及轴平行椭圆有 $H(N,r)\sim N(1-\exp(-\ln R/r))$，$r\ge2$ 时还有 $\ln(N/(N-H(N,r)))\sim\ln R/(r-1)$。在 $d\ge4$ 维半空间、$d-1$ 维球及单位球中，第一式的指数乘 $\lfloor d/2\rfloor-1$，误差对维数一致。临界区间可以共用样本。
 
 这里 $r$ 表示球内需要的最少点数，$k=N/r$。[78](78_mixed_radix_paths.md) 已确定每个固定 $r\ge2$ 的漏选数 $N-H(N,r)=\Theta_r(N^{1-1/(r-1)})$，同时适用于单位球与轴平行椭圆。[99](99_permuted_digit_paths.md) 进一步在全部 $2\le r=o(\ln N)$ 上证明 $\ln(N/(N-H(N,r)))\sim (\ln N)/(r-1)$，允许按门槛选样本。[80](80_two_arms.md) 和 [84](84_one_tangent_to_unit_balls.md) 把双切椭圆、共切轴窄窗球与单位球所需位数降至 $O_r(N^{\lceil k'/2\rceil/k'}\log N)$，这里 $k'=r-1$。[81](81_two_tangents_precision.md) 证明固定双切椭圆在奇数门槛至少需要平方根位数，并给出随轴比变化的紧阶。同一组三维整点有一段连续的整数门槛，最小网和最优分数权重都能精确计算。[笔记 54](54_moment_curve_clusters.md)中 $6\le k\le15$ 的结果为
 
@@ -75,6 +83,11 @@ $$
 以下命令从仓库根目录运行。Python 校验用标准库，C++ 使用 C++20。Windows 的 MSVC 命令和可独立核验的布尔证明流程见[笔记 39 第 9–10 节](39_three_point_ball_extremals.md)和[笔记 42 第 4 节](42_euclidean_three_dimensional_gap.md)。
 
 ~~~sh
+python -B experiments/three_point_balls/interval_switches.py
+python -B experiments/three_point_balls/interval_blocks.py
+python -B experiments/three_point_balls/audit_interval_laws.py
+python -B experiments/verify_halfspace_records.py
+python -B experiments/verify_poisson_records.py
 g++ -std=c++20 -O3 experiments/three_point_balls/upper.cpp -o /tmp/ball_upper
 /tmp/ball_upper
 g++ -std=c++20 -O3 experiments/verify_three_dimensional_cover.cpp -o /tmp/cover
