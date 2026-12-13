@@ -97,6 +97,8 @@
 
 ### A3　无向图的逼近
 
+**兼容叶可共享。** [付费星交换](../experiments/frontier_followup/a3-shared-leaf-exchanges/README.md)给严格小于 19899/12569 的保证，固定精度下达到 68/43+ε；不是 PTAS。
+
 **最新欧氏逼近。** [稠密奇块与星交换](../experiments/frontier_followup/a3-dense-block-exchange-approximation/README.md)给严格小于 $5076/3203$ 的保证，不是 PTAS。
 
 **双曲平面改进。** [加权局部覆盖和配置 LP](../experiments/frontier_followup/a3-hyperbolic-configuration-sinks/README.md)给出确定性逼近 48/(29−1/e)，低于 12/7；不是 PTAS。
@@ -356,6 +358,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**16 点、最小强网为 12 时至少有 58 条精确二点球迹。** [新的有限排除](../experiments/frontier_followup/c5-universal-58/README.md)不假设一般位置；此类配置是否存在仍开放。
+
 **无条件 56 边。** [任意 16 点、无一般位置假设](../experiments/frontier_followup/c5-universal-56/README.md)：需 12 点强网则至少 56 条完整两点球迹。H16 仍未定。
 
 **缺失点对的空间结构。** [全球迹补全](../experiments/frontier_followup/c5-completion-flips/README.md)至多三项；三项把点对连线钉在唯一三角形内部。一般位置且补图含 K4 时需要 56 边，无条件仍为 55。
@@ -391,6 +395,8 @@ $$
 <a id="c6"></a>
 
 ### C6　空球接触、空单形与多胞体刻面
+
+**13 维双线性构造。** [实有理刻面构造](../experiments/frontier_followup/c6-bilinear-scroll-facets/README.md)将该维度无完整刻面集上界的分母从 42 改到 124/3。
 
 **多项式束降低维数和指数。** [d≥3s+2 的新构造](../experiments/frontier_followup/c6-polynomial-pencil-facets/README.md)在 d=8 将指数分母从 50 降至 22.5，高维家族线性而非二次；与图平面方案取强者。
 
