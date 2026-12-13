@@ -64,6 +64,8 @@
 
 ### A2　二维无向最少边可导航图的精确复杂性
 
+**两行不要求间距比。** [按行压缩的精确扫描和两行匹配](../experiments/frontier_followup/a2-row-profile-and-thin-matching/README.md)证明任意间距两行可多项式精确求解，并降低一般直积扫描指数。
+
 **无权直积网格普遍精确。** [轴向边数和唯一性](../experiments/frontier_followup/a2-cartesian-cardinality-and-local-gaps/README.md)不再要求全局间距分离；部分网格交错布局虽达到轴松弛下界，却不满足全导航。另给新的权重与局部间距条件。
 
 **轴向匹配的精确边界。** [任意直积网格与角菜单](../experiments/frontier_followup/a2-axis-menu-exact/README.md)给出轴向松弛和等价判据；分隔间距适用，9 点反例阻止一般松弛给出有限带权近似。
@@ -409,6 +411,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**同一布局 540/621，首次加入两个 123 层迹。** [只搬动两个 M2 点](../experiments/frontier_followup/c7-two-middle-540/README.md)保留全部 324 个原端点球见证；81 个负判只针对该布局。
 
 **同一布局 536/621。** [变更宏块布局与三层有向高移](../experiments/frontier_followup/c7-macro-536/README.md)保留全部 324 个端点迹，另实现 212 个非端点迹；85 个负判只针对该固定布局。
 
