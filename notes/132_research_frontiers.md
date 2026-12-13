@@ -64,6 +64,8 @@
 
 ### A2　二维无向最少边可导航图的精确复杂性
 
+**无权直积网格普遍精确。** [轴向边数和唯一性](../experiments/frontier_followup/a2-cartesian-cardinality-and-local-gaps/README.md)不再要求全局间距分离；部分网格交错布局虽达到轴松弛下界，却不满足全导航。另给新的权重与局部间距条件。
+
 **轴向匹配的精确边界。** [任意直积网格与角菜单](../experiments/frontier_followup/a2-axis-menu-exact/README.md)给出轴向松弛和等价判据；分隔间距适用，9 点反例阻止一般松弛给出有限带权近似。
 
 **推广到非圆情形。** [常宽曲线与凸包边界最远见证](../experiments/frontier_followup/a2-antipodal-convex-arcs/README.md)仍可有权精确求解，同圆无权树若存在也是唯一的。一般平面未解。
@@ -106,6 +108,8 @@
 <a id="a4"></a>
 
 ### A4　欧氏与双曲三维的精确 LP 间隙
+
+**双曲共振。** [精确曲率的四阶谐波](../experiments/frontier_followup/a4-hyperbolic-shell-resonance/README.md)给双侧线性 LP 下降，而几乎处处非共振半径的平滑均值零扰动是二阶。一般 3D 最坏比不由此决定。
 
 **近球壳的精确曲率。** [光滑径向壳的 LP 二阶响应](../experiments/frontier_followup/a4-smooth-shell/README.md)给整数值 6 与任意光滑扰动的二阶公式，并不决定全局极值。
 
@@ -197,6 +201,8 @@ $$
 <a id="b3"></a>
 
 ### B3　只观察无序超边时的强检测与恢复
+
+**全输入度数记录不够。** [任意预定近均匀的 o(√n) 批次](../experiments/frontier_followup/b3-degree-history-square-root/README.md)即使保留所有带标签顶点度数也不能区分种植和空模型；不排除使用原始边的全输入算法。
 
 **线性访问下界。** [任意交错星查询与槽查询](../experiments/frontier_followup/b3-linear-star-barrier/README.md)需线性访问才有非消失检测优势；半径接近 log₍₂₄₎n 的纯局部标签估计仍失败。不排除全输入高效算法。
 
@@ -346,6 +352,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**无条件 56 边。** [任意 16 点、无一般位置假设](../experiments/frontier_followup/c5-universal-56/README.md)：需 12 点强网则至少 56 条完整两点球迹。H16 仍未定。
+
 **缺失点对的空间结构。** [全球迹补全](../experiments/frontier_followup/c5-completion-flips/README.md)至多三项；三项把点对连线钉在唯一三角形内部。一般位置且补图含 K4 时需要 56 边，无条件仍为 55。
 
 **普遍下限提升。** [任意 16 点极值样本](../experiments/frontier_followup/c5-universal-pair-floor/README.md)若需 12 点强网，则完整两点球迹图至少 55 边；不需要一般位置或四色条件。自由点集的 H16 仍未决。
@@ -380,6 +388,8 @@ $$
 
 ### C6　空球接触、空单形与多胞体刻面
 
+**多项式束降低维数和指数。** [d≥3s+2 的新构造](../experiments/frontier_followup/c6-polynomial-pencil-facets/README.md)在 d=8 将指数分母从 50 降至 22.5，高维家族线性而非二次；与图平面方案取强者。
+
 **高维截面构造。** [多维图平面升举](../experiments/frontier_followup/c6-graph-plane-facets/README.md)给固定 d≥9 的更快构造侧衰减；d=9 的指数分母从 65 变 29，坐标仍对数位。
 
 **链模型的精确界。** [有序链宽度](../experiments/frontier_followup/c6-chain-width/README.md)给组合模型的最优宽度与选对依赖的边界，不是任意 Delaunay 剖分结论。
@@ -397,6 +407,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**141 条同步实现。** [双线加离线中层](../experiments/frontier_followup/c7-141-mixed-off-line/README.md)保留指定层 2 的 108 条，同时增加层 1 的 18 条和层 3 的 15 条；完整表未解。
 
 **指定中层 108/108 已实现。** [逐块重排与双线中点](../experiments/frontier_followup/c7-layer2-complete/README.md)在同一 135 点布局实现全部指定层 2 端点三元迹；两条端点直线若还承载所有中层点，仍不可能完成 324 个端点三元迹。
 

@@ -1,0 +1,34 @@
+# Degree-history blindness extends to every o(sqrt(n)) fixed bin count
+
+This sharpens the admissible bin count in the companion degree-history barrier for the original B3 fixed-count weighted distinct-triple model at \(p=13/25\), any fixed \(m/n\to c>0\). Keep the same predetermined slot partition into near-equal bins and reveal each **entire labeled degree vector**. If the number B of bins is \(o(\sqrt n)\), the joint law of the degree history and all latent labels is still \(o(1)\) total variation from the null degree history with independent labels of the same prior. This is a sufficient blind regime, not a converse at \(B\asymp\sqrt n\); bins dependent on edge contents and general incidence-based algorithms remain outside scope.
+
+The model coupling and exact auxiliary allocation kernel are unchanged. In the auxiliary within-triple iid ordered endpoint representation, conditional on the label vector, given the number of high endpoints in each bin the vertex-ID allocations to endpoint multiplicity counts are identical under null and planting. In a bin of \(M=m_j\) triples, the high-endpoint count is a sum of M iid variables on \(\{0,1,2,3\}\). At a typical label fraction deviation \(\delta=\bar\sigma-p=O(\sqrt{\log n/n})\), their per-triple mean difference is \(O(\delta^2)\), standard-deviation difference is \(O(|\delta|)\), and each law has two consecutive atom probabilities uniformly bounded below plus a uniform nonzero variance. These are the exact moment identities of the companion proof.
+
+## 1. Hellinger product rather than summing TV
+
+For a bounded single-slot law on \(\{0,1,2,3\}\) with the above uniform aperiodicity and variance properties, write mean \(\mu\), standard deviation \(\sigma\), and \(x=(s-M\mu)/(\sigma\sqrt M)\) for an integer s. Its sum probability relative to the sampled normal density \(g(s)=(\sigma\sqrt{2\pi M})^{-1}\exp(-x^2/2)\) satisfies
+\[
+ P(S_M=s)/g(s)=1+O((1+|x|^3)/\sqrt M)
+ \quad \text{for } |x|\le M^{1/12},
+\]
+uniformly for all the above label-dependent slot laws. To see this, tilt the one-slot law by \(\eta\) so that its tilted mean is exactly \(s/M\). Strictly positive variance and bounded support give \(\eta=O(|x|/\sqrt M)\). The tilted law is in a uniformly regular family: at its mean the Fourier local CLT gives \(P_\eta(S_M=s)=(\sigma_\eta\sqrt{2\pi M})^{-1}+O(1/M)\) (small-frequency third-order Taylor remainder integrated over a Gaussian, and fixed span-one gap away from zero). Undoing the tilt multiplies this by \(\exp[-x^2/2+O(|x|^3/\sqrt M)]\); also \(\sigma_\eta/\sigma=1+O(|x|/\sqrt M)\) by bounded moments. In the displayed window the remainder is \(o(1)\), giving the relative bound. The relative estimate is from tilting at the queried count, not dividing a uniform normal additive error on a long window.
+
+The squared Hellinger convention here is \(h^2(p,q)=\sum_s(\sqrt{p_s}-\sqrt{q_s})^2\). The sampled Gaussian need not sum exactly to one, but this Euclidean norm and its triangle inequality still apply for the intermediate. On the central window the preceding relative error yields \(h^2(P,g)=O(1/M)\): sum its square against g using bounded discrete Gaussian sixth moments. Outside the window both the Gaussian and true mass are \(\exp(-\Omega(M^{1/6}))\) by Gaussian or bounded-slot concentration. For the two comparison Gaussians, the square-root density's discrete \(\ell_2\) derivative norm in the centered **cumulative** mean is \(O(M^{-1/2})\), and in the per-slot standard deviation is \(O(1)\): differentiating multiplies the square root density by a constant times \(x/\sqrt M\) or \(x^2-1\), respectively, with \(\sigma\) uniformly bounded away from zero. Running along the line segment between Gaussian parameters and using those derivative bounds gives \(h^2(g_P,g_Q)=O(M\delta^4+\delta^2)\). Thus
+\[
+ h^2(S_j^P,S_j^Q\mid \sigma)=O(1/m_j+m_j\delta^4+\delta^2).
+\]
+For the actual normalized independent bin-total laws, squared Hellinger of their product is at most the sum. With \(m_j\asymp n/B\), that sum is \(O(B^2/n+n\delta^4+B\delta^2)=o(1)\) whenever \(B=o(\sqrt n)\). Consequently auxiliary degree histories (indeed jointly with labels) have TV \(o(1)\).
+
+## 2. Conditioning on distinctness with many bins
+
+The previous proof at bounded B already yields the conditional no-collision probability \(e^{-3c}+o_{\mathbb P}(1)\). When B diverges use a simpler argument avoiding simultaneous lower bounds on all degree second moments. Given label classes, their whole endpoint-position arrays, and all degree vectors, collision counts are independent across class-bin cells i because their endpoint permutations are independent. In cell i, let \(C_i\) be the number of same-triple collision tests that hit, \(\lambda_i=\mathbb E[C_i\mid\mathcal F]\), and \(b_i=\Pr(C_i\ge1\mid\mathcal F)\), with \(\mathcal F\) that conditioning information. Let \(N_i,J_i,T_i\) retain the companion notation, write \(n_x\) for the class size, and set \(\lambda_i=0\) when \(N_i<2\). Thus \(\lambda_i=J_i T_i/(N_i)_2\) otherwise. Conditional on class positions (before degree counts), \(\mathbb E\lambda_i=J_i/n_x\), and \({\rm Var}\lambda_i\le 2J_i^2/((N_i)_2 n_x)=O(1/n)\) uniformly, since \(J_i\le N_i\) by clique size at most 3. Typical prior labels ensure \(n_x=\Theta(n)\). Conditional independence across cells gives \(\sum_i(\lambda_i-J_i/n_x)=o_{\mathbb P}(1)\), and also \(\sum_i(\lambda_i-J_i/n_x)^2=O_{\mathbb P}(B/n)=o_{\mathbb P}(1)\). As in the companion proof, class-position concentration and the exact pair-type match at p give \(\sum_i J_i/n_x\to3c\); moreover \(\sum_i(J_i/n_x)^2=O(1/B)\).
+
+First and second Bonferroni terms give
+\[
+ 0\le\lambda_i-b_i\le \tfrac12\mathbb E[(C_i)_2\mid \mathcal F].
+\]
+Before observing degree vectors, any two distinct tests in a class/bin have simultaneous collision probability exactly \(n_x^{-2}\), whether they use disjoint pairs or force three iid positions equal. Thus the expectation of the sum of the displayed right sides, conditional on all class positions, is \(O(\sum_i J_i^2/n_x^2)=O(1/B)\). By Markov, \(\sum_i b_i\to3c\) and \(\sum_i b_i^2\le\sum_i\lambda_i^2=o_{\mathbb P}(1)\). The exact conditional probability of no collisions anywhere is \(\prod_i(1-b_i)=e^{-3c}+o_{\mathbb P}(1)\). This proves the promised conditional limit along any diverging B=o(sqrt(n)); bounded subsequences use the companion factorial control. The conditional probability is bounded, so convergence holds in L1, and the unchanged conditioning/prior repair of the companion result transfers TV to the original distinct-triple fixed-count model.
+
+## Reproduction
+
+The companion's exact permutation and allocation replay stays applicable. This supplement provides an analytic Hellinger and rare-bin refinement without new data or empirical asymptotic calibration.

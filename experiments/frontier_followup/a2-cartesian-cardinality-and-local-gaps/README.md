@@ -1,0 +1,45 @@
+# A2: exact cardinality, unique optimum, and non-separated Cartesian weighted classes
+
+Take a complete finite Cartesian product of sorted rational coordinate menus, dropping singleton axes, and allow every undirected edge with the original strict Euclidean progress rule. Axis demands are the one or two true nearest neighbours along each axis at a source. This extends [the axis-menu theory](../a2-axis-menu-exact/README.md) to **all** Cartesian products for the unweighted optimum, sharp uniqueness, and new weighted classes where the spacings genuinely overlap. No conclusion for arbitrary planar point sets is claimed.
+
+## 1. All cardinalities; exact uniqueness and a simultaneous-shear obstruction
+
+Let \(N_{\rm ax}\) count true adjacent straight axis edges, i.e.
+\[
+ N_{\rm ax}=\sum_i (|X_i|-1)\prod_{j\ne i}|X_j|.
+\]
+Each such edge supplies two true axis demands. Any physical candidate covers at most two of the \(2N_{\rm ax}\) axis demands: to pay toward the signed axis step \(g\), its displacement must obey \(\|\delta\|^2<2g|\delta_i|\le2\delta_i^2\), so only one direction per endpoint, and if it pays at both, it is the same axis with opposite signs. Hence cardinality is at least \(N_{\rm ax}\). Buying all true axis edges attains this bound in the **original** problem: for any target differing in coordinate \(i\), its nearest true straight neighbour in that direction is strictly closer. No aspect or uniform spacing hypothesis is needed.
+
+If an edge pays both, its endpoint coordinates in its paying axis must be adjacent. Otherwise the respective neighbour gaps \(g_s,g_u\) satisfy \(g_s+g_u\le|\delta_i|\), whereas \(\|\delta\|^2<2|\delta_i|\min(g_s,g_u)\) would force \(\|\delta\|^2<\delta_i^2\). When adjacent, the exact double-payment condition is \(\|\delta_{\perp}\|<g\), where \(g=|\delta_i|\). It follows that every lower-bound-tight axis solution consists of independent perfect matchings across each pair of adjacent axis slabs, with these allowed transverse shears. Any true cardinality-optimum solution must have this representation, but the representation is not alone sufficient for full navigation.
+
+**Uniqueness.** In one nonconstant dimension the axial chain is forced. In at least two, the minimum-cardinality true graph is unique iff every adjacent coordinate gap in every nonconstant axis is one common value. If they are common no nonzero shear satisfies the strict double-payment condition. Conversely if distinct, some slab gap \(g\) strictly exceeds some orthogonal coordinate gap \(h\): if the two originally compared gaps lie in the same axis, any gap in a different axis is either smaller than the larger or larger than the smaller. In this slab, swap the two axial connections at two orthogonal sites distance \(h\). This is a new axis-perfect graph of unchanged edge count. It is also genuinely navigable: targets differing on any other axis can use an unmodified straight edge there, and targets differing only on this slab's axis are covered monotonically by the chosen nearest-demand edge in that direction. The same proof permits any simultaneous shears confined to one axis.
+
+**Multiple axes need not coexist.** In the nine-point grid \(X=Y=\{-9,0,10\}\), swap the \(y=0,-9\) connections in the \(x=0\to10\) slab, and independently swap the \(x=0,-9\) connections in the \(y=0\to10\) slab. The 12 edges satisfy all axis demands but not the pair \((0,0)\to(10,10)\), which is the unique missing ordered pair. Each shear alone is a different true optimum. This is a structural counterexample among cardinality-tight axis solutions, not a weighted gap argument or a claim of NP-hardness.
+
+## 2. Explicit exact weighted prices and a bipartite dual
+
+The axis-demand covering LP is integral for *any* Cartesian menu: a column has at most two ones, one demand oriented \(+\) and one oriented \(−\) if both appear. Multiply the negative-orientation rows by \(-1\) to obtain a submatrix of a directed incidence matrix with single-entry columns allowed. This is totally unimodular; variables can be constrained to \([0,1]\) without affecting the optimum, because costs are nonnegative. Consequently, nonnegative demand charges summing to at most the price of each physical edge on the demands it supplies certify the **exact** axis-relaxation dual objective. For the particular all-axial graph, equality with these dual charges is necessary and sufficient for it to be optimal against the axis relaxation. Whenever this holds it also certifies true optimality, because the all-axial graph is navigable. An axis relaxation gap does not imply that the all-axial graph is not true optimal.
+
+For example any cost
+\[
+ w(s,u)=p_s+p_u+F(|u-s|_{\rm coord})
+\]
+with \(p_s\ge0\) and \(F\) nonnegative and coordinatewise nondecreasing has the canonical axial graph among its true minimizers. This includes any monotone nonnegative function of Euclidean distance or another unconditional monotone norm. Charge demand \((s,i,\sigma)\) the price \(p_s+F(g e_i)/2\). One or both charges cost no more than its payer's price, since each paid projected step has size at most \(|\delta_i|\), and only the same axis can be paid at both ends. Every straight adjacent edge pays exactly its charges, establishing optimality. If \(F\) is strictly increasing in each coordinate and \(F(g e_i)>0\) for \(g>0\), canonical optimality is **unique**: a shear has positive dual slack, any single payer has unused positive displacement charge, and a no-payment edge has positive price. Legal straight double payers are precisely adjacent straight edges.
+
+Spatially heterogeneous slab tolls also work. Give each axis slab its own arbitrary nonnegative toll \(c_{i,k}\), pay \(p_s+p_u+c_{i,k}\) on adjacent straight edges, and require every candidate's cost to dominate \(p_s+p_u+\max_{\rm slabs\ crossed} c_{i,k}\). Replace \(F(g e_i)/2\) with half the incident toll in the charges. Each paid demand's slab is physically crossed; the average of two tolls is at most their maximum. This covers weights not given by a monotone global norm and requires no gap separation.
+
+## 3. Arbitrary weights on new truly non-separated meshes
+
+For a fixed source and target, consider only their differing coordinate indices \(J\). For \(i\in J\) write \(A_i\) for the source's nearest gap in the sign of the target displacement, and \(B_i\) for the nearest gap of opposite sign (infinity if absent). An axis-\(i\) payer cannot have an opposing displacement in \(j\ne i\) if \(B_j\ge A_i\): the orthogonal squared displacement alone would be at least \(A_i^2\), whereas \(2A_i|\delta_i|-\delta_i^2\le A_i^2\), preventing strict progress to the nearest axis target. Define a directed graph on \(J\) with an arrow \(i\to j\) when \(i\ne j\) and \(A_i>B_j\).
+
+If this graph has a sink \(i\), **every** edge paying its nearest axial demand pays the full target: the \(i\) contribution is at least the qualifying nearest contribution, all other changed-coordinate contributions are nonnegative, and unchanged target coordinates contribute zero. Any cycle in this threshold graph contains a two-cycle among its vertices: choose a cycle vertex with largest \(A_i\), and its cycle predecessor \(j\). The predecessor's own incoming edge shows \(B_j< A_i\), while \(j\to i\) already exists. Therefore it suffices to exclude any pair of interior axes (at each source) having both \(a_i>b_j\) and \(a_j>b_i\), where \(b_i\le a_i\) are the source's two incident gaps sorted in that axis. This is precisely the condition excluding cycles for every possible choice of target signs and subset at that source, since its larger gap can be chosen as the desired direction independently for each axis. The criterion is sufficient for true coverage, not claimed necessary if a cycle occurs.
+
+Under this easily certified condition the exact axis LP or matching solves the full weighted problem, with arbitrary nonnegative rational physical costs. Examples:
+
+- Any arbitrary nonuniform \(2\times n\) rectangle product, irrespective of spacing overlap; more generally any dimension with at most one nonbinary axis and any number of arbitrarily spaced binary axes.
+- Separated nonbinary axes plus **arbitrary** interleaved binary gaps, irrespective of the numerical ordering of the binary gaps.
+- \(x\)-coordinates with common step 2, and \(y\)-gaps repeating \(1,2,4,2\) any number of times. Neither axis orders ahead of the other globally by separated gaps. The local test passes because no interior \(y\)-source has one gap strictly below 2 and the other strictly above 2.
+
+## Replay
+
+Run python -B check.py and compare stdout with RESULTS.json; no third-party package needed. 100 nonuniform rational-cost dual checks, 30 full lower-bound enumerations, a truly overlapping 119-point rectangle and a four-axis weighted case exercise the original strict comparisons. The nine-point double shear is checked against every native pair; the single-shear control passes. No Git writes or complexity claim beyond the stated Cartesian classes.
