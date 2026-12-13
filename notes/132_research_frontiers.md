@@ -194,6 +194,8 @@ $$
 
 ### B3　只观察无序超边时的强检测与恢复
 
+**线性访问下界。** [任意交错星查询与槽查询](../experiments/frontier_followup/b3-linear-star-barrier/README.md)需线性访问才有非消失检测优势；半径接近 log₍₂₄₎n 的纯局部标签估计仍失败。不排除全输入高效算法。
+
 **精确恢复的统计阈值。** 原始有放回模型在 m/(n log n)=0.54016991… 有[尖锐阈值](../experiments/frontier_followup/b3-sharp-exact-recovery/README.md)，下方的[误标指数](../experiments/frontier_followup/b3-sharp-hamming-exponent/README.md)为 1−1.85126934…a。不解线性密度高效强检测。
 
 **解空间的 SoS 障碍。** [自然标签窗口加残差约束](../experiments/frontier_followup/b3-sos-hard-window/README.md)在高概率没有真实见证的随机输入上仍有线性次数伪解，不排除其他检测方法。
@@ -387,6 +389,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**自由投影构造。** [135 点上实现指定的 90/108 个中层三元迹](../experiments/frontier_followup/c7-free-projections-middle/README.md)，超过精确投影家族上限 81；中层无限制布局和其他层组合尚不完整。
 
 **中间层的投影障碍。** [真实 108 个三元关联](../experiments/frontier_followup/c7-projection-middle-obstruction/README.md)中，精确投影的斜直线中心至少漏 27 个；标准中心小扰动仍至少漏 18 个。自由投影未排除。
 
