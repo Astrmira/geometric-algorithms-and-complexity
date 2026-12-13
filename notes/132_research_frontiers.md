@@ -64,6 +64,8 @@
 
 ### A2　二维无向最少边可导航图的精确复杂性
 
+**轴向匹配的精确边界。** [任意直积网格与角菜单](../experiments/frontier_followup/a2-axis-menu-exact/README.md)给出轴向松弛和等价判据；分隔间距适用，9 点反例阻止一般松弛给出有限带权近似。
+
 **推广到非圆情形。** [常宽曲线与凸包边界最远见证](../experiments/frontier_followup/a2-antipodal-convex-arcs/README.md)仍可有权精确求解，同圆无权树若存在也是唯一的。一般平面未解。
 
 **新的精确子类。** [任意同圆点集与严格 Robinson 序](../experiments/frontier_followup/a2-cocircular-weighted-exact/README.md)允许任意非负有理边权和长候选边；一般平面仍开放。
@@ -104,6 +106,8 @@
 <a id="a4"></a>
 
 ### A4　欧氏与双曲三维的精确 LP 间隙
+
+**近球壳的精确曲率。** [光滑径向壳的 LP 二阶响应](../experiments/frontier_followup/a4-smooth-shell/README.md)给整数值 6 与任意光滑扰动的二阶公式，并不决定全局极值。
 
 **分支复核进展。** [欧氏上界降至 \(122/25=4.88\)](../experiments/frontier_followup/euclidean-3d-gap/README.md)：用未命中测试的并集质量控制末尾补全，再作全区间有理证书。三维下界及双曲上界不变；精确间隙仍开放。
 
@@ -342,6 +346,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**缺失点对的空间结构。** [全球迹补全](../experiments/frontier_followup/c5-completion-flips/README.md)至多三项；三项把点对连线钉在唯一三角形内部。一般位置且补图含 K4 时需要 56 边，无条件仍为 55。
+
 **普遍下限提升。** [任意 16 点极值样本](../experiments/frontier_followup/c5-universal-pair-floor/README.md)若需 12 点强网，则完整两点球迹图至少 55 边；不需要一般位置或四色条件。自由点集的 H16 仍未决。
 
 **全局必要条件及几何排除。** [16 点样本的完整两点球迹图](../experiments/frontier_followup/c5-exact-pair-graph/README.md)最小度至少 5，排除共面和共球样本；若图可四色着色，满维至少 51 边，一般位置至少 54 边。自由布局仍开放。
@@ -374,6 +380,8 @@ $$
 
 ### C6　空球接触、空单形与多胞体刻面
 
+**高维截面构造。** [多维图平面升举](../experiments/frontier_followup/c6-graph-plane-facets/README.md)给固定 d≥9 的更快构造侧衰减；d=9 的指数分母从 65 变 29，坐标仍对数位。
+
 **链模型的精确界。** [有序链宽度](../experiments/frontier_followup/c6-chain-width/README.md)给组合模型的最优宽度与选对依赖的边界，不是任意 Delaunay 剖分结论。
 
 **分支推进。** [不平衡分叉的放宽模型](../experiments/frontier_followup/c6-adaptive-gates/README.md)允许不同叶大小与端点自选编号对，仍得到相同首项障碍；不是实际 Delaunay 剖分的通用障碍。[依对侧选对的严格空四面体](../experiments/frontier_followup/c6-partner-dependent-star/README.md)在单分叉实现在该模型之外的几何构造，跨层组合仍开放。
@@ -389,6 +397,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**指定中层 108/108 已实现。** [逐块重排与双线中点](../experiments/frontier_followup/c7-layer2-complete/README.md)在同一 135 点布局实现全部指定层 2 端点三元迹；两条端点直线若还承载所有中层点，仍不可能完成 324 个端点三元迹。
 
 **自由投影构造。** [135 点上实现指定的 90/108 个中层三元迹](../experiments/frontier_followup/c7-free-projections-middle/README.md)，超过精确投影家族上限 81；中层无限制布局和其他层组合尚不完整。
 

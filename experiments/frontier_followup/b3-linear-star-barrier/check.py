@@ -45,7 +45,7 @@ for z in itertools.product((0,1),repeat=n):
         W=math.prod(f[sum(z[i] for i in e)] for _,e in R)
         Z=sum(f[sum(z[i] for i in e)] for e in u)
         assert mass[S,R]==W*Z**(m-len(R))/full**m;lc+=1
-assert 512**20*F(1,2**200)==F(1,2**20)
+assert 512**2 * F(1,2**20)==F(1,4)
 assert 48*F(1,128)<F(1,2)
 print(json.dumps(dict(pair_moment_controls=nchecks,adaptive_negative_slot_controls=lc,
-  alpha_exponent=200,query_fraction_exponent=207,limiting_branch_factor=24),sort_keys=True))
+  alpha_exponent=20,query_fraction_exponent=27,limiting_branch_factor=24),sort_keys=True))
