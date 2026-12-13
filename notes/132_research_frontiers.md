@@ -174,6 +174,8 @@ $$
 
 ### B3　只观察无序超边时的强检测与恢复
 
+**分支推进。** [条件化二阶矩](../experiments/frontier_followup/b3-conditioned-detection/README.md)把有放回模型的不可能区推进到密度 1.192；全边型穷举从 1.42 可强检测，密度 4 的匹配解误标不超过 2.29632%+o(1)，不是高效算法。[泊松折叠转移](../experiments/frontier_followup/b3-poisson-transfer/README.md)在同密度从独立边转到固定抽次，已有 Pasch 算法由此覆盖 m≫n^{3/2}。
+
 [16.1](16_path_d_beyond_sos_and_hyperbolic_barriers.md#L277) 与 [17 §7](17_noisy_parity_and_kikuchi_dichotomy.md#L161) 的问题是当隐藏标签偏置 $p>1/2$ 固定、边数为线性量级时，能否只看三元边，令随机侧误报与种植侧漏报都趋于零。先研究 $p=13/25$、密度 4。强检测、恢复部分标签、恢复全部标签、输出任意合格见证是四个不同目标。
 
 | 生成器 | 已有证据 | 待解问题 |
@@ -189,6 +191,8 @@ $$
 <a id="b4"></a>
 
 ### B4　平均情形和最坏情形的归约
+
+**分支推进。** [秩与支持集障碍](../experiments/frontier_followup/b4-rank-transfer/README.md)排除当前填充族的低秩编辑和单起始形状的少量端点交换，不排除一般分布归约。
 
 目前没有从 [B2](#b2) 或双曲三维的网格实例到 [B3](#b3) 的保困难度归约。相同的密度、相似的残差或局部不可区分性都不保证输出分布正确。
 
@@ -283,6 +287,8 @@ $$
 
 ### C4　变化的轴比范围与受限支撑
 
+**指定表进展。** [五倍相邻间距](../experiments/frontier_followup/c4-prescribed-spacing/README.md)已足够产生原始强网的双对数型下界；不是任意指定表的紧界。
+
 **分支结论。** [有限轴比数的原始强网紧阶](../experiments/frontier_followup/finite-ellipse-palette/README.md) 解决了不限制跨度、允许选择至多 \(s\) 个轴比时的最坏阶：\(\Theta(R[1+\ln\min(s,R)])\)。固定给定调色板的间距依赖和限制跨度下的联合紧界仍开放。
 
 **固定形状已经解决。** [36x](36x_multiscale_triangle_packing.md) 解决双参数三角形、一般轴平行椭圆和三维球的单对数阶。[38jv](38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md)、[38jw](38jw_single_ratio_and_exact_finite_extrema.md) 确定单一轴比原始强网为 $\Theta(R)$，任意固定正宽有界轴比区间为 $\Theta(R\alpha(R))$。旧 2b 的普遍线性猜想已否定。固定桶的弱网为线性，对偶强网为 $\Theta(R\ln(2+\alpha(R)))$，见 [32](32_tightening_four_pillars.md)、[38jo](38jo_transposed_tables_and_sharp_dual_nets.md)。
@@ -321,6 +327,8 @@ $$
 <a id="c6"></a>
 
 ### C6　空球接触、空单形与多胞体刻面
+
+**分支推进。** [不平衡分叉的放宽模型](../experiments/frontier_followup/c6-adaptive-gates/README.md)允许不同叶大小与端点自选编号对，仍得到相同首项障碍；不是实际 Delaunay 剖分的通用障碍。[依对侧选对的严格空四面体](../experiments/frontier_followup/c6-partner-dependent-star/README.md)在单分叉实现在该模型之外的几何构造，跨层组合仍开放。
 
 **分支进展。** [每对一层树证书的精确独立数](../experiments/frontier_followup/facet-method-boundaries/TREE.md) 给出该方法的首项障碍；[五维维修限制](../experiments/frontier_followup/facet-method-boundaries/FIVE.md) 只计含辅助顶点的刻面，不数辅助点；[高维瘦格](../experiments/frontier_followup/facet-method-boundaries/GRID.md) 改善对数因子，不变幂次。
 
