@@ -328,6 +328,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**排除整族扩展。** [原 15 点锐例的所有 16 点扩展](../experiments/frontier_followup/c5-no-fixed-fifteen-extension/README.md)都存在 5 点独立集，故强网至多 11；不决定全局 H16。
+
 **分支局部排除。** [四点球见证的完备性与五个近点邻域](../experiments/frontier_followup/ball-trace-clone-obstruction/README.md)：对于指定的十五点锐例，在这五个明确邻域中增加一点，仍有 \(\tau_3\le11\)；不决定其他扩展，更不决定全局 \(H_{16}\)。
 
 写 $H_N=H(N,3)$，样本在三维，查询为有界开球。研究对象是完整球与样本的交。证书里列举一批球给出下界，不能单独给出对其余所有球的上界。
@@ -367,6 +369,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**实际 135 点表的结构障碍。** [独立旋转的两端正交积网格](../experiments/frontier_followup/c7-r343-endpoint-product-obstruction/README.md)至多实现 233 种端层配对而表要求 324；自由布局仍开放。
 
 **分支结论。** [全轴三次式包络的最短反例](../experiments/frontier_followup/cubic-envelope-words/README.md) 是 `ACBCBA`，恰可在六个固定横标严格取样，却不能成为整个实轴的包络词。两端同胜者时已有充要分类；不同端点的一般判定仍开放。 对指定的球面径向相对单纯形，[无共同投影极点](../experiments/frontier_followup/radial-simplex-pole-obstruction/README.md) 的障碍允许任意严格内点，而[自由十点的新证明](../experiments/frontier_followup/ten-point-ball-obstruction/README.md)不再要求径向构型，排除了全部 20 条。
 
