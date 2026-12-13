@@ -334,13 +334,13 @@ $$
 
 ### C7　包络、几何实现与旧构造的剩余问题
 
-**分支结论。** [全轴三次式包络的最短反例](../experiments/frontier_followup/cubic-envelope-words/README.md) 是 `ACBCBA`，恰可在六个固定横标严格取样，却不能成为整个实轴的包络词。两端同胜者时已有充要分类；不同端点的一般判定仍开放。 对指定的球面径向相对单纯形，[无共同投影极点](../experiments/frontier_followup/radial-simplex-pole-obstruction/README.md) 的障碍允许任意严格内点，仍不决定自由十点 20 条标签。
+**分支结论。** [全轴三次式包络的最短反例](../experiments/frontier_followup/cubic-envelope-words/README.md) 是 `ACBCBA`，恰可在六个固定横标严格取样，却不能成为整个实轴的包络词。两端同胜者时已有充要分类；不同端点的一般判定仍开放。 对指定的球面径向相对单纯形，[无共同投影极点](../experiments/frontier_followup/radial-simplex-pole-obstruction/README.md) 的障碍允许任意严格内点，而[自由十点的新证明](../experiments/frontier_followup/ten-point-ball-obstruction/README.md)不再要求径向构型，排除了全部 20 条。
 
 1. **三阶 Davenport–Schinzel 词。** [38jp](38jp_depth_two_pairs_and_real_envelopes.md) 已给全实轴三次多项式包络严格胜者换名次数 $\Theta(n(1+\alpha(n)))$，以及固定桶椭圆并集复杂度和二重覆盖列对数的紧阶。新题是给定一个具体三阶词，如何判定它是否可由全轴三次式实现？必须说明要求恰好实现整个词，还是只在有限横标上读出子序列。先求最小不可实现词或一个充分条件。
 2. **135 点跨层表。** [29 §3.3](29_last_breath_alteration_and_s3_frontiers.md#L99) 的 $R(3,4,3)$ 有 621 条三元边。任取至多六点限制可实现，整体坐标仍待确定。先找七点以上共享多条边的障碍，或给同一组点的全部严格球迹证书。$R(3,4,4)$ 的 216 条四元边是另一问题。这个遗留构型不影响 C1 之前已完成的逐门槛下界。
 3. **旧 Target 1 与 Target 2。** [38gv](38gv_affine_envelope_deletions_and_scale_free_coupled_kernels.md) 对两个耦合核给出不依赖横坐标跨度的线性结论。[38gu](38gu_corridor_cost_fragmentation_and_pocket_checks.md) 则排除了原三步口袋直接构成层流树、共振扇区总游程数无条件线性的两条中间猜想。自由全轴三次式则已有 [38jl](38jl_recursive_realization_by_full_cubics.md) 的严格有限表，[38jn](38jn_formal_proof_and_second_moment_for_full_2b.md) 与 [38jo](38jo_transposed_tables_and_sharp_dual_nets.md) 在表及其转置上给出超线性下界，再转成真实椭圆。因此普遍线性目标不能继续作为待证引理。仍可问哪些受限的系数、接触或走廊条件允许线性上界。
 4. **历史证明方法。** [38ig](38ig_unique_mixed_pairs_and_cross_row_mass.md#L78) 的谱半径判据、[38ja](38ja_full_window_quadratic_exclusions_and_shared_envelopes.md) 与 [38jb](38jb_triangular_signs_on_all_retained_suffixes.md) 的二次约束仍可用来分析受限族。若某个统一估计将推出已否定的 2b 线性猜想，应在 [38jl–38jn](38jl_recursive_realization_by_full_cubics.md) 的构造上定位失效条件。详细历史见 [37](37_fat_ellipse_union_and_strong_nets.md)。
-5. **十点的 20 条指定标签。** [29 §3.2](29_last_breath_alteration_and_s3_frontiers.md#L87) 以 $v_0,\ldots,v_4,a_0,\ldots,a_4$ 为标签，要求同时切出 $\{a_i\}\cup\{v_k:k\ne i,j\}$，其中 $i\ne j$。球冠可实现全部 20 条，三维有界球已有 19 条的联合见证。允许重新放置全部十点时能否同时实现 20 条？这里允许额外球迹。四点可被球切出并不保证它们张成凸包的刻面，旧立体角论证不能排除可实现性。[32 §4](32_tightening_four_pillars.md) 的范围族严格包含用其他见证成立，不依赖这张表。
+5. **十点的 20 条指定标签。** [29 §3.2](29_last_breath_alteration_and_s3_frontiers.md#L87) 以 $v_0,\ldots,v_4,a_0,\ldots,a_4$ 为标签，要求同时切出 $\{a_i\}\cup\{v_k:k\ne i,j\}$，其中 $i\ne j$。球冠可实现全部 20 条，三维有界球已有 19 条的联合见证。**已解：即使允许重新放置全部十点和额外球迹，最多也只能实现 19 条。** [证明](../experiments/frontier_followup/ten-point-ball-obstruction/README.md)用五核心点的 Radon 方向和四条迹推出球面严格凸性矛盾。四点可被球切出并不保证它们张成凸包的刻面，旧立体角论证不能排除可实现性。[32 §4](32_tightening_four_pillars.md) 的范围族严格包含用其他见证成立，不依赖这张表。
 
 <a id="crosswalk"></a>
 
