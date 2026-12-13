@@ -1,0 +1,12 @@
+Title
+Sharp LP Integrality Gaps for Euclidean Navigable Graphs
+
+Authors
+Xu Cao, Wenxuan Xiao, Wenrui Zhao
+
+Abstract
+A graph on $N$ sites is navigable if, from every site and toward every other site, some neighbor is strictly closer to the destination. How much can the natural linear programming (LP) relaxation underestimate the number of edges needed for navigation? For sites in Euclidean $d$-space we prove that the worst integrality gap is $(1+o(1))\min\{\ln N,(d/2)\ln\kappa(d)\}$, where $\kappa(d)$ is the kissing number and both $d$ and $N$ tend to infinity. The same point sets attain this bound for directed edges, undirected edges and the neighbors of a designated source. Thus dimension of order $\sqrt{\ln N}$ already suffices for the full logarithmic gap. At any fixed relative accuracy, integer coordinates of $O(\log N)$ bits suffice.
+  Two forms of sharing are essential. We round undirected edges once for both endpoints and repair missed halfspace traces locally. For the lower bound we place a hard covering instance in the tangent spaces of a spherical code. Its directions keep different groups of targets apart while their tangent coordinates encode the covering constraints. If we bound the fractional optimum of a designated source by $w$, the minimum gains a third term, $(d/2)\ln w$, as $d,N,w$ tend to infinity. The single-source formula holds even when all pairwise distances are distinct.
+
+Comments
+20 pages, 3 figures. Includes Python programs for exact finite checks as ancillary files.

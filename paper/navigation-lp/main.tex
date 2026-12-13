@@ -1,0 +1,1485 @@
+% Standalone preprint. Compile with pdfLaTeX. Figures and references are included.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{tikz,booktabs,xcolor}
+\definecolor{ink}{HTML}{173951}
+\definecolor{sea}{HTML}{006B60}
+\definecolor{rust}{HTML}{9A442C}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Sharp LP Integrality Gaps for Euclidean Navigable Graphs},
+pdfauthor={Xu Cao, Wenxuan Xiao, Wenrui Zhao}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\kap}{\kappa}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=6000
+\widowpenalty=6000
+\raggedbottom
+\title{\bfseries\LARGE Sharp LP Integrality Gaps for\\[3pt]Euclidean Navigable Graphs}
+\author{Xu Cao\\{\small Astrmira Tech.}\\
+ \small\href{mailto:x.cao@astrmira.com}{\nolinkurl{x.cao@astrmira.com}}
+ \and Wenxuan Xiao\\{\small Astrmira Tech.}\\
+ \small\href{mailto:w.xiao@astrmira.com}{\nolinkurl{w.xiao@astrmira.com}}
+ \and Wenrui Zhao\\{\small Shandong University}\\
+ \small\href{mailto:infinite-vector@outlook.com}{\nolinkurl{infinite-vector@outlook.com}}}
+\date{}
+\pagestyle{myheadings}
+\markright{\small\itshape LP integrality gaps for Euclidean navigable graphs}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A graph on $N$ sites is navigable if, from every site and toward every
+other site, some neighbor is strictly closer to the destination.
+How much can the natural linear programming (LP) relaxation
+underestimate the number of edges needed for navigation?
+For sites in Euclidean $d$-space we
+prove that the worst integrality gap is
+$(1+o(1))\min\{\ln N,(d/2)\ln\kappa(d)\}$, where $\kappa(d)$ is the
+kissing number and both $d$ and $N$ tend to infinity.
+The same point sets attain this bound for directed edges, undirected
+edges and the neighbors of a designated source. Thus dimension of
+order $\sqrt{\ln N}$ already suffices for the full logarithmic gap.
+At any fixed relative accuracy, integer coordinates of $O(\log N)$
+bits suffice.
+
+Two forms of sharing are essential. We round undirected edges once
+for both endpoints and repair missed halfspace traces locally.
+For the lower bound we place a hard covering instance in the tangent
+spaces of a spherical code. Its directions keep different groups of
+targets apart while their tangent coordinates encode the covering
+constraints. If we bound the fractional optimum of a designated
+source by $w$, the minimum gains a third term, $(d/2)\ln w$, as
+$d,N,w$ tend to infinity. The single-source formula holds even
+when all pairwise distances are distinct.
+\end{abstract}
+
+\section{Introduction}
+
+Greedy routing succeeds on a finite set of sites if every step can make
+strict progress toward the destination. The complete graph has this
+property. To find a sparse graph with the same guarantee, one can ask,
+at each source, which destinations a proposed neighbor would bring
+closer. This gives a set cover problem and a natural fractional lower
+bound on the number of edges. How accurate is that lower bound on
+Euclidean data?
+
+Two estimates suggest different answers. On $N$ sites the general
+set cover bound is about $\ln N$. In dimension $d$, choosing neighbors
+in order of distance needs at most the kissing number $\kap(d)$ per
+source, regardless of $N$. This number can grow exponentially in $d$.
+We show that it is its \emph{logarithm}, multiplied by half the
+dimension, that measures the largest loss from fractional solutions.
+For example, even with $N$ sites available, a dimension
+$d=o(\sqrt{\ln N})$ rules out a gap of order $\ln N$. Conversely,
+$d\ge 5\sqrt{\ln N}$ suffices to realize the full leading term
+$\ln N$ with integer coordinates.
+
+\subsection{Which LPs do we compare?}
+
+Let $P\subset\R^d$ consist of $N\ge2$ distinct sites. For $s,t\in P$,
+$s\ne t$, set
+\[
+ C_s(t)=\{u\in P\setminus\{s\}:\norm{u-t}<\norm{s-t}\}.
+\]
+The destination $t$ belongs to $C_s(t)$. Equal distances give no
+progress. A set of neighbors of $s$ serves all destinations if it
+meets every $C_s(t)$. Imposing this at every source defines a
+\emph{strictly navigable} graph. Repeated progress reaches $t$ because
+the distance strictly decreases on a finite set.
+
+In each version we minimize the sum of the variables, with
+\begin{equation}\label{eq:LP}
+     \sum_{u\in C_s(t)} x_{su}\ge1,\qquad 0\le x_{su}\le1 .
+\end{equation}
+For one designated source impose only its constraints. For the directed
+graph use every source and a separate variable for each arc. For the
+undirected graph identify $x_{su}=x_{us}$ and count each edge once.
+Write $\LP$ for the optimum and $\OPT$ for the minimum with binary
+variables. The gap of the instance is $\OPT/\LP$.
+
+Let $G_1(d,N)$, $G_{\rm dir}(d,N)$ and $G_{\rm und}(d,N)$ denote
+the respective worst gaps on exactly $N$ sites, including the source.
+For one source let $W$ denote its LP optimum and $G_1(d,N;w)$ the
+worst gap under $W\le w$. All logarithms denoted by $\ln$ are natural.
+The kissing number $\kap(d)$ is the maximum size of a set of unit
+vectors in $\R^d$ with pairwise inner products at most $1/2$.
+
+\subsection{Results}
+
+\begin{theorem}[Three covering LPs]\label{thm:main}
+As $\min\{d,N\}\to\infty$, for each $i\in\{1,{\rm dir},{\rm und}\}$,
+\begin{equation}\label{eq:main}
+      G_i(d,N)=(1+o(1))\min\left\{\ln N,\ \frac d2\ln\kap(d)\right\}.
+\end{equation}
+For each fixed $\delta>0$ and all sufficiently large $d,N$, one set
+of $N$ integer sites attains at least $1-\delta$ times the displayed
+minimum for all three LPs, with a specified source for the first.
+Each coordinate uses $O_\delta(\log N)$ bits.
+\end{theorem}
+
+\begin{theorem}[Fractional budget]\label{thm:budget}
+As $\min\{d,N,w\}\to\infty$,
+\begin{equation}\label{eq:budget}
+ G_1(d,N;w)=(1+o(1))\min\left\{\ln N,\ \frac d2\ln\kap(d),\
+                                             \frac d2\ln w\right\}.
+\end{equation}
+The same coordinate bound holds. Taking the supremum over $N$ drops
+the first term. Removing the budget drops the last.
+\end{theorem}
+
+In particular, without a size restriction the worst gap in each
+model is asymptotic to $\tfrac d2\ln\kap(d)$. No assumption about
+convergence of $\ln\kap(d)/d$ is needed. The elementary bounds
+\begin{equation}\label{eq:caps}
+ \tfrac12(4/3)^{(d-1)/2}\le\kap(d)\le3^d
+\end{equation}
+already give quadratic growth. For the upper bound pack disjoint
+open balls of radius $1/2$ inside the ball of radius $3/2$.
+For the lower bound, caps of angular radius $\pi/3$ about a maximal
+code cover the sphere. Project each cap onto its equatorial hyperplane. The surface area
+element is at most twice the projected one and the projected radius
+is $\sqrt3/2$. The full sphere has area at least that of the unit
+$(d-1)$-ball, proving~\eqref{eq:caps} for $d\ge2$.
+
+\newpage
+\subsection{An undirected gap invisible at every source}\label{sec:seven}
+
+There is a reason to study the shared-edge LP separately even though
+the three leading terms agree. For the following seven planar sites,
+in order from $0$ to $6$, no two distances from any one site are equal:
+\[
+     (-10,-2),\ (-8,-6),\ (-7,5),\ (1,-1),\
+                 (8,-1),\ (8,-4),\ (9,0).
+\]
+The two optima at each source coincide. The second row below gives
+feasible neighbors. The destinations in the last row have pairwise
+disjoint candidate sets at the indicated source, certifying the
+matching fractional lower bound.
+\[
+\begin{array}{lccccccc}
+\toprule
+\text{Source}&0&1&2&3&4&5&6\\
+\midrule
+\text{Neighbors}&1,2&0,3&0,3&0,4&3,5,6&1,4&4\\
+\text{Destinations}&1,2&0,5&0,3&1,4&3,5,6&1,4&4\\
+\bottomrule
+\end{array}
+\]
+
+In the undirected problem the singleton constraints force the edges
+$01,02,34,45,46$. Delete the requirements these edges serve and
+discard duplicate rows and supersets. Direct comparison of squared
+distances gives the five remaining rows below. We list one
+representative ordered pair per row.
+\[
+\begin{array}{c|ccccc}
+(s,t)&(1,5)&(3,1)&(3,2)&(2,3)&(5,1)\\
+\hline
+\text{edges}&13,14,15,16&03,13&03,23&23,24,25,26&05,15,25,35
+\end{array}
+\]
+Each additional edge serves at most two rows, so their summed
+constraint requires weight at least $5/2$. The five edges
+$13,03,23,25,15$ each serve consecutive rows in cyclic order.
+Giving them weight $1/2$ attains the bound, and choosing
+$13,23,15$ suffices integrally. Thus the gap is $8/(5+5/2)=16/15$.
+Figure~\ref{fig:five} shows the five shared variables.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+ \begin{scope}[x=.30cm,y=.30cm]
+  \coordinate (p0) at (-10,-2);
+  \coordinate (p1) at (-8,-6);
+  \coordinate (p2) at (-7,5);
+  \coordinate (p3) at (1,-1);
+  \coordinate (p4) at (8,-1);
+  \coordinate (p5) at (8,-4);
+  \coordinate (p6) at (9,0);
+  \foreach \a/\b in {0/1,0/2,3/4,4/5,4/6}
+     \draw[ink,very thick] (p\a)--(p\b);
+  \foreach \a/\b in {1/3,0/3,2/3,2/5,1/5}
+     \draw[rust,thick,dashed] (p\a)--(p\b);
+  \foreach \i/\ang in {0/180,1/250,2/90,3/285,4/0,5/315,6/60}{
+     \fill[ink] (p\i) circle(2.2pt);
+     \node at ([shift={(\ang:.30cm)}]p\i) {$\i$};
+  }
+ \end{scope}
+ \begin{scope}[shift={(7.25,-.15)}]
+  \foreach \i/\ang in {0/90,1/18,2/-54,3/-126,4/162}
+    \coordinate (r\i) at (\ang:1.63);
+  \foreach \i/\j/\e/\ang in {0/1/13/54,1/2/03/-18,2/3/23/-90,3/4/25/-162,4/0/15/126}{
+    \draw[rust,thick,dashed] (r\i)--(r\j);
+    \node[rust] at (\ang:1.73) {$\e$};
+  }
+  \foreach \i/\s/\t in {0/1/5,1/3/1,2/3/2,3/2/3,4/5/1}
+     \node[draw=ink,fill=white,rounded corners=2pt,inner sep=2.4pt]
+         at (r\i) {$(\s,\t)$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Left, the five forced edges (solid) and five edges of
+weight $1/2$ (dashed). Right, the residual requirements. Each
+dashed edge joins the two rows it serves. A fractional cover of
+this odd cycle costs $5/2$, whereas an integral cover costs three.}
+\label{fig:five}
+\end{figure}
+
+\subsection{Background and proof strategy}
+
+Khanna, Padaki and Waingarten~\cite{KPW} and Conway et al.~\cite{CDF}
+studied the sparsest navigable graph problem via set cover and obtained
+logarithmic approximation guarantees. Our question concerns the
+integrality gap of the explicit LP~\eqref{eq:LP} in Euclidean space.
+In particular, a lower bound here constrains analyses that compare
+the output cost with this LP. It leaves open the performance of
+algorithms measured directly against an optimal graph.
+
+\paragraph{Paying once for a shared edge.}
+Translating $s$ to zero and mapping $u$ to $u/\norm u^2$ turns
+the sets $C_s(t)$ into halfspace traces. The strong net theorem of
+Haussler and Welzl~\cite{HW} then gives an $O(d^2)$ gap for one
+source. A sharper shallow-trace count gives the constant. In the
+undirected case, rounding stars independently could charge the
+entire fractional solution twice. In Section~\ref{sec:upper} we
+sample edges globally and charge only the repairs to stars. The
+algorithm uses the LP and the input distances, even when the
+kissing number is unknown.
+
+\paragraph{The obstruction to reversing the reduction.}
+A halfspace hitting instance has separate roles for its points and
+its tests. In navigation every test is also a legal neighbor.
+For example, one target might cover all the others. To prevent this
+shortcut we replicate the tests in groups whose directions are
+separated by more than $60^\circ$. A solution that buys no target
+from a group has to cover all its tests by the original points.
+
+A direct sum of coordinates for separation and for the tests loses
+a constant in the dimension. Section~\ref{sec:blocks} uses the
+same coordinates twice. We split a kissing configuration into blocks.
+Each block selects a copy of a table by its radial direction and
+performs the tests in the tangent space of that direction. The
+number of times a table is used must be controlled separately in
+each block. Section~\ref{sec:finish} assembles the construction at
+the prescribed size and transfers it to both graph problems.
+
+\paragraph{What we use from strong nets.}
+Our companion manuscript~\cite{CXZ} determines sharp asymptotics for
+strong nets of halfspaces and balls. We use its shallow-trace argument
+and the interval construction behind its short-coordinate bound.
+A numerical lower bound for nets alone does not give the structure
+needed here. In Section~\ref{sec:table} we isolate a table with one
+shared input, two private coordinates per component and a bound on
+the total number of queries. Appendix~\ref{sec:proof} gives a
+self-contained proof of this special case. Earlier geometric net
+constructions using products and shared coordinates include those
+of Pach and Tardos~\cite{PT} and Kupavskii, Mustafa and Pach~\cite{KMP}.
+
+\section{Rounding edges and repairing local traces}\label{sec:upper}
+
+Write $F=\LP$ and fix an optimal solution. For each constrained source
+$s$ let $w_s=\sum_{u\ne s}x_{su}\ge1$. We have $\sum_s w_s=F$ in the
+one-source and directed problems, and $\sum_s w_s=2F$ in the undirected
+problem. We use two different greedy algorithms.
+
+First, the greedy set cover algorithm~\cite{Chvatal} gives
+\begin{equation}\label{eq:greedy}
+                 \OPT\le H_{2N}F,\qquad H_j=\sum_{i=1}^j 1/i .
+\end{equation}
+A variable serves at most $2N$ ordered pairs. Choose a variable
+serving the most unmet pairs and split its cost equally among those
+pairs. When $j$ pairs of a given variable remain unmet, each pair
+paid for at that step receives at most $1/j$. Prices on any variable
+therefore sum to at most $H_{2N}$. Multiply~\eqref{eq:LP} by the
+prices and sum.
+
+Second, at $s$ process the sites by nondecreasing distance from $s$,
+choosing each still unserved target as a neighbor. Write $g_s$ for
+the cost. With $s=0$, if $u$ was chosen before $v$, then
+$2u\cdot v\le\norm u^2$ and $\norm u\le\norm v$. The angle is at
+least $60^\circ$, so $g_s\le\kap(d)$. In particular $W\le g_s$ for
+one source. With shared edges an individual $w_s$ can exceed $g_s$.
+Set
+\[
+       A=\max_s\min\{w_s,g_s\},\qquad h=\floor{d/2}.
+\]
+We have $1\le A\le\kap(d)$ and $A=W$ in the one-source case.
+
+\begin{proposition}\label{prop:round}
+For $d\ge4$ all three LPs admit a rounding of cost at most
+\begin{equation}\label{eq:round}
+       F\left((h-1)\ln A+O\bigl(d(1+\ln\ln(4A))\bigr)\right).
+\end{equation}
+For rational input this and~\eqref{eq:greedy} can be attained
+simultaneously in expected polynomial time.
+\end{proposition}
+
+This proves the upper bounds in Theorems~\ref{thm:main}
+and~\ref{thm:budget} once the proposition is established. In the
+geometric estimate replace $A$ by $\kap(d)$ or, with a budget,
+by $\min\{w,\kap(d)\}$. The error divided by $d$ is then of smaller
+order than the corresponding logarithm. If $\ln N$ is the smallest
+term,~\eqref{eq:greedy} suffices.
+
+\subsection{Two sampling estimates}
+
+With source zero, $u$ serves $t$ precisely when
+\begin{equation}\label{eq:sign}
+           \Delta(u,t)=2u\cdot t-\norm u^2>0,
+       \qquad\text{or equivalently}\qquad
+           2(u/\norm u^2)\cdot t>1 .
+\end{equation}
+A \emph{trace} on a list consists of the indices of entries lying in
+a halfspace. Repeated sites have separate indices. We give the
+estimates with their dependence on $d$, following~\cite{CXZ}.
+
+\begin{lemma}\label{lem:traces}
+On a list of $m\ge d+1$ points in $\R^d$ the number of traces of
+size at most $k$, for $d\le k\le m$, is at most
+\[
+                    64^d(m/d)^h(k/d)^{d-h}.
+\]
+\end{lemma}
+\begin{proof}
+The signs of one representative per trace can be made strict by
+translating its boundary. A small perturbation of all entries then
+puts the list in general position.
+
+A hull of $z>d$ entries has at most $2\sum_{i=0}^h\binom zi$ facets.
+Its polar about an interior point is simple with at most $z$ facets.
+Orient the edges by a generic linear objective. At a vertex with $i$
+incoming edges take the $i$ incident facets opposite those edges,
+one per edge. Their intersection with the polytope has the vertex
+as unique minimum, since every incident edge in this face goes up.
+Thus the facets determine the vertex. Count vertices with $i\le h$
+this way and use the reverse objective for the rest.
+
+Every trace has a representative supported by $d$ entries if boundary
+indices may be assigned either sign. Fix the signs and impose the weak
+signed inequalities in the $d+1$ affine coefficients. The cone has
+interior, and the sum of the signed evaluations is strictly positive
+off zero because the sites affinely span. Intersect with the hyperplane
+where that sum is one. The resulting polytope is bounded, and a vertex
+has $d$ independent tight inequalities. General position precludes more.
+
+Following Clarkson and Shor~\cite{CS}, sample entries independently
+with probability $p=d/(2k)$. Each oriented hyperplane under consideration
+has all $d$ contacts retained and no positive entry retained with
+probability at least $p^d(1-p)^k\ge p^d e^{-d}$. The expected number
+of such empty sides is at most
+$2\sum_{i=0}^h\binom mi p^i\le2(emp/h)^h$ by the hull bound, also
+valid for samples of size at most $d$. The last inequality follows
+by weighting the binomial sum with $(h/(mp))^i$, where $h/(mp)\le1$.
+Multiply by $2^d e^d p^{-d}$ to allow for the boundary assignments
+and the sampling probability. Substitution gives the stated bound.
+\end{proof}
+
+\begin{lemma}\label{lem:compress}
+Let $1\le w\le A$, $L\ge\ln(4A)$, $\gamma=1/L$ and
+$m=\ceil{1024(d+1)wL^3}$. For $m$ independent draws from any
+finite distribution in $\R^d$, except with probability at most
+$2e^{-5(d+1)L}$, every halfspace of mass at least $1/w$ contains
+at least $\beta=(1-\gamma)m/w$ draws.
+\end{lemma}
+\begin{proof}
+If the list fails, fix a failing halfspace. An independent second
+list has at least $(1-\gamma/2)m/w$ draws there with probability
+at least $1/2$ by Chebyshev's inequality, since the variance is
+at most the mean and $4w/(\gamma^2m)\le1/2$.
+
+Independently swap the two lists' entries in each of the $m$ pairs
+with probability $1/2$. For a trace witnessing both deviations,
+the total count $u$ is at least $m/(2w)$ and the second count
+exceeds the first by at least $\gamma u/4$. Conditional on the
+pairs this difference is a sum of at most $u$ fair signs, with
+upper tail at most $\exp(-\gamma^2 u/32)$ by the exponential
+moment bound. There are at most
+$\sum_{i=0}^{d+1}\binom{2m}i\le(2em/(d+1))^{d+1}$ traces on the
+pooled list. This follows by inserting the corresponding hyperplanes
+in coefficient space one at a time, counting new regions by the
+arrangement on the hyperplane just inserted. The failure probability
+is at most
+\[
+       2(2em/(d+1))^{d+1}e^{-\gamma^2m/(64w)}
+                 \le2e^{-5(d+1)L},
+\]
+using $\ln(2em/(d+1))\le11L$.
+\end{proof}
+
+\subsection{A single draw sequence for the entire graph}
+
+\begin{proof}[Proof of Proposition~\ref{prop:round}]
+Choose rational parameters
+\[
+   L=2+H_{\ceil A},\quad \gamma=1/L,\qquad
+   B=(h-1)H_{\ceil A}+d(20+3H_{\ceil L}).
+\]
+In particular $L\ge\ln(4A)$ and
+$B\ge(h-1)\ln A+d\ln(2^{20}L^3)$.
+Draw $J=\ceil{FB/(1-\gamma)}$ variables independently with replacement,
+giving variable $e$ probability $x_e/F$. Buy the distinct variables
+drawn. In the undirected case a single draw places the edge at both
+ends. At a source with $w_s>g_s$ add its distance-ordered greedy
+solution at cost less than $w_s$.
+
+At any remaining source put $w=w_s$. The number $Z$ of draws at the
+source has distribution $\mathrm{Bin}(J,w/F)$. Conditional on $Z$, its
+local list consists of independent draws with probabilities $x_{su}/w$.
+Extend a short list independently to the length $m$ of
+Lemma~\ref{lem:compress}, or keep just the first $m$ for the analysis
+of repairs. The resulting list has a distribution independent of $Z$.
+The extra entries used to extend a list have not been bought.
+
+Compute the trace of each requirement on this local list. Its mass
+in the local distribution is at least $1/w$ by~\eqref{eq:LP}.
+If any trace has size less than $\beta$, use the distance-ordered
+solution. The expected cost from this event is bounded by
+$2\cdot3^d e^{-5(d+1)L}<1$. Otherwise group the destinations by
+identical traces. For each trace missed by the first $\min\{Z,m\}$
+entries buy one of its entries. The same entry serves all destinations
+with this trace.
+
+Condition on the unordered list, distinguishing repeated occurrences
+by random labels. Given $Z$, the prefix is a uniform sample without
+replacement. For a trace of size in $[j\beta,(j+1)\beta)$, $j\ge1$,
+the conditional miss probability averaged over $Z$ is at most
+\[
+     \E(1-j\beta/m)^Z
+      =\left(1-\frac{w j\beta}{Fm}\right)^J\le e^{-jB}.
+\]
+When $Z>m$ the actual miss probability is zero. Use
+Lemma~\ref{lem:traces} with $k=\min\{m,\ceil{(j+1)\beta}\}$.
+Since $m/d\le2048wL^3$ and $k\le 2(j+1)m/w$, the expected number
+of repairs on successful lists is at most
+\[
+ (2^{18}L^3)^d w^h \sum_{j\ge1}(j+1)^{d-h}e^{-jB}
+ \le(2^{18}L^3)^d w^h 2^{d+1}e^{-B}
+ \le 2^{1-d}w .
+\]
+Here $j+1\le2^j$ and $2^d e^{-B}<1/2$. The use of $h-1$ in $B$
+leaves a factor $w$ for repairs.
+
+Expected additional cost is at most $2\sum_s w_s\le4F$. The initial
+draws cost at most $J$. These estimates give~\eqref{eq:round}, since
+$F\ge1$, $H_j=\ln j+O(1)$ and $\ln A/(L-1)=O(1)$.
+
+For an algorithm, repeat the experiment until the added cost is at
+most $8F$, which takes at most two trials in expectation by Markov's
+inequality. Return the cheaper of the resulting solution and the one
+in~\eqref{eq:greedy}. The LP is explicit. All distance tests use
+squared distances, and the harmonic sums and sampling probabilities
+have polynomial bit length. Exact draws from a rational distribution
+use an expected polynomial number of random bits by rejection from a
+power of two. Both list lengths are polynomial in $d,N$ since each
+$w_s\le N-1$. Only the input destinations need to be examined.
+\end{proof}
+
+\section{A covering problem with a shared input}\label{sec:table}
+
+We describe the part of the lower bound that supplies the factor
+$\ln n$. A table has labels $i$ and queries $(a,t)\in[n]^2$.
+Write $Q(a,t)$ for the subset of labels returned by a query.
+In $b$ copies of a table we insist on the same first argument $a$
+but allow independent choices $t_1,\ldots,t_b$ of the second.
+The combined query is the disjoint union of the $b$ answers.
+There are only $n^{b+1}$ possible queries. The exponent here will
+determine the coefficient of $\ln N$ in the final result.
+
+\begin{lemma}[Interval tables, specialized from~\cite{CXZ}]\label{lem:table}
+For every $0<\xi<1/4$ there are arbitrarily large integers $K$ and
+an integer $U$ such that, writing
+\[
+ m=K\ceil{(\ln K)^2},\quad M=m^U,\quad \beta=\ln K/K,
+\]
+the following holds for all sufficiently large $k$ and $n=M^k$.
+There is a table on $nk$ labels with the following properties.
+\begin{enumerate}
+\item For every $b\ge1$, every selection of at most $b\beta nk$ labels
+in $b$ copies misses a combined query containing at least
+\begin{equation}\label{eq:heavy}
+                         a_*=(1-\xi)bKUk
+\end{equation}
+labels. The empty selection is allowed.
+\item The test for a label has the form
+\begin{equation}\label{eq:row}
+     i\in Q(a,t)
+       \quad\Longleftrightarrow\quad
+     c_i\cdot X_a+u_i\cdot Y_t>0,\qquad
+     X_a=(1,x_a,x_a^2),\quad Y_t=(y_t,y_t^2).
+\end{equation}
+The rows $(c_i,u_i)$ are distinct, and the second coordinate of every
+$u_i$ is nonzero. Both address lists are injective.
+All entries have magnitude at most one and are dyadic with a common
+denominator at most $n^{O_\xi(1)}$. No comparison is an equality.
+\end{enumerate}
+\end{lemma}
+
+For the rest of the proof choose $K$ sufficiently large in terms of
+$\xi$, in particular so that $\ln K/\ln m\ge1-\xi$.
+We refer to queries with at least $a_*$ labels as heavy.
+Giving every label weight $1/a_*$ covers all heavy queries
+fractionally, at total cost
+\begin{equation}\label{eq:base}
+           f=\frac{bnk}{a_*}=\frac{n}{(1-\xi)KU}.
+\end{equation}
+Consequently the ratio of the required number of labels to this
+explicit fractional cost is at least
+\begin{equation}\label{eq:price}
+     \frac{b\beta nk}{f}=(1-\xi)b\ln n\,\frac{\ln K}{\ln m}.
+\end{equation}
+The geometric challenge is to preserve this ratio when the queries
+become sites that can themselves be bought. We will use two ways
+of doing so. Both produce a \emph{core}, a set of nonzero sites to
+be served from zero. Let $F_0$ denote the cost of the exhibited
+fractional solution on a core, and $I_0$ a lower bound for its
+integer optimum.
+
+\subsection{A direct placement when few extra coordinates suffice}
+\label{sec:direct}
+
+First we give a general transfer. Suppose $p$ rows and nonempty
+queries have distinct integer row vectors $r_i$ and distinct integer
+query vectors $v_e$ in $\Z^l$, with all products $r_i\cdot v_e$
+nonzero and positive exactly on incidences. There is at least one
+query. Write $\tau,\tau^*$ for the minimum integral and fractional
+costs of hitting every query with rows.
+
+\begin{lemma}\label{lem:direct}
+For $p\ge2$ there is an integer core in dimension
+$l+1+16\ceil{\log_4 p}$ with one site per row and $p$ sites per
+query. Its two optima are exactly $\tau,\tau^*$. Input entries of
+$B_0$ bits give coordinates of $O(B_0+\log(l+1))$ bits.
+\end{lemma}
+\begin{proof}
+Write $j_0=\ceil{\log_4 p}$. Choose $p$ vectors $z_j$ in
+$\{-1,1\}^{16j_0}$ with distinct pairs having inner product at most
+$7j_0$. Against any one word the fraction exceeding this is at most
+$e^{-49j_0/32}$ by the exponential moment bound for fair signs.
+Since $4^{j_0}e^{-49j_0/32}<1$, choose successively.
+
+Put $B=1+2\max_i\norm{r_i}_1$, $a_i=(B,r_i)$, $b_e=(0,B^2v_e)$,
+and take $L=4(1+\max_{i,e}\{\norm{a_i}_1,\norm{b_e}_1\})$.
+The row and query sites are
+\[
+                        (a_i,0),\qquad (b_e,Lz_j).
+\]
+Row sites cover all rows, since $\norm{r_i}<B/2$, and serve
+precisely their incident queries by $a_i\cdot b_e=B^2 r_i\cdot v_e$.
+Query sites cannot serve rows. They serve all queries in their own
+group $j$ and none outside it. Indeed their squared norms lie
+between $16j_0L^2$ and $(16j_0+1/16)L^2$, and twice the inner
+product has leading term $32j_0L^2$ within a group and at most
+$14j_0L^2$ across groups, with error less than $L^2/8$.
+All these signs are strict.
+
+A row solution suffices, since even a fractional one has mass at
+least one. Missing any query with the chosen rows forces at least
+one purchase per group. For fractional solutions let $y$ be the
+smallest total weight on query sites in a group. If $y\ge1$ the
+cost is at least $p$. Otherwise every query receives at least
+$1-y$ from the rows. Divide row weights by $1-y$ and cap at one
+to see that the cost is at least $(1-y)\tau^*+py\ge\tau^*$.
+The coordinate bound follows directly from the scales.
+\end{proof}
+
+For the interval tables the $b$ copies of~\eqref{eq:row} have a
+common three-coordinate part and $b$ private pairs, so $l=3+2b$.
+Place the private row pair in its own slot and zeros elsewhere.
+The nonzero second entry distinguishes different copies.
+Clear the two common denominators for rows and queries. With
+$p=bnk$, Lemma~\ref{lem:direct} gives $F_0=f$ and $I_0=b\beta nk$
+in dimension
+\begin{equation}\label{eq:dimdirect}
+                        2b+4+16\ceil{\log_4(bnk)}.
+\end{equation}
+This is efficient when $\ln n=o(d)$. When $\ln n$ is proportional
+to $d$, the last term would consume a positive fraction of the
+dimension.
+
+\section{Using the same dimensions for directions and tests}\label{sec:blocks}
+
+Suppose $D$ coordinates are available, with three reserved for the
+sources introduced later. Given $L_0\le\kap(D)$ with
+$\ln L_0\ge D^{2/3}-1$, we will place $(1-o(1))D/2$ components in
+the remaining $D-3$ coordinates. The number $L$ of groups will
+satisfy $\ln L\sim\ln L_0$. Losing a fixed fraction in either
+estimate would change the leading term.
+
+\subsection{A code with balanced use of each local direction}
+
+Let $t$ be the smallest integer at least $\sqrt D$ of the same parity
+as $D$. Split $D-6$ coordinates into $t$ blocks of sizes $2r_\ell+1$,
+where the positive integers $r_\ell$ differ by at most one. Put
+\[
+    b=\sum_{\ell=1}^t r_\ell=(D-6-t)/2,\qquad
+    H=D^{40\ceil{\sqrt D}},\qquad q=D^{15\ceil{\sqrt D}} .
+\]
+
+\begin{lemma}\label{lem:code}
+For all sufficiently large $D$ there exist $L$ unit vectors
+$z_\nu=(R_\ell e_\ell(\nu))_{\ell=1}^t$ in these blocks with
+\begin{align}
+ \ln L_0-O(\sqrt D\ln D)&\le\ln L\le\ln L_0,\label{eq:loss}\\
+ R_\ell>D^{-6},\qquad \norm{e_\ell(\nu)}&=1,\qquad
+ z_\nu\cdot z_\mu\le\tfrac12-\tfrac1{5D}\quad(\nu\ne\mu).
+ \label{eq:code}
+\end{align}
+In each block the number $H_\ell$ of distinct local directions lies
+in $[H,H+q]$. Each is used at most $L/H+1$ times and any two
+different ones have distance at least $\zeta=D^{-10}/H$.
+\end{lemma}
+
+\begin{proof}
+Start with $L_0$ unit vectors attaining separation at least $60^\circ$.
+For at least a $1/D$ fraction, the same coordinate has absolute
+value at least $D^{-1/2}$. Move it to the first position.
+Partition the first six coordinates into boxes of side $D^{-4}$
+and retain a largest class. The loss is a polynomial factor.
+For two survivors $(u,v),(u',v')$, $u,u'\in\R^6$, put
+$a=\norm u^2\ge1/D$. Then
+\[
+ v\cdot v'\le1/2-a+O(D^{-4}),\qquad
+ \norm v\norm{v'}=1-a+O(D^{-4}).
+\]
+For the second estimate, $\norm{v-v'}^2\ge1-O(D^{-8})$ and the
+squared lengths differ by $O(D^{-4})$, so both lengths exceed
+$1/3$. Subtraction gives
+$\norm v\norm{v'}/2-v\cdot v'\ge1/(3D)$.
+After normalizing $v$ we have gained a strict angular margin,
+even for pairs that were originally tangent.
+
+Round the remaining coordinates to multiples of $D^{-5}$, changing
+one entry of any zero block to $D^{-5}$. This moves each vector by
+at most $2\sqrt D\,D^{-5}$. Each squared block length is now a
+multiple of $D^{-10}$ below two. Group by the entire tuple of squared
+lengths and retain a largest class. This loses a factor at most
+$(2D^{10}+1)^t$, giving~\eqref{eq:loss}. Normalize the whole
+vector. The resulting common block lengths $R_\ell$ exceed $D^{-6}$,
+and pairwise inner products are at most $1/2-1/(4D)$. Two distinct
+unit directions in one block are at least $D^{-6}$ apart by the grid
+spacing before normalization. Their number is at most
+$(3D^5)^{2r_\ell+1}\le q$.
+
+A direction repeated $c$ times in a block is split into
+$\ceil{Hc/L}$ classes of sizes differing by at most one.
+Since $\ln L\ge D^{2/3}-O(\sqrt D\ln D)$, eventually $H<L$.
+All classes are nonempty, each has size at most $L/H+1$, and
+summing ceilings gives $H\le H_\ell\le H+q$. Do this separately
+in every block, keeping all $L$ indices. For each old direction
+with several classes place the new directions at equal angular
+spacings along a great-circle arc of length $D^{-8}$ starting at
+the old direction. There are at most $H$ classes along one arc,
+so distinct directions are now separated by at least $\zeta$.
+The displacement of the whole vector is at most $D^{-8}$ because
+$\sum_\ell R_\ell^2=1$. This gives~\eqref{eq:code}.
+\end{proof}
+
+\subsection{Why the multiplicities matter}
+
+Block $\ell$ contains $r_\ell$ components. For each local direction
+in this block, install one table per component. A group $\nu$ uses
+the tables at directions $e_\ell(\nu)$, hence $b$ tables in total.
+For that group create one site per heavy combined query in the
+active tables. A label site is created only once, however many
+groups use its table. Figure~\ref{fig:groups} illustrates the
+incidence pattern.
+
+\newpage
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \node[ink] at (0,2.35) {Block 1};
+ \node[ink] at (4.5,2.35) {Target groups};
+ \node[ink] at (9,2.35) {Block 2};
+ \foreach \i/\j in {1/1,2/1,3/2,4/3,5/3,6/4}
+   \draw[sea,thick] (.95,{2.5-\j})--(4,{2.1-.6*\i});
+ \foreach \i/\j in {1/1,2/2,3/1,4/2,5/3,6/3}
+   \draw[rust,thick] (5,{2.1-.6*\i})--(8.05,{2-\j});
+ \foreach \i/\x in {1/A_1,2/A_2,3/B,4/C}
+   \node[draw=sea,fill=sea!5,rounded corners=2pt,minimum width=1.9cm,minimum height=.56cm]
+        at (0,{2.5-\i}) {$\x$};
+ \foreach \i/\x in {1/P,2/Q,3/R}
+   \node[draw=rust,fill=rust!5,rounded corners=2pt,minimum width=1.9cm,minimum height=.56cm]
+        at (9,{2-\i}) {$\x$};
+ \foreach \i in {1,...,6}
+   \node[draw=ink,rounded corners=2pt,minimum width=1cm,minimum height=.41cm]
+       at (4.5,{2.1-.6*\i}) {$\i$};
+\end{tikzpicture}
+\caption{For $L=6$ and $H=3$, an original direction $A$ used by
+three groups splits into $A_1,A_2$. Each box holds one table for
+each component of its block. A group reads one box per block.
+A label in $A_1$ can serve queries in groups 1 and 2 only.}
+\label{fig:groups}
+\end{figure}
+
+It suffices to realize the following comparisons from source zero.
+\begin{enumerate}
+\item Every label serves all labels. No query serves a label.
+\item A label serves a query exactly when its table is active there
+and that query returns the label.
+\item A query cannot serve any query in another group.
+\end{enumerate}
+There is no restriction on service within a query group. Give each
+label weight $1/a_*$. The cost is
+\begin{equation}\label{eq:cost}
+        F_0=f\,\frac{\sum_\ell r_\ell H_\ell}{b}
+                    \ \in [Hf,(H+q)f].
+\end{equation}
+It exceeds one for large $k$, so this serves label targets as well.
+
+Suppose a solution chooses $p'$ labels and $j'$ queries.
+At least $L-j'$ groups have no chosen query. In each such group the
+active tables must contain more than $b\beta nk$ chosen labels,
+by Lemma~\ref{lem:table}. Each label can contribute to this count
+at most $L/H+1$ times. Thus
+\begin{equation}\label{eq:charge}
+ (L/H+1)p'\ge(L-j')b\beta nk,\qquad
+ p'+j'\ge I_0:=\min\left\{L,\frac{Hb\beta nk}{1+H/L}\right\}.
+\end{equation}
+The count uses only the marginal multiplicities in each block.
+No independence between the directions of distinct blocks is needed.
+
+\subsection{Placing the sites}\label{sec:placement}
+
+Fix an isometry $T_e:\R^{2r_\ell}\to e^\perp$ for each unit direction
+$e$ in block $\ell$. The tangent coordinates come in pairs. For a
+label $i$ in component $j$ of that block, let $\widehat u_{i,j}$
+put $u_i$ in the $j$th pair, with all other entries zero.
+Given a query, write $V_\ell$ for the list of its $r_\ell$ pairs $Y_{t_j}$.
+
+Choose $C\ge2$, a power of $n$ with exponent depending only on
+$\xi$, so that every nonzero entry, comparison in~\eqref{eq:row},
+and nonzero coordinate difference within either list of addresses or
+the list of rows has absolute value at least $1/C$.
+This is possible by the common denominator. Put
+\[
+ \rho=D^{-12},\qquad \eta=D^{-40}H^{-4}C^{-2},
+              \qquad B=D^{120}H^{12}C^{10}.
+\]
+With $e_0=(1,0,0)$ in the common coordinates, use the sites
+\begin{align}
+ P_{i,j,e}
+  &=\bigl(\rho^{-1}(-e_0+\eta^2c_i),\
+          0,\ldots,e/R_\ell+\eta T_e\widehat u_{i,j},\ldots,0\bigr),
+     \label{eq:psite}\\
+ Q_{\nu,a,\mathbf t}
+  &=B\bigl(\rho X_a,\
+        (R_\ell e_\ell(\nu)+\eta T_{e_\ell(\nu)}V_\ell)_{\ell=1}^t\bigr).
+     \label{eq:qsite}
+\end{align}
+The index $j$ here identifies both its block and the slot within it.
+The total dimension is $3+\sum_\ell(2r_\ell+1)=D-3$.
+
+The leading common coordinate contributes $-1$ to $P\cdot Q/B$.
+If $e=e_\ell(\nu)$, the radial product cancels it and both mixed
+terms vanish by orthogonality. What remains is exactly
+\begin{equation}\label{eq:cancel}
+              P\cdot Q/B=\eta^2(c_i\cdot X_a+u_i\cdot Y_{t_j}).
+\end{equation}
+We have $\norm P^2<2/\rho^2$ and
+$2B\eta^2/C>2/\rho^2$. Thus the sign of~\eqref{eq:sign} agrees
+with the table. If $e'=e_\ell(\nu)\ne e$, the radial product gives
+$-1+e\cdot e'\le-\zeta^2/2$. The error is at most
+\[
+       3\eta^2+\eta(D^6\sqrt D+2)+2\eta^2\sqrt D<\zeta^2/4
+\]
+by $\norm{V_\ell}\le\sqrt D$. This excludes inactive labels.
+
+For the remaining comparisons, $\rho P$ lies within $1/10$ of
+$(-e_0,0)$ for large $D$. Thus all label sites serve each other.
+Also $\norm Q\ge B$ by orthogonality, so no query serves a label.
+The distance from $Q/B$ to $(0,z_\nu)$ is at most
+$2\rho+\eta\sqrt D=o(1/D)$. By~\eqref{eq:code}, for different groups
+$Q\cdot Q'/B^2\le1/2-1/(6D)$, excluding service in both directions.
+
+\paragraph{Integer realization.}
+All required comparisons have absolute margin greater than one at
+the displayed scale, and all norms are at most $2B$. Suppose
+$\ln n=O(D)$, as will hold below. Distances between distinct sites
+are at least $2^{-O_\xi(D)}$. For labels in different blocks this
+follows from their nonzero radial entries. Different directions
+in one block give distance at least $\zeta/R_\ell-4\eta$.
+For a fixed direction, different components have a nonzero private
+quadratic coordinate, and distinct rows in one component are
+separated by their common or private entries. These distances are at
+least $\min\{\eta,\eta^2/\rho\}/C$. For queries use angular separation
+or, within a group, the distinct addresses giving distance at least
+$B\min\{\rho,\eta\}/C$. Norms distinguish the two types.
+
+Moving each site by at most $\epsilon$ changes $\Delta$ by at most
+$12B\epsilon+3\epsilon^2$. Since $\ln B=O_\xi(D)$, rounding every
+coordinate to a common grid of mesh $2^{-c_\xi D}$ for sufficiently
+large $c_\xi$ preserves distinctness and every required comparison.
+Clearing the denominator gives integer sites of $O_\xi(D)$ bits per
+coordinate. This argument places no arithmetic restriction on the
+starting kissing configuration.
+
+\section{The prescribed dimension, size and budget}\label{sec:finish}
+
+We now choose the effective dimension and the table size.
+After constructing one core we will keep it fixed and use the
+remaining sites as sources. This will also explain why a large
+one-source gap can persist for the entire undirected graph.
+
+\subsection{Fitting the core}
+
+Take $w=\infty$ for Theorem~\ref{thm:main}, using $1/\ln w=0$
+in that case. Otherwise assume $\min\{d,N,w\}\to\infty$.
+Write
+\begin{equation}\label{eq:effective}
+ T=\ln N,\qquad
+ D=\min\left\{d,\ceil{\max\{5\sqrt T,2T/\ln w\}}\right\},\qquad
+ a=\min\{\ln\kap(D),\ln w,2T/D\}.
+\end{equation}
+Then $D\to\infty$, $D=o(T)$ and $a\to\infty$. In fact
+\begin{equation}\label{eq:target}
+       Da/2=\min\{(d/2)\ln\kap(d),(d/2)\ln w,\ln N\}
+\end{equation}
+for large parameters. This is immediate if $D=d$. If $D<d$ then
+$D\ge5\sqrt T$, so $D\ln\kap(D)/2\ge T$ by~\eqref{eq:caps},
+since $25\ln(4/3)/4>1$. Also $D\ln w/2\ge T$ and the kissing
+number is nondecreasing in dimension.
+
+For fixed $\xi$ and the table parameters chosen after
+Lemma~\ref{lem:table}, we construct a core on $N_0$ sites in $D-3$
+dimensions with
+\begin{align}
+     F_0&\to\infty,\qquad F_0\le w/2,\qquad
+                      \ln N_0\le T-3D, \label{eq:fit}\\
+     I_0/F_0&\ge \bigl((1-\xi)^2-o(1)\bigr)Da/2 .
+                          \label{eq:core}
+\end{align}
+The $o(1)$ here and below is for fixed precision parameters.
+
+\paragraph{When $a\ge D^{2/3}$.}
+Apply Lemma~\ref{lem:code} with $L_0=\floor{e^a}$. Let $n=M^k$
+be the largest power of $M$ at most $L/(HD^4)$. Thus
+\[
+ a-O(\sqrt D\ln D)-\ln M\le\ln n
+       \le a-\ln H-4\ln D,\qquad \ln n\sim a .
+\]
+In particular $\ln n=O(D)$ and the loss from balancing the code
+is negligible. Use the core of Section~\ref{sec:blocks}. Since
+$b,k=O(D)$ and $Hn\le L/D^4$, the second term is the minimum
+in~\eqref{eq:charge}. By~\eqref{eq:cost},
+\[
+  F_0\le\frac{(1+q/H)L}{D^4(1-\xi)KU},\qquad
+  \frac{I_0}{F_0}\ge
+       \frac{(1-\xi)b\ln n}{(1+H/L)(1+q/H)}\,\frac{\ln K}{\ln m}.
+\]
+Here $F_0\ge Hf\to\infty$, $L\le w$, $H/L+q/H=o(1)$ and
+$b\sim D/2$. This proves the cost claims. Finally
+\[
+              N_0\le (H+q)bnk+L n^{b+1}.
+\]
+The first term has logarithm $O(D)$. The second has logarithm
+at most $a+(D/2)(a-\ln H)\le T-\Omega(D^{3/2}\ln D)$.
+This gives the required size.
+
+\paragraph{When $a<D^{2/3}$.}
+Choose $n=M^k$ maximal subject to $n\le e^{a-10}$ and put
+\[
+                    b=\floor{(D-100(a+\ln D+1))/2}.
+\]
+Again $\ln n\sim a$ and $b\sim D/2$. Use the direct placement in
+Section~\ref{sec:direct}. Since $k\le D$ for large $D$,
+$\ln(bnk)\le a+2\ln D$. Thus~\eqref{eq:dimdirect} is at most
+$D-3$. Its coordinates have $O_\xi(\ln n+\ln D)$ bits.
+The fractional cost $f$ diverges and is at most $w/2$.
+Equation~\eqref{eq:price} gives~\eqref{eq:core}. The number of sites
+is at most $bnk(1+n^{b+1})$. Its logarithm is bounded by
+\[
+         \ln 2+a+2\ln D+(D/2)(a-10)\le T-4D
+\]
+for large $D$. This proves~\eqref{eq:fit} in the second regime.
+
+\subsection{Many sources with the same comparisons}
+
+\begin{lemma}\label{lem:sources}
+Suppose an integer core in $\R^{D-3}$ satisfies the required strict
+comparisons from zero with integral lower bound $I_0$ and feasible
+fractional cost $F_0$. If $s=N-N_0\ge3^D N_0$, there are $N$ sites
+in $\R^D$ such that
+\[
+ \begin{array}{lcc}
+   \toprule
+       &\OPT\ \text{at least}&\LP\ \text{at most}\\
+   \midrule
+   \text{One of the new sources}& I_0&F_0+27\\
+   \text{Directed graph}&sI_0&s(F_0+28)\\
+   \text{Undirected graph}&sI_0&s(F_0+28)\\
+   \bottomrule
+ \end{array}
+\]
+The extra bit cost per coordinate is $O(\log N)$.
+\end{lemma}
+\begin{proof}
+Use the last three coordinates for $s$ distinct integer vectors of
+one common norm $r_0$, with entries in $\{1,\ldots,3s\}$. Such a
+class exists by counting squared norms, since $(3s)^3$ vectors
+have at most $27s^2$ different squared norms. Use these as the
+new sources, and scale the core by $6s$. The original reference
+point zero is not included.
+
+For any new source $z$ and integer core sites $u,v$ the progress
+toward $6sv$ made by going to $6su$ is measured by
+\begin{equation}\label{eq:orth}
+        \norm{z-6sv}^2-\norm{6su-6sv}^2
+                      =r_0^2+36s^2\Delta(u,v).
+\end{equation}
+Since $r_0^2\le27s^2$ and the required signs have integer margin
+at least one, every required comparison persists. Two new sources
+are exactly equidistant from each core target. Strict progress
+therefore forces each new source to use at least $I_0$ core edges.
+These edges are distinct across sources even in the undirected graph.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[ink!50] (-2.65,0)--(5.45,0);
+  \draw[ink!50] (0,-1.63)--(0,1.78);
+  \draw[sea!55] (0,0) circle(1.26cm);
+  \foreach \a in {52,155,224,307}
+     \fill[sea] (\a:1.26) circle(2pt);
+  \foreach \x in {2.15,3.4,4.75} \fill[rust] (\x,0) circle(2.4pt);
+  \draw[sea,densely dashed,thick] (52:1.26)--(4.75,0)--(307:1.26);
+  \fill[white,draw=ink] (0,0) circle(2pt);
+  \node[below left] at (0,0) {$0$};
+  \node[left,sea] at (-1.41,0.38) {sources};
+  \node[above left,sea] at (52:1.26) {$z$};
+  \node[below left,sea] at (307:1.26) {$z'$};
+  \node[below,rust] at (4.75,-.06) {$6sv$};
+  \node[above,rust] at (3.35,.82) {core targets};
+\end{tikzpicture}
+\caption{Schematic projection of the two orthogonal subspaces.
+The source sphere is centered at the omitted origin. All sources
+have the same distance to a fixed core target, so no source is a
+useful first step from another one toward that target.}
+\label{fig:sources}
+\end{figure}
+
+For the other direction, give each new source the core's fractional
+cover and use the distance-ordered greedy algorithm among new
+sources at cost at most $\kap(3)\le27$. Each core site as a source
+can serve the entire set with at most $3^D$ arcs. Thus the directed
+fractional cost is at most $s(F_0+27)+3^DN_0$. Taking the maximum
+of the two arc weights on each unordered pair gives a feasible
+undirected solution of no greater cost. The coordinates have gained
+only the bits for scaling and for the new sources.
+\end{proof}
+
+By~\eqref{eq:fit} the lemma applies, and $F_0+27\le w$ for large
+parameters whenever there is a budget. Since $F_0\to\infty$, all
+three ratios are at least $(1-o(1))I_0/F_0$. By~\eqref{eq:target}
+and~\eqref{eq:core}, taking $\xi$ arbitrarily small gives the two
+theorems. Pad with zeros if $D<d$. The cost in bits is
+$O_\xi(D+\ln N)=O_\xi(\ln N)$. To remove the restriction on $N$,
+the geometric upper bound holds for every $N$, and one may choose
+$\ln N\ge d\ln\kap(d)$ in the construction.
+
+\subsection{Distinct distances for one source}
+
+\begin{corollary}\label{cor:distinct}
+The single-source estimates in Theorems~\ref{thm:main}
+and~\ref{thm:budget}, including the bit bounds, still hold if all
+$\binom N2$ distances between distinct sites must be different.
+\end{corollary}
+\begin{proof}
+Take the integer core in $\R^{D-3}$, retaining zero as the designated
+source. In one unused coordinate place the remaining $N-N_0-1$
+sites at consecutive positive integers starting at $N$, with all
+other coordinates zero. For each such site $u$ and each core target
+$v$, $\Delta(u,v)=-\norm u^2<0$. The first new site serves the whole
+added set, including itself, with strict progress. The integer lower
+bound is still $I_0$ and the fractional cost is at most $F_0+1$.
+
+Number the resulting sites $0,\ldots,N-1$, starting with the source.
+Multiply all coordinates by $4N^3$ and give site $i$ the additional
+coordinate $b_i=2N^2i+i^2$ on another unused axis. Every squared
+distance is now its old integer value times $(4N^3)^2$, plus a
+nonnegative remainder $(b_j-b_i)^2<(4N^3)^2$. Thus all previously
+strict comparisons persist. For $j>i$, the quotient and remainder
+of $b_j-b_i$ on division by $2N^2$ give $j-i$ and $j^2-i^2$,
+which determine the pair. This makes all distances distinct at a
+cost of $O(\log N)$ additional bits per coordinate.
+\end{proof}
+
+\section{Further questions}
+
+The undirected rounding pays locally for a small fraction of its
+edges. Can one obtain the same leading term by a deterministic
+polynomial-time rounding? Another question is whether stronger
+relaxations still have a gap of order $\ln N$ in dimension
+$O(\sqrt{\ln N})$.
+
+The equal distances in~\eqref{eq:orth} matter. Under perturbation
+one source may become a useful neighbor for many core targets at
+once. Does the conclusion of Corollary~\ref{cor:distinct} extend to
+both full-graph gaps in Theorem~\ref{thm:main}?
+
+\appendix
+\section{Proof of the interval-table lemma}\label{sec:proof}
+
+We give the argument for Lemma~\ref{lem:table} in the fully occupied
+case of the short-coordinate construction of~\cite{CXZ}. The reason
+for keeping track of the input address is specific to our use of the
+lemma. A separate large query in every component would allow $n^{2b}$
+possibilities. That would change the size bound precisely in the regime
+where the gap approaches $\ln N$.
+
+\subsection{Words, labels and allowable paths}
+
+Use $k$ words of $U$ base-$m$ digits each, least significant digits
+and words first. An address is a string of $d'=Uk$ digits. A query
+starts at address $a$ and changes one digit at a time to the
+corresponding digit of $t$. At each step the position consists of
+the lower output digits already written and the higher input digits
+still to be read. Freeing the current digit gives a line of $m$
+positions.
+
+At the beginning of each word, place a fresh label at every position.
+Keep the other words fixed for the next $U$ steps. Within this small
+table a label is named by its initial word $h$. At each step, a fixed
+permutation $\pi$ on each line routes its labels from entries $z$ to
+exits $\pi(z)$. Write $v(h)$ for the final word of label $h$. At a
+word boundary discard the labels and begin the next word at the
+current positions. There are $nk$ labels, one per position per word.
+
+The permutations used are identities and suffix rotations
+\[
+   \pi_j(z)=
+   \begin{cases}
+      z & z<j,\\
+      m-1 & z=j,\\
+      z-1 & z>j
+   \end{cases}
+           \qquad (0\le j<m).
+\]
+On the line visited by the query, with input digit $x$ and requested
+output digit $y$, return precisely the labels at entries $z$ satisfying
+\begin{equation}\label{eq:gate}
+       z>x\qquad\text{and}\qquad
+       \bigl(\pi(z)=y\ \text{or}\ \min\{\pi(z),y\}\ge z\bigr).
+\end{equation}
+Each returned label
+has this step as the highest digit of its word differing from the
+input word. Contributions are therefore disjoint. An identity
+returns the interval $(x,y]$, empty if $y\le x$. Choosing $y=\pi(x)$
+always returns nothing. Indeed equality of outputs is impossible
+for $z>x$, and either $z>j$ gives $\pi_j(z)<z$, or $z\le j$ gives
+$\pi_j(x)=x<z$.
+
+Fix an arbitrary set $S$ of purchased labels. Call these labels
+blocked and the others good. A path on an identity line may move
+between good entries $z,y$ if $(z,y]$ contains no blocked labels.
+Its gain is $(y-z)_+=\max\{y-z,0\}$. It may always follow its own
+label for zero gain, including when blocked. On lines designated
+for mixing, only this last move is permitted. Thus every allowed
+path gives one query avoiding $S$, and its total gain counts the
+labels returned.
+
+Initialize a score at every address. At an exit set the new score to
+the maximum incoming score plus the corresponding gain, over allowed
+moves to that exit. Scores never decrease along labels. At renewal
+the new label inherits the score at its position, whether or not the
+old label was blocked. Define
+\[
+ F_S(a)=\max\{|Q(a,t)|:Q(a,t)\cap S=\varnothing\}.
+\]
+We shall construct one table satisfying, for every $S$,
+\begin{equation}\label{eq:goal}
+    \sum_a F_S(a)\ \ge\
+      nd'K\left(2-\frac{|S|}{\beta nk}-\xi\right).
+\end{equation}
+Indeed, apply this to the purchased labels in each of the $b$ copies.
+If at most $b\beta nk$ labels were purchased in all, the sum of the
+$b$ maxima averaged over the common $a$ is at least $(1-\xi)bd'K$.
+Choose such an $a$ and take a maximizing output separately in each
+copy. This gives~\eqref{eq:heavy}.
+
+\subsection{Identity steps with independent input states}
+\label{sec:local}
+
+Fix a block of $l$ digits within a word, with the outside digits
+fixed. Suppose the $m^l$ initial labels are independently good with
+probability $p$, and have arbitrary deterministic starting scores.
+All permutations here are identities. Given any $\varepsilon>0$,
+we claim that the expected total gain divided by $lm^l$ is at least
+\begin{equation}\label{eq:local}
+      \Phi(p)-\varepsilon K,\qquad
+      \Phi(p)=K\left(2-\frac{1-p}{\beta}\right),
+\end{equation}
+for sufficiently large $K$ and then sufficiently large $l$, uniformly
+in the initial scores and $p$. Blocked scores stay unchanged.
+
+Write $x=(1-p)/\beta$. For $x\ge2$ nondecrease suffices. Otherwise
+$p>0$. At each line the incoming pairs of status and score are
+independent across entries, since preceding steps used disjoint
+sets of positions indexed by the still unread digit. Let $D_z(t)$
+denote the incoming tail probability of a score at least $t$ given
+that entry $z$ is good, and $D'_y(t)$ the corresponding outgoing tail.
+Set $e_0=1/(100m^4)$ and $H(v)=\min\{v/e_0,1\}$.
+
+\paragraph{Amplifying the tails.}
+Fix $0<\sigma<1/10$ and let
+\[
+ J=\floor{\sigma K},\qquad M_0=\floor{(1-\sigma)(2-x)K}.
+\]
+If $M_0<J$, the desired gain before error is $O(\sigma K)$ and we
+use nondecrease. Otherwise take the $J$ cyclic predecessors
+$z=(y-j)\bmod m$ with $M_0-J<j\le M_0$. Let $r_{zy}=j$ when
+$j\le y$ and zero otherwise. We show that
+\begin{equation}\label{eq:amp}
+          H(D'_y(t))\ge \frac1J\sum_z H(D_z(t-r_{zy})).
+\end{equation}
+Condition on a good $y$. In the nonwrapping case require every
+entry from $z$ through $y$ good and the score at $z$ at least
+$t-j$. In the wrapping case we only need a good $z$ of score at
+least $t$, since the move to $y$ is downward. With
+$v_z=D_z(t-r_{zy})$ the sufficient event has probability
+$p^{\max\{1,r_{zy}\}}v_z$. Uniformly for $0\le x\le2$,
+\[
+  p^{M_0}\ge\exp(-M_0 x\beta-O(M_0\beta^2))
+                \ge K^{-1+\sigma-o(1)}\ge2/J
+\]
+for large $K$, using $x(2-x)\le1$.
+
+Let $Z$ count these events and put $\bar v=J^{-1}\sum_z v_z$.
+Then $\mu=\E Z\ge2\bar v$. The intervals may overlap. However,
+their joint event requires both predecessor scores, so each pair
+has probability at most $v_zv_{z'}$ by independence of the two
+incoming pairs, also conditional on goodness at $y$. Consequently
+$\E Z^2\le\mu+J^2\bar v^2$. For $\bar v>0$,
+\[
+ D'_y(t)\ge\Pr(Z>0)\ge\frac{\mu^2}{\mu+J^2\bar v^2}
+       \ge\frac{2\bar v}{1+J^2\bar v/2}\ge\min\{\bar v,e_0\}.
+\]
+The last step uses $J^2e_0\le2$. Concavity of $H$ proves
+\eqref{eq:amp}, also immediate for $\bar v=0$.
+
+\paragraph{From tails to mean gains.}
+For a tail function $D$ with bounded support of the underlying
+score put $\mathcal I(D)=\int_{\R}(D(t)-\ind_{\{t\le0\}})\,dt$.
+This is its mean, and translating by a gain $r$ adds $r$.
+After $i$ levels let $A_i,B_i$ be the averages over positions of
+$\mathcal I(D)$ and $\mathcal I(H(D))$. Initially $A_0=B_0$.
+Each cyclic shift permutes the positions, with average gain
+$j(1-j/m)$ for shift $j$. Thus integrating~\eqref{eq:amp} gives
+\[
+               B_{i+1}\ge B_i+g,\qquad
+        g=(M_0-J)(1-2K/m).
+\]
+To transfer this gain to $A_i$, fix $z\ne y$. When $y$ is good but
+below threshold, a good $z$ above threshold suffices if all other
+entries are good. Hence
+\[
+         D'_y\ge D_y+(1-D_y)p^{m-1}D_z .
+\]
+The average of $(1-D_y)D_z$ over distinct ordered pairs is at least
+the average of $D_y(1-D_y)$, by adding the two orders and using
+$(D_y-D_z)^2\ge0$. Also $v(1-v)\ge e_0(H(v)-v)$ on $[0,1]$.
+Integration gives, for $\gamma=e_0p^{m-1}$,
+\[
+ A_{i+1}\ge(1-\gamma)A_i+\gamma B_i,\qquad
+ A_l-A_0\ge g\left(l-\frac{1-(1-\gamma)^l}{\gamma}\right).
+\]
+The actual mean gain per position per step is $p(A_l-A_0)/l$.
+Take $\sigma$ small, then $K$ large so that $p\ge1-2\beta$ is close
+to one and $K/m$ is small. Finally take $l$ large, using the positive
+lower bound for $\gamma$ at fixed $K$. This proves~\eqref{eq:local}.
+
+\subsection{Mixing arbitrary input states}
+
+We now remove the independence assumption on the initial good set.
+Use segments of $W_0$ consecutive digits, where $W_0$ is a large
+multiple of $l$. Fixing the outside address in a segment gives a
+group of $m^{W_0}$ positions. Within the group each successive
+batch of $l$ digits partitions the positions into blocks of $m^l$
+entries. Independently for each block, use only identity steps with
+probability $1-\omega$. With probability $\omega$ designate the
+block for mixing, using independent uniform choices of the suffix
+rotation index on every line. At a batch boundary the positions
+are simply regrouped by the next $l$ digits.
+
+Fix the entire state at the start of a segment. For any later block
+the incoming status--score pairs at its entries are independent
+over the preceding random choices within this segment. Distinct
+entries differ in a digit of this unread block, so all earlier
+blocks contributing to the two entries are disjoint, including
+their mixing coins. This independence is asserted conditional on
+the segment start. The individual incoming probabilities of goodness
+can vary.
+
+\paragraph{Uniformity in the scores.}
+On $s_0=m^j$ positions in $j$ steps, for fixed statuses and switches,
+the total gain is convex in all initial scores. Indeed the increment
+on a label ending at position $y$, with initial label index $i(y)$,
+is a maximum of expressions
+\[
+          f_z-f_{i(y)}+\text{gain along a path from $z$ to $y$}.
+\]
+Following the label gives zero. Sort all the initial scores and
+shorten consecutive gaps above $mj$ to $mj$. This cannot increase
+any increment. A changed positive difference can only shrink, and
+a changed negative difference remains at most $-mj$, which no
+path gain can overcome. After shifting the minimum to zero, the
+clipped gain is between zero and $mj s_0^2$ in total.
+
+At the entrance to an identity block, condition on the status
+vector. By independence, the conditional mean starting score at
+each good entry depends only on that entry being good. Jensen's
+inequality bounds the expected gain below by the gain with these
+deterministic means. Blocked scores have zero effect and zero gain,
+so we can prescribe one vector of potential good scores before
+revealing the states, using arbitrary values for impossible good
+states. Clip this vector as above. Write $s_0=m^l$. If each of
+the incoming probabilities differs by at most $\nu$ from their
+mean $\bar p$, couple the independent indicators to independent
+ones of common mean $\bar p$. The probability of any discrepancy
+is at most $s_0\nu$. Thus the expected gain per position per step
+is bounded below by
+\[
+              \Phi(\bar p)-\varepsilon K-m s_0^2\nu
+\]
+for an identity block. The mixing alternative loses at most
+$2\omega K$ more, since $\Phi\le2K$.
+
+\paragraph{Variation within blocks.}
+In a block let $P_{zy}$ be the probability that the label entering
+at $z$ finishes at $y$. This matrix is doubly stochastic. For the
+output word $y_*$ with every digit $m-1$,
+\[
+                        P_{zy_*}\ge\eta=\omega m^{-l}
+                         \qquad\text{for every }z .
+\]
+In a mixing block one can rotate the current digit to the end at
+every step. If $p_z$ are the incoming probabilities of goodness,
+the outgoing probabilities are $p'_y=\sum_z P_{zy}p_z$. Therefore
+\begin{equation}\label{eq:mix}
+ \sum_z p_z^2-\sum_y(p'_y)^2
+    =\sum_{z,y}P_{zy}(p_z-p'_y)^2
+    \ge\eta\sum_z(p_z-\bar p)^2 .
+\end{equation}
+For the inequality keep the one column $y_*$ and minimize squared
+deviation at the mean. Sum over all blocks of the group. Successive
+batch sums telescope and the initial sum is at most $m^{W_0}$. The
+fraction of blocks with any $|p_z-\bar p|>\nu$ is at most
+$s_0l/(\eta W_0\nu^2)$.
+
+Choose the local tolerance $\varepsilon$ small, then $K,l$ as in
+Section~\ref{sec:local}, then $\omega,\nu$ small and $W_0$ large.
+Use zero gain on the exceptional blocks. The mean of $\bar p$
+over blocks is exactly the initial good fraction $p_0$ of the group,
+because labels are permuted. Since $\Phi$ is affine, the expected
+gain per position per step in the group is at least
+\begin{equation}\label{eq:segment}
+                          \Phi(p_0)-\xi K/2 .
+\end{equation}
+Indeed the loss in addition to $\varepsilon K$ is at most
+$m s_0^2\nu+2\omega K+2K s_0l/(\eta W_0\nu^2)$.
+The estimate holds for every deterministic group input.
+
+\subsection{One realization for all purchases and all initial scores}
+
+Take $U$ a multiple of $W_0$. Use independent randomness in every
+block in all words. Fix the set $S$ of purchased labels and a vector
+of integer starting scores in $[-md',0]^n$. At the start of each
+group apply the clipping rule with $j=W_0$ for the purpose of
+measuring its gain only. Propagate the actual scores without clipping.
+The measured gain is no greater than the actual one, lies in
+$[0,mW_0 s_1^2]$ for $s_1=m^{W_0}$, and has the conditional lower
+bound~\eqref{eq:segment} after normalization.
+
+Reveal one group at a time within a segment. Conditional on the start
+of the segment the groups use independent random variables. Subtract
+each measured gain's conditional mean at the segment start. The
+resulting variables form a martingale difference sequence with
+$nd'/(W_0s_1)$ terms. Each word has its own set of labels, whose
+statuses are preserved in every segment of that word. Thus the
+mean good fraction over all groups is $1-|S|/(nk)$. By Azuma's
+inequality~\cite{Azuma}, the probability of a shortfall of
+$\xi Knd'/2$ from the sum of the conditional means is at most
+\[
+               \exp(-cnd'),\qquad
+               c=\frac{\xi^2 K^2}{8m^2 W_0s_1^3}.
+\]
+This constant is independent of the renewal length $U$. Choose $U$
+so that $(\ln2)/U<c/2$. For large $k$ the union bound over
+$2^{nk}(md'+1)^n$ choices then yields one table on which the actual
+total gain always satisfies the right side of~\eqref{eq:goal}.
+
+We may now choose $f_a=-F_S(a)$ using the completed table. These
+scores are integers in the allowed range. Every path from $a$
+avoids $S$ and gains at most $F_S(a)$, so each terminal score is
+nonpositive. The total gain is at most $\sum_a F_S(a)$. This
+proves~\eqref{eq:goal}, including for choices of $S$ made after
+seeing every permutation.
+
+\subsection{Realizing the two addresses with short coefficients}
+
+It remains to prove~\eqref{eq:row}. First work within one word,
+numbering its digits from $1$ to $U$. For a sufficiently large
+fixed power of two $C$ put
+\begin{align*}
+ A_z&=3^z,\qquad B_1=1,\qquad B_{i+1}=16 A_{m-1}B_i,\\
+ D_h&=1+\sum_i A_{h_i}B_i,\qquad
+ w_h=C^{-4D_h},\qquad X(a)=8/w_a,\qquad
+ Y(t)=\sum_i C^{-3A_{t_i}B_i}.
+\end{align*}
+Both address maps are injective. We claim that the local label $h$
+is returned by the query $(a,t)$ precisely when
+\begin{equation}\label{eq:ellipse}
+                (w_hX(a)-1)^2+(Y(t)-Y(v(h)))^2<1 .
+\end{equation}
+
+Write $x=w_h X(a)$. If $h\le a$ in the word order then $x\ge8$,
+excluding the label. Otherwise let $i$ be the highest differing
+input digit and $z=h_i>a_i$. Then $x=8C^{-4\Delta}$, where
+\[
+   0.6 A_zB_i<\Delta=D_h-D_a<1.1 A_zB_i .
+\]
+Indeed the sum of the lower place contributions in absolute value
+is less than $B_i/15$, and $A_{a_i}\le A_z/3$.
+If the output words agree, the test passes. Otherwise let $j$ be
+their first differing digit, starting from the low end. With
+$E=A_{\min(t_j,v_j(h))}B_j$, the absolute vertical difference
+is between $C^{-3E}/2$ and $2C^{-3E}$ for large $C$. Its square
+must be below $2x-x^2$, which holds exactly when $3E>2\Delta$.
+For $j<i$ we have $3E\le3B_i/16$ and for $j>i$ we have
+$3E\ge48 A_z B_i$. For $j=i$ we have either $3E\ge3A_z B_i$
+or $3E\le A_z B_i$, according as the smaller output digit is at
+least $z$ or below it. In particular no exponent tie occurs.
+Agreement on the earlier output digits puts $h$ on the visited
+line, and the condition at digit $i$ is exactly~\eqref{eq:gate}.
+There are only finitely many small tables for fixed $m,U$, so
+one choice of $C$ suffices, with every comparison strict.
+
+Now index words from $0$ to $k-1$ and choose another fixed power
+of two $Q$ sufficiently large. Encode the full addresses by
+\[
+      x=\sum_{j=0}^{k-1}Q^j X(a_j),\qquad
+      y=\sum_{j=0}^{k-1}Q^{-j}Y(t_j).
+\]
+At word $i$ a label specifies the higher input words and the lower
+output words. Let $A,V$ be the corresponding partial sums, with
+indices $j>i$ and $j<i$ respectively. Its test is
+\begin{equation}\label{eq:word}
+       \bigl(w_h Q^{-i}(x-A)-1\bigr)^2+
+                    \bigl(Q^i(y-V)-Y(v(h))\bigr)^2<1 .
+\end{equation}
+When the address agrees, the normalized arguments $Q^{-i}(x-A)$
+and $Q^i(y-V)$ differ from their local values by $O_{m,U}(1/Q)$.
+When a higher input word disagrees, the largest such index gives
+a discrepancy at least half the minimum $X$ spacing times $Q$
+after normalization, by summing the smaller powers. A mismatched
+lower output word gives the same conclusion for $Y$ at the least
+discrepant index. Taking $Q$ large compared with the fixed local
+coordinates, reciprocal spacings, inverse $w_h$ and inverse margins
+proves~\eqref{eq:word} uniformly in $k$.
+
+Expand one minus the left side. Its coefficients on
+$(1,x,x^2,y,y^2)$ give the required test before scaling.
+The horizontal semiaxis $Q^i/w_h$ identifies $i$ and $h$ if
+$Q>\max_h w_h/\min_h w_h$. The horizontal center then gives the
+higher input words. The vertical center distinguishes different
+lower output prefixes by the same first-difference argument, even
+with the local offset. Thus all rows are distinct. Rescale each
+address axis by a common power of two to bring it into $[0,1]$,
+substitute in the polynomials, and divide all rows by one power
+of two so their entries have magnitude at most one. The vertical
+quadratic coefficient stays nonzero. All scales and denominators
+are powers of two of exponent $O_{m,U}(k)$, and the address lists
+remain injective. This gives the bit bound and completes the proof
+of Lemma~\ref{lem:table}.
+
+\section*{Finite checks}
+The accompanying programs verify the seven-site instance by integer
+distance comparisons. They also check the renewal rule on two binary
+words, the signs of the resulting core with two opposite directions,
+and the transfer to equal-norm sources. A separate example with two
+blocks of unequal sizes tests the splitting of repeated directions
+and the placement of labels in different tangent frames. The counts
+below are from exact integer or rational arithmetic. All asymptotic
+estimates are proved above.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Finite comparison & Cases\\
+\midrule
+Ordered demands on the seven planar sites & $42$\\
+Distinct lengths after the additional coordinate & $21$\\
+Switch assignments and purchases across a word boundary & $4\,096$\\
+Progress comparisons from three reference sites & $6\,912$\\
+Label selections on three active tables & $512$\\
+Strict comparisons for the two-block placement & $765\,156$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section*{Use of generative AI}
+The authors acknowledge the use of generative artificial intelligence
+in this work. They take full responsibility for the entire paper,
+including the validity of the mathematical arguments, the proper
+attribution of prior work, and the accuracy of the accompanying
+verification programs.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Azuma} K.~Azuma.
+\href{https://doi.org/10.2748/tmj/1178243286}{Weighted sums of certain dependent random variables}.
+\emph{Tohoku Math. J.} (2) \textbf{19} (1967), 357--367.
+
+\bibitem{CXZ} X.~Cao, W.~Xiao and W.~Zhao.
+\emph{Sharp asymptotics for strong $\varepsilon$-nets of halfspaces and balls}.
+Companion manuscript, 2026, Sections 2--6 and 8.
+
+\bibitem{Chvatal} V.~Chv\'atal.
+\href{https://doi.org/10.1287/moor.4.3.233}{A greedy heuristic for the set-covering problem}.
+\emph{Math. Oper. Res.} \textbf{4} (1979), 233--235.
+
+\bibitem{CS} K.~L.~Clarkson and P.~W.~Shor.
+\href{https://doi.org/10.1007/BF02187740}{Applications of random sampling in computational geometry, II}.
+\emph{Discrete Comput. Geom.} \textbf{4} (1989), 387--421.
+
+\bibitem{CDF} A.~Conway, L.~Dhulipala, M.~Farach-Colton, R.~Johnson,
+B.~Landrum, C.~Musco, Y.~Shechter, T.~Suel and R.~Wen.
+\href{https://doi.org/10.1137/1.9781611978971.59}{Efficiently constructing sparse navigable graphs}.
+In \emph{Proceedings of SODA}, SIAM, 2026.
+
+\bibitem{HW} D.~Haussler and E.~Welzl.
+\href{https://doi.org/10.1007/BF02187876}{$\varepsilon$-nets and simplex range queries}.
+\emph{Discrete Comput. Geom.} \textbf{2} (1987), 127--151.
+
+\bibitem{KPW} S.~Khanna, A.~Padaki and E.~Waingarten.
+\href{https://doi.org/10.1137/1.9781611978971.58}{Sparse navigable graphs for nearest neighbor search:
+algorithms and hardness}.
+In \emph{Proceedings of SODA}, SIAM, 2026.
+
+\bibitem{KMP} A.~Kupavskii, N.~H.~Mustafa and J.~Pach.
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2016.54}{New lower bounds for $\varepsilon$-nets}.
+In \emph{32nd International Symposium on Computational Geometry},
+LIPIcs \textbf{51} (2016), 54:1--54:16.
+
+\bibitem{PT} J.~Pach and G.~Tardos.
+\href{https://doi.org/10.1090/S0894-0347-2012-00759-0}{Tight lower bounds for the size of epsilon-nets}.
+\emph{J. Amer. Math. Soc.} \textbf{26} (2013), 645--658.
+\end{thebibliography}
+\end{document}

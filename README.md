@@ -10,6 +10,8 @@
 
 **高维半空间与球的强网准确首项和门槛分布**　[具名预印本](paper/strong-net-asymptotics/main.pdf) · [TeX 源码](paper/strong-net-asymptotics/main.tex) · [投稿字段](paper/strong-net-asymptotics/submission-fields.txt) · [本地打包与复核](paper/strong-net-asymptotics/README.md)
 
+**欧氏导航图的 LP 整数间隙**　[具名预印本](paper/navigation-lp/main.pdf) · [TeX 源码](paper/navigation-lp/main.tex) · [投稿字段](paper/navigation-lp/submission-fields.txt) · [本地打包与复核](paper/navigation-lp/README.md)
+
 **固定轴比桶的后续研究（完整 2b）**　令 $r=1/\varepsilon$。任意固定正宽有界轴比桶内，轴平行椭圆的最坏原始强网大小为 $\Theta(r\alpha(r))$，其中 $\alpha$ 是逆 Ackermann 函数。固定单一轴比时为 $\Theta(r)$。[结论与复核方法](notes/38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md) · [展开后的原命题](lean/analysis/EpsNetsAnalysis/TwoB/Question.lean) · [独立复核](lean/analysis/checks/TwoB.md) · [Lean 4 匹配定理](lean/analysis/EpsNetsAnalysis/TwoB/Sharp.lean) · [精确分界](notes/38jw_single_ratio_and_exact_finite_extrema.md) · [线性界的否定](lean/analysis/EpsNetsAnalysis/TwoB/Goal.lean) · [整数证书](notes/38jx_integral_certificates_and_arbitrarily_narrow_buckets.md) · [固定光滑弧的反例](notes/38jz_one_smooth_arc_for_all_thresholds.md) · [解析弧的线性界](notes/38ka_analytic_arcs_and_infinite_order_contact.md) · [研究索引](notes/37_fat_ellipse_union_and_strong_nets.md)
 
 ## 1. 精确数学模型（纯离散、零浮点噪声）
