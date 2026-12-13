@@ -1,0 +1,13 @@
+import EpsNetsAnalysis.ThreePointWitness
+import EpsNetsAnalysis.BridgeWitness
+
+open EpsNets3D
+
+#check ThreePointWitness.fifteen_site_obstruction
+#print axioms ThreePointWitness.fifteen_site_obstruction
+#check ThreePointWitness.three_point_lower_bound
+#print axioms ThreePointWitness.three_point_lower_bound
+#check BridgeWitness.threshold_eight
+#print axioms BridgeWitness.threshold_eight
+#check BridgeWitness.above_five_halves
+#print axioms BridgeWitness.above_five_halves
