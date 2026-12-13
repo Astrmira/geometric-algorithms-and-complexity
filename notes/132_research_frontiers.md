@@ -64,6 +64,8 @@
 
 ### A2　二维无向最少边可导航图的精确复杂性
 
+**推广到非圆情形。** [常宽曲线与凸包边界最远见证](../experiments/frontier_followup/a2-antipodal-convex-arcs/README.md)仍可有权精确求解，同圆无权树若存在也是唯一的。一般平面未解。
+
 **新的精确子类。** [任意同圆点集与严格 Robinson 序](../experiments/frontier_followup/a2-cocircular-weighted-exact/README.md)允许任意非负有理边权和长候选边；一般平面仍开放。
 
 **受限精确算法。** [加权整数窄条](../experiments/frontier_followup/a2-weighted-integer-strip/README.md)按条高与异常源 FPT，允许任意长边；[接近匹配预算](../experiments/frontier_followup/a2-exact-near-matching-budget/README.md)按超额支付为 XP。
@@ -191,6 +193,8 @@ $$
 <a id="b3"></a>
 
 ### B3　只观察无序超边时的强检测与恢复
+
+**精确恢复的统计阈值。** 原始有放回模型在 m/(n log n)=0.54016991… 有[尖锐阈值](../experiments/frontier_followup/b3-sharp-exact-recovery/README.md)，下方的[误标指数](../experiments/frontier_followup/b3-sharp-hamming-exponent/README.md)为 1−1.85126934…a。不解线性密度高效强检测。
 
 **解空间的 SoS 障碍。** [自然标签窗口加残差约束](../experiments/frontier_followup/b3-sos-hard-window/README.md)在高概率没有真实见证的随机输入上仍有线性次数伪解，不排除其他检测方法。
 
@@ -381,6 +385,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**中间层的投影障碍。** [真实 108 个三元关联](../experiments/frontier_followup/c7-projection-middle-obstruction/README.md)中，精确投影的斜直线中心至少漏 27 个；标准中心小扰动仍至少漏 18 个。自由投影未排除。
 
 **非正交积网格突破。** [斜仿射端层](../experiments/frontier_followup/c7-r343-skew-endpoint-geometry/README.md)允许全部 729 种端点配对；完整 135 点中间层仍待构造。
 
