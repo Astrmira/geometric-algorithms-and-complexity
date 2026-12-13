@@ -1,0 +1,25 @@
+# Full ordered-chain gates in a Delaunay branch scaffold: exact cutwidth boundary
+
+This is an abstract boundary for which four-point witnesses are *designated* by the two-leaf tangent strategy of notes 104–105. It strengthens an obstruction for one pair per child: allow any entire lower-edge chain per child, permit different choices in different children of the same node, and even let the allowed chains depend on the opposite child up to a measured menu size. It is not a statement about undesignated Delaunay tetrahedra, realizability of all the abstract witnesses, or arbitrary four-dimensional polytopes.
+
+## Local sharp rule
+
+An ordered pair chain is a collection of edges (i,j), i<j, such that its open intervals have disjoint interiors. Consecutive lower-hull edges on strictly ordered leaf abscissae have this property; labels can be omitted. Different chains may have different edges. If an ordered graph G is a union of H chains, at every cut after an integer label at most H edges cross. Conversely, if the maximum cut count in this order is H, the intervals [i,j) can be colored with H colors: process increasing left endpoints, free colors at the right endpoint *before* processing the next left endpoint, and assign an available color. Thus fixed-order chain count equals fixed-order cutwidth.
+
+Define s(H) as the largest nonnegative integer s with floor(s²/4)≤H (so s(0)=1). Every graph of cutwidth at most H in any order has chromatic number ≤s(H). Take a vertex-minimal t-chromatic induced subgraph for t=χ(G); its minimum degree is ≥t−1 (otherwise remove and extend a (t−1)-coloring). The first a=floor(t/2) vertices in its inherited order each have at most a−1 internal neighbors, so at least a(t−a)=floor(t²/4) edges cross the cut. This count is inherited by the corresponding original cut, giving the bound. Consequently an ordered k-label graph made of H chains has an independent set of size ≥ceil(k/s(H)).
+
+**Exact converse as a capacity statement.** For integers 1≤r≤k, the minimum number of chains whose union G can have independence number ≤r is exactly floor(ceil(k/r)²/4). The lower bound follows from the preceding coloring bound. For the upper bound partition the given order into r nonempty consecutive balanced blocks and take a clique on each. Its independence number is r, and a cut crosses only its one split block, with maximal load floor(ceil(k/r)²/4). Apply the interval-coloring construction. In particular, actually covering all label pairs takes floor(k²/4) chains, not binom(k,2) singleton gates. This is a combinatorial optimum; it need not be realizable by a common physical set of leaf offsets.
+
+## Whole adaptive scaffold
+
+Take a finite tree of ordered leaves; each leaf ℓ has k_ℓ ordered labels. For each node v and each child c, an edge crossing from a leaf in c to a leaf in a different child requires a pair from a designated lower-edge chain in c on the first leaf and a possibly different pair in the partner child on the other. The pair menus can depend on the two branches (or the particular leaves) arbitrarily. To state the only needed control, for a fixed leaf ℓ at ancestor v, take the union of all potential required pairs on ℓ over all partners diverging at v. Suppose that union is coverable by h_{v,ℓ} ordered chains. This is 1 for a single partner-independent lower chain, and at most the number of distinct partner-dependent chain types (in particular m_v−1 when only the opposite child determines the chain). No inherited order compatibility between different leaves is needed; within a single leaf its abscissa order must be shared by its ancestor chains.
+
+Set L_ℓ=Σ_{v≺ℓ}h_{v,ℓ}. At each leaf independently select ceil(k_ℓ/s(L_ℓ)) labels avoiding the union of all its ancestor pair sets. The first-divergence node of any two leaves then prevents the selected labels from containing a designated crossing tetrahedron; indeed either endpoint alone already avoids the required pair. Thus, for the hypergraph of these designated cross-leaf witnesses,
+
+    α ≥ Σ_ℓ ceil(k_ℓ/s(L_ℓ)).
+
+The result holds with unbalanced depth, adaptively chosen menus, and asymmetry of the two endpoint chains. For branching capped by B, depth D, and menus depending on the opposite child only, the ratio is at least 1/s((B−1)D). In a balanced scaffold with number of points N, D≤log₂N. In particular bounded branching, or B=polylog(N), cannot give polynomial decay from this witness family alone. This does not constrain a very high-branching node with a genuinely large partner-specific menu, nor can it be extrapolated to extra same-leaf, three-leaf or other Delaunay witnesses.
+
+## Replay
+
+The checker independently enumerates every ordered graph on up to six vertices, computes exact α and chromatic number, and checks the cutwidth bounds and the exact minimum cutwidth for each independence target. It also checks an asymmetric partner-dependent tree fixture by materializing its designated tetrahedra and checking every one against the constructive per-leaf independent set. The proof above is not a finite numerical inference.
