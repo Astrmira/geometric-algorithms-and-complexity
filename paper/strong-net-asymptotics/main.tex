@@ -1,0 +1,1596 @@
+% Standalone preprint. Compile with pdfLaTeX. Figures and references are included.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{tikz,booktabs,xcolor}
+\definecolor{ink}{HTML}{173951}
+\definecolor{sea}{HTML}{006B60}
+\definecolor{rust}{HTML}{9A442C}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Sharp Asymptotics for Strong Epsilon-Nets of Halfspaces and Balls},
+pdfauthor={Xu Cao, Wenxuan Xiao, Wenrui Zhao}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=6000
+\widowpenalty=6000
+\raggedbottom
+\title{\bfseries\LARGE Sharp Asymptotics for Strong $\eps$-Nets\\[3pt]of Halfspaces and Balls}
+\author{Xu Cao\\{\small Astrmira Tech.}\\
+ \small\href{mailto:x.cao@astrmira.com}{\nolinkurl{x.cao@astrmira.com}}
+ \and Wenxuan Xiao\\{\small Astrmira Tech.}\\
+ \small\href{mailto:w.xiao@astrmira.com}{\nolinkurl{w.xiao@astrmira.com}}
+ \and Wenrui Zhao\\{\small Shandong University}\\
+ \small\href{mailto:infinite-vector@outlook.com}{\nolinkurl{infinite-vector@outlook.com}}}
+\date{}
+\pagestyle{myheadings}
+\markright{\small\itshape Strong $\eps$-nets of halfspaces and balls}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many points of an $N$-point set must one select to meet every
+halfspace containing at least $r$ points?
+Write $R=N/r$ and $b=\lfloor D/2\rfloor-1$. We prove that the worst-case
+minimum in $\mathbb R^D$ is asymptotic to
+$N(1-\exp(-b\ln R/r))$ as $R$ tends to infinity, uniformly in $D\ge4$.
+The same formula holds for balls in dimension $D-1$, even for unit balls
+containing the origin. In the plane it holds for axis-parallel ellipses
+with $b=1$.
+
+With no restriction on the sample size, the sharp leading term for
+halfspace strong $\varepsilon$-nets is
+$b\varepsilon^{-1}\ln(1/\varepsilon)$. This determines the coefficient
+asked about by Mustafa and Varadarajan. For each fixed relative accuracy
+the halfspace lower bound needs only logarithmically many bits per
+coordinate. At the transition $r\sim cb\ln R$, one sample attains the
+limiting fraction $1-e^{-1/c}$ throughout any fixed compact interval
+of positive $c$. The lower bounds use random permutations of digits.
+A query can collect an interval of labels in one step, and a uniform
+estimate over starting positions lets several copies use a common
+coordinate.
+\end{abstract}
+
+\section{Introduction}
+
+In four dimensions, how much of a point set must one keep to hit
+every halfspace containing at least $\lceil\ln N\rceil$ of its $N$
+points? The strong $\eps$-net bound at $\eps=\lceil\ln N\rceil/N$,
+even with its sharp leading constant, would allow us to keep essentially
+the entire set. We prove that the worst-case answer is
+$(1-e^{-1}+o(1))N$, about $63.2\%$ of the input. The same fraction
+occurs for unit balls in three dimensions, even if all the balls
+contain a common point.
+
+For a family $\cF$ of ranges and a finite nonempty set $P$, put
+\[
+ \tau_{\cF}(P,r)=\min\{|S|:S\subseteq P,\ S\cap A\ne\varnothing
+                  \text{ whenever }A\in\cF,\ |A\cap P|\ge r\}.
+\]
+A strong $\eps$-net is such an $S$ with $r=\lceil\eps|P|\rceil$.
+Write
+\[
+ H_{\cF}(N,r)=\max_{|P|=N}\tau_{\cF}(P,r),\qquad
+ F_{\cF}(\eps)=\sup_{N\ge1}H_{\cF}(N,\lceil\eps N\rceil).
+\]
+We take $1\le r\le N$. The maximum exists because the values are
+integers between zero and $N$. Throughout, $\ln$ is the natural
+logarithm. We use $R=N/r$ for a fixed sample size and $R=1/\eps$
+for a prescribed real fraction.
+
+\subsection{Main results}
+Let $\cH_D$ be the halfspaces of $\R^D$, $\cB_s$ the Euclidean balls
+of $\R^s$, and $\cU_s$ the unit balls in $\R^s$ containing the origin
+in their interior. Let $\cA$ denote the interiors of axis-parallel
+ellipses in the plane. We use open ranges throughout.
+All lower bounds have strict incidence and nonincidence tests, and all
+upper bounds also apply to closed ranges and mixtures of the two.
+
+\begin{theorem}[Leading constant]\label{thm:lead}
+Set $b=\lfloor D/2\rfloor-1$, where $D\ge4$. For
+$\cF=\cH_D,\cB_{D-1}$ or $\cU_{D-1}$,
+\begin{equation}\label{eq:lead}
+           F_{\cF}(1/R)=(1+o(1))\,b R\ln R
+\end{equation}
+as $R\to\infty$, uniformly in $D$. The same conclusion holds for
+$\cA$ with $b=1$, even for ellipses tangent to both coordinate axes.
+The lower bounds still hold if only ranges containing strictly more
+than $|P|/R$ sites have to be hit.
+\end{theorem}
+
+In particular, the leading coefficients for halfspaces in dimensions
+$4,5,6,7,\ldots$ are $1,1,2,2,\ldots$. For each $\delta>0$ and all
+sufficiently large real $R$, we can attain $(1-\delta)bR\ln R$
+with integer sites and integer halfspace coefficients, each using
+$O_\delta(\ln R)$ bits independently of $D$ (Theorem~\ref{thm:bits}).
+
+\begin{theorem}[The threshold profile]\label{thm:profile}
+For the same families and coefficients, as $R=N/r\to\infty$,
+\begin{equation}\label{eq:profile}
+       H_{\cF}(N,r)=(1+o(1))N\left(1-\exp\left\{-\frac{b\ln R}{r}\right\}\right).
+\end{equation}
+The relative error is uniform in $D\ge4$ and the integer threshold $r$.
+Fix $0<c_1<c_2<\infty$. As $N/b\to\infty$, a single $N$-point set
+for each $N,b$ and family attains~\eqref{eq:profile} simultaneously
+for all integers $r$ with
+\begin{equation}\label{eq:window}
+                 c_1\le \frac{r}{b\ln(N/r)}\le c_2 .
+\end{equation}
+\end{theorem}
+
+In the first part of Theorem~\ref{thm:profile} the input may depend on
+$r$. In~\eqref{eq:window} we can fix the input before choosing $r$.
+The net itself may always depend on the threshold.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.12cm,y=3.72cm,font=\small]
+  \foreach \v in {.25,.5,.75,1}
+   {\draw[ink!14] (0,\v)--(5,\v); \node[left] at (0,\v) {$\v$};}
+  \draw[ink,->] (0,0)--(5.26,0) node[right] {$c$};
+  \draw[ink,->] (0,0)--(0,1.14) node[above right] {$H/N$};
+  \foreach \v in {1,2,3,4,5} {\draw[ink] (\v,0)--(\v,-.018) node[below] {$\v$};}
+  \draw[rust,dashed,thick] (0,1)--(1,1) plot[domain=1:5,samples=90] (\x,{1/\x});
+  \draw[sea,very thick] (0,1)--(.035,1) plot[domain=.035:5,samples=180] (\x,{1-exp(-1/\x)});
+  \draw[ink!58,dotted,thick] (1,0)--(1,1);
+  \fill[sea] (1,.63212) circle(2.1pt);
+  \draw[sea] (1,.63212)--(.75,.46) node[below] {$1-e^{-1}$};
+  \node[anchor=west,rust] at (2.42,.92) {$\min\{1,1/c\}$};
+  \draw[rust,dashed,thick] (2.05,.92)--(2.39,.92);
+  \node[anchor=west,sea] at (2.42,.76) {$1-\exp(-1/c)$};
+  \draw[sea,very thick] (2.05,.76)--(2.39,.76);
+\end{tikzpicture}
+\caption{The limiting worst-case fraction for $r/(b\ln R)\to c>0$.
+The dashed curve takes the smaller of the two asymptotic upper bounds.
+The solid curve is the limit in Theorem~\ref{thm:profile}.}
+\label{fig:profile}
+\end{figure}
+
+When $r=o(b\ln R)$,~\eqref{eq:profile} states that the net may need
+almost all sites. For $D=4,5$ we can also determine the logarithmic
+size of the part one may omit.
+
+\begin{theorem}[Omitted points]\label{thm:omit}
+For the families in Theorem~\ref{thm:lead} with $b=1$, if $r\ge2$
+and $N/r\to\infty$, then
+\begin{equation}\label{eq:omit}
+ \ln\frac{N}{N-H_{\cF}(N,r)}
+       =(1+o(1))\frac{\ln(N/r)}{r-1}.
+\end{equation}
+For each fixed $r\ge2$ the stronger estimate
+$N-H_{\cF}(N,r)=\Theta_r(N^{1-1/(r-1)})$ holds.
+\end{theorem}
+
+\subsection{Earlier bounds and the coefficient problem}
+Haussler and Welzl~\cite{HW} proved the strong $\eps$-net theorem for
+range spaces of bounded VC dimension. Koml\'os, Pach and Woeginger
+\cite{KPW} studied sharp bounds in terms of VC dimension.
+Pach and Tardos~\cite{PT} proved that the logarithmic factor is
+necessary already for halfspaces in dimension four. Kupavskii,
+Mustafa and Pach~\cite[Theorem 3]{KMP} obtained a lower bound
+proportional to $(\lfloor D/2\rfloor-1)R\log R$ in all dimensions
+$D\ge4$, with an absolute constant. Their construction shares a
+coordinate among several components. That sharing is also important here.
+
+Mustafa and Varadarajan~\cite[Section 47.6, Problem 4]{MV} ask for a
+lower bound with coefficient $D/2-o(1)$ for halfspaces. For fixed $D$
+and $R\to\infty$, the proposed coefficient is too large. The coefficient
+is $\lfloor D/2\rfloor-1$ with natural logarithms and
+$(\lfloor D/2\rfloor-1)\ln 2$ with binary logarithms.
+If $D$ also tends to infinity the natural-logarithm coefficient is
+asymptotic to $D/2$ in relative terms.
+
+Our earlier work~\cite{CXZ} determined the order $R\ln R$ for
+three-dimensional balls and axis-parallel ellipses using a dyadic
+incidence system. Here we determine the coefficient and the dependence
+on $N$ and $r$. The new spatial examples even have a common interior
+point and unit radius. For these queries a single point outside the
+sample would suffice if the net were allowed to use it.
+
+\subsection{Why the two formulas agree}
+An oriented hyperplane supported by $D$ sites gives a way to count
+small halfspace traces. At the relevant scale there are, up to
+logarithmic factors, $R^{\lfloor D/2\rfloor}$ such traces per compressed
+sample. We can afford to miss $O(R)$ of them and repair them one at
+a time. This accounts for the subtraction of one in $b$. For a fixed
+sample size the same count is used in reverse. Retain a fraction $p$
+as the proposed complement of a net. A given $r$-set survives with
+probability $p^r$, so the balance occurs at $p^r\approx R^{-b}$.
+
+The lower bound has to work against \emph{every} proposed complement.
+We route labels through a succession of digit permutations. At most
+positions the permutation is the identity and a query can collect an
+interval of consecutive labels. At other positions it can follow a
+label for free while the permutation redistributes the labels.
+The difficulty is that an adversary sees all permutations before
+choosing the net. We prove simultaneous bounds for a family of initial
+scores. Choosing those scores after the permutations have been fixed
+will let different components use the very same starting address.
+A sparse version, in which unoccupied positions may carry a path
+but contribute no sites, gives the exponential transition. In this
+version a run of $q$ occupied positions survives with a factor $p^q$.
+Balancing this against the number of possible preceding positions
+gives $q\approx\ln m/\ln(1/p)$ in a digit of radix $m$. This is the
+source of the same exponential function in the lower bound.
+
+Sections~\ref{sec:network}--\ref{sec:uniform} establish the two
+combinatorial estimates. Section~\ref{sec:geometry} realizes the queries
+by unit balls. Section~\ref{sec:finish} then proves the first two
+theorems. The short-coordinate construction and the small-threshold
+argument in Sections~\ref{sec:bits} and~\ref{sec:small} are independent
+refinements.
+
+\section{Upper bounds from shallow traces}\label{sec:upper}
+
+Put $h=\lfloor D/2\rfloor=b+1$. A trace is a subset cut out on a
+labelled list, so repeated sites are counted at their respective
+positions. We give the dimension dependence in the trace estimate
+because the error in~\eqref{eq:lead} must be uniform.
+
+\begin{lemma}\label{lem:shallow}
+On $m\ge D+1$ labelled points in $\R^D$, the number of halfspace
+traces of size at most $k$, $D\le k\le m$, is at most
+\[
+                  64^D (m/D)^h(k/D)^{D-h}.
+\]
+\end{lemma}
+\begin{proof}
+Select a strict representative for each trace by displacing the boundary
+slightly. A generic perturbation of the labelled sites preserves all
+these signs. We can thus assume general position.
+
+First, the hull of $z>D$ such sites has at most
+$2\sum_{i=0}^h\binom zi$ facets. To see this, polarize about an
+interior point and orient the graph of the resulting simple polytope
+by a generic linear functional. At a vertex of indegree $i$, keep the
+$i$ incident facet equations omitted by the incoming edges, one per
+edge. Their intersection with the polytope is a face in which all
+incident edges go up. The vertex is its unique minimum, since the
+incident edges generate its tangent cone in this face. Thus at most
+$\binom zi$ vertices have indegree $i$. Reversing the orientation
+also gives $\binom z{D-i}$. Summing the smaller bounds proves the claim.
+
+Given a trace, orient the signs of the $m$ affine evaluations to agree
+with it. The cone in coefficient space where all signed evaluations
+are nonnegative has interior and contains no line. Cutting by the
+equation that the sum of the signed evaluations is one gives a compact
+polytope. At a vertex at least $D$ independent signs are tight.
+General position gives exactly $D$. Thus we need only count oriented
+hyperplanes through $D$ sites with at most $k$ sites strictly on the
+positive side. Each accounts for at most $2^D$ choices on the boundary.
+
+Use the sampling argument of Clarkson and Shor~\cite{CS}.
+Keep each label with probability $p=D/(2k)$. Each candidate has all
+its contacts retained and its positive side empty with probability at
+least $p^D(1-p)^k\ge p^D e^{-D}$. For a sample of size $Z$, the
+number of such oriented empty sides is bounded by the preceding
+facet estimate, also valid for $Z=D$ (two orientations) and $Z<D$
+(none). Its expectation is at most
+\[
+ 2\sum_{i=0}^h\binom mi p^i\le 2(e m p/h)^h,
+\]
+by the binomial theorem with multiplier $h/(mp)\le1$.
+Multiplication by $2^D e^D p^{-D}$ and substitution of $p$ prove the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+With arbitrary probability weights on a finite set, all halfspaces
+of mass at least $1/R$ can be hit by at most
+\begin{equation}\label{eq:upper}
+ R\bigl(b\ln R+O(D(1+\ln\ln(4R)))\bigr)
+\end{equation}
+sites, with an absolute implied constant.
+\end{proposition}
+\begin{proof}
+Let $L=\ln(4R)$, $\delta=1/L$ and
+$m=\ceil{1024(D+1)RL^3}$. We first find a list of $m$ draws in which
+every heavy halfspace occurs at least $\beta_0=(1-\delta)m/R$ times.
+Take two independent lists of this size. If the first fails, fix one
+failing trace using only that list. In the second list its mean count
+$\mu$ is at least $m/R$ and its variance at most $\mu$. Its count
+is at least $(1-\delta/2)m/R$ with probability at least
+$1-4/(\delta^2\mu)\ge1/2$.
+
+Equivalently, pair the $2m$ positions and independently swap the two
+entries in each pair with probability $1/2$. For any fixed trace with
+counts $a_1,a_2$ satisfying those two deviations, $u=a_1+a_2\ge m/(2R)$
+and $a_2-a_1\ge\delta u/4$. Conditional on the pairs, this difference
+is a sum of at most $u$ fair signs. Its upper tail is at most
+$\exp(-\delta^2u/32)$. The number of traces is at most
+$(2em/(D+1))^{D+1}$ by the hyperplane arrangement bound in coefficient
+space. Indeed, inserting one hyperplane creates at most as many new
+regions as the induced arrangement on that hyperplane has regions.
+Induction gives $\sum_{i=0}^{D+1}\binom{2m}i$. The failure probability
+is at most
+\[
+ 2(2em/(D+1))^{D+1}\exp(-\delta^2m/(64R))<1,
+\]
+since the negative exponent has magnitude at least $16(D+1)L$ and
+$\ln(2em/(D+1))<11L$. Fix a successful list.
+
+Now take $\ceil{RB/(1-\delta)}$ uniform draws from the list, where
+$B=b\ln R+D\ln(2^{20}L^3)$. Group its traces by sizes in
+$[j\beta_0,(j+1)\beta_0)$ for integers $j\ge1$. In group $j$ the miss
+probability is at most $e^{-jB}$. Apply Lemma~\ref{lem:shallow} with
+$k=\min(m,\ceil{(j+1)\beta_0})$, using $m/D\le2048RL^3$ and
+$k\le2(j+1)m/R$. The expected number of distinct missed traces is at most
+\[
+ (2^{18}L^3)^D R^h\sum_{j\ge1}(j+1)^{D-h}e^{-jB}
+ \le (2^{18}L^3)^D R^h 2^{D+1} e^{-B}
+ = 2^{1-D}R .
+\]
+We used $j+1\le2^j$ and $2^D e^{-B}<1/2$. Repair one realization
+by adding a point from each missed trace. Equal original sites may
+be identified. Since $\ln R/(L-1)=O(1)$, this gives~\eqref{eq:upper}.
+\end{proof}
+
+Balls lift to halfspaces by $x\mapsto(x,\|x\|^2)$, and ellipses
+by $(x,y)\mapsto(x,y,x^2,y^2)$. All the upper estimates thus apply
+to the indicated subfamilies. In particular $D/b\le5$ gives the
+uniform upper bound in Theorem~\ref{thm:lead}.
+
+\begin{lemma}\label{lem:critup}
+In the window~\eqref{eq:window}, put $c=r/(b\ln R)$. Then
+$H_{\cF}(N,r)/N\le 1-e^{-1/c}+o(1)$ uniformly in $c$ and $D$.
+\end{lemma}
+\begin{proof}
+On the lifted sample every heavy halfspace contains the trace of a
+halfspace containing exactly $r$ sites, by a generic choice of normal
+followed by translation. We may use the entire halfspace family here.
+For the number $J$ of these $r$-traces, Lemma~\ref{lem:shallow} gives
+\[
+ \ln(J/N)\le b\ln R+O_{c_1,c_2}(D\ln\ln(4R))
+\]
+since $r/D\asymp\ln R$ and $N=Rr$. Fix $\eta>0$. Retain each site
+independently with probability $p=\exp(-(1+\eta)b\ln R/r)$.
+Remove one site from each fully retained $r$-trace. The expected
+number left is at least $pN-Jp^r=pN-o(N)$. The complement hits
+all heavy ranges. Let $\eta$ decrease to zero.
+\end{proof}
+
+\section{Queries on a network of digit permutations}\label{sec:network}
+
+Take $d$ digits with radices $m_i\ge2$ and put $n=\prod_i m_i$.
+Digit $1$ is least significant. There is one label at each input word
+$h=(h_1,\ldots,h_d)$, $0\le h_i<m_i$. At level $i$ a position consists
+of the still unread digits $h_{\ge i}$ and the output prefix $v_{<i}$.
+Fixing $h_{>i},v_{<i}$ gives a line. A switch on this line is a
+permutation $\pi$ taking entry $z=h_i$ to exit $v_i=\pi(z)$.
+Consequently each position always carries exactly one label.
+Write $v(h)$ for the final word of label $h$.
+
+For the interval construction we use the identity and the permutations
+that move one digit $j$ to the end of its suffix:
+\[
+ \pi_j(z)=
+ \begin{cases}
+ z&z<j,\\
+ m_i-1&z=j,\\
+ z-1&z>j.
+ \end{cases}
+\]
+The choice $j=m_i-1$ gives the identity. A query is a pair of words
+$(a,t)$. At level $i$ it visits the line specified by $a_{>i},t_{<i}$
+and takes those labels at entries $z$ satisfying
+\begin{equation}\label{eq:gate}
+ z>a_i
+ \quad\text{and}\quad
+ \bigl(\pi(z)=t_i\ \text{or}\ \min\{\pi(z),t_i\}\ge z\bigr).
+\end{equation}
+The trace is the union over levels. These contributions are disjoint,
+since a collected label has $i$ as the highest digit where $h$ and $a$
+differ. If the switch is the identity, the trace on this line is the
+interval $(a_i,t_i]$, empty for $t_i\le a_i$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small, x=.66cm,y=.75cm]
+ \foreach \shift/\labeltext in {0/Identity,10/Suffix rotation}{
+  \begin{scope}[shift={(\shift,0)}]
+   \node[ink] at (3,2.94) {\labeltext};
+   \foreach \z in {0,...,6}{
+    \node[above,inner sep=2pt] at (\z,2) {$\z$};
+    \node[below,inner sep=2pt] at (\z,0) {$\z$};
+    \fill[ink] (\z,2) circle (1.6pt);
+    \fill[ink] (\z,0) circle (1.6pt);
+   }
+  \end{scope}
+ }
+ \foreach \z in {0,...,6} \draw[ink!45] (\z,2)--(\z,0);
+ \foreach \z in {2,3,4,5} \fill[sea] (\z,2) circle(3.1pt);
+ \draw[sea,very thick,->,shorten >=2pt] (1,2)--(5,0);
+ \foreach \z in {0,1} \draw[ink!45] (10+\z,2)--(10+\z,0);
+ \foreach \z in {3,...,6} \draw[ink!45] (10+\z,2)--(9+\z,0);
+ \draw[sea,very thick,->,shorten >=2pt] (12,2)--(16,0);
+ \node at (3,-.94) {$1\to5$, gain $4$};
+ \node at (13,-.94) {$2\to6$, gain $0$};
+\end{tikzpicture}
+\caption{A path enters a line at digit $a_i$ and leaves at digit $t_i$.
+On an identity switch it can collect a whole interval of good labels
+(left). Following a label through its own permutation always gives
+an empty contribution (right).}
+\label{fig:gate}
+\end{figure}
+
+In fact choosing $t_i=\pi(a_i)$ always contributes nothing.
+For $z>a_i$ equality of the outputs is impossible. If $z>j$ then
+$\pi_j(z)<z$, and if $z\le j$ then $\pi_j(a_i)=a_i<z$.
+Thus each starting word admits an empty query, obtained by following
+its label throughout.
+
+\subsection{Paths avoiding a proposed net}
+Let $P$ be the set of occupied labels and $S\subseteq P$ the complement
+of a proposed net. Call the labels in $S$ good, those in $P\setminus S$
+blocked, and the remaining ones vacant. Only occupied labels correspond
+to geometric sites. Write
+\[
+ F_S(a)=\max_{t:\ Q(a,t)\cap(P\setminus S)=\varnothing}
+                    |Q(a,t)\cap S|,
+\]
+where $Q(a,t)$ is the trace of~\eqref{eq:gate}. We suppress $P$ and the
+table of switches in this notation.
+
+On an identity line a path may pass from entry $z$ to exit $y$ if both
+endpoints are unblocked and $(z,y]$ contains no blocked label. It gains
+the number of good labels in $(z,y]$. Moves downwards are free.
+On a line used for mixing, a path may only follow its own label, gaining
+zero. At a boundary between levels the new position already records the
+chosen output prefix and retains the unread input. Thus every allowed
+path is one query, with exactly its path score as the number collected.
+We may restrict the allowed paths further to prove lower bounds.
+
+Give each good starting label $a$ a finite initial score $f_a$ and
+each vacant label score $-\infty$. On an identity line set
+\begin{equation}\label{eq:dp}
+ f'_y=\max_{z\text{ allowed to }y}
+       \bigl(f_z+\#\{\text{good entries in }(z,y]\}\bigr)
+\end{equation}
+at each unblocked exit. On a mixing line scores follow labels.
+A good label keeps at least its old score at every step. At the end
+of a block we may reset vacant scores to $-\infty$. Scores on good
+labels then still represent actual paths.
+
+\subsection{Two estimates for one table}\label{sec:twoest}
+
+For now every radix is $m$ and $n=m^d$. The following two estimates
+are the combinatorial core of the paper. The first will give the
+leading constant and the short-coordinate construction. The second
+retains the dependence on the fraction left outside a proposed net.
+
+\begin{proposition}[Full table]\label{prop:full}
+For every $\xi>0$, for every sufficiently large integer $K$ and then
+all sufficiently large $d$, put
+\[
+       m=K\ceil{(\ln K)^2},\qquad \beta=\frac{\ln K}{K}.
+\]
+There is a table with all $n$ labels occupied such that simultaneously
+for all $S\subseteq P$,
+\begin{equation}\label{eq:full}
+ \sum_{a\in S}F_S(a)\ge ndK
+             \left(2-\frac{1-|S|/n}{\beta}-\xi\right).
+\end{equation}
+\end{proposition}
+
+For $0<s<1$ put $v(s)=1/\ln(1/s)$ and let
+\[
+              \ell_s(p)=p v(s)+(p-s)v(s)^2 .
+\]
+This is the tangent to $p v(p)$ at $s$. The derivative $v(p)+v(p)^2$
+is increasing, so $\ell_s(p)\le p v(p)$ on $(0,1)$.
+
+\begin{proposition}[Sparse table]\label{prop:sparse}
+Fix $\xi>0$ and a finite set $\mathcal S\subset(0,1)$. For all
+sufficiently large $m$ and then all sufficiently large $d$, there
+are a table and an occupied set $P$ of size
+$(\rho+o_d(1))n$, $\rho=(\ln m)^3/m$, such that for every $S\subseteq P$
+and every $s\in\mathcal S$,
+\begin{equation}\label{eq:sparse}
+ \sum_{a\in S}F_S(a)\ \ge\
+ |P|\ln n\left(\ell_s(|S|/|P|)-\xi\right).
+\end{equation}
+\end{proposition}
+
+The estimates deliberately retain the starting address. For example,
+if $|S|\ge s|P|$, then at least a fixed positive fraction of all $n$
+addresses satisfy
+\begin{equation}\label{eq:many}
+         a\in S,\qquad F_S(a)\ge (v(s)-2\xi/s)\ln n .
+\end{equation}
+Indeed, the right side of~\eqref{eq:sparse} exceeds $|S|$ times this
+threshold by at least $\xi |P|\ln n$, and no score exceeds $md$.
+This fraction may depend on $m,s,\xi$ but is independent of $d$.
+
+\section{How an identity block gains score}\label{sec:local}
+
+Fix a block of $L$ consecutive digits with all outside coordinates
+fixed. It has $m^L$ positions. Suppose the entry states are independent
+with common probabilities $\theta p,\theta(1-p),1-\theta$ of being
+good, blocked and vacant, respectively. Only good entries have finite
+initial scores, arbitrary deterministic values depending on position.
+All switches in this section are identities. At a given line the
+incoming pairs of states and scores are independent across entries.
+Indeed the earlier levels operated within disjoint sets of positions
+with different values of the current unread digit.
+
+We shall measure the expected increase in the sum of good scores,
+divided by $Lm^L$. The relevant lower bounds are
+\begin{align}
+  K\bigl(2-(1-p)/\beta-\xi\bigr)
+      &\quad \text{if }\theta=1,\ m=K\ceil{(\ln K)^2},\label{eq:localfull}\\
+  \theta\ln m\,(\ell_s(p)-\xi)
+      &\quad \text{if }\rho/2\le\theta\le2\rho,\ s\in\mathcal S.
+        \label{eq:localsparse}
+\end{align}
+Here and below the accuracy of a local estimate can be chosen before
+$m$ and $L$. We first take $m$ sufficiently large, then $L$ sufficiently
+large. The bounds hold for every $p\in[0,1]$ and all initial scores.
+
+\subsection{Amplifying a small tail probability}
+Write $a_0=1-\theta+\theta p$ for the probability of being unblocked.
+At an incoming position $z$ let $G_z(t)$ and $D_z(t)$ be the
+probabilities that its score is at least $t$, conditional on being
+unblocked and good, respectively. We need only consider $\theta p>0$.
+Write $G'_y,D'_y$ for the outgoing tails. Along an identity block,
+\begin{equation}\label{eq:sandwich}
+             \frac{\theta p}{a_0}D_y(t)\le G_y(t)\le D_y(t).
+\end{equation}
+The left inequality is conditioning. For the right, changing just this
+label from vacant to good preserves every formerly admissible path to
+it and cannot lower the gain. All other state variables can be held
+fixed in this comparison.
+
+Let $e_0=1/(100m^4)$ and $H(u)=\min\{u/e_0,1\}$. Fix $J$ distinct
+predecessors $z\ne y$. Given that $y$ is unblocked, suppose a sufficient
+event for entry $z$ to reach level $t$ at $y$ has probability at least
+$(2/J)u_z$, where $u_z=G_z(t-r_{zy})$ for a specified gain $r_{zy}$.
+Suppose also that the event requires the predecessor itself to be
+unblocked with score at least $t-r_{zy}$. Then
+\begin{equation}\label{eq:amp}
+     H(G'_y(t))\ \ge\ \frac1J\sum_z H(G_z(t-r_{zy})).
+\end{equation}
+To prove this, let $Z$ count the sufficient events, set
+$\bar u=J^{-1}\sum_z u_z$, and put $\mu=\E Z\ge2\bar u$.
+Two such events may share the entire interior of an interval.
+Discarding all requirements except the two predecessor conditions
+bounds their joint probability by $u_z u_{z'}$, by independence of
+the incoming pairs including under the condition at $y$. Hence
+$\E Z^2\le\mu+J^2\bar u^2$. For $\bar u>0$,
+\[
+ G'_y(t)\ \ge\ \Pr(Z>0)\ \ge\ \frac{\mu^2}{\mu+J^2\bar u^2}
+ \ \ge\ \frac{2\bar u}{1+J^2\bar u/2}\ \ge\ \min\{e_0,\bar u\}.
+\]
+The last inequality uses $J^2e_0\le2$. Concavity of $H$ proves
+\eqref{eq:amp}, also immediate for $\bar u=0$.
+
+\subsection{Converting tails into actual scores}
+
+Take $J$ cyclic predecessor distances $l$ with $M-J<l\le M<m$,
+setting $z=(y-l)\bmod m$. A fixed distance permutes the positions
+on the line. Suppose~\eqref{eq:amp} holds with mean translation,
+averaged over $y$ and $l$, at least $g$ on each line.
+For a tail $T$ equal to one sufficiently far to the left and zero
+sufficiently far to the right write
+\[
+        \mathcal I(T)=\int_{\R}\bigl(T(t)-\ind_{\{t\le0\}}\bigr)\,dt .
+\]
+Translation by a gain $r$ adds $r$ to this integral. Let $A_i,B_i$
+denote the averages over all positions after $i$ levels of
+$\mathcal I(D)$ and $\mathcal I(H(G))$. In the applications below
+$\theta p/a_0\ge e_0$. The integrals thus exist by~\eqref{eq:sandwich}
+and the availability of a path staying at each good label.
+Initially $H(G_z)$ is exactly the tail of the deterministic good score,
+so $B_0=A_0$. Averaging~\eqref{eq:amp} gives $B_{i+1}\ge B_i+g$.
+
+A second, much weaker, estimate returns this growth to $A_i$.
+Given a good $y$ below threshold, another good entry $z$ above
+threshold suffices if all the remaining entries are unblocked. Thus
+\[
+ D'_y\ge D_y+(1-D_y)\theta p\,a_0^{m-2}D_z\qquad(z\ne y).
+\]
+The average of $(1-D_y)D_z$ over ordered distinct pairs is at least
+the average of $D_y(1-D_y)$, by adding the two orders of a pair
+and using $(D_y-D_z)^2\ge0$. Also
+$D_y(1-D_y)\ge e_0(H(G_y)-D_y)$ by~\eqref{eq:sandwich}.
+Integration therefore gives, with $\gamma=e_0\theta p\,a_0^{m-2}$,
+\[
+ A_{i+1}\ge(1-\gamma)A_i+\gamma B_i,\qquad
+ A_L-A_0\ge g\left(L-\frac{1-(1-\gamma)^L}{\gamma}\right).
+\]
+Multiplying the conditional expectation by the good probability at
+each position, the desired actual increase per position per level is
+$\theta p(A_L-A_0)/L$. For fixed $m$ in each nontrivial parameter
+range below, $\gamma$ has a positive uniform lower bound.
+We may therefore lose an arbitrarily small relative error by increasing
+$L$, regardless of the initial scores.
+
+\subsection{Full occupancy}
+Put $x=(1-p)/\beta$ and take $0<\sigma<1/10$. Nondecrease suffices
+for $x\ge2$. For $0\le x\le2$ set
+\[
+             J=\floor{\sigma K},\qquad
+             M=\floor{(1-\sigma)(2-x)K}.
+\]
+If $M<J$, the target gain without the error term is $O(\sigma K)$,
+so we may again use nondecrease. Otherwise use the cyclic predecessors
+above. For $l\le y$ require all entries of $(z,y]$ good, and take
+$r_{zy}=l$. For $l>y$ take the free downward move with $r_{zy}=0$.
+Given good $y$, the sufficient event has probability
+$p^{\max(1,r_{zy})}G_z(t-r_{zy})$. Since $x(2-x)\le1$,
+\[
+ p^M\ge \exp(-Mx\beta-O(M\beta^2))
+       \ge K^{-1+\sigma-o(1)}\ge 2/J
+\]
+for large $K$. This proves~\eqref{eq:amp}. The mean translation at
+distance $l$ is $l(1-l/m)$, hence we can take $g=(M-J)(1-2K/m)$.
+Using $p\ge1-2\beta$ in the preceding score estimate proves
+\eqref{eq:localfull} by choosing $\sigma$ small, then $K,L$ large.
+
+\subsection{Sparse occupancy}
+
+Fix $s\in\mathcal S$. If $\ell_s(p)\le0$ there is nothing to prove.
+Otherwise $p>s/(1+\ln(1/s))$. Let
+\[
+ V(p)=\min\{v(p),v(s)+v(s)^2\},\qquad
+ q=\floor{(1-\sigma)V(p)\ln m},\quad
+ M=\floor{q/\theta},\quad J=\floor{M/\ln m},
+\]
+with $v(1)=+\infty$. The tangent inequality gives $pV(p)\ge\ell_s(p)$.
+Uniformly in this range, $q\asymp_s\ln m$,
+$M\asymp_s m/(\ln m)^2$, and $J\asymp_s m/(\ln m)^3$.
+Also $\theta p/a_0>e_0$ for large $m$.
+
+For a nonwrapping predecessor require exactly $q$ good entries in
+$(z,y]$ and all others there vacant. Given that $y$ is unblocked, the
+probability of this event together with an unblocked predecessor of
+score at least $t-q$ is
+\begin{equation}\label{eq:bin}
+ G_z(t-q)\binom lq\theta^q(1-\theta)^{l-q}p^q .
+\end{equation}
+Indeed the interval event already forces $y$ unblocked, cancelling the
+factor $a_0$ from the predecessor. Here $l\theta=q+O_s(1)$ and
+$q^2/l=o(1)$. Expanding the falling factorial and $(1-\theta)^{l-q}$
+gives $(1+o(1))(l\theta)^q e^{-l\theta}/q!$ for the binomial mass.
+It is $\Omega_s(q^{-1/2})$ by Stirling's formula.
+Since $p^q\ge m^{-1+\sigma}$, the coefficient in~\eqref{eq:bin} is
+at least $2/J$ for large $m$. A wrapping predecessor gives
+$a_0G_z(t)$ with zero gain. Thus~\eqref{eq:amp} applies with
+$g=q(1-M/m)$. Returning to actual good scores proves
+\eqref{eq:localsparse}. All choices can be made for the finite list
+$\mathcal S$ at once.
+
+\section{One table against every proposed net}\label{sec:uniform}
+
+We now prove Propositions~\ref{prop:full} and~\ref{prop:sparse}.
+Local growth was proved under independent, identically distributed
+input states. At the start of the network an adversary may have assigned
+the good labels in any manner. We use a small proportion of the switches
+to reduce variation in the state probabilities.
+
+\subsection{Blocks and clipping}
+A block uses $L$ levels with fixed outside address. Independently in
+each block, with probability $1-\omega$ use only identities. With
+probability $\omega$ use independent uniform suffix choices $j$ on
+every line throughout the block. In this second case allow only
+following a label. Reset vacant scores after every block. Write
+$u=\Pr(\text{good})$ and $\theta=\Pr(\text{occupied})$. Define the
+affine functions
+\begin{equation}\label{eq:affine}
+ \Phi(u,\theta)=
+ \begin{cases}
+ K(2-(1-u)/\beta)&\text{in the full case},\\
+ \ln m\,\bigl((v(s)+v(s)^2)u-sv(s)^2\theta\bigr)&\text{in the sparse case}.
+ \end{cases}
+\end{equation}
+Let the error scale $A$ be $K$ or $\rho\ln m$, respectively.
+Fix a small error budget $\zeta>0$. By Section~\ref{sec:local}, for
+independent equal state laws and arbitrary initial scores, expected
+gain per position per level is at least $\Phi(u,\theta)-\zeta A$
+when $\theta=1$ or $\theta\in[\rho/2,2\rho]$, respectively.
+Indeed one chooses the local tolerance and $\omega$ sufficiently small
+first. Mixing gives zero gain and the positive part of $\Phi$ on this
+domain is $O_{\mathcal S}(A)$, with an absolute bound in the full case.
+
+We need the following uniformity in the initial scores. In any string
+of $l$ levels on $M_0=m^l$ positions the total gain on good labels
+is a convex function of the finite initial scores for fixed states
+and switches. At good endpoint $y$ the increment has the form
+\[
+       \max_{z\to y}\{ f_z-f_y+\text{gain along the path}\}.
+\]
+It includes zero by following $y$. Sort the starting scores, reduce
+each adjacent gap larger than $ml$ to $ml$, and shift the minimum to
+zero. This clipping cannot increase an increment. Positive differences
+can only shrink and any altered negative difference remains at most
+$-ml$, which no path can overcome. If there are no good labels the
+gain is zero. Clipped total gain is between zero and $ml M_0^2$.
+
+In a block with independent incoming state--score pairs, conditional
+on the state vector the mean score at a good entry depends only on
+that entry. Jensen's inequality thus reduces the expected lower bound
+to deterministic initial scores for the potential good entries.
+Clipping these scores to a common bounded box is legitimate even
+before revealing the states, by applying the gap argument to the
+whole list of potential scores. If each state distribution changes
+by total variation at most $\nu$, couple the inputs independently.
+The chance of any discrepancy is at most $M_0\nu$, so the expected
+clipped gain per position per level changes by at most $mM_0^2\nu$.
+This estimate also holds for the infimum over starting scores. In
+particular, if every incoming state law is within $\nu$ of a common
+law satisfying the local hypotheses, the expected gain per position
+per level is at least the bound for that common law minus $mM_0^2\nu$.
+
+\subsection{Mixing within a segment}
+Fix a segment of $W$ levels, a large multiple of $L$, and fix the
+outside address. The resulting group has $m^W$ positions. It contains
+$W/L$ consecutive batches, each partitioning these positions into
+$m^{W-L}$ blocks. At a batch boundary we regroup by the next $L$
+unread digits, leaving the scores and labels in place. Condition
+on the complete history at the start of this segment. For any block
+inside it, average over earlier switches of this segment. The incoming
+state--score pairs at the $m^L$ entries of this block are independent:
+the preceding blocks were indexed in part by the still unread $L$
+digits. Distinct incoming words therefore used disjoint random blocks,
+including the coins deciding between mixing and identity. We do not
+condition on the intermediate scores at the starts of individual blocks.
+
+Write $P_{zy}$ for the probability that entry $z$ of a block is routed
+to position $y$ by following its label. The matrix $P$ is doubly
+stochastic, being an average of permutations. For the output $y_*$
+whose digits are all $m-1$,
+\[
+                     P_{zy_*}\ge \eta=\omega m^{-L}\quad\text{for all }z.
+\]
+Indeed at each step one may choose the current entry as the start of
+the rotated suffix. Let $p_z$ be the incoming probability of one
+state event, either goodness or occupancy, and
+$p'_y=\sum_z P_{zy}p_z$. With $M_0=m^L$ and $\bar p$ the mean,
+\begin{equation}\label{eq:mix}
+ \frac{\sum_z p_z^2-\sum_y(p'_y)^2}{M_0}
+ =\frac1{M_0}\sum_{z,y}P_{zy}(p_z-p'_y)^2
+ \ge\frac{\eta}{M_0}\sum_z(p_z-\bar p)^2 .
+\end{equation}
+For the inequality keep just the column $y_*$ and minimize squared
+deviation at the mean.
+
+Each batch of $L$ levels partitions the group into blocks. At the
+boundary between batches the output and input positions are identical.
+Averaging~\eqref{eq:mix} over blocks and summing over batches telescopes
+the left side to at most one. Hence the fraction of blocks where some
+entry differs from its block mean by more than $\nu$ is at most
+$M_0 L/(\eta W\nu^2)$ per event. If both means are approximated within
+$\nu$, total variation from the mean three-state law is at most $2\nu$.
+
+Choose $\nu$ small and then $W$ large, after $m,L,\omega$ are fixed.
+Clipping and the coupling bound give the local estimate up to another
+$\zeta A$ on blocks close to their mean laws. On exceptional blocks
+use nondecrease. Their total cost can be made at most $\zeta A$ per
+position per level, since the positive part of~\eqref{eq:affine} is
+bounded for fixed $m$. The mean of $\Phi$ over blocks equals its
+value at the proportions at the start of the group. This uses both
+affinity and preservation of the numbers of labels of each type.
+
+\paragraph{Occupancy exceptions.}
+There is one more loss in the sparse case. If $\bar\theta$ lies outside
+$[\rho/2,2\rho]$, the preceding argument uses just nondecrease, with
+loss at most $C_{\mathcal S}\ln m$ per position per level there.
+Choose the occupied set $P$ by independent retention with probability
+$\rho$, independently of the switches. The fraction of exceptional
+blocks is controlled by $P$ and the permutations alone.
+
+Specifically, conditional on permutations before a segment, the
+occupancy indicators at its start are still independent Bernoulli
+variables. The block mean $\bar\theta$ computed with this starting
+configuration is a weighted sum of these indicators. The weights sum
+to one and are at most $m^{-L}$ each, since for each fixed preceding
+routing in the segment we average over $m^L$ distinct entries.
+Thus $\var\bar\theta\le\rho m^{-L}$. The expected fraction of occupancy
+exceptions is at most $4/(\rho m^L)$. Increase $L$ before choosing $W$
+so that with probability at least $3/4$ their total normalized cost
+is at most $\zeta A$, by Markov's inequality. This is a statement
+about the entire network. We will intersect this event with the
+concentration event below, without conditioning on its success.
+
+\subsection{Uniformity in the starting costs}\label{sec:cost}
+
+Fix $P,S$ and arbitrary integer starting scores in $[-md,0]$ on $S$.
+Use $\floor{d/W}$ complete segments and identities in any remaining
+levels. At the start of each group clip the adjacent gaps to $mW$
+\emph{only for measuring its gain}. The actual scores passed to later
+segments are unmodified. The conditional lower bound just proved
+applies to the clipped initial scores as well. The measured gain is
+at most the true gain and lies in $[0,mW M_1^2]$, where $M_1=m^W$.
+
+Reveal one group at a time in each segment. Given the segment start,
+different groups are independent, so subtracting the segment-start
+conditional expectations gives martingale differences for these
+revelations. There are at most $nd/(WM_1)$ groups. By Azuma's
+inequality~\cite{Azuma}, for $\lambda>0$ the probability of a total
+shortfall of $\lambda nd$ from the sum of conditional means is at most
+\begin{equation}\label{eq:az}
+           \exp\left(-\frac{\lambda^2 nd}{2m^2W M_1^3}\right).
+\end{equation}
+The bounded differences concern measured gains within one group.
+Future gains do not enter the bound on one difference.
+
+Take $\lambda=\zeta A$. For each fixed $P$ there are at most
+$(md+2)^n$ choices of $S$ and initial costs. Since $\ln(md+2)=o(d)$,
+the probability of any failure tends to zero. In the sparse case
+average this bound over $P$ and intersect with the occupancy event
+and $\bigl||P|/n-\rho\bigr|\le n^{-1/4}$, the latter holding with probability
+tending to one. We obtain a single realization in which for all choices
+the actual gain is at least
+\begin{equation}\label{eq:global}
+ nd\left(\Phi(|S|/n,|P|/n)-6\zeta A\right).
+\end{equation}
+Here the final incomplete segment costs at most $\zeta A$ per position
+per level overall for large $d$. For finitely many tangents we choose
+all parameters for the list, and the same concentration inequality
+controls the gain for all of them.
+
+Only now put $f_a=-F_S(a)$ for $a\in S$. These are permissible integers
+because a query collects at most $m$ labels per level. Crucially,
+these scores may depend on the entire table, including its last block.
+Each path from $a$ collects at most $F_S(a)$, so all final good scores
+are nonpositive. Total gain is therefore at most $\sum_{a\in S} F_S(a)$.
+In the sparse case the affine term in~\eqref{eq:global} equals
+$|P|\ln n\,\ell_s(|S|/|P|)$ after multiplication by $nd$.
+Choosing $\zeta$ sufficiently small proves both propositions.
+
+\section{Geometric realization}\label{sec:geometry}
+
+Different components must be able to share an input word and choose
+their output words independently. In the critical window we will need
+the further freedom to choose which components to use.
+
+\begin{lemma}[Selecting components]\label{lem:geometry}
+Take $g\ge b$ copies of an interval network with the same radices
+and arbitrary switch choices. Include any desired subset of the labels
+of each copy. There is a realization by distinct sites in $\R^{2b+1}$
+such that for each $a$, any $b$ chosen copies and arbitrary output
+words in those copies, a unit ball containing the origin realizes
+exactly the union of their prescribed traces and avoids the other copies.
+For $b=1$ there is also a planar realization by ellipses tangent to both
+axes. All comparisons are strict.
+\end{lemma}
+
+\subsection{Testing the two ends of a word}
+Index the digits of a label $h$ by their original input. For a base
+$C$ to be chosen sufficiently large, put
+\begin{align*}
+ A_z&=3^z,\quad B_1=1,\quad B_{i+1}=16 A_{m_i-1}B_i,\\
+ H_h&=1+\sum_i A_{h_i}B_i,\qquad
+ w_h=C^{-4H_h},\qquad Y(v)=\sum_i C^{-3A_{v_i}B_i}.
+\end{align*}
+These encodings are injective. The test we shall realize has the form
+\begin{equation}\label{eq:test}
+              U< 2x-x^2,\qquad x=w_h/A,
+\end{equation}
+where $w_a/16\le A\le w_a/8$. In the selected copy $U$ is bounded
+above and below by fixed positive multiples of $(Y(v(h))-Y(t))^2$.
+The constants can depend on the finite number of copies but not on $C$.
+
+If $h\le a$ then $x\ge8$ and the test fails. Otherwise take the highest
+differing digit $i$ and write $z=h_i>a_i$. With $\Delta=H_h-H_a$ we have
+\[
+ 0.6 A_z B_i<\Delta<1.1 A_z B_i,\qquad
+ 8 C^{-4\Delta}\le x\le16 C^{-4\Delta}<1 .
+\]
+Indeed the lower digits contribute less than $B_i/15$ in absolute
+value, and $A_{a_i}\le A_z/3$. If $v(h)\ne t$ let $j$ be the lowest
+differing output digit and $E=A_{\min(v_j(h),t_j)}B_j$. The first
+noncancelling term dominates, so the absolute output difference lies
+between $C^{-3E}/2$ and $2C^{-3E}$. Thus~\eqref{eq:test} is equivalent
+to $3E>2\Delta$. When $j<i$ we have $3E\le3B_i/16$, while for $j>i$
+we have $3E\ge48 A_z B_i$. When $j=i$, $3E$ is at least $3A_z B_i$
+or at most $A_z B_i$ according as the smaller output digit is at least
+$z$ or not. The integer exponents never tie. If $v(h)=t$ the test
+passes directly.
+
+Consequently the first $i-1$ output digits must agree, putting the
+label on the prescribed line. Equality at digit $i$ suffices, even
+when $\pi(z)<z$. Otherwise we need $\min(\pi(z),t_i)\ge z$.
+This proves exactly~\eqref{eq:gate}.
+
+\subsection{Unit balls containing one common point}
+
+The geometric problem is to encode $b$ independent output words using
+one center. When $g=b$ we can put each copy on a unit circle in its own
+coordinate plane. Write $e_j(s)$ for the unit vector at angle $s$ in
+plane $j$. For $Z=\sum_j e_j(s_j)$ the angular part of the test is
+\[
+        1-Z\cdot e_j(z)=1-\cos(z-s_j).
+\]
+This vanishes quadratically at the requested output in each copy.
+To choose $b$ out of more than $b$ copies in the same dimension, we
+use a single curve and prescribe the $b$ zeros of the angular test.
+
+\begin{proof}[Proof of Lemma~\ref{lem:geometry}]
+Choose distinct numbers $\lambda_j\in(0,1/16)$ for the $g$ copies.
+Let
+\[
+ V(z)=b^{-1/2}(\cos z,\sin z,\ldots,\cos bz,\sin bz).
+\]
+In copy $j$ use the sites $(w_h,V(\lambda_j+Y(v(h))))$.
+They are distinct for sufficiently large $C$. For a selected set
+$I$ of $b$ copies let $s_j=\lambda_j+Y(t^{(j)})$ and put
+\[
+ P_*(z)=\prod_{j\in I}(1-\cos(z-s_j)),\qquad
+ c_*=\frac1{2\pi}\int_0^{2\pi}P_*(z)\,dz.
+\]
+This nonnegative trigonometric polynomial has degree $b$ and positive
+mean. Hence $P_*/c_*=1-Z\cdot V$ for some $Z\in\R^{2b}$.
+As $C\to\infty$ the means stay bounded away from zero and $\|Z\|$
+stays bounded, uniformly over all choices in these finite tables.
+Near a selected angle the corresponding factor is comparable to
+$(Y(v(h))-Y(t^{(j)}))^2$ and the other factors are bounded away
+from zero. In every unselected copy the whole product is bounded
+away from zero.
+
+Put $u=w_a/16$, $A=2u/(1+\|Z\|^2u^2)$ and $\lambda=uA$.
+The center $(A,\lambda Z)$ has squared norm $2\lambda<1$.
+Expanding squared distance from a site and dividing the power
+by $A^2$ gives~\eqref{eq:test} with
+\[
+              U=(1+\|Z\|^2u^2)P_*(z)/c_* .
+\]
+Indeed $A^2+\lambda^2\|Z\|^2=2\lambda$ and
+$2\lambda/A^2=1+\|Z\|^2u^2$. In an unselected copy either $x\ge8$
+or $x\to0$, so all its sites are excluded. The preceding digit
+comparison handles the selected copies. We choose $C$ only after
+fixing all finite parameters.
+
+For $b=1$, instead use planar sites $(w_h,1+\lambda_j+Y(v(h)))$
+in copy $j$. For the single selected copy $j_0$ take the ellipse
+centered at $(A,1+s_{j_0})$ with semiaxes $A,1+s_{j_0}$, where
+$A=w_a/8$. Now $U=(\lambda_j+Y(v(h))-s_{j_0})^2/(1+s_{j_0})^2$.
+The same comparison proves the planar assertion.
+\end{proof}
+
+Embedding in a larger coordinate space by zero padding preserves
+unit radii and the common interior point. Paraboloid lifting then
+realizes the traces in $\R^{2b+2}$ by halfspaces, as required for
+both $D=2b+2$ and $D=2b+3$.
+
+\section{Matching the leading constant and the finite profile}
+\label{sec:finish}
+
+\subsection{Fully occupied copies}
+Take $b$ copies of the table in Proposition~\ref{prop:full}.
+If a proposed net chooses at most $b\beta n$ labels in total, let
+$S_j$ be its complement in copy $j$. Summing~\eqref{eq:full} over
+the copies and extending each sum to all $a$ by nonnegativity gives
+\[
+       \sum_a\sum_{j=1}^b F_{S_j}(a)\ge (1-\xi)bndK .
+\]
+There is a \emph{common} input $a$ from which independent choices of
+the outputs collect at least $(1-\xi)bdK$ sites while avoiding the net.
+This is the point of charging the starting scores.
+
+Fix $0<\xi<1/4$, take $K$ sufficiently large, and set
+\[
+ d=\floor{\log_m R},\qquad n=m^d,\qquad
+ q=\floor{(1-2\xi)dKR/n}.
+\]
+Use $q$ disjoint groups, each consisting of $b$ copies as above.
+Lemma~\ref{lem:geometry} with $g=qb$ allows us to query precisely the
+$b$ copies in any one group. The total sample size is $N_0=qbn$,
+so $N_0/R\le(1-2\xi)bdK$. The witness in any undercovered group
+is strictly heavy for the whole input. Hence
+\begin{equation}\label{eq:fullend}
+ \tau>qb\beta n\ \ge\
+ (1-2\xi-o_R(1))\,bR\ln R\,\frac{\ln K}{\ln m}.
+\end{equation}
+For the rounding error use $n\le R$ and $d\to\infty$ at fixed $K$.
+Since $\ln K/\ln m\to1$ as $K\to\infty$, this proves the lower bound
+in Theorem~\ref{thm:lead}. All choices of $K,d$ are independent
+of $b$, even though the scale in the geometric realization may depend
+on $b$.
+
+This construction also treats $r/(b\ln R)\to\infty$ in
+Theorem~\ref{thm:profile}. For a prescribed $N=Rr$, we have
+$N_0=O_\xi(bR\ln R)=o(N)$, with $K$ fixed as a function of $\xi$.
+Replace each site by $\floor{N/N_0}$ distinct nearby sites preserving
+every sign in the finite witness family. Put the remaining sites
+outside all witnesses, before lifting in the halfspace case.
+The factor $(1-\xi)/(1-2\xi)>1$ in the heaviness guarantee absorbs
+the rounding. Projecting a proposed net back to the original labels
+shows that~\eqref{eq:fullend} still holds. The upper bound follows
+from~\eqref{eq:upper} since $1-e^{-z}\sim z$ as $z\downarrow0$.
+
+\subsection{The critical window}
+
+Set $X=N/b\to\infty$. For $c=r/(b\ln R)$ in a fixed compact
+subinterval of $(0,\infty)$ we have $X=cR\ln R$ and
+$\ln X\sim\ln R$ uniformly. Take the sparse construction with
+\[
+ d=\floor{\log_m(X/\ln X)},\qquad n=m^d,\qquad
+                g=\floor{N/|P|}.
+\]
+For fixed $m$, $\ln n\sim\ln X$, $g/b\to\infty$, and the remainder
+$N-g|P|<|P|$ is $o(N)$. Realize $g$ copies by Lemma~\ref{lem:geometry}
+and place the remainder outside all witnesses.
+
+Fix $0<s<1$ and $0<\delta<1-s$. If at least $(s+\delta)N$ sites are
+unselected, a positive fraction of the copies have at least $s|P|$
+unselected sites. In each such copy,~\eqref{eq:many} holds at a
+positive fraction of all input words, bounded below independently
+of $N,b$. By averaging over words we find one input with
+\eqref{eq:many} in at least $b$ copies. Select those copies and use
+the maximizing output in each. The resulting range avoids the net
+and contains at least
+\begin{equation}\label{eq:manyend}
+                  b(v(s)-2\xi/s)\ln n
+\end{equation}
+sites.
+
+For $c$ fixed choose $s$ just above $\exp(-1/c)$. Then $v(s)>c$,
+and we can choose $\xi$ so that~\eqref{eq:manyend} exceeds $r$
+for large $X$. Thus $H_{\cF}(N,r)/N\ge1-s-\delta$.
+For clarity, to achieve additive error $\eta>0$ uniformly on
+$[c_1,c_2]$, cover that interval by neighborhoods on each of which
+one choice of $s$ satisfies
+\[
+              e^{-1/c}<s<e^{-1/c}+\eta/2,\qquad v(s)>c .
+\]
+Take a finite subcover with strict inequalities on the closures relative
+to the interval, and a common sufficiently small $\xi,\delta$ with
+$\delta<\eta/2$. Proposition~\ref{prop:sparse} uses all these tangents
+simultaneously. The sample depends on $N,b$ and the tolerance but
+not on $r$. Let the tolerance tend to zero by a diagonal choice as
+$X$ grows. Lemma~\ref{lem:critup} supplies the reverse inequality.
+The limiting fraction is bounded away from zero on the chosen compact
+interval, so the relative conclusion follows.
+
+\subsection{When nearly every point is needed}
+
+Suppose $r/(b\ln R)\to0$. If $X=N/b\to\infty$, then
+$r/b=o(\ln X)$. Indeed, when $r/b\ge1$ we have $X\ge R$, and otherwise
+$r/b$ is bounded. For fixed $c>0$ use the critical construction at
+$r'=\ceil{cb\ln X}$. Then $r'\ge r$ eventually,
+$N/r'\to\infty$ and $r'/(b\ln(N/r'))\to c$. Monotonicity gives a
+lower limit of at least $1-e^{-1/c}$ for $H_{\cF}(N,r)/N$.
+Let $c\downarrow0$.
+
+If $X$ stays bounded then $r/b=X/R\to0$. We record the exact
+extreme case. If $r\le b$, there are $N$ sites on which every
+$r$-subset is a trace of a unit ball containing the origin.
+Choose $N$ distinct angles in $(0,1/16)$ and use the same curve $V$
+as in Lemma~\ref{lem:geometry}. For the desired $r$ angles take the
+product of the $r$ factors $1-\cos(z-s_j)$. Its degree is at most
+$b$, so normalization gives $Z\cdot V=1$ on precisely those angles
+and a strict smaller value elsewhere. Choose $0<\alpha<1$ larger
+than every other value. At sites $(0,(1+\gamma)V)$ use the center
+$(0,tZ)$ with $t=\gamma/\alpha$. The test is
+\[
+         Z\cdot V>
+         \frac{(1+\gamma)^2-1+t^2\|Z\|^2}{2(1+\gamma)t}
+                        \longrightarrow\alpha
+                        \qquad(\gamma\downarrow0).
+\]
+Choose one small $\gamma$ for all finitely many subsets. All centers
+have norm less than one. Hitting every $r$-subset requires $N-r+1$
+points, which always suffice. The planar case with $b=1$ cannot
+have $X$ bounded and $R\to\infty$.
+
+Every sequence has a subsequence along which $r/(b\ln R)$ has a limit
+in $[0,\infty]$, with a further subsequence for the alternative on $X$
+if needed. All three regimes give the same relative assertion, proving
+Theorem~\ref{thm:profile}.
+
+\section{Logarithmic coordinate length for halfspaces}\label{sec:bits}
+
+The powers in Section~\ref{sec:geometry} can grow rapidly with the
+number of digits. To limit coordinate size, we renew the labels after
+a fixed number of levels and transfer scores by position.
+
+\begin{theorem}\label{thm:bits}
+For every $\delta>0$, every sufficiently large $R$ and every $D\ge4$,
+there is a finite set of integer points in $\R^D$ with a finite family
+of halfspaces, each containing strictly more than a $1/R$ fraction
+of the points, for which every transversal has size at least
+$(1-\delta)b R\ln R$. Each coordinate, coefficient and intercept uses
+$O_\delta(\ln R)$ bits, independently of $D$.
+
+For the dual system of axis-parallel ellipses, in which one selects
+input ellipses to cover all points of depth at least a $1/R$ fraction,
+the worst-case minimum is $(1+o(1))R\ln R$. The lower bound to any
+fixed relative accuracy admits dyadic data of $O_\delta(\ln R)$ bits.
+\end{theorem}
+
+\subsection{Renewing labels}
+
+Use the full case of Sections~\ref{sec:local} and~\ref{sec:uniform}.
+After fixing $K,m,L,W$ choose a large multiple $U$ of $W$.
+Set $M=m^U$, $d=UT$, $n=M^T$. Regard the $d$ digits as $T$ words
+of $U$ digits, indexed from $0$ to $T-1$. At word level $i$, for
+each fixed higher input $a_{>i}$ and lower output $t_{<i}$, install
+an independent $U$-level table with its own $M$ fresh labels.
+In total there are $nT$ labels. A query visits one small table per
+word level and takes its trace for $(a_i,t_i)$. No label belongs to
+two small tables.
+
+We claim that for large $T$, one such network satisfies, for every
+subset $S$ of good labels,
+\begin{equation}\label{eq:reset}
+        \sum_a F_S(a)\ge ndK\left(2-\frac{1-|S|/(nT)}{\beta}-\xi\right).
+\end{equation}
+Assign a finite starting score at \emph{every} position. At a word
+boundary the score at that position is handed to its new label.
+Within one word, good labels use the previous rule. A blocked label
+passes its own score only along its own route and collects nothing,
+even on an identity line. Consequently every position can pass a
+score to the next table without collecting a blocked label. Good
+paths within the word are unaffected by the blocked paths.
+
+For each segment the gain on good labels alone obeys the conditional
+estimate in Section~\ref{sec:uniform}. The other labels incur no
+loss. As $W$ divides $U$, no segment straddles a renewal and the
+mean good fraction over levels is $|S|/(nT)$. The shortfall probability
+for fixed $S$ and integer initial scores in $[-md,0]$ is at most
+$\exp(-cnd)$ by~\eqref{eq:az}, where $c>0$ is independent of $U$.
+There are at most $2^{nT}(md+1)^n$ choices. Choose $U$ so that
+$(\ln2)/U<c/2$, then take $T$ large. The union bound applies.
+Setting every initial score to $-F_S(a)$ gives~\eqref{eq:reset}
+because all terminal scores are nonpositive. This order of choices
+is what permits the renewal length to remain fixed.
+
+\subsection{Writing the addresses as coordinates}
+
+Within a small table take the encoding in Section~\ref{sec:geometry}
+with a fixed sufficiently large power of two as base. Write
+$X_a=8/w_a$ and $Y_t=Y(t)$. The local test is
+\begin{equation}\label{eq:localellipse}
+                  (w_h X_a-1)^2+(Y_t-Y_{v(h)})^2<1.
+\end{equation}
+Every comparison is strict. There are only finitely many local
+tables, since $U,m$ are fixed. Choose a sufficiently large fixed
+power of two $Q$ and encode the global query by
+\[
+              x=\sum_{j=0}^{T-1}Q^j X_{a_j},
+       \qquad y=\sum_{j=0}^{T-1}Q^{-j}Y_{t_j}.
+\]
+For a label at word level $i$ let $A,V$ be the corresponding partial
+sums for its prescribed higher inputs and lower outputs. Give it the
+ellipse
+\begin{equation}\label{eq:short}
+ \left(w_hQ^{-i}(x-A)-1\right)^2+
+ \left(Q^i(y-V)-Y_{v(h)}\right)^2<1 .
+\end{equation}
+When the address agrees, the normalized arguments differ from
+$X_{a_i},Y_{t_i}$ by $O_{m,U}(Q^{-1})$. A wrong higher input digit
+at the largest discrepant word $j>i$ leaves a discrepancy at least
+$\tfrac12\min_{a\ne a'}|X_a-X_{a'}|\,Q^{j-i}$ after scaling, by
+bounding the remaining geometric series. A wrong earlier output word
+has the analogous bound with the least discrepant $j<i$ and the
+$Y$ gap. Thus one mismatch excludes the label, and a correct address
+preserves the strict local signs. The resulting margin is bounded
+below independently of $T$.
+
+Use $b$ copies sharing $x$ and having private $y_j$. Expand the test,
+move one to the left and divide by the positive coefficient of $x^2$.
+The inequality has the form
+\[
+           x^2+c_0+c_1x+c_{j,1}y_j+c_{j,2}y_j^2<0 .
+\]
+The label is a point with these coefficients in $2+2b$ coordinates
+and zeros in the other private positions. A query is a halfspace
+with the displayed monomials as normal coordinates and intercept
+$-x^2$. The labels give distinct coefficient vectors. Indeed, within a copy
+the horizontal semiaxis $Q^i/w_h$ first identifies $i$, by the large
+choice of $Q$, and then $h$. Its center identifies the encoded higher
+input. If earlier output words differ, the first such difference in
+the vertical center dominates every later term, including the local
+offset. Distinct copies use different private quadratic coordinates.
+The ellipses themselves therefore also have distinct parameters.
+All denominators divide a common power of two with exponent $O_{m,U}(T)$,
+since $Q$ and the inverses of the $w_h$ are powers of two, and the
+magnitudes are at most $2^{O_{m,U}(T)}$. Scale all data vectors by
+the common denominator and adjust the intercept accordingly. Clearing
+the denominators in each test then gives integer points and integer
+halfspaces. Each test coefficient uses the same bit bound regardless
+of the number of copies.
+
+Finally, take
+\[
+ T=\floor{\log_M R},\qquad
+ q=\floor{(1-2\xi)UKR/n}.
+\]
+Use $q$ groups of $b$ copies, separated by adding a multiple of
+$Q^T$ to both $x$ and $A$ in each group. The spacing multiplier is a
+large fixed integer compared with all local horizontal digits and
+inverse $w_h$. A query in one group then misses every other group.
+We have $q=O_{m,U,K}(1)$ and the same bit estimates.
+The extra leading horizontal digit also distinguishes the groups.
+The total size is $qbnT$. If a group is hit by at most $b\beta nT$
+chosen labels,~\eqref{eq:reset} gives a missed query collecting
+at least $(1-\xi)bdK$ labels, more than $qbnT/R$. Hence
+\[
+ \frac{\tau}{bR\ln R}\ \ge\
+ \left(1-2\xi-\frac1{UK}\right)
+ \frac{\ln K}{\ln m}\,\frac{\ln n}{\ln R}.
+\]
+Here $\ln n=\ln R-O_{m,U}(1)$. Choosing $\xi,K,U$ in the order above
+proves the desired lower bound. For ellipses the same test with $b=1$
+realizes a dual range space. Conversely, normalizing the $x^2$ coefficient
+of any axis-parallel ellipse gives exactly a four-coordinate point
+as above. Proposition~\ref{prop:upper} gives the matching dual upper
+bound. This proves Theorem~\ref{thm:bits}.
+
+\section{How many points can one omit?}\label{sec:small}
+
+Here $b=1$. Thus $D$ is four or five, and the planar case lifts to
+dimension four. Set $k=r-1\ge1$ and $g=(\ln N)/k$. We prove the
+following stronger bounds, with absolute positive constants:
+\begin{equation}\label{eq:small}
+ c_0 N^{1-1/k}\le N-H_{\cF}(N,k+1)
+       \le C_0 N^{1-1/k}\min\{k,(1+g)^6\}.
+\end{equation}
+For fixed $r$, the factor $k$ suffices. The alternative factor is
+useful when $g$ tends to infinity more slowly than $\ln k$.
+
+For the lower bound on the number omitted, count all halfspace traces
+of size $r$ after lifting. There are at most $C N^2 r^3$ by
+Lemma~\ref{lem:shallow}, increasing the counting threshold to
+$\max(D,r)$ and adjusting $C$ for $N\le D$. Each heavy trace
+contains one of them. Retain each site with probability
+$p=(2C N r^3)^{-1/k}$ and delete one site from each retained
+$r$-trace. The expected number left is at least $Np/2$, as required
+since $r^{3/(r-1)}$ is bounded.
+
+\subsection{A query visiting one label at a time}
+
+Use the network of Section~\ref{sec:network} with arbitrary permutations
+and with a different query rule. For each pair of words $a,t$ read
+the label at the position $(a_{>i},t_{\le i})$ after $i$ digits,
+including the initial and final positions. Take the distinct labels
+read whose input words are at least $a$.
+
+To realize these queries, let $B_1=1$, $B_{i+1}=(2m_i-1)B_i$,
+$C=64\max_i m_i$, and put
+\[
+ A_h=\sum_i h_i B_i,\quad w_h=C^{-4(1+A_h)},\qquad
+ Y(v)=\sum_i v_i C^{-B_i},\qquad x_h=\frac{2w_h}{1+w_h^2}.
+\]
+For $y=Y(v(h))$ use the planar site $(x_h,1+y)$ or the spatial
+site $(x_h,V_0(y))$, where
+$V_0(y)=(1-y^2,2y)/(1+y^2)$. With $s=Y(t)$ take the ellipse with
+center and semiaxes $(x_a,1+s)$ or the unit ball centered at
+$(x_a,2w_a^2V_0(s)/(1+w_a^2))$. The latter center has squared norm
+$4w_a^2/(1+w_a^2)<1$. Both tests reduce to
+\[
+           \tfrac12(y-s)^2\le U\le4(y-s)^2,\qquad
+           U<2x-x^2,\qquad x=x_h/x_a ,
+\]
+where $U=(y-s)^2/(1+s)^2$ for ellipses and
+$U=(1+w_a^2)(1-V_0(y)\cdot V_0(s))$ for balls.
+
+If $h<a$ then $x>2$. Otherwise $x\le1$ and lies between
+$\tfrac12 C^{-4(A_h-A_a)}$ and $2C^{-4(A_h-A_a)}$.
+When the first differing output digit is $i$, the vertical difference
+is between $C^{-B_i}/2$ and $2(\max_j m_j)C^{-B_i}$ in absolute value.
+Now $\sum_{j<i}(m_j-1)B_j=(B_i-1)/2$. Thus $A_h-A_a$ is at most
+$(B_i-1)/2$ when $h_{\ge i}=a_{\ge i}$, and at least $(B_i+1)/2$
+otherwise. In the former case $U<x$, in the latter $U>2x$.
+This is precisely the test for reading the label just before the
+first output discrepancy. If it was read any earlier, the higher
+input digits still agree at this last possible step. Equality of
+the complete outputs also gives membership when $h\ge a$.
+
+Fix a set $S$ of labels. A path may stay on its label or switch to
+a larger entry of the same line within $S$, taking the output digit
+of the new label. Each change strictly increases the original word.
+The resulting query reads exactly the successive labels, with no
+additional sites. We need a path making at least $k$ changes.
+On each line update scores, starting from zero, by
+\begin{equation}\label{eq:records}
+ f'_z=\max\{f_z,\ 1+\max_{u<z,\ u\in S}f_u\}\qquad(z\in S)
+\end{equation}
+using the entry order, with the second term omitted for an empty
+maximum. Scores travel with labels. The new scores are nondecreasing
+on the line. An unchanged entry had old score strictly above all
+previous old scores on that line, so all unchanged entries there
+have distinct new scores.
+
+\paragraph{Short paths.}
+Let $n=2^{\ceil{\log_2 N}}$ and choose $d=k$ power-of-two radices with
+their binary logarithms as equal as possible and product $n$.
+It suffices here to consider $g$ large, since otherwise the trivial
+bound $N$ suffices in~\eqref{eq:small} after adjusting $C_0$.
+Take identity permutations. A set with no path increasing in every
+coordinate has size at most $\sum_i n/m_i$. Indeed remove the first
+selected point on each line in the first direction. Every remaining
+site has a possible predecessor. In each slice at fixed first digit
+the remaining sites must avoid a path increasing through all remaining
+directions, so induction proves the bound. Since $\min_i m_i\ge
+N^{1/k}/2$, this gives $4kN^{1-1/k}$. Delete arbitrary sites down to
+$N$ points. A path entirely among the survivors keeps its original
+trace. This proves the estimate with factor $k$, and suffices when
+$k\le g^6$.
+
+\subsection{Long paths and a conditional entropy bound}
+
+Suppose $k>g^6$, with $g$ sufficiently large. Take
+\[
+ d=k+\ceil{k/g},\qquad n=2^{\ceil{\log_2 N}},\qquad
+ m=\min_i m_i,\qquad A=\ceil{g^5 n/m},
+\]
+again balancing the binary logarithms of the radices over $d$ digits.
+Then $\ln m=g+O(1)$, and $A<n$. Use independent uniform permutations
+on all lines. For a fixed $A$-set $S$, if no path changes $k$ times,
+each label gains at most $k-1$ in all the updates. At least
+$(d-k+1)A$ of the $Ad$ updates must then leave its score unchanged.
+We show simultaneously for all such $S$ that there are fewer.
+
+Partition the levels into consecutive segments of length $l$, with
+a possibly shorter last segment. At the start of a segment, condition
+on the past and assign to each label in $S$ a group and a bit, as
+prescribed functions of its score at that time. Keep the colors
+fixed within this segment. On each line, read the entries of $S$
+in order. For counts $n_0,n_1$ of the bits within each group put
+$\Psi=\sum_{\rm groups}\min(n_0,n_1)$. For $\lambda\ge1$ let
+\[
+ Z=\max_{\text{deletions making bits nondecreasing within groups}}
+       \left\{(\ln2)\Psi_{\rm kept}-\lambda\,\#\text{deletions}\right\}.
+\]
+
+\begin{lemma}\label{lem:entropy}
+For a segment of length $l'$ the expected sum of $Z$ over its lines,
+conditional on the past, is at most $A\ln2+A l'e^{-\lambda}$.
+For any $u>0$, the full sum satisfies
+\begin{equation}\label{eq:concentrate}
+ \Pr\left\{\sum Z>A\ceil{d/l}\ln2+Ad(e^{-\lambda}+u)\right\}
+ \le\exp\left\{-\frac{c A d u^2}{l^2(1+\lambda)^2}\right\}
+\end{equation}
+for an absolute $c>0$.
+\end{lemma}
+\begin{proof}
+Write $P_0$ for the output prefix already fixed at the segment start.
+On a single line at level $i$, trace each incoming position backwards
+to that start. Its preimage is uniform among positions with the
+specified $P_0,h_{\ge i}$, because each inverse permutation reveals
+one uniform digit. Preimages at different entries are independent,
+since different unread $h_i$ use disjoint earlier switches.
+No independence between different lines is needed.
+
+Let $\mu$ be the law of the membership indicators and colors on this
+line. For a comparison law $\nu$, keep the same indicators and group
+names. Independently resample the bits within each group from the
+pooled law, that of a uniform label in $S$ conditional on
+$P_0,h_{>i}$ and its group, without conditioning on $h_i$.
+For a fixed deletion pattern and fixed surviving bit counts per group,
+the probability under $\nu$ that all retained groups are ordered is
+\[
+ \prod_{\rm groups}\binom{n_0+n_1}{n_0}^{-1}\le2^{-\Psi_{\rm kept}}.
+\]
+This follows from exchangeability within each group and
+$\binom{a+b}a\ge2^{\min(a,b)}$. Bounding the exponential of a maximum
+by the sum over all deletion patterns gives
+$\E_\nu e^Z\le(1+e^{-\lambda})^{a_*}$ conditional on the membership
+indicators and group names, with $a_*$ entries present.
+
+For probability laws on finite alphabets write
+$\KL(\mu\|\nu)=\sum_x\mu(x)\ln(\mu(x)/\nu(x))$. Jensen's inequality
+applied to $e^Z\nu/\mu$ gives
+$\E_\mu Z\le\KL(\mu\|\nu)+\ln\E_\nu e^Z$. Apply this conditionally
+and then average. The cost per line is at most its relative entropy
+plus $e^{-\lambda}\E a_*$, since the conditioning data have the
+same law. The relative entropy is additive over independent entries.
+
+For a uniform label of $S$, denote its bit by $B$ and its group by $G$.
+Let $j_0$ be the first level of the current segment. In the next
+display $P_0,h_{\ge i},G,B$ are all read from this uniform label
+at the segment start. Summing the relative entropies over the lines
+at level $i$ gives exactly
+\[
+        A\, I(B;h_i\mid P_0,h_{>i},G).
+\]
+Indeed, for fixed $P_0,h_{\ge i}$ there are
+$M_i=\prod_{j_0\le j<i}m_j$ possible intervening output prefixes.
+For each prefix, each of the $M_i$ eligible segment-start labels
+is sampled with probability $1/M_i$. The contribution of a label
+of $S$, after summation over prefixes, is therefore the logarithm of
+\[
+ \frac{\Pr(B\mid P_0,h_{\ge i},G)}
+      {\Pr(B\mid P_0,h_{>i},G)}
+\]
+evaluated at that label. The ratios telescope when multiplied over
+the segment. Equivalently, the chain rule for conditional mutual
+information~\cite{CT} bounds the cost by $A$ times the entropy of
+one bit, at most $A\ln2$. This proves the expectation bound.
+
+Within a segment reveal only the destinations of the labels of $S$,
+in level order. Given the past, two possible choices for a destination
+can be coupled by transposing two outputs on this line, leaving later
+permutations unchanged. At each later level at most two labels occupy
+different positions. Inserting or deleting one colored entry changes
+$Z$ by at most $1+\lambda$, by dropping the new entry or restricting
+an optimal deletion pattern. Thus the conditional expectation of this
+segment's sum changes by at most $4l(1+\lambda)$ per revelation.
+There are at most $Ad$ revelations. Concatenate the Doob differences
+for each segment centered at its own starting conditional expectation.
+Any remaining permutations can be exposed at the end of the segment
+with zero difference. Azuma's inequality gives~\eqref{eq:concentrate}.
+\end{proof}
+
+\subsection{Counting the unchanged updates}
+
+Set $B_0=\ceil{g^3}$ and $B_j=2^j B_0$, using these symbols only in
+this subsection. Let $J$ be minimal with $B_J>d$.
+For a shift $0\le v<B_J$ and $0\le j<J$ take the group and bit of
+an integer score $f$ to be
+\[
+ \floor{(f+v)/B_{j+1}},\qquad
+                  \floor{(f+v)/B_j}\bmod 2 .
+\]
+Apply Lemma~\ref{lem:entropy} separately at each resolution with
+\[
+ l_j=\ceil{g\ln g\,(j+1)^2},\qquad u_j=1/l_j,\qquad
+ \lambda_j=2\ln(g(j+1)).
+\]
+For sufficiently large $g$ a single choice of permutations satisfies
+all these bounds for all $\binom nA$ choices of $S$ and all shifts.
+Indeed the negative exponent in~\eqref{eq:concentrate} has magnitude at least
+\[
+       \frac{c'Ad}{(g\ln g)^4(1+\ln d)^{10}}\gg Ag ,
+\]
+where the ratio to $Ag$ tends to infinity since $d>g^6$ and
+$d/(1+\ln d)^{10}$ is eventually increasing.
+Moreover $\ln\binom nA\le A\ln(en/A)=O(Ag)$ and $B_J\le2d$.
+
+On a line at level $i$ now compute $\Psi_j$ using scores \emph{after}
+the update. These are ordered by~\eqref{eq:records}. To compare them
+with the frozen colors for this resolution, delete entries whose score
+has crossed a boundary of width $B_j$ since the segment start. The
+remaining colors agree and are ordered. With $a$ deleted entries,
+$(\ln2)\Psi_j\le Z+(\lambda_j+\ln2)a$. Averaged over uniform shifts,
+the probability of a crossing between $f$ and $f'\ge f$ is at most
+$(f'-f)/B_j$. Each score increases by at most $d$ in total, and each
+increase is charged at most $l_j$ times. Hence
+\begin{equation}\label{eq:bitsum}
+ \frac{\E_v\sum_{\rm lines}\sum_{j<J}\Psi_j}{Ad}
+ \le C\sum_{j<J}\left(\frac1{l_j}+\frac1d+e^{-\lambda_j}
+                         +\frac{(1+\lambda_j)l_j}{B_j}\right)
+ =o(1/g).
+\end{equation}
+The four contributions are respectively $O(1/(g\ln g))$,
+$O((\ln d)/d)$, $O(g^{-2})$ and $O((\ln g)^2/g^2)$.
+
+On any line the updated scores belong to at most two coarsest bins,
+since they lie in $[0,d]$. In each bin follow the child containing
+more unchanged entries and charge the others to the corresponding
+minority count in $\Psi_j$. This is legitimate since the smaller
+of the two unchanged counts is at most the smaller of the two total
+counts. At the finest width $B_0$, at most $B_0$ unchanged entries
+remain per followed bin, by distinctness of their integer scores.
+Thus the unchanged count on the line is at most $2B_0+\sum_{j<J}\Psi_j$.
+There are at most $n/m$ lines per level. By~\eqref{eq:bitsum} the
+unchanged fraction is at most $2B_0 n/(mA)+o(1/g)=o(1/g)$.
+This contradicts the required fraction $(d-k+1)/d\sim1/g$.
+
+Every $A$-set therefore contains a path changing labels at least $k$
+times. Its query is wholly in that set and contains at least $k+1$
+distinct labels, including its starting label. Deleting down to $N$ sites
+preserves this property on the survivors. Since
+$A=O(g^5N^{1-1/k})$, this proves~\eqref{eq:small} for large $k$.
+For $g$ bounded increase the absolute constant and use the trivial
+bound, completing~\eqref{eq:small}.
+
+If $r=o(\ln N)$, then $g\to\infty$ and~\eqref{eq:small} determines
+the logarithm in~\eqref{eq:omit} up to $O(1+\ln(1+g))=o(g)$.
+Here $\ln R\sim\ln N$. When $r/\ln R$ tends to a positive finite
+limit, take logarithms of the complementary fraction in
+Theorem~\ref{thm:profile}. When $r/\ln R\to\infty$, use
+$-\ln(1-x)\sim x$ for $x=H_{\cF}(N,r)/N\to0$.
+Together these cases prove Theorem~\ref{thm:omit}.
+
+\section{Further questions}
+
+The limiting profile leaves open the next term in the size of the net.
+For fixed $D$, Proposition~\ref{prop:upper} has additive error
+$O_D(R\ln\ln R)$. Can the upper and lower estimates both be brought
+within $O_D(R)$ of $bR\ln R$?
+
+Mustafa and Varadarajan~\cite[Section 47.6, Problem 6]{MV} ask about a
+single construction for all values of $\eps$. Theorem~\ref{thm:profile}
+gives the sharp asymptotic simultaneously on compact intervals of
+critical ratios. Even the order of growth raises a question on more
+widely separated scales. For fixed $0<\alpha<\beta<1$, can one
+$N$-point set in $\R^3$ force every net for balls at threshold $r$
+to have size $\Omega_{\alpha,\beta}((N/r)\ln(N/r))$ simultaneously
+for all integers $N^\alpha\le r\le N^\beta$?
+
+For $b=1$ the omitted set has order $N^{1-1/(r-1)}$ at fixed $r$.
+For $r\le b$ its worst-case size is exactly $r-1$. Determining a
+corresponding asymptotic for higher dimensions and fixed $r>b$ would
+refine~\eqref{eq:profile} in the range where it gives only $H/N\to1$.
+
+\section*{Finite checks}
+The accompanying Python programs check small switch tables by enumerating
+queries, comparing the score recurrences with direct enumeration, and
+testing strict geometric signs by integer or rational arithmetic.
+They include a separate enumeration of the conditional probabilities
+in~\eqref{eq:bin} and a check of the transfer of scores across renewal
+boundaries. The asymptotic proofs use no numerical estimates from these
+programs.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Finite comparison & Cases\\
+\midrule
+Full-table scores against direct query enumeration & $17\,728$\\
+Three-state assignments on the sparse examples & $19\,683$\\
+Conditional predecessor identities & $30$\\
+Subsets and switch choices across a renewal & $4\,096$\\
+Squared distances for two selected components among four & $3\,888$\\
+Subset checks for the increasing-path recurrence & $71\,888$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section*{Use of generative AI}
+The authors acknowledge the use of generative artificial intelligence in
+this work. They take full responsibility for the entire paper, including
+the validity of the mathematical arguments, the proper attribution of
+prior work, and the accuracy of the accompanying verification programs.
+
+\begin{thebibliography}{99}
+\bibitem{Azuma} K.~Azuma.
+\href{https://doi.org/10.2748/tmj/1178243286}{Weighted sums of certain dependent random variables}.
+\emph{Tohoku Math. J.} (2) \textbf{19} (1967), 357--367.
+
+\bibitem{CXZ} X.~Cao, W.~Xiao and W.~Zhao.
+\href{https://arxiv.org/abs/2612.15139v2}{Tight bounds for strong $\eps$-nets for three-dimensional balls and axis-parallel ellipses}.
+arXiv:2612.15139v2 (2026).
+
+\bibitem{CS} K.~L.~Clarkson and P.~W.~Shor.
+\href{https://doi.org/10.1007/BF02187740}{Applications of random sampling in computational geometry, II}.
+\emph{Discrete Comput. Geom.} \textbf{4} (1989), 387--421.
+
+\bibitem{CT} T.~M.~Cover and J.~A.~Thomas.
+\emph{Elements of Information Theory}. Second edition, Wiley, 2006.
+
+\bibitem{HW} D.~Haussler and E.~Welzl.
+\href{https://doi.org/10.1007/BF02187876}{$\eps$-nets and simplex range queries}.
+\emph{Discrete Comput. Geom.} \textbf{2} (1987), 127--151.
+
+\bibitem{KPW} J.~Koml\'os, J.~Pach and G.~Woeginger.
+\href{https://doi.org/10.1007/BF02187833}{Almost tight bounds for $\eps$-nets}.
+\emph{Discrete Comput. Geom.} \textbf{7} (1992), 163--173.
+
+\bibitem{KMP} A.~Kupavskii, N.~H.~Mustafa and J.~Pach.
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2016.54}{New lower bounds for $\eps$-nets}.
+In \emph{32nd International Symposium on Computational Geometry},
+LIPIcs \textbf{51} (2016), 54:1--54:16.
+
+\bibitem{MV} N.~H.~Mustafa and K.~Varadarajan.
+\href{https://arxiv.org/abs/1702.03676}{$\eps$-approximations and $\eps$-nets}.
+In J.~E.~Goodman, J.~O'Rourke and C.~D.~T\'oth (eds.),
+\emph{Handbook of Discrete and Computational Geometry}, third edition,
+Chapter~47, CRC Press, 2017, 1241--1267.
+
+\bibitem{PT} J.~Pach and G.~Tardos.
+\href{https://doi.org/10.1090/S0894-0347-2012-00759-0}{Tight lower bounds for the size of epsilon-nets}.
+\emph{J. Amer. Math. Soc.} \textbf{26} (2013), 645--658.
+\end{thebibliography}
+\end{document}

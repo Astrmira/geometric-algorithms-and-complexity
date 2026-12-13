@@ -12,12 +12,16 @@ from zipfile import ZipFile
 BASE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE / "paper/arxiv"))
 from bundle import ARCHIVE, PAPER, PUB, Source, digest
-from prepare import contents
+from prepare import PACKAGE, archive, contents
 
 
 def export_files(source: Source) -> dict[str, bytes]:
     expected = contents(source)
-    with ZipFile(BytesIO(source.read(ARCHIVE))) as package:
+    # 旧提交和工作区可能已有投稿包。按提交导出时只使用该提交的材料。
+    has_package = (bool(source.git("ls-tree", "--name-only", source.rev, "--", ARCHIVE))
+                   if source.rev else PACKAGE.is_file())
+    data_zip = source.read(ARCHIVE) if has_package else archive(expected)
+    with ZipFile(BytesIO(data_zip)) as package:
         actual = package.namelist()
         if len(actual) != len(expected) or set(actual) != set(expected):
             raise ValueError("投稿包文件清单与分篇不一致。")

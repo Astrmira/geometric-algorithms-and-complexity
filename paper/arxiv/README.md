@@ -10,7 +10,7 @@
 python paper/arxiv/prepare.py --worktree --compile
 ```
 
-脚本将分篇入口、[公理清单](../../publications/strong-epsilon-nets-3d-balls/v2/Axioms.lean)、必要的证明模块和[有限实例验证器](../../publications/strong-epsilon-nets-3d-balls/v2/verify_grid.py)写入 [ZIP](3d-balls-epsilon-nets-arxiv.zip)，再从解开的 ZIP 编译具名版。匿名稿由总仓源码生成。两个 PDF 各自的摘要值和包内文件的联合摘要记录在 [build.json](build.json)。[可粘贴到 arXiv 的分段摘要](abstract-arxiv.txt)、[表单字段](submission-fields.txt)、[结构化元数据](metadata.json)和[纯文本摘要](abstract-plain.txt)单独生成，均不放入 ZIP。以上四处摘要共用纯英文文本，不包含 TeX 记号。论文源码中的公式照常排版。元数据中的邮箱仅供核对署名。
+脚本将分篇入口、[公理清单](../../publications/strong-epsilon-nets-3d-balls/v2/Axioms.lean)、必要的证明模块和[有限实例验证器](../../publications/strong-epsilon-nets-3d-balls/v2/verify_grid.py)写入本地文件 `3d-balls-epsilon-nets-arxiv.zip`，再从解开的 ZIP 编译具名版。匿名稿由总仓源码生成。两个 PDF 各自的摘要值和包内文件的联合摘要记录在 [build.json](build.json)。[可粘贴到 arXiv 的分段摘要](abstract-arxiv.txt)、[表单字段](submission-fields.txt)、[结构化元数据](metadata.json)和[纯文本摘要](abstract-plain.txt)单独生成，均不放入 ZIP。以上四处摘要共用纯英文文本，不包含 TeX 记号。论文源码中的公式照常排版。元数据中的邮箱仅供核对署名。
 
 `--worktree` 包含本地尚未提交的本篇文件。可用 `--revision <提交或标签>` 代替它来固定源版本。两者均省略时读取 HEAD。只生成源码包时可去掉 `--compile`，此时不会更新两个 PDF 及其构建记录。
 
@@ -25,6 +25,6 @@ python "$target/code/verify_grid.py"
 & "$target/lean/check.ps1"
 ```
 
-导出脚本逐项对比投稿包与指定来源的论文、代码和证明，核对文件集合与构建记录。分仓的 `SOURCE_REVISION` 保存提交号，使用工作区时保存内容摘要。若按提交导出，所选提交应同时包含构建所用的源文件及生成的 PDF、ZIP 和构建记录。
+投稿包只保留在本地。导出时，若指定来源已有 ZIP，脚本会逐项对照论文、代码和证明。若没有 ZIP，脚本会在内存中从该来源重新打包。两种方式都核对包内文件及两份 PDF 的摘要与 `build.json` 是否一致。分仓的 `SOURCE_REVISION` 保存提交号，使用工作区时保存内容摘要。
 
 正式发布使用具名版。任何导出操作都只在本地写文件。

@@ -1,6 +1,6 @@
 # 内接四维多胞体的刻面横截数与三维 Delaunay 四面体
 
-[具名预印本](main.pdf) · [独立 TeX 源码](main.tex) · [arXiv 源码包](facet-transversals-arxiv.zip) · [投稿字段](submission-fields.txt)
+[具名预印本](main.pdf) · [独立 TeX 源码](main.tex) · [投稿字段](submission-fields.txt)
 
 主定理给出同一组顶点上的两种构造。命中全部三维 Delaunay 四面体或全部内接四维单纯多胞体刻面，最坏情形都要选取几乎所有顶点。本文还给出五维及以上的定量界，并单独研究禁止单纯形刻面的情形。
 
@@ -12,7 +12,7 @@
 python -B paper/facet-transversals/build.py
 ```
 
-脚本从工作区收集论文、验证程序和所需 Lean 模块，解包后编译具名稿。只生成源码包时可加 `--archive-only`。ZIP 根目录的 `main.tex` 是编译入口，图由 TikZ 绘制，参考文献内嵌。投稿字段单独保存，修改题名、作者、摘要或页数后需同步核对。
+脚本从工作区收集论文、验证程序和所需 Lean 模块，在本目录生成仅供本地使用的 `facet-transversals-arxiv.zip`，解包后编译具名稿。只生成源码包时可加 `--archive-only`。ZIP 根目录的 `main.tex` 是编译入口，图由 TikZ 绘制，参考文献内嵌。投稿字段单独保存，修改题名、作者、摘要或页数后需同步核对。
 
 ## 复核范围
 

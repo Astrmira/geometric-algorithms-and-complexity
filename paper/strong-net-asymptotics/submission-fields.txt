@@ -1,0 +1,12 @@
+Title
+Sharp Asymptotics for Strong Epsilon-Nets of Halfspaces and Balls
+
+Authors
+Xu Cao, Wenxuan Xiao, Wenrui Zhao
+
+Abstract
+How many points of an $N$-point set must one select to meet every halfspace containing at least $r$ points? Write $R=N/r$ and $b=\lfloor D/2\rfloor-1$. We prove that the worst-case minimum in $\mathbb R^D$ is asymptotic to $N(1-\exp(-b\ln R/r))$ as $R$ tends to infinity, uniformly in $D\ge4$. The same formula holds for balls in dimension $D-1$, even for unit balls containing the origin. In the plane it holds for axis-parallel ellipses with $b=1$.
+  With no restriction on the sample size, the sharp leading term for halfspace strong $\varepsilon$-nets is $b\varepsilon^{-1}\ln(1/\varepsilon)$. This determines the coefficient asked about by Mustafa and Varadarajan. For each fixed relative accuracy the halfspace lower bound needs only logarithmically many bits per coordinate. At the transition $r\sim cb\ln R$, one sample attains the limiting fraction $1-e^{-1/c}$ throughout any fixed compact interval of positive $c$. The lower bounds use random permutations of digits. A query can collect an interval of labels in one step, and a uniform estimate over starting positions lets several copies use a common coordinate.
+
+Comments
+22 pages, 2 figures. Includes Python programs for exact finite checks as ancillary files.
