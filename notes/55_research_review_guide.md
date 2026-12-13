@@ -3,7 +3,7 @@
 研究笔记 55，更新至 2026-12-13。这里沿用[项目路线图](33_open_problems_and_next_frontiers_roadmap.md)的编号，另标 [Mustafa–Varadarajan 手册 §47.6](https://arxiv.org/pdf/1702.03676#page=21) 和[三维球预印本 v1](https://arxiv.org/abs/2612.15139v1)的题号。以下均为内部研究稿。已有来源、推导、有限计算和形式化证明分开列出。
 **五维以上的速度。** [107](107_polynomial_facet_decay.md) 对 [问题 1.9](https://arxiv.org/pdf/2603.16298#page=4) 给出多项式速度。令 $D=(d-1)^2+1$，在 $d\ge5$ 固定时，内接单纯 $d$ 维多胞体与 $d-1$ 维严格空单形的独立数可降到 $O_d(n^{1-1/D}(\ln n)^2)$。
 ## 1. 建议审阅顺序
-
+[110](110_threshold_profile.md) 将联合阶数细化为渐近公式。$R=N/r\to\infty$ 时，三维球、单位球及轴平行椭圆有 $H(N,r)\sim N(1-\exp(-\ln R/r))$，$r\ge2$ 时还有 $\ln(N/(N-H(N,r)))\sim\ln R/(r-1)$。在 $d\ge4$ 维半空间、$d-1$ 维球及单位球中，第一式的指数乘 $\lfloor d/2\rfloor-1$，误差对维数一致。临界区间可以共用样本。
 | 入口 | 优先核对 | 详细推导 |
 |---|---|---|
 | [三维球与半空间强网](../output/pdf/strong-nets.pdf) | 第 2–5 页十一点上界，第 6 页十九点样本，第 7–9 页超 3 构造。第 13–14 页讨论半空间首项，第 17–18 页改进三点球网漏选数，第 19–23 页处理五维全部门槛和固定点列，第 24–29 页给出网格熵及点间距上界。第 30–33 页将三点漏选数的系数降至 0.83 以下。 | [39](39_three_point_ball_extremals.md)、[57](57_nineteen_point_triples.md)、[54](54_moment_curve_clusters.md)、[44](44_halfspace_leading_constants.md)、[60](60_tree_triple_traces.md)、[65](65_paired_ball_scales.md)、[66](66_universal_ball_sequence.md)、[67](67_entropy_ball_nets.md)、[68](68_spread_ball_nets.md)、[70](70_interval_triple_traces.md) |
@@ -54,7 +54,7 @@ $$
 
 ### 路线图 4、手册第 4 和第 6 题
 
-* **强网准确首项。** [108](108_interval_switches.md) 用一次收整段的开关匹配 [44](44_halfspace_leading_constants.md) 的上界。按自然对数，$R=1/\varepsilon\to\infty$，$d\ge4$ 维半空间和 $d-1$ 维单位球的最坏值为 $(1+o(1))(\lfloor d/2\rfloor-1)R\ln R$，误差对维数一致。三维单位球即系数一，双轴相切椭圆也成立。复核重点是 108 式 (6) 的概率放大、式 (7) 的平方均值下降，以及起点费用能在表固定后再取。[101](101_binary_path_speed.md) 是二进版本。[96](96_compact_diagonal_switches.md) 用平方对数位保留二进系数 $1/4$，三维的 $R=4^m$ 子序列已用 [Lean](../lean/analysis/EpsNetsAnalysis/SwitchNet.lean) 验证到强网计数。
+* **强网准确首项。** [108](108_interval_switches.md) 用一次收整段的开关匹配 [44](44_halfspace_leading_constants.md) 的上界。按自然对数，$R=1/\varepsilon\to\infty$，$d\ge4$ 维半空间和 $d-1$ 维单位球的最坏值为 $(1+o(1))(\lfloor d/2\rfloor-1)R\ln R$，误差对维数一致。三维单位球即系数一，双轴相切椭圆也成立。复核重点是 108 式 (6) 的概率放大、式 (7) 的平方均值下降，以及起点费用能在表固定后再取。[109](109_short_interval_tables.md) 在半空间中对每个固定精度只需对数位整数坐标。[101](101_binary_path_speed.md) 是二进版本。[96](96_compact_diagonal_switches.md) 用平方对数位保留二进系数 $1/4$，三维的 $R=4^m$ 子序列已用 [Lean](../lean/analysis/EpsNetsAnalysis/SwitchNet.lean) 验证到强网计数。
 * **全尺度同一样本。** [笔记 41](41_simultaneous_strong_nets.md)在同一个五维 $n$ 点整数样本上对所有 $0<\varepsilon\le1$ 同时达到 $\Omega(\min\{n,(1+\log(1/\varepsilon))/\varepsilon\})$，每个点可被查询区分。[笔记 65](65_paired_ball_scales.md)把位数从 $O(\log^2 n)$ 降到最优阶 $O(\log n)$，下界因子为 $1/7680$。[笔记 66](66_universal_ball_sequence.md)进一步固定一条五维无限点列，任意连续 $n$ 项均满足同一下界。对一个固定的无原子分布，独立同分布样本几乎必然在所有充分大的前缀上同时达到正确阶。[75](75_strips_and_four_dimensional_scales.md) 用直线抽样和条带前缀把维数降到四维球，保留对数位与固定序列，基表依赖概率存在性。[91](91_quadratic_table_to_unit_balls.md)、[93](93_fixed_sequence_unit_balls.md) 将条带转为四维单位球，保留同一无限点列、奇数步长及无原子分布版本。三维已得到同一样本上全部 $r=o(\log n)$ 门槛的近全选下界。[79](79_shared_digit_paths.md) 在 $r\le K+1$、$K=o(\log n/\log\log n)$ 时给出同一样本的漏选数 $n^{1-(1+o(1))/(r-1)}$，任意固定有限组门槛可将损失限制到对数幂。[100](100_shared_permuted_paths.md) 在 $F\le(\ln n)/(r-1)\le G,\ F\to\infty,\ \ln G=o(F)$ 的任意窗口内用同一样本取得该对数渐近式，包含 $r\asymp\ln n/\ln\ln n$ 的区间。三维的全区间版本仍待证明。
 * **分布和点间距。** [笔记 67](67_entropy_ball_nets.md)将支撑所在立方体等分成约 $1/\varepsilon$ 格，以 $D_\varepsilon$ 表示各格概率相对均匀分布的相对熵。在固定 $d\ge3$ 维，给定 $D_\varepsilon\le D$，最坏球强网是 $\Theta_d((1+D)/\varepsilon)$，其中 $D$ 不超过格数的自然对数。固定的有界支撑、有限熵密度有线性上界。[笔记 68](68_spread_ball_nets.md)还给出四维以上最坏网大小与点数、门槛、直径和最小间距的联合紧界。三维在间距比的对数和平方根对数之间仍有差距。
 
