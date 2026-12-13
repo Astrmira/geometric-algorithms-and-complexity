@@ -1,0 +1,171 @@
+For a finite family of axis-parallel rectangles in the plane let $\nu$ be its maximum number of pairwise disjoint members. Let $\tau$ be the minimum number of points in the plane meeting every rectangle. Its fractional version $\tau^*$ asks for minimum total nonnegative point weight, with each rectangle receiving at least one unit.
+
+\claim{\textbf{Theorem.} For every finite family of nonempty axis-parallel rectangles,
+\[
+                 \tau^*\le8965\,\nu,\qquad \tau\le74\,\tau^* .
+\]
+In particular $\tau\le663410\,\nu$. For any finitely supported probability measure $\mu$ on the plane and $0<\eps\le1$, at most $74/\eps$ points meet every axis-parallel rectangle of mass at least $\eps$.}
+
+\heading{Proof outline}
+We first bound fractional piercing weight in terms of the packing number. A single random parameter couples both directions across all scales. We use open intervals to control interactions between signs and charge adjacent scales directly. Four successive cuts bound the mass of a random box. We then round the fractional solution by recursing on its remaining weight.
+
+\heading{The weak-net consequence}
+For the rectangle problem in \cite[Problem 3]{MV17}, write $F_{\rm weak}(\eps)$ for the worst-case minimum size of a weak net. We obtain
+\[
+   \floor{1/\eps}\le F_{\rm weak}(\eps)\le 74/\eps.
+\]
+Replace each heavy rectangle by the closed bounding box of its intersection with the support of $\mu$. The box is still contained in the original rectangle. Only finitely many different boxes occur, and $\mu/\eps$ is a fractional piercing. Apply the second bound in the theorem. Points of a weak net may be outside the support. A matching order follows by taking $\floor{1/\eps}$ separated sites with equal weights and tiny disjoint rectangles around them.
+
+\section{From fractional weight to depth}\label{W2}
+
+Suppose $n$ closed bounded rectangles have all endpoints distinct on each axis, with no containment. Let $D\ge4$ be their maximum depth, the most rectangles through one point. We prove
+\[
+                            n\le8965\,D\nu.                          \tag{W1}
+\]
+
+\heading{Why this suffices}
+For arbitrary rectangles, mark in each coordinate one point per interval and per nonempty pairwise intersection. Shrink each interval to the closed hull of the marks it contains. This preserves all intersections. Every pairwise intersecting subfamily has a common point, by the interval property in each coordinate. The feasible groups of rectangles hit by a single point are therefore unchanged.
+
+Keep the distinct minimal members. This preserves both piercing optima and $\nu$. The fractional LP has a finite formulation using membership patterns. Its dual gives optimal rational weights $a_R$ on the rectangles, summing to $\tau^*$, with total at most one at each point. Choose a common denominator $q$ large enough that every positive $qa_R$ is at least four. Replace $R$ by $qa_R$ copies. Slight uniform enlargement followed by even smaller independent translations preserves all intersections and the strict gaps between noncontaining originals. Distinct translates of one bounded shape cannot contain each other. All endpoints can be made distinct.
+
+For a nonempty family, the $q\tau^*$ resulting rectangles have depth between 4 and $q$ by the common point property, and packing number at most $\nu$. Apply (W1) and divide by $q$.
+
+\heading{Dyadic labels}
+Use $+$ for vertical and $-$ for horizontal. Write $S\spans{d}T$ if $S$ strictly spans $T$ in direction $d$ and the other projections meet. If $S$ is strictly inside the projection of $T$ in the other coordinate, this is a crossing. Otherwise $S$ contains a whole side of $T$. There is at most one span direction from $S$ to $T$.
+
+Write $T=X_T\times Y_T$. Take the least power of two $N\ge D$ and its dyadic cells in $[0,N)$. Process rectangles in decreasing height using the dyadic rule of \cite[Lemma 6]{Zerbib}. For $x\in X_T$ let
+\[
+       d_T(x,b)=\#\{H:H\spans{+}T,\ x\in X_H,\ \ell(H)<b\}.
+\]
+Search down the cells. At midpoint $b$ take the right child if $d_T(x,b)\ge b$, the left otherwise. Let $\ell_x(T)$ be the final unit cell's left endpoint. Maximize over $x$ to obtain the label $\ell(T)$ and a witness $x_T$. Every visited cell $[a,b)$ satisfies
+\[
+                       d_T(x,a)\ge a,\qquad d_T(x,b)<b .             \tag{W2}
+\]
+These are the tests that fixed the endpoints, using $d_T(x,N)\le D-1$ at the root. In particular $\ell(T)<D$.
+
+\section{Depth and the removal threshold}\label{W3}
+
+If $H\spans{+}T$ is a crossing, every vertical predecessor of $H$ is one of $T$. At $x_H$ the first differing search step favors $T$. Equality at label $l$ is impossible since $d_T(x_H,l+1)\ge d_H(x_H,l)+1\ge l+1$. Hence $\ell(H)<\ell_{x_H}(T)\le\ell(T)$. In either direction $d$ a crossing satisfies $d(\ell(T)-\ell(H))>0$.
+
+Suppose $\ell(H)$ lies in a cell $I=[a,a+w)$ and $\ell(T)$ is in $I$ or its successor. Then $\ell_{x_H}(T)$ is in one of the same two cells. By (W2), the number of vertical predecessors of $T$ whose labels are in $I$ and whose horizontal projections contain $x_H$ is less than $2w$. Indeed the upper count is less than $a+2w$ and $d_T(x_H,a)\ge d_H(x_H,a)\ge a$.
+
+\heading{Removal}
+Use decreasing dyadic scales $w=N,\ldots,1$. Let $F_w$ contain the rectangles still present before scale $w$. For $w>1$ remove $S$ if it has a point $(z,y_S)$ through which at least $4w$ members of $F_w$ in the same width-$w$ label cell meet the top of $S$ and at least $4w$ meet its bottom. The two lists may overlap. Decide simultaneously. Mark both ends of the horizontal segment of $S$ at height $y_S$. At scale one remove all survivors without marks.
+
+In a single width-$2w$ cell the depth of $F_w$ is at most $16w$. Otherwise among rectangles through a common point, one outside the $8w$ highest tops and $8w$ lowest bottoms would already have been removed at $2w$. At the first scale use $D\le N$. Thus one width-$w$ cell has depth at most $16w$, and any label interval of length at most $2w$ has depth at most $32w$ as it meets at most two width-$2w$ cells.
+
+\heading{Crossings from removed rectangles}
+Fix $T\in F_w$, $w>1$. Among rectangles $S$ removed now, at most $64w$ cross $T$ vertically with $0<\ell(T)-\ell(S)<w$ and $y_S\notin Y_T$. Consider each of the two possible cells $I$. Let $E$ be the horizontal witnesses of all vertical crossings into $T$ labeled in $I$. We show that $X_S$ contains one extreme of $E$.
+
+Otherwise $z$ is strictly between the two extremes. Use the $4w$ top contacts if $y_S$ is below $Y_T$, the bottom contacts otherwise. All span $T$ vertically and contain $z$ in projection. Each contains a nearest witness of $E$ on either side of $z$, allowing equality. A crossing reaches its own witness, and a noncrossing reaches an endpoint of $X_T$. The first paragraph's local count at these same two witnesses gives strictly fewer than $4w$, a contradiction. Now fix a height in $Y_T$. There are two witness points per cell and two cells, each point accounting for at most $16w$ rectangles.
+
+\section{A shared budget for the two directions}\label{W4}
+
+Divide one unit on each rectangle among signed portions at scales while it is present. At its removal scale it has a base portion of sign $+$ carrying its marks if defined. At any scale $w$ it can have two further unmarked portions $q_w^+,q_w^-$. Let $\rho_w(T)$ denote its remaining weight just before that scale.
+
+For $T\in F_w$ let $L_w^d(T)$ sum the scale-$w$ portions on $S$ with $S\spans{d}T$ whose sign $e$ satisfies
+\[
+                       0<e(\ell(T)-\ell(S))<w .
+\]
+Omit a portion if it is marked, $d=+$ and $y_S\in Y_T$. In that case $T$ contains one of the marks, by noncontainment. Define $b_w^d(T)$ by the further restriction
+\[
+               3w/16\le e(\ell(T)-\ell(S))\le9w/16.                 \tag{W3}
+\]
+Without a superscript sum over $d$. For $W=8w\le N$, define
+\[
+                q_w^d(T)=\frac{\rho_w(T)b_W^d(T)}{192W}.           \tag{W4}
+\]
+Otherwise both portions are zero. At removal put the rest on the base portion. At all earlier steps carry the remainder forward.
+
+\claim{Every assignment is nonnegative. For $T\in F_w$, $L_w(T)\le192w$, including at most $128w$ from crossings.}
+
+Proceed from large to small scales. The bound already established at $W$ makes the two new portions together at most $\rho_w(T)$. We bound the sum at $w$ in three parts.
+
+\lead{Noncrossings} Every contributing rectangle contains at least two corners of $T$. Its labels lie in an interval of length $2w$. Counting depth at the four corners and dividing by two gives at most $64w$ for the two directions together.
+
+\lead{Base crossings} Only vertical crossings contribute. Apply the removal count of the preceding section for $64w$. At scale one the strict label interval admits no positive integer difference.
+
+\lead{Transferred crossings} A crossing $R\spans{d}T$ in this sum has sign $d$. Each portion on $S$ counted in $b_W^d(R)$ is counted in $L_W^d(T)$. Indeed $S\spans{d}T$ by containment along the two axes. A mark excluded from the height interval of $R$ is also outside that of $T$. The signed difference in (W3) changes by less than $W/8$. For a fixed portion, take one coordinate in the $d$-projection of $T$ and pair it with the two ends of the other projection of $S$. Every possible $R$ contains one of these two points by noncontainment~\cite[Lemma 9]{Zerbib}. Depth bounds the multiplicity by $64w$. By (W4) this part is at most $64w L_W(T)/(192W)\le64w$. The three estimates prove the claim.
+
+\section{One parameter for every scale}\label{W5}
+
+Every positive portion occurs at a scale $W\le D/4$. A base portion for $W>1$ requires $4W$ contacts at one point. For $W=1$ use $D\ge4$. All other portions require a positive portion at a larger scale.
+
+Choose $t$ uniformly in $[-D/8,9D/8]$. A portion of weight $a$, scale $W$ and sign $e$ on $S$ is eligible when
+\[
+                          W/4<e(t-\ell(S))<W/2 .
+\]
+For a given rectangle, different sign or scale choices are disjoint. Among eligible portions of the same sign and scale take at most one, each with probability $a/W$. Conditional on $t$, sample independently across rectangles. Each interval has length $W/4$ and lies inside the sampling interval. The marginal is $a/(5D)$. For a second portion $(a',w,e')$ on $T\ne S$ where $w\le W$, the joint probability is at most
+\[
+                    \frac{aa'}{5DW}                                  \tag{W5}
+\]
+since the overlap has length at most $w/4$. Let $Z$ count selected rectangles and $J$ their intersecting unordered pairs. We have $\mathbb E Z=n/(5D)$. We bound $\mathbb E J$ in units of $\mathbb E Z$, always requiring eligibility at a common time.
+
+\lead{Corners and marks, 192} If $T$ contains a corner of $S$ or a mark of its selected portion, charge that portion of $S$. We have $T\in F_W$ and $|\ell(T)-\ell(S)|<W$. At each of at most six points the depth is at most $32W$. Sum (W5) using at most one unit per rectangle. For tied scales allow either ordering.
+
+\lead{Same scale, 128} All remaining intersections at one scale are crossings. Order them so the sign of $S$ points toward the label of $T$. For equal signs we can exchange the roles. For opposite signs each points toward the other label. The crossing order forces the span direction from $S$ to equal its sign. The portion contributes to the crossing part of $L_W(T)$. Fix the portion of $T$, apply the bound $128W$ and sum (W5).
+
+\lead{Adjacent scales, 384} If $W>w$, then
+\[
+              W/4-w/2<e(\ell(T)-\ell(S))<W/2+w/2 .
+\]
+Since $T$ contains no corner of $S$, we have $S\spans{d}T$ for some $d$. Thus the portion contributes to $L_W(T)$. Charge $192$ per choice $W=2w,4w$.
+
+\lead{Separated scales, 192} For $W\ge8w$ the difference satisfies (W3). For fixed $W,T$ combine all portions of $T$ at scales $w\le W/8$. By (W4) and (W5) the contribution before normalization is at most
+\[
+ \frac{\rho_{W/8}(T)b_W(T)}{5DW}
+     =\frac{192}{5D}\left(q_{W/8}^+(T)+q_{W/8}^-(T)\right).
+\]
+Each transferred portion is used for just one $W$. This proves $\mathbb E J\le896\,\mathbb E Z$.
+
+\section{Four independent draws}\label{W6}
+
+In a uniform random ordering of the selected intersection graph keep each vertex preceding all its neighbors. The kept rectangles are disjoint. Summing $1/(1+\deg)$ gives conditional expected size at least $Z^2/(Z+2J)$, with value zero for the empty graph. Cauchy--Schwarz now yields
+\[
+ \nu\ge\frac{(\mathbb E Z)^2}{\mathbb E Z+2\mathbb E J}
+          \ge\frac{n}{5D(1+2\cdot896)}=\frac{n}{8965D}.
+\]
+This proves (W1), hence the fractional piercing bound.
+
+\heading{A trimming lemma}
+For any finitely supported probability measure $\lambda$ in the plane, let $B$ be the closed bounding box of four independent draws. Then
+\[
+                 \Pr(\lambda(B)\ge\theta)\ge(1-\theta)^4
+                     \qquad(0<\theta<1).                             \tag{W6}
+\]
+To break ties attach two independent continuous uniform coordinates to each draw, one for each axis. Work on the enlarged probability space. Among the four draws take the leftmost, discard the mass strictly to its left, and remove this draw. Among the remaining three take the rightmost, discarding the mass to its right from the current measure. Then use the bottommost of the remaining two, and the last point for the upper cut. The final region projects into $B$.
+
+With $j$ draws left, their ranks in the current normalized measure are independent uniforms in the chosen order. Keeping the region from the minimum onward retains a fraction $Z_j$ of density $jz^{j-1}$ on $[0,1]$. Given the first point and its index, the other draws are independent from the normalized remaining measure. This follows by conditioning them separately to lie after that point. Reverse the order to take a maximum. The conditional law of the retained fraction is independent of the history. By induction,
+\[
+  \Pr\left(\prod_{i=1}^{j} Z_i\ge\theta\right)
+     =\int_\theta^1 jz^{j-1}(1-\theta/z)^{j-1}\,dz=(1-\theta)^j .
+\]
+Taking $j=4$ proves (W6), including repeated draws.
+
+\heading{Counting partitions as in \cite[Lemma 3.2]{REK}}
+Given $4s$ indexed points, at most $3^{4s}$ partitions into unordered quadruples have disjoint closed bounding boxes. Scan in increasing horizontal order, breaking ties by index. Keep the latest point of each unfinished group active. Encode each new point by one symbol for opening a group, extending from below or level, or extending from above. In the latter two cases use the nearest active height in the indicated direction. Any intervening active point has an unfinished box spanning the current horizontal coordinate and meeting the current box at its height. This is impossible, and also excludes ambiguous ties. Retire a group once its fourth point arrives.
+
+\section{From fractional to integral piercing}\label{W7}
+
+Let $\mu$ be a finitely supported probability measure giving every rectangle mass at least $1/r$. Draw $m$ independent points. For some outcome the unhit rectangles have packing number at most
+\[
+                 \frac{3e\,24^{1/4}}{4(1-\theta)}
+                        r\exp(-m\theta/(4r)).                          \tag{W7}
+\]
+Take a further $4s$ independent indexed points in groups of four. Consider the event that the group boxes are pairwise disjoint, each has mass at least $\theta/r$, and all avoid the first sample.
+
+If the first sample misses $s$ disjoint rectangles, condition on this sample. Assign the groups bijectively to these rectangles. In each group all four draws land in its assigned rectangle with probability at least $r^{-4}$. Use (W6) on the conditional measure there. The $s!$ assignments give mutually exclusive outcomes, so the conditional event probability is at least $s!(1-\theta)^{4s}r^{-4s}$.
+
+Conversely, by exchangeability, randomly permute the auxiliary indices. By the partition count the probability of disjoint boxes is at most $3^{4s}(4!)^s s!/(4s)!$. For boxes reaching the mass threshold, the first sample misses their union with probability at most $\exp(-ms\theta/r)$. Combine and use $(4s)!\ge(4s/e)^{4s}$. Writing $A$ for the bound in (W7), the chance that the first sample misses $s$ disjoint rectangles is at most $(A/s)^{4s}$. Take the first integer $s>A$.
+
+\heading{Iteration}
+For the current nonempty family let $r=\tau^*$ and normalize an optimal fractional piercing to obtain $\mu$. Set $m=\ceil{70r}$ and $\theta=15/16$. By (W7) and the fractional bound, the residual optimum satisfies
+\[
+ r'\le8965\cdot12e\,24^{1/4}e^{-1050/64}r<r/20 .
+\]
+For an integer check, $(\sum_{j=0}^{36}(493/32)^j/j!)^4>24(8965\cdot240)^4$. Every nonempty family has $r\ge1$. If $r<20$ the remainder is empty and the cost is at most $71r$. For $r\ge20$ the cost including the recursive call is at most $70r+1+74r/20\le73.75r$. The recursion terminates, proving $\tau\le74\tau^*$.
+
+\heading{Arithmetic checks}
+{\small
+
+See Note 53 and \file{experiments/verify_rectangle_piercing.py} for finite checks of labels, transfers, the joint probabilities and the numerical inequality.}

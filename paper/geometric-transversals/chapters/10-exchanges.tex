@@ -1,0 +1,61 @@
+\section{One three-dimensional sample up to any fixed power of a logarithm}\label{sec:polylog}
+The preceding simultaneous statements leave room between the critical range and polynomial thresholds. The following estimate allows a fixed power to be specified before choosing the sample. The implied constant can deteriorate as the power increases.
+
+\begin{theorem}\label{thm:polylog}
+Fix $A\ge2$. For all sufficiently large $N$ there is a single $N$-point sample for unit balls in $\R^3$ containing the origin such that
+\[
+               \tau_r(P)\ge c_A N\min\{1,(\ln N)/r\}
+             \qquad (1\le r\le(\ln N)^A).
+\]
+There is also such a sample for planar axis-parallel ellipses tangent to both coordinate axes. No precision bound is imposed.
+\end{theorem}
+
+\begin{proof}
+Let $H=\ceil{(\ln N)^A}$, $d=\floor{\ln N/(8\ln H)}$, $n=H^{8d}$ and $\kappa=1/(4A)$. Use $d$ rounds of four digits, of radices $H^3,H,H^3,H$ in that order. The first digit of each round uses an independent uniform permutation on each line. The other three, denoted $a,b,c$, use identities. Retain each starting label independently with probability $1/H$, giving $P_0$. For a proposed net $S\subseteq P_0$, call its labels bad, the other retained labels good, and the remaining positions empty.
+
+On a permutation digit a path follows its current label and collects nothing. At an identity digit it writes $y$ in place of $x$ and collects the retained labels in $(x,y]$ on that line. Going downward is free. Intermediate positions may be empty. A path specifies a complete query, and its collected labels at different steps are distinct by the highest differing input digit.
+
+To implement this rule in Section~\ref{sec:intervalgeom}, keep the horizontal code and replace the summand of $T(v)$ at a permutation digit by $v_i C^{-B_i}$. For the lowest differing output digit $j$ the leading exponent of the squared vertical difference is $2B_j$ at a permutation digit and $6A_{\min(v_j,t_j)}B_j$ otherwise. For a larger input digit $z$ at the highest difference $i$, the horizontal exponent is between $2.4A_zB_i$ and $4.4A_zB_i$. Thus $j<i$ excludes, $j>i$ or equal outputs include, and $j=i$ at a permutation digit excludes. No other input on the same permutation line has the followed output. The identity cases are unchanged. A sufficiently large base makes all signs strict on the finite table.
+
+\subsection{Finding exchanges within one round}
+For $\ceil{\ln H}\le k\le H$ put
+\[
+ L=16Hk,\quad \delta=10^{-4},\quad \gamma=\kappa\delta^2/10^5,\quad
+ \beta=\gamma\ln H/k,\qquad |S|\le\beta n/H .
+\]
+Call an entrance regular when every permutation line has retained fraction in $[1/(2H),2/H]$. Fix $P_0,S$ and the history through a regular entrance. First use a product model, drawing each output state independently with the empirical probabilities on its line. Let $p_i$ be its retention probability and $u_i$ its bad probability. We have $\sum_i u_i=|S|$. Conditioning on all the line counts recovers the permutation model and costs a factor at most $(H^3+1)^{3n/H^3}$. Indeed the integer mean count vector is a multinomial mode, as seen by shifting one count from an overrepresented to an underrepresented class.
+
+Fix the other coordinates and partition each $H\times H^3\times H$ array along $b$ into boxes of length $2L$, discarding the remainder. There are $B\asymp n/(LH^2)$ boxes covering at least half the positions. At least half are light, meaning $\sum_{\rm box}u_i\le16\beta LH$.
+
+We show that except with probability $\exp(-\Omega(H^{2-\kappa}))$ each specified light box provides $\Omega(LH)$ disjoint pairs of good endpoints. Each pair admits a legal three-step exchange in both directions, with one direction collecting at least $k$ good labels. Disjointness concerns endpoints only.
+
+Pair slices $b$ and $b+L$ in this box. Discard a pair if some slice has total bad probability above $H/4$, losing at most $64\beta L$ pairs. In a remaining slice let $Z$ count good sites whose row and column are otherwise empty. Then
+\[
+ \mathbb E Z\ge(1-2/H)^{2H}\sum_{\rm slice}(p_i-u_i)
+        \ge e^{-5}H/4,\qquad
+ \Pr(Z<\delta H)\le e^{-\Omega(H)} .
+\]
+For the tail, exposing a cell changes the conditional expectation by at most three, since it can affect itself and at most one isolated site in its row and column. The conditional variance of the increment is at most $9p_i\le18/H$ by comparison with an empty cell. Apply $e^{-tD}\le1-tD+t^2D^2$ to the centered increments $D$ for small fixed $t>0$ and iterate. Independence across slice pairs bounds the probability of fewer than $L/2$ pairs with both counts sufficient by $2^Le^{-\Omega(HL)}$, choosing $\gamma$ as above.
+
+Condition now on just two sufficiently populated paired slices. Take isolated endpoints $(a,b,c)$ and $(a',b+L,c')$ with $a\ne a'$, $c\ne c'$. Change $a,b,c$ in order, and use the same order for the reverse exchange. Isolation makes the first and last steps safe and the reverse middle step is free. For the forward middle step it suffices to check the open interval in column $(a',c)$. Its terminal cell is empty. Discard columns with total bad probability above $(\kappa/2)\ln H$ throughout the box. The number discarded is at most
+$32\beta LH/(\kappa\ln H)\le\delta^2H^2/16$.
+In every remaining column the probability of no bad label in the interval is at least $H^{-\kappa}$ by the product bound $\prod(1-u_i)\ge\exp(-2\sum u_i)$. Conditional on this event the independent good count has mean at least $(L-1)/(2H)-(\kappa/2)\ln H\ge4k$. With conditional probability at least $1/2$ the count reaches $k$.
+
+Distinct prospective pairs use distinct columns, by isolation. Between any two subsets of at least $\delta H/2$ isolated sites on each side, after removing equal-coordinate pairs and discarded columns there remain $\Omega(H^2)$ independent trials. If a maximum matching has size below $\delta H/2$, the unmatched subsets have no successful trial. The probability is at most $4^H\exp(-\Omega(H^{2-\kappa}))$. Union bound over the $L$ pairs of slices. The conditioning was only on the two slices under consideration, since other slices can lie in the open interval. This proves the assertion for one box.
+
+\subsection{Uniformity over proposed nets}
+If a round yields fewer than $c_0n/H$ pairs for a sufficiently small absolute $c_0>0$, at least half the light boxes fail. Independence of boxes in the product model and the conditioning cost show that at a regular entrance this probability is at most
+\[
+ 2^B\exp\!\left(-\Omega(BH^{2-\kappa})+O(n\ln H/H^3)\right)
+ \le\exp\!\left(-\Omega(n/(H^{1+\kappa}k))\right).
+\]
+Fix $P_0$ with $|P_0|\le2n/H$. For fixed $S,k$ expose each round in turn. The probability that at least half the rounds have regular entrance and fail is at most $2^d\exp(-\Omega(dn/(H^{1+\kappa}k)))$. At fixed $k$ the number of admissible $S$ is at most $\exp(O(n(\ln H)^2/(Hk)))$ by summing binomial coefficients. Since $d/(H^\kappa(\ln H)^2)\to\infty$, union over $S,k$ still costs $o(1)$.
+
+Separately condition on all permutations and expose $P_0$. Each entrance line has $H^3$ distinct original labels and expected retained count $H^2$. A Chernoff bound gives simultaneous regularity with probability at least $1-2dn\exp(-\Omega(H^2))=1-o(1)$, implying $n/(2H)\le|P_0|\le2n/H$. Average the preceding failure bound over $P_0$ and intersect these events. No bound on a round was conditioned on the regularity of future entrances.
+
+In the resulting table start one path at each good label. At every successful round exchange every matched pair and let the others follow themselves. Each good position is occupied again at the end of the round. Common intermediate positions cause no conflict because every path gives its own query. Across at most $2n/H$ paths the total gain is at least $(d/2)c_0kn/H$. Thus one query avoiding $S$ collects at least $c_1dk$ labels, where $c_1=c_0/4$.
+
+Use $\floor{N/|P_0|}$ copies separated by a lowest identity digit with identical query input and output. These occupy $N-o(N)$ sites. Put the remaining distinct sites outside all tests. For each desired $r$ take
+$k=\max\{\ceil{\ln H},\ceil{r/(c_1d)}\}$, which is at most $H$ for large $N$. In each copy the net needs more than $\beta n/H\ge\beta |P_0|/2$ labels. Now $d\ln H\sim(\ln N)/8$ gives the claim.
+\end{proof}
+\sources{Note 117 and the switch encoding in Note 108.}

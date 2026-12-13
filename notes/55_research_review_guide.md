@@ -1,6 +1,7 @@
-# 本轮研究结果与复核入口
+# 已有研究结果与复核入口
 
 研究笔记 55，更新至 2026-12-13。这里沿用[项目路线图](33_open_problems_and_next_frontiers_roadmap.md)的编号，另标 [Mustafa–Varadarajan 手册 §47.6](https://arxiv.org/pdf/1702.03676#page=21) 和[三维球预印本 v1](https://arxiv.org/abs/2612.15139v1)的题号。以下均为内部研究稿。已有来源、推导、有限计算和形式化证明分开列出。
+> **后续研究入口**　[132 的三条主线](132_research_frontiers.md) · [全部笔记分类索引](research_sources.md) · [逐题去向](132_research_frontiers.md#crosswalk)。[133 的维数归约](133_dimension_parameter_hardness.md) 待独立复核，不计入下列归档结果。[134](134_linear_split_rank.md) 为后整理的完整分裂轮数补充推导，另行复核。[135](135_navigation_transfer.md) 是对数维精确归约的候选证明，[136](136_exact_algorithm_plan.md) 是研究计划，均不改变本页原题统计。
 
 ## 合并后逐题统计
 
@@ -8,7 +9,7 @@
 
 **统计之后的进展。** 第 2 项的加强版见 [129 原始方向](129_uniform_ellipse_aspect_bound.md) 与 [130 对偶方向](130_uniform_dual_ellipse_aspect_bound.md)。两篇研究轴比区间长度也可依赖门槛时的统一数量级。重点检查 129 的长弦去重、截断首项替换、只重选列而不重置副本，以及 130 的四交公共内盘半径与浅层打包常数。[有限核验程序](../experiments/ellipse_evidence/verify_growing_aspect.py) 单独运行。以下原题统计不变。
 
-2026-12-13 按 `0ebb050` 核对。主线 `4e7d271` 已含完整 2b。本次合入 `df4642e` 和 `1bf2161`，补入 [36z](36z_uniform_eighth_and_shorter_coordinates.md) 和笔记 39–128。下表只统计原问题有没有对应解答，肯定证明和反例均计入。论文、文献与路线图之间有重合，三组数字不能相加。这里不判断发表优先权或同行评审结果。记 $R=1/\varepsilon$，$r$ 表示范围内需要的最少样本点数，$\alpha$ 表示逆 Ackermann 函数。
+2026-12-13 按 `0ebb050` 核对。主线 `4e7d271` 已含完整 2b。本次合入 `df4642e` 和 `1bf2161`，补入 [36z](36z_uniform_eighth_and_shorter_coordinates.md) 和笔记 39–128。下表只统计原问题有没有对应解答，肯定证明和反例均计入。论文、文献与路线图之间有重合，三组数字不能相加。记 $R=1/\varepsilon$，$r$ 表示范围内需要的最少样本点数，$\alpha$ 表示逆 Ackermann 函数。
 
 ### 预印本第 7 节的三问
 
@@ -22,13 +23,13 @@
 
 ### 项目路线图的七项
 
-[笔记 33 第 2 节](33_open_problems_and_next_frontiers_roadmap.md#L40)中的**六项已有完整回答，一项部分回答**。其中第 3 项的线性阶可由在先工作推出。第 2、4 项各有两个目标，两者均答完才算完成。第 6 项也要求同时给出有限证书和增长阶。
+[笔记 33 第 2 节](33_open_problems_and_next_frontiers_roadmap.md#L40)中的**六项已有完整回答，一项部分回答**。第 2、4 项各有两个目标，两者均答完才算完成。第 6 项也要求同时给出有限证书和增长阶。
 
 | 原编号 | 状态 | 依据 |
 |---|---|---|
 | 1 三维球 | 已回答 | 同 7.1，点集允许依赖 $\varepsilon$。 |
 | 2 轴平行椭圆 | 已回答 | 2a 同 7.1，2b 同 7.2。双参数三角形是 7.1 的证明工具，在本表不另计。 |
-| 3 矩形弱网 | 已有在先解答 | [Zerbib 的预印本](https://hexagonmath.org/2612.01301v1)提出线性穿刺定理。[53](53_rectangle_piercing_and_weak_nets.md)重新推导并给出加权弱网显式上界 $74R$。 |
+| 3 矩形弱网 | 已回答 | [53](53_rectangle_piercing_and_weak_nets.md) 给出有限支撑概率测度下的上界 $74R$。彼此分离的等权点给出下界 $\lfloor R\rfloor$。 |
 | 4 半空间首项及同一样本全尺度 | 两问均有回答 | [44](44_halfspace_leading_constants.md) 和 [108](108_interval_switches.md) 给出固定 $d\ge4$ 时的首项 $(\lfloor d/2\rfloor-1)R\ln R$，否定了所提 $d/2$ 系数。[93](93_fixed_sequence_unit_balls.md) 在四维单位球中给出同一组互异样本对全部 $R\ge1$ 的 $\Omega(\min\{N,R(1+\ln R)\})$ 下界。原存在性问题没有限定三维。 |
 | 5 三点球迹的 $2N/3$ 猜想 | 已否定 | [十点见证](../lean/critical/README.md)已给出 $7>\lfloor20/3\rfloor$。预印本 7.3 追问的是另一条界。[77](77_grid_corner_triples.md) 进一步给出 $N-H_N=\Theta(\sqrt N)$。 |
 | 6 有限窗口与增长阶 | 两问均有回答 | [54](54_moment_curve_clusters.md) 在原窗口内给出 $N=66,r=10,\tau=20$，故 $\tau r/N=100/33>3$。[45](45_joint_sample_threshold_bounds.md) 给出固定有理 $k=N/r$ 的归一化上确界随 $k$ 按 $\Theta(1+\ln k)$ 增长，另见 [110](110_threshold_profile.md)。 |
@@ -38,11 +39,11 @@
 
 ### 与外部文献原题的对应
 
-以下列出可向原文逐题核对的 **6 个有内部解答的研究目标**。其中前三个已经列入上表。这里排除已有在先线性结论的矩形弱网，也不把同一目标的不同证明、精度改进和特例分别计数。
+下表按原题列出 **7 个有对应推导的研究目标**。其中手册的四题与上表重合。同一问题的不同证明、精度改进和特例不重复计数。
 
 | 来源 | 对应问题和结论 |
 |---|---|
-| [Mustafa–Varadarajan §47.6](https://arxiv.org/pdf/1702.03676#page=21) | 第 4 题按固定维数理解为半空间首项系数，第 5 题为三维球对数下界，第 6 题为同一构造对所有门槛的下界。分别见路线图 4、1、4。 |
+| [Mustafa–Varadarajan §47.6](https://arxiv.org/pdf/1702.03676#page=21) | 第 3 题为平面轴平行矩形的弱网界，见[笔记 53](53_rectangle_piercing_and_weak_nets.md)。第 4 题按固定维数理解为半空间首项系数，第 5 题为三维球对数下界，第 6 题为同一构造对所有门槛的下界。四题分别对应路线图 3、4、1、4。 |
 | [Wiernik–Sharir 文末问题](https://link.springer.com/content/pdf/10.1007/BF02187894.pdf#page=30) | [38jp](38jp_depth_two_pairs_and_real_envelopes.md) 用全实轴三次多项式实现超线性的三阶 Davenport–Schinzel 序列。[Lean](../lean/analysis/EpsNetsAnalysis/TwoB/Envelopes.lean) 证明换名次数下界。原题问的是能否实现一族这样的序列。 |
 | [Dobbins–Lee §1](https://arxiv.org/pdf/2603.16298#page=3) | 猜想 1.4 见 [104](104_pair_branch_tetrahedra.md)、[105](105_formal_branch_tetrahedra.md)，四维内接单纯多胞体刻面横截比可趋于一。[Lean](../lean/analysis/EpsNetsAnalysis/BranchInscribed.lean) 证明有限支撑点集形式。问题 1.6 见 [106](106_no_simplex_facets.md)，每个固定 $d\ge6$ 都有无单纯形刻面的例子，横截比亦可趋于一。问题 1.9 的最优收敛速度仅有[部分进展](107_polynomial_facet_decay.md)，不计入。 |
 
@@ -128,7 +129,7 @@ $$
 ### 已有结果的加强与来源
 
 * [36x](36x_multiscale_triangle_packing.md)已解决一般轴平行椭圆和三维球的单对数阶。[48](48_short_integer_ball_grid.md)给出平方对数位的整点实现。[49](49_congruent_balls_tangent_to_a_line.md)进一步把见证限制到半径相同、球面与同一直线相切、全族有公共点的单位球，可用于强网和指定列表覆盖。[50](50_translates_and_lp_balls.md)给出光滑正曲率凸体平移和 $1<p<\infty$ 的 $\ell_p$ 单位球推广。固定胖度的精确阶见主线 [38jv](38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md)。
-* 手册第 3 题的线性阶已可从 [Zerbib 的预印本](https://hexagonmath.org/2612.01301v1)推出。[笔记 53](53_rectangle_piercing_and_weak_nets.md)重推所需步骤，沿用标号、移除和赋权结构，以及 [Rao–Eom–Kim 的抽样思路](https://arxiv.org/pdf/2610.16703#page=5)，修改计数和递推后得到加权弱网至多 $74/\varepsilon$ 点。
+* [笔记 53](53_rectangle_piercing_and_weak_nets.md) 用同一个随机参数处理两个方向及全部尺度，得到 $\tau^*\le 8965\nu$。再用四点抽样及分数穿刺数递推得到 $\tau\le 74\tau^*$，从而给出手册第 3 题的加权弱网上界 $74/\varepsilon$。
 
 ## 3. 证据怎样复核
 

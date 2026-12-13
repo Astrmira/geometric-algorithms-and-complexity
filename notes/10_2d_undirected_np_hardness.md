@@ -1,5 +1,5 @@
-# 研究笔记 10：二维欧氏平面无向最少边严格可导航图（`Min-Undirected-Nav-2D`）的 $\mathsf{NP}$-完全性完整证明与零浮点实证
-
+# 研究笔记 10　二维无向最少边严格可导航图的局部装置与条件归约
+> **状态更新**　[待证的拼接条件 A2](132_research_frontiers.md#a2)。局部代价与有限装配已核验，尚未证明所有输入都能按相同端口代价拼接。
 > 对应核心实现：`src/undirected_nav.py`、`src/undirected_gadgets.py`
 > 对应验证实验：`experiments/exp10_2d_undirected_probe.py`、`experiments/exp10b_2d_undirected_np_hardness.py`
 > 参考文献：
@@ -9,17 +9,17 @@
 
 ---
 
-## 1. 主定理（彻底终结 `Open Problem 1`：有向 $\in \mathsf{P}$ vs 无向 $\mathsf{NP}$-完全的二维尖锐分裂！）
+## 1. 有向判定和无向判定
 
-> **定理 10.1（`Min-Undirected-Nav-2D` 的 $\mathsf{NP}$-完全性）**：
+> **条件命题 10.1**　若每个平面三正则图都能在多项式时间内按 [A2 的条件](132_research_frontiers.md#a2) 实现多项式坐标幅度的统一装配，则以下判定问题为强 NP 完全。
 > 给定有限二维整数点集 $P \subset \mathbb{Z}^2$ 与正整数 $K$，判定是否存在无向图 $G = (P, E)$ 满足 $|E| \le K$ 且对所有有序点对 $(s, t)$（$s \neq t$）均存在无向邻点 $u \in N_G(s)$ 满足严格欧氏下降条件
-> $$\|u - t\|_2^2 < \|s - t\|_2^2,$$
-> 是 **强 $\mathsf{NP}$-完全（Strongly $\mathsf{NP}$-complete）** 问题（输入坐标绝对值受输入规模 $n$ 的多项式界约束）。
+> $$\|u - t\|_2^2 < \|s - t\|_2^2.$$
+> 以上判定属于 NP。下面的困难性方向以统一装配为前提。
 
-### 与有向版本的尖锐复杂度分裂
+### 有向和无向的区别
 在二维欧氏平面 $\mathbb{R}^2$（及双曲平面 $\mathbb{H}^2$）中：
 - **有向最少边严格可导航图（Directed）**：各起点出边完全解耦，单点退化为二维开半平面集合覆盖，由 Wang–Xue (SoCG 2024) 精确可解于 $\tilde{O}(n^{7/3}) \in \mathsf{P}$（见笔记 07）；
-- **无向最少边严格可导航图（Undirected）**：无向边 $\{u, v\}$ 同时为两端点 $u$ 与 $v$ 贡献邻居，跨点耦合打破独立性。我们在 `exp10_2d_undirected_probe.py` 中首先发现：仅 7 个随机整数点即可出现严格分数 LP 间隙（$\operatorname{OPT} = 8 > \operatorname{LP} = 15/2$），且最优无向可导航图普遍含真交叉边（49/80）与非 Gabriel 边（74/80）；在此基础上，本文给出从**平面立方图最大独立集（Planar Cubic Independent Set）**出发的完整多项式时间、多项式坐标面积归约，彻底证明 `Min-Undirected-Nav-2D` 为强 $\mathsf{NP}$-完全！
+- **无向最少边严格可导航图。** 边 $\{u,v\}$ 可以同时服务两个端点。`exp10_2d_undirected_probe.py` 的七点样本有 $\operatorname{OPT}=8>15/2=\operatorname{LP}$。有限试验观察到真交叉边（49/80）和非 Gabriel 边（74/80），这些观察没有证明 NP 困难性。
 
 ---
 
@@ -63,12 +63,12 @@ $$\{s, t\} \text{ 必选} \;\iff\; s \text{ 是 } t \text{ 的（非严格）最
 
 ---
 
-## 3. 6 行精确势能证明（Planar Cubic Independent Set $\le_p$ `Min-Undirected-Nav-2D`）
+## 3. 假设接口分解成立时的独立集归约
 
 设 $G = (V, E)$ 为任意平面立方图（每个顶点度数恒为 $3$），由 Biedl–Kant (1998) 在多项式时间构造 $G$ 的 $O(|V|) \times O(|V|)$ 正交格线嵌入，按步长 $S = 3200$ 放缩至 $100\mathbb{Z} \times 100\mathbb{Z}$ 法拉第笼中：
 - 每个顶点 $v \in V$ 替换为 **LEGO 4S**（常半径 3 臂顶点枢纽，按 $v$ 的 3 条关联边方向刚体旋转，核心内部残余基线记为 $C_H$）；
 - 每条边 $e = (u, v) \in E$ 沿正交折线用 LEGO 1 / LEGO 2 铺设，并在最后一段直线上用 LEGO 1.5A / 1.5B 精确调成**奇数边装置**（两切口之间含 $2k_e + 1$ 个暴露点，含两条切边的总残余边数满足 $\operatorname{Wire}_e(d_{e,u}, d_{e,v}) = (k_e + 1) + \mathbf{1}[d_{e,u}=1 \land d_{e,v}=1]$）。
-
+**待证的全局步骤。** 合并后每个端口只能共享一个布尔变量，组件外的边不能降低最优费用，也不能产生未计入的需求。以下假设对所有端口赋值，内部最优费用仍是 $C_H-\mathbf1_{111}$ 与 $k_e+1+\mathbf1_{11}$。
 设全局必选边数为 $M$，定义基准常数
 $$B_0 \;:=\; M \;+\; |V|\,C_H \;+\; \sum_{e \in E} (k_e + 1).$$
 对任意可行无向严格可导航图 $G_{\text{nav}} = (P, E_{\text{nav}})$，对每条边 $e = (u, v)$ 的两端切口定义指示变量 $d_{e, u}, d_{e, v} \in \{0, 1\}$（取 $1$ 当且仅当 $E_{\text{nav}}$ 选入从对应边导线指向枢纽端口的切口边），并记 $S := \{v \in V : d^{(v)} = (1, 1, 1)\}$。由常半径局部性引理与小装置精确公理：
@@ -81,9 +81,9 @@ $$|E_{\text{nav}}| \;\ge\; B_0 \;-\; |S| \;+\; |E(S, S)| \;\ge\; B_0 \;-\; \alph
 
 反之，取 $G$ 的任意最大独立集 $S^* \subseteq V$（$|S^*| = \alpha(G)$）：令所有 $v \in S^*$ 取 $d^{(v)} = (1,1,1)$（各省 $1$ 边），其余 $v \notin S^*$ 取 $d^{(v)} = (0,0,0)$；因 $S^*$ 为独立集，无任何边 $e = (u, v)$ 同时满足 $d_{e,u} = d_{e,v} = 1$，故每条边导线均精确取到最低值 $k_e + 1$，总边数恰好等于 $B_0 - \alpha(G)$。
 
-综上严格成立：
+在上述假设下得到
 $$\boxed{\;\operatorname{OPT}_{\text{undir}}(P) \;=\; B_0 \;-\; \alpha(G).\;}$$
-且总点数 $|P| = O(|V|^2)$、最大坐标绝对值 $O(|V|)$，因此 `Min-Undirected-Nav-2D` 为**强 $\mathsf{NP}$-完全**。 $\square$
+若上述统一装配可按所提规模 $|P|=O(|V|^2)$ 及坐标幅度 $O(|V|)$ 实现，即得条件命题。有限实例不能代替这一假设。
 
 ---
 

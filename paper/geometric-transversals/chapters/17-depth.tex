@@ -1,0 +1,463 @@
+\section{A local bound for distance-ordered greedy}\label{G19}
+
+Let $G$ be the set selected in order of increasing distance. For distinct $p,q\in G$ the earlier choice did not cover the later, so
+\[
+             2p\cdot q\le\min(\norm p^2,\norm q^2).                \tag{G5}
+\]
+Their directions are separated by at least $60^\circ$. We prove that each candidate covers at most six members of $G$. Placing dual weight $1/6$ on every selected target then proves $|G|\le6W$.
+
+For a given candidate $w$, let $h$ be the first selected point covering it, possibly $w$ itself. Then $\norm h\le\norm w$. Any earlier selected point covered by $w$ would also cover $w$, contradicting this choice. Every later selected point $p$ covered by $w$ satisfies
+\[
+         \norm p\ge\norm h,\quad 2w\cdot p>\norm w^2,\quad
+                                     2h\cdot p\le\norm h^2 .
+\]
+If $h,w$ are collinear, they point the same way and no such $p$ exists. Otherwise take the first axis along $w$ and the second toward the transverse component of $h$. Write $p=(X,Y,Z)$.
+
+\heading{When the first choice and the candidate cover each other}
+Scale so that $\norm h=1$. Then $w=(L,0,0)$, $L\ge1$, and $h=(a,\sqrt{1-a^2},0)$ with $a>L/2$. We obtain
+\[
+       X>L/2,\qquad Y\le\frac{1/2-aX}{\sqrt{1-a^2}}
+                         \le\frac{1-X}{\sqrt3},\qquad \norm p\ge1 .
+\]
+The derivative of the middle expression in $a$ has the sign of $a/2-X<0$. Since $w$ also covers $h$, it suffices to exclude six later points.
+
+\heading{When only the first choice covers the candidate}
+Scale so that $\norm w=1$, and put $h=(a,\sqrt{l^2-a^2},0)$, $l\le1$. We have $a>l^2/2$ and $X>1/2$. The same derivative test gives
+\[
+ Y\le\frac{l^2/2-aX}{\sqrt{l^2-a^2}}\le
+          \frac{l(1-X)}{\sqrt{4-l^2}}\le\max\{0,(1-X)/\sqrt3\}.
+\]
+In particular $X+\sqrt3Y\le1$ whenever $Y>0$. This time it suffices to exclude seven later points. The next section gives a finite covering of the continuous parameter space in both cases.
+
+\section{A finite certificate and a sharp example}\label{G20}
+
+Write $p=u/(2s)$ with $s>0$, where $u=(x,y,z)$ lies on the surface of $[-16,16]^3$. Similarly write $q=v/(2t)$. In both cases $s<x$. In the mutual case $2s\le\norm u$ and $2s\ge x+\sqrt3y$. In the one-way case the latter is required only for $y>0$. Equation (G5) implies
+\[
+ 2u\cdot v\le\norm u\norm v,\qquad
+ 2(u\cdot v)s\le\norm u^2 t,\qquad
+ 2(u\cdot v)t\le\norm v^2 s .                                      \tag{G6}
+\]
+
+Divide each cube face into closed squares of side 8. One square cannot contain two selected directions. The distance between their cube representatives would be at least 16 by the angular condition. For square $A$ bound $2000s$ below by $L_A=0$ and above by $H_A=2000\max_A x$. In the mutual case also impose $H_A\le\ceil{1000\max_A\norm u}$. When the lower inequality involving $y$ applies everywhere, raise $L_A$ to at least $1000\min_A x+c\min_A y$, with $c=1700$ for nonnegative minimum $y$, otherwise $1800$.
+
+Discard impossibilities. On a pair of squares $A,B$, test the first inequality of (G6) by sign and squaring. In the second replace $s,t$ by $L_A,H_B$ respectively, and similarly in the third. Each inequality must pass on some pair of corners. Indeed the left side minus the right is separately concave in each argument. If all corner pairs fail, the relaxed inequality fails over the whole product, and the dot product is positive. Outward bounds then preserve the contradiction.
+
+Choose all pairwise compatible initial squares, one per desired point. Repeatedly replace each by one of its four children, testing compatibility at each step. Any actual tuple has a surviving refinement. The verification counts are
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Case & Required & Side 8 & Side 4 & Side 2 & Side 1\\
+\midrule
+Mutual & 6 &127,594&400,357&18,586&\textbf{0}\\
+One-way &7&427,976&275,262&7,754&\textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus each candidate covers at most six greedy choices.
+
+\lead{Sharpness} Take $w=(11,18,0)$ and the six points
+\[
+             (21,0,0),\quad(10,39,0),\quad(9,7,\pm38),\quad(-22,26,\pm21).
+\]
+The margins of $w$ against them are $17,1179,5,5,7,7$. The first point is shortest and covers $w$. Between distinct members of the six all margins are at most $-10$. Hence greedy takes all six, while $w$ alone gives $\OPT=W=1$.
+
+\section{A second-moment obstruction from a simplex}\label{G21}
+
+\claim{\textbf{Small-value theorem.} In any dimension $d\ge2$, if $W<d/(d-1)$ then $\OPT\le d$. In particular, three choices suffice in $\R^3$ whenever $W<3/2$.}
+
+Invert every site by $p\mapsto p/\norm p^2$, and call the new set $V$. Now $y$ covers $u$ exactly when $2y\cdot u>\norm u^2$. Each demand has mass greater than $(d-1)/d$ under the normalized optimal weights. Thus any $d$ or fewer demands have a common covering site. In particular their convex hull excludes the origin.
+
+Suppose $0\in\conv V$. Among probability measures on at most $d+1$ sites with barycenter zero, maximize the second moment $R$. Such measures exist by Carath\'eodory's theorem, and the maximum is attained by compactness. The support must consist of $d+1$ affinely independent sites $u_i$. Otherwise a smaller support would suffice to contain zero in its convex hull. Write their weights as $\lambda_i>0$.
+
+For each $i$ choose $y_i\in V$ covering every $u_j$ with $j\ne i$. By strictness there is a common $r>1$ with $2y_i\cdot u_j>r\norm{u_j}^2$ whenever $i\ne j$. Define
+\[
+ b_j(z)=\lambda_j(r\norm{u_j}^2-2u_j\cdot z).
+\]
+These coordinates sum to $rR$, and $b_j(y_i)<0$ for $j\ne i$. The convex hull of the $b(y_i)$ contains every $rR e_i$. Indeed, for any linear functional with coefficients $c_j$, choose $k$ maximizing $c_k$. Its value on $b(y_k)$ is
+\[
+ rR c_k+\sum_{j\ne k}(c_j-c_k)b_j(y_k)\ge rR c_k.
+\]
+Separation proves containment.
+
+Choose $z_i\in\conv\{y_j\}$ with $b(z_i)=rR e_i$. Put $\beta_i=\lambda_i\norm{u_i}^2/R$. Then $\sum_i\beta_i=1$ and $\sum_i\beta_i b(z_i)=b(0)$. Since the $u_j$ span, $\sum_i\beta_i z_i=0$. For every $i$ we have
+\[
+ \beta_i\norm{z_i}^2
+ \ \ge\ -2\lambda_i u_i\cdot z_i-\lambda_i R
+ \ =\ r(R-\lambda_i\norm{u_i}^2)-\lambda_i R ,
+\]
+where the inequality follows from $(\norm{u_i}\norm{z_i}-R)^2\ge0$ and Cauchy--Schwarz. Summing gives at least $(rd-1)R>R$. Replacing each $z_i$ by its convex combination of the $y_j$ preserves the barycenter and can only increase the second moment. This contradicts maximality on supports of size at most $d+1$.
+
+\heading{Converting a common point to at most $d$ choices}
+We have proved $0\notin\conv V$. Strict separation and scaling provide a point common to all $H_u=\{y:2y\cdot u>\norm u^2\}$. Add $\conv V$ to these halfspaces. Every $d+1$ sets intersect, since any subfamily using the hull contains at most $d$ demands. Helly's theorem now gives a common point in the hull. Scale it outward along the ray from the origin until it reaches the boundary. All strict halfspace tests persist. A boundary point is a convex combination of at most $d$ sites, and each halfspace contains at least one of them. The same conclusion is immediate for a lower-dimensional hull. This proves the small-value theorem.
+
+\section{A certificate for every cluster size}\label{G22}
+
+The lower endpoint $33/14$ uses the planar construction of Edelsbrunner, Garber, Saghafian and Welzl \cite{EGSW26}. A single auxiliary disk suffices for the mixed pairs.
+
+\claim{For each $m\ge1$, there are $82m+1$ distinct non-source sites in $\R^3$ with integer coordinates of $O(\log(2m))$ bits, $\OPT=3$ and $W=28m/(22m-1)$. The resulting ratios tend to $33/14$.}
+
+\heading{Finite input to the construction}
+Translate the 28 sites in Table 3 of \cite{EGSW26} horizontally by $42\cdot10^{12}$, writing them as $p_i$ in order from zero. Use the 54 tangent disks of \file{verify_egsw28_all_m.py} and disk 333 (zero-based) of its 380 ordinary disks. This last disk has positive horizontal center coordinate and contains precisely labels $4,5,6,17$. The resulting table is given in \file{Cluster/Data.lean}. Each row stores the integer coefficients of $A(x^2+y^2)+Bx+Cy+E$, with $A>0$ and $B\ne0$. Write $J_e$ for the strict interior labels and $T_e$ for all labels in the closed disk.
+
+The following finite tests are included in \file{Cluster/Certificate.lean}. They use the signs of the displayed polynomial, and at a tangency the scalar product of its gradient with the direction $w_i$ of displacement.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Each tangent disk $e$ has a single boundary label $i$, called its pivot, with nonzero tangent vector $w_i$ independent of $e$. It contains six labels strictly inside. The ordinary row has no boundary label.
+\item Every two distinct labels belong to $T_e$ for some tangent row. Each label belongs to some $J_e$ and occurs as a pivot. Each label is in a closed disk of each horizontal sign. No $T_e$ contains all of $0,1,4$.
+\item The $T_e$ are pairwise different, and for distinct $i,j$ some $T_e$ contains $i$ but omits $j$.
+\end{itemize}
+
+\heading{One disk per copy for each tangent row}
+Put $\tau=1/(Km)$, with $K$ a sufficiently large fixed integer. For $0\le a<m$ put $p_{i,a}=p_i+a\tau w_i$. Translate each tangent disk with pivot $i$ by $b\tau w_i$, $0\le b<m$, and increase its squared radius by $\tau^2\norm{w_i}^2/2$. At $p_{i,a}$ the polynomial of this disk is exactly
+\[
+ A\tau^2\norm{w_i}^2\big((a-b)^2-1/2\big).
+\]
+Thus the disk takes precisely $p_{i,b}$ and the six whole clusters in $J_e$. The ordinary disk remains fixed. Every nonzero sign at $\tau=0$ persists uniformly, since both displacements use coefficients at most $1/K$. Two copies of the same label lie together in a disk taking the entire cluster. For two different labels take a common row and match the copy index of the pivot if necessary. The same choice of copy gives a disk of either side containing any prescribed point. This uses $54m+1$ disks.
+
+\section{A planar test and its dual weights}\label{G23}
+
+For a planar site $p$ and a disk of center $c$ and squared radius $r^2$, use $M=\operatorname{diag}(1/L,1)$ and the following sites, with source zero.
+\[
+ \widetilde u_p=(1+\delta\norm p^2,\delta Mp),\qquad
+ u_p=\frac{\widetilde u_p}{\norm{\widetilde u_p}^2},\qquad
+ t_D=\frac{(1,-2M^{-\mathsf T}c)}{2(1+\delta(r^2-\norm c^2))}.
+\]
+Take $L\ge1$ large enough that $L\min\abs{c_x}>8(1+\max\abs{c_y})$, then take $\delta>0$ sufficiently small. All choices and targets are the same set of $u$ and $t$ sites. All $u$ sites approach $(1,0,0)$ and mutually cover one another. No $t$ site covers any $u$ since $\norm{t_D}>2\ge 2\norm{u_p}$. Sites $t$ whose centers have opposite horizontal signs have negative inner product. Finally
+\[
+       2\widetilde u_p\cdot t_D-1
+      =\frac{\delta(\norm{p-c}^2-r^2)}{1+\delta(r^2-\norm c^2)} .
+\]
+Thus $u_p$ covers $t_D$ exactly when $p$ is outside the disk.
+
+Two $u$ sites miss a disk containing their two planar points. Two $t$ sites miss all $u$. For the mixed pair $u_p,t_D$, use a disk containing $p$ on the side opposite to $D$. Three $u$ sites from clusters $0,1,4$ cover everything. This proves $\OPT=3$.
+
+\heading{An exact fractional value}
+Each disk contains at most $6m+1$ sites. Weight $1/(22m-1)$ on every $u$ is feasible. For the reverse inequality write $y=m-1$. Give each translated disk from $e=(i,j)$ multiplicity $a_e+b_e y$, and all others zero. The two lists of integers from 0 to 6 appear in the certificate as \file{A} and \file{B}. Summation over the 54 pairs gives
+\[
+ \begin{aligned}
+ \sum_e (a_e+b_e y)&=56+84y,\\
+ \sum_{e:\,c_x>0}(a_e+b_e y)&=33+43y,\\
+ \sum_{e:\,i\in J_e}(1+y)(a_e+b_e y)+\sum_{e=(i,j)}(a_e+b_e y)&=14+33y+18y^2
+ \quad(0\le i<28).
+ \end{aligned}
+\]
+Normalize by $m(56+84y)$. The last line counts the weight missed by any $u$ of cluster $i$, since just one translated disk per outgoing pair takes that copy. Its normalized value is $(6m+1)/(28m)$. Each $t$ misses at least the opposite side, of probability at least $1/4$. Averaging the constraints gives $W\ge28m/(22m-1)$.
+
+The three types of pairs also show that the sites are distinct. Different labels are distinguished by row membership, copies of a label by the translated rows with that pivot, and different rows by their closed sets of labels. Copies of one tangent row differ on the pivot cluster. A $u$ and a $t$ differ on coverage of the $u$ sites.
+
+\heading{Uniform precision}
+Fix the horizontal stretch and then $\delta$ using the strict tests at zero displacement. In the coverage margin $2u\cdot t-\norm u^2$ the disk polynomial has positive multiplier $\delta/((A-\delta E)\norm{\widetilde u}^2)$. For every original tangency this multiplier times $A\norm{w_i}^2/2$ stays bounded below by a positive constant on a common neighborhood of $(a\tau,b\tau,\tau)=(0,0,0)$. All other required strict tests have nonzero signed margins there. Increasing $K$ once, we can therefore bound all norms by $D=Km$ and every required absolute margin below by $D^{-3}$. Tests between two targets of the same side are immaterial. Round each coordinate down after multiplying by $N=400D^4$. In the original scale the margin error is at most $9(2D+1)/N<D^{-3}$ by expanding the products. The integer coordinates have magnitude at most $401D^5$. Incidence and the separation of all sites proved above survive. The rational transfer also gives the same lower bound in hyperbolic three-space.
+
+\section{A limit of the 28-site construction}\label{G24}
+
+We give a finite obstruction to improving $33/14$ by varying the tangent assignments in the preceding construction. The hypotheses concern this particular family of instances.
+
+\heading{What is fixed}
+Keep the 54 unordered pairs. For a pair $e=\{i,j\}$ let $T_e$ consist of its two endpoints and the five strict interior labels in \cite{EGSW26} as reconstructed in Note 47. Assign the pair to one endpoint $i$ and put $J=T_e\setminus\{i\}$. A center is admissible if the circle through $p_i$ has exactly $J$ strictly inside and all other sites except $p_i$ strictly outside. Use the same vertical axis as before.
+
+For every assigned pair require a target missed by all candidates of the six clusters in $J$. Its side must be attainable by an admissible center. Every non-label candidate belongs to a side and misses all such targets on the opposite side. All candidates, including targets, may carry fractional weight. Each unit of weight has unit cost.
+
+\heading{At most two assignments per endpoint}
+Suppose all the centers assigned to $i$ lie on one affine line, even one that need not pass through $p_i$. Along this line every difference of squared distances to $p_i$ and another label changes sign at most once. Thus three sets $A,B,C$ at successive centers must satisfy $A\cap C\subseteq B\subseteq A\cup C$. For each endpoint, checking all possible middle sets among triples of incident pairs excludes this condition.
+
+\heading{A balanced measure for every assignment}
+Use only the restriction of at most two assignments per endpoint. Across the 108 ordered pairs there are 72 possible six-sets. Call a side forced for $J$ if every admissible center for any occurrence of $J$ is on that side. Strict linear inequalities in the two center coordinates give 34 forced negative, 33 forced positive and five flexible sets.
+
+\claim{For each of the 186,820 assignments, there is a probability measure on its six-sets giving every label marginal $3/14$ and each forced side total mass at least $3/14$.}
+
+The verifier in Note 58 checks 189 integer rows and confirms at least one compatible row for each assignment. It branches on the unresolved edges of a vertex, discarding choices that exhaust more than its two available positions or waste more positions than the total slack. Initially there are $56-54=2$ spare positions.
+
+For each six-set carrying mass, put that mass on one of its witness targets. Every candidate misses at least $3/14$ of the measure, so $W\ge14/11$. If three sites still cover, the gap is at most $33/14$. The sequence of Note 47 attains this supremum in the limit.
+
+\section{Counting repeated pairs at one level}\label{G25}
+
+The next two sections address the nonconvex-position question of \cite[Sec.~6]{EGSW26}. The local identity will also be used for a new upper bound on the navigation gap. In a generic $m$-point sample in $\R^3$, the plane depth of $p,q$ is the minimum number of sites in either open side of any plane through them. Allow interior sites. Write $D_r$ for the number of pairs of depth at most $r$, and $e_r$ for the number of triples whose plane has exactly $r$ sites on its smaller open side. Take $0\le 2r\le m-4$.
+
+\claim{If $v_r$ sites can each rank among the first $r+1$ on some projection, then
+\[
+                    D_r\le e_r+(r+1)(v_r-r-2).
+\]
+The projection direction can be different for each site.}
+
+\heading{Rotating about a pair}
+Write $2t_{pq}$ for the number of triples at level $r$ containing $p,q$. Rotate a unit normal in $(p-q)^\perp$. Let $a$ count sites strictly above $p,q$, away from ties. It changes by one at a crossing, and goes to $m-2-a$ at the opposite direction. Each level-$r$ triple corresponds to one crossing between $r$ and $r+1$, and one at the opposite end. Thus $t_{pq}$ is an integer, positive exactly when the pair has depth at most $r$. In particular
+\[
+             \sum_{p<q}(t_{pq}-1)_+=3e_r/2-D_r .
+\]
+Among the $2t_{pq}$ third sites, the number above the pair is
+\[
+                g=t_{pq}-[a\le r]+[a\ge m-2-r].
+\]
+Both sides have identical changes at each crossing. At the antipodal direction each side is replaced by twice $t_{pq}$ minus itself, proving equality.
+
+\heading{A direction-independent quantity}
+Let $G_p$ join $q,x$ when $p,q,x$ is a level-$r$ triple. For any projection without ties let $B$ be the $b$ sites above $p$ and let $c_p(B)$ count edges crossing the cut $B$. Put
+\[
+          F_p=(r+1-b)_+ +(r+2+b-m)_+ + c_p(B)/2 .
+\]
+When $q$ enters $B$, the change in the last term is $t_{pq}-g$, with $a$ equal to the old $b$. The first two terms cancel it. A generic path of directions crosses one tie at a time, proving invariance.
+
+Use the same direction at all sites. Each triple contributes at its middle site only, so
+\[
+                 \sum_p F_p=(r+1)(r+2)+e_r/2 .                      \tag{G7}
+\]
+
+\section{A deeper pair without convex position}\label{G26}
+
+Choose for each $p$ a direction minimizing $b$, and write $d_p$ for this minimum and $B_p$ for its predecessors. If $d_p>r$, no level-$r$ triple contains $p$. Otherwise a small tilt would put $p$ first in the tie. Hence $F_p=0$ in this case. For $d_p\le r$, counting cut edges by degrees gives
+\[
+ F_p=r+1-d_p+\sum_{q\in B_p}t_{pq}-\abs{E(G_p[B_p])}
+       \le r+1+\sum_{q\in B_p}(t_{pq}-1)_+ .
+\]
+Since $q\in B_p$ implies $d_q<d_p$, each pair occurs in at most one such sum. Therefore (G7) gives
+\[
+ (r+1)(r+2)+e_r/2\le(r+1)v_r+3e_r/2-D_r ,
+\]
+as claimed. This improves $D_r\le3e_r/2$ whenever $e_r$ exceeds its convex-position value.
+
+\heading{Summing the inequalities}
+Put $E_\ell=\sum_{r=0}^\ell e_r$ and $M_{m,\ell}=2\binom{\ell+2}2 m-4\binom{\ell+3}3$. The cumulative bounds \cite{Aich,Welzl} give
+\[
+ 4\binom{j+2}3\le E_{j-1},\qquad E_\ell\le M_{m,\ell}
+\]
+for $0\le j\le\ell<m/4-1$, using $E_{-1}=0$. If $j$ is the largest pair depth, then summing the new bound with $v_r\le m$ yields
+\[
+ (\ell+1-j)\binom m2
+ \le E_\ell-E_{j-1}+(M_{m,\ell}-M_{m,j-1})/2
+ \le \tfrac32M_{m,\ell}-\tfrac12M_{m,j-1}-4\binom{j+2}3.
+\]
+Take $\beta=1/2-1/\sqrt{12}$ and $\ell=\floor{\beta m}$ for large $m$. If $j>\ell$ there is nothing to prove. Otherwise dividing by $m^3$ and writing $x=j/m$ gives
+\[
+                     3x-3x^2-2x^3\ge 1/(2\sqrt3)-O(1/m).
+\]
+The derivative is at least $9/8$ on $[0,1/4]$.
+
+\claim{Every generic sample has a pair of plane depth at least $c m-O(1)$ with
+\[
+          3c-3c^2-2c^3=1/(2\sqrt3),\qquad
+                   0.1089596426<c<0.1089596427 .
+\]
+Section 6.4 of \cite{EGSW26} obtains about $0.0981$ after optimizing its parameter.}
+
+An open halfspace containing a pair can be shallower than a plane through it. For example, place one point inside a tetrahedron near a vertex. These two sites can be isolated, but a plane through both must cut the opposite triangle.
+
+\section{Two samples separated by a plane}\label{G27}
+
+\claim{\textbf{First estimate.} For a finite feasible instance of hitting open halfspaces in $\R^3$ with unit costs and integral optimum $1\le K\le12$, the fractional optimum $W$ satisfies $K/W<5.59$. In particular
+\[
+                   33/14\le g_1(\R^3)\le 5.59 .
+\]}
+For navigation, invert each candidate $w$ to $w/\norm{w}^2$. The condition for covering $p$ becomes a halfspace test. The greedy directions in Section~\ref{G19} are separated by $60^\circ$, so the three-dimensional kissing number \cite{Musin} gives $K\le12$.
+
+\heading{Smoothing the fractional solution}
+Suppose $K/W\ge5.59$, so $K\ge6$ since $W\ge1$. Set $k=K-1$, $q=559/(100K)$. Move each boundary inward to make the finite tests strict without changing incidences. Divide the optimal weights by $W$ and spread each probability uniformly over a small ball around its site preserving all tests. This gives an absolutely continuous measure $\mu$. Every set of at most $k$ points from these balls misses a target of mass at least $1/W\ge q$.
+
+For $m=t+s\ge4$ independent draws, let $A_{t,s}$ be the probability of strictly separating the last $s$ from the first $t$ by a plane. After the first $k$ draws, choose a missed target. The probability that the next $s$ draws all lie in it gives $A_{k,s}\ge q^s$.
+
+\heading{All these probabilities are moments of one law}
+Let $X$ be the mass on the smaller side of the plane spanned by three independent draws. Put $b_{d,i}(x)=\binom di x^i(1-x)^{d-i}$, with invalid indices giving zero, and
+\[
+ \begin{aligned}
+ T_{m,r}(x)&=\binom m3\big(b_{m-3,r}(x)+b_{m-3,m-3-r}(x)\big),\\
+ P_{t,s}(x)&=\frac{4+T_{m,s-1}(x)+T_{m,s-2}(x)}{2\binom ms}.
+ \end{aligned}
+\]
+Then $A_{t,s}=\mathbb E P_{t,s}(X)$. To see this, partition the direction sphere by the top $s$ sites in projection. Every separated subset gives one convex spherical polygon. Its closure has no antipodal pair since the sample spans space. At a vertex three sites tie across the threshold, preceded by $s-1$ or $s-2$ sites. Four tied sites are excluded almost surely. Each vertex is trivalent, so Euler gives $2+V/2$ cells for $V$ vertices. Conditioning on each triple gives the expected $V$ as the expectation of the two $T$ terms, counting both orientations. Exchangeability gives the denominator $\binom ms$.
+
+\section{Using the interior points of the sample}\label{G28}
+
+Let $h_m$ be the number of extreme sites among $m$ draws. Isolating a specified point is equivalent to its being extreme. Thus $\mathbb E h_m=m\mathbb E P_{m-1,1}(X)$. The two refinements on this section are needed only when $K=12$.
+
+\heading{The lower tail of the number of vertices}
+If $h_{12}\le11-i$, append any $i$ more draws. The original vertices together with the new draws miss a target of mass at least $q$. Its complement is convex, so it misses all $12+i$ draws. Testing against another $s$ independent draws gives
+\[
+                 q^s\Pr(h_{12}\le11-i)\le A_{12+i,s}.
+\]
+Take $s=8+i$ and sum over $i=0,\ldots,7$. Since $4\le h_{12}\le12$ almost surely, the sum of the probabilities equals $12-\mathbb E h_{12}$. Hence $\mathbb E L(X)\ge0$ for
+\[
+ L=12P_{11,1}-12+\sum_{i=0}^7 q^{-8-i}P_{12+i,8+i}.                 \tag{G8}
+\]
+
+\heading{Restrictions on the triple moments}
+Return to the notation in Sections~\ref{G25}--\ref{G26} for an auxiliary sample of $m$ draws. Write $a_{m,r}=2(r+1)(m-r-2)$, so that $M_{m,r}=\sum_{j=0}^r a_{m,j}$. For $0\le2r\le m-4$ define
+\[
+ \begin{aligned}
+ U_{m,r}&=M_{m,r}-\sum_{j=0}^r T_{m,j},\\
+ D_{m,r}&=\frac{1}{a_{m,r}}\left(T_{m,r}-a_{m,r}
+                +2\sum_{j=0}^r\frac{U_{m,j}}{(j+1)(j+2)}\right).
+ \end{aligned}
+\]
+Both have nonnegative expectation. For $U$ this follows from the upper bound in \cite{Welzl} and $\mathbb E e_j=\mathbb E T_{m,j}(X)$. In fact the first $j+1$ ranks contain every site needed to retain the triples at levels at most $j$, since each member of a triple can rank first in the tie. Deleting all sites with $d_p>j$ preserves these triples and their shallow-side counts. At least $2j+4$ sites remain. Rotate a supporting plane around a hull edge until $j$ sites are above a triple, and take also the last $j+1$ sites. Applying \cite{Welzl} to the remaining sites yields
+\[
+         (j+1)(j+2)(m-v_j)\le M_{m,j}-E_j .
+\]
+Now (G7) gives $(r+1)(r+2)+e_r/2\ge\sum_p(r+1-d_p)_+=\sum_{j=0}^r v_j$. Combining the inequalities and taking expectations proves the claim for $D$.
+
+\section{Seven exact polynomial certificates}\label{G29}
+
+Set $J_{k,s}=P_{k,s}/q^s-1$. The separation inequality gives $\mathbb E J_{k,s}(X)\ge0$. At $K=12$ use the additional polynomial
+\[
+ B=2725J_{11,6}+100L+173D_{38,5}+40D_{55,10}
+                              +830U_{55,21}/M_{55,21}.
+\]
+All coefficients in this combination are positive. Thus the corresponding row in the table must have nonnegative expectation for each possible $K$. In fact each polynomial is strictly negative everywhere on $[0,1]$.
+
+\begin{center}
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+$K$ & Polynomial & Degree used & Pieces & Upper bound\\
+\midrule
+6 & $J_{5,9}$ & 11 & 1 & $-0.826216$\\
+7 & $J_{6,10}$ & 13 & 1 & $-0.666122$\\
+8 & $J_{7,11}$ & 15 & 1 & $-0.335509$\\
+9 & $J_{8,5}$ & 10 & 2 & $-0.208450$\\
+10 & $J_{9,5}$ & 11 & 2 & $-0.057857$\\
+11 & $9J_{10,3}+16J_{10,7}$ & 14 & 4 & $-0.837110$\\
+12 & $B$ & 52 & 8 & $-12.292487$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Checking a whole interval with integer arithmetic}
+Use the Bernstein basis $b_{d,i}$. To raise the common degree to $D\ge d$, multiply by $(x+(1-x))^{D-d}$. The contribution of $b_{d,i}$ to the coefficient at $i+j$ becomes
+\[
+                    \binom di\binom{D-d}j\bigg/\binom{D}{i+j}.
+\]
+Clear denominators. To halve an interval, repeatedly average adjacent coefficients. Reading the first entries in order and the last entries in reverse order gives the two coefficient lists. This is also obtained by substituting $x/2$ and $(1+x)/2$. The Bernstein basis is nonnegative and sums to one on each rescaled interval, so the largest coefficient bounds the entire polynomial. The last column rounds these bounds upward.
+
+This proves the halfspace statement and hence the navigation bound. Sections~\ref{G25}--\ref{G29} are detailed in Notes 61 and 63. Run \file{verify_plane_depth.py} for the local counts and \file{verify_halfspace_gap.py} for the polynomial certificate.
+
+\section{Fixing a positive sample point}\label{G30}
+
+We strengthen the estimate in Section~\ref{G27} by relating the probabilities for different positive sample sizes. The following intermediate estimate develops the measure used for the $4.90$ bound in Section~\ref{sec:record}.
+
+\claim{For every finite feasible unit-cost instance of hitting open halfspaces in $\R^3$ with $1\le K\le12$, one has $K/W<5.30$. Consequently
+\[
+                       33/14\le g_1(\R^3)\le5.30 .
+\]}
+
+Assume the reverse inequality for $K/W$, so $K\ge6$. Repeat the smoothing in Section~\ref{G27}, now with $q=53/(10K)$ and $k=K-1$. Shrink each test to mass exactly $q$ by continuity. Every $k$ draws still miss a test. Let $p_t$ be the probability that $t$ independent negative draws miss at least one test. Thus $p_k=1$ and $A_{t,s}\ge p_t q^s$.
+
+\heading{The plane of normalized directions}
+Condition on $t\ge4$ negatives $a_i$ and the first positive $y_0$. Normalize a separating normal by $(y_0-a_1)\cdot u=1$. This is an affine plane. For each positive $y$, including $y_0$, require
+\[
+                         (y-a_i)\cdot u\ge0\qquad(1\le i\le t).
+\]
+Weak separation with this nonzero normal implies strict separability almost surely. At most three points can be tied on the separating plane and they are affinely independent. A small affine perturbation can give each the required sign.
+
+If a test is missed and $y_0$ lies in the first missed test, take its normalized inward normal as reference. Otherwise use the point of minimum norm in the normalization plane. On feasibility project this reference onto the closed convex feasible region.
+
+\heading{At most two additional positives determine the projection}
+The displacement from the projection to the reference lies in the cone of active outward normals in the affine plane. Two generators suffice. Keeping the anchor and the at most two other positives responsible for those inequalities gives the same projection. Almost surely the minimal such set is unique. For each proposed set of size at most two, condition on its points. The remaining independent positives avoid the finitely many equality planes at the resulting fixed nonzero normal. Hence every positive with an active constraint must be retained. Those with no active constraint can be removed by the projection criterion.
+
+\section{A positive measure for all sample sizes}\label{G31}
+
+With $j=0,1,2$ additional positives, record the projection $u_*$ if feasible and all $j$ additional positives are needed. Let $\rho_j$ be the resulting subprobability law of
+\[
+                   z=\mu\{y:y\cdot u_*>\max_i a_i\cdot u_*\},
+\]
+averaged also over the negatives and the anchor. These laws do not depend on $s$. Each other positive preserves this projection independently with probability $z$. Counting the unique minimal determining set gives
+\[
+             A_{t,s}=\sum_{j=0}^2\binom{s-1}{j}
+                          \int z^{s-1-j}\,d\rho_j(z)\qquad(s\ge3).
+\]
+Divide by $(s-1)(s-2)$. The three terms are moments of order $s-3$ of
+\[
+       \left(\int(z-v)_+\,d\rho_0(z)\right)dv,\qquad
+                    \rho_1([v,1])\,dv,\qquad d\rho_2(v)/2 .
+\]
+On the special reference event, of probability $p_t q$, the reference already satisfies the anchor constraints and $z\ge q$. The first measure therefore dominates $p_t q(q-v)_+\,dv$.
+
+\heading{Computing the same moments by Euler's formula}
+For $x\in[0,1/2]$ define two measures on $[0,1]$. Count both values of $z$ with multiplicity.
+\[
+\begin{aligned}
+ d\alpha_{t,x}(v)={}&\frac{2(1-v)^{t+1}}{t+1}\,dv\\
+  &+\frac{t}{12}\sum_{z=x,1-x}
+     \left[(1-z)^{t-1}d\delta_z(v)
+       +(t-1)(1-z)^{t-2}\mathbf1_{v\le z}\,dv\right],\\
+ d\beta_{t,x}(v)={}&v\,d\alpha_{t,x}(v)+2\alpha_{t,x}([v,1])\,dv.
+\end{aligned}
+\]
+Here $\delta_z$ is unit mass at $z$. Direct integration using $P$ from section~\ref{G27} gives
+\[
+ \int v^{s-2}d\alpha_{t,x}=\frac{P_{t,s}(x)}{s(s-1)},\qquad
+ \int v^{s-3}d\beta_{t,x}=\frac{P_{t,s}(x)}{(s-1)(s-2)} .
+\]
+By polynomial approximation, the nonnegative integer moments determine a finite measure on this interval. The two calculations therefore imply the measure inequality
+\[
+                  \mathbb E\beta_{t,X}\ge p_t q(q-v)_+\,dv .         \tag{G9}
+\]
+
+\section{Using the savings from interior points}\label{G32}
+
+For a positive integer $n$ take the unit-area tent $f_{n,j}(v)=n(1-|nv-j|)_+$, $1\le j<n$. Write
+\[
+     R_{t,n,j}(x)=\frac{\int f_{n,j}(v)d\beta_{t,x}(v)}
+                        {\int f_{n,j}(v)q(q-v)_+\,dv}.
+\]
+Only positive denominators occur below. For fixed $t$, any convex combination $R_t$ of these functions satisfies $\mathbb E R_t(X)\ge p_t$ by (G9). It has degree at most $t+1$ on each grid interval. Indeed the atom is multiplied by a linear function and the density terms involve the primitives of $f$ and $vf$ up to $x$ or $1-x$.
+
+\heading{Continue to use a missed test after the spare choices run out}
+For $k\ge9$ put $a=k-4$. The first $k$ negatives have $h_k$ vertices, leaving $J=k-h_k$ spare choices, $0\le J\le a$. For $i\le J$ new draws, the old vertices and the new draws together still miss a test. By convexity of its complement the test misses every old draw. For $i>J$ keep the first test missed after $J$ new draws. The following $i-J$ draws stay outside it with probability $(1-q)^{i-J}$. Thus
+\[
+            p_{k+i}\ge \mathbb E(1-q)^{(i-J)_+}.
+\]
+Sum over $1\le i<a$ and add $1/q$ times the inequality for $i=a$. The geometric sum on the right is $\mathbb E J+(1-q)/q$. Using the vertex formula in Section~\ref{G28} gives $\mathbb E Z(X)\ge0$, where
+\[
+ Z=kP_{k-1,1}-k-(1-q)/q+\sum_{i=1}^{a-1}R_{k+i}+R_{k+a}/q .       \tag{G10}
+\]
+
+\heading{A cumulative bound on the side masses}
+For $0\le u\le1/2$, $\Pr(X\le u)\le6u^2-4u^3$. For $u<w<1/2$, a triple of side mass at most $u$ has at most $\floor{wm}$ points on that side among $m$ draws with conditional probability tending to one. Divide Welzl's bound \cite{Welzl} $M_{m,\floor{wm}}$ by $\binom m3$, let $m$ tend to infinity, then let $w$ decrease to $u$. The endpoint $1/2$ is immediate. With $B(u)=2u^3-u^4$, averaging over a grid interval gives $\mathbb E T_j(X)\ge0$ for
+\[
+ T_j(x)=n\big[B((j+1)/n)-B(j/n)\big]-\min(1,\max(0,j+1-nx)).
+\]
+
+\section{Rational certificates on sixty intervals}\label{G33}
+
+For $k=5,6,7$ use $J_{k,k+4}$ from section~\ref{G29} with the new $q$. For $k=8$ use $22J_{8,2}+6J_{8,3}+23J_{8,4}+49J_{8,6}$. Each has nonnegative expectation. For $9\le k\le11$ take
+\[
+            R_k-1+\left(AZ+CD_{28,5}+\sum_j\lambda_j T_j\right)/10000.
+\]
+This also has nonnegative expectation by (G9), (G10), the cumulative bound and the depth inequality in Section~\ref{G28}. In each $R_t$, the notation $j[w_0,w_1,\ldots]$ means an average of $R_{t,n,j+l}$ with weights proportional to $w_l$. A lone index selects just one tent. For $\lambda$ use the indicated coefficients directly, zero elsewhere.
+
+{\small
+\lead{$k=9$} $n=12$, $(A,C)=(3170,0)$. Take $R_9$ through $R_{14}$ in order as
+\[
+            4[53,47],\quad 5,\quad 5[7,93],\quad 6,\quad 6,\quad 6 .
+\]
+Use $\lambda=0[54136,34376,20780]$.
+
+\lead{$k=10$} $n=20$, $(A,C)=(3092,0)$. Take $R_{10}$ through $R_{16}$ as
+\[
+           5[49,294,421,237],\quad 8,\quad 9,\quad 9,\quad 9,\quad 9,\quad 9 .
+\]
+Use $\lambda=0[55972,40828,29263,20564,12038]$ and $9[8324]$.
+
+\lead{$k=11$} $n=80$, $(A,C)=(2209,6716)$. Take $R_{11}$ through $R_{18}$ as
+\[
+\begin{gathered}
+ 19[178,339,493,636,774,901,1021,1126,1218,1288,1333,692],\\
+ 30[424,576],\quad31[436,564],\quad32,\quad32[13,987],\quad33,\quad33,\quad33 .
+\end{gathered}
+\]
+Use $\lambda=5[352,516,507,486,496,574,747,980,1280,1587,1906,2180,2420]$ and\\
+$33[12585,3083,2431,1834,1279,755,250]$.}
+
+\heading{Verification}
+On each equal subinterval of $[0,1/2]$, recover the polynomial by forward differences on the grid $i/d$ after rescaling to $[0,1]$. A power $x^j$ has degree-$d$ Bernstein coefficient $\binom ij/\binom dj$ at index $i$. The largest coefficients, rounded upwards, give
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$K$ & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
+Degree & 11 & 13 & 15 & 11 & 15 & 17 & 25\\
+Pieces & 1 & 1 & 1 & 1 & 6 & 10 & 40\\
+$10^6$ times bound & $-842944$ & $-706973$ & $-413458$ & $-2989546$ & $-253212$ & $-94641$ & $-9632$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This contradicts nonnegative expectation in every case. Note 69 and \file{verify_anchor_moments.py} give the integral formulas and exact arithmetic.

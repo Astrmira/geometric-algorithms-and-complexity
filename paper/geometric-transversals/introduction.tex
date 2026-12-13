@@ -1,0 +1,81 @@
+\chapter*{What is being selected?}\label{ch:intro}
+\phantomsection\addcontentsline{toc}{chapter}{What is being selected?}
+\chaptermark{What is being selected?}
+Take a finite sample of points in the plane. Draw all axis-parallel ellipses containing at least a fraction $1/R$ of the points. How many points must we mark so that each of these ellipses contains a mark? This question has two answers, depending on whether we can put the marks anywhere or must mark sample points. Even an arbitrarily small amount of variation in the shapes of the ellipses separates the answers.
+
+Fix two constants $0<l<h<\infty$ and allow horizontal to vertical semiaxis ratios in $(l,h)$. In a third experiment the input itself consists of ellipses. Select some of them so that their union contains every point lying in at least a fraction $1/R$ of the input ellipses. The three orders, in increasing order of growth, are as follows.
+\begin{center}\small
+\begin{tabular}{@{}lll l@{}}
+\toprule
+Selection problem & Input & Permitted choices & Worst minimum\\\midrule
+Weak net & points & arbitrary points & $\Theta_{l,h}(R)$\\
+Dual strong net & ellipses & input ellipses & $\Theta_{l,h}(R\ln(2+\alpha(R)))$\\
+Primal strong net & points & input points & $\Theta_{l,h}(R\alpha(R))$\\\bottomrule
+\end{tabular}
+\end{center}
+Here $\alpha$ is the inverse Ackermann function, normalized in Chapter~\ref{ch:cubic}. Theorem~\ref{thm:bucket} proves the table. On the last line, holding the ratio at just one value lowers the order to $R$. Removing the ratio restriction raises the first term to $R\ln R$. The distinction survives when the interval is fixed extremely close to one. None of these comparisons permits the endpoints to move with $R$.
+
+\section*{The two parameters}
+For a nonempty finite sample $P$, let $\tau_r(P)$ be the least size of $S\subseteq P$ with $S\cap A\ne\varnothing$ whenever $A$ is an allowed range and $|P\cap A|\ge r$. The set $P\cap A$ is a trace. Write
+\[
+ H_{\calF}(N,r)=\max_{|P|=N}\tau_r(P),\qquad
+ F_{\calF}(1/R)=\sup_{N\ge1} H_{\calF}(N,\ceil{N/R}).
+\]
+Subscripts will be omitted when the range family is clear. All logarithms in leading terms are natural. The notation $\log_2$ is used for binary logarithms. Unless specified otherwise, thresholds are inclusive and balls and ellipses are open. On a finite input a free radius permits strictification. Where a radius, contact point or support is prescribed, preservation of the restriction requires its own argument.
+
+Here is an example where the distinction between $N$ and $R$ is already visible. Put $H_N=H(N,3)$ for balls in $\R^3$. The exact values change at eleven points.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$N$&6&7&8&9&10&11&12&13&14&15\\
+$H_N$&3&4&5&6&7&7&8&9&10&11\\\bottomrule
+\end{tabular}
+\end{center}
+The upper bound at eleven is a computer-assisted statement proved in Chapter~\ref{ch:eleven}. To see its consequence for all larger $N$, choose seven points meeting every three-point-or-larger trace on an arbitrary eleven of the sites. Select the other $N-11$ sites as well. Any missed heavy ball is confined, on the sample, to the chosen eleven and contradicts the seven-point guarantee. Thus $H_N\le N-4$ for every $N\ge11$. There is no analogous inference of equality. In fact $N-H_N=\Theta(\sqrt N)$.
+
+\section*{From a finite table to an asymptotic curve}
+The classical finite VC-dimension theorem~\cite{HW87} gives the order $O(R\ln R)$ in fixed dimension. The question for balls in three dimensions is whether the logarithm is necessary even though the halfspaces in that dimension have linear nets. The earlier construction in \cite{CXZ} gave a superlinear lower bound. Chapters~\ref{ch:grid} and~\ref{ch:unit} first obtain the logarithmic order by encoding paths as traces. The proof with a fixed radius is useful in its own right. It also distinguishes a family of balls sharing a point from one allowing arbitrary hitting points.
+
+To find the coefficient one must recover more than a constant fraction of what a path can collect. We use a second construction with an interval of choices at each digit. For $d\ge4$ put $b=\floor{d/2}-1$. For halfspaces in dimension $d$, and balls in dimension $d-1$, the outcome of Chapters~\ref{ch:shallow} and~\ref{ch:profile} is
+\[
+ F(1/R)\sim bR\ln R,\qquad
+ \frac{H(N,r)}{N}\sim 1-\exp\!\left(-\frac{b\ln R}{r}\right),
+ \qquad R=N/r\longrightarrow\infty
+\]
+with the relation $R=N/r$ in the second formula. Axis-parallel ellipses have the same profile for $b=1$. At $r\sim cb\ln R$, a proportion $e^{-1/c}$ can be omitted in the extremal problem. At fixed $r$ the formula loses that information, which is why Theorem~\ref{thm:omissions} is separate.
+
+\section*{One input before the threshold is known}
+Changing the order of the quantifiers gives a different problem. In all four experiments below the net may be chosen last.
+\begin{center}\small
+\begin{tabular}{@{}p{.27\linewidth}p{.39\linewidth}p{.23\linewidth}@{}}
+\toprule
+Fixed first & Subsequent freedom & Proof\\\midrule
+A threshold & Choose any sample at this threshold & Chapters~\ref{ch:grid}--\ref{ch:shallow}, \ref{ch:profile}\\
+A support set & Place new samples on that support & Chapters~\ref{ch:cubic}--\ref{ch:bucket}, \ref{ch:precision}\\
+A finite list of samples & After learning $r$, choose a sample on the list & Chapter~\ref{ch:samples}\\
+An infinite sequence & Use its prescribed prefix for each $N$ & Chapter~\ref{ch:sequence}\\\bottomrule
+\end{tabular}
+\end{center}
+For $0<\eta<1$ let $K_\eta(I)$ be the smallest number of size-$N$ samples needed to obtain a fraction $\eta$ of the threshold-wise optimum for each $r\in I$. Two facts about this number help interpret the pointwise results. For any fixed $0<a<b<1$ and $I=[N^a,N^b]\cap\Z$, planar axis-parallel ellipses require
+$K_\eta(I)=\Omega((\ln\ln N)^{1/64})$ when the sample coordinates have at most $N^C$ bits per numerator and denominator, for any fixed $C>0$. All query parameters remain free. This also holds for balls on the parabolic cylinder $2z=y^2$. In contrast, for four-dimensional unit balls a single sequence works simultaneously for every $N$ and $1\le r\le N$, for some absolute $\eta>0$. The restriction to a cylinder in dimension three is essential to the argument.
+
+\section*{Supporting hyperplanes and navigation}
+The same incidence question can be asked with a different set of columns. A facet of a polytope comprises all vertices at equality in one supporting inequality. Write $\rho$ for the least fraction of vertices meeting every facet. Chapter~\ref{ch:tetra} constructs inscribed simplicial four-polytopes with $\rho\to1$. The starting object is an empty sphere through four sites. A ball whose interior contains exactly four sites does not give that contact condition. In Chapter~\ref{ch:nonsimplex} we obtain $\rho\to1$ while forbidding simplex facets in every fixed dimension at least six.
+
+In navigation the input sites themselves generate both rows and columns. At the source zero, candidate $x$ helps target $y$ precisely when
+\[
+                    2\langle x/\|x\|^2,y\rangle>1 .
+\]
+Selecting a target always meets its own demand. Any lower-bound construction must therefore control that option. If $g_1$ is the worst ratio of integral to fractional cover cost, Chapters~\ref{ch:nav}--\ref{ch:depth} give
+\[
+ g_1(\R^2)=2,\qquad 33/14\le g_1(\R^3)\le4.90,\qquad
+ g_1(\R^d)\sim(d/2)\ln\kappa(d),
+\]
+where $\kappa(d)$ denotes the kissing number. Theorem~\ref{thm:navlimit} also treats the number of sites and the cost of sharing edges.
+
+For a fixed Euclidean dimension $d\ge2$, the worst sum-of-squares degree for exact unbudgeted unit-cost source optimization is $\Theta_d(\sqrt n)$, with $n$ nonsource sites. Adding a budget inequality changes the system. An infeasible integer budget $K$ admits refutation at level $K+1$. Chapter~\ref{ch:hard} treats computational complexity separately, including a directed budget reduction in hyperbolic three-space and a $27/17$ approximation in the Euclidean plane for undirected graphs. Its planar hardness implication has an explicit composition hypothesis.
+
+\section*{Using the proofs}
+The six parts share definitions but admit shorter routes. For the order of three-dimensional nets read Chapters~\ref{ch:grid} and~\ref{ch:unit}. For the coefficient add Chapters~\ref{ch:shallow} and~\ref{ch:profile}. The shape classification uses Chapters~\ref{ch:cubic} and~\ref{ch:bucket}. The fixed-sequence and fixed-sample questions meet in Chapter~\ref{ch:samples}. The supporting-face arguments start afresh in Chapter~\ref{ch:tetra}. For navigation start with Chapter~\ref{ch:nav} and use the switch estimate of Chapter~\ref{ch:profile} for the leading term.
+
+Appendix~\ref{ch:cuts} treats parity constraints. Appendices~\ref{ch:check} and~\ref{ch:lean} separate finite certificates, formal declarations and written arguments. Appendix~\ref{ch:index} identifies the corresponding proofs and computational materials in the research archive~\cite{Archive}. The numbered links there identify the exact files used for individual arguments.

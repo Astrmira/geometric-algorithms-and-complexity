@@ -249,3 +249,13 @@ open EpsNets3D
 #print axioms Supplement.support19
 #print axioms Supplement.load19
 #print axioms Supplement.fractional_empty19
+
+-- 四维双曲覆盖复用的有理球冠与圆参数。
+#print axioms t40Q_coe
+#print axioms t40R_bounds
+#print axioms r40Q_coe
+#print axioms r40R_pos
+#print axioms circR_unit
+#print axioms circR_chord_deficit
+#print axioms cliffordPt_unit_and_pos
+#print axioms capVec_dot_and_bounds

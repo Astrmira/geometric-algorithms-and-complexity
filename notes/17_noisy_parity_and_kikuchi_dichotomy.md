@@ -7,7 +7,7 @@
 | 定理 17.1 给出非回溯算子的对角相似式和单边似然的纯三阶展开。 | 前者逐元成立。后者说明单边的一、二阶系数为零。 |
 | 定理 17.2 给出有效奇割和显式可行点，上界为 $2r+4M_0/L_0$。 | 需要下文的两条原方程距离假设。已实现的割搜索是启发式。 |
 | 定理 17.3 给出低次似然界和一个四次 Pasch 强检测算法。 | 固定 $p$，各候选边在给定标签后独立，算法知道基准概率。线性密度的一般多项式时间检测仍开放。 |
-| 命题 17.4 排除线性密度下恢复全部原始标签。 | 同一独立伯努利模型。钻石谱算法在更高密度的整图恢复有有限样本支持。 |
+| 命题 17.4 排除线性密度下恢复全部原始标签。 | 同一独立伯努利模型。本篇的高密度谱恢复为有限实验，后续推导见 [20](20_kikuchi_concentration_and_high_girth_hardness.md#L14)。 |
 
 [核心实现](../src/noisy_parity_dichotomy.py) · [实验入口](../experiments/exp16_noisy_parity_dichotomy.py) · [测试](../tests/test_exact_engine.py) · [独立核验及分组复验数据](../experiments/noisy_detection_p052/note17_independent_review.md)
 
@@ -140,7 +140,7 @@ $$\mathcal H_{uv}=\sum_{\{a,b\}\subseteq[n]\setminus\{u,v\}}(A_{uab}-\hat q)(A_{
 
 ## 6. 定理 17.5：纯互补全局最优性、矛盾坏块普适精确 $2r$-加性与二状态坍缩
 
-针对 [`experiments/parity_weight/four_state_reduction.md`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/experiments/parity_weight/four_state_reduction.md) 提出的公开结构问题——“在定理 16.6 的归约超图中，加入 $r$ 个矛盾坏块是否总使最小残差恰好增加 $2r$（抑或普通部分会借用坏块的重量盈余压低残差）”，以下定理给出无条件肯定解答，并将普通部分的四状态空间无损坍缩为二状态纯布尔空间。
+针对 [`experiments/parity_weight/four_state_reduction.md`](../experiments/parity_weight/four_state_reduction.md) 提出的公开结构问题——“在定理 16.6 的归约超图中，加入 $r$ 个矛盾坏块是否总使最小残差恰好增加 $2r$（抑或普通部分会借用坏块的重量盈余压低残差）”，以下定理给出无条件肯定解答，并将普通部分的四状态空间无损坍缩为二状态纯布尔空间。
 
 > **定理 17.5（纯互补全局最优性与矛盾坏块普适精确 $2r$-加性定理）**
 > 设 $\Phi$ 为任意 $M_0$ 条方程的 3-LIN($\mathbb{F}_2$) 实例（每条方程涉及 3 个互异原变量），且每个原变量 $i \in [N_0]$ 的拷贝集 $V_i$ 上配有**任意**无向（含非负多重权）连接图 $E_i$（不要求扩展性）。记普通部分的四状态能量为 $E_{\mathrm{ord}}(x) = A_{\mathrm{ord}}(x) + 2 n_{00}(x) + C(x)$（$x \in \{00, 01, 10, 11\}^{3M_0}$），则：
@@ -160,6 +160,6 @@ $$\mathcal H_{uv}=\sum_{\{a,b\}\subseteq[n]\setminus\{u,v\}}(A_{uab}-\hat q)(A_{
 
 ## 7. 开放问题
 
-1. 在线性密度，特别是 $\bar m=4n$ 时，是否存在只读超图的多项式时间强检测算法？命题 17.4 解释了为什么整图恢复不能作为这个问题的成功标准。
-2. 如何证明经验中心化谱算法的恢复保证？定理 17.3 的检测界能否转移到固定边数的加权抽样？
-3. 平均情形的检测与定理 16.6 的最坏情形判定（经定理 17.5 完整剥去 $2r$ 基线并简化为式 17.10 的拷贝级混合 `2-XOR + 3-XOR` 最小违约问题）之间，是否存在保难度归约？
+1. 在线性密度，特别是 $\bar m=4n$ 时，是否有只读超图的多项式时间强检测算法？[补充推导](../experiments/parity_weight/linear_density.md) 加强了限定模型下的低次界。命题 17.4 解释了为什么整图恢复不能作为这个问题的成功标准。
+2. [20](20_kikuchi_concentration_and_high_girth_hardness.md#L14) 给出独立边模型下高密度恢复的推导。复核经验中心化和交叉拟合后，能否降低所需密度？定理 17.3 的检测界能否转移到固定边数的加权抽样？有放回、无放回和独立边模型分开讨论，见 [B3](132_research_frontiers.md#b3)。
+3. 平均情形的检测与定理 16.6 的最坏情形判定（经定理 17.5 完整剥去 $2r$ 基线并简化为式 17.10 的拷贝级混合 `2-XOR + 3-XOR` 最小违约问题）之间，是否存在保难度归约？分布要求见 [B4](132_research_frontiers.md#b4)。

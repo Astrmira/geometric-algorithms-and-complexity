@@ -1,0 +1,123 @@
+Throughout Parts II and III put
+\[
+ A_1(j)=2j,\quad A_{d+1}(1)=2,\quad
+ A_{d+1}(j+1)=A_d(A_{d+1}(j)),\quad
+ \alpha(x)=\min\{d\ge1:A_d(3)\ge x\}.
+\]
+The order of the quantifiers is important. First fix $0<l<h<\infty$, and only then choose the threshold. We will obtain difficult instances inside every neighborhood of a single ellipse of ratio in $(l,h)$. The neighborhoods can be chosen before the threshold as well.
+
+\section{A finite table and its count}
+Our starting point is the block substitution of Nivasch~\cite{Niv}. A letter denotes a column. An active row is an ordered list of $m$ letters. Every letter has a single active occurrence and $r$ other occurrences in rows called frozen. Only frozen rows will become sample points. For $r=0$ use two disjoint active rows. For $m=1$ use two active rows, each followed by $r$ singleton copies of its letter.
+
+To build $T(r,m)$ take an inner $T(r,m-1)$ with $f$ active rows and an outer $T(r-1,f)$ with $g$ active rows. Replace each outer active row $(v_1,\ldots,v_f)$ by a fresh copy of the inner table, appending $v_i$ at the end of its $i$th active row. Just after the copy freeze $(v_1,\ldots,v_f)$. Preserve all previously frozen rows. We may cut any frozen list into consecutive pieces, read in reverse order of pieces. If cut every $M$ positions, write $n$ for the number of frozen rows, $s$ for the active count and $L$ for the number of letters. With $E_i$ the frozen rows of letter $i$ we have
+\begin{equation}\label{eq:counts}
+\begin{gathered}
+ L=ms,\quad |E_i|=r,\quad |E_i\cap E_j|\le1\ (i\ne j),\qquad
+ Mn+2rM\le rL+2rMs,\\
+ s\le A_{r+1}(4m)\quad(r\ge1).
+\end{gathered}
+\end{equation}
+Indeed each pair occurs at most once even counting active rows. An outer co-occurrence simply moves to a frozen row. A mixed pair can meet only at the appended occurrence. If the inner and outer frozen counts are $u,v$, the new count is $v+gu+g\ceil{f/M}$ and $s=gf$. Substitution of the two inductive inequalities gives the count since $g\ge2$. For the growth bound put $t=A_{r+1}(4(m-1))$. Then $f\le t$. If $r=1$, $g=2$. Otherwise $gf\le 2^f A_r(4f)\le A_r(5f)\le A_r(A_r(t))$ by doubling and $5t\le2^t$ for $t\ge8$. This proves the stated bound.
+
+\section{Realization on the whole line}\label{sec:cubic-real}
+\begin{lemma}\label{lem:port}
+The letters can be assigned polynomials
+\[
+ P_v(x)=-c_vx^3-a_vx^2+b_vx-\kappa b_v^2,\qquad
+ c_v\ge0,\quad a_v,b_v,\kappa>0,
+\]
+with common $\kappa$. At an increasing sequence of positive abscissas every row is strictly separated by height. All choices of consecutive cuts are possible with the same polynomials.
+\end{lemma}
+\begin{proof}
+Put $q_v=b_v-a_vx-c_vx^2$ and $S_v=P_v/x^2=q_v/x-\kappa(b_v/x)^2$. Prescribe $0<\lambda_1<\cdots<\lambda_m=1$ with consecutive ratios at least 100, $0<\eta,\kappa\le\lambda_1/1000$ and a spacing factor $G\ge100/(\kappa\lambda_1)$. At an active time $t$ require equal $q_v(t)/t$ for the active letters, with the $i$th satisfying
+\[
+ |b_v/t-\lambda_i|\le\eta,\quad |a_v-\lambda_i|\le\eta,\quad c_vt\le\eta .
+\]
+Require factor $G$ separation between each active time and every other time, and $S_v\ge-2$ for every member of every row. At $x\ge Gt$ one has $S_v<-\lambda_1/2$. At $x\le t/G$ one has $S_v\le u-\kappa u^2<-10$ for $u=b_v/x$. The active members at $t$ score at least $-3\eta-4\kappa>-\lambda_1/2$. For either base case take $b_v=\lambda_i t,a_v=\lambda_i,c_v=0$. In the singleton case $u-\kappa u^2$ increases on $[0,1]$, so the later letter wins after its own appearance.
+
+Put $\alpha_0=\lambda_{m-1}$ and realize the inner table first, using $\lambda_i/\alpha_0$, $\kappa\alpha_0$, $\eta/100$ and spacing at least $G$ and 1000, increased to satisfy its own spacing condition. Reserve a possible time for every consecutive segment of every frozen row. A finite set of strict comparisons suffices, as mutually incompatible cuts need no ordering. Normalize all these times to $(0,1]$ by rescaling $x,b$ together and $c$ inversely. Write $X_i$ for the active times and $r_i$ for their common $q^A/X_i$ values. Set
+\[
+ D_i=X_i(1+\alpha_0r_i),\quad D=D_f,\qquad \lambda_i^O=D_i/D.
+\]
+These are admissibly spaced. Let $\rho$ be the minimum of one and all positive member-to-nonmember margins of inner frozen segments. For a segment $[l,r]$ define $\tau=\lambda_l^O+\lambda_r^O$. The polynomial $\tau y-y^2$ strictly ranks its members above all others since subtracting $\lambda_l^O\lambda_r^O$ gives $-(y-\lambda_l^O)(y-\lambda_r^O)$. Let $\omega$ be the minimum of one and all these gaps for all segments.
+
+Take $\xi=\min(\eta,\alpha_0\rho)/100$ and choose, in order,
+\[
+\begin{aligned}
+0<\delta&\le\min\{\xi/100,1/(100G),\lambda_1^O/(10000\kappa),\omega/(1000\kappa)\},\\
+K&=\delta D,\qquad \kappa_O=\kappa K,\\
+0<\eta_O&\le\min\{\lambda_1^O/1000,\xi X_1/(100D),\omega/1000\},\\
+G_O&\ge\max\{100/(\kappa_O\lambda_1^O),4G/(\delta X_1)\}.
+\end{aligned}
+\]
+Now realize the outer table, whose first recursion index is smaller. At an old active time $t$ put the inner copy at $\delta tX$, the new active times at $u_i=\delta tX_i$, and the new frozen pieces at $t(1-\kappa_O\tau)$. These last times are in $[.9t,t)$ in reverse order. Inherited outer frozen times stay fixed. The first inner time is active, so the full replacement lies in $[\delta X_1t,t]$. The spacing choices preserve the order and every required separation.
+
+For each outer letter put $q_v=Kq_v^O-x$, so $S_v=KS_v^O-1$. At $u_i$ its $b_v/u_i$ differs from $1+\alpha_0r_i$ by at most $D\eta_O/X_i\le\xi/100$. For an inner letter $w$ whose active row is $i$ put
+\[
+ \Delta_i=q_{v_i}(u_i)/u_i-\alpha_0r_i+4\delta X_i,\qquad
+ q_w(x)=\alpha_0\delta t q_w^A(x/(\delta t))-4x^2/t+\Delta_i x.
+\]
+Then $|\Delta_i|\le\xi/100+2K+K\eta_O+4\delta<\xi$. This ensures exact equality of $q/u_i$ and the three required coefficient bounds. It gives the identity
+\[
+ S_w(x)=\alpha_0 S_w^A(x/(\delta t))-4x/t+\Delta_i .
+\]
+For $x\ge.9t$ this score is below $-3$ since $b_w\le2\delta t$ and $c_w\ge4/t$.
+
+For inherited outer rows the affine change of the outer scores preserves comparisons and members score at least $-1-2K$. Earlier inner copies score below $-3$ and later ones below $-10$. For inherited inner rows the local margin is at least $\alpha_0\rho-2\xi$ and members score above $-1/10$. Other copies are excluded as before. Outer letters have $a_v\ge1$, hence score at most $2/G-1$ or below $-10$ by active spacing.
+
+For a newly cut piece put $z=1-\kappa_O\tau$, $\beta_i=b_{v_i}^O/t$, $\gamma_i=c_{v_i}^Ot$, and let $r^O$ be the common outer value of $q^O/t$. Direct subtraction gives
+\[
+ \frac{S_{v_i}^O(zt)-r^O}{\kappa_O}
+ =\tau(\beta_i/z+\gamma_i)-\beta_i^2/z^2.
+\]
+The right side differs from $\tau\lambda_i^O-(\lambda_i^O)^2$ by at most $30(\eta_O+\kappa_O)<\omega/3$, using $z\ge.9$. All these outer scores exceed $-\lambda_1^O/2$ before rescaling. Other outer rows are excluded by spacing, and inner letters by the bounds just established. This proves simultaneous separation for every candidate piece. A separating height in the original coordinates is $x^2$ times a number between the two score classes.
+\end{proof}
+
+\section{Retaining rows against every small transversal}
+\begin{lemma}\label{lem:half}
+Suppose $n\ge24000$, each of $L$ columns contains $r$ rows, pair intersections have size at most one, row degree is at most $M=2^r$ and $Mn\le2rL$. There is a nonempty set $R_0$ of rows such that every $S\subseteq R_0$ with $100000|S|\le n$ misses a column containing at least $r/4$ rows of $R_0$.
+\end{lemma}
+\begin{proof}
+For a uniform subset $T$ let $D_x$ count the columns through $x$ missed by $T$, put $w_x=D_x/32$ and $G(w)=\sum_x(w_x-2w_x^2)$. Since distinct columns are both missed with probability at most $2/M^2$,
+\[
+ \mathbb E\sum D_x=rL/M\ge n/2,\qquad \mathbb ED_x^2\le3,\qquad
+ \mathbb EG(w)\ge n/128.
+\]
+For every small $S$ with a superset $T_S$ satisfying $G(w(T_S))\ge n/256$, fix one such superset before drawing the final subset. Write $w^S=w(T_S)$. For a new uniform $R_0$ put $p_S=\exp(\sum_x w_x^S/4-\sum_{x\in R_0}w_x^S)$. If $p_S<1$ some missed column has more than $r/4$ retained rows. Since $(1+e^{-w})/2\le\exp((-w+w^2)/2)$ for $w\ge0$,
+\[
+ \mathbb E\sum_S p_S\le
+ \exp\big((12/100000-1/1024+1/4096)n\big)\le1/4096.
+\]
+Here weight all subsets by $e^{-12|S|}$ and use $e^{-12}\le1/4096$. If no $R_0$ had both $G(w(R_0))\ge n/256$ and $\sum p_S<1$, then $G(w(R_0))\le n/256+n\sum p_S$, contradicting the first moment. Every small subset of this $R_0$ qualifies by taking $R_0$ as witness of existence. The preselected $T_S$ still supplies the tail bound. The empty subset gives nonemptiness.
+\end{proof}
+
+\heading{Filling all real thresholds}
+Take $M=2^r,m=2M$. Equation~\eqref{eq:counts} gives $Mn\le2rL$ and $n\le4rs$. Doubling and $A_{j+1}(4)=A_j(A_j(4))$ give $s\le A_{r+2}(4)$ and $32s\le A_{r+4}(3)$ for $r\ge2$, hence $8n\le rA_{r+4}(3)$. When $\alpha(1/\eps)\ge24005$ set $r=\alpha(1/\eps)-5$. Then $\eps n<r/8$. Replicate the table $k$ times for the least $k$ with $k\eps n>r/8$, so $k\eps n<r/4$.
+
+To isolate copies, first subtract $x^3$ from all polynomials and row heights. Now the constant and cubic coefficients are negative. Scale a copy by $(x,y)\mapsto(sx,s^2y)$ and $P\mapsto s^2P(X/s)$. For scale ratio $u\downarrow0$ the signs $P(ux)<u^2y'$ and $u^3P(x/u)<uy'$ hold simultaneously for every pair of rows and columns, by the constant and leading terms. Geometrically spaced scales isolate any finite number of copies. By Lemma~\ref{lem:half} each net must use more than $kn/100000$ rows. Thus $\eps|N|>\alpha(1/\eps)/1600000$. For smaller values of $\alpha$ isolate singletons with polynomials $1/2-(x-i)^2$ on the integer axis, taking $1/4\le k\eps<1$ for $0<\eps<1$.
+
+\section{A local change of coordinates}\label{sec:patch}
+Any finite table $y_i<c(x_i)$ for cubics $c=\sum_{j=0}^3 c_jx^j$ has a strict realization by genuine axis-parallel ellipses arbitrarily close to one prescribed ellipse. Move the row heights up slightly to make false comparisons strict, then separate abscissas. Write
+\[
+ D(s)=1+s^2,\quad X(s)=(1+2s-s^2)/D(s),\quad Y(s)=(1-2s-s^2)/D(s).
+\]
+Then $X^2+Y^2=2$. For a column define
+\[
+ H_t(z,w)=t^3c_0+t^2c_1(z-w)/4+tc_2(2-z-w)/4+c_3(z-w-z^2+1)/8.
+\]
+At $s=tx$ this equals $t^3 B_t(x)$ with $B_t=c_0+(c_1x+c_2x^2)/D(s)+c_3x^3/D(s)^2$. The critical identity is $X-Y-X^2+1=8s^3/D(s)^2$. Put the row at $(X(tx),Y(tx)+ut^3 y)$ and use the test $z^2+w^2-2-2uH_t(z,w)<0$. Dividing its left side by $2ut^3$ gives
+\[
+ Y(tx)y+ut^3y^2/2-B_t(x)-uyL,\qquad L=-t^2c_1/4-tc_2/4-c_3/8.
+\]
+The limit is $y-c(x)$. Fix small $t$ and then small $u$ uniformly over the table. The diagonal quadratic coefficients are $1+uc_3/4$ and one. Completing squares gives ellipses converging to the radius-$\sqrt2$ disk. An axis scaling and translation place them in the prescribed neighborhood. In particular they may all contain zero with ratios strictly in $(l,h)$. At fixed $t$ the distinct circular sites are strictly exposed by their tangents before the $u$ perturbation, so strict convex position persists. The comparison margins also permit rational rounding and a common dilation to integer centers, semiaxes and sites.
+
+\section{Transposing and passing to envelopes}\label{sec:dual-lower}
+For the dual problem take $M=s$, $r=2^s$, $m=4s^2$ with $s\ge24000$. Keep just the rows of full degree $s$, say $H$ of them. Summing $(s+1)d_x\le s^2+s\mathbf1_{d_x=s}$ and using \eqref{eq:counts} gives $rL\le2sH$. Transpose. There are now $L$ vertices, edges of size $s$, pair intersections at most one and maximum degree $2^s$. Apply Lemma~\ref{lem:half}. The realization is performed before discarding rows, so the ellipses are distinct by the original intersection bound. As above, $8L\le A_{r+4}(3)$ by doubling, since $4m\le A_{r+1}(4)$. With $D=\floor{\log_2(2+\alpha(1/\eps))}$ take $s=D-1$ when $D\ge24001$. Then $r+4<\alpha(1/\eps)$ and $\eps L<1/8$. Isolate the least $k$ copies with $k\eps L>s/8$. The same argument forces $\eps|N|>D/1600000$. For the bounded initial range use singletons.
+
+For the envelope take instead $M=2,m=16,r=\alpha(n)-5$ for $\alpha(n)\ge10$. Again the number $H$ of full rows satisfies $4H\ge rL$, and $L\le A_{r+4}(3)<n$. Isolate $\floor{n/L}$ copies. This produces at least $n\alpha(n)/16$ distinct two-element incidence types on at most $n$ columns. Order them by abscissa. Equal abscissas have nested types and cannot realize different pairs. Independently keep each column with probability one half. At adjacent distinct pairs $E,F$, choose $i\in E\setminus F,j\in F\setminus E$. The event that precisely $i,j$ survive in $E\cup F$ has probability at least $1/16$. Thus one subfamily has different strict winners on a constant fraction of adjacent pairs. By continuity it changes winner in each of their disjoint intervening intervals. Two distinct cubics meet at most three times. The order-three Davenport--Schinzel bound~\cite{Niv} gives the matching upper bound. Negating the functions proves
+\[
+ \max\{\text{lower-envelope changes of at most $n$ full cubics}\}
+       =\Theta(n\alpha(n)).
+\]
+This provides the superlinear family asked for by Wiernik and Sharir~\cite{WS}. It is an existence statement about realizable words. For ellipses containing zero, order the two-element types by rays instead. Types on the same ray are nested. The identical argument on radial extents gives the union lower bound.
+\sources{Notes 38jl, 38jn--38jp and 38jx--38jy. The two uses of half sampling serve different purposes. Only the first needs simultaneous control against all small proposed nets.}

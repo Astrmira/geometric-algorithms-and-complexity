@@ -30,7 +30,7 @@ try {
         $expected = @(Get-Content -LiteralPath $file -Encoding UTF8 | Where-Object { $_ -match '^\s*#print\s+axioms\s+' }).Count
         $fullText = $lines -join "`n"
         $seen = 0
-        foreach ($m in [regex]::Matches($fullText, "(?s)'[^']+'\s+(?:depends on axioms:\s*\[([^\]]*)\]|(does not depend on any axioms))")) {
+        foreach ($m in [regex]::Matches($fullText, "(?m)^'[^\r\n]+?'\s+(?:depends on axioms:\s*\[([^\]]*)\]|(does not depend on any axioms))")) {
             $seen++
             if (-not $m.Groups[2].Success) {
                 foreach ($name in ($m.Groups[1].Value -split ',')) {
@@ -49,6 +49,9 @@ try {
     Write-Output '正在构建实数分析推论并审计最终定理。'
     Invoke-LakeChecked build
     Invoke-AxiomAudit 'checks/Axioms.lean'
+    Write-Output '正在构建几何总稿的增量证明并核对公理。'
+    Invoke-LakeChecked build EpsNetsAnalysis.Transversals.All
+    Invoke-AxiomAudit 'checks/Transversals.lean'
 } finally {
     $env:ELAN_TOOLCHAIN = $oldToolchain
     $env:Path = $oldPath

@@ -1,0 +1,91 @@
+\documentclass[a4paper,11pt,oneside,openany]{report}
+\input{style}
+\begin{document}
+\pagenumbering{roman}
+\input{front}
+\clearpage
+\setcounter{tocdepth}{0}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\input{introduction}
+
+\division{Strong nets at a prescribed threshold}{I}{A dyadic grid has many more labels than paths. Each path can witness a missed range. Realizing this grid by geometric inequalities gives a logarithmic lower bound even when every ball has the same radius. A second argument counts shallow traces and determines the leading term of the upper bound.}
+\chapter{One incidence table, three geometries}\label{ch:grid}
+\input{chapters/01-grid}
+\chapter{Equal radii and curvature}\label{ch:unit}
+\input{chapters/02-unit}
+\chapter{Shallow cuts and joint bounds}\label{ch:shallow}
+\input{chapters/03-shallow}
+
+\division{Aspect ratios and envelopes}{II}{Fix a narrow interval of allowed axis ratios before specifying the threshold. A recursive family of cubic polynomials separates three ways of selecting a transversal. The proof of the upper bound needs information about the depth of a trace and about how its points compete for the boundary of an ellipse.}
+\chapter{Cubic graphs and local ellipses}\label{ch:cubic}
+\input{chapters/04-cubic}
+\chapter{Three selection problems for one family}\label{ch:bucket}
+\input{chapters/05-bucket}
+\chapter{Weighted piercing of rectangles}\label{ch:weak}
+\input{chapters/06-rectangles}
+
+\division{Finite transversals and limiting profiles}{III}{A small set can have very few points that a net is free to omit. We determine the first loss of equality for three-point traces, estimate the number of omissions at fixed thresholds, and pass to the range in which the fraction omitted has a nontrivial limit.}
+\chapter{Eleven points and finite certificates}\label{ch:eleven}
+\input{chapters/07-eleven}
+\chapter{How many sites may be omitted?}\label{ch:omit}
+\input{chapters/08-fixed}
+\input{chapters/08-omissions}
+\chapter{The leading term and the critical curve}\label{ch:profile}
+\input{chapters/09-switch}
+
+\division{One sample at many thresholds}{IV}{The order of two choices matters. Here the sample can be fixed before the threshold is announced. We construct sequences that meet all thresholds, then bound the performance of any fixed sample in geometries with more restrictive coordinates.}
+\chapter{Prefixes, sequences and a fixed law}\label{ch:sequence}
+\input{chapters/10-four}
+\input{chapters/10-prefix}
+\input{chapters/10-exchanges}
+\chapter{Precision, entropy and separation}\label{ch:precision}
+\input{chapters/11-precision}
+\input{chapters/11-entropy}
+\chapter{Counting the samples needed across scales}\label{ch:samples}
+\input{chapters/12-samples}
+\input{chapters/12-separation}
+
+\division{Empty spheres and supporting faces}{V}{A sphere with four specified points on its boundary and all other points strictly outside gives a facet after stereographic projection. We use this strict requirement to control every large subset of vertices. A different construction lets us forbid simplex facets altogether.}
+\chapter{Empty tetrahedra and inscribed polytopes}\label{ch:tetra}
+\input{chapters/13-facets}
+\chapter{Polytopes without simplex facets}\label{ch:nonsimplex}
+\input{chapters/14-polytopes}
+
+\division{Navigable graphs and covering relaxations}{VI}{In strict navigation, a site can help a target only by reducing its distance. Inversion turns each demand into a halfspace. A lower bound must also account for the fact that every target can itself be chosen as a neighbor.}
+\chapter{Strict navigation in two geometries}\label{ch:nav}
+\input{chapters/15-geometry}
+\chapter{Sharing a hard instance across sources}\label{ch:share}
+\input{chapters/16-covers}
+\input{chapters/16-limit}
+\chapter{Depth and sampling in dimension three}\label{ch:depth}
+\input{chapters/17-depth}
+\input{chapters/17-record}
+\chapter{Exactness with and without a budget}\label{ch:rank}
+\input{chapters/18-rank}
+\chapter{Graph decisions and approximation}\label{ch:hard}
+\input{chapters/19-hardness}
+\input{chapters/19-extensions}
+\input{closing}
+\appendix
+\division{Technical appendices}{A}{The first appendix separates the constraints used for parity tests from the optimization models of Part VI. The remaining appendices give verification instructions, formal statements and a concordance between the results and the archived proofs.}
+\chapter{Parity constraints and cuts}\label{ch:cuts}
+\input{chapters/20-parity}
+\chapter{Certificates and independent calculations}\label{ch:check}
+\input{chapters/checks}
+\input{chapters/audits}
+\chapter{Formal statements and proof correspondence}\label{ch:lean}
+\input{chapters/formal}
+\chapter{Result and source index}\label{ch:index}
+\input{chapters/index}
+\clearpage
+\chaptermark{References}
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\input{references}
+\end{thebibliography}
+\endgroup
+\end{document}

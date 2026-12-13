@@ -1,7 +1,7 @@
-# 路线 1 终极闭环：低维可导航图 P vs NP 精确相变边界、严格一般位置去平局与 $\frac{27}{17}$-近似新纪录
+# 笔记 15　低维有向判定、无向归约的待证条件与欧氏平面逼近
 
-> **定位**：本笔记将路线 1（低维欧氏与双曲最少边严格可导航图的 $\mathsf{P}$ vs $\mathsf{NP}$ 精确归属与逼近极限）彻底封顶。
-> 全部三大新定理（**定理 15.1、15.2、15.3**）均已完成 100% 自洽解析证明与零浮点大整数/有理数端到端认证（对应引擎 [`src/route1_low_dim_dichotomy.py`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/src/route1_low_dim_dichotomy.py)、实验 [`experiments/exp14_route1_low_dim_dichotomy.py`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/experiments/exp14_route1_low_dim_dichotomy.py) 与单元测试 [`tests/test_exact_engine.py`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/tests/test_exact_engine.py)）。
+> **状态更新**　有向双曲三维判定与欧氏平面无向近似可单独使用。§2 的无向困难性是研究目标，尚缺[统一拼接及严格比较的条件](132_research_frontiers.md#a2)。
+> [实现](../src/route1_low_dim_dichotomy.py) · [实验](../experiments/exp14_route1_low_dim_dichotomy.py) · [有限核验](../tests/test_exact_engine.py) · [后续近似问题](132_research_frontiers.md#a3)
 
 ---
 
@@ -17,16 +17,16 @@
 **关键事实**：Deng 等人 (ITCS 2027) **并未证明** $\mathbb{H}^3$（或任何固定维 $\mathbb{H}^d$）有向最少边严格可导航图的 $\mathsf{NP}$-困难性！双曲空间的 $\mathsf{P}$ vs $\mathsf{NP}$ 维数临界点在此之前完全处于文献空白。
 
 另一方面，回顾本工作区已有成果：
-- [`notes/07_2d_exact_gap_theorem.md`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/notes/07_2d_exact_gap_theorem.md) §6 已证明 **`Min-Directed-Nav-H^2` $\in \mathsf{P}$**（Klein 模型转化为二维线性半平面覆盖 + Wang–Xue SoCG 2024）；
-- [`notes/10_2d_undirected_np_hardness.md`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/notes/10_2d_undirected_np_hardness.md) 已证明 **`Min-Undirected-Nav-2D`（含整格等距平局）强 $\mathsf{NP}$-完全**；
-- [`notes/13_path_a_algorithms_and_eth.md`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/notes/13_path_a_algorithms_and_eth.md) 已给出 `Min-Undirected-Nav-2D` 与 `H^2` 的多项式时间 $\frac{12}{7}$-近似算法（$\approx 1.7143$）。
+- [`notes/07_2d_exact_gap_theorem.md`](07_2d_exact_gap_theorem.md) §6 已证明 **`Min-Directed-Nav-H^2` $\in \mathsf{P}$**（Klein 模型转化为二维线性半平面覆盖 + Wang–Xue SoCG 2024）；
+- [10](10_2d_undirected_np_hardness.md) 的无向归约以任意规模的统一装配为前提，含整格等距平局的版本也需补证。
+- [`notes/13_path_a_algorithms_and_eth.md`](13_path_a_algorithms_and_eth.md) 已给出 `Min-Undirected-Nav-2D` 与 `H^2` 的多项式时间 $\frac{12}{7}$-近似算法（$\approx 1.7143$）。
 
-由此，路线 1 真正剩下的**三块顶会级开放硬骨头**浮出水面，并在本笔记中被一次性全部击穿：
+三项结果与问题的状态如下。
 1. **定理 15.1**：`Min-Directed-Nav-H^3`（单起点 & 全图，含严格一般位置）强 $\mathsf{NP}$-完全 + **SH（Weak ETH）下界 $2^{\Omega(n^{1/2-\varepsilon})}$** —— 精准钉死双曲有向的 $\mathsf{P}$ vs $\mathsf{NP}$ 临界维（$d=2 \to d=3$），并首次确立**同维曲率 $\mathsf{P}$ vs $\mathsf{NP}$ 撕裂**（$\mathbb{R}^3 \in \mathsf{P}$ vs $\mathbb{H}^3$ 强 $\mathsf{NP}$-完全）！
-2. **定理 15.2**：**消灭全部等距平局**！证明严格一般位置（全对两两平方距离严格互异，零共线、零共圆、零平局）下的 `Min-Undirected-Nav-2D-GP`、精确有理双曲平面 `Min-Undirected-Nav-H^2` 及**一切光滑二维黎曼流形 $(M^2, g)$**（含球面 $\mathbb{S}^2$）上的无向最少边严格可导航图均为**强 $\mathsf{NP}$-完全**！
+2. **问题 15.2**　平面无向困难性与去平局推广尚缺一般装配证明。双曲平面的严格比较迁移还依赖无平局的欧氏源实例。其他曲面另需明确输入与计算模型。
 3. **定理 15.3**：将 `Min-Undirected-Nav-2D` 的多项式时间近似比从我们此前路径 A 的 $\frac{12}{7} \approx 1.7143$ 强势推进到 **$\frac{27}{17} \approx 1.588235$**（全域互进匹配 + Vizing 边着色松弛对消）！
 
-### 0.2 欧氏 vs 双曲全维度 $\mathsf{P}$ vs $\mathsf{NP}$ 完整相变总表
+### 0.2 欧氏与双曲空间的已知情形和待证推广
 
 | 几何空间与版本 | 欧氏空间 $\mathbb{R}^d$ | 双曲空间 $\mathbb{H}^d$ | 核心分界机制 |
 | :--- | :--- | :--- | :--- |
@@ -36,7 +36,7 @@
 | **有向 $d \ge 4$（常数维）** | $\mathsf{P}$（$n^{\tau(d)+O(1)}$，吻合数有限） | **强 $\mathsf{NP}$-完全 + SH $2^{\Omega(n^{1/2-\varepsilon})}$**（由 $\mathbb{H}^3 \hookrightarrow \mathbb{H}^d$） | $\mathbb{R}^d$ 吻合数有限 vs $\mathbb{H}^d$ 极限球面容积指数膨胀 |
 | **有向 $d = O(\log n)$** | 强 $\mathsf{NP}$-完全 + APX-hard（Conway et al.） | 强 $\mathsf{NP}$-完全 + LP 间隙无界（Note 09 / 14） | 维数突破吻合数壁垒 |
 | **无向 $d=1$** | $\mathsf{P}$（唯一路径图） | $\mathsf{P}$（唯一路径图） | 1D 线性序 |
-| **无向 $d=2$（一般位置 & 光滑流形）** | **强 $\mathsf{NP}$-完全**（Note 10 + **定理 15.2**）<br>多项式 **$\frac{27}{17}$-近似**（**定理 15.3**） | **强 $\mathsf{NP}$-完全**（**定理 15.2**，含任意 $(M^2,g)$）<br>多项式 **$\frac{12}{7}$-近似**（Note 13） | 法拉第笼反对称对偶权 $\frac{1}{2}$ + 平局免疫 `LEGO 1.5A-GP` |
+| **无向 $d=2$** | 精确复杂性待证。多项式 $27/17$ 近似（定理 15.3） | 精确复杂性待证。多项式 $12/7$ 近似（笔记 13） | 局部装置与全局拼接见 [A2](132_research_frontiers.md#a2) |
 
 ---
 
@@ -48,7 +48,7 @@
 > 在三维双曲空间 $\mathbb{H}^3$ 的精确有理 Minkowski 双曲面模型 $\mathbb{H}^3 \cap \mathbb{Q}^{1,3} = \{v \in \mathbb{Q}^4 : v_0^2 - v_1^2 - v_2^2 - v_3^2 = 1,\ v_0 > 0\}$ 中，给定 $N$ 个有理点（坐标比特长 $O(\log N)$）：
 > 1. **单起点**与**全图**有向最少边严格可导航图问题（`Min-Directed-Nav-H^3`）均为**强 $\mathsf{NP}$-完全**问题，且在**严格一般位置**（全部 $\binom{N}{2}$ 对双曲距离严格互异，零任何平局）下依然强 $\mathsf{NP}$-完全；
 > 2. 在 Stearns–Hunt 满足性假设 **SH（等价于 Weak ETH**，见 `arXiv:2611.02650`，规避 2026 年 10 月严格版 ETH 证伪）下，对任意常数 $\varepsilon > 0$，无论单起点还是全图 `Min-Directed-Nav-H^3` 均不存在 $2^{O(N^{1/2 - \varepsilon})}$ 时间精确算法；
-> 3. 结合 [`notes/07_2d_exact_gap_theorem.md`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/notes/07_2d_exact_gap_theorem.md) §6（$\mathbb{H}^2 \in \mathsf{P}$）与三维欧氏吻合数 $\tau(3)=12$（$\mathbb{R}^3 \in \mathsf{P}$），本定理同时确立了**精确双曲维数相变（$d=2 \in \mathsf{P}$ vs $d=3$ 强 $\mathsf{NP}$-完全）**与**精确同维曲率相变（$\mathbb{R}^3 \in \mathsf{P}$ vs $\mathbb{H}^3$ 强 $\mathsf{NP}$-完全）**。
+> 3. 结合 [`notes/07_2d_exact_gap_theorem.md`](07_2d_exact_gap_theorem.md) §6（$\mathbb{H}^2 \in \mathsf{P}$）与三维欧氏吻合数 $\tau(3)=12$（$\mathbb{R}^3 \in \mathsf{P}$），本定理同时确立了**精确双曲维数相变（$d=2 \in \mathsf{P}$ vs $d=3$ 强 $\mathsf{NP}$-完全）**与**精确同维曲率相变（$\mathbb{R}^3 \in \mathsf{P}$ vs $\mathbb{H}^3$ 强 $\mathsf{NP}$-完全）**。
 
 ### 1.2 零开方极限球面构造与完整证明
 
@@ -103,22 +103,22 @@ $$\operatorname{OPT}_s^{\mathbb{H}^3}(P) \;=\; \gamma(G_C),$$
 
 ---
 
-## 2. 定理 15.2：严格一般位置 2D（零平局）、$\mathbb{H}^2$ 与一切光滑二维黎曼流形的无向强 $\mathsf{NP}$-完全性
+## 2. 问题 15.2　一般位置与双曲平面的无向困难性
 
-### 2.1 为何 Note 10 需要这道终极封口？
+### 2.1 整格构造为何需要另外处理平局
 
-在 [`notes/10_2d_undirected_np_hardness.md`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/notes/10_2d_undirected_np_hardness.md) 中，我们的法拉第笼构造建立在精确正方格 $100\mathbb{Z} \times 100\mathbb{Z}$ 上：每个内部格点与上下左右 4 个邻点严格等距（`d = 100`），使得四条格边全是必选边（例如 $K_3$ 实例中 `mand = 1330`，几乎锁死整个笼子）。若评审质疑：*“你的归约是否重度依赖大量共线、共圆与 4-向等距平局？一旦扰动成严格一般位置（每点仅 1 个最近邻，强制边暴跌一半以上！），法拉第笼会不会漏气垮塌？”*
+在 [`notes/10_2d_undirected_np_hardness.md`](10_2d_undirected_np_hardness.md) 中，我们的法拉第笼构造建立在精确正方格 $100\mathbb{Z} \times 100\mathbb{Z}$ 上：每个内部格点与上下左右 4 个邻点严格等距（`d = 100`），使得四条格边全是必选边（例如 $K_3$ 实例中 `mand = 1330`，几乎锁死整个笼子）。若评审质疑：*“你的归约是否重度依赖大量共线、共圆与 4-向等距平局？一旦扰动成严格一般位置（每点仅 1 个最近邻，强制边暴跌一半以上！），法拉第笼会不会漏气垮塌？”*
 
-**定理 15.2 彻底封死这一质疑——不仅在严格一般位置 $\mathbb{Z}^2$ 下零平局成立，而且一步推出精确双曲平面 $\mathbb{H}^2$ 与一切光滑二维黎曼流形 $(M^2, g)$ 的无向强 $\mathsf{NP}$-完全性！**
+局部去平局后仍须复核全部接缝。要把原归约推进到一般位置，必须证明坐标位长、全局费用及任何新增边的作用都受到控制。
 
-### 2.2 定理陈述
+### 2.2 原拟证明的命题
 
-> **定理 15.2（严格一般位置 2D、双曲 $\mathbb{H}^2$ 与光滑二维黎曼流形无向强 $\mathsf{NP}$-完全性）**
+> **待证问题 15.2**　以下三项保留原目标的强度，均未由有限装置的验证推出。
 > 1. **严格一般位置二维欧氏版 (`Min-Undirected-Nav-2D-GP`)**：即使限制输入点集 $P \subset \mathbb{Z}^2$ 处于**严格一般位置**（全部 $\binom{n}{2}$ 对两两平方距离严格互异，零任何距离平局，且无三点共线、无四点共圆），且坐标比特长 $O(\log n)$，`Min-Undirected-Nav-2D-GP` 依然**强 $\mathsf{NP}$-完全**；
 > 2. **双曲平面精确有理版 (`Min-Undirected-Nav-H^2`)**：在精确有理 Minkowski 双曲面 $\mathbb{H}^2 \cap \mathbb{Q}^{1,2} = \{v \in \mathbb{Q}^3 : v_0^2 - v_1^2 - v_2^2 = 1,\ v_0 > 0\}$ 中，`Min-Undirected-Nav-H^2` 强 $\mathsf{NP}$-完全（坐标比特长 $O(\log n)$）；
 > 3. **任意光滑二维黎曼流形**：对任意光滑二维黎曼流形 $(M^2, g)$（特别包括常正曲率二维球面 $\mathbb{S}^2$），其内蕴测地距诱导的无向最少边严格可导航图问题均为 $\mathsf{NP}$-hard。
 
-### 2.3 核心证明（三大关键引擎）
+### 2.3 候选证明的已知步骤
 
 #### 引擎 A：反对称对偶权 $\frac{1}{2}$ 引理（无平局法拉第笼的绝对刚性！）
 
@@ -140,10 +140,10 @@ $$y(u \to v) = y(v \to u) = \frac{1}{2}, \qquad \text{其余需求 } y = 0.$$
 
 #### 引擎 B：平局免疫版极性翻转器 `LEGO 1.5A-GP`
 
-在对 [`src/undirected_gadgets.py`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/src/undirected_gadgets.py) 全部 6 个基本小装置（`LEGO 1`, `LEGO 1.5A`, `LEGO 1.5B`, `LEGO 2`, `LEGO 4`, 密封双点 Hub）逐一做严格一般位置压力审计时，我们发现：
+在对 [`src/undirected_gadgets.py`](../src/undirected_gadgets.py) 全部 6 个基本小装置（`LEGO 1`, `LEGO 1.5A`, `LEGO 1.5B`, `LEGO 2`, `LEGO 4`, 密封双点 Hub）逐一做严格一般位置压力审计时，我们发现：
 - `LEGO 1`（直导线）、`LEGO 1.5B`（奇偶转换器）、`LEGO 2`（$90^\circ$ 弯头）、`LEGO 4`（止端器）与 8 态完整密封单 Hub（从 `420,600` 对平局直降 `0` 对平局！）均天然具备严格正距离裕度，**在任意一般位置微扰与 $\mathbb{H}^2$ 曲率下 100% 保持精确整值开关表**；
 - 唯一对等距平局敏感的是旧版极性翻转器 `LEGO 1.5A`（过渡点 `(425, 265), (475, 135)`），在状态 `(0, 1)` 处恰好卡在一条精确等距边界上；
-- 将这两个过渡点微调为 **`(435, 255), (465, 145)`**（`LEGO 1.5A-GP`，见 [`build_polarity_flipper_gp`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/src/route1_low_dim_dichotomy.py#L224-L251)）后，全部 4 态精确表 `[86, 86, 86, 85]`（相对 `[1, 1, 1, 0]`）获得充裕的严格正几何裕度，在欧氏、$\mathbb{H}^2$ 与全部随机一般位置种子（`ties == 0`）下 **100% 逐整数恒定不变**！
+- 将这两个过渡点微调为 **`(435, 255), (465, 145)`**（`LEGO 1.5A-GP`，见 [`build_polarity_flipper_gp`](../src/route1_low_dim_dichotomy.py#L224-L251)）后，全部 4 态精确表 `[86, 86, 86, 85]`（相对 `[1, 1, 1, 0]`）获得充裕的严格正几何裕度，在欧氏、$\mathbb{H}^2$ 与全部随机一般位置种子（`ties == 0`）下 **100% 逐整数恒定不变**！
 
 #### 引擎 C：零翻转精确有理抬升至 $\mathbb{H}^2 \cap \mathbb{Q}^{1,2}$ 与任意光滑二维黎曼流形
 
@@ -158,7 +158,7 @@ $$\iff \big(\|s-t\|_2^2 - \|u-t\|_2^2\big) D^2 \;>\; \|s-t\|_2^2 \|u\|_2^2 - \|u
 
 同理，对任意光滑二维黎曼流形 $(M^2, g)$，任取一点 $p \in M^2$ 并在法坐标系（Riemannian normal coordinates）中按尺度 $\varepsilon > 0$ 放置点集 $q_i = \exp_p(\varepsilon \cdot p_i)$，有 Taylor 展开：
 $$d_g^2(q_a, q_b) = \varepsilon^2 \|p_a - p_b\|_2^2 + O(\varepsilon^4).$$
-因为 $P_{\mathrm{GP}}$ 全部成对平方距离严格互异（间距 $\ge 1$），只要取足够小的 $\varepsilon > 0$ 使 $O(\varepsilon^4) < \frac{1}{2}\varepsilon^2$，则所有三元组距离比较符号在 $(M^2, g)$ 上**零翻转完全保真**，立得一切光滑二维黎曼流形（含 $\mathbb{S}^2$）上的无向最少边严格可导航图强 $\mathsf{NP}$-困难！$\blacksquare$
+对每个固定有限无平局输入，足够小的尺度可保留比较符号。若要得到复杂性归约，还需证明无向平面装配可行、误差对输入规模有有效一致界，且曲面上的输入表示与距离比较可以在所需资源内实现。
 
 ---
 
@@ -166,10 +166,10 @@ $$d_g^2(q_a, q_b) = \varepsilon^2 \|p_a - p_b\|_2^2 + O(\varepsilon^4).$$
 
 ### 3.1 定理陈述与突破点
 
-在 [`notes/13_path_a_algorithms_and_eth.md`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/notes/13_path_a_algorithms_and_eth.md) 中，我们仅在残差需求 $r_u^* = 1$ 的顶点子集 $V_1$ 上构造匹配图 $H_1$，得到 $G_1$ 上界 $2\operatorname{OPT} - M$（配对 `Pruned-DG` $\le 3n-6$ 得 $\frac{12}{7} \approx 1.7143$）。当最优解的双向复用边落在 $r_u^* \in \{2, 3, 4\}$ 的高残差顶点之间时（例如偶极子三角格），旧分支 $H_1$ 完全抓不到这部分收益！
+在 [`notes/13_path_a_algorithms_and_eth.md`](13_path_a_algorithms_and_eth.md) 中，我们仅在残差需求 $r_u^* = 1$ 的顶点子集 $V_1$ 上构造匹配图 $H_1$，得到 $G_1$ 上界 $2\operatorname{OPT} - M$（配对 `Pruned-DG` $\le 3n-6$ 得 $\frac{12}{7} \approx 1.7143$）。当最优解的双向复用边落在 $r_u^* \in \{2, 3, 4\}$ 的高残差顶点之间时（例如偶极子三角格），旧分支 $H_1$ 完全抓不到这部分收益！
 
 > **定理 15.3（2D 无向 $\frac{27}{17}$-近似新纪录）**
-> 存在精确零浮点多项式时间算法（[`approx_undirected_2d_27_17`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/src/route1_low_dim_dichotomy.py#L660-L767)），对任意 $n \ge 3$ 个二维欧氏点 $P \subset \mathbb{Z}^2$ 输出合法无向严格可导航图 $G_{\mathrm{out}}$，严格满足：
+> 存在精确零浮点多项式时间算法（[`approx_undirected_2d_27_17`](../src/route1_low_dim_dichotomy.py#L660-L767)），对任意 $n \ge 3$ 个二维欧氏点 $P \subset \mathbb{Z}^2$ 输出合法无向严格可导航图 $G_{\mathrm{out}}$，严格满足：
 > $$|E(G_{\mathrm{out}})| \;<\; \frac{27}{17}\,\operatorname{OPT}_{\mathrm{undir}}(P) \;\approx\; 1.588235\,\operatorname{OPT}_{\mathrm{undir}}(P).$$
 > 这将此前 $\frac{12}{7} \approx 1.7143$ 的近似比绝对下降了超过 $0.126$！
 
@@ -203,7 +203,7 @@ $$\frac{|E(G_{\mathrm{out}})|}{\operatorname{OPT}} \;<\; \min\!\left(\frac{9}{5}
 两函数分别关于 $x$ 严格增与严格减，唯一交点在 $\frac{9}{5} - \frac{2}{5x^*} = \frac{3}{x^*} \iff 9x^* = 17 \iff x^* = \frac{17}{9}$，代入得全局严格最坏比上界：
 $$\frac{|E(G_{\mathrm{out}})|}{\operatorname{OPT}} \;<\; \frac{3}{17/9} \;=\; \frac{27}{17} \;\approx\; 1.588235. \qquad \blacksquare$$
 
-> **曲率对比注记**：式 (15.4) 中的 Vizing 常数 $5 = \max_u r_u^* + 1$ 深刻依赖二维欧氏空间的 $60^\circ$ 锐吻合刚性 $r_u^* \le 4$；而在二维双曲平面 $\mathbb{H}^2$ 中 $r_u^*$ 可以达到 $\Omega(n)$，此时 [`notes/13_path_a_algorithms_and_eth.md`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/notes/13_path_a_algorithms_and_eth.md) 中基于 $V_1$（$r_u^* = 1$ 必然度 $\le 1$！）的 $\frac{12}{7}$-近似算法依然是最紧多项式近似保证。这再次展现了欧氏与双曲几何在组合逼近系数上的精细分裂！
+> **曲率对比注记**：式 (15.4) 中的 Vizing 常数 $5 = \max_u r_u^* + 1$ 深刻依赖二维欧氏空间的 $60^\circ$ 锐吻合刚性 $r_u^* \le 4$；而在二维双曲平面 $\mathbb{H}^2$ 中 $r_u^*$ 可以达到 $\Omega(n)$，此时 [`notes/13_path_a_algorithms_and_eth.md`](13_path_a_algorithms_and_eth.md) 中基于 $V_1$（$r_u^* = 1$ 必然度 $\le 1$！）的 $\frac{12}{7}$-近似算法依然是最紧多项式近似保证。这再次展现了欧氏与双曲几何在组合逼近系数上的精细分裂！
 
 ---
 
@@ -223,7 +223,7 @@ $$\frac{|E(G_{\mathrm{out}})|}{\operatorname{OPT}} \;<\; \frac{3}{17/9} \;=\; \f
 | `Mixed deg=0..4` | 10 | 11 | 4 == 4 | 21 == 21 | 25 | 34 | 100% 精确 |
 | **`C_8` 严格一般位置扰动版** | 8 | 9 | **3 == 3** | — | — | 全部 36 对双曲距严格互异（0 平局） | 100% 精确 |
 
-### 4.2 表 15.2：定理 15.2 —— 严格一般位置 2D（0 平局）与精确有理 $\mathbb{H}^2 \cap \mathbb{Q}^{1,2}$ 完整密封平面图认证
+### 4.2 表 15.2　严格一般位置和有理双曲平面的有限装配验证
 
 - 反对称对偶权 $\frac{1}{2}$ 引理实证：`5x5` 零平局法拉第笼（$n=25$）`max_dir_grid_cov = 2 <= 2, LP = OPT = 40`；`6x6` 零平局法拉第笼（$n=36$）`max_dir_grid_cov = 2 <= 2, LP = OPT = 60`。
 - 平局免疫极性翻转器 `LEGO 1.5A-GP`（$n=55$，过渡点 `(435,255), (465,145)`）在全部端到端密封三顶点实例上零翻转通过：

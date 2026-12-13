@@ -1,5 +1,5 @@
 # 研究笔记 12：路径 B 攻坚成果——欧氏 $O(\log N)$ 维近线性阶紧致 $\Omega(\log N)$-间隙 SoS 下界、确定性 $d = 2k + O(\log N)$ 矩曲线嵌入与常维双曲 $\mathbb{H}^{2k+1}$ 相变
-
+> **更新**　固定维无预算优化的次数应以 [46](46_fixed_dimension_sos_rank.md) 为准。尚待刻画的联合界见 [B5](132_research_frontiers.md#b5)。
 > 对应核心引擎：`src/sos_lower_bound.py`
 > 对应端到端零浮点认证脚本：`experiments/exp11_sos_and_moment_embedding.py`（5 大模块 100% 零浮点通过，总耗时 `14.70 s`）
 > 对应单元测试：`tests/test_exact_engine.py` 中的 `test_path_b_sos_and_moment_embeddings()`
@@ -36,7 +36,7 @@
    - 对任意常数 $k = q + 1 \ge 3$（素数幂 $q$），**常维双曲空间 $\mathbb{H}^{2k+1}$** 上的单起点自诱导半空间覆盖：
      - 是 $(k - 1 - \varepsilon)$-不可近似的 $\mathsf{NP}$-困难问题（特别地 $\mathbb{H}^5$ 由 $k=2$ 点覆盖即 $\mathsf{NP}$-hard，$\mathbb{H}^7$ 难于 $(2-\varepsilon)$-近似！）；
      - 且**击穿线性阶 $D = \Omega_k(N)$ 的 Sum-of-Squares 松弛，间隙达 $k - 1 - \varepsilon$**（如 $\mathbb{H}^7$ 上线性阶 SoS 间隙 $2 - \varepsilon$，$\mathbb{H}^9$ 上间隙 $3 - \varepsilon$）！
-   - **与同维平坦欧氏空间的震撼对比**：在任意常维欧氏空间 $\mathbb{R}^{2k+1}$ 中，单起点自诱导半空间覆盖属于 $\mathsf{P}$ 且在**常数阶 SoS 度 $\tau(2k+1)$** 即精确闭环；仅把截面曲率从 $0$ 翻成 $-1$，所需 SoS 阶数即从 **常数 $\tau(2k+1)$** 断崖式暴涨至 **线性 $\Omega_k(N)$**！
+   - **与欧氏空间的比较。** 固定维单源可枚举。显式预算不可行时可用 $K+1$ 层给出矛盾。仅含逐条覆盖和布尔条件的无预算优化，固定 $d\ge2$ 的最坏精确次数为 $\Theta_d(\sqrt n)$，见 [46](46_fixed_dimension_sos_rank.md)。
 
 ---
 
@@ -181,4 +181,4 @@ $$R_e(t) := \frac{\prod_{u \in e} (t - u)^2}{\prod_{u \in e} u^2} = 1 + \sum_{r=
 按真实 **FOCS / STOC** 审稿标准重新评估路径 B 带来的质变：
 1. **一举解决 SODA 2026 核心遗留主问题（维数与近似比双紧致！）**：不仅修复了 Conway et al. 的定理 9 漏洞，更将维数依赖连跨三阶从 $\Theta(k^4 \log N) \to \Theta(k^2 \log N) \to \mathbf{2k + O(\log N)}$，在**单一普适维数 $d = C_0 \log N$** 下彻底终结了所有常数因子近似的可能性！
 2. **正面打入 STOC / FOCS 证明复杂性核心赛道**：证明了在 $d = O(\log N)$ 维欧氏空间中，**近线性阶 $\Omega(N^{1-\delta})$ 的 Sum-of-Squares 松弛依然具有紧致的 $\Omega(\log N)$ 整数间隙**（在常数因子内匹配贪心算法上限），且证明自带完全原创的「齐次无云 $\mathbb{F}_q$-MDS 零相位计数闭式 + 精确 2-阶局部化恒等式 + 矩曲线双极码嵌入」三合一引擎！
-3. **完成曲率相变大闭环**：与笔记 09 的 $g_1(\mathbb{H}^5) = \infty$ 呼应，现在连 **Sum-of-Squares 阶数复杂度**也呈现出从平坦空间常数阶 $\tau(2k+1)$ 到负曲率空间 $\mathbb{H}^{2k+1}$ 线性阶 $\Omega_k(N)$ 的断崖相变！
+3. **曲率与松弛。** 比较欧氏和双曲的次数时须固定相同约束。无预算欧氏模型只使用 [46](46_fixed_dimension_sos_rank.md) 的平方根阶结果。联合增长问题见 [B5](132_research_frontiers.md#b5)。

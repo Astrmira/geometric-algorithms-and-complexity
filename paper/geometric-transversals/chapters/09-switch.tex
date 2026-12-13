@@ -1,0 +1,146 @@
+Set $R=N/r$ for an integer threshold $r$. There is a distinction between knowing the order of a net and knowing what fraction of the sample it must contain. This chapter determines that fraction. In particular it explains why the logarithmic asymptote cannot be extrapolated linearly all the way to $N$.
+
+\begin{theorem}[Threshold profile]\label{thm:profile}
+Let $D\ge4$, $b=\floor{D/2}-1$. Take halfspaces in $\R^D$, balls in $\R^{D-1}$, or unit balls in $\R^{D-1}$ containing the origin. For the latter family the sample is unrestricted. With $b=1$ one may also take planar axis-parallel ellipses, even those tangent to both coordinate axes in the positive quadrant. As $R\to\infty$,
+\[
+ F(1/R)\sim bR\ln R,\qquad
+ H(N,r)=(1+o(1))N\big(1-\exp(-b\ln R/r)\big).
+\]
+The relative error is uniform in the indicated dimensions. On a compact subinterval of $0<r/(b\ln R)<\infty$, one sample of size $N$ attains the second estimate simultaneously. Its choice may depend on the subinterval.
+\end{theorem}
+
+\begin{center}\includegraphics[width=.92\linewidth]{threshold-profile.pdf}\par
+\small\color{Slate}The limiting fraction $1-e^{-1/c}$ at $r\sim cb\ln R$. At $c=1$ the loss from selecting every point is already $1/e$ of the sample.\end{center}
+
+\section{A switch that collects an interval}\label{sec:switch}
+We give a proof using the dense and sparse forms of the same finite table. There are $n=m^d$ labels indexed by digit strings $h$, starting at their own addresses. Process digits from least to most significant. At step $i$ the current address is $(h_{\ge i},v_{<i})$. Each line with $h_{>i},v_{<i}$ fixed sends the digit $z=h_i$ to $\pi(z)=v_i$. Use the identity or move $j$ to $m-1$ and shift every larger digit down by one. Each position always holds one label.
+
+A query starts at $a$ and writes output $t$. On line $(a_{>i},t_{<i})$, writing $\alpha=a_i$, it collects
+\begin{equation}\label{eq:rule}
+ z>\alpha,\qquad \pi(z)=t_i\quad\text{or}\quad \min(\pi(z),t_i)\ge z,
+\end{equation}
+where the first inequality is compulsory in both alternatives. Different levels collect disjoint sets since $i$ is the highest differing input digit. Following the label at $\alpha$ collects nothing. For the identity, moving from $\alpha$ to $y$ collects $(\alpha,y]$, empty for a downward move.
+
+Let $P$ be the retained labels and $S\subset P$ the labels omitted by a proposed net. Call $S$ good, $P\setminus S$ bad and the rest empty. Write $F_S(a)$ for the largest number of good labels collected from $a$ without collecting any bad label. The same $a$ will be used by several tables.
+
+\begin{lemma}[Two switch estimates]\label{lem:switch}
+Given $\xi>0$, take $K$ sufficiently large, $m=K\ceil{(\ln K)^2}$ and $\beta=\ln K/K$. For every sufficiently large $d$ one can fix a table with $P=[m]^d$ such that for every $S$
+\begin{equation}\label{eq:dense}
+ \sum_a F_S(a)\ge ndK\big(2-(1-|S|/n)/\beta-\xi\big).
+\end{equation}
+In the sparse version take $m$ sufficiently large and $\rho=(\ln m)^3/m$. Put $v(p)=1/\ln(1/p)$ and $L_s(p)=pv(s)+(p-s)v(s)^2$. For any fixed finite list of $s\in(0,1)$ there is one table and one $P$, $|P|\sim\rho n$, such that simultaneously for every $S\subseteq P$ and each listed $s$,
+\begin{equation}\label{eq:sparse}
+ \sum_{a\in S}F_S(a)\ge |P|\ln n\big(L_s(|S|/|P|)-\xi\big).
+\end{equation}
+Here and below digits run from zero to $m-1$.
+\end{lemma}
+
+\begin{proof}
+Give good starting labels arbitrary finite scores. The score of an endpoint is the maximum of the initial score plus the number collected along a legal route. At identity steps permit both endpoints to be nonbad, disallow any bad label in the forward interval, and add the number of good labels in it. Empty positions may serve as intermediate stops and start with score $-\infty$. Along a good label the score cannot decrease. Inputs to the same line have disjoint predecessor subtables, since the as yet unread digit distinguishes them.
+
+\heading{A common probability estimate}
+First take $L$ successive identity layers with independent input states. Conditional on the endpoint being nonbad, consider $J$ distinct predecessors, none equal to the endpoint. Suppose that for threshold $t$ each has a successful transition event of probability at least $2u_i/J$, with pairwise intersections bounded by $u_i u_j$. The $u_i$ are conditional predecessor tail probabilities at the translated thresholds. With $e=1/(100m^4)$ put $H(u)=\min(u/e,1)$. For $a=J^{-1}\sum_i u_i$ and success count $Z$,
+\[
+ \mu=\mathbb EZ\ge2a,\qquad
+ \mathbb EZ^2\le\mu+J^2a^2,\qquad
+ \Pr(Z>0)\ge\frac{2a}{1+J^2a/2}\ge\min(e,a).
+\]
+The zero case is immediate. Thus the truncated new tail is at least the mean of the truncated predecessor tails, by concavity. Independence of the two predecessor scores suffices for the intersection estimate since we may discard the other interval conditions.
+
+\heading{Dense inputs}
+Each position is good with probability $p$ and otherwise bad. Write $x=(1-p)/\beta$. When $x>2$ monotonicity suffices. Otherwise choose $0<\delta<1/10$,
+\[
+ J=\floor{\delta K},\qquad M=\floor{(1-\delta)(2-x)K}.
+\]
+If $M<J$ the desired gain up to $O(\delta K)$ is trivial. Use predecessors $\alpha=(y-l)\bmod m$, $M-J<l\le M$. Given a good endpoint, the factor multiplying the predecessor tail is $p^{\max(1,(y-\alpha)_+)}$ and the translation is $(y-\alpha)_+$. As $x(2-x)\le1$, $p^M\ge K^{-1+\delta-o(1)}\ge2/J$. The common estimate applies. Averaging over $y$ gives mean translation $l(1-l/m)$, hence at least $g=(M-J)(1-2K/m)$.
+
+\heading{Sparse inputs}
+The probabilities of good, bad and empty are $\theta p,\theta(1-p),1-\theta$, where $\rho/2\le\theta\le2\rho$. Write $a_0=1-\theta+\theta p$. Let $G,D_0$ be the score tails given nonbad and good, respectively. Coupling a good label with an empty one at the same position gives $(\theta p/a_0)D_0\le G\le D_0$. Only $L_s(p)>0$ needs attention, whence $p>s/(1+\ln(1/s))$. The function $pv(p)$ is convex with tangent $L_s$. Thus
+\[
+ V=\min(v(p),v(s)+v(s)^2),\; pV\ge L_s(p),\;
+ q=\floor{(1-\delta)V\ln m},\; M=\floor{q/\theta},\; J=\floor{M/\ln m}.
+\]
+At $p=1$ use the finite cap. For the same circular predecessors as before, require a nonwrapping interval to have precisely $q$ good labels and all others empty. The predecessor's nonbad probability cancels the endpoint conditioning. The success probability is
+\[
+ G_\alpha(t-q)\binom lq\theta^q(1-\theta)^{l-q}p^q.
+\]
+Here $l\theta=q+O_s(1)$, $q^2/l=o(1)$, so expansion of the falling factorial and Stirling's formula bound the binomial mass below by $\Omega_s(q^{-1/2})$. Also $p^q\ge m^{-1+\delta}$ and $J=\Theta_s(m/\ln^3m)$. Thus the factor exceeds $2/J$. Wrapping costs nothing and gives factor $a_0$. The truncated tails now advance by at least $g=q(1-M/m)$ on average.
+
+\heading{Recovering actual scores}
+In the dense case put $G=D_0$, $\theta=1$, $a_0=p$. Average over positions the integrals of $D_0$ and $H(G)$ after subtracting $\mathbf1_{t\le0}$, calling the averages $A_i,B_i$. For arbitrary deterministic good initial scores $A_0=B_0$, since the conditional good mass exceeds $e$ in the relevant cases. The preceding inequalities give $B_{i+1}\ge B_i+g$. A good endpoint below threshold can use another good position above threshold whenever all others are nonbad. Thus for $\alpha\ne y$,
+\[
+ D'_{0,y}\ge D_{0,y}+(1-D_{0,y})\theta p\,a_0^{m-2}D_{0,\alpha}.
+\]
+Averaging the cross product gives at least the average of $D_0(1-D_0)$, by summing squared differences. This is pointwise at least $e(H(G)-D_0)$. Hence $A_{i+1}\ge(1-c)A_i+cB_i$ for $c=e\theta p\,a_0^{m-2}$. Iteration gives $A_L-A_0\ge g(L-1/c)$. For fixed $m$ the needed $c$ has a positive lower bound. Take $L$ large and multiply by the good probability. The per-position per-step gains are at least
+\[
+ K(2-x-O(\delta)),\qquad
+ \theta\ln m\,(L_s(p)-O_s(\delta))
+\]
+respectively. They are affine in the probabilities of the input states.
+
+\heading{Arbitrary input patterns}
+Independently for each $L$-layer subtable use identity throughout with probability $1-\delta$, otherwise independent uniform suffix moves. On the latter tables only follow labels. Reset the empty scores at each block boundary. The loss is within the indicated error. For a uniform input $X$ and output $Y$, every input reaches the all-last output with probability at least $\eta=\delta m^{-L}$. For any vector of input probabilities $p_z$ of a state, $p'_Y=\mathbb E(p_X\mid Y)$, and
+\[
+ \mathbb Ep_X^2-\mathbb E(p'_Y)^2
+ =\mathbb E(p_X-p'_Y)^2\ge\eta\,\operatorname{Var}(p_X).
+\]
+Keep just the all-last column and minimize the square loss over constants.
+
+Group $W$ layers at a time, $W$ a large multiple of $L$. Fix exterior digits and condition on the history at the beginning of this group. At each subsequent subtable its inputs are independent pairs of state and score under this conditioning. Indeed distinct unread input words index disjoint earlier random subtables, including the bits deciding whether to use identity. We have averaged over earlier randomness within the group.
+
+For fixed state probabilities the infimum of expected total gain over deterministic good initial scores is a continuous function of those probabilities. To see this, sort the initial scores, clip adjacent gaps at $mL$, and translate the minimum to zero. An endpoint gain is a maximum of $f_z-f_y$ plus a path value between zero and $mL$, including the option of zero. Positive differences can only shrink, and any changed negative difference still has magnitude at least $mL$. Thus we may minimize over a compact box. For independent random score-state pairs the same lower bound holds by conditioning on states and applying convexity in the scores. The conditional mean at each good input depends only on that input.
+
+Sum the variance inequality over the blocks of a group, averaging also over their addresses. The second moments telescope, so the sum of mean variances is at most $1/\eta$ for each state. With $m,L$ fixed, taking $W$ sufficiently large makes all entries close to their subtable means except in an arbitrarily small fraction of subtables. Uniform continuity transfers the affine estimates to these inputs. Elsewhere use nondecrease.
+
+For the sparse case choose the initial retained set by independent probability $\rho$. Conditional on permutations preceding a group, retention at its start is still independent. A subtable mean retention probability is a convex combination of these indicators with each weight at most $m^{-L}$, by averaging permutations of $m^L$ distinct inputs. Its variance is at most $\rho m^{-L}$. Chebyshev's inequality followed by Markov's makes the fraction outside $[\rho/2,2\rho]$ less than $\delta\rho$ with probability at least $3/4$ on increasing $L$ before choosing $W$. The loss in the affine lower bound is then $O_s(\delta\rho\ln m)$ per position and step.
+
+\heading{Simultaneity}
+Fix $P,S$ and integer good starting scores in $[-md,0]$. Expose the $W$-layer groups by exterior address, measuring the gain after clipping incoming gaps at $mW$ but passing the original updated scores onward. Each measured gain lies in $[0,mWm^{2W}]$. Conditional on the start of a stage its groups are independent. Subtract their conditional means and use Azuma's inequality with at most $nd/(Wm^W)$ differences. For fixed parameters, the chance of a loss larger than any prescribed constant times $nd$ is at most $\exp(-c'nd)$. The incomplete final stage contributes nonnegative gain. The union bound over $(md+2)^n$ choices succeeds as $\ln(md+2)=o(d)$. In the sparse case take this union bound for fixed $P$ first, then average over $P$. Intersect with the retention event just proved and $|P|/n=\rho+o(1)$. A finite list of tangents costs only a finite factor.
+
+Finally set the good initial scores to $-F_S(a)$. Every legal path ends at score at most zero. The total gain is therefore at most $\sum_{a\in S}F_S(a)$. Summing the affine estimates and choosing $\delta$ small gives both claims.
+\end{proof}
+
+\section{An exact geometric implementation}\label{sec:intervalgeom}
+Allow different radices $m_i$. Take a sufficiently large base $C\ge128(b+1)$ and put
+\[
+\begin{gathered} A_z=3^z,\quad B_1=1,\quad B_{i+1}=16A_{m_i-1}B_i,\\
+ H_h=1+\sum_i A_{h_i}B_i,\quad w_h=C^{-4H_h},\quad
+ T(v)=\sum_i C^{-3A_{v_i}B_i}.\end{gathered}
+\]
+Use $b$ tables sharing $a$ and with separate outputs $t_j$. Put $u=w_a/16$, $A=2u/(1+bu^2)$, $\lambda=uA$ and $V(y)=(1-y^2,2y)/(1+y^2)$. The unit ball has center
+$(A,\lambda V(T(t_1)),\ldots,\lambda V(T(t_b)))$. Its squared norm is $2\lambda<1$. A site from table $j$ has first coordinate $w_h$, block $j$ equal to $V(T(v(h)))$ and other blocks zero. Write $y=T(v(h)), s=T(t_j), x=w_h/A$. The ball test is
+\[
+ U<2x-x^2,\qquad U=(1+bu^2)(1-V(y)\cdot V(s)).
+\]
+For one planar table take $(w_h,1+y)$ and an ellipse with center and semiaxes both $(A,1+s)$. Then $U=(y-s)^2/(1+s)^2$. In either case $U$ is between $(y-s)^2/2$ and $4(y-s)^2$.
+
+If $h\le a$ then $x>2$. Otherwise at the highest differing digit $i$, $z=h_i>a_i$ and $.6A_zB_i<\Delta=H_h-H_a<1.1A_zB_i$, since lower digits cost less than $B_i/15$. Thus $8C^{-4\Delta}\le x\le16C^{-4\Delta}<1$. At the lowest differing output digit $j'$ put $E=A_{\min(v_{j'}(h),t_{j'})}B_{j'}$, writing $t$ for the relevant output. Then $|y-s|$ is within a factor two of $C^{-3E}$. Membership is equivalent to $3E>2\Delta$. Indeed $j'<i$ gives $3E\le3B_i/16$, $j'>i$ gives $3E\ge48A_zB_i$, and equality of levels gives either $3E\ge3A_zB_i$ or $3E\le A_zB_i$. The integer exponent gap absorbs the constants. Equal outputs give $U=0$. This proves exactly \eqref{eq:rule}. Lifting the unit balls adds one coordinate for halfspaces, and unused dimensions can be filled by zeros.
+
+\section{Taking the leading term}
+If at most $b\beta n$ labels in the $b$ tables are selected, sum \eqref{eq:dense} over tables. For some common $a$ the separate outputs collect at least $(1-\xi)bdK$ omitted labels and avoid every selected one. Take
+\[
+ d=\floor{\log_m R},\quad n=m^d,\qquad q=\floor{(1-2\xi)dKR/n}.
+\]
+Use $q$ copies, addressed by an initial radix-$q$ identity digit with equal query input and output. It collects nothing and restricts later steps to the chosen copy. As $N=qbn$, the missed trace would be strictly heavier than $N/R$. Thus
+\[
+ \tau\ge qb\beta n\ge(1-2\xi-o_R(1))bR\ln R\,\frac{\ln K}{\ln m}.
+\]
+Let $K$ grow after choosing the error. The shallow bound (S3) proves the reverse inequality, also for the lifted planar family. The construction and the relative error are independent of $b$.
+
+\section{Choosing groups at the critical scale}
+Use $g\ge b$ copies of the sparse table. We must query any $b$ groups simultaneously with one input and $b$ independent outputs, excluding the remaining groups. Take distinct angles $\lambda_j\in(0,1/16)$ and set
+\[
+ V(z)=b^{-1/2}(\cos z,\sin z,\ldots,\cos bz,\sin bz).
+\]
+The sites are $(w_h,V(\lambda_j+T(v(h))))$. At the selected group angles $s_j=\lambda_j+T(t_j)$ form $P(z)=\prod_j(1-\cos(z-s_j))$. Its mean $c$ is positive, and $P/c=1-Z\cdot V$ by Fourier expansion. For large $C$, $c$ stays away from zero and $Z$ stays bounded for the finitely many group choices. On a selected group $P/c$ is comparable to the square of the local angle difference. Elsewhere it is bounded below by a positive constant. Use center $(A,\lambda Z)$ with $A=2u/(1+\|Z\|^2u^2)$ and $\lambda=uA$. Its squared norm is $2\lambda$. The test now has $U=(1+\|Z\|^2u^2)P/c$. Taking $C$ large after $g,b$ absorbs all comparison constants. For the planar case just add the group angle to both vertical parameters.
+
+Write $X=N/b$, $d=\floor{\log_m(X/\ln X)}$, $g=\floor{N/|P|}$, where $P$ again denotes the retained sample. On the critical interval $X\to\infty$, $\ln n\sim\ln X\sim\ln R$, $g/b\to\infty$ and the leftover points can be placed outside all queries. If at least $(s+\delta)N$ sites are omitted, a positive fraction of groups omit at least $s|P|$. By \eqref{eq:sparse} and $F_S\le md$, in each such group a positive fraction of all addresses have
+\[
+ F_S(a)\ge (v(s)-2\xi/s)\ln n .
+\]
+Indeed the excess above the proposed bound on the sum over good starts is at least $\xi|P|\ln n$. Averaging finds one address working in at least $b$ groups. For $r/(b\ln R)\to c_0\in(0,\infty)$ choose $s>e^{-1/c_0}$, so $v(s)>c_0$. A small enough error gives a missed trace of size at least $r$. Let $s$ decrease to the indicated limit and $\delta$ to zero. A finite mesh of tangents, monotonicity in $r$ and a diagonal choice of finer meshes give the simultaneous assertion.
+
+For the converse, shrink every lifted heavy halfspace trace to exactly $r$ points by a generic rotation and translation. By (S4) their number $J$ satisfies $\ln(J/N)\le b\ln R+O(D\ln\ln(4R))$ in the critical interval. Keep points independently with probability $\exp(-(1+\delta)b\ln R/r)$. Delete one point of each fully retained trace. The expected number of deletions is $o(N)$, giving the required complementary independent set.
+
+When $r/(b\ln R)\to\infty$ the dense sample uses $O_\xi(bR\ln R)=o(N)$ points. Replicate each equally by small strict perturbations, placing the remainder outside. The fixed slack $(1-\xi)/(1-2\xi)>1$ absorbs rounding. For $r/(b\ln R)\to0$ and $N/b\to\infty$, apply the critical construction at the larger threshold $\ceil{cb\ln(N/b)}$ and then let $c\downarrow0$. If $N/b$ stays bounded, eventually $r\le b$. Any $r$ chosen angles can be isolated by the same product of degree at most $b$. Its normalized projection equals one there and is strictly smaller elsewhere. Scale the sites to $(0,(1+\gamma)V)$ and take center $(0,\gamma Z/\alpha)$ with $0<\alpha<1$ above all other projection values. The projection threshold tends to $\alpha$ as $\gamma\downarrow0$. A single small $\gamma$ works for every finite choice and all balls contain zero. These cases prove Theorem~\ref{thm:profile}.
+\sources{Notes 108, 110 and 116. The dense proof uses a two-moment estimate. In the sparse proof it is important that the retained set is chosen before any proposed net.}

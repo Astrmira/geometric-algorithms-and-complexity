@@ -1,0 +1,148 @@
+\section{Routing around chosen rectangles}\label{S10}
+
+This section recalls the binary construction of Pach and Tardos \cite{PT13}. It is the common combinatorial input to the asymptotic results. Rectangles serve as the data. A grid cell specifies a query consisting of the data rectangles that contain it.
+
+Let $D=2^a$. For $0\le i\le a$ partition the $D\times D$ integer grid into aligned blocks of width $2^i$ and height $2^{a-i}$. Number both axes from zero. At each level only the blocks whose two indices are even are eligible labels. The number of labels is
+\[
+                           m=(a+3)D/4 .
+\]
+The end levels have $D/2$ labels each, and the interior levels have $D/4$ each.
+
+\claim{\textbf{Routing lemma.} Fix any even $Q\le D$. Retain any subfamily $\mathcal A$ of the eligible labels whose entire horizontal blocks lie in the first $Q$ columns. For any $S\subseteq\mathcal A$, there are $Q/2$ cell queries disjoint from $S$ that partition $\mathcal A\setminus S$.}
+
+For each block, round both indices down to even numbers to obtain its representative $R$. Mark the block when its indices have the same parity if $R\notin S$, or opposite parities if $R\in S$. In particular every unchosen eligible label is marked and no chosen label is marked.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\t in {0/{(2u,b)},1/{(2u+1,b)}} {
+  \draw[group] (0,-.83*\i) rectangle (2.4,.6-.83*\i);
+  \node[lab] at (1.2,.3-.83*\i) {$\t$};
+}
+\foreach \i/\t in {0/{(u,2b)},1/{(u,2b+1)}} {
+  \draw[group] (5.4,-.83*\i) rectangle (7.8,.6-.83*\i);
+  \node[lab] at (6.6,.3-.83*\i) {$\t$};
+}
+\draw[arc] (2.5,.3)--(5.3,-.53);
+\node[lab,align=left,anchor=west] at (8.25,-.1) {One marked input and one marked\\output at each change of level.};
+\end{tikzpicture}
+\end{center}
+
+For two adjacent levels, the input pair $(2u+e,b)$ and the output pair $(u,2b+f)$, $e,f\in\{0,1\}$, each contain exactly one marked block. Join these. The marked blocks form $D/2$ disjoint paths spanning the levels. Their horizontal intervals increase by inclusion and their vertical intervals decrease. The first column and last row determine a grid cell on the whole path. At every level its unique block lies on the path.
+
+Exactly one starting column occurs in each pair of consecutive columns beginning at an even index. Every retained label lies entirely in the prefix of width $Q$. The $Q/2$ paths starting there suffice. In particular a net for all cell queries of size at least $r$ has size at least
+\[
+                         |\mathcal A|-(r-1)Q/2 .                  \tag{S2}
+\]
+
+\section{Integer balls with short coordinates}\label{S11}
+
+The construction in \cite{Archive} goes through planar ellipses and uses $O(D^3)$ bits per coordinate. Here we realize the whole table directly with $O(\log^2 D)$ bits. A horizontal offset supplies a term needed by the vertical test when distances are squared.
+
+\heading{Coordinates}
+For $D=2^a$ let $[s]_b$ read the binary digits of $s$ in base $b$. Set
+\[
+ E=4^a,\quad B=4096E^2,\quad A_s=[s]_B,\quad T_t=E+[t]_4,\quad \lambda=B^{-a}.
+\]
+For a block starting at $(u,w)$ of width $2^i$ and height $2^{a-i}$ define
+\[
+  U=B^i,\quad V=4^{a-i},\quad \theta=\frac{U}{16E},\qquad
+  m=\frac{\floor{256E\sqrt{T_w^2-V^2/4}}}{256E}.
+\]
+Since $E\le T_w<4E/3$, rounding enlarges the squared difference by less than $1/64$. Thus $V^2/4\le T_w^2-m^2<17V^2/64$. Use the point, center and squared radius
+\[
+ \begin{aligned}
+ p_R&=(A_u+\theta m,\lambda\theta^2 T_w,\lambda\theta^2),\\
+ c&=(A_s,T_t/\lambda,-T_t^2/(2\lambda)),\qquad \rho^2=c_y^2+c_z^2 .
+ \end{aligned}
+\]
+Writing $x=(A_s-A_u)/\theta$, the signed test is
+\[
+ \begin{aligned}
+ F=\frac{\rho^2-\norm{p_R-c}^2}{\theta^2}
+ &=2T_tT_w-T_t^2-(m-x)^2-\lambda^2\theta^2(T_w^2+1)\\
+ &=T_w^2-m^2-(T_t-T_w)^2+2mx-x^2-\lambda^2\theta^2(T_w^2+1).
+ \end{aligned}
+\]
+
+\heading{Strict margins for all cells}
+Inside its horizontal block the digit sum differs from $A_u$ by less than $U/(B-1)$. Outside, the difference has magnitude at least $U(1-1/(B-1))$. In the latter case $\abs x>15E$ and the first expression gives $F\le T_w^2-(m-x)^2<-1/16$.
+
+Inside the horizontal block, $0\le x<1/(128E)$. Thus $\abs{2mx-x^2}<1/32$ and $\lambda^2\theta^2(T_w^2+1)<1/64$. The vertical difference $\abs{T_t-T_w}$ is below $V/3$ inside its block and above $2V/3$ outside it. Hence
+\[
+ \begin{array}{ll}
+ \text{both match} & F>(1/4-1/9)V^2-1/32-1/64>1/16,\\
+ \text{vertical mismatch} & F<(17/64-4/9)V^2+1/32<-1/16 .
+ \end{array}
+\]
+All labels are distinct because their cell sets differ. Scale points, centers and radii by $4096E^2B^a$. This gives integer points, centers and squared radii of $O(a^2)$ bits. The floor in $m$ uses only an integer square root.
+
+\section{When the threshold varies with sample size}\label{S12}
+
+\claim{\textbf{Joint estimate.} For every $1\le r\le N$, writing $k=N/r$ gives
+\[
+            H(N,r)=\Theta\!\left(\min\{N,k(1+\ln k)\}\right).
+\]
+The implicit constants are absolute. The sample in this statement can depend on $r$.}
+
+The upper bound follows by taking all points or applying the halfspace estimate on the following sections in dimension four. For $k\ge4$ take $D=2^{\floor{\log_2(k/2)}}$, so $k/4<D\le k/2$. Use the full table with $m=(\log_2D+3)D/4$. If $m>N$, keep $N$ labels and apply (S2), obtaining at least $3N/4$. Otherwise place $\floor{N/m}$ or $\ceil{N/m}$ distinct nearby points at each label, with total $N$. Every query is strict, so all signs persist. A choice using fewer than $m/2$ labels misses a path containing more than $m/D$ labels. Its query contains more than $\floor{N/m}m/D\ge N/(2D)\ge r$ points. Hence the net has size at least $m/2>k(1+\log_2 k)/32$. For $k<4$ a single point gives the requisite constant lower bound on the optimum.
+
+\heading{One sample for all low thresholds}
+For $N\ge64$ put $L=\log_2 N$, $Q=2\ceil{2N/(L-\log_2 L-3)}$, and $a=\ceil{\log_2 Q}$. Even excluding level zero, the prefix contains at least $(a-4)Q/4$ labels. Indeed at level $i\ge1$ there are at least $(Q/2^i-1)/2$ horizontal choices and $2^{i-1}$ vertical ones. Sum and use $2^a<2Q$. Since $a\ge L-\log_2 L+2$, there are at least $N$ labels. Keep any $N$ of them once and for all. Equation (S2) gives, simultaneously,
+\[
+ \tau_r(P_N)\ge N-(r-1)\ceil{\frac{2N}{L-\log_2 L-3}} .
+\]
+In particular $H_N\ge N-(4+o(1))N/\log_2 N$. Sections~\ref{S17}--\ref{S18} improve the coefficient for triples.
+
+\heading{How many points can be omitted?}
+In a perturbed four-dimensional hull with $e$ edges there are $2(e-N)$ triangular faces. Each nonedge $ab$ meets the convex hull of at most four other vertices. Project along its line and apply Carathéodory in three dimensions. An intersection outside the segment would contradict extremality, and separation of the line would expose an edge. Thus a cuttable triple containing $ab$ must take its third member from these four vertices. The edge lemma gives fewer than $2N^2$ triple traces. Sample points with probability $1/\sqrt{6N}$ and discard one per surviving triple. The expected size left is at least $2\sqrt N/(3\sqrt6)$. Its complement is a net, so $N-H_N$ grows at least as fast as $\sqrt N$.
+
+\section{Counting shallow halfspace traces}\label{S13}
+
+Let $F_d(\eps)$ be the supremal minimum size of a strong net for affine halfspaces over all finite probability measures in $\R^d$. Put $t=1/\eps$ and $h=\floor{d/2}$. In contrast with the local variable $r$ for ball cardinality, $t$ is a real inverse probability.
+
+\claim{\textbf{Uniform upper bound.} For $t\ge1$, $d\ge4$,
+\[
+ F_d(1/t)\le t\big((h-1)\ln t+O(d(1+\ln\ln(4t)))\big) .          \tag{S3}
+\]
+The implicit constant is independent of $d$ and $t$.}
+
+\heading{Facets of a sample hull}
+On $n$ points in general position the number of oriented supporting planes through $d$ points is at most $2\sum_{i=0}^h\binom ni$. For $n\le d$ this is immediate. Otherwise take the polar of the simplicial hull with an interior point translated to zero. It is a simple polytope with at most $n$ facets. Orient edges by a generic linear functional. At a vertex of indegree $i$, the outgoing edges span a face of dimension $d-i$ specified by $i$ incident facets. The vertex uniquely minimizes the functional on that face. Thus there are at most $\binom ni$ such vertices. Reversing the orientation also gives $\binom n{d-i}$. Summing the smaller bounds proves the claim.
+
+\heading{Trace estimate}
+Take $m\ge d+1$ labeled positions and $d\le K\le m$. Perturb to general position while preserving one strict witness per trace, even for repeated positions. For each trace of size at most $K$, take the closed cone of affine forms with its weak signs. It is full dimensional and pointed since the sample affinely spans. A nonzero extreme ray has $d$ independent ties, giving an oriented plane through $d$ points with at most $K$ on its positive side. The $d$ ties account for at most $2^d$ traces per plane.
+
+Independently retain each position with probability $p=d/(2K)$. A given plane keeps all its boundary positions and loses its positive side with probability at least $p^d(1-p)^K\ge p^d e^{-d}$. It is then an oriented supporting plane. The expected number of such planes is at most
+\[
+           2\sum_{i=0}^h\binom mi p^i\le 2(emp/h)^h ,
+\]
+by comparison with $(1+h/m)^m$ and $h/(mp)\le1$. The number of traces of size at most $K$ is therefore bounded by
+\[
+     2^{d+1}e^d(2K/d)^d\left(\frac{emd}{2Kh}\right)^h
+                  \le 64^d(m/d)^h(K/d)^{d-h}.                     \tag{S4}
+\]
+This explicit dimension dependence will also be useful for the navigation problem.
+
+\section{Sampling and repairing missed traces}\label{S14}
+
+\heading{A relative sample}
+Set $L=\ln(4t)$, $\delta=1/L$ and $m=\ceil{1024(d+1)tL^3}$. There exists a sample of $m$ independent draws, allowing repetitions, on which every halfspace of mass at least $1/t$ hits at least $\beta=(1-\delta)m/t$ positions.
+
+Indeed, if the first batch fails, fix a failed trace. In a second independent batch its count has mean $\mu\ge m/t$ and variance at most $\mu$. With probability at least $1-4/(\delta^2\mu)\ge1/2$ the second count reaches $(1-\delta/2)m/t$. Equivalently pair $2m$ draws at random and flip a fair coin within each pair to choose the batches.
+
+For a fixed trace on the positions, write $a,b$ for the two counts and $u=a+b$. On the event in question, $u\ge m/(2t)$ and $b-a\ge\delta u/(4-3\delta)\ge\delta u/4$. The difference is a sum of at most $u$ independent fair signs. Its tail probability is at most $\exp(-\delta^2u/32)$ by $\cosh s\le\exp(s^2/2)$. There are at most $\sum_{i=0}^{d+1}\binom{2m}i$ traces by the hyperplane arrangement in parameter space. This bound follows by counting new regions in each inserted hyperplane. The first failure probability is at most
+\[
+            2(2em/(d+1))^{d+1}\exp(-\delta^2 m/(64t))<1,
+\]
+since $\ln(2em/(d+1))<11L$ and $\delta^2m/(64t)\ge16(d+1)L$.
+
+\heading{One extra point per missed trace}
+On such a sample, set $B=(h-1)\ln t+d\ln(2^{20}L^3)$ and draw $\ceil{tB/(1-\delta)}$ positions uniformly with replacement. Consider the traces of sizes in $[j\beta,(j+1)\beta)$ for $j\ge1$. In (S4) take $K=\min\{m,\ceil{(j+1)\beta}\}$. Since $m/d\le2048tL^3$, this class contains at most $(2^{18}L^3)^d t^h(j+1)^{d-h}$ traces. Each is missed with probability at most $e^{-jB}$. The expected number of missed traces is at most
+\[
+       (2^{18}L^3)^d t^h\sum_{j\ge1}(j+1)^{d-h}e^{-jB}
+       \le (2^{18}L^3)^d t^h\,2^{d+1} e^{-B}
+       =2^{1-d}t .
+\]
+Here $j+1\le2^j$. Add one sample point per missed trace. All original heavy halfspaces inducing that trace are hit at once. Removing repeated points proves (S3).
+
+For fixed $d$ the leading coefficient $h-1$ is below the $d/2$ proposed in \cite[Problem 4]{MV17}, whether its logarithm is natural or binary. For three-dimensional balls and planar axis-parallel ellipses, the respective lifts $(p,\norm p^2)$ and $(x,y,x^2,y^2)$ give coefficient at most one in natural logarithms.

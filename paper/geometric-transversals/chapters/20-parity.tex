@@ -1,0 +1,82 @@
+The following arguments concern XOR constraints and particular relaxations of them. They have a separate input model from the geometric budget problems. In particular, the rank of a cutting-plane procedure measures that procedure, and no bound below addresses arbitrary polynomial-time decision algorithms.
+
+\section{Three different meanings of a parity witness}
+Write $B$ for the binary incidence matrix of a 3-uniform hypergraph, with one row per triple. For an assignment $x$ and right hand side $b$, write $z=Bx+b$ over $\F_2$. If $B^\top y=0$ and $b^\top y=1$, a correction must change at least one equation in $\supp y$. Call this set an odd dependency. Thus
+\[
+                 \sum_{e\in\supp y} z_e\ge1 .
+\]
+For the homogeneous system and an odd number of selected rows one has a different cut. With $\partial y=\supp(B^\top y)$,
+\[
+        \sum_{e\in\supp y}z_e+\sum_{i\in\partial y}(1-x_i)\ge1 .
+\]
+Indeed $|\partial y|$ is odd. If the second sum vanishes, the selected equations have odd total parity. The two cuts have different hypotheses.
+
+If the dual distance, the minimum size of a nonempty dependency, is $L$, the point $x_i=1/2$, $z_e=1/L$ satisfies every odd-dependency cut and each local parity hull. For either Boolean value of $z_e$, the uniform law on the four triples of prescribed parity has these $x$ marginals. Mix the two laws. Its objective $m/L$ also bounds the maximum fractional packing of odd dependencies with unit row capacities. An additional weight constraint on $x$ must be checked separately.
+
+A signed combination of actual covers gives another elementary bound. Let $\sum c_A=1$, with $A$ ranging over covers of an $n$-vertex hypergraph with transversal number $\tau<n$. If $\sum c_A|A|\le b<\tau$, its total variation is at least $1+2(\tau-b)/(n-\tau)$. For negative mass $u$ the objective is at least $(1+u)\tau-un$, while the total variation is $1+2u$. This estimate allows cancellation of arbitrary signs.
+
+\section{Splitting with all odd dependencies present}
+Write $Q$ for the polytope in $[0,1]^{n+m}$ given by the four-variable parity hull on each triple and its residual, together with all odd-dependency cuts. A split has two branches $\pi^\top w\le d$ and $\pi^\top w\ge d+1$ for integral $\pi,d$, where $w=(x,z)$. The split closure intersects, over all splits, the convex hulls of the two retained pieces. Write $\operatorname{SC}^r$ for iteration.
+
+\begin{theorem}\label{thm:split}
+Suppose every set of at most $s$ rows touches at least $1.9$ times as many vertices. For $0<\epsilon_0\le1/4$ and $s\ge64/\epsilon_0$ put
+\[
+ T=\ceil{\sqrt{2s/\epsilon_0}},\quad
+ R=\floor{\tfrac14\sqrt{\epsilon_0s/2}},\qquad a_r=2/s+r/T.
+\]
+Then $\{\tfrac12\mathbf1\}\times[a_R,1-a_R]^m\subseteq\operatorname{SC}^R(Q)$ and $a_R<\epsilon_0/4$. This holds for unrestricted integer split coefficients on both sets of variables.
+\end{theorem}
+\begin{proof}
+We give a closure construction by maximization. For a seed set $A$ of size at most $R$ maximize
+\[
+                  1.7|F|-|V(F)\setminus A|,\qquad |F|\le s ,
+\]
+where $V(F)$ consists of the incident vertices. A maximizer has at most $5|A|$ edges, by expansion and the empty choice. The objective is supermodular, and the union of two maximizers has size at most $10R\le s$. Thus there is a unique largest maximizer $F_A$. It increases with $A$. Indeed for $A\subseteq A'$ the sum of the objectives for $F_A,F_{A'}$ cannot decrease upon replacing them by their intersection and union, respectively. Maximality proves inclusion.
+
+Put $J=A\cup V(F_A)$. All rows supported in $J$ belong to $F_A$. Every nonempty family $G$ of at most $s/2$ further rows touches strictly more than $1.7|G|$ vertices outside $J$, by adding it to the largest maximizer. In particular each external row has at least two free vertices. The map $A\mapsto J$, written $\operatorname{cl}A$, is idempotent within the following precise convention. Starting from $J$ one may just add new seeds to the original $A$, since treating $V(F_A)$ as free cannot change the maximizing extension of $F_A$. More explicitly, if $j\in\operatorname{cl}(A\cup\{i\})$, then
+$\operatorname{cl}(A\cup\{j\})\subseteq\operatorname{cl}(A\cup\{i\})$. To see this, set $F=F_{A\cup\{i\}}$ and $G=F_{A\cup\{j\}}$. The gain from adding $G\setminus F$ to $F$ with seed $i$ is at least the gain from adding it to $G\cap F$ with seed $j$, since $j$ is already covered or a seed. The latter gain is nonnegative. The largest-maximizer rule gives $G\subseteq F$.
+
+For one added seed let $J'$ be the enlarged set and $\Delta=F_{A'}\setminus F_A$. For any nonempty $G\subseteq\Delta$ the rows restricted to $J'\setminus J$ have more than $(2\cdot1.7-3)|G|$ vertices incident exactly once, by counting incidences. Hence no such row sum has weight zero or one. Arbitrary residuals on $\Delta$ can therefore be imposed after fixing $x$ on $J$, since the restricted rows are independent. Moreover, in the uniform law on each resulting solution space every new coordinate is unbiased, as no coordinate vector lies in the row span.
+
+After $k$ steps use at most $k$ seeds and fix arbitrary Boolean values on $J$, leaving all other $x$ equal to $1/2$. Set internal residuals to the induced bits. Among external residuals pin disjoint sets $Z,O$ to zero and one, with $|Z|\le k(T-1)$, and allow the others to range over $[a_r,1-a_r]$, where $r=R-k$. We prove membership of every such point in $\operatorname{SC}^r(Q)$ by induction on $r$.
+
+At $r=0$ all local hulls hold, since two free vertices suffice to impose any given parity while keeping their means unbiased. An odd dependency has more than $s$ rows, since a dependency of size at most $s$ would touch at most $1.5$ times as many vertices. At most $5R+R(T-1)\le s/2$ residuals can be below $2/s$. This proves the cuts.
+
+At a positive $r$ take any split. One may use the induction hypothesis with the same seed set and with the wider interval for $r-1$. If the sum of absolute coefficients on free residuals is at least $T$, move each free residual by $1/T$ in the sign direction of its coefficient and then oppositely. The two points average to the original and move the split value by at least one in either direction. This suffices for any point in the open split slab.
+
+Otherwise at most $T-1$ free residuals have nonzero coefficients. Let $U$ be the external vertices with odd split coefficients. If $|U|$ is even take no new seed. If it is odd choose one seed $i$ whose closure adds an odd number of members of $U$. Indeed the one-seed closures define a preorder by the inclusion property above. Partition into classes of equal closure and take an inclusion-minimal class containing an odd number of members of $U$. Its proper subordinate classes all have even intersections.
+
+Pin the free residuals with nonzero coefficients, and every newly internal free residual, by sampling bits with the prescribed means. Keep earlier pins. Given these bits, sample the new vertices uniformly on the solution space just constructed. Every new vertex has mean $1/2$ and the old values are unchanged. The additional external zero pins number at most $T-1$. Each outcome belongs to the preceding closure by induction. The split value is integral, since the remaining half-valued vertices have even total coefficient and every residual used by the split is integral. The barycenter is the required point. This proves the assertion for every split. Finally $a_R\le\epsilon_0/32+\epsilon_0/8<\epsilon_0/4$.
+\end{proof}
+
+Without odd-dependency cuts one can set all residuals identically zero throughout the induction, starting from no seeds and the empty assignment. Use the one-seed case at each step and impose zero on the newly internal equations. The closure proof requires only $10R\le s$. Thus for the local system alone a linear number of rounds can retain zero cost. The coupled argument loses rounds because it must control the number of pinned zero residuals.
+
+\section{What a planted edge reveals}
+Let independent signs have probability $p\in[1/2,1)$ of being positive. Put $\theta=2p-1$, $t_i=(\sigma_i-\theta)/(2\sqrt{p(1-p)})$ and $\beta=((1-p)/p)^{3/2}$. The density
+\[
+                         L_e=1+\beta\prod_{i\in e}t_i
+\]
+relative to the product law is nonnegative, since the negative term has magnitude at most one. Its first and second marginals agree with the product measure. Its centered third moment is $8(1-p)^3$, by orthogonality. These properties also determine the density on a single triple.
+
+Here is a detection statement for a particular probability model. Under the null, triples are independent Bernoulli variables $A_e$ of mean $q$. Under the alternative generate independent signs first and then include triples independently with probabilities $q L_e$, requiring $q\max L_e\le1$. Write $\bar m=q\binom n3$. For fixed $p$ and $q$ bounded away from one, the squared $L^2$ norm of the nonconstant part of the likelihood projected through any fixed degree $D$ is $o(1)$ when $\bar m=o(n^{3/2})$. Indeed the normalized product of $(A_e-q)$ on $j$ distinct edges has expectation under the alternative
+\[
+ \left(\beta\sqrt{q/(1-q)}\right)^j
+                 \mathbb E\prod_i t_i^{\deg(i)}.
+\]
+A vertex of degree one makes this zero, so at most $3j/2$ vertices occur in any surviving term. Orthogonality gives the bound $O_{p,D}(\sum_{j=1}^D(n^{3/2}q)^j)$.
+
+For the other direction use the four triples $123,145,246,356$ and their distinct relabelings on $n$ sites. This is the Pasch configuration. For the sum $X$ of their products of centered indicators there are $N=\Theta(n^6)$ summands, and
+\[
+ \mathbb E_0X=0,\qquad \operatorname{Var}_0 X=N(q(1-q))^4,\qquad
+ \mathbb E_1 X=N(q\beta)^4 .
+\]
+Every vertex occurs twice. For the second moment under the alternative, disjoint vertex supports are independent. A pair sharing vertices but no edges contributes $O_p(q^8)$ in absolute covariance. With $j=1,2,3,4$ common edges it contributes $O_p(q^{8-j})$, by conditional independence and the second moment of a centered Bernoulli variable. Such pairs share at least $3,5,6,6$ vertices, respectively. Dividing by the squared alternative mean gives
+\[
+ O_p(n^{-1}+n^{-3}q^{-1}+n^{-5}q^{-2}+n^{-6}q^{-3}+n^{-6}q^{-4}) .
+\]
+This tends to zero for $\bar m\gg n^{3/2}$, as does the normalized null variance. A threshold at half the alternative mean gives consistent detection. This experiment concerns two input distributions. Recovery of all hidden variables would require a different assertion.
+
+\section{Exact recovery can fail at linear density}
+If $\bar m=\Theta(n)$, even the null incidence graph has many isolated sites in expectation. In the planted model condition on all other signs and observe all edges. Edges that avoid site $i$ give no information about its sign. For either sign at $i$ the probability of no incident triple is at least $(1-q\max L_e)^{\binom{n-1}2}$, bounded below by a positive constant depending on the density and $p$. The two conditional observation laws thus have overlap bounded below. Even the optimal binary test with this extra information has positive error, so exact recovery of the full sign vector with probability tending to one is impossible. This calculation does not apply to regular inputs or imply a worst-case decision lower bound.
+
+\sources{Notes 16--23. The maximum-set closure proof above gives a direct derivation of the split bound. The planted calculation assumes independent edges conditional on the signs and imposes no fixed total weight.}

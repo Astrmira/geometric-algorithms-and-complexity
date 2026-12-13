@@ -25,7 +25,7 @@
 
 **同一构造的推论。** [38jo](38jo_transposed_tables_and_sharp_dual_nets.md) 得到固定桶对偶强网的精确阶 \(\Theta(r\log(2+\alpha(r)))\)。[38jp](38jp_depth_two_pairs_and_real_envelopes.md) 给出二重覆盖列对数、全轴三次式包络以及固定桶椭圆并集复杂度的同阶上下界 \(\Theta(n(1+\alpha(n)))\)。这些下界及主结论均可从 [Lean 统一入口](../lean/analysis/EpsNetsAnalysis/TwoB/All.lean) 构建。
 
-**阅读顺序。** 38jl 与 38jn 证明下界。上界可读 38jq–38js 的书面证明，也可按 38jv 的路线读 38jt、38jr、38ju 及对应形式证明。两端均不依赖下列历史上界路线。此前关于探索状态的文字按各篇的研究阶段记录。凡以“完整 2b 失败”为前提的必要条件，现在都有相应的反例族可供检验。
+**阅读顺序。** 38jl 与 38jn 证明下界。上界可读 38jq–38js 的书面证明，也可按 38jv 的路线读 38jt、38jr、38ju 及对应形式证明。两端均不依赖下列历史上界路线。后续方向见 [C4 变化轴比与支撑弧](132_research_frontiers.md#c4)、[C3 样本套数](132_research_frontiers.md#c3) 和 [C7 包络与实现](132_research_frontiers.md#c7)。[按主题查看 38 系列](research_sources.md)。
 
 **回看谱半径与后缀计数。** 在 [38ig §3](38ig_unique_mixed_pairs_and_cross_row_mass.md) 所述提取成立的前提下，\(|Y|/s_+\) 可任意大。于是对每个固定 \(c>0\)，在 \(|Z|\ge c|Y|\) 上选对所得的谱半径下界 \(|Z|/(s_+-1)-1\) 也可任意大，无法统一压成常数。[38ja](38ja_full_window_quadratic_exclusions_and_shared_envelopes.md) 给出的共同二次比较可以导出 [38jb (4)](38jb_triangular_signs_on_all_retained_suffixes.md) 的逐横标容量界。若一批用途满足 \(E\ge c m\) 且 \(E/s\) 很大，则同篇 (5) 强迫至少 \(c(E/s-1)/2\) 个两两不交的正权后缀段。因而在这种规模下，逐横标容量仍允许总量很大。这里是对旧推导的条件解读。反例与匹配上界均不依赖这两条提取路线。
 
@@ -289,9 +289,9 @@
 
 [38gu](38gu_corridor_cost_fragmentation_and_pocket_checks.md) 区分全域自由三次的走廊段数与支配集大小，证明一般共振族总游程可达二次，并给出三步口袋不自动层流的有理反例。
 
-**Target 1 的全尺度结果。** [38gv](38gv_affine_envelope_deletions_and_scale_free_coupled_kernels.md) 对 \(x>0,\ y<b x^2+d-sx-s^2 x^{p+1}\)，\(s>0\)，分别取 \(p=2,3\)，以旧直线上包络的断点删除给出无四圈关联界 \(22n+98m\)、原始和对偶 \(O(1/\varepsilon)\) 强网，以及线性上包络和 \(O(m/k)\) 段的原曲线走廊。一般轴平行椭圆、完整固定胖度问题与全四维自由三次仍需独立论证。
+**Target 1 的全尺度结果。** [38gv](38gv_affine_envelope_deletions_and_scale_free_coupled_kernels.md) 对 \(x>0,\ y<b x^2+d-sx-s^2 x^{p+1}\)，\(s>0\)，分别取 \(p=2,3\)，以旧直线上包络的断点删除给出无四圈关联界 \(22n+98m\)、原始和对偶 \(O(1/\varepsilon)\) 强网，以及线性上包络和 \(O(m/k)\) 段的原曲线走廊。该结论限于两个耦合核。一般轴平行椭圆和完整固定桶的结果见页首。
 
-**Target 2 的直接上层支配路线，以下记录当时的进展。** 对 \(m\) 条任意自由三次式、\(1\le k\le m\)，只按所选不同原曲线计费。当前结论如下。
+**Target 2 的历史路线。** 以下保留自由三次式的早期上层支配推导。[38jl](38jl_recursive_realization_by_full_cubics.md) 的全轴三次表和 [38jo](38jo_transposed_tables_and_sharp_dual_nets.md) 的满行抽样已排除任意自由输入的一致线性保证。下述受限结论仍可使用。
 
 * [38gw](38gw_free_cubic_intervals_and_secant_windows.md) 扣除每列由实际根决定的两个区间，给出带独立二阶误差的系数族和一类非多项式增长律的全域线性结论。一阶相对间距误差已可编码任意有限表。
 * [38gx](38gx_product_cubics_cut_obstruction_and_logarithmic_dominators.md) 的直积例迫使常数色逐对消交替使用 \(\Omega(m\log m)\) 总段数，完整对称直积本身只需 \(O(1+\log(m/k))\) 条原曲线。[38gy](38gy_cubic_height_slope_packets_and_partial_products.md) 处理缺列时保留母集规模，并给出自由输入的高度、斜率与删列递推。
@@ -389,8 +389,3 @@
 * [局部化与谱半径的精确核验](../experiments/ellipse_evidence/verify_localized_spectral_tests.py) 检查有理平方核、近圆锚点、最短路、四点图最优值、共同矩阵、部分进入和第三根越界；有限实例不代替一般证明。
 * [参考森林与真实椭圆核验](../experiments/ellipse_evidence/verify_reference_forests.py) 检查三列局部赋值、真实椭圆上弧和导数区间、森林与尾和、伪度量、两种轴侧的交叉高度、唯一共同出场、二值割、三行谱半径与线性可行性。有限样本不代替一般证明。
 * [有理数及有限枚举核验](../experiments/ellipse_evidence/verify_two_endpoint_ellipse_scales.py) 检查真实多列构造、两端投影、支撑方向分解、五列方向锥、三交限制下的父弦拼接、两批固定父弧的高度比以及单目标参考交替。有限核验不代替一般证明。
-
-
-
-
-

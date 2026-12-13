@@ -1,0 +1,293 @@
+For a finite nonempty set $P$ in Euclidean space, a strong net is a subset of $P$ meeting every range above a prescribed size. Throughout, a ball is open and bounded, and a range of size exactly equal to the threshold must be hit. Write $\tau_r(P)$ for the smallest net for balls containing at least $r$ sample points. In dimension three set
+\[
+ H(N,r)=\max_{\abs P=N}\tau_r(P),\qquad H_N=H(N,3).
+\]
+The finite upper bound uses a computer-assisted proof. The asymptotic estimates use counting arguments.
+
+\claim{\textbf{Three-point traces.} For every $N\ge11$ we have $H_N\le N-4$. Equality holds for $11\le N\le15$. In particular the $N-3$ bound of \cite{CXZ} is never attained beyond ten points. Nevertheless $H_N/N\to1$.}
+
+\begin{center}
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+$N$ &6&7&8&9&10&11&12&13&14&15\\
+\midrule
+$H_N$ &3&4&5&6&7&\textbf{7}&\textbf{8}&\textbf{9}&\textbf{10}&\textbf{11}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first five values are from \cite{CXZ}. In particular $H_{10}=7>\floor{20/3}$ already excludes a uniform $\floor{2N/3}$ bound. The question at eleven concerns the different bound $N-3$. One fifteen-site configuration supplies the remaining lower bounds. The file \file{ThresholdExamples.lean} independently verifies the lower bounds for eleven and twelve sites.
+
+\heading{A finite ratio above three}
+Eleven clusters of six integer sites give
+\[
+  \abs P=66,\qquad \tau_{10}(P)=20,\qquad \tau^*_{10}(P)=33/5,\qquad
+          \frac{10\tau_{10}(P)}{66}=\frac{100}{33}>3 .
+\]
+Here $\tau^*$ is the minimum total fractional weight. Lean verifies both optima for all real open balls on these 66 sites. A larger member with 175 sites achieves $576/175$ at threshold 12. These are witnesses for individual samples. The optimum over all samples at a specified size can be larger.
+
+\heading{The normalized cost at a prescribed rational ratio}
+For rational $k\ge1$ let
+\[
+             D(k)=\sup_{N/r=k}\frac{rH(N,r)}{N},
+             \qquad N,r\in\mathbb N,\quad r\ge1 .
+\]
+For three-dimensional balls $D(k)=F_{\B_3}(1/k)/k$, so $D(k)\sim\ln k$ by Theorem~\ref{thm:profile}. One inequality follows immediately by restricting the sample sizes. For the reverse, write $k=a/b$ in lowest terms and take any $n$-point input at relative threshold $1/k$. Retain one ball per heavy trace with strict signs on every site. Replace each site by $a$ distinct nearby points, preserving all these tests. A formerly heavy ball now contains at least $a\ceil{nb/a}\ge nb$ sites. The new ratio is exactly $an/(bn)=k$. Projecting any transversal to its parent sites gives a transversal on the original input without increasing the cost. Taking the supremum over $n$ proves the identity.
+
+\heading{The role of the scale}
+Writing $k=N/r$, we obtain $H(N,r)=\Theta(\min\{N,k(1+\ln k)\})$ uniformly. For halfspaces in fixed dimension $d\ge4$, we bound the leading coefficient of $\eps^{-1}\ln(1/\eps)$ above by $\floor{d/2}-1$. This excludes the coefficient $d/2$ proposed in \cite[Problem 4]{MV17}. One sample in $\Z^5$ of any prescribed size $n$ attains the optimal order for all thresholds using $O(\log(2n))$ bits per coordinate, addressing \cite[Problem 6]{MV17}. The simultaneous statement for three-dimensional balls remains open. Sections~\ref{S22}--\ref{S23} give a fixed infinite sequence and an atomless law. Sections~\ref{S24}--\ref{S29} show how the entropy of grid masses and the separation of the sites affect the answer.
+
+\section{From balls to four-dimensional cuts}\label{S2}
+
+A triple is \term{cuttable} if some affine function is positive on its three points and negative everywhere else in the sample. Call a four-set \term{free} if it contains no cuttable triple. The cut is always tested against the entire sample.
+
+\claim{\textbf{Finite obstruction.} Every collection of eleven points in convex position in $\R^4$ contains a free four-set. Convex position means that all points are vertices of their convex hull.}
+
+\heading{Why this suffices}
+Lift $p\in\R^3$ to $(p,\norm p^2)$. The tangent plane at each lifted point strictly exposes it, by $\norm q^2-2p\cdot q+\norm p^2=\norm{q-p}^2$. Ball membership is the positivity of the affine expression on the lift
+\[
+             2c\cdot p+R^2-\norm c^2-\norm p^2 .
+\]
+One may decrease the radius slightly to make all negative tests strict. Apply the obstruction to any eleven lifted points and let $Q$ be the free four-set so obtained. If a heavy ball avoided $P\setminus Q$, its trace would be a triple in $Q$ or all of $Q$. In the latter case first make the inequalities strict, move the center a little off all bisectors, and decrease the radius to separate the third and fourth closest points. Either case yields a forbidden triple on the chosen eleven points.
+
+Suppose a convex configuration has a cuttable triple in every four-set. Call this property $(*)$. It passes to subsets. Choose one strict witness per four-set and one exposing functional per vertex. A small perturbation preserves all these signs and achieves general position, meaning that every five points are affinely independent. It suffices to exclude such configurations.
+
+\heading{A restriction from the edge graph}
+\lead{Lemma} A cuttable triple in a simplicial four-polytope is a triangular face or induces precisely two edges.
+
+Perturb its separating functional so the vertices have distinct values. The three members have the largest values. Every nonmaximal vertex has a higher neighbor, since the cone of feasible directions is generated by its incident edges. Thus the triple induces at least two edges.
+
+Suppose all three edges exist. If the affine plane of the triple avoids the convex hull of the remaining vertices, orthogonal projection and strict separation expose the triple as a face. Otherwise a point of that hull is an affine combination of the three vertices. At least one coefficient is negative, by strict separation of the triple. Moving negative terms to the other side and normalizing gives a point of a vertex or an edge in the hull of vertices disjoint from that face, a contradiction.
+
+\section{Enumerating candidate boundaries}\label{S3}
+
+We give the completeness argument for the standalone enumeration. A simplicial four-polytope has tetrahedral facets. Each triangle occurs twice. Euler's relation on the boundary gives $f_2=2f_3$ and $f_3=f_1-f_0$. At most 44 facets occur on eleven vertices.
+
+\heading{Reversing a deletion}
+Delete a vertex $v$ of minimum degree. The remaining vertices retain convex position and $(*)$. The original boundary is determined by the new hull and its set $R$ of facets visible from $v$. General position excludes tangencies to facets.
+
+The set $R$ is nonempty and connected by shared triangles. Project from $v$ onto a hyperplane separating $v$ from the smaller hull. The first intersections of the rays with the hull project to a subdivision of a convex three-dimensional region. A generic path between interiors avoids the edges and vertices of this subdivision. It crosses shared triangles.
+
+Keep the invisible facets. For each triangle with exactly one incident visible facet add its cone from $v$. This is the two-dimensional wedge test in a transverse section at the triangle. The union $U$ of vertices of visible facets is exactly the neighbor set of $v$. Indeed, each vertex in $U$ must also occur in an invisible facet or it would cease to be extreme. The facets incident to that vertex are connected through triangles containing it, by its vertex figure. Hence it lies on a triangle between the two classes. The reverse inclusion follows from the new facets. An old edge disappears precisely when all its incident facets are visible.
+
+Put $s=\abs U$, and let $l$ count disappearing edges. The vertex figure at $v$ has $2s-4$ triangular faces. Counting the change in the number of facets in two ways gives
+\[
+            2s-4-\abs R=s-l-1,\qquad \abs R=s-3+l.             \tag{S1}
+\]
+
+\heading{Exhaustive search}
+Start at each possible least-numbered visible facet. Grow connected subsets by adding frontier facets and excluding previously tried siblings. For each larger connected target the first permitted frontier member in that target gives a branch leading to it. Test (S1) at every node. Failure of (S1) does not prevent further growth.
+
+During growth $s$ increases weakly and lost edges never return. If the remaining degree of an old vertex plus one is below $s$, minimum degree rules out this branch. Resolve degree ties by minimizing the histogram code $\sum_{e\ni v}16^{j(e)}$, where $j(e)$ counts triangles through $e$. Retain all ties. Deduplication compares complete sorted facet lists after actual relabeling. An isomorphism that goes undetected only adds work.
+
+\section{Testing signs without recovering coordinates}\label{S4}
+
+Let $v_i=(1,p_i)^{\mathsf T}$. Write $[I]$ for the determinant of five ordered columns. Signs of sorted determinants are the unknowns. For a facet $F$ the values $[F x]$ with $x\notin F$ all have the same sign. Sorting introduces one sign change per inversion. Reflection permits one arbitrary initial sign.
+
+For each ordered six-set $S=(s_0,\ldots,s_5)$ the cofactor identity gives
+\[
+             \sum_{i=0}^5 (-1)^i[S\setminus\{s_i\}]v_{s_i}=0 .
+\]
+The positive and negative parts give intersecting convex hulls. A side cannot be empty, a singleton, an edge or a triangular face. If a triple $T$ is chosen as cuttable, neither side can equal $T\cap S$. For a fixed ordered triple $A$ and $a<b<c<d$ outside it we also have
+\[
+                 [Aab][Acd]-[Aac][Abd]+[Aad][Abc]=0 .
+\]
+This follows by taking the quotient by the span of $A$. The sorting parity of each product is the same. The three signed terms cannot all have the same sign.
+
+The program keeps a 64-bit set of possibilities for each six-set. It propagates forced minor signs, eliminates inconsistent partitions and uses any two equal known term signs to force the third term sign. Four-sets containing a triangular face are satisfied. Each other four-set must choose a triple inducing two edges. Single choices are forced. Otherwise the search branches on using or disabling a candidate triple. It accepts as soon as all four-sets have witnesses and propagation is consistent, even if some signs remain undetermined.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Parents & Pass (S1) & Boundary checks & Candidates & Survive\\
+\midrule
+6 &1&15&15&2&2\\
+7 &2&93&81&5&5\\
+8 &5&572&346&31&31\\
+9 &31&8,687&4,087&769&697\\
+10 &697&485,786&207,672&45,233&10,069\\
+11 &10,069&16,025,965&5,414,021&657,736&\textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Starting with the four-simplex, any real counterexample would survive by induction. Its chosen deletion occurs in the preceding row. Its actual signs and witnesses survive at least one branch of every split. The empty last row proves the obstruction.
+
+\lead{Multiplicity} A free four-set on eleven points remains free in a larger sample. Counting pairs of a free four-set and an eleven-set containing it yields at least $\binom N4/\binom{11}4$ free four-sets in total.
+
+\section{A second route and an integer witness}\label{S5}
+
+\heading{Direct Boolean formulation}
+An alternative verification uses no boundary input. Create variables for sorted five-minor signs, cut witnesses and facets. A four-set is a facet exactly when all its outside column signs agree after reordering. Triangles and edges are defined by inclusion in a facet. Require every four-set to contain a chosen triple. Every face triangle can be chosen. Apply the edge lemma, the six-set exclusions and all three-term sign conditions from the preceding section.
+
+The link of an edge is a convex polygon, obtained by sectioning the tangent cone transverse to the edge. Its vertices correspond to incident triangles, its edges to incident facets. Split the calculation by maximum link size $m\in\{3,\ldots,9\}$. Label a maximizing edge $0,1$ and its polygon consecutively $2,\ldots,m+1$. Require the cyclic facets and impose positive signs on $[01ijk]$ for increasing link triples. Indeed, quotient by the two homogeneous columns of the edge and normalize the remaining link rays by a positive section. The sign is the orientation of three vertices of a convex polygon. Choose the cyclic direction or reflect globally.
+
+When some vertices remain unnamed, at least one known triple can be extended to a facet by an unnamed vertex, by connectedness of the facet graph. Order known triples by their reversed index lists. Name a vertex extending the first eligible triple. This rule leaves at least one labeling of every configuration. We ran all seven cases both with and without maximizing the face word over rotations, reversals and endpoint swaps. DRAT-trim verified all fourteen proofs. Note 39 gives the formulas and input hashes.
+
+\heading{One witness for five exact values}
+The following integer points, indexed from zero in row order, suffice.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+$(22,-7,-19)$ & $(-19,5,2)$ & $(-8,-26,31)$ & $(21,6,15)$ & $(15,-11,-16)$\\
+$(4,-16,5)$ & $(36,4,27)$ & $(2,7,4)$ & $(-9,10,1)$ & $(5,7,7)$\\
+$(-35,25,-16)$ & $(15,6,12)$ & $(7,-14,-4)$ & $(23,-9,-35)$ & $(8,-5,5)$
+\end{tabular}
+\end{center}
+There are 178 certified triple traces. Every one of the $\binom{15}5=3003$ five-sets contains one. Restricting the same certificates to the first $11,12,13,14$ points retains $62,86,110,142$ triples, respectively, still covering all five-sets. Omitting five points therefore fails. The upper bound gives equality. The triples
+\[
+ (0,2,4),\quad(1,3,6),\quad(5,7,14),\quad(8,9,11),\quad(10,12,13)
+\]
+partition the sample, proving $\tau_3^*=5$ by comparison with uniform weights $1/3$. A separate eleven-point example in the certificate has just one free four-set.
+
+\section{Four further sample optima}\label{S6}
+
+For $16\le N\le19$ we now have $N-5\le H_N\le N-4$. The lower values are exact on nested samples. Number these points from zero, reading across each row.
+\[
+\begin{array}{rrrr}
+ \scriptstyle(393,-287,4)&\scriptstyle(-322,200,251)&\scriptstyle(-119,1319,139)&\scriptstyle(195,198,-399)\\
+ \scriptstyle(279,-162,136)&\scriptstyle(139,112,147)&\scriptstyle(344,257,-547)&\scriptstyle(-193,-14,-56)\\
+ \scriptstyle(-265,-18,13)&\scriptstyle(-90,25,-139)&\scriptstyle(-2205,-927,988)&\scriptstyle(124,117,-345)\\
+ \scriptstyle(107,361,-90)&\scriptstyle(884,-923,117)&\scriptstyle(-38,83,-125)&\scriptstyle(143,99,147)\\
+ \scriptstyle(361,-155,-391)&\scriptstyle(319,-214,98)&\scriptstyle(-53,-62,39)
+\end{array}
+\]
+Delete sites $3,8,10$ in sequence, keeping the original indices. Using the four-point perturbation of Note 39, \file{nineteen.py} certifies triples on the full sample and restricts them after deletion. Every six-set contains a certified triple.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$N$&Triples&Six-sets&$\tau_3$&$\tau_3^*$&Ratio\\
+\midrule
+16&161&8,008&11&$16/3$&$33/16$\\
+17&193&12,376&12&$17/3$&$36/17$\\
+18&231&18,564&13&$6$&$13/6$\\
+19&272&27,132&14&$19/3$&$\mathbf{42/19}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Four obstructions for all real open balls}
+Leave out only the five indices $F=\{2,4,7,12,16\}$. In each row below a pair $(i,c_i)$ gives a site and a signed weight. The other weights vanish.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Positive & Negative \\
+\midrule
+$(4,410679),(7,195990)$ & $(5,-50858),(17,-266511),(18,-289300)$\\
+$(4,6121),(12,1000)$ & $(0,-1080),(5,-2982),(17,-3059)$\\
+$(2,79422),(16,403012)$ & $(6,-278197),(9,-60673),(17,-143564)$\\
+$(7,1413337),(12,356115)$ & $(1,-342707),(9,-1348111),(14,-78634)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row, $\sum_i c_i=0$, $\sum_i c_i p_i=0$ and $\sum_i c_i\norm{p_i}^2>0$. Thus $\sum_i c_i(\norm{p_i-z}^2-R^2)>0$ for all $z,R$. A ball avoiding the selected sites and containing both positive sites would give a negative sum. Every triple in $F$ contains one of the four positive pairs. Hence the displayed selection suffices on all four samples.
+
+\heading{Fractional equality}
+The program verifies the partitions of Note 57 into three- and four-site blocks. Give the triple in each three-block dual weight one. Give each triple in each four-block weight $1/3$. All these triples are certified and each site has unit dual load. The uniform primal weight $1/3$ attains the dual value $N/3$. Lean verifies both optima in \file{NineteenExact} using 213 full-sample balls.
+
+\section{A family with gaps tending to four}\label{S7}
+
+Put $M,t\ge3$ and $N=Mt$. There are integer samples arranged in $M$ clusters of $t$ sites for which, on the same sample at every integer threshold $t\le r\le2t-2$,
+\[
+ \tau_r=2M-2+\mathbf1_{\{r=t\}},\qquad
+ \tau^*_r=Mt/r.
+\]
+At $r=2t-2$ the ratio is $4(1-1/M)(1-1/t)$. The following examples have $6\le N/r\le15$. Their integral and fractional optima refer to all continuous balls.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$N$ & $r$ & $M$ & $t$ & $\tau_r$ & $\tau^*_r$ & Ratio\\
+\midrule
+88&6&22&4&42&$44/3$&$63/22$\\
+105&7&21&5&40&$15$&$8/3$\\
+66&10&11&6&20&$33/5$&$\mathbf{100/33}$\\
+120&8&24&5&46&$15$&$\mathbf{46/15}$\\
+150&10&25&6&48&$15$&$\mathbf{16/5}$\\
+175&12&25&7&48&$175/12$&$\mathbf{576/175}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Placement along a moment curve}
+Let $o(v)=(v,v^2,v^3)$, $u_i=o'(i)$, $e_3=(0,0,1)$ and $K=16M$. For $0\le i<M$, $0\le a<t$ take
+\[
+                 p_{i,a}=o(i)+\delta a u_i+K\delta^2 a^2 e_3 .
+\]
+We use $\delta=1/L$ for a sufficiently large integer $L$ and scale by $L^2$. For every row of the table $L=2^{20}$ works. The sites have at most 54 bits per coordinate.
+
+For $i<j$, put $s=i+j$, $p=ij$, $c=1+3s^2-2p$. Define
+\[
+ \begin{aligned}
+ Q(z)&=(z-i)^2(z-j)^2(z^2+2sz+c)=\sum_{h=0}^6 q_hz^h,\\
+ F_0(x)&=\norm x^2+q_0+q_1x_1+(q_2-1)x_2+q_3x_3 .
+ \end{aligned}
+\]
+As $q_6=q_4=1,q_5=0$, we have $F_0(o(z))=Q(z)$. For $v=i,j$, set
+\[
+                  A_v=-K(2v^3+q_3)-\norm{u_v}^2>0.
+\]
+Indeed $-q_3=2s(1+2i^2+ij+2j^2)>4j^3$, and $\norm{u_v}^2\le14v^4$ for $v\ge1$ with $v=0$ immediate. The two double zeros give $F_0(p_{v,a})=-A_v a^2\delta^2+O(\delta^3)$. All other clusters stay strictly outside.
+
+\section{Independent omissions in two clusters}\label{S8}
+
+In each of clusters $v=i,j$ prescribe a nonempty proper interval of indices $[l_v,h_v]$. Write $z_v=(l_v+h_v)/2$ and $d_v=(h_v-l_v+1)/2$. For a polynomial $P$ of degree at most three, let $P^\flat$ substitute $1,x_1,x_2,x_3$ for $1,z,z^2,z^3$. Use
+\[
+\begin{aligned}
+ H(z)&=\frac{(z-i)(z-j)}{(j-i)^2}
+           \big(2A_i z_i(z-j)+2A_j z_j(z-i)\big),\\
+ J(z)&=\frac{(j-z)A_i(d_i^2-z_i^2)+(z-i)A_j(d_j^2-z_j^2)}{j-i}.
+\end{aligned}
+\]
+Then $H(v)=0$, $H'(v)=2A_v z_v$ and $J(v)=A_v(d_v^2-z_v^2)$. Thus the function $F_\delta=F_0+\delta H^\flat+\delta^2J^\flat$ satisfies
+\[
+ F_\delta(p_{v,a})=\delta^2 A_v\big(d_v^2-(a-z_v)^2\big)+O(\delta^3).
+\]
+The leading expression is positive exactly on the interval, and strictly negative elsewhere in the two clusters. The strict negative set of $F_\delta$ is a ball by completing squares. Finitely many choices allow one $\delta$ for the whole sample.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\label in {0/{Cluster $i$},6.6/{Cluster $j$}} {
+ \node[lab,anchor=west] at (\x,.56) {\label};
+ \foreach \a in {0,...,5}{
+  \node[pt,fill=Sea] at (\x+.25+.77*\a,0) {};
+  \node[lab] at (\x+.25+.77*\a,-.37) {\a};
+ }
+}
+\foreach \x in {1.79,7.62,8.39}
+ \node[circle,draw=Ink,thick,fill=white,inner sep=2.45pt] at (\x,0) {};
+\node[lab,text=Slate,anchor=west] at (0,-.92) {A ball takes the filled sites. The omitted intervals are chosen separately.};
+\end{tikzpicture}
+\end{center}
+
+\heading{Integral lower bound}
+If each of two clusters has at most one selection, omit the selected site in each, choosing an arbitrary singleton for an empty cluster. The resulting ball misses the selection and has $2t-2$ sites. Thus all but at most one cluster require two choices. For $r=t$ each cluster needs a choice, since a small ball can take the entire cluster in isolation.
+
+\heading{Exact fractional value}
+Weight $1/r$ on all sites is feasible. For $r=t$ use the single-cluster balls for the reverse bound. Otherwise put $q=2t-r$. For each pair take all $t$ cyclic intervals of length $q$ on the index set. Split a wrapping interval at zero, or a nonwrapping interval after its first element. Assign the two pieces to the clusters in both orders. Among these $2t$ balls every site in the pair is omitted $q$ times. Each site therefore has degree $(M-1)r$ in the combined multiset. Summing its $2t\binom M2$ covering constraints gives the lower bound $Mt/r$.
+
+\section{A net for the continuous family}\label{S9}
+
+Select both endpoints of every cluster except the last. We prove that a missed ball meets at most one cluster. For $r>t$ this suffices. For $r=t$ add one site of the last cluster.
+
+We use an affine obstruction. Suppose convex combinations of desired inside sites and required outside sites have equal barycenters. If the inside average squared norm is at least the outside average, no such ball exists. Adding an affine function to the squared norm preserves that comparison, contradicting the signs of the ball test.
+
+\heading{Two clusters with selected endpoints}
+Write $m=t-1$. The four endpoints are affinely independent for small $\delta$. Divide each endpoint difference by $m\delta$. Together with the vector $o(j)-o(i)$, the columns tend to $u_i,u_j,o(j)-o(i)$. These are independent since a nonzero affine form along the curve cannot have double zeros at $i,j$.
+
+An interior site $p_{i,a}$ is the linear interpolation of its endpoints minus $K\delta^2 a(m-a)e_3$. The midpoint of two interior sites in different clusters is inside the endpoint tetrahedron. Indeed, the interpolation gives fixed positive weights and the correction changes them by $O(\delta)$ since the normalized matrix has bounded inverse. The function $\norm x^2+\ell(x)$ vanishing on the endpoints has affine coefficients tending to those of $F_0$ by the same divided differences. Subtracting the interpolated zero values gives $(A_i+o(1))\delta^2a(m-a)>0$ at each interior site, and likewise for $j$. The midpoint gives the obstruction.
+
+\heading{An endpoint cluster and the last cluster}
+Take $j=M-1$, $i<j$, $k<j$, $k\ne i$. Put $X=p_{i,a}$ with $0<a<m$, $Y=p_{j,b}$ arbitrary, $O=o(i)$, $U=p_{i,m}$ and $V=o(k)$. Write
+\[
+     Y-O=\alpha(U-O)/(m\delta)+\beta(V-O)+\gamma e_3.
+\]
+Since $o(l)-O=(l-i)u_i+(l-i)^2(0,1,l+2i)$, we have $\beta\to(j-i)^2/(k-i)^2$ and $\gamma\to(j-i)^2(j-k)$. Put $\sigma=K\delta^2a(m-a)/\gamma$ and $\lambda=(a\delta+\sigma\alpha)/(m\delta)$. Then
+\[
+       X-O+\sigma(Y-O)=\lambda(U-O)+\sigma\beta(V-O).
+\]
+All weights including the remainder at $O$ are positive since $\lambda\to a/m$. Take squared norms of the four separate vectors with the same weights. The left sum minus the right, divided by $\delta^2a(m-a)$, tends to
+\[
+ -\norm{u_i}^2+K\frac{\norm{d_j}^2-\norm{d_k}^2}{j-k},\qquad d_l=(1,l+i,l^2+li+i^2).
+\]
+The quotient is at least $2i^3$ for $i>0$ and at least one at zero by expansion. This gives the final obstruction. Note 54 checks the finite cases by integer barycentric identities.

@@ -1,0 +1,283 @@
+
+
+\section{Equal-norm sources and a low-dimensional embedding}
+
+The compression problem in the covering reduction of Conway et al.~\cite{CDF+26} involves an exact tie. For a fixed element, all solution sites must remain equally distant. Ordinary multiplicative distortion bounds alone do not preserve that equality. We put the solution sites in a separate orthogonal subspace.
+
+
+\begin{theorem}[Dimension and fixed-factor hardness]\label{thm:conway-repair}
+Let $H=(V,\mathcal{E})$ be a nonempty feasible set cover instance with $n_V=|V|$ sets, $M=|\mathcal{E}|$ elements, maximum element frequency $f_{\max}$, and maximum set size $s_{\max}$, and let $N = n_V + M + R$ (taking $R=1$ for single-source or $R$ solution points for the full graph, which also has one auxiliary site).
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Deterministic Moment-Curve + Bipolar-Code Embedding:} There is a deterministic polynomial-time exact-integer embedding $P \subset \Z^d$ of $H$ into dimension
+  \[
+    d \;=\; 2\min(f_{\max}, s_{\max}) + O(\log N)
+  \]
+  with coordinate bit-length $O(\min(f_{\max}, s_{\max}) \log N)$, achieving exact single-source cover equivalence ($\OPT_0(P) = \OPT_{\mathrm{SC}}(H)$) and the following source cost in the full construction ($\OPT_{\ell_r}(P) = \OPT_{\mathrm{SC}}(H)+1$).
+  \item \textbf{Polarization-Rescaled JL Companion:} For $k$-uniform hypergraphs, a rescaled unit-norm JL projection ($\varepsilon = \Theta(1/\sqrt{k})$) yields exact integer embeddings in dimension $d = O(k \log N)$ with polynomially bounded $O(\log N)$-bit coordinates even for growing $k = \Theta(\log N)$.
+  \item \textbf{Fixed-factor hardness.} There exists a \emph{single universal constant} $C_0 > 0$ (independent of $C$) such that for every constant $C \ge 1$, $C$-approximating \textsc{Min-Directed-Nav-$d$} in $d = C_0 \log N$ Euclidean dimensions (with polynomially bounded integer coordinates) is strongly NP-hard.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $k=f_{\max}$. At source zero take set sites $p_u=(m_u,0)$, $m_u=(B,u,\ldots,u^{2k})$, where $B$ is an integer greater than twice every tail norm. For element $e$ let $P_e(t)=1/4-\prod_{u\in e}(t-u)^2=\sum_{i=0}^{2k}c_{e,i}t^i$, padding coefficients with zeros. Put
+\[
+ w_e=(4c_{e,0},4Bc_{e,1},\ldots,4Bc_{e,2k}),\qquad
+ \langle m_u,w_e\rangle=4B P_e(u).
+\]
+This is $B$ on incidences and at most $-3B$ elsewhere. Take distinct sign words $z_e$ of length $l=O(\log(2M))$ with pairwise inner products at most $l/4$. Greedy enumeration suffices, since the excluded fraction per word is exponentially small by the binomial tail bound. Take element sites $p_e=(Lw_e,\Lambda z_e)$, where
+\[
+ L=\floor{\max_u\|m_u\|^2/B}+2,\qquad
+ \Lambda^2l>4L^2\max_e\|w_e\|^2+4LB.
+\]
+Set sites cover each other since $2\langle m_u,m_{u'}\rangle>3B^2/2$ and $\|m_u\|^2<5B^2/4$. They cover exactly their elements by the sign test. No element covers a set or another element, by the bound on $\Lambda$. A chosen element can always be replaced by any incident set. This proves the source equality.
+
+For $k=s_{\max}$ instead, take element vectors $(1,e,\ldots,e^{2k})$ and set vectors equal to four times the coefficient vectors of $1/4-\prod_{e\in S_u}(t-e)^2$. Append one common coordinate, zero on elements and a large integer $B$ on every set, exceeding twice every coefficient-vector norm. This again gives mutual coverage among sets and inner products $1$ or at most $-3$ against elements. Give distinct sets of identical incidence a distinct extra coordinate, zero on elements, increasing $B$ to dominate the enlarged tails. Scale the element vectors by $L$ larger than all set squared norms, then add the sign words with $\Lambda$ as above, using $B=1$ in the incidence bound $4LB$. All coefficients need $O(k\log N)$ bits.
+
+For the full graph omit the origin. Add $c$ at height $\gamma=1/10$ on a new axis and solution sites $\ell_r$ at height $\gamma/2$ with additional orthogonal component $4\gamma u_r/5$. Here the $u_r$ are rational unit sign vectors with pairwise absolute inner products at most $1/10$, using a square word length $O(\log(2R))$ and dividing by its square root. All core-to-solution squared distances equal the corresponding squared core norm plus $.89\gamma^2$. Thus the integral strict comparisons against core targets persist, including the negative ones by the strict integer margins. No solution helps another with core targets, and $c$ is farther from them. A solution must choose $c$ to reach $c$, and this edge reaches all other solutions because their pairwise squared distances are at least $1.152\gamma^2$. A core site can use $c$ for all solutions. Clearing denominators costs $O(\log N)$ further bits.
+
+For Part~(2), set unit vectors $v_u = e_u$ and $w_e = \sqrt{2/3}\,e_{\mathrm{priv},e} + \sqrt{1/(3k)}\sum_{u \in e} e_u$. Because $\langle v_u, w_e \rangle = \mu := 1/\sqrt{3k}$ ($u \in e$) vs.\ $0$ ($u \notin e$) and $\langle w_e, w_{e'}\rangle \le 1/3$, a $(1\pm \varepsilon)$-JL map $\Phi$ with $\varepsilon = \Theta(1/\sqrt{k})$ needs only $d_1 = O(k\log N)$ dimensions; setting $p_e = (\Phi(w_e), 0)$ and $p_u = (0.45\mu\,\Phi(v_u), 0.50\mu)$ preserves all five covering predicates with $O(\log N)$-bit integer coordinates after clearing denominators. More explicitly, require the projected squared norms and all inner products to be within $\mu/100$ of their initial values by polarization. The set norms squared are then within $.003\mu^2$ of $.4525\mu^2$. Twice a set-to-element product is at least $.891\mu^2$ on incidences and at most $.009\mu^2$ otherwise. The common coordinate ensures mutual set coverage, and the unit-scale element norms exclude all other cross-element choices. Round entries on a sufficiently fine inverse-polynomial mesh preserving these margins and clear denominators before adding the solution sites. Part~(3) follows from Part~(1) and the $(k-1-\varepsilon)$-inapproximability of $E_k$-Vertex Cover~\cite{DGKR05}: for any fixed $C \ge 1$, set $k = \lceil C+2\rceil$; for all $N \ge 2^{2k}$, $d = 2k + C_1 \log_2 N \le (C_1+1)\log_2 N$ with $(2N)^{O(k)} = \mathrm{poly}(N)$ integer coordinates. To make the additive cost negligible, take a sufficiently large constant number of disjoint copies of the starting cover instance, so its optimum exceeds any fixed constant needed for the approximation slack. Choose $R$ polynomially larger than the square of the core size. The core and $c$ need at most $(n_V+M+1)^2+R$ arcs in total, whereas each solution site requires a separate cover. From the cheapest solution site extract a cover, replacing element choices as above. This loses an arbitrarily small additive fraction in the ratio, within the slack in $k-1-\varepsilon>C$.
+\end{proof}
+
+\section{A logarithmic gap at nearly linear degree}
+
+We use a homogeneous system of finite-field constraints with pairwise independent marginals, following the approach to local distributions in \cite{Sch08,Tul09,GL15}. A quadratic identity for the code makes the localizing argument independent of the arity.
+
+\begin{theorem}[Sum-of-squares gap in logarithmic dimension]\label{thm:sos-logn}
+For every $\delta \in (0, 1/2)$ and arbitrarily large $N$, there exists an integer point set $P \subset \Z^d$ ($|P| = N$) in dimension $d = O(\log N)$ (with $O(\log^2 N)$-bit coordinates; or $d = O(\log^2 N)$ with $O(\log N)$-bit polynomially bounded coordinates) such that for both single-source self-induced halfspace cover and full-graph \textsc{Min-Directed-Nav-$d$}, any Sum-of-Squares (Lasserre) relaxation of degree
+\[
+  D \;=\; \Omega\big(N^{1-\delta}\big)
+\]
+(enforcing Booleanity $x_{s,u}^2 = x_{s,u}$, all localizing covering inequalities $L_{D/2-1}(\sum_{u \in C_s(t)} x_{s,u} - 1) \succeq 0$, and all Boolean clause equalities $\prod_{u \in C_s(t)}(1-x_{s,u}) = 0$) suffers an integrality gap
+\[
+  \frac{\OPT(P)}{\SoS_D(P)} \;=\; \Omega(\delta \log N),
+\]
+matching the greedy $O(\log N)$ approximation upper bound up to a constant factor. Moreover, for every fixed constant $C \ge 2$, a true \emph{linear-degree} $D = \Omega_C(N)$ SoS gap $\ge C$ holds in the single universal dimension $d = C_0 \log N$ with $O(\log N)$-bit integer coordinates.
+\end{theorem}
+
+\begin{proof}
+Let $q$ be a prime (via Bertrand's postulate) with $k := q+1 \in [c_1 \log_2 n, 2c_1 \log_2 n]$, where $c_1 := \delta/40$ and $n$ is the hypergraph vertex count. Let $C := \{c_{a,b} = ((a\alpha+b)_{\alpha\in\F_q}, a) : a,b\in\F_q\} \subset \F_q^k$ be the $2$-dimensional MDS code $\mathrm{RS}_2(\mathbb{P}^1(\F_q))$, which has dual distance $d(C^\perp)=3$, pairwise-independent coordinates, and the property that $c_{0,0}$ has $k$ zeros while all $q^2-1$ nonzero codewords have \emph{exactly one} zero. Defining $z_j(c) := \mathbf{1}[c_j=0] \in \{0,1\}$, every $c \in C$ satisfies the \emph{exact degree-$2$ MDS identity} (for any distinct $i \neq j$):
+\begin{equation}\label{eq:deg2-mds}
+  \sum_{r=1}^{k} z_r - 1 \;\equiv\; q\,(z_i z_j)^2 \pmod{C},
+  \qquad
+  \prod_{r=1}^{k}(1 - z_r) \;\equiv\; 0 \pmod{C}.
+\end{equation}
+
+Let $H=([n],\mathcal{E})$ be a $k$-uniform hypergraph satisfying boundary expansion $|\Gamma(S)| \ge (k - \frac{3}{2} + \eta)|S|$ for all $1 \le |S| \le 2\tau$ ($\eta = 1/4$). For any nonempty active linear combination $w = \sum_{e \in S} w_e$ ($w_e \in C_e^\perp \setminus \{0\}$, $|S| \le 2\tau$), let $U_e \subseteq e$ be the unique neighbors of $e$ in $S$ ($u_e = |U_e|$, $r_e = k - u_e$). Since $|\supp(w_e)| \ge d(C^\perp) = 3$, each $e$ contributes at least $3 - r_e$ coordinates on the disjoint sets $U_e$, while incidence counting gives $2(|\Gamma(S)| - u) \le \sum r_e = k|S| - u$, hence $\sum r_e \le 2k|S| - 2|\Gamma(S)|$ and
+\[
+  |\supp(w)| \;\ge\; 3|S| - \sum_{e \in S} r_e \;\ge\; 2|\Gamma(S)| - (2k-3)|S| \;\ge\; 2\eta|S|
+\]
+(and by integrality of $|\Gamma(S)|$, $|\supp(w)| \ge 2$ for every $1 \le |S| \le 2\tau$).
+
+Set $t := \lfloor \eta \tau \rfloor-1 = \lfloor \tau/4\rfloor-1$, $D := 2t$, and let $\mathrm{Der}_\tau \subseteq \F_q^n$ be all $\F_q$-linear combinations of at most $\tau$ constraint duals $C_e^\perp$. Define the homogeneous Fourier pseudo-expectation $\tilde{\mathbb{E}}[\chi_c] := \mathbf{1}[c \in \mathrm{Der}_\tau]$ and Boolean cover variables $x_v := \mathbf{1}[y_v = 0] = \frac{1}{q}\sum_{\lambda\in\F_q} \chi_{\lambda e_v}(y)$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Pure counting closed form:} $\tilde{\mathbb{E}}[\prod_{v \in S} x_v] = |\mathrm{Der}_\tau \cap \F_q^S| / q^{|S|} \in \Q_{\ge 0}$. Since $|\supp(w)| \ge 2 > 1$ for all $1 \le |S| \le \tau$, every marginal equals $\tilde{\mathbb{E}}[x_v] = 1/q$, giving $\tilde{\mathbb{E}}[\sum_{v=1}^n x_v] = n/q$.
+  \item \emph{All-ones block-rank-$1$ PSD moment matrix:} On $\{a \in \F_q^n : |a| \le t\}$, $a \sim a' \iff a - a' \in \mathrm{Der}_\tau$ is transitive because any $|a-a''| \le 2t$ derived from $|S^*| \le 2\tau$ constraints satisfies $2\eta|S^*| \le 2t \implies |S^*| \le \tau$. Hence $(M_t)_{a,a'} = \mathbf{1}[a \sim a'] = \sum_{\mathcal{C}} (\mathbf{1}_{\mathcal{C}} \mathbf{1}_{\mathcal{C}}^\top)_{a,a'} \succeq 0$ with real entries. The unit of slack in $t$ gives positivity also through order $t+1$, which is needed for the square below.
+  \item \emph{Degree-$2$ localizing PSD without $k$-degree loss:} Let $g_e(y) := (\sum_{j=1}^k x_{v_j} - 1) - q x_{v_1} x_{v_2}$. Its Fourier support lies on $e$ with Hamming weight $\le 2$. For any $\deg p \le t-1$, $p(x)^2$ is supported on $|r| \le 2t-2$; for any $a_1, a_2$ in the same $C_e^\perp$-coset with $|a_i| \le 2$, $|r+a_i| \le 2t$, so $r+a_1 \in \mathrm{Der}_\tau \iff r+a_2 \in \mathrm{Der}_\tau$ (via $\tau + 1 \le 2\tau$ expansion). Thus $\tilde{\mathbb{E}}[\chi_{r+a}]$ is constant on each $C_e^\perp$-coset, whereas $g_e \equiv 0$ on $C$ forces $\sum_{a \in a_0+C_e^\perp} \hat{g}_e(a) = 0$. Therefore $\tilde{\mathbb{E}}[p(x)^2 g_e(y)] = 0$ via~\eqref{eq:deg2-mds}, yielding
+  \[
+    \tilde{\mathbb{E}}\Big[p(x)^2\Big(\sum_{j=1}^k x_{v_j} - 1\Big)\Big] \;=\; q\,\tilde{\mathbb{E}}\big[(p(x)x_{v_1}x_{v_2})^2\big] \;\ge\; 0.
+  \]
+  Similarly, $\tilde{\mathbb{E}}[p(x)\prod_{j=1}^k (1-x_{v_j})] = 0$ for all $\deg p \le D - k$.
+\end{enumerate}
+
+Drawing $M = \Delta n$ random $k$-edges on $[n]$ with $\Delta := \lceil 3 \cdot 3^k\rceil$, a given half-set misses an edge with probability at least $3^{-k}$, so the probability of any cover of size at most $n/2$ is at most $2^n e^{-3n}$. For expansion put $c=k-5/4$. For $j$ edges the union bound is $\binom{M}{j}\binom n{\floor{cj}}(cj/n)^{kj}\le[A(j/n)^{1/4}]^j$, where $A=e^{1+c}\Delta c^{k-c}$. Sum from $j=2$ to $\floor{n/(2A)^4}$, splitting at the square root of the upper limit, to obtain $o(1)$. Thus we have simultaneously $\OPT(H) \ge n/2$ and $(2\tau, 1/4)$-boundary expansion with $\tau = \Omega(n \cdot k^{-5}(3e)^{-4k}) = \Omega(n^{1-0.61\delta})$ (since $4\log_2(3e)\cdot 2c_1 < 0.61\delta$). Applying Theorem~\ref{thm:conway-repair} with $R := \lceil 10q(n+M+1)^2/n\rceil = O(n^{1+0.16\delta}\log n)$ (using one edge $p_u,p_e \to c$ to cover all $R$ solution points from every non-solution point) produces $N = O(n^{1+0.16\delta}\log n)$ points in dimension $d = 2k + O(\log N) = O(\log N)$ (or $O(\log^2 N)$ via Polarization-Rescaled JL) with $D = \Omega(n^{1-0.61\delta}) = \Omega(N^{1-\delta})$. Pushing $\tilde{\mathbb{E}}$ forward via $x_{\ell_r,c} \equiv 1$, $x_{\ell_r,p_u} := x_u$, $x_{\ell_r,p_e} \equiv 0$, $x_{\ell_r,\ell_{r'}} \equiv 0$, and deterministic integral covers on non-solution sources preserves every covering constraint (set targets satisfy $\sum_{u' \in V} x_{u'} - 1 = (\sum_{u' \in e_0} x_{u'}-1) + \sum_{u' \notin e_0} x_{u'}^2$) and gives $\OPT(P)/\SoS_D(P) \ge q/2.4 = \Omega(\delta \log N)$. Fixing a constant prime $q\ge3C$ and $k=q+1$ yields $D = \Omega_C(N)$ in $d = C_0 \log N$.
+\end{proof}
+
+\begin{theorem}[Hyperbolic cover at fixed dimension]\label{thm:hyp-sos}
+For every prime power $q \ge 2$ (setting $k = q+1 \ge 3$) and $\varepsilon > 0$, single-source self-induced halfspace cover in \emph{constant} hyperbolic dimension $\Hy^{2k+1}$ (exact rational Minkowski coordinates, zero $\log N$ factor) is $(k-1-\varepsilon)$-inapproximable under $\mathsf{P} \neq \mathsf{NP}$ (and NP-hard already in $\Hy^5$ via $k=2$), and defeats \emph{linear-degree} $D = \Omega_k(N)$ Sum-of-Squares with integrality gap $k - 1 - \varepsilon$. In contrast, in every constant Euclidean dimension $\R^{2k+1}$, single-source cover lies in $\mathsf{P}$ and is exact at constant SoS degree $\tau(2k+1)$.
+\end{theorem}
+
+\begin{proof}
+For any $k$-uniform hypergraph $H=([n],\mathcal{E})$, normalize $R_e(t) := \prod_{u \in e}(t-u)^2 / \prod_{u \in e} u^2 = 1 + \sum_{r=1}^{2k} \tilde{c}_{e,r} t^r$. Setting $a_u := (u, u^2, \dots, u^{2k}) \in \Q^{2k}$, $y_e := (-\tilde{c}_{e,1}, \dots, -\tilde{c}_{e,2k}) \in \Q^{2k}$, and uniform positive threshold $b := 1 - \frac{1}{2n^{2k}} > 0$ gives $\langle a_u, y_e\rangle = 1 - R_e(u) > b \iff u \in e$ in dimension $2k$. Applying the universal rational Poincar\'e--Minkowski embedding $\R^{2k} \hookrightarrow \Hy^{2k+1}$ of Theorem~\ref{thm:hyp-embed} (with guard point $g$, setting $x_g \equiv 1, x_t \equiv 0$) lifts both Dinur--Guruswami~\cite{DGKR05} and the fixed-$k$ linear-degree SoS system of Theorem~\ref{thm:sos-logn} directly into constant dimension $\Hy^{2k+1}$. For the stated gap fix $0<\eta<\varepsilon/(2q)$ and increase the constant row density so that every set of $\ceil{\eta n}$ vertices contains an edge. The failure probability is at most $2^n\exp(-\Delta n(\eta/2)^k)$ for sufficiently large $n$. The expansion proof still gives $\tau=\Omega_{k,\eta}(n)$. The integral cost is at least $(1-\eta)n-O(1)$, while the fractional pseudoexpectation costs $n/q+1$ including the guard. For computational hardness use a constant number of disjoint copies before the lift to absorb the single guard in the approximation slack. For exact decisions on vertex cover the guard is forced by taking it closer to the origin than all other points and with its own target uncovered by the other candidates. Finite arithmetic examples for Theorems~\ref{thm:conway-repair}--\ref{thm:hyp-sos} are summarized in Table~\ref{tab:sos-cert}.
+\end{proof}
+
+\begin{table}[hbt]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Certified Instance} & $(q, k)$ & $(N, M)$ & \textbf{SoS Deg.} & \textbf{Exact Gap / LDL$^T$} & \textbf{Euclid.\ $d$ (bits)} & \textbf{Hyp.\ $\Hy^{2k+1}$} \\
+\midrule
+$\mathrm{STS}(19)$ (linear triple) & $(2,3)$ & $(19,57)$ & Deg.\ $2$ & $11 / \frac{19}{2} = \frac{22}{19}$; PSD $\checkmark$ & $d=38$ ($79$b); FG $103$ & $\Hy^7$ ($\OPT_s=12$) \\
+$\mathrm{AG}(2,4)$ (affine plane) & $(3,4)$ & $(16,20)$ & Deg.\ $2$ & $7 / \frac{16}{3} = \frac{21}{16}$; PSD $\checkmark$ & $d=27$ ($99$b); FG $92$ & $\Hy^9$ ($\OPT_s=8$) \\
+$\mathrm{AG}(3,3)$ (Cap-Set~\cite{EG17}) & $(2,3)$ & $(27,117)$ & Deg.\ $2$ & $18 / \frac{27}{2} = \frac{4}{3}$; PSD $\checkmark$ & $d=80$ ($88$b) & $\Hy^7$ ($\OPT_s=19$) \\
+Girth-$\ge 5$ $\F_2$-MDS & $(2,3)$ & $(20,10)$ & \textbf{Deg.\ $4$} & $M_2^{211\times 211}$ \& $10/10$ $L_1$ PSD $\checkmark$ & --- & --- \\
+Girth-$\ge 5$ $\F_3$-MDS & $(3,4)$ & $(22,7)$ & \textbf{Deg.\ $4$} & $M_2^{254\times 254}$ \& $7/7$ $L_1$ PSD $\checkmark$ & --- & --- \\
+Girth-$\ge 6$ $\F_2$-MDS & $(2,3)$ & $(22,9)$ & \textbf{Deg.\ $6$} & $991$ Fourier classes \& $L_1$ PSD $\checkmark$ & --- & --- \\
+$K_{10}^{(5)}$ ($p=2/k$ closed form) & $k=5$ & $(10,252)$ & \textbf{Deg.\ $4$} & $\mathbf{6/4 = 3/2}$; $M_2^{56}$ \& $L_1^{11}$ PSD $\checkmark$ & $d=91$ ($101$b) & --- \\
+\bottomrule
+\end{tabular}}
+\caption{Zero-floating-point rational LDL$^T$ and big-integer geometric certification of Path~B (\texttt{exp11}). Polarization-Rescaled JL companion achieves $d=257$ ($11$b) on $K_6^{(3)}$, $d=485$ ($12$b) on $\mathrm{AG}(2,4)$, and $d=401$ ($11$b) on $\mathrm{STS}(19)$; the Ellenberg--Gijswijt Cap-Set family $\mathrm{AG}(m,3)$ gives deterministic gap $\to 2$ against degree-$2$ SoS in $\Hy^7$ and $\R^{O(\log N)}$.}
+\label{tab:sos-cert}
+\end{table}
+
+\section{Exact $\SA_2$ and $\SDP_1$ Phase Transition on $K_v^{(k)}$}
+
+\begin{theorem}[Piecewise $\SA_2$ / $\SDP_1$ values]\label{thm:sa2-sdp1}
+For $k\ge2$ and $v\ge k+1$ consider the vertex-cover formulation of the complete $k$-uniform hypergraph on $v$ vertices. Equivalently take the face of the source embedding on which all element-choice variables are zero. Its optimum is $v-k+1$. Here $\SDP_1$ denotes $\SA_2$ with the first moment matrix required positive semidefinite. Then
+\[
+  \SA_1 = \frac{v}{k}, \quad
+  \SA_2 = \frac{kv}{k^2 - k + 1}, \quad
+  \SDP_1 = \begin{cases}
+    \dfrac{kv}{k^2 - k + 1}, & k+1 \le v \le k^2 - k + 1 ,\\[10pt]
+    \dfrac{v - 1}{k - 1}, & v \ge k^2 - k + 1.
+  \end{cases}
+\]
+Consequently, $\SDP_1$ closes the gap for graphs ($k=2, v \ge 3$), whereas for every $k \ge 3$ the limiting gap depends on $k$ and satisfies $\lim_{v \to \infty} \OPT_s / \SDP_1 = k - 1$ (already embeddable in $2k + O(\log N)$ dimensions by Theorem~\ref{thm:conway-repair}).
+\end{theorem}
+
+\begin{proof}
+By symmetry, optimal solutions satisfy $x_a = p$ and $y_{ab} = q$ ($a \neq b$) on the $v$ core vertices. In $\SA_2$, multiplying edge constraints by $x_a$ ($a \notin e$) and $1 - x_a$ ($a \in e$) gives $p/k \le q \le \frac{kp-1}{k-1}$, forcing $p \ge \frac{k}{k^2-k+1}$ and $\SA_2 = \frac{kv}{k^2-k+1}$. By Schur complement, $M_1(x,Y) \succeq 0 \iff Y - xx^\top \succeq 0$, whose all-ones eigenvalue requires $p + (v-1)q \ge v p^2$, i.e.\ $q \ge \frac{vp^2 - p}{v-1}$. Combining with $q \le \frac{kp-1}{k-1}$ factors exactly as
+\[
+  \big((k-1)vp - (v-1)\big)(p - 1) \le 0 \;\iff\; vp \ge \frac{v-1}{k-1}.
+\]
+The two lower bounds cross at $v^*(k) = k^2 - k + 1$. For attainment take $p$ equal to the applicable bound divided by $v$ and set $q=(kp-1)/(k-1)$. Then $\max(0,2p-1,p/k)\le q\le p$, and the remaining lifted inequalities are $p+(k-1)q\ge p$ and $k(p-q)\ge1-p$. The transverse eigenvalue is $p-q\ge0$. The case $v=k$ has just one edge and optimum one at every level.
+\end{proof}
+\section{An interface condition for planar undirected hardness}\label{sec:undirected-2d}
+
+In the \emph{undirected} variant (\textsc{Min-Undirected-Nav-2D}), we seek an undirected graph $G=(P,E)$ on a finite integer point set $P \subset \Z^2$ minimizing $|E|$ such that for every ordered pair $(s,t)$ with $s \neq t$, there exists $u \in N_G(s)$ with $\|u-t\|_2^2 < \|s-t\|_2^2$. Unlike the directed problem in $\R^2$ and $\Hy^2$ (both in $\mathsf{P}$ via Theorem~\ref{thm:h2}), each undirected edge $\{u,v\}$ serves both endpoints simultaneously. The following implication isolates the extra geometric assertion needed to turn local configurations into a reduction.
+
+\begin{theorem}[Conditional composition]\label{thm:2d-undirected-np}
+Suppose every planar cubic graph admits a polynomial-time assembly on a polynomially bounded integer grid with the following property. After taking mandatory edges, the remaining covering constraints decompose into vertex and wire components sharing only one Boolean edge variable at each port. For every setting of the port variables the minimum internal vertex cost is $C_H-\mathbf1_{111}$, and the minimum wire cost including its port edges is $k_e+1+\mathbf1_{11}$. All baselines are computable from the assembly. Under this hypothesis the planar undirected budget problem is strongly NP-complete.
+\end{theorem}
+
+\section{Grid, $\Z_2\times\Z_2$ Wire Algebra, and Symmetric 2-Point Hub}
+
+An undirected candidate edge $\{s,t\}$ is \emph{mandatory} if and only if $s$ is a (non-strict) nearest neighbor of $t$ or $t$ is a (non-strict) nearest neighbor of $s$. Because strict navigability uses strict inequality ``$<$'', equal-distance ties do not cover one another. Consequently, in a solid square lattice $100\Z \times 100\Z$ (\textbf{Module~0: Grid}), every length-$100$ lattice edge is forced mandatory, and every interior grid point has $0$ residual constraints.
+
+Carving local corridors out of $100\Z \times 100\Z$ and inserting exact integer points gives the finite test geometries in Table~\ref{tab:undirected-lego}. The local cost patterns motivate the hypothesis.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Straight Sawtooth Wire (Module~1):} Deleting a single row $y=200$ ($x=100,\dots,100L$) and placing saw-teeth $(100k+50, 265)$ produces a simple alternating path of exposed live-wall points $(100k,100)$ and saw-teeth with $0$ upper-wall leakage. Between two wall ports (\texttt{W--W}), the exposed interior path has odd length, yielding internal cost $F = [K+1, K, K, K]$ (with cut edges: $[K+1, K+1, K+1, K+2]$, an exact \textsc{Nand} penalty $+1$ on $(1,1)$).
+  \item \textbf{Closed $\Z_2 \times \Z_2$ Polarity--Parity Group (Module~1.5A \& 1.5B):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \emph{Polarity Flipper (Module~1.5A):} Replacing $(450,265)$ by the transition pair $(425,265), (475,135)$ and flipping all subsequent saw-teeth to $y=135$ simultaneously flips sawtooth polarity and shifts parity (\texttt{W--W} cost $[7,7,7,6]$, even).
+    \item \emph{Same-Polarity Parity Shifter (Module~1.5B):} Deleting one south-wall grid point $(400,100)$ and inserting the symmetric pair $(350,60), (450,60)$ shifts parity (\texttt{W--W} cost $[7,7,7,6]$, even) while preserving north polarity on both sides.
+  \end{itemize}
+  Together with Module~1, these generate the full group $\Z_2 \times \Z_2$ of $(\text{polarity}, \text{parity})$ transitions along any straight wire segment.
+  \item \textbf{Smooth $0^\circ \to 45^\circ \to 90^\circ$ Bend (Module~2):} Carving a symmetric $3$-diagonal $45^\circ$ transition ($d=35$, diagonal saw-teeth $(385,315),(485,415)$) turns a wire by $90^\circ$ with $0$ wall leakage and exact odd \texttt{W--W} signature $[10,9,9,9]$.
+  \item \textbf{Minimal Symmetric 2-Point 3-Arm Vertex Hub (Module~4 \& 4S):} Carving a standard $T$-junction (North/South arms along $x=0$ with west saw-teeth $x=-65$; East arm along $y=0$ with north saw-teeth $y=+65$), deleting the two corner points $(100,\pm 100)$, and inserting \emph{only two $y$-symmetric core points} $(90, +90)$ and $(90, -90)$ yields an exact 3-arm non-submodular vertex switch. On true outermost standard-wire ports $[\text{W}_{\text{N}}, \text{S}_{\text{S}}, \text{S}_{\text{E}}]$, exact MILP verification across arm lengths $L \in \{4,5,6\}$ certifies $0$ wall/dead-wall leakage and
+  \[
+    F_{\text{Hub}}(d_1, d_2, d_3) \;=\; C_H - \mathbf{1}[d_1 = d_2 = d_3 = 1], \qquad C_H = 3L - 1.
+  \]
+  \item \textbf{Constant-Radius Sightline Shield (Module~4S):} In the bare Module~4 hub, the west center wall $(-100,0)$ looks directly down the open East corridor $y=0$. Appending a built-in Module~2 $90^\circ$ bend along $x=200,\dots,700$ places the intact grid wall $(700,0)$ directly on $(-100,0)$'s east axis at fixed distance $800$, trapping every minimal residual constraint of $(-100,0)$ inside a disk of radius $800$ (diameter $1600$). Exact verification for arm extensions $\text{ext} \in \{1, 3, 5\}$ confirms both $F_{\text{4S}}(d) = C_{\text{4S}} - \mathbf{1}[d=(1,1,1)]$ and an invariant maximum non-cap candidate edge length of \textbf{$1303.8 < 1600$}, on those tested extensions.
+\end{enumerate}
+
+\begin{table}[hbt]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Gadget Module} & \textbf{Key $\Z^2$ Coordinates} & \textbf{Function / Parity} & \textbf{Certified port costs} & \textbf{Max Cand.\ Len.} \\
+\midrule
+Module~0: Grid & $100\Z \times 100\Z$ ($5\times 5$) & Insulating grid & $M=40$, $0$ residual constraints & $0.0$ \\
+Module~1: Straight Wire & Row $y=200$, teeth $(100k+50, 265)$ & Same pol., odd & $F=[7,6,6,6]$ (cuts $[7,7,7,8]$) & $386.9$ (const.) \\
+Module~1.5A: Flipper & $(425,265), (475,135)$ in $y=200$ & Flip pol., even & $F=[7,7,7,6]$ (cuts $[7,8,8,8]$) & $500.8$ \\
+Module~1.5B: Parity Shifter & Del $(400,100)$, add $(350,60),(450,60)$ & Same pol., even & $F=[7,7,7,6]$ (cuts $[7,8,8,8]$) & $704.3$ \\
+Module~2: Smooth $90^\circ$ Bend & $3$-diag $d=35$, $(385,315),(485,415)$ & $90^\circ$ turn, odd & $F=[10,9,9,9]$ (cuts $[10,10,10,11]$) & $608.3$ (const.) \\
+Module~4: 2-Pt Vertex Hub & T-junc, del $(100,\pm 100)$, $(90,\pm 90)$ & 3-arm MIS switch & $L\in\{4,5,6\}$: $[C\times 7, C-1]$ & --- \\
+Module~4S: Shielded Hub & Module~4 + East Module~2 bend & Constant-radius hub & $\text{ext}\in\{1,3,5\}$: $[C\times 7, C-1]$ & $\mathbf{1303.8 < 1600}$ \\
+\bottomrule
+\end{tabular}}
+\caption{Finite lattice configurations and their measured port costs. The displayed distances are rounded.}
+\label{tab:undirected-lego}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2d-undirected-np}]
+Membership in $\mathsf{NP}$ is immediate via $O(n^2 \Delta)$ exact integer verification of $\|u-t\|_2^2 < \|s-t\|_2^2$. For strong $\mathsf{NP}$-hardness, reduce from \textsc{Planar Cubic Independent Set}~\cite{GJS76}: given a planar $3$-regular graph $G=(V,E)$ and integer $k$, construct a polynomial-area orthogonal grid drawing of $G$ on an $O(|V|)\times O(|V|)$ grid~\cite{BK98}, and embed it into $100\Z \times 100\Z$ with coarse grid spacing $S = 3200 > 2 \cdot 1303.8$.
+
+Replace each degree-$3$ vertex $v \in V$ by a rigidly oriented copy of the constant-radius shielded hub \textbf{Module~4S} (internal baseline $C_H$). Route each edge $e=(u,v) \in E$ along its orthogonal polyline using Module~1 and Module~2, inserting at most one Module~1.5A and/or Module~1.5B on the final straight segment so polarities match and the exposed vertex path strictly between Hub $u$'s port and Hub $v$'s port has odd length $2k_e + 1$.
+
+The preceding routing description specifies the proposed arrangement. For the implication we invoke the decomposition hypothesis. A bound on lengths of candidate edges in isolated configurations would not by itself prove the hypothesis. In particular adjacent components meet along the same corridor, and the set of minimal residual constraints must be checked after joining them.
+
+\emph{Exact Potential Accounting.} Let $M$ be the total number of mandatory edges and set $B_0 := M + |V|C_H + \sum_{e \in E}(k_e+1)$. For any feasible undirected strictly navigable graph $G_{\text{nav}}=(P,E_{\text{nav}})$, let $d_{e,u} \in \{0,1\}$ indicate whether $E_{\text{nav}}$ uses a cut edge from wire $e$ into Hub $u$'s port, and let $S := \{v \in V : d^{(v)}=(1,1,1)\}$. By the two assumed cost functions:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item Each hub $v \in V$ uses at least $C_H - \mathbf{1}[v \in S]$ internal residual edges;
+  \item Each odd edge wire $e=(u,v)$ (including its two cut edges) uses at least $(k_e+1) + \mathbf{1}[d_{e,u}=1 \land d_{e,v}=1] \ge (k_e+1) + \mathbf{1}[u \in S \land v \in S]$ residual edges.
+\end{itemize}
+Summing over all hubs and edges yields
+\[
+  |E_{\text{nav}}| \;\ge\; B_0 - |S| + |E(S,S)| \;\ge\; B_0 - \alpha(G),
+\]
+since deleting one endpoint from each edge in $E(S,S)$ leaves an independent set of size at least $|S| - |E(S,S)|$. Conversely, for any maximum independent set $S^*$ of $G$ ($|S^*|=\alpha(G)$), setting $d^{(v)}=(1,1,1)$ for $v \in S^*$ and $(0,0,0)$ for $v \notin S^*$ triggers zero edge penalties and attains $|E_{\text{nav}}| = B_0 - \alpha(G)$ exactly. Thus $\OPT_{\text{undir}}(P) = B_0 - \alpha(G)$, with polynomial size and coordinate bounds by hypothesis. Choosing budget $B_0-k$ gives the equivalence in both directions.
+\end{proof}
+
+\section{Finite assembly checks $\Z^2$ Certification ($K_2, P_3, K_3$)}
+
+As finite checks on the cost accounting, we used sealed $\Z^2$ point sets inside a single $100\Z\times 100\Z$ grid enclosure and verified every solution across all $n(n-1)$ ordered pairs by exact integer comparisons (Table~\ref{tab:undirected-e2e}). On both $P_3$ ($n=769$, YES for $\alpha \ge 2$) and $K_3$ ($n=768$, NO for $\alpha \ge 2$), all $8/8$ vertex-induced subgraphs $G[S]$ ($S \subseteq \{1,2,3\}$, selected via calibrated zero-offset dead-end cap stoppers) match $B_0 - \OPT(G[S]) = \alpha(G[S])$ identically. Moreover, exact rational LP certification on the sealed $768$-point $K_3$ instance locks $\LP(K_3) = 5645/4 = 1411.25 < 1412 = \OPT(K_3)$ (a strict $3/4$ integrality gap mirroring the fractional odd-cycle relaxation).
+
+\begin{table}[hbt]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrc@{}}
+\toprule
+\textbf{Sealed $\Z^2$ Graph Instance} & $n$ & \textbf{Mand.\ $M$} & \textbf{Baseline $B_{0,\text{res}}$} & \textbf{Exact $\OPT_{\text{res}}$ (Total)} & \textbf{$\alpha = B_0 - \OPT$} & \textbf{Induced Subgraphs} \\
+\midrule
+$\overline{K_2}$ (2 isolated hubs) & 281 & 480 & 28 & 26 (506) & $\mathbf{2} = \alpha(\overline{K_2})$ & $4/4$ exact $\checkmark$ \\
+$K_2$ (1 odd edge wire) & 280 & 472 & 31 & 30 (502) & $\mathbf{1} = \alpha(K_2)$ & $4/4$ exact $\checkmark$ \\
+$\overline{K_3}$ (3 isolated hubs) & 777 & 1440 & 35 & 32 (1472) & $\mathbf{3} = \alpha(\overline{K_3})$ & $8/8$ exact $\checkmark$ \\
+$P_3$ (YES for $\alpha \ge 2$) & 769 & 1358 & 70 & 68 (1426) & $\mathbf{2} = \alpha(P_3)$ & $8/8$ exact $\checkmark$ \\
+$K_3$ (NO for $\alpha \ge 2$) & 768 & 1330 & 83 & 82 (1412) & $\mathbf{1} = \alpha(K_3)$ & $8/8$ exact; $\LP = \frac{5645}{4}$ $\checkmark$ \\
+\bottomrule
+\end{tabular}}
+\caption{End-to-end exact arithmetic certification of fully sealed $\Z^2$ planar graph realizations (\texttt{exp10b}). Every optimal edge set passes full $n(n-1)$-pair integer strict navigability verification.}
+\label{tab:undirected-e2e}
+\end{table}
+\section{A Unified $\frac{12}{7}$-Approximation for Undirected Navigable Graphs in $\R^2$ and $\Hy^2$}
+
+In both $\R^2$ and $\Hy^2$, simply undirecting the polynomial-time optimal directed solution (Theorem~\ref{thm:h2}) gives only a trivial $2$-approximation, while taking a Delaunay triangulation gives only a $3$-approximation ($3n-6$ vs.\ $\OPT \ge n-1$). Moreover, cocircular degeneracies can inflate naive empty-circle Delaunay graphs to $\Theta(n^2)$ edges, and even in general position the Gabriel graph is \emph{not} strictly navigable (Proposition~\ref{prop:2d-rigidity-gabriel}). We overcome all three barriers simultaneously to strictly beat $2$ in both flat and negatively curved planes.
+
+\begin{theorem}[Unified $\frac{12}{7}$-Approximation in $\R^2$ and $\Hy^2$]\label{thm:12-7-approx}
+For every finite set $P$ of $n \ge 3$ distinct points in either the Euclidean plane $\R^2$ or the hyperbolic plane $\Hy^2$, there is a deterministic polynomial-time algorithm (running in $\tilde{O}(n^{7/3}) + O(n^3)$ time, or $\tilde{O}(n^{7/3}) + O(n^{5/2})$ with fast general matching) that outputs an undirected strictly navigable graph $G_{\mathrm{out}} = (P, E_{\mathrm{out}})$ satisfying
+\[
+  |E_{\mathrm{out}}| \;<\; \frac{12}{7}\,\OPT_{\mathrm{undir}}(P) \;\approx\; 1.7143\,\OPT_{\mathrm{undir}}(P).
+\]
+\end{theorem}
+
+\begin{proof}
+The algorithm outputs the smaller of two polynomial-time feasible graphs $G_1$ and $G_2$:
+
+\emph{1.\ Mandatory edges.} If $u$ is a nearest neighbor of $s$, the demand \emph{from $u$ to $s$} can only be met by choosing $s$ directly. This statement concerns the direction toward $s$ even when other sites are at the same distance. Thus
+\[
+ E_{\mathrm{mand}}=\{\{u,v\}:u\in\mathrm{NN}(v)\ \text{or}\ v\in\mathrm{NN}(u)\}
+\]
+is contained in every undirected solution. Every vertex is incident to at least one such edge, so $M=|E_{\mathrm{mand}}|\ge\ceil{n/2}$.
+
+\emph{2.\ Branch~1 (Mandatory + Maximum Mutual-Completion Matching + Exact Residual).} For each $s \in P$, let $r_s^* \ge 0$ be the exact minimum residual directed out-degree needed by $s$ after adding $E_{\mathrm{mand}}$ (computable in $\tilde{O}(n^{4/3})$ time per source via Theorem~\ref{thm:h2}, and by testing $O(n^4)$ subsets in $\R^2$ because $r_s^* \le 4$ by Proposition~\ref{prop:2d-rigidity-gabriel}). Writing $R^* = |E(G^*) \setminus E_{\mathrm{mand}}|$, each residual edge serves at most two endpoints, so $\sum_{s \in P} r_s^* \le 2R^*$. Define the \emph{mutual-completion graph} $H_1$ on $\{s \in P : r_s^* = 1\}$ with an edge $\{u,v\} \in E(H_1)$ whenever adding the single undirected edge $\{u,v\}$ satisfies all residual constraints of \emph{both} $u$ and $v$. Compute a maximum-cardinality matching $\mathcal{M}$ in $H_1$ via Edmonds' blossom algorithm, add $\mathcal{M}$ to $E_{\mathrm{mand}}$, and for every remaining unsatisfied vertex $s$ add an exact minimum residual directed cover (undirected) followed by reverse edge pruning. Each edge $\{u,v\} \in \mathcal{M}$ simultaneously zeroes $r_u^* = r_v^* = 1$ at cost $1$ instead of $2$, while adding $\mathcal{M}$ can only monotonically decrease residual requirements elsewhere; therefore
+\begin{equation}\label{eq:branch1-bound}
+  |E(G_1)| \;\le\; M + \sum_{s \in P} r_s^* - |\mathcal{M}| \;\le\; M + 2R^* - |\mathcal{M}| \;=\; 2\OPT_{\mathrm{undir}}(P) - M - |\mathcal{M}|.
+\end{equation}
+
+\emph{3.\ Branch~2 (Cocircular-Safe 1D Voronoi-Dual Graph $DG(P)$ + Reverse Pruning).} Define $DG(P)$ to include $\{u,v\}$ if and only if the shared Voronoi boundary $\mathrm{Vor}(u) \cap \mathrm{Vor}(v)$ is a $1$-dimensional geodesic segment or ray of positive length (ignoring $0$-dimensional vertex contacts). In both $\R^2$ and $\Hy^2$, Voronoi cells form a geodesic polygonal cell decomposition of the topological disk, so $DG(P)$ is strictly planar regardless of cocircular degeneracies, giving $|E(DG(P))| \le 3n - 6$ by Euler's formula. To prove strict navigability of $DG(P)$, take any distinct $s, t \in P$ and follow the geodesic segment $\gamma_{st}$ from $s$ to $t$ until its unique exit point $q \in \partial\mathrm{Vor}(s)$ ($q \neq s$):
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item If $q$ lies in the relative interior of a $1$-dimensional Voronoi edge $e_{su} = \mathrm{Vor}(s) \cap \mathrm{Vor}(u)$, then $d(u,q) = d(s,q)$ with $u \neq s$ (so $u, q, t$ do not lie in order along a single geodesic); by the strict triangle inequality, $d(u,t) < d(u,q) + d(q,t) = d(s,q) + d(q,t) = d(s,t)$, and $\{s,u\} \in E(DG(P))$.
+  \item If $q$ is a Voronoi vertex where two $1$-dimensional edges $e_{s,u_a}$ and $e_{s,u_b}$ of $\partial\mathrm{Vor}(s)$ meet, the geodesic ray from $q$ toward $t$ strictly exits the tangent cone of $\mathrm{Vor}(s)$ at $q$, and therefore enters at least one of the two open halfspaces $\{x : d(u_a, x) < d(s,x)\}$ or $\{x : d(u_b, x) < d(s,x)\}$; hence $u_a$ or $u_b$ strictly covers $t$ from $s$.
+\end{itemize}
+Pruned $DG(P)$ thus yields a strictly navigable graph $G_2$ with $|E(G_2)| \le 3n - 6$.
+
+\emph{4.\ Minimax balance.} Setting $x := \OPT_{\mathrm{undir}}(P)/n$, combining~\eqref{eq:branch1-bound} with $M \ge n/2$ and $|E(G_2)| \le 3n - 6$ gives
+\[
+  \frac{|E(G_{\mathrm{out}})|}{\OPT_{\mathrm{undir}}(P)}
+  \;\le\; \min\!\left(2 - \frac{1}{2x},\;\; \frac{3 - 6/n}{x}\right)
+  \;<\; \max_{x > 0} \min\!\left(2 - \frac{1}{2x},\;\; \frac{3}{x}\right)
+  \;=\; \frac{12}{7},
+\]
+with unique crossing point $x^* = 7/4$.
+\end{proof}
+
+\begin{proposition}[Sharp 2D Kissing Rigidity \& Non-Navigability of the Gabriel Graph]\label{prop:2d-rigidity-gabriel}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item For any finite $P \subset \R^2$ and $s \in P$, $\OPT_s^{\mathrm{dir}}(P)=6$ implies that six nearest neighbors form a regular hexagon centered at $s$. After including $E_{\mathrm{mand}}$, every vertex $s \in P$ has residual directed out-degree $r_s^* \le 4$.
+  \item The Gabriel graph $\mathrm{GG}(P)$ is not always strictly navigable in $\R^2$: for $P = \{s=(0,0),\, t=(2,0),\, u^*=(1, 99/100),\, z=(1/10, 4/5)\}$, the unique Gabriel neighbor of $s$ is $z$, yet $\|z - t\|_2^2 = 4.25 > 4 = \|s - t\|_2^2$, leaving $(s,t)$ uncovered.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), order the sites by increasing distance from $s$ and greedily add the first uncovered target. If the resulting list has length at most five, its first member is already incident to $s$ by a mandatory undirected edge, so at most four further edges suffice. If the list has length six, Theorem~\ref{thm:kissing} forces a regular hexagon of nearest neighbors. All six are then present as mandatory undirected edges, so the residual cost is zero. In particular, an optimum of six forces the hexagon. The argument does not require every optimal directed cover to contain a nearest neighbor. For~(2), membership of $w$ in the open diametral disk from zero to $p$ is equivalent to $\|w\|^2<\langle w,p\rangle$. Here $\|u^*\|^2=1.9801<2$ and $\|z\|^2=.65<.892=\langle z,u^*\rangle$. Both other sites are outside the disk of $\overline{sz}$ and $\|z-t\|^2=4.25$.
+\end{proof}
+
+\begin{remark}
+Six nearest neighbors in regular position alone do not force a directed optimum of six. Take the six unit vectors at multiples of $60^\circ$ around the origin and add a point of radius $6/5$ at angle $30^\circ$. This last point covers the two adjacent unit targets because $6/5<2\cos(30^\circ)$. Choosing it and the other four unit targets gives a directed cover of size five.
+\end{remark}

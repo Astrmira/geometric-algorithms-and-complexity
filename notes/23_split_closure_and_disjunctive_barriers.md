@@ -1,13 +1,13 @@
 # 笔记 23：分裂割闭包（Split Closure）与析取切割在扩展耦合模型 \(Q_{\mathrm{eq}}(x, z)\) 上的超常数轮数壁垒
-
-> **核心突破速览**：在笔记 21 证明扩展耦合模型 \(Q_{\mathrm{eq}}(x, z)\) 需要 \(\Omega(m)\) 轮 Chvátal–Gomory（CG）取整之后，本篇将割平面层级再向上推进一整层，考察严格强于 CG 闭包与无半正定 Lovász–Schrijver 矩阵割 \(N(\cdot)\) 的**全空间分裂割闭包（Cook–Kannan–Schrijver Split Closure / Balas 析取割）** \(\operatorname{SC}^{(r)}(\cdot)\)：
+> **后续加强**　[134](134_linear_split_rank.md) 的共同取整将原始联合空间里固定比例目标的分裂轮数下界提高至线性。以下保留平方根版本和有界支撑版本。[当前待研究 B5](132_research_frontiers.md#b5) 包括随规模趋零的残差比例。
+> **本文范围**　[21](21_extended_cg_rounds_and_quotient_lifts.md) 处理 Chvátal–Gomory（CG）取整。本篇考察完整分裂闭包和错误位支撑受限的分裂，保留与不保留全体奇依赖割时分别讨论。
 > 1. **纯局部耦合奇偶模型 \(Q_{\mathrm{local}}(x, z)\) 的线性 \(\Omega(m)\) 轮分裂壁垒（定理 23.1）**：若第 0 轮仅包含多项式规模的 \(8m\) 条精确奇偶凸包面 \(\operatorname{Parity}_4(b_e)\)（不含显式指数条 \(\mathcal{C}_{\mathrm{odd}}\)），则在任意简单线性 3-一致超图（含全部射影 Steiner 系 \(\operatorname{PG}(k-1,2)\)）上 \(\big(\tfrac{1}{2}\mathbf{1}_n, \mathbf{0}_m\big) \in \operatorname{SC}^{(2)}(Q_{\mathrm{local}}^{(0)}(\Phi))\)；在满足 \((s_{\max}, 1.9)\)-顶点扩张的 3-XOR 实例上，对一切 \(0 \le r \le \lfloor s_{\max}/10 \rfloor = \Omega(m)\)，仍有 \(\big(\tfrac{1}{2}\mathbf{1}_n, \mathbf{0}_m\big) \in \operatorname{SC}^{(r)}(Q_{\mathrm{local}}^{(0)}(\Phi))\)。
 > 2. **完全耦合模型 \(Q_{\mathrm{eq}}(x, z)\) 的偏置陪集分裂保护主定理（定理 23.2）**：当第 0 轮同时白送全部 \(8m\) 条精确奇偶凸包面与**全部指数条奇偶矛盾覆盖约束 \(\mathcal{C}_{\mathrm{odd}}(\Phi)\)** 时，分裂闭包与 CG 闭包出现本质差异——由于分裂凸组合 \((1 - \lambda)w^{(-)} + \lambda w^{(+)} = w^*\) 必须在**所有自由坐标**（包括 \(\pi_{z, e} = 0\) 的坐标！）上精确复原分数分量 \(w^*_e\)，笔记 21 中“把无关坐标一刀切置为 \(1\)”的 CG 见证不再直接适用。我们通过构造**四元组保护族** \(\mathcal{M}_r(J, \sigma, Z, O)\) 与**偏置右端陪集均匀抽样（Biased-Coset Sampling）**克服了这一障碍，严格证明：即便允许**任意无界整数系数的全耦合分裂** \((\pi_x, \pi_z, \pi_0) \in \mathbb{Z}^n \times \mathbb{Z}^m \times \mathbb{Z}\)，在稀疏扩张难例上认证任何固定正比例误差 \(\varepsilon_0 m\) 仍至少需要
 >    \[
 >    R_{\mathrm{SC}} \;=\; \Omega\big(\sqrt{s_{\max}}\big) \;=\; \Omega\big(\sqrt{m}\big) \quad \text{轮完整分裂闭包！}
 >    \]
-> 3. **有界支撑分裂与 \(0\text{--}1\) 坐标析取闭包 \(N^{(r)}(Q_{\mathrm{eq}})\) 的真线性 \(\Omega(m)\) 轮下界（推论 23.3）**：对一切自由错误位支撑受限于常数 \(\|\pi_z\|_0 \le K_0\) 的联合分裂层级——特别涵盖全部变量析取 \((x_i \le 0 \vee x_i \ge 1)\) 与 \((z_e \le 0 \vee z_e \ge 1)\)，因而完整支配 **Lovász–Schrijver 提升投影层级 \(N^{(r)}\big(Q_{\mathrm{eq}}^{(0)}(\Phi)\big)\)**——同一偏置陪集证明在取常数步长 \(T = K_0 + 1\) 时直接给出 **\(\Omega(m)\) 轮**紧下界！
-> 4. **有理点零双线性误差精确全局秩-1 分裂分离审计**：利用有理点分母余数离散化将 Balas–Saxena 分裂分离问题精确化归为有限个纯线性整数规划，实证测定对称覆盖多面体 \(U_4\)（\(m=7, L=4\)）在第 1 轮分裂闭包下的中心精确存活阈值为 \(2/(L+1) = 2/5\)，耦合模型 \(Q_{\mathrm{eq}}^{(0)}\)（\(n=10, m=16, L=6\)）上 \(1/5, 1/4, 1/3\) 全部零违约存活。
+> 3. **有界支撑分裂及坐标析取（推论 23.3）。** 固定 $\|\pi_z\|_0\le K_0$ 时可用常数步长保护更宽的盒子，线性轮数内目标仍可为常数。取 $K_0\ge1$ 包含所有坐标方向。
+> 4. **有限基准。** 原分离程序对方向和对偶乘子均有限制。对称七维覆盖及十点耦合实例的无界方向结论改用 [134 的书面分类及独立证书](134_linear_split_rank.md#L87)。
 
 ---
 
@@ -20,11 +20,11 @@ K(\pi, \pi_0) := \operatorname{conv}\Big( \big(K \cap \{\pi^\top w \le \pi_0\}\b
 并递归定义 \(\operatorname{SC}^{(0)}(K) := K,\; \operatorname{SC}^{(r+1)}(K) := \operatorname{SC}(\operatorname{SC}^{(r)}(K))\)。
 
 **与已知割平面层级的精确包含关系**：
-- 当下支 \(K \cap \{\pi^\top w \le \pi_0\} = \emptyset\)（即 \(\pi_0 = \lfloor \min_K \pi^\top w \rfloor\)）时，\(K(\pi, \pi_0) = K \cap \{\pi^\top w \ge \lceil \min_K \pi^\top w \rceil\}\) 退化为单条 Chvátal–Gomory 割；而单位坐标分裂 \(\pi = e_j, \pi_0 = 0\) 则生成全部 \(0\text{--}1\) 析取割，故对任意 \(K \subseteq [0, 1]^d\) 恒有严格包含链（参见 Cornuéjols 2008；Dash 2005）：
+- 当一个闭支为空时，另一个闭支对应沿同一方向取整的有效截断。所有非平凡 CG 取整割均可用这种分裂得到。单位坐标分裂产生坐标析取，故对 \(K\subseteq[0,1]^d\) 有
   \[
-  K_I \;\subseteq\; \operatorname{SC}(K) \;\subseteq\; \operatorname{CG}(K) \cap N(K),
+  K_I \;\subseteq\; \operatorname{SC}(K) \;\subseteq\; \operatorname{CG}(K) \cap N_0(K),
   \]
-  其中 \(N(K)\) 为 Lovász–Schrijver（1991）无半正定矩阵割算子。（注：带半正定约束的 \(N_+(K)\) 与 \(\operatorname{SC}(K)\) 互不统属，而高阶半正定 / SoS 松弛在稀疏扩张 3-XOR 上已由 Grigoriev 2001 与 Schoenebeck 2008 的 \(\Omega(n)\) 阶下界独立排除。）
+  其中 $K_I$ 是整数包，$N_0$ 是各坐标析取凸包之交。逐坐标的凸分解没有提供共同的对称矩阵，故这里不以此推出标准 Lovász–Schrijver $N$ 的包含关系。
 - 在 \(\mathbb{R}^2\) 中即存在 CG 秩任意大、但分裂秩仅为 **\(1\)** 的经典多面体（Cook, Kannan, Schrijver 1990）。
 
 **为什么笔记 21 的纤维盒证明不能原样照搬到 \(\operatorname{SC}(Q_{\mathrm{eq}})\)？**
@@ -106,20 +106,20 @@ T := \left\lceil \sqrt{ \frac{2 s_{\max}}{\varepsilon_0} } \right\rceil, \qquad 
      - **期望精确复原 \(w^*\)**：对 \(u \in S_{i^*}\) 有 \(\mathbb{E}[\tau_u] = \tfrac{1}{2} = x^*_u\)；对 \(e \in (\Delta E \cap F_{\mathrm{free}}) \cup (S_z \setminus \Delta E)\) 有 \(\mathbb{E}[\eta_e] = z^*_e\)；其余坐标恒定。故 \(\mathbb{E}[W(\eta, \tau)] \equiv w^*\)！
      - **分裂内积以概率 \(1\) 落在整数格 \(\mathbb{Z}\) 上**：在每一个样本点 \(W(\eta, \tau)\) 上，\(J'\) 内 \(x'_v \in \{0, 1\}\) 为整数，\(J'\) 外奇系数顶点数 \(|U \setminus J'|\) 为偶数故 \(\tfrac{1}{2}\sum_{v \notin J'} \pi_{x, v} \in \mathbb{Z}\) 为整数；而一切满足 \(\pi_{z, e} \ne 0\) 的方程 \(e\) 均属于 \(E(J) \cup Z \cup O \cup S_z\)，其上 \(z'(\eta)_e \in \{0, 1\}\) 全为整数！因此 \(\pi_x^\top x' + \pi_z^\top z' \in \mathbb{Z}\)，**没有任何一个样本点落入开带 \((\pi_0, \pi_0 + 1)\)**，从而 \(w^* \in K(\pi, \pi_0)\)。\(\square\)
 
-### 推论 23.3（有界支撑分裂与 Lovász–Schrijver 矩阵割 \(N^{(r)}(Q_{\mathrm{eq}})\) 的真线性 \(\Omega(m)\) 轮下界）
-若每轮仅允许自由错误支撑不超过固定常数 \(K_0\) 的联合分裂（即 \(\|\pi_z\|_0 \le K_0\)，而赋值侧 \(\pi_x \in \mathbb{Z}^n\) 仍允许任意无界整数系数！特别地，当 \(K_0 = 1\) 时涵盖全部坐标 \(0\text{--}1\) 析取割，故完整支配 Lovász–Schrijver 提升投影闭包 \(N^{(r)}(Q_{\mathrm{eq}}^{(0)}(\Phi))\)），则在定理 23.2 的证明中无需进入情形 A，直接固定常数 \(T := K_0 + 1\)、\(\alpha_r \equiv 2 / s_{\max}\)，对一切
+### 推论 23.3　有界错误位支撑分裂与坐标析取 $N_0$ 的线性轮数下界
+若每轮仅允许错误位支撑不超过固定常数 $K_0\ge1$，即 $\|\pi_z\|_0\le K_0$，而赋值侧允许任意整数系数，则这一类分裂包含全部坐标析取。在定理 23.2 的证明中无需进入情形 A。固定 $T=K_0+1$，$\alpha_r=2/s_{\max}$，对一切
 \[
 0 \;\le\; r \;\le\; \left\lfloor \frac{s_{\max}}{2(K_0 + 5)} \right\rfloor \;=\; \Omega(m)
 \]
 均有 \(\big\{\tfrac{1}{2}\mathbf{1}_n\big\} \times [2/s_{\max}, 1 - 2/s_{\max}]^m \subseteq \operatorname{SC}_{\|\pi_z\|_0 \le K_0}^{(r)}\big(Q_{\mathrm{eq}}^{(0)}(\Phi)\big)\)，从而认证任何非常数下界（乃至 \(> 2m/s_{\max} = O(1)\)！）均严格需要 **\(\Omega(m)\) 轮**。
 
-> **清晰边界与后续开问题**：定理 23.2 与推论 23.3 把耦合模型 \(Q_{\mathrm{eq}}(\Phi)\) 在全空间无界系数分裂闭包下的轮数界锁定在 \(\Omega(\sqrt{m})\) 与 \(O(m)\) 之间（而有界支撑析取与 CG 均为紧的 \(\Theta(m)\)）。无界支撑整数向量 \(\pi_z \in \mathbb{Z}^m\) 究竟能否把 \(Q_{\mathrm{eq}}(\Phi)\) 的分裂秩压到 \(o(m)\)，还是精细控制正负杠杆后分裂秩亦为 \(\Theta(m)\)，是一个干净独立的凸几何问题。
+> **原问题的去向。** 对满足所述线性扩张、变量数 $O(m)$ 且整数最优值有固定正比例下界的实例，[134](134_linear_split_rank.md) 已给出任意系数、任意支撑分裂的线性轮数证明。尚待确定的是误差比例趋零时的轮数，以及能否在完整分裂下保留上述更宽的盒子。
 
 ---
 
 ## 4. 可复现实验核验清单（实验 22）
 
 全部源码位于 [`src/split_closure_bounds.py`](../src/split_closure_bounds.py) 与 [`experiments/exp22_split_closure_bounds.py`](../experiments/exp22_split_closure_bounds.py)，单元测试集成于 [`tests/test_exact_engine.py`](../tests/test_exact_engine.py)：
-- **\(U_4\)（\(m=7, L=4\)）第 1 轮分裂闭包尖锐相变**：有理分母精确分离器确认 \(z^* = (3/8)\mathbf{1}_7\) 被切掉，而 \(z^* = (2/5)\mathbf{1}_7 = \tfrac{2}{L+1}\mathbf{1}_7\) 与 \((1/2)\mathbf{1}_7\) 最大违约度精确等于 `0.000000`。
-- **\(Q_{\mathrm{eq}}^{(0)}\)（\(n=10, m=16, L=6, u^*=3\)）第 1 轮联合分裂审计**：\(1/6\) 被切掉，而 \(1/5,\, 1/4,\, 1/3\) 在联合 \((x, z)\) 分裂下全部零违约存活；\(\operatorname{PG}(3, 2)\) 纯局部模型 \(Q_{\mathrm{local}}^{(0)}\) 上 \(\big(\tfrac{1}{2}\mathbf{1}_{15}, \mathbf{0}_{35}\big)\) 零违约存活。
+- **七维 $U_4$。** 对角线首轮阈值为 $2/5$。$3/8$ 被五坐标和的取整割排除，$2/5$ 的任意方向分解见 [134](134_linear_split_rank.md#L96)。
+- **十点联合模型。** $1/6$ 可用一个坐标分裂排除。$1/5$ 的首轮存活、$53/254$ 的整数包阈值以及 $1/4,1/3$ 的插值见 [134](134_linear_split_rank.md#L101) 与[核验程序](../experiments/verify_note23.py)。原有界搜索结果只作实验记录。
 - **Heawood 6-笼对偶扩张超图偏置陪集分解**：60 组涵盖大范数对称微扰、小范数偶耦合与极小奇 SCC 偏置陪集抽样的联合分裂测试全部通过纯 `Fraction` 概率归一、全坐标期望恒等、100% 避开开带 \((\pi_0, \pi_0+1)\) 及局部奇偶面核验。

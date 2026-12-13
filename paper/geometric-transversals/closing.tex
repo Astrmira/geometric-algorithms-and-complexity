@@ -1,0 +1,25 @@
+\chapter*{What remains open}
+\phantomsection\addcontentsline{toc}{chapter}{What remains open}
+\chaptermark{What remains open}
+A range can be difficult to hit because it has few available witnesses. A family can also be difficult because the same witnesses must serve many incompatible traces. The distinction is visible at several scales. A single ellipse ratio allows a linear strong net, yet any fixed ratio interval of positive width permits a superlinear family in an arbitrarily small parameter neighborhood. A different constraint occurs for a fixed sample. In that case a construction that witnesses the pointwise maximum at each threshold may still use more independent samples than the problem allows.
+
+\section*{Prescribing the sample}
+For unrestricted balls in three dimensions, is there an absolute $\eta>0$ and a bounded number of $N$-point samples that suffice for every threshold? Does one sequence of rational sites with $O(\log N)$-bit prefixes suffice? Theorem~\ref{thm:four} treats dimension four. Corollary~\ref{cor:precision} rules out bounded lists under a support and precision restriction in dimension three. A proof for free three-dimensional samples would have to address the additional coordinate.
+
+For planar axis-parallel ellipses with a polynomial bit budget the bounds on $K_\eta$ on a polynomial window are between a small power of $\ln\ln N$ and a constant times $\ln N$. For dual rectangles the bounds agree after taking logarithms to first order. Can the weighted integral argument be strengthened to remove the remaining losses? What happens to the ellipse result for real coordinates of unrestricted precision?
+
+\section*{Prescribing the shape}
+For the full interval $[1/c,c]$ with $c>1$ allowed to depend on $R$, the companion proofs in \href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/e0649e8cf435e135702a1a3cb434b638c70e71705533064f16ec35e5d38ef83a/notes/129_uniform_ellipse_aspect_bound.md}{Note 129} and \href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/e0649e8cf435e135702a1a3cb434b638c70e71705533064f16ec35e5d38ef83a/notes/130_uniform_dual_ellipse_aspect_bound.md}{Note 130} give the respective primal and dual orders
+\[
+ \Theta\bigl(R[\alpha(R)+\min\{\ln R,\ln(1+\ln c)\}]\bigr),\qquad
+ \Theta\bigl(R[\ln(2+\alpha(R))+\min\{\ln R,\ln c\}]\bigr).
+\]
+How do these orders change when the allowed ratios form a finite subset of the interval? A related finite question asks which order-three Davenport--Schinzel sequences occur on envelopes of full cubic polynomials. The extremal construction settles the order without classifying realizable words.
+
+\section*{Counting the omitted points}
+Even for three-point traces of balls, the exact small values are incompletely determined above fifteen points. Theorem~\ref{thm:omissions} gives the correct power for fixed thresholds. It leaves the leading constants in the complement and their transition as $r$ grows. For supporting faces, can one improve the rate in Theorem~\ref{thm:tetra}? What are the lowest dimensions in which forbidding simplex facets allows transversal ratio arbitrarily close to one?
+
+\section*{Self-induced covering}
+Determine the exact Euclidean dimension-three source gap in $[33/14,4.90]$. A lower bound must prevent targets from serving as cheap replacements. An upper bound can use restrictions on the possible supports of a source cover beyond their halfspace description. A second problem is to prove a uniform decomposition at the planar undirected interfaces in Chapter~\ref{ch:hard}, or supply a different reduction or algorithm. The separately proved approximation ratio requires no such decomposition.
+
+The common feature of these questions is the set of choices that must remain fixed while other data vary. Each extremal value in this work refers to a specified order of these choices. Retaining that order is especially important when passing between a finite certificate, a uniform geometric construction and a decision problem.

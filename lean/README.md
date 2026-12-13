@@ -2,6 +2,10 @@
 
 工程分为两层。`EpsNets3D` 只使用 Lean 4.36.0 核心库，负责几何实现、有限概率、证书和整数参数。`analysis` 使用锁定版本的 Mathlib，负责实数、有限点集、自然对数和右侧下极限。两层的最终定理使用下表中的符号名。未列出的论断不因工程编译通过而自动获得形式化证明。
 
+## 几何总稿
+
+[总稿 Lean 对照和后续目标](analysis/checks/Transversals.md)逐章标出已证明的陈述、条件式和缺口。新增入口为 [Transversals.All](analysis/EpsNetsAnalysis/Transversals/All.lean)，对应[独立核验清单](analysis/checks/Transversals.lean)。总仓的检查脚本会重放这些证明，已发布分篇的导入清单维持原样。
+
 ## 运行
 
 在 Windows PowerShell 中运行 `./check.ps1`。脚本构建两层、运行证书契约检查并审核列出的定理。若清单缺项，或任何输出的定理依赖标准三项之外的公理（包括证明占位符），脚本会报错。首次运行需要联网取锁定的 Mathlib 及其依赖。只需有限证书且已选好相同版本的工具链时，在本目录运行 `lake build` 和 `lake env lean checks/Certificates.lean` 即可。

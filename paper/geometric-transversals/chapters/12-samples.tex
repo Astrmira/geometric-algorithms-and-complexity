@@ -1,0 +1,137 @@
+\section{How many samples are needed?}
+
+The following comparison applies to any nonempty class $\calA_N$ of samples of size $N$ with a specified range family. The class may restrict the location or precision of points. Let $I$ be a nonempty set of integer thresholds in $[1,N]$ and put
+\[
+       H(r)=\max_{P\in\calA_N}\tau_r(P),\qquad
+       U_I=\frac1N\sum_{r\in I}H(r),\qquad
+       V_I=\frac1N\max_{P\in\calA_N}\sum_{r\in I}\tau_r(P).
+\]
+All maxima exist because the objective values are bounded integers before normalization. In $U_I$ we choose the sample after learning $r$. In $V_I$ we choose it once. In both expressions the net itself may change with $r$.
+
+\subsection{A finite comparison}
+For $0<\eta<1$, let $K_\eta(I)$ be the least number of samples $P_1,\ldots,P_k$ in $\calA_N$ for which
+\[
+            \max_{1\le i\le k}\tau_r(P_i)\ \ge\ \eta H(r)
+            \qquad\text{for every } r\in I.
+\]
+\begin{lemma}\label{lem:compare} If $V_I>0$, then
+\[
+        \eta\,\frac{U_I}{V_I}\ \le\ K_\eta(I)\
+        \le\ 1+\left\lfloor\frac{\ln N}{\ln(1/\eta)}\right\rfloor .
+\]
+\end{lemma}\begin{proof}
+For any qualifying collection of $k$ samples,
+\[
+       \eta NU_I\ \le\ \sum_{r\in I}\max_i\tau_r(P_i)
+       \ \le\ \sum_{i=1}^k\sum_{r\in I}\tau_r(P_i)\ \le\ kNV_I.
+\]
+For the upper bound put $q=1/\eta$. Group the thresholds with positive $H(r)$ according to $q^j\le H(r)<q^{j+1}$. For each nonempty group take its largest threshold $s$ and a sample $P_s$ attaining $H(s)$. At any threshold $r$ of the same group, $r\le s$ implies
+\[
+                   \tau_r(P_s)\ge\tau_s(P_s)=H(s)\ge q^j>\eta H(r).
+\]
+Only $0\le j\le\lfloor\log_q N\rfloor$ can occur. Zero maxima impose no constraint.\end{proof}
+
+For example, with a million points and $\eta=1/2$, twenty samples suffice even if one asks for all one million thresholds. The proof groups thresholds by the number of points needed to hit the ranges. This works even when adjacent thresholds have very different maxima.
+
+\subsection{A useful refinement}
+One can ask how often the chosen samples succeed. Let $G\subseteq I$ be the set of thresholds where the best of $k$ samples reaches the prescribed fraction. Applying the same sum only over $G$ gives
+\[
+                 \sum_{r\in G}H(r)\ \le\ kNV_I/\eta .\tag{K}
+\]
+If $H(r)$ is comparable to $N\ln N/r$ throughout $I$, the natural weight of a threshold in this inequality is $1/r$. Thus the fraction of the interval covered should be measured on a logarithmic scale.
+
+\section{A separation at polynomial precision}
+Fix $C>0$ and $0<a<b<1$. Set $B=\lfloor N^C\rfloor$ and
+$I=[N^a,N^b]\cap\mathbb Z$. Use distinct rational sample points with at most $B$ bits for each numerator and denominator. Consider either of the following two settings.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\topsep}{0pt}
+\item Arbitrary points in the plane, tested by all axis-parallel open ellipses.
+\item Points on $2z=y^2$ in $\RR^3$, tested by all open balls in $\RR^3$.
+\end{itemize}
+Only the input coordinates have a bit bound. All geometric query parameters are free.
+
+\begin{corollary}\label{cor:precision}
+For either setting and each fixed $0<\eta<1$, there are constants $c_1,c_2>0$ depending only on $a,b,C,\eta$ such that, for all large $N$,
+\[
+ c_1(\ln\ln N)^{1/64}
+           \ \le\ K_\eta(I)\ \le\ c_2\ln N .
+\]
+More precisely, for any $k$ samples the set $G$ from (K) satisfies
+\[
+              \frac{\sum_{r\in G}1/r}{\sum_{r\in I}1/r}
+               =O_{a,b,C,\eta}\!\left(\frac{k}{(\ln\ln N)^{1/64}}\right).
+\]
+
+\end{corollary}\begin{proof}
+The pointwise estimate of Theorem~\ref{thm:bits} with $R=N/r$ gives
+\[
+  H(r)\asymp\min\{N,R(1+\ln\min\{R,B\})\}
+      \asymp_{a,b,C}\frac{N\ln N}{r}\qquad(r\in I).
+\]
+Indeed $B$ eventually exceeds any fixed multiple of $\ln N$, both $B$ and $R$ grow at least as a positive power of $N$, and $r\ge N^a$. Since $\sum_{r\in I}1/r\sim(b-a)\ln N$, we have $U_I\asymp_{a,b,C}(\ln N)^2$.
+
+On each nonconstant axis the ratio of the largest to the smallest positive coordinate difference is at most $2^{3B+1}$. This follows by clearing two denominators. The logarithm of each ratio is therefore bounded by $N^{C+1}$ for large $N$. Theorem~\ref{thm:integral} below gives the next estimate for ellipses and for the cylinder. On the cylinder the ball test is a sum of two univariate polynomials of degree at most four.
+\[
+ V_I\ \le\ \frac1N\max_{P\in\calA_N}\sum_{r=1}^N\tau_r(P)
+      =O_C\!\left(\frac{(\ln N)^2}{(\ln\ln N)^{1/64}}\right).
+\]
+Apply Lemma~\ref{lem:compare} for the bounds on $K_\eta(I)$ and (K) for the weighted fraction.\end{proof}
+
+\subsection{Changing the range of thresholds or the dimension}
+The lower endpoint $N^a$ matters. Theorem~\ref{thm:polylog} gives a single sample for each of the planar and three-dimensional families attaining the right order throughout $1\le r\le(\ln N)^A$ for any fixed $A\ge2$. This statement imposes no bit budget.
+
+For unit balls in $\RR^4$, Theorem~\ref{thm:four} supplies a single rational sequence whose first $N$ points give $\tau_r\ge c_0\min\{N,(N/r)(1+\ln(N/r))\}$ for every $r$. Its coordinates use $O(\log N)$ bits. The usual VC upper bound gives $K_\eta([1,N]\cap\mathbb Z)=1$ for some absolute $\eta>0$ and all large $N$ in this setting.
+
+\section{How many rectangle families suffice?}
+There is a stronger separation for the dual problem for axis-parallel rectangles. Here a sample consists of $N$ distinct rectangles. We select rectangles covering every point of depth at least $r$. No coordinate restrictions are needed. The proof builds on the parity construction of Pach and Tardos~\cite{PT13} and the weighted estimate of Note 98. Keep $I=[N^a,N^b]\cap\mathbb Z$ with $0<a<b<1$.
+
+\begin{proposition}\label{prop:rectangle} For each fixed $0<\eta<1$ and all sufficiently large $N$,
+\[
+      c_{a,b,\eta}\,\frac{\ln N}{(\ln\ln N)^2}\ \le\ K_\eta(I)\
+                            \le\ 1+\left\lfloor\frac{\ln N}{\ln(1/\eta)}\right\rfloor .
+\]
+In particular $\ln K_\eta(I)\sim\ln\ln N$. \end{proposition}\begin{proof} We give both geometric estimates for this example.
+
+\subsection{An individual threshold}
+Fix $r\in I$. Take a power $Q=2^d$ with $N/(4r)<Q\le N/(2r)$. On a $Q$ by $Q$ grid use all aligned dyadic blocks of width $2^i$ and height $2^{d-i}$ at level $i$, $0\le i\le d$. Index the blocks at each level from zero by column and row. Keep as labels the blocks whose two indices are even. Their number is $M=(d+3)Q/4$, since each end level contributes $Q/2$ and each intermediate level contributes $Q/4$.
+
+Given a proposed selection $S$ of labels, mark blocks on the full grid. In each group with the same pair of indices after rounding both down to even numbers, mark the blocks of opposite index parities if the even-even label belongs to $S$. Otherwise mark those of equal parities. The marked labels are exactly the unselected ones.
+
+At a transition from level $i$ to level $i+1$, the two inputs $(2u+e,v)$ and two outputs $(u,2v+f)$, $e,f\in\{0,1\}$, have one marked block on each side. Join those two blocks. The result is $Q/2$ paths. Along each path horizontal intervals grow and vertical intervals shrink by inclusion. The first column and last row determine a cell belonging to exactly the blocks of this path, one per level. Its center avoids $S$. These cell centers partition the unselected labels by incidence.
+
+\begin{center}
+\includegraphics[width=.86\linewidth]{dyadic-cells.pdf}
+\end{center}
+{\small\color{Slate}For $Q=4$, select $A,D$ (orange). The two black dots denote the same two cell centers at all three levels. One meets $C$ alone and the other meets $B,E$. Together they miss every selected label and account for all three unselected labels.\par}
+
+\subsection{Reaching the prescribed sample size}
+Uniformly for $r\in I$ we have $M=O((N/r)\ln N)=o(N)$. Replace each label by either $t=\lfloor N/M\rfloor$ or $t+1$ rectangles, using $N$ in total. Small perturbations make them distinct without changing any cell-center incidences. Project the selected rectangles to their labels. If fewer than $M/2$ labels are used, some missed cell center has depth greater than
+\[
+                tM/Q\ \ge\ N/(2Q)\ \ge\ r .
+\]
+Thus $H(r)\ge M/2\gtrsim_b (N/r)\ln N$. Summing over $I$ yields $U_I\gtrsim_{a,b}(\ln N)^2$.
+
+\section{The cost on one rectangle family}
+Discretize both axes at all endpoints, retaining each endpoint and one representative of every intervening or exterior gap. Each axis has at most $4N+1$ positions. Give each rectangle weight $w>0$, with total weight $W$. Let $T(s)$ be the least number of rectangles covering all grid positions of weight at least $s>0$, and put $J=\int_0^\infty T(s)\,ds$.
+
+\subsection{Intervals active from a given row onward}
+Suppose each vertical interval is a suffix of an order on $m$ rows. Sweep the rows. At any uncovered heavy position choose two active intervals through it extending farthest to the left and right. Their union covers every interval through that position now and in every later row. Charge all these intervals and discard them from future accounting. No subsequently uncovered position lies in any charged interval. This gives $T(s)\le2W/s$ on every subfamily.
+
+At each activation row compress the new intervals. Repeatedly cover the leftmost uncovered position of their union by an interval extending farthest right. The resulting intervals overlap at most twice, and each original interval is covered by at most two representatives. Indeed, take the first chosen interval meeting its left end. If a tail remains, the next greedy choice reaches the original right end. Also, a third simultaneous overlap would contradict the farthest-right choice of the middle interval. Transfer the full original weight to each of its one or two representatives. Depth can only increase. The new weights $w'$ sum to at most $2W$, with at most $2m$ representatives through each position.
+
+Select all representatives of weight at least $s$, ignore weights below $s/(4m)$ and use the sweep at $s/2$ on the rest. The ignored mass per position is at most $s/2$. Consequently
+\[
+ T(s)\le\sum_{w'}\left(\mathbf{1}_{s\le w'}+
+        \frac{4w'}{s}\mathbf{1}_{w'<s\le4mw'}\right),
+ \qquad J\le 2W(1+4\ln(4m)).
+\]
+
+\subsection{Arbitrary vertical intervals}
+For at most $2^p$ rows, $p$ a power of two, we claim $J\le W D(p)$ with $D(p)=128p(1+\log_2 p)^2$. The case $p=1$ follows by treating the two rows separately. Partition into at most $2^{p/2}$ consecutive blocks of at most $2^{p/2}$ rows. Recurse within blocks on intervals contained in one block and on the compressed row order for the whole blocks strictly between the two end blocks of each crossing interval. Total recursive weight is at most $W$. The two end pieces are suffixes or prefixes with total weight at most $2W$. Each piece keeps the full weight of its parent and we select the parent whenever a piece is used.
+
+At any position at most two recursive groups and two end groups contribute. Apply thresholds $\theta s/2$ and $(1-\theta)s/2$ respectively. Integration, the suffix estimate and minimization over $0<\theta<1$ give
+\[
+  J/W\le \inf_\theta\left(\frac{2D(p/2)}{\theta}+\frac{128p}{1-\theta}\right)
+       =\big(\sqrt{2D(p/2)}+\sqrt{128p}\big)^2=D(p).
+\]
+With unit weights $J=\sum_{r=1}^N\tau_r$. Taking $p=O(\ln N)$ gives $V_I=O(\ln N(\ln\ln N)^2)$. Lemma~\ref{lem:compare} and the routing construction prove Proposition~\ref{prop:rectangle}.\end{proof}

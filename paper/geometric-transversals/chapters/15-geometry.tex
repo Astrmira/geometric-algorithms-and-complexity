@@ -1,0 +1,377 @@
+Let $(M, d_M)$ be a metric space and $V \subset M$ a finite point set. A directed graph $G = (V, E)$ is \emph{strictly navigable} if for every pair of distinct points $s, t \in V$, there exists an out-neighbor $u \in N^+(s)$ such that $d_M(u, t) < d_M(s, t)$. Greedy routing from $s$ toward $t$ repeatedly steps to the neighbor minimizing distance to $t$. Strict navigability is the exact necessary and sufficient condition for greedy routing to terminate at $t$ from every starting vertex $s$.
+
+Minimizing the total edge count $|E|$ decomposes into $|V|$ completely independent local optimization problems, one per source $s \in V$: find a minimum-cardinality subset $S \subseteq V \setminus \{s\}$ such that every $t \in V \setminus \{s\}$ is strictly covered by some $u \in S$ (allowing $u = t$ since $d_M(t,t)=0 < d_M(s,t)$).
+
+\begin{definition}[Single-Source Self-Induced Halfspace Cover and Exact Gaps]
+In Euclidean space $\R^d$ with source translated to the origin $s = 0$ and finite $V \subset \R^d \setminus \{0\}$, point $u \in V$ \emph{strictly covers} $t \in V$ (written $u \to t$) if and only if
+\begin{equation}\label{eq:euclid-pred}
+  \|u - t\|_2^2 < \|t\|_2^2 \;\iff\; 2\langle u, t \rangle > \|u\|_2^2.
+\end{equation}
+Denote by $\OPT_0(V)$ the minimum size of $S \subseteq V$ covering all $t \in V$, and by $\LP_0(V) = \SA_1(V)$, $\SA_2(V)$, and $\SDP_1(V)$ the optimal values of the standard set-cover LP, complete level-$2$ Sherali--Adams LP, and level-$1$ Lasserre SDP ($\SA_2$ plus the moment-matrix constraint $M_1(x,Y) = \bigl(\begin{smallmatrix} 1 & x^\top \\ x & Y \end{smallmatrix}\bigr) \succeq 0$). Define the supremum integrality gaps by
+\[
+  g_1(\R^d) := \sup_{V \subset \R^d \setminus \{0\}} \frac{\OPT_0(V)}{\LP_0(V)},
+  \qquad
+  g_{\SDP_1}(\R^d) := \sup_{V \subset \R^d \setminus \{0\}} \frac{\OPT_0(V)}{\SDP_1(V)},
+\]
+and analogously $g_1(\Hy^d)$ in $d$-dimensional hyperbolic space $\Hy^d$ with source $s = (1,0,\dots,0)$.
+\end{definition}
+\section{Universal Euclidean Finiteness via Kissing Numbers}
+
+\begin{theorem}[Kissing-Number Finiteness Law]\label{thm:kissing}
+For every fixed dimension $d \ge 1$ and every finite $V \subset \R^d \setminus \{0\}$,
+\[
+  \OPT_0(V) \;\le\; \tau(d), \qquad\text{and hence}\qquad g_1(\R^d) \;\le\; \tau(d) \;<\; \infty,
+\]
+where $\tau(d)$ is the $d$-dimensional kissing number ($\tau(2)=6$, $\tau(3)=12$, $\tau(4)=24$, $\tau(5) \le 43$, $\tau(6) \le 76$~\cite{Tomar}, improving earlier bounds and numerical estimates~\cite{MV10,MdOF18}, $\tau(d) \le 2^{0.401d+o(d)}$). Moreover, equality $\OPT_0(V) = 6$ in $\R^2$ requires the minimum-norm layer of $V$ to contain a regular hexagon centered at the origin.
+\end{theorem}
+
+\begin{proof}
+Construct $S = \{v_1,\dots,v_t\} \subseteq V$ greedily by repeatedly picking a remaining uncovered point of minimum Euclidean norm. For any $1 \le i < j \le t$, we have $\|v_i\| \le \|v_j\|$ and $v_i \not\to v_j$, so by~\eqref{eq:euclid-pred}:
+\[
+  2\langle v_i, v_j \rangle \le \|v_i\|^2 \implies \cos\angle(v_i, v_j) \le \frac{\|v_i\|}{2\|v_j\|} \le \frac{1}{2} \implies \angle(v_i, v_j) \ge 60^\circ.
+\]
+Thus the unit vectors $v_i / \|v_i\| \in \Sph^{d-1}$ have pairwise angular separation at least $60^\circ$, so $t \le \tau(d)$. Since $V \neq \emptyset$ implies $\LP_0(V) \ge 1$, we obtain $\OPT_0(V)/\LP_0(V) \le \OPT_0(V) \le \tau(d)$. In $d=2$, equality $t=6$ forces all adjacent angles to equal $60^\circ$ and hence $\|v_1\| = \dots = \|v_6\|$.
+\end{proof}
+
+\section{Exact Constant on the Unit Circle: $g_1(\Sph^1) = 4/3$}
+
+\begin{theorem}[Exact Single-Circle Constant]\label{thm:s1}
+For finite point sets $V \subset \Sph^1$ (radial aspect ratio $\rho = 1$),
+\[
+  g_1(\Sph^1) \;=\; \sup_{V \subset \Sph^1} \frac{\OPT_0(V)}{\LP_0(V)} \;=\; \frac{4}{3},
+\]
+with strict inequality $\OPT_0(V)/\LP_0(V) < 4/3$ for every finite $V$. If $\OPT_0(V) = 3$ is fixed, the exact attainable maximum is $9/7$, attained by the regular heptagon. Its covering sets consist of three consecutive vertices. Three of them cover the circle sample, while the uniform fractional solution and its dual have cost $7/3$.
+\end{theorem}
+
+\begin{proof}
+Scale arc length on $\Sph^1$ to $6$, identifying $\Sph^1 \cong C = \R/6\Z$. Then $u \to t \iff d_C(u,t) < 1$ (angle $< 60^\circ$), a symmetric open-arc domination problem. Let $k = \OPT_0(V) \in \{1,\dots,6\}$.
+
+\emph{Lower bound.} For $r \ge 1$, take the regular $(6r+4)$-gon $V_r \subset C$. Neighbor spacing is $\frac{6}{6r+4}$, and $r \cdot \frac{6}{6r+4} < 1 < (r+1)\cdot \frac{6}{6r+4}$, so each vertex covers exactly $2r+1$ vertices. Since $3(2r+1) = 6r+3 < 6r+4$, $\OPT_0(V_r) = 4$, while symmetry gives $\LP_0(V_r) = \frac{6r+4}{2r+1}$. Hence $\frac{\OPT_0(V_r)}{\LP_0(V_r)} = \frac{4(2r+1)}{6r+4} = \frac{4}{3} - \frac{4}{3(6r+4)} \to \frac{4}{3}$. (At $r=6$, the regular $40$-gon already yields $13/10 = 1.300 > 9/7$.)
+
+\emph{Upper bound.} For $k=1$, the ratio is $1$. For $k=2$, we claim $\LP_0(V) = 2$: otherwise every pair $a,b \in V$ shares a coverer, so $d_C(a,b) < 2$. If $V$ lies inside a closed arc $[a,b]$ of length $<2$, any common coverer of $\{a,b\}$ lies in $(b-1, a+1)$ and covers all of $[a,b]$ ($k=1$, contradiction); otherwise three points $a<b<c$ split $C$ into three arcs $g_1+g_2+g_3=6$ each $\le 4$, and $d_C<2$ forces $g_i < 2$ for all $i$, contradicting $g_1+g_2+g_3=6$.
+
+For $k \ge 3$, define the counterclockwise greedy jump map $J : V \to V$ by $u(t) := \max(V \cap [t, t+1))$ and $J(t) := \min(V \cap [u(t)+1, \infty))$. Since $V$ is finite, $J$ has a directed cycle $Z \subseteq V$ of length $L \ge 2$. Because $t \mapsto u(t)$ and $t \mapsto J(t)$ weakly preserve cyclic order, $J|_Z$ is a cyclic shift: ordering $Z$ counterclockwise as $y_0 < y_1 < \dots < y_{L-1} < y_L = y_0 + 6$ on the universal cover $\R$, there is a unique stride $s \in \{1,\dots,L-1\}$ with $\gcd(s,L)=1$ and $J(y_i) = y_{i+s}$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \emph{Dual lower bound $\LP_0(V) \ge L/s$:} For any $w \in V$, its coverage arc $A_w = (w-1, w+1)$ has length $2 < 6$, so $A_w \cap Z = \{y_i, y_{i+1}, \dots, y_{i+m-1}\}$ is a contiguous block starting at $y_i$. Whether $w \in [y_i, y_i+1)$ (where $w \le u(y_i)$ by maximality) or $w \in (y_i-1, y_i)$ (where $w < y_i \le u(y_i)$), we have $w+1 \le u(y_i)+1 \le J(y_i) = y_{i+s}$, and $y_{i+s}$ cannot wrap around into $(w-1,w)$ since $y_i$ is the counterclockwise start of $A_w \cap Z$. Thus $|A_w \cap Z| \le s$. Setting dual weights $y_z = 1/s$ for $z \in Z$ yields $\LP_0(V) \ge L/s$.
+  \item \emph{Primal upper bound $k \le \lceil L/s \rceil$:} Let $t = \lceil L/s \rceil$. Since $ts \ge L$, $y_{ts} \ge y_L = y_0 + 6$, and each $u(y_{js})$ covers $[y_{js}, y_{(j+1)s}) \cap V$; hence $\{u(y_0), u(y_s), \dots, u(y_{(t-1)s})\}$ covers all of $V$.
+\end{itemize}
+Consequently:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $k \ge 4$: $k \le \lceil L/s \rceil \implies L/s > k-1 \implies k/\LP_0(V) < \frac{k}{k-1} \le \frac{4}{3}$.
+  \item If $k = 3$: $s=1 \implies L \ge 3$ (gap $1$); $s=2 \implies L \ge 5$ (gap $\le 6/5$); for $s \ge 3$, every $i$ has $y_{i+s-1} < u(y_i)+1 < y_i + 2$. Summing over $i=0,\dots,L-1$ gives $6(s-1) < 2L \implies L \ge 3s-2 \implies \LP_0(V) \ge 3 - \frac{2}{s} \ge \frac{7}{3}$, hence $3/\LP_0(V) \le 9/7 < 4/3$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Discontinuous Phase Transition at $\rho = 1^+$ and Exact Constant $g_1(\R^2) = 2$}
+
+\begin{theorem}[Thin-Annulus Hyperbola Family Breaking $\SA_1$, $\SA_2$, and $\SDP_1$]\label{thm:hyperbola-2d}
+For every $\rho > 1$ and every integer $m \ge 2$, there exists a rational $2m$-point set $\mathcal{H}_m \subset \Q^2 \setminus \{0\}$ with radial aspect ratio $\max_{v}\|v\| / \min_v \|v\| \le \rho$ satisfying
+\[
+  \OPT_0(\mathcal{H}_m) = 2,
+  \qquad
+  \LP_0(\mathcal{H}_m) = \frac{m+1}{m},
+  \qquad
+  \SA_2(\mathcal{H}_m) = \SDP_1(\mathcal{H}_m) = \frac{2m(m^2-2)}{2m^3-4m^2+3m-2}.
+\]
+In particular, $g_1(2;\rho) \ge 2$ and $g_{\SDP_1}(2;\rho) \ge 2$ for every $\rho > 1$.
+\end{theorem}
+
+\begin{proof}
+In polar-inversion coordinates $\tilde{u} = u / \|u\|^2$, predicate~\eqref{eq:euclid-pred} reads $\langle \tilde{u}, t \rangle > 1/2$. Pick $m$ strictly increasing rationals $a_1 < \dots < a_m$ just above the critical threshold $a^* := \sqrt{2+\sqrt{3}} \approx 1.93185$ (with $a_m - a_1$ sufficiently small). Define $\tilde{u}_j = (a_j, a_j^{-1})$, $u_j = \tilde{u}_j / \|\tilde{u}_j\|^2$, and target normals along the tangents $\frac{x}{a_i} + a_i y = 2$:
+\[
+  t_i := \frac{1}{4 + 2\varepsilon}\left(\frac{1}{a_i},\; a_i\right),
+  \qquad
+  0<\varepsilon < \min_{i\ne j}\frac{(a_j - a_i)^2}{a_i a_j}.
+\]
+Choose the common limiting value $a>a^*$ with $4<a^2+a^{-2}<4\rho$. Choose the distinct rationals near $a$ and then take the common rational $\varepsilon$ small enough to retain the strict comparisons and the radius bound. Direct substitution gives
+(i) $\langle \tilde{u}_j, t_i \rangle = \frac{2 + (a_j-a_i)^2/(a_i a_j)}{4+2\varepsilon}$, which is $> 1/2$ iff $j \neq i$;
+(ii) all $u_j$ mutually cover each other and all $t_i$ mutually cover each other (angle $\to 0^\circ$, norm ratio $\to 1$);
+(iii) $t_i \not\to u_j \iff 2\langle t_i, u_j \rangle \le \|t_i\|^2$, which as $a_m \to a_1 = a$ reduces to $(a^2+a^{-2})^2 > 16 \iff a > \sqrt{2+\sqrt{3}} = a^*$.
+As $a_1 \to (a^*)^+$, $\|u_j\| = (a^2+a^{-2})^{-1/2} \to 1/2$ and $\|t_i\| = \frac{1}{4}(a^2+a^{-2})^{1/2} \to 1/2$, so the radial aspect ratio approaches $1^+$ (verified in pure $\Z^2$ at $m=20$ with $\rho = 1.000922$ and gap $40/21 = 1.9048$).
+
+No single point covers $\mathcal H_m$, and any two distinct $u_i$ suffice. Let $X$ and $Z$ denote the sums of the first moments over the $u_i$ and $t_i$, respectively. The demands are the set $U$ of all $u_i$, repeated $m$ times, and $E_j=(U\setminus\{u_j\})\cup T$, with $T$ the set of all $t_i$. Thus $X\ge 1$ and $m(X+Z)-X\ge m$. Assigning $1/m$ to each $u_i$ and $1/m^2$ to each $t_i$ attains this LP bound.
+
+For the lifted models keep every variable, including those with identical incidence columns. Write $A=\sum_{i,j}Y_{u_i u_j}$ including the diagonal, $B=\sum_{i,j}Y_{u_i t_j}$, and $D=2m^3-4m^2+3m-2$. Summing the constraints for $U$ multiplied by $1-x_{u_i}$ and by $1-x_{t_i}$ gives the first two inequalities below. Multiplying $E_i$ by $x_{u_i}$ and $E_j$ by $1-x_{u_i}$ for all $j\ne i$ gives the other two.
+\[
+\begin{aligned}
+ (m+1)X-A-m&\ge0,\\
+ mX-B+Z-m&\ge0,\\
+ A+B-2X&\ge0,\\
+ m(m-1)(X+Z-1)-(m-2)A-X-(m-1)B&\ge0.
+\end{aligned}
+\]
+The multipliers $3m-4,m-2,m(2m-3),2(m-1)$ give $D(X+Z)\ge2m(m^2-2)$.
+
+For equality take first moments and diagonal entries $p=m(2m-3)/D$ on $U$ and $q=(3m-4)/D$ on $T$. Every off-diagonal entry within a group is $a=(m-2)/D$, and every cross entry is $b=(m^2-2)/(mD)$. The box conditions follow from $0\le p,q\le1$, $\max(0,2p-1,2q-1)\le a\le\min(p,q)$ and $\max(0,p+q-1)\le b\le\min(p,q)$. Substitution gives
+\[
+\begin{aligned}
+ (m-1)(p-a)&=1-p,& m(p-b)&=1-q,& mb&\ge q,\\
+ (m-1)a+mb&=p,& (m-2)(p-a)+m(q-b)&=1-p,\\
+ (m-1)(p-b)+(m-1)(q-a)&\ge1-q.
+\end{aligned}
+\]
+These suffice for all lifted demands by the two possible group memberships and the exclusion of $u_j$ from $E_j$.
+
+For a vector $z$ with sums $s,t$ in the two groups, the nonnegative transverse coefficients are $p-a,q-a$. Bounding the sum of squares in each group by the square of its sum divided by $m$ from below gives
+\[
+ m z^\top(Y-xx^\top)z\ \ge\
+ \frac{2(m-2)}{D^2}\left(\big((m-1)^2s+(m^2-m-1)t\big)^2+Dt^2\right)\ge0 .
+\]
+Thus the first moment matrix is positive semidefinite. Identifying all variables in $T$ as one choice before lifting would instead give the complete $m$-uniform cover on $m+1$ choices, whose value exceeds this one by $m(m-1)(m-2)/((m^2-m+1)D)$ for $m>2$. Both unaggregated relaxation values tend to one.
+\end{proof}
+
+\begin{theorem}[Self-Contained 2D Open-Halfplane Hitting-Set Upper Bound]\label{thm:r2-upper}
+Let $P \subset \R^2$ be a finite point set with strictly positive weights $x : P \to \R_{>0}$ of total weight $W = \sum_{p \in P} x_p$. Let $\mathcal{H}$ be a finite family of open halfplanes such that $x(H \cap P) \ge 1$ for every $H \in \mathcal{H}$, and let $k = \OPT(P,\mathcal{H})$ be the minimum hitting set size. Then $k / W \le 2$ (with strict inequality $k < 2W$ whenever $k \neq 3$). In particular, $g_1(\R^2) \le 2$.
+\end{theorem}
+
+\begin{proof}
+For $k=1$, $W \ge 1$. For $k=2$, $W > 1$ (since $W \le 1$ forces every $H$ to contain all of $P$, giving $k \le 1$), so $2/W < 2$.
+
+\emph{Case $k=3$ (Empty-Triangle Lemma).} Suppose for contradiction that $W < 3/2$ and $k \ge 3$, and set $\delta := W - 1 \in (0, 1/2)$, so $3\delta < W$. For each $u \in \Sph^1$, let $h(u) := \inf\{c \in \R : x(\{z \in P : \langle z, u \rangle < c\}) \ge 1\}$ and $U(u) := \{z : \langle z, u \rangle > h(u)\}$; then $x(U(u)) \le \delta$. For any three directions $u_1, u_2, u_3$, $x(\bigcup_{i=1}^3 U(u_i)) \le 3\delta < W$, so $\bigcap_{i=1}^3 \{z : \langle z, u_i \rangle \le h(u_i)\}$ intersects $P$. By Helly's theorem in $\R^2$, the compact core $Q := \bigcap_{u \in \Sph^1} \{z : \langle z, u \rangle \le h(u)\}$ is nonempty. Pick $o \in Q$; then $o \in H$ for every $H \in \mathcal{H}$ and $o \in \conv(P)$. If $o \in P$ ($k=1$) or $o \in \overline{ab}$ for $a,b \in P$ ($k \le 2$ by convexity of $H^c$), contradiction. Otherwise, by Carath\'eodory's theorem, choose a triangle $\triangle(a,b,c)$ with vertices in $P$ containing $o$ of \emph{minimum area}. No other $p \in P$ can lie in $\triangle(a,b,c)$ (else $o$ lies on a segment from $p$ or inside a strictly smaller subtriangle). Since $k \ge 3$, there exist $H_1, H_2, H_3 \in \mathcal{H}$ missing $\{a,b\}, \{b,c\}, \{c,a\}$, respectively. Their closed complements $C_i := H_i^c$ satisfy $x(C_i) \le \delta$, $o \notin C_i$, and cover the three edges $\overline{ab}, \overline{bc}, \overline{ca}$. Any $p \in P$ lies outside $\intset(\triangle abc)$, so the ray from $o$ through $p$ hits an edge $m \in \partial\triangle abc \subseteq C_i$ before (or at) $p$; since $o \notin C_i$ and $C_i$ is a halfplane, $p \in C_i$. Thus $P \subseteq C_1 \cup C_2 \cup C_3$, yielding $W \le 3\delta = 3W - 3 < W$, contradiction.
+
+\emph{Case $k \ge 4$ (Max-Area Radon-4 + Diagonal-Separation Lemma).} Among all minimum hitting sets $S \subseteq P$ of size $k$, choose one maximizing $\Area(\conv(S))$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item $S$ is in strict convex position (if $s_i \in \conv(S \setminus \{s_i\})$, any open halfplane hitting $s_i$ hits $S \setminus \{s_i\}$, contradicting minimality), so $\Area(\conv(S)) > 0$.
+  \item By minimality, each $s_i \in S$ has a witness $H_i \in \mathcal{H}$ with $H_i \cap S = \{s_i\}$ and $x(H_i \cap P) \ge 1$.
+  \item \emph{Claim: No $p \in P$ belongs to three distinct witnesses $H_i, H_j, H_\ell$.} Suppose $p \in H_i \cap H_j \cap H_\ell$. Apply Radon's theorem to $\{p, s_i, s_j, s_\ell\}$:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \emph{$(2,2)$ partition} (e.g.\ $\overline{ps_i} \cap \overline{s_j s_\ell} \neq \emptyset$): impossible since $\overline{ps_i} \subseteq H_i$ while $\overline{s_j s_\ell} \subseteq H_i^c$.
+    \item \emph{Vertex inside} (w.l.o.g.\ $s_i \in \triangle(p, s_j, s_\ell)$): every $H \in \mathcal{H}$ with $H \cap S = \{s_i\}$ must contain $p$, so $S' := (S \setminus \{s_i\}) \cup \{p\}$ is a size-$k$ hitting set. Since $s_i$ is an extreme vertex of $\conv(S)$ and $p \neq s_i$, we have $p \notin \conv(S)$ and $\conv(S) \subsetneq \conv(S')$, strictly increasing $\Area(\conv(S))$, contradiction!
+    \item \emph{$p$ inside $\triangle(s_i, s_j, s_\ell)$}: since $k \ge 4$, pick a fourth vertex $s_m \in S \setminus \{s_i, s_j, s_\ell\}$ and relabel $(s_i, s_m, s_j, s_\ell)$ in cyclic order around $\partial\conv(S)$. The diagonal $\overline{s_m s_\ell}$ splits $\triangle(s_i, s_j, s_\ell)$ along $\overline{q s_\ell}$ ($q = \overline{s_m s_\ell} \cap \overline{s_i s_j}$) into an $s_i$-side and an $s_j$-side. If $p$ is on the $s_i$-side, $\overline{p s_j}$ intersects $\overline{s_m s_\ell} \subseteq H_j^c$, contradicting $p, s_j \in H_j$; symmetrically, the $s_j$-side contradicts $H_i$.
+  \end{itemize}
+\end{enumerate}
+Double counting across $H_1, \dots, H_k$ (each $s \in S$ belongs to exactly $1$ witness, each $p \in P \setminus S$ to at most $2$) gives
+\[
+  k \;\le\; \sum_{i=1}^k x(H_i \cap P) \;\le\; \sum_{s \in S} x_s + 2 \sum_{p \in P \setminus S} x_p \;=\; 2W - \sum_{s \in S} x_s \;<\; 2W.
+\]
+Applying this to $P = \{\tilde{u} : u \in \supp(x^*)\}$ with $\mathcal{H} = \{\tilde{H}^+(t) : t \in V\}$ yields $g_1(\R^2) \le 2$.
+\end{proof}
+
+\section{Hyperbolic Plane $\Hy^2$: Exact Polynomial-Time Solvability and $g_1(\Hy^2) = 2$}
+
+\begin{theorem}[$\Hy^2$ Directed Navigable Graphs $\in \mathsf{P}$ and Exact Gap $2$]\label{thm:h2}
+In the hyperbolic plane $\Hy^2 = \{(x_0,x_1,x_2) \in \R^{1,2} : x_0^2 - x_1^2 - x_2^2 = 1,\, x_0 > 0\}$ with $\cosh d_{\Hy^2}(x,y) = x_0 y_0 - x_1 y_1 - x_2 y_2$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item Minimum-Edge Directed Strictly Navigable Graphs on $n$ points in $\Hy^2$ can be solved \emph{exactly} in $\tilde{O}(n^{7/3})$ time (hence $\in \mathsf{P}$).
+  \item Although $\OPT_s^{\Hy^2}(V)$ is unbounded ($\Omega(n)$), the exact LP integrality gap is $g_1(\Hy^2) = 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\cosh$ is strictly increasing on $[0,\infty)$ and $t_0 \ge 1 > 0$, writing Klein disk coordinates $T = (t_1/t_0, t_2/t_0) \in \mathbb{D}^2$:
+\begin{equation}\label{eq:h2-klein}\begin{aligned}
+  d_{\Hy^2}(u,t) < d_{\Hy^2}(s,t)
+  &\iff u_0 t_0 - u_1 t_1 - u_2 t_2 < s_0 t_0 - s_1 t_1 - s_2 t_2
+  \\ &\iff (u_1 - s_1) T_1 + (u_2 - s_2) T_2 > u_0 - s_0.\end{aligned}
+\end{equation}
+For each fixed source $s$, this is an exact 2D open-halfplane set cover instance. By Wang and Xue~\cite{WX24}, the running time for one source is
+\[ O(n^{4/3}\log^{5/3}n\log^{O(1)}\log n).\]
+This gives $\tilde{O}(n^{7/3})$ total time. For any source $s$, write $S=\mathbf s/s_0$ and $[u,s]=u_0s_0-\langle\mathbf u,\mathbf s\rangle$. For $u\ne s$ we have $[u,s]>1$ by Cauchy--Schwarz and the hyperboloid equation. The comparison is equivalent to
+\[
+ \left\langle \frac{s_0(\mathbf u-\mathbf s)}{[u,s]-1},T-S\right\rangle>1 .
+\]
+Thus Theorem~\ref{thm:r2-upper} (which holds for all $k \ge 1$) yields $g_1(\Hy^2) \le 2$; the common scaling in~\eqref{eq:hyp-quad} applied to $\mathcal H_m$ gives $g_1(\Hy^2) \ge g_1(\R^2) = 2$.
+To attain local optimum $n$, start with $n$ distinct unit directions on the ideal circle. For one direction $p$ the left side of~\eqref{eq:hyp-quad} minus the right side, evaluated against a distinct direction $p'$, is $-\|p-p'\|^2<0$. Move the points slightly inward and perturb to rational coordinates. Only self-comparisons succeed.
+\end{proof}
+
+\section{Rational moment curves and $g_1(\R^{2r}) \ge r+1$}
+
+\begin{theorem}[Linear-dimensional rational moment construction]\label{thm:moment}
+For every integer $r\ge1$ and every $m\ge 2r$, put $k=m-r+1$. There is a rational set $\mathcal H_{r,m}\subset \Q^{2r}\setminus\{0\}$ with all comparisons strict and
+\[
+  \OPT_0=r+1,\qquad \LP_0=\frac{m+1}{k},\qquad
+  \frac{\OPT_0}{\LP_0}=\frac{(r+1)k}{m+1}.
+\]
+For $r\ge2$ and $m\ge 2r+1$, and also for $(r,m)=(2,4)$, the unaggregated relaxations satisfy
+\[
+  \SA_2=\SDP_1=\frac{k(m+1)}{k^2-k+1}.
+\]
+In particular, for $r=2$ this gives $(m-1)(m+1)/(m^2-3m+3)$ for every $m\ge4$.
+Consequently both $g_1(\R^{2r})$ and $g_{\SDP_1}(\R^{2r})$ are at least $r+1$, using Theorem~\ref{thm:hyperbola-2d} for the second assertion when $r=1$.
+\end{theorem}
+
+\begin{proof}
+Index the $m$ core points by $j=0,\ldots,m-1$. For each nonempty set $I$ of indices with $q=|I|\le r$ introduce a target in layer $q$.
+The desired table has all core-to-core incidences and no target-to-core incidences. Core $j$ hits target $I$ precisely when $j\notin I$. A target hits precisely the targets of its own layer.
+
+\paragraph{Realization.}
+Write $D=2r$, $c=(4,1,\ldots,1)$ and take a common positive rational $\delta$. Set
+\[
+  b_j=c+\big((\delta j)^\ell\big)_{\ell=1}^D,\quad
+  u_j=b_j/\|b_j\|^2,\qquad
+  P_I(s)=\prod_{i\in I}(s-i)^2=\sum_{\ell=0}^{2q}a_\ell s^\ell .
+\]
+Let $(v_I)_\ell=a_\ell\delta^{2q-\ell}$ for $1\le\ell\le 2q$ and zero for larger $\ell$. Put
+\[
+  B_I=\langle c,v_I\rangle-\delta^{2q}(a_0-1/2),
+  \qquad t_I=v_I/(2B_I).
+\]
+At $\delta=0$ the vector $v_I$ is $e_{2q}$ and $B_I=1$. Thus the limiting targets are $e_{2q}/2$ and the limiting core is $c/\|c\|^2$. All comparisons except core-to-target are strict with the desired signs at the limit. In particular $2\langle e_{2q}/2,c/\|c\|^2\rangle=1/\|c\|^2<1/4$.
+For the remaining comparisons we have the exact identity
+\[
+  2\langle b_j,t_I\rangle-1=\delta^{2q}(P_I(j)-1/2)/B_I.
+\]
+The integer $P_I(j)$ is zero on $I$ and at least one elsewhere. Finiteness and continuity now give every claimed strict comparison for all sufficiently small $\delta>0$. One may halve $\delta$ until the denominators and all signs pass the rational tests. Different indices have different rows or columns, so all points are distinct.
+
+\paragraph{Integral and fractional costs.}
+A cover must contain at least one core point. If it contains $a$ core points with $1\le a\le r$, then for every $q=a,\ldots,r$ some $q$-set contains all their indices. Its target forces a selection from layer $q$. This costs at least $r+1$ in total, and any $r+1$ core points suffice.
+Let $X$ be the total core weight and $Z_q$ the total weight in layer $q$, with $Z_0=0$. Averaging over the top two layers gives
+\[
+  m(1-Z_r)\le(k-1)X,\qquad m(1-Z_{r-1})\le kX,
+\]
+where for $r=1$ the second inequality follows from $X\ge1$. Multiply by $k$ and $r$, respectively, add, and use $r\le k$ and $k+r=m+1$.
+The cost is at least $(m+1)/k$. Weight $1/k$ at all core points and at a single top target attains this bound.
+
+\paragraph{Two lifted bounds.}
+Write $Y$ for the second moments, $A=\sum_{i\ne j}Y_{ij}$ for the sum over ordered distinct core pairs and $C_q$ for the sum over core--layer-$q$ pairs, with the core index first. For $n=m-q\ge1$, fix a core index $i$. Average the lifted constraints with multiplier $x_i$ over the $n$-sets of hitting core indices omitting $i$, and those with multiplier $1-x_i$ over the $n$-sets containing $i$. Summing over $i$ gives
+\begin{align*}
+ (m-1)(X-C_q)&\le nA,\\
+ (m-1)\big(m-X-mZ_q+C_q\big)&\le(n-1)\big((m-1)X-A\big).
+\end{align*}
+Also $C_q\ge Z_q$ by lifting the core demand by each variable of layer $q$ and adding. It follows that
+\begin{align*}
+ P_n&= A-(m-1)\big(m(1-Z_q)-(n-1)X\big)\ge0,\\
+ Q_n&= -(n-1)A-(m-1)\big(m(1-Z_q)-nX+Z_q\big)\ge0 .
+\end{align*}
+Put $L=k^2-k+1$, $\beta=(k-1)(m+1)-L=(k-1)r-1$ and $E=mk(2k-m-3)+3m+1$. All are nonnegative in the stated range, including $E=1$ at $(2,4)$. Expanding gives
+\begin{align*}
+ &(m-1)m\big[L(X+Z_r+Z_{r-1})-k(m+1)\big]\\
+ &\qquad=L P_{k-1}+(m+1)Q_k+\beta P_k+(m-1)E Z_{r-1}.
+\end{align*}
+This proves the lower bound without identifying any two variables. For the upper bound keep the $m$ core variables and one top target active. Each demand has at least $k$ active variables and $m+1\le L$. Give the active variables marginal $k/L$, diagonal moment $k/L$ and off-diagonal moment $1/L$. These are the positive semidefinite moments of Theorem~\ref{thm:sa2-sdp1} with $v=m+1$. All lifted covering inequalities remain valid when a demand gains active variables. Padding the other rows and columns with zeros preserves feasibility and proves attainment. The gap bounds follow by sending $m$ to infinity.
+\end{proof}
+
+\section{Curvature-Induced Finite-to-Infinite Growth: Sharp Transition at $g_1(\Hy^4) = \infty$ and 3D-Ball $\varepsilon$-Nets}
+
+In $\R^d$, Theorem~\ref{thm:kissing} caps $g_1(\R^d) \le \tau(d) < \infty$ in every fixed dimension. Negative curvature destroys this barrier.
+
+\section{Exact Square-Root-Free Rational Hyperbolic Predicate}
+
+Parameterize rational points on the Minkowski hyperboloid $\Hy^D = \{(v_0, \mathbf{v}) \in \R^{1,D} : v_0^2 - \|\mathbf{v}\|^2 = 1,\, v_0 > 0\}$ via rational Poincar\'e-ball coordinates $\mathbf{w} \in B^D \cap \Q^D$ ($\|\mathbf{w}\|^2 < 1$):
+\[
+  v_0(\mathbf{w}) = \frac{1 + \|\mathbf{w}\|^2}{1 - \|\mathbf{w}\|^2}, \qquad
+  \mathbf{v}(\mathbf{w}) = \frac{2\mathbf{w}}{1 - \|\mathbf{w}\|^2}
+  \qquad\Longrightarrow\qquad v_0^2 - \|\mathbf{v}\|^2 \equiv 1.
+\]
+From source $s = (1, \mathbf{0})$, direct substitution simplifies the strict hyperbolic coverage predicate $d_{\Hy^D}(x,y) < d_{\Hy^D}(s,y) \iff \langle \mathbf{v}_x, \mathbf{v}_y \rangle > (v_{x,0} - 1) v_{y,0}$ into the exact quadratic rational inequality:
+\begin{equation}\label{eq:hyp-quad}
+  x \to_{\Hy^D} y \;\iff\; 2\langle \mathbf{w}_x, \mathbf{w}_y \rangle \;>\; \|\mathbf{w}_x\|^2\big(1 + \|\mathbf{w}_y\|^2\big).
+\end{equation}
+After scaling a finite configuration by a common factor $\lambda$ and dividing by $\lambda^2$, the extra term on the right of \eqref{eq:hyp-quad} is $\lambda^2\|x\|^2\|y\|^2$. It preserves every failed Euclidean comparison, including equality. Take $\lambda$ small enough to keep all positive margins. This gives $g_1(\Hy^d)\ge g_1(\R^d)$ for every $d\ge1$. As $\|\mathbf{w}_y\| \to 1^-$ (approaching the ideal boundary $\Sph^{D-1}$), the greedy angular separation bound $\arccos\big(\frac{1}{1+\sqrt{1-r^2}}\big)$ collapses to $0^\circ$, removing the kissing-number ceiling.
+
+\section{Universal Hyperbolic Self-Induction Embedding Theorem}
+
+\begin{theorem}[Universal Hyperbolic Self-Induction Embedding]\label{thm:hyp-embed}
+Let $Y = \{y_1,\dots,y_N\} \subset \Q^d$ be distinct points and $\mathcal{H} = \{H_1,\dots,H_m\}$ be open halfspaces $H_i = \{y \in \R^d : \langle a_i, y \rangle > b_i\}$ avoiding the origin ($b_i > 0$ for all $i$) with no point on any boundary. Then there exists an exact rational point set $V = U \cup T \cup \{g\} \subset \Hy^{d+1} \cap \Q^{1,d+1}$ of size $m + N + 1$ such that:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item $u_i \to_{\Hy^{d+1}} t_j \iff y_j \in H_i$ for all $i \in [m], j \in [N]$;
+  \item every target $t_j$ has non-self out-degree $0$ (zero target-target coverage, zero backfire);
+  \item the single south-pole guard $g$ covers all $u_1,\dots,u_m$ and zero targets $t_1,\dots,t_N$;
+  \item assuming every $y_j$ lies in at least one $H_i$,
+  \[
+    \OPT_{\mathrm{SC}}(Y,\mathcal{H}) \;\le\; \OPT_s^{\Hy^{d+1}}(V) \;\le\; \OPT_{\mathrm{SC}}(Y,\mathcal{H}) + 1,
+    \qquad
+    \LP_s^{\Hy^{d+1}}(V) \;\le\; \LP_{\mathrm{SC}}(Y,\mathcal{H}) + 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Pick a small dyadic $\eta > 0$ far below $\min_{j_1 \neq j_2} \big(1 - \cos^2((y_{j_1},1),(y_{j_2},1))\big)/64$. By rational Newton iteration, choose rational upper bounds $L_j \in \big(\sqrt{1+\|y_j\|^2}(1+\frac{\eta}{2}),\, \sqrt{1+\|y_j\|^2}(1+\eta)\big)$ and set Poincar\'e target points $\mathbf{w}(t_j) := (y_j, 1)/L_j \in B^{d+1} \cap \Q^{d+1}$. Since $\|\mathbf{w}(t_j)\| \approx 1 - \eta$ while distinct unit vectors $(y_j,1)/\sqrt{1+\|y_j\|^2}$ are separated by $\gg \eta$, \eqref{eq:hyp-quad} fails for all $j_1 \neq j_2$.
+
+For each halfspace $H_i$, set $\mathbf{w}(u_i) := \lambda_i (a_i, -b_i)$ with positive rational $\lambda_i$ chosen so $\|\mathbf{w}(u_i)\| \le 1/4$ and $\lambda_i(\|a_i\|^2+b_i^2) < \frac{1}{2 L_{\max}} \min_{j : y_j \in H_i} (\langle a_i, y_j \rangle - b_i)$. Substituting into~\eqref{eq:hyp-quad} divides out $\lambda_i > 0$ and gives
+\[
+  \frac{2}{L_j}\big(\langle a_i, y_j \rangle - b_i\big) > \lambda_i(\|a_i\|^2+b_i^2)\big(1+\|\mathbf{w}(t_j)\|^2\big) \iff y_j \in H_i,
+\]
+while $\|\mathbf{w}(u_i)\| \le 1/4$ and $\|\mathbf{w}(t_j)\| \approx 1$ prevent any $t_j$ from covering $u_i$. The $\lambda_i$ may be taken successively small so that the candidate points are distinct even for repeated halfspaces. Finally, set the south-pole guard $\mathbf{w}(g) := (0,\dots,0,-r_g)$ with $0 < r_g < \min(\frac{1}{4}, \frac{1}{2}\min_i \lambda_i b_i)$. Because every target has positive last coordinate $1/L_j > 0$, $g$ covers no targets; because every candidate has last coordinate $-\lambda_i b_i < -2r_g$, $g$ covers every $u_i$. Any feasible cover $S$ of $V$ can replace each $t_j \in S$ by a candidate $u_i$ covering $t_j$ without increasing $|S|$, proving $\OPT_s^{\Hy^{d+1}}(V) \ge \OPT_{\mathrm{SC}}$; adding $g$ to an optimal cover/LP solution proves the $+1$ upper bounds.
+\end{proof}
+
+\begin{theorem}[A rational hyperbolic embedding]\label{thm:hyperbolic-blowup}
+The hyperbolic self-induced LP integrality gap satisfies:
+\[
+  g_1(\Hy^2) = 2 < \infty,
+  \qquad
+  \frac{33}{14} \le g_1(\Hy^3) \le 5.99,
+  \qquad
+  \mathbf{g_1(\Hy^5) = \infty}
+  \quad\text{vs.}\quad
+  g_1(\R^5) \le \tau(5) \le 43 < \infty.
+\]
+Explicitly, there exist rational point sets in $\Hy^5$ with $\OPT_s^{\Hy^5} / \LP_s^{\Hy^5} = \Omega(\log(1/\varepsilon)) \to \infty$.
+\end{theorem}
+
+\begin{proof}
+For $\Hy^3$, normalize each candidate to $(u_1,u_2,u_3)/(u_0-1)$ at the Lorentz origin. In these coordinates each target imposes an open halfspace of candidates. This gives a constant LP gap by weighted nets~\cite{MSW90,CV07,CGKS12}. The explicit upper bound uses Theorem~\ref{thm:records}, while the scaling argument transfers the Euclidean lower bound in Section~\ref{G22}. For $\Hy^5$, take the explicit Pach--Tardos~\cite{PT13} rectangle family $\mathcal{R}(4, 3r-4)$ of size $|\mathcal{R}| = (3r-3)4^{3r-5}$ and its positive-orthant 4D halfspace representation (Theorems~1--3 and Lemma~2.3 of~\cite{PT13}): candidates $p'_i \in \Z_{>0}^4$, targets $y_j \in \Q_{>0}^4$ with incidence $\langle p'_i, y_j \rangle < 1$, $\OPT_{\mathrm{SC}} \ge |\mathcal{R}|/2$, and $\LP_{\mathrm{SC}} \le |\mathcal{R}|/r$. Shifting the origin to $O = (2,2,2,2)$ via $z_j = O - y_j$ rewrites every halfspace as $\langle p'_i, z_j \rangle > 2\sum_{\ell=1}^4 p'_{i,\ell} - 1 \ge 7 > 0$ with \emph{zero quadrant-splitting loss}. Applying Theorem~\ref{thm:hyp-embed} with $d=4$ yields rational point sets in $\Hy^5$ achieving
+\[
+  \frac{\OPT_s^{\Hy^5}(V)}{\LP_s^{\Hy^5}(V)} \;\ge\; \frac{|\mathcal{R}|/2}{|\mathcal{R}|/r + 1} \;=\; \frac{r}{2} - o(1) \;=\; \Omega\!\left(\log \frac{1}{\varepsilon}\right) \xrightarrow{r \to \infty} \infty.
+\]
+Table~\ref{tab:h5} reports exact rational Minkowski-hyperboloid verifications (including a 353-point $\Hy^5$ realization of $\mathcal{R}(4,3,r=2)$ with $v_0^2-\|\mathbf{v}\|^2 \equiv 1$ and proven $\OPT_s^{\Hy^5} = 44 > 43 \ge \tau(5)$, already breaking the 5D Euclidean kissing-number cap).
+\end{proof}
+
+\begin{table}[hbt]
+\centering
+\small
+\renewcommand{\arraystretch}{1.16}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrc@{}}
+\toprule
+\textbf{Pach--Tardos Family} & 4D $(m, n_t)$ & 4D $\OPT / \LP^*$ & $\Hy^5$ Points & $\Hy^5$ $\OPT_s$ & $\Hy^5$ $\LP^*$ & \textbf{Certification} \\
+\midrule
+$\mathcal{R}(3,2,r=2)$ & $(9,12)$ & $5 / (9/2)$ & 22 & 6 & $11/2$ & $v_0^2-\|\mathbf{v}\|^2 \equiv 1$, zero backfire \\
+$\mathcal{R}(4,2,r=2)$ & $(12,20)$ & $7 / 6$ & 33 & 8 & $7$ & $v_0^2-\|\mathbf{v}\|^2 \equiv 1$, zero backfire \\
+$\mathcal{R}(3,3,r=2)$ & $(36,99)$ & $23 / 18$ & 136 & 24 & $19$ & Reaches $\tau(4) = 24$ \\
+$\mathcal{R}(4,3,r=2)$ & $(64,288)$ & $43 / 32$ & 353 & \textbf{44} & $33$ & \textbf{Breaks Euclidean $\tau(5) \le 43$!} \\
+$\mathcal{R}(4,3r-4,r)$ & $(3r-3)4^{3r-5}$ & gap $\ge r/2$ & --- & $\to \infty$ & gap $\ge r/2 - o(1)$ & $r=100 \implies \text{gap} \ge 50 > \tau(5)$ \\
+\bottomrule
+\end{tabular}}
+\caption{Exact rational Minkowski-hyperboloid ($\Hy^5$) realizations of Pach--Tardos 4D halfspaces.}
+\label{tab:h5}
+\end{table}
+
+\section{Sharp Critical Growth at $\Hy^4$ and 3D-Ball $\varepsilon$-Net Lower Bounds via the Rational Cantor--Clifford Torus}
+
+Theorem~\ref{thm:hyperbolic-blowup} leaves only the critical dimension $d = 4$, where no spare dimension is available for a south-pole guard. Rewriting the exact Poincar\'e predicate~\eqref{eq:hyp-quad} in \emph{exterior dual coordinates} $\tilde{v} := \mathbf{w}_v / \|\mathbf{w}_v\|_2^2 \in \R^4 \setminus \overline{B^4}$ ($\|\tilde{v}\|_2 > 1$) yields the square-root-free identity
+\begin{equation}\label{eq:h4-ext-dual}
+  u \to_{\Hy^4} t
+  \;\iff\; 2\langle \tilde{u}, \tilde{t} \rangle > \|\tilde{t}\|_2^2 + 1
+  \;\iff\; \left\langle \tilde{u},\; \frac{2\tilde{t}}{\|\tilde{t}\|_2^2 + 1} \right\rangle > 1.
+\end{equation}
+As target points approach the ideal boundary $\Sph^3$ ($\mathbf{w}(t_j) = (1-\eta)P_j$ with $P_j \in \Sph^3$), $\Hy^4$ halfspaces restrict on $\Sph^3$ to open spherical caps, which stereographic projection from $(0,0,0,-1)$ identifies with bounded open Euclidean balls in $\R^3$. To avoid the dimensional lift $\R^4 \hookrightarrow \Hy^5$ entirely, we construct a \emph{Rational Cantor--Clifford Torus} on $\Sph^3 \cap \Q^4$ using the rational circle parameterization $\mathrm{circ}(t) := \big(\frac{1-t^2}{1+t^2}, \frac{2t}{1+t^2}\big) \in \Sph^1 \cap \Q^2$, which obeys the exact identity
+\[
+  1 - \langle \mathrm{circ}(t),\, \mathrm{circ}(m) \rangle \;=\; \frac{2(t-m)^2}{(1+t^2)(1+m^2)}.
+\]
+
+\begin{theorem}[Sharp Critical Growth $g_1(\Hy^4) = \infty$ and Tight Dual 3D-Ball $\varepsilon$-Nets]\label{thm:h4-sharp-blowup}
+For every integer $r \ge 2$ (setting $c = 4$, $d = 3r - 4$, $|\mathcal{R}| = (d+1)4^{d-1}$), there exists an explicit rational point set $V = U \cup T \subset \Hy^4 \cap \Q^{1,4}$ (with \emph{zero guard points}) and a stereographically dual family of $|\mathcal{R}|$ bounded open Euclidean balls $\mathcal{B}$ in $\R^3$ with rational point set $Q \subset \Q^3$ such that:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact 3D-ball realization \& tight dual $\varepsilon$-nets:} The incidence matrix of $(Q, \mathcal{B})$ equals the Pach--Tardos dual rectangle hypergraph $\Sigma^*(4, 3r-4)$ identically (hence $\mathrm{VCdim} = 2$). Consequently, for every $0<\varepsilon\le 1/24$ and all sufficiently large $n \ge n_0(\varepsilon)$, there exists a family of $n$ open Euclidean balls in $\R^3$ of $\mathrm{VCdim} = 2$ whose \emph{dual} $\varepsilon$-net requires size $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$, and Set Cover of 3D points by 3D balls has LP integrality gap $\Omega(\log(1/\varepsilon))$.
+  \item \textbf{Zero-guard $\Hy^4$ self-induced growth:} In $\Hy^4$, every target $t_j \in T$ has non-self out-degree $0$ (zero target-target coverage and zero backfire), every two candidates at the same level $k \in \{0,\dots,d\}$ mutually cover one another, and
+  \[
+    \OPT_s^{\Hy^4}(V) \;\ge\; \frac{|\mathcal{R}|}{2}, \qquad
+    \LP_s^{\Hy^4}(V) \;\le\; \frac{|\mathcal{R}|}{r}, \qquad
+    \frac{\OPT_s^{\Hy^4}(V)}{\LP_s^{\Hy^4}(V)} \;\ge\; \frac{r}{2} \;=\; \Omega\!\left(\log\frac{1}{\varepsilon}\right) \xrightarrow{r \to \infty} \infty.
+  \]
+  Hence $\mathbf{g_1(\Hy^4) = \infty}$, pinpointing the exact finite-to-infinite hyperbolic transition at $d = 3 \to d = 4$ (against Euclidean $g_1(\R^4) \le \tau(4) = 24 < \infty$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $\gamma=1/40$. For any prefix $u$ of length $k$, including a leaf, write
+\[
+ \mu_u=\sum_{j=0}^{k-1}u_j\gamma^{j+1}+\gamma^k/26,\qquad r_u=\gamma^k/26.
+\]
+Use digits $0,1,2,3$ and set $t(w)=\mu_w$. These midpoints belong to $[0,1/13]$. A leaf with prefix $u$ has $|t(w)-\mu_u|\le r_u$. A leaf with a different prefix differs at a digit $j<k$ and has $|t(w)-\mu_u|\ge(12/13)\gamma^{j+1}\ge24r_u$. Hence the circle deficit is at most $2r_u^2$ in the first case and greater than $1100r_u^2$ in the second.
+
+Using the Pythagorean pair $(c_x, c_y) := (8/17, 15/17)$ ($c_x^2+c_y^2=1$), map each Pach--Tardos sample leaf pair $(w_x, w_y)$ to $P(w_x, w_y) := (c_x\,\mathrm{circ}(t(w_x)),\, c_y\,\mathrm{circ}(t(w_y))) \in \Sph^3 \cap \Q^4$. For each rectangle $R^k_{u,v} \in \mathcal{R}(4, d)$, set $w_u := r_u^{-2}$, $w_v := r_v^{-2}$,
+\[
+  A_{u,v} := \left(\frac{w_u}{c_x}\mathrm{circ}(\mu_u),\;\; \frac{w_v}{c_y}\mathrm{circ}(\mu_v)\right), \qquad
+  B_{u,v} := w_u + w_v - 10 > 0, \qquad
+  \tilde{u}_{u,v} := \frac{A_{u,v}}{B_{u,v}}.
+\]
+Then $(w_u + w_v) - \langle A_{u,v}, P(w_x, w_y)\rangle$ is $\le 2+2 = 4 < 10$ iff $(w_x, w_y) \in R^k_{u,v}$ and $> 1100 > 10$ otherwise, so $\langle \tilde{u}_{u,v}, P(w_x, w_y)\rangle > 1 \iff (w_x, w_y) \in R^k_{u,v}$. Since the fourth coordinate of $\tilde{u}_{u,v}$ is nonnegative, stereographic projection from $(0,0,0,-1)$ maps each cap to a bounded open Euclidean ball in $\Q^3$ of center $(u_0,u_1,u_2)/(1+u_3)$ and squared radius $(\|\tilde{u}\|_2^2-1)/(1+u_3)^2 > 0$, proving~(1) (and duplicating rectangles as in~\cite{PT13} extends to arbitrary $n \ge n_0(\varepsilon)$).
+
+For~(2), retain as targets only the distinct sample directions with at least $r$ incident rectangles, as in the heavy-query system of~(1). Keep every candidate. Place candidates at $\mathbf{w}(u_i) = \tilde{u}_i/\|\tilde{u}_i\|_2^2$ and targets at $\mathbf{w}(t_j) = (1-\eta)P_j$ with dyadic $\eta > 0$ far smaller than the minimum pairwise gap of $P$, the minimum positive margin, and $\min_i(1-\|x_{u_i}\|_2^2)$. Then every $t_j$ has non-self out-degree $0$, locking $\OPT_s^{\Hy^4}(V) \ge \OPT_{\mathrm{SC}}(\Sigma^*(4,d)) \ge |\mathcal{R}|/2$. Finally, for any two candidates $u_1, u_2$ at the \emph{same} level $k \in \{0,\dots,d\}$, $w_u, w_v, B$ coincide and $\lambda := w_u/w_v = 1600^{2k-d}$ lies in $(0,1/1600]\cup\{1\}\cup[1600,\infty)$ (completely avoiding the Cauchy--Schwarz minimum $\lambda^* = c_x^2/c_y^2 = 64/225 \approx 0.2844$). Checking all three intervals yields $R_k^2 := \|\tilde{u}_1\|_2^2 = \|\tilde{u}_2\|_2^2 > 1.27$; because $\mu_u, \mu_v \in [0, 0.08]$, $\langle \tilde{u}_1, \tilde{u}_2 \rangle \ge (1 - 2\cdot 0.08^2)R_k^2 = 0.9872\,R_k^2$, so~\eqref{eq:h4-ext-dual} gives
+\[
+  2\langle \tilde{u}_1, \tilde{u}_2 \rangle - (R_k^2 + 1) \;\ge\; 0.9744\,R_k^2 - 1 \;>\; +0.237 \;>\; 0.
+\]
+Hence every level-$k$ candidate covers all $4^{d-1} = 4^{3r-5}$ level-$k$ candidates. Setting $x(u_i) = 1/r$ covers every target with weight $\ge 1$ and every candidate with weight $\ge 4^{3r-5}/r \ge 2 > 1$ (for all $r \ge 2$), giving $\LP_s^{\Hy^4}(V) \le |\mathcal{R}|/r$ with zero guards.
+\end{proof}

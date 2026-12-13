@@ -1,0 +1,723 @@
+Suppose that every ball in a family contains the point $(0,0,1)$.
+One point then suffices to hit the entire family.
+What happens if we are given a finite set $P$ and must choose the hitting points from $P$?
+We show that even for balls of almost the same radius, all tangent to the same line, this restriction can force the largest possible order of growth allowed by the $\eps$-net theorem.
+
+For a range family $\mathcal F$ on a space $X$, a nonempty finite set $P\subset X$, and $0<\eps\le 1$, a \emph{strong $\eps$-net} is a subset $S\subseteq P$ such that
+\[
+       |P\cap R|\ge\eps |P| \quad\Longrightarrow\quad S\cap R\ne\varnothing
+       \qquad (R\in\mathcal F).
+\]
+A weak net may choose points anywhere in $X$.
+Write $\tau_{\mathcal F}(P,\eps)$ for the minimum size of a strong net, and put
+\[
+ F_{\mathcal F}(\eps)=\sup_{P\subset X,\ 0<|P|<\infty}\tau_{\mathcal F}(P,\eps).
+\]
+This is the \emph{primal} problem. The data are points and the queries are geometric ranges.
+All balls and ellipses below are open and have positive, finite radii or semiaxes.
+
+The $\eps$-net theorem of Haussler and Welzl~\cite{HW87}, refined by Koml\'os, Pach, and Woeginger~\cite{KPW92}, gives an upper bound of order $\eps^{-1}\log(1/\eps)$ for every fixed finite VC dimension.
+The geometry of disks in the plane permits a linear bound $O(1/\eps)$~\cite{MSW90,PR08,BGMR16}.
+In dimension four the logarithm is necessary already for halfspaces~\cite{PT13,KMP16}, and hence for balls.
+Indeed, on a finite set a halfspace trace can be made strict on both sides.
+For a unit vector $u$ the ball
+\[
+       \|x-tu\|^2<t^2-2tb
+\]
+then has the trace of $\langle u,x\rangle>b$ for sufficiently large $t$.
+In dimension three, halfspaces admit linear nets~\cite{MSW90,PR08}.
+Mustafa and Varadarajan~\cite[Section~47.6, Problem~5]{MV17} asked for the full logarithmic lower bound for balls in this intermediate dimension.
+
+\subsection{Main results}
+
+Let $\B_3$ denote the family of Euclidean balls in $\R^3$ and let $\E_{\rm axis}$ denote the interiors of axis-parallel ellipses in $\R^2$.
+
+\begin{theorem}\label{thm:main}
+For each $\mathcal F\in\{\B_3,\E_{\rm axis}\}$ and every real $0<\eps\le 1/2$,
+\[
+        \frac{\lgTwo(1/\eps)}{9\eps}
+        \ \le\ F_{\mathcal F}(\eps)\
+        \le\ C\,\frac{\lgTwo(1/\eps)}{\eps}
+\]
+for an absolute constant $C$. The lower bound holds even if a net is required to hit only ranges with strictly more than $\eps |P|$ points.
+\end{theorem}
+
+The two families achieve this bound under additional geometric constraints.
+For $\delta>0$ let $\B_\delta^*$ consist of the balls whose boundary is tangent to the $x$-axis, whose interior contains $(0,0,1)$, and whose radius is in $(1-\delta,1)$.
+Let $\E^*$ consist of the ellipses
+\begin{equation}\label{eq:ellipse-intro}
+     (x-a)^2+\left(\frac{y}{V}-1\right)^2<1,
+     \qquad a\in\R,\quad V\ge1 .
+\end{equation}
+Their horizontal semiaxis is one and their lower tangent is the $x$-axis.
+Finally, let $\T$ consist of the right triangles
+\begin{equation}\label{eq:triangle}
+ T(a,b)=\{(x,y):0<x<a,\ 0<y<b,\ x/a+y/b>1\},
+ \qquad a,b>0 .
+\end{equation}
+Write $\T^*$ for the ranges $T(a,b)\cap\{4y\le b\}$ with $1\le a<2$.
+
+\begin{theorem}\label{thm:restricted}
+Fix any $\delta>0$. The bounds of Theorem~\ref{thm:main} hold for
+$\B_\delta^*,\E^*,\T$ and $\T^*$ with the same absolute constants.
+For each $\eps$ and each family there is a finite input and a finite list of queries witnessing the lower bound with the following properties.
+\begin{enumerate}
+\item The family of distinct traces of the listed queries on the input has VC dimension exactly two.
+\item For balls, every input point lies on the cylinder $2z=y^2$.
+For both triangle families the same input works and lies in $(3/4,2)\times(0,\infty)$.
+\item All coordinates of the input and all query parameters, using squared radii for balls, can be specified by dyadic rationals with $O_\delta(\eps^{-3})$ bits per number.
+\end{enumerate}
+\end{theorem}
+
+The input in Theorem~\ref{thm:restricted} may depend on $\eps$.
+The radius window can be fixed before choosing $\eps$.
+The construction uses varying radii, and the vertical semiaxes in~\eqref{eq:ellipse-intro} can grow with the depth.
+The VC dimension assertion concerns the selected finite traces. For example, the full family of balls in $\R^3$ has VC dimension four~\cite{MV17}.
+
+\paragraph{A consequence for piercing.}
+The point $(0,0,1)$ is off the cylinder and hits \emph{every} member of $\B_\delta^*$.
+Thus the same range family has weak nets of size at most one on every input, while its strong nets have worst-case size of order $\eps^{-1}\log(1/\eps)$.
+Even the finite list of ball queries in Theorem~\ref{thm:restricted} exhibits this difference.
+
+\subsection{Where the logarithm comes from}
+
+The distinction between two ways of using rectangles is central.
+For axis-parallel rectangles in the plane with data points in the plane, the optimal order is
+$\eps^{-1}\log\log(1/\eps)$~\cite{AES10,PT13}.
+In the dual problem the objects available for selection are rectangles. A query point asks for all rectangles containing it.
+Pach and Tardos~\cite{PT13} constructed a dyadic family for which the dual problem needs order $\eps^{-1}\log(1/\eps)$ points of the ground set.
+Their realization by halfspaces in four dimensions assigns one coordinate to each side of a rectangle and stretches the four coordinate orders to represent dominance tests by halfspaces.
+
+We use the same ground set as in their dual problem.
+Each \emph{rectangle} becomes a single data point. Each \emph{grid cell} specifies a query.
+In particular, a small strong net for our points would select a small collection of rectangles in the dual problem.
+A direct transfer of the four-dimensional realization to balls would require the lifted data to lie on a paraboloid and the halfspaces to cut it on the appropriate side. We instead exploit a property of the dyadic rows. Their widths and heights have constant product. This ties the horizontal prefix length to the vertical suffix length and lets us implement both block tests with two coordinates.
+
+Here is the idea. Assign a horizontal parameter $a$ and a vertical parameter $b$ to a query, and coordinates $(X,Y)$ to a rectangle.
+With $\Delta=a-X$ and $h=Y/b$, we arrange that
+\begin{align*}
+  \text{incidence}\quad &\Longrightarrow\quad 0<\Delta\le h/2,\quad h<1/4,\\
+  \text{nonincidence}\quad &\Longrightarrow\quad h\ge2\quad\text{or}\quad |\Delta|\ge2h .
+\end{align*}
+The different scales of the dyadic rectangles must all obey the same implications, with a single pair $(a,b)$ for each cell.
+We use rapidly decreasing binary place values in $a$ and rapidly increasing place values in the exponent of $b$.
+The gap between the two implications gives two ways to read the table.
+A linear test reads it with triangles.
+Replacing $Y$ by $Y^2$ makes the ellipse test equal to
+\[
+                       \Delta^2+h^4-2h^2<0 .
+\]
+The negative values have a margin proportional to $h^2$.
+A lift to the cylinder introduces one nonnegative fourth-degree term in the new vertical coordinate.
+We choose a single scale for the whole table so that this term fits within the margin.
+A second parameter controls the radii without changing the signs.
+
+\paragraph{Other planar lower bounds.}
+Alon~\cite{Alo12} established a superlinear lower bound for lines in the plane.
+Balogh and Solymosi~\cite{BS18} developed a container argument for point--line configurations, and Hoshen and Samotij~\cite{HS26} obtained the full logarithmic lower bound for lines for arbitrarily small $\eps$.
+On a finite set, any line trace can be realized by a sufficiently long, thin ellipse aligned with that line. This observation allows a different orientation for each ellipse. In~\eqref{eq:ellipse-intro} every ellipse has the same axes of symmetry up to translation, and one of its semiaxes is fixed.
+
+\paragraph{Guide to the proof.}
+Section~\ref{sec:grid} gives the combinatorial lower bound, including the choice of depth for every real threshold.
+Section~\ref{sec:encoding} proves the common separation inequalities and treats the triangles.
+Sections~\ref{sec:ellipses} and~\ref{sec:balls} give the two quadratic realizations.
+Section~\ref{sec:end} completes the estimates.
+Sections~\ref{app:bits} and~\ref{app:lean} detail the coordinate bounds and the Lean formalization.
+
+\section{A dyadic incidence system}\label{sec:grid}
+
+We recall the binary construction of Pach and Tardos~\cite[Section~2]{PT13}.
+We use integer cells to eliminate boundary conventions and give the counting argument in the form needed for geometric realizations.
+
+\subsection{Rows are rectangles}
+
+Fix an integer $d\ge1$, put $n=2^d$, and set $[n]_0=\{0,\ldots,n-1\}$.
+Our columns are the cells $\cells_d=[n]_0^2$.
+For $0\le i\le d$ set $j=d-i$.
+At level $i$ the full grid of blocks consists of the rectangles
+\[
+ R_i(p,q)=
+ \left\{(s,t)\in\cells_d:
+        \floor{s/2^i}=p,\quad \floor{t/2^j}=q\right\},
+ \qquad 0\le p<2^j,\quad 0\le q<2^i .
+\]
+A row is a block with \emph{both} $p$ and $q$ even.
+Write $\Rows_d$ for the set of rows. There are $n/2$ rows at each end level and $n/4$ at each interior level. Thus
+\begin{equation}\label{eq:rows}
+             M_d=|\Rows_d|=\frac{(d+3)n}{4}.
+\end{equation}
+There are no interior levels for $d=1$.
+The query specified by $Q=(s,t)$ is the set $H_Q=\{R\in\Rows_d:Q\in R\}$.
+Different columns can give the same query.
+
+\begin{center}
+\begin{tabular}{c@{\qquad}cccc}
+\toprule
+ & $s=0$ & $s=1$ & $s=2$ & $s=3$\\
+\midrule
+$t=0$ & $ACD$ & $CD$ & $BD$ & $D$\\
+$t=1$ & $AC$  & $C$  & $B$  & $\varnothing$\\
+$t=2$ & $AE$  & $E$  & $BE$ & $E$\\
+$t=3$ & $A$   & $\varnothing$ & $B$ & $\varnothing$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, at depth two, $A,B$ are the two vertical strips, $C$ is the $2\times2$ block at the origin, and $D,E$ are the horizontal strips, in increasing index order.
+The entries list the rows in each query. Choosing $C$ alone leaves the entire set $\{A,B,D,E\}$ covered by the two missed queries $H_{(2,0)}$ and $H_{(0,2)}$.
+
+\begin{lemma}[Avoiding paths, after Pach and Tardos]\label{lem:paths}
+For every $S\subseteq\Rows_d$ there are $n/2$ cells whose queries are disjoint from $S$ and whose union is $\Rows_d\setminus S$.
+In particular, some query disjoint from $S$ has size at least
+\begin{equation}\label{eq:miss}
+                    \frac{M_d-|S|}{n/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the full grid at each level, including blocks with odd indices.
+For a block $R_i(p,q)$ let its associated row be
+$R_i(2\floor{p/2},2\floor{q/2})$.
+Use the associated row to decide which blocks to mark.
+\begin{itemize}
+\item If the associated row is outside $S$, mark the blocks with $p\equiv q\pmod 2$.
+\item If the associated row belongs to $S$, mark the blocks with $p\not\equiv q\pmod 2$.
+\end{itemize}
+Among the rows, exactly those outside $S$ are marked.
+
+For $0\le i<d$, $0\le a<2^{d-i-1}$ and $0\le b<2^i$, group the blocks into pairs as follows.
+\[
+ \big\{R_i(2a,b),\,R_i(2a+1,b)\big\}
+ \quad\longrightarrow\quad
+ \big\{R_{i+1}(a,2b),\,R_{i+1}(a,2b+1)\big\}.
+\]
+On the left, the two blocks have the same associated row and opposite horizontal parities. Exactly one is marked.
+On the right, exactly one is marked by the analogous vertical argument.
+Connect the marked block on the left to the marked block on the right, allowing either pairing.
+Each marked block at an interior level has a unique predecessor and a unique successor, since the index on each side determines its pair.
+There are $n/2$ marked blocks at level zero, one from each consecutive pair.
+The connections therefore form $n/2$ paths through all levels.
+
+Along a path the horizontal intervals are nested and increase, while the vertical intervals are nested and decrease.
+Take the unique horizontal index of the first block and the unique vertical index of the last block.
+The resulting cell belongs to all blocks of the path.
+At every level the cell lies in just one block, so every row in its query is marked.
+Every marked row occurs on a path, proving the covering assertion.
+Averaging gives~\eqref{eq:miss}.
+\end{proof}
+
+\subsection{Transfer to strong nets}
+
+A \emph{realization} in a family $\mathcal F$ on $X$ consists of a point $p_R\in X$ for each row and a range $F_Q\in\mathcal F$ for each cell, with
+\begin{equation}\label{eq:faithful}
+                  p_R\in F_Q \quad\Longleftrightarrow\quad Q\in R
+                  \qquad(R\in\Rows_d,\ Q\in\cells_d).
+\end{equation}
+In particular every nonincidence is part of the requirement.
+Since distinct blocks are distinct sets of cells, some column distinguishes any two rows.
+Thus~\eqref{eq:faithful} forces $R\mapsto p_R$ to be injective, even when based only on the signs of membership tests.
+
+\begin{lemma}\label{lem:vc}
+In any realization of depth $d\ge1$, the family
+$\{F_Q\cap P:Q\in\cells_d\}$ on $P=\{p_R:R\in\Rows_d\}$ has VC dimension two.
+\end{lemma}
+\begin{proof}
+It suffices to work on the rows.
+The level-zero row with $s=0$ and the level-$d$ row with $t=0$ are shattered by the four cells of $\{0,1\}^2$.
+Suppose that three rows could be shattered.
+They would have a common cell, hence distinct levels $i_1<i_2<i_3$.
+Their horizontal intervals are nested in order of increasing length and their vertical intervals in reverse order.
+Every cell in the first and third rows belongs to the middle row as well.
+This precludes the trace consisting of the two extreme rows.
+\end{proof}
+
+\begin{proposition}\label{prop:transfer}
+For a realization at depth $d$ any subset of $P$ meeting all listed ranges with more than $\eps M_d$ points has size at least
+\begin{equation}\label{eq:finite}
+                        M_d(1-\eps 2^{d-1}).
+\end{equation}
+If realizations exist at every positive depth, then for every $0<\eps\le1/2$ there is a finite input $P$ with $\tau_{\mathcal F}(P,\eps)\ge\lgTwo(1/\eps)/(9\eps)$.
+\end{proposition}
+\begin{proof}
+Pull the selected points back to a set $S$ of rows.
+If $|S|$ is smaller than~\eqref{eq:finite}, then~\eqref{eq:miss} is strictly greater than $\eps M_d$, contradicting the hitting property.
+
+Choose the unique integer $d$ with
+\[
+        2^{d-1}\le \frac{2}{3\eps}<2^d .
+\]
+Here $d\ge1$ since $\eps\le1/2$.
+With $\theta=\eps 2^d$ we have $2/3<\theta\le4/3$.
+The quadratic $\theta(1-\theta/2)$ is at least $4/9$ on this interval, and $d+1\ge\lgTwo(1/\eps)$.
+Substituting~\eqref{eq:rows} into~\eqref{eq:finite} gives
+\[
+     M_d(1-\eps 2^{d-1})
+       =\frac{d+3}{4\eps}\,\theta(1-\theta/2)
+       \ \ge\ \frac{\lgTwo(1/\eps)}{9\eps}.
+\]
+The witness uses $M_d$ distinct input points. No multiplicities or additional points are needed.
+\end{proof}
+
+\section{Encoding complementary block lengths}\label{sec:encoding}
+
+A cell belongs to a level-$i$ row precisely when its horizontal index agrees with the row on the first $j=d-i$ bits and its vertical index agrees on the first $i$ bits.
+The two prefixes have complementary lengths.
+We will make a horizontal prefix determine a small additive distance and a vertical prefix determine a small ratio.
+The length $j$ of the horizontal prefix is also the number of \emph{free} vertical bits.
+This identity lets us use the same scale in both comparisons.
+
+\subsection{Two coordinate sequences}
+
+For $k\ge0$ put
+\[
+              \sigma_k=2^{-4\cdot8^k}.
+\]
+In particular, $\sigma_0=1/16$ and $\sigma_{k+1}=\sigma_k^8$.
+For $s,t\in[n]_0$ write $s_1\ldots s_d$ and $t_1\ldots t_d$ for their binary expansions, most significant bit first, including initial zeros.
+Define
+\begin{equation}\label{eq:code}
+     A_s=1+2\sum_{k=1}^d s_k\sigma_k,\qquad
+     Z_t=18\sum_{k=1}^d t_k8^{d-k},\qquad B_t=2^{Z_t}.
+\end{equation}
+The query corresponding to $(s,t)$ will use the pair $(A_s,B_t)$.
+Appending a bit $e$ to a word of length $k$ adds $2e\sigma_{k+1}$ to its $A$-value and replaces its $Z$-value by $8Z+18e$.
+In particular, these definitions agree with a recursion starting at $A=1$, $Z=0$.
+Both sequences $A_s$ and $B_t$ are strictly increasing, as will also follow from the next lemma.
+
+\begin{lemma}[Block separation]\label{lem:blocks}
+Let $i+j=d$ and $\sigma=\sigma_j$. The parameters satisfy $1\le A_s<2$ and $1\le B_t\le 2^{3\cdot 8^d}$.
+For $s\le s'$ and $t\le t'$ the following bounds hold.
+\begin{alignat}{3}
+ \floor{s/2^i}=\floor{s'/2^i}
+   &\quad\Longrightarrow\quad &0\le A_{s'}-A_s &\le \sigma^3/4, \label{eq:x-close}\\
+ \floor{s/2^i}<\floor{s'/2^i}
+   &\quad\Longrightarrow\quad & A_{s'}-A_s &\ge \sigma, \label{eq:x-far}\\
+ \floor{t/2^j}=\floor{t'/2^j}
+   &\quad\Longrightarrow\quad & B_t &\ge \sigma B_{t'}, \label{eq:y-close}\\
+ \floor{t/2^j}<\floor{t'/2^j}
+   &\quad\Longrightarrow\quad & B_t &\le \sigma^3 B_{t'}. \label{eq:y-far}
+\end{alignat}
+\end{lemma}
+
+\begin{proof}
+The horizontal tail after bit $j$ has total weight at most
+\[
+          2\sum_{k>j}\sigma_k\le4\sigma_{j+1}\le\sigma_j^3/4 .
+\]
+Here $\sigma_{k+1}\le\sigma_k/16$ and $16\sigma_{k+1}\le\sigma_k^3$.
+Taking $j=0$ bounds $A_s$.
+If the first difference occurs at bit $k$, its contribution to $A_{s'}-A_s$ is $2\sigma_k$, and all later bits together can subtract at most $\sigma_k^3/4$.
+This proves monotonicity and gives~\eqref{eq:x-far} for $k\le j$.
+Agreement through bit $j$ gives~\eqref{eq:x-close} by the tail estimate.
+
+For the vertical coordinate, the last $j$ bits contribute to $Z_t$ an integer in
+\[
+           \left[0,\frac{18}{7}(8^j-1)\right].
+\]
+Taking $j=d$ gives the bound on $B_t$.
+On agreement through the first $i$ bits, the difference of the two exponents is less than $4\cdot 8^j$, which gives~\eqref{eq:y-close}.
+If the first difference is at bit $k$, the increase in the exponent is at least
+\[
+           18\cdot 8^{d-k}-\frac{18}{7}(8^{d-k}-1)
+                       >12\cdot 8^{d-k}.
+\]
+This proves monotonicity and, when $k\le i$, gives an increase of at least $12\cdot 8^j$.
+Exponentiating gives~\eqref{eq:y-far}.
+The argument includes the end levels, at which one of the two different-block cases is empty.
+\end{proof}
+
+\subsection{A point for every row}
+
+Let $R=R_i(p,q)$, $j=d-i$ and $(u,w)=(2^ip,2^jq)$.
+Thus $(u,w)$ is the first cell of the block in each coordinate.
+With $\sigma=\sigma_j$ define
+\begin{equation}\label{eq:row}
+                  X_R=A_u-\frac{\sigma^3}{4},
+                  \qquad Y_R=B_w\sigma^2 .
+\end{equation}
+In particular $3/4<X_R<2$ and $Y_R>0$.
+The horizontal offset keeps a cell at the left endpoint strictly to the right of the data point.
+It also prevents a false positive when the vertical ratio becomes much smaller than its intended scale.
+
+\begin{lemma}[Common margins]\label{lem:margins}
+For $Q=(s,t)$ and a row $R$, put
+\[
+             a=A_s,\quad b=B_t,\quad
+             \Delta=a-X_R,\quad h=Y_R/b.
+\]
+Then $h>0$ and
+\begin{align}
+ Q\in R &\quad\Longrightarrow\quad 0<\Delta\le h/2,\quad 4h<1,\label{eq:in}\\
+ Q\notin R &\quad\Longrightarrow\quad h\ge2\quad\text{or}\quad |\Delta|\ge2h.\label{eq:out}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Compare each coordinate with the corresponding block of $R$.
+Using~\eqref{eq:row} and Lemma~\ref{lem:blocks} gives the following bounds, where the columns describe the position of the query index.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& Earlier block & Same block & Later block\\
+\midrule
+Horizontal index $s$ & $\Delta\le-2\sigma^2$ &
+ $\sigma^3/4\le\Delta\le\sigma^3/2$ & $\Delta\ge2\sigma^2$\\
+Vertical index $t$ & $h\ge2$ &
+ $\sigma^3\le h\le\sigma^2$ & $h\le\sigma^5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Indeed, in the same horizontal block $s\ge u$, so
+$0\le A_s-A_u\le\sigma^3/4$.
+Outside it, $|A_s-A_u|\ge\sigma$, and $\sigma-\sigma^3/4\ge2\sigma^2$.
+In the same vertical block $t\ge w$, so $\sigma\le B_w/B_t\le1$.
+In an earlier block $B_w/B_t\ge\sigma^{-3}$, giving $h\ge1/\sigma$, and in a later block $B_w/B_t\le\sigma^3$.
+
+When both indices agree with the indicated blocks, the middle column proves~\eqref{eq:in}.
+When $t$ is in an earlier block the first alternative of~\eqref{eq:out} holds.
+When $t$ agrees but $s$ does not, $|\Delta|\ge2\sigma^2\ge2h$.
+Finally, if $t$ is in a later block, every horizontal position satisfies
+\[
+                  |\Delta|\ge\sigma^3/4\ge 2\sigma^5\ge2h .
+\]
+This last case uses the positive offset in~\eqref{eq:row} even for $s=u$.
+\end{proof}
+
+The estimates explain the choice of exponents.
+At a true entry the horizontal distance is of order $\sigma^3$ and the vertical ratio ranges from $\sigma^3$ to $\sigma^2$.
+When the vertical test fails on the small side, the ratio drops to at most $\sigma^5$.
+If we used $X_R=A_u$, then $\Delta=0$ whenever $s=u$. For a later vertical block one would have $0<h\le\sigma^5$, so the ellipse test $\Delta^2+h^4-2h^2<0$ would incorrectly accept the cell.
+
+\subsection{Reading the table with right triangles}
+
+\begin{proposition}\label{prop:tri}
+At every depth $d$, the points $(X_R,Y_R)$ with queries $T(A_s,B_t)$ realize~\eqref{eq:faithful}.
+The same holds after intersecting every query with $4y\le B_t$.
+\end{proposition}
+
+\begin{proof}
+Since the point is in the positive quadrant, membership in $T(a,b)$ amounts to
+\[
+                    0<\Delta<a h,\qquad h<1 .
+\]
+At an incidence, $0<\Delta\le h/2<a h$ since $a\ge1$, and even $4h<1$.
+At a nonincidence, either $h\ge2$ or $|\Delta|\ge2h$.
+The latter excludes $0<\Delta<a h$ since $a<2$.
+The truncation therefore keeps exactly the same traces.
+\end{proof}
+
+\section{Ellipses with a common tangent}\label{sec:ellipses}
+
+A triangle uses the sign of $\Delta$ to test the vertical wall.
+A symmetric ellipse loses that sign.
+The absolute value in~\eqref{eq:out} is what permits this change in the test.
+We also need a scale-independent way to match the width of a quadratic cap to $h$.
+
+For a row $R$ take the point $(X_R,Y_R^2)$.
+For $Q=(s,t)$ take $a=A_s$, $b=B_t$, $V=b^2$ and use the ellipse in~\eqref{eq:ellipse-intro}.
+This squares the vertical coordinate on both sides of the incidence relation.
+With $v=1/V$, the polynomial defining the interior is
+\begin{equation}\label{eq:D}
+       D_{a,v}(x,y)=(x-a)^2+v^2 y^2-2vy .
+\end{equation}
+On the chosen point, $vY_R^2=h^2$, so
+\begin{equation}\label{eq:Dmargin}
+       D_{a,v}(X_R,Y_R^2)=\Delta^2+h^4-2h^2.
+\end{equation}
+In particular the horizontal half-width of the ellipse at this height, when defined, is $h\sqrt{2-h^2}$.
+The substitution $Y_R\mapsto Y_R^2$ makes this width comparable to $h$ throughout the incidence region.
+
+\begin{proposition}\label{prop:ellipse}
+These points and ellipses realize~\eqref{eq:faithful} in $\E^*$.
+More precisely, if $D$ denotes the value in~\eqref{eq:Dmargin}, then
+\[
+             Q\in R\ \Longrightarrow\ D<-h^2/2,
+             \qquad Q\notin R\ \Longrightarrow\ D>0 .
+\]
+\end{proposition}
+
+\begin{proof}
+For $Q\in R$, Lemma~\ref{lem:margins} gives
+\[
+            D\le h^2/4+h^4-2h^2<-h^2/2
+\]
+because $0<h<1/4$.
+For $Q\notin R$, if $h\ge2$ then $h^4-2h^2>0$.
+Otherwise $|\Delta|\ge2h$ gives $D\ge2h^2+h^4>0$.
+Finally $V\ge1$ by Lemma~\ref{lem:blocks}.
+\end{proof}
+
+Every comparison is strict, including the rejection of a cell lying just beyond a block endpoint.
+The estimate on the negative side has a further use.
+In the spatial lift, the sign of a nonincidence can only become more positive, so it suffices to control the added term relative to $h^2$ on incidences.
+
+\section{Balls tangent to a line}\label{sec:balls}
+
+We now realize the same incidence system with balls in $\R^3$.
+A useful feature of tangency is that it relates the radius to two coordinates of the center, cancelling the constant term from these coordinates.
+On a parabolic cylinder a linear term in the third coordinate can then adjust the coefficient of the square of the second.
+This produces the variable quadratic coefficient $v^2$ in~\eqref{eq:D}.
+
+\subsection{The lift and its error term}
+
+Fix $\delta>0$ and choose $0<\tau\le1/2$ with $\tau^2<\delta$.
+We first allow any $0<\lambda\le1/4$ and will choose it as a function of $d$.
+Map a planar point to
+\begin{equation}\label{eq:lift}
+       L(x,y)=(2\tau^2\lambda x,\ 2\tau\lambda y,\ 2\tau^2\lambda^2y^2).
+\end{equation}
+The image is on the cylinder $2z=y^2$, in spatial coordinates.
+Given $1\le a<2$ and $0<v\le1$, set
+\begin{align}
+    c&=(c_x,c_y,c_z)
+       =(2\tau^2\lambda a,\ 2\tau^3\lambda v,\ 1-\tau^2v^2),\label{eq:center}\\
+    r^2&=c_y^2+c_z^2. \label{eq:radius}
+\end{align}
+In particular $c_z\ge3/4$ and $r>0$.
+Write $\powr_{a,v}(p)=\|p-c\|^2-r^2$.
+The range is the ball where this power is negative.
+
+\begin{lemma}\label{lem:lift}
+For all $(x,y)\in\R^2$,
+\begin{equation}\label{eq:power}
+    \powr_{a,v}\bigl(L(x,y)\bigr)
+        = 4\tau^4\lambda^2\bigl(D_{a,v}(x,y)+\lambda^2 y^4\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $(\xi,\eta,\zeta)=L(x,y)$.
+Using~\eqref{eq:radius} and $2\zeta=\eta^2$ gives
+\begin{align*}
+  \powr_{a,v}(\xi,\eta,\zeta)
+     &= (\xi-c_x)^2+\eta^2-2c_y\eta+\zeta^2-2c_z\zeta\\
+     &= (\xi-c_x)^2+(1-c_z)\eta^2-2c_y\eta+\zeta^2 .
+\end{align*}
+Since $1-c_z=\tau^2v^2$, division by $4\tau^4\lambda^2$ gives the terms
+$(x-a)^2$, $v^2y^2$, $-2vy$, and $\lambda^2y^4$, respectively.
+\end{proof}
+
+The factor outside the parentheses in~\eqref{eq:power} is positive.
+Hence $\tau$ has no influence on the incidence decision.
+It remains to choose $\lambda$ independently of the row and the query, even though the positive margin $h^2/2$ available at an incidence may be very small.
+
+\begin{lemma}[One scale for all entries]\label{lem:scale}
+Put $K=8^d$ and $\lambda=2^{-16K}$.
+For every row $R$ and every cell $(s,t)$ we have
+\[
+            \lambda (Y_R^2)^2 \le \frac{Y_R}{2B_t}.
+\]
+\end{lemma}
+\begin{proof}
+Both $Y_R$ and $B_t$ are positive and at most $2^{3K}$ by~\eqref{eq:row} and Lemma~\ref{lem:blocks}.
+Consequently
+\[
+           2\lambda Y_R^3 B_t\le 2^{1-16K+12K}\le 1 .
+\]
+Multiplication by $Y_R/(2B_t)$ yields the claim.
+\end{proof}
+
+For the data point $L(X_R,Y_R^2)$ and the center specified by $a=A_s$ and $v=B_t^{-2}$, the additional term inside the parentheses of~\eqref{eq:power} is at most $h^2/4$ by Lemma~\ref{lem:scale}.
+An incidence therefore has strictly negative power by Proposition~\ref{prop:ellipse}.
+A nonincidence has positive power since the extra term is nonnegative.
+
+\subsection{Simultaneous geometric restrictions}
+
+\begin{lemma}\label{lem:restrictions}
+All balls defined by~\eqref{eq:center}--\eqref{eq:radius} with the above parameter bounds belong to $\B_\delta^*$.
+\end{lemma}
+\begin{proof}
+For a point $(u,0,0)$ on the $x$-axis the power is $(u-c_x)^2$.
+The sphere meets the axis exactly at $(c_x,0,0)$ and the open ball misses the axis.
+Moreover
+\[
+                r\ge c_z=1-\tau^2v^2>1-\delta ,
+\]
+and expanding the squared radius gives
+\[
+                r^2=1-\tau^2v^2(2-\tau^2v^2-4\tau^4\lambda^2)<1 .
+\]
+The last inequality uses $\tau^2v^2\le1/4$ and $4\tau^4\lambda^2\le1/64$.
+Finally, at the prescribed common point the power is
+\[
+ \powr_{a,v}(0,0,1)=4\tau^4\lambda^2 a^2+2\tau^2v^2-1
+                 \le 1/16+1/2-1<0 .\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:balls}
+For every $d\ge1$ and $\delta>0$, the points $L(X_R,Y_R^2)$ and the balls~\eqref{eq:center}--\eqref{eq:radius} with $a=A_s$, $v=B_t^{-2}$ and $\lambda=2^{-16\cdot 8^d}$ realize~\eqref{eq:faithful} in $\B_\delta^*$.
+No data point lies on a query sphere.
+\end{proposition}
+\begin{proof}
+The two strict signs following Lemma~\ref{lem:scale} establish the equivalence in~\eqref{eq:faithful} and exclude equality. Lemma~\ref{lem:restrictions} establishes the restrictions on every query.
+\end{proof}
+
+\section{The two inequalities}\label{sec:end}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:restricted}]
+Choose $d$ by Proposition~\ref{prop:transfer}.
+Propositions~\ref{prop:tri}, \ref{prop:ellipse}, and~\ref{prop:balls} realize the same table at this depth.
+The transfer proposition gives the claimed lower bound for the three realizations, including their stated restrictions.
+Taking the larger families $\E_{\rm axis}$ and $\B_3$ preserves the bound.
+The choice of a subset of the input is essential here, since it gives a set of rows to which Lemma~\ref{lem:paths} applies.
+Lemma~\ref{lem:vc} gives the VC dimension for the finite witnesses.
+The coordinate constraints follow from~\eqref{eq:row} and~\eqref{eq:lift}, and Proposition~\ref{prop:bits} below gives the bit bound.
+
+For the upper bound a ball test is a linear sign test on the five features
+\[
+                        (1,x,y,z,x^2+y^2+z^2).
+\]
+An axis-parallel ellipse test uses $(1,x,y,x^2,y^2)$.
+Each family thus has bounded VC dimension.
+Each triangle or truncated triangle is an intersection of a fixed number of halfplanes, allowing both strict and non-strict tests.
+The number of their traces on $m$ points is at most the product of the corresponding halfplane trace counts, which is polynomial in $m$ by the Sauer--Shelah lemma~\cite{Sau72,She72}.
+Hence they too have bounded VC dimension.
+The $\eps$-net theorem~\cite{HW87} gives the asserted upper bounds with an absolute constant for all six families.
+\end{proof}
+
+\paragraph{The role of the two scales.}
+The planar encoding uses a large range of vertical semiaxes. The lift converts their reciprocals into small differences between center heights.
+For a fixed table one may shrink the radius window as far as desired by reducing $\tau$.
+Setting $\tau=0$ would collapse all the data points in~\eqref{eq:lift} and annihilate the factor in~\eqref{eq:power}. Thus the proof supplies no equal-radius realization.
+Similarly, the construction gives no lower bound of logarithmic order for ellipses of fixed aspect ratio.
+
+\section{Dyadic parameters}\label{app:bits}
+
+For $m\ge0$, let $\bits_m$ consist of real numbers $x$ with $2^m x\in\Z$ and $|x|\le 2^m$.
+Each has a representation $z/2^m$ with an integer $|z|\le 2^{2m}$.
+The sets are nested, and
+\[
+      x\in\bits_m,\quad y\in\bits_k
+       \quad\Longrightarrow\quad
+       xy\in\bits_{m+k},\qquad x\pm y\in\bits_{m+k+1}.
+\]
+Both rules follow by clearing denominators and bounding absolute values.
+
+\begin{proposition}\label{prop:bits}
+For any $\delta>0$ choose an integer $m\ge0$ with $2^m>1/\delta$, and set
+$\tau=2^{-(m+1)}$. For every $d\ge1$, write $K=8^d$.
+The planar data, triangle parameters, ellipse centers and semiaxes all belong coordinatewise to $\bits_{22K}$.
+The lifted points, ball centers and squared radii belong coordinatewise to
+$\bits_{128(m+1+K)}$.
+\end{proposition}
+
+\begin{proof}
+We have $\tau\le1/2$ and $\tau^2<\delta$.
+The sum defining $A_s$ has denominator dividing $2^{4K}$ and $1\le A_s<2$, so in particular $A_s\in\bits_{6K}$.
+By~\eqref{eq:code}, $B_t$ is an integer and $Z_t\le3K$.
+It follows that $B_t\in\bits_{3K}$ and both $V$ and $v$ lie in $\bits_{6K}$.
+Since $\sigma_j\in\bits_{4K}$, equation~\eqref{eq:row} gives
+\[
+    X_R\in\bits_{18K+3}\subseteq\bits_{21K},\qquad
+    Y_R\in\bits_{11K},\qquad Y_R^2\in\bits_{22K}.
+\]
+In particular the coefficient $v^2$ in~\eqref{eq:D} also fits the planar budget.
+
+Write $p=m+1$, so $\tau\in\bits_p$ and $\lambda\in\bits_{16K}$.
+The following indices suffice by direct substitution into~\eqref{eq:lift}--\eqref{eq:radius}.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & First coordinate & Second coordinate & Third coordinate\\
+\midrule
+$L(X_R,Y_R^2)$ & $1+2p+37K$ & $1+p+38K$ & $1+2p+76K$\\
+$c$            & $1+2p+22K$ & $1+3p+22K$ & $1+2p+12K$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Squaring the last two center coordinates and adding gives index $5+10p+68K$ for $r^2$.
+All displayed indices are at most $128(p+K)$.
+Since $2^d\le4/(3\eps)$ at the depth in Proposition~\ref{prop:transfer}, we have $K=(2^d)^3=O(\eps^{-3})$.
+This proves the asserted bit bound.
+\end{proof}
+
+\section{Formalization and an explicit upper bound}\label{app:lean}
+
+The Lean~4 project uses Mathlib~\cite{MU21,Mathlib20}. In \file{TightBounds.lean} the statement
+\file{primal_tight_logarithmic} gives the following two bounds for the extremal cardinality.
+\[
+    \frac{\lgTwo(1/\eps)}{9\eps}
+       \quad\text{and}\quad \frac{24576\,\lgTwo(1/\eps)}{\eps}.
+\]
+We include the elementary estimate giving the second constant to make the correspondence with the formal statement explicit.
+No optimization of the upper constant is intended.
+
+\subsection{The finite sampling estimate}
+
+For any of our six families the number of different traces on a word of $m\ge1$ sample points is at most $(m+1)^{25}$, counting positions even if sample points repeat.
+Indeed, linear sign tests on $k$ features have VC dimension at most $k$, by linear dependence. In a nontrivial dependence choose the sign so some coefficient is positive. Requiring a strictly negative test exactly on the positive coefficients contradicts the dependence.
+The Sauer--Shelah bound gives at most $\sum_{i=0}^k\binom{m}{i}\le(m+1)^k$ traces.
+Five features suffice for each ball or ellipse, and at most five halfplane tests, each on three features, suffice for each triangle family.
+A complemented strict test covers a closed constraint.
+
+Choose an integer $j$ with $2^{j-1}\le1/\eps<2^j$ and put
+\[
+             D=2^j,\qquad h=2048(j+1),\qquad m=2Dh .
+\]
+Take two independent uniform words $U,W$ of length $m$ over a nonempty finite set $P$.
+Consider the event that some range misses $U$ and contains at least $h$ positions of $W$.
+If every first word misses a range of mass at least $1/D$, fix one such range for each $U$.
+Conditional on $U$, the expected number of hits in $W$ is at least $m/D=2h$.
+Since the count is bounded by $m$, the probability of at least $h$ hits is at least $h/m=1/(2D)$.
+This lower bounds the probability of the event.
+
+Independently swap each pair of corresponding positions of $U,W$ with probability $1/2$.
+The joint distribution is unchanged.
+For fixed original words there are at most $(m+1)^{50}$ pairs of traces.
+For any pair compatible with the event after swapping, no position belongs to both traces, and at least $h$ positions have a prescribed swap outcome.
+The event therefore has probability at most $(m+1)^{50}2^{-h}$.
+But $j+1\le2^j$ yields $m+1\le2^{13+2j}$, so
+\[
+            2D(m+1)^{50}\le2^{1+j+50(13+2j)}<2^h .
+\]
+This contradiction gives a word hitting all ranges of mass at least $1/D$.
+Its set of distinct letters is a strong $\eps$-net since $1/D\le\eps$.
+Its cardinality is at most
+\[
+          m\le 8192\,\frac{\lgTwo(1/\eps)+2}{\eps}
+               \le 24576\,\frac{\lgTwo(1/\eps)}{\eps}
+               \qquad (0<\eps\le1/2).
+\]
+
+\subsection{Proof correspondence}
+
+The proof uses two heaviness predicates, with the strict threshold in the finite lower bound and the inclusive threshold in the extremal function.
+For each nonempty input the entire input is a net, so the minimum is over a nonempty set of integers.
+The upper bound uses the inclusive threshold as well.
+The modules below are in the \texttt{EpsNetsAnalysis} library.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{.42\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}@{}}
+\toprule
+Mathematical statement & Modules\\
+\midrule
+Grid, transfer and VC dimension &
+\texttt{BinaryGrid}, \texttt{BinaryVC}\\
+Encoding and margins &
+\texttt{BinaryScales}, \texttt{BinaryMargins}\\
+Planar and spatial realizations &
+\texttt{BinaryPlanar}, \texttt{BinaryBalls}\\
+Finite witnesses at real thresholds &
+\texttt{BinaryPrimal}\\
+Dyadic witnesses and bit bounds &
+\texttt{BinaryBits}, \texttt{RationalWitness}\\
+Finite sampling and trace growth &
+\texttt{SamplePairs}, \texttt{SampleSwaps}, \texttt{SampleUpper}, \texttt{TraceDimension}, \texttt{GrowthGeometry}\\
+Strong nets and extremal bounds &
+\texttt{NetDefinitions}, \texttt{TightBounds}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The finite witness theorem uses existence of a common positive scale for the lift.
+The theorem \texttt{rational\_grid} additionally verifies the explicit scale of Lemma~\ref{lem:scale}, the signs on every entry and the dyadic bounds.
+The VC dimension check applies to the selected family of distinct traces.
+The file \texttt{analysis/checks/Axioms.lean} lists the declarations for the axiom audit.
+The archive instructions describe the build and the correspondence between notation and declaration names.
+
+An independent check in \texttt{verify\_grid.py} evaluates the defining inequalities directly in rational arithmetic at depths one through three.
+It checks both signs of the incidence table, the VC dimension of the finite traces and the inequality~\eqref{eq:miss} for every candidate subset.
+The proof for arbitrary depth uses no output from this computation.

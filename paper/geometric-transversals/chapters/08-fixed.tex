@@ -1,0 +1,53 @@
+The complement of a strong net contains no heavy trace. Write $H(N,r)$ for the largest minimum net size among inputs of size $N$ for the family under discussion. Then $N-H(N,r)$ is the least possible maximum number of points one can leave out.
+
+\begin{theorem}[Fixed thresholds]\label{thm:omissions}
+For each fixed integer $r\ge2$ and $k=r-1$,
+\[
+ N-H(N,r)=\Theta_r(N^{1-1/k})
+\]
+for three-dimensional balls, unit balls containing the origin, and axis-parallel ellipses, even when tangent to both coordinate axes. In particular $H(1000,4)\ge729$.
+\end{theorem}
+
+\begin{proof}
+Use $k$ digits of radices $m_0,\ldots,m_{k-1}\ge2$ from low to high. Set $M_0=1$, $M_{p+1}=m_pM_p$, $L=M_k$. The required traces on addresses $0\le i<L$ are
+\[
+ E(a,b)=\{a+((b-a)\bmod M_p):0\le p\le k\},\qquad 0\le a\le b<L.
+\]
+Coincident addresses count once. With $D=64\max m_p$, use
+\[
+ w_i=D^{-4(i+1)},\quad x_i=\frac{2w_i}{1+w_i^2},\quad
+ t_i=\sum_{p<k}i_pD^{1-2M_p},\qquad V(t)=\frac{(1-t^2,2t)}{1+t^2}.
+\]
+Planar sites are $(x_i,1+t_i)$, with ellipse center and semiaxes both $(x_a,1+t_b)$. Spatial sites are $(x_i,V(t_i))$, with unit-ball center $(x_a,2w_a^2 V(t_b)/(1+w_a^2))$. Its squared norm is $4w_a^2/(1+w_a^2)<1$. Both tests have the form
+\[
+ U<2z-z^2,\qquad z=x_i/x_a,\qquad (t_i-t_b)^2/2\le U\le4(t_i-t_b)^2.
+\]
+Indeed the planar term is $(t_i-t_b)^2/(1+t_b)^2$ and the spatial term is $(1+w_a^2)(1-V(t_i)\cdot V(t_b))$. For $i<a$ we have $z>2$. For $i\ge a$ it lies in $(0,1]$, within a factor two of $D^{-4(i-a)}$. The point $b$ passes. Otherwise let $p$ be the first digit where $i$ and $b$ differ. Then
+\[
+ \tfrac12D^{1-2M_p}\le |t_i-t_b|\le 2(\max m_j)D^{1-2M_p}.
+\]
+Consequently $i-a<M_p$ gives $U<z/2$ and $i-a\ge M_p$ gives $U>2z$. The former picks the first address at least $a$ congruent to $b$ modulo $M_p$. Conversely each listed address has at least the prescribed number of matching low digits. This proves exact realization, with strict margins even in the presence of carries.
+
+Consider just the paths increasing every digit once, from the lowest upward. In any coordinatewise down-set $W$ an avoiding subset has size at most the number of addresses with a zero digit. On each lowest-digit line remove the smallest occupied entry, at a cost at most the size of slice zero. Every remaining entry has a predecessor on that line, so each remaining slice avoids the shorter path. Slice zero is empty. Induct on the number of digits, the zero-dimensional path being a single point. Conversely every complete path has a last point with no zero digit. Apply this to the initial segment $[0,N)$ with all radices $\ceil{N^{1/k}}$. It gives
+\[
+ N-H(N,k+1)\le L-\prod_{p<k}(m_p-1)\le(k+o(1))N^{1-1/k}.
+\]
+For $N=1000$, $k=3$, the lower bound on the hitting number is $9^3$.
+
+For the other direction lift to four-dimensional halfspaces and shrink each heavy trace to exactly $r$ sites in the full halfspace family. There are at most $2(r+2)^2N^2$ such traces. To see this, preserve finite strict separations while perturbing to general position. For $N\ge5$ each separation cone in five homogeneous coefficients is full-dimensional and pointed, so has at least five extreme rays. Each gives an oriented hyperplane through four sites with at most $r$ sites on the positive side. Given that plane there are at most six boundary assignments of the required size. Retain each point independently with probability $p=2/(r+2)$. With probability at least $p^4(1-p)^r\ge p^4e^{-2}$ an oriented plane survives with empty positive side. A sample of size $s$ has at most $\binom s2$ such planes by $f_3=f_1-f_0$ for a simplicial four-polytope, counting two directions at $s=4$. Take expectations and multiply by $6/5$. The small cases follow by counting subsets.
+
+Finally sample with probability $q=(2r(r+2)^2N)^{-1/(r-1)}$ and remove one point from each surviving $r$-trace. The expected remainder is at least $(1-1/r)Nq$. Its complement meets every original heavy range.
+\end{proof}
+
+\section{The square-root transition}
+For triples choose two radices whose sum is $\ceil{2\sqrt N}$, as equal as possible. Their product is at least $N$. The surviving initial segment gives $N-H(N,3)\le\ceil{2\sqrt N}-1$. In this case a forbidden path is a corner of a rectangular grid. Every point of a corner-free set is extreme in its row or column in the relevant direction. The two counts overlap at least once. In particular 937 sites can be necessary at $N=1000$.
+
+For growing thresholds the factor $k$ from the digit product matters. The randomized digit permutations of \noteid{99} give the uniform comparison
+\[
+ cN^{1-1/k}\le N-H(N,k+1)\le C N^{1-1/k}(1+\ln N/k)^6 .
+\]
+This is a separate input when $k$ grows. Taking logarithms gives $\ln(N/(N-H(N,r)))\sim\ln N/(r-1)$ throughout $2\le r=o(\ln N)$. In the next two regimes Theorem~\ref{thm:profile} gives the continuation with $\ln(N/r)$ in place of $\ln N$, for balls in three dimensions and unrestricted axis-parallel ellipses.
+
+\heading{Why retain a second construction?}
+The direct geometric encoding above can use $O(L\ln D)$ bits. The following tree and interval constructions give much shorter coordinates. Their larger omission bounds have a different use when we prescribe the bit budget.
+\sources{Notes 60, 70, 77--78 and 99. The formal theorem for equal radices is in \file{DigitPaths.lean}.}

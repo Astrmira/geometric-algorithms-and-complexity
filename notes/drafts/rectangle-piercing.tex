@@ -12,12 +12,14 @@ For a finite family of axis-parallel rectangles in the plane let $\nu$ be its ma
 \]
 In particular $\tau\le663410\,\nu$. For any finitely supported probability measure $\mu$ on the plane and $0<\eps\le1$, at most $74/\eps$ points meet every axis-parallel rectangle of mass at least $\eps$.}
 
-\heading{Provenance}
-Zerbib's preprint [1] gives a linear piercing bound for rectangles, which already implies the linear order in the weak-net question of [2, Problem 3]. We use its decomposition by labels, geometric transfer of weights and treatment of crossings. We also use the disjoint-box sampling method of Rao, Eom and Kim [3]. The purpose of this note is to give explicit smaller constants and a proof of the estimates used here.
-
-Both directions and all scales now share one random parameter. Open time intervals control how portions of different signs can interact. We charge adjacent scales directly and transfer only the remainder. A four-step trimming argument gives a box-mass estimate for the final sampling step. We recurse on fractional piercing weight.
+\heading{Proof outline}
+We first bound fractional piercing weight in terms of the packing number. A single random parameter couples both directions across all scales. We use open intervals to control interactions between signs and charge adjacent scales directly. Four successive cuts bound the mass of a random box. We then round the fractional solution by recursing on its remaining weight.
 
 \heading{The weak-net consequence}
+For the rectangle problem in [2, Problem 3], write $F_{\rm weak}(\eps)$ for the worst-case minimum size of a weak net. We obtain
+\[
+   \floor{1/\eps}\le F_{\rm weak}(\eps)\le 74/\eps.
+\]
 Replace each heavy rectangle by the closed bounding box of its intersection with the support of $\mu$. The box is still contained in the original rectangle. Only finitely many different boxes occur, and $\mu/\eps$ is a fractional piercing. Apply the second bound in the theorem. Points of a weak net may be outside the support. A matching order follows by taking $\floor{1/\eps}$ separated sites with equal weights and tiny disjoint rectangles around them.
 
 \sectionpage{01  /  REDUCTIONS AND LABELS}{From fractional weight to depth}{depth}
@@ -33,10 +35,10 @@ Keep the distinct minimal members. This preserves both piercing optima and $\nu$
 
 For a nonempty family, the $q\tau^*$ resulting rectangles have depth between 4 and $q$ by the common point property, and packing number at most $\nu$. Apply (1) and divide by $q$.
 
-\heading{The labeling rule of [1, Lemma 6]}
+\heading{Dyadic labels}
 Use $+$ for vertical and $-$ for horizontal. Write $S\spans{d}T$ if $S$ strictly spans $T$ in direction $d$ and the other projections meet. If $S$ is strictly inside the projection of $T$ in the other coordinate, this is a crossing. Otherwise $S$ contains a whole side of $T$. There is at most one span direction from $S$ to $T$.
 
-Write $T=X_T\times Y_T$. Take the least power of two $N\ge D$ and its dyadic cells in $[0,N)$. Process rectangles in decreasing height. For $x\in X_T$ let
+Write $T=X_T\times Y_T$. Take the least power of two $N\ge D$ and its dyadic cells in $[0,N)$. Process rectangles in decreasing height using the dyadic rule of [1, Lemma 6]. For $x\in X_T$ let
 \[
        d_T(x,b)=\#\{H:H\spans{+}T,\ x\in X_H,\ \ell(H)<b\}.
 \]
@@ -86,7 +88,7 @@ Proceed from large to small scales. The bound already established at $W$ makes t
 
 \lead{Base crossings} Only vertical crossings contribute. Apply the removal count of the preceding page for $64w$. At scale one the strict label interval admits no positive integer difference.
 
-\lead{Transferred crossings} A crossing $R\spans{d}T$ in this sum has sign $d$. Each portion on $S$ counted in $b_W^d(R)$ is counted in $L_W^d(T)$. Indeed $S\spans{d}T$ by containment along the two axes. A mark excluded from the height interval of $R$ is also outside that of $T$. The signed difference in (3) changes by less than $W/8$. For a fixed portion, take one coordinate in the $d$-projection of $T$ and pair it with the two ends of the other projection of $S$. Every possible $R$ contains one of these two points by noncontainment. This is the multiplicity argument of [1, Lemma 9]. Depth bounds the multiplicity by $64w$. By (4) this part is at most $64w L_W(T)/(192W)\le64w$. The three estimates prove the claim.
+\lead{Transferred crossings} A crossing $R\spans{d}T$ in this sum has sign $d$. Each portion on $S$ counted in $b_W^d(R)$ is counted in $L_W^d(T)$. Indeed $S\spans{d}T$ by containment along the two axes. A mark excluded from the height interval of $R$ is also outside that of $T$. The signed difference in (3) changes by less than $W/8$. For a fixed portion, take one coordinate in the $d$-projection of $T$ and pair it with the two ends of the other projection of $S$. Every possible $R$ contains one of these two points by noncontainment~[1, Lemma 9]. Depth bounds the multiplicity by $64w$. By (4) this part is at most $64w L_W(T)/(192W)\le64w$. The three estimates prove the claim.
 
 \sectionpage{04  /  SELECTION}{One parameter for every scale}{sample}
 Every positive portion occurs at a scale $W\le D/4$. A base portion for $W>1$ requires $4W$ contacts at one point. For $W=1$ use $D\ge4$. All other portions require a positive portion at a larger scale.
@@ -165,7 +167,7 @@ For an integer check, $(\sum_{j=0}^{36}(493/32)^j/j!)^4>24(8965\cdot240)^4$. Eve
 
 \heading{Sources and checks}
 {\small
-\refrow{[1]}{S.~Zerbib, \href{https://hexagonmath.org/2612.01301v1}{Hexagon 2612.01301v1}, 11 December 2026, especially Sections 3--5. The platform records partial human understanding of this preprint.}
+\refrow{[1]}{S.~Zerbib, \href{https://hexagonmath.org/2612.01301v1}{\emph{A linear bound for piercing axis-parallel rectangles}}, Hexagon 2612.01301v1 (2026).}
 \refrow{[2]}{N.~H. Mustafa and K.~Varadarajan, \href{https://arxiv.org/pdf/1702.03676\#page=21}{\emph{Epsilon-approximations and epsilon-nets}}, Section 47.6.}
 \refrow{[3]}{Rao, Eom and Kim, \href{https://arxiv.org/pdf/2610.16703\#page=5}{arXiv:2610.16703}, Section 3, in particular Lemma 3.2.}
 See Note 53 and \file{experiments/verify_rectangle_piercing.py} for finite checks of labels, transfers, the joint probabilities and the numerical inequality.}

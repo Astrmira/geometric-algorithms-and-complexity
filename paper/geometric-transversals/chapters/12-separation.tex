@@ -1,0 +1,111 @@
+\section{An integrated upper bound for one sample}\label{sec:integral}
+We prove the geometric estimate used in Corollary~\ref{cor:precision}. Throughout this section logs are binary. Let $L=\ceil{\log_2(2N)}$, $J=\log_2(2L)$, $K=L^{1/4}$, $\eta=J^{-1/64}$ and $P=\ceil{\eta L}$. Let $\Delta_X,\Delta_Y$ be the ratios of coordinate span to minimum positive difference, with ratio one for a constant coordinate.
+
+\begin{theorem}\label{thm:integral}
+If $\ln\max(\Delta_X,\Delta_Y)\le N^C$ and $b,C$ are fixed, the tests
+\[
+                         P_1(X)+P_2(Y)<0,\qquad \deg P_i\le b
+\]
+satisfy $N^{-1}\sum_{r=1}^N\tau_r=O_{b,C}(L^2/J^{1/64})$. Repeated sites are allowed. In particular this holds for axis-parallel ellipses and, with the corresponding fixed degree, all balls on any single polynomial cylinder $(X,Y,f(Y))$.
+\end{theorem}
+
+It suffices to cover traces in each dyadic band $[r,2r)$ at cost $T_r$ with $\sum rT_r$ bounded by the stated total. Each such net contributes to at most $2r$ integer thresholds. For each trace choose one query and divide its hits into a bounded number of classes. If some class contains at least $cr$ sites, for a sufficiently small fixed $c$, its net may hit anywhere in the original query. The number of original traces is polynomial by linear lifting.
+
+\subsection{Three grouping estimates}
+Suppose the sites occur in groups with total multiplicity at most $NL^{O(1)}2^{O(P)}$. The following situations cost $O(N(J+P)/r)$.
+\begin{enumerate}
+\item Each query marks $cr$ distinct hits in one ordered group and any two queries there have uniformly bounded alternations of marks outside the other's original trace.
+\item The group is a rooted tree with ordered positions at each node. Marks lie along one path, with the preceding alternation condition required only in the common initial path of two queries.
+\item Each occurrence has three fixed real coordinates and the marked piece consists of an interval in one coordinate and one-sided inequalities in the other two, contained in the original trace.
+\end{enumerate}
+For the first assertion take maximal representatives of pair intersection below $l=\delta r$ on original traces. The ordered packing proof of Chapter~\ref{ch:precision} works unchanged with marks, since an exterior mass $l$ guarantees an exclusive term. It gives $O(m(1+\log(2m))^{O(1)}/l)$ representatives on $m$ occurrences for sufficiently small $\delta$. For the second use the heaviest child by subtree size to form chains. A path changes chains at most $\log_2 m$ times. With forbidden length $s$ require $b_s=4^{s+3}l$ marks. If a chain contains $b_s/4$, assign to it and use the ordered estimate with length $s+1$, since beyond divergence at most one path stays on the chain. Otherwise leave the first chain at whose exit cumulative mass reaches $l$, assigning to the next chain's subtree. Less than $l+b_s/4$ mass was used, leaving at least $b_{s-1}$. For any two queries so assigned, an exclusive earlier mark is available on their common prefix. Induct on $s$, starting with at most one query at zero. Total size of possible next subtrees is at most $m(1+\log_2m)$. For $l<1$ use disjointness.
+
+For the third assertion split the interval at the first separating node of a balanced rank tree. On each half only three one-sided tests remain. Passing to positive ranks transforms these into the halfspace $4^{i-a}+4^{j-b}+4^{k-c}<7/2$. In a size band $[u,2u)$ take representatives with intersections below $u/2$. Sampling $O((m/u)L)$ times preserves their distinctions and keeps all sizes $O(L)$ with positive probability by binomial tails. The three-dimensional shallow bound gives $(m/u)L^{O(1)}$ representatives. The extra rank levels cost only a polynomial in $L$. In all three cases use $O(J+P)$ global rounds of $O(N/r)$ samples and constant-size local repairs as in Theorem~\ref{thm:bits}, summing over size bands in the third case.
+
+A useful uniform version concerns a window of any $h$ consecutive times. If such a window can be covered by constantly many ordered pieces of total occurrence budget $NL^{O(1)}2^{O(h)}$, one net of $O(N/w)$ sites hits every query with some window contributing at least $w(h+J)$ hits. Use one sample of $\ceil{C'N/w}$ draws. For each $h$ and piece band $[u,2u)$ starting at a constant times $w(h+J)$, divide the sample into rounds of length $\ceil{C''N/u}$. The failure probability per representative is $2^{-\Omega(u/w)}$ with arbitrarily large exponent constant. Sum first over doubling $u$ and then $h$, paying $O(N/w)$ repairs altogether.
+
+\subsection{A comparison of two nested partitions}
+We isolate the counting argument used below. Suppose each remaining hit $p$ is assigned a time $0\le s_p\le D=O(L)$. For each site let $F_p(i,j)\ge0$ be nondecreasing in $i$, nonincreasing in $j$, with variation in the second variable at most $|j-j'|+O(J)$. Assume for $i\le i'$, $j\le j'$ that
+\[
+ F_p(i,j)+F_p(i',j')\ge F_p(i',j)+F_p(i,j')-O(J).
+\]
+Assume at time $t$ of a hit $p$ that $F_p(t,t)=\lambda+O(K)$, $\lambda=\log_2(N/r)$, and for hits $p,q$ of the same query at $s\le t$ require $F_p(k,t)=F_q(k,t)$ for $0\le k\le s$. With the uniform window estimate above, the combined cost is
+\begin{equation}\label{eq:timecost}
+                    \sum_r rT_r=O(NL^2/J^{1/16}).
+\end{equation}
+
+To prove this set $M=J^{1/16}$ and cap the first slope by
+\[
+ G_p(i,j)=\min_{0\le k\le i}\{F_p(k,j)+M(i-k)\}.
+\]
+This preserves monotonicity, the second variation bound and the equality for common prefixes. For the four-corner inequality, use the two minimizing indices in their original order when increasing, and interchange them on the right when reversed. If $G_p(t,t)<\lambda-C_0K$ for large constant $C_0$, a minimizer $k$ has $b'=t-k>0$. Any hit time $s\le k$ satisfies $t-s>Mb'+K$ by prefix equality and the second variation bound. If none exists then $b'\le L/M$, putting $t$ within $1+\ceil{L/M}$ steps of the first hit. Otherwise the last hit before or at $k$ and the next have gap $g>(M-1)b'+K$. Charge $t$ to a window of length $1+g/(M-1)$ from the next hit. The sum of lengths plus $J$ per window is $O(L/M)$ as gaps sum to $O(L)$ and only $O(L/K)$ exceed $K$. A heavy loss here costs $O(NL/(rM))$ by the uniform window estimate.
+
+For the remaining diagonal values put $\theta=1/M$, $\delta=\theta^3$. For a time interval $I=[a,b]$ define
+\[
+ U_I=G(a,a)-G(a,b),\qquad V_I=G(b,b)-G(a,b),\qquad
+ u_I=U_I/|I|,\quad v_I=V_I/|I|.
+\]
+Extend to a power-of-two interval of length comparable to $L$ by clamping endpoints and use integer dyadic splits. Either increment on two consecutive pieces sums to at most its value on their union plus $O(J)$, by the four-corner inequality. For a uniformly chosen site and time let $z_i$ be $u$ or $v$ of the containing level-$i$ interval. Until depth $\floor{(3/4)\log_2 L}$, $0\le z_i\le O(M)$ and
+\[
+ \sum_i\mathbb E(z_{i+1}-z_i)^2=O(M^2).
+\]
+Indeed $d_i=z_i-\mathbb E_i z_{i+1}\ge-O(2^iJ/L)$ conditional on site and current interval. Its signed expectations telescope, so $\sum_i\mathbb E|d_i|=O(M)$. Expand the square, using $2\mathbb E z_i d_i$ for the correction to the telescoping second moments.
+
+Take $k=\ceil{\log_2(M/\delta)}$. Averaging and Cauchy--Schwarz give one common level between $\frac14\log_2L$ and $\frac12\log_2L$ with the two mean squared $k$-step changes totaling $O(k^2M^2/J)$. Write $B$ for its length. Except on a fraction $O(k^2M^2/(J\delta^2))$ of site-interval pairs, the two sums $\sum_D |D|\,|z_D-z_I|$ over depth-$k$ subintervals $D$ are each at most $\delta B$. On these good pairs, for every $[s,t]\subset I$,
+\[
+ U_{[s,t]}=u_I(t-s)+O(\delta B),\qquad V_{[s,t]}=v_I(t-s)+O(\delta B).
+\]
+Sum full subintervals for the lower bound, using $2^kJ=o(\delta B)$ and endpoint lengths at most $\delta B/M$. Subtract the complementary estimates from the whole interval for the reverse bound.
+
+For each $r$ discard sites with a possible matching diagonal in a bad interval or one with $|u_I-v_I|\le\theta$. The diagonal oscillation is $O(MB)$ on bad pairs and $O(\theta B)$ on the other discarded pairs. As $K=o(\theta B)$ and $k^2 M^9/J=o(\theta)$ the discarded counts summed over bands are $O(\theta NL)$. Sample within each discarded set at rate $\min(1,C L/r)$ to hit all queries with a fixed fraction of hits there, using polynomial trace count. For the others, group retained hits by interval and $u_I$ in bins of width $\theta/4$. The second variation bound gives $O(1/\theta)$ bins. At $s\le t$ in one bin, the shared term cancels to give $U^p_{[s,t]}-V^q_{[s,t]}=O(K)$. Since $|u_I^p-v_I^q|>3\theta/4$, all these times lie in a window of length $O(\theta^2 B)$. One bin in one interval has $\Omega(rB\theta/L)$ hits. The window cost is $O(\theta NL/r)$. This proves \eqref{eq:timecost} after summing over the $O(L)$ bands. The argument applies within a group of size $n_0$ with prefactor $n_0$ and the original $L,J,K,\lambda$.
+
+\subsection{Locating an origin for each query}
+Split the polynomials into constantly many monotonicity intervals and reflect axes so $P_1$ decreases and $P_2$ increases. Constants require only rectangles. On a product with right and bottom endpoints $v,c$ subtract the endpoint values. Write $U=P_1(X)-P_1(v)$, $V=P_2(Y)-P_2(c)$ and $\rho=-P_1(v)-P_2(c)>0$. Cut both intervals where $U,V$ exceed $\rho$, leaving $[u,v]\times[c,d]$. After normalization to the unit interval the two polynomials divided by $\rho$ have bounded derivatives by interpolation at $j/b$. A corner rectangle $v-X\le\delta_b(v-u)$, $Y-c\le\delta_b(d-c)$ is inside the test for small fixed $\delta_b$. Rectangles throughout cost $O(NJ/r)$ using the usual strong rectangle bound~\cite{AES10}. Treat the two remaining directions symmetrically.
+
+On groups with all $X\le v$, ordering by $Y$ gives a bounded exclusive alternation for the monotone horizontal suffix tests, including the lower cutoff $u$. Two algebraic endpoints can exchange order only constantly many times. To handle shared branches factor the implicit polynomials and split at the real roots of leading coefficients, discriminants, nonzero pair resultants and cutoff comparisons. On each remaining interval distinct branches stay ordered and common ones coincide. The number of splits depends only on $b$.
+
+Build a balanced rank tree in $X$ with fanout $2^P$ or the node size if smaller. At the first split of the hits of $[u,v-\delta_b(v-u)]$ take all children preceding the last intersected child as a prefix. These prefixes use $O(N2^P/\eta)$ occurrences and the suffix estimate applies. A singleton interval is handled at its leaf. The last child itself is a group with origin $o$ equal to its minimum abscissa, so $u\le o\le v-\delta_b(v-u)$. The total sizes of all such groups are $O(N/\eta)$. Handle $X=o$ and the vertical part already accepted at $o$ by rectangles. For the rest take $P_2(s)=-P_1(o)$ and $t=X-o$, $R_0=v-o$. After removing a possible all-accepted rectangle and equality edges, the criterion is
+\[
+ 0<Y-s<F(t),\quad F=H^{-1}\circ G,\quad
+ G(t)=P_1(o)-P_1(o+t),\quad H(z)=P_2(s+z)-P_2(s).
+\]
+Both functions start at zero and increase strictly. If the root does not occur, the vertical section is already complete or empty. For $G=\sum g_i t^i$, interpolation of $G(tu)/G(t)$ on $[0,1]$ shows $G(t)\asymp_b\max_i|g_i|t^i$, and likewise for $H$. Dominant terms change only constantly often. On each piece write $H_*=-\nu\log_2 t$, $A=-\nu\log_2 R_0$. Then for some $B\ge4$ depending only on the degree,
+\[
+ 2^{-B}2^{\xi-H_*}\le F(t)\le2^B2^{\xi-H_*},\quad
+ \nu=i/j,\qquad 2^\xi=(|g_i|/|h_j|)^{1/j}.
+\]
+The gap $H_*-A$ is bounded below by a positive constant. Its relevant dyadic times $i=\floor{\log_2(H_*-A)}$ number $O_C(L)$, since $o$ is a sample coordinate and the span of $H_*$ is $O_b(N^C)$. If every point has $H_*\ge A$ the horizontal suffix estimate already applies. Bounded initial times and the constantly many times whose enlarged interval $[A+(7/8)2^i,A+(17/8)2^i]$ crosses a piece endpoint are treated separately. For any $h$ consecutive times beginning at $i$ cover their horizontal span by the shortest consecutive string of cells of length $2^{i-3}$. There are $O(L2^{2h+8})$ candidate strings through any site, and all satisfy $X\le v$. Thus the uniform window estimate applies.
+
+\subsection{Boundary hits and changes of vertical population}
+Use two nested grids of side $2^j$ with endpoints $2^j\Z$ and $2^j(\Z+(-1)^j/3)$. An interval shorter than a third of a cell fits in one grid. A depth $d$ denotes side $2^{-d}$. Work with finite representative queries, so finite portions suffice.
+
+First suppose $Y-s\ge2^{-B-6}2^{\xi-H_*}$. For $2^{-j-1}<Y-s\le2^{-j}$ choose a depth $j-3$ cell containing both values. They separate by depth $j+3$. If the fine cell of $s$ contains less than $2^{-K}$ of the coarse count, then there are $O(1+L/K)$ such $j$ along that path, by telescoping log losses in six residue classes. Each fixes $H_*$ to bounded width for this query. Single-time windows cost $O(NLJ/(Kr))$. Otherwise the path of $Y$ loses a fraction at least $2^{-K}$ in six levels. Thus a site admits at most $O(2^KL)$ such $j$, and as many possible integers $\ell=\floor\xi$ up to a constant.
+
+For each such $\ell$ put this site at every possible cell for $s$ of depth $\floor{H_*}-\ell+B+12$. There are boundedly many, and all their values are below $Y$. Order within a cell by $H_*$. For one query these occurrences lie on a path. On a common prefix both lower endpoints are below the marks. The domains are intervals and within their overlap genuine exclusivity requires the two upper boundary graphs to exchange order. The bounded algebraic alternation argument applies. The tree estimate costs $O(N(K+J)/r)$.
+
+Now use the smaller interior hits. Put $d_*=\floor{A-\xi}$. At time $i$ take the cells $B_0,B_i,D_i$ containing $s$ at depths $d_*,d_*+2^{i-5},d_*+2^{i+4}$. Choose the grid so $B_i$ contains all the hits of this step, splitting by the two grid choices. Increase the first time by a degree-dependent constant as needed. Choose $m_*=2^{jP}$ with $m_*\le\#B_0<2^Pm_*$. There are $O(1/\eta)$ possibilities per label. Steps with $\#D_i<m_*\le\#B_i$ number at most a constant since $D_i$ contains $B_{i+9}$.
+
+For $\#D_i\ge m_*$ take the last such hit time $i_*$. Descend from $D_{i_*}$ to a minimal cell with at least $m_*$ sites and use a fixed ordinate $s'$ there. Given a hit and $m_*$, its highest ancestor of count below $2^Pm_*$ contains $B_0$, so the disjoint minimal cells give at most $2^P$ choices. Throughout the interval $I$ between first and last such $H_*$ values, $2^{H_*}|s-s'|<2^{\xi-B-8}$. The tests
+\[
+ H_*\in I,\qquad Y>s,\qquad 2^{H_*}(Y-s')<2^{\xi-B-4}
+\]
+contain the early interior hits and imply true membership. They use three fixed coordinates in each group, at cost $O(N(P+J)/r)$.
+
+\subsection{Late hits}
+For $\#B_i<m_*$ use the first cell $U$ on the path of $s$ with fewer than $m_*$ sites. Its depth satisfies $d_*<d_U\le d_*+2^{i-5}$. The hit and $m_*$ identify $U$ uniquely, and all late groups have total size $O(N/\eta^2)$. Within one group of size $n_0$ use horizontal cells in $H_*$ of lengths $2^{i+5},2^{i-3}$ and vertical depths $d_U+2^{i-3},d_U+2^{i+4}$. Use the two grids per axis to contain the needed intervals in one coarse cell of each kind. The fine vertical length $e_i$ satisfies $2^{H_*}e_i<2^{\xi-B-8}$ on the whole participating fine horizontal cell.
+
+Large log losses above $K$ from coarse to fine on the query path cost single-time windows as before. Large losses on the site's own vertical path occur $O(n_0L/K)$ times in total. Group these occurrences by step, fine horizontal and coarse vertical cell, writing $V_0$ for their count in a group. If the maximum of one and the query log loss lies in $[b',2b')$, there are at most $2^{2b'}$ choices of the query fine cell. For each choose among special sites in cells strictly above it one minimizing $2^{H_*}(Y-s'')$, where $s''$ is its midpoint. The small error bound and interior slack ensure a true hit whenever an interior witness exists. Alternatively pay $O(V_0J/u)$ by the ordered estimate at $u=c'rb'/L$. This threshold suffices for some group if the special hits are heavy, because query loss coefficients sum to $O(L)$ by telescoping. For $u\le V_0$, summing the minimum of these two costs with dyadic weight $u$ gives $O(V_0J(1+b'))$ by splitting at $u=V_0J/2^{2b'}$. Sum over $O(J)$ dyadic $b'$ and groups for total $O(n_0L^2J^2/K)$.
+
+For each remaining site use
+\[
+ F_p(i,j)=\log_2\frac{N}{|Y_i(p)\cap X_j(p)|}
+\]
+on its coarse cells. Vertical cells refine and horizontal cells coarsen. The four-corner inequality holds except at $O(n_0L^{-5})$ sites. Indeed for a fixed coarse intersection of size $m$ and refined row and column counts $a,b$, the total mass of entries with cell count below $ab/(mL^{10})$ is at most $m/L^{10}$ by summation. Union over $O(L^4)$ choices. The same conditional counting over at most $2^h$ horizontal descendants bounds variation over $h$ steps by $h+O(J)$. The earlier and later hits share the later horizontal cell and all vertical ancestors of the earlier cell, giving prefix equality.
+
+Each coarse intersection has at most $2^{K+8}$ relevant fine intersections. Discard those with fraction below $2^{-2K}$, and in each fine intersection discard sites of rank strictly below $2^{-K}$ times its size in increasing $H_*$ or decreasing $Y$. Total exceptions are $O(n_0L2^{-K})$. A surviving interior hit ensures that a fraction at least $2^{-K}$ of its fine intersection is truly hit. For a vertical cell above $s$ use $H_*'\le H_*$ and monotonicity, with the vertical error absorbed by the slack. Within the cell of $s$ use $Y'\ge Y$ and the width bound across the fine horizontal cell. Every relevant coarse count is thus at most $2^{3K}2r$. Ignore times with fewer than $c'r/L$ sites, losing only a small fraction. The diagonal value differs from $\lambda$ by $O(K)$. Exceptions are covered by sampling at rate $\min(1,CL/r)$ from their union in each band. Applying \eqref{eq:timecost} within each late group and adding all earlier costs gives
+\[
+ O\left(NL(P+J+K+LJ/K)+NL^2/(\eta^2 J^{1/16})\right)
+       =O(NL^2/J^{1/64}).
+\]
+This proves Theorem~\ref{thm:integral}. Substitution of $(X-u)^2$ and $(Y-v)^2+(f(Y)-w)^2-R_b^2$ gives the cylinder claim. The argument uses one common function $f$ on the data.
+\sources{Notes 98, 120 and 122--128. The order of marks is required only before two paths diverge. This is why one fixed sample is accessible even though the queries have independent centers and semiaxes.}

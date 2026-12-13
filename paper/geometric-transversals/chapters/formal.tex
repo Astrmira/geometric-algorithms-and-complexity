@@ -1,0 +1,74 @@
+This appendix gives a way to compare mathematical statements against the accompanying Lean~4 development. Paths are relative to \file{lean/analysis/} in the accompanying repository. The first two sections use the namespace \file{EpsNets3D}. The proofs in this text include additional conclusions whose hypotheses or quantitative estimates go beyond the corresponding declarations.
+
+\section{Which extremum is formalized?}
+The primal predicate quantifies over a finite set $P$ and a proposed $S\subseteq P$, then tests the cardinality of every trace. In a lower bound the choice of $P$ precedes the universal quantifier over $S$ and the missed range can depend on $S$. The extremal size is taken over all nonempty finite samples. The strong-net predicate, the inclusive-threshold predicate and the dual selection problem must be compared separately.
+
+\lead{Logarithmic nets}
+In \file{EpsNetsAnalysis/TightBounds.lean}, the declaration \file{primal_tight_logarithmic} has hypotheses $0<\epsilon\le1/2$ and $\delta>0$. It returns a conjunction for the triangle predicate, its trimmed version, real axis-parallel ellipses, the tangent family, real three-balls and a restricted ball family. The explicit comparison in Chapter~\ref{ch:grid} uses the constants in that declaration. The leading coefficient in Theorem~\ref{thm:profile} requires additional arguments.
+
+\lead{Equal radius}
+The declaration \file{Congruent.tangent_unit_lower_bound_strict} in \file{CongruentBalls.lean} gives, for $0<\epsilon\le1/3$, a nonempty finite real sample such that $\epsilon|S|\ge\ln(1/\epsilon)/48$ for each net for the specified unit ranges. Its companion without the suffix handles the other threshold convention.
+
+\lead{Fixed interval}
+In the \file{TwoB/} directory the quantifiers are explicit. In \file{Question.lean}, \file{TwoB.question} characterizes a linear bound for all sufficiently small positive thresholds by $l=h$. The declaration \file{TwoB.counterexample} allows the interval, a proposed linear constant and a threshold ceiling to be fixed first. It gives a strictly heavy ellipse strictly inside the interval, containing zero strictly, with no sample point on its boundary, for each undersized choice. In \file{Maximum.lean}, \file{TwoB.exact_order} compares the extremal cardinality with the piecewise function of Chapter~\ref{ch:bucket}. The index in \file{invAck} starts at zero and adds one, corresponding to our starting index one. In \file{Sharp.lean}, \file{TwoB.sharp_bucket} includes mixed open and closed upper tests and a common interior point for lower tests. The declaration \file{TwoB.dual_log_at_least} addresses the dual lower direction. A primal theorem by itself cannot be transposed to obtain this result.
+
+\section{Finite instances and faces}
+\lead{Witnesses}
+The file \file{ThresholdExamples.lean} exhibits the two lower bounds in \file{eleven_twelve}. The declaration \file{ThreePointWitness.fifteen_site_obstruction} concerns an explicit site set. Such existence statements do not quantify over every possible configuration of eleven points. That universal upper estimate uses the separate proof in Chapter~\ref{ch:eleven}. In \file{NineteenExact.lean}, \file{Nineteen.nineteen_site_obstruction} quantifies over subsets of size at least six of the nineteen sites. Every such subset contains the entire trace of a ball having exactly three sites. In particular, one can omit at most five sites on that input.
+
+\lead{Clusters and switches}
+In \file{MomentExact.lean}, \file{MomentClusters.threshold_ten} and the two optimum declarations concern the integer and fractional costs of specific clusters. The commands also import the strip transfer, the finite switching estimate, the empty-tetrahedron construction, the digit-path and grid-corner witnesses, exclusive packing and ordered-piece estimates. In particular \file{DigitPaths.thousand_four} treats the finite bound $H(1000,4)\ge729$. These are separate from the limiting law at growing thresholds.
+
+\lead{Incidence counts}
+In \file{Polytope4DEuler.lean} the declaration \file{unconditional_convexHull_4d_rich_facets} uses an actual convex hull. This is a stronger geometric interface than a count conditional on abstract vertex--facet data. It concerns the number of rich facets. Converting a bound on how many facets exist to a transversal bound requires additional information.
+
+\lead{Inscribed polytopes}
+The declaration \file{Branch.facet_transversal} in \file{BranchInscribed.lean} supplies, for every positive integer $d$, an inscribed configuration for which
+\[
+                 d\bigl(|V|-|S|\bigr)\le |V|
+\]
+for every facet transversal $S$. Here $d$ is an accuracy parameter and the ambient dimension is four. Choose $d\ge1/\epsilon$ to get $\rho\ge1-\epsilon$. The explicit rate as a function of the total vertex count in Theorem~\ref{thm:tetra} is a further written estimate.
+
+\section{Further proofs in the accompanying sources}
+The following names are relative to \file{EpsNets3D.Transversals}. The \href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/main/lean/analysis/checks/Transversals.md}{chapter concordance} gives the file and the exact scope of each statement. In particular, it distinguishes conclusions about every input from certificates for particular inputs.
+
+\lead{Shape and piercing}
+For a fixed interval of positive width, \file{Dual.sharp_dual} and \file{Weak.sharp_weak} treat dual selection and weak piercing separately. For rectangles, \file{chapter_six} proves
+\[
+       \tau^*\le8965\nu,\qquad \tau\le74\tau^*,\qquad \tau\le663410\nu .
+\]
+It also constructs a weak net of size at most $74/\epsilon$ for every finitely supported probability distribution. The thinning assertion used in the proof is discharged in \file{thinning_proved}.
+
+\lead{Integer thresholds and switching}
+The declaration \file{Omit.fixed_thresholds} treats the fixed-threshold omission estimates. With $b=\lfloor D/2\rfloor-1$ and a lift to halfspaces in dimension $D\ge4$, \file{Profile.uniform} gives, for each $\delta>0$ and all sufficiently large $R$,
+\[
+ F(1/R)\le(1+\delta)bR\ln R,\qquad
+ H(N,r)\le(1+\delta)N\bigl(1-\exp(-b\ln R/r)\bigr)
+ \quad(R=N/r\text{ for }H).
+\]
+The cutoff is independent of $D$. The instances in \file{Profile/Space.lean} verify the geometric lift hypotheses.
+
+On the lower-bound side, \file{Switch.identity_layers} constructs a single table on $m^\ell$ states with path length at most $\ell m$. Its progress estimate iterates over the $\ell$ layers. The expected gain in \file{Switch.progress.homogeneous} assumes the window and rate requirements in \file{Switch.Ready} and a uniform input law. The simultaneous choice in \file{Switch.Stage.forall_marks} has its own exponential-moment hypothesis. Specializing these estimates to the full range of densities and realizing the resulting tables geometrically remain separate steps in the written proof. The matching lower coefficient and the multiple-threshold results of Part IV thus go beyond this verification.
+
+\lead{Strict navigation}
+The variables for distinct targets stay separate in \file{Clone.plane_both}, even when they cover identical demands. The higher-dimensional construction uses \file{Tier.sharp_moments} and \file{Orbit.large_gap}. The hyperbolic comparison and the transfer of strict signs appear in \file{Hyp.comparison} and \file{Hyp.embedding}. In dimension three, \file{Energy.small_value} proves the small-value estimate. The declarations \file{Cluster.simultaneous} and \file{Cluster.integer} treat the family with $82m+1$ non-source sites, integral cost three and fractional cost $28m/(22m-1)$. Its ratio tends to $33/14$. The upper bound $4.90$ uses additional sampling arguments.
+
+\lead{Optimization, budgets and cuts}
+For $2\le k\le n$ let $s=\min\{\sqrt{nk},n-k+1\}$. For either clause convention, \file{Rank.rank_complete} bounds the extremal optimization level between $s/131072$ and $2068s$. The fixed-level supremum and budget certificates are treated by \file{Rank.fixed_gap}, \file{Rank.refute} and \file{Rank.budget_exact}. For the separate parity model of Appendix~\ref{ch:cuts}, \file{Parity.split_box} and \file{Parity.rank_local} concern cuts and split rounds. The detection and recovery statements in \file{Prob.Experiment} use the conditional independence assumptions of that model.
+
+\lead{Scope}
+The selected results above leave written proofs in several chapters. Examples include the universal eleven-site bound, the prescribed-size rate for inscribed polytopes, the construction without simplex facets, the leading coefficients for shared navigation covers, and the complexity reductions and approximation algorithms. In particular the planar undirected reduction in Chapter~\ref{ch:hard} retains its assembly hypothesis.
+
+\section{Replaying the statements}
+Use the pinned toolchain and manifests in \file{lean/analysis/}. With the dependencies available the following commands check the indicated groups. For a targeted build of the ellipse files one can use the package instructions in \file{checks/TwoB.md}.
+\begin{quote}\small\ttfamily
+lake build EpsNetsAnalysis\\
+lake build EpsNetsAnalysis.Transversals.All\\
+lake env lean checks/Transversals.lean\\
+lake env lean checks/Congruent.lean\\
+lake env lean checks/TwoB.lean\\
+lake env lean checks/FiniteBalls.lean\\
+lake env lean checks/Nineteen.lean\\
+lake env lean checks/BranchTetrahedra.lean
+\end{quote}
+The typesetting sources include a separate selection in \file{checks/ResearchChecks.lean}. Run \file{lake env lean} on its path from the analysis project. Its 123 axiom reports concern this selection alone. The extended queries in \file{checks/Transversals.lean} include auxiliary lemmas and conditional statements. Each report is checked against the same three permitted dependencies, \file{propext}, \file{Classical.choice} and \file{Quot.sound}. The number of reports counts declarations. To compare a declaration with a theorem in this text one must also compare the input predicates, quantifiers and hypotheses.

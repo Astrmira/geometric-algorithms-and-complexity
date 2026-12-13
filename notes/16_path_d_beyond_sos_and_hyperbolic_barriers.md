@@ -1,8 +1,8 @@
 # 研究笔记 16（路径 D / 原路线 3）：非局部同调割天花板、迭代 $\mathcal{C}(\mathrm{SoS}_D+\mathrm{AIP}_D)$ 崩溃、双曲谱界与覆盖代数缺陷的严格边界
 
-> **对应核心引擎**：[`src/path_d_beyond_sos.py`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/src/path_d_beyond_sos.py)
-> **对应零浮点端到端认证实验**：[`experiments/exp15_path_d_beyond_sos.py`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/experiments/exp15_path_d_beyond_sos.py)
-> **对应单元测试**：[`tests/test_exact_engine.py`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/tests/test_exact_engine.py) 中的 `test_path_d_beyond_sos()`
+> **对应核心引擎**：[`src/path_d_beyond_sos.py`](../src/path_d_beyond_sos.py)
+> **对应零浮点端到端认证实验**：[`experiments/exp15_path_d_beyond_sos.py`](../experiments/exp15_path_d_beyond_sos.py)
+> **对应单元测试**：[`tests/test_exact_engine.py`](../tests/test_exact_engine.py) 中的 `test_path_d_beyond_sos()`
 >
 > **严正勘误与论断收窄说明**：
 > 本笔记初稿曾在第 3 节与第 5 节过度外推，将单个覆盖的代数缺陷 $\varepsilon_{\mathrm{alg}}(C) = 0$ vs $> 0$ 解释为“最坏情形优化难度的统一分界线”，并将有限样本实验外推为向稀疏 LPN / Goldreich PRG / Feige 假设乃至 $\mathsf{P}$ vs $\mathsf{NP}$ 的等价桥梁。经严格反例审计（见下节 **命题 16.4：9 点 30 边 10-正则连通简单 3-超图反例 $H_9$**），**我们正式撤回全部过度外推总论**，仅保留 100% 严格成立的定理、代数恒等式、条件恢复命题、反例与如实有限实验记录，并将带噪种植检测明确界定为独立于最坏情形 $\mathsf{P}$ vs $\mathsf{NP}$ 归约的开放问题。
@@ -59,7 +59,7 @@ $$\ge\; \frac{k \delta L}{p} \;+\; \frac{1}{k} \sum_{v \in [n]} \operatorname{fr
 
 ### 2.1 定理陈述与完整自洽证明
 
-在路径 B（[`notes/12_path_b_sos_and_moment_embedding.md`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/notes/12_path_b_sos_and_moment_embedding.md)）中，裸版 $\mathbb{F}_q$-MDS 伪分布 $\tilde{\mathbb{E}}_{\mathrm{MDS}}^{(D)}$ 仅支撑于线性码 $C_e$，因此会被联立的仿射整数规划 $\mathrm{AIP}$ 直接通过支撑检查排斥。以下定理构造全支撑混合伪分布与显式 3-覆盖整数平移见证，证明即使将近线性阶 SoS 与全局 $\mathbb{Z}$-仿射规划 / 上同调一致性无限轮迭代耦合形成 $\mathcal{C}(\mathrm{SoS}_D + \mathrm{AIP}_D)$（Ciardo–Živný STOC 2023; Chan–Ng STOC/ECCC 2025），在 $k$-超图点覆盖、$d = O(\log N)$ 欧氏与常维双曲 $\mathbb{H}^{2k+1}$ 自诱导半空间覆盖上仍然全部失效。
+在路径 B（[`notes/12_path_b_sos_and_moment_embedding.md`](12_path_b_sos_and_moment_embedding.md)）中，裸版 $\mathbb{F}_q$-MDS 伪分布 $\tilde{\mathbb{E}}_{\mathrm{MDS}}^{(D)}$ 仅支撑于线性码 $C_e$，因此会被联立的仿射整数规划 $\mathrm{AIP}$ 直接通过支撑检查排斥。以下定理构造全支撑混合伪分布与显式 3-覆盖整数平移见证，证明即使将近线性阶 SoS 与全局 $\mathbb{Z}$-仿射规划 / 上同调一致性无限轮迭代耦合形成 $\mathcal{C}(\mathrm{SoS}_D + \mathrm{AIP}_D)$（Ciardo–Živný STOC 2023; Chan–Ng STOC/ECCC 2025），在 $k$-超图点覆盖、$d = O(\log N)$ 欧氏与常维双曲 $\mathbb{H}^{2k+1}$ 自诱导半空间覆盖上仍然全部失效。
 
 > **定理 16.2（全局 $\mathrm{AIP}_n$ 无穷间隙与迭代 $\mathcal{C}(\mathrm{SoS}_D + \mathrm{AIP}_D)$ 同步崩溃定理）**
 > 1. **（全图 $n$-阶精确 Möbius $\mathbb{Z}$-仿射崩溃）** 对任意最小边长 $k_{\min} = \min_{e \in \mathcal{E}} |e| \ge 2$ 的超图 $H = ([n], \mathcal{E})$，定义整数测度
@@ -143,7 +143,7 @@ $$\ge\; \frac{k \delta L}{p} \;+\; \frac{1}{k} \sum_{v \in [n]} \operatorname{fr
 
 **严格范围界定**：
 - 在下方模块 3E 的有限样本实验（$n=120, m=480$）中，按 $\mu_{0.52}$ 与 $\mu_{0.55}$ 采样的种植实例上，确实观测到 $\dim\ker_{\mathbb{F}_2}(B_H) = 0$ 且二部非回溯 Hashimoto 谱比 $|\mu_3|/\sqrt{|\mu_1|} \approx 1.011\text{–}1.015$（与纯随机样本 $1.029$ 接近）；
-- **但必须诚实声明**：上述有限样本观测**并未证明**种植 $\mu_p$ 分布与纯随机 3-超图分布渐近不可区分，**也未建立**任何到稀疏 LPN、Goldreich PRG 或 Feige 随机 $k$-CSP 假设的归约，**更未建立**与第 15 篇最坏情形 $\mathbb{H}^3$ 网格归约（[`notes/15_route1_low_dim_dichotomy.md`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/notes/15_route1_low_dim_dichotomy.md)）之间的保持难度归约（第 15 篇的归约完全独立于本篇的种植模型）。参照已有文献的严谨范式（如 Feldman–Perkins–Vempala, `arXiv:1311.4821` 将种植 $k$-CSP 检测下界严格限定于统计查询 SQ 等具体模型），该检测问题的渐近计算复杂度仍是完全独立的开放研究问题。
+- **但必须诚实声明**：上述有限样本观测**并未证明**种植 $\mu_p$ 分布与纯随机 3-超图分布渐近不可区分，**也未建立**任何到稀疏 LPN、Goldreich PRG 或 Feige 随机 $k$-CSP 假设的归约，**更未建立**与第 15 篇最坏情形 $\mathbb{H}^3$ 网格归约（[`notes/15_route1_low_dim_dichotomy.md`](15_route1_low_dim_dichotomy.md)）之间的保持难度归约（第 15 篇的归约完全独立于本篇的种植模型）。参照已有文献的严谨范式（如 Feldman–Perkins–Vempala, `arXiv:1311.4821` 将种植 $k$-CSP 检测下界严格限定于统计查询 SQ 等具体模型），该检测问题的渐近计算复杂度仍是完全独立的开放研究问题。
 
 ### 4.3 定理 16.6（正面凹紧 + 线性规模固定正比例升级！）：通用主引理、Gabber–Galil 扩展图与全候选不可避噪最坏情形 $\mathsf{NP}$-hard 间隙族
 
@@ -159,7 +159,7 @@ $$\ge\; \frac{k \delta L}{p} \;+\; \frac{1}{k} \sum_{v \in [n]} \operatorname{fr
 **证明（3 行）**：取顶点集 $C_0 := \{v \in [n] : z_v = 0\}$，大小为 $n - |z|$。对每一条被 $C_0$ 漏掉的超边 $e \in \mathcal{E}$，其全部 $q + 1$ 个顶点均满足 $z_v = 1$，故 $(B z)_e = q + 1 \equiv 1 \not\equiv 0 \pmod q$，即每条漏边必贡献 $B z \bmod q$ 的一个非零坐标。给每条漏边补取 $1$ 个顶点即得合法点覆盖，故 $\tau(H) \le n - |z| + \|B z \bmod q\|_0$。$\blacksquare$
 
 > **引理 16.6.2（显式折叠 Gabber–Galil 常度简单扩展图与私有度-1 顶点消去引理）**
-> 1. **（全规模一致常度扩展图）** 对任意整数 $D \ge 2$，若 $2 \le D \le 4$ 取完全图 $E_D := K_D$（$\Delta \le 3, h \ge 1$）；若 $D \ge 5$，取 $s := \lceil \sqrt{D} \rceil \ge 3$，在 $\mathbb{Z}_s^2$ 上构造 8-正则 Margulis–Gabber–Galil 切变多重图 $G_s$（边由 $(x, y) \mapsto (x \pm 2y, y), (x \pm (2y+1), y), (x, y \pm 2x), (x, y \pm (2x+1)) \pmod s$ 给出），并通过折叠映射 $\pi(v) = v$（$v < D$）、$\pi(v) = v - D$（$D \le v < s^2$）去自环与重边得简单图 $E_D$（代码见 [`build_gabber_galil_expander`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/src/path_d_beyond_sos.py#L1005-L1042)）。则对**一切 $D \ge 5$** 均成立与 $D$ 无关的一致常数界：
+> 1. **（全规模一致常度扩展图）** 对任意整数 $D \ge 2$，若 $2 \le D \le 4$ 取完全图 $E_D := K_D$（$\Delta \le 3, h \ge 1$）；若 $D \ge 5$，取 $s := \lceil \sqrt{D} \rceil \ge 3$，在 $\mathbb{Z}_s^2$ 上构造 8-正则 Margulis–Gabber–Galil 切变多重图 $G_s$（边由 $(x, y) \mapsto (x \pm 2y, y), (x \pm (2y+1), y), (x, y \pm 2x), (x, y \pm (2x+1)) \pmod s$ 给出），并通过折叠映射 $\pi(v) = v$（$v < D$）、$\pi(v) = v - D$（$D \le v < s^2$）去自环与重边得简单图 $E_D$（代码见 [`build_gabber_galil_expander`](../src/path_d_beyond_sos.py#L1005-L1042)）。则对**一切 $D \ge 5$** 均成立与 $D$ 无关的一致常数界：
 >    $$\Delta(E_D) \;\le\; 16, \qquad h(E_D) \;:=\; \min_{1 \le |U| \le \lfloor D/2 \rfloor} \frac{|E_{E_D}(U, [D]\setminus U)|}{|U|} \;\ge\; \frac{8 - 5\sqrt{2}}{16} \;>\; 0.05805.$$
 > 2. **（私有度-1 顶点消去）** 若超图 $H$ 中某辅助顶点 $w$ 仅出现在唯一超边 $\{u, v, w\}$ 中（$\deg_H(w) = 1$），则将任意点覆盖 $C$ 中的 $w$ 替换为 $u$ 不破坏覆盖合法性且不增加 $|C|$；从而 $H$ 必存在最小点覆盖 $C^*$ **完全不含任何私有度-1 顶点**。
 
@@ -180,7 +180,7 @@ $$\ge\; \frac{k \delta L}{p} \;+\; \frac{1}{k} \sum_{v \in [n]} \operatorname{fr
 
 #### 完整自洽证明
 给定 Håstad Gap-3-LIN($\mathbb{F}_2$) 实例 $\Phi$（$M_0$ 条方程 $x_a + x_b + x_c \equiv b_e \pmod 2$，取 $\varepsilon > 0$ 足够小使后文 $t > C s$）：
-1. **构造 100% 简单线性规模 3-超图 $H_{\mathrm{lin}}(\tilde{\Phi})$**（代码见 [`build_unavoidable_noise_3lin_hypergraph`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/src/path_d_beyond_sos.py#L1083-L1149)）：
+1. **构造 100% 简单线性规模 3-超图 $H_{\mathrm{lin}}(\tilde{\Phi})$**（代码见 [`build_unavoidable_noise_3lin_hypergraph`](../src/path_d_beyond_sos.py#L1083-L1149)）：
    - 为每条方程 $e \in [M_0]$ 的三个变量分别分配**互异的新拷贝对** $(p_a, p_b, p_c)$（共 $N_1 = 3 M_0$ 对，每拷贝恰现身于 $1$ 条方程！）；另追加 $r := \lfloor \frac{\varepsilon}{2} M_0 \rfloor$ 个互不相交的 **3-变量矛盾坏块**（共 $3r$ 对，总对数 $\tilde{N}_1 := N_1 + 3r$）。每对 $p \in [\tilde{N}_1]$ 对应两文字顶点 $\{v_{p, 0}, v_{p, 1}\}$。令残差门槛 $K_0 := \tilde{N}_1$。
    - **方程超边（$4 M_0$ 条，彼此顶点不交）**：对每条方程 $(p_a, p_b, p_c; b_e)$，放入全部 $4$ 条满足 $r_a + r_b + r_c \equiv b_e \pmod 2$ 的三元组 $\{v_{p_a, r_a}, v_{p_b, r_b}, v_{p_c, r_c}\}$。
    - **矛盾坏块超边（$8 r$ 条）**：对每个坏块 $(p_a, p_b, p_c)$，放入全部 $8$ 条三元组 $\{v_{p_a, r_a}, v_{p_b, r_b}, v_{p_c, r_c}\}$。
@@ -201,7 +201,7 @@ $$\ge\; \frac{k \delta L}{p} \;+\; \frac{1}{k} \sum_{v \in [n]} \operatorname{fr
 
 ## 5. 零浮点端到端实证总表（`exp15_path_d_beyond_sos.py`）
 
-> **零浮点谱认证方法**：模块 3A 采用**精确大整数 Cholesky + Gershgorin 残差认证器**（[`certify_psd_exact_cholesky_gershgorin`](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/src/path_d_beyond_sos.py#L118-L163)），对 $M - \varepsilon I$ 做近似 Cholesky 并以 $Q = 10^6$ 取整得 $R_{\mathrm{int}} \in \mathbb{Z}^{n\times n}$，在 Python 任意精度整数环精确检验残差矩阵 $E = Q^2 M_{\mathrm{int}} - S R_{\mathrm{int}}^\top R_{\mathrm{int}}$ 逐行严格对角占优（实测最小整数余量均 $> 8\times 10^{11} > 0$），零浮点无条件认证 $M \succeq 0$。
+> **零浮点谱认证方法**：模块 3A 采用**精确大整数 Cholesky + Gershgorin 残差认证器**（[`certify_psd_exact_cholesky_gershgorin`](../src/path_d_beyond_sos.py#L118-L163)），对 $M - \varepsilon I$ 做近似 Cholesky 并以 $Q = 10^6$ 取整得 $R_{\mathrm{int}} \in \mathbb{Z}^{n\times n}$，在 Python 任意精度整数环精确检验残差矩阵 $E = Q^2 M_{\mathrm{int}} - S R_{\mathrm{int}}^\top R_{\mathrm{int}}$ 逐行严格对角占优（实测最小整数余量均 $> 8\times 10^{11} > 0$），零浮点无条件认证 $M \succeq 0$。
 
 ### 5.1 表 16.1（定理 16.1）：全局 $\mathbb{F}_2/\mathbb{F}_3$ 同调割 $+O(1)$ 天花板认证
 
@@ -280,5 +280,5 @@ $$\ge\; \frac{k \delta L}{p} \;+\; \frac{1}{k} \sum_{v \in [n]} \operatorname{fr
 
 > **开放问题 16.1（带正代数缺陷的无序超图种植覆盖检测）**
 > 固定常数 $p = \frac{1}{2} + \delta \in (\frac{1}{2}, 1)$ 与线性边密度 $\Delta = m/n$，设 $H_{\mathrm{planted}}$ 按命题 16.5 的 2-wise 独立覆盖分布 $\mu_p$ 采样（仅向算法暴露无序超边集合，隐去秘密覆盖 $C$），$H_{\mathrm{rand}}$ 为同密度纯随机 3-一致超图。
-> 1. 在明确限定的计算模型下（例如统计查询 SQ、低次多项式方法 Low-Degree Method、度-$D$ SoS、或联立有限域代数检验），区分 $H_{\mathrm{planted}}$ 与 $H_{\mathrm{rand}}$ 的精确阈值与复杂性下界是什么？ [笔记 17](17_noisy_parity_and_kikuchi_dichotomy.md) 在独立伯努利边模型中给出低次似然界，并在已知基准概率且 $\bar m/n^{3/2}\to\infty$ 时证明 Pasch 强检测。固定线性密度的整图恢复在该模型下信息论上不可能。线性密度的一般多项式时间检测仍开放，较高密度的钻石谱恢复目前有实验支持。
-> 2. 该平均情形种植检测问题与最坏情形超图最小点覆盖（或第 15 篇的 $\mathbb{H}^3$ 网格实例族）之间，是否存在任何保持难度的归约桥梁？（目前该桥尚未建成。）
+> 1. 在统计查询、低次多项式、SoS 或有限域联合检验等明确模型下，区分种植分布和随机分布的精确阈值是什么？[17](17_noisy_parity_and_kikuchi_dichotomy.md) 在独立伯努利边模型中给出 Pasch 强检测的充分条件。[20](20_kikuchi_concentration_and_high_girth_hardness.md#L14) 继续研究高密度谱恢复。[线性密度补充推导](../experiments/parity_weight/linear_density.md) 加强低次界。线性密度的一般多项式强检测仍待解决，两种抽样模型和成功标准见 [B3](132_research_frontiers.md#b3)。
+> 2. 最坏情形的超图覆盖、重量受限奇偶判定或双曲三维网格，能否归约到上述种植检测？须同时控制两侧分布和成功概率。见 [B4](132_research_frontiers.md#b4)。

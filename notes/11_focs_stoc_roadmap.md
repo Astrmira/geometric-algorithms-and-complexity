@@ -1,27 +1,27 @@
-# 研究笔记 11：FOCS / STOC 级跃迁路线图（四条核心路径备忘）
+# 研究笔记 11　从可导航图出发的四条研究路径
 
-> **阶段定位（截至 Notes 01–10 完工）**：
-> - **路线 1（低维与高维复杂性二分法）**与 **路线 2（维度、曲率与凸松弛积分间隙相变）**的阶段性核心目标已 **100% 全部打通并零浮点认证**（汇总于 `paper/manuscript.tex` 的 9 条主定理）。
-> - 当前体量拆成 1–2 篇投 **SODA / SoCG**（及 **DCG / SICOMP** 旗舰期刊）已属 **Strong Accept** 级；但按 **STOC / FOCS** 程序委员会（PC）标准，尚缺一根完全原研、能直接穿透 TCS 主干赛道的“杀手锏”（主要受限于：问题相对年轻、部分核心下界引擎借力了 EGSW26 / PT13、缺少重磅正面算法或高阶证明复杂性下界）。
-> - 本文档正式封存从当前高地跃升至 **FOCS / STOC（乃至更高目标）** 的 **4 条战略路径**，便于后续分阶段推进与复盘。
+> **2026-12-13 回看**　这四条路径沿用原字母。当前总表 [132](132_research_frontiers.md) 使用另一套编号，按 ANN、复杂性、几何分组。当前主攻[精确判定与最坏时间界](136_exact_algorithm_plan.md)，查具体笔记用[研究索引](research_sources.md)。
+> 早期研究从最少边严格有向导航图出发，将每个源转为自诱导半空间覆盖，再问几何结构对最优整数代价和松弛值施加了哪些限制。
+> [原始导航稿](../paper/manuscript.tex) 保留当时的陈述。平面无向归约须补统一拼接，固定维 SoS 须区分加预算与不加预算。
+> 这里记录项目内进展。受限算法下界、有限见证和最坏情形归约分别使用。
 
 ---
 
-## 四条跃迁路径总览
+## 四条原路径与现在的去向
 
-| 路径 | 核心攻克目标 | 预期级别 | 相对难度 | 当前状态 |
+| 原路径 | 初始目标 | 已有结果 | 下一步 | 现行编号 |
 | :--- | :--- | :--- | :---: | :--- |
-| **路径 A：正面算法 + 维度紧致突破** | ① 补全 **2D/$\mathbb{H}^2$ 无向严格破 2 的 $\frac{12}{7}$-近似算法** + **2D 锐吻合刚性/Gabriel 反例/双平行线障碍**；<br>② 证明精确 **$\mathrm{VCdim}=d$ 与 $g_1(\mathbb{R}^d) = O(d^2)$ 二次坍缩**，给出多项式时间 **$O(\min(d^2, d\log\operatorname{OPT}_s, \log n))$-近似**（在一切 $d = o(\sqrt{\log n})$ 击败 SODA 2026 贪心 $O(\log n)$）及 **SH (Weak ETH) 双指数下界 $2^{2^{\Omega(d)}}$**（终结斩杀线 A） | **FOCS / STOC 正统主赛道** | ⭐⭐⭐⭐ | **✅ 已打穿收官！（见笔记 13）** |
-| **路径 B：高阶 Sum-of-Squares（SoS）下界** | 将目前 $SA_2 / SDP_1$（1-阶 Lasserre）的常数/低阶下界，升级为面向**欧氏自诱导半空间覆盖 / 最少边严格可导航图**的 **$\Omega(n^\delta)$-阶 Sum-of-Squares 不可近似下界**（直接接入 STOC/FOCS 证明复杂性与凸松弛核心赛道），并精确刻画「维数 $d$ — SoS 阶数 $D$ — 不可近似比 $\alpha$」三维前沿 | **FOCS / STOC 硬通货** | ⭐⭐⭐⭐⭐ | **✅ 已打穿收官！（见笔记 12）** |
-| **路径 C：核弹级 30 年悬案 $g_1(\mathbb{H}^4)$ 与 3D 球 $\varepsilon$-net** | 发明**对称/非对称纯有理 Cantor–Clifford 环面**：① 零守卫彻底证得 **$g_1(\mathbb{H}^4) = \infty$**（精确锁定有限-无穷临界维 $d=3 \to d=4$）；② 给出 **3D 欧氏球对偶紧致下界 $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$**（VC-dim $= 2$）；③ 给出 **3D 欧氏球原始（Primal）首个超线性下界 $\Omega(\frac{1}{\varepsilon}\log\log\frac{1}{\varepsilon})$**，击穿 Handbook of DCG Table 47.4.1 的 $\Omega(1/\varepsilon)$ 基线！ | **STOC / FOCS Best Paper + Annals/JAMS 级** | ⭐⭐⭐⭐⭐⭐（地狱级） | **✅ 已打穿收官！（见笔记 14）** |
-| **路径 D（原路线 3）：非局部证明复杂性与双曲谱边界** | ① 无条件证明全局模 $p$ 同调割在 $k\ge 3$ 的 **$+O(1)$ 常数天花板**；<br>② 全图 $n$-阶 Möbius 测度 + 全支撑 Hybrid 伪分布 + 3-覆盖平移见证，**同步击穿无限轮迭代 $\mathcal{C}(\mathrm{SoS}_{\Omega(N^{1-\delta})} + \mathrm{AIP}_{\Omega(N^{1-\delta})})$** 并推入 $d=O(\log N)$ 欧氏与 $\mathbb{H}^{2k+1}$；<br>③ 证明**双曲普遍覆叠 Ramanujan 完美平方界**、逐覆盖 MDS-刚性与 $\dim\ker=1$ 条件核还原，收入 **9 点 30 边反例 $H_9$**；<br>④ **正面凹紧 + 线性固定正比例升级！**由通用主引理 $\tau(H) \le n - |z| + \|Bz \bmod q\|_0$ + 显式折叠 Gabber–Galil 扩展图 + 私有度-1 顶点消去，构造**线性规模（$m = \Theta(n)$）全候选不可避噪最坏情形 $\mathsf{NP}$-hard 固定正比例间隙族**（$0 < \Omega(\varepsilon) \le \mathcal{D}_{K_0}(\mathrm{YES})/m \le O(\varepsilon) < C\cdot O(\varepsilon) < \Omega(1) \le \mathcal{D}_{K_0}(\mathrm{NO})/m$，前推至 $\mathbb{R}^{O(\log N)}$ 与 $\mathbb{H}^7$）！ | **FOCS / STOC 证明复杂性与谱界** | ⭐⭐⭐⭐⭐ | **✅ 已线性规模固定正比例闭环！（见笔记 16）** |
+| A　正面算法与维数 | 平面无向改进 2 近似，欧氏 LP 上界，时间与维数 | [13](13_path_a_algorithms_and_eth.md) 的欧氏与双曲 $12/7$、条件时间下界。[15](15_route1_low_dim_dichotomy.md#L165) 的欧氏 $27/17$。[111](111_navigation_leading_terms.md) 给高维 LP 首项。 | 补无向拼接、研究更优近似、求三维精确常数，复核维数归约 | [A2–A5](132_research_frontiers.md#a2) |
+| B　高阶凸松弛 | 研究维数、阶数与不可近似比 | [12](12_path_b_sos_and_moment_embedding.md) 的矩曲线嵌入和 SoS 下界。[40](40_quadratic_euclidean_self_cover.md)、[46](46_fixed_dimension_sos_rank.md)、[59](59_symmetric_cover_exact_rank.md) 给固定层数、固定维及单位费用覆盖的补充结果。 | 同时改变维数、点数及次数，区分优化值与预算不可行证书 | [B5](132_research_frontiers.md#b5) |
+| C　曲率与几何网 | 双曲四维间隙、三维球原始与对偶下界 | [14](14_path_c_h4_and_3d_balls.md) 处理双曲四维与对偶球。[36x](36x_multiscale_triangle_packing.md) 给原始单对数阶。[37](37_fat_ellipse_union_and_strong_nets.md) 汇总固定桶分界。 | 共用样本、精度、变动轴比、有限极值、刻面和包络 | [A4](132_research_frontiers.md#a4)、[C1–C7](132_research_frontiers.md#c1) |
+| D　非局部证书与噪声 | 模 $p$、SoS 与 AIP、谱证书、带重量约束的奇偶问题 | [16](16_path_d_beyond_sos_and_hyperbolic_barriers.md) 区分代数缺陷、最坏间隙与种植分布。[17](17_noisy_parity_and_kikuchi_dichotomy.md) 至 [23](23_split_closure_and_disjunctive_barriers.md) 给独立模型结果。 | 同一严格受限族上的固定比例间隙、线性密度检测、分布归约、[固定比例线性轮数](134_linear_split_rank.md)以外的误差区间 | [B2–B5](132_research_frontiers.md#b2) |
 
 ---
 
-## 阶段执行策略
+## 重新开始时先固定问题
 
-1. **守住现有战果**：Notes 01–10 与 `paper/manuscript.tex` 已完整封存且全部通过 `tests/test_exact_engine.py` 与零浮点实证脚本核验，随时可拆分为两篇独立顶会稿件（**几何/曲率积分间隙篇** + **低维/高维复杂度二分法篇**）。
-2. **本轮攻坚顺序**：先向 **路径 B（高阶 Sum-of-Squares 下界）** 发起深度试探，严查：
-   - 已有 $k$-一致超图点覆盖 / 集合覆盖的高阶 SoS 下界前沿，与欧氏自诱导几何约束的本质冲突与桥梁；
-   - 是否能做到**远超简单黑盒套壳**的原创突破（例如：线性规模 $N = O(m)$ 的全图无损推送、超低维 $d$ 与高阶 $D = \Omega(N^\delta)$ 的紧致权衡、$\omega(1)$ 乃至 $(\log N)^{\Omega(1)}$ 不可近似间隙、无条件击穿带几何割的高阶 SoS，或进一步延伸至 2D/3D 无向与双曲空间 $\mathbb{H}^d$ 的高阶 SoS 下界！）。
-3. **底线铁律**：每一步理论构造仍坚持 **零浮点纯整数/有理数精确认证**，实打实看数学硬度，绝不靠“平凡套壳”糊弄自己。
+1. 关心实际搜索时，先选查询分布、量化误差和候选规则，见 [A1](132_research_frontiers.md#a1)。
+2. 关心 P 与 NP 时，说明是精确预算、逼近、种植检测还是特定证明系统，见 [B1](132_research_frontiers.md#b1)。
+3. 研究高阶下界时，先写出约束和次数约定。区分单源与整图，记录归约的点数膨胀、有理坐标位长和所有额外边的费用。
+4. 几何强网要注明原始、对偶或弱网，先固定样本还是先固定门槛，是否限制支撑和精度。
+5. 旧七项及论文题号的逐题对应见 [132 末表](132_research_frontiers.md#crosswalk)。

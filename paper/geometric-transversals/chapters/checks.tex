@@ -1,0 +1,51 @@
+\section{Lower coefficients and reproducibility}\label{S34}
+
+\heading{A lower coefficient for halfspaces}
+Following the coordinate reuse idea of \cite{KMP16}, take $h-1$ copies of the grid with common horizontal coordinate and independent vertical coordinates. For inverse threshold $t$ set $Q=2\ceil{t/2}$, $a=\ceil{\log_2Q}$ and delete level zero. Retain all eligible blocks inside the prefix. There are $M\ge(h-1)(a-4)Q/4$ labels. The routing lemma starts from the same even columns in all copies. Combining paths with the same start gives $Q/2$ queries partitioning the unselected labels. Hence a net needs
+\[
+ M(1-Q/(2t))\ \ge\ \frac{h-1}{8}\,t\log_2 t-O(ht)
+\]
+points for large $t$. The expression $F_R$ in Section~\ref{S15} uses shared constant and horizontal coefficients and two vertical coefficients per copy. More precisely the data have $2+2(h-1)=2h$ coordinates. The term $-9X_s^2$ is a query intercept. Thus these are halfspaces in dimension at most $d$. For balls in three dimensions use just one copy and the realization in Section~\ref{S11}.
+
+\heading{Checking the evidence}
+The programs in \file{experiments/three_point_balls/} can be run independently. The C++ and Python routes to the upper bound use different search spaces.
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.63\linewidth}@{}}
+\toprule
+\file{upper.cpp} & C++20 boundary enumeration and sign propagation.\\
+\file{direct_sat.py} & Generates the seven independent Boolean formulas.\\
+\file{lower.py} & Strict integer tests of rational balls and the exceptional eleven-point sample.\\
+\file{moment_clusters.py} & All six rows, exact fractional values and the obstructions for the upper nets.\\
+\bottomrule
+\end{tabular}
+\end{center}
+In \file{experiments/}, use the following two scripts for the coordinate constructions.\\
+\file{verify_short_ball_grid.py} checks the three-dimensional grid.\\
+\file{verify_simultaneous_scales.py} checks the prefix construction.\\
+Notes 39, 41, 44, 45, 48, 52, 54, 57 and 60 contain full arguments and commands. Lean checks the 15-site lower bound in \file{ThreePointWitness} and both 66-site optima in \file{MomentExact}.
+
+\section{Scope and reproducibility}\label{G38}
+
+\heading{What the sharp example settles}
+The seven-point construction makes the distance-ordered algorithm attain the factor six. Its integer and fractional optima coincide. Their worst possible ratio in dimension three lies between $33/14$ and $4.90$ by Section~\ref{sec:record}. The small-value theorem rules out a gap greater than three for integer optima of size at most four.
+
+\heading{Reproducing the calculations}
+The checks are in the repository's \file{experiments/} directory.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.45\linewidth}p{.48\linewidth}@{}}
+\toprule
+\file{verify_quadratic_self_cover.py} & Python 3.11 or later. Checks all 1,612,900 ordered comparisons for the depth-two core, routing through depth three and sign tests and codes through depth six.\\
+\midrule
+\file{verify_navigation_sectors.py} & Verifies the exponential moment, the finite parameter choices and 368,896 geometric tests.\\
+\midrule
+\file{verify_egsw28_all_m.py} & Verifies the 28-site data, coefficient identities and full instances at cluster sizes 1, 2 and 7.\\
+\midrule
+\file{verify_cover_sos_rank.py} & Checks the two finite counterexamples with exact fractions and tests the certificate polynomials on small cases.\\
+\midrule
+\file{verify_three_dimensional_cover.cpp} & Standard C++20. Reconstructs the two cube searches by integer arithmetic. A surviving tuple gives a nonzero exit status.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Notes 40, 42, 44, 46, 47, 56, 58 and 59 give proofs and commands, including the two further checks \file{verify_egsw28_orientation_limit.py} and \file{verify_symmetric_cover_rank.py}.

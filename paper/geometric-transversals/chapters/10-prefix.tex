@@ -1,0 +1,162 @@
+\section{Adding a prefix coordinate}\label{S15}
+
+We now give the geometric core of a construction for \cite[Problem 6]{MV17}. At one node use the full grid table of depth $a\ge2$, with $D=2^a$ and $m=(a+3)D/4$ labels. By (S2), hitting all queries of size at least $m/D$ requires at least $m/2$ labels. Replace every label $R$ by the pairs $(R,w)$ with $w$ a binary word of length $15a$. We realize every query
+\[
+          \{(R,w): R\text{ contains cell }(s,t),\ w\text{ starts with }v\}       \tag{S5}
+\]
+for every binary prefix $v$, including the empty and full prefixes. At length $l$ the $2^l$ prefix groups are disjoint and each inherits the original lower bound.
+
+\heading{Four coordinates for the grid}
+Read the binary digits of $s$ in base four to obtain $X_s$. Put $D'=4^a$. For a label $R=(i,u,v')$ write $X=X_{u2^i}$, $Y=X_{v'2^{a-i}}$, $h=16^{a-i}$, $j=16^i$. Set
+\[
+ p_R=h^{-1}(3D'^2-9hX^2-9jY^2,18hX,18jY,-9j),
+ \qquad b=(1,X_s,X_t,X_t^2).
+\]
+Then $F_R=b\cdot p_R-9X_s^2=h^{-1}(3D'^2-9h(X_s-X)^2-9j(X_t-Y)^2)$. Matching the horizontal prefix gives $|X_s-X|<4^i/3$, whereas a mismatch gives $|X_s-X|>2\cdot4^i/3$. The vertical rule is the same. Thus $1<F_R\le3D'^2$ on incidence and $F_R<-1$ otherwise. Also $\norm{p_R}\le32D'^4$.
+
+\heading{The fifth coordinate selects a prefix}
+Take base $A=16D'$. Read $w$ in base $A$ as $z_w$ and put the child at $(\eta p_R,z_w)$, where $\eta=1/(1024D'^5)$. For a prefix of length $l$ pad it with zeros to obtain $Z$ and put $G=A^{15a-l}$, $\alpha=G^2/(32D'^2)$. Equal prefixes give $|z_w-Z|<G/(A-1)$. Unequal prefixes give $|z_w-Z|>G/2$.
+
+Use center $(c,Z)$ with $c=\alpha b/(2\eta)$ and positive squared radius $\norm c^2-9\alpha X_s^2$. The squared radius minus squared distance is exactly
+\[
+                    \alpha F_R-\eta^2\norm{p_R}^2-(z_w-Z)^2 .
+\]
+For an included child each subtraction is less than $\alpha/4$. A wrong prefix costs more than $G^2/4>3\alpha D'^2$. This proves (S5) with strict signs. Full prefixes and distinct cell sets distinguish every pair of children. All parameters use $O(a^2)$ bits.
+
+\section{Two staggered trees cover every scale}\label{S16}
+
+\claim{For each $n\ge1$ there is one $n$-point set in $\Z^5$ on which every strong ball net, simultaneously for all $0<\eps\le1$, has size at least
+\[
+           \frac1{10000}\min\{n,\,(1+\log_2(1/\eps))/\eps\}.
+\]
+The coordinates have $O(\log^2(2n))$ bits.}
+
+For $n\ge2$ split the points as evenly as possible between trees indexed by $s=2,3$. Each has size $n_s\ge n/3$. Its successive depths are $a=s,2s,4s,\ldots$. At depth $a$ each node has $m_a2^{15a}$ children arranged as in (S5), where $m_a=(a+3)2^a/4$. Write $T=T_s(a)$ for the product of earlier branching numbers. Stop after the first level giving at least $n_s$ leaves.
+
+Split $[0,1)$ equally at each branch, ordering children by label and then by word. Keep the leaves containing $(i+1/2)/n_s$, $0\le i<n_s$. Each leaf receives at most one. In a specified parent, label and prefix of length $l$, the number kept is $n_s/(Tm_a2^l)$ rounded up or down by contiguity.
+
+Place the trees in disjoint balls. At each node fit the next configuration together with all its bounded test balls inside disjoint small neighborhoods of the children, preserving all earlier signs. Each unscaled node has dyadic data, distances between children and distances to tests bounded below by $2^{-O(a^2)}$, and enclosing radius at most $2^{O(a^2)}$. The distance bound follows by dividing the power margin by the sum of radius and distance. Dyadic similarities and common clearing of denominators cost $O(\sum a^2)=O(\log^2(2n))$ bits.
+
+Since $16(a-s)\le\log_2 T_s(a)\le17(a-s)$, the intervals $[\log_2 T+a,\log_2 T+16a]$ cover $[2,\infty)$ in order $2,3,4,6,8,\ldots$. From the first tree the next start is at most $27a-51$ and the current end at least $32a-32$. From the second the bounds are $24a-34$ and $32a-48$.
+
+For $(1+\log_2 n)/n\le\eps\le1/24$, place $L=\log_2(1/(6\eps))$ in such an interval and take $l=\floor{L-\log_2T-a}$. Then
+\[
+  1/(12\eps)<T2^l2^a\le1/(6\eps),\qquad Tm_a2^l\le(a+3)/(24\eps)\le n_s .
+\]
+So the level exists and every group count is at least half its mean. A heavy grid test in a prefix has at least $n/(6T2^l2^a)\ge\eps n$ points. Summing disjoint groups gives $T2^lm_a/2>(a+3)/(96\eps)\ge(1+\log_2(1/\eps))/(3168\eps)$ since $L\le33a$. For larger $\eps$ one point suffices for this lower estimate. Below the cutoff, monotonicity gives at least $n/9504$ using $\log_2 x/x\le1/(e\ln2)$ for $x=1+\log_2 n$.
+
+\section{A logarithmic bit bound}\label{S19}
+
+The prefix construction in Sections~\ref{S15}--\ref{S16} uses $O(\log^2 n)$ bits per coordinate. The next construction changes the two resolutions in opposite directions. It keeps one effective binary condition at every scale.
+
+\claim{For every $n\ge1$ one sample in $\Z^5$ with $O(\log(2n))$ bits per coordinate satisfies, for all $0<\eps\le1$,
+\[
+        \tau_P(\eps)\ \ge\
+        \frac{1}{7680}\min\{n,(1+\log_2(1/\eps))/\eps\}.
+\]
+The tests separate every pair of sites. The bit bound is optimal in order by counting integer points in a box.}
+
+\heading{One surviving equality}
+Take positive integers $k,m$ and set $a=k+2m$, $b=k+m$. The query variables are a scale $0\le j\le m$ and binary strings $s_1,\ldots,s_a$ and $t_1,\ldots,t_b$. In each layer $1\le i\le k$ use labels given by two partial binary strings
+\[
+   u_i,\ldots,u_a,\qquad w_1,\ldots,w_{i+m},
+    \qquad u_{i+2h}=w_{i+h}\quad(0\le h\le m).
+\]
+There are $a$ independent bits, namely all the $u$ bits and $w_1,\ldots,w_{i-1}$. A query takes a label precisely when
+\[
+              s_r=u_r\ (r\ge i+2j),\qquad
+              t_r=w_r\ (r\le i+j).                                  \tag{S6}
+\]
+At scale $j$, of each pair indexed by $h<j$ only the vertical bit is visible. For $h>j$ only the horizontal bit is visible. Exactly the pair at $h=j$ is fully visible. A block specified by the bits read in (S6) thus has labels exactly when $s_{i+2j}=t_{i+j}$. It then has $2^j$ of them.
+
+\heading{The same leaf ordering for all scales}
+The hidden independent bits in such a block are precisely $u_{i+1},u_{i+3},\ldots,u_{i+2j-1}$. List all independent bits except $u_{i+1},u_{i+3},\ldots,u_{i+2m-1}$ first. Append those $m$ bits in reverse order. In this lexicographic ordering, every nonempty block at scale $j$ is an interval of $2^j$ labels. This lets us round to any prescribed number of sites without needing all labels to have descendants.
+
+\section{Routes at changing resolutions}\label{S20}
+
+Fix a scale $j$ and any selection of labels. At each layer $i$, hold fixed all the visible bits except $s_{i+2j}$ and $t_{i+j}$. Of these four blocks only $00,11$ carry labels. Mark these two blocks if neither contains a selection. Otherwise mark $01,10$.
+
+Between layers $i$ and $i+1$ hold fixed the bits visible at both, namely the horizontal bits starting at $i+2j+1$ and the vertical bits up to $i+j$. There is one more horizontal bit at layer $i$ and one more vertical bit at layer $i+1$. Exactly one of the two options at each layer is marked. Join them. This gives $2^{a-j}$ paths from the first layer to the last. The first horizontal string and the last vertical string of each path, completed by zeros, specify a query tracing the path.
+
+Each such query avoids all selected labels. Every group of four blocks with a selected label loses two nonempty blocks. All other nonempty blocks occur once. If a label represents a set of descendants, mark it as selected whenever at least one descendant is selected. For a bound $V$ on descendants per nonempty block, selecting $S$ descendants therefore leaves path queries of total size at least
+\[
+                      \text{total descendants}-2VS .                \tag{S7}
+\]
+
+\heading{One geometric model for all the scales}
+Take $L\ge4$ with $k\le L/4$ and $k+m\le L$. Set $X_s=\sum_{r=1}^a s_r8^r$ and $Y_t=\sum_{r=1}^b t_r8^{-r}$, completing partial strings by zeros. Write $\delta=8^{-2L}$. Use sites $p=(X_u,\delta v)$ and balls of center $(X_s,z)$ and radius $\norm z$, where
+\[
+ \begin{aligned}
+ v&=(8^{2i},8^{4i},8^{4i}Y_w,8^{4i}Y_w^2),\\
+ z&=(8^{4j}/4,-8^{6j}Y_t^2,2\cdot8^{6j}Y_t,-8^{6j})/(2\delta).
+ \end{aligned}
+\]
+The squared radius minus squared distance equals
+\[
+ 8^{2i+4j}\left(\frac14-\frac{(X_s-X_u)^2}{8^{2(i+2j)}}
+                    -8^{2(i+j)}(Y_t-Y_w)^2\right)-\delta^2\norm v^2.
+\]
+Both normalized deviations are below $1/7$ on a match. On a miss at least one exceeds $6/7$, by the leading unmatched digit. As $\delta^2\norm v^2\le4\cdot8^{-2L}$, the margin in absolute value is greater than one. The tests at $j=0$ distinguish all labels, using the differing lengths read across layers and all independent bits within a layer.
+
+\section{Five trees without gaps in scale}\label{S21}
+
+For $n\ge30$ divide the sites as evenly as possible among five trees of sizes $n_s\ge n/6$. Tree $s$ starts with one node. Write $2^{p_s}$ for its current node count. Start at $L=4$ and use the trees in cyclic order. For a turn of tree $s$ set $p=p_s$, take the largest power of two $k\le L/4$ and put $m=L-p-k$. Give each node $k2^a$ children as in Section~\ref{S19}. The scales $j=m,\ldots,0$ give precisely
+\[
+              z=p+a-j\in[L,L+m].
+\]
+Update $p_s$ to $L+m+\log_2 k$ and $L$ to $L+m$. After first covering $\floor{\log_2 n}$ take five more turns. All final node counts then exceed $n$.
+
+At the beginning of each turn $p_s\le L/2$. Initially this holds. Assuming the bound, $m\ge L/4$ and the new $p_s$ is at most $9/8$ times the new $L$ since $\log_2 k\le k/2$. Four intervening turns increase $L$ by a factor at least $(5/4)^4>9/4$, proving the induction. In particular $k>L/8\ge z/16$.
+
+\heading{Rounding and counting}
+Split $[0,1)$ equally at each node, ordering children by layer and then as in Section~\ref{S19}. Retain the leaves containing $(r+1/2)/n_s$ for $0\le r<n_s$. A nonempty block at a given parent occupies an interval of length $1/(k2^z)$, so it contains at most $V=\ceil{n_s/(k2^z)}$ retained sites. For $\eps\le1/192$ take
+\[
+         z=\min\{\floor{\log_2(1/(12\eps))},\floor{\log_2 n}\}.
+\]
+Summing (S7) across the $2^p$ parents gives $2^z$ queries avoiding the net. Their total size is at least $n_s-2VS$ and at most $2^z\eps n\le n_s/2$. Hence $S\ge\min(n_s,k2^z)/8$. At the cap $z=\floor{\log_2 n}$ this is at least $n/48$. Otherwise $2^z>1/(24\eps)$ and $1+\log_2(1/\eps)<z+6\le5z/2$. This proves the claim in Section~\ref{S19}. For smaller $n$ or larger $\eps$, one selected point suffices as a lower bound.
+
+\heading{Placing the trees}
+Use disjoint unit root balls with integer centers. Each local model fits in radius $8^{9L}$ and has site denominators dividing $8^{4L}$. Its power margin gives distance to the test spheres greater than $8^{-10L}$. Shrink by $8^{-10L}$ and use balls of radius $8^{-22L}$ around the children as containers for the next models. These disjoint containers preserve all ancestor signs. Since $\sum L=O(\log n)$, clearing dyadic denominators costs $O(\log n)$ bits. Note 65 and \file{verify_paired_scales.py} give details.
+
+\section{All consecutive segments at once}\label{S22}
+
+Write $L_\eps=(1+\log_2(1/\eps))/\eps$ and let $\tau_P(\eps)$ be the minimum size of a strong ball net at fractional threshold $\eps$. The construction in Sections~\ref{S19}--\ref{S21} allows the points to be specified even before the sample size is known.
+
+\claim{There is a bounded sequence of distinct dyadic points $x_0,x_1,\ldots$ in $\R^5$ such that for any integers $a\ge0$, $n\ge1$ and $h\ge1$ coprime to 10, the sample $P=\{x_{a+ih}:0\le i<n\}$ satisfies
+\[
+       \tau_P(\eps)\ge\frac1{7680}\min\{n,L_\eps\}\quad(0<\eps\le1).
+\]
+The coordinates of $x_i$ have $O(\log(i+2))$ bits.}
+
+\heading{An infinite address with only finitely many nonzero bits}
+Run the cycle of five trees forever. Put the root centers at $(4s,0,0,0,0)$ for $s=0,\ldots,4$. At every node translate the entire local model, including the tests, so that child zero lies at the origin before scaling. Its initial enclosing radius at most doubles, so the scale $8^{-10L}$ and the child radii $8^{-22L}$ from section~\ref{S21} still work. Infinite paths determine points in the nested closed containers. Distinct paths split into disjoint containers.
+
+For index $i$ use tree $i\bmod5$. Read the bits of $\floor{i/5}$ from least significant upwards, padding by zeros. On each turn of this tree take the next $a_0+\log_2 k$ bits in order, most significant first within the resulting child index, where $a_0=k+2m$. Once the remaining address is zero the centers no longer move. Each noninitial $L$ used before exhaustion is at most $16p$, since there are four turns of other trees and the previous endpoint is at most the number $p$ of bits already read. The first $L$ is at most 64. The geometric growth of $L$ gives the bit bound.
+
+\heading{A block fixes a residue}
+In the progression each tree receives $n_s=\floor{n/5}$ or $\ceil{n/5}$ terms. Within a given tree the quotients by five have common difference $h$. Each of the $K=k2^z$ blocks at the specified turn and scale in Section~\ref{S21} fixes the first $\log_2 K$ address bits. Indeed the last $j$ bits in the child index are free, and the block is aligned. It therefore fixes one residue of the quotient modulo $K$. The step $h$ is odd, so each block receives $\floor{n_s/K}$ or $\ceil{n_s/K}$ terms. The proof in Section~\ref{S21} now applies unchanged.
+
+\section{Independent samples from a fixed law}\label{S23}
+
+Give each tree probability $1/5$ and use independent fair bits along the address. Write $\mu$ for the law of the resulting point. This is an atomless probability with compact support equal to the closure of the sequence in Section~\ref{S22}. Indeed the address map is continuous and injective, every prefix has positive probability and eventually zero strings are dense. At each split the total volume of the new containers relative to the parent is $k2^{k+2m}8^{-110L}<1/2$, so the support has zero volume.
+
+\heading{Nets selected from the support}
+For the minimum size $\tau_\mu(\eps)$ of a net in the support hitting every ball of mass at least $\eps$, we have
+\[
+                    \tau_\mu(\eps)\ge L_\eps/3200.
+\]
+For $\eps\le1/160$ take $z=\floor{\log_2(1/(10\eps))}$. Each of the $K=k2^z$ blocks has probability $1/(5K)$. After selecting $S$ sites, the $2^z$ queries in (S7) have total mass at least $1/5-2S/(5K)$. For a net this is at most $\eps 2^z\le1/10$. Hence $S\ge K/4$. Use $k>z/16>(1+\log_2(1/\eps))/40$ and $2^z>1/(20\eps)$. One large ball deals with the remaining thresholds.
+
+\heading{Random prefixes}
+Take an infinite independent sample from $\mu$. With probability one all sufficiently long prefixes of size $n$ satisfy
+\[
+        \tau_P(\eps)\ge\min\{n,L_\eps\}/122880
+                        \quad\text{for every }0<\eps\le1 .
+\]
+For $n\ge30$ each tree receives at least $n/6$ points except with probability at most $5e^{-n/360}$. For each $4\le z\le\floor{\log_2 n}$ fix one turn, put $u=\min(K,n)$ and $q=\floor{u/64}$. If $q>0$, the probability that some $q$ blocks together receive at least $n/16$ points is at most
+\[
+ \binom Kq\left(\frac{16eq}{5K}\right)^{n/16}
+ \le\left(\frac{64eK}{u}\right)^{u/64}
+                \left(\frac{eu}{20K}\right)^{n/16}\le e^{-n/25}.
+\]
+Otherwise there is no such event. Thus $S\le u/128$ loses fewer than $n/16$ points, leaving total mass in sample counts greater than $n/12$. Take $z$ as in Section~\ref{S21}. Since $K\ge n/2$ at the cap and $K>L_\eps/960$ otherwise, this proves the claim. The bound $5e^{-n/360}+(1+\log_2 n)e^{-n/25}$ is summable in $n$. Note 66 and \file{universal_ball_sequence.py} give the proof and a direct point generator.

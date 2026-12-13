@@ -1,0 +1,94 @@
+\usepackage[margin=24.5mm,top=25mm,bottom=25mm,headheight=23pt,headsep=12pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array,multirow,graphicx,xcolor,tikz,fancyhdr,enumitem}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{fontspec}
+\setmainfont{LinLibertine_R.otf}[BoldFont=LinLibertine_RB.otf,ItalicFont=LinLibertine_RI.otf,BoldItalicFont=LinLibertine_RBI.otf]
+\setsansfont{LinBiolinum_R.otf}[BoldFont=LinBiolinum_RB.otf,ItalicFont=LinBiolinum_RI.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.90]
+\definecolor{Ink}{HTML}{132B42}
+\definecolor{Sea}{HTML}{006C68}
+\definecolor{Ice}{HTML}{EBF5F4}
+\definecolor{Slate}{HTML}{496273}
+\definecolor{Line}{HTML}{ABC7C7}
+\usepackage[unicode,pdfencoding=auto,colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea,bookmarksnumbered=true,bookmarksdepth=1]{hyperref}
+\urlstyle{same}
+\hypersetup{pdfauthor={Xu Cao, Wenxuan Xiao, Wenrui Zhao},pdftitle={Geometric Transversals across Scales},pdfsubject={Research. Strong epsilon-nets, polytope facets, and navigable graphs},pdfkeywords={epsilon-nets, discrete geometry, navigable graphs, transversals, approximation algorithms, formal proofs}}
+\pdfstringdefDisableCommands{\def\eps{epsilon}\def\varepsilon{epsilon}\def\R{R}\def\Hy{H}\def\Sph{S}\def\SA{SA}\def\SDP{SDP}\def\mathsf#1{#1}\def\mathrm#1{#1}\def\kappa{kappa}\def\ln{ln}\def\Omega{Omega}\def\le{ <= }\def\ge{ >= }\def\infty{infinity}\def\frac#1#2{#1/#2}}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\R}{\mathbb R}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Hy}{\mathbb H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\LP}{\operatorname{LP}}
+\newcommand{\SA}{\operatorname{SA}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\SoS}{\operatorname{SoS}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\intset}{\operatorname{int}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\Rows}{\mathcal R}
+\newcommand{\cells}{\mathcal Q}
+\newcommand{\lgTwo}{\log_2}
+\newcommand{\powr}{\operatorname{pow}}
+\newcommand{\bits}{\mathcal D}
+\newcommand{\spans}[1]{\mathrel{\longrightarrow_{#1}}}
+\newcommand{\file}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\heading}[1]{\par\addvspace{6pt}{\large\bfseries\color{Ink}#1\par}\nopagebreak\vspace{-2pt}}
+\newcommand{\lead}[1]{{\bfseries\color{Sea}#1.}\enspace}
+\newcommand{\claim}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{Ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{Ink}#1}}\endgroup\par\smallskip}
+\newcommand{\term}[1]{\textit{#1}}
+\tikzset{pt/.style={circle,fill=Ink,inner sep=1.9pt},arc/.style={-Stealth,thick,draw=Sea},group/.style={draw=Line,fill=Ice,rounded corners=2pt},lab/.style={font=\sffamily\footnotesize,text=Ink}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.6pt plus .8pt minus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\tabcolsep}{6pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{0}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Slate}\sffamily Geometric Transversals across Scales}
+\fancyhead[R]{\small\color{Sea}\sffamily\bfseries RESEARCH}
+\fancyfoot[L]{\small\color{Slate}\sffamily\nouppercase{\leftmark}}
+\fancyfoot[R]{\sffamily\bfseries\color{Sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .5pt\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\sffamily\bfseries\color{Sea}\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\makeatletter
+\def\@makechapterhead#1{\par{\sffamily\bfseries\color{Sea}\small\MakeUppercase{\@chapapp} \thechapter\par}\nopagebreak\smallskip{\color{Ink}\bfseries\fontsize{24}{26}\selectfont #1\par}\nopagebreak\vskip 8pt{\color{Line}\hrule}\nobreak\vskip 10pt}
+\def\@makeschapterhead#1{\par{\color{Ink}\bfseries\fontsize{24}{26}\selectfont #1\par}\nobreak\vskip 10pt}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-2.8ex plus -1ex minus -.2ex}{.7ex plus .2ex}{\large\color{Ink}\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2ex plus -.5ex minus -.2ex}{.3ex plus .1ex}{\normalsize\color{Sea}\bfseries}}
+\renewcommand*\l@part[2]{\par\addvspace{6pt}\noindent{\sffamily\small\bfseries\color{Sea}#1}\par\nobreak}
+\renewcommand*\l@chapter[2]{\@dottedtocline{0}{1.0em}{2.1em}{#1}{#2}}
+\makeatother
+\newcommand{\division}[3]{\clearpage\phantomsection\addcontentsline{toc}{part}{#2\quad #1}\thispagestyle{empty}\null\vspace{.19\textheight}{\par\color{Sea}\fontsize{42}{46}\selectfont\sffamily\bfseries #2\par}\vspace{7pt}{\color{Line}\hrule height 1pt}\vspace{14pt}{\color{Ink}\fontsize{28}{31}\selectfont\bfseries #1\par}\vspace{14pt}\begin{minipage}{.86\linewidth}\large #3\end{minipage}\par}
+\newcommand{\sources}[1]{\par\smallskip{\small\color{Slate}\textsc{Proof sources.} #1\par}}
+\newcommand{\noteid}[1]{Note~#1}
+\renewcommand{\bibname}{References}

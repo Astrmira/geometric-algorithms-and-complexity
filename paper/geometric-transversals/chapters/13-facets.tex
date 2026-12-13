@@ -1,0 +1,87 @@
+For a polytope $Q$ with vertex set $V$, write $\alpha(Q)$ for the largest number of vertices containing no whole facet, and $\rho(Q)=1-\alpha(Q)/|V|$. The quantity $\rho$ is the least fraction of vertices meeting every facet. A large trace in an open ball imposes an incidence. A supporting hyperplane imposes equality on the entire proposed face and strict separation at every other point. That distinction explains the change of construction in this part.
+
+\section{Counting rich facets}
+\begin{proposition}\label{prop:rich}
+For a four-polytope on $n$ vertices and $k_F=|V(F)|$,
+\[
+ \sum_F k_F(k_F-3)\le2n(n-3),\qquad
+ \#\{F:k_F\ge r\}\le 8n(n-3)/r^2\quad(r\ge3).
+\]
+The constant eight is best possible.
+\end{proposition}
+\begin{proof}
+Write $e_F,h_F$ for the numbers of edges and two-faces of $F$. Euler's formula gives $e_F=k_F+h_F-2$. Every two-face belongs to two facets, so $f_1=n+\frac12\sum_F(h_F-2)$. A nonedge belongs to at most two facets since its minimal containing face has dimension at least two. Consequently
+\[
+ \sum_F\big(\tbinom{k_F}{2}-e_F\big)\le2\big(\tbinom n2-f_1\big).
+\]
+Substitute and cancel. For $s=\max(4,r)$ use $s(s-3)\ge r^2/4$. Equality holds at $r=4$ for a cyclic four-polytope, which is neighborly and simplicial.
+\end{proof}
+This controls the number of constraints. It does not by itself determine how many vertices are needed to hit them.
+
+\section{A pair at each first divergence}
+\begin{theorem}\label{thm:tetra}
+For all sufficiently large $n$ there are $n$ integer sites in general position in $\R^3$, with $O(\log n)$ bits per coordinate, for which the independence number of the Delaunay tetrahedra is at most
+\[
+ (1+o(1))n\sqrt{\frac{\ln\ln n}{2\ln n}} .
+\]
+The same bound holds for the facets of an inscribed simplicial four-polytope. In particular $\sup\rho=1$ in this class.
+\end{theorem}
+\begin{proof}
+Take a complete $m$-ary tree of height $H=\binom k2$. Its levels are labeled by pairs $(a,h)$, $1\le a<h\le k$, in decreasing order of $h$, then increasing $h-a$. Each leaf carries $k$ sites. For leaves first differing at $(a,h)$ require the two sites $a,h$ from each leaf to span a tetrahedron with a strictly empty circumsphere. If an independent set takes $s_i$ sites at leaf $i$, each node at the level $(a,h)$ has at most one child below which some leaf contains both selected indices. Thus
+\[
+ \sum_i s_i\le m^H+\sum_i\binom{s_i}2\le m^H+\binom k2 m^{H-1}.
+\]
+For $m=k^2\ceil{\ln(2k)}$ and $N_k=km^H$ this gives a fraction at most $(1+o(1))/k$ and $\ln N_k\sim k^2\ln k$.
+
+\heading{Selecting a prescribed pair}
+Use coordinates $(x,Y)$ with $Y\in\R^2$, lift by $x^2$, and define $[w,Y]=py-qz$ for $w=(p,q),Y=(y,z)$. Write $M=k+m$ and
+\[
+ Q_b=M^{12(k-b)},\quad B_b=(16k^2/Q_b,1/Q_b^2),\quad
+ T=Q_h(h-a)^2/(16k^2).
+\]
+The parameters $T$ increase strictly down the tree. Whenever $p/T=1+O(M^{-10})$ and $q/T^2=1+O(M^{-10})$, the line through indices $a,h$ supports the lower hull of the points $(b,b^2-[w,B_b])$ strictly away from these two. Indeed subtract $2ab-a^2$. The new values at $b<h$ are $(b-a)^2+o(1)$, the value at $h$ lies between $-o(1)$ and $1/256+o(1)$, and at $b>h$ the value is at least $(b-a)^2$ because $T/Q_b\gg k^2$. The interpolant has slope of magnitude below $1/16$.
+
+\heading{Placing a tangent at each leaf}
+The root has position $(x,Y)=0$ and slope $V=0$. At level $j$ starting from zero let $s=M^{-200j}$. For each child take $u=1+d/(mM^{10})$, $0\le d<m$, and send
+\[
+ F_T(u)=\left(\frac{2u^3}{3T},\frac{u^4}{6T^2}\right),\qquad
+ (x,Y,V)\mapsto(x+su,\ Y+suV+s^2F_T(u),\ V+sF_T'(u)).
+\]
+At distinct leaves $i,j$ write
+\[
+ C_{ij}=\frac{Y_j-Y_i-(x_j-x_i)V_i}{(x_j-x_i)^2}.
+\]
+If the separating digits are $u,v$, expansion after subtracting the tangent gives
+\[
+ (TC_{ij,1},T^2C_{ij,2})
+ =\left(2(2u+v)/3,(3u^2+2uv+v^2)/6\right)+O(M^{-150}).
+\]
+Indeed subtract the common affine part, divide horizontal coordinates and slopes by $s$, heights by $s^2$, and scale the two vertical components by $T,T^2$. Later levels have larger parameters, so the total remaining displacements in these normalized units are $O(M^{-200})$. The digit spacing is at least $M^{-11}$.
+
+Solve $[w,C_{ij}]=[w,C_{ji}]=1$. Ignoring the error, the normalized determinant has absolute value $|u-v|D/9$ with $D=u^2+4uv+v^2$. The solution is
+\[
+ p/T=3(u+v)/D,\qquad q/T^2=6/D.
+\]
+The error changes these by $O(M^{-130})$. Set $\ell=2x_i-[w,V_i]$ and choose $c$ so $x^2-[w,Y]-\ell x-c$ vanishes at $i$. Both value and tangent equations hold also at $j$. At another leaf $l$ the value is $(x_l-x_i)^2(1-[w,C_{il}])$. If it takes a third child $z$ at this split, the factor without errors is $(z-v)^2/D$, at least a constant times $M^{-22}$. Otherwise use the endpoint from which the split with $l$ has a different parameter $T'$. The factor is $(1-r)^2+O(M^{-10})(r+r^2)$ for $r=T/T'$. Distinct parameters have relative spacing $\Omega(1/k)$. Both cases are strictly positive.
+
+\heading{Four contacts on a sphere}
+For a common small positive $\lambda$ use
+\[
+ X_{ib}=x_i+\lambda b,\quad Z_{ib}=Y_i+\lambda bV_i+\lambda^2 B_b,\quad
+ P_{ib}=(X_{ib},\lambda^2 Z_{ib}).
+\]
+Solve the four contact equations
+\[
+ X^2+\lambda^4\|Z\|^2-[w_\lambda,Z]-\ell_\lambda X-c_\lambda=0 .
+\]
+For each leaf subtract the first equation from the second and divide by $\lambda(h-a)$. At zero these are precisely the two value and two tangent equations. Their unique solution proves affine independence for small $\lambda$ and convergence of coefficients. Third leaves retain strict positivity. At the endpoint leaves subtract interpolation in $b$ through $a,h$ and divide by $\lambda^2$. The limit is the residual of $b^2-[w,B_b]$ from its interpolant, strictly positive at every other index. One $\lambda$ suffices for all finitely many comparisons. In the actual coordinates this is a sphere power with positive radius.
+
+\heading{Precision and interpolation in sample size}
+The expanded recurrence uses at most one factor $F_T$ or $F_T'$ per summand. Use the largest powers of $M,m$ as common denominators and multiply the remaining level denominators of $O(\log k)$ bits. The total bit length is $O(H\log M)=O(\log N_k)$. After clearing denominators, the contact determinants and sphere signs are constant-degree polynomials in $\lambda$ with coefficients of this bit size. Dominance of the first nonzero term permits $\lambda=N_k^{-C}$ for an absolute $C$. Point separation and positive margins are inverse polynomial.
+
+For given $n$ take the largest $k$ with $kN_k\le n$, so $\ln n\sim k^2\ln k$. Place $\ceil{n/N_k}$ copies farther apart than their diameter plus twice the largest radius, then delete down to $n$ sites. This costs at most a factor $1+1/k$. Perturb sequentially on a polynomial mesh to avoid planes and spheres of earlier sites, preserving all strict determinant signs. On a local grid of side length $l$ each forbidden plane or sphere contains $O(l^2)$ sites, so $l$ larger than a constant times $n^4$ suffices. Clear denominators.
+
+Finally send $x$ to $(2x,\|x\|^2-1)/(1+\|x\|^2)$ on $\Sph^3$. Dividing each sphere power by $1+\|x\|^2$ gives an affine functional of the lifted coordinates. It vanishes at exactly the four contacts and is positive elsewhere. General position makes the convex hull simplicial, and every site on the sphere is extreme. This proves the claim.
+\end{proof}
+The weak chromatic number is at least $n/\alpha$, since every color class must avoid whole facets. This answers the inscribed case of Conjecture 1.4 of Dobbins and Lee~\cite{DL} and gives a rate toward their Question 1.9.
+\sources{Notes 32, 76, 87--89, 95 and 104--105. The general-position perturbation and the quantitative exponent are part of the written argument.}

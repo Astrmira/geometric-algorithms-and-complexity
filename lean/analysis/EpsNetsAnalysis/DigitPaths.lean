@@ -340,13 +340,14 @@ private lemma distinct (data : Mesh m d) : Function.Injective (site data) := by
   · exact h
   · linarith [decrease data h]
 
-private lemma trace (data : Mesh m d) (hm : 2 ≤ m) (hab : a ≤ b)
-    (hb : b < m^d) (hi : i < m^d) :
-    (ball (w data a) (θ data b)).contains (site data i) ↔ i ∈ path m d a b := by
-  have hi' := (weight data i).1.trans_le (bounds data i).1
+private lemma trace_power (data : Mesh m d) (hm : 2 ≤ m) (hab : a ≤ b)
+    (hb : b < m^d) (hi : i < m^d) {hit : Prop}
+    (yes : ax (w data i) ≤ ax (w data a) →
+      4*ax (w data a)*(θ data i-θ data b)^2 < ax (w data i) → hit)
+    (no : hit → ax (w data i) < 2*ax (w data a) ∧
+      ax (w data a)*(θ data i-θ data b)^2 < 4*ax (w data i)) :
+    hit ↔ i ∈ path m d a b := by
   have ha' := (weight data a).1.trans_le (bounds data a).1
-  obtain ⟨yes,no⟩ := power hi' (weight data a).1 (by linarith [(weight data a).2])
-    (angle data hb) (angle data hi)
   by_cases ha : a ≤ i
   · let Q := data.q^(2*(i-a))
     have hq : 0 < Q := pow_pos data.pos _
@@ -388,6 +389,36 @@ private lemma trace (data : Mesh m d) (hm : 2 ≤ m) (hab : a ≤ b)
     · intro h
       obtain ⟨p,_,hp⟩ := mem_image.mp h
       exact False.elim (ha (hp ▸ Nat.le_add_right a ((b-a) % m^p)))
+
+private lemma trace (data : Mesh m d) (hm : 2 ≤ m) (hab : a ≤ b)
+    (hb : b < m^d) (hi : i < m^d) :
+    (ball (w data a) (θ data b)).contains (site data i) ↔ i ∈ path m d a b := by
+  have hi' := (weight data i).1.trans_le (bounds data i).1
+  have ha' := (weight data a).1.trans_le (bounds data a).1
+  obtain ⟨yes,no⟩ := power hi' (weight data a).1 (by linarith [(weight data a).2])
+    (angle data hb) (angle data hi)
+  exact trace_power data hm hab hb hi yes (fun h => ⟨(no h).1, by linarith [(no h).2]⟩)
+
+/-- 把位路径所需的强弱判据与具体曲线分开。坐标同时适用于所有地址对。 -/
+theorem realize_power (m d : ℕ) (hm : 2 ≤ m)
+    (F : ℝ → ℝ → ℝ → ℝ → Prop)
+    (test : ∀ {x A t s : ℝ}, 0 < x → 0 < A → (0 ≤ s ∧ s ≤ 1/4) → (0 ≤ t ∧ t ≤ 1/4) →
+      (x ≤ A → 4*A*(t-s)^2 < x → F A s x t) ∧
+      (F A s x t → x < 2*A ∧ A*(t-s)^2 < 4*x)) :
+    ∃ X Y : ℕ → ℝ, Function.Injective X ∧ (∀ i, 0 < X i) ∧
+      (∀ i < m^d, 0 ≤ Y i ∧ Y i ≤ 1/4) ∧
+      ∀ a b, a ≤ b → b < m^d → ∀ i < m^d, F (X a) (Y b) (X i) (Y i) ↔ i ∈ path m d a b := by
+  let G := mesh m d
+  have pos (i : ℕ) := (weight G i).1.trans_le (bounds G i).1
+  refine ⟨fun i => ax (w G i), θ G, ?_,pos,fun _ h => angle G h,?_⟩
+  · intro i j eq
+    rcases lt_trichotomy i j with h | h | h
+    · linarith [pos j,decrease G h]
+    · exact h
+    · linarith [pos i,decrease G h]
+  intro a b hab hb i hi
+  obtain ⟨y,n⟩ := test (pos i) (pos a) (angle G hb) (angle G hi)
+  exact trace_power G hm hab hb hi y n
 
 /-- A single injective sample realizes all address pairs, including carries. -/
 theorem realize_paths (m d : ℕ) (hm : 2 ≤ m) :

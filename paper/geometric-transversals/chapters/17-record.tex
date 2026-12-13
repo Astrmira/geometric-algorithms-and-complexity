@@ -1,0 +1,102 @@
+\section{Paying only for new tests}\label{sec:record}
+A single additional point can hit several previously missed halfspaces. The relevant event is membership in their union. Counting a particular missed test instead throws away this freedom.
+
+\begin{theorem}\label{thm:records}
+For a finite weighted set in $\R^3$ and halfspace tests of mass at least $q$ under a probability measure on it, the minimum transversal size $K$ satisfies $qK<5.99$. In convex position $qK<5.952$, also valid for planar disks by lifting. For $K\le12$ one has $qK<4.90$ without a position hypothesis. In particular
+\[
+             33/14\le g_1(\R^3)\le 4.90 .
+\]
+\end{theorem}
+
+\begin{proof}
+Keep one test per trace and make the signs strict on the finite set. Smooth the atoms in tiny neighborhoods preserving all these tests. In convex position one may instead use small spherical patches through the atoms, with outward normals strictly exposing their respective atoms. By compactness and strict separation the patches can be chosen so that the tangent plane at each point strictly separates it from every other patch. This law gives planes mass zero, has samples in convex position almost surely and permits projection back to the original atoms.
+
+Let $U_t$ be the probability that the next draw hits a test missed by the first $t$. Use the notation of Sections~\ref{G30}--\ref{G32}. Given the negatives and the first positive point, choose the first missed test containing that point whenever there is one. This serves as the reference in the anchor calculation. The reference event now has probability $U_t$, and the mass available on the positive side is at least $q$. The argument giving (G9) yields
+\begin{equation}\label{eq:useful}
+ \mathbb E\beta_{t,X}\ge U_t(q-v)_+\,dv,\qquad
+ U_t\le q\,\mathbb E R_t(X).
+\end{equation}
+The factor $q$ in the second inequality reflects the original denominator in $R_t$.
+
+Write $H_m$ for the expected number of hull vertices in $m$ draws. We claim that, for integers $T>m\ge6$,
+\begin{equation}\label{eq:repaircost}
+ K\le\frac{(4-m)H_m+mH_{m-1}+mU_{m-1}}4
+       +\sum_{t=m}^{T-1}U_t+\frac Kq U_T .
+\end{equation}
+On a sample with $h$ vertices let $d$ count vertices that are the sole hull vertex in some test, and $d_0$ those that are the sole sample point in some test. Write $h^{(i)}$ for the hull size after deleting point $i$. When a witness for a compulsory vertex contains another sample point, deletion exposes at least one new vertex in the test. Thus
+\[
+ d\le d_0+\sum_i(h^{(i)}-h+\mathbf1_{\{i\text{ a vertex}\}}),
+ \qquad \mathbb E d_0=mU_{m-1}.
+\]
+Every test containing two or more vertices contains an edge, by ascending along edges toward a unique maximum after breaking ties. Four-color the planar hull graph and delete a largest color class among the noncompulsory vertices. At most $(3h+d)/4$ remain. The expected cost is bounded by the first term of \eqref{eq:repaircost}. Subsequently keep only draws hitting a new test. If some test is still missed at time $T$, an event of probability at most $U_T/q$, add an optimal transversal. This proves the claim.
+
+\subsection{Small integral optima}
+For $K\le4$ the result is immediate. If $K=5$ and $qK\ge4.90$, any four tests share an atom by the union bound. Add the convex hull of all candidates to the family and apply Helly's theorem. A common point is a convex combination of at most four candidates, which must hit all tests. This contradicts $K=5$.
+
+For $6\le K\le12$, suppose $qK\ge4.90$ and lower the mass requirement to $q=49/(10K)$. Choose $m=K+\mathbf1_{\{K=12\}}$. Substitute $H_t=t\,\mathbb E P_{t-1,1}(X)$ and \eqref{eq:useful} in \eqref{eq:repaircost}, subtract $K$, and add the specified nonnegative multiples of the cumulative inequalities $\mathbb E T_j(X)\ge0$. The resulting polynomial on each subinterval must have nonnegative expectation overall. Appendix~\ref{ch:check}, Section~\ref{sec:weights}, gives the seven lists of coefficients. All their degree-$(T+1)$ Bernstein coefficients on every subinterval are negative. This contradiction proves the small-optimum bound. Inversion and the three-dimensional kissing number give $K\le12$ for navigation, with $q=1/W$ from the fractional optimum $W$. The other inequality comes from the construction in Section~\ref{G22}.
+
+\subsection{Convex position}
+In this case $H_m=m$. Let $T\to\infty$ in \eqref{eq:repaircost}, so $K\le3m/4+mU_{m-1}/4+\sum_{t\ge m}U_t$. The same deletion proof works for $m=5$. Let $\nu$ be the sum of the laws of $X$ and $1-X$. Counting oriented empty triangular faces of $l+3$ samples gives
+$\binom{l+3}{3}\int(1-x)^l\,d\nu=2l+2$, including both directions at $l=0$. Moment uniqueness gives $d\nu=12x(1-x)\,dx$. Substitution in Section~\ref{G31} yields the density of $\mathbb E\beta_{t,X}$,
+\[
+ b_t(v)=(1-v)^t\left(v+2(t-1)v^2+
+ \frac{2(1-v)(3t+2(t^2-1)v)}{(t+1)(t+2)}\right).
+\]
+Evaluate \eqref{eq:useful} at $v=z/t$ for $0<z<tq$. Since $\ln(1-v)\le-v-v^2/2$,
+\[
+ U_t\le A(z)e^{-z^2/(2t)}/(tq-z),\qquad A(z)=(2z^2+5z+6)e^{-z}.
+\]
+Take $C=6.33$, $a=1.46$, $s=1.36$, $j=\floor{C/q}$, $x=jq$, $m=j+1$. Use $z=x-a$ for $j$ and $z=tq-s$ thereafter. We have $z^2/(2t)\ge1.4q$. Bound the right endpoint sum of decreasing $A$ by integration, with $B(z)=\int_z^\infty A=(2z^2+9z+15)e^{-z}$. Then
+\[
+ qK\le \tfrac34(x+q)+e^{-1.4q}
+ \left(\frac{(x+q)A(x-a)}{4a}+\frac{B(x-s)}s\right).
+\]
+Put $u=C-x$, $w=q-u$. Both polynomials in $A,B$ have nonnegative coefficients, so shifting by $-u$ costs at most $e^u$. Hence
+\[
+ qK\le\tfrac34(C+w)+M(1+w/C)e^{-1.4w},\qquad
+ M=\frac{CA(C-a)}{4a}+\frac{B(C-s)}s .
+\]
+The right side is convex for $0\le w\le1$. Both endpoint values are below $5.952$, using $M<1.2042$ and $e^{-1.4}<1/4$, obtained by taking reciprocals of the positive Taylor sums through degree 24. The disk lift $(x,y)\mapsto(x,y,x^2+y^2)$ is in convex position.
+
+\subsection{Arbitrary support}
+For $q\ge49/120$, $K\ge12$ is impossible. Apply \eqref{eq:repaircost} at mass $49/120$, multiply by $12/K$, and increase the nonnegative initial and intermediate costs back to their old values. This gives exactly the excluded inequality for 12. For $K<12$ use the preceding small-optimum argument.
+
+Assume $q\le49/120$. With a Poisson number of draws of mean $s$ denote the expected hull size and probability of a useful next draw by $H(s)$ and $U(s)$. Oriented face counting and the deletion argument give
+\begin{align*}
+ H(s)&=2-(2+s)e^{-s}+\frac{s^3}{12}\int e^{-sx}\,d\nu(x),\\
+ K&\le H(s)-\tfrac s4 H'(s)+\tfrac s4U(s)+\int_s^\infty U(l)\,dl.
+\end{align*}
+Indeed, hull deletion also works with at most three points, and Poisson averaging sends $tH_{t-1}$ to $sH(s)$ and $tH_t$ to $s(H+H')$. Integrating each Poisson probability gives the corresponding cumulative probability. The anchor proof applies for $t=1,2,3$ since at least three positives are used in the moment calculation. Drop the vanishing term for $t=1$. At $t=0$ keep only the first term of $\alpha$, giving density $2(1-v)$ for $\beta$, which suffices.
+
+Scale $z=x/q$, and let $M$ be the pushforward of $\nu/(12q^2)$. For nonnegative continuous $f$ supported in $[0,1]$ with $\int(1-v)f(v)\,dv=1$, write $F(z)=\int_0^z f(v)\,dv$, $G(z)=\int_0^z vf(v)\,dv$, $A_f=zf+2F$, $B_f=2zF-G$. Testing the Poisson average of \eqref{eq:useful} against $f(v/q)$ and dividing by $q^2$ gives
+\begin{align*}
+ U(l/q)&\le q C_f(l)+\int L_f(l,z)\,dM(z),\\
+ C_f(l)&=\frac2l\int f(v)(v+2/l)e^{-lv}\,dv,\quad
+ L_f(l,z)=e^{-lz}(lA_f(z)+l^2 B_f(z)).
+\end{align*}
+Here the first term of $\alpha$ averages to $2(e^{-sv}-e^{-s})/s$, while $t(1-x)^{t-1},t(t-1)(1-x)^{t-2}$ average to $se^{-sx},s^2e^{-sx}$. Apply $\beta=v\alpha+2\alpha([v,1])\,dv$.
+
+Set $c=6.4$, $d=7.6$, $s=c/q$. Use $f_0$ at $c$, $f_1$ between $c,d$ and $f_2$ beyond $d$. Substitution yields
+\begin{align*}
+ qK&\le(2+C_*)q+\int W(z)\,dM(z),\\
+ C_*&=\tfrac c4 C_{f_0}(c)+\int_c^d C_{f_1}(l)\,dl+\int_d^\infty C_{f_2}(l)\,dl,\\
+ W(z)&=\tfrac{c^3}4(1+cz)e^{-cz}+\tfrac c4L_{f_0}(c,z)
+         +\int_c^d L_{f_1}(l,z)\,dl+\int_d^\infty L_{f_2}(l,z)\,dl .
+\end{align*}
+Take consecutive tents $f_{40,i}/(1-i/40)$, averaging with weights proportional to the following rows, starting at the indicated $i$.
+\begin{center}\small
+\begin{tabular}{ccl}\toprule
+Function & $i$ & Weights\\\midrule
+$f_0$&25&393, 874, 1259, 1565, 1808, 2000, 2101\\
+$f_1$&31&75, 4262, 4374, 1290\\
+$f_2$&34&4133, 5867\\\bottomrule
+\end{tabular}\end{center}
+For $r_0=60/49$ the nonincreasing upper bound $\widehat W$ constructed in Section~\ref{sec:weights} satisfies
+\[
+ C_*<.05,\qquad \int_0^\infty z\widehat W<5.99,\qquad
+ \int_0^{r_0} z^2\widehat W>2.87,\qquad
+ \tfrac23 r_0^3\widehat W(r_0)<.76.
+\]
+Write $r=1/(2q)\ge r_0$. The smaller side has scaled cumulative mass at most $z^2/2-qz^3/3$ on $[0,r]$, with equality at $r$, by Section~\ref{G32}. Its contribution is therefore at most $\int_0^r(z-qz^2)\widehat W(z)\,dz<5.99-2.87q$. For $z\ge r_0$ the function $z^3 W(z)$ decreases. Indeed $f$ vanishes there, and the logarithmic derivative of $B_f$ is at most $1/(z-1/2)$, which added to $3/z$ is below $c$. The larger side contributes at most $W(r)/(12q^2)\le (2q/3)r_0^3\widehat W(r_0)<.76q$. The sum is below $5.99-.06q$.
+\end{proof}
+\sources{Notes 63, 69 and 113--115.}

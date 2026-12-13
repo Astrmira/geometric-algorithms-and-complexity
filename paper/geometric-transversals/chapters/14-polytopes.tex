@@ -1,0 +1,70 @@
+\begin{theorem}\label{thm:nosimplex}
+For each fixed $d\ge6$ and $\epsilon>0$ there is a $d$-polytope with $\rho\ge1-\epsilon$ and at least $d+1$ vertices on every facet.
+\end{theorem}
+\begin{proof}
+Let $r=d-5$ and $k=d+1$. The density Hales--Jewett theorem~\cite{DHJ} gives a length $N\ge2$ such that every subset of $[k]^N$ of density at least $\epsilon/2$ contains a combinatorial line. On such a line a nonempty set of coordinates varies together through the same letter, with all other coordinates fixed.
+
+\heading{A five-dimensional block}
+Represent letters by algebraically independent reals $\theta_i$. Project the words to $x_w=c+\sum u_j\theta_{w_j}$, $y_w=\sum v_j\theta_{w_j}$ with generic algebraically independent coefficients and $c$ large enough to make all $x_w$ positive. The abscissas are distinct. A collinear triple must already be collinear before projection by the two-by-two minors. At each varying position the three letters are distinct and the same ratio of differences occurs. Equality of two such ratios forces the same ordered triple by unique factorization of the linear differences in the $\theta_i$. Thus each collinear triple lies on a combinatorial line.
+
+Following the square-root perturbation of Dobbins and Lee~\cite{DL}, put $Y=y+t\sqrt x$ and lift to
+\[
+ (x,x^2,Y,xY,Y^2).
+\]
+For small $t>0$, $(Y-ax-b)^2-t^2x$ vanishes on the points of any original line $y=ax+b$ and is strictly positive elsewhere. Each designated supporting functional has last coefficient one.
+
+We need control of the other faces. In the rational function field of the parameters the $x_w$ are distinct monic linear primes in $c$. Products of their square roots over distinct subsets are linearly independent. Inductively an additional square root in the previous multiquadratic extension would be an eigenvector for every sign change, hence a rational multiple of one root product. Squaring contradicts the parity of the new prime. The coefficient of $t$ in a three-point collinearity determinant is therefore nonzero. After perturbation no three are collinear, and any five lifted points are affinely independent by using products of lines through the other four to isolate each one.
+
+In the six-row determinant with columns $1,x,x^2,Y,xY,Y^2$ subtract $t^2x$ from the last column. In the cubic coefficient the multiplier of $\prod_{i\in S}\sqrt{x_i}$ for a triple $S$ is
+\[
+ \pm\det[1,x,2y]_S\det[1,x,x^2]_{S^c}.
+\]
+Unless all six were on an original line, some multiplier is nonzero. Choose a common small $t$ avoiding all nonzero determinant roots. The block is full-dimensional, each site exposed by squared distance, and every facet consists either of five vertices or exactly the $k$ vertices of a designated line.
+
+\heading{Copying the block}
+Give each vertex $p$ an additional vector $z_p\in\R^r$, reused in all copies, generically chosen so every $d$ vertices of a designated facet lift to affine independence. Their original augmented rank is five, so $r$ columns suffice. In the five-dimensional coordinates write $(x,y,u)$, $u\in\R^3$, using new axes. Choose the vertical direction $v$ near the old last axis so designated outward normals have negative vertical component. Avoid all proper sums $U+U'$ of difference spaces of sets of at most five vertices and all such $U$. Choose $x$ annihilating $v$, distinct on vertices and nonzero as a functional on every nontrivial $U\cap U'$. Only finitely many proper subspaces are excluded.
+
+For $B\ge4$ take copies indexed by $1\le j\le B$,
+\[
+ X_{jp}=(j+\sigma x_p,\ j^2+\eta_j+2j\sigma x_p+\sigma^2 y_p,\ \sigma u_p),
+ \qquad A_{jp}=(X_{jp},z_p).
+\]
+Take $\sigma$ sufficiently small and $|\eta_j|<1/100$. Designated normals in the projected five-dimensional hull $Q$ tend after rescaling to $(2j,-1,0)$, separating the $j$th center from the others by $(j-l)^2$ before offsets.
+
+Write a maximizing normal as $(a,b)$ with $a$ in the first five coordinates. If $a_y>0$, each label has strictly convex scores in $j$, so only the first and last copies can win. If $a_y<0$, divide by $|a_y|$ and remove the common quadratic and linear terms. What remains apart from the offsets is a maximum of affine functions with slopes bounded by $2\sigma\max|x_p|$. The original sequence is strictly concave, so at most two adjacent copies win. If $a_y=0$ and $a_x\ne0$ only one wins. If both vanish every winning label wins in every copy, giving four affinely dependent points in a plane.
+
+Choose the offsets generically so a normal with $b=0$ and $a_y\ne0$ maximizing in two copies has at most five winners. Otherwise take six, one to five per copy. Their within-copy difference spaces $U,U'$ have dimensions summing to four. The pulled-back normals differ by $2(j-l)\sigma a_y$ times the horizontal functional. Thus $U\cap U'=0$ by the choice of $x$. Projection along $v$ is injective on $U+U'$, so the four transformed differences remain independent. They fix the normal up to scale independently of the offsets. Tying the two groups then excludes a single affine condition on $\eta_j-\eta_l$. Avoid the finite list.
+
+\heading{One auxiliary polytope}
+Translate $Q$ to contain zero in its interior. For $p\ne q$ write
+\[
+ D_{pq}(j)=\frac{A_{jp}-A_{jq}}{x_p-x_q}=D_{pq}(0)+2j\sigma e_y .
+\]
+List the nonzero directions $D_{pq}(0)-D_{st}(0)+2l\sigma e_y$ for $l=0,\pm1,\pm(B-1)$. Their number is bounded independently of $B$. Among four winning original vertices, either three occur in one copy and we subtract two normalized differences sharing an endpoint, or two occur in each of two copies and we subtract their differences. Apart from the already dependent case of a label winning in all copies, the result is either a dependence or a listed direction in the winners' difference space.
+
+Let $Z$ be the sum of centered unit segments in these directions and the coordinate directions. Set
+\[
+ G=\tau Z+(\{0\}^5\times[-R,R]^r),\qquad
+ Q'=\conv(G\cup\{A_{jp}\}).
+\]
+Choose $\tau>0$ small so the projection of $G$ is interior to $Q$, then $R$ sufficiently large. Every original vertex remains extreme, being on a designated face and extreme there by projection. Each vertex of $G$ has a generic exposing direction selecting one endpoint of every segment. There are finitely many such sign patterns independent of $R$. For a fixed representative with nonzero last component the support grows at least as $R\|b\|_1$ and eventually wins against all originals. Thus these vertices survive as well. Their number has a bound $L$ depending only on the single block and dimension.
+
+\heading{Checking all facets}
+With $b=0$ the auxiliary set is absent. The designated facets have $k>d$ vertices and span by the extra columns. Other maxima are either too small or dependent by the preceding copy analysis. With $b\ne0$ any maximizing original vertices project to a common proper face of $Q$ for all sufficiently large $R$. Otherwise take a subsequence with fixed winners and unit normals. The auxiliary support forces $b\to0$, yielding a nonzero limiting $a$ exposing all their projections, a contradiction. A face with only originals would therefore lie on a second independent supporting hyperplane.
+
+The auxiliary part is an exposed face of a zonotope. In dimension at least two it is centrally symmetric and gives a dependence. If it has dimension zero or one, a facet needs at least $d-2\ge4$ original vertices. They already have a dependence or supply a listed direction perpendicular to the normal. In the latter case the auxiliary part must be an edge parallel to that direction. The difference of its endpoints lies in the original difference space, again a dependence. This excludes every simplex facet.
+
+Each designated line still defines a facet containing no auxiliary vertex. A transversal must use at least $(1-\epsilon/2)k^N$ vertices per copy. Taking $B$ large compared with $L/k^N$ gives the required ratio.
+\end{proof}
+
+\section{A polynomial rate in the simplicial case}
+There is a different quantitative improvement when simplex facets are allowed. For fixed $d\ge5$, put $D=(d-1)^2+1$. Then there are inscribed simplicial $d$-polytopes with $\alpha=O_d(n^{1-1/D}(\ln n)^2)$.
+
+\begin{proof}
+Take $b=d(d-1)+1$, $M=q^b$, $H=M/q$ and $[q]\times[M]$. For each slope $1,\ldots,H$ group the sites on parallel lines. There are at most $2M$ lines per direction. In a set $U$ of size at least $16dM$, partition the occupancy on each line into groups of size $a=\floor{|U|/(4M)}$, dropping remainders. At least half the sites remain grouped per direction. The hypergraph of all $d$-subsets within groups has mean degree $s\asymp_d Ha^{d-1}$, maximum degree $O_d(s)$ and $\Delta_j\le a^{d-j}$ for $2\le j\le d$ by uniqueness of a line through a pair. Use the container lemma of Balogh and Solymosi~\cite[Theorem 3.1]{BS18} with remaining edge fraction $1/4$ and $\tau=C_d/(a q^d)$. Indeed $\Delta_j/(s\tau^{j-1})=O_d(C_d^{1-j}H^{(j-1)/(d-1)-1})$. Each container loses a fixed fraction of vertices by the maximum degree bound. Its family has log size $O_d(q^{b-d}\ln q)$. Regrouping at each of $O_d(\ln q)$ steps leaves containers of size below $16dM$ with log count $O_d(q^{D-1}(\ln q)^2)$.
+
+Retain sites independently with probability $p=c_dq^{-d}$. The expected size is $c_dq^D$ and the expected number of retained $(d+1)$-tuples on designated lines is at most $2MHq^{d+1}p^{d+1}=2c_d^{d+1}q^D$. A binomial tail and union bound give occupancy $O_d(q^{D-1}(\ln q)^2)$ in every terminal container with high probability. Choose $c_d$ small and use Markov's inequality to delete one point per excessive tuple, retaining $\Omega_d(q^D)$ sites. Choose $q\asymp_d n^{1/D}$ with a sufficient constant and trim to $n$.
+
+Put $z=\sqrt x$, $t=q^{-3}$, $Y=y+tz$ and $U=(Y,x,x^2,xY,z^5,\ldots,z^{d-1})$, omitting the final powers at $d=5$. On a designated line $y=jx+c$ the coordinates and the constant span the powers through $d-1$. The test $(Y-jx-c)^2-t^2x$ is zero there and exceeds $1/2$ elsewhere. Its only nonaffine term in $U$ is $Y^2$. Replace the data by $(Y,\lambda U_2,\ldots,\lambda U_{d-1})$ and use squared norm as height. Re-solving through each contact tuple preserves the other strict signs for small $\lambda$. Each determinant has magnitude $t^2$ times a Vandermonde product in distinct square roots, at least $q^{-O_d(1)}$. Thus inverse polynomial $\lambda$ and a polynomial mesh suffice. Avoid affine and cospherical degeneracies as in Theorem~\ref{thm:tetra}, then project to the sphere. An independent set avoids all designated tuples and lies in a terminal container.
+\end{proof}
+\sources{Notes 106--107. Theorem~\ref{thm:nosimplex} addresses Question 1.6 of \cite{DL}. The exponent here is a one-sided bound for Question 1.9.}

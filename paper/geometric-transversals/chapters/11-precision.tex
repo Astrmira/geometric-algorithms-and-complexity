@@ -1,0 +1,42 @@
+\begin{theorem}[Precision of a single threshold]\label{thm:bits}
+Let $B$ bound the bits in each numerator and denominator of the data, the queries, or both. For axis-parallel ellipses on planar data, and for all balls on sites satisfying $2z=y^2$, the worst net size on $N$ sites at threshold $1/R$ is
+\[
+ \Theta\big(\min\{N,R(1+\ln\min(R,B))\}\big)
+\]
+when $B\ge C\log_2(2N)$ for a sufficiently large absolute $C$. The upper bound needs only $B\ge1$. Query parameters are centers and semiaxes for ellipses, centers and squared radii for balls.
+\end{theorem}
+
+\section{Ordered packing}
+Use positive integral weights on at most $2^p$ positions of total weight $W$. Suppose each trace has weight at least $4^s l$ and distinct traces intersect in weight less than $l>0$. If two traces cannot alternate for $s$ positions in their exclusive parts, their family has size at most $4\cdot2^s(p+1)^s W/l$.
+
+To prove this, work in an interval still containing at least $4^sl/4$ of each assigned trace. Count $W,p$ locally. For $s=0$ or a singleton at most one trace is possible. Group separately those with at least $l$ to the left outside the interval and similarly on the right. Each such direction permits one extra exclusive term for either trace, so the forbidden length drops by one. Restart with the present interval as universe. The others retain at least $4^sl-2l\ge4^sl/2$ inside. Assign each to a half by position count retaining at least $4^sl/4$, keeping the old universe. The induction follows from $2c(s-1,p)+c(s,p-1)\le c(s,p)$ for $c(s,p)=4\cdot2^s(p+1)^s$. Retaining the old universe prevents repeated loss of exterior mass.
+
+\section{Slicing the two geometric predicates}
+Eliminating $z$ gives $(x-a)^2<p(y)$ with
+\[
+ p(y)=-y^4/4+(c_z-1)y^2+2c_y y+R_b^2-c_y^2-c_z^2
+\]
+for a ball of radius $R_b$. For an ellipse use a concave quadratic. Retain one representative per finite trace. Decrease the constant slightly, then perturb linear and constant terms to remove coincidences and stationary sample heights. Two boundaries intersect at most four times. Subtract the equations to solve $x$ as a quadratic in $y$ when centers differ, and use the difference directly otherwise.
+
+With $B$-bit sites, each axis has ratio of total span to minimum positive separation at most $2^{3B+1}$. With only $B$-bit tests, replace rows by representatives of equal membership. Subdivide heights at roots of $p_i$ and of
+\[
+ (p_i+p_j-(a_i-a_j)^2)^2-4p_ip_j.
+\]
+Merge coincident boundary components first. On each open subinterval all horizontal endpoints have fixed existence and order. Keep the cut heights and a short dyadic representative in each gap, and do the same for horizontal sections. The algebraic coordinates have bounded degree and height $2^{O(B+1)}$ by clearing denominators and taking resultants. Distinct values differ by at least $2^{-O(B+1)}$, by the constant-degree root separation bound applied to their product polynomial after removing repeated factors. Thus either restriction gives at most $2^{O(B+1)}$ different positions and $O(B+1)$ dyadic distance scales per axis. Equal sites can carry their multiplicities.
+
+Split each query into at most four monotonicity pieces of $p$, reflecting $y$ to a coordinate $v$ increasing with $p$. If all hits have one abscissa or one height, use an interval on that line. Otherwise let $l,u$ be the extreme hit heights, $H=u-l$, $W=\sqrt{p(u)}$, and take $U\le H<2U$ dyadic. Write $\eta=2^{-14}$ and $g=\eta U\floor{u/(\eta U)}$.
+\begin{itemize}
+\item Below $g$ group by direction, piece, $U,g$ on the window $[g-2U,g]$. Cut off just below $l$ with an individually chosen horizontal boundary. In horizontal order the vertical sections run to a common top. Their lower graphs meet at most eight times, including the truncating segments. Removing the first and last exclusive terms places any remaining alternation in the common domain, so twelve terms are impossible.
+\item In $[g,g+\eta U]$ one has $p(v)\ge W^2/2$. Indeed $p(l+Hz)/W^2$ is bounded by one on $[0,1]$, and interpolation at $0,1/4,\ldots,1$ bounds its derivative by 5500 on $[0,2]$. The extension to the left of $u$ or right of $u$ costs at most $5500\eta$. Use dyadic $w\le\min(W,\operatorname{span}_x)<2w$ and horizontal cells of length $w/2$. At most ten cells meet the target points. Classify by the side of the cell midpoint containing $a$. Only one boundary can cut this whole cell, so vertical ordering and the four-intersection bound suffice.
+\end{itemize}
+All pieces are subsets of the original finite trace since we retain the original inequality within each window. A row belongs to $O((B+1)^2)$ potential groups by grid overlap. The horizontal scale is bounded below by half the minimum positive separation up to a constant since the piece spans two abscissas.
+
+\begin{proof}[Completion of Theorem~\ref{thm:bits}]
+In the size band $[k,2k)$ choose a maximal subfamily with pair intersections below $l=\floor{k/a_0}$, $a_0=44\cdot4^{12}$. If $k<2a_0$ just take all sites. Otherwise keep a largest piece of each representative. The ordered packing bound, summed over groups with $s=12$, gives at most $C(N/k)(B+1)^{14}$ representatives. Every trace intersects one representative in at least $l$, a fraction at least $1/(4a_0)$ of that representative.
+
+In a round of $\ceil{C_0N/k}$ uniform draws each representative gets a relative $1/(4a_0)$-net with probability at least one half, by a binomial tail followed by the fixed VC net theorem conditionally inside the representative. Use $\ceil{14\log_2(B+1)}+1$ rounds. The expected number of remaining representatives is $O(N/k)$, and a constant-size local net repairs each. Double $k$ from $\ceil{N/R}$ upward. Summing and taking the minimum with the general VC bound and $N$ proves the upper bound.
+
+For the reverse bound let $r=\min(N,R)$, take the largest power $D$ of two below or equal to $\min(r/4,(B/C_1)^{1/3})$, and $q=\floor{r/(4D)}$. For bounded parameters use separated clusters. Otherwise use $q$ copies of the table of Chapter~\ref{ch:grid}, each with $(3+\log_2D)D/4$ labels. Separate ellipse copies by horizontal translations $3j$. For balls translate by $j/(4q)$ along the common axis and choose the lift scale $2^{-16D^3-4\ceil{\log_2(2N)}}$ with radius-window parameter $1/4$. Between copies the horizontal separation exceeds $1/(8q)$ while the vertical coordinate is at most $2^{-10D^3}(2N)^{-4}$. The horizontal square excludes every cross-copy incidence. The rational margins are at least $2^{-O(D^3+\log N)}$. Delete labels or distribute distinct close horizontal copies as in Section~\ref{S12}. The $qD/2$ avoiding paths partition all unused labels, so their average forces $\Omega(\min(N,r(1+\ln D)))$ selections. Every parameter still uses $O(D^3+\log N)$ bits. This proves the estimate.
+\end{proof}
+In particular, for $N=\Theta(R\ln R)$ and a sufficiently large logarithmic bit budget the order is $R\ln\ln R$. This restriction concerns the two-coordinate representation. General spatial samples have an extra coordinate.
+\sources{Notes 71--73. In the common-tangent cylinder family of Chapter~\ref{ch:unit}, a simultaneous restriction to $m$ radii replaces $\min(R,B)$ by $\min(R,B,m)$ by the same copies with $D\le m$.}

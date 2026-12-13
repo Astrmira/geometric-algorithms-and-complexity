@@ -1,0 +1,70 @@
+
+\section{Rational weights for the useful-draw bound}\label{sec:weights}
+For each $K$, the entries below give $n,T$, followed by the sequence of $R_t$ for $t=m-1,\ldots,T$ and then the ramp coefficients $\lambda_j$ starting at $j=0$. Here $m=K+\mathbf1_{\{K=12\}}$ and $q=49/(10K)$. In the first list $j[w_0,\ldots,w_b]$ means a mixture of consecutive tents starting at $j$, normalized by the sum of the weights. A plain index uses one tent. A superscript in parentheses denotes a run of identical indices. The second list is divided by 10000 with trailing zeros understood. For each row test the function
+\[
+ \begin{aligned}
+ Y(x)={}&((4-m)mP_{m-1,1}(x)+m(m-1)P_{m-2,1}(x))/4-K\\
+ &+q\left(\tfrac m4R_{m-1}(x)+\sum_{t=m}^{T-1}R_t(x)+\tfrac KqR_T(x)\right)
+     +10^{-4}\sum_j\lambda_j T_j(x).
+ \end{aligned}
+\]
+In this formula $\lambda_j$ denotes the displayed integer. The notation for $P,R,T_j$ is that of Chapter~\ref{ch:depth}. Compute on each interval $[i/n,(i+1)/n]\subset[0,1/2]$ with degree $T+1$. The last bound of each entry is the maximum Bernstein coefficient multiplied by $10^6$ and rounded upwards.
+\subsection*{$K=6$, $n=12$, $T=15$\hfill Bound $-783075$}
+{\small\raggedright Tents\quad $7[7376,2624]$, $8^{(10)}$\par Ramps\quad $0$, $0$, $0$, $0$, $0$, $8030$\par}
+\subsection*{$K=7$, $n=12$, $T=16$\hfill Bound $-627128$}
+{\small\raggedright Tents\quad $6[4335,5665]$, $7^{(10)}$\par Ramps\quad $233$\par}
+\subsection*{$K=8$, $n=16$, $T=17$\hfill Bound $-165450$}
+{\small\raggedright Tents\quad $3[775,2620,3849,2757]$, $6[4890,5110]$, $7$, $7[4699,5301]$, $8^{(7)}$\par Ramps\quad $2243$, $6497$, $4975$\par}
+\subsection*{$K=9$, $n=20$, $T=18$\hfill Bound $-302680$}
+{\small\raggedright Tents\quad $5[1100,3125,4461,1314]$, $8$, $8[1678,8322]$, $9^{(8)}$\par Ramps\quad $3924$, $8694$, $11744$, $12646$, $6862$, $0$, $0$, $0$, $0$, $11159$\par}
+\subsection*{$K=10$, $n=24$, $T=21$\hfill Bound $-242685$}
+{\small\raggedright Tents\quad $6[888,2946,4340,1826]$, $9$, $9[376,9624]$, $10^{(10)}$\par Ramps\quad $5227$, $12163$, $15931$, $17519$, $17317$, $10307$, $0$, $0$, $0$, $0$, $25432$, $5177$\par}
+\subsection*{$K=11$, $n=32$, $T=24$\hfill Bound $-159902$}
+{\small\raggedright Tents\quad $8[792,2293,3232,3683]$, $11[885,9115]$, $12[9231,769]$, $13^{(12)}$\par Ramps\quad $5271$, $13088$, $17340$, $19950$, $20441$, $19965$, $18722$, $9593$, $0$, $0$, $0$, $0$, $0$, $33352$, $10765$, $3442$\par}
+\subsection*{$K=12$, $n=72$, $T=32$\hfill Bound $-35864$}
+{\small\raggedright Tents\quad $18[212,798,1248,1611,1893,2121,2117]$, $24[625,9375]$, $25[1691,8309]$, $26[9467,533]$, $27^{(8)}$, $28^{(9)}$\par Ramps\quad $3039$, $7961$, $11771$, $14650$, $16720$, $18126$, $18961$, $19336$, $19301$, $18999$, $18459$, $17733$, $16870$, $15910$, $14888$, $13830$, $12761$, $7862$, $0$, $0$, $0$, $0$, $0$, $0$, $0$, $0$, $0$, $33119$, $11339$, $8489$, $6732$, $5209$, $3870$, $2668$, $1563$, $515$\par}
+
+The program \file{verify_halfspace_records.py} reconstructs each polynomial by exact interpolation, converts it to the Bernstein basis as in Section~\ref{G33}, and checks all signs. A negative maximum implies $Y<0$ everywhere because the basis functions are nonnegative and sum to one.
+
+\section{The Poisson calculation}
+Here is a rational construction of $\widehat W$ used in Theorem~\ref{thm:records}. For $C_*$ bound each tent using its left endpoint $v_0$ in the decreasing factor $(v+2/l)e^{-lv}$. For the two integrated terms extend the upper limit to infinity and use the starting value of $l$ outside the exponential. Invert the degree-31 positive exponential sum to bound negative exponentials above.
+
+Divide $[0,5]$ into 32000 cells of width $1/6400$. Breakpoints of all tents are grid points. Use the larger endpoint for $f$ and right endpoints for $z,F,B_f$ when bounding $A_f$ and $B_f$, since $B_f'=2F+zf\ge0$. For the first summand of $W$ and the nonnegative exponential integrals use the left endpoint of the cell. The tail coefficients of $A_f$ and $B_f$ starting at $l$ are respectively
+\[
+ e^{-lz}(l/z+1/z^2),\qquad e^{-lz}(l^2/z+2l/z^2+2/z^3).
+\]
+Subtract two tails to integrate a finite interval. There is no division at the origin, since both functions vanish on the initial cells. Enclose each exponential step by the fourth and fifth alternating sums with outward rounding to $10^{-24}$ after multiplying. Round each cell bound up to $10^{-12}$ and replace it by the maximum over that cell and every cell to its right. Beyond five continue the last value times $e^{-5(z-5)}$. The tail is valid because the logarithmic derivative of each positive term is at most $1/(z-1)-6.4$ there.
+
+The four integers returned by \file{verify_poisson_records.py}, in units of $10^{-6}$ rounded down, are
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Quantity & Scaled floor\\\midrule
+$\int_0^\infty z\widehat W(z)\,dz$ & 5986552\\
+$\int_0^{60/49}z^2\widehat W(z)\,dz$ & 2878233\\
+$\tfrac23(60/49)^3\widehat W(60/49)$ & 756203\\
+Upper estimate for $C_*$ & 40761\\\bottomrule
+\end{tabular}
+\end{center}
+The second number bounds an integral of the majorant itself from below. Replacing it by an estimate on a different majorant in just that step would not justify subtracting the corresponding term.
+
+\section{Computations for the geometric constructions}
+The following are independent entry points in the source snapshot. Run a Python file with Python 3 in its directory. The counts refer to individual finite tests, not to the number of theorems. For clarity the program names are grouped by directory and omit the common extension \file{.py}.
+\smallskip\noindent\file{experiments/three_point_balls/}\par{\small\raggedright \file{interval_switches}, \file{interval_blocks}, \file{audit_interval_laws}, \file{branch_tetrahedra}, \file{check_prefix_information}, \file{ellipse_pivots}, \file{digit_paths}, \file{moment_clusters}.\par}
+\smallskip\noindent\file{experiments/}\par{\small\raggedright \file{verify_halfspace_records}, \file{verify_poisson_records}, \file{verify_short_ball_grid}, \file{verify_rectangle_piercing}, \file{verify_congruent_balls}, \file{verify_cover_sos_rank}, \file{verify_strip_lift}, \file{verify_egsw28_all_m}.\par}
+\smallskip\noindent\file{experiments/ellipse_evidence/}\par{\small\raggedright \file{verify_integer_2b}, \file{verify_recursive_cubic_ellipses}.\par}
+\smallskip\noindent\file{publications/strong-epsilon-nets-3d-balls/v2/}\par{\small\raggedright \file{verify_grid}.\par}
+
+For example, the interval-switch calculation checks 2356 signs, 8864 subsets and 17728 cost vectors. Its block counterpart checks 1458 dyadic rows, 19683 sparse states and 3888 sphere signs. The independent predecessor calculation checks 30 identities, 4096 reset states and 6912 navigation signs. The tetrahedron calculation at $k=m=3$ uses 81 sites, 351 spheres and 28431 power comparisons. The short ball grid and congruent ball calculations use 2054352 and 2074832 comparisons respectively. The fixed-shape integer ellipse example at threshold $1/4$ uses 15 sites and 15 ellipses and has minimum net size six. It illustrates the strict inequalities, while the growing lower bound in Chapter~\ref{ch:bucket} uses a recursive argument.
+
+The exchange construction of Theorem~\ref{thm:polylog} can be checked on two rounds by \file{check_exchange_paths.py} in the three-point directory. The instance has 225 paths, 360 hits and 1620000 strict sign tests including empty positions. The file \file{lower.py} in the same directory checks the eleven-point example and the fifteen-point lower bound.
+
+For the eleven-site upper bound, compiling \file{upper.cpp} under C++20 and running the enumeration gives the final two rows below. Each row starts with all the survivors of the preceding size. The rightmost zero is the exclusion used in Chapter~\ref{ch:eleven}.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Size & Parents & Regions & Tested & Candidates & Survivors\\\midrule
+10 & 697 & 485786 & 207672 & 45233 & 10069\\
+11 & 10069 & 16025965 & 5414021 & 657736 & 0\\\bottomrule
+\end{tabular}\end{center}
+The independently specified SAT formulation is an alternative verification route. Its search space is different, so the intermediate counts in the table are specific to the C++ enumeration.
+
+Two additional counts illustrate the boundary between existence and optimality. On the specified nineteen-site input \file{nineteen.py} checks 272 strict triples and all 27132 six-subsets. It gives integral cost 14 and fractional cost $19/3$ for that sample. In Chapter~\ref{ch:depth}, the orientation test checks 186820 assignments for a particular construction. The obstruction it finds does not bound all possible source covers.

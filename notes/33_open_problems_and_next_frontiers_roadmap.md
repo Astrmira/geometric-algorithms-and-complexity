@@ -1,28 +1,28 @@
-# 笔记 33：研究路线图与七个问题的进展
+# 笔记 33　原七项研究问题与历史路线
 
-> **2026-12-13 更新**　合并两条研究分支后的[逐题统计与证明入口](55_research_review_guide.md#合并后逐题统计)列出预印本的三问、下文七项路线图和外部文献原题。下文保留各问题最初的表述和阶段性进展。
-> 本路线图以[笔记 32 修订稿](32_tightening_four_pillars.md)及其 [Lean 4 形式化工程](../lean/README.md)为基线。计数定理、渐近存在性定理、有限实例、形式化覆盖边界及待证问题分别标注。
-> - 本笔记专门作为**全局战略档案**，系统封存：
->   1. 当前距离三维球 $\Theta\big(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon}\big)$ 终极猜想的**零水分渐近坐标评估与双向悬案研判**；
->   2. 面前摆着的 **两大类共 7 个高含金量开放问题**（4 个《离散与计算几何手册》官方公开题 + 3 个工作区原研孵化的新开放题）；
->   3. **五条具体可执行的高阶攻坚路线**——特别包含 **$r = 3$ 精确临界相变猜想 $\tau(P_N, 3/N) \le \lfloor \frac{2N}{3} \rfloor$ 的证明/证伪路线**、**在 $r = 6, 7, 8, 10$ 上向 $\tau\varepsilon > 2.5 \sim 3.0$ 发起高阶冲击与有限尺度比较路线**、**135 点跨层实例 $\ge 7$ 点局部障碍与最小网全歼路线**，以及**二维轴平行椭圆 $\mathcal{E}_{\mathrm{axis}}$ 上界反攻路线**。
+> **2026-12-13**　[当前全部研究方向](132_research_frontiers.md) · [七项与三条主线的对照](132_research_frontiers.md#crosswalk) · [证据和复核范围](55_research_review_guide.md) · [按主题查笔记](research_sources.md)
+> §2 按原题编号记录最新回答。§1、§3 和 §4 保留研究形成过程，其中的阶段性判断、旧常数、论文筹划和早期形式化清单不代表现状。
+> - 原七项中六项有答案。第 7 项高维部分已答，剩余[欧氏三维精确间隙](132_research_frontiers.md#a4)。
+> - [自由三维球共用点集](132_research_frontiers.md#c1)、[精度](132_research_frontiers.md#c2)、[多套样本](132_research_frontiers.md#c3) 是后续加强，逐门槛的单对数问题已经解决。
+> - [椭圆有限轴比集](132_research_frontiers.md#c4)、[球迹遗漏数](132_research_frontiers.md#c5)、[刻面横截](132_research_frontiers.md#c6)、[包络和表实现](132_research_frontiers.md#c7) 各有后续问题。
+> - 更早的 ANN、导航预算与复杂性问题见 [A1–A5](132_research_frontiers.md#a1) 和 [B1–B5](132_research_frontiers.md#b1)。
 
 ---
 
-## 1. 全局坐标定位：距离 $\Theta\big(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon}\big)$ 到底还有多远？
+## 1. 历史基线（截至笔记 32）
 
 针对三维欧氏有界开球原始集系（**Primal 3D Balls $\mathcal{B}_3$**），截至笔记 32 的精确渐近与有限极值坐标如下：
 
 $$\liminf_{\varepsilon\downarrow0}\frac{\varepsilon F_{\mathcal B_3}(\varepsilon)}{\ln\ln(1/\varepsilon)}\ge1,\qquad F_{\mathcal B_3}(\varepsilon)=O\!\left(\varepsilon^{-1}\log(1/\varepsilon)\right).$$
 
-下界的分层条件概率、对全部候选网的并集界及严格的椭圆到球转移见笔记 32.2b。此结论没有给出单对数下界。
+笔记 32.2b 当时只得到双对数下界。此后 [36x](36x_multiscale_triangle_packing.md) 解决单对数阶，[108](108_interval_switches.md) 给出准确首项。
 
 ### 1.1 已拿下的单调攀升圣杯 $\tau\varepsilon = \frac{40}{19} \to \frac{15}{7} \to \frac{54}{25} = 2.16$ 意味着什么？
 - **有限实例。** 三个构造分别给出 $40/19,15/7,54/25$，均有精确分数匹配证书。此处用至少 $r$ 个样本点的重球及 $\varepsilon=r/N$。将最后一个构造平移复制，给出 $\varepsilon=6/(25t)$ 上的常数下界 $54/25$。四维富维面的统一计数常数已改为 $8$；该计数不推出所有 $n,\varepsilon$ 上的线性强网。
 - **渐近目标。** 要得到单对数下界，需要让 $\varepsilon\tau$ 以 $\Omega(\log(1/\varepsilon))$ 增长。若要对所有充分小的 $\varepsilon$ 作结论，还需覆盖这些尺度。重复同一固定比例的下界证书不能证明该增长。
 
-### 1.2 横亘在 $\ln\ln\frac{1}{\varepsilon}$ 与 $\log\frac{1}{\varepsilon}$ 之间的三大精确卡口（与颠覆性双向悬案）
-经过笔记 25–32 与独立核验脚本 [exp29b_local_ball_traces.py](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/experiments/exp29b_local_ball_traces.py) 的地毯式排查，现有两大下界证明机器在 $\mathcal{B}_3$ 上的卡口已精确锁定：
+### 1.2 早期下界方法的限制及保留的构型问题
+经过笔记 25–32 与独立核验脚本 [exp29b_local_ball_traces.py](../experiments/exp29b_local_ball_traces.py) 的地毯式排查，现有两大下界证明机器在 $\mathcal{B}_3$ 上的卡口已精确锁定：
 
 1. **概率抽样修改法卡口（Hoshen–Samotij 2026 + 笔记 29 定理 29.1 去 $\log|V|$ 截断定理）**：
    - 定理 29.1 已证：在定理 29.1 的近似正则性、规模及保留率条件下，若能在 $\mathbb{R}^3$ 中构造 $N$ 点集，使其**有界共度（$\Delta_2 \le L = O(1)$）的 $r$-元开球子超图平均度**达到 $d(\mathcal{H}) \ge e^{C r}$（在 $r = \Theta(\log N)$ 时即需多项式平均度 $d(\mathcal{H}) = N^\delta$），即可一步证出 $\Omega(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon})$（而超图容器法已被定理 30.1 的 $k$-影空阈值屏障证实在 $k \ge 2$ 时严格弱于概率修改法）。
@@ -39,38 +39,38 @@ $$\liminf_{\varepsilon\downarrow0}\frac{\varepsilon F_{\mathcal B_3}(\varepsilon
 
 ## 2. 七个研究问题及其当前状态
 
-对照 Mustafa & Varadarajan《离散与计算几何手册》第 47 章官方公开问题清单（`https://arxiv.org/abs/1702.03676v3`，其中官方 **Problem #1 平面直线** 已于 2026 年由 Hoshen & Samotij `https://arxiv.org/abs/2608.11457` 攻克）及本工作区进展，完整档案如下：
+记 $R=1/\varepsilon$，$\alpha$ 为逆 Ackermann 函数。项目题号与 [Mustafa–Varadarajan 手册 §47.6](https://arxiv.org/pdf/1702.03676#page=21) 的题号分开。下表以原问题的量词判定是否已答，详情见 [55](55_research_review_guide.md#L19)。
 
-### 【第一类：计算几何领域官方核心公开问题】
+### 2.1 几何强网、弱网与尺度
 
-| 编号 | 问题名称与精确数学表述 | 当前已知下界 | 当前已知上界 | 本工作区已推进基线 |
+| 项目编号 | 原问题 | 已有回答 | 依据 | 仍可推进 |
 |---|---|---|---|---|
-| **开放问题 1**<br>*(Handbook #5)* | 手册第 5 问要求对三维球证明 $\Omega(\varepsilon^{-1}\log(1/\varepsilon))$。本项目也研究更一般的问题，即确定其强网的精确渐近阶 | $(1 - o(1))\dfrac{1}{\varepsilon}\ln\ln\dfrac{1}{\varepsilon}$<br>*(定理 14.3 / 32.2b)* | $O\!\left(\dfrac{1}{\varepsilon}\log\dfrac{1}{\varepsilon}\right)$<br>*(Haussler–Welzl)* | 第 32.2b 节给出双对数下界；第 32.2a 节只计富维面数。空球侧已有强网界保留第 14.6 节的规模条件。 |
-| **开放问题 2** | (2a) 无胖度限制的轴平行椭圆强网精确阶；(2b) 固定胖度的强网能否达到纯线性。 | (2a) 单位首项的双对数下界；29 点证书给出 $\tau\varepsilon=60/29$。(2b) 固定 $c$ 时至少为线性。 | (2a) 一般上界仍为 $O(\varepsilon^{-1}\log(1/\varepsilon))$。(2b) 笔记 34 §3.3 的纸面上界为 $O((1+\log c)\varepsilon^{-1}2^{O(\log^*(1/\varepsilon))})$。 | 35.2a 对点对共度使用显式抽取损失和迹重门槛。36.1 分别计算固定与增长权重的重数；[36g](36g_blocker_reuse_and_supported_layers.md) 给出双轴阻挡点的复用计数和斜边共同分隔条件；任意排列的两参数核尚缺整层代表数界。椭圆下界可由提升传给球。共点椭圆及对偶强网的单独估计仍见笔记 34。 |
-| **开放问题 3**<br>*(Handbook #3)* | **平面轴平行矩形 $\mathcal{R}_2$ 的【弱 $\varepsilon$-net】能否做到线性 $O(1/\varepsilon)$？**（允许在 $\mathbb{R}^2$ 任意选点，不限于 $X$） | $\Omega\!\left(\dfrac{1}{\varepsilon}\right)$ | $O\!\left(\dfrac{1}{\varepsilon}\log\log\dfrac{1}{\varepsilon}\right)$<br>*(Aronov–Ezra–Sharir)* | 强网紧界已知为 $\Theta(\frac{1}{\varepsilon}\log\log\frac{1}{\varepsilon})$，弱网是否存在超线性障碍悬而未决 |
-| **开放问题 4**<br>*(Handbook #6 & #4)* | **(#6) 无克隆全尺度普适单一点集下界**：在同一个含 $N$ 点的实例上，给出对多个有效尺度同时成立的下界，并明确尺度区间与 $N$ 的关系（任何网均至多 $N$ 点）；<br>**(#4) $\mathbb{R}^d$ 半空间原始 $\varepsilon$-net 首项常数**推至 $(\frac{d}{2} - o(1))\frac{1}{\varepsilon}\log\frac{1}{\varepsilon}$ | **(#4)** $\dfrac{\lfloor d/2\rfloor - 1}{9}\dfrac{1}{\varepsilon}\log\dfrac{1}{\varepsilon}$ | $\left(\dfrac{d}{2} + o(1)\right)\dfrac{1}{\varepsilon}\log\dfrac{1}{\varepsilon}$ | 定理 32.2b 允许点集随 $\varepsilon$ 变化，且讨论双对数阶；它没有解决此行两项问题。 |
+| 1（手册 5） | 三维球原始强网精确阶 | $\Theta(R\ln R)$，允许按门槛选点集 | [36x](36x_multiscale_triangle_packing.md)、[49](49_congruent_balls_tangent_to_a_line.md)、[108](108_interval_switches.md) | [共用样本](132_research_frontiers.md#c1)、[短坐标](132_research_frontiers.md#c2) |
+| 2 | 2a 一般轴平行椭圆的精确阶。2b 固定胖度能否线性 | 2a 为 $\Theta(R\ln R)$。2b 单一轴比线性，固定正宽有界区间为 $\Theta(R\alpha(R))$，否定一般线性猜想 | [36x](36x_multiscale_triangle_packing.md)、[38jv](38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md)、[38jw](38jw_single_ratio_and_exact_finite_extrema.md) | [有限轴比集与精度](132_research_frontiers.md#c4)、[可实现词](132_research_frontiers.md#c7) |
+| 3（手册 3） | 轴平行矩形弱网是否线性 | 是。最坏规模为 $\Theta(R)$，加权上界为 $74R$ | [53](53_rectangle_piercing_and_weak_nets.md) | [对偶矩形的样本套数](132_research_frontiers.md#c3) 另计 |
+| 4（手册 4、6） | 半空间首项系数及同一组互异点对所有有效门槛的存在性 | 固定 $d\ge4$ 的系数为 $\lfloor d/2\rfloor-1$，排除 $d/2$。四维单位球已满足全门槛存在性 | [44](44_halfspace_leading_constants.md)、[108](108_interval_switches.md)、[93](93_fixed_sequence_unit_balls.md) | [指定三维](132_research_frontiers.md#c1) 仍开放 |
 
-### 【第二类：本工作区原研孵化、触手可及的高价值新开放问题】
+### 2.2 有限极值和导航整数间隙
 
-| 编号 | 问题名称与精确数学表述 | 当前实证与理论证据 | 突破意义 |
+| 项目编号 | 原问题 | 已有回答 | 仍可推进 |
 |---|---|---|---|
-| **问题 5（原猜想已否定）** | $r=3$ 时是否总有 $\tau\le\lfloor 2N/3\rfloor$？ | $(H_6,H_7,H_8,H_9,H_{10})=(3,4,5,6,7)$。九点见证排除严格形式，十点见证给出 $7>\lfloor20/3\rfloor$。 | 十点见证的分离副本还给出 $H_{10t}\ge7t$。更大规模的极值仍可研究。 |
-| **开放问题 6**<br>*(笔记 31–32 延伸)* | **高阶基数 $r = 6, 7, 8, 10, \dots$ 与大比值 $N/r$ 下的极值攀升极限 $\sup \tau\varepsilon$**：在下文指定的有限规模窗口，能否给出 $\tau\varepsilon>2.5$ 或 $>3$ 的显式整数点集和可复核证书？不限制规模时，32.2b 已保证可超过任何固定常数。固定 $N/r = k$ 时 $\sup_{P, r} \tau(P, \frac{1}{k})\cdot \frac{1}{k}$ 随 $k$ 的精确增长阶为何（包括可能的中间阶）？ | 在 $N/r \approx 4.2 \sim 5.6$ 的小规模窗口内已观测到 $r=4\ (2.105) < r=5\ (2.143) < r=6\ (2.160)$ 的清晰单调抬升，远未触及大 $N/r$ 多尺度复合极限 | 扩展有限证书，并为寻找可证明的无穷构造提供样本；有限曲线不判定渐近主阶。 |
-| **开放问题 7**<br>*(工作区总主线)* | **欧氏自诱导半空间覆盖（Minimum Navigable Graph）精确常数 $g_1(\mathbb{R}^3)$ 与高维渐近阶 $g_1(\mathbb{R}^d)$**：缩小三维精确间隙并敲定 $d$ 维主阶究竟是 $\Theta(d)$ 还是 $\Theta(d^2)$ | 双曲侧已彻底解决 $g_1(\mathbb{H}^4) = \infty$（笔记 14）；欧氏侧已知 $\frac{33}{14} \le g_1(\mathbb{R}^3) \le 12$（笔记 09）及 $r+1 \le g_1(\mathbb{R}^{2r}) \le O(r^2)$（笔记 08 / 13） | 直接决定工作区 [README.md](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/README.md) 斩杀线 B 在固定维与对数维欧氏空间中的近似极限！ |
+| 5 | 三点门槛下是否总能用 $\lfloor 2N/3\rfloor$ 点命中 | 十点见证 $7>6$ 否定。另有 $N-H_N=\Theta(\sqrt N)$，见 [77](77_grid_corner_triples.md) | [16–19 点与遗漏数首项](132_research_frontiers.md#c5) |
+| 6 | $r\in\{6,7,8,10,12\}$、$6\le N/r\le15$ 的高门槛窗口内能否使 $\tau r/N>3$，固定有理 $N/r=R$ 的归一化上确界随 $R$ 怎样增长 | [54](54_moment_curve_clusters.md) 的 $(N,r,\tau)=(66,10,20)$ 给 $100/33$。[45](45_joint_sample_threshold_bounds.md) 给 $\Theta(1+\ln R)$ | [门槛过渡](132_research_frontiers.md#c5) |
+| 7 | 欧氏自诱导覆盖的高维阶与三维精确常数 | [111](111_navigation_leading_terms.md) 给 $g_1(\mathbb R^d)\sim(d/2)\ln\kappa(d)=\Theta(d^2)$。[114](114_navigation_records.md) 给 $33/14\le g_1(\mathbb R^3)\le4.90$ | **部分回答**。[三维问题](132_research_frontiers.md#a4) |
 
 ---
 
-## 3. 五条高阶攻坚路线详单（具体技术打法与里程碑）
+## 3. 早期五条研究路线及其后续去向（原方案存档）
 
 ### 路线一　三点球迹的后续极值
 
 三维有界开球在 $N$ 点集、阈值 $r=3$ 上的最坏最小网记为 $H_N$。九点与十点的精确值分别为 $6$ 和 $7$。两组整数点集、精确球迹和核验方法已收入[独立成稿](../paper/focs26_3d_balls_eps_nets.tex)。九点排除了 $\tau<2N/3$，十点也排除了 $\tau\le\lfloor2N/3\rfloor$；无需再搜索这两个规模来判定原猜想。
 
-后续可研究 $N>10$ 的极值。十点见证的 $t$ 个相互分离副本给出下界 $H_{10t}\ge7t$；副本构造本身不给出匹配上界。
+十一点起普遍至多 $N-4$，到十五点均取等。后续从 [16 点的符号障碍](62_sixteen_sign_obstruction.md) 开始，见 [C5](132_research_frontiers.md#c5)。
 
 ---
-
-### 路线二：在 $r = 6, 7, 8, 10$ 上向 $\tau\varepsilon > 2.5 \sim 3.0$ 发起高阶冲击 & 有限尺度比较（开放问题 6 & 1）
+### 路线二　高门槛的有限窗口与极值比较
+**现状**　原窗口目标由 [54](54_moment_curve_clusters.md) 完成。下列内容保留当时的候选搜索方法。
 
 - **为何 $N=25, r=6$ 的 $2.16$ 远非终点？**
   在 `PTS_Z3_N25_R6` 中，尺度比 $N/r=25/6$。拟选 $r\in\{6,7,8,10,12\}$ 和 $N/r\in[6,15]$，在有限预算内寻找归一化横截数超过 2.5 或 3 的可复核实例。这个窗口是搜索选择。
@@ -82,24 +82,24 @@ $$\liminf_{\varepsilon\downarrow0}\frac{\varepsilon F_{\mathcal B_3}(\varepsilon
 
 ---
 
-### 路线三：二维降维试验田 $\mathcal{E}_{\mathrm{axis}}$ 的「上界反攻」与 $c$-胖椭圆任意点集强网收口（开放问题 2a & 2b）
+### 路线三　椭圆与三角形的历史上界尝试（2a、2b 均已回答）
 
 - **子目标 3A　任意点集上固定胖度椭圆的强网。**
   定理 32.1a 给出 $O(1+\log c)$ 个归一化桶和线性于 $1/\varepsilon$ 的弱网构造。一般强网的证明与形式化范围分列如下。
-  1. [笔记 34 §3.3](34_unconditional_cfat_ellipses_zarankiewicz_and_cubic_barriers.md) 对末层采用 $u=\min(m,T_{i+1})$。纸面证明用浅切割建立每层点组数及成本，再用局部 VC 网完成渐近估计。Lean 验证带这些输入的求和与强网转换；尚无直接从任意点集出发的最终渐近声明。
+  1. [笔记 34 §3.3](34_unconditional_cfat_ellipses_zarankiewicz_and_cubic_barriers.md) 对末层采用 $u=\min(m,T_{i+1})$。纸面证明用浅切割建立每层点组数及成本，再用局部 VC 网完成渐近估计。Lean 验证带这些输入的求和与强网转换；这是当时笔记 34 的形式化范围。后续已从任意点集出发给出[完整 2b 定理](../lean/analysis/EpsNetsAnalysis/TwoB/Sharp.lean)。
   2. **原始侧、连通对偶支撑与广义 Pyrga–Ray $(\alpha, \tau)$-稠密对偶支撑路线全面封死**：原始侧上，对任意 $\eta > 0$，$(1+\eta)$-胖原点刺穿开椭圆 $\mathcal{E}_{[1, 1+\eta]}^o$ 零损失有理嵌入三次下图像 $\mathcal{P}_3$，导致原始 Delaunay 图可为完全图 $K_m$ 且 $\chi_2 = \infty$（严格异于 $c$-胖矩形凭借精确三正方形并分解达到的 $O((1+\log c)/\varepsilon)$ 强网）；对偶侧上，不仅 $ABABA$-free 超图的严格连通对偶支撑需 $\Omega(m\alpha(m))$ 条边，而且 Nivasch 阶 $3$ 分块 DS 矩阵 $Z_d(4d+2)$ 迫使**任意 $(\alpha > 0, \tau \ge 0)$ 的非连通 Pyrga–Ray 稠密对偶支撑图**仍需 $\Omega_{\alpha,\tau}(m\alpha(m))$ 条边，Nivasch 递归方阵 $S^4_k(2^k)$（严格 **$C_4$-free / $K_{2,2}$-free** 且 $(AB)^3$-free，含 $2^k N_k = \Omega(N_k \cdot 2^{\alpha(N_k)})$ 个 `1`）更在 $4$-相交拓扑曲线层面上同时彻底否定了 $t = 2$ 线性偏斜 Zarankiewicz 界 $O(n + t m)$ 与一切线性对偶支撑图；
   3. **阶段 4 二次代数刚性三定理、HMST $C_4$-free 等价归约与对抗最小网常数天花板**：在 Lean 4 中进一步无公理证明两互异轴平行椭圆四交点**零交叉项弦斜率精确对消恒等式**、**单开象限至多 $3$ 交点刚性定理**与**全圆周球极四维子空间 $\operatorname{span}\{1, u+u^3, u^2, u^4\}$ 韦达锁死恒等式 $e_1(r) = e_3(r)$**（并用 $4 \times 4$ 有理行列式 Farkas 对偶证书严格分离了任意旋转椭圆与全圆周轴平行近圆椭圆在紧凑 $C_2(2)$ 极小 $5 \times 2$ 核上的可实现性）；结合 HMST (`arXiv:2506.23942`) 半代数密度 EH 约化及官方 $S^4_2(2)$（$128 \times 64, 4N$）、$Z_2(6)$（$5m$）、$Z_3(2)$（$7m$）在 $\mathcal{P}_3 \hookrightarrow \mathcal{E}_{[1,1.01]}^o$ 中的精确代数实现，证明用 Zarankiewicz 路线将 $2^{O(\log^*(1/\varepsilon))}$ 闭合至 $O(1)$ 等价于解决 Sharir–Agarwal 35 年经典未解问题（代数三次曲线能否实现无界深度 $d \to \infty$ 的 $Z_d(4d+2)$），而在此次搜索的 $r=3,4$ 样本中，$\mathcal{E}_{[1,2]}$ 的归一化横截数最高观察值为 $1.5$，该搜索不提供全体点集的上界。
 - **子目标 3B　一般轴平行椭圆与 29 点有限见证。** 当前分析层审计清单另含点对共度的抽取及代回定理。下文单列首篇稿的历史清单。
-  **笔记 35**（候选搜索与整数证书核验程序 [src/axis_ellipses_general_op2a.py](file:///C:/Users/Administrator/OneDrive/桌面/workspace/PvsNP/src/axis_ellipses_general_op2a.py)，Lean 4 模块 `EpsNetsAnalysis.AxisEllipsesGrailCert` + `EpsNetsAnalysis.AxisEllipsesGeneral` 共 **10 条**零自定义公理新定理）将中心二分上界路线与分形护卫圆弧下界路线正面碰撞，取得四项里程碑突破：
+  **笔记 35**（候选搜索与整数证书核验程序 [src/axis_ellipses_general_op2a.py](../src/axis_ellipses_general_op2a.py)，Lean 4 模块 `EpsNetsAnalysis.AxisEllipsesGrailCert` + `EpsNetsAnalysis.AxisEllipsesGeneral` 共 **10 条**零自定义公理新定理）将中心二分上界路线与分形护卫圆弧下界路线正面碰撞，取得四项里程碑突破：
   1. [笔记 35 §2.3](35_general_axis_ellipses_holy_grail_and_bisection_frontiers.md) 区分两范围共同含点与两点共同所属范围。若每两范围至多共一点，且满足迹重门槛，则 $r|\mathcal F|\le 2D|P|$。仅有点对共度 $\Delta_2\le L$ 时，对恰 $r$ 均匀族还需乘 $1+(L-1)\binom r2$。不据此排除门槛以下的概率构造。
   2. **免微积分闵可夫斯基外接圆差商恒等式与双层护卫圆弧低浅胞腔代理屏障**：用纯多项式恒等式 $4a^2 = (1+s_{12}^2)(1+s_{23}^2)(1+s_{13}^2)$ 证出抛物线与第一象限开单位圆弧至多 $3$ 交点（`parabola_first_quadrant_unit_arc_at_most_three_intersections`），并证明在任意规模双层交错护卫圆弧上，避开护卫点的开矩形至多捕获 $1$ 个内点、避开护卫点的截断二次抛物顶盖至多捕获 $2$ 个内点（`double_layer_guarded_arc_parabolic_cap_at_most_two`），锁死朴素矩形/二次抛物代理剥离路线；
   3. **跨尺度弦斜率极点坍缩与 $O(B^{-4})$ 纯偶次抛物退化定理**：证明纵横比拉伸 $B$ 倍迫使公共弦中点坍缩进极点邻域 $|\bar{u}_1/\bar{v}_1| \le \kappa/B$，而在极点 $|u|\le \eta$ 内 $\sqrt{1-u^2}$ 的奇三次项消失，被两条纯偶二次抛物线以 $O(B^{-4})$ 带宽上下夹逼（`cross_scale_chord_polar_collapse_and_quartic_parabolic_sandwich`），从代数根源解释跨桶分形圆弧树的退化，并将下一阶段上界决胜口精确收敛至**中心二分跨界单侧椭圆弧/分段三次浅切割代理剥离**；
   4. **29 点轴平行椭圆。** 在 $r=4$ 时，595 条 Lean 见证认证下界 $\tau\ge15$；[15 点网的有理证书](../experiments/ellipse_evidence/certificates/verify.py)给出连续开椭圆族的上界 $\tau\le15$。同点集矩形的横截数为 12。28 边满载对偶匹配给出 $\tau_{\rm LP}=29/4$，水平分离平移得到 $\varepsilon_t\tau\ge60/29$ 的无限族。
-  5. [笔记 36](36_t2_star_packing_aes_peeling_and_column0_frontiers.md)给出了由逐壳层打包覆盖到强网的条件引理、双参数楔形的内接矩形区间判据，以及按顶高分桶的五值尺度界。尚须控制覆盖整层的打包规模、跨节点范围项和向一般椭圆的抬升。36 组历史样本已按两种存活口径[逐行对照](../experiments/ellipse_evidence/observations/comparison.tsv)，有限扫描不给出这些最坏情形上界。
+  5. [36](36_t2_star_packing_aes_peeling_and_column0_frontiers.md) 的分层方法与[历史样本](../experiments/ellipse_evidence/observations/comparison.tsv)留作受限族参考。普遍双对数上界已被 [36x](36x_multiscale_triangle_packing.md) 排除。固定桶见 [37](37_fat_ellipse_union_and_strong_nets.md)。
 
 ---
 
-### 路线四：单对数下界非常规正面攻坚——135 点跨层 7 点粘合判决与非乘积三维球点云（开放问题 1）
+### 路线四　原下界已解决，135 点表和低共度构造仍可独立研究
 
 1. **子路线 4A（135 点 5 层实例 $R(3, 4, 3)$ 的 $\ge 7$ 点粘合判决）**：
    沿着笔记 29 修订版「任意 $\le 6$ 点子集诱导球迹全部可实现」的重大线索，编写 **7–12 点跨层耦合子超图抽取器**（优先抽取共享多条三元边的跨 5 层稠密小核），通过 $\mathbb{S}^3$ Gram 矩阵半正定规划（SDP）+ 有理平方和（Positivstellensatz）不可行证书做双向判决：
@@ -110,18 +110,18 @@ $$\liminf_{\varepsilon\downarrow0}\frac{\varepsilon F_{\mathcal B_3}(\varepsilon
 
 ---
 
-### 路线五：支线奇袭（Handbook #3 矩形弱网 & 工作区导航图主线 $g_1(\mathbb{R}^3), g_1(\mathbb{R}^d)$）与成文拆解路线
+### 路线五　矩形弱网与导航间隙的初始设想（状态见 §2，旧拆稿安排仅存档）
 
 1. **支线 A（开放问题 3 —— 平面矩形 $\mathcal{R}_2$ 弱 $\varepsilon$-net $O(1/\varepsilon)$ vs $\omega(1/\varepsilon)$）**：在我们的 $q$-元大基数康托尔点集（定理 32.2b）上用精确 MILP / LP 测试**允许在 $\mathbb{R}^2$ 任意连续坐标选撒网点**（固定有限候选矩形族后，按所有矩形的横、纵边界划分单元，并在各维单元选代表点）时的最小弱网规模 $\tau_{\mathrm{weak}}$，比较不同规模下的弱网大小，用于选择有希望证明的上界或下界。有限样本不判定增长阶！
 2. **支线 B（开放问题 7 —— 回师工作区导航图主线）**：将在三维球上磨炼成熟的「多选杀手半空间张量流 + 常零目标最小覆盖全歼切割平面引擎」直接迁回 $\mathbb{R}^3$ / $\mathbb{R}^d$ 欧氏自诱导半空间覆盖，冲击 $g_1(\mathbb{R}^3) > \frac{33}{14} \approx 2.3571$ 的更高三维纪录，并探测 $d = 4, 5, 6, 8$ 下 $g_1(\mathbb{R}^d)$ 随 $d$ 呈线性 $\Theta(d)$ 还是二次 $\Theta(d^2)$ 增长！
 3. **三篇独立顶会/顶刊论文无损拆解蓝图**：
-   - **第一篇（计算与离散几何）。** 成文时将 32.2b 的双对数下界、32.2a 的富维面计数常数 $8$、有限实例的分数匹配及三点球迹小规模定理分开陈述。空球强网沿用 14.6 的规模条件，未证的全参数上界保留为问题。
-   - **第二篇（欧氏与双曲自诱导半空间覆盖 & 最少边可导航图专篇 —— 已封存于 `paper/manuscript.tex` + 笔记 15–16）**：涵盖 $g_1(\mathbb{H}^4) = \infty$ 临界维相变、二维/三维一般位置强 NP-完全与近似算法、高阶 SoS + AIP 下界，目标 **STOC / FOCS / SODA**；
-   - **第三篇（带噪奇偶 / 零钻石 Kikuchi 谱恢复与双正则分裂闭包壁垒专篇 —— 笔记 17–23 已闭环）**：涵盖无先验钻石 Kikuchi 100% 整图恢复与严格 $(3,3)$-双正则 1-WL 盲化高围长难例及分裂割壁垒，目标 **STOC / FOCS / COLT**。
+   - **第一篇（计算与离散几何）。** 成文时将 32.2b 的双对数下界、32.2a 的富维面计数常数 $8$、有限实例的分数匹配及三点球迹小规模定理分开陈述。空球强网沿用 14.6 的规模条件，原拟去掉规模条件的 $(2+o(1))/\varepsilon$ 上界已被四点接触构造排除。待研究的门槛过渡见 [C6](132_research_frontiers.md#c6)。
+   - **导航图。** [A2](132_research_frontiers.md#a2) 的无向一般拼接仍待证明。原导航稿的固定维 SoS 陈述须按 [46](46_fixed_dimension_sos_rank.md) 区分预算和优化。
+   - **带噪奇偶。** 分别追踪[最坏情形](132_research_frontiers.md#b2)、[种植检测](132_research_frontiers.md#b3)、[分布归约](132_research_frontiers.md#b4)和[证明系统](132_research_frontiers.md#b5)。
 
 ---
 
-## 4. 第一篇独立论文的文献坐标、两段式叙事架构与引用避坑指南（整合 2026-12-07 文献调研结论）
+## 4. 2026-12-07 的文献与写作记录（历史口径，请勿沿用旧问题状态）
 
 结合截至 2026 年 12 月 7 日的系统文献与正向引文筛查（对照《离散与计算几何手册》第 47 章表 47.4.1 及开放问题 5、OpenAlex 引文网与 2024–2026 年最新预印本），在撰写第一篇计算与离散几何独立论文时，严格遵循以下四项高标准学术规范：
 
@@ -142,7 +142,7 @@ $$\liminf_{\varepsilon\downarrow0}\frac{\varepsilon F_{\mathcal B_3}(\varepsilon
    - **Ajwani et al. (2026, `arXiv:2606.17854`) 与 Bal (2026, `arXiv:2607.11318`)**：研究平面矩形 Wegner 猜想反例与矩形刺穿/打包（独立集 LP）比值（最高 $5/2$）；这与我们在固定 25 点三维整数集上球迹横截数与分数横截数的精确 LP 整性间隙 $54/25 = 2.16$ 属于不同优化对偶量，绝不混排在同一张纪录表中。
    - **Kim & Park (`Contrib. Discrete Math.`)、Chan & Grant (2014) 与 Ashok, Azmi & Govindarajan (`arXiv:1208.2785`)**：严格区分线性点面关联和 $\sum k_F$ 与二次富面计数、区分对象集合覆盖 APX-困难性与点强/弱网规模增长阶、区分固定小预算强网与固定 $N$ 点三维球横截比。
 5. **Lean 4（`v4.36.0`）机器验证证据的精确论文表述规范**：
-   - 第一篇论文（[`paper/focs26_3d_balls_eps_nets.tex`](../paper/focs26_3d_balls_eps_nets.tex)）在论文附录列出的数学结论与有限证书已由 [`lean/`](../lean/README.md)（共 **67 条**经 [`lean/check.ps1`](../lean/check.ps1) 自动审计公理的定理：基础层 19 条 + 分析层 48 条，仅依赖标准经典公理 `propext`、`Classical.choice`、`Quot.sound`）无条件完成端到端形式化核验：包括全尺度实数下极限 $\liminf_{\varepsilon \downarrow 0} \frac{\varepsilon F(\varepsilon)}{\ln\ln(1/\varepsilon)} \ge 1$（`manuscript_theorem_32_2b`）、对偶三维有界开球的有理 Cantor–Clifford 球极实现与精确 $\operatorname{VCdim}=2$ 及重需求 Set Cover $r/2$ 间隙与全尺度对偶下界（`DualBalls.lean`）、三维空球边界 $K_{3,3}$-自由性与 $(2+\eta)/\varepsilon$ 强网（`EmptyBalls.lean`）、任意满维四维点集凸包的无条件四维 Euler 关系与脊面双计数及最佳富维面常数 $8$（`Polytope4DEuler.lean`）、多项式矩曲线与 $\mathbb{S}^3$ 三角矩曲线的 Gale 四面体维面精确穷尽性与无公共球极投影极点障碍（`MomentCurveS3.lean`）、平面 $c$-胖椭圆直接点集弱网与局部取样条件下的强网及无穷正例族与 Base-32 对偶下界（`Ellipses.lean`、`LocalSampling.lean`、`DualEllipses.lean`）、七组完整样本交集契约有限球横截证书（含 $5 \le H_9 \le 6$、$P_{19,4}$ 空球折叠 $\tau_{\mathrm{empty}}=7$ 与任意 $t \ge 1$ 平移族 $\tau\varepsilon \ge 54/25$）、一般位置四面体外接球完全分解与二次项对消有理微扰（`TetrahedralAndTranslates.lean`）以及定理 32.4 的四级普适分离最小顶点数。
+   - 早期的 67 条审计记录仅描述当时的版本。核对[独立稿](../paper/focs26_3d_balls_eps_nets.tex)及后续结果时，逐条检查 [Lean 命题清单](../lean/README.md)、[构建脚本](../lean/check.ps1)、[完整 2b 的覆盖范围](../lean/analysis/checks/TwoB.md)及[合并复核](55_research_review_guide.md#L45)。计算机辅助枚举、书面渐近估计和已形式化命题分开标注。
    - 论文形式化说明段仅保留唯一一项计算模型说明：`direct_cfat_weak_net_poly_candidates` 形式化的是确定性纯函数的 $M(\lfloor n/r\rfloor+1)n^4$ 候选圆盘评估次数界，而非实数域上的图灵机位复杂度模型。
 
 ---

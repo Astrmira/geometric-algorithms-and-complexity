@@ -1,0 +1,226 @@
+\section{The budget changes the degree}\label{G12}
+
+Two ways of imposing an edge budget give different polynomial systems. Let $n$ now count the variables of a unit-cost cover instance. In the single-source problem it excludes the source. Write $S=\sum_i x_i$ and $g_e=\sum_{i\in e}x_i-1$ for a demand $e$.
+
+\claim{\textbf{Degree theorem.} In the optimization model below, an instance of integer optimum $k$ is exact by degree $O(\sqrt{nk})$. For Euclidean single-source cover in every fixed dimension $d\ge2$, the worst degree needed for the exact objective is $\Theta_d(\sqrt n)$. An explicit cardinality bound gives a different model.}
+
+We minimize $\widetilde{\mathbb E}S$ over normalized degree-$2t$ functionals with Boolean equations, nonnegative squares through degree $2t$, and $\widetilde{\mathbb E}(g f^2)\ge0$ for every original covering or box inequality $g$ and $\deg f\le t-1$. One may include the clause equations $\prod_{i\in e}(1-x_i)=0$ and their multiples within the degree bound. There is no separate constraint on $S$. See \cite{Kurpisz,KPW21} for related rank bounds for a symmetric family of set cover instances.
+
+\heading{A distribution preserving any fractional solution}
+Fix a level $t\ge1$. First suppose that $a_i$ are nonnegative integers and each demand contains at least $D\ge2$ choices counted with these multiplicities. Put $M=\sum_i a_i$ and $W=M/D$. Assume there are $m$ disjoint batches of copies, each containing $a_i$ copies of label $i$. Every demand in the new system contains all copies of some original demand. Unused copies are allowed.
+
+Choose $t$ distinct positive integers $q_j\le m$, $0\le j<t$, with $Dm>2t$. Write
+\[
+ \lambda_j=\prod_{i\ne j}\frac{q_i}{q_i-q_j},\quad L=\sum_j|\lambda_j|,
+ \quad b_j=\frac{L|\lambda_j|}{Dq_j-1},\quad P_0=(1+\textstyle\sum_j b_j)^{-1}.
+\]
+Take the empty assignment with probability $P_0$. With probability $P_0b_j$, choose $q_j$ of the $m$ batches uniformly and take their union.
+
+For $\deg f\le t-1$, the conditional mean at node $j$ has the form $F(q_j)$, with $\deg F\le t-1$ and $F(0)=f(0)$. Indeed each variable is either zero or a single batch indicator. A monomial using $h$ distinct batches has conditional mean $(q_j)_{\underline h}/(m)_{\underline h}$. Each demand receives at least $Dq_j$ at node $j$. Jensen and interpolation at zero give
+\[
+ \mathbb E[g_e f^2]/P_0\ge -f(0)^2+L\sum_j|\lambda_j| F(q_j)^2
+               \ge -f(0)^2+\left(\sum_j\lambda_j F(q_j)\right)^2=0.
+\]
+
+\section{Two planar counterexamples}\label{G13}
+
+All Boolean and moment conditions hold for an actual distribution. Every clause has degree above the truncation. The expected objective is
+\[
+                  W P_0\sum_j D q_j b_j
+                       =W\big(1+P_0(L^2-1)\big)\le W L^2 .        \tag{G3}
+\]
+Take $q_j=1+Bj^2$ for a positive integer $B$. With $u=t-1$, factoring $i^2-j^2$ in the interpolation products yields
+\[
+ |\lambda_0|\le e^{2/B},\qquad
+ |\lambda_j|\le\frac{e^{2/B}}{Bj^2}\frac{2(u!)^2}{(u-j)!(u+j)!}
+    \quad(j\ge1),\qquad L\le e^{6/B}.
+\]
+Here $\sum_{j\ge1}1/j^2\le2$ and $(u!)^2\le (u-j)!(u+j)!$.
+
+Take any optimal fractional solution $x$ of value $W_*$ and put $a_i=\ceil{Dx_i}$. Then $a_i\le D$ and $W\le W_*+n/D$. Make $mD$ copies per choice and partition them into $m$ groups of $D$. Keep $a_i$ copies of label $i$ in each corresponding batch. Thus no rationality assumption on $x$ is needed.
+
+Realize the copies along each original ray at distinct multiples $\alpha p_i$ with $\alpha\ge1$ close to one, including $\alpha=1$. All strict positive comparisons persist by continuity and the labels stay distinct. If $2p_i\cdot p_j\le\norm{p_i}^2$, then $2p_i\cdot p_j\le\alpha\norm{p_i}^2$. Thus the retained original target $p_j$ has exactly its old neighborhood of choices, with every copy included. Other targets can have weaker demands. Projecting a cover back to labels preserves feasibility. For a fractional cover one adds weights at each label and caps the result at one. In the other direction a single representative per label suffices. Both optima are unchanged.
+
+For fixed $t$ let $D=B$ tend to infinity and take $m$ large enough for the chosen nodes. Equation (G3) gives a feasible cost at most $(W_*+n/D)e^{12/B}$, which tends to $W_*$. Conversely every feasible functional gives a fractional cover by taking its first moments. Hence the supremal degree-$2t$ gap equals $g_1(\R^d)$ for every fixed $t$ and $d$.
+
+\heading{Integer sites with a square-root degree obstruction}
+Use the seven sites in cyclic order
+\[
+         (10,0),\ (6,8),\ (-2,10),\ (-9,4),\ (-9,-4),\ (-2,-10),\ (6,-8).
+\]
+Each covers itself and its two neighbors, with no equality. Split $n$ points evenly into seven groups of sizes $m_i\in\{m,m+1\}$, $m=\floor{n/7}$. Place copy $j$ of $p_i$ at $H p_i+(j,0)$, $1\le j\le m_i$, with $H=100(m+1)$. The change in a comparison is at most $60H(m+1)+3(m+1)^2<H^2$. All signs persist. Two choices cover at most six groups. Groups $0,2,4$ suffice. Summing the seven constraints and using uniform group weights gives $W=7/3$.
+
+Take $D=3,a_i=1,B=64$. It suffices that $m\ge1+64(t-1)^2$, since the node sizes fit and $3m>2t$. By (G3), the feasible cost is at most $(7/3)e^{12/64}<3$. This proves the lower degree bound. Smaller examples follow from other node choices.
+\begin{center}
+\small
+\begin{tabular}{@{}rrll@{}}
+\toprule
+Degree & Sites & Nodes & Feasible cost\\
+\midrule
+6 & 336 & $1,15,48$ & $419895/141059<3$\\
+12 & 1,820 & $1,25,91,170,236,260$ & $<2.956$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A certificate for unit-cost covers}\label{G14}
+
+Work modulo $x_i^2=x_i$. Write $X_I=\prod_{i\in I}x_i$ and $\binom sj=s_{\underline j}/j!$. Suppose the minimum cover size is $1\le k<n$. For $|I|=j<k$ choose a demand $e$ missed by $I$. The identity
+\[
+    X_I(S-j-1)=X_I g_e+\sum_{i\notin I\cup e} X_{I\cup\{i\}}
+\]
+expresses the left side by allowed terms since every $X_I$ is its own square. Summing over $I$ of size $j$ gives $G_j(S)=\binom Sj(S-j-1)\ge0$ in the relaxation. After multiplying by $q(S)^2$, level $j+\deg q+1$ suffices.
+
+\heading{A polynomial small beyond the first few integers}
+Let $K=4^b$ be the smallest power of four at least $k$ and put $D=\ceil{\sqrt{n/K}}$. Then $k\le K\le4k$, $n\le D^2K\le4n$ and $DK\le4\sqrt{nk}$. For $0\le w\le b$ set
+\[
+ a=4^{b-w},\qquad m_w=4\cdot2^wD,\qquad p_w=16a(w+1).
+\]
+Use the Chebyshev polynomials of the second kind to form
+\[
+ B_w(z)=\frac{U_{m_w-1}(1-z/n)}{m_w},\qquad
+ F(z)=\prod_{w=0}^b B_w(z)^{p_w}.
+\]
+Each factor is one at zero. For $0<z\le n$, take $\theta=\arccos(1-z/n)$. The addition formula and induction give
+\[
+ B_w(z)=\frac{\sin(m_w\theta)}{m_w\sin\theta},\qquad
+ |\sin(m_w\theta)|\le m_w|\sin\theta|.
+\]
+Since $\sin^2\theta\ge z/n$ and $m_w^2a=16D^2K$, we obtain
+\[
+ B_w(z)^2\le \min\{1,\,a/(16z)\}.
+\]
+The degree $D_0$ of $F$ is at most
+\[
+ \sum_{w=0}^b p_wm_w
+ =64D\,2^b\sum_{w=0}^b(w+1)2^{b-w}\le256DK.
+\]
+
+\heading{Correcting the value at each low integer}
+For $j<k$, put $h=k-j$ and define
+\[
+ q_j(s)=\sqrt h\,F(s-j)\binom{s-j-1}h,\qquad
+ R(s)=s-k-\sum_{j<k}q_j(s)^2 G_j(s).
+\]
+At an integer $s<k$, $s\ge0$, the only nonzero summand is the one with $j=s$ and its value is $s-k$. At $s=k$ all multipliers vanish. Thus $R$ vanishes on $0,\ldots,k$.
+
+For $k<s\le n$ put $z=s-j>h$. The binomial factor in $q_j$ is $(z-h)\binom zh/z$. Using $(z-1)(z-h)\le z^2$ gives
+\[
+       \frac{q_j(s)^2G_j(s)}{s-k}
+           \le h\binom zh^{\!2}\binom{j+z}j F(z)^2 .                 \tag{G4}
+\]
+We bound (G4) by $1/k$ in the next section.
+
+\section{From one variable to Boolean squares}\label{G15}
+
+Choose the largest power of four $a\le\min(z,K)$ and write $a=4^{b-w}$, $u=z/a\ge1$, $M=16u4^w$. We claim
+\[
+  \binom zh\le M^{4a},\qquad \binom{j+z}j\le M^{4a},\qquad k\le M^{2a}.
+\]
+For $d\le x$, $d\le m$, $v\ge1$ and $x\le mv$, one has
+$\binom xd\le(mv)^d/d!\le(mv)^m/m!\le(3v)^m$ by the ratio of consecutive terms and the factorial bound. Here $h\le4a$ since either $z\le4a$ or $a=K$. Take $m=4a$ and $v=u$ for the first bound. For the second take $v=2u4^w$. If $z\le4a$, first increase $z$ to $4a$ and use $\binom{j+4a}j=\binom{j+4a}{4a}$, with $j\le a4^w$. Otherwise $j\le k\le a$ and $j+z\le 4av$. The third bound follows from $k\le a4^w$ and $a\le2^a$.
+
+The product of $k^2$ and the three binomial factors in (G4), counting repetitions, is therefore at most $M^{16a}$. Since $M\le(16u)^{w+1}$ and $F(z)^2\le(16u)^{-p_w}$, (G4) is at most $h/k^2\le1/k$. Summing proves $R\ge0$ on $[k,n]$.
+
+\heading{An exact sum of squares}
+Write $R(s)=\binom sk P(s)$. The division is exact by the first $k$ zeros, and $P\ge0$ on $[k,n]$ since $\binom sk>0$ there. We show that for $|I|=k$ and any multilinear $f$ supported on assignments containing $I$, the functional is nonnegative on $P(S)f^2$ at level $\deg f+\deg P$.
+
+Induct on $\deg P$. The constant case follows from positivity on squares. Otherwise subtract the nonnegative minimum on $[k,n]$, attained at $y$. At $y=k$ divide the difference by $s-k$, and at $y=n$ divide by $n-s$. The quotient is nonnegative on the closed interval by continuity. On the support of $f$ these factors become $\sum_{i\notin I}x_i$ and $\sum_i(1-x_i)$, respectively. Each term replaces $f$ by a literal times $f$, increasing degree by at most one and preserving support. At an interior minimum the first quotient by $s-y$ changes weak sign across $y$ and hence vanishes there. Divide once more by $s-y$. The resulting quotient is nonnegative by continuity and we replace $f$ by $(S-y)f$. This proves the induction.
+
+Now sum with $f=X_I$ using $\binom Sk=\sum_{|I|=k}X_I$. Since $\deg R\le2D_0+3k+1$, level $2D_0+4k+1\le2068\sqrt{nk}$ suffices for both the residual and all $q_j^2G_j$. If $k=n$, each choice is required by a singleton demand. The packing bound $k\le3^d$ completes the fixed-dimensional upper bound.
+
+\heading{Adding an explicit bound}
+If no cover of size $K$ exists, add $K-S\ge0$ with $0\le K<k$. Its localization and the first identity on the preceding section force $\widetilde{\mathbb E}X_I=0$ for $|I|=K$ at level $K+1$. Descend to the empty set using $\widetilde{\mathbb E}X_I\le\sum_{i\notin I}\widetilde{\mathbb E}X_{I\cup\{i\}}$ on every missed selection. This contradicts normalization.
+
+For optimization add $S\le B$ with $B\ge k$ an integer. Level $B+2$ forces all moments at sizes $B+1$ to vanish by localization. Cauchy--Schwarz then kills moments through size $2B+1$ above $B$. Thus expectations through degree $2B+1$ depend only on values on sets of size at most $B$, by subset inversion. On these sets the degree-$B$ polynomials $\sum_{J\supseteq I,\,|J|\le B}(-1)^{|J|-|I|}X_J$ are exact indicators. The expectations of their squares are nonnegative and sum to one. Localizing the demands with each indicator forces zero mass on every noncover. Hence the objective is exact.
+
+\section{The two parameters of set cover}\label{G16}
+
+Return to general unit-cost set cover on $n$ variables. Let $R(n,k)$ be the maximum first exact level of the unbudgeted optimization relaxation among instances with integer optimum $k$. As before, the level is half the total degree.
+
+\claim{For $2\le k\le n$,
+\[
+ R(n,k)=\Theta\left(\min\{\sqrt{nk},\,n-k+1\}\right).
+\]
+At $k=1$ level one is exact. These statements hold with or without the additional Boolean clause equalities. The symmetric instance $\mathcal S(n,k)$ consisting of all $(n-k+1)$-subsets attains the worst rank.}
+
+\heading{Why the symmetric instance suffices}
+For each $(k-1)$-set $B$ there is some original demand $e$ disjoint from $B$. The symmetric constraint on $[n]\setminus B$ follows by adding the lower bounds on $x_i$ for $i\notin B\cup e$ to the constraint on $e$. This works for every localizing square. The corresponding clause equality is a multiple of the original one within the same degree limit. Hence a feasible functional for the original instance works for the symmetric one. Both have integer optimum $k$. The case $k=2$ is the instance studied in \cite{Kurpisz,KPW21}.
+
+\heading{The other upper bound}
+Sections~\ref{G14}--\ref{G15} prove $R=O(\sqrt{nk})$. To see the second bound let $r=n-k$, $y_i=1-x_i$ and $Y_A=\prod_{i\in A} y_i$. Every $(r+1)$-set $T$ contains a demand $e$. At level $r+2$, localize by $Y_T^2$ to obtain $\widetilde{\mathbb E}Y_T=0$ since $Y_T^2g_e=-Y_T$ and $Y_T^2=Y_T$ on the cube. Cauchy--Schwarz gives the same conclusion for every $Y_A$ of degree between $r+1$ and $2r$. For $|I|\le r$ put
+\[
+        D_I=\sum_{I\subseteq A,\ |A|\le r}(-1)^{|A|-|I|}Y_A .
+\]
+On supports of $y$ of size at most $r$ this is the indicator of support $I$. Hence the multilinear reduction of $D_I^2-D_I$ has no coefficients of degrees at most $r$, by substituting these supports in increasing order. The other coefficients have zero expectation. Thus $\widetilde{\mathbb E}D_I=\widetilde{\mathbb E}D_I^2\ge0$. By inclusion--exclusion,
+\[
+             \sum_I D_I=1,\qquad \sum_I |I|D_I=\sum_i y_i
+\]
+for $r\ge1$. Consequently $\widetilde{\mathbb E}S\ge n-r=k$. For $r=0$, singleton constraints suffice.
+
+\section{Extending a uniform small set}\label{G17}
+
+Take $0\le l<k$, distinct integer nodes $k<s_j\le n$ with $t$ nodes in total, and
+\[
+ \lambda_j=\prod_{i\ne j}\frac{s_i-l}{s_i-s_j},
+ \qquad r_j\ge\sqrt{\frac{\binom{k-1}l}{\binom{s_j}l}},
+ \qquad L=\sum_j|\lambda_j|r_j .
+\]
+\claim{If $L^2<k-l$ and $2t<n-k+1$, the level-$t$ relaxation of $\mathcal S(n,k)$ has value strictly below $k$.}
+
+Let $\mathbb E_s$ denote expectation under a uniform $s$-subset of $[n]$. Use the true distribution with unnormalized mass one at size $l$ and mass
+\[
+                b_j=\frac{L|\lambda_j|r_j}{s_j-k}
+\]
+at size $s_j$, uniform within each size. Only the small sets can violate a demand. The unnormalized mean of $S-k$ is $l-k+\sum_j b_j(s_j-k)=l-k+L^2<0$.
+
+Fix a demand $e=[n]\setminus B$ where $|B|=k-1$, and $\deg f\le t-1$. For each $l$-set $I\subseteq B$, let $F_I(s)$ be the conditional mean of $f$ on a uniform $s$-set containing $I$. A multilinear monomial with $h$ indices outside $I$ has conditional mean $(s-l)_{\underline h}/(n-l)_{\underline h}$. Thus $F_I$ has degree at most $t-1$ and interpolation gives
+\[
+                        f(I)=\sum_j\lambda_j F_I(s_j).
+\]
+On this vector space use squared norm $\|v\|^2=\sum_I v_I^2/\binom nl$, normalizing by the number of \emph{all} $l$-sets. Conditional Jensen and double counting at $s=s_j$ give
+\[
+ \|F(s)\|^2\le
+     \frac{\sum_{|J|=s}\binom{|J\cap B|}{l}f(J)^2}
+          {\binom nl\binom{n-l}{s-l}}
+         \le \frac{\binom{k-1}l}{\binom sl}\,\mathbb E_s f^2.
+\]
+By the triangle and weighted Cauchy--Schwarz inequalities,
+\[
+   \frac{\sum_{I\subseteq B,\ |I|=l} f(I)^2}{\binom nl}
+    \le\left(\sum_j|\lambda_j|r_j\sqrt{\mathbb E_{s_j} f^2}\right)^2
+    \le L\sum_j|\lambda_j|r_j\,\mathbb E_{s_j} f^2 .
+\]
+The left bounds all negative contributions to $g_e f^2$ at size $l$. At size $s_j$, $g_e\ge s_j-k$, so the right is at most the positive contribution. All other constraints hold by the true distribution or the degree cutoff for the clauses. Normalize to conclude.
+
+\section{Choosing the high layers}\label{G18}
+
+For $k\ge64$, $n\ge512k$, take
+\[
+ l=\floor{k/2},\quad m=\ceil{k/32},\quad
+ A=2^{16}/k,\quad b=\floor{\sqrt{(n-l)/A}},
+ \qquad m\le j\le b,
+\]
+\[
+               s_j=l+\floor{A j^2},\qquad r_j=(m/(8j))^l .
+\]
+We have $Am\ge2048$, $s_m\ge64k$, and $s_j\ge A j^2$. Thus $\binom{k-1}l/\binom{s_j}l\le(k/s_j)^l\le r_j^2$. The number $t=b-m+1$ is between $\sqrt{nk}/1024$ and $\sqrt{nk}/256$. In particular $2t<n-k+1$.
+
+Without rounding and starting at one, the product for $|\lambda_j|$ equals
+\[
+  \prod_{1\le i\le b,\ i\ne j}\frac{i^2}{|i^2-j^2|}
+           =\frac{2(b!)^2}{(b-j)!(b+j)!}\le2 .
+\]
+Removing $i<m$ costs at most $j^{2(m-1)}/((m-1)!)^2\le(3j/m)^{2m}$ by $j\ge m$ and the factorial bound. Rounding the numerators down only helps. To control each denominator put $h=|i-j|\ge1$ and $u=A|i^2-j^2|$. Since $Am\ge2048$ and $i+j\ge2m+h$, we have $um\ge(h+1)(h+m)$. Hence
+\[
+ \frac{u}{u-1}\le\frac{(h+1)(h+m)}{h(h+m+1)}.
+\]
+The product on either side of $j$ telescopes to at most $m+1$. This gives $|\lambda_j|\le2(m+1)^2(3j/m)^{2m}$. Using $l\ge8m$, $\sum_{j\ge m}1/j^2\le2/m$ and $m+1\le2^m$ yields
+\[
+ L\le4m(m+1)^2\,3^{2m}8^{-l}<1 .
+\]
+This proves the lower bound in this regime.
+
+For $2\le k<64$ and $n\ge512k$, take $l=0$, $r_j=1$, $s_j=(k+1)(1+128j^2)$ for $0\le j<\floor{\sqrt{n/(128(k+1))}}$. The product estimate in Section~\ref{G13} gives $L\le e^{6/128}$, so $L^2<2$. This yields $\Omega(\sqrt{nk})$ for these bounded $k$.
+
+For $n<512k$ write $r=n-k$. If $r<1024$ the trivial lower bound one suffices. Otherwise take $k'=\floor{r/512}$, $n'=r+k'$. Apply the preceding construction to $\mathcal S(n',k')$ and set the remaining $k-k'$ variables to one. Each demand either contains a fixed one or belongs to the smaller system. This preserves feasibility at the same level and a strict objective gap, giving the required $\Omega(r+1)$.

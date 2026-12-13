@@ -1,8 +1,10 @@
-# P vs NP 研究工作区：欧氏自诱导半空间覆盖与最少边严格可导航图
+# 几何算法与计算复杂性研究工作区
 
-本工作区面向**纯粹的理论计算机科学（TCS）复杂性研究**：从近似最近邻（ANN）近邻图抽象出严格离散、零精度噪声的强 NP 完全核心问题，聚焦于 **$d = O(\log n)$ 维欧氏空间中的自诱导半空间覆盖（Self-Halfspace Cover）**，正面探索通向 $P = NP$ 的几何/凸优化通道，并同步产出硬核纯理论成果（维数参数化算法、SH / Weak ETH 下界、LP/SDP 整数间隙刻画）。
+从近似最近邻（ANN）的严格可导航图出发，我们研究最少边构图、自诱导覆盖、带重量门槛的奇偶判定及几何强网。研究问题和证据按三条主线维护。
 
----
+**总稿 Geometric Transversals across Scales**　[完整 PDF](paper/geometric-transversals/geometric-transversals.pdf) · [源码与编译](paper/geometric-transversals/README.md) · [逐章 Lean 证明对照](lean/analysis/checks/Transversals.md) · [公理依赖查询](lean/analysis/checks/Transversals.lean)
+
+**[本阶段研究计划](notes/136_exact_algorithm_plan.md)** · [17 组待研究问题](notes/132_research_frontiers.md) · [按主题查全部笔记](notes/research_sources.md) · [旧题号与现状](notes/132_research_frontiers.md#crosswalk) · [已有结果及复核范围](notes/55_research_review_guide.md)
 
 **三维球与轴平行椭圆的强网**　[具名预印本](paper/arxiv/preview.pdf) · [匿名稿](paper/focs26_3d_balls_eps_nets.pdf) · [形式化定理](lean/analysis/EpsNetsAnalysis/TightBounds.lean) · [打包和分仓说明](paper/arxiv/README.md)
 
@@ -32,19 +34,22 @@
 
 ---
 
-## 2. 两条核心斩杀线（依据 Conway 等人 arXiv:2507.13296 Theorem 9）
+## 2. 研究方向与当前进度
 
-> **Theorem 9 (Conway et al., SODA 2026)**：对任意常数 $k \ge 2$ 与 $\varepsilon > 0$，存在 $C(k)$，使得在 $d = C(k)\log n$ 维欧氏空间中，求平均度 $\le (k - 1.5 - \varepsilon)\cdot \operatorname{OPT}$ 的严格可导航图是 **NP-hard**。
+**目前主攻最坏情形的精确判定。** 从严格导航预算出发，先研究最大度至多三的图上怎样精确求最小顶点覆盖。含 $M$ 个三文字子句的公式可转成 $9M$ 个顶点的图，判定覆盖数是否至多 $5M$ 就能回答原公式的可满足性。[计划 136](notes/136_exact_algorithm_plan.md) 给出第一项可计算的指标、反例、时间基准及检验方法。
 
-由此导出本工作区的两条核心主攻线与纯 TCS 副产物目标：
+**下一步。** 在连通非二部三正则图、3-SAT 输出图和递归余图上，比较不同极大独立集与分组需要多少代表，研究如何高效生成这些选择。并行复核[对数维精确归约 135](notes/135_navigation_transfer.md)。它还给出了线性扩展复杂性的候选下界。一般最坏时间界仍待突破。
 
-1. **斩杀线 A（精确算法维数压缩）**
-   - 已知固定维暴力枚举为 $n^{2^{\Theta(d)}}$。
-   - **终极目标**：若能设计 $2^{O(d)} \cdot n^{O(1)}$ 精确算法，代入 $d = O(\log n)$ 即证 $P = NP$。
-   - **纯 TCS 副产物**：判断以维数 $d$ 为参数是否为 FPT、证明 SH（Weak ETH）下的紧下界、刻画 $d = o(\log n)$ 过渡区算法。
-2. **斩杀线 B（凸松弛与绝对常数近似突破）**
-   - **终极目标**：若能在 $d = O(\log n)$ 维欧氏自诱导半空间覆盖上设计多项式时间的**绝对常数 $O(1)$-近似**算法，直接击穿 Theorem 9，同样推出 $P = NP$。
-   - **纯 TCS 副产物**：精确刻画自诱导半空间覆盖的标准 LP / SDP / SoS 整数间隙（$\operatorname{OPT}/\operatorname{LP}$）随维数 $d$ 的增长规律与极值几何构型。
+| 研究方向 | 当前问题 | 先读 |
+|---|---|---|
+| 精确算法与复杂性 | 分批选择、预算还原、确定性最坏时间界、导航多面体 | [B1](notes/132_research_frontiers.md#b1) · [小图对照与分组任务](notes/136_exact_algorithm_plan.md#pilot) · [时间基准](notes/136_exact_algorithm_plan.md#time) |
+| 奇偶约束与证明系统 | 受限困难实例、线性密度强检测、分布归约、非局部证明系统 | [B2–B5](notes/132_research_frontiers.md#b2) · [两种抽样模型](experiments/parity_weight/linear_density.md) · [分裂轮数](notes/134_linear_split_rank.md) |
+| ANN 与导航图 | 检索稳定性、平面无向复杂性与逼近、三维 LP 常数、维数参数化 | [A1–A5](notes/132_research_frontiers.md#a1) · [维数归约候选证明](notes/133_dimension_parameter_hardness.md) |
+| 离散几何 | 三维自由样本全门槛、位长、多套样本、有限轴比集、球迹、刻面与包络 | [C1–C7](notes/132_research_frontiers.md#c1) · [原七项路线图](notes/33_open_problems_and_next_frontiers_roadmap.md#L40) |
+
+**原始算法目标。** 对数维欧氏有向图的精确求解与绝对常数逼近沿用两种不同的归约。精确算法可在保留预算的实例族上研究。逼近困难性另见 [Conway 等人定理 9](https://arxiv.org/abs/2507.13296) 与[笔记 12](notes/12_path_b_sos_and_moment_embedding.md)。固定费用平移一般不保持乘法差距。
+
+**易混结论。** 平面无向的 $27/17$ 近似独立成立，困难性归约仍缺[统一拼接](notes/132_research_frontiers.md#a2)。固定维无预算优化的 SoS 最坏精确次数为平方根阶，显式预算判定另见 [46](notes/46_fixed_dimension_sos_rank.md)。原七项中六项有答案，第七项仍缺[欧氏三维精确常数](notes/132_research_frontiers.md#a4)。
 
 ---
 
@@ -55,15 +60,15 @@
 
 ---
 
-## 4. 工作区目录结构
+## 4. 工作区目录结构（早期文件选录，全部研究笔记见[分类索引](notes/research_sources.md)）
 
 ```text
 PvsNP/
 ├── README.md                  # 本说明文档
 ├── pyproject.toml             # uv / Python 依赖管理
 ├── papers/                    # 核心参考论文 PDF 与源码（如 2507.13296）
-├── paper/                     # 可投稿级完整 LaTeX 学术论文初稿
-│   └── manuscript.tex         # 汇总 Notes 01–14 全部 19 条主定理与 8 张零误差实证表（含路径 A 正面算法/SH、路径 B 高阶 SoS、路径 C g_1(H^4)=∞ 与 3D 球原始/对偶下界）
+├── paper/                     # 论文源码与发布材料
+│   └── manuscript.tex         # 早期导航稿。无向归约和固定维 SoS 的现状见笔记 132
 ├── notes/                     # 数学解剖笔记与猜想记录
 │   ├── 01_conway_theorem9_anatomy.md   # Conway 欧氏归约漏洞复现与 O(k^2 log n) 正交修补
 │   ├── 02_slashline_b_hierarchies.md   # SA_1/SA_2/SDP_1 闭式定理与相变阈值 v*=k^2-k+1
@@ -74,20 +79,20 @@ PvsNP/
 │   ├── 07_2d_exact_gap_theorem.md      # 二维精确极限主定理：推翻 9/7，完整证明 g_1(S^1)=4/3、g_1(R^2)=g_1(H^2)=2 与 H^2 in P
 │   ├── 08_3d_4d_gap_phase_transition.md # 三维与高维极限跃升：g_1(3)>=7/3（含 SDP_1>2）、线性维数矩双曲线 g_1(2r)>=r+1 与吻合数有限性
 │   ├── 09_hyperbolic_blowup_and_3d_33_14.md # 双曲爆裂定理 g_1(H^5)=∞（vs R^5<=43）与 EGSW-28 GL_2(Q) 抬升 g_1(3)>=33/14 (SDP_1>=2.148)
-│   ├── 10_2d_undirected_np_hardness.md # 2D 无向最少边严格可导航图强 NP-完全性完整证明（法拉第笼+极简双点枢纽+K_3/P_3 端到端实证）
-│   ├── 11_focs_stoc_roadmap.md         # FOCS/STOC 级四条跃迁路径（A/B/C/D=路线3）战略路线图
+│   ├── 10_2d_undirected_np_hardness.md # 二维无向覆盖的装置与条件归约，尚缺统一拼接
+│   ├── 11_focs_stoc_roadmap.md         # 早期四条研究路径及现行编号
 │   ├── 12_path_b_sos_and_moment_embedding.md # 路径 B：欧氏 O(log N) 维近线性阶紧致 Omega(log N) SoS 下界、d=2k+O(log N) 矩曲线嵌入与常维双曲 H^{2k+1} 相变
-│   ├── 13_path_a_algorithms_and_eth.md       # 路径 A：2D/H^2 无向 12/7-近似算法、精确 VC-dim=d 与 g_1(R^d)=O(d^2) 二次坍缩、O(d^2)-近似击败贪心及 SH (Weak ETH) 双指数下界 2^{2^{Omega(d)}}
-│   ├── 14_path_c_h4_and_3d_balls.md          # 路径 C：纯有理 Cantor-Clifford 环面攻克 g_1(H^4)=∞（零守卫！）、3D 球对偶紧致 Omega((1/eps)log(1/eps)) 与原始超线性 Omega((1/eps)log log(1/eps)) + 极限 3（4D 多胞体/空 3D 球线性 eps-net 2/eps）
-│   ├── 15_route1_low_dim_dichotomy.md        # 路线 1 终极闭环：H^3 有向极限球面强 NP-完全 + SH (Weak ETH) 2^{Omega(n^{1/2-eps})}、严格一般位置 2D/H^2/光滑黎曼流形无向强 NP-完全、2D 无向 27/17-近似新纪录
-│   ├── 16_path_d_beyond_sos_and_hyperbolic_barriers.md # 路径 D：模 p 同调割 +O(1) 天花板、同步击穿迭代 C(SoS_D+AIP_D)、双曲 Ramanujan 完美平方界、H_9 反例及线性规模 (m=Theta(n)) 固定正比例不可避噪间隙族（定理 16.6）
+│   ├── 13_path_a_algorithms_and_eth.md       # 两种平面的无向 12/7 近似、维数相关算法与 SH 假设下的时间下界
+│   ├── 14_path_c_h4_and_3d_balls.md          # 双曲四维、三维球早期下界与带规模条件的空球界
+│   ├── 15_route1_low_dim_dichotomy.md        # 双曲三维有向判定、平面无向 27/17 近似与待证的无向推广
+│   ├── 16_path_d_beyond_sos_and_hyperbolic_barriers.md # 指定同调割、迭代 SoS 与 AIP、双曲谱界及最坏情形固定比例间隙
 │   ├── 17_noisy_parity_and_kikuchi_dichotomy.md # 旁观自旋、奇割可行点、独立伯努利模型的 Pasch 强检测、谱恢复实验及普适 2r-加性二状态坍缩（定理 17.5）
 │   ├── 18_pure_binary_rigidity_and_decompilation.md # 纯二元系统 Phi_pure 的 h>=2 精确无损刚性、无标签线性时间盲反编译、偶对谱边界与克隆提升 SoS=0 壁垒
 │   ├── 19_pasch_certificates_and_zero_diamond_steiner.md # 零钻石射影 Steiner 系 Pasch 证书打包、无条件常因子上边缘扩张、真阶-2 Kikuchi K_CS 与稀疏对偶距离天花板
-│   ├── 20_kikuchi_concentration_and_high_girth_hardness.md # 零先验钻石 Kikuchi 渐近谱集中与 100% 整图恢复主定理、无度-1叶任意高 Berge 围长难例归约与无桥立方对偶障碍
+│   ├── 20_kikuchi_concentration_and_high_girth_hardness.md # 独立边模型的高密度谱恢复推导、无叶高围长归约和无桥对偶障碍
 │   ├── 21_extended_cg_rounds_and_quotient_lifts.md # 扩展耦合模型 Q_eq(x, z) 的线性 CG 轮数壁垒、纤维盒桥接定理、1.7-闭集极小奇 SCC 证明与 (3,3)-双正则穿孔端口谱
-│   ├── 22_strict_biregular_wl_blind_hardness.md # 严格 (3,3)-双正则、1-WL 完全盲化、任意高 Berge 围长难例归约（广义多边形分裂手术与双生超图实证）
-│   ├── 23_split_closure_and_disjunctive_barriers.md # 分裂割闭包 SC^(r) 与 Lovász-Schrijver 析取割在 Q_local (Omega(m) 轮) 与 Q_eq (Omega(sqrt(m)) / Omega(m) 轮) 上的偏置陪集保护壁垒
+│   ├── 22_strict_biregular_wl_blind_hardness.md # 严格双正则、任意固定高围长的判定归约，重量公式适用范围见 §3
+│   ├── 23_split_closure_and_disjunctive_barriers.md # 早期平方根轮数证明，固定比例目标的线性加强见 134
 │   ├── 24_primal_3d_balls_frontiers_and_ellipse_reduction.md # 3D 球原始 eps-net 前沿突破：4-边盒子抛物嵌入、轴平行椭圆精确归约与 AES 双重失效、R(3,3,3)/R(4,3,3) 满秩 Q^3 有界球实现
 │   ├── 25_hoshen_samotij_extension_and_3d_ball_codegree_barriers.md # 有界共度数 Hoshen-Samotij 随机抽样下界推广、三维有界正圆柱紧下界与三维球 rL/(r-2) 共度坍缩屏障
 │   ├── 26_axis_ellipse_proxy_barriers_and_fatness_hierarchy.md # 平面轴平行椭圆代理集系上界分解、三大曲率刚性不可能定理、四进制缓冲窗口直接下界与三维球-全椭圆-胖椭圆三级分离阶梯
@@ -97,10 +102,18 @@ PvsNP/
 │   ├── 30_volumetric_paradox_and_moat_collapse.md # 双线总攻：超图容器 k-影空阈值屏障、S^3 体积壳层度数坍缩悖论（路线2），及有界跳层护城河定理与 tau*eps=11/6 新纪录（路线1）
 │   ├── 31_holy_grail_3d_ball_breaking_2.md # 圣杯告破：三维开球四面体+平面完备分片定理、19点整数构造 tau*eps=40/19>2.10、r=5 突破与空球坍缩相变
 │   ├── 32_tightening_four_pillars.md # 椭圆弱网与准均匀强网、四维富维面最佳统一常数 8、强网双对数下界单位系数、六至八点极值与 Lean 4 映射表
-│   ├── 33_open_problems_and_next_frontiers_roadmap.md # 三维球强网的单对数缺口、九点与十点三元球迹极值及后续问题、后续方向与形式化论文表述规范
+│   ├── 33_open_problems_and_next_frontiers_roadmap.md # 原七项及后续问题
 │   ├── 34_unconditional_cfat_ellipses_zarankiewicz_and_cubic_barriers.md # 固定胖度椭圆的分层上界和三次曲线障碍，一般固定胖度族的线性强网已由 38jl–38jn 否定（c>1）
-│   ├── 35_general_axis_ellipses_holy_grail_and_bisection_frontiers.md # 开放问题 2a 四大支柱：中心二分的范围交界与有门槛的点对共度推论、双层护卫圆弧抛物屏障、极点 O(B^-4) 退化与 29 点 tau*eps=60/29>2 圣杯
-│   └── 36_t2_star_packing_aes_peeling_and_column0_frontiers.md # 开放问题 2a 上界深潜：二进壳层常数重叠打包元定理、自对偶核 T_2^* 一维刺穿双射、对数核 pi^2/6 定律与 Column-0 祖先计数与未决的范围侧求和
+│   ├── 35_general_axis_ellipses_holy_grail_and_bisection_frontiers.md # 2a 早期尝试、29 点证书
+│   ├── 36_t2_star_packing_aes_peeling_and_column0_frontiers.md # 早期三角形上界路线，见 36x 的单对数下界
+│   ├── 37_fat_ellipse_union_and_strong_nets.md # 固定桶强网、对偶与 38 系列
+│   ├── 55_research_review_guide.md # 对原题的回答与复核入口
+│   ├── 132_research_frontiers.md # 现行三条主线与 17 组研究问题
+│   ├── 133_dimension_parameter_hardness.md # 待独立复核的多色团归约
+│   ├── 134_linear_split_rank.md # 原联合模型、任意支撑、固定比例目标的线性分裂轮数
+│   ├── 135_navigation_transfer.md # 待独立复核的精确归约与扩展复杂性
+│   ├── 136_exact_algorithm_plan.md # 精确判定主线、切分对照和时间目标
+│   └── research_sources.md     # 逐篇索引
 ├── src/                       # 精确整数算术引擎、高阶松弛与几何/非局部割认证器
 │   ├── exact_nav.py           # 精确大整数覆盖矩阵与全图/单点可行性核验
 │   ├── lp_cert.py             # SA_1 求解 + 纯有理数对偶下界严格认证器
@@ -122,7 +135,7 @@ PvsNP/
 │   ├── kikuchi_concentration_and_high_girth.py # 笔记 20：经验中心化钻石 Kikuchi 谱集中、K 折交叉拟合见证分离整图恢复与无叶围长 6/8 立方对偶难例引擎
 │   ├── extended_cg_bounds.py  # 笔记 21：扩展耦合模型 Q_eq(x, z) 的纤维盒桥接见证器、Fischetti-Lodi 秩-1 CG 审计、1.7-闭包极小奇 SCC 与 (3,3)-双正则穿孔谱引擎
 │   ├── strict_biregular_hardness.py # 笔记 22：W(2) 与 GH(2,2) 分裂手术可分三端口装置、零配重立方归约、1-WL 树球盲化审计与精确见证引擎
-│   ├── split_closure_bounds.py # 笔记 23：有理点零双线性误差全局秩-1 分裂分离器与偏置陪集纯 Fraction 概率凸分解保护引擎
+│   ├── split_closure_bounds.py # 有界方向及乘子的分裂搜索与偏置陪集分解，核验限制见 134
 │   ├── primal_3d_balls_frontiers.py # 笔记 24：4-边三维盒子抛物嵌入、平面轴平行椭圆 3D 球归约与 AES 屏障失效、满秩 Q^3 有界球认证引擎
 │   ├── hoshen_samotij_3d_barriers.py # 笔记 25：有界共度数 Hoshen-Samotij 着色分解、Q^3 有界正圆柱嵌入与双弧共度坍缩认证引擎
 │   ├── axis_ellipse_proxy_and_hierarchy.py # 笔记 26：代理集系分解与对数谱上界、双切点/内球刺穿/超切触曲率屏障、四进制窗口直接下界与三级分离认证引擎
@@ -134,13 +147,14 @@ PvsNP/
 │   ├── radon_layer_certificates.py # 笔记 29-31 独立修订证书：六点跨层球迹模板、25 边 S^3/H_4 最小核与 19 点 10 边精确分数匹配
 │   ├── tightening_four_pillars.py # 笔记 32 的有限几何实例、鞍面提升和分数匹配
 │   ├── facet_pair_budget.py # 从完整四维维面表检查顶点对计数和 Euler 关系
-│   ├── fat_ellipses_unconditional_op2b.py # 笔记 34：开放问题 2b 任意点集无条件消除 log log(1/eps)、二次代数刚性与 Farkas 证书引擎
-│   ├── axis_ellipses_general_op2a.py # 笔记 35：开放问题 2a 29 点二维圣杯 tau=15 对偶 LP 证书、双层护卫圆弧屏障与中心二分与有限线性子族核验
+│   ├── fat_ellipses_unconditional_op2b.py # 笔记 34 的历史试验，2b 现状见 38jv–38jw
+│   ├── axis_ellipses_general_op2a.py # 笔记 35 的有限证书与代理方法
 │   ├── t2_star_packing_and_column0_op2a.py # 笔记 36：T_2^* 自对偶性、一维区间刺穿双射、pi^2/6 对数面积、范围树三参数壁垒与 Column-0 压缩字典树 HLD 精确核验引擎
 │   └── constructions.py       # Conway 归约 / 正交球面码 / 高围长超图 / 精确 JL 压缩器
 ├── tests/                     # 精确算术与证书核验单元测试
 │   └── test_exact_engine.py
-└── experiments/               # 可复现理论验证脚本
+├── experiments/               # 可复现理论验证脚本
+    ├── verify_dimension.py     # 笔记 133 的单源与全图整数核验
     ├── exp01_conway_gap.py             # 实验 01：Conway 漏洞复现、正交修补与 SA_1 间隙
     ├── exp02_hierarchy_and_dim_gap.py  # 实验 02：SA_1/SA_2/SDP_1 天梯与低维极值相变
     ├── exp03_geometric_cuts.py         # 实验 03：几何有效割 vs 黑盒 SDP_1 擂台与压力测试
@@ -153,19 +167,22 @@ PvsNP/
     ├── exp09_hyperbolic_h5_blowup.py   # 实验 09：H^5 纯有理无畸变双曲嵌入与 Pach-Tardos 无界爆裂验证
     ├── exp09b_3d_egsw28_shatter.py     # 实验 09b：EGSW X_{28m} + GL_2(Q) 抬升至 Z^3，实测 131/56=2.3393 > 7/3 (-> 33/14)
     ├── exp10_2d_undirected_probe.py    # 实验 10：2D 无向可导航图结构探针（7 点分数核 16/15、交叉边与非 Gabriel 边）
-    ├── exp10b_2d_undirected_np_hardness.py # 实验 10b：Min-Undirected-Nav-2D 强 NP-完全性全套小装置与 K_2/P_3/K_3 端到端认证
+    ├── exp10b_2d_undirected_np_hardness.py # 实验 10b，局部装置和有限图核验
     ├── exp11_sos_and_moment_embedding.py   # 实验 11：路径 B —— 齐次无云 F_q-MDS 度 2/4/6 SoS 有理 LDL^T、d=2k+O(log N) 矩曲线欧氏与常维 H^{2k+1} 认证
     ├── exp12_path_a_algorithms.py          # 实验 12：路径 A —— R^2/H^2 12/7-近似算法、VC-dim=d 与 O(d^2) 坍缩、3D Greedy-Killer 与 SH (Weak ETH) 3-正则图认证
     ├── exp13_path_c_h4_and_3d_balls.py     # 实验 13：路径 C —— 零守卫 H^4 爆裂 (破 tau(4)=24)、3D 球对偶 VC-dim=2 与原始 3D 球超线性认证
-    ├── exp14_route1_low_dim_dichotomy.py   # 实验 14：路线 1 —— H^3 极限球面强 NP-完全、零平局一般位置 2D/H^2 完整密封验证与 27/17-近似认证
+    ├── exp14_route1_low_dim_dichotomy.py   # 实验 14，双曲有向、平面去平局和近似算法的有限实例
     ├── exp15_path_d_beyond_sos.py          # 实验 15：路径 D —— 模 p +O(1) 天花板、Möbius+Hybrid SoS+AIP、Ramanujan 谱界、H_9 反例与 Gabber-Galil 线性规模固定正比例不可避噪间隙族认证
     ├── exp16_noisy_parity_dichotomy.py     # 实验 16：笔记 17 —— 旁观自旋恒等式、奇割穷举与抽样、Pasch 统计量和固定种子恢复实验
     ├── exp17_pure_binary_anatomy.py        # 实验 17：笔记 18 —— 纯二元系统 h>=2 精确刚性、3.6万点无标签超图盲反编译与带号偶对谱实验
     ├── exp18_pasch_and_zero_diamond.py     # 实验 18：笔记 19 —— 零钻石 PG(k-1,2) Pasch 有理打包、确定性旗自纠错解码、真阶-2 Kikuchi K_CS 与稀疏偶围长天花板认证
-    ├── exp19_kikuchi_concentration_and_high_girth.py # 实验 19：笔记 20 —— 钻石 Kikuchi 谱集中与 100% 整图精确恢复、无叶 Berge 围长 6/8 反编译免疫难例与对偶障碍认证
+    ├── exp19_kikuchi_concentration_and_high_girth.py # 实验 19 对照高密度谱恢复、无叶围长 6/8 实例和对偶障碍
     ├── exp20_extended_cg_and_regular_girth.py # 实验 20：笔记 21 —— 耦合扩展模型 Q_eq(x, z) 的纤维盒桥接与 Fischetti-Lodi 零违约核验、1.7-闭集极小奇 SCC 与穿孔双正则端口谱认证
     ├── exp21_strict_biregular_hardness.py  # 实验 21：笔记 22 —— 全图严格 (3,3)-双正则高围长归约、1-WL 单色与 read_source 彻底失效审计及双生超图认证
-    ├── exp22_split_closure_bounds.py       # 实验 22：笔记 23 —— U_L 与 Q_eq^(0) 全局秩-1 分裂闭包精确存活相变及 Heawood 扩张图偏置陪集分解核验
+    ├── exp22_split_closure_bounds.py      # 实验 22 的有界搜索与陪集分解
+    ├── verify_navigation_transfer.py    # 笔记 135 的三种预算与线性规划证书
+    ├── verify_exact_batches.py          # 计划 136 的余图公式、分批选择与切分反例
+    ├── verify_note23.py                  # 笔记 134 的十点实例、整数包和共同取整核验
     ├── exp23_primal_3d_balls_frontiers.py  # 实验 23：笔记 24 —— 4-边三维盒子抛物嵌入、平面轴平行椭圆归约与 AES 失效、R(3,3,3)/R(4,3,3) 满秩 Q^3 有界球认证
     ├── exp24_hoshen_samotij_and_3d_barriers.py # 实验 24：笔记 25 —— 有界共度数 HS 推广、Q^3 正圆柱全等认证与矩曲线 O(1) 共度坍缩 vs VDC 对数增长
     ├── exp25_axis_ellipse_proxy_and_hierarchy.py # 实验 25：笔记 26 —— 代理集系分解、双切点 Farkas 与内球刺穿爆炸认证、保序拉伸横截跃迁及三级分离阶梯
@@ -176,11 +193,11 @@ PvsNP/
     ├── exp29_volumetric_paradox_and_moat_collapse.py # 实验 29：笔记 30 —— 路线 2 (容器空影屏障 & 体积壳层度数悖论) 与路线 1 (护城河坍缩 & N=36,r=3 横截 11/6 新纪录) 认证
     ├── exp30_holy_grail_3d_ball_breaking_2.py # 实验 30：笔记 31 —— 330子集双向完备证书、r=3 新纪录 60/31、19点整数构造 40/19>2.10 与 r=5 及空球坍缩纯整数认证
     └── exp31_tightening_four_pillars.py # 复核笔记 32 的有限见证，输出具体球迹数、最小网和 LP 值
-└── lean/                      # Lean 4.36.0 双层形式化工程（共审计 233 项，详见 lean/README.md）
-    ├── EpsNets3D.lean         # 强网有限完整交集证书（7 组整数实例含 H_9 与空球折叠）、连续开球、鞍面概率核与四级分离层级（Lean 核心库，19 条审计定理）
+└── lean/                      # Lean 核心层与 Mathlib 分析层，命题及复核范围见 lean/README.md
+    ├── EpsNets3D.lean         # 有限强网证书、连续开球与几何分离
     ├── EpsNets3D/             # 几何、分阶段二项概率、胖椭圆微格与精确证书模块
-    ├── analysis/              # 锁定 Mathlib 的实数分析层，含强网单对数紧界、四维多胞体及受限椭圆等（214 项审计）
-    └── check.ps1              # 统一构建两层工程、运行反例语义契约检查并审计全部 233 项定理的公理依赖
+    ├── analysis/              # 实数分析、单对数紧界、固定轴比桶、多胞体等
+    └── check.ps1              # 构建两层工程，检查语义契约与清单所列定理的公理依赖
 ```
 
 ---
@@ -193,6 +210,10 @@ uv sync
 
 # 运行首批精确整数覆盖与 LP 证书核验实验
 uv run python experiments/exp01_conway_gap.py
+
+# 可分别运行精确归约和分批选择的整数核验，两项只需 Python 标准库
+python -X utf8 -B experiments/verify_navigation_transfer.py
+python -X utf8 -B experiments/verify_exact_batches.py
 
 # 构建 ε-网的核心库和实数分析层，并检查语义契约
 & ./lean/check.ps1

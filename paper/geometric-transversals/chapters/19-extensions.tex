@@ -1,0 +1,56 @@
+\section{A larger matching in the Euclidean plane}\label{sec:27}
+\begin{theorem}
+For finite planar Euclidean point sets, with arbitrary ties, a polynomial-time algorithm constructs an undirected strictly navigable graph of cost at most $27\OPT/17$.
+\end{theorem}
+\begin{proof}
+Start with the $M$ mandatory edges. For each vertex $u$ let $r_u$ be the least number of additional neighbors required at $u$. By Proposition~\ref{prop:2d-rigidity-gabriel}, $r_u\le4$. These values and attaining sets are computable even by enumeration. Form a graph of all nonmandatory pairs $uv$ for which choosing the pair lowers both $r_u$ and $r_v$ by one. Take a maximum matching of size $a$ in it. Install the matching and complete each vertex separately. Since a vertex sees at most one matching edge, the total cost is at most
+\[
+                   M+\sum_u r_u-a .
+\]
+For comparison let $E^*$ be the residual edges of an optimum. Write $\deg_{E^*}(u)=r_u+\sigma_u$ and $\Sigma=\sum_u\sigma_u$. At vertices with positive surplus, at most $5\Sigma$ incidences occur, since $4+\sigma_u\le5\sigma_u$. Every edge with both endpoints of zero surplus belongs to the matching graph. Indeed its inclusion is part of a minimum completion at each endpoint and a single edge decreases the minimum by at most one. The graph of these edges has maximum degree four. Vizing's edge-coloring theorem gives
+$a\ge(|E^*|-5\Sigma)/5$. Therefore
+\[
+ M+2|E^*|-\Sigma-a\le M+\tfrac95|E^*|
+       =\tfrac95\OPT-\tfrac45 M\le\tfrac95\OPT-\tfrac25 n .
+\]
+Here $2M\ge n$ for $n\ge2$. For $\OPT/n\le17/9$ this is at most $27\OPT/17$. Above that threshold the positive-length Voronoi dual of the second branch of Theorem~\ref{thm:12-7-approx} costs less than $3n$. Take the cheaper construction. Instances of one or two sites are immediate.
+\end{proof}
+
+\section{Directed decisions in hyperbolic three-space}\label{sec:hthree}
+Use rational Lorentz coordinates. In upper half-space coordinates let $p=(x,y)$ and
+\[
+ \Phi(p,h)=\left(\frac{\|p\|^2+h^2+1}{2h},\frac{x}{h},\frac{y}{h},
+              \frac{\|p\|^2+h^2-1}{2h}\right),\qquad h>0 .
+\]
+The hyperbolic cosine of the distance to $\Phi(p',h')$ is
+$1+(\|p-p'\|^2+(h-h')^2)/(2hh')$. It suffices to compare these rational numbers.
+
+\begin{theorem}\label{thm:h3directed}
+Both the specified-source and total directed budget problems in $\Hy^3$ are NP-complete even for polynomially bounded rational numerators and denominators. All distances on distinct unordered pairs can be required to differ.
+\end{theorem}
+\begin{proof}
+Use domination on induced grid graphs \cite{CCJ}. Coordinates may be assumed polynomially bounded, since compressing any gap larger than two between occupied rows or columns to two preserves grid adjacency. For grid sites $c_i$ put
+\[
+ M=\max_i\|c_i\|^2,\quad r=\frac{1}{4(M+2)},\quad
+ H=2r+\frac{3}{2r},\quad s=\Phi(0,H),\quad u_i=\Phi(c_i,r).
+\]
+From $s$, $u_i$ helps the target $u_j$ exactly when
+\[
+ \|c_i-c_j\|^2
+  <\frac rH\big(\|c_j\|^2+(H-r)^2\big)
+  =\frac32+\frac{r^2(\|c_j\|^2+r^2)}{3/2+2r^2}.
+\]
+The right side lies strictly between one and two, uniformly away from both endpoints. Thus the source optimum equals the domination number, with the target itself included in its closed neighborhood.
+
+For the full directed problem we must compute the other source costs without an oracle. At a site $u_i$ all same-height comparisons are planar Euclidean. At most six same-height choices suffice by the planar kissing bound, and $s$ itself covers the remaining target $s$. Enumerate every list of at most seven choices and compute the minimum $b_i$ by exact comparisons. Directed costs add, so the new budget is the old budget plus $\sum b_i$.
+
+To remove ties keep the common height fixed. Perturb the horizontal sites successively in squares of radius $1/(100(M+2))$. The change of any squared grid distance is bounded by $2\|c_i-c_j\|\|\Delta\|+\|\Delta\|^2$ with $\|\Delta\|\le2\sqrt2/(100(M+2))$. The displayed source tests keep their signs. At each stage equality of a new distance to an old one removes a circle or a point, and equality of two new distances removes a line or circle. The latter polynomial is nonzero, since the horizontal centers differ at equal height, and the quadratic coefficients differ for the comparison with $s$. A grid of side length larger than twice the number of forbidden degree-two equations inside the square has an available point by counting zeros row by row, or by the polynomial grid bound. Include coincidences among the forbidden equations. A common polynomial mesh suffices at every stage. Hence all data remain polynomially bounded and the construction is deterministic. Membership in NP follows from the rational comparison test.
+\end{proof}
+
+\begin{proposition}[Transfer of strict planar comparisons]
+For a planar integer sample with no equal distances from any one point, both directed and undirected feasible edge sets are preserved by a rational map into $\Hy^2$ of polynomial bit complexity.
+\end{proposition}
+\begin{proof}
+Use disk coordinates $p/D$ for an integer $D$ with $D^2>2(1+\max_{i,j}\|p_i-p_j\|^2)(1+\max_i\|p_i\|^2)$. At a common target the compared quantities are proportional to $\|p_i-p_j\|^2/(1-\|p_i\|^2/D^2)$. Cross multiplication changes an integer difference by less than one, so its sign persists. The disk-to-Lorentz map is rational. This argument requires a nonzero difference before the map. A tie in a lattice construction demands separate treatment.
+\end{proof}
+\sources{Notes 10, 13 and 15. The matching and directed hyperbolic theorems do not use the conditional composition result in Section~\ref{sec:undirected-2d}.}

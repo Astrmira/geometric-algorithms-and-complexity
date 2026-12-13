@@ -232,7 +232,7 @@ def t40R : (L : ℕ) → (Fin L → Fin 4) → ℝ
   | 0, _ => 1 / 26
   | L + 1, u => (((u 0).1 : ℝ) + t40R L (fun i => u i.succ)) / 40
 
-private theorem t40Q_coe (L : ℕ) (u : Fin L → Fin 4) : ((t40Q L u : ℚ) : ℝ) = t40R L u := by
+theorem t40Q_coe (L : ℕ) (u : Fin L → Fin 4) : ((t40Q L u : ℚ) : ℝ) = t40R L u := by
   induction L with
   | zero => unfold t40Q t40R; push_cast; rfl
   | succ L ih =>
@@ -240,7 +240,7 @@ private theorem t40Q_coe (L : ℕ) (u : Fin L → Fin 4) : ((t40Q L u : ℚ) : �
       push_cast
       rw [ih (fun i => u i.succ)]
 
-private theorem t40R_bounds (L : ℕ) (u : Fin L → Fin 4) :
+theorem t40R_bounds (L : ℕ) (u : Fin L → Fin 4) :
     0 < t40R L u ∧ t40R L u ≤ 1 / 13 := by
   induction L with
   | zero => unfold t40R; constructor <;> norm_num
@@ -254,10 +254,10 @@ private theorem t40R_bounds (L : ℕ) (u : Fin L → Fin 4) :
 def r40Q (k : ℕ) : ℚ := (1 / 26 : ℚ) * ((1 / 40 : ℚ) ^ k)
 def r40R (k : ℕ) : ℝ := (1 / 26 : ℝ) * ((1 / 40 : ℝ) ^ k)
 
-private theorem r40Q_coe (k : ℕ) : ((r40Q k : ℚ) : ℝ) = r40R k := by
+theorem r40Q_coe (k : ℕ) : ((r40Q k : ℚ) : ℝ) = r40R k := by
   unfold r40Q r40R; push_cast; rfl
 
-private theorem r40R_pos (k : ℕ) : 0 < r40R k := by unfold r40R; positivity
+theorem r40R_pos (k : ℕ) : 0 < r40R k := by unfold r40R; positivity
 
 private theorem t40R_prefix_match :
     ∀ (k L : ℕ) (_hkL : k ≤ L) (w : Fin L → Fin 4) (u : Fin k → Fin 4),
@@ -333,12 +333,12 @@ def circR (t : ℝ) : ℝ × ℝ := ((1 - t ^ 2) / (1 + t ^ 2), (2 * t) / (1 + t
 private theorem circQ_coe (t : ℚ) : (((circQ t).1 : ℝ), ((circQ t).2 : ℝ)) = circR (t : ℝ) := by
   unfold circQ circR; push_cast; rfl
 
-private theorem circR_unit (t : ℝ) : (circR t).1 ^ 2 + (circR t).2 ^ 2 = 1 := by
+theorem circR_unit (t : ℝ) : (circR t).1 ^ 2 + (circR t).2 ^ 2 = 1 := by
   unfold circR
   have h : (1 + t ^ 2) ≠ 0 := by positivity
   field_simp [h]; ring
 
-private theorem circR_chord_deficit (t mu : ℝ) :
+theorem circR_chord_deficit (t mu : ℝ) :
     1 - ((circR t).1 * (circR mu).1 + (circR t).2 * (circR mu).2) =
       2 * (t - mu) ^ 2 / ((1 + t ^ 2) * (1 + mu ^ 2)) := by
   unfold circR
@@ -407,7 +407,7 @@ def dualBallRSqQ {m0 : ℕ} (nd : DualNode m0) : ℚ :=
   let U := capVecQ nd
   (U.1 ^ 2 + U.2.1 ^ 2 + U.2.2.1 ^ 2 + U.2.2.2 ^ 2 - 1) / (1 + U.2.2.2) ^ 2
 
-private theorem cliffordPt_unit_and_pos {m0 : ℕ} (wx wy : Fin (m0 + 1) → Fin 4) :
+theorem cliffordPt_unit_and_pos {m0 : ℕ} (wx wy : Fin (m0 + 1) → Fin 4) :
     let P := cliffordPtQ wx wy
     (P.1 : ℝ) ^ 2 + (P.2.1 : ℝ) ^ 2 + (P.2.2.1 : ℝ) ^ 2 + (P.2.2.2 : ℝ) ^ 2 = 1 ∧
     0 < 1 + (P.2.2.2 : ℝ) := by
@@ -427,7 +427,7 @@ private theorem cliffordPt_unit_and_pos {m0 : ℕ} (wx wy : Fin (m0 + 1) → Fin
     have : 0 < 2 * t40R (m0 + 1) wy / (1 + t40R (m0 + 1) wy ^ 2) := by positivity
     linarith
 
-private theorem capVec_dot_and_bounds {m0 : ℕ} (nd : DualNode m0)
+theorem capVec_dot_and_bounds {m0 : ℕ} (nd : DualNode m0)
     (wx wy : Fin (m0 + 1) → Fin 4) :
     let U := capVecQ nd
     let P := cliffordPtQ wx wy

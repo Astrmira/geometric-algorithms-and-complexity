@@ -1,5 +1,5 @@
 # 研究笔记 13：路径 A 攻坚成果——2D/$\mathbb{H}^2$ 无向 $\frac{12}{7}$-近似算法、欧氏 $g_1(\mathbb{R}^d) = O(d^2)$ 二次坍缩与 $O(d^2)$ 近似算法、及 SH (Weak ETH) 双指数下界 $2^{2^{\Omega(d)}}$
-
+> **更新**　[欧氏平面改进到 27/17](15_route1_low_dim_dichotomy.md#L165)。双曲平面沿用本篇保证。精确维数参数化的候选归约与本篇条件时间下界分开，见 [A5](132_research_frontiers.md#a5)。
 > 对应核心引擎：`src/path_a_algorithms.py`
 > 对应端到端零浮点认证脚本：`experiments/exp12_path_a_algorithms.py`（4 大模块 100% 零浮点通过，总耗时 `1.32 s`）
 > 对应单元测试：`tests/test_exact_engine.py` 中的 `test_path_a_algorithms()`
@@ -29,12 +29,12 @@
      在一切次根对数维数 $d = o(\sqrt{\log n})$ 中**严格击败 Conway et al. 与 Khanna–Padaki–Waingarten（SODA 2026）的 $O(\log n)$ 贪心算法**！（并在 3D 构造了显式 `3D Greedy-Killer` 纯整数实例：`OPT = 2`、`LP-epsNet = 2`，而标准贪心高达 `5`！）
 
 3. **突破三（2D 锐吻合刚性引理 & 4 点反例证伪 Gabriel 图严格可导航性，命题 13.3）**：
-   - 证明在 $\mathbb{R}^2$ 中，$\operatorname{OPT}_s^{\mathrm{dir}}(P) = 6$ 当且仅当 6 个最优出邻居构成等距正六边形且全为 $s$ 的强制最近邻；含强制边后任意顶点残差有向度恒 $\le 4$；
+   - 若欧氏平面单源整数最优为六，则六个等距最近邻形成正六边形。逆命题有反例，见 [A3](132_research_frontiers.md#a3)。按距离贪心若选至多五点，第一条最近邻边已属强制无向边。若选六点，六条都属强制无向边。因此加完强制边后剩余有向度至多四。
    - 给出极简 4 点反例证伪 Gabriel 图在 $\mathbb{R}^2$ 的严格可导航性（凸显 1D Voronoi 对偶图 $DG(P)$ 的必要性）。
 
-4. **突破四（终结 `README.md` 斩杀线 A：后 ETH 时代 SH / Weak ETH 双指数下界 $2^{2^{\Omega(d)}}$，定理 13.4）**：
-   - 鉴于严格版 ETH 已于 2026 年 10 月被 $2^{O(n \log\log n / \sqrt{\log n})}$ 3-SAT 算法证伪（OpenAI / Anthropic，Lean 4 形式化验证），我们直接基于 Stearns–Hunt (1990) 与 MIT Hardness Group (`arXiv:2611.02650`, 2026 年 11 月) 的 **Satisfiability Hypothesis（SH，等价于 Weak ETH：3-SAT 无 $2^{O(m^{1-\varepsilon})}$ 算法）**给出更稳健的下界；
-   - 将任意 $n$ 顶 3-正则图（$k = 2$）经路径 B 的确定性矩曲线嵌入映入 $d = 5 + C_1 \log_2 n = \Theta(\log n)$ 维欧氏空间（多项式幅度 $O(\log n)$-bit 坐标）：因为指数级维数压缩把 $n^{1-\varepsilon}$ 吸收进了内层常数，**在 SH（Weak ETH）下，无论单起点还是全图 `Min-Directed-Nav-d`，依然无损保持精确双指数下界——不存在 $2^{2^{o(d)}} \cdot \mathrm{poly}(N)$（乃至 $2^{2^{\alpha d}}\cdot \mathrm{poly}(N)$）时间的精确算法**，在维数 $d$ 的双指数层级上精确匹配吻合数枚举上界 $N^{2^{0.401 d + o(d)}}$！
+4. **定理 13.4 的条件时间下界**
+   - 本项假设 SH，即对任意固定 $\varepsilon>0$，3-SAT 不存在 $2^{O(L^{1-\varepsilon})}$ 时间算法。只使用下文的具体假设。
+   - 路径 B 归约将三正则图嵌入对数维，排除若干较小的前置函数。该结论不排除任意 $f(d)\operatorname{poly}(N)$，另见[笔记 133 的候选归约](133_dimension_parameter_hardness.md)。
 
 ---
 
@@ -84,7 +84,7 @@ $$|E_{\mathrm{out}}| \;<\; \frac{12}{7}\,\operatorname{OPT}_{\mathrm{undir}}(P) 
 
 ---
 
-### 定理 13.4（SH / Weak ETH 双指数下界 $2^{2^{\Omega(d)}}$：斩杀线 A 后 ETH 时代紧致匹配）
+### 定理 13.4　SH 假设下的双指数时间下界
 
 假设 Stearns–Hunt 的 **Satisfiability Hypothesis（SH，等价于 Weak ETH**，见 Stearns–Hunt 1990 与 MIT Hardness Group `arXiv:2611.02650`：对任意常数 $\varepsilon > 0$，3-SAT 不存在 $2^{O(L^{1-\varepsilon})}$ 时间算法）成立。则存在常数 $\alpha_0 > 0$，使得无论对单起点欧氏自诱导半空间覆盖，还是对全图 `Min-Directed-Nav-d`，均**不存在**运行时间为 $2^{2^{\alpha_0 d}} \cdot \mathrm{poly}(N)$（特别是绝不存在 $2^{2^{o(d)}} \cdot \mathrm{poly}(N)$ 或 $N^{2^{o(d)}}$）的精确算法。
 

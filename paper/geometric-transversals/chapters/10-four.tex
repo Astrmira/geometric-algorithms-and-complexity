@@ -1,0 +1,62 @@
+\begin{theorem}[A fixed sequence in dimension four]\label{thm:four}
+There is a bounded sequence of distinct rational points in $\R^4$ such that every $N$ terms along any arithmetic progression with positive odd step satisfy, for all real $R\ge1$,
+\[
+ \tau_{\ceil{N/R}}\ge c\min\{N,R(1+\ln R)\}
+\]
+for unit balls containing one common point. Term $i$ has $O(\log(i+2))$ bits per coordinate. There is also a fixed atomless law for which almost surely every sufficiently large independent prefix satisfies the assertion for all $R$ at once.
+\end{theorem}
+
+\section{A finite family of lines with many avoidances}
+The following fixed-cardinality form of the sampling argument of Hoshen and Samotij~\cite{HS26} allows the indices of the sites to be stored in a whole number of bits. Take $k$ a large power of two, $M=2^{4k}$, $A=M/(4k)$, $n=kM$. On $\{0,\ldots,k-1\}\times\{0,\ldots,M-1\}$ use the lines $j=bi+c$ for integers $0\le b<A$ and $0\le c<M/2$. There exists a set $D$ of $n/2$ sites such that every subset of $D$ of size at most $n/4096$ misses a line with at least $k/4$ sites in $D$.
+
+Indeed retain independently with probability $1/2$. The number of missed lines has mean $L=AM2^{-k}/2$ and variance at most $L+nA^2 4^{-k}$ since two lines meet at most once. Its lower tail below $L/2$ has probability $o(n^{-1/2})$. Conditional on a given site being absent, the incident lines avoid the other retained points independently. A Chernoff bound and a union bound make the chance of a missed-line degree above $4A2^{-k}$ also $o(n^{-1/2})$. Call a set good if it misses a family with these size and degree guarantees. Goodness is inherited by subsets.
+
+For each fixed good set fix one such family, with degrees $d_v$. Then $\sum d_v/\max d_v\ge n/16$. In the random half-sample, the probability that all these lines have fewer than $k/4$ sites is at most $\exp(-n/128)$ by Hoeffding applied to the weighted sum. There are at most $(4096e)^{n/4096}$ small sets. The combined failure probability is $o(n^{-1/2})$, whereas the exact size $n/2$ occurs with probability $\Theta(n^{-1/2})$. This proves the claim without conditioning the individual tail bounds on the sample size.
+
+\section{From all prefixes of a strip to unit balls}
+Set $m=32k$. For $(i,j)\in D$ and every $m$-bit word $w$ give a child coordinates
+\[
+ X=i,\qquad Y=j/M+(2w+1)g,\qquad g=2^{-m-3}/M .
+\]
+To select the line and a prescribed prefix of $r$ bits of value $v$, take $\mu=b/M$, $W=2^{-r-3}/M$ and $\nu=c/M+(2v+1)W$. The strip $|Y-\mu X-\nu|<W$ works with margin at least $g$. Off-line indices differ by at least one lattice unit while offsets move by less than a quarter. Add a singleton strip for every child. Among $1+\binom{\#\mathrm{children}}2$ integer slopes some slope distinguishes every intercept. All parameters still have $O(k)$ bits.
+
+\begin{lemma}[Quadratic tests]\label{lem:quadratic}
+On any finite table with row $(g,U,a,T)$ and column $(y,V,z,W)$, $U,V\in\R^j$, the predicate
+\[
+ 2g^2y^2+gz+U\cdot V+ay+T+W<0
+\]
+is a unit-ball test in $\R^{j+3}$. The sites may be arbitrarily close to zero and centers arbitrarily close to the last negative unit vector $-e$.
+\end{lemma}
+\begin{proof}
+Increase $W$ uniformly by a small positive amount so that all comparisons are strict. For small $h>0$ use
+\[
+ q=1+h^2y^2,\quad K=h^2T-g^2,\quad D'=h^2W-(h^4z^2+\|V\|^2)/4,\quad A=1+h^{10}D'/2,
+\]
+\[
+ P=(h^5g,h^7U,h^{11}a/4,h^{10}K/2),\quad
+ C=(-h^7z/2,-h^5V/2,-2hyA/q,-(1-h^2y^2)A/q).
+\]
+The last two coordinates of $C$ have squared sum $A^2$. Expanding $(\|P-C\|^2-1)/h^{12}$ gives the displayed polynomial in the limit, since the terms of order $h^{10}$ cancel. The first coordinates recover $g,U,a$ and the last recovers $T$. After clearing the positive denominator $q$ the degree is fixed. For inputs and neighborhood radius of $B$ bits the coefficients have $O_j(B)$ bits, so both small parameters can be dyadic of $O_j(B)$ bits and all distances from boundaries and between distinct sites are at least $2^{-O_j(B)}$.
+\end{proof}
+Use $j=1$ and
+\[
+ (g,U,a,T)=(X/2,-Y,-XY,Y^2/2),\qquad
+ (y,V,z,W)=(\mu,\nu,2\mu\nu,(\nu^2-W^2)/2)
+\]
+where final $W$ on the right is the strip half-width. The polynomial is half the squared strip comparison.
+
+\section{Nesting without changing the radius}
+At a parent $p$ with direction $n$ require children within $2^{-b}$ of $p$ and centers within $2^{-b}$ of $p+n$. Use the lemma at one sixteenth of the tolerance, rotate $-e$ to $n$ and translate child zero to $p$. Round the other sites and centers on a sufficiently fine dyadic grid. All strict margins and separations are at least $2^{-C(k+b)}$ for an absolute $C$ after enlarging it. For each child $p_i$ extend the ray to its singleton center until reaching $p_i+n_i$ at distance one. Distances to siblings increase along this extension because all children are close to $p$ and the center is close to $p+n$. The new direction differs from $n$ by $O(2^{-b})$. Prescribe exponent $b'=\ceil{C'(k+b)}$ at the child, with $C'$ sufficiently large. Total future displacement of the sites and of the centers relative to each new anchor is $O(2^{-b'})$. Hence old tests retain every sign and every new test excludes entire sibling subtrees. Start with finitely many closely spaced roots on the first axis with direction $-e$, choosing the initial tolerance smaller than the strict separation at other roots. All centers stay within $1/4$ of $-e$. The point $-e/2$ is common to them all. A further unit ball centered there covers all sites.
+
+\begin{proof}[Completion of Theorem~\ref{thm:four}]
+Take a sufficiently large power of two $H$ with $2^H>4C'$. At round $j$ add a level with $k=2^jk_0$ to tree $j\bmod H$. Thus $b=O(k)$ on reuse of a tree. With $2^p$ parents, the earlier branching exponents give $p\le37k/(2^H-1)\le k$. This round covers
+\[
+ z=p+4k+r,\qquad 0\le r\le32k .
+\]
+The next round starts at most at $10k$, leaving no gap. Read tree number from the low $\log_2H$ bits of the term index. Within its tree read the base-site index then successive word bits, padding by zeros forever. The zero child never moves. Distinct addresses separate, and the last nonzero step has $k=O(\log(i+2))$ since the preceding visit to that tree read at least $4k/2^H$ bits.
+
+Fix $z$. Each of $2^{p+r}$ groups contains $kM/2$ base-site blocks, $K=k2^z/2$ in total. Membership of a block fixes a residue modulo $HK$. Every odd progression has at least $\floor{N/(HK)}$ entries per block. Choose the largest $z\ge4k_0$ with $2^z\le R/(8H)$ and $(1+z)2^z\le N/(8H)$. A group using at most $kM/4096$ blocks misses a line with at least $k/4$ blocks. The corresponding ball contains at least $N/(4H2^z)>N/R$ entries. Hence the net needs at least $k2^z/4096$ entries. Now $4k\le z\le37k$ and the next integer violates at least one inequality. If no $z$ is admissible the all-covering ball suffices after decreasing the absolute constant.
+
+Fair independent infinite address bits yield an atomless law by separation. At resolution $z$ there are at most $2^{2z}$ witnessing balls of mass at least $1/(2H2^z)$. The probability of fewer than half the expected count for any one is at most $\exp(-N/(16H2^z))$. Replacing $8H$ in the sample-size condition by $256H$ makes the double sum over $N,z$ finite. Borel--Cantelli gives the assertion.
+\end{proof}
+\sources{Notes 75, 91 and 93. The strip transfer is also proved in \file{QuadraticUnit.lean}. The next construction in dimension five has a direct address rule and avoids the probabilistic choice of the base set.}

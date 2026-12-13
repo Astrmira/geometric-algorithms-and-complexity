@@ -1,0 +1,168 @@
+\section{An upper bound from grid entropy}\label{S24}
+
+Put the support $X$ of a probability $\mu$ inside $[0,1]^d$ by a similarity. Write $r=1/\eps$ and take $h=\ceil{(\log_2 r)/d}$, $b=2^{-h}$, $N=b^{-d}$. The fine grid has $N$ cubes of side $b$, with boundaries assigned consistently and $r\le N<2^dr$. If $p_i$ is the mass of cell $i$, put
+\[
+                   D_\eps(\mu)=\sum_{p_i>0}p_i\ln(Np_i).
+\]
+This is the relative entropy of the grid masses with respect to uniform masses. It lies between zero and $\ln N$.
+
+\claim{For every fixed $d\ge1$ and any such probability, the strong ball net on the support satisfies
+\[
+                    \tau_\mu(\eps)\le C_d r(1+D_\eps(\mu)).
+\]
+For fixed $d\ge3$ and $0\le D\le\ln N$,
+\[
+       \sup_{\mu:\,D_\eps(\mu)\le D}\tau_\mu(\eps)=\Theta_d(r(1+D)).
+\]
+Finite uniform samples suffice for the lower bound.}
+
+\heading{Why measure concentration at this scale?}
+First take one representative in $X$ from each fine cell meeting $X$. Write $\delta=\sqrt d\,b$. If a ball of center $c$ and radius $R$ misses these representatives, then
+\[
+                 \norm{x-c}\ge R-\delta\qquad (x\in X).            \tag{S8}
+\]
+Even when such a ball cuts many cells, only a thin part of each larger cube is relevant. We will reuse sample points across all the larger grid scales and pay for their maximum local sampling rate.
+
+\begin{center}
+\begin{tikzpicture}[scale=.82]
+\begin{scope}
+\clip (0,0) rectangle (5,4);
+\fill[Ice] (4.55,1.95) circle (3.45);
+\draw[step=.5,Line,thin] (0,0) grid (5,4);
+\foreach \x/\y in {.2/.4,.65/1.15,.85/1.8,1.25/2.32,.3/3.3,.95/2.7,1.19/.73,1.65/3.68,1.04/2.45,1.51/3.92}
+   \node[pt] at (\x,\y) {};
+\draw[Sea,very thick] (4.55,1.95) circle (3.45);
+\draw[Sea,densely dashed] (4.55,1.95) circle (2.74);
+\end{scope}
+\draw[Ink] (0,0) rectangle (5,4);
+\draw[arc] (1.25,2.32) -- (2.84,2.32) node[above,lab] {$e$};
+\draw[Slate,thin] (1.9,1.1)--(5.4,.65) node[right,lab] {Boundary layer of width $\delta$};
+\draw[Slate,thin] (3.4,2.85)--(5.4,3.17) node[right,lab] {No support point this far inside};
+\draw[Slate,thin] (1.25,2.32)--(5.4,1.92) node[right,lab] {A point in a missed ball};
+\end{tikzpicture}
+\end{center}
+{\small The solid arc is the sphere. The dashed arc bounds its core. The column argument in Section~\ref{S25} allows a different missed ball at every witness cell.}
+
+\section{Counting cells near missed balls}\label{S25}
+
+Level $j=0,\ldots,h$ uses cubes $Q$ of side $s_j=2^j b$. Set $A=16d$. Class zero has $R<2Ab$, class $1\le j<h$ has $A s_j\le R<2As_j$ and class $h$ has $R\ge A$ when $h\ge1$. If $h=0$ use only class zero. A class $j$ ball meets at most $B_d=(4A+3)^d$ cubes of its level, including the top case with just one cube.
+
+In a level $j$ cube $Q$, let $U_Q$ be the union of the fine cells containing a support point in some missed ball of class $j$. At level zero simply take $U_Q=Q$. Then
+\[
+                         |U_Q|\le C_d 2^{-j}|Q| ,                   \tag{S9}
+\]
+where bars denote volume.
+
+\heading{One column in one signed coordinate direction}
+For $j\ge1$ choose a witness $x$ and a missed ball for each relevant cell. Set $a=\norm{x-c}\ge R/2$ by (S8) and $u=(c-x)/a$. Take a signed coordinate vector $e$ with $u\cdot e\ge1/\sqrt d$. Fix the fine cell indices transverse to $e$. If a support point $y$ in this column in $Q$ were ahead by $t=(y-x)\cdot e\ge4db$, the vector $v=y-x$ would satisfy
+\[
+ \norm{v-te}\le\delta,\quad \norm v\le2t,\quad
+ \norm v\le\sqrt d\,s_j\le R/(16\sqrt d).
+\]
+Consequently $\norm v^2/(2a)\le t/(8\sqrt d)$ and
+\[
+ \norm{y-c}\le a-u\cdot v+\norm v^2/(2a)
+          \le a-7t/(8\sqrt d)+\delta<R-\delta .
+\]
+This violates (S8). Thus at most $4d+2$ cells per column use $e$. There are $2d$ directions with $2^{(d-1)j}$ columns each, proving (S9).
+
+\heading{A power moment over the fine grid}
+Let $\eta=\eps/B_d$, $a_Q=\mu(U_Q)/\eta$, and $M_i=\max(\{1\}\cup\{a_Q:i\subseteq U_Q\})$ for each fine cell $i$. With $\beta=1/(2d)$ and $n_j=N2^{-dj}$, concavity and $\sum_{Q\text{ at }j}a_Q\le1/\eta$ give
+\[
+ \frac1N\sum_i M_i^\beta
+ \le 1+\sum_Q |U_Q|a_Q^\beta
+ \le 1+C_d\sum_{j=0}^h 2^{-j}(\eta n_j)^{-\beta}=O_d(1).
+\]
+The last step uses $N\eps\ge1$ and sums a geometric series in $2^{-j/2}$.
+
+\section{A shared sample and local repairs}\label{S26}
+
+A heavy missed ball has at least $\eta$ mass in one level cube and that mass belongs to $U_Q$. We must solve the local task for each $a_Q\ge1$. Give cell $i$ weight $w_i=1+\ln M_i$ and put $W=\sum_i p_i w_i$. By concavity of the logarithm and the preceding section,
+\[
+ \beta\sum_i p_i\ln M_i-D_\eps(\mu)
+    =\sum_{p_i>0}p_i\ln\frac{M_i^\beta}{Np_i}
+       \le\ln\left(\frac1N\sum_i M_i^\beta\right)=O_d(1).
+\]
+Thus $W=O_d(1+D_\eps(\mu))$.
+
+\heading{A local sampling estimate}
+For $a\ge1$, take $m=\ceil{Ca(1+\ln a)}$ independent points from any probability in $\R^d$. For $C$ large depending only on $d$, the chance of missing a ball of mass at least $1/a$ is at most $1/(4a^2)$. One can test just the countable rational balls at threshold $1/(2a)$, approximating an open ball from within.
+
+For completeness, if the first sample fails, take the first rational witness. A fresh sample of the same size contains at least $m/(4a)$ points of the witness with probability at least $1/2$. After a random split of the combined sample, a given trace of that size lies entirely in the second part with probability at most $2^{-m/(4a)}$. Lifting to the paraboloid bounds the number of traces by $(2m+1)^{d+2}$. The usual double sampling argument \cite{MV17} gives the stated estimate by taking $C$ large.
+
+\heading{Charge a sample point only once}
+Draw $\ceil{4CW/\eta}$ independent points with density $w_i/W$ relative to $\mu$. For the analysis of a task $Q$, retain points in $U_Q$ independently with probability $(1+\ln a_Q)/w_i\le1$. Conditional on the number retained these are independent samples from $\mu$ conditioned on $U_Q$. Their expected number is at least $4Ca_Q(1+\ln a_Q)$.
+
+The binomial lower tail together with the local estimate bounds the failure probability by
+\[
+                 e^{-Ca_Q(1+\ln a_Q)/2}+1/(4a_Q^2)
+                       \le1/(2a_Q^2).
+\]
+The original sample contains every retained point. A failed task needs at most $\ceil{Ca_Q(1+\ln a_Q)}$ additional points by the same local estimate, so each task costs $O_d(1)$ in expected repairs. There are at most $N/(1-2^{-d})$ tasks. Including the representatives, the total expected size is $O_d(N+W/\eta)$, proving the upper bound.
+
+\section{Sharpness and absolute continuity}\label{S27}
+
+For a given entropy budget $0\le D\le\ln N$, use $q=\ceil{Ne^{-D}}$ fine cells with equal mass. This has relative entropy $\ln(N/q)\le D$. Set $K=r/q$, so $K\ge e^D/2^{d+1}$. For $D\ge2(d+3)\ln2$, we have $K\ge4$ and $\ln K\ge D/2$. In each chosen cell put an identical scaled copy of the finite three-dimensional sample for inverse threshold $K$ from Chapter~\ref{ch:unit}. All its witness balls fit inside the cell. In higher dimension extend sites and centers by zeros before placing the copies.
+
+Each local test has mass at least $1/(qK)=\eps$. Disjoint cells require disjoint sets of choices, giving at least $(qK/8)\log_2 K=\Omega_d(rD)$ points. For bounded $D$ take the centers of all the fine cells, of relative entropy zero. A ball of radius $\sqrt d\,b$ around the center of a two-by-two block in all axes contains its $2^d$ sites, enough for mass $\eps$. Spacing such blocks every $\ceil{4\sqrt d}$ cells gives $\Omega_d(N)$ disjoint heavy balls. If $N=1$ use one ball.
+
+\heading{A fixed density}
+For a probability density $f$ on the cube, convexity of $x\ln x$ gives $D_\eps(\mu)\le\int f\ln f$. Thus finite entropy gives a linear bound. More generally, for any fixed absolutely continuous probability, even on unbounded support,
+\[
+                    \tau_\mu(\eps)=o\big(r\ln r\big).
+\]
+Truncate to a bounded density on a bounded box leaving mass $\alpha$ arbitrarily small. Apply the linear bound to the normalized truncated part at absolute mass threshold $\eps/2$ and the usual sampling bound to the tail at the same absolute threshold. The tail costs $O_d(\alpha r(1+\ln(2\alpha r)))$ when $\alpha r\ge1/2$ and zero otherwise. Divide by $r\ln r$ and then let $\alpha$ tend to zero.
+
+\heading{The rate can be arbitrarily slow}
+For any $g(\eps)>0$ tending to zero and $d\ge3$, take disjoint small boxes converging to a single external accumulation point. Give box $i$ mass $p_i=2^{-i}$, $i\ge1$. Choose $K_i\ge\max(4,2^i)$ with $g(p_i/K_i)\le p_i^2$. Thicken every site of the local sample to a small closed ball of uniform density, preserving all strict signs. At $\eps_i=p_i/K_i$ the net still needs at least $(K_i/8)\log_2 K_i$ sites. Hence $\tau_\mu(\eps_i)/(g(\eps_i)\eps_i^{-1}\ln(1/\eps_i))$ is unbounded. See Note 67.
+
+\section{How spread limits strong nets}\label{S28}
+
+For $n\ge2$ distinct sites write $T$ for their diameter, $s$ for their minimum separation and $\sigma=T/(s n^{1/d})$. Write $F_d(n,r,S)$ for the worst net size on $n$ sites at inverse threshold $r\ge1$, subject to $\sigma\le S$.
+
+\claim{For fixed $d\ge4$ and $S$ above a dimensional constant,
+\[
+ F_d(n,r,S)=\Theta_d\!\left(\min\{n,\ r(1+\min\{\ln r,\ln S\})\}\right).
+\]
+In dimension three the same upper bound holds. The lower bound holds with $\ln S$ replaced by $\sqrt{\ln S}$.}
+
+\heading{An upper bound from the cell masses}
+Enclose the sample in a box of side $T$. Each fine cell contains at most $C_d(1+bT/s)^d$ sites by packing disjoint open balls of radius $s/2$. For $r\le n$ we have $N\le 2^dn$, so $N\max_i p_i\le C'_d(1+\sigma^d)$. Now $D_\eps\le\min\{\ln N,\ln(N\max_i p_i)\}$ gives the upper estimate by section~\ref{S24}. For $r>n$ select all points.
+
+\heading{The geometric cost of a local table}
+Take $K=2^t$ with $t\ge2$. We need $m=(t+3)K/4$ sites and a finite family of balls, each containing at least $m/K$ sites, requiring at least $m/2$ sites to hit. Use the even-block grid in Section~\ref{S10}. Require minimum separation four, distance at least two from every test sphere and an enclosing ball of radius $B_t$ containing the sites and all test balls.
+
+In dimension four use just the four grid coordinates $p_R$ in Section~\ref{S15}. Take $\delta=1/(1024D'^5)$ and use sites $\delta p_R$, centers $c=b/(2\delta)$ and squared radii $\norm c^2-9X_s^2$, where $b$ here is the query vector on that page. The power is $F_R-\delta^2\norm{p_R}^2$, of absolute value greater than $1/2$. The radii, site and center norms and dyadic denominators are at most $2^{O(t)}$. Clearing denominators and scaling to achieve the required separation therefore gives $B_t=2^{O(t)}$. Extend sites and centers by zeros for $d>4$.
+
+In dimension three section~\ref{S11} gives integer coordinates and squared radii with $O(t^2)$ bits and strict signs. Divide the power margin by the sum of radius and distance to the center. Scaling by $2^{O(t^2)}$ suffices, so $B_t=2^{O(t^2)}$.
+
+\section{Fitting the sample to a prescribed box}\label{S29}
+
+Take $K\le r/8$ and $2\le t\le n/r$. Use $q=\floor{r/(4K)}$ copies of the local table, each in a separate cube of side $4B_t$. Choose the enclosing radius to be integral. Arrange the cubes on a grid with at most $\ceil{q^{1/d}}$ cubes per axis. There are
+\[
+                   M=qm\le r(t+3)/16\le n
+\]
+original sites. Divide $n$ as evenly as possible among them. Replace each original site by the required number of sites within distance one, using a translated subset of
+\[
+       \{0,\ldots,J-1\}^d/(2dJ),\qquad J=\ceil{\ceil{n/M}^{1/d}}.
+\]
+All test signs are preserved. Each test contains at least
+\[
+               \frac mK\floor{\frac nM}\ge\frac{n}{2qK}
+                         \ge\frac{2n}r
+\]
+sites. Projecting a net to the original sites shows that its size is at least $qm/2\ge r(t+3)/64$. The diameter is $O_d(B_t q^{1/d})$ and the separation is $\Omega_d((M/n)^{1/d})$, so $\sigma\le C_d B_t/m^{1/d}$. Multiplication by $2dJ$ yields integers.
+
+\heading{Choosing the depth}
+Write $e=1$ in dimensions at least four and $e=2$ in dimension three. Increasing a dimensional constant $C$ if necessary gives $\sigma\le 2^{Ct^e}$. Take
+\[
+            t=\floor{\min\{\log_2(r/8),n/r,((\log_2 S)/C)^{1/e}\}}.
+\]
+This proves the lower bound when $t\ge2$. Otherwise the desired bound is at most a constant times $\min(n,r)$. Put $q_0=\max(1,\floor{\min(n,r)/4})$ unit balls at grid centers of spacing four and divide the sites evenly among them using the same small grids. Every ball is heavy and $\sigma$ is bounded in terms of $d$ alone.
+
+\heading{An integer box}
+In fixed dimension $d\ge4$ restrict the sample to the integer box $[0,A]^d$ with $A\ge C_d n^{1/d}$. The worst net size is
+\[
+            \Theta_d\big(\min\{n,r(1+\ln\min\{r,A/n^{1/d}\})\}\big).
+\]
+For the upper bound use separation at least one. For the lower bound the scaled construction spans $O_d(B_t n^{1/d})$ per axis. Use $S=A/n^{1/d}$ and increase $C$ to allow translation into the box. Note 68 gives the details.
