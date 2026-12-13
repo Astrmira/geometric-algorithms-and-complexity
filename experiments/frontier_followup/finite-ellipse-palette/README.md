@@ -1,0 +1,39 @@
+# C4: Exact cardinality dependence for primal nets of axis-parallel ellipses
+
+At repository base 9a45d80e, paper/ellipse-nets/main.tex, Corollary “A finite choice of aspect ratios” treats the dual and asks the corresponding primal question. This note answers the **unrestricted-span worst-over-palettes primal** question. The prescribed-palette gap problem remains open.
+
+For R≥2 and integer s≥1, let F(R,s) be the worst minimum strong 1/R-net size over finite nonempty planar data sets and finite palettes of at most s horizontal-to-vertical ratios of axis-parallel ellipses. Within each palette all centers and common scalings are permitted. Then with absolute constants,
+
+    F(R,s) = Θ(R [1+ln min{s,R}]).
+
+The lower bound uses bounded open ellipses and strict heavy ranges. The upper handles open, closed, and mixed finite representatives. The ratio count is exact palette cardinality, independent of coordinate precision or numerical conditioning. In particular at most logarithmically many freely chosen shapes yield only Θ(R log log R) on the primal side, versus Θ(R log R) for the already known dual. No location of ratios within a fixed finite span is claimed for the lower bound.
+
+## 1. Primal packing on each shape
+
+Fix a finite point set, keep one ellipse representative for each distinct heavy trace, and write τ(J) and W(J) for the integral and fractional hitting values of any nonempty subfamily J. Let G=max_J τ(J)/W(J). Fractional weights x_p=R/|P| give W(all)≤R. Use the common dyadic layer argument from notes/38jq, Lemma 1: in a maximizing J take a rational optimal fractional solution of cost W₀, split ranges by 2^j≤x(C)<2^(j+1), and note the sum of 2^(-j) is at most two. At least one layer J₀ has τ(J₀)≥G W₀/(3·2^j); otherwise uniting its layer nets would contradict τ(J)=G W₀. Clear denominators with factor b and replace every site by its associated integer number of labelled copies. On the copy list X of length n, put k=b 2^j and W=n/k=W₀/2^j≤R; each selected trace C_i on X satisfies k≤|C_i|<2k while τ(J₀) remains the original hitting optimum. Projecting any copy-list hitting set for this layer gives an admissible original hitting set.
+
+Fix ζ=1/12. Take a maximal separated set S of layer traces, with |C_i∩C_j|<ζ k for distinct i,j. Split S by its *exact* aspect ratios. Inside any one nonempty class of m representatives, stretch the x-coordinate by the reciprocal of the common aspect ratio to obtain disks. Open or closed boundaries with the same finite incidence table can be made strict by scaling each radius about its own center so that all included and all excluded distances lie on strict sides (for all traces here, the included set is nonempty). As needed, very small generic perturbations preserve this finite table. The disks have a simple planar support on the disk vertices for the hyperedges “all disks containing a particular site,” by [Raman and Ray, ESA 2018, Theorem 18](https://doi.org/10.4230/LIPIcs.ESA.2018.69). Copy occurrences simply repeat the same connected vertex set; positions are not required to become separated. For every covered copy x of degree d_x, choose d_x−1 spanning tree edges of the support restricted to its covering disks. A given support edge is charged only by copies in that pair intersection, fewer than ζ k. There are at most 3m edges, valid also for m<3. Thus
+
+    km ≤ Σ_x d_x ≤ n + 3m ζ k,
+
+so m≤(4/3) W, and |S|≤(4/3)sW across the entire palette. In particular no multiplicity from several representatives sharing a chord is silently discarded.
+
+## 2. Repeated local strong-net repair
+
+Maximality ensures every trace outside S intersects some representative in at least ζ k copies. That intersection is at least a ζ/2 fraction of its representative. Restrictions of all original ellipse traces to one representative have uniformly bounded VC dimension: use the affine lift into (x,y,x²,y²). Copying sites does not increase VC dimension. Therefore a fixed absolute number of iid uniform draws within a representative hits every such relative-heavy restricted trace with probability at least 3/4, by the [Haussler–Welzl strong-net theorem](https://doi.org/10.1007/BF02187876). There also exists a constant-size local repair set that hits all the restricted traces at once.
+
+In one global round draw ceiling(CW) iid uniform copies from X, for sufficiently large absolute C. Because each representative has mass at least 1/W, the probability of collecting the required constant number within it exceeds 3/4. Conditional on the collection count, draws there are iid uniform. Therefore a fixed representative is successfully repaired by a global round with probability at least 1/2. It is enough to use T=ceiling(log₂(4s)) independent rounds: the expected number of representatives never repaired is at most |S|2^(-T)≤W/3. Pick a realization no worse than the expectation and apply a fixed constant-size local repair at each of those survivors. The union hits all representatives and all their assigned overlap-neighbors, and projects to an original net for J₀ of size O(W[1+ln s]). Because τ(J₀)≥GW/3, we get G≤O(1+ln s) and hence the full original family is hit with O(R[1+ln s]) original sites. Ordinary bounded-VC strong-net sampling independently gives O(R[1+ln R]); take the smaller. With an explicit enclosing interval [l,h] one can also take the minimum with the independent upper bound of note 129, but this does not by itself give a matching prescribed-palette lower.
+
+## 3. Only one ratio per row in the binary construction
+
+Use exactly the construction of [note 36x](../../../notes/36x_multiscale_triangle_packing.md), §§2,3,5, not the transposed dual construction. At depth d≥1 let N=2^d be its grid side length. The underlying immutable data are M=(d+3)N/4 selected rectangular labels, represented by points (X,Y²). For every cell (a,t) its actual ellipse has center (A_a,B_t²) and horizontal/vertical semiaxes (1,B_t²), where B_t=2^{Z_t}. The distinct positive B_t increase strictly with t. Thus the entire N²-query witness table uses **exactly N aspect ratios**, B_t^(-2), one per row, not one per rectangle or cell. All memberships are strict by §5 of that note. The same binary path decomposition says any set of fewer than M/2 selected sites misses a cell query containing strictly more than M/N actual sites.
+
+Choose d=floor(log₂ min{s,R}), so N≤s and N≤R. If d≥1, use q=floor(R/N) mutually distant translates of the sample and all its queries. The translates can be chosen so no translated bounded query intersects another copy's data: the original query list is finite, so take a sufficiently large horizontal separation. Translation does not change the palette, and the total sample is qM. A missed query containing >M/N sites in one copy has >qM/R sites globally because qN≤R. Every global net must therefore pay at least M/2 in each copy separately. Since qN≥R/2, the lower bound is
+
+    qM/2 = qN(d+3)/8 ≥ R(d+3)/16.
+
+If d=0 (the relevant case s=1), take ceiling(R)−1 well-separated points with one singleton open range per point and one shared ratio, giving at least R/2 mandatory hits under a strict threshold. This completes the unrestricted-palette order for all real R≥2 and all integer s≥1. Distinct-set attainment follows from the uniform integer upper bound and existence of an input giving the largest attainable integer value, as in note 38jw.
+
+## Audit
+
+Run python -B check.py <geometric-repo-root>. The replay independently imports the exact dyadic geometry generator from the cited repository, checks finite aspect identities, reconstructs every strict incidence through depth three, and tests exact floor/copy threshold arithmetic for rational R, including fractional and s≫R cases. The finite checks are not a substitute for the published planar support theorem or the original arbitrary-depth binary construction.

@@ -83,6 +83,8 @@
 
 ### A4　欧氏与双曲三维的精确 LP 间隙
 
+**分支复核进展。** [欧氏上界降至 \(122/25=4.88\)](../experiments/frontier_followup/euclidean-3d-gap/README.md)：用未命中测试的并集质量控制末尾补全，再作全区间有理证书。三维下界及双曲上界不变；精确间隙仍开放。
+
 $g_1$ 为有限非空单源需求上整数最优出度除以单位费用分数最优值的上确界。当前范围为
 
 $$
@@ -103,6 +105,8 @@ $$
 
 ### A5　维数参数化、精确算法与近似过渡
 
+**分支审计。** [独立证明复核及等距反例](../experiments/frontier_followup/dimension-audit/AUDIT.md) 验收原允许等距的两种归约，并给出所有距离互异的指定源版本。全图一般位置仍待证，直接套用 135 的破平局会把明确否例变为是例。[SH 条件下界](../experiments/frontier_followup/dimension-sh/README.md) 另给维数前置成本与输入指数的权衡。以下保留原盘点。
+
 **候选证明待独立复核。** 固定维数的欧氏有向问题可以枚举。枚举中输入规模的指数随 $d$ 变化。FPT 则要求 $f(d)L_{\rm in}^{O(1)}$，其中 $L_{\rm in}$ 是输入位长。[定理 13.4](13_path_a_algorithms_and_eth.md#L87) 的条件时间下界限制了 $f$ 的部分增长率。
 
 - [133](133_dimension_parameter_hardness.md) 从 $k$ 色团推导 W[1] 困难性。整数点，允许平局，移动必须严格改善距离。指定源维数 $10+8\lceil\log_2(k+1)\rceil$，全图有向再用六维。核对未选副本的约束、等模新源之间的严格比较、全图预算相差一的余量及整数位长。
@@ -115,6 +119,8 @@ $$
 <a id="b1"></a>
 
 ### B1　从导航预算到 P 与 NP
+
+**分支证据。** [二十点 dodecahedral 图](../experiments/frontier_followup/cubic-representatives/b1_batching_cubic.md) 的 \(q_{\min}=3\) 覆盖全部 10,350 种合法切分；另在连通三正则非二部无孪生图族上给出坏切分指数下界和好切分线性生成。它们不证明一般最坏运行时间界。
 
 **长期目标。** 给定二进制编码的整数点集和边数预算，判定是否存在满足要求的图。这与检查一张给定图、求一般近似最近邻或在固定维数枚举有区别。[01](01_conway_theorem9_anatomy.md)、[12](12_path_b_sos_and_moment_embedding.md) 与[早期导航稿](../paper/manuscript.tex) 记录了由覆盖到几何的归约。
 
@@ -188,6 +194,8 @@ $$
 
 ### B5　非局部证书、切割轮数与凸松弛
 
+**分支进展。** [独立复核及加权最优面加强](138_navigation_transfer_independent_review.md)：私叶构造的全部最优解投影到原顶点覆盖多面体；仅微增旧点原点边费用即可传回旧覆盖值。
+
 | 分支 | 已有结果 | 可检验的下一问 |
 |---|---|---|
 | 导航图的线性扩展复杂性 | [135 §4.2](135_navigation_transfer.md#extension) 尝试用坐标面保留顶点覆盖多面体，再由有界度独立集下界推出 $2^{\Omega(N/\log N)}$。挂叶构造还给出已知最小值的最优解凸包例子。 | 独立复核截面、投影和点数膨胀，分清所有可行解、所有最优解、单个固定费用求值以及一般算法的区别。 |
@@ -211,6 +219,8 @@ $$
 
 ### C1　自由三维点集能否同时支持所有门槛
 
+**分支部分结果。** [多项式门槛的一条固定点列](../experiments/frontier_followup/ball-thresholds-and-precision/C1.md) 给出 \(\Omega((N/r)\ln\ln N)\) 同时下界，尚非逐门槛匹配阶。
+
 **核心问题。** 是否有绝对常数 $c>0$，使每个充分大的 $N$ 都能先选一组互异点 $P_N\subset\mathbb R^3$，对全部整数 $1\le r\le N$ 同时有
 
 $$
@@ -227,6 +237,8 @@ $$
 <a id="c2"></a>
 
 ### C2　自由三维球的精度、间距与低共度构造
+
+**分支部分结果。** [自由球关联表的双向位长转移](../experiments/frontier_followup/ball-thresholds-and-precision/C2.md) 将数据端与查询端的短位表示存在性联系起来；有边界非命中时允许统一微缩球，未构造新的短位困难表。
 
 **单门槛。** 允许按 $R$ 改变输入，要求 $N=\Theta(R\ln R)$。能否用 $O(\log N)$ 位的数据坐标、球心及半径参数得到 $\Omega(R\ln R)$ 强网下界？分别记录数据端与查询端位长、半径或半径平方的编码。逐项实现某张指定表比实现同阶横截数要求更强。
 
@@ -262,6 +274,8 @@ $$
 <a id="c4"></a>
 
 ### C4　变化的轴比范围与受限支撑
+
+**分支结论。** [有限轴比数的原始强网紧阶](../experiments/frontier_followup/finite-ellipse-palette/README.md) 解决了不限制跨度、允许选择至多 \(s\) 个轴比时的最坏阶：\(\Theta(R[1+\ln\min(s,R)])\)。固定给定调色板的间距依赖和限制跨度下的联合紧界仍开放。
 
 **固定形状已经解决。** [36x](36x_multiscale_triangle_packing.md) 解决双参数三角形、一般轴平行椭圆和三维球的单对数阶。[38jv](38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md)、[38jw](38jw_single_ratio_and_exact_finite_extrema.md) 确定单一轴比原始强网为 $\Theta(R)$，任意固定正宽有界轴比区间为 $\Theta(R\alpha(R))$。旧 2b 的普遍线性猜想已否定。固定桶的弱网为线性，对偶强网为 $\Theta(R\ln(2+\alpha(R)))$，见 [32](32_tightening_four_pillars.md)、[38jo](38jo_transposed_tables_and_sharp_dual_nets.md)。
 
