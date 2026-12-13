@@ -18,18 +18,20 @@ python -E -X utf8 -B review_growing_aspect.py
 
 These are finite examples of the arguments. The asymptotic proofs are in the paper.
 
-## Selected Lean statements
+## Replaying the Lean declarations
 
-The two local Lean packages retain their relative paths. The toolchain files pin Lean 4.36.0 and the manifest pins Mathlib. Install Lean via elan and use Lake with access to its external dependencies. The Mathlib cache can shorten the build.
+From the ancillary directory, with Python 3.10 or later, Git and Lean 4.36.0 (via elan or on PATH), run
 
-```sh
+~~~sh
 cd lean/analysis
-lake exe cache get
-lake build EpsNetsAnalysis.TwoB.Radial EpsNetsAnalysis.TwoB.Dual EpsNetsAnalysis.TwoB.Sharp EpsNetsAnalysis.TwoB.ZeroWidth EpsNetsAnalysis.BinaryAspect
-lake env lean Checks.lean
-```
+python -B replay.py
+~~~
 
-Checks.lean prints definitions, theorem types and axiom dependencies. The statements are in EpsNets3D.TwoB unless otherwise indicated.
+The manifests pin the external dependencies. The first run needs network access. The script fetches the cache for the Mathlib imports listed in `mathlib-imports.txt`, runs `lake build EpsNetsAnalysis`, then runs `lake env lean Checks.lean`. Pass `--no-cache` to skip the cache download. The local umbrella module imports only the dependencies of this paper's checks.
+
+Compare the output with `lean-audit.txt` in the ancillary directory. Each `#print axioms` query must report dependencies drawn from `propext`, `Classical.choice` and `Quot.sound`. The script checks the names as well as the dependencies.
+
+The older declarations in the table are relative to `EpsNets3D.TwoB` unless otherwise indicated. The new dual upper bounds are relative to `EpsNets3D.Transversals`.
 
 | Statement | Scope |
 | --- | --- |
@@ -39,6 +41,9 @@ Checks.lean prints definitions, theorem types and axiom dependencies. The statem
 | ellipse_switches, ellipse_union | Changes of the radial winner and exposed boundary points in a fixed positive-width interval |
 | sharp_bucket, interval_dichotomy | Primal bounds on a fixed interval and the transition at width zero. The upper constant here can depend on the interval. |
 | dual_log_lower | Fixed-interval dual lower bound |
+| Transversals.Dual.plane | Upper bound for indexed ellipses, with inclusive aspect endpoints and individually open or closed tests |
+| Transversals.Dual.sharp_dual, Transversals.Dual.dual_order | Both bounds and attainment of the maximum on the open aspect interval l < a/b < h for 0 < l < h and R > 1 |
+| Transversals.Thin.Simple.net | The sampling argument from hereditary counts of size-two traces used in the fixed-interval proof |
 | EpsNets3D.BinaryGrid.aspect_lower | Primal lower bound from the binary construction for 0 < epsilon <= 1/4 |
 
-The Lean files contain independent versions of these arguments. The paper supplies the general-position interpretation of exposed pairs. Its uniform upper bounds in the two parameters, the growing-aspect dual lower bound, and the union upper bound are proved in the text. The Lean dependency closure is restricted to the imports of Checks.lean.
+For h/l ≤ 2^(j+1), the formal upper factor in `Dual.factor` grows as (j+1)^2. The proof in Sections 5 and 6 instead uses the union complexity to obtain the sharper dependence on the interval width. The general-position interpretation of the union lower bound, both uniform upper bounds, the dual construction with growing aspect ratios, and the finite-ratio and leading-coefficient corollaries use the arguments in the text.

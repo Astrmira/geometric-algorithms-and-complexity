@@ -1,0 +1,73 @@
+@[expose] def EpsNets3D.Transversals.Nav.Eucl : {I H : Type} →
+  [inst : NormedAddCommGroup H] → [InnerProductSpace ℝ H] → (I → H) → I → I → Prop :=
+fun {I H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] x i j => Nav.edge (x i) (x j)
+@[expose] def EpsNets3D.Transversals.Nav.Valid : {I H : Type} → [NormedAddCommGroup H] → (I → H) → Prop :=
+fun {I H} [NormedAddCommGroup H] x => ∀ (i : I), x i ≠ 0
+structure EpsNets3D.Transversals.Nav.Sweep {I H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (x : I → H)
+  (S : Finset I) : Prop
+number of parameters: 6
+fields:
+  EpsNets3D.Transversals.Nav.Sweep.near : ∀ (j : I), ∃ i ∈ S, Nav.Eucl x i j ∧ ‖x i‖ ≤ ‖x j‖
+  EpsNets3D.Transversals.Nav.Sweep.far : ∀ i ∈ S,
+      ∀ j ∈ S,
+        i ≠ j →
+          1 ≤ dist (Nav.axis (x i)) (Nav.axis (x j)) ∧ (dist (Nav.axis (x i)) (Nav.axis (x j)) = 1 → ‖x i‖ = ‖x j‖)
+constructor:
+  EpsNets3D.Transversals.Nav.Sweep.mk {I H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {x : I → H}
+    {S : Finset I} (near : ∀ (j : I), ∃ i ∈ S, Nav.Eucl x i j ∧ ‖x i‖ ≤ ‖x j‖)
+    (far :
+      ∀ i ∈ S,
+        ∀ j ∈ S,
+          i ≠ j →
+            1 ≤ dist (Nav.axis (x i)) (Nav.axis (x j)) ∧ (dist (Nav.axis (x i)) (Nav.axis (x j)) = 1 → ‖x i‖ = ‖x j‖)) :
+    Nav.Sweep x S
+@[expose] def EpsNets3D.Transversals.Cluster.ratio : ℕ → ℝ :=
+fun m => 3 * (22 * ↑m - 1) / (28 * ↑m)
+EpsNets3D.Transversals.Nav.edge_iff {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {u v : H} :
+  Nav.edge u v ↔ dist u v < dist 0 v
+EpsNets3D.Transversals.Nav.Valid.sweep {I H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {x : I → H}
+  [Fintype I] (a : Nav.Valid x) : ∃ S, Nav.Sweep x S
+EpsNets3D.Transversals.Nav.Valid.kissing {I H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {x : I → H}
+  [Fintype I] [FiniteDimensional ℝ H] (a : Nav.Valid x) : Nav.opt (Nav.Eucl x) ≤ Nav.kiss H
+EpsNets3D.Transversals.Shallow.shallow_half {I : Type} [DecidableEq I] [Fintype I] {d : ℕ} (D : 0 < d)
+  (n : d < Fintype.card I) {K : ℕ} (k : d ≤ K) (m : K ≤ Fintype.card I) (V : I → Fin d → ℝ) :
+  ↑{S | S.card ≤ K ∧ ∃ w b c, S = Shallow.half V w b c}.card ≤
+    64 ^ d * (↑(Fintype.card I) / ↑d) ^ (d / 2) * (↑K / ↑d) ^ (d - d / 2)
+EpsNets3D.Transversals.Shallow.halfspaces {I : Type} [DecidableEq I] [Fintype I] {d : ℕ} {t : ℝ} (D : 4 ≤ d) (T : 1 ≤ t)
+  (P : Prob.Law I) (V : I → Fin d → ℝ) :
+  ∃ U,
+    (∀ i ∈ U, 0 < P.mass i) ∧
+      ↑U.card ≤ t * ((↑(d / 2) - 1) * Real.log t + 80 * ↑d * (1 + Real.log (Real.log (4 * t)))) ∧
+        ∀ (w : Fin d → ℝ) (b : ℝ) (c : Bool),
+          1 / t ≤ Shallow.mass P (Shallow.half V w b c) → ∃ i ∈ U, i ∈ Shallow.half V w b c
+EpsNets3D.Transversals.Nav.one_source_bound {d : ℕ} (D : 4 ≤ d) {I : Type} [Fintype I] [Nonempty I]
+  {x : I → Nav.Space d} (v : Nav.Valid x) :
+  have W := Nav.lp (Nav.Eucl x);
+  Nav.gap (Nav.Eucl x) ≤ (↑(d / 2) - 1) * Real.log W + 80 * ↑d * (1 + Real.log (Real.log (4 * W)))
+EpsNets3D.Transversals.Energy.small_value {H I : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [FiniteDimensional ℝ H] [Fintype I] {f : I → H} [Nonempty I] (v : Nav.Valid f) (d : 2 ≤ Module.finrank ℝ H)
+  (l : Nav.lp (Nav.Eucl f) < ↑(Module.finrank ℝ H) / (↑(Module.finrank ℝ H) - 1)) :
+  Nav.opt (Nav.Eucl f) ≤ Module.finrank ℝ H
+EpsNets3D.Transversals.Energy.three {I : Type} [Fintype I] [Nonempty I] {p : I → Nav.Space 3} (v : Nav.Valid p)
+  (h : Nav.lp (Nav.Eucl p) < 3 / 2) : Nav.opt (Nav.Eucl p) ≤ 3
+EpsNets3D.Transversals.Cluster.simultaneous (m : ℕ) [NeZero m] :
+  Fintype.card (Cluster.Node m) = 82 * m + 1 ∧
+    ∃ x f,
+      Nav.Valid x ∧
+        Function.Injective x ∧
+          (∀ (i : Cluster.Node m), Nav.Rational (x i)) ∧
+            Hyp.Configuration f ∧
+              Hyp.compare (Hyp.source (Nav.Space 3)) f = Nav.Eucl x ∧
+                Nav.opt (Nav.Eucl x) = 3 ∧
+                  Nav.lp (Nav.Eucl x) = 28 * ↑m / (22 * ↑m - 1) ∧ Nav.gap (Nav.Eucl x) = Cluster.ratio m
+EpsNets3D.Transversals.Cluster.limit : Filter.Tendsto Cluster.ratio Filter.atTop (nhds (33 / 14))
+'EpsNets3D.Transversals.Nav.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Nav.Valid.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Nav.Valid.kissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Shallow.shallow_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Shallow.halfspaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Nav.one_source_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Energy.small_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Energy.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Cluster.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Cluster.limit' depends on axioms: [propext, Classical.choice, Quot.sound]

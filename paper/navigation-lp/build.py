@@ -14,6 +14,9 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent))
+from lean_supplement import collect_lean
+
 NAME = "navigation-lp-arxiv.zip"
 
 
@@ -55,6 +58,7 @@ from math import ceil
         section("rectangles", "scaled"))))
     return {
         "anc/README.md": source(HERE / "supplement.md"),
+        **collect_lean(HERE / "Checks.lean"),
         "anc/seven_sites.py": source(HERE / "seven_sites.py"),
         "anc/interval_core.py": table.encode(),
         "anc/tangent_blocks.py": blocks.encode(),
@@ -124,7 +128,7 @@ def main() -> None:
     figures = text.count(r"\begin{figure}")
     size = f"{pages} pages, {figures} figures. " if pages else ""
     fields = (f"Title\n{title}\n\nAuthors\n{authors}\n\nAbstract\n{abstract}\n\n"
-              f"Comments\n{size}Includes Python programs for exact finite checks as ancillary files.\n")
+              f"Comments\n{size}Ancillary files include Lean proofs of selected results and Python checks.\n")
     (HERE / "submission-fields.txt").write_text(fields, encoding="utf8")
     (HERE / NAME).write_bytes(data)
     print(f"Built {NAME} ({len(data)} bytes).")

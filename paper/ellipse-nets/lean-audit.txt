@@ -1,0 +1,83 @@
+@[expose] def EpsNets3D.TwoB.invAck : ℝ → ℕ :=
+fun x => Nat.find ⋯ + 1
+@[expose] def EpsNets3D.TwoB.Exposed : {lo hi : ℝ} → Finset (Bucket lo hi) → ℝ × ℝ → Prop :=
+fun {lo hi} A q => (∀ E ∈ A, ¬inside E q) ∧ ∃ E ∈ A, ∃ F ∈ A, E ≠ F ∧ radialSq (↑E) q = 1 ∧ radialSq (↑F) q = 1
+@[expose] def EpsNets3D.DualNetStrict : {ρ : Type} → (ρ → ℝ × ℝ → Prop) → ℝ → Finset ρ → Finset ρ → Prop :=
+fun {ρ} contains ε F N => N ⊆ F ∧ ∀ (x : ℝ × ℝ), ε * ↑F.card < ↑{E ∈ F | contains E x}.card → ∃ E ∈ N, contains E x
+@[expose] def EpsNets3D.StrongNet : {α ρ : Type} → (ρ → α → Prop) → ℝ → Finset α → Finset α → Prop :=
+fun {α ρ} ranges ε P N => N ⊆ P ∧ ∀ (A : ρ), ε * ↑P.card < ↑(Finset.filter (ranges A) P).card → ∃ z ∈ N, ranges A z
+EpsNets3D.TwoB.recursive_cubics (r n : ℕ) {M : ℕ} (hM : 0 < M) : Realizable r n M
+EpsNets3D.TwoB.Dense.sample {X V : Type} [Fintype X] [Fintype V] {E : V → Finset X} {r : ℕ} (h : TwoB.Dense E r)
+  (hr : 0 < r) (hn : 24000 ≤ Fintype.card X) :
+  ∃ R, R.Nonempty ∧ ∀ S ⊆ R, 100000 * S.card ≤ Fintype.card X → ∃ i, Disjoint (E i) S ∧ r ≤ 4 * (E i ∩ R).card
+EpsNets3D.cubic_hypographs_embed_in_almost_circular_ellipses (η : ℝ) (hη : 0 < η) {n m : ℕ} (Q : Fin n → ℝ × ℝ)
+  (hQ_inj : Function.Injective Q) (C : Fin m → CubicPoly) :
+  ∃ P E,
+    Function.Injective P ∧
+      (∀ (j : Fin m), (E j).b ≤ (E j).a ∧ (E j).a ≤ (1 + η) * (E j).b ∧ (E j).contains (0, 0)) ∧
+        ∀ (i : Fin n) (j : Fin m), (E j).contains (P i) ↔ (Q i).2 < (C j).eval (Q i).1
+EpsNets3D.TwoB.cubic_envelope (n : ℕ) (hn : 10 ≤ invAck ↑n) :
+  ∃ A Z, A.card ≤ n ∧ (∀ f ∈ A, f.c3 < 0) ∧ n * invAck ↑n ≤ 256 * Z.card + 16 ∧ ∀ t ∈ Z, TopTie CubicPoly.eval A t
+EpsNets3D.TwoB.ellipse_union {lo hi : ℝ} (hl : 0 < lo) (hh : lo < hi) (n : ℕ) (hn : 10 ≤ invAck ↑n) :
+  ∃ A Z, A.card ≤ n ∧ n * invAck ↑n ≤ 1024 * Z.card + 64 ∧ ∀ q ∈ Z, Exposed A q
+EpsNets3D.TwoB.sharp_bucket {l h : ℝ} (hl : 0 < l) (lh : l < h) :
+  ∃ C,
+    0 < C ∧
+      ∀ (ε : ℝ),
+        0 < ε →
+          ε < 1 →
+            (∀ (P : Finset (ℝ × ℝ)),
+                P.Nonempty → ∃ N, StrongNetAtLeast Upper.windowHit ε P N ∧ ↑N.card ≤ C * ↑(invAck (1 / ε)) / ε) ∧
+              ∃ P,
+                P.Nonempty ∧
+                  ∀ (N : Finset (ℝ × ℝ)),
+                    StrongNet inside ε P N ∨ StrongNet closedInside ε P N → ↑(invAck (1 / ε)) < 1600000 * ε * ↑N.card
+EpsNets3D.TwoB.interval_dichotomy {l h : ℝ} (hl : 0 < l) (lh : l ≤ h) : LinearWindow l h ↔ l = h
+EpsNets3D.TwoB.dual_log_lower {lo hi ε : ℝ} (hl : 0 < lo) (hh : lo < hi) (hp : 0 < ε) (hu : ε < 1) :
+  ∃ A,
+    A.Nonempty ∧ ∀ (N : Finset (Bucket lo hi)), DualNetStrict inside ε A N → ↑(logInv (1 / ε)) < 1600000 * ε * ↑N.card
+EpsNets3D.BinaryGrid.aspect_lower {ε c : ℝ} (he : 0 < ε) (hu : ε ≤ 1 / 4) (hc : 1 ≤ c) :
+  ∃ P,
+    P.Nonempty ∧
+      (∀ (N : Finset (ℝ × ℝ)),
+          StrongNet (BinaryGrid.ftContains c) ε P N → BinaryGrid.aspectFactor ε c / (224 * ε) ≤ ↑N.card) ∧
+        ∀ (N : Finset (ℝ × ℝ)),
+          StrongNet (BinaryGrid.fatContains c) ε P N → BinaryGrid.aspectFactor ε c / (224 * ε) ≤ ↑N.card
+'EpsNets3D.TwoB.recursive_cubics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.TwoB.Dense.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.cubic_hypographs_embed_in_almost_circular_ellipses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EpsNets3D.TwoB.cubic_switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.TwoB.cubic_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.TwoB.ellipse_switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.TwoB.ellipse_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.TwoB.sharp_bucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.TwoB.interval_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.TwoB.dual_log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.BinaryGrid.aspect_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible, expose] def EpsNets3D.Transversals.Dual.Interval : ℝ → ℝ → Type :=
+fun l h => { F // l * F.b < F.a ∧ F.a < h * F.b } × Bool
+@[expose] def EpsNets3D.Transversals.Dual.cost : ℕ → ℝ → ℝ :=
+fun s t => (↑s + 1) ^ 2 * Dual.capacity * ↑(logInv t + 20) * t
+@[expose] def EpsNets3D.Transversals.Dual.factor : ℕ → ℝ :=
+fun s => 42 * (↑s + 1) ^ 2 * Dual.capacity
+EpsNets3D.Transversals.Dual.plane {V : Type} [Fintype V] {t l : ℝ} {s : ℕ} [Nonempty V] (E : V → Upper.Ell)
+  (c : V → Bool) (hl : 0 < l) (w : ∀ (i : V), l * (E i).b ≤ (E i).a ∧ (E i).a ≤ 2 ^ (s + 1) * l * (E i).b) (y : 1 ≤ t) :
+  ∃ T, Dual.Tickets (fun i q => Upper.hit (c i) (E i) q) (↑(Fintype.card V) / t) T ∧ ↑T.card ≤ Dual.cost s t
+EpsNets3D.Transversals.Dual.sharp_dual {t l h : ℝ} {s : ℕ} (hl : 0 < l) (lh : l < h) (hi : h ≤ 2 ^ (s + 1) * l)
+  (z : 1 < t) :
+  ∃ n,
+    Opt.Maximum (Dual.query l h) (1 / t) n ∧ t * Dual.weight t / 3200000 < ↑n ∧ ↑n ≤ Dual.factor s * (t * Dual.weight t)
+EpsNets3D.Transversals.Dual.dual_order {l h : ℝ} (hl : 0 < l) (lh : l < h) :
+  ∃ C,
+    0 < C ∧
+      ∀ (t : ℝ),
+        1 < t →
+          ∃ n,
+            Opt.Maximum (Dual.query l h) (1 / t) n ∧
+              t * Real.log (2 + ↑(invAck t)) / 3200000 < ↑n ∧ ↑n ≤ C * (t * Real.log (2 + ↑(invAck t)))
+'EpsNets3D.Transversals.Thin.Simple.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Dual.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Dual.sharp_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Dual.dual_order' depends on axioms: [propext, Classical.choice, Quot.sound]

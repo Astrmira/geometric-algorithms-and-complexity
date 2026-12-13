@@ -15,7 +15,7 @@ lake build
 lake env lean checks/BranchTetrahedra.lean
 ```
 
-The cache command is optional. The last command displays the three main statements and reports the axiom dependencies of ten declarations. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`.
+The cache command is optional. The last command displays the three main statements and reports the axiom dependencies of ten declarations. Compare the result with `lean-audit.txt` in this directory. The expected axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`.
 
 ### What the statements say
 

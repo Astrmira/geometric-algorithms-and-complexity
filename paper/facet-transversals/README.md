@@ -9,12 +9,14 @@
 从总仓根目录运行以下命令，需要 Python 3.10 及以上版本和带 TikZ 的 pdfLaTeX。
 
 ```sh
-python -B paper/facet-transversals/build.py
+python -B paper/facet-transversals/build.py --check
 ```
 
-脚本从工作区收集论文、验证程序和所需 Lean 模块，在本目录生成仅供本地使用的 `facet-transversals-arxiv.zip`，解包后编译具名稿。只生成源码包时可加 `--archive-only`。ZIP 根目录的 `main.tex` 是编译入口，图由 TikZ 绘制，参考文献内嵌。投稿字段单独保存，修改题名、作者、摘要或页数后需同步核对。
+脚本从工作区收集论文、验证程序和所需 Lean 模块，在本目录生成仅供本地使用的 `facet-transversals-arxiv.zip`，解包后编译具名稿并更新投稿字段。去掉 `--check` 可跳过四组空球核验，加 `--archive-only` 可跳过 PDF 编译。ZIP 根目录的 `main.tex` 是编译入口，图由 TikZ 绘制，参考文献内嵌。
 
 ## 复核范围
+
+总稿[第 13 章](../geometric-transversals/chapters/13-facets.tex)给出相关构造。本文附录 B 列出独立核验所用的两个定性定理。投稿包保留十项公理查询的[对照输出](lean-audit.txt)，可按[附件说明](supplement.md)在本地重放。
 
 | 论文 | 研究记录 |
 |---|---|
