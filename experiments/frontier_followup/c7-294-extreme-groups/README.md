@@ -8,15 +8,17 @@ layer-2 geometry, with each triple group of three blocks at integer
 positions (20g+2,…,20g+10) along each line. The gaps between groups
 are deliberate. Use the layer-2 routing masks (170,170,341).
 
-Let the left and right skew lines be ((x,0,0)) and ((0,y,1)). The
+Let the left and right skew lines be `(x,0,0)` and `(0,y,1)`. The
 endpoint-equidistance center with projections (X,Y) has height
 (Z=(1+2xX-x^2-2yY+y^2)/2). For a layer-1 point whose own left endpoint
-is (x), put the point at ((x,e u,e)) (no displacement along the
+is (x), put the point at `(x,eu,e)` (no displacement along the
 left line). The gain in its squared distance relative to the tied
 distance is
-[
- e[,1+x^2+2x(X-x)+2uY-y^2-2y(Y-y),]-e^2(1+u^2).
-]
+
+```text
+e * (1 + x^2 + 2x(X-x) + 2uY - y^2 - 2y(Y-y)) - e^2 * (1+u^2).
+```
+
 For a witness using integer projections, choose
 (u=(t^2-1-x^2)/(2t)). The leading gain is
 (e(t-y)(y+(1+x^2)/t)). Therefore with (e>0,t=16) this is a low-end
