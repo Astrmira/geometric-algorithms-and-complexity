@@ -107,3 +107,36 @@ where one chosen axis is sufficient for k=2. It checks the tag
 separation, all integer global distance-uniqueness, and every root's
 exact navigation optimum for both YES and NO. The general
 amplification R>2M'^2 is proved above, not inferred from the replay.
+
+### Full affine and cospherical general position, at polynomial bit length
+
+If desired, impose both usual determinant conditions as well, without
+another dimension. Starting with the already tie-free integer points
+p_i, perturb each to `p_i+epsilon*(i,i²,...,i^d)` for distinct positive
+integer IDs. A determinant for affine independence of any d+1 points
+is a nonzero polynomial in epsilon: its highest coefficient is the
+Vandermonde of their IDs. A lifted determinant for cosphericity of
+any d+2 points, with columns [1,x_1,...,x_d,||x||²], is also a
+nonzero polynomial. Its highest coefficient is the evaluation
+determinant of 1,t,...,t^d and `g(t)=sum_(r=1)^d t^(2r)` at the
+distinct positive IDs. It is the Vandermonde times the divided
+difference of g of order d+1, which is nonzero by the mean-value
+formula and `g^(d+1)>0` on positive t. So it is enough to choose
+one sufficiently small rational epsilon without enumerating these
+subsets.
+
+For example, let `M=2+max_(i,r)|p_(i,r)|+N^d`. The absolute
+coefficients of every matrix entry above and of every squared-distance
+difference are bounded by `8d M²`, with entry degree at most two.
+Leibniz expansion gives a uniform coefficient bound
+`B=(d+2)! (24d M²)^(d+2)` for every determinant and difference.
+For `epsilon=1/(4 B)`, each nonzero polynomial is dominated by
+its lowest nonzero term (nonzero integer coefficient at least one in
+magnitude; the higher terms divided by its power sum to at most
+`B epsilon/(1-epsilon)<1`). All originally strict comparisons
+retain their signs, and none of the listed determinants vanish.
+Clear the common denominator to return to integer coordinates.
+The bit length remains FPT polynomial, with no assertion of a
+dimension-independent coordinate-magnitude exponent for this optional
+last perturbation. This is a mathematical refinement, separate from
+the finite replay of global distance uniqueness above.

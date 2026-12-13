@@ -62,6 +62,8 @@
 
 ### A2　二维无向最少边可导航图的精确复杂性
 
+**独立复核。** [互惠支付匹配证书](../experiments/frontier_followup/bend-exact-matching-certificate/README.md)不用求解器钉住原弯道四态 [10,9,9,9]；统一接缝仍开放。
+
 **全长度直线装置。** [原始直导线四种端状态](../experiments/frontier_followup/straight-wire-all-lengths/README.md)严格给出 \([k,k-1,k-1,k-1]\)，不再只依赖有限长度求解；把物理外边视作删除完整端约束仍需单独论证。
 
 **分支反例。** [原直线导线固定切口](../experiments/frontier_followup/planar-wire-cut-interface/README.md) 留下两条不可用行包含消去的跨缝变量，否定了字面单端口分解。有限局部性和自适应选缝给出一条修补路线，但不证明代价等价或全局困难性。
@@ -112,6 +114,8 @@ $$
 <a id="a5"></a>
 
 ### A5　维数参数化、精确算法与近似过渡
+
+**去平局完成。** [全图有向归约](../experiments/frontier_followup/a5-tie-free-directed-hardness/README.md)在 O(log k) 维整数坐标上保留困难性，且所有点对距离不同。
 
 **分支审计。** [独立证明复核及等距反例](../experiments/frontier_followup/dimension-audit/AUDIT.md) 验收原允许等距的两种归约，并给出所有距离互异的指定源版本。全图一般位置仍待证，直接套用 135 的破平局会把明确否例变为是例。[SH 条件下界](../experiments/frontier_followup/dimension-sh/README.md) 另给维数前置成本与输入指数的权衡。以下保留原盘点。
 
@@ -178,6 +182,8 @@ $$
 
 ### B3　只观察无序超边时的强检测与恢复
 
+**读取下界。** [混合自适应查询](../experiments/frontier_followup/b3-adaptive-stars/README.md)在原始固定密度模型须读 Ω(n^(2/3)) 次才有非消失优势；不限制已读全量的算法。
+
 **分支推进。** [条件化二阶矩](../experiments/frontier_followup/b3-conditioned-detection/README.md)把有放回模型的不可能区推进到密度 1.192；全边型穷举从 1.42 可强检测，密度 4 的匹配解误标不超过 2.29632%+o(1)，不是高效算法。[泊松折叠转移](../experiments/frontier_followup/b3-poisson-transfer/README.md)在同密度从独立边转到固定抽次，已有 Pasch 算法由此覆盖 m≫n^{3/2}。
 
 [16.1](16_path_d_beyond_sos_and_hyperbolic_barriers.md#L277) 与 [17 §7](17_noisy_parity_and_kikuchi_dichotomy.md#L161) 的问题是当隐藏标签偏置 $p>1/2$ 固定、边数为线性量级时，能否只看三元边，令随机侧误报与种植侧漏报都趋于零。先研究 $p=13/25$、密度 4。强检测、恢复部分标签、恢复全部标签、输出任意合格见证是四个不同目标。
@@ -207,6 +213,8 @@ $$
 <a id="b5"></a>
 
 ### B5　非局部证书、切割轮数与凸松弛
+
+**小目标。** [分裂轮数与加权余量](../experiments/frontier_followup/b5-small-target-weighted-rank/README.md)给出 K−1 轮 CG 上界，在相应扩张族上配 Ω(K)。
 
 **分支进展。** [独立复核及加权最优面加强](138_navigation_transfer_independent_review.md)：私叶构造的全部最优解投影到原顶点覆盖多面体；仅微增旧点原点边费用即可传回旧覆盖值。
 
@@ -270,6 +278,8 @@ $$
 <a id="c3"></a>
 
 ### C3　覆盖一段门槛最少要准备多少套样本
+
+**样本套数。** [圆柱上界](../experiments/frontier_followup/c3-cylinder-menu/README.md)为 O(log N/loglog N) 套覆盖全部门槛的固定比例；[固定圆柱有理位长下界](../experiments/frontier_followup/c3-circular-bit-menu-lower/README.md)与它尚未匹配。
 
 **分支部分结果。** [共同线序、可任意拼接的区间层模型](../experiments/frontier_followup/common-order-sample-menu/README.md) 得到多项式门槛带的极值与最少样本菜单的容量判据。[临界门槛的常数和同指数双样本障碍](../experiments/frontier_followup/common-order-critical-scale/README.md)也可精确给出。 两个具体临界门槛的[最优单样本比例](../experiments/frontier_followup/common-order-critical-joint/README.md)为 \((7+3\sqrt3)/22\)。不声称这些查询组合能由三维球或椭圆全部实现。
 
