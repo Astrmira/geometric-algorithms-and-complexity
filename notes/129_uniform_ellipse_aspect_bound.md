@@ -2,6 +2,8 @@
 
 接 [37](37_fat_ellipse_union_and_strong_nets.md)、[38js](38js_sharp_primal_strong_nets_in_fixed_ellipse_buckets.md) 和 [74](74_combining_aspect_buckets.md)。以下是书面证明。统一上界用到平面支撑定理、三阶 Davenport–Schinzel 界和有限 VC 维随机强网定理。仓库中已有的 Lean 结论用于两项下界，本文新增的上界还没有形式化。
 
+[复核 131](131_ellipse_aspect_review.md) 给出式 (3) 在两处应用中所需的纯序替代证明，并可将 §4.3 的随机选列换成确定性最小重叠选列。
+
 ## 1　结论
 
 令 $R=1/\varepsilon\ge2$，$c\ge1$。在所有非空有限平面点集 $P$ 上取最坏情形。$F_c(1/R)$ 是从 $P$ 中选点，命中每个至少含 $|P|/R$ 个样本点、水平与竖直半轴之比属于 $[1/c,c]$ 的轴平行椭圆所需的最少点数的上确界。$\alpha$ 按 [38jn §1](38jn_formal_proof_and_second_moment_for_full_2b.md) 取逆 Ackermann 函数。
@@ -37,7 +39,7 @@ $k$ 可取 $2^{16}$ 的倍数。具体地，在取得 $G$ 的子族取有理最�
 
 ### 2.1　四项交替禁形的线性计数
 
-在一条线序上，若一族集合 $T_i$ 两两不允许四个位置严格递增、交替属于 $T_i\setminus T_j$ 和 $T_j\setminus T_i$，称其为 ABAB-free。若 $|T_i|\ge t$ 且两两交量小于 $t/6$，则
+在一条线序上，若一族集合 $T_i$ 两两不允许四个位置严格递增、交替属于 $T_i\setminus T_j$ 和 $T_j\setminus T_i$，称其为 ABAB-free。若 $|T_i|\ge t>0$ 且两两交量小于 $t/6$，则
 $$
                        \#\{i\}\le 2|\bigcup_i T_i|/t .            \tag{3}
 $$
@@ -65,7 +67,7 @@ $$
 $$
 两半轴都在 $[S/Q,Q^{17}S]$ 内。取段号奇偶为两色。不同段同色的两列，水平半轴比至少 $Q^{16}$。它们不可能有四个交点。事实上，将水平半轴小者归一到单位圆，另一个的方程为 $u(x-p)^2+v(y-q)^2=1$。其两个半轴均至少 $Q^{16}/c^2$，且 $\max(u/v,v/u)\le c^4$。若四交，沿单位圆代入并用上述四次式，根和的模为 $4\sqrt{(up)^2+(vq)^2}/|u-v|\le4$，故中心离原点至多 $c^4$，不可能与单位圆相交。$u=v$ 时直接至多两交。
 
-以下两次使用 [38js §5](38js_sharp_primal_strong_nets_in_fixed_ellipse_buckets.md) 的平面计数。每个点以概率 $1/k$ 独立入样 $Z$，一列恰好含两个样本点时画它的弦。允许只画其中某些弦。固定一色，若两弦在相对内部交叉，四端点互异且各自只落在所属的那一列里。不同段的两枚椭圆至多两交，两个独占区可用直线分开，故这种交叉只会出现在同段。弦内部无其他样本点。
+以下两次使用 [38js §5](38js_sharp_primal_strong_nets_in_fixed_ellipse_buckets.md) 的平面计数。每个点以概率 $1/k$ 独立入样 $Z$，一列恰好含两个样本点时画它的弦。允许只画其中某些弦。固定一色，若两条几何上不同的弦在相对内部交叉，四端点互异，每条弦的两端均在另一条弦所属的椭圆之外，否则该椭圆至少含三个样本点。这里不限制第三枚椭圆。不同段的两枚椭圆至多两交，两个独占区可用直线分开，故这种交叉只会出现在同段。弦内部无其他样本点。
 
 每对端点只保留一条弦时，各段用到的不同端点数之和至多 $12|Z|$。简述证明：按弦内部的相交连通分量分组，每组只有一种段号。平面化后将各分量不含原端点的内部收缩，孤立弦插入一个中点，删去平行边。所得平面二部图中，度至少三的分量顶点的度数和至多 $6|Z|$。度二分量只含一条弦，这些弦本身组成简单平面图，端点贡献至多 $6|Z|$。也可直接用 [38ju 命题 2](38ju_chord_gradient_and_first_vertex_charging.md) 的常数 14。
 
@@ -165,7 +167,7 @@ $$
 $$
                R_F=B_E\cap C_F\cap[\min D_F,\infty).
 $$
-它包含 $D_E\cap D_F$，且属于 $B_F$，因为 $B_F$ 只要求在 $C_F\cap Y_g$ 上加一个横标后缀。对左延伸的一类反转行序，原来的后缀变成区间前缀，但包含 $\min D_F$ 和 $b$ 右侧的成员，故仍在所需区间内。两端各删 $q$ 的定义在反转时不变。
+它包含 $D_E\cap D_F$，且为 $B_F$ 的子集，因为 $B_F$ 只要求在 $C_F\cap Y_g$ 上加一个横标后缀。对左延伸的一类，先反转行序，用新序重新命名 $a,b$ 和 $\min D_F$。原来的后缀变成前缀，包含 $\min D_F$ 及新 $b$ 右侧的成员，故包含所需的整段 $[\min D_F,b]$。两端各删 $q$ 的定义在反转时不变。
 
 只要 $|C_F\cap C_G|<\gamma k$，同侧的两条 $R_F,R_G$ 就禁止四项独占交替。若为 $F,G,F,G$，后三行必为 $G,F,G$ 的真实独占。在 $\min D_F$ 之前取一个 $B_F\setminus C_G$ 成员，在 $b$ 之后也取一个，分别有 $q$ 和至少 $q/2$ 个备选，得到五项禁形。这个判断只用于小交量对。
 
@@ -177,7 +179,7 @@ $$
 
 ### 4.3　在同一个计数层选列
 
-若 (8) 的费用已达到 $GW/6$，就有 $G=O(1+\ln m)$。否则由 (2) 知集中部分的原输入横截数至少为 $GW/6$。我们在后一种情形证明 $G=O(\alpha(R))$。此后不再换层。
+若 $\tau(\text{分散列})\ge GW/6$，则由 (8) 得 $G=O(1+\ln m)$。否则由 (2) 和横截数的次可加性，集中部分的原输入横截数至少为 $GW/6$。我们在后一种情形证明 $G=O(\alpha(R))$。此后不再换层。
 
 取大整数 $A$，再取小常数 $\gamma$。若
 $$
@@ -211,7 +213,7 @@ $$
 ## 5　下界及边界检查
 
 * 对每个 $c>1$，[38jv](38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md) 和 [TwoB.sharp_bucket](../lean/analysis/EpsNetsAnalysis/TwoB/Sharp.lean) 的下界给出 $R\alpha(R)/1600000$，常数和门槛范围不依赖区间宽度。可以先给 $R$，再给任意小的正宽区间。
-* [BinaryGrid.aspect_lower](../lean/analysis/EpsNetsAnalysis/BinaryAspect.lean) 给出 $R(1+\min\{\log_2 R,\log_2(1+\log_2 c)\})/224$，适用于 $R\ge4$。若要求轴比严格在内部，可对 $\sqrt c$ 使用该定理。若要将非严格重改为严格重，可用 $R/2$，小 $R$ 用一列即可。开闭互换时取有限见证并作保持迹的微小缩放。
+* [BinaryGrid.aspect_lower](../lean/analysis/EpsNetsAnalysis/BinaryAspect.lean) 给出 $R(1+\min\{\log_2 R,\log_2(1+\log_2 c)\})/224$，适用于 $R\ge4$。该定理的 [StrongNet](../lean/analysis/EpsNetsAnalysis/NetDefinitions.lean) 已采用严格重门槛。若要求轴比严格在内部，可对 $\sqrt c$ 使用该定理。$2\le R<4$ 时用一列即可。开闭互换时取有限见证并作保持迹的微小缩放。
 * 两份下界分别取最坏输入，最大值至少为和的一半，无须同一份输入同时见证两项。换底只改绝对常数。$c=1$ 单独用[固定单一轴比](38jw_single_ratio_and_exact_finite_extrema.md)的圆盘结论。
 
 例如 $c=R^a$、$a>0$ 固定时为 $\Theta_a(R\ln\ln R)$，与 74 一致。若 $\ln c=\exp(o(\alpha(R)))$，正宽情形仍为 $\Theta(R\alpha(R))$。要达到 $\Omega(R\ln R)$，须且只须 $\ln c\ge R^{\Omega(1)}$（按充分大 $R$ 的一致下界理解）。

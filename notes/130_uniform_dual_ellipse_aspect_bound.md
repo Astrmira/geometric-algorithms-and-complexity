@@ -2,6 +2,8 @@
 
 [129](129_uniform_ellipse_aspect_bound.md) 从输入点中选点。这里沿 [38jo](38jo_transposed_tables_and_sharp_dual_nets.md) 的对偶方向，从输入椭圆中选椭圆。两者的轴比代价不同。
 
+[复核 131 §3](131_ellipse_aspect_review.md) 另用交集的外转角证明公共内盘半径至少为 $a_0/(4c^2)$，可把式 (2) 的指数 41 改为 13。下文保留原推导，两种估计导出的强网阶相同。
+
 ## 1　结论
 
 令 $R=1/\varepsilon\ge 2$，$c>1$，$\alpha$ 同 [38jn](38jn_formal_proof_and_second_moment_for_full_2b.md)。输入为任意非空有限族 $\mathcal E$ 的互异轴平行椭圆，各水平与竖直半轴之比在 $[1/c,c]$。要从中选择尽量少的椭圆，覆盖每个深度至少 $|\mathcal E|/R$ 的点。将所需最少数在这些输入上取上确界，记为 $D_c(1/R)$。
@@ -86,7 +88,7 @@ $$
 
 ## 4　两项下界
 
-第一项由 [38jo](38jo_transposed_tables_and_sharp_dual_nets.md) 和 [Dual.lean 的 dual_log_lower](../lean/analysis/EpsNetsAnalysis/TwoB/Dual.lean) 直接给出。对每个正宽区间的下界常数绝对。下面给出第二项所需的短表，直接控制轴比。
+第一项由 [38jo](38jo_transposed_tables_and_sharp_dual_nets.md) 和 [Dual.lean 的 dual_log_lower](../lean/analysis/EpsNetsAnalysis/TwoB/Dual.lean) 对开椭圆直接给出。对每个正宽区间的下界常数绝对。要用闭椭圆时，每种严格深点覆盖型只留一个见证，略缩各开椭圆再取闭包，保持这些见证上的全部成员关系、输入互异性及公共内点。覆盖全部新深点必覆盖这些旧见证。下面给出第二项所需的短表，直接控制轴比。
 
 ### 4.1　一个含 $O(n\ln n)$ 枚椭圆的输入
 
