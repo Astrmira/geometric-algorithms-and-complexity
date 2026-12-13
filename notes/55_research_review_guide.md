@@ -15,7 +15,7 @@
 
 ## 2. 逐题对照
 
-### 同步到主线 52d1bf7 后的交叉核对
+### 同步到主线 4e7d271 后的交叉核对
 
 [主线新版第 1 节](../paper/focs26_3d_balls_eps_nets.tex#L100)与 [v1 第 7 节](https://arxiv.org/pdf/2612.15139v1#page=32)的编号不同。这里继续用 v1 的 7.1、7.3 标出问题来源。新版主定理给出三维球和轴平行椭圆的单对数阶，允许输入随门槛改变。见证球共切横轴、共含 $(0,0,1)$，半径在任意预定窄窗中，数据在 $2z=y^2$ 上。VC 维二是指定有限迹族的性质。
 
@@ -25,9 +25,11 @@
 | [同一样本的门槛](../paper/focs26_3d_balls_eps_nets.tex#L653) | 主线 [CommonScales](../lean/analysis/EpsNetsAnalysis/CommonScales.lean)、[MissingScale](../lean/analysis/EpsNetsAnalysis/MissingScale.lean)证明多个指定尺度及只用节点内部测试的限制。[75](75_strips_and_four_dimensional_scales.md) 把全部尺度推进到四维球和二维条带。[82](82_multitree_scale_obstruction.md) 排除任意固定的两族层状块乘积表及不等权的逐节点嵌套。[83](83_multitree_sharpness.md) 给出其中唯一路有向图积分上界的同阶实例。[98](98_rectangle_scale_integral.md) 将固定表的限制推广到任意轴平行矩形的对偶强网，允许不同区间自由交叠。[117](117_shared_polylog_thresholds.md) 在三维推进到任意固定的对数幂门槛。[119](119_sparse_digit_scale_obstruction.md) 排除任意长的稀疏数字表及带权嵌套单靠指定查询实现全尺度下界。[120](120_all_balls_on_digit_samples.md)、[121](121_unbounded_digit_geometry.md) 把限制推广到 108、117 数字样本上的所有球和轴平行椭圆。[122](122_two_prefix_information.md)、[123](123_colliding_digit_paths.md) 在地址数为多项式时又允许不同标号共用任意多个位置。[124](124_one_sided_information.md)、[125](125_missing_scale_anchored.md) 对主线受限椭圆、两类三角形允许任意多项式位数点集，证明仍缺尺度。[127](127_axis_ellipse_scales.md)、[128](128_separated_polynomial_scales.md) 在此位数范围内推广到全体轴平行椭圆、抛物柱面上的任意球。自由三维全区间仍开放。 |
 | [坐标位数](../paper/focs26_3d_balls_eps_nets.tex#L660) | 主线二进表的有理参数预算为 $O_\delta(R^3)$ 位。[48](48_short_integer_ball_grid.md)、[49](49_congruent_balls_tangent_to_a_line.md)在三维自由数据上达到 $O(\log^2 R)$。[85](85_parallel_ball_grid_precision.md) 证明逐项实现二进表时，若各 $t$ 的球心沿平行直线排列、线内等半径，则数据点和球心各自都需要平方对数位。[90](90_parallel_centers_arbitrary_radii.md) 去掉线内等半径要求，数据端和查询端（球心加半径平方）仍各需平方对数位。第 70 篇的对数位结果专门处理三点门槛。[72](72_grid_precision_obstruction.md) 用新主线的分块和移位计数证明，柱面球或平面轴平行椭圆逐项实现完整表，数据、查询各自至少需要 $N^{\Omega(1)}$ 位，允许部分错项时也有界。[73](73_bit_bounds_for_cylinder_and_ellipses.md) 进一步对原柱面上的任意球及一般轴平行椭圆给出精度紧界。限制数据或查询任一端为 $B$ 位时，上界为 $O(R(1+\ln\min(R,B)))$。[102](102_projected_ball_order.md)、[103](103_sparse_ball_incidence.md) 对自由三维数据或球心与半径平方给出对数位下的稀疏关联计数，排除路线图 §1.2 的有界共度高平均度路线。[112](112_overlap_entropy.md) 允许任意大的球间交集，在每列有固定比例能分散投影的条件下排除对数位下的线性横截数。一般强网的对数位问题仍开放。 |
 | [11、12 点](../lean/analysis/EpsNetsAnalysis/ThresholdExamples.lean#L97) | 主线 Lean 验证 81、97 个指定三点迹，给出下界 7、8。第 39 篇的普遍上界使两者成为等号，并确定至 15 点。 |
-| [近圆与固定胖度](../lean/README.md#L43) | 主线得到任意固定近圆窗的下极限至少 4，以及固定下切线和水平半轴的单桶线性上界。[38jb](38jb_triangular_signs_on_all_retained_suffixes.md)给出保留后缀的逐横标容量，完整 2b 仍缺跨分离区间的复用总数界。[74](74_combining_aspect_buckets.md) 将多桶合并成本改为对数，结合主线下界得到 $c=R^a$（固定 $a>0$）时的双对数紧阶。 |
+| [近圆与固定胖度](../lean/analysis/checks/TwoB.md) | 主线 [38jv](38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md)、[38jw](38jw_single_ratio_and_exact_finite_extrema.md) 给出完整 2b 的分界。令 $R=1/\varepsilon$。固定单一轴比时最坏强网大小为 $\Theta(R)$。固定 $0<l<h<\infty$，轴比在 $[l,h]$ 内时为 $\Theta_{l,h}(R\alpha(R))$，$\alpha$ 是逆 Ackermann 函数。具体见 [题面](../lean/analysis/EpsNetsAnalysis/TwoB/Question.lean) 与 [最坏值](../lean/analysis/EpsNetsAnalysis/TwoB/Maximum.lean)。[74](74_combining_aspect_buckets.md) 的多桶估计继续用于 $c$ 随门槛增长的情形。 |
 
-[独立投稿包](../paper/arxiv/README.md)只包含本篇依赖。按提交号导出通过文件与双 PDF 校验，分篇 37 项和总工程 233 项 Lean 审计均已通过，两份清单有重合。合并后另行编译本分支的四组证书，13 项公理检查通过。13 个新增或修改的椭圆核验程序均已运行成功，其中若干用到 NumPy、SciPy 或 SymPy。第 71 篇的上界使用几何分析和浅层计数，未纳入这些 Lean 清单。
+[38jz](38jz_one_smooth_arc_for_all_thresholds.md) 先固定一条光滑弧，再按门槛选弧上的有限点集。[38ka](38ka_analytic_arcs_and_infinite_order_contact.md) 证明固定实解析紧弧上的全部轴平行椭圆有线性强网。这里固定的是弧，笔记 127 研究同一个有限点集在不同门槛下的表现。
+
+以下为主线 52d1bf7 时的核验记录。新增 2b 的 Lean 证明另见[专用复核说明](../lean/analysis/checks/TwoB.md)。[独立投稿包](../paper/arxiv/README.md)只包含本篇依赖。按提交号导出通过文件与双 PDF 校验，分篇 37 项和总工程 233 项 Lean 审计均已通过，两份清单有重合。合并后另行编译本分支的四组证书，13 项公理检查通过。13 个新增或修改的椭圆核验程序均已运行成功，其中若干用到 NumPy、SciPy 或 SymPy。第 71 篇的上界使用几何分析和浅层计数，未纳入这些 Lean 清单。
 
 ### 路线图 5、预印本 v1 §7.3
 
@@ -75,7 +77,7 @@ $$
 
 ### 已有结果的加强与来源
 
-* [36x](36x_multiscale_triangle_packing.md)已解决一般轴平行椭圆和三维球的单对数阶。[48](48_short_integer_ball_grid.md)给出平方对数位的整点实现。[49](49_congruent_balls_tangent_to_a_line.md)进一步把见证限制到半径相同、球面与同一直线相切、全族有公共点的单位球，可用于强网和指定列表覆盖。[50](50_translates_and_lp_balls.md)给出光滑正曲率凸体平移和 $1<p<\infty$ 的 $\ell_p$ 单位球推广。固定胖度椭圆另由原项目推进。
+* [36x](36x_multiscale_triangle_packing.md)已解决一般轴平行椭圆和三维球的单对数阶。[48](48_short_integer_ball_grid.md)给出平方对数位的整点实现。[49](49_congruent_balls_tangent_to_a_line.md)进一步把见证限制到半径相同、球面与同一直线相切、全族有公共点的单位球，可用于强网和指定列表覆盖。[50](50_translates_and_lp_balls.md)给出光滑正曲率凸体平移和 $1<p<\infty$ 的 $\ell_p$ 单位球推广。固定胖度的精确阶见主线 [38jv](38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md)。
 * 手册第 3 题的线性阶已可从 [Zerbib 的预印本](https://hexagonmath.org/2612.01301v1)推出。[笔记 53](53_rectangle_piercing_and_weak_nets.md)重推所需步骤，沿用标号、移除和赋权结构，以及 [Rao–Eom–Kim 的抽样思路](https://arxiv.org/pdf/2610.16703#page=5)，修改计数和递推后得到加权弱网至多 $74/\varepsilon$ 点。
 
 ## 3. 证据怎样复核
