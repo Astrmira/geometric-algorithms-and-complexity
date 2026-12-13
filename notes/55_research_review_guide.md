@@ -2,6 +2,52 @@
 
 研究笔记 55，更新至 2026-12-13。这里沿用[项目路线图](33_open_problems_and_next_frontiers_roadmap.md)的编号，另标 [Mustafa–Varadarajan 手册 §47.6](https://arxiv.org/pdf/1702.03676#page=21) 和[三维球预印本 v1](https://arxiv.org/abs/2612.15139v1)的题号。以下均为内部研究稿。已有来源、推导、有限计算和形式化证明分开列出。
 
+## 合并后逐题统计
+
+2026-12-13 按 `0ebb050` 核对。主线 `4e7d271` 已含完整 2b。本次合入 `df4642e` 和 `1bf2161`，补入 [36z](36z_uniform_eighth_and_shorter_coordinates.md) 和笔记 39–128。下表只统计原问题有没有对应解答，肯定证明和反例均计入。论文、文献与路线图之间有重合，三组数字不能相加。这里不判断发表优先权或同行评审结果。记 $R=1/\varepsilon$，$r$ 表示范围内需要的最少样本点数，$\alpha$ 表示逆 Ackermann 函数。
+
+### 预印本第 7 节的三问
+
+按[原文第 7 节](https://arxiv.org/pdf/2612.15139v1#page=31)，**三问均有解答**。前两问在合入分支前已有解答，第三问由本次合入的十一点上界解决。
+
+| 原题 | 回答 | 证据和范围 |
+|---|---|---|
+| 7.1 三维球和一般轴平行椭圆的原始强网 | 两族均为 $\Theta(R\ln R)$，排除了双对数上界。 | [36x](36x_multiscale_triangle_packing.md) 和 [Lean 紧阶定理](../lean/analysis/EpsNetsAnalysis/TightBounds.lean) 已足够。[36z](36z_uniform_eighth_and_shorter_coordinates.md) 给出 $R\ge4$ 时的 $(R/8)\log_2 R$ 下界。[108](108_interval_switches.md) 进一步给出首项 $R\ln R$，这两个加强结论另见书面证明。 |
+| 7.2 固定胖度能否无条件线性 | 否。每个固定 $c>1$ 的区间 $[1/c,c]$ 上为 $\Theta_c(R\alpha(R))$。固定单一轴比时为线性。 | [38jv](38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md)、[38jw](38jw_single_ratio_and_exact_finite_extrema.md) 和 [Lean 匹配上下界](../lean/analysis/EpsNetsAnalysis/TwoB/Sharp.lean)。 |
+| 7.3 哪些 $N>10$ 仍有 $H_N=N-3$ | 没有。所有 $N\ge11$ 均有 $H_N\le N-4$，在 $11\le N\le15$ 取等，特别是 $H_{11}=7$、$H_{12}=8$。 | [39](39_three_point_ball_extremals.md) 以十一点有限枚举证明上界，再限制到任意十一点推广到全部 $N$。[程序](../experiments/three_point_balls/upper.cpp)与[下界证书](../experiments/three_point_balls/lower.py)可分开复核。上界是计算机辅助证明。[$16\le N\le19$ 的精确值](57_nineteen_point_triples.md)仍待确定。 |
+
+### 项目路线图的七项
+
+[笔记 33 第 2 节](33_open_problems_and_next_frontiers_roadmap.md#L40)中的**六项已有完整回答，一项部分回答**。其中第 3 项的线性阶可由在先工作推出。第 2、4 项各有两个目标，两者均答完才算完成。第 6 项也要求同时给出有限证书和增长阶。
+
+| 原编号 | 状态 | 依据 |
+|---|---|---|
+| 1 三维球 | 已回答 | 同 7.1，点集允许依赖 $\varepsilon$。 |
+| 2 轴平行椭圆 | 已回答 | 2a 同 7.1，2b 同 7.2。双参数三角形是 7.1 的证明工具，在本表不另计。 |
+| 3 矩形弱网 | 已有在先解答 | [Zerbib 的预印本](https://hexagonmath.org/2612.01301v1)提出线性穿刺定理。[53](53_rectangle_piercing_and_weak_nets.md)重新推导并给出加权弱网显式上界 $74R$。 |
+| 4 半空间首项及同一样本全尺度 | 两问均有回答 | [44](44_halfspace_leading_constants.md) 和 [108](108_interval_switches.md) 给出固定 $d\ge4$ 时的首项 $(\lfloor d/2\rfloor-1)R\ln R$，否定了所提 $d/2$ 系数。[93](93_fixed_sequence_unit_balls.md) 在四维单位球中给出同一组互异样本对全部 $R\ge1$ 的 $\Omega(\min\{N,R(1+\ln R)\})$ 下界。原存在性问题没有限定三维。 |
+| 5 三点球迹的 $2N/3$ 猜想 | 已否定 | [十点见证](../lean/critical/README.md)已给出 $7>\lfloor20/3\rfloor$。预印本 7.3 追问的是另一条界。[77](77_grid_corner_triples.md) 进一步给出 $N-H_N=\Theta(\sqrt N)$。 |
+| 6 有限窗口与增长阶 | 两问均有回答 | [54](54_moment_curve_clusters.md) 在原窗口内给出 $N=66,r=10,\tau=20$，故 $\tau r/N=100/33>3$。[45](45_joint_sample_threshold_bounds.md) 给出固定有理 $k=N/r$ 的归一化上确界随 $k$ 按 $\Theta(1+\ln k)$ 增长，另见 [110](110_threshold_profile.md)。 |
+| 7 欧氏导航覆盖的 LP 整数间隙 | 部分回答 | 高维为 [40](40_quadratic_euclidean_self_cover.md) 的 $\Theta(d^2)$，[111](111_navigation_leading_terms.md) 进一步给出 $g_1(\mathbb R^d)\sim(d/2)\ln\kappa(d)$，其中 $\kappa(d)$ 为吻数。三维仍只有 [47](47_egsw28_all_m_certificate.md)、[114](114_navigation_records.md) 的 $33/14\le g_1(\mathbb R^3)\le4.90$。 |
+
+若另要求**自由三维球**在同一点集上覆盖全部尺度，现有 [117](117_shared_polylog_thresholds.md) 覆盖每个固定 $A>0$ 下 $1\le r\le(\ln N)^A$ 的门槛。[128](128_separated_polynomial_scales.md) 的缺尺度结论对支撑和坐标跨度有条件。这个加强版仍开放，不能由 7.1 或四维结果推出。
+
+### 与外部文献原题的对应
+
+以下列出可向原文逐题核对的 **6 个有内部解答的研究目标**。其中前三个已经列入上表。这里排除已有在先线性结论的矩形弱网，也不把同一目标的不同证明、精度改进和特例分别计数。
+
+| 来源 | 对应问题和结论 |
+|---|---|
+| [Mustafa–Varadarajan §47.6](https://arxiv.org/pdf/1702.03676#page=21) | 第 4 题按固定维数理解为半空间首项系数，第 5 题为三维球对数下界，第 6 题为同一构造对所有门槛的下界。分别见路线图 4、1、4。 |
+| [Wiernik–Sharir 文末问题](https://link.springer.com/content/pdf/10.1007/BF02187894.pdf#page=30) | [38jp](38jp_depth_two_pairs_and_real_envelopes.md) 用全实轴三次多项式实现超线性的三阶 Davenport–Schinzel 序列。[Lean](../lean/analysis/EpsNetsAnalysis/TwoB/Envelopes.lean) 证明换名次数下界。原题问的是能否实现一族这样的序列。 |
+| [Dobbins–Lee §1](https://arxiv.org/pdf/2603.16298#page=3) | 猜想 1.4 见 [104](104_pair_branch_tetrahedra.md)、[105](105_formal_branch_tetrahedra.md)，四维内接单纯多胞体刻面横截比可趋于一。[Lean](../lean/analysis/EpsNetsAnalysis/BranchInscribed.lean) 证明有限支撑点集形式。问题 1.6 见 [106](106_no_simplex_facets.md)，每个固定 $d\ge6$ 都有无单纯形刻面的例子，横截比亦可趋于一。问题 1.9 的最优收敛速度仅有[部分进展](107_polynomial_facet_decay.md)，不计入。 |
+
+### 本次合并的复核范围
+
+* 在 `lean/analysis` 编译 28 个新证明模块以及 `EpsNetsAnalysis.TightBounds`、`EpsNetsAnalysis.TwoB.All`。13 个新增检查文件的 41 项、[完整 2b](../lean/analysis/checks/TwoB.lean) 的 80 项和 `primal_tight_logarithmic` 的 1 项公理依赖检查均通过，未出现 `propext`、`Classical.choice`、`Quot.sound` 以外的公理。这里数的是检查次数。
+* 重跑 [39 §6](39_three_point_ball_extremals.md#L121) 的 C++ 枚举，十一点层检测了 5,414,021 个通过边界与顶点检查的情形，去重和筛选后得到 657,736 个候选，最终保留 0 个。另一路 SAT 和 DRAT 记录见该文 §10，本次没有重跑。
+* 另有 9 个 Python 核验程序通过，涉及 [36z](../experiments/ellipse_evidence/verify_36z_uniform_eighth.py)、[三点下界](../experiments/three_point_balls/lower.py)、[矩曲线簇](../experiments/three_point_balls/moment_clusters.py)、[配对尺度](../experiments/verify_paired_scales.py)、[区间开关](../experiments/three_point_balls/interval_switches.py)、[前驱概率](../experiments/three_point_balls/audit_interval_laws.py)、[矩形穿刺](../experiments/verify_rectangle_piercing.py)、[导航覆盖](../experiments/verify_quadratic_self_cover.py)和[平方和次数](../experiments/verify_cover_sos_rank.py)。这些有限计算不能替代一般证明，尤其不能据此把 [108–111](116_interval_review.md) 的渐近首项标成已形式化。
+
 ## 1. 建议审阅顺序
 
 [108–111 复核](116_interval_review.md) 记录独立的尾概率推导、随机量的揭开顺序、短坐标和共用边计费。下表列出的 PDF 保留较早版本，更新的界见第 2 节。
