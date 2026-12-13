@@ -62,6 +62,8 @@
 
 ### A2　二维无向最少边可导航图的精确复杂性
 
+**受限精确算法。** [加权整数窄条](../experiments/frontier_followup/a2-weighted-integer-strip/README.md)按条高与异常源 FPT，允许任意长边；[接近匹配预算](../experiments/frontier_followup/a2-exact-near-matching-budget/README.md)按超额支付为 XP。
+
 **独立复核。** [互惠支付匹配证书](../experiments/frontier_followup/bend-exact-matching-certificate/README.md)不用求解器钉住原弯道四态 [10,9,9,9]；统一接缝仍开放。
 
 **全长度直线装置。** [原始直导线四种端状态](../experiments/frontier_followup/straight-wire-all-lengths/README.md)严格给出 \([k,k-1,k-1,k-1]\)，不再只依赖有限长度求解；把物理外边视作删除完整端约束仍需单独论证。
@@ -82,6 +84,8 @@
 <a id="a3"></a>
 
 ### A3　无向图的逼近
+
+**双曲平面改进。** [加权局部覆盖和配置 LP](../experiments/frontier_followup/a3-hyperbolic-configuration-sinks/README.md)给出确定性逼近 48/(29−1/e)，低于 12/7；不是 PTAS。
 
 **分支改进。** [星与七点块的多项式算法](../experiments/frontier_followup/a3-star-block-approximation/README.md)将欧氏平面保证从 27/17 改为严格小于 311/196；双曲情况与最优比仍开放。
 
@@ -182,6 +186,8 @@ $$
 
 ### B3　只观察无序超边时的强检测与恢复
 
+**全图消息传递边界。** [单点独立信念的小簇更新](../experiments/frontier_followup/b3-cluster-basin/README.md)的次线性种子放大因子至多 2+o(1) 且紧，不排除联合或其他全图算法。
+
 **读取下界。** [混合自适应查询](../experiments/frontier_followup/b3-adaptive-stars/README.md)在原始固定密度模型须读 Ω(n^(2/3)) 次才有非消失优势；不限制已读全量的算法。
 
 **分支推进。** [条件化二阶矩](../experiments/frontier_followup/b3-conditioned-detection/README.md)把有放回模型的不可能区推进到密度 1.192；全边型穷举从 1.42 可强检测，密度 4 的匹配解误标不超过 2.29632%+o(1)，不是高效算法。[泊松折叠转移](../experiments/frontier_followup/b3-poisson-transfer/README.md)在同密度从独立边转到固定抽次，已有 Pasch 算法由此覆盖 m≫n^{3/2}。
@@ -278,6 +284,8 @@ $$
 <a id="c3"></a>
 
 ### C3　覆盖一段门槛最少要准备多少套样本
+
+**分离圆柱臂。** [部分命中与容量](../experiments/frontier_followup/c3-separated-arm-capacity/README.md)对无限制全局跨度仍控制跨臂贡献；不覆盖任意圆柱点集。
 
 **样本套数。** [圆柱上界](../experiments/frontier_followup/c3-cylinder-menu/README.md)为 O(log N/loglog N) 套覆盖全部门槛的固定比例；[固定圆柱有理位长下界](../experiments/frontier_followup/c3-circular-bit-menu-lower/README.md)与它尚未匹配。
 
