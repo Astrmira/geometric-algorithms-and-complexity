@@ -48,6 +48,8 @@
 
 ### A1　实际搜索的决策稳定性
 
+**查询与存储同时收紧。** [常度数导航](../experiments/frontier_followup/a1-linear-degree-exact-retrieval/README.md)在加性误差下以线性边支持精确查询；[相对向量误差](../experiments/frontier_followup/a1-relative-vector-navigation/README.md)模型给均匀立方体查询期望常数次精确读数，不适用于任意相对标量评分。
+
 **分支推进。** [有向 kNN 的自适应误差与精确终止](../experiments/frontier_followup/robust-knn-trajectory/README.md)给可核验的路径上界：满足覆盖与邻域条件时，舍入可改变整个中间路径而不损失真实最近邻；均匀立方体样本上保证次线性评分。对真实嵌入、剪枝图和一般 Beam Search 的外推仍待证。
 
 早期论文 *When Does Low-Bit Quantization Preserve the Decisions of Vector Search?* 第 11 节第 27 页留下以下三问。该文及其原始数据不随本仓分发。已有分析将比较翻转分为真实间隔小和差分误差大两种来源，用共享端点协方差及精确运行回放联系建图决策与邻居表变化。
@@ -61,6 +63,8 @@
 <a id="a2"></a>
 
 ### A2　二维无向最少边可导航图的精确复杂性
+
+**新的精确子类。** [任意同圆点集与严格 Robinson 序](../experiments/frontier_followup/a2-cocircular-weighted-exact/README.md)允许任意非负有理边权和长候选边；一般平面仍开放。
 
 **受限精确算法。** [加权整数窄条](../experiments/frontier_followup/a2-weighted-integer-strip/README.md)按条高与异常源 FPT，允许任意长边；[接近匹配预算](../experiments/frontier_followup/a2-exact-near-matching-budget/README.md)按超额支付为 XP。
 
@@ -84,6 +88,8 @@
 <a id="a3"></a>
 
 ### A3　无向图的逼近
+
+**最新欧氏逼近。** [稠密奇块与星交换](../experiments/frontier_followup/a3-dense-block-exchange-approximation/README.md)给严格小于 $5076/3203$ 的保证，不是 PTAS。
 
 **双曲平面改进。** [加权局部覆盖和配置 LP](../experiments/frontier_followup/a3-hyperbolic-configuration-sinks/README.md)给出确定性逼近 48/(29−1/e)，低于 12/7；不是 PTAS。
 
@@ -185,6 +191,8 @@ $$
 <a id="b3"></a>
 
 ### B3　只观察无序超边时的强检测与恢复
+
+**解空间的 SoS 障碍。** [自然标签窗口加残差约束](../experiments/frontier_followup/b3-sos-hard-window/README.md)在高概率没有真实见证的随机输入上仍有线性次数伪解，不排除其他检测方法。
 
 **全图消息传递边界。** [单点独立信念的小簇更新](../experiments/frontier_followup/b3-cluster-basin/README.md)的次线性种子放大因子至多 2+o(1) 且紧，不排除联合或其他全图算法。
 
@@ -328,6 +336,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**全局必要条件及几何排除。** [16 点样本的完整两点球迹图](../experiments/frontier_followup/c5-exact-pair-graph/README.md)最小度至少 5，排除共面和共球样本；若图可四色着色，满维至少 51 边，一般位置至少 54 边。自由布局仍开放。
+
 **排除整族扩展。** [原 15 点锐例的所有 16 点扩展](../experiments/frontier_followup/c5-no-fixed-fifteen-extension/README.md)都存在 5 点独立集，故强网至多 11；不决定全局 H16。
 
 **分支局部排除。** [四点球见证的完备性与五个近点邻域](../experiments/frontier_followup/ball-trace-clone-obstruction/README.md)：对于指定的十五点锐例，在这五个明确邻域中增加一点，仍有 \(\tau_3\le11\)；不决定其他扩展，更不决定全局 \(H_{16}\)。
@@ -356,6 +366,8 @@ $$
 
 ### C6　空球接触、空单形与多胞体刻面
 
+**链模型的精确界。** [有序链宽度](../experiments/frontier_followup/c6-chain-width/README.md)给组合模型的最优宽度与选对依赖的边界，不是任意 Delaunay 剖分结论。
+
 **分支推进。** [不平衡分叉的放宽模型](../experiments/frontier_followup/c6-adaptive-gates/README.md)允许不同叶大小与端点自选编号对，仍得到相同首项障碍；不是实际 Delaunay 剖分的通用障碍。[依对侧选对的严格空四面体](../experiments/frontier_followup/c6-partner-dependent-star/README.md)在单分叉实现在该模型之外的几何构造，跨层组合仍开放。
 
 **分支进展。** [每对一层树证书的精确独立数](../experiments/frontier_followup/facet-method-boundaries/TREE.md) 给出该方法的首项障碍；[五维维修限制](../experiments/frontier_followup/facet-method-boundaries/FIVE.md) 只计含辅助顶点的刻面，不数辅助点；[高维瘦格](../experiments/frontier_followup/facet-method-boundaries/GRID.md) 改善对数因子，不变幂次。
@@ -369,6 +381,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**非正交积网格突破。** [斜仿射端层](../experiments/frontier_followup/c7-r343-skew-endpoint-geometry/README.md)允许全部 729 种端点配对；完整 135 点中间层仍待构造。
 
 **实际 135 点表的结构障碍。** [独立旋转的两端正交积网格](../experiments/frontier_followup/c7-r343-endpoint-product-obstruction/README.md)至多实现 233 种端层配对而表要求 324；自由布局仍开放。
 
