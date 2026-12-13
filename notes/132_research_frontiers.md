@@ -360,6 +360,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**16 点、最小强网为 12 时的下界升至 59 条。** [四团与无四团两类有限排除](../experiments/frontier_followup/c5-universal-59/README.md)涵盖退化布局；存在性仍开放。
+
 **16 点、最小强网为 12 时至少有 58 条精确二点球迹。** [新的有限排除](../experiments/frontier_followup/c5-universal-58/README.md)不假设一般位置；此类配置是否存在仍开放。
 
 **无条件 56 边。** [任意 16 点、无一般位置假设](../experiments/frontier_followup/c5-universal-56/README.md)：需 12 点强网则至少 56 条完整两点球迹。H16 仍未定。
@@ -419,6 +421,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**同一布局 544/621，234 层全满。** [四个微小高度变化](../experiments/frontier_followup/c7-544-two-middle-full-234/README.md)在 540 布局上净增四条，旧迹全保留。[纯中层数的独立取舍](../experiments/frontier_followup/c7-middle-pareto/README.md)：536 布局含四条 123，533 布局含五条。[对 544 布局直接复核](../experiments/frontier_followup/c7-544-moving-site-lower/README.md)：实现全部仍至少要搬 25 个点。
 
 **要从固定 540 布局实现全部 621，至少搬动 25 个点。** [互不相交的重心障碍](../experiments/frontier_followup/c7-540-moving-site-lower/README.md)不限制新球心或半径；不是全局布局上界。
 
