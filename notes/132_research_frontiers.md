@@ -14,7 +14,7 @@
 |---|---|---|
 | [B1.1 归约](136_exact_algorithm_plan.md#transfer) | 核对 $M$ 个子句到 $9M$ 个图顶点，再到至多 $21M+2$ 个几何点的规模和三种预算 | [135](135_navigation_transfer.md) 为候选证明。重点检查无向边共用、去平局和反向还原 |
 | [B1.2 精确算法](136_exact_algorithm_plan.md#batch) | [Petersen 图](136_exact_algorithm_plan.md#pilot) 的最小代表数为 2。先在连通非二部三正则图上找至少需要 3 个的例子，同时研究怎样避免枚举全部后续选择 | [分批选择核验](../experiments/verify_exact_batches.py) 已有路径与环公式和两个方向的切分对照 |
-| [B1.3 失败条件](136_exact_algorithm_plan.md#limits) | 在连通非二部三正则图上检验换组能否避开指数级代表数 | 同一图已有一组需指数个、另一组至多四个的例子。任意分组的下界仍待证 |
+| [B1.3 失败条件](136_exact_algorithm_plan.md#limits) | 在连通非二部三正则图上检验换组能否避开指数级代表数 | 固定切分分离仍成立。[新的立方码族](../experiments/frontier_followup/b1-all-split-representatives/README.md)证明任何极大独立集与平衡切分的显式代表表都可需指数规模；这不妨碍只保一组全局最优 |
 | [B1.4 时间界](136_exact_algorithm_plan.md#time) | 把分组、生成、筛选和递归的全部费用换回子句数，先争取改进确定性 $2^{O(M/\sqrt{\log M})}$ 基准 | 分别记录受限图族、任意 3-SAT 和全体 NP 的结论 |
 | [B5 表示与证明](#b5) | 复核导航多面体的扩展下界，另求次线性残差目标的分裂轮数 | 描述全部最优解和计算最优值分开研究 |
 
@@ -230,6 +230,8 @@ $$
 <a id="c1"></a>
 
 ### C1　自由三维点集能否同时支持所有门槛
+
+**独立障碍。** [六点、四方向条带表](../experiments/frontier_followup/c1-strip-sign-rank/README.md)符号秩为 6，拒绝任何通用三维球转换。特定条带子族和自由点集全门槛问题仍开放。
 
 **分支部分结果。** [多项式门槛的一条固定点列](../experiments/frontier_followup/ball-thresholds-and-precision/C1.md) 给出 \(\Omega((N/r)\ln\ln N)\) 同时下界，尚非逐门槛匹配阶。
 

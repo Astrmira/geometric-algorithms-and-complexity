@@ -104,6 +104,8 @@ $|D'|-|D|\ge\alpha(H[S_{D'}\setminus S_D])$，
 
 ### 已有的小图对照
 
+**分支结论。** [任意分组的代表数指数下界](../experiments/frontier_followup/b1-all-split-representatives/README.md)已对连通非二部无重复开邻域的简单三正则图证明。即使只保可延伸成全局最优的列，显式逐列命中仍可能需指数规模；只保一个全局最优或做符号表示不在此下界内。
+
 记 $q_{\min}(G)=\min_{I,A}q(I,A)$，其中 $I$ 遍历极大独立集，$A$ 遍历规定大小的半批。下表由 [split_profile](../experiments/verify_exact_batches.py) 遍历全部合法切分、逐列计算最佳选择并精确解命中集得到。最后一列按 $q=1,2,\ldots$ 依次列出切分数。
 
 | 输入 | 顶点数 | $\tau(G)$ | $q_{\min}$ | 切分数 | 按代表数分布 |
