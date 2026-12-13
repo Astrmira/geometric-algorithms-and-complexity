@@ -71,9 +71,13 @@ def abstract(tex: str) -> str:
     # 用 r 表示 epsilon 的倒数，避免把上下标和分式源码带进表单。
     for old, new in [
         (r"$\varepsilon$", "epsilon"),
-        (r"We prove that the worst-case minimum is $\Theta\!\left(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon}\right)$",
+        # 兼容旧提交的分式排版和 v2 的行内写法。
+        (r"\Theta\!\left(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon}\right)",
+         r"\Theta(\varepsilon^{-1}\log(1/\varepsilon))"),
+        (r"\frac{\log_2(1/\varepsilon)}{9\varepsilon}", r"\log_2(1/\varepsilon)/(9\varepsilon)"),
+        (r"We prove that the worst-case minimum is $\Theta(\varepsilon^{-1}\log(1/\varepsilon))$",
          "Let r be the reciprocal of epsilon. We prove that the worst-case minimum grows on the order of r times the logarithm of r"),
-        (r"For every $0 < \varepsilon \le 1/2$, we obtain the lower bound $\frac{\log_2(1/\varepsilon)}{9\varepsilon}$.",
+        (r"For every $0 < \varepsilon \le 1/2$, we obtain the lower bound $\log_2(1/\varepsilon)/(9\varepsilon)$.",
          "For every real r greater than or equal to two, our lower bound is one ninth of the product of r and its base-two logarithm."),
         (r"and have radii in $(1-\delta, 1)$ for any fixed $\delta > 0$.",
          "and have radii arbitrarily close to one from below."),

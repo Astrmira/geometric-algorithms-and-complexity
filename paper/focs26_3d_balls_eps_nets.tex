@@ -48,9 +48,9 @@
 
 \begin{abstract}
 How many points of a finite set in three dimensions are needed to hit every ball containing at least an $\varepsilon$ fraction of the set?
-We prove that the worst-case minimum is $\Theta\!\left(\frac{1}{\varepsilon}\log\frac{1}{\varepsilon}\right)$, answering Open Problem 5 in Chapter 47 of the Handbook of Discrete and Computational Geometry.
+We prove that the worst-case minimum is $\Theta(\varepsilon^{-1}\log(1/\varepsilon))$, answering Open Problem 5 in Chapter 47 of the Handbook of Discrete and Computational Geometry.
 
-For every $0 < \varepsilon \le 1/2$, we obtain the lower bound $\frac{\log_2(1/\varepsilon)}{9\varepsilon}$. It holds even when all the balls contain a common point, are tangent to a common line, and have radii in $(1-\delta, 1)$ for any fixed $\delta > 0$.
+For every $0 < \varepsilon \le 1/2$, we obtain the lower bound $\log_2(1/\varepsilon)/(9\varepsilon)$. It holds even when all the balls contain a common point, are tangent to a common line, and have radii in $(1-\delta, 1)$ for any fixed $\delta > 0$.
 The input points lie on a parabolic cylinder.
 We obtain the same tight bound for planar axis-parallel ellipses with a common lower tangent and horizontal semiaxis one, and for a two-parameter family of right triangles.
 
@@ -804,6 +804,11 @@ The accompanying instructions describe the build and the correspondence between 
 An independent check in \texttt{verify\_grid.py} evaluates the defining inequalities directly in rational arithmetic at depths one through three.
 It checks both signs of the incidence table, the VC dimension of the finite traces and the inequality~\eqref{eq:miss} for every candidate subset.
 The proof for arbitrary depth uses no output from this computation.
+
+\section*{Use of generative AI}
+The authors acknowledge the use of generative artificial intelligence in this work.
+They take full responsibility for the entire paper, including the validity of the mathematical arguments and the proper attribution of prior work.
+For results formalized in Lean, this responsibility includes ensuring that the formal statements faithfully express the corresponding claims in the paper.
 
 \begin{thebibliography}{99}
 
