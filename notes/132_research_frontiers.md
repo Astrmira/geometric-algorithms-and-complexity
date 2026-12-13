@@ -254,6 +254,8 @@ $$
 
 ### C2　自由三维球的精度、间距与低共度构造
 
+**直接压缩的障碍。** [两种等面积椭圆轴比](../experiments/frontier_followup/c2-two-ellipse-score-barrier/README.md)已足以排除正行列重权后保留完整分数的三维球表示，并有量化残差下界。不排除只保留符号的转换。
+
 **分支部分结果。** [自由球关联表的双向位长转移](../experiments/frontier_followup/ball-thresholds-and-precision/C2.md) 将数据端与查询端的短位表示存在性联系起来；有边界非命中时允许统一微缩球，未构造新的短位困难表。
 
 **单门槛。** 允许按 $R$ 改变输入，要求 $N=\Theta(R\ln R)$。能否用 $O(\log N)$ 位的数据坐标、球心及半径参数得到 $\Omega(R\ln R)$ 强网下界？分别记录数据端与查询端位长、半径或半径平方的编码。逐项实现某张指定表比实现同阶横截数要求更强。
