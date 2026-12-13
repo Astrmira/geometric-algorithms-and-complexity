@@ -340,6 +340,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**普遍下限提升。** [任意 16 点极值样本](../experiments/frontier_followup/c5-universal-pair-floor/README.md)若需 12 点强网，则完整两点球迹图至少 55 边；不需要一般位置或四色条件。自由点集的 H16 仍未决。
+
 **全局必要条件及几何排除。** [16 点样本的完整两点球迹图](../experiments/frontier_followup/c5-exact-pair-graph/README.md)最小度至少 5，排除共面和共球样本；若图可四色着色，满维至少 51 边，一般位置至少 54 边。自由布局仍开放。
 
 **排除整族扩展。** [原 15 点锐例的所有 16 点扩展](../experiments/frontier_followup/c5-no-fixed-fifteen-extension/README.md)都存在 5 点独立集，故强网至多 11；不决定全局 H16。
