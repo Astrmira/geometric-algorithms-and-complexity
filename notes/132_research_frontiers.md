@@ -319,6 +319,8 @@ $$
 
 ### C1　自由三维点集能否同时支持所有门槛
 
+**完整共切数字点集的中高门槛。** [全查询球上界](../experiments/frontier_followup/c1-full-grid-all-balls/README.md)证明，笔记 49 的完整未复制点集在 `k≥C log N` 时，即使允许任意球心、任意半径，强网也只需 `O(N/k)`；多项式门槛带同阶。此结论不排除自由点集或改变点权与复制方式。
+
 **单阈值已解决。** [笔记 49](49_congruent_balls_tangent_to_a_line.md) 给出普通最坏情形的完整对数阶，甚至只用与同一直线相切的单位球，强于预印本 v1 的双对数下界。此处的开放问题是同一套点集同时覆盖阈值。新的[外球字典分离](../experiments/frontier_followup/c1-contact-dictionary/README.md)说明固定阈值下，绝对接触只需两个外球，而相对幂差即使允许任意外球也可能需要指数规模的字典。
 
 **当前（12-14）：** [共核有理点列](../experiments/frontier_followup/c1-common-core/README.md)在任意固定多项式区间同时实现双对数下界。对这条点列，[即便使用全部三维球](../experiments/frontier_followup/c1-allball-axial/README.md)，区间内最弱门槛也只有双对数。任意自由三维点集的统一单对数目标仍开放。
@@ -404,7 +406,7 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
-**当前（12-14）：** [普遍下界已升到 65 个精确二点迹](../experiments/frontier_followup/c5-universal-65/README.md)，适用于原 16 个互异点、阈值 3、最小强网为 12 的设定，包括退化构型。所有 56 条缺边的情形均已排除；65 的可达性和 55 缺边的边界分类仍开放。以下较早条目记推导历史。
+**当前（12-14）：** [普遍下界已升到 66 个精确二点迹](../experiments/frontier_followup/c5-h55-k4-exterior31/README.md)，适用于原 16 个互异点、阈值 3、最小强网为 12 的设定，包括退化构型。55 条缺边已全部排除。若恰有 54 条缺边，[每个八点子图至多有 17 条缺边](../experiments/frontier_followup/c5-h54-eight-site-cap17/README.md)。66 尚无实现。以下较早条目记推导历史。
 
 **$H_{59}$ 三钻石的高连接分支已排除。** [精确有限核验](../experiments/frontier_followup/c5-h59-three-diamonds-dense-high/README.md)排除块间总边数 19–21 且余部有 3 或 4 条边；低连接分支仍开。
 
