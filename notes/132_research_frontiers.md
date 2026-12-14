@@ -319,6 +319,8 @@ $$
 
 ### C1　自由三维点集能否同时支持所有门槛
 
+**当前（12-14）：** [共核有理点列](../experiments/frontier_followup/c1-common-core/README.md)在任意固定多项式区间同时实现双对数下界。对这条点列，[即便使用全部三维球](../experiments/frontier_followup/c1-allball-axial/README.md)，区间内最弱门槛也只有双对数。任意自由三维点集的统一单对数目标仍开放。
+
 **独立障碍。** [六点、四方向条带表](../experiments/frontier_followup/c1-strip-sign-rank/README.md)符号秩为 6，拒绝任何通用三维球转换。特定条带子族和自由点集全门槛问题仍开放。
 
 **分支部分结果。** [多项式门槛的一条固定点列](../experiments/frontier_followup/ball-thresholds-and-precision/C1.md) 给出 \(\Omega((N/r)\ln\ln N)\) 同时下界，尚非逐门槛匹配阶。
@@ -399,6 +401,8 @@ $$
 <a id="c5"></a>
 
 ### C5　三点球迹、有限极值与遗漏数
+
+**当前（12-14）：** [普遍下界已升到 63 个精确二点迹](../experiments/frontier_followup/c5-universal-63/README.md)，依然是原 16 点、最小强网为 12 的设定。63 可达性及更强下界仍开放。以下较早条目记推导历史。
 
 **$H_{59}$ 三钻石的高连接分支已排除。** [精确有限核验](../experiments/frontier_followup/c5-h59-three-diamonds-dense-high/README.md)排除块间总边数 19–21 且余部有 3 或 4 条边；低连接分支仍开。
 
@@ -495,6 +499,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**当前（12-14）：** [同一套 135 点实现至少 554 个指定三点迹](../experiments/frontier_followup/c7-554-exact-two-movers/README.md)。由旧 550 构造移动两点、保留 548 个并新增 6 个，74,790 个严格符号复核通过。554 是构造下界，全部 621 及最优值仍未解决。以下较早条目记推导历史。
 
 **正投影区不能一直延至极点。** [精确的正分母加反演反例](../experiments/frontier_followup/c7-positive-projective-counterexample/README.md)在最小分母 $2^{-56}$ 新增迹 $(53,80,107)$，但[同一坐标也严格丢失原有迹](../experiments/frontier_followup/c7-projective-pole-retention/README.md)，未达到 551。
 
