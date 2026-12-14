@@ -1,9 +1,11 @@
-# Third three-low H52 Q36/E32 stratum: prefix and first survivor
+# Third three-low H52 Q36/E32 degree stratum: exact exhaustion
 
-This is a checkpoint within the third degree key (7,6,6,5,5,5,5,5,4,4,4),
-not an exclusion of the whole stratum. In the ordered list of 1,830 cores
-in that stratum (global three-low IDs 107–1936), IDs 107–1505 have been fully processed. The contact search leaves 20 labeled graphs and 18 ordinary linker classes. All classes are eliminated by the joint binary cell/link checks.
-See RECEIPT.txt for all terminal outcomes.
+This exhausts the third degree key (7,6,6,5,5,5,5,5,4,4,4), not the
+full H52 question. All 1,830 cores (global IDs 107–1936) have been
+processed. The 28 labeled graphs reduce to 20 linker classes, all
+excluded: nine have no separating cell, four exceed capacity,
+six have an empty five-set, and one violates GF(2) consistency.
+See RECEIPT.txt for individual outcomes.
 
 Use the previous [two strata packet](../c5-h52-q36-e32-d3top-complete/README.md)
 with an additional symmetry cut. Compute the exact automorphism group of
@@ -17,7 +19,7 @@ lexicographic maximum satisfies each rule separately. All induced guards,
 degree-key pruning and 14 exterior patterns are unchanged.
 There is no assumption that color classes characterize automorphism orbits.
 
-The 47 receipts processed 8,030,617 depth-three prefixes and 455,769
-depth-four prefixes. Other cores remain open.
+The 58 receipts processed 9,846,719 depth-three prefixes and 545,125
+depth-four prefixes. Other degree keys are outside this packet.
 Run `RECEIPT=1 sh replay.sh | diff - RECEIPT.txt` for the terminal
-check, or omit RECEIPT for the full sharded enumeration and check.
+check, or omit RECEIPT for the full 58-shard enumeration and check.
