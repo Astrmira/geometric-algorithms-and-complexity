@@ -1,15 +1,15 @@
-# Fourth three-low H52 Q36/E32 degree stratum: cores 1937–2656
+# Fourth three-low H52 Q36/E32 degree stratum: cores 1937–2816
 
-This certifies the first 720 cores of the fourth key
+This certifies the first 880 cores of the fourth key
 (6,6,6,6,5,5,5,5,4,4,4). The full key has global IDs 1937–5417.
-The 18 shards examined 5,698,003 depth-three and 408,721 depth-four
-prefixes. The 28 labeled graphs reduce to 18 linker classes, all
-excluded: 11 cell, 1 overload, 5 empty-five-set, and 1 GF(2).
+The 22 shards examined 7,430,264 depth-three and 508,337 depth-four
+prefixes. The 31 labeled graphs reduce to 19 linker classes, all
+excluded: 12 cell, 1 overload, 5 empty-five-set, and 1 GF(2).
 No terminal class survives in this prefix.
 
 The [third-stratum packet](../c5-h52-q36-e32-d3third-prefix79/README.md)
 explains the same exact automorphism pruning, degree and induced
-guards, and 14 exterior patterns. Nothing after core 2656 is
+guards, and 14 exterior patterns. Nothing after core 2816 is
 asserted here, and this does not exhaust H52.
 
 Run `RECEIPT=1 sh replay.sh | diff - RECEIPT.txt` for the terminal
