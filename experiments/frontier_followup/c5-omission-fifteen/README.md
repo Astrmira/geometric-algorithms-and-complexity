@@ -1,0 +1,15 @@
+# A fifteen-site cap via a seven-edge omission graph
+
+Let H be the graph of absent exact pair traces on sixteen distinct sites in three-space for bounded open balls, under the threshold-three minimum strong-net size twelve assumption. If no thirteen-set spans more than 37 H edges, **no fifteen-set spans more than 48**. This local implication requires no prescribed total edge count. In particular, for H52 at thirteen-site maximum 37 the full graph has minimum degree at least four.
+
+Indeed a fifteen-set with 50 edges or more has a fourteen-subset with at least 44 edges and hence a thirteen-subset with at least 38, by minimum-degree deletion. Here e−floor(2e/n) is nondecreasing in e.
+
+Suppose a fifteen-set spans 49 edges, and use degrees inside this set. Every pair touches at least twelve edges together. Minimum degree is at least six: if d≤5 is minimal, the other fourteen sites each have degree at least 12−d, giving degree sum at least 103 rather than 98. The degree-six sites L form an independent set of at least seven. By the [common-neighbor bound](../c5-h12-strength/README.md) their six-element neighborhoods in the remaining columns are all distinct. Thus eight or more such sites are impossible: at most seven columns give at most seven neighborhoods. There are exactly seven degree-six sites, leaving eight columns of degree seven each.
+
+Form a simple graph D on the columns, one edge for the two columns missed by each low site. The edges are distinct. For each column x the number d(x) of incident D edges equals its H degree **within the columns**, since x sees 7−d(x) low sites. Distinct columns have at least 7−d(x)−d(y) common low neighbors.
+
+For an H edge xy between columns write s for the actual number of common low neighbors, equivalently the number of edges of D after deleting x,y. Among the six other columns any seeing two such low sites is a forced triple completion of xy, of which there are [at most three](../c5-h12-strength/README.md). Thus at least three columns each miss at least s−1 of these lows. The total number of such omissions is exactly 2s, so s≤3. When s=3 equality forces degree two at exactly three vertices of the residual omission graph, which is therefore a triangle plus isolates.
+
+If D has no isolate, it has at least two more degree-one vertices than vertices of degree at least three, since the sum of degrees is fourteen. Each degree-one vertex needs an H neighbor of degree at least three within the columns, else s≥4. Two degree-one vertices already share at least five low neighbors, so cannot also share any column neighbor in H. This is impossible by counting.
+
+If D has an isolate, every other vertex has degree at least two by the common-neighbor bound applied with that isolate. All seven others therefore have degree two. Every H edge within the columns has s≥3 and hence leaves a triangle in D after deleting its endpoints. But a simple two-regular graph on seven vertices is either a seven-cycle or a triangle and a four-cycle. The first has no triangle; in the second all H edges would avoid the three triangle vertices, contradicting their required degree two. This concludes the proof.
