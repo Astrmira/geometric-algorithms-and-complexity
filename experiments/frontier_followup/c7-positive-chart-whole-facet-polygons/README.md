@@ -1,0 +1,9 @@
+# Whole closed positive-chart C7 denominator facets with intrinsic old-trace losses
+
+The exact reference 135-site layout admits an affine-projective parameter chart with 36 vertices and 20 facets. Each recorded row certifies an entire indicated **closed facet polygon** (not just its barycenter, an inset polygon, or selected segments) and one fixed positive transverse sup-norm radius. All positive charts in that thickened polygon necessarily lose the indicated original strict trace under any subsequent Möbius transform. Edges and vertices of the certified facets therefore inherit exactly the same claim. The number and identities of the certified facets are in CHECK.txt; it is not an assertion for omitted polygons or for a nonretentive 551 construction.
+
+The two signed squared-norm circuit arguments and their Möbius scope are as in the companion edge certificate. The extension is bivariate and deterministic: enumerate all vertex triples of the closed polygon, whose convex hulls cover it by planar Carathéodory. On each triangle expand the oriented reciprocal sum's numerator in homogeneous barycentric powers. Divide each ordinary coefficient by its multinomial coefficient to obtain a Bernstein lower bound, then divide the positive minimum by the product of the maximal positive denominators. A reciprocal Lipschitz estimate on the whole triangle extends this positive norm gap to its checked tube. When applicable, a favorable sign at an identically vanishing denominator gives a separate reciprocal dominance bound. All triangles use the same circuit and old trace per facet. The minimum radius is checked from all triangles, with no floating-point classifier.
+
+Replays also check every original strict ball center against all 135 sites and the exact affine dependence or the exact collinear exterior certificate.
+
+    python -B verifier.py ../c7-550-affine-anisotropy/SITES.json replay | diff - CHECK.txt
