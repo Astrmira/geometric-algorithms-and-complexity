@@ -9,7 +9,7 @@
 
 Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
-[主文件](geometric-transversals/geometric-transversals.tex) · [复编](geometric-transversals/README.md) · [纯文本摘要](geometric-transversals/abstract.txt) · [逐章形式化](../lean/analysis/checks/Transversals.md)
+[解决了哪些问题](geometric-transversals/resolutions.tex) · [主文件](geometric-transversals/geometric-transversals.tex) · [复编](geometric-transversals/README.md) · [纯文本摘要](geometric-transversals/abstract.txt) · [逐章形式化](../lean/analysis/checks/Transversals.md)
 
 第 1–6 章讨论强网、包络与穿刺。第 7–12 章区分有限实例、单门槛极值、共同样本与坐标精度。第 13–14 章研究空球和刻面。第 15–19 章回到导航覆盖、松弛和预算判定。附录 A 给出独立的奇偶模型，附录 B–D 依次列出复算、形式声明及原始推导。
 
@@ -19,7 +19,7 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 | 分篇与文件 | 与总稿相交的部分 | 复核时要区分 |
 |---|---|---|
-| [三维球与轴平行椭圆](arxiv/preview.pdf) · [源文件与打包](arxiv/README.md) | 1、2、7 章。原始强网的阶及有限证书 | [arXiv 的指定版本](https://arxiv.org/abs/2612.15139v1) 与本地紧阶稿题名和结论不同。[分仓](https://github.com/Astrmira/strong-epsilon-nets-3d-balls)有自己的导出清单。 |
+| [三维球与轴平行椭圆](arxiv/preview.pdf) · [源文件与打包](arxiv/README.md) | 1、2、7 章。原始强网的阶及有限证书 | 总稿第 1 章证明对数阶，第 2 章处理等半径限制，第 7 章给出独立的三点球迹证明。精确首项见第 9 章。[分仓](https://github.com/Astrmira/strong-epsilon-nets-3d-balls)有自己的导出清单。 |
 | [半空间与球的准确首项](strong-net-asymptotics/main.pdf) · [源码](strong-net-asymptotics/main.tex) · [说明](strong-net-asymptotics/README.md) | 3、8、9 章。维数、点数和门槛一起变化时的估计 | 阶、首项、临界区间的一致误差和同时实现不同。首项下界的完整形式化仍有缺口。 |
 | [三次多项式包络与椭圆](ellipse-nets/main.pdf) · [源码](ellipse-nets/main.tex) · [说明](ellipse-nets/README.md) | 4、5 章的全轴包络及固定区间结果。仓库总稿结语还引用了可变区间结论 | 固定区间、完整可变区间、有限比值集是三个对象。[129](../notes/129_uniform_ellipse_aspect_bound.md) 至 [131](../notes/131_ellipse_aspect_review.md) 属于可变区间的另行整理。 |
 | [内接四维多胞体与空四面体](facet-transversals/main.pdf) · [源码](facet-transversals/main.tex) · [说明](facet-transversals/README.md) | 13、14 章。任意精度、指定点数和高维推广 | 需要分别核对单纯性、指定边界、位数、收敛速度及禁止单纯形刻面的维数。 |

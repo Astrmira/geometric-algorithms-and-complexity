@@ -50,10 +50,15 @@ def note_paths():
     return notes
 
 
-def programs(root=ROOT):
+def programs(root=ROOT, *, current=False):
+    """默认返回归档清单，工作区另行收录后续程序。"""
     records = read(root / "paper/geometric-transversals/checks/replay.tsv").splitlines()[1:]
     rows = {f"E{i:02}": x.split("\t")[0] for i, x in enumerate(records, 1)}
     rows["N43"] = "experiments/three_point_balls/finite_scales.py"
+    if current:
+        rows["N114"] = "paper/geometric-transversals/checks/verify_terminal.py"
+        rows["N135"] = "paper/geometric-transversals/checks/verify_b1_sat.py"
+        rows["N07"] = "paper/geometric-transversals/checks/verify_small_traces.py"
     return rows
 
 
@@ -69,7 +74,8 @@ def locate(root, row):
     refs = []
     for val in csv_ids(row["declarations"]):
         mod, theorem = val.split("@")
-        p = root / ("lean/analysis/EpsNetsAnalysis/" + mod + ".lean")
+        base = "lean" if mod.startswith("critical/") else "lean/analysis/EpsNetsAnalysis"
+        p = root / base / (mod + ".lean")
         hits = [i for i, line in enumerate(read(p).splitlines(), 1)
                 if re.search(r"\b(?:lemma|theorem)\s+" + re.escape(theorem) + r"(?=[\s({[:]|$)", line)]
         require(len(hits) == 1, f"形式声明不存在或重名 {val}")
@@ -84,7 +90,7 @@ def check(rows, fronts):
     numbered = re.findall(r"\[([0-9]+[a-z]*)\]\(([0-9]+[a-z]*_[^)/]+\.md)\)", read(ROOT / "notes/research_sources.md"))
     require(Counter((code, q.name) for code, q in notes.items()) == Counter(numbered),
             "主题索引与编号笔记未能一一对应")
-    programs_by_id = programs()
+    programs_by_id = programs(current=True)
     require(all((ROOT / p).is_file() for p in programs_by_id.values()), "复算清单中的文件有缺失")
     loc = {}
     for row in rows:
@@ -168,12 +174,12 @@ def frontier_text(rows):
 
 
 def programs_text(rows):
-    pkg = programs()
+    pkg = programs(current=True)
     table_rows = table(DOC / "programs.tsv")
     require(list(pkg) == [r["id"] for r in table_rows], "程序编号与总稿清单不一致")
     out = ["# 计算证书、穷举和探索程序", "",
            "[结果表](../docs/results.md) · [核验步骤](../docs/verification.md) · [总稿原始复算清单](../paper/geometric-transversals/checks/replay.tsv) · [原始笔记](../notes/README.md)", "",
-           "每个编号对应一个程序。E01–E31 按总稿清单的行号排列，N43 为额外复算。下列链接打开工作区文件。需要逐字重放时使用归档中的同名文件，尤其留意 E04 的历史版本。", "",
+           "每个编号对应一个程序。E01–E31 按总稿清单的行号排列。额外复算中，N07 核对第 7 章的十点与十五点见证，N114 直接用附录 B 的数据复算第 17 章的两轮上界，N135 核对第 19 章的公式归约。下列链接打开工作区文件。需要逐字重放时使用归档中的同名文件，尤其留意 E04 的历史版本。", "",
            "E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用性需读第 7 章。E19 核对含 380 个基础圆盘的早期版本。第 17 章把这些圆盘压到一个，须另查正文及形式声明。N43 的两个精确值不决定同样规模的最坏情形。", "",
            "| 编号 | 核验对象 | 源文件 | 对应断言 |", "|---|---|---|---|"]
     for entry in table_rows:

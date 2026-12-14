@@ -1,0 +1,74 @@
+\section{How many conditional optima must be retained?}\label{sec:split-rows}
+
+A vertex cover budget can be tested by maximizing its complementary independent set. On graphs of maximum degree three, removing a maximal independent set $I$ leaves only paths, cycles and isolated vertices. Thus one can fix the intersection with $I$ and optimize the rest in linear time. We examine the cost of sharing explicit choices across many such restrictions.
+
+Partition $I=A\sqcup B$, $|A|=\lceil|I|/2\rceil$. Put $H=G-I$ and $S_D=N_G(D)\cap V(H)$. For $D\subseteq A$, $E\subseteq B$, write
+\[
+ f_D(E)=|D|+\alpha\bigl(H-(S_D\cup S_E)\bigr),\qquad
+ C_E=\arg\max_{D\subseteq A} f_D(E).
+\]
+Here $\alpha$ is the independence number. A list of rows must contain at least one member of each $C_E$, allowing all ties. We even allow it to ignore columns that cannot occur in a maximum independent set.
+
+\begin{theorem}\label{thm:conditional-rows}
+There are infinitely many satisfiable three-literal formulas with $M$ clauses, three distinct variables per clause, whose ordinary $9M$-vertex independent-set reduction requires at least $2^{M/19200}$ rows for every maximal $I$ and every such partition. In fact the matrix
+\[
+                    T_{D,E}=\mathbf1_{\{|E|+f_D(E)=4M\}}
+\]
+contains an identity submatrix of at least that order.
+\end{theorem}
+
+\begin{proof}
+\heading{A finite family of checks}
+Fix an integer $q\ge1$, put $t=4q$ and take two disjoint sets of $50t$ masters each. We use $72$ bijections from the first set to the second. Each bijection supplies one check per master on the left. Parallel checks are allowed and have separate check bits. We require an edge between every set of $t$ masters on one side and every set of $24t$ masters on the other, in both orientations.
+
+Here is a counting proof of existence. Fix $t$ inputs and a set of $26t$ allowed outputs. A uniform bijection maps all the inputs into the allowed set with probability at most $(26/49)^t$. At every exposure at least $49t$ choices remain. Equivalently, after prescribing the constraint on $j<t$ inputs, pair each bijection meeting the next constraint with one of the $50t-j$ unexposed inputs. Swap the next input with that one and record its former image. This injects these pairs into the preceding set of bijections times the allowed outputs.
+
+There are at most $2^{8t}$ input sets, since $\binom{50t}{t}49^{49t}\le50^{50t}$ and $50^{50}<2^8\,49^{49}$. Counting all $2^{50t}$ output sets and both orientations, the failure probability for $72$ independent bijections is at most
+\[
+           2\bigl[2^{58}(26/49)^{72}\bigr]^t<1.
+\]
+The reverse count uses inverse bijections. Fix a successful table.
+
+\heading{The formula and its independent sets}
+For each check $e=uv$ use a new variable $z_e$ and four clauses, each forbidding one odd triple on $(x_u,x_v,z_e)$. Thus $M=4\cdot72\cdot200q=57600q$. Every master assignment extends uniquely by $z_e=x_u+x_v$ over $\mathbb F_2$.
+
+For each variable, cycle through its occurrences in any order. Give each occurrence a pair of adjacent truth states and link its zero state to the one state of its successor. Add a triangle per clause and link each literal vertex to the false state of its occurrence. This graph has $9M$ vertices and maximum degree three. An independent set takes at most one site per pair and one per triangle, for at most $4M$ in total. Equality forces the states around every cycle to agree and every selected literal to be true. Conversely every satisfying assignment attains equality upon selecting one true literal per clause.
+
+We say that $A$ sees a variable if $A$ meets its cycle, and use the same convention for $B$. Each variable is seen on at least one side by maximality of $I$, since each occurrence has a state without an external neighbor. A side seeing a variable reads its value in a maximum independent set from any one of its marked states, whether selected or absent. Also $4|I|\ge9M$, by covering the graph with closed neighborhoods. Thus each side has size at least $9M/8-1/2$.
+
+\heading{Checks visible across a split}
+A check is usable if each side sees at least one of its three variables. Take a maximal collection of usable checks with disjoint master endpoints. Suppose its size is less than $3q$. Discard its left and right master sets $X,Y$. Among the remaining left masters, at least $24t$ are seen on the same side, say $A$, since $50t-3q>48t$. Fewer than $t$ remaining right masters can be seen by $B$. Otherwise a crossing edge extends the collection. Thus $A$ also sees at least $24t$ remaining right masters. Reversing the argument gives fewer than $t$ remaining left masters seen by $B$.
+
+Counting the discarded masters, $B$ sees fewer than $7q$ masters in each part. A check bit seen by $B$ either touches $X$ or $Y$, or has a left master seen by $B$, since otherwise that check would extend the collection. Hence $B$ sees at most $72(3q+3q+4q)$ check bits, counting the last term only on the remaining left masters. Each master occurs $4\cdot72$ times, each check bit four times. Consequently
+\[
+     |B|\le M+4\cdot72(7q+7q+10q)=64512q<9M/8-1/2,
+\]
+a contradiction. The collection has size $r\ge3q=M/19200$.
+
+\heading{Reading the identity matrix}
+On each retained check assign each variable to a side seeing it, using both sides. Such an assignment exists because the three labels are covered and each side sees at least one. Both sides read the same parity, one of $x_u,x_v,x_u+x_v$. These nonzero forms have disjoint supports, so all $2^r$ signatures occur. Choose a maximum independent set $J_\beta$ for each signature $\beta$ and take its restrictions $D_\beta,E_\beta$. A maximum independent set extending $D_\beta,E_\gamma$ forces $\beta=\gamma$. This proves the identity assertion. Even an arbitrary conditional maximizer in column $E_\beta$ must attain the global maximum after the column contribution is added. It can therefore serve only that one signature among the designated columns.
+\end{proof}
+
+\heading{An alternative with shorter variable cycles}
+The lower bound $2^{M/24600}$ also holds on a family in which each variable occurs at most twelve times. This variant uses a cubic graph in place of the table.
+\begin{proof}
+Use the \followup{b1-all-split-representatives}{edge parity construction} with the unpadded variable cycles of the formula reduction. Take a simple cubic graph $X$ on $n\ge4$ vertices in which every set of $a\le n/2$ vertices has at least $a/16$ outgoing edges. Such graphs exist in unbounded orders by~\cite{Friedman}, since $23/8>2\sqrt2$ and the Laplacian estimate for a centered indicator gives $(3-23/8)a(1-a/n)\ge a/16$ whenever the second adjacency eigenvalue is at most $23/8$.
+
+Introduce a master bit $x_v$ per vertex and a bit $z_e$ per edge. Encode $x_u+x_v+z_e=0$ over $\F_2$ for each $e=uv$ by four clauses, one forbidding each odd assignment. Thus $M=6n$. Every master assignment extends uniquely to the edge bits. For a variable occurring $d$ times make a $2d$-cycle of alternating truth states, one pair per occurrence. Give each clause a triangle and join each literal vertex to the false state of its occurrence. The cycles have lengths 24 and 8. The resulting graph $G$ has $9M$ vertices and maximum degree three. A maximum independent set takes half of every cycle and one point of each triangle. Indeed this upper bound $4M$ is attained by any satisfying assignment with one true literal chosen per clause. Equality forces an alternating state on each cycle and hence a legal assignment. Membership of any single marked point of a cycle determines the bit, including when that point is absent.
+
+Say a side of $I$ sees a variable if it contains a site of that cycle. Each occurrence has a state with no external neighbor, so maximality ensures visibility on at least one side. Since $|I|\ge54n/4$, each side sees at least
+\[
+                  (54n/8-1/2-6n)/12\ge n/20
+\]
+variables, allowing all $6n$ triangle choices on that side. Assign each variable to a side seeing it, with at least $t=\lceil n/20\rceil$ variables on each side. Assign exclusive variables first and fill deficits from the shared ones. When both sides have a deficit there are enough shared variables because the total number is $5n/2\ge2t$.
+
+Let $k$ count checks with variables assigned to both sides, and let $a$ be the smaller number of masters on a side. A nonmixed edge bit assigned there comes from an internal edge. Every edge crossing the master cut is mixed. Thus
+\[
+        t\le a+3a/2+k,\qquad k\ge a/16,\qquad t\le41k .
+\]
+Greedy matching among mixed edges retains at least $k/5\ge n/4100$ disjoint edges. In each retained check the bits assigned to one side sum to the same value as those on the other side. This value is one of $x_u,x_v,x_u+x_v$. The forms are nonzero with disjoint supports, so every binary signature occurs. Each side reads it from the states of its marked cycle sites.
+
+For each signature $\beta$ take a maximum independent set $J_\beta$ and its restrictions $D_\beta,E_\beta$. The diagonal entries are one. Any extension attaining $4M$ must give identical readings on its two sides, proving that the off-diagonal entries vanish. Moreover, every conditional maximizer in column $E_\beta$ gives a maximum independent set, so even rows outside this submatrix can serve at most one of these columns. This proves the shorter-cycle variant since $n/4100=M/24600$.
+\end{proof}
+
+The identity submatrix also gives the same lower bound on rank over every field and on the number of all-one rectangles covering the ones. The master assignment zero already supplies a solution. The lower bounds concern representing the answers to many restrictions simultaneously. They impose no running-time bound on finding one solution or deciding the original budget.

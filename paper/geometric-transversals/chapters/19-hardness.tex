@@ -224,6 +224,9 @@ $K_3$ (NO for $\alpha \ge 2$) & 768 & 1330 & 83 & 82 (1412) & $\mathbf{1} = \alp
 \caption{End-to-end exact arithmetic certification of fully sealed $\Z^2$ planar graph realizations (\texttt{exp10b}). Every optimal edge set passes full $n(n-1)$-pair integer strict navigability verification.}
 \label{tab:undirected-e2e}
 \end{table}
+\paragraph{A fixed cut with two surviving variables.}
+The local cost tables do not imply the port hypothesis of Theorem~\ref{thm:2d-undirected-np}. In the \followup{planar-wire-cut-interface}{seven-step straight wire}, cut at $x=325$. Put $s=(300,100)$, $t=(350,265)$ and $q=(450,265)$. Both $st$ and $sq$ cross the cut and are nonmandatory. The residual demand from $s$ to $t$ admits both neighbors. The reverse demands from $t$ and $q$ to $s$ each admit $s$. Direct comparison of the candidate lists shows that each of the three rows is inclusion-minimal at its source. Rows at different sources share at most their joining edge, and each surviving row has size at least two. Thus row inclusion cannot remove either crossing variable. A proof by a cost-preserving replacement could still work, but must supply that replacement.
+
 \section{A Unified $\frac{12}{7}$-Approximation for Undirected Navigable Graphs in $\R^2$ and $\Hy^2$}
 
 In both $\R^2$ and $\Hy^2$, simply undirecting the polynomial-time optimal directed solution (Theorem~\ref{thm:h2}) gives only a trivial $2$-approximation, while taking a Delaunay triangulation gives only a $3$-approximation ($3n-6$ vs.\ $\OPT \ge n-1$). Moreover, cocircular degeneracies can inflate naive empty-circle Delaunay graphs to $\Theta(n^2)$ edges, and even in general position the Gabriel graph is \emph{not} strictly navigable (Proposition~\ref{prop:2d-rigidity-gabriel}). We overcome all three barriers simultaneously to strictly beat $2$ in both flat and negatively curved planes.

@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 import catalog
-from archive_source import (ROOT, HERE, TITLE, REL, PDF, TEX, BASE, OLD, VERSION, PARENT, SERIES,
+from archive_source import (HERE, TITLE, REL, PDF, TEX, BASE, OLD, VERSION, PARENT, SERIES,
                             table, read, put, write_json, require)
 from readings import convert, resolve_links
 
@@ -60,8 +60,9 @@ def page(dst, path, title, content, lang="zh"):
 
 
 def generate(dst, aux, toc, raw, by_ch, cache):
-    evidence = table(ROOT / "docs/evidence.tsv")
-    exercises = table(ROOT / "docs/programs.tsv")
+    # 归档内的声明和程序必须与该版源码一致，不能混入后续证明。
+    evidence = table(HERE / "evidence.tsv")
+    exercises = table(HERE / "programs.tsv")
     history = table(HERE / "history.tsv")
     paths = catalog.programs(dst)
     require([r["id"] for r in exercises] == list(paths), "程序解说与顺序不符")

@@ -2,6 +2,8 @@
 
 [总仓](../../README.md) · [发布范围](../../docs/publication-scope.md) · [读者如何引用](../../docs/citation.md) · [全部核验步骤](../../docs/verification.md)
 
+本目录的[证据表](evidence.tsv)和[程序表](programs.tsv)对应此版。其中证据表从这一版 ZIP 的 `read/evidence.json` 恢复原始字段，程序表沿用 195ba4a 的清单。工作区[读者索引](../../docs/results.md)随研究推进，新增断言和程序不会回写这一版。
+
 ## 这一版收录什么
 
 档案沿用 *Geometric Algorithms and Complexity: Strong Epsilon-Nets, Navigable Graphs, and Formal Proofs* 的题名。一次更新只准备一份 ZIP。解包后从 `index.html` 进入，可直接读中英文说明、总稿、逐项声明、选读笔记或复算指南。顶层的 `CITATION.cff`、`PROVENANCE.json` 和 `SHA256SUMS` 分别记录引用信息、来源和文件指纹。
@@ -9,7 +11,7 @@
 | 内容 | 校核依据 |
 |---|---|
 | 综合研究稿的 19 章、附录 A–D、图和书目 | 锁定研究快照 `851f2ad`。归档版改动限于扉页、结语中的形状讨论和附录 C、D 的来源指针。对比原稿逐页提取的 19 章文本。 |
-| 中英文证据导读 | [32 项断言](../../docs/evidence.tsv)逐一对应正文标签、声明及有限证书。它们包括上下界、实例和条件推论。页码从本版的交叉引用和 PDF 目录生成。 |
+| 中英文证据导读 | [32 项断言](evidence.tsv)逐一对应正文标签、声明及有限证书。它们包括上下界、实例和条件推论。页码从本版的交叉引用和 PDF 目录生成。 |
 | 原始材料与历史定位 | [首版 442 个编号来源](history.tsv)及[选读交叉引用](crosslinks.tsv)。附录 D 有 160 处引用，共 147 篇笔记，其中 104 篇附离线选读。103 篇沿用首版文字，53 号采用 `851f2ad` 的修订文本。其余给出原路径和散列。 |
 | Lean | 两层工程、总稿增量、论文查询、独立的小规模工程及其[原许可](../../lean/critical/LICENSE)。读者另需 Lean 4.36.0 与清单锁定的依赖。范围见[逐章对照](../../lean/analysis/checks/Transversals.md)。 |
 | 有限计算 | [原始清单](../../paper/geometric-transversals/checks/replay.tsv)的 31 项与 N43。三项文件按原清单使用 LF，其余保留锁定的字节。E19、E20 所需 28 点表单独从源文件中提取。额外辅助文件不计入实际执行的程序数。 |

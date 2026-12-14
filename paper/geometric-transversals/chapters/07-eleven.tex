@@ -2,9 +2,9 @@ For a finite nonempty set $P$ in Euclidean space, a strong net is a subset of $P
 \[
  H(N,r)=\max_{\abs P=N}\tau_r(P),\qquad H_N=H(N,3).
 \]
-The finite upper bound uses a computer-assisted proof. The asymptotic estimates use counting arguments.
+The number $N-H_N$ is the largest number of sites that one can always omit while meeting every ball containing at least three sites. The first change after six sites occurs at eleven.
 
-\claim{\textbf{Three-point traces.} For every $N\ge11$ we have $H_N\le N-4$. Equality holds for $11\le N\le15$. In particular the $N-3$ bound of \cite{CXZ} is never attained beyond ten points. Nevertheless $H_N/N\to1$.}
+\claim{\textbf{Three-point traces.} For $6\le N\le10$ we have $H_N=N-3$. For every $N\ge11$ we have $H_N\le N-4$, with equality for $11\le N\le15$. Nevertheless $H_N/N\to1$ by Theorem~\ref{thm:omissions}.}
 
 \begin{center}
 \begin{tabular}{@{}l*{10}{r}@{}}
@@ -15,7 +15,44 @@ $H_N$ &3&4&5&6&7&\textbf{7}&\textbf{8}&\textbf{9}&\textbf{10}&\textbf{11}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The first five values are from \cite{CXZ}. In particular $H_{10}=7>\floor{20/3}$ already excludes a uniform $\floor{2N/3}$ bound. The question at eleven concerns the different bound $N-3$. One fifteen-site configuration supplies the remaining lower bounds. The file \file{ThresholdExamples.lean} independently verifies the lower bounds for eleven and twelve sites.
+In particular $H_{10}=7>\floor{20/3}$ rules out a uniform $\floor{2N/3}$ bound. We prove the first five entries directly. The upper bound starting at eleven uses the four-dimensional obstruction of Section~\ref{S2}. Section~\ref{S5} gives its kernel verification and a single fifteen-site witness for the last five entries.
+
+\heading{Why three sites can always be omitted}
+Choose any six sites $p_1,\ldots,p_6$. The space of vectors $u\in\R^6$ satisfying
+\[
+             \sum_i u_i=0,\qquad \sum_i u_i p_i=0
+\]
+has dimension at least two. On the unit circle in a two-dimensional subspace, the sets of vectors with at least four positive entries and with at least four negative entries are disjoint and open. They are antipodal images of each other, so by connectedness they cannot cover the circle. Choose $u$ outside both, reversing its sign if needed to make $\sum_i u_i\norm{p_i}^2\ge0$.
+
+Take all sites with $u_i>0$ and add sites with $u_i=0$ to obtain a triple $T$. If an open ball of center $c$ and radius $s$ had trace exactly $T$ on the six sites, then
+\[
+   0>\sum_i u_i\bigl(\norm{p_i-c}^2-s^2\bigr)=\sum_i u_i\norm{p_i}^2\ge0 .
+\]
+The strict inequality uses the positive entries of $u$, of which there is at least one. Thus omitting $T$ from the full sample leaves a net. Any ball missing the retained sites could contain at most two of the omitted ones.
+
+\heading{Ten sites on which no four can be omitted}
+\phantomsection\label{cert:ten-sites}
+Take the following integer sites.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+$(-75,-44,-67)$ & $(44,-69,75)$ & $(4,-3,-16)$ & $(119,57,-44)$ & $(31,15,-14)$\\
+$(-9,14,41)$ & $(15,80,-42)$ & $(-19,-21,-21)$ & $(-5,13,14)$ & $(-59,64,66)$
+\end{tabular}
+\end{center}
+Every four-set contains a triple cut out by an open ball on the full sample. This property passes to every subset of the sites. Consequently any net on any $N$ of these sites, $6\le N\le10$, must select at least $N-3$ of them.
+
+\heading{Checking the triples by affine interpolation}
+For each four-set $B$ solve for the affine function $a_B$ with $a_B(p)=\norm p^2$ on $B$. In this table every system is nonsingular and the signs of $a_B(p)-\norm p^2$ off $B$ are strict. Let $I_B$ be the sites with positive sign. Record every triple $I_B\cup J$ with $J\subseteq B$ and $\abs J=3-\abs{I_B}$. Indeed, an affine perturbation taking values $+1$ on $J$ and $-1$ on $B\setminus J$, multiplied by a sufficiently small positive number, preserves all signs off $B$. Completing the square gives an open ball with the recorded trace.
+
+The $\binom{10}{4}=210$ systems yield $71$ distinct triples. Grouping the four-sets by the number of these triples they contain gives
+\[
+\begin{array}{c|rrrrr}
+  \text{triples contained}&0&1&2&3&4\\ \hline
+  \text{four-sets}&0&53&65&54&38
+\end{array}
+\]
+The zero in the first column proves the covering assertion. The calculation uses integer determinants throughout and can be repeated with \file{checks/verify_small_traces.py}.
 
 \heading{A finite ratio above three}
 Eleven clusters of six integer sites give
@@ -34,7 +71,7 @@ For rational $k\ge1$ let
 For three-dimensional balls $D(k)=F_{\B_3}(1/k)/k$, so $D(k)\sim\ln k$ by Theorem~\ref{thm:profile}. One inequality follows immediately by restricting the sample sizes. For the reverse, write $k=a/b$ in lowest terms and take any $n$-point input at relative threshold $1/k$. Retain one ball per heavy trace with strict signs on every site. Replace each site by $a$ distinct nearby points, preserving all these tests. A formerly heavy ball now contains at least $a\ceil{nb/a}\ge nb$ sites. The new ratio is exactly $an/(bn)=k$. Projecting any transversal to its parent sites gives a transversal on the original input without increasing the cost. Taking the supremum over $n$ proves the identity.
 
 \heading{The role of the scale}
-Writing $k=N/r$, we obtain $H(N,r)=\Theta(\min\{N,k(1+\ln k)\})$ uniformly. For halfspaces in fixed dimension $d\ge4$, we bound the leading coefficient of $\eps^{-1}\ln(1/\eps)$ above by $\floor{d/2}-1$. This excludes the coefficient $d/2$ proposed in \cite[Problem 4]{MV17}. One sample in $\Z^5$ of any prescribed size $n$ attains the optimal order for all thresholds using $O(\log(2n))$ bits per coordinate, addressing \cite[Problem 6]{MV17}. The simultaneous statement for three-dimensional balls remains open. Sections~\ref{S22}--\ref{S23} give a fixed infinite sequence and an atomless law. Sections~\ref{S24}--\ref{S29} show how the entropy of grid masses and the separation of the sites affect the answer.
+Writing $k=N/r$, we obtain $H(N,r)=\Theta(\min\{N,k(1+\ln k)\})$ uniformly. This estimate allows a different sample for each $r$. Theorem~\ref{thm:profile} gives the leading term as $k\to\infty$, while Theorem~\ref{thm:omissions} measures the smaller quantity $N-H(N,r)$ at fixed $r$. For one sample at all thresholds, Theorem~\ref{thm:four} supplies a rational sequence in dimension four. The corresponding question for unrestricted three-dimensional sites remains open.
 
 \section{From balls to four-dimensional cuts}\label{S2}
 
@@ -56,7 +93,7 @@ Suppose a convex configuration has a cuttable triple in every four-set. Call thi
 
 Perturb its separating functional so the vertices have distinct values. The three members have the largest values. Every nonmaximal vertex has a higher neighbor, since the cone of feasible directions is generated by its incident edges. Thus the triple induces at least two edges.
 
-Suppose all three edges exist. If the affine plane of the triple avoids the convex hull of the remaining vertices, orthogonal projection and strict separation expose the triple as a face. Otherwise a point of that hull is an affine combination of the three vertices. At least one coefficient is negative, by strict separation of the triple. Moving negative terms to the other side and normalizing gives a point of a vertex or an edge in the hull of vertices disjoint from that face, a contradiction.
+Suppose all three edges exist. Write $T$ for the triple and $f$ for its separating functional. For each $i\in T$ choose an affine functional $b_i$ that vanishes on the opposite edge and is strictly negative at every other vertex. Then $f+\sum_{i\in T}(f(i)/(-b_i(i)))b_i$ vanishes on $T$ and is strictly negative outside $T$. This exposes the triangle.
 
 \section{Enumerating candidate boundaries}\label{S3}
 
@@ -123,8 +160,20 @@ The link of an edge is a convex polygon, obtained by sectioning the tangent cone
 
 When some vertices remain unnamed, at least one known triple can be extended to a facet by an unnamed vertex, by connectedness of the facet graph. Order known triples by their reversed index lists. Name a vertex extending the first eligible triple. This rule leaves at least one labeling of every configuration. We ran all seven cases both with and without maximizing the face word over rotations, reversals and endpoint swaps. DRAT-trim verified all fourteen proofs. Note 39 gives the formulas and input hashes.
 
+\heading{Kernel verification}
+We formalized the direct proof with the maximal face word. We give two details of the reduction from real coordinates. First let $a,b$ be the endpoints of a maximizing edge, and take $x,y$ with $\{a,b,x,y\}$ a facet. Choose a common sign for $D(u,v,w)=\pm[abuvw]$ so that $D(x,y,u)>0$ on the rest of the link. Fix one such $z$. After $x,y$ list the remaining vertices $u$ by increasing
+\[
+                       \frac{D(x,z,u)}{D(x,y,u)} .
+\]
+The three-term identity shows that $u$ precedes $v$ exactly when $D(x,u,v)>0$. General position rules out ties. For a triple $u,v,w$ in this order after $x$, apply a functional exposing $\{a,b,v\}$ to the cofactor identity on $a,b,x,u,v,w$. Its values at $x,u,w$ are negative. The signs of $D(x,v,w)$ and $D(x,u,v)$ force $D(u,v,w)>0$. This gives the orientation rule without assuming a polygonal realization of an abstract sign table.
+
+Second, the naming step needs only one facet extending a known triple. Fix an unnamed vertex $x$ and a named vertex $y$. Among facets on named vertices, normalize each supporting functional to vanish on its facet and take value $-1$ at $x$. Such facets exist from the initial link. Choose $F$ minimizing the value at $y$ and write $p$ for its functional. If all four neighboring facets use only named vertices, write $p_i$ for the normalized functional across $F\setminus\{i\}$. Then $p_i-p$ vanishes on $\{x\}\cup(F\setminus\{i\})$, is negative at $i$ and nonnegative at $y$. A functional exposing $x$ and vanishing there is a positive linear combination of these four differences, by interpolation on $F\cup\{x\}$. This contradicts its negative value at $y$. We may therefore choose the first eligible triple at every step.
+
+These arguments, the sign exclusions and the two labeling rules yield a Boolean assignment from every hypothetical counterexample. For each $m$ the Lean kernel checks that this assignment satisfies each initial clause used in the refutation. It also checks the derivation of the empty clause from those clauses. Across the seven cases the checked proofs use $516{,}586$ initial clauses and $66{,}434{,}259$ binary resolution steps. CaDiCaL supplies proof hints. The proof of the obstruction uses neither a solver verdict as a hypothesis nor the boundary counts in Section~\ref{S4}.
+
 \heading{One witness for five exact values}
-The following integer points, indexed from zero in row order, suffice.
+\phantomsection\label{cert:fifteen-sites}
+Apply the \hyperref[cert:ten-sites]{same affine interpolation test} to the following integer points, indexed from zero in row order.
 \begin{center}
 \small
 \begin{tabular}{@{}rrrrr@{}}
@@ -133,7 +182,7 @@ $(4,-16,5)$ & $(36,4,27)$ & $(2,7,4)$ & $(-9,10,1)$ & $(5,7,7)$\\
 $(-35,25,-16)$ & $(15,6,12)$ & $(7,-14,-4)$ & $(23,-9,-35)$ & $(8,-5,5)$
 \end{tabular}
 \end{center}
-There are 178 certified triple traces. Every one of the $\binom{15}5=3003$ five-sets contains one. Restricting the same certificates to the first $11,12,13,14$ points retains $62,86,110,142$ triples, respectively, still covering all five-sets. Omitting five points therefore fails. The upper bound gives equality. The triples
+The $\binom{15}4=1365$ systems give 178 distinct certified triple traces. Every one of the $\binom{15}5=3003$ five-sets contains one. Keeping just the triples wholly in the first $11,12,13,14$ points retains $62,86,110,142$ triples, respectively, still covering all five-sets. Omitting five points therefore fails. The upper bound gives equality. The triples
 \[
  (0,2,4),\quad(1,3,6),\quad(5,7,14),\quad(8,9,11),\quad(10,12,13)
 \]
@@ -291,3 +340,37 @@ All weights including the remainder at $O$ are positive since $\lambda\to a/m$. 
  -\norm{u_i}^2+K\frac{\norm{d_j}^2-\norm{d_k}^2}{j-k},\qquad d_l=(1,l+i,l^2+li+i^2).
 \]
 The quotient is at least $2i^3$ for $i>0$ and at least one at zero by expansion. This gives the final obstruction. Note 54 checks the finite cases by integer barycentric identities.
+
+\heading{A second integer realization}
+The following variant proves the whole interval of thresholds with a quadratic form of rank one as the starting point. It also gives a single calculation for both obstructions above. Keep the same $p_{i,a}$ and $K$, and take the integer sites
+\[
+               L^2(x,Ty,z),\qquad (x,y,z)=p_{i,a},
+               \qquad \delta=1/L,\quad \eta=1/T.
+\]
+First choose $L$ large and then choose $T$ large. A ball test on these sites, divided by $(TL^2)^2$, has the form $Q_\eta+\ell$ with $Q_\eta=y^2+\eta^2(x^2+z^2)$ and $\ell$ affine. Conversely, for $\eta>0$ every such test with a negative value gives a ball by completing squares.
+
+At $\eta=0$, the affine correction to $y^2$ for the pair $i,j$ is
+\[
+ -2ij(i+j)x+(i^2+4ij+j^2)y-2(i+j)z+i^2j^2.
+\]
+On the moment curve the corrected form is $(v-i)^2(v-j)^2$. At $p_{v,a}$ for $v=i,j$ it is exactly $-A_v\delta^2 a^2$ with $A_v=2K(i+j)-4v^2>0$. Thus the same $H^\flat,J^\flat$ of Section~\ref{S8}, with these new $A_v$, realize every pair of omissions. The test $(y-i^2)^2-1/2$ isolates a cluster. All required signs are strict for sufficiently small positive $\delta$.
+
+For the upper bound suppose a ball avoiding the selected endpoints takes $X=p_{i,a}$ and $Y=p_{j,b}$ with $i<j$. As before $0<a<m$. When $j<M-1$ choose $k=j$, so $b>0$. Otherwise take any $k<j$ distinct from $i$. Use $O,U,V$ as above. Put $d=j-i$, $e=k-i$, $s=\delta b$ and define
+\[
+ \beta=(d^2+2ds)/e^2,\qquad \alpha=d+s-e\beta,\qquad
+ \gamma=d^2(d-e)+ds(3d-2e)+Ks^2-K\delta m\alpha .
+\]
+With $C=K\delta^2a(m-a)$, set $A=\gamma a+K\delta a(m-a)\alpha$ and $R=m\gamma+mC-A-mC\beta$. Substitution gives
+\[
+             m\gamma X+mC Y=A U+mC\beta V+R O.
+\]
+All coefficients are positive for small $\delta>0$. For $k<j$, $\gamma\to d^2(d-e)>0$, $A\to a d^2(d-e)$ and $R\to(m-a)d^2(d-e)$. For $k=j$, dividing $\gamma,A,R$ by $s$ gives positive limits $d^2,ad^2,(m-a)d^2$, respectively.
+
+Apply the same signed combination to $Q_0$, left side minus right side. After division by $m\delta^2 a(m-a)$ the result is
+\[
+ \begin{aligned}
+ &K\big((d(2i+d)+2(i+d)s)^2-(d^2+2ds)(2i+e)^2\big)\\
+ &\hspace{22mm}{}-4i^2\big(d^2(d-e)+ds(3d-2e)+Ks^2\big).
+ \end{aligned}
+\]
+For $k<j$ the limit is $d^2(d-e)(K(2i+j+k)-4i^2)>0$. For $k=j$ the expression equals $s(d^2 A_i+4Kd(2i+d)s)>0$. By finiteness we can now fix a single $L$ and preserve every strict sign and every positive difference with one sufficiently large $T$. The affine part cancels identically for every ball, so the positive difference contradicts the prescribed inside and outside signs. The counting argument gives the same optima on this second family. The numerical bit bound in Section~\ref{S7} concerns the original table.

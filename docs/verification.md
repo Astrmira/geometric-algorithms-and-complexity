@@ -14,7 +14,15 @@
 
 ## 核对总稿及其复算记录
 
-总稿工作区的编译命令见[排版说明](../paper/geometric-transversals/README.md)。[复算清单](../paper/geometric-transversals/checks/replay.tsv)锁定当时执行的 31 个程序。N43 是额外列出的一个程序。为避免运行到后续开发版，下列命令在**归档解包后的顶层目录**运行。需要 Python 3.11 或更新版本。E14、E30 另需 C++20 编译器，可在开发者命令行运行，或用环境变量 `CXX` 指定编译器路径。
+总稿工作区的编译命令见[排版说明](../paper/geometric-transversals/README.md)。[复算清单](../paper/geometric-transversals/checks/replay.tsv)锁定当时执行的 31 个程序。N43 是额外列出的程序。N07、N114 和 N135 只属于当前工作区。可在总仓根目录直接复算第 7 章的十点与十五点球迹、两轮 Bernstein 系数和原始归约图。
+
+```powershell
+python -X utf8 -B paper/geometric-transversals/checks/verify_small_traces.py
+python -X utf8 -B paper/geometric-transversals/checks/verify_terminal.py
+python -X utf8 -B paper/geometric-transversals/checks/verify_b1_sat.py
+```
+
+为避免运行到后续开发版，下列命令在**归档解包后的顶层目录**运行。需要 Python 3.11 或更新版本。E14、E30 另需 C++20 编译器，可在开发者命令行运行，或用环境变量 `CXX` 指定编译器路径。
 
 ```powershell
 python -X utf8 -B reproduce.py --hashes
@@ -23,9 +31,13 @@ python -X utf8 -B reproduce.py --run N43 E11
 python -X utf8 -B reproduce.py --run all --jobs 2 --logs ../gac-logs
 ```
 
+工作区总稿附录 D 最后一节另列[后续证书的固定版本](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/36a22b972e96ab72e4144b2390c0296269662dea20df85afb251968dcda649fd/experiments/frontier_followup)。其中的有理数计算与搜索不在历史快照的 32 项内。
+
 第一条只检查清单内的字节和程序版本。最后一条会重放全部 32 项，输出目录要在解包目录外。E14 枚举末行应为 `11 10069 16025965 5414021 657736 0`。排除步骤依赖第 7 章给出的有限化论证。其他用作对照的脚本不计入这 32 项。
 
 ## Lean 4.36.0
+
+总稿的[十一点直接证明](../lean/analysis/checks/Eleven.md)首次构建时需要 Python 和 Lean 工具链内的 CaDiCaL，采用七个分支生成提示。建议先将 `LEAN_NUM_THREADS` 设为 2，按可用内存调整。几何输入和每步归结均由 Lean 内核核验，独立于 E14 的中间计数。
 
 使用工程中的 `lean-toolchain` 和 `lake-manifest.json`。第一次构建需要取得锁定的依赖或使用已有缓存。在总仓或归档根目录执行下列命令。
 
@@ -46,11 +58,13 @@ Pop-Location
 |---|---:|---|
 | [基础层](../lean/checks/Certificates.lean) | 19 | 几何与概率证书 |
 | [分析层](../lean/analysis/checks/Axioms.lean) | 222 | 实数及分析推论 |
-| [总稿增量](../lean/analysis/checks/Transversals.lean) | 5687 | 新增的定理、辅助引理和含证明的构造定义 |
+| [总稿增量](../lean/analysis/checks/Transversals.lean) | 7811 | 新增的定理、辅助引理和含证明的构造定义 |
 | [论文选录](../paper/geometric-transversals/checks/ResearchChecks.lean) | 123 | 单独的交叉核查，与前表存在重叠 |
 | [独立小规模工程](../lean/critical/HuaKongLean.lean) | 2 | 临界球迹和锚定椭圆 |
 
-[check.ps1](../lean/check.ps1) 检查前三项共 5928 次查询。查询次数不能换算成独立定理数或全书形式化百分比。对结论还要核对变量范围、量词次序、问题模型和外部假设。附录 C 与[章节映射表](../lean/analysis/checks/Transversals.md)是这一步的入口。
+[check.ps1](../lean/check.ps1) 检查前三项共 8052 次查询。查询次数不能换算成独立定理数或全书形式化百分比。对结论还要核对变量范围、量词次序、问题模型和外部假设。附录 C 与[章节映射表](../lean/analysis/checks/Transversals.md)是这一步的入口。
+
+第 17 章可从[上确界定理](../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/RecordExtremum.lean)和[加权版](../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/RecordTheorem.lean)回溯。任意有限非空导航实例满足严格上界，取上确界后为弱不等式。三条显式数学前提不计作额外公理，审查时应同时查看 `Euler3`、`Welzl3`、`FourColors` 的定义。独立复算命令为 `python -B -X utf8 paper/geometric-transversals/checks/verify_terminal.py --lean`。
 
 第 16 章可从[主定理与推论的对应表](../lean/analysis/checks/Transversals.md#第-16-章的共同首项)开始。检查 `Navigation16.common` 时要区分预算下界和无预算下界。检查 `Budget16.indexed` 时要展开 `Witness`，确认增加源点后的点数、精度和两项费用属于同一组坐标。核验清单还单列了 `Tower.ledger` 和 `Embedding16.encode` 这两个包含证明的构造定义。
 

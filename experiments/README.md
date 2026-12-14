@@ -2,7 +2,7 @@
 
 [结果表](../docs/results.md) · [核验步骤](../docs/verification.md) · [总稿原始复算清单](../paper/geometric-transversals/checks/replay.tsv) · [原始笔记](../notes/README.md)
 
-每个编号对应一个程序。E01–E31 按总稿清单的行号排列，N43 为额外复算。下列链接打开工作区文件。需要逐字重放时使用归档中的同名文件，尤其留意 E04 的历史版本。
+每个编号对应一个程序。E01–E31 按总稿清单的行号排列。额外复算中，N07 核对第 7 章的十点与十五点见证，N114 直接用附录 B 的数据复算第 17 章的两轮上界，N135 核对第 19 章的公式归约。下列链接打开工作区文件。需要逐字重放时使用归档中的同名文件，尤其留意 E04 的历史版本。
 
 E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用性需读第 7 章。E19 核对含 380 个基础圆盘的早期版本。第 17 章把这些圆盘压到一个，须另查正文及形式声明。N43 的两个精确值不决定同样规模的最坏情形。
 
@@ -40,6 +40,9 @@ E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用
 | <a id="e30"></a>E30 | 三维覆盖的双向和单向盒枚举 | [verify_three_dimensional_cover.cpp](../experiments/verify_three_dimensional_cover.cpp) | [R17U](../docs/results.md#r17u) |
 | <a id="e31"></a>E31 | 二元网格有限深度的关联及候选网 | [verify_grid.py](../publications/strong-epsilon-nets-3d-balls/v2/verify_grid.py) | [R01](../docs/results.md#r01) |
 | <a id="n43"></a>N43 | 补充核查 51 点和 115 点两个样本的局部球、块间球与局部网 | [finite_scales.py](../experiments/three_point_balls/finite_scales.py) | [X43](../docs/results.md#x43) |
+| <a id="n114"></a>N114 | 直接读取附录 B 的两轮帐篷、斜坡和深度权重，对 K=6 至 12 复算全部 Bernstein 系数上界 | [verify_terminal.py](../paper/geometric-transversals/checks/verify_terminal.py) | [R17U](../docs/results.md#r17u) |
+| <a id="n135"></a>N135 | 笔记 135 的原始归约图在源图 K₄ 上的 1,022 个变量划分、256 个抽取的切分与 3,700 个条件最优值 | [verify_b1_sat.py](../paper/geometric-transversals/checks/verify_b1_sat.py) | [R19S](../docs/results.md#r19s) |
+| <a id="n07"></a>N07 | 读取第 7 章十点与十五点坐标，核对球迹覆盖与十五点分划 | [verify_small_traces.py](../paper/geometric-transversals/checks/verify_small_traces.py) | [R07](../docs/results.md#r07) |
 
 ## 其他实验
 

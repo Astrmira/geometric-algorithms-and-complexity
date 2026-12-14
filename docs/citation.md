@@ -8,11 +8,11 @@
 |---|---|---|
 | 研究档案的首个版本 | [10.5281/zenodo.25147506](https://doi.org/10.5281/zenodo.25147506) | 版本 `2026-12-13.63bdad7`，在存档内写出笔记号、文件路径、定理号或节号。 |
 | 整个研究系列 | [10.5281/zenodo.25147505](https://doi.org/10.5281/zenodo.25147505) | 用于整体介绍。重放特定证明时，另给实际版本的 DOI。 |
-| 三维球论文的早期公开稿 | [arXiv:2612.15139v1](https://arxiv.org/abs/2612.15139v1) | 按该版本的题名和节号引用。§7 的三个问题都按原量词解读。 |
+| 总稿中三维球与平面椭圆的结论 | [公开问题与答案](../paper/geometric-transversals/resolutions.tex) · [逐项证明](results.md) | 对数阶见第 1 章，等半径限制见第 2 章，固定轴比区间见第 5 章，三点球迹见第 7 章，精确首项见第 9 章。引用时附上实际使用的总稿版本。 |
 | 三维球独立分仓 | [公开源码与证明](https://github.com/Astrmira/strong-epsilon-nets-3d-balls/tree/a3db4dce48cebe0335e8d1884f340674ec7fb6493125bfa49e523725cc4797b5) | 按分仓实际版本给出提交号和声明名。 |
 | 综合稿与形式证明 | [综合稿目录](../paper/geometric-transversals/README.md) · [Lean 逐章对照](../lean/analysis/checks/Transversals.md) | 找到实际包含该陈述的文件和版本。综合稿来自首版之后，不给综合稿套用首版 DOI。 |
 
-对 115 点例子，可写“Note 43, Theorem 1, second row”，笔记 52 和 `BridgeWitness.fixed_eight` 给出下界，`FiniteScale.one_fifteen` 在同一样本上证明两个最优值及其比。若要引用 $H(N,3)$ 的普遍上界，应改引笔记 39 的枚举及论证。若引用新版 82m+1 的三维导航构造，应定位第 17 章与 `Cluster.integer`，旧版 47 的证书使用不同数量的辅助点。
+对 115 点例子，可写“Note 43, Theorem 1, second row”，笔记 52 和 `BridgeWitness.fixed_eight` 给出下界，`FiniteScale.one_fifteen` 在同一样本上证明两个最优值及其比。若要引用 $H(N,3)$ 的普遍上界，请定位[第 7 章](../paper/geometric-transversals/chapters/07-eleven.tex)。六点仿射相关给出 $N\ge6$ 时的 $N-3$ 上界，十一点障碍给出 $N\ge11$ 时的 $N-4$ 上界。[整数复算](../paper/geometric-transversals/checks/verify_small_traces.py)核对的是达到这两档上界的有限样本。若引用新版 82m+1 的三维导航构造，应定位第 17 章与 `Cluster.integer`，旧版 47 的证书使用不同数量的辅助点。
 
 ## 首版档案
 

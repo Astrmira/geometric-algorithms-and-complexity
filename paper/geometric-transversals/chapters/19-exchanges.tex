@@ -1,0 +1,199 @@
+\section{Joint savings at shared endpoints}\label{sec:joint-savings}
+
+The preceding matching argument precludes two chosen edges at the same site. It is enough to ask whether their joint use fits a minimum local cover. We first exploit this freedom for small subgraphs and then for stars whose centers may spend one extra edge.
+
+\begin{theorem}\label{thm:plane-exchanges}
+For every fixed $\delta>0$ there is a deterministic polynomial-time $(68/43+\delta)$-approximation for minimum-edge undirected strict navigation on Euclidean planar sites, allowing ties. A fixed choice of the parameters below gives factor $19899/12569$.
+\end{theorem}
+
+\begin{proof}
+Use $M,r_v$ as in Section~\ref{sec:27}. Write $R$ for the number of nonmandatory edges of an optimum. Its residual degrees are $d_v=r_v+\sigma_v$ and $\Sigma=\sum_v\sigma_v$. The baseline of independent completions is $M+2R-\Sigma$. A vertex is tight if $\sigma_v=0$. Write $T$ for the graph of optimal residual edges between tight vertices. If $e_{ss}$ counts edges between two nontight vertices, then
+\[
+ |E(T)|=R-5\Sigma+b,\qquad
+ b=\sum_{\sigma_v>0}(4\sigma_v-r_v)+e_{ss}\ge0 .
+\]
+Here $r_v\le4$. Unless $(r_v,\sigma_v)=(4,1)$, a nontight vertex contributes at least $\sigma_v$ to the sum defining $b$. Among the exceptional centers at most $2e_{ss}$ touch another nontight site. Hence there are $G\ge\Sigma-2b$ centers of residual degree five and local minimum four, all five of whose neighbors are tight.
+
+\paragraph{Small odd subgraphs.}
+Fix a rational $4<a\le9/2$. Enumerate odd sets of size $h=2k+1\ge5$ with $4k+2>ak$, and all graphs of nonmandatory pairs on them of degree at most four and size $e>4k$. Keep a graph if at every site its incident edges extend to a local completion of size $r_v$. The sizes are bounded in terms of $a$ and this test needs only enumeration up to degree four. Pack a maximal vertex-disjoint family, covering $B$ sites, and run the matching algorithm on the remaining vertices. Complete locally subject to these choices. Relative to baseline each prescribed edge saves one. Since a maximum matching in $T$ loses at most $B$ edges, and each chosen block has $e-h\ge2k\ge4h/5$, this saves at least $\nu(T)+4B/5$.
+
+Choose a Tutte--Berge set $X$ so that $\nu(T)=|X|+\sum_C\lfloor |C|/2\rfloor$, over components of $T-X$. At most $4|X|$ edges touch $X$. A component of order $2k$ has at most $4k$ edges. One of order $2k+1$ has at most $4k+2$. If it has more than $ak$ edges, then $k\ge2$ by simplicity. Its own edges meet the extension test by tightness, so the component intersects the chosen packing by maximality. There are at most $B$ such components. Therefore $|E(T)|\le a\nu(T)+2B$, and the saving is at least $|E(T)|/a$.
+
+\paragraph{Stars.}
+Enumerate five-edge stars covering their center's residual demands, with $r_v=4$ at that center. Use nonmandatory edges. Require distinct centers, no center occurring as a leaf, and at every leaf a minimum local completion containing all its prescribed arms. This is hereditary under deleting stars. A family of $K$ stars saves $5K-K=4K$, since the centers together pay $K$ extra incidences. In particular the $G$ stars from the optimum are jointly admissible.
+
+Fix $t\ge3$. Repeatedly remove at most $t$ stars and insert one more than the number removed, whenever the resulting family is admissible. Include insertions with no removals. Each iteration increases cardinality and uses polynomial enumeration for fixed $t$. Compare the final $K$ stars to the $G$ witnesses by literal vertex intersection, counting a common star as meeting itself. Any witnesses meeting only removed stars can replace them together. Each chosen star meets at most 24 witnesses since each of its six sites lies in at most four witnesses. Every witness meets a chosen star, and at most one witness meets just a given chosen star. Call such a witness private. Let $P$ be the number of choices with a private witness, $L=K-P$, and $Q$ the number of witnesses meeting exactly two choices. Counting intersections gives
+\[
+             24K\ge 2G-P,\qquad 24K\ge3G-2P-Q .
+\]
+
+View the $Q$ witnesses as edges of a multigraph. Call choices with a private witness high and the others low. Two high vertices cannot be adjacent, since they and their edge would give a two-for-three exchange. Each low vertex has at most one edge to a high vertex, counting multiplicities. Two to a common high vertex give a two-for-three exchange, and two to different high vertices give a three-for-four exchange.
+
+Mark the low vertices with a high neighbor. In the graph induced by the low vertices, a path of length $\ell\le t-3$ between distinct marks is impossible. Remove its $\ell+1$ vertices and their one or two attached high vertices. Insert the path witnesses, the two attachments and the private witnesses of the removed high vertices. This gains one. Thus balls of radius $j=\lfloor(t-3)/2\rfloor$ around marks are disjoint. In a component of size $u\ge j+1$ there are at most $u/(j+1)$ marks. The degree sum gives at most $12u$ internal edges plus half the mark count when attachments are included. A smaller unmarked component has at most $12u$ edges. A smaller marked component has just one mark. Removing it in full together with the attached high vertex shows by exchange optimality that it has at most $u$ edges including its attachment. Summing gives
+\[
+ Q\le(12+1/(2j+2))L,\qquad
+ G\le\min\left\{\frac{25K-L}{2},\frac{26K+(10+1/(2j+2))L}{3}\right\}.
+\]
+The two affine bounds intersect at $L/K=23(j+1)/(23(j+1)+1)$ when $K>0$. Hence $G\le4H K$ for $H=3+1/(8(23(j+1)+1))$, also when $K=0$.
+
+\paragraph{Combining the choices.}
+If $R=0$ the baseline suffices. Otherwise set $x=\Sigma/R$, $y=b/R$ and let $z$ be $\Sigma$ plus the larger saving, divided by $R$. We have
+\[
+ az\ge1-(5-a)x+y,\qquad Hz\ge(H+1)x-2y .
+\]
+Multiply respectively by $H+1$ and $5-a$ and add. The coefficient of $y$ on the right is $H+2a-9>0$, so $z\ge z_0=(H+1)/(5H+a)$. The cost is at most $M+(2-z_0)R$. With $M\ge n/2$ and the alternative of at most $3n-6$ planar edges for $n\ge3$, the ratio is at most $6(2-z_0)/(7-z_0)$ by intersecting the bounds as functions of $\OPT/n$. The cases $n\le2$ are immediate. Taking $t=3$, $a=17/4$ gives the stated rational factor. For an explicit choice given $\delta>0$, take an integer $r>1/\delta$, set $t=2r+1$ and $a=4+1/(4r)$. Then $j=r-1$ and the ratio is
+\[
+ \frac{6(9H+2a-1)}{34H+7a-1}\le \frac{68}{43}+\frac1r .
+\]
+Indeed the difference from $68/43$ is $(10(H-3)+40(a-4))/(43(34H+7a-1))$. Its numerator is at most $11/r$ and its denominator exceeds $11$.
+\end{proof}
+
+\subsection{A second proof by removing private witnesses}\label{sec:exchange-witnesses}
+
+There is a common local search argument for both kinds of savings. It gives the same factors in Theorem~\ref{thm:plane-exchanges}, with larger fixed search radii. We give this version because it also yields a finite construction whose proof can be checked directly on the sets of edges.
+
+Consider a family of admissible collections of objects with nonempty sets of sites. Assume that subcollections are admissible and two collections on disjoint sets of sites may be joined. Suppose each object has at most $a$ sites and each site occurs in at most $b$ objects of an admissible collection. Put $d=ab\ge2$, and define
+\[
+ t_j=2(d+1)^j,\qquad q_0=1,\qquad q_{j+1}=(d-1)q_j+1.
+\]
+Starting at the empty collection, repeatedly delete at most $t_j$ objects and insert at most $t_j$ objects whenever this gives a strictly larger admissible collection. At termination, for any admissible comparison collection of size $G$, the output size $K$ satisfies
+\begin{equation}\label{eq:exchange-peel}
+                  q_j(2G-dK)\le K .
+\end{equation}
+
+To prove this, use a bipartite graph of intersections, with the choices on the left and the comparison objects on the right. Both degrees are at most $d$. Every set of at most $t_j$ right vertices has at least as many left neighbors, since otherwise removing just these neighbors permits a gain. This also applies to objects present on both sides, as each meets its own copy. We prove~\eqref{eq:exchange-peel} for any such graph. The $p$ right vertices of degree one have distinct neighbors by the two-vertex test. There are no isolated right vertices, so $2G-dK\le p\le K$. This gives the initial case.
+
+For the step from $j$ to $j+1$, remove the $p$ private witnesses and their $p$ neighbors. The smaller graph still passes the test up to $t_j$. Indeed, to a set of $s\le t_j$ remaining witnesses add back just the private witnesses whose neighbors it met. There are at most $ds$ of these. The old test applies and the restored neighbors cancel against the added witnesses. Write $E=2G-dK$. Induction now gives
+\[
+              q_j(E+(d-2)p)\le K-p.
+\]
+Using $p\ge E$ gives~\eqref{eq:exchange-peel}. At fixed $j$ the enumeration is polynomial. For a pool of $N$ objects, at most $(N+1)^{2t_j}$ pairs of short lists suffice per iteration, and there are at most $N$ increases. A fixed ordering resolves choices.
+
+For stars, take $a=6$, $b=4$ and $j=r\ge1$. The inequality $q_r\ge23r+1$ gives $G\le4H K$ with $H=3+1/(8(23r+1))$. All stars can be listed by a center and five incident edges.
+
+For the other saving put $m=16r$. Call a graph feasible here if every prescribed row extends to a minimum local completion. Use the same search, allowing up to $m$ deletions and $m$ insertions of edges, to find a feasible graph $B$ satisfying
+\[
+             m|V(B)|\le(m+1)|B|
+\]
+with no improving move preserving both conditions. Here and below a graph used as a set denotes its edges and $V(B)$ comprises just their endpoints. Every nonempty subgraph $A$ of $T$ avoiding $V(B)$ with $|A|\le m$ must satisfy the strict reverse inequality. Otherwise appending $A$ is an improving move.
+
+Consequently every nonempty subgraph remaining in $T$ away from $V(B)$ has a leaf. To see this, start with one of its edges and append unused edges meeting the current vertices. After $i$ edges there are at most $i+1$ vertices. Reaching $m$ would violate the strict inequality. At a stop all edges incident to these vertices are present, so minimum degree at least two would also violate it. Repeatedly take a leaf edge and delete all edges at its opposite endpoint. Each step removes at most four edges and the chosen edges form a matching.
+
+On the sites outside $V(B)$ run the object search on matchings of individually feasible edges, taking $d=2$ and $j=m$. If $W$ edges are returned, the comparison matching just constructed has size at most $(1+1/m)W$ by~\eqref{eq:exchange-peel}. At most $4|V(B)|$ edges of $T$ met $B$. Hence
+\[
+             |T|\le 4(1+1/m)(|B|+W).
+\]
+Installing the two disjoint choices together saves $|B|+W$ edges. The two estimates give precisely $a=4+1/(4r)$ and $H$ in the preceding cost calculation. In particular $r=1$ gives the same fixed factor.
+
+\section{Choosing centers in the hyperbolic plane}\label{sec:degree-split}
+
+\begin{theorem}\label{thm:degree-split}
+For rational Poincar\'e disk sites a deterministic polynomial-time approximation for undirected strict navigation has factor
+\[
+       \frac{12}{7+3a/(9+2a)},\qquad a=1-e^{-1}.
+\]
+\end{theorem}
+\begin{proof}
+Assume $n\ge3$ and keep $M,R,r_v,d_v,\Sigma$ from the preceding proof, now without a bound on $r_v$. In Klein target coordinates $k$, comparing sites $p$ amounts to comparing the affine forms $(1+\|p\|^2-2p\cdot k)/(1-\|p\|^2)$. Hence minimum-weight local completions can be computed by the planar halfplane algorithm of Har-Peled and Lee~\cite{HL12}. For finite rational tests, shift each strict boundary inward by less than the least positive slack, preserving the exclusion of ties. General position, if needed, can be obtained within this margin by avoiding the finitely many previous parallelisms and pair intersections on a polynomial-size rational grid. Forcing one candidate amounts to deleting its covered demands and accounting for its cost separately.
+
+Let $D$ be the saving of the best constructed graph against $2\OPT-M$. Independent local completion gives $D\ge\Sigma$. Fix a set $C$ of centers, calling the other sites sinks. An edge from a center to a sink can claim that sink if the edge belongs to some minimum local completion there. Each claimed sink uses one claiming edge and spends at most $r_v-1$ further edges. Write $\Sigma_C=\sum_{v\in C}\sigma_v$ and $\beta=1-(1-1/n)^n>a$. If the optimum claims $c$ distinct sinks under this rule, we can attain
+\begin{equation}\label{eq:center-gain}
+                    D\ge\Sigma+\beta c-\Sigma_C .
+\end{equation}
+
+Indeed, choose a distribution over residual covers $A$ for each center $u$. Maximize $\beta\sum_v y_v-\sum_u\mathbb E(|A|-r_u)$ where each sink variable $0\le y_v\le1$ is bounded by the sum of its claim probabilities. For separation in the dual, the claim prices $q_v$ may be restricted to $[0,\beta]$ since the remaining price on $y_v\le1$ is $(\beta-q_v)_+$. A center's constraint asks for a cover minimizing $|A|-\sum_{v\text{ claimed by }A}q_v$. This is exactly the weighted oracle above with costs $1-q_v$ on eligible edges and one otherwise. Rational separation and primal recovery~\cite{GLS} give optimal distributions of polynomial support. The data have polynomial bit length, including the rational $\beta$. Round the centers independently. If the individual probabilities of claiming $v$ are $p_u$, pad them with zeros to length $n$. The arithmetic-geometric mean inequality and concavity on $[0,1]$ give
+\[
+   1-\prod_u(1-p_u)\ge1-(1-\textstyle\sum_u p_u/n)^n
+                      \ge\beta\min(1,\textstyle\sum_u p_u).
+\]
+Conditional expectations derandomize the choice using the remaining products. The optimum's incident covers at centers are feasible integral distributions, proving \eqref{eq:center-gain}.
+
+Call tight sites with $r_v=1$ low and those with $r_v\ge2$ high, with counts $L,H$. When $M<n-1$, the mandatory graph has at least $n-M$ components and every component touches an optimum residual edge by connectivity. Thus $L+H+\Sigma\ge n-M$. Use the following three center or matching choices.
+\begin{enumerate}
+\item Enumerate binary affine functions on distinct $\lceil\log_2 n\rceil$-bit indices to select centers. Any three augmented indices $(1,i)$ are linearly independent over $\F_2$, giving three-wise independence. A low tight sink with its optimal neighbor a center occurs with probability $1/4$. For a high tight site use two optimal neighbors, obtaining probability $3/8$ of being a sink with a center among them. Averaging gives $D\ge\Sigma/2+\beta L/4+3\beta H/8$.
+\item Match mutually eligible pairs on sites with $r_v=1$ and complete locally. The $k$ optimum residual edges between low tight sites form a matching, so $D\ge\Sigma+k$.
+\item Take $C=\{v:r_v\ge2\}$. Low tight sites outside the $2k$ paired sites point either to $C$ or to nontight sites with $r_v\le1$. The latter have $d_v\le2\sigma_v$. Thus $c\ge L-2k-2(\Sigma-\Sigma_C)$, giving $D\ge(1-2\beta)\Sigma+\beta(L-2k)$ since $2\beta\ge1$.
+\end{enumerate}
+Mix the last two bounds in proportions $2\beta:1$, obtaining $D\ge(\Sigma+\beta L)/(1+2\beta)$. Give the first bound weight $8/(9+2\beta)$ and this mixture the rest. Both tight counts now have coefficient $\gamma=3\beta/(9+2\beta)$, and the slack coefficient is at least $\gamma$. It follows that $M+D\ge(1+\gamma)n/2$ since $M\ge n/2$. For $M\ge n-1$ this follows from $n-1\ge2n/3$ alone. Compare $2\OPT-(1+\gamma)n/2$ to the planar Voronoi bound $3n-6$ of Theorem~\ref{thm:12-7-approx}. The ratio is bounded by $12/(7+\gamma)$, which gives the result.
+\end{proof}
+
+\section{A direct five-thirds bound}\label{sec:disk-direct}
+
+The low--low pairs in the preceding argument also constrain the mandatory part of the graph. A pair whose endpoints have no other residual incidence must use a mandatory edge to make progress toward any outside target. Accounting for those edges allows a simpler choice of centers and a stronger bound.
+
+\begin{theorem}\label{thm:disk-direct}
+For distinct sites in the Poincar\'e disk, with arbitrary distance ties, there is an algorithm for undirected strict navigation returning a graph $G$ with
+\[
+                         3|G|\le 5\OPT .
+\]
+On rational input the algorithm is deterministic and runs in polynomial time. The same comparison holds whenever the rankings at the targets are given by affine scores on a common plane and every target strictly prefers its own site.
+\end{theorem}
+
+Here $|G|$ counts edges. The affine model assigns a point $x_t$ to each target and a function $f_v$ to each site. A step from $v$ to $u$ improves toward $t$ exactly when $f_u(x_t)>f_v(x_t)$. In the disk use Klein targets and the negative Lorentz comparison forms from Section~\ref{sec:degree-split}. Their coefficients and evaluation points are rational for rational disk sites.
+
+\begin{proof}
+Use the $M$ forced pairs defined by the best other sites at each target, retaining all ties. If $n\le2$ these suffice. For $n\ge3$, $2M\ge n$. We also have the branch of cost at most $3n$ given by neighboring two-dimensional cells of the upper envelope. Here the strict maximum at each site ensures that all cells have interior. For progress from a site toward a target, perturb the segment between their evaluation points to cross an edge of the first cell away from vertices. A competitor tied at the exit is strictly below the first function at the start. On the unperturbed segment any exit before the target gives a strict improvement there by affinity. In a limiting vertex exit take a subsequence with the same first edge. The limit exit still precedes the target because the target has a strict winner. The corresponding cells share an edge of positive length. This graph is planar and its adjacencies can also be tested by restricting strict linear inequalities to pairwise equality lines.
+
+Fix a comparison graph and let $S$ be its nonmandatory edges, $R=|S|$. As before, write $r_v$ for a minimum additional row size, $d_v=r_v+\sigma_v$ for the degree in $S$, and $\Sigma=\sum_v\sigma_v$. Low and high refer to tight sites with $r_v=1$ and $r_v\ge2$, respectively. Let $L,H$ be their counts and let $k$ be the number of edges of $S$ joining two low sites. These edges are isolated pairs in $S$.
+
+\paragraph{A center update.}
+For a fixed set $C$ of centers, choose a covering residual row $A_u$ at each $u\in C$. It claims a sink $v\notin C$ if $uv\in A_u$ and $uv$ belongs to some minimum additional row at $v$. Let $t_v$ count claims and put $F=\sum_{u\in C}|A_u|$. The integer potential is
+\[
+                 \sum_v V(t_v)-5F,\qquad
+          V(0)=0,\quad V(1)=3,\quad V(j)=4\quad(j\ge2).
+\]
+Start with all available edges at the centers. Improve one row at a time, taking a best response whenever it increases the potential. There are at most $(4+5|U|)n$ increases, where $U$ is the set of nonmandatory pairs. With all other rows held fixed, the possible marginal gains at a sink are $3,1,0$ for zero, one, or more other claims. A best response is a minimum-weight row, with the marginal gain subtracted from cost five on each eligible pair.
+
+Let $g(t)=V(t+1)-V(t)$, and let $\ell(t)=V(t)-V(t-1)$ for $t>0$, with $\ell(0)=0$. If the old and new claim indicators at a sink are $x,y$, the change in value is at least $g(t)y-\ell(t)x$. Compare each row in turn with the corresponding row of $S$. Write $c_v$ for the claim counts under that comparison profile and $F^*=\sum_{u\in C}d_u$. Since no single change improves the potential,
+\[
+       \sum_v g(t_v)c_v+5F\le\sum_v\ell(t_v)t_v+5F^*.
+\]
+For all nonnegative integers $t,c$,
+\[
+       3\mathbf{1}_{c>0}+\ell(t)t
+       \le 5\mathbf{1}_{t>0}+g(t)c ,
+\]
+by the four cases $t=0,1,2$ and $t\ge3$. Thus if $a,c$ count the sinks claimed by the selected and comparison profiles respectively, then $3c+5F\le5a+5F^*$. Each claimed sink now takes one claiming edge within a minimum row. The $a$ edges are distinct because each has just one sink endpoint. The union of all rows has size at most $F+\sum_{v\notin C}r_v-a$.
+
+\paragraph{Two choices of centers.}
+Let $B$ be the smallest residual size returned over the trials, $D=2R-B$ and $\Sigma_C=\sum_{u\in C}\sigma_u$. As $F^*=\sum_{u\in C}r_u+\Sigma_C$, the preceding calculation gives, for each trial,
+\begin{equation}\label{eq:direct-claims}
+                   5D\ge5\Sigma+3c-5\Sigma_C.
+\end{equation}
+First use the binary affine selections of Section~\ref{sec:degree-split}. There are at most $4n+2$ masks including the constant bit. A low site is claimed with probability at least $1/4$, and a high one with probability at least $3/8$, by considering two distinct neighbors. Since $\mathbb{E}\Sigma_C=\Sigma/2$,
+\[
+                   40D\ge20\Sigma+6L+9H.
+\]
+Next take $C=\{v:r_v\ge2\}$. Outside the $2k$ paired endpoints, every low site either is claimed or has a nontight neighbor outside $C$. Such neighbors have degree at most $2\sigma_v$. Substitution of $c\ge L-2k-2(\Sigma-\Sigma_C)$ in~\eqref{eq:direct-claims} gives
+\[
+                  5D\ge -\Sigma+3L-6k.
+\]
+Adding the last two bounds gives $45D\ge19\Sigma+9(L+H)-6k$, and in particular
+\begin{equation}\label{eq:pair-rebate}
+                   5D\ge\Sigma+L+H-k.
+\end{equation}
+
+\paragraph{Paying for the pairs.}
+Suppose $S$ has an endpoint $z$ that is not low. Orient one improving step toward $z$ from each site outside the endpoints of $S$. Also take a step from the better endpoint of each isolated low pair, breaking ties arbitrarily. Every such step is mandatory, since the partner cannot improve the score toward $z$. The edges are distinct. Indeed the starting sites are different, and an edge cannot improve in both directions toward the same target. At most $\Sigma+L+H$ sites are endpoints of $S$, so
+\[
+                        M\ge n-(\Sigma+L+H)+k.
+\]
+Together with~\eqref{eq:pair-rebate} this gives $5D\ge n-M$.
+
+Otherwise $S$ is a matching and $L=2R$. Now $M+R\ge n-1$ by taking one improving step toward a common target from every other site. The first trial bound gives $5D\ge3R/2$. For $R\ge2$ this is at least $R+1$, and for $R=1$ integrality of $D$ gives the same conclusion. For $R=0$, $M\ge n-1$ and $D\ge0$.
+
+In all cases $5(M+D)\ge3n$, using $2M\ge n$ and $n\ge3$. Take the cheaper of the returned graph and the planar branch. Its cost $X$ satisfies
+\[
+              5X+3n\le 10(M+R),\qquad X\le3n .
+\]
+Hence $6X\le10(M+R)$ for every comparison graph.
+
+\paragraph{Minimum-weight rows.}
+We include the finite implementation of the row oracle. Translate the source evaluation point to the origin. Divide each affine score difference by its positive deficit there, so that an improvement is $a_i x+b_i y>1$. Discard targets already served by forced edges. To require a specified set of available pairs, set their prices to zero and append them after solving. With unit prices elsewhere this tests whether they fit in a minimum row.
+
+For a nonempty optimum, guess two of its candidates attaining the least and greatest $b_i$, allowing the same candidate twice. Delete all targets they cover. No remaining target has $x=0$. No other candidate of the optimum covers remaining targets on both sides of that line. Otherwise it strictly beats both extremes at these two targets. A positive combination with first coordinate zero would give a vertical vector on which it strictly beats both, which is impossible. Consequently the optimal comparison sets on the two sides can be charged disjointly.
+
+On either side use the order $y/x$. For each threshold retain the suffix of targets at or above it, including all ties. Also retain the empty suffix. The relative order of two candidates, once fixed at both ends of an interval, persists in between, as their difference divided by $x$ is affine in $y/x$ and the sign of $x$ is fixed. In any cover of a suffix, take a candidate of largest score at the first target. At the first missed target a second candidate strictly beats it. That second candidate beats it at every later target as well. The rest of the cover therefore covers the suffix starting with the first miss. If there is no miss, take the empty suffix.
+
+Start with the empty set and make as many passes as there are candidates. At each pass, consider the empty set and all additions of one candidate to a retained set of the previous pass. For each suffix retain a cheapest proposal that covers it, if one exists. The preceding deletion argument proves by induction that the retained cost is at most that of any cover using at most the current number of candidates. With $N$ candidates and $m$ targets each pass has at most $N(m+1)+1$ proposals. Take the best feasible union over all guesses and include the empty solution when feasible. All prices are bounded integers, and all geometric comparisons on rational disk inputs use rational data of polynomial bit length. A fixed order for breaking ties throughout makes the construction deterministic.
+\end{proof}

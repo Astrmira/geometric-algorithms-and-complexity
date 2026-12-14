@@ -56,6 +56,11 @@ One-way &7&427,976&275,262&7,754&\textbf{0}\\
 \end{center}
 Thus each candidate covers at most six greedy choices.
 
+\heading{An independent certificate by adaptive subdivision}
+For the Lean verification, double the cube coordinates and $s$ together. The condition $x>0$ and the bound $y\le x$ leave four faces to cover, with ties on their common edges allowed. Indeed, for $y\ge0$ the inequality $x+\sqrt3y\le2s$ follows in both cases, including $y=0$ by the one-way estimate above with its positive coefficient $l/\sqrt{4-l^2}$. Cut each face by a binary tree of axis-parallel splits. Use $1.732<\sqrt3<1.733$ for the outward bounds. For each pair of remaining rectangles, include an edge unless one inequality fails on all corner pairs. Testing a rectangle against itself handles repetitions. A tuple of admissible directions would give a clique in this graph.
+
+The mutual case leaves 281 rectangles and the one-way case leaves 291. The graph certificate branches on the presence of a vertex. If present, the remaining clique lies in its neighborhood. If absent, delete it. At a terminal node a proper coloring bounds the size of any remaining clique. This gives upper bounds five and six, respectively. The files \file{BothCover.lean} and \file{OneCover.lean} join these bounds to the continuous input.
+
 \lead{Sharpness} Take $w=(11,18,0)$ and the six points
 \[
              (21,0,0),\quad(10,39,0),\quad(9,7,\pm38),\quad(-22,26,\pm21).
@@ -248,7 +253,7 @@ An open halfspace containing a pair can be shallower than a plane through it. Fo
 \[
                    33/14\le g_1(\R^3)\le 5.59 .
 \]}
-For navigation, invert each candidate $w$ to $w/\norm{w}^2$. The condition for covering $p$ becomes a halfspace test. The greedy directions in Section~\ref{G19} are separated by $60^\circ$, so the three-dimensional kissing number \cite{Musin} gives $K\le12$.
+For navigation, invert each candidate $w$ to $w/\norm{w}^2$. The condition for covering $p$ becomes a halfspace test. The greedy directions in Section~\ref{G19} are separated by $60^\circ$, so the three-dimensional kissing number \cite{Musin} gives $K\le12$. Section~\ref{sec:quadratic-cap} gives a direct certificate of this input using two moments of the excess heights in an antipodal cap.
 
 \heading{Smoothing the fractional solution}
 Suppose $K/W\ge5.59$, so $K\ge6$ since $W\ge1$. Set $k=K-1$, $q=559/(100K)$. Move each boundary inward to make the finite tests strict without changing incidences. Divide the optimal weights by $W$ and spread each probability uniformly over a small ball around its site preserving all tests. This gives an absolutely continuous measure $\mu$. Every set of at most $k$ points from these balls misses a target of mass at least $1/W\ge q$.
@@ -263,7 +268,7 @@ Let $X$ be the mass on the smaller side of the plane spanned by three independen
  P_{t,s}(x)&=\frac{4+T_{m,s-1}(x)+T_{m,s-2}(x)}{2\binom ms}.
  \end{aligned}
 \]
-Then $A_{t,s}=\mathbb E P_{t,s}(X)$. To see this, partition the direction sphere by the top $s$ sites in projection. Every separated subset gives one convex spherical polygon. Its closure has no antipodal pair since the sample spans space. At a vertex three sites tie across the threshold, preceded by $s-1$ or $s-2$ sites. Four tied sites are excluded almost surely. Each vertex is trivalent, so Euler gives $2+V/2$ cells for $V$ vertices. Conditioning on each triple gives the expected $V$ as the expectation of the two $T$ terms, counting both orientations. Exchangeability gives the denominator $\binom ms$.
+Then $A_{t,s}=\mathbb E P_{t,s}(X)$. We use the three-dimensional $k$-set identity \cite[Theorem~3]{AAHSW98}. To see it, partition the direction sphere by the top $s$ sites in projection. Every separated subset gives one convex spherical polygon. Its closure has no antipodal pair since the sample spans space. At a vertex three sites tie across the threshold, preceded by $s-1$ or $s-2$ sites. Four tied sites are excluded almost surely. Each vertex is trivalent, so Euler gives $2+V/2$ cells for $V$ vertices. Conditioning on each triple gives the expected $V$ as the expectation of the two $T$ terms, counting both orientations. Exchangeability gives the denominator $\binom ms$.
 
 \section{Using the interior points of the sample}\label{G28}
 
@@ -288,7 +293,7 @@ Return to the notation in Sections~\ref{G25}--\ref{G26} for an auxiliary sample 
                 +2\sum_{j=0}^r\frac{U_{m,j}}{(j+1)(j+2)}\right).
  \end{aligned}
 \]
-Both have nonnegative expectation. For $U$ this follows from the upper bound in \cite{Welzl} and $\mathbb E e_j=\mathbb E T_{m,j}(X)$. In fact the first $j+1$ ranks contain every site needed to retain the triples at levels at most $j$, since each member of a triple can rank first in the tie. Deleting all sites with $d_p>j$ preserves these triples and their shallow-side counts. At least $2j+4$ sites remain. Rotate a supporting plane around a hull edge until $j$ sites are above a triple, and take also the last $j+1$ sites. Applying \cite{Welzl} to the remaining sites yields
+Both have nonnegative expectation. For $U$ this follows from the upper bound in \cite{Welzl} and $\mathbb E e_j=\mathbb E T_{m,j}(X)$. In fact the first $j+1$ ranks contain every site needed to retain the triples at levels at most $j$, since each member of a triple can rank first in the tie. Deleting all sites with $d_p>j$ preserves these triples and their shallow-side counts. At least $2j+4$ sites remain. Indeed, if a site $x$ is discarded, every open side of every plane through $x$ contains at least $j+1$ retained sites. Tilt the plane to put $x$ first among those tied, preserving all strict comparisons with $x$. The first $j+1$ sites then precede $x$ and are retained. Apply this argument to both directions of the original plane. Choosing the plane through $x$ and two retained sites gives $2(j+1)+2$ distinct retained sites. Applying \cite[Corollary~8(ii)]{Welzl} to the remaining sites yields
 \[
          (j+1)(j+2)(m-v_j)\le M_{m,j}-E_j .
 \]
@@ -330,7 +335,7 @@ This proves the halfspace statement and hence the navigation bound. Sections~\re
 
 \section{Fixing a positive sample point}\label{G30}
 
-We strengthen the estimate in Section~\ref{G27} by relating the probabilities for different positive sample sizes. The following intermediate estimate develops the measure used for the $4.90$ bound in Section~\ref{sec:record}.
+We strengthen the estimate in Section~\ref{G27} by relating the probabilities for different positive sample sizes. The following intermediate estimate develops the measure used for the two successive bounds $4.90$ and $4.88$ in Section~\ref{sec:record}.
 
 \claim{For every finite feasible unit-cost instance of hitting open halfspaces in $\R^3$ with $1\le K\le12$, one has $K/W<5.30$. Consequently
 \[

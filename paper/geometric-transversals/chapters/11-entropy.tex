@@ -45,66 +45,73 @@ Even when such a ball cuts many cells, only a thin part of each larger cube is r
 
 \section{Counting cells near missed balls}\label{S25}
 
-Level $j=0,\ldots,h$ uses cubes $Q$ of side $s_j=2^j b$. Set $A=16d$. Class zero has $R<2Ab$, class $1\le j<h$ has $A s_j\le R<2As_j$ and class $h$ has $R\ge A$ when $h\ge1$. If $h=0$ use only class zero. A class $j$ ball meets at most $B_d=(4A+3)^d$ cubes of its level, including the top case with just one cube.
+We first treat a finite weighted sample and require the net to meet every closed ball of mass at least $1/(2r)$. We keep the grid for $r$. The factor two will let us include both boundary conventions for arbitrary measures.
 
-In a level $j$ cube $Q$, let $U_Q$ be the union of the fine cells containing a support point in some missed ball of class $j$. At level zero simply take $U_Q=Q$. Then
+Measure lengths in fine cell widths, so a level $j$ cube has side $L=2^j$, for $0\le j\le h$. Assign a ball of radius $R$ to the first level with $R^2\le16dL^2$, or to level $h$ if necessary. The ball meets sample points in at most $B_d=(8d+2)^d$ cubes at that level. Indeed the coordinate span is at most $8\sqrt d\,L$ below the last level, so the cube indices can be distinguished by their residues modulo $8d+2$ in every coordinate. There is only one cube at the last level.
+
+For each level cube $Q$ let $U_Q$ consist of the fine cells in $Q$ containing a sample point in some ball of this level missed by the representatives. At level zero allow the whole cube. In units of fine cells we have
 \[
-                         |U_Q|\le C_d 2^{-j}|Q| ,                   \tag{S9}
+             |U_Q|L\le C_d L^d,\qquad C_d=2d(4d+1).                 \tag{S9}
 \]
-where bars denote volume.
 
 \heading{One column in one signed coordinate direction}
-For $j\ge1$ choose a witness $x$ and a missed ball for each relevant cell. Set $a=\norm{x-c}\ge R/2$ by (S8) and $u=(c-x)/a$. Take a signed coordinate vector $e$ with $u\cdot e\ge1/\sqrt d$. Fix the fine cell indices transverse to $e$. If a support point $y$ in this column in $Q$ were ahead by $t=(y-x)\cdot e\ge4db$, the vector $v=y-x$ would satisfy
-\[
- \norm{v-te}\le\delta,\quad \norm v\le2t,\quad
- \norm v\le\sqrt d\,s_j\le R/(16\sqrt d).
-\]
-Consequently $\norm v^2/(2a)\le t/(8\sqrt d)$ and
-\[
- \norm{y-c}\le a-u\cdot v+\norm v^2/(2a)
-          \le a-7t/(8\sqrt d)+\delta<R-\delta .
-\]
-This violates (S8). Thus at most $4d+2$ cells per column use $e$. There are $2d$ directions with $2^{(d-1)j}$ columns each, proving (S9).
+Suppose $j>0$. Choose a witness $x$ and a missed ball of center $c$ separately for each relevant cell. Write $M=\max_i |c_i-x_i|$ and direct an axis of maximum displacement towards $c$. We have $M\ge L$. Otherwise the representative of the cell of $x$ has squared distance at most $d(L+1)^2\le4dL^2<R^2$ from $c$, by minimality of the level.
+
+Keep the transverse cell indices fixed. If two cells with the same directed axis are separated by at least $4d+1$ grid steps along it, take the witness $x$ in the first and the representative $y$ in the second, ordered in that direction. The longitudinal displacement $t$ satisfies $4d\le t\le L\le M$. The change in squared distance along the axis is $t^2-2Mt\le-4dM$. Each other coordinate contributes at most $2M+1\le3M$. This places $y$ strictly closer to $c$ than $x$, a contradiction. The directed axis, transverse indices and longitudinal index modulo $4d+1$ therefore identify the cell. Counting these descriptions proves (S9).
 
 \heading{A power moment over the fine grid}
-Let $\eta=\eps/B_d$, $a_Q=\mu(U_Q)/\eta$, and $M_i=\max(\{1\}\cup\{a_Q:i\subseteq U_Q\})$ for each fine cell $i$. With $\beta=1/(2d)$ and $n_j=N2^{-dj}$, concavity and $\sum_{Q\text{ at }j}a_Q\le1/\eta$ give
+Let $\eta=1/(2B_d r)$, $a_Q=\mu(U_Q)/\eta$, and $M_i=\max(\{1\}\cup\{a_Q:i\subseteq U_Q\})$ for each fine cell $i$. Set $\beta=\ln(3/2)/(d\ln 2)$. Since $u^\beta\le1+u$ for $u\ge0$,
 \[
- \frac1N\sum_i M_i^\beta
- \le 1+\sum_Q |U_Q|a_Q^\beta
- \le 1+C_d\sum_{j=0}^h 2^{-j}(\eta n_j)^{-\beta}=O_d(1).
+ a_Q^\beta\le (3/2)^j(1+a_Q/L^d).
 \]
-The last step uses $N\eps\ge1$ and sums a geometric series in $2^{-j/2}$.
+The sets $U_Q$ are disjoint within a level, so $\sum_{Q\text{ at }j}a_Q\le1/\eta$. Consequently
+\[
+  \sum_i M_i^\beta
+  \le N+\sum_Q |U_Q|a_Q^\beta
+  \le N+C_d\sum_{j=0}^h(3/4)^j(N+1/\eta)=O_d(N).
+\]
+The last inequality uses $r\le N$.
 
 \section{A shared sample and local repairs}\label{S26}
 
-A heavy missed ball has at least $\eta$ mass in one level cube and that mass belongs to $U_Q$. We must solve the local task for each $a_Q\ge1$. Give cell $i$ weight $w_i=1+\ln M_i$ and put $W=\sum_i p_i w_i$. By concavity of the logarithm and the preceding section,
+A heavy missed ball has at least $\eta$ mass in one level cube and this mass belongs to $U_Q$. The task of $Q$ is to hit all traces with at least $\eta$ mass in $U_Q$. Only $a_Q\ge1$ can give a nonempty task. Give cell $i$ weight $w_i=1+\ln M_i$ and put $W=\sum_i p_i w_i$. Concavity of the logarithm gives
 \[
- \beta\sum_i p_i\ln M_i-D_\eps(\mu)
-    =\sum_{p_i>0}p_i\ln\frac{M_i^\beta}{Np_i}
-       \le\ln\left(\frac1N\sum_i M_i^\beta\right)=O_d(1).
+  \beta\sum_i p_i\ln M_i-D_\eps(\mu)
+     =\sum_{p_i>0}p_i\ln\frac{M_i^\beta}{Np_i}
+        \le\ln\left(\frac1N\sum_i M_i^\beta\right)=O_d(1).
 \]
 Thus $W=O_d(1+D_\eps(\mu))$.
 
 \heading{A local sampling estimate}
-For $a\ge1$, take $m=\ceil{Ca(1+\ln a)}$ independent points from any probability in $\R^d$. For $C$ large depending only on $d$, the chance of missing a ball of mass at least $1/a$ is at most $1/(4a^2)$. One can test just the countable rational balls at threshold $1/(2a)$, approximating an open ball from within.
-
-For completeness, if the first sample fails, take the first rational witness. A fresh sample of the same size contains at least $m/(4a)$ points of the witness with probability at least $1/2$. After a random split of the combined sample, a given trace of that size lies entirely in the second part with probability at most $2^{-m/(4a)}$. Lifting to the paraboloid bounds the number of traces by $(2m+1)^{d+2}$. The usual double sampling argument \cite{MV17} gives the stated estimate by taking $C$ large.
+Put $a=a_Q\ge1$ and write $\nu$ for the probability conditioned on $U_Q$. Each trace in this task has $\nu$-mass at least $1/a$. For $b=\lceil C a(1+\ln a)\rceil$ independent draws from $\nu$, the failure probability is at most $1/(4a^2)$, with $C$ depending only on $d$. This follows by double sampling~\cite{MV17}. On failure fix a missed trace. An independent second sample of the same size hits it at least $b/(2a)$ times with probability at least $1/2$ by the binomial lower tail. On the combined sample, a specified trace of that size lies entirely in the second part with probability at most $2^{-b/(2a)}$ under a random split. The paraboloid lift bounds the number of traces by $(2b+1)^{d+2}$, which gives the claim for sufficiently large $C$.
 
 \heading{Charge a sample point only once}
-Draw $\ceil{4CW/\eta}$ independent points with density $w_i/W$ relative to $\mu$. For the analysis of a task $Q$, retain points in $U_Q$ independently with probability $(1+\ln a_Q)/w_i\le1$. Conditional on the number retained these are independent samples from $\mu$ conditioned on $U_Q$. Their expected number is at least $4Ca_Q(1+\ln a_Q)$.
+Give the global sampling law $\lambda$ density $w_i/W$ relative to $\mu$ in cell $i$. For each fixed task it dominates $c\nu$, where $c=\eta a(1+\ln a)/W$. Thus a global draw can be made by taking a local draw with probability $c$ and otherwise drawing from the remaining part of the law. This representation is used separately for each task.
 
-The binomial lower tail together with the local estimate bounds the failure probability by
+Take $m=\lceil16CW/\eta\rceil$ global draws. For this task the number $Z$ of local draws has binomial law with mean $mc$. The probability of having fewer than $b$ is at most
 \[
-                 e^{-Ca_Q(1+\ln a_Q)/2}+1/(4a_Q^2)
-                       \le1/(2a_Q^2).
+      e^b\mathbb E e^{-Z}=e^b(1-c+ce^{-1})^m
+           \le e^{b-mc/2}\le 1/(4a^2).
 \]
-The original sample contains every retained point. A failed task needs at most $\ceil{Ca_Q(1+\ln a_Q)}$ additional points by the same local estimate, so each task costs $O_d(1)$ in expected repairs. There are at most $N/(1-2^{-d})$ tasks. Including the representatives, the total expected size is $O_d(N+W/\eta)$, proving the upper bound.
+With $b$ local draws available the previous estimate applies. Thus a task fails with probability at most $1/(2a^2)$ and can always be repaired with at most $b$ sites. Its expected repair cost is $O_d(1)$. Summing over at most $2N$ cubes, including all levels, and adding the initial representatives gives total expected size $O_d(N+W/\eta)$.
+
+\heading{Arbitrary measures and both boundary conventions}
+For any finite family of closed balls of mass at least $1/(2r)$, partition the support by the fine grid and the membership patterns in these balls. Replace each nonempty piece by one of its points with the mass of that piece. This preserves both the grid entropy and all the tested masses. The finite bound applies with the same constant to every finite family.
+
+The support is compact. Use tuples of the permitted length, repeating points when needed. The condition that a tuple hits one closed ball is closed. The finite intersection property now gives a tuple for all heavy closed balls. Every open ball of mass at least $1/r$ contains a smaller concentric closed ball of mass at least $1/(2r)$ by continuity from below. This proves the upper bound.
 
 \section{Sharpness and absolute continuity}\label{S27}
 
-For a given entropy budget $0\le D\le\ln N$, use $q=\ceil{Ne^{-D}}$ fine cells with equal mass. This has relative entropy $\ln(N/q)\le D$. Set $K=r/q$, so $K\ge e^D/2^{d+1}$. For $D\ge2(d+3)\ln2$, we have $K\ge4$ and $\ln K\ge D/2$. In each chosen cell put an identical scaled copy of the finite three-dimensional sample for inverse threshold $K$ from Chapter~\ref{ch:unit}. All its witness balls fit inside the cell. In higher dimension extend sites and centers by zeros before placing the copies.
+For a budget $2d+3\le D\le\ln N$ take $q=\ceil{Ne^{-D}}$ fine cells with equal mass. Their relative entropy is $\ln(N/q)\le D$. Since $q\le2Ne^{-D}$ and $N\le2^dr$, the local inverse threshold $K=r/q$ satisfies
+\[
+             \ln K\ge D-(d+1)\ln 2\ge(1+D)/2 .
+\]
+In each chosen cell put a scaled copy of the finite three-dimensional sample from Chapter~\ref{ch:unit} at inverse threshold $K$. In higher dimensions append zeros to the sites and centers. The finite sites and witness balls may all be placed in the interior of a cell by a common similarity. A local test of mass greater than $1/K$ has total mass greater than $1/r$. The $q$ copies therefore require at least $(qK/9)\log_2 K\ge r(1+D)/18$ sites.
 
-Each local test has mass at least $1/(qK)=\eps$. Disjoint cells require disjoint sets of choices, giving at least $(qK/8)\log_2 K=\Omega_d(rD)$ points. For bounded $D$ take the centers of all the fine cells, of relative entropy zero. A ball of radius $\sqrt d\,b$ around the center of a two-by-two block in all axes contains its $2^d$ sites, enough for mass $\eps$. Spacing such blocks every $\ceil{4\sqrt d}$ cells gives $\Omega_d(N)$ disjoint heavy balls. If $N=1$ use one ball.
+For smaller budgets use one site per fine cell. When $h\ge1$, partition the grid into blocks of two cells per coordinate. Place each site inside its cell within coordinate distance $1/(4d)$ of the common corner of its block, in units of fine cell width. The open unit ball around this corner contains exactly the $2^d$ sites of the block. It has mass at least $1/r$. This zero-entropy example requires $N/2^d$ sites. For $h=0$ use the single cell center. In all cases finite uniform samples give the lower bound
+\[
+               \frac{r(1+D)}{18+2^d(2d+4)}.
+\]
 
 \heading{A fixed density}
 For a probability density $f$ on the cube, convexity of $x\ln x$ gives $D_\eps(\mu)\le\int f\ln f$. Thus finite entropy gives a linear bound. More generally, for any fixed absolutely continuous probability, even on unbounded support,
