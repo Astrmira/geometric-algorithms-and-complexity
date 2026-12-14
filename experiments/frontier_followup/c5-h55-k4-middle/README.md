@@ -1,0 +1,13 @@
+# H55 four-clique: at most seven doubles; 17 or 18 contacts
+
+Use the conventions and outer exclusions of the H55 four-clique attachment spectrum theorem. For a four-clique C on sixteen sites, u exterior sites have fewer than two contacts and z have no contact at all. All remaining profiles have u=4,5,6,7 and 0≤z≤7−u. This packet addresses exactly the profiles in RESULTS.txt; the first two columns are u,z.
+
+Write B for the graph induced on the u nondoubles and call the induced graph on C and the 12−u doubles the core. We enumerate label multiplicities on C, admissible double edges, cores, B and individual attachments by the same [H56 four-clique search](../c5-h56-k4/README.md), except that E=25+u+z, clique deficit is at most eight, and every four sites must touch at least 22 edges, by the [H55 linking bound](../c5-h55-linking-cap/README.md). The extra search details follow here.
+
+The full core contains no possible new double-double edge once its mask is chosen. Distinct overlapping labels forbid adjacency, while coincident labels allow adjacency only for multiplicity two. We retain each core at most once under permutations of C and all label-preserving double bijections after permuting C; only actually realized bijections are used. For u≤7, 12−u≥5 and no profile can have zero mixed edges: the upper bound floor(3(12−u)/2)+binom(u,2) on internal exterior edges is below E for each u. The mixed cap is obtained by counting common neighbors of pairs in B, exactly as in the outer exclusion.
+
+Each candidate for an individual nondouble records its optional C neighbor and its set of double neighbors. Cache the compatible choices for another nondouble for each adjacency possibility by testing the induced core-plus-pair. Intersect domains as vertices are assigned and reject empty domains or impossible remaining totals, using that each list is sorted by decreasing number of double neighbors. From three assigned vertices on, test the whole induced chart. The desired numbers of mixed edges and empty C labels are checked exactly. Under an automorphism of B first moving i to j the chosen index at i can be required ≤ the one at j, by taking a lexicographically minimal complete assignment.
+
+After the previous exclusion u≥4 and u+z≤7, the four u=4 profiles have no survivors. The u=5,z=0 profile also has none. Hence only
+(5,1), (5,2), (6,0), (6,1), (7,0)
+remain, forcing at most seven doubles. In all cases E is 31 or 32 and C sends only 17 or 18 contacts. Replay with sh replay.sh beside c5-h56-k4: the two source files are copied with exactly three numeric cap changes and SHA-256 checked before compilation. Equal-key sorting can affect visited-node totals on other C++ standard libraries.
