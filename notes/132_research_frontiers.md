@@ -64,6 +64,8 @@
 
 ### A2　二维无向最少边可导航图的精确复杂性
 
+**任意拓扑的两端口碰撞。** [彩色完美匹配归约](../experiments/frontier_followup/a2-two-port-colored-matching/README.md)给有界整数价的随机化精确 FPT、一般有理价的近似方案；[三／四端口实构造](../experiments/frontier_followup/a2-forced-three-four-port/README.md)分别达到 k=5、6 的必要界，不被该归约覆盖。
+
 **匹配因子压缩。** [碰撞块因子树](../experiments/frontier_followup/a2-collision-factor-tree/README.md)在有界主图树宽或满足端口条件的因子森林中保留精确最优；真实几何中可有任意多独立强制碰撞块。一般仅按 k 参数化仍开放。
 
 **两个例外点不可能发生共享后缀碰撞。** [相邻例外点证书](../experiments/frontier_followup/a2-neighbor-live-collisions/README.md)进一步把匹配调用减至 $O(\log N)$；三个例外点[可被真实严格需求强制发生碰撞](../experiments/frontier_followup/a2-forced-k3-shared-cut/README.md)。
@@ -215,6 +217,8 @@ $$
 <a id="b3"></a>
 
 ### B3　只观察无序超边时的强检测与恢复
+
+**临界擦除的统计极限。** [树实验 Hellinger 收缩](../experiments/frontier_followup/b3-critical-erasure-tree-limit/README.md)对固定密度 c≥4 合拢真实的无标签重建上下界，给出可有效逼近的常数；不是高效推断算法。
 
 **密度 4 新区间。** [四态擦除证书](../experiments/frontier_followup/b3-critical-erasure-four-symbol-bracket/README.md)给出 0.5544749503 < κ < 0.5544752524。[末层分位报告](../experiments/frontier_followup/b3-terminal-quantile-channels/README.md)证明分位区间支配，并给出随机拆分优于一切三态确定方案的精确例子。
 
@@ -447,6 +451,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**平面／球面障碍。** [共同平面图证书](../experiments/frontier_followup/c7-global-planar-cosphere/README.md)给至多 513；[允许八个离群点](../experiments/frontier_followup/c7-plane-sphere-outliers/README.md)仍至多 549。[曲面亏格证书](../experiments/frontier_followup/c7-surface-genus/README.md)迫使任何支撑 550 条的连接图具有至少 6 的可定向亏格或至少 9 的 Euler 亏格。任意三维的 551 仍开放。
 
 **整族仿射形变障碍。** [各向异性证书](../experiments/frontier_followup/c7-550-affine-anisotropy/README.md)证明条件数不超过 8261 的共同仿射变换不能补回 71 个缺失球迹，球心可任意重选；更极端、目标特定的变换能各自补回，但没有同一构型实现 551。
 
