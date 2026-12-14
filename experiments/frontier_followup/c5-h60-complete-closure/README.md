@@ -1,0 +1,30 @@
+# C5: at least 61 exact pair traces on sixteen sites
+
+Under the inherited C5 hypothesis (sixteen distinct sites in Euclidean three-space, bounded open balls, and minimum strong net size 12 for balls containing at least three sites), the exact two-site trace graph G has **at least 61 edges**. Write H for its complement. The [prior universal result](../c5-universal-60/README.md) proves |E(H)|≤60, and the [K4-free equality closure](../c5-h60-k4-free-closure/README.md) rules out equality without a four-clique. This packet closes every remaining possibility with a four-clique, so |E(H)|≤59. The conclusion is a lower bound, not an example attaining 61 or an optimality claim.
+
+## 1. Exact finite reduction with a chosen H four-clique
+
+Anchor any H four-clique C. By the [deeper equality profile](../c5-h60-deeper-structure/README.md) its exterior consists of six single attachments S and six double attachments D. The clique and its exterior attachments use 6+6+12=24 edges, so the exterior must have exactly 36. Label D by the six two-subsets of C in order 01,02,03,12,13,23. Each label occurs at most three times: its vertices are all graph-forced completions of the opposite pair in C. There are exactly 23 six-double label-count rosters up to S4. A separate exact permutation replay in cover.py certifies this count and checks that the 19 numerical output rows plus the four previously proved [analytic roster exclusions](../c5-h60-shared-anchor-k4/README.md) (000033,001023,002022,003300) partition the 23 canonical rosters.
+
+The [linear four-clique overlap theorem](../c5-h60-k4-linear-overlap/README.md) says no two K4 at equality share an H edge, so two doubles sharing the same label cannot have an H edge. Two distinct intersecting labels likewise cannot have an H edge: for labels ab,ac with endpoints x,y and H edge xy, the pair b,y has common neighbors a,c,x; inside this common set a–c and a–x are both H edges, forbidden. Thus D edges can only join complementary labels. Every subset of those edges is enumerated for the chosen canonical roster; all labels with multiplicities are treated as genuinely labeled vertices when adding edges. There is no symmetry quotient between D graph choices and S attachments.
+
+## 2. Exact CSP and sound pruning
+
+Fix any induced S graph up to isomorphism. The checker enumerates all 2^15 labeled six-vertex graphs, filters only inherited hereditary necessary restrictions, then retains the minimum integer adjacency tuple over all six permutations. The S graph thereafter is held fixed, with its precise internal edges and all its codegrees. For each S vertex its option consists of one of the four actual anchors and any subset of D, tested on ten-vertex core plus that single. The desired S–D total is h=36−e(D)−e(S). If there is no individual option allowing even one mixed edge, the chart is impossible since e(D)+e(S)≤30<36.
+
+The checker then applies the following independent necessary bounds; they never assume a synthetic chart can be geometrically realized.
+
+1. For two singles with D-degrees d_i,d_j, the number of common D neighbors is at least d_i+d_j−6. Add their known number of common S neighbors and apply the cap five. Summing over all 15 pairs yields an upper bound on h because each degree occurs five times, and the sum of internal S codegrees is \(\sum_v\binom{\deg_S(v)}2\). Independently, h cannot exceed six times the maximum available individual D-degree.
+2. Cache compatible pairs on the true induced core and two picked S vertices, with their true mutual adjacency. Their entire fixed S graph supplies extra known common neighbors. The induced core-common and S-common sets, without edges between them, are a lower subgraph of the real common-neighborhood graph. If that lower subgraph already exceeds the cap or violates the matching property, no actual completion can restore it.
+3. Arc consistency removes an option only if it cannot pair with any current option for some other single, or its degree is incompatible with the residual total after accounting for outer minima/maxima. It branches on all remaining options at a smallest domain; ordering is a heuristic, not an omission. Every live graph is an induced prefix with true known edges. The inherited common-neighbor, forced-completion, saturation/injectivity, reciprocal-diagonal and six-single/six-double restrictions therefore remain necessary. The new linear overlap rule is also applied to any four-clique already present. In particular, four-clique zero-attachment tests are not applied to unassigned vertices with unknown edges.
+4. Deleting any four vertices must remove at least 24 H edges, by the inherited [induced-twelve 36-edge bound](../c5-h12-strength/README.md). On a four-set within the fixed ten-site core, six individually best possible single contributions safely upper-bound its achievable total. On any four-set in S, its needed remaining D-degree sum is 20 minus the sum of its known internal-S degrees, plus its internal S-edge count, minus the chosen D-degrees already present there. Its individual remaining maxima and the total remaining D-degrees both safely upper-bound this sum. At a full graph all 1,820 four-sets are checked exactly.
+
+Thus any H60 graph with an anchor four-clique and surviving canonical roster would reach a leaf. The complete integer census checks 222 core graphs and 20,928,205 search nodes over all 19 rosters, with **zero survivors**. Neither a numerical graph optimizer nor a solver UNSAT assertion is used. Combined with the four analytic rosters and the earlier K4-free proof, this rules out every equality graph under the original trace constraints.
+
+## Reproduction
+
+    g++ -std=c++17 -O3 search.cpp -o search
+    ./search 6 0 | diff - RESULTS.txt
+    python -B cover.py | diff - COVER.txt
+
+The complete check is a stronger replacement for the previously frozen four-roster numerical subset; the structural no-shared-edge proof remains a separate prerequisite. All files are additive disjoint evidence, not manuscript changes.

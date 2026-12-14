@@ -218,6 +218,8 @@ $$
 
 ### B3　只观察无序超边时的强检测与恢复
 
+**统计极限推进到 c≥1.57。** [19 层有理证书](../experiments/frontier_followup/b3-critical-erasure-bootstrap-157/README.md)结合更锐的 Hellinger 曲率界，证明该范围内的临界擦除恢复概率极限；不涉及计算效率。
+
 **统计极限推进到 c≥7/4。** [17 层有理自举](../experiments/frontier_followup/b3-critical-erasure-density-bootstrap/README.md)将同一临界擦除极限推广到固定 c≥1.75。
 
 **临界擦除的统计极限。** [树实验 Hellinger 收缩](../experiments/frontier_followup/b3-critical-erasure-tree-limit/README.md)对固定密度 c≥4 合拢真实的无标签重建上下界，给出可有效逼近的常数；不是高效推断算法。
@@ -380,6 +382,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**C5 下界提高到 61，H60 全部排除。** [完整证书](../experiments/frontier_followup/c5-h60-complete-closure/README.md)覆盖 23 种含四团的标签剖面，结合此前无四团排除，证明原 16 点、最小强网为 12 的模型至少有 61 条精确二点球迹；尚不知 61 是否可达。下列较早条目保留为推导历史。
+
 **含四团的 H60。** [两四团不共边](../experiments/frontier_followup/c5-h60-k4-linear-overlap/README.md)已解析排除；[四种规范标记](../experiments/frontier_followup/c5-h60-k4-four-rosters/README.md)有精确排除证书。含四团的大类仍未关闭。
 
 **无四团的 H60 已排除。** [剩余图穷举与 K4,4 终局](../experiments/frontier_followup/c5-h60-k4-free-closure/README.md)闭合五、六边接缝，结合[四边排除](../experiments/frontier_followup/c5-h60-join-four-residual-first/README.md)，得到该类至多 59 条缺失，即至少 61 个真实二点轨迹；含四团的 H60 仍开放。
@@ -427,6 +431,8 @@ $$
 <a id="c6"></a>
 
 ### C6　空球接触、空单形与多胞体刻面
+
+**六标签平面序的精确判据。** [四纤维反例](../experiments/frontier_followup/c6-four-fiber-nonlinear/README.md)在保凸序平面或独立二次分数类要求五维；[平面序判据](../experiments/frontier_followup/c6-planar-cycle-classifier/README.md)给出裸关联面板在四维可实现的充要条件，任意三个循环序都可实现。一般编码仍开放。
 
 **任意有限编码的尺度下界。** [鲁棒边界打包](../experiments/frontier_followup/c6-finite-robust-packing-cyclic/README.md)给出接触体积与余量的定量权衡，并闭合循环多胞体模型的维度；一般放弃鲁棒性的有限维度仍开放。
 
