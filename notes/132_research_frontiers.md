@@ -224,6 +224,8 @@ $$
 
 ### B3　只观察无序超边时的强检测与恢复
 
+**报告压缩可直接优化真实因子亲和度。** [切线与区间动态规划](../experiments/frontier_followup/b3-factor-tangent/README.md)给单调下降法和精确最优对照，未降低已证密度线。
+
 **精确恢复充分界推进到 $c\ge1.514$。** [固定深度拟合和自举证书](../experiments/frontier_followup/b3-critical-erasure-bootstrap-1514/README.md)维持原分布及极限假设；未给出更低密度的不可能性。
 
 **恢复概率的精确公式降至 c≥1.515。** [条件类型拟合与 30 层有理自举](../experiments/frontier_followup/b3-critical-erasure-bootstrap-1515/README.md)将拟合改进推过了局部收缩阈值；不涉及算法效率。
@@ -396,6 +398,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**K4-free 的 $H_{59}$ 不允许两钻石间 8 条连接边。** [唯一核心与反证计数](../experiments/frontier_followup/c5-h59-e8-analytic/README.md)不限制打包数；在最大打包数为二时，[另一证书](../experiments/frontier_followup/c5-h59-two-diamonds-small-joins/README.md)进一步只留 6 或 7 条。
+
 **$H_{59}$ 三个不交钻石的余部不能独立。** [精确边界](../experiments/frontier_followup/c5-h59-three-diamonds-sparse/README.md)：内部块间总边数若为 20 或 21，余下四点至少有三条边。未排除一般 $H_{59}$。
 
 **H59 的无四团分支必须打包 2 至 3 个菱形。** [每块都有相离菱形](../experiments/frontier_followup/c5-h59-every-diamond-paired/README.md)与[四块互不相交排除](../experiments/frontier_followup/c5-h59-four-diamonds/README.md)合起来；还不是 62 条的普遍下界。
@@ -487,6 +491,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**正投影区不能一直延至极点。** [精确的正分母加反演反例](../experiments/frontier_followup/c7-positive-projective-counterexample/README.md)在最小分母 $2^{-56}$ 新增迹 $(53,80,107)$，但[同一坐标也严格丢失原有迹](../experiments/frontier_followup/c7-projective-pole-retention/README.md)，未达到 551。
 
 **固定 550 迹布局的正投影图扩至整个多面体的 $65535/65536$ 位似缩放。** [统一证书](../experiments/frontier_followup/c7-positive-chart-65535/README.md)适用于全部归一化分母 $d_i\ge2^{-16}$，并允许后续 Möbius 变换；无下限的极薄边界带仍未覆盖。
 
