@@ -36,3 +36,22 @@ numerator and denominator of the squared radius. Replay with
 `python3 -B verify.py | diff - CHECK.txt`. Discovery used exploratory
 order-three Voronoi adjacency; none of its numerical decisions is
 taken as evidence by this verifier.
+
+## Extension: the same certificates force at least 85 points
+
+No new geometric input is needed. The compatibility search in
+`compatibility85.cpp` represents each 27-site block by a 32-bit mask.
+It enumerates an independent block by adding its least remaining
+chosen site and masks out every vertex completing a triple with two
+already chosen sites. When a block is completed, its five forbidden
+masks give the exact two-group compatibility test against another
+block. It uses the same verified balls and group caps as verify.py.
+For total deficits 10, 11 and 12 there are 209, 359 and 573 integer
+patterns satisfying the pair inequalities; all are rejected by
+compatibility. The largest necessary one-group deficit is eight.
+Thus the complement size is at most 63−13=50 and a strong net has
+at least **85** sites. This remains a lower bound.
+
+Run `sh replay85.sh` for the exact ball checks, the earlier profile
+cases 0–9, and the additional compact census. The count and the
+decoder are deterministic.
