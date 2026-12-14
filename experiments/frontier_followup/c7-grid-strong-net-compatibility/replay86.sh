@@ -11,4 +11,4 @@ from pathlib import Path
 Path(sys.argv[1],'cross.tsv').write_bytes(gzip.decompress(base64.b64decode(Path('cross.tsv.gz.b64').read_bytes())))
 PY
 g++ -O3 -std=c++17 compatibility86.cpp -o "$d/verify"
-"$d/verify" ../c7-grid-strong-net-75/groups.txt ../c7-grid-strong-net-75/centers.tsv "$d/cross.tsv" 13 13 9 "$d/three.tsv" | diff -u BOUND86.txt -
+"$d/verify" ../c7-grid-strong-net-75/groups.txt ../c7-grid-strong-net-75/centers.tsv "$d/cross.tsv" 13 14 10 "$d/three.tsv" | diff -u BOUND86.txt -

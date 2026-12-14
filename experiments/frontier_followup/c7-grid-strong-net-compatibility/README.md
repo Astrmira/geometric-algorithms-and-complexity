@@ -56,14 +56,21 @@ Run `sh replay85.sh` for the exact ball checks, the earlier profile
 cases 0–9, and the additional compact census. The count and the
 decoder are deterministic.
 
-## Three-group constraints raise the lower bound to 86
+## Three-group constraints raise the lower bound to 87
 
 At total deficit 13, the two-group tests alone allow a compatible
 choice. Add the enclosed 753 exact three-group triples. During a
 search branch, a newly selected block and each already assigned
 block forbid any third vertex belonging to such a triple in each
 remaining block. The exact trace checks and the same compatibility
-search leave zero completions over all 865 possible deficit-13
-patterns. The complement thus has size at most 63−14=49, proving a
-strong net needs **at least 86** sites. Attainability remains open.
+search leave zero completions over all 865 deficit-13 and 1,250 deficit-14
+patterns. The complement thus has size at most 63−15=48, proving a
+strong net needs **at least 87** sites. Attainability remains open.
 Replay the entire chain with `sh replay86.sh`.
+
+For clarity, the finite certificate hypergraph itself has a hitter of
+size 87. An exact complement witness, encoded by 27-bit local masks
+in increasing global site order within each group, is
+`103224900 67161949 52438916 51708098 37904453`.
+This certifies an upper bound only for the listed traces, not for all
+open balls on the sample.
