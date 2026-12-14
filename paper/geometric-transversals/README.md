@@ -34,6 +34,27 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 [ResearchChecks.lean](checks/ResearchChecks.lean) 集中列出形式声明及公理依赖查询。在研究仓库的 `lean/analysis` 目录使用仓库锁定的工具链构建后，执行 `lake env lean ../../paper/geometric-transversals/checks/ResearchChecks.lean`。如另行解压排版源码，替换为该文件的绝对路径。这份清单保留 123 条公理查询。扩展部分见[逐章对照表](../../lean/analysis/checks/Transversals.md)和[查询清单](../../lean/analysis/checks/Transversals.lean)。在 `lean/analysis` 中依次执行 `lake build EpsNetsAnalysis.Transversals.All` 与 `lake env lean checks/Transversals.lean`。核验边界见附录 C。
 
+### 第 4–6、9、13 章的专项复核
+
+[ProofRoutes.lean](checks/ProofRoutes.lean) 打印关键定义、定理类型和 39 条公理依赖报告。只查这些章节时，在仓库的 `lean/analysis` 目录执行下列命令。
+
+```sh
+lake build EpsNetsAnalysis.TwoB.All EpsNetsAnalysis.Transversals.Weak.Maximum EpsNetsAnalysis.Transversals.Dual.Maximum EpsNetsAnalysis.Transversals.Remaining.FreeRatios
+lake build EpsNetsAnalysis.Transversals.ChapterSix EpsNetsAnalysis.Transversals.Profile.Threshold EpsNetsAnalysis.Transversals.Treetop.Tetra
+lake env lean ../../paper/geometric-transversals/checks/ProofRoutes.lean
+```
+
+逐项检查公理依赖是否限于 `propext`、`Classical.choice`、`Quot.sound`。定理所带的前提需另读类型和定义。下列几处可直接对照[附录 C](chapters/formal.tex)。
+
+- [引理 4.2](chapters/04-cubic.tex#L88) 的列大小为 r，度数上限为 2 的 r 次方。对照 `TwoB.Dense` 的 `cap`、`total` 和 `TwoB.avg_miss`。[第 5 章](chapters/05-bucket.tex) 的重赋权、五项交替排除及修补分别见 `Strategy.integral`、`no_exclusive_five`、`Layer.guards`。
+- [第 6 章](chapters/06-rectangles.tex#L64) 从 `W.covers_pair` 检查每个相交对的计费方向。从 `W.plan_exists` 检查 `W.due_limit` 和 `W.expected_contacts` 所需的分配方案，再对照 `chapter_six` 的结论。
+- [引理 9.2](chapters/09-switch.tex#L27) 先固定交换表，稀疏版还固定保留集。两条 `switch_estimate` 的量词和 `Switch.tableSum` 的求和范围可直接核对。[同时成立的论证](chapters/09-switch.tex#L143)使用 Azuma 不等式，Lean 使用指数矩。具体几何族的前提由 `Profile/Family.lean` 验证。
+- [定理 13.2](chapters/13-facets.tex#L22) 的书面构造处理任意首处分歧。Lean 只要求两个地址恰有一位不同，采用独立的尺度和取整证明，得到相同的渐近首项与对数位长。
+
+在本目录运行 [`python -B checks/verify_tree_scale.py`](checks/verify_tree_scale.py)，可用 Python 3.10 以上的标准库复算第 13 章三棵有限树。取 (k, m) 为 (2, 3)、(3, 2)、(3, 3)，按正文取 M = k + m 和层尺度，有限算例取 λ = (k m^H)⁻⁵¹²。程序核对公分母、四点仿射独立性、1,528 次球面等式及 27,593 次严格球外比较。任意树深的余项界、一般位置扰动和位长由正文另证。
+
+### 其他结论的复核范围
+
 第 5 章给出自由选择至多 s 种轴比的最坏阶。第 7 章区分 135 点指定三点表的 61 和指定样本全体球的 87，另给出三列 15 点的完整 Lean 见证。第 17 章把欧氏上界由 4.90 改到 4.88，旧的 4.90 用于剩余列。前述数字的证明范围请按[新增声明对照](../../lean/analysis/checks/Transversals.md#补充结论与复核范围)逐项核对。
 
 第 19 章区分了二维无向导航的有限模块算例、以一致拼接为前提的归约，以及不依赖该前提的近似算法。[欧氏平面算法](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/JointPlane.lean)证明固定比值 19899/12569 和 68/43 加任意正误差。[双曲平面算法](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/DiskFinal.lean)通过整数势、带权局部覆盖与强制边计数得到 5/3。两条构造均允许距离并列，详见[联合选边](chapters/19-exchanges.tex)。

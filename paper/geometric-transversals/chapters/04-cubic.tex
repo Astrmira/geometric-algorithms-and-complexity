@@ -52,12 +52,23 @@ G_O&\ge\max\{100/(\kappa_O\lambda_1^O),4G/(\delta X_1)\}.
 \]
 Now realize the outer table, whose first recursion index is smaller. At an old active time $t$ put the inner copy at $\delta tX$, the new active times at $u_i=\delta tX_i$, and the new frozen pieces at $t(1-\kappa_O\tau)$. These last times are in $[.9t,t)$ in reverse order. Inherited outer frozen times stay fixed. The first inner time is active, so the full replacement lies in $[\delta X_1t,t]$. The spacing choices preserve the order and every required separation.
 
-For each outer letter put $q_v=Kq_v^O-x$, so $S_v=KS_v^O-1$. At $u_i$ its $b_v/u_i$ differs from $1+\alpha_0r_i$ by at most $D\eta_O/X_i\le\xi/100$. For an inner letter $w$ whose active row is $i$ put
+For each outer letter put $q_v=Kq_v^O-x$, so $S_v=KS_v^O-1$. For the letter $v_i$ appended at $u_i$ we have
+\[
+ \left|\frac{b_{v_i}}{u_i}-(1+\alpha_0r_i)\right|
+ =\frac D{X_i}\left|\frac{b_{v_i}^O}{t}-\lambda_i^O\right|
+ \le D\eta_O/X_i\le\xi/100 .
+\]
+For each inner letter $w$ use its unique active row $i$ to put
 \[
  \Delta_i=q_{v_i}(u_i)/u_i-\alpha_0r_i+4\delta X_i,\qquad
  q_w(x)=\alpha_0\delta t q_w^A(x/(\delta t))-4x^2/t+\Delta_i x.
 \]
-Then $|\Delta_i|\le\xi/100+2K+K\eta_O+4\delta<\xi$. This ensures exact equality of $q/u_i$ and the three required coefficient bounds. It gives the identity
+Then $|\Delta_i|\le\xi/100+2K+K\eta_O+4\delta<\xi$. At $u_i$ the term $-4u_i/t$ cancels $4\delta X_i$, giving $q_w(u_i)/u_i=q_{v_i}(u_i)/u_i$. The new inner coefficients are
+\[
+ b_w=\alpha_0\delta t b_w^A,\quad a_w=\alpha_0 a_w^A-\Delta_i,\quad
+ c_w=\alpha_0 c_w^A/(\delta t)+4/t .
+\]
+Thus their errors at the active time are bounded by $\alpha_0\eta/100+\xi+4\delta<\eta$. For $v_i$ use $|r_i|\le3\eta/100$, $a_{v_i}=1+K a_{v_i}^O$ and $c_{v_i}=Kc_{v_i}^O$. The score identity for the inner letters is
 \[
  S_w(x)=\alpha_0 S_w^A(x/(\delta t))-4x/t+\Delta_i .
 \]
@@ -75,20 +86,29 @@ The right side differs from $\tau\lambda_i^O-(\lambda_i^O)^2$ by at most $30(\et
 
 \section{Retaining rows against every small transversal}
 \begin{lemma}\label{lem:half}
-Suppose $n\ge24000$, each of $L$ columns contains $r$ rows, pair intersections have size at most one, row degree is at most $M=2^r$ and $Mn\le2rL$. There is a nonempty set $R_0$ of rows such that every $S\subseteq R_0$ with $100000|S|\le n$ misses a column containing at least $r/4$ rows of $R_0$.
+Suppose $n\ge24000$ and each of $L$ columns contains $r\ge1$ rows. Let $M=2^{\,r}$ be the number of subsets of one column. Assume that two distinct columns share at most one row, each row has degree at most $M$ and $Mn\le2rL$. There is a nonempty set $R_0$ of rows such that every $S\subseteq R_0$ with $100000|S|\le n$ misses a column containing at least $r/4$ rows of $R_0$.
 \end{lemma}
 \begin{proof}
-For a uniform subset $T$ let $D_x$ count the columns through $x$ missed by $T$, put $w_x=D_x/32$ and $G(w)=\sum_x(w_x-2w_x^2)$. Since distinct columns are both missed with probability at most $2/M^2$,
+Include each row in $T$ independently with probability $1/2$. For a column $E$ and two distinct columns $E,F$ this gives
 \[
- \mathbb E\sum D_x=rL/M\ge n/2,\qquad \mathbb ED_x^2\le3,\qquad
- \mathbb EG(w)\ge n/128.
+ \Pr(T\cap E=\varnothing)=2^{-r}=1/M,\qquad
+ \Pr(T\cap(E\cup F)=\varnothing)=2^{-2r+|E\cap F|}\le2/M^2 .
 \]
-For every small $S$ with a superset $T_S$ satisfying $G(w(T_S))\ge n/256$, fix one such superset before drawing the final subset. Write $w^S=w(T_S)$. For a new uniform $R_0$ put $p_S=\exp(\sum_x w_x^S/4-\sum_{x\in R_0}w_x^S)$. If $p_S<1$ some missed column has more than $r/4$ retained rows. Since $(1+e^{-w})/2\le\exp((-w+w^2)/2)$ for $w\ge0$,
+Let $D_x$ count the columns through $x$ missed by $T$, put $w_x=D_x/32$ and $G(w)=\sum_x(w_x-2w_x^2)$. At a row of degree $d_x$, the diagonal and ordered off-diagonal terms give $\mathbb E D_x^2\le d_x/M+2d_x(d_x-1)/M^2\le3$. Consequently
+\[
+ \mathbb E\sum_x D_x=rL/M\ge n/2,\qquad
+ \mathbb EG(w)\ge n/64-6n/32^2\ge n/128.
+\]
+For every $S$ with $100000|S|\le n$ admitting a superset $T_S$ with $G(w(T_S))\ge n/256$, fix one such witness. Write $w^S=w(T_S)$. After fixing all witnesses, include each row in $R_0$ independently with probability $1/2$, using fresh randomness. Set
+\[
+ p_S=\exp\left(\tfrac14\sum_x w_x^S-\sum_{x\in R_0}w_x^S\right).
+\]
+If $p_S<1$, then $\sum_{E\cap T_S=\varnothing}(|E\cap R_0|-r/4)>0$, so some column missed by $S$ contains more than $r/4$ retained rows. Independence and $(1+e^{-w})/2\le\exp((-w+w^2)/2)$ give $\mathbb E p_S\le \exp(-G(w^S)/4)\le e^{-n/1024}$. Summing only over the qualifying sets gives
 \[
  \mathbb E\sum_S p_S\le
  \exp\big((12/100000-1/1024+1/4096)n\big)\le1/4096.
 \]
-Here weight all subsets by $e^{-12|S|}$ and use $e^{-12}\le1/4096$. If no $R_0$ had both $G(w(R_0))\ge n/256$ and $\sum p_S<1$, then $G(w(R_0))\le n/256+n\sum p_S$, contradicting the first moment. Every small subset of this $R_0$ qualifies by taking $R_0$ as witness of existence. The preselected $T_S$ still supplies the tail bound. The empty subset gives nonemptiness.
+Indeed the number of small sets is at most $e^{12n/100000}(1+e^{-12})^n$ and $e^{-12}\le1/4096$. Since $R_0$ has the law of $T$, its expected gain is at least $n/128$. If no $R_0$ had both $G(w(R_0))\ge n/256$ and $\sum p_S<1$, then $G(w(R_0))\le n/256+n\sum p_S$ by $G\le n$, contradicting this expectation. For the resulting $R_0$, every small $S\subseteq R_0$ qualifies because $R_0$ itself witnesses existence. Its penalty still uses the previously fixed $T_S$. Taking $S=\varnothing$ proves nonemptiness.
 \end{proof}
 
 \heading{Filling all real thresholds}
@@ -112,7 +132,11 @@ At $s=tx$ this equals $t^3 B_t(x)$ with $B_t=c_0+(c_1x+c_2x^2)/D(s)+c_3x^3/D(s)^
 The limit is $y-c(x)$. Fix small $t$ and then small $u$ uniformly over the table. The diagonal quadratic coefficients are $1+uc_3/4$ and one. Completing squares gives ellipses converging to the radius-$\sqrt2$ disk. An axis scaling and translation place them in the prescribed neighborhood. In particular they may all contain zero with ratios strictly in $(l,h)$. At fixed $t$ the distinct circular sites are strictly exposed by their tangents before the $u$ perturbation, so strict convex position persists. The comparison margins also permit rational rounding and a common dilation to integer centers, semiaxes and sites.
 
 \section{Transposing and passing to envelopes}\label{sec:dual-lower}
-For the dual problem take $M=s$, $r=2^s$, $m=4s^2$ with $s\ge24000$. Keep just the rows of full degree $s$, say $H$ of them. Summing $(s+1)d_x\le s^2+s\mathbf1_{d_x=s}$ and using \eqref{eq:counts} gives $rL\le2sH$. Transpose. There are now $L$ vertices, edges of size $s$, pair intersections at most one and maximum degree $2^s$. Apply Lemma~\ref{lem:half}. The realization is performed before discarding rows, so the ellipses are distinct by the original intersection bound. As above, $8L\le A_{r+4}(3)$ by doubling, since $4m\le A_{r+1}(4)$. With $D=\floor{\log_2(2+\alpha(1/\eps))}$ take $s=D-1$ when $D\ge24001$. Then $r+4<\alpha(1/\eps)$ and $\eps L<1/8$. Isolate the least $k$ copies with $k\eps L>s/8$. The same argument forces $\eps|N|>D/1600000$. For the bounded initial range use singletons.
+For the dual problem denote the active count in \eqref{eq:counts} by $s_0$ and take a new parameter $s\ge24000$. Cut at $M=s$, with $r=2^s$ and $m=4s^2$. Keep just the rows of full degree $s$, say $H$ of them. Summing $(s+1)d_x\le s^2+s\mathbf1_{d_x=s}$ and using $L=4s^2s_0$ gives
+\[
+ (s+1)rL\le s^2n+sH\le srL+2rs^2s_0+sH=srL+rL/2+sH.
+\]
+After transposition the $L$ vertices have degree at most $2^s$. The $H$ edges have size $s$ and pair intersections at most one. Thus $2^sL=rL\le2sH$ is exactly the density condition of Lemma~\ref{lem:half} with column size $s$. The realization is performed before discarding rows, so the ellipses are distinct by the original intersection bound. As above, $8L\le A_{r+4}(3)$ by doubling, since $4m\le A_{r+1}(4)$. With $D=\floor{\log_2(2+\alpha(1/\eps))}$ take $s=D-1$ when $D\ge24001$. Then $r+4<\alpha(1/\eps)$ and $\eps L<1/8$. Isolate the least $k$ copies with $k\eps L>s/8$. The same argument forces $\eps|N|>D/1600000$. For the bounded initial range use singletons.
 
 For the envelope take instead $M=2,m=16,r=\alpha(n)-5$ for $\alpha(n)\ge10$. Again the number $H$ of full rows satisfies $4H\ge rL$, and $L\le A_{r+4}(3)<n$. Isolate $\floor{n/L}$ copies. This produces at least $n\alpha(n)/16$ distinct two-element incidence types on at most $n$ columns. Order them by abscissa. Equal abscissas have nested types and cannot realize different pairs. Independently keep each column with probability one half. At adjacent distinct pairs $E,F$, choose $i\in E\setminus F,j\in F\setminus E$. The event that precisely $i,j$ survive in $E\cup F$ has probability at least $1/16$. Thus one subfamily has different strict winners on a constant fraction of adjacent pairs. By continuity it changes winner in each of their disjoint intervening intervals. Two distinct cubics meet at most three times. The order-three Davenport--Schinzel bound~\cite{Niv} gives the matching upper bound. Negating the functions proves
 \[

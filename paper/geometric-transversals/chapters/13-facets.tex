@@ -39,7 +39,13 @@ Use coordinates $(x,Y)$ with $Y\in\R^2$, lift by $x^2$, and define $[w,Y]=py-qz$
  Q_b=M^{12(k-b)},\quad B_b=(16k^2/Q_b,1/Q_b^2),\quad
  T=Q_h(h-a)^2/(16k^2).
 \]
-The parameters $T$ increase strictly down the tree. Whenever $p/T=1+O(M^{-10})$ and $q/T^2=1+O(M^{-10})$, the line through indices $a,h$ supports the lower hull of the points $(b,b^2-[w,B_b])$ strictly away from these two. Indeed subtract $2ab-a^2$. The new values at $b<h$ are $(b-a)^2+o(1)$, the value at $h$ lies between $-o(1)$ and $1/256+o(1)$, and at $b>h$ the value is at least $(b-a)^2$ because $T/Q_b\gg k^2$. The interpolant has slope of magnitude below $1/16$.
+The parameters $T$ increase strictly down the tree. Within one value of $h$ the factors $(h-a)^2$ are successive squares. At a change of $h$ the ratio of successive parameters is at least $M^{12}/k^2$. In particular distinct parameters satisfy $|T-T'|/(T+T')\ge c_0/k$ for an absolute $c_0>0$.
+
+Suppose $p/T=1+O(M^{-10})$ and $q/T^2=1+O(M^{-10})$. Subtracting $2ab-a^2$ from $b^2-[w,B_b]$ leaves
+\[
+ (b-a)^2-16k^2(p/T)(T/Q_b)+(q/T^2)(T/Q_b)^2 .
+\]
+For $b<h$ the last two terms sum to $o(1)$ uniformly. At $b=h$ the first two cancel up to $O(k^2M^{-10})$ and the last is at most $1/256+o(1)$. For $b>h$, $T/Q_b\ge M^{12}/(16k^2)$, so the last two terms have positive sum. The line interpolating the residuals at $a,h$ has value $o(1)$ at $a$ and slope of magnitude below $1/16$. At every other integer $b$, $(b-a)^2\ge |b-a|\ge1$. This proves strict lower support through $a,h$.
 
 \heading{Placing a tangent at each leaf}
 The root has position $(x,Y)=0$ and slope $V=0$. At level $j$ starting from zero let $s=M^{-200j}$. For each child take $u=1+d/(mM^{10})$, $0\le d<m$, and send
@@ -56,13 +62,36 @@ If the separating digits are $u,v$, expansion after subtracting the tangent give
  (TC_{ij,1},T^2C_{ij,2})
  =\left(2(2u+v)/3,(3u^2+2uv+v^2)/6\right)+O(M^{-150}).
 \]
-Indeed subtract the common affine part, divide horizontal coordinates and slopes by $s$, heights by $s^2$, and scale the two vertical components by $T,T^2$. Later levels have larger parameters, so the total remaining displacements in these normalized units are $O(M^{-200})$. The digit spacing is at least $M^{-11}$.
+Here is a uniform error estimate. At the common parent $(x_0,Y_0,V_0)$ let $A_T=\operatorname{diag}(T,T^2)$ and use coordinates
+\[
+ X=(x-x_0)/s,\quad U=A_T(Y-Y_0-(x-x_0)V_0)/s^2,\quad
+ V^*=A_T(V-V_0)/s .
+\]
+The first child has $(X,U,V^*)=(u,F_1(u),F'_1(u))$. At a level $r\ge1$ steps deeper, let $\sigma_r=M^{-200r}$, let $z$ be the digit value and let $T'$ be the parameter there. The increments are exactly
+\[
+ \sigma_r z,\qquad \sigma_r z V^*+\sigma_r^2 A_T F_{T'}(z),\qquad
+ \sigma_r A_T F'_{T'}(z).
+\]
+Both scaled functions are bounded by an absolute constant because $1\le z\le2$ and $T'\ge T$. The sum of the $\sigma_r$ is at most $2M^{-200}$, independently of $H$. First sum the slope increments to bound $V^*$, then the height increments. Each of the three final coordinates differs from its first-child value by $O(M^{-200})$.
+
+Put $h_0=|u-v|\ge M^{-11}$. The normalized difference in $X$ has magnitude at least $h_0/2$, so in particular the leaf abscissas are distinct. In $A_T C_{ij}$ the numerator changes by $O(M^{-200})$ and the reciprocal square of the horizontal difference changes by $O(M^{-200}h_0^{-3})$. Since the unperturbed numerator is bounded, the error is $O(M^{-167})$, sufficient for the displayed expansion. The leading terms follow by subtracting the tangent of $F_1$ at $u$ and dividing by $(v-u)^2$.
 
 Solve $[w,C_{ij}]=[w,C_{ji}]=1$. Ignoring the error, the normalized determinant has absolute value $|u-v|D/9$ with $D=u^2+4uv+v^2$. The solution is
 \[
  p/T=3(u+v)/D,\qquad q/T^2=6/D.
 \]
-The error changes these by $O(M^{-130})$. Set $\ell=2x_i-[w,V_i]$ and choose $c$ so $x^2-[w,Y]-\ell x-c$ vanishes at $i$. Both value and tangent equations hold also at $j$. At another leaf $l$ the value is $(x_l-x_i)^2(1-[w,C_{il}])$. If it takes a third child $z$ at this split, the factor without errors is $(z-v)^2/D$, at least a constant times $M^{-22}$. Otherwise use the endpoint from which the split with $l$ has a different parameter $T'$. The factor is $(1-r)^2+O(M^{-10})(r+r^2)$ for $r=T/T'$. Distinct parameters have relative spacing $\Omega(1/k)$. Both cases are strictly positive.
+The perturbed matrix still has determinant of magnitude $\Omega(M^{-11})$ and bounded entries. The displayed solution is bounded, and its residual in the perturbed equations is $O(M^{-150})$. Applying the perturbed inverse changes it by $O(M^{-139})$, in particular $O(M^{-130})$. Since $u,v=1+O(M^{-10})$, the two ratios meet the preceding support conditions.
+
+Set $\ell=2x_i-[w,V_i]$ and choose $c$ so $x^2-[w,Y]-\ell x-c$ vanishes at $i$. The first equation $[w,C_{ij}]=1$ gives equality at $j$, and the reverse equation gives $\ell=2x_j-[w,V_j]$. At any third leaf $l$ the value is $(x_l-x_i)^2(1-[w,C_{il}])$, also expressible using $j$ as reference. If $l$ takes a third child $z$ at this split, substitution gives
+\[
+ 1-\frac{3(u+v)}D\frac{2(2u+z)}3
+   +\frac6D\frac{3u^2+2uz+z^2}6=\frac{(z-v)^2}{D}.
+\]
+This is $\Omega(M^{-22})$, while the change in the factor is $O(M^{-130})$. If $l$ follows one of the two children, use that endpoint as reference. If $l$ diverged earlier, either endpoint works. In both cases the split with $l$ has parameter $T'\ne T$. With $r=T/T'$ the factor is
+\[
+ (1-r)^2+O(M^{-10})(r+r^2).
+\]
+Indeed the two normalized leading curvatures at this other split are $2+O(M^{-10})$ and $1+O(M^{-10})$. The positive term is at least $c_0^2(1+r)^2/k^2$, which dominates the error uniformly even for large $r$.
 
 \heading{Four contacts on a sphere}
 For a common small positive $\lambda$ use
@@ -74,14 +103,33 @@ Solve the four contact equations
 \[
  X^2+\lambda^4\|Z\|^2-[w_\lambda,Z]-\ell_\lambda X-c_\lambda=0 .
 \]
-For each leaf subtract the first equation from the second and divide by $\lambda(h-a)$. At zero these are precisely the two value and two tangent equations. Their unique solution proves affine independence for small $\lambda$ and convergence of coefficients. Third leaves retain strict positivity. At the endpoint leaves subtract interpolation in $b$ through $a,h$ and divide by $\lambda^2$. The limit is the residual of $b^2-[w,B_b]$ from its interpolant, strictly positive at every other index. One $\lambda$ suffices for all finitely many comparisons. In the actual coordinates this is a sphere power with positive radius.
+For each endpoint leaf subtract the equation at $a$ from that at $h$ and divide by $\lambda(h-a)$. At zero these are precisely the two value and two tangent equations. Eliminating $\ell,c$ gives the invertible system for $w$ above. Thus for small positive $\lambda$ the four points are affinely independent and the coefficients converge. Third leaves retain strict positivity. On an endpoint leaf subtract interpolation in $b$ through $a,h$ and divide by $\lambda^2$. This cancels the constant and linear terms in $b$ for the actual coefficients at each $\lambda$. The squared-norm correction contributes $O(\lambda^2)$ for fixed tree data after division. The limit is exactly the residual of $b^2-[w,B_b]$ from its interpolant, strictly positive at every other index. In the actual coordinates the equation is a sphere power, and its four distinct contacts give positive radius.
 
 \heading{Precision and interpolation in sample size}
-The expanded recurrence uses at most one factor $F_T$ or $F_T'$ per summand. Use the largest powers of $M,m$ as common denominators and multiply the remaining level denominators of $O(\log k)$ bits. The total bit length is $O(H\log M)=O(\log N_k)$. After clearing denominators, the contact determinants and sphere signs are constant-degree polynomials in $\lambda$ with coefficients of this bit size. Dominance of the first nonzero term permits $\lambda=N_k^{-C}$ for an absolute $C$. Point separation and positive margins are inverse polynomial.
+Index the levels by $j$, writing $d_j=h_j-a_j$, $s_j=M^{-200j}$ and $u_j$ for the digit value on a given path. Expanding the recurrence gives
+\[
+ V=\sum_j s_j F'_{T_j}(u_j),\qquad
+ Y=\sum_j s_j^2F_{T_j}(u_j)
+   +\sum_{i<j}s_i s_j u_j F'_{T_i}(u_i).
+\]
+Each summand has at most four digit factors and at most one inverse parameter squared. A common denominator for all $x,Y,V,B_b$ on the entire tree is
+\[
+ D_* = 6m^4 M^{400H+24k+40}\prod_{j=0}^{H-1}d_j^4 .
+\]
+Indeed $1/T_j=16k^2/(Q_{h_j}d_j^2)$ and each digit denominator divides $mM^{10}$. Since $d_j\le k$, $\ln D_*=O(H\ln M)=O(\ln N_k)$. All numerators have the same bit bound by the displayed sums, $1/T_j\le16k^2$ and $Q_b\ge1$.
 
-For given $n$ take the largest $k$ with $kN_k\le n$, so $\ln n\sim k^2\ln k$. Place $\ceil{n/N_k}$ copies farther apart than their diameter plus twice the largest radius, then delete down to $n$ sites. This costs at most a factor $1+1/k$. Perturb sequentially on a polynomial mesh to avoid planes and spheres of earlier sites, preserving all strict determinant signs. On a local grid of side length $l$ each forbidden plane or sphere contains $O(l^2)$ sites, so $l$ larger than a constant times $n^4$ suffices. Clear denominators.
+Use the four-row affine determinant and the five-row determinant with the squared-norm column to test the four contacts and any additional point. Their signs together determine the sphere side. After clearing powers of $D_*$ they are integer polynomials in $\lambda$ of bounded degree, with coefficients at most $N_k^{C_1}$ in magnitude for one absolute $C_1$. The preceding strict signs for sufficiently small positive $\lambda$ show that none is identically zero. Divide each by its first nonzero power of $\lambda$. Its constant term has magnitude at least one, and at $\lambda=N_k^{-C}$ the remaining sum has magnitude at most $N_k^{C_1}\lambda/(1-\lambda)<1/2$ for any fixed integer $C>C_1+1$ and large $k$. This single choice works for every comparison, regardless of their number. Coordinates now have a common polynomial denominator, so nonzero determinants and point separations are at least $N_k^{-O(1)}$. Cramer's rule bounds all centers and radii by $N_k^{O(1)}$.
 
-Finally send $x$ to $(2x,\|x\|^2-1)/(1+\|x\|^2)$ on $\Sph^3$. Dividing each sphere power by $1+\|x\|^2$ gives an affine functional of the lifted coordinates. It vanishes at exactly the four contacts and is positive elsewhere. General position makes the convex hull simplicial, and every site on the sphere is extreme. This proves the claim.
+For given $n$ take the largest $k$ with $kN_k\le n$. The upper comparison $n<(k+1)N_{k+1}$ gives $\ln n\sim k^2\ln k$. Place $\ceil{n/N_k}$ copies along one axis at an integer spacing exceeding the diameter plus twice the largest radius. Retain exactly $n$ sites. Deletion preserves each prescribed empty sphere whose contacts survive. The independence number is bounded by the sum of the bounds for the full copies, so the fraction is at most
+\[
+ \frac{\ceil{n/N_k}N_k}{n}\left(\frac1k+\frac{k-1}{2m}\right)
+ \le(1+1/k)\left(\frac1k+\frac{k-1}{2m}\right)
+ \sim\sqrt{\frac{\ln\ln n}{2\ln n}}.
+\]
+
+After translation all coordinates are polynomially bounded with one polynomial denominator. All nonzero determinant margins, including comparisons across copies, are therefore at least $n^{-O(1)}$. On this coordinate box the derivatives of these fixed-degree determinants are polynomially bounded. Moving every site by at most $n^{-C_2}$ for a sufficiently large absolute integer $C_2$ preserves all required signs at once, with the circumspheres determined anew by their contacts. Choose sites successively in these neighborhoods on one common rational grid. Avoid earlier points, lines through pairs, planes through triples and spheres through quadruples. Each of the $O(n^4)$ forbidden sets meets an $\ell\times\ell\times\ell$ grid in $O(\ell^2)$ sites by slicing along a suitable axis. Take $\ell$ a sufficiently large integer multiple of $n^4$ and grid step $1/(4\ell\, n^{C_2})$. Each neighborhood then contains such a grid with at least one admissible site. Clearing this one denominator by a common dilation gives general position and $O(\log n)$ bits.
+
+Finally send $x$ to $\Phi(x)=(2x,\|x\|^2-1)/(1+\|x\|^2)$ on $\Sph^3$. The row $(1,\Phi(x))$ is an invertible linear image of $(1,x,\|x\|^2)$ divided by the positive number $1+\|x\|^2$. Thus the four contacts remain affinely independent. Dividing a sphere power by this same number gives an affine functional vanishing exactly at the four contacts and positive elsewhere. Five lifted points on one affine hyperplane would give five cospherical or coplanar original sites. Hence the hull is four-dimensional and simplicial, with every site extreme by strict convexity. Each prescribed tetrahedron gives a facet, so forbidding all facets can only decrease the independence number.
 \end{proof}
 The weak chromatic number is at least $n/\alpha$, since every color class must avoid whole facets. This answers the inscribed case of Conjecture 1.4 of Dobbins and Lee~\cite{DL} and gives a rate toward their Question 1.9.
-\sources{Notes 32, 76, 87--89, 95 and 104--105. The general-position perturbation and the quantitative exponent are part of the written argument.}
+\sources{Notes 32, 76, 87--89, 95 and 104--105. Appendix~\ref{ch:lean} describes a separate construction proving the same rate with explicit coordinate bounds.}

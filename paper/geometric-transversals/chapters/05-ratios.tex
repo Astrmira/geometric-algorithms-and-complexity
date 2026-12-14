@@ -39,7 +39,12 @@ Given sites $U$ already selected, let $p_{B,t}(U)$ be the probability that some 
       \Phi_B(U)=\sum_{t=0}^{b-1}p_{B,t}(U),\qquad
       \Phi(U)=\sum_{B\in\mathcal A}\Phi_B(U).
 \]
-Averaging the decrease in $\Phi_B$ over one site of $B$ gives exactly $p_{B,0}(U)-p_{B,b}(U)$ by cancellation. This is at least $(\eta/b)\Phi_B(U)$, since a completed task has zero potential and an incomplete one has $p_{B,0}(U)=1$. Sites outside $B$ cannot increase it. As $|B|/n\ge1/R$, some site in $P$ therefore reduces the total potential by at least $\eta\Phi(U)/(bR)$.
+For $X$ uniform in $B$, conditioning on the first draw gives $\mathbb E p_{B,t}(U\cup\{X\})=p_{B,t+1}(U)$. Consequently
+\[
+ \Phi_B(U)-\mathbb E\Phi_B(U\cup\{X\})=p_{B,0}(U)-p_{B,b}(U)
+ \ge(\eta/b)\Phi_B(U).
+\]
+Indeed a completed task has zero potential. Otherwise $p_{B,0}(U)=1$, $p_{B,b}(U)\le1-\eta$ and $\Phi_B(U)\le b$. Sites outside $B$ cannot increase the potential. For a single draw uniform in $P$ the displayed decrease for each $B$ is weighted by $|B|/n\ge1/R$. Summing over $B$, some site therefore reduces the total potential by at least $\eta\Phi(U)/(bR)$.
 
 Starting at $\Phi(\varnothing)\le2bsR$, after $\lceil (bR/\eta)\ln s\rceil$ choices the potential is at most $2bR$. Every incomplete task contributes at least one and can be repaired with at most $b$ sites. This proves the $O(R(1+\ln s))$ estimate. Combining it with the unrestricted VC bound $O(R(1+\ln R))$ proves the upper bound.
 

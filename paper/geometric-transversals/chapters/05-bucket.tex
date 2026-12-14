@@ -29,7 +29,17 @@ We give the primal proof separately. A column may be counted on a subset $B_i$ o
 \end{equation}
 for a fixed positive integer $A$. Then all full traces with count at least $k$ can be hit with $8ALn/k$ points.
 
-Indeed maximize $|S|$ subject to separation, $|S|k\le2An$ and $\sum d_x^2\le66A|S|k$. Then $|S|k<An$. Each trace missed by the union of these guards has $\sum_{x\in U_j}d_x\ge32Ak$, since otherwise adjoining it increases the square sum by at most $2k+64Ak$ and preserves separation. First handle counts at least $2k$ recursively at twice the threshold. Pay at most $2ALn/k$ for the selected guards of the remaining layer. Give each row multiplicity $d_x$, with total at most $4An$, and recurse on the missed traces at threshold $32Ak$. The two recursive ratios are at most one half and one eighth of the original one. Induction on $\floor{n/k}$ gives the claim, beginning with $n<k$. Initially replicate each row 128 times if necessary.
+The hypothesis applies to every multiset formed from the original rows. A copy has its own index for counting. A selected copy projects to its original site for hitting. Initially multiply both the multiplicities and the threshold by 128 if necessary. This preserves $n/k$.
+
+For $k\le n$, first recurse at threshold $2k$ on counts at least $2k$. In the remaining layer choose the guards before selecting a subfamily. Maximize $|S|$ subject to separation, $|S|k\le2An$ and $\sum d_x^2\le66A|S|k$. Since $132A^2 n<160A^2n$, condition~\eqref{eq:load} forces $|S|k<An$. If the selected guards miss $C_j$, every selected $G_i$ misses it, so adjoining $j$ preserves separation. The size constraint survives since $k\le n$. The change in the square sum is
+\[
+ |U_j|+2\sum_{x\in U_j}d_x.
+\]
+If the sum over $U_j$ were below $32Ak$, this change would be at most $2k+64Ak\le66Ak$, contrary to maximality. Hence after replacing row $x$ by $d_x$ copies, every missed column has count at least $32Ak$. The new number of rows is $n'=\sum_xd_x\le4An$. Recurse on those missed columns. With $r=n/k$, the two recursive ratios are at most $r/2$ and $r/8$. Both remain within $R_0$. Induction on $\floor r$, starting with $n<k$, pays at most
+\[
+ 8AL(r/2)+2ALr+8AL(r/8)=7ALr\le8ALr
+\]
+including the guards of the selected family.
 
 \section{Unique winners and repeated group labels}
 Suppose each column in a layer belongs to a group with an order on its rows. It has at least $k/16$ marked rows in its counted trace. Write $p_x$ for the number of groups incident to $x$ through counted traces. Suppose for a separated family satisfying \eqref{eq:load} that
@@ -40,11 +50,11 @@ Let $H=16384$. On the rows $W$ with $d_x\le HA$ having two marks of one group, k
 \[
  An/16\le |S|k/16\le An/32+160An/H+HA|W|,\qquad n\le64H|W|.
 \]
-Outside $W$ either the marks have distinct groups or $d_x\le d_x^2/(HA)$. Retain each label independently with probability one half. Some realization leaves the prescribed pair as the only two covering counted columns at at least $2^{-HA}|W|$ rows.
+Outside $W$ either the marks have distinct groups or $d_x\le d_x^2/(HA)$. Retain each column independently with probability one half. At $x\in W$ the prescribed pair is the exact set of surviving columns counted at $x$ with probability $2^{-d_x}\ge2^{-HA}$. By linearity of expectation one choice works at $2^{-HA}|W|$ or more rows.
 
 Assume within each group that no five rows alternate in the marked part of one column outside the other counted trace. For each distinct surviving pair choose one row and sort these rows in the group order. A second half-sample makes adjacent different pairs yield different unique marked winners with probability at least $1/16$ as in Section~\ref{sec:dual-lower}. The word of unique marked winners after removing consecutive repetitions has no five-term alternation. By the order-three bound its length on $u$ labels is at most $K u$ with $K=O(1+\alpha(2AR_0))$, since $|S|\le2AR_0$. With four-term alternations forbidden one can take an absolute $K$ by the order-two bound. Hence the number of distinct pairs over all groups is at most $(16K+17)|S|$.
 
-If each pair of marks in a separated group has intersection below $k/D$, counting the surviving rows gives
+To see the pair count explicitly, let $b_g$ be the number of chosen rows for distinct pairs in group $g$, and $u_g$ its number of labels in $S$. Each successful adjacency forces a change between consecutive retained unique winners, since we use only the chosen rows. Thus $(b_g-1)/16\le K u_g$ for $b_g>0$. Sum using $\sum_g u_g=|S|$. If each pair of marked sets in a separated group has intersection below $k/D$, each surviving pair accounts for fewer than $k/D$ rows. Counting the surviving rows gives
 \[
  D n\le64H\,2^{HA}(16K+17)|S|k
        \le128H\,2^{HA}(16K+17)An.
@@ -56,9 +66,13 @@ At the outer level count the full trace. In a group let $Y$ be a common ordered 
 
 On $C_E$ take a constant-size VC net at relative threshold $1/(2\Gamma)$. On $B_E$ take the first and last positions $a,b$ and every $\max(1,\floor{k/D})$th position. If a required column $F$ survives, its first and last common marks $u,w$ enclose a selected position $z$, so $a<u<z<w<b$. Set $t=k/128$. At least $t$ entries of $B_F$ lie before $a$ or at least $t$ lie after $b$. Otherwise the $2t$ entries preceding $u$ and those following $w$ in $B_F$ supply $x\in(a,u)$ and $y\in(w,b)$ outside $C_E$, since the full intersection has size below $t$. Then $a,x,z,y,b$ give the forbidden alternation.
 
-Take the family extending right, reversing order for the other side. Let $s_F=\min D_F$ and $R_F=B_E\cap C_F\cap[s_F,\infty)$. It contains the common marks and lies in $B_F$ by the interval property. If $F,G$ have original full intersection below $t$, then $R_F,R_G$ cannot have four exclusive alternating positions. Indeed for an alternation $F,G,F,G$ the last three are genuinely exclusive in the full traces, since both suffixes have started. Before $s_F$ and after $b$ there are entries of $B_F\setminus C_G$, completing five terms. This argument does not require exclusivity of the first entry in the full traces.
+Take the family extending right, reversing order for the other side. Let $s_F=\min D_F$ and $R_F=B_E\cap C_F\cap[s_F,\infty)$. The interval $J_F$ contains $s_F$ and extends past $b$, so $D_E\cap D_F\subseteq R_F\subseteq B_F$. Suppose now that $|C_F\cap C_G|<t$. This is a separate pairwise condition on $F,G$, imposed by the inner guards below.
 
-Apply Section~\ref{sec:guards} internally with count $R_F$ on $B_E$ and full demand $C_F$. In every reweighted layer prepay the original full-intersection guards at threshold $t$, and a constant-relative VC net of its counted trace to force pairwise counted intersections below $k'/D'$ for its current threshold $k'$. The suffix restriction increases the trace count on $m$ sites by at most $m+1$, so VC dimension stays bounded. Use a single group, $A'=32$, marking every counted row. Then $32\sum p_x\le A'n'$ automatically, and the preceding four-term argument permits constant $K',D'$. The internal cost is $O_\Gamma(|B_E|/\ceil{k/D})=O_\Gamma(D)$. The original full intersections in this argument are measured before internal reweighting. Thus an outer separated family indeed has both small full intersections and small marked intersections.
+If $p_1<p_2<p_3<p_4$ alternate exclusively between $R_F$ and $R_G$, starting in $R_F$, then $s_F\le p_1$ and $s_G\le p_2$. From $p_2$ onward both suffixes have started, so $p_2,p_3,p_4$ are exclusive also in the full traces. The $2t$ members of $B_F$ before $s_F$ and the at least $t$ members beyond $b$ provide $x<s_F$ and $y>b$ in $B_F\setminus C_G$. Now $x,p_2,p_3,p_4,y$ give the forbidden five terms. This argument never uses full exclusivity at $p_1$. Exchanging $F,G$ excludes the reverse order.
+
+Apply Section~\ref{sec:guards} internally with count $R_F$ on $B_E$, threshold $\ceil{k/D}$ and full demand $C_F$. In each inner layer at threshold $k'$ use two guard sets per column. The first is a VC net on the original $C_F$ at relative threshold $1/256$, sufficient to hit every $C_G$ with $|C_F\cap C_G|\ge t$ since $|C_F|<2k$. The second is a VC net on the current copies of $R_F$ at relative threshold $1/(2D')$. It hits every counted intersection of size at least $k'/D'$. Both guarantees are symmetric. Thus separation gives both strict intersection bounds, each in its own measure. The suffix restriction multiplies the number of traces on $m$ sites by at most $m+1$, so VC dimension stays bounded. In the inner order place copies of a row consecutively. An exclusive alternation projects to one on the original rows, since consecutive terms of opposite type cannot be copies of one row.
+
+Use a single group, $A'=32$, marking every counted row. Then $32\sum p_x\le A'n'$ automatically. The four-term exclusion permits an absolute word constant $K'$, so choose $D'$ as a constant before forming the guards. The two sides together cost $O_\Gamma(|B_E|/\ceil{k/D})=O_\Gamma(D)$. Thus an outer separated family has both small full intersections and small marked intersections.
 
 \section{An exclusive chord cannot cross at very different scales}
 Normalize ratios into $[1,2]$. Suppose the horizontal radius of $F$ is at least 200 times that of $E$. Send $E$ to the unit disk and write $F=\{Q<1\}$ with $Q=A(x_1-c_1)^2+B(x_2-c_2)^2$ and $M=\max(A,B)\le10^{-4}$, $A,B\ge M/4$. Suppose the two chords joining pairs strictly inside one and outside the other cross at $z$, with endpoints $z+ru,z-su$ for the disk and $z+tv,z-wv$ for $F$, unit directions and positive lengths. Write
@@ -80,14 +94,21 @@ Orient rightward and take one representative per label at each source. For conse
 
 Suppose there are $J$ colors and exclusive crossings between same-color columns require the same group. Sample rows independently with probability $1/Q$, $Q=4k$. For each column with exactly two sampled rows draw the corresponding segment with group as label. For each incidence $(x,g)$ fix a column of group $g$ through $x$. The probability of obtaining the segment through $x$ and a given other member is at least $1/(2Q^2)$ by a union bound. These events are disjoint over at least $k/2$ choices. If $T$ counts sampled vertex-group incidences before deleting repeated edges, $\sum p_x\le16Q\,\mathbb ET$.
 
-Keep one column per endpoint pair. Convexity excludes an interior sampled vertex, and at a crossing with distinct endpoints both chords are exclusive. Apply the sweep separately per color. Each deleted edge costs at most two incidences. For columns $i,j$ set $u_{ij}=|C_i\cap C_j|$. The probability of two sampled common sites is at most $u_{ij}^2/Q^2$. Since $u_{ij}<k/\Gamma$ for separated pairs,
+Keep one column per endpoint pair in each color. Convexity excludes an interior sampled vertex, and at a crossing with distinct endpoints both chords are exclusive, since each column contains only its two sampled endpoints. Apply the sweep separately per color. If $v$ columns yield the same edge, $v-1\le\binom v2$ and each deletion loses at most two incidences. Put $u_{ij}=|C_i\cap C_j|$ in the present outer multiset. Two common sampled sites occur with probability at most $\binom{u_{ij}}2/Q^2$, so
+\[
+ \mathbb ET\le14Jn/Q+2Q^{-2}\sum_{i<j}u_{ij}^2,\qquad
+ \sum_{i<j}u_{ij}=\sum_x\binom{d_x}2 .
+\]
+Use $\sum p_x\le16Q\,\mathbb ET$, $Q=4k$ and $u_{ij}<k/\Gamma$ for separated pairs. Even using $\sum_x\binom{d_x}2\le\sum_xd_x^2$ gives
 \[
  \sum p_x\le224Jn+(8/\Gamma)\sum_x d_x^2 .
 \]
 Choose $A=64\cdot224(J+1)$, $\Gamma=64\cdot8\cdot160A$. Under \eqref{eq:load} the required $32\sum p_x\le An$ follows.
 
 \section{Producing the groups and the forbidden word}
-Write each ellipse as center $(h,t)$ and radii $(a,b)$, $1\le a/b\le2$. At scale $s=2^j\le a<2s$ group by $j$, by the four bins $\floor{32w/s}$ for $w=h,t,a,b$, and by one of eight signed coordinate permutations. Choose the permutation for each column so at least an eighth of its sites satisfy $0\le x-h\le3a/4$ and $y\ge t$ in the transformed coordinates. This is possible since two normalized coordinates cannot both exceed $3/4$ in absolute value. Color by $j\bmod9$, bins modulo 256 and the permutation. If scales differ in one color the ratio exceeds 256. At equal scale, intersecting columns have center differences below $4s$, so equal residues force equal bins. The chord condition follows with $J=9\cdot256^4\cdot8$.
+At the start of each outer layer, perturb its finitely many copies independently to have distinct coordinates on both axes, keeping every full incidence by strictness. Fix these positions and the groups for the whole layer before selecting the separated family. Project guards back to the original sites at the end.
+
+Write each ellipse as center $(h,t)$ and radii $(a,b)$, $1\le a/b\le2$. At scale $s=2^j\le a<2s$ group by $j$, by the four bins $\floor{32w/s}$ for $w=h,t,a,b$, and by one of eight signed coordinate permutations. Choose the permutation for each column so at least an eighth of its sites satisfy $0\le x-h\le3a/4$ and $y\ge t$ in the transformed coordinates. This is possible since two normalized coordinates cannot both exceed $3/4$ in absolute value. Color by $j\bmod9$, bins modulo 256 and the permutation. Use the original axes for the scale and chord comparison. If scales differ in one color the horizontal radii differ by a factor greater than 256. At equal scale, intersecting columns have center differences below $4s$, so equal residues force equal bins. The chord condition follows with $J=9\cdot256^4\cdot8$.
 
 Within a group take the common rows $Y$ satisfying $|(x-h)/a|\le7/8$ and $(y-t)/b\ge-1/8$ for every member. The chosen eighth for each column lies in $Y$, since parameters differ by at most $s/32$, at most $1/16$ of either relevant radius. Let $B_E=C_E\cap Y\cap\{x\ge h_E\}$. Order by the transformed horizontal coordinate, made distinct along both axes by perturbation.
 
