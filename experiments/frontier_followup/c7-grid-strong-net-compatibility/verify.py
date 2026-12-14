@@ -46,7 +46,7 @@ def enum(g,k):
   yield from dfs(i+1,A,C,j,H,forbid)
  return tuple(dfs(0,0,sum(1<<i for i in Vg),k,[],0))
 assert all(not enum(g,m+1) for g,m in enumerate(M))
-N=[[enum(g,m-d) for d in range(5)] for g,m in enumerate(M)]
+N=[[enum(g,m-d) for d in range(6)] for g,m in enumerate(M)]
 for (g,h),k in Q.items():
  cases=0
  for i in range(k):
@@ -70,12 +70,12 @@ def feasible(families):
         else:
             if feasible(reduced):return True
     return False
-for k in (6,7,8):
+for k in (6,7,8,9):
     ns=0
     for a in product(range(k+1),repeat=5):
         if sum(a)!=k or not all(a[i]+a[j]>=n for (i,j),n in Q.items()):continue
         ns+=1
-        assert all(d<5 for d in a),a
+        assert all(d<6 for d in a),a
         assert not feasible([N[i][d] for i,d in enumerate(a)]),a
     print('deficit',k,'pair-feasible patterns',ns,'global compatible zero')
-print(len(F),'cross traces; total deficit at least nine; all-ball net at least 81')
+print(len(F),'cross traces; total deficit at least ten; all-ball net at least 82')
