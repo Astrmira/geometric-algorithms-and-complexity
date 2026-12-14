@@ -9,4 +9,4 @@ How many points of an $N$-point set must one select to meet every halfspace cont
   With no restriction on the sample size, the sharp leading term for halfspace strong $\varepsilon$-nets is $b\varepsilon^{-1}\ln(1/\varepsilon)$. This determines the coefficient asked about by Mustafa and Varadarajan. For each fixed relative accuracy the halfspace lower bound needs only logarithmically many bits per coordinate. At the transition $r\sim cb\ln R$, one sample attains the limiting fraction $1-e^{-1/c}$ throughout any fixed compact interval of positive $c$. The lower bounds use random permutations of digits. A query can collect an interval of labels in one step, and a uniform estimate over starting positions lets several copies use a common coordinate.
 
 Comments
-22 pages, 2 figures. Includes Python programs for exact finite checks as ancillary files.
+23 pages, 2 figures. Ancillary files include Lean proofs of selected results and Python checks.

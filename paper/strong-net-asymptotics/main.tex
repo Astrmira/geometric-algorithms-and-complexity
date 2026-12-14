@@ -128,6 +128,8 @@ For the same families and coefficients, as $R=N/r\to\infty$,
        H_{\cF}(N,r)=(1+o(1))N\left(1-\exp\left\{-\frac{b\ln R}{r}\right\}\right).
 \end{equation}
 The relative error is uniform in $D\ge4$ and the integer threshold $r$.
+For the upper bound it is $O((1+\ln\ln R)/\ln R)$ by
+Lemma~\ref{lem:critup}.
 Fix $0<c_1<c_2<\infty$. As $N/b\to\infty$, a single $N$-point set
 for each $N,b$ and family attains~\eqref{eq:profile} simultaneously
 for all integers $r$ with
@@ -177,6 +179,14 @@ and $N/r\to\infty$, then
 \end{equation}
 For each fixed $r\ge2$ the stronger estimate
 $N-H_{\cF}(N,r)=\Theta_r(N^{1-1/(r-1)})$ holds.
+For every $2\le r\le N$, put $k=r-1$ and $m=\ceil{N^{1/k}}$. Then
+\begin{equation}\label{eq:finite-omit}
+ N-H_{\cF}(N,k+1)\le m^k-(m-1)^k
+ \le k(N^{1/k}+1)^{k-1}.
+\end{equation}
+For triples one has $N-H_{\cF}(N,3)\le\ceil{2\sqrt N}-1$.
+For the families lifting to dimension four and $N\ge5$, one may
+take $2^{-22}N^{1-1/k}$ as a lower bound on $N-H_{\cF}(N,k+1)$.
 \end{theorem}
 
 \subsection{Earlier bounds and the coefficient problem}
@@ -292,12 +302,12 @@ Multiplication by $2^D e^D p^{-D}$ and substitution of $p$ prove the lemma.
 \end{proof}
 
 \begin{proposition}\label{prop:upper}
-With arbitrary probability weights on a finite set, all halfspaces
-of mass at least $1/R$ can be hit by at most
+Let $D\ge4$ and $R\ge1$. For any probability weights on a finite set
+in $\R^D$, all halfspaces of mass at least $1/R$ can be hit by at most
 \begin{equation}\label{eq:upper}
- R\bigl(b\ln R+O(D(1+\ln\ln(4R)))\bigr)
+ R\bigl(b\ln R+80D(1+\ln\ln(4R))\bigr)
 \end{equation}
-sites, with an absolute implied constant.
+sites of positive weight.
 \end{proposition}
 \begin{proof}
 Let $L=\ln(4R)$, $\delta=1/L$ and
@@ -338,8 +348,15 @@ $k\le2(j+1)m/R$. The expected number of distinct missed traces is at most
  = 2^{1-D}R .
 \]
 We used $j+1\le2^j$ and $2^D e^{-B}<1/2$. Repair one realization
-by adding a point from each missed trace. Equal original sites may
-be identified. Since $\ln R/(L-1)=O(1)$, this gives~\eqref{eq:upper}.
+by adding a point from each missed trace. All points come from the
+sample, so have positive weight. Identify equal original sites.
+After division by $R$ the cost is bounded by
+\[
+ b\ln R+\frac{b\ln R}{L-1}
+   +\frac{L}{L-1}D(20\ln 2+3\ln L)+\frac1R+2^{1-D}.
+\]
+Here $L\ge\ln4$, so $\ln R/(L-1)\le1$ and $L/(L-1)<4$.
+Using $20\ln 2<14$ and $b\le D$ proves~\eqref{eq:upper}.
 \end{proof}
 
 Balls lift to halfspaces by $x\mapsto(x,\|x\|^2)$, and ellipses
@@ -347,23 +364,46 @@ by $(x,y)\mapsto(x,y,x^2,y^2)$. All the upper estimates thus apply
 to the indicated subfamilies. In particular $D/b\le5$ gives the
 uniform upper bound in Theorem~\ref{thm:lead}.
 
-\begin{lemma}\label{lem:critup}
-In the window~\eqref{eq:window}, put $c=r/(b\ln R)$. Then
-$H_{\cF}(N,r)/N\le 1-e^{-1/c}+o(1)$ uniformly in $c$ and $D$.
+\begin{lemma}[Uniform relative upper bound]\label{lem:critup}
+For the families of Theorem~\ref{thm:lead}, suppose $R=N/r\ge8$.
+Put $L=\ln R$, $x=bL/r$ and $f(x)=1-e^{-x}$. Then
+\begin{equation}\label{eq:profile-rate}
+ \frac{H_{\cF}(N,r)}{N}
+ \le f(x)\left(1+\frac{1000(1+\ln L)}{L}\right)
+          \left(1+\frac{2}{L}\right).
+\end{equation}
 \end{lemma}
 \begin{proof}
-On the lifted sample every heavy halfspace contains the trace of a
-halfspace containing exactly $r$ sites, by a generic choice of normal
-followed by translation. We may use the entire halfspace family here.
-For the number $J$ of these $r$-traces, Lemma~\ref{lem:shallow} gives
+Write $\sigma=1000(1+\ln L)/L$. The inequality
+$f(x)\ge x/(1+x)$ follows from $e^x\ge1+x$.
+If $r\le b$, then $x\ge L$ and the right side
+of~\eqref{eq:profile-rate} is at least one. If $x\le1/L$,
+apply~\eqref{eq:upper} to uniform weights. Since $D\le5b$ and
+$\ln\ln(4R)\le 1+\ln L$, we get
 \[
- \ln(J/N)\le b\ln R+O_{c_1,c_2}(D\ln\ln(4R))
+     H_{\cF}(N,r)/N\le (1+\sigma)x
+                      \le (1+\sigma)(1+1/L)f(x).
 \]
-since $r/D\asymp\ln R$ and $N=Rr$. Fix $\eta>0$. Retain each site
-independently with probability $p=\exp(-(1+\eta)b\ln R/r)$.
-Remove one site from each fully retained $r$-trace. The expected
-number left is at least $pN-Jp^r=pN-o(N)$. The complement hits
-all heavy ranges. Let $\eta$ decrease to zero.
+
+It remains to treat $r>b$ and $x>1/L$. Here $N>D$ and
+$r<bL^2$. In the lifted space each heavy trace contains a halfspace
+trace of size exactly $r$. Perturb the normal to break ties and
+translate the boundary, using all halfspaces in that space.
+For the number $J$ of such $r$-traces, Lemma~\ref{lem:shallow}
+with $K=\max(D,r)$ gives
+\[
+ J/N\le64^D R^b\max\{1,r/D\}^D\le64^D R^b L^{2D}.
+\]
+Retain each point independently with probability
+$p=\exp(-(1+\sigma)x)$ and remove one point from each fully retained
+$r$-trace. The complement hits all heavy traces. The expected
+fraction of points removed in the repair is at most
+\[
+   Jp^r/N \le 64^D L^{2D} e^{-\sigma bL}\le L^{-2},
+\]
+since $D\ln64+(2D+2)\ln L\le1000b(1+\ln L)$.
+By concavity $1-p\le(1+\sigma)f(x)$, and $f(x)\ge1/(L+1)$.
+Thus the repair adds at most $2f(x)/L$, proving the claim.
 \end{proof}
 
 \section{Queries on a network of digit permutations}\label{sec:network}
@@ -1255,6 +1295,16 @@ $p=(2C N r^3)^{-1/k}$ and delete one site from each retained
 $r$-trace. The expected number left is at least $Np/2$, as required
 since $r^{3/(r-1)}$ is bounded.
 
+For a lift to dimension four the constant can be made explicit.
+For $N\ge5$ use $K=\max(4,k+1)\le4^k$ in Lemma~\ref{lem:shallow}.
+There are at most $2^{16}N^2 K^2$ traces of size $k+1$.
+With $p=(2^{17}NK^2)^{-1/k}$ the expected number left is at least
+\[
+   Np-2^{16}N^2 K^2p^{k+1}=Np/2\ge 2^{-22}N^{1-1/k}.
+\]
+This argument applies to halfspaces in four dimensions, balls in
+three dimensions, the indicated unit balls and planar ellipses.
+
 \subsection{A query visiting one label at a time}
 
 Use the network of Section~\ref{sec:network} with arbitrary permutations
@@ -1310,20 +1360,39 @@ previous old scores on that line, so all unchanged entries there
 have distinct new scores.
 
 \paragraph{Short paths.}
-Let $n=2^{\ceil{\log_2 N}}$ and choose $d=k$ power-of-two radices with
-their binary logarithms as equal as possible and product $n$.
-It suffices here to consider $g$ large, since otherwise the trivial
-bound $N$ suffices in~\eqref{eq:small} after adjusting $C_0$.
-Take identity permutations. A set with no path increasing in every
-coordinate has size at most $\sum_i n/m_i$. Indeed remove the first
-selected point on each line in the first direction. Every remaining
-site has a possible predecessor. In each slice at fixed first digit
-the remaining sites must avoid a path increasing through all remaining
-directions, so induction proves the bound. Since $\min_i m_i\ge
-N^{1/k}/2$, this gives $4kN^{1-1/k}$. Delete arbitrary sites down to
-$N$ points. A path entirely among the survivors keeps its original
-trace. This proves the estimate with factor $k$, and suffices when
-$k\le g^6$.
+Take $d=k$ and identity permutations on a box of side lengths
+$m_1,\ldots,m_k\ge2$. A set avoiding paths that increase each digit
+once, from lowest to highest, has size at most
+\begin{equation}\label{eq:zero-digit}
+                \prod_i m_i-\prod_i(m_i-1).
+\end{equation}
+This counts the words with at least one zero digit. For $k=1$ the
+bound is one. For $k>1$ remove the first selected point of each
+nonempty line in the first direction. This costs at most
+$\prod_{i>1}m_i$ points and empties slice zero of the first digit.
+In every other slice the remaining points avoid a path increasing
+in each remaining direction. Indeed its first point would have a
+removed predecessor on its line, giving a full path. Apply induction
+in at most $m_1-1$ slices to get~\eqref{eq:zero-digit}.
+
+Keep any $N$ points of the box when its volume is at least $N$.
+Every full increasing path among the survivors still gives an exact
+$(k+1)$-trace. Thus the complement of any net obeys~\eqref{eq:zero-digit}.
+For balls in dimension four extend the three-dimensional realization
+by a zero coordinate, and use the paraboloid lift for halfspaces.
+Choosing all radices $m=\ceil{N^{1/k}}$ proves~\eqref{eq:finite-omit}
+by the difference of powers. In particular the coefficient on the
+right is at most $k+o(1)$ for fixed $k$. For $k=2$ take the two
+radices as equal as possible with sum $u=\ceil{2\sqrt N}$. Their
+product is $\floor{u^2/4}\ge N$, and~\eqref{eq:zero-digit} is $u-1$.
+For example, $H_{\cF}(1000,3)\ge937$ and
+$H_{\cF}(1000,4)\ge729$.
+
+For growing $k$ we also need an absolute constant in~\eqref{eq:small}.
+When $g$ is large choose $k$ powers of two whose product is
+$n=2^{\ceil{\log_2 N}}$ and whose exponents differ by at most one.
+Then $\min_i m_i\ge N^{1/k}/2$ and~\eqref{eq:zero-digit} is at most
+$\sum_i n/m_i\le4kN^{1-1/k}$. This suffices for $k\le g^6$.
 
 \subsection{Long paths and a conditional entropy bound}
 
@@ -1522,7 +1591,31 @@ For $r\le b$ its worst-case size is exactly $r-1$. Determining a
 corresponding asymptotic for higher dimensions and fixed $r>b$ would
 refine~\eqref{eq:profile} in the range where it gives only $H/N\to1$.
 
-\section*{Finite checks}
+\section*{Verification material}
+
+\paragraph{Lean statements.}
+Chapters~3, 8 and 9 of~\cite{GT} relate the counting and path
+arguments to other transversal problems. The research archive
+is~\cite{Archive}. We include the Lean~4 sources for the
+upper bounds. In \texttt{Shallow.halfspaces} the input is a finite
+probability law, repeated points are allowed, and the output meets
+both open and closed tests at cost~\eqref{eq:upper}.
+The declaration \texttt{Profile.upper\_profile} gives the finite
+bound~\eqref{eq:profile-rate}, and \texttt{Profile.uniform} gives the upper directions
+of Theorems~\ref{thm:lead} and~\ref{thm:profile} with the threshold
+for the relative error chosen before the dimension. The lifting maps
+are included. The matching lower bounds, the simultaneous construction
+and the short-coordinate estimates use the proofs in the text.
+
+For the omission problem, \texttt{Omit.fixed\_thresholds} covers
+three-dimensional balls, unit balls containing the origin, and
+planar ellipses both unrestricted and tangent to the axes. The
+finite estimates use \texttt{Omit.uniform}, \texttt{Omit.Carries.bound}
+and \texttt{Omit.Carries.three}. The logarithmic equivalence for
+growing $r$ in~\eqref{eq:omit} also uses the long-path argument
+of Section~\ref{sec:small}.
+
+\paragraph{Finite checks.}
 The accompanying Python programs check small switch tables by enumerating
 queries, comparing the score recurrences with direct enumeration, and
 testing strict geometric signs by integer or rational arithmetic.
@@ -1553,6 +1646,9 @@ The authors acknowledge the use of generative artificial intelligence in
 this work. They take full responsibility for the entire paper, including
 the validity of the mathematical arguments, the proper attribution of
 prior work, and the accuracy of the accompanying verification programs.
+For results formalized in Lean, this responsibility includes ensuring
+that the formal statements faithfully express the corresponding
+claims in the paper.
 
 \begin{thebibliography}{99}
 \bibitem{Azuma} K.~Azuma.
@@ -1562,6 +1658,15 @@ prior work, and the accuracy of the accompanying verification programs.
 \bibitem{CXZ} X.~Cao, W.~Xiao and W.~Zhao.
 \href{https://arxiv.org/abs/2612.15139v2}{Tight bounds for strong $\eps$-nets for three-dimensional balls and axis-parallel ellipses}.
 arXiv:2612.15139v2 (2026).
+
+\bibitem{GT} X.~Cao, W.~Xiao and W.~Zhao.
+\emph{Geometric transversals across scales: strong $\varepsilon$-nets,
+polytope facets, and navigable graphs}. Research manuscript, 2026.
+
+\bibitem{Archive} X.~Cao, W.~Xiao and W.~Zhao.
+\href{https://doi.org/10.5281/zenodo.25147506}{Geometric algorithms and
+complexity: strong epsilon-nets, navigable graphs, and formal proofs}.
+Research archive, Zenodo, 2026.
 
 \bibitem{CS} K.~L.~Clarkson and P.~W.~Shor.
 \href{https://doi.org/10.1007/BF02187740}{Applications of random sampling in computational geometry, II}.

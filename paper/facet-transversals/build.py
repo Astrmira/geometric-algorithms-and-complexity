@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 import zipfile
 
@@ -24,6 +25,7 @@ def companion() -> dict[str, bytes]:
     """Include only the transitive closure of the two audited results."""
     files = {
         "anc/README.md": source(HERE / "supplement.md"),
+        "anc/lean-audit.txt": source(HERE / "lean-audit.txt"),
         "anc/branch_tetrahedra.py": source(ROOT / "experiments/three_point_balls/branch_tetrahedra.py"),
     }
     for sub, lib, module in (
@@ -61,7 +63,7 @@ def package() -> bytes:
     return stream.getvalue()
 
 
-def compile_paper(folder: Path, name: str) -> bytes:
+def compile_paper(folder: Path, name: str) -> tuple[bytes, int]:
     env = dict(os.environ, SOURCE_DATE_EPOCH="1797120000", FORCE_SOURCE_DATE="1")
     for index in range(3):
         run = subprocess.run(
@@ -77,21 +79,40 @@ def compile_paper(folder: Path, name: str) -> bytes:
         r"undefined (references|citations)|multiply defined|Rerun to get|Overfull|LaTeX Error|Citation .* undefined", line)]
     if warnings:
         raise RuntimeError("\n".join(warnings))
-    return (folder / f"{name}-{index}.pdf").read_bytes()
+    pages = re.search(r"Output written on .*?\.pdf \((\d+) pages?,", log)
+    if pages is None:
+        raise RuntimeError("Could not determine page count from pdfLaTeX output.")
+    return (folder / f"{name}-{index}.pdf").read_bytes(), int(pages[1])
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive-only", action="store_true", help="skip the local PDF build")
+    parser.add_argument("--check", action="store_true", help="verify all four empty-sphere examples")
     args = parser.parse_args()
     data = package()
     with tempfile.TemporaryDirectory(prefix="facet-transversals-") as td:
         work = Path(td)
         with zipfile.ZipFile(io.BytesIO(data)) as arc:
             arc.extractall(work)
+        if args.check:
+            for cmd in (["branch_tetrahedra.py"],
+                        ["-c", "from branch_tetrahedra import verify; verify(4, 2, 52)"]):
+                subprocess.run([sys.executable, "-E", "-B", *cmd], cwd=work / "anc", check=True)
         if not args.archive_only:
-            named = compile_paper(work, "main")
+            named, pages = compile_paper(work, "main")
             (HERE / "main.pdf").write_bytes(named)
+            text = source(work / "main.tex").decode()
+            title = text.split("pdftitle={", 1)[1].split("}", 1)[0]
+            authors = text.split("pdfauthor={", 1)[1].split("}", 1)[0]
+            raw = text.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
+            abstract = "\n  ".join(" ".join(p.split()) for p in raw.strip().split("\n\n"))
+            figures = text.count(r"\begin{figure}")
+            fields = (f"Title\n{title}\n\nAuthors\n{authors}\n\nAbstract\n{abstract}\n\n"
+                      f"Comments\n{pages} pages, {figures} figures. Includes a Lean 4 formalization of "
+                      "the qualitative existence results and a Python checker for finite configurations "
+                      "as ancillary files.\n")
+            (HERE / "submission-fields.txt").write_text(fields, encoding="utf8")
     (HERE / NAME).write_bytes(data)
     print(f"Built {NAME} ({len(data)} bytes).")
 

@@ -15,6 +15,10 @@
 
 ## 证明索引
 
+第 4.2 节把允许的轴比数量与区间宽度分开。至多允许 $s$ 种轴比、可自由选择其取值时，对偶强网的最坏大小为 $\Theta(R\min\{s,\ln R\})$。下界只需取连续的 $64$ 的幂。给定任意具体的轴比集合后，间隔仍可能影响答案。
+
+第 9 节结合[强网准确首项论文](../strong-net-asymptotics/main.pdf)追踪几何参数。给定相对误差 $\delta>0$，某个只依赖 $\delta$ 的 $A$ 使原始网在 $c=\exp(R^A)$、对偶网在 $c=R^A$ 时能达到至少 $(1-\delta)R\ln R$。后一构造只用 $A\ln R$ 种以内的轴比。
+
 | 正文 | 关键检查 | 对应研究记录 |
 |---|---|---|
 | 第 2 节 | 递归代入的参数顺序、同一符号的全局系数、所有非成员的严格比较 | [38jl](../../notes/38jl_recursive_realization_by_full_cubics.md) |
@@ -26,6 +30,8 @@
 
 ## 构建和核验
 
+[Lean 核验记录](lean-audit.txt)保留定理类型和公理查询输出，投稿包中也附有这份记录。
+
 在总仓根目录使用 Python 3.10 及以上版本和带 TikZ 的 pdfLaTeX 运行
 
 ~~~sh
@@ -34,4 +40,4 @@ python -B paper/ellipse-nets/build.py --check
 
 脚本在临时目录解包、运行三份 Python 核验程序，再从包内源码编译具名稿并提取投稿字段。去掉 `--check` 可跳过 Python 核验。投稿包 `ellipse-nets-arxiv.zip` 只在本地生成，由 Git 忽略。
 
-Lean 附件根据 [Checks.lean](Checks.lean) 的导入关系提取本地依赖。解压后按[英文说明](supplement.md)单独用 Lake 构建。固定区间原始网定理、部分下界及构造有对应形式化版本。增长轴比的统一上界、对偶网增长项下界及并集上界在正文证明。
+Lean 附件根据 [Checks.lean](Checks.lean) 的导入关系提取本地依赖。解压后在 `anc/lean/analysis` 运行 `python -B replay.py`。固定正宽区间内的原始网和对偶网紧阶都有对应证明。对偶网上界的 Lean 版本采用遗传二元迹计数与重复抽样，随轴比区间放宽的代价较大。两参数统一上界、对偶增长项下界、并集上界及两条新推论的证明范围见[附件说明](supplement.md)。

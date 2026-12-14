@@ -1,0 +1,79 @@
+@[expose] def EpsNets3D.Transversals.Shallow.Lifted : {α ρ : Type} → (ρ → α → Prop) → ℕ → Prop :=
+fun {α ρ} R d =>
+  ∃ A c, (∀ (i : α), (A i) c = 1) ∧ ∀ (Q : ρ), ∃ v b, ∀ (i : α), R Q i ↔ 0 < (A i) v ∨ b = true ∧ (A i) v = 0
+@[expose] def EpsNets3D.Transversals.Profile.b : ℕ → ℝ :=
+fun d => ↑(d / 2) - 1
+@[expose] def EpsNets3D.Transversals.Profile.error : ℝ → ℝ :=
+fun t => (1 + Profile.slack t) * (1 + 2 / Real.log t)
+@[expose] def EpsNets3D.Transversals.Omit.Fixed : {α ρ : Type} → (ρ → α → Prop) → Prop :=
+fun {α ρ} R =>
+  ∀ (k : ℕ),
+    0 < k →
+      ∀ (δ : ℝ),
+        0 < δ →
+          ∀ᶠ (N : ℕ) in Filter.atTop,
+            Omit.order N k / 4194304 ≤ ↑N - ↑(H R N (k + 1)) ∧ ↑N - ↑(H R N (k + 1)) ≤ (↑k + δ) * Omit.order N k
+@[expose] def EpsNets3D.Transversals.Omit.Carries : {α ρ : Type} → (ρ → α → Prop) → Prop :=
+fun {α ρ} R =>
+  ∀ (m d : ℕ),
+    2 ≤ m →
+      ∃ f,
+        Function.Injective f ∧
+          ∀ (a b : ℕ), a ≤ b → b < m ^ d → ∃ B, ∀ i < m ^ d, R B (f i) ↔ i ∈ EpsNets3D.DigitPaths.path m d a b
+EpsNets3D.Transversals.Shallow.shallow_half {I : Type} [DecidableEq I] [Fintype I] {d : ℕ} (D : 0 < d)
+  (n : d < Fintype.card I) {K : ℕ} (k : d ≤ K) (m : K ≤ Fintype.card I) (V : I → Fin d → ℝ) :
+  ↑{S | S.card ≤ K ∧ ∃ w b c, S = Shallow.half V w b c}.card ≤
+    64 ^ d * (↑(Fintype.card I) / ↑d) ^ (d / 2) * (↑K / ↑d) ^ (d - d / 2)
+EpsNets3D.Transversals.Shallow.halfspaces {I : Type} [DecidableEq I] [Fintype I] {d : ℕ} {t : ℝ} (D : 4 ≤ d) (T : 1 ≤ t)
+  (P : Prob.Law I) (V : I → Fin d → ℝ) :
+  ∃ U,
+    (∀ i ∈ U, 0 < P.mass i) ∧
+      ↑U.card ≤ t * ((↑(d / 2) - 1) * Real.log t + 80 * ↑d * (1 + Real.log (Real.log (4 * t)))) ∧
+        ∀ (w : Fin d → ℝ) (b : ℝ) (c : Bool),
+          1 / t ≤ Shallow.mass P (Shallow.half V w b c) → ∃ i ∈ U, i ∈ Shallow.half V w b c
+EpsNets3D.Transversals.Shallow.ellipses : Shallow.Lifted EpsNets3D.ContinuousAxisEllipse2.contains 4
+EpsNets3D.Transversals.Profile.plane_lift (d : ℕ) : Shallow.Lifted Profile.affine d
+EpsNets3D.Transversals.Profile.ball_lift (d : ℕ) : Shallow.Lifted Profile.contains (d + 1)
+EpsNets3D.Transversals.Profile.open_unit_lift (d : ℕ) : Shallow.Lifted Profile.openUnit (d + 1)
+EpsNets3D.Transversals.Profile.upper_profile {α ρ : Type} {R : ρ → α → Prop} {N d r : ℕ} [Infinite α]
+  (h : Shallow.Lifted R d) (D : 4 ≤ d) (p : 0 < N) (u : 0 < r) (T : 8 ≤ ↑N / ↑r) :
+  have t := ↑N / ↑r;
+  ↑(H R N r) ≤ ↑N * (Profile.frac (Profile.gain d r t) * Profile.error t)
+EpsNets3D.Transversals.Profile.uniform {δ : ℝ} (v : 0 < δ) :
+  ∃ T,
+    8 ≤ T ∧
+      (∀ (t : ℝ),
+          T ≤ t →
+            ∀ {α ρ : Type} {R : ρ → α → Prop} {d : ℕ},
+              Shallow.Lifted R d →
+                4 ≤ d → EpsNets3D.extremalStrongNetSize R (1 / t) ≤ ↑(t * ((1 + δ) * Profile.lead d t))) ∧
+        ∀ {α ρ : Type} [Infinite α] {R : ρ → α → Prop} {d N r : ℕ},
+          Shallow.Lifted R d →
+            4 ≤ d →
+              0 < N → 0 < r → T ≤ ↑N / ↑r → ↑(H R N r) ≤ (1 + δ) * (↑N * Profile.frac (Profile.gain d r (↑N / ↑r)))
+EpsNets3D.Transversals.Omit.uniform {α ρ : Type} {R : ρ → α → Prop} {N k : ℕ} [Infinite α] (h : Shallow.Lifted R 4)
+  (n : 4 < N) (q : 0 < k) (u : k + 1 ≤ N) : Omit.order N k / 4194304 ≤ ↑N - ↑(H R N (k + 1))
+EpsNets3D.Transversals.Omit.fixed_thresholds :
+  Omit.Fixed EpsNets3D.ContinuousBall3.contains ∧
+    Omit.Fixed EpsNets3D.GridCorners.commonUnits ∧
+      Omit.Fixed EpsNets3D.ContinuousAxisEllipse2.contains ∧ Omit.Fixed Omit.touches
+EpsNets3D.Transversals.Omit.Carries.bound {α ρ : Type} {R : ρ → α → Prop} {N k m : ℕ} (h : Omit.Carries R) (hm : 2 ≤ m)
+  (hp : 0 < N) (hsize : N ≤ m ^ k) : N + (m - 1) ^ k ≤ H R N (k + 1) + m ^ k
+EpsNets3D.Transversals.Omit.Carries.three {α ρ : Type} {R : ρ → α → Prop} {N : ℕ} (h : Omit.Carries R) (p : 0 < N) :
+  N + 1 ≤ H R N 3 + ⌈2 * √↑N⌉₊
+EpsNets3D.Transversals.Omit.thousand_three {α ρ : Type} {R : ρ → α → Prop} (h : Omit.Carries R) : 937 ≤ H R 1000 3
+EpsNets3D.Transversals.Omit.four {α ρ : Type} {R : ρ → α → Prop} (h : Omit.Carries R) : 729 ≤ H R 1000 4
+'EpsNets3D.Transversals.Shallow.shallow_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Shallow.halfspaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Shallow.ellipses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Profile.plane_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Profile.ball_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Profile.open_unit_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Profile.upper_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Profile.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Omit.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Omit.fixed_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Omit.Carries.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Omit.Carries.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Omit.thousand_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EpsNets3D.Transversals.Omit.four' depends on axioms: [propext, Classical.choice, Quot.sound]

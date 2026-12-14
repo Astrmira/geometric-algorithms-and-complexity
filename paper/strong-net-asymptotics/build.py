@@ -14,6 +14,9 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent))
+from lean_supplement import collect_lean
+
 NAME = "strong-net-asymptotics-arxiv.zip"
 
 
@@ -64,6 +67,7 @@ if __name__ == "__main__":
     if paths.count(imports) != 1:
         raise ValueError("Update the helper imports in the self-contained path checker.")
     files["anc/permuted_paths.py"] = paths.replace(imports, helpers).encode()
+    files.update(collect_lean(HERE / "Checks.lean"))
     return files
 
 
@@ -130,7 +134,7 @@ def main() -> None:
     figures = text.count(r"\begin{figure}")
     size = f"{pages} pages, {figures} figures. " if pages else ""
     fields = (f"Title\n{title}\n\nAuthors\n{authors}\n\nAbstract\n{abstract}\n\n"
-              f"Comments\n{size}Includes Python programs for exact finite checks as ancillary files.\n")
+              f"Comments\n{size}Ancillary files include Lean proofs of selected results and Python checks.\n")
     (HERE / "submission-fields.txt").write_text(fields, encoding="utf8")
     (HERE / NAME).write_bytes(data)
     print(f"Built {NAME} ({len(data)} bytes).")

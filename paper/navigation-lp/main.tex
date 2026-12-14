@@ -250,6 +250,16 @@ In particular, a lower bound here constrains analyses that compare
 the output cost with this LP. It leaves open the performance of
 algorithms measured directly against an optimal graph.
 
+\paragraph{Fixed dimension and small budgets.}
+The one-source problem also has a different regime at small fractional
+cost. For $d\ge2$, the bound $W<d/(d-1)$ implies $\OPT\le d$.
+In dimension three there are instances with $82m+1$ non-source sites,
+$\OPT=3$ and $W=28m/(22m-1)$ for every integer $m\ge1$, giving a
+gap tending to $33/14$~\cite[Chapter 17]{GT}. These statements use
+the strict comparison in~\eqref{eq:LP}. The budget in
+Theorem~\ref{thm:budget} grows with the dimension and the number of
+sites.
+
 \paragraph{Paying once for a shared edge.}
 Translating $s$ to zero and mapping $u$ to $u/\norm u^2$ turns
 the sets $C_s(t)$ into halfspace traces. The strong net theorem of
@@ -489,6 +499,21 @@ power of two. Both list lengths are polynomial in $d,N$ since each
 $w_s\le N-1$. Only the input destinations need to be examined.
 \end{proof}
 
+\paragraph{An explicit one-source bound.}
+For $d\ge4$ one can also obtain the following estimate directly
+from the weighted halfspace theorem of~\cite[Section 2]{CXZ}.
+\begin{equation}\label{eq:one-explicit}
+ \frac{\OPT}{W}
+ \le (\floor{d/2}-1)\ln W+80d\bigl(1+\ln\ln(4W)\bigr).
+\end{equation}
+Translate the source to zero. Assign mass $x_{su}/W$ to
+$u/\norm u^2$ for each candidate neighbor $u$. By~\eqref{eq:sign}
+the open halfspace of every destination has mass at least $1/W$.
+The resulting net gives~\eqref{eq:one-explicit}. For a directed graph,
+each source can be optimized separately, so the global ratio is an
+average of one-source ratios weighted by their fractional costs.
+The shared-edge rounding above is needed for the undirected estimate.
+
 \section{A covering problem with a shared input}\label{sec:table}
 
 We describe the part of the lower bound that supplies the factor
@@ -699,7 +724,6 @@ active tables. A label site is created only once, however many
 groups use its table. Figure~\ref{fig:groups} illustrates the
 incidence pattern.
 
-\newpage
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
@@ -1407,7 +1431,24 @@ are powers of two of exponent $O_{m,U}(k)$, and the address lists
 remain injective. This gives the bit bound and completes the proof
 of Lemma~\ref{lem:table}.
 
-\section*{Finite checks}
+\section*{Verification material}
+\paragraph{Lean statements.}
+For related constructions and the wider research archive
+see~\cite[Chapters 15--17]{GT} and~\cite{Archive}. The accompanying
+Lean~4 files formalize the strict progress test,
+the sweep giving the kissing-number bound, and the shallow-trace
+estimate of Lemma~\ref{lem:traces} for labelled lists.
+The proof of~\eqref{eq:one-explicit} in
+\texttt{Nav.one\_source\_bound} uses \texttt{Shallow.halfspaces}
+on the probability law obtained from an optimal fractional cover.
+The three-dimensional example and
+the small-budget theorem cited in the introduction are included as
+\texttt{Cluster.simultaneous}, \texttt{Cluster.limit} and
+\texttt{Energy.small\_value}. The argument above connects these
+local covering tools to the graph problems. The shared-edge rounding
+and the simultaneous asymptotic lower bounds are proved in the text.
+
+\paragraph{Finite checks.}
 The accompanying programs verify the seven-site instance by integer
 distance comparisons. They also check the renewal rule on two binary
 words, the signs of the resulting core with two opposite directions,
@@ -1433,13 +1474,14 @@ Strict comparisons for the two-block placement & $765\,156$\\
 \end{tabular}
 \end{center}
 
-\clearpage
 \section*{Use of generative AI}
 The authors acknowledge the use of generative artificial intelligence
 in this work. They take full responsibility for the entire paper,
 including the validity of the mathematical arguments, the proper
 attribution of prior work, and the accuracy of the accompanying
-verification programs.
+verification programs. For results formalized in Lean, this
+responsibility includes ensuring that the formal statements faithfully
+express the corresponding claims in the paper.
 
 \begin{thebibliography}{99}
 \small
@@ -1450,6 +1492,15 @@ verification programs.
 \bibitem{CXZ} X.~Cao, W.~Xiao and W.~Zhao.
 \emph{Sharp asymptotics for strong $\varepsilon$-nets of halfspaces and balls}.
 Companion manuscript, 2026, Sections 2--6 and 8.
+
+\bibitem{GT} X.~Cao, W.~Xiao and W.~Zhao.
+\emph{Geometric transversals across scales: strong $\varepsilon$-nets,
+polytope facets, and navigable graphs}. Research manuscript, 2026.
+
+\bibitem{Archive} X.~Cao, W.~Xiao and W.~Zhao.
+\href{https://doi.org/10.5281/zenodo.25147506}{Geometric algorithms and
+complexity: strong epsilon-nets, navigable graphs, and formal proofs}.
+Research archive, Zenodo, 2026.
 
 \bibitem{Chvatal} V.~Chv\'atal.
 \href{https://doi.org/10.1287/moor.4.3.233}{A greedy heuristic for the set-covering problem}.

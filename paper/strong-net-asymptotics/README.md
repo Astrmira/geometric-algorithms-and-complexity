@@ -12,6 +12,10 @@ $$
 
 ## 证明索引
 
+第 2 节给出显式常数 80 的加权半空间网界，并在 $R\ge8$ 时给出门槛曲线上界的一致相对误差。定理 3 还给出有限样本估计。令 $k=r-1$、$m=\lceil N^{1/k}\rceil$，则在 $b=1$ 的各族上，$N-H(N,r)\le m^k-(m-1)^k$。当 $r=3$ 时可将右端改为 $\lceil2\sqrt N\rceil-1$。
+
+[Lean 核验入口](Checks.lean)包括一致上界及其几何提升。固定门槛遗漏数的形式化覆盖三维球、含原点单位球、平面轴平行椭圆和双轴相切椭圆。高维匹配下界、同时门槛、短坐标和增长门槛时的长路径证明见正文。
+
 | 稿件位置 | 主要内容 | 研究笔记 |
 |---|---|---|
 | 定理 1 和第 2 节 | 不限样本量时的准确首项 $b\varepsilon^{-1}\ln(1/\varepsilon)$，浅层点集计数与抽样上界 | [44](../../notes/44_halfspace_leading_constants.md) |
@@ -24,12 +28,16 @@ $$
 
 ## 构建与核验
 
+[Lean 核验记录](lean-audit.txt)保留定理类型和公理查询输出，投稿包中也附有这份记录。
+
 从仓库根目录运行以下命令。需要 Python 3.10 及以上版本和带 TikZ 的 pdfLaTeX。
 
 ~~~sh
 python -B paper/strong-net-asymptotics/build.py --check
 ~~~
 
-脚本收集正文和四个核验程序，在新的临时目录里解包，运行程序并从包中编译具名 PDF。题名、作者和摘要取自同一份 TeX。去掉 `--check` 可跳过有限实例，使用 `--archive-only` 可跳过 PDF 编译。
+脚本收集正文、四个 Python 核验程序和 Lean 证明源码，在新的临时目录里解包，运行有限实例核验并从包中编译具名 PDF。题名、作者和摘要取自同一份 TeX。去掉 `--check` 可跳过有限实例，使用 `--archive-only` 可跳过 PDF 编译。
+
+解包后在 `anc/lean/analysis` 运行 `python -B replay.py`，用 Lean 4.36.0 和锁定的 Mathlib 构建并检查公理依赖。该步独立于 `--check`。
 
 脚本在本目录生成 `strong-net-asymptotics-arxiv.zip`，只保留在本地。包内根目录的 `main.tex` 包含图和参考文献，单独编译即可。解压后也可以按[附件说明](supplement.md)在 `anc/` 下逐项运行核验程序，仅需 Python 标准库。

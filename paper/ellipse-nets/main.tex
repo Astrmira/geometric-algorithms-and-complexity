@@ -62,7 +62,9 @@ $\Theta(R[\ln(2+\alpha(R))+\min\{\ln R,\ln c\}])$ input ellipses.
 The constants are uniform for $R\ge2$ and $c>1$. At $c=1$ both
 bounds drop to $\Theta(R)$. For example, when $c=R$ the primal
 bound grows as $R\ln\ln R$ and the dual bound as $R\ln R$.
-For each fixed $c>1$ we also obtain the sharp union complexity
+With at most $s$ distinct ratios and no restriction on their span,
+the worst dual size is $\Theta(R\min\{s,\ln R\})$.
+For each fixed $c>1$ the sharp union complexity is
 $\Theta(n\alpha(n))$, even when all ellipses contain the origin.
 \end{abstract}
 
@@ -156,8 +158,9 @@ $c=\exp(R^\gamma)$ & $\ln R$ & $\ln R$\\
 \end{center}
 \noindent
 Entries are orders of growth as $R\to\infty$, for fixed $\gamma>0$.
-In particular the larger of the two net sizes depends on the width
-of the interval.
+For the dual problem we can also measure diversity by counting
+distinct ratios. A geometric progression of ratios already attains
+the worst order.
 
 \begin{theorem}[Unions and a common interior point]\label{thm:union}
 For every fixed $c>1$ the maximum union complexity of $n$ ellipses
@@ -837,6 +840,41 @@ another copy. Since $qM/R\le M/n$, Lemma~\ref{lem:grid} forces
 at least $qM/2\ge R(d+3)/16$ selections. This gives
 $\Omega(R\min\{\ln R,\ln c\})$ when the minimum of the logarithms
 is large. Otherwise the linear bound suffices.
+
+\subsection{A finite choice of aspect ratios}
+
+Let $D_s(R)$ be the supremum of the minimum dual net size over
+finite nonempty families with at most $s$ distinct horizontal-to-vertical
+semiaxis ratios. The ratios can be chosen freely. The next statement
+distinguishes the number of ratios from the width of an interval
+containing them.
+
+\begin{corollary}\label{cor:ratios}
+For every integer $s\ge1$ and real $R\ge2$, with absolute constants,
+\[
+                         D_s(R)=\Theta(R\min\{s,\ln R\}).
+\]
+One can use consecutive terms of a geometric progression of ratio
+$64$ for the lower bound, with the same progression for every $R$.
+\end{corollary}
+\begin{proof}
+Partition the input into its nonempty classes of equal ratio.
+Each class becomes a family of disks by a single horizontal scaling.
+Take a dual $1/R$-net in each class, of size $O(R)$ by the disk
+case of Section~\ref{sec:dual}. At any point the fraction of input
+ellipses covering it is a weighted average of the fractions in the
+classes, with weights proportional to the class sizes. Thus at least
+one class covers a deep point to relative depth at least $1/R$.
+Taking the union costs $O(sR)$. The general VC bound gives
+$O(R\ln R)$ independently of $s$.
+
+For $s\ge2$ set $d=\min\{s-1,\floor{\log_2 R}\}$ and $n=2^d$.
+At level $i$ the preceding construction uses exactly the ratio
+$8^{2i-d}$. A common horizontal scaling by $8^d$ makes the set of
+ratios $\{64^i:0\le i\le d\}$. The translated copies introduce no
+new ratios. The same argument with $q=\floor{R/n}$ forces at least
+$R(d+3)/16$ selections. For $s=1$ take $\ceil R-1$ disjoint disks.
+\end{proof}
 
 \subsection{Labels as points}
 
@@ -1637,6 +1675,8 @@ the proof of Theorem~\ref{thm:nets}.
 
 \section{Consequences and questions}
 
+\subsection{Cubic subgraphs}
+
 The last argument also applies directly to an ordered incidence
 matrix. This gives another interpretation of the table from
 Section~\ref{sec:table}.
@@ -1671,29 +1711,105 @@ condition (now vacuous), and bounded VC dimension. The selection
 and pair count therefore apply unchanged with $C_2=1,C_3=0$.
 \end{proof}
 
-The uniform estimates leave two distinctions worth investigating.
-First, how does the leading constant vary when the width grows
-with $R$? In particular, the orders coincide with the unrestricted
-ones in the last row of the table in the introduction. It would be
-useful to know when the leading constants also agree. Second, for
-a sparse set of allowed aspect ratios, the span and the number of
-ratios can be very different. A union of the nets for $s$ individual
-ratios costs $O(sR)$ in either direction, by applying the single-ratio
-bound in each class. The interval bounds give a different estimate
-in terms of the extreme ratios. Which configurations of the $s$
-ratios maximize the required size?
+\subsection{When the unrestricted coefficient is attained}
+
+The constructions in our companion paper~\cite{Sharp} give more
+information at the wide end of the range. In particular, achieving
+nearly the full dual coefficient requires only logarithmically many
+distinct ratios.
+
+\begin{corollary}\label{cor:coefficient}
+For each $0<\delta<1$ there is a constant $A=A(\delta)>0$ such
+that, for all sufficiently large $R$,
+\[
+  F_{\pr}(R,\exp(R^A))\ge(1-\delta)R\ln R,\qquad
+  F_{\du}(R,R^A)\ge(1-\delta)R\ln R .
+\]
+In the second inequality one can use at most $A\ln R$ distinct
+ratios. Consequently the leading term is $R\ln R$ in the primal
+problem if $\ln\ln c/\ln R\to\infty$ and in the dual problem if
+$\ln c/\ln R\to\infty$.
+\end{corollary}
+\begin{proof}
+We record the parameter bounds in the two constructions
+of~\cite[Sections 6--8]{Sharp}. In both take one component, and
+fix all accuracy parameters to give coefficient at least $1-\delta$
+for large $R$.
+
+For the primal bound use the fully occupied table with fixed radix
+$m$ and $d=\floor{\log_m R}$. Realize each copy separately and
+translate copies sufficiently far apart that all cross incidences
+are absent. Thus one copy suffices for choosing the geometric base
+$C$. In the notation of~\cite[Section 6]{Sharp} the semiaxes are
+$C^{-4H_a}/8$ and $1+s$, where $0\le s\le1$ and
+\[
+ H_a=1+\sum_{i=1}^d3^{a_i}B_i,\qquad
+ B_i=(16\cdot3^{m-1})^{i-1},\qquad 0\le a_i<m.
+\]
+The base $C$ can be fixed independently of $d$. Indeed the output
+word $v$ is encoded by $Y(v)=\sum_i C^{-3\cdot3^{v_i}B_i}$.
+If $v,t$ first differ at digit $j$, put $E=3^{\min(v_j,t_j)}B_j$.
+The leading term of the difference is $\pm C^{-3E}$ and the
+remaining terms together have magnitude at most
+$2C^{-3E}/(C^3-1)$. For an input $h>a$ with corresponding output
+$v\ne t$ the two quantities compared are
+\[
+  \frac{(Y(v)-Y(t))^2}{(1+s)^2}
+       \quad\text{and}\quad 2x-x^2,\qquad x=8C^{-4(H_h-H_a)}.
+\]
+They are comparable to $C^{-6E}$ and $C^{-4(H_h-H_a)}$, respectively,
+with absolute constants for $C\ge4$. The exponent comparison
+in~\cite[Section 6]{Sharp} excludes equality, so the exponents differ
+by at least two. The cases $h\le a$ or $v=t$ follow directly from
+$x\ge8$ or a zero numerator, respectively. Thus a fixed sufficiently
+large $C$ preserves every sign.
+The geometric sum gives $H_a\le R^{O_\delta(1)}$, as required.
+
+For the dual bound use the renewal construction of~\cite[Section 8]{Sharp}.
+At word level $i$ the two semiaxes are $Q^i/w_h$ and $Q^{-i}$.
+The base $Q$ and the finite list of positive local values $w_h$
+depend only on $\delta$. There are $O_\delta(\ln R)$ levels.
+The ratios $Q^{2i}/w_h$ and their reciprocals are therefore at most
+$R^{O_\delta(1)}$, and there are at most $O_\delta(\ln R)$ distinct
+ratios in total. Translations leave them unchanged. Increase $A$
+to cover both constructions. Monotonicity and the unrestricted
+upper bounds of~\cite{Sharp} give the final assertions.
+\end{proof}
+
+\subsection{Further questions}
+
+For fixed $\gamma>0$, how does the leading constant depend on
+$\gamma$ in the primal problem for $c=\exp(R^\gamma)$ and in the
+dual problem for $c=R^\gamma$? In particular, does any fixed
+$\gamma$ suffice for leading coefficient one?
+
+Corollary~\ref{cor:ratios} determines the worst dual order
+over all choices of $s$ ratios. What is the corresponding primal
+order? For a prescribed set of ratios, can one quantify the effect
+of gaps between consecutive ratios in either problem?
 
 \section*{Verification material}
 The ancillary files include exact finite checks of the recursive
 cubic comparisons, the transfer to ellipses, the octal realization
 of the binary grid and the two uses of clipped alternations.
-They also provide Lean
-sources for the cubic and union lower bounds, the fixed-interval
-primal result, the fixed-interval dual lower bound and the primal
-lower bound from growing aspect ratios. The proofs of the uniform
-upper bounds, the dual construction with growing aspect ratios and
-the union upper bound are given here in mathematical form. The
-ancillary guide identifies the precise statements and dependencies.
+For the fixed-interval problem see also Chapters~4 and~5
+of~\cite{GT} and the research archive~\cite{Archive}. The accompanying
+Lean~4 files cover the cubic and union lower bounds,
+the fixed-interval primal and dual orders, and the primal lower bound
+from growing aspect ratios. In particular, \texttt{Dual.plane}
+allows both boundary conventions and includes the endpoints of the
+aspect interval. For $0<l<h$, \texttt{Dual.dual\_order} gives
+attainment of the worst minimum for ratios in $(l,h)$.
+
+The formal proof of the fixed-interval dual upper bound uses an
+alternative argument. It counts traces of size two on subfamilies
+and applies repeated sampling. For $h/l\le 2^{j+1}$ it incurs a
+factor proportional to $(j+1)^2$ in front of $R\ln(2+\alpha(R))$.
+Sections~\ref{sec:unions} and~\ref{sec:dual} instead give the additive
+dependence in~\eqref{eq:dual}. The uniform upper bounds, the union
+upper bound, the growing-aspect dual construction and
+Corollary~\ref{cor:ratios} are proved in the text.
+Corollary~\ref{cor:coefficient} uses the constructions of~\cite{Sharp}.
 
 \section*{Use of generative AI}
 The authors acknowledge the use of generative artificial intelligence
@@ -1714,6 +1830,15 @@ Earlier version at \href{https://arxiv.org/abs/2612.15139}{arXiv:2612.15139}.
 \bibitem{Sharp} X.~Cao, W.~Xiao and W.~Zhao.
 \emph{Sharp asymptotics for strong $\varepsilon$-nets of halfspaces and balls}.
 Companion manuscript, 2026.
+
+\bibitem{GT} X.~Cao, W.~Xiao and W.~Zhao.
+\emph{Geometric transversals across scales: strong $\varepsilon$-nets,
+polytope facets, and navigable graphs}. Research manuscript, 2026.
+
+\bibitem{Archive} X.~Cao, W.~Xiao and W.~Zhao.
+\href{https://doi.org/10.5281/zenodo.25147506}{Geometric algorithms and
+complexity: strong epsilon-nets, navigable graphs, and formal proofs}.
+Research archive, Zenodo, 2026.
 
 \bibitem{ES} A.~Efrat and M.~Sharir.
 \href{https://doi.org/10.1007/s004549910012}{On the complexity of the union of fat convex objects in the plane}.

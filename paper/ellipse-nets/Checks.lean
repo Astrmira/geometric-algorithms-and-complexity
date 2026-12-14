@@ -5,6 +5,7 @@ public import EpsNetsAnalysis.TwoB.Dual
 public import EpsNetsAnalysis.TwoB.Sharp
 public import EpsNetsAnalysis.TwoB.ZeroWidth
 public import EpsNetsAnalysis.BinaryAspect
+public import EpsNetsAnalysis.Transversals.Dual.Maximum
 
 open EpsNets3D EpsNets3D.TwoB
 
@@ -33,3 +34,16 @@ open EpsNets3D EpsNets3D.TwoB
 #print axioms interval_dichotomy
 #print axioms dual_log_lower
 #print axioms BinaryGrid.aspect_lower
+
+open EpsNets3D.Transversals
+
+#print Dual.Interval
+#print Dual.cost
+#print Dual.factor
+#check Dual.plane
+#check Dual.sharp_dual
+#check Dual.dual_order
+#print axioms Thin.Simple.net
+#print axioms Dual.plane
+#print axioms Dual.sharp_dual
+#print axioms Dual.dual_order

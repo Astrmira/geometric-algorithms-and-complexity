@@ -14,6 +14,9 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent))
+from lean_supplement import collect_lean
+
 NAME = "ellipse-nets-arxiv.zip"
 
 
@@ -35,32 +38,7 @@ def companion() -> dict[str, bytes]:
         program = program.replace("按 38jl 的量词次序构造，", "")
         files["anc/" + name + ".py"] = program.encode()
 
-    lean = ROOT / "lean"
-    roots = {"EpsNetsAnalysis": lean / "analysis", "EpsNets3D": lean}
-    for folder in roots.values():
-        for name in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
-            path = folder / name
-            files["anc/" + path.relative_to(ROOT).as_posix()] = source(path)
-
-    todo = [("anc/lean/analysis/Checks.lean", HERE / "Checks.lean")]
-    while todo:
-        key, path = todo.pop()
-        if key in files:
-            continue
-        files[key] = source(path)
-        for line in files[key].decode().splitlines():
-            match = re.fullmatch(r"(?:(?:public|private|meta)\s+)*import\s+(.+)",
-                                 line.partition("--")[0].strip())
-            if not match:
-                continue
-            name = match[1].strip()
-            root = name.partition(".")[0]
-            if root == "Mathlib":
-                continue
-            if root not in roots or not re.fullmatch(r"\w+(?:\.\w+)*", name):
-                raise ValueError(f"Check import {name} in {path}.")
-            child = roots[root].joinpath(*name.split(".")).with_suffix(".lean")
-            todo.append(("anc/" + child.relative_to(ROOT).as_posix(), child))
+    files.update(collect_lean(HERE / "Checks.lean"))
     return files
 
 
