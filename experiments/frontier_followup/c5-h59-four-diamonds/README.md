@@ -1,0 +1,14 @@
+# C5 H59: four disjoint diamonds are impossible
+
+In the original Euclidean three-space sixteen-site C5 setting, assume H (the complement of the full exact two-site trace graph) is K4-free and has 59 edges. It cannot contain four vertex-disjoint diamonds. The previous H60 closure is not used to impose a 4/5/6 join cap at H59; both seven- and eight-edge joins are genuinely allowed in this search. This is an exact finite restriction, not a proof that H59 itself is impossible.
+
+If four diamonds partition the sites, their internal edges total 20 and their six joins total 39. For any pair of diamonds a join has at most eight edges because a site can attach at most twice to the other's four vertices. It has at least two: deleting one diamond removes at most its five internal edges, the selected join, and up to 16 edges to the last two diamonds, whereas the induced twelve-set cap of 36 requires deleting at least 23 edges. For any triple of diamonds their cross joins total at most 21 by the same induced-twelve cap (15 internal edges). The sum of these totals over four triples is 78, so their maximum is at least 20. Choose a maximizing triple A,B,C. Its sorted joins are one of
+\[
+ (8,8,4),(8,7,5),(8,6,6),(7,7,6),\qquad
+ (8,8,5),(8,7,6),(7,7,7).
+\]
+They can be placed in the designated positions AB,AC,BC by relabeling the three blocks. Fix the usual integer internal mask of a diamond. Enumerate every legal join bitmap of each size 2–8 with per-side attachment caps and inherited monotone common-neighborhood and forced-triple/reversal tests. Normalize AB under internal A and B automorphisms, then normalize AC under C automorphisms only, and enumerate BC fully. Both reductions use only as-yet-free relabelings and preserve coverage for the fourth block D.
+
+For each surviving twelve-site triple chart, enumerate D's three join sizes with exact total 39 minus the three known joins. Other triples cannot exceed the selected maximum; this is a constraint on the isolated integer edge counts, not on later graph labels. Normalize AD under D automorphisms only, then enumerate BD and CD without any quotient. Reject prefixes only by the same hereditary geometric tests. The complete graphs are again checked for all 1,820 four-vertex deletions (at least 23 incident H edges). Across the seven triples there are 259 surviving twelve-site charts and 115,734 full joined charts tested, with zero accepted H59 graphs. Explicit surviving *prefixes* are printed as replay references, not asserted realizable as geometrical full graphs. Thus any K4-free H59 graph has at most three vertex-disjoint diamonds.
+
+Compile g++ -O3 -std=c++17 triple.cpp -o triple and compare ./triple output to TRIPLE.txt. The inherited exact adjacency predicates are included in base.cpp. No SAT solver or numerical geometry is used.

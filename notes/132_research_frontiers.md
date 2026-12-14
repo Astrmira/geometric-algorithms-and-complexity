@@ -64,6 +64,8 @@
 
 ### A2　二维无向最少边可导航图的精确复杂性
 
+**局部任意有理价仍可精确。** [有价代表基](../experiments/frontier_followup/a2-rational-option-basis/README.md)在归一化普通剩余匹配边价格有界时支持任意有理局部选项价与顶点偏移，不要求双胞类型少。一般所有价格位复杂度精确仍开放。
+
 **三行完整笛卡尔模型的 k-only 随机 FPT。** [单侧删除与外代数筛](../experiments/frontier_followup/a2-all-port-exterior/README.md)处理所有端口与任意相互依赖：多项式有界整数价精确、一般有理价有随机相对误差近似；任意二进制大整数价的位复杂度精确算法、以及非笛卡尔模型仍开放。
 
 **任意有理价的四端口精确算法。** [带价双胞类型压缩](../experiments/frontier_followup/a2-weighted-twin-ports/README.md)在残余图有有界种类可删带价顶点时给确定性 FPT，允许密集和环状相互作用；不等同于一般仅按 k 参数化。
@@ -221,6 +223,8 @@ $$
 <a id="b3"></a>
 
 ### B3　只观察无序超边时的强检测与恢复
+
+**恢复概率的精确公式降至 c≥1.515。** [条件类型拟合与 30 层有理自举](../experiments/frontier_followup/b3-critical-erasure-bootstrap-1515/README.md)将拟合改进推过了局部收缩阈值；不涉及算法效率。
 
 **拟合起点的精确密度降至 1.51。** [条件真类型界](../experiments/frontier_followup/b3-conditional-true-type-fitter/README.md)不改变算法输入，在分析中条件化真边类型即可达到 .629；不等于 1.51 已达到局部收缩或精确恢复。
 
@@ -390,6 +394,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**H59 的无四团分支必须打包 2 至 3 个菱形。** [每块都有相离菱形](../experiments/frontier_followup/c5-h59-every-diamond-paired/README.md)与[四块互不相交排除](../experiments/frontier_followup/c5-h59-four-diamonds/README.md)合起来；还不是 62 条的普遍下界。
+
 **H59 的无菱形类排除。** [有限覆盖证书](../experiments/frontier_followup/c5-h59-diamondfree-closure/README.md)继续缩小 61 条球迹的可能等号类；含菱形的一般情形仍需处理。
 
 **C5 下界提高到 61，H60 全部排除。** [完整证书](../experiments/frontier_followup/c5-h60-complete-closure/README.md)覆盖 23 种含四团的标签剖面，结合此前无四团排除，证明原 16 点、最小强网为 12 的模型至少有 61 条精确二点球迹；尚不知 61 是否可达。下列较早条目保留为推导历史。
@@ -442,6 +448,8 @@ $$
 
 ### C6　空球接触、空单形与多胞体刻面
 
+**四重交点的循环编码有欧拉判据。** [30 条真实直线](../experiments/frontier_followup/c6-euler-quadruples/README.md)给循环编码恰需六维的面板，不排除任意非循环嵌入用更少维数。
+
 **有限二重／三重关联。** [平面图判据与真三重交点](../experiments/frontier_followup/c6-finite-pair-triple-classifier/README.md)分类带私有单点的二重面板，并构造精确四维 99 点实例，说明保序限制和任意有限编码有本质差别。
 
 **六标签平面序的精确判据。** [四纤维反例](../experiments/frontier_followup/c6-four-fiber-nonlinear/README.md)在保凸序平面或独立二次分数类要求五维；[平面序判据](../experiments/frontier_followup/c6-planar-cycle-classifier/README.md)给出裸关联面板在四维可实现的充要条件，任意三个循环序都可实现。一般编码仍开放。
@@ -473,6 +481,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**九离群点的逐标签限制。** [精确亏损公式](../experiments/frontier_followup/c7-nine-label-deficit/README.md)说明要到 551 至少两枚内层离群点，要到 553 则恰四枚且不能有指定投影冲突；仅必要条件，不是构造。
 
 **九离群点与射影障碍。** [层与相邻配对判据](../experiments/frontier_followup/c7-nine-outlier-types/README.md)给九离群点模型上界 553；[完整射影盒证书](../experiments/frontier_followup/c7-550-projective-full-cube/README.md)排除 550 构型在分母为正的 ±1/3 射影参数盒内（含可把部分点推任意远的极限）补回 71 条缺失球迹。一般 551 仍未解决。
 
