@@ -1,0 +1,19 @@
+# C5 H59: complete exclusion of the remaining three-diamond rosters
+
+For the original sixteen-site Euclidean-three-space C5 problem, let H be the complement of the exact two-site trace graph. Suppose H is K4-free with 59 edges. The prior diamond-free, every-diamond-paired, no-four-diamonds and packing-two results force exactly three disjoint diamonds. The prior sparse-remainder result forces their four-site remainder to have at least three edges, and no-four-diamonds plus K4-free requires at most four. If L is the sum of the three internal joins between diamonds and r is the residual edge count, the isolated diamonds have 15 internal edges and the four residual vertices attach at most twice to each diamond, so L+r≥20. The induced twelve-site 36-edge cap gives L≤21, and the already complete dense high packet excludes each L=19,20,21. Thus the only outstanding rosters are L=16,r=4; L=17,r=3 or 4; and L=18,r=3 or 4, with a total of twelve residual graph types by isomorphism. The exact replay here excludes all twelve. Therefore **any H59 must contain K4**; no statement is made about that remaining branch, physical attainment, or a general H58 bound.
+
+## Exact independent residual-first recursion
+
+1. Fix a residual shape; the Python audit computes canonical masks under all 24 four-vertex permutations, proving that 7/11/19 and 30/39 cover distinct three- and four-edge shapes. At each of the three diamonds, enumerate every possible 4×4 residual-to-diamond cross mask, with the inherited at-most-two neighbors in the diamond per residual site. **No reverse cap is imposed on a diamond vertex into the residual**, whether the residual is a cycle, paw, or smaller shape. The required total residual cross edges is 44−L−r, so any individual residual join may have between 8−(L+r−20) and 8 edges.
+2. Apply the inherited local common-neighbor/K4/forcing/reciprocal guards on these exact pieces; normalize an individual cross mask only under its own diamond's internal automorphisms, permuting its diamond rows and keeping every residual column fixed. Each diamond may be independently relabeled, without affecting its future joining edges because all future masks are still considered in the relabeled coordinates. As anchors have identical internals, choose an unordered triple of these normalized masks and allow every ordered allocation of sizes to their three connecting joins. This does not require their sizes to be sorted relative to their residual-mask labels.
+3. Reattach all diamond-diamond joins. By four-vertex touch and the outside per-vertex anchor cap each join size is 2…8; this replay actually includes e8, avoiding a reliance on its separate analytic exclusion. The pair cache catalogs every candidate bitmask for a given pair of residual attachments, retaining only those passing the same inherited guards on the complete known twelve-site pair-plus-residual subgraph. All three converted joins are then combined on the full 16-site partial graph, with live guards. At completion check the four-vertex touch lower bound 23 on all 1,820 quadruples. No optimistic bound is used to infer physical feasibility.
+4. The seven trace counters are exact attachment-pattern rosters, live roster tests, nonempty cached size allocation tuples, live charts after first and then second join, all local-safe full charts, and all touch-safe charts. The last two are zero on every remaining stratum. Python independently verifies the entire shape/stratum roster, its uniqueness, and the final zero columns.
+
+    g++ -O3 -std=c++17 normalized.cpp -o normalized
+    for r in 30 39; do ./normalized 16 "$r" | diff - "n-16-$r.txt"; done
+    for l in 17 18; do
+      for r in 7 11 19 30 39; do ./normalized "$l" "$r" | diff - "n-$l-$r.txt"; done
+    done
+    python -B audit.py | diff - AUDIT.txt
+
+The result is exact integer graph exhaustion under established necessary geometric conditions, not a numerical coordinate embedding.
