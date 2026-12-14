@@ -1,0 +1,7 @@
+# H52, Q36, E32: an eleven-set with 28 edges has at most five degree-four sites
+
+Use the [linked-core bounds](../c5-h52-q36-e32-degree4-at-most4/README.md). Fix **any** 28-edge eleven-set R and let D be its degree-four sites. The eleven-core census has no row with |D| above six, and only twenty with |D|=6. At least one exterior site x has four contacts into R. Otherwise the five exterior sites add at most 15+8 edges, not the required 24. Here a five-set with nine or more edges has a pair with two touching edges among its common neighbors.
+
+For S=R+x let L be the degree-four sites in S. We have |L|=1+|D|−|D intersect N(x)|, and L is independent. Thus if |D|=6 then |L| is three or four, using the linked-core bound |L|≤4. Grow all S of these two sizes from the twenty rows; 67 and nine classes respectively survive local closure and isomorphism. Extend the resulting 76 cores by the same four-site procedure. **No maximality tie is imposed here.** We replace the comparison key threshold by 5·13^7−1, since the leading base-13 digit on a valid 32-edge twelve-set counts its degree-four sites and is at most four. We keep the failure flag for low or adjacent degree-four sites. The resulting search has zero full labels.
+
+Run `sh replay.sh` with the sibling packet present. COUNTS lists |D|=6 rows, the two growth receipts and the full extension receipt in the same format as that packet. No other case is excluded here.

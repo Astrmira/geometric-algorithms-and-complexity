@@ -1,0 +1,21 @@
+# H52, Q36, E32: a maximizing twelve-set has at most four degree-four sites
+
+Use the [ten-site bound](../c5-h52-q36-e32-tencap24/README.md). The maxima at sizes 10 through 15 are bounded by 24,28,32,36,41,47. For a twelve-set S with 32 edges, the set L of degree-four vertices is independent and all other vertices have degree at least five. We show |L|≤4.
+
+## The eleven-to-twelve incidence step
+
+If L is nonempty remove any x in L, leaving an eleven-set R with 28 edges and minimum degree at least four. The |L|−1 other sites in L still have degree four in R. By the [ordered-block enumeration](../c5-h53-regular14/README.md), now with eleven vertices, degree sum 56 and excess 12 over minimum four, the local guards yield 15,896 rows. Their induced degree-four graphs all have independence number at most five, by direct subset tests. Thus |L|≤6. For |L|=6,5 try every four-contact mask on R leaving exactly |L|−1 degree-four sites untouched and independent. Conversely this generates every required S, since a site of R touched by x increases its degree. Apply ok, force, the five-set test, [forced closure](../c5-h52-ten-site-cap25/README.md) and exact [color-aided isomorphism](../c5-h53-mid32/README.md). For |L|=6 there are 1,350 trials and 20 classes. For |L|=5 there are 36,035 trials and 248 classes.
+
+## Full extension
+
+Choose S maximizing the sum of 13^(11−degree) over all twelve-sets with 32 edges. The base exceeds twelve, so this maximizes |L| first. A counterexample to the claimed upper bound therefore occurs among the classes above.
+
+The four remaining sites add twenty edges with at most four contacts apiece. If they span six edges their contact lists are 2444 or 3344. With five edges, they form a diamond with counts 3444 and either a tip or a universal site having three. With four edges they form a paw or a four-cycle, counts 4444. These six cases are the rows of patterns; reorder each deterministically with high contacts first, breaking ties by adjacency masks. Repeat masks freely; order twins of identical contact degree by nonincreasing masks.
+
+Enumerate all two-, three- and four-contact masks. Use ok and force on each, adding the five-site, forced-closure and density tests for four contacts. Test every pair used (including its exterior adjacency) on its fourteen-site induced graph. Cache by unordered mask pair and adjacency within a core. A rejection from either labeling is necessary, even if a successful partial test in one orientation omits a check in the other. On extensions to 15 and 16 sites test the entire induced prefix. Density tests inspect subsets of sizes 12 through 15 containing the newest row, against the above ceilings, enforcing the maximal key, minimum degree and L independence for 32-edge ties. An omitted subset test can only admit extras. On scaffolds after two and three rows also impose the monotone ok and force checks with exterior edges present, as in the ten-site bound.
+
+For additional pruning, a full degree-five site is unique and each of its neighbors has degree at least seven (the pair touches at least eleven edges). With i rows assigned, every core site therefore needs degree six, or seven if already adjacent to an exterior degree-five site, **except** that one site may save one degree if no exterior degree-five site exists and it has no assigned exterior neighbor of degree at most six. Bound each deficit by 4−i, allowing such a saving for at most one site, and their positive sum less at most one eligible saving by the residual contact count. Every degree-four site of S must be touched at least once.
+
+Eight labels reduce to three classes, all excluded by linking. A slower independent exterior ordering without the residual budget prune yielded the same three classes. This does not rule out H52.
+
+Run `sh replay.sh` with siblings available. COUNTS gives nonempty eleven-site degree strata, then for each degree-four site count the number of eleven-cores and largest independent subset. Two growth rows give |L|, masks, local passes, closure passes, classes. The extension row gives cores, allowed single masks by size, visits at depths 0 through 4 and emitted labels. Finally raw, classes, closure, linking, repeated linking and unused zero.
