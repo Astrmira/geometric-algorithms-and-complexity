@@ -1,0 +1,12 @@
+Matched first ten rank-three cores, inputs 218–227 in the fixed 11-core enumeration.
+Ordinary extension + independent full G/F2 replay:
+218 227 441 688 244 140 3416 78819 767594 793488 11608 11608
+11608 6244 6244 0 0 0
+Ordinary extension wall 358.505 s, user 356.756 s. Final independent filter was run afterward and is not in the extension timing.
+Induced phase-eliminated extension:
+218 227 91 135 35 28 490 3529 11336 875 0 0
+Induced extension wall 11.592 s, user 11.069 s. No final labels in either verified pipeline.
+Independent original phase-variable system on already emitted ordinary candidates, first rejection by prefix size n11/n12/n13/n14/n15/n16:
+11601 0 3 4 0 0
+This is a machine-local scope comparison, not a universal 30x speed claim.
+Reproduce with LO=218 HI=227 on this replay and on the preceding stratum's ordinary replay, with its original lean.cpp.

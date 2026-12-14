@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+f=${FRONTIER:-..}; p=${FIRST:-$f/c5-h52-q36-e32-degree4-at-most4}
+d=$(mktemp -d); trap 'rm -rf "$d"' EXIT
+sed -e '/^bool iso(/,/^L tag(/c#include "color.hpp"' -e '/^ init(17);/d' -e 's/if(!caps(g,16))continue;cs\[4\]++;/cs[4]++;/' "$f/c5-h54-tight33/gf.cpp" >"$d/post.cpp"
+sed '/^  cout<<"SURVIVOR"/c\  for(int i=0;i<16;i++)for(int j=0;j<i;j++)for(int s=F[i][j];s;s\&=s-1)cout<<((1<<i)|(1<<j)|(s\&-s))<<" ";cout<<endl;' "$d/post.cpp" >"$d/export.cpp"
+g++ -std=c++17 -O3 -I"$p" -I"$f/c5-h54-eight-site-one-clique" -I"$f/c5-h55-k4-exterior32" "$d/export.cpp" -o "$d/export"
+"$d/export" <graph.txt >"$d/forced" 2>"$d/cnt"
+sed -e 's/ *$//' "$d/cnt"
+python3 -B prove.py graph.txt "$d/forced"
