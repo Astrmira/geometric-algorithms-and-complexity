@@ -1,0 +1,38 @@
+# Strong-net lower bound 81 on the fixed 135-site C7 grid
+
+Keep exactly the [same signed-32-bit sample](../c7-int32-621/README.md).
+The [first strengthened bound](../c7-grid-strong-net-75/README.md)
+used separate group extremes and 19 cross traces. Here the same
+groups, with the same 1,625 within-group strict traces, are combined
+with **4,415** two-group cross traces. Every bounded open-ball strong
+net at threshold three has at least **81** sites on this fixed
+instance. This does not prove that 81 suffices; adding other
+balls can only increase the lower bound.
+
+For an independent set (complement of a hitting set), let d_i be its
+deficit from maximum size inside group i. The five caps are
+(13,12,12,14,12). A set of local size M_i−d_i is explicitly
+enumerated by include/exclude recursion under the verified triples;
+the verifier also rules out size M_i+1. Every selected pair in
+a group accumulates the mask of all third vertices that would
+complete a two-group trace. Two chosen blocks are compatible if
+neither of their masks hits the other block. These are exact tests:
+every two-group triple has at least two sites in one of its two groups.
+They are necessary, not sufficient, for avoiding all ball traces.
+
+The table Q in verify.py lower-bounds d_i+d_j by checking every pair
+of local sets with smaller combined deficit. On these inequalities
+alone the total deficit is at least six (a five-dimensional integer
+check). For each remaining integer deficit pattern through 8,
+compatible group choices are sought by recursively assigning the
+smallest current domain and filtering all other domains. No such
+pattern has a compatibility clique on all five groups. Hence the
+complement has at most 63−(8+1)=54 sites.
+
+The compressed text contains rational centers and squared radii,
+not solver output. Each row has three zero-based indices, three
+center numerators and a common denominator, followed by the
+numerator and denominator of the squared radius. Replay with
+`python3 -B verify.py | diff - CHECK.txt`. Discovery used exploratory
+order-three Voronoi adjacency; none of its numerical decisions is
+taken as evidence by this verifier.
