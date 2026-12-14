@@ -64,6 +64,8 @@
 
 ### A2　二维无向最少边可导航图的精确复杂性
 
+**任意有理价的四端口精确算法。** [带价双胞类型压缩](../experiments/frontier_followup/a2-weighted-twin-ports/README.md)在残余图有有界种类可删带价顶点时给确定性 FPT，允许密集和环状相互作用；不等同于一般仅按 k 参数化。
+
 **任意拓扑的两端口碰撞。** [彩色完美匹配归约](../experiments/frontier_followup/a2-two-port-colored-matching/README.md)给有界整数价的随机化精确 FPT、一般有理价的近似方案；[三／四端口实构造](../experiments/frontier_followup/a2-forced-three-four-port/README.md)分别达到 k=5、6 的必要界，不被该归约覆盖。
 
 **匹配因子压缩。** [碰撞块因子树](../experiments/frontier_followup/a2-collision-factor-tree/README.md)在有界主图树宽或满足端口条件的因子森林中保留精确最优；真实几何中可有任意多独立强制碰撞块。一般仅按 k 参数化仍开放。
@@ -217,6 +219,8 @@ $$
 <a id="b3"></a>
 
 ### B3　只观察无序超边时的强检测与恢复
+
+**精确统计极限降至 c≥1.53。** [28 输出、25 层有理自举](../experiments/frontier_followup/b3-critical-erasure-bootstrap-153/README.md)达到同一高置信收缩区；不涉及算法效率。
 
 **统计极限推进到 c≥1.57。** [19 层有理证书](../experiments/frontier_followup/b3-critical-erasure-bootstrap-157/README.md)结合更锐的 Hellinger 曲率界，证明该范围内的临界擦除恢复概率极限；不涉及计算效率。
 
@@ -432,6 +436,8 @@ $$
 
 ### C6　空球接触、空单形与多胞体刻面
 
+**有限二重／三重关联。** [平面图判据与真三重交点](../experiments/frontier_followup/c6-finite-pair-triple-classifier/README.md)分类带私有单点的二重面板，并构造精确四维 99 点实例，说明保序限制和任意有限编码有本质差别。
+
 **六标签平面序的精确判据。** [四纤维反例](../experiments/frontier_followup/c6-four-fiber-nonlinear/README.md)在保凸序平面或独立二次分数类要求五维；[平面序判据](../experiments/frontier_followup/c6-planar-cycle-classifier/README.md)给出裸关联面板在四维可实现的充要条件，任意三个循环序都可实现。一般编码仍开放。
 
 **任意有限编码的尺度下界。** [鲁棒边界打包](../experiments/frontier_followup/c6-finite-robust-packing-cyclic/README.md)给出接触体积与余量的定量权衡，并闭合循环多胞体模型的维度；一般放弃鲁棒性的有限维度仍开放。
@@ -461,6 +467,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**九离群点与射影障碍。** [层与相邻配对判据](../experiments/frontier_followup/c7-nine-outlier-types/README.md)给九离群点模型上界 553；[射影盒证书](../experiments/frontier_followup/c7-550-projective-window/README.md)排除 550 构型在显式非仿射形变后补回 71 条缺失球迹。一般 551 仍未解决。
 
 **反演同族仍无新球迹。** [Möbius 证书](../experiments/frontier_followup/c7-550-no-inversion/README.md)证明当前 550 构型经共同仿射条件数≤8261 再任意 Möbius 变换仍不能补回 71 条缺失球迹。
 
