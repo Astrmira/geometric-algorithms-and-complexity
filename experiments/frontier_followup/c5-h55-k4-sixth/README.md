@@ -1,0 +1,3 @@
+# H55 four-cliques: at most six doubles
+
+For (u,z)=(5,2) the same C++17 exhaustive search as [the middle strata](../c5-h55-k4-middle/README.md) gives 608 core charts, 30,537,308 search nodes, zero survivors. This profile would have seven doubles, three singles and two empty exterior sites, with 32 exterior edges. Together with the preceding (5,1) exclusion this leaves at most six exterior doubles and at most one empty exterior site for **every** marked H four-clique. The three remaining profiles in (doubles,singles,empty) coordinates are (6,6,0), (6,5,1), (5,7,0); their realizability is not asserted. Run sh replay.sh beside c5-h56-k4. Different standard library sort ties may affect visited-node counts.
