@@ -1,0 +1,9 @@
+# H52: only thirteen-site maxima 36 or 37 remain
+
+Continue the [H52 case](../c5-h52-q39/README.md). We exclude thirteen-site maximum Q=38, leaving just 36 or 37 by the [thirteen-site lower bound](../c5-h52-floor36/README.md). This does not rule out H52 itself.
+
+Let E be the largest number of H edges on twelve sites. If Q=38, the four exterior sites to any maximizing twelve-set each have at most 38−E contacts to it. Thus 52≤E+4(38−E)+6 and E≤35. A maximizing thirteen-set has minimum degree at least three. Repeat the [Q=39 proof](../c5-h52-q39/README.md), this time generating all 4,911 descending degree sequences from three through twelve with sum 76. For any exterior row d the one-site exchange bound now gives 12d≤76, still d≤6. The three exterior sites must add fourteen edges including their mutual links. Otherwise the same tie key, local tests, restoration and prefix parity proof apply unchanged.
+
+Of 30,065 thirteen-cores, 4,174 pass initial prefix testing. There are 229 labeled graphs after restoration and 145 isomorphism classes. The [joint fixed point](../c5-h52-q37-max43/README.md) rejects 92 on cell coverage, 31 on empty five-set domains, 20 on completion constraints and one on linking. The only remaining graph (zero-based index 113) has 119 mandatory and 261 available triples. Use the [binary split](../c5-h52-binary-split/README.md) on the five-set with bitmask 34947. Its two remaining possible triples are 32897 and 34818. Forcing the first leaves no available triple on 33200; forcing the second leaves none on 43328. No assumption that the two choices are mutually exclusive is needed. This closes Q=38.
+
+Run `sh replay.sh` with sibling packets present. The receipt follows the Q=39 format, then appends the single split and its two leaf contradictions. SURVIVORS.txt is the input to the joint filter, not a list of geometric realizations.
