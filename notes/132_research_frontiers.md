@@ -319,6 +319,8 @@ $$
 
 ### C1　自由三维点集能否同时支持所有门槛
 
+**单阈值已解决。** [笔记 49](49_congruent_balls_tangent_to_a_line.md) 给出普通最坏情形的完整对数阶，甚至只用与同一直线相切的单位球，强于预印本 v1 的双对数下界。此处的开放问题是同一套点集同时覆盖阈值。新的[外球字典分离](../experiments/frontier_followup/c1-contact-dictionary/README.md)说明固定阈值下，绝对接触只需两个外球，而相对幂差即使允许任意外球也可能需要指数规模的字典。
+
 **当前（12-14）：** [共核有理点列](../experiments/frontier_followup/c1-common-core/README.md)在任意固定多项式区间同时实现双对数下界。对这条点列，[即便使用全部三维球](../experiments/frontier_followup/c1-allball-axial/README.md)，区间内最弱门槛也只有双对数。任意自由三维点集的统一单对数目标仍开放。
 
 **独立障碍。** [六点、四方向条带表](../experiments/frontier_followup/c1-strip-sign-rank/README.md)符号秩为 6，拒绝任何通用三维球转换。特定条带子族和自由点集全门槛问题仍开放。
