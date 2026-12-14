@@ -224,9 +224,11 @@ $$
 
 ### B3　只观察无序超边时的强检测与恢复
 
+**临界擦除恢复概率公式推广到 $c\ge1.503$。** [补偿泊松化与碰撞占用统计](../experiments/frontier_followup/b3-compensated-collision-bootstrap-1503/README.md)完整通过重叠拟合、33 层自举、达到及保持；未证明更低密度不可能，也不是多项式时间标签恢复。
+
 **报告压缩可直接优化真实因子亲和度。** [切线与区间动态规划](../experiments/frontier_followup/b3-factor-tangent/README.md)给单调下降法和精确最优对照，未降低已证密度线。
 
-**精确恢复充分界推进到 $c\ge1.514$。** [固定深度拟合和自举证书](../experiments/frontier_followup/b3-critical-erasure-bootstrap-1514/README.md)维持原分布及极限假设；未给出更低密度的不可能性。
+**原临界擦除恢复概率公式此前适用到 $c\ge1.514$。** [固定深度拟合和自举证书](../experiments/frontier_followup/b3-critical-erasure-bootstrap-1514/README.md)维持原分布及极限假设；未给出更低密度的不可能性。
 
 **恢复概率的精确公式降至 c≥1.515。** [条件类型拟合与 30 层有理自举](../experiments/frontier_followup/b3-critical-erasure-bootstrap-1515/README.md)将拟合改进推过了局部收缩阈值；不涉及算法效率。
 
@@ -397,6 +399,8 @@ $$
 <a id="c5"></a>
 
 ### C5　三点球迹、有限极值与遗漏数
+
+**$H_{59}$ 三钻石的高连接分支已排除。** [精确有限核验](../experiments/frontier_followup/c5-h59-three-diamonds-dense-high/README.md)排除块间总边数 19–21 且余部有 3 或 4 条边；低连接分支仍开。
 
 **K4-free 的 $H_{59}$ 不允许两钻石间 8 条连接边。** [唯一核心与反证计数](../experiments/frontier_followup/c5-h59-e8-analytic/README.md)不限制打包数；在最大打包数为二时，[另一证书](../experiments/frontier_followup/c5-h59-two-diamonds-small-joins/README.md)进一步只留 6 或 7 条。
 
