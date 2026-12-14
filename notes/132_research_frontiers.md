@@ -502,6 +502,8 @@ $$
 
 **当前（12-14）：** [任意字母表和深度的整张换位表](../experiments/frontier_followup/c7-all-q-d-thresholds/README.md)：对每个 $q,d$，同一套三维有理点用严格开球实现整张 $R(q,d)$ 查询表，对所有门槛同时成立。原 135 点实例的 621 个指定三元组和 216 个指定四元组因此同时实现；另有 [20 KB 独立整数见证](../experiments/frontier_followup/c7-int32-621/README.md)验证 621 个三元组。此结果不声称任意球的迹都在指定表上，也不直接给出新的渐近组合下界。以下条目仅记录早期受限方法和界。
 
+**已实现族的横截数。** [有限精确值](../experiments/frontier_followup/c7-q3-d4-r3-tau61/README.md)：135 点上的 621 个指定三元组恰需 61 点命中，因此该点集的三点门槛强网至少 61。[全参数渐近曲线](../experiments/frontier_followup/c7-two-regime-transversal-profile/README.md)：固定字母表、深度增长时，指定族的归一化横截数有两个区间及匹配构造。这里的横截上界只针对指定族，不能当成所有球的上界。
+
 **正投影区不能一直延至极点。** [精确的正分母加反演反例](../experiments/frontier_followup/c7-positive-projective-counterexample/README.md)在最小分母 $2^{-56}$ 新增迹 $(53,80,107)$，但[同一坐标也严格丢失原有迹](../experiments/frontier_followup/c7-projective-pole-retention/README.md)，未达到 551。
 
 **固定 550 迹布局的正投影图扩至整个多面体的 $65535/65536$ 位似缩放。** [统一证书](../experiments/frontier_followup/c7-positive-chart-65535/README.md)适用于全部归一化分母 $d_i\ge2^{-16}$，并允许后续 Möbius 变换；无下限的极薄边界带仍未覆盖。
