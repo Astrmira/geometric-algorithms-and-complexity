@@ -1,0 +1,11 @@
+# H52 with thirteen-site maximum 37: no twelve-set with 34 edges
+
+Use the [candidate classification](../c5-h52-q37-e34/README.md). The three remaining graphs there are now excluded. Thus if the largest thirteen-site count Q of missing pairs is 37, the maximum twelve-site count E is either 32 or 33 (delete a minimum-degree site for the lower bound). This does not exclude H52 at either remaining count, or address arbitrary Q.
+
+## A small disjunction after deterministic propagation
+
+Replay the [joint trial-linking, completion, cell and five-set implications](../c5-h52-q37-max43/README.md) on the three representatives. At a fixed point choose one five-set with **no mandatory triple** and **exactly two still-possible triples**. Each valid realization supplies an exact triple on this set. Hence it belongs to at least one of the two child cases. In each child add its chosen triple to the mandatory set; **do not forbid the other**. Propagate again. Carrying forward parent cell masks and possible triples is sound: both are supersets of the requirements of every realization of that parent, hence of every realization in each child.
+
+Among eligible five-sets choose the first maximizing the sum of occurrence counts of its two options across eligible sets. The order only affects search size. A rejection of a deterministic implication closes a leaf. A fixed point with no binary domain or at depth seven would abort verification rather than close that branch. Every branch closes before then. Graph 16 needs only one split, graphs 17 and 18 each need thirteen internal split nodes and fourteen leaves. Maximum split depth is five. The result does not presume any particular geometric embedding of a surviving graph.
+
+Run `sh replay.sh` with sibling packets present. The script starts from rows 16 through 18 (zero-based) of the classified representatives and regenerates their mandatory triples and unsplit cells. The output reports the representative, bit path (zero for the smaller triple mask, one for the larger), and either a split with five-site mask and both options, or a contradiction as in the joint filter. The first two rows of COUNTS are the postprocessor and export counts on those three graphs.
