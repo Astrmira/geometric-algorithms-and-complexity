@@ -1,0 +1,21 @@
+# C5 H57: three diamonds force four
+
+Take sixteen distinct Euclidean three-space sites with minimum strong net size 12 for open-ball traces containing at least three sites. Write H for the graph of missing exact two-site traces. If H has 57 edges and no K4, **a maximum vertex-disjoint diamond packing cannot have size three.** This excludes no packing of four and makes no coordinate realization claim.
+
+## Counting without the H58 exterior improvement
+
+Fix three disjoint diamonds A,B,C and let R be the remaining four sites. Write r for the number of edges on R and L for the sum of the three interdiamond join sizes. Assume there is no packing of four. Hence r≤4. Each site outside a diamond has at most two neighbors in that diamond by the five-site densest-set rule. The [eight-join exclusion](../c5-h58-four-diamond-packing/README.md) forces a whole-graph bound of 56 if any join has size eight. Thus L≤21, while the required attachments from R total 57−15−L−r=42−L−r≤24. In particular L≥14, and the deficit from 24 is L+r−18. Each R plus one diamond has at most 17 edges, simply by 4+5+8. **We do not impose the H58 improved sixteen-edge cap.** The [twelve-site bound](../c5-h12-strength/README.md) gives a required four-site touch count of 21, not 22.
+
+## Exact charts
+
+Adapt the [58-edge searches](../c5-h58-packing-three-complete/README.md).
+
+* L=14,…,17: enumerate all R shapes with r≥18−L using one representative per isomorphism class. Diamonds are mask 62, lexicographic pairs from bit zero; joins row-major. For each diamond try every attachment mask within the total deficit using the two-neighbor cap only from R into the diamond. Normalize by this diamond's internal automorphisms. If R plus this diamond already packs two diamonds, the two omitted anchors give four in total, so it is safe to discard. Sort the three attachment masks (diamonds interchangeable), then try all ordered interdiamond sizes from **zero** to seven summing to L. Cache locally lawful joins on the two anchors and R and insert them successively with the same tests on all known edges.
+* L=18,…,21: order AB≥AC≥BC, each size ≥L−14≥4. Normalize AB by both anchor groups and AC only by the C group; BC remains fully labeled. Try four residual rows sorted by deficit from six contacts and then bitmap. Repeated masks are allowed, and the remaining slot count times the current deficit is a lower bound. With initial budget L+4−18 the final unspent amount equals 4−r. All labeled internal R masks with r edges are tried, making the sorting harmless. In particular at L=18 deficit four is allowed and no full six-contact row is mandatory.
+* After the local and deletion tests, enumerate all diamonds as five-edge four-sets. Choose one containing site zero and any two further disjoint diamonds; if the complement is also a diamond, reject the chart. This tests arbitrary repackings, not just R plus one anchor. Some locally surviving graphs do admit four diamonds, so dropping the terminal repacking test would not prove this result.
+
+The inherited hereditary guards bound each common neighborhood by five; it induces a matching, with at most one edge at size five and no edges for adjacent endpoints. For each edge, other vertices seeing two or more common neighbors give forced completions: at most three; a triple independent and unique; adjacent pairs impose [reciprocal obligations](../c5-reciprocal-diagonal-completions/README.md). Witnesses persist when edges are added, since exceeding the saturation threshold is itself forbidden.
+
+Run `sh replay.sh` (C++17, Python 3.10+, omit -march=native if needed). LOW.txt gives after local-mask and cache sizes the roster count, local survivors, nonempty join-list triples, first and second join passes, local completions, and final survivors. In HIGH.txt each index k gives depth-k prefix visits, local completions with r=k, and final survivors with r=k. The independent audit checks the exact low shape and high ordered-size coverage, plus terminal counts, not the C++ predicates.
+
+Across 6,314,201 low rosters and 168,202 high safe anchor triples, 4+37 local completions pass the local tests. All 41 also passed the deletion test in the run without repacking; all are rejected by the full four-diamond test. These are chart counts, not graph isomorphism counts.
