@@ -402,7 +402,7 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
-**当前（12-14）：** [普遍下界已升到 64 个精确二点迹](../experiments/frontier_followup/c5-universal-64/README.md)，适用于原 16 个互异点、阈值 3、最小强网为 12 的设定，包括退化构型。64 的可达性及更强下界仍开放。以下较早条目记推导历史。
+**当前（12-14）：** [普遍下界已升到 65 个精确二点迹](../experiments/frontier_followup/c5-universal-65/README.md)，适用于原 16 个互异点、阈值 3、最小强网为 12 的设定，包括退化构型。所有 56 条缺边的情形均已排除；65 的可达性和 55 缺边的边界分类仍开放。以下较早条目记推导历史。
 
 **$H_{59}$ 三钻石的高连接分支已排除。** [精确有限核验](../experiments/frontier_followup/c5-h59-three-diamonds-dense-high/README.md)排除块间总边数 19–21 且余部有 3 或 4 条边；低连接分支仍开。
 
@@ -502,7 +502,7 @@ $$
 
 **当前（12-14）：** [任意字母表和深度的整张换位表](../experiments/frontier_followup/c7-all-q-d-thresholds/README.md)：对每个 $q,d$，同一套三维有理点用严格开球实现整张 $R(q,d)$ 查询表，对所有门槛同时成立。原 135 点实例的 621 个指定三元组和 216 个指定四元组因此同时实现；另有 [20 KB 独立整数见证](../experiments/frontier_followup/c7-int32-621/README.md)验证 621 个三元组。此结果不声称任意球的迹都在指定表上，也不直接给出新的渐近组合下界。以下条目仅记录早期受限方法和界。
 
-**已实现族的横截数。** [有限精确值](../experiments/frontier_followup/c7-q3-d4-r3-tau61/README.md)：135 点上的 621 个指定三元组恰需 61 点命中，因此该点集的三点门槛强网至少 61。[全参数渐近曲线](../experiments/frontier_followup/c7-two-regime-transversal-profile/README.md)：固定字母表、深度增长时，指定族的归一化横截数有两个区间及匹配构造。这里的横截上界只针对指定族，不能当成所有球的上界。
+**已实现族的横截数。** [有限精确值](../experiments/frontier_followup/c7-q3-d4-r3-tau61/README.md)：135 点上的 621 个指定三元组恰需 61 点命中，因此该点集的三点门槛强网至少 61。[全参数渐近曲线](../experiments/frontier_followup/c7-two-regime-transversal-profile/README.md)：固定字母表、深度增长时，指定族的归一化横截数有两个区间及匹配构造。这里的横截上界只针对指定族，不能当成所有球的上界。 [高门槛奇偶修正](../experiments/frontier_followup/c7-threshold-parity-correction/README.md)补齐接近全层时的相对渐近常数。
 
 **正投影区不能一直延至极点。** [精确的正分母加反演反例](../experiments/frontier_followup/c7-positive-projective-counterexample/README.md)在最小分母 $2^{-56}$ 新增迹 $(53,80,107)$，但[同一坐标也严格丢失原有迹](../experiments/frontier_followup/c7-projective-pole-retention/README.md)，未达到 551。
 
