@@ -1,8 +1,8 @@
 # 111　严格欧氏导航覆盖的准确首项
 
-沿用 [40](40_quadratic_euclidean_self_cover.md)、[64](64_kissing_navigation_blocks.md) 的自然覆盖线性规划。$\kappa(d)$ 为 $d$ 维吻数。单源指定总点数 $N$（含源点），且分数最优费用 $W\le w$ 时，整数最优费用与 $W$ 的最大比值满足
+沿用 [40](40_quadratic_euclidean_self_cover.md)、[64](64_kissing_navigation_blocks.md) 的自然覆盖线性规划。$\kappa(d)$ 为 $d$ 维吻数。单源指定总点数 $N$（含源点），且分数最优费用 $W\le w$ 时，整数最优费用与 $W$ 的比值的上确界满足
 $$
-       \boxed{\quad (1+o(1))\min\{(d/2)\ln\kappa(d),\
+       \boxed{\quad (1+o(1))\min\{(d/2)\ln\kappa(d),
                                    (d/2)\ln w,\ \ln N\}.\quad}       \tag{1}
 $$
 取 $\min(d,w,N)\to\infty$，可去掉任一或两个规模限制，删去对应项即可。特别地 $g_1(\mathbb R^d)\sim(d/2)\ln\kappa(d)$，无需假设吻数指数有极限。
@@ -11,7 +11,61 @@ $$
 $$
                     (1+o(1))\min\{(d/2)\ln\kappa(d),\ \ln N\}.       \tag{2}
 $$
-取 $\min(d,N)\to\infty$。三种下界可在同一组点同时得到（取 $w=\infty$）。对每个固定的相对误差 $\delta>0$ 只需 $O_\delta(\log N)$ 位的整数坐标。这里是间隙，不涉及求解最优图的难度。
+取 $\min(d,N)\to\infty$。取 $w=\kappa(d)$ 时，三种无预算下界可在同一组点同时得到。对每个固定的相对误差 $\delta>0$，当参数达到只依赖于 $\delta$ 的门槛时，可同时保证每个坐标均为绝对值至多 $N^{285}$ 的整数。这里是间隙，不涉及求解最优图的难度。
+
+## 与总稿和 Lean 的对应
+
+[第 16 章主证明](../paper/geometric-transversals/chapters/16-limit.tex)和 [Lean 总定理](../lean/analysis/EpsNetsAnalysis/Transversals/Result16/Statement.lean)按上确界表述 (1) 和 (2)。同一误差门槛对满足条件的所有 $d,N,w$ 有效。带预算时，同一点集上三种比值均达到 (1) 的下界。要让两种全图成本达到 (2) 的下界，取 $w=\kappa(d)$ 即可。去掉点数约束时，上界对所有 $N\ge2$ 成立，下界可自行选取足够大的 $N$。
+
+下面保留最初的两阶段抽样与分块构造。总稿改用以下证明，具体常数以总稿和 Lean 为准。
+
+- [共享抽样](../lean/analysis/EpsNetsAnalysis/Transversals/Shared/Round.lean)逐边分配抽中概率，使每个轻端点在一轮内至多得到一条可用边。再按整轮保留或删除，同一条无向边的两端只付一次。
+- [短系数表](../lean/analysis/EpsNetsAnalysis/Transversals/Packet/Model.lean)与[分块复用](../lean/analysis/EpsNetsAnalysis/Transversals/Polar16/Dense.lean)把码字选择与命中次数分开控制。[整坐标嵌入](../lean/analysis/EpsNetsAnalysis/Transversals/Embedding16/Encode.lean)在正负余量内取整。[等模源点](../lean/analysis/EpsNetsAnalysis/Transversals/Fusion16/Hard.lean)将核心补到恰好 $N$ 个站点。
+- [统一参数选择](../lean/analysis/EpsNetsAnalysis/Transversals/Window16/Limit.lean)同时给出三种下界和坐标界。[位数估计](../lean/analysis/EpsNetsAnalysis/Transversals/Result16/Bits.lean)将绝对值换成至多 $285(\lfloor\log_2 N\rfloor+1)$ 位。[全参数界](../lean/analysis/EpsNetsAnalysis/Transversals/Result16/Joint.lean)另覆盖所有 $d\ge1,N\ge2$，得到 $\Theta(\min\{d^2,\ln N\})$。
+
+### 预算不随维数发散时
+
+记 $g_1(d;w)$ 为只限制 $W\le w$、对所有点数取的单源上确界。对每个 $d\ge1$ 和实数 $w\ge2$，设 $B=d\min\{d,\ln w\}$，则
+$$
+                  B/20000\le g_1(d;w)\le500B.
+$$
+[下界](../lean/analysis/EpsNetsAnalysis/Transversals/Budget16/Lower.lean)取 $h=\lfloor d/25\rfloor$、$k=\min\{h,\lfloor\log_2 w\rfloor\}$，在 $d<25$ 时改用两点。[上界](../lean/analysis/EpsNetsAnalysis/Transversals/Budget16/Upper.lean)将半空间舍入中的 $W$ 限制在 $\min\{\kappa(d),w\}$ 内。由此固定 $w\ge2$、只让 $d$ 增长时得到线性阶。式 (1) 的相对误差结论仍要求保留的各个参数都趋于无穷。
+
+### 归一化常数
+
+取互距严格大于一的极大单位向量集 $A$。对每个单位向量 $u$，有 $v\in A$ 使 $u\cdot v\ge1/2$。当 $0\le r<1$ 时，
+$$
+             \|ru-v/2\|^2\le r^2-r/2+1/4<3/4 .
+$$
+以 $v/2$ 为心、半径 $\sqrt3/2$ 的开球覆盖单位开球。[比较体积](../lean/analysis/EpsNetsAnalysis/Transversals/Sphere16/Volume.lean)得到 $\kappa(d)\ge |A|\ge(4/3)^{d/2}$。由 (1) 和 $\kappa(d)\le3^d$，
+$$
+ \frac{g_1(\mathbb R^d)}{d^2}-\frac{\ln\kappa(d)}{2d}\longrightarrow0,
+ \qquad
+ \liminf_{d\to\infty}\frac{g_1(\mathbb R^d)}{d^2}\ge\frac{\ln(4/3)}4
+       =0.07192051\ldots .
+$$
+
+[有限维上界](../lean/analysis/EpsNetsAnalysis/Transversals/Result16/Estimates.lean)对 $d\ge4$ 为 $(d/2)\ln\kappa(d)+336d\ln(2d)$。要将上极限写成具体数字，另用 [Cohn–Zhao 式 (2.6)](https://arxiv.org/pdf/1212.5966#page=5) 所列的 Kabatiansky–Levenshtein 界。令 $x=1/\sqrt3-1/2$、$K=(1+x)\ln(1+x)-x\ln x$。由 $\ln\kappa(d)\le(K+o(1))d$ 得上极限至多 $K/2=0.13911933\ldots$。这个外部估计只提供 $o(d^2)$ 的附加误差。[Lean 中的 comparison](../lean/analysis/EpsNetsAnalysis/Transversals/Sphere16/Rate.lean) 保留该前提，同文件的归一化等价和下极限均无此前提。
+
+### 单源的逐坐标位数
+
+固定相对损失 $\delta>0$，允许任意点数。在构造中先取 $N=2^{2d^2}$ 使 $\ln N$ 不再限制首项，保留核心，在原点加入一个源点。取固定的整数 $L\ge\max\{300,8\ln C\}$，令 $Z=2^{Ld}$。短表系数上界 $C$ 只依赖所选损失。由于 $Z^d\ge N$，可以给每个站点分配互异的 $d$ 位 $Z$ 进制编号 $a$。将第 $i$ 个实坐标替换为
+$$
+                   Z\lfloor Z^{150}x_i\rfloor+a_i.
+$$
+模 $Z$ 可还原编号。坐标误差不超过 $Z$，有向比较量相对于 $Z^{302}\Delta$ 的误差至多 $Z^{289}$，保留全部必要符号。坐标绝对值至多 $Z^{284}$，故每个只需 $O_\delta(d)$ 位。[精度证明](../lean/analysis/EpsNetsAnalysis/Transversals/Precision16/Linear.lean)与[含原点的整数样本](../lean/analysis/EpsNetsAnalysis/Transversals/Budget16/Indexed.lean)同时保证 $W\le w$ 和间隙至少 $(1-\delta)(d/2)\ln\min\{\kappa(d),w\}$，适用于所有充分大的 $d,w$。指定点数时仍使用前面的 $N^{285}$ 结论。
+
+给定 $L_0$ 个互距至少一的单位方向，取 $w=L_0$、$\delta=1/4$。当 $d,L_0$ 均充分大时，间隙至少 $3d\ln L_0/8\ge d\log_2 L_0/16$。[笔记 64](64_kissing_navigation_blocks.md) 的切空间构造给出另一条证明。这里仅用到 $L_0\le\kappa(d)$，不要求输入方向的坐标有界精度。
+
+### 固定阶松弛与指定点数
+
+[第 16 章的乘积分布证明](../paper/geometric-transversals/chapters/16-covers.tex)对任意可行的有限覆盖问题都适用。设 $W$ 为基础 LP 最优值。对 $\ell,t\ge1$，
+$$
+ W\le \mathrm{SA}_\ell\le\ell W,\qquad
+ W\le \mathrm{SDP}_1\le2W,\qquad
+ W\le\mathrm{SoS}_{2t}\le2tW .
+$$
+最后一项只含布尔恒等式、变量上下界和逐条覆盖不等式。这里的 $W\le w$ 限定输入实例，不在松弛中另加硬预算。[逐实例比较](../lean/analysis/EpsNetsAnalysis/Transversals/Bernoulli16/Values.lean)与[同一整数样本](../lean/analysis/EpsNetsAnalysis/Transversals/Bernoulli16/Navigation.lean)一起给出固定阶三种模型的联合数量级。指定点数时这只给出常数因子，(1)、(2) 的精确首项仍针对覆盖 LP。
 
 ## 1. 共用无向边的抽样
 

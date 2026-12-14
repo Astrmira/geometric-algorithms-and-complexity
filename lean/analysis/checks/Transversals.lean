@@ -3414,3 +3414,5331 @@ open EpsNets3D.Transversals
 
 -- 模块 · SwitchLine/Layers
 #print axioms EpsNets3D.Transversals.Switch.identity_layers
+
+-- 模块 · SwitchLine/Select
+#print axioms EpsNets3D.Transversals.Switch.Window.rounded
+#print axioms EpsNets3D.Transversals.Switch.Window.select
+
+-- 模块 · SwitchLine/Dense
+#print axioms EpsNets3D.Transversals.Switch.ready_of
+#print axioms EpsNets3D.Transversals.Switch.Dense.mean
+#print axioms EpsNets3D.Transversals.Switch.Dense.Reg.base
+#print axioms EpsNets3D.Transversals.Switch.Dense.Reg.cost
+#print axioms EpsNets3D.Transversals.Switch.Dense.Reg.ready
+
+-- 模块 · SwitchLine/Sparse
+#print axioms EpsNets3D.Transversals.Switch.Sparse.mean
+#print axioms EpsNets3D.Transversals.Switch.Sparse.slope_pos
+#print axioms EpsNets3D.Transversals.Switch.Sparse.cap_pos
+#print axioms EpsNets3D.Transversals.Switch.Sparse.speed_eq
+#print axioms EpsNets3D.Transversals.Switch.Sparse.log_cost
+#print axioms EpsNets3D.Transversals.Switch.Sparse.Reg.rate
+#print axioms EpsNets3D.Transversals.Switch.Sparse.Reg.ready
+
+-- 模块 · SwitchLine/Scales
+#print axioms EpsNets3D.Transversals.Switch.large_log
+#print axioms EpsNets3D.Transversals.Switch.large_pow_log
+#print axioms EpsNets3D.Transversals.Switch.overhead
+#print axioms EpsNets3D.Transversals.Switch.Dense.overhead_radix
+#print axioms EpsNets3D.Transversals.Switch.Dense.reg_eventually
+#print axioms EpsNets3D.Transversals.Switch.Dense.ready_eventually
+#print axioms EpsNets3D.Transversals.Switch.Sparse.rho_zero
+#print axioms EpsNets3D.Transversals.Switch.Sparse.reg_eventually
+#print axioms EpsNets3D.Transversals.Switch.Sparse.ready_eventually
+#print axioms EpsNets3D.Transversals.Switch.Sparse.ready_family
+
+-- 模块 · FiniteLaw/Domination
+#print axioms EpsNets3D.Transversals.Prob.Law.image_avg
+#print axioms EpsNets3D.Transversals.Prob.Law.mass_le_one
+#print axioms EpsNets3D.Transversals.Prob.Law.Contains.nonnegative
+#print axioms EpsNets3D.Transversals.Prob.Law.Contains.bounded
+#print axioms EpsNets3D.Transversals.Prob.Law.Contains.upper
+#print axioms EpsNets3D.Transversals.Prob.Law.Contains.product
+#print axioms EpsNets3D.Transversals.Prob.Law.lift_image
+
+-- 模块 · Mix/Palette
+#print axioms EpsNets3D.Transversals.Switch.sum_marks
+#print axioms EpsNets3D.Transversals.Switch.total_marks
+#print axioms EpsNets3D.Transversals.Switch.active_eq
+#print axioms EpsNets3D.Transversals.Switch.Draw.promise_eq
+#print axioms EpsNets3D.Transversals.Switch.Draw.population_eq
+#print axioms EpsNets3D.Transversals.Switch.Draw.promise_le
+#print axioms EpsNets3D.Transversals.Switch.Draw.income_nonneg
+#print axioms EpsNets3D.Transversals.Switch.Draw.fixed_color
+#print axioms EpsNets3D.Transversals.Switch.Draw.promise_uniform
+#print axioms EpsNets3D.Transversals.Switch.Draw.population_uniform
+
+-- 模块 · Mix/Common
+#print axioms EpsNets3D.Transversals.Switch.Draw.common
+#print axioms EpsNets3D.Transversals.Switch.Draw.subdraw
+#print axioms EpsNets3D.Transversals.Switch.Draw.parameterize
+#print axioms EpsNets3D.Transversals.Switch.Draw.transfer
+
+-- 模块 · Mix/Near
+#print axioms EpsNets3D.Transversals.Switch.tolerance_exists
+#print axioms EpsNets3D.Transversals.Switch.Draw.typical_sub
+#print axioms EpsNets3D.Transversals.Switch.Draw.near_income
+
+-- 模块 · Mix/Toll
+#print axioms EpsNets3D.Transversals.Switch.penalty_pos
+#print axioms EpsNets3D.Transversals.Switch.active_moments
+#print axioms EpsNets3D.Transversals.Switch.penalty_charge
+#print axioms EpsNets3D.Transversals.Switch.Draw.expense_pos
+#print axioms EpsNets3D.Transversals.Switch.Draw.atypical
+
+-- 模块 · Mix/Energy
+#print axioms EpsNets3D.Transversals.Switch.Draw.energy_nonneg
+#print axioms EpsNets3D.Transversals.Switch.Draw.energy_le
+#print axioms EpsNets3D.Transversals.Switch.Stage.feed_mass
+#print axioms EpsNets3D.Transversals.Switch.Stage.drop_eq
+#print axioms EpsNets3D.Transversals.Switch.Stage.drop_nonneg
+#print axioms EpsNets3D.Transversals.Switch.Stage.drop_one
+#print axioms EpsNets3D.Transversals.Switch.Stage.near_or_drop
+
+-- 模块 · Mix/Block
+#print axioms EpsNets3D.Transversals.Switch.Stage.revenue_pos
+#print axioms EpsNets3D.Transversals.Switch.Draw.debit_eq
+#print axioms EpsNets3D.Transversals.Switch.Kit.reaches
+#print axioms EpsNets3D.Transversals.Switch.Kit.charges
+#print axioms EpsNets3D.Transversals.Switch.Kit.pays
+
+-- 模块 · Mix/Guard
+#print axioms EpsNets3D.Transversals.Switch.block_loss
+#print axioms EpsNets3D.Transversals.Switch.Kit.guard
+
+-- 模块 · Mix/Cross
+#print axioms EpsNets3D.Transversals.Switch.Stage.beside_mass
+#print axioms EpsNets3D.Transversals.Switch.Stage.join_mass
+#print axioms EpsNets3D.Transversals.Switch.Stage.join_drop
+#print axioms EpsNets3D.Transversals.Switch.Stage.sum_promise
+#print axioms EpsNets3D.Transversals.Switch.Stage.beside_promise
+
+-- 模块 · Mix/Telescope
+#print axioms EpsNets3D.Transversals.Switch.Stage.beside_avg
+#print axioms EpsNets3D.Transversals.Switch.Stage.front_revenue
+#print axioms EpsNets3D.Transversals.Switch.Stage.back_revenue
+#print axioms EpsNets3D.Transversals.Switch.Stage.join_revenue
+#print axioms EpsNets3D.Transversals.Switch.Stage.Guard.join
+#print axioms EpsNets3D.Transversals.Switch.Stage.Guard.expected
+
+-- 模块 · Mix/Wired
+#print axioms EpsNets3D.Transversals.Switch.Kit.Generated.grow
+#print axioms EpsNets3D.Transversals.Switch.Kit.exists_kit
+#print axioms EpsNets3D.Transversals.Switch.Stage.Generated.join
+#print axioms EpsNets3D.Transversals.Switch.Stage.generated_block
+
+-- 模块 · Mix/Power
+#print axioms EpsNets3D.Transversals.Switch.Stage.passes_join
+#print axioms EpsNets3D.Transversals.Switch.Stage.available.add
+#print axioms EpsNets3D.Transversals.Switch.Stage.available.multiple
+#print axioms EpsNets3D.Transversals.Switch.Stage.available.boost
+
+-- 模块 · Mix/Moments
+#print axioms EpsNets3D.Transversals.Switch.Stage.block_length
+#print axioms EpsNets3D.Transversals.Switch.Stage.moments
+#print axioms EpsNets3D.Transversals.Switch.Stage.padding
+
+-- 模块 · Mix/AllInputs
+#print axioms EpsNets3D.Transversals.Switch.tests_eventually
+#print axioms EpsNets3D.Transversals.Switch.reward_max
+#print axioms EpsNets3D.Transversals.Switch.round_loss
+#print axioms EpsNets3D.Transversals.Switch.all_inputs
+
+-- 模块 · Mix/Retention
+#print axioms EpsNets3D.Transversals.Switch.choose_retention
+#print axioms EpsNets3D.Transversals.Switch.full_retention
+#print axioms EpsNets3D.Transversals.Switch.hold_set
+#print axioms EpsNets3D.Transversals.Switch.green_set
+#print axioms EpsNets3D.Transversals.Switch.table_eq
+#print axioms EpsNets3D.Transversals.Switch.wage_set
+
+-- 模块 · Mix/Dense
+#print axioms EpsNets3D.Transversals.Switch.Dense.wage_le
+#print axioms EpsNets3D.Transversals.Switch.Dense.sum_wage
+#print axioms EpsNets3D.Transversals.Switch.Dense.switch_estimate
+
+-- 模块 · Mix/Sparse
+#print axioms EpsNets3D.Transversals.Switch.Sparse.sum_wage
+#print axioms EpsNets3D.Transversals.Switch.Sparse.size_from_square
+#print axioms EpsNets3D.Transversals.Switch.Sparse.choose_set
+#print axioms EpsNets3D.Transversals.Switch.Sparse.switch_estimate
+
+#check EpsNets3D.Transversals.Switch.Dense.switch_estimate
+#check EpsNets3D.Transversals.Switch.Sparse.switch_estimate
+
+-- 模块 · Wire/Code
+#print axioms EpsNets3D.Transversals.Switch.Wire.mism_of_ne
+#print axioms EpsNets3D.Transversals.Switch.Wire.mism_self
+#print axioms EpsNets3D.Transversals.Switch.Wire.single_fits
+#print axioms EpsNets3D.Transversals.Switch.Wire.val3_gap
+#print axioms EpsNets3D.Transversals.Switch.Wire.val3_mono
+#print axioms EpsNets3D.Transversals.Switch.Wire.digit_fits
+#print axioms EpsNets3D.Transversals.Switch.Wire.sweep_fits
+#print axioms EpsNets3D.Transversals.Switch.Wire.scramble_fits
+
+-- 模块 · Wire/Pair
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.gap_pos
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.hsmall
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.small
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.rises
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.heights_inj
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.pair_low
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.pair_high
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.pair_mism
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.pairs_inj
+
+-- 模块 · Wire/Chain
+#print axioms EpsNets3D.Transversals.Switch.Wire.chain_iff
+#print axioms EpsNets3D.Transversals.Switch.Wire.Fits.join
+#print axioms EpsNets3D.Transversals.Switch.Wired.codes
+#print axioms EpsNets3D.Transversals.Switch.Chip.legal.code
+
+-- 模块 · Wire/Lead
+#print axioms EpsNets3D.Transversals.Switch.Wire.tiny_pos
+#print axioms EpsNets3D.Transversals.Switch.Wire.pos_near
+#print axioms EpsNets3D.Transversals.Switch.Wire.near_lt
+#print axioms EpsNets3D.Transversals.Switch.Wire.Lead.divBy
+#print axioms EpsNets3D.Transversals.Switch.Wire.Lead.constant
+#print axioms EpsNets3D.Transversals.Switch.Wire.Lead.mul
+#print axioms EpsNets3D.Transversals.Switch.Wire.DivBy.mul
+#print axioms EpsNets3D.Transversals.Switch.Wire.DivBy.sq
+#print axioms EpsNets3D.Transversals.Switch.Wire.Lead.sq
+#print axioms EpsNets3D.Transversals.Switch.Wire.Lead.pos
+#print axioms EpsNets3D.Transversals.Switch.Wire.DivBy.smaller
+#print axioms EpsNets3D.Transversals.Switch.Wire.DivBy.shift
+#print axioms EpsNets3D.Transversals.Switch.Wire.DivBy.add
+
+-- 模块 · Wire/Signal
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.bit_ne
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.signal_cont
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.signal_zero
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.tail_cont
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.at_least
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.signal_div
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.first_ne
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.signal_square
+
+-- 模块 · Wire/Test
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.base_cont
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.site_cont
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.base_zero
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.base_order
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.site_order
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.separate
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.site_inj
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.low
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.accept
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.reject
+
+-- 模块 · Wire/Exact
+#print axioms EpsNets3D.Transversals.Switch.Wire.Fits.active
+#print axioms EpsNets3D.Transversals.Switch.Wire.Code.inactive
+
+-- 模块 · Wire/Realize
+#print axioms EpsNets3D.Transversals.Switch.Wire.Implements.map
+#print axioms EpsNets3D.Transversals.Switch.Wire.Implements.extend
+#print axioms EpsNets3D.Transversals.Switch.Wire.numbers
+#print axioms EpsNets3D.Transversals.Switch.Wire.offset_pos
+#print axioms EpsNets3D.Transversals.Switch.Wire.offsets
+#print axioms EpsNets3D.Transversals.Switch.Wire.ordinate_cont
+#print axioms EpsNets3D.Transversals.Switch.Wire.ordinate_zero
+#print axioms EpsNets3D.Transversals.Switch.Wire.ordinate_pos
+
+-- 模块 · Wire/Oval
+#print axioms EpsNets3D.Transversals.Switch.Wire.quadrant_lift
+#print axioms EpsNets3D.Transversals.Switch.Wire.oval_test
+#print axioms EpsNets3D.Transversals.Switch.Wire.Fits.oval
+#print axioms EpsNets3D.Transversals.Switch.Wire.quadrant_tables
+#print axioms EpsNets3D.Transversals.Switch.Wire.touch_tables
+#print axioms EpsNets3D.Transversals.Switch.Wire.ellipse_tables
+
+#check EpsNets3D.Transversals.Switch.Chip.legal.code
+#check EpsNets3D.Transversals.Switch.Wire.quadrant_tables
+
+-- 模块 · Sphere/Rotate
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.itself
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.swap
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.scale
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.scale_right
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.minus
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.inner_cont
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.inner_at
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.norm_at
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.minus_right
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.reflect_dot
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.lift_dot
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.lift_norm
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.reflect_zero
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.trim_dot
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.trim_cont
+
+-- 模块 · Sphere/Basis
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.root_pos
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.basis_dot
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.denom_pos
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.point_norm
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.coeff_dot
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.normal_dot
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.normal_nonneg
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.normal_at
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.normal_zero
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.normal_last
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.normal_large
+
+-- 模块 · Sphere/Poly
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.double_card
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.poly_dot
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.mass_nonneg
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.poly_even
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.poly_last
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.poly_positive
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.poly_cont
+
+-- 模块 · Sphere/Curve
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.radius_pos
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.curve_norm
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.factor_pos
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.selector_dot
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.factor_cont
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.selector_cont
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.denom_cont
+
+-- 模块 · Sphere/Center
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.den_pos
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.norm_adjoin
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.dot_adjoin
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.center_norm
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.at_origin
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.unit_test
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.den_cont
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.origin_near
+
+-- 模块 · Sphere/Part
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.part_pos
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.part_cont
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.part_split
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.target_cont
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.target_pos
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.group_origin
+
+-- 模块 · Sphere/Hit
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.ball_iff
+
+-- 模块 · Sphere/Tables
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.base_tables
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.param_inj
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.pad_dist
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.pad_equiv
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.open_tables
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.unit_tables
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.ball_tables
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.plane_equiv
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sphere.plane_tables
+
+#check EpsNets3D.Transversals.Switch.Wire.Sphere.base_tables
+#check EpsNets3D.Transversals.Switch.Wire.Sphere.open_tables
+#check EpsNets3D.Transversals.Switch.Wire.Sphere.unit_tables
+#check EpsNets3D.Transversals.Switch.Wire.Sphere.ball_tables
+#check EpsNets3D.Transversals.Switch.Wire.Sphere.plane_tables
+
+-- 模块 · Sample/Frame
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.frame
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.Frame.charge
+
+-- 模块 · Sample/Charge
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.Frame.subset
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.Frame.cost
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.Frame.usable
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.Frame.avoid
+
+-- 模块 · Sample/Bound
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.Frame.bound
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.Frame.threshold
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.Covered.amount
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.total
+
+-- 模块 · Sample/Dense
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.Covered.batch
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.DenseTable.spend
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.DenseTable.total_cost
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.dense_sample
+
+-- 模块 · Sample/SparseSum
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.good_total
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.good_bound
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.Covered.few
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.Covered.row_bound
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.Covered.sparse_bound
+
+-- 模块 · Sample/Sparse
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.SparseTable.total
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.SparseTable.lower
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.sparse_sample
+
+-- 模块 · Sample/Depth
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.depth
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.radix_gt
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.small_loss
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.batches
+
+-- 模块 · Sample/Stock
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.retain_lead
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.stock_from
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.stock_ready
+
+-- 模块 · Sample/Max
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.Stock.strong
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.repeat_count
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.Stock.fixed
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.dense_limits
+
+-- 模块 · Sample/Groups
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.select_error
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.groups
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.residue
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.reduce_cost
+
+-- 模块 · Sample/Scales
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.sparse_large
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.sparse_limits
+
+-- 模块 · Sample/Mesh
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.slope_lt
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.mesh
+
+-- 模块 · Sample/Critical
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.ratio_pos
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.rate_le
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.simultaneous
+
+-- 模块 · Sample/Tiny
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.extend_in
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.extend_out
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.isolate
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.tiny_sample
+
+-- 模块 · Sample/Lower
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.H_of_sample
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.H_tiny
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.model_upper
+#print axioms EpsNets3D.Transversals.Switch.Wire.Sample.uniform_lower
+
+-- 模块 · Profile/Family
+#print axioms EpsNets3D.Transversals.Profile.groups_pos
+#print axioms EpsNets3D.Transversals.Profile.groups_real
+#print axioms EpsNets3D.Transversals.Profile.Family.infinite
+#print axioms EpsNets3D.Transversals.Profile.halfspace_family
+#print axioms EpsNets3D.Transversals.Profile.ball_family
+#print axioms EpsNets3D.Transversals.Profile.unit_family
+#print axioms EpsNets3D.Transversals.Profile.open_family
+#print axioms EpsNets3D.Transversals.Profile.ellipse_family
+#print axioms EpsNets3D.Transversals.Profile.touch_family
+#print axioms EpsNets3D.Transversals.Profile.quadrant_family
+
+-- 模块 · Profile/Threshold
+#print axioms EpsNets3D.Transversals.Profile.threshold_profile
+#print axioms EpsNets3D.Transversals.Profile.sample_le_H
+#print axioms EpsNets3D.Transversals.Profile.compact_range
+#print axioms EpsNets3D.Transversals.Profile.common_sample
+
+#check EpsNets3D.Transversals.Profile.threshold_profile
+#check EpsNets3D.Transversals.Profile.common_sample
+
+-- 模块 · Lines/Tilt
+#print axioms EpsNets3D.Transversals.Lines.score_small
+#print axioms EpsNets3D.Transversals.Lines.exp_penalty
+#print axioms EpsNets3D.Transversals.Lines.mix_le
+
+-- 模块 · Lines/Avoid
+#print axioms EpsNets3D.Transversals.Lines.avoid_weights
+
+-- 模块 · Lines/Degree
+#print axioms EpsNets3D.Transversals.Lines.vacant_product
+#print axioms EpsNets3D.Transversals.Lines.vacant_avg
+#print axioms EpsNets3D.Transversals.Lines.vacant_union
+#print axioms EpsNets3D.Transversals.Lines.vacant_pair
+#print axioms EpsNets3D.Transversals.Lines.Regular.first
+#print axioms EpsNets3D.Transversals.Lines.Regular.second
+
+-- 模块 · Lines/Mean
+#print axioms EpsNets3D.Transversals.Lines.sum_incident
+#print axioms EpsNets3D.Transversals.Lines.Regular.mean
+#print axioms EpsNets3D.Transversals.Lines.weights_nonneg
+#print axioms EpsNets3D.Transversals.Lines.weights_on
+
+-- 模块 · Lines/Forcing
+#print axioms EpsNets3D.Transversals.Lines.weighted_sum
+#print axioms EpsNets3D.Transversals.Lines.strongest
+#print axioms EpsNets3D.Transversals.Lines.Regular.avoid
+
+-- 模块 · Lines/Lattice
+#print axioms EpsNets3D.Transversals.Lines.Lattice.width_eq
+#print axioms EpsNets3D.Transversals.Lines.Lattice.fits
+#print axioms EpsNets3D.Transversals.Lines.Lattice.height_lt
+#print axioms EpsNets3D.Transversals.Lines.Lattice.line_mem
+#print axioms EpsNets3D.Transversals.Lines.Lattice.size_line
+#print axioms EpsNets3D.Transversals.Lines.Lattice.one_cross
+#print axioms EpsNets3D.Transversals.Lines.Lattice.slope_cap
+#print axioms EpsNets3D.Transversals.Lines.Lattice.regular
+
+-- 模块 · Lines/Labels
+#print axioms EpsNets3D.Transversals.Lines.Lattice.site_count
+#print axioms EpsNets3D.Transversals.Lines.Lattice.hard
+#print axioms EpsNets3D.Transversals.Lines.Lattice.row_lt
+#print axioms EpsNets3D.Transversals.Lines.Lattice.row_on
+#print axioms EpsNets3D.Transversals.Lines.Lattice.xy_inj
+#print axioms EpsNets3D.Transversals.Lines.Lattice.band_pos
+#print axioms EpsNets3D.Transversals.Lines.Lattice.span
+#print axioms EpsNets3D.Transversals.Lines.Lattice.exact_strip
+
+-- 模块 · Lines/Strip
+#print axioms EpsNets3D.Transversals.Lines.Lattice.gap_pos
+#print axioms EpsNets3D.Transversals.Lines.Lattice.gap_le
+#print axioms EpsNets3D.Transversals.Lines.Lattice.X_le
+#print axioms EpsNets3D.Transversals.Lines.Lattice.Y_lt
+#print axioms EpsNets3D.Transversals.Lines.Lattice.cap_bound
+#print axioms EpsNets3D.Transversals.Lines.Lattice.query_bounds
+#print axioms EpsNets3D.Transversals.Lines.Lattice.single_exact
+#print axioms EpsNets3D.Transversals.Lines.Lattice.single_bound
+#print axioms EpsNets3D.Transversals.Lines.Lattice.integral_strip
+
+-- 模块 · LocalBall/Param
+#print axioms EpsNets3D.Transversals.LocalBall.int_split
+#print axioms EpsNets3D.Transversals.LocalBall.Budget.scale
+#print axioms EpsNets3D.Transversals.LocalBall.Budget.one
+#print axioms EpsNets3D.Transversals.LocalBall.Budget.two
+#print axioms EpsNets3D.Transversals.LocalBall.within
+#print axioms EpsNets3D.Transversals.LocalBall.Budget.expansion
+#print axioms EpsNets3D.Transversals.LocalBall.Budget.correct
+
+-- 模块 · LocalBall/Scale
+#print axioms EpsNets3D.Transversals.LocalBall.Tiny.le
+#print axioms EpsNets3D.Transversals.LocalBall.Tiny.down
+#print axioms EpsNets3D.Transversals.LocalBall.Tiny.step
+#print axioms EpsNets3D.Transversals.LocalBall.Tiny.unit
+#print axioms EpsNets3D.Transversals.LocalBall.Tiny.low
+#print axioms EpsNets3D.Transversals.LocalBall.scaled
+#print axioms EpsNets3D.Transversals.LocalBall.scaled_one
+#print axioms EpsNets3D.Transversals.LocalBall.sq_one
+#print axioms EpsNets3D.Transversals.LocalBall.smallK
+#print axioms EpsNets3D.Transversals.LocalBall.smallD
+#print axioms EpsNets3D.Transversals.LocalBall.smallDelta
+#print axioms EpsNets3D.Transversals.LocalBall.sqC
+#print axioms EpsNets3D.Transversals.LocalBall.smallC
+#print axioms EpsNets3D.Transversals.LocalBall.expansionC
+
+-- 模块 · LocalBall/Space
+#print axioms EpsNets3D.Transversals.LocalBall.dist_vec
+#print axioms EpsNets3D.Transversals.LocalBall.dist_four
+#print axioms EpsNets3D.Transversals.LocalBall.vec_zero
+#print axioms EpsNets3D.Transversals.LocalBall.norm_pole
+#print axioms EpsNets3D.Transversals.LocalBall.rotate
+
+-- 模块 · LocalBall/Geometry
+#print axioms EpsNets3D.Transversals.LocalBall.decomposition
+#print axioms EpsNets3D.Transversals.LocalBall.err_bound
+#print axioms EpsNets3D.Transversals.LocalBall.strict
+#print axioms EpsNets3D.Transversals.LocalBall.close_site
+#print axioms EpsNets3D.Transversals.LocalBall.close_center
+
+-- 模块 · LocalBall/Transfer
+#print axioms EpsNets3D.Transversals.LocalBall.dy_pos
+#print axioms EpsNets3D.Transversals.LocalBall.dy_anti
+#print axioms EpsNets3D.Transversals.LocalBall.dy_pow
+#print axioms EpsNets3D.Transversals.LocalBall.tiny
+#print axioms EpsNets3D.Transversals.LocalBall.budget
+#print axioms EpsNets3D.Transversals.LocalBall.lift
+
+-- 模块 · LocalBall/Grid
+#print axioms EpsNets3D.Transversals.LocalBall.Grid.extend
+#print axioms EpsNets3D.Transversals.LocalBall.Grid.small
+#print axioms EpsNets3D.Transversals.LocalBall.snap_grid
+#print axioms EpsNets3D.Transversals.LocalBall.snap_err
+
+-- 模块 · LocalBall/Frame
+#print axioms EpsNets3D.Transversals.LocalBall.extend_ray
+#print axioms EpsNets3D.Transversals.LocalBall.Frame.place
+
+-- 模块 · LocalBall/Branch
+#print axioms EpsNets3D.Transversals.LocalBall.sep_pos
+#print axioms EpsNets3D.Transversals.LocalBall.Frame.round
+#print axioms EpsNets3D.Transversals.LocalBall.branch_exists
+
+#check EpsNets3D.Transversals.Lines.Lattice.hard
+#check EpsNets3D.Transversals.LocalBall.branch_exists
+
+-- 模块 · Addresses/Bits
+#print axioms EpsNets3D.Transversals.Addresses.Agree.mono
+#print axioms EpsNets3D.Transversals.Addresses.agree_add
+#print axioms EpsNets3D.Transversals.Addresses.agree_succ
+#print axioms EpsNets3D.Transversals.Addresses.low_lt
+#print axioms EpsNets3D.Transversals.Addresses.high_lt
+#print axioms EpsNets3D.Transversals.Addresses.low_eq
+#print axioms EpsNets3D.Transversals.Addresses.high_eq
+#print axioms EpsNets3D.Transversals.Addresses.lo_eq
+#print axioms EpsNets3D.Transversals.Addresses.hi_eq
+#print axioms EpsNets3D.Transversals.Addresses.low_digits
+#print axioms EpsNets3D.Transversals.Addresses.lo_digits
+#print axioms EpsNets3D.Transversals.Addresses.high_read
+#print axioms EpsNets3D.Transversals.Addresses.shift_twice
+
+-- 模块 · Addresses/Schedule
+#print axioms EpsNets3D.Transversals.Addresses.size_pos
+#print axioms EpsNets3D.Transversals.Addresses.size_big
+#print axioms EpsNets3D.Transversals.Addresses.size_next
+#print axioms EpsNets3D.Transversals.Addresses.width_bounds
+#print axioms EpsNets3D.Transversals.Addresses.used_bound
+#print axioms EpsNets3D.Transversals.Addresses.used_lt
+#print axioms EpsNets3D.Transversals.Addresses.used_mono
+#print axioms EpsNets3D.Transversals.Addresses.offset_next
+#print axioms EpsNets3D.Transversals.Addresses.offset_ge
+#print axioms EpsNets3D.Transversals.Addresses.size_from_offset
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.length_eq
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.bounds
+#print axioms EpsNets3D.Transversals.Addresses.sweep
+
+-- 模块 · Addresses/Fields
+#print axioms EpsNets3D.Transversals.Addresses.table_hard
+#print axioms EpsNets3D.Transversals.Addresses.child_eq
+#print axioms EpsNets3D.Transversals.Addresses.path_eq
+#print axioms EpsNets3D.Transversals.Addresses.zero_after
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.past_eq
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.block_eq
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.block_lo
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.card_group
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.card_all
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.blocks_surj
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.cylinder
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.query_iff
+
+-- 模块 · Addresses/Decay
+#print axioms EpsNets3D.Transversals.Addresses.decay
+#print axioms EpsNets3D.Transversals.Addresses.sep_lt
+#print axioms EpsNets3D.Transversals.Addresses.scale_pos
+#print axioms EpsNets3D.Transversals.Addresses.scale_small
+#print axioms EpsNets3D.Transversals.Addresses.decay_first
+#print axioms EpsNets3D.Transversals.Addresses.decay_next
+#print axioms EpsNets3D.Transversals.Addresses.ratio
+#print axioms EpsNets3D.Transversals.Addresses.scale_zero
+
+-- 模块 · Addresses/Nodes
+#print axioms EpsNets3D.Transversals.Addresses.root_grid
+#print axioms EpsNets3D.Transversals.Addresses.root_far
+#print axioms EpsNets3D.Transversals.Addresses.tree_eq
+#print axioms EpsNets3D.Transversals.Addresses.node_eq
+#print axioms EpsNets3D.Transversals.Addresses.walk_eq
+#print axioms EpsNets3D.Transversals.Addresses.move_p
+#print axioms EpsNets3D.Transversals.Addresses.move_q
+#print axioms EpsNets3D.Transversals.Addresses.apart_siblings
+#print axioms EpsNets3D.Transversals.Addresses.walk_far
+
+-- 模块 · Addresses/Limit
+#print axioms EpsNets3D.Transversals.Addresses.tail_dist
+#print axioms EpsNets3D.Transversals.Addresses.converges
+#print axioms EpsNets3D.Transversals.Addresses.point_limit
+#print axioms EpsNets3D.Transversals.Addresses.point_near
+#print axioms EpsNets3D.Transversals.Addresses.q_near
+#print axioms EpsNets3D.Transversals.Addresses.norm_point
+#print axioms EpsNets3D.Transversals.Addresses.pole_near
+#print axioms EpsNets3D.Transversals.Addresses.point_far
+#print axioms EpsNets3D.Transversals.Addresses.point_inj
+
+-- 模块 · Addresses/Precision
+#print axioms EpsNets3D.Transversals.Addresses.stops
+#print axioms EpsNets3D.Transversals.Addresses.final_term
+#print axioms EpsNets3D.Transversals.Addresses.node_bits
+#print axioms EpsNets3D.Transversals.Addresses.coordinate
+#print axioms EpsNets3D.Transversals.Addresses.sequence_inj
+
+-- 模块 · Addresses/Signs
+#print axioms EpsNets3D.Transversals.Addresses.common_dist
+#print axioms EpsNets3D.Transversals.Addresses.norm_common
+#print axioms EpsNets3D.Transversals.Addresses.covers_all
+#print axioms EpsNets3D.Transversals.Addresses.test_near
+#print axioms EpsNets3D.Transversals.Addresses.shared
+#print axioms EpsNets3D.Transversals.Addresses.signed
+#print axioms EpsNets3D.Transversals.Addresses.over_tree
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.realizes
+
+-- 模块 · Addresses/Progressions
+#print axioms EpsNets3D.Transversals.Addresses.odd_residue
+#print axioms EpsNets3D.Transversals.Addresses.odd_count
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.odd_blocks
+
+-- 模块 · Addresses/Visits
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.length_pow
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.visits_eq
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.odd_mass
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.hits
+
+-- 模块 · Addresses/Cover
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.group_bound
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.lower
+#print axioms EpsNets3D.Transversals.Addresses.Resolution.useful
+#print axioms EpsNets3D.Transversals.Addresses.level_eq
+#print axioms EpsNets3D.Transversals.Addresses.progress_good
+
+-- 模块 · Addresses/Choice
+#print axioms EpsNets3D.Transversals.Addresses.inactive
+#print axioms EpsNets3D.Transversals.Addresses.first_gap
+#print axioms EpsNets3D.Transversals.Addresses.one_hit
+#print axioms EpsNets3D.Transversals.Addresses.demand
+#print axioms EpsNets3D.Transversals.Addresses.factor_pos
+#print axioms EpsNets3D.Transversals.Addresses.Good.all
+#print axioms EpsNets3D.Transversals.Addresses.every_progression
+
+-- 模块 · Addresses/Fixed
+#print axioms EpsNets3D.Transversals.Addresses.open_test
+#print axioms EpsNets3D.Transversals.Addresses.closed_test
+#print axioms EpsNets3D.Transversals.Addresses.AllThresholds.strong
+#print axioms EpsNets3D.Transversals.Addresses.fixed_sequence
+
+#check EpsNets3D.Transversals.Addresses.fixed_sequence
+#check EpsNets3D.Transversals.Addresses.AllThresholds.strong
+
+-- 模块 · DigitalLaw/Moment
+#print axioms EpsNets3D.Transversals.DigitalLaw.weight_pos
+#print axioms EpsNets3D.Transversals.DigitalLaw.bin_pos
+#print axioms EpsNets3D.Transversals.DigitalLaw.tilt_id
+#print axioms EpsNets3D.Transversals.DigitalLaw.one_step
+#print axioms EpsNets3D.Transversals.DigitalLaw.moment
+#print axioms EpsNets3D.Transversals.DigitalLaw.rare
+
+-- 模块 · DigitalLaw/Cylinders
+#print axioms EpsNets3D.Transversals.DigitalLaw.Cylinders.masks
+#print axioms EpsNets3D.Transversals.DigitalLaw.failure_subset
+#print axioms EpsNets3D.Transversals.DigitalLaw.Cylinders.estimate
+
+-- 模块 · DigitalLaw/Fair
+#print axioms EpsNets3D.Transversals.DigitalLaw.local_measurable
+#print axioms EpsNets3D.Transversals.DigitalLaw.walk_measurable
+#print axioms EpsNets3D.Transversals.DigitalLaw.point_measurable
+#print axioms EpsNets3D.Transversals.DigitalLaw.point_embedding
+#print axioms EpsNets3D.Transversals.DigitalLaw.samples_embedding
+#print axioms EpsNets3D.Transversals.DigitalLaw.lo_measurable
+#print axioms EpsNets3D.Transversals.DigitalLaw.block_measurable
+#print axioms EpsNets3D.Transversals.DigitalLaw.Fair.block
+#print axioms EpsNets3D.Transversals.DigitalLaw.dy_limit
+#print axioms EpsNets3D.Transversals.DigitalLaw.Fair.atomless
+#print axioms EpsNets3D.Transversals.DigitalLaw.Fair.atomless_map
+
+-- 模块 · DigitalLaw/Events
+#print axioms EpsNets3D.Transversals.DigitalLaw.disj
+#print axioms EpsNets3D.Transversals.DigitalLaw.line_union
+#print axioms EpsNets3D.Transversals.DigitalLaw.line_measurable
+#print axioms EpsNets3D.Transversals.DigitalLaw.line_probability
+#print axioms EpsNets3D.Transversals.DigitalLaw.heavy
+
+-- 模块 · DigitalLaw/Watches
+#print axioms EpsNets3D.Transversals.DigitalLaw.watches_bound
+#print axioms EpsNets3D.Transversals.DigitalLaw.wrong_in
+#print axioms EpsNets3D.Transversals.DigitalLaw.wrong_prob
+
+-- 模块 · DigitalLaw/Series
+#print axioms EpsNets3D.Transversals.DigitalLaw.env_pos
+#print axioms EpsNets3D.Transversals.DigitalLaw.rate_lt
+#print axioms EpsNets3D.Transversals.DigitalLaw.price
+#print axioms EpsNets3D.Transversals.DigitalLaw.env_sum
+#print axioms EpsNets3D.Transversals.DigitalLaw.env_small
+#print axioms EpsNets3D.Transversals.DigitalLaw.env_total
+#print axioms EpsNets3D.Transversals.DigitalLaw.allowance
+
+-- 模块 · DigitalLaw/Eventual
+#print axioms EpsNets3D.Transversals.DigitalLaw.miss_le
+#print axioms EpsNets3D.Transversals.DigitalLaw.cover_bad
+#print axioms EpsNets3D.Transversals.DigitalLaw.total
+#print axioms EpsNets3D.Transversals.DigitalLaw.eventual
+#print axioms EpsNets3D.Transversals.DigitalLaw.pushed
+
+-- 模块 · DigitalLaw/Coins
+#print axioms EpsNets3D.Transversals.DigitalLaw.prefix_law
+#print axioms EpsNets3D.Transversals.DigitalLaw.coin_one
+#print axioms EpsNets3D.Transversals.DigitalLaw.fair_bits
+
+-- 模块 · DigitalLaw/Distinct
+#print axioms EpsNets3D.Transversals.DigitalLaw.two_coords
+#print axioms EpsNets3D.Transversals.DigitalLaw.collision
+#print axioms EpsNets3D.Transversals.DigitalLaw.distinct
+
+-- 模块 · DigitalLaw/Sampling
+#print axioms EpsNets3D.Transversals.DigitalLaw.independent
+#print axioms EpsNets3D.Transversals.DigitalLaw.fair_sample
+#print axioms EpsNets3D.Transversals.DigitalLaw.law_iid
+#print axioms EpsNets3D.Transversals.DigitalLaw.fixed_law
+
+#check EpsNets3D.Transversals.DigitalLaw.fixed_law
+
+-- 置换位与乘积测度的实例
+#print axioms EpsNets3D.Transversals.Switch.Wire.permutation_fits
+#print axioms EpsNets3D.Transversals.DigitalLaw.iid_prob
+#print axioms EpsNets3D.Transversals.DigitalLaw.coin_prob
+#print axioms EpsNets3D.Transversals.DigitalLaw.law_prob
+
+-- 模块 · Exchange/Beam
+#print axioms EpsNets3D.Transversals.Exchange.beam_mem
+#print axioms EpsNets3D.Transversals.Exchange.beam_card
+#print axioms EpsNets3D.Transversals.Exchange.region_mem
+#print axioms EpsNets3D.Transversals.Exchange.beams
+#print axioms EpsNets3D.Transversals.Exchange.regions
+#print axioms EpsNets3D.Transversals.Exchange.quiet_iff
+#print axioms EpsNets3D.Transversals.Exchange.weak_iff
+#print axioms EpsNets3D.Transversals.Exchange.quiet_dep
+#print axioms EpsNets3D.Transversals.Exchange.weak_dep
+#print axioms EpsNets3D.Transversals.Exchange.fails_dep
+#print axioms EpsNets3D.Transversals.Exchange.fails_mono
+
+-- 模块 · Exchange/Clip
+#print axioms EpsNets3D.Transversals.Exchange.clipped
+#print axioms EpsNets3D.Transversals.Exchange.clip_result
+
+-- 模块 · Exchange/Connect
+#print axioms EpsNets3D.Transversals.Exchange.connect
+#print axioms EpsNets3D.Transversals.Exchange.zone_cost
+
+-- 模块 · Exchange/Even
+#print axioms EpsNets3D.Transversals.Exchange.key_mem
+#print axioms EpsNets3D.Transversals.Exchange.key_num
+#print axioms EpsNets3D.Transversals.Exchange.thin_prob
+#print axioms EpsNets3D.Transversals.Exchange.ready_prob
+#print axioms EpsNets3D.Transversals.Exchange.any_prob
+#print axioms EpsNets3D.Transversals.Exchange.full_prob
+
+-- 模块 · Exchange/Force
+#print axioms EpsNets3D.Transversals.Exchange.flag_omitted
+#print axioms EpsNets3D.Transversals.Exchange.fixed
+
+-- 模块 · Exchange/Grow
+#print axioms EpsNets3D.Transversals.Exchange.depth_range
+#print axioms EpsNets3D.Transversals.Exchange.cube_size
+
+-- 模块 · Exchange/Heat
+#print axioms EpsNets3D.Transversals.Exchange.temp_pos
+#print axioms EpsNets3D.Transversals.Exchange.tax_pos
+#print axioms EpsNets3D.Transversals.Exchange.weight_big
+#print axioms EpsNets3D.Transversals.Exchange.temp_weight
+#print axioms EpsNets3D.Transversals.Exchange.toll_heavy
+#print axioms EpsNets3D.Transversals.Exchange.fault_dep
+#print axioms EpsNets3D.Transversals.Exchange.fault_avg
+
+-- 模块 · Exchange/Independent
+#print axioms EpsNets3D.Transversals.Exchange.two_sets
+#print axioms EpsNets3D.Transversals.Exchange.separate
+#print axioms EpsNets3D.Transversals.Exchange.pr_union
+
+-- 模块 · Exchange/Joined
+#print axioms EpsNets3D.Transversals.Exchange.Round.Valid.join
+
+-- 模块 · Exchange/Keys
+#print axioms EpsNets3D.Transversals.Exchange.low_risk
+#print axioms EpsNets3D.Transversals.Exchange.higher_power
+#print axioms EpsNets3D.Transversals.Exchange.select_key
+
+-- 模块 · Exchange/Layer
+#print axioms EpsNets3D.Transversals.Exchange.count_pos
+#print axioms EpsNets3D.Transversals.Exchange.count_card
+#print axioms EpsNets3D.Transversals.Exchange.fault_pos
+#print axioms EpsNets3D.Transversals.Exchange.one_zone
+#print axioms EpsNets3D.Transversals.Exchange.total_fee
+#print axioms EpsNets3D.Transversals.Exchange.layer_cost
+
+-- 模块 · Exchange/LayerAvg
+#print axioms EpsNets3D.Transversals.Exchange.layer_avg
+#print axioms EpsNets3D.Transversals.Exchange.loss_mono
+
+-- 模块 · Exchange/Light
+#print axioms EpsNets3D.Transversals.Exchange.toll_pos
+#print axioms EpsNets3D.Transversals.Exchange.quiet_tangent
+#print axioms EpsNets3D.Transversals.Exchange.quiet_mass
+#print axioms EpsNets3D.Transversals.Exchange.quiet_fail
+
+-- 模块 · Exchange/Limit
+#print axioms EpsNets3D.Transversals.Exchange.temp_floor
+#print axioms EpsNets3D.Transversals.Exchange.tax_floor
+#print axioms EpsNets3D.Transversals.Exchange.enough_volume
+#print axioms EpsNets3D.Transversals.Exchange.below_limit
+#print axioms EpsNets3D.Transversals.Exchange.choose_turns
+
+-- 模块 · Exchange/Mask
+#print axioms EpsNets3D.Transversals.Exchange.count_small
+#print axioms EpsNets3D.Transversals.Exchange.mask_embed
+#print axioms EpsNets3D.Transversals.Exchange.count_mean
+#print axioms EpsNets3D.Transversals.Exchange.enough_mask
+
+-- 模块 · Exchange/Orbit
+#print axioms EpsNets3D.Transversals.Exchange.spin_avg
+#print axioms EpsNets3D.Transversals.Exchange.orbit_fix
+#print axioms EpsNets3D.Transversals.Exchange.orbit_avg
+#print axioms EpsNets3D.Transversals.Exchange.orbit_le
+
+-- 模块 · Exchange/Pairs
+#print axioms EpsNets3D.Transversals.Exchange.choose_all
+#print axioms EpsNets3D.Transversals.Exchange.num_choices
+#print axioms EpsNets3D.Transversals.Exchange.pair_union
+#print axioms EpsNets3D.Transversals.Exchange.when_true
+#print axioms EpsNets3D.Transversals.Exchange.cells_count
+#print axioms EpsNets3D.Transversals.Exchange.density_ok
+#print axioms EpsNets3D.Transversals.Exchange.rich_prob
+
+-- 模块 · Exchange/Parameters
+#print axioms EpsNets3D.Transversals.Exchange.parameters
+
+-- 模块 · Exchange/Path
+#print axioms EpsNets3D.Transversals.Exchange.shuffle_perm
+#print axioms EpsNets3D.Transversals.Exchange.legal_slide
+#print axioms EpsNets3D.Transversals.Exchange.legal_circuit
+#print axioms EpsNets3D.Transversals.Exchange.path
+#print axioms EpsNets3D.Transversals.Exchange.exchange
+
+-- 模块 · Exchange/Polylog
+#print axioms EpsNets3D.Transversals.Exchange.polylog
+#print axioms EpsNets3D.Transversals.Exchange.polylog_balls_ellipses
+
+-- 模块 · Exchange/Price
+#print axioms EpsNets3D.Transversals.Exchange.rate_eq
+#print axioms EpsNets3D.Transversals.Exchange.rate_half
+#print axioms EpsNets3D.Transversals.Exchange.rate_ok
+#print axioms EpsNets3D.Transversals.Exchange.count_rows
+#print axioms EpsNets3D.Transversals.Exchange.rate_total
+#print axioms EpsNets3D.Transversals.Exchange.cost_pos
+#print axioms EpsNets3D.Transversals.Exchange.volume_eq
+#print axioms EpsNets3D.Transversals.Exchange.volume
+#print axioms EpsNets3D.Transversals.Exchange.absorb_rate
+#print axioms EpsNets3D.Transversals.Exchange.cost_avg
+
+-- 模块 · Exchange/Prism
+#print axioms EpsNets3D.Transversals.Exchange.turn_grid
+#print axioms EpsNets3D.Transversals.Exchange.hot_damage
+#print axioms EpsNets3D.Transversals.Exchange.damage_avg
+
+-- 模块 · Exchange/Rare
+#print axioms EpsNets3D.Transversals.Exchange.rare_exp
+#print axioms EpsNets3D.Transversals.Exchange.rare_many
+
+-- 模块 · Exchange/Ready
+#print axioms EpsNets3D.Transversals.Exchange.fee_pos
+#print axioms EpsNets3D.Transversals.Exchange.slice_pos
+#print axioms EpsNets3D.Transversals.Exchange.avoid_projection
+#print axioms EpsNets3D.Transversals.Exchange.ready
+
+-- 模块 · Exchange/Retain
+#print axioms EpsNets3D.Transversals.Exchange.retain
+
+-- 模块 · Exchange/Round
+#print axioms EpsNets3D.Transversals.Exchange.Round.count_through
+#print axioms EpsNets3D.Transversals.Exchange.Round.join_bound
+#print axioms EpsNets3D.Transversals.Exchange.Round.join_net
+
+-- 模块 · Exchange/Sample
+#print axioms EpsNets3D.Transversals.Exchange.each_group
+#print axioms EpsNets3D.Transversals.Exchange.duplicate
+#print axioms EpsNets3D.Transversals.Exchange.sample
+
+-- 模块 · Exchange/Scale
+#print axioms EpsNets3D.Transversals.Exchange.Scale.big
+#print axioms EpsNets3D.Transversals.Exchange.Scale.basic
+#print axioms EpsNets3D.Transversals.Exchange.Scale.light
+#print axioms EpsNets3D.Transversals.Exchange.Scale.nz
+#print axioms EpsNets3D.Transversals.Exchange.Scale.absorb
+#print axioms EpsNets3D.Transversals.Exchange.Keys.boxes_eq
+#print axioms EpsNets3D.Transversals.Exchange.width_pos
+#print axioms EpsNets3D.Transversals.Exchange.width_large
+
+-- 模块 · Exchange/Single
+#print axioms EpsNets3D.Transversals.Exchange.thin_flag
+#print axioms EpsNets3D.Transversals.Exchange.mid_count
+#print axioms EpsNets3D.Transversals.Exchange.circuit_cost
+#print axioms EpsNets3D.Transversals.Exchange.single_net
+#print axioms EpsNets3D.Transversals.Exchange.single_valid
+
+-- 模块 · Exchange/Size
+#print axioms EpsNets3D.Transversals.Exchange.factor_lb
+#print axioms EpsNets3D.Transversals.Exchange.log_relation
+#print axioms EpsNets3D.Transversals.Exchange.size_choice
+
+-- 模块 · Exchange/Stock
+#print axioms EpsNets3D.Transversals.Exchange.weak_prob
+#print axioms EpsNets3D.Transversals.Exchange.stock_prob
+#print axioms EpsNets3D.Transversals.Exchange.pairs_rich
+
+-- 模块 · Exchange/Tail
+#print axioms EpsNets3D.Transversals.Exchange.pr_exp
+#print axioms EpsNets3D.Transversals.Exchange.exp_event
+#print axioms EpsNets3D.Transversals.Exchange.decay_event
+#print axioms EpsNets3D.Transversals.Exchange.lower_tail
+#print axioms EpsNets3D.Transversals.Exchange.lo_bern
+
+-- 模块 · Exchange/Tails
+#print axioms EpsNets3D.Transversals.Exchange.or_union
+#print axioms EpsNets3D.Transversals.Exchange.pr_many
+#print axioms EpsNets3D.Transversals.Exchange.bern_prob
+#print axioms EpsNets3D.Transversals.Exchange.avoid_lower
+#print axioms EpsNets3D.Transversals.Exchange.clear_lb
+#print axioms EpsNets3D.Transversals.Exchange.clear_ub
+#print axioms EpsNets3D.Transversals.Exchange.one_high
+#print axioms EpsNets3D.Transversals.Exchange.many_bern
+
+-- 模块 · Exchange/Tilt
+#print axioms EpsNets3D.Transversals.Exchange.many_rounds
+#print axioms EpsNets3D.Transversals.Exchange.tilt_sum
+#print axioms EpsNets3D.Transversals.Exchange.tilted
+#print axioms EpsNets3D.Transversals.Exchange.all_keys
+
+-- 模块 · Exchange/Transfer
+#print axioms EpsNets3D.Transversals.Exchange.transfer
+
+-- 模块 · Exchange/Yield
+#print axioms EpsNets3D.Transversals.Exchange.key_height
+#print axioms EpsNets3D.Transversals.Exchange.small_excess
+#print axioms EpsNets3D.Transversals.Exchange.received
+#print axioms EpsNets3D.Transversals.Exchange.score_yield
+
+-- 模块 · Exchange/Zone
+#print axioms EpsNets3D.Transversals.Exchange.seg_iff
+#print axioms EpsNets3D.Transversals.Exchange.seg_size
+#print axioms EpsNets3D.Transversals.Exchange.boxes_disjoint
+#print axioms EpsNets3D.Transversals.Exchange.sum_disjoint
+
+#check EpsNets3D.Transversals.Exchange.polylog_balls_ellipses
+
+-- 模块 · Precision/Model
+#print axioms EpsNets3D.Transversals.Precision.short_of_bits
+
+-- 模块 · Precision/Oval
+#print axioms EpsNets3D.Transversals.Precision.oval_width
+
+-- 模块 · Precision/Ball
+#print axioms EpsNets3D.Transversals.Precision.point_bits
+#print axioms EpsNets3D.Transversals.Precision.test_bits
+#print axioms EpsNets3D.Transversals.Precision.room
+#print axioms EpsNets3D.Transversals.Precision.ball_width
+#print axioms EpsNets3D.Transversals.Precision.sign_power
+
+-- 模块 · Precision/Mesh
+#print axioms EpsNets3D.Transversals.Precision.pos_mesh
+#print axioms EpsNets3D.Transversals.Precision.mesh_bound
+#print axioms EpsNets3D.Transversals.Precision.tiny_mesh
+#print axioms EpsNets3D.Transversals.Precision.gap
+#print axioms EpsNets3D.Transversals.Precision.separated
+#print axioms EpsNets3D.Transversals.Precision.mesh_room
+#print axioms EpsNets3D.Transversals.Precision.jitter_test
+#print axioms EpsNets3D.Transversals.Precision.preserve
+
+-- 模块 · Precision/Stride
+#print axioms EpsNets3D.Transversals.Precision.natural_bits
+#print axioms EpsNets3D.Transversals.Precision.stride_bits
+#print axioms EpsNets3D.Transversals.Precision.move_bits
+#print axioms EpsNets3D.Transversals.Precision.jitter_le
+#print axioms EpsNets3D.Transversals.Precision.stride_unit
+#print axioms EpsNets3D.Transversals.Precision.move_inj
+#print axioms EpsNets3D.Transversals.Precision.stride_gap
+#print axioms EpsNets3D.Transversals.Precision.apart
+
+-- 模块 · Precision/Copies
+#print axioms EpsNets3D.Transversals.Precision.Table.copies
+#print axioms EpsNets3D.Transversals.Precision.Table.encode
+
+-- 模块 · Precision/Avoid
+#print axioms EpsNets3D.Transversals.Precision.count_clones
+#print axioms EpsNets3D.Transversals.Precision.avoid_group
+
+-- 模块 · Precision/CloneCost
+#print axioms EpsNets3D.Transversals.Precision.clone_cost
+#print axioms EpsNets3D.Transversals.Precision.encode_cost
+
+-- 模块 · Precision/Depth
+#print axioms EpsNets3D.Transversals.Precision.bits_room
+#print axioms EpsNets3D.Transversals.Precision.depth
+#print axioms EpsNets3D.Transversals.Precision.groups
+
+-- 模块 · Precision/Caps
+#print axioms EpsNets3D.Transversals.Precision.cap_cost
+#print axioms EpsNets3D.Transversals.Precision.full_cost
+#print axioms EpsNets3D.Transversals.Precision.cap_scale
+#print axioms EpsNets3D.Transversals.Precision.scale_cost
+
+-- 模块 · Precision/Lower
+#print axioms EpsNets3D.Transversals.Precision.lower_bit
+#print axioms EpsNets3D.Transversals.Precision.lower_both
+
+#check EpsNets3D.Transversals.Precision.lower_both
+
+-- 模块 · Ordered/Alternation
+#print axioms EpsNets3D.Transversals.Ordered.Alt.inside
+#print axioms EpsNets3D.Transversals.Ordered.Alt.shorter
+#print axioms EpsNets3D.Transversals.Ordered.Alt.prepend
+#print axioms EpsNets3D.Transversals.Ordered.Alt.append
+#print axioms EpsNets3D.Transversals.Ordered.outside
+
+-- 模块 · Ordered/Split
+#print axioms EpsNets3D.Transversals.Ordered.first_k
+#print axioms EpsNets3D.Transversals.Ordered.bisect
+#print axioms EpsNets3D.Transversals.Ordered.price_pos
+#print axioms EpsNets3D.Transversals.Ordered.price_recur
+
+-- 模块 · Ordered/Window
+#print axioms EpsNets3D.Transversals.Ordered.Group.restrict
+#print axioms EpsNets3D.Transversals.Ordered.Group.shows
+#print axioms EpsNets3D.Transversals.Ordered.Shows.pos
+#print axioms EpsNets3D.Transversals.Ordered.Window.inner
+#print axioms EpsNets3D.Transversals.Ordered.Window.left
+#print axioms EpsNets3D.Transversals.Ordered.Window.right
+#print axioms EpsNets3D.Transversals.Ordered.Group.left
+#print axioms EpsNets3D.Transversals.Ordered.Group.right
+
+-- 模块 · Ordered/Halves
+#print axioms EpsNets3D.Transversals.Ordered.Window.first
+#print axioms EpsNets3D.Transversals.Ordered.Window.last
+#print axioms EpsNets3D.Transversals.Ordered.Window.assign
+#print axioms EpsNets3D.Transversals.Ordered.Shows.single
+#print axioms EpsNets3D.Transversals.Ordered.Group.zero
+#print axioms EpsNets3D.Transversals.Ordered.Group.last_layer
+#print axioms EpsNets3D.Transversals.Ordered.four_cover
+
+-- 模块 · Ordered/Packing
+#print axioms EpsNets3D.Transversals.Ordered.Bound.total
+#print axioms EpsNets3D.Transversals.Ordered.Bound.step
+#print axioms EpsNets3D.Transversals.Ordered.packing
+
+-- 模块 · Ordered/Prefix
+#print axioms EpsNets3D.Transversals.Ordered.rank_le
+#print axioms EpsNets3D.Transversals.Ordered.rank_inj
+#print axioms EpsNets3D.Transversals.Ordered.start
+#print axioms EpsNets3D.Transversals.Ordered.Alt.start
+
+-- 模块 · Ordered/Group
+#print axioms EpsNets3D.Transversals.Ordered.maximal
+#print axioms EpsNets3D.Transversals.Ordered.occurrences
+
+-- 模块 · Ordered/Cover
+#print axioms EpsNets3D.Transversals.Ordered.Pieces.count
+#print axioms EpsNets3D.Transversals.Ordered.representatives
+
+-- 模块 · LocalSample/Count
+#print axioms EpsNets3D.Transversals.LocalSample.all_traces
+#print axioms EpsNets3D.Transversals.LocalSample.local_count
+
+-- 模块 · LocalSample/Exponential
+#print axioms EpsNets3D.Transversals.LocalSample.exp_line
+#print axioms EpsNets3D.Transversals.LocalSample.one
+#print axioms EpsNets3D.Transversals.LocalSample.panel_exp
+#print axioms EpsNets3D.Transversals.LocalSample.pool_total
+#print axioms EpsNets3D.Transversals.LocalSample.pool_exp
+
+-- 模块 · LocalSample/Miss
+#print axioms EpsNets3D.Transversals.LocalSample.miss_pool
+
+-- 模块 · LocalSample/Average
+#print axioms EpsNets3D.Transversals.LocalSample.absorb
+#print axioms EpsNets3D.Transversals.LocalSample.average
+
+-- 模块 · LocalSample/Tail
+#print axioms EpsNets3D.Transversals.LocalSample.tail
+
+-- 模块 · LocalSample/Repair
+#print axioms EpsNets3D.Transversals.LocalSample.repair
+#print axioms EpsNets3D.Transversals.LocalSample.mass_uniform
+#print axioms EpsNets3D.Transversals.LocalSample.expected_count
+
+-- 模块 · LocalSample/Trials
+#print axioms EpsNets3D.Transversals.LocalSample.scale_one
+#print axioms EpsNets3D.Transversals.LocalSample.budget_one
+#print axioms EpsNets3D.Transversals.LocalSample.trials
+
+-- 模块 · LocalSample/Few
+#print axioms EpsNets3D.Transversals.LocalSample.few
+
+-- 模块 · LocalSample/Net
+#print axioms EpsNets3D.Transversals.LocalSample.net
+
+-- 模块 · Ordered/Rate
+#print axioms EpsNets3D.Transversals.Ordered.overhead_one
+#print axioms EpsNets3D.Transversals.Ordered.price_le
+#print axioms EpsNets3D.Transversals.Ordered.rate_one
+#print axioms EpsNets3D.Transversals.Ordered.rate_le
+
+-- 模块 · Ordered/Sample
+#print axioms EpsNets3D.Transversals.Ordered.Pieces.sample
+
+-- 模块 · Ordered/Complete
+#print axioms EpsNets3D.Transversals.Ordered.factor_ge
+#print axioms EpsNets3D.Transversals.Ordered.Pieces.complete
+
+#check EpsNets3D.Transversals.Ordered.representatives
+#check EpsNets3D.Transversals.LocalSample.tail
+#check EpsNets3D.Transversals.Ordered.Pieces.complete
+
+-- 模块 · Slice/Roots
+#print axioms EpsNets3D.Transversals.Slice.index_le
+#print axioms EpsNets3D.Transversals.Slice.index_mono
+#print axioms EpsNets3D.Transversals.Slice.index_lt
+#print axioms EpsNets3D.Transversals.Slice.sign_mono
+#print axioms EpsNets3D.Transversals.Slice.sign_same
+
+-- 模块 · Slice/Curve
+#print axioms EpsNets3D.Transversals.Slice.Curve.eval_poly
+#print axioms EpsNets3D.Transversals.Slice.Curve.degree
+#print axioms EpsNets3D.Transversals.Slice.Curve.hit_pos
+#print axioms EpsNets3D.Transversals.Slice.Curve.iff_dist
+#print axioms EpsNets3D.Transversals.Slice.Curve.dist
+#print axioms EpsNets3D.Transversals.Slice.Curve.edge_iff
+#print axioms EpsNets3D.Transversals.Slice.Curve.near
+#print axioms EpsNets3D.Transversals.Slice.flip_flip
+#print axioms EpsNets3D.Transversals.Slice.flip_abs
+#print axioms EpsNets3D.Transversals.Slice.Curve.rad_swap
+#print axioms EpsNets3D.Transversals.Slice.Curve.hit_swapY
+#print axioms EpsNets3D.Transversals.Slice.Curve.hit_swapX
+
+-- 模块 · Slice/Divide
+#print axioms EpsNets3D.Transversals.Slice.largest
+#print axioms EpsNets3D.Transversals.Slice.choose_side
+#print axioms EpsNets3D.Transversals.Slice.same_trend
+
+-- 模块 · Slice/Compare
+#print axioms EpsNets3D.Transversals.Slice.gap_degree
+#print axioms EpsNets3D.Transversals.Slice.cross_degree
+#print axioms EpsNets3D.Transversals.Slice.edge_compare
+#print axioms EpsNets3D.Transversals.Slice.compare_mono
+#print axioms EpsNets3D.Transversals.Slice.compare_bound
+#print axioms EpsNets3D.Transversals.Slice.compare_same
+
+-- 模块 · Slice/Segment
+#print axioms EpsNets3D.Transversals.Slice.Segment.positive
+#print axioms EpsNets3D.Transversals.Slice.Segment.narrow
+#print axioms EpsNets3D.Transversals.Slice.orient
+#print axioms EpsNets3D.Transversals.Slice.segment
+
+-- 模块 · Slice/Zig
+#print axioms EpsNets3D.Transversals.Slice.Zig.interval
+#print axioms EpsNets3D.Transversals.Slice.Zig.compare
+
+-- 模块 · Slice/Block
+#print axioms EpsNets3D.Transversals.Slice.no_run
+#print axioms EpsNets3D.Transversals.Slice.Zig.block
+#print axioms EpsNets3D.Transversals.Slice.Arc.block
+
+-- 模块 · Slice/Curtain
+#print axioms EpsNets3D.Transversals.Slice.Curtain.arc
+#print axioms EpsNets3D.Transversals.Slice.Curtain.force
+#print axioms EpsNets3D.Transversals.Slice.Curtain.block
+
+-- 模块 · Slice/Top
+#print axioms EpsNets3D.Transversals.Slice.interpolate
+#print axioms EpsNets3D.Transversals.Slice.Segment.top_bound
+#print axioms EpsNets3D.Transversals.Slice.Segment.wide
+
+-- 模块 · Slice/Grid
+#print axioms EpsNets3D.Transversals.Slice.base_two
+#print axioms EpsNets3D.Transversals.Slice.base_pos
+#print axioms EpsNets3D.Transversals.Slice.step_pos
+#print axioms EpsNets3D.Transversals.Slice.thin_pos
+#print axioms EpsNets3D.Transversals.Slice.thin_large
+#print axioms EpsNets3D.Transversals.Slice.step_end
+#print axioms EpsNets3D.Transversals.Slice.choose_step
+#print axioms EpsNets3D.Transversals.Slice.wall_le
+#print axioms EpsNets3D.Transversals.Slice.wall_lt
+#print axioms EpsNets3D.Transversals.Slice.nearby
+
+-- 模块 · Slice/Columns
+#print axioms EpsNets3D.Transversals.Slice.near_cell
+#print axioms EpsNets3D.Transversals.Slice.column
+#print axioms EpsNets3D.Transversals.Slice.facing
+
+-- 模块 · Slice/Short
+#print axioms EpsNets3D.Transversals.Slice.int_gap
+#print axioms EpsNets3D.Transversals.Slice.short_abs
+#print axioms EpsNets3D.Transversals.Slice.short_min
+#print axioms EpsNets3D.Transversals.Slice.short_gap
+#print axioms EpsNets3D.Transversals.Slice.short_unique
+
+-- 模块 · Slice/Kind
+#print axioms EpsNets3D.Transversals.Slice.Good.block
+
+-- 模块 · Slice/High
+#print axioms EpsNets3D.Transversals.Slice.Segment.high
+
+-- 模块 · Slice/Low
+#print axioms EpsNets3D.Transversals.Slice.Segment.low
+
+-- 模块 · Slice/Tiny
+#print axioms EpsNets3D.Transversals.Slice.Segment.tiny
+
+-- 模块 · Slice/Cut
+#print axioms EpsNets3D.Transversals.Slice.Regular.reflect
+#print axioms EpsNets3D.Transversals.Slice.Segment.steady
+#print axioms EpsNets3D.Transversals.Slice.Segment.cut
+
+-- 模块 · Slice/Choices
+#print axioms EpsNets3D.Transversals.Slice.best_eq
+#print axioms EpsNets3D.Transversals.Slice.choices_le
+#print axioms EpsNets3D.Transversals.Slice.in_choices
+#print axioms EpsNets3D.Transversals.Slice.both_choices
+
+-- 模块 · Slice/Bounds
+#print axioms EpsNets3D.Transversals.Slice.small_height
+#print axioms EpsNets3D.Transversals.Slice.data
+#print axioms EpsNets3D.Transversals.Slice.short_interval
+#print axioms EpsNets3D.Transversals.Slice.quadratic
+
+-- 模块 · Slice/Assemble
+#print axioms EpsNets3D.Transversals.Slice.one_piece
+#print axioms EpsNets3D.Transversals.Slice.assemble
+
+-- 模块 · Slice/Code
+#print axioms EpsNets3D.Transversals.Slice.letters
+#print axioms EpsNets3D.Transversals.Slice.letter_bound
+#print axioms EpsNets3D.Transversals.Slice.card_code
+
+-- 模块 · Slice/Oval
+#print axioms EpsNets3D.Transversals.Slice.query
+#print axioms EpsNets3D.Transversals.Slice.locate
+#print axioms EpsNets3D.Transversals.Slice.linear
+#print axioms EpsNets3D.Transversals.Slice.ellipse_hit
+#print axioms EpsNets3D.Transversals.Slice.oval_bound
+#print axioms EpsNets3D.Transversals.Slice.oval_query
+
+-- 模块 · Slice/Ball
+#print axioms EpsNets3D.Transversals.Slice.ball_hit
+#print axioms EpsNets3D.Transversals.Slice.ball_iff
+#print axioms EpsNets3D.Transversals.Slice.ball_bound
+#print axioms EpsNets3D.Transversals.Slice.ball_query
+
+-- 模块 · Slice/Reduction
+#print axioms EpsNets3D.Transversals.Slice.universal
+#print axioms EpsNets3D.Transversals.Slice.FewInputs.size
+#print axioms EpsNets3D.Transversals.Slice.strict_all
+#print axioms EpsNets3D.Transversals.Slice.reduced
+
+-- 模块 · Slice/Heavy
+#print axioms EpsNets3D.Transversals.Slice.all_heavy
+#print axioms EpsNets3D.Transversals.Slice.for_sites
+
+-- 模块 · Slice/Models
+#print axioms EpsNets3D.Transversals.Slice.site_codes
+#print axioms EpsNets3D.Transversals.Slice.form_test
+#print axioms EpsNets3D.Transversals.Slice.pullback
+#print axioms EpsNets3D.Transversals.Slice.oval_lift
+#print axioms EpsNets3D.Transversals.Slice.oval_code
+#print axioms EpsNets3D.Transversals.Slice.ball_code
+
+-- 模块 · Slice/Upper
+#print axioms EpsNets3D.Transversals.Slice.upper
+
+-- 模块 · Slice/Geometric
+#print axioms EpsNets3D.Transversals.Slice.oval_data
+#print axioms EpsNets3D.Transversals.Slice.oval_tests
+#print axioms EpsNets3D.Transversals.Slice.projected
+#print axioms EpsNets3D.Transversals.Slice.ball_data
+#print axioms EpsNets3D.Transversals.Slice.ball_tests
+
+-- 模块 · Precision/Bits
+#print axioms EpsNets3D.Transversals.Precision.upper_either
+#print axioms EpsNets3D.Transversals.Precision.bits
+
+#check EpsNets3D.Transversals.Slice.assemble
+#check EpsNets3D.Transversals.Precision.upper_either
+#check EpsNets3D.Transversals.Precision.bits
+
+-- 模块 · Multi/Family
+#print axioms EpsNets3D.Transversals.Multi.Family.bounded
+#print axioms EpsNets3D.Transversals.Multi.Family.hit
+#print axioms EpsNets3D.Transversals.Multi.Family.peak_le
+#print axioms EpsNets3D.Transversals.Multi.Family.total_bounded
+#print axioms EpsNets3D.Transversals.Multi.Family.realize
+#print axioms EpsNets3D.Transversals.Multi.Family.partial
+#print axioms EpsNets3D.Transversals.Multi.Family.weighted
+
+-- 模块 · Multi/Bands
+#print axioms EpsNets3D.Transversals.Multi.log_price
+#print axioms EpsNets3D.Transversals.Multi.level_le
+#print axioms EpsNets3D.Transversals.Multi.same_level
+#print axioms EpsNets3D.Transversals.Multi.Family.select
+#print axioms EpsNets3D.Transversals.Multi.Family.samples
+
+-- 模块 · Multi/Compare
+#print axioms EpsNets3D.Transversals.Multi.Family.minimum
+#print axioms EpsNets3D.Transversals.Multi.Family.compare
+#print axioms EpsNets3D.Transversals.Multi.Family.price_lower
+#print axioms EpsNets3D.Transversals.Multi.Family.success_weight
+
+-- 模块 · Multi/Sites
+#print axioms EpsNets3D.Transversals.Multi.sites
+#print axioms EpsNets3D.Transversals.Multi.transfer
+#print axioms EpsNets3D.Transversals.Multi.price_bits
+#print axioms EpsNets3D.Transversals.Multi.bits_nonempty
+
+-- 模块 · Multi/Harmonic
+#print axioms EpsNets3D.Transversals.Multi.harmonic
+#print axioms EpsNets3D.Transversals.Multi.endpoints
+#print axioms EpsNets3D.Transversals.Multi.mass_eventually
+
+-- 模块 · Multi/Window
+#print axioms EpsNets3D.Transversals.Multi.regular
+#print axioms EpsNets3D.Transversals.Multi.Regular.range
+#print axioms EpsNets3D.Transversals.Multi.Regular.sub
+#print axioms EpsNets3D.Transversals.Multi.Regular.weight
+
+-- 模块 · Multi/Separation
+#print axioms EpsNets3D.Transversals.Multi.Regular.pos_mass
+#print axioms EpsNets3D.Transversals.Multi.Separation.cost
+#print axioms EpsNets3D.Transversals.Multi.factor_pos
+#print axioms EpsNets3D.Transversals.Multi.Separation.cover
+#print axioms EpsNets3D.Transversals.Multi.Separation.number
+#print axioms EpsNets3D.Transversals.Multi.level_bound
+
+-- 模块 · Multi/Powers
+#print axioms EpsNets3D.Transversals.Multi.gain_pos
+#print axioms EpsNets3D.Transversals.Multi.capacity
+#print axioms EpsNets3D.Transversals.Multi.budget
+#print axioms EpsNets3D.Transversals.Multi.scaled
+#print axioms EpsNets3D.Transversals.Multi.peaks
+
+-- 模块 · Multi/Corollary
+#print axioms EpsNets3D.Transversals.Multi.conclude
+#print axioms EpsNets3D.Transversals.Multi.polynomial
+#print axioms EpsNets3D.Transversals.Multi.precision_of_cost
+
+-- 模块 · Rows/Price
+#print axioms EpsNets3D.Transversals.Rows.depth_filter
+#print axioms EpsNets3D.Transversals.Rows.depth_nonneg
+#print axioms EpsNets3D.Transversals.Rows.meet
+#print axioms EpsNets3D.Transversals.Rows.all
+#print axioms EpsNets3D.Transversals.Rows.attain
+#print axioms EpsNets3D.Transversals.Rows.Covers.le
+#print axioms EpsNets3D.Transversals.Rows.Bound.mono
+#print axioms EpsNets3D.Transversals.Rows.bill_nonneg
+#print axioms EpsNets3D.Transversals.Rows.Bound.scale
+
+-- 模块 · Rows/Ends
+#print axioms EpsNets3D.Transversals.Rows.Intervals.outside
+#print axioms EpsNets3D.Transversals.Rows.common
+#print axioms EpsNets3D.Transversals.Rows.Intervals.ends
+
+-- 模块 · Rows/Compress
+#print axioms EpsNets3D.Transversals.Rows.smallest
+#print axioms EpsNets3D.Transversals.Rows.Intervals.compress
+
+-- 模块 · Rows/Sweep
+#print axioms EpsNets3D.Transversals.Rows.Intervals.sweep
+
+-- 模块 · Rows/Transfer
+#print axioms EpsNets3D.Transversals.Rows.moved_pos
+#print axioms EpsNets3D.Transversals.Rows.moved_sum
+#print axioms EpsNets3D.Transversals.Rows.Represents.transfer
+#print axioms EpsNets3D.Transversals.Rows.overlap
+
+-- 模块 · Rows/Fee
+#print axioms EpsNets3D.Transversals.Rows.count
+#print axioms EpsNets3D.Transversals.Rows.fee_step
+#print axioms EpsNets3D.Transversals.Rows.fee_bill
+
+-- 模块 · Rows/Middle
+#print axioms EpsNets3D.Transversals.Rows.fees
+#print axioms EpsNets3D.Transversals.Rows.middle_depth
+
+-- 模块 · Rows/Suffix
+#print axioms EpsNets3D.Transversals.Rows.Intervals.single
+#print axioms EpsNets3D.Transversals.Rows.Intervals.suffix_sum
+
+-- 模块 · Rows/Control
+#print axioms EpsNets3D.Transversals.Rows.Bound.control
+#print axioms EpsNets3D.Transversals.Rows.Control.combine
+#print axioms EpsNets3D.Transversals.Rows.Control.finish
+
+-- 模块 · Rows/Block
+#print axioms EpsNets3D.Transversals.Rows.Intervals.grouped
+#print axioms EpsNets3D.Transversals.Rows.same_block
+#print axioms EpsNets3D.Transversals.Rows.inner_sub
+#print axioms EpsNets3D.Transversals.Rows.local_sub
+#print axioms EpsNets3D.Transversals.Rows.first_sub
+#print axioms EpsNets3D.Transversals.Rows.last_sub
+
+-- 模块 · Rows/Decompose
+#print axioms EpsNets3D.Transversals.Rows.masses
+#print axioms EpsNets3D.Transversals.Rows.classify
+#print axioms EpsNets3D.Transversals.Rows.decompose
+
+-- 模块 · Rows/Base
+#print axioms EpsNets3D.Transversals.Rows.rate_pos
+#print axioms EpsNets3D.Transversals.Rows.rate_step
+#print axioms EpsNets3D.Transversals.Rows.Intervals.one_row
+#print axioms EpsNets3D.Transversals.Rows.Intervals.two_rows
+
+-- 模块 · Rows/Cost
+#print axioms EpsNets3D.Transversals.Rows.Control.relax
+#print axioms EpsNets3D.Transversals.Rows.Control.recursive
+
+-- 模块 · Rows/Integral
+#print axioms EpsNets3D.Transversals.Rows.recurse
+#print axioms EpsNets3D.Transversals.Rows.all_rows
+#print axioms EpsNets3D.Transversals.Rows.Intervals.integrated
+
+-- 模块 · Rows/Levels
+#print axioms EpsNets3D.Transversals.Rows.level_bound
+#print axioms EpsNets3D.Transversals.Rows.lower_sub
+#print axioms EpsNets3D.Transversals.Rows.upper_sub
+#print axioms EpsNets3D.Transversals.Rows.level_mono
+#print axioms EpsNets3D.Transversals.Rows.level_lower
+#print axioms EpsNets3D.Transversals.Rows.level_upper
+#print axioms EpsNets3D.Transversals.Rows.charge_eq
+#print axioms EpsNets3D.Transversals.Rows.price_eq
+
+-- 模块 · Rows/Window
+#print axioms EpsNets3D.Transversals.Rows.window_order
+#print axioms EpsNets3D.Transversals.Rows.vertical
+#print axioms EpsNets3D.Transversals.Rows.weighted
+
+-- 模块 · Rows/Actual
+#print axioms EpsNets3D.Transversals.Rows.representatives
+#print axioms EpsNets3D.Transversals.Rows.to_net
+#print axioms EpsNets3D.Transversals.Rows.integral
+#print axioms EpsNets3D.Transversals.Rows.sample
+
+-- 模块 · Rows/Resolution
+#print axioms EpsNets3D.Transversals.Rows.resolution
+
+-- 模块 · RectDual/Replica
+#print axioms EpsNets3D.Transversals.RectDual.shift_range
+#print axioms EpsNets3D.Transversals.RectDual.shift_inj
+#print axioms EpsNets3D.Transversals.RectDual.segment_left
+#print axioms EpsNets3D.Transversals.RectDual.inside
+#print axioms EpsNets3D.Transversals.RectDual.replica_iff
+#print axioms EpsNets3D.Transversals.RectDual.injective
+
+-- 模块 · RectDual/Route
+#print axioms EpsNets3D.Transversals.RectDual.count_slots
+#print axioms EpsNets3D.Transversals.RectDual.copies
+
+-- 模块 · RectDual/Lower
+#print axioms EpsNets3D.Transversals.RectDual.admit
+#print axioms EpsNets3D.Transversals.RectDual.slots_lower
+#print axioms EpsNets3D.Transversals.RectDual.lower_grid
+#print axioms EpsNets3D.Transversals.RectDual.lower
+
+-- 模块 · RectDual/Rectangle
+#print axioms EpsNets3D.Transversals.RectDual.bounds
+#print axioms EpsNets3D.Transversals.RectDual.rectangle
+
+-- 模块 · RectDual/Growth
+#print axioms EpsNets3D.Transversals.RectDual.growth
+
+#check EpsNets3D.Transversals.Multi.Family.compare
+#check EpsNets3D.Transversals.Multi.Separation.cover
+#check EpsNets3D.Transversals.Multi.polynomial
+#check EpsNets3D.Transversals.Multi.precision_of_cost
+#check EpsNets3D.Transversals.Rows.integral
+#check EpsNets3D.Transversals.RectDual.rectangle
+#check EpsNets3D.Transversals.RectDual.growth
+
+-- 模块 · TreePack/Paths
+#print axioms EpsNets3D.Transversals.TreePack.down_sub
+#print axioms EpsNets3D.Transversals.TreePack.down_self
+#print axioms EpsNets3D.Transversals.TreePack.Paths.up
+#print axioms EpsNets3D.Transversals.TreePack.Paths.nested
+#print axioms EpsNets3D.Transversals.TreePack.Paths.together
+#print axioms EpsNets3D.Transversals.TreePack.Paths.before
+#print axioms EpsNets3D.Transversals.TreePack.Paths.spine_common
+
+-- 模块 · TreePack/Branches
+#print axioms EpsNets3D.Transversals.TreePack.below_mem
+#print axioms EpsNets3D.Transversals.TreePack.Paths.small
+#print axioms EpsNets3D.Transversals.TreePack.Paths.half
+#print axioms EpsNets3D.Transversals.TreePack.Paths.share
+#print axioms EpsNets3D.Transversals.TreePack.Paths.identify
+#print axioms EpsNets3D.Transversals.TreePack.Paths.preceding
+#print axioms EpsNets3D.Transversals.TreePack.Paths.prefix
+
+-- 模块 · TreePack/Stage
+#print axioms EpsNets3D.Transversals.TreePack.Stage.restrict
+#print axioms EpsNets3D.Transversals.TreePack.Stage.current
+#print axioms EpsNets3D.Transversals.TreePack.Stage.reduce
+
+-- 模块 · TreePack/Spine
+#print axioms EpsNets3D.Transversals.TreePack.Paths.truncate
+#print axioms EpsNets3D.Transversals.TreePack.Stage.heavy
+#print axioms EpsNets3D.Transversals.TreePack.retained
+#print axioms EpsNets3D.Transversals.TreePack.Stage.light
+
+-- 模块 · TreePack/Shift
+#print axioms EpsNets3D.Transversals.TreePack.Stage.shift
+#print axioms EpsNets3D.Transversals.TreePack.Budget.combine
+
+-- 模块 · TreePack/Children
+#print axioms EpsNets3D.Transversals.TreePack.charge
+#print axioms EpsNets3D.Transversals.TreePack.Budget.children
+
+-- 模块 · TreePack/Packing
+#print axioms EpsNets3D.Transversals.TreePack.Budget.step
+#print axioms EpsNets3D.Transversals.TreePack.Budget.zero
+#print axioms EpsNets3D.Transversals.TreePack.Budget.one
+#print axioms EpsNets3D.Transversals.TreePack.packing
+
+-- 模块 · Raffle/Trials
+#print axioms EpsNets3D.Transversals.Raffle.uniform_on
+#print axioms EpsNets3D.Transversals.Raffle.expectation
+#print axioms EpsNets3D.Transversals.Raffle.trial
+
+-- 模块 · Raffle/Mixed
+#print axioms EpsNets3D.Transversals.Raffle.failures
+#print axioms EpsNets3D.Transversals.Raffle.mixed
+
+-- 模块 · Raffle/Covers
+#print axioms EpsNets3D.Transversals.Raffle.Covers.finish
+#print axioms EpsNets3D.Transversals.Raffle.Covers.smaller
+#print axioms EpsNets3D.Transversals.Raffle.Covers.none
+#print axioms EpsNets3D.Transversals.Raffle.Covers.join
+#print axioms EpsNets3D.Transversals.Raffle.combine
+
+-- 模块 · Raffle/Tree
+#print axioms EpsNets3D.Transversals.Raffle.Tree.restrict
+#print axioms EpsNets3D.Transversals.Raffle.Tree.bound
+
+-- 模块 · Raffle/Group
+#print axioms EpsNets3D.Transversals.Raffle.of_representatives
+#print axioms EpsNets3D.Transversals.Raffle.discount
+#print axioms EpsNets3D.Transversals.Raffle.group
+
+-- 模块 · Raffle/Hits
+#print axioms EpsNets3D.Transversals.Raffle.Hits.mono
+#print axioms EpsNets3D.Transversals.Raffle.Hits.linear
+#print axioms EpsNets3D.Transversals.Raffle.Linear.hits
+#print axioms EpsNets3D.Transversals.Raffle.Hits.join
+#print axioms EpsNets3D.Transversals.Raffle.collect
+#print axioms EpsNets3D.Transversals.Raffle.rate_one
+#print axioms EpsNets3D.Transversals.Raffle.enough
+
+-- 模块 · Raffle/Groups
+#print axioms EpsNets3D.Transversals.Raffle.Groups.net
+
+-- 模块 · Octant/Box
+#print axioms EpsNets3D.Transversals.Octant.total
+#print axioms EpsNets3D.Transversals.Octant.few
+#print axioms EpsNets3D.Transversals.Octant.many
+#print axioms EpsNets3D.Transversals.Octant.Box.initial
+
+-- 模块 · Octant/Core
+#print axioms EpsNets3D.Transversals.Octant.overlap
+#print axioms EpsNets3D.Transversals.Octant.separate
+#print axioms EpsNets3D.Transversals.Octant.packing
+
+-- 模块 · Octant/Group
+#print axioms EpsNets3D.Transversals.Octant.representatives
+#print axioms EpsNets3D.Transversals.Octant.group
+
+-- 模块 · Octant/Strip
+#print axioms EpsNets3D.Transversals.Octant.Strip.inside
+#print axioms EpsNets3D.Transversals.Octant.Strip.mirror
+#print axioms EpsNets3D.Transversals.Octant.Strip.left
+#print axioms EpsNets3D.Transversals.Octant.Strip.right
+#print axioms EpsNets3D.Transversals.Octant.Strip.single
+
+-- 模块 · Octant/Interval
+#print axioms EpsNets3D.Transversals.Octant.striped
+
+-- 模块 · Octant/Cost
+#print axioms EpsNets3D.Transversals.Octant.strips
+
+#check EpsNets3D.Transversals.TreePack.packing
+#check EpsNets3D.Transversals.Raffle.mixed
+#check EpsNets3D.Transversals.Raffle.Groups.net
+#check EpsNets3D.Transversals.Octant.packing
+#check EpsNets3D.Transversals.Octant.strips
+
+-- 模块 · TimeGrid/Increment
+#print axioms EpsNets3D.Transversals.TimeGrid.start_mono
+#print axioms EpsNets3D.Transversals.TimeGrid.start_zero
+#print axioms EpsNets3D.Transversals.TimeGrid.start_next
+#print axioms EpsNets3D.Transversals.TimeGrid.line_mul
+#print axioms EpsNets3D.Transversals.TimeGrid.Increment.ceiling
+#print axioms EpsNets3D.Transversals.TimeGrid.Increment.floor
+#print axioms EpsNets3D.Transversals.TimeGrid.Increment.top
+#print axioms EpsNets3D.Transversals.TimeGrid.Increment.tile
+#print axioms EpsNets3D.Transversals.TimeGrid.Increment.sum_lines
+
+-- 模块 · TimeGrid/Energy
+#print axioms EpsNets3D.Transversals.TimeGrid.variance
+#print axioms EpsNets3D.Transversals.TimeGrid.Increment.gain
+
+-- 模块 · TimeGrid/Level
+#print axioms EpsNets3D.Transversals.TimeGrid.level_nonneg
+#print axioms EpsNets3D.Transversals.TimeGrid.value_step
+#print axioms EpsNets3D.Transversals.TimeGrid.blocks
+#print axioms EpsNets3D.Transversals.TimeGrid.level_step
+#print axioms EpsNets3D.Transversals.TimeGrid.level_ceiling
+
+-- 模块 · TimeGrid/Choose
+#print axioms EpsNets3D.Transversals.TimeGrid.accumulate
+#print axioms EpsNets3D.Transversals.TimeGrid.accumulate_strict
+#print axioms EpsNets3D.Transversals.TimeGrid.choose_scale
+
+-- 模块 · TimeGrid/Fragment
+#print axioms EpsNets3D.Transversals.TimeGrid.Good.fragment
+#print axioms EpsNets3D.Transversals.TimeGrid.rounded
+
+-- 模块 · TimeGrid/Approx
+#print axioms EpsNets3D.Transversals.TimeGrid.loss_pos
+#print axioms EpsNets3D.Transversals.TimeGrid.Good.lower
+#print axioms EpsNets3D.Transversals.TimeGrid.Good.approx
+
+-- 模块 · TimeGrid/Slow
+#print axioms EpsNets3D.Transversals.TimeGrid.slow_le
+#print axioms EpsNets3D.Transversals.TimeGrid.slow_self
+#print axioms EpsNets3D.Transversals.TimeGrid.minimum
+#print axioms EpsNets3D.Transversals.TimeGrid.transport
+#print axioms EpsNets3D.Transversals.TimeGrid.Surface.slide
+
+-- 模块 · TimeGrid/Damped
+#print axioms EpsNets3D.Transversals.TimeGrid.Surface.damped
+#print axioms EpsNets3D.Transversals.TimeGrid.balance
+#print axioms EpsNets3D.Transversals.TimeGrid.Surface.costs
+
+-- 模块 · TimeGrid/Marks
+#print axioms EpsNets3D.Transversals.TimeGrid.Marks.restrict
+#print axioms EpsNets3D.Transversals.TimeGrid.Sparse.restrict
+#print axioms EpsNets3D.Transversals.TimeGrid.Marks.jump
+#print axioms EpsNets3D.Transversals.TimeGrid.Marks.kept
+
+-- 模块 · TimeGrid/Gap
+#print axioms EpsNets3D.Transversals.TimeGrid.gap_sum
+#print axioms EpsNets3D.Transversals.TimeGrid.Marks.lost_bound
+
+-- 模块 · TimeGrid/Steep
+#print axioms EpsNets3D.Transversals.TimeGrid.Marks.traces
+#print axioms EpsNets3D.Transversals.TimeGrid.Marks.cross
+#print axioms EpsNets3D.Transversals.TimeGrid.Step.close
+
+-- 模块 · TimeGrid/Cluster
+#print axioms EpsNets3D.Transversals.TimeGrid.Marks.near
+#print axioms EpsNets3D.Transversals.TimeGrid.Marks.cluster
+
+-- 模块 · TimeGrid/Sparse
+#print axioms EpsNets3D.Transversals.TimeGrid.Sparse.small
+#print axioms EpsNets3D.Transversals.TimeGrid.Marks.two_windows
+
+-- 模块 · TimeGrid/Exception
+#print axioms EpsNets3D.Transversals.TimeGrid.Step.allow
+#print axioms EpsNets3D.Transversals.TimeGrid.Step.match_all
+#print axioms EpsNets3D.Transversals.TimeGrid.Step.match_flat
+
+-- 模块 · TimeGrid/Clean
+#print axioms EpsNets3D.Transversals.TimeGrid.Marks.local_kept
+#print axioms EpsNets3D.Transversals.TimeGrid.Marks.blocked
+#print axioms EpsNets3D.Transversals.TimeGrid.Marks.clean
+
+-- 模块 · TimeGrid/Bands
+#print axioms EpsNets3D.Transversals.TimeGrid.natural_levels
+#print axioms EpsNets3D.Transversals.TimeGrid.Spaced.count
+#print axioms EpsNets3D.Transversals.TimeGrid.Step.exception_cost
+
+-- 模块 · TimeGrid/Count
+#print axioms EpsNets3D.Transversals.TimeGrid.transpose
+#print axioms EpsNets3D.Transversals.TimeGrid.Step.row_count
+#print axioms EpsNets3D.Transversals.TimeGrid.Step.band_count
+#print axioms EpsNets3D.Transversals.TimeGrid.Step.charged
+
+-- 模块 · TimeGrid/Schedule
+#print axioms EpsNets3D.Transversals.TimeGrid.Schedule.branches
+#print axioms EpsNets3D.Transversals.TimeGrid.Schedule.layers
+#print axioms EpsNets3D.Transversals.TimeGrid.Schedule.step
+#print axioms EpsNets3D.Transversals.TimeGrid.Schedule.sum
+#print axioms EpsNets3D.Transversals.TimeGrid.Schedule.normalize
+
+-- 模块 · TimeGrid/Time
+#print axioms EpsNets3D.Transversals.TimeGrid.time
+
+-- 模块 · TimeGrid/Local
+#print axioms EpsNets3D.Transversals.TimeGrid.upper_coarse
+#print axioms EpsNets3D.Transversals.TimeGrid.exceptional_net
+
+-- 模块 · TimeGrid/Batch
+#print axioms EpsNets3D.Transversals.TimeGrid.Split.remainder
+#print axioms EpsNets3D.Transversals.TimeGrid.Split.one
+
+-- 模块 · TimeGrid/Budget
+#print axioms EpsNets3D.Transversals.TimeGrid.Budget.mono
+#print axioms EpsNets3D.Transversals.TimeGrid.Budget.empty
+#print axioms EpsNets3D.Transversals.TimeGrid.Budget.union
+#print axioms EpsNets3D.Transversals.TimeGrid.Budget.collect
+#print axioms EpsNets3D.Transversals.TimeGrid.Budget.constant
+#print axioms EpsNets3D.Transversals.TimeGrid.increase
+
+-- 模块 · TimeGrid/Integral
+#print axioms EpsNets3D.Transversals.TimeGrid.Split.bill
+#print axioms EpsNets3D.Transversals.TimeGrid.integral
+
+#check EpsNets3D.Transversals.TimeGrid.time
+#check EpsNets3D.Transversals.TimeGrid.integral
+
+-- 模块 · Cross/Part
+#print axioms EpsNets3D.Transversals.Cross.mem
+#print axioms EpsNets3D.Transversals.Cross.here
+#print axioms EpsNets3D.Transversals.Cross.sub
+#print axioms EpsNets3D.Transversals.Cross.pos
+#print axioms EpsNets3D.Transversals.Cross.same
+#print axioms EpsNets3D.Transversals.Cross.refine
+#print axioms EpsNets3D.Transversals.Cross.inside
+#print axioms EpsNets3D.Transversals.Cross.nested
+#print axioms EpsNets3D.Transversals.Cross.swap
+#print axioms EpsNets3D.Transversals.Cross.distribute
+#print axioms EpsNets3D.Transversals.Cross.units
+
+-- 模块 · Cross/Ratio
+#print axioms EpsNets3D.Transversals.Cross.exchange
+#print axioms EpsNets3D.Transversals.Cross.one_class
+#print axioms EpsNets3D.Transversals.Cross.average
+#print axioms EpsNets3D.Transversals.Cross.localise
+#print axioms EpsNets3D.Transversals.Cross.split_cost
+
+-- 模块 · Cross/Double
+#print axioms EpsNets3D.Transversals.Cross.cross_cost
+#print axioms EpsNets3D.Transversals.Cross.markov
+
+-- 模块 · Cross/Grid
+#print axioms EpsNets3D.Transversals.Cross.box_eq
+#print axioms EpsNets3D.Transversals.Cross.Grid.rows
+#print axioms EpsNets3D.Transversals.Cross.Grid.cols
+#print axioms EpsNets3D.Transversals.Cross.Grid.number
+#print axioms EpsNets3D.Transversals.Cross.Grid.meet
+
+-- 模块 · Cross/Logs
+#print axioms EpsNets3D.Transversals.Cross.positive
+#print axioms EpsNets3D.Transversals.Cross.lower
+#print axioms EpsNets3D.Transversals.Cross.Grid.up
+#print axioms EpsNets3D.Transversals.Cross.Grid.down
+#print axioms EpsNets3D.Transversals.Cross.along
+#print axioms EpsNets3D.Transversals.Cross.four
+
+-- 模块 · Cross/Most
+#print axioms EpsNets3D.Transversals.Cross.failure
+#print axioms EpsNets3D.Transversals.Cross.Most.mono
+#print axioms EpsNets3D.Transversals.Cross.Most.all
+#print axioms EpsNets3D.Transversals.Cross.Most.both
+#print axioms EpsNets3D.Transversals.Cross.Most.each
+
+-- 模块 · Cross/Rare
+#print axioms EpsNets3D.Transversals.Cross.Grid.slope
+#print axioms EpsNets3D.Transversals.Cross.Grid.corner
+
+-- 模块 · Cross/Steady
+#print axioms EpsNets3D.Transversals.Cross.Most.steps
+#print axioms EpsNets3D.Transversals.Cross.cap_in
+#print axioms EpsNets3D.Transversals.Cross.cap_inc
+#print axioms EpsNets3D.Transversals.Cross.cap_diff
+#print axioms EpsNets3D.Transversals.Cross.view_eq
+#print axioms EpsNets3D.Transversals.Cross.Grid.steady
+
+-- 模块 · Cross/Ranks
+#print axioms EpsNets3D.Transversals.Cross.per_class
+#print axioms EpsNets3D.Transversals.Cross.ranks
+
+-- 模块 · Cross/Dense
+#print axioms EpsNets3D.Transversals.Cross.split_limit
+#print axioms EpsNets3D.Transversals.Cross.conditional
+
+-- 模块 · Cross/Mesh
+#print axioms EpsNets3D.Transversals.Cross.Mesh.meet
+#print axioms EpsNets3D.Transversals.Cross.Mesh.vert
+#print axioms EpsNets3D.Transversals.Cross.Mesh.hor
+
+-- 模块 · Cross/Typical
+#print axioms EpsNets3D.Transversals.Cross.Mesh.visible
+#print axioms EpsNets3D.Transversals.Cross.Mesh.usual
+
+-- 模块 · Cross/Keep
+#print axioms EpsNets3D.Transversals.Cross.few
+#print axioms EpsNets3D.Transversals.Cross.kept_in
+#print axioms EpsNets3D.Transversals.Cross.retain
+
+-- 模块 · Cross/Walk
+#print axioms EpsNets3D.Transversals.Cross.Walk.weight
+#print axioms EpsNets3D.Transversals.Cross.Walk.agreement
+#print axioms EpsNets3D.Transversals.Cross.diagonal
+
+-- 模块 · Cross/Mark
+#print axioms EpsNets3D.Transversals.Cross.safe_law
+#print axioms EpsNets3D.Transversals.Cross.Walk.mark
+
+-- 模块 · Cross/Family
+#print axioms EpsNets3D.Transversals.Cross.retain_count
+#print axioms EpsNets3D.Transversals.Cross.Family.batch
+
+-- 模块 · Cross/Regime
+#print axioms EpsNets3D.Transversals.Cross.Regime.pos
+#print axioms EpsNets3D.Transversals.Cross.Regime.small
+#print axioms EpsNets3D.Transversals.Cross.Regime.local
+#print axioms EpsNets3D.Transversals.Cross.Regime.outside
+
+-- 模块 · Cross/Integrated
+#print axioms EpsNets3D.Transversals.Cross.integrated
+
+#check EpsNets3D.Transversals.Cross.Grid.steady
+#check EpsNets3D.Transversals.Cross.Mesh.usual
+#check EpsNets3D.Transversals.Cross.integrated
+
+-- 模块 · BandCover/Labels
+#print axioms EpsNets3D.Transversals.BandCover.in_band
+#print axioms EpsNets3D.Transversals.BandCover.index
+#print axioms EpsNets3D.Transversals.BandCover.finite
+#print axioms EpsNets3D.Transversals.BandCover.combine
+
+-- 模块 · BandCover/Costs
+#print axioms EpsNets3D.Transversals.BandCover.weight
+#print axioms EpsNets3D.Transversals.BandCover.costs
+
+-- 模块 · BandCover/Actual
+#print axioms EpsNets3D.Transversals.BandCover.trace_in
+#print axioms EpsNets3D.Transversals.BandCover.trace_card
+#print axioms EpsNets3D.Transversals.BandCover.compare
+
+-- 模块 · BandCover/Transfer
+#print axioms EpsNets3D.Transversals.BandCover.actual
+#print axioms EpsNets3D.Transversals.BandCover.transfer
+
+-- 模块 · CurveOrder/Relation
+#print axioms EpsNets3D.Transversals.CurveOrder.mono_degree
+#print axioms EpsNets3D.Transversals.CurveOrder.degree
+#print axioms EpsNets3D.Transversals.CurveOrder.relation
+
+-- 模块 · CurveOrder/Perturb
+#print axioms EpsNets3D.Transversals.CurveOrder.at_combo
+#print axioms EpsNets3D.Transversals.CurveOrder.coefficients
+#print axioms EpsNets3D.Transversals.CurveOrder.populated
+#print axioms EpsNets3D.Transversals.CurveOrder.perturb
+
+-- 模块 · CurveOrder/Select
+#print axioms EpsNets3D.Transversals.CurveOrder.select
+
+-- 模块 · CurveOrder/Meet
+#print axioms EpsNets3D.Transversals.CurveOrder.meet
+
+-- 模块 · CurveOrder/Branch
+#print axioms EpsNets3D.Transversals.CurveOrder.margin
+#print axioms EpsNets3D.Transversals.CurveOrder.Branch.margin
+
+-- 模块 · CurveOrder/Signs
+#print axioms EpsNets3D.Transversals.CurveOrder.accept
+#print axioms EpsNets3D.Transversals.CurveOrder.reject
+#print axioms EpsNets3D.Transversals.CurveOrder.drop
+#print axioms EpsNets3D.Transversals.CurveOrder.middle
+
+-- 模块 · CurveOrder/Place
+#print axioms EpsNets3D.Transversals.CurveOrder.place
+
+-- 模块 · CurveOrder/Crossing
+#print axioms EpsNets3D.Transversals.CurveOrder.crossing
+
+-- 模块 · CurveOrder/Short
+#print axioms EpsNets3D.Transversals.CurveOrder.short
+
+-- 模块 · CurveOrder/Tree
+#print axioms EpsNets3D.Transversals.CurveOrder.in_piece
+#print axioms EpsNets3D.Transversals.CurveOrder.Supports.restrict
+#print axioms EpsNets3D.Transversals.CurveOrder.Supports.tree
+#print axioms EpsNets3D.Transversals.CurveOrder.path
+
+-- 模块 · Occurrences/Charge
+#print axioms EpsNets3D.Transversals.Occurrences.incident
+#print axioms EpsNets3D.Transversals.Occurrences.counting
+#print axioms EpsNets3D.Transversals.Occurrences.bill
+#print axioms EpsNets3D.Transversals.Occurrences.count
+#print axioms EpsNets3D.Transversals.Occurrences.charge
+
+-- 模块 · Occurrences/Groups
+#print axioms EpsNets3D.Transversals.Occurrences.member
+#print axioms EpsNets3D.Transversals.Occurrences.repair_pos
+#print axioms EpsNets3D.Transversals.Occurrences.factor_pos
+#print axioms EpsNets3D.Transversals.Occurrences.overhead_pos
+#print axioms EpsNets3D.Transversals.Occurrences.groups
+
+-- 模块 · ShortWindows/Labels
+#print axioms EpsNets3D.Transversals.ShortWindows.in_strip
+#print axioms EpsNets3D.Transversals.ShortWindows.ahead
+#print axioms EpsNets3D.Transversals.ShortWindows.within
+#print axioms EpsNets3D.Transversals.ShortWindows.reaches
+
+-- 模块 · ShortWindows/Bill
+#print axioms EpsNets3D.Transversals.ShortWindows.capacity
+#print axioms EpsNets3D.Transversals.ShortWindows.tariff_pos
+#print axioms EpsNets3D.Transversals.ShortWindows.pay
+#print axioms EpsNets3D.Transversals.ShortWindows.bound
+
+-- 模块 · ShortWindows/Placement
+#print axioms EpsNets3D.Transversals.ShortWindows.witness
+
+-- 模块 · ShortWindows/Slack
+#print axioms EpsNets3D.Transversals.ShortWindows.slack_pos
+#print axioms EpsNets3D.Transversals.ShortWindows.discount
+#print axioms EpsNets3D.Transversals.ShortWindows.Placement.pieces
+#print axioms EpsNets3D.Transversals.ShortWindows.Placement.works
+
+-- 模块 · ShortWindows/Net
+#print axioms EpsNets3D.Transversals.ShortWindows.rate_pos
+#print axioms EpsNets3D.Transversals.ShortWindows.Placement.cover
+#print axioms EpsNets3D.Transversals.ShortWindows.Placement.windows
+
+-- 模块 · ShortWindows/Few
+#print axioms EpsNets3D.Transversals.ShortWindows.single
+#print axioms EpsNets3D.Transversals.ShortWindows.few_times
+
+-- 模块 · ShortWindows/Late
+#print axioms EpsNets3D.Transversals.ShortWindows.late
+
+#check EpsNets3D.Transversals.BandCover.transfer
+#check EpsNets3D.Transversals.CurveOrder.short
+#check EpsNets3D.Transversals.ShortWindows.Placement.windows
+#check EpsNets3D.Transversals.ShortWindows.late
+
+-- 模块 · Adaptive/Scales
+#print axioms EpsNets3D.Transversals.Adaptive.geometric
+#print axioms EpsNets3D.Transversals.Adaptive.early
+#print axioms EpsNets3D.Transversals.Adaptive.middle
+
+-- 模块 · Adaptive/Charge
+#print axioms EpsNets3D.Transversals.Adaptive.sum_fee
+#print axioms EpsNets3D.Transversals.Adaptive.economical
+
+-- 模块 · Adaptive/Choice
+#print axioms EpsNets3D.Transversals.Adaptive.large
+#print axioms EpsNets3D.Transversals.Adaptive.cheap
+
+-- 模块 · Occurrences/Uniform
+#print axioms EpsNets3D.Transversals.Occurrences.positive
+#print axioms EpsNets3D.Transversals.Occurrences.uniform
+#print axioms EpsNets3D.Transversals.Occurrences.alone
+
+-- 模块 · Adaptive/Grouped
+#print axioms EpsNets3D.Transversals.Adaptive.price_pos
+#print axioms EpsNets3D.Transversals.Adaptive.Dense.fit
+#print axioms EpsNets3D.Transversals.Adaptive.local_group
+#print axioms EpsNets3D.Transversals.Adaptive.combined
+
+-- 模块 · Drops/Depth
+#print axioms EpsNets3D.Transversals.Drops.short
+#print axioms EpsNets3D.Transversals.Drops.count
+
+-- 模块 · Drops/Collapse
+#print axioms EpsNets3D.Transversals.Drops.shrink
+#print axioms EpsNets3D.Transversals.Drops.escape
+#print axioms EpsNets3D.Transversals.Drops.neighbors
+
+-- 模块 · Occurrences/Largest
+#print axioms EpsNets3D.Transversals.Occurrences.largest
+
+-- 模块 · BandCover/Pieces
+#print axioms EpsNets3D.Transversals.BandCover.meets
+#print axioms EpsNets3D.Transversals.BandCover.pigeonhole
+#print axioms EpsNets3D.Transversals.BandCover.components
+#print axioms EpsNets3D.Transversals.BandCover.split
+
+-- 模块 · BandCover/Fractions
+#print axioms EpsNets3D.Transversals.BandCover.three
+#print axioms EpsNets3D.Transversals.BandCover.two
+
+-- 模块 · Ladder/Step
+#print axioms EpsNets3D.Transversals.Ladder.positive
+#print axioms EpsNets3D.Transversals.Ladder.add
+#print axioms EpsNets3D.Transversals.Ladder.next
+#print axioms EpsNets3D.Transversals.Ladder.many
+#print axioms EpsNets3D.Transversals.Ladder.moves
+#print axioms EpsNets3D.Transversals.Ladder.cell
+#print axioms EpsNets3D.Transversals.Ladder.at_edge
+#print axioms EpsNets3D.Transversals.Ladder.low
+#print axioms EpsNets3D.Transversals.Ladder.high
+#print axioms EpsNets3D.Transversals.Ladder.increasing
+#print axioms EpsNets3D.Transversals.Ladder.distance
+
+-- 模块 · Ladder/Align
+#print axioms EpsNets3D.Transversals.Ladder.shift
+#print axioms EpsNets3D.Transversals.Ladder.edge_step
+#print axioms EpsNets3D.Transversals.Ladder.align
+#print axioms EpsNets3D.Transversals.Ladder.endpoint
+#print axioms EpsNets3D.Transversals.Ladder.children
+
+-- 模块 · Ladder/Cover
+#print axioms EpsNets3D.Transversals.Ladder.apart
+#print axioms EpsNets3D.Transversals.Ladder.cut
+#print axioms EpsNets3D.Transversals.Ladder.choose
+#print axioms EpsNets3D.Transversals.Ladder.enclosed
+
+-- 模块 · Ladder/Nested
+#print axioms EpsNets3D.Transversals.Ladder.nested_le
+#print axioms EpsNets3D.Transversals.Ladder.nested
+#print axioms EpsNets3D.Transversals.Ladder.branching
+#print axioms EpsNets3D.Transversals.Ladder.lines
+
+-- 模块 · Ladder/Mesh
+#print axioms EpsNets3D.Transversals.Ladder.grid
+#print axioms EpsNets3D.Transversals.Ladder.mesh
+
+-- 模块 · Ladder/Frequency
+#print axioms EpsNets3D.Transversals.Ladder.member
+#print axioms EpsNets3D.Transversals.Ladder.along
+#print axioms EpsNets3D.Transversals.Ladder.coincide
+#print axioms EpsNets3D.Transversals.Ladder.incident
+#print axioms EpsNets3D.Transversals.Ladder.losses
+
+-- 模块 · Shell/Height
+#print axioms EpsNets3D.Transversals.Shell.wide
+#print axioms EpsNets3D.Transversals.Shell.across
+#print axioms EpsNets3D.Transversals.Shell.below
+#print axioms EpsNets3D.Transversals.Shell.base
+#print axioms EpsNets3D.Transversals.Shell.large
+#print axioms EpsNets3D.Transversals.Shell.bounds
+
+-- 模块 · Shell/Axis
+#print axioms EpsNets3D.Transversals.Shell.stretch
+#print axioms EpsNets3D.Transversals.Shell.growing
+#print axioms EpsNets3D.Transversals.Shell.double
+#print axioms EpsNets3D.Transversals.Shell.clock
+#print axioms EpsNets3D.Transversals.Shell.short
+#print axioms EpsNets3D.Transversals.Shell.mesh
+#print axioms EpsNets3D.Transversals.Shell.fine
+#print axioms EpsNets3D.Transversals.Shell.distant
+
+-- 模块 · Shell/Score
+#print axioms EpsNets3D.Transversals.Shell.scaled
+#print axioms EpsNets3D.Transversals.Shell.size_pos
+#print axioms EpsNets3D.Transversals.Shell.decreasing
+#print axioms EpsNets3D.Transversals.Shell.small_score
+#print axioms EpsNets3D.Transversals.Shell.safe
+#print axioms EpsNets3D.Transversals.Shell.close_by
+#print axioms EpsNets3D.Transversals.Shell.floor_gap
+
+-- 模块 · Shell/Interior
+#print axioms EpsNets3D.Transversals.Shell.Interior.contains
+#print axioms EpsNets3D.Transversals.Shell.Interior.coarse
+#print axioms EpsNets3D.Transversals.Shell.side
+#print axioms EpsNets3D.Transversals.Shell.Interior.vertical
+#print axioms EpsNets3D.Transversals.Shell.Interior.horizontal
+
+-- 模块 · Shell/Walk
+#print axioms EpsNets3D.Transversals.Shell.align
+#print axioms EpsNets3D.Transversals.Shell.Aligned.inner_part
+#print axioms EpsNets3D.Transversals.Shell.Aligned.common
+#print axioms EpsNets3D.Transversals.Shell.block_qty
+#print axioms EpsNets3D.Transversals.Shell.walk
+
+-- 模块 · Shell/Keys
+#print axioms EpsNets3D.Transversals.Shell.pool_in
+#print axioms EpsNets3D.Transversals.Shell.key_in
+#print axioms EpsNets3D.Transversals.Shell.activated
+#print axioms EpsNets3D.Transversals.Shell.incidence
+
+-- 模块 · Shell/Special
+#print axioms EpsNets3D.Transversals.Shell.in_parent
+#print axioms EpsNets3D.Transversals.Shell.mates
+#print axioms EpsNets3D.Transversals.Shell.Special.large
+#print axioms EpsNets3D.Transversals.Shell.Special.higher
+
+-- 模块 · Shell/Merit
+#print axioms EpsNets3D.Transversals.Shell.Special.good
+#print axioms EpsNets3D.Transversals.Shell.minimum
+
+-- 模块 · Shell/Cluster
+#print axioms EpsNets3D.Transversals.Shell.block_width
+#print axioms EpsNets3D.Transversals.Shell.cluster
+
+-- 模块 · Shell/Chosen
+#print axioms EpsNets3D.Transversals.Shell.Chosen.one
+#print axioms EpsNets3D.Transversals.Shell.dense
+#print axioms EpsNets3D.Transversals.Shell.narrow
+
+-- 模块 · Shell/SpecialCost
+#print axioms EpsNets3D.Transversals.Shell.special
+
+-- 模块 · Shell/Few
+#print axioms EpsNets3D.Transversals.Shell.few
+#print axioms EpsNets3D.Transversals.Shell.irregular
+
+-- 模块 · Shell/Regular
+#print axioms EpsNets3D.Transversals.Shell.regular
+
+-- 模块 · Shell/Combined
+#print axioms EpsNets3D.Transversals.Shell.aligned_cost
+
+-- 模块 · Shell/Late
+#print axioms EpsNets3D.Transversals.Shell.late
+
+#check EpsNets3D.Transversals.Ladder.choose
+#check EpsNets3D.Transversals.Drops.neighbors
+#check EpsNets3D.Transversals.Adaptive.combined
+#check EpsNets3D.Transversals.Shell.special
+#check EpsNets3D.Transversals.Shell.late
+
+-- 模块 · Pockets/Minimal
+#print axioms EpsNets3D.Transversals.Pockets.select
+#print axioms EpsNets3D.Transversals.Pockets.Minimal.eq_of_sub
+#print axioms EpsNets3D.Transversals.Pockets.Minimal.separate
+
+-- 模块 · Pockets/Reach
+#print axioms EpsNets3D.Transversals.Pockets.mem
+#print axioms EpsNets3D.Transversals.Pockets.sub
+#print axioms EpsNets3D.Transversals.Pockets.own
+#print axioms EpsNets3D.Transversals.Pockets.top
+#print axioms EpsNets3D.Transversals.Pockets.hit
+
+-- 模块 · Pockets/Bound
+#print axioms EpsNets3D.Transversals.Pockets.disjoint
+#print axioms EpsNets3D.Transversals.Pockets.lower
+#print axioms EpsNets3D.Transversals.Pockets.cap
+#print axioms EpsNets3D.Transversals.Pockets.total
+
+-- 模块 · Octant/Hull
+#print axioms EpsNets3D.Transversals.Octant.hull_sub
+#print axioms EpsNets3D.Transversals.Octant.hull_strip
+#print axioms EpsNets3D.Transversals.Octant.envelopes
+
+-- 模块 · Pockets/Selection
+#print axioms EpsNets3D.Transversals.Pockets.net
+
+-- 模块 · Shell/Tiers
+#print axioms EpsNets3D.Transversals.Shell.chain
+#print axioms EpsNets3D.Transversals.Shell.floor_pos
+#print axioms EpsNets3D.Transversals.Shell.lower
+#print axioms EpsNets3D.Transversals.Shell.tier_upper
+#print axioms EpsNets3D.Transversals.Shell.tier_bound
+#print axioms EpsNets3D.Transversals.Shell.room.up
+#print axioms EpsNets3D.Transversals.Shell.Interior.initial
+
+-- 模块 · Shell/Span
+#print axioms EpsNets3D.Transversals.Shell.Span.shrink
+#print axioms EpsNets3D.Transversals.Shell.finish_le
+#print axioms EpsNets3D.Transversals.Shell.remains
+#print axioms EpsNets3D.Transversals.Shell.near
+#print axioms EpsNets3D.Transversals.Shell.envelope
+
+-- 模块 · Shell/Phase
+#print axioms EpsNets3D.Transversals.Shell.start_le
+#print axioms EpsNets3D.Transversals.Shell.initial_sub
+#print axioms EpsNets3D.Transversals.Shell.initial_room
+#print axioms EpsNets3D.Transversals.Shell.transition
+
+-- 模块 · Shell/Early
+#print axioms EpsNets3D.Transversals.Shell.early
+
+-- 模块 · Shell/Gate
+#print axioms EpsNets3D.Transversals.Shell.gate
+#print axioms EpsNets3D.Transversals.Shell.Gate.unique
+#print axioms EpsNets3D.Transversals.Shell.Gate.move
+#print axioms EpsNets3D.Transversals.Shell.Gate.encloses
+#print axioms EpsNets3D.Transversals.Shell.Interior.restrict
+
+-- 模块 · Shell/Crossing
+#print axioms EpsNets3D.Transversals.Shell.Gate.active
+#print axioms EpsNets3D.Transversals.Shell.share
+
+-- 模块 · TimeGrid/Assignment
+#print axioms EpsNets3D.Transversals.TimeGrid.query
+#print axioms EpsNets3D.Transversals.TimeGrid.occupied
+#print axioms EpsNets3D.Transversals.TimeGrid.Budget.byKey
+
+-- 模块 · Shell/Tariff
+#print axioms EpsNets3D.Transversals.Shell.nonnegative
+
+-- 模块 · Shell/Restart
+#print axioms EpsNets3D.Transversals.Shell.restart
+
+-- 模块 · Shell/Stages
+#print axioms EpsNets3D.Transversals.Shell.stages
+
+-- 模块 · Shell/InteriorCost
+#print axioms EpsNets3D.Transversals.Shell.inside_cost
+
+#check EpsNets3D.Transversals.Pockets.net
+#check EpsNets3D.Transversals.Shell.restart
+#check EpsNets3D.Transversals.Shell.inside_cost
+
+-- 模块 · Rim/Offset
+#print axioms EpsNets3D.Transversals.Rim.count_pos
+#print axioms EpsNets3D.Transversals.Rim.change
+#print axioms EpsNets3D.Transversals.Rim.lift
+#print axioms EpsNets3D.Transversals.Rim.Gap.high
+#print axioms EpsNets3D.Transversals.Rim.locate
+
+-- 模块 · Rim/Query
+#print axioms EpsNets3D.Transversals.Rim.lag
+#print axioms EpsNets3D.Transversals.Rim.query_drops
+
+-- 模块 · Rim/Paths
+#print axioms EpsNets3D.Transversals.Rim.Link.above
+#print axioms EpsNets3D.Transversals.Rim.Link.share
+#print axioms EpsNets3D.Transversals.Rim.Link.before
+#print axioms EpsNets3D.Transversals.Rim.route_paths
+
+-- 模块 · Rim/Neighbors
+#print axioms EpsNets3D.Transversals.Rim.adjacent
+#print axioms EpsNets3D.Transversals.Rim.cost
+
+-- 模块 · Rim/Ordered
+#print axioms EpsNets3D.Transversals.Rim.tree
+#print axioms EpsNets3D.Transversals.Rim.marked
+
+-- 模块 · Rim/Net
+#print axioms EpsNets3D.Transversals.Rim.net
+
+-- 模块 · Rim/Column
+#print axioms EpsNets3D.Transversals.Rim.column
+
+-- 模块 · Rim/Boundary
+#print axioms EpsNets3D.Transversals.Rim.choices_pos
+#print axioms EpsNets3D.Transversals.Rim.boundary
+
+-- 模块 · Rim/Total
+#print axioms EpsNets3D.Transversals.Rim.total
+
+#check EpsNets3D.Transversals.Rim.total
+#check EpsNets3D.Transversals.Rim.boundary
+#check EpsNets3D.Transversals.Rim.cost
+
+-- 模块 · PowerSlice/Trim
+#print axioms EpsNets3D.Transversals.PowerSlice.edge_count
+#print axioms EpsNets3D.Transversals.PowerSlice.prior
+#print axioms EpsNets3D.Transversals.PowerSlice.after
+#print axioms EpsNets3D.Transversals.PowerSlice.inner
+
+-- 模块 · PowerSlice/Design
+#print axioms EpsNets3D.Transversals.PowerSlice.Fit.pos
+#print axioms EpsNets3D.Transversals.PowerSlice.Fit.depth_pos
+#print axioms EpsNets3D.Transversals.PowerSlice.Fit.shrink
+
+-- 模块 · PowerSlice/Unit
+#print axioms EpsNets3D.Transversals.PowerSlice.width_pos
+#print axioms EpsNets3D.Transversals.PowerSlice.unit
+#print axioms EpsNets3D.Transversals.PowerSlice.bins
+#print axioms EpsNets3D.Transversals.PowerSlice.two_cells
+
+-- 模块 · PowerSlice/Chart
+#print axioms EpsNets3D.Transversals.PowerSlice.Chart.shrink
+#print axioms EpsNets3D.Transversals.PowerSlice.Chart.supports
+#print axioms EpsNets3D.Transversals.PowerSlice.time_exists
+#print axioms EpsNets3D.Transversals.PowerSlice.assign
+
+-- 模块 · PowerSlice/Prefix
+#print axioms EpsNets3D.Transversals.PowerSlice.prefixes
+#print axioms EpsNets3D.Transversals.PowerSlice.winner
+
+-- 模块 · PowerSlice/Near
+#print axioms EpsNets3D.Transversals.PowerSlice.nearby
+
+-- 模块 · PowerSlice/Stable
+#print axioms EpsNets3D.Transversals.PowerSlice.stable
+
+-- 模块 · PowerSlice/Exhaust
+#print axioms EpsNets3D.Transversals.PowerSlice.exhaust
+
+-- 模块 · PowerSlice/Collate
+#print axioms EpsNets3D.Transversals.PowerSlice.branch_nonempty
+#print axioms EpsNets3D.Transversals.PowerSlice.collate
+
+#check EpsNets3D.Transversals.PowerSlice.collate
+#check EpsNets3D.Transversals.PowerSlice.prefixes
+#check EpsNets3D.Transversals.PowerSlice.exhaust
+
+-- 模块 · Vander/Matrix
+#print axioms EpsNets3D.Transversals.Vander.inject
+#print axioms EpsNets3D.Transversals.Vander.segment
+#print axioms EpsNets3D.Transversals.Vander.undo
+#print axioms EpsNets3D.Transversals.Vander.expansion
+#print axioms EpsNets3D.Transversals.Vander.recover
+
+-- 模块 · Vander/Growth
+#print axioms EpsNets3D.Transversals.Vander.size_nonneg
+#print axioms EpsNets3D.Transversals.Vander.row
+#print axioms EpsNets3D.Transversals.Vander.length
+#print axioms EpsNets3D.Transversals.Vander.lower
+#print axioms EpsNets3D.Transversals.Vander.pos
+#print axioms EpsNets3D.Transversals.Vander.Growth.nonneg
+#print axioms EpsNets3D.Transversals.Vander.Growth.positive
+#print axioms EpsNets3D.Transversals.Vander.Growth.coeff_zero
+#print axioms EpsNets3D.Transversals.Vander.Growth.control
+
+-- 模块 · Vander/Lead
+#print axioms EpsNets3D.Transversals.Vander.Active.has
+#print axioms EpsNets3D.Transversals.Vander.Growth.off
+#print axioms EpsNets3D.Transversals.Vander.Growth.total
+#print axioms EpsNets3D.Transversals.Vander.Growth.leading
+
+-- 模块 · Vander/Corner
+#print axioms EpsNets3D.Transversals.Vander.dilute
+#print axioms EpsNets3D.Transversals.Vander.frac_pos
+#print axioms EpsNets3D.Transversals.Vander.frac_le
+#print axioms EpsNets3D.Transversals.Vander.Growth.corner
+
+-- 模块 · Vander/Increment
+#print axioms EpsNets3D.Transversals.Vander.front_eval
+#print axioms EpsNets3D.Transversals.Vander.back_eval
+#print axioms EpsNets3D.Transversals.Vander.front_growth
+#print axioms EpsNets3D.Transversals.Vander.back_growth
+
+-- 模块 · Vander/Line
+#print axioms EpsNets3D.Transversals.Vander.Active.slope_pos
+#print axioms EpsNets3D.Transversals.Vander.Active.log_term
+#print axioms EpsNets3D.Transversals.Vander.Active.on_line
+#print axioms EpsNets3D.Transversals.Vander.weight_mono
+#print axioms EpsNets3D.Transversals.Vander.Active.close
+#print axioms EpsNets3D.Transversals.Vander.between
+
+-- 模块 · Vander/Compare
+#print axioms EpsNets3D.Transversals.Vander.pair
+#print axioms EpsNets3D.Transversals.Vander.compare
+#print axioms EpsNets3D.Transversals.Vander.outside
+#print axioms EpsNets3D.Transversals.Vander.inside
+
+-- 模块 · Vander/Scale
+#print axioms EpsNets3D.Transversals.Vander.log_two
+#print axioms EpsNets3D.Transversals.Vander.thicken
+#print axioms EpsNets3D.Transversals.Vander.pace_pos
+#print axioms EpsNets3D.Transversals.Vander.warp_anti
+#print axioms EpsNets3D.Transversals.Vander.height
+#print axioms EpsNets3D.Transversals.Vander.brackets
+#print axioms EpsNets3D.Transversals.Vander.scale_log
+
+-- 模块 · Vander/Clock
+#print axioms EpsNets3D.Transversals.Vander.margin_pos
+#print axioms EpsNets3D.Transversals.Vander.speed
+#print axioms EpsNets3D.Transversals.Vander.slow
+#print axioms EpsNets3D.Transversals.Vander.separated
+
+-- 模块 · Vander/Sandwich
+#print axioms EpsNets3D.Transversals.Vander.ceiling
+#print axioms EpsNets3D.Transversals.Vander.strict
+#print axioms EpsNets3D.Transversals.Vander.safe
+
+-- 模块 · Vander/Diameter
+#print axioms EpsNets3D.Transversals.Vander.Spread.sub
+#print axioms EpsNets3D.Transversals.Vander.Spread.reflect
+#print axioms EpsNets3D.Transversals.Vander.monotone
+#print axioms EpsNets3D.Transversals.Vander.diameter
+
+-- 模块 · Vander/Panel
+#print axioms EpsNets3D.Transversals.Vander.Panel.turns
+#print axioms EpsNets3D.Transversals.Vander.Panel.covers.turn
+#print axioms EpsNets3D.Transversals.Vander.Panel.covers.sub
+#print axioms EpsNets3D.Transversals.Vander.Panel.agrees
+#print axioms EpsNets3D.Transversals.Vander.Panel.support
+#print axioms EpsNets3D.Transversals.Vander.Panel.below
+
+-- 模块 · Vander/Origin
+#print axioms EpsNets3D.Transversals.Vander.Origin.first
+#print axioms EpsNets3D.Transversals.Vander.Origin.second
+#print axioms EpsNets3D.Transversals.Vander.Origin.test
+#print axioms EpsNets3D.Transversals.Vander.Tail.xpos
+#print axioms EpsNets3D.Transversals.Vander.Tail.ypos
+#print axioms EpsNets3D.Transversals.Vander.Tail.width
+#print axioms EpsNets3D.Transversals.Vander.Tail.height
+#print axioms EpsNets3D.Transversals.Vander.Tail.time
+#print axioms EpsNets3D.Transversals.Vander.Tail.pair
+
+-- 模块 · Vander/Span
+#print axioms EpsNets3D.Transversals.Vander.recover_le
+#print axioms EpsNets3D.Transversals.Vander.central
+#print axioms EpsNets3D.Transversals.Vander.Tagged.top
+#print axioms EpsNets3D.Transversals.Vander.Tagged.delay
+
+-- 模块 · Vander/Chart
+#print axioms EpsNets3D.Transversals.Vander.chart
+
+-- 模块 · Vander/Labels
+#print axioms EpsNets3D.Transversals.Vander.number
+#print axioms EpsNets3D.Transversals.Vander.Region.split
+
+-- 模块 · Vander/Budget
+#print axioms EpsNets3D.Transversals.Vander.budget
+
+#check EpsNets3D.Transversals.Vander.Growth.control
+#check EpsNets3D.Transversals.Vander.chart
+#check EpsNets3D.Transversals.Vander.budget
+#check EpsNets3D.Transversals.Vander.safe
+
+-- 模块 · Fan/Order
+#print axioms EpsNets3D.Transversals.Fan.fewer
+#print axioms EpsNets3D.Transversals.Fan.down
+#print axioms EpsNets3D.Transversals.Fan.strict
+#print axioms EpsNets3D.Transversals.Fan.leaf
+#print axioms EpsNets3D.Transversals.Fan.mono
+#print axioms EpsNets3D.Transversals.Fan.out
+#print axioms EpsNets3D.Transversals.Fan.equal
+#print axioms EpsNets3D.Transversals.Fan.parent
+#print axioms EpsNets3D.Transversals.Fan.siblings
+
+-- 模块 · Fan/Cut
+#print axioms EpsNets3D.Transversals.Fan.cut
+#print axioms EpsNets3D.Transversals.Fan.split
+
+-- 模块 · Fan/Count
+#print axioms EpsNets3D.Transversals.Fan.side_sub
+#print axioms EpsNets3D.Transversals.Fan.earlier_sub
+#print axioms EpsNets3D.Transversals.Fan.side_quantity
+#print axioms EpsNets3D.Transversals.Fan.earlier_quantity
+
+-- 模块 · Fan/Origin
+#print axioms EpsNets3D.Transversals.Fan.attained
+#print axioms EpsNets3D.Transversals.Fan.below
+#print axioms EpsNets3D.Transversals.Fan.group_sub
+#print axioms EpsNets3D.Transversals.Fan.Split.peak_bounds
+
+-- 模块 · Service/Rate
+#print axioms EpsNets3D.Transversals.Service.alternatives
+#print axioms EpsNets3D.Transversals.Service.Good.lower
+#print axioms EpsNets3D.Transversals.Service.Good.change
+#print axioms EpsNets3D.Transversals.Service.Rate.reduce
+#print axioms EpsNets3D.Transversals.Service.Rate.union
+
+-- 模块 · Service/Marks
+#print axioms EpsNets3D.Transversals.Service.fixed
+#print axioms EpsNets3D.Transversals.Service.alternative
+
+-- 模块 · Service/Select
+#print axioms EpsNets3D.Transversals.Service.mass2
+#print axioms EpsNets3D.Transversals.Service.small
+#print axioms EpsNets3D.Transversals.Service.three
+#print axioms EpsNets3D.Transversals.Service.five
+
+-- 模块 · Service/Flat
+#print axioms EpsNets3D.Transversals.Service.rectangle
+#print axioms EpsNets3D.Transversals.Service.Flat.swap
+#print axioms EpsNets3D.Transversals.Service.Flat.reflect
+#print axioms EpsNets3D.Transversals.Service.flat
+
+-- 模块 · Fan/Positive
+#print axioms EpsNets3D.Transversals.Fan.price_nonneg
+
+-- 模块 · Fan/Front
+#print axioms EpsNets3D.Transversals.Fan.front
+
+-- 模块 · Fan/Hull
+#print axioms EpsNets3D.Transversals.Fan.flat
+#print axioms EpsNets3D.Transversals.Fan.Solid.turn
+
+-- 模块 · Fan/Back
+#print axioms EpsNets3D.Transversals.Fan.back
+
+-- 模块 · Fan/Corner
+#print axioms EpsNets3D.Transversals.Fan.corner
+#print axioms EpsNets3D.Transversals.Fan.root
+
+-- 模块 · Fan/Wing
+#print axioms EpsNets3D.Transversals.Fan.tail_back
+#print axioms EpsNets3D.Transversals.Fan.flat_clear
+#print axioms EpsNets3D.Transversals.Fan.flat_full
+
+-- 模块 · Fan/Parts
+#print axioms EpsNets3D.Transversals.Fan.wings
+
+-- 模块 · Fan/Panel
+#print axioms EpsNets3D.Transversals.Fan.trim
+#print axioms EpsNets3D.Transversals.Fan.branch
+
+-- 模块 · Fan/Budget
+#print axioms EpsNets3D.Transversals.Fan.wing
+#print axioms EpsNets3D.Transversals.Fan.piece
+
+#check EpsNets3D.Transversals.Fan.piece
+#check EpsNets3D.Transversals.Fan.wing
+#check EpsNets3D.Transversals.Fan.split
+#check EpsNets3D.Transversals.Fan.back
+
+-- 模块 · Turns/Roots
+#print axioms EpsNets3D.Transversals.Turns.index
+#print axioms EpsNets3D.Transversals.Turns.regular
+#print axioms EpsNets3D.Transversals.Turns.sign
+#print axioms EpsNets3D.Transversals.Turns.direction
+
+-- 模块 · Turns/Axis
+#print axioms EpsNets3D.Transversals.Turns.deg
+#print axioms EpsNets3D.Transversals.Turns.value
+#print axioms EpsNets3D.Transversals.Turns.turns
+#print axioms EpsNets3D.Transversals.Turns.choose
+
+-- 模块 · Turns/Cells
+#print axioms EpsNets3D.Transversals.Turns.tiles_one
+#print axioms EpsNets3D.Transversals.Turns.tiles_count
+#print axioms EpsNets3D.Transversals.Turns.select
+
+-- 模块 · Turns/Flat
+#print axioms EpsNets3D.Transversals.Turns.Exact.flip
+#print axioms EpsNets3D.Transversals.Turns.Exact.horizontal
+#print axioms EpsNets3D.Transversals.Turns.Exact.vertical
+#print axioms EpsNets3D.Transversals.Turns.only_one
+#print axioms EpsNets3D.Transversals.Turns.block
+#print axioms EpsNets3D.Transversals.Turns.one
+
+-- 模块 · Turns/Orient
+#print axioms EpsNets3D.Transversals.Turns.classify
+
+-- 模块 · Turns/Lift
+#print axioms EpsNets3D.Transversals.Turns.evaluate
+#print axioms EpsNets3D.Transversals.Turns.strict
+
+-- 模块 · Turns/Full
+#print axioms EpsNets3D.Transversals.Turns.direct
+#print axioms EpsNets3D.Transversals.Turns.full
+
+-- 模块 · Turns/Integral
+#print axioms EpsNets3D.Transversals.Turns.bands
+#print axioms EpsNets3D.Transversals.Turns.labelled
+#print axioms EpsNets3D.Transversals.Turns.sub_spread
+#print axioms EpsNets3D.Transversals.Turns.integral
+
+#check EpsNets3D.Transversals.Turns.strict
+#check EpsNets3D.Transversals.Turns.labelled
+#check EpsNets3D.Transversals.Turns.integral
+
+-- 模块 · Saving/Block
+#print axioms EpsNets3D.Transversals.Saving.Size.base
+#print axioms EpsNets3D.Transversals.Saving.Size.nz
+#print axioms EpsNets3D.Transversals.Saving.Size.large
+#print axioms EpsNets3D.Transversals.Saving.Size.cmp
+#print axioms EpsNets3D.Transversals.Saving.Size.pad
+#print axioms EpsNets3D.Transversals.Saving.Size.first
+#print axioms EpsNets3D.Transversals.Saving.Size.pos
+#print axioms EpsNets3D.Transversals.Saving.Size.push
+#print axioms EpsNets3D.Transversals.Saving.block_pos
+#print axioms EpsNets3D.Transversals.Saving.log_block
+#print axioms EpsNets3D.Transversals.Saving.short_block
+
+-- 模块 · Saving/Height
+#print axioms EpsNets3D.Transversals.Saving.power_grows
+#print axioms EpsNets3D.Transversals.Saving.grows
+#print axioms EpsNets3D.Transversals.Saving.unit_bounds
+#print axioms EpsNets3D.Transversals.Saving.rounded
+#print axioms EpsNets3D.Transversals.Saving.sizes
+
+-- 模块 · Saving/Regime
+#print axioms EpsNets3D.Transversals.Saving.Size.spare
+#print axioms EpsNets3D.Transversals.Saving.Size.log_two
+#print axioms EpsNets3D.Transversals.Saving.Size.add_log
+#print axioms EpsNets3D.Transversals.Saving.Size.thin
+#print axioms EpsNets3D.Transversals.Saving.Size.rare
+#print axioms EpsNets3D.Transversals.Saving.Size.clock
+#print axioms EpsNets3D.Transversals.Saving.Size.regime
+
+-- 模块 · Saving/Walls
+#print axioms EpsNets3D.Transversals.Saving.Size.overhead
+#print axioms EpsNets3D.Transversals.Saving.Size.slack
+#print axioms EpsNets3D.Transversals.Saving.Size.border
+#print axioms EpsNets3D.Transversals.Saving.layers
+#print axioms EpsNets3D.Transversals.Saving.step_log
+
+-- 模块 · Saving/Steps
+#print axioms EpsNets3D.Transversals.Saving.Size.margin
+#print axioms EpsNets3D.Transversals.Saving.Size.early
+#print axioms EpsNets3D.Transversals.Saving.Size.fan_cost
+#print axioms EpsNets3D.Transversals.Saving.Size.reach
+
+-- 模块 · Saving/Controls
+#print axioms EpsNets3D.Transversals.Saving.load_one
+#print axioms EpsNets3D.Transversals.Saving.Size.fit
+#print axioms EpsNets3D.Transversals.Saving.width_one
+#print axioms EpsNets3D.Transversals.Saving.covers
+#print axioms EpsNets3D.Transversals.Saving.controls
+
+-- 模块 · Saving/Order
+#print axioms EpsNets3D.Transversals.Saving.Bound.add
+#print axioms EpsNets3D.Transversals.Saving.Bound.scale
+#print axioms EpsNets3D.Transversals.Saving.Bound.raise
+#print axioms EpsNets3D.Transversals.Saving.Bound.times
+#print axioms EpsNets3D.Transversals.Saving.Bound.twice
+#print axioms EpsNets3D.Transversals.Saving.Bound.extra
+#print axioms EpsNets3D.Transversals.Saving.Size.absorb
+
+-- 模块 · Saving/Small
+#print axioms EpsNets3D.Transversals.Saving.Size.drop
+#print axioms EpsNets3D.Transversals.Saving.window
+#print axioms EpsNets3D.Transversals.Saving.fixed_window
+#print axioms EpsNets3D.Transversals.Saving.drop_window
+#print axioms EpsNets3D.Transversals.Saving.small_net
+
+-- 模块 · Saving/Flat
+#print axioms EpsNets3D.Transversals.Saving.Size.strip
+#print axioms EpsNets3D.Transversals.Saving.flat
+#print axioms EpsNets3D.Transversals.Saving.front
+#print axioms EpsNets3D.Transversals.Saving.outer
+
+-- 模块 · Saving/Excess
+#print axioms EpsNets3D.Transversals.Saving.bump_pos
+#print axioms EpsNets3D.Transversals.Saving.Size.surcharge
+#print axioms EpsNets3D.Transversals.Saving.constant_pos
+#print axioms EpsNets3D.Transversals.Saving.Size.adaptive
+#print axioms EpsNets3D.Transversals.Saving.excess
+
+-- 模块 · Saving/Interior
+#print axioms EpsNets3D.Transversals.Saving.constant_layer
+#print axioms EpsNets3D.Transversals.Saving.delayed
+#print axioms EpsNets3D.Transversals.Saving.stages
+#print axioms EpsNets3D.Transversals.Saving.boundary
+#print axioms EpsNets3D.Transversals.Saving.middle
+#print axioms EpsNets3D.Transversals.Saving.slices
+
+-- 模块 · Saving/Bill
+#print axioms EpsNets3D.Transversals.Saving.wing
+#print axioms EpsNets3D.Transversals.Saving.bill
+#print axioms EpsNets3D.Transversals.Saving.numeric
+#print axioms EpsNets3D.Transversals.Saving.Spread.lift
+#print axioms EpsNets3D.Transversals.Saving.integral
+
+-- 模块 · Saving/Digits
+#print axioms EpsNets3D.Transversals.Saving.short_span
+#print axioms EpsNets3D.Transversals.Saving.digits
+
+-- 模块 · Saving/Shapes
+#print axioms EpsNets3D.Transversals.Saving.shifted
+#print axioms EpsNets3D.Transversals.Saving.square_deg
+#print axioms EpsNets3D.Transversals.Saving.oval
+#print axioms EpsNets3D.Transversals.Saving.ellipse
+#print axioms EpsNets3D.Transversals.Saving.cylinder
+
+-- 模块 · Saving/Projection
+#print axioms EpsNets3D.Transversals.Saving.agree
+#print axioms EpsNets3D.Transversals.Saving.Integrated.on_cylinder
+#print axioms EpsNets3D.Transversals.Saving.quadratic
+#print axioms EpsNets3D.Transversals.Saving.plane_cost
+#print axioms EpsNets3D.Transversals.Saving.space_cost
+#print axioms EpsNets3D.Transversals.Saving.costs
+
+-- 模块 · Multi/Precision
+#print axioms EpsNets3D.Transversals.Multi.precision
+#print axioms EpsNets3D.Transversals.Multi.logarithmic_count
+#print axioms EpsNets3D.Transversals.Multi.divergence
+
+#check EpsNets3D.Transversals.Saving.integral
+#check EpsNets3D.Transversals.Saving.Integrated.on_cylinder
+#check EpsNets3D.Transversals.Multi.precision
+#check EpsNets3D.Transversals.Multi.divergence
+
+-- 模块 · DHJ/Chart
+#print axioms EpsNets3D.Transversals.DHJ.Chart.injective
+#print axioms EpsNets3D.Transversals.DHJ.Chart.combine
+#print axioms EpsNets3D.Transversals.DHJ.Chart.read_comp
+#print axioms EpsNets3D.Transversals.DHJ.Chart.lift_comp
+#print axioms EpsNets3D.Transversals.DHJ.Chart.rename_read
+#print axioms EpsNets3D.Transversals.DHJ.Chart.hj
+
+-- 模块 · DHJ/Block
+#print axioms EpsNets3D.Transversals.DHJ.decompose
+#print axioms EpsNets3D.Transversals.DHJ.Chart.active
+#print axioms EpsNets3D.Transversals.DHJ.Chart.fill_lift
+#print axioms EpsNets3D.Transversals.DHJ.Chart.lift_some
+#print axioms EpsNets3D.Transversals.DHJ.Chart.left_run
+#print axioms EpsNets3D.Transversals.DHJ.Chart.right_run
+#print axioms EpsNets3D.Transversals.DHJ.Chart.pair_run
+#print axioms EpsNets3D.Transversals.DHJ.Free.sub
+
+-- 模块 · DHJ/Letters
+#print axioms EpsNets3D.Transversals.DHJ.assemble
+#print axioms EpsNets3D.Transversals.DHJ.strand_lift
+#print axioms EpsNets3D.Transversals.DHJ.word_none
+#print axioms EpsNets3D.Transversals.DHJ.word_some
+#print axioms EpsNets3D.Transversals.DHJ.strand_read
+#print axioms EpsNets3D.Transversals.DHJ.Frequent.restrict
+#print axioms EpsNets3D.Transversals.DHJ.Ramsey.same
+
+-- 模块 · DHJ/Relay
+#print axioms EpsNets3D.Transversals.DHJ.relay_preserves
+#print axioms EpsNets3D.Transversals.DHJ.relay_lift
+#print axioms EpsNets3D.Transversals.DHJ.stabilize
+
+-- 模块 · DHJ/Ramsey
+#print axioms EpsNets3D.Transversals.DHJ.Ramsey.step
+#print axioms EpsNets3D.Transversals.DHJ.ramsey
+
+-- 模块 · DHJ/Mean
+#print axioms EpsNets3D.Transversals.DHJ.yes
+#print axioms EpsNets3D.Transversals.DHJ.no
+#print axioms EpsNets3D.Transversals.DHJ.flag_nn
+#print axioms EpsNets3D.Transversals.DHJ.flag_le
+#print axioms EpsNets3D.Transversals.DHJ.size_pos
+#print axioms EpsNets3D.Transversals.DHJ.av_eq
+#print axioms EpsNets3D.Transversals.DHJ.av_le
+#print axioms EpsNets3D.Transversals.DHJ.av_upper
+#print axioms EpsNets3D.Transversals.DHJ.av_lower
+#print axioms EpsNets3D.Transversals.DHJ.swap
+#print axioms EpsNets3D.Transversals.DHJ.split_av
+#print axioms EpsNets3D.Transversals.DHJ.den_eq
+#print axioms EpsNets3D.Transversals.DHJ.den_le
+#print axioms EpsNets3D.Transversals.DHJ.den_nn
+
+-- 模块 · DHJ/Common
+#print axioms EpsNets3D.Transversals.DHJ.Dense.same
+#print axioms EpsNets3D.Transversals.DHJ.Lines.single
+#print axioms EpsNets3D.Transversals.DHJ.find_event
+#print axioms EpsNets3D.Transversals.DHJ.Dense.common
+
+-- 模块 · DHJ/Dense
+#print axioms EpsNets3D.Transversals.DHJ.Dense.product
+#print axioms EpsNets3D.Transversals.DHJ.Lines.dense
+#print axioms EpsNets3D.Transversals.DHJ.fill_every
+#print axioms EpsNets3D.Transversals.DHJ.exists_active
+#print axioms EpsNets3D.Transversals.DHJ.Dense.lines
+
+-- 模块 · DHJ/Extremum
+#print axioms EpsNets3D.Transversals.DHJ.av_unique
+#print axioms EpsNets3D.Transversals.DHJ.Level.mono
+#print axioms EpsNets3D.Transversals.DHJ.sharp
+#print axioms EpsNets3D.Transversals.DHJ.uniform_row
+#print axioms EpsNets3D.Transversals.DHJ.Sharp.rows
+
+-- 模块 · DHJ/Mask
+#print axioms EpsNets3D.Transversals.DHJ.fill_join
+#print axioms EpsNets3D.Transversals.DHJ.Merged.not
+#print axioms EpsNets3D.Transversals.DHJ.Merged.sub
+#print axioms EpsNets3D.Transversals.DHJ.Merged.right
+#print axioms EpsNets3D.Transversals.DHJ.fill_eq
+#print axioms EpsNets3D.Transversals.DHJ.Merged.expand
+#print axioms EpsNets3D.Transversals.DHJ.gate_bound
+#print axioms EpsNets3D.Transversals.DHJ.Closed.cut
+#print axioms EpsNets3D.Transversals.DHJ.Capped.cut
+
+-- 模块 · DHJ/Carve
+#print axioms EpsNets3D.Transversals.DHJ.Merged.carve
+#print axioms EpsNets3D.Transversals.DHJ.improvement
+#print axioms EpsNets3D.Transversals.DHJ.sum_range
+
+-- 模块 · DHJ/Remove
+#print axioms EpsNets3D.Transversals.DHJ.restrict_score
+#print axioms EpsNets3D.Transversals.DHJ.score_bound
+#print axioms EpsNets3D.Transversals.DHJ.removed
+
+-- 模块 · DHJ/Cut
+#print axioms EpsNets3D.Transversals.DHJ.small_error
+#print axioms EpsNets3D.Transversals.DHJ.masked
+
+-- 模块 · DHJ/Escape
+#print axioms EpsNets3D.Transversals.DHJ.Little.gate
+#print axioms EpsNets3D.Transversals.DHJ.Closed.escape
+#print axioms EpsNets3D.Transversals.DHJ.Capped.escape
+#print axioms EpsNets3D.Transversals.DHJ.Ceiling.left
+#print axioms EpsNets3D.Transversals.DHJ.Ceiling.right
+
+-- 模块 · DHJ/Combine
+#print axioms EpsNets3D.Transversals.DHJ.Little.escape
+
+-- 模块 · DHJ/Room
+#print axioms EpsNets3D.Transversals.DHJ.shut
+#print axioms EpsNets3D.Transversals.DHJ.under
+#print axioms EpsNets3D.Transversals.DHJ.shift
+#print axioms EpsNets3D.Transversals.DHJ.inactive_eq
+#print axioms EpsNets3D.Transversals.DHJ.inactive
+#print axioms EpsNets3D.Transversals.DHJ.ratio_lt
+#print axioms EpsNets3D.Transversals.DHJ.dilute
+
+-- 模块 · DHJ/Shadow
+#print axioms EpsNets3D.Transversals.DHJ.insensitive
+#print axioms EpsNets3D.Transversals.DHJ.no_shadow
+#print axioms EpsNets3D.Transversals.DHJ.point_loss
+#print axioms EpsNets3D.Transversals.DHJ.narrow
+
+-- 模块 · DHJ/Rich
+#print axioms EpsNets3D.Transversals.DHJ.fibres
+#print axioms EpsNets3D.Transversals.DHJ.rich
+
+-- 模块 · DHJ/Step
+#print axioms EpsNets3D.Transversals.DHJ.shadow_avg
+#print axioms EpsNets3D.Transversals.DHJ.impossible
+#print axioms EpsNets3D.Transversals.DHJ.Lines.next
+
+-- 模块 · DHJ/Lines
+#print axioms EpsNets3D.Transversals.DHJ.den_equiv
+#print axioms EpsNets3D.Transversals.DHJ.Lines.rename
+#print axioms EpsNets3D.Transversals.DHJ.singleton
+#print axioms EpsNets3D.Transversals.DHJ.density_hj
+#print axioms EpsNets3D.Transversals.DHJ.force
+
+#check EpsNets3D.Transversals.DHJ.ramsey
+#check EpsNets3D.Transversals.DHJ.density_hj
+#check EpsNets3D.Transversals.DHJ.force
+
+-- 模块 · WordPlane/Generic
+#print axioms EpsNets3D.Transversals.WordPlane.Smooth.const
+#print axioms EpsNets3D.Transversals.WordPlane.Smooth.coord
+#print axioms EpsNets3D.Transversals.WordPlane.Smooth.add
+#print axioms EpsNets3D.Transversals.WordPlane.Smooth.mul
+#print axioms EpsNets3D.Transversals.WordPlane.Smooth.sub
+#print axioms EpsNets3D.Transversals.WordPlane.Smooth.sum
+#print axioms EpsNets3D.Transversals.WordPlane.Smooth.prod
+#print axioms EpsNets3D.Transversals.WordPlane.avoid
+#print axioms EpsNets3D.Transversals.WordPlane.combine
+#print axioms EpsNets3D.Transversals.WordPlane.generic
+
+-- 模块 · WordPlane/Rigid
+#print axioms EpsNets3D.Transversals.WordPlane.Apart.rev
+#print axioms EpsNets3D.Transversals.WordPlane.smooth_chord
+#print axioms EpsNets3D.Transversals.WordPlane.match_left
+#print axioms EpsNets3D.Transversals.WordPlane.match_order
+
+-- 模块 · WordPlane/Choose
+#print axioms EpsNets3D.Transversals.WordPlane.faithful
+#print axioms EpsNets3D.Transversals.WordPlane.image_smooth
+#print axioms EpsNets3D.Transversals.WordPlane.image_eq
+#print axioms EpsNets3D.Transversals.WordPlane.horizontal
+#print axioms EpsNets3D.Transversals.WordPlane.vertical
+
+-- 模块 · WordPlane/Letters
+#print axioms EpsNets3D.Transversals.WordPlane.letters
+#print axioms EpsNets3D.Transversals.WordPlane.active_pattern
+#print axioms EpsNets3D.Transversals.WordPlane.direct
+#print axioms EpsNets3D.Transversals.WordPlane.sync
+#print axioms EpsNets3D.Transversals.WordPlane.together
+
+-- 模块 · WordPlane/Chords
+#print axioms EpsNets3D.Transversals.WordPlane.distinct
+#print axioms EpsNets3D.Transversals.WordPlane.unique
+#print axioms EpsNets3D.Transversals.WordPlane.diff
+#print axioms EpsNets3D.Transversals.WordPlane.on_line
+#print axioms EpsNets3D.Transversals.WordPlane.Accurate.precise
+#print axioms EpsNets3D.Transversals.WordPlane.Accurate.only
+
+-- 模块 · WordPlane/Cloud
+#print axioms EpsNets3D.Transversals.WordPlane.in_row
+#print axioms EpsNets3D.Transversals.WordPlane.row_line
+#print axioms EpsNets3D.Transversals.WordPlane.in_chain
+#print axioms EpsNets3D.Transversals.WordPlane.count
+#print axioms EpsNets3D.Transversals.WordPlane.Accurate.size
+#print axioms EpsNets3D.Transversals.WordPlane.Accurate.line
+
+-- 模块 · WordPlane/Existence
+#print axioms EpsNets3D.Transversals.WordPlane.one_axis
+#print axioms EpsNets3D.Transversals.WordPlane.project
+#print axioms EpsNets3D.Transversals.WordPlane.plane
+
+#check EpsNets3D.Transversals.WordPlane.letters
+#check EpsNets3D.Transversals.WordPlane.plane
+
+-- 模块 · Radicals/Field
+#print axioms EpsNets3D.Transversals.Radicals.into
+#print axioms EpsNets3D.Transversals.Radicals.gen
+#print axioms EpsNets3D.Transversals.Radicals.countable
+#print axioms EpsNets3D.Transversals.Radicals.small
+#print axioms EpsNets3D.Transversals.Radicals.fresh
+
+-- 模块 · Radicals/Quadratic
+#print axioms EpsNets3D.Transversals.Radicals.cancel
+#print axioms EpsNets3D.Transversals.Radicals.linear
+#print axioms EpsNets3D.Transversals.Radicals.denominator
+#print axioms EpsNets3D.Transversals.Radicals.pair
+#print axioms EpsNets3D.Transversals.Radicals.square
+
+-- 模块 · Radicals/Tower
+#print axioms EpsNets3D.Transversals.Radicals.Free.single
+#print axioms EpsNets3D.Transversals.Radicals.Free.adjoin
+#print axioms EpsNets3D.Transversals.Radicals.Free.exclusion
+
+-- 模块 · Radicals/Parity
+#print axioms EpsNets3D.Transversals.Radicals.one_root
+#print axioms EpsNets3D.Transversals.Radicals.odd
+
+-- 模块 · Radicals/Roots
+#print axioms EpsNets3D.Transversals.Radicals.independent
+#print axioms EpsNets3D.Transversals.Radicals.translate
+
+-- 模块 · Radicals/Determinant
+#print axioms EpsNets3D.Transversals.Radicals.det_mem
+#print axioms EpsNets3D.Transversals.Radicals.replace_det
+#print axioms EpsNets3D.Transversals.Radicals.exchange
+#print axioms EpsNets3D.Transversals.Radicals.nonsingular
+
+-- 模块 · LiftFive/Rank
+#print axioms EpsNets3D.Transversals.LiftFive.three
+#print axioms EpsNets3D.Transversals.LiftFive.parabola
+#print axioms EpsNets3D.Transversals.LiftFive.base_dot
+#print axioms EpsNets3D.Transversals.LiftFive.slope_dot
+#print axioms EpsNets3D.Transversals.LiftFive.split_zero
+
+-- 模块 · LiftFive/Six
+#print axioms EpsNets3D.Transversals.LiftFive.invertible
+#print axioms EpsNets3D.Transversals.LiftFive.split_det
+#print axioms EpsNets3D.Transversals.LiftFive.base_mem
+#print axioms EpsNets3D.Transversals.LiftFive.slope_mem
+#print axioms EpsNets3D.Transversals.LiftFive.lift_dot
+#print axioms EpsNets3D.Transversals.LiftFive.six
+#print axioms EpsNets3D.Transversals.LiftFive.six_zero
+
+#check EpsNets3D.Transversals.LiftFive.six
+#check EpsNets3D.Transversals.LiftFive.six_zero
+
+-- 模块 · LiftFive/Support
+#print axioms EpsNets3D.Transversals.LiftFive.plane_dot
+#print axioms EpsNets3D.Transversals.LiftFive.one_site
+#print axioms EpsNets3D.Transversals.LiftFive.supports
+
+-- 模块 · LiftFive/Sextet
+#print axioms EpsNets3D.Transversals.LiftFive.indices
+#print axioms EpsNets3D.Transversals.LiftFive.exhaust
+
+-- 模块 · LiftFive/Frame
+#print axioms EpsNets3D.Transversals.LiftFive.shift_line
+#print axioms EpsNets3D.Transversals.LiftFive.surplus
+#print axioms EpsNets3D.Transversals.LiftFive.frame
+
+-- 模块 · LiftFive/Large
+#print axioms EpsNets3D.Transversals.LiftFive.apart_of_turn
+#print axioms EpsNets3D.Transversals.LiftFive.Frame.outside
+#print axioms EpsNets3D.Transversals.LiftFive.Frame.extend
+#print axioms EpsNets3D.Transversals.LiftFive.Frame.five
+#print axioms EpsNets3D.Transversals.LiftFive.Frame.zeros
+
+-- 模块 · LiftFive/Hyperplane
+#print axioms EpsNets3D.Transversals.LiftFive.same_line
+#print axioms EpsNets3D.Transversals.LiftFive.Frame.full
+#print axioms EpsNets3D.Transversals.LiftFive.Frame.unique
+#print axioms EpsNets3D.Transversals.LiftFive.Frame.classify
+
+#check EpsNets3D.Transversals.LiftFive.frame
+#check EpsNets3D.Transversals.LiftFive.Frame.five
+#check EpsNets3D.Transversals.LiftFive.Frame.full
+#check EpsNets3D.Transversals.LiftFive.Frame.classify
+
+-- 模块 · Polyhedral/Avoid
+#print axioms EpsNets3D.Transversals.Polyhedral.tilt
+#print axioms EpsNets3D.Transversals.Polyhedral.close
+#print axioms EpsNets3D.Transversals.Polyhedral.move
+#print axioms EpsNets3D.Transversals.Polyhedral.avoid
+
+-- 模块 · Polyhedral/Fit
+#print axioms EpsNets3D.Transversals.Polyhedral.Fit.mono
+#print axioms EpsNets3D.Transversals.Polyhedral.add_coord
+#print axioms EpsNets3D.Transversals.Polyhedral.augment
+#print axioms EpsNets3D.Transversals.Polyhedral.fit_iff
+
+-- 模块 · Polyhedral/Extra
+#print axioms EpsNets3D.Transversals.Polyhedral.joint_eval
+#print axioms EpsNets3D.Transversals.Polyhedral.columns
+
+-- 模块 · Polyhedral/Kernel
+#print axioms EpsNets3D.Transversals.Polyhedral.one_form
+#print axioms EpsNets3D.Transversals.Polyhedral.pin
+#print axioms EpsNets3D.Transversals.Polyhedral.pin_surj
+#print axioms EpsNets3D.Transversals.Polyhedral.one_kernel
+
+-- 模块 · Polyhedral/Facet
+#print axioms EpsNets3D.Transversals.Polyhedral.Touch.strict
+#print axioms EpsNets3D.Transversals.Polyhedral.Touch.zero
+#print axioms EpsNets3D.Transversals.Polyhedral.Touch.eval
+#print axioms EpsNets3D.Transversals.Polyhedral.Wall.line
+#print axioms EpsNets3D.Transversals.Polyhedral.Wall.maximal
+#print axioms EpsNets3D.Transversals.Polyhedral.vertices_injective
+#print axioms EpsNets3D.Transversals.Polyhedral.Wall.size
+#print axioms EpsNets3D.Transversals.Polyhedral.Wall.fits
+#print axioms EpsNets3D.Transversals.Polyhedral.wall_of_fit
+#print axioms EpsNets3D.Transversals.Polyhedral.Full.of_wall
+
+-- 模块 · Polyhedral/Maximal
+#print axioms EpsNets3D.Transversals.Polyhedral.proper_iff
+#print axioms EpsNets3D.Transversals.Polyhedral.facet_iff
+
+#check EpsNets3D.Transversals.Polyhedral.columns
+#check EpsNets3D.Transversals.Polyhedral.facet_iff
+#check EpsNets3D.Transversals.Polyhedral.wall_of_fit
+
+-- 模块 · Copies/Flat
+#print axioms EpsNets3D.Transversals.Copies.unrestricted
+#print axioms EpsNets3D.Transversals.Copies.distinct
+#print axioms EpsNets3D.Transversals.Copies.horizontal
+
+-- 模块 · Copies/Vertical
+#print axioms EpsNets3D.Transversals.Copies.spare
+#print axioms EpsNets3D.Transversals.Copies.vertical
+
+-- 模块 · Copies/Uniform
+#print axioms EpsNets3D.Transversals.Copies.both
+#print axioms EpsNets3D.Transversals.Copies.packed
+#print axioms EpsNets3D.Transversals.Copies.uniform
+
+-- 模块 · Copies/Rail
+#print axioms EpsNets3D.Transversals.Copies.six_dim
+#print axioms EpsNets3D.Transversals.Copies.separated
+#print axioms EpsNets3D.Transversals.Copies.parab_vertex
+#print axioms EpsNets3D.Transversals.Copies.rail
+
+-- 模块 · Copies/Shear
+#print axioms EpsNets3D.Transversals.Copies.shifted_eval
+#print axioms EpsNets3D.Transversals.Copies.shifted_unit
+#print axioms EpsNets3D.Transversals.Copies.pull_eval
+#print axioms EpsNets3D.Transversals.Copies.restore_v
+#print axioms EpsNets3D.Transversals.Copies.restore_w
+#print axioms EpsNets3D.Transversals.Copies.score
+#print axioms EpsNets3D.Transversals.Copies.local_score
+#print axioms EpsNets3D.Transversals.Copies.within_eval
+#print axioms EpsNets3D.Transversals.Copies.back
+
+-- 模块 · Copies/Forbid
+#print axioms EpsNets3D.Transversals.Copies.parallel
+#print axioms EpsNets3D.Transversals.Copies.total
+#print axioms EpsNets3D.Transversals.Copies.common_diff
+#print axioms EpsNets3D.Transversals.Copies.unique_conflict
+#print axioms EpsNets3D.Transversals.Copies.conflict_of_zero
+
+-- 模块 · Copies/Offsets
+#print axioms EpsNets3D.Transversals.Copies.differences
+#print axioms EpsNets3D.Transversals.Copies.offsets
+
+#check EpsNets3D.Transversals.Copies.rail
+#check EpsNets3D.Transversals.Copies.offsets
+
+-- 模块 · Copies/Grid
+#print axioms EpsNets3D.Transversals.Copies.bound
+#print axioms EpsNets3D.Transversals.Copies.grid
+#print axioms EpsNets3D.Transversals.Copies.Grid.unit
+#print axioms EpsNets3D.Transversals.Copies.centers_sub
+#print axioms EpsNets3D.Transversals.Copies.Grid.gap
+#print axioms EpsNets3D.Transversals.Copies.Grid.space
+
+-- 模块 · Copies/Separation
+#print axioms EpsNets3D.Transversals.Copies.dominant
+#print axioms EpsNets3D.Transversals.Copies.Grid.on_block
+#print axioms EpsNets3D.Transversals.Copies.Grid.away
+#print axioms EpsNets3D.Transversals.Copies.slice_mem
+#print axioms EpsNets3D.Transversals.Copies.slice_size
+#print axioms EpsNets3D.Transversals.Copies.Grid.contact
+#print axioms EpsNets3D.Transversals.Copies.Grid.full
+
+-- 模块 · Copies/Minima
+#print axioms EpsNets3D.Transversals.Copies.step
+#print axioms EpsNets3D.Transversals.Copies.next_center
+#print axioms EpsNets3D.Transversals.Copies.prev_center
+#print axioms EpsNets3D.Transversals.Copies.ends
+#print axioms EpsNets3D.Transversals.Copies.neighbors
+#print axioms EpsNets3D.Transversals.Copies.flat_all
+#print axioms EpsNets3D.Transversals.Copies.horizontal_zero
+
+-- 模块 · Copies/Winners
+#print axioms EpsNets3D.Transversals.Copies.in_band
+#print axioms EpsNets3D.Transversals.Copies.Winners.nz
+#print axioms EpsNets3D.Transversals.Copies.Winners.two
+#print axioms EpsNets3D.Transversals.Copies.Winners.jump_exists
+
+-- 模块 · Copies/Projected
+#print axioms EpsNets3D.Transversals.Copies.Winners.analyze
+#print axioms EpsNets3D.Transversals.Copies.thin_six
+#print axioms EpsNets3D.Transversals.Copies.proj_winners
+#print axioms EpsNets3D.Transversals.Copies.projected
+
+#check EpsNets3D.Transversals.Copies.grid
+#check EpsNets3D.Transversals.Copies.Grid.contact
+#check EpsNets3D.Transversals.Copies.Winners.jump_exists
+#check EpsNets3D.Transversals.Copies.projected
+
+-- 模块 · Segments/Signs
+#print axioms EpsNets3D.Transversals.Segments.turn_eval
+#print axioms EpsNets3D.Transversals.Segments.least
+#print axioms EpsNets3D.Transversals.Segments.best
+#print axioms EpsNets3D.Transversals.Segments.exact_sign
+#print axioms EpsNets3D.Transversals.Segments.mark_count
+#print axioms EpsNets3D.Transversals.Segments.marked
+#print axioms EpsNets3D.Transversals.Segments.stable_iff
+
+-- 模块 · Segments/Refine
+#print axioms EpsNets3D.Transversals.Segments.sign_preserved
+#print axioms EpsNets3D.Transversals.Segments.realize
+#print axioms EpsNets3D.Transversals.Segments.lex
+#print axioms EpsNets3D.Transversals.Segments.alone
+
+-- 模块 · Segments/Hull
+#print axioms EpsNets3D.Transversals.Segments.vertex_eval
+#print axioms EpsNets3D.Transversals.Segments.min_le
+#print axioms EpsNets3D.Transversals.Segments.min_eq
+#print axioms EpsNets3D.Transversals.Segments.unique_vertex
+#print axioms EpsNets3D.Transversals.Segments.optimal
+#print axioms EpsNets3D.Transversals.Segments.on_face
+
+-- 模块 · Segments/Symmetry
+#print axioms EpsNets3D.Transversals.Segments.reverse_mark
+#print axioms EpsNets3D.Transversals.Segments.symmetry
+#print axioms EpsNets3D.Transversals.Segments.two
+
+-- 模块 · Segments/Parallel
+#print axioms EpsNets3D.Transversals.Segments.parallel
+
+#check EpsNets3D.Transversals.Segments.two
+#check EpsNets3D.Transversals.Segments.parallel
+#check EpsNets3D.Transversals.Segments.unique_vertex
+
+-- 模块 · Segments/Interior
+#print axioms EpsNets3D.Transversals.Segments.center_eval
+#print axioms EpsNets3D.Transversals.Segments.center_unit
+#print axioms EpsNets3D.Transversals.Segments.expansion
+#print axioms EpsNets3D.Transversals.Segments.interior
+
+-- 模块 · Segments/Weights
+#print axioms EpsNets3D.Transversals.Segments.weight_pos
+#print axioms EpsNets3D.Transversals.Segments.aux_unit
+#print axioms EpsNets3D.Transversals.Segments.aux_small
+#print axioms EpsNets3D.Transversals.Segments.expand_low
+#print axioms EpsNets3D.Transversals.Segments.eventually_low
+
+-- 模块 · Segments/Radius
+#print axioms EpsNets3D.Transversals.Segments.extremes
+#print axioms EpsNets3D.Transversals.Segments.positive_multiple
+#print axioms EpsNets3D.Transversals.Segments.block_old
+
+-- 模块 · Segments/Shell
+#print axioms EpsNets3D.Transversals.Segments.count
+#print axioms EpsNets3D.Transversals.Segments.shell
+
+#check EpsNets3D.Transversals.Segments.shell
+#check EpsNets3D.Transversals.Segments.block_old
+#check EpsNets3D.Transversals.Segments.count
+
+-- 模块 · Polyhedral/Union
+#print axioms EpsNets3D.Transversals.Polyhedral.mem_left
+#print axioms EpsNets3D.Transversals.Polyhedral.mem_right
+#print axioms EpsNets3D.Transversals.Polyhedral.total_card
+#print axioms EpsNets3D.Transversals.Polyhedral.original
+#print axioms EpsNets3D.Transversals.Polyhedral.added
+#print axioms EpsNets3D.Transversals.Polyhedral.fits_added
+#print axioms EpsNets3D.Transversals.Polyhedral.wall_original
+#print axioms EpsNets3D.Transversals.Polyhedral.full_union
+#print axioms EpsNets3D.Transversals.Polyhedral.wall_union
+#print axioms EpsNets3D.Transversals.Polyhedral.vertex_in_face
+#print axioms EpsNets3D.Transversals.Polyhedral.add_vertex
+
+-- 模块 · NoSimplex/Body
+#print axioms EpsNets3D.Transversals.NoSimplex.dimension
+#print axioms EpsNets3D.Transversals.NoSimplex.eval_body
+#print axioms EpsNets3D.Transversals.NoSimplex.body_unit
+#print axioms EpsNets3D.Transversals.NoSimplex.slice_fit
+#print axioms EpsNets3D.Transversals.NoSimplex.designated
+#print axioms EpsNets3D.Transversals.NoSimplex.body_full
+
+-- 模块 · NoSimplex/Directions
+#print axioms EpsNets3D.Transversals.NoSimplex.gap_ne
+#print axioms EpsNets3D.Transversals.NoSimplex.chord_zero
+#print axioms EpsNets3D.Transversals.NoSimplex.direction_zero
+#print axioms EpsNets3D.Transversals.NoSimplex.chord_eval
+#print axioms EpsNets3D.Transversals.NoSimplex.direction_eval
+
+-- 模块 · NoSimplex/Choice
+#print axioms EpsNets3D.Transversals.NoSimplex.triangle
+#print axioms EpsNets3D.Transversals.NoSimplex.choose_pairs
+
+-- 模块 · NoSimplex/Projection
+#print axioms EpsNets3D.Transversals.NoSimplex.axis_nonzero
+#print axioms EpsNets3D.Transversals.NoSimplex.axis_small
+#print axioms EpsNets3D.Transversals.NoSimplex.body_winners
+#print axioms EpsNets3D.Transversals.NoSimplex.small_body
+#print axioms EpsNets3D.Transversals.NoSimplex.local_vertex
+
+-- 模块 · NoSimplex/Obstruction
+#print axioms EpsNets3D.Transversals.NoSimplex.indicator
+#print axioms EpsNets3D.Transversals.NoSimplex.additions
+#print axioms EpsNets3D.Transversals.NoSimplex.auxiliary
+
+-- 模块 · NoSimplex/Facets
+#print axioms EpsNets3D.Transversals.NoSimplex.join_unit
+#print axioms EpsNets3D.Transversals.NoSimplex.join_design
+#print axioms EpsNets3D.Transversals.NoSimplex.join_vertices
+#print axioms EpsNets3D.Transversals.NoSimplex.large_facets
+
+-- 模块 · NoSimplex/Missing
+#print axioms EpsNets3D.Transversals.NoSimplex.scarce
+#print axioms EpsNets3D.Transversals.NoSimplex.total_missing
+#print axioms EpsNets3D.Transversals.NoSimplex.per_copy
+
+-- 模块 · NoSimplex/Ratio
+#print axioms EpsNets3D.Transversals.NoSimplex.copies
+#print axioms EpsNets3D.Transversals.NoSimplex.ratio
+#print axioms EpsNets3D.Transversals.NoSimplex.homogeneous
+
+-- 模块 · NoSimplex/Coordinates
+#print axioms EpsNets3D.Transversals.NoSimplex.onto
+#print axioms EpsNets3D.Transversals.NoSimplex.one_one
+#print axioms EpsNets3D.Transversals.NoSimplex.pack_origin
+#print axioms EpsNets3D.Transversals.NoSimplex.value
+
+-- 模块 · NoSimplex/Main
+#print axioms EpsNets3D.Transversals.NoSimplex.standard
+#print axioms EpsNets3D.Transversals.NoSimplex.support_iff
+#print axioms EpsNets3D.Transversals.NoSimplex.side_iff
+#print axioms EpsNets3D.Transversals.NoSimplex.no_simplex
+
+#check EpsNets3D.Transversals.NoSimplex.large_facets
+#check EpsNets3D.Transversals.NoSimplex.homogeneous
+#check EpsNets3D.Transversals.NoSimplex.side_iff
+#check EpsNets3D.Transversals.NoSimplex.no_simplex
+
+-- 模块 · FullCubic/Differences
+#print axioms EpsNets3D.Transversals.FullCubic.first
+#print axioms EpsNets3D.Transversals.FullCubic.second
+#print axioms EpsNets3D.Transversals.FullCubic.third
+#print axioms EpsNets3D.Transversals.FullCubic.mul_neg_iff_of_pos_left
+#print axioms EpsNets3D.Transversals.FullCubic.no_alternation
+#print axioms EpsNets3D.Transversals.FullCubic.four
+#print axioms EpsNets3D.Transversals.FullCubic.separate
+
+-- 模块 · FullCubic/Pick
+#print axioms EpsNets3D.Transversals.FullCubic.order
+#print axioms EpsNets3D.Transversals.FullCubic.highest
+#print axioms EpsNets3D.Transversals.FullCubic.Highest.drop
+#print axioms EpsNets3D.Transversals.FullCubic.Highest.three
+
+-- 模块 · FullCubic/Count
+#print axioms EpsNets3D.Transversals.FullCubic.pieces
+#print axioms EpsNets3D.Transversals.FullCubic.split_tie
+#print axioms EpsNets3D.Transversals.FullCubic.prior
+
+-- 模块 · FullCubic/Ties
+#print axioms EpsNets3D.Transversals.FullCubic.detect
+#print axioms EpsNets3D.Transversals.FullCubic.all_ties
+#print axioms EpsNets3D.Transversals.FullCubic.finite_ties
+
+-- 模块 · FullCubic/Changes
+#print axioms EpsNets3D.Transversals.FullCubic.twice
+#print axioms EpsNets3D.Transversals.FullCubic.inject
+#print axioms EpsNets3D.Transversals.FullCubic.mirror_eval
+#print axioms EpsNets3D.Transversals.FullCubic.rev_bottom
+#print axioms EpsNets3D.Transversals.FullCubic.rev_top
+#print axioms EpsNets3D.Transversals.FullCubic.upper
+#print axioms EpsNets3D.Transversals.FullCubic.lower
+#print axioms EpsNets3D.Transversals.FullCubic.envelope
+
+#check EpsNets3D.Transversals.FullCubic.finite_ties
+#check EpsNets3D.Transversals.FullCubic.envelope
+
+-- 模块 · FiniteScale/Nineteen
+#print axioms EpsNets3D.Transversals.FiniteScale.same_sites
+#print axioms EpsNets3D.Transversals.FiniteScale.nineteen_exact
+
+#check EpsNets3D.Transversals.FiniteScale.nineteen_exact
+
+#print axioms EpsNets3D.BridgeWitness.fixed_eight
+
+-- 模块 · FiniteScale/Circuit
+#print axioms EpsNets3D.Transversals.FiniteScale.in_open
+#print axioms EpsNets3D.Transversals.FiniteScale.relation
+#print axioms EpsNets3D.Transversals.FiniteScale.cancel_power
+#print axioms EpsNets3D.Transversals.FiniteScale.obstruct_aux
+#print axioms EpsNets3D.Transversals.FiniteScale.obstruct
+
+-- 模块 · FiniteScale/Packet
+#print axioms EpsNets3D.Transversals.FiniteScale.seen_iff
+#print axioms EpsNets3D.Transversals.FiniteScale.Packet.mem
+#print axioms EpsNets3D.Transversals.FiniteScale.Packet.index
+#print axioms EpsNets3D.Transversals.FiniteScale.Packet.count
+#print axioms EpsNets3D.Transversals.FiniteScale.blocked
+#print axioms EpsNets3D.Transversals.FiniteScale.bounded
+#print axioms EpsNets3D.Transversals.FiniteScale.small_far
+#print axioms EpsNets3D.Transversals.FiniteScale.near_bound
+
+-- 模块 · FiniteScale/Numbers
+#print axioms EpsNets3D.Transversals.FiniteScale.tablesA
+#print axioms EpsNets3D.Transversals.FiniteScale.tablesB
+
+-- 模块 · FiniteScale/Across
+#print axioms EpsNets3D.Transversals.FiniteScale.distantA
+#print axioms EpsNets3D.Transversals.FiniteScale.distantB
+#print axioms EpsNets3D.Transversals.FiniteScale.middle
+#print axioms EpsNets3D.Transversals.FiniteScale.remote
+
+-- 模块 · FiniteScale/Samples
+#print axioms EpsNets3D.Transversals.FiniteScale.sampleA_checked
+#print axioms EpsNets3D.Transversals.FiniteScale.sampleB_checked
+#print axioms EpsNets3D.Transversals.FiniteScale.seven_table
+#print axioms EpsNets3D.Transversals.FiniteScale.seven_translate
+
+-- 模块 · FiniteScale/Bounds
+#print axioms EpsNets3D.Transversals.FiniteScale.near_info
+#print axioms EpsNets3D.Transversals.FiniteScale.apart_info
+#print axioms EpsNets3D.Transversals.FiniteScale.triple_blocked
+#print axioms EpsNets3D.Transversals.FiniteScale.pairB
+#print axioms EpsNets3D.Transversals.FiniteScale.pairA
+#print axioms EpsNets3D.Transversals.FiniteScale.tripleB
+#print axioms EpsNets3D.Transversals.FiniteScale.beside_extra
+
+-- 模块 · FiniteScale/Totals
+#print axioms EpsNets3D.Transversals.FiniteScale.sum_positive
+#print axioms EpsNets3D.Transversals.FiniteScale.two_sum
+#print axioms EpsNets3D.Transversals.FiniteScale.three_sum
+#print axioms EpsNets3D.Transversals.FiniteScale.Packet.cleared
+#print axioms EpsNets3D.Transversals.FiniteScale.fewA
+#print axioms EpsNets3D.Transversals.FiniteScale.fewB
+
+-- 模块 · FiniteScale/Fraction
+#print axioms EpsNets3D.Transversals.FiniteScale.verifiedA
+#print axioms EpsNets3D.Transversals.FiniteScale.verifiedB
+#print axioms EpsNets3D.Transversals.FiniteScale.weak_duality
+#print axioms EpsNets3D.Transversals.FiniteScale.fraction_value
+
+-- 模块 · FiniteScale/Integral
+#print axioms EpsNets3D.Transversals.FiniteScale.local_seven
+#print axioms EpsNets3D.Transversals.FiniteScale.lowerA
+#print axioms EpsNets3D.Transversals.FiniteScale.lowerB
+#print axioms EpsNets3D.Transversals.FiniteScale.from_missed
+
+-- 模块 · FiniteScale/Exact
+#print axioms EpsNets3D.Transversals.FiniteScale.fifty_one
+#print axioms EpsNets3D.Transversals.FiniteScale.one_fifteen
+
+#check EpsNets3D.Transversals.FiniteScale.fifty_one
+#check EpsNets3D.Transversals.FiniteScale.one_fifteen
+
+-- 模块 · Planar/Sectors
+#print axioms EpsNets3D.Transversals.Planar.phase_range
+#print axioms EpsNets3D.Transversals.Planar.cos_phase
+#print axioms EpsNets3D.Transversals.Planar.cos_limit
+#print axioms EpsNets3D.Transversals.Planar.apart
+#print axioms EpsNets3D.Transversals.Planar.interior
+#print axioms EpsNets3D.Transversals.Planar.sectors
+
+-- 模块 · Planar/Chosen
+#print axioms EpsNets3D.Transversals.Planar.choose
+#print axioms EpsNets3D.Transversals.Planar.Chosen.angle
+#print axioms EpsNets3D.Transversals.Planar.Chosen.six
+#print axioms EpsNets3D.Transversals.Planar.Chosen.four
+#print axioms EpsNets3D.Transversals.Planar.residual
+
+-- 模块 · Diagram/Frame
+#print axioms EpsNets3D.Transversals.Diagram.Frame.edge.symm
+#print axioms EpsNets3D.Transversals.Diagram.Frame.balance
+#print axioms EpsNets3D.Transversals.Diagram.Frame.at_wall
+#print axioms EpsNets3D.Transversals.Diagram.Frame.wall_flip
+#print axioms EpsNets3D.Transversals.Diagram.Frame.below
+#print axioms EpsNets3D.Transversals.Diagram.Frame.above
+#print axioms EpsNets3D.Transversals.Diagram.Frame.between
+#print axioms EpsNets3D.Transversals.Diagram.Frame.reverse
+#print axioms EpsNets3D.Transversals.Diagram.Frame.wins_iff
+#print axioms EpsNets3D.Transversals.Diagram.Frame.one_win
+
+-- 模块 · Diagram/Visit
+#print axioms EpsNets3D.Transversals.Diagram.Frame.slope_order
+#print axioms EpsNets3D.Transversals.Diagram.Frame.swing
+#print axioms EpsNets3D.Transversals.Diagram.Frame.segment
+#print axioms EpsNets3D.Transversals.Diagram.Frame.cut_eq
+#print axioms EpsNets3D.Transversals.Diagram.Frame.Visit.unique
+#print axioms EpsNets3D.Transversals.Diagram.Frame.start
+
+-- 模块 · Diagram/Token
+#print axioms EpsNets3D.Transversals.Diagram.Frame.Visit.top
+#print axioms EpsNets3D.Transversals.Diagram.Frame.middle_le
+#print axioms EpsNets3D.Transversals.Diagram.Frame.make_token
+#print axioms EpsNets3D.Transversals.Diagram.Frame.Visit.token
+#print axioms EpsNets3D.Transversals.Diagram.Frame.Visit.first
+#print axioms EpsNets3D.Transversals.Diagram.Frame.Token.agree
+
+-- 模块 · Diagram/Count
+#print axioms EpsNets3D.Transversals.Diagram.Frame.has_label
+#print axioms EpsNets3D.Transversals.Diagram.Frame.charge_equal
+#print axioms EpsNets3D.Transversals.Diagram.Frame.forward_le
+#print axioms EpsNets3D.Transversals.Diagram.Frame.both_le
+
+-- 模块 · Diagram/Select
+#print axioms EpsNets3D.Transversals.Diagram.Frame.shear
+#print axioms EpsNets3D.Transversals.Diagram.Frame.break_max
+
+-- 模块 · Diagram/Improve
+#print axioms EpsNets3D.Transversals.Diagram.Frame.loss_pos
+#print axioms EpsNets3D.Transversals.Diagram.Frame.score_diff
+#print axioms EpsNets3D.Transversals.Diagram.Frame.distinct
+#print axioms EpsNets3D.Transversals.Diagram.Frame.hit_level
+#print axioms EpsNets3D.Transversals.Diagram.Frame.improve
+
+-- 模块 · Diagram/Euclidean
+#print axioms EpsNets3D.Transversals.Diagram.finite_shear
+#print axioms EpsNets3D.Transversals.Diagram.formula
+#print axioms EpsNets3D.Transversals.Diagram.improves
+#print axioms EpsNets3D.Transversals.Diagram.solo_site
+#print axioms EpsNets3D.Transversals.Diagram.step
+
+-- 模块 · Diagram/Decide
+#print axioms EpsNets3D.Transversals.Diagram.Frame.choose_height
+#print axioms EpsNets3D.Transversals.Diagram.Frame.single
+#print axioms EpsNets3D.Transversals.Diagram.Frame.checked
+
+-- 模块 · NetGraph/Core
+#print axioms EpsNets3D.Transversals.NetGraph.Row.mono
+#print axioms EpsNets3D.Transversals.NetGraph.mem_reverse
+#print axioms EpsNets3D.Transversals.NetGraph.arc_count
+#print axioms EpsNets3D.Transversals.NetGraph.mass_reverse
+#print axioms EpsNets3D.Transversals.NetGraph.mass_le
+#print axioms EpsNets3D.Transversals.NetGraph.mass_add
+#print axioms EpsNets3D.Transversals.NetGraph.mass_cut
+#print axioms EpsNets3D.Transversals.NetGraph.twice
+
+-- 模块 · NetGraph/Dual
+#print axioms EpsNets3D.Transversals.NetGraph.diagram_good
+#print axioms EpsNets3D.Transversals.NetGraph.diagram_bound
+#print axioms EpsNets3D.Transversals.NetGraph.has_slope
+#print axioms EpsNets3D.Transversals.NetGraph.slope_chosen
+#print axioms EpsNets3D.Transversals.NetGraph.sparse_ok
+
+#check EpsNets3D.Transversals.NetGraph.sparse_ok
+
+-- 模块 · NetGraph/Words
+#print axioms EpsNets3D.Transversals.NetGraph.mem_words
+#print axioms EpsNets3D.Transversals.NetGraph.words_le
+#print axioms EpsNets3D.Transversals.NetGraph.mem_subsets
+#print axioms EpsNets3D.Transversals.NetGraph.subsets_le
+
+-- 模块 · Matching/Route
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.back
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.swap_eq
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.separate.symm
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.separate.flip
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.separate.right
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.fixed_diff
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.opposite
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.join_else
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.join_start
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.join_end
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.released
+
+-- 模块 · Matching/Augment
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.link_transfer
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.tail
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.gain
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.paired_iff
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.more
+
+-- 模块 · Matching/Scan
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.menu_le
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.done
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.finished
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.larger
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.progress
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.local_output
+
+-- 模块 · Matching/Short
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.no1
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.no2
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.no3
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.no4
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.no5
+
+-- 模块 · Matching/Tips
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.loose_iff
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.exists_loose
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Compare.lonely
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Compare.busy
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Compare.partner
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Compare.other
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Heavy.tip
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Boost.tip
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Lit.tip
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Heavy.different
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Tip.busy
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Tip.apart
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Tip.pair
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Heavy.escape
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Boost.root
+
+-- 模块 · Matching/End
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Compare.turn
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Compare.out
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Compare.nolight
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Quiet.flip
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Quiet.elsewhere
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Quiet.hh
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Quiet.bh
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Quiet.bb
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Quiet.only
+
+-- 模块 · Matching/Flow
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.weight_le
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.nonlit
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Lit.used
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Compare.zero
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Compare.exposed
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Compare.limit
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Compare.sharp
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.some_lit
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.light_sum
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Quiet.balance
+
+-- 模块 · Matching/Charge
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Charge.flip
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Tip.cost
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.Compare.charge
+
+-- 模块 · Matching/Five
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.transpose
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.conservation
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.charge_total
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.bit_total
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.reindex
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.five
+#print axioms EpsNets3D.Transversals.NetGraph.Matching.output_five
+
+-- 模块 · NetGraph/Forced
+#print axioms EpsNets3D.Transversals.NetGraph.forced_iff
+#print axioms EpsNets3D.Transversals.NetGraph.required
+#print axioms EpsNets3D.Transversals.NetGraph.mandatory
+#print axioms EpsNets3D.Transversals.NetGraph.forced_lower
+#print axioms EpsNets3D.Transversals.NetGraph.plan_iff
+#print axioms EpsNets3D.Transversals.NetGraph.four
+
+-- 模块 · NetGraph/Plans
+#print axioms EpsNets3D.Transversals.NetGraph.need_attained
+#print axioms EpsNets3D.Transversals.NetGraph.need_four
+#print axioms EpsNets3D.Transversals.NetGraph.need_le
+#print axioms EpsNets3D.Transversals.NetGraph.minimal_iff
+#print axioms EpsNets3D.Transversals.NetGraph.nonempty_compatible
+#print axioms EpsNets3D.Transversals.NetGraph.chosen
+#print axioms EpsNets3D.Transversals.NetGraph.assembly_good
+#print axioms EpsNets3D.Transversals.NetGraph.twice_selected
+#print axioms EpsNets3D.Transversals.NetGraph.assembly_bound
+
+-- 模块 · NetGraph/Rest
+#print axioms EpsNets3D.Transversals.NetGraph.split_cost
+#print axioms EpsNets3D.Transversals.NetGraph.rest_ok
+#print axioms EpsNets3D.Transversals.NetGraph.contributes
+#print axioms EpsNets3D.Transversals.NetGraph.deg_le
+#print axioms EpsNets3D.Transversals.NetGraph.extra_rows
+#print axioms EpsNets3D.Transversals.NetGraph.rest_bound
+
+-- 模块 · NetGraph/Ratio
+#print axioms EpsNets3D.Transversals.NetGraph.first_good
+#print axioms EpsNets3D.Transversals.NetGraph.first_bound
+#print axioms EpsNets3D.Transversals.NetGraph.feasible
+#print axioms EpsNets3D.Transversals.NetGraph.choice_cost
+#print axioms EpsNets3D.Transversals.NetGraph.ratio
+#print axioms EpsNets3D.Transversals.NetGraph.approximation
+
+-- 模块 · NetGraph/Bounds
+#print axioms EpsNets3D.Transversals.NetGraph.domains
+#print axioms EpsNets3D.Transversals.NetGraph.plane
+
+#check EpsNets3D.Transversals.NetGraph.Matching.output_five
+#check EpsNets3D.Transversals.NetGraph.domains
+#check EpsNets3D.Transversals.NetGraph.plane
+#check EpsNets3D.Transversals.NetGraph.approximation
+
+-- 模块 · NetGraph/Decision
+#print axioms EpsNets3D.Transversals.NetGraph.row_to_bits
+#print axioms EpsNets3D.Transversals.NetGraph.check_line
+#print axioms EpsNets3D.Transversals.NetGraph.check_one
+#print axioms EpsNets3D.Transversals.NetGraph.check_dir
+#print axioms EpsNets3D.Transversals.NetGraph.check_undir
+#print axioms EpsNets3D.Transversals.NetGraph.table_size
+
+-- 模块 · Lattice/Grid
+#print axioms EpsNets3D.Transversals.Lattice.point_inj
+#print axioms EpsNets3D.Transversals.Lattice.nonneg_sq
+#print axioms EpsNets3D.Transversals.Lattice.sq_cast
+#print axioms EpsNets3D.Transversals.Lattice.closer
+#print axioms EpsNets3D.Transversals.Lattice.exact_table
+#print axioms EpsNets3D.Transversals.Lattice.bounded_sq
+#print axioms EpsNets3D.Transversals.Lattice.verified
+#print axioms EpsNets3D.Transversals.Lattice.forced_test
+
+-- 模块 · Lattice/Ports
+#print axioms EpsNets3D.Transversals.Lattice.Incidence.active_iff
+#print axioms EpsNets3D.Transversals.Lattice.Incidence.no_double
+#print axioms EpsNets3D.Transversals.Lattice.Incidence.exact_signal
+#print axioms EpsNets3D.Transversals.Lattice.Incidence.penalty_zero
+#print axioms EpsNets3D.Transversals.Lattice.Incidence.delete_left
+
+-- 模块 · Lattice/Assembly
+#print axioms EpsNets3D.Transversals.Lattice.Assembly.aligned
+#print axioms EpsNets3D.Transversals.Lattice.Assembly.vertex_sum
+#print axioms EpsNets3D.Transversals.Lattice.Assembly.wire_sum
+#print axioms EpsNets3D.Transversals.Lattice.Assembly.accounting
+#print axioms EpsNets3D.Transversals.Lattice.Assembly.extract
+#print axioms EpsNets3D.Transversals.Lattice.Assembly.realize
+#print axioms EpsNets3D.Transversals.Lattice.Assembly.lower
+#print axioms EpsNets3D.Transversals.Lattice.Assembly.upper
+
+-- 模块 · Lattice/Composition
+#print axioms EpsNets3D.Transversals.Lattice.complete_good
+#print axioms EpsNets3D.Transversals.Lattice.edge_budget
+#print axioms EpsNets3D.Transversals.Lattice.Assembly.base_ge
+#print axioms EpsNets3D.Transversals.Lattice.Assembly.base_le
+#print axioms EpsNets3D.Transversals.Lattice.Assembly.decision
+#print axioms EpsNets3D.Transversals.Lattice.Assembly.optimum
+#print axioms EpsNets3D.Transversals.Lattice.Assembly.conditional
+
+#check EpsNets3D.Transversals.Lattice.Assembly.conditional
+#check EpsNets3D.Transversals.Lattice.Assembly.optimum
+#check EpsNets3D.Transversals.Lattice.verified
+
+-- 模块 · GridLift/Sidon
+#print axioms EpsNets3D.Transversals.GridLift.radix
+#print axioms EpsNets3D.Transversals.GridLift.cap_nonneg
+#print axioms EpsNets3D.Transversals.GridLift.label_range
+#print axioms EpsNets3D.Transversals.GridLift.label_inj
+#print axioms EpsNets3D.Transversals.GridLift.sidon
+#print axioms EpsNets3D.Transversals.GridLift.sidon_sq
+#print axioms EpsNets3D.Transversals.GridLift.scale_ge
+#print axioms EpsNets3D.Transversals.GridLift.scale_pos
+#print axioms EpsNets3D.Transversals.GridLift.scale_room
+
+-- 模块 · GridLift/Spread
+#print axioms EpsNets3D.Transversals.GridLift.expand
+#print axioms EpsNets3D.Transversals.GridLift.room
+#print axioms EpsNets3D.Transversals.GridLift.trailing
+#print axioms EpsNets3D.Transversals.GridLift.pair_unique
+#print axioms EpsNets3D.Transversals.GridLift.radial_unique
+#print axioms EpsNets3D.Transversals.GridLift.move_inj
+#print axioms EpsNets3D.Transversals.GridLift.distortion
+
+-- 模块 · GridLift/Margins
+#print axioms EpsNets3D.Transversals.GridLift.height_pos
+#print axioms EpsNets3D.Transversals.GridLift.adjacent
+#print axioms EpsNets3D.Transversals.GridLift.distant
+#print axioms EpsNets3D.Transversals.GridLift.move_bound
+#print axioms EpsNets3D.Transversals.GridLift.radial
+
+-- 模块 · GridLift/Code
+#print axioms EpsNets3D.Transversals.GridLift.Code.form_eval
+#print axioms EpsNets3D.Transversals.GridLift.Code.on_surface
+#print axioms EpsNets3D.Transversals.GridLift.Code.rational
+#print axioms EpsNets3D.Transversals.GridLift.Code.correct_tests
+
+-- 模块 · GridLift/Coordinates
+#print axioms EpsNets3D.Transversals.GridLift.phi_correct
+#print axioms EpsNets3D.Transversals.GridLift.phi_form
+#print axioms EpsNets3D.Transversals.GridLift.correct
+#print axioms EpsNets3D.Transversals.GridLift.code_size
+
+-- 模块 · GridLift/Distance
+#print axioms EpsNets3D.Transversals.GridLift.Code.score_ge
+#print axioms EpsNets3D.Transversals.GridLift.Code.distance_lt
+#print axioms EpsNets3D.Transversals.GridLift.Code.distance_eq
+#print axioms EpsNets3D.Transversals.GridLift.Code.distance_table
+#print axioms EpsNets3D.Transversals.GridLift.Code.distance_self
+#print axioms EpsNets3D.Transversals.GridLift.Code.valid_certificate
+
+-- 模块 · GridLift/Keys
+#print axioms EpsNets3D.Transversals.GridLift.eval_key
+#print axioms EpsNets3D.Transversals.GridLift.test_lt
+#print axioms EpsNets3D.Transversals.GridLift.test_eq
+#print axioms EpsNets3D.Transversals.GridLift.key_middle
+#print axioms EpsNets3D.Transversals.GridLift.gap
+#print axioms EpsNets3D.Transversals.GridLift.target
+
+-- 模块 · GridLift/Separate
+#print axioms EpsNets3D.Transversals.GridLift.radial_distinct
+#print axioms EpsNets3D.Transversals.GridLift.no_cross
+#print axioms EpsNets3D.Transversals.GridLift.pairs
+#print axioms EpsNets3D.Transversals.GridLift.no_ties
+#print axioms EpsNets3D.Transversals.GridLift.radial_pos
+#print axioms EpsNets3D.Transversals.GridLift.key_pos
+#print axioms EpsNets3D.Transversals.GridLift.hyp_self
+#print axioms EpsNets3D.Transversals.GridLift.hyp_pos
+#print axioms EpsNets3D.Transversals.GridLift.distinct_points
+
+-- 模块 · GridLift/Source
+#print axioms EpsNets3D.Transversals.GridLift.row_iff
+#print axioms EpsNets3D.Transversals.GridLift.source
+
+-- 模块 · GridLift/Rows
+#print axioms EpsNets3D.Transversals.GridLift.horizontal_test
+#print axioms EpsNets3D.Transversals.GridLift.seven
+#print axioms EpsNets3D.Transversals.GridLift.menu_iff
+#print axioms EpsNets3D.Transversals.GridLift.menu_nonempty
+#print axioms EpsNets3D.Transversals.GridLift.menu_size
+#print axioms EpsNets3D.Transversals.GridLift.least_spec
+
+-- 模块 · GridLift/Budget
+#print axioms EpsNets3D.Transversals.GridLift.offset_small
+#print axioms EpsNets3D.Transversals.GridLift.total_budget
+#print axioms EpsNets3D.Transversals.GridLift.reduction
+
+-- 模块 · GridLift/Compress
+#print axioms EpsNets3D.Transversals.GridLift.index_size
+#print axioms EpsNets3D.Transversals.GridLift.successor
+#print axioms EpsNets3D.Transversals.GridLift.index_mono
+#print axioms EpsNets3D.Transversals.GridLift.index_succ
+#print axioms EpsNets3D.Transversals.GridLift.index_two
+#print axioms EpsNets3D.Transversals.GridLift.index_diff
+#print axioms EpsNets3D.Transversals.GridLift.one_diff
+#print axioms EpsNets3D.Transversals.GridLift.reduced
+#print axioms EpsNets3D.Transversals.GridLift.comparison
+#print axioms EpsNets3D.Transversals.GridLift.dom_compressed
+
+-- 模块 · GridLift/Uniform
+#print axioms EpsNets3D.Transversals.GridLift.size_eval
+#print axioms EpsNets3D.Transversals.GridLift.uniform
+
+#check EpsNets3D.Transversals.GridLift.uniform
+#check EpsNets3D.Transversals.GridLift.reduction
+#check EpsNets3D.Transversals.GridLift.no_ties
+#check EpsNets3D.Transversals.GridLift.total_budget
+
+-- 模块 · GridLift/Disk
+#print axioms EpsNets3D.Transversals.GridLift.Disk.D_pos
+#print axioms EpsNets3D.Transversals.GridLift.Disk.D_room
+#print axioms EpsNets3D.Transversals.GridLift.Disk.rad_le
+#print axioms EpsNets3D.Transversals.GridLift.Disk.correct
+#print axioms EpsNets3D.Transversals.GridLift.Disk.size
+#print axioms EpsNets3D.Transversals.GridLift.Disk.xy_form
+#print axioms EpsNets3D.Transversals.GridLift.Disk.valid
+
+-- 模块 · GridLift/Transfer
+#print axioms EpsNets3D.Transversals.GridLift.Disk.dot
+#print axioms EpsNets3D.Transversals.GridLift.Disk.key
+#print axioms EpsNets3D.Transversals.GridLift.Disk.strict
+#print axioms EpsNets3D.Transversals.GridLift.Disk.preserve
+#print axioms EpsNets3D.Transversals.GridLift.Disk.injective
+#print axioms EpsNets3D.Transversals.GridLift.Disk.transfer
+
+#check EpsNets3D.Transversals.GridLift.Disk.transfer
+
+-- 模块 · Mesh/Degree
+#print axioms EpsNets3D.Transversals.Treetop.Mesh.linear
+#print axioms EpsNets3D.Transversals.Treetop.Mesh.quad
+#print axioms EpsNets3D.Transversals.Treetop.Mesh.deg
+#print axioms EpsNets3D.Transversals.Treetop.Mesh.absent
+#print axioms EpsNets3D.Transversals.Treetop.Mesh.avoid4
+#print axioms EpsNets3D.Transversals.Treetop.Mesh.avoid5
+
+-- 模块 · Mesh/Fill
+#print axioms EpsNets3D.Transversals.Treetop.Mesh.forbidden
+#print axioms EpsNets3D.Transversals.Treetop.Mesh.coord_move
+#print axioms EpsNets3D.Transversals.Treetop.Mesh.replace_one
+#print axioms EpsNets3D.Transversals.Treetop.Mesh.fill
+#print axioms EpsNets3D.Transversals.Treetop.Mesh.budget_le
+
+-- 模块 · Mesh/Round
+#print axioms EpsNets3D.Transversals.Treetop.Mesh.inj
+#print axioms EpsNets3D.Transversals.Treetop.Mesh.rounded
+
+-- 模块 · Treetop/Gauge
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.pos
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.one
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.hp
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.lp
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.dp
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.h1
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.l1
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.d1
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.hm
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.lm
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.hs
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.ha
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.la
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.hz
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.ho
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.lz
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.half_hi
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.half_lo
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.cancel
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.shift
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.margin
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Up.more
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Low.more
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Low.nz
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Up.mul
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Low.mul
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Low.inv
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Low.of_pos
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Up.neg
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Up.add
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Up.sub
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Up.sq
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Up.div
+
+-- 模块 · Treetop/Error
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Ap.more
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Ap.eq
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Up.ap
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.error
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.small
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Ap.neg
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Ap.add
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Ap.sub
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Ap.mul
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Ap.sq
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Ap.pos
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Ap.stay
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Ap.inv
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Ap.div
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.unit
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.zero
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.two
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.one_low
+
+#check EpsNets3D.Transversals.Treetop.Mesh.rounded
+#check EpsNets3D.Transversals.Treetop.Gauge.Ap.div
+
+-- 模块 · Treetop/Row
+#print axioms EpsNets3D.Transversals.Treetop.R.ext
+#print axioms EpsNets3D.Transversals.Treetop.R.pair_plus
+#print axioms EpsNets3D.Transversals.Treetop.R.pair_diff
+#print axioms EpsNets3D.Transversals.Treetop.R.pair_scale
+#print axioms EpsNets3D.Transversals.Treetop.R.Near.more
+#print axioms EpsNets3D.Transversals.Treetop.R.Near.eq
+#print axioms EpsNets3D.Transversals.Treetop.R.Near.plus
+#print axioms EpsNets3D.Transversals.Treetop.R.Near.diff
+#print axioms EpsNets3D.Transversals.Treetop.R.Near.scale
+#print axioms EpsNets3D.Transversals.Treetop.R.Near.pair
+
+-- 模块 · Treetop/Minor
+#print axioms EpsNets3D.Transversals.Treetop.R.kills
+#print axioms EpsNets3D.Transversals.Treetop.R.test_h
+#print axioms EpsNets3D.Transversals.Treetop.R.at_limit
+#print axioms EpsNets3D.Transversals.Treetop.R.near_minor
+#print axioms EpsNets3D.Transversals.Treetop.R.near_test
+
+-- 模块 · Treetop/Jet
+#print axioms EpsNets3D.Transversals.Treetop.Jet.Small.base
+#print axioms EpsNets3D.Transversals.Treetop.Jet.Small.tan
+#print axioms EpsNets3D.Transversals.Treetop.exact_step
+#print axioms EpsNets3D.Transversals.Treetop.Fit.base
+#print axioms EpsNets3D.Transversals.Treetop.expand_slope
+#print axioms EpsNets3D.Transversals.Treetop.Fit.slope_near
+#print axioms EpsNets3D.Transversals.Treetop.Fit.residue_near
+
+-- 模块 · Treetop/Plane
+#print axioms EpsNets3D.Transversals.Treetop.Plane.lift
+#print axioms EpsNets3D.Transversals.Treetop.contacts
+#print axioms EpsNets3D.Transversals.Treetop.Aligned.eq
+#print axioms EpsNets3D.Transversals.Treetop.Rig.other
+#print axioms EpsNets3D.Transversals.Treetop.Rig.same
+
+-- 模块 · Treetop/Mesh
+#print axioms EpsNets3D.Transversals.Treetop.Jet.mesh_pos
+#print axioms EpsNets3D.Transversals.Treetop.Jet.slot_bound
+#print axioms EpsNets3D.Transversals.Treetop.Jet.point_bound
+#print axioms EpsNets3D.Transversals.Treetop.Jet.shrink
+#print axioms EpsNets3D.Transversals.Treetop.Jet.near_slot
+#print axioms EpsNets3D.Transversals.Treetop.Jet.norm_read
+
+-- 模块 · Treetop/Read
+#print axioms EpsNets3D.Transversals.Treetop.Jet.rest
+#print axioms EpsNets3D.Transversals.Treetop.Jet.rest_bound
+#print axioms EpsNets3D.Transversals.Treetop.Jet.fit_read
+
+-- 模块 · Treetop/Sphere
+#print axioms EpsNets3D.Transversals.Treetop.Jet.identity
+#print axioms EpsNets3D.Transversals.Treetop.Jet.ball
+
+-- 模块 · Treetop/Build
+#print axioms EpsNets3D.Transversals.Treetop.four_inj
+#print axioms EpsNets3D.Transversals.Treetop.Support.delaunay
+#print axioms EpsNets3D.Transversals.Treetop.build
+
+#check EpsNets3D.Transversals.Treetop.build
+#check EpsNets3D.Transversals.Treetop.Support.delaunay
+
+-- 模块 · Treetop/Magnitude
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Ap.trim
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.Ap.to_const
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.spread
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.h_add
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.l_add
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.small1
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.ls
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.lo_times
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.low_square
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.lo_eq
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.up_const
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.up_pos
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.low_pos
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.inv_low
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.δpow
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.low_mul
+#print axioms EpsNets3D.Transversals.Treetop.Gauge.sub_bound
+
+-- 模块 · Treetop/Bend
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Digit.two
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Digit.pos
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Digit.up
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Digit.unit
+#print axioms EpsNets3D.Transversals.Treetop.Bend.sum_lo
+#print axioms EpsNets3D.Transversals.Treetop.Bend.sum_hi
+#print axioms EpsNets3D.Transversals.Treetop.Bend.sum_pos
+#print axioms EpsNets3D.Transversals.Treetop.Bend.wedge_eq
+#print axioms EpsNets3D.Transversals.Treetop.Bend.wedge_low
+#print axioms EpsNets3D.Transversals.Treetop.Bend.sol_eq
+#print axioms EpsNets3D.Transversals.Treetop.Bend.solve
+#print axioms EpsNets3D.Transversals.Treetop.Bend.third_eq
+#print axioms EpsNets3D.Transversals.Treetop.Bend.third_low
+
+-- 模块 · Treetop/Unit
+#print axioms EpsNets3D.Transversals.Treetop.Bend.const3
+#print axioms EpsNets3D.Transversals.Treetop.Bend.const4
+#print axioms EpsNets3D.Transversals.Treetop.Bend.const6
+#print axioms EpsNets3D.Transversals.Treetop.Bend.third
+#print axioms EpsNets3D.Transversals.Treetop.Bend.sixth
+#print axioms EpsNets3D.Transversals.Treetop.Bend.a_near
+#print axioms EpsNets3D.Transversals.Treetop.Bend.c_near
+#print axioms EpsNets3D.Transversals.Treetop.Bend.sum_near
+#print axioms EpsNets3D.Transversals.Treetop.Bend.p_near
+#print axioms EpsNets3D.Transversals.Treetop.Bend.q_near
+
+-- 模块 · Treetop/Trace
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Trace.approx
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Trace.det_near
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Trace.det_low
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Trace.solve_near
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Trace.normal
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Trace.third
+#print axioms EpsNets3D.Transversals.Treetop.Bend.pulled
+#print axioms EpsNets3D.Transversals.Treetop.Bend.pulled'
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Trace.away
+
+-- 模块 · Treetop/Child
+#print axioms EpsNets3D.Transversals.Treetop.Bend.digit_values
+#print axioms EpsNets3D.Transversals.Treetop.Bend.shrink
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Tiny.down
+#print axioms EpsNets3D.Transversals.Treetop.Bend.small_shift
+#print axioms EpsNets3D.Transversals.Treetop.Bend.err_shift
+#print axioms EpsNets3D.Transversals.Treetop.Bend.tight
+
+-- 模块 · Treetop/Leading
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Leading.tiny
+#print axioms EpsNets3D.Transversals.Treetop.Bend.leading
+#print axioms EpsNets3D.Transversals.Treetop.Bend.bow_mul
+#print axioms EpsNets3D.Transversals.Treetop.Bend.bow_near
+#print axioms EpsNets3D.Transversals.Treetop.Bend.leading_trace
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Leading.gap
+
+-- 模块 · Treetop/Prefix
+#print axioms EpsNets3D.Transversals.Treetop.Bend.sameX
+#print axioms EpsNets3D.Transversals.Treetop.Bend.sameY
+#print axioms EpsNets3D.Transversals.Treetop.Bend.sameZ
+#print axioms EpsNets3D.Transversals.Treetop.Bend.encoded
+#print axioms EpsNets3D.Transversals.Treetop.Bend.apart
+
+-- 模块 · Treetop/Walk
+#print axioms EpsNets3D.Transversals.Treetop.Bend.walk_small
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Split.same
+#print axioms EpsNets3D.Transversals.Treetop.Bend.walk_split
+#print axioms EpsNets3D.Transversals.Treetop.Bend.schedule_length
+#print axioms EpsNets3D.Transversals.Treetop.Bend.scheduled
+#print axioms EpsNets3D.Transversals.Treetop.Bend.divide
+
+-- 模块 · Treetop/Normal
+#print axioms EpsNets3D.Transversals.Treetop.Bend.normal_base
+#print axioms EpsNets3D.Transversals.Treetop.Bend.normal_tan
+#print axioms EpsNets3D.Transversals.Treetop.Bend.swapped
+#print axioms EpsNets3D.Transversals.Treetop.Bend.det_eq
+#print axioms EpsNets3D.Transversals.Treetop.Bend.det_low
+#print axioms EpsNets3D.Transversals.Treetop.Bend.away_eq
+#print axioms EpsNets3D.Transversals.Treetop.Bend.move_base
+
+-- 模块 · Treetop/Answer
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Split.answer
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Answer.away
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Split.third
+#print axioms EpsNets3D.Transversals.Treetop.Bend.embed
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Answer.plane
+#print axioms EpsNets3D.Transversals.Treetop.Bend.positive
+
+-- 模块 · Treetop/Forest
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Forest.pos
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Forest.leaf
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Forest.spread
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Forest.split
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Forest.outer
+#print axioms EpsNets3D.Transversals.Treetop.Bend.Forest.support
+
+-- 模块 · Treetop/Mark
+#print axioms EpsNets3D.Transversals.Treetop.Choice.rise
+#print axioms EpsNets3D.Transversals.Treetop.Choice.far
+#print axioms EpsNets3D.Transversals.Treetop.Choice.lower
+#print axioms EpsNets3D.Transversals.Treetop.Choice.upper
+#print axioms EpsNets3D.Transversals.Treetop.Choice.upper'
+#print axioms EpsNets3D.Transversals.Treetop.Choice.base_one
+#print axioms EpsNets3D.Transversals.Treetop.Choice.base_large
+#print axioms EpsNets3D.Transversals.Treetop.Choice.base_pos
+#print axioms EpsNets3D.Transversals.Treetop.Choice.base_next
+#print axioms EpsNets3D.Transversals.Treetop.Choice.ge_time
+#print axioms EpsNets3D.Transversals.Treetop.Choice.has_time
+#print axioms EpsNets3D.Transversals.Treetop.Choice.horizon
+#print axioms EpsNets3D.Transversals.Treetop.Choice.small_symbol
+
+-- 模块 · Treetop/Gap
+#print axioms EpsNets3D.Transversals.Treetop.Choice.nonneg
+#print axioms EpsNets3D.Transversals.Treetop.Choice.before
+#print axioms EpsNets3D.Transversals.Treetop.Choice.at_high
+#print axioms EpsNets3D.Transversals.Treetop.Choice.after
+#print axioms EpsNets3D.Transversals.Treetop.Choice.part
+#print axioms EpsNets3D.Transversals.Treetop.Choice.gap_low
+#print axioms EpsNets3D.Transversals.Treetop.Choice.gap_high
+#print axioms EpsNets3D.Transversals.Treetop.Choice.gap_after
+
+-- 模块 · Treetop/Spacing
+#print axioms EpsNets3D.Transversals.Treetop.Choice.ratio_iff
+#print axioms EpsNets3D.Transversals.Treetop.Choice.far_left
+#print axioms EpsNets3D.Transversals.Treetop.Choice.left_big
+#print axioms EpsNets3D.Transversals.Treetop.Choice.time_jump
+#print axioms EpsNets3D.Transversals.Treetop.Choice.space_pair
+#print axioms EpsNets3D.Transversals.Treetop.Choice.space_unit
+
+-- 模块 · Treetop/Inner
+#print axioms EpsNets3D.Transversals.Treetop.Choice.offset
+#print axioms EpsNets3D.Transversals.Treetop.Choice.interpolation
+#print axioms EpsNets3D.Transversals.Treetop.Choice.slope_bound
+#print axioms EpsNets3D.Transversals.Treetop.Choice.strict
+#print axioms EpsNets3D.Transversals.Treetop.Choice.step
+
+#check EpsNets3D.Transversals.Treetop.Bend.Forest.support
+#check EpsNets3D.Transversals.Treetop.Choice.strict
+#check EpsNets3D.Transversals.Treetop.Choice.space_pair
+
+-- 模块 · Treetop/Levels
+#print axioms EpsNets3D.Transversals.Treetop.Levels.twice
+#print axioms EpsNets3D.Transversals.Treetop.Levels.hist
+#print axioms EpsNets3D.Transversals.Treetop.Levels.card_leaf
+#print axioms EpsNets3D.Transversals.Treetop.Levels.card_sites
+#print axioms EpsNets3D.Transversals.Treetop.Levels.replace_sep
+#print axioms EpsNets3D.Transversals.Treetop.Levels.projection
+
+-- 模块 · Treetop/Count
+#print axioms EpsNets3D.Transversals.Treetop.Levels.secmem
+#print axioms EpsNets3D.Transversals.Treetop.Levels.occ
+#print axioms EpsNets3D.Transversals.Treetop.Levels.pair_count
+#print axioms EpsNets3D.Transversals.Treetop.Levels.count_ordered
+#print axioms EpsNets3D.Transversals.Treetop.Levels.independence
+
+-- 模块 · Treetop/Delete
+#print axioms EpsNets3D.Transversals.Treetop.Levels.general_pull
+#print axioms EpsNets3D.Transversals.Treetop.Levels.delaunay_pull
+#print axioms EpsNets3D.Transversals.Treetop.Levels.avoid_push
+#print axioms EpsNets3D.Transversals.Treetop.Levels.select_sites
+
+-- 模块 · Treetop/Clock
+#print axioms EpsNets3D.Transversals.Treetop.Levels.code_inj
+#print axioms EpsNets3D.Transversals.Treetop.Levels.code_along
+#print axioms EpsNets3D.Transversals.Treetop.Levels.selection
+#print axioms EpsNets3D.Transversals.Treetop.Levels.clock_start
+#print axioms EpsNets3D.Transversals.Treetop.Levels.clock_bound
+#print axioms EpsNets3D.Transversals.Treetop.Levels.manufacture
+
+-- 模块 · Treetop/Size
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.kpos
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.many
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.high
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.full
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.block_le
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.nbig
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.height
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.logpos
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.lower
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.copy_code
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.axes
+
+-- 模块 · Treetop/Radius
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.huge
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.stage
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.poly
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.forest
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Size.room
+
+-- 模块 · Treetop/Finite
+#print axioms EpsNets3D.Transversals.Treetop.Levels.prescribed
+#print axioms EpsNets3D.Transversals.Treetop.Levels.finite_bound
+#print axioms EpsNets3D.Transversals.Treetop.Levels.threshold_pos
+#print axioms EpsNets3D.Transversals.Treetop.Levels.between
+
+-- 模块 · Treetop/Threshold
+#print axioms EpsNets3D.Transversals.Treetop.Levels.threshold_log
+#print axioms EpsNets3D.Transversals.Treetop.Levels.hreal
+#print axioms EpsNets3D.Transversals.Treetop.Levels.below
+#print axioms EpsNets3D.Transversals.Treetop.Levels.log_cap
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Enough.up
+#print axioms EpsNets3D.Transversals.Treetop.Levels.enough
+
+-- 模块 · Treetop/Rate
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Enough.next
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Enough.cap
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Enough.rate
+#print axioms EpsNets3D.Transversals.Treetop.Levels.Enough.bound
+#print axioms EpsNets3D.Transversals.Treetop.Levels.loss
+
+-- 模块 · Treetop/Delaunay
+#print axioms EpsNets3D.Transversals.Treetop.Levels.to_bits
+#print axioms EpsNets3D.Transversals.Treetop.Levels.delaunay_rate
+
+-- 模块 · Treetop/Faces
+#print axioms EpsNets3D.Transversals.Treetop.Levels.value5
+#print axioms EpsNets3D.Transversals.Treetop.Levels.onto5
+#print axioms EpsNets3D.Transversals.Treetop.Levels.proper5
+#print axioms EpsNets3D.Transversals.Treetop.Levels.spans_full
+#print axioms EpsNets3D.Transversals.Treetop.Levels.at_most
+#print axioms EpsNets3D.Transversals.Treetop.Levels.side_iff
+
+-- 模块 · Treetop/Tetra
+#print axioms EpsNets3D.Transversals.Treetop.Levels.pass_face
+#print axioms EpsNets3D.Transversals.Treetop.Levels.project
+#print axioms EpsNets3D.Transversals.Treetop.Levels.dual
+#print axioms EpsNets3D.Transversals.Treetop.Levels.tetra
+
+-- 模块 · Treetop/Color
+#print axioms EpsNets3D.Transversals.Treetop.Levels.no_mono
+
+#check EpsNets3D.Transversals.Treetop.Levels.tetra
+#check EpsNets3D.Transversals.Treetop.Levels.delaunay_rate
+#check EpsNets3D.Transversals.Treetop.Levels.finite_bound
+#check EpsNets3D.Transversals.Treetop.Levels.side_iff
+#check EpsNets3D.Transversals.Treetop.Levels.no_mono
+
+-- 模块 · Shared/Penalty
+#print axioms EpsNets3D.Transversals.Shared.room
+#print axioms EpsNets3D.Transversals.Shared.expected_penalty
+
+-- 模块 · Shared/Thin
+#print axioms EpsNets3D.Transversals.Shared.price_pos
+#print axioms EpsNets3D.Transversals.Shared.bounds
+#print axioms EpsNets3D.Transversals.Shared.prob_le
+#print axioms EpsNets3D.Transversals.Shared.thinning_cost
+
+-- 模块 · Shared/Stars
+#print axioms EpsNets3D.Transversals.Shared.star_sum
+#print axioms EpsNets3D.Transversals.Shared.subadditive
+#print axioms EpsNets3D.Transversals.Shared.Double.sum
+#print axioms EpsNets3D.Transversals.Shared.Double.bound
+#print axioms EpsNets3D.Transversals.Shared.Compatible.insert
+
+-- 模块 · Shared/Extend
+#print axioms EpsNets3D.Transversals.Shared.available
+#print axioms EpsNets3D.Transversals.Shared.keep
+#print axioms EpsNets3D.Transversals.Shared.extra
+#print axioms EpsNets3D.Transversals.Shared.allowed
+
+-- 模块 · Shared/Color
+#print axioms EpsNets3D.Transversals.Shared.empty
+#print axioms EpsNets3D.Transversals.Shared.Double.share
+#print axioms EpsNets3D.Transversals.Shared.coloring
+#print axioms EpsNets3D.Transversals.Shared.MatchingLaw.paid
+
+-- 模块 · Shared/Local
+#print axioms EpsNets3D.Transversals.Shared.chosen_one
+#print axioms EpsNets3D.Transversals.Shared.view
+#print axioms EpsNets3D.Transversals.Shared.bit_agenda
+#print axioms EpsNets3D.Transversals.Shared.indicator
+#print axioms EpsNets3D.Transversals.Shared.heavy
+
+-- 模块 · Shared/Cost
+#print axioms EpsNets3D.Transversals.Shared.cap
+#print axioms EpsNets3D.Transversals.Shared.minimize
+#print axioms EpsNets3D.Transversals.Shared.complete
+#print axioms EpsNets3D.Transversals.Shared.in_panel
+#print axioms EpsNets3D.Transversals.Shared.missing_mem
+
+-- 模块 · Shared/Repair
+#print axioms EpsNets3D.Transversals.Shared.one
+#print axioms EpsNets3D.Transversals.Shared.few
+#print axioms EpsNets3D.Transversals.Shared.average
+
+-- 模块 · Shared/Active
+#print axioms EpsNets3D.Transversals.Shared.Double.light
+#print axioms EpsNets3D.Transversals.Shared.light_bound
+#print axioms EpsNets3D.Transversals.Shared.star_min
+#print axioms EpsNets3D.Transversals.Shared.per_row
+#print axioms EpsNets3D.Transversals.Shared.kept_fixed
+#print axioms EpsNets3D.Transversals.Shared.kept_expected
+
+-- 模块 · Shared/Round
+#print axioms EpsNets3D.Transversals.Shared.factor_mono
+#print axioms EpsNets3D.Transversals.Shared.half_floor
+#print axioms EpsNets3D.Transversals.Shared.upper_le
+#print axioms EpsNets3D.Transversals.Shared.rate
+#print axioms EpsNets3D.Transversals.Shared.combine
+#print axioms EpsNets3D.Transversals.Shared.shared_rounding
+
+-- 模块 · Shared/Log
+#print axioms EpsNets3D.Transversals.Shared.pay_each
+#print axioms EpsNets3D.Transversals.Shared.fail_product
+#print axioms EpsNets3D.Transversals.Shared.fail_le
+#print axioms EpsNets3D.Transversals.Shared.purchases
+#print axioms EpsNets3D.Transversals.Shared.logarithmic
+
+-- 模块 · Shared/Single
+#print axioms EpsNets3D.Transversals.Shared.test
+#print axioms EpsNets3D.Transversals.Shared.norm_mass
+#print axioms EpsNets3D.Transversals.Shared.single
+#print axioms EpsNets3D.Transversals.Shared.single_le
+#print axioms EpsNets3D.Transversals.Shared.single_bound
+
+-- 模块 · Shared/Graph
+#print axioms EpsNets3D.Transversals.Shared.shifted
+#print axioms EpsNets3D.Transversals.Shared.moves
+#print axioms EpsNets3D.Transversals.Shared.link
+#print axioms EpsNets3D.Transversals.Shared.graph_iff
+#print axioms EpsNets3D.Transversals.Shared.solvable_graph
+#print axioms EpsNets3D.Transversals.Shared.linked_graph
+#print axioms EpsNets3D.Transversals.Shared.double_graph
+
+-- 模块 · Shared/Upper
+#print axioms EpsNets3D.Transversals.Shared.cheap_graph
+#print axioms EpsNets3D.Transversals.Shared.graph_tests
+#print axioms EpsNets3D.Transversals.Shared.max_degree
+#print axioms EpsNets3D.Transversals.Shared.onto
+#print axioms EpsNets3D.Transversals.Shared.demand_nonempty
+#print axioms EpsNets3D.Transversals.Shared.dest_nonempty
+#print axioms EpsNets3D.Transversals.Shared.kappa_pos
+#print axioms EpsNets3D.Transversals.Shared.graph_bound
+#print axioms EpsNets3D.Transversals.Shared.source_bound
+
+-- 模块 · Shared/Limit
+#print axioms EpsNets3D.Transversals.Shared.axes
+#print axioms EpsNets3D.Transversals.Shared.factor_leading
+#print axioms EpsNets3D.Transversals.Shared.size_leading
+#print axioms EpsNets3D.Transversals.Shared.scaled
+#print axioms EpsNets3D.Transversals.Shared.uniform_upper
+
+#check EpsNets3D.Transversals.Shared.coloring
+#check EpsNets3D.Transversals.Shared.shared_rounding
+#check EpsNets3D.Transversals.Shared.logarithmic
+#check EpsNets3D.Transversals.Shared.graph_iff
+#check EpsNets3D.Transversals.Shared.source_bound
+#check EpsNets3D.Transversals.Shared.graph_bound
+#check EpsNets3D.Transversals.Shared.uniform_upper
+
+-- 模块 · Packet/Base
+#print axioms EpsNets3D.Transversals.Packet.tint_clear
+#print axioms EpsNets3D.Transversals.Packet.profit_digit
+#print axioms EpsNets3D.Transversals.Packet.demand_explicit
+#print axioms EpsNets3D.Transversals.Packet.all_true
+
+-- 模块 · Packet/Digit
+#print axioms EpsNets3D.Transversals.Packet.exact_wage
+#print axioms EpsNets3D.Transversals.Packet.local_safe
+#print axioms EpsNets3D.Transversals.Packet.word_exists
+
+-- 模块 · Packet/Chain
+#print axioms EpsNets3D.Transversals.Packet.combine_card
+#print axioms EpsNets3D.Transversals.Packet.clear_both
+#print axioms EpsNets3D.Transversals.Packet.chain_bound
+#print axioms EpsNets3D.Transversals.Packet.total_risk
+
+-- 模块 · Packet/Iterate
+#print axioms EpsNets3D.Transversals.Packet.Roll.safe.extend
+#print axioms EpsNets3D.Transversals.Packet.iterate
+
+-- 模块 · Packet/Close
+#print axioms EpsNets3D.Transversals.Packet.Sheet.maximize
+#print axioms EpsNets3D.Transversals.Packet.Sheet.close
+#print axioms EpsNets3D.Transversals.Packet.robust_le
+
+-- 模块 · Packet/Many
+#print axioms EpsNets3D.Transversals.Packet.union_bound
+#print axioms EpsNets3D.Transversals.Packet.many
+
+-- 模块 · Packet/Lens
+#print axioms EpsNets3D.Transversals.Packet.inside
+#print axioms EpsNets3D.Transversals.Packet.outside
+#print axioms EpsNets3D.Transversals.Packet.digit_sign
+#print axioms EpsNets3D.Transversals.Packet.disjoint_input
+#print axioms EpsNets3D.Transversals.Packet.disjoint_output
+#print axioms EpsNets3D.Transversals.Packet.alphabet
+
+-- 模块 · Packet/Box
+#print axioms EpsNets3D.Transversals.Packet.stable
+#print axioms EpsNets3D.Transversals.Packet.away
+#print axioms EpsNets3D.Transversals.Packet.box
+
+-- 模块 · Packet/Letters
+#print axioms EpsNets3D.Transversals.Packet.apart_eventually
+#print axioms EpsNets3D.Transversals.Packet.bounded_eventually
+#print axioms EpsNets3D.Transversals.Packet.letters
+
+-- 模块 · Packet/Scale
+#print axioms EpsNets3D.Transversals.Packet.Letters.r
+#print axioms EpsNets3D.Transversals.Packet.Letters.bigQ
+#print axioms EpsNets3D.Transversals.Packet.Letters.qp
+#print axioms EpsNets3D.Transversals.Packet.Letters.rp
+#print axioms EpsNets3D.Transversals.Packet.Letters.below
+#print axioms EpsNets3D.Transversals.Packet.Letters.rise
+#print axioms EpsNets3D.Transversals.Packet.Letters.now_eval
+#print axioms EpsNets3D.Transversals.Packet.Letters.later_eval
+#print axioms EpsNets3D.Transversals.Packet.Letters.bundle
+#print axioms EpsNets3D.Transversals.Packet.Letters.now_bound
+#print axioms EpsNets3D.Transversals.Packet.Letters.later_bound
+#print axioms EpsNets3D.Transversals.Packet.Letters.assemble_bound
+
+-- 模块 · Packet/Shift
+#print axioms EpsNets3D.Transversals.Packet.Letters.space
+#print axioms EpsNets3D.Transversals.Packet.Letters.spread
+#print axioms EpsNets3D.Transversals.Packet.Letters.missed_x
+#print axioms EpsNets3D.Transversals.Packet.Letters.unit_le
+#print axioms EpsNets3D.Transversals.Packet.Letters.unit_step
+#print axioms EpsNets3D.Transversals.Packet.Letters.near_y
+#print axioms EpsNets3D.Transversals.Packet.Letters.wrong_y
+#print axioms EpsNets3D.Transversals.Packet.Letters.far_y
+#print axioms EpsNets3D.Transversals.Packet.Letters.right_y
+#print axioms EpsNets3D.Transversals.Packet.Letters.right_x
+
+-- 模块 · Packet/Book
+#print axioms EpsNets3D.Transversals.Packet.Letters.in_first
+#print axioms EpsNets3D.Transversals.Packet.Letters.in_later
+
+-- 模块 · Packet/Build
+#print axioms EpsNets3D.Transversals.Packet.Letters.horizontal
+#print axioms EpsNets3D.Transversals.Packet.Letters.vertical
+#print axioms EpsNets3D.Transversals.Packet.Letters.distinct
+#print axioms EpsNets3D.Transversals.Packet.Letters.correct_union
+#print axioms EpsNets3D.Transversals.Packet.Letters.build
+
+-- 模块 · Packet/Model
+#print axioms EpsNets3D.Transversals.Packet.short_tables
+#print axioms EpsNets3D.Transversals.Packet.Model.hit_iff
+
+#check EpsNets3D.Transversals.Packet.word_exists
+#check EpsNets3D.Transversals.Packet.many
+#check EpsNets3D.Transversals.Packet.Letters.build
+#check EpsNets3D.Transversals.Packet.short_tables
+
+-- 模块 · Tower/Pay
+#print axioms EpsNets3D.Transversals.Tower.scaled
+#print axioms EpsNets3D.Transversals.Tower.spent
+#print axioms EpsNets3D.Transversals.Tower.floor_min
+
+-- 模块 · Tower/Core
+#print axioms EpsNets3D.Transversals.Tower.bill
+#print axioms EpsNets3D.Transversals.Tower.exact_bill
+
+-- 模块 · Tower/Lower
+#print axioms EpsNets3D.Transversals.Tower.per_group
+#print axioms EpsNets3D.Transversals.Tower.lower
+
+-- 模块 · Tower/LP
+#print axioms EpsNets3D.Transversals.Tower.sum_weight
+#print axioms EpsNets3D.Transversals.Tower.total
+#print axioms EpsNets3D.Transversals.Tower.load_eq
+#print axioms EpsNets3D.Transversals.Tower.load_test
+#print axioms EpsNets3D.Transversals.Tower.affordable
+
+-- 模块 · Tower/Ledger
+#print axioms EpsNets3D.Transversals.Tower.ledger
+#print axioms EpsNets3D.Transversals.Tower.size_bound
+#check EpsNets3D.Transversals.Tower.ledger
+
+-- 模块 · Embedding16/Budget
+#print axioms EpsNets3D.Transversals.Embedding16.budget.mono
+#print axioms EpsNets3D.Transversals.Embedding16.budget.le
+#print axioms EpsNets3D.Transversals.Embedding16.budget.ge
+#print axioms EpsNets3D.Transversals.Embedding16.budget.mul
+#print axioms EpsNets3D.Transversals.Embedding16.budget.pow
+#print axioms EpsNets3D.Transversals.Embedding16.budget.neg
+#print axioms EpsNets3D.Transversals.Embedding16.budget.div
+#print axioms EpsNets3D.Transversals.Embedding16.budget.add
+#print axioms EpsNets3D.Transversals.Embedding16.budget.sub
+#print axioms EpsNets3D.Transversals.Embedding16.zero_budget
+#print axioms EpsNets3D.Transversals.Embedding16.unit_budget
+#print axioms EpsNets3D.Transversals.Embedding16.one_budget
+#print axioms EpsNets3D.Transversals.Embedding16.power_budget
+#print axioms EpsNets3D.Transversals.Embedding16.two_budget
+#print axioms EpsNets3D.Transversals.Embedding16.budget.sum
+#print axioms EpsNets3D.Transversals.Embedding16.small.dot
+#print axioms EpsNets3D.Transversals.Embedding16.dominate
+
+-- 模块 · Embedding16/Dot
+#print axioms EpsNets3D.Transversals.Embedding16.dot_add_left
+#print axioms EpsNets3D.Transversals.Embedding16.dot_add_right
+#print axioms EpsNets3D.Transversals.Embedding16.dot_sub_left
+#print axioms EpsNets3D.Transversals.Embedding16.dot_sub_right
+#print axioms EpsNets3D.Transversals.Embedding16.dot_scale_left
+#print axioms EpsNets3D.Transversals.Embedding16.dot_scale_right
+#print axioms EpsNets3D.Transversals.Embedding16.dot_self_nonneg
+#print axioms EpsNets3D.Transversals.Embedding16.dot_comm
+#print axioms EpsNets3D.Transversals.Embedding16.dot_pair
+#print axioms EpsNets3D.Transversals.Embedding16.dot_pair_one
+#print axioms EpsNets3D.Transversals.Embedding16.margin_pair
+#print axioms EpsNets3D.Transversals.Embedding16.zero_right
+#print axioms EpsNets3D.Transversals.Embedding16.zero_left
+#print axioms EpsNets3D.Transversals.Embedding16.small.pair
+#print axioms EpsNets3D.Transversals.Embedding16.small.mono
+#print axioms EpsNets3D.Transversals.Embedding16.small.scale
+#print axioms EpsNets3D.Transversals.Embedding16.small.plus
+#print axioms EpsNets3D.Transversals.Embedding16.small.minus
+
+-- 模块 · Embedding16/Factors
+#print axioms EpsNets3D.Transversals.Embedding16.decomposed
+#print axioms EpsNets3D.Transversals.Embedding16.common_bound
+#print axioms EpsNets3D.Transversals.Embedding16.private_bound
+#print axioms EpsNets3D.Transversals.Embedding16.out_bound
+#print axioms EpsNets3D.Transversals.Embedding16.side_bound
+
+-- 模块 · Embedding16/Slot
+#print axioms EpsNets3D.Transversals.Embedding16.query_split
+#print axioms EpsNets3D.Transversals.Embedding16.axis_small
+#print axioms EpsNets3D.Transversals.Embedding16.axis_dot
+#print axioms EpsNets3D.Transversals.Embedding16.exact_dot
+#print axioms EpsNets3D.Transversals.Embedding16.right_dot
+#print axioms EpsNets3D.Transversals.Embedding16.tag_small
+#print axioms EpsNets3D.Transversals.Embedding16.tag_gap
+
+-- 模块 · Embedding16/Separate
+#print axioms EpsNets3D.Transversals.Embedding16.offset_small
+#print axioms EpsNets3D.Transversals.Embedding16.label_small
+#print axioms EpsNets3D.Transversals.Embedding16.spill_small
+#print axioms EpsNets3D.Transversals.Embedding16.wrong_dot
+
+-- 模块 · Embedding16/Layout
+#print axioms EpsNets3D.Transversals.Embedding16.Layout.same
+#print axioms EpsNets3D.Transversals.Embedding16.Layout.axis_bound
+#print axioms EpsNets3D.Transversals.Embedding16.dot_place
+#print axioms EpsNets3D.Transversals.Embedding16.small_place
+
+-- 模块 · Embedding16/Vectors
+#print axioms EpsNets3D.Transversals.Embedding16.single_dot
+#print axioms EpsNets3D.Transversals.Embedding16.front_dot
+#print axioms EpsNets3D.Transversals.Embedding16.offer_dot
+#print axioms EpsNets3D.Transversals.Embedding16.test_dot
+
+-- 模块 · Embedding16/Costs
+#print axioms EpsNets3D.Transversals.Embedding16.lens_bound
+#print axioms EpsNets3D.Transversals.Embedding16.input_small
+#print axioms EpsNets3D.Transversals.Embedding16.test_small
+#print axioms EpsNets3D.Transversals.Embedding16.front_small
+#print axioms EpsNets3D.Transversals.Embedding16.block_small
+#print axioms EpsNets3D.Transversals.Embedding16.offers_small
+
+-- 模块 · Embedding16/Sign
+#print axioms EpsNets3D.Transversals.Embedding16.offer_sign
+#print axioms EpsNets3D.Transversals.Embedding16.split_request
+#print axioms EpsNets3D.Transversals.Embedding16.residual_small
+
+-- 模块 · Embedding16/Dominate
+#print axioms EpsNets3D.Transversals.Embedding16.loss
+#print axioms EpsNets3D.Transversals.Embedding16.no_cross
+#print axioms EpsNets3D.Transversals.Embedding16.at_scale
+#print axioms EpsNets3D.Transversals.Embedding16.labels_join
+#print axioms EpsNets3D.Transversals.Embedding16.aimed
+#print axioms EpsNets3D.Transversals.Embedding16.false_aim
+#print axioms EpsNets3D.Transversals.Embedding16.distant
+
+-- 模块 · Embedding16/Realize
+#print axioms EpsNets3D.Transversals.Embedding16.request_bound
+#print axioms EpsNets3D.Transversals.Embedding16.start_bound
+#print axioms EpsNets3D.Transversals.Embedding16.realize
+
+-- 模块 · Embedding16/Rounding
+#print axioms EpsNets3D.Transversals.Embedding16.code_small
+#print axioms EpsNets3D.Transversals.Embedding16.codes_inj
+#print axioms EpsNets3D.Transversals.Embedding16.integer_coords
+#print axioms EpsNets3D.Transversals.Embedding16.err_small
+#print axioms EpsNets3D.Transversals.Embedding16.coordinate_bound
+#print axioms EpsNets3D.Transversals.Embedding16.deviation
+
+-- 模块 · Embedding16/Encode
+#print axioms EpsNets3D.Transversals.Embedding16.adjusted
+#print axioms EpsNets3D.Transversals.Embedding16.round_preserves
+#print axioms EpsNets3D.Transversals.Embedding16.encode
+#print axioms EpsNets3D.Transversals.Embedding16.ambient_size
+
+#check EpsNets3D.Transversals.Embedding16.exact_dot
+#check EpsNets3D.Transversals.Embedding16.offer_sign
+#check EpsNets3D.Transversals.Embedding16.realize
+#check EpsNets3D.Transversals.Embedding16.encode
+#check EpsNets3D.Transversals.Embedding16.ambient_size
+
+-- 模块 · Fusion16/Allocate
+#print axioms EpsNets3D.Transversals.Fusion16.clipping
+#print axioms EpsNets3D.Transversals.Fusion16.total_le
+#print axioms EpsNets3D.Transversals.Fusion16.payment
+#print axioms EpsNets3D.Transversals.Fusion16.allocated
+#print axioms EpsNets3D.Transversals.Fusion16.balance
+#print axioms EpsNets3D.Transversals.Fusion16.transfer
+#print axioms EpsNets3D.Transversals.Fusion16.load_push
+
+-- 模块 · Fusion16/Global
+#print axioms EpsNets3D.Transversals.Fusion16.progresses
+#print axioms EpsNets3D.Transversals.Fusion16.global_lp
+#print axioms EpsNets3D.Transversals.Fusion16.same_link
+#print axioms EpsNets3D.Transversals.Fusion16.opposite
+
+-- 模块 · Fusion16/Copy
+#print axioms EpsNets3D.Transversals.Fusion16.excl
+#print axioms EpsNets3D.Transversals.Fusion16.fresh_inj
+#print axioms EpsNets3D.Transversals.Fusion16.old_inj
+#print axioms EpsNets3D.Transversals.Fusion16.cases_target
+#print axioms EpsNets3D.Transversals.Fusion16.Copy.single_lower
+
+-- 模块 · Fusion16/Auction
+#print axioms EpsNets3D.Transversals.Fusion16.Copy.covers
+#print axioms EpsNets3D.Transversals.Fusion16.unique_payment
+#print axioms EpsNets3D.Transversals.Fusion16.Copy.global_lower
+
+-- 模块 · Fusion16/Payments
+#print axioms EpsNets3D.Transversals.Fusion16.Copy.single_upper
+#print axioms EpsNets3D.Transversals.Fusion16.Copy.global_upper
+
+-- 模块 · Fusion16/Place
+#print axioms EpsNets3D.Transversals.Fusion16.at_place
+#print axioms EpsNets3D.Transversals.Fusion16.remaining
+#print axioms EpsNets3D.Transversals.Fusion16.place_injective
+#print axioms EpsNets3D.Transversals.Fusion16.place_inner
+#print axioms EpsNets3D.Transversals.Fusion16.place_sq
+#print axioms EpsNets3D.Transversals.Fusion16.place_dist
+#print axioms EpsNets3D.Transversals.Fusion16.identical
+#print axioms EpsNets3D.Transversals.Fusion16.short_place
+#print axioms EpsNets3D.Transversals.Fusion16.cheap_row
+
+-- 模块 · Fusion16/Shell
+#print axioms EpsNets3D.Transversals.Fusion16.rad_spec
+#print axioms EpsNets3D.Transversals.Fusion16.shell
+
+-- 模块 · Fusion16/Axis
+#print axioms EpsNets3D.Transversals.Fusion16.bundle_old
+#print axioms EpsNets3D.Transversals.Fusion16.bundle_new
+#print axioms EpsNets3D.Transversals.Fusion16.bundled_inj
+#print axioms EpsNets3D.Transversals.Fusion16.map_injective
+#print axioms EpsNets3D.Transversals.Fusion16.map_short
+
+-- 模块 · Fusion16/Reproduce
+#print axioms EpsNets3D.Transversals.Fusion16.nearby
+#print axioms EpsNets3D.Transversals.Fusion16.old_score
+#print axioms EpsNets3D.Transversals.Fusion16.fresh_score
+#print axioms EpsNets3D.Transversals.Fusion16.reproduce
+#print axioms EpsNets3D.Transversals.Fusion16.extra
+
+-- 模块 · Fusion16/Hard
+#print axioms EpsNets3D.Transversals.Fusion16.Example.mono
+#print axioms EpsNets3D.Transversals.Fusion16.positive_fee
+#print axioms EpsNets3D.Transversals.Fusion16.hardness
+
+#check EpsNets3D.Transversals.Fusion16.unique_payment
+#check EpsNets3D.Transversals.Fusion16.reproduce
+#check EpsNets3D.Transversals.Fusion16.hardness
+
+-- 模块 · Polar16/Greedy
+#print axioms EpsNets3D.Transversals.Polar16.maximal
+#print axioms EpsNets3D.Transversals.Polar16.take
+#print axioms EpsNets3D.Transversals.Polar16.many_copies
+
+-- 模块 · Polar16/Binary
+#print axioms EpsNets3D.Transversals.Polar16.agreement
+#print axioms EpsNets3D.Transversals.Polar16.match_weight
+#print axioms EpsNets3D.Transversals.Polar16.matching_code
+
+-- 模块 · Polar16/Volume
+#print axioms EpsNets3D.Transversals.Polar16.volume_limit
+#print axioms EpsNets3D.Transversals.Polar16.volume_kappa
+
+-- 模块 · Polar16/Cluster
+#print axioms EpsNets3D.Transversals.Polar16.bins
+#print axioms EpsNets3D.Transversals.Polar16.cluster
+
+-- 模块 · Polar16/Groups
+#print axioms EpsNets3D.Transversals.Polar16.regroup_dot
+#print axioms EpsNets3D.Transversals.Polar16.unit_cloud
+#print axioms EpsNets3D.Transversals.Polar16.coordinate_norm
+#print axioms EpsNets3D.Transversals.Polar16.slice_dot
+#print axioms EpsNets3D.Transversals.Polar16.slice_le
+#print axioms EpsNets3D.Transversals.Polar16.heavy
+
+-- 模块 · Polar16/Project
+#print axioms EpsNets3D.Transversals.Polar16.concentrated
+#print axioms EpsNets3D.Transversals.Polar16.row_dot
+#print axioms EpsNets3D.Transversals.Polar16.project
+
+-- 模块 · Polar16/Reinforce
+#print axioms EpsNets3D.Transversals.Polar16.change_dot
+#print axioms EpsNets3D.Transversals.Polar16.change_margin
+#print axioms EpsNets3D.Transversals.Polar16.directions
+#print axioms EpsNets3D.Transversals.Polar16.reinforce
+#print axioms EpsNets3D.Transversals.Polar16.digits_size
+#print axioms EpsNets3D.Transversals.Polar16.inside_digits
+
+-- 模块 · Polar16/Split
+#print axioms EpsNets3D.Transversals.Polar16.sizes
+#print axioms EpsNets3D.Transversals.Polar16.buckets
+#print axioms EpsNets3D.Transversals.Polar16.unique_rank
+#print axioms EpsNets3D.Transversals.Polar16.adapt
+
+-- 模块 · Polar16/Light
+#print axioms EpsNets3D.Transversals.Polar16.Ready.sized
+#print axioms EpsNets3D.Transversals.Polar16.light
+
+-- 模块 · Polar16/Dense
+#print axioms EpsNets3D.Transversals.Polar16.distribute
+#print axioms EpsNets3D.Transversals.Polar16.dense
+
+-- 模块 · Polar16/Growth
+#print axioms EpsNets3D.Transversals.Polar16.binary_kappa
+#print axioms EpsNets3D.Transversals.Polar16.growth_pos
+#print axioms EpsNets3D.Transversals.Polar16.exponential
+#print axioms EpsNets3D.Transversals.Polar16.exponential_cap
+
+#check EpsNets3D.Transversals.Polar16.dense
+#check EpsNets3D.Transversals.Polar16.light
+#check EpsNets3D.Transversals.Polar16.exponential
+#check EpsNets3D.Transversals.Polar16.volume_kappa
+
+-- 模块 · Window16/Effective
+#print axioms EpsNets3D.Transversals.Window16.efficient
+#print axioms EpsNets3D.Transversals.Window16.threshold
+
+-- 模块 · Window16/Blocks
+#print axioms EpsNets3D.Transversals.Window16.extent_eq
+#print axioms EpsNets3D.Transversals.Window16.padded
+#print axioms EpsNets3D.Transversals.Window16.large_room
+#print axioms EpsNets3D.Transversals.Window16.room
+#print axioms EpsNets3D.Transversals.Window16.used
+#print axioms EpsNets3D.Transversals.Window16.enough_pairs
+#print axioms EpsNets3D.Transversals.Window16.principal
+
+-- 模块 · Window16/Setup
+#print axioms EpsNets3D.Transversals.Window16.cutoff_pos
+#print axioms EpsNets3D.Transversals.Window16.cutoff_small
+#print axioms EpsNets3D.Transversals.Window16.log_sublinear
+#print axioms EpsNets3D.Transversals.Window16.setup
+#print axioms EpsNets3D.Transversals.Window16.Setup.ready
+
+-- 模块 · Window16/Capacity
+#print axioms EpsNets3D.Transversals.Window16.ReadyDim.rpos
+#print axioms EpsNets3D.Transversals.Window16.ReadyDim.dim
+#print axioms EpsNets3D.Transversals.Window16.ReadyDim.rle
+#print axioms EpsNets3D.Transversals.Window16.ReadyDim.posD
+#print axioms EpsNets3D.Transversals.Window16.ReadyDim.realD
+#print axioms EpsNets3D.Transversals.Window16.ReadyDim.realR
+#print axioms EpsNets3D.Transversals.Window16.ReadyDim.width
+#print axioms EpsNets3D.Transversals.Window16.ReadyDim.card_bound
+#print axioms EpsNets3D.Transversals.Window16.ReadyDim.components_pos
+#print axioms EpsNets3D.Transversals.Window16.ReadyDim.tight
+#print axioms EpsNets3D.Transversals.Window16.ReadyDim.allow
+#print axioms EpsNets3D.Transversals.Window16.ReadyDim.weight
+#print axioms EpsNets3D.Transversals.Window16.ReadyDim.cost
+#print axioms EpsNets3D.Transversals.Window16.ReadyDim.short_length
+
+-- 模块 · Window16/Words
+#print axioms EpsNets3D.Transversals.Window16.radix_min
+#print axioms EpsNets3D.Transversals.Window16.radix_pos
+#print axioms EpsNets3D.Transversals.Window16.volume_pos
+#print axioms EpsNets3D.Transversals.Window16.volume_log
+#print axioms EpsNets3D.Transversals.Window16.words
+
+-- 模块 · Window16/Seats
+#print axioms EpsNets3D.Transversals.Window16.label_pos
+#print axioms EpsNets3D.Transversals.Window16.Run.kpos
+#print axioms EpsNets3D.Transversals.Window16.Run.apos
+#print axioms EpsNets3D.Transversals.Window16.Run.dpos
+#print axioms EpsNets3D.Transversals.Window16.Run.npos
+#print axioms EpsNets3D.Transversals.Window16.Run.seats_pos
+#print axioms EpsNets3D.Transversals.Window16.Run.parts_pos
+#print axioms EpsNets3D.Transversals.Window16.Run.pool_pos
+#print axioms EpsNets3D.Transversals.Window16.Run.ksmall
+#print axioms EpsNets3D.Transversals.Window16.Run.seats_log
+#print axioms EpsNets3D.Transversals.Window16.Run.pool_log
+#print axioms EpsNets3D.Transversals.Window16.Run.ample
+#print axioms EpsNets3D.Transversals.Window16.Run.scalar
+#print axioms EpsNets3D.Transversals.Window16.Run.smaller
+
+-- 模块 · Window16/Allocate
+#print axioms EpsNets3D.Transversals.Window16.Run.light_enough
+#print axioms EpsNets3D.Transversals.Window16.Run.reserve
+#print axioms EpsNets3D.Transversals.Window16.Run.directions
+#print axioms EpsNets3D.Transversals.Window16.Run.pool_eff
+#print axioms EpsNets3D.Transversals.Window16.allocate
+
+-- 模块 · Window16/Rate
+#print axioms EpsNets3D.Transversals.Window16.Run.lower_log
+#print axioms EpsNets3D.Transversals.Window16.Run.target_rate
+#print axioms EpsNets3D.Transversals.Window16.Run.hpos
+#print axioms EpsNets3D.Transversals.Window16.Run.wide_vol
+#print axioms EpsNets3D.Transversals.Window16.Run.semipos
+#print axioms EpsNets3D.Transversals.Window16.Run.priced
+
+-- 模块 · Window16/Count
+#print axioms EpsNets3D.Transversals.Window16.Stock.jp
+#print axioms EpsNets3D.Transversals.Window16.Stock.jr
+#print axioms EpsNets3D.Transversals.Window16.scale_room
+#print axioms EpsNets3D.Transversals.Window16.Run.place_limit
+#print axioms EpsNets3D.Transversals.Window16.Run.j_limit
+#print axioms EpsNets3D.Transversals.Window16.Run.cost_upper
+#print axioms EpsNets3D.Transversals.Window16.Run.count_room
+
+-- 模块 · Window16/Costs
+#print axioms EpsNets3D.Transversals.Window16.Run.pay_one
+#print axioms EpsNets3D.Transversals.Window16.Run.fee_bound
+#print axioms EpsNets3D.Transversals.Window16.Run.pay
+#print axioms EpsNets3D.Transversals.Window16.Run.earns
+
+-- 模块 · Window16/Assemble
+#print axioms EpsNets3D.Transversals.Window16.group_card
+#print axioms EpsNets3D.Transversals.Window16.Run.fit_dim
+#print axioms EpsNets3D.Transversals.Window16.Run.size_control
+#print axioms EpsNets3D.Transversals.Window16.Run.bits
+#print axioms EpsNets3D.Transversals.Window16.Run.successful
+
+-- 模块 · Window16/Limit
+#print axioms EpsNets3D.Transversals.Window16.uniform_lower
+#print axioms EpsNets3D.Transversals.Window16.uniform_both
+
+#check EpsNets3D.Transversals.Window16.Run.successful
+#check EpsNets3D.Transversals.Window16.uniform_lower
+#check EpsNets3D.Transversals.Window16.uniform_both
+
+-- 模块 · Result16/Bits
+#print axioms EpsNets3D.Transversals.Navigation16.coordinates
+#print axioms EpsNets3D.Transversals.Navigation16.bit_log
+
+-- 模块 · Result16/Extremes
+#print axioms EpsNets3D.Transversals.Navigation16.bounds
+#print axioms EpsNets3D.Transversals.Navigation16.localWitness
+#print axioms EpsNets3D.Transversals.Navigation16.fullWitness
+#print axioms EpsNets3D.Transversals.Navigation16.unpriced
+#print axioms EpsNets3D.Transversals.Navigation16.value_two
+#print axioms EpsNets3D.Transversals.Navigation16.value_nontrivial
+#print axioms EpsNets3D.Transversals.Navigation16.free_size
+
+-- 模块 · Result16/Free
+#print axioms EpsNets3D.Transversals.Navigation16.allN
+
+-- 模块 · Result16/Statement
+#print axioms EpsNets3D.Transversals.Navigation16.common
+#print axioms EpsNets3D.Transversals.Navigation16.unrestricted
+
+-- 模块 · Result16/Small
+#print axioms EpsNets3D.Transversals.Navigation16.pad
+#print axioms EpsNets3D.Transversals.Navigation16.trivial_gaps
+#print axioms EpsNets3D.Transversals.Navigation16.collinear
+
+-- 模块 · Result16/Order
+#print axioms EpsNets3D.Transversals.Navigation16.basic
+#print axioms EpsNets3D.Transversals.Navigation16.simplified
+#print axioms EpsNets3D.Transversals.Navigation16.reverse
+#print axioms EpsNets3D.Transversals.Navigation16.larger
+#print axioms EpsNets3D.Transversals.Navigation16.lower_small
+
+-- 模块 · Result16/Joint
+#print axioms EpsNets3D.Transversals.Navigation16.comparison
+#print axioms EpsNets3D.Transversals.Navigation16.joint
+
+#check EpsNets3D.Transversals.Navigation16.common
+#check EpsNets3D.Transversals.Navigation16.unrestricted
+#check EpsNets3D.Transversals.Navigation16.bit_log
+#check EpsNets3D.Transversals.Navigation16.joint
+
+-- 模块 · Dual16/Table
+#print axioms EpsNets3D.Transversals.Dual16.lift
+#print axioms EpsNets3D.Transversals.Dual16.test
+#print axioms EpsNets3D.Transversals.Dual16.trace
+#print axioms EpsNets3D.Transversals.Dual16.tables
+#print axioms EpsNets3D.Transversals.Dual16.family
+#print axioms EpsNets3D.Transversals.Dual16.sharp
+
+#check EpsNets3D.Transversals.Dual16.tables
+#check EpsNets3D.Transversals.Dual16.family
+#check EpsNets3D.Transversals.Dual16.sharp
+
+-- 模块 · Transfer16/Copy
+#print axioms EpsNets3D.Transversals.Transfer16.liftCover
+#print axioms EpsNets3D.Transversals.Transfer16.cost
+#print axioms EpsNets3D.Transversals.Transfer16.integral
+#print axioms EpsNets3D.Transversals.Transfer16.cost_split
+#print axioms EpsNets3D.Transversals.Transfer16.single
+#print axioms EpsNets3D.Transversals.Transfer16.fractional
+
+-- 模块 · Transfer16/Signs
+#print axioms EpsNets3D.Transversals.Transfer16.codes
+#print axioms EpsNets3D.Transversals.Transfer16.magnitude
+#print axioms EpsNets3D.Transversals.Transfer16.ll
+#print axioms EpsNets3D.Transversals.Transfer16.lr
+#print axioms EpsNets3D.Transversals.Transfer16.rl
+#print axioms EpsNets3D.Transversals.Transfer16.rr
+
+-- 模块 · Transfer16/Transfer
+#print axioms EpsNets3D.Transversals.Transfer16.relation
+#print axioms EpsNets3D.Transversals.Transfer16.diagonal
+#print axioms EpsNets3D.Transversals.Transfer16.different
+#print axioms EpsNets3D.Transversals.Transfer16.bounded
+#print axioms EpsNets3D.Transversals.Transfer16.transfer
+
+-- 模块 · Transfer16/Exact
+#print axioms EpsNets3D.Transversals.Transfer16.bounds
+#print axioms EpsNets3D.Transversals.Transfer16.realRow_inj
+#print axioms EpsNets3D.Transversals.Transfer16.exact_copy
+
+#check EpsNets3D.Transversals.Transfer16.integral
+#check EpsNets3D.Transversals.Transfer16.fractional
+#check EpsNets3D.Transversals.Transfer16.transfer
+#check EpsNets3D.Transversals.Transfer16.exact_copy
+
+-- 模块 · Transfer16/Strict
+#print axioms EpsNets3D.Transversals.Transfer16.negative_lr
+#print axioms EpsNets3D.Transversals.Transfer16.negative_rr
+#print axioms EpsNets3D.Transversals.Transfer16.negative
+#print axioms EpsNets3D.Transversals.Transfer16.unit_margin
+#print axioms EpsNets3D.Transversals.Transfer16.whole
+
+-- 模块 · Dyadic16/Paths
+#print axioms EpsNets3D.Transversals.Dyadic16.half
+#print axioms EpsNets3D.Transversals.Dyadic16.full
+#print axioms EpsNets3D.Transversals.Dyadic16.drop
+#print axioms EpsNets3D.Transversals.Dyadic16.first_size
+#print axioms EpsNets3D.Transversals.Dyadic16.other_size
+#print axioms EpsNets3D.Transversals.Dyadic16.square_size
+#print axioms EpsNets3D.Transversals.Dyadic16.mark_iff
+#print axioms EpsNets3D.Transversals.Dyadic16.start_even
+#print axioms EpsNets3D.Transversals.Dyadic16.available
+#print axioms EpsNets3D.Transversals.Dyadic16.misses
+#print axioms EpsNets3D.Transversals.Dyadic16.at_level
+
+-- 模块 · Dyadic16/Heavy
+#print axioms EpsNets3D.Transversals.Dyadic16.rich
+#print axioms EpsNets3D.Transversals.Dyadic16.possible
+#print axioms EpsNets3D.Transversals.Dyadic16.budget
+#print axioms EpsNets3D.Transversals.Dyadic16.many
+#print axioms EpsNets3D.Transversals.Dyadic16.rows
+#print axioms EpsNets3D.Transversals.Dyadic16.positive
+#print axioms EpsNets3D.Transversals.Dyadic16.escape
+#print axioms EpsNets3D.Transversals.Dyadic16.exists_query
+#print axioms EpsNets3D.Transversals.Dyadic16.lower
+
+-- 模块 · Dyadic16/Score
+#print axioms EpsNets3D.Transversals.Dyadic16.digit_le
+#print axioms EpsNets3D.Transversals.Dyadic16.same
+#print axioms EpsNets3D.Transversals.Dyadic16.away
+#print axioms EpsNets3D.Transversals.Dyadic16.score_sign
+
+-- 模块 · Dyadic16/Features
+#print axioms EpsNets3D.Transversals.Dyadic16.eval
+#print axioms EpsNets3D.Transversals.Dyadic16.u_inj
+#print axioms EpsNets3D.Transversals.Dyadic16.v_inj
+#print axioms EpsNets3D.Transversals.Dyadic16.icoeff
+#print axioms EpsNets3D.Transversals.Dyadic16.io
+#print axioms EpsNets3D.Transversals.Dyadic16.iu
+#print axioms EpsNets3D.Transversals.Dyadic16.iv
+
+-- 模块 · Dyadic16/Matrix
+#print axioms EpsNets3D.Transversals.Dyadic16.low
+#print axioms EpsNets3D.Transversals.Dyadic16.dimension
+#print axioms EpsNets3D.Transversals.Dyadic16.elem
+#print axioms EpsNets3D.Transversals.Dyadic16.digits
+#print axioms EpsNets3D.Transversals.Dyadic16.amount
+#print axioms EpsNets3D.Transversals.Dyadic16.coeff_size
+#print axioms EpsNets3D.Transversals.Dyadic16.offset_size
+#print axioms EpsNets3D.Transversals.Dyadic16.u_size
+#print axioms EpsNets3D.Transversals.Dyadic16.v_size
+
+-- 模块 · Dyadic16/Bound
+#print axioms EpsNets3D.Transversals.Dyadic16.quadratic
+#print axioms EpsNets3D.Transversals.Dyadic16.rows_le
+#print axioms EpsNets3D.Transversals.Dyadic16.query_count
+#print axioms EpsNets3D.Transversals.Dyadic16.count_core
+#print axioms EpsNets3D.Transversals.Dyadic16.sign_dimension
+#print axioms EpsNets3D.Transversals.Dyadic16.source
+
+-- 模块 · Dyadic16/Graphs
+#print axioms EpsNets3D.Transversals.Dyadic16.size
+#print axioms EpsNets3D.Transversals.Dyadic16.room
+#print axioms EpsNets3D.Transversals.Dyadic16.both
+
+#check EpsNets3D.Transversals.Dyadic16.score_sign
+#check EpsNets3D.Transversals.Dyadic16.source
+#check EpsNets3D.Transversals.Dyadic16.count_core
+#check EpsNets3D.Transversals.Dyadic16.both
+
+-- 模块 · Oct16/Direction
+#print axioms EpsNets3D.Transversals.Oct16.integer_table
+#print axioms EpsNets3D.Transversals.Oct16.plane_dot
+#print axioms EpsNets3D.Transversals.Oct16.gram_value
+#print axioms EpsNets3D.Transversals.Oct16.gram_self
+#print axioms EpsNets3D.Transversals.Oct16.gram_diff
+#print axioms EpsNets3D.Transversals.Oct16.rot_self
+#print axioms EpsNets3D.Transversals.Oct16.ortho
+#print axioms EpsNets3D.Transversals.Oct16.norm_dir
+#print axioms EpsNets3D.Transversals.Oct16.reading
+#print axioms EpsNets3D.Transversals.Oct16.square
+
+-- 模块 · Oct16/Tilt
+#print axioms EpsNets3D.Transversals.Oct16.lookup
+#print axioms EpsNets3D.Transversals.Oct16.ratio_pos
+#print axioms EpsNets3D.Transversals.Oct16.tilt_pos
+#print axioms EpsNets3D.Transversals.Oct16.mean_pos
+#print axioms EpsNets3D.Transversals.Oct16.base_bounds
+#print axioms EpsNets3D.Transversals.Oct16.half_price
+#print axioms EpsNets3D.Transversals.Oct16.tiny_price
+#print axioms EpsNets3D.Transversals.Oct16.price
+#print axioms EpsNets3D.Transversals.Oct16.one_mean
+
+-- 模块 · Oct16/Charge
+#print axioms EpsNets3D.Transversals.Oct16.charge_nn
+#print axioms EpsNets3D.Transversals.Oct16.charge_one
+#print axioms EpsNets3D.Transversals.Oct16.charge_sum
+#print axioms EpsNets3D.Transversals.Oct16.uniform
+
+-- 模块 · Oct16/Data
+#print axioms EpsNets3D.Transversals.Oct16.row_count
+#print axioms EpsNets3D.Transversals.Oct16.limit_size
+#print axioms EpsNets3D.Transversals.Oct16.count_le
+#print axioms EpsNets3D.Transversals.Oct16.generated_cell
+#print axioms EpsNets3D.Transversals.Oct16.collected
+#print axioms EpsNets3D.Transversals.Oct16.skipped
+
+-- 模块 · Oct16/Count
+#print axioms EpsNets3D.Transversals.Oct16.mass_visit
+#print axioms EpsNets3D.Transversals.Oct16.paid_row
+#print axioms EpsNets3D.Transversals.Oct16.start_cost
+#print axioms EpsNets3D.Transversals.Oct16.spent
+#print axioms EpsNets3D.Transversals.Oct16.toll
+
+-- 模块 · Oct16/Purchase
+#print axioms EpsNets3D.Transversals.Oct16.tradeoff
+#print axioms EpsNets3D.Transversals.Oct16.combined
+#print axioms EpsNets3D.Transversals.Oct16.purchase
+#print axioms EpsNets3D.Transversals.Oct16.labels_only
+
+-- 模块 · Oct16/Account
+#print axioms EpsNets3D.Transversals.Oct16.valid
+
+-- 模块 · Oct16/Errors
+#print axioms EpsNets3D.Transversals.Oct16.tiny_pos
+#print axioms EpsNets3D.Transversals.Oct16.small_step
+#print axioms EpsNets3D.Transversals.Oct16.once
+#print axioms EpsNets3D.Transversals.Oct16.twice
+#print axioms EpsNets3D.Transversals.Oct16.near_two
+#print axioms EpsNets3D.Transversals.Oct16.close_product
+#print axioms EpsNets3D.Transversals.Oct16.close_dot
+#print axioms EpsNets3D.Transversals.Oct16.close_bent
+
+-- 模块 · Oct16/Scale
+#print axioms EpsNets3D.Transversals.Oct16.radix_one
+#print axioms EpsNets3D.Transversals.Oct16.radix_le
+#print axioms EpsNets3D.Transversals.Oct16.big_enough
+#print axioms EpsNets3D.Transversals.Oct16.digit_abs
+#print axioms EpsNets3D.Transversals.Oct16.digit_unique
+#print axioms EpsNets3D.Transversals.Oct16.height_one
+#print axioms EpsNets3D.Transversals.Oct16.height_pos
+#print axioms EpsNets3D.Transversals.Oct16.height_le
+#print axioms EpsNets3D.Transversals.Oct16.factor_pos
+#print axioms EpsNets3D.Transversals.Oct16.factor_le
+#print axioms EpsNets3D.Transversals.Oct16.factor_eq
+#print axioms EpsNets3D.Transversals.Oct16.factor_unique
+
+-- 模块 · Oct16/Gain
+#print axioms EpsNets3D.Transversals.Oct16.range_score
+#print axioms EpsNets3D.Transversals.Oct16.gain_test
+#print axioms EpsNets3D.Transversals.Oct16.fourth_error
+#print axioms EpsNets3D.Transversals.Oct16.different_bent
+#print axioms EpsNets3D.Transversals.Oct16.recover
+
+-- 模块 · Oct16/Sites
+#print axioms EpsNets3D.Transversals.Oct16.dimension
+#print axioms EpsNets3D.Transversals.Oct16.short_dim
+#print axioms EpsNets3D.Transversals.Oct16.pole_size
+#print axioms EpsNets3D.Transversals.Oct16.direct_size
+#print axioms EpsNets3D.Transversals.Oct16.pole_dot
+#print axioms EpsNets3D.Transversals.Oct16.direct_dot
+#print axioms EpsNets3D.Transversals.Oct16.direct_self
+#print axioms EpsNets3D.Transversals.Oct16.near_head
+#print axioms EpsNets3D.Transversals.Oct16.near_label
+#print axioms EpsNets3D.Transversals.Oct16.near_ask
+
+-- 模块 · Oct16/Cross
+#print axioms EpsNets3D.Transversals.Oct16.labels_close
+#print axioms EpsNets3D.Transversals.Oct16.columns_close
+#print axioms EpsNets3D.Transversals.Oct16.columns_self
+#print axioms EpsNets3D.Transversals.Oct16.between
+#print axioms EpsNets3D.Transversals.Oct16.first_neg
+#print axioms EpsNets3D.Transversals.Oct16.bent_ne
+#print axioms EpsNets3D.Transversals.Oct16.identify
+
+-- 模块 · Oct16/Signs
+#print axioms EpsNets3D.Transversals.Oct16.expanded
+#print axioms EpsNets3D.Transversals.Oct16.matched
+#print axioms EpsNets3D.Transversals.Oct16.split_terms
+#print axioms EpsNets3D.Transversals.Oct16.sign
+
+-- 模块 · Oct16/Comparisons
+#print axioms EpsNets3D.Transversals.Oct16.large
+#print axioms EpsNets3D.Transversals.Oct16.label_ok
+#print axioms EpsNets3D.Transversals.Oct16.collects
+#print axioms EpsNets3D.Transversals.Oct16.reverse
+#print axioms EpsNets3D.Transversals.Oct16.related
+#print axioms EpsNets3D.Transversals.Oct16.yes
+#print axioms EpsNets3D.Transversals.Oct16.no
+
+-- 模块 · Oct16/Distinct
+#print axioms EpsNets3D.Transversals.Oct16.separated
+#print axioms EpsNets3D.Transversals.Oct16.first_pos
+#print axioms EpsNets3D.Transversals.Oct16.apart
+#print axioms EpsNets3D.Transversals.Oct16.inj
+
+-- 模块 · Oct16/Denominators
+#print axioms EpsNets3D.Transversals.Oct16.whole_head
+#print axioms EpsNets3D.Transversals.Oct16.whole_tail
+#print axioms EpsNets3D.Transversals.Oct16.whole_ask
+#print axioms EpsNets3D.Transversals.Oct16.whole_common
+#print axioms EpsNets3D.Transversals.Oct16.integral_radix
+#print axioms EpsNets3D.Transversals.Oct16.integral_big
+#print axioms EpsNets3D.Transversals.Oct16.integral_digit
+
+-- 模块 · Oct16/Integral
+#print axioms EpsNets3D.Transversals.Oct16.scalar
+#print axioms EpsNets3D.Transversals.Oct16.integral
+#print axioms EpsNets3D.Transversals.Oct16.small_vector
+#print axioms EpsNets3D.Transversals.Oct16.bound
+#print axioms EpsNets3D.Transversals.Oct16.separate
+#print axioms EpsNets3D.Transversals.Oct16.signed
+
+-- 模块 · Oct16/Finite
+#print axioms EpsNets3D.Transversals.Oct16.extract
+#print axioms EpsNets3D.Transversals.Oct16.finite
+#print axioms EpsNets3D.Transversals.Oct16.graphs
+
+#check EpsNets3D.Transversals.Oct16.base_bounds
+#check EpsNets3D.Transversals.Oct16.tradeoff
+#check EpsNets3D.Transversals.Oct16.finite
+#check EpsNets3D.Transversals.Oct16.graphs
+
+-- 模块 · Bernoulli16/Coins
+#print axioms EpsNets3D.Transversals.Bernoulli16.law
+#print axioms EpsNets3D.Transversals.Bernoulli16.product
+#print axioms EpsNets3D.Transversals.Bernoulli16.bit_selected
+#print axioms EpsNets3D.Transversals.Bernoulli16.obs
+#print axioms EpsNets3D.Transversals.Bernoulli16.moment
+#print axioms EpsNets3D.Transversals.Bernoulli16.first
+#print axioms EpsNets3D.Transversals.Bernoulli16.total
+#print axioms EpsNets3D.Transversals.Bernoulli16.linear
+#print axioms EpsNets3D.Transversals.Bernoulli16.sure
+
+-- 模块 · Bernoulli16/Expansion
+#print axioms EpsNets3D.Transversals.Bernoulli16.bit_product
+#print axioms EpsNets3D.Transversals.Bernoulli16.centered_monomial
+#print axioms EpsNets3D.Transversals.Bernoulli16.expand
+#print axioms EpsNets3D.Transversals.Bernoulli16.factors
+#print axioms EpsNets3D.Transversals.Bernoulli16.inner
+#print axioms EpsNets3D.Transversals.Bernoulli16.orthogonal
+
+-- 模块 · Bernoulli16/Blocks
+#print axioms EpsNets3D.Transversals.Bernoulli16.restricted
+#print axioms EpsNets3D.Transversals.Bernoulli16.diagonal
+#print axioms EpsNets3D.Transversals.Bernoulli16.part_pos
+#print axioms EpsNets3D.Transversals.Bernoulli16.pair_expand
+#print axioms EpsNets3D.Transversals.Bernoulli16.norm
+#print axioms EpsNets3D.Transversals.Bernoulli16.block
+
+-- 模块 · Bernoulli16/Energy
+#print axioms EpsNets3D.Transversals.Bernoulli16.split
+#print axioms EpsNets3D.Transversals.Bernoulli16.affine
+#print axioms EpsNets3D.Transversals.Bernoulli16.variable_bound
+#print axioms EpsNets3D.Transversals.Bernoulli16.bounded_total
+
+-- 模块 · Bernoulli16/SoS
+#print axioms EpsNets3D.Transversals.Bernoulli16.energy_total
+#print axioms EpsNets3D.Transversals.Bernoulli16.satisfied
+#print axioms EpsNets3D.Transversals.Bernoulli16.localizing
+#print axioms EpsNets3D.Transversals.Bernoulli16.real_state
+#print axioms EpsNets3D.Transversals.Bernoulli16.raised
+#print axioms EpsNets3D.Transversals.Bernoulli16.raised_cost
+#print axioms EpsNets3D.Transversals.Bernoulli16.sos
+
+-- 模块 · Bernoulli16/Condition
+#print axioms EpsNets3D.Transversals.Bernoulli16.cyl_nn
+#print axioms EpsNets3D.Transversals.Bernoulli16.sample_cyl
+#print axioms EpsNets3D.Transversals.Bernoulli16.independent
+#print axioms EpsNets3D.Transversals.Bernoulli16.free_mass
+#print axioms EpsNets3D.Transversals.Bernoulli16.conditioning
+#print axioms EpsNets3D.Transversals.Bernoulli16.safe_sa
+#print axioms EpsNets3D.Transversals.Bernoulli16.sa
+
+-- 模块 · Bernoulli16/Projection
+#print axioms EpsNets3D.Transversals.Bernoulli16.positive
+#print axioms EpsNets3D.Transversals.Bernoulli16.second
+#print axioms EpsNets3D.Transversals.Bernoulli16.cyl_empty
+#print axioms EpsNets3D.Transversals.Bernoulli16.cyl_in
+#print axioms EpsNets3D.Transversals.Bernoulli16.cyl_out
+#print axioms EpsNets3D.Transversals.Bernoulli16.projected
+#print axioms EpsNets3D.Transversals.Bernoulli16.matrix
+#print axioms EpsNets3D.Transversals.Bernoulli16.sdp_upper
+
+-- 模块 · Bernoulli16/Rows
+#print axioms EpsNets3D.Transversals.Bernoulli16.restricted_sum
+#print axioms EpsNets3D.Transversals.Bernoulli16.constant_cost
+#print axioms EpsNets3D.Transversals.Bernoulli16.remaining
+#print axioms EpsNets3D.Transversals.Bernoulli16.thick_sa
+#print axioms EpsNets3D.Transversals.Bernoulli16.thick_sos
+
+-- 模块 · Bernoulli16/Values
+#print axioms EpsNets3D.Transversals.Bernoulli16.visible
+#print axioms EpsNets3D.Transversals.Bernoulli16.SA.feasible
+#print axioms EpsNets3D.Transversals.Bernoulli16.SA.lp
+#print axioms EpsNets3D.Transversals.Bernoulli16.original
+#print axioms EpsNets3D.Transversals.Bernoulli16.sa_values
+#print axioms EpsNets3D.Transversals.Bernoulli16.sos_values
+#print axioms EpsNets3D.Transversals.Bernoulli16.sdp_values
+#print axioms EpsNets3D.Transversals.Bernoulli16.comparison
+#print axioms EpsNets3D.Transversals.Bernoulli16.gaps
+
+-- 模块 · Bernoulli16/Instance
+#print axioms EpsNets3D.Transversals.Bernoulli16.copied
+#print axioms EpsNets3D.Transversals.Bernoulli16.quota_le
+#print axioms EpsNets3D.Transversals.Bernoulli16.copied_rows
+#print axioms EpsNets3D.Transversals.Bernoulli16.row_witnesses
+
+-- 模块 · Bernoulli16/Navigation
+#print axioms EpsNets3D.Transversals.Bernoulli16.navigation
+#print axioms EpsNets3D.Transversals.Bernoulli16.sandwich
+#print axioms EpsNets3D.Transversals.Bernoulli16.joint
+
+#check EpsNets3D.Transversals.Bernoulli16.energy_total
+#check EpsNets3D.Transversals.Bernoulli16.sos
+#check EpsNets3D.Transversals.Bernoulli16.thick_sos
+#check EpsNets3D.Transversals.Bernoulli16.thick_sa
+#check EpsNets3D.Transversals.Bernoulli16.projected
+#check EpsNets3D.Transversals.Bernoulli16.gaps
+#check EpsNets3D.Transversals.Bernoulli16.row_witnesses
+#check EpsNets3D.Transversals.Bernoulli16.navigation
+#check EpsNets3D.Transversals.Bernoulli16.joint
+
+-- 模块 · Result16/Estimates
+#print axioms EpsNets3D.Transversals.Navigation16.log_floor
+#print axioms EpsNets3D.Transversals.Navigation16.correction
+#print axioms EpsNets3D.Transversals.Navigation16.explicit_upper
+#print axioms EpsNets3D.Transversals.Navigation16.binary_bound
+#print axioms EpsNets3D.Transversals.Navigation16.binary_size
+
+-- 模块 · Result16/Corollaries
+#print axioms EpsNets3D.Transversals.Navigation16.binary_consequences
+#print axioms EpsNets3D.Transversals.Navigation16.relative
+#print axioms EpsNets3D.Transversals.Navigation16.growth_liminf
+#print axioms EpsNets3D.Transversals.Navigation16.numeric_liminf
+
+-- 模块 · Precision16/Digits
+#print axioms EpsNets3D.Transversals.Precision16.remainder
+#print axioms EpsNets3D.Transversals.Precision16.same_digit
+#print axioms EpsNets3D.Transversals.Precision16.near
+#print axioms EpsNets3D.Transversals.Precision16.distinct
+#print axioms EpsNets3D.Transversals.Precision16.residual
+#print axioms EpsNets3D.Transversals.Precision16.height
+#print axioms EpsNets3D.Transversals.Precision16.tags
+
+-- 模块 · Precision16/Preserve
+#print axioms EpsNets3D.Transversals.Precision16.deviation
+#print axioms EpsNets3D.Transversals.Precision16.preserved
+#print axioms EpsNets3D.Transversals.Precision16.distributed
+
+-- 模块 · Precision16/Core
+#print axioms EpsNets3D.Transversals.Precision16.Core.mono
+#print axioms EpsNets3D.Transversals.Precision16.padded
+#print axioms EpsNets3D.Transversals.Precision16.pad_bound
+#print axioms EpsNets3D.Transversals.Precision16.pack
+#print axioms EpsNets3D.Transversals.Precision16.core
+
+-- 模块 · Precision16/Bounds
+#print axioms EpsNets3D.Transversals.Precision16.cap_big
+#print axioms EpsNets3D.Transversals.Precision16.above
+#print axioms EpsNets3D.Transversals.Precision16.enough
+#print axioms EpsNets3D.Transversals.Precision16.huge
+#print axioms EpsNets3D.Transversals.Precision16.large
+#print axioms EpsNets3D.Transversals.Precision16.logarithm
+#print axioms EpsNets3D.Transversals.Precision16.at_cap
+
+-- 模块 · Precision16/Scale
+#print axioms EpsNets3D.Transversals.Precision16.scale_bound
+#print axioms EpsNets3D.Transversals.Precision16.sized
+
+-- 模块 · Precision16/Assemble
+#print axioms EpsNets3D.Transversals.Precision16.build
+
+-- 模块 · Precision16/Linear
+#print axioms EpsNets3D.Transversals.Precision16.linear
+#print axioms EpsNets3D.Transversals.Precision16.bits
+
+#check EpsNets3D.Transversals.Navigation16.explicit_upper
+#check EpsNets3D.Transversals.Navigation16.binary_consequences
+#check EpsNets3D.Transversals.Navigation16.growth_liminf
+#check EpsNets3D.Transversals.Navigation16.numeric_liminf
+#check EpsNets3D.Transversals.Precision16.distributed
+#check EpsNets3D.Transversals.Precision16.linear
+#check EpsNets3D.Transversals.Precision16.bits
+
+-- 模块 · Sphere16/Caps
+#print axioms EpsNets3D.Transversals.Sphere16.Strict.spherical
+#print axioms EpsNets3D.Transversals.Sphere16.maximal
+#print axioms EpsNets3D.Transversals.Sphere16.radius_pos
+#print axioms EpsNets3D.Transversals.Sphere16.radius_sq
+#print axioms EpsNets3D.Transversals.Sphere16.centered
+
+-- 模块 · Sphere16/Volume
+#print axioms EpsNets3D.Transversals.Sphere16.cover
+#print axioms EpsNets3D.Transversals.Sphere16.count
+#print axioms EpsNets3D.Transversals.Sphere16.strict_code
+#print axioms EpsNets3D.Transversals.Sphere16.kissing_lower
+
+-- 模块 · Sphere16/Integer
+#print axioms EpsNets3D.Transversals.Sphere16.stretch
+#print axioms EpsNets3D.Transversals.Sphere16.strict_integral
+
+-- 模块 · Sphere16/Transfer
+#print axioms EpsNets3D.Transversals.Sphere16.directions
+#print axioms EpsNets3D.Transversals.Sphere16.spherical
+#print axioms EpsNets3D.Transversals.Sphere16.capacity
+
+-- 模块 · Sphere16/Rate
+#print axioms EpsNets3D.Transversals.Sphere16.rate_eq
+#print axioms EpsNets3D.Transversals.Sphere16.rate_upper
+#print axioms EpsNets3D.Transversals.Sphere16.rate_lower
+#print axioms EpsNets3D.Transversals.Sphere16.near
+#print axioms EpsNets3D.Transversals.Sphere16.lower
+#print axioms EpsNets3D.Transversals.Sphere16.upper
+#print axioms EpsNets3D.Transversals.Sphere16.comparison
+
+-- 模块 · Sphere16/Octal
+#print axioms EpsNets3D.Transversals.Sphere16.octal_gain
+#print axioms EpsNets3D.Transversals.Sphere16.joint_octal
+
+-- 模块 · Column16/Table
+#print axioms EpsNets3D.Transversals.Column16.rows
+#print axioms EpsNets3D.Transversals.Column16.positive
+#print axioms EpsNets3D.Transversals.Column16.escape
+#print axioms EpsNets3D.Transversals.Column16.exists_query
+#print axioms EpsNets3D.Transversals.Column16.lower
+
+-- 模块 · Column16/Features
+#print axioms EpsNets3D.Transversals.Column16.eval
+#print axioms EpsNets3D.Transversals.Column16.row_inj
+#print axioms EpsNets3D.Transversals.Column16.col_inj
+
+-- 模块 · Column16/Matrix
+#print axioms EpsNets3D.Transversals.Column16.rc
+#print axioms EpsNets3D.Transversals.Column16.cc
+#print axioms EpsNets3D.Transversals.Column16.dimension
+
+-- 模块 · Column16/Finite
+#print axioms EpsNets3D.Transversals.Column16.finite
+
+#check EpsNets3D.Transversals.Sphere16.strict_code
+#check EpsNets3D.Transversals.Sphere16.kissing_lower
+#check EpsNets3D.Transversals.Sphere16.spherical
+#check EpsNets3D.Transversals.Sphere16.lower
+#check EpsNets3D.Transversals.Sphere16.comparison
+#check EpsNets3D.Transversals.Sphere16.joint_octal
+#check EpsNets3D.Transversals.Column16.eval
+#check EpsNets3D.Transversals.Column16.finite
+
+-- 模块 · Budget16/Source
+#print axioms EpsNets3D.Transversals.Budget16.mapped
+#print axioms EpsNets3D.Transversals.Budget16.identical
+#print axioms EpsNets3D.Transversals.Budget16.bijective
+#print axioms EpsNets3D.Transversals.Budget16.insert_source
+
+-- 模块 · Budget16/Lower
+#print axioms EpsNets3D.Transversals.Budget16.bounded
+#print axioms EpsNets3D.Transversals.Budget16.member
+#print axioms EpsNets3D.Transversals.Budget16.small
+#print axioms EpsNets3D.Transversals.Budget16.dyadic
+#print axioms EpsNets3D.Transversals.Budget16.scale_low
+#print axioms EpsNets3D.Transversals.Budget16.lower
+
+-- 模块 · Budget16/Upper
+#print axioms EpsNets3D.Transversals.Budget16.scale_floor
+#print axioms EpsNets3D.Transversals.Budget16.estimate
+#print axioms EpsNets3D.Transversals.Budget16.upper
+#print axioms EpsNets3D.Transversals.Budget16.order
+
+-- 模块 · Budget16/Sampling
+#print axioms EpsNets3D.Transversals.Budget16.miss
+#print axioms EpsNets3D.Transversals.Budget16.samples
+
+-- 模块 · Budget16/Finite
+#print axioms EpsNets3D.Transversals.Budget16.sample_count
+#print axioms EpsNets3D.Transversals.Budget16.binary_size
+#print axioms EpsNets3D.Transversals.Budget16.dimension_bound
+#print axioms EpsNets3D.Transversals.Budget16.by_dimension
+#print axioms EpsNets3D.Transversals.Budget16.rounding
+
+-- 模块 · Budget16/Conclusions
+#print axioms EpsNets3D.Transversals.Budget16.explicit
+#print axioms EpsNets3D.Transversals.Budget16.prescribed
+#print axioms EpsNets3D.Transversals.Budget16.column
+#print axioms EpsNets3D.Transversals.Budget16.linear_bits
+
+#check EpsNets3D.Transversals.Budget16.insert_source
+#check EpsNets3D.Transversals.Budget16.order
+#check EpsNets3D.Transversals.Budget16.samples
+#check EpsNets3D.Transversals.Budget16.rounding
+#check EpsNets3D.Transversals.Budget16.prescribed
+#check EpsNets3D.Transversals.Budget16.column
+#check EpsNets3D.Transversals.Budget16.linear_bits
+
+-- 模块 · Budget16/Indexed
+#print axioms EpsNets3D.Transversals.Budget16.indexed
+#print axioms EpsNets3D.Transversals.Budget16.from_code
+
+#check EpsNets3D.Transversals.Budget16.indexed
+#check EpsNets3D.Transversals.Budget16.from_code

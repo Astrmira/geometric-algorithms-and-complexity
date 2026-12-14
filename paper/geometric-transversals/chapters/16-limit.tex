@@ -1,85 +1,277 @@
 \section{The common leading term}\label{sec:navlimit}
-Let $g_1(d,N,w)$ be the supremum of the ratio of integral to fractional cost at a specified source, on exactly $N$ sites including the source, with fractional optimum at most $w$. Write $g_\to,g_{\rm u}$ for the ratios of total costs on directed and undirected graphs, respectively. All distances in this section are Euclidean.
+Let $g_1(d,N,w)$ be the supremum of the ratio of integral to fractional cost at one specified source, on exactly $N$ sites including the source, with fractional optimum at most $w$. Let $g_\to(d,N)$ and $g_{\rm u}(d,N)$ be the corresponding suprema for the two total costs. All distances are Euclidean. An undirected edge is a single variable, even when it helps both endpoints.
 
 \begin{theorem}\label{thm:navlimit}
 As $\min(d,N,w)\to\infty$,
 \[
  g_1(d,N,w)\sim\min\{(d/2)\ln\kappa(d),(d/2)\ln w,\ln N\}.
 \]
-Omitting a size restriction deletes its term. As $\min(d,N)\to\infty$,
+If the site count is unrestricted, omit $\ln N$ and take the supremum over all $N\ge2$. If the budget is unrestricted, omit $(d/2)\ln w$. In either case only the remaining parameters need to tend to infinity. As $\min(d,N)\to\infty$,
 \[
  g_\to(d,N)\sim g_{\rm u}(d,N)\sim\min\{(d/2)\ln\kappa(d),\ln N\}.
 \]
-For any prescribed relative loss $\delta>0$, integer coordinates of $O_\delta(\log N)$ bits suffice for the lower bounds. No limiting exponent for the kissing number is assumed.
+For each relative loss $\delta>0$, the lower bounds hold for all parameters above a common threshold depending only on $\delta$. One set of $N$ distinct integer sites, with each coordinate of absolute value at most $N^{285}$, gives all three lower bounds with the single-source minimum on the right. Taking $w=\kappa(d)$ gives the two full-graph bounds and the unrestricted single-source bound on the same set. No limiting exponent for the kissing number is assumed.
 \end{theorem}
 
 \begin{proof}
-For one source use inversion, the greedy bound $W\le\kappa(d)$ for the fractional cost and the shallow estimate of Chapter~\ref{ch:shallow}. These give a ratio at most
-$(\floor{d/2}-1)\ln W+O(d(1+\ln\ln(4W)))$.
-Sum over sources in the directed case. In each model a variable covers at most $2N$ demands. Select variables independently with probabilities $\min(1,x_e\ln(2N))$ for fractional solution $x$. Each demand is missed with probability at most $1/(2N)$ and the number of demands is at most $2N\sum x_e$. Repair them separately for a ratio at most $\ln(2N)+1$.
+We first show how to share a random sample between endpoints. The lower bound uses a different kind of sharing. A family of point configurations will use the same labels many times, with an explicit bound on the number of times any one label can help. This permits the construction to use almost all the available coordinates for interval tests.
 
-\subsection{An edge is sampled once}
-For undirected edges let $F=\sum x_e$ and $w_v=\sum_{e\ni v}x_e$. Thus $\sum w_v=2F$. Put $\kappa=\kappa(d)$, $h=\floor{d/2}$ and
+\subsection{Sampling an edge once}
+At a single source translate the source to zero. The covering condition for $x$ to help $y$ is $2(x/\norm{x}^2)\cdot y>1$. The greedy argument of Section~\ref{G6} bounds the fractional cost $W$ by $\kappa(d)$. For $d\ge4$ the halfspace estimate in Section~\ref{G7} gives a ratio at most
 \[
- L=\ln(4\kappa),\qquad \gamma=1/L,\qquad
- B=(h-1)\ln\kappa+d\ln(2^{20}L^3).
+              (d/2)\ln W+80d(1+\ln\ln(4W))+8 .
 \]
-Sample $\ceil{FB/(1-\gamma)}$ edges with replacement from $x/F$. At a vertex of weight $w>\kappa$ simply repair by greedy. Otherwise the number $Z$ of incident draws is binomial with success probability $w/F$. Given $Z$, the incident draws are independent with law $x_e/w$. Extend their list by independent draws to length at least $m=\ceil{1024(d+1)wL^3}$. The first $m$ entries are independent of $Z$. By the double sample estimate in Chapter~\ref{ch:shallow}, the probability that some required trace has fewer than $\beta=(1-\gamma)m/w$ entries is at most
-\[
- 2(2em/(d+1))^{d+1}\exp(-\gamma^2m/(64w))
- \le 2\exp(-5(d+1)L).
-\]
-Use at most $\kappa$ repairs on failure. Otherwise condition on the unordered multiset of $m$ entries, labeling repeated occurrences separately. A trace of size at least $j\beta$ is missed with probability at most
-$\mathbb E(1-j\beta/m)^Z\le e^{-jB}$, since for $Z\ge m$ it cannot be missed. Sorting traces by size as in Chapter~\ref{ch:shallow}, the expected number to repair is at most
-\[
- (2^{18}L^3)^d w^h\sum_{j\ge1}(j+1)^{d-h}e^{-jB}
- \le 2^{1-d}w .
-\]
-Each distinct missed trace costs one incident edge. No independence across vertices is used. The total expected cost is at most $F(B/(1-\gamma)+O(1))$. Since $\ln\kappa=\Theta(d)$ this has the claimed first term.
+In all three models one variable covers at most $2N$ demands. For a fractional solution $x$ of cost $F$, choose variables independently with probabilities $\min(1,x_e\ln(2N))$. Each demand is missed with probability at most $1/(2N)$, and there are at most $2NF$ demands by summing their fractional constraints. Repair them separately. This gives the upper bound $\ln(2N)+1$.
 
-\subsection{A table with short coefficients}
-We require the dense estimate of Lemma~\ref{lem:switch} with coordinates of logarithmic length. Fix $\xi>0$ small, take $K,m,\beta$ there and a large constant $U$ divisible by the block length in the proof. Write $M=m^U$, $n=M^k$. Treat a digit string as $k$ words. For each word, at each fixed higher input and lower output address, install a fresh independent $U$-digit table. Count its labels separately. There are $nk$ labels. For every subset $S$ of them we can arrange
+For either full graph put $K=\kappa(d)$, $t=4K$. At a vertex $v$ let $w_v$ be the sum of the weights of variables that may be used from $v$. We have $w_v\ge1$ and $\sum_vw_v\le2F$. Call $v$ light if $w_v\le K$. We construct a random subset of edges with marginal probabilities $x_e/t$ and at most one usable edge at each light vertex. Insert the edges in any order. The probability that a previously inserted edge conflicts with the next one at a light endpoint is at most $2K/t$. When there is no conflict, insert the edge with conditional probability $x_e/(t\Pr[\text{no conflict}])$. This is at most one and gives the required marginal.
+
+Independently draw $m$ such subsets, using
 \[
- \sum_a F_S(a)\ge nkUK\left(2-\frac{1-|S|/(nk)}{\beta}-\xi\right).
+ L=\ln(4t),\quad \gamma=1/L,\quad m=\ceil{1024(d+1)tL^3},\quad
+ \beta_0=(1-\gamma)m/t.
 \]
-Indeed, pass the scores from one word to the next by position. A bad label may still follow itself without collecting anything. Thus every position transmits a score, and the block gains telescope. Averaging the good fractions counts every word's own labels. For fixed $S$ and starting scores the failure bound in the dense argument is $\exp(-cnUk)$ with $c>0$ independent of $U$. There are at most $2^{nk}(mUk+1)^n$ choices, since one can start at $-F_S(a)$. Choose $(\ln2)/U<c/2$ before increasing $k$.
+At each light vertex record the unique usable edge in a draw, or a null symbol. Map an edge to its inverted displacement and the null symbol to zero. For each target the record passes a strict halfspace test with probability at least $1/t$, by disjointness and the LP constraint. The relative sample estimate of Section~\ref{S14} bounds the probability of a trace of size below $\beta_0$ by $2\exp(-5(d+1)L)$. On this event one may buy a greedy cover at cost at most $K$, with expected charge at most one.
 
-For one word use the finite codes of Section~\ref{sec:intervalgeom}, with local inputs $X_a=8/w_a$ and outputs $Y_t$. Give a query the coordinates
-$x=\sum_i Q^i X_{a_i}$ and $y=\sum_i Q^{-i}Y_{t_i}$, $0\le i<k$. For the label $h$ in a subtable at word $i$ let $A,V$ be the encoded higher input and earlier output, respectively. Its test is
+Independently retain whole draws with probability
 \[
- (w_h Q^{-i}(x-A)-1)^2+(Q^i(y-V)-Y_{v(h)})^2<1 .
+ p=1-\exp(-(B+\ln t)/\beta_0),\qquad
+ B=(\floor{d/2}-1)\ln t+d\ln(2^{20}L^3).
 \]
-At a correct address the errors inside the squares are $O_M(1/Q)$. At the most significant mismatching input or earliest mismatching output the leading difference has magnitude $\Omega_M(Q)$ and all later terms together are smaller by a factor $O_M(1/Q)$. Local strictness and finiteness thus allow a fixed power of two $Q$. Normalize the $x^2$ coefficient first, encode a row index in low bits of the constant if necessary, and rescale by common powers of two. The resulting sign factorization has three shared coordinates $(1,x,x^2)$ and two private coordinates $(y,y^2)$ per table. Its entries are bounded by one, have $O_\xi(\ln n)$ bits and margin $n^{-O_\xi(1)}$. The private quadratic coefficient never vanishes.
-
-With $b$ tables sharing the input, retain queries receiving at least $A_0=(1-\xi)bKUk$ labels. Summing the estimate over the tables shows that every choice of at most $b\beta nk$ labels misses a retained query. Giving each label weight $1/A_0$ costs $n/((1-\xi)KU)$. The ratio exceeds
+Use the same retention decision at every vertex. On a successful first sample, a trace of size at least $j\beta_0$ is missed with probability at most $e^{-jB}/t$ for $j\ge1$. The shallow trace sum in Section~\ref{S14} therefore bounds the expected number of distinct missed traces by $2^{1-d}$. One edge repairs an entire trace, since at any position of that nonempty trace the recorded edge is unique. At a heavy vertex the greedy repair costs less than $w_v$. Total expected repair cost is at most $2\sum_v w_v\le4F$. The expected cost of retained edges is at most $mpF/t$. Thus the ratio is at most
 \[
-                 (1-\xi)b\ln n\,\frac{\ln K}{\ln m} .             \tag{L1}
+  \frac{B+\ln t}{1-\gamma}+4
+  \le \frac d2\ln t+80d(1+\ln\ln(4t))+8 .
 \]
-In particular the same short codes give the leading term for the dual of unrestricted axis-parallel ellipses, by taking one table and using the queries as stabbing points. To prescribe inverse mass $R$, use equally many copies of each label with $n\le (1-\xi)KUR$ maximal among powers of $M$. Here $\ln n=\ln R-O_\xi(1)$.
+In particular no independence between vertices is needed. Since $\kappa(d)\ge d$, the relative errors in these estimates go to zero uniformly in the indicated parameters.
 
-\subsection{Fitting both parameters}
-Put $T=\ln N$ and, with $1/\ln\infty=0$, set
+\subsection{A finite table with bounded coefficients}\label{sec:navwords}
+Fix $0<\xi\le1/100$. We use constants $M\ge2$, $h\ge1$, $0<\beta\le1$, $C\ge1$ and $0<\mu\le1$ depending only on $\xi$, with
 \[
- D=\min\{d,\ceil{\max(5\sqrt T,2T/\ln w)}\},\qquad
- a=\min\{\ln\kappa(D),\ln w,2T/D\}.
+              (1-\xi)\ln M\le h\beta\le\ln M.
 \]
-Then $D=o(T)$, $a\to\infty$ and $Da/2$ is the required minimum. For $D<d$ use monotonicity and $\ln\kappa(D)\ge (D-1)\ln(4/3)/2-O(1)$ to see that both minima equal $T$ for large $T$.
-
-When $a\ge D^{2/3}$, apply Sections~\ref{G34}--\ref{G37} to $\floor{e^a}$ directions before thinning. We obtain $L$ groups, $b=(D-6-t)/2$ components with $t=O(\sqrt D)$, and between $H$ and $H+q$ parts per block, where
+For every sufficiently large $k$ there is a table on $n=M^k$ inputs and $n$ outputs, with $nk$ labels. Write $E(x,y)$ for the labels collected at input $x$ and output $y$. For every set $S$ of purchased labels there is a choice $y(x)$ avoiding $S$ at every input, with
+\begin{equation}\label{eq:navprofit}
+  \sum_x |E(x,y(x))|\ \ge\ h\big((2-3\xi)nk-|S|/\beta\big).
+\end{equation}
+Membership of label $i$ is the positive sign of
 \[
- \ln L=a-O(\sqrt D\ln D),\quad \ln H=\Theta(\sqrt D\ln D),
- \quad q/H+H/L=o(1).
+       1/64-(a_iX_x+b_i)^2-(c_iY_y+d_i)^2 .
 \]
-Only the absorption of these losses and the comparison $H=o(L)$ require a lower bound on $a$. Take the largest power $n=M^k\le L/(HD^4)$, so $\ln n\sim a$. Put one table in each part. In the tangent construction replace the three common coefficients multiplied by $\eta^2$ by the three shared coefficients above, retaining the offset $-1$. Use the private pair in the tangent coordinates. The matching inner product after division by the scale is exactly $\eta^2$ times the table pairing. For different parts the error is $O(\eta^2+\eta D^6\sqrt D+\eta^2\sqrt D)=o(\zeta^2)$ with the scales of Section~\ref{G36}. Choose the precision parameter there to be a sufficiently large fixed power of $n$. The margins, separation and nonzero private quadratic coefficients justify the same integer rounding.
+The absolute value is at least $\mu$ on every tested pair. The coordinates and the four coefficients are bounded in absolute value by $C^k$, and $a_i,c_i$ are positive.
 
-The fractional cost $F_0$ is between $Hn/((1-\xi)KU)$ and $(H+q)n/((1-\xi)KU)$. Each group with no chosen query requires more than $b\beta nk$ chosen labels. A label serves at most $L/H+1$ groups. Counting over the remaining groups gives cost at least
+Here are the details allowing a fresh set of labels at each word. Use the dense construction in the proof of Lemma~\ref{lem:switch} with radix $m_0$, parameter $K_0$ and $\beta=\ln K_0/K_0$. Take a word of $U$ digits, where $U$ is a sufficiently large multiple of the fixed mixing block length. Set $M=m_0^U$ and $h=UK_0$. The choice of $K_0$ gives the two inequalities for $h\beta$. For fixed marks $S_0$ on a word and any nonnegative integer input scores, let $G$ be the sum of output scores minus the sum of input scores. A marked position can follow its own label and collect nothing. All output scores thus have a legal predecessor. The exponential estimate used for simultaneity there gives, for some $\eta>0$ independent of the multiple $U$,
 \[
- \min\{L,Hb\beta nk/(1+H/L)\}.
+       \mathbb E\exp\!\left(\eta\big[h((2-2\xi)M-|S_0|/\beta)-G\big]\right)\le1 .
 \]
-The second term is smaller by the choice of $n$. Consequently (L1) loses at most the factor $(1+H/L)(1+q/H)$. We have $F_0\to\infty$, $F_0\le w/2$ and a core of size $N_0\le(H+q)bnk+Ln^{b+1}$, with $\ln N_0\le T-\Omega(D^{3/2}\ln D)$.
+Indeed the loss allowances in the affine estimate and in the conditional mean estimate can be taken smaller than $\xi K_0$ per digit in total. On a fixed mixing block the gain measured with clipped score gaps is bounded and is a lower bound for the actual gain. The exponential moment estimate for its centered loss absorbs the remaining allowance for sufficiently small $\eta$. Multiplying conditional estimates over blocks leaves $\eta$ unchanged. Take $U$ large enough that $\eta\xi h\ge2$.
 
-When $a<D^{2/3}$ take the largest $n=M^k\le e^{a-10}$ and $b=\floor{(D-100(a+\ln D+1))/2}$. Copy every query in each of $bnk$ groups as in Section~\ref{G2}. The dimension needed is at most $2b+4+16\ceil{\log_4(bnk)}\le D-3$. The ratio (L1) is preserved, $F_0=n/((1-\xi)KU)\le w/2$ tends to infinity, and $N_0\le bnk(1+n^{b+1})$ gives $\ln N_0\le T-4D$.
+At position $i=0,\ldots,k-1$, install independent word tables at all addresses given by the unread higher inputs and the already written lower outputs. Pass the scores by position. The gains telescope, and summing the charges counts each of the $nk$ labels once. Conditional multiplication gives the preceding exponential estimate with $M$ replaced by $nk$ and $S_0$ by $S$. There are at most $2^{nk}(Mk+1)^n<\exp(2nk)$ tests of marks and initial scores in $[0,Mk]$ for large $k$. Hence one realization passes every test after a further loss $\xi hnk$. For each input $x$ take the initial score $Mk$ minus the largest number of labels attainable on a route avoiding $S$. The final scores are at most $Mk$, which proves~\eqref{eq:navprofit}.
 
-In either case reserve three orthogonal coordinates and put $s=N-N_0\ge 3^D N_0$ equal-norm integer sources there, scaling the integer core by $6s$ as in Section~\ref{G37}. Other sources cannot replace a core choice. A specified source pays fractional cost at most $F_0+27\le w$, and the whole graph at most $s(F_0+28)$, taking the maximum of opposite weights for an undirected edge. The integral lower bound is paid separately by every new source even for undirected edges. Now $b\sim D/2$, and $\ln K/\ln m$ can be made arbitrarily close to one. First fix the error and then let the size parameters grow. This also gives the asserted bit bound. For an absent size restriction choose that parameter sufficiently large in the construction.
+For a single word use the finite codes of Section~\ref{sec:intervalgeom}. In its notation the test
+\[
+              (w_z/w_x-1/8)^2+(T(y)-T(v(z)))^2<1/64
+\]
+has the required strict signs by the same exponent comparisons. The input coordinate is $1/w_x$ and the output coordinate is $T(y)$. The codes for these two coordinates are independent of the switch choices. There are finitely many choices for a word, so the input and output separations, the sign margins and the allowable perturbation radii have common positive lower bounds.
+
+Encode successive word coordinates as $X=\sum_i Q^i X_i$ and $Y=\sum_i Q^{-i}Y_i$ for a sufficiently large constant $Q$. At position $i$ subtract the encoded higher input and lower output prescribed by the address, and multiply the two differences by $Q^{-i}$ and $Q^i$, respectively. At a correct address the two errors are $O_\xi(1/Q)$. At an incorrect address the largest mismatching power in one coordinate dominates the sum of all smaller powers, yielding magnitude $\Omega_\xi(Q)$. This is outside every local ellipse. Substitution in the word test proves the asserted coefficient and margin bounds. In particular each test uses three common coordinates $(1,X,X^2)$ and one private pair $(Y,Y^2)$.
+
+\subsection{The effective dimension and the number of groups}
+Write $T=\ln N$ and $f(i)=\ln\min\{\kappa(i),w\}$. We may choose $D\le d$ and $a$ satisfying
+\begin{equation}\label{eq:navscale}
+ a\le f(D),\qquad Da/2=\min\{df(d)/2,T\},\qquad \min(D,a)\to\infty .
+\end{equation}
+To verify the last assertion with any required lower bounds $D_0,A>0$, fix an integer $M_0\ge\max\{D_0,2,e^{2A}\}$. Assume $d,w\ge M_0$ and $T\ge M_0A/2$. If $df(d)/2<T$, take $D=d$, $a=f(d)$. Otherwise take the first $D\ge M_0$ with $Df(D)/2\ge T$ and put $a=2T/D$. If $D>M_0$, the preceding dimension gives $a>(1-1/D)f(D-1)\ge A$. The case $D=M_0$ follows directly. Here $\kappa(i)\ge i$ by the coordinate vectors.
+
+We will use $c_0=\ln(32/25)$ and the elementary bounds
+\[
+                  c_0D/3\le\ln\kappa(D)\le D\ln3,\qquad D\ge6.
+\]
+For the lower bound consider a maximal set of sign vectors of length $2p$ in which distinct words agree in fewer than $3p/2$ positions. A fixed word excludes at most $25^p/8^p$ others, counting itself. Indeed, writing $A$ for the number of agreements, the sum of $4^A$ over all words is $5^{2p}$, with contribution at least $8^p$ from every excluded word. Thus we have at least $(32/25)^p$ words. Distinct words $v,v'$ satisfy $\Delta(v,v')=2v\cdot v'-\norm v^2\le-1$. Normalize and take $p=\floor{D/2}$ to prove the lower bound. The upper bound follows from disjoint balls of radius $1/2$.
+
+Fix an integer $r\ge2$ so large that $\xi r\ge1$ and
+$\ln(1+8r)\le\xi c_0r/12$. Set
+\[
+ z=\floor{D/(8r^2)}+1,\quad m=8rz,\quad B=(r-1)z,\quad
+ b=4rB,\quad p=\floor{D/(8r)} .
+\]
+There are $B$ coordinate blocks, each with $4r$ components of two coordinates each. We reserve two more coordinates per block. For $D\ge64r^3$,
+\[
+ D\le rm\le D+8r^2,\quad 2b=(r-1)m,\quad
+ (1-\xi)D/2\le b,\qquad 2p+B(8r+2)+8\le D .
+\]
+For the last inequality use $m\ge64r^2$, $8B\le m$ and $8p\le m$. The eight remaining coordinates will carry three shared features, two scalar coordinates for the integer construction and three coordinates for the sources.
+
+Choose $k=\floor{(1-2\xi)a/\ln M}$ and use the table above. Set $s=Dnk$. Once $a$ is large,
+\[
+   (1-3\xi)a\le\ln n\le(1-2\xi)a,\qquad
+   k\le4D,\qquad \ln s\le\ln n+3\ln D.
+\]
+We construct $Hs$ groups. Each group has a vector of coordinates, consisting of a center in each block and at most $2p$ additional coordinates. Write the vector as $v_g$. In each block there are $J$ numbered parts, each with its own center. A group uses one part per block. Different parts may have the same center. We require
+\begin{equation}\label{eq:navreuse}
+\begin{gathered}
+ \Delta(v_g,v_{g'})\le-1\quad(g\ne g'),\qquad
+ \text{each part is used by at most }s\text{ groups},\\
+ H\le J\le(1+\xi)H,\quad \ln J\le\xi a,\quad \ln J+6\ln D\le D.
+\end{gathered}
+\end{equation}
+
+\lead{Small $a$} If $a\le c_0D/(32r)$, take $H=J=1$, all block centers zero, and use the sign vectors of length $2p$ in the additional coordinates. There are enough words since $\ln s\le c_0p$ for sufficiently large $D$.
+
+\lead{Large $a$} If $a>c_0D/(32r)$, put
+\[
+ q=(2D^{150}+1)^{8r},\qquad H=Dq,\qquad J=(D+1)q .
+\]
+All the numerical conditions in~\eqref{eq:navreuse} follow since $\ln J=O_r(\ln D)$. Moreover $\ln(Hs)\le(1-\xi)a$. Take a kissing configuration of size $\kappa(D)$, pad by zeros and split the coordinates into $r$ groups of length $m$. Each unit vector has squared norm at least $1/r$ on some group. Keep a common choice, at a loss of at most a factor $r$.
+
+Within the unit ball of this group, choose a maximal subset of the projections at mutual distances at least $1/(4r)$. Balls of radius $1/(8r)$ give at most $(1+8r)^m$ centers. Assign each projection to a center at distance less than $1/(4r)$ and keep the largest class. It contains at least $Hs$ vectors since
+\[
+ \ln r+m\ln(1+8r)\le \xi c_0D/3\le \xi\ln\kappa(D).
+\]
+For any two distinct retained vectors, the deleted projections $u,u'$ satisfy
+$\Delta(u,u')=\norm{u'}^2-\norm{u-u'}^2\ge3/(4r)$.
+Before deletion the directed margin was nonpositive. After deletion the remaining coordinates therefore have margin at most $-3/(4r)$ in both directions.
+
+Retain $Hs$ vectors, multiply the remaining $2b$ coordinates by $D^{150}$ and round down. The error in a directed margin is at most $D(6D^{150}+3)$, so the new margin is at most $-1$. The coordinates have absolute value at most $D^{150}$. Each block now has at most $q$ centers. Split occurrences of each center into parts of at most $s$ groups, using at most $Hs/s+q=J$ parts in all per block. Pad with unused parts of center zero. This proves~\eqref{eq:navreuse}.
+
+\subsection{Counting the cost of a cover}
+Install one copy of the table in each component of each part. This uses $bJnk$ label sites. A query in group $g$ uses the active table in each component, with a common input and $b$ independently chosen outputs. Keep a query as a site when it collects at least
+\[
+                              A_0=(1-3\xi)bhk
+\]
+labels. We require all labels to cover one another, each label to cover just the queries collecting it, and each query to cover no query in a different group. We impose no further requirements on query sites.
+
+Giving each label weight $1/A_0$ is feasible at the origin and costs
+\[
+              F_0=\frac{Jn}{h(1-3\xi)} .
+\]
+Here $A_0,F_0\ge1$ for large $a$. If a cover uses no query in a group, it must buy at least $P=b\beta nk$ labels active there. Indeed, applying~\eqref{eq:navprofit} in each active table with the selected labels marked shows that any smaller purchase admits a common input at which the sum of the avoiding scores exceeds $A_0$. The corresponding retained query has no covering site. A bought label is active in at most $s$ groups. A bought query can exempt one group from this charge, and $P\le s$. Summing over the $Hs$ groups gives integral cost at least $HP$.
+
+The number $N_0$ of core sites satisfies
+\[
+     N_0\le bJnk+Hs\,n^{b+1}\le2Js\,n^{b+1}.
+\]
+In particular $N_0(3^D+1)<N$ for large parameters. Indeed,
+\[
+\begin{aligned}
+ \ln\big(4Js\,n^{b+1}3^D\big)
+ &\le D+(b+2)\ln n+D\ln3\\
+ &\le D+(D/2+2)(1-2\xi)a+D\ln3 < Da/2\le T,
+\end{aligned}
+\]
+using $\ln J+6\ln D\le D$, $a\le D\ln3$ and $\xi a\ge100$.
+
+\subsection{Integer coordinates for the core}
+Write the table score as $f\cdot (1,X,X^2)+e\cdot(Y,Y^2)$, where $f$ and $e$ depend on the label. The following construction uses real scores until a single rounding step at the end. Set $Z=N$, $R=Z^{20}$. Since $D,a$ are sufficiently large in terms of $\xi$, we have
+\[
+            C^k\le Z,\qquad Z\mu\ge1,\qquad D^{150}\le Z,\qquad J\le Z.
+\]
+For instance, $k\le2a$ and $Da/2\le\ln N$ give the first inequality when $D\ge4\ln C$.
+
+A query has shared coordinates $(1,X,X^2)$. Multiply its additional direction coordinates, if any, by $R$. In a block with center $g$ and part number $j\in\{0,\ldots,J-1\}$, let $v$ be the concatenation of its private pairs $(Y,Y^2)$. Use the block
+\[
+                  \big(Rg+v,\ j,\ \norm g^2+j^2+2g\cdot v/R\big).
+\]
+Call the resulting vector $Q$. For a label in this block at center $c$, part $i$, put $u=Ze$ in the appropriate pair and zero in all the other pairs of the block. The label vector $P_0$ has block
+\[
+                 \big(2Rc+u,\ 2R^2i,\ -R^2\big)
+\]
+and zero entries in the other blocks and in the additional direction coordinates. Its shared coordinates are $Zf+(\omega,0,0)$ with
+$\omega=-R^2(\norm c^2+i^2)-R\,u\cdot c$.
+On expanding the inner product we get
+\begin{equation}\label{eq:navblock}
+\begin{aligned}
+ P_0\cdot Q={}&Z f\cdot(1,X,X^2)+u\cdot v\\
+ &-R^2\big(\norm{c-g}^2+(i-j)^2\big)
+    +R\big(2(c-g)\cdot v+u\cdot(g-c)\big).
+\end{aligned}
+\end{equation}
+When the part numbers agree, the centers agree, and we obtain $Z$ times the table score. Otherwise the negative term is at most $-Z^{40}$. The remaining terms together have absolute value at most $Z^{30}$, since the dimension is at most $Z$, the center coordinates are bounded by $Z$, and the entries of $u,v$ by $Z^5,Z^2$, respectively. Thus the inner product has the required sign with absolute value at least one.
+
+Use one more coordinate and take the sites
+\[
+                          (P_0,Z^{50}),\qquad (Z^{110}Q,0).
+\]
+The entries of $P_0$ are bounded by $Z^{46}$. The new common coordinate therefore makes the margin between labels positive. The label-to-query margin has the sign of~\eqref{eq:navblock}, since $2Z^{110}$ dominates $\norm{P_0}^2+Z^{100}$. For two distinct groups write $Q=R\widetilde v_g+u_g$, inserting zeros into the direction vector in the shared and correction coordinates. The entries of $u_g$ are bounded by $Z^6$. The leading term in $\Delta(Q,Q')$ is at most $-Z^{40}$ by~\eqref{eq:navreuse}, and the other terms have total absolute value at most $Z^{32}$. All required comparisons have absolute margin at least one.
+
+The entries so far are bounded by $Z^{132}$. Multiply by $Z^{150}$, round each entry down and append a distinct integer in $[1,N_0]$ to each site. In the directed margin the total error relative to the original value times $Z^{300}$ is at most
+\[
+                    Z(6Z^{282}+3)+3Z^2\le Z^{288}.
+\]
+This proves the required comparisons with integer margins of absolute value at least one and coordinates of absolute value at most $Z^{283}$. The appended coordinate makes all sites distinct, including copies with the same table entries.
+
+\subsection{Exactly \texorpdfstring{$N$}{N} sites}
+There remain $S=N-N_0$ sites. Multiply the integer core by $6S$. Put the new sites in three orthogonal coordinates, using distinct points of $\{1,\ldots,3S\}^3$ with the same squared norm $\rho^2$. Such a choice exists because there are $27S^3$ points and at most $27S^2$ possible squared norms. From any new source a core point $i$ helps a core target $j$ exactly when
+\[
+                    (6S)^2\Delta(i,j)+\rho^2>0 .
+\]
+Here $\Delta$ refers to the unscaled integer core. The prescribed signs persist since $\rho^2<(6S)^2$. Every other new site is tied with the source on every core target. Consequently the lower bound $HP$ is paid separately at each new source, even for undirected edges. An edge from a new source to the core has only one new endpoint.
+
+The other new targets can be served at cost $\kappa(3)$ at each new source. Each core source costs at most $\kappa(D')\le3^D$ for all its demands, where $D'\le D$ is the dimension before padding. Since $N_0 3^D<S$, a fractional cover of the full graph costs at most $S(F_0+f_0)$ with $f_0=\kappa(3)+1$. For an undirected edge sum its two orientation weights and cap at one. This preserves feasibility. The single-source fractional cost at a new site is at most $F_0+f_0$.
+
+In both regimes $\ln J\le\xi a$ and $f_0h\le\xi n$ for all sufficiently large $a$. Hence $F_0+f_0\le3Jn\le w$ and
+\[
+ F_0+f_0\le\frac{(1+2\xi)Hn}{h(1-3\xi)} .
+\]
+All three ratios on this sample are at least
+\[
+ \frac{HP}{F_0+f_0}
+ \ge bkh\beta\,\frac{1-3\xi}{1+2\xi}
+ \ge (1-12\xi)\,\frac{Da}{2}.
+\]
+For the last inequality use $b\ge(1-\xi)D/2$, $h\beta\ge(1-\xi)\ln M$ and $k\ln M\ge(1-3\xi)a$. Every coordinate has absolute value at most $6N\cdot N^{283}\le N^{285}$. Pad with zeros to dimension $d$. Taking $12\xi\le\delta$ and using~\eqref{eq:navscale} proves the assertion. To omit the point count, take $N$ large enough to remove $\ln N$ from the minimum. The upper bound in terms of dimension and budget holds for every $N\ge2$.
 \end{proof}
-\sources{Notes 40, 44, 64, 108, 109 and 111.}
+
+\subsection{The normalized ratio and the precision of one source}\label{sec:navprecision}
+
+Combining~\eqref{eq:navcap} with Theorem~\ref{thm:navlimit} gives an unconditional lower estimate. Together with the spherical-code upper estimate in Section~\ref{G7}, it yields
+\[
+ \frac{\ln(4/3)}4
+ \ \le\ \liminf_{d\to\infty}\frac{g_1(\R^d)}{d^2}
+ \ \le\ \limsup_{d\to\infty}\frac{g_1(\R^d)}{d^2}
+ \ \le\ \frac{(1+x)\ln(1+x)-x\ln x}{2},
+ \qquad x=\frac{1}{\sqrt3}-\frac12 .
+\]
+The two outer numbers are approximately $0.07192052$ and $0.13911933$. In fact the difference between $g_1(\R^d)/d^2$ and $(\ln\kappa(d))/(2d)$ tends to zero, since $\ln\kappa(d)\le d\ln3$.
+
+The bound $N^{285}$ is useful when the site count is specified. At a single source the scale $N$ used to encode the site identifiers can be much larger than the scale required for the comparisons. Distributing an identifier across the coordinates avoids that cost.
+
+\begin{corollary}\label{cor:navprecision}
+For each $\delta>0$ there are constants $B,T$ such that for every $d,w\ge T$ there is a single-source integer instance in $\R^d$ with at most $2^{2d^2}$ non-source sites, $W\le w$, coordinates of absolute value at most $2^{Bd}$ and
+\[
+              \frac{\OPT}{W}\ge(1-\delta)\frac d2
+                       \ln\min\{\kappa(d),w\}.
+\]
+In particular $O_\delta(d)$ bits per coordinate suffice. The choice $w=\kappa(d)$ removes the budget.
+\end{corollary}
+
+\begin{proof}
+Use the construction of Theorem~\ref{thm:navlimit} with $N=2^{2d^2}$ and $12\xi\le\delta$. Since $\ln N\ge d^2\ge (d/2)\ln\kappa(d)$, the size term is inactive. Keep the core and put the source at the origin. The core alone has integral cost at least $HP$ and fractional cost at most $F_0$. The comparison with $HP/(F_0+f_0)$ therefore still applies.
+
+Choose a fixed integer $L\ge\max\{300,8\ln C\}$ and use $Z=2^{Ld}$ in the real coordinate formulas instead of $N$. We have $k\le4D$, $\ln J\le D$, $D\le d$ and $\mu>0$ fixed, so
+\[
+                 \max\{C^k,D^{150},J,1/\mu,d\}\le Z
+\]
+for sufficiently large $d$. These are all the size requirements before rounding. Pad by zeros to $d$ coordinates. There are at most $N\le Z^d$ sites to encode. Assign each a distinct vector of digits $a\in\{0,\ldots,Z-1\}^d$ and replace coordinate $x_i$ by
+\[
+                         Z\floor{Z^{150}x_i}+a_i .
+\]
+Remainders modulo $Z$ recover the digits, including for negative coordinates. The error from $Z^{151}x_i$ is at most $Z$. Since $|x_i|\le Z^{132}$, the error in each directed margin from its value scaled by $Z^{302}$ is at most
+\[
+                         d(6Z^{284}+3Z^2)\le Z^{289}.
+\]
+Every required sign survives. Each coordinate is bounded by $Z^{284}$, so $B=284L$ suffices. The origin is distinct from every site because every target has an incoming strict comparison.
+\end{proof}
+
+For example, given $L_0$ unit directions in $\R^d$ with pairwise inner products at most $1/2$, take $w=L_0\le\kappa(d)$ and $\delta=1/4$. For all sufficiently large $d,L_0$ the resulting gap is at least $3d\ln L_0/8\ge d\log_2 L_0/16$. This recovers the numerical lower bound of Section~\ref{G37} with linear coordinate precision, using only the size of the given configuration.
+
+\heading{A consequence for dual ellipse nets}
+Let the sample consist of distinct axis-parallel open ellipses. We select ellipses so as to cover every point of depth at least a $1/R$ fraction of the sample size. The worst minimum size is asymptotic to $R\ln R$.
+
+For the upper bound, write each ellipse as the negative set of $x^2+ay^2+bx+cy+d$. In the four coordinates $(a,b,c,d)$ a point gives a halfspace. Section~\ref{S14} gives the upper coefficient one.
+
+For the lower bound we check directly that the one-table construction in the proof of Theorem~\ref{thm:profile} works with the roles of points and ellipses interchanged. In the notation of Section~\ref{sec:intervalgeom}, assign to label $h$ in group $j$ the ellipse
+\[
+       (w_h X-1/8)^2+(Y-\sigma_j-T(v(h)))^2<1/64 ,
+\]
+where the $\sigma_j$ are distinct positive integers. To query group $i$ at input $a$ and output $t$, use the point $(1/w_a,\sigma_i+T(t))$. For $j=i$ the test is exactly the word test in Section~\ref{sec:navwords}. For $j\ne i$ the vertical distance alone excludes the point once the base is large. All tests have strict margins on a finite table. Hence even repeated labels may use distinct small perturbations of their positive horizontal coefficients. This realizes the same incidences for arbitrary choices of groups and label multiplicities. The dense lower bound of Theorem~\ref{thm:profile} with $b=1$ now applies for every sufficiently large $R$. The construction separates entire groups of ellipses, so the selected ellipses required in different groups add.
+\sources{Notes 40, 44, 64, 108, 109 and 111. The construction and the uniform inequalities are recorded in Appendix~\ref{ch:lean}.}

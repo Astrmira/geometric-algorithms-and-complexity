@@ -28,6 +28,12 @@ $$
 
 三种下界可由同一个整点集实现，每个坐标只需 $O(\log n)$ 位。这里讨论松弛的间隙，计算复杂性不在命题中。第 7 节还给出若干更强松弛的推论。
 
+### 与第 16 章的对应
+
+[分组复制](../lean/analysis/EpsNetsAnalysis/Transversals/Transfer16/Exact.lean)和[二进制构造](../lean/analysis/EpsNetsAnalysis/Transversals/Dyadic16/Bound.lean)直接保留定理 1 的有限维参数。对所有 $d\ge1,w\ge2$，取 $B=d\min\{d,\ln w\}$，则限制 $W\le w$ 的最坏间隙在 $B/20000$ 与 $500B$ 之间，见[预算双边界](../lean/analysis/EpsNetsAnalysis/Transversals/Budget16/Upper.lean)。分组方向也可以选用[任意严格球面码](../lean/analysis/EpsNetsAnalysis/Transversals/Sphere16/Transfer.lean)，以码的实际维数代替符号块的维数。
+
+[恰好指定点数的有限构造](../lean/analysis/EpsNetsAnalysis/Transversals/Dyadic16/Graphs.lean)和[全参数同阶界](../lean/analysis/EpsNetsAnalysis/Transversals/Result16/Joint.lean)对应定理 2。关于主项、误差和每坐标位数，见[笔记 111](111_navigation_leading_terms.md)。
+
 ## 2. 一个保留最优值的分组构造
 
 先考虑一般有限命中问题。候选为 $1,\ldots,M$，查询族 $\mathcal E$ 非空，每个查询 $e$ 是非空候选子集。记整数、分数横截数为 $\tau,\tau^*$。设有向量 $u_i,w_e\in\mathbb Z^r$ 满足
@@ -167,6 +173,8 @@ $$
 沿用主稿的层数约定。$\mathrm{SA}_1$ 是基础线性规划，$\mathrm{SA}_\ell$ 将每条约束乘以至多 $\ell-1$ 个变量或其补变量并做布尔多线性化。$\mathrm{SDP}_1$ 在 $\mathrm{SA}_2$ 上再要求一阶矩矩阵半正定。下文的 $2t$ 次平方和松弛使用布尔等式、变量界与逐条覆盖不等式，检验每条线性不等式乘以次数至多 $t-1$ 的多项式的平方。该优化模型没有额外的总费用上界。[笔记 46](46_fixed_dimension_sos_rank.md)进一步证明，在不限样本量的单源情形，每个固定次数的最坏间隙与基础线性规划的上确界完全相同，并区分固定维下加预算与不加预算的精确次数。
 
 **推论 4.** 定理 1 的二次阶及定理 2 的联合数量级，对 $\mathrm{SA}_2$、$\mathrm{SDP}_1$ 和每个固定 $t\ge1$ 的 $2t$ 次平方和松弛仍成立（常数可依赖 $t$）。对单源 $\mathrm{SDP}_1$，二次下界的下极限仍至少为 $1/3200$。
+
+**总稿中的加强。** [第 16 章](../paper/geometric-transversals/chapters/16-covers.tex)给出另一种证明。只要 $r\ge2t$，就可用 $\pi=2t/r$，把下文的 $8tN$ 改进为 $2tN$。对一般有限覆盖矩阵，把最优分数解的各分量乘 $2t$ 后截到一，即可用独立变量构造所需的矩。[Lean 的行点实例](../lean/analysis/EpsNetsAnalysis/Transversals/Bernoulli16/Instance.lean)同时涵盖这两个参数选择。下文保留原推导。
 
 **证明。** 在第 4 节 $h=k$ 的实例中，记 $r=\lceil R\rceil$。每条约束都有至少 $r$ 个可覆盖它的 $p$。令 $p$ 点的变量独立地以概率 $\pi$ 取一，令 $q$ 点的变量恒为零。取这个真实乘积分布的矩。所需的只是逐条验证松弛中的期望不等式，随机抽出的单个集合可以漏掉查询。
 

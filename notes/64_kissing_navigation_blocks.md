@@ -9,7 +9,7 @@
 **定理 1.** 有
 $$
  \frac{d\lambda_d}{16}-O(d^{3/2}\log d)
- \ \le\ g_1(\mathbb R^d)\
+ \ \le\ g_1(\mathbb R^d)
  \le\ \frac{\ln 2}{2}d\lambda_d+O(d\ln(2d)).                      \tag{1}
 $$
 特别地
@@ -36,6 +36,10 @@ $$
 $$
     \tfrac{d-1}{2}\log_2(4/3)-1\le\lambda_d\le d\log_2 3.          \tag{5}
 $$
+
+### 与第 16 章的对应
+
+以下保留切空间构造，记录怎样利用方向的实际坐标。若只需 (1)–(4) 的间隙界，[笔记 111](111_navigation_leading_terms.md) 的共同首项给出了更强的结论。[binary_consequences](../lean/analysis/EpsNetsAnalysis/Transversals/Result16/Corollaries.lean) 在充分大的参数上去掉 (1) 下界的加性损失和 (3)、(4) 的相对损失。[体积与首项](../lean/analysis/EpsNetsAnalysis/Transversals/Sphere16/Rate.lean)把 (2) 的下界提高到 $\ln(4/3)/4$。[from_code](../lean/analysis/EpsNetsAnalysis/Transversals/Budget16/Indexed.lean) 只用给定方向数 $L_0$，在原点及其余互异整数站点上实现 $W\le L_0$、间隙至少 $d\log_2 L_0/16$ 和每坐标 $O(d)$ 位，条件是 $d,L_0$ 均充分大。这里的形式化覆盖上述结论，切空间推导仍以本笔记为准。
 
 ## 2. 留出坐标并取得严格角度余量
 

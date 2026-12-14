@@ -1,0 +1,64 @@
+# 如何复核一项结论
+
+[结果表](results.md) · [有限计算](../experiments/README.md) · [形式声明](../lean/analysis/checks/Transversals.md) · [归档版](../publications/zenodo/README.md)
+
+先在结果表选一个编号，读完同一行中的假设、结论与限制。随后沿正文标签、机器声明或程序复核相应方向。程序编号是清单的行号，同一个程序可以支持几个不同的断言。
+
+## 三个例子
+
+| 起点 | 如何复核 | 尚需区分 |
+|---|---|---|
+| [X43](results.md#x43) | [笔记 43](../notes/43_finite_ball_scale_above_five_halves.md)给出指定样本。N43 枚举局部球及跨块球等数据。Lean 的 [fifty_one 和 one_fifteen](../lean/analysis/EpsNetsAnalysis/Transversals/FiniteScale/Exact.lean)涵盖整数及分数最优值。 | 整数上界用五点阻碍排除所有实开球的漏网情形。要对所有同规模样本证明最坏情形相等，还需要普适上界。 |
+| [R17L](results.md#r17l) | 先核对 E19 中的 28 点表和切向证书，再看第 17 章将 380 个基础圆盘换成一个目标的论证和 Lean 对应。 | 旧程序的 82m+380 与修订后的 82m+1 不同。构造给出间隙下界，准确上确界仍待确定。 |
+| [R19C](results.md#r19c) | 从第 19 章定理的前提反查端口代价、相互独立和一致网格装配。 | 有限装置通过不意味着任意规模可装配。[R19A](results.md#r19a) 的近似界单独成立。 |
+
+## 核对总稿及其复算记录
+
+总稿工作区的编译命令见[排版说明](../paper/geometric-transversals/README.md)。[复算清单](../paper/geometric-transversals/checks/replay.tsv)锁定当时执行的 31 个程序。N43 是额外列出的一个程序。为避免运行到后续开发版，下列命令在**归档解包后的顶层目录**运行。需要 Python 3.11 或更新版本。E14、E30 另需 C++20 编译器，可在开发者命令行运行，或用环境变量 `CXX` 指定编译器路径。
+
+```powershell
+python -X utf8 -B reproduce.py --hashes
+python -X utf8 -B reproduce.py --list
+python -X utf8 -B reproduce.py --run N43 E11
+python -X utf8 -B reproduce.py --run all --jobs 2 --logs ../gac-logs
+```
+
+第一条只检查清单内的字节和程序版本。最后一条会重放全部 32 项，输出目录要在解包目录外。E14 枚举末行应为 `11 10069 16025965 5414021 657736 0`。排除步骤依赖第 7 章给出的有限化论证。其他用作对照的脚本不计入这 32 项。
+
+## Lean 4.36.0
+
+使用工程中的 `lean-toolchain` 和 `lake-manifest.json`。第一次构建需要取得锁定的依赖或使用已有缓存。在总仓或归档根目录执行下列命令。
+
+```powershell
+& ./lean/check.ps1
+Push-Location ./lean/analysis
+lake env lean ../../paper/geometric-transversals/checks/ResearchChecks.lean
+Pop-Location
+Push-Location ./lean/critical
+lake build
+lake env lean HuaKongLean.lean
+Pop-Location
+```
+
+未使用 PowerShell 时，可在 `lean/` 执行 `lake build` 和 `lake env lean checks/Certificates.lean`。进入 `lean/analysis/` 后，依次执行 `lake build`、`lake env lean checks/Axioms.lean`、`lake build EpsNetsAnalysis.Transversals.All` 与 `lake env lean checks/Transversals.lean`。另两组独立查询的工作目录与上面相同。逐项检查查询有输出且只使用标准公理 `propext`、`Classical.choice`、`Quot.sound`。
+
+| 入口 | `#print axioms` 数 | 用途 |
+|---|---:|---|
+| [基础层](../lean/checks/Certificates.lean) | 19 | 几何与概率证书 |
+| [分析层](../lean/analysis/checks/Axioms.lean) | 222 | 实数及分析推论 |
+| [总稿增量](../lean/analysis/checks/Transversals.lean) | 5687 | 新增的定理、辅助引理和含证明的构造定义 |
+| [论文选录](../paper/geometric-transversals/checks/ResearchChecks.lean) | 123 | 单独的交叉核查，与前表存在重叠 |
+| [独立小规模工程](../lean/critical/HuaKongLean.lean) | 2 | 临界球迹和锚定椭圆 |
+
+[check.ps1](../lean/check.ps1) 检查前三项共 5928 次查询。查询次数不能换算成独立定理数或全书形式化百分比。对结论还要核对变量范围、量词次序、问题模型和外部假设。附录 C 与[章节映射表](../lean/analysis/checks/Transversals.md)是这一步的入口。
+
+第 16 章可从[主定理与推论的对应表](../lean/analysis/checks/Transversals.md#第-16-章的共同首项)开始。检查 `Navigation16.common` 时要区分预算下界和无预算下界。检查 `Budget16.indexed` 时要展开 `Witness`，确认增加源点后的点数、精度和两项费用属于同一组坐标。核验清单还单列了 `Tower.ledger` 和 `Embedding16.encode` 这两个包含证明的构造定义。
+
+## 维护资料
+
+```powershell
+python -X utf8 -B docs/catalog.py --write
+python -X utf8 -B docs/catalog.py
+```
+
+第一条根据 [evidence.tsv](evidence.tsv)、[frontiers.tsv](frontiers.tsv) 和 [programs.tsv](programs.tsv) 重建中英文结果表、问题索引和实验入口。第二条只核对编号、路径、定理声明位置和生成内容。数学口径仍需作者逐条复核。

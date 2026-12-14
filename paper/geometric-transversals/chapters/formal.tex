@@ -53,11 +53,31 @@ On the lower-bound side, \file{Switch.identity_layers} constructs a single table
 \lead{Strict navigation}
 The variables for distinct targets stay separate in \file{Clone.plane_both}, even when they cover identical demands. The higher-dimensional construction uses \file{Tier.sharp_moments} and \file{Orbit.large_gap}. The hyperbolic comparison and the transfer of strict signs appear in \file{Hyp.comparison} and \file{Hyp.embedding}. In dimension three, \file{Energy.small_value} proves the small-value estimate. The declarations \file{Cluster.simultaneous} and \file{Cluster.integer} treat the family with $82m+1$ non-source sites, integral cost three and fractional cost $28m/(22m-1)$. Its ratio tends to $33/14$. The upper bound $4.90$ uses additional sampling arguments.
 
+\lead{Finite navigation constructions}
+In Sections~\ref{G2} and~\ref{G3}, \file{Transfer16.exact_copy} preserves both optima in dimension $r+1+16b$. The four comparisons have strict integer margins. For the binary grid, \file{Dyadic16.source} gives the single-source bound for $1\le k\le h$ and \file{Dyadic16.both} gives the three finite bounds of Section~\ref{G6} at the specified site count. In Sections~\ref{G8}--\ref{G10}, \file{Oct16.finite} certifies the eight-direction bound in dimension $2b+3$. The upper relation used in \file{Oct16.graphs} includes possible ties between queries.
+
+\lead{Spherical codes and fixed budgets}
+The volume argument in \file{Sphere16.strict_code} gives~\eqref{eq:navcap} with strict separation. The transfer in \file{Sphere16.spherical} accepts such a code and preserves both optima in $r+1+l$ dimensions. The shared-column instance of Section~\ref{G5} is \file{Column16.finite}. The estimate~\eqref{eq:navbudget} is \file{Budget16.order}, including fixed real budgets $w\ge2$. The two finite sample-size bounds of Section~\ref{G7} are combined in \file{Budget16.rounding}. The proof of the dimension bound there uses Section~\ref{S14} directly.
+
+\lead{Product moments}
+For Section~\ref{G11}, \file{Bernoulli16.energy_total} bounds the sum of the squared components involving a given coordinate, summed over a demand. The declarations \file{Bernoulli16.sa_values}, \file{Bernoulli16.sdp_values} and \file{Bernoulli16.sos_values} compare the three relaxation values with the LP for any feasible finite covering matrix. The sum-of-squares tests concern the individual inequalities without a hard budget or added clause identities. The explicit row probabilities are covered by \file{Bernoulli16.row_witnesses}. In \file{Bernoulli16.joint} the integer sample is chosen before the relaxation levels.
+
+\lead{The common navigation gap}
+For Theorem~\ref{thm:navlimit}, \file{Navigation16.common} bounds the actual suprema from both sides for one common error threshold. The single-source constraint is on the fractional optimum. The two graph costs count ordered and unordered edges, respectively. The proof uses \file{Shared.shared_rounding} for the upper bound. In the other direction, \file{Packet.short_tables} supplies the interval tests, \file{Polar16.dense} controls reuse, \file{Embedding16.encode} preserves strict comparisons and \file{Fusion16.hardness} sets the exact number of sites. The conclusion of \file{Window16.uniform_both} includes a common integer sample with coordinates of absolute value at most $N^{285}$. The declarations \file{Navigation16.coordinates} and \file{Navigation16.bit_log} give the bit bound. The two variants \file{Navigation16.unrestricted} and \file{Navigation16.joint} remove the site count and give the joint order for all $d\ge1$, $N\ge2$, respectively. For the dual ellipse consequence, \file{Dual16.tables} realizes each finite switch with distinct ellipses and \file{Dual16.sharp} proves the coefficient one.
+
+\lead{Kissing numbers}
+The error term $336d\ln(2d)$ in Section~\ref{G7} is uniform over the site count. The proof for $d\ge4$ is \file{Navigation16.explicit_upper}. In Section~\ref{sec:navprecision}, the normalized difference tends to zero by \file{Sphere16.near}. This gives the unconditional lower bound on the limit inferior in \file{Sphere16.lower}. The corresponding bound on the limit superior in \file{Sphere16.comparison} takes the spherical-code exponent as a hypothesis.
+
+\lead{Coordinate precision}
+For Corollary~\ref{cor:navprecision} the core is constructed in \file{Precision16.linear}. The proof in \file{Budget16.indexed} includes the origin and bounds the bits on the same sample. The consequence for separated directions is \file{Budget16.from_code}.
+
+The common leading term implies the joint bounds of Section~\ref{G10} via \file{Sphere16.joint_octal} and those of Section~\ref{G37} via \file{Navigation16.binary_consequences}. The tangent-space construction in Sections~\ref{G34}--\ref{G37} is a separate written argument.
+
 \lead{Optimization, budgets and cuts}
 For $2\le k\le n$ let $s=\min\{\sqrt{nk},n-k+1\}$. For either clause convention, \file{Rank.rank_complete} bounds the extremal optimization level between $s/131072$ and $2068s$. The fixed-level supremum and budget certificates are treated by \file{Rank.fixed_gap}, \file{Rank.refute} and \file{Rank.budget_exact}. For the separate parity model of Appendix~\ref{ch:cuts}, \file{Parity.split_box} and \file{Parity.rank_local} concern cuts and split rounds. The detection and recovery statements in \file{Prob.Experiment} use the conditional independence assumptions of that model.
 
 \lead{Scope}
-The selected results above leave written proofs in several chapters. Examples include the universal eleven-site bound, the prescribed-size rate for inscribed polytopes, the construction without simplex facets, the leading coefficients for shared navigation covers, and the complexity reductions and approximation algorithms. In particular the planar undirected reduction in Chapter~\ref{ch:hard} retains its assembly hypothesis.
+The selected results above leave written proofs in several chapters. Examples include the universal eleven-site bound, the prescribed-size rate for inscribed polytopes, the construction without simplex facets, and the complexity reductions and approximation algorithms. In particular the planar undirected reduction in Chapter~\ref{ch:hard} retains its assembly hypothesis.
 
 \section{Replaying the statements}
 Use the pinned toolchain and manifests in \file{lean/analysis/}. With the dependencies available the following commands check the indicated groups. For a targeted build of the ellipse files one can use the package instructions in \file{checks/TwoB.md}.

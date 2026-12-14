@@ -47,6 +47,8 @@ $$
 $$
 三个下界可由同一个点集实现。按定义，单源版本可以指定其中一个源。定理 1 的构造也直接给出有分数值上限 $W\le w$ 时的系数，见第 6 节。
 
+**与第 16 章的对应。** [Oct16.finite 和 Oct16.graphs](../lean/analysis/EpsNetsAnalysis/Transversals/Oct16/Finite.lean) 直接验证有限维构造及补点后的费用界。计费时允许查询之间出现距离平局。[joint_octal](../lean/analysis/EpsNetsAnalysis/Transversals/Sphere16/Octal.lean) 另用[共同首项](111_navigation_leading_terms.md)推出 (4) 中的下界，充分大的 $d,m$ 上还可以去掉 $1-o(1)$ 因子。两种推导对应的样本不必相同。
+
 ## 2. 八个扇区与绕开选择的格子
 
 取单位向量集 $E$，由 $(1,0)$ 和 $(20/29,21/29)$ 各旋转 $0,90,180,270$ 度得到。对每个 $e\in E$，若 $f$ 在 $E$ 中均匀取值，$29e\cdot f$ 的八个等概率取值（按重数）为

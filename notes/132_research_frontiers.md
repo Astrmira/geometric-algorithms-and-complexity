@@ -1,6 +1,6 @@
 # 132　从 ANN 到计算复杂性与离散几何的待研究问题
 
-**2026-12-13 更新**　[本阶段精确算法计划](136_exact_algorithm_plan.md) · [按主题查原始笔记](research_sources.md) · [原七项路线图](33_open_problems_and_next_frontiers_roadmap.md#L40) · [合并结果与复核范围](55_research_review_guide.md) · [维数归约候选证明](133_dimension_parameter_hardness.md) · [完整分裂的线性轮数](134_linear_split_rank.md)
+**2026-12-13 问题表**　[12 月 14 日状态索引](../docs/frontiers.md) · [已知界与条件推论](../docs/results.md) ·　[本阶段精确算法计划](136_exact_algorithm_plan.md) · [按主题查原始笔记](research_sources.md) · [原七项路线图](33_open_problems_and_next_frontiers_roadmap.md#L40) · [合并结果与复核范围](55_research_review_guide.md) · [维数归约候选证明](133_dimension_parameter_hardness.md) · [完整分裂的线性轮数](134_linear_split_rank.md)
 
 研究从一个构图问题开始。给定数据点和边数预算，能否让每个源点对每个样本目标都至少有一步严格靠近目标的选择？有向图允许逐源求最小覆盖，进而引出了半空间、整数间隙和证明复杂性。研究覆盖的极值又产生了强网、包络和多胞体问题。回到实际检索，还要处理量化误差、搜索路径和样本外查询。
 
@@ -97,7 +97,7 @@ $$
 | 双曲三维 | [09](09_hyperbolic_blowup_and_3d_33_14.md) 的下界与 [115](115_poisson_halfspace_nets.md) 的一般三维半空间强网上界之间仍有空间。区分一般候选、凸位置及有理双曲表示。[113](113_disk_records.md) 的 5.952 依赖凸位置。 |
 | 点对深度 | [61](61_plane_depth_sweep.md) 对有内点的点集给出双侧平面深度至少 $0.1089596426\ldots\,n-O(1)$ 的点对。能否提高保证或匹配构造？区分经过两点的平面与包含两点的半空间。[原稿](../paper/manuscript.tex#L924) 提出由 EGSW 平面深度猜想推导 $(3+\sqrt3)/2$ 的条件下界，需核对深度定义和提升。该值未计入已证常数。 |
 
-**已答部分。** [07](07_2d_exact_gap_theorem.md) 给出单圆周 $4/3$、欧氏及双曲平面 2。双曲四维起间隙无界，见 [14](14_path_c_h4_and_3d_balls.md)。[40](40_quadratic_euclidean_self_cover.md) 与 [111](111_navigation_leading_terms.md) 将欧氏高维阶定为 $\Theta(d^2)$，单源主项为 $(d/2)\ln\kappa(d)$，其中 $\kappa(d)$ 是吻数。在 $d,N$ 一起趋于无穷时，[111 式 (1)–(2)](111_navigation_leading_terms.md#L3) 给单源、全图有向和全图无向的共同首项 $\min\{(d/2)\ln\kappa(d),\ln N\}$。单源限制分数费用至多 $w\to\infty$ 时还需和 $(d/2)\ln w$ 取最小。固定低维的精确值须另求。
+**已答部分。** [07](07_2d_exact_gap_theorem.md) 给出单圆周 $4/3$、欧氏及双曲平面 2。双曲四维起间隙无界，见 [14](14_path_c_h4_and_3d_balls.md)。[40](40_quadratic_euclidean_self_cover.md) 与 [111](111_navigation_leading_terms.md) 将欧氏高维阶定为 $\Theta(d^2)$，单源主项为 $(d/2)\ln\kappa(d)$，其中 $\kappa(d)$ 是吻数。在 $d,N$ 一起趋于无穷时，[111 式 (1)–(2)](111_navigation_leading_terms.md#L3) 给单源、全图有向和全图无向的共同首项 $\min\{(d/2)\ln\kappa(d),\ln N\}$。单源限制分数费用至多 $w\to\infty$ 时还需和 $(d/2)\ln w$ 取最小。不限总点数时，[固定预算界](../lean/analysis/EpsNetsAnalysis/Transversals/Budget16/Upper.lean)对所有 $w\ge2$ 给出 $\Theta(d\min\{d,\ln w\})$。保留共同首项的单源整数构造在固定相对误差下每坐标只需 $O_\delta(d)$ 位。固定低维的精确值须另求。
 
 <a id="a5"></a>
 
@@ -194,7 +194,7 @@ $$
 | 长奇偶依赖 | [06](06_nonlocal_global_weapons.md)、[17 §2](17_noisy_parity_and_kikuchi_dichotomy.md#L36)、[19](19_pasch_certificates_and_zero_diamond_steiner.md) 给出短构型与长依赖的不同表现。对偶距离为 $L$ 时，相应局部凸包加奇依赖割允许代价 $m/L$ 的分数点。 | 在无短证书的稀疏实例上，能否用可生成或可分离的全局证书认证固定正比例残差？有重量门槛时单独检查。 |
 | 谱和代数 | [16](16_path_d_beyond_sos_and_hyperbolic_barriers.md) 包括模 $p$、SoS 与 AIP 的指定耦合、谱及条件核恢复。[射影商提升](../experiments/parity_weight/pasch_lift/README.md) 分开了 Pasch 打包与单一最大特征值的能力。 | 找到在长依赖、带噪和重量约束同时出现时仍稳定的可计算量。明确观察模型并用已知反例测试。 |
 | CG 与完整分裂 | [早期模型](../experiments/parity_weight/pasch_lift/cg_rounds.md)、[21](21_extended_cg_rounds_and_quotient_lifts.md)、[23](23_split_closure_and_disjunctive_barriers.md) 依次处理 CG、受限支撑与任意分裂。[134](134_linear_split_rank.md) 将固定比例目标的任意联合分裂轮数下界从 $\Omega(\sqrt m)$ 提高到 $\Omega(m)$。 | 若需要认证的比例趋于零，最优轮数是多少？在任意支撑下能否像有界支撑一样保护 $[2/s,1-2/s]^m$ 达线性轮？须区分一个分数点被切掉、整个盒子失效与松弛最优值改善。 |
-| 几何 LP、SA、SDP 和 SoS | [02](02_slashline_b_hierarchies.md)、[12](12_path_b_sos_and_moment_embedding.md)、[40 §7](40_quadratic_euclidean_self_cover.md#L165) 处理低阶、固定次数和若干增长层数。[46](46_fixed_dimension_sos_rank.md) 证明固定 $d\ge2$ 欧氏单源无预算优化的最坏精确次数为 $\Theta_d(\sqrt n)$。固定次数且不限样本量时，单源最坏间隙仍等于 $g_1(\mathbb R^d)$。[59](59_symmetric_cover_exact_rank.md) 对一般单位费用覆盖、整数最优值 $k\ge2$ 给出精确次数的最坏阶 $\Theta(\min\{\sqrt{nk},n-k+1\})$。 | 同时令 $d,n,D$ 增长，求最坏间隙与精确次数的联合界，分别研究单源、全图有向、无向和双曲模型。区分固定次数、给定近似比与完全精确。 |
+| 几何 LP、SA、SDP 和 SoS | [02](02_slashline_b_hierarchies.md)、[12](12_path_b_sos_and_moment_embedding.md)、[40 §7](40_quadratic_euclidean_self_cover.md#L171) 处理低阶、固定次数和若干增长层数。[46](46_fixed_dimension_sos_rank.md) 证明固定 $d\ge2$ 欧氏单源无预算优化的最坏精确次数为 $\Theta_d(\sqrt n)$。固定次数且不限样本量时，单源最坏间隙仍等于 $g_1(\mathbb R^d)$。[59](59_symmetric_cover_exact_rank.md) 对一般单位费用覆盖、整数最优值 $k\ge2$ 给出精确次数的最坏阶 $\Theta(\min\{\sqrt{nk},n-k+1\})$。 | 同时令 $d,n,D$ 增长，求最坏间隙与精确次数的联合界，分别研究单源、全图有向、无向和双曲模型。区分固定次数、给定近似比与完全精确。 |
 | 附加的几何有效不等式 | [03](03_geometric_cuts_anatomy.md)、[04](04_crucible_verdict.md) 的自覆盖闭包、极点对偶与谱不等式在有限构型上的效果不同。 | 能否用可多项式分离的割统一改进某个维数区间的保证？分别证明普遍有效性、分离算法和相对基础松弛的改进，特别检验高围长稀疏例。 |
 
 **补记 134 的适用条件。** 此前的独立复核稿留在工作目录，现已整理入仓。对每组不超过 $s$ 行的三元方程，要求接触的变量数至少为行数的 $1.9$ 倍。模型只含局部奇偶凸包和全部奇矛盾覆盖割。若 $s=\Theta(m)$、$n=O(m)$、整数最优值至少为固定的 $\varepsilon_0m>0$，则在原 $(x,z)$ 空间允许任意整数方向，认证这一目标的轮数仍为 $\Theta_{\varepsilon_0}(m)$。证明在同号系数足够多时共同取整少数坐标，其余情形转回有界支撑。综合稿第 20 章仍为较早的平方根版本。此结论没有加入 [B2](#b2) 的重量约束。
