@@ -2,7 +2,7 @@
 
 This is a checkpoint within the third degree key (7,6,6,5,5,5,5,5,4,4,4),
 not an exclusion of the whole stratum. In the ordered list of 1,830 cores
-in that stratum (global three-low IDs 107–1936), IDs 107–305 have been
+in that stratum (global three-low IDs 107–1936), IDs 107–485 have been
 fully processed. There are six surviving full incidence labels before
 the final joint geometric screen, all distinct under the ordinary
 linker and isomorphism reduction. The joint binary cell/link check
@@ -23,7 +23,7 @@ lexicographic maximum satisfies each rule separately. All induced guards,
 degree-key pruning and 14 exterior patterns are unchanged.
 There is no assumption that color classes characterize automorphism orbits.
 
-The ten receipts processed 972,710 depth-three prefixes and 76,878
+The nineteen receipts processed 1,933,438 depth-three prefixes and 135,667
 depth-four prefixes. Other cores remain open.
 Run `RECEIPT=1 sh replay.sh | diff - RECEIPT.txt` for the terminal
-check, or omit RECEIPT for the full ten-shard enumeration and check.
+check, or omit RECEIPT for the full nineteen-shard enumeration and check.
