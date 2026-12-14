@@ -57,7 +57,7 @@ $\alpha/2$, choose a path uniform on $A_t$. With probability .999
 all visited densities are $\ge\alpha/2000$ and in expectation $o(m)$
 positions have a child below half parent density. On other positions
 conditional probabilities of every child exceed or equal $1/(2q)$.
-Both the U log-loss and HULL count B log-loss telescope, costing
+For counting log-loss, floor U at $e^{-Cb}$ below every positive U. When testing the minimum-child condition require also the stated parent density bound and all child densities at least half of it, so all tested children have at least two retained labels and positive U. Telescoping the clipped log U and the log of the HULL count B costs
 $O(b)$ and $O(m)$ respectively. Thus the expected number of such
 positions with minimum child U below $e^{-\sqrt{bh}}U_v$ is
 $O_q(b/\sqrt{bh})=o(m)$; similarly B drops below a sufficiently
@@ -128,8 +128,7 @@ use the left support, on its left the right support. A point missed
 by both lies above or on the secant **outside** the retained bracket
 interval: the nearer retained support beats the extrapolated
 secant there, by convexity and its strict win at its anchor.
-Use immediate bracketing retained anchors for each pair, with
-disjoint brackets.
+Use external retained brackets strictly beyond each pair in projected order, with disjoint brackets; these are available from the intervening sampled retained children and the spare children at both ends, even if a selected anchor is itself retained.
 
 Put $N_t(x)=G(a(x))-y(x)$. If the row matches every retained
 label of the block, then
