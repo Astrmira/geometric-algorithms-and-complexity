@@ -1,0 +1,11 @@
+# H52: every ten-site set spans at most 25 missing pairs
+
+Use the [ten-core census](../c5-h52-ten-core-min5/README.md), the [nested chain](../c5-h52-nested-chain/README.md) and the subsequent exterior exclusions (at least five heavy sites; eleven exterior edges). A 26-edge ten-set R has just four possible core types and its six remaining vertices must span ten edges and have (3,3,3,3,2,2) contacts into R. Exactly 21 of the 42 necessary exterior profiles meet those requirements.
+
+Apply the same compatible-mask enumeration as in the high-heavy exclusion, with the changed profile predicate and one extra early test. On every surviving prefix with 14, 15 or 16 sites, run the forced-completion closure of the [linking filter](../c5-h54-tight33/README.md). The file forceclos.hpp extracts the section from unsigned F through the end of closeF in gf.cpp; add the current size n to closeF and change the five-set mask ceiling from 65536 to 2^n. The unused rows are all zero. Each closure implication uses only mutual incidences and five-sets among the prefix and is necessary for the original full configuration: the required triples must be exact on the full set, and any contradiction among those already required persists. No new triple is inferred by treating a missing exterior vertex as absent from a ball. This test can be used before completing the remaining contact masks because the prefix is induced.
+
+These 84 combinations give 2,284 labels, 1,695 nonisomorphic graphs, all still passing closure, and one linking survivor. The [joint trial-linking and cell filter](../c5-h52-q37-max43/README.md) on the latter fails the mandatory cell condition without any split. Thus no 26-edge ten-set is possible.
+
+Consequently every 29-edge eleven-set has minimum degree at least four by deletion. Every 33-edge twelve-set has minimum degree at least four by the eleven-set ceiling, with its degree-four vertices independent (deleting adjacent ones would retain 26). No exclusion of H52 in general follows yet.
+
+Run `sh replay.sh` with siblings present. The first line records cores, prefix visits at depths zero through six, and labels. The next two lines record raw, classes, closure, linking, repeated linking and an unused field for the census and the single-graph export. The remaining certificate uses zero-based graph indices.
