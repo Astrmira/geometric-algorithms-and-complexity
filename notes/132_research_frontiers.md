@@ -64,6 +64,8 @@
 
 ### A2　二维无向最少边可导航图的精确复杂性
 
+**三行完整笛卡尔模型的 k-only 随机 FPT。** [单侧删除与外代数筛](../experiments/frontier_followup/a2-all-port-exterior/README.md)处理所有端口与任意相互依赖：多项式有界整数价精确、一般有理价有随机相对误差近似；任意二进制大整数价的位复杂度精确算法、以及非笛卡尔模型仍开放。
+
 **任意有理价的四端口精确算法。** [带价双胞类型压缩](../experiments/frontier_followup/a2-weighted-twin-ports/README.md)在残余图有有界种类可删带价顶点时给确定性 FPT，允许密集和环状相互作用；不等同于一般仅按 k 参数化。
 
 **任意拓扑的两端口碰撞。** [彩色完美匹配归约](../experiments/frontier_followup/a2-two-port-colored-matching/README.md)给有界整数价的随机化精确 FPT、一般有理价的近似方案；[三／四端口实构造](../experiments/frontier_followup/a2-forced-three-four-port/README.md)分别达到 k=5、6 的必要界，不被该归约覆盖。
@@ -219,6 +221,8 @@ $$
 <a id="b3"></a>
 
 ### B3　只观察无序超边时的强检测与恢复
+
+**拟合起点的精确密度降至 1.51。** [条件真类型界](../experiments/frontier_followup/b3-conditional-true-type-fitter/README.md)不改变算法输入，在分析中条件化真边类型即可达到 .629；不等于 1.51 已达到局部收缩或精确恢复。
 
 **精确统计极限降至 c≥1.53。** [28 输出、25 层有理自举](../experiments/frontier_followup/b3-critical-erasure-bootstrap-153/README.md)达到同一高置信收缩区；不涉及算法效率。
 
@@ -386,6 +390,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**H59 的无菱形类排除。** [有限覆盖证书](../experiments/frontier_followup/c5-h59-diamondfree-closure/README.md)继续缩小 61 条球迹的可能等号类；含菱形的一般情形仍需处理。
+
 **C5 下界提高到 61，H60 全部排除。** [完整证书](../experiments/frontier_followup/c5-h60-complete-closure/README.md)覆盖 23 种含四团的标签剖面，结合此前无四团排除，证明原 16 点、最小强网为 12 的模型至少有 61 条精确二点球迹；尚不知 61 是否可达。下列较早条目保留为推导历史。
 
 **含四团的 H60。** [两四团不共边](../experiments/frontier_followup/c5-h60-k4-linear-overlap/README.md)已解析排除；[四种规范标记](../experiments/frontier_followup/c5-h60-k4-four-rosters/README.md)有精确排除证书。含四团的大类仍未关闭。
@@ -468,7 +474,7 @@ $$
 
 ### C7　包络、几何实现与旧构造的剩余问题
 
-**九离群点与射影障碍。** [层与相邻配对判据](../experiments/frontier_followup/c7-nine-outlier-types/README.md)给九离群点模型上界 553；[射影盒证书](../experiments/frontier_followup/c7-550-projective-window/README.md)排除 550 构型在显式非仿射形变后补回 71 条缺失球迹。一般 551 仍未解决。
+**九离群点与射影障碍。** [层与相邻配对判据](../experiments/frontier_followup/c7-nine-outlier-types/README.md)给九离群点模型上界 553；[完整射影盒证书](../experiments/frontier_followup/c7-550-projective-full-cube/README.md)排除 550 构型在分母为正的 ±1/3 射影参数盒内（含可把部分点推任意远的极限）补回 71 条缺失球迹。一般 551 仍未解决。
 
 **反演同族仍无新球迹。** [Möbius 证书](../experiments/frontier_followup/c7-550-no-inversion/README.md)证明当前 550 构型经共同仿射条件数≤8261 再任意 Möbius 变换仍不能补回 71 条缺失球迹。
 
