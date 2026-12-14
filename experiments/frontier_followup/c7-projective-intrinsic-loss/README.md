@@ -1,0 +1,11 @@
+# C7: an intrinsic old trace loss at the near-pole gain chart
+
+The exact positive projective chart that permits the new exterior target (53,80,107) **cannot preserve the old trace (12,81,108) under any ensuing Möbius map**, not just the previously used inversion. The verifier reconstructs the old target's original strict ball, then proves that its positive-chart image is neither a strict interior nor a strict exterior spherical trace. The two exact witnesses use site labels (12,54,79,81,107) and (0,12,56,81,107), respectively. This rules out keeping all 550 old traces on this particular projective chart regardless of the Möbius choice. It does not decide the 551 question for other charts or general geometries.
+
+The signed affine dependence assigns positive coefficients to required insiders and negative coefficients to required outsiders (reverse for the exterior test). The witness sum of squared norms is strictly positive, while every strict ball would give a negative sum: a ball's center and threshold contribute only affine terms, which cancel. The exact dependence is recomputed by cofactors in the original geometry and reweighted by the positive projective denominators, so all affine signs are maintained. A strict halfspace trace on a finite point configuration would be realizable by a sufficiently large strict finite ball. Thus all generalized spherical sides are excluded. Pullback through a Möbius map defined at these sites yields one of those sides, establishing universal post-map exclusion.
+
+The counterexample chart and the fixed exterior-gain sphere come from the companion witness. The present proof additionally certifies an explicit nonzero **closed parameter neighborhood** on which the same fixed sphere still realizes the exterior gain and both intrinsic-loss signs still hold. If b changes by at most e in each coordinate, each denominator changes by at most e times its coefficient ℓ¹ norm. Keeping this below half the original denominator bounds its rational reciprocal variation; for the fixed sphere use the displayed exact quadratic distance variation bound in the verifier. No floating grid or continuity-only claim establishes this neighborhood.
+
+Replay:
+
+    python -B verify.py ../c7-550-affine-anisotropy/SITES.json ../c7-positive-projective-counterexample/WITNESS.json | diff - CHECK.txt
