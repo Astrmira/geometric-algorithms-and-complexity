@@ -1,0 +1,15 @@
+# A quantitative exclusion neighborhood around the canonical sharp 15-point sample
+
+Let P be the integer sample in [the fixed-fifteen extension packet](../c5-no-fixed-fifteen-extension/README.md). Perturb every coordinate independently by at most 2⁻¹⁹ in the stated integer coordinate system. **For every such perturbation and every additional distinct q anywhere in R³, the expanded set has a strong net of size at most 11 for bounded open balls at threshold three.** This is a uniform box bound, not a search over perturbations and not a bound for every sixteen-point sample.
+
+The fixed-sample argument gave an open neighborhood by continuity, without a radius. Here interval endpoints are integers: input coordinates are scaled by 2¹⁹, and polynomial coefficients are propagated without division. The tetrahedral determinant of each old four-site set excludes zero. For each four-site sphere and oriented three-site plane, signs on the off-contact old sites are certified or conservatively treated as either sign. The latter can only enlarge the set of possible pair and triple labels. The checker recovers 178 possible old triples (unchanged); 198 old four-sets avoid them.
+
+The justification for using only spheres and planes is the same as for the fixed sample. For any perturbed instance and strict old pair (or triple), its feasible lifted parameter polyhedron is pointed, because the old affine normals span R⁴. A vertex gives an admissible four-contact sphere. An extreme recession ray gives an admissible oriented three-contact plane. For a putative new triple containing q and an old pair, strict positivity at q demands positive evaluation of at least one corresponding vertex sphere or extreme ray, by the vertex-plus-recession-cone decomposition. A pre-existing triple would require a vertex of its own trace polyhedron.
+
+For a sphere polynomial b·q+c−d||q||², scale the intervals of d and b to the same positive denominator as c. To upper-bound the polynomial over a closed box, use the lowest d and highest c. In each coordinate split the interval at zero and use the largest possible b·q on the corresponding side. The resulting one-variable concave quadratic attains its maximum at a clipped critical point; compare using integers. Oriented-plane maxima are the sum of the relevant interval-product maxima. Outside [-55,55]³, one old four-set has no admitted rays and all allowed spheres for its pairs lie strictly inside the cube, using integer upper bounds on |center|+radius in each coordinate. Inside the cube, every box is certified by some old four-set with no positive candidate sphere or plane for any of its pairs. The box proof thus applies simultaneously to all permitted coordinates and all q, including subdivision boundaries. The omission of those four points and q leaves eleven points, and an open ball missing them cannot contain three points of the omission (tighten and perturb a witness to extract an exact three-trace).
+
+Replay using Python 3.10 or later:
+
+```sh
+python -B check.py | diff - CHECK.txt
+```
