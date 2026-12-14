@@ -374,7 +374,7 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
-**H60 的不相交菱形。** [剩余图优先证书](../experiments/frontier_followup/c5-h60-join-four-residual-first/README.md)排除四连接边；K4-free 时只余五或六条。并未排除 H61。
+**无四团的 H60 已排除。** [剩余图穷举与 K4,4 终局](../experiments/frontier_followup/c5-h60-k4-free-closure/README.md)闭合五、六边接缝，结合[四边排除](../experiments/frontier_followup/c5-h60-join-four-residual-first/README.md)，得到该类至多 59 条缺失，即至少 61 个真实二点轨迹；含四团的 H60 仍开放。
 
 **等号结构再收紧。** [无四团时最多两块不相交菱形](../experiments/frontier_followup/c5-h60-three-diamonds/README.md)；[剩余八点的邻接容量](../experiments/frontier_followup/c5-h60-residual-congestion/README.md)排除两个四交边的正亏损情形。有四团时[排除全部共享同一锚的双附着标签](../experiments/frontier_followup/c5-h60-shared-anchor-k4/README.md)。未到普遍 61 条。
 
@@ -447,6 +447,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**整族仿射形变障碍。** [各向异性证书](../experiments/frontier_followup/c7-550-affine-anisotropy/README.md)证明条件数不超过 8261 的共同仿射变换不能补回 71 个缺失球迹，球心可任意重选；更极端、目标特定的变换能各自补回，但没有同一构型实现 551。
 
 **550 布局有严格局部屏障。** [179 个有理阻断证书](../experiments/frontier_followup/c7-550-local-exact-frontier/README.md)排除坐标扰动至多 $2^{-98}$（载体单位）时新增任何一条目标迹，即使可重选全部球心和半径；不是全局上界。
 
