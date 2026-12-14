@@ -1,0 +1,9 @@
+# H52, Q36, E32: second degree-four anchor stratum
+
+This extends the exclusion of the (8,6,6,5,5,5,5,4,4,4,4) eleven-site multiset to (7,7,6,5,5,5,5,4,4,4,4), still a 28-edge eleven-set. All ambient assumptions, degree-key argument, five-site exterior classification, recursive bounds and input code are unchanged. Both strata require four vertices of degree four. The second multiset is the next largest base-12 degree key: both have four degree-five sites, while the first has two degree-six sites to the second's one. The other two strata have only three or two degree-five sites. So if the second existed, after excluding the first a globally key-maximizing 28-edge set has the second multiset. This is why we may enforce the original unconditional key guard. The 11-core ordered census places the first 15 cores in the first stratum, then exactly 202 cores in the second (16–217 inclusive).
+
+The exterior enumeration is followed by exact color-aided graph isomorphism, forced triangle closure and the [binary linking equations](../c5-h54-tight33/README.md) on the actual sixteen-site candidates. The postfilter does not apply the H54-specific density conditions. These equations are necessary disjoint-trace conditions, not realizability tests; their inconsistency on every survivor suffices here.
+
+Run `sh replay.sh` with the sibling packets available. This is not an exclusion of the lower two anchors having four lows, of arbitrary Q36/E32, or of H52.
+
+The 202-core extension (about 6 min on this machine) produced 1,953 labelled graphs and 1,534 exact isomorphism classes. All 1,534 passed forced closure alone; all fail the linking equations. The count report records endpoints, the three per-row contact counts, recursion depths 0 through 5 and full label count, followed by the linking counts.
