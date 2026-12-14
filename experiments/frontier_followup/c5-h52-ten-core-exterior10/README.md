@@ -1,0 +1,7 @@
+# H52: a 26-edge ten-set has exactly four heavy exterior sites
+
+Use the [nested chain](../c5-h52-nested-chain/README.md) and the [exclusion of five or more heavy sites](../c5-h52-ten-core-heavy/README.md). For **each** 26-edge ten-set R its complement must span ten or eleven edges. The latter option is impossible.
+
+Indeed the seven exterior profiles with eleven edges and at most four heavy sites are tested by the identical exhaustive compatible-mask enumeration as for the high-heavy exclusion (only the predicate and asserted profile count change). Across all four ten-cores this gives 45,719 full labels, 43,730 distinct isomorphism classes and **zero** after forced-completion closure alone. No linking equations are needed. Run `sh replay.sh` with sibling packets present. The first line of COUNTS gives cores, visits by depth 0 through 6 and labels; the second gives raw, classes, closure survivors, linking survivors and two unused fields.
+
+Thus the six sites span ten edges and supply sixteen contacts. Each has at most three contacts, with only four sites allowed to supply three, so their contact counts are precisely (3,3,3,3,2,2). There remain 21 profiles. In particular two distinct 26-edge ten-sets cannot share nine sites: replacing one vertex of R removes at least five edges by the [minimum-degree lemma](../c5-h52-ten-core-min5/README.md), and adds at most three. This is a necessary statement; existence remains undecided.
