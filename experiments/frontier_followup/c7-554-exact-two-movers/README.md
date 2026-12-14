@@ -14,8 +14,8 @@ smallest outer squared distances. All 74,790 signs are strict;
 verify.py directly tests squared distances, independently of the
 center construction. Given the old FAST.jsonl as argument:
 
-    python3 -B verify.py ../geo-c7-550-full-both-0735/FAST.jsonl
-    node check.cjs sites.json ../geo-c7-550-full-both-0735/FAST.jsonl | diff - POS.jsonl
+    python3 -B verify.py ../c7-550-full-both/FAST.jsonl
+    node check.cjs sites.json ../c7-550-full-both/FAST.jsonl | diff - POS.jsonl
 
 The second command regenerates the centers by rational clipping.
 The old file supplies only the requested labels, not their new
