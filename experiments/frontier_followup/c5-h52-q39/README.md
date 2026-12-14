@@ -1,0 +1,9 @@
+# H52: maximum thirteen-site count at most 38
+
+Under the [H52 conditions](../c5-h52-q40/README.md), the thirteen-site maximum Q is at most 39. We eliminate equality, without assuming the H53 global totals or any H53-specific density ceilings.
+
+For a maximizing thirteen-set R with 39 H edges, the [universal twelve-site cap 36](../c5-h12-strength/README.md) gives minimum degree at least three. Generate every descending degree list from three to twelve with sum 78 and run exactly the [thirteen-core census and tie-breaking restoration](../c5-h53-top38/README.md), now changing the minimum degree to Q−36, omitting empty degree strata from the receipt and changing the total edge demand from 53 to 52. In particular the exterior rows must add thirteen edges, including their mutual links. Each has at most six contacts into R since exchanging a site y for a row of d contacts gives d≤deg_R(y)+[y contacted], hence 12d≤78. The prefix tests and equality invariant operate only on the chosen Q and do not depend on any other H53 property.
+
+The 574 cores yield 71 after the initial prefix test. The restoration leaves 32 labeled graphs. Apply the [same color-assisted exact isomorphism, closure, linking and deterministic trial-plus-cell test](../c5-h52-q37-max43/README.md). All eleven isomorphism classes fail, without any binary splits. Thus Q is at most 38, not a full H52 exclusion.
+
+Run `sh replay.sh`. The nonempty strata report list index, descending degrees, full cores before and after the five-site guard. The E13 line records input rows, depth counts 0 through 3, survivor count and prefix probes by size 12 through 16. Next come raw, nonisomorphic, closure and linking counts, a duplicate and unused zero, and the same fields for the export on the eleven representatives. Remaining rows give zero-based graph index and joint rejection reason (empty includes its five-site mask).
