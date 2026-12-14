@@ -224,6 +224,8 @@ $$
 
 ### B3　只观察无序超边时的强检测与恢复
 
+**精确恢复充分界推进到 $c\ge1.514$。** [固定深度拟合和自举证书](../experiments/frontier_followup/b3-critical-erasure-bootstrap-1514/README.md)维持原分布及极限假设；未给出更低密度的不可能性。
+
 **恢复概率的精确公式降至 c≥1.515。** [条件类型拟合与 30 层有理自举](../experiments/frontier_followup/b3-critical-erasure-bootstrap-1515/README.md)将拟合改进推过了局部收缩阈值；不涉及算法效率。
 
 **拟合起点的精确密度降至 1.51。** [条件真类型界](../experiments/frontier_followup/b3-conditional-true-type-fitter/README.md)不改变算法输入，在分析中条件化真边类型即可达到 .629；不等于 1.51 已达到局部收缩或精确恢复。
@@ -394,6 +396,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**$H_{59}$ 三个不交钻石的余部不能独立。** [精确边界](../experiments/frontier_followup/c5-h59-three-diamonds-sparse/README.md)：内部块间总边数若为 20 或 21，余下四点至少有三条边。未排除一般 $H_{59}$。
+
 **H59 的无四团分支必须打包 2 至 3 个菱形。** [每块都有相离菱形](../experiments/frontier_followup/c5-h59-every-diamond-paired/README.md)与[四块互不相交排除](../experiments/frontier_followup/c5-h59-four-diamonds/README.md)合起来；还不是 62 条的普遍下界。
 
 **H59 的无菱形类排除。** [有限覆盖证书](../experiments/frontier_followup/c5-h59-diamondfree-closure/README.md)继续缩小 61 条球迹的可能等号类；含菱形的一般情形仍需处理。
@@ -448,6 +452,8 @@ $$
 
 ### C6　空球接触、空单形与多胞体刻面
 
+**同一 30 线、390 站点面板的自由最小维数是 4，而非循环构型的 6。** [精确缝合构造与平面图下界](../experiments/frontier_followup/c6-noncyclic-exact-dimension4/README.md)保留全部原始关联；不是任意面板的四维上界。
+
 **四重交点的循环编码有欧拉判据。** [30 条真实直线](../experiments/frontier_followup/c6-euler-quadruples/README.md)给循环编码恰需六维的面板，不排除任意非循环嵌入用更少维数。
 
 **有限二重／三重关联。** [平面图判据与真三重交点](../experiments/frontier_followup/c6-finite-pair-triple-classifier/README.md)分类带私有单点的二重面板，并构造精确四维 99 点实例，说明保序限制和任意有限编码有本质差别。
@@ -481,6 +487,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**固定 550 迹布局的正投影图扩至整个多面体的 $65535/65536$ 位似缩放。** [统一证书](../experiments/frontier_followup/c7-positive-chart-65535/README.md)适用于全部归一化分母 $d_i\ge2^{-16}$，并允许后续 Möbius 变换；无下限的极薄边界带仍未覆盖。
 
 **550 布局至少要有 13 个点离开任意一个给定平面或球面。** [耦合平面割面的额外支付](../experiments/frontier_followup/c7-face-coupled/README.md)把原先的八离群点障碍提高到十二离群点；不排除一般 551。
 
