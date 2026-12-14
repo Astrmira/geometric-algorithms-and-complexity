@@ -482,6 +482,8 @@ $$
 
 ### C7　包络、几何实现与旧构造的剩余问题
 
+**550 布局至少要有 13 个点离开任意一个给定平面或球面。** [耦合平面割面的额外支付](../experiments/frontier_followup/c7-face-coupled/README.md)把原先的八离群点障碍提高到十二离群点；不排除一般 551。
+
 **九离群点的逐标签限制。** [精确亏损公式](../experiments/frontier_followup/c7-nine-label-deficit/README.md)说明要到 551 至少两枚内层离群点，要到 553 则恰四枚且不能有指定投影冲突；仅必要条件，不是构造。
 
 **九离群点与射影障碍。** [层与相邻配对判据](../experiments/frontier_followup/c7-nine-outlier-types/README.md)给九离群点模型上界 553；[完整射影盒证书](../experiments/frontier_followup/c7-550-projective-full-cube/README.md)排除 550 构型在分母为正的 ±1/3 射影参数盒内（含可把部分点推任意远的极限）补回 71 条缺失球迹。一般 551 仍未解决。
