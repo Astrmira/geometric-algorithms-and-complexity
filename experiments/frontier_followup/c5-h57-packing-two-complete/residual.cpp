@@ -50,7 +50,7 @@ int main(int argc,char**argv){
  for(int E=15-e;E<=16;E++){
 
   long long charts=0,small=0,active=0,nod=0,pairs=0,pairsafe=0,worlds=0,known=0;
-  const int ds=E-(15-e),dmax=ds/2;
+  const int ds=E-(15-e),dmax=ds/2,cap=(ds+e-5)/2;
   for(int a:types)for(int b:types){int c=E-pc(a)-pc(b);
    if(c>8||pc(a)<pc(b)||c<0)continue;
    for(int z:normal(masks(a,b,c,pc(a)==pc(b),true),a,b)){
@@ -62,14 +62,14 @@ int main(int argc,char**argv){
     nodes=0;for(auto&v:sol)v.clear();
     for(int i=0;i<8;i++)p[i]=i;
     for(int i=0;i<8;i++)for(int aa=0;aa<M;aa++){
-     N[i][aa]=deficit(aa)<=dmax&&safe(anchored(g,i,aa,i),12);
+     N[i][aa]=deficit(aa)<=cap&&safe(anchored(g,i,aa,i),12);
      for(int j=0;j<8;j++)if(j!=i){
       int m=0;
-      for(int bb=0;bb<M;bb++)if(deficit(aa)+deficit(bb)<=dmax&&N[i][aa]&&safe(anchored(g,i,aa,j,bb),12))m|=1<<bb;
+      for(int bb=0;bb<M;bb++)if(deficit(aa)+deficit(bb)<=cap&&N[i][aa]&&safe(anchored(g,i,aa,j,bb),12))m|=1<<bb;
       L[i][aa][j]=m;
      }
     }
-    attach(g,0,0,(ds+e-5)/2);nod+=nodes;
+    attach(g,0,0,cap);nod+=nodes;
     bool viable=false;
     for(int d1=0;d1<=dmax;d1++){
      int d2=ds-d1; if(sol[d1].empty()) continue; if(d2-d1>e-5) continue;

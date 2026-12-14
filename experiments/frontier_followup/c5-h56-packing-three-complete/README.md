@@ -1,0 +1,22 @@
+# C5 H56: three disjoint diamonds force four
+
+Take sixteen distinct sites in Euclidean three-space with minimum strong net size 12 for bounded open balls containing at least three sites. Let H be the graph of missing exact two-site traces. **If H is K4-free and has 56 edges, it cannot have a maximum packing of three diamonds.** Together with the [endpoint-star exclusion](../c5-h56-four-packing-star/README.md), it packs at most two. This statement does not address K4 or smaller packings.
+
+## Exchange choice
+
+Suppose the maximum is three. Among all such triples A,B,C choose one maximizing the number r of edges on the four remaining vertices R. When r=4 prefer a paw over a four-cycle. These are its only shapes at r=4; r≥5 would give a fourth diamond. Any diamond D inside A+R could replace A. Its complement in those eight sites must not improve the chosen residual; likewise for B,C.
+
+Write L for the sum of AB,AC,BC join sizes, at most 21 by the [H56 core lemma](../c5-h56-core/README.md). The three attachments to R use 41−L−r edges. Each has at most eight (an outside site sees at most two vertices in a diamond), and at most 11−r since R plus an anchor is the complement of two disjoint diamonds and so has ≤16 edges.
+
+If r≤2, every attachment has **at most seven** edges: in all 10,840 locally legal eight-edge attachments there is a replacement strictly increasing r. This small finite check in exchange.cpp loops over all labeled residuals with at most two edges, every attachment respecting the two-neighbor restriction into the fixed diamond, and all four-subsets as replacements. Hence r≤2 requires L≥41−2−21=18. Also r=3 requires L≥14, and r=4 requires L≥16.
+
+## Exhaustive charts
+
+We use the [H57 three-packing](../c5-h57-packing-three-complete/README.md) encoding (lexicographic four-set edge bits, diamonds 62, row-major joins) and inherited necessary tests with the H56 budgets.
+
+* L=14,…,17. The three-edge shapes 7,11,19 and four-edge shapes 30,39 suffice. Use every attachment of size ≤min(8,11−r) with deficit from eight at most the total L+r−17. Impose the single-anchor exchange condition above, including the paw tie-break when the residual is a four-cycle. Normalize each attachment independently by the corresponding diamond automorphisms and sort the triple. Apply every residual automorphism to all three together, renormalizing and sorting, keeping a lexicographic minimum. No interdiamond join was chosen yet: the relabeling cannot lose a completion. Cache all locally admissible joins of each pair with R, and try every ordered join-size triple in 0,…,7 summing to L. Test again after inserting each join.
+* L=18,…,21. No maximal-residual or paw pruning is needed. Order AB≥AC≥BC, normalize AB on both sides, AC on C alone, leaving BC fully labeled. Try all residual sites in nondecreasing order of deficit from six cross contacts, breaking ties by mask; allow repetitions. A prefix requiring more than L+4−17 deficit even with all remaining sites at the last deficit cannot occur. At four sites the remaining budget equals 4−r. Check the residual attachment cap and try all labeled r-edge masks on R. Ordering the sites loses no completions.
+
+At each stage local tests bound each common neighborhood by five vertices inducing a matching, with at most one edge at five and none for adjacent endpoints. Each edge may have at most three [forced completions](../c5-h12-strength/README.md), a triple independent and unique; adjacent forced pairs must satisfy [reciprocal obligations](../c5-reciprocal-diagonal-completions/README.md). These violations persist under adding edges. At completion every four-set must touch at least 56−36=20 edges. Test arbitrary four-diamond repackings by selecting the diamond covering site zero and two more disjoint diamonds, then checking the remaining four sites.
+
+Run `sh replay.sh` (C++17, Python 3.10+). LOW.txt after shape, attachment and cache counts gives roster count, local passes, nonempty join-list triples, first- and second-join passes, local completions and final survivors. HIGH.txt gives ordered join sizes, tried and safe anchor triples, then depth-indexed visits and residual-size-indexed local completions and final survivors. The Python audit checks shape, size and terminal coverage, not the individual predicates. Across 323,589 low rosters and 168,202 high safe anchor triples the 17+1,965 local completions give no final survivors. Counts are labeled charts, not isomorphism classes.

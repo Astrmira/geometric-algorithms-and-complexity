@@ -24,8 +24,12 @@ does not assume that total and would imply at most 56 edges, so e≤7.
   |a−b|≤1. Enumerate residuals as before, putting the smaller attachment
   deficit first. With d_A=16−a, d_B=16−b the total deficit is E−9.
   The individual search goes to its rounded-up half; pairs use the
-  exact total with difference at most one. There are 332,992 joined
-  charts tested and none pass.
+  exact total with difference at most one. There are 650,848 joined
+  charts tested and none pass. The attachment precompute must use
+  the rounded-up cap for both single and pair masks, exactly as the
+  full attachment search does. Earlier receipts clipped it to the
+  smaller side. The corrected case includes 317,856 additional
+  final comparisons (245,960 at E=10 and 71,896 at E=12).
 * **e=7:** Enumerate the ten normalized seven-join cores. The residual
   has E=8+d_A+d_B with E≤16. The twelve-site bound of 36 now says each
   diamond touches **at least 21**, not 22 as for H58, giving d_A,d_B≤7.
