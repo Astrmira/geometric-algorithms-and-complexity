@@ -218,6 +218,8 @@ $$
 
 ### B3　只观察无序超边时的强检测与恢复
 
+**统计极限推进到 c≥7/4。** [17 层有理自举](../experiments/frontier_followup/b3-critical-erasure-density-bootstrap/README.md)将同一临界擦除极限推广到固定 c≥1.75。
+
 **临界擦除的统计极限。** [树实验 Hellinger 收缩](../experiments/frontier_followup/b3-critical-erasure-tree-limit/README.md)对固定密度 c≥4 合拢真实的无标签重建上下界，给出可有效逼近的常数；不是高效推断算法。
 
 **密度 4 新区间。** [四态擦除证书](../experiments/frontier_followup/b3-critical-erasure-four-symbol-bracket/README.md)给出 0.5544749503 < κ < 0.5544752524。[末层分位报告](../experiments/frontier_followup/b3-terminal-quantile-channels/README.md)证明分位区间支配，并给出随机拆分优于一切三态确定方案的精确例子。
@@ -378,6 +380,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**含四团的 H60。** [两四团不共边](../experiments/frontier_followup/c5-h60-k4-linear-overlap/README.md)已解析排除；[四种规范标记](../experiments/frontier_followup/c5-h60-k4-four-rosters/README.md)有精确排除证书。含四团的大类仍未关闭。
+
 **无四团的 H60 已排除。** [剩余图穷举与 K4,4 终局](../experiments/frontier_followup/c5-h60-k4-free-closure/README.md)闭合五、六边接缝，结合[四边排除](../experiments/frontier_followup/c5-h60-join-four-residual-first/README.md)，得到该类至多 59 条缺失，即至少 61 个真实二点轨迹；含四团的 H60 仍开放。
 
 **等号结构再收紧。** [无四团时最多两块不相交菱形](../experiments/frontier_followup/c5-h60-three-diamonds/README.md)；[剩余八点的邻接容量](../experiments/frontier_followup/c5-h60-residual-congestion/README.md)排除两个四交边的正亏损情形。有四团时[排除全部共享同一锚的双附着标签](../experiments/frontier_followup/c5-h60-shared-anchor-k4/README.md)。未到普遍 61 条。
@@ -451,6 +455,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**反演同族仍无新球迹。** [Möbius 证书](../experiments/frontier_followup/c7-550-no-inversion/README.md)证明当前 550 构型经共同仿射条件数≤8261 再任意 Möbius 变换仍不能补回 71 条缺失球迹。
 
 **平面／球面障碍。** [共同平面图证书](../experiments/frontier_followup/c7-global-planar-cosphere/README.md)给至多 513；[允许八个离群点](../experiments/frontier_followup/c7-plane-sphere-outliers/README.md)仍至多 549。[曲面亏格证书](../experiments/frontier_followup/c7-surface-genus/README.md)迫使任何支撑 550 条的连接图具有至少 6 的可定向亏格或至少 9 的 Euler 亏格。任意三维的 551 仍开放。
 
