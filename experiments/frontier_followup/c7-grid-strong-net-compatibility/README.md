@@ -55,3 +55,15 @@ at least **85** sites. This remains a lower bound.
 Run `sh replay85.sh` for the exact ball checks, the earlier profile
 cases 0–9, and the additional compact census. The count and the
 decoder are deterministic.
+
+## Three-group constraints raise the lower bound to 86
+
+At total deficit 13, the two-group tests alone allow a compatible
+choice. Add the enclosed 753 exact three-group triples. During a
+search branch, a newly selected block and each already assigned
+block forbid any third vertex belonging to such a triple in each
+remaining block. The exact trace checks and the same compatibility
+search leave zero completions over all 865 possible deficit-13
+patterns. The complement thus has size at most 63−14=49, proving a
+strong net needs **at least 86** sites. Attainability remains open.
+Replay the entire chain with `sh replay86.sh`.
