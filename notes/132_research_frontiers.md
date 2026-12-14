@@ -64,6 +64,8 @@
 
 ### A2　二维无向最少边可导航图的精确复杂性
 
+**匹配因子压缩。** [碰撞块因子树](../experiments/frontier_followup/a2-collision-factor-tree/README.md)在有界主图树宽或满足端口条件的因子森林中保留精确最优；真实几何中可有任意多独立强制碰撞块。一般仅按 k 参数化仍开放。
+
 **两个例外点不可能发生共享后缀碰撞。** [相邻例外点证书](../experiments/frontier_followup/a2-neighbor-live-collisions/README.md)进一步把匹配调用减至 $O(\log N)$；三个例外点[可被真实严格需求强制发生碰撞](../experiments/frontier_followup/a2-forced-k3-shared-cut/README.md)。
 
 **任意间距三行：只枚举发生冲突的列间隙。** [精确算法](../experiments/frontier_followup/a2-cut-collision-compression/README.md)把共享后缀的枚举因子由 $N^k$ 降到 $N^{\lfloor k/2\rfloor}$（另有参数因子和多项式开销）。有两个例外点时只需线性次数的匹配求解；不碰撞的最优归属是 FPT 子类，一般情形仍未定。
@@ -213,6 +215,8 @@ $$
 <a id="b3"></a>
 
 ### B3　只观察无序超边时的强检测与恢复
+
+**密度 4 新区间。** [四态擦除证书](../experiments/frontier_followup/b3-critical-erasure-four-symbol-bracket/README.md)给出 0.5544749503 < κ < 0.5544752524。[末层分位报告](../experiments/frontier_followup/b3-terminal-quantile-channels/README.md)证明分位区间支配，并给出随机拆分优于一切三态确定方案的精确例子。
 
 **置信度上界再收紧。** [有限 Blackwell 网格](../experiments/frontier_followup/b3-critical-confident-genie/README.md)在密度 4 给出 $\kappa<0.55447531$，与三态构造合得不足 $9.6×10^{-7}$ 的区间。
 
@@ -370,6 +374,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**H60 的不相交菱形。** [剩余图优先证书](../experiments/frontier_followup/c5-h60-join-four-residual-first/README.md)排除四连接边；K4-free 时只余五或六条。并未排除 H61。
+
 **等号结构再收紧。** [无四团时最多两块不相交菱形](../experiments/frontier_followup/c5-h60-three-diamonds/README.md)；[剩余八点的邻接容量](../experiments/frontier_followup/c5-h60-residual-congestion/README.md)排除两个四交边的正亏损情形。有四团时[排除全部共享同一锚的双附着标签](../experiments/frontier_followup/c5-h60-shared-anchor-k4/README.md)。未到普遍 61 条。
 
 **16 点、最小强网为 12 时至少有 60 条精确二点球迹。** [无条件证书](../experiments/frontier_followup/c5-universal-60/README.md)包括退化布局；[等号结构](../experiments/frontier_followup/c5-h60-deeper-structure/README.md)把余下的无四团情形限制到菱形之间有 4–6 条交边。能否达到 60，尚未解决。
@@ -413,6 +419,8 @@ $$
 <a id="c6"></a>
 
 ### C6　空球接触、空单形与多胞体刻面
+
+**任意有限编码的尺度下界。** [鲁棒边界打包](../experiments/frontier_followup/c6-finite-robust-packing-cyclic/README.md)给出接触体积与余量的定量权衡，并闭合循环多胞体模型的维度；一般放弃鲁棒性的有限维度仍开放。
 
 **有限仿射纤维也有紧维数。** [显式整数面板](../experiments/frontier_followup/c6-finite-affine-fiber/README.md)证明 $3s+2$ 是允许任意共享仿射纤维后立体投影的最坏情形维数；任意非线性有限编码未定。
 
