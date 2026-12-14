@@ -64,6 +64,8 @@
 
 ### A2　二维无向最少边可导航图的精确复杂性
 
+**两个例外点不可能发生共享后缀碰撞。** [相邻例外点证书](../experiments/frontier_followup/a2-neighbor-live-collisions/README.md)进一步把匹配调用减至 $O(\log N)$；三个例外点[可被真实严格需求强制发生碰撞](../experiments/frontier_followup/a2-forced-k3-shared-cut/README.md)。
+
 **任意间距三行：只枚举发生冲突的列间隙。** [精确算法](../experiments/frontier_followup/a2-cut-collision-compression/README.md)把共享后缀的枚举因子由 $N^k$ 降到 $N^{\lfloor k/2\rfloor}$（另有参数因子和多项式开销）。有两个例外点时只需线性次数的匹配求解；不碰撞的最优归属是 FPT 子类，一般情形仍未定。
 
 **三行可按例外数精确求解。** [例外象限与原边匹配](../experiments/frontier_followup/a2-three-row-exception-matching/README.md)允许任意有理边价与间距，无间距比限制；不推出一般三行多项式。
@@ -211,6 +213,8 @@ $$
 <a id="b3"></a>
 
 ### B3　只观察无序超边时的强检测与恢复
+
+**置信度上界再收紧。** [有限 Blackwell 网格](../experiments/frontier_followup/b3-critical-confident-genie/README.md)在密度 4 给出 $\kappa<0.55447531$，与三态构造合得不足 $9.6×10^{-7}$ 的区间。
 
 **密度 4 的擦除临界系数：** [三态导出](../experiments/frontier_followup/b3-critical-erasure-ternary-report/README.md)把无标签重建的可达 κ 提高到 0.55447435 以上；此前上界 0.55447540 不变。
 
@@ -366,6 +370,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**等号结构再收紧。** [无四团时最多两块不相交菱形](../experiments/frontier_followup/c5-h60-three-diamonds/README.md)；[剩余八点的邻接容量](../experiments/frontier_followup/c5-h60-residual-congestion/README.md)排除两个四交边的正亏损情形。有四团时[排除全部共享同一锚的双附着标签](../experiments/frontier_followup/c5-h60-shared-anchor-k4/README.md)。未到普遍 61 条。
+
 **16 点、最小强网为 12 时至少有 60 条精确二点球迹。** [无条件证书](../experiments/frontier_followup/c5-universal-60/README.md)包括退化布局；[等号结构](../experiments/frontier_followup/c5-h60-deeper-structure/README.md)把余下的无四团情形限制到菱形之间有 4–6 条交边。能否达到 60，尚未解决。
 
 **16 点、最小强网为 12 时的下界升至 59 条。** [四团与无四团两类有限排除](../experiments/frontier_followup/c5-universal-59/README.md)涵盖退化布局；存在性仍开放。
@@ -408,7 +414,9 @@ $$
 
 ### C6　空球接触、空单形与多胞体刻面
 
-**连续精确支撑与有限符号数据分离。** [拓扑下界与进位编码](../experiments/frontier_followup/c6-shared-support-scalarization/README.md)证明 c 通道 s 次多项式束的连续支撑维数恰为 $(c+2)(s+1)-1$；有限有理数据可压为 $3s+2$ 维，未定一般最优维数与独立数速度。
+**有限仿射纤维也有紧维数。** [显式整数面板](../experiments/frontier_followup/c6-finite-affine-fiber/README.md)证明 $3s+2$ 是允许任意共享仿射纤维后立体投影的最坏情形维数；任意非线性有限编码未定。
+
+**连续精确支撑与有限符号数据分离。** [拓扑下界与进位编码](../experiments/frontier_followup/c6-shared-support-scalarization/README.md)证明 c 通道 s 次多项式束的连续支撑维数恰为 $(c+2)(s+1)-1$；有限有理数据可压为 $3s+2$ 维，未定一般最优维数与独立数速度。[有限压缩的稳定性边界](../experiments/frontier_followup/c6-finite-support-uniform-regularity/README.md)说明，低于连续门槛不能同时保持统一连续模与固定原坐标距离下的正裕量。
 
 **13 维双线性构造。** [实有理刻面构造](../experiments/frontier_followup/c6-bilinear-scroll-facets/README.md)将该维度无完整刻面集上界的分母从 42 改到 124/3。
 
@@ -431,6 +439,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**550 布局有严格局部屏障。** [179 个有理阻断证书](../experiments/frontier_followup/c7-550-local-exact-frontier/README.md)排除坐标扰动至多 $2^{-98}$（载体单位）时新增任何一条目标迹，即使可重选全部球心和半径；不是全局上界。
 
 **同一布局 550/621，012 与 234 均全满。** [严格整数见证](../experiments/frontier_followup/c7-550-full-both/README.md)保留旧迹；[删除松弛](../experiments/frontier_followup/c7-550-deletion-relaxation/README.md)的精确最少删除数为 25。这不是搬动 25 点即可在原问题实现全部。
 
