@@ -1,0 +1,23 @@
+# Intrinsic sign compression and a bit–overlap tradeoff
+
+Fix the actual data positions. For each t choose any subset of the horizontal labels on which the correct column decisions on **all rows** can be strictly expressed by linear functionals of X=(1,x,|x|²) in a space of dimension ≤3. Independently choose analogous subsets for the other direction, again permitting unrelated functionals and spaces even for the very same cell. These are replacements, not restrictions on the powers used by the original balls. They need not preserve distances, slack values, or signs of the leading quadratic coefficients. Write α for the fraction of cells marked in both directions.
+
+**Theorem.** For rational data of maximum bit size b, and also counting just the rational queries of a single physical table when the masks are certified by actual low-rank powers, one has
+```
+ b (log m + log(1/α)) = Ω(m²).
+```
+The assertion is vacuous when α=0. Thus at b≤Cm for any fixed C, every such overlap is exponentially small in m. In particular even lists of exp(o(m)) independent sign-compression patches per fibre on both sides can cover only exponentially few cells simultaneously, by the random mask choice in [MASKS](MASKS.md). The query-only statement must not be applied to arbitrary sign replacements on uncharged data: choosing new short points need not preserve those replacements.
+
+## Any strict rank-three description has a positive chart
+
+Enlarge each span to dimension three if needed. In the five-dimensional coefficient space perturb its ordered basis infinitesimally while retaining the coefficients of each test in that basis; all finitely many strict signs persist. We may therefore assume a nonzero quadratic coefficient occurs and that the two-dimensional subspace of affine forms in the span has independent linear parts: these are open dense rank tests, as is seen by projecting the basis to the coefficients of |x|² and the first two spatial coordinates and avoiding a zero determinant. Write that affine pair as u·(x−a),v·(x−a) and normalize one quadratic form to leading coefficient one. By adding affine forms to it we get |x−o|²+β with o on the common vanishing line a+span(u,v)^⊥ (project the original centre onto this line). If β>0 we are done. Otherwise choose p=o+w with w in span(u,v) of length √(−β). Then |x−p|² belongs to the span, by subtraction of 2w·(x−o). Replace this basis element by |x−p|²+ε with ε>0 sufficiently small. This yields the desired positive chart. Fixed-dimensional selection works as in [the main proof](README.md). This argument requires strict comparisons for the replacements; ties on ordinary ball misses are handled separately in the original positive-chart argument.
+
+## Allowing subexponential losses
+
+If the asserted bound fails on a sequence, put ρ=log m+log(1/α). Since distinct anchors require b=Ω(m), we have ρ=o(m) and bρ=o(m²). Choose h=⌈C_mρ⌉ with C_m→∞ sufficiently slowly that bh=o(m²) and h=o(m). In [the mask argument](MASKS.md), replace inverse-polynomial densities by exp(−O(ρ)), using α²/100 as the initial discard threshold for |G_t|/q^m. The costs of dyadic grouping and of ignoring low-density vertical prefixes have negative log at most O(ρ) on retained populations. The constant paired-colour probabilities are unchanged. Conditional entropy cost on the full depth is O(ρ)=o(m); stopping and fixed-length descendant-density arguments are unchanged. The unconditional failure costs exp(−Ω(h)+O(log m)) of growth and band trials still survive conditioning.
+
+For the **start** test M_v=o(m), do not divide a probability exp(−Ω(m/h)) by the sparse density. Instead take ρ'→0 sufficiently slowly that b/(ρ'm)=o(m/h). There are o(m/h) actual successes of the two-step trials with M_v>ρ'm on each parity (a success of positive span costs ≥ρ'm/2, and a drop to zero ends the process). The same exponential moment test shows that ≥εm such trials have probability exp(−Ω_ε(m)) for each fixed ε>0. Hence only o(m) positions in conditional mean need be excluded, which suffices for selection by occupied bands. Total log-span change through O(h) steps still loses o(m) positions by bh=o(m²).
+
+Finally sampling costs O_q((m/h)ρ)=o(m) in negative log, and recording positions and bins costs O_q((m/h)log m)=o(m). Thus T retains relative density exp(−o(m)). The number of volume flags is O(1+b/m)=o(m/h); the global radius and simultaneous local exclusions have probability exp(−Ω(m)) just as before. This gives the same contradiction.
+
+No statement here bounds the unrestricted sign rank of an abstract matrix with arbitrary row embeddings. The low rank must be available **within** the five lifted Euclidean features of the same three-dimensional positions.
