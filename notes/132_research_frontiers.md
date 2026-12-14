@@ -64,6 +64,8 @@
 
 ### A2　二维无向最少边可导航图的精确复杂性
 
+**任意间距三行：只枚举发生冲突的列间隙。** [精确算法](../experiments/frontier_followup/a2-cut-collision-compression/README.md)把共享后缀的枚举因子由 $N^k$ 降到 $N^{\lfloor k/2\rfloor}$（另有参数因子和多项式开销）。有两个例外点时只需线性次数的匹配求解；不碰撞的最优归属是 FPT 子类，一般情形仍未定。
+
 **三行可按例外数精确求解。** [例外象限与原边匹配](../experiments/frontier_followup/a2-three-row-exception-matching/README.md)允许任意有理边价与间距，无间距比限制；不推出一般三行多项式。
 
 **两行不要求间距比。** [按行压缩的精确扫描和两行匹配](../experiments/frontier_followup/a2-row-profile-and-thin-matching/README.md)证明任意间距两行可多项式精确求解，并降低一般直积扫描指数。
@@ -114,6 +116,8 @@
 <a id="a4"></a>
 
 ### A4　欧氏与双曲三维的精确 LP 间隙
+
+**任意加权欧氏三维支撑、整数最优为 3 时，LP 间隙至多 2.76954。** [三元超图与线段深度](../experiments/frontier_followup/a4-segment-depth-good-triples/README.md)允许非凸支撑；不适用于所有整数预算。
 
 **双曲共振。** [精确曲率的四阶谐波](../experiments/frontier_followup/a4-hyperbolic-shell-resonance/README.md)给双侧线性 LP 下降，而几乎处处非共振半径的平滑均值零扰动是二阶。一般 3D 最坏比不由此决定。
 
@@ -207,6 +211,8 @@ $$
 <a id="b3"></a>
 
 ### B3　只观察无序超边时的强检测与恢复
+
+**密度 4 的擦除临界系数：** [三态导出](../experiments/frontier_followup/b3-critical-erasure-ternary-report/README.md)把无标签重建的可达 κ 提高到 0.55447435 以上；此前上界 0.55447540 不变。
 
 **精确找回原超边的擦除阈值。** [双点投影的临界恢复定理](../experiments/frontier_followup/b3-critical-pair-erasure/README.md)给出阈值 n(1−h)²，并钉住无种植模型的临界成功率；不是标签恢复。
 
@@ -360,6 +366,8 @@ $$
 
 ### C5　三点球迹、有限极值与遗漏数
 
+**16 点、最小强网为 12 时至少有 60 条精确二点球迹。** [无条件证书](../experiments/frontier_followup/c5-universal-60/README.md)包括退化布局；[等号结构](../experiments/frontier_followup/c5-h60-deeper-structure/README.md)把余下的无四团情形限制到菱形之间有 4–6 条交边。能否达到 60，尚未解决。
+
 **16 点、最小强网为 12 时的下界升至 59 条。** [四团与无四团两类有限排除](../experiments/frontier_followup/c5-universal-59/README.md)涵盖退化布局；存在性仍开放。
 
 **16 点、最小强网为 12 时至少有 58 条精确二点球迹。** [新的有限排除](../experiments/frontier_followup/c5-universal-58/README.md)不假设一般位置；此类配置是否存在仍开放。
@@ -400,6 +408,8 @@ $$
 
 ### C6　空球接触、空单形与多胞体刻面
 
+**连续精确支撑与有限符号数据分离。** [拓扑下界与进位编码](../experiments/frontier_followup/c6-shared-support-scalarization/README.md)证明 c 通道 s 次多项式束的连续支撑维数恰为 $(c+2)(s+1)-1$；有限有理数据可压为 $3s+2$ 维，未定一般最优维数与独立数速度。
+
 **13 维双线性构造。** [实有理刻面构造](../experiments/frontier_followup/c6-bilinear-scroll-facets/README.md)将该维度无完整刻面集上界的分母从 42 改到 124/3。
 
 **多项式束降低维数和指数。** [d≥3s+2 的新构造](../experiments/frontier_followup/c6-polynomial-pencil-facets/README.md)在 d=8 将指数分母从 50 降至 22.5，高维家族线性而非二次；与图平面方案取强者。
@@ -421,6 +431,8 @@ $$
 <a id="c7"></a>
 
 ### C7　包络、几何实现与旧构造的剩余问题
+
+**同一布局 550/621，012 与 234 均全满。** [严格整数见证](../experiments/frontier_followup/c7-550-full-both/README.md)保留旧迹；[删除松弛](../experiments/frontier_followup/c7-550-deletion-relaxation/README.md)的精确最少删除数为 25。这不是搬动 25 点即可在原问题实现全部。
 
 **同一布局 544/621，234 层全满。** [四个微小高度变化](../experiments/frontier_followup/c7-544-two-middle-full-234/README.md)在 540 布局上净增四条，旧迹全保留。[纯中层数的独立取舍](../experiments/frontier_followup/c7-middle-pareto/README.md)：536 布局含四条 123，533 布局含五条。[对 544 布局直接复核](../experiments/frontier_followup/c7-544-moving-site-lower/README.md)：实现全部仍至少要搬 25 个点。
 
