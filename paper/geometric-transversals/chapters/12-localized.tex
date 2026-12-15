@@ -1,0 +1,61 @@
+\lead{Concentrating the cost on selected thresholds}
+\begin{lemma}\label{lem:localized-rows}
+Let $L=\max\{1,\ceil{\log_2 m}\}$ for $m$ rows, and $\Phi(x)=(1+\ln(1+x))^2$. For any measurable $E\subset(0,\infty)$ of logarithmic length $h=\int_E ds/s$,
+\[
+                \int_E T(s)\,ds\le C W L\Phi(\min\{h,L\}).
+\]
+For any finite set $G$ of positive integers and $a>0$, the same right side multiplied by $a$ bounds $\sum_{r\in G} T(r/a)$ with $h=\sum_{r\in G}1/r$.
+\end{lemma}
+\begin{proof}
+For $h>L$ use the full integral estimate with the smallest power of two $p\ge L$. The discrete estimate follows here from monotonicity, since $T(r/a)\le a\int_{(r-1)/a}^{r/a}T(s)\,ds$.
+
+Suppose $h\le L$. Take $B$ the smallest power of two at least $\max(1,h)$, and $D=\ceil{L/B}$. Pad the row order on the right to the leaves of a complete tree of height $D$ with $2^B$ children per internal node. Assign each nonsingleton vertical interval just once, at the node where its endpoint rows first enter distinct children. Its two end pieces are a suffix in the first child and a prefix in the last. Its middle covers all children strictly between them. Assign a singleton to the parent of its leaf as a middle covering one child. A piece retains its horizontal interval and its full weight.
+
+At threshold $s$, cover each end group separately at $s/(4D)$, grouping by child and orientation. The sweep and the total end weight bound $2W$ give cost at most $16DW/s$. The integrated cost on $E$ is at most $16DWh$. At each internal node cover the middles at $s/(2D)$ in the order of its children. The full integral estimate on at most $2^B$ rows and total middle weight at most $W$ give integrated cost at most
+\[
+             256 D W B (1+\log_2 B)^2.
+\]
+Lift every purchase to its parent rectangle. Only nodes on the query row's path contribute, with at most two end groups and one middle group at any node. A point missed by the purchases has weight strictly less than
+$D(2s/(4D)+s/(2D))=s$.
+Since $DB\le L+B\le3L$, the estimates give the asserted integral. In the discrete case sum the sweep estimate directly at $s=r/a$ and bound the sum for each middle group by $2aD$ times its full integral. This includes $r=1$.
+\end{proof}
+
+\lead{Compressing rows at the lowest threshold}
+Put mass $w$ on each endpoint row of a vertical interval of weight $w$, counting both endpoints on a singleton. Fix $0<s_0\le W$. Greedily take the longest initial block of remaining rows of endpoint mass at most $s_0/2$, or a singleton if the first row already exceeds that budget. Consecutive blocks have combined mass greater than $s_0/2$. Pairing consecutive blocks disjointly bounds their number by $1+8W/s_0$.
+
+Keep a rectangle on just the blocks wholly inside its vertical interval. The retained blocks are consecutive. On a nonsingleton block every partly covering rectangle has an endpoint in the block, so each point loses at most $s_0/2$ weight. A singleton loses none. A cover in the compressed instance therefore gives $T(s)\le T_{\rm comp}(s/2)$ for $s\ge s_0$. In particular for unit weights, $G\subseteq[r_0,N]\cap\Z$ and $L_0=1+\ln(N/r_0)$, Lemma~\ref{lem:localized-rows} gives
+\begin{equation}\label{eq:rect-local}
+       \sum_{r\in G}\tau_r\le C N L_0\Phi(\min\{h,L_0\}),
+       \qquad h=\sum_{r\in G}1/r .
+\end{equation}
+The constant absorbs the change of logarithm and the factor two from compression.
+
+To obtain the upper half of \eqref{eq:rect-pointwise}, apply \eqref{eq:rect-local} to the entire integer interval $[\ceil{r/2},r]$. Its logarithmic length is at most two, $L_0\le 1+\ln(N/r)+\ln 2$, and the left side is at least $(r/2)\tau_r$ by monotonicity. Divide by $r/2$ and also use $\tau_r\le N$.
+
+\begin{proof}[Proof of Theorem~\ref{prop:rectangle}]
+Consider $r_0\ge\lambda_N$ and $r_1\ge r_0$ with $1+\ln(N/r_1)\ge L_0/2$. If one sample attains $\eta H(N,r)$ on a set $G$ in this window, \eqref{eq:rect-pointwise} and \eqref{eq:rect-local} imply
+\[
+       \eta h\le C\Phi(h),\qquad
+       h\le C'\eta^{-1}\ln^2(2/\eta).
+\]
+Indeed $1+\ln(N/r)\le r$ here. For the inversion, $h/\Phi(h)$ is increasing for large $h$ and substituting $A\eta^{-1}\ln^2(2/\eta)$ gives a ratio at least $C/\eta$ for a sufficiently large absolute $A$.
+
+Set $r_0=\max(u,\lambda_N)$. When $v\ge r_0$, choose $r_1=\floor{\sqrt{r_0v}}$. The displayed window condition holds, and
+\[
+ \sum_{r=r_0}^{r_1}\frac1r\ge\ln\frac{r_1+1}{r_0}
+                         \ge\tfrac12\ln(v/r_0).
+\]
+Every threshold in this interval must be covered by some sample's success set. Summing their length bounds and using $K_\eta\ge1$ proves the lower estimate. For the upper estimate apply the geometric grouping of Lemma~\ref{lem:compare}, starting its bins at $H(N,v)$. By \eqref{eq:rect-pointwise} the ratio $H(N,u)/H(N,v)$ is bounded by $C(v/r_0)(1+\ln(v/r_0))$ if $v\ge r_0$, and by an absolute constant otherwise. This proves the result on every interval.
+\end{proof}
+
+\lead{When the number of samples is prescribed}
+For $I=[N^a,N^b]\cap\Z$, $0<a<b<1$, let $R_k$ be the largest possible minimum over $r\in I$ of the fraction of $H(N,r)$ attained by the best of $k$ samples. For $1\le k\le\ln N$ and sufficiently large $N$,
+\begin{equation}\label{eq:rect-efficiency}
+ c_{a,b}\frac{k}{\ln N}\le R_k\le
+ \min\left\{1,C_{a,b}\frac{k}{\ln N}\Phi\left(\frac{\ln N}{k}\right)\right\}.
+\end{equation}
+Assign every threshold to a maximizing sample. The resulting sets have logarithmic lengths summing to $\Theta_{a,b}(\ln N)$. Apply \eqref{eq:rect-local} separately and sum, using $\Phi''(x)=-2\ln(1+x)/(1+x)^2\le0$ and \eqref{eq:rect-pointwise}. This proves the upper bound.
+
+For the lower bound distribute the occupied dyadic threshold bins as evenly as possible among the $k$ samples. Each sample has at most $t=O_{a,b}(1+(\ln N)/k)$ bins. Give each assigned bin $m=\floor{N/t}$ rectangles and use the parity example at the bin's largest threshold $r$ with $m$ in place of $N$. Uniformly, $r\gg\ln m$ and $\ln(m/r)=\Omega_b(\ln N)$. Place the components far apart and fill the sample to size $N$ away from all witness points. Monotonicity preserves the lower bound throughout a bin, where $H(N,\cdot)$ varies by only a bounded factor. This proves \eqref{eq:rect-efficiency}. The dependence on a vanishing fraction $\eta$ and the optimal full integral remain open.
+
+\sources{Note~98 and the \recent{c3-dual-rectangle-menu}{localized rectangle argument}.}

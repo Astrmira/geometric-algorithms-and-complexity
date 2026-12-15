@@ -1,6 +1,6 @@
 # 132　从 ANN 到计算复杂性与离散几何的待研究问题
 
-**2026-12-13 问题表**　[12 月 14 日状态索引](../docs/frontiers.md) · [已知界与条件推论](../docs/results.md) ·　[本阶段精确算法计划](136_exact_algorithm_plan.md) · [按主题查原始笔记](research_sources.md) · [原七项路线图](33_open_problems_and_next_frontiers_roadmap.md#L40) · [合并结果与复核范围](55_research_review_guide.md) · [维数归约候选证明](133_dimension_parameter_hardness.md) · [完整分裂的线性轮数](134_linear_split_rank.md)
+**2026-12-15 问题表**　[研究状态索引](../docs/frontiers.md) · [已知界与条件推论](../docs/results.md) ·　[本阶段精确算法计划](136_exact_algorithm_plan.md) · [按主题查原始笔记](research_sources.md) · [原七项路线图](33_open_problems_and_next_frontiers_roadmap.md#L40) · [合并结果与复核范围](55_research_review_guide.md) · [维数归约候选证明](133_dimension_parameter_hardness.md) · [完整分裂的线性轮数](134_linear_split_rank.md)
 
 研究从一个构图问题开始。给定数据点和边数预算，能否让每个源点对每个样本目标都至少有一步严格靠近目标的选择？有向图允许逐源求最小覆盖，进而引出了半空间、整数间隙和证明复杂性。研究覆盖的极值又产生了强网、包络和多胞体问题。回到实际检索，还要处理量化误差、搜索路径和样本外查询。
 
@@ -36,7 +36,7 @@
 | [B5](#b5) | 非局部证书及证明复杂性 | 分裂轮数与残差的关系、松弛次数与间隙的联合规律 |
 | [C1](#c1) | 自由三维球，同一样本 | 全部门槛、固定点列、分布版本 |
 | [C2](#c2) | 自由三维球，单个门槛 | 对数位精度、点间距和重叠结构 |
-| [C3](#c3) | 多套样本的代价 | 椭圆、柱面球、对偶矩形的套数紧阶 |
+| [C3](#c3) | 多套样本的代价 | 椭圆和球的套数紧阶，对偶矩形作已解对照 |
 | [C4](#c4) | 轴平行椭圆 | 有限轴比集、精度与支撑弧限制 |
 | [C5](#c5) | 球迹的有限极值 | 16 至 19 点、遗漏数常数与门槛过渡 |
 | [C6](#c6) | 空单形与刻面横截 | 最优速度、禁止单纯形刻面后的最低维数 |
@@ -92,8 +92,8 @@ $$
 
 **2026-12-15 进度。** 记整数最优值为 $K$，分数最优值为 $W$。欧氏三维有两个独立问题。
 
-- **固定 $K=3$。** 记 $G_3=\sup_{K=3}3/W$。[合作者的加权点对深度推导](https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/1b50872e1d2b3cdf952e79fa3fdb873d5c83c3dc8702f4e0db0407b90e61f8e2/experiments/frontier_followup/a4-segment-depth-good-triples/README.md)给出 $G_3\le2.76954$。本地另有待复核的等式 $G_3=3(1-\delta_\downarrow)$。在有限加权点集上，对每对点取包含二者的闭下半空间的最小概率质量，再取所有点对的最大值，最后对所有点集和权重取下确界，得到 $\delta_\downarrow$。构造已核验三个规模，一般证明待独立复核。
-- **全局间隙能否超过 3。** [小分数值定理](42_euclidean_three_dimensional_gap.md#L121)与[三维吻数界](../paper/geometric-transversals/chapters/17-depth.tex#L256)将可能的反例限制为 $5\le K\le12$。即使确定 $G_3$，仍需单独处理这些情形。
+- **固定 $K=3$。** 记 $G_3=\sup_{K=3}3/W$。[第 17 章的加权线段深度证明](../paper/geometric-transversals/chapters/17-segment.tex)给出 $G_3\le138477/50000=2.76954$。对有限概率支撑，有一对点使包含它们的每个闭半空间的质量都至少为 $3841/50000$。证明使用 Baber 的超图密度界，Lean 将这个输入列为假设。另一个问题是能否得到等式 $G_3=3(1-\delta_\downarrow)$。在有限加权点集上，对每对点取包含二者的闭下半空间的最小概率质量，再取所有点对的最大值，最后对所有点集和权重取下确界，得到 $\delta_\downarrow$。这一等式的本地构造已核验三个规模，一般证明待独立复核。
+- **全局间隙能否超过 3。** [小分数值定理](42_euclidean_three_dimensional_gap.md#L121)与[三维吻数界](../paper/geometric-transversals/chapters/17-depth.tex#L258)将可能的反例限制为 $5\le K\le12$。即使确定 $G_3$，仍需单独处理这些情形。
 
 | 子问题 | 当前边界和下一步 |
 |---|---|
@@ -226,7 +226,8 @@ $$
 
 - **已知正面。** [36y](36y_simultaneous_ball_scales_on_one_point_set.md) 给多个指定尺度。[41](41_simultaneous_strong_nets.md)、[65](65_paired_ball_scales.md)、[66](66_universal_ball_sequence.md)、[75](75_strips_and_four_dimensional_scales.md)、[93](93_fixed_sequence_unit_balls.md) 从五维到四维单位球，已可用一条对数位有理点列覆盖全部门槛，并有无原子分布版本。手册原存在性目标不指定三维。
 - **三维范围。** [79](79_shared_digit_paths.md)、[99](99_permuted_digit_paths.md)、[100](100_shared_permuted_paths.md) 研究共用低门槛样本。[110](110_threshold_profile.md) 在固定临界比例窗口共用样本得到首项。[117](117_shared_polylog_thresholds.md) 对每个预先固定的 $A$，可用一组点覆盖 $1\le r\le(\ln N)^A$。常数与点集可以依赖 $A$，不能改成随 $N$ 增长的幂。
-- **已排除的构造。** [82](82_multitree_scale_obstruction.md) 限制两族层状块的乘积表，[83](83_multitree_sharpness.md) 给相应模型的紧例，[98](98_rectangle_scale_integral.md) 研究固定矩形表。[118](118_interval_scale_budget.md)、[119](119_sparse_digit_scale_obstruction.md) 限制区间开关与数字表。[120–123](120_all_balls_on_digit_samples.md) 分别覆盖特定数字样本上的表外球和允许碰撞的地址。[124–128](124_one_sided_information.md) 推进到受限三角形、椭圆和多项式柱面。每一步都要保留原来的支撑、查询或精度假设。
+- **连续点列与删点。** [第 10 章](../paper/geometric-transversals/chapters/10-exchanges.tex)将三维结果加强到同一有理点列。任取连续 $N$ 项，任留 $M$ 项，令 $Q=rN/M$。对每个固定 $A>0$，只要 $Q\le(\log_2 N)^A$，含公共内球的单位球已迫使选取 $\Omega_A(M\min\{1,(\ln N)/r\})$ 个点。更宽的次幂窗口有部分增益。另有[固定无原子分布](../paper/geometric-transversals/chapters/10-clocks.tex)对全部质量门槛给出 $\Omega(R[1+\ln(1+\ln R)])$，以及[独立抽样](../paper/geometric-transversals/chapters/10-occupancy.tex)的几乎必然发散结论。两者都还缺自由三维的全窗口完整对数。
+- **已排除的构造。** [82](82_multitree_scale_obstruction.md) 限制两族层状块的乘积表，[83](83_multitree_sharpness.md) 给相应模型的紧例，[98](98_rectangle_scale_integral.md) 研究固定矩形表。[118](118_interval_scale_budget.md)、[119](119_sparse_digit_scale_obstruction.md) 限制区间开关与数字表。[120–123](120_all_balls_on_digit_samples.md) 分别覆盖特定数字样本上的表外球和允许碰撞的地址。[124–128](124_one_sided_information.md) 推进到受限三角形、椭圆和多项式柱面。每一步都要保留原来的支撑、查询或精度假设。 [第 12 章](../paper/geometric-transversals/chapters/12-samples.tex)另有擦除初位、截短前缀、方差障碍与平行线模型的界。共同五维行约束强于逐个实现查询。八维的相关重排能达到上面所需的多项式窗口，降到三维还缺实现。
 - **建议先做。** 固定 $I=[N^{1/3},N^{2/3}]\cap\mathbb Z$。尝试给同一自由三维样本在整个 $I$ 上的下界，或证明每个候选都在某个门槛跌至逐点最优值的消失比例。若有构造，再问能否使用单位球、对数位前缀的固定无限点列，以及一个固定无原子分布的几乎必然前缀结论。
 
 <a id="c2"></a>
@@ -239,6 +240,8 @@ $$
 |---|---|---|
 | 短坐标 | [48](48_short_integer_ball_grid.md)、[49](49_congruent_balls_tangent_to_a_line.md) 给自由三维平方对数位构造。[109](109_short_interval_tables.md) 的半空间对数位结果依赖不同的实现。 | 尝试非平行中心或不同关联表。[85](85_parallel_ball_grid_precision.md)、[90](90_parallel_centers_arbitrary_radii.md) 的必要性依赖平行中心和指定表，不能当作一般下界。 |
 | 支撑和查询限制 | [71](71_radius_counts_on_a_cylinder.md) 处理柱面共切球的半径种数。[72](72_grid_precision_obstruction.md)、[73](73_bit_bounds_for_cylinder_and_ellipses.md) 给柱面球、轴平行椭圆的精度限制。相应规模下对数位只达双对数阶。 | 去掉曲面支撑，单独核对第三坐标提供的自由度。双切椭圆的少点迹位数另见 [80](80_two_arms.md)、[81](81_two_tangents_precision.md)。 |
+| 提升后的秩 | [十四列评价](../paper/geometric-transversals/chapters/11-darboux.tex)秩至多 12 时无条件线性，至多 13 时 $B$ 位给 $O(\min\{N,R[1+\ln\min\{R,B\}]\})$。对[成对二次方程](../paper/geometric-transversals/chapters/11-uniform.tex)，固定方程的统一锐指数为 3，允许方程随样本移动时有 $6-\epsilon$ 的充分指数。 | 确定移动方程的锐指数。构造对数位难例需同时绕开低秩界和小残差界。 |
+| 乘积表与扰动 | [乘积表](../paper/geometric-transversals/chapters/11-product-precision.tex)在指定召回率、假阳性预算 $F$ 及固定字母表下，深度 $L$ 的最优位数为 $\Theta(L^2/\ln(2+F/L))$。 | 研究表外实现。[第 11 章](../paper/geometric-transversals/chapters/11-entropy.tex)将短编码难例与有限熵密度的异常抽样联系起来，须保留相应的块长与概率假设。 |
 | 密度与点间距 | [67](67_entropy_ball_nets.md) 给单尺度熵界。设 $S=\operatorname{diam}(P)/(N^{1/3}\min_{x\ne y}\|x-y\|)$。[68](68_spread_ball_nets.md) 的三维界在未饱和区相差 $\sqrt{\ln S}$ 与 $\ln S$，四维以上已匹配。 | 确定三维对 $N,R,S$ 的联合紧阶。相距很近与表示所需的绝对位数不是同一条件。 |
 | 低共度高平均度 | [29](29_last_breath_alteration_and_s3_frontiers.md)、[30](30_volumetric_paradox_and_moat_collapse.md) 讨论抽样、容器法和构型限制。[102](102_projected_ball_order.md)、[103](103_sparse_ball_incidence.md) 在对数位下限制稀疏关联，[112](112_overlap_entropy.md) 放宽了交集但仍要求投影分散。 | 原单对数下界已绕开这一途径。当 $r=\Theta(\ln N)$ 且每对点至多共属常数条 $r$ 元边时，[103](103_sparse_ball_incidence.md#L9) 在对数位下给出 $N^{1+o(1)}$ 的边数上界。去掉精度限制后，平均度能达到 $N^\delta$ 吗？也可尝试在精度受限时去掉投影分散假设。 |
 
@@ -260,9 +263,15 @@ $$
 |---|---|---|
 | 多项式位数的平面输入，任意轴平行椭圆 | $\Omega((\ln\ln N)^{1/64})$ | $O(\ln N)$ |
 | 同精度的抛物柱面输入，任意三维球 | $\Omega((\ln\ln N)^{1/64})$ | $O(\ln N)$ |
-| 对偶轴平行矩形，输入是矩形，选矩形覆盖深点 | $\Omega(\ln N/(\ln\ln N)^2)$ | $O(\ln N)$ |
+| 对偶轴平行矩形，输入是矩形，选矩形覆盖深点 | $\Omega_\eta(\ln N)$ | $O_\eta(\ln N)$ |
 
-**可推进。** 比较逐门槛上确界的和与同一样本的积分上界，追踪 [98](98_rectangle_scale_integral.md)、[126](126_tree_exclusive_packing.md)、[127](127_axis_ellipse_scales.md)、[128](128_separated_polynomial_scales.md) 中的对数损失。另问去掉椭圆坐标跨度限制后 $K_\eta$ 是否仍发散。对偶矩形已在取对数后首项相同，原量的紧阶仍缺。对自由三维球，能否只用常数套样本也是独立问题。
+**已知紧阶。** [对偶矩形](../paper/geometric-transversals/chapters/12-localized.tex)对任意整数窗口 $1\le u\le v\le N$ 都满足
+$$
+ K_\eta([u,v])=\Theta_\eta\!\left(1+\ln_+\frac{v}{\max\{u,\lceil\log_2(2N)\rceil\}}\right).
+$$
+这里 $\ln_+x=\max\{0,\ln x\}$。这也给出窗口短到什么程度可以共用常数套样本的判据。
+
+**其余情形。** 不限坐标位数，存在绝对常数 $\eta_0>0$，用[同一单位圆柱面](../paper/geometric-transversals/chapters/12-cylinder.tex)上的 $O(\ln N/\ln\ln N)$ 套样本即可同时达到自由三维球各门槛最优值的 $\eta_0$ 倍。在抛物柱面上允许球半径变化也有类似结论。这里的目标比例和编码条件与表中不同。仍需确定椭圆及抛物柱面球的套数紧阶，解除坐标预算后能否证明发散，以及自由三维能否只用常数套。可对比 [98](98_rectangle_scale_integral.md)、[126](126_tree_exclusive_packing.md)、[127](127_axis_ellipse_scales.md)、[128](128_separated_polynomial_scales.md) 的积分估计。
 
 <a id="c4"></a>
 
@@ -270,10 +279,11 @@ $$
 
 **固定形状已经解决。** [36x](36x_multiscale_triangle_packing.md) 解决双参数三角形、一般轴平行椭圆和三维球的单对数阶。[38jv](38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md)、[38jw](38jw_single_ratio_and_exact_finite_extrema.md) 确定单一轴比原始强网为 $\Theta(R)$，任意固定正宽有界轴比区间为 $\Theta(R\alpha(R))$。旧 2b 的普遍线性猜想已否定。固定桶的弱网为线性，对偶强网为 $\Theta(R\ln(2+\alpha(R)))$，见 [32](32_tightening_four_pillars.md)、[38jo](38jo_transposed_tables_and_sharp_dual_nets.md)。
 
-1. **完整区间与有限轴比集。** 对任意 $R\ge2$、$c>1$ 和整个 $[1/c,c]$，[129](129_uniform_ellipse_aspect_bound.md) 给出原始强网 $\Theta(R[\alpha(R)+\min\{\ln R,\ln(1+\ln c)\}])$，[130](130_uniform_dual_ellipse_aspect_bound.md) 给出对偶强网 $\Theta(R[\ln(2+\alpha(R))+\min\{\ln R,\ln c\}])$。统一常数与参数无关，含 $c=\ln R>1$ 的情形。独立复核见 [131](131_ellipse_aspect_review.md)。这两条是书面证明。若只允许有限个轴比，取决于完整邻域的下界不再直接适用。下一步研究有限轴比集的基数及间距如何影响最坏阶。
+1. **形状与中心线的联合预算。** [129](129_uniform_ellipse_aspect_bound.md)、[130](130_uniform_dual_ellipse_aspect_bound.md)、[131](131_ellipse_aspect_review.md) 的完整区间结论已包含在[第 5 章](../paper/geometric-transversals/chapters/05-bucket.tex)的联合定理中。$R\ge2,c>1$ 时，轴比在 $[1/c,c]$ 内任取至多 $s$ 种，中心限在至多 $t$ 条水平或竖直线上，令 $U=\min\{s,t,R\}$。原始强网最坏阶为 $R[1+\alpha(U)+\min\{\ln U,\ln(1+\ln c)\}]$，对偶为 $R[\ln(2+\alpha(U))+\min\{s,\ln t,\ln R,\ln c\}]$。若比例表预先给定，[等距偏移与几何趋近](../paper/geometric-transversals/chapters/05-offsets.tex)已有紧阶。任意指定列表对相对间距的依赖仍待分类。
 2. **任意窄桶。** [38jx](38jx_integral_certificates_and_arbitrarily_narrow_buckets.md)、[38jy](38jy_local_ellipses_and_exposed_convex_data.md) 保留了可任意指定的窄邻域与局部下界。允许无限精度时，正宽且宽比一致有界的区间即使随门槛收窄，也不能仅因“几乎圆”而恢复线性。若再限制精度，需跟踪桶宽与实现代价。
-3. **固定支撑弧。** [38jz](38jz_one_smooth_arc_for_all_thresholds.md) 构造固定光滑弧，各门槛仍可选不同有限样本。[38ka](38ka_analytic_arcs_and_infinite_order_contact.md) 给固定实解析紧弧的线性界，以及非零曲率光滑弧线性失败所需的无限阶接触条件。可继续研究更精确的充要条件。单有无限阶接触不够，例如弧本身就是椭圆的一段。此问题与 C1 共用整个有限样本的量词不同。
+3. **固定支撑弧。** [38jz](38jz_one_smooth_arc_for_all_thresholds.md) 构造固定光滑弧，各门槛仍可选不同有限样本。[38ka](38ka_analytic_arcs_and_infinite_order_contact.md) 给固定实解析紧弧的线性界，以及非零曲率光滑弧线性失败所需的无限阶接触条件。可继续研究更精确的充要条件。单有无限阶接触不够，例如弧本身就是椭圆的一段。此问题与 C1 共用整个有限样本的量词不同。 [凸体边界与紧区间形状律](../paper/geometric-transversals/chapters/05-ratios.tex)已有最坏阶及曲率判据。[弧和形状律同时给定正则性](../paper/geometric-transversals/chapters/05-two-moduli.tex)时，整个类都有线性网的充要条件为 $m\ge d$ 且 $\Omega(t^{m-d}\omega(t))=O(t^p)$。一般情形取 $(d,p)=(4,2)$，无轴向切线或斜率绝对值上确界小于 3 时取 $(3,1)$。它判断整个函数类，仍可研究给定一对具体函数。
 4. **平移族与形状推广。** [50](50_translates_and_lp_balls.md) 给正曲率光滑凸体平移的单对数下界，匹配上界使用有限 VC 维。三维 $\ell_p$ 单位球在 $1<p<\infty$ 为单对数阶，$p=1,\infty$ 为线性。后续可单独比较局部退化曲率、平坦片与有限精度对构造的影响，区分固定形状平移与任意伸缩。
+5. **全轴仿射形状律。** [第 5 章](../paper/geometric-transversals/chapters/05-global.tex)对半轴 $\exp(g(s)\pm s)$、$g(s)=\lambda s+c$ 的所有平移给出分界。$|\lambda|\ge3$ 时两侧均线性，$|\lambda|<3$ 时对偶为完整对数，原始至少为双对数。$|\lambda|=1$ 时原始也是完整对数，其余内侧斜率的原始紧阶待定。
 
 <a id="c5"></a>
 
@@ -284,10 +294,10 @@ $$
 | 样本数 | 现状 | 复核入口 |
 |---|---|---|
 | 6 至 10 | $H_N=N-3$，特别地十点已否定 $\lfloor 2N/3\rfloor$ 上界 | [小规模证书](../lean/critical/README.md) |
-| 11 至 15 | $H_N=N-4$。对所有 $N\ge11$ 均有 $H_N\le N-4$，所以原预印本 7.3 已答。 | [39，十一点计算机辅助上界](39_three_point_ball_extremals.md)、[52](52_lean_finite_ball_witnesses.md) |
+| 11 至 15 | $H_N=N-4$。对所有 $N\ge11$ 均有 $H_N\le N-4$。 | [39，十一点计算机辅助上界](39_three_point_ball_extremals.md)、[52](52_lean_finite_ball_witnesses.md) |
 | 16、17、18、19 | 分别为 11 或 12、12 或 13、13 或 14、14 或 15 | [57](57_nineteen_point_triples.md)、[62](62_sixteen_sign_obstruction.md) |
 
-**最小可攻实例。** $H_{16}=12$ 要求一组真实 16 点，使每个五点子集都含有一条相对于整个样本的三点球迹。已有一张通过局部条件的符号表被十条不等式排除。寻找其他可实现表，或对全部表给出排除证明。一个不可实现表没有证明 $H_{16}=11$。
+**最小可攻实例。** $H_{16}=12$ 要求一组真实 16 点，使每个五点子集都含有一条相对于整个样本的三点球迹。[第 7 章](../paper/geometric-transversals/chapters/07-ceiling.tex)已证明，至少 68 对点本身也必须是球迹。在恰有 68 对的情形，令 $e_j$ 为任取 $j$ 点所诱导的非球迹点对数的最大值，则 $(e_{12},e_{13})$ 仅余 $(32,36),(32,37),(33,37)$。第一种情形中，28 边十一点集至多有一个内部四度点，32 边十二点集至多有两个。含两个内部四度点的 6,111 个十一点核心已逐一复算，详见[复算范围](../docs/proof-sources.md)。即使排除全部等号情形，仍须检查超过 68 对的候选。故 $H_{16}=11$ 或 $12$ 尚未判定。
 
 **较大规模。** [77](77_grid_corner_triples.md)、[78](78_mixed_radix_paths.md) 给出固定 $r\ge2$ 时 $N-H(N,r)=\Theta_r(N^{1-1/(r-1)})$，三点时为平方根阶。[110 式 (2)](110_threshold_profile.md#L9) 在三维球和轴平行椭圆上给出 $r\ge2$ 且 $N/r\to\infty$ 时
 
@@ -313,11 +323,12 @@ $$
 
 ### C7　包络、几何实现与旧构造的剩余问题
 
-1. **三阶 Davenport–Schinzel 词。** [38jp](38jp_depth_two_pairs_and_real_envelopes.md) 已给全实轴三次多项式包络严格胜者换名次数 $\Theta(n(1+\alpha(n)))$，以及固定桶椭圆并集复杂度和二重覆盖列对数的紧阶。新题是给定一个具体三阶词，如何判定它是否可由全轴三次式实现？必须说明要求恰好实现整个词，还是只在有限横标上读出子序列。先求最小不可实现词或一个充分条件。
+1. **三阶 Davenport–Schinzel 词。** [38jp](38jp_depth_two_pairs_and_real_envelopes.md) 已给全实轴三次多项式包络严格胜者换名次数 $\Theta(n(1+\alpha(n)))$，以及固定桶椭圆并集复杂度和二重覆盖列对数的紧阶。[第 4 章](../paper/geometric-transversals/chapters/04-lattice.tex)还给出对数位整数系数的紧阶以及最短禁词之一 ACBCBA。此词首尾同标，强制全部三次项相同，消去三次项后不可能出现 CBCB。对长度 $m\le5$ 的三阶词，把切换点固定为 $1,\ldots,m-1$，所需的最大绝对整数系数的最坏值恰为 13。上界见 [23 个整数表](../lean/analysis/EpsNetsAnalysis/Transversals/Words/Catalogue.lean)，[下界](../lean/analysis/EpsNetsAnalysis/Transversals/Words/Height.lean)由 ABCBC 的三次相交强制。一般三阶词恰好作为整个包络词的判别仍可研究。只要求在有限横标上读出子序列需另立问题。
 2. **135 点跨层表。** [29 §3.3](29_last_breath_alteration_and_s3_frontiers.md#L99) 的 $R(3,4,3)$ 有 621 条三元边。任取至多六点限制可实现，整体坐标仍待确定。先找七点以上共享多条边的障碍，或给同一组点的全部严格球迹证书。$R(3,4,4)$ 的 216 条四元边是另一问题。这个遗留构型不影响 C1 之前已完成的逐门槛下界。
 3. **旧 Target 1 与 Target 2。** [38gv](38gv_affine_envelope_deletions_and_scale_free_coupled_kernels.md) 对两个耦合核给出不依赖横坐标跨度的线性结论。[38gu](38gu_corridor_cost_fragmentation_and_pocket_checks.md) 则排除了原三步口袋直接构成层流树、共振扇区总游程数无条件线性的两条中间猜想。自由全轴三次式则已有 [38jl](38jl_recursive_realization_by_full_cubics.md) 的严格有限表，[38jn](38jn_formal_proof_and_second_moment_for_full_2b.md) 与 [38jo](38jo_transposed_tables_and_sharp_dual_nets.md) 在表及其转置上给出超线性下界，再转成真实椭圆。因此普遍线性目标不能继续作为待证引理。仍可问哪些受限的系数、接触或走廊条件允许线性上界。
 4. **历史证明方法。** [38ig](38ig_unique_mixed_pairs_and_cross_row_mass.md#L78) 的谱半径判据、[38ja](38ja_full_window_quadratic_exclusions_and_shared_envelopes.md) 与 [38jb](38jb_triangular_signs_on_all_retained_suffixes.md) 的二次约束仍可用来分析受限族。若某个统一估计将推出已否定的 2b 线性猜想，应在 [38jl–38jn](38jl_recursive_realization_by_full_cubics.md) 的构造上定位失效条件。详细历史见 [37](37_fat_ellipse_union_and_strong_nets.md)。
 5. **十点的 20 条指定标签。** [29 §3.2](29_last_breath_alteration_and_s3_frontiers.md#L87) 以 $v_0,\ldots,v_4,a_0,\ldots,a_4$ 为标签，要求同时切出 $\{a_i\}\cup\{v_k:k\ne i,j\}$，其中 $i\ne j$。球冠可实现全部 20 条，三维有界球已有 19 条的联合见证。允许重新放置全部十点时能否同时实现 20 条？这里允许额外球迹。四点可被球切出并不保证它们张成凸包的刻面，旧立体角论证不能排除可实现性。[32 §4](32_tightening_four_pillars.md) 的范围族严格包含用其他见证成立，不依赖这张表。
+6. **七元三列。** [给定坐标的证书](../paper/geometric-transversals/chapters/07-rosters.tex)确定 49 条仿射三元组恰有 45 条可实现。其余四条的不可行性依赖这组坐标。换点后能否实现全部 49 条仍待判定。素数 $p\ge5$ 时，全部实现会把保持查询族的站点等距置换群阶限制在四以内。
 
 <a id="crosswalk"></a>
 
@@ -335,7 +346,7 @@ $$
 | 6 有限窗口和增长阶 | [54](54_moment_curve_clusters.md) 的 $N=66,r=10,\tau=20$ 给 $100/33>3$。[45](45_joint_sample_threshold_bounds.md) 给固定有理 $N/r=R$ 的归一化上确界随 $R$ 按 $\Theta(1+\ln R)$ 增长。 | [C5](#c5) |
 | 7 欧氏导航间隙 | 高维主项已有答案，欧氏三维尚缺精确值。 | [A4](#a4) |
 
-**统计口径。** 七项合计六项回答、一项部分回答。[三维球预印本原三问](https://arxiv.org/abs/2612.15139v1) 7.1 对应 1 与 2a，7.2 对应 2b，7.3 对应第 5 项后续的 $N-3$ 等号问题，三问均有项目内答复。手册 §47.6 的第 3、4、5、6 题、Wiernik–Sharir 的存在性问题、Dobbins–Lee 1.4 和 1.6 的具体对应见 [55](55_research_review_guide.md#L35)。这些统计有重叠，不能相加。
+**统计口径。** 七项合计六项回答、一项部分回答。手册 §47.6 的第 3、4、5、6 题、Wiernik–Sharir 的存在性问题、Dobbins–Lee 1.4 和 1.6 的具体对应见 [55](55_research_review_guide.md#L35)。这些统计有重叠，不能相加。
 
 ## 后续怎样更新
 

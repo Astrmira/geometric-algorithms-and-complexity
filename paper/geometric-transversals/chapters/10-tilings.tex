@@ -1,0 +1,39 @@
+\ifproofdetails
+\lead{Equal masses and nested partitions}\label{sec:tilings}
+An exact mass constraint gives another way to compare integral and fractional transversals. We require the prescribed balls at each scale to cover the entire support, including points of measure zero.
+\else
+\lead{Exact masses}
+\fi
+\begin{theorem}\label{thm:tilings}
+For any schedule $D_i\to\infty$ of positive integers, after discarding a finite initial segment one can choose $D_i-O(\log D_i)\le d_i\le D_i$ and put $S_i=\sum_{j\le i}d_j$. There is a single compactly supported atomless probability law in $\R^3$ and an injective rational sequence in its support. Fix $0<\eta<1$. For every $i$ and $D_i\le h\le D_i^4$ integral there is a finite family of open unit balls with rational centers containing $B(0,1-\eta)$, each of mass exactly $e=h/2^{S_i}$. Their traces cover the entire support and require $\Omega(D_i/e)$ support points to hit.
+
+For dyadic $h$ the traces include a partition of the support. These partitions refine one another within each $i$, and the fractional transversal number on the support is exactly $1/e$. Any progression of $N\ge2^{S_i}$ sequence terms with nonnegative starting index and positive odd stride puts between $Ne/2$ and $2Ne$ terms in every indicated ball, exactly $Ne$ at multiples of $2^{S_i}$. For independent samples from the law the factor-two bounds hold almost surely for all but finitely many pairs $(i,N)$ satisfying $N\ge128S_i/e$, simultaneously over the allowed $h$ at each such budget.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+Use the finite table of \eqref{eq:local-prescribed} with $v=D_i$ and $d_i=d$. We specify its cleanup. In addition to its stated conditions one can require an initial count in $[m+m/(2v^7),m+2m/v^7]$ and at least $H^2/3$ retained positive input digits on every middle identity line of radix $H^3$. Conditional on the permutations the lines are fixed. Chernoff bounds give failure probabilities $2e^{-\Omega(m/v^{14})}$ for the count and $e^{-\Omega(H^2)}$ per line. There are $qn/H^3$ lines and $\ln n=O(v)$. The total number of labels with zero at all $q$ middle digits is at most $nH^{-3q}<m/v^9$ even before thinning.
+
+Remove those all-zero labels. Group the others by their first positive middle digit and its line. All retained positive slots of such a line belong to the same group, since earlier middle digits are fixed by the already written outputs and their switches were identities. Each nonempty group thus has size at least $H^2/3$. Round down the group sizes to multiples of the largest power $Q$ of two with $Q\le v^4$, removing fewer than $qn v^4/H^3=o(m/v^7)$ additional labels. We can reach exactly $m$ in further steps of size $Q$ since $Q\mid m$ and reducing each group to $Q\ceil{H^2/(4Q)}$ would leave at most $0.8$ of the original count. The total deletion is at most $2m/v^7$ and \eqref{eq:local-prescribed} still holds.
+
+Every path with at least $h$ reports contains the trace of an exactly $h$-report path. Stop the last contributing interval at its $h$th cumulative report, keep subsequent identity digits stationary and follow the prescribed permutations. The earlier reports are unchanged. Within each group any consecutive segment of $h$ surviving positive slots is also an exact trace. Reach the slot just preceding the first desired digit by reversing the earlier permutations with all earlier identity steps stationary. Starting addresses may be empty. Collect the segment up to its last slot and use the stationary continuation. Each label lies on one such segment, and the partitions into consecutive dyadic lengths are nested by divisibility.
+
+At each parent use this $m=2^{d_i}$ child chart. Apply the private rational centers and protected neighborhoods from the proof of Theorem~\ref{thm:parent-spectrum}, with summable movements of total size less than $\eta$. This keeps all strict decisions on descendants and excludes the other parents. Independent fair bits give the law and consecutive low-bit blocks of the nonnegative integers give the sequence. Each indicated ball takes all descendants of exactly $h$ children in one parent. Projection to the $2^{S_i-d_i}$ parents gives the lower bound. The partitions give fractional cost at least $1/e$ and the law divided by $e$ is feasible. Equivalently place its mass on one representative of each child. An odd stride visits every residue once per complete cycle, proving the deterministic counts.
+
+There are at most $6\cdot2^{5S_i}$ distinct traces at the level by the four-dimensional affine lift on child representatives. For each trace the two-sided count failure has probability at most $2\exp(-Ne/8)$. Summing over $N\ge128 S_i/e$ gives at most $(32/e)\exp(-16S_i)$. Since $1/e\le2^{S_i}$ the sum over traces and levels converges. Apply Borel--Cantelli.
+\end{proof}
+
+\begin{proposition}\label{prop:digit-capacity}
+Suppose each of $D$ collecting digits partitions $N$ labels into ordered lines of size at most $m_j$, each test taking one interval on one line at each digit and forming their union. For $r>0$ put $J=\#\{j:m_j\ge r/(2D)\}$. If $D>0$ then
+\[
+                      \tau_r\le\min(N,2J^2N/r).
+\]
+In particular when $m_j\ge2$ and $\prod_jm_j\le N^C$, at every $r\ge N^\alpha$ this is $O_{C,\alpha}(N/r)$ for fixed $\alpha>0$.
+\end{proposition}
+\begin{proof}
+All small digits together give fewer than $r/2$ labels. Thus $J=0$ leaves no heavy tests. Otherwise one interval on a large digit takes at least $r/(2J)$ labels. Mark every $\ceil{r/(2J)}$th label on each of its possible lines, at all $J$ digits. The product bound gives $D\le C\log_2 N$ and $J\ln(r/(2D))\le C\ln N$, proving the last assertion. No disjointness across digits is used. In particular this applies to the unreplicated switch model, where the other input and output digits fix the line and the prefix transformation is bijective.
+\end{proof}
+\sources{The \recent{c1-matched-windows}{exact windows}, \recent{c1-window-tilings}{nested partitions} and \recent{c1-exchange-depth-budget}{digit capacity bound}.}
+\else
+Group retained labels by their first positive middle digit and its line. Rounding the counts down to multiples of the largest power of two below or equal to $D_i^4$ costs $o(2^{d_i}/D_i^7)$ additional labels. Consecutive segments on such a line give exact traces by stationary continuation. Cutting the last contributing interval at the $h$th report keeps the lower bound. The nested partitions give fractional cost $1/e$. Odd strides visit all residues and the independent assertion follows by the summable tail $2\exp(-Ne/8)$ per trace over at most $6\cdot2^{5S_i}$ traces.
+\sources{The \derivation{10-sphere-template}{sphere comparison}, \derivation{10-parent}{local estimates for all balls} and \derivation{10-tilings}{exact partitions and the converse for digit lines}.}
+\fi

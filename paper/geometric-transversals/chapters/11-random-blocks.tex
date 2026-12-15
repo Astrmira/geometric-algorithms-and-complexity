@@ -1,0 +1,156 @@
+\ifproofdetails
+\phantomsection\lead{Exceptional blocks of a random sequence}\label{sec:exceptional-blocks}
+A fixed absolutely continuous law and the empirical measures in many blocks of a sequence drawn from that law need separate estimates. Let $d\ge3$ be fixed. In this section the observations are independent with a common compactly supported probability density $f$ satisfying $\int f\ln^+ f<\infty$. By a similarity we may take the support in the unit cube. At length $N$ allow starting offsets $0,\ldots,S(N)$, with $S(N)$ a prescribed nonnegative integer. In a chosen block one may delete an arbitrary subset after inspecting all observations. For $1\le k\le N$ let $\tau$ be the strong net cost for open balls containing at least $k$ survivors, with cost zero if fewer than $k$ survive. Define
+\[
+ L=\ln N,\quad b=\ln(S(N)+1)/N,\quad
+ T=\min\{k,1+\ln(N/k)\},\quad g=k\tau/N.
+\]
+The denominator remains the original block size.
+\else
+\phantomsection\lead{Absolute continuity in a sample}\label{sec:exceptional-blocks}
+A fixed absolutely continuous law and the empirical measures in many blocks of a sequence drawn from that law need separate estimates. Let $d\ge3$ be fixed. For the first estimate the observations are independent with a common compactly supported probability density $f$ satisfying $\int f\ln^+ f<\infty$. By a similarity we may take the support in the unit cube. At length $N$ allow starting offsets $0,\ldots,S(N)$, with $S(N)$ a prescribed nonnegative integer. In a chosen block one may delete an arbitrary subset after inspecting all observations. For $1\le k\le N$ let $\tau$ be the strong net cost for open balls containing at least $k$ survivors, with cost zero if fewer than $k$ survive. Define
+\[
+ L=\ln N,\quad b=\ln(S(N)+1)/N,\quad
+ T=\min\{k,1+\ln(N/k)\},\quad g=k\tau/N.
+\]
+The denominator remains the original block size.
+\fi
+\begin{theorem}\label{thm:exceptional-blocks}
+Almost surely, for all sufficiently large $N$, simultaneously over all permitted offsets, deletions and $k$,
+\[
+       g\le C_{d,f}\min\{T,\,1+bT/\ln(e+bT)\}.
+\]
+For $d\ge4$ and any prescribed $k(N)$, if $H=\min\{T,bT/\ln(e+bT)\}$ is unbounded there is a density as above and a deterministic subsequence with $H\to\infty$ on which almost surely eventually some permitted block has $g=\Omega(H)$ without deletions. For $d=3$ this conclusion holds if on such a subsequence $bT\ge T^a$ for some fixed $a>0$.
+\end{theorem}
+\ifproofdetails
+\lead{Uniform estimates for the upper bound}
+For $k\le n\le N$ take the coarsest dyadic grid with $M\ge n/k$ congruent cells as in Section~\ref{S24}. Write $p$ for its cell probabilities, $q$ for the proportions on any $n$ retained observations and $D(q\Vert p)=\sum_{q_i>0}q_i\ln(q_i/p_i)$. Almost surely eventually
+\begin{equation}\label{eq:block-type}
+              nD(q\Vert p)\le C_d N+2Nb
+\end{equation}
+uniformly over these choices. Indeed the probability of a given type on a fixed subset is at most $\exp(-nD(q\Vert p))$ by comparing its probability with that under $q$. There are at most $2^{n+M}$ types, $M\le2^dN$, at most $2^N$ subsets, $N$ thresholds and $e^{Nb}$ starts. The union bound is summable for large enough $C_d$.
+
+For an observation $X$ put $Y=\ln^+f(X)$ and $Y^*=\sup\ln^+(Mp_{\rm cell}(X))$, over all dyadic depths. The maximal dyadic cells with average density $>e^t$ are disjoint. At least half of their mass is on $f>e^t/2$ and their total volume is at most $e^{-t}$. Thus
+\[
+ \Pr(Y^*>t)\le 2\Pr(Y>t-\ln 2)\quad(t>\ln 2),\qquad
+ \Pr(Y^*>t,\ Y\le u)\le e^{u-t}\quad(t>u\ge0).
+\]
+In particular $\mathbb E Y^*<\infty$.
+
+Let $Z$ be the minimum of $k$ and the maximum log-positive cell density on the grids allowed for this $N,k$. Then $Z\le\min(Y^*,C_dT)$. Select all survivors for which that maximum exceeds $k$. Each contributes $k/N=Z/N$ to $g$. If $n\ge k$ remain, form their grid and use Section~\ref{S24} on their empirical law. Its relative entropy against the uniform grid distribution is at most $D(q\Vert p)+\sum Z/n$ on the remaining observations. With \eqref{eq:block-type} this gives
+\begin{equation}\label{eq:block-z}
+             g\le C_d\left(1+b+\frac1N\sum_{\rm survivors} Z\right).
+\end{equation}
+When fewer than $k$ remain, the initial payment suffices.
+
+For a nonnegative function $W$ of one observation with $W\le V$, $\mathbb E W\le A$, $A\ge1$ fixed and $1\le V\le C_d(1+L)$, convexity gives
+$\ln\mathbb E e^{tW}\le A(e^{tV}-1)/V$.
+At $t=\ln(e+bV)/V$ this implies
+\begin{equation}\label{eq:block-mgf}
+        \frac1N\sum_{\rm block}W\le C_A\frac{1+bV}{\ln(e+bV)}
+\end{equation}
+except with probability at most $\exp(-2N/V-2Nb)$. This bound is summable over all offsets and any polynomial number of prescribed choices per length. Apply it to $Z$ at $V=C_dT$. For $b\le\ln(eT)$, $\ln(e+bT)=O(T)$ absorbs the separate $b$ in \eqref{eq:block-z}. For larger $b$, $bT/\ln(e+bT)\gtrsim T$. Taking all survivors or applying the VC bound gives $g=O_d(T)$ throughout. This proves the upper bound.
+
+\lead{When exceptional blocks require short coordinates}
+Let $F$ be positive, nondecreasing and unbounded with $F(x)\le x$ and $F(2x)=O(F(x))$ eventually. In this section take
+\[
+          S(N)=\floor{\exp(NF(L)/L)},\qquad
+          G=\frac{F(L)}{\ln(e+F(L))}.
+\]
+Theorem~\ref{thm:exceptional-blocks} gives $g=O_{d,f}(G)$ uniformly. We relate attaining this scale to the precision of unrestricted finite samples.
+\else
+\lead{Finite configurations controlling exceptional blocks}
+Let $F$ be positive, nondecreasing and unbounded with $F(x)\le x$ and $F(2x)=O(F(x))$ eventually. In this section take
+\[
+          S(N)=\floor{\exp(NF(L)/L)},\qquad
+          G=\frac{F(L)}{\ln(e+F(L))}.
+\]
+Theorem~\ref{thm:exceptional-blocks} gives $g=O_{d,f}(G)$ uniformly. We relate attaining this scale to the precision of unrestricted finite samples.
+\fi
+\begin{theorem}\label{thm:precision-bridge}
+The following assertions are equivalent in each fixed dimension $d\ge3$.
+\begin{enumerate}[label=(\roman*)]
+\item\label{item:short-hard} For some fixed $A\ge0$, arbitrarily large $n$ admit $n$ distinct rational sites with $O(\ln n\,F(\ln n)^A)$ bits per numerator and denominator, requiring $\Omega(n)$ hits at some threshold $k_0=\Theta(\ln n)$.
+\item\label{item:some-block} For some compactly supported density of finite entropy, with positive probability infinitely many lengths admit a permitted block, threshold and deletion set with $g\ge cG$ for a fixed $c>0$.
+\item\label{item:prescribed-block} For every prescribed $k(N)$ with $T=\Omega(L)$, there are a compactly supported density of finite entropy and a deterministic subsequence along which almost surely eventually some permitted block satisfies $g\ge c'G$ at that threshold without deletions.
+\end{enumerate}
+The constants in (i) are uniform along the sizes used. In (iii) the law and constant may depend on the chosen threshold sequence.
+\end{theorem}
+\ifproofdetails
+\lead{Truncation and rounding}
+Fix a small $\delta>0$ and put $u=\delta L$. For survivors with $Y\le u$, the sum in \eqref{eq:block-z} is bounded by the sum over the entire block of $\min(Y^*,2u)$ plus $C_d(1+L)$ times the number with $Y^*>2u$, $Y\le u$. The second event has probability at most $e^{-u}$. Exponential Markov at tilt $u/2$ for its indicator bounds its block frequency by $6(b+1/L)/u$ almost surely eventually, uniformly in the starts, since the log moment generating function is at most $e^{-u/2}$. Use \eqref{eq:block-mgf} at $V=2u$ for the first sum. As $b\sim F(L)/L$ and $\ln(e+2\delta F(L))\sim\ln(e+F(L))$, for every threshold the normalized cost on this low-density part satisfies
+\begin{equation}\label{eq:block-low}
+             g_{\rm low}\le C_{d,f}\delta G+o_\delta(G).
+\end{equation}
+The leading constant is independent of $\delta$.
+
+\begin{lemma}\label{lem:block-round}
+For any prescribed $y=y(N)\ge L$, almost surely eventually in every permitted block, discard at most $\ceil{N/L}$ of the observations with $Y\le y$. On all remaining observations in that class, rounding to a dyadic mesh of $O_d(y)$ bits preserves every ball trace, also on every further restriction.
+\end{lemma}
+\begin{proof}
+Put $\xi=e^{-C_d y}$. Process the original draws in order, ignoring $Y>y$. Reject a candidate if it is within $\xi$ of the affine span of any one through $d$ earlier accepted points, or has absolute power at most $\xi$ for a sphere through $d+1$ earlier accepted points. Affine independence makes these spheres unique. In the cube the affine tubes have volume $O_d(\xi)$ and the power slabs have volume $O_d(\sqrt{\xi})$, by slicing a monic quadratic in one coordinate. Conditional on the past, the unconditional next draw has rejection probability at most
+$C'_dN^{d+1}e^y\sqrt{\xi}\le e^{-10L}$.
+Summing over prescribed rejection positions bounds the chance of at least $\ceil{N/L}$ rejections by $2^Ne^{-10N}$. This is summable even after multiplying by the number of starts.
+
+Every affine determinant on $d+1$ accepted points has magnitude at least $\xi^d$ by successive distances. For lifted rows $(x,1,\|x\|^2)$ every determinant on $d+2$ points has magnitude at least $\xi^{d+1}$ by subtracting the affine equation of the sphere through the first $d+1$ from the last column. Adjoin the fixed row $(0,\ldots,0,-1)$, so determinants using it are affine determinants up to sign. The determinants are uniformly Lipschitz on the cube in fixed dimension. A dyadic mesh at most $\xi^{d+2}$ preserves their signs along the straight interpolation of the sites. With fewer than $d+1$ sites the simplex volumes give the same independence for the smaller augmented system.
+
+A nonempty open ball trace is specified by strict signs against the rows, with positive sign on the fixed row. Shrink a witnessing radius to remove ties. Conversely the fixed row forces a negative quadratic coefficient, and a positive hit ensures positive squared radius. Strict feasibility for a sign pattern is open along the interpolation. It is also closed. Normalize solutions to unit length, pass to a limit, and observe that the active rows lie in a proper hyperplane. They are independent by the determinant conditions, so a perturbation gives all of them their required strict signs and preserves all other signs. The empty trace is automatic. Restriction now preserves the assertion.
+\end{proof}
+
+\lead{Extracting a finite sample}
+Assume (ii) and choose an outcome witnessing it on which the preceding almost sure estimates hold for all positive rational $\delta$ and all integer exponents used below. Write $F_L=F(L)$. For any fixed $a>0$ and nonnegative integer $j$, eventually in all blocks
+\begin{equation}\label{eq:block-high}
+ \frac{\#\{Y>aL F_L^j\}}N\le\frac{8G}{(1+j)L}.
+\end{equation}
+Indeed the probability $p$ of the event is at most $\mathbb E Y/(aL F_L^j)$. At the proposed fraction $z$ on the right, $\ln(z/(ep))\ge(1+j)\ln(e+F_L)/2$ eventually if $p>0$. The binomial bound $(ep/z)^{Nz}\le\exp(-4NF_L/L)$ suffices. Only countably many $a$ are needed.
+
+Partition the survivors into the low part, the portion with $\delta L<Y\le y=LF_L^A$ retained by Lemma~\ref{lem:block-round}, and the rest. At $k'=\ceil{k/3}$ the union of nets on the three parts suffices at $k$. Costs normalized at $k'$ are multiplied by at most three. The VC bound on any part of size $m$ is $k'\tau/N\le C_d(m/N)(1+L)$. Thus \eqref{eq:block-high} with $j=A$, $a=1$, and the rounding deletions bound the last part by $C'_dG/(1+A)+O_d(1)$. Choose $\delta$ small in \eqref{eq:block-low}, then the integer $A$ large. Infinitely often the middle part has
+\[
+      k'\tau_{\rm mid}/N\ge c_1G,\qquad
+      c_2NG/L\le m\le8NG/L ,
+\]
+using \eqref{eq:block-high} at $j=0$, $a=\delta$. Its dyadic rounding retains the traces. With $R=m/k'$ we obtain $\tau_{\rm mid}\ge c_3 R L$, hence $\ln R=\Omega(L)$ by the VC estimate and $k'\ge c_3L$ by $\tau_{\rm mid}\le m$.
+
+Choose $n=\min(m,\ceil{C_d R L})$ sites without replacement. When $n<m$, every $k'$-heavy trace has expected sample size at least $n/R$. The hypergeometric lower tail and a union bound over $O_d(m^{d+2})$ traces by lifting give a choice retaining at least $n/(2R)$ sites in every such trace for large enough $C_d$. When $n=m$ this is automatic. At threshold $\ceil{n/(2R)}$ any net on the subsample still hits all the original heavy traces. Thus $n=\Theta(RL)$, $\ln n=\Theta(L)$, and the net requires $\Omega(n)$ sites. Doubling of $F$ converts the bit estimate to that in (i).
+
+\lead{Forcing a block at a prescribed threshold}
+We record the precision needed for the reverse direction. On $n$ rational sites of bit bound $B$ in fixed dimension, every nonempty ball trace has a strictly realizing rational center and squared radius of $O_d(B+1)$ bits. Indeed sign the lifted rows as in Lemma~\ref{lem:block-round}, include the fixed row and require each signed scalar product to be at least one. Strict feasibility gives feasibility by rescaling. Minimize an auxiliary bound on the absolute values of all coordinates. An optimal vertex exists since the optimal face is compact. Cramer's rule in fixed dimension bounds the bit lengths after clearing denominators in each active row. Completing the square gives the claim. Consequently all selected witnesses and sites fit in a box of side $\exp(O_d(B+1))$, and disjoint support balls of radius $\exp(-O_d(B+1))$ around the sites preserve the incidences. This follows by rational separation and the power formula.
+
+Assume (i) and take $T\ge aL$ eventually, $0<a<1$. For each hard sample use $N=\ceil{n^{(d+4)/a}}$. Put
+\[
+ w=\frac1{LF_L^{A+2}},\quad m=\floor{cNG/L},\quad
+ R_0=n/k_0,\quad J=\floor{\frac{m}{64kR_0}} .
+\]
+Here $c>0$ is sufficiently small depending on $A$. Since $N/k\ge e^{aL-1}$, $J\to\infty$. Pass to a deterministic subsequence with $F_L\ge2^i$, $L\ge i+10$ at stage $i$. In disjoint cubes of side $2^{-i-4}$ put total mass $w$ per stage, reserving the remaining mass for a separate cube with uniform density. Pack $J$ congruent subcubes of side comparable to $2^{-i}J^{-1/d}$ on a grid inside the stage cube. Scale a copy of the finite sample and all its witnesses strictly inside each subcube. Give mass $w/(Jn)$ uniformly to each of its small site balls. By the preceding bit bound, the similarity costs only an additional $O_d(i+\ln J)$ in the logarithm of inverse lengths. The entropy cost of the stage is $O(wLF_L^A)=O(F_L^{-2})$, so the fixed law has finite entropy.
+
+The probability of exactly $m$ visits to this cube in a block, with no prescribed positions, is at least
+\[
+      \exp\{-m\ln(m/(Nw))-2Nw\}\ge\exp\{-NF_L/(4L)\}.
+\]
+Use $\binom Nm\ge(N/m)^m$, $\ln(m/(Nw))\le(A+3)\ln(e+F_L)$ and small $c$. Conditional on the count, each original heavy trace in a fixed subcube receives mean at least $m/(JR_0)\ge64k$. Its failure probability is at most $e^{-8k}$. The union bound $O_d(n^{d+2})e^{-8k}=o(1)$ in that subcube and Markov's inequality imply that at least half the subcubes succeed simultaneously with probability $1-o(1)$. No outside observations can hit those witnesses. Projection to the original labels forces $\Omega(Jn)$ points, giving $g=\Omega(m k_0/N)=\Omega(G)$. There are at least $(S(N)+1)/N$ independent disjoint trial blocks. Their joint failure probability is summable on the subsequence. This proves (iii), which implies (ii).
+\else
+For the extraction restrict to intermediate densities $\delta L<\ln f\le LF(L)^A$. The low part costs $O(\delta G)+o_\delta(G)$ by truncation. For the high part the frequency is at most $8G/((1+A)L)$ eventually, by a binomial tail and $\mathbb E\ln^+f<\infty$. The part with intermediate density must therefore pay a fixed fraction of $G$ for small $\delta$ and large $A$. After dropping at most $\ceil{N/L}$ labels, dyadic rounding with $O_d(LF(L)^A)$ bits preserves its traces. For $m$ such sites put $R=m/\ceil{k/3}$. The intermediate cost gives $\tau_{\rm mid}\gtrsim RL$, hence $\ln R=\Omega(L)$. Choose $\min(m,\ceil{C_dRL})$ labels without replacement. A hypergeometric tail over $O_d(m^{d+2})$ traces retains at least half the expected count on every heavy trace for some choice, yielding (i). Conversely the precision in (i) permits thickening the sites with logarithmic density $O(LF(L)^A)$ after scaling inside isolated boxes. Stage mass $1/(LF(L)^{A+2})$ is affordable along $F(L)\ge2^i$. Counting all placements of the required visits within the block gives (iii), which implies (ii).
+\fi
+\begin{corollary}\label{cor:slow-precision}
+Subsequential $O(\ln n)$-bit examples in (i) exist if and only if attainment (ii) holds for every allowed $F$. It suffices to require attainment without deletions at $k=\ceil{\sqrt N}$ for unbounded step functions with $F(2x)/F(x)\to1$.
+\end{corollary}
+\ifproofdetails
+\begin{proof}
+Logarithmic bits give (i) with $A=0$. Conversely, if they fail, choose $x_j$ so large that for $\ln n\ge x_j$ no sample of cost at most $j^j\ln n$ bits has $\tau\ge n/j$ at a threshold in $[(\ln n)/j,j\ln n]$. Otherwise one fixed $j$ supplies the required subsequence. Take $x_{j+1}\ge3x_j$ and $F=j$ on $[x_j,x_{j+1})$, starting at $j=2$ with initial value one. Every fixed $C F^A$ is eventually at most $j^j$. This contradicts (i) for that $F$.
+\end{proof}
+
+\lead{Unconditional ranges of sharpness}
+To finish Theorem~\ref{thm:exceptional-blocks} return to arbitrary $S(N),k(N)$. Put $E=1$ in dimension at least four and $E=2$ in dimension three. At depth $t=\floor{T/(100(d+4))}$, Section~\ref{S28} supplies $n=(t+3)2^t/4$ sites, threshold $\ceil{n/2^t}$ and cost at least $n/2$, with all witnesses in a box of side $\exp(O_d(T^E))$ and unit perturbation room. Thin the subsequence to $H\ge2^i$ and repeat the stage construction with
+\[
+      w=1/(T^EH^2),\qquad m=\floor{cNH/T},\qquad
+      R_0=2^t,\qquad J=\floor{m/(64kR_0)} .
+\]
+Now $J\to\infty$ since $N/k\ge e^{T-1}$, and $n^{d+2}e^{-8k}=o(1)$. Site balls may have radii $J^{-1/d}\exp(-O_d(i+T^E))$. In the density the factor $J^{-1}$ in volume cancels the one in mass. Thus the entropy charge is $O_d(w T^E)=O_d(H^{-2})$ even for $T\ll L$. For $c\le1$,
+\[
+     \ln\frac{m}{Nw}\le3\ln H+(E-1)\ln T=O(\ln(e+bT))
+\]
+under the stated hypotheses. Since $H\ln(e+bT)\le bT$ and $w=o(b)$, a sufficiently small $c$ gives a visit probability at least $\exp(-Nb/4)$. Here $Nb\gg N/(1+\ln N)$ along the subsequence. The same independent trials and projection yield $g=\Omega(mt/N)=\Omega(H)$, as claimed.
+
+In particular for $d\ge4$ every such law has almost surely eventually bounded $g$ uniformly over starts, thresholds and masks exactly when $b\ln N$ stays bounded. Necessity follows by taking $k=\ceil{\sqrt N}$. In dimension three Theorem~\ref{thm:precision-bridge} gives attainment when $F(x)\ge x^a$ eventually for some $a>0$ by the quadratic logarithmic bit bound. The subsequential logarithmic precision question for unrestricted spatial sites remains open.
+\sources{Notes 48, 67 and 68, the \recent{ball-thresholds-and-precision/C2.md}{short-query argument} and the \recent{c1-iid-precision-bridge}{finite-entropy equivalence}.}
+\fi

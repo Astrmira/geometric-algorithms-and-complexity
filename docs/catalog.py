@@ -59,18 +59,55 @@ def programs(root=ROOT, *, current=False):
         rows["N114"] = "paper/geometric-transversals/checks/verify_terminal.py"
         rows["N135"] = "paper/geometric-transversals/checks/verify_b1_sat.py"
         rows["N07"] = "paper/geometric-transversals/checks/verify_small_traces.py"
+        rows["F00"] = "paper/geometric-transversals/checks/followup_sources.py"
+        rows["F07"] = "paper/geometric-transversals/checks/verify_followup.py"
+        rows["F07A"] = "paper/geometric-transversals/checks/verify_stresses.py"
+        rows["F07C"] = "paper/geometric-transversals/checks/verify_pair_ceilings.py"
+        rows["F07E"] = "paper/geometric-transversals/checks/verify_pair_extension.py"
+        rows["F07S"] = "paper/geometric-transversals/checks/verify_pair_shards.py"
+        rows["F07T"] = "paper/geometric-transversals/checks/verify_pair_two.py"
+        rows["F11"] = "paper/geometric-transversals/checks/verify_shear.py"
     return rows
 
 
-def locate(root, row):
-    """在选择的版本上解析正文的实际标签与声明行号。"""
-    manuscript = root / "paper/geometric-transversals"
-    tex = []
-    for p in sorted(manuscript.rglob("*.tex")):
+def proof_labels(root, detailed=False):
+    """从主文件按实际展开顺序读标签，跳过当前入口未编译的分支。"""
+    base = root / "paper/geometric-transversals"
+    anchors = {}
+    active = set()
+
+    def collect(p):
+        require(p not in active, f"正文循环引用 {p}")
+        active.add(p)
+        stack = [True]
         for i, line in enumerate(read(p).splitlines(), 1):
-            if r"\label{" + row["anchor"] + "}" in line:
-                tex.append((p.relative_to(root).as_posix(), i))
-    require(len(tex) == 1, f"正文标签不存在或重复 {row['id']} {row['anchor']}")
+            token = line.strip()
+            if token == r"\ifproofdetails":
+                stack.append(stack[-1] and detailed)
+            elif len(stack) > 1 and token == r"\else":
+                stack[-1] = stack[-2] and not stack[-1]
+            elif len(stack) > 1 and token == r"\fi":
+                stack.pop()
+            elif stack[-1] and not token.startswith("%"):
+                for name in re.findall(r"\\input\{((?:chapters/)?[\w-]+)\}", line):
+                    collect(base / (name + ".tex"))
+                for key in re.findall(r"\\label\{([^{}]+)\}", line):
+                    require(key not in anchors, f"同一编译入口标签重复 {key} {p} 第{i}行")
+                    anchors[key] = p.relative_to(root).as_posix(), i
+                for name in re.findall(r"\\derivation\{([\w-]+)\}", line):
+                    require((base / "chapters" / (name + ".tex")).is_file(), f"缺少详细推导 {name}")
+        require(len(stack) == 1, f"未闭合的正文条件 {p}")
+        active.remove(p)
+
+    collect(base / "geometric-transversals.tex")
+    return anchors
+
+
+def locate(root, row, anchors=None):
+    """在选择的版本上解析正文的实际标签与声明行号。"""
+    if anchors is None:
+        anchors = proof_labels(root)
+    require(row["anchor"] in anchors, f"正文标签不存在 {row['id']} {row['anchor']}")
     refs = []
     for val in csv_ids(row["declarations"]):
         mod, theorem = val.split("@")
@@ -80,7 +117,7 @@ def locate(root, row):
                 if re.search(r"\b(?:lemma|theorem)\s+" + re.escape(theorem) + r"(?=[\s({[:]|$)", line)]
         require(len(hits) == 1, f"形式声明不存在或重名 {val}")
         refs.append((p.relative_to(root).as_posix(), hits[0], theorem))
-    return tex[0], refs
+    return anchors[row["anchor"]], refs
 
 
 def check(rows, fronts):
@@ -93,6 +130,13 @@ def check(rows, fronts):
     programs_by_id = programs(current=True)
     require(all((ROOT / p).is_file() for p in programs_by_id.values()), "复算清单中的文件有缺失")
     loc = {}
+    anchors = proof_labels(ROOT)
+    detailed = proof_labels(ROOT, detailed=True)
+    missing = sorted(set(anchors) - set(detailed))
+    require(not missing, f"详细推导缺少正文标签 {missing}")
+    for key, where in anchors.items():
+        if key.startswith(("thm:", "prop:", "lem:", "cor:")):
+            require(where == detailed[key], f"两个入口的数学陈述来自不同位置 {key}")
     for row in rows:
         k = row["id"]
         require(re.fullmatch("[RX][0-9A-Z]+", k), f"结果编号有误 {k}")
@@ -100,7 +144,9 @@ def check(rows, fronts):
         require((row["declarations"] == "-") == (row["lean"] == "text"), f"证明范围与声明不符 {k}")
         require(set(csv_ids(row["notes"])) <= set(notes), f"未找到原始笔记 {k}")
         require(set(csv_ids(row["cases"])) <= set(programs_by_id), f"未找到例程 {k}")
-        loc[k] = locate(ROOT, row)
+        require(anchors.get(row["anchor"]) == detailed.get(row["anchor"]),
+                f"主稿与详细推导的证据入口不同 {k}")
+        loc[k] = locate(ROOT, row, anchors)
     require(any(t["id"] == "R19C" and t["kind"] == "conditional" for t in rows),
             "平面无向归约须保留装配前提")
     require(all(t["kind"] == "example" for t in rows if t["id"].startswith("X")), "指定样本被误计为全称结论")
@@ -179,7 +225,7 @@ def programs_text(rows):
     require(list(pkg) == [r["id"] for r in table_rows], "程序编号与总稿清单不一致")
     out = ["# 计算证书、穷举和探索程序", "",
            "[结果表](../docs/results.md) · [核验步骤](../docs/verification.md) · [总稿原始复算清单](../paper/geometric-transversals/checks/replay.tsv) · [原始笔记](../notes/README.md)", "",
-           "每个编号对应一个程序。E01–E31 按总稿清单的行号排列。额外复算中，N07 核对第 7 章的十点与十五点见证，N114 直接用附录 B 的数据复算第 17 章的两轮上界，N135 核对第 19 章的公式归约。下列链接打开工作区文件。需要逐字重放时使用归档中的同名文件，尤其留意 E04 的历史版本。", "",
+           "每个编号对应一个程序。E01–E31 按总稿清单的行号排列。额外复算中，N07 核对第 7 章的十点与十五点见证，N114 直接用附录 B 的数据复算第 17 章的两轮上界，N135 核对第 19 章的公式归约。F 系列复核新增材料，见[推导与复算范围](../docs/proof-sources.md)。下列链接打开工作区文件。需要逐字重放时使用归档中的同名文件，尤其留意 E04 的历史版本。", "",
            "E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用性需读第 7 章。E19 核对含 380 个基础圆盘的早期版本。第 17 章把这些圆盘压到一个，须另查正文及形式声明。N43 的两个精确值不决定同样规模的最坏情形。", "",
            "| 编号 | 核验对象 | 源文件 | 对应断言 |", "|---|---|---|---|"]
     for entry in table_rows:

@@ -1,0 +1,56 @@
+\ifproofdetails
+\lead{One law with crossings at infinitely many scales}\label{sec:renewal}
+\else
+\lead{Crossing the preceding partitions infinitely often}
+\fi
+\begin{theorem}\label{thm:renewal}
+Set $D_i=2^i$ and $e_i=2^{-D_i}$ for integers $i\ge20$. There exist a compactly supported nonatomic probability $\mu$ on $\R^3$, a sequence of distinct rational sites in its support, refining finite partitions of the support and finite indexed families of open balls with rational centers and squared radii, one per $i$, with the following properties.
+\begin{enumerate}
+\item At every sufficiently large $i$ a fixed subfamily has mass at least $8e_i$ per ball, covers mass at least $1-8/i$ and requires $\Omega(D_i/e_i)$ support points to hit. Each such ball takes whole level-$i$ parts and meets $\Omega(D_i)$ distinct level-$(i-1)$ parts.
+\item In every $N$-term prefix with $Ne_i\ge D_i$ the same balls are heavy at $k_i=\ceil{Ne_i}$, cover a fraction $1-O(1/i)$, and meet $\Omega(D_i)$ occupied preceding parts apiece. The strong cost is $\Omega((N/k_i)\log(N/k_i))$. The same holds almost surely on one infinite independent sample from $\mu$ for all sufficiently large $i$ and all $Ne_i\ge16D_i$.
+\item The cost lower bound still holds on either kind of prefix after any deletion of at most $N/10$ sites, using the original $k_i$ and only balls still heavy. Before deletion every site occurs in heavy rows of the full family.
+\end{enumerate}
+The sequence uses $(\log N)^{O(\log\log N)}$ bits per coordinate through index $N$. The support can have Hausdorff dimension zero.
+\end{theorem}
+\ifproofdetails
+This gives $\Theta(\log\log N)$ eligible levels. Only boundedly many fall in a fixed band $N^\alpha\le k_i\le N^\beta$ with $0<\alpha<\beta<1$.
+
+\begin{proof}
+Use $a_i=D_i/64$, $b_i=a_i/64$ and the label deletion of \hyperref[sec:relay]{the crossing construction}. A finite run of levels with $D_i/3\le d_i\le D_i$ can be realized in any open rational container ball. Use adjacent crossings, $C_i=1$, and $\ell=0$, now with varying widths $a_i$. The required guard length $2a_i$ is at most $d_{i-1}-a_{i-1}-1$. With $L$ the largest $D_i$ of the run the suffix estimate still applies, since the last parent weight is at least $B^{-2a_i}16^{-L}$ and $\lambda=B^{-2a_i-1}$. Each parent label has exactly $m_i=m(d_i)$ equally weighted successors, indexed by child addresses, even though a child table draws across parents. Place disjoint small closed rational balls about the terminal sites, preserving every strict test in the run. An initial rational similarity makes room inside the container for the sites, tests and terminal balls.
+
+\lead{Independent choices of run length along a branch}
+Start with a closed rational ball of mass one at level 20. At every new start $j$ divide its container into $j$ disjoint interior balls of equal mass, one per length $1,\ldots,j$. Place a finite run of that length inside each, starting the next runs separately in its terminal balls. Each calendar choice is part of the next refinement. In a run let $w$ be the mass of a parent label after any initial division, using $1/20$ at the first level. Choose
+\[
+ d_i=\floor{\log_2(w/e_i)}-7,\qquad \lambda_i=w/m_i .
+\]
+Here $\lambda_i$ is the mass of each new label within that run. It becomes the next $w$ unless divided by $i+1$ at a new start. The bounds are
+\begin{equation}\label{eq:renewal-mass}
+ 128e_i\le w2^{-d_i}<256e_i,\qquad
+ 512e_i/a_i\le\lambda_i<1366e_i/a_i .
+\end{equation}
+The depth bounds follow inductively from $w\ge512e_{i-1}/(ia_{i-1})$ after the first level and $w\le1$. Thus the depths are fixed before constructing each run. Across all tables of level $i$ the sum of $w$ is one when counted once per table, since each parent supplies one table in count. A row with at least $b_i$ labels has mass at least $8e_i$.
+
+Require terminal balls ending at $i$ to have diameter at most $2^{-D_i^2}$. The path measure given by the equal choices defines $\mu$ by nested intersection. Finite branching, separation and shrinking diameters give compact support with every cylinder of positive mass. The masses in \eqref{eq:renewal-mass} tend to zero. There are at most $a_i/(512e_i)$ terminal cylinders ending at $i$. The union over all $i\ge J$ covers the support and the sum of any positive powers of the diameters tends to zero as $J$ tends to infinity.
+
+Let $p_i$ be the probability of a new start at $i$. For $i\ge40$,
+\[
+                  p_i=\sum_{\ceil{i/2}\le j<i}p_j/j\le8/i .
+\]
+Indeed each start in the indicated half-window has conditional probability at least $1/2$ of a jump of length at least $j/2\ge i/4$. There are at most two such jumps starting in that window on any path. Hence its expected number of starts is at most four. Keep the rows with at least $b_i$ labels in tables continuing a run. They cover all the continuing labels by the local deletion rule and have the required adjacent crossings. The full family includes the large rows at the starts too.
+
+\lead{Two forms of sampling}
+Order each set of children. Send index $n\ge0$ to its remainder modulo the number of children, passing the integer quotient to the next step. Every level label of mass $\lambda$ receives either $\floor{N\lambda}$ or $\ceil{N\lambda}$ indices in the first $N$ by its single residue class. Any two indices eventually separate. Every index eventually passes only zeros. Center the all-zero continuation of the next run at the starting container's center, by translating the first length choice at sufficiently small scale and placing the other choices away from it. Center all terminal balls on their sites. This makes every sequence point rational.
+
+A run starting at $j$ ends by $2j-1$. Its local heights are $D_{2j}^{O(j)}$ by the finite construction. Strict gaps and separation allow dyadic terminal radii with this bit bound, including the extra $D_{2j}^2$ bits for shrinking. In normalized coordinates the calendar balls cost $O(\log j)$ extra bits, and composition of rational similarities costs at most a constant times the sum of the two input heights per step. For $j>20$ a nonzero quotient entering the run requires $N\ge1/\lambda_{j-1}$ on its branch. Thus $D_j=O(\log N)$ and $j=O(\log\log N)$ for runs affecting the final coordinates. The height estimate follows.
+
+When $Ne_i\ge D_i$, the deterministic label counts lie between $N\lambda/2$ and $2N\lambda$. For independent draws require that every subset of at least $b_i/2$ labels on a single row take at least $2Ne_i$ sites. Each such subset has mass at least $4e_i$. There are at most $e_i^{-3}2^{a_i}$ subsets to check, by the number of tables, the $4^{d_i}$ indexed rows and the bound $a_i$ on labels per row. Each failure probability is at most $\exp(-Ne_i/2)$. Summing over $N\ge16D_i/e_i$ gives at most $4e_i^{-1}\exp(-8D_i)$ per subset. The union bound over $i$ converges. Similarly the observed fraction in starting tables is at most $p_i+1/i$ eventually by the tail $\exp(-2N/i^2)$. Finally require every collection of level labels of total mass at most $1/8$ to carry at most $N/4$ sites. There are at most $2^{a_i/(512e_i)}$ collections and the tail for each is at most $\exp(-N/32)$. Again the sum converges. These assertions are simultaneous by Borel--Cantelli. Each large row now has at least $b_i/2$ occupied labels and is heavy.
+
+\lead{Robustness of the transversal bound}
+Select fewer than $a_i/(50000e_i)$ points. Their labels have total mass less than $1/32$. Remove these labels and all starting tables. In the law more than half the mass remains for large $i$. On either prefix, even allowing the additional $N/10$ deletions, more than $N/2$ sites remain. The avoiding partitions use at most $\sum 2^{d_i-1}\le1/(256e_i)$ rows by \eqref{eq:renewal-mass}. Those with fewer than $b_i$ labels account for mass at most $1366/(64\cdot256)<1/8$ and hence at most $N/4$ sites. The remaining rows are in the prescribed subfamily. One retains at least $64e_i$ of the original mass, or at least $64Ne_i$ sites, and misses the selection. This proves all assertions.
+\end{proof}
+\sources{The \recent{c1-braided-renewal}{renewal construction}, using the finite coordinate charts of \hyperref[sec:meridian]{the meridian construction}.}
+\else
+This gives $\Theta(\log\log N)$ eligible levels. Only boundedly many fall in a fixed band $N^\alpha\le k_i\le N^\beta$ with $0<\alpha<\beta<1$.
+Use \hyperref[sec:relay]{the crossing construction} with adjacent crossings and widths $D_i/64$. At each restart $j$ split the parent mass equally among $j$ containers with runs of lengths $1,\ldots,j$. Each run ends by $2j-1$. Varying the length keeps the mass starting afresh at level $i$ at most $O(1/i)$. The other tables cross earlier parts. A selection cheaper than $D_i/(64\cdot50000e_i)$ meets labels of total mass below $1/32$. Removing them and the new starts still leaves more than half the mass on which the avoiding paths apply. Their number is at most $1/(256e_i)$. Small rows cost at most $1/8$ in mass. For random samples impose the lower count simultaneously on subsets of at least half the required labels of a large row. The union bound uses at most $e_i^{-3}2^{D_i/64}$ subsets and failure probability $\exp(-Ne_i/2)$ per subset, summable over the asserted range. A second tail bound controls the total count on label collections of mass at most $1/8$. These leave the stated slack for deletions.
+\sources{The \derivation{10-renewal}{run lengths, rounding and probability bounds}.}
+\fi

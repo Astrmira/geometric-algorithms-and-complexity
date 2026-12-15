@@ -34,3 +34,11 @@ N43	补充核查 51 点和 115 点两个样本的局部球、块间球与局部�
 N114	直接读取附录 B 的两轮帐篷、斜坡和深度权重，对 K=6 至 12 复算全部 Bernstein 系数上界	Both rounds of tent, ramp and depth weights from Appendix B, with exact Bernstein bounds for K from 6 to 12
 N135	笔记 135 的原始归约图在源图 K₄ 上的 1,022 个变量划分、256 个抽取的切分与 3,700 个条件最优值	Formula reduction on K4 with 1,022 variable assignments to sides, 256 sampled splits and 3,700 conditional optima
 N07	读取第 7 章十点与十五点坐标，核对球迹覆盖与十五点分划	Exact ball traces on the ten and fifteen sites in Chapter 7, coverage of the relevant subsets and the partition of the fifteen sites
+F00	对照固定提交与离线源包，核对 2,428 份原文件和 1,360 项增量	Check 2,428 original files and the 1,360-file change list against the pinned Git objects
+F07	复算外部证书、符号对照、七缺口、有限分组与图同构类。完整重放参数见复核说明	Recompute sign controls, seven holes, partitions, and graph catalogues with the indicated options
+F07A	独立重算四组有理应力和坐标误差 51 的上界，逐个整数核对形式证书	Recompute the four rational stresses for coordinate errors up to 51 and compare all integers with the formal certificates
+F07C	十六点缺失对图的诱导子集界与 68 对下界的核心穷举	Induced subset bounds and core enumeration for the 68-pair bound
+F07E	缺失对图有 52 条边、十二点极值 32、十三点极值至多 37 时的十一点界	Eleven-site ceiling with 52 missing pairs and the specified twelve- and thirteen-site bounds
+F07S	三个四度点的第四组，共 87 段。对照统一剪枝与原记录，按同构类复核终端排除	Compare the two pruning conventions on 87 shards with three degree-four vertices and check terminal exclusions
+F07T	两个四度点的全部 6111 个核心，155 段和 62 个同构类的排除	Two degree-four vertices, 6111 cores in 155 batches and elimination of all 62 classes
+F11	有理剪切构造的有限层符号和单位球裕量，完整六层与深度二至五的全部非空层子集	Integer margins of the rational shear at full depth six and every nonempty level selection at depths two through five

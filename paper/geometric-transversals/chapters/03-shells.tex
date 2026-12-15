@@ -1,0 +1,40 @@
+\begin{proof}
+For a ball of center $c$ and radius $\rho$ write $Q=|c|^2-\rho^2$. A site $r_i u$ is hit if and only if
+\[
+                c\cdot u>f_i=(r_i+Q/r_i)/2 .
+\]
+The thresholds decrease to a minimum at $j$ and increase thereafter. From $Q\le r_jr_{j+1}$ when $j<m$, for $i\ge j+2$ we obtain
+\[
+     f_i-f_{i-1}\ge(\Delta/2)(1-r_j/r_i)\ge\Delta^2/R_0 .
+\]
+The reflected estimate for $i\le j-2$ follows from $Q\ge r_jr_{j-1}$. Thus moving one shell inward from distance at least two pays for all angular loss within a column under the center restriction.
+
+Use angular cap nets of price $O(Z/h)$ on directions of weight $Z$ at threshold $h$. The weighted assertion follows by rounding down with total loss below $h/2$, splitting rational weights into copies and using threshold $h/2$. Treat the minimum and its two neighbors by buying independent shell nets at $k/6$ once on all shells. For the side $i>j$ consider bands $2d\le i-j<4d$ for dyadic $d$. Prepare the following classes before seeing $j$. At $i>d$ let $g$ be the farthest occupied backward distance at most $d$ in its column, zero if absent. Let $b$ be the largest power of two at most $\max(1,g)$ and $q=d/b$. Group the sites at fixed $d,q$ in aligned $b$-blocks of shell indices. Reflect for the other side.
+
+At most $4q$ blocks meet the band. In one starting at $p$ we have $p-j\ge d+1$. Use the actual source directions of the class in the whole block with their weights. When a cap net selects a source with $g>0$, buy any actual site at index $i-g$ in its column. This index lies in $[j,p-1]$ because $g\ge b$. For $g=0$ buy the source itself, where $b=1$. Every true band hit has score above $f_p$. Any selected direction of score above $f_p$ gives a hit after the replacement by the inward gain. This holds even when the selected source lies outside the band.
+
+Write $W_{d,q,\pm}$ for the class masses, $S=\sum_{d,q,\pm}\sqrt{qW_{d,q,\pm}}$. To a positive class assign fraction $\alpha=\sqrt{qW_{d,q,\pm}}/S$ and use threshold $\alpha k/(8q)$ per block. On a miss the class contributes less than $\alpha k/2$ to its band. Together with the near shells this proves a price $O((W+S^2)/k)$. At $d\ge2G$ we have $g\ge d-G+1$, hence $q\le2$. For each smaller $d$ the sum of square roots on a side is at most $\sqrt{2dW}$ by Cauchy--Schwarz. Thus $S=O((L+\sqrt G)\sqrt W)$.
+
+For $q\ge4$, $g<2b$, so there is no occupied index from $i-d$ through $i-2b$. Let $h$ be the first occupied index after $i-d$ in that column. Then $i-h<2b$ and the gap $\Delta_h$ from its predecessor, using sentinel zero, is at least $d/2$. At fixed $h,d$ at most $2b$ indices charge $h$. Sum over dyadic $d\le2\Delta_h$ to get at most $8\Delta_h/q$. Multiplying by the column maximum and summing the gaps gives
+\[
+               \sum_d qW_{d,q,\pm}\le8V\qquad(q\ge4).
+\]
+At $d\le V/W$ the earlier Cauchy bound sums to $O(\sqrt V)$. There are at most $J$ larger scales. On each, $q\le V/W$ costs $O(\sqrt V)$, with $q=2$ paid separately if necessary. For each remaining $q$ the last display bounds the sum over scales by $\sqrt{8JV}$, and there are at most $J$ such ratios. Thus $S=O(\sqrt V J^{3/2})$.
+
+\lead{Unrestricted centers}
+Suppose $D=|c|$ and $D\delta>\Delta^2/R_0$. If $|Q|\ge4D\delta R_0^3/\Delta^2$, then $|Q|>4R_0^2$ and the consecutive threshold differences have magnitude at least $(\Delta/2)(|Q|/R_0^2-1)>D\delta$. The same purchases work. Otherwise $n=c/D$ satisfies $|f_i|/D<(5/2)\epsilon$ for every $i$. Columns with $n\cdot v_a>4\epsilon$ are wholly hit, and those below $-4\epsilon$ wholly miss. Buy a cap net at $k/2$ on the $v_a$ with column weights, taking any actual representative. A heavy miss must hit mass $h=k/(2B)$ in some strip column. In each column of weight $Z\ge h$, sampling $O((Z/h)\ln(2M))$ times suffices by the $O(M^5)$ trace count. This proves the first additional price.
+
+\lead{A bound independent of multiplicity}
+In a strip column put $v=v_a$. Take four charts using the signed dominant tangent axis $e_1$ of $n$ and the other axis $e_2$. Dividing the power inequality by $2c\cdot e_1>4D/3$ gives the affine tests
+\[
+      t<A_s(x,y,z)=r_i(e_1+x e_2+yv)\cdot u-zr_i^2,
+      \qquad |x|\le1,\quad |y|\le6\epsilon ,
+\]
+where $z=1/(2c\cdot e_1)$, $t=Q/(2c\cdot e_1)$. Keep one witness per trace, increasing $t$ slightly to make all misses strict. Use a box $|x|\le1$, $|y|\le8\epsilon$ with finite generous bounds on $z,t$, the top $t$ face above all rows. For a within-shell difference $d=u-w$ one has $|v\cdot d|\le\delta |d|$ by subtraction of $(u+w)/2$. Its tangent projection $d'$ has norm at least $\sqrt{1-\delta^2}|d|$. At equality of the rows the unit direction of $e_1+xe_2$ has absolute dot product at most $16\epsilon\delta$ with $d'/|d'|$. Two equalities from distinct shells would force sine at most $32\epsilon\delta$ by expanding a two-dimensional determinant. Independent small generic perturbations of row constants preserve the finite witnesses and this exclusion by compactness. They ensure independent active normals including box faces, and prevent four equal rows in one shell in the two-variable comparison plane.
+
+For any subset $S'$ of rows the box cut by $t\ge A_s$, $s\in S'$, has $O((1+|S'|)m^4)$ vertices. In each shell the maximum diagram over $(x,y)$ has linear complexity by convexity of the cells and the planar graph bound. Genericity excludes lower-dimensional winners. Distinct shell diagrams have no crossing edges, so their overlay has $O(1+|S'|)$ faces of all dimensions. In the relative interior of each face there are at most three possible winners per shell, hence at most $3m+8$ possible tight inequalities. Four determine a vertex.
+
+Select each weighted row independently with probability $1-e^{-\lambda w_s}$, $\lambda=C\ln(2m)/h$. At each resulting vertex of conflict weight $D_p\ge h/5$ buy a VC net on the conflicting rows at $h/5$, at cost $O((D_p/h)\ln(2+5D_p/h))$. A missed witness is a convex combination of at most five vertices. Each of its hit inequalities is violated by the corresponding nonhit condition at some such vertex, so one conflict set contains at least $h/5$ of its hit mass. A possible vertex requires at most four defining rows to be included and every conflicting row absent. These conditions suffice by independence of the active normals. Its probability at $\lambda$ is at most $16e^{-\lambda D_p/2}$ times that at $\lambda/2$. Multiplying by the local price on $D_p\ge h/5$ gives $O(e^{-\lambda h/20})$. The expected extra cost is therefore $O(e^{-\lambda h/20}m^4(1+\lambda Z))=O(\lambda Z)$ for large $C$. The sample costs at most $\lambda Z$ in expectation. Project the chosen identities to the actual sites and sum over the four charts and the columns.
+\end{proof}
+
+For unit weights and at most one site per column per shell, $V=mn$ where $n$ counts columns. At $m=\Theta(\ln N)$ a cost $\Omega((N/k)\ln N)$ forces $n=\Omega(N)$ on exact rays, since $N/n=O((1+\log_2(N/n))^3)$. The same holds under perturbation if $B=o(\ln N/\ln\ln N)$. For finitely many nominal rays with minimum absolute triple determinant $\zeta>0$, perturbations by at most $\delta/2$ give $B\le2$ whenever $12\epsilon+3\delta/2<\zeta$, by expanding the determinant along the strip normal.

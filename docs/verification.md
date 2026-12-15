@@ -2,7 +2,7 @@
 
 [结果表](results.md) · [有限计算](../experiments/README.md) · [形式声明](../lean/analysis/checks/Transversals.md) · [归档版](../publications/zenodo/README.md)
 
-先在结果表选一个编号，读完同一行中的假设、结论与限制。随后沿正文标签、机器声明或程序复核相应方向。程序编号是清单的行号，同一个程序可以支持几个不同的断言。
+先在结果表选一个编号，读完同一行中的假设、结论与限制。随后沿正文标签、机器声明或程序复核相应方向。E 系列程序编号按历史清单的行号排列，同一个程序可以支持几个不同的断言。
 
 ## 三个例子
 
@@ -31,7 +31,7 @@ python -X utf8 -B reproduce.py --run N43 E11
 python -X utf8 -B reproduce.py --run all --jobs 2 --logs ../gac-logs
 ```
 
-工作区总稿附录 D 最后一节另列[后续证书的固定版本](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/36a22b972e96ab72e4144b2390c0296269662dea20df85afb251968dcda649fd/experiments/frontier_followup)。其中的有理数计算与搜索不在历史快照的 32 项内。
+附录 D 末节按来源区分 `36a22b9` 和 `26239bc`。工作区的 [F 系列复算](proof-sources.md)包括原始文件校验、独立有限计算、图分类和分段穷举。这些程序在工作区总稿目录运行，与归档内的 32 项分别记录。
 
 第一条只检查清单内的字节和程序版本。最后一条会重放全部 32 项，输出目录要在解包目录外。E14 枚举末行应为 `11 10069 16025965 5414021 657736 0`。排除步骤依赖第 7 章给出的有限化论证。其他用作对照的脚本不计入这 32 项。
 
@@ -63,16 +63,18 @@ Pop-Location
 |---|---:|---|
 | [基础层](../lean/checks/Certificates.lean) | 19 | 几何与概率证书 |
 | [分析层](../lean/analysis/checks/Axioms.lean) | 222 | 实数及分析推论 |
-| [总稿增量](../lean/analysis/checks/Transversals.lean) | 9561 | 新增的定理、辅助引理和含证明的构造定义 |
+| [总稿增量](../lean/analysis/checks/Transversals.lean) | 10422 | 新增的定理、辅助引理和含证明的构造定义 |
 | [论文选录](../paper/geometric-transversals/checks/ResearchChecks.lean) | 123 | 单独的交叉核查，与前表存在重叠 |
 | [论文证明路径](../paper/geometric-transversals/checks/ProofRoutes.lean) | 39 | 第 4–6、9、13 章的专项抽查 |
 | [五组专项核查](../lean/analysis/checks/) | 99 | 上述五个文件依次为 80、2、4、3、10 条 |
 | [一般半空间与圆盘](../lean/analysis/full/Proof.lean) | 15 | 含外部四色定理的独立入口 |
 | [独立小规模工程](../lean/critical/HuaKongLean.lean) | 2 | 临界球迹和锚定椭圆 |
 
-[check.ps1](../lean/check.ps1) 检查前三项共 9802 次查询。查询次数不能换算成独立定理数或全书形式化百分比。对结论还要核对变量范围、量词次序、问题模型和外部假设。附录 C 与[章节映射表](../lean/analysis/checks/Transversals.md)是这一步的入口。
+[check.ps1](../lean/check.ps1) 检查前三项共 10663 次查询。查询次数不能换算成独立定理数或全书形式化百分比。对结论还要核对变量范围、量词次序、问题模型和外部假设。附录 C 与[章节映射表](../lean/analysis/checks/Transversals.md)是这一步的入口。
 
 第 17 章可从[上确界定理](../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/RecordExtremum.lean)和[加权版](../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/RecordTheorem.lean)回溯。任意有限非空导航实例满足严格上界，取上确界后为弱不等式。三维 k-集恒等式、浅层面估计和至多 13 点的独立集下界均已在主工程证明。该区间不依赖外部四色定理。独立复算命令为 `python -B -X utf8 paper/geometric-transversals/checks/verify_terminal.py --lean`。
+
+固定整数最优为 3 的上界另查 [Depth.gap_three 和 Depth.inverted](../lean/analysis/EpsNetsAnalysis/Transversals/Depth/Cover.lean)。Baber 给出的超图密度界作为显式前提保留。第 12 章 [Menu.sharp_menu](../lean/analysis/EpsNetsAnalysis/Transversals/Menu/Sharp.lean)对所有整数窗口证明对偶矩形套数的上下界。第 7 章 [Roster.exact_count](../lean/analysis/EpsNetsAnalysis/Transversals/Roster/Exact.lean)固定一组 21 点。[free_ceiling](../lean/analysis/EpsNetsAnalysis/Transversals/Roster/Freedom.lean)容许每个坐标误差至多 51。十六点缺失对图的穷举由独立程序承担。
 
 一般半空间的 5.99 与凸位置半空间及圆盘的 5.952 另行核验。在 `lean/analysis` 中运行 `python -X utf8 -B full/check.py --jobs 3`。[脚本](../lean/analysis/full/check.py)使用锁定的四色定理源码，可用 `--source` 指定含相应提交的本地 Git 仓库。首次无缓存运行需要联网。15 条独立查询不计入主清单。
 

@@ -10,14 +10,16 @@ Language
 English
 
 Abstract
-How many points of a finite sample must one select to meet every range containing an ε fraction of it? Write R = 1/ε. For three-dimensional Euclidean balls and planar axis-parallel ellipses we obtain the first term R ln R. This also holds for unit balls containing a common point. With at most s freely chosen ellipse ratios the worst primal order is Θ(R[1 + ln min{s, R}]). Allowing any fixed interval of ratios of positive width bounded away from zero and infinity gives order R α(R), where α is the inverse Ackermann function. On the same interval, exchanging points and ranges gives order R ln(2 + α(R)), while permitting arbitrary hitting points gives linear growth.
+How many sample points suffice to meet every range containing an ε fraction of a finite sample? Write R = 1/ε. For three-dimensional balls and planar axis-parallel ellipses the worst minimum size is asymptotic to R ln R. Unit balls with a common point already attain this bound. Sites on m concentric spheres give sharp order R min{m, 1 + ln R}.
 
-For a sample of size N and an integer threshold r, the largest minimum net size for three-dimensional balls is asymptotic to N(1 − exp(−ln(N/r)/r)) as N/r tends to infinity. For fixed r ≥ 2 we determine the order of the complementary quantity. We also ask when one sample can witness many thresholds. A single rational sequence suffices for four-dimensional unit balls. For planar ellipses of unrestricted ratio, bounded coordinate precision forces the number of samples needed on a polynomial window to diverge.
+For ellipses we determine the joint dependence of primal and dual strong nets on the number and span of the axis ratios and on the number of axis-parallel lines carrying the centers. On any fixed ratio interval with distinct positive finite endpoints, the primal, dual and weak orders are R α(R), R ln(2 + α(R)) and R, respectively. Here α is the inverse Ackermann function. The construction uses integer cubics with O(log n)-bit coefficients and Θ(n α(n)) envelope changes.
 
-We construct inscribed simplicial four-polytopes for which every facet transversal contains a fraction 1 − o(1) of the vertices. In dimensions at least six this limiting ratio is also possible with no simplex facets. Finally, we determine the leading integrality gap for Euclidean navigation covers in growing dimension and separate optimization from budget refutation for sum-of-squares relaxations.
+At threshold r on N sites, the worst strong net size for three-dimensional balls is asymptotic to N(1 − exp(−ln(N/r)/r)) as N/r tends to infinity. We then ask how many samples are needed to attain a constant fraction of the optimum at every threshold. One rational sequence suffices for four-dimensional unit balls. For covering deep points by input rectangles, the sharp number of families is of order ln N.
+
+We construct inscribed simplicial four-polytopes whose facet transversals contain a fraction 1 − o(1) of the vertices. In dimensions at least six we attain the same limit without simplex facets. We determine the leading integrality gap for Euclidean navigation covers in growing dimension and separate optimization from budget refutation for sum-of-squares relaxations.
 
 Keywords
-Strong epsilon-nets, geometric transversals, discrete geometry, Davenport–Schinzel sequences, Delaunay tetrahedra, convex polytopes, navigable graphs, integrality gaps, sum of squares, Lean 4
+Strong epsilon-nets, geometric transversals, discrete geometry, Davenport–Schinzel sequences, axis-parallel ellipses, sign rank, Delaunay tetrahedra, convex polytopes, navigable graphs, integrality gaps, sum of squares, Lean 4
 
 Related research archive
 https://doi.org/10.5281/zenodo.25147506

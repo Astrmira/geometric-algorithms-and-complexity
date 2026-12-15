@@ -1,0 +1,73 @@
+\ifproofdetails
+\lead{Circular fibres with no common short normal curve}\label{sec:circular-shear}
+Theorem~\ref{thm:product-cost} applies even if the actual realization has none of the convenient symmetries of a parabolic chart. Here is one reason that an argument using only a few prescribed levels would have difficulty recovering a curve of axes.
+\fi
+\begin{proposition}\label{prop:circular-shear}
+The binary product table at depth $k\ge2$ has a rational unit-ball realization with the following properties. At each fixed vertical address $t$ the centers lie on a circle of radius one, with parallel normals across addresses. A unit-speed curve of length and tangent Lipschitz constant at most $C$ that passes through circle centers with tangent normal to their planes meets only $O_C(1)$ such centers in this manner. At fixed horizontal address no three query centers are collinear. For every fixed $0<\delta<1$ and every $t$, even after discarding $2^{(1-\delta)k}$ arbitrary data rows, the ratio of largest to smallest remaining distance to the circle center is $\exp(\Omega_\delta(k^2))$ or larger.
+
+For any $h$ prescribed levels there is a realization with the two geometric restrictions on the query centers at cost $O((h+1)k)$ bits. The distance-ratio conclusion above concerns the full construction.
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+Write $i=k-v$ for a level, so that the horizontal and vertical blocks have sizes $2^{k-i},2^i$ respectively. Let $I$ be the set of requested indices. Put
+\[
+ K=8^k,\quad D=K8^k,\quad B=4096D^2,\quad L=K/64,\quad
+ a_0=1,\qquad
+ a_j/a_{j-1}=\begin{cases}B& j\in I,\\8&j\notin I.\end{cases}
+\]
+Use $R=Da_k$ before scaling to unit radius. Read the digits $t_j$ from the least significant, starting at zero. With $e=(0,1)$ put
+\[
+ A_t=\sum_{j=0}^{k-1}t_ja_j,\qquad Z_t=\sum_{j=0}^{k-1}t_ja_j^2,\qquad
+ W_t=LZ_t/R,\qquad o_t=(A_t,W_te).
+\]
+For the horizontal address read bits from the most significant, starting at one, and set
+\[
+ z_s=\sum_{j=1}^k\frac{s_j}{K8^j},\qquad
+ v_s=\frac{(1-z_s^2,2z_s)}{1+z_s^2}.
+\]
+Use the query center $(A_t,Rv_s+W_te)$. For block starts $w,u$ in the horizontal and vertical directions use
+\[
+ U=a_i,\quad \theta=U/16,\quad h_i=1/(K8^i),\quad M=1-h_i^2/4,\qquad
+ x=(A_u+\theta M,\theta^2v_w/(2R)+W_ue).
+\]
+Scale all coordinates by $1/R$. The direction parameter has denominator dividing $D$. All individual numerators and denominators now cost $O((|I|+1)k)$ bits.
+
+If $t\ne u$ and $j$ is their highest differing digit, geometric series give
+\[
+ \tfrac67a_j\le d=|A_t-A_u|\le\tfrac87a_j,\qquad
+ \tfrac{62}{63}a_j^2\le|Z_t-Z_u|\le\tfrac{64}{63}a_j^2,\qquad
+ \tfrac{Ld^2}{2R}<|W_t-W_u|<\tfrac{2Ld^2}{R}.
+\]
+In an axial match $d\le 8U/(7B)$ by the single jump at $i$ and ratio at least eight below it, with $d=0$ if $i=0$. In a miss $d\ge6U/7$. Before adding the $W$ terms, divide the power by $\theta^2$ to obtain
+\[
+ v_s\cdot v_w-\bigl(M-(A_t-A_u)/\theta\bigr)^2-\theta^2/(4R^2).
+\]
+The chord length of $v_s,v_w$ equals $2|z_s-z_w|/\sqrt{(1+z_s^2)(1+z_w^2)}$. It is at most $2h_i/7$ on an angular match and at least $1.7h_i$ on a miss by the first differing digit. On an axial match replacing $M^2$ by the displayed square costs less than $h_i^2/32$, and $\theta^2/(4R^2)\le h_i^2/1024$. Using $v_s\cdot v_w=1-\|v_s-v_w\|^2/2$ gives the correct sign with absolute normalized power exceeding $h_i^2/3$. On an axial miss the original power is at most $\theta^2-(d-\theta)^2\le-0.8d^2$.
+
+Since $|v_s\cdot e|\le2/(7K)$, writing $b=|W_t-W_u|$ bounds the unnormalized change by
+\[
+                 2b(R+\theta^2/(2R))\,2/(7K)+b^2\le0.02d^2 .
+\]
+Here $d\le a_k/7$ and $R=Da_k$. On axial matches this costs less than $\theta^2 h_i^2/12$. Thus all signs are strict.
+
+Before scaling, consider an arc of length $s$ and tangent Lipschitz constant $\kappa$ joining distinct $o_t,o_u$ with the required initial tangent. For $\kappa s\le1/2$ its projection on the initial tangent has length at least $s/2$, and the transverse displacement is at most $\kappa s^2/2$. Consequently $s\le2d$ and $\kappa>L/(4R)$. An arc with the bounds of the proposition, scaled back to length at most $CR$ and curvature bound $C/R$, splits into $O(1+C^2)$ short pieces, each containing at most one such center for large $k$. At fixed $s$ in the horizontal address notation, successive chord slopes in the $(A,W)$ plane lie between $0.8La_j/R$ and $1.2La_j/R$. In a triple in increasing axial order the two adjacent pairs have different highest differing digits, so the slope intervals are disjoint.
+
+Finally take all levels, hence $a_j=B^j$. For fixed $t$ use the level-zero rows with vertical starts $u$ agreeing with $t$ except possibly for their lowest $r=\floor{(1-\delta)k}+1$ bits. There are $2^r>2^{(1-\delta)k}$ such rows. For large $k$, $r<k$, and each is within $3a_r$ of $o_t$ by the digit and shear estimates. At level $k$ there are $2^k$ distinct angular starts and the axial displacement is at least $a_k/32$ because $A_t\le a_k/(B-1)$. At least one row from each set survives, giving a ratio at least $B^{k-r}/96$, unchanged by scaling.
+\end{proof}
+
+The circle center also has an intrinsic description. For a pole $p$ consider the vectors $(c-p,\|c-p\|^2-1)$ of the unit-ball centers in a fibre. Their differences span dimension two. To have span at most two the spatial vectors force $p$ into the circle plane. There a linear combination of the spatial coordinates cancels the variable part of the last coordinate and leaves the constant $-\|p-o\|^2$, with $o$ the scaled circle center. Thus only $p=o$ works.
+\sources{The \recent{c2-shear}{sheared construction} and the \recent{c2-bent}{normal-curve hypothesis}.}
+\else
+For this construction use $K=8^k$, $D=K8^k$, $B=4096D^2$, $L=K/64$ and $a_0=1$. The successive ratios $a_j/a_{j-1}$ are $B$ at the requested levels and $8$ elsewhere. Use $R=Da_k$ before scaling to unit radius. Read the digits $t_j$ from the least significant, starting at zero. With $e=(0,1)$ put
+\[
+ A_t=\sum_{j=0}^{k-1}t_ja_j,\qquad Z_t=\sum_{j=0}^{k-1}t_ja_j^2,\qquad
+ W_t=LZ_t/R,\qquad o_t=(A_t,W_te).
+\]
+For the horizontal address read bits from the most significant, starting at one, and set
+\[
+ z_s=\sum_{j=1}^k\frac{s_j}{K8^j},\qquad
+ v_s=\frac{(1-z_s^2,2z_s)}{1+z_s^2}.
+\]
+Use the query center $(A_t,Rv_s+W_te)$. Normalize by $R$. The quadratic shift $W_t$ preserves the strict tests and separates successive chord slopes.
+\sources{The \derivation{11-clouds}{choice of representatives and depth estimates} and \derivation{11-shear}{rational shear and spacing proof}.}
+\fi

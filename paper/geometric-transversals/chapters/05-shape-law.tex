@@ -1,0 +1,207 @@
+\phantomsection\lead{One scale at each aspect}\label{sec:one-scale}
+Prescribe semiaxes $a(s)=e^{g(s)+s}$ and $b(s)=e^{g(s)-s}$ on a compact interval of length at most one. The aspect ratio is $e^{2s}$. Allow all translates, with unrestricted sites unless stated otherwise. For $0<\lambda<3$, write $\mathcal C(X)$ for the pair of orders
+\[
+  P\asymp_\lambda R(1+\alpha(X)),\qquad D\asymp_\lambda R\ln(2+\alpha(X)).
+\]
+A modulus $\omega$ is nondecreasing, concave and continuous near zero, positive off zero and vanishing there. In $C^{j,\omega}$ the increments of derivative $j$ are bounded by a constant times $\omega$ of the distance.
+
+\begin{theorem}[Curvature and the endpoint]\label{thm:curvature}\label{thm:endpoint-law}
+Let $|g'|\le\lambda$ and $|g''|\le\mu$. In either orientation, every fixed $C^{2,1}$ law in this class admits linear strong nets if and only if
+\[
+             \mu\le m_\lambda=6-\tfrac23\lambda^2 .
+\]
+Below this threshold $C^{1,1}$ with the second derivative bound almost everywhere suffices, uniformly in the two budgets. Above it one fixed smooth law attains $\mathcal C(R)$ on every positive initial subinterval.
+
+At $\mu=m_\lambda$ the linear constant may depend on $\operatorname{Lip}(g'')$. For the class $C^{2,\omega}$ at this endpoint the corresponding criterion is $\omega(t)=O(t)$. If it fails, one law on $[0,b]$ attains $\mathcal C(R)$ on every positive initial subinterval, even with a common interior point. It has $g'(0)=-\lambda$, $g''(0)=m_\lambda$ and positive strictly decreasing second derivative of arbitrarily small $\omega$-seminorm. It is real analytic away from zero and has third weak derivative in every finite $L^p$, $p\ge1$.
+\end{theorem}
+The criterion concerns a guarantee for the whole class. Individual laws may admit smaller nets.
+
+\ifproofdetails
+We separate the counting argument from the geometry so we can use it again when both the data and the law have regularity constraints.
+
+\lead{A sweep with arbitrary marked subsets}
+\begin{lemma}\label{lem:arbitrary-marks}
+Let $C_i$ be $m$ sets on $n$ ordered rows, $B_i\subseteq C_i$ arbitrary. Suppose $|B_i\cap C_j|<t$ for each ordered distinct pair, with $t\ge1$ integral, and there are no four increasing rows alternating between $B_i\setminus C_j$ and $B_j\setminus C_i$. Then
+\[
+                         \sum_i |B_i|\le n+(6t-3)m.
+\]
+\end{lemma}
+\begin{proof}
+Set aside columns with at most $3t$ marks. For each other column let $L_i$ be its $t$th mark and let $I_i$ be the closed interval from its $(2t+1)$st through its $(|B_i|-t)$th mark. If $L_i\le L_j$, then $B_i\cap I_i\cap I_j\subseteq C_j$. Otherwise take a violating row $x$. Choose a private $i$ among the first $t$ marks, a private $j$ among its marks $t+1,\ldots,2t$, then $x$, then a private $j$ among its last $t$ marks. These are strictly ordered even if $L_i=L_j$.
+
+Insert intervals in decreasing order of $L_i$, maintaining a list representing the union. When inserting $I_i$ remove all old intervals contained in it. The remaining old intervals cover inside $I_i$ at most two end portions, which are covered by at most two of them. Thus old rows bearing current marks inside $I_i$ cost at most $t-1$ per removed interval and at most $2(t-1)$ more per insertion. Each interval is removed at most once. Newly covered rows cost at most $n$ in total. Add the omitted end marks and short columns at cost at most $3tm$.
+\end{proof}
+
+\phantomsection\lead{Local counting from a bounded number of cuts}\label{sec:shape-count}
+Work on a small patch where all tests are below upper graphs, with lower branches below the data. On a finite comparison table separate open from closed families and make all signs strict by a common infinitesimal scale adjustment in each family. This adds a constant to $g$ and preserves the derivative assumptions. Alternatively private membership with a common boundary convention already gives strict comparisons of the graphs. Call a member private for a pair if it belongs to one full trace and avoids the other.
+
+Suppose five private alternations are impossible. Give each label $H$ anchors $l_H\le r_H$ in abscissa enclosing its marks. In any private alternation $E,F,E,F$ at $x_1<x_2<x_3<x_4$ assume there is a private $F$ at or before $l_F$ and a private $E$ at or after $r_E$. Then
+\begin{equation}\label{eq:shape-anchor}
+      x_1<l_F\le x_2<x_3\le r_E<x_4,\qquad z_1\le l_F,\quad z_3\ge r_E
+\end{equation}
+for suitable crossings $z_i$ in the three successive gaps. Indeed otherwise a private guard before $x_1$ or after $x_4$ extends the alternation to five. The intermediate value theorem gives the indicated crossings. Coincident abscissas cannot have opposite strict comparisons.
+
+We will obtain a constant $b$ of colors on marks such that each color is consecutive within each label's marked list and same-color private $ABAB$ is impossible. The colors may depend on the anchors. Here are the two uses.
+\begin{itemize}
+\item In a primal layer of sizes $[k,2k)$ take a maximal collection of representatives with all pair intersections below $t=\ceil{\zeta k}$ for $\zeta<1/(48b)$. Remove $t$ members from each end and use the extremes of the remainder as anchors. Each removed list contains a private member against every competitor. For sufficiently large $k$ the representatives have at least $k/2$ marks even if an additional $k/4$ are discarded. Assign a most frequent color per representative. Lemma~\ref{lem:arbitrary-marks} gives $Nk/(2b)\le n+(6t-3)N$ for $N$ representatives of one color, hence $O(n/k)$ representatives in all. A constant-size VC net on each at relative threshold $\zeta/2$ covers all neighbors by maximality. For bounded $k$ take all sites.
+\item In a dual subfamily of $n$ labels take one ordered witness per distinct depth-$k$ pattern. For each adjacent pair designate a private label on either side. Sample independently with probability $1/(2k)$. With probability $\Omega(k^{-2})$ the two designated labels and no others from that union survive. Each success gives a distinct transition in the word of singleton witnesses. Use each surviving letter's first and last singleton occurrences as anchors. They are private against every other letter. Decorate by the colors and compress adjacent repetitions. This word excludes $ABABA$ since different labels are private, and decorations of the same label occupy separate consecutive pieces. In each color projection there is no $ABAB$. By the distinct-letter block argument of Lemma~\ref{lem:capped-word} the decorated word has length linear in its alphabet size. Indeed each color projection loses at most one term per nonempty block join upon compression and its compressed length is at most twice its alphabet size. Thus the expected number of transitions is $O(n/k)$. The same proof tolerates the prior deletion of $O(1)$ transitions per sampled label. There are $O(nk)$ depth-$k$ patterns and $O(nl^2)$ patterns of depth at most $l\ge1$. For fixed $l$ this is the linear shallow count needed in Section~\ref{sec:joint}, giving linear dual nets.
+\end{itemize}
+On the primal side sum doubling layers. On either side small patches with constant membership or a bounded number of intervals use \hyperref[sec:matched-arcs]{the regularity argument}.
+
+\phantomsection\lead{Three intersections and the variation of slope}\label{sec:shape-geometry}
+Normalize a bin of length one by a common diagonal stretch using one of its shapes. This shifts $s,g$ by constants. Exchanging axes replaces $g(s)$ by $g(-s)$ up to such shifts. The axes and their inverses are bounded in terms of the slope budget. Use short graph intervals $I$ with bounded slope and negative second derivative bounded away from zero and infinity in magnitude. For an upper ellipse graph $f$ define
+\[
+ A=e^{2s-2g/3},\quad B=e^{-2s-2g/3},\quad v=f',\qquad L=Av^2+B .
+\]
+Here $A,B$ are shape parameters, constant along a given graph. Differentiating in the horizontal coordinate gives
+\begin{equation}\label{eq:ellipse-derivatives}
+ f''=-L^{3/2},\qquad f'''=3vAL^2,\qquad
+ f''''=-3AL^{7/2}-12v^2A^2L^{5/2}.
+\end{equation}
+
+Let two distinct upper graphs $E,F$ meet at three abscissas $z_1<z_2<z_3$ in $I$. Write $m_{ij}$ for the chord slopes. The determinant-one change $\operatorname{diag}(e^{-s},e^s)$ takes the three points to a triangle of circumradius $e^g$. Its squared side lengths are $(z_i-z_j)^2e^{2g/3}(Am_{ij}^2+B)$. Since the product of the side lengths equals four times area times circumradius, the products of the three factors $Am_{ij}^2+B$ agree for the two shapes. Equal $A$ would imply equal $B$ and two translates of the same shape, which cannot meet three times. Index the three squared slopes by $x_1,x_2,x_3$ in any order and put $L_{Hi}=A_Hx_i+B_H$. Subtract the two products, changing one factor at a time. The differences $L_{Fi}-L_{Ei}$ occur with positive multipliers
+\[
+        L_{F2}L_{F3},\qquad L_{E1}L_{F3},\qquad L_{E1}L_{E2}.
+\]
+Normalizing these three numbers to sum one gives
+\begin{equation}\label{eq:secant-weight}
+ S=-\frac{B_F-B_E}{A_F-A_E}=\sum_{i<j}w_{ij}m_{ij}^2,\qquad
+                 \sum w_{ij}=1,\qquad w_{ij}\ge c>0
+\end{equation}
+since all factors are bounded above and away from zero on the patch.
+
+Let $D=f_F-f_E$ and $\Delta=|A_F-A_E|$. Both $D'$ and $D''$ have zeros. Their sup norms are at most $|I|^2\|D'''\|_\infty$ and $|I|\|D'''\|_\infty$. Read $L$ from $f''$ and subtract the third derivative identities to get
+\[
+       D'''=3v_E L_E^2(A_F-A_E)+O(|I|\|D'''\|_\infty).
+\]
+On a short interval $\|D'''\|_\infty=O(\Delta)$. At fixed $v,L$ the fourth derivative in \eqref{eq:ellipse-derivatives} is strictly decreasing in $A$ with derivative bounded away from zero. The third derivative has the same detection property in absolute value away from $v=0$. Absorbing the $O(|I|\Delta)$ errors by further shortening gives
+\begin{equation}\label{eq:shape-detection}
+      \Delta\le C|D^{(4)}(x)|,\qquad
+      \Delta\le C|D'''(x)|\quad\text{if }|v_E|\text{ is bounded below}
+\end{equation}
+at every point of the chart.
+
+\lead{A balanced secant at the curvature threshold}
+For $|g'|\le\lambda<3$ set
+\[
+    U=-B'/A'=e^{-4s}\frac{3+g'}{3-g'},\qquad
+    -U'=\frac{6U}{9-g'^2}\left(6-\frac23g'^2-g''\right).
+\]
+These primes denote parameter derivatives. Both $A'$ and $-B'$ are bounded above and below by positive constants. The secant $S$ in \eqref{eq:secant-weight} is the $A'$-weighted mean of $U$. On the linear side of Theorem~\ref{thm:curvature}, $U$ is nonincreasing and on sufficiently short parameter intervals
+\begin{equation}\label{eq:secant-balance}
+            S=wU_E+(1-w)U_F,\qquad \delta\le w\le1-\delta
+\end{equation}
+for a fixed $\delta>0$. In the strict case $-U'$ lies between positive constants almost everywhere, proving the claim. At equality put $m=m_\lambda$, $H=\operatorname{Lip}(g'')$ and
+\[
+             h=(m-g'')+\tfrac23(\lambda+|g'|)(\lambda-|g'|).
+\]
+This has Lipschitz constant at most $K=H+4\lambda m/3$. On an interval of length $l$ with $Hl\le m/4$, if $\min h\ge m/4$, the middle half carries a fixed fraction of the integral. Otherwise $g''\ge m/2$ throughout. On the middle half integrate toward both endpoints to get $\lambda-|g'|\ge ml/8$. Hence $h\ge\max(\min h,\lambda ml/12)$ there while $\max h\le\min h+Kl$. Again the middle half carries a fixed fraction, also for $-U'$. Each unit of drop there has a fixed fraction of the $A'$ mass on both sides. Integrating gives \eqref{eq:secant-balance}, with arbitrary balanced weights if there is no drop.
+
+For a fixed $C^2$ law at equality it even suffices to have $m-g''(s)=O(|s-e|)$ at each endpoint $e$ with $|g'(e)|=\lambda$ and $g''(e)=m$. Indeed $h$ cannot vanish in the interior since an interior extremum of $g'$ has $g''=0$. At a zero endpoint $\lambda-|g'(s)|\sim m|s-e|$, making $h$ comparable to distance there. The same middle-half argument works, with compactness elsewhere.
+
+\lead{Cutting the ends of a marked span}
+Consider $E,F,E,F$ private at $x_1<x_2<x_3<x_4$. The differences $D=f_F-f_E$ have signs $-,+,-,+$. By \eqref{eq:secant-weight} and the positive lower bound on $S$, all slopes on both graphs are bounded away from zero and of common sign on a short enough chart. Put $\sigma$ equal to minus this sign. The third divided difference of $D$ at the four positions is positive. The derivative comparison before \eqref{eq:shape-detection} fixes the sign of $D'''$ throughout the chart. Consequently
+\begin{equation}\label{eq:secant-sign}
+     \sigma(A_F-A_E)<0,\qquad \sigma(U_F-S)\ge0,\qquad
+     \sigma(S-U_E)\ge0.
+\end{equation}
+The latter signs use monotonicity of $U$ and increase of $A$. A fifth private alternation would reverse the first inequality.
+
+For each label put $d_H=r_H-l_H$. Split its marked span into a first and last fraction $\theta<1/4$ and middle bins of relative width at most $\theta/2$. Use consistent endpoint choices and a separate color for zero spans. In a common middle bin \eqref{eq:shape-anchor} would give
+\[
+ x_2-x_1>\theta d_F,\quad x_3-x_1\le\theta d_E/2,\qquad
+ x_4-x_3>\theta d_E,\quad x_4-x_2\le\theta d_F/2,
+\]
+which is impossible. In a common first bin choose crossings as in \eqref{eq:shape-anchor}. The first two and both left anchors lie in $[l_E,l_E+\theta d_E]$ and $z_3\ge r_E$. Put $e=z_3-l_F$. Then
+\[
+      e\ge(1-\theta)d_E,\qquad x_2-l_F\le\theta d_E,\qquad x_4-l_F>e .
+\]
+For $\kappa_H=f'_H(l_H)^2$, on both graphs
+\begin{equation}\label{eq:terminal-slope}
+                       ce\le\sigma(S-\kappa_H)\le Ce .
+\end{equation}
+Indeed the short chord slope differs from $f'_H(l_H)$ by $O(\theta e)$. Each long chord starts within $O(\theta e)$ of the anchor and ends at distance $e+O(\theta e)$ from it. Its slope is the mean derivative along this interval, lower than the anchor slope by an amount comparable to $e$ since $-f_H''$ is between positive constants. Squaring gives the indicated sign and magnitude. The two long chords have weights bounded below in \eqref{eq:secant-weight}. Taking $\theta$ small absorbs the short chord error with constants independent of any further decrease of $\theta$.
+
+Define $T_H=-\operatorname{sign}(f'_H(l_H))(U_H-\kappa_H)$. Color the first bin according to whether $T_H\le0$ or $T_H>0$ and in the positive case by the side of $l_H+\delta T_H/(4C)$. For the proposed alternation, \eqref{eq:secant-sign} and \eqref{eq:terminal-slope} give $T_F\ge ce$. In one color both values are positive and
+\[
+  \delta T_F\le wT_E+(1-w)T_F
+     =w\sigma(S-\kappa_E)+(1-w)\sigma(S-\kappa_F)\le Ce .
+\]
+The cut for $F$ lies at distance between $\delta ce/(4C)$ and $e/4$ from $l_F$. Taking $\theta/(1-\theta)<\delta c/(4C)$ puts the two $F$ marks on opposite sides. Reflect horizontally and exchange the labels for the last bin. This gives all the colors required in \hyperref[sec:shape-count]{the local counting argument}.
+
+\lead{Returning to unrestricted centers}
+After diagonal normalization partition the plane of centers into small fixed squares and the parameter interval into sufficiently short intervals. All ellipses in each group have bounded diameter and are close to one template. Partition an enlarged bounding box into a bounded number of small squares. On each either membership is constant for the group or all relevant boundaries are upper graphs after one common exchange and reflection, with the lower branches strictly below the square. Indeed at a boundary choose the larger gradient component as vertical and reflect outward. The graph and derivative bounds persist by compactness of normalized shapes and boundary positions. Away from the boundary the sign persists. Each point lies in only a bounded number of group boxes since the center mesh is fixed.
+
+For primal nets an ellipse with $n/R$ sites has $n/(JR)$ in one of its group's at most $J$ squares. Sum the local costs at this absolute threshold, using the bounded overlap of boxes. For dual nets a deep point sees at most $D_0$ groups, so one contributes at least $n/(D_0 R)$ labels. Sum over squares in each group and then over the groups, whose label counts sum to $n$. Round absolute thresholds upward and skip those exceeding the population. This proves both linear upper bounds.
+
+The argument also gives hereditary linear union complexity within a bin in general position. Inside a close group follow the local upper envelope on the horizontal projection of each square. At strict winners take ordinates just below them and above all competitors in the common graph chart. The resulting singleton word has the anchors and colors just proved, hence linear length by \hyperref[sec:shape-count]{the local counting argument}. Each winning arc clips to only constantly many pieces in a square. It remains to bound switches between groups. Each group meets only boundedly many others by the diameter and mesh bounds. Split exposed arcs in the normalized coordinates into sixteen equal bins of outward normal directions, splitting at bin boundaries. For two bins choose a unit direction $u$ making absolute scalar product at least $1/2$ with both sets of normals, by bisecting their central directions modulo $\pi$. In each bin the sign is constant.
+
+On every line parallel to $u$ such a transverse intersection at $p$ with $(p-c)^\top Q(p-c)=1$ is an endpoint of an individual interval of length $2|u^\top Q(p-c)|/(u^\top Q u)$, bounded below by a positive constant. Exposed intersections belong to endpoints of union components at least this long in a bounded box. Thus projection perpendicular to $u$ has bounded multiplicity on the pieces in a bin, taking one-sided limits at vertices. The two lists of projected intervals have only linearly many overlapping pairs by charging to the later start. Each pair of arcs has at most four intersections. Summing over the constant number of bin pairs and neighboring groups proves the claim. Every globally exposed vertex remains exposed in the corresponding groups.
+
+\lead{A smooth counterexample above the budget}
+Take $0<r<\lambda$ with $6-2r^2/3<\mu$. Choose $c$ by $3\tanh c=r$, and put on a short right interval
+\[
+       g_0(s)=\tfrac32\ln\cosh(2s+c),\qquad
+       g(s)=g_0(s)+e^{-1/s^2}\sin(1/s^2),\quad g(0)=g_0(0).
+\]
+Both strict budgets hold by flatness. At slope $v=e^c$, the unperturbed value $L=Av^2+B=2e^c$ is constant. The reference upper graphs of height zero and slope $v$ at zero have common second derivative $K<0$ and third derivative $M(s)=3vAL^2$ with $M'$ bounded below by a positive constant.
+
+Given a finite strict table $y_i<P_j(x_i)$, $P_j(x)=a_jx^3+b_jx^2+c_jx+d_j$, take $t\downarrow0$ and $\rho=t^2$. Choose nominal parameters by $M(s_j)=M(t)+6\rho a_j$. They equal $t+O(\rho)$. Around each find two successive opposite extrema of the sine factor within $O(t^3)$ by its phase derivative. Throughout the intervening interval prescribe height $\rho l^3d_j$ and slope $v+\rho l^2c_j$ at zero by translation. Choose $l=o(\rho)$ so small that $\rho l$ is little-oh of the minimum of $e^{-1/s^2}$ on all these intervals. The second derivative is $K\exp(-(g-g_0))+O(\rho l^2)$ by \eqref{eq:ellipse-derivatives}, hence attains $K+2\rho l b_j$. At that choice the third derivative is $M(t)+6\rho a_j+o(\rho)$. Against the unperturbed reference $f_*$ at $t$ use sites $(lx_i,f_*(lx_i)+\rho l^3y_i)$. Uniform boundedness of fourth spatial derivatives gives remainder $O(l^4)=o(\rho l^3)$, and lower arcs stay below the sites. All strict signs persist. Chapter~\ref{ch:cubic} supplies both hard tables and Theorem~\ref{thm:bucket} supplies the upper orders. This proves the strict cases and the linear assertion at equality in Theorem~\ref{thm:curvature}. The construction for the remaining moduli appears in \hyperref[sec:critical-law]{the endpoint argument}.
+
+For $\lambda=0$ the law is constant. For $\lambda\ge3$ the class threshold is zero. Any positive second derivative budget permits the construction with $r<3$ sufficiently close to three. At budget zero the law is affine. Slopes of magnitude below three use the strict case. At magnitude at least three the functions $A,B$ are monotone in the same direction with at least one strictly monotone, so the product identity excludes three crossings, as not all three chord slopes can vanish. The local counting argument then needs only one color.
+
+\lead{Prescribed scales in many bins}\label{sec:scale-bins}
+\begin{theorem}\label{thm:scale-bins}
+Let $S$ be a nonempty set of allowed parameters and $M$ the number of occupied integer parts $\floor s$. Assume $|g'|\le1-\delta$ with $0<\delta\le1$ and the linear-side hypotheses of Theorem~\ref{thm:curvature} with uniform constants on the intervening interval. For $R\ge2$ the dual cost with centers on at most $t$ horizontal or vertical lines, chosen for the instance, satisfies
+\[
+ D\asymp R\min\{M,1+\ln t,1+\ln R\}.
+\]
+Allow $t=\infty$. Without a center constraint the primal cost satisfies
+\[
+ R(1+\ln\min\{M,1+\ln R\})\lesssim P
+       \lesssim R(1+\ln\min\{M,R\}).
+\]
+Constants in the lower bounds may depend on $\delta$, those in the upper bounds only on the uniform budgets, including the Lipschitz bound at equality. In particular the upper constants are absolute when $\operatorname{Lip}(g')\le1$, by using $\lambda=1$. The primal order is determined for $M\le1+\ln R$.
+\end{theorem}
+\begin{proof}
+The dual upper bounds follow by using a relative threshold in each occupied bin, by the independent center-line estimate of Section~\ref{sec:joint} and by the VC bound. For a primal layer $[k,2k)$ choose representatives globally with intersection threshold $\ceil{\zeta k}$. Assign each a group square containing at least $k/J$ of its sites. Use \hyperref[sec:shape-count]{the local counting argument} there, decreasing $\zeta$ by a factor $J$ and using the local ordered marks and private guards. Only a lower bound on the number of marks is needed in the sweep. Constant patches with that many marks allow at most one representative. Bounded overlap gives $O(n/k)$ representatives per bin. The global sampling and local repair argument of Section~\ref{sec:joint} now costs $O((n/k)(1+\ln M))$ per layer. Sum and take the minimum with VC sampling.
+
+Retain one actual parameter in every $J_0$th occupied bin starting with the first, where $J_0=1+\ceil{(\ln8)/\delta}$. For infinitely many bins work with arbitrarily long finite sublists. In the resulting list of length $L=\ceil{M/J_0}$ the horizontal axes increase and the vertical axes decrease by factors at least eight. Take $d=\min\{L-1,\floor{\log_2 t},\floor{\log_2 R}\}$, dropping infinite bounds. The \hyperref[sec:prescribed-ratios]{dual construction for prescribed ratios} uses only these factors. For $d\ge1$ its $2^d$ possible center abscissas are preserved by vertical replication.
+
+For the primal construction reverse the list, giving decreasing $a_i$ and increasing $b_i$. Put $T=\min\{L,\floor{\log_2(R/2)}\}$ and take $r=\floor{(\log_2 T)/8}$ for $T\ge256$. Put $n'=4r\,2^{T-1}$ records in $2^{T-1}$ consecutive vertical groups of size $4r$. At stage $i=1,\ldots,T$ each aligned bucket of $2^{i-1}$ groups and each prefix of $i-1$ horizontal bits specify $4r$ records. Independently split each cell uniformly into children of size $2r$ by the next bit. Two neighboring buckets then supply the next stage with $4r$ records per cell.
+
+For any fixed selection of at most $n'/4$ records, at least $n'/(8r)$ cells at each stage have at least $2r$ unselected records. Conditional on the past each such left child misses the selection independently with probability at least $2^{-4r}$. The probability that some selection hits all left children is at most
+\[
+          2^{n'}\exp(-T n'/(8r\,2^{4r}))<1
+\]
+since $T\ge2^{8r}$ and $2^{4r}/(8r)>\ln2$. Fix a successful assignment. For horizontal bits $u_i$ and low-first group bits $v_j$ use
+\[
+       x=\sum_{i=1}^T 2a_i u_i,\qquad
+       y=\sum_{j=0}^{T-2}2b_{j+1}v_j+\eta,\qquad 0<\eta<b_1/100
+\]
+with distinct small offsets. At stage $i$ take the center retaining terms through $i$ horizontally and terms with $j\ge i-1$ vertically, omitting the offset. The normalized tails are at most $2/7$ and $2/7+1/100$. A differing retained digit costs at least $12/7-1/100$ in one direction by dominance of the largest difference. Thus the actual prescribed axes realize the children strictly.
+
+Take $q=\floor{R/2^{T+1}}\ge1$ separated copies. The global threshold $qn'/R\le r$ is strictly below the child size $2r$, and the cost exceeds $qn'/4\gtrsim Rr$. The bounded cases in both constructions use $\ceil R-1$ disjoint copies of a single allowed shape with centers on one vertical line and the centers as sites.
+\end{proof}
+\sources{The \recent{c4-fixed-scale-curves}{prescribed-scale construction} and the \recent{c4-curvature-budget}{curvature and secant argument}.}
+\else
+The origin of the constant can be seen on an upper graph $f$. Put $A=e^{2s-2g/3}$, $B=e^{-2s-2g/3}$. The spatial derivative satisfies $f''=-(A(f')^2+B)^{3/2}$. Three common points of two graphs determine a triangle. Under the area-preserving map $\operatorname{diag}(e^{-s},e^s)$ it has circumradius $e^g$. Consequently the product of $Av^2+B$ over the three chord slopes $v$ is the same for the two shapes. Subtract the products one factor at a time. The secant $S=-\Delta B/\Delta A$ is a positive weighted mean of the three squared slopes and also an $A'$-weighted mean of
+\[
+ U=-B'/A'=e^{-4s}\frac{3+g'}{3-g'},\qquad
+ -U'=\frac{6U}{9-g'^2}(6-2g'^2/3-g'').
+\]
+On the linear side $U$ decreases. For a fixed admissible law, a positive fraction of its drop occurs on the middle half of each sufficiently short interval. At equality this follows by applying the Lipschitz bound to $m_\lambda-g''$ and using the distance of $g'$ from $\pm\lambda$ where $g''\ge m_\lambda/2$. Hence $S$ has a convex representation in the two endpoint values with both weights bounded below. In the ordered proof above, an alternation $E,F,E,F$ near the left ends then forces the two $F$ marks to straddle a cut at distance proportional to $|U_F-f'_F(l_F)^2|$ from the left anchor $l_F$. Reflect at the other end. A bounded number of consecutive pieces excludes same-piece four-term alternations, giving linear costs by the packing and shallow counts.
+
+For the converse above the threshold take $g_0=(3/2)\ln\cosh(2s+c)$ with $0<3\tanh c<\lambda$ and $g_0''(0)<\mu$. At slope $e^c$ the quadratic coefficient is constant and the cubic coefficient varies strictly. A flat oscillation $e^{-1/s^2}\sin(1/s^2)$ lets each column choose the quadratic coefficient on a much shorter scale. At equality use $z=1/x$ in Lemma~\ref{lem:port} and rescale to reduce the required cubics to $-\beta^2 X^3+\beta X^2+cX+d$, $0<\beta<1$. Place shrinking curvature deficits modeled on $-(\sqrt{1-u})''$ on successive intervals $s=t(1+u)$. Adjusting the common slope removes the linear error in the quadratic coefficient. The rescaled coefficients then vary as $\sqrt{1-u}$ and $u-1$. Taking $u=1-\beta^2$ realizes the finite strict table.
+\sources{The \derivation{05-shape-law}{secant and packing proof} and the \derivation{05-endpoint}{endpoint interpolation proof} give the cuts, the analytic deficits and the simultaneous sign margins.}
+
+\lead{Uniform bounds}
+At $|g''|\le m_\lambda-\gamma$ put $L=\operatorname{Lip}(g'')$, allowing $L=\infty$ with the bound almost everywhere for $C^{1,1}$ laws. For $0\le\gamma\le m_\lambda$, $1/0=\infty$ and ratio and center-line caps $S,T$, the worst costs are $\mathcal C(V)$ for
+\[
+ V=\min\{R,S,T,1+\min(1/\gamma,L)\}.
+\]
+Even analytic graphs given by implicit quartics suffice. For polynomial parametrizations $(P_0(u),Q_0(u))$ of degrees at most $a_0,b_0\ge1$ on $[0,1]$, with $P_0$ strictly increasing and both endpoint speeds $P'_0$ at least $(P_0(1)-P_0(0))/K$ for $2\le K\le\infty$, set $d=\max(a_0,b_0)$. Replace $V$ by $\min(V,1+d)$ if a degree bound is one, by $1$ if both bounds are between two and three, and by $\min(V,d+K)$ otherwise. Implicit conics have uniform linear bounds. These estimates follow by bounding the number of letters common to three successive intervals by $O_\lambda(1+\ln(1/\eta))$ when both secant weights exceed $\eta$. The curvature bounds permit $\eta\gtrsim_\lambda(1+\min(1/\gamma,L))^{-2}$. For polynomial charts use interpolation on a middle subinterval to control the same weights. A square-root parametrization gives the quartic examples. Integrating polynomial approximants of the second derivative gives the bounds with a linear coordinate.
+
+One critical law with modulus $O(h\ln(e/h))$ attains $\mathcal C(\min(S,T,R))$ even on $0<s\le\min(b,1/J)$ for a fixed $b>0$, any $J\ge1$, using $O_\lambda(\log(RJ))$ bits per dyadic parameter. This order for the maximum length is necessary.
+\sources{The \derivation{05-rates}{uniform estimates and degree bounds} and \derivation{05-endpoint}{dyadic construction}. The case of arbitrary implicit cubics remains open.}
+\fi

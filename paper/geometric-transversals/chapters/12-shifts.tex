@@ -1,0 +1,90 @@
+\ifproofdetails
+\lead{Shortening a horizontal prefix}\label{sec:shifts}
+We now erase digits at the other end. At level $i=0,\ldots,d$, a label has a vertical $i$-bit word $Y$ and a horizontal $(d-i)$-bit word $X$. At shift $a=0,\ldots,d$ use the test
+\begin{equation}\label{eq:shifts}
+ Y=t[1:i],\qquad X[1:l_i(a)]=s[1:l_i(a)],\qquad l_i(a)=\max(0,d-i-a).
+\end{equation}
+A nonempty set of labels with these fixed prefixes at one level is a cell. Use arbitrary omissions, repetitions and positive label weights of total $W$. There are $D=d+1$ levels. We assume rank at most five on the indicated full tests, using the same rows across shifts. For the transversal problem we also allow every restriction to a contiguous interval of levels, with no extra representation hypothesis. Write $\tau_A(k)$ for the strong hitting number at weight $k>0$, over the union of shifts $a\in A$.
+\else
+\lead{Erasing the other end}\label{sec:shifts}
+We now erase digits at the other end. At level $i=0,\ldots,d$, a label has a vertical $i$-bit word $Y$ and a horizontal $(d-i)$-bit word $X$. At shift $a=0,\ldots,d$ use the test
+\begin{equation}\label{eq:shifts}
+ Y=t[1:i],\qquad X[1:l_i(a)]=s[1:l_i(a)],\qquad l_i(a)=\max(0,d-i-a).
+\end{equation}
+A nonempty set of labels with these fixed prefixes at one level is a cell. Use arbitrary omissions, repetitions and positive label weights of total $W$. There are $D=d+1$ levels. We assume rank at most five on the indicated full tests, using the same rows across shifts. For the transversal problem we also allow every restriction to a contiguous interval of levels, with no extra representation hypothesis. Write $\tau_A(k)$ for the strong hitting number at weight $k>0$, over the union of shifts $a\in A$.
+\fi
+\begin{theorem}\label{thm:shifts}
+Let $H=1+\ceil{\log_2 D}$. When all word pairs are represented at all shifts,
+\[
+       \tau_{\{0,\ldots,d\}}(k)=O((W/k)H^2),\qquad
+       \sum_{k\in2^\Z} k\tau_{\{0,\ldots,d\}}(k)=O(WD H^2).
+\]
+When all word pairs are represented just at a prescribed subset $A$ of shifts,
+\[
+                    \sum_{k\in2^\Z}k\tau_A(k)=O(WD H^3).
+\]
+For every fixed $c>0$, removing $O_c(H^2)$ target shifts from $A$ suffices to make the pointwise cost less than $cWD/k$ for all $k$, still using the signs on all of $A$ in the proof.
+\end{theorem}
+\ifproofdetails
+\begin{lemma}\label{lem:forest-repair}
+Consider finitely many rooted forests whose vertices carry nonempty sets of labels, disjoint within each forest. Let the sum of vertex weights over all forests be at most $RW$ with $R\ge1$. All downward path segments of weight at least $3B$ can be hit by at most $(1+\ln R)W/B$ labels.
+\end{lemma}
+\begin{proof}
+Along a branch give a vertex the interval from its strict ancestor sum, excluded, to its inclusive sum, included. Mark vertices whose intervals meet a lattice of step $B$. A uniform offset shows that at most $RW/B$ marks suffice. At each mark of inclusive sum at least $B$ fix the shortest ancestor suffix ending there of mass at least $B$. Each required segment with interval $(u,v]$ contains such a suffix, by using a lattice point in $(u+B,v]$.
+
+Select each original label of weight $w$ independently with probability $1-e^{-w\ln R/B}$, once across all forests. Each fixed suffix is missed with probability at most $1/R$ by disjointness within its forest. For every missed suffix buy a label of its final vertex. The expected cost is at most $(1+\ln R)W/B$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:shifts}]
+Fix $a,s,t$ and abbreviate $l_i=l_i(a)$. For each $i$ let $w(i)$ be the largest number of pairwise prefix-incomparable vertical words on cells at levels $k>i$ that extend $t[1:i]$ and have horizontal word $s[1:l_k]$. Use all levels to measure this width. It is nonincreasing. Let $r$ be the last index with width at least four, or $-1$ if none. Let $j$ be the first hit of a nonempty clipped test.
+
+Ignore levels $j,r+1$. Partition the remaining permitted levels above $j$ into the portion through $r$ and the portion from $r+2$ on. Cover each by maximal aligned dyadic blocks $[f,e]$ contained in the portion, requiring also $f-j\ge h=e-f+1$ in the first portion. There are at most 16 blocks per length $h$. The parent of a maximal block crosses an endpoint or starts before $j+2h$ while ending at or after $j+1$. There are at most four such parents per portion per length, even in the infinite dyadic grid. The forests below are made in advance on all aligned blocks, independently of $j,r$.
+
+\lead{Earlier levels and a second shift}
+Consider an interval $[f,e]$ of length at most $g$ with both $a$ and $a+g$ available, $g\ge1$. Group its cells by their common prefix of length $l_e$. A cell $(x,y)$ of level $i$ is eligible when both of the following witnesses exist.
+\begin{enumerate}
+\item There is an earlier cell of level $j'\le f-g$ with vertical word $y[1:j']$ and horizontal word extending $x$.
+\item There are four later cells at levels $k>e$ with incomparable vertical words extending $y$ and with horizontal words equal to the corresponding length-$l_k$ truncations of $x$.
+\end{enumerate}
+Every hit in a first-portion interval with $f-j\ge g$ is eligible by $j$ and $w(e)$.
+
+Along a vertical path in a group, the horizontal words of eligible cells have antichain size at most four. Indeed choose five incomparable words. For four take actual earlier labels supplied by the first condition, and for the fifth an actual label in its cell as a marker. Use four later labels supplied at the deepest of the five cells. At either shift the earlier tests see at least $l_f$ bits since $l_{j'}(a+g)\ge l_f$. Choose $s$ to extend any one of the four full earlier horizontal words. The prefixes of length $l_f$ distinguish them, and the earlier labels pass vertically. At $a$ the marker fails by incomparability, while at $a+g$ it uses at most $l_e$ digits and passes. All later labels pass horizontally. Choose $t$ through any one of their incomparable vertical words. Retaining three of each of the two sets of four labels gives all 32 signs forbidden by Lemma~\ref{lem:toggle}.
+
+Process eligible cells by increasing level along the vertical trie with a fixed order at each node. Give a cell the first existing color whose initial horizontal word on this branch extends the current word, or open a color if necessary. The initial words are incomparable since lengths never increase. At most four colors occur. The rule uses only the past of the path and so is consistent on every branch. Within each color the words are nested. The hits form a consecutive segment since matching one prefix ensures all later matches on the branch. The parent of a cell in the color forest is its previous cell of this color along the path.
+
+For a complete set of shifts use $g=h$ on the first-portion blocks whenever $a+h\le d$. If $a+h>d$ then $f\ge h$ forces $l_f=0$. In this case all horizontal words are empty and the vertical trie alone gives one color.
+
+\lead{Later levels}
+On a second-portion block $[f,e]$, $f\ge1$, group cells by their vertical prefix through $f-1$. Process them in decreasing level order on the horizontal prefix tree, treating successive equal prefix lengths as separate positions. At a cell $(x,y)$ of level $i$ its history consists of all cells in the group at levels $k\in[i,e]$ with horizontal word $x[1:l_k]$. Take the cell as eligible when the vertical words in this history have antichain size at most three. Histories grow along a horizontal branch. The same coloring procedure with the two words exchanged gives at most three colors. All actual hits are eligible by $w(f-1)\le3$ and form consecutive color segments.
+
+\lead{A complete set of shifts}
+Keep one label per inclusion-minimal cell of weight at least $k/8$ across all shifts. These cells are disjoint by prefix nesting at each vertical word, so this costs at most $8W/k$. A missed heavy query loses less than $k/4$ on the two ignored levels. Thus one of at most $64H$ color segments weighs at least $k/(160H)$. At each length a label is charged at most once per shift and type. Lemma~\ref{lem:forest-repair} with $R=2HD$ and $B=k/(512H)$ gives the pointwise bound. Merge identical complete addresses. There are at most $D2^d$ of them, so taking all for $k\le W/(D2^d)$ costs at most $2W$ integrated. There are only $O(D)$ remaining dyadic $k\le W$, giving the first integrated bound.
+
+\lead{An arbitrary set of complete shifts}
+For dyadic $1\le h\le D$ put
+\[
+ g(a,h)=\max(\{0\}\cup\{b-a:b\in A,\ a<b\le a+h\}),\qquad
+ R_a=\sum_h h/\max(1,g(a,h)).
+\]
+Then $\sum_{a\in A}R_a=O(DH)$. A gap at least $h/2$ costs at most two. Otherwise $c=a+g(a,h)$ has successor gap $\Delta_c>h/2$ in $A$ with final sentinel $2D$. For fixed $c,h$ the possible gaps are distinct integers and cost $O(h\ln(2h))$. Sum over dyadic $h<2\Delta_c$, then use $\sum_c\Delta_c\le2D$.
+
+On each first-portion block use $g=g(a,h)$, splitting into subintervals of length at most $g$, or singleton positions when $g=0$. The first witness can still be taken at $j$ and the later witnesses exist throughout by $w(e)$. The number of subintervals is at most $2h/\max(1,g)$. Each label still occurs at most $2H$ times per shift. After the two ignored levels we have at most $256R_a$ segments.
+
+At shift $a$ the initial $k/8$ cells cost at most $16W$ integrated since cells partition the sample. Some remaining segment has weight at least $k/(512R_a)$. For $B=k/(2048R_a)$ give a vertex of weight $w$ length zero if $w<B/D$, and $\min(w,B)$ otherwise. At most $D$ hits occur, so dropping small weights loses at most $B$. After truncation the segment still has length at least $B$. Take a uniform lattice offset of period $B$ in the concatenated lengths as in Lemma~\ref{lem:forest-repair}, now buying each marked vertex. For a given occurrence, sum $k$ geometrically up to $2048R_a w$. Above that there are at most $1+\log_2 D$ relevant dyadic thresholds, each costing at most $2048R_a w$ in expectation after multiplication by $k$. Thus the integrated cost is $O(WH^2R_a)$. Sum over $a$.
+
+For any nonempty target subset $A'\subseteq A$, apply the shared forest repair with $R=2HD$, $B=k/(2048\max_{a\in A'}R_a)$ and the common initial laminar purchase. This costs $O((W/k)H\max_{a\in A'}R_a)$. Remove shifts with $R_a$ above a sufficiently small constant times $cD/H$. The sum bound gives the stated exception count.
+\end{proof}
+
+If only $a,a+g$ are known, a direct partition into intervals of length $g$ gives $O((W/k)(g+\ceil{D/g}))$ at $a$. Discard the at most three blocks meeting $[j,j+g-1]$ or $r+1$, buying cells of mass at least $k/(8(g+\ceil{D/g}))$ first. The other blocks have one type and constant colors. Use the lattice rule with $B=k/(64(g+\ceil{D/g}))$. Here each label occurs at most twice. For this order of magnitude regular spacing is unnecessary.
+\sources{The \recent{c1-allshift-rank}{rank restriction}, \recent{c1-allshift-stopping}{first occupied ancestor}, \recent{c1-allshift-transition}{width transition}, \recent{c1-allshift-submenu}{two-shift argument}, \recent{c1-allshift-gaps}{spacing estimate} and \recent{c1-allshift-repair}{common forest repair}.}
+\else
+For a test, the maximum number of incomparable vertical continuations in the later cells consistent with its current prefix and horizontal address decreases with the level. Split at the last index where this width is at least four. Before that transition, five incomparable eligible horizontal words on one path would give a marker and four choices on each side. Two shifts toggle the marker, contradicting Lemma~\ref{lem:toggle}. After the transition, the vertical width itself is at most three. Split the two portions into aligned dyadic blocks, staying at least one block length after the first hit in the first portion. This costs boundedly many blocks per length. The resulting path segments in forests use one common random selection. In fact if the sum of vertex weights is at most $RW$ over forests with disjoint label sets within each forest, all segments of mass at least $3B$ cost at most $(1+\ln R)W/B$. Mark vertices whose cumulative weight interval meets a lattice of step $B$ with one random offset. Take at most $RW/B$ such vertices and at each with cumulative mass at least $B$ fix the shortest suffix of mass at least $B$. Every required segment contains a fixed suffix. Sample each original label of weight $w$ with probability $1-e^{-w\ln R/B}$ and repair each missed suffix. At a subset of shifts charge the gaps to the next available shift by length class, giving the additional $H$.
+
+\label{sec:pools}Use all the tests \eqref{eq:shifts}, including all contiguous restrictions. Here we drop the representation assumption entirely. Write $\tau(k,a)$ for the cost at a single shift and $\tau(k)$ for the cost of the union. We distinguish two sums over positive dyadic $k$,
+\[
+         I_1=\sum_k k\max_a\tau(k,a),\qquad
+         I_*=\sum_k k\tau(k).
+\]
+Identical addresses at a level may be merged. With at most $D2^d$ addresses, thresholds below $W/(D2^d)$ cost at most $2W$ in either sum by taking all representatives. Only $O(D)$ other thresholds up to $W$ matter.
+Return to arbitrary positive weights. Group the levels consecutively in blocks of length $M$, $2\le M\le D$, shortening the last as needed. Within $[f,e]$ fix $Y[1:f]$, pad $X$ with zeros on the right, and use the weight distribution. At shift $a$ fix also $X[1:l_e(a)]$. A nonempty group after this conditioning is a \emph{pool}. Write $\pi$ for its horizontal distribution through length $l_f(a)$, and $p_i(v)$ for its probability of prefix $v$ of length $l_i(a)$. A node is a full vertical word $Y$ in the pool, including its length. At node $Y$ of length $i$ and prefix $v$ the corresponding labels form a cell, which a test either takes whole or misses entirely.
+\fi

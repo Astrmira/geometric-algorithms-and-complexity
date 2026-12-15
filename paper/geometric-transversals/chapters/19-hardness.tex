@@ -118,7 +118,7 @@ The distinction between the displayed witness and the optimum matters even at de
 
 Indeed, take the distribution on the original variables choosing all points with probability $1/3$ and none otherwise. Every line has expected load one. At degree two the only inequality tests use constant multipliers, and the three-variable clause equations have degree three. Set the element variables to zero and select the mandatory guard in the hyperbolic embedding. This gives costs $n/3$ and $n/3+1$, respectively, and also satisfies every visible clause equation after embedding. Conversely, sum the line demands over a parallel class. Each original point occurs once and an element variable can contribute only to its own line. The guard contributes to none of these demands and has a separate singleton demand. Thus the two costs are optimal. The integral costs are $a_m$ and $a_m+1$, giving the asserted limits. For example, on the $27$-point hypergraph the witness ratio in the table is $4/3$ while the degree-two gap is $18/9=2$.
 
-\section{Exact $\SA_2$ and $\SDP_1$ Phase Transition on $K_v^{(k)}$}
+\section{Two relaxations on complete uniform hypergraphs}
 
 \begin{theorem}[Piecewise $\SA_2$ / $\SDP_1$ values]\label{thm:sa2-sdp1}
 For $k\ge2$ and $v\ge k+1$ consider the vertex-cover formulation of the complete $k$-uniform hypergraph on $v$ vertices. Equivalently take the face of the source embedding on which all element-choice variables are zero. Its optimum is $v-k+1$. Here $\SDP_1$ denotes $\SA_2$ with the first moment matrix required positive semidefinite. Then
@@ -148,7 +148,7 @@ In the \emph{undirected} variant (\textsc{Min-Undirected-Nav-2D}), we seek an un
 Suppose every planar cubic graph admits a polynomial-time assembly on a polynomially bounded integer grid with the following property. After taking mandatory edges, the remaining covering constraints decompose into vertex and wire components sharing only one Boolean edge variable at each port. For every setting of the port variables the minimum internal vertex cost is $C_H-\mathbf1_{111}$, and the minimum wire cost including its port edges is $k_e+1+\mathbf1_{11}$. All baselines are computable from the assembly. Under this hypothesis the planar undirected budget problem is strongly NP-complete.
 \end{theorem}
 
-\section{Grid, $\Z_2\times\Z_2$ Wire Algebra, and Symmetric 2-Point Hub}
+\section{The grid, wire states and a symmetric two-site hub}
 
 An undirected candidate edge $\{s,t\}$ is \emph{mandatory} if and only if $s$ is a (non-strict) nearest neighbor of $t$ or $t$ is a (non-strict) nearest neighbor of $s$. Because strict navigability uses strict inequality ``$<$'', equal-distance ties do not cover one another. Consequently, in a solid square lattice $100\Z \times 100\Z$ (\textbf{Module~0: Grid}), every length-$100$ lattice edge is forced mandatory, and every interior grid point has $0$ residual constraints.
 
@@ -209,7 +209,7 @@ Summing over all hubs and edges yields
 since deleting one endpoint from each edge in $E(S,S)$ leaves an independent set of size at least $|S| - |E(S,S)|$. Conversely, for any maximum independent set $S^*$ of $G$ ($|S^*|=\alpha(G)$), setting $d^{(v)}=(1,1,1)$ for $v \in S^*$ and $(0,0,0)$ for $v \notin S^*$ triggers zero edge penalties and attains $|E_{\text{nav}}| = B_0 - \alpha(G)$ exactly. Thus $\OPT_{\text{undir}}(P) = B_0 - \alpha(G)$, with polynomial size and coordinate bounds by hypothesis. Choosing budget $B_0-k$ gives the equivalence in both directions.
 \end{proof}
 
-\section{Finite assembly checks $\Z^2$ Certification ($K_2, P_3, K_3$)}
+\section{Finite integer checks for three assemblies}
 
 As finite checks on the cost accounting, we used sealed $\Z^2$ point sets inside a single $100\Z\times 100\Z$ grid enclosure and verified every solution across all $n(n-1)$ ordered pairs by exact integer comparisons (Table~\ref{tab:undirected-e2e}). On both $P_3$ ($n=769$, YES for $\alpha \ge 2$) and $K_3$ ($n=768$, NO for $\alpha \ge 2$), all $8/8$ vertex-induced subgraphs $G[S]$ ($S \subseteq \{1,2,3\}$, selected via calibrated zero-offset dead-end cap stoppers) match $B_0 - \OPT(G[S]) = \alpha(G[S])$ identically. Moreover, exact rational LP certification on the sealed $768$-point $K_3$ instance locks $\LP(K_3) = 5645/4 = 1411.25 < 1412 = \OPT(K_3)$ (a strict $3/4$ integrality gap mirroring the fractional odd-cycle relaxation).
 
@@ -234,7 +234,7 @@ $K_3$ (NO for $\alpha \ge 2$) & 768 & 1330 & 83 & 82 (1412) & $\mathbf{1} = \alp
 \paragraph{A fixed cut with two surviving variables.}
 The local cost tables do not imply the port hypothesis of Theorem~\ref{thm:2d-undirected-np}. In the \followup{planar-wire-cut-interface}{seven-step straight wire}, cut at $x=325$. Put $s=(300,100)$, $t=(350,265)$ and $q=(450,265)$. Both $st$ and $sq$ cross the cut and are nonmandatory. The residual demand from $s$ to $t$ admits both neighbors. The reverse demands from $t$ and $q$ to $s$ each admit $s$. Direct comparison of the candidate lists shows that each of the three rows is inclusion-minimal at its source. Rows at different sources share at most their joining edge, and each surviving row has size at least two. Thus row inclusion cannot remove either crossing variable. A proof by a cost-preserving replacement could still work, but must supply that replacement.
 
-\section{A Unified $\frac{12}{7}$-Approximation for Undirected Navigable Graphs in $\R^2$ and $\Hy^2$}
+\section{A common approximation ratio of 12/7 in both planes}
 
 In both $\R^2$ and $\Hy^2$, simply undirecting the polynomial-time optimal directed solution (Theorem~\ref{thm:h2}) gives only a trivial $2$-approximation, while taking a Delaunay triangulation gives only a $3$-approximation ($3n-6$ vs.\ $\OPT \ge n-1$). Moreover, cocircular degeneracies can inflate naive empty-circle Delaunay graphs to $\Theta(n^2)$ edges, and even in general position the Gabriel graph is \emph{not} strictly navigable (Proposition~\ref{prop:2d-rigidity-gabriel}). We overcome all three barriers simultaneously to strictly beat $2$ in both flat and negatively curved planes.
 

@@ -1,0 +1,62 @@
+\ifproofdetails
+\lead{The effect of a stronger logarithmic moment}\label{sec:log-moment}
+
+Retain the notation $L,b,T,g$ of \hyperref[sec:exceptional-blocks]{the block estimate}. An extra positive power of the logarithm gives a sharp transition in dimension three without an assumption on the precision of hard samples.
+\else
+\lead{Positive logarithmic moments}
+We return to arbitrary offset bounds $S(N)$ and impose a stronger moment condition on the density.
+\fi
+\begin{theorem}\label{thm:log-moment}
+Let $d\ge3$ and $\delta>0$ be fixed. For each compactly supported density with $\int f(\ln^+f)^{1+\delta}<\infty$, almost surely eventually, simultaneously over offsets, thresholds and arbitrary deletions,
+\[
+                  g=O_{d,f,\delta}\left(\min\{T,1+bT/\ln(eT)\}\right).
+\]
+For every prescribed $S(N),k(N)$ with $H=\min\{T,bT/\ln(eT)\}$ unbounded, a single such density and a deterministic subsequence with $H\to\infty$ give $g=\Omega_{d,\delta}(H)$ in some permitted block, almost surely eventually along that subsequence, without deletions. Thus uniform boundedness for every such density is equivalent to $bL/\ln L=O(1)$.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+In~\eqref{eq:block-z} take $V=C_dT$ with $C_d\ge2$, $a=\min(\delta,1)/2$ and $t=a\ln V/V$. The dyadic tail estimate gives $\mathbb E Z^{1+2a}=O_f(1)$. On $Z\le1/t$ use $e^{tZ}\le1+2tZ$. The complementary contribution is bounded by $V^a t^{1+2a}\mathbb E Z^{1+2a}=o(t)$ as $T\to\infty$. Hence $\ln\mathbb E e^{tZ}\le Ct$. Except with probability $e^{-Nt-2Nb}$ the block mean is at most $C+1+2b/t$. These errors are summable over starts and thresholds since $t\gtrsim_{d,\delta}1/(1+\ln N)$. For bounded $T$ use $g=O_d(T)$. The two estimates give the upper bound, including deletions.
+
+Take a subsequence with $T\ge2^i$, $H\to\infty$, and set $p=4+2\delta$, $w=T^{-p}$,
+\[
+     m=\floor{N\min\{1/4,b/(8p\ln(eT))\}}.
+\]
+Repeat the isolated boxes from the proof of Theorem~\ref{thm:exceptional-blocks} at depth $t_0=\floor{T/(100(d+4))}$, $R_0=2^{t_0}$ and $J=\floor{m/(64kR_0)}$. We have $mT/N\asymp_\delta H$, $J\to\infty$. At each stage the logarithmic density is $O_d(i+T^2)$, uniformly in $J$ because subbox mass and volume both contain the factor $1/J$. The moment charge is $O_{d,\delta}(w T^{2+2\delta})$, summable. Require the first $m$ observations in the block to enter this stage. This costs probability $w^m\ge e^{-Nb/8}$. Each designated witness in each subbox now has mean count at least $64k$. The probability of losing a witness in a specified subbox is at most $O((t_0 2^{t_0})^{d+2})e^{-8k}=o(1)$. Thus at least half of the subboxes succeed with conditional probability $1-o(1)$ by Markov, and isolation gives $g=\Omega(mT/N)$. The $\ge(S+1)/N$ disjoint trials fail jointly with summable probability at most $\exp(-e^{7Nb/8}/(2N))$. For the last assertion use monotonicity of $T/\ln(eT)$ and, for necessity, $k=\ceil{\sqrt N}$.
+\end{proof}
+\else
+\label{sec:log-moment}
+\fi
+\begin{proposition}\label{prop:ac-blocks}
+For any absolutely continuous law, even on unbounded support, $b=O(1)$ implies $g=o(T)$ almost surely uniformly over all the allowed blocks and all deletions as $T\to\infty$. This statement has no universal rate, even for prefixes at a prescribed $k(N)$ with $T\to\infty$. If $\min(T,b)$ is unbounded, some absolutely continuous density attains $g=\Omega(T)$ on permitted blocks almost surely eventually along a deterministic subsequence.
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+With $b\le B$ and $0<\eta<1/2$, truncate to a bounded density on a bounded box leaving mass $p$ with $\ln2+\eta\ln p<-B-2$. A block contains at least $\eta N$ exceptions with probability at most $2^Np^{\eta N}$. Conditional on a mask with fewer exceptions, the other observations have bounded normalized density. After a similarity, their $Y^*$ is bounded. Use~\eqref{eq:block-type} with a sufficiently large constant to cover all submasks and starts with summable error. At threshold $\ceil{k/2}$ this part contributes $O_{f,\eta,B}(1)$ to $g$. The exceptions contribute $O_d(\eta T)$ by taking all or using the VC bound at the same threshold. Let $\eta$ decrease through a countable sequence.
+
+For a proposed positive rate $u(N)\to0$, choose $w_i=2^{-i-1}$ and $N_i$ with $T\ge4^i$ and $u(N_i)\le w_i^2$. Use the preceding boxes with $m=\floor{w_iN_i/2}$. Even on prefixes the probability of fewer than $m$ visits is $e^{-\Omega(w_iN_i)}$, and conditional on enough visits the first $m$ give failure $e^{-\Omega(k)}$ by the same witness bound. Thus $g\gtrsim w_iT$ eventually on this subsequence. Finally, when $\min(T,b)$ is unbounded use $T\ge2^i$, $b\ge8i$, mass $e^{-b/4}$ and $m=N$. The cost $e^{-Nb/4}$ of forcing a whole block into the stage is absorbed by the disjoint trials. This construction needs no moment condition.
+\end{proof}
+\sources{The \recent{c1-iid-log-moments}{logarithmic moment and truncation arguments} and the \recent{c1-iid-precision-bridge}{maximal density estimate}.}
+\else
+Here is the common estimate. For $k\le n\le N$ take the coarsest dyadic grid with $M\ge n/k$ congruent cells as in Section~\ref{S24}. Write $p$ for its cell probabilities, $q$ for the proportions on any $n$ retained observations and $D(q\Vert p)=\sum_{q_i>0}q_i\ln(q_i/p_i)$. Almost surely eventually
+\begin{equation}\label{eq:block-type}
+              nD(q\Vert p)\le C_d N+2Nb
+\end{equation}
+uniformly over these choices. Indeed the probability of a given type on a fixed subset is at most $\exp(-nD(q\Vert p))$ by comparing its probability with that under $q$. There are at most $2^{n+M}$ types, $M\le2^dN$, at most $2^N$ subsets, $N$ thresholds and $e^{Nb}$ starts. The union bound is summable for large enough $C_d$.
+
+For an observation $X$ put $Y=\ln^+f(X)$ and $Y^*=\sup\ln^+(Mp_{\rm cell}(X))$, over all dyadic depths. The maximal dyadic cells with average density $>e^t$ are disjoint. At least half of their mass is on $f>e^t/2$ and their total volume is at most $e^{-t}$. Thus
+\[
+ \Pr(Y^*>t)\le 2\Pr(Y>t-\ln 2)\quad(t>\ln 2),\qquad
+ \Pr(Y^*>t,\ Y\le u)\le e^{u-t}\quad(t>u\ge0).
+\]
+In particular $\mathbb E Y^*<\infty$.
+Let $Z$ be the minimum of $k$ and the maximum log-positive cell density on the grids allowed for this $N,k$. Then $Z\le\min(Y^*,C_dT)$. Select all survivors for which that maximum exceeds $k$. Each contributes $k/N=Z/N$ to $g$. If $n\ge k$ remain, form their grid and use Section~\ref{S24} on their empirical law. Its relative entropy against the uniform grid distribution is at most $D(q\Vert p)+\sum Z/n$ on the remaining observations. With \eqref{eq:block-type} this gives
+\begin{equation}\label{eq:block-z}
+             g\le C_d\left(1+b+\frac1N\sum_{\rm survivors} Z\right).
+\end{equation}
+When fewer than $k$ remain, the initial payment suffices.
+For $V=C_dT$ choose the tilt $t=\ln(e+bV)/V$. Convexity bounds the log moment generating function by $(e^{tV}-1)\mathbb E Z/V$. For the stronger moment take $a=\min(1,\delta)/2$ and $t=a\ln V/V$. The part $Z>1/t$ contributes at most $V^at^{1+2a}\mathbb E Z^{1+2a}=o(t)$. In either case exponential Markov bounds are summable over all starts and thresholds. For an arbitrary density first restrict to a bounded region of bounded density and use the binomial tail on its complement, making its frequency arbitrarily small when $b=O(1)$.
+
+For the lower bounds place thickened copies of the local hard tables in disjoint subcubes at successive scales. For instance under the stronger moment give a stage of depth $\asymp T$ mass $w=T^{-4-2\delta}$ along $T\ge2^i$. Log density there is $O_d(i+T^2)$, so the charges are summable. Force $m=\floor{N\min(1/4,b/(8\ln(1/w)))}$ observations into this stage at probability at least $e^{-Nb/8}$, and choose the number of copies to make each witness have conditional mean at least $64k$. A binomial tail keeps at least half the copies good with probability tending to one. The disjoint trials among the allowed offsets give the assertion.
+
+\sources{The \derivation{11-random-blocks}{truncation, determinant rounding and extraction argument} and \derivation{11-log-moments}{moment and tail bounds}.}
+\fi

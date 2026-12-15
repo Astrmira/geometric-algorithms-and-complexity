@@ -1,0 +1,112 @@
+\ifproofdetails
+\lead{Power differences along a retained fibre}\label{sec:product-collapse}
+
+Here and in \hyperref[sec:product-quotient]{the planar quotient argument} assume the sequence forbidden by Lemma~\ref{lem:product-sequence}. All $o(M)$ estimates are uniform over the tests to which they apply. The proof uses two projections. A local projection along a horizontal block controls row differences. A second, planar projection along a single chord compares many vertical prefixes. The latter will be chosen without synchronizing all the horizontal orders.
+
+Fix a vertical word $t$. Write $A_t$ for the retained horizontal words and
+\[
+    F_s(x)=|x-c_{st}|^2-R_{st}^2,\qquad s\in A_t.
+\]
+A horizontal block $B$ of height $v$ fixes the first $m-v$ letters. Its row $x_B$ uses the matching vertical prefix of length $v$. For $s\in B\cap A_t$ write $X_s=x_{\{s\}}$, independent of $t$. Along a horizontal path $r$ write $I_v$ for its block and $x_v=x_{I_v}$. Call a block occupied if it meets $A_t$. Define
+\[
+ U(B)=\max |F_s(x_K)|
+\]
+over $s\in B\cap A_t$ and proper descendant blocks $K$ with retained labels both in $K$ and in $B\setminus K$. Use zero for an empty maximum. This convention gives monotonicity under inclusion, and positivity when $B$ has two retained labels. Write $U_v=U(I_v)$.
+
+\lead{Normalized differences}
+For disjoint occupied proper descendants $K,L$ of $B$, the difference
+\[
+            F_s(x_K)-F_s(x_L)
+\]
+has opposite strict signs on their retained labels. Normalize its values on $B\cap A_t$ to range $[0,1]$. Consider the following property for some fixed $0<a<1/4$, $c>0$, with $\rho=e^{-cM}$. Except on $\exp(-\Omega(M))$ of all uniform pairs $(r,t)$, at every visited height $1\le v\le am$ with at least two occupied children, all these normalized vectors on $I_v$ agree within $\rho$ in sup norm after possible reversals $u\mapsto1-u$.
+
+We first show why it suffices to prove impossibility under this property. If the centers in each fibre lie on a line, every such difference is affine in the line parameter, with nonzero slope. Hence the property is exact. Applying the argument below in this special case first gives impossibility for collinear fibres.
+
+\begin{lemma}\label{lem:line-contraction}
+Once Lemma~\ref{lem:product-sequence} holds for collinear fibres, the normalized difference property follows in the general case.
+\end{lemma}
+\begin{proof}
+Fix a height $f\le m/2$ and a vertical prefix of length $f$. For each horizontal block $I$ at this height choose two disjoint-row comparisons, before seeing the remaining vertical suffix $\sigma$. Their raw values give an affine map of the center into the plane. For an occupied pair $(I,\sigma)$ project the convex hull of its retained centers. Consider maps of rank two. For any one prescribed dyadic point of $O(b)$ bits per $I$, only an $\exp(-\Omega(M))$ fraction of all block and suffix pairs can contain their point in the projected hull. Otherwise a subsequence with fraction $\exp(-o(M))$ would have the following realization.
+
+Use at most three projected centers spanning a minimal simplex containing the point. Their convex weights have bounded degree and logarithmic height $O(b)$ by a constant-size linear system. Mix the corresponding powers. The result is monic in $|x|^2$, with center on the fixed inverse line for $I$. Every row of height at least $f$ retains its decision since all labels in $I$ agree there. A hit at height $f$ makes the squared radius positive. On these heights remove the common vertical prefix and interchange horizontal and vertical words. The new depth is $m-f$, the new vertical words are the blocks $I$, and the horizontal words are the suffixes $\sigma$. This contradicts the collinear case, as $m-f\ge m/2$. This subsequence argument gives a uniform exponent also for varying heights, prefix choices and maps.
+
+On eligible pairs both coordinates straddle zero. Guess a dyadic upper bound within factor two on each width independently per block, choosing among $O(b+1)$ possibilities for each. Sample a uniform grid point in the resulting rectangle centered at zero, of half sides the guessed bounds and with $2^{\ceil b}$ subdivisions per direction. These prescriptions are short. After rescaling to a unit square a convex polygon has bounded perimeter, so its boundary cells have total area $O(2^{-b})$. On a correct guess the hit probability is at least a constant times the area divided by the product of the true widths, less $O(2^{-b})$. Rank-deficient maps already have zero area. Since $M\le b\le M^2$ eventually, the expected area after both normalizations, counted as zero on ineligible pairs, is $\exp(-\Omega(M))$.
+
+For a planar set of widths one, take points with first coordinates zero and one. Each other point is within twice the hull area vertically of their joining line, by the triangle formula. Width one in the second coordinate forces the absolute slope to be within four times the area of one. Thus the normalized vectors agree up to reversal with error at most a constant times the area. Markov's inequality and a union bound over at most $(2Q^f)^4$ comparisons at each height $f\le am$ give the assertion for sufficiently small fixed $a,c$. Comparisons can be numbered using the full descendant tree before testing occupancy.
+\end{proof}
+
+\lead{Contraction and bending}
+At a block with the property choose one normalized vector $b_s$ deterministically. For any occupied subset $D$ of labels write $L_D$ for the span of this coordinate. For disjoint occupied subblocks their intervals can overlap by at most $2\rho$, by opposite decisions in their own normalized comparison. At a block with two occupied children every occupied proper descendant row is counted. Nested row differences can be expressed by subtraction using a row in another child. Consequently
+\begin{equation}\label{eq:product-fit}
+     F_s(x_K)=A_K+B_s+C_K b_s+O(\rho U(B)),\qquad |C_K|\le 8U(B).
+\end{equation}
+Indeed subtract a fixed proper row and use the raw range bound $4U(B)$ once or twice. No comparison between the coordinates of different blocks is needed.
+
+For every proper subblock $D$ with $U(D)>0$, take a maximizing row $K$ in its definition. There is a hit and a miss in $D$ separated by at least $U(D)$ at that row. At the singleton of the missing label the decisions reverse. The difference of the two rows therefore has variation at least $U(D)$ on $D$, giving
+\[
+ U(D)\le4U(B)(L_D+2\rho),\qquad
+ \sum_{D\text{ child of }B}U(D)\le5U(B)
+\]
+for large $M$. Indeed the child spans sum to at most $1+2Q\rho$ after trimming, and $\ln Q=o(M)$. With only one occupied child the sum bound follows directly from monotonicity.
+
+Suppose $C\subsetneq B$ and call some of its children active, each satisfying $U(D)\ge U(B)e^{-o(M)}$. Order the active children by their interval midpoints in the coordinate of $B$. Their spans are at least $e^{-o(M)}$. Take labels $p,q'$ with at least three intervening active children. In an intervening child $E$ with a full intervening child on either side, every label has both interpolation weights at least $e^{-o(M)}$ between $p$ and $q'$. The deficit
+\[
+ L_s(K)=\operatorname{interp}_{p,q'}F(x_K)(b_s)-F_s(x_K)
+\]
+of any intermediate label varies by $O(\rho U(B))$ over rows by~\eqref{eq:product-fit}. It is nonnegative at its singleton.
+
+Choose a row witnessing $U(E)$. Both endpoints miss it. If a hit attains the maximum in absolute value, use that label $s$. Otherwise the interpolation at the maximizing miss is at least $U(E)-O(\rho U(B))$, so one endpoint score is at least that large. Now use any hitting label $s$ of $E$. In both cases $L_s(K)\ge U(B)e^{-o(M)}$ on every row. At the singletons of the endpoints this implies
+\begin{equation}\label{eq:product-cross}
+ E(p,q'),E(q',p)\ge U(B)e^{-o(M)},\qquad E(p,q')=F_p(X_{q'}).
+\end{equation}
+For $B=I_{w+1}$, $C=I_w$ suppose the path child of $C$ has four active siblings on each side. For every retained $s$ in the path child take two witnesses as above, one between $s$ and each far endpoint. At $x_w$ both witnesses have negative powers of magnitude at least $U_{w+1}e^{-o(M)}$. They miss $x_v$ for $v<w$. Interpolate between them at $s$, first using the singleton deficit and then using the affine approximation for the difference of the two rows. This gives, with a uniform $g_w=U_{w+1}e^{-o(M)}$,
+\begin{equation}\label{eq:product-nesting}
+       F_s(x_w)\le-g_w,\qquad F_s(x_v)-F_s(x_w)\ge g_w
+       \quad (v<w).
+\end{equation}
+
+\lead{Choosing sites with large active sets}
+Use the uniform law on vertical words of retained density at least $\alpha/2$, followed by a uniform retained horizontal word there. Its density relative to uniform pairs is at most $4/\alpha^2$. With probability at least $.999$ every visited density is at least $\alpha/2000$, by summing the retained mass over the disjoint first failing blocks. At each descent let $p_j$ be the child probabilities. The entropy chain rule gives
+\[
+ \sum_{\rm descents}\mathbb E[\ln Q-H(p)]\le\ln(2/\alpha)=o(M),
+ \qquad (\max p_j)\ln Q\le \ln Q-H(p)+\ln2.
+\]
+Thus the expected sum of maximum probabilities is $o(m)$.
+
+Choose $h\to\infty$ so slowly that $bh=o(mM)$ and put $T=\sqrt{bh\ln Q}$. Then $h=o(m)$, $T=o(M)$ and $b/T=o(m/h)$. Clip $U$ from below at $e^{-C b}$ below all positive values. Declare a child inactive for probability below $Q^{-2}$ or clipped log loss exceeding $T$. The first test drops at most $1/Q$ mass per descent. The expected sum of the conditional masses lost to the second test is $O(b/T)$ by telescoping the actual path losses. This counts mass, so it incurs no factor $Q^2$. Require inactive mass at most $1/4$, the path child active and maximum probability at most $10^{-6}$. The expected number of failures is $o(m)$. Then at least $750000$ children are active. At the linear heights below, on the density event each has density at least $\alpha/(2000Q)$ and many retained labels. Their $U$ values are positive.
+
+Put $D=\floor{am}$. Lay disjoint windows of length $15h$ in each of
+\[
+ [D/8,D/4],\qquad [3D/8,D/2],\qquad [5D/8,3D/4].
+\]
+There are $\Theta_a(m/h)$ windows per range. Select sites $f<i<d<k<j$ independently and uniformly in bands of length $h$ starting at offsets $h,4h,7h,10h,13h$. Require the preceding child tests at each site and one level above. Require log variation at most $T$ throughout the window. The first requirements cost $o(1)$ expected fraction by averaging over the bands, and the variation test drops $O(b/T)=o(m/h)$ windows. Require the four-sibling test for~\eqref{eq:product-nesting} at $i,d,k,j$. At $f$ use the coordinate of $B=I_{j+1}$ and the pivot test below. These tests discard bounded numbers of child ranks per site, so their expected loss is $o(1)$ by the maximum-probability estimate. Each order and forbidden set is determined given the node, fibre and band positions before choosing the continuing child.
+
+Across each gap between ranges $U$ increases by a factor at least $\exp(aM/20)$ except on exponentially small mass on the density event. Indeed in uniform descent the expected ratio of the lower to upper $U$, times the indicator of good parents, is at most $(5/Q)^{am/8-O(1)}$ by the sum bound, with zero used for a zero denominator. Apply Markov and transfer back at cost at most $4/\alpha^2$. The normalized difference property fails on exponentially small mass as well. Fix the positions by averaging. A positive fraction of pairs retain at least half of the windows in every range. We will also use the bounded-rank estimate for a determinant test after the geometric comparisons.
+
+\lead{A cap determined by one label}
+For each possible $C=I_f$ take lists of $\ceil{M^3Q^2/\alpha}$ uniform labels in each child. Fix them to meet every eligible active child in every tested fibre. Failure per test is at most $\exp(-M^3Q/2000)$ and there are only $\exp(O(M))$ tests. Use the first retained representative per active child, the same for all paths in $C$ at this $t$. By the variation and child requirements these children have $U(D)\ge U(B)e^{-o(M)}$ for $B=I_{j+1}$. Write $L,R$ for the extreme representatives in the coordinate of $B$.
+
+Let $g$ be one tenth of the minimum in~\eqref{eq:product-cross} over both orders of all eligible label pairs at rank distance at least four. For three such successive labels $p,q',s$ in increasing order, and also after reversal,
+\begin{equation}\label{eq:product-monotone}
+  E(p,s)\ge E(p,q')+5g,\qquad E(p,s)\ge E(q',s)+5g .
+\end{equation}
+For the first inequality the row difference at $q'$ is at least $10g$ and at $s$ is negative. Extrapolate its affine fit to the left. For the second, subtract the two singleton decisions in~\eqref{eq:product-fit} to obtain $C_{X_p}>C_{X_{q'}}>C_{X_s}$. The difference $F_p-F_{q'}$ is already at least $10g$ at $X_{q'}$ and increases up to negligible error. All extrapolation errors here are $O(\rho U(B)e^{o(M)})$ by the intervening spans.
+
+Keep path labels $r$ at least $2100$ ranks from either end. Let $Q^\pm_r$ be the representatives $2064$ ranks on either side. Demand
+\[
+ E(R,Q_r^+)\ge E(r,Q_r^+)+2g
+ \quad\text{or}\quad E(L,Q_r^-)\ge E(r,Q_r^-)+2g .
+\]
+For failing $r,s$ in ranks separated by at least $4140$, with $r$ on the left,~\eqref{eq:product-monotone} gives $E(R,Q_r^+)\ge E(s,Q_s^-)+5g$ and $E(L,Q_s^-)\ge E(r,Q_r^+)+5g$, impossible. Thus at most $8340$ ranks admit any failure including endpoint losses.
+
+Reflect the order so the right alternative holds. Among the $515$ representatives at offsets $4,8,\ldots,2060$ choose two in order $p,q'$ with $P=X_p$, $Q'=X_{q'}$ at distance at most a quarter of the cloud diameter. Indeed subdivide a containing cube of side the diameter into $8^3$ cubes. Include in the cloud all active representatives, $X_r$ and, in later ranges, both anchors of a chosen first-range chord. The latter are retained singletons inside $C$. By~\eqref{eq:product-monotone} both $E(R,q')$ and $E(L,q')$ exceed the cap
+\[
+                         A_t=F_r(Q')
+\]
+by at least $2g$.
+
+Mix $F_r,F_{q'}$ by convex weights making their mixture equal at $P,Q'$. The coefficient of $F_{q'}$ is at least $e^{-o(M)}$ by~\eqref{eq:product-monotone}. The common value $C_t$ is nonnegative by evaluation at $P$, and at most $A_t-U(B)e^{-o(M)}$ by evaluation at $Q'$. Put $N_t=C_t-F_{\rm mix}$. On a miss of both labels $N_t\le C_t$.
+
+For a match at $i,d,k,j$ use a second mixture of $F_L,F_R$ equal at $P,Q'$, possible by~\eqref{eq:product-monotone}. Its common value is at least $A_t+2g$. After subtraction of their respective common values the mixtures agree on every proper occupied row of $B$ to $O(\rho U(B)e^{o(M)})$. Indeed their difference has the form constant plus $C_K$ times the difference of the mixed coordinates, up to the fit error. It has zero variation from $P$ to $Q'$ and $|C_P-C_{Q'}|\ge10g$ by the cross comparisons, writing $C_P,C_{Q'}$ for the row coefficients. Hence the coordinate difference is $O(\rho e^{o(M)})$. Thus $N_t(x_v)\ge A_t+g$ on these matches. For a later range use~\eqref{eq:product-nesting} directly for the original mixture. In particular the gain of $N_t$ between two later matched sites $v<w$ is at least $g_w$.
+\sources{The \recent{c2-collapse/CLOSURE.md}{bend argument}, \recent{c2-terminal}{single-label cap}, \recent{c2-terminal-masks}{retained-row convention} and \recent{c2-precision-tradeoff}{branching estimates}.}
+\fi

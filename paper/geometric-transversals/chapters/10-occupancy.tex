@@ -1,0 +1,82 @@
+\ifproofdetails
+\lead{Independent observations after adversarial erasures}\label{sec:occupancy}
+
+We next change the distribution of the small-threshold groups. For random observations it is useful to let occupancy itself select the labels of the exchange table.
+\fi
+\begin{theorem}\label{thm:occupancy}
+For any $0<\eta<1$ there is one compact atomless probability law in $\R^3$ and a countable family of rational-centered unit balls containing $B(0,1-\eta)$ with the following property. Let $L=\log_2 N$, $v=\log_2 L$ and $Q=Nv/L$. For some absolute $a>0$, almost surely eventually in every length-$N$ block of independent draws at offsets $0$ through $\floor{\exp(aQ)}$, even after deleting any $\le aQ$ observations, the survivor net cost satisfies, with $g=k\tau_k/N$ and $k$ at most the survivor count,
+\[
+ \begin{array}{ll}
+ g\gtrsim_\delta\mathcal L(N/k) & (k\ge L^\delta,\ \delta>0\text{ fixed}),\\[2mm]
+ g\gtrsim\displaystyle\frac{u}{(1+\min\{\log_2u,\log_2(v/u)\})^2}
+           & (2\le k\le L,\ u=\log_2 k).
+ \end{array}
+\]
+For $k=1$ one has $g\gtrsim1$. In particular $g\to\infty$ whenever $k,N/k\to\infty$. The law need not have a Lebesgue density.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+\lead{A local probability estimate}
+Take $d_0\le d\le\sqrt D$ with $d_0$ a sufficiently large absolute integer and put
+\[
+     b=\floor{D/(64d)},\quad H=2^b,\quad n=H^{8d},\quad
+     H^{-3/4}\le p\le H^{-1/4}.
+\]
+Use all inputs of the $d$-round table of Section~\ref{sec:polylog}, with independent random permutations, marking each input occupied independently with probability $p$. Let $h=\floor{1/p}$ and $s=\floor{(\log_2 d)/4}$. For $d^2\le k\le2d^4$ put $K=\ceil{k/(c_1d)}$ for a sufficiently small fixed $c_1>0$. We show that, with failure probability at most $\exp(-\Omega(np s/K))$, every proposed subset $S$ of at most $\beta n/h$ occupied labels misses a path with $k$ occupied reports, where $\beta=\gamma s/K$ for a sufficiently small absolute $\gamma>0$.
+
+At each round entrance let $q$ be the occupied fraction on a permutation line, repeated at each of its $H^3$ positions. Call the line irregular outside $[1/(2h),2/h]$. Require
+\[
+  \#\mathrm{occupied}\le2n/h,\quad
+  \sum_{\mathrm{irregular}}(q+1/h)\le\beta n/h,\quad
+  \sum_{q>1/2}q\le\gamma n/(hK).
+\]
+Given all permutations the entrance occupancies of distinct lines in any one round are independent binomials of size $H^3$. Since $hp\to1$, each irregular count $j$ has probability at most $\exp(-c(j+H^3/h))$, and above $H^3/2$ at most $\exp(-cj\ln h)$ by the binomial coefficient bound. Summing over at most $(H^3+1)^{n/H^3}$ count vectors and $d$ rounds gives the required failure exponent, since $K\le d^5$, $b h K/H^3=o(1)$ and $\ln h\gg s$. This is a bound on the entrance events alone.
+
+Fix the occupied roster, $S$ and the exposed history through an eligible entrance. Repeat the independent output comparison of Section~\ref{sec:polylog}. On regular lines use the actual good and bad proportions. On irregular lines declare all occupied positions bad and independently add dummy bad marks on empty positions to bring the bad marginal to $\max(q,1/(2h))$. Condition on the actual line counts before the dummy augmentation. This costs $\exp(O(nb/H^3))$ by the same mode argument. In the independent comparison each position has total mark probability at least $1/(2h)$ and good probability at most $2/h$. Its bad probability $r$ satisfies
+\[
+              \sum r\le2\beta n/h,\qquad
+              \sum_{r>1/2}r\le\gamma n/(hK).
+\]
+Extra marks can only forbid exchanges and are forgotten after this round.
+
+Tile the three identity coordinates in boxes of dimensions $h,2A,h$, $A=16hK$. They cover at least half the volume. At least half the boxes have simultaneously $\sum r\le64\beta Ah$ and $\sum_{r>1/2}r\le32\gamma Ah/K$, by summing these budgets over boxes. In such a box discard middle columns with any $r>1/2$ or total bad probability above $s/2$. This excludes at most $3072\gamma h^2$ columns. Pair the slices at separation $A$, discarding pairs with a terminal slice of bad sum above $h/16$, at a loss of at most $1024\beta A$ pairs.
+
+In a remaining slice exclude from endpoint consideration rows and columns of bad sum above $1/2$. There are at most $h/8$ of each. The surviving cells have total good expectation at least $3h/8-h/16$. At a prospective endpoint the remaining row and column have combined mark expectation at most five, with each marginal at most $1/2$. Isolation therefore costs a factor at most $2^{10}$ by $1-x\ge 2^{-2x}$ on $[0,1/2]$. The bounded-increment proof of Section~\ref{sec:polylog} gives at least $\rho h$ isolated good endpoints for some absolute $\rho>0$, except with probability $e^{-\Omega(h)}$. Here the variance sum is still $O(h)$ since total mark expectation in the slice is at most $2h+h/16$.
+
+Take $\gamma$ sufficiently small compared to $\rho^2$. Conditional only on two terminal slices, each allowed interior column has probability at least $2^{-s}$ of no bad mark. Given this event its independent good count has mean at least $(A-1)/(2h)-s/2\ge 4K$. It reaches $K$ with probability at least $1/2$. As before, subsets of at least $\rho h/2$ isolated endpoints on both sides give $\Omega(h^2)$ distinct trials, even after excluding equal coordinates and discarded columns. The union bound over unmatched subsets costs at most $4^h$. With the independent endpoint-count tails across disjoint slice pairs and a union bound over their individual matching failures, the probability of failing to find $\Omega(Ah)$ disjoint exchanges in the box is $\exp(-\Omega(h^2 2^{-s}))$.
+
+Independence across boxes and the line conditioning cost give a round failure probability at most $\exp(-\Omega(n2^{-s}/(hK)))$. For any specified set of at least $d/2$ rounds multiply the probabilities of eligible entrances followed by failure sequentially. Sum over at most $2^d$ sets and $\exp(O(ns\ln d/(hK)))$ candidate subsets $S$ of the occupied roster. This is absorbed since $d2^{-s}/(s\ln d)$ is large for large $d_0$. Following the genuine unmarked occupied labels, exchanging endpoints at successful rounds and averaging as in Section~\ref{sec:polylog} gives at least $c_1dK\ge k$ reports on one path avoiding $S$. This proves the local estimate.
+
+\lead{Allocating the observations}
+Use the mass trees and compact recursion of Theorem~\ref{thm:clock}. In the other eight trees replace the short-slot construction. At each sufficiently large generation install at every parent both lists
+\[
+            d=2^{2^j},\qquad d=\floor{D^{1/2^{j+1}}},\qquad j\ge0,
+\]
+retaining only $d_0\le d\le\sqrt D$. Give each entry weight $w=1/(8(j+1)^2)$, including repetitions. For each entry use a grid of $M=\Theta(d)$ values $y$ from $.4D$ in steps $b/4$ up to and including the first at least $.8D$. For each $y$ take
+\[
+   J=\ceil{\frac{2^{y+b/2}w}{16Mn}}
+       \quad\text{independent tables with}\quad
+   F=\floor{\frac{2^D w}{MJn}}
+       \quad\text{children per label}.
+\]
+Both counts grow exponentially in $D$ since $\log_2 n\le D/8$. The weights sum to less than one. Fill unused slots by isolated placeholders. Addresses are uniform independently of the random permutations.
+
+Take the stage with $x=L-p_{\rm bits}\in[.4D,.8D]$, where $P=2^{p_{\rm bits}}$ counts the parents. Choose the nearest $y$. Poissonize a block to mean $N$. Each label in these tables has independent count of mean $NF/(16P2^D)=(1+o(1))2^{x-y-b/2}$. Thus its occupancy $p$ is in the required range and $PJnp=\Theta(Nw/d)$. The tables are independent jointly in permutations and occupancies. Except with probability $\exp(-\Omega(PJnp s/K))$, at least half satisfy the local estimate by a binomial bound. In each such table put into $S$ the projected survivor net and the projections of every erased observation there. A path missing this union still reports $k$ distinct surviving labels. Thus net size plus erasures is at least
+\[
+                     \Omega(PJnp s/K)=\Omega(Nw\log_2 d/k).
+\]
+
+For large $k\le L$ choose the largest first-list entry below or equal to $\sqrt k$, or the first second-list entry below or equal to $\sqrt k$. The first gives $j\le\log_2 u$, the second $j=O(1+\log_2(v/u))$. Both give $\log_2 d=\Omega(u)$ and $d^2\le k\le2d^4$ whenever used. If $\sqrt k>\sqrt D$ use the top second-list entry. Rounding is absorbed by $(d+1)^4\le2d^4$ for large $d$. Bounded $k$ follow by monotonicity from a fixed large threshold. For $k\le\sqrt L$ the first choice gives $w\log_2 d\gtrsim1$, and above $\sqrt L$ the second gives $w\log_2 d\gtrsim v$. Thus the stronger choice always pays at least a constant times $Q$ in both the exponent and the deletion budget. Conditioning on the Poisson total $N$ costs $O(\sqrt N)$.
+
+\lead{Extracting disjoint pieces at higher thresholds}
+For $k\ge L$ use the mass window of Theorem~\ref{thm:clock} at large $R=N/k$. Increase the constant in $h$ there so each position has mass at least $A/(Rh)$ for a sufficiently large absolute $A$. There are at most $R^2$ positions and $6R^{10}$ distinct designated traces, each of at least $h$ positions. Their transversal number $U$ is $\gtrsim R\log_2 D$ with $D=\Theta(\log_2R)$.
+
+Suppose a projected net has fewer than $U/2$ positions. Among traces it misses repeatedly choose one with $\ceil{h/2}$ or more positions outside the union of the pieces chosen so far. Take exactly $\ceil{h/2}$ fresh positions in a fixed order. At termination the union of $j$ pieces meets every missed trace in at least $h/2$ positions. Sampling from this union with replacement gives a completion of size $O(j\log R)$ by the trace count. Thus $j\gtrsim R\log D/D$. The ordered trace list determines the pieces independently of the proposed net. Their combined sample count has mean at least $Ajk/2$ and falls below $Ajk/4$ with probability at most $e^{-Ajk/16}$. Sum over at most $(6N^{10})^j$ lists and over $j$. This costs $e^{-\Omega(Q)}$ since $k\ge L$ and $jk\gtrsim N\log D/D\gtrsim Q$. The surviving count in these pieces is below $jk$, so this would require $\Omega(Q)$ erasures. Bounded $R$ uses the covering ball.
+
+Choose $a$ smaller than all the resulting positive constants. The errors summed over thresholds, starts and lengths are finite. Borel--Cantelli and Fubini fix a single realization of the permutations with the claimed almost sure property. No independence of overlapping blocks is required.
+\end{proof}
+\sources{The \recent{c1-iid-occupancy}{occupancy construction}, \recent{c1-iid-long-starts}{sequential conditioning} and \recent{c1-iid-erasure}{erasure estimate}.}
+\else
+Here occupancy replaces independent thinning. In a Poissonized block the labels are independently occupied. Choose table sizes so occupancy is between $H^{-3/4}$ and $H^{-1/4}$. The two exposures now charge to the bad positions both the projected net and the projections of all erased observations. At small $k$ use $d$ with $d^2\le k\le2d^4$ from two lists of scales, weighted by $1/(8(j+1)^2)$ at index $j$. The lists start at opposite ends, giving the smaller of the two logarithmic losses. For $k\ge L$ extract disjoint sets of fresh positions from missed traces of the mass construction. If every remaining missed trace overlaps their union in half its required positions, sampling that union completes the net. Otherwise another fresh piece can be taken. The pieces therefore have enough joint mass for an exponential lower tail even after summing over their ordered lists. The failure probabilities are $e^{-\Omega(Q)}$ and conditioning on block size costs $O(\sqrt N)$. Summability over offsets and lengths fixes the law by Fubini.
+\sources{The \derivation{10-clocks}{slot allocations and finite clocks} and \derivation{10-occupancy}{occupancy and disjoint-piece estimates}.}
+\fi

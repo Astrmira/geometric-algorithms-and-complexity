@@ -1,0 +1,114 @@
+\ifproofdetails
+\phantomsection\lead{Changing the set of allowed word pairs}\label{sec:repeats}
+At shift $a$ now prescribe an arbitrary relation $F_a$ on the words $(s,t)$ of \eqref{eq:shifts}. Only the listed full tests need strict forms on one common set of rows. Clipping to intervals of levels is still free. Write $\tau(k)$ for the transversal number of all the designated targets of weight at least $k$, and put
+\[
+                  I=\frac{1}{WD^2}\sum_{k\in2^\Z} k\tau(k).
+\]
+The elementary bound is $I\le2$. At each shift take a representative of every cell of weight at least $k/D$ and sum over $k$ first.
+
+\lead{A test at a later shift}
+Choose integers $1\le G\le H$. A cell at shift $a$ is flat if it remains unchanged as a set of labels at $a+G\le d$. When the parent at $a+G$ exists and is strictly larger, fix a marker $m_U$ in the difference for each such cell $U$. Choose one representative per cell. Order the nonempty hits of a test by level. For three hits $X,U,Y$ in this order, with endpoint representatives $x,y$ and a marker at $U$, admit the triple if a nonnegative combination of the target form and listed forms at shifts $b$ with $G\le b-a\le H$ is positive on $x,y,m_U$. For instance a single later test taking $X,Y$ suffices. The horizontal prefix at $X$ and the vertical prefix at $Y$ force all intervening hits, and the later test taking $U$ takes its entire parent at $a+G$. Call an interval of the list admissible if it passes every triple test for which the marker exists.
+\else
+\phantomsection\lead{Partial lists of word pairs}\label{sec:repeats}
+At shift $a$ now prescribe an arbitrary relation $F_a$ on the words $(s,t)$ of \eqref{eq:shifts}. Assume rank at most five on the listed full tests, with a common set of rows. Clipping to intervals of levels is still free. Write $\tau(k)$ for the transversal number of all the designated targets of weight at least $k$, and put
+\[
+                  I=\frac{1}{WD^2}\sum_{k\in2^\Z} k\tau(k).
+\]
+The elementary bound is $I\le2$. At each shift take a representative of every cell of weight at least $k/D$ and sum over $k$ first.
+Choose integers $1\le G\le H$. A cell at shift $a$ is flat if it remains unchanged as a set of labels at $a+G\le d$. When the parent at $a+G$ exists and is strictly larger, fix a marker $m_U$ in the difference for each such cell $U$. Choose one representative per cell. Order the nonempty hits of a test by level. For three hits $X,U,Y$ in this order, with endpoint representatives $x,y$ and a marker at $U$, admit the triple if a nonnegative combination of the target form and listed forms at shifts $b$ with $G\le b-a\le H$ is positive on $x,y,m_U$. For instance a single later test taking $X,Y$ suffices. The horizontal prefix at $X$ and the vertical prefix at $Y$ force all intervening hits, and the later test taking $U$ takes its entire parent at $a+G$. Call an interval of the list admissible if it passes every triple test for which the marker exists.
+\fi
+\begin{theorem}\label{thm:runs}
+Suppose the hits of every target at a shift $a\le d-G$ partition into at most $R$ admissible consecutive intervals. Allow all targets on the last $G$ shifts. As $G\to\infty$ and $RH=o(D)$,
+\begin{equation}\label{eq:runs}
+                I=O\left(G^{-1/2}+\bigl[\log(D/(RH))\bigr]^{-1/3}\right).
+\end{equation}
+This bound permits different certificates on every triple.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+Let $L=\floor{D/R}$, $J=\floor{(\log_2(L/H))/2}$ and $\epsilon=\max(G^{-1/2},J^{-1/3})$. The last $G$ shifts contribute at most $2G/D$. A flat cell persists for $G+1$ consecutive shifts. Distinct such sets containing a given label occupy disjoint intervals, so the distinct sets have total weight at most $WD/(G+1)$. Buy one mark per such set weighing at least $\epsilon k/D$, costing $O(1/(\epsilon G))$ in $I$. Also buy the inclusion-minimal cells of weight at least $k/(\epsilon D)$ over all shifts, at most $\epsilon WD/k$ by laminarity. Use all complete addresses for $k\le W/(D2^d)$ as before. This costs $O(\epsilon)$ in $I$ including the $O(D)$ remaining thresholds.
+
+On a missed heavy path retain the nonflat hits with weights in
+\begin{equation}\label{eq:band-runs}
+                         [\epsilon k/D,k/(\epsilon D)).
+\end{equation}
+There are at least $(1-\epsilon)\epsilon D$ such hits since lighter cells contribute less than $\epsilon k$. Divide the levels into blocks of length $L$, with a possibly shorter last block. The $R$ intervals intersect these blocks in at most $4R$ pieces. Some piece contains at least $\epsilon L/8$ retained hits.
+
+\lead{Counting stretches without assuming a common certificate}
+At fixed block, shift and threshold let $n$ be the number of nonflat cells in \eqref{eq:band-runs}. A consecutive stretch of the filtered hits within a piece is determined by its endpoints, by prefix consistency in opposite directions. For $h=\floor{L/2^j}$, $1\le j\le J$, we claim there are at most
+\begin{equation}\label{eq:run-stretch}
+                 n2^{4h+O((H+\log L)(j+1))}\le n2^{5h}
+\end{equation}
+stretches with successive level gaps at most $h$, for sufficiently large parameters. For fixed endpoint levels at distance at most $4h$, the first cell determines the horizontal prefix of the last, leaving at most $2^{4h}$ vertical choices. At distance $s>4h$ split at the last hit at or before the midpoint. The pivot is interior and each subspan is at most $\floor{s/2}+h$.
+
+For a fixed pivot $U$ form a bipartite graph on the endpoint cells, choosing one certificate per edge. On the three rows $x,y,m_U$ at most three forms are needed. In any longer combination eliminate a term by subtracting a multiple of a dependence among the evaluation vectors, choosing the sign and first coefficient to reach zero. Some later form is necessary. Group edges by the largest shift difference used and by the bits lost from both horizontal prefixes at that difference. There are at most $H2^{2H}$ groups. In one group every involved later form of an edge selects at most one vertex per side. Indeed all bits beyond its tested prefix are fixed there by the grouping. The combination thus selects the endpoints and has at most six further possible positives. All unselected rows outside these possible exceptions have strictly negative evaluations. The target selects exactly the endpoints among the vertices and misses the common marker.
+
+If a second form has at most $b$ exceptional nonendpoints, thin the graph by independent fair vertex coins. Count edges keeping both endpoints and losing all exceptions. Lemma~\ref{lem:toggle} bounds their number by $193$ times the original vertex count, so the original edge count is at most $193\cdot2^{2+b}$ times this count. We use $b=6$. Summing vertices over pivots at a given level counts sub-stretches, each determined by an endpoint and its pivot. The maximum for fixed endpoint levels at distance at most $s$ therefore satisfies
+\[
+            F(s)\le n2^{4h}+O(LH2^{2H})F(\floor{s/2}+h).
+\]
+The depth is $O(j+1)$. Summing over endpoint levels adds a factor at most $L^2$. Since $HJ=o(\sqrt{LH})$, $\log^2 L=o(\sqrt{LH})$ and $h\ge\sqrt{LH}-1$, this proves \eqref{eq:run-stretch}.
+
+Cut the dense piece at gaps larger than $h$ for each $j$. The sum of $h$ times the resulting piece counts is at most $3L$ as in \eqref{eq:stretch-net}. Some stretch has at least $\epsilon Jh/24$ hits. Sample cells independently at rate $\min(1,192/(\epsilon J))$. When this is below one, the expected number of qualifying missed stretches is bounded by
+\[
+                    n\sum_{j=1}^J \exp((5\ln 2-8)\floor{L/2^j})=O(n/J).
+\]
+Adding one representative per missed stretch gives $O(n/(\epsilon J))$ marks. A cell of weight $w$ counts only for $k\le Dw/\epsilon$. Sum geometrically and over shifts for $O(1/(\epsilon^2J))$ in $I$. This completes the proof.
+\end{proof}
+
+The proof also works if the interval condition is imposed just on the filtered lists \eqref{eq:band-runs}, after the preliminary purchases. In this case one may specify any $\epsilon=o(1)$ with $\epsilon L\to\infty$, keeping the separate cost bounds. In particular the last sampling step alone costs $O(1/(\epsilon^2J))$.
+\fi
+\begin{corollary}\label{cor:chains}
+Partition the available shifts into $m=o(D)$ subsequences along each of which $F_a$ is nondecreasing by inclusion. Then $I=O([\log(D/m)]^{-1/3})$. In particular, one can interleave $o(D)$ unrelated lists with arbitrary release times within each list.
+\end{corollary}
+\ifproofdetails
+\begin{proof}
+Use $R=1$, $H=\ceil{\sqrt{mD}}$ and $G=\ceil{(D/m)^{1/4}}$. Divide the shift axis into intervals of $H$ positions. On each subsequence, everyone except at most $G$ positions in an interval can use its last available shift there. This supplies a test on the same words with gap in $[G,H]$. The exceptions contribute $O(mG/H)$ by the elementary bound, and \eqref{eq:runs} applies to the rest.
+\end{proof}
+
+\lead{A test at an earlier shift}
+\fi
+\begin{theorem}\label{thm:expiry}
+We have $I=o(1)$ in each of the following two cases.
+\begin{enumerate}
+\item The relations are nonincreasing on an arbitrary subsequence of available shifts, with all remaining shifts omitted.
+\item For every pair $(s,t)$ each maximal run of availability has length at least $M$, where $M\to\infty$ arbitrarily slowly. Different pairs may have different onsets, expirations and repetitions.
+\end{enumerate}
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+Choose $L\to\infty$ with $L\le(\log_2 D)/8$. Put $J=\floor{(\log_2 L)/2}$, $G=J$, $H=\ceil{L^{1/3}}$, $\epsilon=J^{-1/3}$. Divide the levels into blocks of length $L$. We first prove $I=O(\epsilon)$ on targets which in every block $[f,e]$ have a listed earlier test $(c,s',t')$ with
+\[
+ G\le a-c\le H,\qquad
+ s'[1:l_f(a)]=s[1:l_f(a)],\qquad t'[1:e]=t[1:e].
+\]
+The witness may depend on the block.
+
+\lead{Finding representatives taken at both shifts}
+Pad $X$ on the right by zeros. At each $a$ group the labels in a block by $Y[1:f]$ and $X[1:l_e(a)]$. In a group call a full vertical word (including its length) a node. Let $\pi$ be the group law of $X[1:l_f(a)]$ under the weights. Remove nodes whose conditional law differs from $\pi$ by more than $\eta=2^{-2L}$ in total variation.
+
+Summed over shifts, the weight removed is at most $L^2W/(2\eta^2)$. Indeed, condition first only on the block and the initial vertical word. The mean relative entropy before fixing the initial horizontal word is
+\[
+ I\bigl(Y\,;\,X[l_e(a)+1:l_f(a)]\mid X[1:l_e(a)]\bigr),
+\]
+where $I(\cdot\,;\,\cdot\mid\cdot)$ here denotes mutual information in nats. In its chain rule each horizontal bit given all its predecessors occurs at most $L$ times over shifts. The entropy of the vertical node is at most $L\ln 2$ since there are fewer than $2^L$ possibilities. Sum and use Pinsker's inequality.
+
+Every remaining node has a label of each word of $\pi$-mass at least $2\eta$. Keep only cells whose tested prefixes extend to one of these words. There are at most $2^L$ words in the group, so the additional lost fraction is at most $2\eta 2^L+\eta$ per node. Purchase one mark in every discarded cell weighing at least $\epsilon k/D$. This contributes
+\[
+                 O\bigl((L^2 16^L/D+2^{-L})/\epsilon\bigr)=o(\epsilon).
+\]
+Also buy the large cells as before and buy flat cells in the reverse direction, those unchanged between $a-G$ and $a$. The two charges are $O(\epsilon+1/(\epsilon G))$.
+
+A missed heavy path has a block with at least $\epsilon L/4$ kept, nonflat hits in \eqref{eq:band-runs}. From the first such hit at $j$ discard levels before $j+H$, leaving at least $\epsilon L/8$. For any remaining hit at $i$, $l_i(c)\le l_j(a)$. The kept hit at $j$ supplies a common word extending $s[1:l_j(a)]$. All these nodes belong to its group. Thus each remaining cell has an actual label also taken by the earlier test, which needs no padded bits at $i$.
+
+\lead{Keeping the representatives consistent}
+Use the same stretch recursion as in \eqref{eq:run-stretch}, on the remaining hits of each path. Cutting off an initial part changes no intermediate hits. At fixed pivot $U$ group edges by $a-c$, the additional tested bits at each endpoint and the choice of a marker. Two fixed labels of $U$ differ already at length $l_i(a-G)$ for its level $i$, so one of these two is missed by the earlier test. The target hits both. In each group choose one actual representative per endpoint cell extending its prefix by the specified bits. Existence follows from any incident edge. Both tests select exactly their two endpoint representatives, since the earlier tested prefixes at either endpoint extend the target prefixes. There are at most $2H2^{2H}$ groups. Lemma~\ref{lem:toggle} gives \eqref{eq:run-stretch} again, now using $(H+\log L)\log L=o(\sqrt L)$. Sampling and repair cost $O(1/(\epsilon^2J))=O(\epsilon)$.
+
+For decreasing lists divide the shift axis into intervals of length $H$. Only the first $G$ positions starting at the first available shift in each interval can lack an earlier witness. Their total contribution is $O(G/H)$. For the second assertion take also $L\le M/4$. Each pair is available either $G$ positions earlier or $G$ later in its run. Use the preceding argument on the former targets and Theorem~\ref{thm:runs} with $R=1$ on the latter.
+\end{proof}
+\sources{The \recent{c1-allshift-nonlinear}{release chains}, \recent{c1-allshift-coarse-runs}{later tests}, \recent{c1-allshift-marker-payment}{linear combinations} and \recent{c1-allshift-two-sided}{earlier tests}.}
+\else
+On a missed path discard cells lighter than $\epsilon k/D$ and pay directly for cells of weight at least $k/(\epsilon D)$ and for unchanged cells. Choose the comparison gap from a geometric grid. Repeated failure of a cheap selection forces long sequences of nonflat cells at a common weight scale. The extra positive form at a middle marker, together with the original signs, supplies the interpolation needed for the edge count. For increasing lists the later test is automatic. For decreasing lists reverse the comparison, losing only the short initial parts. A long run has either an earlier or a later comparison.
+
+\label{sec:variance}For a triple as above let $P=(x,y,m)$ consist of its endpoint representatives and a marker at its middle cell. Write $f(v)=r^2-\|v-c\|^2$ for the target power, positive on $x,y$ and strictly negative at $m$. Here and below shrink open balls on the finite roster to remove boundary ties when specifying the forms.
+\fi

@@ -78,13 +78,50 @@ All labels are distinct because their cell sets differ. Scale points, centers an
 
 \section{When the threshold varies with sample size}\label{S12}
 
-\claim{\textbf{Joint estimate.} For every $1\le r\le N$, writing $k=N/r$ gives
+\begin{theorem}[Joint estimate]\label{thm:data-shells}
+Let $1\le r\le N$ and $k=N/r$. Write $H^{(m)}(N,r)$ for the maximum strong net cost for $r$-heavy balls on $N$ sites lying on at most $m$ concentric spheres. Then
 \[
-            H(N,r)=\Theta\!\left(\min\{N,k(1+\ln k)\}\right).
+ H^{(m)}(N,r)=\Theta\bigl(\min\{N,k\min(m,1+\ln k)\}\bigr),\qquad
+ H(N,r)=H^{(N)}(N,r)=\Theta\bigl(\min\{N,k(1+\ln k)\}\bigr).
 \]
-The implicit constants are absolute. The sample in this statement can depend on $r$.}
+The constants are absolute. The sample may depend on $r$. Even for $0<\eta<1$ and all data radii in $(1-\eta,1]$, the lower bound holds with rational sites, shell radii, witness centers and squared radii using $O(\log^2(2k)+\log(2N)+\log(2/\eta))$ bits per scalar.
+\end{theorem}
+\begin{proof}
+Put $R=k$ and write $h=r$ for the heavy threshold. On one sphere each ball cuts a cap. Using the linear halfspace net theorem in dimension three~\cite{MSW90,HKSS} on every sphere at threshold $h/m$ gives $O(mR)$. Taking the whole sample or a VC net gives the other bounds.
 
-The upper bound follows by taking all points or applying the halfspace estimate on the following sections in dimension four. For $k\ge4$ take $D=2^{\floor{\log_2(k/2)}}$, so $k/4<D\le k/2$. Use the full table with $m=(\log_2D+3)D/4$. If $m>N$, keep $N$ labels and apply (S2), obtaining at least $3N/4$. Otherwise place $\floor{N/m}$ or $\ceil{N/m}$ distinct nearby points at each label, with total $N$. Every query is strict, so all signs persist. A choice using fewer than $m/2$ labels misses a path containing more than $m/D$ labels. Its query contains more than $\floor{N/m}m/D\ge N/(2D)\ge r$ points. Hence the net has size at least $m/2>k(1+\log_2 k)/32$. For $k<4$ a single point gives the requisite constant lower bound on the optimum.
+For $R\ge2$ take $a=\min(m-1,\floor{\log_2(R/2)})$, $D=2^a$ and $q=\floor{R/(2D)}$. Thus $R/4\le qD\le R/2$. Use the unscaled table of Section~\ref{S11} in $q$ copies, shifting both sites and centers of copy $j$ axially by $4jB^a$, $0\le j<q$. The horizontal miss estimate there excludes all other copies. Each level has a single positive third coordinate $z=\lambda\theta^2$, common across copies. The case $a=0$ uses a single site per copy with the same formulas. Write $E=4^a$. The unnormalized powers have magnitude greater than $1/(4096E^2)$.
+
+Set $W=64(q+1)B^a E^2$, larger than all site and center norms with room to spare. Take $\delta=(2^{18}WE^2)^{-1}$ and let $H$ be the smallest power of two at least $\max(8W^2/\delta,4W/\eta)$. For $o=(0,0,H)$ and a site $(v,z)$ put $d=H-z$, $b=|v|^2/(4d^2)$ and replace the site by
+\begin{equation}\label{eq:shell-projection}
+               o+\left(\frac{v}{1+b},-d\frac{1-b}{1+b}\right).
+\end{equation}
+The new distance to $o$ is $d$. The displacement is at most $Wb+2db\le W^2/d\le\delta/4$. For clones first move the axial coordinate by distinct integer multiples of $\delta/(8N)$ between zero and $\delta/8$. The total power change is at most $4W\delta+\delta^2<1/(4096E^2)$. Distinct labels have distinct full cell traces and clones on one plane remain distinct by the injectivity of~\eqref{eq:shell-projection}. Translate by $-o$ and divide all distances by $H$. The shell radii $1-z/H$ and the bit bounds follow immediately from $\log B^a=O((1+a)^2)$.
+
+Retain the even-index labels of Section~\ref{S10}, totaling $L=qD(a+3)/4$ for $a\ge1$ and $L=q$ otherwise. If $L>N$ take any $N$. Otherwise distribute $N$ sites evenly in clones, at most $V_0=\ceil{N/L}$ per label. A net smaller than $N/(2V_0)$ leaves more than half the sites on unselected labels. The routing lemma covers them by at most $qD$ cell queries disjoint from the net, using the sole cell in an unselected one-site copy for $a=0$. Some query contains more than $N/(2qD)\ge h$ sites. Thus the cost is at least $\min(N,L)/4$, and $L=\Theta(R\min(m,1+\ln R))$. For $R<2$ one sphere of $N$ rational circle sites and one covering ball suffice.
+\end{proof}
+
+\lead{Reusing angular directions}
+The construction uses many directions. To see the price of sharing them, place positive weights of total $W$ on $m\ge2$ shells with radii $r_1<\dots<r_m=R_0$ and minimum spacing $\Delta$. Partition the sites into columns $a$ of angular chord diameter at most $\delta$. Let $w_{ia}$ be the mass on shell $i$ in column $a$. For $G$ larger than every run of missing entries, including end runs, put
+\[
+ V=m\sum_a\max_i w_{ia},\quad L=1+\floor{\log_2 m},\quad J=1+\log_2(mW/V).
+\]
+\begin{corollary}\label{thm:angular}
+At mass threshold $0<h\le W$ the cost for centers satisfying $|c|\delta\le\Delta^2/R_0$ is $O(\min\{VJ^3,W(L^2+G)\}/h)$. In particular, on exact rays with unit weights and $m=\Theta(\ln N)$, cost $\Omega((N/h)\ln N)$ requires $\Omega(N)$ rays.
+\end{corollary}
+\ifproofdetails
+For the more general estimate write $k=h$. For $\delta>0$ let $\epsilon=R_0^3\delta/(r_1\Delta^2)\le1/100$. Choose one direction $v_a$ in each column. Suppose any strip $|n\cdot v_a|\le4\epsilon$ for a unit $n$ contains at most $B$ columns, and each column has at most $M$ distinct sites. For unrestricted balls add $O(BW\ln(2M)/k)$ to this bound. The logarithm here may be replaced by $\ln(2m)$ if the following condition holds in each column. Project direction differences of two distinct sites on the same shell to $v_a^\perp$. For any two such differences from different shells the absolute sine of the projected angle exceeds $40\epsilon\delta$.
+
+\input{chapters/03-shells}
+\else
+\begin{proof}
+The hit test at $r_i u$ is $c\cdot u>f_i=(r_i+(|c|^2-\rho^2)/r_i)/2$. These thresholds have a minimum at some $j$ and decrease by at least $\Delta^2/R_0$ on moving one step toward $j$ from distance at least two. That gain pays for any change of direction in a column. Buy cap nets at $h/6$ on every shell for the three central indices.
+
+On either side group distances in bands $[2d,4d)$ for dyadic $d$. At index $i$ let $g$ be the farthest occupied distance toward that side's interior up to $d$, or zero. Round $\max(1,g)$ down to a power $b$ of two and put $q=d/b$. Group the sites of this class in aligned blocks of $b$ indices. At most $4q$ blocks meet the band. Buy a cap net per block on its source directions, replacing each choice by a site $g$ steps inward. The threshold at the inner end of the block is at most that of every band hit in it. The replacement goes beyond that end toward $j$ without overshooting $j$, or stays put when $g=0$ and $b=1$. Thus a missed ball pays less than the cap threshold per block.
+
+For class masses $Z=Z_{d,q,\pm}$ put $S=\sum\sqrt{qZ}$ and use thresholds $h\sqrt{qZ}/(8qS)$ on positive classes. This costs $O((W+S^2)/h)$. For $d\ge2G$ one has $q\le2$. At each smaller scale the sum on a side is at most $\sqrt{2dW}$, giving $S=O((L+\sqrt G)\sqrt W)$. Also $\sum_d qZ_{d,q,\pm}\le8V$ for $q\ge4$. Indeed $g<2b$ assigns at most $2b$ source indices to the first occupied index after a gap of length at least $d/2$ (counting distance to the predecessor or end sentinel). Summing over dyadic $d$ charges at most eight times that length times the column maximum. Scales $d\le V/W$ cost $O(\sqrt V)$ in the sum $S$. Each of at most $J$ larger scales costs $O(\sqrt V)$ for $q\le\max(2,V/W)$. Each of at most $J$ larger ratios costs $O(\sqrt{JV})$ by Cauchy--Schwarz. Hence $S^2=O(VJ^3)$. On $n$ exact rays $V=mn$, forcing $N/n=O((1+\log_2(N/n))^3)$ under the claimed lower bound.
+\end{proof}
+\fi
+\sources{The \recent{c1-sharp-data-shells}{shell construction} and \recent{c1-angular-reuse}{gap budget}. The \derivation{03-shells}{angular estimates} also treat unrestricted centers under a strip occupancy bound.}
 
 \heading{One sample for all low thresholds}
 For $N\ge64$ put $L=\log_2 N$, $Q=2\ceil{2N/(L-\log_2 L-3)}$, and $a=\ceil{\log_2 Q}$. Even excluding level zero, the prefix contains at least $(a-4)Q/4$ labels. Indeed at level $i\ge1$ there are at least $(Q/2^i-1)/2$ horizontal choices and $2^{i-1}$ vertical ones. Sum and use $2^a<2Q$. Since $a\ge L-\log_2 L+2$, there are at least $N$ labels. Keep any $N$ of them once and for all. Equation (S2) gives, simultaneously,

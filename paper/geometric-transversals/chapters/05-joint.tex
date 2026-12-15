@@ -1,0 +1,103 @@
+\lead{The primal colorings}
+In a primal group we use a common order by $x$ after exchanging or reflecting axes. The window $Y$ obeys for every ellipse with center $(h_i,t_i)$ and semiaxes $(a_i,b_i)$
+\begin{equation}\label{eq:joint-window}
+ |x-h_i|\le3a_i/4,\qquad y\ge t_i-b_i/16 .
+\end{equation}
+Membership there is $y<f_i(x)=t_i+b_i\sqrt{1-((x-h_i)/a_i)^2}$. Let $C_i$ be the full trace and $B_i=C_i\cap Y\cap\{x\ge h_i\}$. Five alternations between $B_i\setminus C_j$ and $B_j\setminus C_i$ would force four intersections in a single upper quadrant of the ellipse with smaller horizontal center, impossible by the quadrant argument at the beginning of this chapter. In a word of unique marked winners, with all competitors genuinely false at each winning row, equal ratios forbid $ABAB$ by stretching to disks. Equal $t_i$ also forbid it by comparing the squared vertical displacements as quadratics in $x$. Equal $h_i$ forbid it because all three crossings would be on the same side of that line, where squared horizontal displacement is a quadratic in $y$. Thus both ratio and line index separately color the alternation graph.
+
+\lead{A packing estimate on a line}
+Suppose $M$ sets $T_i$ in a linear order have no four-term alternation of their exclusive parts and every pair meets in at most $z$ elements. Then
+\begin{equation}\label{eq:joint-packing}
+                \sum_i |T_i|\le\left|\bigcup_iT_i\right|+5zM .
+\end{equation}
+For $z=0$ this is immediate. Omit sets of size at most $5z$ and pay for them at the end. Let $J_i$ be the interval hull after deleting $z$ elements at each end of $T_i$, and $S_i$ the set after deleting $2z$ at each end of the original. On $J_i\cap J_j$ the original sets are comparable by inclusion. Otherwise take $p<q$ exclusive to $i,j$ respectively. To the left of $p$ there are at least $z+1$ elements of $T_j$ since $p\in J_j\setminus T_j$. At least one is outside $T_i$. The symmetric choice to the right of $q$ gives the forbidden alternation.
+
+If $S_i\cap S_j$ contains $p$, the intervals must be nested. Otherwise let $J_i$ start and finish first. The common interval contains at least $z+1$ elements of $T_i$ from $p$ to its right end and at least $z+1$ of $T_j$ from its left end to $p$, contradicting comparability and the intersection bound. Insert the $S_i$ in decreasing order of inclusion of the intervals, breaking ties arbitrarily. Earlier sets meeting $S_i$ have intervals containing $J_i$, hence their original restrictions there form a chain. The largest covers at most $z$ elements of $S_i$. Each insertion adds at least $|T_i|-5z$ elements, proving \eqref{eq:joint-packing}.
+
+\lead{Reducing the primal estimate to one layer}
+For a subfamily $J$ of the original finite heavy traces write $\tau(J)$ for its hitting cost and $W(J)$ for the fractional minimum on the original sites. Maximize $G=\tau(J)/W(J)$ over nonempty subfamilies. The empty problem needs no estimate. Take rational optimal weights on a maximizing subfamily. Split its columns by weight in $[2^j,2^{j+1})$, $j\ge0$. Some layer has cost at least $G\sum w/(3\cdot 2^j)$ since otherwise the union of layer nets would cost less than two thirds of the optimum. Replicate the sites by a common denominator multiple, chosen large enough that $2^{16}\mid k$ for the layer minimum $k$ in copies. With $n$ copies and $W=n/k$,
+\begin{equation}\label{eq:joint-layer}
+       W\le R,\qquad k\le|C_i|<2k,\qquad
+       \tau(\text{layer})\ge GW/3 .
+\end{equation}
+All intersections below use this one copy table. Fractional minima and costs remain on the original sites. Any selected copy can be projected back.
+
+On a single vertical center line $X$, membership is
+$(x-X)^2<a_i^2-(a_i/b_i)^2(y-t_i)^2$.
+Ordered by $y$ the traces forbid exclusive $ABAB$ by the quadratic difference. Representatives with pair intersections below $k/12$ therefore number $O(W)$ per line by \eqref{eq:joint-packing}. In a maximal such collection every other trace meets some representative in at least $k/12$ positions. As for the ratio representatives, a round of $O(W)$ independent uniform draws succeeds for each fixed representative and all its neighbors with probability at least $1/2$, by the VC bound at constant relative weight within the representative. After $O(1+\ln t)$ independent rounds only $O(W)$ tasks remain in expectation and each has constant repair cost. Hence $G=O(1+\ln t)$. The ratio bound proved above and the VC estimate already imply $P=O(R(1+\ln U))$ on combining the three bounds. We next retain the additional information on span.
+
+\lead{Charging the ranges of sizes}
+Set $Q=2^m$ the smallest power of two at least $2c$. At integer scale $j$ use
+\[
+      S_j=Q^{16j},\qquad S_j\le a<Q^{16}S_j,\qquad h_j=S_j/(64Q)
+\]
+for the original horizontal semiaxis $a$. Both semiaxes lie between $S_j/Q$ and $Q^{17}S_j$. Color scales by parity.
+The four-crossing bound $a_1/a_0\le2c^4$ excludes four crossings at different scales of one color.
+
+Sample copies independently with probability $1/k$. For selected columns with exactly two sampled sites draw the chord. Two different chords crossing in their interiors have four exclusive endpoints by convexity and the sample count. The four directions from their intersection give alternating radial comparisons and hence four boundary crossings. Thus in a fixed color only chords of one scale can cross. After keeping one chord per endpoint pair, the sweep bound earlier in this chapter gives at most $14$ times the sample size in endpoint-scale incidences per color.
+
+Call a column concentrated if an axis-parallel closed square of side $h_j$ contains at least $\eta k$ of its sites, $\eta=2^{-10}$. Otherwise call it dispersed. For any subfamily of dispersed columns let $P_j$ be the union of its traces at scale $j$. Keep only chords of length greater than $h_j/2$. For each $x\in P_j$ fix a witnessing column. Conditional on sampling $x$, at least $(1-\eta)k$ other sites are outside the square of side $h_j$ centered at $x$. The probability of taking exactly one of those and no further site in the column is at least $(1-\eta)(1-1/k)^{2k}\ge1/32$. At distinct same-color scales the larger length cutoff exceeds the smaller diameter since $Q^{32}/(128Q)>3Q^{17}$. Duplicate removal thus preserves all endpoint-scale incidences. Taking expectations gives
+\begin{equation}\label{eq:joint-dispersed}
+                             \sum_j|P_j|=O(n).
+\end{equation}
+
+\lead{Dispersed columns}
+Take a maximal set of representatives with full intersections below $\zeta k$, $\zeta=2^{-14}$. For each choose one of the eight coordinate exchanges and reflections placing at least $k/8$ true sites in $0\le(x-h_i)/a_i\le(y-t_i)/b_i$. Group by scale, orientation, dyadic semiaxis intervals $[A,2A),[B,2B)$ and bins of width $A/100$ for horizontal center and radius and $B/100$ for the vertical quantities. Use the union $Y_g$ of these sector sites in each group. All members satisfy \eqref{eq:joint-window} on it because $0.01+1.01/\sqrt2<3/4$, and each $B_i$ has at least $k/8$ rows. A site at one scale belongs to $O(m^2)$ such windows since each semiaxis has $O(m)$ dyadic choices and only constantly many fine bins can then contain a witnessing ellipse. Thus $\sum_g|Y_g|=O(m^2n)$ by \eqref{eq:joint-dispersed}.
+
+In a group delete the leftmost $k/64$ elements of $B_i$ to leave $D_i$, a suffix restriction of $C_i$ in the window. Bisect an interval of length $4Q^{17}S_j$ containing all group abscissas for $20m+16$ levels. The leaves have width at most $h_j/(16Q)$. If a leaf holds at least $k/32$ elements of $D_i$, assign $i$ to one such leaf. No two can be assigned to one leaf. Take the lower of their two highest marked sites there. The other upper arc has derivative of magnitude at most $2c$ on the relevant span, so it exceeds the lower top height minus $h_j/2$ across the leaf's relevant abscissas. Fewer than $\eta k$ of the first column's leaf marks lie within $h_j/2$ below its top by dispersion. All remaining marks there are in the other full trace by \eqref{eq:joint-window}, contradicting separation. These assignments cost at most $32|Y_g|/k$ representatives.
+
+For each remaining column choose a deepest node containing at least $k/32$ of its marks and take its heavier child $I$. Then $T_i=D_i\cap I$ satisfies $k/64\le|T_i|<k/32$. Since $|D_i|\ge7k/64$, record a side of $I$ with at least $k/32$ further marks. For fixed $I$ and side the $T_i$ forbid exclusive $ABAB$. With the left side recorded both suffixes have started before $I$, and an earlier exclusive mark of the second column extends a four-term alternation to five. With the right side recorded, in a putative $i,j,i,j$ only the last three rows need be exclusive in the full traces, since both suffixes have started there. Prepend a deleted left mark of $B_i$ outside $C_j$ and append a right mark of $D_i$ outside $C_j$. Both exist by the full intersection bound. This again violates the five-term exclusion.
+
+Equation~\eqref{eq:joint-packing} bounds each such class by $O(|Y_g\cap I|/k)$ since $\zeta k<(k/64)/6$. Sum over disjoint intervals at each level and the $O(m)$ levels. Thus there are $O(m^3 W)$ representatives in total. Each remaining dispersed trace meets some representative in at least $\zeta k$ sites. The same global draws and constant-size local repairs as above now give cost $O(W(1+\ln m))$.
+
+\lead{Concentrated columns}
+At each scale double the half-open grid squares of side $h_j$ to the right and upward. Every closed square of the original side fits in one such enlarged square and every row is in at most four. Assign each concentrated column a square with $\eta k$ true sites. Exchange axes and reflect vertically to put one such site at normalized coordinates $|u|\le1/\sqrt2$, $v\ge0$. The normalized coordinate span in the square is at most $1/32$, giving \eqref{eq:joint-window}. Reflect horizontally if needed so at least half the true sites there lie to the right of the center. Group by scale, enlarged square and orientation alone. Use all sites of that square as $Y_g$. With $q=k/2^{14}$, each $B_i$ has at least $8q$ sites. Delete $q$ at each end to leave marks $D_i$ of size at least $\rho k$ with $\rho=6/2^{14}$.
+
+For any selected columns with pair intersections below $\gamma k$, let $d_x$ count full traces at row $x$. Then
+\begin{equation}\label{eq:joint-repeat}
+          \sum_g\left|\bigcup_{i\in g}D_i\right|
+                 \le C_2 n+C_3\gamma\sum_xd_x^2 .
+\end{equation}
+Indeed a row at one scale is charged to at most $32$ marked groups. Use the chord count with no length cutoff. The conditional probability of obtaining a chord at a witnessed endpoint is again at least $1/32$. This time duplicate removal may lose two incidences per deletion. The expected deletion count is at most
+\[
+       k^{-2}\sum_{i<j}\binom{|C_i\cap C_j|}2
+        \le\frac{\gamma}{2k}\sum_x\binom{d_x}2 .
+\]
+Multiplying back by $32k$ proves \eqref{eq:joint-repeat} with absolute constants.
+
+Fix $0<\gamma<2^{-17}$ and $0<\delta<1$. For any column $E$ we can buy at most $K_\gamma/\delta$ sites meeting it and every $F$ with
+\[
+       |C_E\cap C_F|\ge\gamma k
+       \quad\text{or}\quad
+       E,F\text{ in one group and } |D_E\cap D_F|\ge\delta k .
+\]
+Here are the details with the new cut sizes. Take a relative $\gamma/2$ net on $C_E$ and the endpoints $a,b$ and every $\max(1,\floor{\delta k})$th row of $B_E$. A surviving $F$ of the second kind has first and last common marks enclosing a chosen row strictly between them. As in Section~\ref{sec:ends}, at least $q/2$ members of $B_F$ lie before $a$ or at least $q/2$ after $b$, since otherwise the $q$ guard rows on either side and $|C_E\cap C_F|<q/2$ give the forbidden five rows. Reverse the order on the first class. Put $R_F=B_E\cap C_F\cap[\min D_F,\infty)$ in the resulting order. It contains the common marks and lies in $B_F$ as the defining interval extends beyond $b$. For same-side $F,G$ with $|C_F\cap C_G|<\gamma k$, their $R$ sets have no exclusive four-term alternation. The last three terms would be genuinely exclusive, and the $q$ available rows before $\min D_F$ and at least $q/2$ beyond $b$ extend them to five.
+
+Group by $z\le|R_F|<2z$ with $z=2^j\delta k$, $j\ge0$. Take a maximal subfamily with both full intersections below $\gamma k$ and $R$ intersections below $z/8$. Equation~\eqref{eq:joint-packing} gives $O(|B_E|/z)$ columns. Relative nets of thresholds $\gamma/2$ on their full traces and $1/16$ on their $R$ sets, for the restrictions of full traces, pay for the class by maximality. Summing the geometric series proves the repair bound.
+
+If the dispersed cost is at least $GW/6$, then $G=O(1+\ln m)$. Otherwise the concentrated cost is at least $GW/6$ by \eqref{eq:joint-layer}. Suppose $G>24 A K_\gamma/\delta$ for a large fixed integer $A$. Select $M=\ceil{AW}\le2AW$ concentrated columns successively, applying the repair after each and removing all hit columns. Its total cost is below $GW/12$. Each remaining family $J$ thus has $\tau(J)>GW/12$ and $W(J)>W/12$ on the original input.
+
+After $j$ choices minimize $b=\sum_{x\in C_i}d_x$ over remaining columns. If $b>0$, assigning to each original point the sum of its copies' degrees divided by $b$ gives a fractional cover of $J$. Hence $b\le24jk/W$, also valid at zero. The square sum increases by at most $48jk/W+2k$ per choice. Consequently
+\[
+       \sum_x d_x^2\le24M(M-1)k/W+2Mk\le100 A^2n.
+\]
+Choose $A$ with $C_2\le\rho A/4$ and then $\gamma$ with $100C_3\gamma A^2\le\rho A/4$. By \eqref{eq:joint-repeat} total marks exceed their group unions by at least $\rho An/2$. Rows with $d_x>HA$, $H\ge 2400/\rho$, consume at most $100An/H$ of this excess. At least $\rho n/(4H)$ rows therefore have a repeated group mark and $d_x\le HA$.
+
+Designate one such pair per row. Half-sample the columns. With probability at least $2^{-HA}$ at a designated row exactly the pair survives among all full traces there. No pair has $\delta k$ common marks, so some outcome has at least $2^{-HA}\rho W/(4H\delta)$ distinct pairs. In each group take one row per pair in order. A further half-sample gives different unique winners on each adjacent pair of rows with probability at least $1/16$, as in the earlier pair count. The two colorings and Lemma~\ref{lem:capped-word} now bound the total pair count by $O_A(Wa(U))$. Choosing $\delta$ a sufficiently small absolute constant divided by $a(U)$ gives a contradiction. Thus the remaining case has $G=O(a(U))$. Together with the dispersed estimate, $m=\Theta(1+\ln c)$ and the span-independent bounds, this proves the primal upper bound.
+
+\lead{Lower witnesses with simultaneous budgets}
+For the linear baseline use $\ceil R-1$ disjoint equal disks on one vertical line. For the local terms use the tables and half-sampling in Chapter~\ref{ch:cubic}, when $\alpha(U)$ is sufficiently large. Write $f$ for the active row count and $L=mf$ for the column count before discarding anything.
+\begin{itemize}
+\item In the primal orientation take $r=\alpha(U)-6$, $m=2\cdot2^r$. The frozen rows are the $V\le4rf$ vertices and the columns give edges of size $\ell=r$.
+\item In the dual orientation take $p$ largest with $2^p\le\alpha(U)-6$, $r=2^p$ and $m=4p^2$. The $V=L$ columns are vertices and the full rows give edges of size $\ell=p$.
+\end{itemize}
+In either case $4m\le A_{r+1}(4)$ for large $r$, so $f\le A_{r+1}(4m)\le A_{r+2}(4)=A_{r+3}(3)=X$. Both $L$ and $8V$ are at most $32X^2\le A_{r+4}(3)<U$. Lemma~\ref{lem:half} and Section~\ref{sec:dual-lower} give retained vertices on which any purchase of at most $V/100000$ misses an edge with at least $\ell/4$ retained vertices. Realize the full table by Section~\ref{sec:patch} inside $(1/c,c)$. Use $\floor{R\ell/(8V)}$ distant \emph{vertical} translates and then restrict to the retained vertices. The number of ratios and the number of center abscissas are each at most $L$, independent of the copy count. The global depth threshold is at most $\ell/8$. The cost is $\Omega(R\ell)$ in either orientation.
+
+For the primal span term specialize \hyperref[sec:prescribed-ratios]{the prescribed-ratio construction} to $N=2^d$, $G_j=16\cdot8^j$, $Z_0=0$ and $Z_l-Z_{l-1}=G_{\nu_2(l)}$. The internal span of an aligned block of height $2^j$ is at most $\sum_{k<j}2^kG_{j-1-k}<G_j/6$, and external gaps are at least $G_j$. The earlier computation therefore applies with $\rho_0=1$. There are at most $N$ center abscissas and $N$ ratios with $|\ln\rho|<(\ln 4)G_d/6$. Choose $d$ maximal with $2^d\le U$ and $(\ln4)G_d/6\le\ln c$. This gives $d=\Omega(\min(\ln U,\ln(1+\ln c)))$ whenever the latter is large.
+
+For the dual span term use $X_u=\sum_{h=0}^{d-1}2\cdot8^h u_h$ in both coordinates for the cells. For the block starting at $(u,w)$ at level $i$ use center $(X_u,X_w)$ and semiaxes $(8^i,8^{d-i})$. The offsets inside are at most $2/7$ in each normalized coordinate, while outside at least one is at least $12/7$. Choose $d$ maximal with
+\[
+          d+1\le s,\qquad 2^d\le\min(t,R),\qquad 2d\ln8\le\ln c .
+\]
+The $d+1$ ratios range from $8^{-d}$ to $8^d$ and at most $2^d$ center abscissas occur. Thus $d=\Omega(\min(s,\ln t,\ln R,\ln c))$ when this minimum is large. In both grid constructions use $\floor{R/2^d}$ vertical copies. The path bound gives at least $R(d+3)/16$ purchases and the center lines are reused. Taking the maximum of the local, span and linear lower bounds proves Theorem~\ref{thm:joint}.
+\sources{Notes 129--131 and the \recent{c4-joint-ratio-span-center}{proof with simultaneous budgets}. The proof uses the deterministic column choice and the common interior disk from Note 131.}

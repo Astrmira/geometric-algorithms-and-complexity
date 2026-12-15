@@ -1,0 +1,91 @@
+\ifproofdetails
+\lead{Local independence of the query words}\label{sec:couplings}
+An alternative to repeating a test is to recover independent choices of its two words on short blocks. Continue with \eqref{eq:shifts} and the normalized sum $I$ of \hyperref[sec:repeats]{the partial-list estimate}.
+\fi
+\begin{theorem}\label{thm:local-products}
+Divide the levels into consecutive blocks of length $L$, possibly with a shorter last block. Except at specified pairs of a shift and a block, of total block length $U$, impose the following condition. In a block $[f,e]$ project $F_a$ to the first $l_f(a)$ horizontal and $e$ vertical bits. With the exterior prefixes of lengths $l_e(a),f$ fixed, the remaining relation is a union of at most $K$ Cartesian products. Suppose the listed full tests have rank at most five on common rows. For $1\le g\le B\le L\le D$ and $1\le K\le D$,
+\[
+ I=O\left(\frac U{D^2}+\frac gB+\frac{KB^2}L+
+     \frac{\min(\ln(2D),\ln(2BK)\ln(2g))}{g}\right).
+\]
+This also allows products supplied with their own intervals of levels, provided all pairings in each product have the prescribed signs there and exclude levels outside the interval in the block. Clipping a target afterwards remains free.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+At a shift with $u$ exceptional levels buy the cells on these levels weighing at least $k/(4u)$, omitting the step when $u=0$. Integrated in $k$ this costs at most $8Wu$. Declare these levels unavailable at this shift. Elsewhere a product admits a label when some test of the product takes it. For each label, divide the shifts into consecutive intervals of length $B$. Apart from at most $g$ positions ending at the last admitted shift in each interval, any admitted occurrence has another admission at a gap in $[g,B]$. When an admitted occurrence has no such successor, buy its cell if the weight is at least $k/(4D)$. This property is constant on the cell since the later prefixes only shorten. The second integrated cost is $O(WD^2g/B)$. On a miss the two purchases lose less than $k/2$ together.
+
+Fix a target test and one of its products within a block. At any candidate later shift the hit cells have only one possible exterior. For each later product the levels of potential admission along the target path form an interval. Horizontal extendibility is a suffix condition, vertical extendibility a prefix condition. Intersect also with that product's prescribed interval. The at most $KB$ intervals divide the surviving positions into $O(KB)$ runs on each of which we can use a single later product. This division uses potential levels even where a cell is empty.
+
+For a pair of products restrict to cells admissible in both at the respective shifts, recording cells of the earlier shift. Divide the original block in advance into intervals of at most $g$ levels on a common grid. Use the two forests of Theorem~\ref{thm:shifts} on this restricted roster. For an interval $[f',e']$ the earlier witness for the first forest must be at level at most $f'-B$. Indeed if $b$ is the second shift and $j'\le f'-B$, then
+\[
+                  l_{j'}(b)\ge l_{f'}(a),\qquad
+                  l_i(b)\le l_{e'}(a)\quad(f'\le i\le e').
+\]
+In the five-word contradiction there, at each shift choose a horizontal word matching the selected earlier witness and independently a vertical word matching the selected later witness. Each is available by admissibility, and the product supplies the pairing. The prefix inequalities give exactly the two marker signs. Thus the four-color argument still holds. The second forest uses only the width bound and needs no other signs.
+
+For each run start at its first actual hit $j$. Use the transition index $r$ computed on the restricted roster for this pair in the full block. Discard grid intervals crossing a run endpoint, meeting $[j,j+B-1]$ or containing $r+1$. This costs $O(B)$ positions per run. Each remaining hit interval has either the earlier witness and width at least four at its last level, or width at most three just before its first level. The first interval of the block needs no predecessor if already discarded. All remaining hits are covered by at most four segments per grid interval, with each interval used in at most one run. There are at most $16D/g$ segments and at most $C KB^2 D/L$ discarded levels for an absolute $C$.
+
+Take inclusion-minimal cells over all shifts of weight at least $kL/(8C KB^2D)$, losing less than $k/8$ at discarded levels. As in Theorem~\ref{thm:runs}, handle thresholds through $W/(D2^d)$ by complete addresses. This gives the third term. Each cell at shift $a$ occurs in at most $2BK^2$ forests, counting target products, later products, gaps and the two types. In particular these are whole cells, since admission at either shift is constant on them.
+
+Set $P=kg/(256D)$. A remaining heavy path has a segment of mass at least $3P$. Applying Lemma~\ref{lem:forest-repair} jointly with multiplicity $2DBK^2$ and summing over $O(D)$ thresholds gives the term $\ln(2D)/g$. Alternatively at each $a$ buy cells of weight at least $P$ directly, contributing $O(1/g)$ to $I$. Use only weights in $[k/(8D),P)$ in its forests. The lighter hits lose less than $k/8$ in total. Hence some segment has mass at least $kg/(64D)$ unless the test is already hit. Apply the same lemma at this shift with multiplicity $2BK^2$ and the total active weight. Each cell is active for only $O(\ln(2g))$ dyadic thresholds. This proves the other choice for the last term.
+\end{proof}
+\fi
+\begin{corollary}\label{cor:affine-drift}
+Suppose every nonempty $F_a$ is a translate of a binary subspace. Write $R_a(p,q)$ for the dimension of its projection on the first $p,q$ bits of the two words. Let $m$ reference subspaces be given such that at each available shift some reference differs by at most $r\ge1$ in every such dimension. Write $z=(mr/D)^{1/12}$. For $mr\le D$,
+\[
+                      I=O(z\ln^2(2/z)).
+\]
+For one fixed direction and arbitrary translates the stronger estimate $I=O((\ln^4(2D)/D)^{1/11})$ holds.
+\end{corollary}
+\ifproofdetails
+\begin{proof}
+For any of the rank functions put
+\[
+       c_{ij}=R(i,j-1)+R(i-1,j)-R(i-1,j-1)-R(i,j).
+\]
+It is nonnegative integral because a horizontal bit dependent on the preceding bits stays dependent when a vertical bit is added. Its sum is $R(d,0)+R(0,d)-R(d,d)\le d$. In a block $[f,e]$ sum over $l_e(a)<i\le l_f(a)$, $f<j\le e$. The sum is exactly the logarithm to base two of the ratio of the product of the two projection sizes to the joint size at any feasible exterior. Indeed each conditional dimension is the corresponding rank minus $R(l_e(a),f)$. Thus a zero sum gives a product. Call all other pairs exceptional.
+
+The rectangles of indices at a fixed shift are disjoint in $j$ and lie in $|i+j-(d-a)|\le L$. For $L\le T\le D$ divide $j$ into slabs $[u,v]$ of length at most $T$ and enclose the strip there by $d-a-v-L\le i\le d-a-u+L$. Each enclosing rectangle has mass differing from its reference by at most $4r$, by telescoping. Each fixed reference entry belongs to such rectangles at $O(T)$ shifts. Thus
+\[
+                         U=O(L(mDT+rD^2/T)).
+\]
+Take $g,B,L,T$ to be the ceilings of $z^{-1},z^{-2},z^{-5},\sqrt{rD/m}$ respectively. The last unrounded number is $rz^{-6}$. Theorem~\ref{thm:local-products} with $K=1$ gives the result, using the trivial bound when $z$ is bounded below.
+
+With a fixed direction each entry costs $O(L)$ shifts directly, so $U=O(DL^2)$. Write $H=\ln(2D)$ and $x=(H^4/D)^{1/11}$. For large $D$ take the ceilings of $H/x,H/x^2,H^2/x^5$ for $g,B,L$ respectively, using the first logarithmic option.
+\end{proof}
+\sources{The \recent{c1-allshift-rectangles}{product decomposition}, \recent{c1-allshift-affine}{affine directions} and \recent{c1-allshift-drift}{prefix projection ranks}.}
+
+\lead{Two bounds without a restriction on sign rank}
+The next estimates also permit arbitrary subsets of the indicated tests.
+\fi
+\begin{proposition}\label{prop:few-extensions}
+At each shift use at most $J$ consecutive blocks of levels, with at most $U$ exceptional levels in total at that shift. Suppose every tested prefix pair at an unmarked level $i$ of a block $[f,e]$ has at most $2^h$ extensions to the pair of lengths $l_f(a),e$ in the menu. Then at every $k>0$,
+\[
+                      \tau(k)=O((W/k)[U+J(h+\ln(2D))]).
+\]
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+For $U>0$ take the inclusion-minimal cells over all shifts of weight at least $k/(2U)$. This costs at most $2UW/k$ and a missed heavy path has unmarked mass at least $k/(2J)$ in one block. Each label at a fixed shift belongs to at most $D^2 2^h$ different unmarked block traces, since the extended pair fixes the block and clipping gives at most $D^2$ nonempty intervals. Thus there are at most $2JD^3 2^h W/k$ relevant traces. Sample each label of weight $w$ with probability $1-\exp(-2Jw\ln(2D^3 2^h)/k)$ and repair each missed relevant trace with one label. The expectation gives the bound.
+\end{proof}
+
+For example put $m=d-a$ and reverse the first $m$ horizontal bits to get the first $m$ vertical bits, with arbitrary fixed bit offsets. The tested pair at every $i\le m$ determines both prefixes of length $m$, so $h=0$ there. Changing the binary transformation by a map of rank at most $r$ changes each projection rank by at most $r$, giving $h=2r$ by taking the difference of two ranks. All levels past $m$ together use only vertical words and are covered over all shifts by one path-segment rule at cost $O(W/k)$ after halving the threshold.
+\fi
+\begin{proposition}\label{prop:recurring}
+Group bits in triples, each with a two-bit symbol and one extra bit. Take $d=3n$ and use levels $3i$ and shifts $3a$, with $0\le i\le n/2$ and $n/3\le a\le n/2$. The first $n-a$ symbols of the vertical query are the reversal of the corresponding horizontal query symbols. The other bits may vary freely. Let every horizontal label string of symbols be a prefix of a word in one library of length-$n$ words. For $1\le h\le n$ suppose every given length-$h$ string occurs at at most $P(1+n/h)$ distinct starting positions across the whole library, $1\le P\le n$. Then
+\[
+                        \sum_{k\in2^\Z} k\tau(k)=O(WnP\ln^2(2n/P)).
+\]
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+Round $P$ up. Use inclusion-minimal cells of weight at least $k/(2P)$ across all shifts, at cost $O(WnP)$ integrated by the usual complete-address cutoff. On a missed heavy path the first $P$ levels starting from its first hit $j$ carry less than $k/2$. Split the rest into $J=1+\floor{\log_2(n/P)}$ bands by $h\le i-j<2h$, $h=P,2P,\ldots$. Mark as eligible cells at level $i$ whose last $h$ vertical symbols in reverse order occur at position $n-a+1-i$ of some library word. Every hit in this band is eligible since the first hit supplies that substring. A label occurs in at most $P(1+n/h)$ eligible cells over shifts at this $h$, as the positions are distinct. Buy each eligible cell of weight at least $k/(2Jh)$. There are at most $h$ levels per band so this suffices. Geometric summation costs at most $4Jh$ times the weight of each eligible cell, or $O(JWnP)$ for the band.
+\end{proof}
+
+For instance a library of $P$ squarefree words satisfies this position bound. Two occurrences in one word separated by at most the string length would give a square. One explicit supply of words uses successive differences of the parity of the binary digit sum, encoded by three symbols. Write that parity as $b_j$. There is no segment of length $2p+1$ with period $p>0$. A least such period cannot be even by taking every second position and using $b_{2j}=b_j$, $b_{2j+1}=1-b_j$. For odd $p$, every one of the first $p$ pairs of consecutive positions or its translate by $p$ starts at an even index, so the entries alternate, contradicting periodicity. A repeated length-$p$ block of differences would give a constant $b_{j+p}-b_j$ for $p+1$ consecutive indices. A nonzero constant is impossible on the three positions spaced by $p$ and zero gives the forbidden period.
+\sources{The \recent{c1-allshift-saturation}{extension count} and \recent{c1-allshift-recurrence}{recurrence criterion}.}
+\else
+In each product use the horizontal and vertical continuations independently to get the marker obstruction on short blocks. Summing the exceptional levels and optimizing the block length gives the dimension comparison. The last two estimates also hold without sign rank restrictions. In the few-extension case, the logarithm of the number of possible pairs pays for a common sample followed by repairs. The recurrence assumption instead bounds the number of possible alignments of a substring.
+
+\label{sec:expiry-example}
+\fi

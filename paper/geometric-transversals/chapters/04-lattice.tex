@@ -1,0 +1,27 @@
+\lead{Restrictions on realizable words}
+Record only labels winning strictly on an open interval, compressing successive repetitions. Assume distinct polynomials of degree at most three. If the same letter wins on both tails, its cubic coefficient must be both smallest and largest. Cancel the common cubic. No four-term alternation can occur because a quadratic difference has at most two zeros.
+
+Conversely every word without adjacent repeats or $ABAB$ has a quadratic realization with any prescribed increasing switch coordinates. Its spans from first to last occurrence form a laminar forest. Proper overlap would force $ABAB$, as would a parent's occurrence strictly inside a child's span. For the root intervals use lines of strictly increasing slopes, choosing intercepts so successive lines meet at the prescribed boundaries. Adjacent comparisons give the required upper envelope. On a child span $(L,U)$ use the parent polynomial plus $(x-L)(U-x)$. Outside the child's interval all descendants are below its parent and inside it the child wins over its parent. Disjoint sibling interiors give the assertion by induction.
+
+Call a word \emph{order three} if it has no adjacent repetition and no subsequence $ABABA$ with $A\ne B$. A whole-axis realization records the entire sequence of strict winners from $-\infty$ to $+\infty$.
+\begin{proposition}\label{prop:shortest-word}
+The order-three word $ACBCBA$ is a shortest word with no whole-axis cubic realization, although it occurs at six equally spaced samples. Every order-three word of length $m\le5$ has a whole-axis realization with switches at $1,\ldots,m-1$ and integer coefficients of absolute value at most $13$. This uniform bound is sharp for these switches.
+\end{proposition}
+\begin{proof}
+The common tails and the subsequence $CBCB$ exclude a whole-axis realization. At $0,1,\ldots,5$ the six strict winners follow by substitution in
+\[
+        P_A=10(x-5/2)^2-30,\quad
+        P_B=(x-3/2)(x-5/2)(x-7/2),\quad P_C=0 .
+\]
+
+For the shorter words, rename each letter by the position of its first occurrence. At lengths one through five the numbers of forms are $1,1,2,5,14$. Indeed, at each step one may repeat any earlier letter except the last or introduce a new letter, discarding the single alternating form of length five. The \href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/main/lean/analysis/EpsNetsAnalysis/Transversals/Words/Catalogue.lean}{table of 23 integer witnesses} gives the four coefficients in ascending order for each letter. For a winner minus a competitor $p$ on $(i,i+1)$, $t=x-i$, its coefficients in the basis $(1-t)^3,t(1-t)^2,t^2(1-t),t^3$ are
+\[
+ p(i),\quad 3p(i)+p'(i),\quad 3p(i+1)-p'(i+1),\quad p(i+1).
+\]
+They are nonnegative with positive sum. On either tail use powers of the outward distance $t$ to the switch. The same sign check works except for $A$ against $B$ on the left in $ABCBC$, where $1-x^3=t(t^2-3t+3)>0$. These tests certify strict victory throughout every open interval. Continuity supplies the ties at the switches.
+
+For sharpness take $ABCBC$. Then $P_C-P_B$ vanishes at $2,3,4$ and is positive just after $4$. With integer coefficients it is $k(x-2)(x-3)(x-4)$ for an integer $k\ge1$. The linear coefficients differ by $26k$, so one has absolute value at least $13$.
+\end{proof}
+
+More generally insert any number of order-two blocks on bounded windows $(L,U)$ with disjoint interiors and fresh disjoint alphabets. Subtract from the old polynomials a common cubic with leading coefficient midway between the extremes. The old envelope $F$ now has at most quadratic growth or grows positively at cubic order on both tails. For a new quadratic block of envelope $Q$ add a common affine function $\ell$ matching $Q+\ell$ to $F$ at $L,U$. Then add $K(x-L)(U-x)$ to every member of this block. The ratio of $|F-Q-\ell|$ to $|(x-L)(U-x)|$ is bounded near the endpoints by local Lipschitz continuity. On the exterior tails only the positive part of $Q+\ell-F$ needs to be bounded after division, automatic in both growth cases. Compactness handles the rest. Large $K$ places the block strictly above $F$ on its window and strictly below outside the closure. All insertions work simultaneously. A common cubic may be added to make every degree exactly three.
+\sources{The \recent{c4-lacunary-ellipse-ratios}{coefficient construction} and the \recent{cubic-envelope-words}{whole-axis word argument}.}

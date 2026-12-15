@@ -1,0 +1,188 @@
+\ifproofdetails
+\phantomsection\lead{Uniform bounds for moving pencils}\label{sec:uniform-pencils}
+Fix Euclidean norms on homogeneous pieces of the real coordinate ring of the cone $L(X)=\|x\|^2-w^2=0$, $X=(x,w)$. Use $w=1$ at sites. Normalize $F,G$ to an orthonormal pair spanning $V$. Let $\Delta(J)$ denote distance in the quadratic piece to the cone of products of two real linear forms, including zero. This cone is closed since products of unit forms are bounded away from zero by compactness and the domain property.
+\fi
+\begin{theorem}\label{thm:uniform-pencils}
+There is an absolute $0<\epsilon<1/4$ such that
+\[
+                \delta\le\gamma^{6-\epsilon}\quad\Longrightarrow\quad
+                             \tau=O(\min\{N,R\})
+\]
+uniformly over the pair. On compact families avoiding a common factor on the complex quadric one may use $\delta\le c\gamma^{8-16/(6-\epsilon)}$ with a family-dependent $c>0$. In particular this exponent is strictly below $16/3$. No effective value of $\epsilon$ is claimed.
+\end{theorem}
+\begin{theorem}\label{thm:directional}
+A separate sufficient condition for the same uniform linear bound is that at each site and in every direction $J\in V$,
+\begin{equation}\label{eq:directional}
+           |J(X)|\le c\gamma^4\big(\Delta(J)+\gamma^2\|J\|\big)
+\end{equation}
+for a sufficiently small absolute $c>0$. In particular $\delta\le c'\gamma^4(\rho+\gamma^2)$ suffices, where $\rho=\min_{J\in V,\ \|J\|=1}\Delta(J)$.
+\end{theorem}
+\ifproofdetails
+We give the conditioning argument in detail. The distinction between avoiding a shared factor and avoiding every product in the pencil matters for these two bounds.
+
+\lead{Linear cuts and the product degeneration}
+For two linear rows $P,Q$ put
+\[
+                \mathcal D(P,Q)=\operatorname{Res}(L,F,G,P,Q).
+\]
+We use the homogeneous resultant criterion, multidegrees and product formula~\cite{DD00,DS13}. The resultant vanishes precisely for a common complex projective zero. It has degree eight in each linear row and four in each of $F,G$. For a cut $L=G=P=Q=0$ with four distinct simple points it is a scalar times the product of $F$ at those points. Indeed the four distinct linear evaluation factors divide the degree-four polynomial, and the scalar is locally bounded above and away from zero for continuous choices of lifts, by calibration on a form avoiding the four points. Changing representatives by multiples of $L$ or shearing the two linear rows preserves the resultant. Such a shear preserves the irreducible vanishing hypersurface and the proportionality factor is polynomial in the shear with polynomial inverse. Invertible changes of generators or homogeneous variables act up to a nonzero scalar, with the rows pulled through the variable change.
+
+If the projective intersection of $L,F,G$ has dimension at most one, a generic plane misses it, so $\mathcal D\ne0$. Otherwise $F,G$ share a real linear factor in the ring. To see this take a stereographic pole off both zero sets. In split coordinates $WZ=p\cdot p=q$ the chart $W=1$ gives quartics with leading terms nonzero multiples of $q^2$. The boundary $W=0$ is irreducible over $\mathbb C$ and cannot be a shared component since the pole lies on it. A shared surface gives a common polynomial factor on the chart. Eliminate the leading quartic in a nonzero combination. Its degree is at most three. Since $q$ is irreducible even over $\mathbb C$, divisors of either quartic have even degree. Thus the gcd is quadratic, real upon normalization, with leading form $q$. The two cofactors also have leading forms proportional to $q$, so homogenizing gives real linear factors in the cone coordinates.
+
+Normalize a nonzero $\mathcal D$ by coefficient norm, denoting it by $D$. At each site set
+\begin{equation}\label{eq:cut-jet}
+ e_j(X)=\sup_{\substack{PX=UX=0\\\|P\|,\|U\|,\|Q\|\le1}}
+       |[z^j]D(P,U+zQ)|,\quad u(X)=e_0(X),\quad
+                    h_g(X)=\max_{0\le j\le4}g^j e_j(X).
+\end{equation}
+For $D$ unavailable set all these quantities to zero. We need two bounds.
+\begin{lemma}\label{lem:cut-conditioning}
+On pencils containing no nonzero real product,
+\[
+                    u(X)\lesssim e_V(X)=
+                     \sup_{0\ne J\in V}|J(X)|/\Delta(J)
+\]
+uniformly. Along orthonormal pairs tending to a pair with no common factor, $u(X)=O(\delta)$ on residual-$\delta$ sites. In the shared-factor limit described below, after passage to a subsequence one has $u(X)=O(\delta/T)$ for $0<T$ and $\delta\le T$.
+\end{lemma}
+\begin{proof}
+Work along convergent subsequences of pairs. If the limit has no common factor, the unnormalized coefficient norm stays bounded below. Subtract $F(X)w^2,G(X)w^2$ to get an exact zero. Bounded derivatives give both assertions here, since $\Delta(J)\le\|J\|$.
+
+Otherwise write the limits after a fixed generator change as $H_0 A_0,H_0 B_0$ with $A_0,B_0$ independent and $H_0,B_0$ independent, $H_0$ unit. The quotient by $H_0$ is a domain also over $\mathbb C$, since the restricted Lorentz form has rank at least three. Further quotient by $B_0$ gives a domain over $\mathbb R$. Indeed on their common three-dimensional kernel the Lorentz form has rank three or rank two with definite quotient, hence is irreducible over the reals.
+
+Choose a closest product $HB$ to $G$, normalizing $H$ to one, and put $g=G-HB$. Interchange and rescale factors so $H,B\to H_0,B_0$ by primality and compactness. First variation makes $g$ perpendicular to linear multiples of $H$ and $B$. Project $F$ onto multiples of $H$. Subtract a bounded multiple of $G$ to remove the component of the linear quotient along $B$ in the decomposition by $\operatorname{span}(H,B)$ and its orthogonal complement. Thus
+\begin{equation}\label{eq:product-normal}
+   F=H(\kappa H+U)+f,\qquad G=HB+g,\qquad
+   T=\max\{\|f\|,\|U\|\|g\|,\|g\|^2\},
+\end{equation}
+with $U\perp H,B$, $f$ perpendicular to multiples of $H$, $f,g\to0$. The limiting first quotient is still independent of $B_0$. Put
+\begin{equation}\label{eq:moving-multiplier}
+ K=B^2 F-(\kappa BH+BU-\kappa g)G=B^2 f-BUg+\kappa g^2 .
+\end{equation}
+For $T>0$ take subsequential limits of $K/T$, the three entries defining $T$ divided by $T$, and the required unit directions. The limit $K_0$ is nonzero modulo $H_0$. If the last ratio is positive then $U\to0$, $\kappa$ has nonzero limit and modulo $H_0,B_0$ the square of the unit $g$ direction survives by orthogonality. Otherwise if $K_0$ vanished modulo $H_0$, cancel one $B_0$ there. Reduction modulo $B_0$ would force the second ratio to vanish since the unit $U,g$ directions are nonzero in this real domain when that ratio is positive. The first ratio would then be one, impossible by orthogonality of $f$.
+
+For generic pairs of cuts their plane conic is smooth, with two simple points on $H_0$ away from $B_0,K_0$ and two on $B_0$ away from $H_0$ and the limiting first quotient. Each forbidden locus has projective dimension at most one, and the two sections are irreducible, with any singular vertices avoided. The four points of the nearby $G$ cut persist, so \eqref{eq:moving-multiplier} gives values of $F$ of order $T$ at the first two and order one at the others. Consequently $\|\mathcal D\|\gtrsim T^2$. Perturbations of both generators of size $O(\delta)$ for $\delta\le T$ move the transverse points by $O(\delta)$ and change the product by $O(\delta T)$. The estimate holds in coefficient norm by interpolation on finitely many generic cuts, also controlling the calibrating scalar by smooth dependence. Subtract site values as above.
+
+For the directional bound argue by contradiction along a sequence with $u/e_V$ unbounded. Zero $e_V$ gives an exact zero, so $e=e_V>0$ tends to zero. Perturb $f,g$ to $f-tF(X)w^2/e,g-tG(X)w^2/e$ for $|t|\le1$. The two changes have sizes $O(\|f\|),O(\|g\|)$ respectively, since the displayed product approximations in \eqref{eq:product-normal} are real. With the multiplier updated as in \eqref{eq:moving-multiplier} the right side is still $O(T)$. The same generic cuts give $\|\mathcal D_t\|=O(T^2)$ uniformly. Interpolation in $t$ bounds the derivative by $O(T^2)$. At $t=e$ the resultant vanishes for all rows through $X$, giving $u(X)=O(e)$ by normalization, a contradiction.
+\end{proof}
+
+\lead{Two sites and a moving parameter}
+\begin{lemma}\label{lem:two-sites}
+For $D$ nonzero, sites $X,Y$ of chord distance $d>0$ and $0<g\le1$,
+\[
+                  \max(h_g(X),h_g(Y))\gtrsim\min\{d^8,g^4d^4\}.
+\]
+\end{lemma}
+\begin{proof}
+Choose a linear row $Q$ in a small fixed ball about $w/2$ so that $D(\cdot,Q)$ has coefficient norm bounded below, by finite-dimensional norm equivalence. This row is uniformly positive on the real unit sphere and its kernel is positive definite for $L$. The polynomial in its other row is a scalar times eight linear evaluations at complex unit vectors $Z_j$ with $L(Z_j)=Q(Z_j)=0$. For generic generators the cut has eight simple points, as seen first with products of generic planes. The assertion follows by the resultant criterion and degree, then by approximation and compactness for every nonzero specialization, allowing repeated factors. Products of unit linear forms have coefficient norms bounded above and below.
+
+Each $Z_j$ stays a fixed distance from the complex span of $X,Y$. Indeed even a limiting real two-plane of these spans contains a real spherical lift, so intersects $\ker Q$ in a real line whose complexification contains no nonzero null vector. Compactness gives the separation. On the real annihilator of both sites the eight evaluations therefore have norms bounded below. Their product has a uniform nonzero maximum in modulus on its unit ball. Choose $P$ there with $|D(P,Q)|\gtrsim1$.
+
+Choose a unit $U$ separating $U(X)/Q(X)$ and $U(Y)/Q(Y)$ by $b\gtrsim d$, using the uniformly Lipschitz inverse of the $Q=1$ chart. The degree-eight polynomial $D(P,U-yQ)$ has leading coefficient $D(P,Q)$. At either ratio the Taylor coefficients of orders $0$ through $4$ are bounded by $C g^{-j}\max(h_g(X),h_g(Y))$. Map the two ratios to zero and one. The coefficients through order four at zero and three at one determine a degree-eight polynomial, since a kernel element would be divisible by $y^5(y-1)^4$. Comparing the leading coefficient gives $b^8\lesssim\max(h_g(X),h_g(Y))\max(1,(b/g)^4)$.
+\end{proof}
+
+Call a site successful at scale $g$ if $h_g>0$ and $u\le\eta h_g$, with small fixed $\eta>0$. We first place all successes within $O(\eta^{1/4}g)$ of boundedly many one-parameter graphs. Choose rows $P,U_1,U_2,U_3$ annihilating $X$ and $Q$ near $w/2$ in a uniformly invertible bounded basis with, for one common $1\le j\le4$,
+\begin{equation}\label{eq:cut-basis}
+          g^j |[z^j]D(P,U_i+zQ)|\gtrsim h_g(X)\qquad(1\le i\le3).
+\end{equation}
+Indeed identify the annihilator by an orthonormal frame. The coefficient polynomials weighted by $g^j/h_g$ form a compactly bounded set with some positive-index member of norm one in the supremum norm, since $\eta<1$. For that member the three nonvanishing conditions, the basis determinant and, if desired, nonvanishing of $P$ on a specified unit spherical tangent, are simultaneous on a dense open set. Compactness gives uniform lower bounds and open neighborhoods. Choose raw rows $A,B_i,Q$ from a fixed finite mesh, recentering the first four as $P=A-tQ$, $U_i=B_i-y_iQ$ with $t=A(X)/Q(X)$, $y_i=B_i(X)/Q(X)$. The recentered rows preserve the estimates for a fine enough mesh.
+
+Each $y_i$ is within $O(\eta^{1/4}g)$ of the real part of a complex root in $y$ of
+\begin{equation}\label{eq:cut-roots}
+                            D(A-tQ,B_i-yQ)=0 .
+\end{equation}
+Indeed at $y_i$ the constant Taylor term is $O(u)$, while the $j$th is bounded below by \eqref{eq:cut-basis} divided by $g^j$. If all roots are at distance at least $r$, factorization bounds the latter coefficient by $\binom8j$ times the absolute constant term divided by $r^j$. Zero constant term is immediate. Choose each of the three real parts by its rank among distinct real parts, solving for real and imaginary coordinates. Each combination gives a bounded-format semialgebraic graph over $t$. Reconstruct by the raw basis with $Q=1$ and divide by the last coordinate, uniformly bounded away from zero near the sites. Restrict elsewhere to the domain of definition. This proves the claim.
+
+\paragraph{One parameter across different scales.}
+Center a magnification at the north pole by rotation and send the stereographic $p$ to $p/s$. In split coordinates $(w+x_4,x_{1:3},w-x_4)$ the homogeneous matrix is $M_s=\operatorname{diag}(1,s^{-1}I_3,s^{-2})$. On a bounded region of the magnified Cartesian parameter, the inverse in affine spherical coordinates has Lipschitz constant $O(s)$ on a fixed neighborhood, even off the sphere. This follows by dividing the diagonal inverse by its new $w$, bounded below there. Under a change of frame whose homogeneous matrix and inverse have bounded norm up to common scaling, $u,h_g$ change by bounded factors apart from a common scalar, also when $g$ changes by bounded factors. Indeed by covariance of the resultant compose rows with the matrix and use their multihomogeneity in each coefficient in \eqref{eq:cut-jet}. Near the identity the change in the weighted coefficients relative to $h_g$ is uniformly small after removing that scalar. The recentered rows compose back to the original annihilator, where bounded-degree polynomials of bounded supremum norm have bounded derivatives.
+
+Suppose every label under consideration is successful at some possibly different scale $s\le1$ about a fixed anchor, with $g\asymp\gamma/s$ and $0<a\le\|p\|/s\le b<\infty$. Then all these sites together admit the same bounded graph count and original error $O(\eta^{1/4}\gamma)$. In \eqref{eq:cut-basis} require $P$ nonvanishing quantitatively on the tangent of the magnified point $X_s$ as $\ln s$ varies. Its speed is $2r/(1+r^2)$ for $r=\|p\|/s$, uniformly positive, and the second derivative is bounded nearby. Thus a sufficiently close mesh row $A$ has $A(X_v)=0$ at some nearby logarithmic scale $\ln v$. This follows by a sign change on either side of $\ln s$, since the initial value is small and the derivative bounded away from zero. Relative continuity preserves \eqref{eq:cut-basis} up to constants. Now $t=0$ exactly in \eqref{eq:cut-roots}. Use $v$ alone as parameter, with resultant evaluated on $A M_v,(B_i-yQ)M_v$ in the original frame. The coefficients are rational functions of bounded degree in $v$. Select roots and reconstruct as before, then use inverse magnification. Error $O(\eta^{1/4}\gamma/s)$ becomes $O(\eta^{1/4}\gamma)$, proving the claim with no count of scales.
+
+\lead{Proof of Theorem~\ref{thm:directional}}
+If some unit $J$ has $\Delta(J)\le a\gamma^2$ for a small absolute $a>0$, approximate it by a product with balanced factor norms, bounded above and below. By \eqref{eq:directional} the product has magnitude $O(a\gamma^2+c(1+a)\gamma^6)$. Its smaller factor gives two slabs. Otherwise $e_V(X)\le c(1+1/a)\gamma^4$ at all sites. In a frame of scale $s\le1$ pull each quadratic back by the inverse homogeneous magnification. This preserves the product cone bijectively and the inverse substitution has norm $O(s^{-4})$ on quadratic restrictions. Thus $\Delta(J')\gtrsim s^4\Delta(J)$ and $|J'(X')|\lesssim |J(X)|$ at corresponding normalized sites, since the homogeneous last coordinate before normalization is bounded above. Consequently
+\[
+              u(X')\lesssim e_{V'}(X')\lesssim c(1+1/a)(\gamma/s)^4 .
+\]
+Use $g=\gamma/(C_0 s)$ with a fixed large $C_0$. By Lemma~\ref{lem:two-sites}, for small enough $c$ after the geometric constants and $\eta$ are fixed, the failures on labels within original distance $s/2$ of the center have original diameter below $s/1000$. At $s=1$ inspect the entire sphere.
+
+Use $s_i=2^{-i}$ and centers $z_i$. Continue only if $s_i>\sqrt\gamma/4$ and there is a failure within $s_i/100$ of $z_i$, allowing the whole sphere at step zero. Take any such failure as $z_{i+1}$. At the stopping step $m$ the central region costs linear nets by the fixed-frame construction if it has no failures, or by the tangent slab when $s_m\le\sqrt\gamma/4$. For $m=0$ this completes the argument.
+
+Use $z_m$ as final anchor. For $i<m$, $\|z_m-z_{i+1}\|\le\sum_{j>i}s_j/100=s_i/100$. Every label at distance $d\in[0.06s_i,0.12s_i]$ from $z_m$ therefore lay in the inspected region and was separated from a failure at stage $i$ by at least $0.05s_i$. It was successful there. Pay separately in the initial frame for $d\ge0.12$, and in frame $m-1$ for $s_m/100\le d\le0.12s_m$ since its failure is $z_m$ itself. The displayed annuli cover the rest. Replacing each old center by $z_m$ costs only a bounded change of frame. At $i=0$ it is a rotation, and otherwise the centers differ by at most $0.02s_i$. A rotation by angle $O(s_i)$ has off-diagonal entries between pole coordinates of order $O(s_i^2)$ and between pole and tangent of order $O(s_i)$. Conjugation by $M_{s_i}$ and the same operation for the inverse are bounded. Now $\|p\|=d/\sqrt{4-d^2}$ at the final anchor. The one-parameter argument applies to all these annuli at once, with a constant change of $\eta$. The reduction rules of \hyperref[sec:fixed-pencils]{the fixed-pencil argument} prove the theorem, including the uniform sufficient power six.
+
+\lead{A strict uniform gain}
+We prove Theorem~\ref{thm:uniform-pencils}. Fix the success tolerance above and use $g=\gamma$. For every fixed $0<\lambda\le1$ and all sufficiently small $\gamma$ depending on $\lambda$, the following holds simultaneously for all orthonormal pairs. All failing points of the sphere with residual at most $\gamma^6/\lambda$ can be covered by at most 100 slabs of thickness specified by distance $\gamma/4$ to a three-flat, and 100 chord balls of radius $\lambda$. The domain of this assertion is the entire sphere.
+
+Argue by a contrary sequence with $\lambda$ fixed, $\gamma\to0$ and convergent generators. If the limit has no common factor then $u=O(\gamma^6)$, so on failures $h_\gamma=O(\gamma^6)$ and their diameter tends to zero by Lemma~\ref{lem:two-sites}. Otherwise use \eqref{eq:product-normal}. If $T/\gamma^2\to\infty$ then $h_\gamma=o(\gamma^4)$ on failures, again sufficient. If $T/\gamma^2\to0$, including $T=0$, the first product gives two slabs. Pass therefore to $r=\sqrt T\asymp\gamma$. All failures satisfy
+\begin{equation}\label{eq:limiting-jets}
+                     e_j=O(\gamma^{4-j})\qquad(0\le j\le3).
+\end{equation}
+If $\|U\|/r\to\infty$, take the two slabs of $H,\kappa H+U$ first. Outside them both values are $\gtrsim\gamma$ and hence $O(r)$ by their product. Since $\|g\|\le r^2/\|U\|=o(r)$, $G$ implies $B=o(1)$. All limits annihilate the three independent forms $H_0,B_0$ and a unit limit of $U/\|U\|$. Their common real spherical locus has at most two points.
+
+In the remaining case pass to
+\[
+       \kappa\to a\ne0,\quad U/r\to V_0,\quad g/r\to p,\quad f/r^2\to q .
+\]
+Now $H=O(r)$ and $K_0=B_0^2q-B_0 V_0 p+a p^2$. If $H_0=0$ cuts the sphere in at most one point the claim follows. Otherwise denote its round two-sphere by $S$.
+
+\paragraph{The limiting polynomial on cuts.}
+Up to a nonzero constant the normalized limit is
+\begin{equation}\label{eq:limiting-resultant}
+                    D_0(P,Q)=\operatorname{Res}(L,H_0,K_0,P,Q).
+\end{equation}
+To verify this including cuts meeting $B_0=0$, parametrize a generic smooth conic $L=P=Q=0$ by binary quadratics. Write $h,b,k$ for the restrictions of $H_0,B_0,K_0$ of binary degrees $2,2,8$. Choose a chart with the four roots of $hb$ distinct and finite. At the roots of $G$ tending to those of $h$, $F/T\to k/b^2$ by \eqref{eq:moving-multiplier}. At those tending to roots of $b$, $F\to a h^2$. The binary resultant divided by $T^2$ therefore tends to
+\[
+ (\operatorname{lc}(h)\operatorname{lc}(b))^4
+     \prod_{h=0}(k/b^2)\prod_{b=0}(ah^2)
+           =a^2\operatorname{lc}(h)^8\prod_{h=0} k
+           =a^2\operatorname{Res}_{\rm bin}(h,k)
+\]
+by reciprocity. The conversion between binary and ambient resultants contributes the same cut-dependent factor in the two formats up to fixed normalization. Indeed restriction of degree $j$ forms onto the conic surjects onto binary degree $2j$, by the three quadratic monomials. The common-root criterion, irreducibility and degrees give proportionality. Calibrate on pairs $(J^2,W^2)$ and $(J,W^4)$ with generic linear $J,W$. Multiplicativity gives the respective fourth power of the same linear-pair resultant on both sides. Interpolate on generic cuts to conclude \eqref{eq:limiting-resultant} on all cuts. The limit is nonzero by the nondivisibility of $K_0$ modulo $H_0$.
+
+Any limit $X$ of failures is on $S$, and $K_0|_S$ vanishes there to order at least four. Indeed \eqref{eq:limiting-jets} forces the coefficients of orders zero through three of $D_0(P,U'+zQ)$ to vanish for every $P,U'$ through $X$, by approximation with rows through the converging sites. If the first nonzero term had degree at most three, cut $S$ by a plane $P$ through $X$ giving a circle with tangent detecting that term. Choose another point $Y$ on it with $K_0(Y)\ne0$ and a row $U'$ cutting transversely at $X,Y$. For $Q=w$ the first intersection moves with nonzero speed. Locally \eqref{eq:limiting-resultant} is the product of the two moving evaluations of $K_0$ times a nonvanishing analytic factor, by calibration on $w^4$. This contradicts the coefficient vanishing.
+
+\paragraph{Recovering slabs from order four.}
+A stereographic chart on $S$ gives a polynomial of degree at most eight after clearing the denominator to the fourth power. At degree eight its leading form is proportional to $(u^2+v^2)^4$. Every irreducible factor of multiplicity at least four has degree at most two, and any quadratic one has leading form proportional to $u^2+v^2$. These give circles, points or empty sets. Other order-four points are singular points of the squarefree part. Intersecting it with a generic directional derivative gives at most $8\cdot7$ by B\'ezout. Include the omitted pole. Thus at most two circles and a bounded number of isolated points need consideration.
+
+On a sequence with limiting point $X_0$ on such a circle and $H(X)/r\to v$ the equations give
+\begin{equation}\label{eq:circle-limit}
+ v(av+V_0(X_0))+q(X_0)=0,\qquad vB_0(X_0)+p(X_0)=0 .
+\end{equation}
+If $B_0$ does not vanish identically on the circle, $p/B_0$ there is the restriction of a linear form $J$ wherever defined. Parametrize the conic by real binary quadratics. The identity $B_0^2q-B_0V_0p+ap^2=0$ implies that each factor of $B_0$ divides $p$ to at least the same multiplicity, since otherwise $ap^2$ has uniquely lowest valuation. The quotient is a binary quadratic, lifting to a linear form. Except at at most two zeros of $B_0$, \eqref{eq:circle-limit} gives $H+rJ=o(\gamma)$ along the sequence. Use this moving slab and balls at the exceptions.
+
+If $B_0$ vanishes on the whole circle then $p$ does too. That circle is the plane section $H_0=B_0=0$ on the cone. A quadratic vanishing on it lies in the span of linear multiples of the two rows modulo $L$, by restriction to its irreducible conic. Orthogonality forces $p=0$ as a restriction. Thus $K_0=B_0^2q$ on $S$. Since $B_0$ has simple vanishing on the circle in $S$, order four implies $q(X_0)=0$. Equation~\eqref{eq:circle-limit} now gives $v=0$ or $av+V_0(X_0)=0$, hence the two slabs for $H,\kappa H+U$. All nonempty slab tests used here have spatial coefficients bounded below. The choices cover simultaneously, since selecting one uncovered point on infinitely many indices and taking limits contradicts either the ball cover or the $o(\gamma)$ distance. This proves the assertion with the indicated absolute counts.
+
+\paragraph{A semialgebraic rate and one magnification.}
+The covering assertion for $(\gamma,\lambda)$ is semialgebraic. Supremum tests on the compact row domains in \eqref{eq:cut-jet}, the fixed number of balls and slabs, and universal quantification over points and pairs all have fixed format. It is monotone increasing in $\lambda$. For small $\gamma$ the infimum $v(\gamma)$ of admissible $\lambda$ tends to zero. It is semialgebraic, hence $O(\gamma^b)$ for some $b>0$. Indeed at each point of its graph one nonzero polynomial of a quantifier-free description must vanish, or the graph would contain an open set. Multiply them and remove the maximal common power of $\gamma$ to get $P(\gamma,v(\gamma))=0$ with $P(0,y)$ a nonzero polynomial. At its zero of order $j$ at zero we obtain $v(\gamma)^j\lesssim|P(0,v(\gamma))|=O(\gamma)$.
+
+Choose $0<\epsilon<\min(b,1/4)$ and take $\lambda=\gamma^\epsilon$. The assertion applies even for an unattained infimum. Pay for successes and slabs as above. In each remaining ball magnify at $s=2\gamma^\epsilon$. The new orthonormalized residual is at most $C\delta s^{-4}$ by the inverse substitution bound. A trace of both signs on this group has new margin at least $\gamma/(4s)$ by the score transformation of Corollary~\ref{cor:diameter-normalization}, using $|b'+d'|\le s$ for its last spatial and constant coefficients since all sites lie within $s/2$ of the center. Constant traces are immediate. The ratio of the new residual to the sixth power of the new margin is $O(\delta s^2/\gamma^6)=O(\gamma^\epsilon)$. Thus Theorem~\ref{thm:directional} at power six applies. Margins bounded below use the finite mesh.
+
+Finally write $p_*=6-\epsilon$, $q_*=8-16/p_*$. On a compact family without a common factor $u\lesssim\delta$. For $\delta\le c\gamma^{q_*}$, Lemma~\ref{lem:two-sites} with $g=\gamma$ puts all failures within diameter $s/2$ for $s=\gamma^{(q_*-4)/4}$ by choosing $c$ sufficiently small. Magnify this group once. Now
+\[
+               \delta s^{p_*-4}/\gamma^{p_*}\le c
+\]
+since $q_*-p_*+(p_*-4)(q_*-4)/4=0$. Taking $c$ small for the transformation constants proves the compact-family claim. This completes Theorem~\ref{thm:uniform-pencils}.
+\else
+Here is how the two reductions differ. Boundedly many affine three-flats or semialgebraic curves of bounded format within $O(\gamma)$ of the sites suffice. Partition the displacement vectors into cells of diameter below $\gamma/2$ and translate the approximants by one representative per cell. Halfspace nets on the flats and boundedly many intervals per sign on a curve cost $O(R)$. For a fixed pair, an order-$j$ derivative bounded away from zero in one variable puts a residual-$\delta$ site within $O(\delta^{1/j})$ of one of $j$ graphs. Iterate divided differences against a minimizer of the absolute value. At each step the product of the distance and the new residual is at most twice the old residual. Apply this after solving the regular equation. The exceptional higher contacts and simultaneous singularities require separate slabs or charts on the tangent cone.
+
+For a moving pair use the resultant of $L,F,G$ and two linear rows $P,Q$~\cite{DD00,DS13}. Normalize its coefficient vector to length one when nonzero, giving $D(P,Q)$. For $0<g\le1$ set
+\[
+ h_g(X)=\max_{0\le j\le4}g^j\sup_{PX=UX=0}
+             |[z^j]D(P,U+zQ)|
+\]
+over rows of norm at most one. For two sites of chord distance $d$,
+$\max(h_g(X),h_g(Y))\gtrsim\min(d^8,g^4d^4)$. In fact take $Q$ near $w/2$ so the specialization has norm bounded below. It factors into eight linear evaluations. Each factor has norm bounded below on the common annihilator of $X,Y$, since a limiting span meets $\ker Q$ in a real line of positive $L$-norm. Choose $P$ there with $|D(P,Q)|\gtrsim1$. For $U$ separating the two ratios $U(X)/Q(X),U(Y)/Q(Y)$ by $b\gtrsim d$, the Taylor coefficients of $D(P,U-zQ)$ through orders four and three respectively at these ratios determine its leading coefficient. Rescaling to unit separation gives $b^8\lesssim\max(h_g(X),h_g(Y))\max(1,(b/g)^4)$. At degenerating pairs the loss in normalizing the resultant is controlled by the distance to products in \eqref{eq:directional}. The limiting shared factor gives a bounded collection of slabs and small balls. The covering condition has fixed semialgebraic format, so convergence of the required scale to zero gives a positive power gain. Magnifying a ball at scale $s=2\gamma^\epsilon$ changes residual to at most $O(\delta/s^4)$ and margin to at least $\gamma/(4s)$. The ratio to the sixth power is now $O(\gamma^\epsilon)$. On a compact family use the two-site estimate with $g=\gamma$ and $s=\gamma^{(q_*-4)/4}$. Balancing $q_*-p_*+(p_*-4)(q_*-4)/4=0$ for $p_*=6-\epsilon$ gives $q_*=8-16/p_*$.
+\fi
+\begin{corollary}\label{cor:numerical-rank}
+Let $s_{13}$ be the second smallest singular value of the spherical evaluation matrix in an orthonormal basis divided by $\sqrt N$, padding with zeros. Then
+\[
+       \tau\lesssim\min\{N,R[1+\min\{1,s_{13}^2/\gamma^{2p_*}\}\ln R]\}.
+\]
+\end{corollary}
+\ifproofdetails
+Use the last two right singular vectors. The mean squared joint residual is at most $2s_{13}^2$. Give the exceptional fraction at most $2s_{13}^2/\gamma^{2p_*}$ and the remaining sites threshold $N/(2R)$ each, using a VC net on the former. This gives uniform linear cost at rank at most twelve, since every finite ball table admits some positive margin.
+
+\sources{The \recent{c2-two-noisy-forms}{two-equation argument}, \recentfile{c2-two-noisy-forms/secants.md}{two-site interpolation}, \recentfile{c2-two-noisy-forms/directional.md}{directional perturbation} and \recentfile{c2-two-noisy-forms/uniform-gap.md}{qualitative covering argument}. The compact-family exponent here uses the improved uniform power in the final magnification.}
+\else
+Use the last two right singular vectors. The mean squared joint residual is at most $2s_{13}^2$. Give the exceptional fraction at most $2s_{13}^2/\gamma^{2p_*}$ and the remaining sites threshold $N/(2R)$ each, using a VC net on the former. This gives uniform linear cost at rank at most twelve, since every finite ball table admits some positive margin.
+
+\sources{The \derivation{11-pencils}{local reductions for a fixed pair} and \derivation{11-uniform}{conditioning, interpolation and compactness argument}.}
+\fi

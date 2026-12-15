@@ -1,0 +1,97 @@
+\ifproofdetails
+\phantomsection\lead{Two fixed equations}\label{sec:fixed-pencils}
+Let $F,G$ be linearly independent quadratic restrictions and put
+\[
+       \delta=\max_i\max\{|F(x_i)|,|G(x_i)|\}.
+\]
+We refer to their span as a pencil. In a residual budget $\delta\le b(\gamma)$ we allow every $0<\gamma\le1$ independently of $R$. All growth comparisons for $b$ are near zero, with no regularity assumption. We write $W_b(R)$ for the supremal cost over nonempty finite labeled inputs and admissible margins for a given pencil with chosen generators. Fixed nonsingular changes of generators affect only constant factors in the residual bounds.
+\else
+\phantomsection\lead{One missing column or two}\label{sec:fixed-pencils}\label{sec:uniform-pencils}
+Let $F,G$ be linearly independent quadratic restrictions and put
+\[
+       \delta=\max_i\max\{|F(x_i)|,|G(x_i)|\}.
+\]
+We refer to their span as a pencil. In a residual budget $\delta\le b(\gamma)$ we allow every $0<\gamma\le1$ independently of $R$. All growth comparisons for $b$ are near zero, with no regularity assumption. We write $W_b(R)$ for the supremal cost over nonempty finite labeled inputs and admissible margins for a given pencil with chosen generators. Fixed nonsingular changes of generators affect only constant factors in the residual bounds.
+\fi
+\begin{theorem}\label{thm:fixed-three}
+If $b(\gamma)=O(\gamma^3)$, every fixed independent pair has $W_b(R)=O_{F,G,b}(R)$. Conversely one fixed pair violates linearity for every budget failing this condition, even for bounded open balls with one equation exact. In particular for rank at most twelve in \eqref{eq:darboux} all ball traces have cost $O(\min\{N,R\})$ uniformly, by Theorem~\ref{thm:uniform-pencils}.
+\end{theorem}
+\ifproofdetails
+\lead{Two reduction rules}
+A bounded number of groups within distance $O(\gamma)$ of affine three-flats or bounded-format one-parameter semialgebraic graphs in $\mathbb R^4$ costs $O(R)$. Indeed partition the displacement vectors into boundedly many cells of diameter below $\gamma/2$ and add one representative back to all approximants in a cell. All signs agree. Use linear halfspace nets on translated flats. On graphs order by the parameter. Each affine sign has boundedly many intervals and points, so a regular stride $\max(1,\ceil{N/(JR)})$ suffices with $J$ bounding the total number of runs over all lists. Use original labels, keeping coincident parameters together. Throughout, thresholds can be divided by a bounded group count. Margins bounded below cost a constant by a finite mesh. In particular an affine spherical form of fixed nonzero coefficient norm and value $O(\gamma)$ gives a slab of the required kind, since its spatial coefficient is bounded below on a nonempty group for small $\gamma$.
+
+We use also a root estimate with one parameter. On a compact box let a semialgebraic function $f(z,t)$ have continuous $z$ derivatives through order $j$ with $|\partial_z^j f|\ge c>0$. For each $t$ all points with $|f|\le d(t)$ lie within $O((d(t)/c)^{1/j})$ of at most $j$ semialgebraic choices of $z$ over $t$. Take a leftmost minimizer of $|f|$ and pass to the divided difference against it. The derivative of order $j-1$ has magnitude at least $c/j$ by integration. At the tested point the distance to the minimizer times the new absolute value is at most twice the old value. Iterating gives the product bound $2^j j!|f|/c$ on the distances. This applies even without real zeros. For two equations first solve any regular one by the implicit function theorem on a slightly enlarged box. Residual $O(d)$ costs $O(d)$ motion there and leaves the other residual $O(d)$ if its derivatives are bounded. A finite order in the last unknown at the limiting zero then suffices. These operations on analytic semialgebraic functions use only bounded-format graphs for each fixed system.
+
+\lead{At least one nonzero differential}
+Use a finite cover of the common zeros, excluding the compact complement at small residual. Rotate a zero to the north pole and clear denominators as in \eqref{eq:zero-form}, now allowing linear terms. Put $L_0=\|p\|^2$. Linear forms in $1,p,L_0$ become affine spherical forms on division by $1+L_0$. Exclude any combination which is a nonzero binary quadratic in two such forms. It factors over the reals or is definite up to sign, so one form has magnitude $O(\sqrt\delta)$, sufficient by the slab rule.
+
+For independent differentials the zero curve gives $O(\delta)$ distance. Otherwise write $p=(x,y,h)$ with $F=h+O(\|p\|^2)$ and $G$ having no linear part. Solve $F=0$ for $h$ and write $h_2$ for its quadratic part. If the restriction of $G$ has a nonzero jet through degree three, use the root estimate in a direction detecting its lowest term with the other coordinate as parameter. This costs $O(\delta^{1/3})=O(\gamma)$.
+
+Otherwise the pure quadratic in $x,y$ of $G$ vanishes and
+\[
+                 h_2 l+Z v=0,\qquad Z=x^2+y^2 ,
+\]
+where $l,v$ are linear forms in the terms $hl+L_0 v$. Unless $h_2$ is proportional to $Z$, irreducibility forces $l=v=0$, giving an excluded binary form. If $h_2=\kappa Z$, put $H=h-\kappa L_0$. Substitution using $Z=L_0-h^2$ gives
+\[
+         F=H a+L_0u+cL_0^2,\qquad G=Hl+Q(H,L_0)
+\]
+with $a$ linear in the five chart coordinates and $a(0)=1$, $u,l$ homogeneous linear in $x,y$, and $Q$ homogeneous quadratic. Here $l\ne0$, and $u=0$ would allow canceling the $L_0^2$ terms to obtain a product. On $F=0$ we have $H=O(\|(x,y)\|^3)$, giving a slab up to radius $\gamma^{1/3}$. Outside it take $|x|\ge|y|$ by exchange and set $y=xz$. The restriction of $G$ divided by $x^4$ extends analytically at zero with value
+\[
+           (1+z^2)\big[Q(0,1)(1+z^2)-u(1,z)l(1,z)\big].
+\]
+The bracket is a nonzero quadratic or lower by irreducibility. On $|z|\le1$ apply the root estimate near its zeros with parameter $x$. Elsewhere the residual after division tends to zero and the limiting expression excludes solutions. The $z$ error $O(\sqrt\delta/|x|^2)$ costs $O(\sqrt\delta/|x|)=O(\gamma)$ in position.
+
+\lead{Simultaneous singularities}
+Write the cleared equations
+\[
+ F=P(p)+L_0D(p)+kL_0^2,\qquad
+ G=Q(p)+L_0E(p)+jL_0^2
+\]
+for homogeneous quadratics $P,Q$ and linear $D,E$. The leading forms are independent, since otherwise a combination factors through $L_0$. At $\|p\|\le\sqrt\gamma$ use the slab $L_0\le\gamma$. On remaining directional charts set $p=t v$ with a largest coordinate normalized to one in $v$. Write $c=L_0/t$, $s=|c|$, $\epsilon=\gamma/s\le s$. After division by $t^2$,
+\begin{equation}\label{eq:two-conics}
+     P(v)+cD(v)+kc^2,\quad Q(v)+cE(v)+jc^2
+                                  \quad\text{are }O(s\epsilon^3).
+\end{equation}
+An $O(\epsilon)$ error in $v$ at fixed $c$ suffices since $p=cv/\|v\|^2$. Other nonzero projective denominators work with bounded factors on smaller charts. Only real common directions of $P,Q$ need be considered. Use the signs of $c$ separately.
+
+\paragraph{No common line and a regular leading conic.}
+Independent gradients suffice directly. Otherwise after coordinate and basis changes the pair at $c=0$ reads
+\[
+         h+\alpha x^2+\beta xh+\lambda h^2,\qquad
+                         ax^2+bxh+dh^2 .
+\]
+Solve for $h$ from the first equation. If $a\ne0$ or $a=0,b\ne0$ the restriction has order two or three respectively, using $\alpha\ne0$ when the second form is divisible by $h$. In the remaining case the restriction is
+\[
+  h(x,c)^2+c(A+Bx+Ch(x,c))+k' c^2,\qquad
+            h=-\alpha x^2+O(|x|^3+s),\qquad\alpha\ne0 .
+\]
+At least one of $A,B$ is nonzero, since otherwise multiplying back by $t^2$ gives an excluded binary form. If $A\ne0$, $x=O(s^{1/4})$ by dominance of $h^2$ outside this scale. Set $x=s^{1/4}X$ and divide by $s$. The limit $\alpha^2X^4+\operatorname{sign}(c)A$ has only simple real roots if any. If $A=0$, $B\ne0$, fourth powers instead dominate $s|x|+sx^2+s^2+s\epsilon^3$ outside $x=O(s^{1/3})$. Set $x=s^{1/3}X$ and divide by $s^{4/3}$. The limit $\alpha^2X^4+\operatorname{sign}(c)BX$ again has only simple real zeros. The rescaled errors are $O(\epsilon^3)$ and $O(\epsilon^3/s^{1/3})$, respectively. Both suffice after returning to $x$. The scaled functions extend analytically in the indicated fractional powers of $s$ by Taylor expansion.
+
+\paragraph{No common line and both leading conics singular.}
+In local coordinates $z$ at the direction the pair has the form
+$U(z)+c(w+V(z))+c^2 b$, with $U$ a pair of homogeneous binary quadratics, $V$ linear and $w,b$ constant vectors. The norm of $U$ is bounded below by a positive multiple of $\|z\|^2$, since a common real direction would give a common line. If $w\ne0$ put $z=\sqrt{s}\,Z$ with bounded $Z$ and divide by $s$. At a limiting zero of $U(Z)+\operatorname{sign}(c)w$, $Z\ne0$. One equation has nonzero radial derivative and the combination killing $w$ has order at most two in projective direction. Solve radially and use the root estimate to get $O(\epsilon^{3/2})$ in $Z$.
+
+For $w=0$, $\|z\|=O(s)$ since $s\epsilon^3\le s^4$. Put $z=cZ$ and divide by $c^2$, obtaining fixed affine conics $U(Z)+V(Z)+b$ with residual $O(\epsilon^3/s)$. No common line is possible by the leading terms. At a regular equation the preceding calculation gives order at most three, since order four would give a square of an affine form in $Z$, hence a square of a linear chart form on homogenizing back. If both gradients vanish, translate to the common zero to obtain $U$ alone. In either case the error in $z$ is $O(s(\epsilon^3/s)^{1/3})=O(\epsilon)$.
+
+\paragraph{A shared line.}
+Any shared complex line must be real by independence and conjugation. Write $P=HA,Q=HB$ with $A,B$ independent linear forms. First suppose $H,A,B$ independent. Away from $H=0$ the direction $A=B=0$ is regular. On $H=0$ take $A\ne0$ by exchange and solve the first equation for $H$. Taking the combination with coefficients $B,-A$ in \eqref{eq:two-conics} and dividing by $c$ gives
+\[
+                BD-AE+c(kB-jA)=O(\epsilon^3).
+\]
+Its restriction at $H=c=0$ is a nonzero homogeneous binary quadratic. Otherwise $D,E$ are a common multiple of $A,B$ modulo $H$. The original equations would then be multiples of $H+\lambda L_0$ up to scalar multiples of $L_0^2$ for that common multiplier $\lambda$, giving an excluded product by cancellation. The first correction costs $O(s\epsilon^3)$ and the remaining order is at most two.
+
+If the three forms are dependent choose $B=H$, with $A,H$ independent. Now $E$ cannot be a multiple of $H$. At $A\ne0$ on the line the previous argument applies with restriction $-AE$. At $H=A=0$ use affine coordinates $h=H,a=A$. The two expressions are
+\[
+  ha+c(d_0+d_1h+d_2a)+kc^2,\qquad
+  h^2+c(e_0+e_1h+e_2a)+jc^2,\quad (e_0,e_2)\ne(0,0).
+\]
+If $e_0\ne0$, $|h|\asymp\sqrt s$ and $a=O(\sqrt s)$. Dividing by $s$ after scaling both by $\sqrt s$ gives the limiting pair $XY+\operatorname{sign}(c)d_0,X^2+\operatorname{sign}(c)e_0$ with independent gradients at its zeros. If $e_0=0$ and $d_0\ne0$, then $|ha|\asymp s$, so both $|h|/s$ and $|a|/s$ diverge as the origin is approached. The second equation gives $h^2\asymp s|a|$. Set $h=s^{2/3}X,a=s^{1/3}Y$ and divide by $s,s^{4/3}$. The limits $XY+\operatorname{sign}(c)d_0,X^2+\operatorname{sign}(c)e_2 Y$ have determinant $-3X^2\ne0$ at a zero. Error $O(\epsilon^3/s^{1/3})$ costs $O(\epsilon^3)$ on return.
+
+Finally if $e_0=d_0=0$ both coordinates are $O(s)$. Indeed unbounded $|a|/s$ along a sequence would force $h=O(s)$ by the first equation and then $a=O(s)$ by the second. Bounded $|a|/s$ also forces $h=O(s)$. Put $h=cX,a=cY$ and divide by $c^2$. The second expression solves for $Y$ with error $O(\epsilon^3/s)$, leaving a cubic in $X$ with leading coefficient $-1/e_2$. The root estimate gives the required $O(\epsilon)$ in original directional coordinates.
+
+All charts here use finite covers of the limiting compact sets, and all choices after the reductions are semialgebraic over a single parameter. Thus the two reduction rules prove the upper bound of Theorem~\ref{thm:fixed-three}.
+
+\sources{The \recentfile{c2-two-noisy-forms/fixed-power-three.md}{fixed-pair argument} separates regular, jointly singular and common-line directions.}
+\else
+Fix Euclidean norms on homogeneous pieces of the real coordinate ring of the cone $L(X)=\|x\|^2-w^2=0$, $X=(x,w)$. Use $w=1$ at sites. Normalize $F,G$ to an orthonormal pair spanning $V$. Let $\Delta(J)$ denote distance in the quadratic piece to the cone of products of two real linear forms, including zero. This cone is closed since products of unit forms are bounded away from zero by compactness and the domain property.
+\fi

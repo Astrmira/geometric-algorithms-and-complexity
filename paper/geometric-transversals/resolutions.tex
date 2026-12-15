@@ -28,7 +28,7 @@ Yes. One sequence of distinct rational points in $\R^4$ works for unit balls con
 
 \section*{Cubic envelopes and polytope facets}
 \asked{Wiernik and Sharir (1988)}{Can full cubics have a superlinear lower envelope?}
-Yes. For $n$ cubic polynomials defined on the whole real line, the maximum number of changes of the lowest polynomial is $\Theta(n\alpha(n))$, where $\alpha$ is the inverse Ackermann function. This answers the existence question in~\cite[p.~44]{WS}. Section~\ref{sec:dual-lower} derives the changes from pairs of polynomials that can be isolated at successive abscissas.
+Yes. The sharp number of changes among $n$ full cubics is $\Theta(n\alpha(n))$, where $\alpha$ is the inverse Ackermann function. Integer coefficients of $O(\log n)$ bits suffice, even with leading coefficients restricted to powers of two for the lower envelope (Corollary~\ref{cor:lattice-envelope}). This answers the question in~\cite[p.~44]{WS}.
 
 \asked{Dobbins and Lee (2026)}{Can meeting every facet require almost every vertex?}
 Yes, even for inscribed simplicial four-polytopes. Their boundaries are simplicial three-spheres, so both suprema in Conjecture~1.4 of~\cite{DL} equal one. If simplex facets are forbidden, the ratio can still tend to one in every fixed dimension $d\ge6$, answering Question~1.6 in those dimensions (Theorems~\ref{thm:tetra} and~\ref{thm:nosimplex}).
@@ -37,22 +37,29 @@ Yes, even for inscribed simplicial four-polytopes. Their boundaries are simplici
 \clearpage
 \section*{Further sharp results}
 
-\lead{How much variation in shape matters} For planar axis-parallel ellipses, one prescribed axis ratio gives linear strong nets. Allowing any fixed interval $(l,h)$ with $0<l<h<\infty$ changes the order to $\Theta_{l,h}(R\alpha(R))$. This holds even for $(1/c,c)$ with $c>1$ fixed arbitrarily close to one. Weak nets stay linear. In the dual problem we select input ellipses to cover every point lying in at least a fraction $1/R$ of them. The optimal order is then $\Theta_{l,h}(R\ln(2+\alpha(R)))$ (Theorem~\ref{thm:bucket}).
-
-If we allow at most $s$ ratios of unrestricted span, the maximum of $F(1/R)$ over all such lists is $\Theta(R[1+\ln\min\{s,R\}])$ (Theorem~\ref{thm:palette}). Which lists attain this order remains open.
+\lead{How much variation in shape matters} Restrict the ratio of the semiaxes to $[1/c,c]$ with $c>1$, allow at most $s$ distinct ratios and place all centers on at most $t$ axis-parallel lines. With $U=\min\{s,t,R\}$, the worst primal cost $P$ and dual cost $D$ satisfy
+\[
+ \begin{aligned}
+ P/R &\asymp 1+\alpha(U)+\min\{\ln U,\ln(1+\ln c)\},\\
+ D/R &\asymp \ln(2+\alpha(U))+\min\{s,\ln t,\ln R,\ln c\}.
+ \end{aligned}
+\]
+In the dual problem select input ellipses to cover all points of depth at least a fraction $1/R$. Both estimates have absolute constants. With $s=t=\infty$ and fixed $c>1$ the growth factors are $\alpha(R)$ and $\ln(2+\alpha(R))$, respectively. One ratio gives linear nets in both orientations. Weak nets remain linear for fixed $c$ (Theorem~\ref{thm:bucket}).
 
 \lead{The change from ten sites to eleven} Given $N$ sites in $\R^3$, select as few of them as possible to hit every ball containing at least $r$ sites. Let $H(N,r)$ be the worst such minimum. At $r=3$, ten sites can force us to select seven. On eleven sites seven still suffice. Chapter~\ref{ch:eleven} proves
 \[
   H(N,3)=N-3\quad(6\le N\le10),\qquad
   H(N,3)\le N-4\quad(N\ge11).
 \]
-The second bound is sharp through $N=15$. For $16\le N\le19$ the two possibilities are $N-5$ and $N-4$.
+The second bound is sharp through $N=15$. For $16\le N\le19$ the two possibilities are $N-5$ and $N-4$. A sixteen-site witness for twelve would need at least 68 pairs cut out exactly by balls (Theorem~\ref{thm:pairs68}).
 
 For fixed $r\ge2$, the number of sites one can always omit has order $N^{1-1/(r-1)}$. When $r$ grows, a different scale appears. With $R=N/r\to\infty$,
 \[
     \frac{H(N,r)}{N}\sim 1-\exp\!\left(-\frac{\ln R}{r}\right).
 \]
 At $r\sim\ln R$ one can therefore omit a fraction tending to $1/e$ in the worst case. Theorems~\ref{thm:omissions} and~\ref{thm:profile} give both estimates also for planar axis-parallel ellipses.
+
+\lead{How many samples are necessary} For covering deep points by input axis-parallel rectangles, a fixed positive fraction below one of the optimum at each threshold requires and admits $\Theta(\ln N)$ families over the full threshold range. Theorem~\ref{prop:rectangle} gives the sharp expression on every interval.
 
 \lead{The cost of strict navigation} For each source and each other site as target, some selected neighbor must be strictly closer to the target than the source is. For $N$ Euclidean sites in dimension $d$, the worst ratio of integral to fractional cover cost has the same leading term for one source, for the directed graph and for the undirected graph. As $\min\{N,d\}\to\infty$, that term is
 \[
@@ -63,6 +70,6 @@ where $\kappa(d)$ is the kissing number. One integer configuration witnesses all
 \lead{Optimization and refutation} With $n$ candidate neighbors in fixed Euclidean dimension $d\ge2$, exact unit-cost optimization at one source requires sum-of-squares degree $\Theta_d(\sqrt n)$ in the worst case. If the system explicitly imposes an infeasible integer budget $K$, level $K+1$ suffices to refute it (Section~\ref{G12}).
 
 \section*{What these answers leave open}
-\lead{One sample in three dimensions} For balls in $\R^3$, can a bounded number of $N$-point samples attain a fixed positive fraction of $H(N,r)$ at every threshold, choosing a sample from the list after learning $r$? Corollary~\ref{cor:precision} rules this out for sites on $2z=y^2$ with polynomially many bits per coordinate. The question for unrestricted sites remains open.
+\lead{One sample in three dimensions} For balls in $\R^3$, can a bounded number of $N$-point samples attain a fixed positive fraction of $H(N,r)$ at every threshold, choosing a sample from the list after learning $r$? Theorem~\ref{thm:cylinder-menu} gives $O(\ln N/\ln\ln N)$ samples with unrestricted precision. Corollary~\ref{cor:precision} rules out a bounded list for sites on $2z=y^2$ with polynomially many bits per coordinate. The question for unrestricted sites remains open.
 
-\lead{Navigation in fixed dimension} The exact single-source gap in $\R^3$ remains between $33/14$ and $4.88$ (Theorem~\ref{thm:records}). For undirected planar navigation the hardness implication in Theorem~\ref{thm:2d-undirected-np} requires a uniform assembly of the geometric components. The approximation guarantees in Theorems~\ref{thm:plane-exchanges} and~\ref{thm:disk-direct} hold independently of that hypothesis.
+\lead{Navigation in fixed dimension} The exact single-source gap in $\R^3$ remains between $33/14$ and $4.88$ (Theorem~\ref{thm:records}). When the integral optimum is three, Theorem~\ref{thm:segment} gives the stronger upper bound $2.76954$. For undirected planar navigation the hardness implication in Theorem~\ref{thm:2d-undirected-np} requires a uniform assembly of the geometric components. The approximation guarantees in Theorems~\ref{thm:plane-exchanges} and~\ref{thm:disk-direct} hold independently of that hypothesis.

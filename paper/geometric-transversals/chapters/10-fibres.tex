@@ -1,0 +1,134 @@
+\ifproofdetails
+\lead{A table that admits marks outside the survivor set}
+Use a multiple $b$ of four and $H=2^b$. A table has $d$ rounds, with digits of radices $H^4,H,H^4,H$ per round. Independently permute the first digit on each of its lines and use identity updates for the remaining digits, called $a,z,c$. Put
+\[
+ n=H^{10d},\qquad m=n/H^2,\qquad
+ s=\floor{\tfrac14\min\{b,\log_2(d/b)\}},\qquad \gamma=1/1024.
+\]
+A path follows the permutation at a mixing digit. At an identity digit a move $x\to y$ reports the retained labels in $(x,y]$ on its line when $x<y$ and nothing otherwise. As in Theorem~\ref{thm:polylog} a label cannot be reported twice on a path.
+
+\begin{lemma}\label{lem:sparse-exchange}
+Suppose $b\to\infty$, $d/b\to\infty$, $db=o(H)$ and $d=o(H^{3/4})$. For all sufficiently large parameters there is a table with $m$ retained labels such that for every disjoint pair $S,U$ of subsets of the retained labels, $w=|U|>0$, and every integer $j$ satisfying
+\[
+          j\ge s,\qquad mj/w\le H^{1/4},\qquad |S|\le\gamma sw/j,
+\]
+some path avoids $S$ and reports at least $dj/32$ labels of $U$.
+\end{lemma}
+\begin{proof}
+Choose a uniform $m$-subset independently of the permutations. Call a round entrance normal if the retained fraction on each mixing line is at most $4/H^2$. Conditional on all permutations, the retained positions at each entrance and exit are uniform $m$-subsets. All entrances are normal with probability $1-o(1)$ by the hypergeometric tail with line mean $H^2$ and $\ln(dn)=o(H)$. Immediately after mixing, call a retained site dirty if another retained label shares its $a$- or $c$-line. The expected count per round is at most $2m/H$ by pair counting. By Markov's inequality and $d=o(H^{3/4})$, with probability $1-o(1)$ no round has more than $m/(100H^{1/4})$ dirty sites. We intersect with these events only after the sequential estimates.
+
+\lead{Compressing the choices of endpoints}
+Fix a normal entrance, $S$, the past and a possible profile for $U$ of total $w$. At each output position write $u,v$ for the fractions of its mixing line occupied on entry by $S,U$ respectively. These are multiples of $H^{-4}$ with $u+v\le4/H^2$. Hold the other coordinates fixed and divide $z$ into consecutive bands of length $H^{7/4}$. A left bin fixes a band and $c$, leaving $a$ free. A right bin fixes a band and $a$, leaving $c$ free. There are $n/H^{11/4}$ bins of each type. A cut removes any collection of bins of either type. For each cut leaving $v$-mass at least $w/2$, do the following on every column $(a,c)$.
+
+A band contributes at most $4H^{-1/4}<1$ remaining mass. Take consecutive whole bands up to first reaching $16j$ remaining mass, three times, to form a lower, middle and upper part of one chunk. Repeat disjointly. Each chunk uses at most $51j$ remaining mass. All incomplete tails cost at most $51jn/H^4=o(w)$, by $mj/w\le H^{1/4}$. Hence at least $w/(128j)$ chunks are formed. Discard chunks whose sum of $u$ over the \emph{entire} chunk exceeds $s/2$. At most $2\gamma w/j$ are discarded, leaving at least $w/(256j)$.
+
+\lead{First exposure}
+Reveal the output positions of marks only. In the independent model with marginal probabilities $u$, each remaining chunk is free of marks with probability at least $2^{-s}$ since $\log_2(1-u)\ge-2u$ here. The chunks are disjoint. Except with probability $\exp(-\Omega(W))$ there are at least
+\[
+                          W=w2^{-s}/(512j)
+\]
+clean chunks. Conditioning on the exact mark counts on mixing lines recovers the permutation law at a cost of at most $(H^4+1)^{n/H^4}$ by the integer binomial mode. There are at most this many possible $v$ profiles, and at most $2^{2n/H^{11/4}}$ cuts. The logarithms of all these factors are $o(W)$ since $W\ge n/(512H^{5/2})$. Thus the estimate holds simultaneously for all profiles of mass $w$ and qualifying cuts with the same order of failure exponent. This exposure needs no union over the individual choices of $U$.
+
+\lead{Second exposure}
+Fix $U$ and condition on any successful mark placement. On remaining positions use independent bits with means $v/(1-u)$ before conditioning on the line counts, at the same cost as before. For each qualifying cut, every clean chunk has expected count at least $16j$ in its middle, already on the positions left by the cut. The probability that none of the clean chunks reaches $j$ there is $\exp(-\Omega(Wj))$ by independence and a lower tail. For any cut leaving profile mass below $w/2$, the expected number of surviving $U$ positions outside the removed bins is at most $(w/2)/(1-4/H^2)\le0.6w$. Reaching $0.8w$ costs $\exp(-\Omega(w))$. The cuts and conditioning cost are absorbed in both bounds. The conditional probability of failure in this exposure is at most $\exp(-\Omega(w2^{-s}))$.
+
+\lead{Uniformity}
+For fixed $w,j,S$ iterate the first failure bound over any specified $\ceil{d/4}$ rounds, requiring normal entrance and failure there. For fixed $w,j,S,U$ iterate the second bound requiring normal entrance, first success and second failure. In each iteration only the past is fixed. By the binomial bound and $mj/w\le H^{1/4}$, the logarithms of the numbers of choices of rounds and sets are respectively
+\[
+                  O(d+swb/j),\qquad O(d+wb).
+\]
+The two exponents are absorbed separately since $d2^{-s}/(sb)\to\infty$, which follows from $s\le\frac14\log_2(d/b)$. Summing over $w,j$ is harmless as $w/j\ge n/H^{9/4}$. Intersecting with the entrance and dirt bounds gives at least $d/2$ successful rounds for every admissible triple.
+
+\lead{Exchanging paths}
+Start one path at each position of $U$. At a successful round follow the permutation, then greedily pair unused nondirty $U$ endpoints $(a,z,c),(A,Z',C)$, $z<Z'$, with no mark and at least $j$ labels of $U$ on column $(A,c)$ across $(z,Z']$. Exchange the endpoints in both directions, updating the three identity digits in their order. The first and last moves on both paths are safe on the two endpoint lines. The reverse middle move is decreasing. Interiors of different paths may intersect.
+
+If a maximal pairing had fewer than $w/16$ pairs, remove all left and right bins with no unused nondirty endpoint. More than $0.8w$ actual $U$ sites remain outside the removed bins since the dirt bound is at most $w/100$. By the second exposure the cut leaves profile mass at least $w/2$. There is a clean chunk with $j$ middle survivors. A retained positive-mass position in its lower part has an available left bin and one in its upper part has an available right bin. Choose an endpoint from each. Whole bands keep their $z$ coordinates inside the indicated parts, and the column through the chunk is exactly the required column. This gives another pair, a contradiction.
+
+Use neutral moves elsewhere. At the end of each round the paths again occupy exactly the $U$ positions. The total number of reports is at least $wdj/32$. Averaging over the $w$ paths proves the lemma.
+\end{proof}
+
+\lead{Products of finite tables}
+With $L$ available binary digits, a factor has $m\le2^L$ retained labels, a power of two. Suppose $\ell$ of these are kept, $k\ge1$, and $km/\ell\le4\cdot2^{b/8}$. We claim that even allowing any of the $m$ labels as marks, the cost of hitting all paths reporting at least $k$ kept labels is
+\begin{equation}\label{eq:fibre-cost}
+                         \Omega(\ell\min(1,g/k)).
+\end{equation}
+
+For an exchange factor take $d=\floor{L/(10b)}$ in Lemma~\ref{lem:sparse-exchange} and $g=ds$. Put $j=\max(s,\ceil{32k/d})$. If $|S|\le\gamma s\ell/(2j)$, the unmarked kept labels form $U$ of size $w\ge\ell/2$. Then
+\[
+       mj/w\le8\cdot2^{b/8}(s+33)\le H^{1/4},\qquad
+       |S|\le\gamma sw/j.
+\]
+The lemma gives a missed path reporting at least $k$ kept labels and $s/j\gtrsim\min(1,ds/k)$, proving \eqref{eq:fibre-cost}.
+
+For an identity factor use $d=\floor{L/b}\ge1$ digits of radix $H$ and $m=H^d$, $g=d$. With $t<\ell$ marks, start paths at the $w\ge\ell-t$ unmarked kept sites. At each digit the marks split the lines into at most $t+m/H$ gaps. Reverse the unmarked kept positions within each gap. This permutes the occupied positions and in a gap of occupancy $r$ the increasing moves report $\floor{r^2/4}\ge(r^2-r)/4$ kept labels in total. By Cauchy's inequality, if every mark-free path has fewer than $k$ reports then
+\[
+   k-1\ge\frac d4\left(\frac{w}{t+m/H}-1\right),\qquad
+   t\ge\frac{\ell-(1+4(k-1)/d)m/H}{2+4(k-1)/d}.
+\]
+The numerator is at least $\ell/2$ for large $b$ by the stipulated bound on $km/\ell$. This proves the claim for the second factor.
+
+Concatenate the digit blocks of any finite ordered list of factors, using permutations depending only on the address in their own factor. Realize the whole table by the strict unit-ball construction of Theorem~\ref{thm:polylog}, then restrict to the Cartesian product of retained labels. Fix one retained label in every factor except a chosen one. A path in the chosen factor can be tested on this fibre alone. Follow the chosen spectator labels neutrally in all other blocks. At any reporting step the lower spectator outputs and higher spectator inputs are fixed. The input-output map of each lower block is bijective, so all spectator labels are determined. Neutral moves report nothing. This proves isolation in the same three coordinates, simultaneously for every factor. A further repetition can be implemented by one extra identity digit.
+\else
+\begin{proof}[Passing to arbitrary survivors]
+We give the exchange estimates and the assembly of the sequence. In a factor with $L$ available binary digits, round $b$ up to a multiple of four, put $H=2^b$, $d=\floor{L/(10b)}$, and use radices $H^4,H,H^4,H$ per round. Retain a uniform set of $m=H^{10d-2}$ labels. For $d/b\to\infty$, $db=o(H)$ and $d=o(H^{3/4})$ put $s=\floor{\min(b,\log_2(d/b))/4}$. One table works simultaneously for every marked set $S$ and disjoint survivor set $U$ with $w=|U|>0$, in the sense that
+\[
+ j\ge s,\quad mj/w\le H^{1/4},\quad |S|\le sw/(1024j)
+ \quad\Longrightarrow\quad
+ \text{a path avoiding $S$ reports at least $dj/32$ members of $U$}.
+\]
+Here $j$ is integral. The distinction from the single-sample proof is the cost of choosing $U$. Expose the marks first, grouping possible survivors only by their counts on the mixing lines. In bands of $H^{7/4}$ successive middle digits form disjoint chunks with three parts of expected survivor mass between $16j$ and $17j$ apiece. Discard those with expected mark count above $s/2$. For each cut of endpoint bins retaining half the profile mass, at least $w/(256j)$ chunks remain. Except with probability $\exp(-\Omega(w2^{-s}/j))$, at least $w2^{-s}/(512j)$ chunks are clean. Only now expose the actual survivors. Failure to find $j$ middle survivors in any clean chunk costs $\exp(-\Omega(w2^{-s}))$. Across the rounds the two exponents dominate $O(d+swb/j)$ for marks and $O(d+wb)$ for actual survivors respectively, since $d2^{-s}/(sb)\to\infty$. A maximal exchange must then use at least $w/16$ pairs in at least $d/2$ rounds. Otherwise the unused endpoints would leave a qualifying cut with another pair. Averaging over the paths proves the implication.
+
+For $\ell$ kept labels with $km/\ell\le4\cdot2^{b/8}$ choose $j=\max(s,\ceil{32k/d})$. Removing the marks leaves $w\ge\ell/2$ unless we have already paid enough. This gives cost $\Omega(\ell\min(1,ds/k))$. A factor using only identity digits, now $d=\floor{L/b}$ and $m=H^d$, gives the same estimate with $d$ in place of $ds$. Indeed $t$ marks create at most $t+m/H$ gaps per digit. Reversing the unmarked survivors within each gap of size $r$ collects $\floor{r^2/4}$ in total. If every path reports fewer than $k$, Cauchy gives $k-1\ge(d/4)((\ell-t)/(t+m/H)-1)$.
+
+Concatenate factors. A neutral path on all other factors reports nothing there and isolates the chosen fibre because each input-output map is bijective. For each power $D=2^q$ allocate at most $D$ bits. Give the $i$th of the countably many functions $A\log_2 x$ for integer $A>0$ and $x^\alpha$ for $\alpha\in E$ a factor of length $\floor{D/2^{i+1}}$, with $b$ rounded up from $16\max(\log_2(16D),f_i(16D))$. Also give every power of two $b$ in $[16\log_2(16D),D]$ a factor of length $\floor{D/(2(q+1))}$. Skip $b>L$, using exchanges for $b\le\sqrt L/\log_2D$ and identities otherwise. Taking the largest $D\le Z/8$ gives $Q\le2^{b/8}$ and the stated gains. The designated exponents save a factor of $\log_2 Z$ in available length.
+
+Partition the nonnegative indices into consecutive blocks of lengths $2^p$, $p=0,1,\ldots$. In the block of length $2^p$ use the product of all lists at powers $D'$ with $2D'\le p$, in ascending order. The sum of these powers is at most $p$. Fill the exact size with a final spectator and use mixed radix order on the retained lists with smallest scale varying fastest.
+
+Translate sites and centers of this block axially by $t_p=t_0 2^{-p}$ for rational $0<t_0<\eta/4$. Increasing the integer encoding base in each finite table places its sites and centers within $t_p^2/100$ of $(t_p,1,0)$ and $(t_p,0,0)$ respectively. Use the reference site alone for a singleton. For different blocks, with $T=\max(t_p,t_r)$, the reference distance between site and center is at least $\sqrt{1+T^2/4}>1+T^2/16$ while total errors are at most $T^2/50$. The unique accumulation point $(0,1,0)$ is excluded by the same estimate. Distinct input codes give distinct sites in a block and the axial intervals of the blocks are disjoint. All centers have norm below $\eta$.
+
+Now let $P$ be the product of list sizes through the chosen $D$. Then $P\le2^{2D}\le N^{1/4}$. The initial blocks $p<2D$ together have fewer than $2^{2D}$ terms. All subsequent blocks split into consecutive $P$-term products with higher factors fixed. A window can cut such products only at its two ends. Dropping the initial blocks and both partial products therefore loses at most $3N^{1/4}=o(M)$ terms, uniformly over starts, since $Q=N^{o(1)}$ and $k\ge1$.
+
+Partition the complete products into fibres of the chosen factor. Dropping fibres with $\ell<mM/(4N)$ kept sites loses at most $M/4$ more. Each remaining fibre has $km/\ell\le4Q$ and admits the corresponding factor bound. By isolation no mark outside that fibre, even a limit point, can help. Summing over fibres carrying at least $M/2$ kept sites proves the theorem.
+\end{proof}
+\fi
+\begin{corollary}\label{cor:finite-stretch}
+Let $P=\floor{\log_2 N}$, $\log_2 P\le b_0=o(\sqrt P)$. One rational sample in $\R^3$ with a common-core unit-ball library satisfies, simultaneously for $1\le k\le P2^{b_0}$,
+\[
+    \tau_k\gtrsim N\min\left\{1,\frac{P}{k b_0}\log_2(P/b_0^2)\right\}.
+\]
+\end{corollary}
+\ifproofdetails
+\begin{proof}
+Use an exchange factor with $L=P$ and $b$ rounded up from $16 b_0$ to a multiple of four. Then $db=o(H)$, $d=o(H^{3/4})$, $d/b\to\infty$ and $s\asymp\log_2(P/b_0^2)$. Also $P2^{b_0}\le2^{b/8}$. Use the extra identity digit to repeat the table on disjoint fibres and take $N$ labels from $\ceil{N/m}$ fibres, completing $\floor{N/m}$ of them. Apply \eqref{eq:fibre-cost} to each complete fibre with $\ell=m$. They contain at least $N/2$ sites. Rational perturbations preserve the finitely many strict tests.
+\end{proof}
+
+\lead{A common sequence for all scales}
+\begin{proof}[Proof of Theorem~\ref{thm:fibre-sequence}]
+For each sufficiently large power $D=2^q$ install a list of factors whose total logarithmic size is at most $D$. Enumerate the functions $f_i(x)=A\log_2 x$ for positive integers $A$ and $f_i(x)=x^\alpha$ for $\alpha\in E$, starting at $i=1$. Give each
+\[
+      L_i=\floor{D/2^{i+1}}
+\]
+bits and round $16\max(\log_2(16D),f_i(16D))$ up to a multiple $b$ of four. Also for each power of two $b$ in $[16\log_2(16D),D]$ assign $L=\floor{D/(2(q+1))}$ bits. The total fits by the geometric series and the number of powers. Omit $b>L$. Choose exchange for $b\le\sqrt L/\log_2 D$, identity otherwise. On the exchange factors $d/b\gtrsim(\log_2 D)^2$ and $H\ge(16D)^{16}$, so all growth conditions hold uniformly.
+
+For the given $N$ choose the largest power $D\le Z/8$, giving $8D\le Z<16D$. In each range of the theorem a factor satisfies $Q\le 2^{b/8}$ and $g=\Omega(G)$. For the first row round $A$ up and take its designated factor. Then $L=\Theta(Z)$, $b=\Theta(\log Z)$ and $s=\Theta(\log Z)$. For $\alpha\in E$ its designated factor has $L=\Theta(Z)$, $b=\Theta(Z^\alpha)$ and $s=\Theta_\alpha(\log Z)$ below $1/2$, with the identity gain $d$ at and above $1/2$. For any other fixed exponent take the first power of two $b\ge16(16D)^\alpha$. This factor eventually has $L=\Theta(Z/\log Z)$, $b=\Theta(Z^\alpha)$. Below $1/2$, $\log_2(d/b)=(1-2\alpha)\log_2 Z-O(\log\log Z)$, supplying the factor $\log Z$ in the exchange gain. At and above $1/2$ use the identity gain.
+
+Partition the nonnegative indices into consecutive blocks of lengths $2^p$, $p=0,1,\ldots$. In the block of length $2^p$ use the product of all lists at powers $D'$ with $2D'\le p$, in ascending order. The sum of these powers is at most $p$. Fill the exact size with a final spectator and use mixed radix order on the retained lists with smallest scale varying fastest.
+
+Translate sites and centers of this block axially by $t_p=t_0 2^{-p}$ for rational $0<t_0<\eta/4$. Increasing the integer encoding base in each finite table places its sites and centers within $t_p^2/100$ of $(t_p,1,0)$ and $(t_p,0,0)$ respectively. Use the reference site alone for a singleton. For different blocks, with $T=\max(t_p,t_r)$, the reference distance between site and center is at least $\sqrt{1+T^2/4}>1+T^2/16$ while total errors are at most $T^2/50$. The unique accumulation point $(0,1,0)$ is excluded by the same estimate. Distinct input codes give distinct sites in a block and the axial intervals of the blocks are disjoint. All centers have norm below $\eta$.
+
+Now let $P$ be the product of list sizes through the chosen $D$. Then $P\le2^{2D}\le N^{1/4}$. The initial blocks $p<2D$ together have fewer than $2^{2D}$ terms. All subsequent blocks split into consecutive $P$-term products with higher factors fixed. A window can cut such products only at its two ends. Dropping the initial blocks and both partial products therefore loses at most $3N^{1/4}=o(M)$ terms, uniformly over starts, since $Q=N^{o(1)}$ and $k\ge1$.
+
+Partition the complete products into fibres of the chosen factor. Dropping fibres with $\ell<mM/(4N)$ kept sites loses at most $M/4$ more. Each remaining fibre has $km/\ell\le4Q$ and admits \eqref{eq:fibre-cost}. By isolation no mark outside that fibre, even a limit point, can help. Summing over fibres carrying at least $M/2$ kept sites proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:arbitrary-offsets}
+Let $N$ distinct offsets lie in an interval of length at most $2NB/k$ in numbers of positions, and keep at least $\delta N$ of them, with any fixed $\delta>0$. Uniformly over all translates and all such offset sets the lower bound is $\Omega_\delta(N\min(1,G/k))$ for $B=Z^A$ with $G=Z$, or $B=2^{Z^\alpha/4}$ with $\alpha\in E$, $0<\alpha<1/2$, $G=Z^{1-\alpha}\log_2 Z$. Constants may also depend on the fixed exponent.
+\end{corollary}
+\begin{proof}
+Use the ambient window of length $N'$ containing the offsets. Then $N\le N'\le2NB/k$, $\log_2 N'\sim Z$ and $kN'/M\le 2B/\delta$. Increase the fixed power $A$ by one in the first case. The factor $1/4$ in the stretched exponent gives the needed slack in the other. In particular taking the first $N$ selections from a periodic pattern of period at most $N$ and mean spacing $h$ uses at most $Nh+N$ positions, sufficient when $hk\le B$. There is no description-length condition on the offsets.
+\end{proof}
+\sources{Notes 108 and 117, \recent{c1-sparse-exchange}{sparse exchanges}, \recent{c1-gap-reversal}{reversal in gaps}, the \recent{c1-exchange-stretched}{finite windows}, \recent{c1-hereditary-exchange}{hereditary estimate} and the \recent{c1-fibre-calendar}{product construction}. Corollary~\ref{cor:arbitrary-offsets} includes the \recent{c1-periodic-exchange}{periodic} and \recent{c1-description-exchange}{description-bounded} cases.}
+\else
+Use the exchange factor with $L=P$ and $b$ rounded up from $16b_0$, repeating on complete fibres covering at least $N/2$ sites. For arbitrary offsets in a window apply the theorem with that window's length and the actual survivor count.
+\sources{The \derivation{10-fibres}{two exposures, exchange factors and offset estimates}.}
+\fi

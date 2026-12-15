@@ -1,0 +1,95 @@
+\ifproofdetails
+\lead{Releasing a site from a moving disk}\label{sec:dynamic}
+Order planar sites once. A test uses a disk and a prefix of this order. The height construction in \hyperref[sec:lacunary]{the lacunary lift} turns every such finite system of strict tests into balls on one sample.
+\else
+\lead{The order of the copies}\label{sec:dynamic}\label{sec:path-priorities}
+A second way to control multiplicity is to admit labels one at a time. A planar disk may now be intersected with any prefix of the list.
+\fi
+\begin{proposition}\label{prop:two-priorities}
+For a finite rooted tree put any labels on its nodes, each with two real priorities $a,b$. At a leaf $t$, take the labels on its path with $a\le s,b\le u$. These are disk tests with a common prefix per $s$. All disks can be tangent to the same line.
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+Resolve branching by unlabelled binary nodes. Sort by $a$, taking ties together. Replace $b$ by ranks $1,\ldots,L$ and $u$ by the number of admitted ranks. For a node with address $w$ of length $j$, put
+\[
+ B=64^{L+2},\quad c_w=\sum_{i=1}^j w_i B^{-i},\quad h_w=B^{-j-1},
+ \qquad d=4h_w^2\,64^{-b}.
+\]
+Use site $(d,c_w-h_w)$ and disk center $(64^u,c_t)$ of radius $64^u$. The available vertical square is $8h_w^2\,64^{u-b}-d^2$. On the path the vertical distance lies between $h_w$ and $(1+B/(B-1))h_w$, so the allowed square exceeds $7h_w^2$ for admitted ranks and is at most $h_w^2/8$ otherwise. Off the path the first differing bit gives distance at least $(B-B/(B-1)-1)h_w>Bh_w/2$. All comparisons are strict. Small rational perturbations can separate repeated sites.
+\end{proof}
+Use priorities $l,-r$ for a horizontal interval $[l,r]$ and a node for a vertical subtree. Taking $s=x,u=-x$ before rank compression recovers Chapter~\ref{ch:grid} on integer addresses, including its lower bound $M_d-(k-1)2^{d-1}$ from Lemma~\ref{lem:paths}. The scale ratio $B$ grows with the number of ranks.
+
+\lead{Two restricted choices of center coordinates}
+For the even-block table of Chapter~\ref{ch:grid} put $M=2^d$ and use only vertical addresses $2t$, $0\le t<M/2$. Write $s$ for the horizontal address. Require centers $(u_s,v_t)$ and a common nondecreasing prefix per $s$. For the guards $[0,M)\times[2j,2j+1)$ impose either of the following conditions.
+\begin{enumerate}
+ \item All guards have the same first coordinate $a$. Radii may vary with $s,t$.
+ \item The radius is independent of $t$ in each row. Guard locations are arbitrary.
+\end{enumerate}
+\else
+\begin{proof}
+Resolve branching by unlabelled binary nodes. Sort by $a$, taking ties together. Replace $b$ by ranks $1,\ldots,L$ and $u$ by the number of admitted ranks. For a node with address $w$ of length $j$, put
+\[
+ B=64^{L+2},\quad c_w=\sum_{i=1}^j w_i B^{-i},\quad h_w=B^{-j-1},
+ \qquad d=4h_w^2\,64^{-b}.
+\]
+Use site $(d,c_w-h_w)$ and disk center $(64^u,c_t)$ of radius $64^u$. The available vertical square is $8h_w^2\,64^{u-b}-d^2$. On the path the vertical distance lies between $h_w$ and $(1+B/(B-1))h_w$, so the allowed square exceeds $7h_w^2$ for admitted ranks and is at most $h_w^2/8$ otherwise. Off the path the first differing bit gives distance at least $(B-B/(B-1)-1)h_w>Bh_w/2$. All comparisons are strict. Small rational perturbations can separate repeated sites.
+\end{proof}
+
+\lead{Two restricted choices of center coordinates}
+For the even-block table of Chapter~\ref{ch:grid} put $M=2^d$ and use only vertical addresses $2t$, $0\le t<M/2$. Write $s$ for the horizontal address. Require centers $(u_s,v_t)$ and a common nondecreasing prefix per $s$. For the guards $[0,M)\times[2j,2j+1)$ impose either of the following conditions.
+\begin{enumerate}
+ \item All guards have the same first coordinate $a$. Radii may vary with $s,t$.
+ \item The radius is independent of $t$ in each row. Guard locations are arbitrary.
+\end{enumerate}
+\fi
+\begin{proposition}\label{prop:release}
+Neither condition permits the table when $v_t=t$ and $d\ge13$. The same holds for $d\ge600$ when the $m=d-1$ digits of $t$ in decreasing significance give
+\[
+                 v_t=\sum_{i=1}^m t_i\lambda_i,\qquad
+                 (15/8)8^{-i}\le\lambda_i\le 2\cdot 8^{-i}.
+\]
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+All guards are present since every guard has a required hit in every row. With common abscissa the heights of consecutive guards are strictly increasing and their midpoint lies between their intended ordinates by comparing their squared distances twice. In particular each interior guard lies between the two neighboring ordinates. For equal pitch this gives
+\[
+                 0<R_{s,t}^2-(u_s-a)^2\le4
+\]
+at every index at least two steps from the ends by using the nearest neighboring guard in index. With constant radius in a row take $a$ the abscissa of one interior guard. Its height is within $1/2$ of the intended ordinate by its two neighboring misses, so the same bound holds throughout.
+
+Write $U_s=u_s-a$ and let $d_i$ be a site's horizontal coordinate relative to $a$. A site hit on exactly an interior block of $w\ge16$ consecutive indices, at least three steps from either end, has
+\[
+                w^2/8\le F_i(s)=d_i(2U_s-d_i)\le w^2.
+\]
+Use the farther endpoint for the lower bound. The height must lie between the immediately exterior ordinates since otherwise the farther hit is more than four units worse in squared distance than a miss. The closer exterior miss gives the upper bound. On any row where this available site has no hits, the nearest integer ordinate gives $F_i\le1/4$.
+
+Use rows $0,M/1024,M/64$, numbered $0,1,2$ for this calculation. Use rectangles starting at horizontal zero of widths $M/32,M/64,M/1024$, and vertical blocks starting at $M/2$ of lengths $32,64,1024$ respectively. All are retained. The first survives, the second disappears on row 2 and the third on row 1. Their tested lengths are $w_1=16,w_2=32,w_3=512$. Reflect so $U_0>0$, giving $0<d_i<2U_0$. Survival yields $2U_2-d_1\ge(2U_0-d_1)/8$, so $U_2\ge U_0/8$. Since $2U_0d_2\ge w_2^2/8$, the release gives
+\[
+               d_2\ge U_0/4-4U_0/w_2^2>U_0/5 .
+\]
+From row 0 to row 1 the third loss is at least $w_3^2/8-1/4$, forcing $U_1<U_0$. The second loses at most $w_2^2$. Their ratio must be $d_3/d_2<10$, a contradiction.
+
+\lead{Separated digits}
+Now $0<R_{s,t}^2-(u_s-a)^2\le e^2$ with $e=18\cdot8^{-m}$. In the common abscissa case use a missed adjacent guard internal to the aligned group of four indices containing $t$, of total span at most $e$. In the second case use guard 1 and its miss at zero. For $4\le i\le m-2$ take the retained rectangle
+\[
+         [0,M/2^{i+1})\times[2\cdot2^{i+1},3\cdot2^{i+1}).
+\]
+Observe row zero and then the right endpoints for $i=m-2,m-3,\ldots,5$. At each step that site loses all hits and each lower index retains its block $[2\cdot2^i,3\cdot2^i)$ of $t$ values. Site 4 survives.
+
+In units $h_i=8^{-m+i-1}$ the block spans $15/8\le S\le16/7$. Changing the second free bit gives a point between $15/64$ and $1/4$ inward from each endpoint. The adjacent blocks give exterior misses on both sides within 150 of the midpoint since the four aligned blocks span at most $2(64+8+8/7)$. We have $e/h_i\le18/512<1/20$. Write $z$ for the absolute height displacement from the block midpoint in these units, $L=(z+S/2)^2$ and $l$ for the least squared distance to a block ordinate. A live row satisfies
+\[
+ L-1/400 < F_i/h_i^2\le(z-a_0)^2,\qquad S/2\le a_0\le150
+\]
+using the miss on the side of the site. Factoring gives $z<78$ and $0.8<F_i/h_i^2\le65536$. At release $F_i/h_i^2\le l$. For $z\le1/8$ the inward point gives $L-l\ge(15/64)(15/8-1/4)>0.38$. For $1/8\le z\le78$ the nearer endpoint gives
+\[
+              (L-l)/L\ge (15/4)z/(z+8/7)^2\ge1/22 .
+\]
+In both cases $l\le(24/25)(L-1/400)$, so release costs at least a twenty-fifth of the live advantage.
+
+Again $0<d_i<2U_0$. Each release strictly decreases $U$, while survival of site 4 gives $U\ge10^{-5}U_0$ by the two live bounds. A release with $d_i\le U$ decreases the current $U$ by at least $(2U-d_i)/50\ge U/50$. There are fewer than 575 such steps. In all other releases $d_i>10^{-5}U_0$. For two such indices $i>j$, at the release of $i$ the losses are at least $0.8h_i^2/25$ for $i$ and at most $65536 h_j^2$ for $j$. Their ratio is $d_i/d_j<200000$, impossible if $i-j\ge7$. Thus at most seven other steps occur. This contradicts the $d-7$ releases.
+\end{proof}
+\sources{The \recent{c1-dynamic-two-priority-tree}{two-priority construction}, \recent{c1-dynamic-three-release}{equal pitch} and \recent{c1-cantor-guard-release}{separated digits}. The exclusions use the stated restrictions on centers, prefixes and guards.}
+\else
+For equal pitch the guard inequalities bound excess squared radius by four. An interior vertical run of length $w\ge16$ then needs advantage between $w^2/8$ and $w^2$. Comparing a surviving run to two successively released runs of lengths $32$ and $512$ contradicts this bound. For separated digits each release either decreases the current horizontal displacement by a fixed fraction or forces the released digit into a bounded range of scales.
+\sources{The \derivation{12-dynamic}{tangent disks and release inequalities} and \derivation{12-priorities}{path decomposition and exceptional ranks}.}
+\fi

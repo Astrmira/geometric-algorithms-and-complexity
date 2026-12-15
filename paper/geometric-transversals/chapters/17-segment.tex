@@ -1,0 +1,46 @@
+\lead{Segment depth at integral optimum three}\label{sec:segment-pair}
+For two points $x,y$ of a finite probability support in $\R^3$ define their segment depth to be the least mass of a closed halfspace containing both. The bounding plane is free to move. This distinction matters in applying the plane-depth estimate earlier in the chapter.
+
+\begin{theorem}\label{thm:segment}
+Some pair has segment depth at least $3841/50000$. The pair can be distinct whenever the support has at least two points. For any feasible unit-cost system of open halfspaces in $\R^3$ with integral optimum $K=3$ and fractional optimum $W$ this implies
+\[
+                        3/W\le138477/50000=2.76954 .
+\]
+This includes the inverted source problem. If six labels each have weight at least $W/9$ in an optimum, then $3/W\le2$. In particular this holds for an optimum supported uniformly on nine labels.
+\end{theorem}
+\begin{proof}
+Call a halfspace trace of size two a two-set. We first treat six labels, allowing repeated locations.
+
+\lead{A sixth point prevents a complete five-set}
+Let $v_1,\ldots,v_5$ be the first five points and $o$ the sixth. Suppose each pair of the five can be isolated from the remaining three and $o$. On this finite set a small translation of the boundary makes both sides strict. Consider a dependence
+\[
+     \sum_i w_i(v_i-o)=0,\qquad \sum_i w_i\ge0 .
+\]
+It cannot have exactly two positive coefficients or one positive coefficient and a zero. Indeed isolate the positive labels, supplementing a singleton by a zero label. For an affine form $f$ positive on this pair and negative elsewhere, $\sum_i w_i f(v_i)>0$ contradicts $\sum_i w_i f(v_i)=f(o)\sum_i w_i\le0$.
+
+Take a nonzero dependence with $\sum_i w_i=0$, using the four rows of the augmented coordinate matrix. Choose its sign to give at most two positive entries. It must have one positive entry $w_p$ and all other entries strictly negative. Now replace the fourth row by the indicator of $p$. The resulting nonzero relation $u$ has $u_p=0$, and we can arrange $\sum_i u_i\ge0$. Some entry is positive. Set
+\[
+              t=\min_{u_i>0}\frac{-w_i}{u_i}.
+\]
+The relation $w+tu$ now has the same positive entry at $p$, no other positive entries and at least one zero. This proves the obstruction in all dimensions of the affine span.
+
+\lead{A finite estimate}
+On $s\ge6$ generic points with $h$ hull vertices there are at most $3s-6$ two-sets. At most $3h-6$ come from hull edges. Any other two-set must contain a hull vertex, since one point ranks first. For an interior label $b$ use a tetrahedron of hull vertices containing it and any sixth point $c$. Write $b_i,c_i$ for their barycentric coordinates. A partner of $b$ must be among these four vertices since the complement of an isolating halfspace is convex. Some $c_i>b_i>0$. With $t=\min_{c_i>0} b_i/c_i$ we have $0<t<1$ and $b=t c+\sum_i(b_i-tc_i)v_i$. This convex combination omits at least one of the four vertices, excluding that vertex as well. This proves the estimate. In particular all $\binom92$ pairs cannot be isolated on nine sites, so one pair has depth at least $3/9$.
+
+\lead{A density estimate}
+On $N$ labels suppose every pair has a chosen containing cap with at most $j$ sites, where $10j<N$. Make a triple good when for each pair in the triple the third site lies outside the chosen cap. At most $\binom N2(j-2)$ triples are lost. The resulting three-uniform hypergraph contains no complete five-set. On such a five-set every chosen pair cap excludes the other three sites. Their ten caps cover all five and have union of size at most $10j<N$, leaving a sixth point outside all ten, which was just excluded.
+
+Baber~\cite[Theorem~2.4.2]{Baber11} proves that the Tur\'an density of $K_5^{(3)}$ is at most $0.76954$. With $\operatorname{ex}(N,K_5^{(3)})$ denoting the maximum number of edges without a complete five-set, we obtain
+\[
+       1-\frac{3(j-2)}{N-2}
+       \ \le\ \frac{\operatorname{ex}(N,K_5^{(3)})}{\binom N3}.
+\]
+For $j\le\beta N$ with any fixed $\beta<3841/50000$ the left side has lower limit at least $1-3\beta>0.76954$ while $10\beta<1$. This is impossible for arbitrarily large $N$.
+
+\lead{Weights and navigation}
+There is a direct weighted proof using the same obstruction. Suppose each distinct pair admits a closed cap of mass at most $\beta<3841/50000$. Fix one cap for each unordered pair. For two copies of the same point use a cap for that point and any other support point. Draw $N$ independent labels with replacement. Mark a triple good by the same rule as above. For each pair of positions, conditioning on the pair leaves probability at most $\beta$ that the third position spoils the triple. Thus the expected good fraction is at least $1-3\beta$. A complete five-set would leave an original support point outside all ten chosen caps, since $10\beta<1$. The six-label obstruction applies even if the sixth point was never drawn. Consequently the expected fraction is at most $\operatorname{ex}(N,K_5^{(3)})/\binom N3$, again impossible. Finiteness lets us choose a common $\beta$ whenever all depths are strictly below the claimed bound. A singleton support has depth one with the pair repeated.
+
+Normalize the optimal fractional cover to a probability distribution. The guaranteed pair misses some open test because $K=3$. Its closed complement has mass at least the segment depth, whereas the test has mass at least $1/W$. Thus $1/W\le1-3841/50000$, giving the stated bound. For six specified labels of weight at least $W/9$ each, take a pair among them which no halfspace can isolate on the six. The complement of a test missed by this pair contains a third such label, so $W\ge 1+3W/9$. This last conclusion uses no density theorem.
+\end{proof}
+Neither the plane through a pair nor the full line spanned by it is required to lie on the boundary of the missed test. The estimate leaves the value of the supremum at $K=3$ open and makes no improvement to the other $K$ in Theorem~\ref{thm:records}.
+\sources{The \recent{a4-segment-depth-small-caps}{finite two-set bound}, the \recent{a4-segment-depth-good-triples}{good-triple construction} and the external density theorem~\cite{Baber11}.}

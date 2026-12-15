@@ -1,0 +1,66 @@
+\lead{The smaller subsets in all three cases}\label{sec:equality-caps}
+We still assume $h=52$. The common ceilings on sizes ten through sixteen obtained so far are $26,29,33,37,42,48,52$. The next reduction improves the first entry.
+
+\begin{lemma}\label{lem:extenders}
+Fix four sites $B$ in any finite sample in $\R^3$. Say that $x$ outside $B$ extends $B$ if all six triples joining $x$ to two sites of $B$ are exact. There are at most two extenders. At most one can have a missing pair to $B$.
+\end{lemma}
+\begin{proof}
+Use the perturbation in the proof of \eqref{eq:pair-link}, preserving also the finitely many transverse piercings from Lemma~\ref{lem:pair-completions}. On six sites the mod-two links of complementary triangle boundaries sum to one. Indeed in the reference projection distinguish the triangle containing the first vertex, and count its overcrossings. Each crossing contributes twice or zero if the vertex participates, once otherwise, giving $\binom54=5$ modulo two. Each crossing switch changes two terms.
+
+For extenders $x,y$ on $B$ the six terms separating $x$ and $y$ vanish by disjoint trace separation. For each $b\in B$ count intersections of the edges of $bxy$ with the opposite triangular face $B\setminus\{b\}$. Summing, the contributions of $xy$ give the parity of crossing the tetrahedron boundary. Consequently
+\[
+   s(x)+s(y)=1\pmod 2,\quad
+   s(x)=\mathbf1_{\{x\in\operatorname{conv}B\}}
+          +\sum_{b\in B}\mathbf1_{\{bx\text{ pierces the face opposite }b\}} .
+\]
+At most two bits can be pairwise different. If $bx$ is missing, the three other sites of $B$ complete it. Its piercing gives $x$ one negative barycentric coordinate at $b$ and three positive ones, so $s(x)=1$.
+\end{proof}
+
+\lead{Nine vertices}
+On seven vertices the six-set bound gives at most fifteen edges by averaging. On eight it gives at most twenty by averaging again. A ten-set with 26 edges has minimum degree at least two. Indeed some exterior vertex has three contacts since at least fifteen contacts are needed and each row has at most three. Exchanging for a vertex of degree at most one increases the edge count even if it costs one contact. The ordered enumeration at degree sum 52 gives nine cores, all of minimum degree at least four.
+
+If nine sites span $t\ge23$ edges, adding one site therefore gives at most 25. Thus $52\le t+7(25-t)+15$, forcing $t=23$, two contacts per row and fifteen exterior edges. The nine-set has minimum degree at least three. The same enumeration gives one core, a complete bipartite graph on four and five vertices with two disjoint extra edges in the first part and one in the second. The exterior seven-set is unique up to isomorphism by the same local enumeration. Each row meets each part once, since two neighbors in the first part would have six common neighbors and two in the second would have five with two edges. Try the twenty choices on each row, minimizing the list of masks under the 96 core automorphisms by fixing earlier masks successively. The 176 labels give eleven classes, all rejected by closure. Hence $e_9\le22$.
+
+\lead{Excluding a complete bipartite subgraph}
+A $K_{5,5}$ is impossible, since each exterior vertex sees at most one site on each side, giving at most $26+12+11=49$ edges. Consider a $K_{4,5}$ on $A,B$. Let $S,T$ be edge counts within the two parts. They are matchings with $S\le2,T\le1,S+T\le2$. An exterior row has $a\le1$ and $b\le4$ neighbors in $A,B$ respectively. Call it heavy if $b\ge2$. Two such neighbors have five common neighbors including this row, so $a+S\le1$. The row extends $A$ by the common-neighbor test. Thus there are at most two heavy rows, at most one with $a=1$. For $S=1$ the internal edge is already completed by the other two sites, leaving at most one heavy row. For $S=2$ there are none.
+
+Without heavy rows the total is at most $22+14+15=51$. At $S=1$ the excess over fourteen contacts is at most two. At $S=0$ it is at most three, since two heavy rows cannot share two neighbors in $B$, hence their $b$ values sum to at most six. For exterior edge count $D'$ this leaves just
+\[
+         (S,T,D')=(1,1,14),(1,1,15),(1,0,15),
+                    (0,1,14),(0,1,15),(0,0,15).
+\]
+Generate the seven-site graphs at these densities by degree order and adjacency order within ties. Try each choice of one through $2-S$ heavy vertices first, testing the contact conditions and prefix guards. With $r$ rows left allow $2r$ contacts plus two for each remaining heavy row and the one possible heavy contact into $A$ if still available. Minimize under the core automorphisms. Of $17\,059$ labels in $1485$ classes none pass closure.
+
+\sources{The \recent{c5-four-site-extenders}{four-site parity argument}, \recent{c5-h52-nine-site-cap22}{nine-site bound} and \recent{c5-h52-no-k45}{bipartite exclusion}.}
+
+\lead{Ten vertices}
+Excluding $K_{4,5}$ and applying closure and linking on the induced prefix leaves four of the nine ten-cores, each of degrees $6,6,5,\ldots,5$. Enumerate all graphs on the six remaining vertices with eight through eleven edges, in nonincreasing degree order minimizing adjacency masks within ties. Try all vectors in $\{0,1,2,3\}^6$ of numbers of contacts, keeping a maximum in each orbit of the graph automorphism group. On every exterior subset add its edges and its contact sum to 26 and enforce the stated ceilings, with equality for all six. This leaves 42 profiles.
+
+Assign actual contact masks for each of the four cores. Keep a lexicographically largest mask list under core automorphisms and permutations of exterior twins with equal contact counts. For core permutations use those fixing the earlier masks, and store interchangeable rows in nonincreasing order. Check row and pair compatibility in advance, the local and five-set conditions on prefixes, and all new subset ceilings. In the last row of the following table apply completion closure already on induced prefixes of sizes fourteen and fifteen. Here $j$ counts rows of size three and $D'$ counts exterior edges.
+\[
+\begin{array}{lrrrrr}
+\toprule
+ &\text{Profiles}&\text{Labels}&\text{Classes}&\text{Closure}&\text{Linking}\\\midrule
+ j\ge5&14&174\,268&103\,429&2416&1\\
+ j\le4,\ D'=11&7&45\,719&43\,730&0&0\\
+ j\le4,\ D'=10&21&2284&1695&1695&1\\\bottomrule
+\end{array}
+\]
+For $j\le4$ at least ten exterior edges are necessary. The first survivor has no viable triple on five-set mask $21768$ under the joint cell and linking test. The last survivor fails the mandatory cell test. Hence $e_{10}\le25$ in all cases. A 29-edge eleven-set has minimum degree at least four, and in a 33-edge twelve-set degree-four vertices are independent by deleting an adjacent pair.
+
+\sources{The \recent{c5-h52-ten-core-min5}{ten-cores}, \recent{c5-h52-nested-chain}{exterior profiles} and the three searches with \recent{c5-h52-ten-core-heavy}{many three-contact rows}, \recent{c5-h52-ten-core-exterior10}{eleven exterior edges} and \recent{c5-h52-ten-site-cap25}{ten exterior edges}.}
+
+\lead{Eight vertices}
+For the following independent check keep even the earlier ceiling $e_{10}\le26$. At twenty edges on one side of an eight by eight split, the other side supplies at most two contacts per vertex. It has sixteen through twenty edges and minimum degree at least two since the full minimum is at least four. Generate opposite graphs with this minimum, giving $179,39,9,2,1$ graphs respectively. Match rows with the required contact sum, checking full degree at least four, at least ten edges incident to every pair, induced bounds, compatibility and symmetries on both halves. The 255 cases give 7370 labels and 7348 classes, fifteen passing closure and eleven passing linking.
+
+To reject the eleven, track completion sets on missing pairs, starting with the common-neighbor rule. Enforce the size, triangle, injectivity and reciprocal conditions of Lemma~\ref{lem:pair-completions}. Ignore five-sets with a $G$-triangle and those already covered. For each other five-set list all connected triples, each uniquely given by a missing pair and a completion. Discard choices immediately violating the conditions. An empty list rejects the graph, and a singleton forces a choice. After propagation branch on every entry of a shortest unresolved list. All eleven trees reject, using at most 351 recursive calls per tree and depth at most fourteen.
+
+There are just two nineteen-edge cores, in adjacency masks starting with bit zero,
+\[
+ (94,93,171,167,227,220,51,60),\qquad
+ (62,61,203,199,227,211,60,60).
+\]
+In the first, each of the parts $0157,2346$ induces two matching edges, and just one cross edge is absent. If an exterior vertex meets two in one part, these two share three or more opposite neighbors including an edge. That edge must have the exterior vertex as a completion. Yet the other two opposite vertices already complete it and are joined in $H$, contradicting reciprocity. In the second core the parts $0167,2345$ have one edge and a perfect matching respectively with all cross edges present. A row cannot meet two in the first part by the five-common-neighbor bound. Meeting two in the second part forces completion of the first part's edge, already completed by two vertices. Thus in either case at most one row can have three contacts, and no row has more by $e_9\le22$.
+
+The opposite half has at least sixteen edges. With minimum degree at least two, the 3276 cases of opposite graph and degree vector give $21\,115$ labels and $20\,734$ classes, six after closure and one after linking. Completion branching rejects it in five calls. An exterior vertex of internal degree below two would have degree one, with exactly fifteen edges left on its deletion. Try all seven pendant attachments to the unique seven-site shape against each core. None of these fourteen cases yields a label. Thus $e_8\le18$.
+\sources{The \recent{c5-h52-eight-cap19}{twenty-edge search} and \recent{c5-h52-eight-cap18}{nineteen-edge search}.}

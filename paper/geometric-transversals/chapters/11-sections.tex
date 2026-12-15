@@ -1,0 +1,172 @@
+\ifproofdetails
+\phantomsection\lead{Spherical sections at a single threshold}\label{sec:spectral-charts}
+For $q=p\cdot p$ use
+\begin{equation}\label{eq:darboux}
+       x=x(p)=\frac{(2p,1-q)}{1+q}\in S^3,\qquad y=(x,1),\qquad
+       L=\operatorname{diag}(1,1,1,1,-1).
+\end{equation}
+Ball traces are affine signs on this sphere. Multiplying a quadratic in $x$ by $(1+q)^2$ gives the span of the fourteen independent polynomials
+\[
+            1,\quad p_i,\quad p_ip_j\ (i\le j),\quad p_iq,\quad q^2 .
+\]
+Indeed the homogeneous coordinates $(1,p,q)$ and $y$ differ by an invertible linear transformation and positive row scaling. The only quadratic relation is the cone equation $y^\top Ly=0$. We call these quadratic restrictions Darboux forms. A short algebraic number at height budget $B$ has bounded degree and an integer defining polynomial with $O(B)$ coefficient bits. All degree bounds in this section are absolute. The numbers need not belong to a common number field.
+
+\begin{lemma}\label{lem:short-section}
+Let $m\le\exp(O(B))$ labeled points on $S^3$, $B\ge1$, lie on one section $y^\top H y=0$ with $H$ real symmetric and $L^{-1}H$ of simple spectrum. Assume the entries of $H$ and the sites are short at budget $B$. For all affine signs at threshold $k$, $1\le k\le m$, the strong net cost is
+\[
+                         O((m/k)(1+\ln B)).
+\]
+The constant is uniform in the spectral gaps.
+\end{lemma}
+
+We give the reduction including the chart choices, since using arbitrary planar projections in Theorem~\ref{thm:one-projection} would leave the polynomial separation hypothesis unjustified. The \recent{c1-darboux-real-simple-spectrum}{real} and \recent{c1-darboux-complex}{conjugate} chamber arguments can be combined by normalizing five real projective marks.
+
+\lead{Rules for counting on charts}
+Bounded format below means a bounded number of real variables and polynomial tests of bounded degree with real parameters. Quantifier elimination and cell decomposition~\cite{BPR06} give uniform component and monotonicity bounds. Such families have bounded VC dimension, by linearizing the resulting polynomial tests and counting Boolean combinations. We also use the following height observation. A feasible fixed-dimensional system with any number of polynomial sign constraints of bounded degree and $O(B)$ coefficient bits admits a solution of individually bounded degrees and $O(B)$ logarithmic heights. In cylindrical decomposition, each projection step uses coefficients, derivatives and subresultant tests of bounded size on one or two current polynomials. Thus degrees stay bounded and bit heights stay $O(B)$ through the fixed number of variables. Lift by real roots, midpoints or unit shifts on sectors. The same estimates survive each step by fixed-degree elimination or number-field arithmetic. This also works with any number of independent local witness blocks of bounded size over the common variables. Eliminate each local block separately before sampling the common variables and lift them separately afterwards. A bounded number of operations on short data preserves the estimates, and nonzero differences then lie between $2^{-O(B)}$ and $2^{O(B)}$ in absolute value by the root bound. This controls the log spread of every chart below, including reciprocals and dyadic annulus normalizations.
+
+Assign labels to lists with total population $O(m)$. A sign may charge a bounded number of pieces, each inside its trace on its assigned list, covering all hits. It suffices to work at threshold $k/C$ on each list for sufficiently large fixed $C$. In addition to rectangles and intervals we allow two kinds of pieces.
+\begin{enumerate}
+\item At each common first coordinate the slice in the second coordinate is initial or empty. Terminal slices use a separate class. In first-coordinate order two such pieces have bounded exclusive alternation by elimination, since at each first coordinate their slices are nested. Use the marked packing and repair in Section~\ref{sec:one-projection} with one group and all members marked.
+\item After a fixed choice of axes and reflections the piece lies between a constant bottom $l$ and an increasing graph $f$ on $[u,v]$, with $f(u)=l$, $f(v)=w$. Boundary choices are allowed. Require bounded format and a constant $\eta>0$ such that on every subarc the first half of the horizontal span achieves at least $\eta$ of the height gain.
+\end{enumerate}
+For the second rule clip to the sampled coordinate hull. Remove bottom rectangles and split at the top or bottom crossings, with boundary slices separate. A span smaller than the least positive gap uses a single fiber. For sizes $[b,2b)$ first hit all rectangles with at least $b/4$ positions. At list population $m'$ this costs $O((m'/b)(1+\ln B))$ by~\cite{AES10}. The right half crossed with the bottom $\eta/2$ fraction is such an included rectangle if sufficiently populated, respecting the inherited endpoints. Of the remaining hits at least $3b/8$ are in the left half or at least $3b/8$ above that bottom fraction. In the former choose a most populated dyadic cell of length between $(v-u)/16$ and $(v-u)/8$ on the horizontal axis. In the latter use lengths between $\eta(w-l)/16$ and $\eta(w-l)/8$ on the vertical axis. Mark the indicated hits in this cell, numbering $\Omega(b)$, and group by actual cell, axis and scale. In a horizontal cell all marks are left of every right endpoint in the group, giving suffixes on this common side. In a vertical cell all marks are above every bottom, giving prefixes. Each label is available in $O(B)$ groups by the two spread bounds. Section~\ref{sec:one-projection} gives $O((m'/b) B^{O(1)})$ representatives using complete intersections and hits them and their neighbors for $O((m'/b)(1+\ln B))$. Sum doubling layers. These rules also allow exceptional lists indexed by all occupied annuli, provided only constantly many are charged per query and each label is assigned to constantly many.
+
+\lead{Spectral marks}
+For a simple spectrum the eigenvectors are orthogonal for the complex bilinear extension of $L$ and none is null since they span. A conjugate pair gives a real plane of signature $(1,1)$, so there is at most one such pair. In the real case normalize the eigenvectors to signs $\sigma_i$, one negative. In the conjugate case normalize to bilinear norm one by conjugate scalars, putting all $\sigma_i=1$, and send the nonreal eigenvalues to $\pm\mathrm i$ by a real affine change. Write $\lambda_i$ for the resulting nodes and $\xi_i$ for homogeneous coordinates. With
+\[
+ \sum_i\sigma_i\xi_i^2=\sum_i\sigma_i\lambda_i\xi_i^2=0,\qquad
+             Q(z)=\sum_i\sigma_i\xi_i^2\prod_{j\ne i}(z-\lambda_j)
+\]
+the real polynomial $Q$ has degree at most two. With five ordered real nodes the negative index $k$ is interior by the weighted mean identity. The leading coefficient $\sum_i\sigma_i\xi_i^2(\lambda_i-\lambda_k)^2$ is positive. The alternating signs at the nodes, with sign $k$ flipped, place its roots in the third and fourth gaps if $k=2$, the first and fourth if $k=3$, and the reflected gaps if $k=4$. Zero coordinates follow by approximation inside the simplex of normalized weights of mean $\lambda_k$, which contains a strictly positive vector. With three ordered real nodes the signs are weakly $+,-,+$. The polynomial cannot vanish identically by evaluation at all nodes. Concavity is impossible, so there is a root in each of the two gaps, counting multiplicity.
+
+Use angles $\alpha,\beta$ of the two real roots on the projective line, with direction $(\cos\alpha,\sin\alpha)$ representing $\tan\alpha$. After a common positive scaling of each lift and fixed sign choices, evaluation at the nodes gives the test basis
+\begin{equation}\label{eq:angle-marks}
+ \sqrt{|\sin(\alpha-\theta_j)\sin(\beta-\theta_j)|}
+ \quad\text{at every real node }\theta_j,
+\end{equation}
+supplemented in the conjugate case by $\cos((\alpha+\beta)/2),\sin((\alpha+\beta)/2)$. Indeed $\mathrm i-\tan\alpha=\mathrm i e^{\mathrm i\alpha}/\cos\alpha$. Use finitely many sign and angle branches. The roots occupy different gaps. When one root equals a node the remaining coordinate admits boundedly many intervals for each sign. All coordinates used for estimates are algebraic tangent or unit-direction coordinates.
+
+For five real marks we may apply a single real projective change to the roots and marks. Determinants of unit directions acquire factors separable in the two arguments, hence only the row scaling and fixed basis multipliers change in \eqref{eq:angle-marks}. Choose a determinant-one map minimizing $\prod_{j=1}^5\|M v_j\|$ for the original five unit directions. A minimum exists. As the larger singular value tends to infinity at least four projections on its input direction are bounded away from zero for this fixed configuration, and the last norm is at least the smaller singular value. Varying on the left by $\exp(tA)$ for symmetric trace-zero $A$ at the minimum shows that the normalized images $w_j$ satisfy
+\begin{equation}\label{eq:balanced-marks}
+                        \sum_j w_j w_j^\top=\tfrac52 I .
+\end{equation}
+Thus no sufficiently short projective arc contains three marks, since their squared projections on its midpoint would sum to more than $5/2$. The algebraic conditions of \eqref{eq:balanced-marks} together with the normalization admit short witnesses by the height observation. With a conjugate pair, keep the original three real marks. Although all three can approach each other, the short joining arc of two distinct gaps can contain only one or two. An additional nearby mark outside that joining arc will be handled separately.
+
+\lead{Boxes and the choice of an axial coordinate}
+On a common tangent chart with coordinates $l,r$, multiply by positive factors. The basis becomes the radicals $\sqrt{|(l-a_j)(r-a_j)|}$, with a constant for a mark at infinity and with real and imaginary parts of $\sqrt{(l-\mathrm i)(r-\mathrm i)}$ in the conjugate case. Centered rotations preserve the conjugate pair. Write $F$ for a linear combination. Direct differentiation gives
+\begin{equation}\label{eq:section-pde}
+                F_{lr}=(F_l-F_r)/(2(r-l)).
+\end{equation}
+Away from coincident angles, use finitely many separate tangent charts with poles outside their coordinate intervals. The radicals again separate into single-axis factors. In angle coordinates before multiplication the equation is
+$F_{\alpha\beta}=\tfrac12\cot(\beta-\alpha)(F_\alpha-F_\beta)-F/4$.
+Thus in separated charts, or in common charts scaled to bounded intervals with a fixed lower separation in scaled units, the mixed equation takes the form
+\[
+              F_{st}=aF_s+bF_t+cF
+\]
+with uniformly bounded coefficients and first derivatives. Cut into sufficiently small fixed boxes. Use closed sampled hulls away from nodal coordinate lines, which are handled separately. The constants below can be chosen in the order of the axial estimates, then the required small mixed error, then the box size.
+
+On every subrectangle let $M$ be the supremum of $|F|$. Integration by parts bounds the alternating corner sum by $\epsilon_1 M$ for arbitrarily small fixed $\epsilon_1$, since the bound is a constant times the sum of the side lengths times $M$. If for every $t$ the function $F_t(\cdot,t)$ vanishes somewhere, integrate from that zero in $s$, integrating $aF_s$ by parts. Then $\sup |F_t|\le C M+C|I_s|\sup|F_t|$, so $\sup |F_t|\le2CM$. If additionally every $s$ has a zero of $F$ in the rectangle, $M\le2C|I_t|M$, forcing $M=0$.
+
+Decompose actual vertical components of $\{F<0\}$ into intervals of $s$ on which the two endpoints are continuous and monotone or constant. Treat exceptional fibers separately. If both endpoints increase, three disjoint slices at $s_1<s_2<s_3$ would give a contradiction on the rectangle between the first upper and third lower heights over $[s_1,s_3]$. Every height there occurs on both true boundaries, where $F_t$ has opposite weak signs. Every vertical line meets one boundary and the rectangle contains a negative interior point of the middle slice. The case of two decreasing endpoints follows by reflection, and other patterns are nested. Hence the finite family of slices at sampled abscissas has two piercing heights by interval greediness. For each such height take the hull of the abscissas where it pierces, split above and below it and remove rectangles. After reflections this gives precisely the second kind of piece, pending the half-span estimate. Artificial edges use intervals.
+
+Along a monotone zero subarc, the two axial edges of its bounding rectangle from either common starting corner have oscillations comparable to $M$. Indeed $F$ differs by at most $\epsilon_1 M$ from the sum of the two edge functions, which vanish at the start. The zero arc makes their supremum norms differ by at most $\epsilon_1 M$, and their sum is at least $(1-\epsilon_1)M$. We show how to choose an axial coordinate so that from a fixed start, for increments of length $h$, the edge oscillation is comparable on boundedly many consecutive regimes to a maximum of terms $c_j h^{e_j}$ with $c_j\ge0$ fixed on a regime and positive exponents in a fixed finite set. It then retains a fixed fraction at half length and decays by a uniformly small factor at a sufficiently small fraction of the length. Both statements follow by multiplying the power bounds across the boundedly many joins using continuity. Applying retention horizontally and decay vertically gives the required half-span gain.
+
+For a compact jointly analytic family of finitely many basis functions on an axis, include constants. Linear combinations $f$ satisfy $|f^{(d+1)}|\le C\max_{0\le j\le d}|f^{(j)}|$ for some uniform $d,C$. Indeed in the Noetherian local ring of analytic germs including the parameters, the module generated by the successive derivative vectors stabilizes. Differentiate the resulting identities to a common order on a finite compact cover. The Noetherian property follows by Weierstrass division and induction on dimension. On a sufficiently short segment apply the bound to $f-f(0)$. Gronwall on its derivative vector and Taylor's theorem give a remainder at most $O(h)\max_{1\le j\le d}|f^{(j)}(0)|h^j/j!$. Interpolation of the Taylor polynomial gives the reverse norm bound. On segments of bounded length in the same compact analytic domain, the first short segment gives the lower estimate with a changed constant, and Gronwall gives the upper one.
+
+For a single-axis linear combination of the radicals, split by the nearest real projection $o$ of a finite node and by side, separating individual projection lines. Put $z=\sqrt{|s-o|}$. For each node $a$ compare $|a-o|$ with $z^2$. When their ratio lies in $[\epsilon,1/\epsilon]$ for at least one node, the axis has bounded ratio in $z$. Split into a fixed number of shorter segments on the scale of $|s-o|$ and use $s$ directly. The distance to every node is at least $|s-o|$, so after extracting scalar factors each radical is a branch of $\sqrt{1+c u}$ in the normalized displacement $u$ with $|cu|\le1/2$. The compact analytic argument applies. Otherwise, extracting scalar factors and absorbing phases, the edge has a constant and at most five terms of types
+\begin{equation}\label{eq:laurent-edge}
+      c_j z^m\sqrt{1-a_j/z^2},\qquad d_j z^n\sqrt{1-b_jz^2},
+      \qquad (m,n)=(1,0)\ \text{or}\ (0,-1)
+\end{equation}
+with both radical arguments within $\epsilon$ of one. The second exponent pair will be used on long strips below.
+
+For each list of powers $m-2j,n+2j$ retain the first five nonconstant Taylor terms after collecting like powers, writing $c_e$ for their coefficients. The lists have disjoint parity. At a fixed $z$, moments $\sum C_j\lambda_j^k$ for either list have $|\lambda_j|\le\epsilon$ and satisfy the recurrence with characteristic polynomial $\prod_j(X-\lambda_j)$ padded by zero roots to degree five. The sum of the absolute recurrence coefficients excluding the leading one is at most $B'=(1+\epsilon)^5-1$. The absolute tail after five successive moments from index zero, or one when omitting a constant, is at most $B'/(1-B')$ times the sum on those five. The first retained binomial coefficients of the radical are bounded away from zero. Thus the discarded terms apart from constants are at most $O(\epsilon)$ times the largest retained magnitude. On $[s,T]$ with $T\ge2s$ we obtain
+\begin{equation}\label{eq:axial-laurent}
+          \operatorname{osc} f\asymp
+                   \max_{e\ne0}|c_e|\max(s^e,T^e).
+\end{equation}
+Use finite-dimensional norm equivalence modulo constants on $[s,2s]$ or $[T/2,T]$ after scaling the winning endpoint to one, absorbing the tail. This bound is independent of gaps between the nodes.
+
+At each point of the zero arc choose $z$ when its edge has a largest retained magnitude there of positive exponent and $1/z$ otherwise, with fixed tie order. All coefficients vanishing would give a constant edge, excluded by the corner estimate. Split the arc at the boundedly many changes by semialgebraicity and remove rectangles at the cuts. On a positive-exponent portion over $[s,T]$, the edge through $s$ has positive powers at $T$ controlling \eqref{eq:axial-laurent}. Its oscillation on $[s,2s]$ is $O((s/T)M)$. The parallel edge through $T$ has oscillation there at most $O((s/T)M)+\epsilon_1 M$ by the mixed estimate. Thus on that edge also, negative powers at $s$ are negligible relative to $M$ when $T/s$ is sufficiently large and $\epsilon_1$ sufficiently small. From either start use the positive powers at $T$, with $T$ comparable to the increment length. Inverting the axis handles the negative choice. For bounded ratios scale the starting point to one and use the compact analytic estimate in the chosen coordinate, since the actual segments stay uniformly inside the radical domains. This proves the required positive-power estimates and uses only a fixed finite menu of coordinate lists.
+
+\lead{When the two roots approach one another}
+Take a sufficiently short joining arc, center a tangent coordinate at one of its intervening marks, and choose direction so that the roots are $-x,y$ with $x,y>0$ small. If a second mark intervenes place it at $-B_0$, $0<B_0<x$. This is possible by choosing the origin at the appropriate intervening mark. Put $R_0=\max(x,y)$ and fix a sufficiently large absolute $K$. Whenever a nonzero node distance belongs to $[R_0/K,KR_0]$, only constantly many dyadic $R_0$ annuli are possible for those fixed nodes. Scale both axes by the upper endpoint of each annulus and use the separated boxes since the scaled sum is at least $1/2$. Otherwise call a node near when its distance is below $R_0/K$ and far when above $KR_0$, including infinity. The complex nodes are far. All cutoffs and choices can be made with algebraic comparisons.
+
+\paragraph{A near node outside the joining arc.}
+One root is bounded in absolute value by the largest near distance $D$ and the other has absolute value $R_0$. After orientation write the coordinates as $l=Dw$, $|w|\le1$, and $r=t^2=R_0>KD$. At fixed near and far assignments the restrictions needed on $t$ are interval conditions. Retain just their assigned labels in each list, extending to sampled rectangular hulls split at nodes. For $G=F/t$, \eqref{eq:section-pde} gives
+\[
+ G_{wt}=\frac{Dw}{t(t^2-Dw)}G_w
+       -\frac{D}{2(t^2-Dw)}G_t-\frac{D}{2t(t^2-Dw)}G .
+\]
+Writing the three coefficients as $a,b,c$, we have $|a|,|a_w|,|b_t|,|c|=O(D/t^3)$ and $|b|=O(D/t^2)$. Integrating by parts gives corner error $O(M/K)$ on every subrectangle because $\int_{\sqrt{KD}}^\infty D t^{-3}\,dt=1/(2K)$. If $G_t$ has a zero at each $t$ then integration from that zero gives $\sup_w|G_t|=O(MD/t^3)$, absorbing the $b$ term. A zero in each vertical fiber would force $M=O(M/K)$ as above. Use the ordinary radical analysis on $w$ and \eqref{eq:laurent-edge} with $(0,-1)$ on $t$. Indeed near nodes contribute multiples of $\sqrt{1-a_j/t^2}$ and far ones of $t^{-1}\sqrt{1-t^2/a_j}$. This handles the whole strip with no per-query cost for its length.
+
+\paragraph{Radial comparisons.}
+In the remaining regions each near node intervenes between the two roots. We use the following rule. Suppose after positive scaling the test has blocks of distinct radial orders with sizes $c_j r^j$, $c_j\ge0$. Their normalized angular functions on a fixed compact interval are small $C^1$ perturbations of compact families with no simultaneous zero of value and derivative. If one size exceeds all others by a sufficiently large fixed factor, each negative angular slice on fixed short sectors is initial, terminal, empty or full. Indeed a zero forces a derivative of fixed sign on the sector by uniform continuity for the limiting family and smallness of the errors. Use the first counting rule, separating the two orientations. All radii failing dominance fall in constantly many dyadic annuli per query by pairwise comparison of powers. Use scaled separated boxes there. Decisions on the dominant part are semialgebraic comparisons of the powers, so they cause bounded alternation even when many annuli exist. A test with all coefficients zero contributes no strict negative sets.
+
+\paragraph{One intervening mark.}
+Divide $x,y$ by the least absolute distance of a far node to get $X,Y$ with $\max(X,Y)<1/K$. There is a finite far distance since nodes are distinct. Besides $\sqrt{XY}$ the four terms are
+$\phi_h=\sqrt{(1+hX)(1-hY)}$ up to constant factors with $|h|\le1$, using $h=0$ for infinity. Take successive divided differences in $h$ of orders zero through three. With $D=X-Y$, $W=X+Y$, the expansion is
+\[
+                  1+hD/2-h^2W^2/8+h^3DW^2/16+O(W^4).
+\]
+After a difference of order $j$, the leading coefficient is that of $h^j$ with error $O(W^{j+1})$, also after one angular derivative in $X=r^2\cos^2\theta,Y=r^2\sin^2\theta$. Indeed the divided difference of $h^k$ is a complete homogeneous polynomial bounded by $\binom kj$ on the unit disk. This handles confluent limits and conjugate nodes. Taking real parts gives functions in the real span, independent by leading terms together with $\sqrt{XY}$. The orders are $0,2,4,6$ with normalized templates constant, a unit frequency-two sinusoid, constant and $\cos(2\theta)$. The radial rule applies. On an exceptional annulus scale $X,Y$ by its squared upper radius for separated boxes.
+
+\paragraph{Two intervening marks.}
+Use the same scaling and let $\delta^2$ be the scaled distance to the second mark. Put
+\[
+ U=\sqrt X+\sqrt{X-\delta^2},\qquad V=\sqrt Y+\sqrt{Y+\delta^2},
+       \qquad w=\delta^4/(UV)^2.
+\]
+The exact identities are
+\begin{align*}
+ 4(X-Y)&=(U^2-V^2)(1-w)+4\delta^2,&
+ 4(X+Y)&=(U^2+V^2)(1+w),\\
+ 2\big(\sqrt{XY}+\sqrt{(X-\delta^2)(Y+\delta^2)}\big)&=UV(1-w),\\
+ 2\big(\sqrt{(X-\delta^2)(Y+\delta^2)}-\sqrt{XY}\big)&=\delta^2(U/V-V/U).
+\end{align*}
+Write $r=\max(U,V)$ and $z=\min(U,V)$, absorbing the sign of their exchange into coefficients. We have $\delta\le z\le r$, $r^2\asymp\max(X,Y)$ and $r/\delta$ large. Use the three far divided differences of orders $0,1,2$ and subtract the constant multiple $4\delta^2$ of the normalized first term from the normalized linear one. The resulting far terms are
+\[
+ 1+O(r^2),\quad (r^2-z^2)(1-w)+O(r^4),\quad
+ (r^2+z^2)^2(1+w)^2(1+O(r^2)).
+\]
+Errors obey the same bounds after $r\partial_r,z\partial_z$ by the convergent expansions and the inverse substitutions $2\sqrt X=U+\delta^2/U$, $2\sqrt Y=V-\delta^2/V$. For $u=z/r\in[\nu,1]$, $\nu>0$ fixed small, the order $0,2,4$ templates are
+\[
+       a+d(1/u-u),\qquad b(1-u^2)+cu,\qquad e(1+u^2)^2 .
+\]
+With normalized coefficients they have no common zero with their own derivatives. The errors are small in $C^1$ since $w=(\delta/r)^4/u^2$. Apply the radial rule. Annuli in $r$ again scale the original pair $X,Y$ to separated boxes.
+
+For $z/r\le\nu$ divide by $r$. Each of the five terms has leading form
+\[
+                         a/r,\quad br,\quad er^3,\quad cz,\quad d/z
+\]
+with relative error and both logarithmic derivatives at most $10^{-3}$, by $w\le (z/r)^2$ and the preceding estimates, taking $\nu$ small and $K$ large. Require a leading radial size $M$ at least $1000$ times the other two and, for $cd\ne0$, outside $[\sqrt{|cd|}/100,100\sqrt{|cd|}]$. Again failures cost constantly many annuli. Put $P$ equal to the signed radial winner with exponent $j$, allowing zero if all radial terms vanish. For the divided test $H$ and $S=|c|z+|d|/z$,
+\[
+  H=P+cz+d/z+E_0,\quad rH_r=jP+E_1,\quad zH_z=cz-d/z+E_2,\qquad
+  |E_i|\le(M+S)/100 .
+\]
+When $cd\le0$ each zero has the same transverse crossing orientation unless both coefficients vanish, which gives constant sign at that radius. When $cd>0$ a zero forces opposite signs for $P$ and $c$, $99/101\le S/M\le101/99$, and $M>100\sqrt{cd}$. Every zero on either side of $z_0=\sqrt{|d/c|}$ has the orientation of the larger angular term. If $z_0$ is outside the domain there is at most one crossing. For $c,d<0$ the sign at $z_0$ when crossings exist is positive, giving only an initial and a terminal negative piece. Charge these globally in the common domain $[\delta,\nu r]$.
+
+The remaining interior negative interval has $c,d>0$, $P<0$. Split at $z_0$. Use $Y'=z$ above and $Y'=1/z$ below, starting at a constant height, with respective coefficients $\kappa=c,d$. At a crossing $\kappa Y'\asymp M$, $Y'H_{Y'}\asymp M$ and $|rH_r+jM|<0.04M$. In $X'=r$ for $j>0$ and $X'=1/r$ for $j<0$ the boundary is increasing with derivative comparable to a constant times $(X')^{|j|-1}$. Integration gives half-span retention. The domain limit is linear in $r$ or constant. Split at graph switches and cutoffs, bounded in number by elimination, treating limit lines separately. The first and second counting rules now apply. All coordinates used for the lists are fixed independently of the test, drawn from a bounded menu or a bounded overlap of scaled boxes. Their log spreads are $O(B)$ by the height observation. This proves Lemma~\ref{lem:short-section}.
+
+\sources{For the signed exponent comparison see \recent{c1-darboux-complex}{the two radial modes}. The strip argument and positive coordinates are developed in \recent{c1-principal-curvature-missing-scale}{the mixed equation approach} and \recent{c1-uniform-one-sheet-hyperboloids}{the two inner radicals}.}
+\else
+\phantomsection\lead{Precision beyond the cylinder}\label{sec:spectral-charts}\label{sec:darboux}
+The equation $2p_3=p_2^2$ removes one column of the quadratic evaluation matrix on the sphere. This explains which part of the preceding argument persists on other surfaces. For $q=p\cdot p$ use
+\begin{equation}\label{eq:darboux}
+       x=x(p)=\frac{(2p,1-q)}{1+q}\in S^3,\qquad y=(x,1),\qquad
+       L=\operatorname{diag}(1,1,1,1,-1).
+\end{equation}
+Ball traces are affine signs on this sphere. Multiplying a quadratic in $x$ by $(1+q)^2$ gives the span of the fourteen independent polynomials
+\[
+            1,\quad p_i,\quad p_ip_j\ (i\le j),\quad p_iq,\quad q^2 .
+\]
+Indeed the homogeneous coordinates $(1,p,q)$ and $y$ differ by an invertible linear transformation and positive row scaling. The only quadratic relation is the cone equation $y^\top Ly=0$. We call these quadratic restrictions Darboux forms.
+
+Take $N$ labels on $S^3$, allowing the missing pole of \eqref{eq:darboux}. A $\gamma$-separated trace is a negative set of $a\cdot x+d$ with $\|a\|\le1$ and $|a\cdot x+d|\ge\gamma$ on every label, $0<\gamma\le1$. Scores can differ from trace to trace. Write $\tau$ for the hitting cost at threshold $N/R$ among these traces. For a form $F$ normalized by $\sup_{S^3}|F|=1$ put
+\[
+ \delta_F=\max_i|F(x_i)|,\qquad
+ \mu(F)=\min_{\|u\|=1,\ t\in\mathbb R}
+                    \|F-t(1-u\cdot x)^2\|_{\infty,S^3}.
+\]
+The minimum exists since the approximants have norm $4|t|$. In the estimates below the numbers of variables and the degrees of the polynomial tests are bounded. Quantifier elimination and cell decomposition~\cite{BPR06} give uniform bounds on the numbers of components and monotone pieces.
+\fi

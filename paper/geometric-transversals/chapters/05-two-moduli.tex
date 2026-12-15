@@ -1,0 +1,108 @@
+\ifproofdetails
+\phantomsection\lead{Two regularity constraints at once}\label{sec:two-moduli}
+
+Only the behavior of the moduli near zero matters. In particular $\omega(t)\gtrsim t$ and $\omega(Ct)\le\max(1,C)\omega(t)$ locally.
+\else
+\lead{Simultaneous restrictions}
+\fi
+\begin{theorem}\label{thm:two-moduli}
+Fix an integer $m\ge3$ and moduli $\omega,\Omega$. Consider fixed pairs of compact regular parametrized plane arcs $\Gamma$ of class $C^{m,\omega}$ and laws $g\in C^{1,\Omega}$ on compact parameter intervals, with axes $e^{g(s)\pm s}$. Restrict the point side to $\Gamma$ and allow all translates. In either orientation every pair in the indicated class admits linear strong nets if and only if
+\begin{equation}\label{eq:two-moduli}
+        m\ge d,\qquad \Omega(t^{m-d}\omega(t))=O(t^p)
+                         \quad(t\downarrow0),
+\end{equation}
+where
+\[
+  (d,p)=\begin{cases}
+       (4,2)&\text{without additional restrictions},\\
+       (3,1)&\text{for nowhere axis-tangent arcs},\\
+       (3,1)&\text{for }\sup|g'|<3.
+        \end{cases}
+\]
+The upper constants are uniform for fixed compact intervals, bounded norms, positive speed floor and fixed positive margins in any additional restriction. When \eqref{eq:two-moduli} fails, one fixed pair realizes all finite strict cubic subgraph tables, with both worst orders of Theorem~\ref{thm:convex-carriers} in every sufficiently small pair of initial neighborhoods. For $p=1$ the example satisfies both additional restrictions.
+\end{theorem}
+\ifproofdetails
+\lead{A cost for three crossings}
+Centers reaching the arc lie in a compact box. Work in product neighborhoods of the arc parameter, the shape parameter and the two center coordinates. Off contact the sign is constant locally. At a transverse contact the sign changes at most once locally. At tangency, after a common exchange and reflections of axes, work on a small interval $I$ with upper ellipse graphs $f$ and an arc graph $h$ above the lower branches. Graph reparametrization preserves the modulus by the chain and inverse derivative formulas, since denominators stay bounded away from zero and the parameter changes are Lipschitz. If $f''\ne h''$ at the base contact, Rolle's theorem gives at most two residual zeros locally. Otherwise $h$ is strictly concave near the contact. Split it at its possible horizontal tangent. The chord comparison of Theorem~\ref{thm:convex-carriers} excludes five alternating private marks on either piece.
+
+Use the notation of \hyperref[sec:shape-geometry]{the three-intersection argument}. If $A'=0$ at the base contact then $B'\ne0$. Nearby secants with $A_E\ne A_F$ have arbitrarily large absolute slope as the patch shrinks, contrary to \eqref{eq:secant-weight} for three crossings. Else set
+\[
+               U=-B'/A',\qquad T=\sqrt{\max(0,U)} .
+\]
+Here $A'$ stays away from zero. The Cauchy mean value theorem and the modulus of $g'$ give
+\begin{equation}\label{eq:shape-modulus}
+           |S-U_E|+|S-U_F|\le C\Omega(\Delta),
+            \qquad \Delta=|A_E-A_F|.
+\end{equation}
+When $U$ differs from the squared contact slope at the base, \eqref{eq:secant-weight} again excludes three crossings on a small enough patch. In particular when $|g'|<3$ a horizontal contact has $U>0$. Thus for $p=1$ we can assume slopes are bounded away from zero whenever three crossings occur. In either case we have $\Delta\le C|D^{(d)}(x)|$ throughout the chart by \eqref{eq:shape-detection}.
+
+Cut each graph at the horizontal tangent and at slopes $\pm T$, assigning ties consistently. Suppose private marks $E,F,E,F$ at $x_1<x_2<x_3<x_4$ use the same named piece on their respective graphs, given by left or right and $|v|\le T$ or $|v|>T$. For any crossings $z_1,z_2,z_3$ in the three gaps we claim
+\begin{equation}\label{eq:long-chord}
+                         (z_3-z_1)^p\le C\Omega(\Delta).
+\end{equation}
+Reflect horizontally and exchange labels if needed to take right pieces. All $-m_{ij}$ are positive by evaluating on $E$ after $x_1$. For outer pieces all exceed $T_E$, and $-m_{13}$ exceeds $T_E$ by at least $\kappa(z_3-z_1)/2$, integrating $-f_E''\ge\kappa>0$. For inner pieces evaluate on $F$ before $x_4$. All are below $T_F$ and the long chord is below it by at least the same amount. The differences of the squared slopes from the relevant $T^2$ all have one sign. The long chord alone in \eqref{eq:secant-weight} pays a constant times the square of the span, or the span itself away from zero slope. Clipping negative $U$ to zero only decreases its distance to $S\ge0$. Apply \eqref{eq:shape-modulus}.
+
+\lead{Two lengths at one contact}
+Give each label $H$ the anchors $l_H,r_H$ of \hyperref[sec:shape-count]{the local counting argument}. Refine the four pieces by first and last fractions $\theta$ of the marked span and middle bins of relative width at most $\theta/2$, with $0<\theta<1/4$. A zero span cannot occur twice in an alternation. In the first bin retain a true mark $x$ only if $[l_H,x]$ contains $m+1$ distinct zeros of $f_H-h$. In the last bin scan from $r_H$ instead. Keep all middle marks. In either scan the initial region with at most $m$ zeros is an interval with at most $2m+1$ intervals of true membership, counting isolated points. This remains valid for an infinite zero set.
+
+There is no same-color private $E,F,E,F$ among retained marks. For middle bins this follows from \eqref{eq:shape-anchor} as before. In the first bin the scans for $x_1,x_2$ lie in $J=[l_E,x_3]$ of length at most $\theta d_E$, where $d_E=r_E-l_E$. In contrast, choose crossings as in \eqref{eq:shape-anchor} so that $z_3-z_1\ge(1-\theta)d_E$. Each residual has a zero of every derivative through $m$ in $J$ by repeated Rolle. The $m$th derivative has modulus $O(\omega)$, including the smooth ellipse term. Integrating down to order $d$ and subtracting cancels the carrier, giving
+\[
+  \Delta\le C|J|^{m-d}\omega(|J|),\qquad
+  (1-\theta)^p d_E^p\le C'\,|J|^p\le C'\theta^p d_E^p
+\]
+by \eqref{eq:long-chord}, concavity and \eqref{eq:two-moduli}. The constants are independent of $\theta$. Choose $\theta$ small enough for a contradiction. Reverse the order and exchange labels for the last bin. This use of two lengths includes the bounded-ratio endpoint of \eqref{eq:two-moduli}.
+
+For primal packing, before taking representatives hit every interval containing at least $k/(100(m+1))$ sites with $O_m(n/k)$ evenly spaced sites. Each unhit representative loses fewer than $k/4$ members to the scans since each removed interval is short. For the dual count take the singleton word \emph{after} independent sampling and recompute anchors there. Discard letters occurring once. On each deleted true interval of $H$ every singleton is $H$, so deletion costs only $O(m)$ transitions per retained label, regardless of how many witnesses disappear. \hyperref[sec:shape-count]{the local counting argument} applies in both cases. Patches excluding three crossings need a single color without deletion.
+
+Refine the finite product cover into boxes. Choose one parameter per site even for a nonembedded arc. In either orientation a heavy trace has at least its relative mass in some input part. Unite the nets over the finitely many boxes and the boundary conventions. For the uniform assertion, norm bounds with the given moduli and closed margins give compact closure in $C^m\times C^1$ by Arzelà--Ascoli. The local strict inequalities and graph bounds persist on neighborhoods of limiting pairs with the original modulus budgets. A finite subcover in this enlarged product suffices.
+
+\lead{One pair containing all strict cubic tables}
+Suppose first $m\ge d$ and \eqref{eq:two-moduli} fails. Along a sequence $t\downarrow0$ put
+\[
+    W=t^{m-d}\omega(t),\qquad M=\Omega(W)/t^p\longrightarrow\infty,
+                     \qquad \rho=W/\sqrt M .
+\]
+Then $\rho\to0$ and
+\begin{equation}\label{eq:moduli-small}
+      \frac{\rho t^{d-m}}{\omega(t)}\to0,\qquad
+      \frac{t^p}{\Omega(\rho)}\to0 .
+\end{equation}
+The second ratio is at most $1/\sqrt M$ by concavity. For $m<d$ necessarily $m=3,d=4,p=2$. Take $\rho=t$ and use that both moduli dominate a positive multiple of $t$.
+
+In a strict table $y_i<P_j(x_i)$ with $P_j(x)=a_jx^3+b_jx^2+c_jx+d_j$, arrange distinct $x_i\in(1,2)$ and distinct negative $a_j$ by rescaling, strict perturbation and adding the same cubic on both sides. Start with $h_0(x)=\sqrt{1-x^2}$ and use
+\[
+\begin{array}{c|ccc}
+       & x_0 & g_0(s)& z_j\\ \hline
+ p=1   & 1/\sqrt2 & (3/2)\ln\cosh(2s)&-a_j/4\\
+ p=2   & 0        & -3s               &-a_j/2 .
+\end{array}
+\]
+Put $X=x_0+t$, $\ell=\eta t$ with $\eta\le1/10$ small and fixed for the table, $H=\rho t^{p-1}$ and $s_j=\rho z_j$. Prescribe data at abscissas $X+\ell x_i$ with heights $h_0(X+\ell x_i)+H\ell^3 y_i$. At $X$ prescribe the height, slope $V$ and second derivative $K$ of graph $j$ by adding $H\ell^3 d_j,H\ell^2c_j,2H\ell b_j$ to the corresponding circle data. The required scale follows exactly from \eqref{eq:ellipse-derivatives},
+\[
+        g_j=-3s_j-\tfrac32\ln\left(\frac{(-K)^{2/3}}{1+e^{4s_j}V^2}\right).
+\]
+Translation fixes the height and slope. Before perturbing $V,K$ the scale correction from $g_0(s_j)$ is $O(s_j)$ times the change in squared reference slope from the endpoint, hence $O(\rho t^p)$. Indeed the derivative of the log ratio in the squared slope is $O(s_j)$. For the reference slope $V_0=h_0'(X)$ the third derivative increment is
+\[
+       3V_0(1+V_0^2)^2\frac{e^{4s_j}-1}{1+e^{4s_j}V_0^2},
+\]
+equal to $-24s_j+o(s_j)$ or $-12ts_j+o(ts_j)$ respectively. Perturbing the jets changes both estimates by $O(H\ell)$. Thus $g_j-g_0(s_j)=O(\rho t^p)$ and $f_j'''(X)-h_0'''(X)=6Ha_j+o(H)$. All actual parameters differ from the circle's by $O(\rho)$, so the fourth derivative \emph{difference} is $O(\rho)$ on the window. Taylor's formula gives
+\[
+ \frac{f_j(X+\ell x)-h_0(X+\ell x)}{H\ell^3}
+                  =P_j(x)+o(1)+O(\eta t^{2-p})\qquad(1\le x\le2).
+\]
+The last constant is independent of $\eta$. First choose $\eta$ small compared with the finite sign margin, then $t$ small. The lower branches stay below all tests.
+
+Interpolate the prescribed data and scales by disjoint smooth bumps of widths comparable, for this table, to $t$ and $\rho$ respectively. The $C^{j,\omega}$ norm of a bump of amplitude $B$ and width $w\le1$ is $O(|B|/(w^j\omega(w)))$, using the derivative increment factor $\min(1,|x-y|/w)$ and concavity. Since $d=p+2$, the two added norms are bounded by constants times the ratios in \eqref{eq:moduli-small}. Enumerate the countably many finite Boolean tables with strict cubic representations, repeating each infinitely often. At step $i$ take $t$ small enough to avoid all earlier supports, approach both endpoints and make the added norms at most $\delta 2^{-i}$. The series converge in the stated classes and preserve all strict tests. For small $\delta$ the carrier stays strictly concave and regular. For $p=1$ it stays nonaxial and $\sup|g'|$ can be arbitrarily small on a short fixed interval. Chapter~\ref{ch:cubic} and Theorem~\ref{thm:convex-carriers} finish the proof.
+
+\begin{corollary}\label{cor:moduli-powers}
+For $\omega(t)=t^a,\Omega(t)=t^\beta$ with $0<a,\beta\le1$ the test is $\beta(m+a-d)\ge p$. For $0<a,\beta<1$ multiply the two moduli by $\ln(e/t)^b,\ln(e/t)^c$ respectively. At power equality the test becomes $\beta b+c\le0$. For $C^m$ arcs and $C^{1,\beta}$ laws the test is $\beta(m-d)\ge p$.
+\end{corollary}
+\begin{proof}
+Substitute in \eqref{eq:two-moduli}. At power equality the inner log is comparable to $\ln(e/t)$. The indicated functions are increasing and concave near zero by differentiation. For the integer version use $C^m\subset C^{m-1,1}$ on the sufficient side, where $m-1\ge d$. On the other side take a sufficiently small positive $a$. For $\beta=1$ the same summable bump bounds give even a $C^2$ law in the example.
+\end{proof}
+In particular two fixed smooth objects together give linear nets. A smooth carrier with free scales and a smooth shape law with free sites can each have the full bounded-bucket orders.
+\sources{The \recent{c4-joint-smoothness}{two contact charts} and the \recent{c4-joint-moduli}{modulus criterion with guarded zero scans}.}
+\else
+For the upper bound an alternating pair on a short contact chart forces two lengths. A span $D$ between the outer crossings satisfies $D^p\lesssim\Omega(|\Delta A|)$ by the long chord in the secant formula. On a much shorter terminal interval of length $h$ containing $m+1$ contact zeros per graph, Rolle's theorem gives $|\Delta A|\lesssim h^{m-d}\omega(h)$. The test forces $D=O(h)$, excluding the alternation once the terminal fraction is small. The initial pieces before $m+1$ zeros have bounded interval complexity. In the opposite direction choose a sequence with $\rho t^{d-m}/\omega(t)\to0$ and $t^p/\Omega(\rho)\to0$. On windows of widths $t$ and $\rho$ the perturbations fitting a finite table have amplitudes $O(\rho t^d)$ and $O(\rho t^p)$ respectively, so their normalized costs can be made summable. For powers $\omega(t)=t^a$, $\Omega(t)=t^\beta$ the criterion is $\beta(m+a-d)\ge p$.
+\sources{The \derivation{05-two-moduli}{two-length argument and matching interpolation}.}
+\fi

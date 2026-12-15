@@ -9,7 +9,7 @@
 
 Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
-[解决了哪些问题](geometric-transversals/resolutions.tex) · [主文件](geometric-transversals/geometric-transversals.tex) · [复编](geometric-transversals/README.md) · [纯文本摘要](geometric-transversals/abstract.txt) · [逐章形式化](../lean/analysis/checks/Transversals.md)
+[解决了哪些问题](geometric-transversals/resolutions.tex) · [主文件](geometric-transversals/geometric-transversals.tex) · [展开原位推导](geometric-transversals/geometric-transversals-expanded.tex) · [复编](geometric-transversals/README.md) · [固定版本证据包与复算](../docs/proof-sources.md) · [纯文本摘要](geometric-transversals/abstract.txt) · [逐章形式化](../lean/analysis/checks/Transversals.md)
 
 第 1–6 章讨论强网、包络与穿刺。第 7–12 章区分有限实例、单门槛极值、共同样本与坐标精度。第 13–14 章研究空球和刻面。第 15–19 章回到导航覆盖、松弛和预算判定。附录 A 给出独立的奇偶模型，附录 B–D 依次列出复算、形式声明及原始推导。
 

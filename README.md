@@ -6,18 +6,18 @@
 
 从向量检索出发，给定一个点集，最少需要多少条边，才能从任意起点沿距离严格下降的路径到达每个目标？固定起点后，每条备选边都能覆盖一组目标。怎样命中这些集合，连接了严格导航、几何横截与组合优化。
 
-[英文总稿 *Geometric Transversals across Scales*](paper/geometric-transversals/) 用 19 章和四个附录展开这些问题。[论文目录](paper/README.md) 单列五条分篇路线。需要复用一条结论时，请从下表进入，先核对样本、阈值与量词，再查看对应证明。
+[英文总稿 *Geometric Transversals across Scales*](paper/geometric-transversals/) 用 19 章和四个附录展开这些问题。[论文目录](paper/README.md) 单列五条分篇路线。[完整推导入口](paper/geometric-transversals/geometric-transversals-expanded.tex)可在同一章节内展开长证明。[复算说明](docs/proof-sources.md)列出从原始记录到结论的核验步骤。
 
 ## 从数学问题开始
 
 | 研究问题 | 当前可以直接使用的结论 | 适用范围与来源 |
 |---|---|---|
 | 三维球的强网需要多大？ | 最坏阶为 Θ(R ln R)，等半径仍可达到该阶 | [阶、系数和样本的区别](docs/results.md#r01) · [第 1–3 章](paper/geometric-transversals/chapters/01-grid.tex) |
-| 固定椭圆形状后有什么变化？ | 单一轴比时原始强网线性。预先固定的正宽有界区间引入逆 Ackermann 因子 | [原始、对偶和弱网](docs/results.md#r05p) · [矩形刺穿](docs/results.md#r06) |
-| 给定样本大小与整数门槛时呢？ | 固定门槛可估计遗漏数。三点球迹在 11 至 15 点有精确等式 | [有限见证](docs/results.md#r07) · [笔记 43 的两个实例](docs/results.md#x43) · [首项与曲线](docs/results.md#r09) |
-| 同一个样本能覆盖全部门槛吗？ | 四维单位球有固定点列。自由三维球目前只有部分门槛范围的结果 | [第 10–12 章](docs/results.md#r10) · [未决部分](notes/132_research_frontiers.md#c1) |
+| 固定椭圆形状后有什么变化？ | 原始与对偶网有轴比种数、跨度和中心线数的联合紧阶。预先指定形状表时另有精确结果 | [联合定理](docs/results.md#r05j) · [两类列表](docs/results.md#r05l) · [矩形刺穿](docs/results.md#r06) |
+| 给定样本大小与整数门槛时呢？ | 三点球迹在 11 至 15 点有精确等式。若 16 点需要选 12 点，则至少 68 对本身是球迹 | [有限见证](docs/results.md#r07) · [16 点必要条件](docs/results.md#r07h) · [首项与曲线](docs/results.md#r09) |
+| 同一个样本能覆盖全部门槛吗？ | 四维单位球有固定点列。三维可在对数幂窗口内承受任意删点，门槛按保留比例折算。对偶矩形任意整数窗口的样本套数紧阶已定 | [三维连续块](docs/results.md#r10q) · [矩形紧阶](docs/results.md#r12r) · [未决部分](notes/132_research_frontiers.md#c1) |
 | 需要多少顶点才能命中所有刻面？ | 内接单纯四维多胞体可要求选取几乎全部顶点。无单纯形刻面另有高维构造 | [维数与速率](docs/results.md#r13) |
-| 导航 LP 的损失有多大？ | 欧氏三维单源间隙已知在 [33/14, 4.88] 内。增长维数下有首项公式 | [三个模型](docs/results.md#r16) · [三维上下界](docs/results.md#r17l) |
+| 导航 LP 的损失有多大？ | 欧氏三维单源间隙已知在 [33/14, 4.88] 内。整数最优等于 3 时上界为 2.76954 | [三个模型](docs/results.md#r16) · [三维上下界](docs/results.md#r17l) · [线段深度](docs/results.md#r17k) |
 | 能精确判断边预算是否足够吗？ | 欧氏有向预算按维数为 [W\[1\] 困难](docs/results.md#r19p)，双曲三维[有向判定为 NP 完全](docs/results.md#r19h)。欧氏平面无向[近似比可逼近 68/43](docs/results.md#r19j)，精确归约仍缺统一装配 | [条件推论](docs/results.md#r19c) · [原始模型](docs/model.md) |
 | 松弛与奇偶判定能说明什么？ | 预算反驳和优化的层数不同。奇偶割与种植检测分别依赖明确的模型 | [第 18 章](docs/results.md#r18) · [附录 A](docs/results.md#ra1) · [一般复杂性目标](notes/132_research_frontiers.md#b1) |
 

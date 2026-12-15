@@ -1,0 +1,119 @@
+\ifproofdetails
+\lead{Reusing the same labels in independent orders}\label{sec:reuse}
+
+It is instructive to remove geometric dependence completely. Put $N=BK$. Take $d$ independent uniform permutations of the same $N$ labels. Let $A$ be the minimum cost of meeting every aligned block of $K$ in every order. Let $F$ be the minimum cost of meeting every union of at least $dK$ \emph{distinct} labels formed by at most one interval per order. The latter family allows every combination. The model does not assert that arbitrary independent orders admit a spatial realization.
+\else
+\lead{Reusing the same labels}
+It is instructive to remove geometric dependence completely. Put $N=BK$. Take $d$ independent uniform permutations of the same $N$ labels. Let $A$ be the minimum cost of meeting every aligned block of $K$ in every order. Let $F$ be the minimum cost of meeting every union of at least $dK$ \emph{distinct} labels formed by at most one interval per order. The latter family allows every combination. Spatial realizability is a separate question.
+\fi
+\begin{theorem}\label{thm:reuse}
+Suppose $d\to\infty$, $B\ge d^2$, $K\ge d^4$, and put $R=d/\ln K$. With probability tending to one both costs are of order $B(1+\ln^+R)$. If $R\to0$ both ratios to $B$ converge to one in probability. If $R\to\infty$ both ratios to $B\ln R$ converge to one in probability.
+
+For $R\to c\in(0,\infty)$, the two limits in probability of $A/B,F/B$ are $a(c),f(c)$ defined as follows. For $x>1$ and $t>1/x$ let
+\[
+\begin{split}
+ I_A(x)&=x-x\ln x+\sup_{z>0}\{x\ln z-\ln(e^z-1)\},\\
+ Z_t(s)&=\int_0^t e^{-sy}\,dy,\qquad
+ I_F(x,t)=x\left(1-\ln x-\inf_{s\in\R}\{s/x+\ln Z_t(s)\}\right).
+\end{split}
+\]
+For $c\le1$ take $a(c)=1$, and for $c>1$ take the unique $x>1$ with $I_A(x)/x=1/c$. For every $c>0$, $f(c)$ is the unique $x>1$ with $I_F(x,1)/x=1/c$.
+\end{theorem}
+\ifproofdetails
+\lead{Outside the transition}
+Suppose each order has at most $2B$ disjoint prescribed blocks of length at least $K/3$. For $p_j=2^{-j}$ let $l_j=\max(1,\floor{\ln K/(2\ln(3/p_j))})$. With high probability the unions of any $\ge p_jB$ chosen blocks in each of at most $l_j$ distinct orders have a common label, simultaneously through $j=\ceil{\log_2d}$ and for up to $d$ prescribed systems. Indeed for independent uniform subsets of fractions $f_i$ the empty-intersection probability is at most $(1-\prod f_i)^N$. Conditional on an intersection of size $m$, the generating function after one further intersection at $0\le z\le1$ is at most $(1-f+fz)^m$. This follows by averaging unequal entries in the elementary symmetric mean of a list of ones and $z$'s. Iterate and put $z=0$. When $l_j>1$ the failure bound is at most $\exp(-B\sqrt K)$ per choice, sufficient against $d\ceil{\log_2 d}2^{(2B+1)d}$ choices. When $l_j=1$ the claim is automatic.
+
+Reduce the unhit block counts per order from $B$ to $\floor{p_jB}$ in successive phases. Group orders by decreasing positive excess into batches of $l_j$. In a batch, one common label reduces every still positive excess. The sum of the batch maxima is at most the largest excess plus the sum of excesses divided by $l_j$, by charging each later maximum to the preceding batch. Pay the final remaining blocks individually. Telescoping the drops and using $1/l_j=O((j+1)/\ln K)$ gives $B+O(BR)+dB2^{-J}$ through $J$ phases. Starting from $2B$ costs another $O(B(1+R))$. For intervals use grid starts at spacing $h=\floor{K/2}$ and length $K-h$, omitting overrun and coloring cyclically by $\ceil{(K-h)/h}$ colors. Each color is disjoint. Every $K$-interval contains a grid block, and every required union contains a $K$-interval. This proves the bounded-$R$ upper estimate.
+
+If $R\to0$, set $\epsilon=e^{-1/\sqrt R}$ and take disjoint blocks of length $w=\floor{\epsilon K}$ with starts $1,1+K-w,\dots$ while they fit. Every $K$-interval contains one, and there are $M=(1+o(1))B$ per order. In the preceding argument replace $B$ by $M$ in the targets and $3/p_j$ by $2/(\epsilon p_j)$ in the choice of $l_j$. The same empty-intersection bound holds. With $J=\ceil{2\log_2 d}$ the cost is at most $M+O(MR(1+1/\sqrt R))+dM2^{-J}$. This covers both families. Deterministically $A\ge B$. If $m<(N-dK-K)/(K+1)$ labels are chosen, in each successive order distribute at least $N-m-dK$ fresh unselected labels among at most $m+1$ gaps and take a gap prefix with $K$ new labels. This proves $F\ge(1-o(1))B$.
+
+For $T=\ln R$ large use $\delta=1/\sqrt T$, $h=\floor{\delta K}$ and the same grid with at most $3\sqrt T$ colors. An initial uniform sample of $\ceil{B(T+5\sqrt T)}$ labels misses a block with probability at most $e^{-T-3\sqrt T}$. In each order and color at most $Bq$ blocks remain with high probability, where $q=e^{-T-2\sqrt T}$. Indeed for $t=\ceil{Bq}$ specified blocks the miss probability is at most $e^{-t(T+3\sqrt T)}$, against at most $(2eB/t)^t$ choices, and $Bq\ge d^{1-o(1)}$. Use the phases beginning just below $q$ and ending at $J=\ceil{\log_2 d}$, or buy directly if already below $2^{-J}$. The extra cost per color is
+\[
+      O\bigl(Bq(1+R(1+\ln(1/q)))+dB\min(q,2^{-J})\bigr)=O(B).
+\]
+This gives the upper constant one.
+
+For the reverse bound take $m=\floor{B(T-6\sqrt T)}$ and $U=\ceil{(1+\delta)K}$. In each order fix $\floor{N/U}\ge B/2$ disjoint $U$-blocks. A fixed $m$-set hits all these in one order with probability at most $2\exp(-(B/2)e^{-T+3\sqrt T})$. Indeed first take independent positions of probability $s=(m+2\sqrt m)/N$. Their number is at least $m$ with probability at least half by Chebyshev, and each block is empty with probability $(1-s)^U\ge\exp(-Us/(1-s))\ge e^{-T+3\sqrt T}$. The argument also applies to the aligned $K$-blocks. No proposal covers all blocks in $\ceil{\delta d/4}$ orders with high probability. The log price $O(BT\ln K)+d\ln2$ is dominated by a constant times $\delta B\ln K\, e^{3\sqrt T}$. Uniformly over choices of at most one $U$-block per order, the probability of $t=\ceil{\delta dK/4}$ or more repeated occurrences is at most
+\[
+             (B+1)^d (4ed^2U/(Bt))^t=o(1).
+\]
+This follows by exposing the blocks successively, since the conditional repeat probability is at most $4d/B$. Hence the unhit blocks together contain at least $(1-\delta/4)dU-\delta dK/4\ge dK$ distinct labels. This proves the large-$R$ conclusion and the order estimates with absolute constants.
+
+\lead{Necessary entropy at a finite limit}
+The positive saddle in $I_A$ is given by $z/(1-e^{-z})=x$. The left side increases strictly from one to infinity, and $I_A$ decreases from one to zero with derivative $\ln(z/x)$. Changing variables to $u=xy$ shows $I_F(x,t)/x$ is one minus the maximum entropy of a density on $[0,xt]$ of mean one. Relative entropy against the normalized exponential tilt proves the assertion, since its mean decreases continuously from $xt$ to zero with derivative minus the variance. The rate is continuous and strictly decreasing in $xt$ by uniqueness and full support. It tends to zero at infinity as the tilt parameter tends to one, and diverges at one since the entropy of $xt-u$ is at most $1+\ln(xt-1)$. This proves uniqueness in the theorem.
+
+Fix $m=\floor{xB}$, $x>1$. There are $\exp((x/c+o(1))Bd)$ proposals. With replacement the probability of hitting all aligned blocks in one order is
+\[
+         m!B^{-m}[z^m](e^z-1)^B\le e^{-B I_A(x)+o(B)}
+\]
+by Stirling and the positive saddle. Conditioning away collisions costs $\exp(O(B/K))$. Independence gives the required lower bound for $A$.
+
+For $F$ the $m+1$ gaps form a uniform weak composition of $BK-m$. At fixed real $s$ the count with all gaps at most $tK$ is bounded by
+\[
+       e^{s(BK-m)/K}\left(\sum_{0\le j\le tK} e^{-sj/K}\right)^{m+1}.
+\]
+Divide by $\binom{BK}m$. The log probability is at most $B[s+x\ln Z_t(s)-x(1-\ln x)]+o(B)$, uniformly for a fixed finite grid of positive $t$. Here $\ln K=O(d)=o(B)$. Truncate each maximum gap divided by $K$ at a fixed integer $V>2$, then round up to a positive grid of mesh at most $\delta$ ending at $V$. If the truncated mean is at most $1+\delta$, the rounded mean is at most $1+2\delta$. Use the same minimizing $s$ at $1+2\delta$ for all entries, and use probability one at $V$. This last replacement costs $O(B)$ per such entry uniformly in $V$ since $Z_V(s)\ge Z_1(s)$, and at most $(1+2\delta)/V$ of the entries have this value. Concavity and monotonicity of $\ln Z_t(s)$ in $t$, and the $\exp(O_{\delta,V}(d))$ profiles, give an upper bound
+\[
+        \exp\{Bd[-I_F(x,1+2\delta)+O(1/V)+o(1)]\}.
+\]
+Uniformly over intervals of length at most $VK$ in the $d$ orders, the chance of $\ceil{\delta dK/2}$ or more repeats is at most $(BK+1)^{2d}(C_{\delta,V}d/B)^{\ceil{\delta dK/2}}=o(1)$ by the same exposure argument. A larger truncated mean therefore yields a missed heavy union. When $I_F(x,1)>x/c$ take $\delta$ small and then $V$ large, and sum over proposals. This proves the lower bound.
+
+\lead{A local sufficient condition}
+Fix positive integers $L,M,n$, $x=n/L>1$. Divide each order into $H=\floor{B/L}$ complete blocks of $LK$ positions, each subdivided into $J=LM$ bins of almost equal size. Let $Q$ be a probability on vectors of $J$ counts of total $n$ and put
+\[
+        D=D_{\rm KL}\bigl(Q\ \Vert\ \operatorname{Poisson}(n/J)^{\otimes J}\bigr).
+\]
+If $D/n<1/c$, with probability tending to one we may choose at most $(x+o(1))B$ labels so that each complete block in every order has bin counts dominating some vector in $\supp Q$. We prove this assertion for arbitrary $B\ge d^2$.
+
+First generate $U=\floor{HLK/2}$ independent labels with $d$ independent coordinates uniform on the $HJ$ bins. For a particular $m=nH$ selected labels in one order, instead generate independent $Q$ vectors in the $H$ blocks and assign the $m$ names uniformly to the resulting slots. Write $W$ for the density relative to the independent bin choices, $W_r$ for the marginal density on any specified $r$ labels. For $p=r/m$ let $Q_p$ retain the slots independently with probability $p$, and $P_p$ be the product of Poisson laws of means $pn/J$. At observed counts $v_h$ in each block the exact expression is
+\[
+ W_r=\frac{\Pr(\operatorname{Poisson}(r)=r)}
+              {\Pr(\operatorname{Bin}(m,p)=r)}
+           \prod_{h=1}^H \frac{Q_p(v_h)}{P_p(v_h)}.
+\]
+Indeed conditioning on total $r$ gives the two marginal count laws, and the names are uniform in both. This prefactor is at most one. For $0<r<m$ condition independent Poisson counts of means $r,m-r$ on sum $m$ and use that the mass of a Poisson integer mean at that mean decreases with the mean. Endpoints follow directly. By exchangeability the successive conditional entropies of the labels decrease, and uniform cross entropy is additive. Thus under the new law
+\[
+                \mathbb E\ln W_r\le(r/m)\mathbb E\ln W\le rD/n.
+\]
+
+For clarity, if $b(v)=\mathbb E_Q\prod_j\binom{X_j}{v_j}$, the random part of $\ln W_r$ is a sum of $g(v)=\ln(b(v)\prod_j v_j!)$ over blocks. On its finite support $g$ is bounded and $g(0)=0$. The other terms besides the log prefactor are $(m-r)\ln(1-p)+r-r\ln(n/J)$, with $0\ln0=0$. Thus $\ln W_r\le C r$ even for small $r$. To generate the marginal, expose $r$ slots without replacement, then expose the independent count vectors in the at most $r$ touched blocks, assigning bins to slots in canonical order. Two possible next slots couple by transposing the remaining choices, changing at most two bounded summands for fixed counts. Exposing one vector also changes a bounded summand. The bounded-increment exponential estimate therefore gives, over $d$ orders, an upper tail $\exp(-\Omega_\epsilon(rd))$ at excess $\epsilon rd$.
+
+Truncate the product density to require $\sum_{\rm orders}\ln W_r\le rd(D/n+\epsilon)$ on \emph{every} named subset of size $r\ge m/d^5$. Its retained probability under the new law is $1-o(1)$ since $\binom mr\le(ed^5)^r$ there. Average this truncated density over all $m$-subsets of the $U$ labels to obtain $Y$ of expectation $1-o(1)$. For two proposals overlapping in $r$ labels, condition on the common coordinates. The two private parts are independent and each conditional mean is bounded by the common marginal density, subject to the truncation when applicable. The expected product is bounded by the corresponding supremum since the untruncated marginal integrates to one. For $r\ge m/d^5$ the overlap probability is at most
+\[
+             \binom mr(m/U)^r\le\exp(-r\ln K+O(r\ln d)).
+\]
+Taking $D/n+\epsilon<1/c$ gives total contribution $o(1)$. The other overlaps contribute at most $\exp(O(B/d^4))$ by the bound $Cr$ per order. Thus a successful proposal exists with probability at least $(1-o(1))\exp(-O(B/d^4))$ by Cauchy--Schwarz. For $B\le d^3$ every positive overlap was already in the first case, giving probability $1-o(1)$.
+
+For $B>d^3$ use Talagrand's convex distance inequality~\cite[Theorem~4.1.1 and Lemma~4.1.2]{Talagrand94}, with one whole label as one independent variable. If $\mathcal E$ is the success event and $\mathcal D$ consists of configurations at label Hamming distance greater than $\rho B/d$ from it, every configuration in $\mathcal E$ has convex distance at least $\rho B/(d\sqrt m)$ from $\mathcal D$. Give equal weight to its $m$ certificate names. Fewer mismatches on these names alone would allow a repair by copying them. Hence
+\[
+           \Pr(\mathcal D)\Pr(\mathcal E)
+             \le \exp(-\rho^2 B^2/(4d^2m)).
+\]
+This tends to zero fast enough to give $\Pr(\mathcal D)=o(1)$ for each fixed $\rho>0$. In both regimes $o(B/d)$ label changes suffice in probability. These changes lose at most $o(B)$ bin incidences in total.
+
+Finally sample independent target counts in each order from the exact multivariate hypergeometric law for the first $U$ names among the $BK$ positions, including the incomplete tail as one extra bin. In each regular bin retain a uniform subset of its independent names up to the target and shuffle all excess names uniformly into deficits. Randomize within bins and fill other positions uniformly with the remaining names. Conditional exchangeability gives independent uniform orders. The independent mean per regular bin is $\mu=U/(HJ)=\Theta(K)$ and the relative difference of the two means is $O(1/B+1/K)$. Call a bin bad if either count differs from its own mean by more than $d^{-3}\mu$. Binomial and hypergeometric tails give expected total bad bins $O(dB\exp(-\Omega(K/d^6)))=o(B)$ in this finite-$c$ regime. For each bad bin buy at most $n$ real names. Choose the nearby certificate before uniform retention. Each of its original good-bin incidences has conditional loss probability $O(d^{-3}+1/B+1/K)$, hence the expected number lost is $o(B)$. Buy a real name per deficit, possible since bin sizes diverge. This proves the sufficient condition.
+
+\lead{Choosing the local distributions}
+For aligned blocks take rational $x>1$ with $I_A(x)<x/c$, $M=1$ and large fixed $L$ through multiples of the denominator. Use independent Poisson$(x)$ counts conditioned on positivity and total $n=xL$. The conditioning probability is
+\[
+        e^{-xL}(e^z-1)^L (x/z)^n
+        \Pr\left(\sum_{i=1}^L X_i=n\right),
+\]
+where $X_i$ are independent positive Poisson variables of parameter $z$ at the saddle. The last factor is $e^{-o(L)}$. Indeed with probability bounded below the total is within $O(\sqrt L)$ of its mean and there are linearly many ones and twos. Change $O(\sqrt L)$ of these to reach the mean exactly. The multiplicity and probability ratios cost at most $\exp(O(\sqrt L\ln L))$. Thus $D/L\to I_A(x)$.
+
+For intervals choose rational $x$ with $I_F(x,1)<x/c$ and $t<1$ close enough to retain slack with $xt>1$. Condition $n$ independent continuous positions on $[0,L]$ on all spacings being at most $t$ and both endpoint gaps at most $t/2$. Use the counts in $J=LM$ equal bins for fixed $M$ satisfying $t+2/M<1$. After rescaling by $K$, arbitrary positions in those bins give gaps below $K$ for large $K$, including across seams by the endpoint condition.
+
+The conditioning costs at most $L(I_F(x,t)+o(1))$ in negative log probability. To see this, the $n+1$ spacings are uniform on the simplex of sum $L$. Instead take independent variables with density $e^{-s_\alpha y}/Z_t(s_\alpha)$ on $[0,t]$ of mean $1/x+\alpha<t$. With probability bounded below both endpoints meet their restrictions and the total differs from its expectation by at most $\alpha(n+1)/2$. This region has volume at least
+\[
+    c_\alpha Z_t(s_\alpha)^{n+1}
+          \exp\{(n+1)(s_\alpha(1/x+\alpha)-|s_\alpha|\alpha/2)\}.
+\]
+Each total in this region exceeds $L$. By scaling down, the admissible fraction at that total is no greater than at $L$. Thus the volume is at most the desired probability times $((n+1)(1/x+3\alpha/2))^{n+1}/(n+1)!$. Apply Stirling and then let $\alpha\downarrow0$. The unconditioned bin law equals independent Poisson counts conditioned on total $n$, at an additional entropy cost $O(\ln n)$. Projection to counts cannot increase relative entropy. Hence $D/L\le I_F(x,t)+o(1)$.
+
+In either application take $L$ sufficiently large and fixed before the limit in $d$. The incomplete tail costs $O(dL)=o(B)$ by meeting aligned blocks, or buying both ends and keeping gaps below $K$. Let rational $x$ approach the respective boundary from above. This proves Theorem~\ref{thm:reuse}.
+\hfill$\square$
+\sources{The \recent{c1-random-reuse-matching}{independent order model}, \recent{c1-random-reuse-transition}{transition bounds} and \recent{c1-reuse-critical}{entropy calculation and second moment}.}
+\else
+The aligned rate follows from the surjection count $m!B^{-m}[z^m](e^z-1)^B$ for $m=\floor{xB}$ independent purchases before conditioning away collisions. For intervals use the uniform composition of unmarked gaps and an exponential tilt on $[0,t]$. At a finite positive limit $c$ the logarithm of the number of proposals is $(x/c+o(1))Bd$, explaining both thresholds. For sufficiency group $L$ consecutive blocks, prescribe a distribution on bin counts and compare it with independent Poisson counts. An entropy cost below $1/c$ per selected label permits simultaneous realization up to $o(B)$ repairs, by a second moment estimate on overlapping selections and, for $B>d^3$, Talagrand's convex distance inequality~\cite{Talagrand94} applied to whole labels. Positive Poisson counts conditioned on their sum realize the aligned rate. Bounded spacings with shorter endpoint gaps realize the interval rate. Outside this regime intersect the unions of remaining blocks in batches of orders, or sample globally and pay individually for the gaps left over.
+\sources{The \derivation{10-reuse}{entropy comparison, overlap estimate and transfer to uniform orders}.}
+\fi

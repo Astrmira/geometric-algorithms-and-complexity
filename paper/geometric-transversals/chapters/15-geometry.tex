@@ -15,7 +15,7 @@ Denote by $\OPT_0(V)$ the minimum size of $S \subseteq V$ covering all $t \in V$
 \]
 and analogously $g_1(\Hy^d)$ in $d$-dimensional hyperbolic space $\Hy^d$ with source $s = (1,0,\dots,0)$.
 \end{definition}
-\section{Universal Euclidean Finiteness via Kissing Numbers}
+\section{A finite Euclidean bound from kissing numbers}
 
 \begin{theorem}[Kissing-Number Finiteness Law]\label{thm:kissing}
 For every fixed dimension $d \ge 1$ and every finite $V \subset \R^d \setminus \{0\}$,
@@ -33,7 +33,7 @@ Construct $S = \{v_1,\dots,v_t\} \subseteq V$ greedily by repeatedly picking a r
 Thus the unit vectors $v_i / \|v_i\| \in \Sph^{d-1}$ have pairwise angular separation at least $60^\circ$, so $t \le \tau(d)$. Since $V \neq \emptyset$ implies $\LP_0(V) \ge 1$, we obtain $\OPT_0(V)/\LP_0(V) \le \OPT_0(V) \le \tau(d)$. In $d=2$, equality $t=6$ forces all adjacent angles to equal $60^\circ$ and hence $\|v_1\| = \dots = \|v_6\|$.
 \end{proof}
 
-\section{Exact Constant on the Unit Circle: $g_1(\Sph^1) = 4/3$}
+\section{The exact gap on the unit circle}
 
 \begin{theorem}[Exact Single-Circle Constant]\label{thm:s1}
 For finite point sets $V \subset \Sph^1$ (radial aspect ratio $\rho = 1$),
@@ -62,7 +62,7 @@ Consequently:
 \end{itemize}
 \end{proof}
 
-\section{Discontinuous Phase Transition at $\rho = 1^+$ and Exact Constant $g_1(\R^2) = 2$}
+\section{A discontinuity at unit scale in the Euclidean plane}
 
 \begin{theorem}[Thin-Annulus Hyperbola Family Breaking $\SA_1$, $\SA_2$, and $\SDP_1$]\label{thm:hyperbola-2d}
 For every $\rho > 1$ and every integer $m \ge 2$, there exists a rational $2m$-point set $\mathcal{H}_m \subset \Q^2 \setminus \{0\}$ with radial aspect ratio $\max_{v}\|v\| / \min_v \|v\| \le \rho$ satisfying
@@ -147,7 +147,7 @@ Double counting across $H_1, \dots, H_k$ (each $s \in S$ belongs to exactly $1$ 
 Applying this to $P = \{\tilde{u} : u \in \supp(x^*)\}$ with $\mathcal{H} = \{\tilde{H}^+(t) : t \in V\}$ yields $g_1(\R^2) \le 2$.
 \end{proof}
 
-\section{Hyperbolic Plane $\Hy^2$: Exact Polynomial-Time Solvability and $g_1(\Hy^2) = 2$}
+\section{Exact optimization and the gap in the hyperbolic plane}
 
 \begin{theorem}[$\Hy^2$ Directed Navigable Graphs $\in \mathsf{P}$ and Exact Gap $2$]\label{thm:h2}
 In the hyperbolic plane $\Hy^2 = \{(x_0,x_1,x_2) \in \R^{1,2} : x_0^2 - x_1^2 - x_2^2 = 1,\, x_0 > 0\}$ with $\cosh d_{\Hy^2}(x,y) = x_0 y_0 - x_1 y_1 - x_2 y_2$:
@@ -174,7 +174,7 @@ Thus Theorem~\ref{thm:r2-upper} (which holds for all $k \ge 1$) yields $g_1(\Hy^
 To attain local optimum $n$, start with $n$ distinct unit directions on the ideal circle. For one direction $p$ the left side of~\eqref{eq:hyp-quad} minus the right side, evaluated against a distinct direction $p'$, is $-\|p-p'\|^2<0$. Move the points slightly inward and perturb to rational coordinates. Only self-comparisons succeed.
 \end{proof}
 
-\section{Rational moment curves and $g_1(\R^{2r}) \ge r+1$}
+\section{Rational moment curves in even dimensions}
 
 \begin{theorem}[Linear-dimensional rational moment construction]\label{thm:moment}
 For every integer $r\ge1$ and every $m\ge 2r$, put $k=m-r+1$. There is a rational set $\mathcal H_{r,m}\subset \Q^{2r}\setminus\{0\}$ with all comparisons strict and
@@ -241,11 +241,11 @@ Put $L=k^2-k+1$, $\beta=(k-1)(m+1)-L=(k-1)r-1$ and $E=mk(2k-m-3)+3m+1$. All are 
 This proves the lower bound without identifying any two variables. For the upper bound keep the $m$ core variables and one top target active. Each demand has at least $k$ active variables and $m+1\le L$. Give the active variables marginal $k/L$, diagonal moment $k/L$ and off-diagonal moment $1/L$. These are the positive semidefinite moments of Theorem~\ref{thm:sa2-sdp1} with $v=m+1$. All lifted covering inequalities remain valid when a demand gains active variables. Padding the other rows and columns with zeros preserves feasibility and proves attainment. The gap bounds follow by sending $m$ to infinity.
 \end{proof}
 
-\section{Curvature-Induced Finite-to-Infinite Growth: Sharp Transition at $g_1(\Hy^4) = \infty$ and 3D-Ball $\varepsilon$-Nets}
+\section{Unbounded gaps in hyperbolic dimension four}
 
 In $\R^d$, Theorem~\ref{thm:kissing} caps $g_1(\R^d) \le \tau(d) < \infty$ in every fixed dimension. Negative curvature destroys this barrier.
 
-\section{Exact Square-Root-Free Rational Hyperbolic Predicate}
+\section{A rational hyperbolic test without square roots}
 
 Parameterize rational points on the Minkowski hyperboloid $\Hy^D = \{(v_0, \mathbf{v}) \in \R^{1,D} : v_0^2 - \|\mathbf{v}\|^2 = 1,\, v_0 > 0\}$ via rational Poincar\'e-ball coordinates $\mathbf{w} \in B^D \cap \Q^D$ ($\|\mathbf{w}\|^2 < 1$):
 \[
@@ -259,7 +259,7 @@ From source $s = (1, \mathbf{0})$, direct substitution simplifies the strict hyp
 \end{equation}
 After scaling a finite configuration by a common factor $\lambda$ and dividing by $\lambda^2$, the extra term on the right of \eqref{eq:hyp-quad} is $\lambda^2\|x\|^2\|y\|^2$. It preserves every failed Euclidean comparison, including equality. Take $\lambda$ small enough to keep all positive margins. This gives $g_1(\Hy^d)\ge g_1(\R^d)$ for every $d\ge1$. As $\|\mathbf{w}_y\| \to 1^-$ (approaching the ideal boundary $\Sph^{D-1}$), the greedy angular separation bound $\arccos\big(\frac{1}{1+\sqrt{1-r^2}}\big)$ collapses to $0^\circ$, removing the kissing-number ceiling.
 
-\section{Universal Hyperbolic Self-Induction Embedding Theorem}
+\section{Transferring a source cover to hyperbolic space}
 
 \begin{theorem}[Universal Hyperbolic Self-Induction Embedding]\label{thm:hyp-embed}
 Let $Y = \{y_1,\dots,y_N\} \subset \Q^d$ be distinct points and $\mathcal{H} = \{H_1,\dots,H_m\}$ be open halfspaces $H_i = \{y \in \R^d : \langle a_i, y \rangle > b_i\}$ avoiding the origin ($b_i > 0$ for all $i$) with no point on any boundary. Then there exists an exact rational point set $V = U \cup T \cup \{g\} \subset \Hy^{d+1} \cap \Q^{1,d+1}$ of size $m + N + 1$ such that:
@@ -327,7 +327,7 @@ $\mathcal{R}(4,3r-4,r)$ & $(3r-3)4^{3r-5}$ & gap $\ge r/2$ & --- & $\to \infty$ 
 \label{tab:h5}
 \end{table}
 
-\section{Sharp Critical Growth at $\Hy^4$ and 3D-Ball $\varepsilon$-Net Lower Bounds via the Rational Cantor--Clifford Torus}
+\section{The critical dimension and the rational Cantor--Clifford torus}
 
 Theorem~\ref{thm:hyperbolic-blowup} leaves only the critical dimension $d = 4$, where no spare dimension is available for a south-pole guard. Rewriting the exact Poincar\'e predicate~\eqref{eq:hyp-quad} in \emph{exterior dual coordinates} $\tilde{v} := \mathbf{w}_v / \|\mathbf{w}_v\|_2^2 \in \R^4 \setminus \overline{B^4}$ ($\|\tilde{v}\|_2 > 1$) yields the square-root-free identity
 \begin{equation}\label{eq:h4-ext-dual}

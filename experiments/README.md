@@ -2,7 +2,7 @@
 
 [结果表](../docs/results.md) · [核验步骤](../docs/verification.md) · [总稿原始复算清单](../paper/geometric-transversals/checks/replay.tsv) · [原始笔记](../notes/README.md)
 
-每个编号对应一个程序。E01–E31 按总稿清单的行号排列。额外复算中，N07 核对第 7 章的十点与十五点见证，N114 直接用附录 B 的数据复算第 17 章的两轮上界，N135 核对第 19 章的公式归约。下列链接打开工作区文件。需要逐字重放时使用归档中的同名文件，尤其留意 E04 的历史版本。
+每个编号对应一个程序。E01–E31 按总稿清单的行号排列。额外复算中，N07 核对第 7 章的十点与十五点见证，N114 直接用附录 B 的数据复算第 17 章的两轮上界，N135 核对第 19 章的公式归约。F 系列复核新增材料，见[推导与复算范围](../docs/proof-sources.md)。下列链接打开工作区文件。需要逐字重放时使用归档中的同名文件，尤其留意 E04 的历史版本。
 
 E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用性需读第 7 章。E19 核对含 380 个基础圆盘的早期版本。第 17 章把这些圆盘压到一个，须另查正文及形式声明。N43 的两个精确值不决定同样规模的最坏情形。
 
@@ -15,7 +15,7 @@ E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用
 | <a id="e05"></a>E05 | 交换路径及空位的严格符号 | [check_exchange_paths.py](../experiments/three_point_balls/check_exchange_paths.py) | [R10L](../docs/results.md#r10l) |
 | <a id="e06"></a>E06 | 前缀窗口、条件均值与成对命中 | [check_prefix_information.py](../experiments/three_point_balls/check_prefix_information.py) | [R12](../docs/results.md#r12) |
 | <a id="e07"></a>E07 | 数位路径、单调链与最长迹 | [digit_paths.py](../experiments/three_point_balls/digit_paths.py) | [R08](../docs/results.md#r08) |
-| <a id="e08"></a>E08 | 椭圆枢轴的根式界和成员检验 | [ellipse_pivots.py](../experiments/three_point_balls/ellipse_pivots.py) | [R12](../docs/results.md#r12) |
+| <a id="e08"></a>E08 | 椭圆枢轴的根式界和成员检验 | [ellipse_pivots.py](../experiments/three_point_balls/ellipse_pivots.py) | [R12](../docs/results.md#r12) · [R12R](../docs/results.md#r12r) |
 | <a id="e09"></a>E09 | 区间分块的稀疏状态和球面符号 | [interval_blocks.py](../experiments/three_point_balls/interval_blocks.py) | [R09](../docs/results.md#r09) |
 | <a id="e10"></a>E10 | 区间切换的子集与代价向量 | [interval_switches.py](../experiments/three_point_balls/interval_switches.py) | [R09](../docs/results.md#r09) |
 | <a id="e11"></a>E11 | 11 至 15 点的三点球迹下界证书 | [lower.py](../experiments/three_point_balls/lower.py) | [R07](../docs/results.md#r07) |
@@ -43,6 +43,14 @@ E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用
 | <a id="n114"></a>N114 | 直接读取附录 B 的两轮帐篷、斜坡和深度权重，对 K=6 至 12 复算全部 Bernstein 系数上界 | [verify_terminal.py](../paper/geometric-transversals/checks/verify_terminal.py) | [R17U](../docs/results.md#r17u) |
 | <a id="n135"></a>N135 | 笔记 135 的原始归约图在源图 K₄ 上的 1,022 个变量划分、256 个抽取的切分与 3,700 个条件最优值 | [verify_b1_sat.py](../paper/geometric-transversals/checks/verify_b1_sat.py) | [R19S](../docs/results.md#r19s) |
 | <a id="n07"></a>N07 | 读取第 7 章十点与十五点坐标，核对球迹覆盖与十五点分划 | [verify_small_traces.py](../paper/geometric-transversals/checks/verify_small_traces.py) | [R07](../docs/results.md#r07) |
+| <a id="f00"></a>F00 | 对照固定提交与离线源包，核对 2,428 份原文件和 1,360 项增量 | [followup_sources.py](../paper/geometric-transversals/checks/followup_sources.py) | [R03S](../docs/results.md#r03s) · [R04I](../docs/results.md#r04i) · [R04W](../docs/results.md#r04w) · [R05J](../docs/results.md#r05j) · [R05L](../docs/results.md#r05l) · [R05C](../docs/results.md#r05c) · [R05K](../docs/results.md#r05k) · [R05M](../docs/results.md#r05m) · [R05G](../docs/results.md#r05g) · [R10Q](../docs/results.md#r10q) · [R10T](../docs/results.md#r10t) · [R10D](../docs/results.md#r10d) · [R10O](../docs/results.md#r10o) · [R11A](../docs/results.md#r11a) · [R11R](../docs/results.md#r11r) · [R11P](../docs/results.md#r11p) · [R11C](../docs/results.md#r11c) · [R11B](../docs/results.md#r11b) · [R11M](../docs/results.md#r11m) · [R11T](../docs/results.md#r11t) · [R12C](../docs/results.md#r12c) · [R12F](../docs/results.md#r12f) · [R12D](../docs/results.md#r12d) · [R12H](../docs/results.md#r12h) · [R12S](../docs/results.md#r12s) · [R12V](../docs/results.md#r12v) · [R12E](../docs/results.md#r12e) · [R12P](../docs/results.md#r12p) · [R17K](../docs/results.md#r17k) |
+| <a id="f07"></a>F07 | 复算外部证书、符号对照、七缺口、有限分组与图同构类。完整重放参数见复核说明 | [verify_followup.py](../paper/geometric-transversals/checks/verify_followup.py) | [R07H](../docs/results.md#r07h) · [X21C](../docs/results.md#x21c) · [R07G](../docs/results.md#r07g) |
+| <a id="f07a"></a>F07A | 独立重算四组有理应力和坐标误差 51 的上界，逐个整数核对形式证书 | [verify_stresses.py](../paper/geometric-transversals/checks/verify_stresses.py) | [X21C](../docs/results.md#x21c) |
+| <a id="f07c"></a>F07C | 十六点缺失对图的诱导子集界与 68 对下界的核心穷举 | [verify_pair_ceilings.py](../paper/geometric-transversals/checks/verify_pair_ceilings.py) | [R07H](../docs/results.md#r07h) |
+| <a id="f07e"></a>F07E | 缺失对图有 52 条边、十二点极值 32、十三点极值至多 37 时的十一点界 | [verify_pair_extension.py](../paper/geometric-transversals/checks/verify_pair_extension.py) | [R07H](../docs/results.md#r07h) |
+| <a id="f07s"></a>F07S | 三个四度点的第四组，共 87 段。对照统一剪枝与原记录，按同构类复核终端排除 | [verify_pair_shards.py](../paper/geometric-transversals/checks/verify_pair_shards.py) | [R07H](../docs/results.md#r07h) |
+| <a id="f07t"></a>F07T | 两个四度点的全部 6111 个核心，155 段和 62 个同构类的排除 | [verify_pair_two.py](../paper/geometric-transversals/checks/verify_pair_two.py) | [R07H](../docs/results.md#r07h) |
+| <a id="f11"></a>F11 | 有理剪切构造的有限层符号和单位球裕量，完整六层与深度二至五的全部非空层子集 | [verify_shear.py](../paper/geometric-transversals/checks/verify_shear.py) | [R11S](../docs/results.md#r11s) |
 
 ## 其他实验
 

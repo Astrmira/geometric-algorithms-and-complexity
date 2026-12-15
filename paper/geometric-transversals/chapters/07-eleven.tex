@@ -4,7 +4,7 @@ For a finite nonempty set $P$ in Euclidean space, a strong net is a subset of $P
 \]
 The number $N-H_N$ is the largest number of sites that one can always omit while meeting every ball containing at least three sites. The first change after six sites occurs at eleven.
 
-\claim{\textbf{Three-point traces.} For $6\le N\le10$ we have $H_N=N-3$. For every $N\ge11$ we have $H_N\le N-4$, with equality for $11\le N\le15$. Nevertheless $H_N/N\to1$ by Theorem~\ref{thm:omissions}.}
+\claim{\textbf{Three-point traces.} For $6\le N\le10$ we have $H_N=N-3$. For every $N\ge11$ we have $H_N\le N-4$, with equality for $11\le N\le15$. Any sixteen-site witness to equality must have at least 68 exact pairs. Nevertheless $H_N/N\to1$ by Theorem~\ref{thm:omissions}.}
 
 \begin{center}
 \begin{tabular}{@{}l*{10}{r}@{}}
@@ -233,6 +233,9 @@ For each row, $\sum_i c_i=0$, $\sum_i c_i p_i=0$ and $\sum_i c_i\norm{p_i}^2>0$.
 
 \heading{Fractional equality}
 The program verifies the partitions of Note 57 into three- and four-site blocks. Give the triple in each three-block dual weight one. Give each triple in each four-block weight $1/3$. All these triples are certified and each site has unit dual load. The uniform primal weight $1/3$ attains the dual value $N/3$. Lean verifies both optima in \file{NineteenExact} using 213 full-sample balls.
+
+\input{chapters/07-seven}
+\input{chapters/07-pair-cores}
 
 \section{A family with gaps tending to four}\label{S7}
 

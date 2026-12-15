@@ -117,7 +117,7 @@ for each of its three indices $i$ and every selected $j$. Each of 1,006 certific
 
 The table uses a restricted family of balls. Its lower bounds carry over to arbitrary balls on a realization. Its upper bounds need not carry over, even on precisely the same sites. Also, a query of \eqref{eq:prefix-criterion} has at most $d+1$ hits. The construction by itself gives no guarantee across polynomially growing thresholds.
 
-\subsection{Three columns over a field of five elements}
+\subsection{Three columns over a prime field}
 \begin{proposition}\label{prop:three-columns}
 There are 15 distinct integer sites $p_{x,y}$ in $\R^3$, indexed by $x\in\{0,1,2\}$ and $y\in\F_5$, with a bounded open ball for every $(c,j)\in\F_5^2$ containing exactly the sites with $y=c+jx$. All squared distance comparisons have absolute margin at least 12.
 \end{proposition}
@@ -146,3 +146,5 @@ The following rows specify the center and squared radius. The ball for $(-c,-j)$
 \]
 For each row with center $a$, take $r^2-\|p_{x,y}-a\|^2$ on the three prescribed sites and its negative on the other twelve. The minimum over the table is 12. The \followup{c6-complete-three-columns-p5}{integer data} include the reflected rows. This is a strict incidence statement. It imposes no common boundary condition on the three sites of a trace.
 \end{proof}
+
+\input{chapters/07-rosters}

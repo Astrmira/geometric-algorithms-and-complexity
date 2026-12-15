@@ -13772,3 +13772,1099 @@ open EpsNets3D.Transversals
 #check EpsNets3D.Transversals.Hard.SparseCode.ternaryFour_moment
 #check EpsNets3D.Transversals.Hard.SparseCode.binarySix_moment
 #check EpsNets3D.Transversals.Hard.SparseCode.distances
+
+-- 矩形多门槛的局部代价和任意窗口紧阶。
+#print axioms EpsNets3D.Transversals.Menu.Charge
+#print axioms EpsNets3D.Transversals.Menu.Charge.mono
+#print axioms EpsNets3D.Transversals.Menu.Charge.lift
+#print axioms EpsNets3D.Transversals.Menu.Charge.lower
+#print axioms EpsNets3D.Transversals.Menu.Charge.add
+#print axioms EpsNets3D.Transversals.Menu.Charge.finish
+#print axioms EpsNets3D.Transversals.Menu.restrict_full
+#print axioms EpsNets3D.Transversals.Menu.sweep_charge
+#print axioms EpsNets3D.Transversals.Menu.band
+#print axioms EpsNets3D.Transversals.Menu.whole
+#print axioms EpsNets3D.Transversals.Menu.whole_interval
+#print axioms EpsNets3D.Transversals.Menu.to_ends
+#print axioms EpsNets3D.Transversals.Menu.band_width
+#print axioms EpsNets3D.Transversals.Menu.loss
+#print axioms EpsNets3D.Transversals.Menu.small_power
+#print axioms EpsNets3D.Transversals.Menu.uniform_price
+#print axioms EpsNets3D.Transversals.Menu.bounded_efficiency
+#print axioms EpsNets3D.Transversals.Menu.half_interval
+#print axioms EpsNets3D.Transversals.Menu.budget
+#print axioms EpsNets3D.Transversals.Menu.length
+#print axioms EpsNets3D.Transversals.Menu.length_ge
+#print axioms EpsNets3D.Transversals.Menu.dec
+#print axioms EpsNets3D.Transversals.Menu.budget_pos
+#print axioms EpsNets3D.Transversals.Menu.levels
+#print axioms EpsNets3D.Transversals.Menu.tariff
+#print axioms EpsNets3D.Transversals.Menu.mass_nonneg
+#print axioms EpsNets3D.Transversals.Menu.tariff_nonneg
+#print axioms EpsNets3D.Transversals.Menu.cross_charge
+#print axioms EpsNets3D.Transversals.Menu.join_cost
+#print axioms EpsNets3D.Transversals.Menu.Regional
+#print axioms EpsNets3D.Transversals.Menu.grow
+#print axioms EpsNets3D.Transversals.Menu.local_rows
+#print axioms EpsNets3D.Transversals.Menu.width_split
+#print axioms EpsNets3D.Transversals.Menu.width_ratio
+#print axioms EpsNets3D.Transversals.Menu.band_mass
+#print axioms EpsNets3D.Transversals.Menu.upper_all
+#print axioms EpsNets3D.Transversals.Menu.pointwise
+#print axioms EpsNets3D.Transversals.Menu.small_cut
+#print axioms EpsNets3D.Transversals.Menu.small_score
+#print axioms EpsNets3D.Transversals.Menu.peak_ratio
+#print axioms EpsNets3D.Transversals.Menu.upper_budget
+#print axioms EpsNets3D.Transversals.Menu.trim_price
+#print axioms EpsNets3D.Transversals.Menu.selected
+#print axioms EpsNets3D.Transversals.Menu.localized
+#print axioms EpsNets3D.Transversals.Menu.samples
+#print axioms EpsNets3D.Transversals.Menu.lower_budget
+#print axioms EpsNets3D.Transversals.Menu.sharp_menu
+#print axioms EpsNets3D.Transversals.Menu.paid
+#print axioms EpsNets3D.Transversals.Menu.allowance
+#print axioms EpsNets3D.Transversals.Menu.allowance_pos
+#print axioms EpsNets3D.Transversals.Menu.success
+#print axioms EpsNets3D.Transversals.Menu.many
+#print axioms EpsNets3D.Transversals.Menu.cut
+#print axioms EpsNets3D.Transversals.Menu.score
+#print axioms EpsNets3D.Transversals.Menu.family
+#print axioms EpsNets3D.Transversals.Menu.positive
+#print axioms EpsNets3D.Transversals.Menu.lower_all
+#print axioms EpsNets3D.Transversals.Menu.score_le
+#print axioms EpsNets3D.Transversals.Menu.cut_ge
+#print axioms EpsNets3D.Transversals.Menu.cut_lt
+#print axioms EpsNets3D.Transversals.Menu.wide
+#print axioms EpsNets3D.Transversals.Menu.width
+#print axioms EpsNets3D.Transversals.Menu.height
+#print axioms EpsNets3D.Transversals.Menu.width_ge
+#print axioms EpsNets3D.Transversals.Menu.width_anti
+#print axioms EpsNets3D.Transversals.Menu.height_pos
+#print axioms EpsNets3D.Transversals.Menu.height_bound
+#print axioms EpsNets3D.Transversals.Menu.tree_fit
+#print axioms EpsNets3D.Transversals.Menu.localized_cost
+#check EpsNets3D.Transversals.Menu.localized_cost
+#check EpsNets3D.Transversals.Menu.pointwise
+#check EpsNets3D.Transversals.Menu.sharp_menu
+#check EpsNets3D.Transversals.Menu.uniform_price
+#check EpsNets3D.Transversals.Menu.bounded_efficiency
+
+-- 线段深度、外部密度界和三点最优值。
+#print axioms EpsNets3D.Transversals.Depth.Deep
+#print axioms EpsNets3D.Transversals.Depth.Caps
+#print axioms EpsNets3D.Transversals.Depth.shift
+#print axioms EpsNets3D.Transversals.Depth.light
+#print axioms EpsNets3D.Transversals.Depth.pairs
+#print axioms EpsNets3D.Transversals.Depth.ten
+#print axioms EpsNets3D.Transversals.Depth.Caps.test
+#print axioms EpsNets3D.Transversals.Depth.Caps.bad
+#print axioms EpsNets3D.Transversals.Depth.Caps.outside
+#print axioms EpsNets3D.Transversals.Depth.Spread
+#print axioms EpsNets3D.Transversals.Depth.Caps.spread
+#print axioms EpsNets3D.Transversals.Depth.miss
+#print axioms EpsNets3D.Transversals.Depth.gap_three
+#print axioms EpsNets3D.Transversals.Depth.inverted
+#print axioms EpsNets3D.Transversals.Depth.triples
+#print axioms EpsNets3D.Transversals.Depth.missing
+#print axioms EpsNets3D.Transversals.Depth.Density
+#print axioms EpsNets3D.Transversals.Depth.Caps.draw
+#print axioms EpsNets3D.Transversals.Depth.depth
+#print axioms EpsNets3D.Transversals.Depth.segment
+#print axioms EpsNets3D.Transversals.Depth.vanish_five
+#print axioms EpsNets3D.Transversals.Depth.pos_of_balance
+#print axioms EpsNets3D.Transversals.Depth.pos
+#print axioms EpsNets3D.Transversals.Depth.minority
+#print axioms EpsNets3D.Transversals.Depth.first_rel
+#print axioms EpsNets3D.Transversals.Depth.second_rel
+#print axioms EpsNets3D.Transversals.Depth.resample
+#print axioms EpsNets3D.Transversals.Depth.Caps.one
+#print axioms EpsNets3D.Transversals.Depth.Caps.three
+#print axioms EpsNets3D.Transversals.Depth.forced
+#print axioms EpsNets3D.Transversals.Depth.six_heavy
+#print axioms EpsNets3D.Transversals.Depth.heavy_gap
+#print axioms EpsNets3D.Transversals.Depth.Isolated
+#print axioms EpsNets3D.Transversals.Depth.Isolated.forbids
+#print axioms EpsNets3D.Transversals.Depth.Isolated.strict
+#print axioms EpsNets3D.Transversals.Depth.sixth
+#check EpsNets3D.Transversals.Depth.sixth
+#check EpsNets3D.Transversals.Depth.segment
+#check EpsNets3D.Transversals.Depth.gap_three
+#check EpsNets3D.Transversals.Depth.inverted
+#check EpsNets3D.Transversals.Depth.six_heavy
+#check EpsNets3D.Transversals.Depth.heavy_gap
+
+-- 球迹在连续变形与舍入中的保持，含任意限制与显式误差。
+#print axioms EpsNets3D.Transversals.Stability.rowMap
+#print axioms EpsNets3D.Transversals.Stability.Free
+#print axioms EpsNets3D.Transversals.Stability.Pattern
+#print axioms EpsNets3D.Transversals.Stability.Free.bound
+#print axioms EpsNets3D.Transversals.Stability.Free.repair
+#print axioms EpsNets3D.Transversals.Stability.Free.normalized
+#print axioms EpsNets3D.Transversals.Stability.Coeff
+#print axioms EpsNets3D.Transversals.Stability.lifted
+#print axioms EpsNets3D.Transversals.Stability.sign
+#print axioms EpsNets3D.Transversals.Stability.sign_ne
+#print axioms EpsNets3D.Transversals.Stability.OpenTrace
+#print axioms EpsNets3D.Transversals.Stability.power
+#print axioms EpsNets3D.Transversals.Stability.realize
+#print axioms EpsNets3D.Transversals.Stability.decode
+#print axioms EpsNets3D.Transversals.Stability.clopen
+#print axioms EpsNets3D.Transversals.Stability.continuation
+#print axioms EpsNets3D.Transversals.Stability.product_diff
+#print axioms EpsNets3D.Transversals.Stability.det_diff
+#print axioms EpsNets3D.Transversals.Stability.vary
+#print axioms EpsNets3D.Transversals.Stability.move_gap
+#print axioms EpsNets3D.Transversals.Stability.Free.of_square
+#print axioms EpsNets3D.Transversals.Stability.Free.gap
+#print axioms EpsNets3D.Transversals.Stability.cost
+#print axioms EpsNets3D.Transversals.Stability.check_minors
+#print axioms EpsNets3D.Transversals.Stability.dyadic_minors
+#print axioms EpsNets3D.Transversals.Stability.rounding
+#print axioms EpsNets3D.Transversals.Stability.row_bound
+#print axioms EpsNets3D.Transversals.Stability.shifted
+#print axioms EpsNets3D.Transversals.Stability.square
+#print axioms EpsNets3D.Transversals.Stability.Free.of_det
+#print axioms EpsNets3D.Transversals.Stability.rows_ct
+#print axioms EpsNets3D.Transversals.Stability.empty
+#print axioms EpsNets3D.Transversals.Stability.traces
+#print axioms EpsNets3D.Transversals.Stability.minor
+#print axioms EpsNets3D.Transversals.Stability.restriction
+#check EpsNets3D.Transversals.Stability.Free.repair
+#check EpsNets3D.Transversals.Stability.continuation
+#check EpsNets3D.Transversals.Stability.traces
+#check EpsNets3D.Transversals.Stability.restriction
+#check EpsNets3D.Transversals.Stability.rounding
+#check EpsNets3D.Transversals.Stability.det_diff
+#check EpsNets3D.Transversals.Stability.dyadic_minors
+
+-- 任意依赖窗口的指数尾界及几乎处处控制。
+#print axioms EpsNets3D.Transversals.Blocks.tilt
+#print axioms EpsNets3D.Transversals.Blocks.cap
+#print axioms EpsNets3D.Transversals.Blocks.tilt_pos
+#print axioms EpsNets3D.Transversals.Blocks.tilt_price
+#print axioms EpsNets3D.Transversals.Blocks.chord
+#print axioms EpsNets3D.Transversals.Blocks.rare_events
+#print axioms EpsNets3D.Transversals.Blocks.simultaneous
+#print axioms EpsNets3D.Transversals.Blocks.exp_integrable
+#print axioms EpsNets3D.Transversals.Blocks.exp_integral
+#print axioms EpsNets3D.Transversals.Blocks.windows
+#print axioms EpsNets3D.Transversals.Blocks.absorbs
+#print axioms EpsNets3D.Transversals.Blocks.capped_tail
+#check EpsNets3D.Transversals.Blocks.tilt_price
+#check EpsNets3D.Transversals.Blocks.capped_tail
+#check EpsNets3D.Transversals.Blocks.simultaneous
+#check EpsNets3D.Transversals.Blocks.windows
+
+-- 七元三列的四十五个开球迹与四个不可能迹。
+#print axioms EpsNets3D.Transversals.Roster.site
+#print axioms EpsNets3D.Transversals.Roster.hit
+#print axioms EpsNets3D.Transversals.Roster.ball
+#print axioms EpsNets3D.Transversals.Roster.omitted
+#print axioms EpsNets3D.Transversals.Roster.pair
+#print axioms EpsNets3D.Transversals.Roster.distinct
+#print axioms EpsNets3D.Transversals.Roster.separate
+#print axioms EpsNets3D.Transversals.Roster.split
+#print axioms EpsNets3D.Transversals.Roster.valid
+#print axioms EpsNets3D.Transversals.Roster.encounters
+#print axioms EpsNets3D.Transversals.Roster.all_pairs
+#print axioms EpsNets3D.Transversals.Roster.site_inj
+#print axioms EpsNets3D.Transversals.Roster.exact_count
+#print axioms EpsNets3D.Transversals.Roster.sq
+#print axioms EpsNets3D.Transversals.Roster.diff
+#print axioms EpsNets3D.Transversals.Roster.total
+#print axioms EpsNets3D.Transversals.Roster.signs
+#print axioms EpsNets3D.Transversals.Roster.balance
+#print axioms EpsNets3D.Transversals.Roster.power
+#print axioms EpsNets3D.Transversals.Roster.test
+#print axioms EpsNets3D.Transversals.Roster.form
+#print axioms EpsNets3D.Transversals.Roster.identity
+#print axioms EpsNets3D.Transversals.Roster.combine
+#print axioms EpsNets3D.Transversals.Roster.impossible
+#print axioms EpsNets3D.Transversals.Roster.slack
+#print axioms EpsNets3D.Transversals.Roster.margins
+#print axioms EpsNets3D.Transversals.Roster.Can
+#print axioms EpsNets3D.Transversals.Roster.good
+#check EpsNets3D.Transversals.Roster.margins
+#check EpsNets3D.Transversals.Roster.balance
+#check EpsNets3D.Transversals.Roster.all_pairs
+#check EpsNets3D.Transversals.Roster.exact_count
+
+-- 三维开球缺失点对的补点数与所有四点、三点迹。
+#print axioms EpsNets3D.Transversals.Pairs.cross
+#print axioms EpsNets3D.Transversals.Pairs.tied_one
+#print axioms EpsNets3D.Transversals.Pairs.tied
+#print axioms EpsNets3D.Transversals.Pairs.Outside
+#print axioms EpsNets3D.Transversals.Pairs.outside
+#print axioms EpsNets3D.Transversals.Pairs.Completions
+#print axioms EpsNets3D.Transversals.Pairs.completion_iff
+#print axioms EpsNets3D.Transversals.Pairs.witness
+#print axioms EpsNets3D.Transversals.Pairs.of_tie
+#print axioms EpsNets3D.Transversals.Pairs.missed
+#print axioms EpsNets3D.Transversals.Pairs.cap
+#print axioms EpsNets3D.Transversals.Pairs.drop_contact
+#print axioms EpsNets3D.Transversals.Pairs.joint
+#print axioms EpsNets3D.Transversals.Pairs.face
+#print axioms EpsNets3D.Transversals.Pairs.all_faces
+#print axioms EpsNets3D.Transversals.Pairs.plane
+#print axioms EpsNets3D.Transversals.Pairs.dim_plane
+#print axioms EpsNets3D.Transversals.Pairs.shift_iff
+#print axioms EpsNets3D.Transversals.Pairs.region
+#print axioms EpsNets3D.Transversals.Pairs.capacity
+#print axioms EpsNets3D.Transversals.Pairs.E
+#print axioms EpsNets3D.Transversals.Pairs.Exact
+#print axioms EpsNets3D.Transversals.Pairs.gap
+#print axioms EpsNets3D.Transversals.Pairs.along
+#print axioms EpsNets3D.Transversals.Pairs.pos_iff
+#print axioms EpsNets3D.Transversals.Pairs.gap_eq
+#print axioms EpsNets3D.Transversals.Pairs.gap_along
+#print axioms EpsNets3D.Transversals.Pairs.flip
+#print axioms EpsNets3D.Transversals.Pairs.trans
+#print axioms EpsNets3D.Transversals.Pairs.Exact.separate
+#print axioms EpsNets3D.Transversals.Pairs.of_separate
+#check EpsNets3D.Transversals.Pairs.capacity
+#check EpsNets3D.Transversals.Pairs.all_faces
+
+-- 椭圆真实导数、三弦乘积、割线正权平均、临界曲率和任意标记的扫描界。
+#print axioms EpsNets3D.Transversals.Curvature.rad
+#print axioms EpsNets3D.Transversals.Curvature.root
+#print axioms EpsNets3D.Transversals.Curvature.height
+#print axioms EpsNets3D.Transversals.Curvature.slope
+#print axioms EpsNets3D.Transversals.Curvature.speed
+#print axioms EpsNets3D.Transversals.Curvature.root_pos
+#print axioms EpsNets3D.Transversals.Curvature.root_sq
+#print axioms EpsNets3D.Transversals.Curvature.ellipse
+#print axioms EpsNets3D.Transversals.Curvature.speed_sq
+#print axioms EpsNets3D.Transversals.Curvature.rad_diff
+#print axioms EpsNets3D.Transversals.Curvature.root_diff
+#print axioms EpsNets3D.Transversals.Curvature.height_diff
+#print axioms EpsNets3D.Transversals.Curvature.speed_diff
+#print axioms EpsNets3D.Transversals.Curvature.slope_diff
+#print axioms EpsNets3D.Transversals.Curvature.line
+#print axioms EpsNets3D.Transversals.Curvature.prod
+#print axioms EpsNets3D.Transversals.Curvature.eq_of_coord
+#print axioms EpsNets3D.Transversals.Curvature.chord
+#print axioms EpsNets3D.Transversals.Curvature.shares
+#print axioms EpsNets3D.Transversals.Curvature.inside
+#print axioms EpsNets3D.Transversals.Curvature.norm2
+#print axioms EpsNets3D.Transversals.Curvature.area
+#print axioms EpsNets3D.Transversals.Curvature.gram
+#print axioms EpsNets3D.Transversals.Curvature.circle_prod
+#print axioms EpsNets3D.Transversals.Curvature.through
+#print axioms EpsNets3D.Transversals.Curvature.scale_side
+#print axioms EpsNets3D.Transversals.Curvature.scale_prod
+#print axioms EpsNets3D.Transversals.Curvature.common
+#print axioms EpsNets3D.Transversals.Curvature.second
+#print axioms EpsNets3D.Transversals.Curvature.third
+#print axioms EpsNets3D.Transversals.Curvature.fourth
+#print axioms EpsNets3D.Transversals.Curvature.third_diff
+#print axioms EpsNets3D.Transversals.Curvature.fourth_diff
+#print axioms EpsNets3D.Transversals.Curvature.derivatives
+#print axioms EpsNets3D.Transversals.Curvature.jet
+#print axioms EpsNets3D.Transversals.Curvature.fourth_detect
+#print axioms EpsNets3D.Transversals.Curvature.critical
+#print axioms EpsNets3D.Transversals.Curvature.loss
+#print axioms EpsNets3D.Transversals.Curvature.ratio
+#print axioms EpsNets3D.Transversals.Curvature.deficit
+#print axioms EpsNets3D.Transversals.Curvature.critical_pos
+#print axioms EpsNets3D.Transversals.Curvature.ratio_pos
+#print axioms EpsNets3D.Transversals.Curvature.loss_bound
+#print axioms EpsNets3D.Transversals.Curvature.ratio_diff
+#print axioms EpsNets3D.Transversals.Curvature.ratio_nonpos
+#print axioms EpsNets3D.Transversals.Curvature.sign_iff
+#print axioms EpsNets3D.Transversals.Curvature.paired
+#print axioms EpsNets3D.Transversals.Curvature.NoFour
+#print axioms EpsNets3D.Transversals.Curvature.private_row
+#print axioms EpsNets3D.Transversals.Curvature.later_full
+#print axioms EpsNets3D.Transversals.Curvature.marked
+#print axioms EpsNets3D.Transversals.Curvature.upar
+#print axioms EpsNets3D.Transversals.Curvature.vpar
+#print axioms EpsNets3D.Transversals.Curvature.shapes
+#print axioms EpsNets3D.Transversals.Curvature.param_deriv
+#print axioms EpsNets3D.Transversals.Curvature.differential
+#print axioms EpsNets3D.Transversals.Curvature.secant
+#check EpsNets3D.Transversals.Curvature.ellipse
+#check EpsNets3D.Transversals.Curvature.derivatives
+#check EpsNets3D.Transversals.Curvature.secant
+#check EpsNets3D.Transversals.Curvature.differential
+#check EpsNets3D.Transversals.Curvature.ratio_diff
+#check EpsNets3D.Transversals.Curvature.sign_iff
+#check EpsNets3D.Transversals.Curvature.marked
+
+-- 第 3 章的有理球面投影恒等式、误差控制、双向阈值与换点。
+#print axioms EpsNets3D.Transversals.Shells.bend
+#print axioms EpsNets3D.Transversals.Shells.axial
+#print axioms EpsNets3D.Transversals.Shells.sphere
+#print axioms EpsNets3D.Transversals.Shells.displacement
+#print axioms EpsNets3D.Transversals.Shells.tolerance
+#print axioms EpsNets3D.Transversals.Shells.projection_inj
+#print axioms EpsNets3D.Transversals.Shells.level
+#print axioms EpsNets3D.Transversals.Shells.score
+#print axioms EpsNets3D.Transversals.Shells.step
+#print axioms EpsNets3D.Transversals.Shells.right_side
+#print axioms EpsNets3D.Transversals.Shells.left_side
+#print axioms EpsNets3D.Transversals.Shells.replacement
+#check EpsNets3D.Transversals.Shells.sphere
+#check EpsNets3D.Transversals.Shells.tolerance
+#check EpsNets3D.Transversals.Shells.projection_inj
+#check EpsNets3D.Transversals.Shells.right_side
+#check EpsNets3D.Transversals.Shells.left_side
+#check EpsNets3D.Transversals.Shells.replacement
+
+-- 第 10 章按时段选择、全体存活子集的最后时段计数与并族打散界。
+#print axioms EpsNets3D.Transversals.Priority.captured
+#print axioms EpsNets3D.Transversals.Priority.greedy
+#print axioms EpsNets3D.Transversals.Priority.early
+#print axioms EpsNets3D.Transversals.Priority.active
+#print axioms EpsNets3D.Transversals.Priority.later
+#print axioms EpsNets3D.Transversals.Priority.count
+#print axioms EpsNets3D.Transversals.Priority.active_sum
+#print axioms EpsNets3D.Transversals.Priority.membership_bound
+#print axioms EpsNets3D.Transversals.Priority.half
+#print axioms EpsNets3D.Transversals.Priority.lastSlots
+#print axioms EpsNets3D.Transversals.Priority.slots_size
+#print axioms EpsNets3D.Transversals.Priority.slots
+#print axioms EpsNets3D.Transversals.Priority.unions
+#check EpsNets3D.Transversals.Priority.unions
+#check EpsNets3D.Transversals.Priority.slots
+#check EpsNets3D.Transversals.Priority.slots_size
+#check EpsNets3D.Transversals.Priority.membership_bound
+
+-- 第 11 章抛物线坐标的实球幂、三层增长、薄管行列式和整数正交变换。
+#print axioms EpsNets3D.Transversals.Parabola.u
+#print axioms EpsNets3D.Transversals.Parabola.v
+#print axioms EpsNets3D.Transversals.Parabola.w
+#print axioms EpsNets3D.Transversals.Parabola.similarity
+#print axioms EpsNets3D.Transversals.Parabola.lattice
+#print axioms EpsNets3D.Transversals.Parabola.transverse
+#print axioms EpsNets3D.Transversals.Parabola.sparse_curvature
+#print axioms EpsNets3D.Transversals.Parabola.single_side
+#print axioms EpsNets3D.Transversals.Parabola.three_levels
+#print axioms EpsNets3D.Transversals.Parabola.power
+#print axioms EpsNets3D.Transversals.Parabola.score
+#print axioms EpsNets3D.Transversals.Parabola.reduce
+#print axioms EpsNets3D.Transversals.Parabola.normalized
+#print axioms EpsNets3D.Transversals.Parabola.interpolate
+#print axioms EpsNets3D.Transversals.Parabola.inside
+#print axioms EpsNets3D.Transversals.Parabola.spread
+#print axioms EpsNets3D.Transversals.Parabola.minor
+#print axioms EpsNets3D.Transversals.Parabola.bounded
+#print axioms EpsNets3D.Transversals.Parabola.tube
+#print axioms EpsNets3D.Transversals.Parabola.fifth_power
+#check EpsNets3D.Transversals.Parabola.reduce
+#check EpsNets3D.Transversals.Parabola.normalized
+#check EpsNets3D.Transversals.Parabola.sparse_curvature
+#check EpsNets3D.Transversals.Parabola.single_side
+#check EpsNets3D.Transversals.Parabola.three_levels
+#check EpsNets3D.Transversals.Parabola.tube
+#check EpsNets3D.Transversals.Parabola.fifth_power
+#check EpsNets3D.Transversals.Parabola.similarity
+#check EpsNets3D.Transversals.Parabola.transverse
+
+-- 第 10 章的多表仿射组合、开球实现、逐层删点和深度预算。
+#print axioms EpsNets3D.Transversals.Relay.steps
+#print axioms EpsNets3D.Transversals.Relay.cost
+#print axioms EpsNets3D.Transversals.Relay.peel
+#print axioms EpsNets3D.Transversals.Relay.choose_scale
+#print axioms EpsNets3D.Transversals.Relay.finite
+#print axioms EpsNets3D.Transversals.Relay.cx
+#print axioms EpsNets3D.Transversals.Relay.cy
+#print axioms EpsNets3D.Transversals.Relay.quad
+#print axioms EpsNets3D.Transversals.Relay.inner
+#print axioms EpsNets3D.Transversals.Relay.radSq
+#print axioms EpsNets3D.Transversals.Relay.distSq
+#print axioms EpsNets3D.Transversals.Relay.unit
+#print axioms EpsNets3D.Transversals.Relay.chord
+#print axioms EpsNets3D.Transversals.Relay.stereographic
+#print axioms EpsNets3D.Transversals.Relay.err
+#print axioms EpsNets3D.Transversals.Relay.power
+#print axioms EpsNets3D.Transversals.Relay.trace
+#print axioms EpsNets3D.Transversals.Relay.tangent
+#print axioms EpsNets3D.Transversals.Relay.bracket
+#print axioms EpsNets3D.Transversals.Relay.line
+#print axioms EpsNets3D.Transversals.Relay.affine
+#print axioms EpsNets3D.Transversals.Relay.test
+#print axioms EpsNets3D.Transversals.Relay.continuation
+#print axioms EpsNets3D.Transversals.Relay.quadratic
+#print axioms EpsNets3D.Transversals.Relay.exposure
+#print axioms EpsNets3D.Transversals.Relay.far
+#check EpsNets3D.Transversals.Relay.affine
+#check EpsNets3D.Transversals.Relay.test
+#check EpsNets3D.Transversals.Relay.continuation
+#check EpsNets3D.Transversals.Relay.quadratic
+#check EpsNets3D.Transversals.Relay.exposure
+#check EpsNets3D.Transversals.Relay.far
+#check EpsNets3D.Transversals.Relay.power
+#check EpsNets3D.Transversals.Relay.finite
+#check EpsNets3D.Transversals.Relay.peel
+#check EpsNets3D.Transversals.Relay.cost
+
+-- 互易补点及公共三角形。
+#print axioms EpsNets3D.Transversals.Pairs.strict_at
+#print axioms EpsNets3D.Transversals.Pairs.square
+#print axioms EpsNets3D.Transversals.Pairs.saturated
+#print axioms EpsNets3D.Transversals.Pairs.reciprocal
+#print axioms EpsNets3D.Transversals.Pairs.triangle
+#check EpsNets3D.Transversals.Pairs.reciprocal
+#check EpsNets3D.Transversals.Pairs.triangle
+
+-- 幂模量复合阈值以及临界慢变项。
+#print axioms EpsNets3D.Transversals.Moduli.dominated
+#print axioms EpsNets3D.Transversals.Moduli.power_test
+#print axioms EpsNets3D.Transversals.Moduli.power_comp
+#print axioms EpsNets3D.Transversals.Moduli.slow
+#print axioms EpsNets3D.Transversals.Moduli.slow_fails
+#print axioms EpsNets3D.Transversals.Moduli.linear_test
+#check EpsNets3D.Transversals.Moduli.power_comp
+#check EpsNets3D.Transversals.Moduli.slow_fails
+
+-- 倒数换元、共同斜率及带误差的符号传递。
+#print axioms EpsNets3D.Transversals.Moduli.L
+#print axioms EpsNets3D.Transversals.Moduli.G
+#print axioms EpsNets3D.Transversals.Moduli.J
+#print axioms EpsNets3D.Transversals.Moduli.L_diff
+#print axioms EpsNets3D.Transversals.Moduli.G_diff
+#print axioms EpsNets3D.Transversals.Moduli.J_contact
+#print axioms EpsNets3D.Transversals.Moduli.common_slope
+#print axioms EpsNets3D.Transversals.Moduli.input
+#print axioms EpsNets3D.Transversals.Moduli.code
+#print axioms EpsNets3D.Transversals.Moduli.inverse_code
+#print axioms EpsNets3D.Transversals.Moduli.inverse_test
+#print axioms EpsNets3D.Transversals.Moduli.copies
+#print axioms EpsNets3D.Transversals.Moduli.liftY
+#print axioms EpsNets3D.Transversals.Moduli.jet
+#print axioms EpsNets3D.Transversals.Moduli.jet_identity
+#print axioms EpsNets3D.Transversals.Moduli.robust_test
+#check EpsNets3D.Transversals.Moduli.inverse_test
+#check EpsNets3D.Transversals.Moduli.robust_test
+#check EpsNets3D.Transversals.Moduli.common_slope
+#check EpsNets3D.Transversals.Moduli.G_diff
+#check EpsNets3D.Transversals.Moduli.J_contact
+
+-- 整数余量到任意实坐标扰动的开球见证。
+#print axioms EpsNets3D.Transversals.Roster.near
+#print axioms EpsNets3D.Transversals.Roster.coord
+#print axioms EpsNets3D.Transversals.Roster.scaled
+#print axioms EpsNets3D.Transversals.Roster.scaled_iff
+#print axioms EpsNets3D.Transversals.Roster.movement
+#print axioms EpsNets3D.Transversals.Roster.robust
+#check EpsNets3D.Transversals.Roster.robust
+#check EpsNets3D.Transversals.Roster.movement
+
+-- 平行纤维的精确投影、计数交错和三个观察时刻的矛盾。
+#print axioms EpsNets3D.Transversals.Parallel.cdf
+#print axioms EpsNets3D.Transversals.Parallel.cdf_iff
+#print axioms EpsNets3D.Transversals.Parallel.one_direction
+#print axioms EpsNets3D.Transversals.Parallel.interleave
+#print axioms EpsNets3D.Transversals.Parallel.advantage
+#print axioms EpsNets3D.Transversals.Parallel.attenuation
+#print axioms EpsNets3D.Transversals.Parallel.loses
+#print axioms EpsNets3D.Transversals.Parallel.drop
+#print axioms EpsNets3D.Transversals.Parallel.ratio
+#print axioms EpsNets3D.Transversals.Parallel.three_rows
+#print axioms EpsNets3D.Transversals.Parallel.dist
+#print axioms EpsNets3D.Transversals.Parallel.singleton
+#print axioms EpsNets3D.Transversals.Parallel.calibrate
+#print axioms EpsNets3D.Transversals.Parallel.projected
+#print axioms EpsNets3D.Transversals.Parallel.bracketed
+#print axioms EpsNets3D.Transversals.Parallel.single_width
+#check EpsNets3D.Transversals.Parallel.projected
+#check EpsNets3D.Transversals.Parallel.bracketed
+#check EpsNets3D.Transversals.Parallel.interleave
+#check EpsNets3D.Transversals.Parallel.three_rows
+#check EpsNets3D.Transversals.Parallel.attenuation
+
+-- 三点迹连通、五元组强制、六点分离和十一点定理到十六点图的直接归约。
+#print axioms EpsNets3D.Transversals.Pairs.common
+#print axioms EpsNets3D.Transversals.Pairs.common_sub
+#print axioms EpsNets3D.Transversals.Pairs.common_complete
+#print axioms EpsNets3D.Transversals.Pairs.at_most_five
+#print axioms EpsNets3D.Transversals.Pairs.matching
+#print axioms EpsNets3D.Transversals.Pairs.one_edge
+#print axioms EpsNets3D.Transversals.Pairs.common_tests
+#print axioms EpsNets3D.Transversals.Pairs.promote
+#print axioms EpsNets3D.Transversals.Pairs.edge_of_two
+#print axioms EpsNets3D.Transversals.Pairs.connected
+#print axioms EpsNets3D.Transversals.Pairs.coords
+#print axioms EpsNets3D.Transversals.Pairs.coords_inj
+#print axioms EpsNets3D.Transversals.Pairs.metric_bridge
+#print axioms EpsNets3D.Transversals.Pairs.free_bridge
+#print axioms EpsNets3D.Transversals.Pairs.nonneighbors
+#print axioms EpsNets3D.Transversals.Pairs.degree
+#print axioms EpsNets3D.Transversals.Pairs.Exact.shrink
+#print axioms EpsNets3D.Transversals.Pairs.Resists
+#print axioms EpsNets3D.Transversals.Pairs.Five
+#print axioms EpsNets3D.Transversals.Pairs.five
+#print axioms EpsNets3D.Transversals.Pairs.neighbour
+#print axioms EpsNets3D.Transversals.Pairs.Missing
+#print axioms EpsNets3D.Transversals.Pairs.Missing.symm
+#print axioms EpsNets3D.Transversals.Pairs.forced
+#print axioms EpsNets3D.Transversals.Pairs.complete
+#print axioms EpsNets3D.Transversals.Pairs.small
+#print axioms EpsNets3D.Transversals.Pairs.parab
+#print axioms EpsNets3D.Transversals.Pairs.cut
+#print axioms EpsNets3D.Transversals.Pairs.lin
+#print axioms EpsNets3D.Transversals.Pairs.exact_cut
+#print axioms EpsNets3D.Transversals.Pairs.no_six
+#check EpsNets3D.Transversals.Pairs.connected
+#check EpsNets3D.Transversals.Pairs.neighbour
+#check EpsNets3D.Transversals.Pairs.five
+#check EpsNets3D.Transversals.Pairs.forced
+#check EpsNets3D.Transversals.Pairs.no_six
+#check EpsNets3D.Transversals.Pairs.common_tests
+#check EpsNets3D.Transversals.Pairs.one_edge
+#check EpsNets3D.Transversals.Pairs.degree
+
+-- 共同球实现的严格分离、五点方差证书、双色预算及锥对偶。
+#print axioms EpsNets3D.Transversals.Variance.Law
+#print axioms EpsNets3D.Transversals.Variance.alternative
+#print axioms EpsNets3D.Transversals.Variance.Mass
+#print axioms EpsNets3D.Transversals.Variance.mean
+#print axioms EpsNets3D.Transversals.Variance.energy
+#print axioms EpsNets3D.Transversals.Variance.spread
+#print axioms EpsNets3D.Transversals.Variance.Obstruction
+#print axioms EpsNets3D.Transversals.Variance.Splits
+#print axioms EpsNets3D.Transversals.Variance.Mass.some
+#print axioms EpsNets3D.Transversals.Variance.Mass.identity
+#print axioms EpsNets3D.Transversals.Variance.Mass.shift
+#print axioms EpsNets3D.Transversals.Variance.obstruction_iff
+#print axioms EpsNets3D.Transversals.Variance.Mass.lt
+#print axioms EpsNets3D.Transversals.Variance.Mass.gt
+#print axioms EpsNets3D.Transversals.Variance.Obstruction.reject
+#print axioms EpsNets3D.Transversals.Variance.Fits
+#print axioms EpsNets3D.Transversals.Variance.Allowed
+#print axioms EpsNets3D.Transversals.Variance.deletion
+#print axioms EpsNets3D.Transversals.Variance.survives
+#print axioms EpsNets3D.Transversals.Variance.budget_iff
+#print axioms EpsNets3D.Transversals.Variance.representatives
+#print axioms EpsNets3D.Transversals.Variance.Splits.restrict
+#print axioms EpsNets3D.Transversals.Variance.marker_mass
+#print axioms EpsNets3D.Transversals.Variance.small_obstruction
+#print axioms EpsNets3D.Transversals.Variance.Edge
+#print axioms EpsNets3D.Transversals.Variance.edge_iff
+#print axioms EpsNets3D.Transversals.Variance.score
+#print axioms EpsNets3D.Transversals.Variance.score_linear
+#print axioms EpsNets3D.Transversals.Variance.zone
+#print axioms EpsNets3D.Transversals.Variance.convex_zone
+#print axioms EpsNets3D.Transversals.Variance.parameters
+#print axioms EpsNets3D.Transversals.Variance.small_failure
+#print axioms EpsNets3D.Transversals.Variance.lift
+#print axioms EpsNets3D.Transversals.Variance.body
+#print axioms EpsNets3D.Transversals.Variance.base
+#print axioms EpsNets3D.Transversals.Variance.in_body
+#print axioms EpsNets3D.Transversals.Variance.lifted_mass
+#print axioms EpsNets3D.Transversals.Variance.body_disjoint
+#print axioms EpsNets3D.Transversals.Variance.strict_linear
+#print axioms EpsNets3D.Transversals.Variance.center
+#print axioms EpsNets3D.Transversals.Variance.radial
+#print axioms EpsNets3D.Transversals.Variance.Law.moment
+#print axioms EpsNets3D.Transversals.Variance.Law.power
+#print axioms EpsNets3D.Transversals.Variance.menu_iff
+#print axioms EpsNets3D.Transversals.Variance.marker_share
+#print axioms EpsNets3D.Transversals.Variance.Positive
+#print axioms EpsNets3D.Transversals.Variance.cone
+#print axioms EpsNets3D.Transversals.Variance.open_positive
+#print axioms EpsNets3D.Transversals.Variance.convex_positive
+#print axioms EpsNets3D.Transversals.Variance.convex_cone
+#print axioms EpsNets3D.Transversals.Variance.ray
+#print axioms EpsNets3D.Transversals.Variance.separation
+#print axioms EpsNets3D.Transversals.Variance.on_basis
+#print axioms EpsNets3D.Transversals.Variance.Collection
+#print axioms EpsNets3D.Transversals.Variance.Edge.some
+#print axioms EpsNets3D.Transversals.Variance.maximal
+#print axioms EpsNets3D.Transversals.Variance.packing
+#print axioms EpsNets3D.Transversals.Variance.Space
+#print axioms EpsNets3D.Transversals.Variance.four_packing
+#print axioms EpsNets3D.Transversals.Variance.components
+#print axioms EpsNets3D.Transversals.Variance.positive_height
+#print axioms EpsNets3D.Transversals.Variance.separate
+#print axioms EpsNets3D.Transversals.Variance.splits_iff
+#print axioms EpsNets3D.Transversals.Variance.open_ball
+#check EpsNets3D.Transversals.Variance.menu_iff
+#check EpsNets3D.Transversals.Variance.marker_share
+#check EpsNets3D.Transversals.Variance.open_ball
+#check EpsNets3D.Transversals.Variance.marker_mass
+#check EpsNets3D.Transversals.Variance.small_obstruction
+#check EpsNets3D.Transversals.Variance.budget_iff
+#check EpsNets3D.Transversals.Variance.four_packing
+
+-- 六个平面点与九条带的最小一致幂误差及任意三维球的下界。
+#print axioms EpsNets3D.Transversals.Strip.Space
+#print axioms EpsNets3D.Transversals.Strip.Row
+#print axioms EpsNets3D.Transversals.Strip.scaled
+#print axioms EpsNets3D.Transversals.Strip.functional
+#print axioms EpsNets3D.Transversals.Strip.common_sites
+#print axioms EpsNets3D.Transversals.Strip.ball_error
+#print axioms EpsNets3D.Transversals.Strip.Low
+#print axioms EpsNets3D.Transversals.Strip.Near
+#print axioms EpsNets3D.Transversals.Strip.identity
+#print axioms EpsNets3D.Transversals.Strip.product_error
+#print axioms EpsNets3D.Transversals.Strip.lower
+#print axioms EpsNets3D.Transversals.Strip.X
+#print axioms EpsNets3D.Transversals.Strip.Y
+#print axioms EpsNets3D.Transversals.Strip.slope
+#print axioms EpsNets3D.Transversals.Strip.offset
+#print axioms EpsNets3D.Transversals.Strip.raw
+#print axioms EpsNets3D.Transversals.Strip.M₀
+#print axioms EpsNets3D.Transversals.Strip.M₁
+#print axioms EpsNets3D.Transversals.Strip.signI
+#print axioms EpsNets3D.Transversals.Strip.total
+#print axioms EpsNets3D.Transversals.Strip.inverse_check
+#print axioms EpsNets3D.Transversals.Strip.cube_check
+#print axioms EpsNets3D.Transversals.Strip.cube
+#print axioms EpsNets3D.Transversals.Strip.Q
+#print axioms EpsNets3D.Transversals.Strip.strip_formula
+#print axioms EpsNets3D.Transversals.Strip.A
+#print axioms EpsNets3D.Transversals.Strip.inverse
+#print axioms EpsNets3D.Transversals.Strip.times
+#print axioms EpsNets3D.Transversals.Strip.recover
+#print axioms EpsNets3D.Transversals.Strip.signed
+#print axioms EpsNets3D.Transversals.Strip.transfer_check
+#print axioms EpsNets3D.Transversals.Strip.blend
+#print axioms EpsNets3D.Transversals.Strip.bounded
+#print axioms EpsNets3D.Transversals.Strip.w₀
+#print axioms EpsNets3D.Transversals.Strip.s₀
+#print axioms EpsNets3D.Transversals.Strip.kernel_image
+#print axioms EpsNets3D.Transversals.Strip.best
+#print axioms EpsNets3D.Transversals.Strip.upper
+#print axioms EpsNets3D.Transversals.Strip.low_iff
+#print axioms EpsNets3D.Transversals.Strip.best_error
+#check EpsNets3D.Transversals.Strip.best_error
+#check EpsNets3D.Transversals.Strip.strip_formula
+#check EpsNets3D.Transversals.Strip.ball_error
+#check EpsNets3D.Transversals.Strip.inverse_check
+#check EpsNets3D.Transversals.Strip.cube_check
+
+-- 六行线性依赖、公共高度阻碍、区间传递与留出行列的平均。
+#print axioms EpsNets3D.Transversals.Heights.Grid
+#print axioms EpsNets3D.Transversals.Heights.Role
+#print axioms EpsNets3D.Transversals.Heights.kept
+#print axioms EpsNets3D.Transversals.Heights.nine
+#print axioms EpsNets3D.Transversals.Heights.weights
+#print axioms EpsNets3D.Transversals.Heights.price
+#print axioms EpsNets3D.Transversals.Heights.skew_bound
+#print axioms EpsNets3D.Transversals.Heights.interval
+#print axioms EpsNets3D.Transversals.Heights.AffineRich
+#print axioms EpsNets3D.Transversals.Heights.flat
+#print axioms EpsNets3D.Transversals.Heights.inside
+#print axioms EpsNets3D.Transversals.Heights.interpolate
+#print axioms EpsNets3D.Transversals.Heights.bracket
+#print axioms EpsNets3D.Transversals.Heights.TwoRows
+#print axioms EpsNets3D.Transversals.Heights.disjoint
+#print axioms EpsNets3D.Transversals.Heights.Signs.add_pos
+#print axioms EpsNets3D.Transversals.Heights.Toggle
+#print axioms EpsNets3D.Transversals.Heights.Toggle.erase
+#print axioms EpsNets3D.Transversals.Heights.rank_ker
+#print axioms EpsNets3D.Transversals.Heights.marker
+#print axioms EpsNets3D.Transversals.Heights.constrained
+#print axioms EpsNets3D.Transversals.Heights.rank_obstruction
+#print axioms EpsNets3D.Transversals.Heights.Row
+#print axioms EpsNets3D.Transversals.Heights.Rare
+#print axioms EpsNets3D.Transversals.Heights.Signs
+#print axioms EpsNets3D.Transversals.Heights.Thin
+#print axioms EpsNets3D.Transversals.Heights.minority
+#print axioms EpsNets3D.Transversals.Heights.Rich
+#print axioms EpsNets3D.Transversals.Heights.Rel
+#print axioms EpsNets3D.Transversals.Heights.obstruction
+#print axioms EpsNets3D.Transversals.Heights.same_sign
+#print axioms EpsNets3D.Transversals.Heights.Fail
+#print axioms EpsNets3D.Transversals.Heights.Miss
+#print axioms EpsNets3D.Transversals.Heights.Depth
+#print axioms EpsNets3D.Transversals.Heights.cost
+#print axioms EpsNets3D.Transversals.Heights.survives
+#print axioms EpsNets3D.Transversals.Heights.first_failure
+#check EpsNets3D.Transversals.Heights.rank_obstruction
+#check EpsNets3D.Transversals.Heights.marker
+#check EpsNets3D.Transversals.Heights.disjoint
+#check EpsNets3D.Transversals.Heights.price
+#check EpsNets3D.Transversals.Heights.first_failure
+#check EpsNets3D.Transversals.Heights.cost
+#check EpsNets3D.Transversals.Heights.survives
+#check EpsNets3D.Transversals.Heights.skew_bound
+
+-- 树路径投影到三维下正交体后的精确上限。
+#print axioms EpsNets3D.Transversals.Orthants.Menu
+#print axioms EpsNets3D.Transversals.Orthants.majority
+#print axioms EpsNets3D.Transversals.Orthants.Menu.witness
+#print axioms EpsNets3D.Transversals.Orthants.six
+#print axioms EpsNets3D.Transversals.Orthants.Triple
+#print axioms EpsNets3D.Transversals.Orthants.p₀
+#print axioms EpsNets3D.Transversals.Orthants.q₀
+#print axioms EpsNets3D.Transversals.Orthants.s₀
+#print axioms EpsNets3D.Transversals.Orthants.t₀
+#print axioms EpsNets3D.Transversals.Orthants.realizes
+#print axioms EpsNets3D.Transversals.Orthants.upper
+#print axioms EpsNets3D.Transversals.Orthants.sharp
+#check EpsNets3D.Transversals.Orthants.six
+#check EpsNets3D.Transversals.Orthants.sharp
+#check EpsNets3D.Transversals.Orthants.realizes
+
+-- 正向激活与反向跳过的交叉时刻和加权条件预测的平方差。
+#print axioms EpsNets3D.Transversals.Pools.clock
+#print axioms EpsNets3D.Transversals.Pools.mono
+#print axioms EpsNets3D.Transversals.Pools.step
+#print axioms EpsNets3D.Transversals.Pools.rise
+#print axioms EpsNets3D.Transversals.Pools.next
+#print axioms EpsNets3D.Transversals.Pools.crossing
+#print axioms EpsNets3D.Transversals.Pools.lattice
+#print axioms EpsNets3D.Transversals.Pools.Calibrated
+#print axioms EpsNets3D.Transversals.Pools.energy
+#print axioms EpsNets3D.Transversals.Pools.error
+#print axioms EpsNets3D.Transversals.Pools.Calibrated.test
+#print axioms EpsNets3D.Transversals.Pools.drop
+#print axioms EpsNets3D.Transversals.Pools.energy_bounds
+#print axioms EpsNets3D.Transversals.Pools.telescoping
+#print axioms EpsNets3D.Transversals.Pools.lightest
+#print axioms EpsNets3D.Transversals.Pools.purchase
+#print axioms EpsNets3D.Transversals.Pools.locality
+#check EpsNets3D.Transversals.Pools.purchase
+#check EpsNets3D.Transversals.Pools.locality
+#check EpsNets3D.Transversals.Pools.lattice
+#check EpsNets3D.Transversals.Pools.drop
+#check EpsNets3D.Transversals.Pools.telescoping
+
+-- 球面单方程的四点差分、乘子误差、公共超平面与保号投影，以及五个射影标记的平衡。
+#print axioms EpsNets3D.Transversals.Darboux.leverage
+#print axioms EpsNets3D.Transversals.Darboux.pole_error
+#print axioms EpsNets3D.Transversals.Darboux.diameter
+#print axioms EpsNets3D.Transversals.Darboux.diameter_slab
+#print axioms EpsNets3D.Transversals.Darboux.near_square
+#print axioms EpsNets3D.Transversals.Darboux.form
+#print axioms EpsNets3D.Transversals.Darboux.level
+#print axioms EpsNets3D.Transversals.Darboux.defect
+#print axioms EpsNets3D.Transversals.Darboux.numerator
+#print axioms EpsNets3D.Transversals.Darboux.Flat
+#print axioms EpsNets3D.Transversals.Darboux.on_circle
+#print axioms EpsNets3D.Transversals.Darboux.orthogonal
+#print axioms EpsNets3D.Transversals.Darboux.odd_part
+#print axioms EpsNets3D.Transversals.Darboux.stencil
+#print axioms EpsNets3D.Transversals.Darboux.flat_error
+#print axioms EpsNets3D.Transversals.Darboux.score
+#print axioms EpsNets3D.Transversals.Darboux.enlarged
+#print axioms EpsNets3D.Transversals.Darboux.factor
+#print axioms EpsNets3D.Transversals.Darboux.magnify
+#print axioms EpsNets3D.Transversals.Darboux.short_normal
+#print axioms EpsNets3D.Transversals.Darboux.size_after_zoom
+#print axioms EpsNets3D.Transversals.Darboux.stretch
+#print axioms EpsNets3D.Transversals.Darboux.volume
+#print axioms EpsNets3D.Transversals.Darboux.single_derivative
+#print axioms EpsNets3D.Transversals.Darboux.derivative
+#print axioms EpsNets3D.Transversals.Darboux.isotropic
+#print axioms EpsNets3D.Transversals.Darboux.short_arc
+#print axioms EpsNets3D.Transversals.Darboux.identity
+#print axioms EpsNets3D.Transversals.Darboux.multiplier
+#print axioms EpsNets3D.Transversals.Darboux.far_pair
+#print axioms EpsNets3D.Transversals.Darboux.anchored
+#print axioms EpsNets3D.Transversals.Darboux.row
+#print axioms EpsNets3D.Transversals.Darboux.offset
+#print axioms EpsNets3D.Transversals.Darboux.row_identity
+#print axioms EpsNets3D.Transversals.Darboux.row_bound
+#print axioms EpsNets3D.Transversals.Darboux.projected_row
+#print axioms EpsNets3D.Transversals.Darboux.reconstruct
+#print axioms EpsNets3D.Transversals.Darboux.Slab
+#print axioms EpsNets3D.Transversals.Darboux.project
+#print axioms EpsNets3D.Transversals.Darboux.farthest
+#print axioms EpsNets3D.Transversals.Darboux.narrow
+#print axioms EpsNets3D.Transversals.Darboux.dimensionless
+#print axioms EpsNets3D.Transversals.Darboux.Away
+#print axioms EpsNets3D.Transversals.Darboux.recover
+#print axioms EpsNets3D.Transversals.Darboux.square_slab
+#print axioms EpsNets3D.Transversals.Darboux.estimate
+#print axioms EpsNets3D.Transversals.Darboux.scalar_row
+#print axioms EpsNets3D.Transversals.Darboux.witness
+#print axioms EpsNets3D.Transversals.Darboux.uniform_slab
+#check EpsNets3D.Transversals.Darboux.flat_error
+#check EpsNets3D.Transversals.Darboux.multiplier
+#check EpsNets3D.Transversals.Darboux.anchored
+#check EpsNets3D.Transversals.Darboux.projected_row
+#check EpsNets3D.Transversals.Darboux.uniform_slab
+#check EpsNets3D.Transversals.Darboux.square_slab
+#check EpsNets3D.Transversals.Darboux.diameter_slab
+#check EpsNets3D.Transversals.Darboux.near_square
+#check EpsNets3D.Transversals.Darboux.project
+#check EpsNets3D.Transversals.Darboux.magnify
+#check EpsNets3D.Transversals.Darboux.short_arc
+
+-- 双点八次插值、共享因子极限、紧致族缩放和第二小奇异值的例外集费用。
+#print axioms EpsNets3D.Transversals.Pencil.exceptional
+#print axioms EpsNets3D.Transversals.Pencil.small_tail
+#print axioms EpsNets3D.Transversals.Pencil.Pays
+#print axioms EpsNets3D.Transversals.Pencil.combine
+#print axioms EpsNets3D.Transversals.Pencil.numerical_rank
+#print axioms EpsNets3D.Transversals.Pencil.jet
+#print axioms EpsNets3D.Transversals.Pencil.hermite
+#print axioms EpsNets3D.Transversals.Pencil.Good
+#print axioms EpsNets3D.Transversals.Pencil.scaled
+#print axioms EpsNets3D.Transversals.Pencil.compare
+#print axioms EpsNets3D.Transversals.Pencil.two_sites
+#print axioms EpsNets3D.Transversals.Pencil.syzygy
+#print axioms EpsNets3D.Transversals.Pencil.evaluation
+#print axioms EpsNets3D.Transversals.Pencil.survives
+#print axioms EpsNets3D.Transversals.Pencil.product_scale
+#print axioms EpsNets3D.Transversals.Pencil.compactPower
+#print axioms EpsNets3D.Transversals.Pencil.scale
+#print axioms EpsNets3D.Transversals.Pencil.gain
+#print axioms EpsNets3D.Transversals.Pencil.match_power
+#print axioms EpsNets3D.Transversals.Pencil.scale_cost
+#print axioms EpsNets3D.Transversals.Pencil.zoom_cost
+#print axioms EpsNets3D.Transversals.Pencil.gain_six
+#print axioms EpsNets3D.Transversals.Pencil.jet_diameter
+#print axioms EpsNets3D.Transversals.Pencil.compact_cluster
+#check EpsNets3D.Transversals.Pencil.two_sites
+#check EpsNets3D.Transversals.Pencil.compact_cluster
+#check EpsNets3D.Transversals.Pencil.gain
+#check EpsNets3D.Transversals.Pencil.zoom_cost
+#check EpsNets3D.Transversals.Pencil.survives
+#check EpsNets3D.Transversals.Pencil.numerical_rank
+
+-- 卷轴型不等式的守卫、二阶导数、任意严格三次表及椭圆表的球面实现和误差尺度。
+#print axioms EpsNets3D.Transversals.Scroll.slopeShift
+#print axioms EpsNets3D.Transversals.Scroll.shift_large
+#print axioms EpsNets3D.Transversals.Scroll.cubicRow
+#print axioms EpsNets3D.Transversals.Scroll.cubicTest
+#print axioms EpsNets3D.Transversals.Scroll.shiftError
+#print axioms EpsNets3D.Transversals.Scroll.change_identity
+#print axioms EpsNets3D.Transversals.Scroll.cubic_table
+#print axioms EpsNets3D.Transversals.Scroll.cubic_to_sphere
+#print axioms EpsNets3D.Transversals.Scroll.kernel
+#print axioms EpsNets3D.Transversals.Scroll.diag
+#print axioms EpsNets3D.Transversals.Scroll.wedge
+#print axioms EpsNets3D.Transversals.Scroll.diag_derivative
+#print axioms EpsNets3D.Transversals.Scroll.kernel_derivative
+#print axioms EpsNets3D.Transversals.Scroll.product_derivative
+#print axioms EpsNets3D.Transversals.Scroll.curvature
+#print axioms EpsNets3D.Transversals.Scroll.aligned
+#print axioms EpsNets3D.Transversals.Scroll.Ell
+#print axioms EpsNets3D.Transversals.Scroll.quadratic
+#print axioms EpsNets3D.Transversals.Scroll.ellipsePlane
+#print axioms EpsNets3D.Transversals.Scroll.pairPoint
+#print axioms EpsNets3D.Transversals.Scroll.correction
+#print axioms EpsNets3D.Transversals.Scroll.ellipse_identity
+#print axioms EpsNets3D.Transversals.Scroll.ellipse_table
+#print axioms EpsNets3D.Transversals.Scroll.displaced
+#print axioms EpsNets3D.Transversals.Scroll.Test
+#print axioms EpsNets3D.Transversals.Scroll.den
+#print axioms EpsNets3D.Transversals.Scroll.score
+#print axioms EpsNets3D.Transversals.Scroll.clipped
+#print axioms EpsNets3D.Transversals.Scroll.onlyHit
+#print axioms EpsNets3D.Transversals.Scroll.cross
+#print axioms EpsNets3D.Transversals.Scroll.determinant
+#print axioms EpsNets3D.Transversals.Scroll.after
+#print axioms EpsNets3D.Transversals.Scroll.positive
+#print axioms EpsNets3D.Transversals.Scroll.negative
+#print axioms EpsNets3D.Transversals.Scroll.clipped_exclusion
+#print axioms EpsNets3D.Transversals.Scroll.Lift
+#print axioms EpsNets3D.Transversals.Scroll.model
+#print axioms EpsNets3D.Transversals.Scroll.F
+#print axioms EpsNets3D.Transversals.Scroll.G
+#print axioms EpsNets3D.Transversals.Scroll.sphere
+#print axioms EpsNets3D.Transversals.Scroll.pole
+#print axioms EpsNets3D.Transversals.Scroll.exact_model
+#print axioms EpsNets3D.Transversals.Scroll.adjugate_norm
+#print axioms EpsNets3D.Transversals.Scroll.cubic_control
+#print axioms EpsNets3D.Transversals.Scroll.curve_equation
+#print axioms EpsNets3D.Transversals.Scroll.curve_error
+#print axioms EpsNets3D.Transversals.Scroll.plane
+#print axioms EpsNets3D.Transversals.Scroll.change
+#print axioms EpsNets3D.Transversals.Scroll.imagePoint
+#print axioms EpsNets3D.Transversals.Scroll.transfer
+#print axioms EpsNets3D.Transversals.Scroll.keep_sign
+#print axioms EpsNets3D.Transversals.Scroll.finite_table
+#print axioms EpsNets3D.Transversals.Scroll.cubic
+#print axioms EpsNets3D.Transversals.Scroll.realize
+#check EpsNets3D.Transversals.Scroll.clipped_exclusion
+#check EpsNets3D.Transversals.Scroll.curvature
+#check EpsNets3D.Transversals.Scroll.cubic_to_sphere
+#check EpsNets3D.Transversals.Scroll.ellipse_table
+#check EpsNets3D.Transversals.Scroll.cubic_control
+#check EpsNets3D.Transversals.Scroll.displaced
+#check EpsNets3D.Transversals.Scroll.curve_error
+#check EpsNets3D.Transversals.Scroll.realize
+
+-- 共同切线格的严格成员关系、任意多列弦长打包、跨块指数增长和代价。
+#print axioms EpsNets3D.Transversals.Tangent.block
+#print axioms EpsNets3D.Transversals.Tangent.logarithmic_charge
+#print axioms EpsNets3D.Transversals.Tangent.sparse_charge
+#print axioms EpsNets3D.Transversals.Tangent.chord
+#print axioms EpsNets3D.Transversals.Tangent.exact_chord
+#print axioms EpsNets3D.Transversals.Tangent.bounds
+#print axioms EpsNets3D.Transversals.Tangent.inside
+#print axioms EpsNets3D.Transversals.Tangent.outside
+#print axioms EpsNets3D.Transversals.Tangent.above
+#print axioms EpsNets3D.Transversals.Tangent.below
+#print axioms EpsNets3D.Transversals.Tangent.tail
+#print axioms EpsNets3D.Transversals.Tangent.rise
+#print axioms EpsNets3D.Transversals.Tangent.accumulated
+#print axioms EpsNets3D.Transversals.Tangent.falling_step
+#print axioms EpsNets3D.Transversals.Tangent.falling_contradiction
+#print axioms EpsNets3D.Transversals.Tangent.rising_step
+#print axioms EpsNets3D.Transversals.Tangent.rising_contradiction
+#print axioms EpsNets3D.Transversals.Tangent.charge
+#print axioms EpsNets3D.Transversals.Tangent.separated
+#print axioms EpsNets3D.Transversals.Tangent.chord_packing
+#print axioms EpsNets3D.Transversals.Tangent.chord_square
+#print axioms EpsNets3D.Transversals.Tangent.disjoint_gaps
+#print axioms EpsNets3D.Transversals.Tangent.sparse_step
+#print axioms EpsNets3D.Transversals.Tangent.dy
+#print axioms EpsNets3D.Transversals.Tangent.radius
+#print axioms EpsNets3D.Transversals.Tangent.gap
+#print axioms EpsNets3D.Transversals.Tangent.dx_pos
+#print axioms EpsNets3D.Transversals.Tangent.dx_mono
+#print axioms EpsNets3D.Transversals.Tangent.dx_add
+#print axioms EpsNets3D.Transversals.Tangent.dx_sq
+#print axioms EpsNets3D.Transversals.Tangent.dx_zero
+#print axioms EpsNets3D.Transversals.Tangent.unit
+#print axioms EpsNets3D.Transversals.Tangent.radius_bound
+#print axioms EpsNets3D.Transversals.Tangent.central
+#print axioms EpsNets3D.Transversals.Tangent.late
+#print axioms EpsNets3D.Transversals.Tangent.early
+#print axioms EpsNets3D.Transversals.Tangent.jump
+#print axioms EpsNets3D.Transversals.Tangent.halve
+#print axioms EpsNets3D.Transversals.Tangent.internal
+#print axioms EpsNets3D.Transversals.Tangent.span
+#check EpsNets3D.Transversals.Tangent.block
+#check EpsNets3D.Transversals.Tangent.span
+#check EpsNets3D.Transversals.Tangent.internal
+#check EpsNets3D.Transversals.Tangent.chord_packing
+#check EpsNets3D.Transversals.Tangent.chord_square
+#check EpsNets3D.Transversals.Tangent.rise
+#check EpsNets3D.Transversals.Tangent.logarithmic_charge
+#check EpsNets3D.Transversals.Tangent.sparse_step
+#check EpsNets3D.Transversals.Tangent.falling_contradiction
+#check EpsNets3D.Transversals.Tangent.rising_contradiction
+
+-- 临界曲率的端点估计、三访跨度、三次参数的速度恢复、两种四次实现和长区间斜率三的排除。
+#print axioms EpsNets3D.Transversals.Critical.circle
+#print axioms EpsNets3D.Transversals.Critical.directed
+#print axioms EpsNets3D.Transversals.Critical.scaled_equation
+#print axioms EpsNets3D.Transversals.Critical.strict_area
+#print axioms EpsNets3D.Transversals.Critical.swap
+#print axioms EpsNets3D.Transversals.Critical.three_points
+#print axioms EpsNets3D.Transversals.Critical.secant_limit
+#print axioms EpsNets3D.Transversals.Critical.outer_slope
+#print axioms EpsNets3D.Transversals.Critical.radical
+#print axioms EpsNets3D.Transversals.Critical.Q
+#print axioms EpsNets3D.Transversals.Critical.Q₁
+#print axioms EpsNets3D.Transversals.Critical.Q₂
+#print axioms EpsNets3D.Transversals.Critical.Q₃
+#print axioms EpsNets3D.Transversals.Critical.initial
+#print axioms EpsNets3D.Transversals.Critical.lower
+#print axioms EpsNets3D.Transversals.Critical.rad_diff
+#print axioms EpsNets3D.Transversals.Critical.Q_diff
+#print axioms EpsNets3D.Transversals.Critical.Q₁_diff
+#print axioms EpsNets3D.Transversals.Critical.Q₂_diff
+#print axioms EpsNets3D.Transversals.Critical.polynomial_chart
+#print axioms EpsNets3D.Transversals.Critical.axis
+#print axioms EpsNets3D.Transversals.Critical.rate
+#print axioms EpsNets3D.Transversals.Critical.budget
+#print axioms EpsNets3D.Transversals.Critical.axis_diff
+#print axioms EpsNets3D.Transversals.Critical.rate_diff
+#print axioms EpsNets3D.Transversals.Critical.second
+#print axioms EpsNets3D.Transversals.Critical.third
+#print axioms EpsNets3D.Transversals.Critical.derivative_budget
+#print axioms EpsNets3D.Transversals.Critical.graph
+#print axioms EpsNets3D.Transversals.Critical.error
+#print axioms EpsNets3D.Transversals.Critical.first_coeff
+#print axioms EpsNets3D.Transversals.Critical.fourth_coeff
+#print axioms EpsNets3D.Transversals.Critical.sixth_coeff
+#print axioms EpsNets3D.Transversals.Critical.interpolation
+#print axioms EpsNets3D.Transversals.Critical.coefficients
+#print axioms EpsNets3D.Transversals.Critical.positive_speed
+#print axioms EpsNets3D.Transversals.Critical.repeated_visit
+#print axioms EpsNets3D.Transversals.Critical.cap
+#print axioms EpsNets3D.Transversals.Critical.drop
+#check EpsNets3D.Transversals.Critical.cap
+#check EpsNets3D.Transversals.Critical.drop
+#check EpsNets3D.Transversals.Critical.positive_speed
+#check EpsNets3D.Transversals.Critical.budget
+#check EpsNets3D.Transversals.Critical.polynomial_chart
+#check EpsNets3D.Transversals.Critical.Q₂_diff
+#check EpsNets3D.Transversals.Critical.derivative_budget
+#check EpsNets3D.Transversals.Critical.secant_limit
+#check EpsNets3D.Transversals.Critical.outer_slope
+
+-- 标记子集与完整迹分开计数的递归打包、代表修补、窄带与重子路径。
+#print axioms EpsNets3D.Transversals.Marked.Layer
+#print axioms EpsNets3D.Transversals.Marked.Layer.restrict
+#print axioms EpsNets3D.Transversals.Marked.Layer.shows
+#print axioms EpsNets3D.Transversals.Marked.Layer.witness
+#print axioms EpsNets3D.Transversals.Marked.Layer.left
+#print axioms EpsNets3D.Transversals.Marked.Layer.right
+#print axioms EpsNets3D.Transversals.Marked.Layer.zero
+#print axioms EpsNets3D.Transversals.Marked.Layer.last_layer
+#print axioms EpsNets3D.Transversals.Marked.Lists
+#print axioms EpsNets3D.Transversals.Marked.Lists.count
+#print axioms EpsNets3D.Transversals.Marked.representatives
+#print axioms EpsNets3D.Transversals.Marked.net
+#print axioms EpsNets3D.Transversals.Marked.PriceBound
+#print axioms EpsNets3D.Transversals.Marked.PriceBound.total
+#print axioms EpsNets3D.Transversals.Marked.PriceBound.step
+#print axioms EpsNets3D.Transversals.Marked.marked_packing
+#print axioms EpsNets3D.Transversals.Marked.hits
+#print axioms EpsNets3D.Transversals.Marked.rectangles
+#print axioms EpsNets3D.Transversals.Marked.discard
+#print axioms EpsNets3D.Transversals.Marked.central_box
+#print axioms EpsNets3D.Transversals.Marked.chain
+#check EpsNets3D.Transversals.Marked.marked_packing
+#check EpsNets3D.Transversals.Marked.representatives
+#check EpsNets3D.Transversals.Marked.net
+#check EpsNets3D.Transversals.Marked.rectangles
+#check EpsNets3D.Transversals.Marked.discard
+#check EpsNets3D.Transversals.Marked.chain
+
+-- 七元三列的整数应力、共同高度与独立坐标扰动。
+#print axioms EpsNets3D.Transversals.Roster.charge_obstruction
+#print axioms EpsNets3D.Transversals.Roster.charge_row
+#print axioms EpsNets3D.Transversals.Roster.zsum_eq
+#print axioms EpsNets3D.Transversals.Roster.Chart.contraction
+#print axioms EpsNets3D.Transversals.Roster.Chart.evaluate
+#print axioms EpsNets3D.Transversals.Roster.Chart.extract
+#print axioms EpsNets3D.Transversals.Roster.chart0_checked
+#print axioms EpsNets3D.Transversals.Roster.chart1_checked
+#print axioms EpsNets3D.Transversals.Roster.chart2_checked
+#print axioms EpsNets3D.Transversals.Roster.chart3_checked
+#print axioms EpsNets3D.Transversals.Roster.Chart.budget
+#print axioms EpsNets3D.Transversals.Roster.Chart.delta
+#print axioms EpsNets3D.Transversals.Roster.Chart.excludes
+#print axioms EpsNets3D.Transversals.Roster.Chart.failure
+#print axioms EpsNets3D.Transversals.Roster.disjoint_queries
+#print axioms EpsNets3D.Transversals.Roster.four_missing
+#print axioms EpsNets3D.Transversals.Roster.free_ceiling
+#print axioms EpsNets3D.Transversals.Roster.can_free
+#print axioms EpsNets3D.Transversals.Roster.ball_ceiling
+#print axioms EpsNets3D.Transversals.Roster.exact_near
+#check EpsNets3D.Transversals.Roster.Chart.excludes
+#check EpsNets3D.Transversals.Roster.free_ceiling
+#check EpsNets3D.Transversals.Roster.ball_ceiling
+#check EpsNets3D.Transversals.Roster.exact_near
+
+-- 第四章最短禁词、等距样本及短词整数实现。
+#print axioms EpsNets3D.Transversals.Words.validity
+#print axioms EpsNets3D.Transversals.Words.tables
+#print axioms EpsNets3D.Transversals.Words.covers
+#print axioms EpsNets3D.Transversals.Words.dot_pos
+#print axioms EpsNets3D.Transversals.Words.ray
+#print axioms EpsNets3D.Transversals.Words.left_ray
+#print axioms EpsNets3D.Transversals.Words.positive
+#print axioms EpsNets3D.Transversals.Words.compare
+#print axioms EpsNets3D.Transversals.Words.occurs
+#print axioms EpsNets3D.Transversals.Words.index
+#print axioms EpsNets3D.Transversals.Words.index_inj
+#print axioms EpsNets3D.Transversals.Words.canonical
+#print axioms EpsNets3D.Transversals.Words.short
+#print axioms EpsNets3D.Transversals.Words.right_sign
+#print axioms EpsNets3D.Transversals.Words.tails
+#print axioms EpsNets3D.Transversals.Words.quadratic_sign
+#print axioms EpsNets3D.Transversals.Words.forbidden
+#print axioms EpsNets3D.Transversals.Words.admissible
+#print axioms EpsNets3D.Transversals.Words.finite_check
+#print axioms EpsNets3D.Transversals.Words.sampled
+#print axioms EpsNets3D.Transversals.Words.impossible
+#print axioms EpsNets3D.Transversals.Words.closed_win
+#print axioms EpsNets3D.Transversals.Words.critical_order
+#print axioms EpsNets3D.Transversals.Words.linear_gap
+#print axioms EpsNets3D.Transversals.Words.sharp
+#check EpsNets3D.Transversals.Words.short
+#check EpsNets3D.Transversals.Words.admissible
+#check EpsNets3D.Transversals.Words.sampled
+#check EpsNets3D.Transversals.Words.impossible
+#check EpsNets3D.Transversals.Words.sharp

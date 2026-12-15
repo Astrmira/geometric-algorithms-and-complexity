@@ -25,6 +25,8 @@ In \file{experiments/}, use the following two scripts for the coordinate constru
 \file{verify_simultaneous_scales.py} checks the prefix construction.\\
 Notes 39, 41, 44, 45, 48, 52, 54, 57 and 60 contain full arguments and commands. Lean checks the 15-site lower bound in \file{ThreePointWitness} and both 66-site optima in \file{MomentExact}.
 
+The sixteen-site calculation and the seven-symbol affine table have separate inputs. From the book directory run \file{python checks/followup_sources.py} to verify the offline sources at revision \file{26239bc}. The flags \file{--holes} and \file{--graphs} of \file{verify_followup.py} check the order tests and the graph catalogues. The flags \file{--sharp-panel} and \file{--partitions} regenerate the seven-hole panel and the balanced partitions. For the four disjoint affine obstructions, \file{verify_stresses.py} compares the exact inverses with the integer tables in the Lean source when that directory is present. The graph programs \file{verify_pair_ceilings.py} and \file{verify_pair_extension.py} check the induced edge bounds. For the two low-degree counts use \file{verify_pair_shards.py} and \file{verify_pair_two.py}. Their default checks read finite records. Add \file{--enumerate --terminal} to regenerate the records and recompute every terminal rejection. The \href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/main/docs/proof-sources.md}{replay instructions} give dependencies, parameters and the scope of each test. No graph rejection is a claim of geometric realizability for a surviving graph.
+
 \section{Scope and reproducibility}\label{G38}
 
 \heading{What the sharp example settles}

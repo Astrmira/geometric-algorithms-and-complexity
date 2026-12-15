@@ -1,0 +1,36 @@
+\lead{Reusing a sample on a cylinder}
+Let $H_3(N,r)$ denote the unrestricted maximum for balls in $\R^3$. We compare a restricted construction against this unrestricted benchmark.
+\begin{theorem}\label{thm:cylinder-menu}
+For an absolute $\eta_0>0$, $O(\ln N/\ln\ln N)$ samples of $N$ distinct sites each on the same unit circular cylinder suffice to attain $\eta_0H_3(N,r)$ for every integer $1\le r\le N$. All witnessing balls have radius one and contain the origin. On $I=[N^a,N^b]\cap\Z$, $0<a<b<1$, any budget of $k\ge1$ samples permits a simultaneous fraction at least
+\[
+        c_{a,b}\min\{1,k\ln\ln N/\ln N\}.
+\]
+Both assertions also hold on $2z=y^2$ for balls in $\B_\delta^*$ for each $\delta>0$, with variable radii. The construction imposes no coordinate budget.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{thm:polylog} at exponent three. For a component with allowance $M$ and multiplicity $s$, take $m=\floor{M/s}$ base sites and make $s$ distinct nearby copies of each. Strictness on the finite table permits this on the cylinder. A witness through $h=\ceil{r/s}$ base sites has depth at least $r$. Projecting a selection to base sites proves a cost of at least $cm\min\{1,(\ln m)/h\}$ whenever $h\le(\ln m)^3$.
+
+First let $M=N$. Partition $\ln(N/r)\ge U_0$ into doubling bands $[U,2U]$ starting at a sufficiently large constant $U_0$. In a nonempty band write $r_-,r_+$ for the smallest and largest thresholds. Set $D=\ceil{4U}$. Start at $s_0=\max(1,\floor{r_-/D})$, multiply $s$ successively by $D$, and use one sample for each window $[sD,sD^2]$ through the first reaching $r_+$. For $s_0=1$ include $r<D$ in the first window. Since $r_+/r_-\le e^U$ and $s_0\ge r_-/(2D)$, there are $O(1+U/\ln(2+U))$ windows. Throughout,
+\[
+ U-O(1)\le\ln m\le 2U+\ln(2D)<D,\qquad
+ sm\ge N/2,\qquad D^2+1\le(\ln m)^3.
+\]
+Indeed $sD\le r_+$ except possibly for the initial $s=1$. The component bound gives $\Omega((N/r)U)$ on the regular windows, and $\Omega(N\min\{1,(\ln N)/r\})$ on the initial small thresholds. Compare with the VC bound $H_3(N,r)\le C\min\{N,(N/r)(1+\ln(N/r))\}$. For $\ln(N/r)<U_0$ the benchmark is bounded, so one extra sample inside one admissible ball suffices. Summing over doubling bands proves the sample count.
+
+On the polynomial window take $D=\ceil{\ln N}$ and use the same consecutive windows, now numbering $J=O_{a,b}(\ln N/\ln\ln N)$. Give each sample at most $t=\ceil{J/k}$ windows, each with $M=\floor{N/t}$ sites available. Now $m\ge N^{(1-b)/2}$ for large $N$ and $\ln m\le D$. Each component forces $\Omega_{a,b}((M/r)\ln N)$ purchases at its own thresholds, provided the other sites avoid its witnesses.
+
+\lead{Isolating the components}
+Use Section~\ref{sec:intervalgeom} with $b=1$ there. Write a site as $(w,V(y))$, the center as $(A,uA V(s'))$ with $u=w_a/16$, $A=2u/(1+u^2)$. Rotate each component into a separate short arc, possible by enlarging the encoding base. Multiply its $w$ and $u$ by a common $\mu\in(0,1]$, recomputing $A$. The ratio $w/A=8(1+u^2)w/w_a$ and the coefficient of $1-V(y)\cdot V(s')$ change by bounded factors. The strict exponent gaps in the encoding absorb these factors uniformly. Between arcs let $g>0$ be a lower bound on $1-V\cdot V'$. Choose successive $\mu$ small enough that earlier sites have $w/A>2$ for the new centers and new sites have $w/A<g/4$ for earlier centers. The ball inequality fails strictly in both directions. Center norms stay below one. Clone after isolation and put spare sites far along the cylinder.
+
+For the planar encoding $(x/A-1)^2+(y/B-1)^2<1$, shift the vertical site and center coordinates together into separate small intervals in $[1,2]$, using the new center coordinate as $B$. This retains the exponent comparisons. Scale $x,A$ together as above. A positive lower bound for $(y/B-1)^2$ across intervals gives the same isolation. For clarity, the lift \eqref{eq:lift} now requires a modified linear coefficient. With $v=A/B$, use
+\[
+       c=(2\tau^2\lambda A,\,2\tau^3\lambda A v,\,1-\tau^2v^2),
+       \qquad r_c^2=c_y^2+c_z^2 .
+\]
+The power divided by $4\tau^4\lambda^2$ is exactly
+\[
+        A^2\bigl((x/A-1)^2+(y/B-1)^2-1\bigr)+\lambda^2y^4.
+\]
+Choose $\tau>0$ with $0<\tau^2 v^2<\min(\delta,1/2)$ for every label, then $\lambda>0$ sufficiently small for the finite strict comparisons. At $\lambda=0$ the limiting radii are $1-\tau^2v^2$ and $(0,0,1)$ is strictly inside. Small positive $\lambda$ retains both properties, and tangency to the axis follows from $r_c^2=c_y^2+c_z^2$. This proves the second realization.
+\end{proof}
+\sources{Notes 77, 108 and 117, and the \recent{c3-cylinder-menu}{cylinder construction}.}
