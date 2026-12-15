@@ -18,7 +18,7 @@ variable [IsProbabilityMeasure μ]
 
 theorem Samples.anchors (s : Samples v b p μ) (gp : Regular v) (eu : Euler3)
     (sup : Supported μ) (e : Fits R v) (l : Rich R p q) (lo : q ∈ Set.Icc (0:ℝ) 1)
-    (ht : 5 ≤ t) (c : Continuous f) (u : ∀ z ∈ Set.Icc (0:ℝ) 1, 0 ≤ f z) :
+    (ht : 2 ≤ t) (c : Continuous f) (u : ∀ z ∈ Set.Icc (0:ℝ) 1, 0 ≤ f z) :
     usefulMass R p t * wedge f q ≤ avg μ (beta t f) := by
   have a (ε : ℝ) (r : 0 < ε) :
       usefulMass R p t * wedge f q ≤

@@ -9,34 +9,36 @@ open scoped Classical
 noncomputable section
 
 abbrev Master (I : Type) := Bool × I
-abbrev Edge (I : Type) := Fin 72 × I
-abbrev Label (I : Type) := Master I ⊕ Edge I
+/-- 章节中的两种公式构造共用同一套校验和读出证明。 -/
+abbrev Maps (I : Type) (ℓ : ℕ) := Fin ℓ → Perm I
+abbrev Edge (I : Type) (ℓ : ℕ := 72) := Fin ℓ × I
+abbrev Label (I : Type) (ℓ : ℕ := 72) := Master I ⊕ Edge I ℓ
 abbrev Pattern := Bool × Bool
-abbrev Clauses (I : Type) := Edge I × Pattern
+abbrev Clauses (I : Type) (ℓ : ℕ := 72) := Edge I ℓ × Pattern
 
-variable {I : Type}
+variable {I : Type} {ℓ : ℕ}
 
-def left (e : Edge I) : Master I := (false,e.2)
-def right (F : Table I) (e : Edge I) : Master I := (true,F e.1 e.2)
+def left (e : Edge I ℓ) : Master I := (false,e.2)
+def right (F : Maps I ℓ) (e : Edge I ℓ) : Master I := (true,F e.1 e.2)
 
-def inputs (F : Table I) (e : Edge I) : Fin 3 → Label I :=
+def inputs (F : Maps I ℓ) (e : Edge I ℓ) : Fin 3 → Label I ℓ :=
   ![.inl (left e),.inl (right F e),.inr e]
 
-def tag (F : Table I) (o : Occ (Clauses I)) : Label I := inputs F o.1.1 o.2
+def tag (F : Maps I ℓ) (o : Occ (Clauses I ℓ)) : Label I ℓ := inputs F o.1.1 o.2
 
 def odd (p : Pattern) : Fin 3 → Bool := ![p.1,p.2,!(xor p.1 p.2)]
 
-def reject (o : Occ (Clauses I)) := odd o.1.2 o.2
+def reject (o : Occ (Clauses I ℓ)) := odd o.1.2 o.2
 
-variable {F : Table I} (σ : Rotation (tag F))
-def graph : Reduction (Clauses I) (Label I) := ⟨tag F,reject,σ⟩
+variable {F : Maps I ℓ} (σ : Rotation (tag F))
+def graph : Reduction (Clauses I ℓ) (Label I ℓ) := ⟨tag F,reject,σ⟩
 
-theorem distinct (F : Table I) (c : Clauses I) :
+theorem distinct (F : Maps I ℓ) (c : Clauses I ℓ) :
     Function.Injective (fun i => tag F (c,i)) := by
   intro i j
   fin_cases i <;> fin_cases j <;> simp [tag,inputs,left,right]
 
-def complete (F : Table I) (x : Master I → Bool) : Label I → Bool
+def complete (F : Maps I ℓ) (x : Master I → Bool) : Label I ℓ → Bool
   | .inl p => x p
   | .inr e => xor (x (left e)) (x (right F e))
 
@@ -51,7 +53,7 @@ theorem extends_bits (x : Master I → Bool) :
     · exact ⟨1,r⟩
   · exact ⟨0,l⟩
 
-theorem only_extensions {y : Label I → Bool} (s : Satisfies (graph σ) y) :
+theorem only_extensions {y : Label I ℓ → Bool} (s : Satisfies (graph σ) y) :
     ∃ x, y = complete F x := by
   let x := fun i => y (.inl i)
   refine ⟨x,?_⟩
@@ -69,11 +71,14 @@ theorem only_extensions {y : Label I → Bool} (s : Satisfies (graph σ) y) :
       generalize xor (x (left e)) (x (right F e)) = b at h ⊢
       cases a <;> cases b <;> simp_all
 
+theorem clause_count [Fintype I] (ℓ : ℕ) : Fintype.card (Clauses I ℓ) = 4 * ℓ * Fintype.card I := by
+  simp [Clauses,Edge,Pattern];ring
+
 theorem m_count [Fintype I] : Fintype.card (Clauses I) = 288 * Fintype.card I := by
   simp [Clauses,Edge,Pattern]; omega
 
 theorem optimum [Fintype I] (x : Master I → Bool) :
-    ∃ J, Independent (graph σ) J ∧ J.card = 4*Fintype.card (Clauses I) ∧
+    ∃ J, Independent (graph σ) J ∧ J.card = 4*Fintype.card (Clauses I ℓ) ∧
       Codes (graph σ) J (complete F x) :=
   from_truth _ _ (extends_bits σ x)
 

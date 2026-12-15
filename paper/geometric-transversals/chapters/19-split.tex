@@ -50,7 +50,7 @@ On each retained check assign each variable to a side seeing it, using both side
 \end{proof}
 
 \heading{An alternative with shorter variable cycles}
-The lower bound $2^{M/24600}$ also holds on a family in which each variable occurs at most twelve times. This variant uses a cubic graph in place of the table.
+The lower bound $2^{M/24600}$ also holds on a family in which each variable occurs at most twelve times. We give a cubic-graph proof and a finite counting proof of this assertion.
 \begin{proof}
 Use the \followup{b1-all-split-representatives}{edge parity construction} with the unpadded variable cycles of the formula reduction. Take a simple cubic graph $X$ on $n\ge4$ vertices in which every set of $a\le n/2$ vertices has at least $a/16$ outgoing edges. Such graphs exist in unbounded orders by~\cite{Friedman}, since $23/8>2\sqrt2$ and the Laplacian estimate for a centered indicator gives $(3-23/8)a(1-a/n)\ge a/16$ whenever the second adjacency eigenvalue is at most $23/8$.
 
@@ -71,4 +71,22 @@ Greedy matching among mixed edges retains at least $k/5\ge n/4100$ disjoint edge
 For each signature $\beta$ take a maximum independent set $J_\beta$ and its restrictions $D_\beta,E_\beta$. The diagonal entries are one. Any extension attaining $4M$ must give identical readings on its two sides, proving that the off-diagonal entries vanish. Moreover, every conditional maximizer in column $E_\beta$ gives a maximum independent set, so even rows outside this submatrix can serve at most one of these columns. This proves the shorter-cycle variant since $n/4100=M/24600$.
 \end{proof}
 
-The identity submatrix also gives the same lower bound on rank over every field and on the number of all-one rectangles covering the ones. The master assignment zero already supplies a solution. The lower bounds concern representing the answers to many restrictions simultaneously. They impose no running-time bound on finding one solution or deciding the original budget.
+\begin{proof}[Finite counting proof of the shorter-cycle bound]
+For each integer $q\ge1$, take $N=2050q$ indices on each side. Use the identity and two independent uniform permutations as the three bijections. We claim that one can choose the permutations so that whenever
+\[
+  32q\le |U|\le N/2,\qquad |D|\le 2q ,
+\]
+some bijection sends a member of $U$ outside $U\cup D$. Enlarge $D$ to size $2q$ for the count. Write $a=|U|$, $X=\binom Na$, $Y=\binom N{2q}$. For fixed $U,D$, the probability of failure is at most $(Y/X)^2$ since $\binom{a+2q}a\le Y$. We have $Y\le (eN/(2q))^{2q}\le 2^{26q}$ and
+$X\ge\binom N{32q}\ge ((N-32q+1)/(32q))^{32q}\ge 2^{160q}$.
+Thus the sum of the failure probabilities is at most $(1025q+1)2^{-82q}<1$.
+
+Each master now occurs twelve times, each check bit four times, and $M=12N=24600q$. Suppose a maximal matching of usable checks has fewer than $q$ edges. Let $X_L,X_R$ be its endpoint sets and $D=X_L\cup X_R$ on the common index set. Write $U_B$ for the indices outside $D$ whose left master is seen by $B$. The identity checks show that outside $D$ the same indices have their right master seen by $B$. Indeed any check avoiding the matched endpoints is unusable, so all its variables are seen by just one side. The three bijections therefore send $U_B$ into $U_B\cup D$.
+
+Put $b=|U_B|$. At most $b+2q$ masters in each part are seen by $B$, and the number of check bits seen by $B$ is at most $3(b+4q)$, counting checks at discarded endpoints separately. Hence
+\[
+  9M/8-1/2\le |B|\le M+4\bigl(6(b+2q)+3(b+4q)\bigr).
+\]
+This implies $b\ge32q$, and the property of the bijections forces $b>N/2$. The same argument gives $|U_A|>N/2$, impossible since the identity checks force $U_A\cap U_B=\varnothing$. The resulting matching has size at least $q=M/24600$. The signature argument above applies unchanged.
+\end{proof}
+
+The identity submatrix also gives the same lower bound on rank over every field and on the number of all-one rectangles covering the ones. A rectangle containing two distinct diagonal ones would contain an off-diagonal zero. The master assignment zero already supplies a solution. The lower bounds concern representing the answers to many restrictions simultaneously. They impose no running-time bound on finding one solution or deciding the original budget.

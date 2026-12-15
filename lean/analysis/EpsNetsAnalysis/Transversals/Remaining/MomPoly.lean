@@ -39,7 +39,7 @@ theorem Passes.scale {h : 0 < t} (a : Passes v p q h μ f) (c : ℝ) :
   exact Tendsto.const_mul _ a
 
 theorem Samples.polynomial (s : Samples v b p μ) (gp : Regular v) (eu : Euler3)
-    (sup : Supported μ) (q : ℝ) (ht : 5 ≤ t) (h : 0 < t) (P : Polynomial ℝ) :
+    (sup : Supported μ) (q : ℝ) (ht : 2 ≤ t) (h : 0 < t) (P : Polynomial ℝ) :
     Passes v p q h μ (fun x => P.eval x) := by
   induction P using Polynomial.induction_on' with
   | add f g a d =>

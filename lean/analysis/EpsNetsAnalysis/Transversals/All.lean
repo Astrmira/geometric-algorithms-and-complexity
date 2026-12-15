@@ -153,4 +153,7 @@ public import EpsNetsAnalysis.Transversals.Remaining.HullLimit
 public import EpsNetsAnalysis.Transversals.Remaining.TentConclusion
 public import EpsNetsAnalysis.Transversals.Remaining.RecordTheorem
 public import EpsNetsAnalysis.Transversals.Remaining.RecordExtremum
+public import EpsNetsAnalysis.Transversals.Proof17.AssignmentLimit
 public import EpsNetsAnalysis.Transversals.Remaining.ElevenTheorem
+public import EpsNetsAnalysis.Transversals.Proof19.StrictBound
+public import EpsNetsAnalysis.Transversals.Proof19.GirthTest

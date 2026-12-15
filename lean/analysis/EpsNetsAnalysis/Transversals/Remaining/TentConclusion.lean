@@ -42,7 +42,7 @@ theorem Samples.tent [IsProbabilityMeasure μ] (s : Samples v b p μ) (gp : Regu
     (ht : 5 ≤ t) (hj : 0 < j) (hi : j < n) :
     usefulMass R p t * denominator n j q ≤ avg μ (numerator t n j) := by
   rw [← sup.tent t hj hi,← tent_denom hj hi lo.1]
-  exact s.anchors gp eu sup e l lo ht (canopy_ct _ _)
+  exact s.anchors (t:=t) gp eu sup e l lo (by omega) (canopy_ct _ _)
     (fun _ r => (canopy_values (show 0 < n by omega) hj r.1).1)
 
 end

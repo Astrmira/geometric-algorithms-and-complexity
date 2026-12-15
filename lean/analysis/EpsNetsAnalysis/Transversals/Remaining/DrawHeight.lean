@@ -28,9 +28,10 @@ theorem points_max (w : I → Space 3) (x : A → I) :
     (points w (support x)).card ≤ Fintype.card A :=
   (card_le_card (points_sub ..)).trans (card_image_le.trans (by simp))
 
-theorem Samples.height (h : Samples v b p μ) (gp : Regular v) (eu : Euler3) :
-    Heights v p μ := by
-  intro m l _
+theorem Samples.height_all (h : Samples v b p μ) (gp : Regular v) (eu : Euler3) :
+    ∀ m : ℕ, 4 ≤ m → Tendsto (fun n => fixedHeights (divided p n) (v n) m)
+      rising (𝓝 (vertices μ m)) := by
+  intro m l
   let g (n : ℕ) (x : Fin m → Copies I n) := 2 + facets (b n) x 0/2
   have u : Tendsto (fun n => (iid (divided p n) (Fin m)).avg (g n)) rising
       (𝓝 (vertices μ m)) := by
@@ -61,6 +62,9 @@ theorem Samples.height (h : Samples v b p μ) (gp : Regular v) (eu : Euler3) :
     constructor <;> linarith [Nat.cast_nonneg (α:=ℝ) m,Nat.cast_nonneg (α:=ℝ) (m.choose 3)]
   refine (transfer p (M:=(m:ℝ)+2+m.choose 3) (f:=f) (g:=g) (by positivity) a r u).congr' (Eventually.of_forall fun n => ?_)
   exact sample_product (divided p n) m (fun S => ((points (v n) S).card:ℝ))
+
+theorem Samples.height (h : Samples v b p μ) (gp : Regular v) (eu : Euler3) :
+    Heights v p μ := fun m hm _ => h.height_all gp eu m (by omega)
 
 end
 end EpsNets3D.Transversals.Records

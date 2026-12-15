@@ -32,7 +32,7 @@ open MeasureTheory
 variable {v : Cloud I} {b : Frame v} {μ : Measure ℝ}
 
 theorem Samples.power (s : Samples v b p μ) (gp : Regular v) (eu : Euler3)
-    (q : ℝ) (ht : 5 ≤ t) (h : 0 < t) (r : ℕ) :
+    (q : ℝ) (ht : 2 ≤ t) (h : 0 < t) (r : ℕ) :
     Tendsto (fun n => functional (v n) (divided p n) q h (fun z => z^r)) rising
       (𝓝 (avg μ (profile t (r+3)) / (((r:ℝ)+1)*(r+2)))) := by
   simp only [functional_power]

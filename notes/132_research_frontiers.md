@@ -18,7 +18,7 @@
 | [B1.4 时间界](136_exact_algorithm_plan.md#time) | 把分组、生成、筛选和递归的全部费用换回子句数，先争取改进确定性 $2^{O(M/\sqrt{\log M})}$ 基准 | 分别记录受限图族、任意 3-SAT 和全体 NP 的结论 |
 | [B5 表示与证明](#b5) | 复核导航多面体的扩展下界，另求次线性残差目标的分裂轮数 | 描述全部最优解和计算最优值分开研究 |
 
-**可独立推进。** [A1](#a1) 真实检索、[A2](#a2) 平面无向拼接、[A5](#a5) 维数归约复核继续保留。[B2](#b2) 研究最坏情形的固定间隙，[B3](#b3) 可先固定 $p=0.52$、密度 4，[B4](#b4) 另核对分布归约。几何线优先 [C1](#c1) 自由三维球同一样本和 [C2](#c2) 位长。短题可选 [A4](#a4) 三维常数、[C4](#c4) 有限轴比集、[C5](#c5) 的 $H_{16}$ 或 [C6](#c6) 刻面横截速度。
+**可独立推进。** [A1](#a1) 真实检索、[A2](#a2) 平面无向拼接、[A5](#a5) 维数归约复核继续保留。[B2](#b2) 研究最坏情形的固定间隙，[B3](#b3) 可先固定 $p=0.52$、密度 4，[B4](#b4) 另核对分布归约。几何线优先 [C1](#c1) 自由三维球同一样本和 [C2](#c2) 位长。短题可选 [C4](#c4) 有限轴比集、[C5](#c5) 的 $H_{16}$ 或 [C6](#c6) 刻面横截速度。[A4](#a4) 暂停本地推导，等合作者更新后再复核。
 
 ## 全部方向
 
@@ -86,16 +86,21 @@
 $g_1$ 为有限非空单源需求上整数最优出度除以单位费用分数最优值的上确界。当前范围为
 
 $$
- \frac{33}{14}\le g_1(\mathbb R^3)\le4.90,\qquad
+ \frac{33}{14}\le g_1(\mathbb R^3)\le4.88,\qquad
  \frac{33}{14}\le g_1(\mathbb H^3)\le5.99 .
 $$
 
+**2026-12-15 进度。** 记整数最优值为 $K$，分数最优值为 $W$。欧氏三维有两个独立问题。
+
+- **固定 $K=3$。** 记 $G_3=\sup_{K=3}3/W$。[合作者的加权点对深度推导](https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/1b50872e1d2b3cdf952e79fa3fdb873d5c83c3dc8702f4e0db0407b90e61f8e2/experiments/frontier_followup/a4-segment-depth-good-triples/README.md)给出 $G_3\le2.76954$。本地另有待复核的等式 $G_3=3(1-\delta_\downarrow)$。在有限加权点集上，对每对点取包含二者的闭下半空间的最小概率质量，再取所有点对的最大值，最后对所有点集和权重取下确界，得到 $\delta_\downarrow$。构造已核验三个规模，一般证明待独立复核。
+- **全局间隙能否超过 3。** [小分数值定理](42_euclidean_three_dimensional_gap.md#L121)与[三维吻数界](../paper/geometric-transversals/chapters/17-depth.tex#L256)将可能的反例限制为 $5\le K\le12$。即使确定 $G_3$，仍需单独处理这些情形。
+
 | 子问题 | 当前边界和下一步 |
 |---|---|
-| 欧氏下界 | [47](47_egsw28_all_m_certificate.md) 给全参数证书，[58](58_egsw28_orientation_limit.md) 排除只在该 28 点构造里重新分配端点和权重。要换构型并证明作为候选的目标点不能廉价替换。旧稿问整数最优值至少四时能否使比值超过 3。[42 §5](42_euclidean_three_dimensional_gap.md#L158) 将必要条件提高到至少五。若比值超过 3 且最优值为四，则分数值小于 $4/3<3/2$，至多需要三点，矛盾。 |
-| 欧氏上界 | [42](42_euclidean_three_dimensional_gap.md) 的 6 是按距离贪心的最坏比值。[63](63_halfspace_sampling_gap.md)、[69](69_anchor_moment_halfspaces.md)、[114](114_navigation_records.md) 将最优解间隙上界逐步降到 4.90。下一步用自诱导覆盖中候选和需求来自同一点集的限制。 |
+| 欧氏下界 | [47](47_egsw28_all_m_certificate.md) 给出 $K=3$ 时趋近 $33/14$ 的全参数证书。[58](58_egsw28_orientation_limit.md) 排除只在该 28 点构造里重新分配端点和权重。新构型仍须排除用目标点替换候选点的廉价覆盖。 |
+| 欧氏上界 | [42](42_euclidean_three_dimensional_gap.md) 的 6 是按距离贪心的最坏比值。[63](63_halfspace_sampling_gap.md)、[69](69_anchor_moment_halfspaces.md)、[114](114_navigation_records.md) 将最优解间隙上界逐步降到 4.90，[总稿第 17 章](../paper/geometric-transversals/chapters/17-record.tex#L4) 进一步降到 4.88。 |
 | 双曲三维 | [09](09_hyperbolic_blowup_and_3d_33_14.md) 的下界与 [115](115_poisson_halfspace_nets.md) 的一般三维半空间强网上界之间仍有空间。区分一般候选、凸位置及有理双曲表示。[113](113_disk_records.md) 的 5.952 依赖凸位置。 |
-| 点对深度 | [61](61_plane_depth_sweep.md) 对有内点的点集给出双侧平面深度至少 $0.1089596426\ldots\,n-O(1)$ 的点对。能否提高保证或匹配构造？区分经过两点的平面与包含两点的半空间。[原稿](../paper/manuscript.tex#L924) 提出由 EGSW 平面深度猜想推导 $(3+\sqrt3)/2$ 的条件下界，需核对深度定义和提升。该值未计入已证常数。 |
+| 点对深度 | [61](61_plane_depth_sweep.md) 对有内点的点集给出双侧平面深度至少 $0.1089596426\ldots\,n-O(1)$ 的点对。能否提高保证或匹配构造？经过两点的平面与包含两点的下半空间须分开处理。若上述等式成立，[EGSW 的圆深度紧性猜想](https://arxiv.org/pdf/2611.19600#page=21) 将推出 $G_3\ge(3+\sqrt3)/2$。该值未计入已证常数。 |
 
 **已答部分。** [07](07_2d_exact_gap_theorem.md) 给出单圆周 $4/3$、欧氏及双曲平面 2。双曲四维起间隙无界，见 [14](14_path_c_h4_and_3d_balls.md)。[40](40_quadratic_euclidean_self_cover.md) 与 [111](111_navigation_leading_terms.md) 将欧氏高维阶定为 $\Theta(d^2)$，单源主项为 $(d/2)\ln\kappa(d)$，其中 $\kappa(d)$ 是吻数。在 $d,N$ 一起趋于无穷时，[111 式 (1)–(2)](111_navigation_leading_terms.md#L3) 给单源、全图有向和全图无向的共同首项 $\min\{(d/2)\ln\kappa(d),\ln N\}$。单源限制分数费用至多 $w\to\infty$ 时还需和 $(d/2)\ln w$ 取最小。不限总点数时，[固定预算界](../lean/analysis/EpsNetsAnalysis/Transversals/Budget16/Upper.lean)对所有 $w\ge2$ 给出 $\Theta(d\min\{d,\ln w\})$。保留共同首项的单源整数构造在固定相对误差下每坐标只需 $O_\delta(d)$ 位。固定低维的精确值须另求。
 

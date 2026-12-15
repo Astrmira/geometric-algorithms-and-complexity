@@ -34,7 +34,7 @@ theorem trials_const (w : I → E) (p : Law I) (q : ℝ) (h : 0 < t) (a : ℝ) :
 
 theorem Samples.race {v : Cloud I} {b : Frame v} {μ : Measure ℝ}
     (s : Samples v b p μ) (gp : Regular v) (eu : Euler3) (q : ℝ)
-    (ht : 5 ≤ t) (h : 0 < t) (r : ℕ) :
+    (ht : 2 ≤ t) (h : 0 < t) (r : ℕ) :
     Tendsto (fun n => trials (v n) (divided p n) q h (fun D =>
       D.race (divided p n) (r+2))) rising (𝓝 (avg μ (profile t (r+3)))) := by
   have top := s.sep gp eu t (r+3) ht (by omega)

@@ -45,6 +45,11 @@ python -X utf8 -B reproduce.py --run all --jobs 2 --logs ../gac-logs
 & ./lean/check.ps1
 Push-Location ./lean/analysis
 lake env lean ../../paper/geometric-transversals/checks/ResearchChecks.lean
+lake env lean ../../paper/geometric-transversals/checks/ProofRoutes.lean
+foreach ($name in 'TwoB','Congruent','FiniteBalls','Nineteen','BranchTetrahedra') {
+    lake env lean "checks/$name.lean"
+    if ($LASTEXITCODE) { throw "专项核验失败 $name" }
+}
 Pop-Location
 Push-Location ./lean/critical
 lake build
@@ -52,19 +57,26 @@ lake env lean HuaKongLean.lean
 Pop-Location
 ```
 
-未使用 PowerShell 时，可在 `lean/` 执行 `lake build` 和 `lake env lean checks/Certificates.lean`。进入 `lean/analysis/` 后，依次执行 `lake build`、`lake env lean checks/Axioms.lean`、`lake build EpsNetsAnalysis.Transversals.All` 与 `lake env lean checks/Transversals.lean`。另两组独立查询的工作目录与上面相同。逐项检查查询有输出且只使用标准公理 `propext`、`Classical.choice`、`Quot.sound`。
+未使用 PowerShell 时，可在 `lean/` 执行 `lake build` 和 `lake env lean checks/Certificates.lean`。进入 `lean/analysis/` 后，依次执行 `lake build`、`lake env lean checks/Axioms.lean`、`lake build EpsNetsAnalysis.Transversals.All` 与 `lake env lean checks/Transversals.lean`。其他独立查询的工作目录与上面相同。逐项检查查询有输出且只使用标准公理 `propext`、`Classical.choice`、`Quot.sound`。
 
 | 入口 | `#print axioms` 数 | 用途 |
 |---|---:|---|
 | [基础层](../lean/checks/Certificates.lean) | 19 | 几何与概率证书 |
 | [分析层](../lean/analysis/checks/Axioms.lean) | 222 | 实数及分析推论 |
-| [总稿增量](../lean/analysis/checks/Transversals.lean) | 7811 | 新增的定理、辅助引理和含证明的构造定义 |
+| [总稿增量](../lean/analysis/checks/Transversals.lean) | 9561 | 新增的定理、辅助引理和含证明的构造定义 |
 | [论文选录](../paper/geometric-transversals/checks/ResearchChecks.lean) | 123 | 单独的交叉核查，与前表存在重叠 |
+| [论文证明路径](../paper/geometric-transversals/checks/ProofRoutes.lean) | 39 | 第 4–6、9、13 章的专项抽查 |
+| [五组专项核查](../lean/analysis/checks/) | 99 | 上述五个文件依次为 80、2、4、3、10 条 |
+| [一般半空间与圆盘](../lean/analysis/full/Proof.lean) | 15 | 含外部四色定理的独立入口 |
 | [独立小规模工程](../lean/critical/HuaKongLean.lean) | 2 | 临界球迹和锚定椭圆 |
 
-[check.ps1](../lean/check.ps1) 检查前三项共 8052 次查询。查询次数不能换算成独立定理数或全书形式化百分比。对结论还要核对变量范围、量词次序、问题模型和外部假设。附录 C 与[章节映射表](../lean/analysis/checks/Transversals.md)是这一步的入口。
+[check.ps1](../lean/check.ps1) 检查前三项共 9802 次查询。查询次数不能换算成独立定理数或全书形式化百分比。对结论还要核对变量范围、量词次序、问题模型和外部假设。附录 C 与[章节映射表](../lean/analysis/checks/Transversals.md)是这一步的入口。
 
-第 17 章可从[上确界定理](../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/RecordExtremum.lean)和[加权版](../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/RecordTheorem.lean)回溯。任意有限非空导航实例满足严格上界，取上确界后为弱不等式。三条显式数学前提不计作额外公理，审查时应同时查看 `Euler3`、`Welzl3`、`FourColors` 的定义。独立复算命令为 `python -B -X utf8 paper/geometric-transversals/checks/verify_terminal.py --lean`。
+第 17 章可从[上确界定理](../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/RecordExtremum.lean)和[加权版](../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/RecordTheorem.lean)回溯。任意有限非空导航实例满足严格上界，取上确界后为弱不等式。三维 k-集恒等式、浅层面估计和至多 13 点的独立集下界均已在主工程证明。该区间不依赖外部四色定理。独立复算命令为 `python -B -X utf8 paper/geometric-transversals/checks/verify_terminal.py --lean`。
+
+一般半空间的 5.99 与凸位置半空间及圆盘的 5.952 另行核验。在 `lean/analysis` 中运行 `python -X utf8 -B full/check.py --jobs 3`。[脚本](../lean/analysis/full/check.py)使用锁定的四色定理源码，可用 `--source` 指定含相应提交的本地 Git 仓库。首次无缓存运行需要联网。15 条独立查询不计入主清单。
+
+第 19 章的[固定维数判定](../lean/analysis/EpsNetsAnalysis/Transversals/Proof19/BudgetDecision.lean)显式加入预算不等式。无预算优化的阶数界见第 18 章。近似归约核验有限构造与两个方向的蕴含，经典源问题的困难性、机器运行时间和无向平面装配条件的适用范围请对照附录 C。
 
 第 16 章可从[主定理与推论的对应表](../lean/analysis/checks/Transversals.md#第-16-章的共同首项)开始。检查 `Navigation16.common` 时要区分预算下界和无预算下界。检查 `Budget16.indexed` 时要展开 `Witness`，确认增加源点后的点数、精度和两项费用属于同一组坐标。核验清单还单列了 `Tower.ledger` 和 `Embedding16.encode` 这两个包含证明的构造定义。
 

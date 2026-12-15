@@ -22,11 +22,11 @@ theorem gaps_above {x : ℝ} (h : x < 33/14) :
   exact ⟨_,⟨Cluster.Node m,inferInstance,inferInstance,v,i,e,rfl⟩,a⟩
 
 -- 每个有限实例的上界严格，取上确界后只能写弱不等式。
-theorem record_interval (eu : Euler3) (wel : Welzl3) (ct : FourColors) :
+theorem record_interval :
     33/14 ≤ sSup sourceGaps ∧ sSup sourceGaps ≤ 122/25 := by
   have b : 122/25 ∈ upperBounds sourceGaps := by
     rintro _ ⟨I,fi,ne,v,_,e,rfl⟩
-    exact (records_upper eu wel ct e).le
+    exact (records_upper e).le
   constructor
   · by_contra! h
     obtain ⟨z,hz,g⟩ := gaps_above h

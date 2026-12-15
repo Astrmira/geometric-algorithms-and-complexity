@@ -31,7 +31,7 @@ theorem profile_eq (p : Law I) {v : I → Space 3} (b : Selector v) (t s : ℕ) 
 variable {v : Cloud I} {b : Frame v} {μ : Measure ℝ}
 
 theorem Samples.sep (h : Samples v b p μ) (gp : Regular v) (eu : Euler3)
-    (t s : ℕ) (ht : 5 ≤ t) (hs : 3 ≤ s) :
+    (t s : ℕ) (ht : 2 ≤ t) (hs : 3 ≤ s) :
     Tendsto (fun n => separation (divided p n) (v n) t s) rising (𝓝 (avg μ (profile t s))) := by
   let m := s+t
   let d : ℝ := (m.choose s:ℝ)

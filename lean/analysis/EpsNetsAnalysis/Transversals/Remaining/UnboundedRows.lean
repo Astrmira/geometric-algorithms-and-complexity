@@ -9,28 +9,27 @@ open scoped Classical
 noncomputable section
 
 open MixedChecks Splits
-variable {I : Type} [Fintype I] {F : Table I} (σ : Rotation (tag F))
-  {A B : Finset (Node (Clauses I))}
+section
+variable {I : Type} {ℓ : ℕ} [Fintype I] {F : Maps I ℓ} (σ : Rotation (tag F))
+  {A B : Finset (Node (Clauses I ℓ))}
 variable {q : ℕ}
 
-def RowBound (A B : Finset (Node (Clauses I))) (q : ℕ) :=
-  ∃ r : ℕ, 3*q ≤ r ∧
+def RowsAt (A B : Finset (Node (Clauses I ℓ))) (bound : ℕ) :=
+  ∃ r : ℕ, bound ≤ r ∧
     (∃ L : (Fin r → Bool) → Choice A, ∃ R : (Fin r → Bool) → Choice B,
-      ∀ i j, score (graph σ) (L i) (R j) = 4*Fintype.card (Clauses I) ↔ i = j) ∧
+      ∀ i j, score (graph σ) (L i) (R j) = 4*Fintype.card (Clauses I ℓ) ↔ i = j) ∧
     ∀ rows, Represents (score (graph σ) (A:=A) (B:=B))
-      (4*Fintype.card (Clauses I)) rows → 2^r ≤ rows.card
+      (4*Fintype.card (Clauses I ℓ)) rows → 2^r ≤ rows.card
 
-theorem rows_for_split (n : Fintype.card I = 200*q)
-    (g : Cross F (4*q)) (v : Cross (reverse F) (4*q))
-    (m : MaxInd (graph σ) (A ∪ B)) (d : Disjoint A B)
-    (ab : A.card ≤ B.card+1) (ba : B.card ≤ A.card+1) :
-    RowBound σ A B q := by
-  obtain ⟨S,p,l⟩ := matching σ n g v m d ab ba
+theorem of_partners (bound : ℕ) (m : MaxInd (graph σ) (A ∪ B)) (d : Disjoint A B)
+    (matched : ∃ S, Partners σ A B S ∧ bound ≤ S.card) :
+    RowsAt σ A B bound := by
+  obtain ⟨S,p,l⟩ := matched
   obtain ⟨r,e,w,inj,h⟩ := enumerate_edges σ p
   choose s mix first last using fun i => select_mask σ m (h i)
   let L := reading σ (A:=A) w s
   let R := reading σ (A:=B) w (fun i => MixedChecks.flip (s i))
-  let top := 4*Fintype.card (Clauses I)
+  let top := 4*Fintype.card (Clauses I ℓ)
   have all : ∀ (D : Choice A) (E : Choice B), score (graph σ) D E ≤ top := by
     apply ceiling (graph σ) _ d
     convert m.1 using 1
@@ -54,6 +53,21 @@ theorem rows_for_split (n : Fintype.card I = 200*q)
   obtain ⟨idmat,cnt⟩ := separate L R all agree onto
   refine ⟨r,l.trans e.le,idmat,?_⟩
   simpa only [Fintype.card_fun,Fintype.card_bool,Fintype.card_fin] using cnt
+
+end
+
+variable {I : Type} [Fintype I] {F : Table I} (σ : Rotation (tag F))
+  {A B : Finset (Node (Clauses I))}
+variable {q : ℕ}
+
+def RowBound (A B : Finset (Node (Clauses I))) (q : ℕ) := RowsAt σ A B (3*q)
+
+theorem rows_for_split (n : Fintype.card I = 200*q)
+    (g : Cross F (4*q)) (v : Cross (reverse F) (4*q))
+    (m : MaxInd (graph σ) (A ∪ B)) (d : Disjoint A B)
+    (ab : A.card ≤ B.card+1) (ba : B.card ≤ A.card+1) :
+    RowBound σ A B q :=
+  of_partners σ _ m d (matching σ n g v m d ab ba)
 
 theorem row_family (q : ℕ) (hp : 0 < q) :
     ∃ F : Table (Fin (200*q)),
