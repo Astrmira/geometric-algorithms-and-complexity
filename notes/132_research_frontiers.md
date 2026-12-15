@@ -383,9 +383,9 @@ $$
 |---|---|---|
 | 多项式位数的平面输入，任意轴平行椭圆 | $\Omega((\ln\ln N)^{1/64})$ | $O(\ln N)$ |
 | 同精度的抛物柱面输入，任意三维球 | $\Omega((\ln\ln N)^{1/64})$ | $O(\ln N)$ |
-| 对偶轴平行矩形，输入是矩形，选矩形覆盖深点 | $\Omega(\ln N/(\ln\ln N)^2)$ | $O(\ln N)$ |
+| [对偶轴平行矩形](../experiments/frontier_followup/c3-dual-rectangle-menu/README.md)，输入和选取对象均为矩形 | $\Omega_\eta(\ln N)$ | $O_\eta(\ln N)$ |
 
-**可推进。** 比较逐门槛上确界的和与同一样本的积分上界，追踪 [98](98_rectangle_scale_integral.md)、[126](126_tree_exclusive_packing.md)、[127](127_axis_ellipse_scales.md)、[128](128_separated_polynomial_scales.md) 中的对数损失。另问去掉椭圆坐标跨度限制后 $K_\eta$ 是否仍发散。对偶矩形已在取对数后首项相同，原量的紧阶仍缺。对自由三维球，能否只用常数套样本也是独立问题。
+**可推进。** 比较逐门槛上确界的和与同一样本的积分上界，追踪 [98](98_rectangle_scale_integral.md)、[126](126_tree_exclusive_packing.md)、[127](127_axis_ellipse_scales.md)、[128](128_separated_polynomial_scales.md) 中的对数损失。另问去掉椭圆坐标跨度限制后 $K_\eta$ 是否仍发散。对偶矩形的套数紧阶现已确定；同一证明给出任意整数门槛窗的紧阶，但全门槛积分的全部对数损失和比例参数依赖仍未解决。对自由三维球，能否只用常数套样本也是独立问题。
 
 <a id="c4"></a>
 
