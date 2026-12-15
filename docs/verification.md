@@ -24,16 +24,16 @@ python -X utf8 -B paper/geometric-transversals/checks/verify_planar_assembly.py 
 python -X utf8 -B paper/geometric-transversals/checks/verify_planar_drawings.py --full
 ```
 
-为避免运行到后续开发版，下列命令在**归档解包后的顶层目录**运行。需要 Python 3.11 或更新版本。E14、E30 另需 C++20 编译器，可在开发者命令行运行，或用环境变量 `CXX` 指定编译器路径。
+[第三版资料包](https://doi.org/10.5281/zenodo.25242533)的 `programs.html` 列出 46 个复核入口。只验证资料包时，在解包目录运行 `python -X utf8 -B assemble.py`。要核对全部原件，请先按[离线阅读步骤](../publications/zenodo/v3/README.md#阅读与复核)补入两份 PDF，再到 **`offline/` 目录**执行下面的命令。`reproduce.py` 负责其中 32 项历史复算（E01–E31 和 N43）。其余 14 项按各自的命令和依赖运行。需要 Python 3.11 或更新版本。E14、E30 另需 C++20 编译器，可在开发者命令行运行，或用环境变量 `CXX` 指定编译器路径。
 
 ```powershell
 python -X utf8 -B reproduce.py --hashes
 python -X utf8 -B reproduce.py --list
 python -X utf8 -B reproduce.py --run N43 E11
-python -X utf8 -B reproduce.py --run all --jobs 2 --logs ../gac-logs
+python -X utf8 -B reproduce.py --run all --jobs 2 --logs ../../gac-logs
 ```
 
-附录 D 末节区分 `36a22b9`、`26239bc` 和 `df63b3b`。第 11 章的 [F11D](../paper/geometric-transversals/checks/verify_darboux.py) 单列 110 份原件和 27 组精确复算。工作区的 [F 系列复算](proof-sources.md)包括原始文件校验、独立有限计算、图分类和分段穷举。这些程序在工作区总稿目录运行，与归档内的 32 项分别记录。
+附录 D 末节区分 `36a22b9`、`26239bc` 和 `df63b3b`。第 11 章的 [F11D](../paper/geometric-transversals/checks/verify_darboux.py) 单列 110 份原件和 27 组精确复算。工作区的 [F 系列复算](proof-sources.md)包括原始文件校验、独立有限计算、图分类和分段穷举。这些程序在总稿目录运行，与历史 32 项分别记录。
 
 第一条只检查清单内的字节和程序版本。最后一条会重放全部 32 项，输出目录要在解包目录外。E14 枚举末行应为 `11 10069 16025965 5414021 657736 0`。排除步骤依赖第 7 章给出的有限化论证。其他用作对照的脚本不计入这 32 项。
 

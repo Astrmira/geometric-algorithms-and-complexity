@@ -6,6 +6,8 @@
 
 | 引用对象 | 稳定入口 | 附加定位 |
 |---|---|---|
+| 专著第三版，2026-12-15 | [10.5281/zenodo.25242533](https://doi.org/10.5281/zenodo.25242533) | 版本 `v3`，取材提交 `d43c0e7`。请注明主版或完整版，参见[两版页码对照](../publications/zenodo/v3/pages.tsv)。 |
+| 专著第二版，2026-12-14 | [10.5281/zenodo.25160343](https://doi.org/10.5281/zenodo.25160343) | 版本 `2026-12-14.851f2ad`，171 页正文及当期资料包。 |
 | 研究档案的首个版本 | [10.5281/zenodo.25147506](https://doi.org/10.5281/zenodo.25147506) | 版本 `2026-12-13.63bdad7`，在存档内写出笔记号、文件路径、定理号或节号。 |
 | 整个研究系列 | [10.5281/zenodo.25147505](https://doi.org/10.5281/zenodo.25147505) | 用于整体介绍。重放特定证明时，另给实际版本的 DOI。 |
 | 总稿中三维球与平面椭圆的结论 | [公开问题与答案](../paper/geometric-transversals/resolutions.tex) · [逐项证明](results.md) | 对数阶见第 1 章，等半径限制见第 2 章，固定轴比区间见第 5 章，三点球迹见第 7 章，精确首项见第 9 章。引用时附上实际使用的总稿版本。 |
@@ -13,6 +15,24 @@
 | 综合稿与形式证明 | [综合稿目录](../paper/geometric-transversals/README.md) · [Lean 逐章对照](../lean/analysis/checks/Transversals.md) | 找到实际包含该陈述的文件和版本。综合稿来自首版之后，不给综合稿套用首版 DOI。 |
 
 对 115 点例子，可写“Note 43, Theorem 1, second row”，笔记 52 和 `BridgeWitness.fixed_eight` 给出下界，`FiniteScale.one_fifteen` 在同一样本上证明两个最优值及其比。若要引用 $H(N,3)$ 的普遍上界，请定位[第 7 章](../paper/geometric-transversals/chapters/07-eleven.tex)。六点仿射相关给出 $N\ge6$ 时的 $N-3$ 上界，十一点障碍给出 $N\ge11$ 时的 $N-4$ 上界。[整数复算](../paper/geometric-transversals/checks/verify_small_traces.py)核对的是达到这两档上界的有限样本。若引用新版 82m+1 的三维导航构造，应定位第 17 章与 `Cluster.integer`，旧版 47 的证书使用不同数量的辅助点。
+
+## 第三版专著
+
+Xu Cao, Wenxuan Xiao, and Wenrui Zhao. *Geometric Transversals across Scales: Strong ε-Nets, Polytope Facets, and Navigable Graphs*. Version v3. Zenodo, 2026. [DOI](https://doi.org/10.5281/zenodo.25242533)
+
+[主版与完整版](../publications/zenodo/v3/README.md)共用这条 DOI。两版均含 19 章和附录 A–D，部分定理的编号和页码不同。以平面无向严格可导航图为例，定理 19.5 在主版印刷第 232 页（PDF 第 237 页），在完整版印刷第 381 页（PDF 第 386 页）。若引用的是计算证书或 Lean 结果，请另附解压后的文件路径与声明名。
+
+```bibtex
+@misc{cao_xiao_zhao_2026_25242533,
+  author = {Cao, Xu and Xiao, Wenxuan and Zhao, Wenrui},
+  title = {Geometric Transversals across Scales: Strong {$\varepsilon$}-Nets, Polytope Facets, and Navigable Graphs},
+  year = {2026},
+  publisher = {Zenodo},
+  version = {v3},
+  doi = {10.5281/zenodo.25242533},
+  url = {https://doi.org/10.5281/zenodo.25242533}
+}
+```
 
 ## 首版档案
 

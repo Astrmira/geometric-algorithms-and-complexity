@@ -2,7 +2,7 @@
 
 Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
-[中文首页](../README.md) · [Research monograph](../paper/geometric-transversals/geometric-transversals.pdf) · [Evidence by statement](results.en.md) · [Citing the archive](citation.md)
+[中文首页](../README.md) · [Main PDF](../paper/geometric-transversals/geometric-transversals.pdf) · [Expanded PDF](../paper/geometric-transversals/geometric-transversals-expanded.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25242533) · [Evidence by statement](results.en.md) · [Citing the archive](citation.md)
 
 Can every site reach every target by strictly decreasing its distance at each step? For one source, each candidate neighbor covers the targets it improves. The geometry determines the available sets. This leads to two related questions. How small can a transversal be, and how well do fractional and semidefinite relaxations predict its size?
 
@@ -22,5 +22,7 @@ Can every site reach every target by strictly decreasing its distance at each st
 The [main text](../paper/geometric-transversals/geometric-transversals.tex) and the [expanded proof source](../paper/geometric-transversals/geometric-transversals-expanded.tex) share the same chapters. The latter prints the longer derivations where each estimate is used. The [source and replay guide](proof-sources.md) documents the offline package.
 
 [Appendix B](../paper/geometric-transversals/chapters/checks.tex) records reproducible computations. [Appendix C](../paper/geometric-transversals/chapters/formal.tex) and the [Lean map](../lean/analysis/checks/Transversals.md) give the scope of formal verification. They identify statements for which only a direction, a finite witness or a conditional estimate has been checked. [Appendix D](../paper/geometric-transversals/chapters/index.tex) tracks earlier notes. The detailed working notes are mainly in Chinese.
+
+[Zenodo v3](https://doi.org/10.5281/zenodo.25242533) contains the 291-page main edition, the 440-page expanded edition and the reproducibility archive. Use the [page concordance](../publications/zenodo/v3/pages.tsv) to locate the same statement in both editions. The [citation guide](citation.md) includes BibTeX.
 
 The [first archived version](https://doi.org/10.5281/zenodo.25147506) predates the integrated monograph. The [version series](https://doi.org/10.5281/zenodo.25147505) collects releases. For a particular claim, cite a version that contains its proof. For the research agenda, see the [separate list of open questions](frontiers.md).

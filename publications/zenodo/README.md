@@ -2,7 +2,9 @@
 
 [总仓](../../README.md) · [发布范围](../../docs/publication-scope.md) · [读者如何引用](../../docs/citation.md) · [全部核验步骤](../../docs/verification.md)
 
-当前发行使用 [v3 构建入口](v3/README.md)，包括两份 PDF 及一份资料包。下文保留上一版的历史构建方法，便于复现既有档案。
+[第三版](https://doi.org/10.5281/zenodo.25242533) 使用 [v3 构建入口](v3/README.md)，包含 291 页主版、440 页完整版及一份资料包。两版选用同一提交 `d43c0e7`。查阅具体声明时，请对照[页码表](v3/pages.tsv)。
+
+下文保留[第二版](https://doi.org/10.5281/zenodo.25160343)的历史构建方法，便于复现当时的档案。
 
 ## 历史归档的取材
 
@@ -10,7 +12,7 @@
 
 ## 历史版收录什么
 
-档案沿用 *Geometric Algorithms and Complexity: Strong Epsilon-Nets, Navigable Graphs, and Formal Proofs* 的题名。一次更新只准备一份 ZIP。解包后从 `index.html` 进入，可直接读中英文说明、总稿、逐项声明、选读笔记或复算指南。顶层的 `CITATION.cff`、`PROVENANCE.json` 和 `SHA256SUMS` 分别记录引用信息、来源和文件指纹。
+第二版以 *Geometric Transversals across Scales: Strong ε-Nets, Polytope Facets, and Navigable Graphs* 为题，单列 171 页 PDF 和一份 ZIP。解包后从 `index.html` 进入，可直接读中英文说明、总稿、逐项声明、选读笔记或复算指南。顶层的 `CITATION.cff`、`PROVENANCE.json` 和 `SHA256SUMS` 分别记录引用信息、来源和文件指纹。
 
 | 内容 | 校核依据 |
 |---|---|
@@ -50,4 +52,4 @@ python -X utf8 -B publications/zenodo/build.py --out ../gac-zenodo-20261214
 
 ## Zenodo 上的版本关系
 
-使用[首版](https://doi.org/10.5281/zenodo.25147506)记录的 **New version** 操作，保留[系列标识](https://doi.org/10.5281/zenodo.25147505)。按 [Zenodo 版本说明](https://help.zenodo.org/docs/deposit/manage-versions/)检查新版本的文件列表，只给新版本选择上述单一 ZIP，保留旧记录。核对三位作者、单位、描述、许可、关联工作和实际发布日期。此目录不表示新记录已发布。
+[首版档案](https://doi.org/10.5281/zenodo.25147506)、[第二版](https://doi.org/10.5281/zenodo.25160343)和[第三版](https://doi.org/10.5281/zenodo.25242533)共用[系列标识](https://doi.org/10.5281/zenodo.25147505)。后续更新沿用该系列的 **New version** 操作。每版分别检查文件、默认预览、作者与单位、摘要、许可、关联工作和发布日期，保留原版本记录。详见 [Zenodo 版本说明](https://help.zenodo.org/docs/deposit/manage-versions/)。

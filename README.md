@@ -2,7 +2,7 @@
 
 **几何算法与计算复杂性** · Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
-[英文导读](docs/README.en.md) · [总稿 PDF](paper/geometric-transversals/geometric-transversals.pdf) · [逐项查证](docs/results.md) · [开放问题](docs/frontiers.md) · [复算](docs/verification.md) · [引用与版本](docs/citation.md)
+[英文导读](docs/README.en.md) · [主版 PDF](paper/geometric-transversals/geometric-transversals.pdf) · [完整版 PDF](paper/geometric-transversals/geometric-transversals-expanded.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25242533) · [逐项查证](docs/results.md) · [开放问题](docs/frontiers.md) · [复算](docs/verification.md) · [引用与版本](docs/citation.md)
 
 从向量检索出发，给定一个点集，最少需要多少条边，才能从任意起点沿距离严格下降的路径到达每个目标？固定起点后，每条备选边都能覆盖一组目标。怎样命中这些集合，连接了严格导航、几何横截与组合优化。
 
@@ -32,6 +32,8 @@
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
 
 ## 版本与引用
+
+[Zenodo v3，2026-12-15](https://doi.org/10.5281/zenodo.25242533) 收录 291 页主版、440 页完整版和复核资料包。两版共用 [86 项声明的页码对照](publications/zenodo/v3/pages.tsv)。[引用格式](docs/citation.md)含 BibTeX 和定理 19.5 的定位示例。
 
 [Zenodo 首版，2026-12-13](https://doi.org/10.5281/zenodo.25147506) 固定了研究快照 `63bdad7`。[系列 DOI](https://doi.org/10.5281/zenodo.25147505) 指向整条版本记录。这里的总稿与新增形式证明在首版之后整理，引用时应给出实际使用的版本、章节和声明名。分篇各自保留题名、作者顺序与发布状态。
 

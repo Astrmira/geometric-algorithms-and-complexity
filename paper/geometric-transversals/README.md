@@ -6,7 +6,7 @@
 
 Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
-本目录保存工作区总稿。引用结果请先查[逐项证据](../../docs/results.md)和[量词范围](../../lean/analysis/checks/Transversals.md)。[Zenodo 归档版](../../publications/zenodo/README.md)从锁定快照另行编译，按版本标明结语、来源链接和收录范围。工作区 PDF 仍含后续分篇的材料。
+本目录保存工作区总稿。引用结果请先查[逐项证据](../../docs/results.md)和[量词范围](../../lean/analysis/checks/Transversals.md)。[Zenodo 第三版](https://doi.org/10.5281/zenodo.25242533)收录提交 `d43c0e7` 的两份 PDF。文件摘要和输入清单见[归档说明](../../publications/zenodo/v3/README.md)。工作区后续改动另按提交定位。
 
 ## 编译
 
