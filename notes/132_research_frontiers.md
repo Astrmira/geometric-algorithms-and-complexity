@@ -391,6 +391,8 @@ $$
 
 ### C4　变化的轴比范围与受限支撑
 
+**凸边界上的轴平行椭圆。** 点侧限于任一凸集边界，即使轴比任意，原始与对偶强网的[最坏阶](../experiments/frontier_followup/c4-convex-ellipse-carriers/README.md)分别是 $\Theta(R\alpha(R))$ 和 $\Theta(R\ln(2+\alpha(R)))$。上界对每条凸边界成立，下界取支撑中的最坏情形。对偶只覆盖指定支撑上的深点，不要求覆盖全平面。[附录](../experiments/frontier_followup/c4-convex-ellipse-carriers/supports.md)另给出水平线支撑的紧阶与光滑弧的轴向平坦接触条件。
+
 **指定表进展。** [五倍相邻间距](../experiments/frontier_followup/c4-prescribed-spacing/README.md)已足够产生原始强网的双对数型下界；不是任意指定表的紧界。
 
 **分支结论。** [有限轴比数的原始强网紧阶](../experiments/frontier_followup/finite-ellipse-palette/README.md) 解决了不限制跨度、允许选择至多 \(s\) 个轴比时的最坏阶：\(\Theta(R[1+\ln\min(s,R)])\)。固定给定调色板的间距依赖和限制跨度下的联合紧界仍开放。
@@ -399,7 +401,7 @@ $$
 
 1. **完整区间与有限轴比集。** 对任意 $R\ge2$、$c>1$ 和整个 $[1/c,c]$，[129](129_uniform_ellipse_aspect_bound.md) 给出原始强网 $\Theta(R[\alpha(R)+\min\{\ln R,\ln(1+\ln c)\}])$，[130](130_uniform_dual_ellipse_aspect_bound.md) 给出对偶强网 $\Theta(R[\ln(2+\alpha(R))+\min\{\ln R,\ln c\}])$。统一常数与参数无关，含 $c=\ln R>1$ 的情形。独立复核见 [131](131_ellipse_aspect_review.md)。这两条是书面证明。若只允许有限个轴比，取决于完整邻域的下界不再直接适用。下一步研究有限轴比集的基数及间距如何影响最坏阶。
 2. **任意窄桶。** [38jx](38jx_integral_certificates_and_arbitrarily_narrow_buckets.md)、[38jy](38jy_local_ellipses_and_exposed_convex_data.md) 保留了可任意指定的窄邻域与局部下界。允许无限精度时，正宽且宽比一致有界的区间即使随门槛收窄，也不能仅因“几乎圆”而恢复线性。若再限制精度，需跟踪桶宽与实现代价。
-3. **固定支撑弧。** [38jz](38jz_one_smooth_arc_for_all_thresholds.md) 构造固定光滑弧，各门槛仍可选不同有限样本。[38ka](38ka_analytic_arcs_and_infinite_order_contact.md) 给固定实解析紧弧的线性界，以及非零曲率光滑弧线性失败所需的无限阶接触条件。可继续研究更精确的充要条件。单有无限阶接触不够，例如弧本身就是椭圆的一段。此问题与 C1 共用整个有限样本的量词不同。
+3. **固定支撑弧。** [38jz](38jz_one_smooth_arc_for_all_thresholds.md) 构造固定光滑弧，各门槛仍可选不同有限样本。[38ka](38ka_analytic_arcs_and_infinite_order_contact.md) 给固定实解析紧弧的线性界，以及非零曲率光滑弧线性失败所需的无限阶接触条件。[定理 B](../experiments/frontier_followup/c4-convex-ellipse-carriers/README.md)在对数凸 Denjoy–Carleman 权序列下给出类级分界：类内每条紧弧均有线性强网当且仅当该类准解析。在非准解析类内，两条端点各阶导数全同、各与每枚椭圆边界仅有限交的弧仍可一条线性、另一条超线性。单条光滑弧的充要判据仍开放。此问题与 C1 共用整个有限样本的量词不同。
 4. **平移族与形状推广。** [50](50_translates_and_lp_balls.md) 给正曲率光滑凸体平移的单对数下界，匹配上界使用有限 VC 维。三维 $\ell_p$ 单位球在 $1<p<\infty$ 为单对数阶，$p=1,\infty$ 为线性。后续可单独比较局部退化曲率、平坦片与有限精度对构造的影响，区分固定形状平移与任意伸缩。
 
 <a id="c5"></a>
