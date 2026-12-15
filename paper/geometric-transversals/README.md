@@ -16,9 +16,38 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 [下载完整证明展开版 PDF](geometric-transversals-expanded.pdf)。展开版与主稿共用 19 章和四个附录，长推导紧跟对应定理。要从[展开版入口](geometric-transversals-expanded.tex)重新编译，在同一目录运行 `tectonic geometric-transversals-expanded.tex`。两个入口的页码和部分后续引理编号会变化，引用时优先用[证据表](../../docs/results.md)中的标签和实际版本。默认 PDF 保留主要估计、假设、证明思路和指向详细计算的链接。
 
+## 本次核对的定理编号
+
+两版共用同一批结论。展开版在部分章节中插入带编号的中间引理，引用时请注明版本。下表列出正文编号，左侧编号链接到对应的证据和适用范围。
+
+| 证据 | 内容 | [主稿](geometric-transversals.pdf) | [展开版](geometric-transversals-expanded.pdf) |
+|---|---|---|---|
+| [R07P](../../docs/results.md#r07p) | 整张切换前缀表 | 7.2 | 7.12 |
+| [X135](../../docs/results.md#x135) | 135 点上两种最优值 | 7.3 | 7.13 |
+| [R11U](../../docs/results.md#r11u) | 直纹面 | 11.7 | 11.9 |
+| [R11P](../../docs/results.md#r11p) | 两条移动方程 | 11.11 | 11.13 |
+| [R11F](../../docs/results.md#r11f) | 有界片数覆盖 | 11.12 | 11.14 |
+| [R11D](../../docs/results.md#r11d) | 2 至 13 条方程逐点分档 | 11.13 | 11.15 |
+| [R11L](../../docs/results.md#r11l) | 四管覆盖 | 11.14 | 11.16 |
+| [R11N](../../docs/results.md#r11n) | 平均残差与数值秩 | 11.15 | 11.17 |
+| [R11J](../../docs/results.md#r11j) | 配对投影与第二奇异值 | 11.16 | 11.18 |
+| [R11V](../../docs/results.md#r11v) | 原始三维球的平方距离间隔 | 11.17 | 11.19 |
+| [R11G](../../docs/results.md#r11g) | 平均残差下的增长阶 | 11.18 | 11.20 |
+| [R19C](../../docs/results.md#r19c) | 平面无向预算判定的强 NP 完全性 | 19.5 | 19.5 |
+| [R19J](../../docs/results.md#r19j) | 欧氏平面联合交换 | 19.12 | 19.12 |
+| [R19D](../../docs/results.md#r19d) | 双曲圆盘的直接算法 | 19.14 | 19.14 |
+| [R19P](../../docs/results.md#r19p) | 有向预算的维数参数化 | 19.15 | 19.15 |
+| [R19S](../../docs/results.md#r19s) | 所有合法切分的显式代表下界 | 19.16 | 19.16 |
+
+定理 19.5 使用允许距离平局的整数点集。任意长度的拼接利用非指定跨界边的半价分摊。归约输出的整数费用为 B₀ − α(G)，分数费用为 B₀ − n/2，其中 n 为源图顶点数。见[笔记 137](../../notes/137_planar_undirected_half_charges.md)。去平局和双曲推广保留在 [A2](../../notes/132_research_frontiers.md#a2)。
+
 ## 研究资料及核验
 
-历史笔记和前期算例见 [Zenodo 首版研究档案](https://doi.org/10.5281/zenodo.25147506)。该记录的首版不包含本部总稿。附录 D 按章提供笔记编号。附录 D 的历史笔记及复算清单对应快照 `63bdad7`。附录 D 末节还区分两次核对的原始文件版本 `36a22b9` 和 `26239bc`。后者在[离线证据包](checks/followup-26239bc.zip)中保留原始字节。主文采用复核后的陈述和证明。新增计算及分段重放方法见[推导与复算范围](../../docs/proof-sources.md)。
+历史笔记和前期算例见 [Zenodo 首版研究档案](https://doi.org/10.5281/zenodo.25147506)。该记录的首版不包含本部总稿。附录 D 按章提供笔记编号。附录 D 的历史笔记及复算清单对应快照 `63bdad7`。附录 D 末节区分早期来源 `36a22b9`、[原始证据包 26239bc](checks/followup-26239bc.zip) 和[第 11 章增量 df63b3b](checks/darboux-df63b3b.zip)。两份证据包均保留原始字节。主文采用复核后的陈述和证明。新增计算及分段重放方法见[推导与复算范围](../../docs/proof-sources.md)。
+
+第 11 章从[直纹面](chapters/11-scroll.tex)进入[移动方程的逐点分档](chapters/11-uniform.tex)。两方程的三个不同幂次分别控制完整对数与逆 Ackermann 档的分界（2）、线性网（3）和有界片数覆盖（4）。[数值秩](chapters/11-moments.tex)、[配对投影与平方距离间隔](chapters/11-paired.tex)、[平均残差](chapters/11-mean-powers.tex)区分逐点、均值与原始三维球的假设。自由三维对数位构造仍开放。
+
+在本目录运行 `python -B -X utf8 checks/verify_darboux.py --replay` 复算 27 组算例。去掉 `--replay` 可只核对 110 份原件。含对应 Git 对象时可加 `--compare`。形式证明入口见 [Staircase](../../lean/analysis/EpsNetsAnalysis/Transversals/Staircase/) 与[逐项说明](../../docs/results.md#r11u)。
 
 第 16 章的[共同首项证明](chapters/16-limit.tex)给出单源、有向全图和无向全图三种覆盖 LP 间隙的双边估计。对应的 Lean 入口为 [common 和 unrestricted](../../lean/analysis/EpsNetsAnalysis/Transversals/Result16/Statement.lean)。[uniform_both](../../lean/analysis/EpsNetsAnalysis/Transversals/Window16/Limit.lean) 在同一组恰好 N 个整数站点上实现三种预算版下界，坐标的绝对值至多 N^285。取 w = κ(d) 得三种无预算下界。
 
@@ -32,7 +61,9 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 第 17 章的[两轮系数核验](checks/verify_terminal.py)从附录 B 的 TeX 源码读取权重。在本目录运行 `python -B checks/verify_terminal.py --lean` 可用有理插值复算 4.90 和 4.88 两轮的 7,828 个 Bernstein 系数上界，并与 Lean 输入逐项比对。[内核证明](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/RecordCatalogue.lean)独立展开两轮多项式，在 232 个闭区间上判号。[覆盖费用证明](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/RecordTheorem.lean)已从有限点集接通到 4.88。[单源上确界](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/RecordExtremum.lean)给出闭区间 33/14 ≤ g₁(ℝ³) ≤ 122/25。[几何证明](../../lean/analysis/EpsNetsAnalysis/Transversals/Proof17/)包括三维 k-集计数、浅层面上界和至多 13 点的独立集估计，4.88 不依赖外部四色定理。一般半空间的 5.99 与凸位置半空间及圆盘的 5.952 另用[四色定理入口](../../lean/analysis/full/check.py)，在 `lean/analysis` 运行 `python -X utf8 -B full/check.py --jobs 3`。三维接吻数和导航预算 K≤12 见[球面证书](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/KissBound.lean)。
 
-第 19 章的[原始公式归约图核验](checks/verify_b1_sat.py)独立于历史清单。从本目录运行 `python -B checks/verify_b1_sat.py`，以 K₄ 为源图检查 1,022 个非平凡变量划分、256 个确定性取样的极大独立集切分及相应单位子矩阵。一般证明见[第 19 章](chapters/19-split.tex)。[形式证明](../../lean/analysis/EpsNetsAnalysis/Transversals/Proof19/)区分了有预算判定与无预算优化。平面无向归约仍以装配条件为前提。有限实例与端口数据可在总仓根目录分别用 `python -X utf8 -B -m experiments.exp11_sos_and_moment_embedding` 和 `python -X utf8 -B -m experiments.exp10b_2d_undirected_np_hardness` 复算。
+第 19 章的[原始公式归约图核验](checks/verify_b1_sat.py)独立于历史清单。从本目录运行 `python -B checks/verify_b1_sat.py`，以 K₄ 为源图检查 1,022 个非平凡变量划分、256 个确定性取样的极大独立集切分及相应单位子矩阵。一般证明见[第 19 章](chapters/19-split.tex)。[形式证明](../../lean/analysis/EpsNetsAnalysis/Transversals/Proof19/)区分了有预算判定与无预算优化。早期有限实例与端口数据可在总仓根目录分别用 `python -X utf8 -B -m experiments.exp11_sos_and_moment_embedding` 和 `python -X utf8 -B -m experiments.exp10b_2d_undirected_np_hardness` 复算。
+
+平面无向归约从 [17 份清单](checks/planar-assembly.tex)复算五个模板。运行 `python -B checks/verify_planar_assembly.py --lean ../../lean/analysis/EpsNetsAnalysis/Transversals/Lattice/Tables.lean` 对照 Lean 位图。只解压排版源码时省略 `--lean` 及路径。[点集构造器](checks/planar_construction.py)以整数正交折线图为输入。运行 `python -B checks/verify_planar_drawings.py --full` 逐源复核 K₄ 和立方体图，包括两份全图分数对偶。以上程序只需 Python 3.10 或更新版本的标准库。
 
 [ResearchChecks.lean](checks/ResearchChecks.lean) 集中列出形式声明及公理依赖查询。在研究仓库的 `lean/analysis` 目录使用仓库锁定的工具链构建后，执行 `lake env lean ../../paper/geometric-transversals/checks/ResearchChecks.lean`。如另行解压排版源码，替换为该文件的绝对路径。这份清单保留 123 条公理查询。扩展部分见[逐章对照表](../../lean/analysis/checks/Transversals.md)和[查询清单](../../lean/analysis/checks/Transversals.lean)。在 `lean/analysis` 中依次执行 `lake build EpsNetsAnalysis.Transversals.All` 与 `lake env lean checks/Transversals.lean`。核验边界见附录 C。
 
@@ -59,6 +90,6 @@ lake env lean ../../paper/geometric-transversals/checks/ProofRoutes.lean
 
 第 5 章在同一定理中给出轴比种数、跨度和中心线数的联合依赖。第 7 章分别给出 135 点指定表与全体球的最优值 61 和 87、七元三列坐标下恰有 45 条可实现查询，以及十六点的必要条件。第 17 章的欧氏上界 4.88 使用剩余列的 4.90 估计。整数最优为 3 时，线段深度证明进一步给出 2.76954。一般三维精确间隙仍未知。各结论的形式证明范围见[新增声明对照](../../lean/analysis/checks/Transversals.md#补充结论与复核范围)。
 
-第 19 章区分了二维无向导航的有限模块算例、以一致拼接为前提的归约，以及不依赖该前提的近似算法。[欧氏平面算法](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/JointPlane.lean)证明固定比值 19899/12569 和 68/43 加任意正误差。[双曲平面算法](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/DiskFinal.lean)通过整数势、带权局部覆盖与强制边计数得到 5/3。两条构造均允许距离并列，详见[联合选边](chapters/19-exchanges.tex)。
+第 19 章区分了二维无向导航的有限模块算例、允许平局的强 NP 完全性和近似算法。[欧氏平面算法](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/JointPlane.lean)证明固定比值 19899/12569 和 68/43 加任意正误差。[双曲平面算法](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/DiskFinal.lean)通过整数势、带权局部覆盖与强制边计数得到 5/3。两条构造均允许距离并列，详见[联合选边](chapters/19-exchanges.tex)。
 
 第 10 章的三维点列在折算后的对数幂窗口上达到紧阶。第 11 章区分任意样本、低秩支撑和指定乘积表。第 12 章给出对偶矩形任意整数窗口的套数紧阶。椭圆与抛物柱面球的套数发散下界带精度假设。不限位数时，圆柱面构造给出固定比例上界。自由三维的全门槛问题仍见[开放问题表](../../docs/frontiers.md#c1)。

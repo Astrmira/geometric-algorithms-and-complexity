@@ -1,0 +1,51 @@
+\lead{Paired projections and the second singular value}
+\begin{theorem}[Paired projections]\label{thm:paired-projections}
+For separated tests on $S^3$ the diameter $D$ of the sites gives $\tau\lesssim R\ln(2+D^2/\gamma)$. If the sites are within $\rho$ of an affine two-plane in $\mathbb R^4$, then $\tau\lesssim R\ln(2+\rho/\gamma)$. For $m=11$ or $13$, put $p=p_m$ from \eqref{eq:moving-powers}. For every fixed $q>0$,
+\begin{equation}\label{eq:paired-log}
+              \tau\lesssim_q R\ln(2+M_q/\gamma^p).
+\end{equation}
+In particular $\tau\lesssim R\ln(2+s_2/\sqrt\gamma)$ and $\tau\lesssim R\ln(2+s_4/\gamma)$. In these two rows the exact linear thresholds for both $M_q$ and $s_{15-m}$ are $O(\gamma^p)$, including equality in $pq=1$ for the means.
+\end{theorem}
+\begin{proof}
+\emph{Counting pairs.}
+For a fixed integer $L\ge2$, join labels occurring together in a trace of size at most $L$ on the current restriction. Suppose every restriction to $h$ labels gives $O_L(hP^c)$ edges, $P\ge2$, with fixed $c$. For a system of fixed VC dimension this gives cost $O((n/b)\ln P)$ on any $n$ labels at absolute threshold $b>0$.
+
+Indeed, deletion preserves every surviving edge, so in a smallest-degree deletion order every label has $O_L(P^c)$ later neighbors. Every nonempty trace of size at most $L$ is a clique. Counting at its earliest label bounds the number of such traces by $O_L(hP^{c(L-1)})$. Repeated sample positions can be collapsed for this count since distinct projected traces stay distinct. Now use the packing and repair argument of Section~\ref{sec:weak-dual}, with $\Phi=O_L(P^{c(L-1)})$ for its fixed depth cutoff. In a band $[k,2k)$, a maximal list with intersections below $k/4$ has size $O((n/k)P^{O(1)})$ by that argument. Each neighboring trace contains at least one eighth of its representative. Taking $O(\ln P)$ rounds of $O(n/k)$ draws leaves $O(n/k)$ expected constant-size repairs. Summing over $k=\ceil b,2\ceil b,\ldots$ proves the assertion. This uses only the given witnesses.
+
+For affine halfspaces in three dimensions the pair count is $O_L(h)$. After strictification and perturbation preserving the finite signs, every such pair becomes a two-point trace with probability at least $2^{-L}$ under independent half-sampling. A two-point trace consists of the first two labels in a generic linear ordering. If both are hull vertices they are adjacent by improvement along edges from the second vertex. There are linearly many hull edges. Otherwise the second lies in the convex hull of at most four fixed hull vertices, one of which must be the first. This too gives a linear count. Taking expectations proves the claim.
+
+\emph{Heights.}
+Suppose the sites lie on a graph $(x,g(x))$ over a three-ball of radius $D>0$, with $g$ Lipschitz of constant $2D$. Require only that the height coefficient of every test has magnitude at most one. Use $O((2+D^2/\gamma)^3)$ boxes of diameter at most $\gamma/(16D)$, with one assigned representative per occupied box. On any pair of boxes interpolate the two representative heights by a single affine function. Its gradient has norm at most $2D$, by using the secant slope along the difference of the two representatives, or zero for coincident representatives. At every point assigned to either box the height error is at most $\gamma/4$, so all decisions are preserved there. On each restriction the three-dimensional count applies to each box pair, including the diagonal. Summing the two box populations over pairs gives $O(h(2+D^2/\gamma)^3)$. Thus the logarithmic estimate follows, without constructing a common projection for all boxes.
+
+For a spherical patch of diameter $0<D\le1/4$, rotate one site to the pole and use $g(x)=\sqrt{1-\|x\|^2}$ over $\|x\|\le D$. This has the required Lipschitz bound. Larger diameters use a fixed finite partition of $S^3$ into patches of diameter at most $1/4$, sharing the threshold equally. A zero-diameter group takes one label whenever it qualifies.
+
+\emph{Two thin coordinates.}
+In coordinates $(x,y)$ about the affine plane, $\|y\|\le\rho$. Round the direction of the normal part of each test to accuracy $\min(1,\gamma/(4\rho))$ on the unit circle, retaining its length. Zero normal part or $\rho=0$ needs no rounding. This changes scores by at most $\gamma/4$. For each of $O(2+\rho/\gamma)$ choices $e$ the projected points $(x,e\cdot y)$ give the three-dimensional count. Adding the counts on the same labels proves the plane estimate.
+
+\emph{Averaging.}
+On the group $\delta_i\le\lambda$, the affine row argument of Theorem~\ref{thm:residual-staircase} gives distance $O(\lambda)$ to a two-plane for eleven equations and diameter $O(\lambda)$ for thirteen. In the second case use $\ln(2+C\lambda^2/\gamma)\lesssim\ln(2+\lambda/\sqrt\gamma)$. At absolute threshold $b$, either case costs $O((n/b)\ln(2+\lambda/\gamma^p))$. Put $\lambda_0=\max(M_q,\gamma^p)$ and $\lambda_j=2^j\lambda_0$. On successive layers ending at these cutoffs use threshold shares $(1-2^{-q/2})2^{-qj/2}$. Layer $j\ge1$ has fraction at most $2^{-q(j-1)}$. Summing costs at most
+\[
+      C_qR\sum_{j\ge0}2^{-qj/2}[\ln(2+\lambda_0/\gamma^p)+j],
+\]
+giving \eqref{eq:paired-log}. Even a bounded mean of $[\ln(2+\delta_i/\gamma^p)]^t$ for fixed $t>1$ suffices for linear cost, by applying the moment summation to the logarithm itself. The spectral transfer in Corollary~\ref{cor:numerical-rank} and the pointwise lower witnesses give the sharp uniform thresholds. We make no assertion of sharpness at each prescribed finite ratio.
+\end{proof}
+\sources{The \pencilsrc{paired-projections}{paired projection argument}.}
+
+\begin{theorem}[Power margin in three dimensions]\label{thm:power-margin}
+Suppose every nontrivial trace on $x_1,\ldots,x_N\in\mathbb R^3$ is witnessed by an open ball with
+$|r^2-\|x_i-c\|^2|\ge\eta>0$ for all $i$. For $q>0$ put $V_q=\inf_a(N^{-1}\sum_i\|x_i-a\|^q)^{1/q}$. Then
+\[
+     \tau\lesssim_q\min\{N,R\ln(2R),R\ln(2+V_q^2/\eta)\}.
+\]
+For a positive finite budget $V_q\le b(\eta)$ over $0<\eta\le1$ the worst order is $\Theta(R)$ if $b(\eta)/\sqrt\eta$ is bounded on this entire interval, and $\Theta(R\ln R)$ otherwise. The centers and radii are unrestricted.
+\end{theorem}
+\begin{proof}
+A minimizing center exists by continuity and coercivity. Translate it to zero. In
+\[
+             (r^2-\|c\|^2)+2c\cdot x-\|x\|^2
+\]
+the height coefficient is $-1$. On $\|x\|\le D$ the height is $2D$-Lipschitz. Apply the two-box proof of Theorem~\ref{thm:paired-projections} with $\gamma=\eta$ and the same averaging with cutoffs $2^j\max(V_q,\sqrt\eta)$. The other bounds follow from the whole sample and VC sampling. At $q=2$, $V_2^2$ is total variance about the centroid. A gap $2\eta$ between the squared distances of the farthest hit and the nearest miss suffices by using their midpoint as squared radius. This margin is in squared-distance units.
+
+If the ratio is unbounded, take a strict finite full-logarithm ball example with power margin $\eta_0>0$ and $V_q=W$. Choose $\eta$ with $b(\eta)/\sqrt\eta\ge W/\sqrt{\eta_0}$ and dilate all lengths by $\sqrt{\eta/\eta_0}$. This preserves the traces. For the linear lower bound, at any fixed $\eta$ take $\floor R$ distinct sites $s u_i$ on a circle of radius $0<s\le b(\eta)$ with $\|u_i\|=1$. The ball centered at $L u_j$ of squared radius $(L-s)^2+\eta$ has power $\eta$ at site $j$ and $\eta-2Ls(1-u_i\cdot u_j)\le-\eta$ elsewhere for large enough $L$. Every label is required.
+\end{proof}
+\sources{The \pencilsrc{power-margin}{physical margin calculation}.}

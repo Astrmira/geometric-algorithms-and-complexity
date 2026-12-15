@@ -1,6 +1,6 @@
 # 笔记 15　低维有向判定、无向归约的待证条件与欧氏平面逼近
 
-> **状态更新**　有向双曲三维判定与欧氏平面无向近似可单独使用。§2 的无向困难性是研究目标，尚缺[统一拼接及严格比较的条件](132_research_frontiers.md#a2)。
+> **状态更新**　[笔记 137](137_planar_undirected_half_charges.md)给出允许平局的二维欧氏无向强 NP 完全性。§2 的无平局及曲面版本仍见 [A2](132_research_frontiers.md#a2)。
 > [实现](../src/route1_low_dim_dichotomy.py) · [实验](../experiments/exp14_route1_low_dim_dichotomy.py) · [有限核验](../tests/test_exact_engine.py) · [后续近似问题](132_research_frontiers.md#a3)
 
 ---
@@ -18,12 +18,12 @@
 
 另一方面，回顾本工作区已有成果：
 - [`notes/07_2d_exact_gap_theorem.md`](07_2d_exact_gap_theorem.md) §6 已证明 **`Min-Directed-Nav-H^2` $\in \mathsf{P}$**（Klein 模型转化为二维线性半平面覆盖 + Wang–Xue SoCG 2024）；
-- [10](10_2d_undirected_np_hardness.md) 的无向归约以任意规模的统一装配为前提，含整格等距平局的版本也需补证。
+- [10](10_2d_undirected_np_hardness.md) 的端口费用启发了[137](137_planar_undirected_half_charges.md)的分摊证明，覆盖任意规模的整格装配。
 - [`notes/13_path_a_algorithms_and_eth.md`](13_path_a_algorithms_and_eth.md) 已给出 `Min-Undirected-Nav-2D` 与 `H^2` 的多项式时间 $\frac{12}{7}$-近似算法（$\approx 1.7143$）。
 
 三项结果与问题的状态如下。
 1. **定理 15.1**：`Min-Directed-Nav-H^3`（单起点 & 全图，含严格一般位置）强 $\mathsf{NP}$-完全 + **SH（Weak ETH）下界 $2^{\Omega(n^{1/2-\varepsilon})}$** —— 精准钉死双曲有向的 $\mathsf{P}$ vs $\mathsf{NP}$ 临界维（$d=2 \to d=3$），并首次确立**同维曲率 $\mathsf{P}$ vs $\mathsf{NP}$ 撕裂**（$\mathbb{R}^3 \in \mathsf{P}$ vs $\mathbb{H}^3$ 强 $\mathsf{NP}$-完全）！
-2. **问题 15.2**　平面无向困难性与去平局推广尚缺一般装配证明。双曲平面的严格比较迁移还依赖无平局的欧氏源实例。其他曲面另需明确输入与计算模型。
+2. **问题 15.2**　平面无向预算允许平局时强 NP 完全，去平局后仍须证明费用等价。双曲平面的严格比较迁移还依赖无平局的欧氏源实例。其他曲面另需明确输入与计算模型。
 3. **定理 15.3**：将 `Min-Undirected-Nav-2D` 的多项式时间近似比从我们此前路径 A 的 $\frac{12}{7} \approx 1.7143$ 强势推进到 **$\frac{27}{17} \approx 1.588235$**（全域互进匹配 + Vizing 边着色松弛对消）！
 
 ### 0.2 欧氏与双曲空间的已知情形和待证推广
@@ -36,7 +36,7 @@
 | **有向 $d \ge 4$（常数维）** | $\mathsf{P}$（$n^{\tau(d)+O(1)}$，吻合数有限） | **强 $\mathsf{NP}$-完全 + SH $2^{\Omega(n^{1/2-\varepsilon})}$**（由 $\mathbb{H}^3 \hookrightarrow \mathbb{H}^d$） | $\mathbb{R}^d$ 吻合数有限 vs $\mathbb{H}^d$ 极限球面容积指数膨胀 |
 | **有向 $d = O(\log n)$** | 强 $\mathsf{NP}$-完全 + APX-hard（Conway et al.） | 强 $\mathsf{NP}$-完全 + LP 间隙无界（Note 09 / 14） | 维数突破吻合数壁垒 |
 | **无向 $d=1$** | $\mathsf{P}$（唯一路径图） | $\mathsf{P}$（唯一路径图） | 1D 线性序 |
-| **无向 $d=2$** | 精确复杂性待证。多项式 $27/17$ 近似（定理 15.3） | 精确复杂性待证。多项式 $12/7$ 近似（笔记 13） | 局部装置与全局拼接见 [A2](132_research_frontiers.md#a2) |
+| **无向 $d=2$** | 允许平局时强 NP 完全，近似比可逼近 $68/43$ | 精确复杂性待证，多项式 $5/3$ 近似 | [定理 19.5](../paper/geometric-transversals/chapters/19-hardness.tex#L143)与[后继问题](132_research_frontiers.md#a2) |
 
 ---
 
@@ -141,9 +141,9 @@ $$y(u \to v) = y(v \to u) = \frac{1}{2}, \qquad \text{其余需求 } y = 0.$$
 #### 引擎 B：平局免疫版极性翻转器 `LEGO 1.5A-GP`
 
 在对 [`src/undirected_gadgets.py`](../src/undirected_gadgets.py) 全部 6 个基本小装置（`LEGO 1`, `LEGO 1.5A`, `LEGO 1.5B`, `LEGO 2`, `LEGO 4`, 密封双点 Hub）逐一做严格一般位置压力审计时，我们发现：
-- `LEGO 1`（直导线）、`LEGO 1.5B`（奇偶转换器）、`LEGO 2`（$90^\circ$ 弯头）、`LEGO 4`（止端器）与 8 态完整密封单 Hub（从 `420,600` 对平局直降 `0` 对平局！）均天然具备严格正距离裕度，**在任意一般位置微扰与 $\mathbb{H}^2$ 曲率下 100% 保持精确整值开关表**；
+- 旧版直线、移相、转角、止端器和密封枢纽在所测扰动下保留了费用。该记录只对这些输入有效。定理 19.5 的转角和枢纽使用了不同的坐标。
 - 唯一对等距平局敏感的是旧版极性翻转器 `LEGO 1.5A`（过渡点 `(425, 265), (475, 135)`），在状态 `(0, 1)` 处恰好卡在一条精确等距边界上；
-- 将这两个过渡点微调为 **`(435, 255), (465, 145)`**（`LEGO 1.5A-GP`，见 [`build_polarity_flipper_gp`](../src/route1_low_dim_dichotomy.py#L224-L251)）后，全部 4 态精确表 `[86, 86, 86, 85]`（相对 `[1, 1, 1, 0]`）获得充裕的严格正几何裕度，在欧氏、$\mathbb{H}^2$ 与全部随机一般位置种子（`ties == 0`）下 **100% 逐整数恒定不变**！
+- 在旧版换侧器上，[微调后的坐标](../src/route1_low_dim_dichotomy.py#L224-L251)给出有限样本表 `[86,86,86,85]`。新构造要重新核对每条保留行和每个外部列的容量。
 
 #### 引擎 C：零翻转精确有理抬升至 $\mathbb{H}^2 \cap \mathbb{Q}^{1,2}$ 与任意光滑二维黎曼流形
 
@@ -158,7 +158,7 @@ $$\iff \big(\|s-t\|_2^2 - \|u-t\|_2^2\big) D^2 \;>\; \|s-t\|_2^2 \|u\|_2^2 - \|u
 
 同理，对任意光滑二维黎曼流形 $(M^2, g)$，任取一点 $p \in M^2$ 并在法坐标系（Riemannian normal coordinates）中按尺度 $\varepsilon > 0$ 放置点集 $q_i = \exp_p(\varepsilon \cdot p_i)$，有 Taylor 展开：
 $$d_g^2(q_a, q_b) = \varepsilon^2 \|p_a - p_b\|_2^2 + O(\varepsilon^4).$$
-对每个固定有限无平局输入，足够小的尺度可保留比较符号。若要得到复杂性归约，还需证明无向平面装配可行、误差对输入规模有有效一致界，且曲面上的输入表示与距离比较可以在所需资源内实现。
+对每个固定有限无平局输入，足够小的尺度可保留比较符号。若要得到复杂性归约，还需证明去平局后无向平面装配可行、误差对输入规模有有效一致界，且曲面上的输入表示与距离比较可以在所需资源内实现。
 
 ---
 

@@ -11,7 +11,7 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 [解决了哪些问题](geometric-transversals/resolutions.tex) · [主文件](geometric-transversals/geometric-transversals.tex) · [展开原位推导](geometric-transversals/geometric-transversals-expanded.tex) · [复编](geometric-transversals/README.md) · [固定版本证据包与复算](../docs/proof-sources.md) · [纯文本摘要](geometric-transversals/abstract.txt) · [逐章形式化](../lean/analysis/checks/Transversals.md)
 
-第 1–6 章讨论强网、包络与穿刺。第 7–12 章区分有限实例、单门槛极值、共同样本与坐标精度。第 13–14 章研究空球和刻面。第 15–19 章回到导航覆盖、松弛和预算判定。附录 A 给出独立的奇偶模型，附录 B–D 依次列出复算、形式声明及原始推导。
+第 1–6 章讨论强网、包络与穿刺。第 7–12 章区分有限实例、单门槛极值、共同样本与坐标精度。第 11 章在[移动二次方程](geometric-transversals/chapters/11-uniform.tex)中给出逐点锐分档，用[配对投影](geometric-transversals/chapters/11-paired.tex)处理数值秩和三维球平方距离间隔，另列[平均残差下的增长阶](geometric-transversals/chapters/11-mean-powers.tex)。第 13–14 章研究空球和刻面。第 15–19 章回到导航覆盖、松弛和预算判定。附录 A 给出独立的奇偶模型，附录 B–D 依次列出复算、形式声明及原始推导。
 
 ## 分篇对照
 
@@ -27,7 +27,7 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 ## 历史文件
 
-- [早期导航稿](manuscript.tex)保留公式和装配探索。引用精确次数时以[第 18 章的模型](geometric-transversals/chapters/18-rank.tex)为准。平面无向困难性需带[第 19 章的前提](geometric-transversals/chapters/19-hardness.tex)。
+- [早期导航稿](manuscript.tex)保留公式和装配探索。引用精确次数时以[第 18 章的模型](geometric-transversals/chapters/18-rank.tex)为准。平面无向困难性引用[定理 19.5](geometric-transversals/chapters/19-hardness.tex#L143)。早期稿的单列拼接论证已由[按活跃端点分摊费用的证明](../notes/137_planar_undirected_half_charges.md)取代。
 - [匿名稿](focs26_3d_balls_eps_nets.tex)与[具名投稿资料](arxiv/)分开维护。发表记录按实际的公开标识核对。
 - [内部研读稿](../notes/drafts/)及其[输出](../output/pdf/)供回溯使用。先核对其中的常数、量词和版本，再考虑引用。
 - 文献原件位于 `papers/`，用于查证出处。总仓的成果清单不把这些第三方论文计入作者工作。

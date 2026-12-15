@@ -1,18 +1,9 @@
-\ifproofdetails
 \phantomsection\lead{Two fixed equations}\label{sec:fixed-pencils}
 Let $F,G$ be linearly independent quadratic restrictions and put
 \[
        \delta=\max_i\max\{|F(x_i)|,|G(x_i)|\}.
 \]
 We refer to their span as a pencil. In a residual budget $\delta\le b(\gamma)$ we allow every $0<\gamma\le1$ independently of $R$. All growth comparisons for $b$ are near zero, with no regularity assumption. We write $W_b(R)$ for the supremal cost over nonempty finite labeled inputs and admissible margins for a given pencil with chosen generators. Fixed nonsingular changes of generators affect only constant factors in the residual bounds.
-\else
-\phantomsection\lead{One missing column or two}\label{sec:fixed-pencils}\label{sec:uniform-pencils}
-Let $F,G$ be linearly independent quadratic restrictions and put
-\[
-       \delta=\max_i\max\{|F(x_i)|,|G(x_i)|\}.
-\]
-We refer to their span as a pencil. In a residual budget $\delta\le b(\gamma)$ we allow every $0<\gamma\le1$ independently of $R$. All growth comparisons for $b$ are near zero, with no regularity assumption. We write $W_b(R)$ for the supremal cost over nonempty finite labeled inputs and admissible margins for a given pencil with chosen generators. Fixed nonsingular changes of generators affect only constant factors in the residual bounds.
-\fi
 \begin{theorem}\label{thm:fixed-three}
 If $b(\gamma)=O(\gamma^3)$, every fixed independent pair has $W_b(R)=O_{F,G,b}(R)$. Conversely one fixed pair violates linearity for every budget failing this condition, even for bounded open balls with one equation exact. In particular for rank at most twelve in \eqref{eq:darboux} all ball traces have cost $O(\min\{N,R\})$ uniformly, by Theorem~\ref{thm:uniform-pencils}.
 \end{theorem}

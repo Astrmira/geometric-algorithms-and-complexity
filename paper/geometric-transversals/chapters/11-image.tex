@@ -10,25 +10,7 @@ Let $a,d$ be any independent real polynomials of degree at most two. For planar 
 the worst cost is $\Theta(R(1+\alpha(R)))$ with absolute constants.
 \end{lemma}
 \begin{proof}
-Strictify one witness per trace and perturb so abscissas are distinct, $l$ nonzero and no row at a pole. Split at zeros of $d$ and $J=a'd-ad'$, paying the extreme heights there. Orient $a$ so $J>0$ on a chosen open interval $I$. Then
-\[
-       K(x,r)=\frac{a(x)d(r)-a(r)d(x)}{x-r}
-                =A+B(x+r)+Cxr>0,\quad J(x)=K(x,x),
-\]
-by increase of $a/d$. Every denominator has at most one root in $I$, simple if present.
-
-On each pole-free side of trace $i$ put $f=-q_i/l_i$. Subdivide where $f'$ and $(J f')'$ have fixed weak signs. There are at most eight pieces since their numerators over $l_i^2,l_i^3$ have degrees at most two and five. On any such interval $D=l_i q_j-l_j q_i$ cannot have four distinct zeros unless identically zero. For proportional denominators this is immediate. Otherwise at a zero $r$ subtract $l_j(r)/l_i(r)$ times score $i$ from score $j$. Its new denominator is a nonzero constant times $(x-r)K(x,r)$ and its numerator is divisible by $x-r$. At the other three zeros $K(x,r)f(x)$ thus agrees with an affine function. But
-\begin{equation}\label{eq:denominator-curvature}
-          (Kf)''=\frac{K}{J}(Jf')'
-                   +\frac{2(B^2-AC)(x-r)}J f' .
-\end{equation}
-Choose $r$ first or last so the terms have the same weak sign between the extremes. Three affine contacts of a convex or concave function force agreement between the outer two. This gives the identity by rationality.
-
-Let $C_0$ bound the total number of intervals and exceptional fibers. Work separately in each interval at threshold $k=N/(C_0R)$. Place guards every $\ceil{k/4}$ rows, at total cost $O(R)$. Consider only tests missed by the guards. With no pole group by denominator sign. Otherwise split by side, denominator sign on that side and sign of the numerator at the pole, assigning zero to the nonnegative group. By reflections consider right pieces with $l>0$. In the nonnegative group use the entire right trace. In the negative group keep only the part strictly after the first guard following the pole, empty if none. Both sides discard rows in just the gap containing the pole, so the total loss is less than $k/4$. A missed trace with at least $k$ hits in the interval retains at least $3k/8$ on one side.
-
-In every reweighted layer mark one of the eight intervals with most hits. Suppose five rows alternate $i,j,i,j,i$ in the marked part of one trace outside the opposite full retained trace. The regular interval of $i$ covers their span. With no poles the comparison $D$ gives four zeros. For right pieces the last four signs are $-,+,-,+$ after both starts. If the first comparison is positive we are again done. In the nonnegative group the remaining possibility has the $j$ pole between the first two rows. There $D=l_i q_j\ge0$, supplying the missing zero or sign. In the negative group the guard $g_i$ occurs before the first row and before $g_j$, hence strictly between the poles. Both original scores are positive there, giving $D(g_i)>0$, while at the $i$ pole $D=-l_j q_i<0$. Together with the last four signs this forces five zeros in degree four, even if the regular interval does not extend to the guard.
-
-Use Sections~\ref{sec:guards}--\ref{sec:ends} with one group per application and $A\ge32$ there. The marks retain at least an eighth in an interval of the order, copies can be kept consecutive, and full traces have bounded VC dimension by linear features and interval intersection. The marked exclusion just proved is exactly the required one, so the cost is $O(R(1+\alpha(R)))$.
+Use Theorem~\ref{thm:ruled} with $u=(x,x^2,0,0)$ and $v=(0,0,a(x),d(x))$. At the at most two common zeros a single representative per abscissa suffices. For the applications below we record how to control the denominator in the matching construction.
 
 For sharpness translate a regular abscissa to zero and choose a basis $L=1+u x^2$, $M=x+v x^2$ by the nonzero Wronskian. With a hard cubic table $Y-p_2(X)-bX^3$ put $x=\sigma X$, $y=(X^2+\sigma Y)/L(x)$ and use $q=-X^2-\sigma p_2(X)$, $l=L-bM$. The resulting score is the target times $\sigma$ up to $O_{\rm table}(\sigma^2)$. One may prescribe a nonzero limiting denominator direction $L$ by choosing a regular point off its zeros and allowing a linear term in $L$, since $M/L=x+O(x^2)$ still holds.
 \end{proof}

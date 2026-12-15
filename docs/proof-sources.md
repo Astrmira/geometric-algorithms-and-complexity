@@ -18,7 +18,7 @@
 
 ## 复核的版本
 
-[起始版本 36a22b9](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/36a22b972e96ab72e4144b2390c0296269662dea20df85afb251968dcda649fd/experiments/frontier_followup) 与 [核对版本 26239bc](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/26239bc2dd8f32aeb2205a9d95952b3b7eb9ae8310c1f7cb4946c4638310ff6c/experiments/frontier_followup) 锁定本次对照范围。后者的[离线源包](../paper/geometric-transversals/checks/followup-26239bc.zip)含 2,428 份原始文件及 `CHANGES.txt`。该清单记录两个完整提交号和 1,360 份变更文件。压缩包保存原始字节。定理的采用范围、补证及重算记录另见正文和下表。每份档案应与对应版本的源码配套使用。
+[起始版本 36a22b9](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/36a22b972e96ab72e4144b2390c0296269662dea20df85afb251968dcda649fd/experiments/frontier_followup) 与 [核对版本 26239bc](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/26239bc2dd8f32aeb2205a9d95952b3b7eb9ae8310c1f7cb4946c4638310ff6c/experiments/frontier_followup) 锁定第一批对照范围。后者的[离线源包](../paper/geometric-transversals/checks/followup-26239bc.zip)含 2,428 份原始文件及 `CHANGES.txt`。该清单记录两个完整提交号和 1,360 份变更文件。压缩包保存原始字节。定理的采用范围、补证及重算记录另见正文和下表。每份档案应与对应版本的源码配套使用。
 
 在 [paper/geometric-transversals](../paper/geometric-transversals/) 下执行以下命令。F 系列使用 Python 3.11 或更高版本。有限代数核验需要 SymPy，独立图同构检查用 NetworkX。普通源码包用第一行即可检查全部内容摘要。第二行还需要本地 Git 含有两个版本的对象。第三行可选，要求目标目录尚不存在。
 
@@ -29,6 +29,23 @@ python -B -X utf8 checks/followup_sources.py --extract ./proof-material
 ```
 
 源包摘要按排序后的文件名、零字节与文件内容 SHA-256 的二进制值依次计算。摘要和允许的路径均由 [F00](../paper/geometric-transversals/checks/followup_sources.py) 检查。在其他系统上复算时保留源包内的原始行尾。工作区已有的历史 32 项和总稿专用的 N 系列仍按[原复核说明](verification.md)运行。
+
+### 第 11 章的独立增量
+
+[核对终点 df63b3b](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/df63b3bda2252a170d7185625745438d8d31f3263243bf794e7e40c684f759c7/experiments/frontier_followup/c2-two-noisy-forms) 相对 `26239bc` 新增 27 次提交。共 110 份原件，含 29 份推导、27 个脚本、27 份预期输出和 27 份摘要清单，独立保存在 [darboux-df63b3b.zip](../paper/geometric-transversals/checks/darboux-df63b3b.zip)。[F11D](../paper/geometric-transversals/checks/verify_darboux.py) 核对整体摘要、82 项清单摘要和单列的直纹面摘要。早期推导的中间指数留在原件内，引用时以正文明确的假设和结论为准。
+
+在总稿目录运行以下命令。第一行只检查源包，第二行还需 SymPy，按统一换行逐字核对 27 份输出。最后一行要求本地 Git 同时含有两个锁定提交。复算命令执行源包中的脚本。
+
+```powershell
+python -B -X utf8 checks/verify_darboux.py
+python -B -X utf8 checks/verify_darboux.py --replay
+python -B -X utf8 checks/verify_darboux.py --compare
+```
+
+- [移动方程与覆盖](../paper/geometric-transversals/chapters/11-uniform.tex)区分逐点线性阈值与固定片数近似。展开版的[尺度选取](../paper/geometric-transversals/chapters/11-scales.tex)从极大完备的 Hahn 基域出发，在有限维子空间中使用分离基。共轭点经过实闭域量词消去实现。该步骤不预设任意相对 Hahn 嵌入。
+- 七份阶段性推导也保留在源包内。`uniform-trace`、`uniform-four`、`cubic-reduction` 记录固定覆盖与三次接触的早期步骤，`uniform-middle`、`uniform-strips`、`effective-strips` 给出两方程中间档的早期估计，`separated-cubics` 记录七方程的早期界。相应主结论引用 [R11P](results.md#r11p)、[R11F](results.md#r11f)、[R11D](results.md#r11d)，不另计成七条新定理。
+- [七方程中间档](../paper/geometric-transversals/chapters/11-seven.tex)保留分块数量对可变残差倍率的线性依赖。[平均残差的幂律](../paper/geometric-transversals/chapters/11-mean-powers.tex)另外使用[近线打包](../paper/geometric-transversals/chapters/11-support.tex)。有限算例不提供渐近打包定理。
+- [配对投影](../paper/geometric-transversals/chapters/11-paired.tex)按盒对使用不同的仿射函数，复用第 5 章的浅层打包与抽样。第 2 至 13 个归一化奇异值的线性阈值均已给出。三维球的平方距离间隔单独计量。自由三维对数位问题仍列在 [C2](../notes/132_research_frontiers.md#c2)。
 
 ## 有限证据
 
@@ -87,4 +104,5 @@ python -B -X utf8 checks/verify_pair_two.py --enumerate --terminal --jobs 5
 - 对偶矩形任意整数窗口的套数紧阶由 [Menu.sharp_menu](../lean/analysis/EpsNetsAnalysis/Transversals/Menu/Sharp.lean) 给出。局部求和同时考虑相应门槛的一段区间，保留积分中所需的门槛因子。
 - 六点九条带的实矩阵最优误差为 1/4，[Strip.best_error](../lean/analysis/EpsNetsAnalysis/Transversals/Strip/Optimal.lean) 同时证明两侧。固定数值矩阵的距离界与一般五维查询表的限制分列。
 - 三维单源整数最优为 3 的结论用 [Depth.gap_three](../lean/analysis/EpsNetsAnalysis/Transversals/Depth/Cover.lean) 核查。Baber 的密度界出现在定理参数中。一般单源上界仍为 4.88。
-- 长证明中的低秩曲面分类、移动方程对的一致指数、联合椭圆参数的全部情形及自由三维连续点列的全部量词仍有纯书面推导。第 7 章的图穷举由上述程序和有限化证明共同支撑。
+- 第 11 章 [Staircase](../lean/analysis/EpsNetsAnalysis/Transversals/Staircase/) 从有界仿射乘积与低秩逼近推出四管覆盖，从十方程逐点二次残差得到统一常数强网。单尺度估计到奇异值及均值的转换有形式证明。全局分片、紧致性、浅层图与近线打包的范围详见[对照表](../lean/analysis/checks/Transversals.md)。
+- 长证明中的低秩曲面分类、移动方程的统一拟合、联合椭圆参数的全部情形及自由三维连续点列的全部量词仍有纯书面推导。第 7 章的图穷举由上述程序和有限化证明共同支撑。

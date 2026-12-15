@@ -67,6 +67,9 @@ def programs(root=ROOT, *, current=False):
         rows["F07S"] = "paper/geometric-transversals/checks/verify_pair_shards.py"
         rows["F07T"] = "paper/geometric-transversals/checks/verify_pair_two.py"
         rows["F11"] = "paper/geometric-transversals/checks/verify_shear.py"
+        rows["F11D"] = "paper/geometric-transversals/checks/verify_darboux.py"
+        rows["N137"] = "paper/geometric-transversals/checks/verify_planar_assembly.py"
+        rows["N137G"] = "paper/geometric-transversals/checks/verify_planar_drawings.py"
     return rows
 
 
@@ -147,8 +150,11 @@ def check(rows, fronts):
         require(anchors.get(row["anchor"]) == detailed.get(row["anchor"]),
                 f"主稿与详细推导的证据入口不同 {k}")
         loc[k] = locate(ROOT, row, anchors)
-    require(any(t["id"] == "R19C" and t["kind"] == "conditional" for t in rows),
-            "平面无向归约须保留装配前提")
+    require(any(t["id"] == "R19C" and t["kind"] == "enumeration" and
+                {"N137", "N137G"} <= set(csv_ids(t["cases"])) for t in rows),
+            "平面无向归约缺少模板或整图证书")
+    require((PAPER / "checks/planar-assembly.tex").is_file() and
+            (PAPER / "checks/planar_construction.py").is_file(), "缺少原始对偶清单或整图构造器")
     require(all(t["kind"] == "example" for t in rows if t["id"].startswith("X")), "指定样本被误计为全称结论")
     anchors = re.findall(r'<a id="([abc]\d+)"></a>', read(notes["132"]))
     require([r["id"].lower() for r in fronts] == anchors, "研究问题与笔记 132 锚点未对齐")
@@ -225,7 +231,7 @@ def programs_text(rows):
     require(list(pkg) == [r["id"] for r in table_rows], "程序编号与总稿清单不一致")
     out = ["# 计算证书、穷举和探索程序", "",
            "[结果表](../docs/results.md) · [核验步骤](../docs/verification.md) · [总稿原始复算清单](../paper/geometric-transversals/checks/replay.tsv) · [原始笔记](../notes/README.md)", "",
-           "每个编号对应一个程序。E01–E31 按总稿清单的行号排列。额外复算中，N07 核对第 7 章的十点与十五点见证，N114 直接用附录 B 的数据复算第 17 章的两轮上界，N135 核对第 19 章的公式归约。F 系列复核新增材料，见[推导与复算范围](../docs/proof-sources.md)。下列链接打开工作区文件。需要逐字重放时使用归档中的同名文件，尤其留意 E04 的历史版本。", "",
+           "每个编号对应一个程序。E01–E31 按总稿清单的行号排列。额外复算中，N07 核对第 7 章的十点与十五点见证，N114 直接用附录 B 的数据复算第 17 章的两轮上界，N135 核对第 19 章的公式归约。N137 复核无向预算归约的坐标及证书，N137G 另查两张完整装配。F 系列复核新增材料，见[推导与复算范围](../docs/proof-sources.md)。下列链接打开工作区文件。需要逐字重放时使用归档中的同名文件，尤其留意 E04 的历史版本。", "",
            "E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用性需读第 7 章。E19 核对含 380 个基础圆盘的早期版本。第 17 章把这些圆盘压到一个，须另查正文及形式声明。N43 的两个精确值不决定同样规模的最坏情形。", "",
            "| 编号 | 核验对象 | 源文件 | 对应断言 |", "|---|---|---|---|"]
     for entry in table_rows:

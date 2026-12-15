@@ -1,5 +1,28 @@
+\phantomsection\lead{Halfspace nets on ruled surfaces}\label{sec:scroll}
+The intermediate order can already be seen on a surface swept out by lines. For a fixed surface there is a local test for its occurrence.
+
+\begin{theorem}[Ruled surfaces]\label{thm:ruled}
+Consider a nonempty semialgebraic family $u(t)+yv(t)$ in $\mathbb R^4$ with one real parameter $t$, $v(t)\ne0$ and $y\in\mathbb R$. For arbitrary finite labeled samples and affine halfspace tests the cost is
+$O(\min\{N,R(1+\alpha(R))\})$ uniformly at fixed description format.
+Subdivide the parameter domain into points and open intervals of analyticity. The worst order for a fixed family, allowing arbitrary sample size, is
+\begin{itemize}
+\item $\Theta(1)$ if there are finitely many distinct lines,
+\item $\Theta(R)$ for infinitely many lines if on each open piece they lie in a common affine three-flat, allowed to vary with the piece,
+\item $\Theta(R(1+\alpha(R)))$ otherwise, already on every open parameter rectangle in a nonflat piece.
+\end{itemize}
+\end{theorem}
+
 \ifproofdetails
-\lead{A guarded pole and two sharp transitions}\label{sec:scroll}
+\input{chapters/11-rulings}
+\else
+\begin{proof}[Proof outline]
+Write a score as $q_i(t)+l_i(t)y$. The vector on its zero graph in homogeneous coordinates lies in a four-space. After a bounded subdivision depending on $i$ alone, every other score on that graph either vanishes identically or has at most three zeros. To see this, divide the coordinate functions by a nonvanishing basis function, differentiate and use Rolle inductively. In a counting layer of Section~\ref{sec:guards} choose regularly spaced guards. Mark the hits in a single piece between guards where $l_i$ has fixed nonzero sign. In a private alternation $ijiji$ of like directions the middle three comparisons on the $i$ graph have signs $-,+,-$. At an endpoint use its own positive comparison or the adjacent guard if the directions oppose. The only exceptions are gaps meeting a division point of $j$ and the two end gaps. In the repair of Section~\ref{sec:ends}, choose more distinct flanking gaps than there are exceptions. Only after fixing a family satisfying \eqref{eq:load} delete marks in the union of its exceptional gaps. Cauchy--Schwarz bounds their cost. The resulting five-letter exclusion gives the order-three word bound. The \derivation{11-rulings}{full argument} also treats curved fibers.
+
+For a nonflat piece a generic hyperplane cuts the lines along a curve spanning it. Its first four jets are independent somewhere by analyticity. At that point perturb the hyperplane to prescribe an arbitrary cubic jet and shift each site along its line to encode the height of a hard cubic table. A flat piece uses three-dimensional halfspace nets, and a moving line has a two-dimensional open projection somewhere, giving the linear lower bound. Two extreme samples suffice per fixed line.
+\end{proof}
+\fi
+\sources{The \pencilsrc{ruled-surfaces}{ruled upper bound}, \pencilsrc{ruled-dichotomy}{local converse} and \pencilsrc{exceptional-strips}{exceptional strips}.}
+
 \begin{lemma}\label{lem:scroll}
 The worst strong net cost for the full planar family
 \begin{equation}\label{eq:scroll}
@@ -8,14 +31,7 @@ The worst strong net cost for the full planar family
 is $\Theta(R(1+\alpha(R)))$. These are precisely the affine signs on $(t,t^2,y,ty)$.
 \end{lemma}
 \begin{proof}
-Use one score per trace. Make all signs strict, all $t$ distinct and all slopes of $l$ nonzero, avoiding its root on the rows, by finite perturbation. In $t$ order select every $\ceil{k/4}$th row for $k=N/R$. These guards cost at most $4R$ and every gap has less than $k/4$ rows. For each missed heavy trace erase its gap containing the root of $l$, called its pole. Split at the pole. Some piece has size at least $3k/8$.
-
-Group by side and slope sign, reflecting axes so we treat the right pieces with increasing $l$. Each nonempty piece begins strictly after the first guard $g_i$ past the pole of $l_i$. For two such scores $P_i,P_j$ put
-\[
-         D=l_i P_j-l_j P_i=l_iq_j-l_jq_i .
-\]
-On rows after both guards it is positive on a private $i$ and negative on a private $j$. Its degree is at most three. Five private alternations of the pieces would therefore have to begin with a private $i$ before the later guard $g_j$, where $g_i<g_j$, followed by $j,i,j,i$ strictly after $g_j$. But $g_i$ lies between the poles and both scores are positive there, giving $D(g_i)>0$ and forcing four roots. This proves exclusion of five on the clipped pieces. The primal argument following \eqref{eq:rate-word} uses only this exclusion, the ordinary order-three word bound and bounded VC dimension, all valid here. It gives the stated upper bound.
-
+The upper bound follows from Theorem~\ref{thm:ruled}. We need the following orientation in the lower bound.
 For the lower bound start with a strict hard cubic table $z-p_2(t)-at^3<0$ of Chapter~\ref{ch:cubic}. Subtract a common large multiple of $t^3$ from the heights and the cubics so that all $a<0$. Set
 \[
                 y=t^2+\eta z,\quad q=-t^2-\eta p_2,\quad l=1-\eta at .
@@ -33,19 +49,7 @@ For use in the classifications below, write $\mathcal T(\ell,\beta)$ for the fol
  \end{cases}
 \end{equation}
 The middle case is empty for equal exponents. A lower witness at a nonzero scale parameter $\sigma$ with margin at least $c_0\sigma^u$ and residual at most $C_0\sigma^v$ works whenever $b(\gamma)\ne O(\gamma^{v/u})$. Indeed after fixing the finite table take arbitrarily small $\gamma$ with $b(\gamma)/\gamma^{v/u}\ge C_0 c_0^{-v/u}$ and put $\sigma=(\gamma/c_0)^{1/u}$. This allows table-dependent constants and gives no bit bound.
-\else
-\lead{The intermediate growth law}\label{sec:scroll}
-For one missing column the extra cost came from the number of scales. For two inexact equations a third possibility already occurs on a single circle. For use in the classifications below, write $\mathcal T(\ell,\beta)$ for the following three orders of $W_b(R)$, with $\ell\le\beta$,
-\begin{equation}\label{eq:three-orders}
- \begin{cases}
-   \Theta(R) & b(\gamma)=O(\gamma^\beta),\\
-   \Theta(R(1+\alpha(R))) & b(\gamma)=O(\gamma^\ell),\
-                                    b(\gamma)\ne O(\gamma^\beta),\\
-   \Theta(R\ln R) & b(\gamma)\ne O(\gamma^\ell).
- \end{cases}
-\end{equation}
-The middle case is empty for equal exponents. A lower witness at a nonzero scale parameter $\sigma$ with margin at least $c_0\sigma^u$ and residual at most $C_0\sigma^v$ works whenever $b(\gamma)\ne O(\gamma^{v/u})$. Indeed after fixing the finite table take arbitrarily small $\gamma$ with $b(\gamma)/\gamma^{v/u}\ge C_0 c_0^{-v/u}$ and put $\sigma=(\gamma/c_0)^{1/u}$. This allows table-dependent constants and gives no bit bound.
-\fi
+
 \begin{theorem}\label{thm:guarded-scroll}
 In coordinates $(H,B,C,D)$ on $S^3$ consider
 \[

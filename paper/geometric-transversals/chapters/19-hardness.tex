@@ -140,78 +140,162 @@ Averaging an optimal solution over vertex permutations preserves feasibility and
 \]
 The two lower bounds cross at $v^*(k) = k^2 - k + 1$. For attainment take $p$ equal to the applicable bound divided by $v$ and set $q=(kp-1)/(k-1)$. Then $\max(0,2p-1,p/k)\le q\le p$, and the remaining lifted inequalities are $p+(k-1)q\ge p$ and $k(p-q)\ge1-p$. The transverse eigenvalue is $p-q\ge0$. The case $v=k$ has just one edge and optimum one at every level.
 \end{proof}
-\section{An interface condition for planar undirected hardness}\label{sec:undirected-2d}
+\section{Strong NP-completeness of undirected navigation in the plane}\label{sec:undirected-2d}
 
-In the \emph{undirected} variant (\textsc{Min-Undirected-Nav-2D}), we seek an undirected graph $G=(P,E)$ on a finite integer point set $P \subset \Z^2$ minimizing $|E|$ such that for every ordered pair $(s,t)$ with $s \neq t$, there exists $u \in N_G(s)$ with $\|u-t\|_2^2 < \|s-t\|_2^2$. Unlike the directed problem in $\R^2$ and $\Hy^2$ (both in $\mathsf{P}$ via Theorem~\ref{thm:h2}), each undirected edge $\{u,v\}$ serves both endpoints simultaneously. The following implication isolates the extra geometric assertion needed to turn local configurations into a reduction.
+For a finite set $P\subset\Z^2$ and distinct $s,t\in P$, put
+\[
+ A_s(t)=\{u\in P:\|u-t\|^2<\|s-t\|^2\}.
+\]
+The row $(s,t)$ requires $\sum_{u\in A_s(t)}x_{\{s,u\}}\ge1$. There is one variable per \emph{unordered} pair. Write $\OPT_{\rm undir}$ for the minimum sum of the binary variables and $\LP_{\rm undir}$ for the minimum with $0\le x\le1$. The plane specifies the positions of the sites. The selected edges may cross.
 
-\begin{theorem}[Conditional composition]\label{thm:2d-undirected-np}
-Suppose every planar cubic graph admits a polynomial-time assembly on a polynomially bounded integer grid with the following property. After taking mandatory edges, the remaining covering constraints decompose into vertex and wire components sharing only one Boolean edge variable at each port. For every setting of the port variables the minimum internal vertex cost is $C_H-\mathbf1_{111}$, and the minimum wire cost including its port edges is $k_e+1+\mathbf1_{11}$. All baselines are computable from the assembly. Under this hypothesis the planar undirected budget problem is strongly NP-complete.
+\begin{theorem}[Undirected edge budget on integer sites]\label{thm:2d-undirected-np}
+Deciding $\OPT_{\rm undir}(P)\le K$ is strongly $\mathsf{NP}$-complete. From a simple connected planar cubic graph $G$ on $n$ vertices one can construct, in polynomial time, a set of $O(n^2)$ sites with integer coordinates of magnitude $O(n)$ and a computable integer $B_0$ such that
+\[
+ \OPT_{\rm undir}(P)=B_0-\alpha(G),\qquad
+ \LP_{\rm undir}(P)=B_0-n/2.
+\]
 \end{theorem}
 
-\section{The grid, wire states and a symmetric two-site hub}
+An edge is mandatory exactly when one endpoint is a nearest neighbor of the other, including every tie. If $s$ is a nearest neighbor of $t$, the row $(s,t)$ contains only the edge $st$. Conversely, removing a single edge from the complete graph can only violate a singleton row. Fix all mandatory variables to one and discard the rows they cover. Denote the number of mandatory edges by $M$.
 
-An undirected candidate edge $\{s,t\}$ is \emph{mandatory} if and only if $s$ is a (non-strict) nearest neighbor of $t$ or $t$ is a (non-strict) nearest neighbor of $s$. Because strict navigability uses strict inequality ``$<$'', equal-distance ties do not cover one another. Consequently, in a solid square lattice $100\Z \times 100\Z$ (\textbf{Module~0: Grid}), every length-$100$ lattice edge is forced mandatory, and every interior grid point has $0$ residual constraints.
+\paragraph{Why more than one crossing edge matters.}
+In the \followup{planar-wire-cut-interface}{seven-step straight wire} cut at $x=325$, take $s=(300,100)$, $t=(350,265)$ and $q=(450,265)$. Both $st$ and $sq$ are nonmandatory. Both occur in the residual row $(s,t)$ and each occurs in the reverse row towards $s$ at its other endpoint. All three rows are inclusion-minimal at their sources. This rules out reducing the interface to one column by deleting supersets. We retain all columns. One edge at a cut carries a distinguished variable. The lower bound pays for every other shared edge by assigning half its cost to each side. The upper bound needs none of those other shared edges.
 
-Carving local corridors out of $100\Z \times 100\Z$ and inserting exact integer points gives the finite test geometries in Table~\ref{tab:undirected-lego}. The local cost patterns motivate the hypothesis.
-\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Straight Sawtooth Wire (Module~1):} Deleting a single row $y=200$ ($x=100,\dots,100L$) and placing saw-teeth $(100k+50, 265)$ produces a simple alternating path of exposed live-wall points $(100k,100)$ and saw-teeth with $0$ upper-wall leakage. Between two wall ports (\texttt{W--W}), the exposed interior path has odd length, yielding internal cost $F = [K+1, K, K, K]$ (with cut edges: $[K+1, K+1, K+1, K+2]$, an exact \textsc{Nand} penalty $+1$ on $(1,1)$).
-  \item \textbf{Closed $\Z_2 \times \Z_2$ Polarity--Parity Group (Module~1.5A \& 1.5B):}
-  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
-    \item \emph{Polarity Flipper (Module~1.5A):} Replacing $(450,265)$ by the transition pair $(425,265), (475,135)$ and flipping all subsequent saw-teeth to $y=135$ simultaneously flips sawtooth polarity and shifts parity (\texttt{W--W} cost $[7,7,7,6]$, even).
-    \item \emph{Same-Polarity Parity Shifter (Module~1.5B):} Deleting one south-wall grid point $(400,100)$ and inserting the symmetric pair $(350,60), (450,60)$ shifts parity (\texttt{W--W} cost $[7,7,7,6]$, even) while preserving north polarity on both sides.
-  \end{itemize}
-  Together with Module~1, these generate the full group $\Z_2 \times \Z_2$ of $(\text{polarity}, \text{parity})$ transitions along any straight wire segment.
-  \item \textbf{Smooth $0^\circ \to 45^\circ \to 90^\circ$ Bend (Module~2):} Carving a symmetric $3$-diagonal $45^\circ$ transition ($d=35$, diagonal saw-teeth $(385,315),(485,415)$) turns a wire by $90^\circ$ with $0$ wall leakage and exact odd \texttt{W--W} signature $[10,9,9,9]$.
-  \item \textbf{Minimal Symmetric 2-Point 3-Arm Vertex Hub (Module~4 \& 4S):} Carving a standard $T$-junction (North/South arms along $x=0$ with west saw-teeth $x=-65$; East arm along $y=0$ with north saw-teeth $y=+65$), deleting the two corner points $(100,\pm 100)$, and inserting \emph{only two $y$-symmetric core points} $(90, +90)$ and $(90, -90)$ yields an exact 3-arm non-submodular vertex switch. On true outermost standard-wire ports $[\text{W}_{\text{N}}, \text{S}_{\text{S}}, \text{S}_{\text{E}}]$, exact MILP verification across arm lengths $L \in \{4,5,6\}$ certifies $0$ wall/dead-wall leakage and
-  \[
-    F_{\text{Hub}}(d_1, d_2, d_3) \;=\; C_H - \mathbf{1}[d_1 = d_2 = d_3 = 1], \qquad C_H = 3L - 1.
-  \]
-  \item \textbf{Constant-Radius Sightline Shield (Module~4S):} In the bare Module~4 hub, the west center wall $(-100,0)$ looks directly down the open East corridor $y=0$. Appending a built-in Module~2 $90^\circ$ bend along $x=200,\dots,700$ places the intact grid wall $(700,0)$ directly on $(-100,0)$'s east axis at fixed distance $800$, trapping every minimal residual constraint of $(-100,0)$ inside a disk of radius $800$ (diameter $1600$). Exact verification for arm extensions $\text{ext} \in \{1, 3, 5\}$ confirms both $F_{\text{4S}}(d) = C_{\text{4S}} - \mathbf{1}[d=(1,1,1)]$ and an invariant maximum non-cap candidate edge length of \textbf{$1303.8 < 1600$}, on those tested extensions.
-\end{enumerate}
+\section{An integer construction and its local certificates}\label{sec:planar-certificates}
 
-\begin{table}[hbt]
-\centering
-\small
-\renewcommand{\arraystretch}{1.15}
-\resizebox{\linewidth}{!}{\begin{tabular}{@{}llllr@{}}
+\paragraph{Coordinates.}
+Use the lattice $100\Z^2$. Write $E,W,N,S$ for the four unit vectors. An arm $(v,h)$ points in direction $v$ with the teeth on side $h\perp v$. At a center remove the origin. On each arm remove $100jv$ and add $(100j-50)v+65h$ for all integers $j\ge1$. These are infinite templates for local use. Table~\ref{tab:undirected-lego} gives all further edits in coordinates relative to the center. Translations by lattice vectors and symmetries of the square are allowed. The order of the arms fixes the order of the ports.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lll@{}}
 \toprule
-\textbf{Gadget Module} & \textbf{Key $\Z^2$ Coordinates} & \textbf{Function / Parity} & \textbf{Certified port costs} & \textbf{Max Cand.\ Len.} \\
+Type & Ordered arms & Further edits\\
 \midrule
-Module~0: Grid & $100\Z \times 100\Z$ ($5\times 5$) & Insulating grid & $M=40$, $0$ residual constraints & $0.0$ \\
-Module~1: Straight Wire & Row $y=200$, teeth $(100k+50, 265)$ & Same pol., odd & $F=[7,6,6,6]$ (cuts $[7,7,7,8]$) & $386.9$ (const.) \\
-Module~1.5A: Flipper & $(425,265), (475,135)$ in $y=200$ & Flip pol., even & $F=[7,7,7,6]$ (cuts $[7,8,8,8]$) & $500.8$ \\
-Module~1.5B: Parity Shifter & Del $(400,100)$, add $(350,60),(450,60)$ & Same pol., even & $F=[7,7,7,6]$ (cuts $[7,8,8,8]$) & $704.3$ \\
-Module~2: Smooth $90^\circ$ Bend & $3$-diag $d=35$, $(385,315),(485,415)$ & $90^\circ$ turn, odd & $F=[10,9,9,9]$ (cuts $[10,10,10,11]$) & $608.3$ (const.) \\
-Module~4: 2-Pt Vertex Hub & T-junc, del $(100,\pm 100)$, $(90,\pm 90)$ & 3-arm MIS switch & $L\in\{4,5,6\}$: $[C\times 7, C-1]$ & --- \\
-Module~4S: Shielded Hub & Module~4 + East Module~2 bend & Constant-radius hub & $\text{ext}\in\{1,3,5\}$: $[C\times 7, C-1]$ & $\mathbf{1303.8 < 1600}$ \\
+$T$ & $(W,N),(E,N)$ & None (ordinary straight line)\\
+$A$ & $(W,N),(E,S)$ & Remove $(50,-65)$, add $(25,65),(75,-65)$\\
+$B$ & $(W,N),(E,N)$ & Remove $(0,-100)$, add $(\pm50,-140)$\\
+$C$ & $(W,N),(N,W)$ & Remove the first three teeth on each arm and\\
+    & & $(-200,100),(-100,100),(-100,200)$\\
+    & & Add $(-235,135),(-135,235),(60,-60)$\\
+$H$ & $(N,W),(S,W),(E,N)$ & Remove the first tooth on each arm, $(100,\pm100)$\\
+    & & and $(350,65)$. Add $(90,\pm90),(350,35)$\\
 \bottomrule
-\end{tabular}}
-\caption{Finite lattice configurations and their measured port costs. The displayed distances are rounded.}
+\end{tabular}
+\caption{Templates for a straight stretch, a change of side, a parity adjustment, a turn and a vertex. Each sign in a pair of signs gives a separate point.}
 \label{tab:undirected-lego}
 \end{table}
 
-\begin{proof}[Proof of Theorem~\ref{thm:2d-undirected-np}]
-Membership in $\mathsf{NP}$ is immediate via $O(n^2 \Delta)$ exact integer verification of $\|u-t\|_2^2 < \|s-t\|_2^2$. For strong $\mathsf{NP}$-hardness, reduce from \textsc{Planar Cubic Independent Set}~\cite{GJS76}: given a planar $3$-regular graph $G=(V,E)$ and integer $k$, construct a polynomial-area orthogonal grid drawing of $G$ on an $O(|V|)\times O(|V|)$ grid~\cite{BK98}, and embed it into $100\Z \times 100\Z$ with coarse grid spacing $S = 3200 > 2 \cdot 1303.8$.
+Use a plane orthogonal grid drawing with $O(n)$ rows and columns~\cite[Theorems 5.8--5.9]{Kant96}. Merge consecutive collinear segments and scale by $60000$. At each vertex align $H$ with the three outgoing directions, and at each bend align $C$ with its two directions. On each resulting segment compare the two prescribed tooth sides in common coordinates. If they differ, put an $A$ at distance $20000$ from the start, orienting the edge arbitrarily. The first segment of each edge also reserves position $40000$ for an optional $B$. Choose the orientation of $B$ to preserve the side there. Its use is specified below.
 
-Replace each degree-$3$ vertex $v \in V$ by a rigidly oriented copy of the constant-radius shielded hub \textbf{Module~4S} (internal baseline $C_H$). Route each edge $e=(u,v) \in E$ along its orthogonal polyline using Module~1 and Module~2, inserting at most one Module~1.5A and/or Module~1.5B on the final straight segment so polarities match and the exposed vertex path strictly between Hub $u$'s port and Hub $v$'s port has odd length $2k_e + 1$.
+Between successive centers at distance $D$ on the same segment, remove all lattice sites on the segment and put teeth on the common prescribed side at longitudinal positions $50,150,\ldots,D-50$. Apply the listed edits at each center. The two instructions for the straight part agree because $100$ divides $D$. Fill out the bounding rectangle with the unchanged lattice, leaving a margin of $20000$ on all sides.
 
-The preceding routing description specifies the proposed arrangement. For the implication we invoke the decomposition hypothesis. A bound on lengths of candidate edges in isolated configurations would not by itself prove the hypothesis. In particular adjacent components meet along the same corridor, and the set of minimal residual constraints must be checked after joining them.
+\paragraph{Finite range for all targets.}
+A site has a nearest neighbor within squared distance $12200$. This is checked below on the templates. For example $(90,-90)$ at $H$ has two nearest neighbors at squared distance $12200$, so a search restricted to distance $100$ would miss two mandatory edges. Away from the modifications, every lattice site has a neighbor at distance $100$ or less.
 
-\emph{Exact Potential Accounting.} Let $M$ be the total number of mandatory edges and set $B_0 := M + |V|C_H + \sum_{e \in E}(k_e+1)$. For any feasible undirected strictly navigable graph $G_{\text{nav}}=(P,E_{\text{nav}})$, let $d_{e,u} \in \{0,1\}$ indicate whether $E_{\text{nav}}$ uses a cut edge from wire $e$ into Hub $u$'s port, and let $S := \{v \in V : d^{(v)}=(1,1,1)\}$. By the two assumed cost functions:
-\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
-  \item Each hub $v \in V$ uses at least $C_H - \mathbf{1}[v \in S]$ internal residual edges;
-  \item Each odd edge wire $e=(u,v)$ (including its two cut edges) uses at least $(k_e+1) + \mathbf{1}[d_{e,u}=1 \land d_{e,v}=1] \ge (k_e+1) + \mathbf{1}[u \in S \land v \in S]$ residual edges.
-\end{itemize}
-Summing over all hubs and edges yields
+For a source $s$ retain targets $t$ with $\|t-s\|_\infty\le900$. Discard the rows hit by mandatory edges. At each source keep the distinct inclusion-minimal candidate sets among the remaining rows. Call a source \emph{live} if this list is nonempty. For the discarded supersets the same unit demand follows also for fractional solutions. Every candidate in a retained row lies within distance
 \[
-  |E_{\text{nav}}| \;\ge\; B_0 - |S| + |E(S,S)| \;\ge\; B_0 - \alpha(G),
+ 900+\floor{900\sqrt2}=2172
 \]
-since deleting one endpoint from each edge in $E(S,S)$ leaves an independent set of size at least $|S| - |E(S,S)|$. Conversely, for any maximum independent set $S^*$ of $G$ ($|S^*|=\alpha(G)$), setting $d^{(v)}=(1,1,1)$ for $v \in S^*$ and $(0,0,0)$ for $v \notin S^*$ triggers zero edge penalties and attains $|E_{\text{nav}}| = B_0 - \alpha(G)$ exactly. Thus $\OPT_{\text{undir}}(P) = B_0 - \alpha(G)$, with polynomial size and coordinate bounds by hypothesis. Choosing budget $B_0-k$ gives the equivalence in both directions.
+of $s$ in the maximum norm. Indeed each coordinate of $u-t$ has magnitude at most $\floor{900\sqrt2}$. To identify mandatory edges one needs only the nearest neighbors of $s$ and of sites within distance $150$ of $s$.
+
+Here is the additional test that makes the target cutoff valid. For each mandatory neighbor take its singleton as one group, and take each retained row as a group $U$. On each side of $[-900,900]^2$ compute the open intervals, relative to that side, defined by
+\[
+            2(u-s)\cdot z>\|u-s\|^2\qquad(u\in U).
+\]
+The intersection for a group requires all its members to descend. The union over groups covers the entire side, including the corners. This test involves one-dimensional linear inequalities with integer coefficients. In merging two open intervals, touching endpoints alone leave a gap. The verifier splits each side at rational points in the overlaps. On each resulting closed segment it checks the original strict inequality for one group at both endpoints. Affinity then gives it on the whole segment. At every farther target write $t-s=\lambda z$ with $\lambda>1$ and $z$ on the square. All inequalities for the witnessing group remain strict. The row for $t$ therefore receives at least one unit of weight. This proves sufficiency simultaneously for integral and fractional covers. Necessity follows since the retained rows are actual demands.
+
+\paragraph{Why five templates suffice.}
+For each template enumerate sites in $[-5300,5300]^2$, and test all sources in $[-3000,3000]^2$. The nearest-neighbor and row computations above fit strictly inside the outer square. Indeed, all comparisons for an incident nearest-neighbor edge of length at most $150$ involve only sites within $300$ of the source. Truncating a sample at $2172$ cannot create a longer mandatory edge incident to the source. The source has a closer neighbor, and each row towards a site at distance greater than $150$ contains a candidate distinct from that target. For nearby rows this follows from the short mandatory witnesses or the retained rows of size at least two. The square-boundary witnesses give the same conclusion for distant rows. In computing a row one can enumerate the integer square about $t$ of radius $\floor{\sqrt{\|s-t\|^2-1}}$ and retain exactly its sites satisfying the strict inequality. For a site with four mandatory axial neighbors at distance $100$ and no other site within maximum distance $50$, the rows are empty after fixing mandatory edges and the four singletons already cover the test square's boundary.
+
+These checks apply unchanged in the finite drawing. Distinct centers are at least $20000$ apart. Nonincident pieces of the subdivided grid drawing are separated by at least $20000$ in the maximum norm. Within $3000$ of a center, the entire required neighborhood agrees with its template. Farther from every center a square of radius $2172$ can see modifications along at most one straight stretch. Indeed a center edit lies within $350$ of its center, and seeing two perpendicular incident arms would place the source within $2172+100$ of their junction. Opposite arms cannot both be seen that far from the junction. Thus only a translate or reflection of $T$, or unchanged lattice, remains. The straight template has period $100$ along its axis. At the external boundary, any target differs by more than $50$ in at least one coordinate and the corresponding inward or tangential lattice step is mandatory and descends. The margin keeps all modifications away from these sites.
+
+\paragraph{Straight stretches and ports.}
+On an arm write
+\[
+    p(a)=av+\begin{cases}-100h& a\equiv0\pmod{100},\\
+                          65h& a\equiv50\pmod{100}.
+             \end{cases}
+\]
+In $T$ these are exactly the live sites, at spacing $50$ in the longitudinal coordinate. The two types have three and four retained rows, respectively. Either edge to a consecutive live site covers all rows at the source. The two rows targeting those consecutive sites have no other common \emph{live} candidate. These facts follow by substitution, or by the finite check above at $a=0,50$.
+
+For each of $A,B,C,H$ the live sites at maximum distance at least $500$ from the center, within the tested square, are exactly the arm sites $p(a)$ with $a\ge500$. Cut each arm just after $p(r)$, with $r=800$ except on the second and third arms of $H$, where $r=750$. Its port is the edge $p(r)p(r+50)$. The live sites left at the center form its \emph{core}. At every arm site beyond the cut, the retained rows agree, including all candidate positions, with those of $T$ in the arm coordinates. This comparison runs from $a=r+50$ to $3000$, after which the straight neighborhood applies directly. The two consecutive-target rows involve only sites at maximum distance at most $223$ from their source in the longitudinal coordinate and at most $337$ transversely. In particular their common live candidates are unchanged, since $800-223>500$.
+
+Between consecutive cores the number of ordinary live sites is
+\[
+                     g=(D-r-r')/50-1\ \ge 2 .
+\]
+Call the consecutive edges of this chain, including both ports, distinguished. These are nonmandatory and each meets all the retained rows at its ordinary endpoint or endpoints.
+
+\paragraph{Paying for all other edges.}
+Regard each core as one part and each ordinary live site as a singleton part. Set aside the mandatory and distinguished edges. For any other edge, assign its entire weight to the part containing its live endpoints if there is just one such part. If its two live endpoints belong to different parts, assign half to each. Edges with no live endpoints can be ignored. The charges sum to at most the weight of all nondistinguished, nonmandatory edges. In particular this rule allows edges that skip ports or are useful at only one endpoint.
+
+At an ordinary live site with incident distinguished variables $a,b$, its charge is at least $1-a-b$. Add the two consecutive-target rows and divide by two. Another live neighbor occurs in at most one row, and a neighbor that is not live is charged in full.
+
+\paragraph{The four core inequalities.}
+For each core $X$, write $d_i$ for the variable on its $i$th port. The table and certificates below give
+\begin{equation}\label{eq:planar-core-inequality}
+       \text{charge to }X\ \ge\ c_X-d_i\quad\text{for every }i.
+\end{equation}
+For binary ports internal edges of total cost $c_X-\min_i d_i$ suffice, using no other edges to outside live sites. Here internal edges include edges from the core to a site with no residual demand.
+
+\begin{center}\small
+\begin{tabular}{@{}crrrrrl@{}}
+\toprule
+$X$ & $c_X$ & Sources & Rows & Columns & External & Port columns\\
+\midrule
+$A$ &17&34&115&487&24&$17,482$\\
+$B$ &17&34&116&539&24&$17,534$\\
+$C$ &18&31&85&496&24&$17,493$\\
+$H$ &23&43&146&670&40&$476,240,660$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To read the integer certificates, sort points by $(x,y)$. Sort the rows lexicographically by source followed by the sorted list of candidate points, with a proper prefix first. The columns are the distinct edges appearing in these rows, sorted by the smaller endpoint and then the larger one. Number rows, columns and ports from zero in template coordinates, using the arm order for ports. Transport the lists with each copy of the template. An external column joins a core site to a live site outside the core. Its status is determined within the tested square since $800+2172<3000$.
+
+For each $X$ the list $\mathrm{P0}$ gives $c_X$ nonexternal columns hitting all rows. The list $\mathrm{P1}$ gives $c_X-1$ nonexternal columns hitting all rows when all ports are used. The first list works for every mixed assignment as well. The list $\mathrm{D}i$ gives $2c_X$ row indices with repetitions. Count appearances of each column in these rows, adding both endpoints' contributions when present. The count is at most two for a nonexternal column, at most one for an external nonport, at most two for port $i$, and zero for the other ports. Thus adding the listed inequalities and dividing by two proves~\eqref{eq:planar-core-inequality}. All lists can be verified by these membership and counting operations. The program \file{checks/verify_planar_assembly.py} performs them and the square and arm checks directly from the coordinates.
+
+\begingroup
+\small
+\setlength{\parskip}{2pt}
+\newcommand{\navrecord}[3]{\par\noindent\hangindent=3.3em\makebox[3.3em][l]{$#1$ \texttt{#2}}\texttt{#3}\par}
+\input{checks/planar-assembly}
+\endgroup
+
+\paragraph{Composition along a graph edge.}
+Form a path of formal positions for each $e\in E(G)$. Use one position per ordinary live site and $2c_X$ consecutive positions for every intermediate core $X\in\{A,B,C\}$. The distinguished edges are the gaps between successive blocks and the two end edges to the vertex cores. Its total number of positions is
+\[
+               m_e=\sum_{\rm stretches}g+\sum_{\rm intermediate\ cores}2c_X.
+\]
+Inserting $B$ into the reserved segment splits one stretch into two. It decreases the ordinary count by $2\cdot800/50+1=33$ and adds $34$ positions. Insert it exactly when the count without it is even. This makes $m_e=2k_e+1$ for a computable integer $k_e$ without changing the tooth side.
+
+Write $a,b$ for the end variables of the path. Include all its distinguished edges and the charges of its ordinary sites and intermediate cores in the wire cost. Mark alternate positions, starting with the first. Each marked ordinary site contributes the bound $1$ less its two incident variables. In an intermediate block exactly $c_X$ positions are marked and exactly one end is marked. Apply~\eqref{eq:planar-core-inequality} with the port at that end. Each distinguished edge internal to the wire is now subtracted once and paid once. Both end variables are subtracted. The result is a bound of $k_e+1$. Marking the complementary positions gives $k_e+a+b$, since neither end is marked. With $x_+=\max(0,x)$, this gives
+\begin{equation}\label{eq:planar-wire-bound}
+       \text{wire cost}\ \ge\ k_e+1+(a+b-1)_+ .
+\end{equation}
+
+For binary $a,b$ equality is attainable. After the chosen end edges cover their positions, pair consecutive remaining positions, using one additional edge to a neighbor if one position is left over. The cost including the ends is $a+b+\ceil{(m_e-a-b)/2}$. Keep the distinguished edges of this cover. Inside a block of length $2c_X$ with incident bits $d_0,d_1$, the cover uses at least $\ceil{(2c_X-d_0-d_1)/2}=c_X-\min(d_0,d_1)$ internal edges. Replace those edges by the corresponding certified list at no greater cost. Every ordinary position is covered by a consecutive edge, so every ordinary row is met. The costs in the different lists add without duplication, since no list uses an external column. The lower bound gives equality. Fix the bits on all ports of all vertex cores. Summing the charges over the whole drawing shows that we can simultaneously rebuild the vertex cores and all wires with those bits at no greater cost. This operation may change the choices at intermediate cuts.
+
+\begin{proof}[Proof of Theorem~\ref{thm:2d-undirected-np}]
+Set $B_0=M+23n+\sum_e(k_e+1)$. For a binary solution let $U$ consist of the vertices with all three ports used. By~\eqref{eq:planar-core-inequality} and~\eqref{eq:planar-wire-bound} its cost is at least
+\[
+       B_0-|U|+|E(G[U])|\ \ge\ B_0-\alpha(G).
+\]
+Delete one endpoint of each induced edge to obtain the last inequality. Conversely, set all three ports to one on a maximum independent set and to zero elsewhere. Use the certified vertex lists and the wire covers for those bits. Every retained row and hence every original demand is met, at cost $B_0-\alpha(G)$. In particular the conclusion concerns all feasible graphs, including those that use additional crossing edges.
+
+For the fractional problem put $z_v=\min_i d_{v,i}$ at each vertex and $h_{uv}=(z_u+z_v-1)_+$. The same inequalities give cost at least $B_0-\sum_v z_v+\sum_{uv\in E}h_{uv}$. Cubicity gives $3\sum_v z_v\le |E|+\sum_{uv\in E}h_{uv}$ and $|E|=3n/2$. This proves the lower bound $B_0-n/2$. Take half of each vertex list, averaging the all-zero and all-one port states. On each wire average its covers for $(1,0)$ and $(0,1)$. Each common port has weight $1/2$ in both prescriptions and is counted just once, on the wire. With mandatory variables fixed to one this is a feasible fractional cover of the claimed cost.
+
+There is also a row-by-row dual certificate. Average the three inequalities at each vertex. On every wire take the first marking with weight $2/3$ and its complement with weight $1/3$. The resulting $1/3$ at each wire end cancels the vertex contribution there. The saving from the baseline is $|E|/3=n/2$. These averages give row weights in multiples of $1/6$. Give one singleton row per mandatory edge weight one.
+
+Independent set is NP-hard already on simple two-connected cubic planar graphs~\cite[Theorem 4.1(a)]{Mohar01}. For threshold $0\le q\le n$ use $K=B_0-q$. Compute the drawing by the cited algorithm and translate its lower left grid corner to the origin. The fixed-scale edits, nearest-neighbor comparisons for $M$, and sums for $k_e$ all take polynomial time. The enclosing grid has $O(n^2)$ sites and coordinates of magnitude $O(n)$. The number of bends is $O(n)$ and the total segment length is $O(n^2)$. The nearest-neighbor radius and integrality bound the mandatory degree by an absolute constant. Thus $K=O(n^2)$ as well. A proposed graph is verified by polynomially many integer comparisons. This proves strong NP-completeness.
 \end{proof}
 
-\section{Finite integer checks for three assemblies}
+\section{Complete drawings and finite examples}
 
-As finite checks on the cost accounting, we used sealed $\Z^2$ point sets inside a single $100\Z\times 100\Z$ grid enclosure and verified every solution across all $n(n-1)$ ordered pairs by exact integer comparisons (Table~\ref{tab:undirected-e2e}). On both $P_3$ ($n=769$, YES for $\alpha \ge 2$) and $K_3$ ($n=768$, NO for $\alpha \ge 2$), all $8/8$ vertex-induced subgraphs $G[S]$ ($S \subseteq \{1,2,3\}$, selected via calibrated zero-offset dead-end cap stoppers) match $B_0 - \OPT(G[S]) = \alpha(G[S])$ identically. Moreover, exact rational LP certification on the sealed $768$-point $K_3$ instance locks $\LP(K_3) = 5645/4 = 1411.25 < 1412 = \OPT(K_3)$ (a strict $3/4$ integrality gap mirroring the fractional odd-cycle relaxation).
+The program \file{checks/planar_construction.py} takes the orthogonal polylines as input. On $K_4$, \file{checks/verify_planar_drawings.py} constructs $2{,}563{,}177$ sites with $B_0=5{,}116{,}573$. The integral and fractional costs are $5{,}116{,}572$ and $5{,}116{,}571$. On the cube graph the program constructs $7{,}845{,}569$ sites and both costs are $15{,}668{,}768$. The option \file{--full} recounts the mandatory edges from the surviving grid bonds and the inserted sites, checks the charge bound on every used column, and rebuilds the residual rows from the actual sites at every source affected by an edit. The two drawings test both a strict gap and equality.
+
+The following separate examples use earlier local geometries. Their costs are independent checks on small graphs and are not inputs to Theorem~\ref{thm:2d-undirected-np}. We used sealed $\Z^2$ point sets inside a single $100\Z\times 100\Z$ grid enclosure and verified every solution across all $n(n-1)$ ordered pairs by exact integer comparisons (Table~\ref{tab:undirected-e2e}). On both $P_3$ ($n=769$, YES for $\alpha \ge 2$) and $K_3$ ($n=768$, NO for $\alpha \ge 2$), all $8/8$ vertex-induced subgraphs $G[S]$ ($S \subseteq \{1,2,3\}$, selected via calibrated zero-offset dead-end cap stoppers) match $B_0 - \OPT(G[S]) = \alpha(G[S])$ identically. Moreover, exact rational LP certification on the sealed $768$-point $K_3$ instance locks $\LP(K_3) = 5645/4 = 1411.25 < 1412 = \OPT(K_3)$ (a strict $3/4$ integrality gap mirroring the fractional odd-cycle relaxation).
 
 \begin{table}[hbt]
 \centering
@@ -231,8 +315,6 @@ $K_3$ (NO for $\alpha \ge 2$) & 768 & 1330 & 83 & 82 (1412) & $\mathbf{1} = \alp
 \caption{End-to-end exact arithmetic certification of fully sealed $\Z^2$ planar graph realizations (\texttt{exp10b}). Every optimal edge set passes full $n(n-1)$-pair integer strict navigability verification.}
 \label{tab:undirected-e2e}
 \end{table}
-\paragraph{A fixed cut with two surviving variables.}
-The local cost tables do not imply the port hypothesis of Theorem~\ref{thm:2d-undirected-np}. In the \followup{planar-wire-cut-interface}{seven-step straight wire}, cut at $x=325$. Put $s=(300,100)$, $t=(350,265)$ and $q=(450,265)$. Both $st$ and $sq$ cross the cut and are nonmandatory. The residual demand from $s$ to $t$ admits both neighbors. The reverse demands from $t$ and $q$ to $s$ each admit $s$. Direct comparison of the candidate lists shows that each of the three rows is inclusion-minimal at its source. Rows at different sources share at most their joining edge, and each surviving row has size at least two. Thus row inclusion cannot remove either crossing variable. A proof by a cost-preserving replacement could still work, but must supply that replacement.
 
 \section{A common approximation ratio of 12/7 in both planes}
 

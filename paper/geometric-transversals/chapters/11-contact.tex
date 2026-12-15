@@ -1,0 +1,84 @@
+\lead{Three quadrics and the two possible losses}
+Adjoin the exact sphere relation to the $m$ equations. After multiplication by $(1+L)^2$ we have a space of dimension $m+1$ in fifteen quadratic monomials. Each element of original coefficient norm $M$ evaluates to $O(\delta M)$, by orthonormality modulo the sphere and the bounded chart isomorphism. This holds uniformly after rotation. Intersecting with any $q$ monomials leaves dimension at least $q-(14-m)$. Scale the columns by the corresponding products of the $r_i$ and pivot on a maximal absolute minor. The resulting basis is bounded with independent residues. Each equation before diagonal scaling is over $K$ up to a scalar, since reducing on the same pivots before scaling gives proportional rows after scaling. Thus every row in residue has just one weight, the sum of its two coordinate exponents. In the full list the normalized residual is $O(\delta J^2)$. Whenever this is infinitesimal all reduced equations vanish on \eqref{eq:scale-orbit}.
+
+For the frame containing $L$ keep the actual chart relation
+\[
+               S=X_0X_2-X_1^2-\ell_3^2-\ell_4^2,
+                \qquad(\ell_3,\ell_4)=(y,z)/s .
+\]
+The last two linear rows have infinitesimal coefficients and their normal block is a uniformly invertible bounded matrix times $\operatorname{diag}(u/s,v/s)$. Thus $S$ can replace one pivot, with residue $02-11$ where $ij=X_iX_j$. A regular triple, meaning three independent gradients in residue, solves for the last three coordinates at fixed $X_0=1,X_1=t/s$. The radial and orbit directions span the kernel since they are independent already on the first two coordinates. The inverse estimate gives an isolated solution with error of order the residual. All local implicit estimates used below follow by applying the real implicit function theorem with coefficients as parameters on a small closed box, then transferring its semialgebraic inequalities. For a regular triple at error $O(\rho J)$ the graph argument after \eqref{eq:scale-orbit} proves the required contradiction.
+
+\emph{The sum table.}
+Three independent one-weight relations including $02-11$ have gradient rank at least two on the orbit. In rank two they have one of the following bases, up to reversing $0,1,2$ and interchanging $3,4$:
+\begin{equation}\label{eq:three-models}
+\begin{array}{c|ccc}
+ {\rm C}&02-11&03-12&13-22\\
+ {\rm S}&02-11&04-13&14-23\\
+ {\rm D}&02-11&04-2\cdot13+22&24-33 .
+\end{array}
+\end{equation}
+To verify this, work at all ones, since diagonal orbit scaling preserves rank. Pairs of a given sum have disjoint indices. The coefficients sum to zero, and the gradient records them on their indices with squares doubled. A relation with gradient parallel to the base must be proportional to it. At most one weight has three pairs, since it requires symmetry about the median.
+
+For binomials the gradients are differences of multiplicity vectors. If the rank is two, all equalities of sums besides the base must hold along the same line in $(P,Q)$, by evaluating the gradients on $(0,1,2,P,Q)$. To see the enumeration, start with the base weights $0,1,2,2,3,4$ and append
+\[
+      P,P+1,P+2,2P,\quad Q,Q+1,Q+2,2Q,\quad P+Q .
+\]
+On lines with one exponent fixed and distinct from the base, two extra equalities require that exponent to be $-1$ or $3$ by comparing its shifted string and double with the base. For both varying, equalities between the shifted strings give two extra matches only at $Q-P=\pm1$. A constant $P+Q$ gives just one extra match, and a double equaling the other shifted exponent gives only that match. Equal exponents are excluded. This gives C and S, and the full relation space holding along either line has dimension three.
+
+If a genuine trinomial is necessary its weight supplies just one dimension, since two would allow a binomial basis. That weight differs from the base. Pairing the five exponents symmetrically about their median gives, up to the indicated permutations, $(P,Q)=(3,3/2)$ or $(3,4)$. In the first case the extra binomial $13-22$ forces the coefficient of $44$ to vanish by gradient rank. In the second, testing $03-12,14-23,24-33$ against $04,13,22$ leaves only $24-33$ with all three coefficients nonzero, in ratio $1:-2:1$. This is D. A fourth independent relation forces rank three. Indeed in D any combination using both gradients of $02-11,24-33$ has the two doubled indices and the two end indices, incompatible with a binomial. In C and S the entire line space was exhausted. Hence for $m\ge3$ and $\delta\le\rho^2$ the regular triple gives \eqref{eq:scale-cost} since $\delta J^2\le(\rho J)^2$.
+
+\emph{Measuring the error of a matrix of linear forms.}
+Now take $m=2$. Use $S,F_1,F_2$ with the listed residues, available by reducing on a pivot in each disjoint support and keeping $S$. Write $E_0=1$ for a regular triple or D. In C and S the displayed residues are the three ordered minors of
+\[
+  \begin{pmatrix}X_0&X_1&X_2\\X_1&X_2&X_3\end{pmatrix}
+       \quad\text{or}\quad
+  \begin{pmatrix}X_0&X_1&X_3\\X_1&X_2&X_4\end{pmatrix}
+\]
+respectively, with the same permutations understood. Let $\Psi$ send the six linear entries to their minors in order $12,13,23$ on columns numbered from one. On a transverse affine slice of dimension 27 through the model, minimize distance to the actual ordered triple in a small closed ball. Write $E_0$ for that distance, $e=\sqrt{E_0}$. The differential has rank 27 as shown next. Choose 27 output coordinates giving local injectivity on this slice. Hence the minimizer is infinitesimally close to the model, is interior and its error is perpendicular to the differential image.
+
+For a triple of errors $(q_0,q_1,q_2)$ the linearized obstruction on the model surface is
+\begin{equation}\label{eq:visible-error}
+ \begin{array}{c|cc}
+   &\text{expression}&\text{point of evaluation}\\ \hline
+ {\rm C}&T^2q_0-Tq_1+q_2&(1,T,T^2,T^3,Z)\\
+ {\rm S}&Zq_0-Tq_1+q_2&(1,T,T^2,Z,TZ).
+ \end{array}
+\end{equation}
+This linear map has rank 18. Its monomials $T^a Z^b$ are exactly $0\le b\le2$, $0\le a\le8-3b$ in C and $0\le b\le3$, $0\le a\le5-b$ in S, each attained by a single entry. Differentiating the first-row identity among the three minors shows that the image of $d\Psi$ lies in the kernel. For equality, a variation giving zero derivative makes both varied rows linear relations among the minors, by differentiating both row identities before restriction. There are precisely two such relations. Indeed the fifteen coordinate multiples of the three minors are differences on 35 cubic monomials. Grouping by equal restriction gives 22 classes connected by these moves. In C balance indices among $0,\ldots,3$ at fixed sum and fixed count of $X_4$, giving $10+7+4+1$ classes. In S keep the counts in the strings $(0,1,2),(3,4)$ of weights $(0,1,2),(0,1)$, moving as much weight as possible into the first string by the mixed minors, then balancing by $02-11$. This gives $7+6+5+4$ classes. Thus the differences have rank $35-22=13$. The varied rows are a constant two-by-two mix of the original rows, necessarily of trace zero. This leaves three kernel dimensions out of 30, proving the rank claim. The perpendicular unit error consequently has nonzero image in \eqref{eq:visible-error}.
+
+We need two quantitative observations. First,
+\begin{equation}\label{eq:minor-gap}
+                              E_0\gtrsim (u/s)^2.
+\end{equation}
+A two-by-two determinant has negative index at most two on any linear pullback. On $X_2=-X_0,X_4=0$ in the original order, $-S$ controls $X_0^2+X_1^2+\ell_3^2+\ell_4^2$ and hence $(u/s)^2$ times squared norm on this three-space. This proves the bound by restriction to a nonnegative direction of the fitted minor. In particular $E_0>0$.
+
+Second, the pure last-two-variable coefficients in all three forms are $O(e)$. Map a unit normal-coordinate vector into the first two fitted columns, equipped with the split determinant form. The image has quadratic value $O(E_0)$ and the differential of the pullback there is $O(e)$ by \eqref{eq:minor-gap} and the formula for $S$. The image of the first three coordinates is uniformly nondegenerate. Projection to it is $O(e)$ by the differential bound. The complementary line is uniformly nondegenerate, so the remaining component is also $O(e)$ by the value bound. Thus both first columns have normal coefficients $O(e)$. Evaluate the other minors on normal vectors and polarize, then transfer to the actual forms. For $E_0=1$ both estimates are immediate.
+
+Inverting the five scalings and grouping monomials by the number of normal indices now bounds the normalized residual by $O(A_0)$, where
+\begin{equation}\label{eq:contact-scale}
+ \begin{aligned}
+ A_0&=\delta_*\bigl(s^{-4}+1/(s^2m_0)+e/m_0^2\bigr),\qquad
+ h^2=A_0/E_0,\\
+ h^2&\lesssim\delta_*\bigl(1/(s^2u^2)+1/(m_0u^2)+s/(u m_0^2)\bigr).
+ \end{aligned}
+\end{equation}
+Here $\delta_*>0$ is the allowed residual bound. The second line uses $e\gtrsim u/s$.
+
+\emph{Solving at fixed key.}
+Suppose $h\ll1$. For the regular case the inverse estimate costs $O(A_0)$. In each model solve the first two actual equations for $X_2$ in the original order and the dependent normal, namely $X_3$ for C and $X_4$ for S and D in the displayed order. The Jacobian is a unit along the orbit even upon reversal, since the reversed first coordinate stays nonzero. This costs $O(A_0)$, leaving a residual of that order for $F_2$. On the resulting regular chart restrict $F_2/E_0$ to the free normal. In D the limiting function at $X_0=1$ is $T^2(2TZ-T^4)-Z^2=-(Z-T^3)^2$. In C and S the first-row identity of the fitted matrix gives the restriction and its first two derivatives in residue by \eqref{eq:visible-error} applied to the error divided by $E_0$, up to a nonvanishing factor. Indeed on $S=F_1=0$ the same combination of the actual equations equals the combination of the errors, with a unit multiplying $F_2$. Reversal uses projective normalization with $T\mapsto 1/T$, $Z\mapsto Z/T^2$, preserving orders of contact and distinct powers.
+
+The limiting restriction vanishes along the entire orbit, using the same fitted triple and $h\ll1$. Generically its order in the free normal is at most two. This follows immediately in C. A triple root throughout an interval in S would give $D_0(T)(Z-T^q)^3$ with nonzero polynomial $D_0$ of degree at most two. The next coefficient makes $T^q$ rational, so $q$ is integral by its order at zero. The constant coefficient of degree at most five forces $-2/3\le q\le5/3$. Both integers $0,1$ are excluded by distinctness. Fix a conjugate with a nonzero first or second derivative in residue.
+
+The restricted residual is $O(h^2)$. A unit first derivative gives a zero within $O(h)$. For a unit second derivative and first derivative $O(h)$ solve for a critical point at that cost. For a larger first derivative the function crosses zero within $O(h^2/|\partial_Z(F_2/E_0)|)$ by the bounded second derivative. Both choices are isolated over the actual key. In unscaled coordinates impose $S=F_1=0$, the nonzero solving minor and either $F_2=0$ or vanishing of the three-variable Jacobian. Neither the fitted matrix nor $E_0$ enters those formulas. We obtain a $K$-graph with $O(h)$ errors in the normalized coordinates. In physical coordinates the error is $O(uh)$, since $S$ has a unit $X_2$ derivative and normal derivatives $O(u/s)$, so $X_2$ changes by $O((u/s)h)$ and the coefficients subtracted on $L$ are $o(1/s)$.
+
+\emph{Two different thresholds.}
+For $\delta_*=\rho^3$ equation~\eqref{eq:contact-scale} gives
+\[
+      m_0^2 h^2\lesssim\rho^3(1/s^2+1/u)=o(\rho^2)
+\]
+since $m_0=O(u)$ and $s^2,u\gg\rho$. Hence $h=o(\rho J)$ and \eqref{eq:jet-piece} applies. For $\delta_*=\rho^4$ instead,
+\[
+       u^2 h^2\lesssim\rho^4(1/s^2+1/m_0+su/m_0^2)=o(\rho^2).
+\]
+Here $s^2,m_0\gg\rho$ and $su$ is bounded. Now $h\ll1$ and the graph itself is within $o(\rho)$ physically. These contradictions prove \eqref{eq:scale-cost} for the pair and sufficiency in Theorem~\ref{thm:cover-power}, taking $\rho$ a fixed multiple of $\gamma$ for the latter. The fixed-cover argument never uses the variable slab as an allowed piece.
+\sources{The \pencilsrc{uniform-seven-halves}{sum table and minor deformation}, \pencilsrc{uniform-three}{cubic scale} and \pencilsrc{rank-staircase}{four-equation rank argument}.}

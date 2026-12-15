@@ -31,6 +31,6 @@ $$
 - **整数可行解**。给出边集，按模型计费。逐个有序点对验证严格不等式。
 - **分数最优值**。给出可行分数覆盖和对偶权重，分别验证每行的覆盖量及每列的载荷。两者目标相等才能认证分数最优值。
 - **整数最优值**。可行解给上界。若分数下界取整后不足，另需穷举、组合排除或其他有效下界。搜索可用数值求解器，最终比较与证书采用整数或有理数复算。
-- **复杂性结论**。核对归约两方向、目标预算、坐标位长、运行时间和输出族。固定加性代价可能改变乘法近似差距。[19 章的条件装配](../paper/geometric-transversals/chapters/19-hardness.tex)与[平面近似](../paper/geometric-transversals/chapters/19-extensions.tex)分开引用。
+- **复杂性结论**。核对归约两方向、目标预算、坐标位长、运行时间和输出族。固定加性代价可能改变乘法近似差距。[19 章的平面无向强 NP 完全性](../paper/geometric-transversals/chapters/19-hardness.tex)与[平面近似](../paper/geometric-transversals/chapters/19-extensions.tex)分开引用。
 
 双曲情形见[第 15 章的有理判别](../paper/geometric-transversals/chapters/15-geometry.tex)。[算法实现](../src/)和[有限算例](../experiments/README.md)保留原有路径。

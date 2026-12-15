@@ -1,0 +1,105 @@
+\lead{The quadratic endpoint for a moving pair}
+Assume $\delta\le C\gamma^2$ and allow, in addition to slabs and \eqref{eq:jet-piece} with scale a constant times $\gamma$, the curved pieces of \eqref{eq:two-zeros} with $O(\gamma)$ neighborhoods. Their intrinsic condition on closed intervals is first order. Suppose a point escapes as above. Write $\lambda=\gamma J$. All normalized residuals are $O(\lambda^2)$. The regular case and D give graph error $O(\lambda)$ directly. For C and S retain the fit, $E_0=e^2$, and put
+\[
+     X=(1,T,H,d,w)=(1,t/s,L/s^2,D/U,W/V)
+\]
+in dependent and free order. Thus $(U,V)$ is a permutation of $(u,v)$, $\max(U,V)=O(se)$, and $J=\max(s^{-2},\|D\|/U,\|W\|/V)$. Here $D,W$ are unscaled $K$-rows. The limiting chart has $H=T^2$. In C the dependent coordinate is $T^3$ or $1/T$, and in S it is $Tw$ or $w/T$. We use a generic residue parameter in a real interval about one, excluding finitely many values in the arguments below. All unscaled coefficients of $D,W$ off $L$ are bounded.
+
+\emph{Projection before choosing a center.}
+Choose $F=xF_1+yF_2$, $x^2+y^2=1$, eliminating the coefficient of $L^2$ in the unscaled chart. This is a $K$-equation up to scalar, by doing the cancellation before scaling, taking a single equation if both coefficients vanish. If $B_0$ denotes the norm of the coefficients involving $w$ in the normalized form, then its unscaled norm is $O(J(1/U+B_0/V))$. Indeed after the cancellation each product has a non-$L$ part on one factor, of size $O(1/U)$ on the first four rows and $O(1/V)$ on the last. The residual is $O(\gamma\lambda(1/U+B_0/V))$. On $S=0$ the limiting $F$ is the first extra relation times $x+yT$ or $x+y/T$, a unit generically, with coefficients here taken in residue.
+
+If $B_0/V=O(1/U)$ solve for $H,d$ at fixed $T,w$, moving $d$ by $O(\gamma\lambda/U)$. Otherwise $V/U\ll B_0$. At fixed $T,d$ solve for $H,w$. The ambient partial $F_w/B_0$ has a nonzero limiting coefficient vector, since differentiation is injective on the terms containing $w$. It evaluates to a unit at a generic conjugate by distinct powers. Solving the sphere first changes the unnormalized partial by $O(V/s)=o(B_0)$. After division it stays bounded away from zero locally, so $w$ moves by $O(\gamma\lambda/V)$. In both cases the normalized move is $O(\lambda^2)$. Moving a coordinate of scale $Q$ by $\Delta$ changes $H$ by $O(Q|\Delta|/s)$ by the sphere equation. The physical cost is $O(\gamma\lambda)=o(\gamma)$. Call the projected point $p_*$ on $S=F=0$. All later refined estimates for the two original residuals refer to the point \emph{before} projection.
+
+\emph{A slope defined over the base.}
+For clarity the limiting matrix in the fit is
+\[
+        \begin{pmatrix}X_i&T&C_0\\ T&X_h&d\end{pmatrix},
+ \quad (i,h)=(0,2)\text{ or }(2,0),\qquad
+ C_0=X_h\text{ in C},\quad C_0=w\text{ in S}.
+\]
+Consider the map on triples of linear forms
+$(B_1,B_2,B_3)\mapsto B_1 F_2-B_2 F_1+B_3 S$.
+At the model its rank is 13 and its kernel is spanned by the two matrix rows, as proved above. Delete the two unknowns on $X_i,T$ in $B_1$ and choose 13 coefficient equations giving a nonsingular block. Solve these equations for the actual triple with the two anchors $(1,0)$ and $(0,1)$ in turn. Normalize the fitted rows to the same anchors by a common left transformation tending to the identity. They satisfy the chosen equations to $O(E_0)$ by the minor identities. Replace the two first-column entries by the solved ones, an $O(E_0)$ change by the bounded inverse. Only on reversal swap the rows. Denote them by $(A_1,A_2,A_3),(B_1,B_2,B_3)$. Their minors equal $\beta_0(S,F_1,F_2)+(R_2,R_3,R_4)$ with $\beta_0$ a unit and errors $O(E_0)$. The first two columns still have normal coefficients $O(e)$.
+
+Set $\theta=B_1/A_1$ and $z=s\theta$. The limiting slope is $T$ also on reversal, where it is $H/T$. Importantly $z$ is a ratio of $K$-rows. The 13 selected zero coefficients remain the same zero conditions under diagonal substitution and rescaling the equations, with the three multiplier forms rescaled inversely. If $P$ is the first form anchored at coordinate $n$, its unscaled unit-anchor form is $r_n P((Z_j/r_j)_j)$, where $r_0=1,r_1=s,r_2=s^2$. Uniqueness of the unscaled system puts this form over $K$. Taking ratios gives $s B_1/A_1$ in either order of anchors. We do not need the fitted matrix itself over $K$.
+
+On $S=F=0$ solve for $T,H,d$ at fixed $\theta,w$ using also $B_1-\theta A_1=0$. The limiting slope equation is $T=\theta$ or $H=\theta T$, regular on the positive branch. On a fixed small slope interval and any fixed bounded $w$ box the implicit functions have bounded derivatives of each fixed order and reduce to the model. With $J_i=B_i-\theta A_i$ the equations give
+\[
+ J_1=0,\qquad J_2=R_2/A_1,\qquad
+ J_3=\frac{xR_3+yR_4+yA_3R_2/A_1}{xA_1+yA_2}.
+\]
+Both denominators are units by the same generic choice. The right sides and their fixed order derivatives are $O(E_0)$. The left sides are linear at fixed slope with bounded inverse on $T,H,d$. Their first two rows have normal terms $O(e)$. Differentiating once and twice in $w$, and also once in $\theta$, yields
+\begin{equation}\label{eq:vertical-error}
+ T_w,H_w,T_{\theta w},H_{\theta w}=O(e),\qquad X_{ww}=O(E_0).
+\end{equation}
+Indeed the second vertical derivative on the left has no quadratic terms. Expanding the minors gives $F_1,F_2=O(E_0)$ on this graph with their fixed order derivatives.
+
+\emph{Controlling a possibly small normal.}
+In C make the analytical change $d'=d+\beta w$ where
+$\beta=[X_iw]F_1/[X_id]F_1=o(1)$, so the $X_iw$ coefficient after substitution is zero. Write $G$ for the norm of the remaining base-times-$w$ coefficients of $F_1$. In S put $d'=d$, $G=1$. This change is only for estimates. All coordinate norms below are norms of the indicated normalized linear rows in the original chart. Set
+\[
+ g=\max(G,e),\quad N_0=\max(s^{-2},\|d'\|,g\|w\|),\qquad
+ b=N_0/J,\quad a=1/(Js^2),\quad c=\max(a,e).
+\]
+Then $b=O(1)$ and $g,c=O(b)$, since $J=\max(s^{-2},\|d\|,\|w\|)$ and $\|d\|\le\|d'\|+|\beta|\|w\|$.
+
+Both extra forms have base-times-$w$ coefficients $O(g)$, $w^2$ coefficient $O(eg)$, and $d'^2,d'w$ coefficients $O(e)$. Indeed in the first extra minor the coefficients on the base times $w$ determine the two $w$ coefficients of the third column to $O(e)$ error. The two base parts of the first column are independent with bounded inverse on their span, and its normal terms are $O(e)$. Thus the third column has $w$ terms $O(g)$. Expand both minors, including their $O(E_0)$ errors. Unscaled products with a base factor cost $O(JaN_0)$ and normal products $O(eJN_0)$. We can consequently use the improved residual and contact scales
+\[
+              A_0=\lambda^2 b c,\qquad h=\sqrt{A_0}/e .
+\]
+If $h=O(\lambda)$ the earlier graph argument applied in the original coordinates contradicts escape. Hence
+\begin{equation}\label{eq:wide-contact}
+                          h\gg\lambda,\qquad bc\gg e^2 .
+\end{equation}
+
+Differentiating the restriction of $F_1$ gives $d'_w,d'_{\theta w}=O(g)$ by \eqref{eq:vertical-error}. In C if $G\gg e$, the residue of $d'_w/G$ is a nonconstant function of $\theta$, independent of bounded $w$. Indeed the $d'$ partial reduces to $X_i$. The normalized base-times-$w$ row is a nonzero combination of the other two powers, and differentiation through $T,H$ and all pure normal terms cost $O(e)$ before division by $G$. Thus the result is minus that combination divided by $X_i$. The derivative in $\theta$ gives the mixed bound as well. In S the limiting derivative is $\theta$ or $1/\theta$. Removing the constant ratio by the shear ensures that a large physical normal cannot cancel identically.
+
+\emph{A moving center.}
+Put $B=\min(1,h)$ and $z_*=s\theta_*$ at $p_*$. We need a $K$-semialgebraic starting solution with $W=C(z)$ such that
+\begin{equation}\label{eq:start-width}
+                  |w(p_*)-C(z_*)/V|=O(B).
+\end{equation}
+For $h$ not infinitesimal take $C=0$ and select the regular solution at $W=0$ by its isolated-root index in the unscaled equations. For $h\ll1$ use the original point and its graph from the fixed-key argument at error $O(h)$, with the improved $A_0$. Project that graph onto $S=F=0$ at fixed $T,w$, at further cost $O(h)$ by regularity. This is still an isolated choice over $K(t)$. The resulting $K$-function $z(t)$ has $z(t)/t$ of residue one. Its derivative has residue one by the logarithmic derivative calculation, throughout the cut of $t$ over $K$. It therefore has a local inverse covering all relatively infinitesimal changes, for instance by comparing at $t/2,2t$. The change to $z_*$ is $O(sh)$ by \eqref{eq:wide-contact} and the normalized projection bound. The inverse key changes by $O(sh)$, and the logarithmic derivative of $W$ bounds its normalized change by $O(h)$. This proves \eqref{eq:start-width}.
+
+Write $w_0(\theta)=C(s\theta)/V$. It has bounded derivatives through order four on a fixed small neighborhood, by the same logarithmic estimates and comparison with powers $z^{\pm n}$ for large fixed $n$. When $h\ll1$ its jets through order three reduce at $\theta_*$ to those of $\theta^P$ where $P$ is the free exponent. Indeed the original leading terms of $W$ and $t$ are preserved. For the zero center all derivatives vanish. On every infinitesimal horizontal box these starting points stay on the same branch. The normalized continuation and the selected start agree at the center and stay regular in a bounded box. Equality is relatively closed and open by local uniqueness, so follows by semialgebraic connectedness.
+
+\emph{Length of exceptional intervals.}
+Work in sheared coordinates. Set $U_0=X(\theta,w_0(\theta))$, $V_0=X_w(\theta,w_0(\theta))$. For any fixed $M>0$ put
+\begin{equation}\label{eq:endpoint-box}
+   L_1=(e^2B^2)^{1/3},\qquad l=C_1 L_1,\qquad
+         |\theta-\theta_*|\le l,\quad |w-w_0(\theta)|\le M B .
+\end{equation}
+For sufficiently large standard $C_1$ no nonzero row is exceptional throughout a subinterval of length $l/2$ in this box. In fact for a unit row $r$ at an exceptional key, Taylor's theorem and \eqref{eq:vertical-error} give
+\[
+                      |rU_0|=O(e^2B^2),\qquad |rV_0|=O(e^2 B).
+\]
+For $h\ll1$ the four columns $U_0,U_0',U_0'',U_0'''$ and $V_0$ are independent in residue. In C use $1,\theta,\theta^2,\theta^3$ (or $1/\theta$ last) and the vertical unit vector. In S the exponents are $0,1,2,Q,P$ with $Q=P\pm1$ and the last two entries of $V_0$ are $\theta^{Q-P},1$. A row killing the first four columns has entries proportional to $\theta^{-j}/\prod_{i\ne j}(j-i)$ indexed by the five exponents. Its value on $V_0$ cannot vanish since $Q(Q-1)(Q-2)\ne P(P-1)(P-2)$ by the consecutive difference and distinctness. With zero center use the same C argument, and in S use $U_0$ through order two and $V_0$ through order one, independent because the vertical slope has nonzero derivative. In that case $B\asymp1$.
+
+Thus on an exceptional subinterval a derivative of $rU_0$ of order one through three, or in the last case the first derivative of $rV_0$, has a signed lower bound throughout the box. Order zero is excluded at the center by the displayed bounds on the subinterval and bounded derivatives. The frame has a fixed positive least singular value in residue before $C_1$ is chosen, and for any fixed $C_1$ the changes in the frame are infinitesimal. Equally spaced differences now give $l^3\le C_2 e^2B^2$ with $C_2$ independent of $C_1$. Take $C_1^3>C_2$.
+
+\emph{A slab at this length.}
+For fixed $M,C_1$ all physical points of \eqref{eq:endpoint-box} lie in one $O(\gamma)$ slab. If $L_1^2=O(\lambda a)$, the physical derivatives along the center and in $w$ are $O(s)$ and $O(se)$ by \eqref{eq:vertical-error} and $\max(U,V)=O(se)$. The diameter is $O(s(l+eB))=O(sl)$. The sphere tangent slab therefore has width $O(s^2l^2)=O(\gamma)$.
+
+Otherwise $L_1^2\gg\lambda a$. We claim
+\begin{equation}\label{eq:slab-balance}
+                       b\gg a,\qquad b\gg e,\qquad B L_1\ll\lambda .
+\end{equation}
+Indeed $L_1^3\le\lambda^2bc$, hence $a^3\ll\lambda b^2c^2$. If $c=a\ge e$ then $a\ll\lambda b^2$ and $L_1^3\ll\lambda^3 b^3$. If $c=e\ge a$, \eqref{eq:wide-contact} gives $b\gg e$ and $e B^2\le\lambda^2 b$. Thus $(B L_1)^3=e^2 B^5\le\lambda^4b^2$. This proves the claim.
+
+At $\theta_*$ choose $P_0=d'-\mu_0-\mu_1T-\mu_2H-\nu_0 w$ killing $U_0,U_0',U_0''$ and $V_0$. The indicated four columns on $1,T,H,w$ are invertible in residue. All coefficients are bounded and $\nu_0=d'_w+O(e)=O(g)$. Taylor expansion along the center and then vertically gives
+\[
+        |P_0(X)|=O(l^3+gBl+e^2B^2)=o(\lambda b)
+\]
+throughout the box by \eqref{eq:slab-balance} and $g=O(b)$. Here the variation of the central vertical derivative is $O(gl)$ by the mixed derivative bound. The unscaled row norm is $\asymp N_0$. The base terms cost $O(Ja)=o(N_0)$. If $g\|w\|\ll N_0$ the $d'$ term gives the result. Otherwise $g\gtrsim b\gg e$. The residue vectors of $d'/N_0,gw/N_0$ are fixed as the conjugate varies, with the second nonzero. The nonconstant rational residue of $\nu_0/g$ excludes cancellation generically. Thus the normalized evaluation is $o(\lambda b/N_0)=o(\gamma)$ and the spatial part is bounded below as in \eqref{eq:jet-piece}. This proves the slab claim.
+
+\emph{Descending the interval condition.}
+Use $z=s\theta$, $W=Vw$ over $K$. At $z>0$ call $0<r\le1$ admissible if for some $0<q\le z/D_0$ the starting graph exists continuously and admits a continuous regular solution on
+\[
+                |z'-z|\le q,\qquad |W-C(z')|\le4r,
+\]
+with positive homogenizing coordinate. Require there a common $K_0\gamma$ slab and no row exceptional throughout a closed interval of length $q/2$ on the full fibers. Here $D_0\ge4,K_0$ are standard constants. This is a first-order test. Quantify bounded-format solution graphs, requiring correctness only in the box so restrictions do not increase format. A fixed format suffices by isolating the regular branch in a small tube about the model, allowing the normalization and tube data as witnesses. Vertical continuation from a start is unique by regularity and connectedness. The exceptional test is invariant under linear changes of homogeneous coordinates and constant vertical rescaling.
+
+At $z_*$ choose $r=M_0VB$ for a fixed $M_0$ large enough that $r>2|W(p_*)-C(z_*)|$. Apply \eqref{eq:endpoint-box} with $M=4M_0$ and $q=sC_1L_1$. The test holds for a standard $K_0$ and every standard $D_0$ since $q\ll z_*$. Where radii exist let $r_0(z)$ be half their supremum. This is admissible by restriction since shrinking a fiber cannot create exceptionality. Its format is bounded independently of $D_0$, treating that constant as a scalar parameter in a single formula. Consequently $|zr_0'/r_0|\le M_1$ with slack at $z_*$ for some standard integer $M_1$ independent of $D_0$. Indeed the polynomial degree bound for the graph bounds the rational exponent from the two tied monomials, and the logarithmic derivative has that residue. Now fix $D_0>10(M_1+1)$.
+
+Restrict to a $K$-interval about $z_*$ with this derivative bound, continuous starts and smooth positive radii. For each $z$ and its witness $q$, if $|z'-z|\le q$ within the interval then $r_0(z')\le2r_0(z)$ by comparison with $z^{\pm M_1}$. Thus the fibers of radius $r_0$ there are restrictions of the same larger solution. This proves continuity including at fiber ends and gives a $K$-semialgebraic graph by uniqueness. For any closed interval of exceptional parameters starting at $z$, its length is less than $q/2$, since otherwise the initial segment of that length would be exceptional also on the larger box. The whole interval therefore inherits its slab. This is precisely the condition of \eqref{eq:two-zeros}. The piece contains $p_*$ within $o(\gamma)$ of an escaping conjugate, a contradiction. The proof of Theorem~\ref{thm:ruled} now gives the quadratic upper bound.
+\sources{The \pencilsrc{slope-strips}{slope normalization}, \pencilsrc{projection-strips}{mixed equation} and \pencilsrc{quadratic-endpoint}{intrinsic interval proof}.}

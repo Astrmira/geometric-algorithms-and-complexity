@@ -16,9 +16,10 @@
 | 固定椭圆形状后有什么变化？ | 原始与对偶网有轴比种数、跨度和中心线数的联合紧阶。预先指定形状表时另有精确结果 | [联合定理](docs/results.md#r05j) · [两类列表](docs/results.md#r05l) · [矩形刺穿](docs/results.md#r06) |
 | 给定样本大小与整数门槛时呢？ | 三点球迹在 11 至 15 点有精确等式。若 16 点需要选 12 点，则至少 68 对本身是球迹 | [有限见证](docs/results.md#r07) · [16 点必要条件](docs/results.md#r07h) · [首项与曲线](docs/results.md#r09) |
 | 同一个样本能覆盖全部门槛吗？ | 四维单位球有固定点列。三维可在对数幂窗口内承受任意删点，门槛按保留比例折算。对偶矩形任意整数窗口的样本套数紧阶已定 | [三维连续块](docs/results.md#r10q) · [矩形紧阶](docs/results.md#r12r) · [未决部分](notes/132_research_frontiers.md#c1) |
+| 球面提升只有近似低秩时呢？ | 两条移动二次方程的线性强网锐阈值为 γ³，固定数量几何片的覆盖阈值为 γ⁴。第 2 至 13 个归一化奇异值的线性锐阈值已定 | [逐点分档](docs/results.md#r11d) · [数值秩](docs/results.md#r11n) · [原始三维球的平方距离间隔](docs/results.md#r11v) |
 | 需要多少顶点才能命中所有刻面？ | 内接单纯四维多胞体可要求选取几乎全部顶点。无单纯形刻面另有高维构造 | [维数与速率](docs/results.md#r13) |
 | 导航 LP 的损失有多大？ | 欧氏三维单源间隙已知在 [33/14, 4.88] 内。整数最优等于 3 时上界为 2.76954 | [三个模型](docs/results.md#r16) · [三维上下界](docs/results.md#r17l) · [线段深度](docs/results.md#r17k) |
-| 能精确判断边预算是否足够吗？ | 欧氏有向预算按维数为 [W\[1\] 困难](docs/results.md#r19p)，双曲三维[有向判定为 NP 完全](docs/results.md#r19h)。欧氏平面无向[近似比可逼近 68/43](docs/results.md#r19j)，精确归约仍缺统一装配 | [条件推论](docs/results.md#r19c) · [原始模型](docs/model.md) |
+| 能精确判断边预算是否足够吗？ | 欧氏有向预算按维数为 [W\[1\] 困难](docs/results.md#r19p)，双曲三维[有向判定为 NP 完全](docs/results.md#r19h)。欧氏平面整数点的[无向预算判定强 NP 完全](docs/results.md#r19c)，[近似比可逼近 68/43](docs/results.md#r19j) | [归约与证书](notes/137_planar_undirected_half_charges.md) · [原始模型](docs/model.md) |
 | 松弛与奇偶判定能说明什么？ | 预算反驳和优化的层数不同。奇偶割与种植检测分别依赖明确的模型 | [第 18 章](docs/results.md#r18) · [附录 A](docs/results.md#ra1) · [一般复杂性目标](notes/132_research_frontiers.md#b1) |
 
 这里 R = 1/ε。整数门槛为 r、样本大小为 N 时取 R = N/r。强网从样本中选点，弱网允许在样本外刺穿，对偶网从输入范围中选取成员。
@@ -26,8 +27,8 @@
 ## 按用途阅读
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
-- **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出待开展、在研、已有界、缺前提和待复核的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 450 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
+- **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出待开展、在研、已有界和待复核的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 451 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo 构建说明](publications/zenodo/README.md)给出单条记录的更新方法。
 
 ## 版本与引用

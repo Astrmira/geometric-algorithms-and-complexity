@@ -2,7 +2,7 @@
 
 [结果表](../docs/results.md) · [核验步骤](../docs/verification.md) · [总稿原始复算清单](../paper/geometric-transversals/checks/replay.tsv) · [原始笔记](../notes/README.md)
 
-每个编号对应一个程序。E01–E31 按总稿清单的行号排列。额外复算中，N07 核对第 7 章的十点与十五点见证，N114 直接用附录 B 的数据复算第 17 章的两轮上界，N135 核对第 19 章的公式归约。F 系列复核新增材料，见[推导与复算范围](../docs/proof-sources.md)。下列链接打开工作区文件。需要逐字重放时使用归档中的同名文件，尤其留意 E04 的历史版本。
+每个编号对应一个程序。E01–E31 按总稿清单的行号排列。额外复算中，N07 核对第 7 章的十点与十五点见证，N114 直接用附录 B 的数据复算第 17 章的两轮上界，N135 核对第 19 章的公式归约。N137 复核无向预算归约的坐标及证书，N137G 另查两张完整装配。F 系列复核新增材料，见[推导与复算范围](../docs/proof-sources.md)。下列链接打开工作区文件。需要逐字重放时使用归档中的同名文件，尤其留意 E04 的历史版本。
 
 E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用性需读第 7 章。E19 核对含 380 个基础圆盘的早期版本。第 17 章把这些圆盘压到一个，须另查正文及形式声明。N43 的两个精确值不决定同样规模的最坏情形。
 
@@ -51,6 +51,9 @@ E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用
 | <a id="f07s"></a>F07S | 三个四度点的第四组，共 87 段。对照统一剪枝与原记录，按同构类复核终端排除 | [verify_pair_shards.py](../paper/geometric-transversals/checks/verify_pair_shards.py) | [R07H](../docs/results.md#r07h) |
 | <a id="f07t"></a>F07T | 两个四度点的全部 6111 个核心，155 段和 62 个同构类的排除 | [verify_pair_two.py](../paper/geometric-transversals/checks/verify_pair_two.py) | [R07H](../docs/results.md#r07h) |
 | <a id="f11"></a>F11 | 有理剪切构造的有限层符号和单位球裕量，完整六层与深度二至五的全部非空层子集 | [verify_shear.py](../paper/geometric-transversals/checks/verify_shear.py) | [R11S](../docs/results.md#r11s) |
+| <a id="f11d"></a>F11D | 移动二次方程、平均残差与配对投影的 110 份原件和 27 组精确复算，锁定 df63b3b | [verify_darboux.py](../paper/geometric-transversals/checks/verify_darboux.py) | [R11U](../docs/results.md#r11u) · [R11P](../docs/results.md#r11p) · [R11F](../docs/results.md#r11f) · [R11D](../docs/results.md#r11d) · [R11L](../docs/results.md#r11l) · [R11N](../docs/results.md#r11n) · [R11J](../docs/results.md#r11j) · [R11V](../docs/results.md#r11v) · [R11G](../docs/results.md#r11g) |
+| <a id="n137"></a>N137 | 五个整数模板、全部射线、八份原始解与九份行权重证书，可对照 Lean 位图 | [verify_planar_assembly.py](../paper/geometric-transversals/checks/verify_planar_assembly.py) | [R19C](../docs/results.md#r19c) |
+| <a id="n137g"></a>N137G | 从 K₄ 和立方体图装配点集并核对整数图、分数原始解和分母为六的对偶 | [verify_planar_drawings.py](../paper/geometric-transversals/checks/verify_planar_drawings.py) | [R19C](../docs/results.md#r19c) |
 
 ## 其他实验
 

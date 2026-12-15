@@ -1,0 +1,92 @@
+
+\lead{Seven equations at the three-halves endpoint}
+We prove a scale-uniform statement. At residual $\delta\le K_1 h^3$ with $h=\sqrt\gamma$ and arbitrary $K_1\ge1$, partition the labels into $O(K_1)$ parts. On each part of size $n$ the cost at any absolute threshold $k\le n$ is
+\begin{equation}\label{eq:seven-parts}
+                    O((n/k)[1+\alpha(\max(2,n/k))]).
+\end{equation}
+The partition is independent of $k$. All constants are uniform in $K_1$. For slabs of width $O(\rho)$ and the variable pieces with $\rho=K_1\gamma$, use the same $O(K_1)$ offset bin indices across all tiles, with bin width below $\gamma/2$. On each index class the definite runs and the bounded number of uncertain tiles per test are unchanged, and the occupied tiles project onto translated flats. The real partition is made after obtaining a bounded cover by the first-order pieces.
+
+\emph{An ordered counting lemma.}
+We need a version of Section~\ref{sec:guards} in which the order is partitioned into consecutive tiles and a forbidden alternation is required to use distinct increasing tiles. Suppose every tile admits linear nets on all lists of copies. In each layer on copies, after paying $O(n/k)$ points, suppose every remaining column $C_i$ has a color among a bounded number and marks $B_i=C_i\cap J_i$ in an interval with $|B_i|\ge\eta k$ for fixed rational $\eta>0$. Within a color forbid five private marks alternating on distinct increasing tiles. We claim cost \eqref{eq:seven-parts}.
+
+First count rows with exactly two incident columns in one color, both marking, omitting any other rows. Suppose each pair accounts for at most $z$ rows and each column marks at most $z$ rows per tile. If distinct tiles exclude alternating private marks of length $s+2$ for $s=2,3$, the row count on $m$ columns is
+\begin{equation}\label{eq:two-per-tile}
+                  O(z[m+\lambda_s(m)]) ,
+\end{equation}
+where $\lambda_s$ is the ordinary Davenport--Schinzel extremal function. Independently retain each column with probability $1/2$. Form one block per tile of its distinct singleton winners. The sum of block sizes less one per nonempty block is at most $m+\lambda_s(m)$. Indeed list a block most recently seen first, updating recency by that listing. Delete each symbol's first occurrence and collapse equal neighbors. In the two-symbol projection, a block containing both symbols starts with the preceding last symbol whenever one exists. Each switch can therefore be represented by a new block, recording the second letter for an internal switch. A double initial block loses both first appearances. Deletion cannot increase the projected run count. Collapsing costs at most one letter per remaining block since symbols in a block are distinct. This proves the bound.
+
+In a tile with $d\ge8$ distinct endpoints among pairs, the expected excess over one winner is at least $d/4-1$, by one incident edge per endpoint. For $3\le d\le7$ two different edges give two different winners with probability at least $1/16$, killing a shared endpoint if necessary. Such tiles have at most $dz$ rows each. In the remaining tiles, each with just two endpoints, choose one representative per distinct pair. They lie in distinct tiles. Adjacent representatives give different singleton winners with probability at least $1/16$, so there are at most $16\lambda_s(m)+1$ pairs, each of total weight at most $z$. This proves \eqref{eq:two-per-tile}.
+
+Pay tile nets at threshold $\xi k$ for small $\xi>0$. Trim $q=\eta k/8$ marks at each end to get $D_i$, scaling multiplicities initially as needed. Put $\mu=\eta/64$ and $\xi<\mu/10$. Repair a reference $E$ against actual intersections at least $\mu k$ by a VC net, and against same-color $|D_E\cap D_F|\ge\xi k$ by taking its first and last marks $a,b$ and every $\max(1,\floor{\xi k})$-th mark, followed by the local repair below. For any missed conflict, a selected mark $z_0$ lies strictly between the first and last shared trimmed marks $u,w$. If $F$ has fewer than $q/2$ marks before $a$ and fewer than $q/2$ after $b$, find private $F$ marks in $(a,u)$ and $(w,b)$, avoiding the tiles of $a,z_0$ and $z_0,b$ respectively. This is possible since $\mu k+2\xi k<q/2$. These five marks contradict the hypothesis.
+
+Reverse order if needed so $F$ extends right. The counts $R_F=B_E\cap C_F\cap[\min D_F,\infty)$ lie in $B_F$ and have size at least $\xi k$. For a private alternation $FGFG$ of these counts on distinct tiles the last three terms are actually private. If $|C_F\cap C_G|<\mu k$, add private $F$ marks before $\min D_F$ and beyond $b$, avoiding the adjacent tiles, a contradiction. Apply Section~\ref{sec:ends} with these suffix counts and actual targets. In each inner layer first pay actual tile nets at threshold $\xi' k'$ with a small fixed $\xi'$. This bounds even the counts on a tile. The two inner VC nets enforce actual intersection below $\mu k$ and counted intersection below $\xi'k'$ for separated pairs. Under \eqref{eq:load} with fixed large $A$, discarding rows of count above $JA$ for large $J$ leaves a positive fraction of rows with a repeated count. The first half-sample isolates two designated counted hits at a positive fraction. Now \eqref{eq:two-per-tile} with $s=2,z=\xi' k'$ bounds this number by $O(\xi' n')$, impossible for small fixed $\xi'$. Here $n'$ is the inner sample size, and the counted sets themselves play the role of incident columns in \eqref{eq:two-per-tile}. Hence the inner repair costs $O(|B_E|/\ceil{\xi k})=O(1/\xi)$.
+
+In the outer layer under \eqref{eq:load} the trimmed marks number at least $3\eta An/4$. Choose $A$ large compared with the color count divided by $\eta$. Deduct one mark per color per row and discard large counts as before. A half-sample again leaves $\Omega(n)$ rows in one color with exactly two actual hits, both marking. Apply \eqref{eq:two-per-tile} with $s=3,z=\xi k$ and $m\le2An/k$. The resulting $O(\xi n[1+\alpha(R)])$ bound contradicts the row count for $\xi$ a sufficiently small multiple of $1/(1+\alpha(R))$ with $R$ the initial inverse fraction, bounded below by two. Neither isolation probability depends on $\xi$. The extra tile payments are allowed by the recursive ratios of Section~\ref{sec:guards}. This proves the ordered lemma using~\cite{Niv}.
+
+\emph{A corrected cubic.}
+In a bounded chart with $Y=(y,z)$ and $L=t^2+\|Y\|^2$, consider a quadratic $A_2$, an affine vector $P$ not identically zero, a scalar $d$ with $|d|\ge c_0>0$, and a $C^3$ function $G$ on an interval. Assume bounded coefficients and
+\begin{equation}\label{eq:seven-tube}
+\begin{aligned}
+       \|Y\|&\le\epsilon h,\quad |G'|\le\epsilon h^2,\quad |G'''|\le\epsilon,\\
+ |A_2(t)+dt^3+P(t)\cdot Y+G(t)|&\le C K_1h^3+\epsilon h^2\|P(t)\|.
+\end{aligned}
+\end{equation}
+Here $\epsilon>0$ is a sufficiently small fixed constant. Omit $\|Y\|^2$ in the tests, losing $O(\epsilon^2 h^2)$ of the margin. Clip the signed residual to $[-CK_1h^3,CK_1h^3]$ and group clipped values in $O(K_1)$ bins of length $\epsilon h^3$. Subtract the bin representative from $A_2$ so the first term of the residual bound becomes $\epsilon h^3$.
+
+Take one witness per trace, $S_i=a_i+b_it+c_it^2+v_i\cdot Y$, negative for a hit. Perturb $v_i$ keeping a margin $c h^2$ so pairs are independent and $\det(v_i,P(t))\ne0$ on rows where $P(t)\ne0$. On each tile of length $h$, linear nets suffice since the tangent approximation to $t^2$ costs $O(\gamma)$. Work separately on the even and odd half-open tiles so distinct tiles have key gaps at least $h$. On copies in a layer pay tile nets at threshold $k/100$ and every $k/100$-th row as guards. One determinant sign then gives at least $k/3$ hits in an interval flanked by guards of that sign. Indeed an affine determinant changes sign at most once, zeros occupy at most one tile and trimming the partial guard gaps costs at most $2k/100$ per sign. A list entirely at a zero of $P$ is a single tile. Color by that determinant sign.
+
+For an alleged five-tile private alternation $ijiji$, write $P=R_i v_i+R_j v_j$ with $R_i,R_j$ affine. On the middle three nodes both determinants have the same chosen sign. At the first endpoint if $j$ has the other sign, substitute the preceding flanking guard of $i$, and symmetrically use the following guard at the last endpoint if needed. Affinity preserves the opposite sign there. Both scores are positive at either replacement and gaps remain at least $h$. Thus for
+\[
+ M=|R_i|+|R_j|,\quad V=-R_i S_i-R_j S_j,\qquad
+ D=A_2+dt^3-\sum_{l=i,j} R_l(a_l+b_lt+c_lt^2)
+\]
+the values of $V$ alternate with $|V|\ge c h^2 M$ and $M>0$. Indeed on a private $i$ node $R_i,R_j$ have opposite signs and $V$ has the sign of $R_i$. On replacement $R_i$ has flipped, $R_j$ has not and both scores miss. We have
+\[
+                        |D+G-V|\le\epsilon h^3+C'\epsilon h^2 M .
+\]
+
+Fix a small $\theta>0$ so $U=|R_i'|+|R_j'|<\theta$ implies $|[t^3]D-d|\le c_0/4$. In that case $(D+G)'''$ has the sign of $d$ and magnitude at least $3c_0$. Of the two consecutive four-node windows choose the one whose third divided-difference weights, multiplied by $\operatorname{sign}(d)$, have signs opposite to $V$. Their absolute values are at most $h^{-3}$. Absorbing the $M$ error into $|V|$ gives signed divided difference at most $4\epsilon$, whereas the mean value formula gives at least $c_0/2$.
+
+Otherwise take an $R_l$ with slope of magnitude at least $\theta/2$. Project its root to the closed span of the nodes, obtaining $t_0$. Then $|G(t)-G(t_0)|\le(2\epsilon/\theta)h^2 |R_l(t)|$ on the nodes. Replace $G$ by this constant. The fourth divided difference now vanishes. Its weights have alternating signs, so with their absolute values $w_j$ and $W=\sum w_j$, absorption gives
+$\sum w_j M(t_j)\le C''\epsilon hW$. Each $w_j\le W/2$ since the signed weights sum to zero. Choose a node $t_k$ minimizing $M$. For $j\ne k$ the triangle inequality applied to the two affine functions gives $2M(t_j)\ge M(t_j)+M(t_k)\ge U|t_j-t_k|\ge Uh$. The remaining nodes have at least half the weight, giving $\sum w_j M(t_j)\ge hWU/4$. This is impossible for sufficiently small $\epsilon$. The ordered lemma proves \eqref{eq:seven-parts} on the bins and parities.
+
+\emph{The eleven monomials.}
+In the escaping-point argument we may assume $u\ll h$ by the twelve-monomial step. We claim $uv\ll hw$. Otherwise add $22,23$ to the nine monomials containing $X_0$ or $X_1$. At least four independent relations remain at residual $O(K_1 h^3/\min(sw,uv))=O(\rho/w)$. Write their exponents as $\mathcal D=\{0,1,a,b,c\}$ with $a,b$ corresponding to indices 2 and 3. Three sparse relations already give rank three. Otherwise exactly two are sparse, and the last two compare $22$ and $23$ separately to sparse terms of the same weight, since $2a\ne a+b$.
+
+The two sparse edges and $0\to1$ partition the vertices into two paths $A,B$, with $0,1\in A$. The only remaining logarithmic direction at fixed first two coordinates is the indicator of $B$. A sparse term of weight $t$ has differential ratio the indicator at $t$ or $t-1$ when available. If both exist and differ there is a missing edge joining the paths. This can happen for at most one weight. At every other weight a redundant relation must give the same ratio to its extra monomial, since the equation vanishes on the orbit.
+
+For $22$ at a noncrossing, redundancy forces $a\in A$ and $2a\in A\cup(1+A)$, since ratio two is impossible. The only consecutive paths of at most four vertices containing $0,1$ that allow this are $A=\{0,1,2,3\},a=2$ and $A=\{-2,-1,0,1\},a=-1$. If $2a$ is a crossing, all five exponents are consecutive integers and $2a-1,2a$ both occur. For $a\ge2$ this forces $a=2$ with cut $3\to4$, and for $a\le-1$ forces $a=-1$ with cut $-3\to-2$. Again the same two alternatives result. Hence $B$ is a singleton. If $b$ is this singleton, redundancy of $23$ requires some sparse term at $a+b$ using $b$, forcing $a=0$ or $1$. If $b\in A$, it is $3$ or $-2$ respectively and $a+b$ is outside $A\cup(1+A)$, so no term has ratio zero. This proves rank three even allowing arbitrary trinomial coefficients. The regular graph argument proves the claim by contradiction.
+
+\emph{The transverse correction.}
+By the bounded frame inverse the three Cartesian coordinates satisfy $p=p_0+p_1 t+p_2Z_2+O(v)$ over $K$, with $p_1$ tending to the first axis and $p_0=o(s)$. Align the first axis with $p_1$, take the third perpendicular to $p_1,p_2$, and translate the transverse offsets of $p_0$. The new $t$ differs by $o(s)$, $Y=(y,z)$ satisfies $y=O(u),z=O(v)$, and $L=t^2+\|Y\|^2$ is again a linear row with radial coefficient one in the old chart. Its norm is bounded below, so $w=O(s^2)$ by separation in the bounded frame. Thus
+\[
+                  u|z|,\ |z|^2\ll h s^2,\qquad u\ll h\ll s .
+\]
+
+Intersect the eight-dimensional equation space with the span of
+$1,t,t^2,y,z,tL,ty,tz$ in homogeneous notation. The resulting unit row over $K$ gives
+\[
+                F=A_2(t)+dtL+P(t)\cdot Y,\qquad |F|=O(K_1h^3).
+\]
+The four classes of $1,t,t^2,t^3$ are distinct and $K_1h^3=\rho h\ll s^3$. Each monomial of $A_2+dt^3$ is therefore $O(K_1h^3+\|P\|u)$, absorbing $O(|d|su^2)$ into the cubic bound. Hence $P$ cannot vanish identically. If $d$ is infinitesimal then $\|P(t)\|\gtrsim s$, since otherwise its two affine coefficients and all coefficients of $A_2$ would be infinitesimal.
+
+Whenever $\|P(t)\|\gtrsim h$ and $|dt|\|Y\|^2=O(h^2\|P(t)\|)$, project to $L=t^2$ and $P(t)\cdot Y'=-A_2(t)-dt^3$. The first error is $O(h^2)$ and the second is $O(K_1h^2)$ along the known unit vector $P(t)/\|P(t)\|$. Group the first signed error in boundedly many bins and the second in $O(K_1)$ bins of sufficiently small width times $h^2$. Add back both representatives, the second along that same direction at each key. Every bin gives a bounded-format family of lines in four coordinates with all signs preserved. Theorem~\ref{thm:ruled} applies. This includes the infinitesimal-$d$ case.
+
+We may thus take $|d|\gtrsim1$ and $s^3\lesssim\|P\|u$. If $su^2=O(K_1h^3)$ take $G=0$ in \eqref{eq:seven-tube}. Otherwise $\|P\|\gtrsim su^2/h^2$ implies the projection conditions since $su^2/h^2\gg K_1h$. In the remaining case write $P=(p,q)$, so
+\[
+           |qz|\ll (su^2/h^2)(hs^2/u)=s^3u/h\ll s^3 .
+\]
+Consequently $|p|u\gtrsim s^3$, $su/|p|=O(u^2/s^2)\ll1$. Put $B_0=A_2+dt^3=O(|p|u)$ and use the small root
+\[
+ f=\frac{-2B_0}{p+\operatorname{sign}(p)\sqrt{p^2-4dtB_0}},
+ \qquad B_0+pf+dtf^2=0 .
+\]
+The discriminant is $p^2(1+o(1))$, so $f=O(u)$. Separation bounds the $j$-th derivative of $B_0$ by $O(|p|u/s^j)$ and $p'$ by $O(|p|/s)$. Differentiate the root equation up to three times, dividing by $p+2dtf$ of size $\asymp|p|$. This gives $f^{(j)}=O(u/s^j)$ since the other terms from $tf^2$ cost $O(su^2/s^j)$. Thus $G=dtf^2$ satisfies $|G'|=O(u^2)\ll h^2$ and $|G'''|=O(u^2/s^2)\ll1$. These strict bounds and the discriminant condition define a bounded-format open interval over $K$ about the key.
+
+Subtracting the root equation gives $|p||y-f|\lesssim K_1h^3+\|P\||z|+sz^2$. Hence
+\[
+ |A_2+dt^3+P\cdot Y+G|
+ \lesssim K_1h^3+sz^2+(u^2/s^2)(K_1h^3+\|P\||z|+sz^2).
+\]
+Here $sz^2/\|P\|=O(uz^2/s^2)\ll h^2$ and $u^2|z|/s^2\ll h^2$. This gives \eqref{eq:seven-tube} and contradicts escape. All chart changes have bounded coefficients and inverses. Nonconstant tests have bounded affine constants after normalization, and constant traces cost one site. The first-order cover uses only the stated geometric inequalities, with $K_1$ a scalar parameter. Binning after this cover proves \eqref{eq:seven-parts}. For bounded $K_1$ this proves the required pointwise upper bound.
+\sources{The \pencilsrc{tiled-cubics}{ordered counting argument}, \pencilsrc{no-linear-L}{projection}, \pencilsrc{seven-endpoint}{eleven-monomial test and corrected cubic} and \pencilsrc{seven-mean}{uniform subdivision}.}
