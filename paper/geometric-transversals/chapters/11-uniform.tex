@@ -1,0 +1,86 @@
+\phantomsection\lead{Uniform bounds for moving pencils}\label{sec:uniform-pencils}
+Fix a coefficient inner product on the fourteen-dimensional space of quadratic restrictions on $S^3$. In homogeneous coordinates $X=(x,w)$ this is the quadratic piece modulo $L(X)=\|x\|^2-w^2$, evaluated at $w=1$. Take $m$ orthonormal restrictions, allowed to vary with the data. Put $\delta_i=\max_{1\le j\le m}|F_j(x_i)|$, $\delta=\max_i\delta_i$. Write $W_{m,b}(R)$ for the supremum of $\tau$ under $\delta\le b(\gamma)$ over all such systems, all nonempty finite labeled samples and all $0<\gamma\le1$. We use the separated tests of \hyperref[sec:darboux]{the one-form problem}. No relation between margin and sample size is assumed. In particular a sharp threshold below concerns the uniform guarantee over all samples.
+
+\begin{theorem}[Two moving equations]\label{thm:uniform-pencils}
+For arbitrary nonnegative $b$, the order of $W_{2,b}(R)$ is $\mathcal T(2,3)$ in \eqref{eq:three-orders}. Thus $O(\gamma^3)$ residual gives linear cost, $O(\gamma^2)$ gives $O(R(1+\alpha(R)))$, and both thresholds are sharp.
+\end{theorem}
+
+\begin{theorem}[Fixed number of approximating pieces]\label{thm:cover-power}
+The entire residual set of a moving pair can be covered uniformly by boundedly many $O(\gamma)$ neighborhoods of affine three-flats and one-parameter semialgebraic curves in $\mathbb R^4$ of bounded format if and only if $b(\gamma)=O(\gamma^4)$. The same threshold holds for covering arbitrary finite samples from this set. The pieces may depend on the input.
+\end{theorem}
+
+\begin{theorem}[Several equations]\label{thm:residual-staircase}
+For $2\le m\le13$ the budget guarantees $\tau=O(R)$ if and only if $b(\gamma)=O(\gamma^{p_m})$, where
+\begin{equation}\label{eq:moving-powers}
+\begin{array}{c|ccccc}
+ m&2&3\text{--}7&8\text{--}9&10\text{--}12&13\\ \hline
+ p_m&3&2&3/2&1&1/2
+\end{array}
+\end{equation}
+More precisely write $C,L,A,H$ for orders $\Theta(1),\Theta(R),\Theta(R(1+\alpha(R))),\Theta(R\ln R)$. In each row take the first column whose budget condition holds, skipping dashes.
+\[
+\begin{array}{c|ccc|c}
+ m & C & L & A &\text{remaining budgets}\\ \hline
+ 2 & - & O(\gamma^3)& O(\gamma^2)&H\\
+ 3\text{--}6& - & O(\gamma^2)&-&H\\
+ 7& - & O(\gamma^2)&O(\gamma^{3/2})&H\\
+ 8\text{--}9& - & O(\gamma^{3/2})&-&H\\
+ 10\text{--}11& O(\gamma^2)&O(\gamma)&-&H\\
+ 12& O(\gamma)&-&-&H\\
+ 13& O(\gamma)&O(\sqrt\gamma)&-&H
+\end{array}
+\]
+For seven equations the entire row also holds for a budget on the $q$-mean residual for any fixed $q>1$, or on the eighth normalized singular value as defined in Corollary~\ref{cor:numerical-rank}.
+\end{theorem}
+
+\lead{The common scale estimate}
+We prove the following stronger version of the linear upper bounds. On $n$ labels with $\delta_i\le\rho^{p_m}$, $\rho\ge\gamma$, at any absolute threshold $k>0$, the original tests cost at most
+\begin{equation}\label{eq:scale-cost}
+                      O\bigl((\rho/\gamma)n/k\bigr).
+\end{equation}
+For $k>n$ take nothing. For a slab of width $O(\rho)$ round its normal offsets into $O(\rho/\gamma)$ intervals of length less than $\gamma/2$. Project onto a parallel flat per interval and use~\cite{HKSS} at $k$ divided by the interval count, skipping classes too small. Signs are preserved. This also covers the sphere when $\rho$ is bounded below. The factor is one-dimensional even when $\rho/\gamma$ is large.
+
+\ifproofdetails
+\input{chapters/11-scales}
+\input{chapters/11-contact}
+\input{chapters/11-endpoint}
+\input{chapters/11-ranks}
+\input{chapters/11-seven}
+\else
+\input{chapters/11-uniform-outline}
+\fi
+\begin{lemma}[Four tubes]\label{lem:four-tubes}
+Let $V(x)$ represent quadratic evaluation in a Euclidean coefficient space on a fixed subset of the unit ball, in any dimension. Suppose products of two affine factors with normals and constants of norm at most one have coefficient norm at most $B>0$. On a finite nonempty sample let $V(x)$ be within $\sigma$ of a single linear space of dimension at most $r$. Put $w=\sqrt{30B\sigma}$.
+For $r=4$ at most four closed line tubes of radius $w$ cover the sample. For $r=3$ one line tube or three balls of that radius suffice. One may use sample points as centers and pairs of distinct sample points for the lines, with a singleton covered separately.
+\end{lemma}
+\begin{proof}
+Among $r+1$ labels it is impossible to isolate each label by such a product vanishing on the others and exceeding $w^2/6$ in absolute value there. Indeed, take a dependence of their projections with maximum absolute coefficient one. The combination of evaluation vectors has norm at most $(r+1)\sigma$. Pair with the isolating product at a maximizing index to obtain a contradiction since $5B\sigma=w^2/6$. A unit normal along the orthogonal residual gives a factor vanishing on a line through two sample points and attaining the distance to that line at the target. The same works for a single point.
+
+Choose diameter endpoints $A,B$ at distance $s>0$, and $C$ at maximum distance $h$ from $AB$. If $h\le w$ stop. Every altitude of $ABC$ is at least $h$. For $r=3$, a fourth point $D$ outside the three balls at $A,B,C$ has distance at least $h/3$ from some side line. Project into the triangle plane and sum the three unsigned triangle areas with apex the projection, using that each base has length at most $s$. Use that line and the remaining singleton to isolate $D$, and each opposite side and $D$ for the old targets. This is impossible.
+
+For $r=4$ take $D$ farther than $w$ from all three side lines if they do not cover. Every altitude of every old triangle now exceeds $w/3$. For $ABD$ use the diameter. For $ACD$, if $|AD|\le2|AC|$ the area identity with base $AC$ gives the assertion since $|CD|\le3|AC|$. Otherwise the projection of $C$ onto $AD$ is within $h|AC|/|AD|<h/2$ of $AB$. Thus $d(C,AD)>h/2$, and $d(A,CD)=d(C,AD)|AD|/|CD|>h/3$. Interchange $A,B$ for $BCD$.
+
+For each old target $X$ let $P_X$ be the farther of $A,B$, so $|XP_X|\ge s/2$. If $E$ lies farther than $w$ from $AB,CD,CP_C,DP_D$, isolate $E$ with $AB$ and $CD$. For $X$ use $EP_X$ and the line through the remaining two old points. The first distance is
+$d(E,XP_X)|XP_X|/|EP_X|>w/2$ and the second exceeds $w/3$. This would isolate all five targets.
+\end{proof}
+On $S^3$ use the orthogonal complement of the $m$ rows and $\sigma=\sqrt m\,\delta$. For $m=10,11$ this gives constant cost at $\delta=O(\gamma^2)$ by grouping displacement errors and taking line extremes. With the quotient Frobenius norm on symmetric matrices in $(1,x)$ one can take $B=2$ by symmetrizing the outer product.
+\sources{The \pencilsrc{four-tubes}{interpolation argument}.}
+
+\input{chapters/11-witnesses}
+\input{chapters/11-moments}
+
+\lead{A directional certificate}
+For the pair $F,G$ write $V=\operatorname{span}(F,G)$ and $\Delta(J)$ for distance to the cone of products of real linear forms in the quadratic piece, including zero. This cone is closed since products of unit forms are bounded away from zero by compactness and the domain property.
+\begin{theorem}\label{thm:directional}
+A sufficient condition for the covering conclusion of Theorem~\ref{thm:cover-power} is that at each site and in every direction $J\in V$,
+\begin{equation}\label{eq:directional}
+            |J(X)|\le c\gamma^4\big(\Delta(J)+\gamma^2\|J\|\big)
+\end{equation}
+for a sufficiently small absolute $c>0$. In particular $\delta\le c'\gamma^4(\rho+\gamma^2)$ suffices, where $\rho=\min_{J\in V,\ \|J\|=1}\Delta(J)$.
+\end{theorem}
+Since $\Delta(J)\le\|J\|$, the result follows by taking the two basis directions in Theorem~\ref{thm:cover-power}. For the last assertion use $|J(X)|\le\sqrt{2}\,\delta\|J\|$.
+\ifproofdetails
+\input{chapters/11-conditioning}
+\else
+\sources{The \derivation{11-pencils}{fixed-pair argument} and \derivation{11-conditioning}{independent resultant and two-site proof of the directional bound} using~\cite{DD00,DS13}.}
+\fi

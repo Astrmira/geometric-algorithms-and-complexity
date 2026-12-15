@@ -26,6 +26,31 @@ In this formula $\lambda_j$ denotes the displayed integer. The notation for $P,R
 
 The program \file{verify_halfspace_records.py} reconstructs each polynomial by exact interpolation, converts it to the Bernstein basis as in Section~\ref{G33}, and checks all signs. A negative maximum implies $Y<0$ everywhere because the basis functions are nonnegative and sum to one.
 
+\subsection{The residual-union certificates}\label{sec:terminal-weights}
+For \eqref{eq:residual-union} use the same $Y$ with $q=122/(25K)$, replacing $K/q$ in the last tent term by $49/(10q)$. Use the following data. The last column bounds the largest Bernstein coefficient from above, in units of $10^{-6}$.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$K$ & $m$ & $T$ & $n$ & degree & bound\\
+\midrule
+6&6&15&12&16&$-767823$\\
+7&7&16&12&17&$-593888$\\
+8&8&17&16&18&$-138622$\\
+9&9&18&20&19&$-285183$\\
+10&9&22&36&47&$-161490$\\
+11&11&22&36&33&$-93287$\\
+12&13&44&144&45&$-7211$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $6\le K\le9$ keep the tent and ramp lists above. For $10\le K\le12$ the following lists replace them. An entry $i:w$ in a ramp list contributes $10^{-6}wT_i$, and $(u,v):w$ in a depth list contributes $10^{-6}w D_{u,v}$ of Section~\ref{G28}. The degree is the maximum of $T+1$ and the auxiliary degrees $u-3$. The terms have nonnegative expectation under the same law of $X$ as in the first calculation.
+\input{chapters/17-coefficients}
+
+On each interval evaluate at $d+1$ equally spaced points including its endpoints, where $d$ is the displayed degree. Convert by rational interpolation. The \followup{euclidean-3d-gap}{coefficient file and exact verifier} give the seven rounded bounds above. As a separate check, \file{checks/verify_terminal.py} reads the weights directly from the two typesetting files. For the two rounds it recomputes the maxima over 94 and 138 closed intervals, respectively. The unrefined grid suffices in every case.
+
+An independent check in Lean uses the printed upper bounds without interpolation. On a cell write $x=(i+u)/n$ and put $v=1-u$. Each truncated affine term has one formula throughout the closed cell. After subtracting the proposed bound, clear positive denominators and homogenize by powers of $u+v$ to the indicated degree. This gives a difference of two forms with nonnegative integer coefficients. Evaluate each at $(B,1)$, where $B=2^{2048}$. Their combined value at $(1,1)$ is less than $B$, so the base-$B$ digits recover the coefficients without carries. The digit comparisons imply the desired inequalities after division by the common denominator and the positive binomial coefficients. This verifies all $7{,}828$ coefficient bounds in the two rounds. The option \file{--lean} of \file{checks/verify_terminal.py} compares the weights, indices and bounds read from the manuscript with the inputs to this proof.
+
 \section{The Poisson calculation}
 Here is a rational construction of $\widehat W$ used in Theorem~\ref{thm:records}. For $C_*$ bound each tent using its left endpoint $v_0$ in the decreasing factor $(v+2/l)e^{-lv}$. For the two integrated terms extend the upper limit to infinity and use the starting value of $l$ outside the exponential. Invert the degree-31 positive exponential sum to bound negative exponentials above.
 
@@ -47,16 +72,57 @@ Upper estimate for $C_*$ & 40761\\\bottomrule
 \end{center}
 The second number bounds an integral of the majorant itself from below. Replacing it by an estimate on a different majorant in just that step would not justify subtracting the corresponding term.
 
+\section{A quadratic estimate for the antipodal cap}\label{sec:quadratic-cap}
+Here we verify the kissing-number input of Section~\ref{G27}. Following the polynomial approach of Musin~\cite{Musin}, we allow a positive contribution near the antipode. Two bounds on the sum of squared excess heights handle every cap with two or more points at once.
+
+Let $v_1,\ldots,v_N$ be unit vectors in $\R^3$ with $v_i\cdot v_j\le 1/2$ for $i\ne j$. Write $L_j$ for the Legendre polynomial with $L_j(1)=1$. Set
+\[
+ f=500+935L_1+1750L_2+942L_3+997L_4+35L_5+193L_9 .
+\]
+Then $f(1)=5352$ and $\sum_{i,j}f(v_i\cdot v_j)\ge500N^2$. For completeness, take $a,b$ to be the last coordinates of two vectors, $w$ the scalar product of their first two coordinates, and $q=(1-a^2)(1-b^2)$. Put $C_0=1$, $C_1=w$ and $C_{k+2}=2wC_{k+1}-qC_k$. For the six degrees above one verifies by expansion that
+\[
+ L_j(w+ab)=L_j(a)L_j(b)+
+  2\sum_{k=1}^j\frac{(j-k)!}{(j+k)!}L_j^{(k)}(a)L_j^{(k)}(b)C_k .
+\]
+Here $C_k$ is the scalar product of the two planar vectors obtained by raising the corresponding complex numbers to their $k$th powers. The sum of each term over ordered pairs is therefore a nonnegative multiple of a squared norm.
+
+Put $h=71/100$. We use the following three estimates.
+\begin{align*}
+ f(-x)&\le 0 &&(-1/2\le x\le h),\\
+ f(-x)&\le 1147 &&(h\le x\le1),\\
+ f(-x)&\le 8431(x-h)^2+2338(x-h) &&(h\le x\le1).
+\end{align*}
+To reproduce the sign checks, split the first interval at $-24/1000$ and $405/1000$, the second at $996/1000$ and the third at $916/1000$. On each resulting $[l,r]$ let $D$ denote the right side minus the left side. The ten coefficients of $(1+t)^9D((l+rt)/(1+t))$ are positive. Equivalently, one can expand $(r-l)^9 D(x)$ in the monomials $(x-l)^i(r-x)^{9-i}$, as in \file{KissPolynomial.lean}.
+
+Fix a row $i$ and let $u=-v_i$. Only the vectors $v$ with $u\cdot v\ge h$ can give positive off-diagonal terms. If the cap contains at most one vector, the row sum is at most $5352+1147$. Otherwise let $n\ge2$ count them and put $t_v=u\cdot v-h$, $T=\sum_v t_v$ and $P=\sum_v t_v^2$. By the pairwise bound,
+\[
+ (nh+T)^2\le \Big\|\sum_v v\Big\|^2\le n(n+1)/2<(nh+1/3)^2.
+\]
+The last inequality follows by completing the square. Thus $0\le T<1/3$ and $P\le T^2$.
+
+For any nonnegative weights $w_v$, expand $\|u-2\sum_v w_vv\|^2\ge0$ and use the same pairwise bound to obtain
+\[
+ 2\sum_v w_v(h+t_v)\le\tfrac12+\Big(\sum_v w_v\Big)^2+\sum_v w_v^2 .
+\]
+Taking $w_v=t_v+(h-T)/(n+1)$ gives
+\[
+ P\le\tfrac12-h^2+\frac{(T-h)^2}{n+1}
+ \le\tfrac12-h^2+\frac{(T-h)^2}{3}.
+\]
+For $T\le51/200$, the bound $P\le T^2$ gives $8431P+2338T<1147$. For $51/200\le T\le1/3$, insert the last quadratic bound on $P$ and check both endpoints of the resulting convex quadratic. This gives the same estimate. Thus every row sums to at most $6499$, whence $500N^2\le6499N$ and $N\le12$. The permutations of $(\pm1,\pm1,0)/\sqrt2$ attain twelve.
+
 \section{Computations for the geometric constructions}
 The following are independent entry points in the source snapshot. Run a Python file with Python 3 in its directory. The counts refer to individual finite tests, not to the number of theorems. For clarity the program names are grouped by directory and omit the common extension \file{.py}.
 \smallskip\noindent\file{experiments/three_point_balls/}\par{\small\raggedright \file{interval_switches}, \file{interval_blocks}, \file{audit_interval_laws}, \file{branch_tetrahedra}, \file{check_prefix_information}, \file{ellipse_pivots}, \file{digit_paths}, \file{moment_clusters}.\par}
 \smallskip\noindent\file{experiments/}\par{\small\raggedright \file{verify_halfspace_records}, \file{verify_poisson_records}, \file{verify_short_ball_grid}, \file{verify_rectangle_piercing}, \file{verify_congruent_balls}, \file{verify_cover_sos_rank}, \file{verify_strip_lift}, \file{verify_egsw28_all_m}.\par}
 \smallskip\noindent\file{experiments/ellipse_evidence/}\par{\small\raggedright \file{verify_integer_2b}, \file{verify_recursive_cubic_ellipses}.\par}
-\smallskip\noindent\file{publications/strong-epsilon-nets-3d-balls/v2/}\par{\small\raggedright \file{verify_grid}.\par}
+For the path and digest of \file{verify_grid.py}, see \file{checks/replay.tsv}.
 
 For example, the interval-switch calculation checks 2356 signs, 8864 subsets and 17728 cost vectors. Its block counterpart checks 1458 dyadic rows, 19683 sparse states and 3888 sphere signs. The independent predecessor calculation checks 30 identities, 4096 reset states and 6912 navigation signs. The tetrahedron calculation at $k=m=3$ uses 81 sites, 351 spheres and 28431 power comparisons. The short ball grid and congruent ball calculations use 2054352 and 2074832 comparisons respectively. The fixed-shape integer ellipse example at threshold $1/4$ uses 15 sites and 15 ellipses and has minimum net size six. It illustrates the strict inequalities, while the growing lower bound in Chapter~\ref{ch:bucket} uses a recursive argument.
 
 The exchange construction of Theorem~\ref{thm:polylog} can be checked on two rounds by \file{check_exchange_paths.py} in the three-point directory. The instance has 225 paths, 360 hits and 1620000 strict sign tests including empty positions. The file \file{lower.py} in the same directory checks the eleven-point example and the fifteen-point lower bound.
+
+The accompanying \file{checks/verify_small_traces.py} reads both coordinate tables directly from Chapter~\ref{ch:eleven}. It computes the signs of the affine interpolation residuals by Cramer's rule, with integer arithmetic. The ten-site check covers all 210 four-sets. The fifteen-site check covers all 3003 five-sets and verifies the five disjoint triples giving the fractional optimum. These calculations certify the lower witnesses.
 
 For the eleven-site upper bound, compiling \file{upper.cpp} under C++20 and running the enumeration gives the final two rows below. Each row starts with all the survivors of the preceding size. The rightmost zero is the exclusion used in Chapter~\ref{ch:eleven}.
 \begin{center}\small

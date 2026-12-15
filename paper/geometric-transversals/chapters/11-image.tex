@@ -1,0 +1,114 @@
+\ifproofdetails
+\lead{Constant image on the circle}\label{sec:constant-image}
+First we need an extension of the scroll lemma.
+
+\begin{lemma}\label{lem:quadratic-scroll}
+Let $a,d$ be any independent real polynomials of degree at most two. For planar rows $(x,y)$ and scores
+\[
+             q(x)+l(x)y<0,\qquad \deg q\le2,\quad l\in\operatorname{span}(a,d),
+\]
+the worst cost is $\Theta(R(1+\alpha(R)))$ with absolute constants.
+\end{lemma}
+\begin{proof}
+Use Theorem~\ref{thm:ruled} with $u=(x,x^2,0,0)$ and $v=(0,0,a(x),d(x))$. At the at most two common zeros a single representative per abscissa suffices. For the applications below we record how to control the denominator in the matching construction.
+
+For sharpness translate a regular abscissa to zero and choose a basis $L=1+u x^2$, $M=x+v x^2$ by the nonzero Wronskian. With a hard cubic table $Y-p_2(X)-bX^3$ put $x=\sigma X$, $y=(X^2+\sigma Y)/L(x)$ and use $q=-X^2-\sigma p_2(X)$, $l=L-bM$. The resulting score is the target times $\sigma$ up to $O_{\rm table}(\sigma^2)$. One may prescribe a nonzero limiting denominator direction $L$ by choosing a regular point off its zeros and allowing a linear term in $L$, since $M/L=x+O(x^2)$ still holds.
+\end{proof}
+
+\lead{The classification}
+When the image is constant some combination has zero differential along the circle. In \hyperref[sec:circle-pencils]{the common-circle coordinates} we can write
+\begin{equation}\label{eq:constant-image}
+    F=H A(C,D)+B E(C,D)+q(H,B),\qquad G=Q(H,B),
+\end{equation}
+with affine $A,E$ having no common circle zero, and homogeneous quadratics $q,Q$ with $Q\ne0$. Indeed the two coefficients of a normal expression with zero differential both vanish on the circle. First suppose $A,E$ are nonproportional, so the kernel varies. A contact is a circle point where the kernel of $(A,E)$ is a null line of $Q$. There are at most four. At a contact rotate that null line to $H=0$. Call the contact flat if $E$ has a double zero there and $q(0,1)=0$.
+\fi
+\begin{theorem}\label{thm:constant-image}
+For varying kernel the orders are $\mathcal T(\ell,2)$ with the following values of $\ell$.
+\[
+\begin{array}{lc}
+ \text{case}&\ell\\\hline
+ Q\text{ definite}&1\\
+ Q\text{ indefinite, no contact}&1\\
+ Q\text{ indefinite, some nonflat contact}&3/2\\
+ Q\text{ indefinite, contacts present and all flat}&4/3\\
+ Q\text{ of rank one, any contact}&2\\
+ Q\text{ of rank one, no contact, exceptional tangency below}&4/3\\
+ Q\text{ of rank one, other cases without contact}&1
+\end{array}
+\]
+For rank one take $Q=H^2$ by rotation and scaling, and write
+$F=HM+BL_0$, $M=A+mH+nB$, $L_0=E+dB$.
+The exceptional tangency occurs when $L_0=0$ meets the two-sphere $H=0$ in one point $p$ and $M(p)\ne0$.
+
+For constant kernel take $E=0$ and write $F=HM+d B^2$ with $M$ affine nonvanishing on the original circle. Let $j$ be the multiplicity of $H$ in $Q$. Then $\ell=\beta$, with value
+\[
+ \begin{array}{lc}
+  j=0 &1\\
+  j\ge1,\ d\ne0 &1+j/2\\
+  j=1,\ d=0 &1\\
+  j=2,\ d=0,\ M\text{ nonvanishing on }H=0 &1\\
+  j=2,\ d=0,\ M\text{ vanishing somewhere on }H=0 &2 .
+ \end{array}
+\]
+All orders also hold for bounded open balls from a suitable fixed pole per pair.
+\end{theorem}
+\ifproofdetails
+\paragraph{The common projection.}
+For varying kernel power two always implies a slab, by a null factor or definiteness of $Q$. At $r^2=H^2+B^2=O(\gamma)$ and $\delta=O(\gamma)$, shift $(C,D)$ radially to the circle and project $(H,B)$ to the kernel of $(A,E)$ there. Both motions are $O(\gamma)$ by the lower bound on the gradient. On the circle chart $(C,D)=(1-x^2,2x)/(1+x^2)$ write $(H,B)=y(-E,A)$. Multiplying scores by $1+x^2$ gives the family of Lemma~\ref{lem:quadratic-scroll}. The omitted parameter gives a line. If the coefficients are proportional the projected points instead lie in one three-flat.
+
+Conversely take the hard table of that lemma and multiply the normal heights by $\sigma$, moving $(C,D)$ radially back onto the sphere. The moves in the latter coordinates are $O_{\rm table}(\sigma^2)$, so both residuals are $O_{\rm table}(\sigma^2)$. Multiply the circle and constant score terms by $\sigma$, leaving the normal coefficients unchanged. The margin is $\gtrsim_{\rm table}\sigma$. The common limiting normal direction can be chosen toward a prescribed pole with nonzero normal component by the last observation in the lemma, reversing all heights and normal coefficients if necessary. This gives the inverse-Ackermann lower bound. Equation~\eqref{eq:basic-contact} at any circle point gives the full logarithm at every budget failing $O(\gamma)$, with positive limiting score at a pole having $h>0$.
+
+\paragraph{Definite and indefinite $Q$.}
+Definiteness gives $r^2=O(\delta)$. For indefinite $Q$ one of its two factors has magnitude $\gtrsim r$. At $\delta=O(\gamma^{3/2})$ use the other factor's slab for $r\ge\sqrt\gamma$, and the projection for smaller $r$. At $\delta=O(\gamma)$ away from the circle a slab again suffices. Near any compact part without contacts $r^2=O(\delta)$, since a limiting normal direction along $\delta/r^2\to0$, $r\to0$, would annihilate both $(A,E)$ and $Q$ by division by $r,r^2$ respectively.
+
+At a nonflat contact use the chart of \eqref{eq:kernel-chart} centered there and solve $F=0$ exactly. For $t,b=O(\sigma)$,
+\[
+ h=U(t,b)+O(\sigma^3),\qquad
+ U=-2(E_D t b+q(0,1)b^2)/A(1,0),\qquad
+                   L=t^2+b^2+O(\sigma^4),
+\]
+where $E_D$ is the coefficient of $D$. Now $U$ has distinct eigenvalues $\rho_1<\rho_2$ with $\rho_1\le0\le\rho_2$. In orthonormal eigen-coordinates $(\sigma X,\sigma Y)$ the multipliers
+\[
+            \lambda=\frac{\rho_2 I-\rho_1 J}{\rho_2-\rho_1}>0,\qquad
+            \mu=\frac{J-I}{\rho_2-\rho_1}
+\]
+give the quadratic part of the hard ellipse test from $\lambda L+\mu h$, up to $O(\sigma^3)$. Add the scaled linear and constant terms as in \eqref{eq:basic-contact}. Residual is $O(\sigma^3)$ since $Q$ contains $H$, improving to $O(\sigma^4)$ for $Q=H^2$. For a common pole take $b=0$, fixed nonzero $h$, and sufficiently large fixed $t$. If an eigenvalue is zero choose $h$ of the sign of the nonzero eigenvalue. Then $\mu h/\lambda$ is bounded below uniformly in $I,J>0$. The middle witness can use this same pole.
+
+The all-flat indefinite case is treated in \hyperref[sec:flat-contact]{the flat-contact proof}. We next record its lower construction, which also serves the repeated factor.
+
+\paragraph{A displaced cubic.}
+Suppose a chart admits coordinates $t,y$, $L=t^2+y^2+O((|t|+|y|)^4)$ and a chart-linear score $H_*=y(t^2+y^2)+O((|t|+|y|)^4)$. Compress vertically in a finite hard ellipse table to ensure $J>I$ throughout. Put $t=\sigma\eta X$, $y=\sigma(1+\eta Y)$ and use
+\begin{equation}\label{eq:displaced-cubic}
+ \begin{split}
+ \lambda\sigma(L-2\sigma y+\sigma^2)
+  +\mu(H_*-3\sigma^2 y+2\sigma^3)
+     +\sigma^2\eta(Ut+V(y-\sigma))+\sigma^3\eta^2 W,\\
+                  \lambda=(3I-J)/2,\qquad\mu=(J-I)/2>0 .
+ \end{split}
+\end{equation}
+After division by $\sigma^3\eta^2$ this equals the ellipse score plus $\mu\eta Y(X^2+Y^2)+O_{{\rm table},\eta}(\sigma)$. Choose $\eta$ then $\sigma$ small. The margin is $\gtrsim_{\rm table}\sigma^3$, with positive limiting scores wherever $H_*>0$.
+
+At a flat contact the chart gives $F=0$ in the form $h a(t,y,h,L)+e y L=0$ with $a(0)\ne0$, $e\ne0$, $L=t^2+y^2+h^2$, because the coefficient on the circle has a double zero. Thus $H_*=h/\kappa$ works with $\kappa=-e/a(0)$. Here $h=O(\sigma^3)$ so $G=O(\sigma^4)$ for indefinite $Q$, and $O(\sigma^6)$ for rank one. This proves both full-log lower bounds.
+
+\paragraph{A repeated normal factor without contacts.}
+At $\delta=O(\gamma)$ we have $H=O(\sqrt\gamma)$. For small $|B|$, $L_0$ stays away from zero so $B=O(\sqrt\gamma)$ and the common projection applies. Away from $B=0$, $L_0=O(\sqrt\gamma)$. If $H=L_0=0$ cuts an ordinary circle, normalize this second circle to a great one. The two independent equations become the normal coordinates up to an invertible linear change and a common bounded projective factor. Their squares are $O(\gamma)$ and $F$ has nonzero differential along the second circle since $B\ne0$ there. Thus the same projection applies, including its proportional case. An empty intersection excludes such inputs at small residual.
+
+At a tangent point $p$, $B(p)\ne0$. Use a chart centered at $p$, with $h$ along $H$, $x,y$ tangent within $H=0$ and $Z=x^2+y^2+h^2$. Multiplying affine forms by $(1+Z)/2$ gives $H\mapsto h$, $M\mapsto a$, $B\mapsto b$, $L_0\mapsto cZ$ since $L_0$ has no $H$ component and is tangent. Thus
+\[
+                  |ha+cbZ|=O(\delta),\qquad h^2=O(\delta),
+                       \qquad cb(0)\ne0 .
+\]
+For $M(p)=0$, $a=O(\sqrt Z)$ gives $Z=O(\delta+\sqrt{\delta Z})=O(\delta)$. Otherwise $Z=O(\sqrt\delta)$ and $h-\kappa Z=O(\delta+Z^{3/2})=O(\delta^{3/4})$, $\kappa=-cb(0)/a(0)$. These are slabs at the indicated powers.
+
+For the exceptional tangency solve the first equation exactly. Then $h=\kappa Z+Z(ux+vy)+O((x^2+y^2)^2)$ with $(u,v)\ne0$. Otherwise $M-M(p)B/B(p)$ would vanish with zero tangential differential on the two-sphere at $p$, so it would lie in $\operatorname{span}(H,L_0)$. On the original circle this would make $A,E$ proportional. Rotate to $ux+vy=\rho y$ and take $H_*=(h-\kappa Z)/\rho$, $L=Z$, $t=x$ in \eqref{eq:displaced-cubic}. The residual $H^2=O(\sigma^4)$ gives the claimed sharp threshold. Use $x=y=0$ and a sufficiently small signed $h\ne0$ with $H_*>0$ for the pole. This also admits the middle witness.
+
+\paragraph{Both lines constant.}
+For $j=0$ there is no contact. Near the circle $H^2+B^2=O(\delta)$ as above, hence $H=O(\delta)$ by $F$. Away from it, definite and indefinite $Q$ use the previous exclusion or slabs. For a repeated factor put $Q=\pm U^2$ in rotated normal coordinates $U,V$. Then $H=aU+bV$ with $b\ne0$, $U=O(\sqrt\delta)$ and $|V|$ bounded below. Polynomial division gives $F=H(A+L')+kU^2$ with $L'$ linear in $U,V$, hence $A+L'=O(\delta)$, a slab or an empty group.
+
+For $j\ge1$ and $d\ne0$, $B^2\lesssim |H|+\delta$. At $j=2$ use $|H|\lesssim\sqrt\delta$. At $j=1$, $Q=H(aH+bB)$ with $b\ne0$. Away from the circle a factor stays bounded below. Near it either $|H|=O(\delta)$ or $B^2\asymp |H|$ by $F$, so $|aH+bB|\asymp\sqrt{|H|}$ and $|H|=O(\delta^{2/3})$. For sharpness solve $F=0$ at a circle point, giving $h=c y^2+O((|t|+|y|)^3)$ with $c\ne0$. Use $t=\sigma X,y=\sigma Y$ and the score $I L+(J-I)h/c+\sigma(Ut+Vy)+\sigma^2W$. The residual is $O(\sigma^{2+j})$ at margin $\gtrsim_{\rm table}\sigma^2$. For $d=0$, $j\ge1$ use Proposition~\ref{prop:shared-factor}. At $j=1$ the triple locus is empty. At $j=2$ it is the locus $H=M=0$, singular for the triple test whenever present. The power-one lift \eqref{eq:basic-contact} handles all power-one entries. This finishes Theorem~\ref{thm:constant-image} subject to the remaining upper bound.
+
+\sources{The \recentfile{c2-two-noisy-forms/quadratic-scroll.md}{quadratic denominator lemma}, \recentfile{c2-two-noisy-forms/indefinite-normal.md}{two simple factors} and \recentfile{c2-two-noisy-forms/rank-one-normal.md}{repeated factor and second circle}.}
+\else
+For example, at a simple zero in the fixed-kernel case solve the first equation and use $x=b,\ y=(1+L)D_0/2$. Then $|x^2y|\lesssim\delta$. For $\nu\ne0$ the cubic error is $O(\gamma)$ up to $|x|=\gamma^{1/3}$ and above this scale the $D_0$ slab suffices at $\delta=O(\gamma^{5/3})$. For $\nu=0$ use $|x|=\gamma^{1/4}$ instead. Flat contacts in the constant-image case require splitting the narrow region into dyadic intervals and summing the repairs on these intervals before applying the planar estimate.
+\sources{The \derivation{11-scroll}{guard and shared-factor arguments}, \derivation{11-circle}{two varying lines}, \derivation{11-kernel}{kernel computation}, \derivation{11-image}{image computation} and \derivation{11-flat}{flat contacts}.}
+\fi

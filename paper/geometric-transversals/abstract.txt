@@ -10,17 +10,18 @@ Language
 English
 
 Abstract
-How many points of a finite sample must one select to meet every range containing an ε fraction of it? Write R = 1/ε. For three-dimensional Euclidean balls and planar axis-parallel ellipses we obtain the first term R ln R. This also holds for unit balls containing a common point. Prescribing a single ellipse ratio gives linear growth. Allowing any fixed interval of ratios of positive width bounded away from zero and infinity gives order R α(R), where α is the inverse Ackermann function. On the same interval, exchanging points and ranges gives order R ln(2 + α(R)), while permitting arbitrary hitting points gives linear growth.
+How many points must we select from a finite sample to hit every range containing at least an ε fraction of the sample? Write R = 1/ε. For balls in ℝ³ and axis-parallel ellipses in the plane, the worst-case minimum size of such a strong ε-net is asymptotic to R ln R. Even unit balls containing the origin attain this bound, although the origin alone hits them all. For halfspaces in fixed dimension d ≥ 4, the leading term is (⌊d/2⌋ − 1) R ln R. For axis-parallel rectangles in the plane, we prove an optimal linear bound on the size of weak nets, which may use points anywhere.
 
-For a sample of size N and an integer threshold r, the largest minimum net size for three-dimensional balls is asymptotic to N(1 − exp(−ln(N/r)/r)) as N/r tends to infinity. For fixed r ≥ 2 we determine the order of the complementary quantity. We also ask when one sample can witness many thresholds. A single rational sequence suffices for four-dimensional unit balls. For planar ellipses of unrestricted ratio, bounded coordinate precision forces the number of samples needed on a polynomial window to diverge.
+For ellipses we determine how the number and spread of the axis ratios and the number of axis-parallel lines carrying the centers affect net size. On any fixed ratio interval [a, b] with 0 < a < b < ∞, the primal strong, dual strong and weak nets have optimal orders R α(R), R ln(2 + α(R)) and R, respectively, where α is the inverse Ackermann function. Our construction also answers a question of Wiernik and Sharir (1988) on lower envelopes. On the whole real line, the minimizer among n cubic polynomials can change Θ(n α(n)) times even with O(log n)-bit integer coefficients.
 
-We construct inscribed simplicial four-polytopes for which every facet transversal contains a fraction 1 − o(1) of the vertices. In dimensions at least six this limiting ratio is also possible with no simplex facets. Finally, we determine the leading integrality gap for Euclidean navigation covers in growing dimension and separate optimization from budget refutation for sum-of-squares relaxations.
+For balls containing at least r of N sites in ℝ³, put R = N/r. As R → ∞, the worst-case minimum strong net size is asymptotic to N(1 − exp(−ln R/r)). If the sites lie on at most m concentric spheres, the sharp order is min{N, mR, R(1 + ln R)}. For separated affine tests on the spherical lift, we determine how accurately the sites must satisfy two to thirteen orthonormal quadratic equations to guarantee linear nets.
+
+Can one sample attain a constant fraction of the worst case at every threshold? For unit balls in ℝ⁴, every prefix of a single sequence of rational points does so. In the dual problem of covering deep points by input rectangles, the same guarantee requires a choice among Θ(ln N) families of N axis-parallel rectangles.
+
+We construct inscribed simplicial four-polytopes whose smallest facet transversals contain a fraction 1 − o(1) of the vertices. In every fixed dimension d ≥ 6 we attain the same limit without simplex facets. Deciding whether integer sites in the plane admit a strictly navigable undirected graph with at most K edges is strongly NP-complete. We determine the leading integrality gap for navigation in growing dimension and distinguish sum-of-squares optimization from budget refutation.
 
 Keywords
-Strong epsilon-nets, geometric transversals, discrete geometry, Davenport–Schinzel sequences, Delaunay tetrahedra, convex polytopes, navigable graphs, integrality gaps, sum of squares, Lean 4
+Strong epsilon-nets, geometric transversals, discrete geometry, Davenport–Schinzel sequences, axis-parallel ellipses, sign rank, numerical rank, quadratic residuals, power margin, Delaunay tetrahedra, convex polytopes, navigable graphs, strong NP-completeness, integrality gaps, sum of squares, Lean 4
 
 Related research archive
 https://doi.org/10.5281/zenodo.25147506
-
-Related preprint
-https://arxiv.org/abs/2612.15139

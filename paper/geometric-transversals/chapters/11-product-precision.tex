@@ -1,0 +1,94 @@
+\ifproofdetails
+\phantomsection\lead{Precision with a prescribed error budget}\label{sec:product-cost}
+
+Consider the following particular table. A column is a pair of words $(s,t)$ of length $L$ in an alphabet of size $q$. At height $v$, $0\le v\le L$, a row is indexed by words of lengths $L-v$ and $v$. The prescribed hit is
+\[
+                 (s_{\le L-v},t_{\le v}).
+\]
+There is one data site for each indexed row, and one open ball for each column under consideration. Count errors on indexed rows even when some sites coincide. The cost of a rational realization is the maximum bit length of a numerator or denominator among the coordinates being charged. On the query side charge centers and squared radii.
+\else
+\phantomsection\lead{The cost of the three-dimensional table}\label{sec:product-cost}
+The preceding argument spends $O(t^2)$ bits for the local three-dimensional table. We can determine the price for the full product pattern, even if many entries are allowed to change. Consider the following particular table. A column is a pair of words $(s,t)$ of length $L$ in an alphabet of size $q$. At height $v$, $0\le v\le L$, a row is indexed by words of lengths $L-v$ and $v$. The prescribed hit is
+\[
+                 (s_{\le L-v},t_{\le v}).
+\]
+There is one data site for each indexed row, and one open ball for each column under consideration. Count errors on indexed rows even when some sites coincide. The cost of a rational realization is the maximum bit length of a numerator or denominator among the coordinates being charged. On the query side charge centers and squared radii.
+\fi
+\begin{theorem}[Precision of the product table]\label{thm:product-cost}
+Fix $q\ge2$, $0<\theta\le1$ and $0<\lambda<1$. For some $\eta>0$ depending only on these constants, suppose a fraction at least $e^{-\eta L}$ of the columns each retain at least $\theta(L+1)$ prescribed hits and admit at most $F$ false hits, where $0\le F\le q^{\lambda L}$. In three dimensions the optimal cost is
+\[
+                 \Theta_{q,\theta,\lambda}
+                   \left(\frac{L^2}{\ln(2+F/L)}\right).
+\]
+The lower bound holds when charging either side alone. The upper bound realizes every prescribed hit of every column, with distinct integer sites, integer centers and positive integer radii.
+\end{theorem}
+\ifproofdetails
+Thus $F=O(L)$ still costs quadratic precision. Allowing $F=L^2$ saves a logarithm. This conclusion concerns the prescribed incidence pattern. The sites in Theorem~\ref{thm:precision-bridge} may have a completely different pattern.
+
+\lead{An integer construction}
+First realize an exact depth-$d$ table with alphabet $\{0,\dots,Q-1\}$. Put
+\[
+ A=4Q,\quad D=A^d,\quad B=4096QD^2.
+\]
+At row height $j$, pad both displayed words on the right by zeros to length $d$. Read the horizontal one as $u$ in radix $B$ and the vertical one as $w$ in radix $A$. Define
+\[
+ U=B^j,\quad V=A^{d-j},\quad X=u+U/16,\quad
+ T_0=D+w,\quad Z=\frac{U^2}{T_0^2-V^2/4},\quad H=ZT_0 .
+\]
+Read the column as $S$ and $T-D$ in the same radices. For $e=(S-u)/U$ the score satisfies
+\begin{equation}\label{eq:product-power}
+ \frac{2HT-ZT^2-256(X-S)^2}{Z}
+ =\frac{V^2}4-(T-T_0)^2+(T_0^2-V^2/4)\bigl(1-(1-16e)^2\bigr).
+\end{equation}
+A horizontal match gives $0\le e\le(Q-1)/(B-1)$ and the last term has absolute value below $1/32$, since $T_0<4D/3$. A vertical match gives $|T-T_0|<V/4$, and a vertical miss gives $|T-T_0|>3V/4$ by the first differing digit. On a horizontal miss $|e|\ge1-(Q-1)/(B-1)$, so $(T_0^2-V^2/4)(1-16e)^2>T_0^2$. This gives strict signs throughout.
+
+Take the site $(16X,\delta H,\delta Z)$ and center $c=(16S,T/\delta,-T^2/(2\delta))$, with squared radius $|c|^2-256S^2$. The squared radius minus squared distance equals the numerator in~\eqref{eq:product-power} minus $\delta^2(H^2+Z^2)$. All rational expressions before choosing $\delta$ have bit cost $O(B_0)$ for $B_0=(d+1)^2\ln Q$. Nonzero scores have magnitude at least $\exp(-O(B_0))$. A dyadic $\delta=\exp(-O(B_0))$ sufficiently small preserves all signs. Round the sites, centers and radii themselves on a common dyadic mesh at the same order of precision. Indeed the coordinates and radii are at most $\exp(O(B_0))$, so a sufficiently small exponential mesh changes every power by less than half its margin.
+
+Now put $g=\floor{\log_q(1+F/(L+1))}$. For $g=0$ use the exact construction. Otherwise set $n=\ceil{L/g}$, $p=ng-L$ and $d=n-1$. Pad the vertical word on the left with $p$ zeros and the horizontal word on the right with $p$ zeros. Use the first $d$ blocks of $g$ digits on each side as letters of size $Q=q^g$. For a row of height $v$ take
+\[
+   j=\min\{d,\floor{(v+p)/g}\}
+\]
+whole vertical blocks and $d-j$ whole horizontal blocks. Both are available since $0\le v+p-jg\le g$. At most $g$ of the original $L$ displayed digits have been suppressed. This costs at most $(L+1)(q^g-1)\le F$ false hits. The bit bound is $O_q(n^2g)$ for $g\ge1$, as asserted. To separate all copies of a coarse site subdivide its allowed perturbation box with $O_q(L)$ additional bits, enough for $(L+1)q^L$ indices. The same works for repeated centers. Clearing the common dyadic denominator gives the integer assertion.
+
+\lead{From one side to two}
+Call a real number short at budget $b$ if its algebraic degree is bounded and it has an integral defining polynomial of height $\exp(O(b))$ and bounded degree. Any fixed number of field operations and square roots preserve this convention. A nonzero result has absolute value in $\exp(\pm O(b))$, by the root bound applied also to the reciprocal polynomial after removing powers of the variable.
+
+For short rational sites use the strict linear power system in the three center coordinates and the constant term as in the proof of Theorem~\ref{thm:precision-bridge}. Query balls can first be shrunk because hits are strict. A hit ensures positivity of the resulting squared radius. Conversely, given short rational queries, treat each row independently. A row with no hit may be placed beyond all balls. Otherwise maximize its minimum squared slack on the hit balls, subject to their closed inequalities and all weak miss inequalities, and break ties by lexicographic maximization of the coordinates. The feasible set is compact and the maximum slack is positive. Subtract the active hit powers from one another and the active miss powers from one another to obtain an affine flat. With no active miss the optimizer is the projection of an active hit center onto that flat. With an active miss intersect the flat with its sphere. The slack of an active hit becomes affine there. Inactive constraints are locally slack, so use the first nonconstant objective among this slack and the tie breakers. A local maximum on a positive-dimensional sphere is given by projection and normalization. For a zero-dimensional section take either admissible intersection. This uses bounded-size linear systems and square roots, hence gives short algebraic sites. All these transfers preserve the actual decisions, including all errors.
+
+\begin{lemma}[Sparse exact tables]\label{lem:product-sequence}
+Let $Q,m\to\infty$, $M=m\ln Q$ and $M\le b=o(mM)$. A depth-$m$ table of alphabet size $Q$ cannot have every decision correct on a fraction $\alpha=\exp(-o(M))$ of its columns with both sides short at budget $b$.
+\end{lemma}
+
+We first deduce the lower bound and a consequence for real data. The proof of the lemma follows by passing to a quotient and then collapsing the fibers.
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:product-cost}]
+If the assertion fails, diagonalize the cost constant and $\eta$ down to zero. Along a sequence the qualifying fraction is $\exp(-o(L))$ and cost is $o(L^2/\ln(2+F/L))$. A fixed answer set has at most $L+1+F$ rows. Each of its rows is prescribed by $q^L$ columns, so the answer serves at most $(L+1+F)q^L/(\theta(L+1))$ qualifying columns. This requires $\exp(\Omega_{q,\lambda}(L))$ distinct answers. A rational query budget $b$ allows only $\exp(O(b))$ queries. With data budget $b$ there are only $\exp(O(b))$ distinct positions, and the arrangement of their affine powers in four variables has $\exp(O(b))$ faces. Thus either cost is $\Omega(L)$, disposing of any subsequence on which $\ln(2+F/L)=\Omega(L)$.
+
+In the remaining regime transfer to a joint short budget $b\ge L\ln q$, still $o(L^2/\ln(2+F/L))$. Choose integers $g\to\infty$ with $g=o(L)$, $bg=o(L^2)$ and $g\ge4\log_q(2+F/L)$. Each qualifying column retains at least $\theta(L+1)/2$ prescribed hits at heights with at most
+\[
+              T_0=\ceil{2F/(\theta(L+1))}
+\]
+false hits each. Greedily taking the first such height and skipping the next $g-1$ positions gives $n+1$ heights at gaps at least $g$, where $n=\floor{\theta L/(4g)}$. The number of possible lists is at most $\binom{L+1}{n+1}=\exp(o(L))$. Fix a common list $v_0<\cdots<v_n$ on a fraction $\exp(-o(L))$ of all columns.
+
+In each interval $(v_{j-1},v_j]$ of vertical indices and $(L-v_j,L-v_{j-1}]$ of horizontal indices take the first $g$ digits as a packet. For each packet retain a uniform subset of $Q=q^{\floor{g/2}}$ of the $q^g$ words, independently. Freeze every other digit uniformly. Restrict the listed rows to agree with the choices wherever displayed. Every packet is fully present or completely absent, so the surviving table has depth $n$ and $Q^{2n}$ columns.
+
+Condition on retaining one of the qualifying columns on this list. Each false hit either violates a frozen digit or differs in some displayed packet, in which case it survives with probability at most $(Q-1)/(q^g-1)\le q^{-g/2}$. True hits survive surely. The expected number of contaminated heights is at most $(n+1)T_0q^{-g/2}=o(n)$. All columns have the same retention probability. By Markov's inequality and averaging, some fixed restriction has a fraction $\exp(-o(L))$ of columns with at least half the listed heights exact. Choose $m+1$ common exact heights, $m=\floor{n/3}$, at cost at most $2^{n+1}=\exp(o(L))$. Leave one free letter on each side per new gap, freezing the rest at a common assignment of at least mean density. Restrict the rows in the same way. This gives the table of Lemma~\ref{lem:product-sequence}, since $m\ln Q=\Theta_\theta(L)$ and $b=o(m^2\ln Q)$, a contradiction.
+\end{proof}
+
+\begin{corollary}[Radial depth]\label{cor:radial-product}
+For each fixed $q,\theta$ there are $c,\eta>0$ such that in any exact real realization with data diameter $D$, fewer than $e^{-\eta L}$ of the columns have $\theta(L+1)$ or more hits of radial depth greater than $D e^{-cL^2}$, for all sufficiently large $L$.
+\end{corollary}
+\begin{proof}
+Translate and scale the data to diameter one in the unit ball. Shrink the selected radii by half the indicated normalized depth and round only the data on a mesh finer than one eighth of that depth. The deep hits survive and all misses persist by the triangle inequality. The cost $O(1+cL^2)$ violates the data-only lower bound at $F=0$ for sufficiently small $c$. The integer construction has normalized radial margins at least $\exp(-O_q(L^2))$ by dividing its nonzero integer power margins by the sum of radius and distance and by the diameter.
+\end{proof}
+\sources{The \recent{c2-precision-tradeoff}{error tradeoff}, \recent{c2-many-matches}{partial recall}, \recent{c2-protected-matches}{protected matches}, \recent{c2-edit-distance}{column edits}, \recent{c2-terminal-masks/MARGIN.md}{radial margins} and \noteid{90}.}
+\else
+Thus $F=O(L)$ still costs quadratic precision. Allowing $F=L^2$ saves a logarithm. This conclusion concerns the prescribed incidence pattern. The sites in Theorem~\ref{thm:precision-bridge} may have a completely different pattern.
+
+An exact depth-$d$ table on alphabet $Q$ costs $O((d+1)^2\ln Q)$ by using bases $4Q$ vertically and $4096Q(4Q)^{2d}$ horizontally, scaling down the last two site coordinates and clearing denominators after rounding all parameters. Group $g=\floor{\log_q(1+F/(L+1))}$ digits per letter when $g>0$. Pad to a multiple of $g$ and discard one packet across the cut. This loses at most $g$ displayed digits per height, hence at most $(L+1)(q^g-1)$ false hits. Separate repeated positions by perturbations of $O_q(L)$ extra bits.
+
+For the converse, a short side gives a joint algebraic budget at constant loss by fixed-dimensional sign sampling. Counting distinct answers already forces $\Omega(L)$ bits. If a sequence beats the stated order at cost $b$ on an $e^{-o(L)}$ fraction, take $g\to\infty$ with $bg=o(L^2)$ and $g\ge4\log_q(2+F/L)$. Retain spaced heights with few false hits and restrict each displayed packet independently to $Q=q^{\floor{g/2}}$ letters. A false hit survives conditionally with probability at most $q^{-g/2}$. Averaging then freezing the unused digits gives exact columns at density $e^{-o(M)}$ on a depth-$m$ table with $M=m\ln Q=\Theta(L)$ and $b=o(mM)$.
+
+Here the key obstruction is agreement of normalized differences. Subtract the powers of two descendant sites on the occupied columns of a block and rescale their range to $[0,1]$. Either the resulting vectors agree to within $e^{-cM}$ up to reversal along the initial part of typical paths, or contraction produces the same problem on collinear fibres. In the former case fix horizontal chords and a common relative bin for the powers by counting faces in the four ball parameters. Project along the chords to a plane. Disjoint middle windows of $h$ digits must now meet a bounded list of marks, each at conditional probability $O(Q^{-h})$. Meeting a fixed fraction costs $\exp(-\Omega(M))$, contradicting the density after the bin count. Applying this first on collinear fibres and then to the contraction excludes both alternatives.
+\sources{The \derivation{11-product-precision}{integer construction and packet selection}, \derivation{11-product-collapse}{contraction argument} and \derivation{11-product-quotient}{planar projection and conditional count}.}
+\fi

@@ -1,0 +1,105 @@
+\ifproofdetails
+\lead{The transposed grid with a common tangent}\label{sec:tangent-grid}
+We now use ellipses for cells and data sites for blocks. Take $N=2^d$ and the both-even labels of Lemma~\ref{lem:paths}, numbering levels by row height $2^j$, with column width $2^{d-j}$. Indices start at zero. The query at $(s,t)$ has center $(x_s,b_t)$ and semiaxes $(a_t,b_t)$, so the bottom tangent is fixed. A drawing assigns one arbitrary site to each label, with membership precisely on its block. Use one boundary convention throughout. We allow arbitrary orders of the two coordinate lists. Write $d_*$ for the supremal depth under the indicated shape constraint, allowing zero. In the tangent argument logarithms are binary.
+
+\begin{theorem}\label{thm:tangent-window}
+Let $(a,b)=(2^{f(B)},2^B)$ on a nonempty interval $I$, and set
+\[
+ T=\sup\{|J|:J\subset I\text{ an interval with }\operatorname{osc}_J f\le1\}.
+\]
+Allow all translates for the primal net problem. Then
+\[
+ P(R)\gtrsim R(1+\min\{\log R,\log(1+T)\}).
+\]
+If $f$ is concave with all secants in $[-1,1/2)$, then $1+d_*\asymp1+\log(1+T)$ with absolute constants. No uniform separation from $1/2$ is needed.
+\end{theorem}
+
+Thus even the single law $a=1+\log b$ on $b\ge1$ has full logarithmic primal cost. For $a=b^\kappa$, $-1\le\kappa<1/2$, the window has length $1/|\kappa|$ on the whole ray, interpreted as infinite at zero. After an axis exchange or reversal of parameter, $\kappa=(|\lambda|-1)/(|\lambda|+1)$ in Theorem~\ref{thm:global-law}. In particular $|\kappa|\le R^{-c}$ gives the full order for fixed $c>0$. At equal area the drawing has bounded depth. The unrestricted primal upper bound there remains a separate question.
+
+\lead{A sufficient span and a sparse version}
+Suppose the prescribed rows have $1\le a_t\le2$ after a common change of unit. Suppose further that in increasing $B$ order every aligned $2^j$-row block has span $C\le G_j$ and each immediately exterior gap at least $G_j$, with $G_0\ge192$ and $G_{j+1}\ge3G_j$. On a window longer than $192\cdot3^d$ use $G_j=192\cdot3^j$ and successive differences $B_l-B_{l-1}=G_{\nu_2(l)}$. The aligned spans are $192(3^j-2^j)$ by induction. Starting at $x_0=0$, use
+\[
+ x_l-x_{l-1}=2^{-G_{d-\nu_2(l)}/3}.
+\]
+For a label $[u,v]\times[w,z]$ at level $j$ put $G=G_j$, $C=B_z-B_w$, $H=3G/4$ and choose
+\[
+ Y=2^{B_w-H},\qquad \rho=2^{-(H+C)/2-3},\qquad X=x_u-\rho .
+\]
+Exterior column steps are at least $2^{-G/3}$ and the internal width is at most $\sum_{k\ge0}2^k2^{-G3^k}\le 2^{1-G}\le\rho$, counting by valuation. Inside the row block the horizontal half-chord $a_t\sqrt{h(2-h)}$, $h=Y/b_t$, lies between $8\rho$ and $\sqrt{8}\,2^{-H/2}<2^{-G/3}-\rho$. It contains exactly the desired columns. Earlier rows give $h>2$, later rows give half-chord at most $\sqrt8\,2^{-(H+C+G)/2}<\rho$. These signs are strict.
+
+For $d\ge1$ the $M=(d+3)N/4$ distinct sites therefore cost at least $M/2$ to hit every query containing more than $M/N$ sites by Lemma~\ref{lem:paths}. With $\floor{R/N}$ distant copies for $N\le R$ the threshold is at most $M/N$. This proves both lower bounds in Theorem~\ref{thm:tangent-window}, using singletons for bounded depths.
+
+\begin{theorem}\label{thm:tangent-tree}
+Let $S$ be any nonempty set of exponents. At each $B\in S$ allow any nonempty menu of horizontal axes in $[1,2]$, independently by row. Define $h(S)$ as the supremal height of a full ordered binary tree with distinct leaves of $S$ in increasing order, all at the same depth. There must be common bounds $D_0=24,D_1,\ldots,D_h$ such that at each height $j\ge1$ the span is at most $D_j$ and the gap between children is at least $8D_{j-1}$. Then
+\[
+ h(S)\le d_*,\qquad 1+d_*\asymp1+h(S),\qquad
+ P(R)\gtrsim R(1+\min\{h(S),\log R\}).
+\]
+\end{theorem}
+Use the preceding construction with the tree leaves and $G_j=8D_j$. This gives the two lower bounds. Both converses below concern the indicated drawing model.
+
+\lead{Packing chords without sorting columns}
+Whenever $n$ distinct selected columns in a physical span $D$ have separate intervals of radius at least $L$, each containing its own column and excluding all the other selected ones, then $D\ge(n-2)L$. Indeed, order the selected columns by position. The two neighbors of each interior one are separated by at least $2L$, and each gap is counted at most twice. Column coordinates are necessarily distinct in every positive-depth drawing, since block parities separate each pair at some level. The same applies to the row parameters for single-valued laws.
+
+First prove Theorem~\ref{thm:tangent-tree} for sorted exponent gaps at least four, leaving the original index order arbitrary. At height $Y>0$, for $b\ge Y$ the squared half-chord is between $Y/b$ and $8Y/b$. It strictly decreases along this tail. At most one preceding row can have $Y/2\le b<Y$. Thus at any fixed column the accepted ranks form an interval. Height zero can take only all rows or none in a column. Every even $j$-row block, $j<d$, is consequently a rank interval with positive label heights.
+
+Let $M_i$ be the largest exponent span of an even $i$-row block. For $7\le j<d$ take such a $j$-block $[w,z]$ in ranks with $w>0$. Any of its labels has $Y>b_{w-1}$ by exclusion at the preceding row, and $Y\le2b_w\le b_z$. Inside a fixed even horizontal block at level $j-7$ the 64 even horizontal $j$-blocks each have squared half-chord at least $b_{w-1}/b_z$ at rank $z$. The containing horizontal span $D$ satisfies
+\[
+             62^2 b_{w-1}/b_z\le D^2\le64 b_q/b_r ,
+\]
+using the parent label for a $(j-7)$-row block $[q,r]$ attaining $M_{j-7}$ at rank $r$. Hence $B_z-B_{w-1}\ge M_{j-7}+4$.
+
+In every even $p$-row block, $p\ge14$, order its 64 even $(p-7)$-blocks by physical rank. In each extreme choose an even $(p-14)$-subblock. The middle 62 pay a total gap at least $62(M_{p-14}+4)$ between these choices by disjointness of the charged rank intervals up to endpoints. Iterate from the root, stopping with one leaf in each last block. The bounds $D_i=\max\{24,M_{d-14(\floor{d/14}-i)}\}$ for $i\ge1$ and $D_0=24$ work. Thus $d\le14h(S)+13$.
+
+For arbitrary rows take any nonempty subset $U$ of their original index words. \hyperref[sec:prescribed-ratios]{the prescribed-ratio construction} gives a synchronized split profile of length $\ell$ with $|U|\le\sum_{i=0}^\ell\binom di$. Write its positions in increasing order as $j_0,\ldots,j_{\ell-1}$, append $j_\ell=d$, and take one row per leaf indexed by the chosen bits. At new level $i$ use old level $j_i$. Higher original bits agree within the node and row parity is the chosen bit, with an even root. Place column bit $\ell-i$ in old position $d-j_i$ for $1\le i\le\ell$, leaving the rest zero. This preserves the column prefixes and their parities too, so we inherit a depth-$\ell$ drawing.
+
+Every exponent interval $[c,c+4)$ alone admits depth at most an absolute $d_0$. Rescaling gives ratios in $[1/16,2]$, and at $R=2^\ell$ unbounded depth would contradict Theorem~\ref{thm:bucket} by routing. Finite closed comparisons can first be preserved by a tiny common enlargement. Thus at most $\sum_{i\le d_0}\binom di$ rows are in any such interval. Greedily taking the least remaining exponent and dropping its interval leaves at least $2^{d/2}$ rows for large $d$. Their profile has length at least $d/16$ since $(16e)^{d/16}<2^{d/2}$. Apply the separated case to finish the proof.
+
+For instance $S=\{2^k:k\ge0\}$ has height one. Two leaves $u<v$ on the right at height two would have $D_1\ge v-u\ge u$, larger than the available sibling gap. Conversely, number the internal nodes of a height-$h$ perfect tree in breadth-first order from one. Assign node $i$ weight $2^{10(2^h-i)}$ and sum these weights on right turns to specify each leaf exponent. Twice the largest weight in each tier works as its span bound by geometric summation. With horizontal axis one the full set of bins in \hyperref[sec:prescribed-ratios]{the prescribed-ratio construction} has profile length just one, since the two subtrees have disjoint possible next split positions. Yet Theorems~\ref{thm:tangent-tree} and~\ref{thm:palette} give actual primal order $R(1+\min\{h,\log R\})$.
+
+\lead{The converse for a continuous window}
+For the remaining direction of Theorem~\ref{thm:tangent-window} set $K(B)=B-2f(B)$. It is convex with secants in $(0,3]$. Subscripts now denote ranks in increasing exponent order. At positive height the squared half-chord is
+\[
+              L^2=Y 2^{-K(B)}(2-Y2^{-B}),\qquad b\ge Y/2 .
+\]
+On the positive domain its logarithm is concave since the last logarithmic term has decreasing derivative $Y/(2b-Y)$. Accepted ranks in a column form an interval, including the possible closed zero chord. As before, every even nonroot row block is a rank interval. Write $c(v)=2v/(1+v)$. Inclusion at $w$ and exclusion at $l=w-1$ force $Y\ge c(v)b_l$ for any lower bound $v>0$ on rightward slopes of $K$ from $B_l$ onward, by strict decrease of the chord under the reverse inequality. Similarly inclusion at $r$ and exclusion at $r+1$ force $Y\le c(v)b_{r+1}$ for an upper slope bound to the left of $B_{r+1}$. Endpoints follow from the same comparisons or $Y=2b$.
+
+Take $m=10$, $m\le j<d$, an even $j$-block $[w,z]$ with $w>0$ and an arbitrary even $(j-m)$-block $[q,r]$ of rows. Fix an even horizontal block at level $j-m$, of physical span $D$. Write $c_L=c(v)$ for a valid lower factor at $l=w-1$. Then
+\begin{equation}\label{eq:tangent-charge}
+ \frac{126^2}{8}c_L b_l2^{-K_z}\ \le D^2\le 8Y_{\rm par}2^{-K_r},
+       \qquad Y_{\rm par}\le2b_q .
+\end{equation}
+The upper bound uses the parent label at rank $r$. For the lower, if $b_z\ge9b_w/8$, every label for the $j$-block has $2-Y/b_z\ge2/9$. Otherwise use the physically earlier of its two even $(j-2)$-row subblocks. At its last rank $t$ the next rank is still in the $j$-block, so $Y\le c(3)b_{t+1}\le27b_w/16$ and $2-Y/b_t\ge5/16$. In both cases $Y\ge c_L b_l$ and $K_t\le K_z$ with $t=z$ in the first case. Apply the packing inequality to one column in each of 128 even horizontal blocks at the chosen level within the fixed parent.
+
+With $\rho_l=\log(2/c_L)$ it follows that
+\begin{equation}\label{eq:tangent-logs}
+                 B_l-K_z+7\le B_q-K_r+\rho_l .
+\end{equation}
+If the upper factor at $r+1$ is at most $c_L$, the right side can also be replaced by $B_{r+1}-K_r$. For slopes of $f$ at most $1/4$, take $c_L=2/3$ in \eqref{eq:tangent-charge} to obtain $B_l-K_z+6\le B_q-K_r$ since $126^2/192>64$.
+
+Call the even level-$m$ row blocks fine, and $p,p'$ the extreme ranks of even singletons. Each fine block contains 512 such singletons. At every interior fine block $[w,z]$ in physical order, $p\le l<z\le p'$. When slopes of $f$ are at most $1/4$, use whichever singleton endpoint minimizes $f$. Concavity gives $K_z-K_l\ge6$. Thus for total exponent span $S$ we have $2^{d-m-1}\le2+S/2$ when $d>m$, by disjoint interiors.
+
+Suppose now that all secants of $f$ are at most $-\eta$ or all at least $\eta$, for $0<\eta\le1/4$. Choose the least $j$ with $H=2^{j-2m-1}\ge1+8/\eta$. If $d\ge j+3$ there are at least four even $j$-row blocks. Use the second and third in physical order. Each contains an even $(j-m)$-block, itself containing $H$ fine blocks, all interior with at least two fine blocks before them.
+
+For decreasing $f$ write $C_i=B_{p'}-B_i$. Using singleton $p'$ for an interior fine block gives
+\[
+                3(C_l-C_z)\ge K_z-K_l\ge2\eta C_l+6 .
+\]
+Thus $C_l\ge(1+2\eta/3)C_z$. Take $[q,r]$ in the second large block and $[w,z]$ the third. Iteration gives $C_q\ge6C_r$. But the coarse comparison gives $-C_l+6\le-C_q+3C_r$ with $C_l\le C_r$.
+
+For increasing $f$ put $X_i=B_i-B_p$, $V_i=K_i-K_p$. At $l>p$ with a following rank use the right derivative $\delta_l$ of $K$. Convexity gives $0<\delta_l\le1-2\eta$, $V_l\le\delta_l X_l$ and
+\[
+ \rho_l=\log(1+1/\delta_l)\le1+(1-\delta_l)/\delta_l .
+\]
+This last inequality follows by concavity of $\log(1+x)$ at $x=1$. For any fine block after the first, both versions of \eqref{eq:tangent-logs} with parent $p$ apply since $l\ge p+1$. Hence
+\[
+          V_z\ge X_l+7-\min\{\rho_l,X_{p+1}\}\ge7 .
+\]
+After two fine blocks $\delta_l X_l\ge V_l\ge7$. Consequently $\rho_l\le 1+(1-\delta_l)X_l/7\le2X_l/7$ and
+\[
+ V_z\ge(6/7)X_l,\qquad V_z-V_l\ge(6/7)(1-\delta_l)X_l+6\ge\eta X_l .
+\]
+Since $K$ has slopes at most one, $X_z\ge(1+\eta)X_l$. Take $[w,z]$ the second large block and $[q,r]$ in the third. Then $V_r\ge (6/7)(1+\eta)^{H-1}X_q\ge4X_q$. In \eqref{eq:tangent-logs} this forces $X_l-V_z+7\le X_q-V_r+\rho_l$, whose left side exceeds $-X_q$ and right side is below $-2X_q$. This contradiction completes the bound $d=O(1+\log(1/\eta))$ for separated slopes.
+
+Finally suppose $T<\infty$. With $\eta=1/(4(1+T))$, concavity splits the domain into at most three consecutive pieces with secants respectively at least $\eta$, in $[-\eta,\eta]$, and at most $-\eta$, using one-sided derivatives. The middle piece has length at most $T$, since a slightly longer interval would still have oscillation at most one. For $d\ge3$ at most two of the four even $(d-3)$-row blocks are split by the cuts. Retain an intact one in original index order and columns $0,8,16,\ldots,N-8$. The block parities agree at every retained level, yielding depth $d-3$. The span bound or the separated-slope bound now applies, proving the theorem. The \recent{c4-tangent-grid-window}{chord and profile controls} check finite examples of both constructions.
+\fi

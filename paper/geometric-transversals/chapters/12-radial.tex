@@ -1,0 +1,38 @@
+\ifproofdetails
+\lead{When a ball is a union of moving windows}\label{sec:radial}
+\fi
+\begin{theorem}\label{thm:radial}
+For any ordered planar list $a_i$, $1\le i\le N$, set $d_i=(1,a_i)$ and $P_i=B^i d_i$. For all sufficiently large $B$ depending on the list, every planar halfplane restricted to an index interval gives an open-ball trace on $P$. Every ball trace is a union of at most 21 such windows. Consequently at every $k$ the cost for \emph{all} balls is
+\[
+              O((N/k)\log_2\log_2(4N/k)).
+\]
+In the worst case at one prescribed density tending to zero this order is sharp.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+Put $D_i=\|d_i\|^2$ and $D=\max_i D_i$. Represent each of the finitely many halfplane traces by $H_i=h\cdot d_i$ at least one inside and strictly negative outside. For interval $[l,r]$ choose $\lambda=B^{r+1/2}$ and $C=\lambda B^{l-1/2}$. The ball with center $\lambda h/2$ and squared radius $\|\lambda h/2\|^2-C$ tests
+\[
+                   B^i D_i+C/B^i <\lambda H_i .
+\]
+Dividing the left side by $\lambda$ gives at most $(D+1)/\sqrt B$ inside the interval and at least $\sqrt B$ outside. Take $\sqrt B>D+1$ larger than all $|H_i|$. A nonempty trace ensures positive squared radius. Take an empty ball for the empty trace.
+
+For the converse take $T>2$ larger than the sum of absolute coefficients of every expansion of a row $d_i$ in an independent sublist spanning it. For any $h$, group the nonzero magnitudes $|h\cdot d_i|$ by taking the largest remaining one and all remaining magnitudes at least its $1/T$ fraction, then repeating. There are at most three groups. The first row chosen in a group cannot lie in the span of the later chosen rows by the coefficient bound.
+
+For an arbitrary ball use $h$ twice its center and $C$ center norm squared minus radius squared. Let $B>4(D+1)T$. Write $g_i=B^iD_i+C/B^i$. If $C\ge0$, split the order at $B^i=\sqrt C$. On either piece $g_i$ lies between $\max(B^i,C/B^i)$ and $(D+1)$ times this value. Its magnitudes change monotonically by factors greater than $T$. If $C=-Q<0$, on $B^{2i}\le Q/(2D)$ we have $-g_i\in[Q/(2B^i),Q/B^i]$, and on $B^{2i}\ge2Q$ we have $g_i\in[B^i/2,DB^i]$. At most one intermediate index occurs. On each monotone piece isolate the at most three indices with $|g_i|$ in a group span. Also cut whenever $|g_i|$ jumps across a group span between indices. Each of the at most three spans makes one isolated index or one cut. In the at most four intervening runs the threshold $g_i$ can be replaced by any one value from that run, since the sign is fixed and no $H_i$ lies between two such thresholds. This gives even $2(3+4)+1\le21$ windows. This converse also holds for positive radial scales with all consecutive ratios above $4(D+1)T$.
+
+\lead{One sample for all splits}
+We prove the net estimate for moving halfplane windows at threshold $k$, then use it at $\ceil{k/21}$. Generic perturbation preserves all old traces. Stop a balanced binary split of the order at blocks of size below $k$, taking all labels if $k=1$. At the first split separating the interval endpoints, a heavy window has at least $k/2$ hits in a prefix of one child listed outward from the split. There are $O(N/k)$ such lists of total length $O(NL)$, $L=\log_2(4N/k)$.
+
+Take one Bernoulli sample of rate $p=\min(1,A\ln L/k)$ with $A\ge32$. Suppose $p<1$. In each list maintain the convex hull of sampled insertions. Before two insertions use a single record defined by the first at most two sampled sites, with conflicts all sites before the second except the first sampled site, or all unsampled sites if fewer than two insertions occur. Then record the lifetime of every directed hull edge with interior to its left, using both directions for an isolated pair. An exterior insertion creates at most two new edges, so the number of records is at most twice the sample count plus one. The conflicts of an edge are all sites strictly to its right through its last live position. It is born at the later endpoint and dies at the first subsequent sampled point on the right. Its exact lifetime requires the two endpoints and the killing site if present, and precisely the absence of its conflicts. A right-hand insertion before birth would prevent that birth.
+
+On a prefix a halfplane missing the sampled sites has all its hits among the conflicts of at most two active records. With at least three hull vertices maximize the defining linear form at a vertex. Its normal is in the cone of the incident outward normals. A strict improvement improves one of the two. With two sites use general position. Thus some record has at least $k/4$ actual hits for any missed heavy part.
+
+Each potential record has probability $p^j(1-p)^m$ with $j\le3$ defining sites and $m$ conflicts, at most $8e^{-pm/2}$ times its probability at $p/2$. For each realized record of $m\ge k/4$ conflicts buy a prefix-halfplane net at threshold $k/4$ on its conflict list. The VC bound costs $O((m/k)\ln(8m/k))$. Multiplying by $e^{-pm/2}$ gives $O(L^{-2})$ by absorbing the factor depending on $m/k$ in half the exponent. The expected number of records at $p/2$ is $O(N/k+pNL)$, so the expected total cost is $O(pN)$. The repairs are valid because the query prefix restricts to a prefix of the conflict list.
+
+For sharpness order the planar rectangle example of Pach and Tardos~\cite[Theorem~4]{PT13} by first coordinate. Send the second coordinate rank $j$ to $(j,j^2)$. Its membership in an integer rank interval $[u,v]$ is the halfplane test $(j-u+1/2)(v+1/2-j)>0$ on this parabola. All rectangle traces are therefore among the ball traces. This last assertion uses samples large enough for the chosen density.
+\end{proof}
+\sources{The \recent{c1-radial-window}{radial lift and hull histories}. The required separation depends on the rays.}
+\else
+For an interval $[l,r]$ use the ball with center $\lambda h/2$ and squared radius $\|\lambda h/2\|^2-\lambda B^{l-1/2}$, where $\lambda=B^{r+1/2}$ and $h\cdot d_i$ strictly separates the desired halfplane with hits at least one. Conversely the nonzero magnitudes $|h\cdot d_i|$ for any row $h$ fall into at most three groups of bounded ratio by linear dependence. On either side of the turning point of $B^i\|d_i\|^2+C/B^i$ the threshold passes each group in at most one step for sufficiently large $B$, apart from a possible central exception. Splitting there gives the windows. A balanced tree of interval splits uses one shared sample of rate $\min(1,A\ln\log_2(4N/k)/k)$ and repairs on the evolving hull edges. For sharpness order the rectangle construction of \cite{PT13} by the first coordinate and send second-coordinate rank $j$ to $(j,j^2)$.
+\sources{The \derivation{12-history}{record and time-window estimates} and \derivation{12-radial}{group separation and hull repairs}.}
+\fi

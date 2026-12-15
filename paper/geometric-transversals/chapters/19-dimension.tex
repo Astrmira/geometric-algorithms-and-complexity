@@ -1,0 +1,72 @@
+\section{Dimension as a parameter for directed budgets}\label{sec:directed-dimension}
+
+Here the dimension varies with a clique parameter. Distance ties can be particularly misleading in this problem. When many sources are equally far from a target, an arbitrary perturbation might let one neighbor replace an entire set of tests. We protect a separate set of tests for each short list of neighbors before separating the distances.
+
+\begin{theorem}\label{thm:directed-dimension}
+The specified-source and full directed edge budgets on integer sites are $\mathsf{W}[1]$-hard with dimension as parameter, even when the distances between distinct unordered pairs are all different. For a $k$-colored clique instance, write $h=\lceil\log_2(k+1)\rceil$. The respective dimensions can be taken to be $11+8h$ and $17+48h$. For the full problem the reduction also rules out a $(1+\varepsilon)$-approximation in time $f(d,1/\varepsilon)$ times a fixed polynomial in the input length, unless $\mathsf{FPT}=\mathsf{W}[1]$.
+\end{theorem}
+
+\begin{proof}
+We start from Multicolored Clique~\cite{FHRV09} with $2\le k\le n$, nonempty colors and vertices $u=0,\ldots,n-1$ of colors $c_u\in\{0,\ldots,k-1\}$. We give an integer construction in which the number of output sites is at most $f(k)(n+1)^8$. We allow repeated descriptions before the last coordinate is added.
+
+\paragraph{The tests.}
+Use $\phi(i,u)=(1,i,i^2,i^3,i^4,u,u^2,u^3,u^4)$. For each color $a$ and each nonedge $xy$ between distinct colors use the respective tests
+\[
+ 1-(i-a)^2,\qquad
+ (u-x)^2(u-y)^2-(n^4+1)(i-c_x)^2(i-c_y)^2 .
+\]
+Write $F=b_F\cdot\phi$. Selection of $u$ passes $F$ if $F(c_u,u)>0$. The first group forces one vertex per color within budget $k$. A nonedge test then fails exactly when both endpoints are selected, since other colors cannot offset its penalty.
+
+For uniform indexing include one test for each ordered pair of vertices. Use the constant test $1$ whenever the indicated nonedge constraint is absent. Thus there are $k+n^2$ tests. Write $\ell=8h$ and choose $k+1$ sign vectors $w_j$ of length $\ell$ with pairwise Hamming distances greater than $\ell/4$. For a fixed vector the sum of $3^{\#\text{agreements}}$ over the cube is $4^\ell$. The forbidden ball has size at most $4^\ell/3^{6h}$. Greedy enumeration suffices since $2^h4^{8h}<2^{8h}3^{6h}$. Set
+\[
+ b=3+\sum_u\|\phi(c_u,u)\|^2,\quad p_u=(b,\phi(c_u,u),0_\ell),\quad
+ A=b^2+b,\quad D_0=3+\sum_F\|b_F\|^2 .
+\]
+Use the core consisting of $p_u$ and $t_{F,j}=(0,Ab_F,AD_0w_j)$. With source zero, improvement by $p$ toward $t$ is $2p\cdot t-\|p\|^2$. Each $p_u$ improves every vertex target because the features are nonnegative and $\|p_u\|^2<A<2b^2$. On test targets it improves precisely the tests it passes, by integrality and the choice of $A$. Between test points of different copy labels the improvement is at most $A^2(2D_0-4D_0^2)<0$, since $2w_j\cdot w_{j'}\le\ell-4$ for distinct labels. All these comparisons are strict. A choice of at most $k$ neighbors leaves a copy label unused, forcing a clique. Conversely its vertices suffice. This proves the specified-source reduction before the final distance separation.
+
+\paragraph{Tags for many sources.}
+Replace zero by $R$ roots. Put $s=4h$, $D=8h$ and choose a positive integer $L$ as specified below. Index the roots $j=0,\ldots,R-1$, where $R=L^s$, by all polynomials of degree less than $s$ with coefficients in $\{0,\ldots,L-1\}$. Denote the polynomial for $j$ by $p_j^*$. At position $d=1,\ldots,D$ use label $3p_j^*(d)+(j\bmod 3)$. All labels lie in $\{0,\ldots,Q-1\}$ with
+\[
+ C_h=3\bigl(1+s(D+1)^s\bigr),\qquad Q=C_hL .
+\]
+Equality of two labels implies both equality of the evaluations and equality of the residues. Two distinct roots agree in fewer than half the positions by the root bound for a nonzero polynomial over the integers. Roots one or two indices apart agree nowhere.
+
+A tag lists $h$ positions with repetition and $h$ labels. Use one of the listed occurrences at each occupied position, choosing the occurrence by a fixed rule. Include all lists. For any root and at most $k$ competitors, some list matches that root and differs from each competitor. Indeed, at most $k(D/2)^h<D^h$ position lists miss at least one required distinction. Write the source label at every occurrence of a chosen list. The resulting tag also excludes all roots one or two indices away.
+
+Encode label $i$ by $(i,v_i)$ with four integer coordinates of squared norm $Q^2-i^2$ in $v_i$, using the four-square theorem. A root uses all $D$ blocks and a tag uses zeros off its support. The root blocks have squared norm $V=DQ^2$. Attach these to a six-coordinate chain. With $P=3R^2$, the chain vectors are
+\[
+ z_j=(P^2-2j^2,2Pj,2u_j),\qquad \|u_j\|^2=R^4-j^4,\quad u_j\in\Z^4.
+\]
+They have constant squared norm $P^4+4R^4$. Their pairwise squared distances lie between $4P^2(i-j)^2$ and this quantity plus $20R^4$. Multiplying the chain by $1+4V$ before adjoining the label blocks preserves the strict order by index separation, since the label blocks contribute at most $4V$.
+
+\paragraph{Protected comparisons.}
+Let $\zeta_j$ denote the resulting root vector, of common squared norm $U=(1+4V)^2(P^4+4R^4)+V$. Multiply the original core by $S=4U+1$. Give each test point one version for every tag. The orthogonal coordinates $\eta$ of these versions contain the tag and zero chain coordinates. Vertex targets have $\eta=0$. Roots have zero core coordinates. The improvement at root $j$ of core candidate $p$ toward core target $t$ becomes
+\[
+ S^2(2p\cdot t-\|p\|^2)+\|\zeta_j-\eta_t\|^2-\|\eta_p-\eta_t\|^2 ,
+\]
+where $p,t$ in parentheses are unscaled. Both squared distances in the correction are in $[0,4U]$, so $S^2>4U$ preserves each required integer sign. On a test whose tag matches $j$, a competing root differing on a tagged label is strictly farther away. The chain terms cancel by equal norm. Each occupied position contributes the squared distance between its two label vectors, and the remaining positions have identical cost.
+
+For a root target, each core site has squared distance at least $S^2$ while every other root has squared distance at most $4U$. Root $j$ needs at least one neighbor for each existing side of the chain. To improve toward $j-1$ only $j-1$ or $j-2$ can work, and symmetrically on the right. These disjoint lists remain necessary even after ties are split. The immediate neighbors suffice for all root targets. Write $B_j$ for the number of sides, so $\sum B_j=2(R-1)$.
+
+With at most $B_j+k$ choices remove one necessary witness per side from consideration. A tag excludes all remaining chosen roots by the list property, and the removed witnesses by their index differences. Choose a copy label unused by the at most $k$ core choices. All tests at that tag and copy must be passed by selected vertices. Thus in the absence of a clique every root requires at least $B_j+k+1$ edges.
+
+\paragraph{Size and budget.}
+There are $D^h Q^h$ tag lists. Put
+\[
+ A_k=1+(k+1)^2D^h C_h^h,\qquad B_0=A_k(n+1)^2.
+\]
+The number of core sites is
+$m=n+(k+n^2)(k+1)D^hQ^h\le B_0L^h$.
+Take the least $L$ such that $L^h>2B_0$. Since $L\ge2$, we have $L^h\le2^h(L-1)^h\le2^{h+1}B_0$. It follows that
+\[
+ 2m^2<R=(L^h)^4\le (2^{h+1}A_k)^4(n+1)^8 .
+\]
+All lists can be enumerated within this bound up to a parameter-dependent factor and polynomial overhead. The four-square searches have arguments at most $\max\{Q^2,R^4\}$ and can be carried out by bounded loops. All scales use sums, products and fixed powers of numbers of magnitude at most a computable function of $k$ times a fixed polynomial in $n$. The final coordinates have the same type of bound.
+
+In the presence of a clique, its vertices and the immediate neighbors suffice at every root. Each core site can use all other core sites and any one root. Thus the budget $K=Rk+2(R-1)+m^2$ suffices. Without a clique the roots alone cost more than $K+R/2$. Since $K<R(k+3)$, the choice $\varepsilon=1/(2(k+3))$ gives the approximation consequence.
+
+\paragraph{Removing all ties.}
+For either construction number its $N$ sites from zero, scale all old coordinates by an integer greater than $a_N$, and append the coordinate $a_i=2N^2i+i^2$. For $i<j$, division of $a_j-a_i$ by $2N^2$ recovers $j-i$ and $j^2-i^2$, hence the pair. The added squared differences are smaller than the scale squared. All strict comparisons are preserved and all equal distances are separated. The lists of possible adjacent witnesses already allowed all tied candidates. The tag argument then used only strict inequalities. We have added one coordinate to the $10+8h$ core dimensions, and in the full problem also six chain and $5D$ label coordinates. The extra integer scale can be $a_N+1$, which costs only $O(\log N)$ bits.
+\end{proof}
+
+The parameter here is dimension. The construction makes no assertion about a specific fixed dimension or about sharing edges in the undirected problem.

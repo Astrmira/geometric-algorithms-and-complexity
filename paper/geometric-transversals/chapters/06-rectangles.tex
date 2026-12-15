@@ -45,19 +45,21 @@ These are the tests that fixed the endpoints, using $d_T(x,N)\le D-1$ at the roo
 
 \section{Depth and the removal threshold}\label{W3}
 
-If $H\spans{+}T$ is a crossing, every vertical predecessor of $H$ is one of $T$. At $x_H$ the first differing search step favors $T$. Equality at label $l$ is impossible since $d_T(x_H,l+1)\ge d_H(x_H,l)+1\ge l+1$. Hence $\ell(H)<\ell_{x_H}(T)\le\ell(T)$. In either direction $d$ a crossing satisfies $d(\ell(T)-\ell(H))>0$.
+If $H\spans{+}T$ is a crossing, then $X_H\subset X_T$ and $Y_T\subset Y_H$. Thus every vertical predecessor of $H$ is one of $T$, and $d_T(x_H,b)\ge d_H(x_H,b)$ at every cutoff $b$. At a first differing search step only $T$ can turn right. Equality at the final label $l$ is impossible since $d_T(x_H,l+1)\ge d_H(x_H,l)+1\ge l+1$, contradicting (W2). Hence $\ell(H)<\ell_{x_H}(T)\le\ell(T)$. Reversing a horizontal crossing gives a vertical one. In either direction $d$ a crossing satisfies $d(\ell(T)-\ell(H))>0$.
 
-Suppose $\ell(H)$ lies in a cell $I=[a,a+w)$ and $\ell(T)$ is in $I$ or its successor. Then $\ell_{x_H}(T)$ is in one of the same two cells. By (W2), the number of vertical predecessors of $T$ whose labels are in $I$ and whose horizontal projections contain $x_H$ is less than $2w$. Indeed the upper count is less than $a+2w$ and $d_T(x_H,a)\ge d_H(x_H,a)\ge a$.
+For such a vertical crossing suppose $\ell(H)$ lies in a cell $I=[a,a+w)$ and $\ell(T)$ is in $I$ or its successor. Then $\ell_{x_H}(T)$ is in one of the same two cells. By (W2), the number of vertical predecessors of $T$ whose labels are in $I$ and whose horizontal projections contain $x_H$ is less than $2w$. Indeed the upper count is less than $a+2w$ and $d_T(x_H,a)\ge d_H(x_H,a)\ge a$.
 
 \heading{Removal}
-Use decreasing dyadic scales $w=N,\ldots,1$. Let $F_w$ contain the rectangles still present before scale $w$. For $w>1$ remove $S$ if it has a point $(z,y_S)$ through which at least $4w$ members of $F_w$ in the same width-$w$ label cell meet the top of $S$ and at least $4w$ meet its bottom. The two lists may overlap. Decide simultaneously. Mark both ends of the horizontal segment of $S$ at height $y_S$. At scale one remove all survivors without marks.
+Use decreasing dyadic scales $w=N,\ldots,1$. Let $F_w$ contain the rectangles still present before scale $w$. For $w>1$ remove $S\in F_w$ if there is a point $(z,y_S)\in S$ with the following property. Among members of $F_w$ containing that point and lying in the same width-$w$ label cell as $S$, at least $4w$ meet the top of $S$ and at least $4w$ meet its bottom. The two lists may overlap. Decide simultaneously. Mark both ends of the horizontal segment of $S$ at height $y_S$. At scale one remove all survivors without marks.
 
 In a single width-$2w$ cell the depth of $F_w$ is at most $16w$. Otherwise among rectangles through a common point, one outside the $8w$ highest tops and $8w$ lowest bottoms would already have been removed at $2w$. At the first scale use $D\le N$. Thus one width-$w$ cell has depth at most $16w$, and any label interval of length at most $2w$ has depth at most $32w$ as it meets at most two width-$2w$ cells.
 
 \heading{Crossings from removed rectangles}
 Fix $T\in F_w$, $w>1$. Among rectangles $S$ removed now, at most $64w$ cross $T$ vertically with $0<\ell(T)-\ell(S)<w$ and $y_S\notin Y_T$. Consider each of the two possible cells $I$. Let $E$ be the horizontal witnesses of all vertical crossings into $T$ labeled in $I$. We show that $X_S$ contains one extreme of $E$.
 
-Otherwise $z$ is strictly between the two extremes. Use the $4w$ top contacts if $y_S$ is below $Y_T$, the bottom contacts otherwise. All span $T$ vertically and contain $z$ in projection. Each contains a nearest witness of $E$ on either side of $z$, allowing equality. A crossing reaches its own witness, and a noncrossing reaches an endpoint of $X_T$. The first paragraph's local count at these same two witnesses gives strictly fewer than $4w$, a contradiction. Now fix a height in $Y_T$. There are two witness points per cell and two cells, each point accounting for at most $16w$ rectangles.
+Otherwise $X_S$ lies strictly between the extremes, since it contains $x_S\in E$. In particular $z$ lies between them. If $y_S$ is below $Y_T$, each of the $4w$ top contacts contains $(z,y_S)$ and reaches the top of $S$, above $Y_T$. If $y_S$ is above $Y_T$, use the bottom contacts. In both cases all these rectangles span $T$ vertically and their horizontal intervals contain $z\in X_T$.
+
+Take $u=\max(E\cap(-\infty,z])$ and $v=\min(E\cap[z,\infty))$. Every contact contains $u$ or $v$ in horizontal projection. A crossing reaches its own witness in $E$ from $z$, and a noncrossing reaches an endpoint of $X_T$ from $z$. The local count at each of the same two witnesses is strictly below $2w$, even if $u=v$. This contradicts the $4w$ contacts. Now use the two \emph{extreme} witnesses of each cell at any one height in $Y_T$. Each of these at most four points accounts for at most $16w$ removed rectangles, as claimed.
 
 \section{A shared budget for the two directions}\label{W4}
 
@@ -67,7 +69,7 @@ For $T\in F_w$ let $L_w^d(T)$ sum the scale-$w$ portions on $S$ with $S\spans{d}
 \[
                        0<e(\ell(T)-\ell(S))<w .
 \]
-Omit a portion if it is marked, $d=+$ and $y_S\in Y_T$. In that case $T$ contains one of the marks, by noncontainment. Define $b_w^d(T)$ by the further restriction
+Here $d$ is the geometric span direction and $e$ is the sign of the portion. They need only agree for a contributing crossing. Omit a portion if it is marked, $d=+$ and $y_S\in Y_T$. In that case $X_S$ meets $X_T$ and cannot contain it, since $Y_S$ contains $Y_T$. Hence $T$ contains at least one of the marks. Define $b_w^d(T)$ by the further restriction
 \[
                3w/16\le e(\ell(T)-\ell(S))\le9w/16.                 \tag{W3}
 \]
@@ -75,7 +77,7 @@ Without a superscript sum over $d$. For $W=8w\le N$, define
 \[
                 q_w^d(T)=\frac{\rho_w(T)b_W^d(T)}{192W}.           \tag{W4}
 \]
-Otherwise both portions are zero. At removal put the rest on the base portion. At all earlier steps carry the remainder forward.
+Otherwise both portions are zero. Initially $\rho_N(T)=1$. At removal put the rest on the base portion. If $T$ survives, set $\rho_{w/2}(T)=\rho_w(T)-q_w^+(T)-q_w^-(T)$. In particular $F_w\subseteq F_W$ for $W\ge w$, so (W4) reads only previously computed quantities. Once nonnegativity is proved, the mass of all portions of $T$ at scales at most $w$ is exactly $\rho_w(T)$ for $T\in F_w$.
 
 \claim{Every assignment is nonnegative. For $T\in F_w$, $L_w(T)\le192w$, including at most $128w$ from crossings.}
 
@@ -85,7 +87,20 @@ Proceed from large to small scales. The bound already established at $W$ makes t
 
 \lead{Base crossings} Only vertical crossings contribute. Apply the removal count of the preceding section for $64w$. At scale one the strict label interval admits no positive integer difference.
 
-\lead{Transferred crossings} A crossing $R\spans{d}T$ in this sum has sign $d$. Each portion on $S$ counted in $b_W^d(R)$ is counted in $L_W^d(T)$. Indeed $S\spans{d}T$ by containment along the two axes. A mark excluded from the height interval of $R$ is also outside that of $T$. The signed difference in (W3) changes by less than $W/8$. For a fixed portion, take one coordinate in the $d$-projection of $T$ and pair it with the two ends of the other projection of $S$. Every possible $R$ contains one of these two points by noncontainment~\cite[Lemma 9]{Zerbib}. Depth bounds the multiplicity by $64w$. By (W4) this part is at most $64w L_W(T)/(192W)\le64w$. The three estimates prove the claim.
+\lead{Transferred crossings} Only $W=8w\le N$ needs consideration. Write $\mathcal C_d$ for the crossings $R\spans{d}T$ with $R\in F_w$ and $0<d(\ell(T)-\ell(R))<w$. Only $q_w^d(R)$ can contribute from the two transferred portions. Fix a portion on $S$ of sign $e$ counted in $b_W^d(R)$. Along $d$ the projections are nested in the order $T\subset R\subset S$. On the other axis the projection of $R$ lies in that of $T$ and meets that of $S$. Hence $S\spans{d}T$. For $d=+$ a counted mark height outside $Y_R$ is also outside $Y_T$. Moreover
+\[
+ e(\ell(T)-\ell(S))=e(\ell(R)-\ell(S))+e(\ell(T)-\ell(R))
+ \in(W/16,11W/16)
+\]
+by (W3) and $w=W/8$. The same portion thus enters $L_W^d(T)$, even when $e\ne d$.
+
+For fixed $S,T,d$ pair one coordinate in the $d$-projection of $T$ with each endpoint of the other projection of $S$. Every possible $R$ contains one of the two points. Indeed the other projection of $R$ meets that of $S$ and cannot be contained in it, since this would give $R\subset S$~\cite[Lemma 9]{Zerbib}. All these $R$ belong to $F_w$ with labels within $w$ of $\ell(T)$. Their number is at most $2\cdot32w$. Reversing the sums, using $\rho_w(R)\le1$ and the unique span direction from $S$ to $T$, gives
+\[
+ \sum_d\sum_{R\in\mathcal C_d} q_w^d(R)
+ \le\frac{1}{192W}\sum_d\sum_{R\in\mathcal C_d} b_W^d(R)
+ \le\frac{64w}{192W} L_W(T)\le64w .
+\]
+Thus the two crossing contributions together are at most $128w$, and the total is at most $192w$. This also closes the induction for the next scale.
 
 \section{One parameter for every scale}\label{W5}
 
@@ -101,22 +116,27 @@ For a given rectangle, different sign or scale choices are disjoint. Among eligi
 \]
 since the overlap has length at most $w/4$. Let $Z$ count selected rectangles and $J$ their intersecting unordered pairs. We have $\mathbb E Z=n/(5D)$. We bound $\mathbb E J$ in units of $\mathbb E Z$, always requiring eligibility at a common time.
 
-\lead{Corners and marks, 192} If $T$ contains a corner of $S$ or a mark of its selected portion, charge that portion of $S$. We have $T\in F_W$ and $|\ell(T)-\ell(S)|<W$. At each of at most six points the depth is at most $32W$. Sum (W5) using at most one unit per rectangle. For tied scales allow either ordering.
+For each unordered pair of intersecting rectangles expand over the two selected portions. These events are disjoint for a fixed rectangle pair. Order the portions with $W\ge w$, writing $S$ first and $T$ second. At equality try both orientations for the first case, choosing just one if both work. For $W>w$ keep the larger scale first throughout. A common eligible time gives $|\ell(T)-\ell(S)|<W$, and the smaller scale implies $T\in F_W$.
 
-\lead{Same scale, 128} All remaining intersections at one scale are crossings. Order them so the sign of $S$ points toward the label of $T$. For equal signs we can exchange the roles. For opposite signs each points toward the other label. The crossing order forces the span direction from $S$ to equal its sign. The portion contributes to the crossing part of $L_W(T)$. Fix the portion of $T$, apply the bound $128W$ and sum (W5).
+\lead{Corners and marks, 192} If $T$ contains a corner of $S$ or a mark of its selected portion, charge that portion of $S$. At each of at most six points the depth in the label interval is at most $32W$. For fixed first portion, the sum of the eligible second weights is therefore at most $192W$, since the total on any $T$ is one. By (W5) this costs at most $192a/(5D)$. The sum over first portions uses $\sum a=n$.
+
+\lead{Same scale, 128} A rectangle meeting another and containing none of its corners must lie strictly inside its projection on at least one axis. Otherwise each axis supplies an endpoint and the two give a corner. At equal scales neither orientation passed the first case, so we have a crossing and distinct labels. Orient the pair so $e(\ell(T)-\ell(S))>0$. For equal signs exchange roles if necessary. For opposite signs the common time lies strictly between the labels. The crossing order forces $S\spans{e}T$. The mark exclusion in the definition of $L_W$ would have put the pair in the first case. Thus for fixed second portion the sum of first weights is at most $128W$, costing at most $128a'/(5D)$.
 
 \lead{Adjacent scales, 384} If $W>w$, then
 \[
               W/4-w/2<e(\ell(T)-\ell(S))<W/2+w/2 .
 \]
-Since $T$ contains no corner of $S$, we have $S\spans{d}T$ for some $d$. Thus the portion contributes to $L_W(T)$. Charge $192$ per choice $W=2w,4w$.
+The left endpoint is nonnegative even for $W=2w$, and the inequalities are strict. Since $T$ contains no corner of $S$, we have $S\spans{d}T$ for some $d$. If the mark exclusion applied, $T$ would already have been charged in the first case. Hence the first portion contributes to $L_W(T)$, including noncrossings for which $e$ and $d$ can differ. Fix the second portion and sum (W5) separately for $W=2w$ and $W=4w$. Each costs at most $192a'/(5D)$.
 
-\lead{Separated scales, 192} For $W\ge8w$ the difference satisfies (W3). For fixed $W,T$ combine all portions of $T$ at scales $w\le W/8$. By (W4) and (W5) the contribution before normalization is at most
+\lead{Separated scales, 192} For $W\ge8w$ the same inequalities place the difference in $(3W/16,9W/16)$. The first portion therefore enters $b_W(T)$. Fix $W,T$ and combine all portions of $T$ at scales $w\le W/8$. If any exists then $T\in F_{W/8}$ and their total mass is $\rho_{W/8}(T)$. By (W4) and (W5) the contribution before normalization is at most
 \[
  \frac{\rho_{W/8}(T)b_W(T)}{5DW}
      =\frac{192}{5D}\left(q_{W/8}^+(T)+q_{W/8}^-(T)\right).
 \]
-Each transferred portion is used for just one $W$. This proves $\mathbb E J\le896\,\mathbb E Z$.
+Every transferred portion on the right has just one parent scale $W$, and their total weight over all rectangles and scales is at most $n$. This pays for the entire separated range without a factor for the number of scales. The four cases exhaust the dyadic scale ratios, giving
+\[
+ \mathbb E J\le (192+128+2\cdot192+192)\frac{n}{5D}=896\,\mathbb E Z .
+\]
 
 \section{Four independent draws}\label{W6}
 

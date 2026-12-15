@@ -13,7 +13,7 @@ public import Mathlib.Tactic.Ring
 namespace EpsNets3D.BridgeWitness
 open Finset EpsNets3D.FiniteBallTables
 
-private def base : List IntPt3 := [
+def base : List IntPt3 := [
     (41634, 17875, 205071),
     (-292454, -205686, -118514),
     (-69353, 2549, 90032),
@@ -222,17 +222,17 @@ private theorem local_valid :
     base.all (fun p => decide (44553 < p.1) == false || exceptional p) = true := by
   decide +kernel
 
-private def T : Int := 2^20
+def T : Int := 2^20
 
-private def origin (i : ℕ) : IntPt3 :=
+def origin (i : ℕ) : IntPt3 :=
   ((i:Int)^2*T^4, i*T^5, (i:Int)^3*T^3)
 
-private def move (i : ℕ) (p : IntPt3) : IntPt3 :=
+def move (i : ℕ) (p : IntPt3) : IntPt3 :=
   ((origin i).1+p.1, (origin i).2.1+p.2.1, (origin i).2.2+p.2.2)
 
-private def block (i : ℕ) : List IntPt3 := base.map (move i)
-private def extra := move 6 (60000,0,0)
-private def full : List IntPt3 :=
+def block (i : ℕ) : List IntPt3 := base.map (move i)
+def extra := move 6 (60000,0,0)
+def full : List IntPt3 :=
   block 0 ++ block 1 ++ block 2 ++ block 3 ++ block 4 ++ block 5 ++ [extra]
 
 private def near (i : ℕ) (p : IntPt3) : Bool :=
@@ -245,7 +245,7 @@ private theorem separated :
       decide (|b.2.2.1| < 10^10 ∧ b.2.2.2.2 < (10^10)^2)) = true := by
   decide +kernel
 
-private def liftBall (i : ℕ) (b : ScaledBall3) : ScaledBall3 :=
+def liftBall (i : ℕ) (b : ScaledBall3) : ScaledBall3 :=
   (b.1, b.2.1 + b.1*(origin i).1, b.2.2.1 + b.1*(origin i).2.1,
      b.2.2.2.1 + b.1*(origin i).2.2, b.2.2.2.2)
 
@@ -296,7 +296,7 @@ private theorem block_trace {i : ℕ} (hi : i < 6) {b : ScaledBall3} (hb : b ∈
 
 /-! ## Fifteen intergroup balls and six balls using the extra point -/
 
-private def bridge (i j : ℕ) : ScaledBall3 :=
+def bridge (i j : ℕ) : ScaledBall3 :=
   let s : ℤ := (i:ℤ)+j
   let p : ℤ := (i:ℤ)*j
   let c := T^2 + 3*s^2 - 2*p
@@ -428,15 +428,14 @@ private theorem enough (f : IntPt3 → Bool) (good : avoids f) :
 noncomputable section
 open scoped Classical
 
-/-- A continuous three-dimensional sample with 115 sites such that meeting
-every ball containing at least eight sites requires at least 36 selections. -/
-theorem threshold_eight :
-    ∃ P : Finset (ℝ × ℝ × ℝ), P.card = 115 ∧
-      ∀ S ⊆ P, S.card < 36 → ∃ B : ContinuousBall3 ℝ,
-        (P.filter B.contains).card = 8 ∧ Disjoint S (P.filter B.contains) := by
+/-- 保留实际坐标表，供同一样本的上下界共同引用。 -/
+theorem fixed_eight :
+    (sites full).card = 115 ∧ ∀ S ⊆ sites full, S.card < 36 → ∃ B : ContinuousBall3 ℝ,
+        ((sites full).filter B.contains).card = 8 ∧
+        Disjoint S ((sites full).filter B.contains) := by
   have hn := separated.1
   have hc : (sites full).card = 115 := (card_sites hn).trans separated.2.1
-  refine ⟨sites full, hc, ?_⟩
+  refine ⟨hc, ?_⟩
   intro S hS hsmall
   let A := sites full \ S
   have ha : 80 ≤ A.card := by
@@ -455,6 +454,14 @@ theorem threshold_eight :
     exact (mem_sdiff.mp (hsub ht)).2 hp
   have := enough (flags A) good
   omega
+
+/-- A continuous three-dimensional sample with 115 sites such that meeting
+every ball containing at least eight sites requires at least 36 selections. -/
+theorem threshold_eight :
+    ∃ P : Finset (ℝ × ℝ × ℝ), P.card = 115 ∧
+      ∀ S ⊆ P, S.card < 36 → ∃ B : ContinuousBall3 ℝ,
+        (P.filter B.contains).card = 8 ∧ Disjoint S (P.filter B.contains) := by
+  exact ⟨sites full, fixed_eight⟩
 
 /-- The normalized size exceeds 5/2 even under the usual real threshold. -/
 theorem above_five_halves :

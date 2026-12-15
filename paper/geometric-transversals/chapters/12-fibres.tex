@@ -1,0 +1,78 @@
+\ifproofdetails
+\lead{Parallel copies and exact disk traces}\label{sec:parallel}
+A way to try to reuse one hard sample at many thresholds would be to replace each label by a long ordered list, then realize its old traces on arbitrary intervals of the list. Disjoint intervals of length $b$ would repeat the old transversal cost at threshold $bk$. We examine which small parts of this requirement are already restrictive.
+
+Let $n$ base labels have positive weights of sum $W$. Write $\tau(k)$ for the least number of base labels meeting each prescribed subset $A$ of weight at least $k>0$. Give label $i$ several copies on a line in direction $e$, a fixed unit vector. Let $p_i$ be their common orthogonal projection on $e^\perp$. Each required profile for $A$ is the exact incidence test on the indicated copies by one open three-dimensional ball. The centers and radii are free and can differ from test to test. Finite closed-ball profiles give the same conclusions after a small enlargement.
+
+\begin{lemma}\label{lem:virtual-slab}
+On a subset of labels choose a representative copy at height $z_i$ in a fixed slab $J$ of width $a$. For each $A$ suppose a ball contains the two points at heights $z_i\pm a$ over $p_i$ for every hit and excludes the representative of every miss. On this subset the base traces are disk traces on the projections. In particular their hitting number at threshold $k$ is $O(W_J/k)$, with $W_J$ the weight in the subset.
+\end{lemma}
+\begin{proof}
+For center $(p,c)$ and radius $R$ put $d=\operatorname{dist}(c,\overline J)$. At a hit the farther point has axial distance $a+|z_i-c|\ge a+d$. At a miss the representative has axial distance at most $a+d$. Thus the open disk of squared radius $R^2-(a+d)^2$ about $p$ gives exactly the desired trace, interpreted as empty for nonpositive squared radius. Combine coincident projections by weight and lift one label per selected projection. Use the disk theorem by paraboloid lifting~\cite{MSW90,HKSS}. For real weights round up to fine rational multiples of total weight at most $2W_J$, then replicate. Skip subsets of weight below $k$.
+\end{proof}
+\else
+\lead{Reusing the labels at several multiplicities}\label{sec:parallel}
+In the cylinder construction multiplicity was chosen separately in each window. Could one place copies along parallel lines and test arbitrary intervals of each fibre? Let $n$ base labels have positive weights of sum $W$. Write $\tau(k)$ for the least number of base labels meeting each prescribed subset $A$ of weight at least $k>0$. Give label $i$ several copies on a line in direction $e$, a fixed unit vector. Let $p_i$ be their common orthogonal projection on $e^\perp$. Each required profile for $A$ is the exact incidence test on the indicated copies by one open three-dimensional ball. The centers and radii are free and can differ from test to test. Finite closed-ball profiles give the same conclusions after a small enlargement.
+\fi
+\begin{theorem}\label{thm:five}
+Place five copies at heights $z_i+j a_i+\delta_{ij}$ for $-1\le j\le3$, where $a_i>0$ and $|\delta_{ij}|\le\rho a_i$, $0\le\rho<1/2$. For each $A$ require two tests taking exactly its copies at indices 0 and 2 respectively. Require a third taking at least its copies at $-1,0,1$ and excluding the copy of index 0 of each nonmember. Then $\tau(k)=O_\rho(W/k)$.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+Let $c_0,c_2$ be the axial coordinates of the first two centers. At a hit the center is strictly between the two adjacent bisectors. Its deviation from the nominal copy height is less than $(1/2+\rho)a_i$. Thus
+\[
+         (1-2\rho)a_i<c_2-c_0<(3+2\rho)a_i .
+\]
+Every nonempty $A$ meets at most $1+\ceil{\log_2((3+2\rho)/(1-2\rho))}$ dyadic length classes. In a class $a\le a_i<2a$ partition the actual central heights into half-open slabs of width $(1-2\rho)a$. By the actual bisectors the central heights of hits are within $(1+2\rho)a$ of $c_0$, so $A$ meets a bounded number of slabs. Both adjacent copies lie at least one slab width from the central copy. Convexity gives the virtual points required by Lemma~\ref{lem:virtual-slab}. If each $A$ meets at most $b$ parts, use threshold $k/b$ on each and sum the weights.
+\end{proof}
+
+For five or more common increasing times take heights $z_i+t_j a_i$ and two interior times $u<v$ separated by at least two indices. Write $g_u^\pm,g_v^\pm$ for adjacent gaps, with the positive gap on the right. Require singleton tests at $u,v$ and the broad test around $u$. The same bisectors bound $(c_v-c_u)/a_i$ strictly between $\lambda=v-u-(g_v^-+g_u^+)/2$ and $\Lambda=v-u+(g_v^++g_u^-)/2$. Here $\lambda\ge(v-u)/2$. Slabs of width $a\min(g_u^-,g_u^+)$ give the preceding proof with
+\[
+ b=(1+\ceil{\log_2(\Lambda/\lambda)})
+    (1+\ceil{(g_u^-+g_u^+)/\min(g_u^-,g_u^+)}) .
+\]
+For just three copies at common offsets $-a,0,a$ one singleton at 0 and the broad test suffice. The hits at 0 have heights in an interval of length $a$, meeting at most two slabs.
+
+\lead{Displacements away from a straight line}
+For a fixed finite set of nonzero offsets suppose two convex combinations equal $\pm ae$, $a>0$. Let $S_\pm$ be the corresponding means of squared lengths. Require the singleton at the origin of each hit to miss all its displaced copies, and a broad ball containing all its displaced copies and missing each nonmember's origin. Averaging the singleton inequalities $2(C-p_i^*)\cdot w<\|w\|^2$ for offset $w$ and base location $p_i^*$ gives
+\[
+              -S_-/(2a)<e\cdot(C-p_i^*)< S_+/(2a).
+\]
+Convexity gives the virtual neighbors. Lemma~\ref{lem:virtual-slab} applies with at most $1+\ceil{(S_++S_-)/(2a^2)}$ slabs. A fixed number of different offset sets is handled by partitioning the labels first and dividing the threshold by the number of parts.
+
+There is also a uniform tolerance for varying displacements $w_i^+,-w_i^-$. Suppose $\|w_i^\pm-ae\|\le\min(a/16,a^2/(16M))$ where $M>0$ bounds the distances of the two types of centers to the base locations. Transferring the two inner products to $ae$ costs at most $a^2/8$ in each doubled inequality. Thus $2|e\cdot(C-p_i^*)|<a((17/16)^2+1/8)$ for the singleton, giving at most four slabs of width $a/2$. For the broad center $(p,c)$ the farther displaced point has squared distance at least
+\[
+  \|p_i-p\|^2+(z_i-c)^2+(15a/16)^2-a^2/8+2a|z_i-c|
+           \ \ge\ \|p_i-p\|^2+(|z_i-c|+a/2)^2 .
+\]
+The projection argument therefore still applies. The bound on the centers matters in this last calculation.
+
+\lead{Arbitrary spacing on each line}
+\else
+Let $c_0,c_2$ be the axial coordinates of the singleton centers. Each lies between the two adjacent bisectors at each hit, so $(1-2\rho)a_i<c_2-c_0<(3+2\rho)a_i$. Thus a trace meets boundedly many dyadic length classes. Inside $a\le a_i<2a$ partition the central heights into slabs of width $(1-2\rho)a$. Only boundedly many meet the trace. The broad test contains the two slab endpoints over each hit by convexity, and misses a representative of every miss in the slab. The smaller of its two endpoint disks gives the exact trace. Sum disk nets with the threshold divided by the maximum number of parts. With common spacing already three copies and the corresponding two tests at the middle suffice.
+\fi
+\begin{theorem}\label{thm:fibre-cdf}
+Give each label $M$ copies of strictly increasing heights $z_{i,0},\ldots,z_{i,M-1}$. The broad test takes both extremes of every hit and no copies of misses. For each $A$ suppose every $g$ consecutive internal indices include one at which a test takes precisely the corresponding copies of $A$. The choice of indices may depend on $A$. For an absolute $C_0$ and $M\ge 2C_0g\ln(n+1)$,
+\[
+  \tau(k)=O\left(\frac Wk
+       \left[1+\frac{\ln(n+1)}{\ln(M/(C_0g\ln(n+1)))}\right]\right).
+\]
+In particular $M/g\ge n^\eta$ for fixed $\eta>0$ gives a linear bound with a constant depending only on $\eta$.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+Give labels the pseudometric $d(i,j)=\sup_x|F_i(x)-F_j(x)|$ for $F_i(x)=\#\{h:z_{i,h}\le x\}$. Each $A$ has diameter at most $g+1$. Indeed if $F_i(x)=m\ge g+2$, choose a tested index $h\in[m-g-1,m-2]$. For any other hit $j$ the center height is strictly above $z_{j,h-1}$ and strictly below $z_{i,h+1}\le x$, so $F_j(x)\ge h$. Interchange the labels.
+
+Put $\Delta=M/12$. In any cluster of diameter at most $\Delta$, fix a reference label and its heights $a,b$ at indices $\floor{M/3},\ceil{2M/3}-1$. Each label has a copy in $(a,b]$ since the reference count there exceeds $2\Delta$, and has extremes strictly straddling $[a,b]$. By convexity the broad ball contains both virtual points at $a,b$ for hits. It misses the chosen real copy for a miss. The disk of squared radius $R^2-\max((c-a)^2,(c-b)^2)$ therefore gives the exact cluster trace.
+
+Order the labels by a uniform permutation. Draw a common radius $r$ uniformly on $[\Delta/4,\Delta/2]$, independently. Assign each label to the first center within $r$, giving clusters of diameter at most $\Delta$. Fix $x\in A$, let $N(t)$ count labels within $t$ of $x$, and put $h=g+1\le\Delta/4$. If the first center within $r+h$ lies within $r-h$, all of $A$ is assigned to it. The split probability conditional on $r$ is at most
+\[
+     1-N(r-h)/N(r+h)\le\ln N(r+h)-\ln N(r-h).
+\]
+Integration cancels all but the end intervals and gives at most $8h\ln n/\Delta\le p=C_0g\ln(n+1)/M$ for $C_0=192$. Broad tests restricted to one fixed slice realize every $A$. There are at most $(n+1)^5$ such traces by the lifted halfspace bound. In $1+\ceil{5\ln(n+1)/\ln(1/p)}$ independent partitions the probability that some $A$ always splits is less than one. Fix successful partitions. In each use disk nets at threshold $k$ within every cluster. Every heavy $A$ survives whole in one cluster and the total weight per partition is $W$.
+\end{proof}
+\sources{The \recent{c1-parallel-fibre-tensor}{slab projection}, \recent{c1-affine-fibre-five}{two length controls} and \recent{c1-parallel-nonlinear-tensor}{arbitrary spacing}. All bounds concern the prescribed base traces.}
+\else
+Use the distance $\sup_x|F_i(x)-F_j(x)|$ between the unnormalized cumulative height counts. Tested indices show each $A$ has diameter at most $g+1$. On a cluster of diameter $\Delta=M/12$ the two middle tertiles of a reference fibre bracket a representative of every label and lie between its extremes. This gives the same two-disk reduction. Assign each label to its first center in random order within a common uniform radius in $[\Delta/4,\Delta/2]$. If $N(s)$ counts centers within $s$ of a fixed hit, the split probability at radius $s$ is at most $\ln N(s+g+1)-\ln N(s-g-1)$. Integrating leaves only the end intervals and gives $192g\ln(n+1)/M$. Repeat independently and take a union bound over at most $(n+1)^5$ traces.
+\sources{The \derivation{12-fibres}{projection and partition proofs}, including common offsets and noncollinear displacements.}
+\fi

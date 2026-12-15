@@ -1,0 +1,51 @@
+\lead{Matching tables}
+We give the lower bounds for Theorems~\ref{thm:uniform-pencils} and~\ref{thm:residual-staircase}. Write
+\[
+ x=\frac{(2t,2y,2z,1-L)}{1+L},\qquad L=t^2+y^2+z^2,\qquad W=(L,y,z).
+\]
+The following list, divided by $(1+L)^2$, is a basis of quadratic restrictions:
+\[
+            1,\quad t,\quad W,\quad tW,\quad\operatorname{Sym}^2 W.
+\]
+Indeed the five homogeneous rows $(1,t,L,y,z)$ have just the sphere relation in degree two, eliminating $t^2$. The final block consists of six monomials. Fixed independent sublists cost a bounded factor to orthonormalize.
+
+For the full logarithm take a finite strict hard ellipse table from Theorem~\ref{thm:main}, with sites $(x_0,h)$ and scores $a+bx_0+cx_0^2+dh+fh^2$, $c>0$. Set $t=\sigma x_0$, $y=\sigma^2h$, $z=\sigma^2h^2$. The affine spherical score
+\[
+          \frac{\sigma^2a+\sigma bt+cL+dy+fz}{1+L}
+\]
+divided by $\sigma^2$ tends to the given score. Its coefficient norm stays bounded and its value at the omitted pole is positive. Thus the negatives use bounded open balls and the common margin is at least $c_{\rm table}\sigma^2$ after normalization. The last $6,9,12,13$ basis entries are respectively $O_{\rm table}(\sigma^4),O_{\rm table}(\sigma^3),O_{\rm table}(\sigma^2),O_{\rm table}(\sigma)$. Applying the budget observation after \eqref{eq:three-orders} gives every $H$ entry, including the last regime for two and seven equations. The ordinary VC net bound~\cite{HW87} gives the matching upper bound.
+
+Theorem~\ref{thm:guarded-scroll} supplies the $A$ lower bound for the pair, since a fixed orthonormalization changes only table constants. For seven equations start with a cubic table in the orientation $p_2(x_0)+a_3x_0^3-Z<0$, obtained by reflecting the heights and polynomials. Put $h=x_0^2+\epsilon Z$. Then
+\[
+ x_0^2+\epsilon p_2(x_0)+(-1+\epsilon a_3x_0)h
+ =\epsilon(p_2(x_0)+a_3x_0^3-Z)+\epsilon^2a_3x_0 Z .
+\]
+Fix $\epsilon>0$ small enough to keep the table and the positive coefficient of $x_0^2$. Use the previous lift with $z=\sigma^2 x_0 h$ instead. In addition to the six final monomials, $ty-\sigma z=0$ exactly. This seventh row tends to $ty$, independent of the other six, so the orthonormalization is uniformly bounded. Margin $\Omega_{\rm table}(\sigma^2)$ and residual $O_{\rm table}(\sigma^4)$ prove the claim.
+
+A great circle has evaluation rank at most five by its trigonometric modes. For $m\le9$ it permits $\floor R$ individually isolated labels at zero residual. For $m=10,11,13$ take $\floor R$ distinct planar unit-circle sites $(x_0,h)$ and $(t,y,z)=(\sigma x_0,\sigma h,0)$. Projecting in their own directions separates these sites individually with margin $\Omega_{\rm table}(\sigma)$. All entries except $1,t,y$ are $O(\sigma^2)$, and all except $1$ are $O(\sigma)$. These give the asserted linear lower bounds. One label at zero residual suffices for the constant lower bound.
+
+\lead{Why the fourth power is necessary for fixed covers}
+For $0<\epsilon<1/2$ put $c=\epsilon^2$. In projective coordinates $(a,b,d,u,v)$ set
+\[
+ L_0=ad-b^2,\quad B=dv-u^2,\quad D=av-2bu+d^2.
+\]
+Define
+\[
+\begin{aligned}
+ U&=d+cv,& H&=a+cU+(1-2c^2)v,& P&=b+cu,\\
+ J&=\sqrt{1-c^2}\,u,& V&=\epsilon\sqrt{1-c^2}\,v,&
+ (W,Z)&=((H+U)/2,(H-U)/2).
+\end{aligned}
+\]
+Direct expansion gives $L_0+B+cD=W^2-Z^2-P^2-J^2-V^2$. The map is bounded and its inverse has norm $O(1/\epsilon)$. On the physical sphere $(Z,P,J,V)/W$ take the restrictions of $\epsilon L_0,\epsilon^2D$. In physical homogeneous coefficients they tend to $-VU,-V^2$ respectively, independent modulo the sphere. Orthonormalization therefore costs a bounded factor.
+
+On $1\le t\le2$, $|y|\le1$, put $r=\epsilon y$ and
+\[
+     (a,b,d,u,v)=(1,t,t^2,t^3+r,t^4+2tr+r^2/(t^2+c)).
+\]
+Here $L_0=0$, $D=r^2/(t^2+c)$, $B=-cD$, and $W$ stays bounded above and away from zero. Residual is at most $C\epsilon^4$. If $b(\gamma)\ne O(\gamma^4)$ take a sequence with $b(\gamma)/\gamma^4\to\infty$ and $\epsilon=\min\{\sqrt\gamma,(b(\gamma)/C)^{1/4}\}$. Thus $\gamma/\epsilon\to0$.
+
+Every slab of width $O(\gamma)$ covers vanishing area in this parameter rectangle, uniformly. Pull its central equation with unit normal back after multiplying by $W$. Its coefficient norm is $\Omega(\epsilon)$ by the inverse bound. Pass to a convergent subsequence after normalizing. The limit on the rectangle is a nonzero polynomial in $t$ of degree at most four, since $(1,t,t^2,t^3,t^4)$ spans five-space. The required tolerance is $O(\gamma/\epsilon)$, so dominated convergence proves the assertion.
+
+For curves use the projection $(b/d,u/d)$ with the inverse map at $W=1$, also off the sphere. Its Lipschitz constant on a fixed neighborhood of the example is bounded since $d=U-cV/(\epsilon\sqrt{1-c^2})$ is bounded below and the inverse rows $b,d,u$ are bounded. The example projects injectively to $(1/t,t+\epsilon y/t^2)$ with absolute Jacobian $\epsilon/t^4$. Restrict each curve to a bounded box with $d$ above half the lower bound. Its planar image splits into boundedly many points and continuous coordinate-monotone arcs by semialgebraic decomposition. Their total length is bounded by the coordinate variations, so their $O(\gamma)$ neighborhood has area $O(\gamma)$ by covering with disks. Thus a curve covers $O(\gamma/\epsilon)$ parameter area. No bounded collection suffices. A finite $\gamma$-dense sublist would give a cover of the compact example with the error multiplier enlarged by one. This proves necessity in Theorem~\ref{thm:cover-power}.
+\sources{The \pencilsrc{rank-staircase}{rank examples} and \pencilsrc{fixed-cover-gap}{collapsing quartic}.}

@@ -1,0 +1,189 @@
+\ifproofdetails
+\phantomsection\lead{Necessary conditions on sixteen sites}\label{sec:pair-cores}
+For sixteen sites the bounds so far leave $H_{16}\in\{11,12\}$. We give a reduction that retains nonsimplicial cells. It will give the 68-pair bound of Theorem~\ref{thm:pairs68} and a finer restriction on equality. All traces in this section are intersections with the \emph{full} sixteen-site sample, including those used while enumerating smaller induced graphs.
+
+Let $G$ be the graph of two-site open-ball traces and $H$ its complement. Suppose $\tau_3(P)=12$. Every five-set contains an exact triple. Indeed its eleven-point complement misses some ball, which we can shrink, perturb and shrink again to keep exactly the first three sites. An exact triple induces a connected subgraph of $G$. Indeed distinguish any one of its sites, called the third. First tie the third with either of the other two by deleting the remaining site temporarily, as in the bisector argument below. Move slightly toward the third so it beats the tied site, maintaining all gaps from both to outsiders. If the remaining site now beats the tied one, it and the third give the required pair. Otherwise a further small move toward the tied site breaks any tie with the remaining site while keeping the third ahead of it.
+
+\begin{lemma}\label{lem:pair-local}
+The minimum degree in $G$ is at least five, and $G$ is nonplanar. For each two vertices their common neighborhood in $H$ has size at most five, induces a matching with isolated vertices, and has at most one edge if its size is five. Every triple with at least two common $H$-neighbors is an exact trace.
+\end{lemma}
+\begin{proof}
+A vertex of degree at most four in $G$ has eleven nonneighbors. By $H_{11}=7$ four of them contain no triple trace even on the restriction. Appending the vertex contradicts connectivity. If $G$ were planar, four-color it~\cite{RSST97}. Every color class has size at most four, hence exactly four. Each vertex must have two neighbors in every other class, or the resulting five-set has maximum degree at most one. The six pairs of classes then require at least 48 edges, exceeding 42.
+
+Adjoin two common $H$-neighbors to a triple. No connected triple in $G$ on the five can meet both parts, proving exactness. Thus all triples of a common neighborhood of two sites are exact. Six such sites contradict $H_6=3$, and two incident missing edges in a triple contradict connectivity. If a common neighborhood of five contains an $H$-edge, its remaining three vertices are all completions of that edge. They are a clique of $G$ by the next lemma, whose proof is independent of the neighborhood assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:pair-completions}
+For $ab\in H$ let $C(ab)$ consist of the $x$ for which $abx$ is an exact triple. Then $|C(ab)|\le3$. At equality the completions form a triangle of $G$ pierced in its relative interior by the segment $ab$, and the map from such pairs to triangles is injective. If $x,y\in C(ab)$ and $xy\in H$, then $C(ab)=\{x,y\}$ and $C(xy)=\{a,b\}$.
+\end{lemma}
+\begin{proof}
+On the perpendicular bisector $L$ of $ab$ put $g_w(u)=\|u-w\|^2-\|u-a\|^2$ for outsiders $w$. These functions are affine. A pair trace is equivalent to the simultaneous strict inequalities $g_w>0$. From a witness move the center toward the farther endpoint until the tie, preserving all strict comparisons with that endpoint. The converse uses an intermediate radius. Hence for a completion $x$ there is a center $u_x\in L$ satisfying every constraint except $x$, by deleting $x$. All completions must belong to every infeasible subsystem. Planar Helly gives at most three.
+
+On the segment from $u_x$ to $u_y$ some center has $g_x=g_y\le0$, with all other outsider gaps positive. A negative common value gives $xy\in G$. At zero we have an empty sphere through four sites. If these are not coplanar, a small tilt exposes any edge of their tetrahedron, impossible for $ab$. Otherwise the four form a cyclic quadrilateral. An edge of it is again exposed, so two missing pairs must be crossing diagonals. A small center displacement away from each exposed vertex gives the opposite triple, preserving all strict outsider gaps. This makes $a,b$ completions of $xy$ when both pairs are missing.
+
+A short perturbation excludes any further completion in this case. At the center of the empty four-contact sphere move a positive sufficiently small fraction of the way towards the witness $u_z$ for a hypothetical third completion $z$ of $ab$. The endpoints $a,b$ stay tied, $g_x,g_y$ become positive, and all remaining gaps, including $g_z$, stay positive by finiteness. This would give the missing pair. The same argument applies to $xy$. In particular three completions of one pair are pairwise joined in $G$.
+
+Now let $T$ be three completions. Place the midpoint of $ab$ at zero with endpoints at heights $\pm h$ normal to $L$. On $L$ we have $g_w(u)=\|w\|^2-h^2-2u\cdot w_\perp$ with $w_\perp$ the projection. The three constraints form a minimal infeasible subsystem. Separation from the positive orthant gives positive weights of sum one with
+\[
+     \sum_{w\in T}\lambda_w w_\perp=0,\qquad
+     q=\sum_{w\in T}\lambda_w(\|w\|^2-h^2)\le0 .
+\]
+A zero weight would contradict minimality. The projections span dimension two, since otherwise one-dimensional Helly gives two infeasible constraints. Thus the weighted point lies in the relative interior of a triangle and is on the open segment $ab$, since its squared height is at most $\sum\lambda_w(\|w\|^2-\|w_\perp\|^2)<h^2$. This proves the piercing assertion.
+
+There is a unique $u_*$ with $g_w(u_*)=q$ for all $w\in T$ because the gap map is an affine bijection onto the plane of weighted sum $q$. This point is inside the triangle of the $u_x$. In fact any nonconstant linear functional relative to it has the form $\sum l_w\lambda_w(g_w-q)$. At the witness for a largest $l_x$, subtract $l_x$ from all coefficients. The remaining terms outside $x$ have positive gaps relative to $q$ and the result is strictly negative. A smallest coefficient gives a positive value. Therefore all remaining outsider gaps are positive at $u_*$.
+
+Along the line of centers equidistant to $T$, subtract the common squared distance to $T$ from the squared distance to each site. For the two endpoints of a saturated pair the resulting affine functions have opposite strict slopes because the pair pierces $T$. At their crossing they are strictly below all other functions outside $T$. Two different pairs cannot have this property. At an earlier crossing take the decreasing endpoint of the earlier pair and the increasing endpoint of the later pair. Their required weak order would have to reverse in the wrong direction. They are distinct by the slope signs. At coincident crossings a nonshared endpoint contradicts strictness. This proves injectivity.
+\end{proof}
+
+\begin{lemma}\label{lem:omission-graph}
+Write $e_j$ for the maximum number of $H$-edges on $j$ vertices. Under the sixteen-site hypothesis, $e_{13}\le37$ implies $e_{15}\le48$. If $e_{13}\le36$, then $e_{15}\le47$.
+\end{lemma}
+\begin{proof}
+Deleting a minimum-degree vertex from an $n$-vertex graph of $e$ edges leaves at least $e-\floor{2e/n}$ edges. Thus fifty edges on fifteen sites give at least $44$ on fourteen and $38$ on thirteen. Suppose a fifteen-set has $49$ edges and $e_{13}\le37$. Any two vertices touch at least twelve edges there. Its minimum degree is at least six, since for minimum $d\le5$ the other fourteen degrees are at least $12-d$, exceeding the degree sum budget $98$.
+
+Vertices of degree six form an independent set of size at least seven. Their six-element neighborhoods are distinct by Lemma~\ref{lem:pair-local}. Eight or more such vertices would leave at most seven columns for those neighborhoods, impossible. Thus there are exactly seven low vertices and eight columns of degree seven. Make a graph $D$ on the columns with one edge per low vertex joining its two missed columns. This is simple. A column $x$ has $D$-degree $d_x$ equal to its internal $H$-degree among the columns.
+
+For an $H$-edge $xy$ between columns let $s$ count its common low neighbors, equivalently edges of $D$ avoiding $x,y$. Each of the six other columns seeing at least two of these lows must complete $xy$ by Lemma~\ref{lem:pair-local}. At most three do. Hence at least three columns each miss at least $s-1$ of the lows. There are only $2s$ omissions, so $s\le3$, with equality forcing a triangle and isolates in the remaining $D$.
+
+If $D$ has no isolate, its degree sum fourteen gives at least two more leaves than vertices of degree at least three. Every leaf must have its $H$-neighbor within the columns of $D$-degree at least three, since $s\ge7-d_x-d_y$. Two leaves already have at least five common low neighbors, so cannot share this column neighbor. If $D$ has an isolate, comparison with it forces every other degree to be at least two. The remaining seven vertices all have degree two. Every column $H$-edge must leave a triangle on deleting its endpoints. A seven-cycle has none, and for a triangle plus a four-cycle all such edges must avoid the triangle, contradicting its required degrees. This proves the first bound.
+
+For $e_{13}\le36$ the same deletion estimate excludes $49$ edges. At $48$ each pair again touches at least twelve edges, forcing minimum degree six. The degree sum $96$ gives at least nine independent degree-six vertices, with at most six columns left for their distinct neighborhoods. This proves the second bound.
+\end{proof}
+
+\lead{Two simultaneous tests}
+Call a triple mandatory when it is known to be exact. Begin with triples having two common $H$-neighbors. Close under the diagonal rule and the five-set condition. A candidate must be connected in $G$, and adjoining it must respect the completion limits. If only one possible triple remains in a five-set it becomes mandatory. A contradiction or an empty five-set excludes the graph. These tests are necessary on every induced prefix. On a graph with some pair statuses still unassigned, use only persistent obstructions witnessed by present $H$-edges.
+
+\lead{A common system of parity equations}
+Disjoint exact traces have strictly separated convex hulls. Make all comparisons strict and subtract the two squared-distance-minus-radius-squared functions. The difference is affine with opposite signs on the two traces. Perturb the sites slightly into general position preserving all these finitely many separations. We only use this perturbation for the following linking calculation.
+
+For each mandatory triple $t$ take the graph $B(t)$ on the other sites with the $G$-edges and the edges of every mandatory triple disjoint from $t$. Every cycle of this graph has zero mod-two link with the boundary of $t$, since its edges miss the spanning triangle. Draw a reference complete graph with convex projected vertices in label order, avoiding triple crossings. Let $ij$ pass above $km$ when $i<k<j<m$ with endpoints written in increasing order. Local height changes realize these crossing choices. The linking parity of two disjoint cycles counts crossings with the first above the second modulo two, as seen by translating the second upward until the cycles separate. Moving to the actual drawing changes this parity by the sum of one bit $x_{\{ij,km\}}$ per unordered disjoint edge pair across the cycles. Indeed first move the vertices by ambient isotopy to match their positions. Then deform each edge in turn relative to its endpoints. A generic piecewise linear motion avoids unrelated vertices and meets unrelated edges transversely at isolated times. Each such event toggles the indicated crossing parity for every affected pair of cycles. These event counts modulo two are shared across all constraints.
+
+Consequently there exist bits $p_{t,i}$ such that on every $ij\in B(t)$, $i<j$,
+\begin{equation}\label{eq:pair-link}
+ p_{t,i}+p_{t,j}=\sum_{\{k,m\}\subset t,\ k<m}
+           \bigl(\mathbf1_{\{i<k<j<m\}}+x_{\{ij,km\}}\bigr)
+                    \quad\text{in }\F_2 .
+\end{equation}
+Indeed the right side sums to zero around every cycle, giving a potential by integration from each component root. Eliminating the potentials along a spanning forest leaves exactly the equations on its fundamental cycles. For a proposed new mandatory triple test its own rows and the extra edges in every affected old graph. Inconsistency rejects the trial.
+
+\lead{Unsplit cells}
+The sites span three dimensions since otherwise the lower subdivision would give a planar pair graph. Lift each site $p$ to $(p,\|p\|^2)$. The projected lower cells have graph $G$, without choosing any diagonals of nonsimplicial faces. A two-site trace gives an empty sphere with just two contacts by the bisector argument. Conversely expose an edge of a cell by tilting its supporting plane slightly, keeping strict gaps to outsiders. The graph induced on the vertices of each full cell is precisely its polytope graph, since on a cospherical set a ball test is an affine cap, and a two-point cap is an edge by the increasing-edge argument.
+
+Every full cell meeting the open segment $ab$ of a missing pair contains all of $C(ab)$. For each completion $x$, deletion of $x$ gives an affine function equal to squared norm at $a,b$ and strictly below it at every other site except possibly $x$. At the intersection with the cell the lower hull is at most this affine value by interpolation along $ab$. If $x$ were absent, equality would be necessary, using only $a,b$ in a convex combination of the cell vertices. But then the triple witness cuts out exactly $a,b$ on this cell, a contradiction. By finiteness and closedness some full cell contains $a$ and all completions, and similarly for $b$. A site lying in a cell must be a vertex by strict convexity of squared norm.
+
+
+\begin{lemma}[The cells at a missing pair]\label{lem:pair-glue}
+Two distinct completions $x,y$ of a missing pair $ab$ force the exact four-set $abxy$ and all four of its triples. If $xy\in G$, then $axy$ and $bxy$ are triangular faces of the lower subdivision. If $T=C(ab)$ has size three, the subdivision at $T$ consists of either the two tetrahedra $aT,bT$ meeting along the exposed triangle $T$, or the single unsplit bipyramid $abT$. The former case occurs precisely when $T$ is exact.
+\end{lemma}
+\begin{proof}
+At the center in Lemma~\ref{lem:pair-completions} with $g_x=g_y\le0$, a slight radius increase gives the four-set. With negative common gap, separate the two endpoints by a small center movement while keeping $x,y$ closer, then cut between the endpoints. With zero common gap, move the center away from any one of the four vertices to make that vertex uniquely farthest among them. Both procedures retain the strict gap to outsiders. This gives the two additional triples.
+
+An exact triple $U$ all of whose pairs are exact is an exposed lower triangle. Choose a sphere score $s(p)=r^2-\|p-c\|^2$ strictly positive on $U$ and negative outside. For $i\in U$ take a score $h_i$ vanishing on $U\setminus\{i\}$ and strictly negative elsewhere, using the pair bisector construction. Then
+\[
+               s+\sum_{i\in U}\frac{s(i)}{-h_i(i)}h_i
+\]
+vanishes exactly on $U$ and is negative elsewhere. Divide by one plus the sum of the coefficients to recover a sphere score. Its squared radius is positive because the contacts are distinct. This proves the face assertion since $ax,bx,ay,by\in G$ by connectivity.
+
+For three completions, the center $u_*$ in Lemma~\ref{lem:pair-completions} has a common gap $q$. If $q<0$, the sphere through $T$ there exposes $T$. The full cell containing $a$ and $T$ must have its four triangular faces, which already bound the tetrahedron. The same holds for $b$, on the opposite side. If $q=0$, the five contacts and strict outsider gaps give exactly the bipyramid. An affine cap on its sphere cannot separate $T$ from the piercing segment $ab$.
+\end{proof}
+The four-site assertion uses no extremal assumption. In the formal proof one can also bound a common neighborhood directly. If all triples of six sites are exact, every pair is exact by the three-completion bound. Every singleton is exact. Radon's theorem on the six paraboloid lifts in dimension four gives two nonempty parts with intersecting convex hulls. The smaller part has size at most three and an exact ball would strictly separate its lift from the rest. This is the proof of \file{Pairs.no_six}. The gluing rule is useful even when only a small subset of all exact triples is known. See the \recent{c5-h52-forced-completions}{completion argument}.
+
+Enumerate vertex subsets of size at least four. Require minimum degree three, at most $3v-6$ edges on $v$ vertices and connectivity after any two deletions. The latter follows also by moving on the polytope graph on the two sides of a plane through the deleted vertices. Each nonempty strict side is connected by ascent or descent. Choose the plane avoiding other vertices. If vertices occur on both sides its two-dimensional section has a vertex other than the two deleted vertices, giving a crossing edge. For each five-set at least one connected candidate triple must cut both the cell and its remaining vertices into connected parts when nonempty, by the affine cap property.
+
+The facial cycles of a true cell are exactly the induced cycles with connected complement. A facet has no chord and the remaining vertices are a strict cap. Conversely by separation on the polytope boundary a cycle with connected complement has a side free of other vertices, and no chord, so bounds a facet. Require the Euler count of facets. Three consecutive vertices of each facet must be an exact triple. Expose the facet, refine by a small tilt selecting that consecutive run on the convex polygon, and retain the outsider gap. Eliminate cells violating these tests or cutting a mandatory triple in a missing pair. For each $G$-edge and each endpoint together with the mandatory completions of its missing pair, some surviving cell must contain this target. Add the consecutive triples common to all its available cells to the mandatory list and repeat the tests. Absence of any covering cell excludes the graph. These are necessary conditions only.
+
+\begin{lemma}[Two-sided caps]\label{lem:triangle-caps}
+In a full cell let $abc$ be a triangle of its graph which is not an ambient exact triple. Removing the three vertices leaves exactly two nonempty components $U,V$. For every $S\subseteq\{a,b,c\}$, both $U\cup S$ and $V\cup S$ are ambient exact traces.
+\end{lemma}
+\begin{proof}
+A supporting triangle plane would give a triangular facet, since its three edges are polytope edges. A small tilt would then select precisely this triple, preserving the gap to sites outside the cell. Thus the plane cuts the interior. Its section has the three edges as boundary edges, so is exactly the triangle. No other vertex lies on the section and no edge crosses between the two open sides, since such a crossing gives another section vertex. Each side is connected by following edges of increasing or decreasing height after a small generic tilt preserving the separation. For an affine form vanishing on the section choose either sign. Add a sufficiently small affine term prescribing arbitrary signs on the three independent vertices. The off-plane signs persist. A sufficiently small perturbation of the affine part of the cell's sphere power realizes this cap and preserves every strict exterior exclusion.
+\end{proof}
+A conditional cell gives only a conditional implication. For a mandatory target one may force those triples obtained in every remaining candidate cell. See the \recent{c5-h52-d4third-triangle-cap-propagation}{two-sided test} and the \recent{c5-omission-fifteen}{omission graph}.
+
+
+\lead{A lower density constraint and a regular core}\label{sec:h52-floor}
+
+\begin{proposition}\label{prop:regular-core}
+If $\tau_3(P)=12$ and $H$ has $52$ edges on sixteen sites, then $e_{13}\ge36$. If $e_{13}=36$, then $e_{14}\le41$, $e_{15}\le47$ and $31\le e_{12}\le32$.
+\end{proposition}
+\begin{proof}
+First suppose $e_{13}\le35$. Minimum-degree deletion gives $e_{14}\le40$ and $e_{15}\le46$. Therefore every vertex has degree at least six, every pair touches at least twelve edges and the degree-six vertices form an independent set $L$. Since the degree sum is $104$, there are at least eight of them. They have distinct six-element neighborhoods in the remaining set $V$ by Lemma~\ref{lem:pair-local}. Nine such neighborhoods would have at most seven columns available, which is impossible. Thus $|L|=|V|=8$ and each column has degree seven.
+
+Write $m_x$ for the number of vertices of $L$ missed by column $x$. Its internal degree in $V$ is $m_x-1$, and $\sum m_x=16$. At most one $m_x$ equals one by the common-neighbor bound. Hence all counts equal two, or one is one, one is three and six are two. Of the four edges within $V$ at least one joins columns $x,y$ both missing two vertices. They have at least four common neighbors in $L$. Each of at least four other columns missing two sees at least two of those neighbors, forcing four completions of $xy$. This contradicts Lemma~\ref{lem:pair-completions}.
+
+Now assume $e_{13}=36$. Deletion gives $e_{12}\ge31$ and $e_{14}\le42$. A twelve-set with $t\ge33$ edges would have at most $36-t$ contacts from each exterior vertex, giving $52\le t+4(36-t)+6\le51$. Lemma~\ref{lem:omission-graph} gives $e_{15}\le47$.
+
+It remains to exclude fourteen sites with 42 edges. Single deletion forces every degree to be at least six, hence exactly six. The other two sites add ten edges with at most five contacts apiece. Their contact counts and mutual adjacency are $(5,5,0)$ or $(5,4,1)$ up to interchange.
+Use the ordered degree blocks described below, now with fourteen vertices of degree six. The inherited common-neighbor, completion and five-set tests leave $3\,660$ cores. Try all four- and five-contact subsets, with $555\,607$ and $70\,173$ accepted single rows respectively. Extend by the two indicated profiles, ordering equal rows and allowing repetitions. Apply the induced tests and require that deleting any three vertices removes at least sixteen edges. Of $842\,499$ labels, $710\,648$ remain up to isomorphism, $19\,869$ after forced closure and one after \eqref{eq:pair-link}.
+
+In the recorded zero-based numbering the remaining graph has missing pair $5,12$ with mandatory completions $3,9$. A full cell containing $3,5,9$ must exist. The minimum degree and planar edge bounds leave $2\,739$ possible vertex subsets. Requiring a connected or empty intersection with every mandatory triple leaves only $\{1,3,5,9,12,13\}$. This graph has eleven edges and ten induced cycles with connected complement, whereas Euler's formula gives seven facets. This contradiction rules out equality at 42.
+\end{proof}
+\sources{The \recent{c5-h52-floor36}{density argument} and \recent{c5-h52-regular14}{regular-core enumeration}, including the surviving adjacency masks and the facet check.}
+\else
+\lead{What a witness for $H_{16}=12$ would require}
+Let $G$ consist of the pairs cut out exactly by balls on the full sixteen-site sample, $H$ its complement, $h=|E(H)|$ and $e_j$ the largest number of $H$-edges on $j$ vertices. The counts always refer to induced graphs with the original pair statuses.
+\fi
+\input{chapters/07-ceiling}
+\ifproofdetails
+\lead{Two or three low vertices}\label{sec:low-vertices}
+The final calculation applies in case I. We state its precise input again so it can be used separately.
+
+\begin{proposition}\label{prop:low-vertices}
+Suppose $\tau_3(P)=12$, $|P|=16$, $|E(H)|=52$, and
+\begin{equation}\label{eq:pair-caps}
+             (e_{10},e_{11},e_{12},e_{13},e_{14},e_{15})
+                          \le(24,28,32,36,41,47)
+\end{equation}
+componentwise. Suppose further that in every 28-edge eleven-set and every 32-edge twelve-set at most three vertices have internal degree four. Then every 28-edge eleven-set has at most one such vertex and every 32-edge twelve-set has at most two.
+\end{proposition}
+
+\begin{proof}
+Call an internal degree-four vertex low. Among 28-edge eleven-sets maximize $\sum_v 12^{10-\deg(v)}$, which compares multiplicities from degree four upward without carries. The ten-site bound gives minimum degree four. In a 32-edge twelve-set minimum degree is also four and the lows are independent, since deleting adjacent lows would leave 25 edges on ten sites. If the current eleven-site limit on lows is $b$, each low in a twelve-set with $l$ lows has at most $b+1-l$ neighbors of degree five. Deleting it would otherwise produce too many lows.
+
+\lead{Enumeration of cores}
+Apply \hyperref[sec:core-rule]{the enumeration rule} with degree sum 56 and minimum four. This gives 15,896 ordered cores before separating the low counts.
+
+\lead{Exterior profiles}
+Five exterior vertices add 24 edges. A contact count $d_i$ into the core is at most four. The exterior graph has at most eight edges by the common-neighborhood matching condition, since a complete five-set missing at most one edge fails it. At least one $d_i$ equals four. Full degrees $D_i$ are at least five, and each pair touches at least eleven edges by \eqref{eq:pair-caps}. Thus $d_i\ge2$. Indeed a single contact would require four exterior neighbors and full degree five. All four neighbors would have degree at least seven and hence at least three contacts. Two with four contacts cannot be adjacent by the thirteen-site cap. More directly, among the other four vertices at most four edges are possible since the exterior has at most eight. Their total exterior degrees are at most twelve, so degree at least seven forces four contacts at each, contradicting their adjacencies.
+
+For reproducibility, enumerate nondecreasing $d_i\in\{2,3,4\}$ and all graphs $B$ on the five labels with $24-\sum d_i$ edges. Keep the common-neighborhood matching rule, $D_i=d_i+\deg_B(i)\ge5$, $D_i+D_j-B_{ij}\ge11$, and
+\[
+  \sum_{i\in I}d_i+|E(B[I])|\le
+                       \begin{cases}8&|I|=2,\\13&|I|=3.\end{cases}
+\]
+Maximize the contact list followed by the adjacency masks over the $5!$ orders to remove duplicates. This gives fourteen profiles.
+
+\lead{Extension and rejection}
+For each exterior vertex try every contact mask of its size. With $b$ initial lows a four-contact mask must meet at least $b-2$ of them, since the new vertex is itself low in the resulting twelve-set. With two lows no such contact is required. On all fully induced prefixes check \eqref{eq:pair-caps} wherever applicable, the degree key on ties, the low restrictions and the closure and parity tests above. Checking a pair of contact masks in advance uses the induced graph on that core and the two exterior vertices. A scaffold with future exterior edges included but future contacts unspecified uses only persistent common-neighborhood and forced-completion obstructions.
+
+For a core vertex $v$, at most one full degree may be five in the whole graph, and every neighbor of a degree-five vertex must have degree at least seven. With $i$ exterior masks assigned start from a required degree six, raising it to seven for a known neighbor of a degree-five exterior vertex. For each assigned exterior pair $j,k$ also require
+\[
+ D_v\ge16-D_j-D_k+B_{jk}+\mathbf1_{vj\in H}+\mathbf1_{vk\in H}
+\]
+since deleting all three touches at least sixteen edges. Allow a saving of one from six for at most one eligible vertex, only when there is no exterior degree five, no known neighbor of degree at most six and the three-site bounds allow the saving. Compare the positive deficits with $5-i$ per vertex and in total with the remaining contacts. Check full degrees at the end.
+
+Order exterior twins of equal contact size by decreasing contact mask. Also keep a lexicographically maximal mask sequence under the core automorphisms by restricting at each step to the stabilizer of the preceding masks. Compute automorphisms by degree and neighbor-color refinement followed by explicit adjacency-preserving bijections. The lexicographic maximum under both actions satisfies both rules. For terminal isomorphism reduction use an explicit bijection again. Apply the full parity equations and the cell and completion tests to each class. No trial split on a two-choice five-set is needed in the table below.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}rrrr@{}}
+\toprule
+Lows & Local core IDs & Cores & Labels & Classes & Cell & Empty & Parity & Capacity\\
+\midrule
+3 & $1$--$25$      &25&0&0&0&0&0&0\\
+3 & $26$--$106$    &81&0&0&0&0&0&0\\
+3 & $107$--$1936$  &1830&28&20&9&6&1&4\\
+3 & $1937$--$5417$ &3481&115&67&33&23&2&9\\
+\midrule
+2 & $1$--$6111$    &6111&106&62&36&17&1&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four degree lists with three lows start respectively with $(8,6)$, $(7,7)$, $(7,6,6)$ and $(6,6,6,6)$, followed by fives and the three fours. These are exactly the nonempty rows after the local tests. The table gives the first rejection reason per class. Cell means a target has no admissible containing cell, empty means a five-set has no possible triple, parity means inconsistent equations, and capacity means incompatible mandatory completions. Hence all three-low lists are excluded under the hypotheses.
+
+For reproducibility the fourth row uses the same core automorphism rule on all 87 batches. The original batch records give 118 labelled graphs. In 16 batches the intermediate counts agree with an independent run omitting the core automorphism rule. The uniform run reduces the count from three to two at IDs $2377$--$2416$ and from four to two at IDs $2457$--$2496$. The other 85 label counts agree. Checking adjacency-preserving bijections in both directions gives exactly the same 67 classes. The corrected batch counts and labelled graphs are in \file{checks/pair-shards.txt}.
+
+Repeat with $b=2$, restarting local IDs. The lists with two lows start with $(8)$, $(7,6)$ or $(6,6,6)$, followed by fives and the two fours. Their counts are $15,1065,5031$. The last row exhausts all three lists. The first $4\,320$ cores give $92$ labelled graphs. The remaining $1\,791$ add $14$. The $155$ batches and the class representatives with their rejection records are in \file{checks/pair-two.txt} and \file{checks/pair-two-classes.txt}. No class survives, so each eleven-set in question has at most one low. In a $32$-edge twelve-set deleting a low leaves $28$ edges and preserves all the other lows by independence. Hence there were at most two.
+\end{proof}
+This completes the proof for case I. The calculation leaves open eleven-sets with zero or one low, the other two cases of equality and configurations with more than 68 exact pairs. The value of $H_{16}$ is still undecided.
+\sources{The \recent{c5-exact-pair-graph}{pair graph}, \recent{c5-completion-flips}{completion geometry}, \recent{c5-h55-linking-cap}{linking equations} and \recent{c5-h56-four-packing-star}{endpoint stars}. The finite records are the \recent{c5-h52-q36-e32-d3top-complete}{first two lists}, \recent{c5-h52-q36-e32-d3third-prefix79}{third list}, \recent{c5-h52-q36-e32-d3fourth-through-5417}{fourth list} and \recent{c5-h52-q36-e32-d2-through-4320}{archived two-low prefix}.}
+\fi

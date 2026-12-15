@@ -1,0 +1,60 @@
+\lead{When a pointwise constant becomes a power of $R$}
+Changing the error criterion changes even the growth law below the linear regime. Write $D=3/2$ in this argument. The symbol $a_m$ denotes the exponent for \emph{constant} cost in the pointwise table.
+
+\begin{theorem}[Strong nets under mean residual budgets]\label{thm:mean-powers}
+Take $m=10,11,12,13$ with $a_{10}=a_{11}=2$, $a_{12}=a_{13}=1$. For fixed $K,q>0$ and $p\ge a_m$, under the constraint $M_q\le K\gamma^p$ the supremum of $\tau$ over all finite samples, margins and systems has order
+\begin{equation}\label{eq:mean-growth}
+                     \Theta_{K,p,q}(R^{3/(3+2pq)}).
+\end{equation}
+The same law at $q=2$ holds with $s_{15-m}$ in place of $M_2$. At $p=a_m$ this gives exponent $3/11$ for $s_5,s_4$ and $3/7$ for $s_3,s_2$. The lower bounds already hold for bounded open balls.
+For $0<p<p_m$ the order is $\Theta(R\ln R)$, and for $p_m<p<a_m$ it is $\Theta(R)$ for all $q>0$, with $p_m$ as in \eqref{eq:moving-powers}. At $p=p_m<a_m$ the order is $\Theta(R)$ for every $q>0$ when $m=11,13$ by Theorem~\ref{thm:paired-projections}, and for $q>1$ when $m=10$ by Corollary~\ref{cor:numerical-rank}.
+\end{theorem}
+
+\begin{proof}
+\emph{Support of means.}
+Use absolute threshold $b>0$ on $n\ge b$ sites and let $k=\ceil b$, $r=n/b$. Reverse sign so hits have positive score. In each relevant direction the mean of the top $k$ labels maximizes support among the means of all $k$-subsets. Suppose $H$ candidate subsets suffice to approximate this support from below to additive error $\gamma/2$. A heavy test contains at least $3k/4$ members of some candidate. Indeed every replacement of an omitted top label by an outside label loses at least $2\gamma$ and every other replacement loses a nonnegative amount. The total loss is at most $k\gamma/2$. Thus the cost is
+\begin{equation}\label{eq:shifted-log}
+                        O(\min\{H,r\ln(2+H/r)\}).
+\end{equation}
+Take a constant-size half-threshold VC net on each candidate for the first alternative. For the second use $O(\ln(2+H/r))$ independent blocks of $\ceil{Cr}$ uniform draws. For each candidate a block supplies a half-threshold net there with probability at least $1/2$ for large fixed $C$. Indeed the conditional draws there are uniform and independent, their expected count is at least $C$, and the binomial tail and random VC net bound~\cite{HW87} apply. Repair the expected $O(r)$ failed candidates separately. Project all choices back to the original labels.
+
+\emph{Packing in four coordinates.}
+For bounded points with fourth coordinate $O(d)$, $0<d\le1$, and bounded directions, additive support error $\eta$, $0<\eta\le1$, requires at most
+\[
+                       O(\eta^{-3/2}(\sqrt d+\sqrt\eta))
+\]
+support representatives if the directions still have norm bounded below after multiplying their fourth component by $\sqrt d$. For $d=1$ normalize nonzero directions first, reducing the error by a fixed factor. To prove the bound, divide the last point coordinate by $\sqrt d$ and normalize the transformed directions to unit length. Mark $z+v$ for a maximizing point $z$ and direction $v$. Since
+\[
+ \|(z+v)-(z'+v')\|^2=\|z-z'\|^2+\|v-v'\|^2
+       +2\bigl(v\cdot(z-z')+v'\cdot(z'-z)\bigr),
+\]
+with both support losses nonnegative, a $c\sqrt\eta$ cover by marks suffices. Within each of the eight classes given by the largest absolute normal component and its sign, dropping that coordinate is bi-Lipschitz on marks. Indeed the two supporting inequalities bound the omitted difference on opposite sides by a constant times the projected distance. The projected three-box has one side $O(\sqrt d)$ unless the fourth coordinate is dropped, in which case $d$ is bounded below. A grid count proves the estimate. In particular arbitrary spherical samples admit \eqref{eq:shifted-log} with $H=O(\gamma^{-D})$.
+
+\ifproofdetails
+\input{chapters/11-support}
+\else
+For labels within $\rho$ of one line, $\gamma\le\rho\le1$, the same payment holds with $H=O((\rho/\gamma)^D)$. Here is the key point of the \derivation{11-support}{near-line argument}. Rotate the line to $(t,0,0,d_0)$ and split by the sign of $t$. After subtracting the tangent of $\sqrt{1-t^2}$ in the case $d_0>1/2$, the last mean coordinate $E$ satisfies $|E-E_*|\lesssim\sqrt\rho(T_*-T)+\rho^2$ by matching the selected keys to the top $k$ in order. Here the star refers to their mean. For longitudinal slopes of order $\Lambda\sqrt\rho$, $\Lambda\ge1$, winners have $T_*-T=O(\sqrt\rho/\Lambda)$. The packing estimate on this window saves $\sqrt\Lambda$ up to $\Lambda\asymp\rho/\gamma$. Beyond that point all winners have nearly equal $E$. Order them by decreasing $T$ and insert a transverse projection only if its distance from the preceding convex hull exceeds $c\gamma/\rho$ after rescaling. The convex hull plus a unit disk then gains area $\Omega((\gamma/\rho)^{3/2})$ per insertion. This pays the entire remaining slope range at once.
+\fi
+
+\emph{Balancing scales.}
+At every $\rho\ge\gamma$ sites with $\delta_i\le\rho^a$, $a=a_m$, lie within $O(\rho)$ of boundedly many lines by Lemma~\ref{lem:four-tubes} or the affine row argument in Theorem~\ref{thm:residual-staircase}. For large $\rho$ use bounded diameter. Set
+\[
+ B=\max\{1,(R M_q^q/\gamma^{aq})^{1/(D+aq)}\},
+                   \qquad \rho_j=2^j\gamma B.
+\]
+Pay the first group $\delta_i\le\rho_0^a$ at half threshold by the $H$ alternative at cost $O(B^D)$. Split the other half among successive layers in proportions $2^{-aq(j-1)/2}$ for $j\ge1$. The resulting inverse fractions are at most
+\[
+      C_q R M_q^q(\gamma B)^{-aq}2^{-aq(j-1)/2}
+                    \le C_q B^D2^{-aq(j-1)/2}.
+\]
+With $H_j\lesssim2^{Dj}B^D$, monotonicity of $r\ln(2+H/r)$ in $r$ bounds the cost by $O_q(B^D(1+j)2^{-aq(j-1)/2})$ per layer. Consequently
+\begin{equation}\label{eq:mean-balance}
+  \tau\lesssim_q\min\{N,\gamma^{-D},
+                  1+(R M_q^q/\gamma^{aq})^{D/(D+aq)}\}.
+\end{equation}
+Under the stated budget use $\gamma^{-D}$ above $\gamma=R^{-1/(D+pq)}$ and the last term below it. The latter is nondecreasing in $\gamma$ after substitution since $p\ge a$. For $p_m<p<a$ split at $\delta_i=\gamma^{p_m}$ instead. The lower group has linear cost and the upper fraction is $O(\gamma^{q(p-p_m)})$. Its cost by \eqref{eq:shifted-log} is $O(R\gamma^{q(p-p_m)}\ln(2+\gamma^{-D}))=O(R)$. The pointwise examples give the claimed lower bounds below $a$.
+
+\emph{Sparse isolated caps.}
+Take $\gamma=R^{-1/(D+pq)}$, $N=\floor R$ and any $m$ orthonormal restrictions vanishing at an anchor on $S^3$. Away from it take $J=\floor{c\gamma^{-D}}$ points separated by $3\sqrt\gamma$ in chord distance, using a three-coordinate grid completed on a fixed hemisphere. Pad by the anchor. If $C$ bounds the joint norm of the restrictions, $M_q^q\le C^q J/N\le2c C^q\gamma^{pq}$. At $q=2$ the operator norm on their span gives $s_{15-m}\le C\sqrt{J/N}$. Choose $c$ sufficiently small. Each grid site $u$ is isolated at margin $\gamma$ by $u\cdot x-(1-\gamma)>0$. The caps miss the anchor even on their closures, giving bounded open balls from that pole. Since $N/R\le1$ all $J$ must be selected. Equal replication permits arbitrarily large absolute thresholds. The upper spectral claim follows from $M_2\le\sqrt m\,s_{15-m}$ on the final right singular vectors.
+\end{proof}
+\sources{The \pencilsrc{mean-powers}{support estimate and mean residual powers}.}

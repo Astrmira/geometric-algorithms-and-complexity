@@ -2,7 +2,7 @@
 
 [查看当前问题、已知边界与下一步](132_research_frontiers.md) · [旧编号与当前去向](132_research_frontiers.md#crosswalk)
 
-截至 2026-12-13，下面按主要用途收录 450 篇编号笔记，每篇只在表中列一次。129–131 收录可变轴比的两条紧阶及其复核，132 汇总问题，133–135 收录后续推导，136 是精确算法研究计划。这里按实际文件列出，不按字母后缀推算。表中收录证明、实验、探索和已经放弃的路线，编号出现不表示其早期猜想现在仍成立。
+截至 2026-12-15，下面按主要用途收录 451 篇编号笔记，每篇只在表中列一次。129–131 收录可变轴比的两条紧阶及其复核，132 汇总问题，133–135 收录后续推导，136 是精确算法研究计划，137 给出有平局时平面无向严格导航的归约。这里按实际文件列出，不按字母后缀推算。表中收录证明、实验、探索和已经放弃的路线，编号出现不表示其早期猜想现在仍成立。
 
 - [A1](132_research_frontiers.md#a1) 的直接问题出自量化稳定性论文第 11 节，67、68 是可以尝试借用的几何结果。
 - [B4](132_research_frontiers.md#b4) 将 B2 的最坏情形与 B3 的生成分布放在一起比较。尚未有保难度归约，关联材料分列在两组。
@@ -14,7 +14,7 @@
 | 方向 | 查什么 | 笔记编号 |
 |---|---|---|
 | [A1](132_research_frontiers.md#a1) | 单尺度熵、归一化间距比与几何量的候选解释 | [67](67_entropy_ball_nets.md) [68](68_spread_ball_nets.md) |
-| [A2](132_research_frontiers.md#a2) | 平面无向装置、双曲有向判定与低维逼近 | [10](10_2d_undirected_np_hardness.md) [15](15_route1_low_dim_dichotomy.md) |
+| [A2](132_research_frontiers.md#a2) | 平面无向装置、双曲有向判定与低维逼近 | [10](10_2d_undirected_np_hardness.md) [15](15_route1_low_dim_dichotomy.md) [137](137_planar_undirected_half_charges.md) |
 | [A3](132_research_frontiers.md#a3) | 匹配算法、近似保证与条件时间下界 | [13](13_path_a_algorithms_and_eth.md) |
 | [A4](132_research_frontiers.md#a4) | 从二维精确值到三维和双曲构造 | [05](05_low_dim_gap_limits.md) [07](07_2d_exact_gap_theorem.md) [08](08_3d_4d_gap_phase_transition.md) [09](09_hyperbolic_blowup_and_3d_33_14.md) [14](14_path_c_h4_and_3d_balls.md) |
 | [A4](132_research_frontiers.md#a4) | 欧氏三维下界、贪心、端点分配和点对深度 | [42](42_euclidean_three_dimensional_gap.md) [47](47_egsw28_all_m_certificate.md) [58](58_egsw28_orientation_limit.md) [61](61_plane_depth_sweep.md) |

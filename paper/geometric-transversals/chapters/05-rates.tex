@@ -1,0 +1,183 @@
+\ifproofdetails
+\lead{How the constants grow at the critical curvature}\label{sec:critical-rates}
+Return to intervals of length at most one and fix $0<\lambda<3$. Write $m=m_\lambda$. Impose
+\[
+ |g'|\le\lambda,\qquad |g''|\le m-\gamma,\qquad
+ \operatorname{Lip}(g'')\le L,\qquad 0\le\gamma\le m,\quad 0\le L\le\infty .
+\]
+For $L=\infty$ require $C^{1,1}$ with the second derivative bound almost everywhere. For finite $L$ use $C^{2,1}$. As in Theorem~\ref{thm:joint} allow caps $S,T$ on the number of ratios and axis-parallel center lines respectively, either possibly infinite. Put
+\[
+ B_* =1+\min\{1/\gamma,L\},\qquad V=\min\{B_*,R,S,T\},\qquad 1/0=\infty .
+\]
+
+\begin{theorem}\label{thm:critical-rates}
+For $R\ge2$ the worst primal and dual costs over the class are
+\begin{equation}\label{eq:critical-rates}
+ P\asymp_\lambda R(1+\alpha(X)),\qquad
+ D\asymp_\lambda R\ln(2+\alpha(X)),\qquad X=V .
+\end{equation}
+For finite $B_*$ one law suffices simultaneously for all $R,S,T$. The lower bounds already hold for real analytic graphs on $[0,b_0]$, $b_0=\min\{1/2,\lambda/(2m)\}$, satisfying an implicit equation of total degree four.
+\end{theorem}
+
+The following gives a finer dependence on the two coordinate degrees. The polynomial coordinates here describe the logarithmic parameters $(s,g)$.
+
+\begin{theorem}\label{thm:parametric-rates}
+Suppose $(s,g(s))=(P_0(u),Q_0(u))$ with polynomial coordinate degrees at most $a,b\ge1$. Normalize $u$ to $[0,1]$ with $P_0$ strictly increasing and put $d=\max\{a,b\}$. For $2\le K\le\infty$ one may require
+\[
+             \min\{P_0'(0),P_0'(1)\}\ge (P_0(1)-P_0(0))/K .
+\]
+The orders in \eqref{eq:critical-rates} hold with
+\[
+ X=\begin{cases}
+ \min\{V,1+d\}&\min(a,b)=1,\\
+ 1 &\min(a,b)\ge2,\ d\le3,\\
+ \min\{V,d+K\}&\min(a,b)\ge2,\ d\ge4 .
+ \end{cases}
+\]
+The same holds on imposing $\max P_0'\le K\min P_0'$ throughout for finite $K$. Lower bounds again hold on $[0,b_0]$. Graphs on implicit conics have uniform linear bounds, even without the polynomial parametrization.
+\end{theorem}
+
+An infinite $K$ leaves both endpoint speeds free. In particular fixed degree of $g$ alone yields uniform linear bounds even on shrinking intervals. A polynomial pair of degrees $(2,4)$ or $(4,2)$ already gives the full dependence on $V$. Each fixed analytic law on a neighborhood of a compact interval still has finite $L$. The case of general implicit cubics is left open.
+
+\lead{Three visits at one end}
+Let $h=6-\tfrac23(g')^2-g''$. Suppose both weights in \eqref{eq:secant-balance} can always be taken at least $\eta>0$ on the normalized short charts. In the word of singleton winners on $n$ labels from \hyperref[sec:shape-count]{the local counting argument}, use the first and last visits as anchors. We claim that the compressed length is
+\begin{equation}\label{eq:rate-word}
+          O_\lambda(n\Phi(n)),\qquad
+ \Phi(n)=1+\alpha\big(\min\{n,1+\ln(1/\eta)\}\big).
+\end{equation}
+If there is no positive lower bound use $\Phi(n)=1+\alpha(n)$. Monotonicity of $U$ still excludes five alternations.
+
+Keep $\theta$ in \eqref{eq:terminal-slope} fixed independently of $\eta$. Decorate each letter by the consecutive pieces defined there, using $\eta$ in place of $\delta$. The middle bins, the nonpositive end color and the portion strictly before the cut all forbid $ABAB$ in a single color. In fact in the first bin $T_F\ge ce$ and if both values are positive then $\eta T_F\le Ce$, so $x_4$ is past the cut. For a common color at or beyond the cut the same argument gives, in order $E,F,E,F$,
+\begin{equation}\label{eq:visits}
+ d_F>a_0d_E,\qquad b_1\eta d_E\le x_2-l_F\le\theta d_E,
+ \qquad a_0=(1-\theta)/\theta,\quad b_1=c(1-\theta)/(4C).
+\end{equation}
+Here $a_0>1$. Suppose $h_0\ge2$ letters of this color appear in each of three ordered disjoint intervals. Order them by one chosen visit apiece in the first interval. For any $i<j$ follow those two visits with $i$ in the second interval and $j$ in the third. The chosen first-interval visit of the last letter is the same in its comparisons with the first and the penultimate letters. Therefore
+\[
+             b_1\eta\,a_0^{h_0-2}d_1\le b_1\eta\,d_{h_0-1}
+                     \le\theta d_1 .
+\]
+Spans here are positive. Reflect for the other end. The decorated word still excludes five alternations since two pieces of the same letter cannot interleave. Its three-interval cap is $O_\lambda(1+\ln(1/\eta))$ by summing over constantly many colors. Lemma~\ref{lem:capped-word} proves \eqref{eq:rate-word}.
+
+\lead{Cost of the singleton word}
+On one chart with relative reciprocal threshold $R_0$ the dual proof in \hyperref[sec:shape-count]{the local counting argument} now bounds the number of patterns at any fixed bounded depth by $O_\lambda(n\Phi(n))$, hereditarily. The shallow packing and repair argument of Section~\ref{sec:joint} therefore costs $O_\lambda(R_0(1+\ln\Phi(R_0)))$.
+
+For the primal, take the maximizing gap $G$ and layer \eqref{eq:joint-layer}, with $W\le R_0$. Trim $k/8$ rows from each end of each $C_i$ to obtain $D_i$. For $0<z<1$ a column $E$ and all $F$ with $|D_E\cap D_F|\ge zk$ can be hit at cost $O(1/z)$. This is the repair in Section~\ref{sec:joint} with one group, $B_i=C_i$, guard length $k/8$ and full-intersection cutoff $k/64$. The extensions on one side have at least $k/16$ rows, and the geometric sum starts at $zk$. Only exclusion of five private alternations is used for the extension step.
+
+Suppose $G>C'/z$ with a sufficiently large absolute $C'$. Select $M=\ceil{8W}$ columns successively, removing all hit by each repair, minimizing the sum of current degrees as in Section~\ref{sec:joint}. The remaining cost exceeds $GW/6$ throughout, so its fractional cost exceeds $W/6$. The square-sum calculation there gives $\sum_x d_x^2\le C_1 n$ on the copies. There are at least $6n$ trimmed incidences. Rows of degree above $2C_1$ consume at most $n/2$ of them. Thus $\Omega(n)$ rows of bounded degree have at least two trimmed incidences. Specify a trimmed pair there. An independent half-sample of the chosen columns leaves just that pair among all incidences on the row with probability bounded below. Each pair accounts for fewer than $zk$ such rows. Some sample therefore has $\Omega(W/z)$ distinct depth-two patterns. On one ordered witness per pattern another half-sample gives a transition for each adjacent pair with probability at least $1/16$. Equation~\eqref{eq:rate-word} bounds the expectation by $O_\lambda(W\Phi(R_0))$. Taking $z$ a sufficiently small $\lambda$-dependent constant divided by $\Phi(R_0)$ yields a contradiction. This proves cost $O_\lambda(R_0\Phi(R_0))$.
+
+Use the fixed squares and groups of \hyperref[sec:one-scale]{the shape law}. Their sizes are independent of $\eta$ because the graph estimates use normalized axis bounds, the slope bound and the sign of $h$. Divide the primal threshold by the bounded number of squares per group and the dual threshold by the bounded group overlap. The sum of $R_0$ is $O_\lambda(R)$ in both cases. Split boundary conventions before applying the estimates. Intersect with Theorem~\ref{thm:joint} after diagonal normalization, which bounds the ratio span by $e^2$.
+
+\lead{Weights from the two regularity bounds}
+For finite $B_*$ we may take $\eta=c_\lambda B_*^{-2}$ with $c_\lambda$ sufficiently small. On any interval $I$ of length $l\le1$ the middle half carries at least this order of the integral of $h$. Indeed $h\le12$ and $h\ge\gamma$ suffice when $1/\gamma$ is the smaller constraint. Otherwise, at a middle point where $h<m/2$, $g''>m/2$ and it stays at least $m/4$ on both sides for distance $\min\{l/4,m/(4(1+L))\}$. Thus $\lambda-|g'|\gtrsim_\lambda l/(1+L)$ there. On the middle half $h\gtrsim_\lambda l/(1+L)$ and $h\ge\min_I h$, whereas $\max_I h\le\min_I h+(L+4\lambda m/3)l$. This proves the integral claim. Both $A'$ and the factor in $-U'=6Uh/(9-g'^2)$ are comparable to one, so averaging proves the weight estimate. More generally if
+\begin{equation}\label{eq:polynomial-deficit}
+                   \operatorname*{ess\,sup}_I h\le D_0\,\operatorname{mean}_I h
+\end{equation}
+on every sufficiently short interval, discard fractions $1/(4D_0)$ at both ends to obtain $\eta\gtrsim_\lambda1/D_0$. With no drop take equal weights. This proves the upper bound of Theorem~\ref{thm:critical-rates}.
+
+\lead{Detecting low degree without assuming positive speed}
+A nonnegative polynomial of degree at most $d$ on any interval has maximum at most $C_d=32(1+d)^3$ times its mean. Indeed after rescaling to $[-1,1]$ the cosine expansion at $x=\cos\theta$ has coefficients bounded by twice the maximum by orthogonality, and $|\sin(j\theta)|\le j|\sin\theta|$. Summing gives a derivative bound of $4d^3$ times the maximum divided by the original length. Use a one-sided interval at a maximum. This proves \eqref{eq:polynomial-deficit} with a polynomial loss if $P_0$ is affine, since $h$ is then polynomial in $s$. If $Q_0$ is affine and nonconstant, write $s=p(g)$. On intervals of length at most $\lambda/(4m)$, either $|g'|\le3\lambda/4$ throughout and $h$ is bounded below, or $|g'|\ge\lambda/2$ throughout. In the latter case $1/\lambda\le|p'|\le2/\lambda$, and
+\[
+                h(p(y))p'(y)^3=6p'(y)^3-\tfrac23 p'(y)+p''(y)
+\]
+is polynomial of fixed sign. Taking absolute values and changing measure proves the same estimate. Constant $g$ is immediate.
+
+Now let both degrees be at most three. Rescale the preimage of $I=[s_0,s_0+l]$ affinely to $[0,1]$, preserving direction. Put
+\[
+ X_0=(P_0-s_0)/l,\quad Y_0=(Q_0-g(s_0)-g'(s_0)lX_0)/(ml^2),
+           \qquad e=\operatorname{mean}_I h/m .
+\]
+Integrating $0\le m-g''\le h$ twice in $s$ gives $\|2Y_0-X_0^2\|_\infty\le2e$. For $e\ge2^{-50}$ use $h\le12$. Otherwise write $X_0=A_1u+A_2u^2+A_3u^3$ and $E=2Y_0-X_0^2$. Interpolation on thirds gives $A_1=9X_0(1/3)-\tfrac92 X_0(2/3)+X_0(1)$, so $|A_1|\le20$. For the fourth and sixth coefficients of $E$, the two rows of interpolation weights at $j/6$, $1\le j\le6$, are
+\[
+ \begin{pmatrix}
+ -1674 &3699 &-4356 &2889 &-1026 &153\\
+ -1944/5 &972 &-1296 &972 &-1944/5 &324/5
+ \end{pmatrix}.
+\]
+Both polynomials vanish at zero. Substitution and $\|E\|_\infty\le2e$ give
+\[
+             |A_2^2+2A_1A_3|\le 2^{15}e,\qquad A_3^2\le 2^{14}e .
+\]
+Consequently $|A_3|\le2^{-18}$, $|A_2|\le1/64$, and $|X_0'-1|\le3|A_2|+4|A_3|<1/10$ since $X_0(1)=1$. We can now use the polynomial
+\[
+ h(P_0)(P_0')^3=6(P_0')^3-\tfrac23(Q_0')^2P_0'-(Q_0''P_0'-Q_0'P_0'')
+\]
+of degree at most six. Since $P_0'/l$ is comparable to one, its maximum-to-mean estimate gives \eqref{eq:polynomial-deficit} with constant loss.
+
+For an implicit conic, solve the equation in $g$. Apart from lines, $g$ is a quadratic, an affine function plus a constant over a linear function, or an affine function plus a signed square root of a quadratic, absorbing constant factors. A simple discriminant zero violates bounded slope, a double one reduces to lines, and a vanishing linear denominator on the graph forces reducibility. A $C^1$ graph cannot switch between distinct lines. Hence either $g''\le0$ or $g''=mD^{-3/2}$ with $D\ge1$ a polynomial of degree at most two, by direct differentiation. In the latter case put $Z=\max_I(D-1)$. A fixed fraction of $I$ has $D-1\ge Z/2$ by the derivative bound. Hence $\operatorname{mean}_I h\gtrsim m\min\{Z,1\}$ and $\sup_I(m-g'')\lesssim m\min\{Z,1\}$. This suffices for $Z\ge1$. Otherwise $g''\ge m/3$ and $q=\lambda-|g'|$ is at least $m|I|/12$ on the middle half, whereas $\max_I q\le\min_I q+m|I|$. Its supremum too is controlled by its mean. This proves \eqref{eq:polynomial-deficit}.
+
+\lead{Only the endpoint speeds are needed}
+For the remaining upper bound let $K<\infty$. Use the global normalization of Theorem~\ref{thm:parametric-rates} and set
+\[
+ D=P_0',\qquad H=mP_0-g'(P_0),\qquad N=mP_0P_0'-Q_0' .
+\]
+The continuous $H$ is nondecreasing, and $HD=N$ even at zeros of $D$. Write $A_*=36$. A polynomial of degree $n$ on a length-$r$ interval has value bounded in absolute value by $A_*^n$ times its supremum norm there whenever the evaluation point is within $6r$ of every point of the interval. Equally spaced interpolation gives $(12n)^n/n!\le(12e)^n$.
+
+For a parameter interval $J=[u,v]$ of length $l>0$, with middle half $J_0$, we claim
+\begin{equation}\label{eq:primitive-drop}
+              \Delta H(J_0)\ge\xi\Delta H(J),\qquad
+                 \xi=(2C_d K A_*^{3d})^{-1}.
+\end{equation}
+If the increase is positive normalize $H$ affinely to endpoints $0,1$, updating $N$ by the same combination of $N,D$. Write $c$ for its midpoint value, $\Delta$ for the normalized increase on $J_0$, and $D_*=\max_J D$. On $J_0$ we have $|N-cD|\le\Delta D_*$, hence on $[u-l,v+l]\cap[0,1]$ the bound is $A_*^{2d}\Delta D_*$. If $c\ge1/2$ and $u\ge l$, choose a maximizer $w$ of $D$ on $[u-l,u]$. Then $D(w)\ge A_*^{-d}D_*$ by extrapolation. For $u<l$ take $w=0$ and use $D(0)\ge D_* /(C_d K)$ from the global mean and endpoint condition. Since $H(w)\le0$, $|N-cD|(w)\ge D(w)/2$. For $c<1/2$ use the right interval or $w=1$ where $H(w)\ge1$. This proves \eqref{eq:primitive-drop}.
+
+Each outer quarter of $J$ has $D$-integral at least $\rho |I|$, $I=P_0(J)$, $\rho=(4C_d A_*^d)^{-1}$, by extrapolation and the polynomial mean bound. Remove a fraction $\rho$ from each end of $I$ to obtain $I_0\supset P_0(J_0)$. Undoing normalization gives $\int_{I_0} f\ge\xi\int_I f$ for $f=m-g''$. The same inequality up to $\lambda$-dependent constants holds for $h$. Indeed if $\max_I q\ge2m|I|$ then $\min_I q\ge\max_I q/2$. Otherwise $\int_I q\le2m|I|^2$. For $\int_I f\ge m|I|/8$ this is at most $16\int_I f$. In the remaining case integrate $g''=m-f$ to both ends to get $q\ge m|I|/8$ on the middle half. These cases cover the other summand of $h$. Thus $\eta\gtrsim_\lambda\rho\xi$ and $1+\ln(1/\eta)=O_\lambda(1+d+\ln K)$. Applying \eqref{eq:rate-word} and intersecting the bounds proves all upper estimates. Reflection of the parameter simply reverses the polynomial parametrization.
+
+\lead{Two quartics and a negative contact slope}
+Use the quantitative table \eqref{eq:critical-cubic} with the bounds $M$ in the proof of Theorem~\ref{thm:critical-bits}. First ignore degree and speed restrictions, or take the quartic regime with argument $X_0=\min\{V,K\}$, allowing infinite $K$. For finite $\min\{B_*-1,K\}$ take
+\[
+ i=\floor{\min\{B_*-1,K\}^{1/12}},\quad t=i^{-8},\quad
+ \delta=i^{-4},\quad \epsilon_0=i^{-2},\quad \mu=m-\gamma .
+\]
+Use large $i$ only, so $\gamma\le i^{-12}$ and $L\ge i^{12}$. For infinite budget choose $i$ after the finite table. For large $\alpha(X_0)$ the same fixed slack in Ackermann levels gives $M\le X_0$, $M^{100}\le i$, using $q=\alpha(X_0)-C-7$ or the largest power of two up to it for the dual. Indeed consecutive levels at argument three dominate exponentiation by two for sufficiently high indices. Let $l=q$ or $\log_2 q$ respectively and $N$ be the selectable count before restriction, so $8N\le M$.
+
+On $0\le v\le b_0$ put
+\[
+ Q(v)=\frac{\mu v^2}{2}+\delta t^2
+      \left(\sqrt{v/t+\epsilon_0}-\sqrt{\epsilon_0}-\frac{iv}{2t}\right).
+\]
+Use either of the two graphs, stopping at $s=b_0$,
+\begin{equation}\label{eq:quartic-laws}
+      (s,g)=(v,-\lambda v+Q(v)),\qquad
+      (s,g)=(p(v),-\lambda v),\quad p(v)=v+Q(v)/\lambda .
+\end{equation}
+We have $Q(0)=Q'(0)=0$ and
+\[
+       m/2\le Q''=\mu-\frac{\delta}{4(v/t+\epsilon_0)^{3/2}}\le\mu,
+               \qquad |Q'''|\le3i^9/8 .
+\]
+Thus the first graph meets the budgets. In the second $1\le p'\le3/2$, $g'=-\lambda/p'$, $g''=Q''/(p')^3$ and $|g'''|\le3i^9/8+3m^2/\lambda$. Analyticity follows from positive speed. The parameter $r=\sqrt{v/t+\epsilon_0}$ gives degrees $(2,4)$ and $(4,2)$. In each case $v,Q$ are linear combinations of $s,g$, so isolating the radical and squaring gives an implicit quartic. Since $1/i\le r\lesssim_\lambda i^4$, the speed ratio is $O_\lambda(i^5)\le K$ for large $i$.
+
+We verify the orientation explicitly. For $M^{-2}\le z\le1$ put $v=t(z-\epsilon_0)$, $F(z)=\sqrt z$. Let a star denote evaluation at $z=1$. Both graphs satisfy
+\[
+ s=O_\lambda(t),\quad s_v=1+O_\lambda(t),\quad s_{vv}=O_\lambda(1),
+ \qquad h=\delta(-F''(z)+O_\lambda(i^{-4})) .
+\]
+Indeed $g'=-\lambda+O_\lambda(t)$ and passage from $Q''$ to $Q''/(p')^3$ costs $O_\lambda(t)$. In the arc notation of \hyperref[sec:critical-law]{the critical curvature argument} use $w_0=-\sqrt{U(0)}$, $C_0=D_0 E_0>0$, $H=-J_s(0,w_0)>0$, and take the negative $w$ with
+\[
+                         w^2=U(s_*)-E_0\delta t/2 .
+\]
+Then $|w^2-U|=O_\lambda(\delta t M^3)$, $D_s$ stays bounded and $D,E$ differ from their initial values by $O_\lambda(t)$. Thus
+\[
+ \begin{aligned}
+ (G_v)_*&= C_0\delta t(1/2+O_\lambda(t)),\\
+ G_{vv}&=C_0\delta\big(F''(z)+O_\lambda(i^{-4}+tM^3)\big),&
+ J_v&=-H+O_\lambda(t) .
+ \end{aligned}
+\]
+The extra term $G_s s_{vv}$ costs $O_\lambda(\delta t M^3)$. Integrating gives $G-G_*=C_0\delta t^2(\sqrt z-1+O_\lambda(i^{-4}+tM^3))$ and $J-J_*=Ht(1-z+O_\lambda(t))$. The negative contact gives the required sign for the cubic term.
+
+Use $z_j=\beta_j^2$, $\ell=(C_0/H)\delta t$, $W=Ht\ell^3$ and slopes $w+Ht\ell^2 c_j$ with heights $Wd_j$ at zero. Map rows to $x=\ell X$, $y=wx+(G_*-Ht\ell)x^2+(J_*+Ht)x^3+WY$. In \eqref{eq:critical-sign} the error is now
+\[
+ O_\lambda\big((i^{-4}+tM^3)M^3+\ell M^3+\ell^2 M^4+\delta M^4\big)=o(1/M).
+\]
+The last three terms pay for changing slope in $G,J$ and the fourth-order remainder. Lower arcs stay below all sites and the absolute implicit residual is $\gtrsim_\lambda W/M$, by a uniform lower bound on the vertical derivative. After the restriction of Lemma~\ref{lem:half}, take $\floor{Rl/(8N)}$ vertically separated copies. This uses at most $M$ ratios and center abscissae. At threshold at most $l/8$ the missed query of size at least $l/4$ forces total cost $\Omega(Rl)$. For bounded effective arguments use $\ceil R-1$ disjoint translates on one line, on the same law if already chosen.
+
+\lead{Replacing the radical by an integrated polynomial}
+For the other construction take $X_0=\min\{V,1+d\}$ and $i=\floor{\min\{B_*-1,d-2\}^{1/128}}$ for large arguments. We still have $M^{100}\le i$ with the above slack. Replace $Q''$ on $[0,b_0]$ by its degree-$n$ Bernstein polynomial, $n=i^{128}$, and integrate twice with zero initial conditions to obtain $\widehat Q$. The expected value of $Q''(b_0Y/n)$ for $Y$ binomial of parameters $n,v/b_0$ stays in $[m/2,\mu]$. Its derivative is a convex combination of consecutive grid differences multiplied by $n/b_0$, so the third derivative bound is preserved. Binomial variance gives
+\[
+          \|\widehat Q-Q\|_\infty\le (3i^9/8)b_0^3/(4\sqrt n)=O_\lambda(i^{-55}).
+\]
+The first graph now has degrees $(1,d)$ or lower. The second has degrees at most $(d,1)$ and speed ratio at most $3/2$ in $v$. At fixed physical $s$ the inverse graph error is also bounded by $\|\widehat Q-Q\|_\infty$, since $\widehat p'\ge1$. Keep every $s_j$, center and site unchanged. The resulting implicit residual error is $O_\lambda(i^{-55})$, negligible against $W/M\asymp_\lambda i^{-44}/M$. Thus both polynomial constructions preserve all strict tests.
+
+In the quartic regime choose in advance the construction with the larger available budget, $1+d$ or $K$. The change to $d+K$ costs only an additive constant inside the inverse-Ackermann estimate. This completes both theorems. The \recent{c4-curvature-budget}{critical-rate and parametric controls} include both signs of contact, finite tests of the interpolation estimates, and an alternative analytic smoothing of degree eight.
+\fi

@@ -7,6 +7,9 @@ Following the coordinate reuse idea of \cite{KMP16}, take $h-1$ copies of the gr
 \]
 points for large $t$. The expression $F_R$ in Section~\ref{S15} uses shared constant and horizontal coefficients and two vertical coefficients per copy. More precisely the data have $2+2(h-1)=2h$ coordinates. The term $-9X_s^2$ is a query intercept. Thus these are halfspaces in dimension at most $d$. For balls in three dimensions use just one copy and the realization in Section~\ref{S11}.
 
+\heading{Undirected edge budgets}
+For Theorem~\ref{thm:2d-undirected-np}, the lists in \file{checks/planar-assembly.tex} are the ones printed in Section~\ref{sec:planar-certificates}. From the manuscript directory run \file{python -B checks/verify_planar_assembly.py} to reconstruct 462 rows and 2,192 columns in the four cores. The ordinary straight stretch is checked separately. For two complete drawings, run \file{python -B checks/verify_planar_drawings.py --full}. Both programs use the Python standard library and require Python 3.10 or later.
+
 \heading{Checking the evidence}
 The programs in \file{experiments/three_point_balls/} can be run independently. The C++ and Python routes to the upper bound use different search spaces.
 \begin{center}
@@ -25,10 +28,14 @@ In \file{experiments/}, use the following two scripts for the coordinate constru
 \file{verify_simultaneous_scales.py} checks the prefix construction.\\
 Notes 39, 41, 44, 45, 48, 52, 54, 57 and 60 contain full arguments and commands. Lean checks the 15-site lower bound in \file{ThreePointWitness} and both 66-site optima in \file{MomentExact}.
 
+The sixteen-site calculation and the seven-symbol affine table have separate inputs. From the book directory run \file{python checks/followup_sources.py} to verify the offline sources at revision \file{26239bc}. The flags \file{--holes} and \file{--graphs} of \file{verify_followup.py} check the order tests and the graph catalogues. The flags \file{--sharp-panel} and \file{--partitions} regenerate the seven-hole panel and the balanced partitions. For the four disjoint affine obstructions, \file{verify_stresses.py} compares the exact inverses with the integer tables in the Lean source when that directory is present. The graph programs \file{verify_pair_ceilings.py} and \file{verify_pair_extension.py} check the induced edge bounds. For the two low-degree counts use \file{verify_pair_shards.py} and \file{verify_pair_two.py}. Their default checks read finite records. Add \file{--enumerate --terminal} to regenerate the records and recompute every terminal rejection. The \href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/main/docs/proof-sources.md}{replay instructions} give dependencies, parameters and the scope of each test. No graph rejection is a claim of geometric realizability for a surviving graph.
+
+For Chapter~\ref{ch:precision}, \file{python checks/verify_darboux.py} verifies the separate archive at \file{df63b3b}. It checks the combined digest of 110 files, 82 entries in 27 upstream manifests and a separate digest for the local converse on ruled surfaces. Add \file{--replay} for the 27 exact computations, or \file{--compare} to compare with the pinned Git objects in a source checkout containing them. The computations test formulas, sign tables and finite instances. Theorems~\ref{thm:uniform-pencils}--\ref{thm:mean-powers} also require arguments for arbitrarily small margins and unbounded sample size.
+
 \section{Scope and reproducibility}\label{G38}
 
 \heading{What the sharp example settles}
-The seven-point construction makes the distance-ordered algorithm attain the factor six. Its integer and fractional optima coincide. Their worst possible ratio in dimension three lies between $33/14$ and $4.90$ by Section~\ref{sec:record}. The small-value theorem rules out a gap greater than three for integer optima of size at most four.
+The seven-point construction makes the distance-ordered algorithm attain the factor six. Its integer and fractional optima coincide. Their worst possible ratio in dimension three lies between $33/14$ and $4.88$ by Section~\ref{sec:record}. The small-value theorem rules out a gap greater than three for integer optima of size at most four.
 
 \heading{Reproducing the calculations}
 The checks are in the repository's \file{experiments/} directory.

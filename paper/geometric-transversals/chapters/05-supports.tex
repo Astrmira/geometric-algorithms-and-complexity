@@ -1,0 +1,116 @@
+\begin{corollary}\label{cor:support-count}
+For at most $L$ convex boundaries and ratios in $[1/c,c]$, $c>1$, the worst dual cost with absolute constants is
+\[
+             \Theta\left(R\left[\ln(2+\alpha(R))+
+                   \ln\min\{L,c,R\}\right]\right).
+\]
+For at most $L$ horizontal lines and unrestricted ratios both worst costs are $\Theta(R[1+\ln\min\{L,R\}])$. The same holds for vertical lines.
+\end{corollary}
+\ifproofdetails
+\begin{proof}
+Sum the shallow counts over supports. This multiplies the representative bound by $L$ and adds $O(1+\ln L)$ rounds. For lines there are $O(Lm)$ types even without a depth cap by the interval endpoints. Use also Theorem~\ref{thm:joint} and the VC upper bound.
+
+For the primal line estimate work on a layer of traces of sizes $[k,2k)$ on $n$ distinct points. Partition possible horizontal centers into $O(n/k)$ consecutive cells. Put each abscissa of multiplicity above $k$ in its own cell. In the gaps group consecutive abscissas greedily with mass at most $k$ and extend to the full line. Adjacent groups in a gap have total mass above $k$, and the number of gaps is $O(n/k)$. A trace centered in one cell can use only its at most $\max(k,L)$ sites and the nearest $2k$ on either side on each line. Indeed every horizontal section is symmetric about the same horizontal coordinate and reaching farther would exceed the layer cap. This gives a fixed ground set of at most $5kL$ sites per cell.
+
+A maximal packing at intersection below $k/4$ has at most $O(L^{2v})$ representatives in each cell for a fixed VC bound $v$. If there are $p\ge2$, their symmetric differences have at least $k$ elements. A union bound shows $O(L\ln p)$ independent draws distinguish them with positive probability. Sauer's lemma gives $p\le C(L\ln p)^v$, which implies the stated estimate. The usual rounds and local repairs cost $O((n/k)(1+\ln L))$. Sum over doubled thresholds and take the smaller VC estimate.
+
+For the dual lower bound use the dual grid of Section~\ref{sec:joint} with largest power $Q=2^d\le\min(L,c^{1/3}/2,R)$. Its $Q$ rows of cells and ratios in $[Q^{-3},Q^3]$ suffice. Replicate by horizontal translation to preserve the rows. For finite witnesses each row can lie on a long side of a separate rectangle. Combine this bound with Theorem~\ref{thm:convex-carriers} on one boundary. With unrestricted ratios take $Q\le\min(L,R)$. In the primal grid the label ordinate depends only on level and vertical block, so fewer than $2Q$ rows suffice. Take $Q\le\min(L/2,R)$ and again replicate horizontally. When the available power is too small use separated singleton tests on one line.
+\end{proof}
+
+\lead{When an axis direction has finite contact}
+The upper bounds of Theorem~\ref{thm:convex-carriers} hold with arc-dependent constants on any fixed compact regular smooth parametrized arc $\gamma=(x,y)$ such that at every parameter each coordinate has a nonzero derivative of some positive order. No convexity is required.
+
+To prove this, normalize the coefficients of $Az^2+Bu^2+Cz+Du+E$ to unit length, allowing $A,B\ge0$. In the compact product of coefficient space and the parameter interval, if some derivative of the restriction, including order zero, is nonzero, use a product neighborhood with that derivative nonzero. Rolle's theorem bounds the number of zeros locally. Otherwise the spatial gradient cannot vanish. Indeed at a zero critical point the polynomial would be a sum of the two centered squares with nonnegative coefficients. The first nonvanishing coordinate terms give a nonzero leading square or sum of squares. At least one coefficient is positive by normalization.
+
+After exchanging axes and reflecting, arrange positive $u$ derivative on a small rectangle and in a coefficient neighborhood, with negative value on the bottom edge and positive on the top. This follows by fixing vertical extent first and then the horizontal extent. Restrict the parameter interval to lie inside. Actual ellipses there are upper-graph tests $u<f_i(z)$ and share an interior point on the bottom edge. For primal nets order the sites by $z$ and in each copy layer take the more populous half of each trace on either side of its center. These are interval restrictions giving two groups, with at least $k/2$ marks before trimming. The quadrant argument excludes five exclusive alternating marks on each side. Opposite strict comparisons cannot tie in $z$. Thus the group count and endpoint repairs of Sections~\ref{sec:guards}--\ref{sec:ends} apply. For dual nets use the common-interior bound. On the finite-zero neighborhoods use the interval argument below.
+
+Take a finite product subcover of size $J$. Choose one parameter per point. For a primal heavy test some chart containing its coefficients accounts for at least $n/(JR)$ hits. For a deep dual point some chart containing its parameter accounts for at least $n/(JR)$ labels. Use threshold $1/(JR)$ relative to the relevant chart input in each case, then take the union. This proves the assertion. A fixed compact $C^2$ arc of nonzero curvature also satisfies the bounds directly by splitting into finitely many convex or concave graph pieces.
+
+\phantomsection\lead{Two arcs with the same infinite jet}\label{sec:matched-arcs}
+Let $M_0=1$ and $\mu_j=M_j/M_{j-1}\ge1$ be nondecreasing and tend to infinity. On compact subsets of an open parameter interval containing the arc require $|f^{(j)}|\le C h^j M_j$. In the Roumieu convention some $h>0$ suffices. In the Beurling convention this holds for every $h>0$ with an appropriate $C$. There is no additional factorial. Both classes are closed under products by $M_iM_{j-i}\le M_j$ and Leibniz's rule.
+
+\begin{theorem}\label{thm:matched-arcs}
+In either convention the following are equivalent.
+\begin{enumerate}
+\item The series $\sum_{j\ge1}1/\mu_j$ diverges.
+\item Every compact parametrized arc in the class admits linear primal nets for all axis-parallel ellipses, with an arc-dependent constant.
+\item The same assertion holds for dual nets.
+\end{enumerate}
+If the series converges there are two fixed strictly curved concave decreasing graphs in both classes, analytic off one endpoint and with identical derivatives of every order there. Each meets every nonzero algebraic plane curve only finitely often. One meets every ellipse boundary at most five times and has linear nets. Every initial subarc of positive length of the other attains both orders of Theorem~\ref{thm:convex-carriers}, with ellipses arbitrarily close to one circle and ratios approaching one from either specified side.
+\end{theorem}
+
+\lead{A uniform bound on zeros}
+If the series diverges, the Denjoy--Carleman theorem~\cite[Theorem 3.6]{RainerUET} implies that every linear combination of the restrictions of $1,x,y,x^2,y^2$ on the connected parameter interval is either identically zero or nowhere flat. Normalize coefficients in a complement of the kernel. As in the analytic case, compactness of the coefficient sphere times the parameter interval gives finitely many product neighborhoods, each with a fixed derivative nonzero. Summing the corresponding orders gives a uniform bound $D$ on zeros by Rolle's theorem.
+
+Choose parameter preimages on the finite table and make all memberships strict. Every trace is a union of at most $D+1$ intervals. Identically zero restrictions give only the trivial cases. In the primal setting choose every $\ceil{n/(R(D+1))}$th site. A missed interval has fewer than $n/(R(D+1))$ sites. In the dual setting split each column into its disjoint interval pieces. Sweep the leftmost uncovered heavy position, choosing the interval through it reaching farthest right and charging every interval through it. No charged interval can recur. Project to the original ellipses. Both costs are at most $(D+1)R$.
+
+\lead{A flat function analytic on the positive axis}
+Suppose the series converges. Choose a nonquasianalytic weight $N$ with $(N_j/M_j)^{1/j}\to0$ by~\cite[Remark 3.8]{RainerUET}. A Roumieu bound for $N$ implies a Beurling bound for $M$. With $\nu_j=N_j/N_{j-1}$, summability of $1/\nu_j$ on the block from $\ceil{j/2}$ to $j$ gives $\nu_j/j\to\infty$, so analytic functions belong to the Roumieu class for $N$.
+
+Let $S$ be the sum of independent exponential variables of rates $\nu_j$. It is finite almost surely by summability of its mean. Define
+\[
+           H(t)=\Pr(S\le t),\qquad G(t)=\int_0^t H(u)\,du .
+\]
+Both vanish for $t\le0$ and are positive for $t>0$, since the tail can be less than $t/2$ with positive probability independently of the finite head. The exponential density $g_\nu$ has distributional derivative $\nu(\delta_0-g_\nu)$. Differentiate the first $j$ factors of the convolution for $H$ once each. The tail distribution function is continuous, so the derivatives are continuous and $\|H^{(j)}\|_\infty\le2^jN_j$. This proves smoothness, flatness at zero and the required local bounds on $G$.
+
+For analyticity the Laplace transform is $P(z)=\prod_j(1+z/\nu_j)^{-1}$, locally uniformly convergent off the negative real poles. Its restriction $P(iu)$ decays faster than any inverse power by retaining a finite head. Invert the density along the imaginary axis and move the two half-lines to $z=-|u|+iu$. Indeed for $|u|=U>0$, $-U\le x\le0$,
+\[
+      |P(x+iu)|\le |P(iu)|\exp(|x|b(U)),\qquad
+      b(U)=\sum_j\min(1/U,2/\nu_j)\longrightarrow0.
+\]
+Integrate the logarithmic modulus derivative, using $|\nu_j+x+iu|\ge U$ and $|\nu_j+x+iu|\ge\nu_j/2$ by splitting at $\nu_j=2U$. Dominated convergence gives the limit. The closing integrals vanish for real $t>0$ since eventually $b(U)<t/2$ and the wedges have no poles. On the tilted rays the integrals of $e^{tz}P(z)$ converge locally uniformly for $\operatorname{Re}t>|\operatorname{Im}t|$. Thus the density and its two primitives $H,G$ are analytic on the positive axis.
+
+Each fixed derivative $G^{(j)}$ is strictly positive sufficiently near zero on the right. For $j\ge2$ use the first $j$ exponential densities. Their convolution has leading term $(\prod_{i\le j}\nu_i)t^{j-1}/(j-1)!$ on the right, by integration on the scaled simplex. Its zero extension is $C^{j-2}$ with positive derivative of order $j-2$ just to the right. Convolution with the remaining law, having mass in every $(0,t)$, proves the claim.
+
+For $0<t<1/2$ put
+\[
+           F(t)=G(t)\sin^2((\ln t)^2)+G(t/4)^2 ,
+           \qquad F(t)=0\ \text{for }t\le0.
+\]
+For $b(t)=\sin^2((\ln t)^2)$ the principal logarithm on $|z-t|\le t/8$ has $|\arg z|\le1/7$ and $|\ln|z||\le|\ln t|+1$. Hence $|b(z)|\le C/t$ and Cauchy's estimate gives $|b^{(i)}(t)|\le C i! 8^i t^{-i-1}$. Flatness and Taylor's formula give
+\[
+          |G^{(j-i)}(t)|\le t^{i+1}2^j N_j/(i+1)!\qquad(0\le i\le j).
+\]
+Leibniz's rule bounds $|(Gb)^{(j)}|\le C18^jN_j$. One further Taylor order at each fixed $j$ gives convergence to zero. Thus $F$ also belongs to the required classes and is smooth across zero.
+
+\lead{Realizing each finite table on a fixed arc}
+Use $X,Y$ from Section~\ref{sec:patch}. Our two arcs are $(X(s),Y(s)+F(s))$ and $(X(s),Y(s)+G(s))$ for $0\le s\le s_0$. At zero both have velocity $(2,-2)$ and acceleration $(-4,-4)$. For small fixed $s_0$ both are strictly curved decreasing concave graphs in the positive quadrant, strictly exterior to $x^2+y^2=2$ off zero.
+
+Given a finite cubic comparison table $y_i<c_j(x_i)$, make signs strict, separate the abscissas and move them into $(1,2)$ by an affine change. Add a common cubic $Lx^3+B$ to all columns and to the row heights at their own abscissas. Choose $L$ to force either prescribed strict sign of all cubic coefficients and $B$ to ensure $y_i\ge1$. Take disjoint closed intervals $I_i$ of positive length about the new $x_i$ on which all comparisons with the corresponding fixed $y_i$ persist. The expansion in Section~\ref{sec:patch} is uniform on these intervals. For small $t>0$ use its perturbation parameter $u=G(t)^2/t^3\to0$ for all columns.
+
+On $tI_i$ with $I_i=[a,b]$, the phase $(\ln s)^2$ spans length $\ln(b/a)(-2\ln t-\ln(ab))\to\infty$. Thus the sine square attains both zero and one. At the former $F(s)=G(s/4)^2\le G(t/2)^2\le G(t)^2/4$ by convexity of $G$. At the latter $F(s)\ge G(t)$. Hence some $s_i\in tI_i$ satisfies $F(s_i)=G(t)^2 y_i=ut^3y_i$. The chosen points on the first arc realize the desired table, with ratios $(1+u c_3/4)^{-1/2}$ approaching one from the specified side. This applies to both orientations of Chapter~\ref{ch:cubic}. It gives lower witnesses on every positive initial subarc.
+
+For either graph write a nonzero polynomial as $(x^2+y^2-2)^k Q$ with $Q$ not divisible by the circle polynomial. The rational function $Q(X(s),Y(s))$ is nonzero, as seen by division in $y$ and evaluating at both signs on the circle. Its first nonzero Taylor term at zero is unchanged by the flat perturbation. The circle factor is positive off zero, so no zeros accumulate at zero from the right. Analyticity away from zero, including past $s_0$, proves finiteness. In particular the only possible flat normalized conic at zero is proportional to the circle equation. For ratios bounded away from one, even if they tend to zero or infinity, the compact coefficient argument therefore gives a uniform intersection bound.
+
+\lead{The arc with at most five intersections}
+For $w=Y+G$ use the following basis of the conic restrictions:
+\[
+       1,\quad X-w,\quad 2-X-w,\quad X-w-X^2+1,\quad
+       D=X^2+w^2-2 .
+\]
+The first four start with $1,4s,4s^2,8s^3$, so all their initial Wronskians are nonzero at zero. By positivity through derivative order five and flatness, $0<G^{(j)}(s)\le sG^{(j+1)}(s)$ for $j<4$ sufficiently near zero on the right. For $D=2YG+G^2$ this gives $D^{(j)}=o(G^{(4)})$ for $j<4$ and $D^{(4)}=(2+o(1))G^{(4)}$. Expansion along the last column makes the fifth Wronskian nonzero on a sufficiently short $(0,s_0]$. Shorten both arcs accordingly.
+
+A list with all initial Wronskians nonvanishing has at most its length minus one distinct zeros in a nonzero combination. Divide by its first function $f_1$ and differentiate. The shortened list $(f_j/f_1)'$ has initial Wronskian of order $k$ equal to the old one of order $k+1$ divided by $f_1^{k+1}$. Induct by Rolle's theorem, handling multiples of $f_1$ separately. Thus the second arc has at most four intersections away from zero and at most five in total. The interval argument gives linear nets, proving Theorem~\ref{thm:matched-arcs}. Taking $\mu_j=j(1+\ln j)^2$ produces one pair lying in every Gevrey class of order greater than one by comparison of successive quotients.
+
+\begin{corollary}\label{cor:axis-flat}
+In every nonquasianalytic class above there is a fixed regular graph, analytic off zero and with a horizontal tangent of infinite contact only there, whose primal and dual worst costs on every positive initial subarc equal the respective unrestricted planar suprema at each $R\ge2$.
+\end{corollary}
+\begin{proof}
+Use $(s,F(s))$. Every nonzero polynomial has finitely many zeros there by factoring out the largest power of $y$ and using flatness and analyticity as above. In any finite planar ellipse table make signs strict, perturb to distinct abscissas, then use positive affine coordinate changes putting $1<x_i<2$, $y_i\ge1$. Take disjoint intervals $I_i$ preserving the signs. The same phase argument gives $s_i\in tI_i$ with $F(s_i)=G(t)^2 y_i$. Map all ellipses by $(x,y)\mapsto(tx,G(t)^2y)$. This realizes every prescribed finite table on the graph. Use one witness per primal trace or dual pattern. Additional tests cannot lower the cost and restriction cannot raise the unrestricted supremum. Both orders are therefore $\Theta(R\ln R)$. The axis stretch here is unrestricted.
+\end{proof}
+\sources{The \recent{c4-convex-ellipse-carriers}{convex boundary and regularity argument} and its \recent{c4-convex-ellipse-carriers/supports.md}{support extensions}.}
+\else
+For the primal line bound divide the possible center abscissas into $O(n/k)$ consecutive cells carrying at most $k$ sites each, isolating heavier coordinates. In a layer of sizes $[k,2k)$ a trace can reach only the cell and the nearest $2k$ sites on either side on each line, by symmetry. The resulting $O(kL)$ sites give a packing of size $L^{O(1)}$ per cell at separation $k$ by VC sampling. The repair costs $O((n/k)(1+\ln L))$. For the dual upper bound on several convex boundaries sum the shallow counts before the logarithmic repair. Intersect with the span and VC bounds. The grid lower bounds in the preceding section reuse their coordinate lines under translation along the lines. A line segment of a finite sample can be included in a flat edge of a convex body.
+
+\phantomsection\lead{How regularity changes the answer}\label{sec:matched-arcs}
+The interval argument above works in the dual as well. Sweep the leftmost uncovered deep position, selecting the interval through it reaching farthest right. Every incident interval can be charged only once.
+
+The exact class criterion uses increasing quotients $\mu_i=M_i/M_{i-1}\ge1$ tending to infinity, $M_0=1$. Bound derivatives of order $i$ by $Ch^iM_i$ locally on a neighborhood of the arc, either for some $h>0$ or for every $h>0$ with $C$ depending on $h$. In either convention all compact arcs in the class have linear nets in either orientation exactly when $\sum_i1/\mu_i=\infty$. In this case Denjoy--Carleman~\cite{RainerUET} gives the same finite-cover argument.
+
+When the sum converges there are two strictly curved arcs with identical infinite jets at one end. One meets every ellipse boundary at most five times. Every positive initial subarc of the other attains both convex-carrier orders. To construct them take a smaller weight with summable inverse quotients $\nu_i^{-1}$ and integrate the distribution function of a sum of independent exponentials of rates $\nu_i$, obtaining a positive flat function $G$. Perturb the circle in Section~\ref{sec:patch} vertically by $G(s)$ for the first arc and by
+\[
+ F(s)=G(s)\sin^2((\ln s)^2)+G(s/4)^2
+\]
+for the second. On a small positive interval the first four conic basis functions have successive initial orders zero through three. The fifth Wronskian has sign governed by $G^{(4)}>0$, giving the intersection bound by repeated division and Rolle. On each of finitely many prescribed windows $s\in tI_i$, $I_i\subset(1,2)$, the phase visits both extrema. Thus $F(s_i)=G(t)^2y_i$ for any fixed heights $y_i\ge1$ and sufficiently small $t$. This inserts each finite strict cubic table. On the flat graph $(s,F(s))$ the same rescaling inserts every finite planar ellipse table when ratios are unrestricted.
+\sources{The \derivation{05-supports}{carrier proof} gives the estimates for the convolution, the Wronskians and the multi-carrier bounds.}
+\fi

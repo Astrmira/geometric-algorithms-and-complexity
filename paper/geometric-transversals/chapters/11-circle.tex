@@ -1,0 +1,160 @@
+\ifproofdetails
+\phantomsection\lead{Pencils with a common circle}\label{sec:circle-pencils}
+Assume the two independent forms vanish on a round circle, with joint differential on $S^3$ of rank one at every point of the circle. A fixed projective change preserving the sphere sends the circle to $H=B=0$ in coordinates $(H,B,C,D)$. Indeed its homogeneous three-space has Lorentz signature $(2,1)$ since distinct future null rays sum to a timelike vector. Choose a Lorentz basis and return to $w=1$. Denominators in either direction are bounded away from zero on the real sphere. Nonconstant normalized scores have bounded offsets. Residuals and guaranteed margins therefore change by at most constant factors, with scores renormalized if needed. For nonmonotone budgets apply the lower constructions at the desired guaranteed margin after allowing these factors.
+
+Write $z=(H,B)$. Each equation is a sum of products of $H,B$ with linear forms modulo the cone, since its restriction to $z=0$ is a multiple of $C^2+D^2-w^2$. Thus the joint expression is $N(w,C,D)z+q(z)$, with $N$ linear and $q$ homogeneous quadratic. The image line and transverse kernel line of $N$ on the circle are well defined up to constant projective changes. Indeed a common projective denominator contributes just a scalar in normal directions along the circle. With $(w,C,D)=(u^2+s^2,u^2-s^2,2us)$, $N$ has binary quadratic entries and zero determinant. Divide a nonzero column by its gcd. Proportionality and coprimality then factor the matrix as a polynomial column times a polynomial row with degrees adding to two. We distinguish the variation of these two lines.
+
+\lead{Both lines vary}
+Both factors now have degree one and are invertible linear changes of $(u,s)$. By constant changes of the normal coordinates and outputs we obtain
+\begin{equation}\label{eq:rotating}
+ Q(v)+C^2+D^2=w^2,\quad
+ \mathcal E=\begin{pmatrix}w+C&D\\D&w-C\end{pmatrix}v+q(v),
+                      \qquad p(v)=v\cdot q(v),
+\end{equation}
+with $Q$ positive definite. Simultaneous orthogonal changes of $v$ and outputs conjugate the matrix and rotate or reflect $(C,D)$. The binary cubic $p$ retains its real projective root multiplicities.
+\else
+\phantomsection\lead{Reading the exponents on a circle}\label{sec:circle-pencils}
+Suppose the common zeros contain a round circle of joint differential rank one throughout. Send it to $H=B=0$ in spherical coordinates $(H,B,C,D)$ by a fixed projective change. The equations have vector form $N(w,C,D)(H,B)^\top+q(H,B)$ with $N$ linear and $q$ homogeneous quadratic. Setting $(w,C,D)=(a^2+b^2,a^2-b^2,2ab)$ gives binary quadratics of determinant zero. Cancel the gcd in a column and factor the matrix into a column and a row of degrees summing to two. Their projective variation gives the image and transverse kernel of the differential.
+
+If both lines vary, the two factors have degree one and are invertible linear changes of $(u,s)$. By constant changes of the normal coordinates and outputs we obtain
+\begin{equation}\label{eq:rotating}
+ Q(v)+C^2+D^2=w^2,\quad
+ \mathcal E=\begin{pmatrix}w+C&D\\D&w-C\end{pmatrix}v+q(v),
+                      \qquad p(v)=v\cdot q(v),
+\end{equation}
+with $Q$ positive definite. Simultaneous orthogonal changes of $v$ and outputs conjugate the matrix and rotate or reflect $(C,D)$. The binary cubic $p$ retains its real projective root multiplicities.
+\fi
+\begin{theorem}\label{thm:rotating}
+In \eqref{eq:rotating} let $j_*$ be the largest multiplicity of a real projective root of $p$, using $\infty$ when $p=0$. Then \eqref{eq:three-orders} holds with
+\[
+ \ell=3/2,\qquad
+ \begin{array}{c|cccc}j_*&1&2&3&\infty\\\hline
+                \beta&2&7/3&9/4&3 .
+ \end{array}
+\]
+The same orders hold for bounded open balls from a suitable fixed pole. All types occur, since any binary cubic is $v\cdot q(v)$ for a quadratic vector, for instance with $q=\nabla p/3$.
+\end{theorem}
+\ifproofdetails
+Away from the circle write $v=rn$ with $\|n\|=1$, $r$ bounded below. In the basis $n,Jn$ with a quarter-turn $J$, the matrix at $w=1$ minus identity has entries $(d,e;e,-d)$. Up to $O(\delta)$, $d=-1-rp(n)$ and $e=-r Jn\cdot q(n)$. The sphere condition $d^2+e^2=1-r^2Q(n)$ gives $r=-2p(n)/(Q(n)+\|q(n)\|^2)+O(\delta)$. This gives a single parameter up to $O(\delta)$, sufficient in the upper bounds.
+
+Near the circle take finitely many rotated charts. Use
+\[
+ (v,C,D)=(2(h,b),1-L,2t)/(1+L),\qquad L=t^2+Q(h,b)
+\]
+with $t$ bounded. Here $b$ is a coordinate. The two expressions after clearing a factor $4/(1+L)^2$ are $h+tb+q_1(h,b)$ and $th+Lb+q_2(h,b)$. Adjust $h$ by $O(\delta)$ to zero the first. Solve on the bounded branch
+\begin{equation}\label{eq:rotating-curve}
+ h=ub,\quad t=-u-a(u)b,\quad a(u)=q_1(u,1),\quad
+ b_0(u)=-\frac{p(u,1)}{Q(u,1)+a(u)^2},\quad
+                      b^2 |b-b_0(u)|\lesssim\delta .
+\end{equation}
+Indeed $u=-t-ba(u)$ has derivative one in the implicit equation at $b=0$, and substitution gives the last inequality exactly up to a bounded positive factor. Moving to $b_0$ at fixed $u$ costs $O(\delta/b^2)$ when $b\ne0$. Scores in these charts are bounded linear combinations of $1,t,L,b,h$ after multiplication by the positive denominator. For common coordinate errors $O(\gamma)$, translate the approximants \emph{after} the homogeneous division as in \hyperref[sec:fixed-pencils]{the fixed-pencil argument}, so the same span still suffices.
+
+\lead{Linear regimes and a triple root}
+At $\delta=O(\gamma^\beta)$ a zero cubic gives $|b|=O(\gamma)$ and away from roots $|b|=O(\sqrt\delta)$. Near a root rotate it to $u=0$, of local order $j$. At $j=1$ use the second curve for $|b|\ge\sqrt\gamma$. Otherwise $|h|^2\lesssim\delta+|b|^2|h|$ by \eqref{eq:rotating-curve}, so $|h|=O(\gamma)$. At $j=2$ use the curve for $|b|\ge\gamma^{2/3}$ and otherwise $|h|^2\lesssim\delta+|b|^3=O(\gamma^2)$. These estimates give the required slabs.
+
+For $j=3$ use the curve for $|b|\ge\gamma^{5/8}$. For $|b|\le K\gamma^{3/4}$ with large fixed $K$, $|h|^3\lesssim |b|\delta+|b|^4=O_K(\gamma^3)$. In between, $|t|\asymp |u|\asymp |b|^{1/3}$ since $\delta/|b|^3=O(K^{-3})$. The second curve takes the form $b=P(t)=\kappa t^3+O(t^4)$, $\kappa\ne0$, analytic and semialgebraic by inversion of $t=-u+O(u^3)$. On signed dyadic cells $s\le|t|<2s$, with $e=b-P(t)$,
+\[
+ |e|\le w_s=C\gamma^{9/4}/s^6,\quad w_s/s^3=O(K^{-3}),\quad
+      sw_s=O(K^{-5/3}\gamma),\qquad s^6=O(\gamma^{5/4}).
+\]
+Here $s\gtrsim K^{1/3}\gamma^{1/4}$ and $s\lesssim\gamma^{5/24}$. Replacing $h$ by $-tP(t)$ and $L$ by $t^2$ costs $O(s^6+sw_s+\delta)$ in a bounded score. For $K$ large and $\gamma$ small we retain margin $c\gamma$ in
+\[
+        f(t)+A e,\quad f(t)=q_0+q_1t+q_2t^2+(A-Bt)P(t).
+\]
+A cell is exceptional for a score if $|A|>M s$ and $|f(t)|\le2|A|w_s$ somewhere there, $M$ large fixed. Else the sign agrees with $f(t)$ by the margin or the definition. In an exceptional cell two of $|q_0|,s|q_1|,s^2|q_2|,s^3|A|$ must be positive and comparable within constant factors, by dominance otherwise. This happens in only constantly many cells per score. Elsewhere there are boundedly many runs by semialgebraicity.
+
+On an exceptional cell $|f'''|\gtrsim|A|$. The minimizing nodes in the root estimate of \hyperref[sec:fixed-pencils]{the fixed-pencil argument} have product of distances bounded by $48|f|/\inf|f'''|$. Hermite interpolation of $-BtP(t)$ at these nodes, counting repetitions, gives a quadratic with error $O(s|f|/|A|)$ by the usual remainder formula. This is less than $|f|/4$ for large $M$, and when $|f|\le2|A|w_s$ it is smaller than the retained margin for large $K$. Hence signs agree with a halfspace on the fixed coordinates $(t,t^2,b)$. Use strides on the global order plus a halfspace net on every occupied cell of sufficient size at absolute threshold $N/(C R)$, with $C$ fixed large enough for the run and cell counts. The local costs sum to $O(R)$ by disjointness. This proves the linear upper bounds.
+
+\lead{The inverse-Ackermann upper bound}
+Take $\delta=O(\gamma^{3/2})$. For $|b|\le K\sqrt\gamma$ replace $h,L$ by $-tb,t^2$ with common error $O_K(\gamma)$ and apply Lemma~\ref{lem:scroll}. For larger $|b|$ we have
+\[
+         |b-b_0|/|b|\lesssim K^{-3},\qquad
+                   |b|\,|b-b_0|\lesssim\gamma/K .
+\]
+This excludes the zero cubic. Away from roots use the second curve. Near a simple root $|b|\asymp |u|$, and for $|u|\ge\gamma^{1/4}$ again use that curve. For smaller $|u|$ expand the tuple $(t,L,b,h)$ on the curve to degree three in $u$ and add its $b$ derivative at the origin times $b-b_0$. The common error is $O(u^4+|u|\,|b-b_0|+|b-b_0|^2)=O(\gamma)$. Scores become cubics plus a constant multiple of one height. Group by the sign of that multiple. Private differences forbid five alternations by the cubic comparison, including tied parameters since slices are nested. A zero coefficient gives boundedly many runs.
+
+For $j=2,3$, write $P(t)=\kappa t^j+O(t^{j+1})$ for the second curve as above. Reflect the parameter and $h$ if needed and take $t>0$ small. Then
+\begin{equation}\label{eq:rotating-error}
+             |b|\asymp t^j,\qquad |e|\lesssim t^j/K^3,\qquad
+                   t^j|e|\lesssim\gamma/K,\qquad e=b-P(t).
+\end{equation}
+Both $h+tb$ and $L-t^2$ are $b^2$ times analytic functions of $t,b$ by the first implicit equation. Write $W(t),Z(t)$ for their restrictions to $b=P(t)$, of order at least $2j$. The replacement costs $O(t^j|e|)$, so for large $K$ the following scores still have margin $c\gamma$,
+\begin{equation}\label{eq:rotating-score}
+ S=q_0+q_1t+q_2 V(t)+(A-Bt)b+B W(t),\quad
+        V=t^2+Z,\quad f(t)=S(t,P(t)).
+\end{equation}
+
+\paragraph{Cancellation at a double root.}
+When $j=2$ separate scores with $A\ne0$ for which, after dividing by $A$ and retaining the coefficient names,
+\begin{equation}\label{eq:central-test}
+ |q_0|M^2,\ |q_1|M,\ |q_2+\kappa|\le\epsilon,\qquad M=\max(1,|B|).
+\end{equation}
+Group by original sign of $A$, since common complementation preserves the alternation question. Fix a small $\eta>0$, then $\epsilon$ small in comparison, chart radius $T<\eta$ small and $K$ large. On the tail $\eta/M\le t\le T$ the sign is $-\operatorname{sign}(\kappa B)$. Indeed $M=|B|$ there and after dividing by $|B|t^3$ the other terms relative to $-B\kappa t^3$ cost at most
+$O(\epsilon(\eta^{-3}+\eta^{-2}+\eta^{-1})+(1+\eta^{-1})(T+K^{-3}))$.
+
+For two such scores let $|B_i|\ge|B_j|$, write $M=M_i$, $x=Mt$, $\lambda=B_i/M$, $U=M^2V(x/M)$, $J=M^3 W(x/M)$. On the prefix $0\le x\le\eta$ both $l_k=1-B_kt$ are positive and $U''>0$. Put $Q_k=q_{0k}+q_{1k}t+q_{2k}V$. The private comparison is
+\[
+        l_i S_j-l_j S_i=l_i(Q_j-Q_i)+(B_j-B_i)(tQ_i+W).
+\]
+After multiplication by $M^3/l_i$ we obtain a combination of $1,x,U$ plus $B_j-B_i$ times
+\[
+             H=\frac{x(M^2q_{0i}+M q_{1i}x+q_{2i}U)+J}{1-\lambda x}.
+\]
+Now $(H''/U'')'$ has sign $-\operatorname{sign}\kappa$, since at $x=\epsilon=0$ it is $-3\kappa$ and the expansions $U=x^2+O(x^4)$, $J=O(x^4)$ give uniform $C^3$ continuity including $1/M=0$. For $B_i\ne B_j$, Rolle's theorem gives at most three zeros, and after three the sign is $\operatorname{sign}(\kappa(B_i-B_j))$. Indeed for increasing second-derivative ratio the second derivative passes from negative to positive between the two Rolle zeros of the first derivative, giving strict increase past the third zero. Reverse signs for a decreasing ratio. This orientation agrees with any private rows in the tail, where $i$ is constant. For equal $B$ the comparison has at most two zeros unless identical and the tails agree. Thus no fifth private alternation can come from the tail. Use the bound following \eqref{eq:rate-word} with unrestricted three-interval cap.
+
+\paragraph{Other scores on dyadic cells.}
+On $s\le t<2s$, with $2s\le T$ after reducing the original chart radius, divide the vector $(q_0,sq_1,s^2 q_2,s^j A,s^{j+1}B)$ by its maximum absolute coordinate $D_s$, obtaining $(c_0,c_1,c_2,a,d)$. With $x=t/s$ write
+\[
+ U_s=V(sx)/s^2,\quad J_s=W(sx)/s^{j+1},\quad P_s=P(sx)/s^j,\quad
+ F_s=f(sx)/D_s=c_0+c_1x+c_2U_s+(a-dx)P_s+dJ_s .
+\]
+This differs in $C^3[1,2]$ by $O(s)$ from $F_0=c_0+c_1x+c_2x^2+\kappa(a-dx)x^j$. The coefficient norm of $F_0$ is bounded below on the closure of these normalized scores. For $j=3$ this is immediate. For $j=2$ the only possible cancellation would have $c_0=c_1=d=0$, $c_2=-\kappa a\ne0$. But then the quantities of \eqref{eq:central-test} tend to zero since $s\max(1,|B/A|)=\max(s,|d/a|)$ and $s\le1$.
+
+Call a cell active if $|f(t)|\le2|A-Bt||e|$ at some row. At that point $|F_0(x)|\lesssim T+K^{-3}$, so two nonzero terms of $F_0$ must be comparable by the lower bound just proved, combining quadratic terms when $j=2$. Before normalization these coefficients are fixed multiples of distinct powers of $s$. Thus only constantly many cells are active per test. Off them the sign agrees with $f$ and gives boundedly many runs.
+
+For the local estimate use a finite cover of the compact coefficient closure times $[1,2]$ by small products. If a derivative of $F_0$ of order $m\le3$, including zero, is nonzero, keep $|F_s^{(m)}|$ bounded below on that product. By the minimizing-node interpolation argument, with $m$ nodes and zero polynomial for $m=0$, a quadratic $Q_2$ satisfies
+\[
+ \left|\frac{q_2Z(sx)+BW(sx)}{D_s}-Q_2(x)\right|
+       \lesssim\frac{(|q_2|+|B|)s^{2j}}{D_s}|F_s(x)|.
+\]
+Indeed the prefactor controls the $C^3$ norm of the interpoland. It is $O(s^{j-1})$, so substitution in the normalized score preserves signs where $|f|>2|A-Bt||e|$. Elsewhere the error in original units is $O((|q_2|+|B|)s^j|e|)=O(\gamma/K)$, smaller than the margin by \eqref{eq:rotating-error}. The new scores in $(x,b)$ have exactly the form \eqref{eq:scroll}.
+
+If all derivatives through order three vanish at $x_0$, then $j=3$ and $F_0=-\kappa d(x-x_0)^4$, $a=4d x_0\ne0$. With $q=c_0+c_1x+c_2x^2$ and $p=a/d=4x_0$ we have $q(p)=-81\kappa d x_0^4\ne0$. Use unchanged scores on $(x,b/s^j)$, dividing by $a$ on a neighborhood of fixed sign. With $\lambda=d/a$ and $Q_i=(c_{0i}+c_{1i}x+c_{2i}U_s)/a_i$, the same comparison as on the prefix reduces to $1,x,U_s$ and
+\[
+                         H=(xQ_i+J_s)/(1-\lambda_i x).
+\]
+At the limiting coefficients $U_0=x^2,J_0=0$ and the third derivative of $xq(x)/(a(1-\lambda x))$ is $6\lambda^2q(1/\lambda)/(a(1-\lambda x)^4)\ne0$. The pole stays outside the interval. Thus $U_s''>0$ and $(H''/U_s'')'$ keeps strict sign on a neighborhood. Rolle's theorem again excludes five private alternations. This treats fourth-order contact without introducing a cubic interpolant.
+
+After fixing the prefix constants and the finite cover, take $T$ small and $K$ large. Use global strides and nets in every sufficiently populated cell at the absolute threshold divided by a large fixed constant. Summing the local costs $O((n_sR/N)(1+\alpha(CR)))$ over disjoint cells proves $O(R(1+\alpha(R)))$.
+
+\lead{Sharp examples for the two varying lines}
+Use $u,b$ in \eqref{eq:rotating-curve} and set $h=ub$, $t=-u-a(u)b$ so the first equation is exact. For the lower examples write $S=d_0+d_1T+d_2T^2+(1+l_1T)Y$ for a hard strict table of Lemma~\ref{lem:scroll} with $l_1>0$.
+\begin{itemize}
+\item For $j_*=1$ or $\infty$, set $u=-T,b=\sigma Y$. The residual is $O(\sigma^2)$ or $O(\sigma^3)$ respectively. The score $\sigma(d_0+d_1t+d_2L)+b-l_1h$ equals $\sigma S+O(\sigma^2)$.
+\item At a double root let $b_0(u)=\kappa u^2+O(u^3)$. Use a strict cubic table $z-e_0-e_1T-e_2T^2-a_3T^3$. Take $u=-\sigma T$, $b=\kappa\sigma^2T^2+\sigma^3z$. Then $t=\sigma T+O(\sigma^2)$, $h=-\kappa\sigma^3T^3+O(\sigma^4)$ and $L=\sigma^2T^2+d\sigma^3T^3+O(\sigma^4)$ with $d=-2\kappa a(0)$. Residual is $O(\sigma^7)$. The score
+\[
+       b-\kappa L-\sigma^3 e_0-\sigma^2 e_1t-\sigma e_2L+
+                                   ((a_3-\kappa d)/\kappa)h
+\]
+is $\sigma^3$ times the desired score up to $O(\sigma^4)$.
+\item At a triple root take $u=-\sigma T$, $b=\sigma^3Y$. Residual is $O(\sigma^9)$ and $\sigma^4d_0+\sigma^3d_1t+\sigma^2d_2L+\sigma b-l_1h=\sigma^4 S+O(\sigma^6)$.
+\end{itemize}
+Constants in these expansions may depend on the chosen table. The budget transfer after \eqref{eq:three-orders} gives precisely the four exponents $\beta$.
+
+For the full logarithm take a root of the indicated type, arbitrary if $p=0$, at $u=0$. For $t,b=O(\sigma)$ solve the first equation exactly. Then $h=-tb-a(0)b^2+O(\sigma^3)$ and $L=t^2+Q(0,1)b^2+O(\sigma^3)$. The second residual is $O(\sigma^3)$ since $q_2(0,1)=0$. The quadratic leading parts of $L,h$ are definite and indefinite respectively, so a fixed linear change gives $x^2+y^2,\rho_+x^2+\rho_-y^2$ with $\rho_+>0>\rho_-$. Every $A_1 x^2+A_2 y^2$ with $A_1,A_2>0$ uses multipliers $\lambda>0$ and $|\mu|\le C_0\lambda$. Set $x=\sigma X,y=\sigma Y$ for hard ellipse tables and use $\lambda L+\mu h+\sigma(Ix+Jy)+\sigma^2K$. This gives their scores times $\sigma^2$ up to $O(\sigma^3)$. For the first two bullets a fixed pole $h=t=0,b>0$ small makes the limiting scores positive for both constructions. For the last take $h<0,b=0$ and fixed $t$ large enough that $L>C_0|h|$. Thus nonempty traces project to bounded balls in a common chart. The common circle gives the linear baseline by isolated points. This proves Theorem~\ref{thm:rotating}.
+
+\sources{The \recentfile{c2-two-noisy-forms/rotating-circle.md}{local classification}, \recentfile{c2-two-noisy-forms/rotating-bands.md}{ellipse transfer} and \recentfile{c2-two-noisy-forms/rotating-trichotomy.md}{middle-regime comparison}.}
+\else
+The exponents come from solving the first equation in a chart with $(v,C,D)=(2(h,b),1-L,2t)/(1+L)$, $L=t^2+Q(h,b)$. With $a(u)=q_1(u,1)$ and $h=ub$ the remaining relations are
+\[
+       t=-u-a(u)b,\qquad b^2\left|b+\frac{p(u,1)}{Q(u,1)+a(u)^2}\right|\lesssim\delta .
+\]
+Small $b$ gives a slab and large $b$ gives a curve up to displacement $O(\delta/b^2)$. In between, separate the neighborhoods of the real roots and compare the curve with its tangent planes. Keeping the first transverse term gives the preceding planar scores.
+
+\label{sec:fixed-kernel}Suppose the transverse kernel is constant and the image varies. Shared linear factors are covered by Proposition~\ref{prop:shared-factor}. Otherwise take orthonormal normal coordinates with kernel direction $B$. The coefficient of $B$ in either equation vanishes on the circle, so each equation is $H$ times an affine form plus a multiple of $B^2$. At least one such multiple is nonzero. By elimination put
+\[
+                          F=HA+B^2,\qquad G=HD_0 ,
+\]
+where $A,D_0$ are affine, nonproportional and never both zero on the circle.
+At a simple zero use the chart $(H,B,C,D)=(2h,2b,1-L,2t)/(1+L)$, $L=t^2+h^2+b^2$, centered at that zero. On the branch $F=D_0=0$ write $h=cb^2+O(b^3)$, $t=mb+O(b^2)$ with $c\ne0$. Put $\nu=[b^3](L-(1+m^2)h/c)$. At a tangent zero let $d_b$ be the coefficient of $b$ in $(1+L)D_0/2$ in the same chart.
+\fi

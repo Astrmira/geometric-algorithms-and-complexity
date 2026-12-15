@@ -1,0 +1,86 @@
+\section{Simultaneous budgets and prescribed ratios}\label{sec:palette}\label{sec:joint}
+For a finite nonempty set $S\subset(0,\infty)$ let $F(R,S)$ be the worst minimum strong $1/R$-net size for planar axis-parallel ellipses with horizontal to vertical semiaxis ratio in $S$. Centers and scales are free. Write $F(R,s)$ for the maximum of $F(R,S)$ over $|S|\le s$.
+We first bound $F(R,s)$ by $O(R(1+\ln s))$ without restricting the centers. The dependence on the lines and on $c$ will enter separately.
+
+Let $n=|P|>0$ and $k=n/R$. Keep one witness ellipse per heavy trace. Repeatedly choose a smallest remaining trace $B$ and remove all remaining traces $T$ with $12|B\cap T|\ge |B|$. Write $\mathcal A$ for the chosen traces. Its distinct members satisfy $12|B\cap B'|\le\min\{|B|,|B'|\}$. We count them together, even when their sizes are very different.
+
+\lead{Counting representatives}
+Fix a ratio $r$ occurring among $m$ representatives. On the finite sample we may perturb each threshold to obtain strict signs. Dividing the ellipse inequality by the coefficient of $x^2$ gives
+\[
+            B_j=\{(x,y)\in P:f_j(x,y)>x^2+r^2y^2\}
+\]
+for affine functions $f_j$. A sufficiently small generic perturbation of these functions preserves the signs, makes the slopes distinct and removes ties at the sites.
+
+Every $f_j$ attains the upper envelope on an open set. Indeed, any four strict comparisons $f_j>f_\ell$ with $\ell\ne j$ can be met at a single site of $B_j$, since the four competing traces cover at most a third of $B_j$. Helly's theorem applies to the open halfplanes. An elementary version suffices here. Project all pairwise intersections onto the first coordinate, allowing repeated indices. These finitely many intervals intersect pairwise, hence have a common point. The vertical sections at that point are again pairwise intersecting intervals.
+
+Join cells of the upper envelope across shared edges. The sum of degrees $d_j$ in this planar adjacency graph is at most $6m$. If $p\in B_j$ and $f_j$ is not highest at $p$, some neighbor $\ell$ has $f_\ell(p)>f_j(p)$. To see this, follow a segment from a generic interior point of cell $j$ towards $p$ and use the first edge crossed. Thus $p\in B_\ell$. This is the local support property needed here, related to the planar support theorem of Raman and Ray~\cite[Theorem~18]{RR18}.
+
+Write $w_j$ for the number of sites of $B_j$ where $f_j$ wins. Charging every other site to a neighbor gives
+\[
+        12|B_j|\le12w_j+d_j|B_j|,\qquad
+        12k\le12w_j+d_j k.
+\]
+The second inequality follows by moving the degree term to the left for $d_j\le12$ and is automatic otherwise. Since $\sum_j w_j\le n$, we obtain $12km\le12n+6km$ and hence $|\mathcal A|\le 2sR$.
+
+\lead{Paying for all sizes at once}
+For each $B\in\mathcal A$ consider all heavy traces $T$ with $12|B\cap T|\ge |B|$. The five features in Chapter~\ref{ch:grid} give a uniform VC bound. For absolute constants $b\ge1$ and $\eta>0$, $b$ independent uniform draws in $B$ meet every such trace with probability at least $\eta$ by~\cite{HW87}.
+
+Given sites $U$ already selected, let $p_{B,t}(U)$ be the probability that some such trace remains unhit after $t$ further draws in $B$. Put
+\[
+      \Phi_B(U)=\sum_{t=0}^{b-1}p_{B,t}(U),\qquad
+      \Phi(U)=\sum_{B\in\mathcal A}\Phi_B(U).
+\]
+For $X$ uniform in $B$, conditioning on the first draw gives $\mathbb E p_{B,t}(U\cup\{X\})=p_{B,t+1}(U)$. Consequently
+\[
+ \Phi_B(U)-\mathbb E\Phi_B(U\cup\{X\})=p_{B,0}(U)-p_{B,b}(U)
+ \ge(\eta/b)\Phi_B(U).
+\]
+Indeed a completed task has zero potential. Otherwise $p_{B,0}(U)=1$, $p_{B,b}(U)\le1-\eta$ and $\Phi_B(U)\le b$. Sites outside $B$ cannot increase the potential. For a single draw uniform in $P$ the displayed decrease for each $B$ is weighted by $|B|/n\ge1/R$. Summing over $B$, some site therefore reduces the total potential by at least $\eta\Phi(U)/(bR)$.
+
+
+Starting at $\Phi(\varnothing)\le2bsR$, after $\lceil (bR/\eta)\ln s\rceil$ choices the potential is at most $2bR$. Every incomplete task contributes at least one and can be repaired with at most $b$ sites. This proves the $O(R(1+\ln s))$ estimate. Intersect this with the unrestricted VC bound $O(R(1+\ln R))$.
+
+\input{chapters/05-prescribed}
+\input{chapters/05-joint}
+\input{chapters/05-offsets}
+
+\section{Restricting the sites and the axes}
+\lead{Contact with a fixed curve}
+For a fixed compact real analytic parametrized arc the restrictions of $1,x,y,x^2,y^2$ span a finite-dimensional space. Use a basis of restrictions and normalize its coefficients to lie on a sphere. At every coefficient-parameter pair some derivative is nonzero, by analyticity. Compactness supplies finitely many neighborhoods where a specified derivative stays nonzero. Rolle's theorem gives a uniform bound on isolated zeros. Identically zero restrictions give the empty open trace. Every test is therefore a union of a bounded number of intervals in parameter order. Taking regularly spaced sample ranks gives linear nets.
+
+For a smooth arc of nonzero curvature, failure of such a uniform bound in a closed ratio interval forces infinite-order contact with a genuine ellipse. Indeed normalize the five quadratic coefficients before taking a convergent subsequence. If no limit has all derivatives zero at a point, the same compactness argument applies. The two nonnegative quadratic coefficients have comparable sizes. If both vanish, a nonzero affine function flat to second order contradicts independence of the velocity and acceleration. If both are positive, completing squares gives a real ellipse because a point conic would have positive second derivative along the arc at its only zero. This proves the necessity of contact and explains why smoothness alone permits the preceding example.
+
+\lead{Convex carriers}\label{sec:ell-support}
+Let the support be a set of allowed point locations. In the primal problem all sites lie there, while in the dual problem only deep points there must be covered. Even for an infinite support it suffices to choose one point for each realized pattern on the input ellipses. Centers remain free.
+
+\begin{theorem}\label{thm:convex-carriers}
+On the boundary of a convex planar body the worst strong net costs over all such supports and all axis ratios are
+\[
+         \Theta(R(1+\alpha(R)))\quad\text{and}\quad
+         \Theta(R\ln(2+\alpha(R)))
+\]
+in the primal and dual orientations respectively. The upper constants are absolute and permit sites inside flat edges. The lower bounds already hold in every fixed ratio interval of positive width.
+\end{theorem}
+\begin{proof}
+Split the finite point side into a bounded number of monotone convex or concave chains with increasing abscissas and straight pieces. Indeed each site is on the boundary of its finite convex hull by a supporting line. Use upper and lower graphs split at extrema and set aside vertical edges. A collinear set needs only one straight piece.
+
+On a chain write the strict tests after normalization as
+$F_E=x^2+q_Ey^2+\ell_E(x,y)<0$ with $\ell_E$ affine and $q_E$ the squared axis ratio. Four points in exclusive order $ABAB$ cannot have a collinear triple. On a convex or concave graph collinearity forces all intermediate points onto the same segment, giving a consecutive collinear triple and contradicting convexity of the test. Thus the chords $e=13$ and $f=24$ cross. For their intersection $z=(1-t)p_i+tp_j$ on a chord $g=ij$, set $X_g=t(1-t)(x_j-x_i)^2$ and let $s_g$ be the slope. Then
+\[
+   (1-t)F_E(p_i)+tF_E(p_j)=F_E(z)+X_g(1+q_Es_g^2).
+\]
+Consequently $C(q_A)<1<C(q_B)$ for $C(q)=X_e(1+qs_e^2)/(X_f(1+qs_f^2))$. The order of the slopes is determined by convexity or concavity, and their sign by monotonicity. Hence the sign of $s_e^2-s_f^2$ is fixed when nonzero and cannot vanish on such a quadruple. Every four-term alternation forces the same strict order on the two ratios in order of appearance. A fifth term would reverse it.
+
+For primal nets use Sections~\ref{sec:guards}--\ref{sec:ends} with one group per separate application to a chain, $Y$ the entire chain and $B_i=C_i$. Copies are consecutive in the order and cannot create new exclusive alternations. The sum of group incidences is at most the row count. Use the relative threshold $1/R$ on each piece and unite the nets.
+
+For the dual side the number of patterns of depth at most fixed $K$ on $m$ labels on one chain is $O_K(m(1+\alpha(m)))$. At each depth $1\le j\le K$ list one point per pattern in order. For consecutive distinct patterns each has a private label. Independent half-sampling retains one specified private label on each side and nothing else in the two patterns with probability at least $2^{-2K}$. Every success contributes a distinct change in the compressed list of singleton patterns, whose word has no $ABABA$. Take expectations, sum over the depths and include the empty pattern. On straight pieces interval endpoints give $O(m)$ patterns. The shallow projection and repair argument used for the dual bound in Theorem~\ref{thm:bucket} gives the dual upper bound. Finally Section~\ref{sec:patch} realizes the lower tables in strictly exposed position before restricting vertices. This proves both lower bounds.
+\end{proof}
+
+\input{chapters/05-supports}
+
+\input{chapters/05-shape-law}
+\input{chapters/05-two-moduli}
+\input{chapters/05-endpoint}
+\input{chapters/05-rates}
+\input{chapters/05-global}
+\input{chapters/05-tangent}

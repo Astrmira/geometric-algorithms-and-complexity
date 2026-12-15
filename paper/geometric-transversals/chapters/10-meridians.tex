@@ -1,0 +1,89 @@
+\ifproofdetails
+\lead{A sample where the logarithmic cost ends}\label{sec:meridian-tail}
+We now analyze every ball on a particular instance of \eqref{eq:meridian}, allowing the center and radius to change without restriction.
+
+\begin{theorem}\label{thm:meridian-tail}
+Put $\ell=\ceil{d/2}$ and $M=(d-\ell+2)2^d/4$. For every sufficiently large $d$ there is a rational $M$-site sample in $\R^3$ with
+\[
+          \tau_{\floor{M/2^d}}\ge M/2,\qquad
+          \tau_k=O(M/k)\quad\text{simultaneously for }200d\le k\le M .
+\]
+The lower bound uses tests taking at most one site in each of $2^{d-\ell}$ meridian planes through a common axis.
+\end{theorem}
+\begin{proof}
+Use the internal and endpoint levels $i=\ell,\ldots,d$ of the even-block table with horizontal width $2^i$ and vertical height $2^{d-i}$. For an address $s$ write $[s]_B$ for the integer with the same binary digits read in radix $B$. Put
+\[
+ D=4^d,\quad B=4096D^2,\quad U_i=B^i,\quad V_i=4^{d-i},\quad
+ A_s=[s]_B,\qquad T_t=D+[t]_4.
+\]
+For a horizontal block start $u$ at level $i$ make a parent with coordinate $x=A_u+U_i/16$. For every allowed vertical start $w$ give it a child with
+\[
+             T=T_w,\qquad z=U_i^2/(T^2-V_i^2/4),\qquad r=zT.
+\]
+Here $u$ is a multiple of $2^{i+1}$, including zero at $i=d$, and $w$ a multiple of $2^{d-i+1}$. Thus the parent parameters are distinct by their digits and the numbers of parents and children are as claimed. Use exactly the sites of \eqref{eq:meridian} with small common $\eta>0$, without further rescaling or replication. For grid query $(s,t)$ use the strict test
+\[
+                   r-T_tz/2-256(x-A_s)^2/(2T_t)>0.
+\]
+After multiplication by $2T_t$ this is the score $P_0$ in Theorem~\ref{thm:correlated}, with horizontal prefix length $d-i$. Its sign calculation is unchanged for $i=d$ since $V_i\ge1$. It takes at most one child per parent. The avoiding paths of Lemma~\ref{lem:paths} restricted to the retained levels give the first claim.
+
+\lead{Passing to a weak limiting sign pattern}
+Every trace realizable for arbitrarily small $\eta$ has weak signs of a nonzero form
+\[
+                          Q(x)+bz+\alpha r,\qquad \alpha\ge0
+\]
+with $Q$ quadratic of degree at most two. Indeed write the power as $K+u\cdot p-\|p\|^2$. On multiplying by $1+x^2$ its leading terms are
+\[
+ (K-1)(1+x^2)+u_2(1-x^2)+2u_3x+\eta u_1 z+2\eta r .
+\]
+Normalize by the largest absolute coefficient of the quadratic, $\eta u_1$ and $2\eta$. Then the terms $-\eta r(u_2,u_3)\cdot v(x)-\eta^2(r^2+z^2)/(1+x^2)$ vanish uniformly on this fixed finite sample, since the normalization bounds $|u_2|,|u_3|$. Take a subsequence. Actual hits have nonnegative and misses nonpositive limiting values. By finiteness, for sufficiently small $\eta$ this necessary condition holds for every realized trace. At fixed parent the actual power, on clearing $(T^2-V_i^2/4)^2$, has degree at most four in $T$, so actual hits form at most five intervals.
+
+\lead{Localization on upper levels}
+Fix any consecutive suffix of levels ending at $d$. Mark the first and last child of each parent there. For a trace missing these guards let $H$ be its largest number of hits on a parent in the suffix. We show its total there is at most $100d+7H$.
+
+If $\alpha=0$, multiply the weak form by $T^2-V_i^2/4$. An interior hit between two nonpositive endpoint values requires $Q(x)=b=0$, by strict monotonicity otherwise (or a constant nonzero sign). This leaves at most two parents. For $\alpha>0$ divide to make $\alpha=1$, put $P=-2DQ$, $p_x=P(x)/U_i^2$, and use
+\[
+                  f_x(T)=2D(T+b)-p_x(T^2-V_i^2/4).
+\]
+At any parent with a hit the guards force strict concavity with vertex $c=D/p_x$ strictly between the endpoints. Thus $3/4\le p_x\le1$, and $f_x(c)\ge0$ gives $b\ge-c/2-V_i^2/(8c)\ge-0.68D$. At the unique top parent $x_d=U_d/16$ the guard $T=D$ therefore implies $p_{x_d}\ge0.64$.
+
+If at most one parent below $d$ has hits we are done. Otherwise take the first two in increasing level order, with parameters $a,a'$ at levels $i\le j<d$. Their separation is at least $U_j/17$. At equal levels it is at least $U_j$, and at unequal levels the digit $1/16$ at position $j$ differs from zero or one with total lower error at most $2/(B-1)$ in those units. The secant slope $S$ of $P$ between them has $|S|\le34U_j$. In
+\[
+                   P(X)=P(a)+S(X-a)+\lambda(X-a)(X-a')
+\]
+evaluation at $x_d$ gives $\lambda\ge100$, since both $a,a'$ lie in $[0,2U_d/B]$ and the product is at most $U_d^2/256$. Three active parents at a common level are impossible, since their second divided difference has magnitude at most three by separation.
+
+For any active parent at level $h>j$ write $y=(x-a)/U_h$, $y'=(x-a')/U_h$. Each differs from an integer plus $1/16$ by at most $2/(B-1)$, hence has magnitude at least $1/17$. The equation for $P$ gives
+\[
+             100|yy'|\le1+B^{-2}+34|y|/B.
+\]
+This first gives $|y|\le0.18$ and then $|y'|\le0.18$, so the integer in both approximations is zero. There is at most one such active parent per level. Also $\lambda\le400$, and
+\[
+ |p_x-\lambda/256|\le 200/B,\quad
+ |f_x(T)-G(T)|\le2V_h^2,\quad
+ G(T)=2D(T+b)-(\lambda/256)T^2,\quad D\le T\le4D/3.
+\]
+Indeed the product error is at most $1/(4(B-1))+4/(B-1)^2$, and the linear term contributes at most $34\cdot0.18/B$.
+
+Let $h_0>j$ be the highest active level if present. At each $j<h<h_0$ the hits have $G(T)\ge-2V_h^2$. When $G$ has no real roots these hits lie within $3V_h$ of its vertex, giving at most seven. Otherwise discard at most 22 hits within $5V_h$ of the two roots by spacing. All other hits lie between the roots. Extend their first $h$ vertical bits to $h_0$ bits ending in zero. These $2^{h_0-h-1}$ extensions per hit have coordinates within $V_h/3$ and satisfy $G>2V_{h_0}^2$ by the factorization of $G$. They are all actual hits at the active parent of level $h_0$, with disjoint extensions for different original hits at level $h$. The count at $h$ is therefore at most $22+2^{1+h-h_0}H$. Summing this geometric series, the top level and at most three active parents through $j$ proves the localization estimate.
+
+\lead{Paying for guards only where needed}
+For $200d\le k<100d\,2^\ell$ use all endpoint guards and every $\floor{k/100}$th child per parent. The guard count $O(2^{d-\ell})$ is $O(M/k)$ here. A missed trace has $H<k/20$ by the five-interval estimate, so cannot have $k$ hits.
+
+Otherwise put $j=\floor{\log_2(k/(100d))}$, with $\ell\le j<d$. Use the same marks only on the suffix starting at $j$. Add the last child at level $\ell$ of each parent whose horizontal address is a multiple of $2^{j+1}$. This costs $O(2^{d-j}+M/k)=O(M/k)$ in total. The suffix contributes at most $100d+7k/20\le0.85k$ on a miss.
+
+Below $j$ a hit at level $h$ requires
+\[
+               Q(x)\ge L_h(T)=-U_h^2(\alpha T+b)/(T^2-V_h^2/4).
+\]
+The last coordinate is $T_h=(4D-4V_h)/3$, the preceding one $T_h-4V_h$. Count parents with one hit at cost at most $2^{d-\ell}$. For the rest, if $\alpha=b=0$, aside from at most two roots of $Q$ we need $Q>0$, a union of at most two intervals missing both guard grids. Otherwise put $m_h=\alpha T_h+b$.
+
+If $m_h\ge0$ then $Q(x)\ge-2U_h^2m_h/D^2>L_j(T_j)$, since $m_j\ge m_h$, $m_j>0$, $U_j/U_h\ge B$, and denominators are in $[D^2/2,2D^2]$. If $m_h<0$ one hit has $T\le T_h-4V_h$. Hence
+\[
+                Q(x)\ge U_h^2(|m_h|+4\alpha V_h)/(2D^2).
+\]
+For $h>\ell$ this exceeds $L_\ell(T_\ell)$ by $|m_\ell|\le|m_h|+3\alpha V_\ell$, $V_\ell/V_h=4^{h-\ell}$ and $U_h/U_\ell=B^{h-\ell}$. For $h=\ell$ use strict decrease of $L_\ell(T)$ in this case. Thus at a given lower level all these parents lie in at most two intervals avoiding the appropriate grid.
+
+Partition horizontal addresses into aligned blocks of size $2^{j+1}$. Their parent positions at levels through $j$ are ordered by block, since those in a block starting at $u$ lie in $[A_u,A_u+U_{j+1})$. Each block contains a guard of either grid and $2^{j-h}$ parents of level $h<j$. An interval avoiding one grid reaches at most two blocks. Consequently the lower levels contribute at most $2^{d-\ell}+(2d+1)2^j\le0.04k$, allowing for the two roots. This completes the upper bound.
+\end{proof}
+\sources{The \recent{c1-kinetic-fan}{meridian table}, its \recent{c1-kinetic-expiry}{localization} and the \recent{c1-kinetic-guards}{two guard grids}.}
+\fi

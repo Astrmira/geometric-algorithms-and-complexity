@@ -1,0 +1,152 @@
+\ifproofdetails
+\lead{One scale per aspect on a long interval}\label{sec:global-law}
+Here $a=e^{g(s)+s}, b=e^{g(s)-s}$ as in \hyperref[sec:one-scale]{the shape law}. The length of the parameter interval can now be unbounded. Allow all translates. Write $P,D$ for the primal and dual strong net costs.
+\else
+\lead{Large ranges of axis ratios}
+Write $M$ for the number of occupied unit bins of $s$. Assume the preceding local linear bounds hold with uniform constants on each bin and $|g'|\le1-\delta$, $\delta>0$. The dual cost with at most $t$ axis-parallel center lines is $\Theta(R\min\{M,1+\ln t,1+\ln R\})$. For the unconstrained primal cost
+\[
+ R(1+\ln\min\{M,1+\ln R\})\lesssim P\lesssim R(1+\ln\min\{M,R\}).
+\]
+The constants may depend on $\delta$ and the local budgets. The upper bounds follow by counting representatives in each bin and sharing repairs, or summing the dual nets. For the lower bounds retain shapes separated by factors of eight in opposite directions. In the dual use the block construction above. In the primal split groups of $4r$ records into equal halves at $T$ successive levels, with $r=\floor{(\log_2 T)/8}$, $T$ of order $\min(M,\ln R)$ when large. At every level a fixed choice of a quarter of the records leaves at least half the groups with $2r$ unchosen records. Each corresponding left child misses the choice with conditional probability at least $2^{-4r}$. The union bound excludes all such choices. The two digit expansions at the retained scales realize the children.
+\fi
+\begin{theorem}\label{thm:global-law}
+For an affine law $g(s)=\lambda s+c$ on the real line and $R\ge2$,
+\[
+\begin{array}{c|cc}
+ & P & D\\\hline
+ |\lambda|\ge3&\Theta(R)&\Theta(R)\\
+ |\lambda|<3 &\Omega(R\ln(2+\ln R))&\Theta(R\ln R).
+\end{array}
+\]
+For $|\lambda|=1$ also $P=\Theta(R\ln R)$. For every inner slope with centers restricted to at most $t$ horizontal or vertical lines chosen for the instance, replace $\ln R$ in the two entries of the second row by $1+\ln\min(t,R)$. The constants are absolute. No matching upper bound for the primal entry in general is asserted.
+\end{theorem}
+\ifproofdetails
+For the outer slopes three common boundary points are impossible for two distinct ellipses. Under $\operatorname{diag}(e^{-s},e^s)$ the triangle of such points has unchanged area and its side-length product must equal four times that area times $e^{g(s)}$. Each logarithmic side length has derivative in $[-1,1]$, strictly inside for at least one side. Hence two different parameters would require a secant of magnitude less than three. At identical parameters rescale to circles. These are pseudodisks. For both incidence orientations use the planar support theorem and the implication from linear supports in the opposite orientation to linear nets~\cite{RR18,PR08,KS25}. On any finite comparison list strictify by a common tiny scaling about each center, which shifts $c$ alone. Then points may be replaced by tiny disjoint disks with the same incidences and coincident shapes separated by translations. For mixed boundary conventions take the union of the primal nets or use the relative threshold on each dual part. Disjoint translates give linear lower bounds.
+
+\lead{A criterion using chords}
+\begin{lemma}\label{lem:tip}
+Take $d+1$ shapes $(a_i,b_i)$ and positive numbers $c_i$ satisfying
+\[
+ c_i\le b_i/8,\qquad c_i\le c_{i-1}/8,\qquad
+ \Delta_i=a_i(c_i/b_i)^2\ge16a_{i-1},
+\]
+with comparisons to the preceding stage for $1\le i\le d$. For $2^d\le\min(t,R)$ they give
+\[
+                         D\gtrsim R(1+d),\qquad P\gtrsim R\ln(2+d).
+\]
+\end{lemma}
+\begin{proof}
+Put $N=2^d$. Use $N$ or $2N$ columns and $N$ rows. With low bits first and indices starting at zero, set
+\[
+                     x_u=\sum_h 4a_h u_h,\qquad y_v=\sum_h 4c_{d-h}v_h .
+\]
+The sums use all column digits and the $d$ row digits respectively. The coordinates increase in physical order. For each aligned block of $2^i$ columns and $2^{d-i}$ rows starting at $(p,q)$ put its center at $(x_p+a_i-\Delta_i,y_q)$ with shape $(a_i,b_i)$. Use the same definition of $\Delta_0$. In a block the horizontal offset $z$ from $x_p$ is at most $(32/7)a_{i-1}\le\Delta_i/2$, or zero at level zero. The squared vertical half-chord is
+\[
+                 b_i^2\big(2(\Delta_i+z)/a_i-((\Delta_i+z)/a_i)^2\big)
+                          \in[c_i^2,3c_i^2].
+\]
+Vertical offsets in the block are at most $4c_i/7$. Distinct starts in the two coordinates differ by at least $4a_i,4c_i$ respectively, by dominance of the leading differing bit. Every outside column misses, and other row blocks are at distance at least $(4-4/7)c_i$ from $y_q$. Thus each ellipse takes exactly its block even with individual vertical perturbations of size $c_d/100$.
+
+On $N$ columns use the both-even blocks. The $M=(d+3)N/4$ ellipses satisfy the routing bound of Lemma~\ref{lem:paths}. Fewer than $M/2$ marks leave a cell of depth greater than $M/N$ uncovered. Take $\floor{R/N}$ widely separated horizontal copies, using at most $N$ horizontal center lines. For the primal bound use $d\ge257$ and the first $d-1$ shapes at depth $d-2$, with $N'=2^{d-2}$ rows and $2N'$ columns. Apply the balanced splitting argument in Theorem~\ref{thm:scale-bins} with $T=d-1$ and $r=\floor{(\log_2 T)/8}$. Each child is exactly a block here, since $j$ assigned high column bits leave $2^{T-j}$ columns and the group has $2^{j-1}$ rows. Of $4rN'$ records more than $rN'$ must be selected to hit all children of size $2r$. The offsets separate repeated records. Only $\floor{R/(4N')}$ separated copies are used, so threshold is at most $r$ and cost $\Omega(Rr)$. For bounded depth the linear baseline suffices.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:global-law}]
+Use binary coordinates $x=s/\ln2$, $G(x)=g(s)/\ln2$, $A=\log_2 a=G+x$, $B=\log_2 b=G-x$. Swap axes and reflect the parameter so $0\le\lambda<3$. Normalize the initial parameter and both initial logs to zero. Set
+\[
+                 c_i=8^{-i-1}\min_{j\le i}b_j .
+\]
+For $\lambda\le1$ it suffices that $(1+\lambda)(x_i-x_{i-1})\ge6(i+1)+4$. For $1\le\lambda<3$ it suffices that
+\begin{equation}\label{eq:tip-rise}
+                 (3-\lambda)x_i\ge(1+\lambda)x_{i-1}+6(i+1)+4 .
+\end{equation}
+Both choices allow arbitrary depth on the positive ray. Use $d=\floor{\log_2\min(t,R)}$. The dual upper bound follows from Theorem~\ref{thm:joint}, the universal bound from finite VC dimension. For $|\lambda|=1$ one axis is fixed and the other free, so Chapter~\ref{ch:grid} after rescaling and interchanging axes gives the unrestricted primal assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:long-law}
+Any family with $\inf b>0$ and unbounded $a/b^2$ gives the two lower bounds of the inner case. They also hold for any $(3-\delta)$-Lipschitz $G$ on an unbounded interval for $0<\delta\le3$. For a $1$-Lipschitz law and any subset of parameters occupying $M$ unit bins,
+\[
+ D\gtrsim R(1+\min\{\sqrt M,\ln t,\ln R\}),\qquad
+ P\gtrsim R\ln(2+\min\{M,\ln t,\ln R\}).
+\]
+In particular the primal conclusion for $M\le1+\ln R$ in Theorem~\ref{thm:scale-bins} holds also at $|g'|\le1$ with the same uniform local upper hypotheses.
+\end{corollary}
+\begin{proof}
+In the first case use $c_i=8^{-i-1}\inf b$ and choose successive shapes by the last condition of Lemma~\ref{lem:tip}. For the Lipschitz assertion a length at least $(128/\delta)^{d+1}$ suffices in binary units. Pass to a closed interval of at least half that length. The forward gain of $A$ and backward gain of $B$ sum to twice its length. Orient so the former is at least its length. Starting from zero logs, take the first hits $A_i=(128/\delta)^i$, $1\le i\le d$. If $B_j$ is minimal up to $i$ and $j<i$,
+\[
+ A_i-2(B_i-B_j)=A_j+(3x_i-G(x_i))-(3x_j-G(x_j))
+               \ge(\delta/4)(A_i-A_{i-1})
+\]
+since $A$ is $4$-Lipschitz. This also holds for $j=i$. It exceeds $A_{i-1}+6(i+1)+4$. Use the same running minimum for $c_i$ as in the affine case.
+
+Finally take one parameter in every other occupied bin. Across each step $A$ increases by at least one or $B$ decreases by at least one, and both are monotone in those directions. Swap axes and reverse order if necessary to extract $\Omega(M)$ increasing $A$ values with gaps at least one. Spending $6(i+1)+4$ steps at stage $i$ gives depth $\Omega(\sqrt M)$. In a logarithm taking the square root loses only a constant factor. Use arbitrarily long finite lists when $M$ is infinite.
+\end{proof}
+\sources{The \recent{c4-global-power-transition}{global slope and chord construction}.}
+
+\lead{The span of a product drawing}
+Let $d(\mathcal S)$ be the supremal depth at which the both-even blocks on $2^d$ columns and $2^d$ rows can be realized by translates from a nonempty collection of shapes $\mathcal S$. Test points must be a Cartesian product with distinct coordinates on each axis. Both orderings and the shape for every individual block are free. Depth zero is allowed.
+
+\begin{theorem}\label{thm:tip-depth}
+Assume $a\le a'$ implies $1\le b'/b\le(a'/a)^2$ in $\mathcal S$. Let $h(\mathcal S)$ be the largest possible number of steps, allowing infinity, beginning at any $(a_0,b_0)$ and satisfying
+\[
+           a_i>a_{i-1},\qquad a_i/b_i^2\ge 2^{6i+10}a_{i-1}/b_0^2.
+\]
+Then $h(\mathcal S)\le d(\mathcal S)\le4h(\mathcal S)+13$.
+
+For the affine law of Theorem~\ref{thm:global-law} put $\lambda=|g'|$. On a closed interval of binary length $L\ge1$ the attainable depth plus one for $0\le\lambda\le1$ has order
+\[
+                           1+\sqrt L+(1-\lambda)L
+\]
+with absolute constants. For each fixed $1<\lambda<3$ the order is $1+\ln(1+L)$, with constants depending on $\lambda$. For $\lambda\ge3$ depth is at most nine.
+\end{theorem}
+\begin{proof}
+The first lower bound follows from Lemma~\ref{lem:tip} with $c_i=8^{-i-1}b_0$. For the converse suppose $d\ge10$. Scale by the axes of the level-zero ellipse of least horizontal semiaxis at that level. It contains all rows on one column, so the row span is at most two. Each even column block at a fixed level forms a consecutive physical interval of ranks, by intersecting its ellipse at one included row. The same holds for even row blocks. Odd blocks need no such property.
+
+A vertical chord of length at most $w\le2b$ puts its abscissa in one of two intervals at the horizontal tips, each of length at most $a(w/(2b))^2$ by $1-\sqrt{1-z}\le z$. For $w\le b/4$ every point in such a chord has vertical distance at most $w/2$ from the center, so its horizontal chord has length at least $a$.
+
+Put $m$ equal to the minimum of one and all horizontal semiaxes from level six onward. All labels there have $b\ge m^2$. The row coordinates lie in two intervals each of length at most $m^2$. This follows by subdivision at $m=1$. Otherwise take the column block of a label attaining $m$. It has span at most $2m$ and contains at least three level-zero even columns. At one bracketed by two others the level-zero ellipse has axes $A\ge1,B\le A^2$. Its horizontal chords at all rows have length at most $2m$ by the excluded neighbors. The rotated tip estimate gives the two intervals of lengths at most $B(m/A)^2\le m^2$.
+
+At level $i\ge6$ form disjoint triples of successive even row blocks in physical order. After discarding at most one triple across a gap, the total span of the others is at most $2m^2$. Thus the middle block of some triple is bracketed within
+\[
+            w_i\le 2m^2/(\floor{2^{i-1}/3}-1)\le16m^2 2^{-i}.
+\]
+Use that row block at level $i$. All its labels have vertical chords at included columns of length at most $w_i\le b/4$. Write $(A_i,B_i)$ for a shape of least horizontal semiaxis among these labels.
+
+The column block of the chosen minimizer at level $i+4$ contains eight even level-$i$ column blocks. Their physical spans are disjoint, so at most one crosses between the two tip intervals. At least three lie wholly in one tip interval. At an included row of the middle level-$i$ block, the horizontal chord of its own level-$i$ ellipse is bracketed by excluded columns in the other two blocks. Its length is at least $A_i$. This reasoning uses only the column sets across levels. Consequently
+\begin{equation}\label{eq:tip-recurrence}
+ A_i\le64m^4 2^{-2(i+4)} A_{i+4}/B_{i+4}^2,\qquad
+ A_{i+4}/B_{i+4}^2\ge 2^{2i+2} A_i/m^4 .
+\end{equation}
+The last bound exceeds $m^{-3}$. If $A_{i+4}\le1$ the ratio is at most $A_{i+4}^{-3}\le m^{-3}$. Hence $A_j>1,B_j\ge1$ for $j\ge10$. Starting at the normalizing shape take the minimizers at indices $10+4k$ for $1\le k\le\floor{(d-10)/4}$. The exponent $14+8k$ in \eqref{eq:tip-recurrence} suffices at each step, giving $d\le4h+13$.
+
+For the affine case orient the parameter forward after swapping axes and reversing levels if needed. Write each shifted binary parameter as $z$ with $|z|\le L$. Then $a=2^{(1+\lambda)z}$ and $b=a^{(\lambda-1)/(\lambda+1)}$. For $\lambda\ge1$ the argument above applies and, writing $z_i$ for the minimizing parameters, gives
+\begin{equation}\label{eq:tip-affine}
+          (3-\lambda)z_{i+4}\ge(1+\lambda)z_i+2i+2-4\log_2 m .
+\end{equation}
+For $\lambda\ge3$ the left side is at most $-\log_2 m$ and the right side at least $2i+2-3\log_2 m$, impossible. For $1\le\lambda<3$ put $r=(1+\lambda)/(3-\lambda)$, $k=\floor{(d-10)/4}$. Iterate from $z_{10}>0$ and compare to \eqref{eq:tip-rise}. For $d\ge24$ the minimum span is between absolute constant multiples of
+\[
+            \frac1{3-\lambda}\sum_{j=1}^k j r^{k-j}
+      \quad\text{and}\quad
+            \frac1{3-\lambda}\sum_{j=1}^d j r^{d-j},
+\]
+respectively. This gives quadratic span at one and exponential span for fixed inner slopes above one.
+
+For $\lambda<1$ use $m=1$ in the row estimate, retaining \eqref{eq:tip-affine} whenever both levels have $b\ge4w_i$ for all chosen labels. If $(1-\lambda)L<d/8$ and $d\ge24$, this holds from $\ceil{d/2}$ on since $b\ge2^{-d/8}$. Then $(1+\lambda)(z_{i+4}-z_i)\ge2i+2-2(1-\lambda)z_{i+4}\ge3d/4$. Summing on a progression of step four gives $L\gtrsim d^2$. In the other case $d\le8(1-\lambda)L$. For the two matching lower contributions use the quadratic-span construction above and, for gaps $3/(1-\lambda)$, the opposing axes changing at least eightfold in Theorem~\ref{thm:scale-bins}.
+\end{proof}
+
+For $n$ ordered shapes the chain length can be evaluated with $O(n^2)$ comparisons. For each fixed start choose the first larger feasible $a$ at each step. A smaller current $a$ only eases the next requirement, and the increasing thresholds allow one forward scan per start. For $1<\lambda<3$ compare binary parameters $q^j$ and $-q^j$ for $j\ge0$ and $q>1$ with $q\ge(1+\lambda)/(2(\lambda-1))$. On the positive list the depth is unbounded by the chord construction. On the negative list a second step from $x_0$ would require
+\[
+               (3-\lambda)(x_2-x_0)\ge(1+\lambda)(x_1-x_0)+22
+                                          >(3-\lambda)|x_0| ,
+\]
+since $x_1-x_0\ge(1-1/q)|x_0|$. Thus $d\le17$. These upper bounds concern the prescribed product traces. Other point placements can have higher cost.
+\sources{The \recent{c4-global-power-transition/palette.md}{intrinsic chain criterion} and the \recent{c4-global-power-transition}{span estimates}.}
+\else
+If $|\lambda|\ge3$, two distinct boundaries have at most two common points. Otherwise apply $\operatorname{diag}(e^{-s},e^s)$ to the triangle of three such points. Its area is unchanged and its side-length product must equal four times its area times $e^{g(s)}$. Each logarithmic side length has derivative in $[-1,1]$, with strict inequality for some side, so two different parameters would force $|\lambda|<3$. Equal parameters reduce to circles. The planar support and net theorems for pseudodisks now give both linear bounds~\cite{RR18,PR08,KS25}.
+
+For the inner slopes one can choose $d+1$ shapes with $c_i\le b_i/8$, $c_i\le c_{i-1}/8$ and $a_i(c_i/b_i)^2\ge16a_{i-1}$ for successive indices. In binary log coordinates, after reflection take $0\le\lambda<3$ and $c_i=8^{-i-1}\min_{j\le i} b_j$. For $\lambda\le1$ increase the parameter by at least $(6i+10)/(1+\lambda)$, and otherwise choose the next $x_i=s_i/\ln2$ with $(3-\lambda)x_i\ge(1+\lambda)x_{i-1}+6i+10$, starting at zero. A chord near the tip of shape $i$ then has vertical half-width between $c_i$ and $\sqrt3c_i$ across its assigned horizontal block. Hence the same two lower constructions apply up to $d=\floor{\log_2\min(t,R)}$. At $|\lambda|=1$ one axis is fixed, so the full primal grid applies.
+
+For a Cartesian product of test coordinates and a free choice of shape per both-even block, let $d$ be the maximal realizable depth on a parameter interval of binary length $L\ge1$. Writing $\lambda$ for the absolute slope, $1+d\asymp1+\sqrt L+(1-\lambda)L$ for $0\le\lambda\le1$, $1+d\asymp_\lambda1+\ln(1+L)$ for $1<\lambda<3$, and $d\le9$ for $\lambda\ge3$.
+
+The transposed drawing has ellipses centered at $(x_s,b_t)$ with semiaxes $(a_t,b_t)$ and data sites for the blocks. Set $(a,b)=(2^{f(B)},2^B)$ on an interval $I$ and $T=\sup\{|J|:J\subset I\text{ an interval},\ \operatorname{osc}_J f\le1\}$. A window of length $192\cdot3^d$ with $a$ varying by at most a factor of two gives depth $d$ by the prescribed-ratio construction with enlarged gaps. Thus $P\gtrsim R(1+\min\{\log R,\log(1+T)\})$. For concave $f$ with secants in $[-1,1/2)$ this drawing has maximal depth $d_*$ with $1+d_*\asymp1+\log(1+T)$. In particular a bounded depth at equal area constrains this drawing alone.
+\sources{The \derivation{05-global}{chord and depth estimates}, \derivation{05-shape-law}{balanced splitting argument} and \derivation{05-tangent}{common-tangent and sparse-tree bounds}.}
+\fi

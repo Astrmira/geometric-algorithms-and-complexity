@@ -1,25 +1,79 @@
-\begin{theorem}[Axis-ratio classification]\label{thm:bucket}
-Fix $0<l<h<\infty$ and let the horizontal to vertical semiaxis ratio lie in $(l,h)$. For $R=1/\eps\to\infty$ the worst minimum weak, dual strong and primal strong net sizes are respectively
-\[
- \Theta_{l,h}(R),\qquad
- \Theta_{l,h}(R\ln(2+\alpha(R))),\qquad
- \Theta_{l,h}(R\alpha(R)).
-\]
-The last two lower bounds allow a common interior point and a strict threshold. The primal upper bound permits mixed open and closed boundaries and costs $O((1+\log(h/l))R\alpha(R))$. At a single prescribed ratio the primal order is linear.
+Let $R=1/\eps\ge2$. For axis-parallel ellipses put $c\ge1$ and restrict the horizontal-to-vertical semiaxis ratio to $[1/c,c]$. An arbitrary interval $[l,h]$ reduces to this one with $c=\sqrt{h/l}$ by stretching the horizontal axis. Allow at most $s$ ratios and require all centers to lie on at most $t$ horizontal or vertical lines. The choices apply to all queries on one primal sample or to the input ellipses in the dual problem. We maximize over them separately. Both budgets may be positive integers or infinite.
+
+\begin{theorem}[Axis-ratio classification]\label{thm:bucket}\label{thm:joint}\label{thm:palette}
+For $c>1$ put $U=\min\{s,t,R\}$. The primal and dual strong costs satisfy, with absolute constants,
+\begin{align*}
+ P&\asymp R\bigl(1+\alpha(U)+\min\{\ln U,\ln(1+\ln c)\}\bigr),\\
+ D&\asymp R\bigl(\ln(2+\alpha(U))+\min\{s,\ln t,\ln R,\ln c\}\bigr).
+\end{align*}
+At $c=1$ both orders are linear in $R$. Either boundary convention and either choice of strict or non-strict heaviness give the same orders. Vertical lines suffice for the lower bounds.
+For fixed $c$ the weak cost is $\Theta_c(R)$.
 \end{theorem}
 
-The lower bounds for the two strong problems follow from Chapter~\ref{ch:cubic}. Before proving the upper bounds, choose one test per trace on a finite sample. Shrink open tests and enlarge closed tests by sufficiently small factors. Every sign is now strict, and moving the parameters slightly inward from ratio endpoints and perturbing repeated data into distinct sites preserves the entire table. The same procedure on one witness of each dual type preserves the requirements on every candidate subfamily. It also permits integer realization by simultaneous rational approximation and dilation. A bounded nonempty set of attainable integer optima has a largest member. In particular the primal supremum at a fixed threshold is attained.
+For a fixed interval of positive width without the other restrictions this gives $\Theta(R\alpha(R))$ and $\Theta(R\ln(2+\alpha(R)))$. The two lower bounds then allow a common interior point. At unrestricted span and without a line budget, the same formula gives $\Theta(R(1+\ln\min\{s,R\}))$ and $\Theta(R\min\{s,1+\ln R\})$. Thus even $s=\ceil{\ln R}$ can force the full logarithm in the dual cost.
 
-\section{Weak and dual nets}
-By scaling the horizontal coordinate, work first with $1\le a/b\le2$. On unremoved data take a heavy representative of smallest major radius $a$. Sample a square grid of spacing $a/4$ within the square of half-width $3a$ at its center, then remove the sites of that representative. Every other remaining heavy ellipse intersecting it contains a disk of radius $a/2$ within distance $a$ of a common point, in the following precise sense. Contract the second ellipse about that point by factor $a/a'$ where $a'\ge a$ is its major radius. The contracted ellipse lies in the original one by convexity, its center is at distance at most $a$ from the common point, and it contains the open disk of radius $a/2$ at that center. The grid hits this disk. Every unmet test therefore retains its original weight. The cost is at most $625\floor R$ per ratio interval of factor two. Separated clusters supply the matching linear lower bound. With a single ratio an affine map reduces the primal problem to disks~\cite{BGMR16}.
+It suffices to handle vertically aligned centers. Exchange axes for horizontal lines. For mixed orientations split the family in two, uniting the primal nets. In the dual problem use the same relative threshold in both parts, since a deep point is relatively deep in at least one nonempty part. Strictify the finite comparison table by shrinking open and enlarging closed ellipses about their centers. Vary the common scale of each ellipse further while holding its center and ratio fixed. Only finitely many scales give coincidence, tangency or a triple intersection with previously placed boundaries. Indeed the new quadratic restricted to an old curve has finitely many critical values, including when constant. One point per realized dual type suffices for this perturbation and restrictions preserve the old subfamily types. Primal copies may be separated generically afterwards.
+All thresholds here count input objects, including copies when used in a proof. For the unrestricted interval one may further move the ratios slightly into its interior and use rational approximation and common dilation to obtain integer data. At fixed threshold the set of possible integer optima is bounded and has a largest member.
+
+\section{Weak and dual nets}\label{sec:weak-dual}
+For the weak bound, by scaling the horizontal coordinate, work first with $1\le a/b\le2$. On unremoved data take a heavy representative of smallest major radius $a$. Sample a square grid of spacing $a/4$ within the square of half-width $3a$ at its center, then remove the sites of that representative. Every other remaining heavy ellipse intersecting it contains a disk of radius $a/2$ within distance $a$ of a common point, in the following precise sense. Contract the second ellipse about that point by factor $a/a'$ where $a'\ge a$ is its major radius. The contracted ellipse lies in the original one by convexity, its center is at distance at most $a$ from the common point, and it contains the open disk of radius $a/2$ at that center. The grid hits this disk. Every unmet test therefore retains its original weight. The cost is at most $625\floor R$ per ratio interval of factor two. Separated clusters supply the matching linear lower bound. With a single ratio an affine map reduces the primal problem to disks~\cite{BGMR16}.
 
 For the dual upper bound first assume a common interior point. Cut the angular circle at one direction and label each boundary by the four quadrants of its eccentric angle, splitting at the cut if needed. Two labels cannot alternate five times as strict radial winners. Indeed four crossings would be forced on the reference quadrant of the first ellipse, since each winning sample of that label and all intermediate angles lie in its angular interval. In coordinates making it the unit circle, the other boundary restricts to a diagonal quadratic plus linear terms. Substituting $\zeta=e^{it}$ gives a quartic with equal leading and constant coefficients, or at most two roots in the circular case. Four distinct roots on one closed quadrant cannot have product one, as their angle sum lies strictly between two consecutive multiples of $2\pi$. This proves the order-three bound $O(n(1+\alpha(n)))$ for the common-point union by \cite{Niv}.
 
-For a fixed ratio interval, affine normalization gives ratios in $[1,B]$ for fixed $B$. In a four-crossing pair normalize the horizontally smaller ellipse to the unit circle. Write the other as $u(x-s)^2+v(y-t)^2=1$. The quartic root sum gives $\|(s,t)\|\le|u-v|/\min(u,v)\le B^2-1$. The horizontal radius is at least one, the short radius at least $1/B$ and by intersection at most $B^2$, hence the long radius is at most $B^3$. The intersection contains a disk of uniformly positive radius in these normalized coordinates. Otherwise a convergent subsequence would give external tangency. The second quadratic restricted to the unit circle at that point has strictly positive second derivative, since the Hessian is positive definite and the normal derivative points against the circle's outward normal. All four crossings would converge to this point, contradicting strict local convexity.
+In a word $W$ with no equal neighbors or alternating subsequence $ABABA$ on distinct letters, join two letters in a graph if $ABAB$ occurs in either orientation. Let $h(W)$ be the largest number of letters common to three successive disjoint intervals of $W$, using zero if none. These common letters form a clique. In fact three permutations of them in the intervals must have orders $\pi,\pi^{\rm rev},\pi$, since two equal consecutive orders on a pair would create five alternating occurrences.
 
-At dyadic horizontal scale $s_0$ group ellipses of horizontal radius in $[s_0,2B^3s_0)$ by the grid points they contain, at sufficiently small fixed mesh proportional to $s_0$. Each ellipse enters $O_B(1)$ groups and every four-crossing pair appears together. Each exposed intersection from such a pair is exposed locally. For convex sets the regular-intersection bound of Pach and Sharir~\cite{PS} bounds the remaining exposed intersections by twice these plus $6n$ for $n\ge3$. This proves the hereditary union bound. A generic perturbation here is justified by the finite dual witnesses above. Together with the ray argument of Section~\ref{sec:dual-lower} this also gives the tight union order.
+\begin{lemma}\label{lem:capped-word}
+For $1\le w\le n$, the maximum length on $n$ letters under any one of the caps $h(W)\le w$, clique number at most $w$, or chromatic number at most $w$, is $2n\alpha(w)+O(n)$ with absolute error constant.
+\end{lemma}
+\begin{proof}
+Mark first and last occurrences, marking a singleton once. Cut after every $w$th mark. In each piece every letter either has a mark there or occurs on both sides as well. Hence the piece has at most $2w$ letters and the sum of the piece alphabet sizes is at most $6n$.
 
-The union-to-shallow-cell lemma and net theorem of Mustafa and Varadarajan~\cite[Lemma 47.1.7 and Theorem 47.4.5]{MV17} now give the stated dual upper bound. The shallow-cell factor is $O(2+\alpha(n))$. The same argument for a common point does not require any ratio restriction.
+In a piece on $d$ letters cut greedily into blocks of distinct letters, beginning a new block on a repeat $A$. At such a cut the last letter $B$ of the preceding block is different from $A$. If $B$ occurred both before and after that block, there would be a subsequence $BABAB$. Thus each cut charges a first or last occurrence within the piece. There are at most $2d+1$ blocks. Project separately onto letters occurring only in this piece, also later only, also earlier only, or on both sides. Compress adjacent repeats in each projection. At most $2d$ terms per projection are lost, since each nonempty projected block has distinct letters and each join costs at most one. The second and third projections forbid four-term alternations, and the fourth forbids $ABA$ by adjoining $B$ at both ends. Their compressed lengths total $O(d)$. For the $\ell$ letters local to this piece the ordinary order-three bound is $2\ell\alpha(\ell)+O(\ell)$~\cite{PettieDS,Niv}. Sum using $\sum\ell\le n$ and $\alpha(2w)\le\alpha(w)+O(1)$.
+
+Conversely split the alphabet into $\ceil{n/w}$ nearly equal parts, each of size between $w/3$ and $w$. Concatenate extremal order-three words on the disjoint alphabets. Across parts there is no $ABAB$, so $w$ colors suffice. The lower bound of Nivasch~\cite[Theorem 1.6]{Niv} and the constant-factor stability of $\alpha$ give the matching estimate.
+
+For the convention in Chapter~\ref{ch:cubic}, $A_{i+1}(3)=A_i(4)\ge2A_i(3)$ for $i\ge2$. In the convention of~\cite{PettieDS}, $B_1(j)=2^j$, $B_i(1)=2$ and $B_i(j)=uB_{i-1}(u)$ for $u=B_i(j-1)$, $i,j\ge2$. One has $A_{i+1}(j)\le B_i(j)\le A_{i+1}(3j)$ by induction. For the upper bound use $B_i(2)=2^{i+1}\le A_{i+1}(6)$. For $j\ge3$ and $i\ge2$, $u\ge4$ gives $uA_i(3u)\le A_i(4u)\le A_i(A_i(u))$. The two iterations fit in the three reserved steps. Thus $B_i(3)\le A_{i+1}(9)\le A_{i+2}(4)=A_{i+3}(3)$ for $i\ge1$, enough for the additive error.
+\end{proof}
+
+For the dual common-interior argument, label the radial maximum by eccentric quadrants split at the direction cut, at most five labels per ellipse. The word excludes $ABABA$ as before. Equal ratios exclude $ABAB$. For the second coloring use the vertical center line and the left or right side of that line occupied by the quadrant. In an $ABAB$ pattern the first two forced crossings belong to the angular interval of the first quadrant and the last two to that of the second. Equal colors would put all three on the same side of a common line, contradicting the quadratic comparison in $y$. Labels of one ellipse cannot alternate. By Lemma~\ref{lem:capped-word}, writing $a(u)=1+\alpha(u)$, the common-interior union complexity is
+\begin{equation}\label{eq:joint-ray}
+                       O(n\,a(\min\{s,t,n\})).
+\end{equation}
+The factor two for sides and the factor five for labels change the inverse Ackermann term by at most an additive constant.
+
+\lead{Hereditary union complexity}
+In a four-crossing pair of horizontal semiaxes $a_0\le a_1$ stretch the smaller to the unit circle and write the other equation as $(x-p)^\top B(x-p)=1$, $B=\operatorname{diag}(u,v)$. The quartic on the circle has leading coefficient $(u-v)/4$ and next coefficient $-up_1+ivp_2$. Thus $u\ne v$ and the root sum gives $\|Bp\|\le|u-v|$. With $M=\max(u,v)$ and $\mu=\min(u,v)$, at any crossing
+\[
+    1\le\sqrt M+\|Bp\|/\sqrt\mu\le\sqrt M(1+\sqrt{M/\mu})
+          \le c^2(a_0/a_1)(1+c^2).
+\]
+In particular $a_1/a_0\le2c^4$.
+For a four-crossing pair as above there is a closed disk of radius $a_0/(4c^2)$ inside both ellipses. At the four corners of the intersection the arcs of outward normals have disjoint interiors by strict convexity. At least one corner $p$ has exterior angle at most $\pi/2$. Each ellipse admits an interior tangent disk of radius $r=a_0/c^2$ there. In fact for long and short semiaxes $L,\ell$ its defining quadratic has gradient norm at least $2/L$ at $p$ and quadratic term of norm $1/\ell^2$. If $n$ is its outward unit normal, $\|v+rn\|\le r$ gives $n\cdot v\le-\|v\|^2/(2r)$. Since $r\le\ell^2/L$, the open tangent disk lies strictly inside. The centers of the two disks are at distance at most $\sqrt2r$, so the disk of radius $r/4$ at their midpoint works.
+
+At each dyadic $z$ group ellipses of horizontal semiaxis in $[z,4c^4z)$ by contained grid points of mesh $z/(8c^2)$. Every four-crossing pair occurs together, by the common disk and $a_1/a_0\le2c^4$. An ellipse of semiaxes $a,b$ enters $O(c^4 ab/z^2)$ groups at each applicable scale, in total $O(c^{12}b/a)=O(c^{13})$. Every exposed four-crossing vertex is exposed in a group. Use \eqref{eq:joint-ray} and the regular-vertex estimate of Pach and Sharir~\cite[Theorem 1]{PS} for the other exposed vertices. This gives hereditary union complexity
+\[
+                O(c^{13} n\,a(\min\{s,t,n\})).
+\]
+
+Independently of span, on one vertical center line $X$ the union at height $y$ is a single centered horizontal interval when nonempty. Its squared half-width is the upper envelope of the quadratics $a_i^2-(a_i/b_i)^2(y-t_i)^2$ and zero, with zero denoting emptiness. This uses $O(n_X)$ pieces for $n_X$ ellipses by the order-two bound. Overlay two such height partitions. Within each of $O(n_X+n_Y)$ intervals the endpoints come from two fixed ellipses, with at most four intersections. There are constantly many endpoints per breakpoint. Same-line changes cost $O(n_X)$, including caps. Summing over occupied pairs of lines gives $O(tn)$. Here the orientations were separated at the level of the net problem.
+
+For clarity suppose the hereditary estimate is $O(n\Phi(n))$ with nondecreasing $\Phi\ge1$. On $u$ sampled ellipses the number of types of any fixed maximum depth $K$ is $O_K(u\Phi(u))$. At an intersection incident to a shallow face, retaining the two defining curves and omitting all other covering ellipses under independent half-sampling exposes the vertex with probability at least $2^{-K-2}$. At most four faces meet a vertex. Faces without vertices charge to entire uncut curves and the exterior. Strict witnesses suffice and repeated sample entries may be collapsed without increasing depth or identifying distinct types.
+
+For the layer of types of size $[k,2k)$ put $r=n/k$. Take a maximal family of $p$ representatives with pair intersections below $k/4$. Their symmetric differences exceed $k$. In $l=\ceil{8(v+1)r}$ draws with replacement, let $P_j$ count distinct projections on the first $j$ entries, where $v$ bounds the VC dimension. Weight each unit Hamming distance edge between projections by the smaller endpoint multiplicity. Its total weight is at most $vp$ by applying the unit-distance graph bound at each multiplicity level. For completeness this bound on a family of binary words follows by deleting one coordinate and inducting on the union and intersection of the two sections. Their dimensions are at most $v,v-1$, and the deleted edges are counted by the size of the intersection.
+
+In one prefix class of size $a$, let the last draw split it into $a_0,a_1$. Then
+\[
+ \mathbb E\min(a_0,a_1)\ge\mathbb E(a_0a_1)/a
+      =\frac1{an}\sum_{\{T,V\}\text{ in class}}|T\triangle V|
+      \ge(a-1)/(2r).
+\]
+Treating each coordinate in turn as last counts each unit edge once. Thus $l(p-\mathbb E P_{l-1})/(2r)\le vp$. The expected projection loss is below $p/4$. By Markov, the expected number of original representatives with projected depth above $100(v+1)$ is also below $p/4$, since the mean depth is at most $2l/r$. Some sample gives at least $p/2$ distinct shallow types. Hence $p=O(r\Phi(Cr))$.
+
+Each neighbor contains at least one eighth of a representative. A round of $O(r)$ draws has probability at least $1/2$ of hitting all neighbors of any given representative by a constant-threshold VC net inside it. Thus $O(1+\ln\Phi(Cr))$ rounds leave $O(r)$ constant-cost repairs in expectation. Doubling $k$ from $\ceil{n/R}$ gives $\sum r\le2R$. This is also the union-to-shallow-cell mechanism of~\cite{MV17}. The two union estimates therefore give respectively
+\[
+    O\bigl(R(\ln(2+\alpha(U))+\ln c)\bigr),\qquad O(R(1+\ln t)).
+\]
+Also $O(Rs)$ follows by applying the disk bound on the ratio classes at the same relative threshold, and $O(R(1+\ln R))$ by VC sampling. Taking the minimum proves the dual upper bound.
 
 \section{An integer reweighting principle}\label{sec:guards}
 We give the primal proof separately. A column may be counted on a subset $B_i$ of its full trace $C_i$, while repairs may use any original site. In a multiset of $n$ rows let $U_i$ be the copies belonging to $B_i$. Fix $R_0\ge1$. Assume that in every subfamily with $k\le|U_i|<2k$, $128\mid k$ and $n/k\le R_0$, each column can be assigned a set $G_i$ of at most $L$ points hitting $C_i$. Call a family separated if for every pair at least one of $G_i,G_j$ misses the other's full trace. Suppose no separated family $S$ has both
@@ -29,7 +83,17 @@ We give the primal proof separately. A column may be counted on a subset $B_i$ o
 \end{equation}
 for a fixed positive integer $A$. Then all full traces with count at least $k$ can be hit with $8ALn/k$ points.
 
-Indeed maximize $|S|$ subject to separation, $|S|k\le2An$ and $\sum d_x^2\le66A|S|k$. Then $|S|k<An$. Each trace missed by the union of these guards has $\sum_{x\in U_j}d_x\ge32Ak$, since otherwise adjoining it increases the square sum by at most $2k+64Ak$ and preserves separation. First handle counts at least $2k$ recursively at twice the threshold. Pay at most $2ALn/k$ for the selected guards of the remaining layer. Give each row multiplicity $d_x$, with total at most $4An$, and recurse on the missed traces at threshold $32Ak$. The two recursive ratios are at most one half and one eighth of the original one. Induction on $\floor{n/k}$ gives the claim, beginning with $n<k$. Initially replicate each row 128 times if necessary.
+The hypothesis applies to every multiset formed from the original rows. A copy has its own index for counting. A selected copy projects to its original site for hitting. Initially multiply both the multiplicities and the threshold by 128 if necessary. This preserves $n/k$.
+
+For $k\le n$, first recurse at threshold $2k$ on counts at least $2k$. In the remaining layer choose the guards before selecting a subfamily. Maximize $|S|$ subject to separation, $|S|k\le2An$ and $\sum d_x^2\le66A|S|k$. Since $132A^2 n<160A^2n$, condition~\eqref{eq:load} forces $|S|k<An$. If the selected guards miss $C_j$, every selected $G_i$ misses it, so adjoining $j$ preserves separation. The size constraint survives since $k\le n$. The change in the square sum is
+\[
+ |U_j|+2\sum_{x\in U_j}d_x.
+\]
+If the sum over $U_j$ were below $32Ak$, this change would be at most $2k+64Ak\le66Ak$, contrary to maximality. Hence after replacing row $x$ by $d_x$ copies, every missed column has count at least $32Ak$. The new number of rows is $n'=\sum_xd_x\le4An$. Recurse on those missed columns. With $r=n/k$, the two recursive ratios are at most $r/2$ and $r/8$. Both remain within $R_0$. Induction on $\floor r$, starting with $n<k$, pays at most
+\[
+ 8AL(r/2)+2ALr+8AL(r/8)=7ALr\le8ALr
+\]
+including the guards of the selected family.
 
 \section{Unique winners and repeated group labels}
 Suppose each column in a layer belongs to a group with an order on its rows. It has at least $k/16$ marked rows in its counted trace. Write $p_x$ for the number of groups incident to $x$ through counted traces. Suppose for a separated family satisfying \eqref{eq:load} that
@@ -40,11 +104,11 @@ Let $H=16384$. On the rows $W$ with $d_x\le HA$ having two marks of one group, k
 \[
  An/16\le |S|k/16\le An/32+160An/H+HA|W|,\qquad n\le64H|W|.
 \]
-Outside $W$ either the marks have distinct groups or $d_x\le d_x^2/(HA)$. Retain each label independently with probability one half. Some realization leaves the prescribed pair as the only two covering counted columns at at least $2^{-HA}|W|$ rows.
+Outside $W$ either the marks have distinct groups or $d_x\le d_x^2/(HA)$. Retain each column independently with probability one half. At $x\in W$ the prescribed pair is the exact set of surviving columns counted at $x$ with probability $2^{-d_x}\ge2^{-HA}$. By linearity of expectation one choice works at $2^{-HA}|W|$ or more rows.
 
 Assume within each group that no five rows alternate in the marked part of one column outside the other counted trace. For each distinct surviving pair choose one row and sort these rows in the group order. A second half-sample makes adjacent different pairs yield different unique marked winners with probability at least $1/16$ as in Section~\ref{sec:dual-lower}. The word of unique marked winners after removing consecutive repetitions has no five-term alternation. By the order-three bound its length on $u$ labels is at most $K u$ with $K=O(1+\alpha(2AR_0))$, since $|S|\le2AR_0$. With four-term alternations forbidden one can take an absolute $K$ by the order-two bound. Hence the number of distinct pairs over all groups is at most $(16K+17)|S|$.
 
-If each pair of marks in a separated group has intersection below $k/D$, counting the surviving rows gives
+To see the pair count explicitly, let $b_g$ be the number of chosen rows for distinct pairs in group $g$, and $u_g$ its number of labels in $S$. Each successful adjacency forces a change between consecutive retained unique winners, since we use only the chosen rows. Thus $(b_g-1)/16\le K u_g$ for $b_g>0$. Sum using $\sum_g u_g=|S|$. If each pair of marked sets in a separated group has intersection below $k/D$, each surviving pair accounts for fewer than $k/D$ rows. Counting the surviving rows gives
 \[
  D n\le64H\,2^{HA}(16K+17)|S|k
        \le128H\,2^{HA}(16K+17)An.
@@ -56,22 +120,16 @@ At the outer level count the full trace. In a group let $Y$ be a common ordered 
 
 On $C_E$ take a constant-size VC net at relative threshold $1/(2\Gamma)$. On $B_E$ take the first and last positions $a,b$ and every $\max(1,\floor{k/D})$th position. If a required column $F$ survives, its first and last common marks $u,w$ enclose a selected position $z$, so $a<u<z<w<b$. Set $t=k/128$. At least $t$ entries of $B_F$ lie before $a$ or at least $t$ lie after $b$. Otherwise the $2t$ entries preceding $u$ and those following $w$ in $B_F$ supply $x\in(a,u)$ and $y\in(w,b)$ outside $C_E$, since the full intersection has size below $t$. Then $a,x,z,y,b$ give the forbidden alternation.
 
-Take the family extending right, reversing order for the other side. Let $s_F=\min D_F$ and $R_F=B_E\cap C_F\cap[s_F,\infty)$. It contains the common marks and lies in $B_F$ by the interval property. If $F,G$ have original full intersection below $t$, then $R_F,R_G$ cannot have four exclusive alternating positions. Indeed for an alternation $F,G,F,G$ the last three are genuinely exclusive in the full traces, since both suffixes have started. Before $s_F$ and after $b$ there are entries of $B_F\setminus C_G$, completing five terms. This argument does not require exclusivity of the first entry in the full traces.
+Take the family extending right, reversing order for the other side. Let $s_F=\min D_F$ and $R_F=B_E\cap C_F\cap[s_F,\infty)$. The interval $J_F$ contains $s_F$ and extends past $b$, so $D_E\cap D_F\subseteq R_F\subseteq B_F$. Suppose now that $|C_F\cap C_G|<t$. This is a separate pairwise condition on $F,G$, imposed by the inner guards below.
 
-Apply Section~\ref{sec:guards} internally with count $R_F$ on $B_E$ and full demand $C_F$. In every reweighted layer prepay the original full-intersection guards at threshold $t$, and a constant-relative VC net of its counted trace to force pairwise counted intersections below $k'/D'$ for its current threshold $k'$. The suffix restriction increases the trace count on $m$ sites by at most $m+1$, so VC dimension stays bounded. Use a single group, $A'=32$, marking every counted row. Then $32\sum p_x\le A'n'$ automatically, and the preceding four-term argument permits constant $K',D'$. The internal cost is $O_\Gamma(|B_E|/\ceil{k/D})=O_\Gamma(D)$. The original full intersections in this argument are measured before internal reweighting. Thus an outer separated family indeed has both small full intersections and small marked intersections.
+If $p_1<p_2<p_3<p_4$ alternate exclusively between $R_F$ and $R_G$, starting in $R_F$, then $s_F\le p_1$ and $s_G\le p_2$. From $p_2$ onward both suffixes have started, so $p_2,p_3,p_4$ are exclusive also in the full traces. The $2t$ members of $B_F$ before $s_F$ and the at least $t$ members beyond $b$ provide $x<s_F$ and $y>b$ in $B_F\setminus C_G$. Now $x,p_2,p_3,p_4,y$ give the forbidden five terms. This argument never uses full exclusivity at $p_1$. Exchanging $F,G$ excludes the reverse order.
 
-\section{An exclusive chord cannot cross at very different scales}
-Normalize ratios into $[1,2]$. Suppose the horizontal radius of $F$ is at least 200 times that of $E$. Send $E$ to the unit disk and write $F=\{Q<1\}$ with $Q=A(x_1-c_1)^2+B(x_2-c_2)^2$ and $M=\max(A,B)\le10^{-4}$, $A,B\ge M/4$. Suppose the two chords joining pairs strictly inside one and outside the other cross at $z$, with endpoints $z+ru,z-su$ for the disk and $z+tv,z-wv$ for $F$, unit directions and positive lengths. Write
-\[
- S=1-\|z\|^2,\ T=1-Q(z),\ f=2z,\ g=\nabla Q(z),\
- U=Au_1^2+Bu_2^2,\quad V=Av_1^2+Bv_2^2 .
-\]
-Eliminating the linear terms by weighting the opposite endpoints by their opposite lengths gives
-$0<rs<S<tw$ and $0<twV<T<rsU<MS$. Thus $tw<4S$. The disk inequalities give $r,s\le5$ and $S<4w+w^2$, hence $t,w\le20$ by considering $w\le1$ and $w>1$ and interchanging the two. For $d=T/S$ subtract $d$ times the disk power from the other power. Then
-\[
- U>d>V,\quad |(g-df)\cdot u|\le20(U-d),\quad |(g-df)\cdot v|\le20(d-V).
-\]
-Since $U-V=(A-B)(u_1v_2+u_2v_1)\det(u,v)$, inversion of this two-row system gives $|(g-df)_i|\le40M$, even for almost parallel chords. Then $|g_i|\le42M$, contradicting $M(1-M)\le M Q(z)\le\|g\|^2\le2(42M)^2$.
+Apply Section~\ref{sec:guards} internally with count $R_F$ on $B_E$, threshold $\ceil{k/D}$ and full demand $C_F$. In each inner layer at threshold $k'$ use two guard sets per column. The first is a VC net on the original $C_F$ at relative threshold $1/256$, sufficient to hit every $C_G$ with $|C_F\cap C_G|\ge t$ since $|C_F|<2k$. The second is a VC net on the current copies of $R_F$ at relative threshold $1/(2D')$. It hits every counted intersection of size at least $k'/D'$. Both guarantees are symmetric. Thus separation gives both strict intersection bounds, each in its own measure. The suffix restriction multiplies the number of traces on $m$ sites by at most $m+1$, so VC dimension stays bounded. In the inner order place copies of a row consecutively. An exclusive alternation projects to one on the original rows, since consecutive terms of opposite type cannot be copies of one row.
+
+Use a single group, $A'=32$, marking every counted row. Then $32\sum p_x\le A'n'$ automatically. The four-term exclusion permits an absolute word constant $K'$, so choose $D'$ as a constant before forming the guards. The two sides together cost $O_\Gamma(|B_E|/\ceil{k/D})=O_\Gamma(D)$. Thus an outer separated family has both small full intersections and small marked intersections.
+
+\section{When exclusive chords cross}
+Suppose chords with four distinct endpoints cross at an interior point. Each joins two sites strictly inside one ellipse and strictly outside the other. Both ellipses contain the crossing point and the four rays through the endpoints give alternating comparisons of their radial extents. Hence the boundaries cross at least four times. The quartic estimate above forces the horizontal semiaxes to be within a factor $2c^4$. In particular the factor is at most 32 for ratios in $[1,2]$.
 
 \section{A sweep and its sampling consequence}
 For a finite set $Z$ with distinct horizontal coordinates, consider labeled segments with distinct endpoint pairs and no vertex in a segment interior. Assume crossings with four distinct endpoints require equal labels. The number of incidences between vertices and distinct labels of their incident segments is at most $14|Z|$.
@@ -80,25 +138,25 @@ Orient rightward and take one representative per label at each source. For conse
 
 Suppose there are $J$ colors and exclusive crossings between same-color columns require the same group. Sample rows independently with probability $1/Q$, $Q=4k$. For each column with exactly two sampled rows draw the corresponding segment with group as label. For each incidence $(x,g)$ fix a column of group $g$ through $x$. The probability of obtaining the segment through $x$ and a given other member is at least $1/(2Q^2)$ by a union bound. These events are disjoint over at least $k/2$ choices. If $T$ counts sampled vertex-group incidences before deleting repeated edges, $\sum p_x\le16Q\,\mathbb ET$.
 
-Keep one column per endpoint pair. Convexity excludes an interior sampled vertex, and at a crossing with distinct endpoints both chords are exclusive. Apply the sweep separately per color. Each deleted edge costs at most two incidences. For columns $i,j$ set $u_{ij}=|C_i\cap C_j|$. The probability of two sampled common sites is at most $u_{ij}^2/Q^2$. Since $u_{ij}<k/\Gamma$ for separated pairs,
+Keep one column per endpoint pair in each color. Convexity excludes an interior sampled vertex, and at a crossing with distinct endpoints both chords are exclusive, since each column contains only its two sampled endpoints. Apply the sweep separately per color. If $v$ columns yield the same edge, $v-1\le\binom v2$ and each deletion loses at most two incidences. Put $u_{ij}=|C_i\cap C_j|$ in the present outer multiset. Two common sampled sites occur with probability at most $\binom{u_{ij}}2/Q^2$, so
+\[
+ \mathbb ET\le14Jn/Q+2Q^{-2}\sum_{i<j}u_{ij}^2,\qquad
+ \sum_{i<j}u_{ij}=\sum_x\binom{d_x}2 .
+\]
+Use $\sum p_x\le16Q\,\mathbb ET$, $Q=4k$ and $u_{ij}<k/\Gamma$ for separated pairs. Even using $\sum_x\binom{d_x}2\le\sum_xd_x^2$ gives
 \[
  \sum p_x\le224Jn+(8/\Gamma)\sum_x d_x^2 .
 \]
 Choose $A=64\cdot224(J+1)$, $\Gamma=64\cdot8\cdot160A$. Under \eqref{eq:load} the required $32\sum p_x\le An$ follows.
 
 \section{Producing the groups and the forbidden word}
-Write each ellipse as center $(h,t)$ and radii $(a,b)$, $1\le a/b\le2$. At scale $s=2^j\le a<2s$ group by $j$, by the four bins $\floor{32w/s}$ for $w=h,t,a,b$, and by one of eight signed coordinate permutations. Choose the permutation for each column so at least an eighth of its sites satisfy $0\le x-h\le3a/4$ and $y\ge t$ in the transformed coordinates. This is possible since two normalized coordinates cannot both exceed $3/4$ in absolute value. Color by $j\bmod9$, bins modulo 256 and the permutation. If scales differ in one color the ratio exceeds 256. At equal scale, intersecting columns have center differences below $4s$, so equal residues force equal bins. The chord condition follows with $J=9\cdot256^4\cdot8$.
+At the start of each outer layer, perturb its finitely many copies independently to have distinct coordinates on both axes, keeping every full incidence by strictness. Fix these positions and the groups for the whole layer before selecting the separated family. Project guards back to the original sites at the end.
+
+Write each ellipse as center $(h,t)$ and radii $(a,b)$, $1\le a/b\le2$. At scale $s=2^j\le a<2s$ group by $j$, by the four bins $\floor{32w/s}$ for $w=h,t,a,b$, and by one of eight signed coordinate permutations. Choose the permutation for each column so at least an eighth of its sites satisfy $0\le x-h\le3a/4$ and $y\ge t$ in the transformed coordinates. This is possible since two normalized coordinates cannot both exceed $3/4$ in absolute value. Color by $j\bmod9$, bins modulo 256 and the permutation. Use the original axes for the scale and chord comparison. If scales differ in one color the horizontal radii differ by a factor greater than 256. At equal scale, intersecting columns have center differences below $4s$, so equal residues force equal bins. The chord condition follows with $J=9\cdot256^4\cdot8$.
 
 Within a group take the common rows $Y$ satisfying $|(x-h)/a|\le7/8$ and $(y-t)/b\ge-1/8$ for every member. The chosen eighth for each column lies in $Y$, since parameters differ by at most $s/32$, at most $1/16$ of either relevant radius. Let $B_E=C_E\cap Y\cap\{x\ge h_E\}$. Order by the transformed horizontal coordinate, made distinct along both axes by perturbation.
 
 For two columns take $E$ with smaller horizontal center. Every alternating row lies to its right. Set $u=(x-h_E)/a_E$, $v=\sqrt{1-u^2}$, and evaluate the other ellipse's power on $(x,t_E+b_Ev)$. At $B_E\setminus C_F$ the power is positive, and at $B_F\setminus C_E$ it is negative. Indeed $v>1/4$, the vertical centers differ by at most $b_E/16$, and the common window excludes the lower arcs. This power has form $Au^2+Bu+C+Dv$. Five strict alternating signs would force four zeros. If $D\ne0$, its third derivative $-3Du(1-u^2)^{-5/2}$ has constant nonzero sign in the open interval between the outermost zeros, contradicting Rolle's theorem. A quadratic cannot alternate five times either.
 
-All hypotheses of Sections~\ref{sec:guards}--\ref{sec:ends} now hold on every multiset. The VC steps apply because the full predicate uses five features $1,x,y,x^2,y^2$. Taking $k=\ceil{\eps n}$ gives cost $O(R\alpha(R))$ in each normalized ratio interval. Cover $[l,h]$ by $\max(1,\ceil{\log_2(h/l)})$ such intervals and unite the nets. This proves Theorem~\ref{thm:bucket}.
-
-\section{A fixed smooth arc and analytic arcs}
-In the local construction of Section~\ref{sec:patch} the vertical perturbations $ut^3y_i$ can be prescribed by smooth functions with disjoint small supports around the distinct parameters $tx_i$. Translate the finite abscissas to be positive first. Enumerate the countably many realizable finite Boolean tables and requested accuracies, repeating each with arbitrarily small tolerances. Place their finite parameter sets in disjoint successive positive intervals tending to zero. At step $n$ fix $t$ first and the bump functions interpolating $t^3y_i$, then take $u$ so small that all signs persist and derivatives through order $n+2$ have norm at most $\delta 2^{-n}$. The sum has uniformly convergent derivatives of each fixed order, and is flat at zero. Choosing small $\delta$ keeps curvature nonzero. Thus a single smooth arc supports the lower bound on each initial subarc.
-
-For a fixed compact real analytic parametrized arc the restrictions of $1,x,y,x^2,y^2$ span a finite-dimensional space. Use a basis of restrictions and normalize its coefficients to lie on a sphere. At every coefficient-parameter pair some derivative is nonzero, by analyticity. Compactness supplies finitely many neighborhoods where a specified derivative stays nonzero. Rolle's theorem gives a uniform bound on isolated zeros. Identically zero restrictions give the empty open trace. Every test is therefore a union of a bounded number of intervals in parameter order. Taking regularly spaced sample ranks gives linear nets.
-
-For a smooth arc of nonzero curvature, failure of such a uniform bound in a closed ratio interval forces infinite-order contact with a genuine ellipse. Indeed normalize the five quadratic coefficients before taking a convergent subsequence. If no limit has all derivatives zero at a point, the same compactness argument applies. The two nonnegative quadratic coefficients have comparable sizes. If both vanish, a nonzero affine function flat to second order contradicts independence of the velocity and acceleration. If both are positive, completing squares gives a real ellipse because a point conic would have positive second derivative along the arc at its only zero. This proves the necessity of contact and explains why smoothness alone permits the preceding example.
-\sources{Notes 32, 37, 38e, 38jo--38jv and 38jx--38ka. The formal proof replaces the derivative argument by a four-point secant comparison and proves the required word bound internally.}
+All hypotheses of Sections~\ref{sec:guards}--\ref{sec:ends} hold on every multiset. The five features $1,x,y,x^2,y^2$ give bounded VC dimension. Taking $k=\ceil{\eps n}$ proves the primal upper bound for a single factor-two interval without a cap on the alphabet. Uniting the nets on $\max(1,\ceil{\log_2(h/l)})$ intervals gives $O((1+\log(h/l))R\alpha(R))$. To recover the sharper additive dependence in Theorem~\ref{thm:bucket} we next count which scales need a separate repair.
+\sources{Notes 32, 37, 38e, 38jo--38jv and 38jx--38ka. For the quadrant test the formal proof replaces the derivative argument by a four-point secant comparison and proves the required word bound internally.}

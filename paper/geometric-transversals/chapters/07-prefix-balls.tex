@@ -1,0 +1,150 @@
+\section{A ball for every switched prefix}\label{sec:prefix-balls}
+
+A simultaneous realization problem separates two questions about the same sites. Can all the prescribed traces be drawn? How many more sites must a net select if the center and radius are then allowed to vary freely?
+
+Fix integers $q\ge2$ and $d\ge1$. Use digits in $\{0,\ldots,q-1\}$. A site is a layer $0\le h\le d$ and a word $W=(0,w_1,\ldots,w_{d-1},0)$. A query specifies words $A=(0,a_1,\ldots,a_d)$ and $B=(b_0,\ldots,b_{d-1},0)$. It contains the site precisely when
+\begin{equation}\label{eq:prefix-criterion}
+ W_i=A_i\quad(i\le h),\qquad W_i=B_i\quad(i\ge h).
+\end{equation}
+The overlap at $h$ is intentional. A query hits one site at each layer with $A_h=B_h$ and no others.
+
+\begin{theorem}\label{thm:prefix-balls}
+There is a single configuration of $(d+1)q^{d-1}$ distinct rational sites in $\R^3$ on which all $q^{2d}$ queries in \eqref{eq:prefix-criterion} are strict traces of bounded open balls. The sites, centers and squared radii have bit length $O(d^2\log q)$ per entry. More precisely, one may use the common denominator
+\[
+                     H=64(16q)^{32(d+1)^2}
+\]
+and integer numerators of absolute value at most $2H$.
+\end{theorem}
+
+\begin{proof}
+The center $(u,v,z)$ is chosen equidistant from the skew lines $(t,0,0)$ and $(0,t,1)$. Put $n=d+1$, $L=16q$ and
+\[
+ D_i=L^{-8n(n-i)},\quad E_i=L^{-2n-i},\quad
+ u=\sum_i D_i B_i,\quad v=\sum_i E_i A_i,\quad
+ z=(1+u^2-v^2)/2.
+\]
+Take squared radius $v^2+z^2$. For a site define
+\[
+ G=\sum_{i\ge h}D_iW_i,\qquad K=\sum_{i\le h}E_iW_i,\qquad
+ \delta=E_h,\quad a=D_h/8,\quad b=a^2,\quad
+ J=(G^2+K^2-\delta^2/4)/2 .
+\]
+Place the site at $(p,bK,b)$ with $p=G+a(1+J)$. Its height determines the layer. Its second coordinate then gives $K$, and for fixed $K$ the first coordinate increases strictly in $G$. Dominance of the largest differing place shows that $G,K$ determine the word. For precision, put $M=L^{8n^2}$. Then $M$ clears every digit weight, hence also $G,K,u,v$ and $\delta$. The denominator $8M^2$ clears $J$, so $64M^3$ clears all three site coordinates. The denominator $2M^2$ clears $z$, and $4M^4$ clears the squared radius. Thus $H=64M^4$ works simultaneously. The bounds below give absolute value at most one for $G,K,u,v,D_h,\delta$ and hence at most two for every output entry.
+
+Write $F$ for squared distance minus squared radius. The choice of $z$ cancels a common quadratic term, and the displacement $aJ$ cancels the baseline at $u=G$. Explicitly,
+\begin{align*}
+ F(u,v)&=(u-p)^2-bu^2+b\bigl((v-K)^2-(1-b)(1+K^2)\bigr),\\
+ F(G,v)/b&=(v-K)^2-\delta^2/4+J^2+b(1+K^2).
+\end{align*}
+Geometric summation gives $0\le v,K\le L^{1-2n}/8$, $0\le u,G\le L^{1-8n}/8$, $|J|\le L^{2-4n}$ and $\delta\ge L^{1-3n}$. In particular the squared radius is positive, and
+\[
+ \frac{J^2+b(1+K^2)}{\delta^2}
+ \le L^{2-2n}+L^{-10n-2}/32<1/100.
+\]
+If the suffix fails, its largest differing index gives $|u-G|\ge14D_h/15$, since smaller places cost at most $(q-1)/(L^{8n}-1)$ times that place. Thus $|u-p|>5a$, giving $F>22b$.
+
+If the suffix agrees, $\tau=u-G$ satisfies
+\[
+ |\tau|\le D_h(q-1)/(L^{8n}-1)\le D_h\delta^2/1000 .
+\]
+Indeed, after division by $D_h\delta^2$ the bound is at most $L^{-2n-1}/8$. Consequently
+\[
+ |F(u,v)-F(G,v)|=|-2(a(1+J)+bG)\tau+(1-b)\tau^2|
+ \le4a|\tau|\le 0.032 b\delta^2 .
+\]
+Agreement of the prefix gives $|v-K|\le\delta/15$ by summing the tail. Its first differing digit otherwise gives $|v-K|\ge14\delta/15$. The second identity now gives $F<-b\delta^2/8$ in the first case and $F>b\delta^2/8$ in the second.
+\end{proof}
+
+For $1\le r\le d+1$, the minimal traces of size at least $r$ are exactly the $r$-hit traces. Keep $r$ consecutive hits in their order of occurrence. Change entries of $B$ before the first and of $A$ after the last so as to disagree with the other word there. No retained hit changes. For $r\ge2$ the number of distinct minimal traces is
+\[
+ q^{d-1}\sum_{s=r-1}^d(d+1-s)\binom{s-1}{r-2}(q-1)^{s+1-r}.
+\]
+Indeed choose the two outer layers at distance $s$, the inner hit layers and the word at the first hit. The word at the last hit differs exactly at the skipped internal layers. At each intermediate hit the new word supplies the digits before it and the old word supplies the rest. These data are recoverable from the trace.
+
+\subsection{Two different optima on 135 labels}
+For $q=3,d=4$ this gives 621 triples and 216 quadruples in the same configuration. The following comparison uses a second, small integer realization for the triples.
+
+\begin{proposition}[Computer-assisted]\label{prop:prefix-optima}
+For the prescribed table at threshold three the minimum is 61. For the \followup{c7-int32-621}{specified 135 integer sites} realizing its triples, the minimum over all bounded open balls at that threshold is 87. In particular $H(135,3)\ge87$.
+\end{proposition}
+
+\begin{proof}
+For the table, call a site free if the net omits it. A path moves from the three internal digits of $B$ to those of $A$. At each internal layer it either keeps that digit and hits the current site, or changes the digit and misses. The two endpoint hits are optional. An avoiding path may hit only free sites. It can therefore have at most two hits. Conversely, that condition on all paths suffices.
+
+Write $f(x,y,z)$ for the maximum number of hits on an avoiding path through layers zero and one arriving at $(x,y,z)$ just before layer two. Define $g(x,y,z)$ backwards through layers four and three. Each entry belongs to $\{0,1,2\}$, and a path attaining it exists since changing a digit is always possible. We will charge the two end faces against the middle layer.
+
+On an $x$-line of $f$, or a $z$-line of $g$, with values $v=(v_0,v_1,v_2)$, the number of free sites in the two outer layers is at most
+\[
+ E(v)=\max\left\{\sum_i a_i+\#\{i:a_i<v_i\}:
+ a\in\{0,1\}^3,\ a_i\le v_j\ (i\ne j)\right\}.
+\]
+Indeed $a_i$ records freedom at the endpoint. Changing digit $i$ to $j$ transports its reward, while staying at a free adjacent site adds one. Across a middle $y$-line with values $v$ in $f$ and $w$ in $g$, switching requires $v_i+w_j\le2$ for $i\ne j$, since we can join the two maximizing paths. At most $M(v,w)=\#\{i:v_i+w_i<2\}$ middle sites are free.
+
+Use the following integer weight $p$ on triples, invariant under permutation.
+\[
+\begin{array}{c|rrrrrrrrrr}
+\text{type}&000&001&002&011&012&022&111&112&122&222\\ \hline
+E&0&1&1&3&3&3&3&4&5&6\\
+p&1&2&5&5&7&11&7&8&11&13
+\end{array}
+\]
+Two finite inequalities suffice. First, for every feasible middle pair,
+\[
+               2M(v,w)+p(v)+p(w)\le14 .
+\]
+At equality $v$ has type $001$ if and only if $w$ has type $112$. Second, for any three-by-three matrix $V$ over $\{0,1,2\}$, with rows $v_i$ and columns $u_j$,
+\[
+               2\sum_j E(u_j)\le 4+\sum_i p(v_i).
+\]
+At equality exactly one row has type $001$ and an even number have type $112$. Both checks are small. For the first, run over $27^2$ pairs of rows, skipping those with an off-diagonal sum above two. For the second, run over $27^3$ ordered triples of rows and read the six entries of $E$ and $p$ from the table. The accompanying Lean proof checks the inequalities and the equality conditions by integer evaluation.
+
+Apply the matrix inequality to each of the three slices of $f$ with $z$ fixed and each of the three slices of $g$ with $x$ fixed. The rows in both applications are $y$-lines. Adding the nine middle inequalities cancels all weights. If $U$ sites are free, then $2U\le6\cdot4+9\cdot14=150$. Equality would give exactly three $001$ rows on the forward side and an even number of $112$ rows on the backward side. The middle equalities identify these two counts. Hence $U\le74$. For attainment, the \followup{c7-q3-d4-r3-tau61}{61 selected sites} pass the same path test for every pair of internal words, with both endpoint hits taken whenever free.
+
+For the lower bound over all balls, use rational witnesses from the \followup{c7-grid-strong-net-compatibility}{triple tests}. The certificate in \file{Witnesses.lean} under \file{Transversals/Remaining} keeps only the tests used in the following computation. For each witness the verifier compares all 135 squared distances with its threshold. The resulting triple cannot be entirely free. A separate check in \file{Centres.lean} realizes all 621 prescribed triples on the same integer sample.
+
+Order the sites with third coordinate below $400\,000$ by increasing first coordinate, followed by the others by increasing second coordinate. Number the positions from zero. We bound the size of a free set by branching on a pair $i,j$. In one branch both sites are free. In the other branch they cannot both be free. A repeated index gives a single-site test. When a site is fixed free, any forbidden triple containing it gives a forbidden pair, and any forbidden pair containing it excludes its other endpoint. No fixed free site is counted separately.
+
+At a leaf, scan positions in order. Keep the number of free sites already encountered and six bits recording the last six choices. Initially all seven entries are zero. One can always skip the next site. One may count it as free unless it is excluded or completes a recorded pair or triple whose other sites lie in the window. Overwrite the oldest bit in either case. The scan may ignore longer constraints, including the requirement to count a site previously fixed free. Every actual free set nevertheless supplies a path in its branch by induction on the scan position.
+
+The binary certificate in \file{Run.lean} has 5,742 leaves. On each leaf the final set of reachable states has no entry of count 49 or larger. The checker stores a state with count $a$ and six-bit word $b$ at bit $64a+b$, so the terminal test is a single comparison with $2^{64\cdot49}$. This proves that at most 48 sites are free.
+
+Conversely, the \followup{c7-grid-strong-net-exact-87}{upper certificate} leaves 48 sites free. A ball with center $c$ containing a free triple but no selected site would satisfy
+\[
+          2(p_j-p_i)\cdot c<\|p_j\|^2-\|p_i\|^2
+\]
+for each of its three indices $i$ and every selected $j$. Each of 1,006 certificates gives a positive combination of at most four such inequalities whose left side vanishes and whose right side is nonpositive. For each of the $\binom{48}{3}=17,296$ possible triples there is a certificate using only free indices in that triple. This excludes all centers and radii.
+\end{proof}
+
+The table uses a restricted family of balls. Its lower bounds carry over to arbitrary balls on a realization. Its upper bounds need not carry over, even on precisely the same sites. Also, a query of \eqref{eq:prefix-criterion} has at most $d+1$ hits. The construction by itself gives no guarantee across polynomially growing thresholds.
+
+\subsection{Three columns over a prime field}
+\begin{proposition}\label{prop:three-columns}
+There are 15 distinct integer sites $p_{x,y}$ in $\R^3$, indexed by $x\in\{0,1,2\}$ and $y\in\F_5$, with a bounded open ball for every $(c,j)\in\F_5^2$ containing exactly the sites with $y=c+jx$. All squared distance comparisons have absolute margin at least 12.
+\end{proposition}
+\begin{proof}
+Use the following sites for $y=0,1,2$ and obtain negative labels by applying $U(a,b,e)=(-a,-b,e)$.
+\[
+\begin{array}{c|rrr}
+ x & p_{x,0}&p_{x,1}&p_{x,2}\\\hline
+ 0&(0,0,-62)&(-35,-58,26)&(-6,-36,14)\\
+ 1&(0,0,21)&(-46,19,-66)&(110,6,-19)\\
+ 2&(0,0,-42)&(18,-39,-16)&(-141,-200,104)
+\end{array}
+\]
+The following rows specify the center and squared radius. The ball for $(-c,-j)$ is the image under $U$.
+\[
+\begin{array}{cc|rr@{\qquad}cc|rr}
+ c&j&\text{center}&r^2&c&j&\text{center}&r^2\\\hline
+ 0&0&(0,0,-21)&1817&4&1&(58,-8,33)&4981\\
+ 1&0&(-56,-65,-51)&7401&0&2&(86,191,-158)&54134\\
+ 2&0&(255,-272,272)&190396&1&2&(-53,-31,-28)&3981\\
+ 0&1&(-125,-302,-271)&151326&2&2&(32,-33,-19)&2621\\
+ 1&1&(220,-149,416)&225427&3&2&(-189,109,362)&164479\\
+ 2&1&(-51,-11,-10)&3654&4&2&(101,282,-217)&113596\\
+ 3&1&(36,12,-23)&2935&&&&
+\end{array}
+\]
+For each row with center $a$, take $r^2-\|p_{x,y}-a\|^2$ on the three prescribed sites and its negative on the other twelve. The minimum over the table is 12. The \followup{c6-complete-three-columns-p5}{integer data} include the reflected rows. This is a strict incidence statement. It imposes no common boundary condition on the three sites of a trace.
+\end{proof}
+
+\input{chapters/07-rosters}

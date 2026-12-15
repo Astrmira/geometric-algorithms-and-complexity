@@ -1,0 +1,92 @@
+\ifproofdetails
+\lead{A constant kernel with varying image}\label{sec:fixed-kernel}
+Keep the circle hypothesis of \hyperref[sec:circle-pencils]{the common-circle coordinates}. Suppose the transverse kernel is constant and the image varies. Shared linear factors are covered by Proposition~\ref{prop:shared-factor}. Otherwise take orthonormal normal coordinates with kernel direction $B$. The coefficient of $B$ in either equation vanishes on the circle, so each equation is $H$ times an affine form plus a multiple of $B^2$. At least one such multiple is nonzero. By elimination put
+\[
+                          F=HA+B^2,\qquad G=HD_0 ,
+\]
+where $A,D_0$ are affine, nonproportional and never both zero on the circle.
+\fi
+\begin{theorem}\label{thm:fixed-kernel}
+In the notation of \eqref{eq:three-orders} the powers are as follows.
+\[
+ \begin{array}{lcc}
+ D_0\text{ on the original circle}&\ell&\beta\\\hline
+ \text{no zero}&1&1\\
+ \text{two simple zeros with }\nu=0\text{ at both}&3/2&3/2\\
+ \text{two simple zeros with }\nu\ne0\text{ at either}&3/2&5/3\\
+ \text{one tangent zero with }d_b\ne0&3/2&2\\
+ \text{one tangent zero with }d_b=0&2&2
+ \end{array}
+\]
+All rows occur and the orders hold for bounded open balls from a suitable fixed pole.
+\end{theorem}
+\ifproofdetails
+At a zero choose the chart $(H,B,C,D)=(2h,2b,1-L,2t)/(1+L)$, $L=t^2+h^2+b^2$. Multiply $A,D_0$ by $(1+L)/2$ to obtain
+\[
+ a=a_0+a_t t+a_h h+a_b b+a_L L,\qquad d=d_t t+d_h h+d_b b+d_L L .
+\]
+Then $a_0\ne0$. After an $O(\delta)$ move solve $ha+b^2=0$ exactly, so
+\begin{equation}\label{eq:kernel-chart}
+       h=b^2u(t,b),\qquad u(0,0)=c=-1/a_0,\qquad |b|^2|d|\lesssim\delta .
+\end{equation}
+At a simple zero $d_t\ne0$ use $x=b,y=d$ as local coordinates and subscript zero for restriction to $y=0$. With $m=-d_b/d_t$ and $n=-(d_h c+d_L(1+m^2))/d_t$,
+\[
+ \begin{aligned}
+ t_0&=mx+nx^2+O(x^3),& h_0&=cx^2+O(x^3),\\
+ L_0&=(1+m^2)x^2+O(x^3),&
+ J&=L-(1+m^2)h/c,\\
+ J_0&=\nu x^3+O(x^4),&
+ \nu&=2mn-(1+m^2)(a_t m+a_b)/(a_0^2 c).
+ \end{aligned}
+\]
+Vanishing of $\nu$ expresses failure of the homogeneous jet through order three of the curve in $D_0=0$ to have full rank. This follows from the first three orders of $1,x,h_0$ and is invariant under invertible projective changes and regular reparametrization.
+
+At power two the product $HD_0$ gives slabs. For the other upper bounds $\delta=O(\gamma)$ or smaller. Away from the circle, $H$ must stay away from zero by $F$, so $D_0=O(\gamma)$. Near the circle off the zero charts $H=O(\gamma)$. At residual $O(\gamma^{3/2})$ in \eqref{eq:kernel-chart} use the slab $h=O_K(\gamma)$ up to $|b|\le K\sqrt\gamma$. Else
+\[
+           |d|\lesssim\gamma^{3/2}/|b|^2,\qquad
+            |d|/|b|\lesssim K^{-3},\qquad |bd|\lesssim\gamma/K .
+\]
+At simple zeros the changes of $h,L$ at fixed $x$ from their values on $y=0$ are $O(|xy|+y^2)=O(\gamma)$ since $t-t_0=O(y)$. Recover $t$ linearly from $x,y,h,L$. If $\nu=0$, use the $J$ slab up to $|x|=\gamma^{1/4}$ and the $D_0$ slab above. For $\nu\ne0$ and $\delta=O(\gamma^{5/3})$ split at $\gamma^{1/3}$ instead. For the middle bound with $\nu\ne0$ use the common coordinates $x,y,h_0,L_0$. Since $h_0''\ne0$ and $(L_0''/h_0'')'$ has strict sign locally, each nonzero combination of $1,x,h_0,L_0$ has at most three zeros by Rolle. Group by sign of the height coefficient and apply the five-alternation bound, with bounded runs if that coefficient vanishes.
+
+At a tangent zero $d_t=0$, $d_L\ne0$. If $d_b\ne0$ take $x=t,y=d$ and solve for $b$. Then
+\[
+ b_0=m x^2+O(x^3),\quad m=-d_L/d_b,\quad
+ L_0=x^2+O(x^4),\quad h_0=c m^2x^4+O(x^5).
+\]
+Here $b-b_0=O(y)$, giving $|b|\asymp |x|^2$ in the remaining region, and the changes in $h,L$ are $O(|by|)=O(\gamma)$. Use $x,y,h_0,L_0$ again, recovering $b$ linearly. On each side of zero $(h_0''/L_0'')'$ has strict sign by its leading term $12cm^2 x$. This proves the other middle estimate.
+
+\paragraph{Lower bounds.}
+For the full logarithm at a zero use $t=\sigma X,b=\sigma Y$ in \eqref{eq:kernel-chart}. For ellipse tests $I X^2+J Y^2+U X+V Y+W$, $I,J>0$, the score
+\[
+                 I L+(J-I)h/c+\sigma(Ut+Vb)+\sigma^2W
+\]
+is $\sigma^2$ times the target up to $O(\sigma^3)$, with residual $O(\sigma^3)$, improving to $O(\sigma^4)$ at a tangent zero with $d_b=0$. If there is no zero use any chart origin on the circle and
+\begin{equation}\label{eq:basic-contact}
+  t=\sigma X,\quad b=\sigma^2Y,\quad h=\sigma^2 Y^2,\qquad
+                   I L+J h+\sigma U t+V b+\sigma^2 W .
+\end{equation}
+The margin has order at least $\sigma^2$ and residual is $O(\sigma^2)$.
+
+For a simple zero with $\nu\ne0$ and a cubic test $Y-e_0-e_1X-e_2X^2-a_3X^3$, take $x=\sigma X,y=\sigma^3Y$. Use
+\[
+                 y-\sigma^3e_0-\sigma^2 e_1x-\sigma e_2h/c-(a_3/\nu)J .
+\]
+The error after the leading $\sigma^3$ multiple is $O(\sigma^4)$ and residual $O(\sigma^5)$. A common cubic shift makes $d_L-a_3/\nu>0$ in every column. For a tangent zero with $d_b\ne0$, first replace the table by $Y'-q_2(X')-a_4 X'^4$ on $X'=1+\eta X>0$, $Y'=\eta^3Y$, $a_4=a_3/4$. For $p_2=e_0+e_1X+e_2X^2$ set
+\[
+ q_2(X')=\eta^3 p_2((X'-1)/\eta)-a_4(1+4(X'-1)+6(X'-1)^2).
+\]
+The new score is $\eta^3$ times the old up to $O(\eta^4)$. Fix small $\eta$, drop primes and write $q_2$ with coefficients $e_i$. Choose the sign of $D_0$ so $d_L>0$. With $x=\sigma X,y=\sigma^4Y$ use
+\[
+                   y-\sigma^4 e_0-\sigma^3 e_1 x-\sigma^2 e_2 L
+                                    -a_4 h/(c m^2).
+\]
+This gives the target times $\sigma^4$ up to $O(\sigma^5)$, with residual $O(\sigma^8)$. All scores have positive coefficient of $L$ for small $\sigma$, giving a common omitted pole. The transfer after \eqref{eq:three-orders} proves Theorem~\ref{thm:fixed-kernel}. In table order, examples of $(a,d)$ are $(t,1+L)$, $(1+L,t)$, $(1+L+b,t)$, $(1+L,L+b)$ and $(1+L,L)$.
+
+\sources{The \recentfile{c2-two-noisy-forms/fixed-kernel.md}{constant-kernel computations} include the third-order test and the tangent lift.}
+\else
+\label{sec:constant-image}When the image is constant some combination has zero differential along the circle. In these coordinates we can write
+\begin{equation}\label{eq:constant-image}
+    F=H A(C,D)+B E(C,D)+q(H,B),\qquad G=Q(H,B),
+\end{equation}
+with affine $A,E$ having no common circle zero, and homogeneous quadratics $q,Q$ with $Q\ne0$. Indeed the two coefficients of a normal expression with zero differential both vanish on the circle. First suppose $A,E$ are nonproportional, so the kernel varies. A contact is a circle point where the kernel of $(A,E)$ is a null line of $Q$. There are at most four. At a contact rotate that null line to $H=0$. Call the contact flat if $E$ has a double zero there and $q(0,1)=0$.
+\fi

@@ -1,0 +1,178 @@
+\ifproofdetails
+\lead{Seven labels per column}\label{sec:rosters}
+The choice of locations matters even with the labelling fixed. Put seven points in each of columns $x=0,2,1$ in that order. A query $(i,j)\in\F_7^2$ asks for exactly the three labels $y=i+jx$. Each query is tested against all 21 sites.
+\else
+\lead{Seven labels and the role of the sites}
+Replace $\F_5$ by $\F_7$ and put seven sites in each of the columns $0,2,1$.
+\fi
+\begin{proposition}\label{prop:forty-five}
+On the \recent{c6-p7-full-layout-45}{specified configuration} of distinct integer sites exactly 45 of these 49 queries are open-ball traces. The 45 witnesses work under independent changes of at most $0.98$ to each coordinate. The upper bound persists under changes of at most $51$, even if we may assign arbitrary common heights $H_u$ to the sites and take the sets
+\[
+              \{u:f_i(p_u)>H_u\}
+\]
+for arbitrary affine functions $f_i$, one per query.
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+The \recent{c6-p7-full-layout-45/cert.txt}{integer certificate} starts with the 21 sites in column order. Each of the next 45 rows gives $i,j,d,C_1,C_2,C_3,r$ for a center $C/d$ and squared radius $r/d^2$. With $z=dp_u-C$, the smallest signed slack among the 945 comparisons of $r$ with $\|z\|^2$ is $371820551020780000000$. For a coordinate displacement bounded by $h$, subtract $2dh\|z\|_1+3d^2h^2$ from each signed slack. At $h=98/100$ the smallest residual times $10^4$ is $15493149548796000000000$.
+
+The missing $(i,j)$ are $(2,4),(2,5),(3,5),(4,3)$. For each, the final four rows give positive weights on four ordered pairs $(a,b)$ with $a$ prescribed inside and $b$ outside. They satisfy
+\[
+   \sum w_{ab}(p_b-p_a)=0,\qquad
+   \sum w_{ab}(\|p_b\|^2-\|p_a\|^2)<0.
+\]
+Subtracting the squared distances from any center and summing gives the same negative number. This proves exactness on the original layout. All the integer data for this calculation are also in the proof of \file{Roster.exact_count}.
+
+\lead{Stability of the upper bound}
+Number a test here by $7a+b$ with $a=i$ and $b=i+2j$ its endpoint labels. Its third label is $4(a+b)$ modulo seven. Write $s_{iu}$ for the sign $+1$ on a prescribed member of test $i$ and $-1$ otherwise. A finite set of inequalities can be made strict by lowering each affine constant slightly. The four \recent{c6-p7-free-height-stresses/supports.txt}{supports} in the following table have disjoint test sets.
+\[
+\begin{array}{lrr}
+ \toprule
+ \text{Tests}&\text{Sites}&\text{Terms}\\\midrule
+ 4,27&5&10\\
+ 13,17,22,33,42&11&28\\
+ 6,8,15,19,35,45,47&14&39\\
+ 2,20,21,31,36&12&29\\\bottomrule
+\end{array}
+\]
+On the support seek positive weights $w_{iu}$ of sum one satisfying
+\[
+   \sum_i s_{iu}w_{iu}=0,\qquad
+   \sum_u s_{iu}w_{iu}(p_u,1)=0.
+\]
+Their weighted sum of the alleged positive signed margins is zero. At least one test per support must fail.
+
+To check the weights, in each row of the data read the first integer as a root test and the others as $49i+u$. The site equations imply the four equations for the root once all other tests balance. Omit these four rows and append the normalization, giving a square matrix $A$. Exact inversion gives $w=A^{-1}e_{\rm last}>0$. For every coordinate $j$ of $w$ the script \file{checks/verify_stresses.py} uses the \recent{c6-p7-free-height-stresses}{four original supports} to check
+\[
+  \frac{1021}{10}\sum_{i\ne\mathrm{root}}
+     \left(\sum_{\ell=1}^3 |(A^{-1})_{j,(i,\ell)}|\right)
+     \sum_{u} w_{iu} \le w_j.
+\]
+Consequently, for $W=\operatorname{diag}(w)$, the maximum absolute row sum of $E=W^{-1}A^{-1}\Delta A W$ is at most $510/1021<1/2$ under all the allowed changes. The new weights $W(I+E)^{-1}\mathbf1$ are positive since the change of $(I+E)^{-1}\mathbf1$ from $\mathbf1$ has sup norm at most $\|E\|_\infty/(1-\|E\|_\infty)<1$. Ordinary balls use $H_u=\|p_u\|^2$.
+
+There is also a direct proof using only the integer tables in \file{Roster}. Subtract the root affine function from every test and from the common heights. Let $x_j,y_j$ be the original and perturbed signed margins, each multiplied by the original positive weight $w_j$, using those same coefficients and heights at both sets of locations. Then $\sum x_j=0$. Multiplying the original margins by the inverse matrix recovers each nonroot slope. The displayed inequalities consequently give
+\[
+ \sum_j |y_j-x_j|\le\frac{510}{1021}\sum_j|x_j|.
+\]
+Indeed a change of at most $51$ in each coordinate costs at most $51$ times the sum of the absolute slopes of its test. If all perturbed margins are positive then $\sum |y_j|=\sum(y_j-x_j)$, so $\sum |x_j|\le 2\sum |y_j-x_j|$. This forces both vectors to vanish, a contradiction. The proof in \file{Roster.free_ceiling} uses the same argument with nonnegative margins and at least one strict inequality.
+\end{proof}
+
+\lead{Varying the number of middle labels}\label{sec:partial-rosters}
+Keep both endpoint columns complete. For a set $D$ of marked middle labels the test $(i,j)$ includes its middle site exactly when $i+j\in D$. Each test includes the two endpoints. Omitting a marker thus changes the test itself.
+
+\begin{proposition}\label{prop:partial-rosters}
+There are three further integer configurations with the following exact counts on their specified sites.
+\[
+\begin{array}{lrrr}
+\toprule
+ D&\text{Sites}&\text{Pairs realized}&\text{Triples realized}\\
+ \midrule
+ \{2,3,4,5\}&18&21&28\\
+ \{1,2,3,4,5\}&19&14&34\\
+ \F_7&21&0&42\\
+\bottomrule
+\end{array}
+\]
+In the last row 42 remains an upper bound for every assignment of middle labels by a Latin square, including all independent column relabellings.
+\end{proposition}
+\begin{proof}
+For the \recent{c6-four-full-matchings-p7/four.txt}{first row} the five site coordinates record the column, field label and spatial position. The last 49 rows give the test, integer center and squared radius. All 882 signed margins are at least 6875. For the \recent{c6-p7-five-markers-48/cert.txt}{second row} use the scaled comparisons of Proposition~\ref{prop:forty-five}. Only $(5,3)$ fails. Its four positive multipliers cancel the center and give a strictly negative sum of squared norm differences.
+
+In the \recent{c6-p7-42-of-49-full-sites/cert.txt}{third row} index the middle sites by twice their field labels. The last seven records exclude distinct endpoint pairs. Six certificates compare endpoints alone, so no choice of a middle label can help. The remaining pair consists of the two endpoints labelled zero. Their midpoint is the middle site labelled zero and must be included by convexity. The seventh certificate rules out keeping just this middle site with those endpoints. Every Latin square uses each endpoint pair once and the preceding 42 rows attain the bound for the indicated cyclic labelling.
+\end{proof}
+These three rows and Proposition~\ref{prop:forty-five} use four different configurations. In particular the second row supplies no upper bound for five markers at freely chosen sites.
+
+\lead{An exact alternative for common heights}
+For arbitrary finite lists of tests $S_i$ and sites set $P_u=(p_u,1)$. For each pair of tests define
+\[
+ G_{ij}=\{P_u:u\in S_i\setminus S_j\}
+     \cup\{-P_u:u\in S_j\setminus S_i\},\qquad K_{ij}=\operatorname{cone}(G_{ij}).
+\]
+Orient each pair once. A common height assignment exists exactly when there is no nonzero system of nonnegative weights on the generators for which the vectors
+$v_{ij}=\sum_g w_{ijg}g$, $v_{ji}=-v_{ij}$ sum to zero at each test. Indeed heights exist precisely when each member score exceeds each nonmember score at the same site. The resulting inequalities on coefficient vectors are $(d_i-d_j)\cdot g>0$. Their rows either have zero in their convex hull or admit a common strictly positive direction, by strict separation. In the first case grouping the blocks gives the stated balance.
+
+A positive combination vanishing on one edge alone gives an obstruction on two tests. In its absence a dependence with one-dimensional vector span gives a directed cycle with a common nonzero vector in all its oriented cones. Orient the nonzero flows along that vector and follow positive flow until a vertex repeats. Conversely such a cycle balances. This detects all obstructions on at most three tests, since no nonzero flow can cross a bridge by itself and the only remaining simple support is a triangle.
+
+On the 21 sites of Proposition~\ref{prop:forty-five}, the four disjoint tests $19,3,8,44$ pass this cycle test but admit no common heights. The \recent{c6-vector-circulation}{24 signed terms} give the two balances above. For each of the six pairs, four triangles and three unoriented four-cycles the accompanying data give a functional $t_e$ per directed edge. They sum to zero along that cycle and are strictly positive on all its edge generators, with minimum over 216 evaluations equal to $98825985$. Thus the cones have no common nonzero vector on any such cycle, and every three of the four tests admit heights.
+
+More generally on $n$ sites of affine dimension $r$ feasibility in the heights is convex for each test and invariant under adding any sampled affine function. The quotient has dimension $n-r-1$. Helly's theorem therefore detects any failure on at most $n-r$ tests. For a common positive definite quadratic form on the affine span with $r\ge1$, normalize its trace to one and retain the positive definiteness constraint in every test. The analogous bound is $r(r+1)/2$.
+
+\lead{A local bound after arbitrary repartition}
+Call a family of triples linear if no pair is repeated.
+\begin{proposition}\label{prop:forty-four}
+For a second set of 21 integer sites, perturb each coordinate by at most 2000 and repartition the sites arbitrarily into three classes of seven. At most 44 triples in a linear family meeting all three classes can be isolated, even allowing the interior or exterior of a sphere or an affine halfspace for each test. For changes of at most one unit per coordinate, 44 can be attained using the original labels and ordinary balls.
+\end{proposition}
+\begin{proof}
+We give the verification method for the \recent{c6-p7-all-balanced-repartitions}{finite certificate}. The \recent{c6-p7-full-layout-44}{lower bound} uses the same squared-distance checks as before. The \recent{c6-p7-robust-pair-cover-44}{fixed partition} already illustrates the pair count below. In the upper certificate only, the third block is indexed so that its position $i$ means label $4i\bmod 7$.
+
+Lift a site to $(p,\|p\|^2,1)$. An ordered list of six sites gives a dependence with coefficients the alternating maximal minors. Opposite strict signs on its two parts are impossible. To preserve the coefficients' signs under simultaneous perturbations, write $D=\det M$ and $A=\operatorname{adj}M$ for each five-row minor. For each row with site $p$ and $R=2000$ check
+\[
+ R\sum_{\ell=1}^3\sum_j |A_{\ell j}+2p_\ell A_{4j}|
+          +3R^2\sum_j|A_{4j}| < |D|.
+\]
+This bounds the absolute row sums of $\Delta M M^{-1}$ strictly below one throughout the segment of perturbations. The 648 lists exclude 804 of the 1330 triples, leaving 526 candidates.
+
+For each unordered partition choose the class containing the first label and then the class containing the first unused label. Among $66512160$ choices, discard any with five or more pairs between two classes lacking a completion in the third. There are $30133$ left. Fixing one label, the triples using it must form a matching on the other two classes. Compute the maximum size by augmenting paths, sum over the seven labels of each class and discard a partition if any sum is at most 44. For the last 22 partitions, the data give at most 44 pairs meeting all eligible triples in each case. Linearity finishes the verification.
+\end{proof}
+Both propositions concern prescribed configurations. Whether a single layout in $\R^3$ realizes all 49 queries is open here.
+
+\lead{Symmetry of a complete three-column realization}
+Suppose that for a prime $p\ge5$ each affine query on three columns of $p$ distinct labels is an exact ball trace in $\R^3$. All $3p$ sites are distinct. We allow closed balls here. Let $G$ be the permutations of the sites induced by Euclidean isometries preserving the requested triples as a family. No equivariance of the witnesses is assumed.
+\else
+For center $C/d$ and squared radius $r/d^2$ subtract $2dh\|dp-C\|_1+3d^2h^2$ from each signed integer slack at error $h$. At $h=0.98$ all 945 residuals are positive. Four disjoint sets of queries have positive weights satisfying
+\[
+ \sum_i s_{iu}w_{iu}=0,\qquad \sum_u s_{iu}w_{iu}(p_u,1)=0
+\]
+for the prescribed signs $s_{iu}$. These identities cancel all signed margins for tests $f_i(p_u)>H_u$ with affine $f_i$ and arbitrary common heights. Each support must lose one test. In the normalized balance system the weighted row sum of the inverse times the perturbation is at most $510/1021<1/2$ for coordinate error $51$. Hence the inverse series keeps every weight positive. The integer inequalities are checked in \file{Roster.free_ceiling}.
+
+Keeping both endpoint columns and only four or five middle labels gives, on two other specified samples, respectively $21+28$ and $14+34$ realized pairs plus triples. With all seven middle labels a further example has maximum 42 even under Latin square relabelling. A different 21-point example admits at most 44 triples in a linear family after \emph{any} partition into three sevens, even allowing complements of balls and halfspaces and coordinate errors up to 2000. It attains 44 for errors up to one using ordinary balls. Signs of lifted dependencies leave 526 triples. Of $66\,512\,160$ partitions the pair test leaves $30\,133$, the matching test 22, and a cover by 44 pairs certifies each remainder. These are bounds on the indicated configurations. Realizability of all 49 on freely chosen sites remains open.
+
+Suppose that for a prime $p\ge5$ each affine query on three columns of $p$ distinct labels is an exact ball trace in $\R^3$. All $3p$ sites are distinct. We allow closed balls here. Let $G$ be the permutations of the sites induced by Euclidean isometries preserving the requested triples as a family. No equivariance of the witnesses is assumed.
+\fi
+\begin{theorem}\label{thm:roster-group}
+The group has order at most four. The kernel of its action on columns has order at most two, attained for $p=5$. A nontrivial kernel fixes three collinear sites, one per column. If each requested triple is required to lie on its witnessing sphere, then $|G|\le2$. If $|G|=4$, either $G$ is cyclic with $p\equiv1\pmod4$ or it is a Klein four group and one column is collinear.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+Sharing a column is recognizable by never co-occurring in a requested triple. Multiply the middle labels by $-2$ to get the condition that the three labels sum to zero. If the three induced permutations of labels are $f_i$, then $f_0(u)+f_1(v)+f_2(-u-v)=0$. Subtract their values at zero and set $u$ and $v$ alternately to zero. The new maps coincide and are additive, so the action consists of a column permutation, a common multiplier $a\ne0$ and three shifts of sum zero.
+
+Fix the centroid and extend the action on the affine span by the identity on its orthogonal complement. In the kernel a nontrivial element of multiplier one would have order $p$ and move sites in at least two columns. It is a rotation. A rotation of order $m\ge3$ preserving columns cannot move sites in two columns. Take a moving orbit in each. Each is a regular $m$-gon perpendicular to the common axis. The projected direction of a ball center selecting one site per orbit must single out both nearest angles strictly. The two sector diagrams have at most $2m$ boundary directions together and hence at most $2m<m^2$ strict choices. All cross pairs are required.
+
+For a nonunit multiplier there are three fixed sites. An orientation-reversing map fixing them would have to be a plane reflection. Two swapped pairs in different columns would then admit choices requiring opposite sides of the mirror for the center. Thus the only possible nonidentity element in the kernel is a half-turn, with multiplier $-1$. The multiplier map on the kernel is injective by the preceding paragraph. The fixed sites lie on the axis and give a requested triple since their shifted labels sum to zero. Three distinct collinear points cannot all lie on a sphere. Proposition~\ref{prop:three-columns} has the indicated half-turn.
+
+Suppose a three-cycle on the columns occurs. Some lift has order three, by squaring an order-six lift if necessary. It rotates by $120^\circ$. Averaging the images of a zero-sum triple under its three powers gives a fixed zero-sum triple in label space, since $3$ is invertible. Shift it to zero and order columns around the cycle. Orbits have labels $(u,au,a^2u)$ with $a^3=1$. Write $\theta_u$ for the transverse angle of the first vertex. For distinct $u,v\in\{0,1,-1\}$ the equation $u+av+a^2w=0$ gives $w$ different from both. For $a=1$ it is the remaining index, and for $a\ne1$ use $1+a+a^2=0$. Thus the center direction must be within $60^\circ$ of both $\theta_u$ and $\theta_v+120^\circ$. Interchanging $u,v$ shows that $\theta_u-\theta_v$ lies strictly between $120^\circ$ and $240^\circ$ modulo a full turn. Three such pairwise separations are impossible. The column image has order at most two.
+
+At order four the nontrivial column permutation swaps the two extremes of the three fixed sites on the kernel axis. Translate their labels to zero. A lift squaring to the kernel generator has multiplier satisfying $a^2=-1$. Otherwise we may choose an involutory lift of multiplier one by composing with the kernel generator if necessary. It fixes the remaining column pointwise. A reflection would put two labels of one swapped column on the same side, making the choice of one and the mirror of the other impossible. The lift is therefore another half-turn, with axis perpendicular to the first since it swaps the extremes. The fixed column lies on its axis.
+\end{proof}
+
+\begin{proposition}\label{prop:roster-alternation}
+In the Klein four case put $p=2n+1$. Choose the first axis as $Z$ and the second as $X$. With the fixed labels shifted to zero, write the columns as
+\[
+ A_i=(x_i,y_i,z_i),\quad B_j=(x_j,-y_j,-z_j),\quad C_k=(c_k,0,0),
+ \qquad 2k=i+j .
+\]
+After a common multiplication of the labels and choices of coordinate signs, $z_0>0$ and for $1\le i\le n$ we have $x_i>0$ and $\operatorname{sign}(y_i)=\operatorname{sign}(z_i)=(-1)^i$.
+\end{proposition}
+\begin{proof}
+Here $A_{-i}=(-x_i,-y_i,z_i)$ and $c_{-i}=-c_i$. Distinctness gives $y_i\ne0$ for $i\ne0$ by comparison with $B_{-i}$. Average the monic ball power isolating $A_i,B_i,C_i$ with its image under the second half-turn. This gives an axial witness with the same strict comparisons between members and outsiders. Comparing the opposite labels in the first and third columns shows $\operatorname{sign}(x_i)=\operatorname{sign}(c_i)\ne0$ for $i\ne0$.
+
+Set $I=\{i:x_i>0\}$ and $J=I\cup\{0\}$. For $i,j\in J$ with $k=(i+j)/2\notin J$, comparison with $C_{-k}$ forces a witness center $(v,w,u)$ to have $v<0$. For nonzero $i$ comparisons with $A_{-i},B_{-i}$ give $wy_i>-vx_i>0$ and $uz_i>-vx_i>0$. For $i=0$ comparison with $B_0$ gives $uz_0>0$. Symmetrically $uz_j<0$, and $wy_j<0$ if $j\ne0$.
+
+Partition $J=P\sqcup Q$ by positive and negative $z$ sign with zeros assigned arbitrarily and $0\in P$. Then $P+P\subseteq 2\cdot J$ and $Q+Q\subseteq 2\cdot I$, where the dot denotes dilation. The second sum cannot contain zero since $I$ contains exactly one of each opposite pair. Cauchy--Davenport~\cite{SumsetAFP} gives $|P|\le\floor{(n+2)/2}$ and $|Q|\le\floor{(n+1)/2}$. These bounds sum to $n+1$. Both are equalities and no zero sign can be reassigned. For even $n$ we have $P+P=2\cdot J$ of size $2|P|-1$, and for odd $n$ we have $Q+Q=2\cdot I$ of size $2|Q|-1$. The summand has size at least two and the sumset size is at most $p-2$. Vosper's theorem~\cite{Vosper56} gives an arithmetic progression for $J$ or $I$, respectively. Normalize its step to one. In the first case zero is an endpoint by skewness, and in the second $I$ and $-I$ tile the path $1,\ldots,p-1$ by intervals. Reversing the step if necessary gives $I=\{1,\ldots,n\}$. A midpoint of two labels in $J$ now leaves $J$ exactly for opposite parities. The sign comparisons give the result.
+\end{proof}
+
+\sources{The \recent{c6-halfturn-symmetry-cap}{column kernel}, \recent{c6-no-column-three-cycle}{cycle obstruction} and \recent{c6-klein-sumset-rigidity}{sumset argument}. The order-four cases are necessary conditions only.}
+\else
+\begin{proof}
+Sharing a column is recognizable by never co-occurring in a requested triple. Multiply the middle labels by $-2$ to get the condition that the three labels sum to zero. If the three induced permutations of labels are $f_i$, then $f_0(u)+f_1(v)+f_2(-u-v)=0$. Subtract their values at zero and set $u$ and $v$ alternately to zero. The new maps coincide and are additive, so the action consists of a column permutation, a common multiplier $a\ne0$ and three shifts of sum zero.
+
+Fix the centroid and extend the action on the affine span by the identity on its orthogonal complement. In the kernel a nontrivial element of multiplier one would have order $p$ and move sites in at least two columns. It is a rotation. A rotation of order $m\ge3$ preserving columns cannot move sites in two columns. Take a moving orbit in each. Each is a regular $m$-gon perpendicular to the common axis. The projected direction of a ball center selecting one site per orbit must single out both nearest angles strictly. The two sector diagrams have at most $2m$ boundary directions together and hence at most $2m<m^2$ strict choices. All cross pairs are required.
+
+For a nonunit multiplier there are three fixed sites. An orientation-reversing map fixing them would have to be a plane reflection. Two swapped pairs in different columns would then admit choices requiring opposite sides of the mirror for the center. Thus the only possible nonidentity element in the kernel is a half-turn, with multiplier $-1$. The multiplier map on the kernel is injective by the preceding paragraph. The fixed sites lie on the axis and give a requested triple since their shifted labels sum to zero. Three distinct collinear points cannot all lie on a sphere. Proposition~\ref{prop:three-columns} has the indicated half-turn.
+
+Suppose a three-cycle on the columns occurs. Some lift has order three, by squaring an order-six lift if necessary. It rotates by $120^\circ$. Averaging the images of a zero-sum triple under its three powers gives a fixed zero-sum triple in label space, since $3$ is invertible. Shift it to zero and order columns around the cycle. Orbits have labels $(u,au,a^2u)$ with $a^3=1$. Write $\theta_u$ for the transverse angle of the first vertex. For distinct $u,v\in\{0,1,-1\}$ the equation $u+av+a^2w=0$ gives $w$ different from both. For $a=1$ it is the remaining index, and for $a\ne1$ use $1+a+a^2=0$. Thus the center direction must be within $60^\circ$ of both $\theta_u$ and $\theta_v+120^\circ$. Interchanging $u,v$ shows that $\theta_u-\theta_v$ lies strictly between $120^\circ$ and $240^\circ$ modulo a full turn. Three such pairwise separations are impossible. The column image has order at most two.
+
+At order four the nontrivial column permutation swaps the two extremes of the three fixed sites on the kernel axis. Translate their labels to zero. A lift squaring to the kernel generator has multiplier satisfying $a^2=-1$. Otherwise we may choose an involutory lift of multiplier one by composing with the kernel generator if necessary. It fixes the remaining column pointwise. A reflection would put two labels of one swapped column on the same side, making the choice of one and the mirror of the other impossible. The lift is therefore another half-turn, with axis perpendicular to the first since it swaps the extremes. The fixed column lies on its axis.
+\end{proof}
+\sources{The \derivation{07-rosters}{roster proof} includes the four supports, perturbation estimates, finite partition checks and alternating signs forced in the Klein four case. The last calculation uses Cauchy--Davenport~\cite{SumsetAFP} and Vosper's theorem~\cite{Vosper56}.}
+\fi

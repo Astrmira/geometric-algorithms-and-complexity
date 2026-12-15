@@ -1,0 +1,123 @@
+\ifproofdetails
+\lead{Changing identities between copies of a table}\label{sec:reshuffle}
+A different construction repeats each identity at the leaves of a tree and changes the addresses assigned to those identities between levels. We give two restrictions on this operation and a construction where the changes are correlated.
+
+\lead{The two end levels}
+Use all levels $h=0,\ldots,d$ of the table with horizontal and vertical words of lengths $h,d-h$, each nonempty word ending in zero. A test takes the labels matching the two prefixes of its query words. There are $(d+3)2^{d-2}$ labels, with $n=2^{d-1}$ at each end. Give each identity one representative on every leaf. At each of a chain of strictly nested nonempty leaf sets $B_1\supsetneq\cdots\supsetneq B_t$, use any bijection of identities to the labels. List any tests taking their prescribed identities on the entire block and taking no sites outside. Let $E_i$ be the unordered pairs of identities selected at the two end levels by listed tests taking both endpoints at block $B_i$. Write $p$ for the number of identities ever used on the end levels.
+\else
+\lead{Changing the assignment between scales}\label{sec:reshuffle}
+The preceding restrictions concern a single labeling. Now keep one representative of each identity on every leaf, and change the bijection between identities and addresses from block to block. Use all levels $h=0,\ldots,d$ of the table with horizontal and vertical words of lengths $h,d-h$, each nonempty word ending in zero. A test takes the labels matching the two prefixes of its query words. There are $(d+3)2^{d-2}$ labels, with $n=2^{d-1}$ at each end. At each of a chain of strictly nested nonempty leaf sets $B_1\supsetneq\cdots\supsetneq B_t$, use any bijection of identities to the labels. List any tests taking their prescribed identities on the entire block and taking no sites outside. Let $E_i$ be the unordered pairs of identities selected at the two end levels by listed tests taking both endpoints at block $B_i$. Write $p$ for the number of identities ever used on the end levels.
+\fi
+\begin{proposition}\label{prop:reshuffle}
+For a common rank-five representation and $d\ge6$, with $J=[\ceil{d/3},\floor{2d/3}]\cap\Z$,
+\[
+ \sum_i |E_i|\le \left|\bigcup_i E_i\right|
+  + n^2\binom t2\left((3/4)^{|J|}+193|J|2^{-d/3}\right),
+ \qquad \left|\bigcup_i E_i\right|\le\binom p2.
+\]
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+Take one coarser block and one finer block. Represent identities on a fixed leaf of the latter. Among all coarse endpoint pairs, conditional on both terminal bits being zero, the pairs of bits in positions $h,d-h$ for $h\in J$ are independent uniform pairs. Only fraction $(3/4)^{|J|}$ lack a middle label. For fixed $h$ and a fixed middle label use its site on a leaf in the difference of the blocks as marker. On the representative leaf keep as vertices only identities on end levels at both blocks and compatible with the given coarse middle prefixes. There are at most $2^{d-h-1}+2^{h-1}$ of them. For every common pair the two tests select exactly its endpoints among the vertices, with opposite signs on the marker. Lemma~\ref{lem:toggle} applies. Multiply by $n/2$ possible markers at $h$ and sum over $J$. The excess of the sum of set sizes over the union size is at most the sum of pairwise intersection sizes.
+\end{proof}
+
+\lead{Random permutations inside large parts}
+\else
+\begin{proof}
+Take one coarser block and one finer block. Represent identities on a fixed leaf of the latter. Among all coarse endpoint pairs, conditional on both terminal bits being zero, the pairs of bits in positions $h,d-h$ for $h\in J$ are independent uniform pairs. Only fraction $(3/4)^{|J|}$ lack a middle label. For fixed $h$ and a fixed middle label use its site on a leaf in the difference of the blocks as marker. On the representative leaf keep as vertices only identities on end levels at both blocks and compatible with the given coarse middle prefixes. There are at most $2^{d-h-1}+2^{h-1}$ of them. For every common pair the two tests select exactly its endpoints among the vertices, with opposite signs on the marker. Lemma~\ref{lem:toggle} applies. Multiply by $n/2$ possible markers at $h$ and sum over $J$. The excess of the sum of set sizes over the union size is at most the sum of pairwise intersection sizes.
+\end{proof}
+\fi
+\begin{theorem}\label{thm:reshuffle}
+Let $m=2^{\Theta(d)}$ and $1\le t\le d^2$. Each of $t$ lists has $m$ addresses and at most $m^C$ candidate subsets of size at most $d+1$. In each list match a partition of addresses to a partition of $m$ common identities, parts having equal sizes at least $m^\sigma$ on the two sides. Use independent uniform bijections within parts and across lists. Fix $0<c,\beta,\lambda\le1$ and $0<\eta<\sigma\le1$. Put $A=c\lambda(\sigma-\eta)$.
+
+Except with probability at most $m^{-Atm/2}$ for large $d$, the following holds for every subsequent selection of subsets of size at least $\beta d$ with transversal number at least $cm$ in each list. If each selected subset has a test retaining at least a $\lambda$ fraction of it with at most $m^\eta$ positives in all, their common sign rank exceeds
+\[
+                       \floor{(A/16)\min(t,\beta d)}.
+\]
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+In each list take a maximal disjoint family. Its union is a transversal, so covers at least $cm$ identities. In fact this latter property of disjoint families suffices. The total number $q$ of their sets lies between $ctm/(d+1)$ and $tm/(\beta d)$. There are at most $(1+m)^t m^{Ctm/(\beta d)}=m^{o(tm)}$ choices before the permutations.
+
+Write $k$ for the displayed integer and assume $k>0$. An $m$ by $q$ sign matrix of rank at most $k$ comes from $mq$ degree-two entries of a matrix product in $v=k(m+q)\le Atm/8$ real variables. For large $d$, $mq\ge v$. Warren's bound for strict signs~\cite{Warren68} gives at most $(8emq/v)^v\le m^{3v}$ possible matrices. This counts representations chosen after the permutations.
+
+For one matrix respecting the size cap choose in each set the intended hits that must be positive. There are at most $2^{tm}$ choices. They prescribe at least $\lambda ctm$ distinct slots counted within lists. Within one permutation of size $g$ the images of $s$ prescribed slots are uniform on $(g)_s$ ordered distinct tuples. At most $m^{\eta s}$ pass. Since $(g)_s\ge(g/e)^s$ by the geometric mean of the first $s$ descending factors, the probability is at most $(e m^{\eta-\sigma})^s$. Multiply over parts and lists. The union bound costs at most $m^{-Atm+3Atm/8+o(tm)}$, as required.
+\end{proof}
+
+One may union bound over subcollections of lists. The same obstruction applies when recall is known only in aggregate over copies. Suppose a block of $b$ leaves has a disjoint family covering $cm$ identities, each row $R$ admitting at least $\theta b|R|$ of its intended sites and at most $bm^{\eta_0}$ sites, where $0<\eta_0<\eta$. On a uniform leaf each row retains fraction $\theta/2$ with probability at least $\theta/2$ and exceeds the size cap with probability at most $m^{\eta_0-\eta}$. Passing rows therefore cover expected intended mass at least $\theta cm/3$ for large $m$. With probability at least $\theta c/6$ they cover at least $\theta cm/6$. If good blocks cover an $\alpha$ fraction of the leaves at each of $t$ depths, some leaf has this property at $\alpha\theta ct/6$ or more depths. For polynomially many leaves and at most $d^2$ depths the union bound still applies, requiring independence only along a fixed chain.
+\sources{The \recent{c1-reshuffled-pools}{pair estimate} and \recent{c1-reshuffled-rank}{random permutations}.}
+
+\lead{Correlated changes without repeated pairs}
+\else
+Choose a maximal disjoint family in each list. Its union has at least $cm$ identities, and all such choices together number $m^{o(tm)}$. For $q$ chosen subsets and rank $j$ at most the claimed threshold, a representation gives $mq$ signs of quadratics in $j(m+q)\le Atm/8$ variables. Warren's bound~\cite{Warren68} gives at most $m^{3Atm/8}$ matrices. Specifying the positive slots costs at most $2^{tm}$ choices. At least $\lambda ctm$ slots must land correctly, with probability at most $(em^{\eta-\sigma})^{\lambda ctm}$ by falling factorials. This gives the stated exceptional probability.
+\fi
+\begin{theorem}\label{thm:correlated}
+For all sufficiently large $N$ there are $N$ distinct rational sites in eight dimensions serving every integer $N^{1/3}\le k\le N^{2/3}$. At each such $k$ the listed ball traces of size at least $k$ require $\Omega((N/k)\ln N)$ strong hits. The construction uses identities copied at leaves. Any two distinct identities occur together at at most one depth. All lists together have sign rank at most ten and use $O((\ln N)^3)$ bits per coordinate and squared radius.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+Keep only internal levels $1\le h<d$ of the preceding binary table. Put $a=d-1$, $b=\ceil{a/64}$ and assume $d\ge65$. Repeatedly remove a label if fewer than half of its $2^d$ indexed incident tests still have at least $b$ labels. Charge each deletion to its more than $2^{d-1}$ small incidences. Each test receives fewer than $b$ charges from the time it first becomes small. The remaining size $m$ satisfies
+\[
+                3a2^d/16\le(a/4-2b)2^d\le m\le a2^d/4 .
+\]
+Fewer than $m/2$ marks leave more than $m/2$ labels covered by the $2^{d-1}$ avoiding tests of Lemma~\ref{lem:paths}, by restricting their union to the remaining labels. Some such test has at least $b$ labels.
+
+Let $D_0=(3d+1)d$. Add an integer index $0\le g<2D_0$ to each remaining label. Copy these identities on all binary leaves $z$ of length $3d$, giving $N_d=2D_0m2^{3d}$ sites. At depth $u=0,\ldots,3d$ choose a prefix block $Z$ of the leaves, a sign $\sigma=\pm(u+1)$, an integer $-D_0\le G\le3D_0$ and a grid test $(s,t)$. Require membership in $Z$, membership in the grid test and
+\[
+                                  g=G+\sigma h .
+\]
+There is at most one identity per level. Two different identities recover $\sigma$ from their slope, hence the depth. For positive $\sigma$ and $0\le G<D_0$ there are $D_0$ disjoint complete copies of the remaining table in each block. Moreover each site belongs to tests taking at least $b/2$ identities for at least one quarter of its indexed incidences at any depth. Indeed for each incident grid test, the two choices of sign admit, between them, every level of that test. If $g<D_0$ the positive sign allows all levels above $h$ and the negative sign all below, and for $g\ge D_0$ interchange signs.
+
+Choose the largest $d$ with $N_d\le N$. Consecutive sizes have bounded ratio, $N=\Theta(d^3 2^{4d})$. Use $q=\floor{N/N_d}$ or $q+1$ copies of each site with the same memberships. Take the smallest dyadic block size $w$ with $wqb/2\ge k$. Throughout the stated band it exists and exceeds one for large $N$. Then $wqb<4k$. Projection to identities within each complete copy on each disjoint block costs at least
+\[
+                     (2^{3d}/w)D_0m/2=N_d/(4w)\ge Nb/(32k).
+\]
+
+\lead{A common realization}
+Use $D=4^d$, $B=4096D^2$, $U=B^{d-h}$, $V=4^h$. For label words $u_0,w_0$ padded on the right to length $d$ let brackets denote integer evaluation in the indicated radix. Set
+\[
+ X=[u_0]_B+U/16,\quad T_0=D+[w_0]_4,\quad T=D+[t]_4,\qquad
+ Z_0=\frac{U^2}{T_0^2-V^2/4},\quad R_0=Z_0T_0 .
+\]
+The score $P_0=2R_0T-Z_0T^2-256(X-[s]_B)^2$ divided by $Z_0$ is
+\[
+ V^2/4-(T-T_0)^2+(T_0^2-V^2/4)(1-(1-16e)^2),\qquad
+ e=([s]_B-[u_0]_B)/U.
+\]
+On a horizontal match $|e|\le1/(B-1)$, so the last term has magnitude below $1/32$. A vertical match gives $|T-T_0|<V/3$, a miss at least $2V/3$. A horizontal miss gives $|e|\ge1-1/(B-1)$, forcing negativity. Since $Z_0\ge1/(2D^2)$ and $V\ge4$, the absolute margin of $P_0$ exceeds $1/(32D^2)$.
+
+Put $C=B^{d+2}$, $x=X+Cg$, $Y=[s]_B+CG$, $H=B^{2d+10}$. Write $\phi$ for the fractional radix-$H$ expansion of $z$ and $\phi_Z$ for that of its prescribed prefix padded by zeros. Use
+\[
+ P=2R_0T-Z_0T^2-256(x-Y-C\sigma h)^2
+                                -64B^{2d}H^{2u}(\phi-\phi_Z)^2 .
+\]
+The first two terms sum to at most $2B^{2d}$. A wrong group costs at least $256(C-2B^d)^2$. An incorrect prefix has $|\phi-\phi_Z|\ge H^{-u}(1-1/(H-1))$. For a correct prefix the last penalty is below $1/(64D^2)$. Thus the signs hold with absolute margin at least $1/(64D^2)$.
+
+The ten coordinates needed in the linear expansion are
+\[
+                       1,x,x^2,h,h^2,xh,R_0,Z_0,\phi,\phi^2 .
+\]
+With $y$ denoting the last seven, write $P/256=-x^2+A\cdot(x,y)+E$. Use sites $(x,\epsilon y)$, centers $(A_1,A_{\rm rest}/\epsilon)/2$ and squared radii equal to the squared center norm plus $E$. Their powers are $P/256-\epsilon^2\|y\|^2$. A common positive dyadic $\epsilon$ of $O(d^3)$ bits suffices, since $\ln H=O(d^2)$ and there are $3d$ leaf digits. Nonempty traces give positive squared radii, and empty traces may use any disjoint ball. The features recover the leaf, level, index and both label words. Distinct rational copies in sufficiently small neighborhoods preserve all signs with $O(d^3)$ bits, by the rational separation and margin bounds. The sign representation may repeat rows for the copies.
+\end{proof}
+\sources{The \recent{c1-deterministic-shear}{correlated assignment}.}
+\else
+Keep only internal levels $1\le h<d$ of the preceding binary table. Put $a=d-1$, $b=\ceil{a/64}$ and assume $d\ge65$. Repeatedly remove a label if fewer than half of its $2^d$ indexed incident tests still have at least $b$ labels. Charge each deletion to its more than $2^{d-1}$ small incidences. Each test receives fewer than $b$ charges from the time it first becomes small. The remaining size $m$ satisfies
+\[
+                3a2^d/16\le(a/4-2b)2^d\le m\le a2^d/4 .
+\]
+Fewer than $m/2$ marks leave more than $m/2$ labels covered by the $2^{d-1}$ avoiding tests of Lemma~\ref{lem:paths}, by restricting their union to the remaining labels. Some such test has at least $b$ labels.
+
+Let $D_0=(3d+1)d$. Add an integer index $0\le g<2D_0$ to each remaining label. Copy these identities on all binary leaves $z$ of length $3d$, giving $N_d=2D_0m2^{3d}$ sites. At depth $u=0,\ldots,3d$ choose a prefix block $Z$ of the leaves, a sign $\sigma=\pm(u+1)$, an integer $-D_0\le G\le3D_0$ and a grid test $(s,t)$. Require membership in $Z$, membership in the grid test and
+\[
+                                  g=G+\sigma h .
+\]
+There is at most one identity per level. Two different identities recover $\sigma$ from their slope, hence the depth. For positive $\sigma$ and $0\le G<D_0$ there are $D_0$ disjoint complete copies of the remaining table in each block. Moreover each site belongs to tests taking at least $b/2$ identities for at least one quarter of its indexed incidences at any depth. Indeed for each incident grid test, the two choices of sign admit, between them, every level of that test. If $g<D_0$ the positive sign allows all levels above $h$ and the negative sign all below, and for $g\ge D_0$ interchange signs.
+
+Choose the largest $d$ with $N_d\le N$. Consecutive sizes have bounded ratio, $N=\Theta(d^3 2^{4d})$. Use $q=\floor{N/N_d}$ or $q+1$ copies of each site with the same memberships. Take the smallest dyadic block size $w$ with $wqb/2\ge k$. Throughout the stated band it exists and exceeds one for large $N$. Then $wqb<4k$. Projection to identities within each complete copy on each disjoint block costs at least
+\[
+                     (2^{3d}/w)D_0m/2=N_d/(4w)\ge Nb/(32k).
+\]
+Thus the depth can be recovered from a pair, and the disjoint complete copies force the required cost. For the realization combine the product-table score with squared penalties for the index and leaf prefix. Ten columns suffice, including a constant and a negative square in a distinguished coordinate. Scale the seven other nonconstant coordinates by a common dyadic $\epsilon$. The squared-norm correction is quadratic in $\epsilon$, so $O(d^3)$ bits preserve every strict sign.
+
+\label{sec:pencils}Consider the full list in Theorem~\ref{thm:correlated}, keeping at each threshold all tests in the prescribed blocks with at least $b$ surviving identities. Keep one representative per identity per leaf, chosen consistently across all tests. We ask whether the signs on these representatives admit a realization by open balls in three dimensions.
+\fi

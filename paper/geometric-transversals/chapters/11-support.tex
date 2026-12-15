@@ -1,0 +1,16 @@
+\emph{Means near a line.}
+Suppose the sites have distance at most $\rho$ to a line, $\gamma\le\rho\le1$. We claim \eqref{eq:shifted-log} with $H=O((\rho/\gamma)^D)$, allowing a bounded number of disjoint groups with divided thresholds. Since $r\ln(2+H/r)$ is increasing in $r$, this changes only constants. For $\rho$ bounded below the previous argument suffices. Otherwise take the line to $(t,0,0,d_0)$ by rotation, $d_0\ge0$. Write a site as $(t,y,h)$, $y\in\mathbb R^2$. We have $\|y\|\le\rho$, $|h-d_0|\le\rho$ and $|t^2-(1-d_0^2)|=O(\rho)$. On each sign of $t$ the span of $t$ is $O(\sqrt\rho)$. If $d_0\le1/2$ the span is $O(\rho)$ and uniform scaling by $\rho$ suffices.
+
+For $d_0>1/2$ write $h=g(t)+O(\rho^2)$, $g(t)=\sqrt{1-t^2}$ with bounded first two derivatives. Subtract the tangent of $g$ at a key $t_0$ in the span, leaving $e=O(\rho)$ with derivative of the smooth part $O(\sqrt\rho)$. Let $(T,Y,E)$ denote the transformed coordinates of a candidate mean and $(\lambda,v,c)$ a transformed direction. Set $\eta=\gamma/\rho$. For $|\lambda|\le\sqrt\rho$ use $((T-t_0)/\sqrt\rho,Y/\rho,E/\rho)$ and divide scores by $\rho$. Ordinary packing gives $O(\eta^{-3/2})$ representatives.
+
+For larger slopes reflect the key as needed. Use dyadic $\Lambda\le\lambda/\sqrt\rho<2\Lambda$. Let $(T_*,Y_*,E_*)$ be the mean of the top $k$ keys. Every candidate satisfies
+\[
+               |E-E_*|\lesssim\sqrt\rho(T_*-T)+\rho^2 .
+\]
+Indeed match its keys in decreasing order to the top $k$. Every difference has the same sign, so the mean absolute difference is exactly $T_*-T$. Average the derivative bound and the uniform errors. Comparing scores to the starred candidate shows that every winner has $T_*-T=O(\sqrt\rho/\Lambda)$. Restrict to this window and use
+\[
+       \bigl(\Lambda(T-T_*)/\sqrt\rho,\quad Y/\rho,\quad (E-E_*)/\rho\bigr).
+\]
+The last component is $O(1/\Lambda+\rho)=O(1/\Lambda)$ since $\Lambda=O(1/\sqrt\rho)$. After dividing by $\rho$ the first coefficient is between one and two. The thin-coordinate bound with $d=1/\Lambda$ costs $O(\eta^{-3/2}/\sqrt\Lambda)$ up to $\Lambda\le C_1/\eta$. The dyadic sum is $O(\eta^{-3/2})$.
+
+In the remaining bins all winners have $|E-E_*|\lesssim\gamma/C_1$. Choose $C_1$ large enough that differences in this component cost at most $\gamma/4$ in score. Process all these winners together by decreasing $T$, keeping the first and then a new winner only if $Y/\rho$ is farther than $c_1\eta$ from the convex hull of the retained projections. Otherwise a convex combination of predecessors is at least as good longitudinally and approximates the transverse coordinate to $c_1\eta$, so one predecessor loses at most $\gamma/2$ in score for small fixed $c_1$. Each insertion after the first adds area $\Omega(\eta^{3/2})$ to the projected convex hull plus the unit disk. A separating direction yields a fresh unit-disk cap of height $c_1\eta$ beyond the old support line. Its middle half in depth has chord length $\gtrsim\sqrt\eta$. The total area stays bounded. This proves the near-line bound without a factor for the number of large-slope bins.

@@ -1,0 +1,46 @@
+\ifproofdetails
+\lead{Two limitations of representations by prefixes}\label{sec:expiry-example}
+
+\begin{proposition}\label{prop:seven-pairs}
+In the tree model of Proposition~\ref{prop:two-priorities}, suppose on $m$ pairs $p_i,q_i$ one can select the full set and, for each $i$, both $\{p_i,q_i\}$ and $\{p_1,\ldots,p_m,q_i\}$. Then $m\le6$, with equality possible.
+\end{proposition}
+\begin{proof}
+All sites are on one branch. Each test on them is a lower orthant in the two priorities and depth. Write $M$ for the coordinatewise maximum of the $p_i$. The vectors $\max(M,q_i)$ are pairwise incomparable. For $m\ge2$ each $q_i$ therefore exceeds $M$ in a nonempty set of coordinates, with at most three singleton sets among them. If it exceeds $M$ in at least two coordinates, a test for its individual pair must separate $p_i$ from every other $p_j$ in just one coordinate. This makes $p_i$ the unique strict minimum there, accounting for at most three further pairs.
+
+For equality take the cyclic shifts of $(p,q)=((0,3,3),(0,4,4))$ and of $((3,1,1),(5,1,1))$. Thresholds $\max(p_i,q_i)$ and $\max(M,q_i)$ do the job. Realize the third coordinate on a chain with a spare leaf at every stopping depth.
+\end{proof}
+In \eqref{eq:shifts} take $d\ge8$, vertical words zero, and seven four-bit words for $0,2,\ldots,12$. Use each word at horizontal length four and its zero-padded extension at length eight. With the corresponding padded queries, shifts $0,4,8$ give exactly the three kinds of selections. Thus even these shifts together exceed the two-priority model.
+
+\lead{Decreasing lists of word pairs}
+The loss of available pairs can also be severe for an argument that requires products of local prefix choices. We give the precise counts, including the cost of hitting the resulting traces.
+\fi
+\begin{proposition}\label{prop:expiry-example}
+Let $d=24n$, $n\ge16$. There are strictly decreasing lists of word pairs at shifts $n\le b\le2n$ with a common realization of all listed full tests by balls in $\R^3$ on $N=2^{\Theta(d)}$ sites, with $O(\log N)$ bits for sites, centers and squared radii. At each shift, on every block $[f,e]$ with $4n\le f\le12n$ and $e\ge f+5r+2$ for $2\le r\le n$, the projected pairs of prefixes of lengths $l_f(b),e$ with zero exterior prefixes of lengths $l_e(b),f$ need at least $2^r$ Cartesian products for an exact union. Still, the listed tests, even with arbitrary contiguous level restrictions, have strong cost $O(N/k)$ at every threshold $k$.
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+Include the zero pair throughout. For each $n\le a\le2n$, $4n\le f\le12n$, $2\le r\le n$ and $r$-bit word $u$, put
+\[
+                p=d-a-f-2r-1,\qquad q=f+3r+1.
+\]
+Place the first ones of the two words at positions $p,q$, respectively. In each word append $r$ further ones, a zero, $u$, the other first-one position in $w=\ceil{\log_2(d+1)}$ bits, and zeros up to length $d$. The fields fit since $p+2r+1+w=d-a-f+w$ and $q+2r+1+w\le17n+2+w$. Either word identifies the pair since $a=d-p-q+r$ and $f=q-3r-1$. List the pair precisely through shift $a$.
+
+Put a private label at each end level for each of the $m$ nonzero pairs, carrying its full word. Place $\ceil{m/d}$ central labels of zero address at each internal level. At every listed shift the horizontal tag fields are within the first $d-b$ bits. The zero query takes all and only the central labels. Each other query takes its two tags and precisely the central levels
+\[
+                            d-b-p<i<q .
+\]
+Every heavy trace at $k>2$ contains at least $k/3$ consecutive central labels. Take every $\ceil{k/3}$-th such label in their common order, or use all labels if $k\le2$.
+
+Place central labels on an axis at their level plus distinct rational offsets in $(0,1/10)$, equally spaced. Set $A=4d$, $Q=m+1$ and $U(x)=(1-x^2,2x)/(1+x^2)$. For pair $j=1,\ldots,m$ put the tags at axial coordinate zero with transverse vectors $AU((j\pm1/16)/Q)$. The zero test has center zero and radius $d+1$. For the other tests enclose the desired levels in an axial interval $(c-R,c+R)$ with half-integral endpoints immediately outside, using $c=d+2,R=1/4$ if empty. Take center $(c,TU(j/Q))$ and squared radius $T^2+R^2$, where
+\[
+                         T=\frac{A^2+c^2-R^2}{2A(1-1/(8Q^2))}.
+\]
+A tag of parameter $x$ passes exactly when $\|U(x)-U(j/Q)\|^2<1/(4Q^2)$. For $x,y\in[0,1]$ this squared distance lies between $(x-y)^2$ and $4(x-y)^2$, proving the strict separations and bit bound.
+
+At $a=b$ the indicated projection sees both unary lengths and both payloads since $p+2r+1=l_f(b)$ and $q+2r+1=f+5r+2$. On these choices it gives equality on $r$ bits, requiring $2^r$ products, with distinct full traces. The selected vertical prefix cannot be paired with a horizontal prefix whose first one occurs later than $p$, since $d-p-q+r=b$. Thus on levels $f$ through $f+2r+1$ the zero horizontal prefix cannot be extended to preserve every available vertical choice with the same exterior. For aligned blocks of length $24\le L\le n$, taking $r=\floor{(L-3)/5}$ loses a positive fraction of the central mass at every shift under that requirement.
+\end{proof}
+\sources{The \recent{c1-seven-pair-widening-obstruction}{seven pairs} and \recent{c1-allshift-expiry}{decreasing lists}.}
+\else
+This separates the exact product condition from the cost bound. Realize the decreasing lists by fixing isolated strings in the two words. A matching of $2^r$ opposite restrictions forces as many products while each nonzero query takes just two private tags and one interval of central levels.
+\sources{The \derivation{12-couplings}{block decomposition, dimension estimates and recurring strings} and \derivation{12-expiring}{explicit decreasing lists}.}
+\fi

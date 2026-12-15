@@ -1,0 +1,43 @@
+\ifproofdetails
+\lead{A shell condition relative to the actual hits}\label{sec:clouds}
+A global diameter in Corollary~\ref{cor:radial-product} allows many almost independent clusters. We can use the diameter of an arbitrary sublist of hits chosen after seeing the ball.
+\fi
+\begin{theorem}\label{thm:clouds}
+Fix $q\ge2$ and $0<\theta<1$. In the depth-$d$ product table omit any data rows and replace each remaining row $A$ by any nonempty finite set $K_A\subset\R^3$. Call a column correct when its ball contains every point of every matching set and misses every point of every other set. Choose one such ball at each available correct column. For a sublist $H$ of its hits let
+\[
+ D_H=\operatorname{diam}\bigcup_{A\in H} K_A,\qquad
+ h_A=\max_{p\in K_A}(R-\|p-c\|).
+\]
+There exist $a,\eta>0$ depending only on $q,\theta$ such that for large $d$, outside a fraction $e^{-\eta d}$ of all columns, every available correct column satisfies the following simultaneously for all $H$,
+\[
+             \#\{A\in H:h_A>e^{-ad^2}D_H\}<\theta(d+1).
+\]
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+Otherwise along a sequence a fraction $e^{-o(d)}$ has sublists with at least $\theta(d+1)$ deep sets for a common factor $\delta$ satisfying $\ln(1/\delta)=o(d^2)$ and $0<\delta\le1$. This follows by letting both constants decrease to zero and taking successive failures. It suffices to retain just the designated deep sets in each sublist, which decreases its diameter.
+
+In each $K_A$ choose a basis of the span of $(1,p,\|p\|^2)$ of largest volume, padding the list to five by repetitions. Expansion coefficients have absolute value at most one by replacing one basis vector. On a hit the power is between $R$ and $2R$ times radial depth. Since power is linear on the lift, one chosen point has depth at least $h_A/10$. One list index works for at least $\nu(d+1)$ sets on each column, $\nu=\theta/5$, and a common index works for at least a fifth of the columns under consideration. Use its point for every row. Designated representatives now have depth greater than $\gamma D_H$ with $\gamma=\delta/10$.
+
+Fix the first and last designated levels by pigeonholing at cost at most $(d+1)^2$. Write $L$ for their separation, at least $\nu(d+1)-1$. Freeze all letters outside the two stretches of $L$ changing digits at a choice of at least mean density, as in the proof of Theorem~\ref{thm:product-cost}. The two endpoints in this contracted table display just one of the two free words each. Thus the remaining columns form a bipartite graph of density $\rho=e^{-o(d)}$ on two sets of $n=q^L$ words.
+
+Let $D_e$ denote the chosen diameter at edge $e$. Distinct adjacent edges $e,f$ share one designated endpoint. The other endpoint of $f$ misses the ball of $e$ because its displayed word differs. The distance from the shared site to this other site is greater than $\gamma D_e$ and at most $D_f$. Interchange the edges for the reverse estimate. Repeatedly remove vertices of degree below $\rho n/4$, losing at most half the edges. Fix a remaining edge $e_0=(x_0,y_0)$ with $D_0=D_{e_0}>0$. At least $(\rho n/4)^2$ edges meet neighbors of $x_0$. These are within two edge steps of $e_0$, so their diameters lie in $[\gamma^2D_0,\gamma^{-2}D_0]$. Their designated points are within $3\gamma^{-2}D_0$ of the site at $x_0$, by walking through shared endpoints. Translate and scale this last ball to the unit ball. All designated depths there exceed $\gamma^5/3$.
+
+Retain all contracted representatives inside the unit ball, shrink the selected radii by $\gamma^5/6$ and round these representatives on a dyadic mesh finer than $\gamma^5/100$. The designated hits survive and no false hits appear. The data cost $O(1+\ln(1/\gamma))$ bits. To complete omitted rows, first strictify each rounded trace by shrinking slightly. Use the fixed-dimensional linear inequalities for center and intercept in \hyperref[sec:product-cost]{the product-table argument} to realize these same traces at the same order of bit cost. The radii are real since each trace has a hit. All such balls now lie within distance $2^{O(1+\ln(1/\gamma))}$ of the origin. Use one common integer site farther away for all missing rows. This gives a full indexed table at cost $o(L^2)$ with recall at least $\nu$, no false hits and fraction at least $\rho^2/16=e^{-o(L)}$, contradicting Theorem~\ref{thm:product-cost}.
+\end{proof}
+\else
+Choose a maximum-volume basis of the span of $(1,p,\|p\|^2)$ in each set. Expansion coefficients are bounded by one and power is linear on the lift, so one of five representatives has depth at least $h_A/10$. Keep a common index and fixed first and last deep heights. After freezing exterior letters, correct columns are edges between the endpoint words. Adjacent edges have comparable diameters since the nonshared endpoint must miss the other ball. Pruning low degrees and taking edges within two steps of one edge gives a common scale. If the displayed estimate failed with $a,\eta\to0$, shrinking and dyadic rounding on that scale would contradict Theorem~\ref{thm:product-cost} at cost $o(d^2)$.
+\fi
+\begin{corollary}\label{cor:cloud-determinant}
+Translate a point of the union to zero and rescale $D_H>0$ to one. Put $\epsilon=e^{-ad^2}\le1/2$. After removing the fewer than $\theta(d+1)$ exceptional sets, any five remaining sites have lifted determinant of absolute value at most $180\epsilon$. If one remaining set contains three collinear sites with consecutive gaps at least $\tau>0$, then $R\ge\tau^2/(2\epsilon)$ in the normalized coordinates. When $\tau^2\ge8\epsilon$, the remaining sites lie in a slab of width at most $4\epsilon/\tau^2$.
+\end{corollary}
+\ifproofdetails
+\begin{proof}
+Use the unit direction of $A=(R^2-\|c\|^2,2c,-1)$ as first coordinate in an orthonormal basis. Since $R\le\|c\|+1+\epsilon$, Cauchy--Schwarz gives $2R/\|A\|\le\sqrt{10}<4$. The first coordinate of a remaining lift is between zero and $4\epsilon$. Expand in that column and use the row norm bound $\sqrt3$ in the minors. This gives $5\cdot4\epsilon(\sqrt3)^4=180\epsilon$.
+
+The middle site of the triple has power at least the product of the two gaps by quadratic interpolation. It has power at most $2R\epsilon$. Under the stronger hypothesis $R\ge4$, so $\|c\|\ge R-1-\epsilon\ge R/2$. Subtracting powers at two sites bounds their projected distance along $c$ by $(1+2R\epsilon)/(2\|c\|)\le4\epsilon/\tau^2$.
+\end{proof}
+\sources{The \recent{c1-shear-contact}{local contact estimate}, with the alphabet allowed to vary over fixed integers.}
+\else
+The determinant bound follows by subtracting the affine sphere equation from the lifted coordinate. The second difference on the collinear triple bounds the radius from below.
+\fi

@@ -1,0 +1,71 @@
+\ifproofdetails
+\lead{A sixteen-site order type with exactly seven omissions}\label{sec:seven}
+Call a five-set a hole if it contains no triple cut out exactly on the full sample. Consider the following integer sites indexed from zero.
+\begin{center}\scriptsize
+\begin{tabular}{rlrl}
+\toprule
+$i$&$p_i$&$i$&$p_i$\\
+\midrule
+0&(22496262,-7103429,-18860323)&8&(-14137626,8648041,866952)\\
+1&(-18611799,7451158,1046397)&9&(5006989,7009584,6959508)\\
+2&(-9578434,-28068788,33498060)&10&(-26074734,17854047,-5916454)\\
+3&(21232946,6215046,15356826)&11&(15453906,5944092,12383282)\\
+4&(17146781,-10876811,-16707330)&12&(8350758,-13181968,-5131130)\\
+5&(5415916,-18220921,8179711)&13&(25341124,-6822722,-36341418)\\
+6&(43673553,11477698,29775872)&14&(9388375,2254312,10461448)\\
+7&(870141,7798634,4403223)&15&(108552,104365,117585)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{theorem}\label{thm:seven-holes}
+These sites have $85$ exact pairs, $208$ exact triples and exactly seven holes. Every six-set contains an exact triple. Consequently $\tau_3=11$ and exactly seven minimum nets occur. Relocating any one site cannot raise this cost.
+
+For this spatial order type, up to reversal and relabeling, every family of triples in which disjoint triples have disjoint convex hulls leaves at least seven holes, already among a specified list of $141$ five-sets. Thus seven is optimal within this order type for ball traces, including distinct-site limits. The lower bound on holes also applies to strict scores $a\cdot x+c-f(x)$ with a common lift $f$.
+\end{theorem}
+\begin{proof}
+For the first assertion enumerate all four-contact spheres by determinants. The four affine rows are independent and no fifth site is tied. In the four parameters of $a\cdot x+c-\|x\|^2$ the weak signs of any nonempty realizable trace define a pointed polyhedron since the normals span. At a vertex of that polyhedron there are four independent equalities. Conversely, perturbing the affine part realizes arbitrary signs on those four contacts, preserving the other signs. Any positive site gives a positive squared radius. Hence the enumeration is exhaustive, also on each deletion. The resulting holes are
+\[
+\begin{gathered}
+ \{0,1,3,10,14\},\ \{0,1,6,7,12\},\ \{2,4,7,10,11\},\ \{4,5,7,8,11\},\\
+ \{4,5,7,10,11\},\ \{6,8,12,13,14\},\ \{6,11,12,13,15\}.
+\end{gathered}
+\]
+All $8008$ six-sets pass the coverage test. A ball meeting at least three points can be tightened and perturbed to pick three of them, so the seven complements are exactly the minimum nets. After deleting each site in turn and recomputing the triple family, the hole counts are
+\[
+               5,4,5,5,1,5,3,3,5,4,3,2,2,3,3,5 .
+\]
+Adding an arbitrary new site cannot create an exact triple entirely inside an old hole, by restriction to the remaining fifteen sites.
+
+For the order-type assertion subtract the two scores of disjoint traces. A strict affine separator results. In particular a segment $ij$ of one trace cannot pierce the other triangle $abc$. Piercing is detected just by opposite signs of $[abci],[abcj]$ and equal signs of $[ijab],[ijbc],[ijca]$, since the latter three are proportional to barycentric coordinates of the intersection. This test is invariant under global reversal.
+
+Number triples lexicographically from 1 through 560. Number five-sets separately from 561 through 4928, and take the $141$ indices in array \file{U} of the \recent{c5-seven-hole-sharp-panel/check.py}{panel certificate}. There are $17886$ distinct conflicting pairs, giving $12875$ negative binary clauses after restriction to triples appearing on the panel. For each panel member $i=0,\dots,140$ require one of its ten triples or a miss bit $a_i$. Introduce bits $b_{i,j}$ for $0\le j<6$ to record at least $j+1$ misses through $i$. Require
+\[
+ a_i\Rightarrow b_{i,0},\qquad
+ b_{i-1,j}\Rightarrow b_{i,j},\qquad
+ a_i\land b_{i-1,j}\Rightarrow b_{i,j+1},\qquad
+ \neg(a_i\land b_{i-1,5})
+\]
+where all indices exist. Actual prefix counts extend any solution with at most six misses. Conversely induction forces every true threshold, so a seventh miss is impossible in a satisfying assignment.
+
+The resulting $1547$ variables and $14837$ clauses admit a refutation in $77509$ additions by reverse unit propagation. At each addition assume the negations of its literals and propagate unit clauses from the verified database to contradiction. The last addition is empty. The exact reconstruction and replay are described in Appendix~\ref{ch:check}. A shorter refutation with $200$ additions on all five-sets excludes zero holes directly. The physical enumeration realizes seven holes, all on the panel. Any collection of strict ball witnesses at a distinct-site limit persists on nearby configurations, proving the limit assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:pole-distance}
+The particular abstract sign vector of \noteid{62} stored in \file{experiments/three_point_balls/sign_obstruction.py} requires at least three changes among its $1820$ signs involving the pole and at least five among its $4368$ ordinary signs to be realizable. Setting a sign to zero counts as a change. The assertion also holds after global negation.
+\end{proposition}
+\begin{proof}
+For three fixed common indices and four further indices the three-term Pl\"ucker relation is a signed sum of three bracket products. If exactly one term has a different sign, its magnitude strictly exceeds that of either other term. Each row of the \recent{c5-pole-sign-distance}{eight certificates} specifies such a comparison and a positive integer exponent. Multiplying the comparisons after exponentiation cancels every bracket exponent, a contradiction. In order, the three pole-only certificates use $147,96,595$ comparisons. The five ordinary ones use $10,70,163,409,458$. For disjointness count all six signs in each relation, even those in the unused product. The eight supports have respective sizes $200,230,914$ and $39,173,264,536,723$ and union size $3079$, equal to their sum. Thus each needs a separate change. A pole bracket is a homogeneous four-site determinant up to a common sign and positive factors by subtracting the pole column. The first three obstructions therefore apply already to the spatial order type of that sign vector. These signs are a separate input from the physical example in Theorem~\ref{thm:seven-holes}.
+\end{proof}
+\sources{The \recent{c5-sixteen-seven-hole}{integer example}, \recent{c5-seven-hole-order-type}{order-type clauses}, \recent{c5-seven-hole-sharp-panel}{sharp panel} and \recent{c5-pole-sign-distance}{disjoint sign obstructions}.}
+\else
+\lead{The obstruction to twelve hits}
+A \emph{hole} is a five-set containing no exact triple of the full sample. The \recent{c5-sixteen-seven-hole}{sixteen-site certificate} has 85 exact pairs, 208 exact triples and precisely seven holes. Every six-set contains an exact triple. Its minimum nets therefore have size eleven and are exactly the seven complements. This example is locally optimal in two senses. Moving any one site cannot raise the cost, and every realization of this spatial order type has at least seven holes.
+
+To see the first claim enumerate four-contact spheres by determinants. The sign system in the affine part of $a\cdot x+c-\|x\|^2$ is pointed since the normals span. Every nonempty realizable trace therefore has a vertex of its weak system with four independent equalities. At these sites no fifth contact occurs and all choices of signs on the four are attainable by perturbation. On recomputing after the sixteen single deletions, the hole counts are
+\[
+ 5,4,5,5,1,5,3,3,5,4,3,2,2,3,3,5 .
+\]
+Reinsertion cannot create an exact triple inside a surviving hole.
+
+For the second claim subtract the scores of two disjoint traces. Their convex hulls are strictly separated even for arbitrary common heights in place of squared norms. Signs of spatial determinants alone detect when an edge of one triangle pierces the other. On the \recent{c5-seven-hole-sharp-panel}{141 specified five-sets}, forbid these conflicting pairs, require one triple per set or a miss, and propagate prefix counts allowing at most six misses. The resulting $1547$ variables and $14837$ clauses have a refutation in $77509$ reverse unit propagation steps. This excludes fewer than seven holes for the whole order type and its distinct-site limits, since finitely many strict witnesses persist. For the separate sign vector of Note 62, eight multiplicative Pl\"ucker obstructions with disjoint supports require at least three changes among pole signs and five among ordinary signs.
+\fi

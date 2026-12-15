@@ -1,0 +1,92 @@
+\chapter*{What Has Been Resolved?}
+\addcontentsline{toc}{chapter}{What Has Been Resolved?}
+\chaptermark{What Has Been Resolved?}
+\label{ch:resolutions}
+
+Write $R=1/\eps$. A range is \emph{heavy} if it contains at least a fraction $1/R$ of a finite sample. A strong net hits every heavy range using only sample points. A weak net may use points anywhere. For a fixed family of ranges, let $F(1/R)$ be the supremum of the minimum strong net size over all finite samples.
+
+\section*{Four problems from the \emph{Handbook}}
+We follow the numbering in Mustafa and Varadarajan, \emph{Handbook of Discrete and Computational Geometry} (2017), Section~47.6~\cite{MV17}.
+
+\begingroup
+\newcommand{\asked}[2]{\par\addvspace{7pt}{\sffamily\bfseries\color{Sea}#1}\quad{\bfseries\color{Ink}#2}\par\nobreak}
+\asked{Problem 3}{How small can weak nets for axis-parallel rectangles be?}
+The optimal order is linear in $R$. For any finitely supported probability measure in the plane, $74R$ points suffice to hit every axis-parallel rectangle of mass at least $1/R$. For the matching lower bound, place one point of equal weight in each of $\floor R$ disjoint rectangles. For any finite family of nonempty axis-parallel rectangles, Chapter~\ref{ch:weak} also bounds the piercing number by $663\,410$ times the maximum number of pairwise disjoint members.
+
+\asked{Problem 4}{Can halfspaces in $\R^d$ force a leading coefficient of $d/2$?}
+No. For each fixed $d\ge4$, the sharp asymptotic with natural logarithms is
+\[
+    F(1/R)\sim \bigl(\floor{d/2}-1\bigr)R\ln R \qquad (R\to\infty).
+\]
+Chapter~\ref{ch:shallow} rules out the proposed coefficient. The construction in Theorem~\ref{thm:profile} matches the upper bound.
+
+\asked{Problem 5}{Do strong nets for balls in three dimensions require a logarithmic factor?}
+Yes. Even for unit balls containing the origin, $F(1/R)\sim R\ln R$. Here a weak net needs only one point, the origin itself. Planar axis-parallel ellipses have the same leading term (Theorems~\ref{thm:main} and~\ref{thm:profile}).
+
+\asked{Problem 6}{Can one sample force large nets at every threshold?}
+Yes. We construct a sequence of distinct rational points in $\R^4$. For unit balls containing a common point, every prefix of length $N$ requires at least $c\min\{N,R(1+\ln R)\}$ hits for every $R\ge1$, with an absolute constant $c>0$. The net may change with $R$. The same bound holds for the first $N$ terms along any arithmetic progression of indices with positive odd step (Theorem~\ref{thm:four}).
+
+\section*{Cubic envelopes and polytope facets}
+\asked{Wiernik and Sharir (1988)}{Can full cubics have a superlinear lower envelope?}
+Yes. As $x$ runs over the real line, the minimizer among $n$ cubic polynomials can change $\Theta(n\alpha(n))$ times, where $\alpha$ is the inverse Ackermann function. Corollary~\ref{cor:lattice-envelope} attains this sharp order with $O(\log n)$-bit integer coefficients and powers of two as leading coefficients. This answers the question in~\cite[p.~44]{WS}.
+
+\asked{Dobbins and Lee (2026)}{Can meeting every facet require almost every vertex?}
+Yes. In a sequence of inscribed simplicial four-polytopes, every set of vertices meeting all facets contains a fraction $1-o(1)$ of the vertices. The boundaries are simplicial three-spheres, so both suprema in Conjecture~1.4 of~\cite{DL} equal one. If simplex facets are forbidden, the ratio can still tend to one in every fixed dimension $d\ge6$, answering Question~1.6 in those dimensions (Theorems~\ref{thm:tetra} and~\ref{thm:nosimplex}).
+\endgroup
+
+\clearpage
+\section*{Further sharp results}
+
+\lead{Axis ratios and centers of ellipses} For $c>1$, allow at most $s$ distinct horizontal-to-vertical semiaxis ratios in $[1/c,c]$ and require all centers to lie on at most $t$ axis-parallel lines. In the primal problem we choose sample points to hit heavy ellipses. In the dual problem we select ellipses to cover every point lying in at least a fraction $1/R$ of the input ellipses. With $U=\min\{s,t,R\}$, the two worst-case minima $P$ and $D$ satisfy
+\[
+ \begin{aligned}
+ P/R &\asymp 1+\alpha(U)+\min\{\ln U,\ln(1+\ln c)\},\\
+ D/R &\asymp \ln(2+\alpha(U))+\min\{s,\ln t,\ln R,\ln c\}.
+ \end{aligned}
+\]
+The implicit constants are absolute. A single ratio gives linear nets in both problems. Allowing every ratio in the interval and arbitrary centers raises the two orders to $R\alpha(R)$ and $R\ln(2+\alpha(R))$, respectively, for fixed $c>1$. Weak nets remain linear (Theorem~\ref{thm:bucket}).
+
+\lead{What changes at eleven sites} Given $N$ sites in $\R^3$, select as few of them as possible to hit every ball containing at least $r$ sites. Let $H(N,r)$ be the maximum of this minimum over all such samples. At threshold three, ten sites can force us to select seven. With eleven sites, seven still suffice. Chapter~\ref{ch:eleven} proves
+\[
+  H(N,3)=N-3\quad(6\le N\le10),\qquad
+  H(N,3)\le N-4\quad(N\ge11).
+\]
+The second bound is sharp through $N=15$. For $16\le N\le19$ the remaining possibilities are $N-5$ and $N-4$. If sixteen sites require twelve hits, at least 68 distinct pairs must each occur as the intersection of a ball with the sample (Theorem~\ref{thm:pairs68}).
+
+\lead{The threshold profile} For fixed $r\ge2$, the number of sites we can always omit is $N-H(N,r)=\Theta_r(N^{1-1/(r-1)})$. To see when we can omit a positive fraction, let $R=N/r\to\infty$. Then
+\[
+    \frac{H(N,r)}{N}\sim 1-\exp\!\left(-\frac{\ln R}{r}\right).
+\]
+In particular, at $r\sim\ln R$ the fraction we can omit tends to $1/e$ in the worst case. Both estimates hold for planar axis-parallel ellipses as well (Theorems~\ref{thm:omissions} and~\ref{thm:profile}). For balls in $\R^3$, restricting the sites to at most $m$ concentric spheres gives the sharp order $\min\{N,mR,R(1+\ln R)\}$ (Theorem~\ref{thm:data-shells}).
+
+\lead{Approximate quadratic constraints} Lift the sites to $S^3$. For each affine test, assume its linear part has norm at most one and its absolute value at every site is at least $\gamma$. How accurately must the sites satisfy two orthonormal quadratic equations that may vary with the sample? A uniform residual bound of order $\gamma^3$ is sharp for guaranteeing linear nets. At order $\gamma^2$ the worst cost is $\Theta(R(1+\alpha(R)))$. To guarantee that the sites lie within $O(\gamma)$ of a bounded number of three-flats and semialgebraic curves of bounded complexity, the sharp budget is $O(\gamma^4)$. Theorems~\ref{thm:uniform-pencils}--\ref{thm:residual-staircase} give the pointwise thresholds for any number of equations from two to thirteen. Corollary~\ref{cor:numerical-rank} and Theorem~\ref{thm:paired-projections} give the corresponding bounds for the singular values of the normalized evaluation matrix.
+
+\lead{How many rectangle families are needed} A sample now consists of $N$ axis-parallel rectangles. Its cost at depth $r$ is the fewest of those rectangles needed to cover every point lying in at least $r$ of them. Fix $0<\eta<1$. How many samples must we prepare so that at each depth some sample attains at least $\eta$ times the worst-case cost? The answer is $\Theta_\eta(\ln N)$ over all depths. Theorem~\ref{prop:rectangle} gives the sharp order on every interval of depths.
+
+\clearpage
+\section*{Navigable graphs}
+
+A graph permits \emph{strict navigation} if, for every source $s$ and target $t\ne s$, some neighbor of $s$ is strictly closer to $t$ than $s$ is. Each ordered pair $(s,t)$ gives a covering constraint. An undirected edge can satisfy constraints at both endpoints.
+
+\lead{The edge budget in the plane} Given integer sites in the plane and an integer $K$, can we choose at most $K$ undirected edges so that the graph permits strict navigation? Theorem~\ref{thm:2d-undirected-np} proves that this decision problem is strongly $\mathsf{NP}$-complete. Edges may cross. Distances may tie, but a tie never counts as progress.
+
+For a simple connected cubic planar graph $G$ on $n$ vertices, the reduction constructs, in polynomial time, $O(n^2)$ sites with integer coordinates of magnitude $O(n)$ and a computable baseline $B_0$. The minimum edge count and the optimum of the fractional covering relaxation are
+\[
+ \OPT_{\rm undir}=B_0-\alpha(G),\qquad \LP_{\rm undir}=B_0-n/2,
+\]
+where $\alpha(G)$ is the independence number of $G$. Theorems~\ref{thm:plane-exchanges} and~\ref{thm:disk-direct} give approximation algorithms for the Euclidean and hyperbolic planes, respectively.
+
+\lead{The integrality gap in growing dimension} For $N$ Euclidean sites in dimension $d$, the worst ratio of integral to fractional cover cost has the same leading term for a single source, a directed graph and an undirected graph. As $\min\{N,d\}\to\infty$, that term is
+\[
+             \min\bigl\{(d/2)\ln\kappa(d),\ \ln N\bigr\},
+\]
+where $\kappa(d)$ is the kissing number. A single integer configuration witnesses all three lower bounds (Theorem~\ref{thm:navlimit}).
+
+\lead{Optimization and refutation} With $n$ candidate neighbors in fixed Euclidean dimension $d\ge2$, exact unit-cost optimization at one source requires sum-of-squares degree $\Theta_d(\sqrt n)$ in the worst case. If the system explicitly imposes an infeasible integer budget $K$, level $K+1$ suffices to refute it (Sections~\ref{G12} and~\ref{G15}).
+
+\section*{What these answers leave open}
+\lead{How many samples suffice in three dimensions} For balls in $\R^3$, can we prepare a bounded list of $N$-point samples so that, for every $r$, some sample requires at least a fixed positive fraction of $H(N,r)$ hits? Theorem~\ref{thm:cylinder-menu} gives $O(\ln N/\ln\ln N)$ samples with unrestricted precision. Corollary~\ref{cor:precision} rules out a bounded list for sites on $2z=y^2$ with polynomially many bits per coordinate. The question for unrestricted sites remains open.
+
+\lead{The single-source gap in three dimensions} What is the largest possible integrality gap at a single source in $\R^3$? The supremum lies between $33/14$ and $4.88$ (Theorem~\ref{thm:records}). When the integral optimum is three, Theorem~\ref{thm:segment} gives the stronger upper bound $2.76954$.
+
+\lead{Strict navigation without ties} The reduction in Theorem~\ref{thm:2d-undirected-np} uses ties to force edges. Does strong $\mathsf{NP}$-completeness persist when the distances from each site to all other sites are distinct?

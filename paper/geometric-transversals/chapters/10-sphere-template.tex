@@ -1,0 +1,73 @@
+\ifproofdetails
+\lead{Controlling every ball on a digit sample}\label{sec:sphere-template}
+A lower bound can use a small library of prescribed balls. An upper bound for the same sample has to control additional balls crossing several generations of the construction. We first isolate the local calculation.
+
+Use the cylindrical sites $(x,V(y))$ of Section~\ref{sec:intervalgeom} with
+\[
+ x=C^{-4H_h},\quad y=T(v(h)),\qquad
+ T(v)=\sum_{i\ {\rm ordinary}} C^{-3A_{v_i}B_i}
+              +\sum_{i\ {\rm mixing}}v_iC^{-B_i}.
+\]
+Take $C\ge256\max_i m_i$. Both coordinates $x,y$ are separately injective. We may restrict to any subset of the addresses. A line at step $i$ fixes the input digits above $i$ and the output digits below $i$. The current input digit runs once through its radix.
+
+\begin{lemma}\label{lem:digit-sphere}
+There is an absolute $B$ such that any sphere or plane passes through at most $B$ sites. Give the sites arbitrary nonnegative weights of sum $W$, with largest weight $w_*$. Suppose there are at most $2^{O(D)}$ addresses with $D\ge2$. For balls of weight at least $r>0$ one can buy a strong net of size $O(WD/r)$. If
+\begin{equation}\label{eq:light-lines}
+                       w_*\Big(1+\sum_i m_i\Big)\le c r
+\end{equation}
+for a sufficiently small absolute $c>0$, the size is $O(W\log(2D)/r)$.
+\end{lemma}
+\begin{proof}
+The first net bound follows by sampling from the weights and taking a union bound over the polynomial number of traces. Zero-weight sites can be omitted throughout.
+
+\lead{Concentration near a root}
+The boundary equation of a sphere or plane is
+\[
+      a x^2+b x=G(y), \qquad G(y)=P_2(y)/(1+y^2),\qquad \deg P_2\le2 .
+\]
+These coefficients cannot all vanish for a nontrivial boundary. Vanishing of either side identically is immediate by the injectivity of the other coordinate. Set aside the numerator zeros. Among the other sites at most one has two nonzero left terms within a factor two of each other, since successive $x$ differ by factors of at least $C^4$. Else the absolute left side is within a factor two of a constant times $C^{-pH_h}$, $p\in\{4,8\}$.
+
+Partition the $y$-axis in the data range into a bounded number of intervals. On each, $|G(y)|$ is within a factor $2^8$ of $\lambda|y-s|^q$ for some $\lambda>0$, real $s$ and $q\in\{0,1,2\}$. Indeed choose the nearest real part $s$ of a numerator root, then for each root $z$ compare $|y-z|$ with $\max(|y-s|,|s-z|)$, within a factor two by the triangle inequality. Split where the maximum changes. A constant numerator uses $q=0$. This costs only constantly many intervals.
+
+Constant-factor variation gives only $O(1)$ boundary sites. For $q>0$ take the output $T(t)$ nearest to $s$ in the full table. Where $|y-s|\le2|T(t)-s|$ we again have constant-factor variation or a singleton. Else let $j$ be the first differing output digit. Set $E=B_j$ on a mixing digit and $E=3\cdot3^l B_j$ on an ordinary digit, $l=\min(v_j,t_j)$. Separation of successive exponents gives
+\[
+                   C^{-E}/4\le |y-s|\le4C\,C^{-E}.
+\]
+For fixed parameters every boundary site in this part satisfies $|pH_h-qE-u|\le10$ for one real $u$. There are $O(1)$ sites per $E$, and possible distinct $E$ increase by factors at least three.
+
+Suppose there were two such sites with $E\ge1000$ and $E'\le E/100$. Then $\Delta=H_h-H_{h'}>0$ and $|p\Delta-q(E-E')|\le20$. At the highest differing input digit $i$, with digits $z>\alpha$, we have
+\[
+             \Delta=(3^z-3^\alpha)B_i+e,\qquad |e|<B_i/15 .
+\]
+If $i<j$, then $p\Delta\le(8\cdot16/15)B_j/16$, too small. If $i>j$, then $p\Delta\ge4(2-1/15)B_i$ while $qE\le 6B_i/16$. For $i=j$ mixing the lower bound exceeds $2B_i$ by more than the tolerance. In the remaining case dividing by $3^z B_i$ puts $\Delta/(3^zB_i)$ in
+\[
+   [2/3-1/45,2/3+1/45]\ \cup\ [8/9-1/45,1+1/45].
+\]
+Yet $q(E-E')/(p\,3^zB_i)$ is in $[.99v,v]$ for $v=(3q/p)3^{l-z}$. These intervals are more than $1/20$ away from the displayed bands. The closest value from above the first band is $.99\cdot3/4$, and the next larger possibility is $.99\cdot9/8$. All smaller possibilities are at most $1/2$. Since $p\,3^zB_i>900$, the tolerance is too small. This proves the boundary assertion.
+
+\lead{Separating simple pieces from the lines}
+For a ball the strict test reads $x^2-2u x<G(y)$. On $G\ge0$ it is just $x<u+\sqrt{u^2+G(y)}$. In $y$ order, traces of this type have bounded alternation on their exclusive parts. The two domains and order of the two upper graphs split into constantly many intervals and isolated points, by testing signs and squaring at most twice. Identical graph pieces give no exclusive alternations.
+
+On $G<0$ we need $u>0$ and $x<2u$. At most one site has $u<x<2u$. For $x\le u$ compare $-G(y)$ with $2ux-x^2\in[ux,2ux]$. Apply the preceding root decomposition. Where the right size $|G|$ varies by at most a constant factor, a threshold on $H_h$ suffices except for constantly many singletons. Together with the $y$ interval and the restriction $x\le u$ this gives a rectangle, always taking the certain part and retaining only actual hits among the exceptions.
+
+On each remaining interval the comparison agrees with
+\[
+                        H_h<\xi+(q/4)E,\qquad
+                     \xi=\tfrac14\log_C(u/\lambda)
+\]
+outside a strip of width four on each side of equality. For $H_h\le\xi$ take a rectangle and again handle the constant number of addresses within four of $\xi$ separately. Let $a$ be the first complete input above $\xi$ in $H$ order if there is one. Set aside $a$. At the highest differing digit $i$ of any later input, $H_h-H_a>.6\cdot 3^{h_i}B_i$. If $j<i$, then $E\le3B_i/16$ and $B_i\ge48$, so there is no hit. All remaining hits, including ambiguous comparisons, lie on the single line $(a_{>i},t_{<i})$ at each $i$. Thus only $O(1+\sum_i m_i)$ labels are left over in total.
+
+\lead{Weighted cost}
+By \eqref{eq:light-lines} some simple piece has mass at least a constant multiple of $r$. We recall the short argument to cover all such pieces. For rectangles split the first-coordinate rank interval at the lowest common ancestor of its endpoints in a balanced tree. The two parts are one-sided on the children, with an interval on the other axis. Single leaves are allowed. Group by child and direction and order by the other axis. Within each group the exclusive alternation is bounded, since on a common interval only the looser one-sided threshold can have private hits. Each label occurs in $O(D)$ groups.
+
+For a weight layer $[k,2k)$ take maximal representatives in each group with pairwise overlap below $\delta k$. For fixed small $\delta$ the ordered packing argument of Chapter~\ref{ch:precision} gives $O((W/k)D^{O(1)})$ representatives in all. Its weight comparisons apply to real weights as well. Every layer member overlaps some representative in a fixed fraction of the latter's weight. Bounded exclusive alternation bounds VC dimension by considering the two alternating subsets of a shattered sequence. A global weighted sample of $O(W/k)$ labels therefore gives a constant-relative net inside each fixed representative with probability at least $1/2$. After $O(\log(2D))$ repetitions the expected number of failures is $O(W/k)$. Repair each by a constant-size net and sum over dyadic layers. This gives the claimed cost. Closed traces are obtained by slightly increasing radii on a finite sample.
+\end{proof}
+
+\begin{corollary}\label{cor:chart-exceptions}
+Around the reference sites one can take disjoint closed neighborhoods so small that no sphere meets more than $B$ of them. Moving points inside these neighborhoods and replacing each by a nonempty cluster there changes whole-cluster signs on at most $B$ labels for each individual ball.
+\end{corollary}
+\begin{proof}
+Otherwise choose shrinking neighborhoods and pass to a subsequence with the same $B+1$ labels. Normalize the five coefficients of the sphere equation to unit norm. A subsequential limit vanishes at the chosen sites and defines a plane, sphere or singleton, a contradiction.
+\end{proof}
+\sources{Notes 73 and 120 and the \recent{c1-nested-arbitrary-balls}{local boundary estimate}.}
+\fi

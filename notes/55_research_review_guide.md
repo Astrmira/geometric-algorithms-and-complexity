@@ -1,6 +1,6 @@
 # 已有研究结果与复核入口
 
-研究笔记 55，更新至 2026-12-13。这里沿用[项目路线图](33_open_problems_and_next_frontiers_roadmap.md)的编号，另标 [Mustafa–Varadarajan 手册 §47.6](https://arxiv.org/pdf/1702.03676#page=21) 和[三维球预印本 v1](https://arxiv.org/abs/2612.15139v1)的题号。以下均为内部研究稿。已有来源、推导、有限计算和形式化证明分开列出。
+研究笔记 55，更新至 2026-12-13。这里沿用[项目路线图](33_open_problems_and_next_frontiers_roadmap.md)的编号，另标 [Mustafa–Varadarajan 手册 §47.6](https://arxiv.org/pdf/1702.03676#page=21) 和[三维球预印本 v1](https://arxiv.org/abs/2612.15139v1)的题号。本页记录当时的复核口径。请结合 [2026-12-14 逐项结果表](../docs/results.md)和[首版归档范围](../docs/citation.md)查阅。已有来源、推导、有限计算和形式化证明分开列出。
 > **后续研究入口**　[132 的三条主线](132_research_frontiers.md) · [全部笔记分类索引](research_sources.md) · [逐题去向](132_research_frontiers.md#crosswalk)。[133 的维数归约](133_dimension_parameter_hardness.md) 待独立复核，不计入下列归档结果。[134](134_linear_split_rank.md) 为后整理的完整分裂轮数补充推导，另行复核。[135](135_navigation_transfer.md) 是对数维精确归约的候选证明，[136](136_exact_algorithm_plan.md) 是研究计划，均不改变本页原题统计。
 
 ## 合并后逐题统计
@@ -121,7 +121,7 @@ $$
 
 ### 路线图 7
 
-* **维数增长。** [111](111_navigation_leading_terms.md) 给出准确首项。用自然对数、同维吻数 $\kappa(d)$，单源、全图有向、全图无向在 $n$ 个点上的最坏间隙均为 $(1+o(1))\min\{(d/2)\ln\kappa(d),\ln n\}$。单源另限制分数费用 $W\le w$ 时，再与 $(d/2)\ln w$ 取最小值。误差在受限参数都趋于无穷时趋零。无向上界从全图抽边，在各点分开补漏。下界用 [109](109_short_interval_tables.md) 的短表和 [64](64_kissing_navigation_blocks.md) 的分块。早期版本见 [40](40_quadratic_euclidean_self_cover.md)、[56](56_navigation_sector_bound.md)、[94](94_diagonal_navigation.md)、[97](97_compact_navigation.md)。
+* **维数增长。** [111](111_navigation_leading_terms.md) 给出准确首项。用自然对数、同维吻数 $\kappa(d)$，单源、全图有向、全图无向在 $n$ 个点上的最坏间隙均为 $(1+o(1))\min\{(d/2)\ln\kappa(d),\ln n\}$。单源另限制分数费用 $W\le w$ 时，再与 $(d/2)\ln w$ 取最小值。误差在受限参数都趋于无穷时趋零。指定点数时每坐标只需 $O(\log n)$ 位。不指定点数时，[单源精度推论](../lean/analysis/EpsNetsAnalysis/Transversals/Budget16/Indexed.lean)在固定相对误差下给出每坐标 $O_\delta(d)$ 位。固定 $w\ge2$ 的数量级另见[预算界](../lean/analysis/EpsNetsAnalysis/Transversals/Budget16/Upper.lean)。无向上界从全图抽边，在各点分开补漏。下界用 [109](109_short_interval_tables.md) 的短表和 [64](64_kissing_navigation_blocks.md) 的分块。早期版本见 [40](40_quadratic_euclidean_self_cover.md)、[56](56_navigation_sector_bound.md)、[94](94_diagonal_navigation.md)、[97](97_compact_navigation.md)。
 * **三维。** [初始凸包删点和后续抽样](114_navigation_records.md)和[全参数下界证书](47_egsw28_all_m_certificate.md)给出 $33/14\le g_1(\mathbb R^3)\le4.90$。这里用到最小网规模至多 12 时三维半空间分数间隙小于 4.90。[按距离贪心](42_euclidean_three_dimensional_gap.md)的最坏比值恰为 6。[笔记 58](58_egsw28_orientation_limit.md)排除了在指定 28 点构造内重新分配端点和权重来突破 $33/14$ 的可能。三维最优整数解相对分数解的上确界仍然开放。[113](113_disk_records.md) 的凸位置版本给平面圆盘强网至多 $5.952/\varepsilon$。[115](115_poisson_halfspace_nets.md) 对任意三维点集和任意半空间测试，给出 $5.99/\varepsilon$ 的统一上界。
 * **点对深度。** [笔记 61](61_plane_depth_sweep.md)处理 [EGSW §6](https://arxiv.org/pdf/2611.19600#page=16) 的非凸位置问题，将双侧平面深度的线性下界系数提高到 $0.1089596426\ldots$。在有内点时，经过两点的平面与包含两点的半空间需要分别处理。
 * **需与原稿作者优先核对。** [笔记 46](46_fixed_dimension_sos_rank.md)处理[导航图稿的平方和次数陈述](../paper/manuscript.tex#L588)。在该笔记列出的逐条覆盖、布尔条件及从句等式下，无额外预算的优化问题在任一固定 $d\ge2$ 维的最坏精确次数为 $\Theta_d(\sqrt n)$，这里 $n$ 是非源点数。加入显式预算的判定版有常数层数证明。平面例子可直接核对次数 6、12 的失败。原稿保留原文。作为一般覆盖结果，[笔记 59](59_symmetric_cover_exact_rank.md)给出 $k\ge2$ 时最坏精确次数 $\Theta(\min\{\sqrt{nk},n-k+1\})$，$k$ 是最少选择数。

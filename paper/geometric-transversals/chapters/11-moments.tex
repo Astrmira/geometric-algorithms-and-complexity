@@ -1,0 +1,41 @@
+\lead{Moments and numerical rank}
+\begin{corollary}\label{cor:numerical-rank}
+Let $p=p_m$ from \eqref{eq:moving-powers} and $M_q=(N^{-1}\sum_i\delta_i^q)^{1/q}$. For fixed $q>1/p$,
+\[
+      \tau\lesssim_q\min\{N,R\ln(2R),R(1+M_q^{1/p}/\gamma)\}.
+\]
+The uniform linear threshold for a budget on $M_q$ is exactly $O(\gamma^p)$. For $q=1/p$ we have
+\[
+      \tau\lesssim R\bigl[1+(M_q^q/\gamma)\ln(2+\ln(2R))\bigr].
+\]
+Let $s_1\ge\cdots\ge s_{14}$ be the singular values of the spherical evaluation matrix in an orthonormal basis divided by $\sqrt N$, padded with zeros. For $2\le m\le13$ the uniform linear threshold for $s_{15-m}$ is exactly $O(\gamma^{p_m})$. The last case uses the paired projections of Theorem~\ref{thm:paired-projections} below.
+\end{corollary}
+\begin{proof}
+For $pq>1$ put $\rho_0=\max(\gamma,M_q^{1/p})$, $\rho_j=2^j\rho_0$ and $a=(pq-1)/2$. Group first the sites with $\delta_i\le\rho_0^p$, then those with $\rho_{j-1}^p<\delta_i\le\rho_j^p$ for $j\ge1$. Their respective fractions $f_j$ satisfy $f_j\le2^{-pq(j-1)}$ for $j\ge1$. Use absolute thresholds $(N/R)(1-2^{-a})2^{-aj}$. They sum to $N/R$, so some group qualifies for every heavy trace. By \eqref{eq:scale-cost} the total divided by $R\rho_0/\gamma$ is at most a constant times $1+\sum_{j\ge1}2^{(1+a)j-pq(j-1)}$, which converges. The full sample and the VC bound give the other caps.
+
+At $pq=1$ start at $\rho_0=\gamma$ and put $J=\ceil{\log_2\ln(2R)}$. Give the initial group and the pooled tail after $J$ each one third of the threshold, and groups $1,\ldots,J$ each $1/(3J)$ of it. Since
+$\sum_{j=1}^J f_j\rho_j\le2 M_q^q$ and the tail fraction is at most $M_q^q/\rho_J$, \eqref{eq:scale-cost} on the first groups and the VC bound on the tail cost
+$O(R[1+J M_q^q/\gamma+M_q^q\ln(2R)/\rho_J])$.
+
+Use the final $m$ right singular vectors as equations. Their total mean square is at most $m s_{15-m}^2$, hence so is $M_2^2$. Conversely a pointwise system with residual $\delta$ gives $s_{15-m}\le\sqrt m\,\delta$ by the min--max principle. For $m\le12$ use $q=2>1/p$ for the upper bound. The direct comparison and $M_q\le\delta$ transfer all sharpness examples, absorbing constants by the unbounded budget ratios. In particular exact rank at most twelve gives uniform linear cost for every finite ball table by strictification.
+
+For the pair one can also distinguish the two transitions. Split the residuals of the final two vectors at $\gamma^3,\gamma^2$ and give the three groups equal shares of the absolute threshold. Theorem~\ref{thm:uniform-pencils} and the mean square bound give
+\[
+ \tau\lesssim\min\{N,R[1+\min(1,s_{13}^2/\gamma^6)\alpha(R)
+                              +\min(1,s_{13}^2/\gamma^4)\ln R]\}.
+\]
+All singular values here refer to the normalized spherical matrix.
+\end{proof}
+
+\lead{The second transition for seven equations}
+It remains to transfer the middle upper bound of Theorem~\ref{thm:residual-staircase}. Write $h=\sqrt\gamma$ and suppose $M_q\le C_0 h^3$, $q>1$. As proved in the \derivation{11-seven}{seven-equation argument}, residual at most $K_1h^3$ for \emph{variable} $K_1\ge1$ permits $O(K_1)$ parts with cost $O(r[1+\alpha(\max(2,r))])$ per part at inverse fraction $r\ge1$. The uniformity in $K_1$ is essential. Use the layer $\delta_i\le h^3$ and then $2^{j-1}h^3<\delta_i\le2^j h^3$. Their fractions obey $f_j\le C_0^q2^{-q(j-1)}$ for $j\ge1$. Write $p_l$ for the fractions of the nonempty parts over all layers. By Cauchy--Schwarz
+\[
+                  B=\sum_l\sqrt{p_l}\lesssim
+                     \sum_{j\ge0}\sqrt{2^j f_j}=O_{q,C_0}(1).
+\]
+Give part $l$ absolute threshold $(N/R)\sqrt{p_l}/B$. The resulting inverse fractions $RB\sqrt{p_l}$ sum to $RB^2$ and each is at most $RB$. This proves the middle upper bound. Taking the last seven right singular vectors gives $M_2\le\sqrt7\,s_8$, and the pointwise examples give $s_8\le\sqrt7\,\delta$. Thus the entire row transfers in both cases. The middle upper bound for $q=1$ does not follow from this summation.
+
+\sources{The \pencilsrc{mean-staircase}{moment argument}, \pencilsrc{cubic-moments}{scale estimate}, \pencilsrc{quadratic-endpoint}{two-transition test} and \pencilsrc{seven-mean}{seven-equation transfer}.}
+
+\input{chapters/11-paired}
+\input{chapters/11-mean-powers}

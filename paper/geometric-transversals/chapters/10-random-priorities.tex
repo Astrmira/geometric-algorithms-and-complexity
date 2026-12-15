@@ -1,0 +1,134 @@
+\ifproofdetails
+\lead{A random order followed by arbitrary deletions}
+Fix $n$ labels, each with a planar location. Order them uniformly at random. A test is a disk intersected with an initial segment. After observing the order one may keep any $M$ labels. Only these survivors count toward depth and only they may be selected. Put
+\[
+       T=\min\{k,1+\ln(M/k)\},\qquad S=1+\ln(n/M)
+        \qquad(1\le k\le M\le n).
+\]
+\else
+\phantomsection\lead{Prefix tests in a random order}\label{sec:lacunary}
+Fix $n$ labels, each with a planar location. Order them uniformly at random. A test is a disk intersected with an initial segment. After observing the order one may keep any $M$ labels. Only these survivors count toward depth and only they may be selected. Put
+\[
+       T=\min\{k,1+\ln(M/k)\},\qquad S=1+\ln(n/M)
+        \qquad(1\le k\le M\le n).
+\]
+\fi
+\begin{theorem}\label{thm:priority-profile}
+With probability at least $1-\exp(-\Omega(\sqrt n/\ln(2n)))$ the strong net cost satisfies
+\[
+                       \tau\le C(M/k)\min(T,S)
+\]
+simultaneously for all thresholds and survivor sets. Conversely for each prescribed $(n,M,k)$ some fixed generic planar configuration has, with probability at least $1-\exp(-\Omega(M))$, a survivor set of size $M$ requiring at least $c(M/k)\min(T,S)$ hits. The same assertions hold for three-dimensional halfspaces with prefixes, and for unrestricted balls on the lacunary lifts below.
+\end{theorem}
+\ifproofdetails
+The lower example may depend on all three parameters. For the upper bound the net may be chosen after the surviving labels and the threshold are known.
+
+\lead{Two static estimates}
+Suppose the static family $\calF$ has hereditary linear nets, meaning at most $A m/s$ labels suffice at threshold $s$ on each $m$-label restriction. This holds for three-dimensional halfspaces and, by paraboloid lifting, disks~\cite{MSW90,HKSS}. Unions of at most $j$ members have VC dimension at most $D j$ with $D=2\ceil{2A}$. Indeed on $h$ shattered labels take a net for $s=\ceil{2A}$ of size at most $h/2$, empty if $h<s$. Its complement is a union of $j$ traces avoiding the net, each of size less than $s$. Hence $h\le2js$. Also the prefix family has bounded VC dimension, since on $m$ labels the restriction to a prefix multiplies the trace count by at most $m+1$. This gives the bound $O(MT/k)$ deterministically, using also the option of taking all survivors.
+
+For disks or three-dimensional halfspaces, on an ordered list of $m$ labels with only $B$ specified prefix boundaries, the cost at threshold $s\ge1$ is
+\begin{equation}\label{eq:priority-boundaries}
+                         O((m/s)(1+\ln B)).
+\end{equation}
+Perturb generically if necessary, preserving one strict witness per original static trace. At each boundary each heavy trace on the truncated list contains one of size exactly $l=\ceil{s}$ by varying a generic threshold. Take a maximal family of the latter at symmetric difference at least $\floor{l/C_0}$, for a sufficiently large constant $C_0$. For bounded $l$ take the entire list instead. The shallow packing theorem~\cite[Corollaries 4.1--4.2]{EzraShallow} gives $O(ml^2/l^3)=O(m/s)$ representatives per boundary. Every target contains at least three quarters of one representative.
+
+Draw $\ceil{C_1(m/s)(1+\ln B)}$ independent uniform labels on the full list. For each representative the draws in it form a net for all static traces containing at least three quarters of it, except with probability at most $1/B$ for large $C_1$. Indeed the mean local count is at least $C_1(1+\ln B)$. Use a binomial lower tail and split the conditional uniform local draws into independent constant-size blocks, each succeeding with probability at least $1/2$ by the VC theorem. Buy a constant-size local net for each failed representative. The expected repair cost is $O(m/s)$. All local points are on the correct side of the boundary, proving \eqref{eq:priority-boundaries}.
+
+\lead{Counting possible unions without enumerating deletion sets}
+Generate the order by independent uniform priorities in $[0,1)$. Partition time into $B$ equal slots. Fix survivors, $k$ and $q\ge1$. In each slot $b$ consider static ranges containing at most $k$ survivors strictly before the slot. Greedily build $U_b$ from these ranges on the \emph{full} label set, adding a range whenever it contributes at least $q$ new survivors assigned to this slot. Stop at maximality. Let $X_b$ be the survivors assigned to slot $b$ and lying in $U_b$, $x=\sum_b|X_b|$, and $J$ the total number of generators. Then
+\begin{equation}\label{eq:last-memberships}
+            J\le x/q,\qquad
+            \sum_b\sum_{a<b}|X_a\cap U_b|\le kJ\le kx/q.
+\end{equation}
+Indeed each generator pays for at most $k$ earlier survivors. At least $x/2$ counted labels must be assigned to one of their last $L=1+\ceil{2k/q}$ membership slots in the tuple $(U_b)$. Every other counted label would cost at least $L$ in the double sum.
+
+For a fixed tuple, assignments to those last slots are independent events of probability at most $L/B$ if $L\le B$. The probability that at least $x/2$ labels qualify is at most
+\[
+              \left(\frac{2enL}{Bx}\right)^{x/2}
+\]
+when the base is below one. For $q\ge2D$ the number of tuples using at most $J_0=\floor{x/q}$ generators is at most
+\[
+              \exp\left(C_2(x/q)\ln(enBq/x)\right).
+\]
+For prescribed counts in the slots, use $B$ disjoint copies of the label set. The VC dimension on their union is at most $D J_0$ by restriction to each copy. Apply Sauer's lemma~\cite{Sau72} and sum over at most $\binom{B+J_0}{J_0}$ count vectors. If $J_0=0$, positive $x$ is impossible.
+
+\lead{Following the slot containing the last required hit}
+Bounded $k$ and $M\le\sqrt n$ already follow from the deterministic estimate. Otherwise let $h=\ceil{\log_4 T}$ and
+\[
+ t_0=0,\qquad t_i=\ceil{32(S+i)}\ (1\le i\le h),\qquad
+ B_i=2^{t_i},\quad q_i=\frac{k}{32\cdot2^i},\quad x_i^*=M4^{-i}.
+\]
+At each positive level use the greedy construction with $B_i,q_i$. With the probability in the theorem, every choice satisfies $x\le x_i^*$. In fact for $x\ge x_i^*$, $L\le66\cdot2^i$ gives
+\[
+    \ln(B_i x/(2enL))\ge c_3 t_i,\qquad
+    \ln(en B_i q_i/x)\le C_3 t_i+\ln q_i .
+\]
+As $q_i\ge\sqrt{k}/64$, the counting exponent is at most half the negative tail exponent for sufficiently large $k$. Sum $\exp(-\Omega(xt_i))$ over integer $x$, levels and $(M,k)$. Since $x_i^*\ge M/(4T)\ge\sqrt n/(4(1+\ln n))$, the polynomial factors are absorbed. Forgetting the random times preserves the asserted property of the induced order.
+
+Start at level zero with all survivors in one slot. At each level $i<h$ and slot $b$, on $X_b$ alone apply \eqref{eq:priority-boundaries} at $q_i$ for the $B_{i+1}/B_i$ child ends. This costs in total
+\[
+         O\left(\sum_{i<h}(1+t_{i+1}-t_i)x_i^*/q_i\right)=O(MS/k).
+\]
+At level $h$ use the ordinary VC bound for all prefixes in each $X_b$ at $k/2$, costing $O(x_h^*T/k)=O(M/k)$. Too small a slot costs nothing.
+
+Truncate a heavy test at its $k$th surviving hit. At each level follow the slot containing this priority. All complete children preceding its child form a prefix in the current slot. If missed, they contain fewer than $q_i$ hits in $X_b$. The entire slot has fewer than $q_i$ further surviving hits outside $X_b$, by maximality and eligibility of the range. At level zero there are none outside. The disjoint preceding pieces thus account for fewer than $2\sum_{i<h}q_i\le k/8$ missed hits if $h>0$. In the final partial slot at most $q_h$ more are lost outside $X_b$. Its terminal net must hit the test. This proves the upper bound.
+
+For a general hereditary linear-net family one obtains $O_A((M/k)\min(T,S^2))$. In place of \eqref{eq:priority-boundaries} use a binary tree on the specified boundaries, with the successive pieces of the order as leaves. Each prefix uses at most one node per level. Buy a static net at every node at threshold $s$ divided by the number of levels. Summing $O_A((m/s)(1+\ln B)^2)$ at each application gives the assertion.
+
+\lead{A matching construction}
+If $\min(T,S)$ is bounded, use $\floor{M/k}$ disjoint disks of $k$ survivors at full cutoff. Otherwise put
+\[
+ d=\floor{\tfrac14\min\{k,\log_2(M/k),\log_2(n/M)\}},\quad
+ Q=2^d,\quad W=Q(d+3)/4,\quad
+ a=\ceil{8k/d},\quad g=\floor{M/(2Wa)} .
+\]
+For sufficiently large $d$, $Wa=\Theta(Qk)$ and $M/4\le gWa\le M/2$. Use $g$ copies of the even dyadic grid of Chapter~\ref{ch:grid}. Its $W$ labels are $[\ell,r]\times J$ with $J$ a dyadic subtree. A cell $(s,y)$ requires $y\in J$, $-r\le-s$ and $\ell\le s$. The first two tests are static.
+
+Use the static tangent disks of Proposition~\ref{prop:two-priorities} for the leaf of $y$ and the rank cutoff of $-s$. The outer prefix will handle $\ell\le s$.
+
+Separate the copies and their disks by translation. Place $32Qa$ distinct nearby clones per label, using $32QgWa\le16QM\le n/2$ sites. Place all others away from the witnesses. Draw priorities in $Q$ equal slots. For each label keep $a$ clones from slot $\ell$ if possible, and none otherwise. The failure probability per label is at most $e^{-14a}$ by the binomial lower tail of mean $32a$. Failures are independent, so losing at least $gW/4$ labels has probability at most $2^{gW}e^{-14agW/4}=\exp(-\Omega(M))$. Fill to $M$ from the outside sites. At the end of slot $s$ the static disk now realizes the cell on successful labels, with multiplicity $a$.
+
+Mark failed labels and those represented by a proposed net. The grid partition gives $gQ/2$ cell queries avoiding all marks, partitioning the remaining labels by incidence. Each must contain fewer than $k$ survivors. Fewer than $gQk/(2a)\le gQd/16\le gW/4$ labels remain unmarked. Thus at least $gW/2=\Omega(Md/k)$ net points are needed. The existence of this mask depends only on the induced order. Paraboloid lifting proves the halfspace lower bound.
+
+\phantomsection\lead{All balls on a lacunary lift}\label{sec:lacunary}
+For generic planar sites $p_i$ in priority order, lift to height $z_i=\delta^{n+1-i}$. Take $\delta$ sufficiently small depending only on the unordered locations. Each disk-prefix trace is a ball trace. For a fixed strict planar witness of power $P_i$ add $z_i^2+\lambda z_i$ with $\lambda=(z_jz_{j+1})^{-1/2}$ at a proper cutoff $j$, and $\lambda=0$ for the full list. Completing the square gives a ball. The addition tends to zero through the cutoff and to infinity later. Use finiteness for simultaneous choices.
+
+Conversely write arbitrary ball power as $P_i+z_i^2+\lambda z_i$, $P_i=\|p_i\|^2+a\cdot p_i+b$, and $M_0=\|(1,a,b)\|$. The rows $(\|p_i\|^2,p_i,1)$ are independent in every quadruple. Thus $|P_i|/M_0\le U$ everywhere and $|P_i|/M_0<\sigma$ at at most three sites for some $U\ge1$, $0<\sigma\le1$ depending only on the locations. On any surviving subsequence, for $\delta^2<\sigma/8$ and $\delta<\sigma/(8(U+2))$, the quantities $|\lambda|z_i/M_0$ split into a prefix at most $\sigma/8$, at most one intermediate term, and a suffix at least $U+2$. Either the entire suffix hits or none of it does. A ball missing the last survivor therefore contains the disk-prefix trace $P_i/M_0<-\sigma/2$ on the first part, losing at most four hits in total. Take the last survivor and a prefix net at $k-4$ for $k\ge8$, or all survivors otherwise. Finite closed traces can be opened by a slight enlargement. This completes Theorem~\ref{thm:priority-profile}.
+
+\lead{A tail bound for edited orders}
+\else
+For the upper bound draw independent priorities. With $B$ equal time slots, in each slot greedily unite static ranges with at most $k$ earlier survivors and at least $q$ new survivors in that slot. If $x$ survivors are counted and $J$ ranges used, $J\le x/q$ and at most $kJ$ earlier memberships are charged. At least half the counted labels consequently land in one of their last $1+\ceil{2k/q}$ membership slots. For a fixed tuple of unions these events are independent. The number of tuples is controlled by the VC dimension $O(J)$ of unions of $J$ ranges on the disjoint slot copies. At resolution $i$ take $B_i=2^{\ceil{32(S+i)}}$, $q_i=k/(32\cdot2^i)$. The last-membership tail beats the tuple count beyond $M4^{-i}$. The first $i$ levels reaching $4^i\ge T$ therefore suffice. Inside an ordered restriction with $B$ allowed endpoints, shallow packing~\cite[Corollaries 4.1--4.2]{EzraShallow} and common draws with local repairs cost $O((m/k)(1+\ln B))$ on $m$ labels. Applying this at the successive resolutions gives the $S$ term. The VC bound gives the $T$ term.
+
+For the lower bound let the static disk supply a tree path and one threshold as above. Clone each block label and retain enough clones in the slot for its other threshold. The fraction of failed labels is exponentially unlikely to exceed one quarter. The routing lemma on the remaining labels forces the claimed cost.
+For generic planar sites $p_i$ in priority order, lift to height $z_i=\delta^{n+1-i}$. Take $\delta$ sufficiently small depending only on the unordered locations. Each disk-prefix trace is a ball trace. For a fixed strict planar witness of power $P_i$ add $z_i^2+\lambda z_i$ with $\lambda=(z_jz_{j+1})^{-1/2}$ at a proper cutoff $j$, and $\lambda=0$ for the full list. Completing the square gives a ball. The addition tends to zero through the cutoff and to infinity later. Use finiteness for simultaneous choices.
+
+Conversely write arbitrary ball power as $P_i+z_i^2+\lambda z_i$, $P_i=\|p_i\|^2+a\cdot p_i+b$, and $M_0=\|(1,a,b)\|$. The rows $(\|p_i\|^2,p_i,1)$ are independent in every quadruple. Thus $|P_i|/M_0\le U$ everywhere and $|P_i|/M_0<\sigma$ at at most three sites for some $U\ge1$, $0<\sigma\le1$ depending only on the locations. On any surviving subsequence, for $\delta^2<\sigma/8$ and $\delta<\sigma/(8(U+2))$, the quantities $|\lambda|z_i/M_0$ split into a prefix at most $\sigma/8$, at most one intermediate term, and a suffix at least $U+2$. Either the entire suffix hits or none of it does. A ball missing the last survivor therefore contains the disk-prefix trace $P_i/M_0<-\sigma/2$ on the first part, losing at most four hits in total. Take the last survivor and a prefix net at $k-4$ for $k\ge8$, or all survivors otherwise. Finite closed traces can be opened by a slight enlargement.
+\fi
+\begin{proposition}\label{prop:priority-edits}
+For any hereditary linear-net family with constant $A$, let $T_0=\min\{k,1+\ln(n/k)\}$. Except with probability at most $e^{-x}$ for a given $x\ge0$, simultaneously for all $k$ and all masks deleting $d$ labels after the random ordering,
+\[
+                  k\tau\le C_A\bigl(n+T_0(d+x)\bigr).
+\]
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+Assume $k$ exceeds a sufficiently large constant depending on $A$. In a fixed $m$-label set let $H$ be a uniform subset of prescribed size at least $m/6$. Let $Z$ be the largest size $u$ of a union of at most $2u/k$ static ranges meeting $H$ in at most $u/12$ labels, allowing the empty union. For $u\ge m/k$ the log number of candidates at size $u$ is at most
+\[
+      (2Du/k)\ln(emk/(2Du))\le(2Du/k)\ln(ek^2)\le u/96
+\]
+by the union dimension bound and Sauer's lemma. The hypergeometric lower tail for a fixed union is at most $e^{-u/48}$. Summing gives $\Pr(Z>m/k+y)\le C e^{-c y}$ for $y\ge0$. In particular $(Z-m/k)_+$ has a uniformly bounded exponential moment at a fixed positive parameter.
+
+Take $m_i=\floor{n/2^i}$, $X_i$ the unordered first $m_i$ labels and $H_i=X_{i+1}\setminus X_{i+2}$. For $m_i\ge k$ these disjoint sets have size at least $m_i/6$. Given the history through $X_i$, $H_i$ is uniform in $X_i$. Form $Z_i$ with this pair. Iterate the moment estimate separately on even and odd levels, since $Z_i$ is exposed by $X_{i+2}$. Each parity uses at most $1+\log_2 n$ factors. Markov's inequality, summing over parities and $k$, yields with the stated probability
+\[
+             \sum_i Z_i\le 2n/k+C_A(\ln(2n)+x)
+\]
+for every such $k$.
+
+On the survivors in each $H_i$ buy a static net at $\ceil{k/128}$, costing $O_A(n/k)$ in total. A missed test with cutoff in $(m_{i+1},m_i]$ has fewer than $k/128$ surviving hits in $H_i$. Greedily unite such ranges on $X_i$ whenever at least $k/2$ new labels are added, counting even deleted ones. For the final union of size $u_i$, at most $2u_i/k$ generators were used and at most $u_i/64+d_i$ labels lie in $H_i$, with $d_i$ its deletions. If $u_i\ge16d_i$ this is at most $u_i/12$. Hence $u_i\le Z_i+16d_i$. Each still missed heavy test has at least $k/2$ surviving hits in this union. A prefix net on its survivors costs $O_A((u_i/k)T_0)$. Sum using $\sum_i d_i\le d$, $T_0\le k$ and $T_0\ln(2n)=O(n)$. Bounded $k$ permits taking everyone.
+\end{proof}
+The same estimate holds for moves or replacements of at most $d$ labels. Remove them, then use threshold $\ceil{k/2}$ on the unchanged and inserted parts separately, using the VC bound on the latter. For lifted balls keep the old coordinates of unchanged sites and allow arbitrary inserted locations. Conditioning on the label set in each consecutive window of a uniform permutation of $N$ labels gives the estimate simultaneously on all windows of all lengths $n$ with $x$ increased by $2\ln(2N)$. The same lacunary lift works on every window.
+\sources{The \recent{c1-prefix-random-resilience}{edit bound}, \recent{c1-prefix-erasure-profile}{sharp deletion profile}, \recent{c1-dynamic-two-priority-tree}{tree representation} and \recent{c1-lacunary-disk-prefix-history}{height reduction}.}
+\else
+To obtain the edit bound expose nested random prefixes of sizes $\floor{n/2^i}$. A static range lost at the next boundary charges either deleted labels or a union atypically sparse in the intermediate sample. A hypergeometric tail over unions of up to $2u/k$ ranges of total size $u$ gives an exponentially decaying surplus above the prefix size divided by $k$. Iterate exponential moments on even and odd levels separately. Disjoint intermediate samples charge each deletion only once.
+\sources{The \derivation{10-random-priorities}{tuple count, matching lower bound and edit estimate}.}
+\fi

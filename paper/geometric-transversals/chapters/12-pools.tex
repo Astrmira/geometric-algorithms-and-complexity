@@ -1,0 +1,158 @@
+\ifproofdetails
+\lead{Horizontal refinements without geometric assumptions}\label{sec:pools}
+Use all the tests \eqref{eq:shifts}, including all contiguous restrictions. Here we drop the representation assumption entirely. Write $\tau(k,a)$ for the cost at a single shift and $\tau(k)$ for the cost of the union. We distinguish two sums over positive dyadic $k$,
+\[
+         I_1=\sum_k k\max_a\tau(k,a),\qquad
+         I_*=\sum_k k\tau(k).
+\]
+Identical addresses at a level may be merged. With at most $D2^d$ addresses, thresholds below $W/(D2^d)$ cost at most $2W$ in either sum by taking all representatives. Only $O(D)$ other thresholds up to $W$ matter.
+
+\lead{Counting missing prefixes}
+First take at most one unit label per address. For any fixed $c>0$ and $k_a\ge cd\,2^a$,
+\begin{equation}\label{eq:dense-holes}
+                \sum_{a=0}^d 2^a\tau(k_a,a)
+                       =O_c(2^d d^2/\ln(2+d)) \qquad (d\ge1).
+\end{equation}
+Indeed divide levels $0$ through $d-a$ into successive blocks of length at most $L=\floor{(\log_2 d)/2}$, with only the last possibly short. Tail levels contribute less than $2^a$, each other level at most $2^a$. Even after dropping the two blocks cut by an interval restriction a heavy query has a hit in a full block for large $d$.
+
+In a block ending at $e$ fix a horizontal prefix $z$ of length $b=d-e-a$. A vertical word of length $j$ is full if each extension of $z$ to length $l=d-j-a$ occurs there. At every prefix-minimal full vertical word take one representative per extension. These words are prefix-free, so this costs at most $2^e$ per $z$, or $2^{d-a}$ per block. At any nonfull word take a representative of every occurring extension. For such a payment at fixed $j,Y$, the prefix $z$ is occupied but has an empty descendant of length $l$. Charge the first empty prefix of length $p$ along this descent, where $b<p\le l$. At fixed shift the charges from different $z$ use different empty prefixes. For $h=d-j$, each charge including its factor $2^a$ is at most $2^L2^{h-l}$. Summing over $l\ge p$ costs at most $2^{L+1}2^{h-p}$. First empty prefixes are prefix-free, giving cost $O(2^L2^d D)$ over all vertical words and levels. Full words cost $O(2^d D^2/L)$. This proves \eqref{eq:dense-holes}.
+
+\lead{Conditional distributions in one block}
+Return to arbitrary positive weights. Group the levels consecutively in blocks of length $M$, $2\le M\le D$, shortening the last as needed. Within $[f,e]$ fix $Y[1:f]$, pad $X$ with zeros on the right, and use the weight distribution. At shift $a$ fix also $X[1:l_e(a)]$. A nonempty group after this conditioning is a \emph{pool}. Write $\pi$ for its horizontal distribution through length $l_f(a)$, and $p_i(v)$ for its probability of prefix $v$ of length $l_i(a)$. A node is a full vertical word $Y$ in the pool, including its length. At node $Y$ of length $i$ and prefix $v$ the corresponding labels form a cell, which a test either takes whole or misses entirely.
+
+\begin{lemma}\label{lem:pool-information}
+At each shift flag nodes whose conditional horizontal distribution differs from $\pi$ in total variation by more than $\eta$. The total flagged weight summed over all shifts is at most $M^2W/(2\eta^2)$. If one uses every $h\in[f,e]$ in place of $e$ for the horizontal conditioning and flags the union, the bound increases by at most a factor $M$.
+\end{lemma}
+\begin{proof}
+Before horizontal conditioning, the mean relative entropy within one vertical group at a shift is
+\[
+                 I(Y;X[1:l_f]\mid X[1:l_e]).
+\]
+Factor each prefix probability into its successive conditional probabilities. In the resulting chain rule each bit's nonnegative term occurs at most $M$ times over all shifts. The sum is bounded by $M$ times the entropy of $Y$, at most $M^2\ln2$ since the possible suffixes including length number less than $2^M$. Relative entropy bounds twice the squared total variation. Indeed group the atoms by the sign of the mass difference using convexity, then the binary divergence as a function of its first probability has second derivative at least four and vanishes with its derivative at equality. Sum over disjoint groups and, for the last claim, over $h$.
+\end{proof}
+\fi
+\begin{theorem}\label{thm:pool-balanced}
+Suppose at every pooled level having $m$ positive prefixes each positive probability is between $1/(C2^M)$ and $C/m$, $C\ge1$. Then
+\[
+             I_*=O\left(W\left[\frac{CD^2\ln(2M)}M+DM^2 C^2 4^M\right]\right).
+\]
+In particular this applies whenever the ratio of largest to smallest positive probability is at most $C$.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+Use $\eta=1/(2C2^M)$. Across all shifts take a representative of each flagged cell of mass at least $k/(2D)$. A cell of mass $w$ costs at most $4Dw$ after dyadic summation, giving the second term by Lemma~\ref{lem:pool-information}. Any missed test has less than $k/2$ flagged mass.
+
+Set $J=\ceil{D/M}$ and $B=k/(4J)$. At every unflagged node $y$ of weight $w_y$ all $m_y$ positive extensions occur and each cell has weight at most $v_y=2Cw_y/m_y$. Ignore nodes with $v_y<B/M$. Assign the others length $\min(v_y,B)$, starting at the sum of the assigned lengths of the strict ancestors in the pool. Other lengths are zero. Choose an offset uniformly modulo $B$. Where a half-open interval meets this lattice take representatives of all positive extensions.
+
+Along a query path in a block, positivity of the indicated pooled prefixes holds on a suffix because the lengths decrease. Within this suffix and the allowed interval the assigned intervals concatenate. If unflagged mass reaches $2B$ then ignored mass is below $B$ and clipping leaves total length at least $B$. Some block qualifies on any remaining heavy test. For $k\le4Jv_y$ the integrated expected cost at $y$ is at most $8Jm_yv_y$. For $4Jv_y<k\le4JMv_y$ each threshold costs at most $4Jm_yv_y$, and above this the node is ignored. Use $m_yv_y=2Cw_y$ and sum over the $D$ shifts.
+\end{proof}
+\sources{The \recent{c1-horizontal-widening-thinning}{count of holes}, \recent{c1-sparse-conditional-entropy}{conditional distributions} and \recent{c1-allshift-clock}{two truncations}.}
+
+\lead{Exceptional probabilities and two prefix orders}
+\fi
+\begin{theorem}\label{thm:pool-typical}
+At each pooled level choose an interval $[p_0,Ap_0]$ of positive probabilities, $1\le A\le M$. For a uniform shift and independently a label drawn by weight, suppose its pooled prefix probability at its own level is outside the chosen interval with probability at most $\delta$. For $0<x\le1/8$,
+\[
+ \frac{I_*}{WD^2}=O\left(x+\frac{\sqrt\delta}{x^2}
+                       +\frac{A}{Mx^2}+\frac{M^24^M}{Dx^7}\right).
+\]
+In particular at $M=\floor{(\log_2 D)/4}$, $\delta=o(1)$ and $A=o(M)$ imply $I_*=o(WD^2)$.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+Take $\eta=x^3 2^{-M}/4$ and buy a representative of every flagged cell of weight at least $xk/D$. This costs $O(DM^2W/(x\eta^2))$ after summation. At each remaining relevant threshold also buy representatives of all cells heavier than $k/(xD)$. Across shifts the cells at a fixed vertical word are nested or disjoint. Taking only the minimal such cells costs at most $xWD/k$.
+
+Call a prefix acceptable if its pooled probability lies in the interval and is at least $4\eta$. Suppress a pooled level if the pooled mass outside the interval exceeds $\sqrt\delta+\eta$. On this level every unflagged node gives the exceptional event probability greater than $\sqrt\delta$. The total unflagged weight there over shifts is at most $\sqrt\delta WD$ by hypothesis, also for $\delta=0$. Elsewhere put $S_i=1$ when the query prefix is unacceptable. Set $S_i=0$ on suppressed levels. The probability of a skip $S_i=1$ under $\pi$ is at most $\sqrt\delta+\eta+4\eta 2^M\le\sqrt\delta+2x^3$.
+
+In unflagged cells of mass at least $xk/D$ buy a representative if the level is suppressed, the prefix unacceptable, or the number of skips strictly after that level through the block end exceeds $xM/8$. These skips are determined by the cell, since future horizontal prefixes are shorter. By Markov's inequality under $\pi$ and a single transfer of the event to each node, the total weight of these exceptional classes over shifts is $O((\sqrt\delta/x+x^2)WD)$. Summing over $k$ costs at most $2D/x$ times this weight.
+
+Call a cell moderate at masses in $[xk/D,k/(xD)]$. Activate a node if it has an unpurchased moderate cell. On a query let $A_i$ indicate this activation. At an active node any acceptable prefix gives an actual cell of weight at least $xk/(2AD)$, by comparing it with the moderate witness and using $\eta\le p_i/4$ for both. Consider the integer
+\begin{equation}\label{eq:opposite-clock}
+                 C_i=\sum_{j\le i}A_j+\sum_{j>i}S_j
+\end{equation}
+within the block. Its change at $i$ is $A_i-S_i$. Both endpoints of a positive step are known at its cell. Earlier activations use shorter vertical prefixes and later skips use shorter horizontal prefixes. Buy that cell if $(C_i-1,C_i]$ meets a lattice of period $xM/8$ with uniform offset. A cell of weight $w$ is bought with probability at most $8/(xM)$ and only for $k\le2ADw/x$. This contributes $O(AWD^2/(Mx^2))$ over all thresholds and shifts.
+
+A missed heavy test has at least $(1-x)xD$ moderate hits by levels. Some block has at least $(1-x)xM/2$. From just before the first of these hits through the allowed part of that block the net rise exceeds $xM/8$, since this first hit does not skip and there are at most $xM/8$ later skips. A positive crossing is unavoidable.
+\end{proof}
+
+\lead{A single shift chosen separately at each threshold}
+\fi
+\begin{theorem}\label{thm:pool-free}
+Uniformly over all weighted label sets, $I_1=o(WD^2)$ as $D\to\infty$.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+Fix $x=1/n\le1/32$, with $n$ integral. Let
+\[
+ \sigma=x^2,\qquad \rho=\frac{\sigma}{10+2\ceil{\log_2(1/\sigma)}},\qquad
+ H=\ceil{4/(\rho^2\sigma^3)}.
+\]
+Take $L_0=1$ and $L_{u+1}$ the least multiple of $L_u$ at least $128\cdot 2^{L_u}\sigma^{-5}$. Take $M=L_H$, $\eta=\sigma^4 2^{-2M-6}$ and $D\ge M$. Pad the final block to length $M$ with empty levels of horizontal length zero. Buy the flagged cells as in the preceding proof, costing $O_x(WD)$ in all. For each threshold we now only pay for one maximizing shift. We describe a construction uniform in that choice.
+
+\lead{Forecasts of a probability class}
+In each pool at each level $i$, let $Z_i=\floor{\log_2 p_i(v)}$ for a prefix drawn under $\pi$. Let $e_u(i)$ be the end of the aligned subblock of length $L_u$ containing $i$, and $q_u$ the vector of conditional probabilities of the classes $Z_i$ given the horizontal prefix through length $l_{e_u(i)}$. The information decreases with $u$. By expanding squared norms and conditioning,
+\[
+                  \sum_{u=0}^{H-1}\mathbb E_\pi\|q_u-q_{u+1}\|_2^2\le1.
+\]
+Average with each node's actual weight at its level, always evaluating the expectation under its pool law. Choose one $u$ at this shift with weighted sum at most $W/H$. Put $\ell=L_u$, $L=L_{u+1}$.
+
+Within each length-$L$ block fix the horizontal prefix $z$ at its end. A class at $i$ is significant if $q_{u+1}$ gives it probability at least $\rho$. Call the forecast bad when
+\[
+      \mathbb E_\pi(\|q_u-q_{u+1}\|_2^2\mid z)>\rho^2\sigma^2/4 .
+\]
+Over unflagged nodes the bad mass is at most $(\sigma+\eta)W$ by Markov's inequality and transfer from $\pi$. On bad levels set the skip to zero and do not activate. On good levels skip a prefix $v$ if it has zero probability, if any significant class has $q_u$ probability below $\rho/2$, or if its probability conditional on the length-$\ell$ block's ending prefix is below $\sigma^2 2^{-\ell}$. For each positive $z$ the conditional skip probability is at most $2\sigma^2$. The middle event forces squared discrepancy at least $\rho^2/4$, and there are at most $2^\ell$ extensions for the last test. Null prefixes are skipped. In particular for any nonskipped prefix on a good level and any $v_*$ in a significant class at that $z$,
+\begin{equation}\label{eq:forecast-price}
+                  p_i(v)\ge \sigma^2 2^{-\ell-1}p_i(v_*).
+\end{equation}
+Indeed the horizontal prefix at the end of the shorter block has an extension in the class of $v_*$, hence probability at least $p_i(v_*)/2$.
+
+\lead{Paying for exceptional cells}
+Use the same large and moderate cutoffs as before. Buy every unflagged moderate cell with a bad forecast or with $p_i(v)<\sigma2^{-M}$. The latter has pooled mass at most $\sigma$ by counting possible prefixes. At an unflagged node of weight $w$ the remaining moderate cells have pooled probabilities in
+\[
+                         [xk/(2Dw),2k/(xDw)]
+\]
+by the choice of $\eta$. This interval meets at most $10+2\ceil{\log_2(1/\sigma)}$ classes. For every $z$ the nonsignificant ones among them have conditional mass at most $\sigma$. Buy those cells also. Finally buy unflagged moderate cells with more than $xL/8$ future skips in the block, whose pooled probability is at most $16\sigma^2/x$ by Markov. These are prefix events and each probability transfers to the actual node with error at most $\eta$. Together these purchases have weight $O(\sigma W)$ and cost $O(xWD/k)$.
+
+\lead{The remaining positive steps}
+At fixed $z$ activate a node if some moderate cell remains. By \eqref{eq:forecast-price} at an active node any nonskipped prefix has pooled probability at least $\sigma^3 2^{-M-\ell-1}>2\eta$, hence actual weight at least $\sigma^2 2^{-\ell-3}xk/D$. Use \eqref{eq:opposite-clock} on the length-$L$ block with period $xL/8$. The expected number bought is at most
+\[
+                     \frac{8}{xL}\frac{2^{\ell+3}WD}{\sigma^2 xk}\le xWD/k .
+\]
+As before some block of a missed test has at least $(1-x)xL/2$ moderate hits. The first may now itself skip, costing one additional step. The net rise still exceeds $xL/8$ by the choice of $L$. This gives $I_1=O(xWD^2)+O_x(WD)$. Take $D$ to infinity and then $x$ to zero.
+\end{proof}
+The theorem makes no assertion about $I_*$ with entirely unrestricted weights and no rank hypothesis.
+\sources{The \recent{c1-allshift-typical}{exceptional probabilities} and the \recent{c1-unconditional-horizontal-widening}{unrestricted single-shift estimate}.}
+
+\lead{Independent refinements with arbitrary biases}
+\fi
+\begin{proposition}\label{prop:pool-skew}
+Take $L=\floor{(\log_2 D)/8}$ and use pools of block length $L$ for large $D$. If the horizontal refinement bits in each pooled distribution are independent, with any biases including deterministic ones, then
+\[
+                      I_1=O(WD^2\ln(2+L)/L^{1/6}).
+\]
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+For a bit with minority probability $p$ assign score $p$ for $p\le1/4$, and $(1/2-p)^2$ otherwise. For an independent prefix of positive total score $v$, the negative logarithm of its sampled probability belongs to any given interval of length $H\ge1$ with probability $O(H/\sqrt v)$. To see this, majorize the interval indicator by a constant times $(\sin z/z)^2$ with $z$ the centered argument divided by $2H$. Its triangular Fourier transform gives an upper bound by a constant times $H$ times the integral on $|t|\le1/H$ of
+\[
+             \exp\left(-\sum p(1-p)(1-\cos(t\omega_p))\right),
+             \qquad \omega_p=\ln((1-p)/p),
+\]
+using the absolute characteristic function and dropping zero scores. By convexity this is bounded pointwise by the average of the single-bit exponentials with their exponents multiplied by $v$ divided by the bit score, weighted by score divided by $v$. For $p>1/4$, $4(1/2-p)\le\omega_p\le\ln3$ gives integral $O(1/\sqrt v)$ by a Gaussian bound. For $0<p\le1/4$ integrate over at most $2+\omega_p/(\pi H)$ periods. Each costs $O(1/(\omega_p\sqrt v))$ by $1-\cos t\ge2t^2/\pi^2$ for $|t|\le\pi$. This proves the estimate.
+
+Put $G=\ceil{D/L}$, $B=\floor{L^{1/6}}$ and $T=L^{1/3}$. At a pooled level call the refinement deep if its score is at least $T$. The other levels form a suffix. Cut it into pieces of $B$ levels with a possible short final piece. A piece $[g,h]$ is expensive if the bits in positions $l_h+1,\ldots,l_g$ have score above $1/(100B)$. These bit sets are disjoint, of combined score less than $T$. Thus at most $100B^2T$ levels are expensive per pool. In each other piece prefer the majority value of every bit with $p\le1/4$, retaining both values elsewhere. Under further conditioning on the prefix of length $l_h$, the nonpreferred mass is at most $1/(100B)$ by independence. The ratio among preferred prefix probabilities is at most $\exp(8\sum(1/2-p))\le\exp(.8)<3$ by Cauchy--Schwarz over the two-value bits. For $m$ preferred prefixes each probability is between $1/(4m)$ and $3/m$.
+
+Apply Lemma~\ref{lem:pool-information} with tolerance $\eta=2^{-2L-4}$ for all possible ends. Use the block end for deep levels and the actual piece end for inexpensive levels. Each flag used is constant on the cell since the conditioning length is no larger than its horizontal length. Take a representative of every such flagged cell of weight at least $k/(8D)$. Over all shifts and thresholds this costs $O(DL^3 2^{4L}W)$.
+
+Fix a maximizing shift at each relevant threshold. Among expensive levels take representatives at masses at least $k/(800GB^2T)$, costing $O(WGB^2T/k)$ and leaving fewer than $k/8$ unhit in a missed test. For deep unflagged cells take all of mass at least $k/(8D)$. Those of mass at least $Bk/D$ cost at most $WD/(Bk)$. At a node of weight $w$ the others have actual probabilities in $[s,8Bs)$ where $s=k/(8Dw)$. The pooled mass with probabilities in $[s/2,16Bs]$ is $O(\ln(2+B)/\sqrt T)$ by the estimate above. Outside this wider interval any such actual probability is at most $2\eta$ by the flag test. Thus the additional cost is
+\[
+                  O\left(\frac{WD}k\left(\frac{\ln(2+B)}{\sqrt T}+2^L\eta\right)\right).
+\]
+
+In each inexpensive piece, at the finer conditioning of length $l_h$, buy unflagged nonpreferred cells of mass at least $k/(8D)$, costing $O(WD/(Bk))$. Every preferred prefix occurs at each unflagged node there and its cell has weight at most $4w/m$. Give this node length $4w/m$ along the vertical path, using zero for flagged nodes. As in Theorem~\ref{thm:pool-balanced} take all preferred representatives at lattice crossings with period $k/(8G\ceil{L/B})$. Expected cost is $O(WG\ceil{L/B}/k)$. Preferred membership persists under shortening prefixes, so preferred hits within the allowed levels form one segment apart from zero lengths. Their unhit mass totals less than $k/8$ over the pieces on any missed path. Together with the flagged, expensive, deep and nonpreferred remainders this excludes any missed heavy test. Sum over the $O(D)$ relevant thresholds.
+\end{proof}
+\sources{The \recent{c1-skew-independent-pools}{independent refinements}.}
+\else
+The estimates use entropy of horizontal refinement conditional on the vertical word. Summed over shifts, the weight where conditioning changes the distribution in total variation by more than $\eta$ is at most $M^2 W/(2\eta^2)$, by the information chain rule. Within regular pools charge each prefix by its probability. In the unrestricted single-shift sum split the probability scales before choosing the maximizing shift at each threshold. The distinction between $I_1$ and $I_*$ is essential.
+\sources{The \derivation{12-shifts}{two-shift argument and common forest repairs} and \derivation{12-pools}{information bounds and unrestricted weighted estimate}.}
+\fi

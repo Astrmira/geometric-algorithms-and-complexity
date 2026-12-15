@@ -1,0 +1,59 @@
+\phantomsection\lead{Extracting a grid from prescribed ratios}\label{sec:prescribed-ratios}
+Write $P(S,R)=F(R,S)$ and let $D(S,R)$ be the corresponding dual cost, selecting input ellipses to cover all points of depth at least the input size divided by $R$. We take suprema over finite nonempty inputs. The palette $S$ of horizontal-to-vertical ratios is fixed throughout each instance. For the construction in this section put $\mathcal V=\{1/r:r\in S\}$, so $\rho\in\mathcal V$ is a vertical-to-horizontal ratio. Use
+\[
+ \rho_0=\min\mathcal V,\qquad Z(\rho)=\log_4(\rho/\rho_0),\qquad
+ F=\{\floor{Z(\rho)}:\rho\in\mathcal V\},\qquad m=|F|.
+\]
+Write $F$ as binary words of common length $H$, the bit length of $\max F$ with zero assigned length zero.
+
+A profile is a decreasing list of bit indices, numbering the units bit zero. At a prescribed split all words below the current node agree above that bit and the two children take opposite values of it. Both subtrees must realize the same remaining list. The skipped bits may depend on earlier choices. Every nonempty set realizes the empty profile. Let $b$ be the maximum length.
+
+\begin{theorem}\label{thm:binary-palette}
+For every finite nonempty $S$ and $R\ge2$,
+\[
+ P(S,R)\gtrsim R(1+\min\{b,\log_2 R\}),\qquad
+ D(S,R)\gtrsim R\min\{m,1+\ln R\}.
+\]
+For $m\ge2$, $b\ge(\log_2 m)/(4(1+\log_2(H/\log_2 m)))$. If $\mathcal V$ contains $t$ ratios with successive quotients at least $64$, the dual bound also holds with $t$ in place of $m$. The primal witnesses can have horizontal semiaxis one and a common bottom tangent. The dual witnesses can all have the same area.
+\end{theorem}
+
+\lead{From synchronized splits to metric gaps}
+At the top bit let the two children have profile families $\calA,\mathcal B$, empty for an absent child. The profiles omitting this bit form $\calA\cup\mathcal B$. Those using it prefix the bit to $\calA\cap\mathcal B$. The number of profiles is therefore exactly $m$ by induction, a binary tree form of the Sauer bound. For $m\ge2$ this gives
+\[
+            m\le\sum_{j=0}^b\binom Hj\le(eH/b)^b
+\]
+by weighting with $(b/H)^j$ in the binomial expansion. Put $x=\log_2 m$, $y=H/x$, $v=x/b$. Then $v\le\log_2(eyv)$. For $v\ge4$ use $\log_2 v\le v/2$, and for smaller $v$ use $y\ge1$. This gives the stated bound. All words of weight at most $\ell$ have $b=\ell$ for $1\le\ell\le H$, so the binomial count is sharp as a count of profiles.
+
+A single binary split can separate consecutive integers. To ensure clearance take $5d\le b$ split bits and group them in fives, starting at the top. At the first two bits $p>q$ of each group keep the grandchildren $00,11$ and on each branch fix the next three choices to $000$. Recurse on the remaining groups and take one actual ratio at each of the $N=2^d$ resulting leaves. Write their logarithms in increasing order $Z_0,\ldots,Z_{N-1}$. Number the groups from $j=d-1$ at the top to zero at the bottom. Set $G_j=2^{q+1}$ for the corresponding second bit and $G_d=2^{H+5}$. Thus $G_0\ge16$ and $G_{j+1}\ge8G_j$.
+
+Every aligned block of $2^j$ leaves has internal logarithmic span at most $G_j/6$, with immediate external gaps at least $G_j$ where present. Indeed the first two choices stay at least $2^q$ on either side of the midpoint at bit $p$, even with arbitrary fractional parts. A boundary separates at this or a higher group. Inside a surviving child the next split $p'$ is at most $q-4$, so the interval of possible logarithms has length at most $2^{p'+1}\le G_j/16$. Singletons and the outermost block satisfy the span bound directly.
+
+\lead{Primal incidence with the given shapes}
+Use the even dyadic grid of Lemma~\ref{lem:paths} of depth $d$. Levels $i=0,\dots,d$ have aligned labels of width $2^i$ and height $2^j$, $j=d-i$, with even block indices in both directions. Put
+\[
+ B_t=2^{Z_t},\qquad A_0=1,\qquad
+ A_l-A_{l-1}=2^{-G_{d-\nu_2(l)}/4}\quad(1\le l<N),
+\]
+where $\nu_2(l)$ is the exponent of two in $l$. Query cell $(a,t)$ by the ellipse of center $(A_a,\rho_0B_t^2)$ and semiaxes $(1,\rho_0B_t^2)$. For a label $[u,v]\times[w,z]$ in inclusive indices take
+\[
+ G=G_j,\quad \sigma=2^{-G/4},\quad Y=B_w2^{-G/2},\quad
+ \eta=Y/B_z,\qquad (X,\rho_0Y^2)=(A_u-\eta/4,\rho_0Y^2).
+\]
+Writing $\Delta=A_a-X$ and $h=Y/B_t$, the exact test is $\Delta^2<h^2(2-h^2)$. We have $2^{-2G/3}\le\eta\le\sigma^2$. Each existing horizontal boundary step is at least $\sigma$ by divisibility. The internal span is at most
+\[
+        \sum_{k\ge0}2^k2^{-2G\,8^k}\le2^{1-2G}\le\eta/4,
+\]
+since there are $2^k$ internal steps of valuation $i-1-k$ for $0\le k<i$. Thus $\eta/4\le\Delta\le\eta/2$ inside the block and $|\Delta|\ge\sigma-\eta/4$ outside. For $w\le t\le z$, $\eta\le h\le\sigma^2$, giving exactly the horizontal block. For $t<w$, $h\ge2^{G/2}>2$. For $t>z$, $h\le\eta\,2^{-G}$. Both exterior cases exclude every column. Distinct labels have distinct cell sets, hence distinct sites.
+
+\lead{Dual incidence and replication}
+Take $d=\min(t-1,\floor{\log_2 R})$ and choose $d+1$ given vertical-to-horizontal ratios $r_i$ in descending order with successive quotients at least $64$. Set $a_i=1/\sqrt{r_i}$, $b_i=\sqrt{r_i}$. At cell $(u,w)$ use
+\[
+           x_u=\sum_{h=0}^{d-1}2a_h u_h,\qquad
+           y_w=\sum_{h=0}^{d-1}2b_{d-h} w_h
+\]
+with bits indexed from the least significant end. For the level-$i$ label starting at $(u,w)$ use center $(x_u,y_w)$ and semiaxes $(a_i,b_i)$. Inside the block both normalized offsets are at most $2/7$ by the geometric series. Distinct horizontal block starts differ by at least $2a_i$ since the largest differing bit dominates the lower block bits. Outside the block one normalized offset is therefore at least $12/7$, using the same argument vertically. These ellipses all have area $\pi$. Choosing every fourth occupied bin gives quotients greater than $64$, hence $t\ge m/4$ is available.
+
+In the primal construction use $d=\min(\floor{b/5},\floor{\log_2 R})$. In either orientation the $M=(d+3)2^d/4$ labels are the selectable objects. For $d\ge1$, fewer than $M/2$ purchases leave a cell with strictly more than $M/2^d$ missed incidences by Lemma~\ref{lem:paths}. Use $\floor{R/2^d}$ far-separated translates of the whole incidence table, horizontally for the common tangent. The global threshold is at most $M/2^d$, forcing at least $R(d+3)/16$ selections. For $d=0$ use $\ceil R-1$ disjoint singleton tests of one shape. This proves Theorem~\ref{thm:binary-palette}.
+
+If $H\le C\log_2 m$ and $|S|\le m^C$, the ratio upper bound gives $P(S,R)\asymp_C R(1+\ln\min\{|S|,R\})$. If $m\ge R^\delta$ and $H\le C\log_2 m$ the full logarithmic order already follows for fixed $\delta>0$. A bounded profile alone gives no converse for the primal problem.
+\sources{The \recent{c4-prescribed-binary-profiles}{synchronized profile construction} and the grid of Pach and Tardos~\cite{PT13}.}

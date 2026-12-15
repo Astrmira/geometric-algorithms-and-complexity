@@ -1,0 +1,137 @@
+\ifproofdetails
+\phantomsection\lead{The curvature threshold}\label{sec:critical-law}
+Return to unrestricted sites. Fix $0<\lambda<3$ and put $m=m_\lambda=6-2\lambda^2/3$. Throughout this section assume $|g'|\le\lambda$ and $|g''|\le m$ on a compact interval of length at most one.
+
+To finish Theorem~\ref{thm:endpoint-law}, suppose $\omega(t)$ is not $O(t)$. Since $\omega(t)/t$ is nonincreasing in $t$, it tends to infinity as $t\downarrow0$. This includes $t\ln(e/t)$. We first explain a limitation of the balanced secant proof and then construct a single law realizing all the required tables.
+
+\lead{Failure of fixed terminal cuts}
+For a sequence of widths $w\downarrow0$ put $D=w\omega(w)$ and $l=(w^2D)^{1/4}$. Thus $w/l,l^2/D\to0$. Require successive $l$'s to decrease by factors at least four. On each $[l,l+w]$ put a tent of height $\omega(w)$ vanishing at the ends. Their pointwise supremum $P$, including zero outside, has modulus at most $2\omega$ by concavity. Integrate $g''=m-P$ from $g(0)=0,g'(0)=-\lambda$ on a short right interval. There $m/2\le g''\le m$ and $g'<0$. The defect $6-2g'^2/3-g''$ and $-U'$ are comparable to $s+P(s)$. For $s_F=l,s_E=2l$ the secant satisfies
+\[
+     U_F-U_E\asymp D,\qquad 0<S-U_E=O(l^2+Dw/l)=o(D).
+\]
+Indeed each unit of drop at $z$ contributes to the mean above $U_E$ proportionally, up to constants, to $(z-l)/l$. The tent is within $w$ of the left endpoint. This precludes a fixed balance in \eqref{eq:secant-balance}.
+
+Normalize $E$ to the unit circle, multiplying $U,S$ by the same factor tending to one. Put $e=\sqrt{D(S-U_E)}$, $\eta=w/l$. Then $S-U_E=o(e)$ and $e=o(D)$. On the upper circle choose nodes $z,z+\eta e,z+e$. Vary $z$ across a short fixed neighborhood of the positive abscissa with squared slope $U(0)$. All squared chord slopes pass from below $S$ to above it. Hence the two circumradius products preceding \eqref{eq:secant-weight} exchange order and agree somewhere. Equality suffices for a translate of $F$ through the three points, by the circumradius formula after diagonal scaling.
+
+The transformed circumcenter tends to zero even for these unequal spacings. Indeed for the transformed point $Q(x)$ its center $c$ solves $Q(x)\cdot c=|Q(x)|^2/2+\mathrm{constant}$ at the three nodes. Take first and second divided differences. The limiting coefficient rows are the first derivative and half the second derivative of the circle parametrization, independent by nonzero curvature, and both right sides tend to zero by smooth convergence. All three crossings lie on upper graphs. Since $A_F<A_E$ and slopes are negative the derivative comparison of \hyperref[sec:shape-geometry]{the three-intersection argument} gives $(f_F-f_E)'''>0$ throughout the chart. The signs are $-,+,-,+$ by the interpolation remainder.
+
+Use midpoint ordinates at the following abscissas,
+\[
+\begin{array}{c|ccc}
+       &l_H&p_H&q_H\\ \hline
+ E&z-2\eta e&z-\eta e&z+2\eta e\\
+ F&z+\eta e/4&z+\eta e/2&z+2e .
+\end{array}
+\]
+They are private members of their indicated labels. By the long-chord estimate of \eqref{eq:terminal-slope}, $S-\kappa_H\asymp e$, hence $T_E\asymp e$ and $T_F\asymp D$. Choose a fixed $Y$ above twice the uniform upper bound on $T_E/e$. Set $d_H=T_H/Y,r_H=l_H+d_H$. For small widths $q_E<r_E<z+e<q_F<r_F$, so both right anchors are also private with midpoint ordinates. These are actual extrema. The alternating marks $p_E,p_F,q_E,q_F$ have positive relative distances from their left anchors tending to zero on both labels, with the same $T_H/d_H=Y$. Thus any fixed finite list of cuts at positive multiples of $T_H$ or positive fractions determined by this ratio misses the alternation. This argument alone concerns two labels.
+
+\lead{A coefficient restriction that preserves the hard tables}
+It suffices to realize strict tests $Y<Q_j(X)$ for
+\begin{equation}\label{eq:critical-cubic}
+         Q_j(X)=-\beta_j^2 X^3+\beta_j X^2+c_jX+d_j,\qquad 0<\beta_j<1 .
+\end{equation}
+In fact for $P_j(x)=-C_jx^3-a_jx^2+b_jx-\kappa b_j^2$ in Lemma~\ref{lem:port} take $B_*>\max b_j$ and
+\[
+      z=1/x,\quad X=\kappa B_*z,\quad Y=\kappa^2 B_*z^3y .
+\]
+The comparison is unchanged since $x>0$ and \eqref{eq:critical-cubic} has $\beta_j=b_j/B_*$, $c_j=-\kappa a_j$, $d_j=-\kappa^2B_*C_j$. Subtracting $x^3$ on both sides and forming isolated copies $r^2P_j(x/r)$ as in Chapter~\ref{ch:cubic} preserves the same $\kappa$, since $b_j$ becomes $rb_j$. Normalize once after replication. This includes the tables used before transposition. For singletons take $x=1,y=-2,P(x)=-x^3-x^2+x-1/2$ before replication.
+
+\lead{An analytic profile away from the endpoint}
+Put $F(u)=\sqrt{1-u}$ on $[0,1)$. We build a curvature deficit whose normalized shape tends to $-F''$. For integers $i\ge2$ and $r\ge0$ put
+\[
+ q_i(r)=\frac1i+\frac{2-r+\sqrt{(2-r)^2+i^{-2}}}{2},\qquad
+ P_i(r)=\frac{(2r)^i}{1+(2r)^i}\frac{1}{4q_i(r)^{3/2}} .
+\]
+These increasing functions start at zero and are bounded by $i^{3/2}/4$. Their derivatives are $O(i^{5/2})$ by $q_i\ge1/i$, $|q_i'|\le1$ and the bound $2i$ on the derivative of the first factor. On $[0,1/4]$ the derivatives are $O(i2^{-i})$. Uniformly on each $[0,u_*]$ with $u_*<1$, $P_i(1+u)\to-F''(u)$.
+
+Given a seminorm target $\eta>0$ choose $t_i>0$ recursively so that
+\[
+ t_i\le2^{-i^2},\qquad t_{i+1}\le t_i^2,\qquad
+ C i^{7/2}t_i\le\eta 2^{-i-1}\omega(t_i)
+\]
+with $C$ sufficiently large. Set $\delta_i=i t_i$ and prescribe
+\begin{equation}\label{eq:critical-law}
+ g(0)=0,\qquad g'(0)=-\lambda,\qquad
+ g''(s)=m-\sum_{i\ge2}\delta_iP_i(s/t_i).
+\end{equation}
+The sum converges uniformly. At distance $h$ a term has increment at most $C i^{7/2}t_i\min(1,h/t_i)\le\eta 2^{-i-1}\omega(h)$. On a short interval $m/2\le g''\le m$ and $-\lambda\le g'<0$. Each summand's derivative has supremum $O(i^{7/2})$ and $L^1$ norm $O(i^{5/2}t_i)$ by monotonicity. Interpolation and summation give the claimed weak derivative. For real analyticity near $s_0>0$ use the complex disk of radius $s_0/4$. For large $i$ write the radical as $(r-2)\sqrt{1+i^{-2}/(r-2)^2}$ using the branch near one. Uniformly $q_i=1/i+O(i^{-2}/|r|)$, giving a holomorphic inverse power bounded by $O(i^{3/2})$. The first factor is bounded too. The series converges normally and finitely many early terms require only shrinking the disk.
+
+Write $t=t_i,\delta=\delta_i$. Uniformly for $s=t(1+u)$, $0\le u\le u_*<1$,
+\begin{equation}\label{eq:profile-limit}
+       m-g''(s)=\delta(-F''(u)+o(1)),\qquad g'(s)=-\lambda+O(t).
+\end{equation}
+Earlier terms contribute $O(t\sum_{j<i}j^2 2^{-j})=o(\delta)$ by the small-argument derivative estimate. Later terms give $O(\sum_{j>i}j^{5/2}t_j)=o(\delta)$.
+
+\lead{A common slope adjustment}
+Translate an upper graph to have slope $w$ at zero. Its quadratic and cubic coefficients are
+\[
+    G(s,w)=-L^{3/2}/2,\qquad J(s,w)=w A L^2/2,\qquad L=Aw^2+B.
+\]
+At fixed $w$,
+\[
+ G_s=-D(w^2-U),\qquad G_{ss}=-D_s(w^2-U)+DU',\qquad
+ D=\tfrac34\sqrt L\,A',\qquad U'=-E(6-2g'^2/3-g''),\quad
+ E=\frac{6U}{9-g'^2}.
+\]
+Use subscript zero at $s=0$, $w_0=\sqrt{U(0)}=\sqrt{(3-\lambda)/(3+\lambda)}$. Then $C_0=D_0E_0>0$ and $H=J_s(0,w_0)=w_0 A'(0)L_0^2/2>0$ since $L_s=0$ there. Choose the positive slope
+\[
+                       w^2=U(t)-E_0\delta tF'(0).
+\]
+By \eqref{eq:profile-limit} and $t=o(\delta)$, the defect in $U'$ is $\delta(-F''(u)+o(1))$. Hence $w^2-U(s)=O(\delta t)$, $D_s$ is bounded and $G_{ss}=C_0\delta(F''(u)+o(1))$. The choice of slope gives $G_s(t,w)=C_0\delta t(F'(0)+o(1))$. Integrating and using continuity of $J_s$ yields
+\begin{align}
+ G(t(1+u),w)&=G(t,w)+C_0\delta t^2(F(u)-1+o(1)),\label{eq:critical-coeff}\\
+ J(t(1+u),w)&=J(t,w)+Ht(u+o(1)).\nonumber
+\end{align}
+Matching the second derivative alone would leave an extra term linear in $u$ in the first expansion.
+
+For any finite table \eqref{eq:critical-cubic} put $u_j=1-\beta_j^2$ and take $u_*<1$ above all $u_j$. Put $\ell=(C_0/H)\delta t$ and $W=Ht\ell^3$. For shape $s_j=t(1+u_j)$ prescribe height $Wd_j$ and slope $w_j=w+Ht\ell^2c_j$ at zero. Map each row injectively to
+\[
+ x=\ell X,\qquad y=wx+[G(t,w)-Ht\ell]x^2+[J(t,w)+Ht]x^3+WY .
+\]
+Then
+\begin{equation}\label{eq:critical-sign}
+          \frac{f_j(x)-y}{W}=-\beta_j^2X^3+\beta_jX^2+c_jX+d_j-Y+o(1).
+\end{equation}
+Indeed $C_0\delta t^2=Ht\ell$ and the slope change costs $O(t\ell^2)$ in each of $G,J$, hence $o(W)$ in value. Fourth derivatives in the spatial variable stay bounded so $O(\ell^4)=o(W)$. The lower branches stay below the sites and centers converge to one point interior to all ellipses for large $i$. Tiny translations separate coincident labels if necessary. Theorem~\ref{thm:bucket} supplies matching upper bounds. This proves Theorem~\ref{thm:endpoint-law}.
+
+\lead{Dyadic data on a single fixed law}
+\begin{theorem}\label{thm:critical-bits}
+There exists a single law with the budgets of Theorem~\ref{thm:endpoint-law}, $g(0)=0$, $g'(0)=-\lambda$, $g''(0)=m$, positive strictly decreasing second derivative of modulus $O(h\ln(e/h))$, smooth away from zero and with third weak derivative in every finite $L^p$, $p\ge1$, as follows. For $R\ge2$, $J_*\ge1$, restrict $0<s\le\min(b,1/J_*)$, use at most $S$ ratios and at most $T$ axis-parallel center lines, chosen for each instance. Either budget may be infinite. With $U_*=\min(S,T,R)$ the worst costs are
+\[
+          \Theta(R[1+\alpha(U_*)]),\qquad
+          \Theta(R\ln(2+\alpha(U_*)))
+\]
+in the primal and dual orientations. Strict witnesses have dyadic sites, centers and semiaxes of $O_\lambda(\log(RJ_*))$ bits, optimal in order for the largest parameter. Vertical center lines suffice. With no line budget one may also require a common interior point.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:joint} supplies the upper bounds with $c=e^{2b}$. To enforce exact dyadic shapes we modify the law before choosing the budgets. Start \eqref{eq:critical-law} sufficiently late with $t_i=2^{-4^i}$ and subtract $s$ additionally from the right hand side defining the second derivative. Call this law $g_0$. The preceding argument applies since $4^i$ dominates $2^i i^{7/2}$ for the indicated modulus. The extra deficit is $O(t_i)$ on the window. On a short interval $g_0''\ge3m/4$ and $g_0'''\le-1$ away from zero.
+
+At each sufficiently late level $t=t_i$ take the grid of step $t^9$ on $[t,2t]$. At every node $v$ round $\exp(g_0(v)\pm v)$ to nearest multiples $a_*,b_*$ of $t^{32}$. Set
+\[
+ v_*=(\ln a_*-\ln b_*)/2,\qquad z_*=(\ln a_*+\ln b_*)/2 .
+\]
+Then $|v_*-v|+|z_*-g_0(v_*)|=O(t^{32})$. Add a smooth bump of central value $z_*-g_0(v_*)$ supported in radius $t^9/4$ about $v_*$. All supports are disjoint, including across levels. The correction at order $j\le3$ is $O(t^{32-9j})$ and extends $C^3$ with zero jets at zero by successive derivative limits. Starting sufficiently late preserves $g''\ge m/2,g'''\le-1/2$ on the positive interval and all the claimed endpoint bounds. Every ideal $g_0$ shape in the window is within $O(t^9)$ of an exactly legal dyadic shape of this modified law.
+
+Use the tables of Lemma~\ref{lem:lattice} at base two before replication with the two choices of orientation in \hyperref[sec:offsets]{the clustered-ratio construction}. For $q$ frozen occurrences per letter use cut width $2^q$ and port width $2\cdot2^q$ in the primal, and $q=2^p$ with cut width $p$ and port width $4p^2$ in the dual. Write $l=q$ or $p$ respectively, $V$ for the number of selectable vertices before restriction and $L$ for the full column count. By Lemma~\ref{lem:half} for large $l$ there is a restriction on which every selection of size at most $V/100000$ misses an edge with at least $l/4$ retained vertices. Keep the full table for the geometric transfer.
+
+In \eqref{eq:critical-cubic} let $M\ge2$ bound $L,8V$, the absolute row and coefficient magnitudes, $1/\beta_j$, and reciprocals of all distinct row abscissa separations and absolute strict gaps. We can take $M\le A_{q+C}(3)$ for an absolute $C$. Indeed the exponent accounting of Lemma~\ref{lem:lattice} controls the smallest positive time and $\kappa$ as well. The active condition $b_j/x\ge\lambda_1/2$ at its port bounds $1/b_j$. Take $B_*$ twice a controlled upper bound at least one. The reciprocal map multiplies gaps by $\kappa^2 B_*/x^3$ and absolute separations by $\kappa B_*/(xx')$. Products and quotients preserve the double exponential estimate with a larger polynomial. As in \hyperref[sec:offsets]{the clustered-ratio construction}, a fixed number of Ackermann levels absorbs it.
+
+Choose the first allowed $i$ with $4^i\ge4\log_2(RJ_*)$. Then $(RJ_*)^{-16}\lesssim_\lambda t\le(RJ_*)^{-4}$. For large $k=\alpha(U_*)$ take $q=k-C-7$ or the largest power of two up to this value in the dual. Thus
+\[
+                      M\le U_*,\qquad M^{100}\le i .
+\]
+Indeed $U_*>A_{k-1}(3)\ge2^{2^{A_{k-3}(3)}}$ and $i\ge(\log_2\log_2 U_*)/2$. The spare levels absorb the fixed power and constants.
+
+Apply the common-slope construction to $g_0$. For $0\le u\le1-M^{-2}$ the denominator $q_i(1+u)$ lies between $1-u$ and $1-u+3/(2i)$. Thus $|P_i(1+u)+F''(u)|=O(M^5/i)$ by the mean value theorem and the gate error at most $2^{-i}$. Also $|F''(u)|\le M^3$. Other levels and the extra $s$ contribute $O(t)$ to the deficit. In the formulas for $G,J$, $E=E_0+O(t)$, $w=w_0+O(t)$, $D=D_0+O(t)$, $D_s=O(1)$ and $w^2-U(s)=O(\delta t M^3)$. Hence $G_{ss}=C_0\delta(F''(u)+O(M^5/i))$ with initial derivative error $O(\delta t^2)$, and $J_s=H+O(t)$. Both errors in the parentheses in \eqref{eq:critical-coeff} are $O(M^5/i)$.
+
+It follows that the normalized error in \eqref{eq:critical-sign} is $O(M^8/i)$. The coefficient errors cost $O((M^5/i)(M^2+M^3))$, the slope perturbation $O(\ell M^3+\ell^2M^4)$ and the Taylor remainder $O(\delta M^4)$. The physical height margin is at least $W/(2M)$ for large $k$. The derivative in the vertical direction of the implicit test stays away from zero, so its absolute margin is $\gtrsim W/M$. Here $W\asymp i^3 t^7$, and $W/M$ dominates $t^9$. Replace axes by the legal mesh shapes and round all points and centers to step $t^{32}$. The implicit tests are uniformly Lipschitz on this patch and every sign persists. Row abscissas are separated by at least $\ell/M$ before rounding. The columns used for the dual are distinguished by their full incidence patterns.
+
+The table uses at most $L\le U_*$ ratios and center abscissas, with $0<s\le3t\le1/J_*$. Take $\floor{Rl/(8V)}$ copies translated vertically by consecutive multiples of eight. There are no cross incidences and no additional center lines or ratios. Restrict each copy as above. The global threshold is at most $l/8$, giving cost $\Omega(Rl)$. Since $l\le V$, all integer parts are $O(R)$.
+
+For a common interior point with $T=\infty$ translate along $(1,w)$ with horizontal spacing $c/R$ for a sufficiently small fixed $c$, rounding each translation to the same grid. Before rounding a row has $|x|=O(\ell M)=o(1/R)$ and $|y-wx|=O(\ell^2M^2+WM)=o(1/R^2)$. The upper graph at displacement $z$ is at most $Wd_j+w_j z-c_1z^2$ for fixed $c_1>0$ throughout a short window. In another copy $|z|\ge c/(2R)$ while $W|d_j|,|w_j-w|=o(1/R^2)$. The quadratic loss excludes all cross incidences with margin $\Omega(1/R^2)$, preserving the signs under rounding. All centers lie near one common interior point.
+
+For bounded $\alpha(U_*)$ use one legal mesh shape and $\ceil R-1$ separated vertical translates with their centers as sites. For the common point variant put top vertices at horizontal spacing $c/R$ with center abscissas first rounded to the grid and sites $t^{32}$ below the tops. Strict concavity separates the copies, taking the first permitted level sufficiently late. In both cases one hit is strictly heavy. Finally $\Omega(R)$ distinct selectable objects require $\Omega(\log R)$ bits in some parameter by counting tuples. The near-unit dyadic axes have positive difference $O(1/J_*)$, requiring at least $\log_2 J_*-O(1)$ fractional bits. These are bounds on the physical parameters. They impose no algorithmic evaluation claim for the law.
+\end{proof}
+\sources{The \recent{c4-curvature-budget/endpoint-obstruction/endpoint-obstruction.md}{two-label obstruction}, \recent{c4-curvature-budget/endpoint-dichotomy.md}{reciprocal transfer} and \recent{c4-curvature-budget/endpoint-dyadic.md}{dyadic mesh construction}.}
+\fi

@@ -1,0 +1,188 @@
+\ifproofdetails
+\lead{A lower bound on the number of pairs}\label{sec:pair-ceiling}
+\fi
+\begin{theorem}\label{thm:pairs68}
+Sixteen sites requiring twelve strong hits at threshold three have at least 68 exact pairs. At equality the following restrictions hold, with $e_j$ denoting the maximum number of missing pairs induced by any $j$ sites.
+\[
+\begin{array}{c|rrrrrr}
+          &e_{10}&e_{11}&e_{12}& e_{13}&e_{14}&e_{15}\\ \hline
+   \text{I} &\le24&\le28&32&36&\le41&\le47\\
+   \text{II} &\le25&\le28&32&37&\le42&\le48\\
+   \text{III} &\le25&\le29&33&37&\le42&\le48
+\end{array}
+\]
+In all three cases $e_8\le18$, $e_9\le22$ and $H$ contains no $K_{4,5}$. In case I a $28$-edge eleven-set has at most one vertex of internal degree four, and a $32$-edge twelve-set has at most two.
+\end{theorem}
+\ifproofdetails
+This is a finite computer-assisted theorem. We give the reduction, the parameters of each enumeration and intermediate counts. In particular we can exclude \emph{all} larger totals without following a separate classification by four-cliques at each total. The three rows are necessary alternatives. Existence in any of them is open.
+
+\phantomsection\lead{A uniform enumeration rule}\label{sec:core-rule}
+Write $h=|E(H)|$, $Q=e_{13}$ and $E=e_{12}$. For a core of $r$ vertices with $e$ edges, generate the nonincreasing degree lists of sum $2e$ between the specified bounds. Start with ordered blocks of equal degree. Pick the first available label and assign its remaining neighbors by choosing an integer between zero and the size of each remaining block, with the prescribed sum. Split every block into neighbors first and nonneighbors second. No choice inside a block matters, since its labels have identical adjacencies to all fixed vertices. Reject residual degrees below zero or above the number of remaining possible neighbors.
+
+Among orders obtained by choosing any eligible pivot, keep a lexicographically greatest word of neighbor counts by successive blocks. A larger completed prefix rejects an order. In prefix comparisons use only alternative pivots whose adjacencies have already been fixed. At a tie, refinement gives the same list of block sizes, so that testing a subsequent pivot is valid. The maximum word in each orbit survives. Apply the common-neighbor and forced-completion tests of Lemmas~\ref{lem:pair-local} and~\ref{lem:pair-completions} on partial graphs. Their witnesses persist. In particular a forced pair of completions joined in $H$ cannot acquire a third completion, so contradictory diagonal partners persist too. Use the five-set test only on induced prefixes.
+
+For restoration, a row is the contact subset of one exterior vertex in the core. Order interchangeable rows by decreasing size and then decreasing binary mask, allowing repeats. Where exterior edges are free, try all subsets of earlier exterior neighbors when inserting each new row. If $s$ rows remain in a total of $p$ and their sizes are at most $d$, they can add at most
+\[
+                    sd+\binom p2-\binom{p-s}2
+\]
+edges. If the core is maximizing, a row of size $d$ must touch every core vertex of degree below $d$, by exchanging that vertex. In particular $(r-1)d\le2e$. Check the prescribed ceilings on induced subsets containing the new vertex by removing all appropriate subsets of earlier vertices.
+
+For ties at a maximum we may maximize $\sum_v c(d_v)$, $c(d)=(r+1)^{r-1-d}$, then the sorted vector of $16\sum_{w\sim v}c(d_w)+d_v$. These invariants only order ties. A final isomorphism test uses a bijection preserving every adjacency. When hashing is used to select a bucket, hash collisions only add comparisons.
+
+Use the necessary conditions of \hyperref[sec:pair-cores]{the sixteen-site reduction} as specified below. The initial closure uses the five-set, capacity and diagonal rules. The linking system can be used on an induced prefix, before and after closure. At most $3\binom{16}{4}+13\binom{16}{3}=12\,740$ variables suffice for this test on pairs and triples. At the end, the joint test tries each additional triple separately, applying \eqref{eq:pair-link} in both directions, propagating cell and five-set implications until stable. If an unfulfilled five-set has just two possible triples, branch by requiring each in turn. The branches can overlap. Numbering a bit mask uses bit zero for site zero.
+
+\lead{The upper tail of the thirteen-site count}
+
+Assume $h\ge52$. First $E\le36$. Otherwise keep any 37 edges on twelve sites and apply the uniform enumeration rule with degrees from zero to ten. The upper endpoint follows from Lemma~\ref{lem:pair-local}. Use only the persistent partial-graph tests, even at completion. There are no rows. This deletion argument needs no hypothesis about new pair traces after deleting sites.
+
+Minimum-degree deletion now gives $Q\le42$. If $Q\ge40$, remove a minimum-degree vertex of a maximizing thirteen-set. Its degree $d$ lies between $Q-36$ and six. The remaining twelve-set has minimum degree at least three. The counts of cores after the local tests with $34,35,36$ edges are $625,17,2$. Try all restorations with $40-e\le d\le6$, requiring minimum degree at least $d$ after restoration and testing prefix linking. Exactly three rows survive, all with $e=35$ and $d=5$. Thus $Q=40$.
+
+Every further row touches at most six core vertices by exchange. Try the masks of sizes three through six with the single-swap degree conditions and the same prefix tests. The first core permits none. For the other two the respective lists are $(1104,1216)$ and $(2088,2336)$, all of size three. To add at least twelve edges all three exterior vertices must have three contacts and form a triangle. Both masks in each list share two positions, giving a triangle in the common neighborhood of those positions. This is impossible.
+
+For $Q=39$ a maximizing thirteen-set has minimum degree at least three. For $Q=38$ the same follows from $E\le35$, since $52\le E+4(Q-E)+6$. In both cases use the thirteen-set rule with the two tie keys, three rows of size at most six, and prefix linking. The following counts split off $h=52$. In the other search carry the residual demand $53-e$ and accept a nonpositive remainder at depth three. A negative remainder permits further additions. This searches all totals at least 53 in a single pass.
+\[
+\begin{array}{c|r|rr|rr}
+ & &\multicolumn{2}{c|}{h=52}&\multicolumn{2}{c}{h\ge53}\\
+ Q&\text{cores}&\text{labels}&\text{classes}&\text{labels}&\text{classes}\\ \hline
+ 39&574&32&11&0&0\\
+ 38&30\,065&229&145&1&1
+\end{array}
+\]
+For $h=52$ the joint test excludes all but class 113 of the $Q=38$ row. On the five-set $34947$ the two alternatives $32897,34818$ empty the five-sets $33200,43328$, respectively. The one class for $h\ge53$ has $h=53$ and adjacency masks
+\[
+\begin{split}
+ &(5242,6553,7352,10791,9031,16845,35505,34406,\\
+ &\quad 36402,17880,17285,8526,57351,55320,46624,29120).
+\end{split}
+\]
+It passes linking. The joint test leaves a target without a cell, giving $Q\le37$.
+
+\sources{The \recent{c5-h52-q40}{three rows}, \recent{c5-h52-q39}{39-edge} and \recent{c5-h52-q38}{38-edge} calculations. The uniform 37-edge test and the extra search with a lower demand are in \texttt{verify\_pair\_ceilings.py} in Appendix~\ref{ch:check}.}
+
+\lead{Totals above 52}
+
+The sum of the sixteen counts obtained by deleting one vertex is $14h$. By Lemma~\ref{lem:omission-graph} we have $h\le54$, and $h\le53$ if $Q\le36$.
+
+\lead{The incidence calculation for $Q\le36$}
+Assume $h=53$. Every vertex has degree at least six, since $e_{15}\le47$. Every three vertices touch at least seventeen edges. Write $L$ for the degree-six vertices, $l=|L|$. The excess over seven on the other vertices is $l-6$, so $l\ge6$. The graph on $L$ is a matching and isolates. A matched pair has five neighbors apiece in the $16-l$ other vertices, called columns. They share at least $l-6$ columns, all of degree at least eight by the three-site condition. Hence for every matched pair the two sets cover all columns and overlap in exactly the same $l-6$ columns of degree eight. All other columns have degree seven.
+
+If $l\ge10$, some pair is matched, since otherwise two six-element neighborhoods coincide. As at least four columns then have degree eight, the common-neighbor bound for two such columns permits at most two matched pairs. Two unmatched rows again have identical neighborhoods. Thus $6\le l\le9$.
+
+For each $l$ and each matching size try the column subsets just described and all size-six subsets for isolated rows. To remove relabelings put matched rows first with consecutive partners. Within equal column prefixes, sort ones first. Compare with every permissible new row order, following ties in the sequence of block counts and respecting partners. This keeps a greatest representative by the same refinement argument as in \hyperref[sec:core-rule]{the enumeration rule}. In the absence of a matching distribute $l-6$ units of degree excess among the columns in every way. Subtract the row incidences from column degrees. Complete each residual degree list by choosing a column, enumerating every subset of the other unfilled columns of the required size, and decreasing the remaining demands. Use persistent tests on partial graphs and the five-set test on completion. The eighteen strata give $2441$ labels, $964$ classes, $93$ after closure and zero after linking. Thus $Q=37$ for either remaining total.
+
+\lead{Fourteen, twelve and thirteen vertices}
+For $Q=37$ deletion gives $e_{14}\le43$ and $E\ge32$. An extremal fourteen-set with 43 edges has minimum degree six, hence list $(8,6^{13})$ or $(7,7,6^{12})$, where powers indicate repetition. These yield $1190$ cores. The two exterior rows have at most five contacts each by $e_{15}\le48$. Try both mutual adjacencies and both row sizes with sum plus adjacency equal to $h-43$. The recorded $h=53$ enumeration also allows six contacts, a harmless enlargement. For $h=54$ only two five-contact rows and a mutual edge work. Neither total survives linking, as shown in the table below.
+
+We now have $e_{14}\le42$ and $h\le E+4(37-E)+6$, so $E$ is 32 or 33. For $E=33$ four exterior rows have size at most four and must add at least twenty edges. At least two have size four. The core has minimum degree at least three by exchange, and all size-four rows touch all degree-three vertices. If two degree-three vertices exist, four such rows would give at least four edges in their common neighborhood. Three such rows would induce at least two edges there, also impossible. With exactly two, both other rows have size three and the four exterior vertices form a clique. Neither degree-three vertex can touch a third exterior vertex, since a five-set cannot have nine edges. Both would then have full degree five, violating $h-e_{14}\ge11$. We may therefore use a superset of the required cores by allowing at most two vertices of degree three. Try every four-row extension with the two tie keys on twelve-sets and the thirteen-site ceiling.
+
+For $E=32$ use a maximizing thirteen-set, with minimum degree five. The three exterior rows each have size at most five, and must add sixteen or seventeen edges. The first size is five, the second at least four. A second size of four requires all exterior edges. The last size is determined by the first two and the exterior adjacencies and is at least three. A five-contact row must meet every edge between degree-five core vertices. Otherwise exchanging one endpoint leaves a maximizing thirteen-set of minimum degree at most four. Use both tie keys on thirteen-sets. At completion require minimum degree at least five, at most one degree-five vertex and no edge from degree five to degree six, all consequences of $e_{14}\le42$ and $e_{15}\le48$.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+$h$ & Case & Cores & Labels & Classes & Closure & Linking\\
+\midrule
+53 & $e_{14}=43$ & $1190$ & $40\,198$ & $32\,618$ & $6212$ & 0\\
+54 & $e_{14}=43$ & $1190$ & $682$ & $483$ & $222$ & 0\\
+53 & $E=33$ & $21\,497$ & $827\,083$ & $682\,558$ & $68\,183$ & 1\\
+54 & $E=33$ & $21\,497$ & $462$ & $327$ & $139$ & 0\\
+53 & $E=32$ & $477\,796$ & $305\,158$ & $292\,879$ & $23\,801$ & 0\\
+54 & $E=32$ & $477\,796$ & $52$ & $45$ & $16$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{One final cell search}
+The remaining graph with $h=53$ permits a combinatorial cover of the cell targets. We need the same cells to obey the linking equations. Distinct full cells intersect in a common face, so their common vertices are empty, a vertex, a common edge or a facet in both lists. Branch on a target with the fewest covering cells, try each covering cell, and delete incompatible cells. Force the consecutive triples common to all choices for any remaining target. Each selected cell is itself an exact trace by increasing the empty sphere radius slightly.
+
+For each certified trace $U$ of size at least three, apply \eqref{eq:pair-link} to each triangle through a fixed vertex of $U$, using the edges of all certified traces disjoint from the \emph{whole} of $U$. This is necessary by the convex separation argument. Give potentials separate indices for each $U$ and triangle, and keep the crossing variables common to the entire system. The 86 candidate cells give an exclusion in 19 search nodes with three linking rejections. Thus $h\le52$, proving the pair bound in Theorem~\ref{thm:pairs68}.
+
+\sources{The \recent{c5-h53-floor37}{incidence enumeration}, \recent{c5-h53-regular14}{fourteen-site}, \recent{c5-h53-mid33}{twelve-site} and \recent{c5-h53-mid32}{thirteen-site} cores, and \recent{c5-h54-joint-unsplit-cell-link}{simultaneous cell test}. The three $h=54$ rows use the same generators with modified totals in \texttt{verify\_pair\_ceilings.py}.}
+
+\lead{The case of equality}\label{sec:pair-equality}
+
+Let $h=52$. Proposition~\ref{prop:regular-core} gives $Q\ge36$. For $Q=37$ the fourteen-site test above now uses row sizes and mutual-edge bit $(5,4,0),(5,3,1),(4,4,1)$. Require every triple to touch at least fifteen edges. Of $959\,367$ labels, $831\,470$ classes leave $59\,935$ after closure and ten after linking. Joint propagation rejects seven by capacity, two by missing cells and one by an empty five-set.
+
+We have $32\le E\le34$ for this value of $Q$. At $E=34$ the four exterior vertices must form a clique with three contacts each. A core vertex of degree at most two would leave eleven vertices with $t\ge32$ edges. The five exterior vertices of this smaller core permit at most eight edges among themselves by the common-neighbor rule, giving $52\le t+5(34-t)+8\le50$. Thus we may use the same 625 twelve-cores with minimum degree at least three. Enumerate the rows with tie keys on twelve-sets, using prefix linking. Of 34 labels in 20 classes, joint propagation leaves classes 16, 17, 18. For each use the two-choice five-set rule and repeat propagation on both children. Every leaf contradicts a necessary test. The complete branch words and masks are in the \recent{c5-h52-binary-split}{split record}.
+
+For $Q=36$, Proposition~\ref{prop:regular-core} gives $31\le E\le32$. At $E=31$ repeat the thirteen-set enumeration for $h=53$, $Q=37$, $E=32$ with each of these counts decreased by one. The core still has minimum degree five and the three rows again add sixteen edges with at most five contacts apiece. Check the twelve-site ceiling also on extensions to fifteen and sixteen vertices. The $4\,550\,180$ cores yield $1\,224\,525$ labels and $1\,187\,489$ classes. There are $56\,342$ after closure and ten after linking. Joint propagation rejects seven by the cell test, one by an empty five-set and one by capacity. On class 5, the two choices $642,704$ on five-set $707$ both violate capacity. This leaves $E=32$.
+
+\lead{The eleven-site maximum}
+The same five-exterior argument gives $52\le e_{11}+5(E-e_{11})+8$. For $E=33$ this gives $e_{11}\le30$. A six-set spans at most eleven edges. This follows by testing its $2^{15}$ edge masks under the common-neighborhood rule, or by using Turán's theorem if there is no four-clique and checking the two exterior vertices otherwise. Indeed the twelve-edge equality graph $K_{2,2,2}$ fails the matching test. Therefore $52\le e_{10}+6(30-e_{10})+11$ gives $e_{10}\le27$. A thirty-edge eleven-set has minimum degree at least three. Its five exterior rows have three contacts each and seven exterior edges, or sizes $3,3,3,3,2$ and eight exterior edges. In the first case the three deleted edges of the five-clique form a triangle, a three-edge star, a path or a two-edge path plus a disjoint edge. In the other case disjoint deletions give a wheel violating the matching test on opposite rim vertices. The remaining shape is a four-clique with a fifth vertex joined to two of its vertices, and the exceptional row has exterior degree two, three or four.
+
+Try these seven profiles on the 35 eleven-cores. Use the first tie key at size eleven, test single rows and pairs with both mutual adjacencies in advance and check all new induced subsets of sizes eleven to fifteen against the ceilings as each later row is added. Of $1\,847\,069$ labels in $335\,655$ classes, $7722$ pass closure and none pass linking.
+
+At $E=32$ the same bound gives $e_{11}\le29$. Equality forces all five rows to have size three and eight exterior edges. Only the four-clique with one extra vertex of degree two survives as above. A core vertex of degree at most two would have to meet every row, since swapping in a nonneighbor would improve the core. Its common neighborhood with a universal exterior vertex would then contain adjacent edges sharing a vertex. Thus the core minimum degree is at least three. Generate the 940 ordered cores and use the same checks as above. For $Q=36$ use the ceilings $29,32,36,41,47$. These give $111\,549$ labels, $78\,702$ classes, five closure survivors and zero after linking. The same bound holds in case II. To check it, relax the ceilings simultaneously to $29,32,37,42,48$ and change the final degree test. At a vertex of degree four all other vertices must retain degree at least six when it is deleted, because two vertices touch at least ten edges. No degree-five exception rule from case I is used. The new counts from the same 940 cores are $309\,297$ labels, $222\,395$ classes, twelve closure survivors and zero after linking. The program is \texttt{verify\_pair\_extension.py}. Finally $52\le e_{10}+6(e_{11}-e_{10})+11$ gives $e_{10}\le25$ in case II and $e_{10}\le26$ in case III.
+
+\sources{The \recent{c5-h52-q37-max43}{fourteen-site endpoint}, \recent{c5-h52-q37-e34}{34-edge twelve-sets}, \recent{c5-h52-q36-e31-complete}{31-edge twelve-sets} and the two eleven-site enumerations at \recent{c5-h52-q37-e33-min3}{30 edges} and \recent{c5-h52-q36-e32-min3}{29 edges}.}
+
+\input{chapters/07-equality}
+
+\lead{A sharper estimate in case I}
+
+We now have $Q=36$, $E=32$, $e_{11}\le28$. The six-set bound implies $52\le e_{10}+6(28-e_{10})+11$, giving $e_{10}\le25$. To exclude equality, choose a 25-edge ten-set maximizing the first tie key. Exterior contact counts range from one to three since their sum is at least sixteen. Some row has three contacts, so exchange gives core minimum degree at least two. Generate all six-site graphs with nine to eleven edges and all contact vectors giving total increment 27. Require full exterior degrees at least five and each exterior pair to touch at least eleven edges. Quotient by the $720$ permutations by maximizing the sequence of contact counts and adjacency masks. There are ten profiles.
+
+On each of the 125 cores enumerate the contact masks. For every core vertex, one may precompute the admissible patterns of its six exterior incidences, checking the local conditions on that vertex with the exterior and the completed degree and pair bounds. Reject a prefix only if no such pattern extends it. Use induced tests on completed prefixes and persistent tests on partial graphs. Enforce induced ceilings at sizes ten through fifteen, the maximizing core key and the degree conditions.
+
+The sixteen cores of minimum degree two or three yield $8062$ labels, $491$ classes, two closure survivors and none after linking. For the other 109 cores apply the additional condition that any $i$ exterior vertices, with their contacts, add at most $3,7,11,16,22,27$ edges for $i=1,\ldots,6$. This leaves five profiles. The two with eleven exterior edges give 38 labels in 22 classes, all rejected by linking. The other three are $K_{3,3}$ with all three-contact rows, $K_{3,3}$ plus an edge with a two-contact row at one of its ends, or a five-cycle with a hub having two contacts. The unmentioned rows have three contacts. These give $1777,6445,24\,787$ labels respectively. Of $15\,678$ classes seven survive linking. Three have a missing cell target, three an empty five-set and one a capacity contradiction. This proves $e_{10}\le24$.
+
+Two useful further checks give $e_9\le21$ and $e_8\le18$. Seven sites span at most fifteen edges by averaging the six-site counts. Thus $52\le e_9+7(24-e_9)+15$. The bound on nine sites gives $52\le2e_8+8(21-e_8)$, so $e_8\le19$. At equality the opposite eight-set has $s$ edges for $17\le s\le19$. Use minimum degree two on both halves, justified by the seven-set bound. For $17,18,19$ edges there are $39,9,2$ cores. Match each 19-edge core against all three lists. The row sizes into the first half lie in $\{0,1,2\}$ and sum to $33-s$. Use the same degree, induced-subset and symmetry tests. The 52 resulting cases yield $8038$ labels, $7852$ classes, three closure survivors and one after linking. Among 306 candidate cells a required target has no cover.
+
+\sources{The \recent{c5-h52-q36-e32-low}{low minimum degrees}, \recent{c5-h52-q36-e32-ten-classification}{profile reduction}, \recent{c5-h52-q36-e32-tencap24}{ten-set bound} and \recent{c5-h52-q36-e32-eight}{eight-set bound}.}
+
+\lead{Two directions of incidence}\label{sec:low-growth}
+Call a vertex of internal degree four low. In case I the minimum degree of a 32-edge twelve-set or a 28-edge eleven-set is at least four. The lows of such a twelve-set are independent since deleting two adjacent lows would leave 25 edges. Generate all eleven-cores of degree sum 56 and minimum degree four, before imposing the conditions on the exterior. The counts for $0,1,\ldots,6$ lows are
+\[
+                183,\quad 2128,\quad 6111,\quad 5417,\quad
+                1738,\quad 299,\quad 20.
+\]
+No larger count occurs. Directly testing subsets of the lows gives maximum independence number five.
+
+For a 32-edge twelve-set $S$ with at least one low, delete a low $x$ to get an eleven-core $R$ with low set $D$. Conversely try all four-contact masks on each $R$ to restore $x$. The new low set has size
+\[
+                         l=1+|D|-|D\cap N_H(x)|.
+\]
+In particular $l\le6$. For $l=6,5,4$ the respective numbers of masks attaining the count with the required independence are $1350$, $36\,035$, $422\,030$. Local checks, closure and isomorphism leave $20,248,4812$ classes.
+
+To extend $S$, the four exterior rows add twenty edges with at most four contacts apiece. A clique has contact multiset $(2,4,4,4)$ or $(3,3,4,4)$. A clique minus one edge has contacts $(3,4,4,4)$ with the three at either type of vertex. A four-cycle or a triangle with a pendant edge has four contacts at every vertex. Try these six patterns by the row rule, including checks of the eleven- through fifteen-site ceilings whenever used and the degree budgets given below. Precomputing compatibility on each induced pair of rows, or delaying some induced checks, does not discard a valid extension. The four-site extension uses the twelve-site key on ties when $S$ is chosen to maximize that key. In that use it maximizes $l$ first. The 268 classes with $l\ge5$ give eight labels in three classes and the 4812 with $l=4$ give $11\,369$ labels in 5554 classes. All fail linking. Hence $l\le3$.
+
+Now start from \emph{any} eleven-core $R$ with $|D|\ge5$. Some exterior row has four contacts, since otherwise at most $15+8$ edges would be added. With $|D|=6$ we test $l=3,4$ and obtain $9,67$ twelve-classes. With $|D|=5$ we need only $l=2,3$, giving $190,1201$ classes. Here we must drop the maximizing key on $S$. The computation uses the fixed ceiling $5\cdot13^7-1$, accepting any twelve-set of minimum degree four with at most four lows. There are no full labels in the former calculation and 47 in 14 classes in the latter, all failing linking. Thus every eleven-core has at most four lows.
+
+The remaining low counts use the five-row procedure below. To exclude four lows, try the four nonempty lists, whose entries strictly above five are given in the first column. The other entries are fives and four fours. In an eleven-core with four lows, a four-contact extension must meet at least two of them, by $l\le3$.
+\[
+\begin{array}{c|rrrr}
+  \text{entries above five}&\text{cores}&\text{labels}&\text{classes}&
+     \text{after linking}\\ \hline
+ (8,6,6)&15&0&0&0\\
+ (7,7,6)&202&1953&1534&0\\
+ (7,6,6,6)&908&11&3&3\\
+ (6,6,6,6,6)&613&4&2&2
+\end{array}
+\]
+The table uses the recorded order of tests. The last two rows use prefix cycle equations. In each of these rows one class has an empty five-set and the remaining classes have an uncovered cell target. This gives at most three lows. The following calculation reduces the eleven-site bound to one and hence the twelve-site bound to two.
+
+\sources{The \recent{c5-h52-q36-e32-degree4-at-most4}{growth calculation}, \recent{c5-h52-q36-e32-degree4-at-most3}{four-low bound}, \recent{c5-h52-q36-e32-eleven-degree4-at-most5}{six-low} and \recent{c5-h52-q36-e32-five-low-reverse}{five-low} reverse calculations. The four lists are recorded in \recent{c5-h52-q36-e32-d4top}{I}, \recent{c5-h52-q36-e32-d4second}{II}, \recent{c5-h52-q36-e32-d4third-complete}{III} and \recent{c5-h52-q36-e32-d4fourth-complete}{IV}.}
+\else
+\begin{proof}[Computer-assisted proof]
+Every five-set has an exact triple. Its eleven-site complement misses a ball that can be perturbed and shrunk to three sites. Each such triple is connected in $G$. To find a neighbor of any one of its sites, first delete another and move the center to tie the two remaining sites while preserving their strict advantage over the outsiders. Move slightly toward the distinguished site and reinsert the deleted one, breaking any remaining tie. A vertex with eleven nonneighbors would now contradict $H_{11}=7$ on those nonneighbors. A triple with two common $H$-neighbors is mandatory by applying connectivity on those five sites. Thus a common $H$-neighborhood of two vertices has size at most five by $H_6=3$, and its missing edges form a matching.
+
+For $ab\in H$, on the perpendicular bisector use the affine inequalities $\|u-w\|^2>\|u-a\|^2$ over all other sites $w$. The system is infeasible. Every completion $x$ giving an exact triple $abx$ belongs to every infeasible subsystem, by deleting $x$ and tying $a,b$. Planar Helly gives at most three completions. Two completions which are themselves a missing pair force crossing diagonals of a cyclic quadrilateral with an empty sphere, precluding a third completion. Close the candidate triples under these rules and the requirement of a triple in each five-set.
+
+Two further tests couple all mandatory choices. For a mandatory triangle every cycle formed by edges of exact traces disjoint from it has zero linking parity with its boundary. In a reference drawing change the crossing parity of each unordered pair of disjoint edges by one shared bit. For each triangle the required edge parities on the remaining graph must sum to zero on cycles, a linear system over $\F_2$ obtained with one potential per vertex. Separately, every full lower cell of the paraboloid lift meeting the open segment $ab$ must contain all completions of $ab$. Indeed the bisector witness after each deletion supports the lifted endpoints below all other remaining vertices. A cell avoiding the deleted site would have to interpolate only the endpoints at the intersection. The triple witness would then expose a two-point cap on that cell, contradicting $ab\in H$. Enumerate polytope graphs of the possible cells, keeping nonsimplicial faces intact.
+
+Generate ordered cores by nonincreasing degrees and split equal blocks into neighbors and nonneighbors after each pivot. Retain the greatest admissible word of successive block counts, which keeps a representative of every orbit. Restore exterior vertices by their subsets of contacts and mutual edges. Only permanent obstructions may be used before a prefix is induced. For $h\ge52$ the tests first give $e_{12}\le36$ and $e_{13}\le37$. Deletion gives $e_{15}\le48$, or $47$ if $e_{13}\le36$. Since the sixteen deletion counts sum to $14h$, one has $h\le54$. With $e_{13}\le36$ the $h=53$ case gives $964$ classes, $93$ after closure and zero after linking. With $e_{13}=37$ the remaining cases are
+\[
+\begin{array}{c|r|rr|rr}
+ &\text{cores}&\multicolumn{2}{c|}{h=53}&\multicolumn{2}{c}{h=54}\\
+ & &\text{classes}&\text{linked}&\text{classes}&\text{linked}\\\hline
+ e_{14}=43&1190&32618&0&483&0\\
+ e_{14}\le42,\ e_{12}=33&21497&682558&1&327&0\\
+ e_{14}\le42,\ e_{12}=32&477796&292879&0&45&0
+\end{array}
+\]
+For the sole survivor, branching on compatible cells and requiring the same crossing bits for their exact traces gives a contradiction in 19 nodes on 86 candidate cells. This proves $h\le52$.
+
+At $h=52$ the degree-six incidence test gives $e_{13}\ge36$. Repeating the extension with the new total eliminates $e_{14}=43$, the alternatives $(e_{13},e_{12})=(37,34),(36,31)$ and the larger eleven-site counts. In particular the $29$-edge test for row II uses the relaxed ceilings $(29,32,37,42,48)$, giving $940$ cores, $222\,395$ classes and twelve after closure, all rejected by parity. The smaller induced counts use the same extension procedure. In row I, restoring one degree-four vertex changes the low count $l$ to $1+l-|N_H(x)\cap L|$ for the old low set $L$. Applying this in both directions and extending by the five exterior rows first bounds the number of lows by three. Maximize the counts of internal degrees $4,5,\ldots$ lexicographically among $28$-edge eleven-sets. The $5\,417$ possible cores with three lows are excluded by the same tests. With two lows there are $6\,111$ cores, giving $106$ labelled graphs in $62$ classes. In order, the cell, empty five-set, parity and capacity tests eliminate $36,17,1,8$ classes. Thus at most one low remains. Two adjacent lows in a $32$-edge twelve-set would leave $25$ edges on ten sites, contradicting $e_{10}\le24$. Deleting any low therefore preserves all other lows in a $28$-edge eleven-set, giving the second bound.
+\end{proof}
+\sources{The \derivation{07-seven}{order-type certificate}, \derivation{07-pair-cores}{pair and cell reductions}, \derivation{07-ceiling}{enumeration and totals} and \derivation{07-equality}{equality tests} contain the exact constraints and the remaining finite counts. Appendix~\ref{ch:check} describes the replay. The table gives necessary conditions. Whether $H_{16}=11$ or $12$ remains open.}
+\fi

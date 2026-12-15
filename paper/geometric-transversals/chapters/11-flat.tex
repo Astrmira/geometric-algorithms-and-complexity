@@ -1,0 +1,70 @@
+\ifproofdetails
+\phantomsection\lead{The upper bound at a flat contact}\label{sec:flat-contact}
+Consider the indefinite case of Theorem~\ref{thm:constant-image} with contacts present and all flat. Put $\sigma=\gamma^{1/3}$ and suppose $\delta=O(\sigma^4)$. The preceding projections handle regions away from contacts. Near one, after fixed nonzero factors and the chart multiplier, the equations are
+\[
+                h a(t,y,h,L)+e y L,\qquad h(y+u h),
+                 \qquad L=t^2+y^2+h^2,\quad a(0)e\ne0 ,
+\]
+with $a$ affine. Move $h$ by $O(\sigma^4)$ to set the first equation to zero. Then $|h|\asymp |y|L$, $|y+uh|\asymp|y|$, and for a fixed $M$,
+\[
+                 y^2L\le M^2\sigma^4,\quad |y|\le\sqrt M\,\sigma,\quad
+                           |ty|\le M\sigma^2 .
+\]
+When $|t|\le K\sigma$ use the slab $h=O_K(\sigma^3)$. Reflect and take $K\sigma\le t\le t_0$ with $K$ sufficiently large and $t_0$ small. Put
+\[
+    B(t)=M\sigma^2/t,\qquad a_0(t)=a(t,0,0,t^2),\qquad r(t)=-et^2/a_0(t).
+\]
+We have $L=t^2+y^2+O(\sigma^4)$ and $h=r(t)y+O(|y|^3+y^2t^2)=r(t)y+O(\sigma^3)$. The common-error rule, now applied to the bounded chart features and adjusting the constant term on each group, gives scores with bounded coefficients
+\begin{equation}\label{eq:horn-score}
+ P(t,y)=q(t)+(A+D r(t))y+C y^2,\qquad q=q_0+q_1t+C t^2,
+                 \quad |y|\le B(t),\quad |P|\ge c\sigma^3 .
+\end{equation}
+For $|C|\le\sigma$ drop $Cy^2$, smaller than the margin for large $K$, and apply Lemma~\ref{lem:quadratic-scroll} to $(t,y/a_0(t))$ with denominator span $a_0,t^2$. Assume $|C|>\sigma$ below. It is essential that the coefficient $C$ also occurs in $q$.
+
+\lead{A marking rule for monotone slices}
+Suppose first that all tests on a common interval have positive vertical derivative on the strip, reflecting $y$ for the other sign. On any interval where score $i$ has root $y=f_i(t)$ in the strip, restrict
+\[
+                         1,\quad t,\quad t^2+y^2,\quad y,\quad r(t)y
+\]
+to that graph. The dimension is at most four by the equation. Split into boundedly many intervals where each nonzero combination as a function has at most three zeros. Indeed take an independent ordered basis. Each initial Wronskian is nonzero as a function since independent analytic germs can be triangularized to distinct leading orders with nonzero Vandermonde factor. Split at their zeros, bounded in number by fixed-format semialgebraic finiteness, using implicit differentiation. Divide by the first basis function, differentiate and use Rolle inductively. Each new initial Wronskian of size $m$ is the old one of size $m+1$ divided by the first function to power $m+1$, by the determinant product rule. Include split points as singletons. The remaining intervals of full or empty membership also number $O(1)$.
+
+In each reweighted layer mark a most populated hit interval of this subdivision for each trace. Five marked private alternations $i,j,i,j,i$ are impossible. A full-hit marked interval would contain an opposite private row. In the remaining case the $i$ root extends over the span and $P_j(t,f_i(t))$ has signs $+,-,+,-,+$, forcing four zeros. Ties cannot supply consecutive opposite private rows by nesting.
+
+Here the argument of Sections~\ref{sec:guards}--\ref{sec:ends} works for any fixed retained fraction $\theta\le1/8$, taking a dyadic value below the guaranteed fraction. Use trimming length $\theta k/8$, half that for the extension length and a full-overlap cutoff below $\theta k/16$, replicating to clear denominators. The end repair uses only the factor two between the first two lengths and the bound on full overlap. Trimmed marks have size at least $\theta k/2$. With one group, take $A$ large enough that $n\le\theta A n/4$ in the repeated-mark argument, and the high-degree cutoff large in terms of $\theta$. This leaves a constant fraction of bounded-degree rows with a repeated mark. The same pair count and repairs give $O(R(1+\alpha(R)))$. All full traces, including prefix cuts below, have bounded VC dimension.
+
+\lead{One dyadic cell}
+Fix $s\le t<2s$ in the strip. We claim cost $O(r_0(1+\alpha(r_0)))$ at any local reciprocal threshold $r_0\ge2$. If $|C|B(s)^2<c\sigma^3/2$, drop $Cy^2$ as before. Otherwise $|C|\sigma\gtrsim s^2$. If $|A|>C_1|C|\sigma$ with $C_1$ large, $A$ dominates $Dr(t)+2Cy$ and the marking rule applies. In the remaining case all terms involving $y$ are $O(|C|\sigma^2)$. Outside $|q(t)|\le C_2|C|\sigma^2$ membership is constant on boundedly many runs. In that sublevel set $t$ is within $\sqrt{C_2}\sigma$ of the real part of some root by factorization. This uses only boundedly many cells of a fixed mesh of spacing $\sigma$ per test. In such a mesh cell replace $r(t)y$ by $r(v)y$ for a common parameter $v$ there. The common error is $O(s\sigma B(s))=O(\sigma^3)$ since $r'=O(s)$. Only the three nonconstant features $t,t^2+y^2,y$ remain. Use halfspace nets on the mesh cells and strides for the runs, with a bounded reduction of the absolute threshold. Their costs sum as claimed by disjointness.
+
+\lead{A prefix with a terminal band free of roots}
+For each test let $T$ satisfy
+\begin{equation}\label{eq:horn-balance}
+      \max(|q_0|,|q_1|T,|C|T^2)=|A| B(T),
+\end{equation}
+using zero for $A=0$. Otherwise the two sides are nondecreasing and strictly decreasing respectively with a unique intersection. Call a slice partial if it has a root anywhere on the closed strip. At $t\ge L_0T$, $t\ge K\sigma$, the size of the terms involving $y$ relative to $\max(|q_0|,|q_1|t,|C|t^2)$ is at most
+\[
+                         1/L_0+O(\sigma/t+\sigma^4/t^4)
+\]
+by \eqref{eq:horn-balance} and $|C|>\sigma$. For large $L_0,K$, a partial slice therefore requires two comparable nonzero monomial sizes of $q$, possible in only $O(1)$ dyadic cells per test. If $T\le K\sigma$ this also bounds the count over the whole strip, including the bounded initial ratio.
+
+For $T>K\sigma$ choose a cutoff $LT\le S\le\Lambda T$ with no partial slice in $[S/2,S]$, for a large fixed $L\ge2L_0$ and then fixed $\Lambda$. Test consecutive doubling bands using the preceding count and allowing for shared endpoints. This stays in the analytic domain for sufficiently small $\sigma$ since $|C|T^3\le M|A|\sigma^2$ gives $T=O(\sigma^{1/3})$. Use as main trace the actual hits restricted to $t\le S$, empty thereafter. Beyond this prefix, or with no prefix, each test uses only constantly many partially occupied dyadic cells and boundedly many all-hit runs by semialgebraicity.
+
+The vertical derivative has the sign of $A$ throughout the prefix. Indeed $|D r(t)|/|A|=O(\Lambda^2\sigma/T)$ and $|C| B(K\sigma)/|A|=O(K^{-4})$ by \eqref{eq:horn-balance}. Choose $K$ large after $L,\Lambda$. Use the marking rule by sign of $A$. In a putative alternation $i,j,i,j,i$ the first four rows lie in both prefixes. If the last also does we already have a contradiction. Otherwise set $s=S_j$. The fourth row is at $t<s/2$ because the $j$ mark must be in a partial interval, and the last row has $t>s$. Thus the $i$ root is in the strip throughout $[s/2,s]$ and $s\le S_i$.
+
+Set $x=t/s,z=y/B(s)$ and divide by $A_k B(s)$ for $k=i,j$, giving
+\[
+      Q_k(x)+(1+u_k(x))z+v_k z^2,\quad
+      Q_k=q_k(sx)/(A_kB(s)),\quad
+      u_k=D_k r(sx)/A_k,\quad v_k=C_k B(s)/A_k .
+\]
+The coefficient max-norm of $Q_k$ is at most $\Lambda^3$ and that of $Q_j$ at least $L$ by \eqref{eq:horn-balance}. Uniformly on $[0,1]$ the $C^2$ norms of $u_k$ are $O(\Lambda^2/K)$ and $|v_k|=O(K^{-4})$. On $[1/2,1]$ the $i$ root has $|z|\le2$, so $|Q_i|\le4$ there. Interpolation at $1/2,3/4,1$ bounds its coefficient norm absolutely. Take $L$ larger than twice that bound.
+
+For fixed $\Lambda$ as $K$ increases the branches
+\[
+             -2Q_k/(1+u_k+\sqrt{(1+u_k)^2-4v_k Q_k})
+\]
+are uniformly close in $C^2[0,1]$ to $-Q_k$. Every in-strip root on the original prefix belongs to this branch by positive derivative after division. The branch difference cannot have three distinct zeros for arbitrarily large $K$, since a subsequence would converge in $C^2$ to a nonzero polynomial of degree at most two with three zeros counting multiplicity, by Rolle even for coalescing zeros. Yet the first four rows give three crossings by the alternating signs of $P_j(t,f_i(t))$. This proves marked exclusion for the different prefixes.
+
+Finally a heavy trace has a main trace, a run or one dyadic cell of size at least $k'=N/(C_3R)$ in hits for fixed $C_3$. Use the main nets, strides and local nets in every cell of population $n_s\ge k'$ at reciprocal threshold $\max(2,n_s/k')$. The sum is $O(R(1+\alpha(R)))$ since $\sum n_s\le N$. This proves the missing upper bound in Theorem~\ref{thm:constant-image}. Together with Theorems~\ref{thm:rotating} and~\ref{thm:fixed-kernel} and Proposition~\ref{prop:shared-factor}, the cases exhaust the two line choices along an everywhere rank-one common circle. General pencils without this hypothesis retain Theorems~\ref{thm:fixed-three} and~\ref{thm:uniform-pencils}.
+
+\sources{The \recentfile{c2-two-noisy-forms/flat-contact.md}{flat-contact proof} supplies the displaced cubic and the terminal band argument.}
+\fi

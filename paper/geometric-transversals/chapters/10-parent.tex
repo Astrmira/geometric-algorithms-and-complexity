@@ -1,0 +1,145 @@
+\ifproofdetails
+\lead{Prescribing a band of sharp scales}\label{sec:parent-spectrum}
+\else
+\lead{Matching both bounds on the same three-dimensional sample}
+In the next statements the lower bound uses specified unit balls. The upper bound counts every ball on the same sample. This distinction determines whether the cost actually falls away from the selected thresholds.
+\fi
+\begin{theorem}\label{thm:parent-spectrum}
+Fix $0<a<b<1$, $0<\gamma\le1$ and $0<\eta<1$. There are a compactly supported atomless probability law in $\R^3$, a bounded injective rational sequence in its support and a countable library of rational open unit balls containing $B(0,1-\eta)$ with the following property. For each large $N$, writing $L=\log_2 N$, there is a band of $\Theta(L^\gamma)$ consecutive dyadic scales in $[N^a,N^b]$. For every integer $k$ between its endpoints,
+\begin{equation}\label{eq:parent-band}
+          \frac{k}{N}\tau_k=\Theta\big(L^{1-\gamma}\log L\big).
+\end{equation}
+Throughout $[N^a,N^b]$ the left side is $O(L^{1-\gamma}\log L)$, dropping to $O(\log L)$ outside a bounded number of intervals of logarithmic width $O(L^\gamma)$. Its sum over dyadic thresholds in the band is $\Theta(L\log L)$.
+
+This holds simultaneously for every length-$N$ progression of the sequence with positive odd stride, and almost surely eventually for iid prefixes from the law. The lower bound uses only the library, the upper bound allows every ball. Every sampled site belongs to a library witness of size between $k$ and $8k$ at each such threshold.
+\end{theorem}
+\ifproofdetails
+The proof distributes different scales among different parents. The participation of a site at a given scale need not make it essential to the lower bound at that scale. The product of the band width and the normalized cost in \eqref{eq:parent-band} has order $L\log L$. No upper bound of this order for arbitrary three-dimensional data is assumed.
+
+\lead{A finite exchange table with a prescribed number of labels}
+Let $v$ be large, $s=\ceil{6\log_2 v}$, $H=2^s$, $q=\floor{v/(8s)}$, $d=s(8q-1)$ and $m=2^d$. Use the $q$ rounds of Theorem~\ref{thm:polylog}, with $n=H^{8q}$. We need exactly $m=n/H$ retained labels and for each $1\le l\le v^4$ a hitting cost
+\begin{equation}\label{eq:local-prescribed}
+                          \Omega(m\min(1,v/l)).
+\end{equation}
+Retain independently with probability $(1+v^{-7})/H$. The light-box argument of that theorem uses only the entrance bounds $[1/(2H),2/H]$ and the bound $2n/H$ on sample size. Both hold with probability tending to one by the same Chernoff estimate. Take $\kappa=1/24$. Then $q/(H^\kappa(\ln H)^2)\to\infty$ and $l/(c_1q)<H-1$ throughout this range, so the proof gives \eqref{eq:local-prescribed} before deletion with probability tending to one. The retained count lies between $m$ and $m+2m/v^7$ with probability tending to one. Delete the surplus. Adding those deleted labels to a net in the new table hits every old heavy path, so the loss is negligible even at $l=v^4$.
+
+Use the exact cylindrical template of Lemma~\ref{lem:digit-sphere}. Each label has a private tangent unit sphere centered at $(x,0,0)$, every other label being strictly farther. The sites can be put arbitrarily close to $(0,1,0)$ and all private and test centers arbitrarily close to zero, by increasing the integer base.
+
+\lead{Two sizes of protective neighborhoods}
+A parent site $P$ has a private rational center $C_P$ at unit distance, excluding all other sites of its generation strictly. The root is $(0,1,0)$ with center zero. To insert a rational patch, align the distinguished child's unit direction with $P-C_P$ and translate its private center to $C_P$. A reflection with normal equal to the difference of the two unit vectors is rational and does this, with the identity allowed. To retain a common direction of motion, when the unit directions are close to $(0,1,0)$ one can instead compose two reflections, through the normals given by the first vector and the sum of the two vectors. This map is close to the identity. The distinguished child is now at $P$ itself. All intrapatch exclusions and strict signs persist under sufficiently small further changes of positions, translating a child's private center together with it. Earlier signs and exclusion of other parents persist by finiteness.
+
+We use a second kind of patch with arbitrarily many sites
+\[
+               P(z)=(z,1+z^2,z^3)
+\]
+at small distinct nonnegative rational parameters including zero. The vector $(-2z,1,0)$ has dot product $(y-z)^2$ with $P(y)-P(z)$. Choose a rational unit direction $n_z$ sufficiently near its normalization, with $n_0=(0,1,0)$, and take $P(z)-n_z$ as the private center. Rational directions are dense by stereographic projection. The five polynomials $1,z,1+z^2,z^3,\|P(z)\|^2$ are independent and have degree at most six. No nonzero sphere or plane equation has more than six zeros, and each trace is a union of at most thirteen intervals in this order.
+
+For each patch first choose disjoint neighborhoods of the \emph{reference} points as in Corollary~\ref{cor:chart-exceptions}, with at most $B$ exceptions for a table or six for a polynomial arc. Inside these neighborhoods perturb the actual sites into general position across the entire current generation. No four sites lie in a plane and no five on a sphere. Distinguished children inherited from the preceding generation already satisfy these requirements. Add each remaining site by avoiding finitely many planes, lines and spheres. Then choose smaller disjoint closed neighborhoods of the \emph{actual} sites so that no sphere meets more than four globally, by the same compactness argument. All descendants lie inside both neighborhoods. Choose diameters tending uniformly to zero and summable bounds on center motions keeping all centers of norm below $\eta$ and every site close to $(0,1,0)$. In particular the second coordinate of the difference between any site and any center exceeds $1/2$. The nested construction realizes the compact product of child addresses injectively. Uniform independent bits give the atomless law. Reading successive blocks of bits of a nonnegative integer, low bits first, gives an eventually distinguished path, hence a rational site in the support. Distinct integers give distinct sites.
+
+\lead{The local estimate}
+Suppose $p$ bits have been read and we add $D$ bits with $p=\Theta(D)$. Write $S=p+D$ and $w=\floor{\log_2 D}$. Assign each parent a start $t\in[D/3,2D/3]$, with distinct starts at least $w$ apart. Let $f_t$ be their fractions. For each parent put $v=t+2w$, take $d$ as above and $u=v-d\in[0,9s]$. Split into $2^u$ groups by a polynomial arc, then into $2^d$ labels per group by the table, and finally $2^{D-v}$ children per label by arcs. These three levels use the same numbers of final bits in total for every parent.
+
+Put $K=2^{16}(B+7)$. For $e=2^{-p-x}$ with
+\[
+                  K\,2^{-S}\le e<K\,2^{-p},
+\]
+consider the law or empirical weights giving each final child mass between $2^{-S}/2$ and $2\cdot2^{-S}$. We claim the all-ball bound
+\begin{equation}\label{eq:parent-local}
+           e\tau_e\ \le\ C\left(\log(2D)+
+                   D\sum_{|x-t|\le100\log_2D} f_t\right),
+\end{equation}
+where $\tau_e$ here uses the mass threshold $e$. On $x\in[t,t+w]$ and integral $h=e2^S$ the library at exact law mass $e$ covers the support and requires $\Omega(f_t D/e)$ support points. Its tests have empirical mass between $e/2$ and $2e$.
+
+\lead{Exact trimming}
+In an assigned parent and each of its groups take
+$l=\ceil{h/2^{D-v}}=\ceil{2^{v-x}}$. This lies between $2^w$ and $2^{2w}+1$, so \eqref{eq:local-prescribed} costs $\Omega(2^dD/l)$. Every heavy path includes at least $h$ final children. Slide the test center along the negative second axis until exactly $h$ remain. Distances increase strictly. A small rational perturbation preserving the initial signs avoids simultaneous crossings. Indeed for a given pair the exceptional starting projections lie in the compact projection of a circle or a smaller set onto the plane transverse to motion, with empty interior. Any prescribed small slide suffices to clear the group if its patch and all subsequent perturbations are small enough. Other sites remain excluded. Stop at rational parameters in the strict gaps. Projecting a net back to labels must still hit the original paths. Summing gives $\Omega(f_t2^{p+v}D/l)=\Omega(f_tD/e)$.
+
+For participation, start from each final child's private tangency, moving in the positive second direction. That child enters first. Perturb slightly, starting just before the tangency, to avoid all ties. A small step includes the entire parent and still excludes all other parents by choosing the parent patch sufficiently small relative to its private slack. Hence every positive count through the parent size is attained while keeping this child. Protect these finitely many additional tests before passing to the next generation. For nonintegral $h$ the lower construction with $\ceil h$ works up to constants.
+
+\lead{All-ball upper bound}
+Buy one actual point per parent, costing $2^p<K/e$. A missed ball of mass at least $e$ can meet at most four parents. In at least one its mass is at least $e/4$. Work separately in each parent and write $W=2^{-p-u}$ and $m_0=2^{-p-v}$ for the nominal group and label masses.
+
+If $W< e/K$, use the reference arc at the group level in this parent. A union of at most thirteen intervals of weight at least $r$ has one interval of weight at least $r/13$. Greedily purchase whenever this accumulated mass is reached, resetting after each purchase. This costs $O(2^{-p}/r)$ with actual group weights. At $r=e/8$ repeat seven times, deleting purchased groups before each new pass and buying one actual site per purchase. There are at most six exceptional groups for any given ball, each of mass at most $2W$. If it misses all purchases, it can lose at most $12W$ in passing to the reference trace and at most another $12W$ by deletion. Thus the reference net in every pass must buy a different exception, impossible. This handles even the thresholds near the coarse end of a generation.
+
+Otherwise buy a representative in each group of the parent at cost $2^{-p}/W\le K2^{-p}/e$. A missed ball with parent mass at least $e/4$ meets at most four such groups, since each group it meets must have its actual neighborhood crossed. In some group its mass is at least $e/16$.
+
+If $m_0\le e/[4096(B+1)]$, buy weighted reference nets at threshold $e/32$ in $B+1$ passes, deleting purchased labels between passes. Use actual label masses and choose one actual point per purchased label. If the ball misses every purchase, its original reference weight is at least $e/16-2Bm_0$, and only exceptional reference hits can have been purchased. Thus at least $e/16-4Bm_0>e/32$ remains in every pass. Each pass consumes a new exception, an impossibility. The cost by Lemma~\ref{lem:digit-sphere} is $O(WD/e)$, improving to $O(W\log(2D)/e)$ if $e/m_0>D^{30}$ since there are $O(D)$ digits of radix $O(D^{18})$.
+
+Otherwise buy one representative per label, at cost $W/m_0=O(W/e)$. A missed ball with group mass at least $e/16$ gets mass at least $e/64$ from one of at most four crossed labels. Use the same arc procedure seven times there at threshold $e/128$. Each of the at most six exceptional children has mass at most $2\cdot2^{-S}\le2e/K$, so the loss over comparison and deletion is at most $24e/K<e/128$. This costs $O(m_0/e)$ per label. Summing over groups gives \eqref{eq:parent-local}, since the expensive regime requires $|x-t|\le100\log_2D$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:parent-spectrum}]
+Choose a closed interval $[c,d']$ strictly inside $(1-b,1-a)$. Let $\lambda>1$ be sufficiently close to one that $\lambda<d'/c$ and $(1-1/\lambda)d'$ is smaller than the buffer to either endpoint. Use $D_i=\ceil{\lambda^i}$ bits per generation and $S_i=\sum_{j\le i}D_j$, using arcs alone for a finite initial segment. Eventually $p=S_{i-1}=\Theta(D_i)$. For $D=D_i$ use
+\[
+               M=\max(1,\floor{D^\gamma/(20w)})
+\]
+consecutive cells of width $w$ starting at $\floor{D/2}$, distributing the $2^p$ parents evenly up to rounding. Then $f_t=\Theta(1/M)$, and only constantly many cells enter the sum in \eqref{eq:parent-local} for any $x$.
+
+For each large $L$ choose $S_i/L\in[c,d']$, possible since consecutive ratios tend to $\lambda$. Then $D_i=\Theta(L)$ and $N/2^{S_i}$ grows polynomially. Each odd-stride progression has floor or ceiling of this count per child by reduction modulo $2^{S_i}$. For iid prefixes the probability of a factor-two failure is at most $2^{S_i+1}\exp(-N/(12\cdot2^{S_i}))$, summable in $N$. For $x=\log_2(N/k)-p$ in the run with two units trimmed from each end, apply the upper bound at $k/N$ and the lower construction with $h=\ceil{2k\,2^{S_i}/N}$. The latter uses $x-1$ before rounding, keeps $l$ unchanged by rounding up the child count, and gives between $k$ and $8k$ actual sites. Inward dyadic rounding leaves $\Theta(Mw)=\Theta(L^\gamma)$ scales inside the specified band. The common order is $D/M=\Theta(L^{1-\gamma}\log L)$.
+
+To control the entire polynomial band, for each $e=k/N$ stop at the first generation with $2^{-S_i}\le e/K$. The local estimate applies there. Indeed throughout this band the possible stopping depths $S_i$ are between $(1-b)L+O(1)$ and $(\lambda+o(1))(1-a)L+O(1)$. We may require $\lambda(1-a)<1$. Thus $N/2^{S_i}$ remains polynomially large, and only a bounded number of generations can occur. The same residue and iid estimates hold for all these levels together. For each level, the second term of \eqref{eq:parent-local} is $O(D_i/M)$ everywhere and vanishes outside a single interval of width $Mw+O(\log D_i)=O(L^\gamma)$. This proves the two upper estimates, whose sum on dyadic scales is $O(L\log L)$. The consecutive scales in \eqref{eq:parent-band} already give a matching lower bound.
+\end{proof}
+\sources{The \recent{c1-matched-windows}{finite exchange table}, \recent{c1-matched-stretched-windows}{longer windows}, \recent{c1-allball-stretched-windows}{separated realization}, \recent{c1-allball-matched}{all-ball stopping argument} and \recent{c1-parent-spectrum}{distribution of starts among parents}.}
+\else
+\begin{proof}[Construction and estimates]
+The finite exchange construction with $s=\ceil{6\log_2 v}$, $H=2^s$, $q=\floor{v/(8s)}$ rounds gives $2^d$ labels for $d=s(8q-1)$ and cost $\Omega(2^d\min(1,v/l))$ at thresholds $l\le v^4$. Retain with probability $(1+v^{-7})/H$, then delete the surplus of at most $2^{d+1}/v^7$ labels. A net after deletion, augmented by the deleted labels, hits every original heavy trace.
+
+Two facts allow us to upper-bound all balls. For the cylindrical digit realization a sphere or plane contains at most $B$ sites, for an absolute $B$. After substitution a sphere comparison has form $x^2-2ux<G(y)$ with $G$ rational of bounded degree. Grouping by the first digit at which $y$ separates from a real or complex root gives widely separated ranges for $|G|$. Comparing the horizontal exponents shows that equality can occur at only boundedly many addresses. For strict traces the same argument leaves a bounded number of simple pieces of bounded alternation or rectangles, and $O(1+\sum m_i)$ exceptional labels on digit lines of radices $m_i$. With $2^{O(D)}$ labels of total weight $W$, threshold $r$ and largest weight $w_*$ this gives
+\[
+ O(WD/r)\quad\text{in general},\qquad
+ O(W\log(2D)/r)\quad\text{if }w_*(1+\textstyle\sum m_i)\le c_0r
+\]
+for a sufficiently small $c_0$. Indeed the latter inequality leaves a heavy simple piece, and rectangles split into ordered groups of overlap $O(D)$ for the packing argument of Chapter~\ref{ch:precision}. The first bound follows by counting traces. Take neighborhoods so small that each sphere cuts at most $B$ of them. Buying reference nets in $B+1$ successive passes with purchased labels removed handles these exceptions when $Bw_*$ is small compared to $r$.
+
+Suppose $p$ bits have been read and we add $D$ bits with $p=\Theta(D)$. Write $S=p+D$ and $w=\floor{\log_2 D}$. Assign each parent a start $t\in[D/3,2D/3]$, with distinct starts at least $w$ apart. Let $f_t$ be their fractions. For each parent put $v=t+2w$, take $d$ as above and $u=v-d\in[0,9s]$. Split into $2^u$ groups by a polynomial arc, then into $2^d$ labels per group by the table, and finally $2^{D-v}$ children per label by arcs. These three levels use the same numbers of final bits in total for every parent.
+
+Put $K=2^{16}(B+7)$. For $e=2^{-p-x}$ with
+\[
+                  K\,2^{-S}\le e<K\,2^{-p},
+\]
+consider the law or empirical weights giving each final child mass between $2^{-S}/2$ and $2\cdot2^{-S}$. The resulting bound is
+\begin{equation}\label{eq:parent-local}
+           e\tau_e\ \le\ C\left(\log(2D)+
+                   D\sum_{|x-t|\le100\log_2D} f_t\right),
+\end{equation}
+where $\tau_e$ here uses the mass threshold $e$. On $x\in[t,t+w]$ and integral $h=e2^S$ the library at exact law mass $e$ covers the support and requires $\Omega(f_t D/e)$ support points. Its tests have empirical mass between $e/2$ and $2e$.
+
+Use the polynomial arc $(z,1+z^2,z^3)$ for the two arc levels. A sphere cuts it at most six times. Each patch has private tangent unit spheres, so smaller patches preserve previous signs and exclude other parents. At the actual perturbed positions arrange that no five reference sites are cospherical, then keep all their descendants in sufficiently small neighborhoods. Buying a representative per parent forces a missed ball to meet at most four parents. Within a parent use the arc intervals for light groups and one point per group otherwise. Inside a group pay for labels by the two digit estimates above, or buy one site per label and repeat on its children if individual labels are heavy. The expensive term is needed only within $100\log_2 D$ bits of the assigned start. Conversely a path in an assigned parent reporting at least $\ceil{2^{v-x}}$ labels contains a test with exactly $h$ children. Slide the center past one child at a time, breaking ties by a small perturbation. Private tangencies give participation of every child.
+
+Choose a closed interval $[c,d']$ strictly inside $(1-b,1-a)$. Let $\lambda>1$ be sufficiently close to one that $\lambda<d'/c$ and $(1-1/\lambda)d'$ is smaller than the buffer to either endpoint. Use $D_i=\ceil{\lambda^i}$ bits per generation and $S_i=\sum_{j\le i}D_j$, using arcs alone for a finite initial segment. Eventually $p=S_{i-1}=\Theta(D_i)$. For $D=D_i$ use
+\[
+               M=\max(1,\floor{D^\gamma/(20w)})
+\]
+consecutive cells of width $w$ starting at $\floor{D/2}$, distributing the $2^p$ parents evenly up to rounding. Then $f_t=\Theta(1/M)$, and only constantly many cells enter the sum in \eqref{eq:parent-local} for any $x$.
+
+For each large $L$ choose $S_i/L\in[c,d']$, possible since consecutive ratios tend to $\lambda$. Then $D_i=\Theta(L)$ and $N/2^{S_i}$ grows polynomially. Each odd-stride progression has floor or ceiling of this count per child by reduction modulo $2^{S_i}$. For iid prefixes the probability of a factor-two failure is at most $2^{S_i+1}\exp(-N/(12\cdot2^{S_i}))$, summable in $N$. For $x=\log_2(N/k)-p$ in the run with two units trimmed from each end, apply the upper bound at $k/N$ and the lower construction with $h=\ceil{2k\,2^{S_i}/N}$. The latter uses $x-1$ before rounding, keeps the required number of labels unchanged by rounding up the child count, and gives between $k$ and $8k$ actual sites. Inward dyadic rounding leaves $\Theta(Mw)=\Theta(L^\gamma)$ scales inside the specified band. The common order is $D/M=\Theta(L^{1-\gamma}\log L)$.
+
+To control the entire polynomial band, for each $e=k/N$ stop at the first generation with $2^{-S_i}\le e/K$. The local estimate applies there. Indeed throughout this band the possible stopping depths $S_i$ are between $(1-b)L+O(1)$ and $(\lambda+o(1))(1-a)L+O(1)$. We may require $\lambda(1-a)<1$. Thus $N/2^{S_i}$ remains polynomially large, and only a bounded number of generations can occur. The same residue and iid estimates hold for all these levels together. For each level, the second term of \eqref{eq:parent-local} is $O(D_i/M)$ everywhere and vanishes outside a single interval of width $Mw+O(\log D_i)=O(L^\gamma)$. This proves the two upper estimates, whose sum on dyadic scales is $O(L\log L)$. The consecutive scales in \eqref{eq:parent-band} already give a matching lower bound.
+\end{proof}
+\fi
+\begin{corollary}\label{cor:all-bands}
+There is one such law and sequence, independent of $a,b$, for which in every fixed polynomial band the sum of $g(k)=k\tau_k/N$ over dyadic $k$ is $\Theta(L\log L)$. Throughout the band $g(k)=O(L/\log L)$, and $\Theta((\log L)^2)$ dyadics have $g(k)\ge c_{a,b} L/\log L$. Outside $O(\log L)$ intervals of logarithmic width $O(\log L)$ the cost is $O(\log L)$. On the whole sample,
+\[
+                   \frac1N\sum_{k=1}^N \tau_k=\Theta(L\log L).
+\]
+The deterministic and probabilistic quantifiers are as in Theorem~\ref{thm:parent-spectrum}.
+\end{corollary}
+\ifproofdetails
+\begin{proof}
+Use $D_i=\ceil{2^{\sqrt i}}$ and a single start $\floor{D_i/2}$ for every parent. The local proof uses only the large size of $D_i$, the parent count and the assigned proportions, so no upper bound on $p/D_i$ is needed. By integral comparison
+\[
+                S_i\sim(2/\ln2)\sqrt i\,2^{\sqrt i}.
+\]
+Thus for $S_i$ between fixed positive multiples of $L$, each increment is $\Theta(L/\log L)$. In any fixed polynomial band there are $O(\log L)$ stopping levels and $\Theta(\log L)$ levels strictly inside with a fixed proportional buffer. At each of the latter the lower construction works on $\Theta(\log L)$ consecutive dyadic scales. These runs are disjoint as successive centers in log mass differ by $\Theta(L/\log L)$. Equation~\eqref{eq:parent-local} gives the matching upper estimates. One probability-one event suffices by using rational subbands and super-bands.
+
+For the whole sample, uniformly over all stopping levels through $S_i=L+O(L/\log L)$, every parent, group, label and child of nominal mass $m$ has empirical mass at most
+\[
+                         2m+16\ln N/N
+\]
+eventually almost surely. Indeed the base-two exponential moment of its count is at most $\exp(Nm)$. There are $N^{1+o(1)}$ such nodes, so Markov's inequality gives a summable bound. The bound also holds deterministically on odd strides by residues, since each node fixes a prefix of low bits. Choose the stopping constant $2K$. For $k\ge 32K\ln N$ the arc and deletion arguments still work with the additive term. At a purchase stage use actual masses, omit empty groups, and sum the costs of weighted nets using total empirical mass one. When groups or labels are bought outright, use their nominal count. In this single-start construction their sizes at each level are uniform. Thus $g(k)=O(D_i)$ at the stopping level, also for thresholds near the ends of the sample. For $k\ge L^{24}$ the additive term times $O(D_i^{19})$ is $o(k/N)$, so the sharper bound holds outside the same exceptional intervals, enlarging the absolute width constant if necessary. Finitely many initial levels cost a bounded amount per threshold by a direct purchase.
+
+The smallest dyadic thresholds through $32K\ln N$ cost $O(L)$ together by $g(k)\le k$. The remaining ones below $L^{24}$ cost $O(L\log L)$ by the coarse bound. Above these, summing the exceptional costs gives $O(\sum_i D_i\log(2D_i))=O(L\log L)$, and the other dyadics have the same total upper bound. Compare $\tau_k$ on each dyadic interval with its endpoint values to obtain the mean estimate.
+\end{proof}
+\sources{The \recent{c1-allball-matched}{all-scale estimate} with the one-start specialization of \eqref{eq:parent-local}.}
+\else
+Here take $D_i=\ceil{2^{\sqrt i}}$ with one start per generation. Then $S_i\sim(2/\ln2)\sqrt i\,2^{\sqrt i}$. There are $\Theta(\log L)$ interior generations, each contributing $\Theta(\log L)$ dyadics with gain $\Theta(L/\log L)$. At both ends of the full range use the empirical upper bound $2m+16\ln N/N$ on the mass of a nominal cell of mass $m$ and the cost cap $N$. Summation gives the whole-sample assertion.
+\fi

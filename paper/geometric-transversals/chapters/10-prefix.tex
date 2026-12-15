@@ -136,9 +136,11 @@ For index $i$ use tree $i\bmod5$. Read the bits of $\floor{i/5}$ from least sign
 \heading{A block fixes a residue}
 In the progression each tree receives $n_s=\floor{n/5}$ or $\ceil{n/5}$ terms. Within a given tree the quotients by five have common difference $h$. Each of the $K=k2^z$ blocks at the specified turn and scale in Section~\ref{S21} fixes the first $\log_2 K$ address bits. Indeed the last $j$ bits in the child index are free, and the block is aligned. It therefore fixes one residue of the quotient modulo $K$. The step $h$ is odd, so each block receives $\floor{n_s/K}$ or $\ceil{n_s/K}$ terms. The proof in Section~\ref{S21} now applies unchanged.
 
-\section{Independent samples from a fixed law}\label{S23}
+\input{chapters/10-exchanges}
 
-Give each tree probability $1/5$ and use independent fair bits along the address. Write $\mu$ for the law of the resulting point. This is an atomless probability with compact support equal to the closure of the sequence in Section~\ref{S22}. Indeed the address map is continuous and injective, every prefix has positive probability and eventually zero strings are dense. At each split the total volume of the new containers relative to the parent is $k2^{k+2m}8^{-110L}<1/2$, so the support has zero volume.
+\section{Independent samples and other orders}\label{S23}
+
+For the five-dimensional construction of Section~\ref{S22}, give each tree probability $1/5$ and use independent fair bits along the address. Write $\mu$ for the law of the resulting point. This is an atomless probability with compact support equal to the closure of the sequence in Section~\ref{S22}. Indeed the address map is continuous and injective, every prefix has positive probability and eventually zero strings are dense. At each split the total volume of the new containers relative to the parent is $k2^{k+2m}8^{-110L}<1/2$, so the support has zero volume.
 
 \heading{Nets selected from the support}
 For the minimum size $\tau_\mu(\eps)$ of a net in the support hitting every ball of mass at least $\eps$, we have
@@ -160,3 +162,14 @@ For $n\ge30$ each tree receives at least $n/6$ points except with probability at
                 \left(\frac{eu}{20K}\right)^{n/16}\le e^{-n/25}.
 \]
 Otherwise there is no such event. Thus $S\le u/128$ loses fewer than $n/16$ points, leaving total mass in sample counts greater than $n/12$. Take $z$ as in Section~\ref{S21}. Since $K\ge n/2$ at the cap and $K>L_\eps/960$ otherwise, this proves the claim. The bound $5e^{-n/360}+(1+\log_2 n)e^{-n/25}$ is summable in $n$. Note 66 and \file{universal_ball_sequence.py} give the proof and a direct point generator.
+
+\input{chapters/10-sphere-template}
+\input{chapters/10-parent}
+\input{chapters/10-tilings}
+
+\input{chapters/10-reuse}
+
+\input{chapters/10-renewal}
+
+\input{chapters/10-clocks}
+\input{chapters/10-occupancy}

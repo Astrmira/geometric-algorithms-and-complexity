@@ -1,0 +1,55 @@
+\phantomsection\lead{Ratios approaching a single shape}\label{sec:offsets}
+The gaps needed in \hyperref[sec:prescribed-ratios]{the prescribed-ratio construction} were gaps between logarithms of the ratios themselves. The next result allows all ratios to lie as close as desired to a common limit.
+
+\begin{theorem}\label{thm:offsets}
+Let $b>0$, $B\ge2$, $0<w\le1$ and $U=\min(s,R)$. For either of the exact palettes
+\[
+    S=\{b(1+wB^{-j}):1\le j\le s\},\qquad
+    S=\{b(1+wj/s):1\le j\le s\},
+\]
+with $s\ge1$ and $R\ge2$,
+\[
+         P(S,R)\asymp R(1+\alpha(U)),\qquad
+         D(S,R)\asymp R\ln(2+\alpha(U))
+\]
+with absolute constants. The lower witnesses may share an interior point and all the finite point sites may be strictly exposed. The infinite palette $\{1+2^{-j}:j\ge1\}$ gives the same orders with $U=R$.
+\end{theorem}
+\begin{proof}
+Stretch the horizontal axis at the end to restore $b$, so initially $b=1$. Theorem~\ref{thm:joint} with $c=2$ and no line constraint gives the upper bounds. For the lower bounds take the polynomials of Lemma~\ref{lem:lattice} with $z_0=1$ and write $P_i(x)=\sum_{l=0}^3p_lx^l$ for one of them, $p_3=-c_i$, $M=B^W$. We first ensure that a prescribed ratio $\rho_i$ for each column satisfies, for some common $0<\sigma\le M^{-50}$,
+\begin{equation}\label{eq:offset-lock}
+          \left|\frac{\rho_i^{-2}-1}{2\sigma}-p_3\right|\le M^{-15}.
+\end{equation}
+For the geometric offsets use $\sigma=wB^{-100W}$. When $c_i=B^e$, take $j=100W-e$ so that $\rho_i=1+\sigma c_i$. The error is at most $2\sigma c_i^2$ by Taylor's theorem. When $c_i=0$, use $j=200W$, giving error at most $B^{-100W}$. Thus $s\ge200W$ suffices. For arithmetic offsets use the lattice construction with $B=2$ and $\sigma=wM^{-50}$. Approximate $\sigma c_i$ by $wj/s$ within $w/s$, including for zero. Since $(1+x)^{-2}$ has derivative of magnitude at most two on $x\ge0$, $s\ge M^{70}$ suffices. Neither estimate requires a lower bound on $w$.
+
+\lead{Changing the coefficient before drawing the ellipse}
+For $k$ copies take first-quadrant unit vectors $n=(u,v)$, with $u$ equally spaced in $[3/5,7/10]$, or its midpoint for $k=1$. Put $F(Z)=\sqrt{1-Z^2}$ and let $F_j$ be its Taylor coefficients at $u$, so $F_2=-1/(2v^3)$ and $F_3=-u/(2v^5)$. Take $t=(Mk)^{-20}$, $r=\sigma u/v^3$. In coordinates relative to $n$ a row $(x,y)$ is sent to
+\[
+          Z=u+tx,\qquad V=F(Z)+rt^3y .
+\]
+The actual point is $n+(Z,V)$. With $\Delta=Z-u$ define
+\begin{align*}
+ \widehat p_3&=(\rho_i^{-2}-1)/(2\sigma)+tp_2F_3/F_2,\\
+ H_i&=v\left[t^3p_0+t^2p_1\Delta+tp_2\Delta^2+
+       (\widehat p_3/F_3)(V-v-F_1\Delta-F_2\Delta^2)\right],\\
+ Q_i&=Z^2+V^2-1-2rH_i .
+\end{align*}
+The diagonal quadratic coefficients of $Q_i$ are $1-2rvtp_2+2rv\widehat p_3F_2/F_3=\rho_i^{-2}$ and one. Completing squares gives an ellipse within $O(rM)$ in parameters of the unit disk centered at $n$. Every ellipse strictly contains $(2/3,3/4)$.
+
+On a row in the same copy, using $Z^2+F(Z)^2=1$ and the bounded fourth derivative on the patch,
+\[
+ \frac{Q_i}{2vrt^3}
+       =y-P_i(x)+O(tM^5+rM^2+M^3|\widehat p_3-p_3|).
+\]
+In fact the residual term divided by $F_3t^3$ equals $x^3+ry/F_3+O(tx^4)$. By \eqref{eq:offset-lock} the error is below $1/(2M)$ for large $M$. On a row from another copy $n'$ set $d'=\|n'-n\|\ge1/(10k)$. The base power is $2(d')^2+O(tM)$ since the point is $2n'+O(tM)$. Here $\Delta=O(d')$ and $V-v-F_1\Delta=O((d')^2+tM)$ by the tangent identity. Thus $H_i=O(M(d')^2)$, and the correction preserves strict exclusion uniformly in the number of copies. For exposure, the support functional of direction $(Z,F(Z))$ at a row has gap at least $t^2/(2M^2)$ before perturbation within the same copy and $(d')^2+O(tM)$ across copies. The vertical perturbation is $O(rt^3 M)$, so exposure persists.
+
+\lead{Inverting the budget}
+Use the two choices of block size and orientation in the local lower proof of Theorem~\ref{thm:joint}. With $r_0$ frozen occurrences per letter, $L$ letters, $V_0$ vertices and edge size $\ell$, the counts give $L+r_0+1,8V_0\le A_{r_0+5}(3)$ for large $r_0$. The argument of Corollary~\ref{cor:lattice-envelope} places $200W$ and even $2^{70W}$ below $A_{r_0+C}(3)$ for an absolute $C$. Take $r_0=\alpha(U)-C-1$ in the primal problem, and $r_0=2^p$ with $p$ maximal subject to $2^p\le\alpha(U)-C-1$ in the dual. The palette and sample budgets both fit for large $\alpha(U)$. Apply the construction with $k=\floor{R\ell/(8V_0)}$ copies before restricting to the vertices from Lemma~\ref{lem:half}. As before this requires $\Omega(R\ell)$ selections. For bounded $\alpha(U)$ use $\ceil R-1$ equally spaced directions in the same patch, a disk centered at each direction and its doubled direction as site. A common radius just above one includes the assigned site alone. The disks have the common interior point above. Stretching to any permitted ratio finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:offset-bits}
+For an integer $J\ge1$, the first $\ceil{\log_2 R}$ ratios $1+1/(J2^j)$ attain both full bounded-interval orders with integer sites, centers and semiaxes of $O(\log R+\log J)$ bits. This order for the maximum parameter length is necessary even if any ratio in $(1,1+1/J)$ is allowed.
+\end{corollary}
+\begin{proof}
+Put $s=\ceil{\log_2 R}$. Since $A_{i+1}(3)\ge2^{A_i(3)}$ for $i\ge3$, $\alpha(s)\ge\alpha(R)-O(1)$. For the geometric construction $W\le s/200$, so $M,1/\sigma,1/t,k$ and all inverse sign and exposure margins are polynomial in $RJ$. For the bounded case use radius excess a sufficiently small absolute multiple of $\ceil R^{-2}$. Round points, centers and vertical semiaxes to a grid of denominator $2^H=(RJ)^{O(1)}$ and set the horizontal semiaxis equal to the rounded vertical one times the exact ratio. Uniform Lipschitz bounds on this compact parameter patch preserve strict signs, exposure and the common point. Multiply by $J2^{H+s}$ for integer data. Conversely integer axes $A>B'$ with $A/B'<1+1/J$ satisfy $B'>J(A-B')\ge J$. Also $\Omega(R)$ distinct selectable objects require $\Omega(\log R)$ bits in some parameter by counting integer tuples of fixed length. The two lower estimates give the claimed order.
+\end{proof}
+\sources{The \recent{c4-lacunary-ellipse-ratios}{geometric and arithmetic offset constructions}.}

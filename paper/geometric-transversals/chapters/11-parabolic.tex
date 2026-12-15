@@ -1,0 +1,222 @@
+\ifproofdetails
+\lead{Sharp coefficients in a parabolic chart}\label{sec:parabolic}
+
+Use every column and every prescribed row of the binary product table at depth $k$, with no errors. In this section logarithms are binary. Restrict the centers and radii to
+\begin{equation}\label{eq:parabolic-chart}
+ c_{st}=(A_s,T_t/\lambda,-T_t^2/(2\lambda)),\qquad
+ \rho_{st}^2=\|c_{st}\|^2-A_s^2,\qquad D\le T_t\le2D
+\end{equation}
+for some $D,\lambda>0$. The labels in either direction are distinct. Data positions are free. Measure the maximum bit length of any charged integer or reduced numerator or denominator. A common isometry, when allowed, acts on both data and centers before the measurement.
+\else
+\lead{The coefficient for the parabolic realization}\label{sec:parabolic}
+Use every column and every prescribed row of the binary product table at depth $k$, with no errors. In the following calculation logarithms are binary. Restrict the centers and radii to
+\begin{equation}\label{eq:parabolic-chart}
+ c_{st}=(A_s,T_t/\lambda,-T_t^2/(2\lambda)),\qquad
+ \rho_{st}^2=\|c_{st}\|^2-A_s^2,\qquad D\le T_t\le2D
+\end{equation}
+for some $D,\lambda>0$. The labels in either direction are distinct. Data positions are free. Measure the maximum bit length of any charged integer or reduced numerator or denominator. A common isometry, when allowed, acts on both data and centers before the measurement.
+\fi
+\begin{theorem}\label{thm:parabolic-precision}
+The optimum logarithm of the ratio of horizontal diameter to minimum spacing has form
+\[
+                   P_k=k^2/3+\Theta(k\log k).
+\]
+The following table gives the multiplier of this expression in each optimum. The constants hidden in $\Theta$ can depend on the line of the table. For horizontal blocks of equal diameter at each height, in every entry replace $P_k$ by
+\[
+                   k^2/3+(2/3+o(1))k\log k .
+\]
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Charged scalars & Fixed integer & Fixed rational & Integer after isometry\\
+\midrule
+Data alone or with centers & $2$ & $1$ & $5/3$\\
+Data, centers and squared radii & $4$ & $4/3$ & $10/3$\\
+Data, centers and radii & & $1$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+With a common isometry and integer data, centers and \emph{radii}, the optimum is $(5/9+o(1))k^2$. This last statement is to leading order only.
+\end{theorem}
+\ifproofdetails
+In particular the integer upper construction is available for unrestricted balls. The coefficient in the lower bound uses the chart. Theorem~\ref{thm:product-cost} gives the order without the chart.
+
+\lead{A three-level expansion}
+Write $L_i$ for the minimum diameter of a horizontal block of height $i$, containing $2^i$ labels. At this height the corresponding vertical blocks have depth $i$. A site $(a,y,z)$ has score
+\[
+              G(T)-(A-a)^2,\qquad
+ G(T)=2yT/\lambda-zT^2/\lambda-y^2-z^2.
+\]
+A positive score means membership. The horizontal blocks are intervals in numerical order, by taking any matched vertical label. So are the vertical blocks, since even for $z\le0$ the nonpositive intercept permits only an interval of positivity on the positive axis. At a vertical block with outsiders on both sides we must have $z>0$ and the vertex $\tau=y/z$ between those outsiders. Put
+\[
+ K=z/\lambda,\quad K_0=D^2/(\lambda^2(1+D^2)),\quad
+ G(T)=K(\tau^2-(T-\tau)^2)-\lambda^2K^2(1+\tau^2).
+\]
+A match gives $K<4K_0$.
+
+For $6\le i\le k-8$ choose a minimizing horizontal block of height $i+2$ and one of its two interior grandchildren $I$. Choose a vertical block $J$ of depth $i$ whose enlarged span $d$, including the two immediate outsiders, is at most $12D/2^i$. We can also require that the gap $e$ to its sibling be at most $8\alpha_iD/2^i$, where $\alpha_iD$ is the sum of gaps separating siblings at this depth. Indeed the sum of enlarged spans counts each elementary gap at most three times. The sibling sum counts each twice when attached to both children. Each requirement eliminates at most a quarter of the blocks, in addition to the two exterior blocks. Distinct depths use disjoint sibling gaps, so $\sum\alpha_i\le1$.
+
+For the row $I\times J$, on matched labels we have $G(T)\le L_{i+2}^2$ by the horizontal outsiders inside the grandparent. We claim $K<K_0/4$. Take one representative per depth-$(i+8)$ descendant of $J$ and order them $t_1<\cdots<t_{256}$. For some interior $j$ the product of its two immediate gaps is at most $P/100$ where $P=(t_j-t_1)(t_{256}-t_j)$. Indeed a closed half of the span contains at least 128 labels. Use a shortest gap in that half after dropping the gap meeting the extreme. In the left half take the left endpoint, so the gap to the right divided by the distance to the far right is at most $1/126$. Reflect in the other half.
+
+Quadratic interpolation gives $L_{i+2}^2\ge G(t_j)>KP$. A row selecting the descendant of $t_j$ and any height-$(i+8)$ horizontal block has curvature $K'<4K_0$. Both adjacent representatives miss all its horizontal labels, so by interpolation the spread of the horizontal squared distances is less than $K'P/100$. The block contains three labels spaced successively by at least $L_{i+2}$, by taking left endpoints of three height-$(i+2)$ nodes. Interpolating their squared distances at the middle label gives spread at least $L_{i+2}^2$. This proves the claim.
+
+Consequently $G(T)\ge K(3\tau^2/4-d^2)\ge KD^2/2$ on matches. Interpolation at the adjacent outsiders gives $(A-a)^2\ge G(T)-Kd^2\ge KD^2/4$ on $I$. At the sibling gap the change of $G$ is at most $2Kde$, bounding the spread of those squares. At least one whole horizontal child is on one side of $a$, so its diameter is at most $2\sqrt K de/D$. Hence
+\begin{equation}\label{eq:parabolic-step}
+              \frac{L_{i+2}}{L_{i-1}}
+         \ge \frac{D^2}{2\sqrt2\,de}
+         \ge \frac{4^i}{192\sqrt2\,\alpha_i}.
+\end{equation}
+Taking every third index and using $\prod\alpha_i\le r^{-r}$ on $r=k/3+O(1)$ chosen levels gives
+\begin{equation}\label{eq:parabolic-tail}
+  \log(L_{k-b}/L_a)\ge k^2/3+(k/3)\log k-O(k)
+\end{equation}
+for any fixed positive integer $a$ and fixed integer $b\ge0$. Discarding boundedly many end levels costs only $O(k)$ in the lower sum. In increasing label order the smallest gap is at most $L_1$, giving the aspect lower bound.
+
+\lead{The secondary coefficient at equal widths}
+
+Assume all horizontal diameters agree at each height. Work on any of the above fixed truncations. We may assume its logarithmic ratio is at most $k^2/3+2k\log k$. Let $W$ be the width of a uniformly sampled vertical node of depth $j<k$ and $D_j=\mathbb E\log(D/W)-j$. This is nonnegative and nondecreasing. With relative child widths $p,r$ the conditional increment is $-\frac12\log(4pr)$. It bounds a positive constant times the relative gap since $2\sqrt{pr}\le p+r$, and is bounded away from zero if either ratio is outside $[1/4,3/4]$.
+
+An interior grandchild of a narrowest depth-$(i-2)$ node has enlarged width at most $D2^{2-i-D_{i-2}}$. Use $e\le d$ in the expansion argument for that row. Then
+\[
+                \log(L_{i+2}/L_{i-1})\ge2i+2D_{i-2}-O(1).
+\]
+Sum over all interior $i$, omitting a fixed number of levels at either end. Each horizontal increment is charged at most three times. It follows that the sum of these deficits is $O(k\log k)$ and $D_{\floor{k-k/\log k}}=O(\log^2 k)$.
+
+Put $\eta=\log^4 k/k$. At all but $o(k)$ levels there exists an interior depth-$(i-2)$ node of width
+\[
+                W\le\min(D/8,D2^{2-i}\log^2 k)
+\]
+whose first two grandchildren in numerical order have gap at most $\eta W$, and whose child-width ratios through four descents all lie in $[1/4,3/4]$. To see this, sum the failure probabilities for a uniform node, stopping four levels before the above cutoff. The increment bound gives $O(\log^2 k/\eta+\log^2 k)$ for the gap and the ratios by summing over the at most fifteen parents involved. The two width bounds and interiority cost $O(1+k/\log^2 k)$ by disjointness of spans. The omitted tail is $o(k)$. This proves the assertion. Also $\alpha_i\le\eta$ except at $o(k)$ indices.
+
+Set $h_i=\log(1/\eta)-4\log\log k$ where both conditions hold, and zero otherwise. Write $d_i=\log(L_i/L_{i-1})$ and $A_i=2i+h_i-C$ for a sufficiently large absolute $C$. For each interior index either
+\begin{equation}\label{eq:parabolic-alternative}
+ d_i\ge A_i\quad\text{or}\quad
+ d_{i+1}+d_{i+2}\ge A_i\ \text{ and }\ d_{i+1}\ge h_i-C.
+\end{equation}
+Indeed in the preceding argument if $I$ straddles $a$, its diameter is at least $\sqrt K D$, giving the first alternative. Otherwise the bound $2\sqrt K de/D$ applies to all of $I$, giving the two-step inequality. When $h_i>0$ use a second row on the same $I$ with the second grandchild of the regular vertical node. Its enlarged width is at most $W$ and the touching gap at most $\eta W$. Straddling again gives the first alternative. Otherwise $L_i\le2\sqrt{K'}\eta W^2/D$ for this row's curvature $K'$. Three successive left endpoints of grandchildren within that grandchild are separated by at least $W/256$. The range of $G$ is at least $K'W^2/256^2$. The squared distances for the horizontal sibling are at least the largest matched $G$ and the inside distances squared are below the smallest. The horizontal sibling gap is therefore at least $c\sqrt{K'}W^2/D$ for an absolute $c>0$. If the gap is at most $\sqrt{K'}D$, the sum of the two distances is at most $5\sqrt{K'}D$. Larger gaps suffice directly. This gives the last inequality in \eqref{eq:parabolic-alternative}.
+
+Assign index $i$ a target $(2i+2h_i)/3$. Group each high index ($d_i\ge A_i$) with its following run of low indices. In a group of three use $d_i$ and $d_{i+2}\ge h_{i+1}-C$, paying all targets up to $O(1)$ for equal $h$ and $O(\log k)$ otherwise. Only $o(k)$ groups incur the latter cost. Beyond the first $O(\log k)$ indices, groups of one or two are paid by the high alone. In a longer group the high and $d_{i+2}+d_{i+3}$ pay the first four or five targets, choosing the length to leave an even remainder. Pay each remaining pair with the two-step inequality at its preceding low. For an initial run of lows omit its first index and pair the rest, dropping one final index if necessary. End losses and small indices cost $O(k+\log^2 k)$. This gives the stronger lower bound $k^2/3+(2/3-o(1))k\log k$ also in \eqref{eq:parabolic-tail}.
+
+\sources{The \recent{c2-sharp-radix}{three-level expansion}, with the reduced gap budget and equal-width argument in the accompanying notes.}
+
+\lead{Paying for the data alone}
+
+First keep the axes and origin fixed. Let $Q=\max(D,D^2)/\lambda$, and bound the absolute values of nonzero data coordinates between $h$ and $M$. For the interior row of the expansion proof at $i=6$, $y/z\in[D,2D]$ and $L_8^2\ge zD^2/(2\lambda)$. Use $z$ for $D\ge1$ and $y$ otherwise to obtain $L_8^2\ge hQ/4$. At the horizontal root, for one fixed matched $T$, the row is common to all horizontal labels. Hence
+\[
+              (L_k/2)^2\le G(T)\le 8MQ,\qquad L_k\le 6Q
+\]
+by the radius bound $\rho\le3Q$. With $J=\log(L_k/L_8)$ it follows that $2^{2J}=O(\min(M,Q)/h)$. For $B$ bits use $M=2^B$ and either $h=1$ or $h=2^{-B}$. Charging squared radii adds $Q\le2^{1+B/2}$ since $\rho\ge Q/2$. These give the stated lower bounds on the fixed axes, including when only the data are charged.
+
+\lead{A witness that survives rotation}
+Even if only the rows at heights $0,6,12$ are used, the binary table of depth twelve forces noncoplanar data. Otherwise restrict the balls to that plane. The $3n$ rows for $n=2^{12}$ would support $n^2$ exact disk triples, counting one per column. Each such triple contains two exact pairs by the center motion from \hyperref[sec:pair-cores]{the sixteen-site reduction}. After a generic planar perturbation preserving the finite signs, the pair graph is a planar Delaunay graph. A pair from two different levels can account for at most $\sqrt n$ columns by the prefix lengths. We would obtain $2n^2\le(9n-6)\sqrt n$, a contradiction.
+
+Undo the common isometry and now set
+\[
+          Q=\frac{D^2}{\lambda\sqrt{1+D^2}},\qquad
+          L=L_{20},\qquad J=\log(L_{k-4}/L).
+\]
+On any height-$(k-4)$ block paired with an interior vertical block, $G\le16Q^2$ by $K<4K_0$. Thus $L_{k-4}\le8Q$.
+
+Take an interior height-18 grandchild of a minimizing horizontal height-20 node and an interior vertical depth-six node with enlarged width at most $6D/64$. The latter exists by summing enlarged widths. Retain rows of heights $6,12,18$ inside the product, taking one query label per finest subblock in either direction. This gives the depth-twelve witness. All their first coordinates lie in the minimizing horizontal span, by the two horizontal outsiders. In particular $G(T)\le L^2$ on matches. For every one of these rows the proof of $K<K_0/4$ works with 256 representatives in distinct depth-28 descendants of its vertical block, using the height-28 horizontal block to bound the spread below by $L^2$. This uses only that $k\ge28$. Thus on matches $G\ge KD^2/2$, giving
+\[
+        0<z\le 2\lambda L^2/D^2\le2L^2/Q,\qquad
+        0<y\le2Dz\le4L^2/Q .
+\]
+Some difference determinant of four of these sites is nonzero. For integer data after isometry its absolute value is at least one, whereas expansion along the three axes gives $O(L^5/Q^2)$. Therefore $L\gtrsim2^{2J/3}$ and $Q,L_{k-4}\gtrsim 2^{5J/3}$. Two horizontal blocks of height $k-4$ separated by a third such block, paired with the same vertical match, have first coordinates on opposite sides of the intervening block. Thus even with arbitrary translation the data diameter is at least $L_{k-4}$. Also all radii are at least $Q/2$. Together with \eqref{eq:parabolic-tail} and its equal-width version this gives all the integer lower bounds after isometry.
+
+\lead{A common construction for all the upper bounds}\label{sec:parabolic-round}
+
+Take $n=2^k$, $M=2kn$, $C=65536k$, $H=1024M^2$, with $D=1$. Set $L_0=0$, $L_{i+1}=2L_i+g_i$, and start $g_i$ at $16C\max(1,L_i)$. Make the following modifications before computing $L_{i+1}$.
+\begin{itemize}
+\item At positive multiples of three divide $g_i$ by $C$.
+\item At $i\equiv2\pmod3$ multiply $g_i$ by $4^{i+1}$. If also $i=k-1$, multiply again by $k$.
+\end{itemize}
+Use digit weights $L_i+g_i$ from the least significant end. These give every height-$i$ block diameter $L_i$ and gap $g_i$ to its sibling. Set $R=2^P$ where $P$ is the bit length of $4096MkCn^2 L_k$, and put $\lambda=1/R$. Only $2k/3+O(1)$ gaps pay $\log k$, and the sum of the exponents of the factors $4^{i+1}$ is $k^2/3+O(k)$ in binary logs. Consequently
+\[
+                 P=k^2/3+(2/3)k\log k+O(k).
+\]
+
+For the other direction take either
+\[
+ T^0=1+\frac1M\sum_{j=0}^{k-1}t_j(k+j)2^j,\qquad
+ \text{or}\qquad T=v-1/v,\quad v=(6+T^0)/4 .
+\]
+Write $T$ also for $T^0$ in the first option. Both lie in $[1,2]$. In the second, $\sqrt{1+T^2/4}=(v+1/v)/2$ and the derivative in $T^0$ lies in $[1/4,1/2]$. For a row at height $i$ let $U=2^i$, $V=n/U$, $\delta=V/(8M)$ and write $\tau,b$ for the midpoint and half-span of its vertical block. The elementary gap when digit $j$ increases after a string of trailing ones in the original grid is $(2^{j+1}+k-2)/M$. Thus $2b\le1/U$ and the nearest exterior gap is at least $2\delta$. For $i<k$ the highest varying digit gives $b\ge1/(32U)$.
+
+Round $\sqrt{\tau^2-(b+\delta)^2}$ down to a multiple $m$ of $1/H$, so $3/5<m\le2$ and the resulting squared error is at most $4/H$. Use the site
+\[
+                      (a,\theta^2\tau/R,\theta^2/R).
+\]
+For a positive integer $Y$ let its rounding step be $2^{\max(0,\operatorname{bits}(Y)-\operatorname{bits}(H)-1)}$.
+\begin{itemize}
+\item For $i=0$ or $3\nmid i$, take $Y=CU^2\max(1,L_i)$, with an extra factor $k$ at the root. Round $Y$ down to this step to obtain $\theta$. Place $a$ at distance $m\theta$ outward from a block endpoint. Move towards the sibling at zero or $i\equiv2$, away at $i\equiv1$, and use either side at the root.
+\item At positive multiples of three take $a$ at the midpoint of the internal gap $g_{i-1}$. Round $g_{i-1}/(2m)$ up with step given by $Y=g_{i-1}$. This costs at most $Y/H+1$ and gives $Y/4\le\theta\le Y$.
+\end{itemize}
+The score divided by $\theta^2$ is
+\begin{equation}\label{eq:parabolic-normal}
+          \tau^2-(T-\tau)^2-((A-a)/\theta)^2-(\theta/R)^2(1+\tau^2).
+\end{equation}
+On matched horizontal labels the normalized distance differs from $m$ by at most $2/(CU^2)+8/H$, using $Ck$ at the root. Indeed the error is bounded by $L_i/\theta$ in the first case and $(L_{i-1}+2+2g_{i-1}/H)/\theta$ in the second. Thus the squared error is at most $10/(CU^2)+40/H$ with the same root convention. Also $1\le\theta\le R/(4096M)$. Adding $4/H$ and $5/(4096M)^2$ for the other errors still leaves a margin greater than $1/(512M^2)$, since the ideal margin is $2b\delta+\delta^2$ and $2b\delta\ge1/(256kU^2)$ below the root.
+
+In the first case the gap on the side of the shift, if present, is at least $16\theta$ by the recurrence, using $g_{i+1}$ when shifting away. On the other side it is at least $16\theta/U^2$. In the second case the outer gap is at least $16L_i$. Thus every outside normalized square is greater than $m^2+1/U^2$, whereas $\tau^2-m^2\le(9/(16U))^2+4/H$. This proves every required sign with room for rounding.
+
+\lead{Encoding at fixed axes}
+On the original grid scaling distances by $4HM^2R$ clears all position denominators. Positions have at most $2P+O(k)$ bits and squared radii at most $4P+O(k)$. For rational coordinates on either grid, $\theta$ has only $O(k)$ significant bits after removing powers of two. The step construction gives $\theta=2^jl$ with $l=O(H)$ and $0\le j\le P$. Thus $\theta^2/R$ costs at most $P+O(k)$ bits and $\tau$ adds $O(k)$. The first coordinate has denominator dividing $2H$ and magnitude $O(R)$. The centers and, on the second grid, the radii $RT(v+1/v)/2$ meet the same bound. When charging rational squared radii use the first grid and scale distances by $2^{p-P}$ for $p=\floor{2P/3}$. Positions cost at most $2P-p+O(k)$ bits and squared radii $2p+O(k)$. Scaling preserves \eqref{eq:parabolic-chart} with changed $A$ and $\lambda$.
+
+\lead{One integer frame}
+Set $h=2^{\ceil{P/3}}$, $s=2h^2+1$. Use the orthogonal columns of length $s$
+\[
+ v_1=(-1,2h^2,2h),\qquad v_2=(2h^2,-1,2h),\qquad
+ v_3=(-2h,-2h,2h^2-1).
+\]
+First use $T=T^0$ and put $J=2^{32}M^2$. Apply the matrix of these columns times $J$ to all positions. The similarity scale is $S=Js$. The new centers are integral, since $MT$ is integral, and the new squared radii are integers.
+
+For a transformed row round the coefficients in the unimodular basis $v_1,(0,1,0),(0,h,1)$ to nearest integers. The displacement has length at most $2s$, and its component normal to $v_1$ has length at most $2/h$. Indeed subtract $v_1/(2h^2)$ and $v_1/(2h)$ from the last two basis vectors respectively. Dividing by $S$, these errors are at most $\xi=2^{-24}/M^2$ and $\xi/R$ since $h^3\ge R$. In \eqref{eq:parabolic-normal} the change due to the last two coordinates is at most $40\xi$ by expanding the squared distances before dividing by $\theta^2\ge1$. Each center and data coordinate in these two directions has magnitude at most $2R$ before the similarity. A normalized horizontal distance up to three changes its square by at most $7\xi$. A larger one stays above $3-\xi$, forcing a miss. Thus every sign survives and all rows remain distinct. The positions cost $\log(SR)+O(1)=(5/3)P+O(k)$, and squared radii at most twice that. This proves the isometry upper bounds for positions and squared radii with the same elementary frame used next for radii.
+
+\lead{Integer radii with one short denominator}
+Individual rational radii on the second grid could have a large least common multiple. We need a supply of rational parameters with \emph{both} directions of division controlled.
+
+\begin{lemma}\label{lem:divisor-mesh}
+For each sufficiently large $k$ there is a positive integer $B$ of $o(k^2)$ bits such that the $u\in[1,2]$ with $Bu,B/u$ integral are $2^{-3k+2}$-dense in this interval.
+\end{lemma}
+\begin{proof}
+Fix $0<\epsilon<1$ and $N=2^{\ceil{\epsilon k}}$. Choose $32k$ independent uniform integers $m_j\in[N,2N)$. Put equal mass on the logs of all subset products modulo one, with multiplicity. At each integer frequency $1\le |t|\le2^{7k}$ the expected squared absolute Fourier coefficient is at most $(3/5)^{32k}$ for large $k$. Indeed each independent factor contributes $(1+\Re\mathbb E \exp(2\pi \mathrm i t\log m_j))/2$.
+
+We verify the uniform estimate. Take $t>0$ by conjugation. Through $N^{1/2}$ the Riemann sum after factoring out the phase at $N$ has error $O(t/N)$ and the integral on $[1,2]$ is $1/(1+2\pi\mathrm i t/\ln 2)$, of modulus below $0.12$. Above this range put $b=\log_N t$, $j=\ceil{b+1/4}$, bounded in terms of $\epsilon$. For $j=1$ the monotone derivative of $t\log x$ has order $N^{b-1}$, between orders $N^{-1/2}$ and $N^{-1/4}$. For $j\ge2$ put
+\[
+               H=\floor{\min(N^{1/2},N^{(j-1/8-b)/(j-1)})}.
+\]
+Take $j-1$ successive forward differences with increments from $HN^{-1/(16j)}$ to $H$. The derivative is the iterated integral of the original $j$th derivative. It is monotone, has constant sign and has size comparable to $N^{b-j}\prod h_i$. This lies between constant multiples of $N^{-13/16}$ and $N^{-1/8}$. Before the losses from small increments the exponent is $-1/8$ without the cap and greater than $-5/4+(j-1)/2\ge-3/4$ with it.
+
+For a monotone derivative of constant sign and absolute value between $\zeta$ and $1/2$ the exponential sum is $O(1/\zeta)$. Telescope successive differences of exponentials after dividing by $\exp(2\pi\mathrm i\,\Delta f)-1$, whose reciprocal has size and total variation $O(1/\zeta)$ by the cotangent identity. Thus the final sums are $o(N)$. For a sequence bounded by one on an interval of length $N$, extended by zero, averaging $H$ translates and applying Cauchy--Schwarz gives
+\[
+ \left|N^{-1}\sum z_n\right|^2
+   \le 2/H+(4/H)\sum_{h=1}^H
+         \left|N^{-1}\sum z_{n+h}\overline z_n\right|.
+\]
+Here $H$ grows polynomially and the discarded increments are $o(H)$ at each of boundedly many steps. This proves the uniform estimate.
+
+The expected sum of absolute nonconstant coefficients through $Q=2^{7k}$ is at most $2Q(3/5)^{16k}=o(1)$. Fix a list making this less than $1/2$. Convolution with the Fejér kernel $Q^{-1}|\sum_{a=0}^{Q-1}\exp(2\pi\mathrm i ax)|^2$ is everywhere at least $1/2$. Outside circular distance $2^{-3k}$ the kernel is at most $2^{6k}/(4Q)$, so the subset logs are that dense. Divide each subset product by the largest power of two not exceeding it, and include both endpoints. Exponentiating gives the claimed mesh. Take $B=2^{32k(1+\log N)+1}\prod m_j$. Both divisibilities hold. The cost is $O(\epsilon k^2+k)$ with absolute constants and the construction works eventually for every fixed $\epsilon$. Hence the minimum cost is $o(k^2)$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:parabolic-precision}]
+On the second grid replace $v$ by a mesh point $u$ in the queries alone. The values $T'=u-1/u$ stay in $[1,2]$ for large $k$ and differ from $T$ by at most $8\cdot2^{-3k}$. The change in \eqref{eq:parabolic-normal} is at most $32\cdot2^{-3k}=o(M^{-2})$. Now take $J=2^{32}M^2 B^2$ in the same frame. The centers are integral since $BT'$ is integral, and the radii $SRT'(u+1/u)/2$ are integral as well. The rounding estimates still hold, and the additional $2\log B$ bits are $o(k^2)$. This proves the final leading coefficient. The mesh argument is an existence proof.
+\end{proof}
+\sources{The \recent{c2-sharp-height}{fixed chart}, \recent{c2-turn}{rotated determinant} and \recent{c2-compass}{integer radii}. The common orthogonal frame above also supplies the rotated position bound.}
+\else
+In particular the integer upper construction is available for unrestricted balls. The coefficient in the lower bound uses the chart. Theorem~\ref{thm:product-cost} gives the order without the chart.
+
+Let $L_i$ denote the minimum diameter of a height-$i$ horizontal block. Let $\alpha_iD$ be the sum of sibling gaps at vertical depth $i$, so $\sum\alpha_i\le1$. A site $(a,y,z)$ tests positivity of $G(T)-(A-a)^2$ for the quadratic $G(T)=2yT/\lambda-zT^2/\lambda-y^2-z^2$. For $6\le i\le k-8$ choose a vertical depth-$i$ block with enlarged span $d\le12D/2^i$ including its two outsiders and sibling gap $e\le8\alpha_iD/2^i$. In a minimizing height-$(i+2)$ block use an interior grandchild. Interpolation at the vertical outsiders and horizontal extremes gives
+\begin{equation}\label{eq:parabolic-step}
+              \frac{L_{i+2}}{L_{i-1}}
+         \ge \frac{D^2}{2\sqrt2\,de}
+         \ge \frac{4^i}{192\sqrt2\,\alpha_i}.
+\end{equation}
+Taking every third index and using $\prod\alpha_i\le r^{-r}$ on $r=k/3+O(1)$ chosen levels gives
+\begin{equation}\label{eq:parabolic-tail}
+  \log(L_{k-b}/L_a)\ge k^2/3+(k/3)\log k-O(k)
+\end{equation}
+for any fixed positive integer $a$ and fixed integer $b\ge0$. Discarding boundedly many end levels costs only $O(k)$ in the lower sum. In increasing label order the smallest gap is at most $L_1$, giving the aspect lower bound.
+With equal widths the corresponding entropy deficits over interior levels control both outer gaps, giving the second coefficient. Coordinate costs then follow by clearing the denominators forced by the squared distances. For integer radii a divisor mesh simultaneously approximates a parameter and its reciprocal.
+\sources{The \derivation{11-parabolic}{three-level interpolation, arithmetic lower bounds and matching constructions}.}
+\fi

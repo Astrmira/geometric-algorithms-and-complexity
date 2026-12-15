@@ -1,0 +1,96 @@
+\ifproofdetails
+\lead{What a hard order of disks requires}\label{sec:history}
+Let $D_k$ be the strong hitting number at threshold $k$ for disks on prefixes of $N$ ordered planar sites. For sites in general position the cost $T_k$ of all balls on \hyperref[sec:lacunary]{the lacunary lift} satisfies
+\[
+                 D_k\le T_k\le1+D_{k-4}\qquad (k\ge5).
+\]
+We examine two necessary conditions for large $D_k$. One counts changes of a random diagram and one controls the time distribution of actual hits.
+
+\lead{The history of nearest sites}
+Fix a square containing in its interior the centers of strict witnesses for all disk traces on the whole list. Assume no three collinear or four cocircular sites, no bisector through a corner or containing a side, and no circumcenter on the boundary. Perturbations preserving old strict traces and a generic square allow these choices. Keep label 1 and include each of the remaining labels independently with probability $q$. At each nonempty prefix clip the retained Voronoi diagram to the square. A vertex record consists of its defining sites and the face of the square containing it in relative interior. It uses one site at a corner, two on a side, or three in the interior. Let $h(q)$ be the expected number of distinct records seen through all prefixes.
+\else
+\lead{Necessary conditions on a hard order}\label{sec:history}
+Let $D_k$ be the strong hitting number at threshold $k$ for disks on prefixes of $N$ ordered planar sites. For sites in general position the cost $T_k$ of all balls on the lift just constructed satisfies
+\[
+                 D_k\le T_k\le1+D_{k-4}\qquad (k\ge5).
+\]
+We examine two necessary conditions for large $D_k$. One counts changes of a random diagram and one controls the time distribution of actual hits.
+
+Fix a square containing in its interior the centers of strict witnesses for all disk traces on the whole list. Assume no three collinear or four cocircular sites, no bisector through a corner or containing a side, and no circumcenter on the boundary. Perturbations preserving old strict traces and a generic square allow these choices. Keep label 1 and include each of the remaining labels independently with probability $q$. At each nonempty prefix clip the retained Voronoi diagram to the square. A vertex record consists of its defining sites and the face of the square containing it in relative interior. It uses one site at a corner, two on a side, or three in the interior. Let $h(q)$ be the expected number of distinct records seen through all prefixes.
+\fi
+\begin{proposition}\label{prop:history}
+For $1/k\le p\le1$,
+\[
+                 D_k\le pN+1+C e^{-pk/12}h(p/2).
+\]
+In particular $h(q)\le A qN$ on $[1/(2k),1/2]$, $A\ge1$, implies $D_k=O((N/k)(1+\ln A))$. If $r=N/k\to\infty$ and $D_k\ge c r\ln r$, then $h(c\ln r/(4k))=\Omega_c(r^{1+c/24}\ln r)$.
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+Start with the retained set at $p$. For a missed disk on a prefix use its full-trace witness. Its center lies in a clipped cell of a nearest retained site. Each hit is strictly nearer than this site. The comparison is affine in the center. By planar Carath\'eodory the center is a convex combination of at most three cell vertices. Some vertex therefore has at least $k/3$ hits strictly nearer than its defining sites.
+
+For one possible record let $d\le3$ count defining labels other than 1 and let $b$ be the last defining index. The ordered conflict list consists of all labels strictly nearer at this vertex. Ignore a record with label 1 in conflict. Write $l_0$ for the number of conflicts through $b$. A record appears exactly when the defining sites are retained and the first $l_0$ conflicts are skipped, since a retained conflict prevents every subsequent appearance. This contributes $q^d(1-q)^{l_0}$ to $h(q)$. Let $L$ count skipped initial conflicts up to the first retained one or exhaustion, setting $L=0$ if the record never appears. For $s\ge1$,
+\[
+ \Pr(L\ge s)\le p^d(1-p)^{\max(s,l_0)}
+       \le8(p/2)^d(1-p/2)^{l_0}e^{-ps/4}.
+\]
+Use $\max(s,l_0)\ge s/4+3l_0/4$ and $(1-p)^{3/4}\le1-p/2$.
+
+Put $k'=\ceil{k/3}$. At an active prefix every hit charged to this record lies among the first $L$ conflicts. For $2^jk'\le L<2^{j+1}k'$ buy a disk-\emph{prefix} net on those $L$ at threshold $k'$. An unrestricted disk net could select labels arriving too late. The trace count is polynomial by multiplying the disk count by the number of cuts. The VC bound costs $O(2^j(j+1))$ sites. Since $pk\ge1$, summing $2^j(j+1)e^{-pk2^j/12}$ gives $O(e^{-pk/12})$. The claimed estimate follows by addition of expectations. For the two consequences take $pk=\max(1,24\ln A)$ or use all sites if this exceeds $k$, and take $pk=c\ln r/2$ respectively. In the latter case $k\ge c\ln r$ by the trivial net.
+\end{proof}
+
+A random order gives $\mathbb E h(q)=O(1+qN)$. Conditional on the retained length the retained list is uniformly ordered. At insertion $m$ every new vertex has the last site as a generator. Conditional on the unordered first $m$ sites this site is uniform. The clipped planar diagram has $O(m)$ vertices with at most three generators each, giving a bounded expected number of new vertices.
+
+\lead{Quadratic history can coexist with linear nets}
+Use $m$ points $A_i=(x_i,1-x_i^2/2)$ with increasing $x_i\in(0,1/4)$ followed by $m$ points $B_j=(0,-b_j)$ with decreasing $b_j\in(1/4,1/2)$. A circle tying $A_i,B_j$ has center
+\[
+ t=\frac{1-3x_i^4/4-b_j^2}{2(1+x_i^2/2+b_j)},\qquad
+ a=x_i^3/2+tx_i,\qquad C=(a,t).
+\]
+The difference of squared distances from the first parabola and $B_j$ vanishes with its derivative at $x_i$ and has second derivative $3x^2+2t>0$. Earlier $B$'s lie strictly farther away. Change $B_j$ to $(\gamma b_j^2,-b_j)$ for small positive $\gamma$, moving the centers slightly to maintain the ties. Choose generic nearby parameters on the two parabolas to avoid degeneracies, possible since neither has a line or circle arc. Enclose all ties in the square. Every retained cross pair gives an edge at its second insertion and a vertex accounts for at most three pairs, so $h(q)=\Omega(q^2m^2)$. A disk cuts each parameter order in a bounded number of intervals by the quartic inequality. Intersecting with a prefix preserves this property and equal rank spacing gives $D_k=O(N/k)$.
+
+\lead{How quickly the hits must recur}
+\else
+A missed disk center is a convex combination of at most three vertices of a clipped cell. Some vertex has at least $k/3$ conflicts. Sampling at rate $p$ instead of $p/2$ discounts the cost of their repair exponentially in $pk$, since all conflicts through the record time must have been skipped.
+\fi
+\begin{theorem}\label{thm:recurrence}
+Allow repeated planar sites. Fix $\xi>0$, $A\ge0$ and a prescribed family of groups of labels of total size at most $N(1+\ln r)^A$, $r=N/k\to\infty$. Include the whole list as a group. One selection of at most $\xi r\ln r$ labels has the following property for every disk with at most $k$ hits through time $u$ and no selected hit through $u$. Count hits in the same group in two windows,
+\[
+         m=\#(u-b,u],\qquad f=\#(u,u+a],\qquad 1\le a\le b\le N,
+\]
+with positions beyond the list empty. Then
+\begin{equation}\label{eq:recurrence}
+ \frac mk\ln r\le C_{A,\xi}
+     \bigl(\ln(2+\ln r)+\ln(b/a)+2\ln(1+f/k)\bigr).
+\end{equation}
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+On a list of $M$ labels consider $P$ disk traces of size at most $K\le M$ with pairwise symmetric difference at least $s$, $0<s\le K$. We use
+\[
+              P=O((M/s)(K/s)^2[1+\ln(2+M/s)]^3).
+\]
+Sample $\ceil{C(M/s)\ln(2P)}$ times with replacement for $P\ge2$. With positive probability there are no collisions and every count is $O((K/s)\ln(2P))$ by the union bound and the binomial tail. Lift to three-dimensional halfspaces and apply the shallow count of Section~\ref{S13}, linear in the sample size times the square of one plus the maximum count. This gives the estimate with $\ln^3(2P)$ instead of the last factor. First use $\ln^3(2P)=O(\sqrt P)$ to obtain $P=O((M/s)^6)$ and then substitute.
+
+Round $a$ down to a dyadic multiple $a'$ of $k$, using $k$ if $a<k$, and $b$ up to such a $b'$. Then $b'/a'\le4b/a$. At each multiple $v$ of $a'$ through the first one at least $N$ form lists $I=G\cap(v-a'-b',v]$ in each group $G$. At the first $v\ge u$ the past window is contained and there are at most $f+k$ hits after $u$ in $I$. Total list size for the scales is $O(N(1+\ln r)^A b'/a')$.
+
+Use dyadic $\alpha$ from 1 down to the first value at most $1/\ln r$, and dyadic $B$ from 1 up to the first at least $r$. Target $m\ge\alpha k$ and $f\le Bk$. In each list of size at least $\alpha k$ pack the static disk traces of size at most $\min(|I|,(2+B)k)$ maximally at difference $s=\alpha k/8$. The preceding estimate bounds the total number of representatives for this tuple by
+\[
+               O\bigl(r(1+\ln r)^{A+6}(b'/a')(2+B)^2\bigr).
+\]
+The relevant disk agrees up to fewer than $s$ differences with a representative having at least $7\alpha k/8$ hits through $u$. Its first $\ceil{\alpha k/2}$ labels lie in the prefix and at least three quarters of them belong to the original disk. Use these initial lists, ignoring shorter representatives.
+
+Make $\floor{\xi r\ln r/2}$ independent uniform draws on the entire sample. In a fixed initial list the expected number is at least $c\xi\alpha\ln r$. Conditional on the count the draws there are uniform. A constant number forms a relative $3/4$-net for disks with probability at least $1/2$. Independent groups of draws and the binomial tail bound failure by $C'e^{-c'\xi\alpha\ln r}$. On failure buy a deterministic constant-size net. Perform these repairs only when
+\[
+ c'\xi\alpha\ln r\ge(A+14)\ln(2+\ln r)+\ln(b'/a')+2\ln(2+B).
+\]
+Over $O((1+\ln r)^4)$ tuples the expected repair cost is $o(r)$. Fix a successful budget. For $m/k\ge1/\ln r$ choose $\alpha\le m/k<2\alpha$ and $B$ the smallest upper choice for $\max(1,f/k)$. A missed disk must fail the displayed condition, giving \eqref{eq:recurrence}. Smaller $m$ is immediate.
+\end{proof}
+
+If $D_k\ge c r\ln r$ and $\xi<c$, the residual traces still need $(c-\xi)r\ln r$ marks or more. Truncate each at its $k$th hit. For fixed $\alpha>0$, $m\ge\alpha k$ forces at least $kr^{\delta\alpha}$ further hits in the group within $\floor{b/r^{\delta\alpha}}$ steps with $\delta=1/(8\max(1,C_{A,\xi}))$. First use $a=1$, $f\le1$ to get $b\ge r^{4\delta\alpha}$, then insert the indicated window length in \eqref{eq:recurrence}. One can impose all pairs of dyadic rank intervals in the two coordinates by stopping both rank trees at size $k$, for total group size $O(N(1+\ln r)^2)$.
+
+At the $k$th hit time $t$ define age $t-i+1$. The fraction with ages in $(h,H]$ is $O_{A,\xi}((\ln(2+\ln r)+\ln(H/h))/\ln r)$ by using $u=t-h$, $b=H,a=h$ if $t>h$. The fraction of age at most $k$ has the same bound without $\ln(H/h)$ by using $u=t,a=b=k$. Thus every subsequential weak limit of the empirical distribution of $\max(0,\ln(\mathrm{age}/k))/\ln r$ has bounded density. Apply the open interval inequality for weak convergence, rounding endpoints outward and using the short-age bound at zero.
+\sources{The \recent{c1-lacunary-disk-prefix-history}{diagram history} and \recent{c1-disk-prefix-local-avalanche}{local recurrence estimate}.}
+\else
+Round window lengths to multiples of $k$ on dyadic scales. Pack disk traces on each enlarged list in symmetric difference and retain the initial hits of each representative. A common random sample fails to hit every disk covering three quarters of such a list with probability exponentially small in $(m/k)\ln r$. Paying for local repairs against the number of lists and the shallow packing count gives \eqref{eq:recurrence}.
+\fi

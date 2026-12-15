@@ -1,0 +1,94 @@
+\ifproofdetails
+\lead{Common heights in a correlated table}\label{sec:pencils}
+Consider the full list in Theorem~\ref{thm:correlated}, keeping at each threshold all tests in the prescribed blocks with at least $b$ surviving identities. Keep one representative per identity per leaf, chosen consistently across all tests. We ask whether the signs on these representatives admit a realization by open balls in three dimensions.
+
+\begin{lemma}\label{lem:height-grid}
+A label survives the deletion process if each prefix of either stored word satisfies
+\[
+                       8\,\#\{\text{zeros}\}-r+d/16\ge0
+\]
+at its length $r$, for sufficiently large $d$. Suppose four labels at one level and four at another are available in a common block, with every pair from opposite sides selected by a block test taking just that pair among the eight. In any strict affine realization in $\R^4$, give all sites a common nonconstant affine height. Mark any three of the four labels on each side. Among the six intervals spanned by their heights in that block, two are disjoint.
+\end{lemma}
+\begin{proof}
+Complete a label satisfying the prefix inequalities by uniform independent bits. The two walks start their continuations at height at least seven by the terminal zero. The exponential with base $2/3$ of each walk is a nonnegative supermartingale since $((2/3)^7+3/2)/2<1$. Stopping at first failure bounds each failure probability by $(2/3)^7$. At each other internal level exactly one terminal bit is stored. At least $d/8-d/64-2$ of these bits are zero. Their independent partners give at least $b$ double zeros except with exponentially small probability. Hence with probability greater than one half at least $b$ labels pass the prefix condition, and no first deletion among these eligible labels is possible.
+
+If the six intervals intersect pairwise, they share a height. Mix two representatives of each marked identity to reach it. All required signs persist on the resulting six points of affine dimension at most three. The spare labels give singleton and empty tests, and every opposite pair can be isolated. Appending a constant coordinate within this affine space contradicts Lemma~\ref{lem:six-forms}.
+\end{proof}
+\fi
+\begin{theorem}\label{thm:pencils}
+Fix $r$ and let $d$ be sufficiently large in terms of $r$. Put $n=\floor{d/100}$. In any block of depth $50n-1$ the following restrictions preclude a three-dimensional ball realization. Color identities with $r$ colors. Within each color independently, allow a common M\"obius transformation finite at the designated representatives. Require the transformed representatives of each identity to lie on a line, with the lines of the color either parallel or concurrent.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+By Hales--Jewett~\cite{DHJ}, some fixed grid $[0,B]^2\cap\Z^2$ always contains a monochromatic copy
+\[
+             (i,j)+w\big(\{0,1\}\times\{-60,\ldots,110\}\big),\qquad w\ge1.
+\]
+Indeed use the pattern as alphabet, color a word by the translated sum of its letters, and use the number of variable positions of a combinatorial line for $w$.
+
+Choose a constant $L>4r(B+1)^3+4$ and use levels $h_i=\floor{d/2}+Li$ and indices $g_j=\floor{D_0/2}+nLj$. In a horizontal query word put a single one at a uniform interior position of each gap $(h_i,h_{i+1})$, independently. In the vertical word do the same in the reversed gaps $(d-h_{i+1},d-h_i)$. All other bits are zero. Every such pair has at least $d-1-2B$ surviving matches by Lemma~\ref{lem:height-grid}, including all displayed levels. Color grid points by the indicated identities. Some fixed $(i,j,w)$ and color work on at least $1/(r(B+1)^3)$ of all word pairs. Fix everything except the two choices in the gap after $h_i$ and its reversed partner, retaining this fraction.
+
+At height $h_i$ only the vertical choice affects the label, and at $h_{i+w}$ only the horizontal choice does. There are at least four successful choices on each side by the bound on $L$. They can be recombined arbitrarily, retaining the color at all indicated indices. Mark three on each side and reserve the fourth. Use index offsets $0,50$ in units $nLw$ and the coarse slope $50n$. All sixteen pairs have their coarse tests.
+
+To go from any marked identity to any other requires one or two jumps between sides. Replace the first jump by three alternating steps of slopes $n(51,-52,-53)$ in order, and the second, when needed, by $n(54,-55,-59)$. At each step the intercept makes the test pass through its starting identity, using the prescribed pair of words. On an upward jump the index offsets are $(0,51,103,50)$ or $(0,54,109,50)$, and on a downward jump they are $(50,-1,-53,0)$ or $(50,-4,-59,0)$. All endpoints have the same color. All indices along every test stay within $O_r(d)+59nd$ of $D_0/2$, so the entire tests are available. The successive depths are the absolute slopes minus one, increasing by at least five. At each depth $v$ the integer threshold $qb2^{3d-v}/2$ selects exactly this depth and is in the required band, since $\log_2 N=4d+O(\log d)$ and its own logarithm lies between $2.41d+O(\log d)$ and $2.50d+O(\log d)$.
+
+Shrink the finitely many balls slightly to make all signs strict. After the common transformation each test on the color has a signed sphere or plane equation. Indeed inversion exchanges the constant and quadratic coefficients on multiplying by the positive squared norm. In homogeneous coordinates $(1,p,\|p\|^2)$ the linear action also covers intermediate images at infinity, with positive normalization at the final finite images.
+
+For parallel lines use a common unit projection $t$ and height $t$. For concurrent lines use signed distance $t$ along each line from the common point and height $t^2$. Both heights are nonconstant affine functions of the four lifted coordinates. Start with the height interval $I$ of the first identity over the coarse block. Suppose the current source heights in a parent are contained in $I$. At the next depth there are at least 32 daughters, each selected separately on both the source and destination lines within this parent. Drop groups containing an end site on either line, at most four groups in total. Every remaining test must be a bounded ball, since a half-line or the outside of an interval selecting any sites would include an end. Its group is consecutive on each line.
+
+Enlarge each remaining group to the two neighboring sites in the parent. These signed intervals have depth at most three, since groups three or more positions apart have disjoint enlargements and ties cannot straddle groups. In the concurrent case drop those whose enlargements contain zero on either line, losing at most six. Heights on an enlargement vary monotonically and the height intervals have depth at most six. Both roots of the ball equation on each line lie inside its enlargement. On parallel lines their mean is the common projection of the center. On concurrent lines their product is the squared distance of the center from the common point minus the squared radius, positive and between the squared roots. Thus the destination enlargement meets $I$. At most twelve destination enlargements contain an endpoint of $I$. Since $4+6+12<32$, some daughter has its destination heights contained in $I$.
+
+Iterating shows that every pair of marked coarse intervals intersects, contradicting Lemma~\ref{lem:height-grid} on the transformed lifts.
+\end{proof}
+\sources{The \recent{c1-shear-pencil}{line restriction} and \recent{c1-shear-colours}{finite color extension}.}
+
+\lead{A quantitative condition without a line restriction}
+Fix integers
+\[
+ \frac d4\le h\le\frac d3,\quad
+ \frac{2d}3\le k\le\frac{3d}4,\quad
+ \frac{D_0}2\le G\le\frac{2D_0}3,\quad
+ .45d\le u\le .55d,\quad \frac d{1000}\le n\le\frac d{900}.
+\]
+Take a depth-$u$ block $Z$, $s=u+1$ and coarse index $G+s\ell$ at level $\ell$. Take two independent uniform query words $X,Y$, with $X_h,X_k,Y_{d-h},Y_{d-k}$ fixed to zero. Defer the choice of $X_{h+1},X_{h+2}$ and $Y_{d-k+1},Y_{d-k+2}$. The sixteen completions select all pairs between four labels at each of $h,k$. Require every completion to satisfy the prefix inequalities of Lemma~\ref{lem:height-grid} for both entire words and to have at least $b$ double zeros. This fails with probability $o(1)$. Indeed the inequalities hold automatically up to length $d/16$, then a binomial tail applies with at most eight prescribed bits. Outside the prescribed positions the double zeros are independent with probability $1/4$. Take a union bound over all prefixes and completions.
+
+Choose the deferred bits uniformly and independently. Choose one of twelve roles uniformly, specifying a starting side, one of two triples and a step within the triple. Use the two selected labels, alternating as in the preceding proof. The slopes in order are
+\[
+       s+a,\quad -(s+c),\quad -(s+a+c),
+       \qquad (a,c)=(n,2n)\ \text{or}\ (4n,5n).
+\]
+Each triple starts and ends at the coarse indices. Its three steps correspond to offsets from depth $u$ in the ordered list
+\[
+                            0,n,2n,3n,4n,5n,9n .
+\]
+For the chosen step take a uniform descendant $B$ of $Z$ at the preceding offset and all its $L\ge2^n$ daughters $F$ at the new offset. The third and fourth steps in this list thus use the same intermediate depth. All slopes have magnitude below $.57d$ for large $d$. The two intermediate displacements together are at most $2(.57d)(d/2)$. Every test index over all levels lies between $G-1.14d^2$ and $G+1.71d^2$. These whole tests are legal, and thresholds $qb2^{3d-v}/2$ at the depths $v\in[.45d,.57d]$ lie strictly inside the band.
+
+\begin{theorem}\label{thm:shear-defect}
+For a strict affine realization in $\R^4$ choose a nonconstant affine height common to all representatives, possibly after the outer choices but before the deferred bits and role. Write $I_C(F)$ for the interval spanned on identity $C$ in $F$. For source $A$ and destination $D$ allow any closed extensions $I_C(F)\subseteq J_C(F)\subseteq I_C(B)$ on the two identities. Then
+\[
+ b_*=\min\left\{1,\frac{\#\{F:J_A(F)\cap J_D(F)=\varnothing\}
+                    +2\max_x\#\{F:x\in J_D(F)\}}{L}\right\}
+       \quad\text{satisfies}\quad \mathbb E b_*\ge\frac{1-o(1)}{108}.
+\]
+Use zero on failed outer choices. This applies in particular to open balls in three dimensions by lifting.
+\end{theorem}
+\begin{proof}
+Fix a successful outer choice and extensions for every role and pair. In each marked three by three subgrid, two coarse intervals are disjoint by Lemma~\ref{lem:height-grid}. Connect them by the first triple for opposite sides, or both triples via a marked opposite label for equal sides. Fix the initial interval $I$ and follow uniform nested daughters. As long as the current parent interval of the source lies in $I$, the destination daughter interval stays in $I$ unless the two extensions are disjoint or the destination extension contains an endpoint of $I$. The probability of first failure at this step is bounded by the unconditional mean of $b_*$ for that role and pair, because the parent is marginally uniform. Failure must occur by the last step. No role is used twice, so the sum of all twelve means over all nine pairs is at least one. Averaging over the two spare labels includes every pair with probability $9/16$. Division by $16\cdot12$ proves the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:skew}
+Suppose each identity is carried by its own arbitrary line in a three-dimensional ball realization. Fix one realizing ball per test and a common linear projection nonconstant on all lines. Choose additionally a uniform daughter. Project its ball center orthogonally onto the two lines and read both feet in the common scalar projection. With probability at least $1/200$ for large $d$, more than $1/2000$ of the destination representatives in the parent have heights strictly between the two feet.
+\end{corollary}
+\begin{proof}
+On either line each group is consecutive, with no ties between groups. Enlarge each group by $M=\floor{L/2000}+2$ groups in either direction, clipping at the ends. This gives depth at most $2M+1$. Omit the two end groups on the source and the first and last $M$ groups on the destination. Elsewhere each foot lies between the outer endpoints of the immediately adjacent groups, by the midpoint formula for the chord. Thus the source foot belongs to its extension. If it lies outside the destination extension, at least $M-1$ complete destination groups lie strictly between the feet. Each group has the same size. Writing $p$ for the conditional fraction with the asserted separation gives
+\[
+               b_*\le p+(2+2M+2(2M+1))/L\le p+6/2000+16/L .
+\]
+Average and use $1/108-6/2000>1/200$.
+\end{proof}
+These restrictions leave arbitrary three-dimensional realizations open. The comparison distribution in Theorem~\ref{thm:shear-defect} is essential to its conclusion.
+\sources{The \recent{c1-shear-defect}{averaged comparison}.}
+\else
+A four-by-four array of opposite pairs isolates each pair by a test. If three intervals of lifted heights on each side all intersect, mix representatives to reach one height. The six resulting rows have affine dimension at most three. The spare labels supply singleton and empty selections, contradicting the planar graph argument in Lemma~\ref{lem:toggle} after homogenizing in this affine space. A monochromatic grid from Hales--Jewett~\cite{DHJ} forces just such an intersection under the line restrictions. A quantitative version counts disjoint extensions and overlaps of daughter intervals. Following a random nested chain among twelve roles gives expected truncated defect at least $(1-o(1))/108$. This excludes the stated families of lines. Realizability by arbitrary three-dimensional balls remains open.
+\sources{The \derivation{12-reshuffle}{permutation and eight-dimensional construction} and \derivation{12-pencils}{monochromatic grid and quantitative height bounds}.}
+\fi

@@ -1,0 +1,104 @@
+\phantomsection\lead{Halfspace nets on ruled surfaces}\label{sec:scroll}
+The intermediate order can already be seen on a surface swept out by lines. For a fixed surface there is a local test for its occurrence.
+
+\begin{theorem}[Ruled surfaces]\label{thm:ruled}
+Consider a nonempty semialgebraic family $u(t)+yv(t)$ in $\mathbb R^4$ with one real parameter $t$, $v(t)\ne0$ and $y\in\mathbb R$. For arbitrary finite labeled samples and affine halfspace tests the cost is
+$O(\min\{N,R(1+\alpha(R))\})$ uniformly at fixed description format.
+Subdivide the parameter domain into points and open intervals of analyticity. The worst order for a fixed family, allowing arbitrary sample size, is
+\begin{itemize}
+\item $\Theta(1)$ if there are finitely many distinct lines,
+\item $\Theta(R)$ for infinitely many lines if on each open piece they lie in a common affine three-flat, allowed to vary with the piece,
+\item $\Theta(R(1+\alpha(R)))$ otherwise, already on every open parameter rectangle in a nonflat piece.
+\end{itemize}
+\end{theorem}
+
+\ifproofdetails
+\input{chapters/11-rulings}
+\else
+\begin{proof}[Proof outline]
+Write a score as $q_i(t)+l_i(t)y$. The vector on its zero graph in homogeneous coordinates lies in a four-space. After a bounded subdivision depending on $i$ alone, every other score on that graph either vanishes identically or has at most three zeros. To see this, divide the coordinate functions by a nonvanishing basis function, differentiate and use Rolle inductively. In a counting layer of Section~\ref{sec:guards} choose regularly spaced guards. Mark the hits in a single piece between guards where $l_i$ has fixed nonzero sign. In a private alternation $ijiji$ of like directions the middle three comparisons on the $i$ graph have signs $-,+,-$. At an endpoint use its own positive comparison or the adjacent guard if the directions oppose. The only exceptions are gaps meeting a division point of $j$ and the two end gaps. In the repair of Section~\ref{sec:ends}, choose more distinct flanking gaps than there are exceptions. Only after fixing a family satisfying \eqref{eq:load} delete marks in the union of its exceptional gaps. Cauchy--Schwarz bounds their cost. The resulting five-letter exclusion gives the order-three word bound. The \derivation{11-rulings}{full argument} also treats curved fibers.
+
+For a nonflat piece a generic hyperplane cuts the lines along a curve spanning it. Its first four jets are independent somewhere by analyticity. At that point perturb the hyperplane to prescribe an arbitrary cubic jet and shift each site along its line to encode the height of a hard cubic table. A flat piece uses three-dimensional halfspace nets, and a moving line has a two-dimensional open projection somewhere, giving the linear lower bound. Two extreme samples suffice per fixed line.
+\end{proof}
+\fi
+\sources{The \pencilsrc{ruled-surfaces}{ruled upper bound}, \pencilsrc{ruled-dichotomy}{local converse} and \pencilsrc{exceptional-strips}{exceptional strips}.}
+
+\begin{lemma}\label{lem:scroll}
+The worst strong net cost for the full planar family
+\begin{equation}\label{eq:scroll}
+                 q(t)+l(t)y<0,\qquad \deg q\le2,\quad \deg l\le1
+\end{equation}
+is $\Theta(R(1+\alpha(R)))$. These are precisely the affine signs on $(t,t^2,y,ty)$.
+\end{lemma}
+\begin{proof}
+The upper bound follows from Theorem~\ref{thm:ruled}. We need the following orientation in the lower bound.
+For the lower bound start with a strict hard cubic table $z-p_2(t)-at^3<0$ of Chapter~\ref{ch:cubic}. Subtract a common large multiple of $t^3$ from the heights and the cubics so that all $a<0$. Set
+\[
+                y=t^2+\eta z,\quad q=-t^2-\eta p_2,\quad l=1-\eta at .
+\]
+The score equals $\eta(z-p_2-at^3)-\eta^2atz$, preserving the entire table for small positive $\eta$. Every $l$ now has positive slope.
+\end{proof}
+
+For use in the classifications below, write $\mathcal T(\ell,\beta)$ for the following three orders of $W_b(R)$, with $\ell\le\beta$,
+\begin{equation}\label{eq:three-orders}
+ \begin{cases}
+   \Theta(R) & b(\gamma)=O(\gamma^\beta),\\
+   \Theta(R(1+\alpha(R))) & b(\gamma)=O(\gamma^\ell),\
+                                    b(\gamma)\ne O(\gamma^\beta),\\
+   \Theta(R\ln R) & b(\gamma)\ne O(\gamma^\ell).
+ \end{cases}
+\end{equation}
+The middle case is empty for equal exponents. A lower witness at a nonzero scale parameter $\sigma$ with margin at least $c_0\sigma^u$ and residual at most $C_0\sigma^v$ works whenever $b(\gamma)\ne O(\gamma^{v/u})$. Indeed after fixing the finite table take arbitrarily small $\gamma$ with $b(\gamma)/\gamma^{v/u}\ge C_0 c_0^{-v/u}$ and put $\sigma=(\gamma/c_0)^{1/u}$. This allows table-dependent constants and gives no bit bound.
+
+\begin{theorem}\label{thm:guarded-scroll}
+In coordinates $(H,B,C,D)$ on $S^3$ consider
+\[
+                 F=(1+C)H+DB,\qquad G=DH+(1-C)B.
+\]
+The orders are $\mathcal T(3/2,3)$, even with $F=0$ exactly and only bounded open balls from the pole $(-1,0,0,0)$.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+Write $z=(H,B)$ and $r=\|(C,D)\|$. The matrix on $z$ has eigenvalues $1\pm r$, so $\|z\|^3\le2\|(F,G)\|$. At residual $O(\gamma^3)$ project to $H=0$. At $O(\gamma^{3/2})$ move $(C,D)$ to the unit circle and project $z$ onto the smaller eigendirection at cost $O(\gamma)$. The resulting approximants are
+\[
+                (-ty,y,1-t^2,2t)/(1+t^2)
+\]
+or belong to one exceptional line. Use the translated-error rule of \hyperref[sec:fixed-pencils]{the fixed-pencil argument} and Lemma~\ref{lem:scroll}. For arbitrary budgets use VC. Isolated labels on the common circle supply the linear lower bound.
+
+Take the lower table of Lemma~\ref{lem:scroll}, $q=q_0+q_1t+q_2t^2$, $l=l_0+l_1t$ with $l_1>0$. Set $b_0=\sigma y$, $h=-tb_0$, $Q=t^2+b_0^2+h^2$ and
+\[
+              (H,B,C,D)=(2h,2b_0,1-Q,2t)/(1+Q).
+\]
+Then $F=0$, $G=4b_0^3(1+t^2)/(1+Q)^2$. Use the score
+\[
+  -l_1 H+l_0 B+\sigma[(q_0-q_2)C+q_1D+q_0+q_2]
+    =\frac{2\sigma}{1+Q}\big(q+ly+q_2(1+t^2)b_0^2\big).
+\]
+It is positive at the indicated pole for small $\sigma$, and normalization leaves margin $\gtrsim_{\rm table}\sigma$. This proves the inverse-Ackermann lower bound and completes Theorem~\ref{thm:fixed-three}.
+
+For the full logarithm take the constant-horizontal-axis tables of Theorem~\ref{thm:tangent-window}, stretching the vertical unit so the tests on $(u,v)$ read $P=A u^2+E v^2+Iu+Jv+K<0$, $A\ge E>0$. In the same spherical formula put $b_0=\sigma(u+v)$ and $t=\sigma(u-v)$. With $\lambda=(A+E)/4$, $\mu=(E-A)/2$, $m=\sigma(I+J)/2$, $n=\sigma(I-J)/2$ the score
+\[
+ \tfrac12[\lambda(1-C)+\mu H+mB+nD+\sigma^2K(1+C)]
+                =\frac{\sigma^2 P+\lambda h^2}{1+Q}
+\]
+is positive at the same pole for small $\sigma$. Residual is $O_{\rm table}(\sigma^3)$ and normalized margin $\gtrsim_{\rm table}\sigma^2$. This proves the final line of \eqref{eq:three-orders}.
+\end{proof}
+
+\lead{Shared linear factors}
+\else
+The intermediate order comes from the planar scores $q(t)+l(t)y<0$, with $\deg q\le2$ and $l$ in any fixed two-dimensional space of polynomials of degree at most two. For $l$ linear, guard every $\ceil{N/(4R)}$th row. Discard the gap of the pole on a missed trace and take a heavier side. Five alternating private hits would force four roots of $l_iq_j-l_jq_i$, counting the sign fixed at the earlier guard. This gives the order-three word bound of Chapter~\ref{ch:cubic}. The reverse reduction uses $y=t^2+\eta z$, $q=-t^2-\eta p_2$ and $l=1-\eta at$ to reproduce $z-p_2(t)-at^3<0$ for small $\eta$. For general independent quadratics one partitions at critical points of their ratio and guards on the resulting intervals.
+\fi
+\begin{proposition}\label{prop:shared-factor}
+Suppose $F=HA,G=HB$ with real affine spherical forms and a common real zero. Let $Z$ be the triple zero locus of $H,A,B$. The sharp residual power for a linear upper bound is one for empty $Z$, $3/2$ for nonempty $Z$ with the three differentials independent on every tangent space there, and two otherwise. Failure of the corresponding big-O condition permits $\Omega(R\ln R)$. For every strictly smaller power there are full-log witnesses with $\ln(1/\gamma)=O(\ln^2 R)$.
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+Power two always suffices by a smaller factor. For empty $Z$ compactness bounds the largest factor below, giving an $O(\delta)$ slab. At transverse triple zeros, all three factors of size $O(\sqrt\gamma)$ put the point within $O(\sqrt\gamma)$ of one of finitely many zeros by local inversion. Their tangent planes suffice. For $\delta=O(\gamma^{3/2})$ use directly the $H$ slab if $|H|\le\gamma$, the $A$ slab if $|H|\ge\sqrt\gamma$, and these caps in between.
+
+Use \eqref{eq:horn-table} at a common zero with a tangent direction annihilating both differentials. At a transverse triple zero kill $dH$, and at a singular triple zero kill all three factor differentials. The residual orders are respectively $O(\sigma^2),O(\sigma^3),O(\sigma^4)$ with margin $\gtrsim\sigma^2 2^{-O(\ln^2 R)}$. The budget rule and the strict-power choice in Theorem~\ref{thm:zero-types} apply. For a prescribed omitted pole coinciding with the zero, first shift all sites and centers in the long Cartesian coordinate by $2\sigma$. This preserves powers and excludes the origin since the radius squared still equals the sum of squares of the two transverse center coordinates. Elsewhere the fixed enlargement of $W$ used there suffices.
+\end{proof}
+
+A distinction applies whenever there is a common real zero but no simultaneous singularity. With $\ln(1/\gamma)=O(\ln^2 R)$, residual $O(\gamma)$ already precludes the full logarithm. For a sufficiently small prefactor use the level argument of \hyperref[sec:darboux]{the one-equation estimate} for each equation. A label flat for both would make the sum of both absolute values and gradient norms smaller than its positive minimum. For a larger fixed prefactor, apply the same argument to a finite grid of levels at spacing $c\gamma$ covering the residual interval. A cap crossing a level is treated as before, and otherwise the oscillation is $O(c\gamma)$, giving the same small gradient estimate by subtracting a level before interpolation. Thus the cost is $O(R(1+\ln(1+\ln R)))$. The first lower construction of Proposition~\ref{prop:shared-factor} uses only a common zero and applies at every strictly smaller power. The two different full-log thresholds for Theorem~\ref{thm:guarded-scroll} consequently reflect the margin restriction.
+
+\sources{The \recentfile{c2-two-noisy-forms/guarded-scroll.md}{guard construction}, the \recentfile{c2-two-noisy-forms/scroll.md}{exact first equation} and the \recentfile{c2-two-noisy-forms/factors.md}{shared-factor classification}.}
+\fi

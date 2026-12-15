@@ -149,6 +149,8 @@ $$
 
 ## 7. 高维下界常数也可加强
 
+[第 16 章](../paper/geometric-transversals/chapters/16-covers.tex)采用另一种体积证明。互距严格大于一的极大单位向量集 $A$ 使以 $v/2$（$v\in A$）为心、半径 $\sqrt3/2$ 的球覆盖单位开球，故 $|A|\ge(4/3)^{l/2}$。见[严格选码](../lean/analysis/EpsNetsAnalysis/Transversals/Sphere16/Volume.lean)和[共享横坐标的有限构造](../lean/analysis/EpsNetsAnalysis/Transversals/Column16/Finite.lean)。将这个体积界与[笔记 111](111_navigation_leading_terms.md)的共同首项结合，下极限至少为 $\ln(4/3)/4$。
+
 [笔记 40](40_quadratic_euclidean_self_cover.md) 给出整数坐标的 $1/3200$ 下极限。若目标是改善渐近常数，可把第 5 节共享横轴的方案与球面选码结合。得到
 $$
   \liminf_{d\to\infty}\frac{g_1(\mathbb R^d)}{d^2}

@@ -1,0 +1,178 @@
+\ifproofdetails
+\phantomsection\lead{Crossing earlier partitions on the same sample}\label{sec:relay}
+
+There is another way to ask how a sample is shared. A collection of tests may be supported inside single labels of a previous table. Can the later tests instead meet many distinct earlier labels, with all sites participating at each scale?
+
+Call a finite indexed family of ball tests a \emph{bank}. Each bank partitions the sites into fibres, one per label of its tables. Each test takes whole fibres from a single table. We count incident indexed tests even if two happen to have the same final trace. The partitions will refine one another. A row is a test, and is heavy at $k$ if it takes at least $k$ sites.
+\else
+\phantomsection\lead{Earlier labels in a later test}\label{sec:relay}\label{sec:meridian}
+Call a finite indexed family of ball tests a \emph{bank}. Each bank partitions the sites into fibres, one per label of its tables. Each test takes whole fibres from a single table. We count incident indexed tests even if two happen to have the same final trace. The partitions will refine one another. A row is a test, and is heavy at $k$ if it takes at least $k$ sites.
+\fi
+\begin{theorem}\label{thm:transverse}
+Let $t\ge2$, $1\le r<t$, $N=k_0>k_1>\cdots>k_t$ be integers. Write
+\[
+       D=\min_{1\le i\le t}\log_2(k_{i-1}/k_i),\qquad
+       a=\floor{D/(6r)} .
+\]
+If $D\ge384r$ and $k_t\ge a$, one sample of $N$ distinct rational sites in $\R^3$ supports $t$ banks of open balls with the following properties.
+\begin{enumerate}
+\item Hitting the $k_i$-heavy rows of bank $i$ costs at least $c a N/k_i$ sites for an absolute $c>0$. Each site belongs to heavy rows in at least half its incidences in every bank.
+\item The labels in each row map injectively to labels in each of the preceding $\min(r,i-1)$ banks. Every heavy row meets at least $ca$ distinct fibres of each such bank.
+\end{enumerate}
+All coordinates and squared radii can use $(\log N)^{O(t)}$ bits.
+\end{theorem}
+\ifproofdetails
+For evenly spaced exponents from $2/3$ down to $1/3$, taking ceilings of the powers, $tr\le(\log_2 N)/1536$ suffices for large $N$. Thus for adjacent crossings the normalized gain is $\Omega((\log N)/t)$ even for growing $t$. We also give a variant in which the injection holds on each \emph{entire table}.
+
+\lead{Deleting labels before setting the next scale}
+Use the even-index table of Section~\ref{U2} of depth $d\ge4a$ on all $2^d$ horizontal leaves. Take only the internal levels $j=d-a,\ldots,d-1$. A label is a pair of a horizontal prefix $A$ of length $h=d-j$ and a vertical prefix $w$ of length $j$, both ending in zero. Pad $w$ with zeros to length $d$. A column fixes $h,A$. Each of the $a2^{d-2}$ labels lies in $2^d$ indexed rows. The $2^{d-1}$ avoiding rows from the routing lemma still partition all unselected labels after arbitrary label deletions.
+
+Take $b=\ceil{a/64}$. In parallel rounds delete every label with fewer than $2^{d-1}$ incidences in rows currently of size at least $b$. Charge its incidences in smaller rows. Any row receives fewer than $b$ charges in total, since after its first charge only the labels still present at the start of that round can charge it. Thus the count $m(d)$ after termination satisfies
+\[
+              (3a/16)2^d\le(a/4-2b)2^d\le m(d)\le(a/4)2^d .
+\]
+Retention is independent of the first $d-a-1$ vertical bits. Indeed if true at the start of a round, row size depends only on the first $a$ horizontal bits and vertical bits $d-a$ through $d-1$ in one-based numbering. Among the rows through a given label the distribution of these bits depends only on $h,A$ and the vertical bits from $d-a$ through $j$, proving the induction.
+
+Allow $C_i$ copies of a next table in the counting formulas and put
+\[
+\begin{split}
+ M_0&=1,\qquad p_i=\floor{\log_2(N/(M_{i-1}k_i))}-7,\qquad
+ C_i=2^{p_i-d_i},\\
+ W_i&=M_{i-1}C_i2^{d_i},\qquad M_i=M_{i-1}C_i m(d_i).
+\end{split}
+\]
+In Theorem~\ref{thm:transverse} set $d_i=p_i$. We have
+\[
+              N/256<W_i k_i\le N/128,\qquad M_i\le aN/(512k_i).
+\]
+Therefore $d_1\ge D-8$ and $d_i\ge D+1-\log_2 a$ for $i>1$, giving $d_i\ge4ra$.
+
+\lead{Assigning a child table to earlier labels}
+Within a table the physical vertical word is $H\mathbin{\mathrm{xor}}w$ with a fixed orientation $H$, zero initially. A parent column has $P=j_{\rm parent}-1$ variable prefix bits and a fixed tail. For each $P$-bit mask $c$ and copy number $f$ introduce a child table, assigning the child label $(A,w)$ to the parent whose physical prefix is
+\begin{equation}\label{eq:relay-xor}
+ c\mathbin{\mathrm{xor}}\bigl(G(A),w_{\le\ell},0,\ldots,0\bigr),\qquad
+ G(A)=(A_1,0,\ldots,A_{h-1},0,A_h,1,0,\ldots,0)
+\end{equation}
+with $G$ padded to $2a$ bits and $\ell=2a(r-1)$. The child's orientation consists of the $\ell$ mask bits immediately after the first $2a$, padded by zeros. Since $2a+\ell\le d_{\rm parent}-a-1$, a whole table attaches to retained parents or to deleted parents. In the former case retain the locally chosen child labels. For each retained parent, child address and copy there is exactly one mask. Thus bank $i$ has $M_{i-1}C_i$ tables and each of its $M_i$ labels has $M_t/M_i$ terminal descendants.
+
+Two labels in the same row have different $h$, hence their parent words differ within the first $2a$ positions. The parents lie in one column and share an orientation. Each step farther back carries the difference forward by at most $2a$ positions, as long as it is in the copied prefix. Thus it remains visible through $r$ steps.
+
+Put $q=\floor{N/M_t}$, so $qM_t\ge N/2$. Make $q$ or $q+1$ copies of each terminal label, totaling $N$. A row carrying at least $b$ labels takes at least $b q M_t/M_i\ge4k_i$ sites, giving the required participation. A heavy row must use at least $k_i M_i/(2N)=\Omega(a)$ labels. Fewer than $M_i/2$ selected sites leave untouched fibres of total size greater than $qM_t/2$. The $W_i/2$ avoiding rows across all tables partition those fibres, so one avoiding row takes at least $qM_t/W_i\ge k_i$ points. It remains to realize these tests.
+
+\lead{An angular coordinate with a recoverable suffix}
+
+Construct on the untrimmed finite tables, deleting inactive tests and sites afterwards. Let $L=\ceil{\log_2 N}$ and $K=2^{8L+20}$. For a word $z$ put $x_i(z)=\sum_j v_{i,j}z_j$. Use $v_{t,j}=K^{-j}$ and recursively, from child $i$ to parent $i-1$, put
+\[
+ \begin{split}
+ B&=4096K/v_{i,d_i}^2,\qquad \lambda=B^{-2a-1},\\
+ v_{i-1,j}&=B^{-j}\quad (1\le j\le2a),\\
+ v_{i-1,2a+j}&=\lambda v_{i,j}\quad (1\le j\le\ell).
+ \end{split}
+\]
+Continue the parent weights by division by sixteen. Each consecutive ratio is at most $1/16$. The first $2ar$ positions drop by factors at least $K$, by backwards induction. For a terminal site let $z_i$ be its physical word at each level. Use $y_t=x_t(z_t)$ and then
+\[
+          y_{i-1}=x_{i-1}(z_{i-1})+
+              \lambda\bigl(y_i-x_i(z_{i,\le\ell}0\cdots0)\bigr).
+\]
+We have $0\le y_i-x_i(z_i)\le v_{i,d_i}/1024$. For $\ell>0$ the copied prefix is followed by a suffix of size at most $2v_{i,\ell}/K$ including the deeper correction, whereas the last parent weight is at least $\lambda v_{i,\ell}16^{-L}$. For $\ell=0$ the suffix is bounded by one and the last parent weight is at least $B^{-2a}16^{-L}$.
+
+At a fixed child mask, copy and horizontal column, let $X_A$ be the parent sum omitting positions $2a+1,\ldots,2a+\ell$. All other positions are fixed here. The assignment gives
+\begin{equation}\label{eq:relay-recovery}
+                      y_{i-1}=X_A+\lambda y_i
+\end{equation}
+exactly, even when the parent label does not distinguish all the vertical suffixes. For query horizontal word $u$, replace $G(A)$ by $(u_1,0,\ldots,u_a,0)$ in the formula for $X_A$ retaining the mask and tail. Denote the result by $X_u$. Set $U=B^{-2h}$ and $x=y_{i-1}$. A horizontal match has
+\[
+       \left|\frac{|x-X_u|}{U}-1\right|\le\frac1{B-1}
+\]
+by the geometric tail from the last flipped guard. A mismatch gives $|x-X_u|\ge(B-2)U$. On another column $A'$ in this table, $|x'-X_A|\ge\max(U,U')/2$ by the first different guard or selection bit.
+
+For vertical test word $v$ put $T=1+x_i(H\mathbin{\mathrm{xor}}v)$, $Z=1+y_i$, $V=v_{i,j}$. On a vertical match $|T-Z|\le (1/15+1/1024)V$, and on a mismatch $|T-Z|\ge(14/15-1/1024)V$ by the first different digit.
+
+\phantomsection\lead{Composing tests and realizing them by balls}\label{sec:meridian}
+An intermediate test evaluates an affine function $F(b)$ attached to the site and subtracts a common quadratic in the angular argument $x$, at time $b$. For a child table let $b_c$ be its distinct nonnegative integer index times $\delta^{-2}$, with $\delta=B^{-8d_{i-1}}$. Put
+\[
+ \beta=b-b_c,\qquad H_c(b)=\delta(2bb_c-b_c^2),\qquad
+ P(z,\beta)=2z-\beta(z^2-V^2/4),\qquad F(b)=H_c(b)+U^2P(Z,\beta).
+\]
+At $\beta=1/T$ subtract $\delta b^2+T(x-X_u)^2$. The difference times $T/U^2$ equals
+\begin{equation}\label{eq:relay-phase}
+ V^2/4-(T-Z)^2+T^2(1-(x-X_u)^2/U^2)-\delta/(TU^2).
+\end{equation}
+On a horizontal match the last two errors total at most $8/B+\delta/U^2<V^2/16$, giving the required sign. A horizontal mismatch is excluded directly.
+
+On the interval $-2\le\beta\le-1$, subtract instead
+\[
+             H_c(b)+U^2P(1+(x-X_A)/\lambda,\beta).
+\]
+Every site above this column gives zero by \eqref{eq:relay-recovery}. In a different column of the same table the argument has absolute value at least $\max(U,U')/(3\lambda)\ge B/3$. The bracket is at least half its square. Its contribution times $U^2$ thus exceeds $12(U')^2$, an upper bound for the competing site's contribution above $H_c$. For other tables the tangent term loses $\delta(b-b_{c'})^2$ against $\delta b^2$, with phase separation at least $\delta^{-2}/2$. This dominates the remaining $4+4|b-b_{c'}|$ and the target shortfall of at most $4\delta+2$, since the bracket is bounded below by $-2$ throughout the negative interval. The same separation excludes foreign sites from direct tests.
+
+Suppose a descendant chart already uses lines $F'_v(t)$ and subtractions $Q'_r(y)$ with test times $t_r$. Set $T_0=1+\max|t_r|$ and $t=2T_0(\beta+3/2)$. Add $\epsilon F'_v(t)$ to the site line, using each site's own column coordinates. To ask test $r$, at the preimage of $t_r$ add $\epsilon Q'_r((x-X_A)/\lambda)$ to the exposing subtraction. On the column the difference is exactly $\epsilon$ times the descendant difference. All other required signs have nonzero constant terms. If their least absolute value is $m$ and the maximum absolute linear coefficient is $E$, use any rational $0<\epsilon<m/(2+2E)$. This works simultaneously for the finite tests, keeping site lines affine and subtractions quadratic. Repeat back to the second bank.
+
+\lead{First-bank placement}
+Write $v(x)=(1-x^2,2x)/(1+x^2)$, and $[u]_W$ for a binary word read in base $W$. Put $H_0=1/v_{1,d_1}$, $W=4096H_0^2$ and $R=H_0W^{2d_1}$. At level $j$ let $u$ be the horizontal lower endpoint word, $\theta=W^j/16$, $s_j=v_{1,j}$, $l=\theta^2/(2R)$ and $X=[u]_W+\theta(1-s_j^2/4)$. Place the site at $(X,l v(y_1))$. A first-bank query $(S,T)$ uses center $([S]_W,Rv(x_1(T)))$ and radius $R$. Its power divided by $\theta^2$ is
+\[
+ v(x_1(T))\cdot v(y_1)-
+ \bigl(1-s_j^2/4-([S]_W-[u]_W)/\theta\bigr)^2-\theta^2/(4R^2).
+\]
+A horizontal mismatch gives a normalized displacement larger than fifteen in absolute value. On a match the displacement is at most $16/(W-1)$. The resulting power error and last term are each smaller than $s_j^2/32$. The chord length is $2|x-y|/\sqrt{(1+x^2)(1+y^2)}$, at most $2(1/15+1/1024)s_j$ on a vertical match and above $1.8s_j$ otherwise. Its squared half-loss in the dot product therefore gives the desired signs. Distinct column centers on the axis differ by more than one. At unequal heights the larger height contributes a digit between $0.04$ and $0.063$ against an integer digit with lower-order tail at most $2/(W-1)$. At equal heights use the different horizontal endpoints. Since $l<1/100$, neighborhoods of radius $5l$ around the column centers are disjoint.
+
+\lead{Putting the affine tests on the circles}
+Rescale the finite list of times into $[-1,1]$ with inverse rescaling of slopes. Normalize a column by translating the axis and scaling its circle to radius one. With a site line $r+bz$ and negative subtraction $A+Dx+Cx^2$ write $e=(A+C)/2$, $v_0=((A-C)/2,D/2)$. Take
+\[
+ p=\left(\frac{\eta z}{1+x^2},
+             \left(1-\frac{\eta r}{1+x^2}\right)v(x)\right),\qquad
+ c=(b,\eta v_0),\qquad
+ \rho^2=1+\|c\|^2+2\eta e .
+\]
+Then
+\begin{equation}\label{eq:meridian}
+ \frac{1+x^2}{2\eta}(\rho^2-\|p-c\|^2)
+  =r+bz+A+Dx+Cx^2-
+   \eta\left(\frac{r^2+z^2}{2(1+x^2)}+r\,v_0\cdot v(x)\right).
+\end{equation}
+Choose a sufficiently small positive dyadic $\eta$ to preserve all these signs and the first-bank signs. The local balls fit within distance four of the normalized origin. Thus they exclude all other columns. Distinct terminal labels differ on some test. Clone them by distinct rational shifts small enough to preserve all signs.
+
+The negative binary logarithms of the smallest weights start at $O(L^2)$ and grow by a factor at most $O(L)$ plus $O(L)$ at each backward step. Word sums are dyadic with height controlled by their last place, and each suffix correction adds at most the accumulated bit lengths. All subsequent updates of individual coefficients require a bounded number of rational operations per level. Minima and maxima select single values and the displayed finite margins allow dyadic perturbations of the same bit order. This gives $L^{O(t)}$ bits per scalar, completing Theorem~\ref{thm:transverse}.
+
+\lead{The cost of preserving a whole table}
+\else
+Start with the last $a$ internal levels of a depth-$d$ even-index table, $d\ge4a$. Delete labels having fewer than half their incidences in rows of current size at least $b=\ceil{a/64}$. Each row receives fewer than $b$ deletion charges, leaving at least $(a/4-2b)2^d$ labels. The routing lemma still partitions the unselected labels into avoiding rows. Choose table depths and numbers of copies so the total label count at stage $i$ is $\Theta(aN/k_i)$, with equal numbers of descendants per label. This sets both the cost and the participation threshold.
+
+To place a child table, use the first $2a$ free vertical bits of its parent to encode a horizontal prefix with a terminator. Copy the next $2a(r-1)$ bits from the child address and add a common binary mask. The deletion rule is independent of these leading parent bits. Labels in a row have different prefix lengths, and each difference moves by at most $2a$ bits per generation. Thus all $r$ preceding assignments distinguish the row. Realize the first table on meridian circles. The exposed column retains a suffix coordinate on which one can add a small multiple of the next affine test. At an exposed column the old residual vanishes, while the strict slack elsewhere absorbs the change. The finite rational margins grow in bit length by a factor $O(\log N)$ per stage.
+\fi
+\begin{corollary}\label{cor:whole-tables}
+For fixed $t$ and fixed $1=\gamma_0>\gamma_1>\cdots>\gamma_t>0$, the thresholds $k_i=\ceil{N^{\gamma_i}}$ admit the two conclusions of Theorem~\ref{thm:transverse} with $a=\Theta_{t,\gamma}(\log N)$ and injectivity on every whole table into every earlier bank. The precision can be $O_{t,\gamma}((\log N)^{t+1})$. For the evenly spaced powers from $2/3$ to $1/3$ and $2\le t\le\sqrt{\floor{\log_2 N}}/64$ the whole-table conclusions hold with $a=\floor{\floor{\log_2 N}/(64t^2)}$ and precision $(\log N)^{O(t)}$.
+\end{corollary}
+\ifproofdetails
+\begin{proof}
+Use $d_1=p_1$ and $d_i=4a(t-i+1)$ for $i>1$, with $C_i$ as before. For fixed powers take $a=\floor{\min_i(\gamma_{i-1}-\gamma_i)(\log_2 N)/(16t)}$. Induction gives $p_i=(\gamma_{i-1}-\gamma_i)\log_2 N+O_{t,\gamma}(\log\log N)$, so $p_i\ge4at$. For growing $t$, with $L=\floor{\log_2 N}$, we have $p_i\ge L/(3t)-\log_2 L-10\ge4at$ by $L\ge4096t^2$. In either case $2a+d_i\le d_{i-1}-a-1$ for $i>1$. Copy all $d_i$ vertical bits in \eqref{eq:relay-xor}. The final guard identifies $h$, then the code recovers $A,w$. Hence each table injects into the preceding bank inside a single column, and the composition gives every earlier injection. The mass calculation is unchanged by the copy counts.
+
+There is now no suffix correction. Take last weights $16^{-j}$ and $B=4096/v_{i,d_i}^2$ in each backward step. The same comparisons hold with $\ell=d_i$. For fixed $t$ the smallest weight thus costs $O_t((\log N)^t)$ bits at the first bank, giving the stated bound after the first placement.
+\end{proof}
+
+For fixed exponents every occupied label at bank $i$ meets $M_{i+1}/M_i$ different tables at bank $i+1$ by whole-table injectivity. This number grows exponentially in $\log N$. The transversal bounds of Theorem~\ref{thm:transverse} and Corollary~\ref{cor:whole-tables} also survive deletion of $N/8$ sites, retaining the original thresholds. Indeed more than $qM_t/2-N/8\ge N/8$ untouched sites remain for the $W_i/2$ avoiding rows. The individual participation assertion applies before these further deletions.
+
+\begin{proposition}\label{prop:table-cost}
+Suppose bank $i$ uses at most $a_i$ top internal levels of a depth-$d_i$ even-index table and every active table retains at least $c a_i2^{d_i-2}$ labels for a fixed $0<c\le1$. Suppose the number $M_i$ of nonempty fibres satisfies $M_i\ge M_{i-1}c a_i2^{d_i-2}$, starting at one. If every occupied column receives at least one entire next table injectively into its labels, then for the designated tests
+\[
+             \min_i k_i\tau_i/N=O_c(1+(\log N)/t^2).
+\]
+\end{proposition}
+\begin{proof}
+Buy one representative in each fibre of size at least $k_i/a_i$. There are at most $a_i N/k_i$ and every heavy row needs one. Write $A=\min a_i$. In each table some occupied column has $h\ge ca_i$, by the capacity $2^{d_i-2}$ per level. The column has at most $2^{d_i-h-1}$ labels. Hence
+\[
+ d_i-d_{i+1}\ge cA-1-\log_2(1/c),\qquad
+ \sum_i d_i\le\log_2 N+t(2+\log_2(1/c)).
+\]
+Sum the first inequalities with weights $i$ and apply the second. This proves the assertion. Without column injection the second bound alone gives $O_c(1+(\log N)/t)$ since $a_i\le d_i$.
+\end{proof}
+The conclusions of Proposition~\ref{prop:table-cost} concern the designated menus. An unrestricted ball on the same sites may cross the tables in a different way.
+
+\sources{The \recent{c1-braided-fans}{two-level construction}, \recent{c1-braided-core}{common surviving labels}, \recent{c1-braided-triple}{three powers}, \recent{c1-braided-padding}{depth padding}, \recent{c1-braided-transverse}{mixed coordinates}, \recent{c1-braided-depth}{affine composition}, \recent{c1-braided-width}{invariant deletion and width}, \recent{c1-braided-relay}{suffix recovery} and \recent{c1-kinetic-fan}{meridian transfer}.}
+\else
+For the latter whole-table condition the denominator $t^2$ has a converse under a growth hypothesis. If stage $i$ uses at most $a_i$ top internal levels of depth $d_i$, retains at least $c a_i2^{d_i-2}$ labels in each table, and the fibre count grows by at least this factor, requiring every occupied column to receive an entire next table injectively forces $\min_i k_i\tau_i/N=O_c(1+(\log N)/t^2)$ for the designated tests.
+
+\lead{A sharp scale need not persist}
+For $\ell=\ceil{d/2}$ and $M=(d-\ell+2)2^d/4$, one rational sample in $\R^3$ satisfies $\tau_{\floor{M/2^d}}\ge M/2$ yet $\tau_k=O(M/k)$ for all $200d\le k\le M$. Its designated rows take at most one site in each of $2^{d-\ell}$ meridian planes. On a suffix of levels guard the extreme children at each parent. A missed ball with at most $H$ hits per parent then has at most $100d+7H$ suffix hits. After clearing the circular denominators the test on a parent is quadratic in its vertical digit coordinate. Two active parents and the extreme guard at the top fix a narrow band of possible leading coefficients. Except near the two roots, hits at lower active levels have disjoint sets of extensions to the highest active level. Summing their geometric counts proves the estimate. Spacing further guards every $\floor{k/100}$ children bounds $H$. For large $k$ use only levels from $\floor{\log_2(k/(100d))}$ up and a second grid at level $\ell$ to control the earlier parents.
+\sources{The \derivation{10-transverse}{injective assignments and coordinate recursion} and the \derivation{10-meridians}{meridian localization and guard count}.}
+\fi

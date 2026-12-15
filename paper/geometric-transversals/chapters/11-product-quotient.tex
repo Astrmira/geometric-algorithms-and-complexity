@@ -1,0 +1,156 @@
+\ifproofdetails
+\phantomsection\lead{A common planar quotient}\label{sec:product-quotient}
+
+Continue the proof of Lemma~\ref{lem:product-sequence}. Take $\kappa=\min(a/10^4,c/100)$, $\xi=e^{-\kappa M/100}$ and $\epsilon>0$ sufficiently small relative to $a,c,\kappa$. All probabilities for exceptional vertical prefixes below are first measured under the full uniform vertical law for fixed $r$.
+
+\lead{Synchronizing a single power}
+For each $r$ group the eligible $t$ by the retained windows, one first-range start and one last-range window whose site $j$ we call $l$. At the start record the two ordered chord labels and a cloud label farthest from their midpoint. These records take $o(M)$ nats. In particular there are only $\exp(o(M))$ possible list entries over all children and all starts on this path. Record also the signs, zeros and relative bins of ratio $1+e^{-\epsilon M}$ of $F_{rt}(X_s)$ at \emph{all} those entries and $s=r$, even when $s$ is absent at $t$. This needs at most $\exp(4\epsilon M+o(M))$ classes in total. Indeed the thresholds are affine hyperplanes in the same four parameters $(c_{rt},|c_{rt}|^2-R_{rt}^2)$, with $O((1+b)e^{\epsilon M})$ levels per entry. Count every face of the arrangement.
+
+In one class use the common start chord globally. Separately for each middle or last window split the class by its own ordered chord labels and farthest cloud label, costing $\exp(o(M))$ subclasses for that window alone. We never take the product of these subdivisions. Neither the other representatives nor their order need agree across fibres.
+
+Write $O,e,\ell$ for a chord's midpoint, unit direction and half-length. Put $Z(x)=\operatorname{proj}_{e^\perp}(x-O)$ and $r(x)=|x-O|$. Since $N_t$ vanishes at both endpoints and has quadratic part $-|x|^2$, exactly
+\begin{equation}\label{eq:product-plane}
+             N_t(x)=2P_t\cdot Z(x)-r(x)^2+\ell^2,\qquad P_t\in e^\perp .
+\end{equation}
+For a test at height $v$ use subscripts $v$ for evaluation at $x_v$ and set $z_v=|Z_v|$. For a fixed $r$ this row depends only on the vertical prefix of length $v$. In a local subclass take $W=U_{j+1}$ and $W^*=\max W$ there. The caps lie in $[We^{-o(M)},W]$ and are synchronized to relative error $e^{-\epsilon M}$. Thus $W/W^*\ge e^{-o(M)}$. With $A$ the largest cap, every tested prefix at $i,d,k,j$ is strictly separated by its row. On a match $N_t(x_v)\ge A+W^*e^{-o(M)}$ and $N_t(x_v)\le2U_{v+1}$, while on a miss $N_t(x_v)\le A$. These statements use the matching row in the horizontal block, with a different vertical prefix on a miss. In the global class the start cap is likewise synchronized. Between ranges the growth of $U$ and~\eqref{eq:product-nesting} give, on every middle or terminal match,
+\[
+      U_{v+1}(t)e^{-o(M)}\le N_t(x_v)\le2U_{v+1}(t),
+      \qquad A\le e^{-aM/20+o(M)} U_{v+1}(t).
+\]
+Here $A$ denotes the maximum global cap. The same common miss bound holds. No comparison of the $W$ values of different fibres in the global class follows or is needed.
+
+\lead{Large distances and normal directions}
+In a local subclass let $R_0$ be the common maximum distance of a cloud anchor from $O$, so $\ell\le R_0/4$. Each such anchor satisfies $|N_t|\le2W^*$ in its own fibre. At the recorded maximizer this holds simultaneously. We claim that at each test all but $\exp(4\kappa M+o(M))$ occupied prefixes satisfy
+\[
+                   r_v>e^{2\kappa M}\max(R_0,\sqrt{W^*}).
+\]
+Take one representative per offending prefix and write $g=W^*e^{-o(M)}$ for a common positive separation gap. For its own test the representative has $N_t-A\ge g$ while every other representative has $N_{t'}-A\le0$.
+
+If $R_0^2\le16W^*$ the matching $|2P_t\cdot Z_v|$ is $O(e^{4\kappa M}W^*)$. Isolate a possible zero, and in four signed coordinate charts write $P_t=x(1,y)$ with $x>0$, $|y|\le1$. Bin $x$ multiplicatively at relative step $c_0 e^{-4\kappa M}g/W^*$ for sufficiently small absolute $c_0$. For three in a bin, at the middle $y$ test one of the two outer normalized projections is at least as good. Restoring the scales loses less than $g$, impossible. All nonzero magnitudes used in the charts have logarithmic range $O(b)$ by the fixed-size arithmetic, so the number of bins suffices.
+
+If $R_0^2>16W^*$ let $x_t=2P_t\cdot Z_*$ for the common farthest anchor. Then $x_t\asymp R_0^2$ with span $O(W^*)$ by~\eqref{eq:product-plane}. Divide the \emph{shifted} test $N_t(x_v)-A$ by $x_t$. In coordinates $(x_t,y_t)$ on the plane the result has the form
+\[
+       a_v+b_v y_t/x_t+(\ell^2-r_v^2-A)/x_t .
+\]
+Group by sign of $b_v$. For two representatives of the same sign use the test of the one disfavored in $y_t/x_t$. Its advantage after division is at least a constant times $g/R_0^2$ because the competing shifted test is nonpositive. Thus the reciprocal $x_t$ values are separated by $\Omega(g e^{-4\kappa M}/R_0^4)$ in a span $O(W^*/R_0^4)$. This proves the count also in this case.
+
+Discard these prefixes separately at each site, including $l$ in its own window, then drop the auxiliary partitions. The local clouds contain $X_r$ and the two global anchors. Transferring to global distances therefore gives
+\begin{equation}\label{eq:product-size}
+       r_v\ge \tfrac12 e^{\kappa M}\max\{\sqrt{W},\max_s|X_s-X_r|\}
+\end{equation}
+for the local cloud labels, with $W_l=U_{l+1}$ used at $l$. The polynomial number of tests and individual partitions together still lose only $\exp(4\kappa M+o(M))$ prefixes per level and global class, against $Q^v\ge\exp(aM/8-o(M))$.
+
+Use the remaining global planar set $\{P_t\}$. For a tested prefix with competitors $z_v>0$. Write $n_v=Z_v/z_v$ and $S(n)=\max_t P_t\cdot n$. Its maximizing face lies entirely in the prefix, and
+\begin{equation}\label{eq:product-support}
+             S(n_v)=\frac{r_v^2}{2z_v}(1+O(e^{-2\kappa M})).
+\end{equation}
+Indeed the powers of all matching leaves are bounded by~\eqref{eq:product-size}, and the chord is short at the same scale. At any level the vertices belonging to each strictly separated prefix are consecutive on the hull, by cutting with a separating line. Their closed normal cones form a connected arc containing all the tested descendant directions. At most two such arcs meet a given direction, because a supporting edge has only two endpoints. If the hull has dimension less than two there are at most two occupied groups and we can discard them. A lone prefix is counted directly.
+
+Mark the quadrant boundaries and, for levels $\lambda$ in ratio $1+\xi^4$ across the positive tested support range, the boundaries of
+\[
+          \bigcup_{|P_t|\ge\lambda}
+          \{n\in\Sph^1:P_t\cdot n\ge\lambda/(1+\xi^4)\}.
+\]
+Each contributing arc has length $\gtrsim\xi^2$, so $O((1+b)\xi^{-6})$ marks suffice. Discard prefixes whose normal arcs meet a mark. Along every remaining arc the tested directions lie in one quadrant and their supports have ratio $1+O(\xi^4)$, by using the level immediately below the larger support. These losses are exponentially negligible in the same full law.
+
+For a middle site $v$ choose the two representatives extreme perpendicular to $n_v$ in its prefix. Discard the window when at any of its four middle tests the next $h$ vertical digits agree with either extreme. The extremes depend only on the class and the prefix, calculated on its whole subtree. Each event therefore costs at most $2Q^{-h}$ in the full law. Losing a quarter of the retained middle windows has probability $\exp(-\Omega_a(M))$ by revealing disjoint blocks and summing over choices of sites and windows. In particular a surviving starting site works for \emph{every} subsequent retained test at distance at least $h$.
+
+Take such a comparison $v<w$, allowing $w=l$. For a matching $t$ at $w$ choose the extreme $t'$ favorable to $n_w$. Put $\Delta_u=N_t(x_u)-N_{t'}(x_u)$. The perpendicular component has nonpositive contribution, so
+\[
+ 0<\Delta_w\le (z_w/z_v)\cos\angle(n_v,n_w)\,\Delta_v,\qquad
+ \Delta_w-\Delta_v\ge U_{w+1}(t)e^{-o(M)} .
+\]
+The second inequality follows from~\eqref{eq:product-nesting} for $t$ and the crossing of the common threshold by $t'$. Since $\Delta_v\le2U_{v+1}(t)$, we have $z_w/z_v>1+\xi$, hence $r_w/r_v>1+\xi/3$ by~\eqref{eq:product-support}. For $w=l$ the same estimates give
+\[
+        (r_l/r_v)^2\ge e^{aM/21},\qquad z_v/r_v\le e^{-10\kappa M},
+\]
+using $z_l\le r_l$. Global distances increase along the entire surviving middle subsequence. Their log range is $O(b)$, so $r_j/r_i\le e^T=e^{o(M)}$ except on $o(m/h)$ windows.
+
+We also impose
+\begin{equation}\label{eq:product-excess}
+                   W_l/W\le e^{-10\kappa M}(r_l/r_i)^2 .
+\end{equation}
+To count failures in one $i$-prefix, bin $W$ dyadically with upper endpoint $w$ and take one offending leaf per distinct $l$-prefix in the bin. Their projections on $n_i$ span $O(w/z_i)$ by~\eqref{eq:product-plane}. At its terminal normal each beats all others by at least $W_l e^{-o(M)}/z_l\ge e^{-10\kappa M-o(M)}w/z_i$ by failure of~\eqref{eq:product-excess} and the support ratio. Group by sign of the perpendicular component of the terminal normal. For any pair of like sign the one disfavored in that coordinate must pay the whole gap in the first coordinate. This gives at most $\exp(10\kappa M+o(M))$ offending terminal prefixes per $i$-prefix over all bins, negligible compared with $Q^{l-i}$.
+
+All these exceptional probabilities have exponential rates independent of sufficiently small $\epsilon$. They absorb the class factor $\exp(4\epsilon M+o(M))$ and the change of law $4/\alpha^2$. A positive fraction of path pairs therefore retain at least a quarter of all middle windows.
+
+\lead{A determinant from changing the origin}
+At a surviving middle window set $Y_v=x_v-X_r$, $R=|Y_i|$, $p(Y)=Y_i\cdot Y/R^2$, $p_v=p(Y_v)$ and $s_v=|Y_v|^2/R^2$. For $v=i,d,k,j$,
+\[
+  p_v=\pm\sqrt{s_v}+O(e^{-\kappa M+o(M)}),\qquad
+  1-O(e^{-\kappa M+o(M)})\le |p_v|\le e^{o(M)} .
+\]
+Indeed $X_r$ is close to the global origin by~\eqref{eq:product-size} and the four vectors lie close to the global chord line by the bounds on $z_v/r_v$. The absolute projections are pairwise separated by at least $\xi/5$. Also $|p_l|\le\sqrt{s_l}$ and $s_l\ge e^{aM/22}$.
+
+Use the two extreme representatives $q_+,q_-$ of $C=I_f$ in the original deterministic order for $B=I_{j+1}$, before any pivot reflection. Define
+\[
+          H_\pm(Y)=2(c_{q_\pm t}-c_{rt})\cdot Y/W,\qquad H=H_+ .
+\]
+These are differences of powers with their values at $X_r$ subtracted and divided by $W$. They are $O(1)$ on the four middle vectors and $O(W_l/W)$ on $Y_l$. We may require
+\begin{equation}\label{eq:product-det}
+            |\det[(p_v,s_v,H(Y_v))]_{v=i,d,k}|\ge\xi^6 .
+\end{equation}
+
+Indeed for fixed $C,t$ at most four child ranks admit any surviving $r$ failing this test. If two such labels $r,r'$ are four or more ranks apart, their three physical sites agree. By~\eqref{eq:product-size} applied to a common representative of $C$ the two origins differ by $O(e^{-\kappa M})$ times the sum of the two $R$ values, so those values are comparable. The first two columns consequently change by $O(e^{-\kappa M+o(M)})$. Their last columns are related by
+\[
+          H'(Y'_v)=\lambda H(Y_v)-\lambda H(X_{r'}-X_r)+O(e^{-cM+o(M)}),
+ \qquad \lambda=\frac{b_{r'}-b_{q_+}}{b_r-b_{q_+}}.
+\]
+This follows by subtracting the fit~\eqref{eq:product-fit} at two rows. Both $|\lambda|$ and its reciprocal are $\le e^{o(M)}$. The constant shift has magnitude at least $e^{-o(M)}$, since the singleton decisions give $|C_{X_{r'}}-C_{X_r}|\ge We^{-o(M)}$ by~\eqref{eq:product-cross} and $|b_r-b_{q_+}|\ge e^{-o(M)}$. But $|\det[p,s,\mathbf1]|\gtrsim\xi^3$ by replacing $s$ by $p^2$ and using the Vandermonde formula. Subtraction contradicts the two failures of~\eqref{eq:product-det}.
+
+The estimate is conditional only on the node, fibre and site positions. The existence of any failing continuation in a child can be tested over the whole subtree. Thus the expected fraction of determinant failures is $o(1)$ by the same maximum-child bound used in selection. The positions may be fixed with both estimates, since this bound applies for every choice at a given site and has small band average. A positive fraction of pairs keep at least an eighth of all middle windows.
+
+\lead{Removing one direction}
+Fix $r$, a global class and a middle window. Within a $k$-prefix keep exactly the leaves passing the tests at this window including~\eqref{eq:product-det}. This defines a subset of the whole subtree before a continuation is revealed. Replace the column $s_v$ in that determinant by evaluations of
+\[
+                    G_t(Y)=2(c_{rt}-X_r)\cdot Y/R^2 .
+\]
+On the three rows the change is $O(W/R^2)\le e^{-2\kappa M+o(M)}$ by subtracting the true powers at the row and at $X_r$. Thus the new determinant is at least $\xi^6/2$ in absolute value. The common physical vectors $Y_i,Y_d,Y_k$ form a basis.
+
+Use coordinates $A$ in this basis, with vector $Y(A)$ and inverse $A(Y)$. Put $P(A)=\sum A_v p_v$ and $S_0(A)=\sum A_v s_v$ over $v=i,d,k$. Cramer's rule for $p,G_t,H$ costs at most $\xi^{-7}$ since the basis entries are $e^{o(M)}$. It gives
+\begin{equation}\label{eq:product-cramer}
+ \begin{split}
+ |A(Y_j)|&\le\xi^{-8},\qquad |A(Y_l)|\le \xi^{-8}s_l,\\
+ S_0(A(Y_v))&=s_v+O(e^{-\kappa M}s_v)\qquad(v=j,l).
+ \end{split}
+\end{equation}
+For $l$ use $|G_t(Y_l)-s_l|=O(W_l/R^2)$ and~\eqref{eq:product-excess}. The second line then uses the basis errors of $G_t-S_0$. Each occupied test row admits a matching $t$, which suffices for these estimates.
+
+Take a unit vector $E$ in coefficient space spanning $\ker P\cap\ker S_0$. The two nonzero singular values of the two-row matrix are at least $\xi^2$ by the $i,d$ minor and the entry bound. For $Y^+=X_{q_+}-X_r$, we have $|p(Y^+)|=O(e^{-\kappa M})$ and $|G_t(Y^+)|\le e^{-2\kappa M+o(M)}$ by~\eqref{eq:product-size} and the singleton powers. Also $H(Y^+)\ge e^{-o(M)}$ by the two cross scores. Cramer's rule followed by the singular value estimate gives
+\[
+              A(Y^+)=a_t E+O(e^{-\kappa M/2}),\qquad
+              e^{-o(M)}\le |a_t|\le\xi^{-8}.
+\]
+The lower bound follows from the $H$ evaluations. In particular $|H(Y(E))|\ge\xi^9$. On the basis, $H_-$ is a negative multiple of $H$ up to $O(e^{-cM+o(M)})$ by~\eqref{eq:product-fit}. The absolute multiplier is in $\exp(\pm o(M))$ since the pivot is interior. The two displacements therefore bracket zero on $Y(E)$.
+
+Choose a leaf $t_*$ minimizing $W$ in the subtree. The original arrangement, with $X_{q_+}$ included even when that label is absent at $t_*$, gives
+\[
+       |2(c_{rt}-c_{rt_*})\cdot Y^+|\le O(e^{-\epsilon M}W(t)).
+\]
+Indeed subtract the corresponding power differences at $X_{q_+},X_r$. On each basis vector the same functional is $O(W(t)+W(t_*))=O(W(t))$. Substitute the expression for $A(Y^+)$ both here and in the cross bound $H(Y^+)\ge e^{-o(M)}$. Dividing the two estimates cancels $|a_t|$, giving
+\[
+ |2(c_{rt}-c_{rt_*})\cdot Y(E)|
+   =o(1)\,W(t)\min\{|H(Y(E))|,|H_-(Y(E))|\}.
+\]
+This cancellation permits $\epsilon$ arbitrarily small relative to $\kappa$. Mix the $r$ power with one of its two extreme powers by convex weights so that the mixed center $c'_t$ has exactly the value of $c_{rt_*}$ on $Y(E)$. Keep that mixture fixed throughout the remaining comparisons for this $t$.
+
+\lead{Counting continuations}
+Set $B_0(A)=G_{t_*}(Y(E))(E\cdot A)$. Its norm is $O(W(t_*)/R^2)$ because $S_0(E)=0$. The mixed functionals
+\[
+          2(c'_t-X_r)\cdot Y(A)/R^2-B_0(A)
+\]
+annihilate $E$, so they are scalar products with planar points $D_t$ in coordinates $(P(A),e^{-\kappa M/4}S_0(A))$. For each occupied $j$- or $l$-prefix take $A=A(Y_v-Y_k)$ and set
+\[
+ Z=(P(A),e^{-\kappa M/4}S_0(A)),\qquad T_v=s_v-s_k-B_0(A).
+\]
+Then $D_t\cdot Z>T_v$ selects precisely the prefix. This is the comparison of the mixed power at $x_v$ with its value at $x_k$. On a match both labels lie in the path child at $v$ and~\eqref{eq:product-nesting} applies. On a miss both hit $x_k$ and miss $x_v$.
+
+At $j$ the threshold is positive and at most $e^{o(M)}$, and $|Z|\ge\xi/5$ by projection separation. Every matching scalar product is at most $T_j+O(W(t)/R^2)$ by the actual powers. At $l$ the threshold is at least $s_l/2$, whereas $|Z|\le3e^{-\kappa M/4}s_l$ by~\eqref{eq:product-cramer} and $s_l\ge e^{aM/22}$. The errors from $B_0$ are negligible by~\eqref{eq:product-size} and~\eqref{eq:product-cramer}. Thus the unit-normal support at $j$ is less than $e^{\kappa M/8}/2$ and that at its descendant $l$ exceeds $e^{\kappa M/8}$.
+
+Mark the boundary of the union of arcs on which a point of norm at least $e^{\kappa M/8}$ projects to at least half this level. There are only $O(1)$ marks since each contributing arc has length at least $2\pi/3$. Each occupied $j$-prefix has a connected normal arc containing its own direction and a descendant direction, hence touches a mark. At most two such arcs meet a mark. Degenerate hulls and lone prefixes again give at most two choices. Thus for every $k$-prefix only $O(1)$ continuations to $j$ pass the tests.
+
+For fixed $r$ and fixed class, a uniform vertical word passes a specified window with conditional probability $O(Q^{-h})$ after revealing its $k$-prefix. Requiring an eighth of the middle windows costs $\exp(-\Omega_a(M))$ by disjoint reveals, including the factor $2^{O(m/h)}$ for choosing the windows. For sufficiently small $\epsilon$ this absorbs all class and density factors, contradicting the positive fraction above. This proves impossibility under normalized collapse. Applying first the collinear case and then Lemma~\ref{lem:line-contraction} proves Lemma~\ref{lem:product-sequence} in full.
+\hfill$\square$
+
+\sources{The \recent{c2-rotating}{magnitude count}, \recent{c2-long}{normal marks}, \recent{c2-sparse-terminal}{determinant and quotient}, \recent{c2-many-matches}{contraction to collinear fibres} and \recent{c2-precision-tradeoff}{uniform branching argument}.}
+\fi

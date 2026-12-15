@@ -1,0 +1,167 @@
+\ifproofdetails
+\lead{Erasing initial digits on a common sample}\label{sec:heads}
+The next comparison concerns prescribed traces. A system has a representation of rank at most five if each label has one common row in $\R^5$ and each test gives strict signs on those rows by a linear form, positive at hits. Ball traces on a finite spatial sample qualify by using rows $(1,p,\|p\|^2)$ and shrinking each radius slightly. Results about these prescribed tests do not control other ball traces on the same placement.
+
+At level $1\le i\le d$ give a label words $x,y$ of lengths $i,d-i$ respectively. Brackets denote inclusive one-based positions and an interval of length zero gives the empty word. Test $(a,s,t)$ with $0\le a<d$ and two binary words of length $d$ accepts
+\begin{equation}\label{eq:heads}
+                i>a,\qquad x[a+1:i]=s[a+1:i],\qquad y=t[1:d-i].
+\end{equation}
+Only the initial horizontal digits are erased.
+\else
+\lead{A common incidence table across scales}\label{sec:heads}
+For the lower bound in Lemma~\ref{lem:compare}, one must bound the sum for a common sample. Small VC dimension by itself need not help. The next comparison concerns prescribed traces. A system has a representation of rank at most five if each label has one common row in $\R^5$ and each test gives strict signs on those rows by a linear form, positive at hits. Ball traces on a finite spatial sample qualify by using rows $(1,p,\|p\|^2)$ and shrinking each radius slightly. Results about these prescribed tests do not control other ball traces on the same placement.
+
+At level $1\le i\le d$ give a label words $x,y$ of lengths $i,d-i$ respectively. Brackets denote inclusive one-based positions and an interval of length zero gives the empty word. Test $(a,s,t)$ with $0\le a<d$ and two binary words of length $d$ accepts
+\begin{equation}\label{eq:heads}
+                i>a,\qquad x[a+1:i]=s[a+1:i],\qquad y=t[1:d-i].
+\end{equation}
+Only the initial horizontal digits are erased.
+\fi
+\begin{proposition}\label{prop:head-abstract}
+Take each possible label once, requiring each nonempty word to end in zero. After padding by inactive labels to any sufficiently large $N$, this single abstract family has VC dimension at most three and simultaneously requires
+\[
+                   \Omega_\alpha\bigl(\min(N,(N/k)\ln N)\bigr)
+\]
+strong hits at every $1\le k\le N^\alpha$ for each fixed $0<\alpha<1$.
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+Take $d$ maximal with $N_0=(d+1)2^{d-2}\le N$, so $N_0>N/3$. At $a$ the active labels give exactly $2^a$ copies of the depth $h=d-a$ table of Chapter~\ref{ch:grid} without the level having no horizontal digits. It has $L=(h+1)2^{h-2}$ base labels. Project fewer than $L/2$ marks onto those labels. By Lemma~\ref{lem:paths} some missed query hits more than $2^aL/2^h=(h+1)2^{a-2}$ copies. Take $a$ minimal with $k\le(h+1)2^{a-2}$. For large $N$ this choice exists with $a\le(1+\alpha)d/2$. If $a>0$, minimality gives $(h+2)2^{a-3}<k$ and
+\[
+             L/2>N_0(h+1)(h+2)/(16(d+1)k).
+\]
+At zero the bound is $N_0/2$.
+
+A shattered set must be accepted together. At the same level two different labels with the same $y$ could both be taken after erasing their differing digits. For example $00$ and $10$ at level two agree on the tested suffix at $a=1$. Since a shattered four-set is accepted together, its vertical words are consistent. Take one lowest and one highest label, choosing distinct labels even if the levels coincide. Conditional on taking these two, the $y$ tests hold throughout. The intermediate labels, including ties at either end, are accepted precisely when the last disagreement of their $x$ with the corresponding prefix of the chosen highest word is at most $a$ (zero if identical). These choices are nested. Two additional labels cannot be taken separately in both orders with the two extremes present. This proves the VC assertion.
+\end{proof}
+
+\lead{Arbitrary omissions of tests and labels}
+The density argument uses most addresses, whereas a transversal lower bound might use very few. The next statement works with an arbitrary subfamily and charges its actual population.
+\else
+Take $d$ maximal with $(d+1)2^{d-2}\le N$. After erasing $a$ digits the active levels are $2^a$ copies of the depth-$(d-a)$ grid without its empty horizontal word. Choose the first $a$ with $k\le(d-a+1)2^{a-2}$ and project any selection to the base grid. Lemma~\ref{lem:paths} forces half the base labels. For the VC bound fix a lowest and a highest label of a putatively shattered four-set, using distinct labels even at tied levels. A test taking them satisfies all intermediate vertical conditions. Membership of each other label is then exactly the cutoff on its last horizontal disagreement with the highest label. These choices are nested.
+\fi
+\begin{theorem}\label{thm:head-weight}
+Allow arbitrary positive weights of sum $W$, repetitions and omissions of labels in \eqref{eq:heads}. Drop all terminal digit requirements and allow each test to restrict its levels to an interval. For any rank-five subfamily write $\tau(k)$ for the minimum number of labels hitting tests of mass at least $k$, over all $a$ together. For $J=\log_2\log_2 d$ as $d\to\infty$,
+\begin{equation}\label{eq:head-weight}
+       \sum_{k\in2^\Z}k\tau(k)
+           = O\left(Wd^2(1+\ln J)^2/J\right)=o(Wd^2).
+\end{equation}
+Thus for unit weights, $d=O(\ln N)$, at most $o(\ln N)$ dyadic thresholds can cost at least $c(N/k)\ln N$ for any fixed $c>0$.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+Combine identical labels, keeping any representative. Take $L=\floor{\log_2 d/4}$ and partition the levels into $B=\ceil{d/L}$ consecutive blocks of length at most $L$. At fixed $a$ a bundle specifies a level $i>a$, its horizontal suffix starting at $a+1$ and its entire vertical word. In a block $\ell+1,\ldots,\ell+l$ with $\ell<a$ buy a representative of every bundle of weight at least $k/(2L)$. Each label participates at fewer than $L$ such values of $a$. The integrated cost is $O(WL^2)$ since the sum of dyadic $k\le Cw$ is at most $2Cw$. A missed heavy test must have mass at least $h=k/(2B)$ in some block with $\ell\ge a$.
+
+\lead{A common extra label for all repetitions}
+For each block separate pools by $y[1:d-\ell-l]$. Within each pool read $x[1:\ell]$ from right to left in a binary trie. At a node $Q$ of depth $\ell-a$, labels have a fixed exterior word $x[a+1:\ell]$. Call
+\[
+                 U=(i,x[\ell+1:i],y[d-\ell-l+1:d-i])
+\]
+the local symbol and write $w_Q(U)$ for its weight under the node. The sum of the weights over nodes and symbols in all pools is at most $(d+1)W$. The two local strings of length $l$ in a query and its clipped level interval give a signature $\sigma$ with $O(L^2 4^L)$ choices. It selects at most one symbol per level. Record presence of each signature using the original subfamily, before making purchases.
+
+For each $\sigma$ and symbol it selects, consider nodes where $\sigma$ is present, $w_Q(U)>0$ and no strict ancestor with this signature present has an additional $U$-label outside $Q$. The distinct underlying sets of such labels are disjoint for this fixed pair. At comparable nodes they must agree by the condition at the lower one. Buy one mark per distinct set of mass at least $h/(2L)$. For a fixed signature the symbols partition a subset of the pool. Geometric summation gives integrated cost $O(BWL^3 4^L)$ in $k$ units.
+
+For a remaining test every taken symbol of mass at least $h/(2L)$ has a repeat at an ancestor with an extra label. Choose a marker for $(Q,U)$ from the nearest strict ancestor having any additional $U$-label, independently of the signature. Every qualifying repeat includes this marker by nesting. The original test misses it by the exterior word. On all representatives inside $Q$ the two tests agree.
+
+\lead{Stretches of occupied symbols}
+At a fixed node take one weight class consisting of $n$ symbols of mass at least $h/(2L)$. For each remaining test list its hits in this class by increasing level. A consecutive stretch in this list is determined by its endpoints. The higher endpoint gives the necessary horizontal bits, the lower the vertical bits, and all levels between are allowed. This determination only concerns symbols in the fixed class.
+
+For $1\le g\le L$ there are at most
+\begin{equation}\label{eq:stretch}
+                     n\,2^{g+O((\log_2 L)^2)}
+\end{equation}
+nonempty stretches with consecutive level gaps at most $g$. To see this, maximize the number of stretches of at most $p$ hits for fixed endpoint levels, calling the maximum $F_p$. We have $F_2\le n2^g$ by specifying the first symbol and the additional horizontal bits. For longer stretches choose an interior median hit with symbol $U$. At these two endpoint levels form a bipartite graph with edges the endpoint pairs so obtained through $U$. A realizing test and its ancestor repeat have opposite signs on the marker for $U$ and take precisely the designated endpoints among the vertices. Lemma~\ref{lem:toggle} applies. For a fixed median level, summing vertex counts over $U$ counts at most $F_{\floor{p/2}+1}$ half-stretches on either side, since they include $U$ and are determined by their endpoints. Hence
+\[
+               F_p\le n2^g+386L F_{\floor{p/2}+1}\qquad (p\ge3).
+\]
+The depth is $O(\log L)$, giving \eqref{eq:stretch} after summing over endpoint levels.
+
+\lead{Paying for large gaps}
+Let $j_0=\floor{(\log_2 L)/2}$ and $g_j=\floor{L/2^j}$, $1\le j\le j_0$. Cut a path at every gap larger than $g_j$, leaving $C_j$ pieces. Then $\sum g_jC_j\le3L$, since the constant terms cost at most $L$ and each gap $e$ costs less than $2e$. A path of at least $r$ hits therefore contains for some $j$ a piece of at least $r j_0 g_j/(3L)$ hits. Sample symbols at rate $\min(1,12L/(rj_0))$. When the rate is below one the miss probability of each such piece is at most $e^{-4g_j}$. Since $g_j\ge\sqrt L-1$, \eqref{eq:stretch} bounds the expected number missed by $O(n/j_0)$. Add one mark per missed piece. For $r\le L$ this gives
+\begin{equation}\label{eq:stretch-net}
+                     O\bigl(n\min(1,L/(rj_0))\bigr)
+\end{equation}
+marks. For larger $r$ the list is empty.
+
+\lead{Truncating weights}
+Put $D=L/\log_2 L$. At every node buy all symbols of mass $w\ge h/D$, costing at most $2Dw$ in integrated $h$ units per symbol. Symbols below $h/(2L)$ contribute less than $h/2$ to a test. Between these cutoffs use at most $A=\ceil{\log_2(2L/D)}$ classes $[v,2v)$ with the last truncated. A remaining heavy block takes mass at least $h/(2A)$ in one class, hence at least $r=h/(4Av)$ hits. By \eqref{eq:stretch-net} the cost in $h$ units is $O(AnvL/j_0)$ in that class. A fixed symbol at a fixed node is in intermediate classes only for $Dw<h\le2Lw$, at most $A+1$ thresholds. Converting to $k$ units gives
+\[
+           O\bigl(B(d+1)W[D+A(A+1)L/j_0]\bigr).
+\]
+Together with the two initial charges this proves \eqref{eq:head-weight} since $4^L\le\sqrt d$, $j_0=\Theta(J)$ and $A=O(1+\ln J)$. For bounded $d$ there are boundedly many distinct addresses.
+\end{proof}
+
+If a test also accepts levels $i\le a$ with the vertical condition alone in its allowed interval, split the threshold in half. These additional hits form a segment on a vertical trie path. Assign intervals of lengths equal to the node masses, consecutive on each path from the root. Mark nodes meeting a lattice of step $k/2$ with one common uniform offset. This hits every segment of mass at least $k/2$ and costs at most $2W/k$ in expectation. Below $W/(d2^d)$ take all occupied nodes. Integrated cost is $O(dW)$. The preceding marker tests used only levels above both erasure indices.
+
+\lead{A sharper estimate in terms of the original population}
+With the terminal convention and at most one unit label at each address, thinning leaves the following bound in terms of $N_0=(d+1)2^{d-2}$,
+\[
+                   \sum_{k\in2^\Z}k\tau(k)
+                 =O\left(N_0d^2(1+\ln J)/J\right).
+\]
+Here use the tests without additional clipping. For each $(i,y)$ read $x$ backwards in a trie. Buy one representative of an occupied bundle with empty sibling. The empty sibling subtrees are disjoint and cost $2^a$ leaves each, giving $\sum_a 2^a$ times the respective numbers of purchases at most $2N_0$. Only thresholds up to $d2^a$ matter at $a$, so the integrated charge is $O(dN_0)$.
+
+Use full blocks only. For each node and signature with hits and no ancestor repeat, buy one mark. A fixed pair of local words and full exterior words allows only one last occurrence along the ancestor chain. Restoring the $a$ free exterior digits shows that for a block the sum of these purchase counts weighted by $2^a$ is at most $2^{d-L}4^L$. Across blocks the integrated cost is $O(d^2 2^{d+L}/L)$. Every remaining test has a repeat, and an occupied sibling supplies the common marker at each interior hit. Formula~\eqref{eq:stretch-net} applies to occupied bundles.
+
+At fixed $a$ put $u=k/(d2^a)$. For $4L/d\le u\le1$ there are at least $ud$ occupied hits, so some full block away from the cut has at least $uL/2$, after ignoring fewer than $2L$ levels. Each block has at most $2^{d-a-L}$ exterior pools at this depth with at most $L2^L$ symbols apiece. The cost is $O(d2^{d-a}\min(1,1/(uJ)))$. For $u<4L/d$ take all occupied bundles. Summing $k$ times these costs uses $\sum_{u\le1}\min(u,1/J)=O((1+\ln J)/J)$ over the geometric sequence at each $a$. Addition over $a$ proves the claim.
+\sources{The \recent{c1-head-erasure}{abstract construction}, \recent{c1-head-obstruction}{seven-row pattern}, \recent{c1-head-sparse}{sparse subfamilies} and \recent{c1-head-weighted}{weighted extension}.}
+\else
+The extra information comes from a single label whose sign changes.
+\fi
+\begin{lemma}\label{lem:toggle}
+Let a simple bipartite graph on $n$ rows have a separate marker row. For every edge suppose two rank-five tests select precisely its endpoints among the graph vertices, with opposite signs on the same marker. Then the graph has at most $193n$ edges. If all singleton and empty selections are also available with both marker signs, the graph is planar.
+\end{lemma}
+\ifproofdetails
+\begin{proof}
+The edgeless case is immediate. Interpolate the two forms to vanish on the marker, preserving every endpoint sign. Quotient by the nonzero marker row to obtain dimension at most four. If empty and singleton tests are available, rescale each row by a positive scalar to lie on the affine level $-1$ of the empty test. The points are in affine dimension at most three. Each is an exposed vertex by the singleton tests. An endpoint pair is an edge of the convex hull, since after breaking ties the second vertex in decreasing score has an ascending edge, necessarily to the first. This proves planarity.
+
+If one edge meets all others there are at most $n$ edges. Otherwise fix for every edge with both degrees at least two a disjoint edge and one other neighbor of each endpoint. Retain vertices by independent fair coins. Count an edge if its endpoints are retained and its four auxiliary vertices, possibly repeated, are absent. Its probability is at least $1/64$. Restrict to vertices incident to counted edges. The auxiliary edges supply the missing singleton and empty tests. There are at most $3n$ counted edges by planarity. Taking expectations and allowing at most $n$ edges incident to vertices of degree one proves the estimate.
+\end{proof}
+
+\begin{lemma}\label{lem:six-forms}
+Six rows in a real vector space of dimension at most four, partitioned into two triples, cannot admit strict homogeneous tests selecting every set of at most one row from each triple, including the empty set.
+\end{lemma}
+\begin{proof}
+In a nonzero dependence, suppose the coefficients on the first triple include a zero. The remaining two must have the same strict sign. Otherwise the first triple has at most one positive and at most one negative coefficient. Reverse the dependence if needed so the second triple has at most one positive coefficient. A form selecting the positive support makes the weighted sum of its evaluations strictly positive, a contradiction.
+
+There is a nonzero dependence $w$ vanishing at the first position and one $u$ vanishing at the second, since any five rows are dependent. Thus $w_2w_3>0$ and $u_1u_3>0$. The dependence $u_3w-w_3u$ vanishes at the third position and has first two coefficients of strictly negative product. This is impossible.
+\end{proof}
+In particular, for these six rows Lemma~\ref{lem:toggle} can be applied by interpolating away the marker and using Lemma~\ref{lem:six-forms} on the quotient.
+\else
+The edgeless case is immediate. Interpolate the two forms to vanish on the marker, preserving every endpoint sign. Quotient by the nonzero marker row to obtain dimension at most four. If empty and singleton tests are available, rescale each row by a positive scalar to lie on the affine level $-1$ of the empty test. The points are in affine dimension at most three. Each is an exposed vertex by the singleton tests. An endpoint pair is an edge of the convex hull, since after breaking ties the second vertex in decreasing score has an ascending edge, necessarily to the first. This proves planarity.
+
+If one edge meets all others there are at most $n$ edges. Otherwise fix for every edge with both degrees at least two a disjoint edge and one other neighbor of each endpoint. Retain vertices by independent fair coins. Count an edge if its endpoints are retained and its four auxiliary vertices, possibly repeated, are absent. Its probability is at least $1/64$. Restrict to vertices incident to counted edges. The auxiliary edges supply the missing singleton and empty tests. There are at most $3n$ counted edges by planarity. Taking expectations and allowing at most $n$ edges incident to vertices of degree one proves the estimate.
+\fi
+\begin{corollary}\label{cor:head-rank}
+Already at depth eight the full family needs sign rank at least six. For any common assignment of rows in dimension five let $E_a$ be the event that the indicated test is representable for independent uniform $s,t$. For fixed $\alpha<1$,
+\[
+                      \sum_{0\le a\le\alpha d}\Pr(E_a)
+                             \le1+\exp(-\Omega_\alpha(d)).
+\]
+\end{corollary}
+\ifproofdetails
+\begin{proof}
+At depth eight use the three low and three high labels
+\[
+  (2,00,000u0),\qquad (8,00000v0,\varnothing),
+          \qquad u,v\in\{00,01,10\}
+\]
+and marker $(5,10000,000)$. Use $s=00000v0,t=000u000$ allowing the spare code $11$ independently, and $a=0,1$. These give the forbidden $K_{3,3}$ with optional endpoints. The seven-row submatrix has rank six in the sign sense. Put six endpoints at distinct parameters of the degree-four moment curve and the marker outside their four-dimensional affine span. A small positive constant minus the product of squared differences from the chosen parameters selects the endpoints, using a negative constant when none is chosen. The fifth affine coordinate sets the marker sign.
+
+For $a<b\le\alpha d$ split the first $5q$ positions after $b$ into five consecutive groups of size $q=\floor{(d-b-1)/5}$. Leave unexposed $s_j$ for the fourth group and $t_{d-j}$ for the second. In each odd group choose an index $j$ with $s_j=t_{d-j}=0$. Failure costs at most $3(3/4)^q$. Conditional on success make a bipartite graph on the two sets of $2^q$ unexposed words with edges where both events occur. A $K_{4,4}$ supplies the preceding obstruction. Indeed the first chosen level depends only on the vertical word, the last only on the horizontal one. Use three of each for the endpoints and the fourth as spare. At the middle chosen level flip horizontal bit $b$, so the label is taken at $b$ alone. All endpoint labels use the corresponding unflipped prefixes.
+
+For $n=2^q$ the sum of $\binom{\deg v}4$ on one side is at most $3\binom n4$. Convexity of $(x-3)_+^4$ bounds the average degree by $3+3^{1/4}n^{3/4}$. Hence $\Pr(E_a\cap E_b)\le3(3/4)^q+3/n+3^{1/4}n^{-1/4}$. Use the same words at all scales and bound their number of successes by one plus the number of pairs of successes.
+\end{proof}
+\else
+At depth eight use the three low and three high labels
+\[
+  (2,00,000u0),\qquad (8,00000v0,\varnothing),
+          \qquad u,v\in\{00,01,10\}
+\]
+and marker $(5,10000,000)$. Use $s=00000v0,t=000u000$ allowing the spare code $11$ independently, and $a=0,1$. These give the forbidden $K_{3,3}$ with optional endpoints. The seven-row submatrix has rank six in the sign sense. Put six endpoints at distinct parameters of the degree-four moment curve and the marker outside their four-dimensional affine span. A small positive constant minus the product of squared differences from the chosen parameters selects the endpoints, using a negative constant when none is chosen. The fifth affine coordinate sets the marker sign.
+
+For $a<b\le\alpha d$ split the first $5q$ positions after $b$ into five consecutive groups of size $q=\floor{(d-b-1)/5}$. Leave unexposed $s_j$ for the fourth group and $t_{d-j}$ for the second. In each odd group choose an index $j$ with $s_j=t_{d-j}=0$. Failure costs at most $3(3/4)^q$. Conditional on success make a bipartite graph on the two sets of $2^q$ unexposed words with edges where both events occur. A $K_{4,4}$ supplies the preceding obstruction. Indeed the first chosen level depends only on the vertical word, the last only on the horizontal one. Use three of each for the endpoints and the fourth as spare. At the middle chosen level flip horizontal bit $b$, so the label is taken at $b$ alone. All endpoint labels use the corresponding unflipped prefixes.
+
+For the weighted estimate group levels in blocks of length $\floor{\log_2 d/4}$. Sort horizontal exteriors in a reversed trie with vertical exterior fixed. On repeated visits to the same block, interpolate against a common extra label. The preceding edge bound controls repeated endpoint pairs. Charge each initial visit once, and split repeated symbols into stretches according to the gaps between occupied levels. For the original population with the terminal convention, unit weights, no repetitions or clipping and arbitrary thinning, charging missing siblings in the trie gives the stronger $O((d+1)2^{d-2}d^2(1+\ln J)/J)$ estimate.
+\sources{The \derivation{12-head}{common marker and weighted summation}.}
+\fi

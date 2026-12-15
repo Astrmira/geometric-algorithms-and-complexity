@@ -1,9 +1,9 @@
 # 研究笔记 10　二维无向最少边严格可导航图的局部装置与条件归约
-> **状态更新**　[待证的拼接条件 A2](132_research_frontiers.md#a2)。局部代价与有限装配已核验，尚未证明所有输入都能按相同端口代价拼接。
+> **状态更新**　[专著定理 19.5 与笔记 137](137_planar_undirected_half_charges.md)给出允许平局的强 NP 完全性。本文保留早期测试和条件式。§2.3 中关于单切口的原推断不成立，新证明改变了转角和枢纽的坐标，并对其余跨界边分摊费用。
 > 对应核心实现：`src/undirected_nav.py`、`src/undirected_gadgets.py`
 > 对应验证实验：`experiments/exp10_2d_undirected_probe.py`、`experiments/exp10b_2d_undirected_np_hardness.py`
 > 参考文献：
-> - M. R. Garey, D. S. Johnson & L. Stockmeyer, *"Some simplified NP-complete graph problems"*, Theoretical Computer Science **1** (1976), 237–267（平面立方图最大独立集 $\mathsf{NP}$-完全性）
+> - B. Mohar, [Face Covers and the Genus Problem for Apex Graphs](https://doi.org/10.1006/jctb.2000.2026), Theorem 4.1(a)（二连通三正则平面图独立集的困难性）
 > - T. Biedl & G. Kant, *"A better heuristic for orthogonal graph drawings"*, Computational Geometry **9** (1998), 159–180（平面立方图多项式面积正交格线嵌入）
 > - A. Conway, L. Dhulipala, M. Farach-Colton, R. Johnson, B. Landrum, C. Musco, Y. Shechter, T. Suel & R. Wen, *"Efficiently Constructing Sparse Navigable Graphs"*, SODA 2026, [arXiv:2507.13296](https://arxiv.org/abs/2507.13296)
 
@@ -59,7 +59,7 @@ $$\{s, t\} \text{ 必选} \;\iff\; s \text{ 是 } t \text{ 的（非严格）最
 2. **法拉第笼常半径局部性引理（Faraday-Cage Constant-Radius Locality Lemma）**：
    在裸 LEGO 4 枢纽中，中心西墙点 $(-100, 0)$ 的正东视线沿 $y = 0$ 直线通道一直看到东通道尽头；若两个面向相反的枢纽沿同一水平直线正对放置，可能产生长距跨装置共享边 $\{(-100,0)_u, (D+100,0)_v\}$。
    采用 **LEGO 4S（带内置东臂 $90^\circ$ 弯道视线封堵器的顶点枢纽）** 后，实心格点 $(700, 0)$ 恒定位于 $(-100, 0)$ 正东距离 $800$ 处，迫使 $(-100, 0)$ 的极小残余约束候选圆盘直径严格 $\le 1600$。实测在 $\text{ext} = 1, 3, 5$ 下，全装置一切非封帽点的所有极小残余约束候选边长度严格锁定为常数 **$1303.8 < 1600$**，且 LEGO 1（$386.9$）、LEGO 1.5A（$500.8$）、LEGO 1.5B（$704.3$）、LEGO 2（$608.3$）全部常数有界！
-   因此，只要将平面立方图的正交格线嵌入按粗网格步长 $S = 3200 > 2 \times 1303.8$ 铺设于 $100\mathbb{Z} \times 100\mathbb{Z}$ 法拉第笼中，**全图一切极小残余约束中严格不存在任何跨小装置长跳边（0 条跨装置边）**！全图残余约束超图精确分解为各顶点枢纽与各边导线子超图仅在单边切口处的无交并！
+   这些有限半径数据不能推出切口只剩一条共享边。七步直线在 $x=325$ 的反例见[定理 19.5 后的说明](../paper/geometric-transversals/chapters/19-hardness.tex#L160)。本节的 $S=3200$ 方案不再用于归约。
 
 ---
 
@@ -70,10 +70,10 @@ $$\{s, t\} \text{ 必选} \;\iff\; s \text{ 是 } t \text{ 的（非严格）最
 设 $G = (V, E)$ 为任意平面立方图（每个顶点度数恒为 $3$），由 Biedl–Kant (1998) 在多项式时间构造 $G$ 的 $O(|V|) \times O(|V|)$ 正交格线嵌入，按步长 $S = 3200$ 放缩至 $100\mathbb{Z} \times 100\mathbb{Z}$ 法拉第笼中：
 - 每个顶点 $v \in V$ 替换为 **LEGO 4S**（常半径 3 臂顶点枢纽，按 $v$ 的 3 条关联边方向刚体旋转，核心内部残余基线记为 $C_H$）；
 - 每条边 $e = (u, v) \in E$ 沿正交折线用 LEGO 1 / LEGO 2 铺设，并在最后一段直线上用 LEGO 1.5A / 1.5B 精确调成**奇数边装置**（两切口之间含 $2k_e + 1$ 个暴露点，含两条切边的总残余边数满足 $\operatorname{Wire}_e(d_{e,u}, d_{e,v}) = (k_e + 1) + \mathbf{1}[d_{e,u}=1 \land d_{e,v}=1]$）。
-**待证的全局步骤。** 合并后每个端口只能共享一个布尔变量，组件外的边不能降低最优费用，也不能产生未计入的需求。以下假设对所有端口赋值，内部最优费用仍是 $C_H-\mathbf1_{111}$ 与 $k_e+1+\mathbf1_{11}$。
+**旧构造所需的额外前提。** 合并后每个端口只能共享一个布尔变量，组件外的边不能降低最优费用，也不能产生未计入的需求。以下假设对所有端口赋值，内部最优费用仍是 $C_H-\mathbf1_{111}$ 与 $k_e+1+\mathbf1_{11}$。
 设全局必选边数为 $M$，定义基准常数
 $$B_0 \;:=\; M \;+\; |V|\,C_H \;+\; \sum_{e \in E} (k_e + 1).$$
-对任意可行无向严格可导航图 $G_{\text{nav}} = (P, E_{\text{nav}})$，对每条边 $e = (u, v)$ 的两端切口定义指示变量 $d_{e, u}, d_{e, v} \in \{0, 1\}$（取 $1$ 当且仅当 $E_{\text{nav}}$ 选入从对应边导线指向枢纽端口的切口边），并记 $S := \{v \in V : d^{(v)} = (1, 1, 1)\}$。由常半径局部性引理与小装置精确公理：
+对任意可行无向严格可导航图 $G_{\text{nav}} = (P, E_{\text{nav}})$，对每条边 $e = (u, v)$ 的两端切口定义指示变量 $d_{e, u}, d_{e, v} \in \{0, 1\}$（取 $1$ 当且仅当 $E_{\text{nav}}$ 选入从对应边导线指向枢纽端口的切口边），并记 $S := \{v \in V : d^{(v)} = (1, 1, 1)\}$。在上述假设下，有以下两项计数。
 1. 每个顶点枢纽 $v$ 内部至少使用 $C_H - \mathbf{1}[v \in S]$ 条残余边；
 2. 每条奇数边导线 $e = (u, v)$（含两端切边）至少使用 $(k_e + 1) + \mathbf{1}[d_{e,u}=1 \land d_{e,v}=1] \ge (k_e + 1) + \mathbf{1}[u \in S \land v \in S]$ 条残余边。
 

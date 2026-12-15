@@ -1,0 +1,89 @@
+\ifproofdetails
+\lead{A compact law and two ways of visiting it}\label{sec:clocks}
+
+One can keep the one-site distribution fixed and vary the dependence between visits. Write $Z=\log_2 N$, $R=N/k$ and $\mathcal L(R)=1+\log_2(1+\log_2R)$. In this section marks may be any points of the support, except when explicitly restricted to the sample. A lower bound with this convention also holds with the usual strong-net convention.
+\else
+\lead{Dependence and erasures}
+One can keep the one-site distribution fixed and vary the dependence between visits. Write $Z=\log_2 N$, $R=N/k$ and $\mathcal L(R)=1+\log_2(1+\log_2R)$. In this section marks may be any points of the support, except when explicitly restricted to the sample. A lower bound with this convention also holds with the usual strong-net convention.
+\fi
+\begin{theorem}\label{thm:clock}
+Fix $0<\eta<1$ and a countable $E\subset(0,1)$. There is one compact atomless law in $\R^3$ and a countable library of rational-centered open unit balls containing $B(0,1-\eta)$ with the following properties.
+\begin{enumerate}
+\item At every real $R\ge1$, hitting the library members of mass at least $1/R$ requires $\Omega(R\mathcal L(R))$ support points.
+\item There is a bounded injective sequence of rational sites dense in the support. On every consecutive $N$-block, simultaneously for every integer $1\le k\le N$,
+\[
+           \tau_k\gtrsim\min\{N,R\mathcal L(R)\}.
+\]
+All the gains $G$ of Theorem~\ref{thm:fibre-sequence} hold here with $M=N$, including the improvements for $\alpha\in E$. These conclusions extend to progressions of odd step $u$ if $u\le\max(1,Z/1000)$, or if $u\le2^{\sqrt Z/1000}$ with all prime factors at most $\sqrt Z/1000$. For $k\ge Z^4$ the displayed bound holds at every odd step.
+\item There is also a stationary process with that marginal which is a causal factor of independent uniform random variables and mixing of every order. Every path in its topological support is injective and obeys all the consecutive-block bounds in (2).
+\item For independent observations from the law, almost surely eventually on every block at offsets $0,\ldots,\floor{N^B}$, for every fixed $B\ge0$ and $Z\le k\le N$, one has $\tau_k\gtrsim_B R\mathcal L(R)$.
+\end{enumerate}
+\end{theorem}
+\ifproofdetails
+\lead{Isolated finite tables at each generation}
+We will use two consequences of~\eqref{eq:fibre-cost}. On exactly $2^t$ labels one can realize the bound $\Omega(2^t\min(1,t/h))$ for $1\le h\le t^6$ by using one exchange factor with $L=t$, $b$ a multiple of four just above $64\log_2(2t)$ and filling out the remaining bits with a spectator. Indeed $s=\Theta(\log t)$ and $d=\Theta(t/\log t)$, and one sums over all fixed spectators. More generally on exactly $2^{\floor{D/4}}$ labels one can realize all the gains in Theorem~\ref{thm:fibre-sequence} for $M=N$ with $Z$ replaced in the threshold tests by $2D$ and in the gains by $D$. Use the list construction there with total budget $\floor{D/4}$, and use $2D$ in place of $16D$ in choosing $b$. The constant change in bit allocation preserves the growth estimates. Complete to the stated power of two with a spectator.
+
+To isolate any finite list of these tables, use a lowest identity digit naming the table, unchanged on its tests. Pad shorter tables with fixed digits and extend permutations on unused letters. The encoding in Section~\ref{sec:polylog} places all sites at $(x,V(y))$ close to $e=(0,1,0)$, with rational centers close to zero. For repeated copies of an input multiply its positive axial coordinate by distinct rational numbers in $[1,2)$. The exponent comparisons still hold, including the case of equal input where $x/A>2$ in the notation of Section~\ref{sec:intervalgeom}. Each site has a private tangent center $(x,0,0)$, strictly excluding every sibling since the axial coordinates are distinct.
+
+Start with sixteen rational sites of this form. At a parent site $p$ with private center $c$, use a rational orthogonal transformation sending $e$ to $p-c$, obtained by reflection or the identity. Translate the patch so that child zero lands exactly at $p$. The centers then approach $c$ as the patch shrinks. At each finite generation choose disjoint closed site neighborhoods inside the preceding ones, with diameter tending uniformly to zero. Keep all previous strict test signs, and require each private center to exclude every other neighborhood of the generation strictly. These requirements follow by continuity from the private tangencies and finite margins. Bound center displacements by a summable sequence so all norms stay below $\eta$. Add one unit ball with a small positive rational multiple of $e$ as center covering the whole support. This is possible by taking the initial sites sufficiently close to $e$.
+
+Use eight roots for small thresholds and eight for mass thresholds. In each set of roots the tree indexed by $j=0,\ldots,7$ has bit lengths
+\[
+       D_i=(8+j)2^i,\qquad p_i=\sum_{h<i} D_h=D_i-(8+j).
+\]
+There are $P=2^p$ parents at this stage in this tree and $2^D$ children per parent. The first four low bits of the sequence index select the root, followed by the successive low bits selecting child slots. The address map is a continuous injection from the compact binary sequence space. Eventually zero addresses give the rational sequence, dense in the image. Uniform independent address bits give the compact atomless law $\mu$. For each sufficiently large $z$ one can choose a root and a generation in either set with
+\begin{equation}\label{eq:clock-scale}
+                        .4D\le z-p\le .8D .
+\end{equation}
+Indeed consecutive available lengths have ratio at most $9/8$, and $1.4\cdot9/8<1.8$ absorbs the bounded offsets. Finitely many initial generations may use arbitrary private tangencies.
+
+\lead{Short blocks of slots}
+Take $z=Z$ in~\eqref{eq:clock-scale}. At each parent of this type put $m=2^{\floor{D/4}}$ and
+\[
+ H_*=\operatorname{lcm}(1,\ldots,\floor{D/100})
+     \prod_{\substack{p'\le\sqrt D\\p'\ \mathrm{prime}}}
+        (p')^{\floor{\sqrt D/(100\log_2p')}} .
+\]
+Then $H_*\le2^{D/20}$. The least common multiple through $2n$ divides that through $n$ times $\binom{2n}n$ by prime valuations. Iterating at powers of two and rounding up bounds its binary logarithm through $n$ by $4n$. The extra product costs at most $D/100$ bits of logarithm. Every permitted step $u$ divides $H_*$ by $Z\le1.8D$.
+
+Split the slots into whole chunks of width $H_*m$ and one possible remainder of placeholders. In each whole chunk put the $m$ inputs of each of $H_*$ isolated copies of the second finite table above in a residue class modulo $H_*$ relative to its start. A progression reaches each parent $v=\Theta(2^{Z-p})$ times, since $u$ is odd. Its successive slots advance by $u$ cyclically. Unrolling the progression, $uv<2^D$ and $v\gg H_*m$, so cutting off boundary chunks and the remainder leaves $\Omega(v)$ visits. In a whole chunk all visited copies are complete because $u\mid H_*$. Summing their costs and then summing over parents proves the asserted gains, including $\Omega(N\min(1,Z/k))$ for $k\le Z^4$.
+
+\lead{Mass thresholds}
+Now take $z=\log_2R$ in the other set of trees. At every sufficiently large generation partition consecutive possible integers $t=\floor{z-p}$ into windows of length $w=\floor{\log_2D}$, possibly shortening the last. Allocate the slots evenly among the $\Theta(D/w)$ windows. A window ending at $T$ uses $w$ isolated copies of the first finite table on $2^T$ labels each. Distribute its slots evenly among these $w2^T$ positions. Each position thus has $\Theta(2^D/(D2^T))$ slots. List them contiguously by position and reverse the $D$ bits of the list index when assigning the slot. Each list interval contains an aligned dyadic interval of at least one quarter its length, so each position contains a residue class of relative density $\gtrsim 1/(D2^T)$ among parent slots.
+
+Each position has mass at least $c/(P D2^T)$. Use local tests reporting at least
+\[
+                    h=\ceil{C D2^{T-t}}
+\]
+positions. We have $h=O_C(D^2)\le T^6$ for large $D$. As $P2^t\le R<2P2^{t+1}$, a sufficiently large $C$ gives mass at least $1/R$. Tests are isolated across parents and copies. Hence their cost is at least a constant times
+\[
+             P w 2^T D/h\asymp_C R\mathcal L(R).
+\]
+For an odd-step progression every specified global residue modulo a power of two receives at least the floor of its expected count under uniform residues. At $k\ge Z^4$ the lower bound $c'k/(D2^{T-t})-1$ per position absorbs the rounding. Increasing $C$ proves the empirical claim. Bounded $R$ or $N$ are covered by the global ball.
+
+For independent sampling choose $C$ large enough for mass at least $A/R$ with $A=128(B+10)$, using the covering ball for bounded $R$. For the chosen window there are $Pw2^T\le R^2$ positions for large $R$. Each designated trace is determined on their representatives since all descendants agree. Lifting balls to halfspaces gives at most $6N^{10}$ distinct traces. For $k\ge Z$ the probability that any required witness in any prescribed block at any such threshold is too light is at most $12N^{B+11}e^{-AZ/8}$, summable. Apply Borel--Cantelli and take the countable intersection over integer $B$.
+
+\lead{A mixing process with deterministic guarantees}
+At each node, including a root selector with $S=16$, use the following finite clock for $S$ even, $S\ge4$. An eligible sweep emits $0,\ldots,S-1$ in order. With probability $1/2$ make it special by inserting one extra symbol $j$, uniform among all $S$ symbols, immediately before the regular occurrence of $j+S/2$ modulo $S$. After a special sweep force $S$ ordinary sweeps. An ordinary eligible sweep returns to eligibility immediately. Equal emissions are never consecutive, also across boundaries.
+
+Regard each excursion as a private countdown path from eligibility back to itself. The return lengths $S$ and $S(S+1)+1$ are coprime. The stationary output is uniform since an excursion gives equal expected counts to each symbol. In any $v$ consecutive activations a specified symbol occurs $a$ times with
+\[
+         v/(S+1)-2\le a\le (1+1/S)v/S+4 .
+\]
+Indeed at most $v/S+2$ sweeps meet the interval, and at most $1+(v/S+2)/(S+1)$ of these are special. Deleting the insertions leaves a consecutive cyclic run of length at least $v-2-v/S$.
+
+At each integer time activate the root, then its selected child and so on, freezing every unvisited clock. At each node and global time use independent random transition maps, drawing the outgoing edge independently for every possible state. One uniform variable per time suffices by splitting its binary digits. There is an integer $m$ such that every state can reach eligibility in exactly $m$ steps, by the countdowns and the two coprime return lengths. Prescribing at each step an edge still permitting arrival at the target gives a word of maps of positive probability $p$ synchronizing all initial states. Thus $b$ activations fail to synchronize with probability at most $(1-p)^{\floor{b/m}}$.
+
+Construct recursively from the infinite past. Conditional on the entire strict ancestor history the activation times of a node are fixed and independent of its maps. Every finite node gets at least $c n-C$ visits in each length-$n$ interval by iterating the count bound, with constants depending on the node. Its conditional stationary output at any activation is uniform. This proves existence and the product address marginal. For any fixed finite depth, divide the last $n$ times into consecutive epochs, one per level. Synchronize the root in the first, then the next level in the second, and so on. A finite union bound gives failure at most $C'e^{-c'n}$. The determinations can be checked by propagating all possible initial states. The resulting causal construction commutes with shifts. Approximation of events on the independent input by finite cylinders gives mixing of all orders.
+
+Legal bi-infinite trajectories form a closed subset of a countable product of finite spaces. Their image on sites is compact by the shrinking neighborhood construction, so every path in the support has such a lift. If two times choose the same child, their gap in activation indices falls from $g$ to at most $\floor{g/2}$ because equal emissions cannot be consecutive. They must separate in finitely many levels.
+
+At any parent with $p$ preceding bits its visits in an $N$-block obey $cN/P-4\le v\le CN/P+8$ for absolute positive constants. Indeed the factors $1+1/S$ have bounded product along a path and the additive errors sum geometrically. In the short-slot case the regular cyclic run has length $\gtrsim v$ and $v\ll2^D$. It contains complete chunks on a constant fraction of the visits. In the mass case that run visits each indicated residue class at least $c'k/(D2^{T-t})-1$ times. All other visits are harmless since the lower bounds already allow any support point. This proves the remaining assertion of Theorem~\ref{thm:clock}.
+\hfill$\square$
+
+\sources{The \recent{c1-compact-odometer}{compact address construction}, \recent{c1-odometer-step}{interleaved progressions}, \recent{c1-odometer-iid}{finite trace transfer}, \recent{c1-mixing-odometer}{aperiodic clocks} and \recent{c1-odometer-stretched}{stretched thresholds}. We use the product of Section~\ref{sec:sequence-thinning} inside the small-threshold groups.}
+\else
+Use the private tangent placements above and allocate subgroups of each generation to short blocks and to fixed mass thresholds. For the former, consecutive low-bit slots cycle through an isolated exchange table. Duplicating it over residues modulo a common multiple of the allowed odd strides gives the step bounds. For the latter, the number of positions in a table controls which mass window it serves. The several copies at one scale are disjoint as tests on the support. Projecting any purchase to positions therefore adds their lower bounds. The number of distinct requested traces is polynomial in $N$. A binomial tail and a union bound give the independent assertion.
+
+To change the dependence, at a node with $S$ slots use excursions returning after $S$ steps or after $S(S+1)+1$ steps. The latter insert a uniform extra symbol half a cycle from its ordinary place, followed by $S$ ordinary cycles. The stationary output is uniform. The return times are coprime, and a specified symbol occurs between $v/(S+1)-2$ and $(1+1/S)v/S+4$ times in any $v$ activations. The finite clocks synchronize under common random input, giving a causal factor. The count bounds are deterministic and persist on the topological support.
+\fi

@@ -1,17 +1,29 @@
-\section{One three-dimensional sample up to any fixed power of a logarithm}\label{sec:polylog}
-The preceding simultaneous statements leave room between the critical range and polynomial thresholds. The following estimate allows a fixed power to be specified before choosing the sample. The implied constant can deteriorate as the power increases.
+\section{Three-dimensional samples across thresholds}\label{sec:polylog}\label{sec:sequence-thinning}
+In four dimensions one sequence realizes every threshold. In three dimensions we can still obtain the full order on an expanding range even after prescribing which observations to keep. The natural scale for deletions is the threshold divided by the fraction retained.
 
-\begin{theorem}\label{thm:polylog}
-Fix $A\ge2$. For all sufficiently large $N$ there is a single $N$-point sample for unit balls in $\R^3$ containing the origin such that
+\begin{theorem}[Consecutive samples and deletions]\label{thm:polylog}\label{thm:fibre-sequence}
+Fix $0<\eta<1$ and a countable $E\subset(0,1)$. There is a bounded injective sequence of rational sites in $\R^3$ and a countable family of open unit balls with rational centers, each containing $B(0,1-\eta)$, with the following property. In any $N$ consecutive terms keep any $M\ge1$ sites. Write $Z=\log_2 N$ and $Q=kN/M$ for an integer $k\ge1$. To hit all family members containing at least $k$ kept sites requires
 \[
-               \tau_r(P)\ge c_A N\min\{1,(\ln N)/r\}
-             \qquad (1\le r\le(\ln N)^A).
+                          \Omega\bigl(M\min(1,G/k)\bigr)
 \]
-There is also such a sample for planar axis-parallel ellipses tangent to both coordinate axes. No precision bound is imposed.
-\end{theorem}
+points, even if they may be chosen from the closure of the whole sequence. For every fixed parameter, uniformly in the start, survivors and threshold, the following choices work for all sufficiently large $N$.
+\[
+\begin{array}{lll}
+\toprule
+\text{Range of } Q & \text{Parameter} & G\\ \midrule
+Q\le Z^A & A>0 & Z\\
+Q\le 2^{Z^\alpha} & 0<\alpha<1/2 & Z^{1-\alpha}\\
+Q\le 2^{Z^\alpha} & 1/2\le\alpha<1 & Z^{1-\alpha}/\log_2 Z\\\bottomrule
+\end{array}
+\]
+For each $\alpha\in E$ multiply the corresponding gain in the last two rows by $\log_2 Z$.
 
-\begin{proof}
-Let $H=\ceil{(\ln N)^A}$, $d=\floor{\ln N/(8\ln H)}$, $n=H^{8d}$ and $\kappa=1/(4A)$. Use $d$ rounds of four digits, of radices $H^3,H,H^3,H$ in that order. The first digit of each round uses an independent uniform permutation on each line. The other three, denoted $a,b,c$, use identities. Retain each starting label independently with probability $1/H$, giving $P_0$. For a proposed net $S\subseteq P_0$, call its labels bad, the other retained labels good, and the remaining positions empty.
+In particular for $M=N$ and any fixed $A>0$, $\tau_k\gtrsim_A N\min\{1,(\ln N)/k\}$ simultaneously for $1\le k\le(\ln N)^A$. This finite-sample conclusion also holds for planar axis-parallel ellipses tangent to both coordinate axes, with a sample chosen for $N,A$.
+\end{theorem}
+In particular the first row has the optimal order by the VC estimate and the option of selecting all kept sites. Arbitrary weak marks would change the problem since the origin alone hits the family. The theorem imposes no bound on the bit lengths of rational coordinates.
+
+\begin{proof}[A single finite sample in both geometries]
+Increase $A$ to at least two and let $H=\ceil{(\ln N)^A}$, $d=\floor{\ln N/(8\ln H)}$, $n=H^{8d}$ and $\kappa=1/(4A)$. Use $d$ rounds of four digits, of radices $H^3,H,H^3,H$ in that order. The first digit of each round uses an independent uniform permutation on each line. The other three, denoted $a,b,c$, use identities. Retain each starting label independently with probability $1/H$, giving $P_0$. For a proposed net $S\subseteq P_0$, call its labels bad, the other retained labels good, and the remaining positions empty.
 
 On a permutation digit a path follows its current label and collects nothing. At an identity digit it writes $y$ in place of $x$ and collects the retained labels in $(x,y]$ on that line. Going downward is free. Intermediate positions may be empty. A path specifies a complete query, and its collected labels at different steps are distinct by the highest differing input digit.
 
@@ -56,6 +68,11 @@ Separately condition on all permutations and expose $P_0$. Each entrance line ha
 In the resulting table start one path at each good label. At every successful round exchange every matched pair and let the others follow themselves. Each good position is occupied again at the end of the round. Common intermediate positions cause no conflict because every path gives its own query. Across at most $2n/H$ paths the total gain is at least $(d/2)c_0kn/H$. Thus one query avoiding $S$ collects at least $c_1dk$ labels, where $c_1=c_0/4$.
 
 Use $\floor{N/|P_0|}$ copies separated by a lowest identity digit with identical query input and output. These occupy $N-o(N)$ sites. Put the remaining distinct sites outside all tests. For each desired $r$ take
-$k=\max\{\ceil{\ln H},\ceil{r/(c_1d)}\}$, which is at most $H$ for large $N$. In each copy the net needs more than $\beta n/H\ge\beta |P_0|/2$ labels. Now $d\ln H\sim(\ln N)/8$ gives the claim.
+$k=\max\{\ceil{\ln H},\ceil{r/(c_1d)}\}$, which is at most $H$ for large $N$. In each copy the net needs more than $\beta n/H\ge\beta |P_0|/2$ labels. Now $d\ln H\sim(\ln N)/8$ gives the finite-sample claim.
 \end{proof}
 \sources{Note 117 and the switch encoding in Note 108.}
+
+\input{chapters/10-fibres}
+
+\input{chapters/10-transverse}
+\input{chapters/10-meridians}

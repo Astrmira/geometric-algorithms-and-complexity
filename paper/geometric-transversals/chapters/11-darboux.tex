@@ -1,0 +1,196 @@
+\ifproofdetails
+\phantomsection\lead{One approximate Darboux equation}\label{sec:darboux}
+Take $N$ labels on $S^3$, allowing the missing pole of \eqref{eq:darboux}. A $\gamma$-separated trace is a negative set of $a\cdot x+d$ with $\|a\|\le1$ and $|a\cdot x+d|\ge\gamma$ on every label, $0<\gamma\le1$. Scores can differ from trace to trace. Write $\tau$ for the hitting cost at threshold $N/R$ among these traces. For a form $F$ normalized by $\sup_{S^3}|F|=1$ put
+\[
+ \delta_F=\max_i|F(x_i)|,\qquad
+ \mu(F)=\min_{\|u\|=1,\ t\in\mathbb R}
+                    \|F-t(1-u\cdot x)^2\|_{\infty,S^3}.
+\]
+The minimum exists since the approximants have norm $4|t|$.
+\fi
+\begin{theorem}\label{thm:one-form}
+Each of the following conditions suffices for
+\begin{equation}\label{eq:one-form}
+          \tau\lesssim\min\{N,R[1+\ln\min\{R,1+\ln(1/\gamma)\}]\}.
+\end{equation}
+\begin{enumerate}
+\item $\delta_F\le2^{-32}\gamma^{5/2}$ with no condition on the form or frame.
+\item $\delta_F\le 2^{-32}\mu(F)\gamma^2$. When $\mu(F)\le\gamma^2/256$ one may instead use $\delta_F\le\gamma^2/256$.
+\item The sample has chord diameter at least $1/4$ and $\delta_F\le 2^{-50}\gamma^2$.
+\end{enumerate}
+The power two is sufficient for each fixed form with a form-dependent coefficient. No smaller power works over fixed forms, even with the diameter condition.
+\end{theorem}
+\ifproofdetails
+\lead{Three exact levels and a flat class}
+Let $F=x^\top Ax+2b\cdot x+d$ with $A$ symmetric, let $\delta>0$ bound $\delta_F$, and set $h=\gamma/8$. At each label check whether one of $-2\delta,0,2\delta$ has values strictly on both sides in the open geodesic cap of radius $h$ there. Assign that label to one such level. Otherwise $|F|\le2\delta$ on the entire cap, since the site itself is between $-\delta$ and $\delta$. Call these remaining sites flat.
+
+For each nonempty level class perturb its single homogeneous equation to a simple spectrum while preserving all the finitely many strict pairs. This is possible since the discriminant is a nonzero polynomial on symmetric matrices, as seen on diagonal examples. Connectedness gives a zero in every cap. Assign the original labels to dyadic boxes of diameter at most $h/4$ and $O(B)$ endpoint bits for $B=1+\ln(1/\gamma)$. Require a single common section of simple spectrum and one shared spherical zero within $2h$ of each occupied box center. The preceding construction proves feasibility. The simultaneous height observation in \hyperref[sec:spectral-charts]{the spectral charts} gives short common coefficients and short zeros at budget $B$, irrespective of the original spectral gaps. These new labels move less than $3h$, preserving all the original signs. They serve only to select original labels.
+
+There are at most $J=\exp(O(B))$ occupied boxes. On a class of $n$ labels at threshold $n/r$ take one label per box if $r\ge J$ (using the actual count for $J$). Otherwise give each occupied box of relative mass $p$ exactly $\ceil{Jp}$ copies. The resulting length $m\le2J$ has at least $J/r\ge m/(2r)$ copies in every heavy trace. Lemma~\ref{lem:short-section} gives cost $O(r(1+\ln B))$, projecting selected copies back to original labels. Give the four classes threshold $N/(4R)$, skipping classes with insufficient size. It remains to pay linear cost on the flat class. The full sample and the ordinary VC bound give the other caps of \eqref{eq:one-form}.
+
+\lead{Controlling the multiplier}
+At a flat site $x$, for a unit tangent vector $v$, the quartic
+\[
+         g(t)=(1+t^2)^2 F\left(\frac{(1-t^2)x+2tv}{1+t^2}\right)
+\]
+has magnitude at most $8\delta$ for $|t|\le h/4$. At $a=h/8$ the exact derivative at zero is
+$[g(-2a)-8g(-a)+8g(a)-g(2a)]/(12a)=4v\cdot(Ax+b)$.
+Thus with $\lambda_x=x\cdot(Ax+b)$,
+\[
+    e_x=Ax+b-\lambda_x x,\qquad e_x\cdot x=0,\qquad
+    \|e_x\|\le24\delta/h,\qquad b\cdot x+d+\lambda_x=F(x).
+\]
+For two flat sites $x,z$ of distance $s$ symmetry gives
+\begin{equation}\label{eq:multiplier}
+                 |\lambda_x-\lambda_z|s^2/2\le 2\delta+48\delta s/h .
+\end{equation}
+Indeed subtract the two cross products $z\cdot(Ax+b)$ and $x\cdot(Az+b)$, using tangency to pair the errors with $z-x$ and $x-z$.
+
+If flat diameter $D<\sqrt\gamma/2$, the class lies within $\gamma/8$ of one tangent hyperplane by $1-x\cdot z=s^2/2$. Otherwise choose one diameter endpoint $x_0$, $\lambda_0=\lambda_{x_0}$. Comparing each point to a farther endpoint and the endpoints to one another gives
+\[
+              |\lambda_x-\lambda_0|\le32\delta/D^2+384\delta/(hD).
+\]
+Write $z=x_0$, $T=d+\lambda_0$. For $\|u\|\le1$, $|t|\le1$, introduce the affine row
+\[
+   w_{u,t}=(A-\lambda_0 I)u+tb,\qquad c_{u,t}=b\cdot u+tT.
+\]
+Symmetry gives an identity valid at every flat site,
+\begin{equation}\label{eq:affine-defect}
+   w_{u,t}\cdot x+c_{u,t}
+     =e_x\cdot u+tF(x)+(\lambda_x-\lambda_0)(x\cdot u-t).
+\end{equation}
+For $t=0$ or $u=0$ its absolute value is at most
+\[
+    24\delta/h+\delta+32\delta/D^2+384\delta/(hD)
+             \le6500\delta/\gamma^{3/2}.
+\]
+Under the first hypothesis this is below $\gamma/1000$. Take a unit $u$ with $|F(u)|=1$. Either $\|b\|\ge1/8$ or $\|w_{u,0}\|\ge1/8$, since
+\[
+        F(u)=w_{u,0}\cdot u+2b\cdot u+F(z)-b\cdot z .
+\]
+Use the row $(0,1)$ or $(u,0)$ accordingly. Its zero hyperplane is within $\gamma/100$ of every flat site.
+
+For the second hypothesis choose $t=z\cdot u$. Then $|x\cdot u-t|\le D$ and the right side of \eqref{eq:affine-defect} has absolute value at most
+\[
+    E=24\delta/h+\delta+32\delta/D+384\delta/h\le3329\delta/\gamma.
+\]
+Take a unit $u$ with $|F(u)-T(1-z\cdot u)^2|\ge\mu(F)$. Directly,
+\[
+    F(u)-T(1-z\cdot u)^2=w_{u,t}\cdot u+(2-t)c_{u,t}.
+\]
+Evaluation at $z$ gives $|c_{u,t}|\le\|w_{u,t}\|+E$. Thus $\mu(F)\le4\|w_{u,t}\|+3E$. For $\mu(F)>0$ the second hypothesis gives $E\le\mu(F)\gamma/1000$, so $\|w_{u,t}\|\ge\mu(F)/5$ and all distances are at most $\gamma/100$. For the alternative with $\mu(F)\le\gamma^2/256$, a minimizing $|t|>1/5$ gives $|1-u\cdot x|\le\sqrt{10/256}\,\gamma$ throughout the original sample. In each case orthogonal projection preserves every separated sign. The projected traces are three-dimensional halfspaces and cost linear nets~\cite{MSW90,HKSS}.
+
+Finally under the diameter hypothesis, if $\mu(F)\le1/2$ then $|t|\ge1/8$ and some sample point has distance at least $1/8$ from $u$. Thus $\mu(F)+\delta_F\ge2^{-17}$ and $\mu(F)\ge2^{-18}$, also immediate if $\mu(F)>1/2$. This proves the third estimate.
+
+\begin{corollary}\label{cor:diameter-normalization}
+A single data-dependent spherical change of frame preserves the evaluation rank and all guaranteed margins and makes the diameter condition hold, unless all sites coincide.
+\end{corollary}
+Indeed for diameter $0<D<1/4$ rotate one endpoint to the north pole and replace Cartesian $p$ by $p'=p/D$. The largest new norm is $1/\sqrt{4-D^2}$, giving diameter at least $2/\sqrt5$. A score $a\cdot x_{1:3}+b x_4+d$ of both signs has $|d|\le1$ and $|b+d|\le D$. On the new sphere use
+\[
+  \tfrac12\left(a\cdot x'_{1:3}+\frac{b+d}{2D}(1+x'_4)
+                       +\frac{D(d-b)}2(1-x'_4)\right).
+\]
+The linear norm is at most one and the value is multiplied by
+$(1+D^2\|p'\|^2)/(2D(1+\|p'\|^2))\ge1/(4D)>1$. Constant traces use constant scores. The homogeneous change is invertible up to row scaling, preserving rank. The residual in the third estimate must be measured with the form normalized \emph{in the new frame}. This does not establish a uniform power two in the original frame.
+
+\lead{Singularities and the critical power}
+At a singular zero of $F$ rotate it to the north pole of \eqref{eq:darboux}. The numerator takes the form
+\begin{equation}\label{eq:zero-form}
+        G(p)=(1+q)^2 F(x(p))=p^\top C p+(v\cdot p)q+cq^2
+\end{equation}
+since the lower coefficients vanish. Call a power sufficient if $\delta_F\le c_F\gamma^\beta$ implies \eqref{eq:one-form} for some $c_F>0$. Assume there is at least one zero, and take the first applicable line below.
+\else
+We give the reduction to ordered packing. Write $F=x^\top Ax+2b\cdot x+d$ with $A$ symmetric. In each geodesic cap of radius $h=\gamma/8$ about a site, either one of $-2\delta,0,2\delta$ is crossed strictly or $|F|\le2\delta$ throughout, where $\delta>0$ bounds $\delta_F$. In a crossing class one equation suffices. Perturb it to simple spectrum while keeping all the strict crossings. There are $J=\exp(O(B))$ or fewer occupied dyadic boxes of diameter at most $h/4$, with $B=1+\ln(1/\gamma)$. Choose a common simple section and a zero near each occupied box, moving labels by less than $3h$. Eliminating each zero separately and then the fixed number of section coefficients allows algebraic numbers of bounded degree and $O(B)$ coefficient bits. For a class threshold of relative mass $1/r$, duplicate each box of relative mass $p$ with multiplicity $\ceil{Jp}$. There are at most $2J$ new labels and each required trace has new relative mass at least $1/(2r)$.
+
+For the resulting section matrix $H$ diagonalize $L^{-1}H$ in bilinear coordinates $\xi_i$ with signs $\sigma_i$. At most one conjugate pair occurs by the signature of $L$. The two vanishing moments give
+\[
+       \deg\sum_i\sigma_i\xi_i^2\prod_{j\ne i}(z-\lambda_j)\le2
+\]
+at eigenvalues $\lambda_j$. Alternation at the real nodes gives two real roots. Evaluating at the nodes recovers the coordinates as products of square roots of distances to the roots up to row and column factors. On separated root intervals use one of the two roots as the ordered coordinate. For adjoining intervals use divided differences at the common endpoint and the distance of the farther root, or its reciprocal. In these finitely many charts the ordered packing estimate costs $O(r(1+\ln B))$.
+
+On a flat cap restrict $F$ to a great circle through its center and clear the stereographic denominator. The quartic derivative formula at steps $h/8,h/4$ gives $\|e_x\|\le24\delta/h$ for $e_x=Ax+b-\lambda_x x$ and $\lambda_x=x\cdot(Ax+b)$. For two flat sites $x,z$ of distance $s$ symmetry gives
+\begin{equation}\label{eq:multiplier}
+                 |\lambda_x-\lambda_z|s^2/2\le 2\delta+48\delta s/h .
+\end{equation}
+Indeed subtract the two cross products $z\cdot(Ax+b)$ and $x\cdot(Az+b)$, using tangency to pair the errors with $z-x$ and $x-z$.
+If the flat diameter $D<\sqrt{\gamma}/2$, one tangent plane suffices. Otherwise compare to the farther of two diameter endpoints. For an endpoint $z$ with multiplier $\lambda_0$, put $T=d+\lambda_0$. For $\|u\|\le1$, $|t|\le1$, introduce the affine row
+\[
+   w_{u,t}=(A-\lambda_0 I)u+tb,\qquad c_{u,t}=b\cdot u+tT.
+\]
+Symmetry gives an identity valid at every flat site,
+\begin{equation}\label{eq:affine-defect}
+   w_{u,t}\cdot x+c_{u,t}
+     =e_x\cdot u+tF(x)+(\lambda_x-\lambda_0)(x\cdot u-t).
+\end{equation}
+Using $t=0$ or $u=0$ gives defect at most $6500\delta/\gamma^{3/2}$ for a row with spatial norm at least $1/8$, by normalization. Taking $t=z\cdot u$ improves the bound to $3329\delta/\gamma$ and the row norm is at least $\mu(F)/5$ for a suitable $u$ under the second hypothesis when $\mu(F)>0$. Near a square use its own tangent plane. Projection preserves signs, so three-dimensional halfspace nets suffice~\cite{MSW90,HKSS}. A diameter of at least $1/4$ forces $\mu(F)\ge2^{-18}$ under the third residual bound. One can arrange this diameter by dilation in the chart for nonconstant samples without loss of margin, measuring the normalized residual in the changed frame.
+
+At a singular zero of $F$ rotate it to the north pole of \eqref{eq:darboux}. The numerator takes the form
+\begin{equation}\label{eq:zero-form}
+        G(p)=(1+q)^2 F(x(p))=p^\top C p+(v\cdot p)q+cq^2
+\end{equation}
+since the lower coefficients vanish. Call a power sufficient if $\delta_F\le c_F\gamma^\beta$ implies \eqref{eq:one-form} for some $c_F>0$. Assume there is at least one zero, and take the first applicable line below.
+\fi
+\begin{theorem}\label{thm:zero-types}\leavevmode
+\begin{enumerate}
+\item If at some singular zero $Ce=0=v\cdot e$ for a unit $e$, the sharp power is two.
+\item Otherwise if some singular zero has singular $C$, power $7/4$ suffices and every power below $3/2$ fails.
+\item Otherwise if there is an indefinite singular zero, the sharp power is $3/2$.
+\item In the remaining case the sharp power is one.
+\end{enumerate}
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+For the upper bounds only flat labels need attention. They have spherical gradient $O(\delta/\gamma)$. Away from neighborhoods of singular zeros the sum of the absolute value and gradient norm has positive minimum. The first case follows from Theorem~\ref{thm:one-form}. In the others the singular zeros are isolated. For invertible $C$ we have $\|\nabla G\|\gtrsim_F r$ near zero, $r=\|p\|$, and for definite $C$ also $|G|\gtrsim_F r^2$. In the remaining singular case the kernel has dimension one. Write $p=(t,u)$ in the kernel and its orthogonal complement. Then
+\[
+ G=u^\top D u+v_0 t^3+O_F(r^2\|u\|+r^4),\qquad
+               \partial_u G=2D u+O_F(r^2)
+\]
+with $D$ invertible and $v_0\ne0$. Thus $|G|\gtrsim_F r^3$ or $\|\partial_u G\|\gtrsim_F r^{3/2}$ by splitting at $\|u\|=\epsilon r^{3/2}$ for sufficiently small fixed $\epsilon$. This also shows isolation. The number of isolated zeros of the singular locus is uniformly bounded by fixed-format decomposition. Outside $r<\sqrt\gamma/4$ in these charts the displayed estimates exclude flat labels at the stated powers with small enough $c_F$, using $|G|\lesssim\delta$ and $\|\nabla G\|\lesssim\delta/\gamma$. Inside, project to the tangent hyperplane since $1-x_4\le2r^2$. This proves sufficiency.
+
+For all lower bounds use the unscaled table of Section~\ref{S11} with $D=2^a$, $E=4^a$, divided by $W=64E^2B^a$ or a larger constant multiple. Write $p,c,r$ for the normalized sites, centers and radii. Retain the both-even sites. With $0<\sigma\le1$ use
+\begin{equation}\label{eq:horn-table}
+  p'=(\sigma p_1,\sigma^2p_2,\sigma^2p_3),\qquad
+  c'=(\sigma c_1,c_2,c_3),\qquad r'=r .
+\end{equation}
+Dividing the power by $\sigma^2$ gives $2c\cdot p-c_1^2-p_1^2-\sigma^2(p_2^2+p_3^2)$. Only the last nonpositive term of the test in Section~\ref{S11} has shrunk. All hits persist and the two miss bounds there omit this term already. All absolute powers therefore exceed $\sigma^2/(4096 E^2W^2)$. The spherical score
+\[
+        \tfrac12\left(c'\cdot x_{1:3}
+          -\tfrac12\sigma^2c_1^2(1+x_4)-\tfrac12(1-x_4)\right)
+\]
+equals the power divided by $2(1+\|p'\|^2)$ and has linear norm at most one. Negate for negative-inside signs. With
+\[
+          \gamma=\sigma^2/(16384 E^2W^2),\qquad R=D,\qquad
+                     N=(a+3)D/4
+\]
+we have $\tau\ge N/2$ by routing.
+
+Rotate the long axis so that the sites read $\sigma s e+\sigma^2 w$ in the chart, with $|s|,\|w\|\le1$ and $w\perp e$. At any zero take $e$ killing the linear term, for residual $O_F(\sigma^2)$. At an indefinite zero choose $e^\top C e=0$, and at corank one choose the kernel direction, giving $O_F(\sigma^3)$. When $Ce=0=v\cdot e$ the bound is $O_F(\sigma^4)$. For residual order $j$ and any fixed $\beta<j/2$, take $\sigma=2^{-K a^2}$ with sufficiently large fixed $K$. Then $\delta_F=o(\gamma^\beta)$ and $\ln(1/\gamma)=O_K(a^2)$. Equation~\eqref{eq:one-form} would cost $O_K(R\ln\ln R)$ against $\Omega(R\ln R)$. At a zero away from the omitted pole these are also bounded ball traces after rotating back. Enlarge $W$ by a fixed factor to keep the whole closed cap away from the pole.
+\end{proof}
+
+For an explicit sign-changing example take $F=(x_2^2+x_3^2-(1-x_4)^2)/4$. It has norm one and residual at most $\sigma^4$ in \eqref{eq:horn-table}. Multiply $W$ by 64 and append the point $(1/2,1/2,0)$ in Cartesian coordinates. It lies exactly on $p_2^2+p_3^2=q^2$ and gives spherical diameter greater than $1/4$. It misses every witness ball with power of magnitude greater than $1/4$, preserving the margin. An integer depth greater than $N/D$ is at least $(N+1)/D$, proving sharpness under the diameter condition.
+
+\lead{Two rank consequences}
+\else
+The lower examples compress a finite hard table in directions of orders $\sigma,\sigma^2,\sigma^2$. The margin has order $\sigma^2$ up to a table-dependent constant. Vanishing of the successive terms of $G$ makes the residual of order $\sigma^j$ and excludes all powers below $j/2$. For the upper bounds use normal coordinates at regular zeros and solve along a nondegenerate quadratic direction elsewhere, splitting at the distance where tangent-plane error reaches the margin.
+\fi
+\begin{corollary}\label{cor:darboux-bits}
+If rational Cartesian sites have at most $B$ bits per numerator and denominator and the fourteen columns have rank below fourteen, all ball traces at one threshold have cost
+\[
+                      O(\min\{N,R[1+\ln\min(R,B)]\}).
+\]
+In particular the double logarithm at $B=O(\log R)$ can be necessary even at rank exactly thirteen.
+\end{corollary}
+\ifproofdetails
+Strictify each trace on the finite input. After the rational lift, scale the signed affine inequalities to right side one. A solution of height $O(B)$ exists by fixed-dimensional linear programming, for instance minimizing a common bound on all coefficients and using an optimal vertex. Normalization gives $\gamma=2^{-O(B)}$ independently of the trace. Apply Theorem~\ref{thm:one-form} with zero residual. For sharpness take a cylinder table from Section~\ref{sec:one-projection} at dyadic width $D$, with $M=(3+\log_2 D)D/4$ sites of $O(D^3)$ bits. For $R=2^{D^3}$ take $R/(4D)$ copies translated in $x$ by multiples of a sufficiently large integer gap of $O(D^3)$ bits. The centers and squared radii have the same bit order before copying, so this separates the copies. At least $M/2$ hits per copy are necessary and all sites satisfy $2p_3=p_2^2$. Rank is eventually exactly thirteen by the two-equation bound below. Taking $R=D^4$ instead gives the full logarithm with polynomial bits.
+
+For any $J$ normalized forms covering all except a fraction $\nu$ of labels by their $2^{-32}\gamma^{5/2}$ residual bands, assign disjoint shares and give each threshold $N/(2RJ)$, the remainder $N/(2R)$. Then
+\[
+           \tau\lesssim R\big[J(1+\ln(1+\ln(1/\gamma)))+\nu(1+\ln R)\big]
+\]
+by \eqref{eq:one-form} and the VC bound. At $\gamma\ge\exp(-(\ln R)^A)$, fixed $A>0$, cost at least $cR\ln R$ forces a positive fraction outside every union of up to $c'\ln R/\ln\ln R$ such bands for sufficiently small $c'=c'(A,c)$. In any fixed basis of the fourteen restrictions, fourteen independent uniform draws then have absolute evaluation determinant $\gtrsim\gamma^{35}$ with probability bounded below. Indeed after fewer draws choose a normalized form annihilating them. The next evaluation row has distance $\gtrsim\gamma^{5/2}$ from their span with conditional probability bounded below by norm equivalence. Multiply the successive distances.
+
+\sources{The \recent{c2-robust-darboux-rank}{single-equation estimates} include the fixed-form projection, the diameter normalization and the local singularity tests.}
+\else
+Strictify each trace on the finite input. After the rational lift, scale the signed affine inequalities to right side one. A solution of height $O(B)$ exists by fixed-dimensional linear programming, for instance minimizing a common bound on all coefficients and using an optimal vertex. Normalization gives $\gamma=2^{-O(B)}$ independently of the trace. Apply Theorem~\ref{thm:one-form} with zero residual. For sharpness take a cylinder table from Section~\ref{sec:one-projection} at dyadic width $D$, with $M=(3+\log_2 D)D/4$ sites of $O(D^3)$ bits. For $R=2^{D^3}$ take $R/(4D)$ copies translated in $x$ by multiples of a sufficiently large integer gap of $O(D^3)$ bits. The centers and squared radii have the same bit order before copying, so this separates the copies. At least $M/2$ hits per copy are necessary and all sites satisfy $2p_3=p_2^2$. Rank is eventually exactly thirteen by the two-equation bound. Taking $R=D^4$ instead gives the full logarithm with polynomial bits.
+\sources{The \derivation{11-sections}{spectral charts and packing estimates} and \derivation{11-darboux}{flat estimates, singularity analysis and sharp examples}.}
+\fi

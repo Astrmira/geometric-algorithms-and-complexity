@@ -1,0 +1,65 @@
+\ifproofdetails
+\lead{Two independent cutoffs along tree paths}\label{sec:path-priorities}
+Proposition~\ref{prop:two-priorities} supplies a flexible way to realize traces of large cost at one threshold. Can the same design carry a whole band of such thresholds?
+\else
+\phantomsection\lead{Two priorities on a tree}
+\fi
+\begin{theorem}\label{thm:path-priorities}
+Assign $N$ labels to arbitrary nodes of a finite rooted tree, each with two real priorities $x,y$. A test takes all labels along a root-to-vertex path with $x\le s$ and $y\le t$. Its strong transversal numbers satisfy
+\[
+               \sum_{k=1,2,4,\ldots\le N} k\tau(k)
+                      =O\left(\frac{N\ln^2(2N)}{\ln\ln(4N)}\right).
+\]
+This covers both intervals meeting a window and intervals containing a window along paths. In particular only $O_c(\ln(2N)/\ln\ln(4N))$ dyadic thresholds can cost at least $c(N/k)\ln(2N)$ for fixed $c>0$.
+\end{theorem}
+\ifproofdetails
+Take $x,y$ to be the left and negative right endpoints. To test intersection with $[a,b]$ use $s=b,t=-a$, and to test containment use $s=a,t=-b$. In either interpretation further traces of balls realizing the tests are outside the assertion.
+
+\lead{Three nets at a single threshold}
+We need $O(m/h)$ marks on $m$ labels in each of three cases. Use distinct ranks on each axis, keeping all original cuts at tie boundaries.
+
+\begin{enumerate}
+\item For a static lower orthant in two dimensions, assign each label to a Pareto minimum below it in both coordinates. The minima inside an orthant are consecutive in increasing first coordinate and carry assigned weight at least its true count. Mark minima at crossings of multiples of $h$ in the cumulative weights.
+\item For a window of one coordinate on a tree path, traverse the query vertices in preorder. The lifetime of a label is a consecutive interval, its subtree. Look for windows among the labels active at one instant.
+\item For a lower orthant on prefixes of a chain, insert labels in chain order. Look for orthants among the inserted labels.
+\end{enumerate}
+For the last two assertions split time into one-label events preserving original snapshots. Assume $1<h\le m$, the other cases being immediate. Sample labels independently at rate $p=1/h$.
+
+In the window process record maximal lifetimes $[u,v]$ of gaps of the ordered active sample, including permanent end sentinels. There are at most one plus three times the sample size, since insertion opens two gaps and deletion one. Conflicts for a record are all labels active at any time during it and strictly between its endpoints in rank. Its support consists of finite endpoints and the labels responsible for birth and death, at most four in all. A birth can be an endpoint insertion or a blocker deletion, a death an endpoint deletion or blocker insertion. For a possible record these data are fixed by the event times, with no support required for initial birth or final termination. Support and conflicts are disjoint. Presence of all support and absence of all conflicts are necessary and sufficient for this exact maximal lifetime. Every missed nonempty window lies in one gap at its snapshot, hence its hits belong to that record's conflicts.
+
+In the insertion process track adjacent Pareto minima of the sample in increasing $x$ order between sentinels $(-\infty,+\infty),(+\infty,-\infty)$. An insertion changing the list removes a consecutive run, possibly empty, and opens two gaps. The open conflict corner for neighbors $\ell,r$ is $x<x_r,\ y<y_\ell$. A missed orthant lies in such a corner, by taking the last minimum with $x\le s$ and its successor. Two present endpoints are adjacent minima exactly when their corner is empty. A point dominating either endpoint or a minimum between them would be in the corner, and every sampled point there has a minimum below it. The record starts at the later endpoint insertion, since an earlier corner blocker could never disappear. Conflicts are all corner labels inserted by its last time $v$. Support consists of the finite endpoints and the insertion at $v+1$ killing the gap if present. Again these events specify precisely the record.
+
+In both processes a possible record with $a\le4$ supporting labels and $c$ conflicts has probability $p^a(1-p)^c$, at most $16e^{-pc/2}$ times its probability at $p/2$. For every realized record with $c\ge h$ add a local strong net on its conflicts of size $O((c/h)\ln(2c/h))$ by the VC theorem. The original queries use at most four coordinate inequalities, counting both lifetime endpoints in the window process. The expected repair cost is $O(1+pm)$ by the record counts at $p/2$ and boundedness of $z\ln(2z)e^{-z/2}$ for $z\ge1$. Together with the sample this proves both remaining bounds.
+
+\lead{A tree with few vertices}
+Suppose there are at most $K$ vertices, $K\ge2$, called colors, and $m$ labels. Use pooled ranks on both axes. Let $R_j(p)$ count the labels of color $j$ weakly below $p$ in both priorities. Put
+\[
+ A=16,\qquad \delta=1/(16K),\qquad L=128AK^2,\qquad U=A+2L+2,\qquad
+ E_h=\{p:\exists j,\ \delta h\le R_j(p)\le Uh\}.
+\]
+We claim nets of size
+\begin{equation}\label{eq:path-ranks}
+ O((m+K|E_h|)/h),\qquad
+ \sum_{h\in\lambda 2^\Z}|E_h|\le K(2+\log_2(U/\delta))m\quad(\lambda>0).
+\end{equation}
+The sum bound counts the scales for each positive rank. For the net assume $h\ge1$. On every color use the static orthant rule at $Ah$ and also on its exceptional labels at $h/(8K)$. Partition each axis into blocks of $\ceil{Lh}$ ranks, possibly with a shorter final block. In each nonfinal block on each axis designate in each color the last $\ceil{Ah}$ labels whose own-color ranks are less than $\delta h$, or all such labels if fewer. This designates at most
+\[
+                 2Km\ceil{Ah}/\ceil{Lh}\le m/K
+\]
+labels. Use the static rule on the designated labels of each color at $h/(8K)$.
+
+A missed test has fewer than $Ah$ hits per tested color, and loses fewer than $h/4$ hits by ignoring exceptional and designated labels. Ignore also hits with one-based position less than $\delta h$ among the hits of their own color along either axis. This loses at most $2K\delta h=h/8$. If the original count is at least $h$, more than $h/2$ hits remain. Each has own-color rank below $\delta h$, by nonexceptionality and the color count.
+
+For each remaining hit $p$ the two cuts lie in the respective rank blocks of $p$. Indeed if the $x$ cut reaches a later block, there are at least $\ceil{Ah}$ later low-own-rank labels of that color in the block of $p$, since $p$ was not designated. All pass the $x$ cut. A failure of the $y$ cut would place all same-color hits through $p$ in $x$ order below this label, giving rank at least $\delta h$. Hence they all hit, a contradiction. The $y$ argument is the same.
+
+Thus the remaining hits lie in one product of two blocks. At every nonexceptional label there, each tested color has rank at most $Ah+2\ceil{Lh}\le Uh$ by extending the two cuts within their blocks, hence rank below $\delta h$. Sort all nonexceptional path labels of the box passing the $x$ cut by increasing $x$. The last miss, if present, lies above all preceding hits in both coordinates, so there were fewer than $K\delta h$ such hits. Consequently a final consecutive window of at least $h/4$ labels consists entirely of hits. Use in advance the path-window rule at $h/4$ on the nonexceptional labels of every box. Boxes partition this roster, so $O(m/h)$ extra marks suffice. This proves \eqref{eq:path-ranks}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:path-priorities}]
+Ignore subtrees of mass zero. For $B\ge2$ integral, group vertices by $\floor{\log_B M_v}$ with $M_v$ the number of labels in the subtree at $v$. A path meets at most $D=1+\floor{\log_B N}$ connected components of constant class. A component of class $a$ has fewer than $B$ leaves since the full subtrees of its leaves are disjoint and each weighs at least $B^a$. Split it into chains, putting a branch vertex at the end of its incoming chain. Contracting chains gives a tree on at most $2B$ vertices, since each nonleaf has at least two children.
+
+Use $h=k/(2D)$ in each component. Apply \eqref{eq:path-ranks} with $K=2B$ on the contracted tree for complete chains before the last chain, and the insertion rule on each individual chain for the last prefix. A missed test contributes less than $2h$ in each component. Each label belongs to just one component and chain. Summing over dyadic thresholds gives cost $O(ND[\ln(2N)+B^2\ln(2B)])$. Take $B=\max(2,\floor{(\log_2(2N))^{1/3}})$.
+\end{proof}
+\sources{The \recent{c1-free-tree-overlap}{interval case} and \recent{c1-independent-tree}{two independent priorities}.}
+\else
+Group nodes by $\floor{\log_B M_v}$, where $M_v$ is the number of labels in a nonempty subtree and $B=\max(2,\floor{(\log_2(2N))^{1/3}})$. Each path meets at most $D=1+\floor{\log_B N}$ components. Contract the chains in a component to fewer than $2B$ colors. At threshold $h=k/(2D)$ pay $O(m/h)$ for final chain prefixes on $m$ labels. For whole chains pay $O((m+B|E_h|)/h)$ where a label is exceptional if its lower orthant contains between $h/(32B)$ and $O(B^2 h)$ labels of some color. Each count is exceptional on $O(\ln(2B))$ dyadic scales. Summing costs $O(ND[\ln(2N)+B^2\ln(2B)])$.
+\fi

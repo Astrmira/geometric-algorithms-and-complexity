@@ -1,0 +1,61 @@
+\begin{proof}
+We prove the upper bound in a form that will also apply to nonlinear fibers. On an open interval let $X(t,w)$ be a continuous, bounded-format semialgebraic homogeneous five-vector with positive homogenizing coordinate, continuously differentiable along each fiber. Allow an invertible change of homogeneous coordinates before dehomogenizing. The fiber parameter ranges over a nondegenerate closed interval with continuous semialgebraic endpoints of bounded format. For a nonzero test row $a$, call $t$ exceptional if
+\begin{equation}\label{eq:two-zeros}
+     aX(t,w)=aX_w(t,w')=0
+        \qquad\text{for some }w,w'\text{ in the fiber}.
+\end{equation}
+The two arguments may differ. Suppose that over every closed interval of exceptional parameters for a single row, including a singleton, all physical fibers lie within $K\gamma$ of one affine three-flat. For tests of spatial norm at most one and absolute margin at least $\gamma$, the desired upper bound holds with constants depending only on $K$ and the format. The same holds with an additional $O(\gamma)$ displacement of each site. Group displacement vectors in cells of diameter $\gamma/4$ and translate the surface once per group. This preserves at least half the margin and all exceptional-interval hypotheses up to constants. Divide the absolute threshold among the boundedly many groups. Each selection goes back to an original label.
+
+For a ruled surface subdivide into analytic pieces and truncate $y$ to contain a given sample. On a nonflat piece exceptionality says that the entire line is in the testing hyperplane. This cannot persist on an open subinterval by analyticity, so only singletons require checking. For a flat piece use three-dimensional halfspace nets~\cite{HKSS}. At isolated parameters pay two extreme points. For any finite family of traces one can choose strict witnesses by moving the constant terms and then take a common positive margin. Thus the more general assertion suffices.
+
+\emph{Preparing one layer.}
+Use Section~\ref{sec:guards} with actual traces $C_i$ for both counting and hitting. We can pay $B n/k$ extra points once per layer before selecting the separated family. Indeed the two recursive ratios sum to at most $5n/(8k)$, so increasing the final constant by $8B/3$ suffices. Multiply multiplicities and the threshold initially by a fixed common denominator to make all the subdivisions below integral. On each layer perturb the finitely many copies in $t$ order to distinct keys, keeping the fiber fraction fixed. All strict signs and half the available margin persist. A fresh perturbation is allowed at each recursion since membership of every copy is unchanged.
+
+Partition the ordered copies greedily into longest successive prefixes lying in a $K\gamma$ slab. Any consecutive block lying in such a slab meets at most two tiles. If it met three, the second could have taken the first element of the third. Each component of \eqref{eq:two-zeros} therefore meets at most two occupied tiles by applying the hypothesis between its extreme occupied keys. Write $H$ for a uniform bound on the number of exceptional tiles for each test. Each tile admits linear nets at any absolute threshold by projecting onto its flat, grouping displacement errors as above and using~\cite{HKSS}.
+
+For each score $a_i X$ separately, partition the key interval into at most $M$ open pieces and $M$ division points. On each piece either every key is exceptional, the sign is constant throughout, or the score has one zero on every fiber and is strictly monotone in the fiber with a fixed direction. Indeed in the presence of a zero, failure of exceptionality makes the derivative nowhere zero there. Semialgebraic decomposition gives uniform counts and continuous zero graphs. In the third case write $H_i(t)$ for the homogeneous vector at the zero. Since it lies in a four-space, we can further subdivide, increasing $M$ by a bounded factor, so each $aH_i$ is identically zero or has at most three distinct zeros on each open piece. For a span of dimension $d$ subdivide into differentiable pieces on which a first basis function vanishes throughout or nowhere. On the latter divide by it, differentiate and use induction on at most $d-1$ functions, then Rolle's theorem. On the former discard it. The dimension-one case follows by subdivision of the zero set. All bounds are uniform by real quantifier elimination~\cite{BPR06}. The partition depends only on $i$.
+
+Choose a large fixed integer $D$. Pay every $k/D$-th copy as a guard and pay nets on all tiles at absolute threshold $k/D$, in total $O(Dn/k)$. Drop hit columns. Call a gap between guards bad for $i$ if its closed guard span contains a division point of $i$, also counting both end gaps as bad. There are at most $L=2M+2$ bad gaps. Write $T_i$ for their union together with the exceptional tiles of $i$. For all remaining $i,j$, including $i=j$,
+\[
+                  |C_i\cap T_j|\le (H+L)k/D.
+\]
+A constant piece supplies no hits between its two guards. Thus for $D$ large some monotone piece contributes at least $\eta k$ hits in gaps with both guards in the piece, $\eta=1/(2M)$. Take $B_i$ to be $C_i$ restricted to the interval of these gaps including intervening guards. Group by the two directions.
+
+\emph{The endpoint rule.}
+Within a group, five private marks in order $ijiji$ are impossible if both endpoints avoid $T_j$. Here a private mark is in $B_i\setminus C_j$ or conversely. On the zero graph of $i$ the middle three signs of $a_jH_i$ are $-,+,-$ by the common direction. At either end the comparison is positive if the other score is positive on the whole fiber or has the same direction. With opposite directions use the preceding guard at the first end and the following guard at the last. Both scores are positive there, so the comparison is again positive. Goodness keeps those guards in both pieces. Four distinct zeros would be necessary.
+
+\emph{Repair.}
+Set $t_0=\eta k/16$, $q=2t_0$, $\mu=\eta/64$. Trim $q$ marks at each end of $B_i$ to obtain $D_i$. Take $(H+L)/D<\mu$. For $0<\xi<1$ we can hit a reference $E$ and every actual trace $F$ such that
+\[
+       |C_E\cap C_F|\ge\mu k
+       \quad\text{or}\quad
+       E,F\text{ have the same group and }|D_E\cap D_F|\ge\xi k
+\]
+with $O(1/\xi)$ copies. Take a constant-threshold VC net on $C_E$ for the first condition and every $\max(1,\floor{\xi k})$-th mark of $B_E$. Among the first and among the last $q$ marks also choose $H+L+1$ flanks apiece in distinct gaps and distinct tiles at each end. Each choice excludes fewer than $2k/D$ marks, so these choices exist for large $D$.
+
+For any still missed $F$ meeting the second condition let $u,w$ be the extreme shared trimmed marks. A selected reference mark $z$ lies strictly between them since a run of at least $\xi k$ marks contains a selection and both extremes belong to $F$. Find flanks $a,b$ outside $T_F$, so $a<u<z<w<b$. If $F$ has fewer than $t_0$ marks before $a$ and fewer than $t_0$ after $b$, its $q$ marks before $u$ and $q$ after $w$ give private marks in $(a,u),(w,b)$, contradicting the endpoint rule. Group by flanks and extending side and reverse if necessary. For extensions to the right put
+\[
+       Y=B_E\cap[a,b],\qquad R_F=Y\cap C_F\cap[\min D_F,\infty).
+\]
+These sets lie in $B_F$ and contain the shared trimmed marks. For an alternation $FGFG$ of their private differences the last three terms are actually private, since both starts have been reached. If $|C_F\cap C_G|<\mu k$, add private $F$ marks before $\min D_F$ and after $b$ outside $T_G$, using $\mu k+(H+L)k/D<t_0$. This again violates the endpoint rule. The inner application of Section~\ref{sec:ends} now gives cost $O(|Y|/\ceil{\xi k})=O(1/\xi)$ per class. Specifically use $R_F$ as counts and $C_F$ as targets, a relative $\mu/2$ net on the original $C_F$ to exclude large actual intersections, and the inner VC net for suffix-restricted counts. The order-two word estimate applies to separated families, including on consecutive copies. This proves the repair assertion.
+
+\emph{Deleting exceptions after selection.}
+Suppose a separated family satisfies \eqref{eq:load}. First erase marks in the union of its bad gaps. By Cauchy--Schwarz the loss is at most
+$\sqrt{160A^2n\cdot2ALn/D}$. Then erase the marks of each column on its own exceptional tiles, losing at most $2AHn/D$. From at least $\eta An/2$ trimmed marks retain at least $\eta An/4$ by choosing $D$ large after $A$. Keep each tile independently with probability $1/2$. Retain a mark of $i$ only when its tile is kept and none of the exceptional tiles of $i$ is kept. Its probability is at least $p=2^{-H-1}$. Some choice retains at least $p\eta An/4$ marks. Every such mark avoids the exceptions of every column with a retained mark.
+
+Choose $A\ge16/(p\eta)$ before $D$. At most $2n$ marks are first in their group at their row. Rows with $d_x>J A$ consume at most $160An/J$ marks. For $J$ sufficiently large a positive fraction of all $n$ rows therefore have a repeated group mark and $d_x\le JA$. The two half-samples following \eqref{eq:load} yield $\Omega(n/(\xi k))$ different pairs, since shared trimmed marks number less than $\xi k$ per pair. The endpoint rule now holds without exceptions on the retained marks against the full traces. Thus the number of pairs is $O((n/k)(1+\alpha(R)))$ by the order-three word bound~\cite{Niv}, since $n/k\le R$ throughout. Taking $\xi$ a sufficiently small constant times $1/(1+\alpha(R))$ gives a contradiction. Section~\ref{sec:guards} with the stated preliminary payment proves the upper bound.
+
+\emph{Local lower bounds.}
+For infinitely many lines the map $(t,y)\mapsto u+yv$ has rank two somewhere. Otherwise both $u'$ and $v'$ are parallel to $v$ everywhere on every analytic piece and the lines are constant there. Project onto two regular coordinates and isolate $\floor R$ sites on a small circle in the open image. For finitely many lines the extreme-point payment is sharp up to constants.
+
+On a nonflat analytic piece write $U=(1,u)$, $V=(0,v)$ and $L(t)=\operatorname{span}(U,V)$. On every open subinterval the sum of these spaces has dimension five. Choose four parameters with $\dim\sum_{i\in S}L(t_i)\ge |S|+1$ for every nonempty subset of them. For each subset separately one can gain a dimension at each step until reaching five. The witness minor is analytic and nonzero somewhere, so finitely many such open dense conditions hold together.
+
+For generic $a$ the four lines $L(t_i)\cap\ker a$ are independent. Indeed subspaces admit independent representatives whenever each subfamily spans at least its cardinality. Induct by solving a proper tight subfamily first and taking the quotient by its sum, or, if none exists, quotient by any nonzero first representative. Our criterion holds even with any one space duplicated. Thus four generic representatives are independent and their span contains none of the four spaces, by the four nonvanishing conditions obtained with an extra representative. Take a row killing their span. Independence is witnessed by a minor of the four columns $(aV)U-(aU)V$ at these parameters, proving genericity in $a$.
+
+Require also that $aV\ne0$ and $f=-aU/(aV)$ lies in the desired vertical interval near one interior key. These are nonempty open conditions. On that small interval $W=U+fV$ spans $\ker a$ by analytic continuation of $(aV)U-(aU)V$. Somewhere $W,W',W'',W'''$ are independent. Indeed four independent analytic component functions can be reduced at one point to distinct initial Taylor orders, giving a nonzero initial Wronskian coefficient by Vandermonde. Call a regular key $t_0$ and rescale $aV(t_0)=1$. Given a strict hard table $Y-\sum_{j=0}^3p_j X^j$ of Chapter~\ref{ch:cubic}, take $t=t_0+\sigma X$, $y=f(t)+\sigma^4Y$. Solve
+\[
+     cW^{(j)}(t_0)/j!=-\sigma^{4-j}p_j\quad(0\le j\le3),
+              \qquad cV(t_0)=0 .
+\]
+The fixed system is invertible, so $c=O_{\rm table}(\sigma)$. Evaluating $a+c$ and dividing by $\sigma^4$ reproduces the table up to $O_{\rm table}(\sigma)$ by Taylor's formula. All rows lie in the prescribed rectangle for sufficiently small $\sigma$.
+\end{proof}

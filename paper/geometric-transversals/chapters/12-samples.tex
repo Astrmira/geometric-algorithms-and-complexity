@@ -40,6 +40,18 @@ One can ask how often the chosen samples succeed. Let $G\subseteq I$ be the set 
 \]
 If $H(r)$ is comparable to $N\ln N/r$ throughout $I$, the natural weight of a threshold in this inequality is $1/r$. Thus the fraction of the interval covered should be measured on a logarithmic scale.
 
+\input{chapters/12-head}
+\input{chapters/12-shifts}
+\input{chapters/12-pools}
+\input{chapters/12-runs}
+\input{chapters/12-variance}
+\input{chapters/12-couplings}
+\input{chapters/12-expiring}
+
+\input{chapters/12-reshuffle}
+\input{chapters/12-pencils}
+\input{chapters/12-powers}
+
 \section{A separation at polynomial precision}
 Fix $C>0$ and $0<a<b<1$. Set $B=\lfloor N^C\rfloor$ and
 $I=[N^a,N^b]\cap\mathbb Z$. Use distinct rational sample points with at most $B$ bits for each numerator and denominator. Consider either of the following two settings.
@@ -82,18 +94,28 @@ The lower endpoint $N^a$ matters. Theorem~\ref{thm:polylog} gives a single sampl
 
 For unit balls in $\RR^4$, Theorem~\ref{thm:four} supplies a single rational sequence whose first $N$ points give $\tau_r\ge c_0\min\{N,(N/r)(1+\ln(N/r))\}$ for every $r$. Its coordinates use $O(\log N)$ bits. The usual VC upper bound gives $K_\eta([1,N]\cap\mathbb Z)=1$ for some absolute $\eta>0$ and all large $N$ in this setting.
 
-\section{How many rectangle families suffice?}
-There is a stronger separation for the dual problem for axis-parallel rectangles. Here a sample consists of $N$ distinct rectangles. We select rectangles covering every point of depth at least $r$. No coordinate restrictions are needed. The proof builds on the parity construction of Pach and Tardos~\cite{PT13} and the weighted estimate of Note 98. Keep $I=[N^a,N^b]\cap\mathbb Z$ with $0<a<b<1$.
+\input{chapters/12-cylinder}
 
-\begin{proposition}\label{prop:rectangle} For each fixed $0<\eta<1$ and all sufficiently large $N$,
+\input{chapters/12-fibres}
+\input{chapters/12-dynamic}
+\input{chapters/10-random-priorities}
+\input{chapters/12-priorities}
+\input{chapters/12-history}
+\input{chapters/12-radial}
+
+\section{How many rectangle families suffice?}
+A sample now consists of $N$ distinct axis-parallel rectangles. Its cost $\tau_r$ is the fewest of them covering every point of depth at least $r$. Write $H(N,r)$ for the maximum cost. A set of samples can be reused across thresholds, with a fresh choice of covering rectangles at each threshold. Put $\lambda_N=\ceil{\log_2(2N)}$ and $\ln_+ x=\max(0,\ln x)$.
+
+\begin{theorem}\label{prop:rectangle} Uniformly for integers $1\le u\le v\le N$ and each fixed $0<\eta<1$,
 \[
-      c_{a,b,\eta}\,\frac{\ln N}{(\ln\ln N)^2}\ \le\ K_\eta(I)\
-                            \le\ 1+\left\lfloor\frac{\ln N}{\ln(1/\eta)}\right\rfloor .
+ K_\eta([u,v]\cap\Z)\asymp_\eta 1+\ln_+\frac{v}{\max\{u,\lambda_N\}} .
 \]
-In particular $\ln K_\eta(I)\sim\ln\ln N$. \end{proposition}\begin{proof} We give both geometric estimates for this example.
+In particular the answer is of order $\ln N$ on $[1,N]$ and on every fixed polynomial window $[N^a,N^b]$ with $0<a<b<1$.
+\end{theorem}
+We first give the lower example at each threshold, following the parity construction of Pach and Tardos~\cite{PT13}. The upper estimate for a single sample will depend on the logarithmic length of the set of thresholds where it succeeds.
 
 \subsection{An individual threshold}
-Fix $r\in I$. Take a power $Q=2^d$ with $N/(4r)<Q\le N/(2r)$. On a $Q$ by $Q$ grid use all aligned dyadic blocks of width $2^i$ and height $2^{d-i}$ at level $i$, $0\le i\le d$. Index the blocks at each level from zero by column and row. Keep as labels the blocks whose two indices are even. Their number is $M=(d+3)Q/4$, since each end level contributes $Q/2$ and each intermediate level contributes $Q/4$.
+Assume $\lambda_N\le r\le N/8$. Take a power $Q=2^d$ with $N/(4r)<Q\le N/(2r)$. On a $Q$ by $Q$ grid use all aligned dyadic blocks of width $2^i$ and height $2^{d-i}$ at level $i$, $0\le i\le d$. Index the blocks at each level from zero by column and row. Keep as labels the blocks whose two indices are even. Their number is $M=(d+3)Q/4$, since each end level contributes $Q/2$ and each intermediate level contributes $Q/4$.
 
 Given a proposed selection $S$ of labels, mark blocks on the full grid. In each group with the same pair of indices after rounding both down to even numbers, mark the blocks of opposite index parities if the even-even label belongs to $S$. Otherwise mark those of equal parities. The marked labels are exactly the unselected ones.
 
@@ -105,11 +127,14 @@ At a transition from level $i$ to level $i+1$, the two inputs $(2u+e,v)$ and two
 {\small\color{Slate}For $Q=4$, select $A,D$ (orange). The two black dots denote the same two cell centers at all three levels. One meets $C$ alone and the other meets $B,E$. Together they miss every selected label and account for all three unselected labels.\par}
 
 \subsection{Reaching the prescribed sample size}
-Uniformly for $r\in I$ we have $M=O((N/r)\ln N)=o(N)$. Replace each label by either $t=\lfloor N/M\rfloor$ or $t+1$ rectangles, using $N$ in total. Small perturbations make them distinct without changing any cell-center incidences. Project the selected rectangles to their labels. If fewer than $M/2$ labels are used, some missed cell center has depth greater than
+Here $M\le N(d+3)/(8r)\le N$. Replace each label by either $t=\lfloor N/M\rfloor$ or $t+1$ rectangles, using $N$ in total. Small perturbations make them distinct without changing any cell-center incidences. Project the selected rectangles to their labels. If fewer than $M/2$ labels are used, some missed cell center has depth greater than
 \[
                 tM/Q\ \ge\ N/(2Q)\ \ge\ r .
 \]
-Thus $H(r)\ge M/2\gtrsim_b (N/r)\ln N$. Summing over $I$ yields $U_I\gtrsim_{a,b}(\ln N)^2$.
+Thus $H(N,r)\ge M/2\gtrsim (N/r)(1+\ln(N/r))$. For $r>N/8$ one common point suffices for a constant lower bound. For $r<\lambda_N$ use monotonicity at $\lambda_N$, where the bound is of order $N$ for large $N$. Adjusting the constant on the remaining bounded values of $N$ gives the lower half of
+\begin{equation}\label{eq:rect-pointwise}
+ H(N,r)\asymp\min\{N,(N/r)(1+\ln(N/r))\}.
+\end{equation}
 
 \section{The cost on one rectangle family}
 Discretize both axes at all endpoints, retaining each endpoint and one representative of every intervening or exterior gap. Each axis has at most $4N+1$ positions. Give each rectangle weight $w>0$, with total weight $W$. Let $T(s)$ be the least number of rectangles covering all grid positions of weight at least $s>0$, and put $J=\int_0^\infty T(s)\,ds$.
@@ -134,4 +159,6 @@ At any position at most two recursive groups and two end groups contribute. Appl
   J/W\le \inf_\theta\left(\frac{2D(p/2)}{\theta}+\frac{128p}{1-\theta}\right)
        =\big(\sqrt{2D(p/2)}+\sqrt{128p}\big)^2=D(p).
 \]
-With unit weights $J=\sum_{r=1}^N\tau_r$. Taking $p=O(\ln N)$ gives $V_I=O(\ln N(\ln\ln N)^2)$. Lemma~\ref{lem:compare} and the routing construction prove Proposition~\ref{prop:rectangle}.\end{proof}
+With unit weights $J=\sum_{r=1}^N\tau_r$. Taking $p=O(1+\ln N)$ gives $V_I=O(\ln N(1+\ln\ln N)^2)$ for large $N$. To obtain Theorem~\ref{prop:rectangle} we localize this argument.
+
+\input{chapters/12-localized}

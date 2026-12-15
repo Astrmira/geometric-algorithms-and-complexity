@@ -1,0 +1,79 @@
+\ifproofdetails
+\lead{Fitting strip powers by ball powers}\label{sec:strip-powers}
+For planar sites $(X_j,Y_j)$ and a strip $|Y-\mu X-\nu|<W$ consider its exterior power
+\[
+                    Q_j=(Y_j-\mu X_j-\nu)^2-W^2.
+\]
+This section asks for numerical agreement of the power matrices, a stronger requirement than matching signs. Exterior ball powers on common sites in $\R^3$ have rank at most five, even with independent row and column rescalings, by expansion in $(1,p,\|p\|^2)$.
+\else
+\lead{Power values and signs}\label{sec:strip-powers}
+For planar sites $(X_j,Y_j)$ and a strip $|Y-\mu X-\nu|<W$ consider its exterior power
+\[
+                    Q_j=(Y_j-\mu X_j-\nu)^2-W^2.
+\]
+One can ask for numerical agreement of the power matrices, a stronger requirement than matching signs. Exterior ball powers on common sites in $\R^3$ have rank at most five, even with independent row and column rescalings, by expansion in $(1,p,\|p\|^2)$.
+\fi
+\begin{theorem}\label{thm:strip-powers}
+Use the six sites in the order
+\[
+             (0,0),(1,0),(-1,0),(0,1),(0,-1),(1,1),
+\]
+and the nine strips with $(\mu,\nu)\in\{-1,0,1\}^2$ in lexicographic order at common width $0<W\le1$. For $u=W^2$ write $Q_u$ for this matrix. Then
+\[
+     \min_{\operatorname{rank} M\le5}\max_{i,j}|(Q_u-M)_{ij}|=\tfrac14 .
+\]
+The upper bound is for general real matrices of rank at most five.
+\end{theorem}
+\begin{proof}
+The following two integer matrices give left inverses at both ends after division by eight.
+\[
+ A_0=\begin{pmatrix}
+1&-4&1&2&-4&2&1&-8&1\\
+0&1&-1&0&-4&0&0&3&1\\
+0&1&1&-1&-2&-1&1&1&0\\
+-1&0&-1&2&2&0&0&2&0\\
+0&0&0&-1&4&1&0&0&0\\
+0&2&0&0&0&0&0&-2&0
+ \end{pmatrix},\qquad
+ A_1=\begin{pmatrix}
+0&-2&0&1&-2&1&-1&-4&-1\\
+0&0&0&0&-2&-2&0&2&2\\
+0&1&1&-1&-2&-1&1&1&0\\
+0&-1&-1&2&0&2&1&1&0\\
+0&-1&1&1&2&1&0&-1&1\\
+0&1&1&1&0&-1&-1&-1&0
+ \end{pmatrix}.
+\]
+Direct multiplication gives $A_i Q_i=8I$ for $i=0,1$. Both matrices have row sums $(-8,0,0,4,4,0)$. Since $Q_0-Q_1$ is the all-ones matrix, $A(u)=(1-u)A_0+uA_1$ satisfies $A(u)Q_u=8I$. The counts of the $64$ signs $s\in\{-1,1\}^6$ by $\|s^TA_i\|_1$ are
+\[
+\begin{array}{c|rrrrrr}
+  &12&16&20&24&28&32\\ \hline
+ A_0&0&4&4&20&12&24\\
+ A_1&4&28&16&10&2&4
+\end{array}
+\]
+They can be checked by summing the absolute values of the nine signed column sums. In particular $\|s^TA(u)\|_1\le32$ by convexity. Taking the signs of any $w\in\R^6$ gives
+\[
+                   8\|w\|_1=s^TA(u)Q_uw\le32\|Q_uw\|_\infty.
+\]
+Choose a nonzero right kernel vector of $M$. Then $\|Q_uw\|_\infty\le\max_{i,j}|(Q_u-M)_{ij}|\,\|w\|_1$, proving the lower bound.
+
+For equality take $w=(-2,2,2,-1,-1,0)^T$ and $s=(-1,1,1,-1,-1,0)^T$. Then $s^Tw=8$ and $(Q_uw)_{\mu,\nu}=4\mu^2-2$ independently of $u,\nu$. Subtract $(Q_uw)s^T/8$ from $Q_u$. The result kills $w$ and attains the stated error.
+\end{proof}
+\begin{proposition}\label{prop:conic-strip}
+Suppose evaluation on the planar roster is injective on polynomials of degree at most two. Three slopes with three different offsets each, using one fixed width per slope, preclude exact power transfer to three-dimensional balls. If transfer is possible and either all widths agree or some axis occurs at two distinct positive widths, the axes $(\mu,\nu)$ lie on one nonzero conic of degree at most two, possibly degenerate. The exact center lines of these strips admit a strong net of size at most $2+2N/k$ at threshold $k$ on $N$ sites.
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+In the basis $X^2,XY,Y^2,X,Y,1$ the coefficient row is
+$(\mu^2,-2\mu,1,2\mu\nu,-2\nu,\nu^2-W^2)$. At rank at most five a nonzero functional annihilates all these rows. Three offsets at one width force the quadratic and linear terms in $\nu$ to vanish for that slope. Two slopes then kill both coefficients of the mixed and linear offset terms. Three slopes kill the remaining quadratic in $\mu$, a contradiction.
+
+For a fixed width the functional defines a nonzero quadratic relation. Two distinct widths on one axis force its last coefficient to vanish and again give a fixed relation. A site corresponds to the dual line $\nu=Y-\mu X$, which meets the conic in at most two points unless it is a component. At most two distinct lines can be components. Take these exceptional sites first. Each remaining site belongs to at most two center lines, giving at most $2N/k$ further heavy lines by incidence counting. This last count concerns exact lines and allows positive site weights with $N$ replaced by their sum.
+\end{proof}
+\sources{The \recent{c1-strip-power-rank}{rank obstruction}. The endpoint matrices above give the exact uniform distance for the six-site example.}
+\else
+In the basis $X^2,XY,Y^2,X,Y,1$ the coefficient row is
+$(\mu^2,-2\mu,1,2\mu\nu,-2\nu,\nu^2-W^2)$. At rank at most five a nonzero functional annihilates all these rows. Three offsets at one width force the quadratic and linear terms in $\nu$ to vanish for that slope. Two slopes then kill both coefficients of the mixed and linear offset terms. Three slopes kill the remaining quadratic in $\mu$, a contradiction.
+For common width any annihilator gives the conic. Two widths on the same axis instead eliminate the squared-offset coefficient. Dualizing a site gives a line in the $(\mu,\nu)$ plane. At most two of these lines are components of the conic, and every other line meets it in at most two points, proving the count.
+\sources{The \derivation{12-powers}{coefficient and conic calculation}.}
+\fi
