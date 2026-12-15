@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [451 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md)
+[学术入口](../README.md) · [456 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -12,6 +12,10 @@
 | [笔记 132](132_research_frontiers.md) | 17 组在研及待启动方向 | 这一表专门跟踪待解决部分。每组可能列出多个子问题、已有支点和失效路线。 |
 
 笔记 33 的一个项目目标可以通向多个后续问题。笔记 55 对照外部题号，笔记 132 跟踪仍待证明的部分，三者的计数单位不同。
+
+## 本地研究进展
+
+[138](138_ball_aperture_and_nested_obstructions.md) 固定合作者更新到 5967cb1，复核三维球并给出共同前缀的必要条件。[139](139_handbook47_relative_approximations.md) 区分手册第 9 问的两种计数，[140](140_affine_deletion_inverse.md) 研究删行后能否反推样本结构，[141](141_relative_profiles_and_spectral_inverse.md) 研究多门槛相对近似和球的两端质量，[142](142_spectral_characterization_under_restriction.md)补齐允许取限制后的谱判据。这里是研究记录，尚未改动专著的结论表。
 
 ## 需要换用后续表述的地方
 
