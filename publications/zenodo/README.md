@@ -2,9 +2,13 @@
 
 [总仓](../../README.md) · [发布范围](../../docs/publication-scope.md) · [读者如何引用](../../docs/citation.md) · [全部核验步骤](../../docs/verification.md)
 
+当前发行使用 [v3 构建入口](v3/README.md)，包括两份 PDF 及一份资料包。下文保留上一版的历史构建方法，便于复现既有档案。
+
+## 历史归档的取材
+
 本目录的[证据表](evidence.tsv)和[程序表](programs.tsv)对应此版。其中证据表从这一版 ZIP 的 `read/evidence.json` 恢复原始字段，程序表沿用 195ba4a 的清单。工作区[读者索引](../../docs/results.md)随研究推进，新增断言和程序不会回写这一版。
 
-## 这一版收录什么
+## 历史版收录什么
 
 档案沿用 *Geometric Algorithms and Complexity: Strong Epsilon-Nets, Navigable Graphs, and Formal Proofs* 的题名。一次更新只准备一份 ZIP。解包后从 `index.html` 进入，可直接读中英文说明、总稿、逐项声明、选读笔记或复算指南。顶层的 `CITATION.cff`、`PROVENANCE.json` 和 `SHA256SUMS` 分别记录引用信息、来源和文件指纹。
 
@@ -31,7 +35,7 @@ python -X utf8 -B publications/zenodo/build.py --out ../gac-zenodo-20261214
 
 | 位置 | 用途 |
 |---|---|
-| `upload/*.zip` | 本次唯一上传文件。若目标目录已有不同包，改用新的输出目录保留原件。 |
+| `upload/*.zip` | 这一历史构建生成的 ZIP。若目标目录已有不同包，改用新的输出目录保留原件。 |
 | `preview/Geometric-Transversals-2026-12-14.pdf` | 从 ZIP 内同一份字节提供的预览。不要将工作区总稿替换进去。 |
 | `Zenodo-fields.txt`、`Description.txt` | 记录字段和可以直接复制的纯文本描述。 |
 | `*.zip.sha256` | ZIP 自身的 SHA-256。内部清单覆盖除自身以外的每个文件。 |
