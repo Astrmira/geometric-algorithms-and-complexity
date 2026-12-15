@@ -1,0 +1,6 @@
+scale 4 floor(log2(mass/left moment)) 3
+scale 8 floor(log2(mass/left moment)) 8
+scale 16 floor(log2(mass/left moment)) 16
+scale 32 floor(log2(mass/left moment)) 32
+scale 64 floor(log2(mass/left moment)) 64
+PASS: 61 exact tent scales, including the full smaller-tent tail
