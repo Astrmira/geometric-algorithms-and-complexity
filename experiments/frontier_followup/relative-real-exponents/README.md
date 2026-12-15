@@ -30,16 +30,15 @@ $$
 
 **Theorem.** Fix any $K>0$. For sufficiently small $p>0$, at every
 $p^K\le\delta\le1$, the worst-case minimum size of a nonempty unweighted
-subset is $\Theta(B)$. For any fixed $\delta_0<1$, throughout the same
-range with $\delta\le\delta_0$, the same order holds even if we minimize
+subset is $\Theta(B)$. Throughout the same range with
+$\delta<1$ (uniformly up to but excluding one), the same order holds even if we minimize
 the support of **arbitrary real weights** $\nu(F)=\sum_{x\in F}w_x$,
 with no sign or normalization constraint. The coarse signed lower bound
-needs only $L\ge1$ and $\delta\le\delta_0$. For $b=0$ both statements hold
+needs only $L\ge1$ and $\delta<1$. For $b=0$ both statements hold
 without the polynomial accuracy condition.
 
 As in the crossover result the lower bound assumes a sufficiently large
-fixed $C$ depending on the fixed parameters; the unweighted statement does
-not require fixing $\delta_0$. The upper bound is from §1 there, using a
+fixed $C$ depending only on $a,b,K$. The upper bound is from §1 there, using a
 subset with equal weights. Its §3 gives the unweighted coarse lower bound
 including $\delta=1$. At $\delta=1$ zero weights work, so this endpoint
 **cannot** be included verbatim for signed weights.
@@ -174,13 +173,30 @@ This proves the fine side.
 
 ## 3. Coarse accuracy: forcing failures even with signed weights
 
-Now $L\ge1$ and $0<\delta\le\delta_0<1$. Use $N=\lfloor c B\rfloor$ labels
+Now $L\ge1$ and $0<\delta<1$. Use $N=\lfloor c B\rfloor$ labels
 and $R=\lfloor p^{-a}\rfloor$ independent Bernoulli-$p$ rows as queries,
 with a small fixed $c>0$. These obey the trace bound by (1) at $d=a$.
 Uniformly, $Np\to\infty$: if $\delta^2\le p^{(a-1)/2}$ use
 $\log(2+L)\ge1$, otherwise $\log L\ge (a-1)\log(1/p)/2$.
 Choose $c$ small enough that $R\ge N$.
 
+**Near one, use hitting rather than prediction.** For $1/2<\delta<1$ a
+support must hit every row of frequency $\ge p$, no matter how tiny
+$1-\delta$ is: zero on such a row gives strictly too much error. Fix any
+support of size $r\le N/4$. A fresh row misses it with probability
+$(1-p)^r\ge\exp(-2Np)$. Independently the remaining $n=N-r$ labels give
+at least $Np$ successes with probability $\ge \exp(-C Np)$: tilt their
+success probability to $2p$, for which the mean is at least $3Np/2$ and
+Chebyshev gives success probability at least $1/2$ for small $p$. The
+likelihood ratio has second moment $(1+p/(1-p))^n\le\exp(2Np)$ under the
+original law, so apply Cauchy–Schwarz. Therefore every fixed support fails
+each independent row with probability at least
+$\exp(-C' Np)\ge(2+L)^{-4C'c}$. Take $4C'c\le1/2$ and $c$ small enough
+that $R/\sqrt{2+L}\ge 2N$, possible since
+$\inf_{L\ge1}L/(\sqrt{2+L}\log(2+L))>0$. Union over $\le2^N$ supports
+finishes this regime. At $\delta=1$ this hitting implication disappears.
+
+**For $0<\delta\le\delta_0=1/2$ use two separate count intervals.**
 Fix a support of size $r\le N/4$ and any fixed real weights on it. For a
 fresh random row, condition on its bits on the support. The prediction is
 now fixed. With probability at least $1/2$ over these bits their count $x$
@@ -244,8 +260,8 @@ The coarse signed result at this new crossover gives $\Omega((p')^{-a})=
 
 **Remaining scope.** For $b>0$ this argument does not cover superpolynomially
 small $\delta$ on the fine side: the exponent $J$ in the outer mask lemma
-would be unbounded. The signed result is not asserted uniformly as
-$\delta$ tends to one. No Euclidean realization is implied.
+would be unbounded. At $\delta=1$ zero weights work identically.
+No Euclidean realization is implied.
 
 Run `python -B check.py` for exact finite checks of complement traces under
 cloning, moments, the combined-row identity, and signed vertex enumeration.
