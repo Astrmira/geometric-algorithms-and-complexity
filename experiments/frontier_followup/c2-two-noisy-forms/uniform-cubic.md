@@ -1,4 +1,14 @@
-# The uniform two-equation threshold is cubic: pay for thin tubes, not curves
+# An alternative proof of the cubic threshold via normalized tubes
+
+The pointwise threshold below was **already proved** in
+[uniform-three](uniform-three.md); in particular the idea of paying
+for varying osculating flats rather than a single curve comes from
+that note. Here we give a direct bridge from the separate
+[double-quartic reduction](cubic-reduction.md) to the same threshold,
+without using the five-element sum-table classification. The
+bounded change of rows will simplify control of the physical
+normal. For the stronger *mean* and singular-value conclusions see
+[cubic-moments](cubic-moments.md).
 
 Use the [two-equation model](README.md): N labelled sites on S³,
 strict affine signs with linear norm ≤1 and absolute score ≥γ on every
@@ -166,7 +176,7 @@ They are used only in the real net proof. If the assertion fails
 for all bounds, the two compactness arguments of uniform-four §1
 give a real closed Hahn field K with real residue field, and an
 extension E with a residual site X avoiding every such K-defined
-member. For the field inputs see also [Hahn embedding, §5](https://arxiv.org/abs/2008.01770)
+member. For the field inputs see also [Hahn embedding, Fact 5.4](https://arxiv.org/abs/2008.01770)
 and [maximal completeness and separated bases](https://arxiv.org/abs/1702.06504).
 Write bars for standard parts; O(1) means bounded by a standard
 integer, o(1) infinitesimal, and ≫ an infinite ratio.
@@ -311,7 +321,8 @@ the desired contradiction.
 The proof is non-effective and does not establish absolute O(γ)
 curve approximation at power three. By the [usual outlier split](README.md)
 the second-smallest normalized singular value condition
-s₁₃=O(γ³/√ln R) now suffices for a linear net; it is not a converse.
+s₁₃=O(γ³/√ln R) suffices for a linear net. This preliminary
+condition is sharpened to O(γ³) in [cubic-moments](cubic-moments.md).
 
 Run `python3 -B uniform_cubic.py | diff -u UNIFORM-CUBIC-CHECK.txt -`
 for finite exact regressions of the tube mechanism and scale
