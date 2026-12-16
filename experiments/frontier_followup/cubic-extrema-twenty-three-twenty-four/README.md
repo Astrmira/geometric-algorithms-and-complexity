@@ -1,4 +1,4 @@
-# C7: the exact 23-label value is 115; 24 labels give 121–122
+# C7: 23 labels give exactly 115; 24 and 25 labels lie within one and two runs
 
 Let `M(n)` be the maximum number of successive distinct strict winners on the
 whole real axis among n cubic polynomials (degree at most three). Ignore ties
@@ -10,8 +10,9 @@ This packet proves
 |---:|:---|:---|
 |23|**115 exactly**|**115 exactly**|
 |24|**121 or 122**|**121 or 122**|
+|25|**127–129**|**127–129**|
 
-The 23- and 24-label certificates are explicit integer polynomial tables.
+The 23-, 24- and 25-label certificates are explicit integer polynomial tables.
 `check.py` independently checks the stated witness points and reconstructs
 the entire envelope from disjoint intervals isolating every real zero of
 every pairwise polynomial difference. Neither floating point nor optimization
@@ -33,8 +34,8 @@ The first and last positions are never centers, so
     sum_x d_x <= L + 2n - 2.
     (n - 1)L <= n lambda3(n - 1) + 2n - 2.
 
-This gives 115 at n=23 from 109, and 122 at n=24 from 115, by flooring the
-integer inequality. Bounds also apply to words with fewer active labels.
+This gives 115, 122 and 129 at n=23, 24 and 25 respectively,
+by flooring the integer inequality starting from 109 at n=22. Bounds also apply to words with fewer active labels.
 Choice of an alternating subsequence of five actual strict winners would
 give four distinct zeros of the same nonzero cubic difference; thus
 `M(n) <= lambda3(n)` without a general-position assumption.
@@ -70,3 +71,39 @@ sha256sum -c SHA256SUMS
 The coefficient scale in the JSON only rescales all polynomials by a
 common positive constant. The checker reports the grid comparison counts,
 global real-root census and low-deletion count of each certificate case.
+
+## Further constraints on a missing extremizer
+
+**The endpoints of a 122-word must be distinct.** The two alphabets of any
+pair of disjoint gaps between successive copies of the same letter x
+are disjoint, since a repeated y in both gives x y x y x. If x is both
+global endpoints and occurs k times, all other letters lie in the k-1
+nonempty gaps. For nonempty DS3 words on disjoint alphabets, concatenate
+across the seam so that the terminal a and initial b give a b a b instead
+of a b. This gains two letters and does not break any pair condition:
+the only inter-alphabet pair with extra alternation is (a,b), and all
+within-alphabet pair words have unchanged run counts. Thus
+`sum lambda3(n_i) <= lambda3(23)-2(k-2)` for the gaps. With the outer
+letter included the length is at most `115+4-k`, not 122.
+
+**No unguarded contiguous x y x y at length 122.** Over the entire word,
+the projection onto x and y has exactly four runs, with the two middle
+runs being the singleton middle positions of this displayed substring.
+The only neighbor triples lost from the sum of separate deletions that
+have both outer and inner labels in {x,y} are the two middle positions.
+Deleting the pair jointly also merges the ends of any gap between
+successive copies of a third symbol whose alphabet is exactly {x,y}.
+Any contiguous gap containing both x and y must include one switch of
+their projection. All three switches lie inside the displayed contiguous
+block, which cannot be split by a third symbol, so there can be only one
+such gap. It exists if and only if the block is flanked by the same third
+letter. If it does not exist, pair deletion loses only 7+7-2=12 and
+leaves a 110-letter word on 22 labels, impossible. If the guard exists,
+pair deletion loses 13 and gives a 22-label extremizer. This is a local
+obstruction, not a proof that 122 fails.
+
+**At 25 labels:** the 127-run lower bound is again an explicit whole-axis
+cubic example. If a 129-word exists, every deletion loses at least seven
+and at most two more than seven can be lost in total over those 25
+deletions. If 122 is eventually excluded at 24 labels, the same recurrence
+immediately drops the 25-label upper bound from 129 to 128.

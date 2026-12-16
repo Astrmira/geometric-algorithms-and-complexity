@@ -112,7 +112,7 @@ if __name__ == "__main__":
     for W in json.loads(Path(__file__).with_name('WITNESSES.json').read_text())['cases']:
         certify(W)
     hi = 109  # prior independently replayable 22-label census
-    for n in (23, 24):
+    for n in (23, 24, 25):
         hi = (n*hi+2*n-2)//(n-1)
-        assert hi == {23: 115, 24: 122}[n]
+        assert hi == {23: 115, 24: 122, 25: 129}[n]
         print(n, f"universal upper bound {hi}")
