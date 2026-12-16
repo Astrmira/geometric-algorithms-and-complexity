@@ -289,9 +289,13 @@ $$
 
 [笔记 282](../notes/282_planar_weak_nets_from_a_finite_list_of_vertical_shifts.md) 用竖直平移把平面上的难例限制到窄带内有重子集的情况。[笔记 283](../notes/283_volume_ratios_and_weak_nets_in_fixed_dimension.md) 在任意固定维数得到 $O_d(R^{d-1}\log^2(2\Sigma))$，其中 $\Sigma$ 是输入单形最大体积与最小非零体积之比。这个量仿射不变。若输入坐标只用 $O(\log R)$ 位，平面上界降至 $O(R\log^2(2R))$，三维降至 $O(R^2\log^2(2R))$。投影允许退化，重超平面的截点用线段网，余下用窄带的逆像控制。
 
-[笔记 284](../notes/284_coordinate_cost_of_the_planar_lower_bound.md) 取 $G(R)=(\log R)^3/(\log\log R)^2$。在 $b\ge C\log R$ 位整点上，平面下界为 $\Omega(R\min(b,G(R)))$。共同层号、有界次数的有理列模型在 $b\le G(R)$ 时达到 $\Theta(Rb)$。对一般输入，达到 $R G(R)$ 量级要求 $\Omega(\sqrt{G(R)})$ 位，现有构造用 $O(G(R))$ 位。下一步可检验一般输入能否减少描述高度截段的代价，或把分布在多个尺度的窄带子集放在一起计数。
+[笔记 284](../notes/284_coordinate_cost_of_the_planar_lower_bound.md) 取 $G(R)=(\log R)^3/(\log\log R)^2$。在 $b\ge C\log R$ 位整点上，平面下界为 $\Omega(R\min(b,G(R)))$。共同层号、有界次数的有理列模型在 $b\le G(R)$ 时达到 $\Theta(Rb)$。对一般输入，达到 $R G(R)$ 量级要求 $\Omega(\sqrt{G(R)})$ 位，现有构造用 $O(G(R))$ 位。
 
-下一步检验第 276 篇式 (8) 的同格点对能否少付一次方向分型费用，以及同一凸集中许多三角形造成的例外能否一起处理。即使去掉全部对数，上下界仍有幂次差距。要越过 $3/2$，需改变短点对与三角形两笔费用的平衡，或从下方给出更强构造。
+[笔记 285](../notes/285_sampling_blocks_by_binary_interpolation_trees.md) 控制两棵二叉树共享指定叶位时的证明数。[笔记 286](../notes/286_bounded_round_recovery_in_sparse_tables.md) 从少量标号出发，每轮补齐已经知道两种颜色的行。在满足式 (1) 的稀疏表上，固定轮数足以恢复几乎所有行中的几乎所有标号，种子数有幂次节省。
+
+[笔记 287](../notes/287_ordered_strips_and_planar_weak_nets_with_one_rational_coordinate.md) 将凸集按允许的平移量排序。前一半记录近似确定一批高度，后一半记录则要求这些高度产生许多分开的尺度。若横坐标为 $R^{o(1)}$ 位有理数、纵坐标任意，得到 $R^{(1+\sqrt{17})/4+o(1)}$ 的平面上界。还可用短有理线性组合和受控的横距比。由[笔记 288](../notes/288_arithmetic_preservation_for_affine_sections.md)，对固定 $d$、一个坐标任意且另 $d-1$ 个坐标为 $R^{o(1)}$ 位有理数，得到 $R^{d-2+(1+\sqrt{17})/4+o(1)}$。这条路线的两个限制分别是误差传播依赖横距比，残差计数依赖横坐标的短表示。二者都要去掉才能代入无约束问题。
+
+下一步检验第 276 篇式 (8) 的同格点对能否少付一次方向分型费用，以及同一凸集中许多三角形造成的例外能否一起处理。即使去掉全部对数，上下界仍有幂次差距。在没有横向结构的输入上，要越过 $3/2$，可尝试改变短点对与三角形两笔费用的平衡，或建立直接适用的尺度计数。
 
 <a id="ours"></a>
 
