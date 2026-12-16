@@ -287,6 +287,10 @@ $$
 
 [笔记 280](../notes/280_transverse_tables_and_projected_products_of_simplices.md) 把上述唯一表示条件化为单形直积投影的顶点保留，确定三元位置的精确数目。由[笔记 281](../notes/281_preserving_skeleta_when_adding_segment_factors.md) 的线段扩张引理，$r\ge1$ 个维数 $n_i\ge2$ 的单形与任意 $s$ 条线段的直积，允许改变实现时可投影到至多 $2k+r+1$ 维并保留 $k$ 维及以下骨架。在 $k\le\sum_i\lfloor(n_i-2)/2\rfloor+\max(0,\lfloor(s-1)/2\rfloor)$ 时匹配 [MPP 的下界](https://arxiv.org/pdf/0908.4177#page=26)。更高骨架的全参数最小维数与弱网的紧阶分别待定。
 
+[笔记 282](../notes/282_planar_weak_nets_from_a_finite_list_of_vertical_shifts.md) 用竖直平移把平面上的难例限制到窄带内有重子集的情况。[笔记 283](../notes/283_volume_ratios_and_weak_nets_in_fixed_dimension.md) 在任意固定维数得到 $O_d(R^{d-1}\log^2(2\Sigma))$，其中 $\Sigma$ 是输入单形最大体积与最小非零体积之比。这个量仿射不变。若输入坐标只用 $O(\log R)$ 位，平面上界降至 $O(R\log^2(2R))$，三维降至 $O(R^2\log^2(2R))$。投影允许退化，重超平面的截点用线段网，余下用窄带的逆像控制。
+
+[笔记 284](../notes/284_coordinate_cost_of_the_planar_lower_bound.md) 取 $G(R)=(\log R)^3/(\log\log R)^2$。在 $b\ge C\log R$ 位整点上，平面下界为 $\Omega(R\min(b,G(R)))$。共同层号、有界次数的有理列模型在 $b\le G(R)$ 时达到 $\Theta(Rb)$。对一般输入，达到 $R G(R)$ 量级要求 $\Omega(\sqrt{G(R)})$ 位，现有构造用 $O(G(R))$ 位。下一步可检验一般输入能否减少描述高度截段的代价，或把分布在多个尺度的窄带子集放在一起计数。
+
 下一步检验第 276 篇式 (8) 的同格点对能否少付一次方向分型费用，以及同一凸集中许多三角形造成的例外能否一起处理。即使去掉全部对数，上下界仍有幂次差距。要越过 $3/2$，需改变短点对与三角形两笔费用的平衡，或从下方给出更强构造。
 
 <a id="ours"></a>
