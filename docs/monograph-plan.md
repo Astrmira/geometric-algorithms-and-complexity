@@ -281,7 +281,11 @@ $$
 
 [笔记 276](../notes/276_a_polylogarithmic_loss_for_general_planar_weak_nets.md) 将平面一般上界推到 $O(R^{3/2}\log^2(2R))$。先固定竖线及其上一族两两不交的截段，再针对这批凸集选取分割。只需控制基线穿越的平均数。顶点、墙端和同格点对可分别计费。
 
-[笔记 277](../notes/277_slicing_spatial_weak_nets_by_a_plane.md) 给出 $f_3(R)\le C R\log(2R) f_2(CR)$，因此三维上界为 $O(R^{5/2}\log^3(2R))$。跨过分界平面的成对截点排成阵列，删行和删列均不能保住的表项对应三维凸包边，任意三行三列至多出现八项。可把一侧的一批锚点放大成单形，同时保住另一侧正比例标签的截点。下一步检验这项传递在更高维如何与截点的重数相互作用。
+[笔记 277](../notes/277_slicing_spatial_weak_nets_by_a_plane.md) 给出 $f_3(R)\le C R\log(2R) f_2(CR)$，因此三维上界为 $O(R^{5/2}\log^3(2R))$。跨过分界平面的成对截点排成阵列，删行和删列均不能保住的表项对应三维凸包边，任意三行三列至多出现八项。可把一侧的一批锚点放大成单形，同时保住另一侧正比例标签的截点。
+
+[笔记 278](../notes/278_a_sharp_threshold_for_convex_sections_of_transversals.md) 证明 $p$ 维截面里 $t$ 个位置最坏恰能同时放大 $\max(0,t-p+1)$ 个。再多一个位置做不到时，任意固定规模的子表中会以正概率看到全部截点都有唯一表示。[笔记 279](../notes/279_planar_transfer_for_weak_nets_in_every_dimension.md) 取 $p=2$，把 $d-2$ 个锚点作为一个元组抽样，只留一个离散位置，得到 $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_d R)$。四维起 [Rubin 的幂次](https://arxiv.org/pdf/2104.12654#page=1) 仍优于代入当前平面上界的数值。若要省去传递中的对数，可先研究来自截面的这类半代数区域在直积表上的强网。
+
+[笔记 280](../notes/280_transverse_tables_and_projected_products_of_simplices.md) 把上述唯一表示条件化为单形直积投影的顶点保留，确定三元位置的精确数目。由[笔记 281](../notes/281_preserving_skeleta_when_adding_segment_factors.md) 的线段扩张引理，$r\ge1$ 个维数 $n_i\ge2$ 的单形与任意 $s$ 条线段的直积，允许改变实现时可投影到至多 $2k+r+1$ 维并保留 $k$ 维及以下骨架。在 $k\le\sum_i\lfloor(n_i-2)/2\rfloor+\max(0,\lfloor(s-1)/2\rfloor)$ 时匹配 [MPP 的下界](https://arxiv.org/pdf/0908.4177#page=26)。更高骨架的全参数最小维数与弱网的紧阶分别待定。
 
 下一步检验第 276 篇式 (8) 的同格点对能否少付一次方向分型费用，以及同一凸集中许多三角形造成的例外能否一起处理。即使去掉全部对数，上下界仍有幂次差距。要越过 $3/2$，需改变短点对与三角形两笔费用的平衡，或从下方给出更强构造。
 
