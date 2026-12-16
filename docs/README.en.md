@@ -10,6 +10,8 @@ The current working edition has a 449-page main text and a 656-page expanded tex
 
 ## Reading paths
 
+**Research since the two PDFs.** [A lower bound for planar weak nets via separated bending](../notes/263_planar_weak_nets_by_separated_bending.md#english) gives $\Omega(R(\log R/\log\log R)^2)$ for arbitrary planar convex sets, with unrestricted piercing points. The tight order in Handbook Problem 2 remains open.
+
 | Start with | Read next | Keep fixed |
 |---|---|---|
 | [Strong epsilon-nets](results.en.md#r01) | Chapters 1–3 and 9 | The threshold, then the sample. Equal radii still permit logarithmic growth. |
