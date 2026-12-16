@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [590 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [591 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -15,7 +15,7 @@
 
 ## 本地研究进展
 
-**手册第 2 问的研究进展。** 取 $R=1/\varepsilon$。平面一般凸集的[下界](272_two_quadratic_coordinates_for_planar_weak_nets.md)为 $\Omega(R(\log R)^3/(\log\log R)^2)$，[上界](276_a_polylogarithmic_loss_for_general_planar_weak_nets.md)为 $O(R^{3/2}\log^2(2R))$。高维有[五维的对数加强](274_an_encoded_mean_in_quadratic_moment_lifts.md)和[六维的二次下界](265_projecting_flat_queries_and_quadratic_moments.md)。[受限的有理曲线模型](273_rational_grid_curves_and_cubic_direction_counts.md)已有匹配上界，另有[稀疏支撑版本](275_progressions_sparse_supports_and_entropy.md)。一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
+**手册第 2 问的研究进展。** 取 $R=1/\varepsilon$。平面一般凸集的[下界](272_two_quadratic_coordinates_for_planar_weak_nets.md)为 $\Omega(R(\log R)^3/(\log\log R)^2)$，[上界](276_a_polylogarithmic_loss_for_general_planar_weak_nets.md)为 $O(R^{3/2}\log^2(2R))$。三维有[截平面传递](277_slicing_spatial_weak_nets_by_a_plane.md)给出的 $O(R^{5/2}\log^3(2R))$ 上界。高维有[五维的对数加强](274_an_encoded_mean_in_quadratic_moment_lifts.md)和[六维的二次下界](265_projecting_flat_queries_and_quadratic_moments.md)。[受限的有理曲线模型](273_rational_grid_curves_and_cubic_direction_counts.md)已有匹配上界，另有[稀疏支撑版本](275_progressions_sparse_supports_and_entropy.md)。一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
 
 [合作者材料](../docs/absorption.tsv)已按 `bdcb7db` 固定。[几何问题分项表](../docs/geometry-frontiers.md)给出 C1–C7 的结论和未解边界。[260](260_affine_words_and_fiber_prices.md)、[261](261_moment_preserving_removal_and_shared_covers.md)、[262](262_modular_advantage_and_vertical_orbits.md)分别对应仿射词、保矩舍入与模关联表。[第 3 章](../docs/results.md#r03n)和[第 10 章](../docs/results.md#r10b)已纳入手册第 9、8 问。
 
