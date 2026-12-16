@@ -2,7 +2,7 @@
 
 [查看当前问题、已知边界与下一步](132_research_frontiers.md) · [旧编号与当前去向](132_research_frontiers.md#crosswalk)
 
-截至 2026-12-16，下面按主要用途收录 456 篇编号笔记，每篇只在表中列一次。129–131 收录可变轴比的两条紧阶及其复核，132 汇总问题，133–135 收录后续推导，136 是精确算法研究计划，137 给出有平局时平面无向严格导航的归约。138–142 收录三维球增量复核、手册第 9 问和多尺度逆定理的研究推导。表中也收录实验和已放弃的路线，编号出现不表示其早期猜想现在仍成立。
+截至 2026-12-16，下面按主要用途收录 573 篇编号笔记，每篇只在表中列一次。129–131 收录可变轴比的两条紧阶及其复核，132 汇总问题，133–135 收录后续推导，136 是精确算法研究计划，137 给出有平局时平面无向严格导航的归约。138–142 收录三维球增量复核、手册第 9 问和多尺度逆定理的研究推导。143–150 研究手册第 8 问、半径表和半空间的平直性逆定理。151–155 研究手册第 7 问的精确分割、递推和边界例外。156–160 从多源比较、同库距离排名走向均方误差、固定列和连续压缩。161–165 处理门槛信息、切片中的虚交、可见墙面、十七组问题的联系与保住导航决策的最小样本。166–167 给出第 7 问三维的一般上界和部分输入上的最优阶。168–172 研究交点分离、提前截停、各固定维数的显式上界和递归整平面切割的限制。173 研究无分割形式限制时如何同时保留所有门槛。174–176 研究截面降维、真实二维面和包络在多个尺度上的平均代价。177–178 研究只覆盖部分交点的切割及相交超图的紧阶。179–182 研究圆盘伪弦、端点失效与各固定维数的单对数切割。183–185 用少量支配段控制单面复杂度，限制三维切割超出目标的尺度。186–187 讨论交点的覆盖率和几乎逐边的延伸。188–189 合并跨格截线，用覆盖规划计截断费用。190–194 控制凸格投影和交叉块周长，改进三维精确切割。195–197 计数成对跨越，分析多切片的秩和两线恢复。198–202 在最后一批真面加入前重排网格，降低三维每个指定尺度上的额外因子。203–207 控制相邻两轮的公共分块，进一步降低三维精确端和每个指定尺度的附加因子。208–210 在删样前后使用同一批蓝线选择，保留了实际分割中的四面体。211–212 把任意固定维数的第 7 问归约到可见换面满秩的输入。213–215 研究单调分层与离线二叉搜索树。216–221 给出抽象图册的紧阶、空矩形覆盖及独立和唯一覆盖的区别。222–225 讨论两张地形到三角形的转移、强网和分隔平面。226–229 在真实输入上给凹屋面下的分组切割及低深度紧阶。230–232 用分离的鞍面障碍说明一个可见换面的位置能改变整个最优阶，并确定相交对数给出的估计误差。233–234 给出最优值的局部稳定性、中间量级、顶点盒下界和分数覆盖密度判据。235 将上游相对近似的过渡公式用于实际单形的多重覆盖。236–237 分开处理分数覆盖的等权测试与原问题的稀疏对数预算。238–239 构造全门槛四面体强网障碍和同一无限序列。240–246 研究凸边界、混合界面、交线的截断费用和任意维的局部紧阶。247 在固定相对误差下压低原边净空的段数。248–250 将全轴多项式的间隔、实际导航的首次分歧和分段有理函数的相对误差联系起来。251 给出截短墙的删样和补面估计。252–254 用共用横截线的凸多边形计数控制换向，并在选样前按遮挡层数检验完整截段。255–256 精确计算随机通道和原边到访概率。257–258 把鞍面行列和线段换面合在一起，在任意正预算下检验少平面预处理的能力。259 从鞍面网格上的触球比例反推方程，给出固定总次数曲面截停可见墙的限制。表中也收录实验和已放弃的路线，编号出现不表示其早期猜想现在仍成立。
 
 - [A1](132_research_frontiers.md#a1) 的直接问题出自量化稳定性论文第 11 节，67、68 是可以尝试借用的几何结果。
 - [B4](132_research_frontiers.md#b4) 将 B2 的最坏情形与 B3 的生成分布放在一起比较。尚未有保难度归约，关联材料分列在两组。
@@ -114,10 +114,96 @@
 | [多尺度](../docs/monograph-plan.md#transfer) | 同一样本的误差曲线、谱必要条件及第 8 问两端质量 | [141](141_relative_profiles_and_spectral_inverse.md) |
 | [谱判据](../docs/monograph-plan.md#inverse) | 限制后的充要判据、稀疏实权、截层及同一排列 | [142](142_spectral_characterization_under_restriction.md) |
 
+## 绝对近似与支撑几何
+
+| 方向 | 查什么 | 笔记编号 |
+|---|---|---|
+| [等价命题](../docs/monograph-plan.md#q8) | 指定大小、排列、部分着色与实权的双向传递 | [143](143_ball_approximation_and_signed_compression.md) |
+| [局部化](../docs/monograph-plan.md#q8) | 半质量、局部查询和反演后的二次项 | [144](144_local_half_mass_equivalence_for_balls.md) |
+| [体积](../docs/monograph-plan.md#inverse) | 二阶能量、高次内积与有限阶分部积分 | [145](145_stein_frame_volume_obstruction.md) |
+| [手册第 8 问](../docs/monograph-plan.md#q8) | 球的绝对近似紧阶、同心薄壳、样本和任意实权 | [146](146_sharp_ball_approximation_lower_bound.md) |
+| [交叉核验](../docs/monograph-plan.md#q8) | 单壳频带、Lei 判据、投影体积与多进制计数 | [147](147_ball_lower_bound_cross_checks.md) |
+| [随机输入](../docs/monograph-plan.md#q8) | 独立均匀点的经验分布、大子集着色和实权 | [148](148_ball_discrepancy_on_random_samples.md) |
+| [半径表](../docs/monograph-plan.md#q8) | 允许的半径种数、预先固定有限表和无限表 | [149](149_radius_palette_dichotomy_for_approximation.md) |
+| [平直性逆定理](../docs/monograph-plan.md#inverse) | 固定可定义支撑上的半空间与球、秩一曲率 | [150](150_flatness_inverse_for_halfspace_approximation.md) |
+
+## 单形切割与真实相交
+
+| 方向 | 查什么 | 笔记编号 |
+|---|---|---|
+| [手册第 7 问](../docs/monograph-plan.md#q7) | 计数单位、版本核对、稀疏区、必要条件与删样判据 | [151](151_handbook47_cuttings_and_exact_subdivisions.md) |
+| [递推](../docs/monograph-plan.md#q7) | 三维切片、局部样本、交点项的有界系数 | [152](152_local_sampling_without_an_intersection_loss.md) |
+| [凸扩张](../docs/monograph-plan.md#q7) | 全截面条件下的真正交叉和单元自身的顶点 | [153](153_convex_extensions_with_crossing_chords.md) |
+| [局部紧界](../docs/monograph-plan.md#q7) | 一维区间的两端与凸格上的混合交点计数 | [154](154_sharp_cuttings_under_boundary_avoidance.md) |
+| [边界例外](../docs/monograph-plan.md#q7) | 删点后稀疏的支撑与边界相交图、反例所需匹配数 | [155](155_sparse_boundary_exceptions_and_local_chords.md) |
+| [切片计算](../docs/monograph-plan.md#q7) | 平面区域抽样矩、真实新截线和三次虚交 | [162](162_sampled_slice_zones_and_false_supports.md) |
+| [原边墙面](../docs/monograph-plan.md#q7) | 方向选择、分段换向、提前截停与一般分割的分离 | [163](163_visible_edge_walls_and_segment_envelopes.md) |
+| [三次抽样](../docs/monograph-plan.md#q7) | 随机切原边、按空隙次序求和、仅末轮删样 | [166](166_three_stage_cutting_with_ordered_vertical_gaps.md) |
+| [截线分组](../docs/monograph-plan.md#q7) | 真实相交对、按局部分区相加的条件与失败判据 | [167](167_colored_slice_criterion_and_local_sums.md) |
+| [交点分离](../docs/monograph-plan.md#q7) | 局部切面对原输入与交线的费用、交点存留和区间对偶 | [168](168_separating_slice_vertices_and_interval_duality.md) |
+| [隔断方向](../docs/monograph-plan.md#q7) | 允许在父格提前停止时有限种方向的局限 | [169](169_early_stops_with_finitely_many_directions.md) |
+| [凸窗区域](../docs/monograph-plan.md#q7) | 按实际交线计费、分轮抽样与任意固定维数的显式上界 | [170](170_window_zones_and_successive_sampling.md) |
+| [整平面切割](../docs/monograph-plan.md#q7) | 固定轮数的紧阶、平面线段向各维提升及不限轮数的限制 | [171](171_two_round_cuttings_and_grid_obstructions.md) |
+| [提前截停](../docs/monograph-plan.md#q7) | 先作局部平面排列再立墙时需要的适应轮次 | [172](172_adaptive_depth_and_local_plane_arrangements.md) |
+| [跨维度传递](../docs/monograph-plan.md#q7) | 用同一份高维输入保留全部内冲突门槛的最优切割规模 | [173](173_dimension_transfer_for_unrestricted_cuttings.md) |
+| [截面降维](../docs/monograph-plan.md#q7) | 凸窗、只计当轮新边以及各固定维数的对数平方上界 | [174](174_log_squared_cuttings_by_lower_dimensional_zones.md) |
+| [标记二维面](../docs/monograph-plan.md#q7) | 有真实公共点的面、投影到棱和单对数乘反 Ackermann 因子的上界 | [175](175_real_two_faces_and_one_logarithm.md) |
+| [包络换线](../docs/monograph-plan.md#q7) | 固定观察方向的调和权重紧阶与自由方向的累计问题 | [176](176_harmonic_envelopes_and_apertures.md) |
+| [部分切割](../docs/monograph-plan.md#q7) | 抽样概率的导数、逐维计数和固定比例的真实交点覆盖 | [177](177_partial_cuttings_from_chamber_derivatives.md) |
+| [完全多部结构](../docs/monograph-plan.md#q7) | 单形相交超图的紧阶、内部稠密区、退化元组的有限证书 | [178](178_sharp_zarankiewicz_for_simplex_intersections.md) |
+| [伪弦区域](../docs/monograph-plan.md#q7) | 分段端点、外侧面调和计数及凸曲线内侧 | [179](179_harmonic_zones_of_pseudochords.md) |
+| [登记整弦](../docs/monograph-plan.md#q7) | 多格共用的凸边界、补弦与中间格中的接触 | [180](180_full_chords_and_visible_endpoints_in_nested_cells.md) |
+| [端点失效](../docs/monograph-plan.md#q7) | 固定截面上实际标记边的归一化轮次和 | [181](181_marked_zone_averages_by_endpoint_lifetimes.md) |
+| [单对数切割](../docs/monograph-plan.md#q7) | 逐标签降维求和、各固定维数的一般上界及余量 | [182](182_single_logarithm_cuttings_in_all_dimensions.md) |
+| [支配段](../docs/monograph-plan.md#q7) | 连通骨架、中段的转角分块与单端段的同侧计数 | [183](183_dominating_segments_and_single_face_complexity.md) |
+| [自由可见](../docs/monograph-plan.md#q7) | 任意单面、整条参考线和几何窗口的调和上界 | [184](184_harmonic_single_faces_and_all_visible_edges.md) |
+| [三维尺度和](../docs/monograph-plan.md#q7) | 归一化超额、例外尺度及中等次数的诱导图 | [185](185_sharp_average_cuttings_and_intermediate_degrees.md) |
+| [逐腔室停止](../docs/monograph-plan.md#q7) | 旧侧面的导数扣项、已选标签数与真交点遗漏比例 | [186](186_covering_almost_all_true_vertices_by_stopping_chambers.md) |
+| [几乎逐边的逆定理](../docs/monograph-plan.md#q7) | 平衡乘积覆盖、超图延伸数及规定边数的网格 | [187](187_balanced_products_covering_almost_all_intersections.md) |
+| [截线跨格收费](../docs/monograph-plan.md#q7) | 边框支配、整段留存、联合隔断的分数覆盖与对偶 | [188](188_unbroken_traces_across_convex_cells.md)、[189](189_prices_for_intercepting_traces.md) |
+| [三维精确分割](../docs/monograph-plan.md#q7) | 投影角点、缩短竖直墙、交叉块、四角高度与接触原边的腔室 | [190](190_extrema_and_the_projected_size_of_sliced_cells.md)、[191](191_gluing_caps_after_shortening_vertical_walls.md)、[192](192_rectangular_patches_in_two_overlaid_subdivisions.md)、[193](193_filling_rectangular_patches_and_exact_cuttings.md)、[194](194_vertices_next_to_boundary_chambers.md) |
+| [截面联动](../docs/monograph-plan.md#q7) | 跨越与极值角、切片换点秩、连续分组和两线恢复 | [195](195_pairs_across_an_accessible_planar_gap.md)、[196](196_joint_switch_rank_for_affine_slices.md)、[197](197_rigid_strips_and_two_slice_recovery.md) |
+| [三维指定尺度的改进](../docs/monograph-plan.md#q7) | 先立墙再添真面、竖列的指数矩、缩短墙后的小样本候选 | [198](198_preparing_the_grid_before_inserting_the_last_triangles.md)、[199](199_weighted_columns_and_boundary_chords.md)、[200](200_size_after_reinserting_the_last_triangles.md)、[201](201_survival_of_a_shortened_roof_under_thinning.md)、[202](202_sublinear_power_of_inverse_ackermann_at_every_scale.md) |
+| [逐层缩短竖直墙](../docs/monograph-plan.md#q7) | 单向延伸、相邻两轮的公共块、两层支撑的减半恢复 | [203](203_one_sided_slits_and_nested_rectangular_grids.md)、[204](204_nested_roofs_for_exact_spatial_subdivisions.md)、[205](205_counting_real_planes_between_successive_roofs.md)、[206](206_recovering_a_layer_from_two_ages_of_walls.md)、[207](207_polylogarithmic_in_inverse_ackermann_cuttings.md) |
+| [保留实际分割中的四面体](../docs/monograph-plan.md#q7) | 外侧一排的稳定性、支撑半空间证书、两样本相交 | [208](208_keeping_a_selected_grid_when_last_walls_disappear.md)、[209](209_constant_support_for_actual_layer_tetrahedra.md)、[210](210_three_logarithmic_factors_in_the_sparse_cutting.md) |
+| [满秩可见换面](../docs/monograph-plan.md#q7) | 六张公共三角形、无新增真实交点、每个预算的归约 | [211](211_six_triangles_for_visible_affine_calibration.md)、[212](212_full_visible_rank_preserves_the_cutting_problem.md) |
+| [单调分层与搜索树](../docs/monograph-plan.md#q7) | 局部切口、矩形条件、位反转和整条撤线 | [213](213_satisfied_point_sets_in_monotone_roof_layers.md)、[214](214_the_exact_cost_of_layers_from_binary_search_trees.md)、[215](215_bit_reversal_and_the_limit_of_rolling_back_blue_lines.md) |
+| [任意四面体覆盖](../docs/monograph-plan.md#q7) | 连续插值底面和凹屋面的下界，特征数与普通横穿的紧阶 | [216](216_superlinear_cover_below_a_concave_roof.md)、[217](217_sharp_atlas_bound_in_terms_of_ordinary_crossings.md) |
+| [空矩形选择](../docs/monograph-plan.md#q7) | 任意排列、独立矩形、每个对象恰好一次和树的变化数 | [218](218_rectangle_covers_and_arbitrary_tetrahedra.md)、[219](219_search_tree_bounds_for_continuous_caps.md)、[220](220_independent_rectangles_as_obstructions_to_tetrahedra.md)、[221](221_unique_interval_payments_and_changes_of_search_trees.md) |
+| [两张地形](../docs/monograph-plan.md#q7) | 整空间转移、可扰动的坐标、相互阻挡的弦与地形填充紧阶 | [222](222_turning_two_terrains_into_disjoint_triangle_cuttings.md)、[223](223_explicit_triangle_cuttings_from_interval_covers.md)、[224](224_affine_separators_from_halfspace_nets_and_obstructed_chords.md)、[225](225_sharp_cost_between_a_concave_roof_and_a_terrain.md) |
+| [凹屋面上的单形切割](../docs/monograph-plan.md#q7) | 有孔投影的删样、任意冲突预算、下方投影内部不交的匹配下界和完整列的实际相交 | [226](226_thinning_closed_polygons_below_a_fixed_roof.md)、[227](227_cuttings_for_triangles_on_and_below_a_concave_roof.md)、[228](228_sharp_first_term_for_two_projected_layers.md)、[229](229_full_columns_below_a_roof_and_true_intersections.md) |
+| [完整换面表的精度](../docs/monograph-plan.md#q7) | 鞍面阻挡、只变一项的满秩表、最优规模的估计误差 | [230](230_a_saddle_grid_with_the_same_vertical_order.md)、[231](231_one_visible_switch_controls_the_full_quadratic_gap.md)、[232](232_sharp_cost_estimation_from_intersections_and_switches.md) |
+| [实数分割与有限检验](../docs/monograph-plan.md#q7) | 纯边界接触、中间量级、单调下界、分数覆盖、相对近似与多重覆盖 | [233](233_boundary_contacts_and_all_intermediate_cutting_costs.md)、[234](234_finite_boxes_for_real_simplex_cuttings.md)、[235](235_relative_crossover_for_multiple_simplex_covers.md) |
+| [两个不同的有限化](../docs/monograph-plan.md#q7) | 等权单格测试、一般位置、稀疏且预算已定的原题 | [236](236_equal_point_tests_for_fractional_simplex_cuttings.md)、[237](237_sparse_log_budget_reduction_for_actual_cuttings.md) |
+| [同一序列的多尺度下界](../docs/monograph-plan.md#q7) | 四面体强网与实际切割的分离、平行小三角形与等差子序列 | [238](238_all_scales_for_tetrahedron_conflicts_with_linear_cuttings.md)、[239](239_one_sequence_of_parallel_triangle_obstacles.md) |
+| [凸体边界与虚交点](../docs/monograph-plan.md#q7) | 外侧面旗、按区域切换有效名单、少数凸集的能力与障碍 | [240](240_disjoint_simplex_cuttings_along_convex_boundaries.md)、[241](241_sealing_convex_polytope_edges_before_plane_cuttings.md)、[242](242_convex_witnesses_for_false_plane_intersections.md)、[243](243_many_unavoidable_false_triples_for_convex_witnesses.md) |
+| [保留界面和局部代价](../docs/monograph-plan.md#q7) | 混合标签、固定三角形界面、穿体交线计数、所有维数的凸目标最坏阶 | [244](244_local_charging_with_permanent_triangle_barriers.md)、[245](245_disjoint_solids_and_line_stabbing_counts.md)、[246](246_sharp_local_costs_for_convex_targets.md) |
+| [原边的相对净空](../docs/monograph-plan.md#q7) | 真实支撑压缩、线性近似包络与缩短的墙面及其删样稳定性 | [247](247_relative_clearance_along_input_edges.md)、[251](251_stable_clearance_panels_under_two_samples.md) |
+| [包络与自适应导航](164_cross_problem_map.md#margin) | 值域归一化、首次分歧、真实候选表、分段有理函数 | [248](248_width_normalized_switches_on_polynomial_envelopes.md)、[249](249_margin_certificates_for_adaptive_navigation.md)、[250](250_relative_envelopes_of_piecewise_rational_functions.md) |
+| [换向与遮挡](../docs/monograph-plan.md#q7) | 共同横截线、抽取低代价父格、逐步去掉原边遮挡 | [252](252_tangencies_of_disjoint_polygons_on_one_transversal.md)、[253](253_cheap_sampled_parents_for_a_second_cutting.md)、[254](254_repeatedly_exposing_hidden_edge_walls.md) |
+| [连续通道与局部预分割](../docs/monograph-plan.md#q7) | 有理概率、费用对偶、鞍面上的多份模板、任意正冲突预算及代数曲面的次数限制 | [255](255_exact_weights_for_continuous_gaps_between_sampled_segments.md)、[256](256_a_polynomial_incidence_test_for_two_stage_cuttings.md)、[257](257_a_saddle_grid_for_arbitrary_preliminary_walls.md)、[258](258_positive_budgets_and_the_limit_of_sampled_parent_tests.md)、[259](259_an_inverse_bound_for_algebraic_guards_on_a_saddle.md) |
+
+## 从近似计数到距离排名与压缩
+
+| 方向 | 查什么 | 笔记编号 |
+|---|---|---|
+| [多源严格进步](132_research_frontiers.md#a1) | 反演、共同球面、有限源点表与无限源点表 | [156](156_progress_frequencies_and_common_spheres.md) |
+| [复用与附加列](../docs/monograph-plan.md#q8) | 高次矩平均界、经验二阶矩、忘掉坐标后计数 | [157](157_approximate_frames_and_auxiliary_columns.md) |
+| [同库频率](132_research_frontiers.md#a1) | 无同目标平局、对数位整数、任意实权与距离排名 | [158](158_same_database_progress_frequency.md) |
+| [固定分布](../docs/monograph-plan.md#inverse) | 逐行与均方的精确差别、查询条数和分布组数 | [159](159_query_laws_and_uniform_ball_error.md) |
+| [抽样与编码](../docs/monograph-plan.md#inverse) | 体积、固定代表列、Kolmogorov 宽度、连续编码和困难限制 | [160](160_subspaces_columns_and_continuous_encoders.md) |
+| [信息量](../docs/monograph-plan.md#allscales) | 命中、连续编码及同一权重下各门槛的分块相加 | [161](161_hitting_entropy_and_disjoint_scale_blocks.md) |
+| [跨问题表](../docs/monograph-plan.md#ours) | 十七组问题共享的量、不能自动传递的结论与检验 | [164](164_cross_problem_map.md) |
+| [保住第一步](132_research_frontiers.md#a1) | 同库目标个数、球壳、六扇区导航与决策样本 LP | [165](165_rank_gaps_on_navigable_graphs.md) |
+
 ## 编号之外的证据
 
 | 方向 | 入口 | 阅读范围 |
 |---|---|---|
+| [手册近似问题](../docs/monograph-plan.md#handbook) | [相对近似](../experiments/verify_relative_approximations.py) · [球的绝对近似](../experiments/verify_ball_approximation.py) | 有限实例、积分恒等式和编码的算术复核 |
+| [切割与比较](../docs/monograph-plan.md#q7) | [局部切割](../experiments/verify_local_cuttings.py) · [进步比例](../experiments/verify_progress_frequencies.py) | 三维、四维的凸格和混合顶点，反演、源点复用、经验矩和整数格胞 |
+| [部分切割](../docs/monograph-plan.md#q7) | [整数核验](../experiments/verify_chamber_derivatives.py) | 子样本插入、维数递推、降秩交点和禁形枚举 |
+| [嵌套截面](../docs/monograph-plan.md#q7) | [伪弦核验](../experiments/verify_pseudochord_zones.py) · [端点核验](../experiments/verify_endpoint_lifetimes.py) | 圆盘配对、三角面翻转、删样可达性、条件概率和时间递推 |
 | [A5](132_research_frontiers.md#a5) | [整数核验](../experiments/verify_dimension.py) | 具体多色图上的精确比较 |
 | [B1](132_research_frontiers.md#b1) | [导航归约核验](../experiments/verify_navigation_transfer.py) · [分批选择核验](../experiments/verify_exact_batches.py) | 整数距离、有向与无向最优值、路径与环的奇偶公式、切分对照 |
 | [B2](132_research_frontiers.md#b2) | [纠错与重量](../experiments/parity_weight/README.md) · [四状态](../experiments/parity_weight/four_state_reduction.md) | 另一路最坏情形构造及源式还原 |

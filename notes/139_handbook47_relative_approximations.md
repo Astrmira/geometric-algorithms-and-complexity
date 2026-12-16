@@ -209,7 +209,7 @@ $$
 - 打包时控制所有限制的不同浅迹，不能用原始集合系某一层的行数代替。打包层 $i$ 和质量层 $j$ 分别承担几何衰减和误差分配。支付总和只有一个活跃规模因子。
 - $b=0$ 时可以直接按总迹界证绝对误差 $p\delta$，所得幂次与 (4) 相同。$a=1$ 时 (8) 的跨轮几何衰减消失，此文没有给该端点无损界。
 - 若 $X$ 带实权重，按有理复制再极限得到的是适当允许重数的模型。此处只证明均匀标签上的不重复子集，未把加权版本写入 (4)。
-- 反例的可删除行、等号结构与稳定性见[笔记 140](140_affine_deletion_inverse.md)。[笔记 141](141_relative_profiles_and_spectral_inverse.md)研究何时同一份样本能同时达到多组误差、接近最坏时要出现多少独立方向，以及第 8 问还差哪一步。[整数和有理数对照](../experiments/verify_relative_approximations.py)只核验有限实例与代数恒等式。
+- 反例的可删除行、等号结构与稳定性见[笔记 140](140_affine_deletion_inverse.md)。[笔记 141](141_relative_profiles_and_spectral_inverse.md)研究何时同一份样本能同时达到多组误差、接近最坏时要出现多少独立方向，以及第 8 问的两端质量。[笔记 146](146_sharp_ball_approximation_lower_bound.md)给出中间质量的下界。[整数和有理数对照](../experiments/verify_relative_approximations.py)只核验有限实例与代数恒等式。
 
 <a id="verification"></a>
 
