@@ -273,15 +273,15 @@ $$
 
 [笔记 263](../notes/263_planar_weak_nets_by_separated_bending.md) 给出 $\Omega(R(\log R/\log\log R)^2)$ 的平面下界。每条线同时使用许多子集的凸包。一个外部点即使落入多条弯曲线的整凸包，也只能在至多两条线上绕开共同格点。[笔记 264](../notes/264_dyadic_directions_in_a_planar_weak_net.md) 以同一坐标对上的二进斜率将下界提高到 $\Omega(R(\log R)^2/\log\log R)$。[笔记 266](../notes/266_limits_of_quadratic_grid_replacement.md) 在固定坐标步长、一个坐标保持线性的二次型格线模型中得到匹配上界，并给出从替换下界反推尺度数的必要条件。
 
-[笔记 272](../notes/272_two_quadratic_coordinates_for_planar_weak_nets.md) 让两个平面坐标都含二次项。平方差消去切线方向上的主项，余下的行列式包含三个独立指标，给出平面一般凸集的 $\Omega(R(\log R)^3/(\log\log R)^2)$ 下界。[笔记 273](../notes/273_rational_grid_curves_and_cubic_direction_counts.md) 将对应上界推广到沿格线的有理函数。对每个固定次数，在共同步长、边长和横向速度受控时已有紧阶。取消速度条件还差一个格盒维数因子。下一步优先寻找在更多方向上同时偏离有界次数有理曲线的构造，并检验能否把局部弯曲的计数用于一般上界。
+[笔记 272](../notes/272_two_quadratic_coordinates_for_planar_weak_nets.md) 让两个平面坐标都含二次项。平方差消去切线方向上的主项，余下的行列式包含三个独立指标，给出平面一般凸集的 $\Omega(R(\log R)^3/(\log\log R)^2)$ 下界。[笔记 273](../notes/273_rational_grid_curves_and_cubic_direction_counts.md) 将对应上界推广到沿格线的有理函数。对每个固定次数，在共同步长、边长和横向速度受控时已有紧阶。取消速度条件还差一个格盒维数因子。[笔记 275](../notes/275_progressions_sparse_supports_and_entropy.md) 用加法熵和素数幂分块处理任意实点支撑上的等差列，其中短列要求步向量有充分复用。
 
-[笔记 265](../notes/265_projecting_flat_queries_and_quadratic_moments.md) 证明低维查询族的一般投影只损失有界倍数。对 $d\ge\binom{s+2}2$，得到 $\Omega_s(R^{1+s/2})$。六维已有二次下界。这里只得到充分维数。
+[笔记 265](../notes/265_projecting_flat_queries_and_quadratic_moments.md) 证明低维查询族的一般投影只损失有界倍数。对 $d\ge\binom{s+2}2$，得到 $\Omega_s(R^{1+s/2})$。六维已有二次下界。[笔记 274](../notes/274_an_encoded_mean_in_quadratic_moment_lifts.md) 在平移平方项中压进一个均值，得到 $d\ge\binom{s+3}2-1$ 时的 $\Omega_s(R^{1+s/2}\log R)$，包括五维与九维的对数加强。这里只得到充分维数。
 
 平面文献基准为[一般凸集弱网下界](https://arxiv.org/abs/0812.5039) $\Omega(R\ln R)$ 和 [Rubin 上界](https://arxiv.org/abs/1808.02686) $O_\xi(R^{3/2+\xi})$。手册附带的候选上界在平面已被下界排除，紧阶仍是目标。三维另看[下界及比较表](https://arxiv.org/pdf/2610.40982#page=3)和[高维方法](https://arxiv.org/abs/2104.12654)。
 
-令 $k=\lceil N/R\rceil$。在重凸集内取输入点的凸包，逐次删去一个极点并重取凸包，每次恰少一个点。只需刺中恰含 $k$ 个输入点的这些凸包。若内含一个至少有 $\theta k$ 个点的三角形，允许退化，用三角形强网支付 $O((R/\theta)\ln(2R/\theta))$。其余凸包三角化后必有超过 $2+1/\theta$ 个极点。先取固定 $0<\rho<1/2$ 和 $\theta=R^{-1/2+\rho}$，争取对余族给出严格小于 $3/2$ 的指数，再看下界中高度分散的样本如何限制紧阶。
+[笔记 276](../notes/276_a_polylogarithmic_loss_for_general_planar_weak_nets.md) 将平面一般上界推到 $O(R^{3/2}\log^2(2R))$。先固定竖线及其上一族两两不交的截段，再针对这批凸集选取分割。只需控制基线穿越的平均数。顶点、墙端和同格点对可分别计费。
 
-对余族测量同一外部点能同时刺中多少凸包。把第 6 章中用到矩形方向性的步骤逐条标出。如果替换成任意凸包会让某一步失效，先造出该步的反例，再找能利用多极点的新引理。
+下一步检验第 276 篇式 (8) 的同格点对能否少付一次方向分型费用，以及同一凸集中许多三角形造成的例外能否一起处理。即使去掉全部对数，上下界仍有幂次差距。要越过 $3/2$，需改变短点对与三角形两笔费用的平衡，或从下方给出更强构造。
 
 <a id="ours"></a>
 

@@ -10,7 +10,7 @@ The current working edition has a 449-page main text and a 656-page expanded tex
 
 ## Reading paths
 
-**Research since the two PDFs.** For weak nets for convex sets, the [planar construction](../notes/272_two_quadratic_coordinates_for_planar_weak_nets.md#english) gives $\Omega(R(\log R)^3/(\log\log R)^2)$. The [projection lemma](../notes/265_projecting_flat_queries_and_quadratic_moments.md#english) gives $\Omega_s(R^{1+s/2})$ in dimension $\binom{s+2}2$, including a quadratic lower bound in dimension six. A [matching upper bound](../notes/273_rational_grid_curves_and_cubic_direction_counts.md#english) holds for a grid model with a common step, controlled side lengths and horizontal speeds, and fixed-degree rational curves. The general tight order in Handbook Problem 2 remains open.
+**Research since the two PDFs.** For $R=1/\varepsilon$, the planar weak-net bounds for arbitrary convex sets are [a lower bound](../notes/272_two_quadratic_coordinates_for_planar_weak_nets.md#english) of $\Omega(R(\log R)^3/(\log\log R)^2)$ and [an upper bound](../notes/276_a_polylogarithmic_loss_for_general_planar_weak_nets.md#english) of $O(R^{3/2}\log^2(2R))$. [Encoding a mean](../notes/274_an_encoded_mean_in_quadratic_moment_lifts.md#english) gives $\Omega(R^{3/2}\log R)$ in dimension five. The [projection lemma](../notes/265_projecting_flat_queries_and_quadratic_moments.md#english) gives a quadratic lower bound in dimension six. A [matching planar upper bound](../notes/273_rational_grid_curves_and_cubic_direction_counts.md#english) holds for a restricted grid model. The general tight order in Handbook Problem 2 remains open.
 
 | Start with | Read next | Keep fixed |
 |---|---|---|
