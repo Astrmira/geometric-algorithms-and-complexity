@@ -1,0 +1,73 @@
+\begin{proof}[Proof of Theorem~\ref{thm:affine-words}]
+It suffices to consider $0<\xi<1$. Constants below may depend on the fixed data and $\xi$. Put $s=\sqrt{\ln(2+Q)}$. Volumes on subspaces use their Euclidean metric and zero-dimensional volume is one.
+
+\lead{One set of rows for all spaces and all words}
+Draw $m=\ceil{D_1 n Q}$ rows independently with replacement. Write $G=\mathbb E vv^\top$ and $\widehat G$ for the empirical second moment. Then
+\[
+  \mathbb E\|\widehat G-G\|_{\rm HS}^2\le L^4/m,\qquad
+  \mathbb E\frac1{m^2}\sum_{i,j}|\langle v_i,v_j\rangle|^p
+                  \le C/(nQ)+L^{2p}/m .
+\]
+Choose a draw with both statistics at most four times their bounds. Omit rows where $m^{-1}\sum_j|\langle v_i,v_j\rangle|^p>D_2/(nQ)$. Their fraction is $O(1/D_2)$ for $D_1\ge1$. Their contribution to $\widehat G$ is positive semidefinite of trace $O(L^2/D_2)$. Restrict the original $r$-dimensional eigenspace to the common orthogonal complement of the eigenvectors of this contribution and of $\widehat G-G$ with absolute eigenvalues greater than $a/(4n)$. The dimension loss is $O(n/D_2+n/(D_1 Q))$ by trace and squared Hilbert--Schmidt norm respectively. Fix the two constants sufficiently large, with the omitted fraction below half. This gives a subspace $Z$ of dimension $k\ge r-\xi n/2$. On the remaining row matrix $B'$ use the renormalized uniform law. Then
+\begin{equation}\label{eq:frame-Z}
+ \mathbb E\langle v,x\rangle^2\ge a\|x\|^2/(2n)\quad(x\in Z),\qquad
+ \max_v\mathbb E_w|\langle v,w\rangle|^p\le 2D_2/(nQ).
+\end{equation}
+Repeated rows count with multiplicity. Restricting the output sends $D$ to an affine space of dimension at most $u$ and preserves every successful approximation.
+
+\lead{Volume of a section}
+We show for $K=\{x\in Z:\|B'x\|_\infty\le1\}$ that
+\begin{equation}\label{eq:span-volume}
+                          |sK|_k\le C_1^n.
+\end{equation}
+The case $k=0$ is automatic. Otherwise $K$ lies in the ball of radius $\sqrt{2n/a}$ by~\eqref{eq:frame-Z}. Let $X$ be a standard Gaussian on $Z$ conditioned on $K$, with law $\mu$. We use
+\begin{equation}\label{eq:truncated-bl}
+                  \operatorname{Var}_\mu f\le\mathbb E_\mu\|\nabla f\|^2 .
+\end{equation}
+The same bound holds after any linear tilt or for any finite intersection of strips with interior. Indeed for halfspace inequalities $l_j(x)\le0$ add $b\sum_j(l_j(x)_+)^4$ to the quadratic potential. Its Hessian stays at least the identity. Apply the Brascamp--Lieb inequality \cite[Eq.~(1.3)]{CCL} and send $b$ to infinity by Gaussian domination. Smooth cutoffs justify linear and exponential test functions.
+
+For $Y\in L^2(\mu)$ represent the functional $\nabla f\mapsto\mathbb E[(Y-\mathbb E Y)f]$ on the closure of the gradients in $L^2(\mu,Z)$. By~\eqref{eq:truncated-bl} its Riesz representative $T(Y)$ satisfies
+\[
+ \mathbb E\langle T(Y),\nabla f\rangle
+       =\mathbb E[(Y-\mathbb E Y)f],\qquad
+ \mathbb E\|T(Y)\|^2\le\operatorname{Var}Y .
+\]
+Start with $S_1=X$, recursively applying $T$ to every ordered component of $S_j$ to form $S_{j+1}$. Thus $\mathbb E\|S_j\|_{\rm HS}^2\le\mathbb E\|X\|^2\le k$ by symmetry and~\eqref{eq:truncated-bl}. This argument needs no derivative of a component of $S_j$. It is related to the constructions in \cite{CFP,Fathi}. Here we retain every lower order coefficient.
+
+For a row $v$ put $Y_v=\langle v,X\rangle$, $b_j=\langle S_j,v^{\otimes j}\rangle$, $M(t)=\mathbb E_\mu e^{tY_v}$. Successively testing with this exponential yields the finite identity
+\[
+ \frac{M'(t)}{M(t)}
+ =P_v(t)+t^{p-1}\frac{\mathbb E_\mu b_p e^{tY_v}}{M(t)},\qquad
+ P_v(t)=\sum_{j=2}^{p-1}(\mathbb E_\mu b_j)t^{j-1}.
+\]
+Testing the first step with $Y_v$ gives $P'_v(0)=\mathbb E_\mu Y_v^2$. The map $S\mapsto(\langle S,v^{\otimes p}\rangle)_v$ to row $L^2$ has squared norm at most $2D_2/(nQ)$. Its product with its adjoint has kernel $\langle v,w\rangle^p$, so this follows by~\eqref{eq:frame-Z} and $2|g(v)g(w)|\le g(v)^2+g(w)^2$. Use the original row vectors for this estimate, embedding tensors on $Z$ isometrically. Projection could increase the absolute inner product of a pair. Consequently $R_v=(\mathbb E_\mu |b_p|^2)^{1/2}$ satisfies $\mathbb E_v R_v^2\le 2D_2/Q$.
+
+Since $|Y_v|\le1$, $M\ge1$ and $|M'/M|\le1$. Interpolate $P_v(t)$ on $[-T,T]$ at $p-1$ fixed distinct nodes scaled from $[-1,1]$. Differentiating the Lagrange basis at zero gives
+\[
+       \mathbb E_\mu Y_v^2\le C_p(T^{-1}+T^{p-2}e^T R_v).
+\]
+Taking $T=\tfrac14\ln(2+Q)$, averaging and applying~\eqref{eq:frame-Z} gives $\mathbb E_\mu\|X\|^2\lesssim n/s^2$. Half the conditional mass lies in a ball of radius $C_2\sqrt n/s$. On $K$ the Gaussian density varies by a factor at most $e^{n/a}$. Hence $|sK|_k\le 2e^{n/a}|C_2\sqrt n B_2^k|_k\le C_1^n$, using the Euclidean unit ball bound $(C/\sqrt k)^k$ and $k\ln(n/k)\le n/e$.
+
+\lead{Coarse covers in the full space}
+The set
+\[
+        H=\{y\in[-1/2,1/2]^n:\|B'y\|_\infty\le C_3 s\}
+\]
+has volume at least $e^{-C_4 n}$. Start with a standard Gaussian in the cube, whose unconditional mass is a fixed positive number to the power $n$. Impose the row strips successively. Under every preceding symmetric conditioning the log moment generating function of the next projection has zero derivative at zero and second derivative at most $L^2$ at every tilt by~\eqref{eq:truncated-bl}. Thus each new conditional loss is at most $2\exp(-C_3^2s^2/(2L^2))\le(2+Q)^{-2}$ for fixed large $C_3$. There are at most $\ceil{D_1nQ}$ tests. Multiplying the retained fractions and using the upper bound on Gaussian density proves the claim. This step works also for $Q$ growing more slowly than any power of $n$.
+
+The image $B'[-1,2]^n$ is covered by $e^{O(n)}$ balls of radius $2C_3s$ in maximum norm. Take a maximal separated subset at that radius. The translates of $H$ by representatives are disjoint up to boundaries and lie in a cube of side four. Inside each image ball, the part of any affine space of dimension at most $u$ within distance $C_5\zeta s$ of the ball can be covered by $(C_6/\zeta)^u$ balls of radius $\zeta s$, for $0<\zeta\le1$ and fixed $C_5$. This follows by comparing volumes in the induced norm on its direction space, using any point of the part as center.
+
+\lead{Combining the digits before charging dimension}
+Let $\mathcal A$ be the admissible words, $l=\ceil{D_3/\ln q}$ and $\zeta=q^{-l}$. Choose $c=e^{-D_3}/2$, so $c/(q-1)\le\zeta$. Form
+\[
+       x=\sum_{j=1}^{l}q^{-j}x_j+\zeta y,
+      \qquad x_j\in\mathcal A,\quad y\in H .
+\]
+The $|\mathcal A|^l$ pieces have disjoint interiors, have volume $\zeta^n|H|$ each and lie in $[-1,2]^n$. Their images under $B'$ are within $(1+C_3)\zeta s$ of a single affine space, the restricted $D$ scaled by $\sum_j q^{-j}$. The preceding cover puts them in $e^{O(n)}\zeta^{-u}$ balls of radius $(2+C_3)\zeta s$. The exponent constant is independent of $D_3,q$ since we may cap $u$ at $n$.
+
+Slice one such preimage parallel to $Z$. Each nonempty slice is contained in a translate of $2(2+C_3)\zeta sK$ by taking differences. Its $k$-volume is at most $e^{O(n)}\zeta^k$ by~\eqref{eq:span-volume}. The projection of the cube to $Z^\perp$ lies in a ball of radius $2\sqrt n$ and has volume $e^{O(n)}$ at most. Integration and the disjoint pieces yield
+\[
+               |\mathcal A|^l\zeta^n\le e^{C_7 n}\zeta^{k-u}.
+\]
+Take $D_3>2C_7/\xi$. Since $l\ln q\ge D_3$ this proves~\eqref{eq:digit-price}.
+\end{proof}

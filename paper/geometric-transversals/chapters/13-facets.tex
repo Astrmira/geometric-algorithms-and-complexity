@@ -16,7 +16,8 @@ Write $e_F,h_F$ for the numbers of edges and two-faces of $F$. Euler's formula g
 \]
 Substitute and cancel. For $s=\max(4,r)$ use $s(s-3)\ge r^2/4$. Equality holds at $r=4$ for a cyclic four-polytope, which is neighborly and simplicial.
 \end{proof}
-This controls the number of constraints. It does not by itself determine how many vertices are needed to hit them.
+\input{chapters/13-defect}
+\input{chapters/13-caps}
 
 \section{A pair at each first divergence}
 \begin{theorem}\label{thm:tetra}
@@ -132,4 +133,5 @@ After translation all coordinates are polynomially bounded with one polynomial d
 Finally send $x$ to $\Phi(x)=(2x,\|x\|^2-1)/(1+\|x\|^2)$ on $\Sph^3$. The row $(1,\Phi(x))$ is an invertible linear image of $(1,x,\|x\|^2)$ divided by the positive number $1+\|x\|^2$. Thus the four contacts remain affinely independent. Dividing a sphere power by this same number gives an affine functional vanishing exactly at the four contacts and positive elsewhere. Five lifted points on one affine hyperplane would give five cospherical or coplanar original sites. Hence the hull is four-dimensional and simplicial, with every site extreme by strict convexity. Each prescribed tetrahedron gives a facet, so forbidding all facets can only decrease the independence number.
 \end{proof}
 The weak chromatic number is at least $n/\alpha$, since every color class must avoid whole facets. This answers the inscribed case of Conjecture 1.4 of Dobbins and Lee~\cite{DL} and gives a rate toward their Question 1.9.
+\input{chapters/13-branching}
 \sources{Notes 32, 76, 87--89, 95 and 104--105. Appendix~\ref{ch:lean} describes a separate construction proving the same rate with explicit coordinate bounds.}

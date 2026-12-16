@@ -1,0 +1,21 @@
+\subsection{What changing the coordinates can buy}\label{sec:projective-triples}
+The unrestricted construction works by very unequal spacings. Several tempting restrictions on those spacings have quite different consequences. Here we keep the $621$ prescribed triples fixed and allow a new center and radius for each.
+
+\lead{Endpoint obstructions}
+The $324$ triples meeting both endpoint layers require $324$ distinct pairs of unique nearest endpoints, one in each layer. Two independently oriented orthogonal $3\times3\times3$ grids have only six parallel classes of two adjacent bisector planes. Inserting the classes one at a time gives at most $\sum_{i=0}^3\binom6i2^i=233$ regions. Thus at least $91$ prescribed triples fail. More generally for $t=d-1$ digits the necessary pair count $t q^t(q-1)^{t-1}$ must fit in $\sum_{i=0}^D\binom{2t}i(q-1)^i$ in dimension $D$.
+
+Even in affine product grids no axis of one grid can be parallel to any axis of the other. For the same digit, vary it on both sides and arrange the other two digits to agree in just one position. Six unequal pairings are required but parallel three-site fibers allow at most five nearest choices. For distinct digits vary one on each side between $1,2$, fixing the opposite digits and the remaining digit at zero. All four pairings are required. For lengths $d_1,d_2$, acute axial angle $\theta$, squared-distance preference at least $\mu$ and witness-center diameter $D_*$, comparing the two opposite choices gives
+\[
+               2D_*\sin(\theta/2)\ge\mu(1/d_1+1/d_2).
+\]
+Indeed orient unit vectors to have nonnegative dot product. The center difference has projections at least $\mu/d_1$ and at most $-\mu/d_2$. Yet all $729$ endpoint pairs alone fit on two skew lines. Prescribe both projections and equality of distances, three independent affine conditions. Small perturbations yield nonsingular affine grids with all those strict pairs.
+
+Suppose instead all first and last sites lie on two lines. Each site in layer two on either line loses at least one triple. It needs three different single partners on that line, two from endpoint triples and the matching word from $012$ or $234$. An interval can pick only a nearest neighbor on either side. Thus placing all middle sites on the two lines costs at least $27$ triples.
+
+\ifproofdetails
+\input{chapters/07-motion-proof}
+\else
+\lead{A fixed reference with 550 triples}
+The \frontierdir{c7-550-full-both}{rational configuration} has exactly $550$ prescribed triples. To realize all $621$, at least $25$ sites must move by more than $2^{-78}$ in maximum coordinate norm in its given units. Deleting sites and requiring realizability only of the restricted table costs exactly $25$ deletions. The number of sites that have to be repositioned together can be larger. With one moving site there are exactly $180$ individually possible pairs of mover and new trace. The \frontierdir{c7-552-exact-one-mover}{one-site construction} retains $549$ and gains three. A common nonsingular affine change of condition number at most $8261$, even followed by a M\"obius map, permits no gain. In the positive projective family defined in the \derivation{07-motion-proof}{deformation proof}, any gain requires losing an old trace. The latter assertion allows exchanges.
+\fi
+\sources{The \frontierdir{c7-r343-endpoint-product-obstruction}{orthogonal endpoint count}, \frontierdir{c7-r343-skew-endpoint-geometry}{skew pairs}, \frontierdir{c7-middle-carrier-obstruction}{line obstruction} and \frontierdir{c7-native-621}{independent integer realization}.}

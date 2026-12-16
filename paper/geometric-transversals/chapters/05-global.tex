@@ -7,7 +7,7 @@ Write $M$ for the number of occupied unit bins of $s$. Assume the preceding loca
 \[
  R(1+\ln\min\{M,1+\ln R\})\lesssim P\lesssim R(1+\ln\min\{M,R\}).
 \]
-The constants may depend on $\delta$ and the local budgets. The upper bounds follow by counting representatives in each bin and sharing repairs, or summing the dual nets. For the lower bounds retain shapes separated by factors of eight in opposite directions. In the dual use the block construction above. In the primal split groups of $4r$ records into equal halves at $T$ successive levels, with $r=\floor{(\log_2 T)/8}$, $T$ of order $\min(M,\ln R)$ when large. At every level a fixed choice of a quarter of the records leaves at least half the groups with $2r$ unchosen records. Each corresponding left child misses the choice with conditional probability at least $2^{-4r}$. The union bound excludes all such choices. The two digit expansions at the retained scales realize the children.
+The constants may depend on $\delta$ and the local budgets. The upper bounds follow by counting representatives in each bin and sharing repairs, or summing the dual nets. For the lower bounds retain shapes separated by factors of eight in opposite directions. In the dual use the block construction above. For the primal use the \hyperref[sec:balanced-ratios]{balanced construction} at those scales.
 \fi
 \begin{theorem}\label{thm:global-law}
 For an affine law $g(s)=\lambda s+c$ on the real line and $R\ge2$,
@@ -139,7 +139,7 @@ For $n$ ordered shapes the chain length can be evaluated with $O(n^2)$ compariso
                                           >(3-\lambda)|x_0| ,
 \]
 since $x_1-x_0\ge(1-1/q)|x_0|$. Thus $d\le17$. These upper bounds concern the prescribed product traces. Other point placements can have higher cost.
-\sources{The \recent{c4-global-power-transition/palette.md}{intrinsic chain criterion} and the \recent{c4-global-power-transition}{span estimates}.}
+\sources{The \recentfile{c4-global-power-transition/palette.md}{intrinsic chain criterion} and the \recent{c4-global-power-transition}{span estimates}.}
 \else
 If $|\lambda|\ge3$, two distinct boundaries have at most two common points. Otherwise apply $\operatorname{diag}(e^{-s},e^s)$ to the triangle of three such points. Its area is unchanged and its side-length product must equal four times its area times $e^{g(s)}$. Each logarithmic side length has derivative in $[-1,1]$, with strict inequality for some side, so two different parameters would force $|\lambda|<3$. Equal parameters reduce to circles. The planar support and net theorems for pseudodisks now give both linear bounds~\cite{RR18,PR08,KS25}.
 

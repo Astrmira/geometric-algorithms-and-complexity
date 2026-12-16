@@ -1,0 +1,78 @@
+\subsection{When is the branching rate optimal?}\label{sec:gate-inverse}
+One might save space by assigning different branching numbers to
+different pairs. The next calculation allows all of them to vary.
+It counts the prescribed tetrahedra only. Additional empty tetrahedra
+can further decrease the independence number.
+
+\begin{theorem}\label{thm:gate-inverse}
+Use one level for each pair $ab$ of $k\ge2$ labels, of branching
+$m_{ab}\ge2$ at all nodes of that level, in any order. Put
+$H=\binom k2$, $N=k\prod m_{ab}$,
+$A=(H\ln k)^{-1}\sum\ln m_{ab}$ and $W=\sum 1/m_{ab}$.
+For independent edges of probabilities $1/m_{ab}$ on the labels,
+write $\omega$ for the largest clique size. The independence number
+of the prescribed hypergraph satisfies
+\[
+ \frac{\alpha_{\rm prescribed}}N=\frac{\mathbb E\omega}{k}
+ \ \ge\ (1-o(1))\sqrt{\frac{\ln\ln N}{2\ln N}} .
+\]
+As $N\to\infty$, the ratio to the last square root tends to one
+if and only if $k\to\infty$, $A\to2$ and $W\to0$.
+\end{theorem}
+\begin{proof}
+At a node for $ab$ at most one child can have a descendant leaf
+carrying both selected labels. Mark this child, choosing arbitrarily
+if none qualifies. A uniform leaf uses the marks independently,
+since each conditional probability given the past is $1/m_{ab}$.
+The selected labels there form a clique in the graph of marks used.
+Conversely, fix marks first and choose a maximum such clique on each
+leaf. Two leaves first separating at $ab$ cannot both take that
+marked child. This proves equality with the expectation.
+
+Write $Z$ for the ratio in the statement. It diverges for bounded
+$k$, and also for $k\to\infty$, $A\to\infty$, by $\omega\ge1$
+and $\ln N=(1+HA)\ln k$. For bounded $A$ and $k\to\infty$,
+using $A\ln k\ge\ln2$ gives
+\[
+                   Z=(1+o(1))\,\mathbb E\omega\sqrt{A/2}.
+\]
+We show that $A$ bounded away from two on the lower side forces
+$Z$ bounded away from one on the upper side. Suppose
+$A\le2(1-\delta)$ and choose $0<\eta<\min(\delta,1/4)$.
+Take the largest integer $r$ with $Ar(r-1)\le4(1-\eta)$.
+Then $2\le r=O(\sqrt{\ln k})$.
+
+For a uniform $r$-set the expected sum of $\ln m_{ab}$ on its pairs
+is at most $2(1-\eta)\ln k$. By Markov's inequality a proportion
+at least $\eta/(2-\eta)$ of all $r$-sets have sum at most
+$(2-\eta)\ln k$. Average over just these sets the indicator of
+being a clique divided by its own probability. The mean of this
+average is one. For two sets the expected product of their normalized
+indicators is one if they share at most one label, and otherwise
+equals the reciprocal probability for the common edges, at most
+$k^{2-\eta}$. Two independent uniform $r$-sets share a pair with
+probability $O(r^4/k^2)$, still $O_\eta(r^4/k^2)$ after both
+restrictions. The variance is $O_\eta(r^4 k^{-\eta})=o(1)$.
+Thus $\mathbb E\omega\ge(1-o(1))r$, giving
+\[
+ Z\ \ge\ (1-o(1))\sqrt{2(1-\eta)r/(r+1)}.
+\]
+This is uniformly above one by the choice of $\eta$.
+The other side follows from $\omega\ge1$. Taking subsequences
+proves the lower bound and forces $A\to2$ at equality.
+
+In that case $\mathbb E\omega\to1$ is necessary and sufficient.
+It is equivalent to $W\to0$, since
+$1-e^{-W}\le\Pr(\omega>1)\le\mathbb E(\omega-1)\le W$.
+\end{proof}
+
+In particular, for every fixed $\delta>0$ the proportion of pairs
+with $|\log_k m_{ab}-2|>\delta$ tends to zero at equality.
+Indeed the lower tail at $2-\delta$ has size at most $Wk^{2-\delta}$.
+The mean tends to two, so the upper tail vanishes as well.
+The common choice $m=k^2\lceil\ln(2k)\rceil$ meets both conditions.
+The \frontiersrc{facet-method-boundaries/TREE}{marked-child calculation}
+thus supplies a test for when the construction can be improved by
+changing branching numbers alone.
+
+\input{chapters/13-adaptive}

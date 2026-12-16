@@ -1,0 +1,52 @@
+\subsection{Where the incidence budget is lost}\label{sec:facet-defect}
+For a three-polytope $F$ let $b(F)$ count pairs of vertices lying on no common proper face. A diagonal of a polygon is a nonedge but makes no contribution to $b$. Write $W(F)=\binom{k_F}2-b(F)$.
+
+\begin{theorem}[An exact defect and its inverse]\label{thm:facet-defect}
+If $N_0$ counts vertex pairs of a four-polytope $Q$ lying in no common facet, then
+\[
+ \sum_F\left(\frac{k_F(k_F-3)}2+b(F)\right)=n(n-3)-2N_0 .
+\]
+For a face of size $q\ge4$ in a three-polytope with $m$ other vertices,
+\[
+                     b(F)\ge(q-4)(m-1)+(m+2-q)_+ .
+\]
+Equality with the first summand alone is possible precisely when $q\ge m+2$. The least defect of a nonpyramid on $k\ge6$ vertices is $k-6$. In particular, if the first sum of Proposition~\ref{prop:rich} is at least $2(1-\delta)n(n-3)$, then
+\[
+       2N_0+\sum_{F\ \mathrm{nonpyramidal}}(k_F-6)_+\le\delta n(n-3).
+\]
+\end{theorem}
+\begin{proof}
+A nonedge lies in at most two facets, and in exactly one precisely when it contributes once to $\sum b(F)$. In the double count above, pairs in no facet cost two and those in one facet cost one. This gives the identity. Equivalently, if $s_G$ is the size of a ridge, its left side is
+$\sum_F(k_F-3)(k_F-2)-\sum_G(s_G-3)(s_G-2)$,
+by counting the diagonals in each of its two incident facets.
+
+Fix the $q$-gon. The outside vertices induce a connected graph, by ascending a generic objective separating them above the polygon. Write $x$ for its edge count and $y$ for the crossing edge count. Then $x\ge m-1$, $y\ge q$, $2x+y\ge3m$. The other polygon sizes $s$ satisfy $\sum(s-3)=q+3m-3-x-y$ by Euler. Each other face meets the base in at most an edge, so has at most $2(s-3)$ cross diagonals. The missing cross pairs alone number at least
+\[
+               (q-4)(m-1)+(y-q)+2(x-m+1).
+\]
+This proves both lower bounds.
+
+For equality attach the outer $q$-cycle by one edge per vertex to a path of $m$ points in successive nonempty blocks, with the two end blocks of size at least two when $m>1$. The closing face contains the whole path. Every nonbase face contains a base edge. The embedding is 3-connected. Deleting only cycle or only path vertices leaves the other side connected, and after one deletion on each side every path component still has a spoke. Steinitz's theorem realizes the graph. The case $m=1$ is a pyramid.
+
+With $e$ edges and maximum face size $q$, counting distinct polygon diagonals gives
+\[
+ W=e+\tfrac12\sum s(s-3)
+  =3k-6+\tfrac12\sum(s-2)(s-3)
+  \le (3/2+3q/4)k-3q ,
+\]
+using $\sum(s-3)=3k-6-e$ and $2e\ge3k$. For $q\le4$ this implies $b\ge k-6$. Otherwise the minimum of $(q-4)(k-q-1)$ on $5\le q\le k-2$ is $k-6$. Take $m=2$ for attainment.
+\end{proof}
+
+\lead{From defects to a transversal}
+For any selected facets of size at least $k\ge4$, suppose a local estimate $b(F)\ge B(s,q)\ge0$ is available at size $s$ and maximum ridge size $q$. Put
+\[
+        L=\inf_{s,q}\big((s-3)/2+B(s,q)/s\big),\qquad D=(n-3)/L
+\]
+over their allowed pairs. The mean selected degree is at most $D$. Assign independent uniform priorities and keep a vertex unless it is last on a selected facet. Given priority $x$, the events that its incident facets have a later vertex are increasing in independent comparison indicators and hence positively associated. Each probability is at least $1-x^{k-1}$. Convexity in the degree gives an independent fraction at least
+\[
+             \int_0^1(1-x^{k-1})^D\,dx
+             =\frac{\Gamma(1+1/(k-1))\Gamma(1+D)}
+                     {\Gamma(1+D+1/(k-1))}.
+\]
+The complement hits all selected facets. With triangular ridges one can take $L=(k-3)(k-2)/k$. With $q\le(1-\eta)s$, splitting at $s/2$ gives $B\ge\min(1/8,\eta/2)s^2-O(s)$. Even $B=0$ gives a hitting fraction at most $1-e^{-1/c}+o(1)$ for $k\sim c\ln n$ and $o(1)$ for $k/\ln n\to\infty$, by the gamma ratio or directly by dominated convergence. The fixed threshold five is quite different.
+\sources{The \frontierdir{c6-ridge-defect-facet-budget}{defect identity and extremizers}. The priority argument is a form of the Caro--Tuza bound \cite{CaroTuza}.}

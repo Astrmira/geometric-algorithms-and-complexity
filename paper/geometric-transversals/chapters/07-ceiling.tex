@@ -33,9 +33,9 @@ Use the necessary conditions of \hyperref[sec:pair-cores]{the sixteen-site reduc
 
 \lead{The upper tail of the thirteen-site count}
 
-Assume $h\ge52$. First $E\le36$. Otherwise keep any 37 edges on twelve sites and apply the uniform enumeration rule with degrees from zero to ten. The upper endpoint follows from Lemma~\ref{lem:pair-local}. Use only the persistent partial-graph tests, even at completion. There are no rows. This deletion argument needs no hypothesis about new pair traces after deleting sites.
+For every $h$ we have $E\le36$. Otherwise keep any 37 edges on twelve sites and apply the uniform enumeration rule with degrees from zero to ten. The upper endpoint follows from Lemma~\ref{lem:pair-local}. Use only the persistent partial-graph tests, even at completion. There are no rows. This deletion argument needs no hypothesis about new pair traces after deleting sites.
 
-Minimum-degree deletion now gives $Q\le42$. If $Q\ge40$, remove a minimum-degree vertex of a maximizing thirteen-set. Its degree $d$ lies between $Q-36$ and six. The remaining twelve-set has minimum degree at least three. The counts of cores after the local tests with $34,35,36$ edges are $625,17,2$. Try all restorations with $40-e\le d\le6$, requiring minimum degree at least $d$ after restoration and testing prefix linking. Exactly three rows survive, all with $e=35$ and $d=5$. Thus $Q=40$.
+For the rest of this calculation assume $h\ge52$. Minimum-degree deletion now gives $Q\le42$. If $Q\ge40$, remove a minimum-degree vertex of a maximizing thirteen-set. Its degree $d$ lies between $Q-36$ and six. The remaining twelve-set has minimum degree at least three. The counts of cores after the local tests with $34,35,36$ edges are $625,17,2$. Try all restorations with $40-e\le d\le6$, requiring minimum degree at least $d$ after restoration and testing prefix linking. Exactly three rows survive, all with $e=35$ and $d=5$. Thus $Q=40$.
 
 Every further row touches at most six core vertices by exchange. Try the masks of sizes three through six with the single-swap degree conditions and the same prefix tests. The first core permits none. For the other two the respective lists are $(1104,1216)$ and $(2088,2336)$, all of size three. To add at least twelve edges all three exterior vertices must have three contacts and form a triangle. Both masks in each list share two positions, giving a triangle in the common neighborhood of those positions. This is impossible.
 
@@ -60,6 +60,7 @@ It passes linking. The joint test leaves a target without a cell, giving $Q\le37
 \sources{The \recent{c5-h52-q40}{three rows}, \recent{c5-h52-q39}{39-edge} and \recent{c5-h52-q38}{38-edge} calculations. The uniform 37-edge test and the extra search with a lower demand are in \texttt{verify\_pair\_ceilings.py} in Appendix~\ref{ch:check}.}
 
 \lead{Totals above 52}
+A useful lower bound in the other direction holds for every graph with 54 edges on sixteen vertices. Some twelve-set has at least 32 edges. Otherwise minimum-degree deletion gives caps $36,42,48$ for thirteen through fifteen vertices. Thus all degrees are at least six, the $l$ vertices of degree six are independent, and no degree-seven vertex sees two of them. If $u$ vertices have degree at least eight their total excess over seven is $l-4$, so $u\le l-4$. Counting edges from the low vertices gives $6l\le16-l-u+7u+l-4\le6l-12$. This \frontierdir{c5-h54-floor32}{degree argument} requires no geometric assumption.
 
 The sum of the sixteen counts obtained by deleting one vertex is $14h$. By Lemma~\ref{lem:omission-graph} we have $h\le54$, and $h\le53$ if $Q\le36$.
 

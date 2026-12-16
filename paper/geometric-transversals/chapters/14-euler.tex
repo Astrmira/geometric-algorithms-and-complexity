@@ -1,0 +1,35 @@
+\subsection{When the order of labels raises the dimension}\label{sec:concurrence}
+
+We now reverse the roles of sites and tests. Let a finite incidence table have at least five labels, a private singleton site per label, and one required set of labels at each site. A site is to be mapped to a point where precisely its incident label scores vanish and every other score is positive. Require distinct images for distinct sites. Translate the average site to zero. Normalizing each label score by its positive value there gives $1-a_j\cdot v$. Thus each $a_j$ is an exposed vertex of the dual hull, and every requested nonempty set is the vertex set of a proper face. Conversely center a full-dimensional rational dual hull at an interior point and take rational exposing vectors with support value one. A proper face of dimension $f$ allows a family of witnesses of dimension $d-1-f$ in the relative interior of the polar face. This accounts for repeated requests.
+
+For pairs and singletons alone, dimension four always suffices by the moment curve. Dimension at most three is possible exactly when the graph of requested pairs is planar. Necessity follows by polarity. For sufficiency augment to a maximal planar graph on the same vertices and use its integer three-polytope realization \cite{RRS}. Dimension two works precisely when all requested edges lie on one circular order and none is repeated, by the polygon case. In dimension four triples are possible as well when each label is in at most two distinct triples. In each successive triple choose two labels in distinct components of a growing linear forest. Each of the three has degree at most one so far, hence at least two components occur. Join the two chosen labels. In the concatenated path order each triple has an adjacent pair, sufficient by the quartic polynomial $(t-i)(t-i-1)(t-j)^2$ on integer labels.
+
+\begin{theorem}[A cyclic classification]\label{thm:cyclic-transitions}
+Take at least seven labels. In addition to pairs and singletons request triples and quadruples, once each, with at most two of these larger requests per label. Make a multigraph with one vertex per larger request. A label used twice joins its two requests. A label used once joins its request to a new leaf. Other labels are set aside. Count the components with all degrees even and some parallel class of odd size, and denote the count by $b$.
+\begin{itemize}
+\item A cyclic dual of dimension four works exactly if $b=0$ or one even component contains every label.
+\item A cyclic dual of dimension five works exactly if $b\le2$.
+\item A cyclic dual of dimension six always works.
+\end{itemize}
+There are rational straight-line arrangements for which the unrestricted support dimension is four and the cyclic minimum is six. Their quadruple concurrence graphs can have any number at least three of components of orders $5a_i+1$, $a_i\ge1$, each simple, four-regular and four-edge-connected.
+\end{theorem}
+
+\begin{proof}
+In dimension four each quadruple needs two disjoint adjacent pairs in circular order. In dimension five the same holds in linear order for a quadruple avoiding both endpoints. Indeed extend the face to a facet and use the signs between consecutive simple roots on the moment curve. In the even components all requests are quadruples. Choose the required transitions between paired labels. Each label has degree two in the resulting multigraph. Doubled transitions alone are possible precisely when every parallel class is even, since two labels paired twice have the same endpoints. Otherwise some simple cycle occurs. On a circle it must use the whole order. In a linear order it is impossible, so in dimension five each counted component requires an endpoint.
+
+Conversely place paired parallel labels together in each component with only even multiplicities. For components with odd vertices, join all odd vertices to a temporary hub. Cut the Euler tour at that hub and concatenate the resulting open trails. Every quadruple has two adjacent pairs and every triple has one. Unused labels can lie between trails. For a single even component exhausting all labels, use a circular tour. In dimension five put each of at most two remaining tours at its own global end and cut one transition. At the break use the remaining adjacent pair, a double root and the linear factor vanishing at the global endpoint with nonnegative sign. In dimension six use two double roots in addition to the retained adjacent pair for each broken tour. This also allows arbitrarily many such tours.
+
+\ifproofdetails
+\input{chapters/14-sewing}
+\else
+For the separation, start with a rational cyclic four-polytope. A \derivation{14-sewing}{finite sequence of vertex insertions} produces five tetrahedral facets whose intersection graph is $K_5$ with two independent edges removed. The four unused boundary labels allow concatenation, and one retained facet closes each chain. Every pair of label vertices remains exposed. Generic rational points representing the centers and lines joining adjacent centers therefore realize the requests. Ordinary double crossings alone exceed the planar edge bound. The component count excludes cyclic dimension five.
+\fi
+\end{proof}
+\sources{The \frontierdir{c6-finite-pair-triple-classifier}{pair and triple cases}, \frontierdir{c6-euler-quadruples}{Euler tours}, \frontierdir{c6-cyclic-five-components}{two endpoints}, \frontierdir{c6-multigraph-cyclic-classifier}{multiplicity test} and \frontierdir{c6-rings}{closed chains}.}
+
+\ifproofdetails
+\lead{Prescribing the projection}
+For edge labels of a complete graph on $t\ge4$ vertices, insist that label $ij$ projects to $e_i+e_j$. Exactly two further coordinates are needed to expose all stars, singletons and pairs. Over any four vertices the three opposing edge-pair midpoints have identical projections. In one extra coordinate a middle midpoint is a convex combination of the other two, or two coincide, precluding strict exposure of all pairs.
+
+Number the labels from zero and append $(4^k,16^k)$ at label $k$. The three opposing-pair height sums are noncollinear. Indeed for a pair with largest first coordinate $a$ its sum lies in $[a,5a/4]\times[a^2,17a^2/16]$. Order the three pairs by this largest coordinate. If the middle value is $a$, the first secant has slope at most $(17/16)a/(1-5/16)$, and the second at least $4a(1-17/256)/(5/4)$. Select one corner by a height functional. Adjust the four base coordinates to tie the two labels inside each pair. Their three difference vectors are orthogonal and the pair sums in the base are identical, so the winning pair is unchanged. Suppress all remaining vertices by large negative base coefficients. Adjacent pairs, stars and singletons are exposed already in the base. This extends the \frontierdir{c6-hypersimplex-height-lifts}{five-center calculation} to any $t$. Freeing the projection changes the problem, as the Euler construction shows.
+\fi

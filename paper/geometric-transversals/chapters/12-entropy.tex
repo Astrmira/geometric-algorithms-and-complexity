@@ -1,0 +1,75 @@
+\section{What can be preserved after a trace is removed?}\label{sec:scale-information}
+Suppose one sample is expensive at many thresholds. Which statistics of the sample distinguish the expensive queries? Choose real statistics in advance. For many of the queries we will be able to remove \emph{all} their hits and redistribute mass on the remaining labels, preserving every chosen statistic exactly. Relative entropy measures the cost. We first give a rounding principle that also applies to frequencies and to fractional covers.
+
+\begin{theorem}[Partial rounding with fixed moments]\label{thm:moment-rounding}
+Let $p\in[0,1]^X$ on a finite set, let $V\subseteq\RR^X$ be a linear subspace of dimension $d$, and fix $0<\beta<1$. There is one law on $x\in[0,1]^X$ with $\mathbb E x=p$, fixing integral coordinates, preserving $x-p\perp V$, and leaving at most $d/(1-\beta)$ fractional coordinates. For every closed convex $E\subseteq[0,1]^X$,
+\[
+ \Pr(x\in E)\le \exp\left(-\beta
+      \min_{\substack{y\in E\\y-p\perp V}}\sum_i D_{\rm B}(y_i\Vert p_i)\right),
+ \qquad
+ D_{\rm B}(u\Vert v)=u\ln\frac uv+(1-u)\ln\frac{1-u}{1-v}.
+\]
+A zero term costs zero, positive mass over zero costs infinity and an empty minimum is infinite. More precisely, simultaneously for all $a\in\RR^X$,
+\begin{equation}\label{eq:mgf-moment}
+ \mathbb E e^{\beta\langle a,x\rangle}
+ \le \mathbb E\prod_i (1-x_i+x_i e^{a_i})^\beta
+ \le \prod_i (1-p_i+p_i e^{a_i})^\beta .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $P_a$ for the product in the middle. Minimize any finite nonnegative combination $\sum_a w_a P_a$ over the cube slice with the specified moments and fixed coordinates. Among minimizers choose one with the fewest fractional coordinates, say $m$. Work on their open face. Put $b_{ai}=(e^{a_i}-1)/(1-x_i+x_i e^{a_i})$. On this face the Hessian is
+\[
+ \beta(\beta M-D),\qquad M=\sum_a w_a P_a b_a b_a^\top,\qquad D=\operatorname{diag} M .
+\]
+On the $h$ positive diagonal positions the normalized matrix $D^{-1/2}MD^{-1/2}$ has trace $h$. At most $\beta h$ eigenvalues are at least $1/\beta$. Pull the space of smaller eigenvalues back by $D^{-1/2}$ and adjoin the $m-h$ zero positions. The resulting space has dimension at least $(1-\beta)m$. The quadratic form is negative there except on vectors supported entirely on the zero positions.
+
+If $(1-\beta)m>d$, take a nonzero direction in this space preserving all moments. At an interior minimum its second derivative must be nonnegative. Hence it uses only zero positions. Every product with positive weight is constant on that line, since its corresponding $b_{ai}$ vanish there. Moving to the boundary contradicts minimality of $m$.
+
+The set of allowed partially rounded vectors is compact. For each finite list of products, its image has convex hull meeting the box of vectors bounded above by their values at $p$. Otherwise strict separation would give nonnegative weights contradicting the minimum just proved. Compactness of the probability laws on the allowed set gives all the product inequalities at once. Concavity of the logarithm gives the first inequality in \eqref{eq:mgf-moment}, and derivatives at the origin give the mean.
+
+Finally restrict $E$ to the prescribed moments and fixed coordinates, obtaining $K$. For nonempty $K$, exponential Markov gives the claimed estimate by the identity
+\[
+ \sup_a\min_{y\in K}
+ \left(\langle a,y\rangle-\sum_i\ln(1-p_i+p_i e^{a_i})\right)
+ =\min_{y\in K}\sum_i D_{\rm B}(y_i\Vert p_i).
+\]
+Indeed interchange maximum and minimum first on $\|a\|_\infty\le L$ by convex minimax. On the free coordinates the separate maxima increase to the displayed binary divergences by one-variable optimization. The convergence is uniform on the cube by monotonicity, continuity and compactness. Fixed coordinates contribute zero.
+\end{proof}
+
+The tradeoff between the number of constraints and concentration also appears in subisotropic rounding \cite{Bansal19}. The product inequality here follows from minimization and asserts existence. For a linear statistic $\ell$ either tail of $|\langle\ell,x-p\rangle|\ge h$ has probability at most
+$\exp(-2\beta h^2/\operatorname{dist}_2(\ell,V)^2)$.
+Indeed $D_{\rm B}(u\Vert v)\ge2(u-v)^2$ by the second derivative, and only the component perpendicular to $V$ matters. A statistic in $V$ has zero error.
+
+\subsection{A bound for transversals}
+For a probability $\mu$ and a space $V$ containing constants define
+\[
+ I_{\mu,V}(F)=
+ \min\left\{D(\pi\Vert\mu)\,:\,
+ \pi\text{ a probability on }X,\quad
+ \pi(F)=0,\quad\pi-\mu\perp V\right\},
+ \qquad D(\pi\Vert\mu)=\sum_i\pi_i\ln(\pi_i/\mu_i).
+\]
+With constants alone this is $-\ln(1-\mu(F))$. With all indicators of a partition it is $\sum_C\mu(C)\ln(\mu(C)/\mu(C\setminus F))$, by conditioning within each positive cell. Thus a trace containing one whole positive cell can have infinite cost even when its mass is small.
+
+\begin{theorem}[Removal cost and hitting]\label{thm:entropy-removal}
+For every $t>0$ one random subset of size at most $(\sqrt t+\sqrt d)^2$ misses each trace $F$ with probability at most $e^{-t I_{\mu,V}(F)}$, where $d=\dim V$. Consequently every finite family of nonempty traces satisfies
+\begin{equation}\label{eq:entropy-hit}
+ \tau(\mathcal F)\le(\sqrt t+\sqrt d)^2+
+                \sum_{F\in\mathcal F} e^{-t I_{\mu,V}(F)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set $\beta=\sqrt t/(\sqrt t+\sqrt d)$, $q=t\mu/\beta$ and $p_i=\min(q_i,1)$. Take the support of $x$ in Theorem~\ref{thm:moment-rounding}. Its size is at most $\sum_i p_i+d/(1-\beta)\le(\sqrt t+\sqrt d)^2$. A missed trace avoids all saturated coordinates. Every finite-cost competitor $y$ in the event $y|_F=0$ then gives a probability $\pi=(y+q-p)\beta/t$ with the required moments and no mass on $F$. As $\sum y_i=\sum p_i$ and $y_i=p_i$ at saturation,
+\[
+ \sum_i D_{\rm B}(y_i\Vert p_i)\ \ge\ \sum_i y_i\ln(y_i/p_i)
+      = (t/\beta)D(\pi\Vert\mu).
+\]
+The inequality is log-sum on the complementary masses. Repair each missed trace with one label and take expectations.
+\end{proof}
+
+For example let $\mu$ be a fractional cover of total cost $R$, normalized to mass one. If $I_{\mu,V}(F)\ge\lambda/R$ throughout $M\ge2$ rows, the integral cost is at most
+$(\sqrt{R\ln M/\lambda}+\sqrt d)^2+1$.
+A large logarithmic gap therefore requires rows of low removal cost for each small space of proposed statistics. This conclusion depends on the given cover.
+
+\input{chapters/12-fixed-size}

@@ -1,0 +1,104 @@
+\subsection{When a common signature is exact}\label{sec:common-signatures}
+
+For a finite set $\mathcal X$ of global optima let $U,V$ be two observations. Keep only the observed values, and join a left value to a right value when they occur together. A common signature is a function on $\mathcal X$ readable from either observation alone.
+
+\begin{proposition}[Common information and representatives]\label{prop:common-information}
+The largest number of common signature values equals the number of connected components of the observation graph. If $\mathcal X$ is affine over $\F_q$ and both observations are affine, the graph is a disjoint union of complete bipartite graphs. Its number of components, its minimum number of left vertices covering the right side, and the rank of its incidence matrix over \emph{any} field all equal
+\[
+  q^r,\qquad r=\dim(\operatorname{row} U_0\cap\operatorname{row} V_0),
+\]
+where $U_0,V_0$ are the linear parts in free coordinates on $\mathcal X$. Conversely, for any observation graph, every failure of a component to be complete bipartite has a witness of three consecutive edges on four vertices with the fourth corner missing.
+\end{proposition}
+
+\begin{proof}
+A signature is constant along edges, and component names are readable from either side. A shortest path between nonadjacent opposite vertices in one component supplies the missing corner. In the affine case subtract the offsets. Equality of the $r$ shared coordinates is necessary for a pair of observations to be consistent. It is sufficient since the stacked map has rank $\operatorname{rank}U_0+\operatorname{rank}V_0-r$, exactly the dimension left by these equalities in the product of the two images. The $q^r$ blocks give the assertions.
+\end{proof}
+
+For a split $I=A\sqcup B$ write $q(I,A)$ for the minimum number of rows hitting all $C_E$ and $q_{\min}$ for its minimum over the allowed choices of $I,A$. On the columns extending to global optima, $C_E$ is exactly the neighborhood of $E$ in the observation graph for the two restrictions. Any signature on coarser observations therefore gives a lower bound. In particular, observing only the cycle phases in the parity construction gives an exact affine calculation, even when observing the clause choices as well can require more rows.
+
+\begin{theorem}[Cubic graphs, every half split]\label{thm:cubic-split}
+There are arbitrarily large connected simple nonbipartite cubic graphs on $N$ vertices, with distinct open neighborhoods, for which
+\[
+                     q_{\min}\ge 2^{N/32144}.
+\]
+The bound still holds if only columns of global optima are required.
+\end{theorem}
+\begin{proof}
+Use the cubic source $X$ on $n$ vertices from the shorter-cycle proof. Each master occurs six times per sign and each edge variable twice per sign. For a variable with $r=6$ or $2$ occurrences per sign, take a cycle with edges $e_i o_i,e_i o_{i-1}$ for $i$ modulo 16. Connect the positive occurrences to the first $r$ even sites and the negative ones to the first $r$ odd sites, using a distinct triangle vertex for each port. Complete the unused sites by the matching $e_i o_{i+1}$ for $r\le i<15$ and $e_{15}o_r$. No matching edge is a cycle edge and both alternating phases survive. The even phase means zero. The graph is connected and cubic, with clause triangles. It has $N=32(5n/2)+18n=98n$ sites and independence number $16(5n/2)+6n=46n$. Equality is exactly a legal assignment with a true literal chosen in each clause.
+
+The open neighborhoods distinguish triangle vertices and then ports by their triangle neighbors. On the remaining vertices compare only one parity in one cycle. Away from the two wrap sites the index triples are distinct consecutive triples. The exceptions $\{14,15,r\}$ and $\{r,r+1,15\}$ are nonconsecutive for either value of $r$.
+
+Every maximal independent set sees every cycle because each has a site without external neighbors. Each half sees at least $(98n/8-1/2-6n)/16\ge3n/8$ variables. Assign variables to visible sides, at least $t=\lceil3n/8\rceil$ to each as before. The same internal-edge count gives $t\le41k$ for the number $k$ of mixed checks.
+
+For a sharper rank bound keep \emph{all} mixed checks. Each supplies a common form, either $x_u,x_v$ or $x_u+x_v$ on its own edge $uv$ of $X$. Each coordinate occurs in at most three forms, counting multiplicity. Draw the two-term forms as edges and the singletons as marks, keeping all used coordinates. A connected component on $v$ coordinates with $b$ edges has rank $v-1$ in the absence of marks, by a spanning tree, and rank $v$ if marked. An unmarked component has $v\ge2$ and $b\le3v/2\le3(v-1)$. In a marked component the number of marks is at most $3v-2b$. Hence the rank is at least $k/3\ge n/328$ in total. Proposition~\ref{prop:common-information} now gives the bound. The same calculation in the unpadded cubic-source proof improves $M/24600$ to $M/14760$ in its exponent.
+\end{proof}
+
+\subsection{The price of interleaving}\label{sec:interleaved}
+
+\begin{theorem}\label{thm:two-splits}
+For each even $k\ge4$ there is a connected simple nonbipartite cubic graph on $8k+2$ sites with distinct open neighborhoods and one maximal independent set $I$ whose contiguous and interleaved half splits have respective costs
+\[
+             q(I,A_{\rm cont})=2,\qquad q(I,A_{\rm int})=3\cdot2^{k-2}.
+\]
+Here all columns are required.
+\end{theorem}
+
+\begin{proof}
+Use blocks $i$ modulo $k$. In each start with a complete bipartite graph on $a,b,c,d$ versus $x,y,z,w$. Delete $aw,bx,cy,dz$ and redirect $d_iw_i$ to $d_iw_{i+1}$. Replace $w_1$ by a triangle with one distinct port to each of $b_1,c_1,d_0$. This gives the stated order, connectivity and degrees. The three local neighbors or the two local neighbors and the remote one distinguish the old neighborhoods. Contracting the triangle recovers those comparisons for old vertices, while its own vertices are distinguished by their two triangle neighbors. Take $I$ to be all left sites. It is independent and dominates the right. The remainder consists of isolated sites and the one triangle.
+
+Write a letter also for its selection bit. A block contributes the sum of its four bits plus
+\[
+ [a+c+d=0]+[a+b+d=0]+[a+b+c=0]+
+ \begin{cases}
+ [p+b+c=0]&i\ne1,\\
+ 1-pbc&i=1,
+ \end{cases}
+\]
+where $p=d_{i-1}$. This includes the fixed column size, immaterial to the maximizers. Maximizing over $a,b,c$ with row index $p$ and column index $d$, both ordered $0,1$, gives respectively
+\[
+             \begin{pmatrix}4&4\\3&4\end{pmatrix},
+             \qquad
+             \begin{pmatrix}4&5\\4&4\end{pmatrix}.
+\]
+Each entry follows by trying eight triples. In both matrices $a=b=c=d$ attains every entry.
+
+\lead{Contiguous halves}
+Take all left sites of blocks $0,\ldots,h-1$ for $h=k/2$. The boundary data are $p=d_{k-1}$ and $y=[b_h+c_h>0]$. Relative to $4h$ the score after local maximization gains one on a $0\to1$ transition at block 1, loses one on each ordinary $1\to0$ transition, and gains $(1-d_{h-1})(1-y)$ at the right boundary. If $p=0$, a zero block followed by all ones attains the maximum gain one for either $y$. If $p=1$, an all-one block followed by zeros attains the maximum $1-y$. The two requirements $(p,y)=(0,1),(1,0)$ force opposite values of $d_0$ in every optimum, proving necessity.
+
+\lead{Interleaved halves}
+In even blocks put only $a$ on the row side, in odd ones $a,b,c$. The $w$ terms of the even blocks depend only on the column. The remaining optimization separates over pairs of successive even and odd blocks. In the even block the increment on choosing $a$ is one minus the number of still available sites among $x,y,z$. It is $-2,0,1$ according as $b+c+d$ is zero, one, or at least two.
+
+An ordinary pair needs exactly four local representatives. Use either value of the even $a$ and either $000$ or $111$ on the odd triple. Fix the even $d=0$ and toggle the even $(b,c)$ between $00$ and $11$ and the odd $d$ between zero and one. These four columns force the four choices uniquely.
+
+For the exceptional pair use $(0,111),(1,000),(1,111)$. If the even $a$ may be one, the last two choices suffice. Otherwise the even $d=0$ and $111$ on the odd triple attains both entries of the first row of the second matrix. Writing the column as $(b_0,c_0,d_0,d_1)$, the three columns $0001,1110,1101$ force the three displayed choices respectively. Thus Cartesian products give both a covering list and that many columns with disjoint maximizing families. Its size is $3\cdot4^{h-1}$.
+\end{proof}
+
+\begin{proposition}[First cubic order requiring three rows]\label{prop:minimum-cubic}
+In the graph class of Theorem~\ref{thm:cubic-split} the minimum order with $q_{\min}\ge3$ is 20. At that order the generalized Petersen graph $G(10,2)$ has $q_{\min}=3$.
+\end{proposition}
+\begin{proof}
+Take edges $u_i u_{i+1},v_i v_{i+2},u_i v_i$ modulo ten. Its independence number is eight. Five outer choices would alternate and disable one of the inner pentagons. Four outer and four inner choices are attainable. Index the outer sites by $0,\ldots,9$ and the inner ones by $10,\ldots,19$. For
+\[
+ I=\{2,4,6,9,10,11,15\},\qquad A=\{4,9,10,15\}
+\]
+the empty row, $A$ and $\{4,9\}$ suffice. For the reverse bound we give a finite enumeration. Generate all $I$ by $N(I)=V\setminus I$, all allowed $A$ by cardinality, and compute each residual independence number by summing the independence numbers of paths and cycles. For each split three columns have pairwise disjoint maximizer sets. The numbers of splits with minimum list lengths $3,4,5$ are $90,4240,6020$, respectively. Direct enumeration and a separate calculation on the 95 orbits under the 120 automorphisms agree.
+
+\ifproofdetails
+For the minimality check up to isomorphism, the counts at smaller orders are as follows. The second line counts all connected simple cubic graphs before filtering. The last two lines exhaust the eligible graphs.
+\[
+\begin{array}{c|rrrrrrrr}
+ N&4&6&8&10&12&14&16&18\\\hline
+ \text{all}&1&2&5&19&85&509&4060&41301\\
+ q_{\min}=1&1&1&3&12&60&378&2934&31240\\
+ q_{\min}=2&0&0&0&2&4&23&413&3994
+\end{array}
+\]
+Cut a bridge to obtain two rooted pieces of odd order at least five, each with one degree-two root. Generate them through order 13 by breadth-first numbering, trying every set of discovered future neighbors and allocating consecutive new labels up to the required degree. Join roots. In a bridgeless triangle-free graph, delete an edge and smooth the endpoints. This preserves simplicity by the absence of triangles. A triangle with distinct outside neighbors can instead be contracted. Otherwise, apart from $K_4$, there is a diamond $K_4-e$. Its two outside neighbors are distinct since a common neighbor would have a bridge. If nonadjacent, replace the diamond by an edge. If adjacent, delete their connecting edge and smooth them. This edge lies on a cycle through the diamond, and each new edge joins a distinct diamond port to a former third neighbor, preserving simplicity. Reversing these reductions from smaller connected cubic graphs exhausts the list. Distance profiles accelerate comparison, with an actual distance-preserving bijection required for identification.
+
+For each eligible graph enumerate maximal independent sets and halves. Use deletion of a vertex versus deletion of its closed neighborhood for the independence number. The mask of a row records every column it maximizes. Check first for a full mask and then for a pair whose union is full. The archived census implements this procedure, independently of the path and cycle calculation above.
+\else
+For orders $4,6,\ldots,18$ the \derivation{19-cubic-rows}{smaller-order census} covers all connected simple cubic graphs by bridge cuts, smoothing and triangle or diamond contractions. Every eligible graph has a split with one or two rows.
+\fi
+\end{proof}
+
+\sources{\frontierdir{b1-all-split-representatives}{Cubic padding}, \frontiersrc{cubic-representatives/b1_batching_cubic}{the two splits and the twenty-site certificate}, and \frontiersrc{cubic-minimum-census/generation}{the smaller-order census}. The shared-form rank estimate and the exact costs of both splits use the arguments above.}

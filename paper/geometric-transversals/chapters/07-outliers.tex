@@ -1,0 +1,32 @@
+\lead{Deleting outliers}
+Take at most $25$ sites off one plane or sphere. Denote their numbers on layers $04,13,2$ by $e,m,c$ respectively. Project the planar certificate onto the remaining $N=135-e-m-c$ labels. Reduce each bipartite allowance to $2N-4$. In a block with $l$ lost edges replace $11$ by $\min(11,12-l)$. If a triple has exactly one outlier $v$, charge $4y_T$ against four times the remaining edge. With at least two outliers charge at most four. Excess edge loads can be paid outright since $x_e\le1$. Every link paying a quadrangular diagonal still has its full residual two, since all three vertices of its unique triple remain. The number of opposite edges lost in the outer blocks is at most $2e+m+6c$. Subtracting retained within-shore edges in each block cancels their losses. Consequently for the projected numerator $Q_0$ before the face count,
+\[
+                  4M\le Q_0-\tfrac23(144-2e-m-6c).              \tag{20}\label{eq:off-price}
+\]
+
+Here is the calculation of $Q_0$. Each edge with positive residual occurs in only one triple. For the edge opposite $v$ let $a_v$ be the positive part of four minus the old demand from that triple minus the residual. When the residual vanishes the changes add even on shared edges. In terms of the outlier flags $z_i$ on a triple the extra demand is exactly
+\[
+ \sum_i a_i z_i+\sum_{i<j}(4-a_i-a_j)z_i z_j+
+                \Big(\sum_i a_i-8\Big)z_1z_2z_3 .
+\]
+The cubic coefficients are nonpositive. Charge the change in the block cap first for each isolated deletion. In a nonempty induced outlier subgraph of a block on $v$ vertices and $b$ edges, the additional loss is its weight times $v-1-b$, so the possible refund is bounded by the weight times its cycle rank.
+
+The five singleton charges after summation are $16,-2,-22,-2,16$. The only positive pair charges are $22$ on a same-word outer and adjacent inner pair, $6$ on an inner and matching central pair or a changed-digit outer and central pair, and $2$ on a pair across the two inner layers differing only in the middle digit. These identities use the same roster enumeration. If an inner site is paired with its same-word outer site, each incident $2$-charge is paid by a distinct $013$ or $134$ cubic coefficient $-4$. With $p$ such pairs, the unpaired inner graph has maximum degree two and contributes at most $2(m-p)$. Thus the inner charges together cost at most $20p$. The changed-digit pairs number at most $h=\min(4c,2e,ec)$. At $c=2$ intersect this bound with $e+1$, since two distinct central words have at most one common such neighbor. The two words must differ only in that side's digit and the remaining value is forced.
+
+For reproducibility let $D(a,b,c)$ be the maximum sum of cycle ranks in nine disjoint blocks with the three outlier counts bounded by $a,b,c$. Enumerate the $512$ subsets of one block, recording rank as edges minus vertices plus components. Start at zero and nine times maximize the sum of a recorded rank and the previous entry with its three occupancies subtracted, allowing only nonnegative indices. Independent allocation to the three families can only increase the upper bound. Thus we may take
+\[
+\begin{split}
+ Q_0\le{}&2054+16e+20\min(e,m)-22c+6h+6\min(2c,m)\\
+ &+\max_{0\le i\le e,\ 0\le j\le m}
+       [4D(i,j,c)+2D(j,c,m-j)+4D(c,m-j,e-i)].
+\end{split}
+\]
+Maximizing~\eqref{eq:off-price} over counts of sum at most the indicated number gives
+\[
+\begin{array}{c|rrrrrr}
+\text{outliers}&0&9&12&13&24&25\\ \hline
+\text{upper bound on }12M&5874&6390&6578&6648&7356&7434\\
+\text{upper bound on }M&489&532&548&554&613&619.
+\end{array}
+\]
+The earlier projected test without the face charge had left $1\,633\,662$ nine-outlier label sets at $M=553$. The \frontierdir{c7-nine-outlier-types}{pairing conditions} and \frontierdir{c7-nine-label-deficit}{label census} count survivors of that necessary test. The two cuts exclude all of them.

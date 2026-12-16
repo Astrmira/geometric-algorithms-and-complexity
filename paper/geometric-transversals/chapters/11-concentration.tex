@@ -1,0 +1,189 @@
+\lead{From local covers to directions at every apex}
+Let $n$ distinct sites in three dimensions have rational coordinates of
+$O(\log n)$ bits. Consider a family of ball traces of size $k\asymp\ln n$.
+A law $\pi$ on these traces has an exponential intersection bound if,
+for every fixed member $A$ and $1\le t\le k$,
+\begin{equation}\label{eq:overlap-tail}
+      \Pr_{I\sim\pi}(|I\cap A|\ge t)\le
+                   n^{-1}(\ln n)^C e^{-\lambda t}
+                \qquad(C,\lambda>0).
+\end{equation}
+Such a law exists whenever the family needs at least $cn$ marks.
+In fact give each group $\{I:|I\cap A|\ge t\}$ price $e^{-ct/2}$.
+Independently selecting labels with probability $c/2$ leaves this group
+unfinished with probability at most $k^{O(1)}e^{-ct/2}$, by counting
+traces on $A$. Repair it with $A$. Consequently any cover by groups
+costs at least $n/(\ln n)^{O(1)}$. Fractional covering loses at most a
+further $O(\ln n)$ by independent rounding since the family has
+polynomial size. Normalize the dual weights to obtain~\eqref{eq:overlap-tail}.
+
+\begin{theorem}[Concentration with a freely chosen origin]\label{thm:free-apex}
+For each $\epsilon>0$ there are $M<\infty$ and $\delta>0$ such that,
+outside $\pi$-mass at most $n^{-\delta}$, both assertions hold.
+\begin{enumerate}
+\item In every ball of radius $r>0$, all but $\epsilon k$ of the local
+hits are covered by at most $M$ balls of radius $rn^{-\delta}$.
+\item About every real apex, all but $\epsilon k$ hits are covered by
+at most $M$ cones of half-angle $n^{-\delta}$. A hit at the apex is
+included.
+\end{enumerate}
+The apex may be chosen after the trace. The number of exceptions refers
+to the whole trace in both assertions.
+\end{theorem}
+\ifproofdetails
+\begin{proof}
+We first prove the local assertion. If it fails take $j\to\infty$,
+$M=j^2$, $\delta=1/j$, $n\ge e^{j^2}$ with a failing batch of mass
+$>n^{-1/j}$. Choose one offending patch per trace. Remove balls of the
+proposed small radius containing at least $k/j$ remaining hits until none
+exists. At most $j$ were removed. Set $F=2^{\ceil{(\log_2 n)/j}}$.
+Some dyadic cube of side in $[r,2r)$ retains at least $\epsilon k/64$
+hits. Center and scale it to the unit cube. Every ball of radius $1/(2F)$
+now holds fewer than $k/j$ retained hits. Both $r$ and $1/r$ are at most
+polynomial in $n$ by rational spacing and diameter, so a label identifies
+the cube up to $O(\ln n)$ choices.
+
+Write $g(x)=(R^2-\|x-C_0\|^2)/(1+\|C_0\|_\infty)$ for the query slack.
+Clip its constant term to $[-10,10]$ and record its coefficients at mesh
+$F^{-8}$. This preserves membership and the threshold $g\ge F^{-6}$
+on the cube. There are $n^{1+o(1)}$ records including the cube. Every
+retained hit with $g\ge F^{-6}$ belongs to every query with that record.
+By~\eqref{eq:overlap-tail}, traces having at least $\epsilon k/128$ such
+hits have negligible mass compared with the batch. Keep the remaining
+shallow hits, at least $ck$ per trace for $c=\epsilon/128$.
+
+Choose $p$ among the six signed coordinate vectors of length four
+minimizing $p\cdot C_0$. Then $D=\|p-C_0\|^2-R^2\ge1+\|C_0\|_\infty$
+by expansion at a shallow hit. Invert by $y=(x-p)/\|x-p\|^2$.
+The new ball has center $(C_0-p)/D$ of norm at most four, radius $R/D$
+and squared slack $(1+\|C_0\|_\infty)g(x)/(D\|x-p\|^2)$.
+For three independent uniform kept hits the mutual distances in this
+chart are at least $q=1/(50F)$ except with probability $O(1/j)$.
+Such triples have doubled area $\gtrsim q^3$. Indeed if the altitude to
+the longest side is below $q/2$, its foot is at least $q/2$ from both
+endpoints. Its squared distance from the center falls below the squared
+radius by at least $q^2/4$ by interpolation. The opposite point has
+deficit at most $F^{-6}$, forcing altitude $\gtrsim q^2$.
+
+Project to $X=(y_1-sy_3,y_2-ty_3)$ with $Z=y_3$, choosing $s,t$ on
+the mesh of step $1/F$ in $[0,1)$. The projected doubled area is the
+absolute pairing of the cross product with $(s,t,1)$. On a separated
+triple it is $\le32 F^{-12}$ on only $O(1/F)$ of the mesh, by fixing
+one variable if either of the first two coefficients is significant.
+Otherwise the constant dominates. Averaging gives a choice for which
+every strip of radius $2F^{-12}$ contains an $o(1)$ fraction of kept
+hits, since the cube of this fraction bounds the small-area probability
+from below.
+
+\lead{Ordering the witnesses}
+Fix small $\xi>0$. Mark $K=K(\xi)$ of the kept hits with replacement
+so that the marked fractions for every original trace and every
+projected strip differ from the kept fractions by at most $\xi$.
+This is the constant-error VC approximation theorem. Give the marks
+ordered colors $1,\ldots,K$. Group by cube, pole, projection and
+projected color boxes at mesh $F^{-20}$. A marked label determines
+the group up to $n^{o(1)}$ possibilities. Every nonzero affine form
+on the projection plane has strict constant sign within each box except
+on at most $2\xi K$ colors, since boxes touching its zero line give
+marks in a narrow strip.
+
+Take a planar centerpoint $o$ of the marks of a representative. Every
+open side through $o$ still contains more than $K/10$ marks of each
+group member. For each member consider the vertical intervals in its
+marked convex hull over $o$ after deleting up to $K/20$ marks. They
+intersect pairwise by combining deletions. Use their maximum lower
+endpoint as height. These heights are rational with $O(\log n)$ bits,
+with constant independent of $\xi$. Indeed choose $o$ as a vertex of
+the intersection of the hulls after fewer than $K/3$ deletions, and
+use at most three marks per endpoint. Within a group, if two traces
+overlap in fewer than $ck/40$ labels, both heights survive deleting
+all marks in the other trace. The two exclusive lists are strictly
+separated by subtracting the inverted ball powers. The separator is a
+graph $Z=A(X)$ ordering their heights strictly. Thus a height tie
+class has mass at most $n^{-1}e^{-\lambda ck/40+o(\ln n)}$ even after
+conditioning on the batch.
+
+Subdivide the heights by a binary tree of depth $O(\ln n)$, including
+the group in the root index. For a node of conditional mass $p$ put
+\[
+ u=2\xi+\frac{(\ln(1/p)-\ln n)_++a_n}{\lambda ck},
+\]
+where $a_n=o(\ln n)$ absorbs the logarithm of the conditioned prefactor
+in~\eqref{eq:overlap-tail} and $4\ln\ln n$. For each fixed comparison
+member, except with probability $\le(\ln n)^{-3}$ within the node,
+the intersection has size at most $ck(u-\xi)$ and the marked fractions
+on both sides are at most $u$. Call the comparison good.
+
+Given a uniform color and its label, an independent conditional redraw
+predicts the next side with error $O(u)$. This is immediate if
+$u\ge1/100$. Otherwise take two consecutive slices of node mass fraction
+$\xi$ nearest the cut on each side, keeping ties intact. A tie has
+fraction $o(\xi)$ by the preceding bound. If one side is too small
+charge it. Else choose ordered references $B<C<D<E$ one per slice,
+all pairwise good, possible greedily by the exceptional probability.
+Charge the slices and endpoints not good with all references. For
+surviving opposite endpoints $L,R$ the common point of the chosen
+color satisfies
+\[
+                 A_{LB}(X)>Z>A_{ER}(X)
+\]
+unless it lies in $B$ or $E$. But the consecutive differences in
+$A_{LB},A_{BC},A_{CD},A_{DE},A_{ER}$ are positive on the marks of
+the corresponding middle member outside its two neighbors. Each
+difference remains positive throughout its boxes except for
+$(2u+2\xi)K$ colors. This contradicts the display. The first and last
+exceptions depend on just one endpoint and the fixed references, the
+middle ones only on the references. Each endpoint marginal still has
+independent uniform color, justifying the error estimate.
+
+For the node $V$ at any depth, color $G$ and label $P$, put
+$z=H(V\mid G,P)/\ln n$. Initially $z=o(1)$. The expected positive
+excess of $\ln(1/p)$ over $\ln n$ is at most
+$H(V\mid P)+1\le z\ln n+\ln K+1$, by the information tail for an
+$n$-valued label. Binary entropy of the mean prediction error bounds
+the increment of $z\ln n$. Thus for $y=z+3\xi$ small,
+$y_{\rm next}\le y+C y\ln(e/y)/\ln n$ with $C$ independent of $\xi$.
+The quantity $\ln(e/y)$ shrinks per step by a factor no worse than
+$1-C/\ln n$. Taking $\xi$ sufficiently small keeps the final $z$
+arbitrarily small. The tie bound gives instead
+$z\ge\lambda ck/(40\ln n)-o(1)$, a contradiction.
+
+\lead{Removing the prescribed list of apexes}
+\else
+The \frontierdir{c2-inversion-concentration}{local proof} normalizes the
+patch and inverts at one of six poles. A separated triple of shallow hits
+then has area bounded below by a constant times the cube of its separation.
+Projecting these triples makes the colors of a constant-size marked sample
+stable under affine comparisons. Ordering exclusive marks by a separating
+plane gives a binary prediction of their height from one marked label.
+The resulting entropy bound contradicts~\eqref{eq:overlap-tail}.
+\begin{proof}[Passage to all apexes]
+\fi
+Use the direction test in Theorem~\ref{thm:private-shapes} at
+$m=\floor{\epsilon k/10}$ and $\theta=n^{-b}$ with $b>0$ small.
+In its proof, failing traces split into $O((n/m)(1+\ln n)^2\theta^{-2})$
+groups within which every pair shares at least $c_0m$ labels for an
+absolute $c_0>0$. Indeed their support laws have atoms $O(1/m)$ and
+positive mutual overlap. By~\eqref{eq:overlap-tail} the entire failing
+mass is polynomially small for sufficiently small $b$.
+
+Apply the first assertion with loss $\epsilon k/10$ and exponent $a>0$.
+Take $b<a/3$. About an arbitrary apex let $l,h$ be the $m$th smallest
+and $m$th largest distances. For large $n$, $l>0$. Discard distances
+outside $[l,h]$. The two end bands
+$[l,2^{24}l/\theta]$ and $[h\theta/2^{24},h]$ each lie in a patch
+whose radius is at most $2^{24}/\theta$ times the minimum band radius.
+Each covering ball therefore subtends angle $O(n^{-a}/\theta)$ at
+the apex on that band. Between the bands the direction test applies
+with exactly these two inner endpoints as $r,u$ if they are ordered.
+If they overlap there is nothing between them. Two more cones suffice.
+All losses sum to less than $\epsilon k$, and both tests were simultaneous
+before the apex was chosen. Decrease the final exponent to absorb constants.
+\end{proof}
+\sources{The overlap argument in \noteid{112}, the
+\frontierdir{c2-inversion-concentration}{inverted patch},
+\frontierdir{c2-public-cones}{stable colors} and
+\frontierdir{c2-private-cones}{direction test}.}
+\ifproofdetails
+\input{chapters/11-calibration}
+\fi

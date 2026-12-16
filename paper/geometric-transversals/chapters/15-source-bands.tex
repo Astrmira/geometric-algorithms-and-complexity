@@ -1,0 +1,18 @@
+Draw $a$ with a smooth compactly supported density, $t$ uniformly on a small interval, and $q$ uniformly on the chain. Place the grid in a smaller cube with an interior margin in $t$. Uniformly in $q$, the constant term and negative slope coefficients in the affine function of $a$ defining $D_q$ are close to $y,u$ respectively in $C^1$. If vertical separation dominates horizontal separation the difference has magnitude at least a constant times the distance. Otherwise its coefficient of $a$ has norm at least a constant times that distance, so the density check of Section~\ref{sec:thin-filters} applies. This proves~\eqref{eq:thin-energy}.
+
+The level graph solves
+\[
+ g=a\cdot u+t+c(\|u\|^2+g^2),\quad
+ \nabla g=\frac{a+2cu}{1-2cg},\quad
+ \partial_{11}g=\frac{2c(1+(\partial_1 g)^2)}{1-2cg}.
+\]
+All denominators are at least $1/2$ and enlarged bands have vertical thickness $O(h)$. Use $\Delta$ for parameter differences and write $\rho=\|\Delta a\|+\|\Delta q\|$, $D_*=\rho+|\Delta t|$. By the chain inequality and the formula for $c$,
+\[
+ D_*\lesssim_d\|\Delta a\|+|\Delta c|+|\Delta t|.
+\]
+Indeed terms involving $\Delta q$ besides $\Delta q_d$ have small coefficients. For any fixed small $\zeta>0$ choose patches so
+\[
+ |\Delta(g-t)|+\|\Delta(\nabla g-a)\|
+           +|\Delta(\partial_{11}g-2c)|\le\zeta D_* .
+\]
+Treating $a,t,c$ as independent, the parameter derivatives of each remainder vanish at $u=a=t=c=0$. Use continuity, the mean value theorem and the uniform Lipschitz bound on $c$. For meeting bands, $|\Delta t|\le2\zeta\rho+O(h)$. For $\rho\ge C_d h$ with sufficiently large constant, either $\|\Delta a\|$ or $|\Delta c|$ is at least a fixed fraction of $\rho$. Thus the difference of the graphs has a uniformly separated first or second derivative. The slicing bound of Section~\ref{sec:mass-radii} gives the required intersection volume. For smaller $\rho$ just use the single-band bound. Once the $q$ values are $h$-separated, at most $O_d(1+l/h)$ of them lie within distance $l$ of a fixed one by the chain inequality. The slope has $d-1$ coordinates with bounded density, so~\eqref{eq:thin-cost} holds with $Q=\ell$.

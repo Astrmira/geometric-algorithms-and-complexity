@@ -5,7 +5,7 @@
 
 Write $R=1/\eps$. A range is \emph{heavy} if it contains at least a fraction $1/R$ of a finite sample. A strong net hits every heavy range using only sample points. A weak net may use points anywhere. For a fixed family of ranges, let $F(1/R)$ be the supremum of the minimum strong net size over all finite samples.
 
-\section*{Four problems from the \emph{Handbook}}
+\section*{Six problems from the \emph{Handbook}}
 We follow the numbering in Mustafa and Varadarajan, \emph{Handbook of Discrete and Computational Geometry} (2017), Section~47.6~\cite{MV17}.
 
 \begingroup
@@ -25,6 +25,16 @@ Yes. Even for unit balls containing the origin, $F(1/R)\sim R\ln R$. Here a weak
 
 \asked{Problem 6}{Can one sample force large nets at every threshold?}
 Yes. We construct a sequence of distinct rational points in $\R^4$. For unit balls containing a common point, every prefix of length $N$ requires at least $c\min\{N,R(1+\ln R)\}$ hits for every $R\ge1$, with an absolute constant $c>0$. The net may change with $R$. The same bound holds for the first $N$ terms along any arithmetic progression of indices with positive odd step (Theorem~\ref{thm:four}).
+
+\asked{Problem 8}{Can one drop the logarithmic factor in absolute approximation for balls?}
+No. An $\eta$-approximation must reproduce the frequency of every ball to within $\eta$. For fixed $d\ge2$ the optimal worst-case sample size is
+\[
+  \Theta_d\!\left(\eta^{-2d/(d+1)}(\ln(1/\eta))^{d/(d+1)}\right).
+\]
+The lower bound even allows arbitrary real weights on the selected sites. Restricting the radii to a fixed finite list removes the growing logarithmic factor (Theorem~\ref{thm:ball-approx}).
+
+\asked{Problem 9}{Does the stated shallow count guarantee the proposed relative error bound?}
+No under the definition in Section~47.1. It counts at most $O(m\phi(m,k))$ shallow traces on $m$ labels. Affine planes on $\F_q^3$ require more than $8q^3/9$ labels at $p=1/q$, $\delta=1/(4q)$, even though the proposed estimate for $(d,d_1)=(3,2)$ is $O(q^{11/4})$. Under the direct count $O(m^{d_1}k^{d-d_1})$, the proposed rate holds (Theorem~\ref{thm:relative-nine}). The factor $m$ in the definition changes the answer.
 
 \section*{Cubic envelopes and polytope facets}
 \asked{Wiernik and Sharir (1988)}{Can full cubics have a superlinear lower envelope?}
@@ -64,6 +74,14 @@ In particular, at $r\sim\ln R$ the fraction we can omit tends to $1/e$ in the wo
 \lead{How many rectangle families are needed} A sample now consists of $N$ axis-parallel rectangles. Its cost at depth $r$ is the fewest of those rectangles needed to cover every point lying in at least $r$ of them. Fix $0<\eta<1$. How many samples must we prepare so that at each depth some sample attains at least $\eta$ times the worst-case cost? The answer is $\Theta_\eta(\ln N)$ over all depths. Theorem~\ref{prop:rectangle} gives the sharp order on every interval of depths.
 
 \clearpage
+\section*{What a high cost forces}
+
+\lead{Statistics that fail on many demands}
+Choose a small space of statistics before seeing a query. If a sample nearly attains the critical profile, many heavy traces have indicators nearly orthogonal to the whole space. Even just these traces still require a positive fraction of the labels (Theorem~\ref{thm:critical-inverse}). The same rounding principle applies to edges shared by different sources (Theorem~\ref{thm:gap-inverse}).
+
+\lead{What a prediction reveals}
+At the critical product size over a prime field, a score of bounded rank predicts affine incidence with positive advantage precisely when a positive fraction of the parameter pairs lies in an arithmetically aligned rectangle (Theorem~\ref{thm:modular-inverse}). The rank of the converse construction may change. Predicting some entries and realizing all signs by balls are distinct requirements.
+
 \section*{Navigable graphs}
 
 A graph permits \emph{strict navigation} if, for every source $s$ and target $t\ne s$, some neighbor of $s$ is strictly closer to $t$ than $s$ is. Each ordered pair $(s,t)$ gives a covering constraint. An undirected edge can satisfy constraints at both endpoints.
@@ -74,7 +92,7 @@ For a simple connected cubic planar graph $G$ on $n$ vertices, the reduction con
 \[
  \OPT_{\rm undir}=B_0-\alpha(G),\qquad \LP_{\rm undir}=B_0-n/2,
 \]
-where $\alpha(G)$ is the independence number of $G$. Theorems~\ref{thm:plane-exchanges} and~\ref{thm:disk-direct} give approximation algorithms for the Euclidean and hyperbolic planes, respectively.
+where $\alpha(G)$ is the independence number of $G$. Theorems~\ref{thm:plane-exchanges} and~\ref{thm:disk-direct} give approximation factors $408/263$ and $5/3$ for the Euclidean and hyperbolic planes, respectively.
 
 \lead{The integrality gap in growing dimension} For $N$ Euclidean sites in dimension $d$, the worst ratio of integral to fractional cover cost has the same leading term for a single source, a directed graph and an undirected graph. As $\min\{N,d\}\to\infty$, that term is
 \[
@@ -87,6 +105,6 @@ where $\kappa(d)$ is the kissing number. A single integer configuration witnesse
 \section*{What these answers leave open}
 \lead{How many samples suffice in three dimensions} For balls in $\R^3$, can we prepare a bounded list of $N$-point samples so that, for every $r$, some sample requires at least a fixed positive fraction of $H(N,r)$ hits? Theorem~\ref{thm:cylinder-menu} gives $O(\ln N/\ln\ln N)$ samples with unrestricted precision. Corollary~\ref{cor:precision} rules out a bounded list for sites on $2z=y^2$ with polynomially many bits per coordinate. The question for unrestricted sites remains open.
 
-\lead{The single-source gap in three dimensions} What is the largest possible integrality gap at a single source in $\R^3$? The supremum lies between $33/14$ and $4.88$ (Theorem~\ref{thm:records}). When the integral optimum is three, Theorem~\ref{thm:segment} gives the stronger upper bound $2.76954$.
+\lead{The single-source gap in three dimensions} What is the largest possible integrality gap at a single source in $\R^3$? The supremum lies between $33/14$ and $4.88$ (Theorem~\ref{thm:records}). When the integral optimum is three, Theorem~\ref{thm:segment} gives the stronger upper bound $3(1-\beta)<2.737482979943$.
 
 \lead{Strict navigation without ties} The reduction in Theorem~\ref{thm:2d-undirected-np} uses ties to force edges. Does strong $\mathsf{NP}$-completeness persist when the distances from each site to all other sites are distinct?

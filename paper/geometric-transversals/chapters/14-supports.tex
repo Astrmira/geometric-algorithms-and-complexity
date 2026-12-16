@@ -1,0 +1,63 @@
+\section{From numerical values to exposed sets}\label{sec:pencil-support}
+For each of $q$ distinct integer arguments $x_i$, call the collection of labels $(x_i,y)$ a fiber. A test is a vector polynomial $p$ with $c$ components of degree at most $s\ge1$. A realization assigns a common point to each label in $\R^d$ and an affine functional to each test, nonnegative on all labels and zero precisely at $y=p(x_i)$. We can now compare the dimension costs of preserving incidence, preserving continuity and retaining a margin.
+
+\begin{theorem}[Continuity and finite data]\label{thm:pencil-support}
+For $q\ge2s+1$ the following statements hold.
+\begin{enumerate}
+\item On compact boxes of vertical values, require continuous feature maps on each fiber and include a nonempty open set of coefficient vectors whose evaluations are interior. The minimum dimension is $(c+2)(s+1)-1$. The choice of functionals can be arbitrary.
+\item For arbitrary finite rational sites and tests $3s+2$ dimensions suffice, even on a sphere. This is the sharp worst-case dimension if the unlifted inverse stereographic coordinates must be affine in $y$ on each fiber. With no such restriction, some finite tables require at least $2s+2$ dimensions.
+\item For integer coefficient boxes growing to infinity and all their evaluation labels, if the polytope must have cyclic face lattice the sharp dimension is $2q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\lead{Continuous data}
+Keep $2s+1$ fibers. Each test exposes exactly the convex hull of its contacts. Any subset of at most $s$ contacts can be singled out among them by changing one component by a small nonzero multiple of $\prod_{i\in I}(x-x_i)$, with $I$ its index set. The contacts are distinct and affinely independent. Indeed, in a dependence put the positive and negative parts on opposite sides as convex combinations. The side of smaller support has at most $s$ terms, contradicting the separation just obtained.
+
+Map the open coefficient set times the interior of the $2s$-simplex to the relative boundary of the convex hull of all feature points by
+\[
+          (p,\lambda)\longmapsto
+                         \sum_i\lambda_i F_i(p(x_i)).
+\]
+Here $F_i$ is the continuous map on the $i$th box. Equality of two images forces all the positive-weight contacts to lie on both supports, hence equality of the polynomials by interpolation and then equality of weights. The map is continuous and injective. A boundary chart has dimension at most $d-1$ by radial projection from a relative interior point. Take a small closed ball in the domain mapping into a single chart. Borsuk--Ulam on its boundary excludes $d-1<c(s+1)+2s$. Conversely the rational functions of Theorem~\ref{thm:square-scores} with $Y=y$, $g=0$ realize the supports on a sphere by inverse stereographic projection.
+
+\lead{Finite data}
+Clear all denominators of residuals and same-fiber differences by $L$, and choose an integer $M$ greater than twice every resulting absolute coordinate and at least two. Replace $y$ and $p$ by their respective scalar encodings
+\[
+                 E(y)=L\sum_{j=0}^{c-1}M^j y_j,\qquad E(p(x)).
+\]
+Reduction modulo $M$ followed by division recovers zero residual exactly. The extra differences ensure injectivity within a fiber. The first harmonic pair distinguishes the base arguments. The scalar construction attains $3s+2$ with the required affine dependence before lifting. With a fixed number of channels and polynomial integer ranges this uses logarithmically many bits. Arbitrary rational denominators may cost more. On positive square bases the additional shift of Theorem~\ref{thm:square-scores} gives independent contacts whenever exactly $3s+2$ sites lie on a graph.
+
+For the lower bound without fiber restrictions take integer coefficients in $[-R,R]$, $q$ fixed. There are $O(R^c)$ labels and $\Theta(R^{c(s+1)})$ distinct exposed faces. The upper bound theorem \cite{McM70} gives $O_d(R^{c\floor{d/2}})$ faces, whence $d\ge2s+2$.
+
+\lead{A finite rank test on affine fibers}
+Use one channel, $2s+1$ base values $1,\ldots,2s+1$ and $r=3s+3$ polynomials
+\[
+        \{0\}\cup\{\pm x^j:0\le j\le s\}
+                   \cup\{x^j+x^{j+1}:0\le j<s\}.
+\]
+Use tests $Rp$, including the vertical values $0,R,2R$ and each contact $z=Rp(x_i)$ with $z\pm1$. On an affine fiber $P_i(y)=u_i+yv_i$ before stereographic lifting, multiply the score by $1+\|P_i(y)\|^2$. The quadratic coefficient is a column factor times $\|v_i\|^2$, and is positive by the contact and its neighbors. After positive row and column scalings the score is $(y-z)^2+e_{ip}(y-z)$ with $|e_{ip}|<1$. Evaluate at $y=Rt$, $t=0,1,2$, and divide by $R^2$. The limiting matrix of squared values $(t-p(x_i))^2$ on this rectangular grid has column rank $r$. Differences and sums recover $t^2$, $tx^j$ and all powers $1,x,\ldots,x^{2s}$, using the adjacent sums for odd powers. Thus some integer minor is nonzero. If $\rho=\max|t-p(x_i)|$, the determinant changes by at most $r\,r!(1+\rho^2)^{r-1}\rho/R$ for $R\ge\rho$. In particular $R>2r\,r!(1+\rho^2)^r$ suffices. The rank bound $d+1$ proves the claim. Other channels can be set to zero.
+
+\lead{Cyclic realizations}
+Use the inner half of the coefficient box so that all single-contact perturbations above remain available. Thus the evaluation labels of these graphs are distinct vertices. There are $O(R^c)$ vertices in total. In cyclic dimension below $2q$ a graph face must contain an endpoint or a consecutive pair. In the moment curve realization, otherwise the $q$ isolated zero values have positive neighbors and require at least two roots counted with multiplicity per interval between those neighbors. This argument transfers through the face lattice. The endpoints can account for $O(R^{cs})$ graphs. Each pair can account for $O(R^{c(s-1)})$ since at two distinct arguments the constant and linear coefficients are determined in every channel. This accounts for too few graphs. Conversely map each label to the real and imaginary parts of $z,z^2,\ldots,z^q$ for distinct $z=(1+\mathrm i t)/(1-\mathrm i t)$ with rational $t$. The product $\prod_{a\in S}|z-z_a|^2$ exposes any desired set $S$ of size at most $q$. After multiplication by $(1+t^2)^q$ the augmented functions span the polynomials through degree $2q$ by independence of the frequencies. This is a cyclic realization.
+\end{proof}
+
+\begin{proposition}[A quantitative alternative to continuity]\label{prop:margin-volume}
+Use $q=2s+1$ in the integer boxes above, with fixed $c,s,x_i$. Fit the features in the unit ball by similarity and choose unit normals. For each inner polynomial let $v_p$ be the $2s$-volume of its contact simplex and $m_p$ its minimum off-contact score. Then
+\[
+                    \sum_p v_p m_p^{d-1-2s}\le C_{d,s}.
+\]
+In particular if a positive fraction have $v_p\gtrsim R^{-\alpha}$ and $m_p\gtrsim R^{-\beta}$, then $c(s+1)\le\alpha+\beta(d-1-2s)$.
+\end{proposition}
+\begin{proof}
+The inner box permits all the perturbations used for independence. Keep the core of each simplex with barycentric coordinates at least $\eta=1/(2q)$. It has volume $2^{-2s}v_p$. The cores of two graphs are at distance at least $\eta\max(m_p,m_{p'})$ by applying both functionals. Take a maximal $\delta_p$-separated set in each core with $\delta_p=\eta m_p/4$. It has at least $c_s v_p/\delta_p^{2s}$ points by covering. Group these sets by a dominant coordinate and sign of the outward normal. Within a group deleting that coordinate shrinks distances by at most a factor $\sqrt d$. Indeed apply the supporting inequality at the point of smaller signed height to bound the height difference by $\sqrt{d-1}$ times the projected distance. Projected balls of radii $\delta_p/(3\sqrt d)$ are disjoint within the group and contained in a fixed ball. Sum their volumes over the $2d$ groups.
+\end{proof}
+
+\ifproofdetails
+\lead{Stability of the continuous threshold}
+Suppose finite meshes in the boxes and in the coefficient region become dense, feature images are uniformly bounded with a common modulus of continuity, and scores have unit normals. Allow negative errors tending uniformly to zero and approximate contacts with both displacement and score error tending to zero. Suppose at each fixed positive vertical distance from the true contact the scores are bounded below by a positive constant depending only on that distance. On each fiber use diagonal extraction on nearest approximants to a countable dense set. The modulus gives continuous limits and convergence along every convergent sequence of mesh sites on this subsequence. For each polynomial separately choose approximating tests. The intercepts are bounded by the contact condition, so another subsequence gives a limiting supporting score with exactly the required zeros. The continuous lower bound follows. In the finite radix encoding normalized by its largest place value, a fixed change in the first coordinate costs only $O(M^{1-c})$ on bounded boxes. Below the continuous threshold this encoding loses the separation guarantee.
+
+\lead{Stability of the finite determinant}
+The affine-fiber proof also works for separately normalized twice differentiable scores satisfying $|f''-2|\le a$ along the tested interval. Taylor expansion at the two neighbors gives $|f'(z)|\le1+a/2$. Replace $\rho/R$ in the determinant comparison by $(1+a/2)\rho/R+a\rho^2/2$ whenever this error is below one and the resulting determinant bound is below one.
+\fi
+\sources{The \frontierdir{c6-shared-support-scalarization}{continuous support theorem}, \frontierdir{c6-finite-affine-fiber}{finite determinant}, \frontierdir{c6-finite-robust-packing-cyclic}{packing inequality} and \frontierdir{c6-finite-support-uniform-regularity}{limiting argument}.}

@@ -1,0 +1,44 @@
+\section{What a single projection can preserve}\label{sec:conic-projection}
+The five-dimensional block suggests projecting all its distinguished hyperplanes at once. The following result quantifies the obstruction even when the projection is projective and the planar labels are free.
+
+\begin{theorem}[Projection and the inverse equality cases]\label{thm:projective-conic}
+Lift $n$ planar labels with $x>0$ by $Y=y+t\sqrt x$, $t>0$, and the five coordinates above. Apply one rank-five homogeneous map, with the images defined and distinct in an affine chart. Select any original nonvertical lines containing at least $k\ge5$ labels each whose lifted images still lie on hyperplanes. Let $T$ hit these line sets minimally and put $j=\min\{u\ge k+1:u\ \text{odd}\}$. For the conic below,
+\[
+ \frac{|T|}n\le
+ \begin{cases}
+ (j+1)/(2\ceil{kj/2}) &\text{without a real line factor},\\
+ k/(k^2-k+1)          &\text{with a real line factor}.
+ \end{cases}
+\]
+Both constants are attained by actual facets in dimension four. The selected sets admit a two-coloring with no monochromatic member. Equality in the second case forces one labelled pencil base and the complete $k$ by $(k-1)$ incidence grid besides that base. In the first case, for fixed $k$, a ratio within $\delta$ of the bound forces all but $O_k(\delta n)$ labels into the size-$j$ components described below, each with exactly $\ceil{kj/2}$ incident labels.
+\end{theorem}
+\begin{proof}
+At five distinct points of $y=ax+b$ the homogeneous columns $1,x,x^2,Y,xY,Y^2$ have rank five, since the first five span the powers of $\sqrt{x}$ through four. The unique containing hyperplane is $(Y-ax-b)^2-t^2x=0$ in lifted coordinates. It must contain the projection kernel $\kappa=(\kappa_0,\ldots,\kappa_5)$. In dual line coordinates $c=(-b,-a,1)$ this means
+\[
+ \kappa_0c_0^2+\kappa_2c_1^2+(\kappa_5-t^2\kappa_1)c_2^2+
+ 2\kappa_1c_0c_1+2\kappa_3c_0c_2+2\kappa_4c_1c_2=0 .
+\]
+The coefficient map is invertible. Either each label lies on at most two retained lines, by restricting to its pencil, or the conic is a union of at most two pencils.
+
+\lead{No real line factor}
+In the simple graph of the $m$ lines, shared labels are edges and private labels cover one vertex. Then $|T|=m-\nu$ for maximum matching size $\nu$. A matching gives the upper bound, and a minimal cover has shared edges in disjoint stars, giving the reverse. By Tutte--Berge choose $S$ with $m-2\nu=o(G-S)-|S|$, where $o$ counts odd components. Thus $2|T|=\sum_C(r_C+[r_C\text{ odd}])$ over components of $G-S$. A component of $r$ lines has at least
+\[
+                         n_C\ge\max(\ceil{kr/2},kr-\tbinom r2)
+\]
+incident labels. Such label sets are disjoint even counting edges to $S$. The ratio of its contribution to $n_C$ is at most $1/k$ for even $r$ and for odd $r\le k$, the latter by $(r-1)(k-r)\ge0$. At odd $r\ge j$ the bound $(r+1)/(2\ceil{kr/2})$ decreases strictly. All nonoptimal types therefore lose a positive constant depending only on $k$, including $r=j$ with one or more surplus labels. Summing the losses, including unused labels, gives the claimed inverse bound. For even $k$ each optimal component is a complete graph with no incident edge to $S$.
+
+\lead{Pencils}
+With no labelled base the shared graph is bipartite. A fractional cover of weight $1/k$ per label rounds integrally, since signing one side of its incidence matrix gives a directed incidence matrix with one row removed. A single pencil gives at most $1/k$ too. With two labelled bases, two labels suffice and if both are needed then $n\ge2k-1$.
+
+With just one labelled base $A$, assign any common line to its pencil. The $m$ lines of the other pencil are disjoint on labels. Thus $n\ge km+1$, $|T|\le m+1$. This suffices for $m\ge k-1$. For $1\le m\le k-2$, if $m$ labels do not suffice then no matching covers all the first lines. By Hall, some $u$ first lines have $w<u$ neighbors. Their private labels outside $A$ give
+\[
+              n\ge km+1+u(k-1-w)\ge km+k
+\]
+because $(w+1)(k-1-w)\ge k-1$. The case $m=0$ is immediate. Equality at the claimed larger ratio requires $m=k-1$, $n=km+1$. Every first line must then use exactly one label on each second line. Fewer than $k$ first lines admit a matching, and more cannot fit. This proves the asserted inverse.
+
+After dropping at most two labelled bases every line still has at least three labels and each label occurs at most twice. Give private labels a dummy endpoint. Add a hub adjacent to each odd vertex of a component and alternate colors on an Euler tour starting at the hub. If no hub was needed start at a constrained vertex of degree at least four. Every constrained vertex retains both colors after deleting the added edges. Restore the bases arbitrarily.
+
+\lead{Sharp examples}
+For the first case take the tangents $y=ax-a^2$, $1\le a\le j$. Keep all pair intersections, omitting a matching of $(j-1)/2$ pairs when $k$ is odd. The projection is $(x,x^2+2Y,xY,Y^2)$ and its center conic is $b+a^2=0$. Each line has at least $k$ labels, and $\ceil{kj/2}$ labels each cover two lines. For the second take $A=(1,0)$, $y=a(x-1)$ for $1\le a\le k$ and $y=b$ for $1\le b\le k-1$. Use $A$ and the grid intersections and project to $(x^2-2x,Y,xY,Y^2-t^2x)$. The conic is $a(a+b)=0$ and exactly $k$ labels are needed. In both examples the support pulled back to the original labels has value $r^2+2tr\sqrt x$ for $r=y-ax-b$. This is positive off its line for sufficiently small $t$. The five-dimensional hyperplane contains the kernel, so its image has affine dimension three. An outside point gives dimension four and each label is singled out by two faces. Only the selected facets enter the bound.
+\end{proof}
+\sources{The \frontierdir{c6-projective-conic-facet-obstruction}{projective conic} and \frontierdir{c6-projective-reducible-sharp}{reducible equality example}. The stability and necessity statements follow from the strict losses in these counts.}

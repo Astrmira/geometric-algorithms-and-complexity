@@ -1,0 +1,82 @@
+\section{How stable can the winners be?}\label{sec:stable-env}
+The number of switches alone need not measure the number that can
+be observed at fixed precision. A useful scale at $x$ is the width
+$W(x)=\max_i f_i(x)-\min_i f_i(x)$ of the values themselves.
+Write $\delta_k$ for the gap between ranks $k,k+1$ in descending
+order divided by $W$, at positions where that gap is positive.
+
+\begin{theorem}\label{thm:stable-env}
+For $n$ polynomials of degree at most $D$ on a common interval, let
+$x_1<\cdots<x_m$ have positive $k$th gaps and let $b_i$ count the
+replacements in the unordered top $k$ from $x_i$ to $x_{i+1}$. Then
+\[
+ \sum_i\sqrt{b_i(\delta_k(x_i)+\delta_k(x_{i+1}))}
+           \ \le\ C_D\sqrt{\min(k,n-k)} .
+\]
+There is a partition into $O_D(1/\sqrt\epsilon)$ intervals on each
+of which a fixed pair of labels approximates the two envelopes to
+additive error $\epsilon W(x)$, for $0<\epsilon<1$.
+The worst minimum number of distinct labels needed is
+$\Theta_D(\min(n,1/\sqrt\epsilon))$ for $D\ge1$.
+\end{theorem}
+\begin{proof}
+Among the differences $f_i-f_1$ choose a basis $g_1,\ldots,g_h$
+of maximum absolute determinant in fixed coordinates of their span.
+The case $h=0$ is immediate. Every difference has coefficients
+$a_{ij}$ of absolute value at most one by column replacement.
+Cut at the roots of nonzero $g_j,g_j\pm g_\ell$. On each open piece
+$M=\max_j|g_j|$ is a fixed signed polynomial and $M\le W\le2hM$.
+Split again at the isolated zeros of the derivatives of $u_j=g_j/M$.
+Choose signs $\sigma_j$ making $\sigma_j u_j$ nondecreasing. Unless
+the order is constant, $t=\sum\sigma_j u_j$ is a strictly increasing
+parameter of span at most $2h$ with $\sum|du_j/dt|=1$.
+
+Each $v_j=du_j/dt$ is rational in $x$ of bounded degree. A final
+$O_D(1)$ subdivision makes every $v_j$ monotone. Choose signs
+$\eta_j$ making $\eta_jv_j$ nondecreasing, and take a common
+primitive $B$ of $\sum\eta_jv_j$ in $t$. Then
+$F_i=(f_i-f_1)/M+B$ is convex with $|F_i'|\le2$. Indeed an increase
+of $B'$ equals the sum of the absolute changes of the $v_j$.
+All isolated cut points can be treated separately.
+
+For two ordered positions $t,t'$ in one piece let $I,J$ be their
+winning $k$-sets and $F_I=\sum_{i\in I}F_i$. Convexity gives
+\[
+ |I\setminus J|(\delta_k(t)+\delta_k(t'))
+ \le F_I(t)-F_J(t)+F_J(t')-F_I(t')
+ \le(t'-t)(F_J'(t')-F_I'(t)).
+\]
+Here $W/M\ge1$. The support slopes of $\max_I F_I$ are ordered.
+Even for a subcollection of disjoint open intervals the slope
+increments sum to at most $4k$ and the lengths to at most $2h$.
+Cauchy--Schwarz gives the claim on each piece. Use the negatives
+and complementary sets if $n-k<k$. Only $O_D(1)$ pairs cross pieces.
+
+For the maximum, cut at a mesh of spacing $\sqrt\epsilon$ both in
+$t$ and in the right derivative of the convex envelope $\max_i F_i$,
+using a jump across several levels only once. In each open cell a
+winner's tangent at one interior point underestimates that envelope
+by at most the product of the length and slope oscillation, at most
+$\epsilon$. The winning function stays above that tangent. Undo
+normalization, use continuity at ordinary cuts and treat isolated
+points separately. Repeat for the negatives and take the common
+refinement.
+
+Finally $f_j(x)=2jx-j^2$ for $1\le j\le m$ wins at $x=j$ by one,
+with width at most $(m-1)^2$. Take $m$ of order
+$\min(n,1/\sqrt\epsilon)$ with a small constant, filling spare
+labels by the mean of the two end functions, whose deficit there
+is at least $(m-1)^2/4$. A nonempty subset suffices for the constant
+lower bound. This also rules out any smaller exponent than $1/2$
+on the gaps in the first inequality by taking $n=m\to\infty$.
+\end{proof}
+
+\paragraph{Inverse implication.}
+In an envelope word of length $m\ge2$, choose near-maximal
+relative gaps in each winning interval, merging repetitions across
+isolated ties. At least half the intervals have relative gap
+$O_D(m^{-2})$ throughout, by the first inequality with $k=1$.
+For partial domains one can cut at their endpoints first. Error
+relative to the smallest value can be much more demanding than
+error relative to the width.
+\sources{Note 248. Section~\ref{sec:rank-nav} applies the inequality to searches with history-dependent states.}

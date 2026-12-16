@@ -38,7 +38,7 @@ Adding an arbitrary new site cannot create an exact triple entirely inside an ol
 
 For the order-type assertion subtract the two scores of disjoint traces. A strict affine separator results. In particular a segment $ij$ of one trace cannot pierce the other triangle $abc$. Piercing is detected just by opposite signs of $[abci],[abcj]$ and equal signs of $[ijab],[ijbc],[ijca]$, since the latter three are proportional to barycentric coordinates of the intersection. This test is invariant under global reversal.
 
-Number triples lexicographically from 1 through 560. Number five-sets separately from 561 through 4928, and take the $141$ indices in array \file{U} of the \recent{c5-seven-hole-sharp-panel/check.py}{panel certificate}. There are $17886$ distinct conflicting pairs, giving $12875$ negative binary clauses after restriction to triples appearing on the panel. For each panel member $i=0,\dots,140$ require one of its ten triples or a miss bit $a_i$. Introduce bits $b_{i,j}$ for $0\le j<6$ to record at least $j+1$ misses through $i$. Require
+Number triples lexicographically from 1 through 560. Number five-sets separately from 561 through 4928, and take the $141$ indices in array \file{U} of the \recentfile{c5-seven-hole-sharp-panel/check.py}{panel certificate}. There are $17886$ distinct conflicting pairs, giving $12875$ negative binary clauses after restriction to triples appearing on the panel. For each panel member $i=0,\dots,140$ require one of its ten triples or a miss bit $a_i$. Introduce bits $b_{i,j}$ for $0\le j<6$ to record at least $j+1$ misses through $i$. Require
 \[
  a_i\Rightarrow b_{i,0},\qquad
  b_{i-1,j}\Rightarrow b_{i,j},\qquad

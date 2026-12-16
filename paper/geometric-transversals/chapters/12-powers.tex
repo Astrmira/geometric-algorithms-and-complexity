@@ -13,6 +13,147 @@ For planar sites $(X_j,Y_j)$ and a strip $|Y-\mu X-\nu|<W$ consider its exterior
 \]
 One can ask for numerical agreement of the power matrices, a stronger requirement than matching signs. Exterior ball powers on common sites in $\R^3$ have rank at most five, even with independent row and column rescalings, by expansion in $(1,p,\|p\|^2)$.
 \fi
+
+\ifproofdetails
+\lead{A restricted dictionary of exact lines}
+The four orders above do not have to occur in a given dictionary.
+For the lines $j=bi+c$ on $[0,k)\times[0,M)$ with integer parameters
+$0\le b< A=\floor{M/(4k)}$, $0\le c<\floor{M/2}$, there are two more
+specific tests. First let $k,M/k\to\infty$ and retain any subset of
+grid sites. In each vertical fiber allow a bounded number of rational
+maps of bounded degree into three-space, assigning the sites to these
+maps arbitrarily. Exact ball realization of a positive fraction of all
+lines, each with $\Omega(k)$ retained hits, is impossible. In the
+\frontierdir{c1-fibre-jets}{fiber proof} discard hits without same-map
+neighbors on both sides at normalized distance at most $M^{-1/2}$.
+Each column loses $O(\sqrt M)$ sites, each on at most $A$ lines.
+Averaging leaves $211$ fixed separated columns sharing a positive
+density of lines. The jet comparison extracts six independent directions
+from three fibers, exceeding the five ball features.
+
+A different conclusion permits false hits. When $\ln M=\Theta(k)$
+assume a bounded list of bounded-degree rational maps in the two
+normalized coordinates together. A ball having $\Omega(k)$ hits on
+one listed line and at most $kM^{o(1)}$ hits altogether can be covered,
+simultaneously for all such balls, with $o(kM)$ labels. The
+\frontierdir{c1-power-entropy}{five-feature argument} bounds the
+remaining line patterns after exceptions by $M^{1+o(1)}$. For $B$
+patterns of size at least $ak$, sampling at rate
+$[\ln(1+B/M)+\ln k]/(ak)=o(1)$ leaves at most $M/k$ expected repairs.
+Both restrictions concern the placement of the sites.
+\fi
+
+\lead{Which information obstructs a transfer?}
+The preceding rank bound concerns a numerical matrix. A stronger test uses
+only signs, while a different test keeps the rank fixed and uses curvature.
+
+\begin{proposition}\label{prop:four-orders}
+Four directions of planar strips on six sites can require dimension four
+for a realization by balls, even with free radii and movable sites.
+\end{proposition}
+\begin{proof}
+Number $(0,0),(0,1),(1,0),(1,1),(1,2),(2,1)$ from zero.
+The increasing orders of $x+sy$ at $s=-3,-3/2,-3/4,1/2$ are
+\[
+                 413502,\quad 413052,\quad 140325,\quad 012345 .
+\]
+Their intervals include at least one side of every bipartition.
+One can check this by taking the empty set, all singletons and adjacent
+pairs or their complements, then the first three windows of length three
+in each order, identifying complements. Three orders could cover at most
+nine of the ten balanced splits. A ball realization can be made strict by
+shrinking radii. Its signed powers on six sites in dimension three have a
+row dependence. Choose the split by the signs of this dependence, resolving
+zeros arbitrarily. A column realizing either side has nonzero pairing with
+the dependence, a contradiction.
+
+To see sufficiency for any finite strict strip table, rotate to avoid
+vertical axes and write the tests as $|Y-\mu X-\nu|<W$.
+Use sites $(Y,\delta X,\delta X^2,\delta XY)$, centers
+$c=(\nu,-\mu\nu/\delta,-\mu^2/(2\delta),\mu/\delta)$ and squared radii
+$\|c\|^2-\nu^2+W^2$. The added term in the exterior power is
+$\delta^2(X^2+X^4+X^2Y^2)$, negligible for small $\delta>0$.
+\end{proof}
+
+\ifproofdetails
+\lead{A rank-five test with no spherical lift}
+Even two aspect ratios of equal-area ellipses can obstruct agreement of
+powers at rank five. Here the ellipses index the \emph{sites} of the
+proposed ball representation. Take the rows
+\[
+    V=(1,u,q,\lambda,w),\qquad w=u^2+q^2/\lambda-a^2 ,
+    \qquad (\lambda,a^2)\in\{(1,1),(4,2)\},
+\]
+using $u,q=-2,\ldots,2$. Pair them with $(x^2,-2x,-2y,y^2,1)$ at the
+origin and the four signed unit coordinate vectors. These are the
+scores $(x-u)^2+\lambda(y-q/\lambda)^2-a^2$ and both factors span
+dimension five.
+
+A quadratic form vanishing on these rows is a multiple of
+$(V_3-V_0)(V_3-4V_0)$, numbering from zero. Indeed substitution gives
+degree at most four in each of $u,q$, so vanishing on the grid gives
+identical vanishing on both sheets. On $V_3=\lambda V_0$ the form must
+therefore be a multiple of
+$V_0V_4-V_1^2-V_2^2/\lambda+a^2V_0^2$ by division in $w$.
+On $V_0=V_3=0$ the two restrictions agree, forcing both multiples to
+vanish. This proves the assertion by divisibility. An exact ball
+factorization, even after nonzero row and column scalings, would instead
+give the pullback of the nonsingular form
+$Q(Y)=Y_0Y_4-Y_1^2-Y_2^2-Y_3^2$ under an invertible change of basis.
+
+For a change $T$ normalized by $\|T\|=1$ the same test gives
+$\max_V|Q(TV)|\ge 8/(655\kappa(T)^2)$, where $\kappa$ denotes the spectral
+condition number. Subtract a multiple of the vanishing form to cancel the
+$V_3^2$ coefficient. On the fourteen remaining monomials $V_iV_j$,
+$i\le j$, the inverse evaluation matrix has maximum absolute row sum
+$131/16$ using rows
+\[
+                    0,5,2,25,4,10,6,30,8,26,27,11,35,13
+\]
+in the displayed sheet order, with $(u,q)$ lexicographic, starting at zero.
+Thus the distance of $T^TQT$ to rank two is at most $5(131/16)$ times
+the maximum residual. Its least singular value is at least $1/(2\kappa(T)^2)$.
+Since $\|V\|<10$, uniform distance to the cone $Q=0$ is at least
+$8/(13755\kappa(T)^2)$. This calculation alone places no restriction
+on a transfer preserving just signs.
+
+\lead{Three lines with freely chosen heights}
+A geometric restriction persists even if we abandon all prescribed powers.
+Take horizontal lines with planar directions parallel to
+$(1,0),(1,1),(0,1)$, with arbitrary offsets. Nine balls have projected
+centers $X\in\{-L,0,L\}^2$, $L>0$, and independently chosen radii and
+heights. If every ball cuts every line in a positive chord, the largest
+squared half-length has infimum $2L^2/3$ over all choices, never attained.
+
+Write $e_i,h_i,b_i$ for a unit direction, height and nearest planar point
+to zero of line $i$. The squared half-length is
+$P_i=R^2-(z-h_i)^2-\|X-b_i\|^2+(e_i\cdot X)^2$.
+Choose $\alpha$ of unit $\ell_1$ norm orthogonal to both the constants
+and the heights. Then $F=\sum\alpha_iP_i$ is a fixed quadratic plus an
+affine function. With $a=(\alpha_1-\alpha_3)/2$, $b=\alpha_2/2$, its
+quadratic part is $a(X_1^2-X_2^2)+2bX_1X_2$. If $0<P_i\le w^2$ then
+$|F|<w^2/2$. Averaging opposite points and comparing axes and corners gives
+\[
+  w^2>2L^2\max(|a|,2|b|),\qquad
+  1=2|b|+2\max(|a|,|b|)\le3\max(|a|,2|b|).
+\]
+Conversely take $b_i=0$, $h=\delta(0,3,2)$ and
+$\alpha=(1/6,1/3,-1/2)$. Then
+$F=(X_1^2-X_2^2+X_1X_2)/3-\delta^2$. For any $w^2>2L^2/3$ and small
+$\delta>0$, prescribe $P_i=w^2/2+\operatorname{sgn}(\alpha_i)F$ in
+$(0,w^2)$. The two parameters $R^2-z^2,z$ span precisely the affine
+plane $\alpha\cdot P=F$, and positivity guarantees a real radius.
+\else
+At rank five the site factor must also lie on a nonsingular quadric.
+Two equal-area families of ellipses already fail this numerical test.
+A separate obstruction for three horizontal lines of directions
+$(1,0),(1,1),(0,1)$ and centers projecting onto $\{-L,0,L\}^2$ gives
+a sharp infimum $2L^2/3$ for the largest squared half-chord when all
+chords are positive. Both restrictions depend on the chosen model.
+\fi
+\sources{The \frontierdir{c1-strip-sign-rank}{four orders},
+\frontierdir{c2-two-ellipse-score-barrier}{rank-five test} and
+\frontierdir{c2-three-rail-width}{chord calculation}.}
 \begin{theorem}\label{thm:strip-powers}
 Use the six sites in the order
 \[

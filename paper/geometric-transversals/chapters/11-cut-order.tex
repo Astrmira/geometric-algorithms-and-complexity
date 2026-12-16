@@ -1,0 +1,67 @@
+\lead{The two cuts}
+For one sampled clipped label $i$ keep a witness per occupied $\delta$-square, grouped by $d_0$-squares. The group count is already paid. In a group keep a maximal $\delta$-separated subset and form the successive separated sets as in the first win count. The resulting rooted tree has bounded branching. Suppress unary chains. It suffices to count parents with at least three original descendants for which the group diameter is more than a large constant times the current scale. Indeed parents with just two leaves use disjoint pairs, at most half the leaf count, and above the diameter cutoff only constantly many leaves of the truncated tree remain. Equivalently collapse each two-leaf subtree before counting the branching nodes.
+
+For a counted parent take three local witnesses including representatives of two different children. Its scale is comparable to the diameter of this triple. Take a fourth witness $o$ at distance $S$ from the triple at least a sufficiently large multiple of that diameter. These four witnesses are from distinct members. At each local witness discard partners present at any of the other three witnesses. At most $3\kappa m$ are lost. A narrow fixed angular sector retains $\Omega_{c,\xi}(m)$ choices of partner gradient difference there. Choose a frame from a fixed finite list in which all three local chords have second projection comparable in absolute value to length and all three sectors have first projection bounded away from zero on unit vectors. This follows by excluding small arcs around six perpendicular directions. Order the local witnesses as $y,x,z$ in coordinate two, reversing the axis if necessary to put the shorter chord first. For dyadic $T$ based at $\delta$,
+\[
+ \delta\le\|x-y\|\le\|z-x\|\in[T,2T),\quad
+ x_2-y_2\ge c_3\delta,\quad z_2-x_2\ge c_3T.
+\]
+Orient the first axis so the candidate partners $j$ at $x$ satisfy
+$\partial_1(G_j-G_i)(x,0)\ge c_3 b_{ij}$.
+
+Keep the sampled labels red independently with probability $1/2$, asking for $i$ and no other sampled hit of the four original traces. Independently keep original labels blue with probability $1/m$, asking for exactly one of the chosen candidates at $x$ and no other hit of the four traces. Both events together have probability bounded below. At $y,z,o$ the label $i$ then beats every other red and every blue by $g$. At $x$ both $i,j$ beat every other red by $g$. Bin the actual gap $v\le b_{ij}<2v$ dyadically. We use
+\[
+ v\gtrsim u/M,\quad G_j(x,0)\ge G_i(x,0)-h_*,
+ \quad h_*\lesssim v\delta,\quad f/v\lesssim M\sqrt{W/J}=o(1),
+ \quad f d_0^2\lesssim c_0^2 g.                              \tag{17}\label{eq:cross-cut-gaps}
+\]
+The last estimate follows from $f/g=2(W-1)$. All of these widths are chosen after building the trees.
+
+Take a cut of second coordinate $a$ in the middle half of $[x_2,z_2]$, on the grid of step $c_3T/16$. Fix the frame, $u,v,T$ and cut. Use constantly many colors to separate medians of charges of the same red label by $C_2T$ in each color, for a large fixed $C_2$. This is possible by parent separation at comparable scales, as a disk of radius $O(T)$ meets only constantly many initial squares. Work in one color.
+
+Using only $y,z,o$, prescribe shrinkage $t_0=C_3D^2T^2$ on the cut and both cuts offset by $c_3T/16$, at horizontal positions within $O(T)$ of $x$. Also, for $0<b\le8T$ prescribe $t_1=C_3D^2bT$ at any second coordinate $a'$ with
+$b/2\le a'-y_2\le3b$ and $z_2-a'\ge c_3T/8$, within $O(b)$ of $y$. To check both assertions use $b=T$ in the first calculation with constants adjusted. Interpolate $y,z$ first. The $z$ weight is comparable to $b/T$ and the $y$ weight bounded below. The variance is at most $C D^2 bT$. Choose $C_3>C$. Increase the weight $s$ at $o$ from zero to $C_4 bT/S^2$, changing the original weights by $O(sS/T)$ to preserve the coordinate. With $C_4$ sufficiently large and then $S/T$ sufficiently large the weights stay positive and the $y,o$ variance term exceeds the target. Continuity gives the assertion. At the resulting positions $i$ wins against all other red and all blue by $\gtrsim g$.
+
+\lead{Order on the first cut}
+Denote the winning positions there by $(q_i,a)$, indexed for now by charges, and order them by $q_i$. Then $\lambda_i=\partial_1G_i((q_i,a),t_0)$ are strictly increasing by opposite wins and strong convexity. Repeated labels have separated positions. Bin $\lambda$ at width $\epsilon_0 v$ for a small fixed $\epsilon_0$. For $i$ before $k$ in one bin the blue partner $j$ of $i$ satisfies, at the first position,
+\[
+         G_j\ge G_i-CvT,\qquad \partial_1G_j\ge\lambda_i+c_3 v/2 .
+\]
+This uses~\eqref{eq:cross-cut-gaps} and the derivative variation estimate. At the second position $G_k>G_j$. Compare the lower tangents of $G_j$ at the first position and of $G_k$ at the second. It follows that
+$(\lambda_i+c_3 v/2-\lambda_k)(q_k-q_i)\le CvT$.
+Hence the bin has diameter $O(T)$ in position and red labels there are distinct by taking $C_2$ large.
+
+Throughout the $O(T)$ neighborhood containing all positions of the bin, for $0\le t\le8t_0$ we claim
+\[
+ 0<\partial_1(G_k-G_i)\lesssim\lambda_k-\lambda_i,\qquad
+ \|\nabla(G_k-G_i)\|\lesssim\epsilon_0 v .                     \tag{18}\label{eq:order-cuts}
+\]
+Indeed write $h=\nabla(G_k-G_i)$ at the first position. Compare the two offset wins of $i$ to the main win of $k$ by Taylor expansion there. Taking the offset whose sign favors $h_2$ yields
+\[
+   c_3T|h_2|/16\le C|h_1|T+C(\|h\|+f)T^2-c' g.
+\]
+Absorb $fT^2$ by~\eqref{eq:cross-cut-gaps} and the $\|h\|T^2$ term by the patch size, giving $\|h\|\lesssim|h_1|$. The mean first derivative between the main positions is $\gtrsim g/T$ by opposite wins. The variation from $h_1$ is $O(|h_1|T+fT)$, at most half this mean after absorbing the first term into the left side and choosing $c_0$ small. Finally $h_1\le\lambda_k-\lambda_i$ by convexity of $G_k$. This proves~\eqref{eq:order-cuts}.
+
+\lead{Using the order on a shorter cut}
+For fixed $i$ consider later charges $k$ in its bin with
+$b\le(x_i)_2-(y_k)_2<2b$, where $0<b\le8T$. Here $x_i,y_k$ name the corresponding witnesses. Move $x_i$ radially on $i$ to shrinkage $t_1$ above, obtaining $X$. The displacement is $O(D bT)$, less than both $b/4$ and $c_3T/8$ with small patch. On the cut with second coordinate $X_2$ use the second interpolation for each $k$, obtaining $(s_k,X_2)$. At $X,t_1$ equation~\eqref{eq:radial-anchor} gives
+\[
+       G_i-G_k\ge g-CfbT\ge g/2,\qquad
+       G_j-G_k\ge g-C(Pv^2+f)bT\ge-CPv^2 bT .
+\]
+In the second estimate compare both changes relative to $i$. The gradient gap to $j$ stays $O(v)$. Retaining the positive $g$ is essential when $v<\ell$.
+
+By~\eqref{eq:order-cuts} we have $s_k>X_1$. Also $\partial_1(G_j-G_k)\ge c_3v/2$ by the sector condition, the variation estimate and~\eqref{eq:order-cuts}, taking $\epsilon_0$ small. As $k$ beats $j$ at $s_k$, all $s_k$ lie in an interval of length $O(Pv bT)$. Two such charges $k$ before $l$ have $s_k<s_l$ and $(s_l-s_k)(\lambda_l-\lambda_k)\gtrsim g$ by opposite wins and~\eqref{eq:order-cuts}. Cauchy--Schwarz on consecutive differences bounds their number by
+\[
+                   1+C\sqrt{Pv bT\,\Delta\lambda/g}
+\]
+with $\Delta\lambda$ their derivative span on the \emph{first} cut.
+
+Give charge $i$ the interval $[(y_i)_2+\rho,(x_i)_2-\rho]$, $\rho=c_3\delta/4$. Bisect $[a-8T,a]$ recursively. At a node of length $h$ and derivative span $\Lambda$ take the first charge in derivative order whose right endpoint reaches the midpoint. Send the preceding prefix left, or the entire list if there is no such charge. Pay for this charge and all later ones whose left endpoint is at most the midpoint. Send the rest right. Each later charge paid here has second-coordinate difference in $[2\rho,h+2\rho]$, also at most $8T$ by the original chord bounds. Dyadic grouping in $b$ gives node cost
+\[
+            O(1+\ln(h/\rho)+\sqrt{P v h T\Lambda/g}).
+\]
+Nodes shorter than $2\rho$ are empty. Child derivative spans are disjoint, so at each depth $\sum\Lambda\le\epsilon_0 v$ and $\sum h\le8T$. Cauchy--Schwarz bounds the radicals by $O(v T\sqrt J)$ per depth. The other terms sum to $O(T/\delta)$ over the tree by summing $2^j$ times the remaining height. Thus one bin costs $O(T/\delta+L vT\sqrt J)$.
+
+There are $O(1/v)$ derivative bins and $O(1/T)$ cuts. Taking expectations and summing over $O(L)$ choices each for $v,T$ costs $O((M+L)L^2\sqrt J)$ per original width. In particular this sum multiplies no group-start cost. Add the deep counts and initial groups. For $M=1$ there are $O(L)$ widths. For $M=J^{\xi/4}$ there are $O_\xi(1)$ and $M^{3/2}+(M+L)L^2=O_\xi(J^\xi)$. These give the two bounds~\eqref{eq:aperture-pack}.
+\end{proof}

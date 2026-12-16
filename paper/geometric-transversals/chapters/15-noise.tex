@@ -1,0 +1,245 @@
+\section{Recovering a nearest site from inaccurate distances}\label{sec:accurate-nav}
+A graph designed for targets in the data need not work for a query
+between sites. We now state the additional assumptions that let us
+pass from strict descent to exact retrieval. Throughout this section
+$P\subset\Omega\subset\R^d$ is a finite set covering a bounded convex
+region $\Omega$ to distance $h>0$. A query $q\in\Omega$ is hidden.
+An oracle can return a noisy distance to a site, with errors depending
+on all past choices. An exact call returns the true scalar distance.
+We count calls and real words, and fix how to break ties.
+
+\subsection{Progress without a prescribed trajectory}
+If each list contains all sites within $R>2h$ and each distance error
+has magnitude at most $\delta<(R-2h)/2$, choose the noisy best
+neighbor while the true distance $r$ exceeds $R-h$. Each step saves
+at least $R-2h-2\delta$. Indeed the point $R-h$ along the segment to
+$q$ has a witness within $h$, different from the current site, and
+the choice loses at most $2\delta$ against that witness. At $r\le R-h$
+all true minimizers are in the list with the current site added.
+The resulting move bound from distance $r_0$ is
+\[
+ \max\{0,\lceil(r_0-R+h)/(R-2h-2\delta)\rceil\}.
+\]
+If $4\delta<R-2h$, at most one exact read is needed before this
+terminal scan. Use the interval $[s-\delta,s+\delta]$ for report $s$.
+An ambiguous read returning $r>R-h$ places us within $2\delta$ of the
+threshold, so the next step is terminal. Alternatively stop only on a
+certified upper bound at most $R-h$. This costs $2\delta$ in both the
+guaranteed progress and the distance threshold used in the analysis,
+since for $R-h-2\delta<r\le R-h$ all minimizers are already visible.
+If all edges have length at most $R$, a walk returning a minimizer
+from its last list needs at least $(r_0-h)/R-1$ moves.
+
+The \frontierdir{robust-knn-trajectory}{line example} separates this
+statement from trajectory preservation. Take sites $j,j+a$ for
+$0\le j\le M$, $M\ge8$ integral, $0<a\le1/50$, and all edges of
+length at most $5/2$. Use $h=1/2$, entry zero and
+$q\in[M-1/4,M]$. Before the exact terminal scan at distance two,
+the exact walk uses $2+a,4+a,\ldots$, while flooring site coordinates
+and preferring the smaller original site in a tie gives $2,4,\ldots$.
+At every nonterminal expansion both rightmost candidates are still
+left of $q$. The walks share no new expanded vertex and both scans
+return $M$.
+
+For any fixed strict transcript of squared-distance comparisons,
+its cell is the intersection of the executed open halfspaces, by
+induction on the first possible divergence. If the positive slack
+at $q_0$ of a comparison of $p_i,p_j$ is $g$, put $a=2(p_i-p_j)$.
+In the parametrization $q_0+\Sigma^{1/2}v$, the sharp open radius
+in $v$ is the minimum of $g/\sqrt{a^\top\Sigma a}$ over nonzero
+denominators, with empty minimum infinite. Extra stopping predicates
+must be included separately.
+
+\subsection{A local graph and a hierarchy}
+Take a maximal $h$-separated subset of hubs and assign every site
+within $h$ to one such hub, each hub to itself. Hubs cover to $2h$.
+Store linked cluster lists and the assignment pointers. The
+\frontierdir{a1-linear-degree-exact-retrieval}{additive construction}
+uses hub radius $12h$ and $\delta\le h$. The previous proof with
+covering radius $2h$ reaches $10h$ in steps of progress at least
+$8h-2\delta$, with at most one exact hub call. Every minimizer has
+its hub visible at termination. Packing gives constant out-degree
+even for unbounded cluster counts.
+
+A \frontierdir{a1-relative-vector-navigation}{directional variant}
+only requires a vector $z$ with $\|z-(q-x)\|\le\|q-x\|/128$ at the
+current hub $x$. At construction, for each direction of a fixed
+$1/64$-net on the unit sphere, store a neighbor within $16h$ of
+largest projection if available. For $r>14h$ the segment witness
+projects at least $12h$ along the true direction. The nearest
+tabulated direction to $z/\|z\|$ is within $1/32$ of it. The two
+projection errors cost at most $h$ in total, so the chosen neighbor
+has squared distance at most $r^2-22rh+256h^2\le(r-h)^2$.
+An ambiguous interval from $\|z\|$ at $14h$ requires at most one
+exact read since $(129/127-1)14h<h$. Use the full hub list of radius
+$16h$ at termination. A zero vector certifies distance zero.
+
+The next construction allows both sources of scalar error at once.
+It uses the multiscale idea of navigating nets~\cite{KL04}.
+\begin{theorem}\label{thm:oracle-nav}
+Assume $|s-r|\le\varepsilon r+\delta$ at every call, with
+$0\le\varepsilon<1$, $\delta\ge0$, and write
+$\rho=(1+\varepsilon)/(1-\varepsilon)$, $a=\max(h,\delta)$.
+There is a hierarchy of $O_{d,\varepsilon}(|P|)$ constant-degree
+labelled states which returns the exact nearest site. Before the
+terminal list scan it uses $O_{d,\varepsilon}(1+\ln(1+\operatorname{diam}(\Omega)/a))$
+noisy calls and no exact ones. It calls exactly only at surviving
+sites, all within
+\[
+           \rho^2 r_*+\frac{4\delta}{(1-\varepsilon)^2}
+\]
+of $q$, where $r_*$ is the nearest distance. At most $d+1$ exact
+calls are needed.
+\end{theorem}
+\begin{proof}
+At scale $s_j=2^j a$ take a maximal $s_j$-separated subset $Q_j$
+of the preceding one, starting from $P$ at $j=0$, stopping at a
+singleton. Store the bottom assignments and lists. Each query has
+a witness within $2s_j$ by summing covering radii. Start at the
+top hub, which an arbitrary entry can point to. Put
+$B=2\rho+4/(1-\varepsilon)$. From distance $\le Bs_j$ scan the
+next level within $(B+1)s_j$ of the current hub. A witness at
+distance $\le s_j$ is listed. The noisy best is at distance at most
+$\rho s_j+2\delta/(1-\varepsilon)\le Bs_{j-1}$. At the bottom
+scan the lists of hubs within $(B+2)a$, including the current one.
+They contain every minimizer.
+
+Packing bounds each stored degree for these level copies. For
+$20a\le s_j\le\operatorname{diam}(\Omega)$, from each hub there
+is a segment in $\Omega$ of length $s_j/4$. Points spaced $5a$
+apart on it have distinct witnesses in $Q_0$ strictly within
+$s_j/2$ of the hub. Such balls are disjoint on a level. Hence
+$|Q_j|=O(|Q_0|a/s_j)$ on these levels and the total storage is
+linear. Identifying different level copies could increase degree.
+
+For each scanned site form the lower and upper bounds
+$\ell=\max(0,(s-\delta)/(1+\varepsilon))$ and
+$u=(s+\delta)/(1-\varepsilon)$. Keep those with $\ell\le\min u$.
+All minimizers survive. Since $\min u\le\rho r_*+2\delta/(1-\varepsilon)$
+and $r\le\rho\ell+2\delta/(1-\varepsilon)$, the distance bound
+follows. This filter works also after the two local walks.
+
+A singleton needs no call. Otherwise take an affine basis
+$b_0,\ldots,b_j$ of the survivors. For $p=\sum\alpha_i b_i$,
+$\sum\alpha_i=1$, use
+\[
+ \|q-p\|^2=\sum_i\alpha_i\|q-b_i\|^2
+                    +\|p\|^2-\sum_i\alpha_i\|b_i\|^2 .
+\]
+Thus $j+1$ reads suffice, with linear work in the scan size for
+fixed $d$. Storing distances to a fixed global affine basis also
+suffices by polarization and inversion of the difference Gram matrix.
+\end{proof}
+
+\paragraph{Uniform cube.}
+For $n$ independent uniform points in $[0,1]^d$ and $0<\zeta\le1/2$
+let $m=\max(1,\floor{(n/(3\ln(n/\zeta)))^{1/d}})$,
+$h=\sqrt d/m$. The probability of an empty cell among $m^d$ equal
+boxes is at most $\zeta/2$ (zero for $m=1$). For a cell occupancy
+$X$, $\mathbb E 2^X\le e^{n/m^d}$, so all occupancies are
+$O_d(\ln(n/\zeta))$ with failure probability at most $\zeta/2$.
+For $\delta\le h$ the terminal scan lies in a ball of radius
+$O_\varepsilon(h)$. Thus the hierarchy uses
+$O_{d,\varepsilon}(\ln(n/\zeta))$ noisy calls and the single-scale
+walks $O_d(m+\ln(n/\zeta))$ on the event, uniformly over queries
+and histories. Even the original $k$-nearest graph contains all
+radius-$4h$ arcs with failure probability at most $\zeta/2$ for
+$k=\min(n-1,\ceil{2\mu+\log_2(2n/\zeta)})$,
+$\mu=\operatorname{vol}(B_d)(4\sqrt d)^d n/m^d$, by applying the
+same moment bound conditional on each site. Together with coverage
+this gives $O_d(m)$ moves for $\delta\le h/2$ using the radius
+argument. For fixed $\zeta$ and $d\ge2$ the score count is sublinear.
+
+For fixed $q$ independent of the data the expected number surviving
+the filter on the good event, counted as zero off it, is
+$O_{d,\varepsilon}(1+n\delta^d)$ even before taking an affine basis.
+Outside a ball of radius $8\delta/(1-\varepsilon)^2$, survival of
+a point at distance $t$ forces the other points to avoid the ball of
+radius $t/(2\rho^2)$. Its volume within the cube is at least
+$c_{d,\varepsilon}t^d$ by an inward orthant. Integrating
+$n\exp(-c_{d,\varepsilon}(n-1)t^d)$ gives $O_{d,\varepsilon}(1)$.
+The \frontierdir{a1-multiscale-relative-scalar}{scalar hierarchy}
+does not assume that a given pruned graph stores these lists.
+
+\subsection{The sharp number of exact calls}
+\begin{theorem}\label{thm:oracle-break}
+With arbitrary adaptive relative readings of fixed error
+$0<\varepsilon<1$ and exact stored site geometry, the worst-case
+hard cap for zero-error retrieval is $d+1$, even with unlimited
+relative readings. If sites are also $h$-separated the same holds
+for $d\ge3$. With separation and $0<\varepsilon\le1/100$ the caps
+in dimensions one and two are one and two, respectively.
+\end{theorem}
+\begin{proof}
+For the \frontierdir{a1-affine-rank-exact-budget}{unrestricted lower
+bound} take regular unit simplex directions $u_i$ scaled by
+$\gamma=\varepsilon/16$, the radius-two ball as region and $h=3$.
+For each omitted $j$, the queries
+\[
+        \left(-\gamma/d\pm\sqrt{1-\gamma^2(1-1/d^2)}\right)u_j
+\]
+have distance one to all other sites. Site $j$ wins strictly for
+the plus sign and loses for the minus sign. Its distance differs
+from one by at most $2\gamma$, so every relative response can be
+one. Every prefix probing at most $d$ distinct exact sites with
+responses one is consistent with such a pair. Perturbing the global
+vector of unit squared responses slightly to distinct entries
+also gives unique winners. Indeed each of the two local maps of $q$
+to the other $d$ squared distances has nonsingular derivative,
+since $q$ is off their facet. Intersect the finitely many inverse
+neighborhoods and preserve the slack.
+
+For the \frontierdir{a1-separated-exact-budget}{separated lower bound}
+in $d\ge3$ use two orthogonal groups in $\R^{d-1}$, the pair
+$\pm e_1$ and the $d-1$ unit vertices of a centered regular simplex
+in its orthogonal complement. Scale by $\sqrt{1-\tau^2}$ and append
+$\tau$ to the pair and $-\tau$ to the others. The sites $p_i$ form
+a unit simplex enclosing zero, with equal total mass on each group.
+Every $d$ equatorial projections are affinely independent because
+the intact group spans its subspace affinely and the remaining
+vectors in the other are linearly independent. Thus as $\tau\downarrow0$
+all facet reflections of zero tend to zero. Set $b=\varepsilon/8$,
+$h=1+b$, $\Omega=\conv(P\cup\overline B(0,b))$. Choose $\tau$ so
+separation exceeds $h$ and the reflections have norm $<b/2$.
+Every $y\in\conv P$ has a vertex within one by taking the mean
+squared distance under barycentric weights, $1-\|y\|^2$.
+This gives coverage on $\Omega$ by moving at most $b$.
+All relative replies in the central ball can equal one.
+
+Give exact replies one on the first $d-1$ distinct probes $B$.
+Let $i$ be the next and $j$ the omitted site. Solve for $z(t)$ by
+$z(t)\cdot p_\ell=t$ on $B$ and $z(t)\cdot p_i=-1$.
+The vectors are independent since the facet misses zero. The
+positive barycentric relation gives $z(0)\cdot p_j>0$.
+For small $t>0$, $x=2tz(t)/\|z(t)\|^2$ has distances one on $B$,
+greater than one at $i$ and less at $j$. Reflect $x$ across the
+facet missing $j$. The reflected query also lies in the central
+ball, agrees on every probed site and loses $j$ since the reflection
+of zero lies strictly farther than one from $p_j$. This constructs
+a pair for every possible ordered $i,j$. Padding early stops and
+using a uniform distribution on these finitely many pairs proves
+the same hard cap for zero-error randomization.
+
+For the two low dimensions the surviving distances are in
+$[r_*,1.1r_*]$ with separation at least $r_*$. Handle zero directly.
+On a line at most one survivor lies on each side. An exact call at
+one of two leaves a reflection whose distance to the other increases
+by twice the probed distance, inconsistent with the noisy reading.
+In the plane read both sites if at most two survive. Otherwise take
+a closest pair at $(\pm a/2,0)$. Some two of three directions differ
+by at most $120^\circ$, so $r_*\le a\le1.1\sqrt3 r_*$. For the true
+query $(u,v)$ the two exact distances give $|u|\le0.105r_*$ and
+$v^2\ge r_*^2-a^2/4-u^2>(0.28r_*)^2$. Any third survivor $(w,z)$
+has $|z|>0.4r_*$, since otherwise both $|w\pm a/2|$ exceed $a/2$
+and $0.91r_*$, forcing $|w-u|>1.1r_*$. The reflected squared
+distances differ by $4|vz|>0.448r_*^2>(\rho^2-1)(1.1r_*)^2$.
+The relative reading therefore resolves the reflection.
+
+Conversely use the sites $\pm1$ on their segment and queries
+$\pm t$ for small $t>0$. In the plane use the three unit equilateral
+directions on their hull and $h=1$. At any first probe $p_i$ the
+queries $(1-\cos t)p_i\pm(\sin t)w$, with $w$ a perpendicular unit
+vector, have distance one to $p_i$ and opposite unique winners among
+the other two. All noisy readings can equal one. The same finite
+distribution argument applies.
+\end{proof}

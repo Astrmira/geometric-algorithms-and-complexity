@@ -1,0 +1,36 @@
+\subsection{Local response of a dense shell}\label{sec:dense-shell}
+The small-budget statement concerns a single extreme of the LP. Here one can see which parts of the geometry change the optimum even when the integer answer is locally constant. Use ordinary radius in $\R^3$ and $t=\tanh(\kappa\rho/2)$ at hyperbolic distance $\rho$ in curvature $-\kappa^2$. Take a smooth real $f$ of mean zero on $S^2$ with uniform probability $\mu$. Include a point at radius $t_0(1+\epsilon f(u))$ in every direction of a chordal $\delta$-net and allow arbitrary additional points at or beyond this graph. In the hyperbolic model $0<t_0<1$ and all radii must be below one. Candidates and demands are the same finite set.
+
+Put $s=1/2$ in the Euclidean model and $s=(1+t_0^2)/2$ in the hyperbolic one. Let $\gamma=1-s$, $W_0=2/\gamma$. For Legendre polynomials $P_l$, write $p_l=P_l(s)$ and
+\[
+ c_l=\tfrac12\int_s^1P_l(t)\,dt,\quad
+ a_l=(\gamma-sp_l)/2,\quad b_l=(\gamma p_l-s)/2,\quad
+ m_l=\tfrac12s\gamma P_l'(s)-\tfrac14+\tfrac12\gamma p_l .
+\]
+
+\begin{theorem}\label{thm:shell-variation}
+At $s=1/2$ and almost every $s\in(1/2,1)$ the finite fractional optimum satisfies
+\[
+ W=W_0+\epsilon^2 W_0^2
+       \sum_{l\ge1}(a_l b_l/c_l-m_l)\|f_l\|_{L^2(\mu)}^2
+                         +O_{s,f}(|\epsilon|^3+\delta)
+\]
+where $f_l$ is the degree-$l$ harmonic component. In Euclidean space $\OPT=6$ for small $|\epsilon|,\delta$. In particular $f(u)=P_2(u_z)$ gives $\OPT/W=3/2+(9/10)\epsilon^2+o(\epsilon^2)$ if $\delta=o(\epsilon^2)$.
+
+At $s=\sqrt{3/7}$ with $f(u)=P_4(u_z)$ the integer optimum is eight for small $|\epsilon|,\delta$, while
+\[
+      W_0-O(|\epsilon|+\delta)\le W
+         \le W_0-\tfrac3{20}|\epsilon|+O(\epsilon^2+\delta).
+\]
+Thus for $\delta=o(|\epsilon|)$ both signs give a decrease of linear order. The estimate does not determine the two derivatives.
+\end{theorem}
+\begin{proof}
+Write $u$ for the demand direction and $v$ for the candidate. Strict improvement means $u\cdot v>t(v)/(2t(u))$ in Euclidean space and $u\cdot v>t(v)(1/t(u)+t(u))/2$ by the hyperbolic cosine rule. Moving outward weakens a candidate and eases a demand. The inner threshold is $s+O_{s,f}(|\epsilon|)$. If $\sigma_j$ is the best minimum directional support of $j$ unit vectors, then $\sigma_{j-1}<s<\sigma_j$ implies $\OPT=j$ for small perturbations and fine samples. Use a nearest sample to each optimal direction for the upper bound and to each demand direction for the lower bound. The two indicated intervals also follow from the classical covering results \cite{SchuetteCaps,WimmerCaps}.
+
+\ifproofdetails
+\input{chapters/17-shell-proof}
+\else
+In latitude coordinates the moving boundary has derivative bounded away from zero. Expand the shell integral and its adjoint through second order. The cap multipliers have polynomially bounded inverses at the stated regular thresholds. At $s=\sqrt{3/7}$ the fourth multiplier vanishes. A positive zeroth-order density with a fourth harmonic term and a nonnegative first-order slack give the two linear estimates. Transport the primal and dual densities to nearest sampled directions. The boundary strip costs $O_{s,f}(\delta)$ uniformly. The \derivation{17-shell-proof}{calculation} includes finite directions certifying the two integer plateaus.
+\fi
+\end{proof}
+\sources{The \frontierdir{a4-smooth-shell}{Euclidean calculation} and \frontierdir{a4-hyperbolic-shell-resonance}{hyperbolic resonance}.}

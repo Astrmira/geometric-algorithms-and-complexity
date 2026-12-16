@@ -1,0 +1,26 @@
+\lead{Two elementary binomial estimates}
+If $Z$ is a centered binomial of variance $\sigma^2\ge1$, then $\mathbb E Z^4\le4\sigma^4$, by expansion. Interpolation gives $\mathbb E|Z|\ge\sigma/2$ and therefore $\Pr(Z\le0)\ge1/16$ by Cauchy--Schwarz on the negative part. Also, if an event on $m$ independent bits has probability $h$ at mean $p'$ then at mean $p$ it has probability at least
+\[
+             h^2\big(1+(p'-p)^2/(p(1-p))\big)^{-m}.
+\]
+This is Cauchy--Schwarz with the second moment of the likelihood ratio.
+
+\lead{Signed weights at $\delta\le1/2$}
+For a proposed predictor on $r\le N/4$ labels expose the bits on its support. With probability at least $1/2$ their sum $x$ is at most $2Np$. Let $Y$ denote the remaining count, $\mu=(N-r)p$, and $t=(x+\mu)/N\le3p$. The events $Y\le\mu$ and $Y\ge\mu+16\delta Np$ force disjoint intervals for a valid prediction. In the first case the prediction is at most $t+3p\delta$. In the second it is at least $t-3p\delta+16(1-\delta)\delta p$, since $x'\mapsto x'-\delta\max(p,x')$ has minimum slope $1-\delta$. The first event has probability bounded below. For the second, tilt to $p'=p+(16\delta Np+A\sqrt{\mu})/(N-r)$. For large fixed $A$ and then sufficiently small $p$, the tilted variance is at most $34\mu$, so the tilted probability is at least $1/2$. By the likelihood bound every fixed rule fails on a fresh row with probability at least
+\[
+             \beta=c_1\exp(-C_1\delta^2Np)
+                    \ge c_1(2+L)^{-C_1 c}.
+\]
+
+If any proposed support works, reduce its columns to a basis of their image. In these $r$ coordinates the two-sided prediction intervals cut out a nonempty compact polytope because the column map is injective. At a vertex $r$ independent tight rows with their sides determine the weights. For each choice reveal just these rows in full, including the bits determining their exact frequencies. Skip singular choices and use the bound for fresh rows on all others. Including $r=0$, the probability of a successful support is at most
+\[
+ \sum_{0\le r\le N/4}\binom Nr\binom Rr 2^r e^{-\beta(R-r)}
+ \le \exp\{O(N\ln(eR/N))-3\beta R/4\}.
+\]
+Take $C_1c\le1/2$. Because $N/R\asymp c\ln(2+L)/L$, the ratio $N\ln(eR/N)/(\beta R)$ is bounded by a constant times $c\ln(2+L)\ln(C_2 L/c)/\sqrt L$. Its supremum for $L\ge1$ tends to zero with $c$, while $\beta R\to\infty$.
+
+\lead{Signed weights at $1/2<\delta<1$}
+The support must hit every row of mass at least $p$. A fixed support of size at most $N/4$ is missed with probability at least $e^{-2Np}$. Independently, the other labels yield at least $Np$ successes with probability at least $e^{-C_3 Np}$, by tilting to $2p$ and applying Chebyshev and the likelihood bound. A fresh row defeats this support with probability at least $(2+L)^{-C_4c}$. Choose $c$ so that $C_4c\le1/2$ and $R/\sqrt{2+L}\ge 2N$, possible uniformly since $\inf_{L\ge1} L/(\sqrt{2+L}\ln(2+L))>0$. Sum over at most $2^N$ supports.
+
+\lead{The unweighted endpoint $\delta=1$}
+For a fixed nonempty sample of $s\le N/8$ labels a row fails if its sample frequency $x$ is at least $5p$ and its outside frequency at most $p$. Indeed the full frequency is at most $(x+7p)/8<x/2$ and $p<x/2$. The outside event has constant probability. Put $v=sp$. If $v\ge1$, tilt the sample bits to $p'=p(5+4/\sqrt v)$. The variance is at most $9v$ and the target count lies $4\sqrt v$ below the new mean. This gives probability at least $c_5 e^{-C_5v}$ in the original law. For $v<1/6$ require exactly one success. For $1/6\le v<1$ require exactly five, with probability at least $(v/5)^5e^{-2v}$ for small $p$. Thus for $v<1$ the failure probability per row is $\Omega(v)$ and the chance of no failure is at most $e^{-\Omega(s p^{1-a})}$, summable even over $N^s$ choices. For $v\ge1$ take $c$ small so the expected number of failing rows is at least $3N$ as above. Independence and the union bound finish the endpoint.

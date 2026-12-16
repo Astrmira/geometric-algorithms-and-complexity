@@ -1,0 +1,129 @@
+\lead{Two obstructions that survive a change of weights}
+If a fixed list of $M$ traces meets at most $h$ whole clusters per trace
+and never splits a cluster, assign weights summing to one to the clusters.
+Let $\tau(x)$ be its cost at mass threshold $x$. Then
+\begin{equation}\label{eq:clone-integral}
+ \int_0^1\tau(x)\,dx\le1+(2\ln(2M)+2)\ln(2h).
+\end{equation}
+Take all clusters of weight at least $x$. Of each remaining heavy trace,
+at least $x/2$ is carried by the band $[x/(2h),x)$. If its total weight
+in the population is $w$, at most $(2\ln(2M)+2)w/x$ independent draws
+suffice, rounding the smaller bound $2w\ln(2M)/x$ up when $w\ge x/2$.
+Integrate. Each cluster contributes its own weight to the first term and
+at most its weight times $\ln(2h)$ to the integral of $w/x$.
+Polynomially many traces of polylogarithmic size cannot therefore pay
+for the full logarithm throughout a polynomial window.
+
+For a second obstruction, partition the sites among spheres or planes
+of masses $p_i$. Use any subcollection $I$ and put $q=1-\sum_{i\in I}p_i$.
+Then
+\[
+ \tau(x)\lesssim x^{-1}\left[
+  \left(\sum_{i\in I}\sqrt{p_i}\right)^2+q\ln(2+q/x)\right].
+\]
+Split $x/2$ among the pieces of $I$ in proportion to $\sqrt{p_i}$.
+Halfspace traces on a sphere and disk traces on a plane have linear nets.
+Spend the other half on the residue by the VC bound. It can be omitted
+when $q<x/2$.
+\sources{The \frontierdir{c1-weighted-sparse-scale-budget}{sparse list}
+and \frontierdir{c1-cospherical-mixture-nets}{weighted pieces}.}
+
+\ifproofdetails
+\lead{A net independent of the metric}
+Let $X=\prod_{i=1}^d X_i$ with nonempty compact real factors, and allow
+any probability law on $X$. One set of $O_d(1/\epsilon)$ points of $X$
+hits every ball of mass at least $\epsilon$ simultaneously for all
+$\ell_p$ norms, $1\le p\le\infty$. The availability of all coordinate
+combinations matters if the support is a proper subset of $X$.
+
+Normalize into the unit cube, fix $C=4d(2d+1)$ and mark dyadic cubes
+bottom up to arbitrary finite precision whenever the remaining mass
+outside already marked descendants is at least
+$\eta=\epsilon/(2^d(2C+3)^d)$. There are at most $1/\eta$ marks.
+From a mark of side $s$ and coordinate interval $[l_i,u_i]$ use the
+extreme available values in this interval and in $[l_i-ds,u_i+ds]$,
+and the first available values at or beyond either enlarged endpoint.
+Take all products of these short lists.
+
+For an open ball of center $c$ and radius $R$ with $p<\infty$ use an
+orthant of mass at least $\epsilon/2^d$, reflected so $y_i\le c_i$.
+Put $v_i=\max(X_i\cap(-\infty,c_i])$ and $D^p=R^p-\|c-v\|_p^p>0$.
+All hits there have $0\le v_i-y_i<D$. A dyadic side in
+$(D/(2C),D/C]$, capped at one, supplies a cube of hit mass at least
+$\eta$ and hence a hit in a marked descendant. If some $v_i\ge u_i+ds$,
+moving that coordinate to the first such value gains at least $(ds)^p$
+while the best original endpoints lose at most $s^p$ each. Otherwise
+$v$ is in the enlarged box and the best enlarged endpoints cost at most
+$d((2d+1)s)^p<D^p$ extra. Both choices hit. Pass to a convergent
+subsequence of padded nets, using open enlargements for closed balls,
+then a smaller closed ball of half the mass for open balls. Enclosing
+$\ell_\infty$ balls in $\ell_p$ balls with radius multiplier $d^{1/p}$
+gives the endpoint.
+
+In three dimensions a coordinate allowing a repair in every run of $g$
+consecutive values on every fiber suffices for $O(g/\epsilon)$ on
+finite Euclidean data. Two such coordinates give
+$O((1+\log g)/\epsilon)$. Thus in every orthonormal frame a full
+logarithmic cost requires polynomial gaps on at least two axes.
+\sources{The \frontierdir{c1-orthogonal-product-nets}{product construction}
+and \frontierdir{c1-thinned-product-pivot-gaps}{fiber repair}.}
+
+\lead{Where the small scales are spent}
+There is also a local test without a coordinate budget. For probability
+$\mu$ in the unit cube let $\eta=\epsilon/259^3$, $L=\log_2(1/\eta)$,
+$I_j(x)=-\log_2\mu(Q_j(x))$ on dyadic cells, and $H(x)$ the last
+depth with $I_j(x)\le L$. Set $a_j=L-I_j$ and
+\[
+ K(x)=\max\big(\{0\}\cup
+ \{a_j:j\le H,\ a_j\le2(H-j)+6\log_2(a_j+2)\}\big).
+\]
+Use zero at atoms of mass at least $\eta$. The
+\frontierdir{c1-last-heavy-cell-mass-clock}{last-heavy-cell bound}
+is $O((1+\int K\,d\mu)/\epsilon)$. Hence a full logarithm forces
+$K\gtrsim L$ on a positive mass. There the terminal interval has length
+at least $a_j/2-O(\log L)$ and average information increment at most
+$2+O(\log L/L)$. This conclusion allows different labels at different
+thresholds. For an adaptive series
+$\sum_i 2^{-i}(b_i e_i+c_i f_i)$ with independent fair bits and
+orthonormal pairs chosen from earlier bits, one can count instead the
+splits transverse to each fixed direction. The
+\frontierdir{c1-adaptive-digital-transverse-clock}{terminal window}
+charges maximal intermediate crowding. The
+\frontierdir{c1-adaptive-terminal-crowding}{sibling calculation}
+uses only terminal crowding, and yields $O(\epsilon^{-1}\log\log(4/\epsilon))$
+for infinite words with bounded gaps between transverse opportunities.
+
+A different test gives linear nets. If for every support point $x$,
+radius $t$ up to the diameter and unit normal $\nu$,
+\[
+ \mu\{y\in\overline B(x,t/4):|\nu\cdot(y-x)|\ge\kappa t\}
+                 \ge \kappa\mu(\overline B(x,t)),\qquad 0<\kappa<1/8 ,
+\]
+then independent draws almost surely give $\tau_k=O_\kappa(N/k)$
+eventually at every threshold. The
+\frontierdir{c1-mass-spread}{mass estimate} and
+\frontierdir{c1-allr-spread}{empirical repair}
+allow exceptional centers to be selected individually.
+By contrast, the \frontierdir{c1-cantor-sparse}{sparse sampling law}
+gives eventual gain at least a constant times
+$\ln(eu)/[(1+\ln\ln(eu))(1+\ln(1+\ln\ln(eu)))^2]$ for
+$u=\min(k,\ln(eN/k))$. It makes no such spread assumption.
+
+\lead{Testing every ball on a fixed construction}
+On the \frontierdir{c1-common-core}{convergent common-core sequence},
+the minimum of $k\tau_k/N$ on each fixed polynomial band is of order
+$\ln\ln N$ even for all open balls. The
+\frontierdir{c1-allball-axial}{axial estimate} gives integrated cost
+$O(N\ln N\ln\ln N)$, also on the
+\frontierdir{c1-deep-lex-budget}{unbalanced hierarchies} with the
+prescribed local separations. Large radial gaps alone allow a
+\frontierdir{c1-resonant-comb}{contrary pointwise example}.
+On the full unreplicated \frontierdir{c1-full-grid-all-balls}{tangent grid}
+the cost drops to $O(N/k)$ for $k\ge C\ln N$. After replacing each label
+by $w$ sufficiently close sites, the
+\frontierdir{c1-tangent-localization}{localization bound}
+adds the sum of column costs at $\ceil{k/8}$, for $k\ge Cw\ln N$.
+For $w=1$ and sufficiently small independent uniform solid-ball
+displacements the \frontierdir{c1-isotropic-columns}{column bound}
+retains the linear order with probability at least $1-N^{-3}$.
+\fi

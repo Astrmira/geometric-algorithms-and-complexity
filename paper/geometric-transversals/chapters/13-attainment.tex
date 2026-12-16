@@ -1,0 +1,62 @@
+\subsubsection{Attaining the coefficients and the finite corrections}\label{sec:attain-caps}
+Use a triangulated sphere on the hubs. In each triangle put a root adjacent to its corners. Stacking a vertex in a triangle inserts that vertex with all three spokes. Along an original edge, stack first against the root, then against the most recent vertex on this edge. These stacks form the arm along that edge. A standard strip between rings $X,Y$ of equal width has triangles
+$X_iX_{i+1}Y_i$ and $X_{i+1}Y_iY_{i+1}$, with cyclic indices.
+
+\lead{Coefficients without computer assistance}
+For $12\le q\le23$ use the six-color cylinder above, filling every triangle with a root, with no arms in the two caps. For even $q$ select $(q-12)/2$ colors to receive all three unit arms. For odd $q$ let $v=\floor{(q-12)/2}$. Match positions $0,1$ then $2,3$ then $4,5$ on each interior ring. If $v\le3$, select $v$ colors of the second orientation, adding one arm on each matched edge in the triangle of the first orientation just above it. Otherwise select $v+1$ colors including all of the first orientation and remove that arm. Every interior hub has degree $q$ and the ends stay within the cap. Each modified triangle contributes one to $N$, all others zero. Thus $E=D=0$, $R=rh+O_q(1)$ and $N=(q\bmod 2)h/2+O(1)$, giving the coefficients by~\eqref{eq:hub-count}.
+
+For $q\ge24$ write $q=12(1+u)+v$ with $u\ge1$ and $0\le v<12$. Give all arms length $u$ and extend one arm of each matching edge on each ring by $v$. The core degree $j$ initially yields $2(1+u)j$ neighbors. Every interior hub reaches $q$, and only boundedly many end hubs fall short. Every low tree contributes $5/2$ to $B$, so the loss in~\eqref{eq:polar-leaf-inverse} is $O_q(1)$. These examples can be taken cubic in the primal for every sufficiently large even $k$. Omit one cap tripod, leaving at least three units of slack at each corner. In its place repeatedly stack in the current face, dropping the oldest corner each time. This costs at most three per original corner, gives each new vertex total degree at most six, and increases $k$ by two per step. The orders before padding have bounded gaps.
+
+\lead{The arithmetic of a patch}
+For the finite formulas use $m$ ordinary hubs of degree $q$, with one additional hub $z$ of degree $6+b$ when $b>0$. Encode a patch by the three values $i-1$ at its corners, so each appearance contributes its digit plus two to the hub degree. Up to permutation the elementary patches are
+\[
+\begin{array}{c|l|c}
+\text{digits}&\text{interior}& E'+N'\\ \hline
+000&\text{root alone}&0\\
+222&\text{all three unit arms}&0\\
+110&\text{one unit arm}&1\\
+211&\text{two unit arms}&1\\
+332&\text{three arms, one extended once}&1\\
+322&\text{as above, one spoke to the first vertex of the long arm removed}&1\\
+100&\text{two adjacent vertices each touching the one and a different zero}&1
+\end{array}
+\]
+The last two have a quadrilateral. The graphs stay 3-connected. After two corner deletions the low tree is intact. With one corner removed each low vertex has another spoke, except possibly the vertex with the missing spoke, which has two low neighbors with two spokes each. With no corner deletion every surviving low vertex has a spoke. These arguments also cover the longer arms. Thus Steinitz's theorem and polarity apply. There is one low tree per region, so $D=0$.
+
+\lead{Odd caps through 21}
+The certificates for $13,15,17$ consist of 191 initial spheres with labeled patches and a marked annular strip of $p$ layers and width $w$. The strips have even step $wp$ dividing 12. The certificates for 19 and 21 have respectively 78 and 90 spheres with step six. A record specifies the triangular faces, their digits and the cut before the strip. Check the sphere by connectedness, edge multiplicities, circular vertex links and Euler characteristic, the marked strip by the displayed face rule and the two ends by their vertex intervals. At corresponding positions the two strip ends supply a combined degree $q$. Internal hubs already have degree $q$, with $z$ outside the open strip.
+
+Splicing in a second copy therefore preserves the ends and adds $wp$ ordinary hubs. Each further copy has the same increments in low degree counts, hence in $k$ and $W$ by the polar identities. For one and two copies the checks count pairs of faces sharing a vertex directly. This proves the affine formulas for all copy counts, as an even step preserves the rounding in Theorem~\ref{thm:cofacial-finite}. For each $b$ the strips cover every residue of $m$ modulo 12 or six respectively. The largest required starting values for the first three caps are at most $43,25,30$. At the last two the largest base orders are $46,58$, so every $m\ge41,53$ respectively is reached from its own residue.
+
+\lead{Cap 23}
+Fifty labeled end disks use ordinary arm lengths or the patch $322$. Join a disk for $b$ to a zero-residue disk by a standard width-six strip with all arms of length one. For each added ring insert one further standard strip, omitting just the arms on the three matched lower-ring edges of this further strip. Each new hub has degree $4\cdot6-1=23$, both end loads persist, and the increment in low degree counts is constant. The certificates check both zero and one insertions by direct counts and supply a pair for each of the $17\cdot6$ residue combinations, with largest base $m=48$. This gives the claimed threshold of 43.
+
+For $b=0$ the same result holds already for $m\ge28$ with $m\not\equiv3\pmod6$. For completeness, take $t+2$ rings of six, $t\ge2$, with $(a,c)$ extra hubs at the bottom and top chosen from
+$(2,2),(3,2),(2,4),(3,4),(4,4)$, giving $m=6(t+2)+a+c$. At each end call the rim $X$, the adjacent ring $Y$, and its extra vertices $C_i$. Attach each consecutive rim edge to the vertex indexed by the respective cyclic word $000111,001122,001223$ for two, three, four extra vertices. At each change join the rim vertex to the two consecutive extra vertices in a triangle. Close three extra vertices by a triangle and four by the diagonal $C_1C_3$. This gives twelve vertices of degree five and the rest of degree six. Use the following matching of equal degrees.
+\begin{itemize}[leftmargin=1.7em]
+\item With two extra vertices pair them, use $X_0Y_0,X_3Y_3$ and match positions $1,2$ and $4,5$ within each ring.
+\item With four use $X_1C_0,X_4C_2,C_1C_3,X_2X_3,X_5X_0$ and pair consecutive positions in $Y$ starting at zero.
+\item With three at the bottom pair $C_i$ with $X_{2i+1}$ and use $X_0Y_0,X_4Y_3,Y_4Y_5$, leaving $X_2Y_1Y_2$. Pair remaining whole rings consecutively within each ring.
+\end{itemize}
+Begin with $222$. Along each matched edge extend one arm from one to four for degree five or omit one arm for degree six. For the unpaired triple put $000$ in its triangle, $332$ on the other side of $Y_1Y_2$ with threes on that edge and $322$ in $X_1X_2Y_1$ with three at $X_2$. These changes are disjoint and give $E+N=18+\ceil{(m-12)/2}$. The upper calculation applies from $m=28$.
+
+\lead{Caps at least 24}
+Start with $222$, giving four times the core degree. Each extra stack, called one unit of load, increases both endpoint degrees by one without changing $B$. For $1\le b\le5$ use a core degree-three vertex $z$. Omit all arms in $\floor{(6-b)/2}$ of its triangles and, for odd $b$, one incident arm in a further triangle. This loses exactly $\ceil{3(6-b)/2}$ from $B$. When $R$ is odd preload one additional unit of degree at a designated hub and delete its spoke to the first vertex of an extended arm. This vertex drops from four to three, costing another half in $B$. Three internally disjoint detours through the root, the second arm vertex and the other endpoint preserve 3-connectivity. At the resulting target degrees the formula for $Z$ at threshold seven gives exactly the asserted floor.
+
+There are 224 base certificates for $q_0=24,25,26$. They give triangulated end disks with square rims, a quadrilateral strip with specified diagonal in each cell, the omitted arms, initial loads, the possible extra hub for deletion and two edge multisets. The verifier checks available arms and degrees, expands the faces and counts the pairs. These witnesses cover every $(b,m\bmod4)$ except $m\equiv1\pmod4$, $5\le b\le8$ at cap 24. The largest base $m$ is 13.
+\begin{itemize}[leftmargin=1.7em]
+\item Insert any number of square rings with the same diagonal choices. Each new vertex has core degree six. Supply $q_0-24$ by a matching on the ring unless a vertical edge at position $c$ carries one unit between the end disks at $q_0=25$. In that case alternate the incoming and outgoing positions $c,c+1$ along the strip, matching the other two vertices on each ring. For an even number of inserted rings the last crossing is vertical. For an odd number traverse from the end that permits the last diagonal from $c+1$ to $c$.
+\item For $q\ge25$ take the base cap of matching parity and write $q=q_0+2a$. Reduce $b$ by the least $2u\ge0$ giving $b_0\le q_0-7$. Then $u\le a$ and $u>0$ implies $b_0\ge6$. The first multiset gives degree two on ordinary hubs and zero at $z$, the second degree two everywhere. Add $a-u$ copies of the first and $u$ of the second, using doubled matchings on inserted rings. No full multiset is needed when arms are omitted.
+\end{itemize}
+
+Two more constructions at 24 explain the single remaining residue. For $m\equiv0,1\pmod3$, $5\le b\le8$, use $\floor{m/3}$ standard triangular rings with bottom apex $z$ and a top apex only in the second case. Load the top spokes by four or, without an apex, close with a triangle and load its edges by four. On the bottom rim $A,B,C$ the loads on $AB,BC,CA$ are
+\[
+\begin{array}{c|c|l}
+ b &\text{loads}&\text{other changes}\\ \hline
+ 5&(3,2,2)&\text{omit one arm at }zA,\ \text{preload at } B\\
+ 6&(2,2,2)&\text{none}\\
+ 7,8&(1,2,2)&\text{load }zA,zB\text{ once each, remove the extra at }z\text{ for seven}.
+\end{array}
+\]
+
+For $m=6n+5$, $n\ge2$, take $n$ rings of six. At the bottom add one standard strip with lower ring folded to the walk $z,h,u,v,u,h$. Identifying the repeated edges in opposite directions folds the boundary onto a path. Replace the three triangles at $v$ by $uA_2A_3$ on the first ring $A$. On the top ring $B$ put a triangle $C_0C_1C_2$ and join $C_j$ to $B_{2j},B_{2j+1},B_{2j+2}$, filling gaps by $B_{2j}C_{j-1}C_j$. Now $z$ has degree three. The vertices $u,A_2,A_3$, the three $C_j$ and the three odd $B_i$ have degree five. All others have degree six. Give each edge of $uA_2A_3$ load two and each $C_jB_{2j+1}$ load four. This gives $b=6$. For seven put $322$ in $zhA_0$, three at $z$. For five put $211$ there, two at $h$, and $322$ in $hA_0A_1$, three at $A_0$. These changes avoid loaded edges and cost one or two units of $E+N$ respectively beyond the original 18. This leaves $b=8$, $m\equiv5\pmod{12}$ open in the indicated range.

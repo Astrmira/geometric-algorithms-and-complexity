@@ -1,0 +1,26 @@
+\subsection{An inverse theorem on the critical curve}
+In Theorem~\ref{thm:profile} use $x_e=1/r$, $J=1$, $W=R=N/r$ and $H=(h-1)\ln R$. In the regime $r/H\to\infty$ a sample attaining the leading term has $\tau\sim WH$. Hence \eqref{eq:partition-inverse} holds on an expensive subfamily for every prescribed partition of the indicated size. For example, if all rows were concentrated on their own unions of cells of size at most $Cr$, the sum would be at least $1/C$ by Cauchy--Schwarz. Taking $\eta<1/(4C)$ would rule out optimality.
+
+When $r/H$ stays in a compact subinterval of $(0,\infty)$, the correct cost is $N p_*$ with $p_*=1-e^{-H/r}$. In this case the following stronger conclusion applies to arbitrary subspaces, without bounding the entries of the orthogonal projections.
+
+\begin{theorem}[Orthogonality at the critical fraction]\label{thm:critical-inverse}
+Fix $0<c_1<c_2<\infty$ and $0<\eta<1$. Some $\gamma>0$ works uniformly in $D$ for sufficiently large $R$ and $c_1\le r/H\le c_2$. For a family of halfspace traces in $\R^D$ with $\tau_r\ge(p_*-\gamma)N$, every subspace $V\subseteq\R^N$ of dimension at most $\gamma N$ leaves a family of transversal at least $\gamma N$ with
+\[
+         r\le |F|\le (1+\eta)r,\qquad
+                \|\operatorname{proj}_V\mathbf1_F\|_2\le\eta\sqrt r .
+\]
+This applies also to all the lifted families in Theorem~\ref{thm:profile}.
+\end{theorem}
+
+\begin{proof}
+Take $p=p_*-\delta$ with $\delta>0$ small and $\beta=1-\delta$. Preserve $V$ and the constant in Theorem~\ref{thm:moment-rounding}. The support costs at most $pN+(\gamma N+1)/\delta$. Missing $F$ requires binary divergence at least
+\[
+          |F|\ln(1/(1-p))+
+                       2p^2\|\operatorname{proj}_V\mathbf1_F\|^2 .
+\]
+Indeed $y-p$ equals $-p$ on $F$. Its part outside $F$ must project to $p\operatorname{proj}_V\mathbf1_F$ and costs at least twice its squared norm. Since $p_*$ is bounded away from zero and one, for small enough $\delta$ the exponent including $\beta$ is at least $(1+\xi)H$ on every violating heavy row, with $\xi>0$ depending only on the fixed data.
+
+For any fixed $C>1$ the rows up to size $Cr$ are at most $N\exp(H+O_C(D\ln\ln(4R)))$ by (S4), since $N/D=O(R\ln R)$. For $jr\le |F|<(j+1)r$ the same estimate with an extra factor $(j+1)^D$ holds, whereas the exponent is at least $jH/2$. Summing first to $C=4$ and then over the tail gives $o(N)$ expected repairs. Take $\gamma$ sufficiently small compared with $\delta^2$. Subtract the cost of hitting the violating rows from the hypothesis.
+\end{proof}
+
+One may first exclude $\gamma N/2$ labels and then add successive retained rows to the space, decreasing $\gamma$ by a constant factor and reserving the dimension in advance. Thus linearly many rows of sizes at most $(1+\eta)r$ can have successive distances at least $\sqrt{(1-\eta^2)r}$ from the preceding span. The conclusion is forced on every nearly extremal sample, independently of its construction.

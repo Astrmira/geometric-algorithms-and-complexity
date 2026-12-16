@@ -1,0 +1,32 @@
+\lead{Where a sixteenth site cannot help}\label{sec:insertion15}
+The sphere enumeration at the \hyperref[cert:fifteen-sites]{fifteen-site witness} is complete. More generally, if a sample spanning $\R^3$ has no four coplanar and no five cospherical, take a nonempty proper ball trace $T$. The center region
+\[
+      \{c:\|c-p\|^2\le\|c-q\|^2,\ p\in T,\ q\notin T\}
+\]
+is a full-dimensional polyhedron after making the witness strict. It contains no line because the cross differences span all differences. Thus it has a vertex, where three independent cross equalities hold at the common distance cutoff. Exactly four affinely independent sites tie there. Interpolating a small affine correction allows any subset of the four boundary points. This proves completeness even for unbounded center regions.
+
+For the fifteen points there are $82$ exact pairs, $178$ exact triples and $198$ four-sets containing no such triple. In the following rows the designated point $i$ has no exact pair with any of the other three members of $F$,
+\[
+\begin{array}{c|ccccc}
+ i&5&9&10&11&13\\ \hline
+ F&0,5,10,11&4,6,9,13&0,5,10,14&1,4,5,11&1,5,11,13\\
+ \text{radius}&5/598&2/925&5/58&573/1126144&565/32137 .
+\end{array}
+\]
+Replacing $i$ anywhere in its closed coordinate box of the indicated radius preserves the full catalogue. Indeed for each affine or squared-norm determinant $D$ involving its row, with cofactors $c_j$ and squared-norm cofactor $c_*$ (zero in the affine case), the change at coordinate radius $r\le1$ is at most
+$r(\sum_j|c_j+2p_j c_*|+3|c_*|)$.
+The \frontierdir{ball-trace-clone-obstruction}{integer test} bounds this by $|D|/2$ throughout each box.
+
+If instead a distinct new point is \emph{added} there, omit $F$ and the new point. A triple with zero or one of the original and new copies is excluded by the original or replacement catalogue. One with both would restrict to a forbidden pair. A larger missed ball could be reduced to a triple by breaking distance ties and decreasing the radius. Thus these five neighborhoods all give $\tau_3\le11$, leaving the unrestricted sixteen-site question open.
+
+A stronger statement exchanges the two quantifiers. Move \emph{every} coordinate of \emph{every} old site independently by at most $2^{-19}$ in the displayed integer units. Then for every distinct new point anywhere in $\R^3$, some four old sites can be omitted together with it. In particular a search for $H_{16}=12$ by adjoining one point must first leave this neighborhood.
+\ifproofdetails
+
+To verify this uniform assertion write the score as $u\cdot x+b-\|x\|^2$. For each required old pair or triple impose its sign pattern weakly on $(u,b)$. The polyhedron is pointed since the augmented old sites span four dimensions. A strict old triple needs a vertex. For a new triple through a point $z$ and an old pair, positivity at $z$ requires either a vertex score positive there or a recession direction with positive linear increment there. Vertices use four independent contacts and extreme rays three, so it suffices to test four-site spheres and oriented three-site planes, permitting either side for a boundary contact.
+
+With coordinates scaled by $2^{19}$ and enlarged to integer intervals of radius one, expansion of the determinants with interval arithmetic certifies all $1\,365$ four-site determinants and leaves no uncertain off-contact signs. The possible old triple list has size 178 and leaves 198 candidate four-sets. Outside $[-55,55]^3$ the set $(1,11,13,14)$ works. Its pairs have no admissible rays and their vertex balls lie in the cube by bounding each absolute center coordinate plus radius.
+
+Inside the cube bisect successively in cyclic coordinate order. For an interval sphere score $b\cdot z+c-d\|z\|^2$ after clearing denominators, take the upper endpoint for $c$ and the positive lower endpoint for $d$. Split coordinate intervals at zero, choose the larger linear term on each side and maximize the concave quadratic at the clipped critical point. Use interval products for the plane scores. Stop when one candidate four-set has strict negative bounds for all six pairs. There are 958 closed leaves of maximum depth 26 using 38 different omissions. The tests cover boundaries and each omitted five-set contains no full triple. The \frontierdir{c5-fixed-fifteen-explicit-radius}{interval calculation} and the induced graph calculation below are replayed by \file{checks/verify_pair_local.py}.
+\else
+The \derivation{07-clones}{interval proof} uses the vertices and recession directions of the old pair score polyhedra. It covers the insertion space by an exterior region and 958 closed boxes. The insertion may be anywhere outside the fifteen perturbed sites.
+\fi

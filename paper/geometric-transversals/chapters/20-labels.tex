@@ -1,0 +1,125 @@
+\section{The exact recovery window}\label{sec:sharp-labels}
+
+We return to the binary fixed-count law of Section~\ref{sec:fixed-count}. How fast must the number of slots grow before the last label is determined? The first-order exponent comes from incident triples. The critical window requires their local probabilities, including a square-root factor, and a way to use every incident slot for refinement.
+
+Let $L=m/n$. Conditional on an incident triple at a vertex of class $d$, its number $j$ of high peers has limiting probabilities $r_{d,j}=\binom2j p^jq^{2-j} f_{j+d}$, so
+\[
+ r_0=(0,24/25,1/25),\qquad r_1=(144,24,157)/325 .
+\]
+Put $w_1=-\ln13$, $w_2=\ln(157/13)$, $b=\ln(p/q)$ and
+\[
+ t=\frac{\ln(24|w_1|/w_2)}{\ln157},\qquad
+ v_j=r_{0,j}e^{tw_j}\quad(j=1,2).
+\]
+Here $0<t<1$ and $\sum_{j=1}^2v_jw_j=0$. Define
+\[
+ J=3(1-v_1-v_2),\quad V=3\sum_{j=1}^2 v_j w_j^2,\qquad
+ C=\frac{q^{1-t}p^t}{t(1-t)\sqrt{2\pi V}},\qquad
+ \mu_n=C\,\frac{n e^{-JL}}{\sqrt L}.
+\]
+
+\begin{theorem}[Optimal errors in a fixed multiset]\label{thm:label-window}
+Suppose $L\to\infty$, $L=O(\ln n)$. The minimum expected Hamming loss is $(1+o(1))\mu_n$.
+\begin{enumerate}
+\item If $\mu_n\to\infty$, some estimator has loss $(1+o_{\mathbb P}(1))\mu_n$. For each fixed $\epsilon>0$ every estimator has loss at least $(1-\epsilon)\mu_n$ with probability tending to one.
+\item If $\mu_n\to\lambda<\infty$, for every fixed integer $h\ge0$ the maximum probability of at most $h$ errors tends to $\Pr\{\operatorname{Pois}(\lambda)\le h\}$. One estimator attains these limits simultaneously.
+\end{enumerate}
+In particular, for $JL=\ln n-\frac12\ln\ln n+z+o(1)$ at fixed $z$, optimal exact recovery tends to
+\[
+                   \exp\{-C\sqrt J\,e^{-z}\}.
+\]
+\end{theorem}
+
+Thus $1/J=0.54016991\ldots$ is the leading threshold in units of $n\ln n$. At $m=\lfloor n\ln n/J\rfloor$ exact recovery succeeds with high probability. The ratio $m/(n\ln n)\to1/J$ alone allows both limiting outcomes. Below threshold at a fixed positive ratio $a<1/J$, the error exponent is $1-aJ$. The conclusions for counts outside the displayed range follow for exact success by subsampling and monotonicity. The initializer used here can take exponential time.
+
+\subsection{Scores with the other labels supplied}
+
+Call a vertex's score $s=b+\sum_j N_j w_j$, where $N_j$ counts incident slots with $j$ high peers. Set $s=+\infty$ when $N_0>0$. This score uses the true peers. On label arrays within $n^{-1/4}$ of the prior proportion, the log posterior odds conditional on the peers differ from $s$ by $o(1)$ when finite. Indeed one flip changes $Z$ by $O(((\bar\sigma-p)^2+1/n)/n)$ by averaging a product of two centered peers over distinct pairs, and the likelihood uses $Z^{-m}$. An infinite score forces the high label. Atypical arrays have probability $e^{-\Omega(\sqrt n)}$.
+
+\begin{lemma}[Local probabilities]\label{lem:score-probability}
+Write $H_L=e^{-JL}/\sqrt{2\pi V L}$. For fixed bounded intervals of finite scores the two conditional laws, divided by $H_L$, converge on intervals to
+\[
+             e^{-t(s-b)}\,ds\quad(d=0),\qquad
+             e^{(1-t)(s-b)}\,ds\quad(d=1).
+\]
+This also holds on half-lines extending to the right for class zero and to the left for class one. For any fixed number $r$ of distinct vertices the joint version uses $H_L^r$ and the product of these measures. The part where a slot meets at least two of those vertices is $o(H_L^r)$. These estimates are uniform conditional on any typical labeling with the specified classes.
+\end{lemma}
+
+\begin{proof}
+For the specified vertices take $\theta_i=t$ in class zero, $\theta_i=t-1$ in class one. Tilt each slot by the exponential of the sum of $\theta_i$ times its score contributions, assigning weight zero to mark zero at a high vertex. Such a mark is impossible at a true low. We only integrate over finite scores. A slot meets a given single specified vertex with mark $j$ and avoids all other specified vertices with probability $(3/n)(r_{d,j}+O_r(n^{-1/4}))$. Shared slots have probability $O_r(n^{-2})$. The normalizer over $m$ slots is consequently
+\[
+       \bigl(1-rJ/n+O_r(n^{-5/4})\bigr)^m=e^{-rJL}(1+o(1)).
+\]
+Under the tilt, shared slots cost $O_r(L/n)$. The counts for marks one and two at all the specified vertices differ in total variation from independent Poisson counts of respective means $3Lv_j$ by $O_r(Ln^{-1/4})$. Indeed on each slot, replacing its rare categorical outcome by independent Poisson counts of the same means costs $O_r(n^{-2})$, then adjust the means. This additive error is $o(L^{-r/2})$. The inverse tilt $\exp(-\sum_i\theta_i(s_i-b))$ is bounded on the indicated rectangles.
+
+For completeness, if $X_j$ are the two independent Poisson counts, the law of $b+w_1X_1+w_2X_2$ on each fixed interval $I$ has mass
+\[
+                  (|I|+o(1))/\sqrt{2\pi V L}.
+\]
+Here the ratio $w_1/w_2$ is irrational by unique factorization of powers of $13$ and $157$. To see the estimate, restrict $X_1$ to within $M\sqrt L$ of its mean. The discarded contribution is at most $O_I(1/(M^2\sqrt L))$ by conditioning on $X_1$ and using the maximum point mass of $X_2$. In this strip put $y=(X_1-3Lv_1)/\sqrt L$. For each feasible integer value of $X_1$, the values of $X_2$ are the integers in a translated interval of length $|I|/w_2$. Each has scaled displacement $-w_1 y/w_2+O_I(L^{-1/2})$. By Stirling the joint mass per pair is
+\[
+  L^{-1}\bigl(\varphi_{3v_1}(y)\varphi_{3v_2}(-w_1y/w_2)+o_M(1)\bigr),
+\]
+where $\varphi_u$ is the centered normal density of variance $u$. On any fixed positive-width subinterval of $y$ the average number of feasible integers tends to $|I|/w_2$ uniformly in the starting phase. For each nonzero Fourier frequency the geometric sum of the irrational rotation is bounded independently of the block length. Approximate the periodic interval count above and below by continuous functions and then trigonometric polynomials. Riemann sums followed by $M\to\infty$ give the claimed density at zero. A single tie has probability $o(1/\sqrt L)$. The uniform $O(1/\sqrt L)$ bound on unit intervals, also from conditioning on $X_1$, permits exponentially weighted tails. Undoing the tilt proves all assertions.
+\end{proof}
+
+\subsection{Using every incident record}
+
+\begin{lemma}[An observable score]\label{lem:leave-star}
+There are scores $\widehat s_i$ computed from the list alone such that for every fixed $T>0$ the expected number of vertices where $\widehat s_i\ne s_i$ and at least one of the two scores is in the following range is $o(nH_L)$. The ranges are
+\[
+  [-T,\infty]\ \text{in class zero},\qquad
+  [-\infty,T]\ \text{in class one}.
+\]
+\end{lemma}
+\begin{proof}
+For each vertex $i$ exclude its entire star. On the other vertices choose a labeling within $2n^{-1/4}$ of $p$ hitting all the remaining slots. Use a fixed default if necessary. With probability $1-e^{-\Omega(\sqrt n)}$ every such choice at every vertex has at most $n e^{-\gamma L}$ errors for some small constant $\gamma>0$.
+
+Indeed choose $\gamma$ so that $n e^{-\gamma L}\ge n^{7/8}$. For typical truth, at distance $u\ge n e^{-\gamma L}$ at least $u/3$ true highs are labeled low. There are linearly many candidate lows. A uniform triple among the other vertices has probability at least $c_0 u/n$ to consist of candidate lows with at least one such true high, by choosing it in the first position. On these triples the planting weight is bounded below. A specified candidate passes with probability at most $e^{-c_1 L u}$ even with the star excluded. Sum over $n\binom nu$ choices using $\ln(en/u)\le1+\gamma L$ and take $\gamma<c_1/2$. The true restriction is available on typical arrays.
+
+Use these estimated peers in all the incident slots, replacing the infinite weight at mark zero by $A=\gamma L/2$. Conditional on the true array, the star size $D_i$ and the nonincident data, the star slots are still independent draws conditional on incidence. On good fits a mark changes with probability $O(e^{-\gamma L})$ per such draw by the bounded pair probabilities. Call a draw exceptional if its mark changes or its true mark is zero. For the true and for the estimated contributions $w$ separately, put $\theta=t$ on a low and $t-1$ on a high. With the same convention for the infinite mark as above, for some $\gamma'>0$ we have
+\[
+ \mathbb E e^{\theta w}\le v_1+v_2+O(n^{-1/4}+e^{-\gamma'L}),\qquad
+ \mathbb E[e^{\theta w}\mathbf1_{\rm exceptional}]=O(e^{-\gamma' L}).
+\]
+On lows a changed mark costs at most $e^{tA}$ times its probability. On highs an unchanged zero mark contributes at most $e^{-(1-t)A}$ after clipping. Other finite weights are bounded. If the scores differ there was an exceptional draw. For either score use the exponential bound on the indicated half-line, marking one exceptional draw. Given $D_i$ this costs at most
+\[
+ O_T(1)D_i e^{-\gamma'L}
+       (v_1+v_2+O(n^{-1/4}+e^{-\gamma'L}))^{D_i-1}
+\]
+for positive $D_i$. Average using the binomial law with incidence probability $(3/n)(1+O(n^{-1/4}))$. This gives $O_T(L e^{-\gamma'L} e^{-JL+o(1)})=o(H_L)$, including the negligible failure probability. The argument conditions on each vertex's own nonincident data only.
+\end{proof}
+
+\subsection{Why no joint decoder improves the window}
+
+\begin{proof}[Proof of Theorem~\ref{thm:label-window}]
+Predict high at positive estimated score. First use the true scores. By Lemma~\ref{lem:score-probability}, their expected error count is asymptotic to
+\[
+ nH_L\left(\frac{q e^{tb}}t+\frac{p e^{-(1-t)b}}{1-t}\right)=\mu_n.
+\]
+The joint estimate gives concentration when $\mu_n$ diverges, and the Poisson limit by factorial moments when it has a finite positive limit. At limit zero use the expectation. Lemma~\ref{lem:leave-star} transfers all these conclusions to the estimator. Conversely even supplying all other true labels for each coordinate separately can improve its optimal expected loss only by the mass of a shrinking interval around zero, $o(H_L)$, since the odds correction is $o(1)$. This proves optimality in expectation, including when $\mu_n\to0$.
+
+To bound the success probability of arbitrary decoders, fix $T>0$ and take the vertices with $|\widehat s_i|\le T$. Choose a maximum subset $U$ with no two vertices sharing a slot, using a fixed tie rule. This is a function of the data. Up to $o_{\mathbb P}(nH_L)$ insertions and deletions it agrees with the band of true scores $|s_i|\le T$, with matching scores on the common good vertices. Indeed Lemma~\ref{lem:leave-star} controls mismatches. Conditional on a typical labeling, the proof of Lemma~\ref{lem:score-probability} bounds a shared pair inside the true band by $O_T(e^{-2JL}L/n)$, using the tilted shared-slot estimate directly. Summing gives $o(nH_L)$. Removing mismatches and one endpoint per remaining conflict already gives a feasible subset. Maximal cardinality proves the assertion.
+
+Reveal the labels off $U$. For $i\in U$ its true score is now known. Conditional on the data and these revealed labels, even after fixing any other labels in $U$ of positive conditional probability, the log odds at each finite score in $U$ are
+\[
+ s_i+O\!\left(L\big[(n^{-1/4}+|U|/n)^2+1/n\big]\right)=s_i+o_{\mathbb P}(1)
+\]
+uniformly. Indeed every slot touches at most one unknown, the outside count differs from $pn$ by at most $O(n^{3/4}+|U|)$ with high probability, and $|U|=O_{\mathbb P}(nH_L+1)$. One may use the observable outside imbalance in this bound to make it deterministic given the revealed information. Thus every prediction, even with this extra information, errs on each successive unknown with conditional probability at least
+\[
+            (g(s_i)-o_{\mathbb P}(1))_+,\qquad g(s)=(1+e^{|s|})^{-1}.
+\]
+Take $g(\infty)=0$. The same uniform lower bound holds after marginalizing future unknowns. Coupling the successive errors by independent uniforms gives stochastic domination over a sum of conditionally independent Bernoulli variables of these lower probabilities. We may condition on a decoder's random seed.
+
+The limiting mixture density in the band, in units of $H_L$, is
+\[
+            h(s)=q^{1-t}p^t(e^{-ts}+e^{(1-t)s}).
+\]
+If $\mu_n\to\infty$, the sum of the lower probabilities divided by $nH_L$ converges in probability to $\int_{-T}^T gh$, by the one- and two-site bounds. The independent comparison sum concentrates. As $T\to\infty$ the integral tends to $q^{1-t}p^t/(t(1-t))$, giving the asserted lower bound.
+
+If $\mu_n\to\lambda\in(0,\infty)$, put $\kappa=\lim nH_L$. Counts of true scores in disjoint bounded subintervals converge jointly to independent Poisson variables with means $\kappa\int h$ on those subintervals, by the same joint estimates and mixed factorial moments. The comparison sum therefore converges to a Poisson variable of mean $\kappa\int_{-T}^T gh$. To see this first replace $g$ by a step function and thin each Poisson count independently. Then approximate uniformly, since the total count is tight, and the score replacements and odds errors cost $o_{\mathbb P}(1)$. Let $T$ grow. This bounds every fixed-radius success probability from above by the one achieved earlier. The case $\lambda=0$ is immediate.
+\end{proof}
+
+For related thresholds in independent-edge models see \cite{MNS14,ZT22,DW26}. The argument here uses the fixed number of draws, the size-dependent normalizer, multiplicities and the impossible mark in the low class. No estimate of an unknown parameter or efficient exhaustive fit is assumed.
+
+\sources{\frontierdir{b3-sharp-exact-recovery}{First-order threshold and improving swaps} and \frontierdir{b3-sharp-hamming-exponent}{posterior competitors and the loss exponent}. The local probabilities, whole-star exclusion and posterior comparison yield the prefactor and window above.}

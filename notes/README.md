@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [573 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [576 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -15,7 +15,9 @@
 
 ## 本地研究进展
 
-[138](138_ball_aperture_and_nested_obstructions.md) 固定合作者更新到 5967cb1，复核三维球并给出共同前缀的必要条件。[139](139_handbook47_relative_approximations.md) 区分手册第 9 问的两种计数，[140](140_affine_deletion_inverse.md) 研究删行后能否反推样本结构，[141](141_relative_profiles_and_spectral_inverse.md) 研究多门槛相对近似和球的两端质量，[142](142_spectral_characterization_under_restriction.md)补齐允许取限制后的谱判据。这里是研究记录，尚未改动专著的结论表。
+[合作者材料](../docs/absorption.tsv)已按 `bdcb7db` 固定。[几何问题分项表](../docs/geometry-frontiers.md)给出 C1–C7 的结论和未解边界。[260](260_affine_words_and_fiber_prices.md)、[261](261_moment_preserving_removal_and_shared_covers.md)、[262](262_modular_advantage_and_vertical_orbits.md)分别对应仿射词、保矩舍入与模关联表。[第 3 章](../docs/results.md#r03n)和[第 10 章](../docs/results.md#r10b)已纳入手册第 9、8 问。
+
+[138](138_ball_aperture_and_nested_obstructions.md) 记录 5967cb1 时的阶段检查，复核三维球并给出共同前缀的必要条件。[139](139_handbook47_relative_approximations.md) 区分手册第 9 问的两种计数，[140](140_affine_deletion_inverse.md) 研究删行后能否反推样本结构，[141](141_relative_profiles_and_spectral_inverse.md) 研究多门槛相对近似和球的两端质量，[142](142_spectral_characterization_under_restriction.md)补齐允许取限制后的谱判据。这里是研究记录，尚未改动专著的结论表。
 
 手册第 8 问先读[146 的主证明](146_sharp_ball_approximation_lower_bound.md)，对照[145 的体积定理](145_stein_frame_volume_obstruction.md)与[147 的替代推导](147_ball_lower_bound_cross_checks.md)。[143](143_ball_approximation_and_signed_compression.md) 说明哪些压缩方案等价，[144](144_local_half_mass_equivalence_for_balls.md) 处理半质量局部化。[148](148_ball_discrepancy_on_random_samples.md) 换成随机经验分布，[149](149_radius_palette_dichotomy_for_approximation.md) 限制半径表，[150](150_flatness_inverse_for_halfspace_approximation.md) 给出半空间近似的平直性逆定理。下界针对最坏有限输入，连续面积测度和自由布点另计。该组为书面研究推导，未作全链形式化。
 
@@ -57,6 +59,6 @@
 | 39、43、52、54、57 的有限问题 | [逐例对照](../docs/results.md#x43) | 区分固定点集的精确最优值、所有输入的普遍上界、最大值和指定规模的存在性下界。 |
 | 47、58 和三维导航上界 | [总稿第 17 章](../paper/geometric-transversals/chapters/17-depth.tex) · [抽样](../paper/geometric-transversals/chapters/17-record.tex) | 旧证书和缩减辅助点后的证明并存。距离贪心性能、最优覆盖间隙和一般半空间界不能混用。 |
 | 74 及固定桶合并 | [129](129_uniform_ellipse_aspect_bound.md) · [130](130_uniform_dual_ellipse_aspect_bound.md) · [131](131_ellipse_aspect_review.md) | 完整可变区间另有书面推导。固定桶 Lean 声明并不覆盖这两条统一公式。 |
-| 132–137 | [研究详表](132_research_frontiers.md) · [维数候选](133_dimension_parameter_hardness.md) · [分裂轮数](134_linear_split_rank.md) · [精确归约候选](135_navigation_transfer.md) · [算法计划](136_exact_algorithm_plan.md) · [平面无向判定](137_planar_undirected_half_charges.md) | 归约、后续加强和实验计划分开复核。有限算例不能认证一般计算复杂性结论。 |
+| 132–137 | [研究详表](132_research_frontiers.md) · [维数候选](133_dimension_parameter_hardness.md) · [分裂轮数](134_linear_split_rank.md) · [精确归约](135_navigation_transfer.md) · [算法计划](136_exact_algorithm_plan.md) · [平面无向判定](137_planar_undirected_half_charges.md) | 归约、后续加强和实验计划分开复核。有限算例不能认证一般计算复杂性结论。 |
 
 [研读稿](drafts/)保留历史版本。新增笔记沿用现有文件名与锚点，并在[主题索引](research_sources.md)中登记。对将进入稿件的命题，再单独核对范围、证据与引用版本。

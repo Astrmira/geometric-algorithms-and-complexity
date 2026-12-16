@@ -1,0 +1,91 @@
+\subsubsection{Trees, leaves and two degree thresholds}\label{sec:polar-thresholds}
+In the following estimates assume $h\ge4$ unless otherwise specified. Call the vertices of $U$ hubs and write $K=H[U]$. The drawing of $K$ can be completed to a sphere triangulation on $U$ by adding $D_1$ edges. Join components across a face, join successive neighbors in different blocks around a cut vertex and then add diagonals. Two alternating diagonals of a facial cycle cannot both exist on its other side. At most $2D_1$ of the final triangles use an added edge. At most $4D_1$ sectors of the original drawing are outside triangular regions, by subtracting three times the number of such regions from $2e(U)$. There are at most $2D_1/3$ isolated hubs.
+
+A triangular region of $K$ contains at most one low component. Otherwise contract two such components, each adjacent to all three hubs, and add an exterior star to obtain a planar $K_{3,3}$. Inserting a dummy star into every empty triangular region in the bipartite bound on $c$ shows that at most $D_2$ are empty. At most $D_3$ contain a cycle.
+
+\lead{Local tree estimate}
+For a low vertex $x$ let $u_x,w_x$ count its low and high neighbors. At threshold seven, in a triangular region with a low tree $T$, write $i$ for the number of neighbors in $T$ of a specified corner and
+\[
+    G(i)=i-3+2[i\le2]\quad(i\ge1),\qquad
+    B_T=\tfrac12\sum_T(d_x-4)(d_x-2).
+\]
+Let $E_T,N_T$ be the facial excess and degree-four or degree-five count in the interior. Then
+\[
+  \sum_{\text{corners}}G(i)\le 2(E_T+N_T),\qquad
+  B_T\le
+  \begin{cases}
+   -1/2&\text{if a specified }i=1,\\
+   1/2&\text{if a specified }i=2,\\
+   5/2&\text{always}.
+  \end{cases}                                                    \tag{2}\label{eq:local-hub}
+\]
+There is at most one root touching all three corners, by the exterior star argument. If there is one, each component after removing the root touches both boundary hubs of its sector, since removal of the root and a single hub cannot disconnect $H$. There is at most one such component in a sector. Two branching children would give a $K_{3,3}$ on contracting their two subtrees and the component towards the root, opposite their parent and the two hubs. Thus the three arms are paths, possibly empty. Each nonempty arm ends in a tip with two spokes. The root has degree three plus the number of arms present. For zero through three nonempty arms the root and tips together contribute $-1/2,-1/2,1/2,5/2$ to $B_T$. Their corner charges sum to $0,2,2,0$ respectively. A charge of two here is paid by the root's contribution to $2N_T$.
+
+Without a root, a leaf touches exactly two hubs. There are two or three leaves. For a tree of order at least three, contract the nonleaves and apply bipartite planarity to the leaves and an exterior star opposite this core and the three hubs. With three leaves they use three distinct pairs. If two shared a pair, contract the rest of the tree to one vertex. The third hub joined to an exterior star would give a third common neighbor of this vertex and the repeated pair. The only branch vertex has degree at most five. Thus $B_T\le-1$ for two leaves, $B_T\le0$ for three, and in the latter case every corner sees two leaves. For the charge, count first the two leaves in the first case, and the three leaves and branch vertex in the second, temporarily giving absent corners zero. Their charges sum to at most two and three respectively. Disk Euler counting gives
+$E_T=1+\sum_T(2-w_x)$, paying one unit without a root and at least one more in $E_T+N_T$ if there is a branch.
+In both descriptions each remaining path vertex has one or two spokes, contributes nonpositively to $B_T$, and pays one unit through $E_T$ or $N_T$. Adding its spokes increases the charge by at most two. This proves~\eqref{eq:local-hub}.
+
+\lead{Odd degrees}
+For each hub with only triangular sectors and positive core degree $j$, the sum of $i-1$ around it has the parity of $d_x$. The function $G(i)$ has this same parity as $i-1$ and is nonnegative. Charge an exceptional hub once, and an empty or cyclic region at most three times. Thus the number $o$ of odd-degree hubs satisfies
+\[
+                    o\le2(E+N)+5D_1+3D_2+3D_3.
+\]
+For $D=1$ the penalty can always be taken to be three. Only $D_1=1$ needs proof. There is then just one quadrilateral. Its two low trees touch three hubs each by equality in bipartite planarity. Each tree has at most one vertex adjacent to all three, so with $v$ interior vertices there are at most $(v-2)+(2v+2)=3v$ interior edges. Triangulation requires $3v+1$. The unit of excess saves two from the charge of the four exceptional corners.
+
+For odd $r\ge7$, let $f(s)=s(r-s)+[s\ \mathrm{odd}]$ for $0\le s\le r$ and $F(ur+b)=u+f(b)$, $0\le b<r$. The successive differences of $f$ start at $r$, then decrease by four in pairs. Thus $\sum f(s_x)\ge F(R-D)$ by concentration. Any single step of $F$ gains at most $r$, and any $D\ge2$ steps gain at most $(r-2)D$. Its differences repeat periodically, so a remaining partial period gains most at its beginning. A period gains one and absorbs the two extra units of a possible singleton remainder. Consequently
+\[
+ {\cal L}\ge \sum_U f(s_x)+(r-2)D+2[D=1]\ge F(R).
+                                                               \tag{3}\label{eq:polar-odd}
+\]
+The left side is even, giving the first bound in Theorem~\ref{thm:cofacial-finite}. When $h\le3$ the direct estimate $W\le6(k-2)+3q(q-2)/2$ suffices in the stated range. For example substitute $R=mr+b$, $m\ge25$ and $b(r-b)\le r^2/4$.
+
+\lead{A leaf count that permits cycles}
+For any threshold with $h\ge3$ set
+\[
+  X=\sum_L(w_x-2)_+,\qquad Y=\sum_L(u_x-2)_+,\qquad
+  B=\tfrac12\sum_L(d_x-4)(d_x-2).
+\]
+Bipartite planarity gives $X\le2h-4$. Let $L_i$ count vertices with $u_x=i$ and $p$ count isolated pairs. Contract the nonleaves of each component of size at least three to a core and contract each pair. On one side put the hubs and the cores. The other side has $L_1+L_0-p$ leaves, singletons and contracted pairs with at least three distinct neighbors each. Hence
+\[
+ L_1+L_0-p\le2(h+c-L_0-p)-4,\qquad
+ Y=L_1+2L_0-2c+2D_3\le2h-4-L_0-p+2D_3 .
+\]
+For $d=u+w\ge3$, $v=(d-6)_+$ one has
+\[
+ (d-4)(d-2)\le 4((u-2)_++(w-2)_+)-[u=1]-5[u=0]+v(v+2).
+\]
+For $d\ge6$ subtract $v(v+2)$ from the left to obtain $4(d-4)$. The smaller degrees follow by substitution. Therefore
+\[
+\begin{split}
+ B-\tfrac12\sum_L v(v+2)
+ &\le2X+3Y/2-c+D_3-3L_0/2\\
+ &\le5h-10+D_2+4D_3-3L_0-3p/2 .
+\end{split}                                                     \tag{4}\label{eq:polar-leaves}
+\]
+At threshold seven put $A=a_q$ for $q\ge24$. Substitution of $S_L=S_U-8h+20+2D$ gives
+\[
+ W-A(k-2)=\sum_U\left(\left(\tfrac{d_x+4}2-A\right)(d_x-2)+4A-16\right)
+              +B-(A/2-2)(20+2D).
+\]
+The parenthesis is convex in $d_x$ and at most $-5$ at both endpoints $7,q$. Hence
+\[
+ W\le A(k-12)+30-(A-4)D_1-(A-5)D_2-(A-8)D_3 .
+                                                               \tag{5}\label{eq:polar-leaf-inverse}
+\]
+For $h\le2$ use $W\le6(k-2)+q(q-2)$ directly, strictly below the uncorrected bound for $m\ge10$.
+
+\lead{Rigidity near equality}
+Within $s$ of the linear bound each defect in~\eqref{eq:polar-leaf-inverse} and each slack in~\eqref{eq:polar-leaves} is $O(s)$. In particular $2h-4-X=O(s)$. Outside triangular regions the contribution to $X$ is at most $2D_1$, by inserting a dummy star in each triangular region. Each occupied triangle contributes at most one. Thus, except for $O(s)$ triangles, each contains a tree with a root and more than two vertices, and equality holds at all its vertices in the integer inequality above. Equality forces three nonempty arms at the root and two spokes at every arm vertex. Such regions are triangulated. A hub with only these sectors has degree at least $4j\ge8$. There are only $O(s)$ exceptions by the sector count. Thus the possible equality at degree seven for $q=24$ cannot recur elsewhere. Strict convexity on the finite degree set excludes all but $O_q(s)$ further hubs of degree below $q$. At equality all hub degrees are $q$, $R=rh$ and $qh$ is even by summing the contributions from core edges, roots and arms. The same description holds for $h=3$ using the two sides of the triangle. The constructions below give the converse.
+
+\lead{The last remainder}
+Use threshold twelve, putting $M=\{x:7\le d_x\le11\}$. For $h\le2$ use $W\le11(k-2)+q(q-2)$ directly. For $h\ge3$ the identity for $R$ at the two thresholds gives $D\ge\sum_M s_x$. Write $Z=W-30-7R$. Expanding the degrees and applying~\eqref{eq:polar-leaves} gives
+\[
+\begin{split}
+ Z&=\sum_U (9+s_x^2/2)+B-(5h-10)-3D\\
+  &\le\sum_U(9+s_x^2/2)+D+\sum_M(s_x+s_x^2/2)
+   \le\sum_U(9+s_x^2/2)+9D/2 .
+\end{split}
+\]
+Above the baseline $9R/2$ the bonus $(s-3)(s-6)/2$, extended by zero on $[0,6]$, is convex and increasing. Concentrating the parts, with $D$ units of size one, proves the bound for $b\ge6$. For $b<6$ we need save at most five. With fewer than $m$ full parts, the parts are majorized by $m-1$ full parts, $r-1$ and $b+1$. This saves at least $r-5$. Otherwise $D=b$. If $\sum_M s_x<b$, the remainder is at most $2b-1+(b-1)^2/2\le T(b)/2$. With two or more parts summing to $b$ it is at most $2b+((b-1)^2+1)/2\le T(b)/2$ for $2\le b\le5$.
+
+The last case has a single additional hub of degree $6+b$ with $1\le b\le5$. Return to threshold seven. Then $D=0$ and each triangle has a low tree. At the small hub of core degree $j\ge3$ the sum of $(3-i)_+$ is at least $4j-(6+b)\ge6-b$. A deficiency of two costs at least three from the local $5/2$ bound, and one costs at least two by~\eqref{eq:local-hub}. These integer lower bounds give a loss of at least $\ceil{3(6-b)/2}$. The remaining bonus $9+b^2/2-\ceil{3(6-b)/2}$ is $T(b)/2$. Integrality gives the floor.

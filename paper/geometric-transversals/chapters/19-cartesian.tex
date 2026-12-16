@@ -1,0 +1,170 @@
+\section{Exact classification on Cartesian products}\label{sec:cartesian}
+Let $P=\prod_i X_i$ with finite ordered coordinate sets, dropping
+constant coordinates. All physical edges are available. At a site
+take as axial demands the first point in each available signed axis
+direction. For a step of length $g$ along signed coordinate $i$,
+the displacement $v$ of a paying edge has the corresponding sign
+and
+\[
+                   \|v\|^2<2g|v_i|\le2v_i^2 .
+\]
+The second inequality uses the product assumption. Thus each edge
+pays at most one such demand per end, on the same axis with opposite
+orientations if it pays both. The axial relaxation is an integral
+bipartite covering LP, since reversing signs on the backward rows
+produces a directed incidence matrix with possible singleton columns.
+
+\begin{theorem}\label{thm:axial-price}
+For unit costs the optimum on any product equals
+\[
+                \sum_i(|X_i|-1)\prod_{j\ne i}|X_j|.
+\]
+It is unique for a chain and, with at least two nonconstant axes,
+precisely when all consecutive gaps have the same length.
+The straight adjacent edges are still optimal for edge prices
+$p_s+p_u+F(|u-s|)$ with $p_s\ge0$, where the absolute value is
+coordinatewise and $F$ is nonnegative and coordinatewise
+nondecreasing. Strict coordinatewise increase gives uniqueness.
+\end{theorem}
+\begin{proof}
+The displayed number is half the number of axial demands. Straight
+adjacencies attain it since some differing coordinate can always
+improve. At equality each edge pays both ways. Its two projected
+positions on the paying axis must be adjacent, since otherwise
+the two endpoint gaps sum to at most the projected length, contradicting
+strict payment at both ends. At adjacent positions payment both
+ways is exactly the condition that the transverse displacement
+has norm less than the gap. Thus the edges between successive
+layers on each axis form perfect matchings. Uniform gaps forbid
+all shears. For unequal gaps there are gaps $g>h$ on different
+axes, by comparison with a third gap if necessary. Across the
+$g$-layer swap the connections at two sites separated transversely
+by $h$. This preserves the exact optimum. Targets differing on
+another axis still have a straight improvement, and pure axial
+targets are covered by monotonicity. The argument allows any
+admissible shears on one axis at a time.
+
+Charge the demand at $s$ the amount $p_s+F(ge_i)/2$. No edge pays
+charges exceeding its price. Straight adjacent edges attain equality.
+With strict increase only those edges are tight. The same proof
+allows a nonnegative toll for each pair of consecutive coordinate
+levels, by charging half the toll at either end. Straight edges must
+cost the endpoint prices plus that toll, other edges at least the
+endpoint prices plus the largest toll they cross.
+\end{proof}
+
+\paragraph{Arbitrary prices.}
+For a fixed source and target restrict attention to differing
+coordinates. Let $a_i$ be the first gap toward the target, $b_i$
+the opposite gap, infinite if absent. Draw $i\to j$ for $j\ne i$
+when $a_i>b_j$. A payer of an axial demand at a sink improves the
+whole target. Indeed its other components have absolute value
+less than $a_i$, by completing the square, so none can oppose
+the target. Every cycle contains a two-cycle on its vertex set.
+Choose the largest $a_i$ on the cycle and its predecessor $j$.
+The incoming edge at $j$ implies $a_i>b_j$. Thus one can test
+all sign choices at all sources by checking pairs, using the
+larger incident gap toward the target on each interior axis.
+When the tests exclude two-cycles, the axial matching is exact.
+This includes arbitrary two-row grids, products with at most
+one nonbinary coordinate and axes with ordered disjoint gap
+interiors. The full test for all prices is row containment in
+Proposition~\ref{prop:faithful-rows}.
+
+On $\{-9,0,10\}^2$, interchange the connections across $x=0,10$
+at heights $0,-9$, and make the transposed interchange as well.
+The twelve edges pay every axial demand, yet only the ordered pair
+$(0,0)\to(10,10)$ fails in the full comparison table, as direct
+substitution verifies. Pricing these twelve at zero and all other
+edges at one gives optima zero and one. Positive prices can give
+an arbitrarily large ratio. For a more general local test one may
+use pairwise nonacute demand vectors $w$ at each source for which
+$v\cdot w>0$ implies $v\cdot w\ge\|w\|^2$ for all candidates.
+Payment requires direction within an open $45^\circ$ cone, so no
+candidate pays two. Check containment to certify the reduction.
+\sources{The \frontierdir{a2-cartesian-cardinality-and-local-gaps}{slab and gap classification} and the \frontierdir{a2-axis-menu-exact}{nine-site obstruction}.}
+
+\subsection{How far must the retained demands extend?}
+\begin{theorem}\label{thm:cart-local}
+In a planar product with smallest and largest gaps $h,H$, demands
+of maximum-norm length at most $R=H^2/h+2H$ suffice for arbitrary
+nonnegative prices. The leading constant is sharp as $H/h\to\infty$.
+For $w$ the smaller number of coordinate values and
+$L=\ceil{3R/h}$, exact optimization takes
+\[
+              2^{O(w(L+1)\min(w,L+1)\log(L+2))}
+                         \operatorname{poly}(\text{input length})
+\]
+on rational inputs.
+\end{theorem}
+\begin{proof}
+After reflections let an off-axis target have coordinates $X,Y>0$
+relative to its source and let $a,b$ be the nearest gaps.
+When $X-Y\ge a$, any horizontal axial payer works, since its
+transverse displacement has smaller magnitude than its axial one.
+Similarly for $Y-X\ge b$. For an omitted target still to consider,
+both $X,Y>H+H^2/h$. Use the true corner $(a,b)$. A payer with both
+coordinates nonnegative works immediately. For a mixed payer
+$(-u,v)$ with $u,v>0$ and $v\ge b$ put $z=u/v$. Then
+$2vb-2ua>v^2+u^2$ implies $b(1-z^2)>2az$, so $z<1$ and
+$v/(v-u)<1+b/a$. Consequently
+\[
+ vY-uX\ge(v-u)Y-ua\ge vb-ua>(v^2+u^2)/2 .
+\]
+The other mixed case is symmetric. Axial targets reduce to the
+first step on their axis.
+
+Every useful edge is shorter than $2\sqrt2 R$ by the triangle
+inequality. Sweep columns with $w$ sites, pricing each edge once
+at its last column. For a live source in each retained target row,
+the covered targets are a prefix and a suffix by linearity of the
+comparison in the horizontal coordinate. Keep the two maximum
+lengths. Test that their sum covers the row on forgetting a source.
+Each column has at most $w(L+1)$ live sources across the current
+window, each with $O(\min(w,L+1))$ rows of length $O(L+1)$.
+Update both ends for a single price and keep the cheapest history
+at each profile. No later decision can use a forgotten source.
+
+\heading{The lower example}
+For integer $H\ge5$ put $a=1+1/H$, $N=H-2$, $T=NH$,
+$q=a-1/T$, $r=H-a$. Take
+\[
+ X=\{-r,-1,0,T\}\cup\{a+jH:0\le j<N\},\quad
+ Y=\{-q,0,H,2H,\ldots,NH\}.
+\]
+The extreme gaps are $1,H$. Only edges at zero can cost one.
+Make its free spokes exactly $(a,-q),(-r,H),(-1,0),(0,-q)$.
+Negative coordinates and axial targets are covered. At the old
+positive columns $x=a+jH$ and positive heights $y$, either
+$x-y\ge a$ or $y-x\ge H-a$. The first diagonal in the former case
+has dot product at least $a^2+(a-q)y$, the second in the latter
+at least $a^2+H(H-a)$, each strictly enough. At $x=T$ all lower
+positive heights still satisfy the first test. But at $(T,T)$ the
+two products are $1,aT$, both insufficient. Other sources can reach
+zero through $(-1,0)$ or directly from that site, and all other
+direct edges are free. This single missed pair forces a change from
+zero to one at radius $H^2-2H$.
+\end{proof}
+
+\paragraph{Integer strips with missing sites.}
+Let the vertical span be $H$ and let $B$ sources lack at least one
+horizontal unit neighbor. Every other source has both such edges
+forced. They pay all targets off its column. Retain only the first
+above and below within its column. Only edges of horizontal length
+at most $H$ can help there. At each exceptional source keep on
+each target row the targets of horizontal offset $|X|\le\floor{H^2/2}$
+and the first beyond in either direction. For $X>H^2/2$ a payer
+cannot have negative horizontal displacement, since the vertical
+gain is at most $H^2$. Thus these outer representatives suffice
+by monotonicity. Keep the prefix and suffix lengths at exceptional
+sources throughout. Process long edges first and sweep the short
+ones at the actual event coordinates, retaining two bits per
+ordinary source in a window of at most $(H+1)^2$ sites. This gives
+$2^{O((H+1)^2+B(H+1)\log(H+2))}$ times a polynomial, irrespective
+of the size of the empty horizontal intervals.
+\sources{The \frontierdir{a2-cartesian-weighted-locality}{first locality bound},
+\frontierdir{a2-cartesian-sharp-locality}{sharp radius},
+\frontierdir{a2-row-profile-and-thin-matching}{profile sweep} and
+\frontierdir{a2-weighted-integer-strip}{integer strip}.}
+
+\input{chapters/19-three-rows}

@@ -70,6 +70,28 @@ def programs(root=ROOT, *, current=False):
         rows["F11D"] = "paper/geometric-transversals/checks/verify_darboux.py"
         rows["N137"] = "paper/geometric-transversals/checks/verify_planar_assembly.py"
         rows["N137G"] = "paper/geometric-transversals/checks/verify_planar_drawings.py"
+        rows["FINV0"] = "paper/geometric-transversals/checks/verify_inventory.py"
+        rows["FBASE"] = "paper/geometric-transversals/checks/verify_foundations.py"
+        rows["FAP"] = "paper/geometric-transversals/checks/verify_aperture.py"
+        rows["FNEW"] = "paper/geometric-transversals/checks/verify_frontiers.py"
+        rows["FOLD"] = "paper/geometric-transversals/checks/verify_early.py"
+        rows["FLOC"] = "paper/geometric-transversals/checks/verify_pair_local.py"
+        rows["FINV"] = "paper/geometric-transversals/checks/verify_inverse.py"
+        rows["FMOD"] = "paper/geometric-transversals/checks/verify_modular.py"
+        rows["FCUT"] = "paper/geometric-transversals/checks/verify_cut_counts.py"
+        rows["FTREE"] = "paper/geometric-transversals/checks/verify_tree_channel.py"
+        rows["FSCALE"] = "paper/geometric-transversals/checks/verify_tree_scale.py"
+        rows["FPRE"] = "paper/geometric-transversals/checks/verify_prefix_profile.py"
+        rows["N139"] = "experiments/verify_relative_approximations.py"
+        rows["N143"] = "experiments/verify_ball_approximation.py"
+        rows["N19T"] = "experiments/verify_five_coordinate_tags.py"
+        rows["NAO"] = "experiments/verify_full_odd_closure.py"
+        rows["N19V"] = "experiments/verify_navigation_fibers.py"
+        rows["NAI"] = "experiments/verify_observation_inverses.py"
+        rows["NAQ"] = "experiments/verify_quantile_split.py"
+        rows["NAS"] = "experiments/verify_saturation_switches.py"
+        rows["N19S"] = "experiments/verify_split_inverses.py"
+        rows["N19C"] = "experiments/verify_vc_budget_cnf.py"
     return rows
 
 
@@ -172,11 +194,11 @@ def result_text(rows, notes, loc, en=False):
     code = "en" if en else "zh"
     out = [("# Statements and supporting evidence" if en else "# 逐项结果与证明范围"), ""]
     if en:
-        out.extend(["[Guide](README.en.md) · [中文](results.md) · [Monograph](../paper/geometric-transversals/geometric-transversals.pdf) · [Lean map](../lean/analysis/checks/Transversals.md)", "",
+        out.extend(["[Guide](README.en.md) · [中文](results.md) · [Monograph](../paper/geometric-transversals/geometric-transversals.pdf) · [Lean map](../lean/analysis/checks/Transversals.md) · [Source inventory](absorption.tsv) · [PDF pages](pages.tsv)", "",
                     "Each row is an assertion or a direction of a proof. R denotes 1/ε, or N/r at an integer threshold. H(N,r) maximizes the minimum strong net size over samples of size N. A marked sample is an example. A conditional implication retains its hypotheses.", "",
                     "The Lean column concerns the named assertion. **Core** identifies a matching principal statement. **Partial** identifies a direction or witness. **Written proof** points to an argument for which this table makes no claim of full formalization. The labels do not indicate peer review.", ""])
     else:
-        out.extend(["[研究入口](../README.md) · [English](results.en.md) · [综合稿](../paper/geometric-transversals/geometric-transversals.pdf) · [Lean 逐章对照](../lean/analysis/checks/Transversals.md) · [后续问题](frontiers.md)", "",
+        out.extend(["[研究入口](../README.md) · [English](results.en.md) · [综合稿](../paper/geometric-transversals/geometric-transversals.pdf) · [Lean 逐章对照](../lean/analysis/checks/Transversals.md) · [后续问题](frontiers.md) · [几何分项](geometry-frontiers.md) · [复核清单](absorption.tsv) · [双版页码](pages.tsv)", "",
                     "每行是一条可以单独核对的断言，可能只是一侧估计或一个指定样本。R = 1/ε，整数门槛时 R = N/r。H(N,r) 先对每个 N 点输入取强网的最小大小，再对所有输入取最大值。", "",
                     "断言性质和 Lean 对应程度分开标注。**核心有对应**只指本行的核心陈述。**部分**指方向、见证或带额外前提的结果。**另读正文**表示此处没有列出等强度的形式证明。所有标注均与期刊或会议评审状态无关。", ""])
     groups = [(1,3),(4,6),(7,9),(10,12),(13,14),(15,19),(20,20)]
@@ -205,7 +227,7 @@ def result_text(rows, notes, loc, en=False):
 
 
 def frontier_text(rows):
-    out = ["# 待研究方向", "", "[研究入口](../README.md) · [逐项成果](results.md) · [原始问题与全部子问题](../notes/132_research_frontiers.md) · [按主题查笔记](../notes/research_sources.md)", "",
+    out = ["# 待研究方向", "", "[研究入口](../README.md) · [逐项成果](results.md) · [C1–C7 分项结论](geometry-frontiers.md) · [原始问题与全部子问题](../notes/132_research_frontiers.md) · [按主题查笔记](../notes/research_sources.md)", "",
            "每行只跟踪还需要证明、检验或设计的内容。已有构造、条件定理和界可以作为起点。下列状态均不计作已解决。", "",
            "“拟开展”指列出的下一项任务尚无随仓完备结果，不能据此推断从未有人尝试。“待复核”保留已有书面推导。“已有界”仍缺匹配方向。“缺前提”明确指出条件推论的断点。“在研”列出正在研究的目标。", ""]
     for group, label in AREAS.items():
@@ -241,7 +263,7 @@ def programs_text(rows):
         links = " · ".join(f"[{ref}](../docs/results.md#{ref.lower()})" for ref in refs) or "补充例程"
         out.append(f'| <a id="{k.lower()}"></a>{k} | {entry["zh"]} | [{Path(p).name}](../{p}) | {links} |')
     out.extend(["", "## 其他实验", "",
-                "- [相对近似](verify_relative_approximations.py)与[球的绝对近似](verify_ball_approximation.py)分别核对[手册第 9 问](../notes/139_handbook47_relative_approximations.md)与[第 8 问](../notes/146_sharp_ball_approximation_lower_bound.md)。在仓库根目录执行 `python -B -X utf8 experiments/verify_relative_approximations.py` 或 `python -B -X utf8 experiments/verify_ball_approximation.py`。这里只检查指定规模的算术和恒等式，普遍界另见笔记。",
+                "- [相对近似](verify_relative_approximations.py)与[球的绝对近似](verify_ball_approximation.py)分别核对[手册第 9 问](../notes/139_handbook47_relative_approximations.md)与[第 8 问](../notes/146_sharp_ball_approximation_lower_bound.md)。在仓库根目录执行 `python -B -X utf8 experiments/verify_relative_approximations.py` 或 `python -B -X utf8 experiments/verify_ball_approximation.py`。这里只检查指定规模的算术和恒等式，普遍界见专著第 3、10 章。",
                 "- [局部切割](verify_local_cuttings.py)检查[凸墙扩张](../notes/153_convex_extensions_with_crossing_chords.md)与[切割收费](../notes/154_sharp_cuttings_under_boundary_avoidance.md)的有限例，并检查[虚交反例](../notes/162_sampled_slice_zones_and_false_supports.md)和[可见射线](../notes/163_visible_edge_walls_and_segment_envelopes.md)。[进步比例和压缩](verify_progress_frequencies.py)核对[笔记 156](../notes/156_progress_frequencies_and_common_spheres.md)至[160](../notes/160_subspaces_columns_and_continuous_encoders.md)中选定的代数与计数。在总仓根目录用 `python -B -X utf8 experiments/verify_local_cuttings.py` 和 `python -B -X utf8 experiments/verify_progress_frequencies.py` 运行。",
                 "- [竖直空隙](verify_vertical_gap_order.py)用有限有理数例子枚举[三步抽样](../notes/166_three_stage_cutting_with_ordered_vertical_gaps.md#decay)的第二步，检查实际截断、候选次序与加权收缩。运行 `python -B -X utf8 experiments/verify_vertical_gap_order.py`。",
                 "- [交点分离](verify_slice_separation.py)复算[隔断对偶](../notes/168_separating_slice_vertices_and_interval_duality.md#interval)与[截停限制](../notes/169_early_stops_with_finitely_many_directions.md#charge)。运行 `python -B -X utf8 experiments/verify_slice_separation.py`。",

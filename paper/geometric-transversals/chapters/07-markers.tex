@@ -1,0 +1,23 @@
+\subsection{How many midpoint labels can the same endpoints support?}\label{sec:midpoint-markers}
+For an odd prime $p$ retain both complete columns at $0,2$ over $\F_p$ and only a specified set of middle labels at $1$. Every affine query asks for its two endpoints and its midpoint if present. We call a middle label a marker. Requiring the hits to be cospherical with all other sites strictly outside is sufficient for strict open-ball realization by a small expansion.
+
+\begin{proposition}[Markers and precision]\label{prop:marker-price}
+Two arbitrary markers admit all $p^2$ queries with rational spheres of $O(\log p)$ bits on the cubic $X(t)=(t,t^2,t^3)$. For $p\ge5$ three markers cannot all lie with the endpoints on this cubic. Three in arithmetic progression admit all queries with one site $D=(0,1,0)$ off the cubic and $O(p)$ bits. In this last model even with arbitrary rational parameters on the cubic the maximum parameter bit length must be $\Omega(p)$.
+
+For $p\ge7$ the same three-marker layout admits a fourth marker with $p^2-(p+3)/2$ queries in all, including all queries for $(p-3)/2$ consecutive slopes after relabeling. For $p\ge181$ on these particular endpoints no other marker admits its complete matching together with exclusion on every nonmatching query, even allowing free placement and new balls.
+\end{proposition}
+\begin{proof}
+Two matchings form a Hamiltonian cycle on the endpoints, since taking one edge from each translates a column by twice a nonzero marker difference. Cut one edge and append its marker against the final endpoint, then the other marker. Thus every requested triple contains a consecutive pair. Use consecutive positive integer parameters. For an endpoint pair use both as double roots of a monic quartic $P$. For a triple take the adjacent pair as simple roots and double the last one. Write $e_i$ for the elementary symmetric functions of the four roots. Division gives
+\[
+ t^6+t^4+t^2=P(t)(t^2+e_1t+Q)+r_0+r_1t+r_2t^2+r_3t^3,\qquad Q=1+e_1^2-e_2 .
+\]
+The quotient is positive by $2(e_1^2-e_2)=e_1^2+\sum t_i^2$. Thus the residual $\|Z\|^2-r_0-(r_1,r_2,r_3)\cdot Z$ gives the desired sphere on the cubic. Two distinct contacts imply a positive radius. For three matchings there are $3p$ triples sharing no pair. Each would consume a distinct adjacency on $2p+3$ sites since a strict ball cuts at most two runs. The fourth derivative of its residual is positive.
+
+\ifproofdetails
+\input{chapters/07-marker-proof}
+\else
+Use alternating signed parameters on scales $32^{i-p-1}$ with two small markers on the curve. At the off-curve point $D$ the residual reads $e_2$ up to fourth-order error. A convex combination of two residuals gives exact contact there. A nearby fourth marker reads the sign of $r_3$ as well, for a specified partial matching. Conversely a candidate additional marker on these endpoints must pass paired tests at more than forty scales, while only four changes of the dominant term can allow ambiguity. For the bit lower bound use the two on-curve matchings to exhaust all but one adjacency. Four roots then bracket almost every remaining pair. Near the finitely many critical values of the residual, algebraic separation gives the necessary linear bit cost. See the \derivation{07-marker-proof}{root and scale estimates}.
+\fi
+\end{proof}
+The endpoint hypothesis matters. For example another five-symbol layout with four markers admits all queries and a full layout admits exactly 24, with a four-inequality obstruction for the missing query. Proposition~\ref{prop:three-columns} permits all 25 after moving the sites.
+\sources{The \frontierdir{c6-two-midpoint-labels-rational-balls}{two-marker construction}, \frontierdir{c6-three-midpoint-markers-noncyclic}{three matchings}, \frontierdir{c6-four-marker-half-slope}{partial fourth}, \frontierdir{c6-signed-scale-marker-ceiling}{fixed endpoints}, \frontierdir{c6-three-markers-coordinate-bit-floor}{height argument} and \frontierdir{c6-free-integer-four-markers}{five-symbol examples}.}

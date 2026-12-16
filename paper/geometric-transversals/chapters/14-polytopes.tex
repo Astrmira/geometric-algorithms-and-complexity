@@ -57,14 +57,37 @@ The auxiliary part is an exposed face of a zonotope. In dimension at least two i
 Each designated line still defines a facet containing no auxiliary vertex. A transversal must use at least $(1-\epsilon/2)k^N$ vertices per copy. Taking $B$ large compared with $L/k^N$ gives the required ratio.
 \end{proof}
 
-\section{A polynomial rate in the simplicial case}
-There is a different quantitative improvement when simplex facets are allowed. For fixed $d\ge5$, put $D=(d-1)^2+1$. Then there are inscribed simplicial $d$-polytopes with $\alpha=O_d(n^{1-1/D}(\ln n)^2)$.
+\subsection{A rank obstruction in the original block}
+The five-dimensional block above has a specific obstruction to
+removing its simplex facets. Write $n_0$ for its number of vertices.
+At a site originally on $y=ax+b$ we have $b=y_v-ax_v$.
+The nonconstant coefficients of the supporting functional, in the
+original lifted coordinates, are
+\[
+     (2ab-t^2,\ a^2,\ -2b,\ -2a,\ 1).
+\]
+They are quadratic in $a$ and span at most three dimensions there.
+Small displacements in both directions of a common orthogonal vector
+satisfy every designated inequality, since the inactive inequalities
+are strict. Thus intersecting those halfspaces alone loses the vertex.
 
-\begin{proof}
-Take $b=d(d-1)+1$, $M=q^b$, $H=M/q$ and $[q]\times[M]$. For each slope $1,\ldots,H$ group the sites on parallel lines. There are at most $2M$ lines per direction. In a set $U$ of size at least $16dM$, partition the occupancy on each line into groups of size $a=\floor{|U|/(4M)}$, dropping remainders. At least half the sites remain grouped per direction. The hypergraph of all $d$-subsets within groups has mean degree $s\asymp_d Ha^{d-1}$, maximum degree $O_d(s)$ and $\Delta_j\le a^{d-j}$ for $2\le j\le d$ by uniqueness of a line through a pair. Use the container lemma of Balogh and Solymosi~\cite[Theorem 3.1]{BS18} with remaining edge fraction $1/4$ and $\tau=C_d/(a q^d)$. Indeed $\Delta_j/(s\tau^{j-1})=O_d(C_d^{1-j}H^{(j-1)/(d-1)-1})$. Each container loses a fixed fraction of vertices by the maximum degree bound. Its family has log size $O_d(q^{b-d}\ln q)$. Regrouping at each of $O_d(\ln q)$ steps leaves containers of size below $16dM$ with log count $O_d(q^{D-1}(\ln q)^2)$.
+Facet normals at a vertex must span dimension five by the same
+displacement test. Each original vertex therefore needs at least
+two other incident facets. Each such hyperplane contains at most
+five original sites by the six-point determinant. There are at least
+$\lceil2n_0/5\rceil$ undesignated facets, all simplices in the
+unmodified block. Keeping the original coordinates, vertices and
+designated supports while adding vertices to eliminate all simplex
+facets requires at least that many undesignated facets containing
+new vertices. A new vertex may serve many facets. This
+\frontiersrc{facet-method-boundaries/FIVE}{obstruction} leaves the
+unrestricted five-dimensional existence question open.
 
-Retain sites independently with probability $p=c_dq^{-d}$. The expected size is $c_dq^D$ and the expected number of retained $(d+1)$-tuples on designated lines is at most $2MHq^{d+1}p^{d+1}=2c_d^{d+1}q^D$. A binomial tail and union bound give occupancy $O_d(q^{D-1}(\ln q)^2)$ in every terminal container with high probability. Choose $c_d$ small and use Markov's inequality to delete one point per excessive tuple, retaining $\Omega_d(q^D)$ sites. Choose $q\asymp_d n^{1/D}$ with a sufficient constant and trim to $n$.
+\input{chapters/14-projection}
 
-Put $z=\sqrt x$, $t=q^{-3}$, $Y=y+tz$ and $U=(Y,x,x^2,xY,z^5,\ldots,z^{d-1})$, omitting the final powers at $d=5$. On a designated line $y=jx+c$ the coordinates and the constant span the powers through $d-1$. The test $(Y-jx-c)^2-t^2x$ is zero there and exceeds $1/2$ elsewhere. Its only nonaffine term in $U$ is $Y^2$. Replace the data by $(Y,\lambda U_2,\ldots,\lambda U_{d-1})$ and use squared norm as height. Re-solving through each contact tuple preserves the other strict signs for small $\lambda$. Each determinant has magnitude $t^2$ times a Vandermonde product in distinct square roots, at least $q^{-O_d(1)}$. Thus inverse polynomial $\lambda$ and a polynomial mesh suffice. Avoid affine and cospherical degeneracies as in Theorem~\ref{thm:tetra}, then project to the sphere. An independent set avoids all designated tuples and lies in a terminal container.
-\end{proof}
-\sources{Notes 106--107. Theorem~\ref{thm:nosimplex} addresses Question 1.6 of \cite{DL}. The exponent here is a one-sided bound for Question 1.9.}
+\input{chapters/14-containers}
+\input{chapters/14-scores}
+\input{chapters/14-supports}
+\input{chapters/14-fibers}
+\input{chapters/14-euler}
+\input{chapters/14-modular}

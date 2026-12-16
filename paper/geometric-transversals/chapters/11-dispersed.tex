@@ -1,0 +1,50 @@
+\lead{Dispersed horizontal hits}
+Here is the $O(q)$ bound used for selecting points. It holds whenever $a<1$, $a\gtrsim1/\sqrt H$ and $\sqrt H/a\le q$. Write $M_j$ for the largest number of hits in a disk of radius $D2^j a$. Since $M_0<m/16$, choose the first $j\ge1$ with $M_j-M_{j-1}\ge l=m/(16j^2)$. This occurs by $\rho=2^ja\in[1,2)$ at the latest, since $\sum j^{-2}<2$. Then $M_{j-1}<m/4$. For each trace use the $M_j$ hits in one witnessing disk of radius $d=D\rho$ as its core. Every disk of radius $d/2$ misses at least $l$ core hits and any two such disks miss at least $m/2$ hits of the original trace.
+
+Fix $j$ and take a maximal family with intersections at most $b=\kappa' l$ for a sufficiently small absolute $\kappa'>0$. Assign each member to a cell by a small fixed multiple of $d$ as grid side on a core coordinate, choosing a common representative $v_0$ in each occupied square, then by a small fixed multiple of $A\rho$ as grid side on $\zeta=(w-v_0)/r$. There are $O(\rho^{-2})$ occupied cells. Indeed for any pair of members choose an exclusive core hit $v_i$ for each and make the common-radius substitution of the preceding paragraph at its own hit, using the same $r_0$ throughout. The opposite advantages over the two misses imply
+\[
+           (w'_1-w'_2)^\top M(v_1-v_2)\ge4\eta,\qquad
+                    \|r_0 M-I\|\le1/4 ,
+\]
+by integrating the negative cap Hessian. Thus the distance between marks $w'/A+v_i/D$ controls both normalized differences. Replacing $v_i,w'$ by $v_0,v_0+r_0\zeta_0$ for a bin representative $\zeta_0$ changes both normalized coordinates by $O(\rho)$, since $1-r_0/r\le B\le A$. In any one $\rho$-square of the bounded representative marks only constantly many first cells are possible and then constantly many direction bins. The exclusive hits need not be fixed in advance.
+
+In a cell put $u_i=v_i-v_0$, $s_i=\|u_i\|/d$, $\alpha_i=1/(1+s_i^2)$. Allow probability weights on hits capped by $c_i=\alpha_i/(8b)$. At its own query write $l_i$ for signed depth in units of $\eta$ and saturate the $\floor b$ largest products $c_i l_i$ on hits. The remaining mass $m_0$ is at least $7/8$. Every feasible completion beats every average of another member by at least one unit at the given query. The saturated products pay for all shared hits, the remaining mass of this average is on hits and at least $7/8$ of the other is on misses. When $b<1$ the mandatory part is empty.
+
+In coordinates $\zeta=\zeta_0+A\rho x$, $r=r_0+B y$ the score, up to a common term, is
+\[
+ \big(t_i+r[S_1(\zeta-u_i/r)-S_1(\zeta)]\big)/\eta.
+\]
+For averages with $\sum\mu_i(1+s_i^2)=O(1)$ the first and second derivatives in $x$ are $O(H\rho^2)$ and derivatives of order one or two involving $y$ are $O(W\rho^2)$. Indeed the difference vanishes at $u=0$ and its term linear in $u$ is independent of $r$. At the member's query put $p_i=\nabla S_1(\zeta-u_i/r)$, $p_0=\nabla S_1(\zeta)$ and
+\[
+ P_i=r(p_i-p_0)/d,\quad
+ L_i=\frac{\sqrt{1+\|p_i\|^2}+\zeta\cdot p_i-S_1(\zeta)}{d^2},
+ \qquad T_i=(P_i,L_i).
+\]
+The unscaled cap difference has derivatives $dP_i,d^2L_i$ in $\zeta,r$. The map $u_i/d\mapsto P_i$ is uniformly bi-Lipschitz. As a function of $P_i$, $L_i$ vanishes to second order at zero and has Hessian bounded above and below by positive constants. For two core labels $i,k$ and a third hit $l'$ with all three horizontal distances at least $d/4$, we get
+\[
+ \|P_k-P_i\|\gtrsim1,\qquad
+ \|(T_k-T_i)\times[\alpha_{l'}(T_{l'}-T_i)]\|\gtrsim1.
+\]
+For bounded $s_{l'}$ this follows by compactness, since three distinct projected points with collinear lifts contradict strong convexity. For $s_{l'}$ large the weighted third difference is nearly vertical with last coordinate bounded away from zero.
+
+Avoiding mandatory hits, choose two groups of $\Omega(l)$ core hits in sufficiently small fixed boxes of $u/d$, separated by at least $1/4$. Choose the first populated box, exclude a radius-$d/2$ disk around its representative, and repeat using the $l$ remaining core hits before deleting mandatory hits. Outside the two such disks choose $\Omega(l)$ further hits in a small box of the bounded coordinates $(\alpha_i T_i,\alpha_i)$. The pairwise separation condition across groups holds. For the normalized optional part take the following three means, where bars denote the group averages,
+\[
+             \bar T_1,\quad\bar T_2,\quad
+             (1-\bar\alpha_3)\bar T_1+\overline{\alpha T}_3.
+\]
+The last uses weights proportional to $\alpha_i$ with denominator the third group size and completes on group one. All three choices respect the caps for small $\kappa'$ since $\alpha_i\ge1/10$ on the core. The third group and mandatory hits each cost $O(1)$ in the weighted second moment. The cross product and first-edge bounds persist by the small boxes and $m_0\ge7/8$.
+
+Use $X=\sqrt H\,\rho$, $Z=\sqrt{1+W\rho^2}$ and $Y=(Xx,Zy)$. Here $X\gtrsim1$ and $Z=O(X)$. For the scores in units of $\eta$ add a common multiple of $\|Y\|^2$ to obtain convex averages $G$, using the derivative bounds with weights held fixed. Marks $Y+\nabla G$ lie in a box of dimensions $O(X),O(X),O(Z)$, with different members separated by a constant. Within one member the scales of the first two gradient coordinates relative to $P_i$ are comparable to $X$, while the last scale is $Bd^2/(\eta Z)$, comparable to $Z$ when $W\rho^2\ge8$. Then the full triangle of means has area $\Omega(XZ)$. Otherwise use the first edge of length $\Omega(X)=\Omega(XZ)$. A maximal constantly separated subset thus has $\Omega(XZ)$ marks per member. Packing gives $O(X)$ members per cell and $O(\sqrt H/\rho)$ in total. A local VC net at relative threshold $b/(2m)$ costs $O(j^2\ln(2j))$ per member even when $b<1$. Summing against $2^{-j}$ proves the claim.
+
+\lead{Intervals with $W\ge\sqrt J$}
+The following argument gives $O(q\ln(2+\min(W,E/q)))$ per band in this range. If $a=1$, the ordinary $O(q\ln(2+J+W))$ estimate suffices. Indeed $W=1$ or $E/q\ge\sqrt W$, and $J\le W^2$. For points this ordinary estimate follows from the palette bound. For balls one may use~\eqref{eq:win-affine} on $O((2+J+W)^2)$ horizontal query boxes of side a small multiple of $D/(1+J+W)$, with a single reference direction per box, and count shallow halfspace traces on each restriction. Use the sampling and repair argument of Lemma~\ref{lem:aperture-count}. This ordinary estimate also treats bounded $J$ and bounded $W$.
+
+Otherwise set $K'=a\sqrt W=\max(1,E/q)$. For points, after the dispersed case, clip to one square of side $Da$ containing a constant fraction of the hits. Take a representative $v_0$ in that square. Group also by the $a$-square of $(v_0+r_0\zeta)/A$. Within this group $p=-\nabla S_1(\zeta)$ has diameter $O(Aa)$. Subdivide at side $c'Aa/(K')^2$ in $p$ and into $\ceil{(K')^2/c'}$ equal parts in radius. The normalized error of~\eqref{eq:win-affine} is
+\[
+ O\big((c')^2 J a^4/(K')^4+c' W a^2/(K')^2\big)=O(c').
+\]
+Count the participating labels in each group on the sample of the lemma. A participating label determines its point square and its own pulled query is within $O(a)$ in normalized units of the group's pulled query. By keeping this hit and deleting the other sampled hits we can count these incidences by the win estimate with interchanged $A,D$ at the single radius $r_0$. The cost before subdivision is $O(q+\sqrt H/a)=O(q)$.
+
+For balls call a trace dispersed if no disk of radius $Aa$ in the directions $(w_i-v)/r_i$ contains $m/16$ hits. Take a maximal family of such traces at overlap $\floor{m/64}$. Comparing the extremal optional groups after saturation of that many top hits, as in the deep case above, gives a gradient segment of length $\gtrsim a$ in $G_i$ units. Otherwise trimming four such groups leaves more than $m/16$ hits in a direction disk, by the Lipschitz inverse of $-\nabla S_1$. With gap $g$ the mark estimate costs $O(\sqrt H/a)$ and a constant-size net in each member suffices. For all other traces grid $v/D$ at side $a$. At a reference $v_0$ within the square the directions still contain a constant fraction in one bin of side $Aa$, because relative motion is $O(BDa)$. Clip to that bin. For fixed square these bins partition labels. Subdivide the query square at physical side $c'Da/(K')^2$ and use a new reference there. The direction diameter is still $O(Aa)$ and~\eqref{eq:win-affine} costs $O((c')^2(Ja^4+Wa^2)/(K')^4)$ in units of $\eta$. The participating labels over all square-bin pairs again cost $O(q)$ before subdivision by the win estimate.
+
+In both cases $c'$ can be fixed sufficiently small. Subdivision multiplies the count by a polynomial in $1+K'$ and halfspace counting gives $O(q(1+K')^C)$ restricted clips. The full-depth sampling and repair give the desired logarithm since $K'\le\sqrt W$. This completes the estimates in the wide interval range.

@@ -1,0 +1,49 @@
+\subsection{Continuous measurements and a finite choice of answers}\label{sec:fiber-price}
+
+How many alternatives make up for a lost real coordinate? Consider the following way of storing the vector $Ax$ for $x\in[0,1]^n$. First record a continuous function $f(x)\in\R^k$. At each value of $f$, allow a list of $J$ affine spaces of dimension at most $u$ in $E$. The stored answer may be any point of any one of these spaces. Only $f$ has to be continuous. Thus the index in the list can depend on the whole input and so can the coefficients in the chosen space. Write $J_A(k,u,t)$ for the smallest list length giving uniform norm error at most $t$. For $u=0$ the list consists of points.
+
+\begin{theorem}[Dimension and list length]\label{thm:width-list}
+Let $s>0$. Assume for some $r$-dimensional subspace $Z$ that
+\begin{equation}\label{eq:two-volumes}
+ |\{x\in Q_n:\|Ax\|\le s\}|_n\ge e^{-Cn},
+ \qquad
+ |\{x\in Z:\|Ax\|\le s\}|_r\le e^{Cn}.
+\end{equation}
+For $0<\epsilon\le1$ and $0\le k,u\le n$,
+\[
+ e^{-C'n}\epsilon^{-(r-k-u)_+}
+ \ \le\ J_A(k,u,\epsilon s)\
+ \le e^{C'n}\epsilon^{-(n-k-u)_+}
+\]
+where $C'$ depends only on $C$. In the lower bound, for each encoder a single fiber gives the bound for every $\epsilon$ and $u$.
+\end{theorem}
+
+\begin{proof}
+Write $H$ for the body on the left of~\eqref{eq:two-volumes}. For each fixed $D\ge1$, $A(D\sqrt n B_2^n)$ has a cover by $e^{O_D(n)}$ balls of radius $2s$. Indeed preimages of centers separated by more than $2s$ support disjoint translates of $H$, in a Euclidean ball of radius $(D+1)\sqrt n$ and hence volume $e^{O_D(n)}$. To obtain the upper bound record the first $k$ coordinates, use the next $\min(u,n-k)$ freely and cover the image of the remaining cube. Within a coarse ball this image lies in a normed space of dimension at most $(n-k-u)_+$. Refining by volume comparison costs at most $(1+8/\epsilon)^{(n-k-u)_+}$.
+
+\lead{A large neighborhood of one fiber}
+For the lower bound take $k+u<r$. Apply the Gaussian waist theorem in the form of \cite[Theorem~1.1]{AKWaist} to $f\circ\Phi:\R^n\to\R^k$, where $\Phi$ applies the standard normal distribution function coordinatewise. The map $\Phi$ is $1$-Lipschitz and sends standard Gaussian measure to uniform measure on the cube. There is a single value $b$ such that for every $\epsilon\in(0,1]$ the $\epsilon\sqrt n$ neighborhood of $f^{-1}(b)$ in the cube has volume at least
+\[
+ \Pr\{\|g_k\|\le\epsilon\sqrt n\}\ge(c\epsilon)^k
+\]
+for a standard $k$-dimensional Gaussian $g_k$. The last estimate uses $[-\epsilon,\epsilon]^k$. At $k=0$ take the whole cube.
+
+\lead{An upper bound for the same neighborhood}
+Suppose the image of this fiber fits a list of $J$ affine $u$-spaces to error $\epsilon s$. In each coarse ball covering the image of the cube, approximate the relevant part of each space by at most $(1+12/\epsilon)^u$ points to accuracy $\epsilon s$. This uses only that the part lies within $\epsilon s$ of a ball of radius $2s$. The images of the perturbations of Euclidean norm at most $\epsilon\sqrt n$ have a cover by $e^{O(n)}$ balls of radius $2\epsilon s$, by scaling the first cover. Thus the neighborhood maps into at most $J e^{O(n)}\epsilon^{-u}$ balls of radius $4\epsilon s$.
+
+Slice the preimage of each ball in the cube by translates of $Z$. Each slice has volume at most $(8\epsilon)^r e^{Cn}$ by taking differences and using the right side of~\eqref{eq:two-volumes}. The orthogonal projection of the cube onto $Z^\perp$ has volume at most $e^{O(n)}$ by the Euclidean ball bound. Hence $(c\epsilon)^k\le J e^{O(n)}\epsilon^{r-u}$. The fiber used in this argument was chosen before the precision and the lists.
+\end{proof}
+
+\begin{corollary}[All weights on the same grid]\label{cor:all-grid}
+Let $A$ record all ball counts on the full grid of Section~\ref{sec:mass-radii}, with the maximum norm. Use $L_*$ reciprocal radii in $[1/2,1]$ separated by at least $h$, $1\le L_*\le m$, or take all radii and put $L_*=m$. Write $s=F_{L_*}(n)$. Then uniformly
+\[
+ \left|\ln J_A(k,u,\epsilon s)-(n-k-u)_+\ln(1/\epsilon)\right|
+             \le C_d n .
+\]
+In particular a continuous encoder losing a fixed fraction of the $n$ coordinates cannot achieve $o(s)$ count error on all weights, even with $e^{O(n)}$ possible decoded points at each code. For all radii this conclusion holds on the grid itself. No deletion of grid sites is needed.
+\end{corollary}
+\begin{proof}
+The paired coloring and binary rounding give the first volume in~\eqref{eq:two-volumes} at a constant times $s$. For the other volume the rows $v$ in Section~\ref{sec:mass-radii} already have the two bounds~\eqref{eq:frame-Z} on all of $\R^n$ with $Q=L_*$. Use the section calculation~\eqref{eq:span-volume} directly on their law. That calculation uses the moment bounds only, with the kernel on row $L^2$ weighted by this law. It requires neither sampling nor discarding rows. Since $\sup_v|\langle v,x\rangle|\le 2^{J_0+1}\|Ax\|_\infty/\sqrt{nh}$, where $J_0$ is the difference order parameter of Section~\ref{sec:thin-filters}, the second volume is bounded by $e^{O_d(n)}$. Changing either body's radius by a fixed factor costs at most another $e^{O_d(n)}$ by dilation. Apply Theorem~\ref{thm:width-list} with $r=n$.
+\end{proof}
+
+It is important that the input to the encoder consists of all weights in a cube. A single fixed empirical average is one vector. For one such vector the list can consist of its value alone. The deletion hypothesis in Theorem~\ref{thm:six-forms} explains how an assertion about averages can give a theorem on the cube.

@@ -1,0 +1,52 @@
+\subsection{Changing the constraints as the sample shrinks}\label{sec:joint-colors}
+
+We first record the packing calculation, used again in the inverse direction. A family on $m$ labels of traces of size at most $K$, mutually at symmetric difference greater than $t$, has size
+\begin{equation}\label{eq:direct-pack}
+                  O(m^a K^b/t^D),\qquad 0<t<K\le m.
+\end{equation}
+Indeed \eqref{eq:direct-pi} bounds VC dimension by a constant $v\ge1$. A unit-distance graph of traces has at most $v$ edges per vertex. Split on the last coordinate, project, and take the union and intersection of the two layers. Their edge totals dominate the within-layer edges. The intersection has dimension at most $v-1$ and one cross edge per vertex, proving the assertion by induction. With integer multiplicities, summing over all superlevels bounds the sum of smaller endpoint weights by $v$ times total weight.
+
+For $B$ traces draw $s=\ceil{4vm/t}$ labels without replacement. If $s\ge m$, \eqref{eq:direct-pi} suffices. Otherwise expose all but a marked random label, leaving $B'$ distinct traces. In a class of $l$ preimages let $l_x$ contain an unexposed label $x$. Its total splitting weight is at least $\sum_x l_x(l-l_x)/l\ge(l-1)t/2$. Marking the coordinate of a unit edge therefore gives $vB\ge st(B-\mathbb E B')/(2m)$. At most $B/4$ preimages in expectation have restricted size above $4Ks/m$. Apply \eqref{eq:direct-pi} to the remaining distinct traces, numbering at least $B/4$ for some restriction, to get \eqref{eq:direct-pack}.
+
+\begin{lemma}[A simultaneous balanced coloring]\label{lem:common-color}
+On $n$ labels let $k_i=np_i\ge1$, $z_i=p_i^{-a}/n$, with boundedly many entries per dyadic mass bin. To the indices with $z_i\le1$ assign $w_i>0$ with $\sum w_i\le1$. Fix any pairing, leaving one label aside if necessary. Opposite signs can be assigned in each pair so that, for all $i$ and integers $l\ge0$, every $|F|\le2^l k_i$ has
+\begin{equation}\label{eq:color-cost}
+ |\chi(F)|\lesssim 2^{l/2}\sqrt{k_i}
+ \begin{cases}
+ (z_i/w_i)^{1/(2D)},&z_i\le1,\\
+ \sqrt{\ln(2+z_i)},&z_i>1 .
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+The quantity $z_i$ is recomputed at each sample size. For small $z_i$ the proof uses packing chains on the labels still free, with an exact first level. A large $z_i$ needs a different treatment. We initially control each link of a chain on the original labels throughout one walk. Only when few pairs remain do we replace that chain by a local one. Each mass has its own switching time.
+
+\ifproofdetails
+\input{chapters/03-walk}
+\else
+\lead{Proof outline}
+A sub-isotropic walk \cite{Bansal19} allows an adaptive choice of at most a quarter of the live dimension in linear constraints. A fixed link of length $t$ reaches discrepancy $u$ with probability at most $2\exp(-c u^2/t)$ over the whole walk. Protect a link once it reaches its barrier. For $z_i>1$, at packing radii $2^{l-j}k_i$, allocate barriers of order $\sqrt{2^{l-j}k_i(\ln(2+z_i)+j)}$. Keep them until the live dimension is about $n z_i^{-3/(a-1)}$. By \eqref{eq:direct-pack} the expected total number of hits, divided by the dimension at each switch, is summable over the masses. On the live labels use initial squared error budgets proportional to $(m^{a-1}k_i^b2^{(b+1)l}/\beta_i)^{1/D}$ for $m$ live pairs, with $\beta_i$ proportional to $w_i$ or $1/z_i$ after a switch. These errors sum geometrically. The \derivation{03-walk}{full proof} handles overloads by restarting local chains at the current point, preserving the cumulative estimates.
+\fi
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:common-price}]
+While $n>A T$, apply Lemma~\ref{lem:common-color} and retain the positive member of each pair. Here $k_i\ge1$ since $B_i\ge1/p_i$. A count $|F|$ on the paired part changes to $(|F|+\chi(F))/2$. An unmatched label costs at most a constant in count units. Use the first covering $l$ to bound the change of frequency relative to $\max(p_i,\mu(F))$ by the $l=0$ right side of \eqref{eq:color-cost} divided by $k_i$, up to a constant.
+
+Fine entries have $z_i\le1$. If $b>0$ use weights proportional to $(B_i/M)^{D+1}$, giving relative change $O(\delta_i(M/n)^{(D+1)/(2D)})$. For $b=0$ replace all fine requirements by a single sufficient one at $p=1$ with absolute tolerance $\min_{\rm fine}p_i\delta_i$. Its power bound equals $M$ and we assign it constant weight.
+For coarse entries with $z_i\le1$ assign weights proportional to $\sqrt{z_i}$. These are summable by dyadic sparsity, and the relative change is $O(1/\sqrt{k_i})$. For $z_i>1$ use $z_i\le L_i/\ln(2+L_i)$. In both cases the change is $O(\delta_i\sqrt{H/n})$.
+
+Each step thus changes a frequency $x$ by at most $e_n\delta_i\max(p_i,x)$ with $e_n=O(\sqrt{T/n})$. The denominator grows by a factor at most $1+e_n$. In reverse, successive sizes at least double. Take $A$ large enough that $\exp(\sum e_n)-1\le1/2$. This gives the retained half tolerances, including the discarded odd labels, and hence the full table.
+\end{proof}
+
+\lead{A second way to read the fine charge}
+For the power bound alone set $t_0=1$, $g_j=g(t_j)$ and, while $g_j>2g(0)$, take $t_{j+1}$ to be the largest solution of $g(t)=g_j/2$. The ratios $g(t)/t$ are nonincreasing, so $t_{j+1}\le t_j/2$. Use bands $(t_{j+1},t_j]$, including everything down to zero in the last band. Put
+\begin{equation}\label{eq:profile-cost}
+ P^{D+1}=\sum_j t_j^b g_j^{-2D},\qquad
+       \omega_j=t_j^b g_j^{-2D}/P^{D+1}.
+\end{equation}
+The full envelope, including redundant requirements, determines this quantity. Write $U_i=p_i^{-(D+a)/(D+1)}\delta_i^{-2D/(D+1)}$ even in the coarse range. Then
+\[
+ P\asymp
+ \begin{cases}(\sum_i U_i^{D+1})^{1/(D+1)},&b>0,\\
+ \max_i U_i,& b=0,\end{cases}
+\]
+using the retained indices. Indeed each $t_j$ can be charged to a retained tolerance within a factor two of the minimum. For one index, the terms above $p_i$ grow geometrically, and those at or below $p_i$ have $g_j\asymp p_i\delta_i$ and occur boundedly often. Conversely charge every $p_i$ to its band. There $p_i\delta_i\ge g_j/2$ and the sum of $p_i^b$ in that band is $O(t_j^b)$ for $b>0$. For $b=0$ use the geometric increase of $g_j^{-2D}$. Thus $s_X(g)=O(P)$ as well. A single long plateau needs only one band.

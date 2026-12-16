@@ -1,0 +1,68 @@
+\subsection{Changing the point at infinity}\label{sec:inversion-spectrum}
+For the 135 grid sites of Proposition~\ref{prop:prefix-optima}, allowing more balls has raised the minimum from $61$ to $87$. Is it enough to hit all balls in just one coordinate chart? Write $X_i$ for the sites and
+\[
+       V(x)=(x,\|x\|^2,1),\qquad Y_i(p)=(X_i-p)/\|X_i-p\|^2.
+\]
+Only poles $p$ distinct from the sites are considered. A signed cap has condition $l(V(x))>0$ for some real linear form $l$. Every such trace occurs as a bounded ball in some chart. Indeed make finite ties strict, put the pole strictly outside the cap and substitute the inversion. The coefficient of the quadratic term is negative. Empty and full traces can be realized directly. Conversely the preimage of a ball is a signed cap, also for compositions of inversions and similarities.
+
+\begin{theorem}[One change at a wall]\label{thm:chart-steps}
+In dimension $d\ge2$ take at least $d+2$ sites with every $d+2$ lifts $V(X_i)$ independent. For poles consider the walls
+\[
+        V(p)\in\operatorname{span}\{V(X_i):i\in I\},\qquad |I|=d+1 .
+\]
+The trace family is constant on each open cell. At a transverse crossing of just one wall, away from sites, at most one trace is gained and at most one lost. Hence at every fixed threshold the transversal number changes by at most one between adjacent cells. In particular the set of its values on open cells is an integer interval.
+\end{theorem}
+\begin{proof}
+Discard exact traces $T$ with no strict signed-cap separator on the sites alone. For every remaining nonempty trace write $s_i=1$ on $T$, $s_i=-1$ off it. The trace is absent after inversion exactly when
+\[
+                         V(p)\in\operatorname{cone}\{s_i V(X_i)\}.
+\]
+Indeed a realizing form needs the signed site values positive and the pole value negative. If the pole lies outside the cone, perturb a weak separator strictly negative there by a small positive multiple of the strict site separator. The cone is pointed and full dimensional, with exactly $d+1$ generators on each facet. Thus membership can only change at a wall. At a simple crossing the expression for $V(p)$ in the wall basis has no zero coefficient, since otherwise one could replace that generator with a site off the wall. The signs there force $s_i$ on the basis. The side occupied by the cone forces every other sign. This leaves at most one trace per direction of change. Adding one qualifying trace costs at most one selected site, so comparison through the common family gives the jump bound. The walls are distinct spheres or hyperplanes. A generic polygonal path between open cells avoids their pairwise intersections and the sites and crosses transversely, proving the last assertion.
+\end{proof}
+
+\begin{theorem}[Computer-assisted, three sites per query]\label{thm:chart-grid}
+For the stated integer grid the following hold.
+\begin{enumerate}
+ \item The minimum size of one labelled net working in every finite M\"obius chart is $87$. There are exactly $16$ such optima, with $77$ labels in all of them and $38$ in none. One fixed choice of $23$ labels can be moved arbitrarily, keeping the sites distinct, while retaining the same upper bound in all charts.
+ \item Starting with the bounded balls in the original chart, exactly three additional signed-cap traces are needed to force every size-$87$ net to work in all charts. All three occur as balls in the chart $p=0$.
+ \item The bounded-ball optimum on open pole cells assumes every integer from $76$ through $87$. For almost every sufficiently small fixed horizontal offset $(a,b)$, as $p=(a,b,z)$ runs up the ray $z<0$, it visits the subsequence
+ \[
+                     87,86,\ldots,76,77,\ldots,86 .
+ \]
+\end{enumerate}
+This does not locate the global minimum over poles. Nor do the specified triples have to survive a change of chart.
+\end{theorem}
+
+\lead{A single triple at the transition}
+On the vertical axis let $A,B$ be the smaller and larger roots, respectively, of the \emph{two different} polynomials given by the rows $L,R$ below evaluated on $V(0,0,z)$. Let $C$ be the larger root for the third row. The table gives the coefficients of $z^2,z,1$, in that order.
+{\scriptsize\[
+\begin{array}{c|r@{\;}r@{\;}r}
+L&-323030637951&-3436376250719002199&-7672967784349062974225874\\
+R&-14158527408763883&-2443634862820594183922689&-8582301163364617893197825978726\\
+C&-49306046106698035&-18084889952957076245786373&-120963351378384435697367063916774
+\end{array}
+\]}
+Thus $A,C,B$ lie respectively in $(-7450,-7449),(-6816,-6815),(-3587,-3586)$ in thousands of grid units. The optimum is $76$ on $[A,C]$ and $77$ on $(C,B]$. Adding just the trace $(78,80,107)$ to a common list of $3\,487$ strict triples suffices for the second lower bound. In particular the endpoint $C$ belongs to the smaller value.
+
+\begin{proof}[Proof and certificate for Theorem~\ref{thm:chart-grid}]
+For any proposed net $S$ and any triple $T$ outside $S$, a missed range containing $T$ is excluded if
+\[
+          V(p)\in\operatorname{cone}\big(V(T)\cup(-V(S))\big),
+\]
+where $V$ on a set denotes its lifted vectors. A positive dependence among these signed vectors excludes a strict separating cap for every pole. These tests require a subset of the omitted labels to be hit by the putative range, so they also exclude violations by larger ranges.
+
+For the common optima, $2\,478$ six-site dependences obtained by signed maximal minors cover all $16\binom{48}{3}$ triples of the proposed omissions. For the first omission one can avoid the \frontierdir{c7-signed-optima}{specified 23 selected labels} in all dependence supports. The remaining $64$ selected labels still exclude each free triple. To prove exhaustiveness, enumerate omissions of size $48$ using the $6\,793$ strictly realized triples. The local maxima on the five recorded groups are $(13,12,12,14,12)$. Thus the five deficits sum to $15$. The pairwise necessary lower bounds on their sums leave $1\,744$ profiles. Enumerating compatible subsets leaves $10\,033$ candidates. Only the sixteen certified complements survive the three additional triples
+\[
+                  (0,8,39),\qquad(36,39,65),\qquad(107,109,133).
+\]
+These are exterior traces excluding the origin, so inversion there realizes them by bounded balls. For necessity the \frontierdir{c7-two-chart-minimum}{three recorded omissions} each give an actual ordinary optimum failing one extra test. Their pairwise intersections of sizes $34,27,30$ contain no signed cap trace of size at least three. Indeed, for the ordinary tests one checks equality of convex means of positions and a weakly larger squared norm mean on the omitted side. For the intersections one checks equality in both means against the complement. Each added cap can therefore remove at most one of these three optima.
+
+\ifproofdetails
+\input{chapters/07-pole-proof}
+\else
+For the vertical interval the \derivation{07-pole-proof}{pole certificates} check cone membership for every omitted triple on a polytope containing the required lifts. They give matching lower bounds by finite triple lists and a five-group enumeration, including the switching triple precisely to the right of $C$. The same argument gives $86$ near the origin. The original value $87$ persists under coordinate changes of size at most $2^{-48}$, using strict integer ball margins and perturbation bounds for the $1\,006$ systems above.
+\fi
+
+All $346\,700\,277$ five-row determinants of the lifted grid are nonzero modulo $2\,147\,483\,647$. Pairwise horizontal determinants are nonzero there as well, so the vertical axis lies in no wall. Take an off-wall point of the axis in $[A,C]$. It has an open neighborhood with value $76$. For a distant pole $p=r u$ with $\|u\|=1$ the similarity taking $Y_i$ to $(I-2uu^\top)(r^2Y_i+p)$ gives $X_i+O(1/r)$ uniformly. Thus the distant value is $87$. Almost all small horizontal offsets avoid projected wall intersections, projected tangencies, exceptional vertical planes and the sites. Theorem~\ref{thm:chart-steps} on the resulting ray gives the asserted visits.
+\end{proof}
+\sources{The \frontierdir{c7-grid-exact-87-open-stability}{perturbation argument}, \frontierdir{c7-inversion-spectrum-76-87}{cone and determinant test}, \frontierdir{c7-vertical-optimum-phase}{vertical transition} and \frontierdir{c7-pole-lens-77}{two inequalities for a fixed net}.}

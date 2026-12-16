@@ -1,0 +1,119 @@
+\section{Losing the grouping but keeping pairs}\label{sec:shadow}
+
+Record each pair present in at least one triple, with no multiplicity. A pair in just one graph triangle is \emph{private} to it. In this section $m/n\to c\in(0,\infty)$.
+
+\begin{proposition}\label{prop:private-triple}
+In either law, keep every triangle with a private pair. With high probability this recovers the complete multiset in polynomial time.
+\end{proposition}
+\begin{proof}
+A spurious triangle has its three pairs witnessed elsewhere. In a literal triangle a nonprivate pair yields a cycle through the slot in the incidence graph. Its length is four if another slot supplies the other triangle and six if two other slots supply its two new edges. Two such pairs give two distinct cycles. Completing all incident edges of their at most five slots gives a connected graph of cycle rank at least two. With $j$ slots and $v$ original vertices, $3j-(j+v)+1\ge2$, so $v\le2j-1$. The probability is $O(n^{j+v-3j})=O(1/n)$ by bounded slot weights on typical labels. A repeated triple also has probability $O(1/n)$. Thus every literal triangle even has two private pairs with high probability.
+\end{proof}
+
+\subsection{A fixed retention probability}
+
+Retain each distinct pair with probability $h$, independently across physical pairs. In particular, a pair occurring in two slots receives the \emph{same} decision. Put $s(h)=3h^2-2h^3$.
+
+\begin{theorem}\label{thm:thinned-shadow}
+For fixed $h$, if $c\,s(h)\le1.192$ the two observed graph laws have total variation $o(1)$ and every estimator has vanishing squared centered overlap in expectation. If $ch^3\ge1.42$, consistent detection and nonvanishing correlation are possible by exhaustive fitting.
+\end{theorem}
+\begin{proof}
+For the upper result, assign each repeated pair its first occurrence coin. The number of extra pair occurrences has bounded expectation. Thus the fully retained slots differ by $O_{\mathbb P}(1)$ from an independent thinning at rate $h^3$. Spurious triangles have bounded expected count from the six-cycle estimate, and repeated triples are negligible. The observed triangle list differs from this independent list by $O_{\mathbb P}(1)$ entries. The fit proof of Theorem~\ref{thm:fixed-count} allows a doubled tolerance, and its strict entropy gap extends to a neighborhood of nonpositive overlaps by continuity.
+
+For the lower result take $0<h<1$, since the endpoints follow directly. Initially use independent coins per occurrence. Order each slot's three positions uniformly and reveal its coin pattern. Reveal its three names if at least two pairs survive, its one retained pair for a singleton, and no name otherwise. Call this report $G$. For a fully revealed slot count all three pairs as visible, even a missing one. The full slots alone have vanishing variation and no recovery by Theorem~\ref{thm:fixed-count} and binomial concentration. Equality in the density condition is allowed because all the rate comparisons at $1.192$ have strictly positive margins and hence persist in a fixed neighborhood.
+
+\lead{Singletons}
+The density of a retained single ordered pair $i,j$ against uniform distinct choices at fixed labels is
+\[
+  \ell_\sigma(i,j)=\frac{1+\sqrt B\,x_\sigma(i)x_\sigma(j)
+              (n\bar x_\sigma-x_\sigma(i)-x_\sigma(j))/(n-2)}{Z_\sigma}.
+\]
+Restrict temporarily to $|\bar x_\sigma|\le M/\sqrt n$ with $M$ fixed. The normalizer is $1+O_M(n^{-3/2})$. The pair density has mean one, and the uniform cross moment minus one for two arrays is
+\[
+ B\bar x_\sigma\bar x_\tau
+   \left[(\overline{x_\sigma x_\tau})^2+O(1/n)\right]+O_M(n^{-3/2}).
+\]
+For $O(n)$ singleton slots the product cross moment is bounded and tends to one in posterior probability since the two-replica overlap after the full slots vanishes. This overlap conclusion survives the restriction. If its posterior mass is $w$, the restricted law assigns probability at most $\delta/\Pr(\text{restriction})$ to $w<\delta$. On the complement the two-replica integral increases at most by $\delta^{-2}$ at given data. Thus the conditional squared likelihood against independent uniform pairs tends to one in expectation. On the diagonal its bounded second moment transfers nonrecovery on the joint law by Cauchy--Schwarz. Let $M\to\infty$. We have proved both conclusions for $G$.
+
+\lead{Unseen pair coincidences}
+We give the additional step needed for total variation with physical coins. Call a slot pair a hidden collision if the slots share a pair of names which is invisible in at least one of them. Conditional on the pattern of coins, let $k_i\in\{0,1,3\}$ count visible pairs in slot $i$, and put
+\[
+        \Lambda_n=\frac1{\binom n2}
+                     \sum_{i<j}(9-k_i k_j).
+\]
+In either law the probability of no hidden collision conditional on $G$ and the labels is $e^{-\Lambda_n}+o_{L^1}(1)$.
+
+To prove this assertion, condition on typical labels and the patterns, and complete the hidden names twice independently given $G$. Count coincidences of specific position pairs invisible on at least one side, once in each completion. A specified pair of positions has unordered mass $(1+o(1))/\binom n2$ uniformly by the displayed pair density. Hence the expected count in either copy is $\Lambda_n+o(1)$. In any fixed mixed factorial moment, disjoint pairs of slot indices give the product of means up to $o(1)$. For a connected component of $j\ge3$ slots, expose the two copies together along a spanning tree. Each fresh slot costs $O(n^{-2})$ to match a prescribed pair in the required copy. The sum is $O(n^{j-2(j-1)})=o(1)$. In a two-slot component, two different matches in one copy require all three names to agree and cost $O(n^{-3})$. A second match in the other copy costs at least one further factor $O(1/n)$ after the first copy and visible data are fixed. Indeed at least one specified position is still hidden and each possible name has conditional probability $O(1/n)$, even for a visible low-low pair. Thus only isolated single matches survive. Along each subsequence with convergent mean the two counts converge to independent Poisson variables. Their joint void probability and the one-copy void probability prove the conditional assertion by the second moment.
+
+\lead{Simulating a common coin}
+For clarity, on the full latent roster mark every slot involved in a repeated pair and let $D$ be their number. Require every marked slot to be fully revealed, and weight this event by $s(h)^{-D}$. Given the roster this has mean one. Redraw all pair coins of these marked slots, using one fresh coin per physical pair. All other slots use their own coins. This experiment gives exactly the physical law.
+
+On the required event, $G$ identifies the marked slots from visible repetitions, no singleton participates in a visible repetition, and there are no hidden collisions. Conversely the latter two conditions ensure the required event. Write $D_G$ for the number of slots in visible repetitions. With a cap $D\le K$ the distribution before redrawing is therefore obtained from $G$ by the observable weight
+\[
+  \mathbf1_{\{\text{no visible repetition involving a singleton},\ D_G\le K\}}
+       s(h)^{-D_G} e^{-\Lambda_n}
+\]
+up to $o(1)$ in total mass norm, by the conditional assertion. The weight is bounded for each fixed $K$. Redrawing uses only the report. Consequently the two capped physical laws are close in variation, and nonrecovery persists since the weight approximation holds jointly with the labels. The removed mass is $O(1/K)$ under each physical law by the expected number of repeated pairs. Let $K$ increase.
+\end{proof}
+
+\sources{\frontierdir{b3-pair-shadow-exact}{Private pairs} and \frontierdir{b3-thinned-pair-shadow}{singletons and repeated pairs}. The two independent completions and reweighting strengthen the lower conclusion to vanishing variation.}
+
+\subsection{Rare erasures with heterogeneous probabilities}
+
+Give each physical pair $\{i,j\}$ a known deterministic symmetric weight $0\le w_{ij}\le K$ and erase it independently with probability $\epsilon w_{ij}$, where $\epsilon\to0$. The weights may change arbitrarily with $n$. Let $\mu$ be the average over distinct ordered pairs and $\Gamma$ the average squared row mean, excluding the diagonal. For four uniformly chosen distinct leaves let $M$ be the expectation of
+\[
+              \max_P\,\prod_{\{i,j\}\in P}w_{ij}
+\]
+over the three perfect matchings $P$. Define $M^+$ by choosing in addition a fifth distinct vertex $a$ as center and independent prior labels on all five vertices. Multiply each $w_{ij}$ inside the maximum by $f(\{a,i,j\})$ before averaging. Put $T=n\epsilon^2\Gamma$ and define
+\[
+          S(A)=\exp\!\left[-3cT-\frac92 c^2 n\epsilon^2
+                              \left(\mu^2-\frac A3\right)\right].
+\]
+
+\begin{theorem}[The two obstructions to incidence recovery]\label{thm:weighted-stars}
+If $T=O(1)$, the optimal probability of reconstructing the entire triple multiset is $S(M)+o(1)$ under the null and $S(M^+)+o(1)$ under planting with the true labels supplied. A polynomial procedure ignoring labels attains $S(M)+o(1)$ under planting. For $c\le1.192$ this is also optimal there without labels. For $T\to\infty$ even the supplied-label optimum tends to zero under either law. Thus success tends to one exactly when $T\to0$, including arrays whose average erasure weight vanishes.
+\end{theorem}
+
+For $w=1$ the two obstructions in the null exponent are $3cn\epsilon^2$ and $3c^2n\epsilon^2$. With labels the mean success per ambiguous star is $M^+/3=25993/46875$, by summing over 32 labelings. If $w=1$ within each of $r$ equal known blocks and zero between blocks, the null exponent is instead $-3cn\epsilon^2/r^2-3c^2n\epsilon^2/r^3+o(1)$ at bounded $T$, for fixed $r$. Two erased leaf pairs from different blocks have a unique compatible grouping.
+
+\begin{proof}
+Couple each physical pair to its first occurrence coin. The chance of any discrepancy in the entire roster is $O(\epsilon)$ since there are $O(1)$ expected repeated occurrences beyond the first. We can hence use independent occurrence masks. Work on typical labels when relevant.
+
+\lead{Rates}
+A slot leaving only one pair has probability
+\[
+       3\epsilon^2\bigl(\Gamma+O(1/n+\epsilon\Gamma)+o_{\mathbb P}(\Gamma)\bigr)
+\]
+when $n\Gamma\to\infty$. Indeed requiring distinct leaves changes the average product of the two missing weights at a common vertex by $O(1/n)$. The product of weights is nonnegative, so retaining the third pair changes it by at most a relative $K\epsilon$. In the planted average the centered cubic term has variance $O(n^{-3})$ by orthogonality on distinct supports, and $Z_\sigma=1+o_{\mathbb P}(1)$. At all scales the probability is bounded by $O(\epsilon^2\Gamma)$ by dropping the distinct-leaf restriction in the numerator. An empty slot costs another factor $O(\epsilon)$ relative to this upper bound.
+
+If $T\to\infty$, or $T$ stays bounded away from zero, then $n\Gamma\to\infty$. On any singleton event reveal the other slots, the true labels and the visible pair of the first singleton selected by slot statuses. The unnormalized probability of a specified pair and missing endpoint is $O(\epsilon^2/n^3)$. Summing one maximum for each pair and dividing by the singleton rate bounds optimal success by $O(1/(n\Gamma))$. The order of the other statuses reveals nothing about the missing endpoint. When $T\to\infty$ a singleton occurs with high probability, proving that case.
+
+\lead{The remaining graph}
+Assume $T=O(1)$. Empty slots are negligible. No partly erased slot lies on an incidence cycle of length four or six with high probability, since the number of such cycles has bounded expectation and each is affected with probability $O(\epsilon)$. Thus private triangles extract exactly the intact triples. Delete their pairs. On the event of no singleton the remainder consists of wedges, each a two-edge path. Two wedges sharing two vertices have expected count $O(\epsilon^2)$. The expected number of pairs sharing any vertex is $O(n\epsilon^2\Gamma)$. Indeed a given vertex $i$ is in a wedge with probability $O(\epsilon(\mu+\bar w_i)/n)$ per slot, by summing the missing weight according as $i$ is center or leaf, with $\bar w_i$ its row mean. A further wedge meeting either of the two costs $O(\epsilon)$ summed over slots, so connected triples of wedges are negligible. For an isolated wedge, or two sharing a vertex other than two centers, the grouping into paths is forced by the end edges. Only a four-star, two wedges with common center, leaves three choices.
+
+\lead{Marked four-stars}
+For two specified slots the leading factor for both being wedges with a common center is $9\epsilon^2/n$ times the average product of their two missing weights over distinct ordered center and leaves, including the two triple weights under planting and dividing by $Z_\sigma^2$. This follows by specifying the center position in each slot. Retention of the four spokes changes it by a relative $O(\epsilon)$, and using five distinct names instead of independent leaf pairs costs $O(1/n)$ inside the average. Shuffling the four leaves mixes the three possible pairings equally. Write $W_P$ for the product before maximizing, using the triple weights when labels are given. A choice of $P$ is correct with conditional weight $W_P/\sum_{P'}W_{P'}$. Tuples of zero total weight never occur. In the occurrence experiment a report revealing the remaining slots and the isolated four-stars without their groupings is invariant under these three choices. It can give the two slot indices without assigning paths to them. The order multiplicity and the four retained factors cancel. This proves the matching upper bound for a decoder given the report. The private-triangle algorithm sees the same choices outside the exceptional events, so attains that bound by maximizing $W_P$.
+
+Here are the estimates allowing sparse erasure arrays. The mean product for a fixed pairing is $\mu^2+O(1/n)$, also under independent label marks since each triple weight has mean one conditional on its center. For any of the relevant bounded scores, including the maximizing score, the squared mean fluctuation of its average over the label array is $O((\mu^2+1/n)/n)$. Indeed disjoint tuples have zero covariance. For each first tuple only an $O(1/n)$ fraction of second tuples meet it, and the first score is bounded by a constant times the sum of the three weight products. Multiplying the standard deviation by $n\epsilon^2$ gives $O(\epsilon\sqrt T+\epsilon^2)=o(1)$, since $\mu^2\le\Gamma$. Thus the expected number of incorrectly grouped stars conditional on typical arrays is
+\[
+              \frac92 c^2 n\epsilon^2(\mu^2-A/3)+o_{\mathbb P}(1)
+\]
+with $A=M$ or $M^+$ as appropriate. If one maximizes the weight product alone under planting, its marked average still uses $A=M$ by conditional mean one.
+
+The count of wrong choices and the singleton count have asymptotically independent Poisson laws with the displayed means and $3cT$, along subsequences where the means converge. For the former take a fixed rule at ties. In each joint factorial moment disjoint slot choices factor conditional on labels. An overlapping component of at least three wedges contributes $O(T\epsilon)$ or less by adding one incident wedge at a time. A singleton cannot be a wedge. These bounds also give vanishing exceptional probability at $T\to0$ directly. Equivalently, for optimality with the report one may take only isolated center collisions as ambiguous, without revealing any counterfactual unmasked edges. The joint void probability gives $S(A)+o(1)$.
+
+\lead{Without labels at low density}
+A final issue is that the other triples may give information about the labels on an ambiguous star. For $c\le1.192$, after observing all but any fixed number of slots, any fixed number $j$ of distinct prescribed names has posterior label law at expected variation $o(1)$ from the prior. To see this, expand in products of standardized centered spins on the $j$ names. For every nonempty subset of size $l$, its squared posterior moment averaged over distinct names has expectation
+\[
+ \mathbb E\,\mathbb E_{\pi^{\otimes2}}
+           (\overline{x_\sigma x_\tau})^l+O_l(1/n)=o(1).
+\]
+Use the replica estimate in Theorem~\ref{thm:fixed-count}, typical margins, and exchangeability to obtain the assertion for each fixed tuple. Extra masks on these observed slots are independent of labels given the slots.
+
+For rigor under selection of the stars, cap their number at a fixed $k_0$. For each $k\le k_0$, specify the $k$ disjoint slot pairs and their disjoint five-tuples, and reveal all other slots and masks. Grouping-independent restrictions such as isolation of the components only decrease the ensuing absolute-error bound. For a particular pairing its likelihood contains the product of the $2k$ triple weights divided by $Z_\sigma^{2k}$. Replacing the conditional expectation of this factor by one costs $o(1)$ uniformly in the specified names in mean over the remaining data, by the preceding argument. Indeed the prior mean of the product is one, and on a fixed neighborhood of the typical margin we have $Z_\sigma$ bounded away from zero and tending to one in probability. Outside it the prior mass is exponentially small and the reciprocal grows at most polynomially for fixed $k$ since a nonempty array has $Z_\sigma=\Omega(1/n)$. Summing the absolute errors costs at most
+\[
+               o(1)\,O_k\!\left((n\epsilon^2(\mu^2+1/n))^k\right)=o(1).
+\]
+This follows by dropping disjointness in the sum of the nonnegative weight products. There are only $3^k$ choices of grouping. Taking maxima of posterior masses changes the success probability by at most the total absolute error. Hence maximizing only the missing-weight products is optimal up to $o(1)$ even with this report. Bounded expected star count allows $k_0\to\infty$. This proves the low-density equality. For larger densities the gap between the two formulas can depend on information in the rest of the list.
+\end{proof}
+
+\sources{\frontierdir{b3-critical-pair-erasure}{Homogeneous erasure}, \frontierdir{b3-inhomogeneous-pair-erasure}{heterogeneous star scores} and \frontierdir{b3-critical-erasure-low-density}{the low-density posterior}. The row second moment $T$ allows vanishing mean weights in all three estimates.}

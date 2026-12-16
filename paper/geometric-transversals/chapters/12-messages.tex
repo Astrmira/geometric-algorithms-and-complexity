@@ -1,0 +1,54 @@
+\section{How much information must survive?}\label{sec:scale-messages}
+Let $\mathcal F$ be a family of nonempty rows on $n$ labels, with transversal $\tau$. Put $(By)_F=|F|^{-1}\sum_{i\in F}y_i$ and take uniform independent bits $y_i$. No regularity is imposed on the prediction rule.
+
+\begin{proposition}[Cost of a prediction]\label{prop:message-hit}
+For $0<\epsilon<1/4$ and an absolute constant $K$,
+\[
+ H=-\ln\sup_z\Pr(\|By-z\|_\infty\le\epsilon)
+ \quad\Longrightarrow\quad
+               \tau\le K(2\epsilon n+\sqrt{nH}).
+\]
+If $\tau\ge cn$, for some $\epsilon,\eta,\beta>0$ depending only on $c$, outside probability $e^{-\beta n}$ every prediction from a prescribed list of at most $e^{\beta n}$ affine spaces of dimension at most $\beta n$ fails by more than $\epsilon$ on a family of transversal at least $\eta n$.
+\end{proposition}
+\begin{proof}
+Take the set of successful inputs for a best $z$. By the convexified Sauer--Shelah theorem \cite{SzTal}, its convex hull projects onto a set containing $[1/2-2\epsilon,1/2+2\epsilon]^I$ with at most $K(2\epsilon n+\sqrt{nH})$ omitted coordinates. A row wholly inside $I$ would have oscillation at least $4\epsilon$, though the successful interval has length $2\epsilon$ even on the convex hull.
+
+If all failures meet one set of at most $\eta n$ labels, the rows avoiding that set still have transversal at least $(c-\eta)n$. Project each affine space to these rows. Predictions accurate there lie in the ball of radius two in maximum norm. Its intersection with the space has an $\epsilon$-net of size at most $(1+8/\epsilon)^{\beta n}$ by volume comparison. Apply the first part at tolerance $2\epsilon$ and take a union bound. Choose first $\epsilon$ small compared with $c/K$, then $\eta,\beta$ small so the binary entropy of $\eta$ and the two list costs fit into the exponential bound.
+\end{proof}
+
+If every row has at least $h$ entries, transversal $\eta n$ among failures implies at least $(\eta n/2)(1-\eta/2)^{-h}$ failed rows, by sampling at rate $\eta/2$ and repairing each miss. Conversely adding one common label to every row reduces the transversal to one. Conditioning on its bit retains the old lower bound at half the tolerance since each old average has coefficient at least $1/2$. This example concerns arbitrary tables.
+
+\begin{theorem}[One law across scales]\label{thm:scale-messages}
+Use a separated list in Theorem~\ref{thm:scale-blocks}. Put $w_x=\sigma^i/n_i$ on $D_i$, zero elsewhere, for fixed $0<\sigma<1$, and normalize each original query by its own mass,
+\[
+                 L_F(y)=\frac{\sum_{x\in F}w_xy_x}{\sum_{x\in F}w_x}.
+\]
+For any sublist $J$ and any fixed real prediction $z$, there are constants $\epsilon_0,\eta,b>0$ independent of $J,N,z$ such that
+\[
+ \Pr\left(\forall i\in J,\quad
+   \tau_{D_i}\{F\cap D_i:F\in\mathcal F_i,\ |L_F(y)-z_F|>\epsilon_0\}<\eta n_i\right)
+           \le e^{-b\sum_{i\in J}n_i}.
+\]
+Write $\tau_i$ for the transversal of the restricted rows on $D_i$ and $m=\sum_i|D_i|$. For fixed $0<\alpha<1$, choose $\sigma$ sufficiently small depending also on $\alpha$. Every continuous $f:[-1,1]^m\to\R^q$, $q\le\sum_i\tau_i-\alpha m$, has an antipodal coincidence with
+\[
+        f(v)=f(-v),\qquad
+        \max_{i,F\in\mathcal F_i}|L_F(v)|
+          \ge\frac{\alpha}{8\ceil{\log_2(8/\alpha)}} .
+\]
+Finally the families can be chosen to contain $\Theta(\sum_i n_i)$ rows which, multiplied in group $i$ by $\sqrt{\ln n_i}$ after normalization, have $\Omega(\sum_i n_i)$ singular values bounded below by a positive constant.
+\end{theorem}
+
+\begin{proof}
+There are no earlier hits. The coefficient of the ordinary average on $F\cap D_i$ is bounded below by a positive constant, since its mass is $\asymp\sigma^i/R_i$ and the later mass is $O(\sigma^{i+1}/((1-\sigma)R_i))$. Also $\tau_i\ge(c/2)R_i\ln R_i$. Fix the later bits. On the current block the test is an affine rescaling of the ordinary average. Apply Proposition~\ref{prop:message-hit} and integrate out the earliest requested block first. All later tests are independent of that block. Iteration proves the probability bound and a union bound allows a list of $e^{(b/2)\sum_{i\in J}n_i}$ messages at half the exponent.
+
+For the continuous claim make the later mass fraction at most $\alpha/8$. Start at $x=(\alpha/4)\mathbf1$ in the unit cube and preserve its sum. While the number $l$ of fractional entries exceeds $q+1$, on those entries put $D_{aa}=\min(x_a,1-x_a)$. The clipped sphere map in Theorem~\ref{thm:six-forms} on $\Sph^{q+1}$ has at least $l-q-1$ saturated coordinates. Apply Borsuk--Ulam to $(f(Dz),\sum_a(Dz)_a)$ with zeros off the active entries. This gives $v=Dz$ preserving the sum with $f(v)=f(-v)$. The better of $x\pm v$ leaves at most $(l+q+1)/2$ entries fractional. If all these directions had smaller output, after at most $T=\ceil{\log_2(8/\alpha)}$ updates each average would exceed $\alpha/8$. Its own block would contain a positive entry. But the total support would be at most
+$\alpha m/4+q+1+\alpha m/8<\sum_i\tau_i$ for large $m$.
+
+For the spectrum, first fix the families. Select rows successively inside each family as in Corollary~\ref{cor:one-thinning}, using the current span as an additional constraint. To justify staying inside the family, apply the middle rounding argument in Theorem~\ref{thm:scale-blocks} to that span alone. Its exceptional rows cost less than the family's transversal. In the scaled matrix the restriction to $D_i$ is the old normalized row times a factor bounded above and below by positive constants. Process blocks from last to first. Later rows vanish on $D_i$, so the orthogonal distances remain bounded below. The squared norm on $D_j$ is $O(\sigma^{2(j-i)}n_i/n_j)$ for $j\ge i$. Summing and applying the same determinant argument proves the spectral claim.
+\end{proof}
+
+Taking every sufficiently large fixed number of steps among expensive dyadic thresholds retains a positive fraction of them. The sum of the block sizes, however, is comparable to the largest. Moreover the law on $X$ used for $L$ is nonuniform. These implications leave open how many expensive thresholds a single three-dimensional sample can realize.
+
+\lead{Changing the loss}
+For rows of size at least $h$ and $b$ prescribed query laws $\pi_j$, one common message suffices for root mean square error $\epsilon$ separately under each law with binary entropy at most $Cb\exp(-c'\epsilon^2 h)$ when $\epsilon\sqrt h$ is large. Indeed use the singular-vector records of Theorem~\ref{thm:query-laws} for $\operatorname{diag}(\sqrt{\pi_j})B$, of squared Hilbert--Schmidt norm at most $1/h$, on signs $2y-\mathbf1$. At recording threshold $c''\epsilon\sqrt h$ for sufficiently small $c''>0$, two inputs with identical records differ by at most $\epsilon$ in each required norm. Output one representative's predictions. By Markov on the negative log probability, retaining at most $2^{Cb\exp(-c'\epsilon^2 h)/\zeta}$ messages covers probability $1-\zeta$. On a single block with $h\gtrsim\ln n$, even $n^{1+\xi}$ laws for sufficiently small $\xi>0$ permit $o(n)$ bits with probability tending to one. Uniform accuracy at the fixed small tolerance of Proposition~\ref{prop:message-hit} requires linearly many bits.
+\sources{Notes 159--161 and 261.}

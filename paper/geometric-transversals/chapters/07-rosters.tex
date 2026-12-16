@@ -14,7 +14,7 @@ for arbitrary affine functions $f_i$, one per query.
 \end{proposition}
 \ifproofdetails
 \begin{proof}
-The \recent{c6-p7-full-layout-45/cert.txt}{integer certificate} starts with the 21 sites in column order. Each of the next 45 rows gives $i,j,d,C_1,C_2,C_3,r$ for a center $C/d$ and squared radius $r/d^2$. With $z=dp_u-C$, the smallest signed slack among the 945 comparisons of $r$ with $\|z\|^2$ is $371820551020780000000$. For a coordinate displacement bounded by $h$, subtract $2dh\|z\|_1+3d^2h^2$ from each signed slack. At $h=98/100$ the smallest residual times $10^4$ is $15493149548796000000000$.
+The \recentfile{c6-p7-full-layout-45/cert.txt}{integer certificate} starts with the 21 sites in column order. Each of the next 45 rows gives $i,j,d,C_1,C_2,C_3,r$ for a center $C/d$ and squared radius $r/d^2$. With $z=dp_u-C$, the smallest signed slack among the 945 comparisons of $r$ with $\|z\|^2$ is $371820551020780000000$. For a coordinate displacement bounded by $h$, subtract $2dh\|z\|_1+3d^2h^2$ from each signed slack. At $h=98/100$ the smallest residual times $10^4$ is $15493149548796000000000$.
 
 The missing $(i,j)$ are $(2,4),(2,5),(3,5),(4,3)$. For each, the final four rows give positive weights on four ordered pairs $(a,b)$ with $a$ prescribed inside and $b$ outside. They satisfy
 \[
@@ -24,7 +24,7 @@ The missing $(i,j)$ are $(2,4),(2,5),(3,5),(4,3)$. For each, the final four rows
 Subtracting the squared distances from any center and summing gives the same negative number. This proves exactness on the original layout. All the integer data for this calculation are also in the proof of \file{Roster.exact_count}.
 
 \lead{Stability of the upper bound}
-Number a test here by $7a+b$ with $a=i$ and $b=i+2j$ its endpoint labels. Its third label is $4(a+b)$ modulo seven. Write $s_{iu}$ for the sign $+1$ on a prescribed member of test $i$ and $-1$ otherwise. A finite set of inequalities can be made strict by lowering each affine constant slightly. The four \recent{c6-p7-free-height-stresses/supports.txt}{supports} in the following table have disjoint test sets.
+Number a test here by $7a+b$ with $a=i$ and $b=i+2j$ its endpoint labels. Its third label is $4(a+b)$ modulo seven. Write $s_{iu}$ for the sign $+1$ on a prescribed member of test $i$ and $-1$ otherwise. A finite set of inequalities can be made strict by lowering each affine constant slightly. The four \recentfile{c6-p7-free-height-stresses/supports.txt}{supports} in the following table have disjoint test sets.
 \[
 \begin{array}{lrr}
  \toprule
@@ -76,9 +76,9 @@ There are three further integer configurations with the following exact counts o
 In the last row 42 remains an upper bound for every assignment of middle labels by a Latin square, including all independent column relabellings.
 \end{proposition}
 \begin{proof}
-For the \recent{c6-four-full-matchings-p7/four.txt}{first row} the five site coordinates record the column, field label and spatial position. The last 49 rows give the test, integer center and squared radius. All 882 signed margins are at least 6875. For the \recent{c6-p7-five-markers-48/cert.txt}{second row} use the scaled comparisons of Proposition~\ref{prop:forty-five}. Only $(5,3)$ fails. Its four positive multipliers cancel the center and give a strictly negative sum of squared norm differences.
+For the \recentfile{c6-four-full-matchings-p7/four.txt}{first row} the five site coordinates record the column, field label and spatial position. The last 49 rows give the test, integer center and squared radius. All 882 signed margins are at least 6875. For the \recentfile{c6-p7-five-markers-48/cert.txt}{second row} use the scaled comparisons of Proposition~\ref{prop:forty-five}. Only $(5,3)$ fails. Its four positive multipliers cancel the center and give a strictly negative sum of squared norm differences.
 
-In the \recent{c6-p7-42-of-49-full-sites/cert.txt}{third row} index the middle sites by twice their field labels. The last seven records exclude distinct endpoint pairs. Six certificates compare endpoints alone, so no choice of a middle label can help. The remaining pair consists of the two endpoints labelled zero. Their midpoint is the middle site labelled zero and must be included by convexity. The seventh certificate rules out keeping just this middle site with those endpoints. Every Latin square uses each endpoint pair once and the preceding 42 rows attain the bound for the indicated cyclic labelling.
+In the \recentfile{c6-p7-42-of-49-full-sites/cert.txt}{third row} index the middle sites by twice their field labels. The last seven records exclude distinct endpoint pairs. Six certificates compare endpoints alone, so no choice of a middle label can help. The remaining pair consists of the two endpoints labelled zero. Their midpoint is the middle site labelled zero and must be included by convexity. The seventh certificate rules out keeping just this middle site with those endpoints. Every Latin square uses each endpoint pair once and the preceding 42 rows attain the bound for the indicated cyclic labelling.
 \end{proof}
 These three rows and Proposition~\ref{prop:forty-five} use four different configurations. In particular the second row supplies no upper bound for five markers at freely chosen sites.
 
@@ -114,10 +114,8 @@ This bounds the absolute row sums of $\Delta M M^{-1}$ strictly below one throug
 
 For each unordered partition choose the class containing the first label and then the class containing the first unused label. Among $66512160$ choices, discard any with five or more pairs between two classes lacking a completion in the third. There are $30133$ left. Fixing one label, the triples using it must form a matching on the other two classes. Compute the maximum size by augmenting paths, sum over the seven labels of each class and discard a partition if any sum is at most 44. For the last 22 partitions, the data give at most 44 pairs meeting all eligible triples in each case. Linearity finishes the verification.
 \end{proof}
-Both propositions concern prescribed configurations. Whether a single layout in $\R^3$ realizes all 49 queries is open here.
+The upper bounds in these propositions depend on the specified configurations.
 
-\lead{Symmetry of a complete three-column realization}
-Suppose that for a prime $p\ge5$ each affine query on three columns of $p$ distinct labels is an exact ball trace in $\R^3$. All $3p$ sites are distinct. We allow closed balls here. Let $G$ be the permutations of the sites induced by Euclidean isometries preserving the requested triples as a family. No equivariance of the witnesses is assumed.
 \else
 For center $C/d$ and squared radius $r/d^2$ subtract $2dh\|dp-C\|_1+3d^2h^2$ from each signed integer slack at error $h$. At $h=0.98$ all 945 residuals are positive. Four disjoint sets of queries have positive weights satisfying
 \[
@@ -125,10 +123,23 @@ For center $C/d$ and squared radius $r/d^2$ subtract $2dh\|dp-C\|_1+3d^2h^2$ fro
 \]
 for the prescribed signs $s_{iu}$. These identities cancel all signed margins for tests $f_i(p_u)>H_u$ with affine $f_i$ and arbitrary common heights. Each support must lose one test. In the normalized balance system the weighted row sum of the inverse times the perturbation is at most $510/1021<1/2$ for coordinate error $51$. Hence the inverse series keeps every weight positive. The integer inequalities are checked in \file{Roster.free_ceiling}.
 
-Keeping both endpoint columns and only four or five middle labels gives, on two other specified samples, respectively $21+28$ and $14+34$ realized pairs plus triples. With all seven middle labels a further example has maximum 42 even under Latin square relabelling. A different 21-point example admits at most 44 triples in a linear family after \emph{any} partition into three sevens, even allowing complements of balls and halfspaces and coordinate errors up to 2000. It attains 44 for errors up to one using ordinary balls. Signs of lifted dependencies leave 526 triples. Of $66\,512\,160$ partitions the pair test leaves $30\,133$, the matching test 22, and a cover by 44 pairs certifies each remainder. These are bounds on the indicated configurations. Realizability of all 49 on freely chosen sites remains open.
+Keeping both endpoint columns and only four or five middle labels gives, on two other specified samples, respectively $21+28$ and $14+34$ realized pairs plus triples. With all seven middle labels a further example has maximum 42 even under Latin square relabelling. A different 21-point example admits at most 44 triples in a linear family after \emph{any} partition into three sevens, even allowing complements of balls and halfspaces and coordinate errors up to 2000. It attains 44 for errors up to one using ordinary balls. Signs of lifted dependencies leave 526 triples. Of $66\,512\,160$ partitions the pair test leaves $30\,133$, the matching test 22, and a cover by 44 pairs certifies each remainder. These are bounds on the indicated configurations.
 
-Suppose that for a prime $p\ge5$ each affine query on three columns of $p$ distinct labels is an exact ball trace in $\R^3$. All $3p$ sites are distinct. We allow closed balls here. Let $G$ be the permutations of the sites induced by Euclidean isometries preserving the requested triples as a family. No equivariance of the witnesses is assumed.
 \fi
+\lead{Moving the sites and restricting the directions}\label{sec:roster46}
+Index a request by its endpoint labels $i,j$ so its middle label is $4(i+j)\bmod7$. A \frontierdir{c7-p7-full-layout-46-coplanar-direction-obstruction}{different placement} realizes exactly 46 requests on all 21 sites. At denominator $10^{11}$ the least signed slack in the 966 integer squared-distance comparisons is $886860672556247624$. For each of $(2,5),(3,6),(4,3)$ four positive rational weights on comparisons of a member $a$ to a nonmember $b$ satisfy
+\[
+                 \sum w(a-b)=0,\qquad
+                 \sum w(\|b\|^2-\|a\|^2)<0 .
+\]
+This contradicts simultaneous preference for the members at any center for these sites. With sites free the interval is $[46,49]$.
+
+In contrast, let three groups of $n$ distinct points each lie on three lines whose directions span at most two dimensions, with arbitrary offsets. Any Latin square of requests loses at least $\floor{(n-1)^2/4}$ triples, leaving at most 40 for $n=7$. Indeed selecting a single site in a group requires it to be uniquely nearest there. The projection of the center onto the line direction must lie in that site's ordered interval. Parallel directions allow at most $2n-1$ simultaneous pairs from the two groups. Otherwise orient two independent directions so that the third is a positive combination. After ordering all groups, whenever both row and column strictly increase between retained cells, the symbol cannot decrease.
+
+Call the first $k$ symbols low. In column $j$ the number $p_j$ of high symbols among the first $k$ rows equals the number of low symbols below them, and $\sum p_j=k(n-k)$. If some high symbol in the top $k$ rows survives, let $a$ be its first surviving column. All early highs to the left and all late lows to the right must be lost. This costs at least $k(n-k)-\min(k,n-k)$, also valid if none survives. Take $k=\floor{n/2}$. For sites of norm at most $P$ moved by at most $\delta$ to such lines and centers of norm at most $B$, the bound still applies to witnesses with within-group squared-distance advantage exceeding $4(B+P)\delta+2\delta^2$, by expanding the two squared scores. The center bound matters here.
+
+\lead{Symmetry of a complete three-column realization}
+Suppose that for a prime $p\ge5$ each affine query on three columns of $p$ distinct labels is an exact ball trace in $\R^3$. All $3p$ sites are distinct. We allow closed balls here. Let $G$ be the permutations of the sites induced by Euclidean isometries preserving the requested triples as a family. No equivariance of the witnesses is assumed.
 \begin{theorem}\label{thm:roster-group}
 The group has order at most four. The kernel of its action on columns has order at most two, attained for $p=5$. A nontrivial kernel fixes three collinear sites, one per column. If each requested triple is required to lie on its witnessing sphere, then $|G|\le2$. If $|G|=4$, either $G$ is cyclic with $p\equiv1\pmod4$ or it is a Klein four group and one column is collinear.
 \end{theorem}

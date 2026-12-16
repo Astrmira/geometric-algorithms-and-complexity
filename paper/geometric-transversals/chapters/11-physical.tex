@@ -1,0 +1,67 @@
+\section{Euclidean clearance and moments}\label{sec:physical-clearance}
+We now measure the distance to the boundary itself. Require
+$|\|x-c\|-r|\ge\eta$ for every listed point and ball, $0<\eta\le1/64$. Write $V_q=\inf_y(N^{-1}\sum_x\|x-y\|^q)^{1/q}$, $q>0$. In this section we select points. A bounded sample lies in the unit ball, a free sample has no location constraint. The centers are unrestricted.
+
+\begin{theorem}[Two moment transitions]\label{thm:physical-powers}
+Fix $K,p,q>0$ and dimension $d\ge2$. At each $R\ge2$ take the supremum over samples, tests and admissible $\eta$ with $V_q\le K\eta^p$. Write $a=(d-1)/2$. For $p\ge1$ the orders are
+\[
+\begin{array}{c|cc}
+ &\text{bounded}&\text{free}\\\hline
+ r=1&R^{a/(a+pq)}&R^{d/(d+q)}\\
+ r>0\text{ arbitrary}&R^{d/(d+pq)}&R^{d/(d+q)} .
+\end{array}
+\]
+For $0<p<1$ both location classes have order $R$ in dimension two. In dimension three unit balls have order $R$ for $p\ge1/2$. All other cases with $0<p<1$ have order $R\ln R$.
+\end{theorem}
+For instance, the dimension-three exponent at $p\ge1$ changes from $1/(1+pq)$ to $3/(3+q)$ for unit balls if the sample can have arbitrarily remote outliers. Allowing arbitrary radii changes the bounded exponent but leaves the free one unchanged.
+
+\begin{proof}
+For $n$ labels within distance $D$ of a reference point and absolute threshold $t\le n$ write $u=n/t$ and set
+\[
+ G(D)=
+ \begin{cases}
+ \eta^{-a}(D^a+D^d) & r=1,\\
+ (D/\eta)^d & r>0\text{ arbitrary}.
+ \end{cases}
+\]
+We claim that $O_d(1+G(D))$ lists of at least $c_d t$ labels suffice so that every heavy test contains at least three quarters of one list. Applying Lemma~\ref{lem:support-sample} to groups assigned to lists, with uniform laws on the intersections, or repairing every list directly, gives cost
+\[
+          O_d\!\left(\min\{1+G(D),\,u\ln(2+(1+G(D))/u)\}\right).
+                                                        \tag{9}\label{eq:mark-repair}
+\]
+For the lemma, two three-quarter subsets share at least half the list. Constants in this application allow $m=\ceil{t}$.
+
+\lead{A unit radius}
+With $D\le1/16$ translate the reference point to zero. Nontrivial centers have norm in $[1-D,1+D]$. In constantly many rotated charts write $c=(w,z)$ with $\|w\|\le1/4$, $z>1/2$ and sites $(v,h)$. For $S(v)=\sqrt{1-\|v\|^2}$ compare
+\[
+        f_x(w)=h+S(w-v)-S(w)\quad\text{with}\quad z-S(w).
+\]
+The absolute gap is at least $\eta$ by vertical displacement. The first two derivatives of $f_x$ are $O_d(D)$. Average over each $k=\ceil t$ subset, divide by $D$ and add a common multiple of $\|w\|^2$ to obtain convex functions $g_I$ with bounded gradients. If $I$ maximizes at $w$, mark $w+\nabla g_I(w)$. For two such choices $(w,I),(w',I')$, monotonicity gives
+\[
+ \|(w+\nabla g_I(w))-(w'+\nabla g_{I'}(w'))\|^2
+ \ge2(w-w')\cdot(\nabla g_I(w)-\nabla g_{I'}(w'))
+ \ge2(g_I(w)-g_{I'}(w)).
+\]
+Thus a maximal $\sqrt{\eta/D}$-separated set of marks uses $O_d(1+(D/\eta)^a)$ lists. Losing at most $\eta/2$ in the original mean replaces at most $k/4$ hits by misses, each of which costs at least $2\eta$. For larger $D$ split into cubes of radius at most $1/16$. Each unit ball touches constantly many cubes, so divide the absolute threshold by that constant. All-hit queries and $D=0$ need at most one extra list.
+
+\lead{Free radii}
+Assume $D\ge\eta$. For bounded lifted points in $\mathbb R^{d+1}$ with bounded linear scores at margin $\xi\le1$, a maximizing subset mean $z$ in unit direction $v$ gives the mark $z+v$. Two marks have squared distance at least $2v\cdot(z-z')$. After fixing the index and sign of a largest absolute component of $v$, dropping that coordinate is bi-Lipschitz on the marks. Indeed $v\cdot((z'+v')-(z+v))\le0$ and its reverse with $v'$ bound the missing difference in both directions. Packing at $c\sqrt\xi$ thus needs $O_d(\xi^{-d/2})$ lists, with the same replacement argument.
+
+For radii at least $D$ use the lift $(x/D,\|x/D\|^2)$ and divide the power by $Dr$, giving bounded linear coefficients and gap at least $\eta/D$. For $L\le r<2L$, $L=2^j\eta<D$, use cubes of side $L$ and the analogous lift at scale $L$, dividing power by $L^2$. The gap is at least $\eta/L$ and a test touches constantly many cubes. The list count is $O_d((D/L)^d(L/\eta)^{d/2})$, summable over $j$. A hit requires $r\ge\eta$. All these lists share one sample in~\eqref{eq:mark-repair}.
+
+\lead{Paying for the tails}
+At fixed budget $b>0$ define $D_*$ by $D_*^qG(D_*)=Rb^q$. In the free case put $G_*=G(D_*)$, in the bounded case $G_*=G(\min(1,D_*))$. The worst cost lies between
+\[
+                     c_{d,q}(1+\min(R,G_*))\quad\text{and}\quad
+                     C_{d,q}(1+G_*).                         \tag{10}\label{eq:dilute}
+\]
+Around a minimizing center give half the threshold to the $D_*$-ball. Shells out to $2^jD_*$, $j\ge1$, have mass at most $(b/D_*)^q2^{-q(j-1)}$. Give them shares proportional to $2^{-q(j-1)/2}$. The second term of~\eqref{eq:mark-repair} then costs at most $O_{d,q}((1+G(D_*))(1+j)2^{-q(j-1)/2})$ per nonempty qualifying shell. Also apply the first term at radius one for bounded samples.
+
+Conversely, at radius $D$ used in $G_*$, pack sites at mutual distances $3\eta$ or more away from zero and use radius-$\eta$ tests in the free-radius case. For a unit radius and $4\eta\le D\le1/4$ use sites $Dv$ on a sphere, with unit directions separated by $2\sqrt{\eta/D}$. The center $(1+D-\eta)v$ isolates $Dv$, since the squared distance to $Dv'$ is
+$(1-\eta)^2+D(1+D-\eta)\|v-v'\|^2$. For $1/4\le D\le16$ use radius $1/4$ for the sites. For larger $D$ repeat that cloud at $\Omega_d(D^d)$ locations of spacing four away from zero. Keep $\floor{c\min(R,G_*)}$ isolated sites, padding to $\floor R$ with zero, for small enough $c$. The moment bound holds, each singleton is required and a one-site example handles bounded counts.
+
+For $b=K\eta^p$, $p\ge1$, in the bounded case split at $\eta=R^{-1/(\lambda+pq)}$, where $\lambda=a$ for unit balls and $\lambda=d$ otherwise. Above this value use $G(1)$, below it use $G(D_*)$ with $D_*=O_K(1)$. At the split the lower matches. In the free case fixed positive clearance gives the largest order. Indeed for unit balls and $D_*\ge1$ the second term scales as $R^{d/(d+q)}\eta^{q(dp-a)/(d+q)}$, and for $D_*\le1$ the first scales as $R^{a/(a+q)}\eta^{aq(p-1)/(a+q)}$. For free radii the expression is $(R(b/\eta)^q)^{d/(d+q)}$.
+
+For $p<1$ arbitrarily small clearance permits $R$ singletons. Planar disks have linear nets. In three dimensions with unit balls and $p\ge1/2$ use Theorem~\ref{thm:power-margin}. For smaller $p$ the two-scale unit construction of Section~\ref{sec:aperture-lower} allows any fixed hard table in a patch of diameter $D$ at clearance $\Omega_{\rm table}(D^2)$. With free radii in dimension at least three, simply scale a strict hard table from Chapter~\ref{ch:grid}. For unit balls in dimension at least four, lift the strict tests to $u\cdot x>t$ in four dimensions, $\|u\|=1$. Replace $x$ by $\sigma x$ and take centers $(1+\sigma t)u$. The power divided by $2\sigma$ tends to $u\cdot x-t$. Thus $\Omega_{\rm table}(\sigma)$ clearance suffices at diameter $O_{\rm table}(\sigma)$. In each case choose the table before shrinking. This also explains the distinction between fixed and freely chosen clearance.
+\end{proof}
+\sources{The \aperturesrc{unit-moments}{unit-radius} and \aperturesrc{variable-distance}{variable-radius} estimates.}

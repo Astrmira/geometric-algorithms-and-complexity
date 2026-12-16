@@ -1,5 +1,5 @@
 \thispagestyle{empty}
-{\sffamily\bfseries\color{Sea}RESEARCH\hfill REVISED 15 DECEMBER 2026\par}
+{\sffamily\bfseries\color{Sea}RESEARCH\hfill REVISED 17 DECEMBER 2026\par}
 \vspace{11pt}{\color{Sea}\hrule height 1.2pt}
 \vspace{24pt}
 {\color{Ink}\bfseries\fontsize{32}{35}\selectfont Geometric Transversals\\across Scales\par}
@@ -16,15 +16,15 @@ Astrmira Tech. & Astrmira Tech. & Shandong University\\
 \vspace{20pt}
 {\color{Line}\hrule}\vspace{9pt}
 {\sffamily\bfseries\color{Sea}ABSTRACT\par}
-How many points must we select from a finite sample to hit every range containing at least an $\varepsilon$ fraction of the sample? Write $R=1/\varepsilon$. For balls in $\R^3$ and axis-parallel ellipses in the plane, the worst-case minimum size of such a strong $\varepsilon$-net is asymptotic to $R\ln R$. Even unit balls containing the origin attain this bound, although the origin alone hits them all. For halfspaces in fixed dimension $d\ge4$, the leading term is $(\floor{d/2}-1)R\ln R$. For axis-parallel rectangles in the plane, we prove an optimal linear bound on the size of weak nets, which may use points anywhere.
+A geometric query can ask for a single witness or an accurate count. For balls in $\R^3$ and axis-parallel ellipses in the plane, the worst minimum size of a strong $1/R$-net is asymptotic to $R\ln R$, even for unit balls containing a common point. On $N$ sites at threshold $r$, with $R=N/r\to\infty$, it is asymptotic to $N(1-\exp(-\ln R/r))$. For halfspaces in fixed dimension $d\ge4$ the leading term is $(\floor{d/2}-1)R\ln R$. Weak nets for planar axis-parallel rectangles have linear size.
 
-For ellipses we determine how the number and spread of the axis ratios and the number of axis-parallel lines carrying the centers affect net size. On any fixed ratio interval $[a,b]$ with $0<a<b<\infty$, the primal strong, dual strong and weak nets have optimal orders $R\alpha(R)$, $R\ln(2+\alpha(R))$ and $R$, respectively, where $\alpha$ is the inverse Ackermann function. Our construction also answers a question of Wiernik and Sharir (1988) on lower envelopes. On the whole real line, the minimizer among $n$ cubic polynomials can change $\Theta(n\alpha(n))$ times even with $O(\log n)$-bit integer coefficients.
+For ellipse axis ratios in any fixed interval of positive length bounded away from zero and infinity, the primal strong, dual strong and weak orders are $R\alpha(R)$, $R\ln(2+\alpha(R))$ and $R$, where $\alpha$ is the inverse Ackermann function. Our construction gives $\Theta(n\alpha(n))$ runs on an envelope of $n$ full cubic polynomials with logarithmic-bit integer coefficients.
 
-For balls containing at least $r$ of $N$ sites in $\R^3$, put $R=N/r$. As $R\to\infty$, the worst-case minimum strong net size is asymptotic to $N(1-\exp(-\ln R/r))$. If the sites lie on at most $m$ concentric spheres, the sharp order is $\min\{N,mR,R(1+\ln R)\}$. For separated affine tests on the spherical lift, we determine how accurately the sites must satisfy two to thirteen orthonormal quadratic equations to guarantee linear nets.
+One sequence in four dimensions attains the optimal order at every threshold for unit balls. For fixed $d\ge2$, the optimal worst-case sample size for estimating all ball frequencies to additive error $\eta$ has order $\eta^{-2d/(d+1)}(\ln(1/\eta))^{d/(d+1)}$. For relative error, the proposed bound fails under the handbook definition of shallow complexity and holds under a direct bound on the trace count.
 
-Can one sample attain a constant fraction of the worst case at every threshold? For unit balls in $\R^4$, every prefix of a single sequence of rational points does so. In the dual problem of covering deep points by input rectangles, the same guarantee requires a choice among $\Theta(\ln N)$ families of $N$ axis-parallel rectangles.
+Rounding with prescribed statistics gives inverse theorems for nets and for covers with shared edges. In the critical regime for modular incidence we characterize when bounded-rank scores have positive prediction advantage.
 
-We construct inscribed simplicial four-polytopes whose smallest facet transversals contain a fraction $1-o(1)$ of the vertices. In every fixed dimension $d\ge6$ we attain the same limit without simplex facets. Deciding whether integer sites in the plane admit a strictly navigable undirected graph with at most $K$ edges is strongly NP-complete. We determine the leading integrality gap for navigation in growing dimension and distinguish sum-of-squares optimization from budget refutation.
+Inscribed simplicial four-polytopes can require a fraction $1-o(1)$ of their vertices to meet all facets. In each fixed dimension $d\ge6$ this holds even without simplex facets. The undirected strict navigation budget is strongly NP-complete on integer sites in the plane. In growing dimension we determine the leading integrality gaps for single-source, directed and undirected navigation.
 
 \vfill
 {\small\color{Slate}\textbf{Research materials}\quad

@@ -1,11 +1,88 @@
 \section{Joint savings at shared endpoints}\label{sec:joint-savings}
+Two edges at the same site can serve both endpoints simultaneously if a single minimum row accepts both. We reward such pairs more in the search than in the count of saved edges. A second device pays for a pair of adjacent sites that each need one extra edge.
 
-The preceding matching argument precludes two chosen edges at the same site. It is enough to ask whether their joint use fits a minimum local cover. We first exploit this freedom for small subgraphs and then for stars whose centers may spend one extra edge.
-
-\begin{theorem}\label{thm:plane-exchanges}
-For every fixed $\delta>0$ there is a deterministic polynomial-time $(68/43+\delta)$-approximation for minimum-edge undirected strict navigation on Euclidean planar sites, allowing ties. A fixed choice of the parameters below gives factor $19899/12569$.
+\begin{theorem}[Planar exchanges]\label{thm:plane-exchanges}
+There is a deterministic polynomial-time algorithm for minimum-edge undirected strict navigation on distinct rational Euclidean planar sites, allowing distance ties. On every instance with at least two sites its output has fewer than $(408/263)\OPT$ edges. For real sites the same bound holds in the comparison model with polynomially many distance comparisons.
 \end{theorem}
+\begin{proof}
+Keep the $M$ mandatory edges and the residual minima $r_v\le4$ of Section~\ref{sec:27}. The following objects prescribe distinct nonmandatory edges. A paid center belongs only to its own object. At such a center the prescription must extend to a row of size at most $r_v+1$. At every other site all prescriptions together must extend to one minimum row. Completions are private choices. They impose no requirement at the opposite endpoint. The support consists of all endpoints, and $k$ bounds four times its size.
+\[
+\begin{array}{clrrr}
+&\text{prescription}&\text{saving }w&\text{score }q&k\\ \hline
+U&\text{one edge}&1&1&8\\
+C&\text{two adjacent edges}&2&3&12\\
+F&\text{four arms at a paid center}&3&3&20\\
+G&\text{five arms at a paid center}&4&4&24\\
+P&\text{two joined paid centers with three further arms each}&5&5&32
+\end{array}
+\]
+In $P$ a leaf may occur at both centers. No edge can be prescribed twice. Completing the rows and taking their union costs at most $M+\sum_v r_v-W$ for $W=\sum w$, since each prescribed edge saves one and each paid center costs at most one.
 
+Starting empty, insert up to 198 objects at a time and delete all old objects meeting their supports. Require feasibility and strict lexicographic improvement of
+\[
+       \big(\textstyle\sum q,\ -\#\text{ paid objects},\ W\big).
+\]
+Each site occurs in at most four objects, so the triple has polynomially many values. Enumerate in a fixed order, including completions of size at most five in the feasibility tests. The exponent is large but fixed.
+
+\lead{A comparison family}
+Let $R$ be the residual size of an optimum, $d_v=r_v+\sigma_v$ its residual degrees, $\Sigma=\sum_v\sigma_v$ and $\rho=39/10$. Call $v$ tight if $\sigma_v=0$ and slack otherwise. Put a $U$ on each of the $T$ tight--tight edges. If $h_v$ counts slack neighbors among residual edges, then
+\[
+ R-\rho\Sigma=T+\sum_{v\ \mathrm{slack}}
+   [r_v-(\rho-1)\sigma_v-h_v/2].
+\]
+Positive brackets require $\sigma_v=1$. At $(r_v,h_v)=(4,0),(4,1),(3,0)$ place respectively $G,F,F$ using the tight neighbors. The charges are $1.1,0.6,0.1$. In the remaining class $(4,2)$ take a maximal matching within the class. Place $P$ on each matched pair, with all six tight arms. Send each unmatched charge $0.1$ to either slack neighbor. A matched pair receives at most two such charges, an $F$ at most one, and every slack site outside the four classes has bracket at most $-h_v/10$. This also accounts for cycles of slack sites. The prescriptions fit the optimum rows. Writing $g$ for their object count and $g_5$ for the number of $G$'s gives
+\[
+                         R-\rho\Sigma\le g+g_5/10 .
+\]
+Any disjoint pairs of adjacent comparison $U$'s can be regrouped into $C$'s.
+
+\lead{Private neighbors}
+Join a search object on the left to a comparison object on the right for each nonempty support intersection, using a simple bipartite graph. Degrees are bounded by the respective $k$'s. No right object is isolated. A right object with a sole neighbor of type $U$ is itself a $U$ and is unique for that neighbor. Remove all $b$ such pairs at once. Now the no-improvement test holds for any six or fewer right objects, including regroupings. Restore the private right $U$ for each removed left neighbor touched by the insertion. Each restoration adds just its own left neighbor and cancels its triple. This takes at most $6(1+32)=198$ insertions.
+
+There are again no isolated right objects. The $p$ right objects now private to a left $U$ satisfy $p\le4b$. Each must have met a deleted left $U$. It cannot touch the endpoint used by that edge's private witness. Otherwise pairing it with the restored witness gains a unit of score on a tied exchange. At the remaining endpoint there are at most four contacts.
+
+\lead{Two restrictions on contacts}
+Let $u$ count remaining left $U$'s. At every other left object $i$ let $p_i$ count private neighbors, $a_i$ the degree-two neighbors also touching a left $U$, and $d_i'$ the degree-two right $G$'s also touching a left object other than $U$. Then
+\[
+       p_i+a_i+d_i'\le k_i,\qquad p_i\le q_i-1 .
+\]
+Indeed $q_i+1\le6$ private objects improve the score. At equality with $q_i$ all would have to be $U$'s, reducing the paid count or increasing the saving over a $C$.
+
+At most $2u$ right objects have just two left $U$ neighbors and no others. Each is a $U$. Make a multigraph on two endpoint copies per left $U$, choosing one touched endpoint at each neighbor for the new edge. Consecutive edges on a trail meet at a physical site. Four distinct edges on a trail yield two $C$'s of score six against at most five left objects. A cycle of length two or three gains one by pairing its first two edges. Loops are impossible, so the multigraph is a forest.
+
+Let $D=\sum_{\rm right}(\deg-2)_+$ in the reduced graph. Then
+\[
+ 2g_5\le 2D+\sum_i(q_i-p_i+\mathbf1_{\{q_i\ge4\}}d_i').
+\]
+At $i$ sum all private scores and the contributions $4-q_j$ of degree-two right $G$'s whose other neighbor $j$ has score below four. This sum is at most $q_i$, since at most $q_i+1$ positive integer terms would witness a violation, even counting repeated deletions separately. Subtract $p_i$. A private $G$ or a $G$ with second neighbor $U$ has at least two units left. Two neighbors of score three each give one. With one score three and one higher the higher gives one and its $d_i'$ gives another. With two higher scores use both $d_i'$ terms. The term $2D$ pays for every higher degree.
+
+\lead{Counting both sides}
+Let $L$ be $8u$ less the sum of the reduced degrees at left $U$'s. Counting their incidences and then all incidences gives
+\[
+ 4u\le L+p+\sum_i a_i+3D,\qquad
+ 2(g-b)\le 8u-L+\sum_i k_i+p+\sum_i p_i-D .
+\]
+The first uses $t\le3(t-2)$ for $t\ge3$. To the second add one tenth of the bound on $2g_5$ and use the first to pay for $u/5$. Dropping nonpositive terms gives
+\[
+ 2(g-b+g_5/10)\le(39/5)u+(21/20)p+
+ \sum_i\left(k_i+p_i+\frac{q_i-p_i}{10}+\frac{a_i}{20}
+                 +\frac{\mathbf1_{\{q_i\ge4\}}d_i'}{10}\right).
+\]
+With $p_i\le q_i-1$ and $a_i+d_i'\le k_i-p_i$ the four summands for $C,F,G,P$ are at most $14.6,23,29.2,38.9$, each at most $(39/5)w_i$. Also $2b+21p/20\le 6.2b$. Thus $g+g_5/10\le\rho W$ and $R\le\rho(\Sigma+W)$.
+
+Since $\sum r_v=2R-\Sigma$, the completed graph costs at most $M+(68/39)R$. Take the cheaper of this and the positive-length Voronoi dual of Theorem~\ref{thm:12-7-approx}, of cost strictly below $3n$. Using $2M\ge n$, the estimates divided by $\OPT$ meet where
+\[
+   68/39-29n/(78\OPT)=3n/\OPT=408/263 .
+\]
+Strictness at the meeting point comes from the second construction. The singleton needs no edges.
+\end{proof}
+
+\input{chapters/19-weighted}
+\sources{The \frontierdir{a3-paid-pairs-and-cherries}{paid-pair exchange analysis}. The strict inequality is per instance. It gives no fixed improvement below $408/263$ for the supremum.}
+
+\subsection{Separating the stars and matchings}\label{sec:exchange-witnesses}
+A simpler search using separate comparison families gives the following weaker guarantee. It provides the finite search analyzed in Appendix~\ref{ch:lean}. For every fixed $\delta>0$ there is a deterministic polynomial-time $(68/43+\delta)$-approximation for minimum-edge undirected strict navigation on Euclidean planar sites, allowing ties. A fixed choice of the parameters below gives factor $19899/12569$.
+\ifproofdetails
 \begin{proof}
 Use $M,r_v$ as in Section~\ref{sec:27}. Write $R$ for the number of nonmandatory edges of an optimum. Its residual degrees are $d_v=r_v+\sigma_v$ and $\Sigma=\sum_v\sigma_v$. The baseline of independent completions is $M+2R-\Sigma$. A vertex is tight if $\sigma_v=0$. Write $T$ for the graph of optimal residual edges between tight vertices. If $e_{ss}$ counts edges between two nontight vertices, then
 \[
@@ -48,9 +125,15 @@ Multiply respectively by $H+1$ and $5-a$ and add. The coefficient of $y$ on the 
 Indeed the difference from $68/43$ is $(10(H-3)+40(a-4))/(43(34H+7a-1))$. Its numerator is at most $11/r$ and its denominator exceeds $11$.
 \end{proof}
 
-\subsection{A second proof by removing private witnesses}\label{sec:exchange-witnesses}
+\ifproofdetails
+Two details help separate the roles of planarity and bounded exchange size. First, $T$ cannot contain a five-clique. At each tight endpoint $v$ of a clique edge $vw$, some target is helped by $w$ alone among the chosen neighbors of $v$. Otherwise its row could be shortened. Follow the segment to the first tie of $v,w$ toward this target. All the other clique inequalities there are strict by affine interpolation. Hence every clique edge would be a positive-length Voronoi adjacency on the five sites, violating planarity. Tutte--Berge now gives $|E(T)|\le(9/2)\nu(T)+b_7/2$, where $b_7$ counts isolated four-regular components on seven vertices. Indeed degree four gives the bound on even components and odd ones of order at least nine. Simplicity handles order three, the clique exclusion handles five, and only a saturated component on seven can lose half an edge.
 
-There is a common local search argument for both kinds of savings. It gives the same factors in Theorem~\ref{thm:plane-exchanges}, with larger fixed search radii. We give this version because it also yields a finite construction whose proof can be checked directly on the sets of edges.
+Second, the square of a cycle of odd length $2k+1$ has edge-to-matching ratio $4+2/k$. A set of $h\ge2$ marked sites with $2h<2k+1$ leaves two consecutive omissions. Cutting there gives at most $2h-3$ induced edges. Thus a fixed list of small dense blocks alone cannot justify replacing $a$ by four on arbitrary graphs of maximum degree four. Geometric realizability of that example is unnecessary here.
+\fi
+
+\heading{Removing private witnesses}
+
+There is a common local search argument for both kinds of savings. It gives the same $68/43+\delta$ family of factors, with larger fixed search radii. We give this version because it also yields a finite construction whose proof can be checked directly on the sets of edges.
 
 Consider a family of admissible collections of objects with nonempty sets of sites. Assume that subcollections are admissible and two collections on disjoint sets of sites may be joined. Suppose each object has at most $a$ sites and each site occurs in at most $b$ objects of an admissible collection. Put $d=ab\ge2$, and define
 \[
@@ -85,6 +168,10 @@ On the sites outside $V(B)$ run the object search on matchings of individually f
 \]
 Installing the two disjoint choices together saves $|B|+W$ edges. The two estimates give precisely $a=4+1/(4r)$ and $H$ in the preceding cost calculation. In particular $r=1$ gives the same fixed factor.
 
+\else
+In the \derivation{19-exchanges}{two separate searches}, a private neighbor of a selected object is removed together with the object it witnesses. Lifting small improvements through several such removals compensates for the loss at each level. This works also when the comparison objects have no common score beyond their cardinality.
+\fi
+
 \section{Choosing centers in the hyperbolic plane}\label{sec:degree-split}
 
 \begin{theorem}\label{thm:degree-split}
@@ -94,7 +181,7 @@ For rational Poincar\'e disk sites a deterministic polynomial-time approximation
 \]
 \end{theorem}
 \begin{proof}
-Assume $n\ge3$ and keep $M,R,r_v,d_v,\Sigma$ from the preceding proof, now without a bound on $r_v$. In Klein target coordinates $k$, comparing sites $p$ amounts to comparing the affine forms $(1+\|p\|^2-2p\cdot k)/(1-\|p\|^2)$. Hence minimum-weight local completions can be computed by the planar halfplane algorithm of Har-Peled and Lee~\cite{HL12}. For finite rational tests, shift each strict boundary inward by less than the least positive slack, preserving the exclusion of ties. General position, if needed, can be obtained within this margin by avoiding the finitely many previous parallelisms and pair intersections on a polynomial-size rational grid. Forcing one candidate amounts to deleting its covered demands and accounting for its cost separately.
+Assume $n\ge3$ and keep $M,R,r_v,d_v,\Sigma$ from Section~\ref{sec:joint-savings}, now without a bound on $r_v$. In Klein target coordinates $k$, comparing sites $p$ amounts to comparing the affine forms $(1+\|p\|^2-2p\cdot k)/(1-\|p\|^2)$. Hence minimum-weight local completions can be computed by the planar halfplane algorithm of Har-Peled and Lee~\cite{HL12}. For finite rational tests, shift each strict boundary inward by less than the least positive slack, preserving the exclusion of ties. General position, if needed, can be obtained within this margin by avoiding the finitely many previous parallelisms and pair intersections on a polynomial-size rational grid. Forcing one candidate amounts to deleting its covered demands and accounting for its cost separately.
 
 Let $D$ be the saving of the best constructed graph against $2\OPT-M$. Independent local completion gives $D\ge\Sigma$. Fix a set $C$ of centers, calling the other sites sinks. An edge from a center to a sink can claim that sink if the edge belongs to some minimum local completion there. Each claimed sink uses one claiming edge and spends at most $r_v-1$ further edges. Write $\Sigma_C=\sum_{v\in C}\sigma_v$ and $\beta=1-(1-1/n)^n>a$. If the optimum claims $c$ distinct sinks under this rule, we can attain
 \begin{equation}\label{eq:center-gain}
@@ -116,6 +203,10 @@ Call tight sites with $r_v=1$ low and those with $r_v\ge2$ high, with counts $L,
 \end{enumerate}
 Mix the last two bounds in proportions $2\beta:1$, obtaining $D\ge(\Sigma+\beta L)/(1+2\beta)$. Give the first bound weight $8/(9+2\beta)$ and this mixture the rest. Both tight counts now have coefficient $\gamma=3\beta/(9+2\beta)$, and the slack coefficient is at least $\gamma$. It follows that $M+D\ge(1+\gamma)n/2$ since $M\ge n/2$. For $M\ge n-1$ this follows from $n-1\ge2n/3$ alone. Compare $2\OPT-(1+\gamma)n/2$ to the planar Voronoi bound $3n-6$ of Theorem~\ref{thm:12-7-approx}. The ratio is bounded by $12/(7+\gamma)$, which gives the result.
 \end{proof}
+
+\ifproofdetails
+There is also a version using a single weighted call per center. In a fixed order, charge $1/2$ for an edge to a new eligible sink and one otherwise. Write $G$ for the number of claimed sinks, $E$ for the total excess in the center covers, and $B_u$ for the number of currently unclaimed sinks the comparison row at $u$ could claim. Summing the cost comparisons yields $E-G/2\le\Sigma_C-\sum B_u/2$. Each of the $c-G$ or more missed comparison claims is counted, giving $D\ge\Sigma+c/2-\Sigma_C$. With one prescribed neighbor per active tight site the affine trials give $D\ge\Sigma/2+(L+H)/8$. Together with the component and planar bounds this gives factor $32/19$. Using~\eqref{eq:center-gain} with the same trials gives $48/(28+a)$ before the degree split.
+\fi
 
 \section{A direct five-thirds bound}\label{sec:disk-direct}
 

@@ -1,0 +1,33 @@
+\subsection{What alignment adds to large energy}\label{sec:modular-transition}
+If recovery is exact in bounded rank, restrict to any two positive-fraction subsets, retaining all labels. Their advantage stays $1-1/p$. Thus for every $\epsilon>0$ each side can be covered up to an $\epsilon$ fraction by a bounded number of proper progressions of bounded dimension and comparable size. Apply \eqref{eq:modular-energy} repeatedly with the other side intact. Any pair of the resulting boxes carrying fixed positive fractions must satisfy the simultaneous estimate for their long digits. For arbitrary fields a constant advantage already implies $E(X)\gg q^3$ and $E(J)\gg b^3$ at this scale.
+
+\lead{Transferring a dimension}
+In a prime field suppose $J$ has a positive-fraction piece in a proper $f$-dimensional progression of size $O(b)$, with steps $d_j$ and lengths $N_j$. Under exact bounded-rank recovery the almost-cover of $X$ may be taken in dimension at most $f$. Indeed restrict to any remaining $\epsilon q$ or more elements of $X$ and complete the opposite piece to its progression. For some $\alpha\ne0$ the norm is $\gg\sqrt{qb}$. A row of the absolute Gram has sum $\gg qb$. By the geometric series product, $\gg q$ points of the remainder lie in a translate of $\alpha^{-1}B_C$ for a fixed $C$, where
+\[
+ B_c=\{z:\|d_j z/p\|_{\R/\mathbb Z}\le c/N_j\ \text{for every }j\}.
+\]
+For every fixed $c>0$, $|B_c|=O_c(q)$ by Parseval. Indeed shorten each digit to $\max(1,\lfloor N_j/(10+10c)\rfloor)$, preserving properness and size $\Omega_c(b)$. Each one-dimensional sum on $B_c$ is at least a fixed positive fraction of its length in absolute value.
+
+Delete trivial digits. In the lattice $\mathbb Z^f+\mathbb Z(d_j/p)_j$ of covolume $1/p$ take the symmetric box $T=\prod_j[-e/N_j,e/N_j]$ for $0<e<1/8$. By Minkowski's second theorem \cite[Section 4]{GreenRuzsa} its successive minima satisfy $\prod_i\lambda_i\ll_f1/(p\,\operatorname{vol} T)\ll1/q$. Use independent vectors in $\lambda_i T$ with coefficients bounded in absolute value by $\lfloor1/(4f\lambda_i)\rfloor$. The sums lie in $T/4$ and represent $\Omega(q)$ distinct residues modulo $\mathbb Z^f$, since this box has width less than one. Their progression $P$ has proper difference box in $B_e$. A maximal disjoint collection of translates $z+P$, $z\in B_C$, has bounded size since its union lies in $B_{C+e}$. Thus boundedly many translates of $P-P$ cover $B_C$. Remove the covered points and repeat while the remainder has size at least $\epsilon q$. Transposition gives the other direction.
+
+\lead{Two sets of small doubling can still fail}
+For prime $p$ let $L=\lfloor p^{1/4}\rfloor$, $X=\{u+L^2v:0\le u,v<L\}$ and $J=[0,L^2)$ in integers. Both difference sets have size at most four times the original size, yet $A_r\ll_r p^{-1/(12r)}$. For a nonzero $\alpha$ let $\delta$ be the maximum fraction of the phases $\alpha x/p$ in a circular interval of length $1/L^2$. If $\delta^2 L<4$ the desired $\delta\ll L^{-1/3}$ holds already. Otherwise some row and some column of the digit square each have at least $\delta L$ hits. For each step $a=1,L^2$ two hits differ by $d_a\le2/\delta$ digit places. Thus $\|\alpha a d_a/p\|_{\R/\mathbb Z}\le L^{-2}$. One class modulo $d_a$ contains at least $\delta L/d_a\ge2$ hits. Its unwrapped phase span is at most $1/L$, so it meets only one lift of the interval for large $L$. Hence the same distance is at most $2d_a/(\delta L^3)$. For $h=\alpha d_1d_{L^2}$ both $|h|_p$ and $|L^2h|_p$ are at most $O(L/\delta^3)$. They cannot both be below $L^2/2$, since $0<|h|_p<L^2/2$ precludes wraparound after multiplication by $L^2$. This proves the bound.
+
+In the row Gram replace the sum over $J$ by the larger positive semidefinite sum with weights $2(1-|j|/(2b))_+$ over integers. The resulting twice Fej\'er kernel is $O(b/(1+b^2\|t\|_{\R/\mathbb Z}^2))$ at phase difference $t$. Each interval of length $1/b$ contains at most $\delta q$ phases, so absolute row sums are $O(bq\delta)$. Apply Lemma~\ref{lem:modular-cut}.
+
+\lead{Random and linear directions}
+Over any finite field let $a=\min(q,b)$ and $h=\max(q,b)$. Fix the smaller side and sample the larger uniformly without replacement. With probability $1-o(1)$,
+\[
+                   A_r\ll_r (a^{-1}+\sqrt{\log p/h})^{1/r}.
+\]
+Indeed the off-diagonal Gram entries are sums of nontrivial characters on the sample. Expose an ordered sample. For $h<p$ the coefficient of the next value at step $i$ in the conditional mean is $(p-h)/(p-i)$, giving differences bounded by two for real and imaginary parts. For $h=p$ the sums vanish. A bounded-difference estimate and union bound over the $p-1$ characters give $O(\sqrt{h\log p})$ uniformly. Use the maximum absolute row sum and Lemma~\ref{lem:modular-cut}.
+
+Suppose instead the field has dimension $d$ over $\F_s$ and $J$ lies in a translate of a $k$-space $V$ of size $L=s^k$, $1\le k\le d$. For every $X$,
+\[
+               R\le(p/L)D+O_{r,d}\left(((L/b)q^{-1/(d-k+1)})^{1/r}\right).
+\]
+Shear away the translate. Induct for labels in any $t$-space $W$ containing $xV$ for all current $x$, with $p$ replaced by $s^t$ and $q$ by the current size $u$. The case $u=1$ is immediate. For each nonzero linear functional $f$ on $W$ group equal maps $v\mapsto f(xv)$ on $V$. Composing such functionals with one fixed nontrivial additive character of $\F_s$ gives all nontrivial additive characters on $W$ by counting. Completing $J$ to $V$ gives orthogonal rows for different maps and identical rows otherwise. Thus $\sigma^2\le LH$ for maximum group size $H$. When $t=k$, $(x-x')V=W$ for distinct indices, so $H=1$.
+
+For $t>k$ put $l=t-k+1$. Repeatedly remove any group of size $h>u^{1-1/l}$. On $v>0$ remaining indices the error from Lemma~\ref{lem:modular-cut}, weighted by $v/u$, is $O_r(((L/b)u^{-1/l})^{1/r})$. On each removed group translate by one member $x_0$ and replace $c$ by $c+x_0j$. The products now lie in $\ker f$. True incidences occur only in equal label cosets of this kernel. Recall averages over those $s$ blocks and their average density is at most $s$ times the group's density. Induction therefore gives the same leading coefficient $s^t/L$, with errors controlled by $h^{-1/(l-1)}\le u^{-1/l}$. Weight by $h/u$ and sum.
+
+For $X=J=\F_s$ inside $\F_{s^2}$, equality of the quotient labels modulo $\F_s$ has $R=1$, $D=1/s$ and rank at most three by squared differences of integer codes. Balls of radius $1/2$ about the codes work even after distinct site displacements below $1/8$. For $X=\{z+\omega z^2:z\in\F_s\}$, $\omega\notin\F_s$, each nonzero linear projection has fibers of size at most two. With $J=\F_s$ this gives $A_r\ll_r(2/s)^{1/r}$ instead.

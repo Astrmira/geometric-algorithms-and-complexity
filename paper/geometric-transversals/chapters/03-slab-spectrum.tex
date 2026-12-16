@@ -1,0 +1,19 @@
+\lead{Off-scale correlations}
+Put $g_0(v)=\sum_{j=0}^\ell(-1)^j\binom\ell j\mathbf1_{\{v\le j\}}$. This nonzero step function is supported on $[0,\ell]$, up to endpoints. Its moments through degree $\ell-2$ vanish by taking finite differences of powers. The entries of a random column $V$ are, off boundaries,
+\[
+       h_i^{-1/2}\sum_{\sigma=\pm1}\sigma
+         g_0((y-t-s\cdot w-\sigma z\eta)/h_i).
+\]
+The two contributions are disjoint. Thus $Q=\mathbb E VV^\top$ has positive constant diagonal $2\int g_0^2/T_0$. At any point just $O_D(1)$ intercepts per $(s,z)$ can contribute. Since there are $\asymp1/h_i$ intercepts per such pair, $\|V\|^2=O_D(N)$. Shortening one slope interval keeps this bound uniform in $\epsilon$.
+
+Compare two terms, from scales $i,j$ with primed parameters on the second. Let $d=\|(s-s',\sigma z-\sigma' z')\|_\infty$ and $\beta=\ell-1/2>D$. For $d>0$ their expected product in magnitude is at most
+\[
+                    C(h_i/d)^\beta(h_j/d)^\beta .
+\]
+Condition on all of $(w,\eta)$ except a coordinate whose coefficient difference has magnitude $d$. Change $y$ and this coordinate to the two arguments $v,v'$ of $g_0$. The normalized Jacobian is $\sqrt{h_i h_j}/d$. The remaining density is evaluated at an affine function of $v,v'$ with slopes of magnitudes $h_i/d,h_j/d$. Subtract its Taylor polynomial through degree $\ell-2$ first in $v$ and then in $v'$. Both polynomial contributions vanish. The mixed remainder is bounded by a derivative of order $2\ell-2$ times $O((h_i h_j/d^2)^{\ell-1})$. The original interval for $y$ does not cut either support, so no boundary term appears.
+
+For a fixed first tuple a shell $r\le d<2r$, $r\ge\max(h_i,h_j)$, contains at most $O((r/h_j)^D)$ contributing second tuples. In addition to the slope and width constraints, joint support requires $|t-t'|=O_D(r)$. The shell contributes at most
+\[
+                  C(h_i/r)^\beta(h_j/r)^{\beta-D}.
+\]
+Within one grid start at $r=h_i$ and bound the $O(1)$ overlapping intercepts at $d=0$ by Cauchy--Schwarz. Between grids start at $r=\max(P_i,P_j)/4$, allowed by the separation of widths. The dyadic sum for that pair is $O((\min(P_i,P_j)/\max(P_i,P_j))^{\beta-D})$. Summing over $j$ gives $\|Q\|_{\rm op}=O_D(1)$ independent of the number of scales. The trace estimate by Chebyshev and the second-moment computation \eqref{eq:column-fourth} give $\Omega(N)$ singular values $\Omega(\sqrt N)$ with probability bounded away from zero.

@@ -4,6 +4,8 @@
 
 先在结果表选一个编号，读完同一行中的假设、结论与限制。随后沿正文标签、机器声明或程序复核相应方向。E 系列程序编号按历史清单的行号排列，同一个程序可以支持几个不同的断言。
 
+工作区 [双版页码](pages.tsv)按证据编号查询。`main` 与 `expanded` 分别表示主稿和详版，`n` 是标签编号，无编号段落填 `-`。`print` 是印刷页，`pdf` 是从 1 开始的 PDF 引用目标页。TeX 将命题标题与编号标签分到相邻页时两者可能差一页。复核推导应以同名标签为准。历史版本另查[第三版页表](../publications/zenodo/v3/pages.tsv)。
+
 ## 三个例子
 
 | 起点 | 如何复核 | 尚需区分 |
@@ -13,6 +15,17 @@
 | [R19C](results.md#r19c) | [五个模板](../paper/geometric-transversals/checks/verify_planar_assembly.py)从坐标生成原始与对偶约束，核对外部列容量和四边覆盖。 | [整图检查](../paper/geometric-transversals/checks/verify_planar_drawings.py)复核两个例子。任意长度拼接及多项式规模见[笔记 137](../notes/137_planar_undirected_half_charges.md)。 |
 
 ## 核对总稿及其复算记录
+
+工作区在总仓根目录执行以下命令。页表读取 PDF 中实际的引用目标，需要 PyMuPDF。归档复核只读本地，含 `bdcb7db` 这个 Git 对象时可以给 `verify_inventory.py` 加 `--compare`。各组材料和可选完整重放见[复算范围](proof-sources.md)。
+
+```powershell
+python -B -X utf8 docs/pages.py
+python -B -X utf8 paper/geometric-transversals/checks/verify_inventory.py
+python -B -X utf8 experiments/verify_relative_approximations.py
+python -B -X utf8 experiments/verify_ball_approximation.py
+python -B -X utf8 paper/geometric-transversals/checks/verify_inverse.py
+python -B -X utf8 paper/geometric-transversals/checks/verify_modular.py
+```
 
 总稿工作区的编译命令见[排版说明](../paper/geometric-transversals/README.md)。[复算清单](../paper/geometric-transversals/checks/replay.tsv)锁定当时执行的 31 个程序。N43 是额外列出的程序。N07、N114、N135、N137 和 N137G 是新增复算。可在总仓根目录直接复算第 7 章的十点与十五点球迹、两轮 Bernstein 系数和原始归约图。
 
@@ -101,3 +114,5 @@ python -X utf8 -B docs/catalog.py
 ```
 
 第一条根据 [evidence.tsv](evidence.tsv)、[frontiers.tsv](frontiers.tsv) 和 [programs.tsv](programs.tsv) 重建中英文结果表、问题索引和实验入口。第二条只核对编号、路径、定理声明位置和生成内容。数学口径仍需作者逐条复核。
+
+修订论文后，用 `tectonic --keep-intermediates` 分别编译两个入口。在总仓根目录执行 `python -B -X utf8 docs/pages.py --write`，从对应的 `.aux` 和 `.pdf` 重建工作区页表，再用 `python -B -X utf8 docs/pages.py --aux` 核对。构建在独立目录时两次都传 `--folder` 和该目录路径。

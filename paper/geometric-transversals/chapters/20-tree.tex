@@ -1,0 +1,183 @@
+\section{Resolving the four-star through the surrounding triples}\label{sec:four-star}
+
+At larger densities the other triples can change the best grouping of four leaves. We compute this gain without identifying every hidden label. The experiment below operates on the retained pairs alone. A tree with true boundary labels will give an upper bound. A fitted boundary using the rest of the data will give a lower bound.
+
+\subsection{The value of a binary experiment}
+
+Write $\tau=q/p$, $z_u=(u-p)/p$ for $u=0,1$. A report channel $E$ has conditional rows $U_0,U_1$. Under the prior, report $i$ has probability $m_i=qU_0(i)+pU_1(i)$ and score $x_i=U_1(i)/m_i-1$. Thus $X=\mathbb E[z_u\mid\text{report}]$ has mean zero and lies in $[-1,\tau]$. Use the integral interpretation for arbitrary score laws. Write $E_{\rm true}$ for full revelation.
+
+In the tree update $\mathcal T_c(E)$ the number of incident factors has distribution $\operatorname{Pois}(3c)$ independent of the root label. For each factor and root label $u$ generate the two child labels independently from the prior and reweight their joint law by $1+z_u z_v z_w$. Report each child through an independent copy of $E$ given its label. Thus an ordered pair $i,j$ has conditional probability
+\begin{equation}\label{eq:factor-probability}
+                    m_i m_j(1+z_u x_i x_j).
+\end{equation}
+For unordered reports double the off-diagonal terms. Counts of report pairs are independent Poisson given $u$. The channel output is this profile. A channel dominates another if a randomized mapping of the former simulates the latter for both inputs.
+
+In the definition of $M^+$ in Theorem~\ref{thm:weighted-stars}, for each of the five vertices draw its report from $E$ and replace the product of the two triple weights for each matching by its conditional expectation given the five reports, before taking the weighted maximum. Denote the resulting expectation by $M(E)$, so no information gives $M$, and full information gives $M^+$. The baseline labels and channels used here are independent before inserting the two star factors.
+
+\begin{lemma}[Value of a grouping]\label{lem:star-value}
+For unit weights the conditional success per ambiguous star is
+\[
+        \kappa(E)=M(E)/3
+          =\frac13+\frac12\mathbb E X_+\,(\mathbb E|X-X'|)^2 ,
+\]
+where $X'$ is an independent copy. For any weights, more informative reports can only increase $M(E)$.
+\end{lemma}
+\begin{proof}
+For a matching $ij,kl$ and center $a$, the conditional factor product is
+\[
+  1+x_a(x_i x_j+x_k x_l)+
+                  \mathbb E[z_a^2\mid\text{report at }a]x_i x_j x_k x_l ,
+\]
+where $z_a$ denotes the spin at the center. The last term is independent of the matching and has mean zero. With ordered leaves $y_1\le\cdots\le y_4$, the difference of the largest and smallest sums of pair products is $(y_3-y_1)(y_4-y_2)$. Its mean is $\tfrac32(\mathbb E|X-X'|)^2$. Indeed integrate the two gap indicators. For thresholds $u\le v$ with distribution values $P,Q$, the two orders of thresholds together give probability sum $12P(1-P)Q(1-Q)$ by counting positions of four draws, while $\mathbb E|X-X'|=2\int F(1-F)$. The two signs of the center have equal first moments in absolute contribution. Dividing the mean maximum by three gives the formula, including ties. The more informative channel can simulate any rule for the weaker one.
+\end{proof}
+
+\begin{theorem}[Tree formula]\label{thm:tree-star}
+In Theorem~\ref{thm:weighted-stars} take $T=O(1)$ and $c\ge1.493$ fixed. Set
+\[
+ M_{*,n}(c)=\lim_{d\to\infty}M(\mathcal T_c^d(E_{\rm true})).
+\]
+The optimum planted incidence recovery probability without labels is $S(M_{*,n}(c))+o(1)$, with $S$ evaluated at the current array. For unit weights put $\kappa_*(c)=M_{*,n}(c)/3$. If $n\epsilon^2\to\lambda$ the limit is
+\[
+     \exp\!\left[-3c\lambda-\tfrac92 c^2\lambda(1-\kappa_*(c))\right].
+\]
+In particular $.5544749503<\kappa_*(4)<.5544752524$. The density condition is sufficient. The interval $1.192<c<1.493$ is not classified by these arguments.
+\end{theorem}
+
+\subsection{How the two boundaries are obtained}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tree-star}, reduction to channels]
+Fix $d\ge1$ and a cap on the number of ambiguous stars. Work in the independent occurrence experiment coupled above. Reveal the intact-slot neighborhoods of their five vertices to depth $d$, expanding through vertices strictly before the boundary. For each bounded exploration, conditional on typical labels the next slot includes a given vertex with probability $(3+o(1))/n$ and a prescribed pair with probability $O(n^{-2})$. The missing-pair rate is $o(1)$ uniformly and retaining the whole slot reweights it by $1+O(\epsilon)$. The law of the other two labels in an incident intact slot tends to the weight in~\eqref{eq:factor-probability} before reporting. Multinomial rare counts converge jointly to independent Poisson counts, and repeated discoveries have probability $o(1)$. First cap exploration size and then remove the cap by tightness at fixed depth. Conditional on the root colors this gives independent rooted trees in the limit.
+
+The following detail handles the choice of roots from rare erasure events. Specify the paired slot indices, ordered distinct names and two path assignments of each proposed star. Forget the other restrictions momentarily. Under the independent baseline reweight these names by the two triple factors and the two missing intensities, as in the proof of Theorem~\ref{thm:weighted-stars}. The four retained factors tend uniformly to one. For a bounded list, the total unnormalized mass summed over all choices is bounded by $O_k((n\epsilon^2(\mu^2+1/n))^k)$. The factorial-moment proof for the star count continues to hold with any bounded fixed-depth tree score on each star. Indeed, given the complete labels, expose the prescribed slots first. The remaining independent slots meet the fixed interiors as above, and their conditional laws on avoiding them are obtained by restriction. Requiring a specified additional singleton or center collision in a factorial moment uses other slots, with bounded total intensity. Joint tuples sharing names among distinct stars cost $o(1)$ by the connected-wedge estimate. A uniformly bounded number of added slots avoids the explored names with high probability in the joint sum. Equivalently expand the factorial moments with all specified erasure components exposed first. Averaging a bounded score times the nonnegative missing-weight products over the distinct names uses the same variance bound as for $M^+$. This justifies the prior baseline followed by the star tilt, without assuming that the displayed leaves have uniform hidden colors after selection.
+
+For the upper bound, give the decoder all remaining slots with their masks and all labels from the depth-$d$ boundary outwards, withholding the star groupings. With high probability no further partial slot touches the finite interiors apart from the designated paths. The status of all unobserved pair masks is immaterial in the coupled experiment. Changing boundedly many interior labels alters $m\ln Z_\sigma$ by $o(1)$ on typical margins. All exterior slot numerators are fixed, so the local posterior uses precisely the tree factors, the prior and the unknown grouping weights. This gives $S(M(\mathcal T_c^d(E_{\rm true})))+o(1)$ as an upper bound. In particular one layer with true neighbors gives a strict improvement over supplying the center and leaf labels for unit weights at every finite $c>0$. The two rows share the zero-count outcome, giving $\mathbb E X_+<q$, and $\mathbb E|X-X'|\le2q$ by Jensen. The one-layer gain over $1/3$ is positive and is $1728q^9c^3/p^3+O(c^4)$ at small $c$, by retaining zero and one factor in the formula.
+
+For achievability, after extracting the intact triples remove all their slots incident to the explored interior. Do not pass the names of the boundary ports to the fitting rule. Reserve $\lfloor n^{2/3}\rfloor$ unused intact observations for validation. On the others take a uniform sample of density $1.493+o(1)$, using all available training slots if needed. Use the cover fit from Section~\ref{sec:fixed-count}. Lemma~\ref{lem:occupancy-fit} below gives overlap at least $r_0-o(1)$, $r_0=.6408$. The validation frequency of fitted type zero is $q^3(1-r^3)+o_{\mathbb P}(1)$ at overlap $r$. Thus estimate $r$ consistently and independently replace each fitted bit by a fresh prior bit with probability $1-\min(1,r_0/\widehat r)$, defining the rule arbitrarily on failed fits or nonpositive estimates.
+
+To check the disjointness required here, work with the actual intact slots before any extraction error. Given the labels, statuses and erased slots, intact slots are independent with density proportional to $f$ times the three retention factors. Exposing all slots meeting successive interiors restricts the remaining slots independently to avoid the union of these interiors. Their law depends on the interior and surviving count, and has no dependence on the exposed boundary identities. For fixed tree shapes, interior identities and port colors, the port assignments are uniform without replacement within each color up to a factor $1+O_d(\epsilon)$ for bounded exploration size. This follows by permuting the boundary names in the exposed factors alone. Only their retained probabilities can change, each by $1+O(\epsilon)$. The unexposed slots are unchanged. Thus the assignments still have this law given the fitted field. Sampling its empirical table at a bounded number of ports and performing the replacements gives independent channels
+\[
+        E_0\colon\qquad \Pr\{1\mid u\}=p+r_0(u-p)
+\]
+in the limit. No trained report enters an interior vertex. Conditional slot counts and actual erasures preserve the fitting margins, as detailed below. The finite-depth rule achieves $S(M(\mathcal T_c^d(E_0)))+o(1)$. The Poisson product uses the probability of correct grouping of every star and zero singletons. Removing the fixed star cap uses the bounded expected count. It remains to prove the overlap and that the two bounds converge together.
+\end{proof}
+
+\subsection{An occupancy estimate for fitting}
+
+\begin{lemma}\label{lem:occupancy-fit}
+On the training sample in the preceding construction, with high probability the truth is a cover fit and every cover fit has overlap greater than $.6408$ with it.
+\end{lemma}
+\begin{proof}
+Write $c_0=1.493$. The fraction of nonintact slots is $O_{\mathbb P}(n^{-1/2})$ since $\epsilon\mu\le\sqrt{T/n}$. Their expected fraction on typical labels satisfies the same bound. The retained-slot law changes each true type probability by $O(n^{-1/2})$ on top of the usual margin error, so the truth is admitted with high probability. A bounded number of excluded vertices has negligible cost. For exponential bounds the extra retention factors and renormalization can be dropped at a cost $e^{o(n)}$. Condition the analysis on a typical sequence of \emph{true} types, keeping the three positive types separate. The estimator does not receive this sequence.
+
+For a fixed candidate let $g=(a,b)$ denote a true label and a candidate label. The four vertex proportions are $u_g(r)+o(1)$ as in Section~\ref{sec:fixed-count}. In a slot of true type $j$, arrange its $j$ true highs first. In a comparison with independent positions, candidate bits have probabilities $p+qr$ at the high positions and $p(1-r)$ at the others, up to the margin errors. For a vector of groups $h=(g_1,g_2,g_3)$ write $W_{h|j}$ for this product probability and $k(h)$ for its candidate type. Requiring distinct names in each slot costs only $e^{O(1)}$ since within each true class the comparison chooses uniformly and its size is linear.
+
+Pool true types one and three into an odd bin and type two into an even bin. Write $D_{v,i}$ for vertex $v$'s degree within bin $i$. For true class $a$ of prior mass $p_a$, its limiting means are
+\[
+     \lambda_{ia}=\frac{c_0}{p_a}\sum_{j\in i}P_j
+                 \begin{cases}3-j,&a=0,\\ j,&a=1.\end{cases}
+\]
+For any fixed positive sequences $\psi_{ia}(l)=1/(1+C_{ia} R_{ia}^l)$ used below, with high probability
+\[
+ \frac1n\sum_{v,i}\ln\psi_{i,\sigma_v}(D_{v,i})
+       =\Phi+o(1),\qquad
+ \Phi=\sum_{i,a}p_a\,\mathbb E_{\operatorname{Pois}(\lambda_{ia})}\ln\psi_{ia}(D).
+\]
+Indeed independent slots give the stated Poisson limits and bounded second moments uniformly, since the retention tilt changes each conditional incidence probability by a relative $O(\epsilon)$. The log increments are bounded, so bounded differences suffices, also after deleting $o(n)$ slots. This event is common to all candidates.
+
+Condition further on the detailed $h$ of each slot. Within a bin and group the $N$ positions are independent assignments to its $n_g$ vertices in the comparison model, even when they came from different true types. Take independent Poisson counts of mean $x=N/n_g$ and condition on their total. This costs a polynomial factor by Stirling. For any $s>0$, insert $s^{\sum D-N}$ before dropping the conditioning. The expectation of the product of the $\psi$'s is bounded by
+\[
+ \operatorname{poly}(n)\exp(-n_g[f(sx)-(s-1-\ln s)x]),
+       \qquad f(y)=-\ln\mathbb E_{\operatorname{Pois}(y)}\psi(D).
+\]
+The formula also holds at $N=0$. For a positive log-concave sequence the function $f$ is convex. In the law proportional to $\psi(l)y^l/l!$,
+$f''(y)=(\mathbb ED-\operatorname{Var}D)/y^2$. Size biasing and subtracting one gives a likelihood ratio proportional to $\psi(l+1)/\psi(l)$, decreasing in $l$, proving the sign. With $A(y)=\sum_l\psi(l)y^l/l!$, a lower tangent $b_{ig}x+J_{ig}$ at $y=sx_0$ has
+\[
+       b=1+\ln s-sA'(y)/A(y),\qquad J=yA'(y)/A(y)-\ln A(y).
+\]
+In particular $s=A/A'$ maximizes the slope at fixed $y$. A rational choice of $s$ needs no optimality claim.
+
+Choose type multipliers $s_0'=0$, $s_1',s_2',s_3'>0$. On the cover fit and typical event the log of the product of these multipliers and all the vertex factors is at least $n(c_0\sum P_k\ln s'_k+\Phi-o(1))$, summing over positive types. Combining the conditional expectation and the candidate count, it suffices that
+\begin{align*}
+  I(r)-H(p)+\Phi+\sum_g u_g(r)\sum_i J_{ig}
+       +c_0\sum_{j=1}^3 P_j \ln\frac{s'_j}{B_j(r)} &>0,\\
+  B_j(r)=\sum_h W_{h|j}(r)s'_{k(h)}
+       \exp\!\left(-\sum_{\ell=1}^3 b_{i(j),g_\ell}\right)& .
+\end{align*}
+Each $B_j$ is cubic. The single intercept for odd incidences is paid once per vertex, although the candidate constraints retain all three rows. Setting all vertex factors to one gives an alternative bound, stronger than the unconditioned tilt at its optimizing multiplier by Jensen's inequality. For negative overlap use $c_0D(P\Vert Q)>H(p)$ directly.
+
+\lead{Finite inequalities}
+In order $(\text{odd},0),(\text{odd},1),(\text{even},0),(\text{even},1)$ use
+\[
+ R=(1.843572,2.000308,1.989910,1.991239),\qquad
+ C=(.473629,.453894,.218301,.160154).
+\]
+Take the following pairs of tangent parameters, with the candidate labels ordered zero then one within each column.
+\[
+\begin{array}{c|rrrr}
+ &1&2&3&4\\ \hline
+ y_0&7.937695&4.153750&.181019&.661283\\
+ y_1&4.305655&8.308862&.363922&.331556\\
+ s_0&1.702064&1.663132&1.194472&1.193409\\
+ s_1&1.564933&1.846501&1.211800&1.164846
+\end{array}
+\]
+For each interval midpoint $r'$ multiply $f_j/(1+(r')^3(f_j-1))$ by $(127/125,973/1000,1)_j$, testing this with and without the vertex terms. With them also try $(1.045687,.116180,1)$. Use the minimum of the affine intercept at the endpoints, $I$ at the left endpoint and maxima of the cubic Bernstein coefficients for $B_j$. Starting at $[0,801/1250]$, bisect when all three lower bounds fail. This takes 37 intervals of depth at most 13, with minimum accepted margin greater than $50633\cdot10^{-10}$. The verifier \file{checks/verify_tree_channel.py} computes coefficients by averaging over choices of the three interval endpoints with prescribed number at the right. It uses positive series through index 49 for $A,A'$, through 39 for the log expectation, and geometric tails using $\ln(1+CR^l)\le\ln(1+C)+l\ln R$. Uniform vanishing errors in the physical model are absorbed by the strict margin.
+\end{proof}
+
+The occupancy argument also gives the one-bin choices $\psi(0)=1-\gamma$, $\psi(l)=1$ for $l>0$, or $\psi(0)=1-\gamma_0$, $\psi(1)=1-\gamma_1$ with $\gamma_0\ge2\gamma_1$, and the remaining values one. In these cases convexity follows directly from $-\ln(1-e^{-x}(\gamma_0+\gamma_1x))$. Another valid choice is $\psi(l)=d^{\binom l2}$, $0<d<1$. For it the count of shared vertices over pairs of slots divided by $n$ converges to $(3c_0)^2/2$. The variance is $O(n)$ before division by $n^2$, by separating disjoint pairs, pairs sharing one slot and identical pairs. Uniform third moment bounds and H\"older show that removing $o(n)$ slots changes this count by $o_{\mathbb P}(n)$. These versions and separate bins for all three true types give independent comparisons in the verification materials.
+
+\sources{\frontierdir{b3-conditional-true-type-fitter}{Conditioning on type}, \frontierdir{b3-compensated-collision-bootstrap-1503}{isolates and collisions}, \frontierdir{b3-joint-logit-bootstrap-1501}{joint tangents}, \frontierdir{b3-latent-slot-type-bootstrap-14977}{latent bins} and \frontierdir{b3-coalesced-odd-bootstrap-1493}{combined odd types}.}
+
+\subsection{From finite comparisons to a limiting channel}
+
+Let $h(E)=\sum_i\sqrt{U_0(i)U_1(i)}$ be the affinity of a report, and $F(E)$ the affinity of a single pair in~\eqref{eq:factor-probability}. The Poisson count gives $h(\mathcal T_c(E))=\exp(3c(F(E)-1))$. Less information increases both affinities by concavity.
+
+\begin{lemma}[Two finite comparisons]\label{lem:finite-compare}
+At $c_0=1.493$ there is a 40-report channel $C$ such that
+\[
+   \mathcal T_{c_0}^{29}(E_0)\succeq C,\qquad
+   \mathcal T_{c_0}(C)\succeq C,\qquad F(C)<.53 ,
+\]
+where $\succeq$ denotes dominance.
+\end{lemma}
+\begin{proof}
+We detail the certificate so the comparisons need no optimization software. A finite channel dominates a second one if its posterior $Y$ satisfies $\mathbb E(Y-t)_+\ge\mathbb E(Y'-t)_+$ at every threshold. Necessity follows by Jensen. For sufficiency these inequalities order all convex piecewise linear functions since the means agree. A coupling with $\mathbb E[Y\mid Y']=Y'$ is then feasible. Indeed, in the transportation program with mass and first moment at each destination, an infeasibility dual would give affine functions indexed by destinations whose maximum has smaller expectation at the source than at the destination. This contradicts the convex inequalities. The coupling is a garbling by sampling destinations conditional on the source posterior. It suffices to check the target support endpoints and each source breakpoint between them, by concavity of the difference between successive source breakpoints and the common mean.
+
+The input \file{checks/tree1493.json.gz} gives the 29 lists of integer scores on lexicographically ordered unordered child pairs, their cuts and a final list for the second comparison. Its uncompressed SHA-256 begins \file{8fb28fa8343aea88}. Each list gives a legal statistic of the profile. Sum scores over at most 25 factors and send the interval index, assigning ties to the upper interval. A larger count sends the first report. For the final list keep every total score and use the first bin for overflow. No discarded outcome reports the true label.
+
+Use $Q_*=10^{50}$ integer units per row. Round factor masses down, convolve by integer polynomial multiplication, and round each coefficient down after division by $Q_*$. The score bound 512 gives at most 25,601 bins and there are at most 820 factor types. Each product coefficient is at most $Q_*^2<2^{384}$, so 384-bit cells suffice even when multiplying packed polynomials. For the Poisson weights bound the exponential denominator from above by summing through order 110 with a geometric remainder, and round the mixed masses down. Restore all row deficits to the first bin. One step changes conditional total variation by at most $10^8/Q_*$ by summing at most $25(820+25601)+26\cdot25601$ floors and the exponential error. Including the child inputs gives the recursion $e_{j+1}\le 6c_0e_j+10^8/Q_*$ by coupling, from $e_0=0$.
+
+For the computed terminal channel mix each row with $.001$ uniform mass, keeping $.999$ of that row. Floor the first 39 entries in the chosen units and complete the last to obtain $C$. The verifier compares exact posterior calls. The minimum relevant differences exceed $1.20\cdot10^{-5}$ for reaching $C$ and $1.02\cdot10^{-5}$ for maintaining it. Each call changes by at most twice the conditional row error and $e_{29}<5.17\cdot10^{-16}$. Direct upper rational square roots give the affinity bound. The terminal integer rows have fingerprint beginning \file{b63f0f1fa353ac6e}. All three checks use the same channel.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:tree-star}]
+For nonnegative two-vectors write $H(a,b)=\sqrt{ab}$. For a nonnegative $2$ by $2$ matrix $L$ put $A=L_{00}L_{11}$ and $B=L_{01}L_{10}$. The Jensen gap of $H\circ L$ is at most
+\[
+                     \frac{(\sqrt A-\sqrt B)^2}{\sqrt A+\sqrt B}
+\]
+times that of $H$, with zero for a zero denominator. In fact $-D^2H(x)[v,v]=\det(x,v)^2/(4(x_0x_1)^{3/2})$ and $(Lx)_0(Lx)_1\ge(\sqrt A+\sqrt B)^2x_0x_1$. Compare curvatures and extend by continuity. The inequality also holds for each group of vectors merged by a randomized reporting rule, by homogeneity.
+
+With the other child's score $x$ and prior report mass $w$, the matrix applied to the first child's conditional masses is $L_{uv}=p_vw(1+z_u z_v x)$. Its coefficient is $\sqrt{pq}\,w\,f(x)$ where
+\[
+ U=\sqrt{(1+x)(1+\tau^2 x)},\quad V=1-\tau x,\qquad
+ f(x)=\frac{(U-V)^2}{U+V}=\frac{(1+\tau)^4x^2}{(U+V)^3}.
+\]
+On the negative side $f(x)/|x|$ is maximal at $-1$ because $U'\ge\tau$. On the positive side it is maximal at $\tau$ because $U+V\ge2$ and $(U+V)'\le(1-\tau)^2/2$. Since $\mathbb E X_+=\mathbb E(-X)_+\le q$, summing the coefficients gives at most $\sqrt{pq}(q f(-1)+p f(\tau))<.839$. Replace the two children successively. Thus if $E^+\succeq E^-$ and $F(E^-)\le.53$, the root affinity gap contracts by a factor at most
+\[
+                  2\cdot.839\, (3c)\exp(-.47\cdot3c)<.95 .
+\]
+At the left endpoint the last bound follows from 30 terms of the positive exponential series. The expression decreases thereafter. These comparisons extend to countable reports by truncation.
+
+Increasing $c$ permits thinning to $c_0$, and simulation of weaker inputs commutes with taking independent child channels. Consequently the lower channel dominates $C$ at every depth from 29 on, by Lemma~\ref{lem:finite-compare}. The upper channel decreases in information from the truth, so its value has a limit. By the contraction, the affinity gap is at most $.95^{d-29}$. Under the garbling coupling of the two posteriors, $Y^-=\mathbb E[Y^+\mid Y^-]$. The concavity of $\sqrt{y(1-y)}$, whose second derivative is at most $-2$, gives
+\[
+   \mathbb E(Y^+-Y^-)^2\le
+        \sqrt{pq}\,(h(E^-)-h(E^+)).
+\]
+For unit weights the formula in Lemma~\ref{lem:star-value}, $\mathbb E X_+\le q$ and $\mathbb E|X-X'|\le2q$ give a value gap at most twice the square root of this affinity gap. For general weights each conditional matching weight is multilinear in the five posteriors, with bounded partial derivatives times its two missing intensities. The maximum difference is bounded by the sum of the three differences in absolute value. Averaging over names gives a bound $O((\mu^2+1/n)\,.95^{(d-29)/2})$ on the difference of the $M$ values, using the independent baseline coupling. Hence the error in the exponent tends to zero uniformly at bounded $T$. Take $n\to\infty$ at every fixed depth before letting depth grow. This proves the formula.
+
+For the numerical enclosure at four, a smaller certificate suffices. On the lower side start with calibrated overlap $.954$. Two layers thresholded at posterior $1/4$ and degraded give successive conditional high probabilities $(.00122705,.99945914)$ and $(.00021651,.99994281)$. The next layer uses posterior cuts $1/200,3/20,19/20$. Counts above 42 in these exports give a fixed low report. At the root retain the three main pair counts through combined count 42 and the other seven through combined count four. All omitted profiles give a single common symbol. On the upper side start with the true boundary. Split likelihood vectors between adjacent rays on the two successive ratio grids $(0,3/500,1,\infty)$ and $(0,1/250,1/10,1,\infty)$. Ray membership suffices to simulate the original report since each allocated piece on a ray has that same ratio. Unused mass may be sent to the two pure reveals for this upper bound.
+
+The \frontierdir{b3-critical-erasure-four-symbol-bracket}{two directed counts} use 1,757,271 and 6,624,618 profile entries respectively. For the lower bound the two child laws couple with error at most the Poisson tail above 42 plus $3\cdot10^{-24}$ per child, with 24 children in expectation. Each retained profile costs less than four further units of $10^{-24}$ in either row. The posterior score rounded on a mesh of $10^{-14}$ costs below $10^{-13}$ in the coefficient. For a joint law with masses $m_i$ and centered masses $a_i=\Pr(U=1,i)/p-m_i$, the two variable factors in Lemma~\ref{lem:star-value} are $\sum (a_i)_+$ and $\sum |a_i m_j-a_j m_i|$. Changing the joint law by variation $\delta$ changes them by at most $2\delta$ and $8\delta$ respectively, so $10\delta$ covers the coefficient. The upper computation retains only certified lower portions of the mixed rays. These outward bounds give the stated interval.
+\end{proof}
+
+\sources{\frontierdir{b3-critical-erasure-low-density}{Replica comparison}, \frontierdir{b3-critical-erasure-neighbor-genie}{five-site value}, \frontierdir{b3-critical-erasure-leave-radius}{deferred boundary}, \frontierdir{b3-critical-erasure-tree-limit}{tree comparison}, \frontierdir{b3-critical-erasure-bootstrap-157}{factor curvature} and \frontierdir{b3-coalesced-odd-bootstrap-1493}{the finite comparison at $1.493$}. The heterogeneous formula uses the same two experiments, weighted before the maximum.}

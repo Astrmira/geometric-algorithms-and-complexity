@@ -1,4 +1,4 @@
-Let $(M, d_M)$ be a metric space and $V \subset M$ a finite point set. A directed graph $G = (V, E)$ is \emph{strictly navigable} if for every pair of distinct points $s, t \in V$, there exists an out-neighbor $u \in N^+(s)$ such that $d_M(u, t) < d_M(s, t)$. Greedy routing from $s$ toward $t$ repeatedly steps to the neighbor minimizing distance to $t$. Strict navigability is the exact necessary and sufficient condition for greedy routing to terminate at $t$ from every starting vertex $s$.
+Let $(M, d_M)$ be a metric space and $V \subset M$ a finite point set. A directed graph $G = (V, E)$ is \emph{strictly navigable} if for every pair of distinct points $s, t \in V$, there exists an out-neighbor $u \in N^+(s)$ such that $d_M(u, t) < d_M(s, t)$. Greedy routing from $s$ toward $t$ steps to a nearest neighbor of $t$ on the outgoing list whenever this strictly improves the current distance, stopping otherwise. Strict navigability is the exact necessary and sufficient condition for greedy routing to terminate at $t$ from every starting vertex $s$.
 
 Minimizing the total edge count $|E|$ decomposes into $|V|$ completely independent local optimization problems, one per source $s \in V$: find a minimum-cardinality subset $S \subseteq V \setminus \{s\}$ such that every $t \in V \setminus \{s\}$ is strictly covered by some $u \in S$ (allowing $u = t$ since $d_M(t,t)=0 < d_M(s,t)$).
 
@@ -375,3 +375,9 @@ For~(2), retain as targets only the distinct sample directions with at least $r$
 \]
 Hence every level-$k$ candidate covers all $4^{d-1} = 4^{3r-5}$ level-$k$ candidates. Setting $x(u_i) = 1/r$ covers every target with weight $\ge 1$ and every candidate with weight $\ge 4^{3r-5}/r \ge 2 > 1$ (for all $r \ge 2$), giving $\LP_s^{\Hy^4}(V) \le |\mathcal{R}|/r$ with zero guards.
 \end{proof}
+
+\input{chapters/15-noise}
+\input{chapters/15-frequencies}
+\input{chapters/15-database}
+\input{chapters/15-query-laws}
+\input{chapters/15-ranks}

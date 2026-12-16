@@ -1,0 +1,81 @@
+\section{What must change in a distributional reduction}\label{sec:distributional-reduction}
+
+Take $m=4n$ independent draws of unordered triples of distinct vertices. The two target laws are the uniform law and the weighted law of Section~\ref{sec:fixed-count}. Multiplicities are retained. A worst-case reduction to either law must account for the number of shapes it can produce as well as for the equations it preserves.
+
+\subsection{A rank obstruction}
+
+\begin{proposition}\label{prop:rank-target}
+Under either target, $\dim_{\F_2}\ker B<\lfloor n/25\rfloor-1$ except with exponentially small probability. Consider instead an input with nullity at least $(n-6)/10$. Under any randomized rewriting, if the output row space adds at most $3n/50$ independent directions to the old one after some invertible coordinate alignment, its total variation distance to either target is at least $1-e^{-\Omega(n)}$.
+\end{proposition}
+
+\begin{proof}
+Condition on a typical hidden set with proportion $\theta\in[.51,.53]$. For a test vector write $a,b$ for its proportions of ones inside and outside the set and put $A=1-2a$, $D=1-2b$. Temporarily allow the three positions to repeat. The accepted type probabilities $f_j$ are proportional to $\binom3j\theta^j(1-\theta)^{3-j}w_j$, with integer weights
+$(w_0,w_1,w_2,w_3)=(0,4225,325,3925)$. We have $f_2/f_1<1/9$, $f_3/f_1<1/2$, hence $L=f_1+f_3\ge.9$ and $f_3/L<\theta$.
+
+For $a\le1/2$ the odd probabilities on types one and three are $(1-AD^2)/2$ and $(1-A^3)/2$, at least $\max(a,\min(b,1-b))$ and $a$. Mixing the first lower bound with weight $(L\theta-f_3)/f_1$ on $a$ gives a total odd probability at least $.9(\theta a+(1-\theta)\min(b,1-b))$. For $a>1/2$ the lower bound is $.45$. Conditioning on distinct positions costs at most $9/n$, since acceptance is at least $3\theta(1-\theta)^2>1/3$. Under the null a vector of relative weight $a$ has odd probability at least $\min(a,1/2)-3/n$.
+
+Sum the probabilities of zero syndrome over all binary vectors. For the first case fold the outside coordinates toward the nearer of the two constant vectors, at a factor of at most two. Independence over the $4n$ draws gives
+\[
+ \mathbb E[2^{\dim\ker B}\mid\text{labels}]
+ \le e^{36}\left[2(1+e^{-18/5})^n+2^n e^{-9n/5}\right].
+\]
+The same bound holds under the null. Since $\ln(1+e^{-18/5})<2/73<(\ln2)/25$, Markov's inequality and exponential concentration of $\theta$ prove the first assertion. The second follows because the output nullity is at least $(n-6)/10-3n/50=n/25-3/5$.
+\end{proof}
+
+For instance, encode a cubic graph of order $v$ by triples $(x_i,a_i,b_i)$ and $(x_i,x_j,w_{ij})$ for its vertices and edges. Each row has a private column, so the nullity is $2v$. To raise the density to four, fill the deficit $11v+3|E|$ by disjoint seven-site blocks with $28+j$ triples, using sevens and at most one smaller positive $j$. Each block has full column rank. In the complete block any nonzero weight $h$ gives $h\binom{7-h}2+\binom h3\ge h+10$ odd rows, and at most six are removed. Thus $n\le20v+6$ and the rank obstruction applies. A swap of endpoints $u,v$ adds the same binary vector $e_u+e_v$ to two rows. For any number of swaps their directions have rank at most $n$ minus the number of components of the swap graph, counting isolates, by taking a spanning forest.
+
+The rank proof also works for independent inclusions with matching relative intensities and conditional expected count at least $(4-o(1))n$, using the exponential bound on the probability of omitting every odd row. For fixed-count draws conditioned to be different, or successive rejection of already drawn triples, a coupling costs $O(1/n)$ on typical labels by the maximum single-draw mass $O(n^{-3})$. This last comparison gives vanishing error.
+
+\subsection{An inverse theorem for degree-preserving swaps}
+
+Call an unlabeled unordered multiset of triples a shape. Its histogram lists how many vertices have degree $j$ for every $j\ge0$. Allow arbitrary relabelings, selection from a fixed menu of starting shapes, and swaps between endpoint positions in different triples when both triples remain internally distinct. Repeated triples are legal.
+
+\begin{theorem}[Starting information]\label{thm:shape-information}
+Let $\Gamma$ be the set of histograms in a menu. For any target law $P$ on $4n$ triples the minimum attainable total variation error with unrestricted computation and at most $12n$ swaps is exactly
+\[
+                  P\{\text{histogram outside }\Gamma\}.
+\]
+For either target in Proposition~\ref{prop:rank-target} and each fixed $0<\delta<1$, the smallest menu size $S_\delta$ giving error at most $\delta$ satisfies
+\[
+             \ln S_\delta=(1/4+o(1))\frac{(\ln n)^2}{\ln\ln n}.
+\]
+The same leading size can give error $o(1)$. Conversely, with $\exp(o(n\ln n))$ starting shapes and at most $(7-\delta)n$ swaps, the error tends to one.
+\end{theorem}
+
+\begin{proof}
+\lead{Exact reachability}
+Swaps preserve the histogram. For the converse, align vertices of equal degree and order the rows arbitrarily. The two zero-one incidence matrices have the same margins. Decompose their signed difference into alternating simple even cycles, by following opposite signs at each vertex and splitting closed walks. A cycle of length $2h$ can be flipped by $h-1$ interchanges~\cite{Ryser57}. For $h=2$ this is one swap. Otherwise take a chord between opposite vertex classes splitting the cycle into two shorter even cycles. Whichever value the chord has, one of the two cycles alternates. Flip it first and then the other, restoring the chord. The costs add to $h-1$. There are at most $12n$ positive entries of the difference. One can therefore sample the target conditionally on the reachable histograms and realize each result, proving equality including the trivial case of zero reachable mass.
+
+\lead{The cost of a histogram}
+Write $L=\ln n$, $l=\ln L$ and $T=L^2/l$. Given typical classes and the class pattern of every ordered position, assignments in one class are allocations of $t$ positions to $N=\Theta(n)$ vertices with $0\le t\le12n$. Start with independent uniform assignments and condition on no repetition inside any triple. This event has probability bounded below by a positive constant, uniformly in the patterns, since each of $O(n)$ draws excludes at most two names. Use one class under the null. Before this conditioning the classes are independent. At least one class has $t\ge6n$.
+
+For this class set $\lambda=t/N$. Its occupancy histogram has the law of independent Poisson variables $Z_j$ of means $\mu_j=N e^{-\lambda}\lambda^j/j!$, conditioned on $\sum Z_j=N$, $\sum jZ_j=t$. Indeed the first condition gives $N$ independent Poisson loads, and the second makes their sum a uniform allocation. By Stirling the two conditions cost a factor $O(n)$ in probability. Each atom of $Z_j$ has mass at most $\min(1,C/\sqrt{\mu_j})$. For $1\le j\le L/l$,
+$\ln\mu_j=L-j\ln j+O(j+1)$ uniformly. Summing the logarithms of the atom bounds gives
+\[
+ \sup_z\Pr\{Z=z\}\le
+ \exp\left(-\tfrac12\sum_{j\le L/l}(L-j\ln j)+O((L/l)^2)\right)
+ =\exp(-(1/4-o(1))T).
+\]
+Here the term at zero uses $0\ln0=0$. Convolving with the independent second histogram cannot increase the largest mass. The costs of conditioning, mixing the patterns and restoring exponentially rare atypical labels leave the exponent unchanged. This proves the lower bound on menu size.
+
+For an upper bound take $J=\lceil(1+3\ln l/l)L/l\rceil$. No load exceeds $J$ with probability $1-o(1)$ by the binomial bound $n(eC/J)^J=o(1)$ for an absolute $C$ bounding $t/N$. For each given class size and slot total, before conditioning the independent Poisson loads on their sum, the count at degree $j$ is binomial of mean $\mu_j$. With probability $1-o(1)$ simultaneously for $0\le j\le J$, it differs from that mean by $O(L\sqrt{\mu_j}+L^2)$. Indeed Bernstein's inequality gives failure $\exp(-\Omega(L^2))$ before conditioning, which absorbs the polynomial cost of the sum constraint, even for small $t$. For $t=0$ the count is deterministic. The further within-triple restriction costs a bounded factor.
+
+There are only polynomially many class sizes and totals. For each choice, add the two intervals at every degree \emph{before} counting the integer possibilities. Since $\mu_j\le n C^j/j!$ in both classes, the logarithm of the number of possible sums is at most
+\[
+  \tfrac12\sum_{0\le j\le J}(L-j\ln j)_+
+       +O(J^2+J\ln L)=(1/4+o(1))T .
+\]
+Retain one realizing shape per attainable histogram in these intervals. This is an existence statement about initial information.
+
+\lead{A bound on the number of swaps}
+Conditionally on typical labels, any shape has target probability at most
+\[
+           n!(4n)!\left(C/\binom n3\right)^{4n}
+                      =\exp(-7n\ln n+O(n)).
+\]
+This counts all vertex names and row orders. Relabelings and changes of row order during the process can be transported to the end. Each swap transposes two of the $12n$ initial incidence positions. The number of permutations on $b$ letters by minimum transposition length has generating polynomial $\prod_{i=0}^{b-1}(1+iz)$. Indeed length is $b$ minus cycle count, and each new letter either starts a cycle or is inserted after a previous letter. Taking $z=1/n$ shows that at most $n^r\exp(O(n))$ outcomes per start can be reached within $r$ swaps. The union bound proves the last assertion. No mixing-time hypothesis enters the argument.
+\end{proof}
+
+The two target laws have essentially the same blind degree observations by Theorem~\ref{thm:degree-history}. The theorem above quantifies how much initial variation is needed to approximate either law by swaps. It does not turn a test of the initial degree histogram into a detector between them.
+
+\sources{\frontierdir{b4-rank-transfer}{Rank and shape obstructions}. The histogram characterization and the transposition count sharpen the support argument.}

@@ -1,0 +1,77 @@
+\subsection{Exact weight thresholds at logarithmic girth}\label{sec:saturation}
+
+The gap constructions need a best score at a known residual. To locate the first positive residual one needs a second assignment at the \emph{same} score. Pulling a word back through an arbitrary cover can multiply its defect. Instead we preserve two words while removing short cycles.
+
+\begin{lemma}[A prescribed defect at any girth]\label{lem:rainbow}
+For every $g\ge4$ we can construct a simple cubic triple system on $3s=O(4^g)$ variables of Berge girth at least $g$, in time polynomial in $4^g$, with these properties.
+\begin{enumerate}
+\item The rows split into three partitions of the variables. Every row has one variable of each of three colors.
+\item There is a zero-residual word of weight $2s-2$ vanishing on a designated row. There are also words with two ones in every row, with either bit prescribed at any single site.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Set $t=10\cdot4^g$ and $s=3t+1$. Take $s$ variables of each color. In each color mark $t+1$ zeros and $2t$ ones. In each of the three row classes make one all-zero row and $t$ rows of each type with exactly one zero, indexed by the color of the zero. Every class can be filled bijectively since these slots have the prescribed multiplicities. Repetitions between classes are allowed temporarily. The marked word has weight $6t=2s-2$, and assigning one to two entire colors supplies the other words.
+
+In the cubic bipartite incidence graph, choose an edge $xe$ on a shortest cycle of length $l<2g$, with $x$ a variable. Pick another incidence $yf$ of the same row class and variable type (color and marked bit), both of whose endpoints are farther than $2g$ from $\{x,e\}$. Such edges form a matching of size at least $t$ before the distance restriction. The two closed balls of radius $2g$ contain at most $2(1+3(2^{2g}-1))<t$ vertices. Exchange the two variables on these incidences. This preserves every prescribed count and all three partitions.
+
+A new cycle through one changed edge would need a long old path between the two neighborhoods. For a cycle through both, the old paths either cross between the neighborhoods or join each deleted pair of endpoints. In the latter case each path has length at least $l-1$ by the old girth. No new cycle of length at most $l$ is created, and at least one disappears. At a given length there are at most $O(s2^l)$ cycles at the start of that stage by counting walks without immediate reversal. Shortest cycles and distant partners are found by graph search. The total work is polynomial in $4^g$. At termination even a pair of repeated triples is impossible.
+\end{proof}
+
+\begin{theorem}[Saturation interval]\label{thm:saturation}
+Start with a simple cubic graph on $2k$ vertices of independence number $\alpha$. Use the path construction of Section~\ref{sec:odd-path-gap} with $2u+1$ links per edge, $u\ge0$, using Lemma~\ref{lem:rainbow} as the base of each three-port system. Put
+\[
+ A=(6u+1)k,\quad m=(12s+3)A+(6u+2)k,\quad
+ W_0=(8s-2)A+18uk+2k+2\alpha,\quad J=2A+3uk+3k-3\alpha .
+\]
+Then $D(H,W)=0$ for $W\le W_0$. For $1\le j\le J$,
+\[
+ D(H,W_0+j)=
+ \begin{cases}
+  2\lceil j/2\rceil &u=0,\ \alpha=k,\\
+  j &\text{otherwise}.
+ \end{cases}
+\]
+Above $W_0+J$ every feasible assignment has at least $W-W_0+2$ violations. If $2u+1\ge g$ the incidence system has Berge girth at least $g$ independently of the source girth.
+\end{theorem}
+
+\begin{proof}
+The previous path proof gives score at most $W_0$. There are $3k(2u+1)$ link rows and $6uk$ internal-vertex rows with two ports each, hence $3A$ ports. A cycle passing between two ports in one device must travel between two distinct tails of the punctured base, at distance at least $g-1$ rows there, and use two arm rows as well. A cycle internal to a device cannot shorten a base cycle under splitting, as in the first construction. Outside the devices a cycle uses whole paths. This proves the girth assertion.
+
+\lead{Local equality}
+For a word on a complete base let $n_i$ count rows of weight $i$. Its score is $\frac23(n_2-n_1)$ and its deficit from $2s$ is
+\[
+                    \tfrac23(n_0+2n_1+n_3).
+\]
+A singleton syndrome is impossible since the parity of the residual count on each partition is the same. For a punctured base with tail vector $w$, the degree sum becomes $3|x_{\rm int}|+2|w|$. At equality in the internal score bound $2s-2$, excluding tail weights, the remaining rows therefore satisfy
+\[
+                    n_0+2n_1+n_3=2-|w|.
+\]
+Thus $|w|\le2$. The internal residual belongs respectively to $\{0,2\},\{1\},\{0\}$ for $|w|=0,1,2$. In the first two cases restore the missing row to exclude a singleton syndrome.
+
+In an arm let $p,z$ be the two split bits. If equal, saturation forces the original score $2s$ and the residual is just $w_i$ on the bridge. If different, saturation requires $w_i=1$ and equality in the flipped bound $2s-1$. Evaluate the original row at $z$. If even, all original rows have weight two and the new residual is one. If odd, the original deficit is two, so $n_0+2n_1+n_3=3$. There are two or three original violations and flipping removes one. Three require all three odd rows to have weight three, impossible when $p=1$ since then $z=0$ on the flipped row.
+
+Consequently a saturated device has at most two violations plus its number of zero ports, and only zero or two when all ports are one. For \emph{any} ports, zero and two are both attainable. In the punctured base take respectively the marked word or a two-color word of Lemma~\ref{lem:rainbow}. In every arm take an equal split of a two-color word with the correct port bit. Only the bridges at nonzero tails are violated.
+
+\lead{Counting the remaining freedom}
+At global score $W_0$ all the local bounds are equalities. Let $I$ be the zero vertices of the original graph and $q=|E(I)|$. Then $|I|-q=\alpha$ and the original cut has size $3\alpha+q$. Each path with opposite endpoint bits alternates. A path with equal endpoint bits has precisely one equal link. Thus there are $3k-3\alpha-q$ equal links altogether.
+
+Charge each external violation and each zero port once. A changing link forces port one and no violation. An equal link contributes exactly one charge. At an internal vertex of bit $t$, equality in $t+p'+p''-[t,p',p'']\le2$ gives exactly $t$ charges. There are $u$ internal ones on an alternating path. On a path with one repeated bit there are at most $u$ internal ones for endpoints $1,1$ and at most $u+1$ for endpoints $0,0$. This follows by deleting one copy of the repeated bit. Hence there are at most $3uk+q$ internal ones. Adding the two charges and the two free violations per device yields the bound $J$.
+
+For attainment use a maximum independent set as $I$ and alternate on the first $2u$ links of each path. Every path has $u$ internal ones. At equal links choose the port arbitrarily, and at internal ones choose the other two ports with sum one or two. These choices independently give zero or one violation, without changing the score. The devices then supply any even number of violations from zero to $2A$. The unit choices fill all gaps unless $u=0$ and $\alpha=k$. In this exception all original edges cross at every optimum, so every port is one and saturation forces an even residual. An odd threshold can be met by overshooting by one. Finally every score is even by the odd column degrees. Once saturation is impossible, the score loses at least two. In the exceptional case an odd increment cannot be attained at cost equal to that increment, which would require saturation.
+\end{proof}
+
+\begin{corollary}\label{cor:log-girth}
+For each fixed $0<c<1/2$, deciding whether $D(H,W)=0$ is strongly $\mathsf{NP}$-complete even for simple 3-uniform 3-regular systems of Berge girth at least $c\log_2 m$. The conclusion also holds for the budget question with the residual budget supplied in the input.
+\end{corollary}
+\begin{proof}
+Take a cubic independent-set instance on $n=2k$ vertices with threshold $K$. Fix an integer $b$ with $b/(1+2b)>c$, set $g=\max(4,b\lceil\log_2 n\rceil)$ and use $u=g$. The construction runs in polynomial time for this fixed $b$ and has $m=O(ng4^g)$, hence $g\ge c\log_2 m$ for all sufficiently large $n$. Smaller input sizes may be handled by a fixed number of disjoint copies and scaling $K$ accordingly. Use $W_0$ with $K$ substituted for $\alpha$. The zero-residual test answers exactly whether $\alpha\ge K$. A word verifies membership and the integer thresholds are linear in $m$.
+\end{proof}
+
+For fixed $g$ the same construction with $K=18h$ on the normalized $48h$-vertex graph also gives a zero versus positive constant gap. In the second case $D\ge 12h/95$ by the score inequality. Shifting the requested weight up by $2A$ instead gives a positive floor on both sides, as in Theorem~\ref{thm:fixed-girth}. For growing $g$ these normalized gaps can shrink.
+
+\ifproofdetails
+\lead{Small bases}
+The interval proof needs only the two kinds of words and the absence of a singleton syndrome. Even without partitions, a base score below $2s$ is at most $2s-2$ by parity, so flipping one right side gives score at most $2s-1$. Three times the punctured internal score equals $2(3s-1-n_0-2n_1-n_3-|w|)$, an even multiple of three below $6s$. This gives the same upper bound $2s-2$. In the fifteen-point base, mark as ones the eight edges across a $2+4$ cut of $K_6$. Each perfect matching crosses the cut zero or twice, and one can designate a noncrossing matching. This gives $s=5$ and $8s-2=38$. For the 63-point base in the \frontierdir{parity-regular-gap-and-saturation}{finite certificate}, binary elimination excludes all singleton syndromes. In the recorded bit order the words \texttt{357e537e4d7e2b7e} and \texttt{fff7f3c8cae9df3} in hexadecimal have weights 40 and 42, giving $s=21$ and $8s-2=166$. At $u=0$ these give the two original intervals with $J=5k-3\alpha$.
+\fi
+
+\sources{\frontierdir{parity-regular-gap-and-saturation}{The finite bases, the fixed-girth gap and the unextended interval}. Preserving a marked word by switches gives the growing-girth consequence and allows the interval calculation on odd paths.}

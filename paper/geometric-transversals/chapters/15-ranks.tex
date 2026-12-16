@@ -1,0 +1,168 @@
+\section{Which decisions can one sample protect?}\label{sec:rank-nav}
+A distance reading, a relative lead over competing actions and an
+empirical rank use different units. Two tests make the distinction
+quantitative.
+
+\subsection{The first divergent decision}
+Fix a deterministic search with fixed initial state and candidate
+set at each state. The state includes all history affecting actions
+and transitions, including any queue. Stopping is an action or an
+unconditional terminal state. Suppose that, after removal of a common
+positive factor, score differences within each state are polynomials
+of degree at most $D$ in the query parameter. This includes squared
+distances to fixed sites along a vector polynomial of degree $D$,
+since the query square cancels. At a nontrivial decision with unique
+winner write $\delta_v$ for the gap to second place divided by the
+range of scores.
+
+\begin{corollary}\label{cor:first-decision}
+Take increasing parameters $x_i$ with finite runs, unique decisions
+and distinct consecutive action strings. Let $v_i$ be the first
+state at which the two consecutive strings diverge, and $S$ the
+number of different such states. Then
+\[
+     \sum_i\sqrt{\delta_{v_i}(x_i)+\delta_{v_i}(x_{i+1})}
+     \le C_D S.
+\]
+In particular at relative margins at least $\epsilon$ the number
+of runs after compression is $O_D(1+S/\sqrt\epsilon)$, sharp even
+for planar strictly navigable graphs on a line of queries.
+\end{corollary}
+\begin{proof}
+For each $v$ apply Theorem~\ref{thm:stable-env} to the disjoint
+parameter intervals assigned to it. Subtracting a common reference
+score leaves polynomial differences. For transitions determined by
+an unordered top $k_v$, multiply under each radical by the number
+replaced and use $C_D\sum_v\sqrt{\min(k_v,n_v-k_v)}$ instead,
+where $n_v$ is the candidate count.
+
+For sharpness take $s,t\ge2$ and
+$v_j=(j,1/4)$, $z_{j,\ell}=(j+(2\ell-t-1)/(8t),0)$ for
+$1\le j\le s$, $1\le\ell\le t$. Each site sees its entire group
+and adjacent $v$'s where present. From a group $h\ge1$ away the
+next $v$ toward the target has squared distance at most
+$(h-7/8)^2+1/16$, while the current group is at least
+$(h-1/4)^2$ away in squared distance. This proves strict navigation.
+Start at $v_1$ and use the $z$'s in order as queries. Before
+arrival the lead is at least $h/4$ and the score range at most
+$(h+9/8)^2+1/16-\max(0,h-9/8)^2<6h$. In the target group the lead
+is at least $1/(16t^2)$ and the range at most two. Thus there are
+$st$ strings with $S=s$ and $\epsilon=1/(32t^2)$. A single run can
+still visit all $s$ principal sites.
+\end{proof}
+
+At each state the approximating subfamily at tolerance $\epsilon/2$
+keeps every action winning by at least $\epsilon$ times the original
+width. Also the first discrepancy under additive score errors requires
+their oscillation to meet or exceed the true gap on the exact path.
+With shared random errors the probability of divergence is bounded
+by the union of those events along that path, with no independence
+requirement. Neither test estimates the probability of later reunion.
+
+\subsection{A common sample for ranks}
+For $N\ge2$ distinct database sites, a graph and $L$ database targets,
+rank each action $u$ by the fraction of sites strictly closer to
+the target $t$ than $u$. The actions at $v\ne t$ are $v$ and its
+out-neighbors. Require a nonempty sample to preserve the unique best
+action by empirical rank whenever the first two true ranks differ
+by at least $p=1/R>0$, $R\ge1$.
+
+\begin{theorem}\label{thm:rank-nav}
+For fixed $d\ge2$ the worst minimum size of a common sample is
+\[
+                  \Theta_d\big(\min(N,R\ln(2+\min(L,R)))\big).
+\]
+The lower bound holds on strictly navigable planar graphs of out-degree
+at most six with all pair distances distinct, even allowing nonnegative
+weights on the sample and charging only for its support. For
+$p\le1/2$ the worst integral to fractional ratio for hitting any
+nonempty list of required comparisons is
+$\Theta_d(\ln(2+\min(L,R)))$.
+\end{theorem}
+\begin{proof}
+Write $d_1,d_2$ for the two smallest action distances.
+Preservation is exactly hitting the half-open shell
+$d_1\le\|x-t\|<d_2$. Shell traces are differences of two ball
+traces and have bounded VC dimension. This gives
+$O_d(R\ln(2+R))$ by the strong net theorem. Also partition each
+target order into complete blocks of length
+$b=\max(1,\floor{\ceil{pN}/2})$, ignoring a final remainder.
+Each heavy shell contains a whole block. After
+$\ceil{3R\ln(2+L)}$ uniform draws the expected number of missed
+blocks is at most $3LR/(2+L)$. Add one point in each and take the
+best of these bounds and the full sample.
+
+\heading{One target per slope}
+For a large power of two $M$ put $r=2\floor{(\log_2 M)/16}$,
+$n_0=rM$, $U=n_0^2$. On $[n_0]^2$ take lines through
+$[n_0/2]\times[M]$ of directions $(h,M)$, $h$ odd and
+$1\le h\le M/2$. Coprimality gives exactly $r$ points on each
+line. The hypergraph is linear and the maximum degree is at most
+twice the mean $M/8$. Since $2^{-r}M/8\gg\ln U$,
+Hoshen and Samotij~\cite[Theorem 1.2]{HS26} with retention $1/2$
+give a subset $P_0$ in which the lines containing at least
+$r|P_0|/(4U)$ retained sites require at least $c_0U$ retained sites
+to hit them. In particular these lines contain at least
+$c_1r$ sites each, $c_1=c_0/4$. Make $q$ copies by horizontal
+translations spaced $4n_0$ apart. The values of $Mx_1-hx_2$
+are separated across copies for each direction.
+
+Replace each retained $x$ by a cluster with source $x$, six sites
+at displacements $a(1,0),a(-1,0),a(\pm5/13,\pm12/13)$ with
+independent signs, and $z$ helpers at displacement
+$a(99/100,4/25)$ before perturbation, $a=1/(100M)$.
+Use one target $t_h=B(M,-h)$ per slope for a large positive
+integer $B$. From every site join the nearest other site in each
+nonempty half-open $60^\circ$ sector with centers at the multiples
+of $60^\circ$. For every destination the selected point in its
+sector makes strict progress by the cosine law. At each source
+the six prescribed neighbors win their sectors since the helpers
+are farther away.
+
+With $\beta=h/M$, distance to $t_h$ is ordered inversely to
+$x_1-\beta x_2-\|x\|^2/(2BM)$. Make the last term less than
+$a/1000$ in absolute value on all clusters. The best neighbor
+has linear increment $a$, helpers have increments in
+$[.91,.99]a$, other neighbors at most $11a/13$, with the best
+of those at least $5a/13$. Distinct line values are separated by
+at least $1/M$, and all targets are closer to $t_h$ than the
+clusters. Thus for every designated line the comparison shell
+at any of its sources contains all helpers on that line. Even
+the larger shell extending up to the source distance lies inside
+the union of the clusters on it. Missing this union also precludes
+a strictly improving empirical move. Mapping each hit to its
+cluster gives a hitting set for the original lines.
+
+\heading{Matching the three parameters}
+Put $Z=\min(N/R,\ln(2+\min(L,R)))$. For large $Z$ take the largest
+power of two $M\le e^{Z/8}$, so $r\asymp Z$, $M\le L$ and
+$rM^2=o(R)$. Use $q=\floor{\kappa Rr/U}$,
+$z=\ceil{N/(R c_1 r)}$. For small absolute $\kappa>0$,
+$qU\asymp Rr$ and $qU(7+z)\le\kappa(8Rr+N/c_1)\le N/2$.
+Fill to $N$ with extra helpers in one cluster and extend the target
+list arbitrarily to $L$. Each specified shell contains at least
+$N/R$ sites, forcing $\Omega(qU)$ hits. For bounded $Z$ use
+$\floor{(N-1)/(7+\ceil{N/R})}$ distinct integer sources on the
+horizontal axis with the same clusters at $M=1$, $z=\ceil{N/R}$
+and a single distant target on that axis. Each source forces one
+hit. A zero quotient needs only the nonempty-sample bound.
+
+All strict margins persist under perturbations of inverse polynomial
+size since $B$ can be polynomial in $N$ and all initial coordinates
+have one polynomial denominator. Avoid ties, coincidences, collinear
+triples and sector boundaries by offering each coordinate $10N^5$
+grid choices in its neighborhood. Each forbidden equality is a
+nonzero polynomial of degree at most two, so the union excludes
+less than the whole grid. One dilation gives $O(\log N)$-bit integers.
+
+Finally the fractional optimum $W$ of any required list is at most
+$R$ by uniform weights. Normalize an optimal rational solution and
+duplicate sites according to the weights, keeping copies contiguous
+in every order. The upper proof with $W$ gives the asserted ratio.
+For the lower bound put $Y=\ln(2+\min(L,R))$, $R'=\min(R,N/Y)$.
+When $Y$ grows, $\ln(2+\min(L,R'))\asymp Y$ since $N\ge L$.
+Use the construction with $R'$ on the prescribed comparisons alone.
+It costs $\Omega(R'Y)$ integrally and at most $R'$ fractionally.
+For bounded $Y$ one nonempty comparison suffices.
+\end{proof}
+\sources{Notes 165 and 249. Here the purchased item is a common rank witness. In Chapter~\ref{ch:depth} one pays for an outgoing neighbor of a single source.}

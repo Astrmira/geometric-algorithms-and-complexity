@@ -108,4 +108,35 @@ Each coarse intersection has at most $2^{K+8}$ relevant fine intersections. Disc
        =O(NL^2/J^{1/64}).
 \]
 This proves Theorem~\ref{thm:integral}. Substitution of $(X-u)^2$ and $(Y-v)^2+(f(Y)-w)^2-R_b^2$ gives the cylinder claim. The argument uses one common function $f$ on the data.
+
+\lead{Positive rational denominators}\label{sec:rational-axes}
+The same theorem holds for sums of two univariate rational functions of bounded degree on fixed coordinate intervals when each denominator lies in $[1,C_0]$ after a positive constant rescaling. The constant may depend on $C_0$. To check this extension, clearing denominators gives a bounded-degree polynomial inequality and the same bounded number of monotone pieces and algebraic endpoint alternations, with coincident branches handled as before. On a normalized interval where a shifted summand lies between zero and one, its numerator and denominator have absolute value at most $C_0$. Interpolation and the quotient rule give the derivative bound used for the corner rectangle. For a positive increasing increment $H(z)=h(z)/D(z)$ the denominator is a product of two such factors. On $0\le u\le1$ the polynomial $h(zu)/H(z)$ lies in $[0,C_0^2]$. Interpolating gives $|h_i|z^i\ll H(z)$ for each coefficient. Conversely $H(z)\le\sum_i|h_i|z^i$. Thus the finite list of dominant powers, also for the inverse branch, has precisely the bounds used in the grouping argument. The subdivisions and coordinate spans are unchanged.
 \sources{Notes 98, 120 and 122--128. The order of marks is required only before two paths diverge. This is why one fixed sample is accessible even though the queries have independent centers and semiaxes.}
+
+\lead{What else separates in two variables?}
+There are three useful changes of coordinates. On a surface of revolution
+$(u\cos t,u\sin t,v)$ divide the power by $u>0$, leaving a function
+of the meridian plus a linear combination of $\cos t,\sin t$.
+On a cylinder with directrix $(u,v)$ the axial term is already separate.
+On a cone write $p=\rho\omega$ with $\|\omega\|=1$. Divide by $\rho>0$
+to obtain a linear combination of $\rho,\rho^{-1}$ plus a linear
+function of $\omega$. The axis or vertex can be treated separately.
+
+For Cartesian sites of polynomial bit length the integrated estimate of
+Theorem~\ref{thm:integral} holds uniformly on bounded unions of these three
+types with a nonzero implicit profile polynomial of bounded degree
+(homogeneous in the cone case). Neither the frame nor the coefficients
+need have a prescribed height. One first chooses an algebraic description
+by the shared-parameter argument of \hyperref[sec:spectral-charts]{the spherical charts}. After
+splitting into branches, the additional step beyond positive denominators
+is to control the variation of an algebraic branch near a pole. The
+\frontierdir{c1-uniform-algebraic-separation}{algebraic branch proof}
+gives that step, including the exceptional fibers. The
+\frontierdir{c1-rational-separated}{fixed rational profiles} and
+\frontierdir{c1-uniform-rational-meridians}{moving rational meridians}
+illustrate the two choices of common parameters. For fixed analytic
+cones and meridians meromorphic at their ends the
+\frontierdir{c1-cones-meromorphic-revolution}{analytic argument}
+has constants depending on the given arcs.
+
+\input{chapters/12-residual}

@@ -744,6 +744,9 @@ def test_noisy_parity_and_kikuchi_dichotomy() -> None:
     assert sc.gauge_identity_exact and sc.mup_rank1_spike_identity_exact
     assert sc.ld_t3_v4_count == 60 and sc.ld_t4_2reg_count == 75
 
+    from experiments.verify_full_odd_closure import verify as verify_odd_closure
+
+    assert verify_odd_closure() == (4, Fraction(20, 3), 8)
     dc = certify_bounded_magic_and_syzygy_dichotomy()
     assert dc.mobius_3disj_l1_norm == 343 and dc.explicit_fractional_ceiling_verified
     assert (dc.block_odd_sets, dc.old_block_violations, dc.repaired_block_violations) == (1024, 16, 0)
@@ -1135,8 +1138,41 @@ def test_primal_3d_balls_frontiers() -> None:
     c_r333 = build_and_certify_full_rank_twisted_3d_balls(3, 3, 3, seed=1000, denom_scale=1000000)
     assert c_r333.exact_q3_verified and c_r333.num_hyperedges == 54 and c_r333.opt_hitting_set == 14
 
-    c_r433 = build_and_certify_full_rank_twisted_3d_balls(4, 3, 3, seed=1000, denom_scale=1000000)
-    assert c_r433.exact_q3_verified and c_r433.num_hyperedges == 128 and c_r433.opt_hitting_set == 26
+    # 固定有理证书，避免每次用浮点搜索重新发现球极点。
+    import json
+    from src.primal_3d_balls_frontiers import _exact_hitting_set_milp, _extract_pt_minimal_heavy_edges
+
+    fixtures = ROOT_DIR / "experiments" / "certificates"
+    point_data = json.loads((fixtures / "r433_64_points.json").read_text(encoding="utf-8"))
+    ball_data = json.loads((fixtures / "r433_128_balls.json").read_text(encoding="utf-8"))
+    points = [tuple(Fraction(x, point_data["scale"]) for x in row) for row in point_data["points"]]
+    _, edges = _extract_pt_minimal_heavy_edges(4, 3, 3)
+    assert len(points) == len(set(points)) == 64
+    assert len(edges) == len(ball_data["halfspaces"]) == 128
+    # 去掉正的行分母后，用有理消元复核球面提升张成四维。
+    basis = {}
+    for p in points:
+        norm2 = sum(x*x for x in p)
+        row = [*(2*x for x in p), 1-norm2]
+        for j in range(4):
+            aj = row[j]
+            if aj == 0:
+                continue
+            if j not in basis:
+                basis[j] = [a/aj for a in row]
+                break
+            row = [a-aj*b for a,b in zip(row,basis[j])]
+    assert len(basis) == 4
+    scale = ball_data["coefficient_scale"]
+    for edge, abc in zip(edges, ball_data["halfspaces"]):
+        center = tuple(Fraction(a, 2*scale) for a in abc[:3])
+        radius2 = Fraction(abc[3], scale) + sum(a*a for a in center)
+        assert radius2 > 0
+        members = set(edge)
+        for i, p in enumerate(points):
+            d2 = sum((x-y)**2 for x,y in zip(p,center))
+            assert (d2 < radius2 if i in members else d2 > radius2)
+    assert _exact_hitting_set_milp(len(points), edges) == 26
 
 
 def test_hoshen_samotij_and_3d_barriers() -> None:

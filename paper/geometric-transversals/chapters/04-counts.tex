@@ -1,0 +1,106 @@
+\subsection{Extremal lengths and a two-sided restriction}\label{sec:word-cuts}
+Write $\lambda_3(n)$ for the abstract maximum length at order three on at most $n$ letters, and $M(n)$ for the maximum number of whole-axis cubic runs. Always $M(n)\le\lambda_3(n)$. An increasing list of probes with different successive strict winners certifies a lower bound. When its length reaches the abstract upper bound, the entire winner word follows, including both tails.
+
+\begin{lemma}[What survives a cut]\label{lem:word-cut}
+Cut an order-three word into two pieces. Suppose $r>0$ letters occur on both sides, $p$ occur only on the left and $u$ only on the right. The numbers of occurrences of shared letters on the two sides are at most
+\[
+                      2r-1+p,\qquad 2r-1+u .
+\]
+In particular, if each of the $n$ letters occurs at least $\mu>3$ times, then every cut has $r\le(n-2)/(\mu-3)$.
+\end{lemma}
+\begin{proof}
+In the right piece keep only the shared letters and compress repetitions. An $abab$ subsequence would extend on the left by a $b$, giving five alternating positions. The compressed length is therefore at most $2r-1$. For each lost occurrence there is a gap between consecutive copies of some $x$ containing only right-exclusive letters. Its first letter $y$ must be making its first appearance. Otherwise a left copy of $x$, an earlier right copy of $y$, and $x,y,x$ at the gap form a forbidden subsequence. Different losses use disjoint gaps and hence different first appearances. This pays for at most $u$ losses. Reverse the word for the other bound and use $p+u=n-r$.
+\end{proof}
+
+\begin{theorem}[Finite cubic maxima, computer-assisted]\label{thm:cubic-max}
+For $1\le n\le25$ the two maxima agree. Their common values are
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+ n&1&2&3&4&5&6&7&8&9&10&11&12&13\\ \hline
+ M(n)&1&4&8&12&17&22&27&32&37&42&47&53&58\\[2pt]
+ n&14&15&16&17&18&19&20&21&22&23&24&25\\ \hline
+ M(n)&64&69&75&81&86&92&98&104&109&115&121&127
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+\lead{Deleting a letter}
+Let $L$ be the length on $n$ active letters. The loss $d_x$ on deleting $x$ and compressing is its multiplicity plus the number of centers $axa$. Only its first and last appearances can be such centers. Every lost adjacency is counted by this rule. Neither global endpoint can be a center. Consequently
+\[
+ \sum_x d_x\le L+2n-2,\qquad
+     (n-1)L\le n\lambda_3(n-1)+2n-2 .
+\]
+This is the order-three deletion bound surveyed in \cite[p.~6]{Klazar02}, which also records Mills's values through 21.
+
+\lead{The initial table}
+For completeness the following finite recurrence reproduces the upper bounds. After each prefix discard any seen letter which would make a fifth alternation on being appended. This is permanent. Sort the survivors by last occurrence and record their relative first-occurrence ranks as a permutation $\pi$, together with the unused count. A surviving pair has two projected runs in first order and three in reverse order. To repeat a nonfinal letter of rank $x$, delete the smaller entries to its right, move $x$ to the end and standardize. A fresh letter appends the largest rank. The unused count, survivor count and negative inversion count decrease lexicographically. Maximize one plus the continuation value, with stopping value zero.
+
+These permutations avoid $312$. Otherwise the two smaller labels already have four runs. Conversely the split $L\,1\,R$ of any avoiding permutation uses smaller values in $L$ than in $R$. Introduce 1, realize $L$, return to 1 if needed, then realize $R$. Any desired number of prior discards is obtained by successive alternating pairs $1212,2323,\ldots$ sharing the endpoint. This gives exactly $1+\sum_{j=1}^n(n-j+1)C_j$ states with $C_j=\binom{2j}j/(j+1)$. The split indexes each permutation by the total size of the shorter-left blocks plus the two recursive indices in product order. At 17 letters the $245\,716\,095$ states give two canonical words of length 81 and $8\,097$ of length 80.
+
+\lead{Lifting to 22}
+Insert a letter in gaps, possibly splitting old runs at its first and last occurrence. An interior split would force a fifth alternation. If an old letter lies in $g$ internal gaps of the new letter and has exterior flags $l,r\in\{0,1\}$, their projected length is $1+2g+l+r$. Thus internal alphabets must be disjoint and avoid the intersection of the two exterior alphabets. This is sufficient as well, since old projections only acquire repetitions.
+
+The deletion bound first gives 87 at $n=18$. A word attaining 87 would lose at most six on some deletion. Neither length-81 seed admits that lift. At lengths $86,92,98,104,110$ on respectively 18 through 22 letters, some deletion again loses at most six. At the first step the parent must have length 80 or 81, and thereafter the previous target length is forced. Exhausting the indicated insertions up to renaming gives
+\[
+\begin{array}{c|rrrrrr}
+n&17&18&19&20&21&22\\ \hline
+\text{target}&80,81&86&92&98&104&110\\
+\text{words}&8099&1231&160&18&1&0 .
+\end{array}
+\]
+Thus 109 is an upper bound at 22, giving 115 at 23.
+
+\lead{The last two exclusions}
+At $n=24$ the deletion bound permits 122. If that is excluded, at $n=25$ it permits 128. In either candidate every $d_x\ge7$. Write $e_x$ for the number of global endpoints occupied by $x$. A singleton is impossible and the multiplicity is at least $5+e_x$, plus one for each internal first or last occurrence which lacks equal neighbors. The excess $L-5n-2$ is zero or one. At 24 every such occurrence has equal neighbors. At 25 exactly one letter receives an extra copy and only that letter may lack one of the required flanks. Both endpoints are allowed to have the same label.
+
+Here is the entire exclusion algorithm. Canonically name letters by first appearance. Choose the final label and, at 25, the exceptional label and which of its first and last appearances may lack equal neighbors. This fixes every multiplicity. Starting empty, extend a prefix by one of the following choices.
+\begin{enumerate}[leftmargin=1.7em]
+\item Use an unfinished letter or introduce the next unused label. Obey any forced return, avoid equal neighbors and finish the designated final label only at position $L$.
+\item Skip a repeat of $x$ if an unfinished earlier-named letter $y$ occurred after the latest $x$. The first $y$, first $x$, recent $y$, proposed $x$ and a future $y$ would alternate.
+\item At a required first or last flank force the next symbol to equal the preceding one. At each cut the shared letters are exactly the started but unfinished labels. Reject if either count exceeds Lemma~\ref{lem:word-cut}.
+\end{enumerate}
+Every candidate follows a surviving path. No path reaches its target. The fixed-multiplicity implementation \file{cut_counts.cpp} visits $337\,887$ and $38\,771\,440$ nodes. The independent \file{verify_cut_counts.py} chooses the final label only when its penultimate copy is written. Before that it underestimates the remaining shared count if necessary. It visits $22\,509$ and $2\,539\,350$ nodes. The deepest prefixes reached in both searches have lengths 45 and 53. The cut argument is what permits these exclusions without generating all 23-letter maxima.
+
+\lead{Geometric witnesses}
+At one through four letters use Theorem~\ref{thm:cubic-small} with $A$, $ABAB$, $ABACACBC$ and $ABACACBDBDCD$ respectively. Through eleven use the fan below. For 12 through 25 the integer tables indexed in the sources give strict probes $q/T$. With common positive coefficient scale, evaluate a cubic with coefficient tuple $(a,b,c,d)$ by comparing
+\[
+                  ((a q+bT)q+cT^2)q+dT^3 .
+\]
+For example, the 23 to 25 tables require $2530,2783,3048$ strict comparisons respectively. The rational root isolations also give $633,702,768$ distinct real pair roots. The probe comparisons alone suffice now that the upper bounds match.
+\end{proof}
+
+\lead{A family attaining the initial linear stretch}
+For $m=n-2$ the following word has $5n-8$ runs on $n\ge3$ letters,
+\[
+ A B_1 A B_2 A\cdots B_m A\quad B_m B_{m-1}\cdots B_1 Z B_1 Z B_2 Z\cdots B_m Z .
+\]
+Set $b_i=2i+4$, $c_i=b_i+1$, $H_i=(1-x/b_i)(1-x/c_i)$, $q_i=(1-x/a_i)H_i$. Take $a_1=4$, $t_i=2+(m-i+1)/(m+1)$ for $2\le i\le m$. With $\sigma_i=H_{i-1}(t_i)/H_i(t_i)$ set $1/a_i=\sigma_i/a_{i-1}+(1-\sigma_i)/t_i$. Thus $t_i<a_i<a_{i-1}$. The three roots of $q_i-q_{i-1}$ are $0,t_i$ and one in $(c_{i-1},b_i)$ by the endpoint signs. Hence on $[1,4)$ the positive maximum sweeps from $m$ down to 1. After 4 only the disjoint windows $(b_i,c_i)$ are positive.
+
+Put $F=x^2(x-1)$ and $s_i=q'_i(0)/2$, strictly increasing and negative by the same root signs. Take small rational $\rho>0$ so the intervals $s_i\pm2\rho$ are separated and negative. Use
+\[
+       p_A=0,\quad p_Z=F-\delta,\quad
+       p_i=F+\delta(q_i-1)+\delta^2(\rho^2-s_i^2).
+\]
+At $x=\delta u$, $p_i/\delta^2$ tends to $\rho^2-(u-s_i)^2$ locally uniformly. This supplies the disjoint left windows. The third zero is near 1, where $B_m$ is above its competitors other than $A$. The simple pair roots governing the right sweep persist for small $\delta>0$. Rational coefficients with $O(n\log(n+1))$ bits suffice. The reciprocal recursion has that bit bound by clearing the product of its denominators. Disjoint rational root brackets can be taken with that height, using separations of the displayed rational roots and signs at $c_{i-1},b_i$ for the third difference root. In each resulting sign test the first nonzero term in $\delta$ dominates at $\delta=2^{-C n\log_2(n+1)}$ rounded down to a dyadic power with sufficiently large absolute $C$.
+
+\ifproofdetails
+\lead{Dependence is measurable even on a stable family}
+For $m\ge2$ the $4m+2$ switches incident to $A$ or $Z$ and any one reverse switch meet the sparsity criterion of Theorem~\ref{thm:switch-rank}. With both anchors and $j$ inner labels there are at most $4j+3$ basis edges. With one anchor there are at most $2j+2$, at most three if $j=1$. Without anchors there is at most one. Thus the generic schedule has dimension $4n-5$, codimension $n-4$ and labelled completion degree $3^{n-4}$.
+
+For $m\ge3$ equal spacing actually fails. With unit switches, $p_A=0$, $D=3m+1$, $R(x)=p_Z(x+D)$ and $y=t-D$, interpolation forces
+\[
+ \begin{split}
+ S_i(t)&=D(D^2-1)p_i(t)\\
+  &=(t-2i+1)(t-2i)\big((2i-y)(D+1)R(2i-1)
+                +(y-2i+1)(D-1)R(2i)\big).
+ \end{split}
+\]
+Use $S_1(D)=D(D^2-1)R(0)$, $(D+1)R(2m-1)=(D-2)R(2m)$ and $S_i(D-i+1)=S_{i-1}(D-i+1)$ for $i=2,3$. The determinant on the four ascending coefficients of $R$ is
+\[
+ 19440m(m-1)(m-2)(540m^4-55089m^3+206748m^2-218260m+61568).
+\]
+The entries have degree at most three, so checking $m=0,\ldots,12$ proves the identity. The quartic has no zero modulo 17. Only identical polynomials remain.
+
+At 16 labels all 29 canonical words attaining 75 are realized. At each witness the switch rows have rank 59 after normalization. Every unit schedule instead has rank 60 after removing only translations, by reduction modulo $1\,000\,003$. This excludes equal spacing for all 29. For 17 labels the two maximizers are reflections. From 17 through 22 the indicated witnesses have rank $4n-5$. A rational bracket for each switch supplies a matrix $\widehat A$ approximating the actual square minor $A$. For a proposed rational inverse $B$ the integer tests give $\|B\widehat A-I\|_\infty+\|B\|_\infty\|A-\widehat A\|_\infty<10^{-7}$ using row derivative bound 12 on $[-1,1]$. This certifies the actual minors.
+\fi
+\sources{The \frontierdir{cubic-fan-small-extrema}{fan}, \frontierdir{cubic-catalan-extrema}{Catalan recurrence}, integer witnesses for \frontierdir{cubic-exact-twelve-to-fifteen}{12--15}, \frontierdir{cubic-extrema-sixteen-seventeen}{16--17}, \frontierdir{cubic-extrema-eighteen-twenty-two}{18--22} and \frontierdir{cubic-extrema-twenty-three-twenty-four}{23--25}, and the \frontierdir{cubic-exact-twenty-two}{exact insertion search}. The cut lemma and the two exclusions use the additional checkers in Appendix~\ref{ch:check}.}

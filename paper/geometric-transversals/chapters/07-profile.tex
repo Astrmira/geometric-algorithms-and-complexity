@@ -1,0 +1,70 @@
+\subsection{How many sites can be left free?}\label{sec:switch-profile}
+The prescribed table has an explicit change of regime. Write
+\[
+ t=d-1,\quad n=t+2,\quad Q=q^t,\quad H=r-1,\quad k=n-H,\qquad
+ S=nQ-\tau,
+\]
+where $\tau$ is the transversal number for the prescribed threshold $r$. Thus $S$ is the largest possible number of unselected, or free, sites. These symbols are local to the switched table.
+
+\begin{theorem}[Profile of the switched table]\label{thm:switched-profile}
+For $q\ge3$, set $\rho=(q-2)/q$, $C=(q-1)/(q-2)$ and $U=\min(CH,(n+H)/2)$. Then
+\[
+        U-4-2\sqrt{\min(t,H/\rho)}\le S/Q\le U .
+\]
+For $q=2$ and $H\ge1$ one has $(n+H-1)/2\le S/Q\le(n+H)/2$. At $H=0$ all sites must be selected. In particular for fixed $q\ge3$ and $H/n\to\alpha$,
+\[
+            \frac{\tau}{nQ}\longrightarrow
+                  \max\{1-C\alpha,(1-\alpha)/2\}.
+\]
+For each $q\ge2$ the lower bound on $\tau/Q$ can be sharpened to
+\[
+        \Phi(k)=\floor{k/2}+(1-1/q)(k\bmod 2).
+\]
+For $k=1$ the answer is one. For fixed $q$ and $2\le k=o(d)$,
+\[
+  \Phi(k)\le\tau/Q\le
+      \Phi(k)\big[1+\exp(-(\sqrt{2\ln2}-o(1))\sqrt{\ln(d/k)})\big].
+\]
+These upper bounds on $\tau$ concern the table alone. All the lower bounds on $\tau$ hold simultaneously for unrestricted balls on the sites of Theorem~\ref{thm:prefix-balls}.
+\end{theorem}
+
+\begin{proof}
+Read a query from left to right as a path through internal words. At gate $i$ it can change digit $i$ to any different digit and miss, or stay and take the site. At each endpoint hitting is optional. For a path avoiding the selected sites, let the height of a word be the maximum hits so far. All words are reachable by switches. In one $q$-word fiber the new heights are
+\[
+          y_j=\max\big(\{x_i:i\ne j\}\cup
+                         \{x_j+1:\text{site }j\text{ free}\}\big).
+\]
+If $s$ sites of the fiber are free and $\Delta=\sum_j(y_j-x_j)$, then $\Delta\ge s$ by deranging the selected digits while fixing the free ones, except when exactly one digit is selected. In that case swap this digit with a free one to get $\Delta\ge q-2$. Thus $2s\le q+\Delta$ and for $q\ge3$ also $s\le C\Delta$. Group each endpoint into $q$-sets when possible, or charge per word using $\Delta=s$. Total height gain is at most $HQ$. Summing gives both upper bounds.
+
+For $q=2$ and $t>0$ free the first endpoint on odd-parity words. In the first $K=t-(H-1)$ gates flip the current zero-one upper labels on all words, freeing just the diagonal whose old label was zero. Paired words have opposite labels. Now free $H-1$ complete gates and the last endpoint on the lower half of the words. This gives $S/Q\ge H+K/2$. For $t=0$ free just one endpoint when $H=1$.
+
+For $q\ge3$ use $H$ complete layers if $H\ge t$, giving $U-H\le1$. Otherwise set
+\[
+ K=\floor{\min(H/\rho,(t-H)/(1-\rho))},\quad
+ F=\floor{H-\rho K},\quad B=H-F .
+\]
+Leave no endpoint free. Use $F$ completely free gates and $K$ active gates, with $K+F\le t$. Elsewhere select the entire gate. Let $T_i$ count nonzero digits in the first $i$ active positions plus zeros in the remaining $K-i$. Use upper labels
+$F+\min(B,\max(0,T_i-\floor{K/q}))$ after the first $i$ active gates. At a gate the contributions before clipping, after removal of $F$, change from $(z+1,z,\ldots,z)$ to $(z,z+1,\ldots,z+1)$ for an integer $z$. Free all nonzero diagonals if $0\le z<B$, none otherwise. Every transition obeys the upper labels, and the number of free sites is $C$ times the total increase of these labels.
+
+For a uniform word $T_0,T_K$ have means $K/q,K/q+\rho K$ and standard deviations at most $\sqrt K/2$. Since clipping is Lipschitz and $B\ge\rho K$, the mean gain is at least $\rho K-\sqrt K-(1-1/q)$. This gives
+$S/Q\ge H+K/q-1-C(\sqrt K+1-1/q)$. Removing the floor in $K$ costs at most $1/q$, and replacing $t$ by $n$ costs at most one. The asserted bound follows.
+
+\lead{The odd correction}
+Now track minimum misses on avoiding paths. At an unselected digit $i$ the new minimum $y_i$ is at most the old $x_i$, and at every digit $y_i\le1+\min_{j\ne i}x_j$. The increase of $\sum\Phi$ is at most the number selected. This is immediate if each entry increases by at most one. Otherwise the increasing entry has the unique minimum $a$, is selected, and the second smallest old value is $a+D$ for $D\ge1$. The increase is at most
+\[
+   \Phi(a+D+1)-\Phi(a)-(q-1)(\Phi(a+D)-\Phi(a+1)).
+\]
+This is one at $D=1$ and nonincreasing because the increments of $\Phi$ lie in $[1/q,1-1/q]$. Endpoints satisfy the same cost inequality. The final minima are all at least $k$. This proves the lower bound. At $k=1$ constant-word paths give $Q$ disjoint full traces, and one full layer suffices.
+
+\lead{Forcing two misses}
+At $k=2$, each word needs one internal selection or both endpoints, by the two endpoint deletions. Replace any two or more selections of a word by its two endpoints. A path missing internal digit $j$ starts at one word and ends at a word differing only there, so this preserves the cover. Call a word accepted if it uses just one internal position. On each digit-$j$ fiber with at least two accepted words their positions must be all strictly before $j$ or all strictly after it. Indeed apply both possible directions of each change. This condition also suffices. If the rejected fraction is $e$, the cost is $(1+e)Q$. Each accepted word has $q-1$ rejected neighbors on its chosen axis, and each rejected word receives at most one charge per axis. Thus $e\ge(q-1)/(t+q-1)$.
+
+A one-digit rule accepts just zero. Combine three ordered blocks by using the unique accepting outer block if there is one, using the middle rule if both outer blocks accept, and rejecting if neither accepts. When a left digit varies and the right block accepts, every accepted position is to the right of that digit. When the right block rejects, the left rule applies. The right and middle cases follow by symmetry and conditioning. Thus the fiber property persists. Wrapping a central copy of failure $e$ in $m$ independent pairs of that rule gives failure
+\[
+       z+(e-z)(1-e)^{2m},\qquad z=e/(2-e),
+\]
+by iterating $x\mapsto e^2+(1-e)^2x$. At step $j$ take $m=\ceil{j/e_{j-1}}$. The failure ratio is bounded away from one for fixed $q$ and is $1/2+O(e_{j-1}+\exp(-2j))$. The errors are summable. Thus $\ln(1/e_j)=j\ln2+O_q(1)$ and the logarithm of the required length is $(\ln2)j^2/2+O_q(j\ln(j+1))$. Pad by unused digits until the next length. This gives the displayed rate at $k=2$.
+
+For even $k$ partition the layers into $k/2$ nearly equal blocks, applying the rule to the internal digits of each and copying over all other digits. A switch at a block endpoint only affects its optional endpoint hit in that projection. The misses add. For odd $k\ge3$ use $(k-3)/2$ ordinary blocks and two flanks separated by one digit $j$. Use each flank rule only on words with nonzero digit $j$. At $j$ select exactly the zero digits. If the digit before and after were both zero the path would hit a selected site. One nonzero immediately entails two flank misses and a switch, while two nonzeros give four misses. This costs at most $1/q+2(1-1/q)(1+e)$ in units of $Q$ for those three misses. All block lengths can be taken of order $d/k$. This proves the last assertion.
+\end{proof}
+\sources{The \frontierdir{c7-two-regime-transversal-profile}{two height bounds}, \frontierdir{c7-one-skip-transversal}{ordered block composition} and \frontierdir{c7-threshold-parity-correction}{integer potential}.}

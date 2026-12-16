@@ -1,0 +1,71 @@
+\section{Which switch positions determine the others?}\label{sec:switch-rank}
+A schedule records the abscissae of the switches, in order. Sampling in the winning intervals, prescribing the switches and asking which switches one can perturb independently are three different operations. The last question also occurs when one records a change of visible face on a fixed line in a projection.
+
+\begin{theorem}[Independent coordinates and recovery]\label{thm:switch-rank}
+Let $c$ be a column of $m$ parameters. Each event $e$ selects a simple root $t_e$ of
+\[
+         R_e(t)c=0,\qquad R_e(t)=\sum_{j=0}^{d_e}t^j A_{ej}
+\]
+with fixed rows over a finitely generated real field $K$ and $A_{e d_e}\ne0$. Write $V_e=\operatorname{span}_j A_{ej}$, $\dim V_e\ge2$, and $D(F)=\dim\sum_{e\in F}V_e$. Repeated copies of an equation select distinct roots, with at most $d_e$ copies. Assume that over $K(c)$ for indeterminate $c$ all roots are simple and the Galois group acts transitively on the allowed simultaneous selections.
+
+At generic parameters a set $I$ of events can be varied locally and independently, the others being allowed to move, exactly when
+\[
+                      |F|\le D(F)-1 \quad(\varnothing\ne F\subseteq I).
+                      \tag{*}\label{eq:rank-test}
+\]
+Its maximum size in a table $J$ is both the Jacobian rank and the transcendence degree of the selected times over $K$. This applies in every open set preserving the prescribed real events and any strict auxiliary tests. For arbitrary parameters with nonzero difference polynomials, condition~\eqref{eq:rank-test} remains necessary for an open set of projected schedules, even allowing multiple roots.
+
+Given a maximal such $I$, every event outside it belongs to a block in which the times of $I$ recover the defining polynomials up to scale. In particular all missing times of linear events are rational functions of the retained times.
+\end{theorem}
+
+\begin{proof}
+On $F$, restrict the functional $c$ to $\sum V_e$ and divide by one nonzero coordinate. The times are algebraic over at most $D(F)-1$ ratios. The feasible schedules are semialgebraic for polynomial equality and order tests, including whole-interval winner tests by quantifier elimination. A projection containing an open set admits coordinates algebraically independent over the countable field $K$. This proves necessity. The Jacobian rows are
+\[
+                  -R_e(t_e)/(R'_e(t_e)c).
+\]
+The unscaled rows on $F$ lie in $(\sum_{e\in F}V_e)\cap c^\perp$.
+
+\lead{Free times before generated times}
+With a different indeterminate time for each event the equality rows are independent precisely if $|F|\le D(F)$ for every subfamily. Indeed independent representatives of the spaces $V_e$ suffice, by multilinearity of a minor and the distinct monomials of the time variables. To find representatives, split off a nonempty proper tight subfamily, apply induction there and then in the quotient by its span. The dimension inequalities in the quotient follow by taking unions with the tight family. If there is no proper tight family, take a nonzero first vector and quotient by its span, using the strict slack for the other sets. The singleton case starts the induction.
+
+For $I$ satisfying~\eqref{eq:rank-test} give its members independent times. Adding one fresh time for any equation preserves the free-time inequalities. Hence the kernel of the $I$ rows is not forced to annihilate any $V_e$. Solve the equations using $m-|I|$ free parameters algebraically independent over $K(t_I)$. None of the event polynomials vanishes identically. Since $t_I$ is algebraic over the resulting $K(c)$, the joint transcendence degree $m$ proves that $c$ itself is generic. We have found one selection of independent roots with independent evaluation rows. Extend the selection to the table. Transitivity transports both conclusions to every selection. The Jacobian and the submersion theorem now give independent local variation. A generic choice works simultaneously for all subfamilies. An open realization set contains such a choice because $K$ is countable.
+
+\lead{Recovering blocks}
+For a missing $e$, failure of~\eqref{eq:rank-test} on adding $e$ gives a nonempty $F\subset I$ with $|F|=D(F)-1$ and $V_e\subseteq\sum_{f\in F}V_f$. On this span the retained evaluation rows leave a one-dimensional space of functionals, defined over $K(t_I)$. Thus all coefficients of the missing equation are known up to one common scalar. Maximal tight subfamilies of $I$ are disjoint. Intersecting tight sets have tight union by submodularity and~\eqref{eq:rank-test}. Even two disjoint ones with spans meeting nontrivially have tight union by the same dimension count. Consequently each missing event belongs to a unique maximal block. The number of dependent entries is the sum, over these blocks enlarged by their missing events, of $|B|-D(B)+1$.
+\end{proof}
+
+\begin{corollary}[An inverse test for incomplete observations]\label{cor:switch-erasure}
+Work near a generic realization in an open set as above, keeping the root branches fixed. Write $r$ for the rank on $J$, $r>0$, and
+\[
+        \lambda=\min\{|S|:r(J\setminus S)<r\}.
+\]
+The entire table is locally determined after any $a$ erasures and $b$ arbitrary erroneous entries if and only if $a+2b<\lambda$. For linear events, full rank of the retained rows at an actual realization suffices for global recovery on that table whenever their span equals the span of all actual rows, without genericity.
+\end{corollary}
+\begin{proof}
+For a retained subtable of full rank use a basis and the preceding recovery. Each simple root is the only root in a fixed small neighborhood. Alternatively, any other column satisfying the retained actual rows annihilates all rows they span, and a linear event with nonzero denominator has just one root. Conversely a loss of rank leaves a kernel direction changing one missing row. Move the parameters slightly along it. All retained equalities hold at the original times, and a missing time changes. The strict open conditions persist. Thus $\lambda$ is the minimum number of unequal coordinates between two distinct nearby tables. Two explanations of the same observations can differ in at most $a+2b$ places. For the converse erase up to $a$ disagreements of a closest pair and split the rest into two sets of size at most $b$ to produce indistinguishable data.
+\end{proof}
+
+\lead{Affine faces on fixed slices}
+For heights with coefficient vectors $c_i\in\R^h$ and fixed lines $x=p+t u$ the row is $(\mathbf e_i-\mathbf e_j)\otimes(1,p+t u)$. Every event is linear so the selection hypothesis is automatic. On a single line $D(F)=2(v-c_F)$ for $v$ incident labels and $c_F$ nonempty components. Thus the condition is at most $2|W|-3$ internal events on each set of $|W|\ge2$ labels. Across all lines the rank is at most $h(n-1)-1$, hence at most $3n-4$ for $n$ triangular faces over fixed nondegenerate projections. One must still specify the discrete event table. A position recovered from other entries can still be required as a separate vertex in a subdivision.
+
+\lead{Polynomial differences}
+For $n$ polynomials of degree at most $d$, take $R_e=(\mathbf e_i-\mathbf e_j)\otimes(1,t,\ldots,t^d)$. With $D=d+1$, the analogous condition is
+\[
+                 |I(W)|\le D(|W|-1)-1\quad (|W|\ge2).
+\]
+Indeed $D(F)=D(v-c_F)$ and one sums over components. Free equality rows have the same bound without the subtraction of one. For generic coefficients, if a pair $p$ occurs $m_p$ times in $J$ and $r_p$ times in a basis $I$, the extension degree for labelled completions is
+\[
+                [K(t_J):K(t_I)]=\prod_p\frac{(d-r_p)!}{(d-m_p)!}.
+\]
+The completion count allows complex conjugates and disregards winner inequalities.
+
+\begin{proof}
+Each pair difference can be taken as a block of independent coefficients. Its generic splitting group is $S_d$, by using the leading coefficient and independent roots as parameters. The full splitting group maps onto each factor. To see independence despite shared labels, write a chosen difference as
+\[
+                    a((x-z)^2-s)\prod_{j=3}^d(x-z_j).
+\]
+These are again independent parameters, recoverable algebraically from the coefficients. At $s=0$ every other pair still has simple roots and full degree, since any two distinct pair incidence vectors are independent. Over an algebraic closure of the field of the other parameters all those roots lift to power series in $s$ by successive division by the nonzero derivative. Changing the sign of $\sqrt{s}$ in the Laurent series field swaps just the two distinguished roots. Restrict to the splitting field and conjugate to obtain all transpositions in that factor alone. This proves the product action, trivially also for $d=1$.
+
+For every pair with missing entries the recovery step determines its polynomial up to scale. Divide out the known factors to get the stated upper bound. Independent permutations fixing every retained root attain it. In particular the dimension bound is sharp on each projected schedule set whose word is realized on an open set of coefficients. A word realized only at degenerate coefficients receives only the upper bound.
+\end{proof}
+\sources{The \frontierdir{cubic-switch-matroid}{switch equations and root permutations} and Notes 196--197 on affine slices. The common argument uses independent representatives. For the linear case compare Lov\'asz's hyperplane formula in \cite[Theorem~5.2]{RazW19} and the rigidity setting of \cite{Tanigawa12}.}

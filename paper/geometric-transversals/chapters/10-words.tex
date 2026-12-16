@@ -1,0 +1,61 @@
+\subsection{How many data vectors can one linear family explain?}\label{sec:affine-words}
+
+There is a useful inverse test. If a small set of answers can explain many inputs, either the rows fail to see many directions, or their inner products must recur with substantial probability. The result charges one dimension for one free coefficient. Neither the size of that coefficient nor the number of available tests enters the bound.
+
+\begin{theorem}[Counting words near an affine space]\label{thm:affine-words}
+Let $B$ have $n$ columns and finitely many rows of Euclidean norm at most $L$. Under a probability law on the rows let $v,w$ be independent draws, and suppose
+\[
+ r=\#\{\lambda_i(\mathbb E vv^\top)\ge a/n\},\qquad
+ \mathbb E|\langle v,w\rangle|^p\le C/(nQ)
+\]
+for $Q\ge1$, fixed $a,C,L>0$ and integer $p\ge3$.
+For every $\xi>0$ there is $c>0$ depending only on these fixed parameters and $\xi$. For any affine space $D$ of dimension $u$ in the answer space and any integer $q\ge2$,
+\begin{equation}\label{eq:digit-price}
+ \#\big\{x\in\{0,\ldots,q-1\}^n:
+        \operatorname{dist}_\infty(Bx,D)\le c\sqrt{\ln(2+Q)}\big\}
+              \le q^{n-r+u+\xi n}.
+\end{equation}
+One may forget a prescribed set of coordinates, allow arbitrary real values there and count only the words on the remaining coordinates. The same right side applies.
+\end{theorem}
+
+To see the last assertion, enlarge $D$ by the span of the forgotten columns. Each admissible word has $q^{|T|}$ extensions in the enlarged test if $T$ is the forgotten set. This cancels the increase of at most $|T|$ in dimension. For the coordinate projection on $r$ positions and $Q=1$, allowing $u$ of these positions free gives $q^{n-r+u}$ words exactly at zero error. In the other direction, if at least $q^{n-r+u+2\xi n}$ words fit to error $t$, then
+\[
+             n\,\mathbb E|\langle v,w\rangle|^p
+                   \ge \exp(-C_\xi(1+t^2)).
+\]
+Indeed take $C=1$ and $Q$ the reciprocal of the left side when that side is below one. A vanishing moment would give $r=0$.
+
+\ifproofdetails
+\input{chapters/10-volume}
+\else
+\lead{Proof of the count}
+Put $s=\sqrt{\ln(2+Q)}$. Sample $O_\xi(nQ)$ rows and discard rows with excessive average correlation. For the remaining matrix $B'$ with the renormalized law and a space $Z$ of dimension $k\ge r-\xi n/2$ we have, for some fixed $D_2$,
+\begin{equation}\label{eq:frame-Z}
+ \mathbb E\langle v,x\rangle^2\ge a\|x\|^2/(2n)\quad(x\in Z),\qquad
+ \max_v\mathbb E_w|\langle v,w\rangle|^p\le 2D_2/(nQ).
+\end{equation}
+The reusable implication is a bound for any row law with these properties and bounded row norms,
+\begin{equation}\label{eq:span-volume}
+             |\{x\in Z:\|B'x\|_\infty\le s\}|_k\le C_1^n .
+\end{equation}
+To get the logarithm, condition a standard Gaussian on the same body with bound one. Iterated integration by parts makes the logarithmic derivative of each marginal moment generating function a polynomial of degree at most $p-2$ plus a remainder. Its slope at zero in the polynomial part is the marginal variance. The average squared remainder coefficient is $O_\xi(1/Q)$. Interpolating on an interval of length comparable with $\ln(2+Q)$ bounds the total second moment by $O_\xi(n/s^2)$, which gives the volume bound.
+
+Inside the full cube a set of volume at least $c_\xi^n$ has $\|B'x\|_\infty=O_\xi(s)$ by successive Gaussian strip estimates. Combine $\ell$ admissible words as the first $\ell$ base-$q$ digits of points of the cube and add $q^{-\ell}$ times this small set. The pieces are disjoint up to boundaries. Their images lie within $O_\xi(q^{-\ell}s)$ of one affine space if $c$ is small enough. A packing first at scale $O_\xi(s)$ and then within this space gives $C_\xi^n q^{\ell u}$ balls. Slicing their preimages parallel to $Z$ costs at most $C_\xi^n q^{-\ell k}$ per ball. Taking $\ell=\ceil{C'_\xi/\ln q}$ proves the result. The \derivation{10-volume}{volume and packing proof} includes the constants needed for slowly growing $Q$.
+\fi
+
+\begin{corollary}[Deleting a positive fraction]\label{cor:affine-deletion}
+Suppose $r=n-o(n)$ and let $Y$ be a fair independent subset of the columns. Fix $0<\delta<1$. For some $\beta,c>0$ and any fixed subspace $U$ of dimension at most $\beta n$, except with probability $e^{-\Omega_\delta(n)}$,
+\[
+ \inf_{\substack{\supp z\subseteq Y,\ |\supp z|\le(1-\delta)|Y|\\u\in U}}
+       \|B(\mathbf1_Y-z)-u\|_\infty>c\sqrt{\ln(2+Q)} .
+\]
+Also, for a sufficiently small fixed $\rho>0$, at most $\rho n$ columns chosen anywhere among the $n$ cannot give such an approximation, even with arbitrary real weights.
+\end{corollary}
+\begin{proof}
+Except with exponentially small probability, $|Y|\le(1/2+\delta/8)n$. Each support $T\subseteq Y$ then has size at most $(1/2-\delta/4)n$ under the deletion rule. Forget its coordinates in Theorem~\ref{thm:affine-words}, taking $q=2$ and $D=U$. The membership bits on $T$ are known. The number of resulting sets is at most
+\[
+  2^{n-r+\dim U+\xi n}\exp(nH(1/2-\delta/4)),
+  \qquad H(x)=-x\ln x-(1-x)\ln(1-x).
+\]
+Take $\xi,\beta$ small compared with the entropy gap from $\ln2$. When $T$ need not lie in $Y$, pay the extra $2^{|T|}$ and use $H(\rho)$ instead. Each infimum is attained by closedness of the finitely many candidate subspaces.
+\end{proof}

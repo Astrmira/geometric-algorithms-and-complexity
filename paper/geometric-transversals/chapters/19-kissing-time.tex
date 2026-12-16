@@ -1,0 +1,31 @@
+\begin{theorem}[Power of the kissing number]\label{thm:kissing-time}
+Both directed budgets can be decided in bit time $L_{\rm in}^{O(\kappa(d))}$ for input length $L_{\rm in}$. Assume the satisfiability hypothesis in the following form~\cite{SH26}. For every fixed $\eta>0$, there is no deterministic $2^{O(s^{1-\eta})}$ algorithm for 3SAT of size $s$ measured in variables plus clauses. Then for any fixed $c>0$ and $0<\delta<1$, neither budget admits deterministic time
+\[
+   2^{\,2^{cd}}\ L_{\rm in}^{\,O(\kappa(d)^{1-\delta})}.
+\]
+The lower bound holds even for integer inputs satisfying both general-position requirements and global distance uniqueness. For feasible $(1+\varepsilon)$-approximation it also holds with the leading factor replaced by $2^{2^{c(d+\log_2(1/\varepsilon))}}$.
+\end{theorem}
+
+\begin{proof}
+For the upper bound, at each source enumerate lists through the length of the greedy list. Theorem~\ref{thm:kissing} bounds this length and directed costs add.
+
+For the reverse implication, given $k\ge2$ find the \emph{first} $\ell$ with $A(\ell)\ge k+1$. This requires no kissing-number oracle. Search for $k+1$ grid vectors by enumeration in increasing dimensions. The sign construction gives $\ell\le8\lceil\log_2(k+1)\rceil$ and $A(1)=2$, so the search costs at most
+\[
+  2^{O(k\ell\log(2\ell))}.
+\]
+At the preceding dimension we have $A(\ell-1)\le k$. Lemma~\ref{lem:strict-code} gives $\kappa(\ell)\le k/c_0$, and absorbing the fixed number of additional coordinates gives
+\[
+ k+1\le\kappa(d)\le c_0^{-16}k
+\]
+in both constructions. This is the point of finding the first successful dimension.
+
+Take a positive rational $\alpha<\min\{1,1/(9c)\}$ and set $k=\lceil s^\alpha\rceil$. If there are fewer than $k$ clauses, enumerate assignments on the at most $3k$ variables appearing. Otherwise split the clauses into $k$ balanced nonempty blocks. For each color list all satisfying assignments on the variables occurring in its block, rejecting if the list is empty. Join vertices of different colors precisely when their assignments agree on all common variables. A multicolored clique is equivalent to satisfiability by gluing these assignments. There are at most $k\,2^{O(s/k)}$ vertices. After the code search, Theorem~\ref{thm:directed-dimension} takes polynomial time in this size and $s$, giving $\log L_{\rm in}=O(s/k+\log s)$. No replication to $2^k$ vertices is used.
+
+The logarithm of the time, including construction, would be at most
+\[
+ O\bigl(k\log^2(2k)+k^{9c}+s/k^\delta+k^{1-\delta}\log s\bigr).
+\]
+Here $d\le8\log_2 k+O(1)$, and the approximation choices add at most $\log_2 k+O(1)$ to the dimension in the leading factor. Every term is $O(s^{1-\eta})$ for some common $\eta>0$. This contradicts the stated hypothesis.
+\end{proof}
+
+The exponent is determined here up to fixed power savings. A saving by a logarithmic factor, or a leading factor of unrestricted growth in $d$, falls outside this argument. The geometric quantity in the exponent is also the one governing the leading term in Theorem~\ref{thm:navlimit}. The proofs use the same separation condition for two different purposes, fractional covering in one case and encoding every forbidden pair in the other.

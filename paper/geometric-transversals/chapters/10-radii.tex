@@ -1,0 +1,36 @@
+\subsection{Why an additional curvature parameter matters}\label{sec:mass-radii}
+
+\begin{proof}[Lower bounds in Theorem~\ref{thm:ball-approx}]
+Scale a finite radius list to have minimum one. Write $\kappa$ for reciprocal radius, $x=(u,y)\in\R^{d-1}\times\R$, $S(z)=\sqrt{1-\|z\|^2}$ and
+\[
+ g_{a,\kappa}(u)=\frac{S(a-\kappa u)-S(a)}{\kappa},
+ \qquad D_x(a,\kappa)=y-g_{a,\kappa}(u).
+\]
+On a fixed small patch at the origin, $D_x<t$ is the ball with center $(a/\kappa,t-S(a)/\kappa)$ and radius $1/\kappa$. Its lower boundary lies below the patch. Take a smooth compactly supported density for $a$ near zero, a uniform choice of $\kappa$ from the list, and an independent uniform $t$ near zero. Choose the site cube small enough for the required interior margin. The bounds are uniform down to $\kappa=0$ because
+\[
+        g_{a,\kappa}(u)=\int_0^1 G(a-z\kappa u)\cdot u\,dz,\qquad
+        G(w)=w/S(w).
+\]
+
+\lead{Energy}
+If the vertical separation of two sites is at least twice the horizontal separation then the difference of their $D$ values is bounded below in magnitude by a constant times their distance. Otherwise differentiate $g_{a,\kappa}(u)-g_{a,\kappa}(u')$ in $a$ along $(u-u')/\|u-u'\|$. Since $\nabla_u g=G(a-\kappa u)$ and $DG\succeq I$, this derivative is at least $\|u-u'\|$. All higher derivatives of the difference are $O(\|u-u'\|)$ on the patch. Thus~\eqref{eq:thin-energy} holds uniformly over the list.
+
+\lead{Tangency}
+Use $\rho=\|a-a'\|+|\kappa-\kappa'|$. On the enlarged patch each band has vertical thickness $O(h)$. For two intersecting bands $|t-t'|\lesssim\rho+h$ and
+$|g_{a,\kappa}(u)-g_{a',\kappa'}(u)+t-t'|\lesssim h$. If $\|a-a'\|\ge\rho/2>0$, the derivative of this difference in the direction of $a-a'$ is at least $c\rho$. This holds at zero by $DG\succeq I$ and the change is $O(\rho\|u\|)$. Otherwise for $\rho>0$ its second derivative in the first coordinate has absolute value at least $c\rho$. At zero compare $-\kappa(DG(a))_{11}$ and $-\kappa'(DG(a'))_{11}$. Here $(DG)_{11}\ge1$ and its Lipschitz constant is arbitrarily small near zero since $D^2G(0)=0$. Again the change is $O(\rho\|u\|)$ by taking parameter differences before estimating derivatives. Fix the patches accordingly.
+
+In the first case the available slice has length $O(h/\rho)$. In the second, the part with first derivative below $\sqrt{h\rho}$ in magnitude has length $O(\sqrt{h/\rho})$ and the remaining two monotone pieces each contribute at most this order. This gives the required overlap, also for $d=2$. If the reciprocal radii have separation at least $h$, the probability bound preceding~\eqref{eq:thin-cost} holds with $Q$ equal to the list size. Indeed at most $1+2l/h$ choices occur in a window of radius $l$ and the $a'$ coordinates pay $O(l^{d-1})$ independently.
+
+\lead{Inverting the estimate}
+On a grid of side count $m$ use $\min(L,m)$ equally spaced reciprocal radii in $[1/2,1]$ including $1$, or just $1$ for a singleton. We may take $h\le1/(4m)$. The logarithm in~\eqref{eq:thin-lower} is comparable with $\ln(2+\min(L,n))$. If $M$ is the proposed sample order, take $m=\floor{(c M)^{1/d}}$ for a sufficiently small constant $c$. Then $n\asymp c M\ge\eta^{-1}$ for small $\eta$, and~\eqref{eq:thin-lower} for $\delta=1/2$ exceeds $\eta$. The same argument uses all the radii in any fixed finite list once $h$ is below the least positive separation. For an infinite list restrict first to an arbitrarily large finite sublist. Its eventual lower constant grows without bound.
+
+For a prescribed neighborhood of a ball and one boundary point, translate, rotate and scale the standard patch and restrict the reciprocal radii to $[1-\varepsilon,1]$ for fixed small $\varepsilon>0$. Decrease $\theta$ once to preserve the separation. This still gives $\ln(2+Q)\asymp\ln n$.
+\end{proof}
+
+\begin{proof}[Central frequencies in Corollary~\ref{cor:central-mass}]
+Shrink the query patch so two small open sets in the site neighborhood are always inside and always outside respectively. Add $jn$ distinct sites in each, disjoint from the grid, for a sufficiently large fixed $j=j(\omega)$. Now every test used has frequency within $\omega$ of one half. After multiplying by the new size and subtracting $jn$, arbitrary weights on these extra sites only change a constant column. Apply~\eqref{eq:thin-lower} with its constant scaled by the bounded increase in size. The inversion is unchanged.
+\end{proof}
+
+For $\mathcal R=\{2^j:j\ge0\}$ one can retain $\asymp\ln m$ separated reciprocal radii. The resulting sample lower bound has $\ln\ln(1/\eta)$ in place of $\ln(1/\eta)$ in~\eqref{eq:eight-price}. The exact divergence rate for an arbitrary infinite list remains to be determined. Section~\ref{sec:aperture} imposes a physical clearance and asks for one hit per heavy ball. Its classification has different quantifiers.
+
+\sources{Notes 143--149 and 157. Note 147 gives an alternative Gaussian estimate using \cite[Lemma~2.2]{Lei} when a second moment upper bound is available. Theorem~\ref{thm:affine-words} counts all digits before covering the auxiliary space. This permits an explicit linear dimension term.}

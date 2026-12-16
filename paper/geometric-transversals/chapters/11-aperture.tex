@@ -1,0 +1,117 @@
+\section{The center aperture and the radius set}\label{sec:aperture}
+Return to dimension three. Finite points have diameter at most $D$, centers diameter at most $A$, with $0<A,D\le1$. The allowed radii form any nonempty $S\subset[1,2]$. Keep the same all-pairs distance clearance. Write $F_{\rm p}$ for the worst minimum number of input points hitting every heavy ball and $F_{\rm d}$ for the analogous number of input balls covering every heavy point. In each case the threshold is $N/R$ on the $N$ selectable labels. Define
+\[
+ P=AD,\qquad H=1+P/\eta,\qquad J=1+P^2/\eta,\qquad h=\eta/D^2 .
+\]
+Let $K(t)$ be the largest size of a $t$-separated subset of $S$ in a window of length $A$, and $K=K(h)$. The resolution $h$ uses the point diameter even when selecting balls.
+
+\begin{theorem}[Prescribed radii]\label{thm:radius-palette}
+At fixed budgets both costs are at least $c\min(H,R)$ and at most $C\min(H,R\ln(2R))$. In addition,
+\[
+ F_{\rm p}\lesssim R\ln(2+J+K),\qquad
+ F_{\rm d}\lesssim\min\{R\ln(2+H/R),KR\ln(2+J)\}.
+\]
+For arbitrary functions $D,A,S$ of $\eta$, take the supremum also over $\eta$ at each $R$. Both orders are given by the first applicable row below, with the conditions imposed near zero.
+\[
+\begin{array}{c|c}
+ P=O(\eta)&\Theta(1)\\
+ P^2=O(\eta),\quad K=O(1)&\Theta(R)\\
+ \text{otherwise}&\Theta(R\ln R)
+\end{array}
+\]
+For an interval of length $B$ the linear upper holds exactly when $D^2(A^2+\min(A,B))=O(\eta)$. For a progression of $s$ values of step $\Delta$,
+$K\asymp 1+\min(s-1,A/\Delta,A/h,(s-1)\Delta/h)$.
+\end{theorem}
+
+\begin{theorem}[Two orders of quantification]\label{thm:palette-minimax}
+Let $k\ge1$ be integral and vary the budgets as well as the palette. Then
+\[
+\begin{split}
+ \inf_{K\ge k} F_{\rm d}&\asymp\min\{k,R\ln(2+k/R),R\ln(2R)\},\\
+ \sup_{J\le2,\ K\le k}F_{\rm p}&\asymp R\ln(2+\min(k,R)),\\
+ \sup_{J\le2,\ K\le k}F_{\rm d}&\asymp R\min(k,\ln(2R)).
+\end{split}
+\]
+The first order holds also with $K=k$, $J\le2$. In both suprema one can require $|S|\le k$. With $H>1$ prescribed the last supremum is
+$\asymp\min\{H,R\ln(2+H/R),R\ln(2R),kR\}$.
+\end{theorem}
+In particular even at $K$ of order $\ln R$ the answer depends on which side of the incidence table can be selected. A promise of many usable radii and the freedom to choose their locations are different hypotheses.
+
+\lead{The power transition at fixed clearance}
+For a given interval of width $0\le B\le A$ allow the use of at most $k$ radii in it, possibly $k=\infty$. Denote the corresponding worst costs by $F_{\rm p}(k),F_{\rm d}(k)$. Set
+\[
+ W=1+BD^2/\eta,\qquad E=\sqrt{HW},\qquad Z=\min(W,E/R),\qquad L=\ln(2+J).
+\]
+\begin{theorem}[Two independent diameter budgets]\label{thm:unit-aperture}
+For one prescribed common radius either direction has cost $F$ satisfying
+\[
+\begin{split}
+ F&\gtrsim\min\big\{H,R(1+\min(\ln R,\sqrt{\ln(2+J/R^2)}))\big\},\\
+ F&\lesssim\min\{H,R\ln(2R),R\ln(2+L+\sqrt J/R)\},\\
+ F&\lesssim_\xi R\ln(2+J^{1/2+\xi}/R)\qquad (0<\xi<1/8).
+\end{split}
+\]
+For every fixed $\delta>0$, $J\le R^{2-\delta}$ gives $\Theta_\delta(\min(H,R))$ and $J\ge R^{2+\delta}$ forces $\Omega_\delta(R\sqrt{\ln R})$. In the latter example with $A=D=1$, $\eta=R^{-2-\delta}$, radius one and $N=\ceil{R\log_2(2R)}$, $O_\delta(\ln R)$ bits per number suffice. At $J\asymp R^2$ the bounds leave a factor of order $\ln\ln R$.
+\end{theorem}
+
+\begin{theorem}[Variable radii in a given interval]\label{thm:meridian-window}
+For all budgets
+\[
+\begin{split}
+ F_{\rm p}(k)&\gtrsim\min\{H,R(1+\min(\ln R,\ln(2+k),\sqrt{\ln(2+Z)}))\},\\
+ F_{\rm d}(k)&\gtrsim\min\{H,kR,R\ln(2+\min(R,Z))\}.
+\end{split}
+\]
+For fixed $\delta>0$ and $J\le R^{2-\delta}$,
+\[
+\begin{split}
+ F_{\rm p}(k)&\lesssim_\delta \min\{H,R\ln(2+\min(R,k,Z))\},\\
+ F_{\rm d}(k)&\asymp_\delta \min\{H,kR,R\ln(2+\min(R,Z))\}.
+\end{split}
+\]
+For either direction the following two upper bounds hold everywhere, with $0<\xi<1/8$ fixed in the second,
+\[
+ \begin{split}
+ F&\lesssim R\ln(2+L+\min(W+\sqrt J/R,E/R)),\\
+ F&\lesssim_\xi R\ln(2+J^{1/2+\xi}/R+\min(W,E/R)).
+ \end{split}                                                   \tag{11}\label{eq:window-gain}
+\]
+In particular the dual order with unrestricted $k$ holds also for $W\gtrsim\sqrt J$, and for $H=J=R^2$, $W=(\ln R)^\beta$ with fixed $\beta>0$ it is $\Theta_\beta(R\ln\ln R)$.
+\end{theorem}
+
+For $D=1$, $A=B=1/R$, $\eta=R^{-3}$ we have $J\asymp R$, $H=W\asymp R^2$. At $k=\ceil{\ln R}$ the primal order is $R\ln\ln R$ and the dual order $R\ln R$. Both examples use logarithmically many bits per number. With one radius the order is $R$. These orders require the stated choice of budgets. For example, at $A=D=R^{-1/2}$ and $\eta=R^{-7/2}$ the single-radius bound is linear even though $H$ grows faster than $R^2$.
+
+\subsection{Two local coordinates, and the role of the selectable side}
+When selecting points keep one witness for each inclusion-minimal heavy trace. When selecting balls assign each nonempty label to a maximal one under inclusion of its query trace, carrying multiplicities along and keeping the absolute threshold. A net on these copies lifts by taking their original maximal representatives. Both reductions leave a radius interval of length at most $A$ by containment. They may also be used after restricting to a group with an absolute threshold.
+
+Partition centers and points into constantly many patches of diameters at most $cA,cD$ for a small constant $c$. Divide the threshold over selectable patches, take the union over patch pairs, and handle empty and universal tests separately. Translate one point to zero and rotate a center of a nontrivial test onto the positive last axis. Write $(v,t)$ for a point, $(w,z)$ for a center, $S_r(v)=\sqrt{r^2-\|v\|^2}$. We have $z>1/2$ and the exact comparison with gap at least $\eta$ is
+\[
+                  t+S_r(w-v)-S_r(w)>z-S_r(w).
+\]
+Choose a reference radius $r_0$ and use
+\[
+      U=t+S_{r_0}(v)-r_0,\qquad b(v)=r_0v/S_{r_0}(v).
+\]
+The left side has the form $U+b(v)\cdot w/S_r(w)+e$ with
+$\|\partial_v e\|\le CD(A^2+|r-r_0|)$. At $r=r_0$ the error vanishes with its first normal derivatives on either coordinate axis. Integrate bounded derivatives once in $v$ and twice in $w$ for the gradient estimate. For general $r$ the gradient still vanishes at $v=0$, so integrate $\partial_r\partial_v^2e$. In particular at radius one the mixed term is $(v/S_1(v))\cdot(w/S_1(w))$. Replacing it by $v\cdot w$ can leave an error of order $D^3 A$.
+
+A maximal $h$-packing gives at most $K$ groups with $|r-r_0|\le h$ in each. The inverse map of $b$ is 1-Lipschitz. Split $b(v)$ into $O((2+J)^2)$ boxes of diameter at most $\eta/(8CD(A^2+h))$. For points interpolate $e$ on one representative from each of two boxes by a minimum-gradient affine function. The error on the pair is at most $\eta/4$. As in Theorem~\ref{thm:paired-projections} the shallow pair counts on a restriction to $n$ labels sum to $O_s(K(2+J)^2n)$ at every fixed depth $s$. For balls a single point box at a time gives a halfspace description on the three coefficients of the test. Sum over point boxes, then give each radius group $1/K$ of the threshold. This gives the respective logarithmic and linear dependence on $K$ in Theorem~\ref{thm:radius-palette}.
+
+For the $H$ bound when selecting points take a minimal set meeting every nonempty trace. Each selected $x$ has a private witness. Move its center towards $x$ until its height is the least center height $z_0$ in the patch. With $\lambda=(z_0-t)/(z-t)$, $c'=\lambda c+(1-\lambda)x=(w',z_0)$, we have $1-\lambda=O(A)$ and for every miss $y$,
+\[
+ \|y-c'\|^2-\|x-c'\|^2
+ =\lambda(\|y-c\|^2-\|x-c\|^2)+(1-\lambda)\|y-x\|^2\gtrsim\eta.
+\]
+Add this comparison for two private witnesses. The marks $w'/A+v/D$ lie in a bounded disk and have squared separation $\gtrsim\eta/P$. This proves the bound. For balls, at normalized query $v=Dy$ the functions
+$(S_r(w-Dy)-z-S_{r_0}(Dy))/P$ have bounded first two derivatives, since $|r-r_0|,\|w\|\le A$. The mean-mark argument of~\eqref{eq:mark-repair} gives $O(H)$ lists at every threshold and hence the additional $O(R\ln(2+H/R))$ bound.
+
+For the common lower bound let $\kappa=A/D$. Take a patch over a tangent disk of radius $D/4$ on the sphere of radius $(r_0-\eta)/|1-\kappa|$. For sites $x_i$ let $c_i=\kappa x_i$. Then
+\[
+            \|x_i-c_j\|^2=(r_0-\eta)^2+\kappa\|x_i-x_j\|^2.
+\]
+At $\kappa=1$ translate a flat disk by $r_0-\eta$ normally. The diameters fit since the spherical graph has slope below one. Packing at spacing $2\sqrt{r_0\eta/\kappa}$ gives $\Omega(\min(H,R))$ heavy singletons by keeping at most $\floor R$ pairs.
+
+\input{chapters/11-aperture-means}
+\input{chapters/11-aperture-lower}
+\input{chapters/11-prescribed-radii}
+\input{chapters/11-winners}

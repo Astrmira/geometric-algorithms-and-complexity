@@ -1,0 +1,46 @@
+\section{One sample for all ball frequencies}\label{sec:ball-approx}
+
+So far a heavy ball forced a single hit. Suppose instead that one subset must reproduce the fraction of labels in every ball, to absolute error $\eta$. Even balls containing almost half the data can make this difficult. In the notation of Section~\ref{sec:relative} set
+\[
+ N_d(\eta;\mathcal R)=\sup_{\varnothing\ne X\subset\R^d,\ |X|<\infty}
+          s_X(\eta),\quad
+ \alpha=\frac{d-1}{2d},\quad \lambda=1-\alpha,\quad
+ F_L(n)=n^\alpha\sqrt{\ln(2+\min(L,n))}.
+\]
+Here $s_X$ uses the constant tolerance $\eta$ and balls of radii in $\varnothing\ne\mathcal R\subset(0,\infty)$. Write $N_d(\eta)$ for all positive radii. The selected points must be distinct members of $X$.
+
+\begin{theorem}[Absolute approximation of balls]\label{thm:ball-approx}
+For fixed $d\ge2$, as $\eta\downarrow0$,
+\begin{equation}\label{eq:eight-price}
+ N_d(\eta)\asymp_d
+ \eta^{-2d/(d+1)}(\ln(1/\eta))^{d/(d+1)}.
+\end{equation}
+Uniformly in integers $L\ge1$,
+\[
+ \sup_{1\le|\mathcal R|\le L}N_d(\eta;\mathcal R)
+   \asymp_d
+ \eta^{-1/\lambda}
+  \big[\ln(2+\min\{L,\eta^{-1}\})\big]^{1/(2\lambda)} .
+\]
+For any \emph{fixed} finite list of $L$ distinct positive radii the same order holds for all sufficiently small $\eta$, with the starting scale allowed to depend on the list. For any fixed infinite list, $\eta^{1/\lambda}N_d(\eta;\mathcal R)\to\infty$. These statements hold separately for open and closed balls, and the lower bounds allow arbitrary real weights supported on the selected labels.
+\end{theorem}
+
+Thus the logarithmic factor in the upper bound of \cite{MWW93}, as recorded in Table~47.2.1 of \cite{MV17}, is necessary. This answers Problem~8 there negatively. In the plane the order is $\eta^{-4/3}(\ln(1/\eta))^{2/3}$. In dimension three it is $\eta^{-3/2}(\ln(1/\eta))^{3/4}$. Intervals in dimension one have order $1/\eta$ by equally spaced ranks and the largest empty gap. The comparison is to the empirical frequencies on a given finite input. Optimizing the locations of points that approximate surface area on a sphere has different quantifiers.
+
+\begin{corollary}[Where the loss occurs]\label{cor:central-mass}
+Fix $x_0\in\partial B(c_0,r_0)$ with $r_0>0$, arbitrarily small open neighborhoods of $x_0$ and $(c_0,r_0)$, and $0<\omega<1/2$. The lower bound in~\eqref{eq:eight-price} holds with all data and queries in these neighborhoods and only for queries of input frequency in $[1/2-\omega,1/2+\omega]$, with constants depending on the choices.
+
+In contrast, for $d\ge3$ put $D=d+1$, $b=\ceil{D/2}$ and $p=\eta^{2/(bD)}$. There is one subset of size $O_d(\eta^{-1/\lambda})$ giving error at most $\eta$ simultaneously for all frequencies at most $p$ or at least $1-p$. In dimension two one may take $b=2-\zeta$ for any fixed $0<\zeta<1$ with a constant depending on $\zeta$.
+\end{corollary}
+
+\begin{proof}[Proof for the two tails]
+Lift $x$ to $(x,\|x\|^2)$ and use ball and complement traces together. Section~\ref{S13} bounds the shallow count by $O_d(m^{D-b}k^b)$. For $D=3$ use $mk^2\le m^{1+\zeta}k^{2-\zeta}$. Theorem~\ref{thm:relative-nine} under the direct count hypothesis with $\delta=\eta/p$ costs
+$O_d(\eta^{-2D/(D+1)}p^{b/(D+1)})$, as required. For example in dimension three the two tail thresholds are $\eta^{1/4}$ and $1-\eta^{1/4}$.
+\end{proof}
+
+\input{chapters/10-pairing}
+\input{chapters/10-words}
+\input{chapters/10-bands}
+\input{chapters/10-radii}
+\input{chapters/10-random-input}
+\input{chapters/10-flatness}

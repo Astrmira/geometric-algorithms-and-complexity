@@ -1,0 +1,14 @@
+
+\lead{A unique deepest line in an actual navigation instance}
+Use inverted coordinates for both roles. Candidate $x$ covers $w$ if $2x\cdot w>\|w\|^2$. Give equal mass to two sites $a,b$ on the first axis near 1 and 2 and to $2m$ sites, $m\ge8$,
+\[
+ C(t)=\left(3+\delta\frac{t^3}{1+t^2},\frac{2t}{1+t^2},\frac{1-t^2}{1+t^2}\right),
+           \qquad t\in\{1/j,-j+1/4:1\le j\le m\}.
+\]
+Take $\delta$ equal to the smallest positive gap $1-u\cdot v$ between the distinct projected circle directions divided by $100m$. Avoid the finitely many intersections of the axis with planes of three curve sites in choosing $a,b$. This gives general position by the cubic Vandermonde determinant and absence of opposite projected directions.
+
+Each pair of parameters would be antipodal with $-j$ in place of $-j+1/4$. The closed mismatch intervals $[-j,-j+1/4]$ are disjoint even on the projective circle, since their antipodal images have positive parameters. A plane through $ab$ therefore has at least $m-1$ other sites on each open side. A chord of two curve points with parameters $u<v$ admits planes isolating any of the three intervening or outside bins on one open side. Multiply affine tests on the curve by $1+t^2$ and use the cubics $(t-u)(t-v)^2,(t-u)(t-v),(t-u)^2(t-v)$ with appropriate signs. Its depth is at most $\lfloor(2m-2)/3\rfloor+2<m-1$. For a mixed pair use the circle tangent functional and adjust its axial coefficient to vanish at the axis site as well. The change in comparing curve sites is at most $2\delta m$ divided by their contact's axial distance to the axis site, smaller than the tangent gap. Only the other axis site can lie on the opposite side.
+
+The zero-mass demand $(5,0,0)$ excludes precisely $a,b$ on the support. In contrast, choose two curve parameters leaving three bins as equal as possible. A closed halfspace containing the pair has at least $\lfloor(2m-2)/3\rfloor+2$ support sites. Otherwise, after making the test strict, missing one point in each bin gives four sign changes of a cubic.
+
+To force integer optimum three add zero-mass sites of the same small radius in the transverse plane. For every curve pair include a direction strictly opposite to both projections, possible with rational unit vectors. For each single curve site also include the two directions at offsets $\pm\arccos(5/13)$ about its opposite. They are missed by it and are more than $120^\circ$ apart, so a single equal-radius candidate cannot cover both. Axis sites miss all these demands and two small candidates miss the ordinary sites. The projected directions of parameters $1,-3/4,-m+1/4$ positively span the plane. At sufficiently small radius their three sites cover all the added demands, and each already covers all ordinary sites. This proves the assertion for \frontierdir{a4-native-deepest-line-obstruction}{the original strict tests}. The measure comparison makes no assumption of LP optimality.

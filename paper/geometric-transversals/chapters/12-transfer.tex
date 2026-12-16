@@ -1,0 +1,74 @@
+\section{A common inverse test for nets and graph covers}\label{sec:tilted-covers}
+
+The factor $\ln M$ in a bound using $M$ tests can greatly exceed the leading term in Theorem~\ref{thm:profile}. We show how to substitute the shallow count while retaining the improvement due to statistics. The same calculation will apply to a single set of edges shared by many sources.
+
+Give the available labels nonnegative weights $x_e$ of sum $W$. The notation $x(S)$ denotes their sum on $S$. In group $g$ each test $S$ is a subset of a local list $U_g$. Allow any overlaps among the lists and assume $x(S)\ge1$. Choose a space $V$ of statistics on the labels, with dimension $d$. Fix $B>0$ and write $\psi(t)=e^t-1-t$. Define
+\begin{equation}\label{eq:tilt-value}
+ L_g(S)=x(S)+\max_z\left(
+       \sum_{e\in S} x_e z_e-\sum_{e\in U_g\setminus S}x_e\psi(z_e)\right)
+\end{equation}
+over $z\in V$ supported on $U_g$ with $\|z\|_\infty\le B$. This maximum exists and is nonnegative. A statistic is useful when its positive sum on the row outweighs its exponential cost off the row. The support requirement ensures that using it at one group has no cost elsewhere in the rounding estimate.
+
+\begin{theorem}[Shallow counting with shared labels]\label{thm:shared-tilt}
+Suppose the $J\ge1$ groups satisfy $J=O(W)$, $x(U_g)\le R$, and their local tests are halfspace traces in dimension $D\ge4$. Each group may use different coordinates for the same label. Put
+\[
+ h=\floor{D/2},\qquad
+ H=(h-1)\ln R+\ln_+(RJ/W),\qquad \ln_+ a=\max(0,\ln a).
+\]
+As $R\to\infty$, allow $D$ to vary and assume $d=O(WH)$. For fixed $\lambda\ge1$,
+\begin{equation}\label{eq:shared-tilt}
+ \tau\{(g,S): L_g(S)\ge\lambda\}
+       \le \big(\sqrt{WH/\lambda}+\sqrt d\big)^2+o(WH).
+\end{equation}
+A label is bought once, regardless of how many groups it serves.
+\end{theorem}
+
+\begin{proof}
+Fix slack $0<\rho<1/2$. Make independent Poisson numbers of copies of the labels with means $a x_e$, where $a=D\ln^3 R$. A copy is visible in every list containing its label. Let $x'_e$ be the number of copies divided by $a$. We first show that for every group, with failure probability $\exp(-\Omega(a))$, its size in copies is at most $2aR$ and
+\begin{equation}\label{eq:local-tilt}
+     L_g(S)\ge\lambda\quad\Longrightarrow\quad
+       L'_g(S)\ge(1-\rho/4)\lambda
+\end{equation}
+for every test. Primes use the same space and replace $x$ by $x'$. Constants here may depend on $B,\lambda,\rho$.
+
+\ifproofdetails
+\input{chapters/12-local-tilts}
+\else
+Pad a group by an unused symbol to weight $R$. The two-sample argument of Section~\ref{S14} controls all row masses and symmetric differences to error $\eta\max(1,x(S))$ for any fixed small $\eta$. A second consequence is a cover of the rows of mass at most $2\lambda$ in symmetric difference of weight at most $\eta$, of size $\exp(O_\eta(D\ln R))$. Fix one maximizing statistic per representative. Its two weighted sums concentrate simultaneously by Poisson tails. For each fixed statistic the expression being optimized, including $x(S)$, changes by at most $e^B$ times the weight of a symmetric difference. On heavier rows take zero. The \derivation{12-local-tilts}{local calculation} explains why the dimension of the proposed statistics does not enter this sampling step.
+\fi
+
+Buy a separate net for each failed group at cost $O(RH)$ by (S3), using the normalized local weights and deleting empty groups. The total expected cost here is $o(W)$. No independence between groups is required. On the copies preserve the statistics pulled back from $V$ and the constant. For
+\[
+ t=(1+\rho)H/\lambda,\qquad
+ \beta=\frac{\sqrt{Wt}}{\sqrt{Wt}+\sqrt{d+1}},\qquad p=\frac{t}{a\beta},
+\]
+use Theorem~\ref{thm:moment-rounding} with all entries equal to $p$, which is below one for large $R$ since $H=O(D\ln R)$ and $\beta$ is bounded away from zero. Select every positive coordinate. Since the expected number of copies is $aW$, the expected support is at most
+\[
+                Wt/\beta+(d+1)/(1-\beta)=(\sqrt{Wt}+\sqrt{d+1})^2.
+\]
+
+For a row, any feasible vector $y$ on the copies missing it has binary divergence at least $pa L'_g(S)$. Indeed in the dual formula for the divergence use a maximizing statistic on all copies, subtracting a constant tending to infinity on the hit positions. Its scalar product with $y$ equals $p$ times the full sum of the statistic. Apply $\ln(1+p(e^u-1))\le p(e^u-1)$ on the other positions and $\ln(1-p)\le-p$ on the hit positions. Hence the miss probability is at most $e^{-tL'_g(S)}$.
+
+For each successful group count distinct traces in the sample of copies. The first class has $x'(S)<2\lambda$, and subsequent classes have $j\lambda\le x'(S)<(j+1)\lambda$, $j\ge2$. Index the first class by $j=1$. By (S4) each class has at most
+\[
+            R^h(C_\lambda\ln^3 R)^D(j+1)^D
+\]
+traces, padding by unused positions if necessary. The estimate holds on repeated positions. The probability of missing a trace that requires service is at most $e^{-j(1+\rho/2)H}$ by \eqref{eq:local-tilt} for the first class and by $L'_g(S)\ge x'(S)$ thereafter. One hit in such a trace repairs all tests represented by it. Since $JR^h\le W e^H$ and $H\ge (D/5)\ln R$, summing over $j$ and the groups costs $o(W)$ in expectation. Identify copies of each label, take one outcome no more expensive than the mean and let $\rho$ decrease to zero.
+\end{proof}
+
+\begin{corollary}[What remains near the leading term]\label{cor:tilt-inverse}
+Under these hypotheses, if $\tau\ge(\theta-o(1))WH$ for fixed $0<\theta\le1$, for every fixed $\lambda>1/\theta$ some $\gamma>0$ works as follows. For \emph{every} $V$ with $d\le\gamma WH$, the rows with $L_g(S)<\lambda$ still have transversal at least $\gamma WH$.
+
+In particular take $\theta=1$, $\lambda=1+\eta$ and $B=1$. Partition each list into cells with at most $\gamma WH$ cells in total. There is a family still costing at least $\gamma WH$ on which, row by row,
+\begin{equation}\label{eq:partition-inverse}
+ 1\le x(S)<1+\eta,\qquad
+           \sum_{C:\,x(C)>0}\frac{x(S\cap C)^2}{x(C)}<4\eta ,
+\end{equation}
+using the partition of that row's group.
+\end{corollary}
+\begin{proof}
+Choose $\gamma$ so $(1/\sqrt\lambda+\sqrt\gamma)^2+2\gamma<\theta$ and use subadditivity. Span the cell indicators extended by zero. For a particular test use the statistic $z=x(S\cap C)/(2x(C))$ on each positive cell and zero elsewhere. Since $\psi(z)\le z^2$ for $0\le z\le1/2$, the gain is at least a quarter of the sum in \eqref{eq:partition-inverse}.
+\end{proof}
+
+\input{chapters/12-critical-inverse}
+\sources{Notes 110 and 261. The shared-label applications are given in Section~\ref{sec:nav-inverse}.}

@@ -1,0 +1,260 @@
+\section{Three rows at arbitrary spacing}\label{sec:three-rows}
+The two-row case is covered by the axial matching. In three rows
+a strict comparison can couple two different axes. We isolate the
+coupling before analyzing its price.
+
+Use a full rational grid $X\times\{-c,0,b\}$, $b,c>0$, with $N$
+sites. Outer sites need only axial demands, since the vertical
+component of a horizontal payer cannot oppose the target.
+Translate a middle site to zero and reflect an off-axis quadrant
+to the upper right, interchanging $b,c$ when needed. Let $a$ be
+the forward gap and $a_-$ the opposite gap, infinite when absent.
+Skip empty quadrants. Certify this quadrant by axes if any of
+the following holds:
+\[
+ a\le c,\qquad a_-\ge b,\qquad
+ \text{no available forward }d\text{ satisfies }
+             0<2ad-d^2-c^2\le2bc .
+\]
+Indeed the first two conditions preclude a harmful horizontal
+or vertical payer, respectively. In the remaining test the slack
+of a harmful horizontal payer $(d,-c)$ at $(Y,b)$ equals
+$2ad-d^2-c^2+2d(Y-a)-2bc$. Thus only
+$a\le Y<a+bc/a$ can remain. Call a middle site exceptional if
+some quadrant survives, and let $k$ count such sites.
+
+\begin{theorem}\label{thm:three-rows}
+For nonnegative rational edge prices the following bounds multiply
+a polynomial in the input length. Write $F(k)=2^{O(k\log(k+2))}$,
+$V=\max(b/c,c/b)$ and $M$ for the largest number of targets retained
+in one quadrant.
+\begin{enumerate}[itemsep=2pt]
+\item Exact optimization is possible deterministically within the
+least of $2^{O(k)}(M+1)^k$, $F(k)(1+\log(2+V))^k$ and
+$F(k)N^{\floor{k/2}}$. The second bound reduces to $F(k)$ when
+every unresolved quadrant satisfies $a^2\ge bc$.
+\item Integer prices in $[0,U]$ allow randomized exact optimization
+in $F(k)\operatorname{poly}(U)$, including reconstruction. General
+rational prices allow a randomized $(1+\epsilon)$-approximation in
+$F(k)\operatorname{poly}(1/\epsilon)$. Success probability can be
+amplified. The exact dependence on $U$ is pseudopolynomial.
+\end{enumerate}
+\end{theorem}
+
+\subsection{One split per exceptional source}
+\begin{proof}[Proof of the deterministic bounds]
+There are at most two surviving quadrants per source. Opposite
+horizontal directions cannot have opposite vertical signs, by
+$a>c$, $a_-<b$ and their reflections. For two on the same side,
+guess the vertical sign of an actual payer of that horizontal axis.
+It pays one whole quadrant, possibly both. For two on opposite
+sides guess the horizontal sign of a payer of the common vertical
+axis. Restrict that axis demand to the guessed sign, including zero
+as a separate possibility. This leaves at most one unresolved ordered
+row per source.
+
+Each incident edge pays a prefix, a suffix, everything or nothing
+there. Guess a split between the prefix and suffix, testing just
+the last required prefix entry and the first required suffix entry
+with the corresponding sign constraints. Either part may be empty.
+Together with the axes there are at most six demands here. Partition
+these into groups, each assigned to one actual paying edge. Ordinary
+sources use singleton groups. An edge can offer to pay a whole
+group at either end, or both groups at once. Use a minimum-cost
+matching with singletons on these groups. Every optimum supplies
+such a branch by assigning each demand once. Conversely decode the
+offers to physical edges and buy repeated edges only once. This
+cannot increase the price or lose a payment. It proves the first
+bound and improves on guessing up to four witnesses per source.
+
+To eliminate the split location, branch on a whole-row payer or
+two proper, nonempty parts $P,S$. The prefix and suffix owners
+are then distinct, with negative and positive horizontal displacement
+respectively. Test joint coverage by their attained endpoints.
+Guess all owned exceptional--exceptional edges and the groups
+they own. There are at most $6k$ among $O(k^2)$ edges, costing
+$F(k)$ choices with their assignments. A suffix with no group
+assigned at the other end is private. Minimize its price over all
+compatible choices separately for each prefix offer and add this
+price to the offer, saving the physical witness. If one of the
+two is already fixed just check compatibility or minimize against
+that choice. No payment at a private far endpoint is assumed.
+
+\paragraph{How many shared suffixes?}
+A proper suffix $(d,y)$, $d\ge a>c$, can own only a horizontal
+axis at an ordinary far endpoint. A lower endpoint would need
+$d<c$ to pay vertically, a middle one has no vertical component,
+and an upper one with $d<b$ would pay the entire row. For a
+horizontal payment the preceding gap $g$ satisfies $2dg>d^2+y^2$.
+Consequently successive possible distances more than double.
+Usefulness at a retained $Y$ gives
+$d<Y+\sqrt{Y^2+b^2}\le2Y+b<(2+3b/c)a$. This proves the
+second time bound by enumerating the shared endpoints and reserving
+their owned groups. More precisely the predecessor column $x_0$
+satisfies
+\[
+  x_0=d-g<\frac{d^2-y^2}{2d}
+       \le\frac{d^2+y^2-2by}{2d}=:\tau,\qquad
+       \text{payment at }Y\ \Longleftrightarrow\ Y>\tau .
+\]
+The middle inequality uses $y(y-b)\ge0$. Every paid column thus has
+$Y\ge d$. If $d>a$, then $d>2a$, forcing $a^2<bc$.
+Hence for $a^2\ge bc$ at most one column is possible.
+
+\paragraph{Isolating a shared cut.}
+Call an adjacent column cut protected if either column contains an
+exceptional site. There are at most $2k$ of these. Each ordinary
+horizontal group belongs to one cut, and an ordinary horizontal
+pair joins its adjacent columns by Theorem~\ref{thm:axial-price}.
+For a free cut only proper suffixes can couple its at most six
+horizontal groups to exceptional groups. An axis at both ends
+would require adjacency. A useful backward prefix must end on the
+upper row at horizontal distance $d<b$ and cannot pay the far
+horizontal demand. A forward whole-row payer paying horizontally
+at its other end would have to reach $Y=a$, hence $d=a$ by the
+preceding inequality. A vertical edge cannot pay horizontally.
+
+Guess every protected shared suffix directly. Group the remaining
+shared suffixes by equality of their free cut. For each such suffix
+$d>a$ and $a^2<bc$ imply $b>c$. The next middle site at $a$ is
+itself exceptional in its backward upper quadrant. Its other gap
+is at most $d-a<bc/a<b$ and the displacement $a$ gives
+$0<a^2-c^2<2bc$. Also $y=b$ would give
+$a\le x_0<\tau$, hence $d>a+\sqrt{a^2+b^2}>a+b$, impossible.
+There are at most two available remote slots on each side,
+at heights $0,-c$. Thus a free cut receives at most four suffixes.
+With $k\le2$ there can be no collision, since two participants
+would have to point toward each other and reach cuts beyond each
+other. Three or four participants require at least two additional
+exceptional sites, the nearest forward neighbors of the closest
+participants on opposite sides.
+
+Prepay the optimal ordinary matching with singletons of each
+free cut $t$, of cost $C_t$. For suffixes $e_i$ owning distinct
+slots $D$ there add the adjustment
+\[
+                  \sum_i w(e_i)+C_t(t\setminus D)-C_t .
+\]
+Here $C_t(t\setminus D)$ uses the remaining groups with all their
+ordinary options. The adjustment is nonnegative since each $e_i$
+can serve as a singleton on its slot. An infeasible baseline cannot
+be repaired by such an assignment. On decoding, replace the
+baseline by this new local solution.
+
+Separate the occupied cuts by colors. On $d$-bit identifiers use all
+binary Toeplitz matrices with $d$ columns and
+$\ceil{\log_2(k^2+1)}$ rows for $k\ge1$. Their number is polynomial
+in $N,k$. For any nonzero difference the image is uniform, since
+the largest nonzero input coordinate exposes a fresh diagonal in
+each row read from bottom to top. A union bound separates any $k$
+specified cuts. Guess distinct image colors for the blocks of
+suffixes. For at most two blocks individual bits suffice.
+
+Call a prefix live if unfixed and also assigned an ordinary demand
+at its other end. Its only possible such demand is the upper
+endpoint's downward axis. Branch on this status. For a block with
+zero or one live prefix minimize the adjustment and private costs
+over all cuts of its assigned color, distinct slots and compatible
+suffixes, conditional on the one live offer if present. Check all
+fixed prefixes and minimize private ones separately. A block with
+at least two live prefixes may instead have its cut and slots
+enumerated. The remaining problem uses just matching with
+singletons. With $j$ such blocks the factor is $F(k)N^j$ and
+$j\le\floor{k/2}$. For $k\le2$ only $O(1+\log N)$ matching solves
+are necessary beyond polynomial preprocessing. Distinct colors
+prevent a double refund at a cut. Assigning actual owners in an
+optimum and decoding by union prove the two inequalities as before.
+\end{proof}
+
+\sources{The \frontierdir{a2-three-row-exception-matching}{quadrant test},
+\frontierdir{a2-width-three-one-split}{one-split reduction},
+\frontierdir{a2-width-three-vertical-aspect-fpt}{spacing bound},
+\frontierdir{a2-cut-collision-compression}{cut separation} and
+\frontierdir{a2-neighbor-live-collisions}{forced neighbor}.}
+
+\subsection{A one-sided determinant}
+\begin{proof}[Proof of the randomized bounds]
+For each block with at least two live prefixes form all its options.
+An option fixes the colored cut, distinct remote horizontal slots,
+their actual suffix edges, and compatible live prefix offers with
+distinct ordinary claims. Check fixed prefixes and minimize private
+ones. This gives $O(N^5)$ options per block since at most four live
+prefixes need endpoints. Include the cut adjustment and prices
+for the local purchases. Remove the live prefix groups of these
+blocks from the ordinary matching, leaving their potential remote
+claims as vertices to be consumed.
+
+Each option in block $i$ consumes the same number $p_i$ of ordinary
+vertices, all on the outer side of the interface across the larger
+vertical gap. This follows from $a>c$ and $a^2<bc$. The remaining
+pair offers respect that interface. Two axial payments use the
+same axis and adjacent layers. A group containing an axis thus
+has fixed type, and the proper prefix and suffix cases were
+classified above. For an axis-free whole-row group branch on a
+horizontal pair, either vertical interface or a singleton, putting
+an exceptional vertical participant on the middle side.
+The other components can be priced independently. This reduction
+of all unknown deletions to one side is the geometric step.
+
+Put $p=\sum p_i\le k$. Let the remaining interface have $\ell$
+middle and $r$ outer groups and set $n=\ell+r$. Reject $p>r$.
+Adjoin $r-p$ dummy rows and $\ell$ dummy columns to the respective
+sides. Singletons use an opposite dummy at their actual prices,
+and dummy pairs cost zero. After any $p$ distinct outer deletions
+this is balanced. A matching with $x$ real pairs leaves exactly
+$x$ dummies per side for each other. Give each edge an independent
+symbol $\rho_e$ and weight $\rho_e X^{w(e)}$, adding parallel
+offers. Call the resulting $(n-p)$-by-$n$ matrix $A$. For a list
+$D$ of consumed columns let $E_D$ have the corresponding unit rows.
+The polynomial
+\[
+ \sum_{\text{one option per block}}
+    \left(\prod_O t_O X^{w(O)}\right)
+        \det\begin{bmatrix}A\\ E_D\end{bmatrix}
+\]
+uses independent $t_O$ for the options in fixed block order.
+Repeated deletions give zero. Distinct choices and matchings have
+distinct monomials in the symbols, so a price occurs exactly when
+its coefficient polynomial is nonzero.
+
+At a numerical evaluation with deficient row rank return zero.
+Otherwise choose pivot columns $J$ of $A$ and let $T$ be their
+ordered complement. Represent selector rows modulo the row space in
+the basis $E_T$, with coordinate columns $C_v$. For every ordered $D$,
+\[
+ \det\begin{bmatrix}A\\E_D\end{bmatrix}
+    =\det\begin{bmatrix}A\\E_T\end{bmatrix}\det[C_v:v\in D].
+\]
+Sum $t_O X^{w(O)}\bigwedge_{v\in O} C_v$ within each block, using
+the deletion order there. Multiply the sums in the $p$-dimensional
+exterior algebra and take the top coordinate times the first
+determinant. This evaluates the polynomial with $O(4^p)$ times
+polynomial work. The signed factor is required even if pivot sets
+change between evaluations.
+
+For integer prices the degree in $X$ is polynomial in $N,U$.
+Specialize the symbols independently and uniformly once per
+interpolation, keeping them fixed across nodes. A field larger
+than the degree and sufficiently large compared with the symbol
+degree gives one-sided detection by the polynomial root bound.
+Repeat to make the combined failure probability small across all
+branches and recovery calls. Find the least detected cost and
+discard edges or options one at a time when the price remains
+detectable with fresh random choices. Without false negatives
+an inclusion-minimal support is a witness. Check the decoded
+physical solution directly. This is a determinant sieve in the
+spirit of~\cite{EKW26}.
+
+For rational prices first test the union of the zero-price edges.
+Otherwise try powers of two from the smallest positive price to
+twice the total, including $Z$ with $\OPT\le Z<2\OPT$.
+Discard edges above $Z$ and round physical prices up in units
+$\epsilon Z/(2m)$ for $m$ candidate edges. The optimum survives
+in this bracket and the total increase is at most $\epsilon Z/2$.
+Compare the decoded solutions at original prices.
+\end{proof}
+\sources{The \frontierdir{a2-all-port-exterior}{one-sided exterior calculation}.
+The \frontierdir{a2-two-port-colored-matching}{two-deletion case} also follows by making options colored edges among their two claims, adding private clones for singleton offers and a zero-cost clique of clones. Sum the Pfaffians over allowed color subsets with alternating signs, retaining total colored degree equal to the number of blocks. This enforces exactly one per color before the price interpolation.}
+
+\input{chapters/19-prices}
+\input{chapters/19-components}

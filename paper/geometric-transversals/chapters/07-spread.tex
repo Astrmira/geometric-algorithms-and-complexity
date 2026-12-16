@@ -1,0 +1,40 @@
+\subsection{A constraint on every rank-five realization}\label{sec:rank-spread}
+Let $p$ be an odd prime, $q,b\le p$ and consider the sites $(x,y)$ with $0\le x<q$ and $y\in\F_p$. A query $(c,j)$ selects $y=c+jx$ with $0\le j<b$. Suppose every query has a vector in $\R^5$ and every site has a linear form which is positive on its queries and negative on the others. Three-dimensional balls have this representation, by using the five coordinates of a sphere equation. Finite families allow strict signs by changing the radii. For a test $H$ define its depth at $x$ to be the number of labels $y$ for which zero lies between the minimum and maximum of $H$ on the queries selecting $(x,y)$, inclusive.
+
+\begin{proposition}\label{prop:rank-spread}
+Put $N=\lfloor(b+1)/2\rfloor\ge3$. At all but at most two columns $x$, every three-dimensional space of tests contains a nonzero member of depth at least
+\[
+             L=\left\lceil\frac{N}{2+N/p}\right\rceil .
+\] Each such column admits three mutually orthogonal unit witnesses for any prescribed inner product.
+
+For $b\ge9$, at most two columns have their label forms in a three-space. Even allowing a different three-space at each column, the total number of labels covered is $o(qp)$ as $q\to\infty$. Thus the same bound holds for sites lying on a chosen circle or line per column in $\R^3$, or on a chosen affine plane per column for halfspace realizations in $\R^4$.
+\end{proposition}
+\begin{proof}
+Take any two columns of the same parity $x_0,x_0+2h$ and any $y_0$. On an $N$ by $N$ grid of queries indexed by $0\le u,v<N$, put
+\[
+ j=2N-2-u-v,\qquad c=y_0+2hu-x_0j .
+\]
+The endpoint labels are $y_0+2hu$ and $y_0+2h(2N-2-v)$, injective in their respective indices. The middle test for $y_0+h(2N-2)$ is positive exactly on the diagonal.
+\ifproofdetails
+Suppose three-spaces $U,V$ have all nonzero tests of depth at most $D=L-1$ at the respective endpoints. Choose nonzero $H\in U\cap V$ before fixing $y_0$. At most $D$ labels on the first endpoint touch zero. Averaging over $y_0$ gives a grid with at most $\lfloor ND/p\rfloor$ such rows. Drop them and the matching column indices. Restricting to the grid can only lower depths. One original column with constant strict sign shows that all surviving row signs agree. Up to sign and positive rescaling we have $H=1$ throughout an $m$ by $m$ grid with
+\[
+                 m\ge N-\lfloor ND/p\rfloor>2D.
+\]
+
+For $F\in U$ independent of $H$, the intervals $I_u$ of its normalized row values have overlap at most $D$, by testing $F-tH$ for each real $t$. The same holds for column intervals $J_v$ of $G\in V$ independent of $H$. A second common form independent of $H$ would have two disjoint row intervals by Helly's theorem on the line. All column intervals would cover the gap. Hence $U+V$ fills the dual and the diagonal test equals $F+G$. If either term is proportional to $H$, the other has a common threshold on every interval, impossible. Otherwise put $r=\max_u\min I_u$ and let $a$ attain the maximum. For $v\ne a$ the entry $(a,v)$ gives $\min J_v<-r$. At most $D$ of these columns reach $-r$. For each remaining $v\ne a$, diagonal positivity requires $\max I_v>r$, hence $r\in I_v$. Crucially $r\in I_a$ as well. Thus $m\le 2D$. This last argument works on any fixed $N$ by $N$ grid with the diagonal sign pattern, giving depth at least $\lceil N/3\rceil$ on one side by dropping at most $D$ rows without averaging. The parity conclusion follows, and successive orthogonal complements still contain a three-space for each of the three choices.
+
+Use just $N=5$ for the second assertion. If five endpoint forms span dimension at most three, restrict the queries to this span. Any three points chosen from the convex hulls of three distinct rows are independent. A dependence with coefficients of one sign contradicts evaluation at an unused row form. With mixed signs a row form isolating a singleton side gives the contradiction. Thus the span has dimension three and no nonzero member touches more than two row hulls. The same argument works on columns. Since $p\ge11$, $L\ge3$.
+
+For subsets we must still be able to choose a translation after fixing $H$. If the chosen labels had positive density along a subsequence, a $q$ by $q$ square would retain at least half that density. Cover the label interval by consecutive blocks of length $q$ with a final overlapping block if needed. Multidimensional Szemer\'edi \cite{DHJ} yields a translate of a positive integral dilate of
+\[
+ \bigcup_{t\in\{0,10,20\}}\{(0,t+2u),(2,t+2(8-u)):0\le u<5\}.
+\]
+These are three grids on the same two endpoint columns. At each endpoint all fifteen selected forms span a common three-space there. Use their two spaces to choose $H$. At most two label hulls on the first side touch zero, so one grid needs no deletions. This gives $5\le4$, a contradiction. The geometric conclusions follow since the squared norm is affine on a circle and quadratic on a line, and homogeneous lifts of a plane span at most three dimensions.
+
+Even a local block of $s\ge9$ columns with only labels $0,\ldots,8s<p$ tested cannot have nine such low-dimensional columns. Two of the five with the same parity have distance $2h\le(s-1)/4$. The five-by-five grids allow $0\le y_0\le8s-16h$. More than ten choices remain, whereas each of the two possible bad labels excludes at most five. The calculation uses no assumption on the cyclic orders of the points.
+\else
+A common form of two three-spaces normalizes a surviving grid of size $m\ge N-\lfloor ND/p\rfloor$ when depths are at most $D$. The intervals of row values in one space and column values in the other have overlap at most $D$. Writing the diagonal test as their sum and testing at the largest row minimum gives $m\le2D$. For $N=5$ any three representatives of distinct row hulls restricted to their row forms are independent, so a three-dimensional span has depth at most two. Multidimensional Szemer\'edi supplies three translates of a forbidden pair of lists in any dense subset. See the \derivation{07-spread}{interval argument}.
+\fi
+\end{proof}
+This restricts the positions of the labels. It leaves open the existence of unrestricted realizations.
+\sources{The \frontierdir{c6-rank-five-three-direction-spread}{grid lemma} and \frontierdir{c6-rank-three-midpoint-diagonal}{dimension obstruction}. Taking the largest row minimum and averaging the deletion count strengthen both bounds.}

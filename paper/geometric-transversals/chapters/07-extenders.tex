@@ -1,0 +1,101 @@
+\section{Balanced signs and complete extensions}\label{sec:complete-extension}
+A point $x$ outside a core $B$ of $2h$ sites is a \emph{complete extender} if $A\cup\{x\}$ is the exact trace of a bounded ball on the entire sample for every $h$-subset $A$ of $B$. Other extenders must therefore be excluded by each of these balls. This gives an example where an inverse criterion for a linear system determines the exact geometric capacity.
+
+\begin{theorem}[Balanced sign criterion]\label{thm:sign-fibre}
+Let $F\in\R^{2h}$ be free scores and impose strict side conditions
+\[
+                   u_i\cdot F+s_i t>0\quad(i\in I),\qquad t>0 ,
+\]
+for a finite list. All sign choices on $F$ with $h$ positive and $h$ negative entries are possible if and only if every nonzero list of multipliers $\alpha\ge0$ with $\sum_i\alpha_i s_i\le0$ gives
+\[
+                    w=\sum_i\alpha_i u_i
+\]
+having more than $h$ positive entries or more than $h$ negative entries. Whenever the multiplier set is nonempty the same alternative holds throughout it.
+\end{theorem}
+\begin{proof}
+Each such $w$ must have $w\cdot F>0$. If neither count exceeds $h$, choose $h$ positive positions among nonpositive entries of $w$, including all negative entries. This contradicts the required dot product. Conversely a failure for a prescribed sign vector $\sigma$ gives a nonzero nonnegative dependence among the rows of the strict inequalities, including the signed coordinate rows $(\sigma_j e_j,0)$ and $(0,1)$. Indeed if their convex hull avoids zero, its nearest point to zero satisfies every inequality. The multipliers on side conditions cannot all vanish. They give $\sum\alpha_i s_i\le0$ and $\sigma_j w_j\le0$ for every $j$, violating the proposed criterion. Finally the normalized multiplier domain $\sum\alpha_i=1$ is convex and the two alternatives are disjoint open sets. They cannot both occur.
+\end{proof}
+
+\begin{theorem}[Complete extenders]\label{thm:complete-extenders}
+For $h\ge2$ the largest possible number of complete extenders is
+\[
+\begin{array}{c|ccc}
+\text{dimension}&2\ (h=2)&2h-2\ (h\ge3)&2h-1\\ \hline
+\text{maximum}&0&1&2 .
+\end{array}
+\]
+In dimension $2h-1$ the maximum is attained even when every nonempty proper subset of the core must itself be an exact trace excluding the extenders.
+\end{theorem}
+\begin{proof}
+Make all the finitely many tests strict and perturb generically. Use scores $b+a\cdot p-t\|p\|^2$ with $t>0$. A score positive somewhere defines a nonempty bounded ball. Call a vector positive-majority if more than $h$ entries are positive and negative-majority in the opposite case of more than $h$ negative entries. Write its majority sign only when one of these conditions holds.
+
+In dimension $2h-1$ the core is an affine basis. With scores $F$ prescribed on the core, the score at $x$ is
+\[
+          u_x\cdot F+s_x t,\qquad
+          s_x=\sum_{p\in B}(u_x)_p\|p\|^2-\|x\|^2 ,
+\]
+where $u_x$ are its affine coordinates. Consider any two extenders. When $s_x\le0\le s_y$, require $x$ inside and $y$ outside. The entire segment from $u_x$ to $-u_y$ satisfies the multiplier test. Hence $u_x,u_y$ have opposite majority signs. The reversed case follows by exchange.
+
+If $s_x,s_y>0$, use the same test along the segment from $-u_y/s_y$ to $u_x/s_x-u_y/s_y$. Exchanging $x,y$ negates the second endpoint. Thus again $u_x,u_y$ have opposite majority signs. If both are negative, use the segment from $u_x/|s_x|$ to $u_x/|s_x|-u_y/|s_y|$ and its exchanged version. Three vectors cannot have pairwise opposite signs. This proves the bound using only one free scalar beyond the core scores.
+
+In dimension $2h-2$ the core lifts form a linear basis after perturbation, so both the score at $x$ and the curvature coefficient $t$ are determined by $F$, say $u_x\cdot F$ and $v\cdot F$. Apply the criterion with an unused auxiliary variable and $s_i=0$ for every row. Two extenders would require $u_x,-u_y,v$ to have the same majority sign, and so would $u_y,-u_x,v$, an impossibility.
+
+For $h=2$ in the plane the core cannot be convex. Otherwise the two crossing diagonals must both be exact traces on restriction, whereas subtracting two ball scores normalized to $t=1$ strictly separates disjoint traces. For an interior point of a triangle the coefficient vector $v$ has one positive and three negative entries. Subtract the barycentric combination of the outer scores from the interior score and use the strict squared-norm defect. But $u_x$ has at least two positive entries. It gives the affine coordinates of the paraboloid lift of $x$ among the four core lifts. A unique positive entry would express the corresponding core lift as a nontrivial convex combination of other lifts, impossible by strict convexity. Thus $u_x$ cannot have the negative majority forced by $v$.
+
+\lead{Attainment}
+In even dimension $2h-2$ for $h\ge3$ use two antipodal unit vectors on a line and a regular simplex of $2h-2$ vertices on the unit sphere in the orthogonal complement, both centered at zero. For each balanced choice the simplex has both signs. Assign scores of the requested signs to both groups with equal averages by adjusting one positive or negative magnitude on the simplex. These are exactly the values of an affine function $g$ on the two groups, with $g(0)$ their common average. The score $1-\|p\|^2+\epsilon g(p)$ for small $\epsilon>0$ includes the origin and exactly the chosen core sites.
+
+In odd dimension put $n=2h$. In the hyperplane $\sum z_i=1$ in $\R^n$ use the coordinate vectors as core and
+$x=(1/n,\ldots,1/n)$, $y=(n,-1,\ldots,-1)$. The score $1+\sum a_i z_i-\|z\|^2$ has values $a_i$ on the core, $1+(\sum a_i-1)/n$ at $x$, and $2-n^2-n+n a_1-\sum_{i>1}a_i$ at $y$. For a balanced set use signs $\pm1$ to include just $x$ in addition. Change one excluded entry other than the first to $-(n+1)^2$ to include just $y$ instead. For any proper nonempty subset start with its signs and change one negative entry to $-2n$. Then $x,y$ have scores at most $-2/n$ and $3n-n^2$, respectively.
+\end{proof}
+\sources{The \frontierdir{odd-dimensional-exact-trace-extenders}{odd-dimensional obstruction}, \frontierdir{odd-dimensional-extender-sharpness}{odd construction}, \frontierdir{even-dimensional-exact-trace-extenders}{even case} and \frontierdir{planar-exact-trace-extender-exclusion}{plane}. The common sign argument gives both upper bounds directly. The more specific four-site restriction in the \derivation{07-equality}{equality analysis} also counts missing pairs.}
+
+\subsection{A ten-site table with one unavoidable loss}\label{sec:ten-label}
+Choose five core labels $v_0,\ldots,v_4$ and five others $a_0,\ldots,a_4$. Require the twenty exact traces
+\[
+                 E_{ij}=\{a_i\}\cup\{v_k:k\ne i,j\},\qquad i\ne j .
+\]
+
+\begin{theorem}\label{thm:ten-label}
+The maximum number of these traces realizable by bounded balls in $\R^3$ is $19$, even if arbitrary other traces are allowed.
+\end{theorem}
+\begin{proof}
+The upper argument works more generally for positive sets of scores $b+c\cdot x-\psi(x)$ with the same strictly convex function $\psi$ on $\R^3$. Suppose all twenty occur. We may take strict signs by decreasing the intercepts a little. Perturb the core so that every four sites are affinely independent and the five lifts $V(x)=(x,\psi(x),1)$ are independent. This is possible since $\psi$ is continuous and its graph over no open set is in a hyperplane.
+
+All five core sites are extreme. Indeed the four tetrahedra joining $a_i$ to the triangular faces of the tetrahedron on the other four core sites cover that tetrahedron, by extending rays from $a_i$. The corresponding four convex positive sets all exclude $v_i$. Define $\beta$ by
+\[
+                   \sum_i\beta_i V(v_i)=(0,0,0,1,0)=e .
+\]
+Then $\beta$ is a nonvanishing affine dependence in the original coordinates, with sign split two against three. Its dot product with any vector of the five core scores is $-1$. If the positive side were the triple, one specified trace would give precisely its signs, a contradiction. Relabel so $\beta_0,\beta_1>0$.
+
+Write $V(a_0)=\sum_i u_i V(v_i)$ and $r_i=u_i/\beta_i$. For a score put $b_i=\beta_i F(v_i)$, so $\sum b_i=-1$ and $F(a_0)=\sum r_i b_i$. For $E_{01}$ every $b_i<0$, forcing $\min r_i<0$. For each $k=2,3,4$ there is a trace containing $v_0,v_1,v_k$ and excluding $a_0$. Now just $b_k$ is negative. If $r_k$ were the minimum, then
+\[
+              F(a_0)=-r_k+\sum_{i\ne k}(r_i-r_k)b_i>0 .
+\]
+Thus a minimizer $j$ lies in $\{0,1\}$. In the identity
+\[
+             V(a_0)-r_j e=\sum_{i\ne j}\beta_i(r_i-r_j)V(v_i)
+\]
+at most one coefficient on the right is positive. The last coordinate forces exactly one. Solving for that lift writes its height as the mean height of a convex combination giving its position, plus a strictly positive increment. This contradicts convexity, since the height is $\psi$ of that position.
+
+For attainment use the following two rows of integer sites, in label order,
+\[
+\begin{array}{c|rrrrr}
+v&(-3,-4,1)&(-2,2,-1)&(0,1,6)&(3,-2,1)&(-1,-1,2)\\
+a&(0,16,-3)&(-40,-14,37)&(-8,4,-12)&(-11,4,2)&(12,-2,-8).
+\end{array}
+\]
+For row $i$ and column $j$ use the center below. The dash at $(4,3)$ is the only omitted test off the diagonal.
+\[
+\begin{array}{c|ccccc}
+&0&1&2&3&4\\ \hline
+0&-& (41,31,60)&(3,7,-5)&(4,14,14)&(10,10,3)\\
+1&(21,8,115)&-&(-38,-101,8)&(-17,-43,43)&(36,-96,98)\\
+2&(0,4,-7)&(-18,-43,-18)&-&(-7,-4,-7)&(-2,-7,-11)\\
+3&(-5,7,8)&(-12,-5,13)&(-10,-3,-1)&-&(-25,8,9)\\
+4&(11,7,2)&(43,-68,45)&(2,-6,-10)&-&-
+\end{array}
+\]
+Taking the midpoint of the maximum inside and minimum outside squared distances gives a positive squared radius in each case. The smallest difference between those two distances squared is five.
+\end{proof}
+\sources{The \frontierdir{radial-simplex-pole-obstruction}{radial simplex case} and the \frontierdir{ten-point-ball-obstruction}{arbitrary-site sign obstruction}. The integer data here are rounded after scaling the rational example by ten. The affine lift makes the same upper proof apply to every strictly convex height.}

@@ -1,0 +1,40 @@
+\section{How many local accesses reveal a global signal?}\label{sec:star-access}
+
+A star query returns all slots meeting a chosen vertex, with their indices and contents. An observer may interleave these queries with individual slot reads. Each costs one. There is no free information about the other degrees. We use a property of the preceding weights which does not require binary labels.
+
+\begin{theorem}[Adaptive access]\label{thm:stars}
+Fix an arity $k\ge3$ and $m/n\to c\in(0,\infty)$. Give vertices independent labels from a fixed finite alphabet with full support. Relative to uniform distinct $k$-sets, draw slots independently with replacement using a nonnegative symmetric weight $f$ normalized over the actual array. Suppose integrating out any single argument against the prior gives one for every setting of the others. Discard arrays of zero total weight. There exists $\delta(k,c)>0$ such that any adaptive strategy with at most $\delta n$ accesses has transcript variation $o(1)$ from the null, even given the labels of any $k-1$ fixed vertices. Under the null these are independent prior labels.
+
+For $k=3$ and $m=4n$ one can take $\delta=2^{-27}$. For the weights of Section~\ref{sec:fixed-count} at that density, positive testing advantage thus requires and admits $\Theta(n)$ queries with unrestricted computation.
+\end{theorem}
+\begin{proof}
+Take $\alpha>0$ small. In the null full sample, with high probability every set of $2\le j\le\alpha n$ slots has at least $k$ vertices occurring once, with one exception described below. Indeed a violation lies in at most $v=\lfloor(kj+k-1)/2\rfloor$ vertices. The union bound
+\[
+ \binom mj\binom nv(v/n)^{kj}\le
+ [C_{k,c}(j/n)^{k-1-v/j}]^j
+\]
+is summable with sum $o(1)$ since $(k/2-1)j>(k-1)/2$ for these $j$, except at $(k,j)=(3,2)$. Split the sum at a large multiple of $\ln n$ and use geometric decay beyond. At $k=3$, $m=4n$, the bound for $j\ge3$ is at most $(n/j)(512\sqrt{j/n})^j$. Here $\alpha=2^{-20}$ works, splitting at $4\ln n$. Repeated triples have probability $O(1/n)$ and there are $O(1)$ expected pairs sharing two vertices. With high probability there are at most $n^{1/4}$ such pairs, and no pair has the two specified marked vertices as its two distinct endpoints, by symmetry.
+
+Fix a policy and its independent seed. At any point the unrevealed slots under the null are independent uniform subsets avoiding the star pivots so far. Thus one more query has a conditional exponential moment for its number of newly exposed slots at most $\exp(\max(1,km(e-1)/(n-\delta n)))$. Taking $\delta$ sufficiently small gives at most $\alpha n$ exposed slots with high probability by iteration. In the stated numerical case use the bound $e^{48}$ per query.
+
+For a transcript with pivots $S$, complement $U$ and exposed slots $R$, every completion avoiding $S$ in the remaining slots gives precisely this transcript, by induction over the adaptive choices. Write $Z_A$ for the average of $f$ over distinct subsets of $A$. Its conditional likelihood at a given labeling is therefore
+\[
+                  w_R Z_U^{m-|R|}/Z_{[n]}^m,
+            \qquad w_R=\prod_{e\in R} f(e).
+\]
+This accounts for negative answers as well as positive ones. Under the full-input null properties above, $w_R$ integrates to one under independent labels. Expand $\prod(1+(f-1))$. Each nonempty subproduct has a vertex of multiplicity one. It also integrates to zero with any function of the marked labels inserted, since there is an unmarked singleton even in the exceptional pair. Thus $w_R$ gives a probability measure with unchanged marked marginal.
+
+Under this measure individual label marginals are unchanged. Two-site covariances of bounded label functions vanish except for endpoints of exceptional pairs, by the same expansion. For every fixed subset of vertices each centered label count has variance $O(n)$, uniformly in $R$ and in that subset. Hence with probability $1-o(1)$ all centered counts on $[n]$ and $U$ are $O(\sqrt n\ln n)$, even after conditioning on the marked labels, whose prior atoms are bounded below. These are estimates under the measure already chosen by the transcript.
+
+Expand $f-1$ in tensor products of centered functions on the alphabet. Each term uses all $k$ coordinates by the hypothesis. In a sum over distinct indices use inclusion-exclusion on equalities between indices. A singleton block contributes $O(\sqrt n\ln n)$ and every larger block $O(n)$. It follows that $Z_A=1+O(n^{-k/2}\ln^k n)$ for both sets $A$. This also proves negligible prior probability of a zero denominator. The ratio above is $1+o(1)$ on these labelings. Keeping only this nonnegative part gives a mixture likelihood $L\ge1-o(1)$ on transcripts of null probability $1-o(1)$. Therefore $\mathbb E_0(1-L)_+=o(1)$. At density four, $n$ stars followed by the test in Theorem~\ref{thm:fixed-count} suffice.
+\end{proof}
+
+\begin{corollary}[Local scores]\label{cor:local-scores}
+Let $b=k(k-1)c>1$ and fix $0<\epsilon<1$. If each $a_i\in[-1,1]$ is computed from its own unlabeled radius-$(1-\epsilon)\log_b n$ neighborhood in vertex steps, with names and shared independent randomness allowed, then for each bounded centered label function $t$,
+$\mathbb E(n^{-1}\sum_i a_i t(\sigma_i))^2=o(1)$.
+\end{corollary}
+\begin{proof}
+Explore from two fixed roots, including boundary stars, capped at $n^{1-\epsilon/2}$ queries. At each star the expected new population under the null is at most $k(k-1)m/(n-n^{1-\epsilon/2})=b+o(1)$. Summing the generations gives $O(n^{1-\epsilon+o(1)})$ expected discoveries. Reaching the cap has vanishing probability under both laws by Markov and Theorem~\ref{thm:stars}. Apply the same theorem with the two labels supplied. Each off-diagonal expectation differs by $o(1)$ uniformly from its null value zero. Diagonal terms cost $O(1/n)$.
+\end{proof}
+
+\sources{\frontierdir{b3-adaptive-stars}{Exact adaptive likelihood and exposure order} and \frontierdir{b3-linear-star-barrier}{unordered expansion and two-root argument}. Integrating one coordinate at a time extends the linear bound to all the kernels above.}

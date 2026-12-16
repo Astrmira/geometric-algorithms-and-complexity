@@ -1,0 +1,86 @@
+\section{Lower bounds for an entire tolerance table}\label{sec:price-lower}
+
+We now prove the lower bounds in Theorem~\ref{thm:common-price}. On the coarse side a random row must sometimes surprise any proposed prediction. On the fine side the same labels must support many independent directions across several masses. The restriction lemma converts the latter statement into a lower bound for approximation.
+
+\begin{lemma}[Masks on all restrictions]\label{lem:price-masks}
+Take at most $p_i^{-a}$ independent Bernoulli-$p_i$ masks at each of a dyadically sparse list of masses, on the same $N\le p_*^{-J}$ labels, $p_*=\max_i p_i\to0$, with $J$ fixed. In every mask let a local query family have at most $C\min(x,k)^D$ distinct traces of size at most $k$ on any $x\ge1$ of its labels. For $b>0$, with probability tending to one the union, extending each query by zero, obeys \eqref{eq:direct-pi} with a new constant. With a single mass this holds also for $b=0$ and the local hypothesis can be weakened to $Cx^a k^b$.
+\end{lemma}
+
+\begin{proof}
+On $m$ labels, count traces of size below $r=\floor a+1$ once globally. For each mask write $x$ for the number retained, $\mu=mp_i$. At $x\le A\mu$, $A>e^2$, the total for nonempty restrictions is bounded by a constant times
+\[
+            \sum_i p_i^{-a}\min(mp_i,k)^D=O(m^a k^b).
+\]
+Split at $k/m$ and use the exponents $b>0$ and $-a<0$. For a single mass simply use $p_i^{-a}(mp_i)^ak^b$.
+
+For the other masks put $W=x^a\mathbf1_{\{x\ge r,\ x>A\mu\}}$. We need $\sum W=O(m^a)$ simultaneously on all restrictions. Let $\lambda=c\ln(1/p_*)/m^{a-1}$, $0<\eta<1-a/r$. For small $c$ and $A\mu<x\le m$ one has $\lambda x^a\le\eta x\ln(x/(e\mu))$, by minimizing $y^{1-a}\ln(y/(ep_i))$ at an endpoint of $[Ap_i,1]$. The binomial bound gives, for $\xi=(1-\eta)r-a>0$,
+\[
+ \mathbb E e^{\lambda W}-1\le\lambda
+ \sum_{x\ge r,\ x>A\mu}x^a (e\mu/x)^{(1-\eta)x}
+ \lesssim\lambda\mu^a\min(\mu^\xi,\mu^{-1}).
+\]
+For small means factor out $\mu^{(1-\eta)r}$, and for larger means sum the exponentially decaying tail. The minimum factor sums to a constant over the masses. The log moment of the sum is $O(\lambda m^a)$ by independence. Markov's inequality at a sufficiently large multiple of $m^a$ gives failure probability at most $p_*^{(J+2)m}$. Sum over $N^m$ choices and over $m$. This argument bounds the masks before the local families are chosen.
+\end{proof}
+
+\subsection{Why a logarithm survives at coarse accuracy}
+
+Fix one coarse entry, omit its index, and take $N=\floor{cB}$ labels with $R=\floor{p^{-a}}$ independent mask rows, for sufficiently small $c$. Only $p\to0$ matters for unbounded $B$. Then $R\ge N$, $N\lesssim p^{-a}$ and $Np\to\infty$ uniformly, by splitting at $\delta^2=p^{(a-1)/2}$. Lemma~\ref{lem:price-masks} applies. Even knowledge of all bits of a small support leaves the count off the support uncertain.
+
+\ifproofdetails
+\input{chapters/03-coarse}
+\else
+For $\delta\le1/2$, two disjoint count intervals on the other labels give failure probability at least $c_1 e^{-C_1\delta^2Np}$ for each fixed sparse prediction rule. A feasible system of real weights has a vertex in a basis of its image, determined by the support and as many tight rows with their sides. Expose only those rows before testing against the others. This permits a union bound without a discretization of weights. For $1/2<\delta<1$ the support must hit every row of mass at least $p$. At $\delta=1$ one instead tests unweighted samples for overestimation. The \derivation{03-coarse}{binomial estimates} prove all three bounds uniformly.
+\fi
+
+If $b=0$ and $L<1$, put $v=L^{-1/(a+1)}$, $p'=p/v$, $\delta'=\delta v$. Then $(\delta')^2=(p')^{a-1}$ and $\delta\max(p,x)\le\delta'\max(p',x)$. The coarse lower bound gives $\Omega((p')^{-a})=\Omega(B)$ for all accuracies. A maximum needs just its largest entry. At bounded prices a full-set query suffices for the signed assertion when all $\delta_i<1$. At $\delta_i=1$ for every entry, zero weights meet all requirements.
+
+\subsection{How the fine charges add}
+
+Suppose $b>0$. On fine entries write $f_i=p_i\delta_i$ and $v_i=p_i/(M f_i^2)$. The normalization that makes the spectra comparable is determined by
+\begin{equation}\label{eq:price-norm}
+           p_i^{-a}v_i^D=B_i^{D+1}/M^D,\qquad
+                      \sum_{\rm fine}p_i^{-a}v_i^D=M .
+\end{equation}
+Since $p_i^{-a}\le B_i\le M$, dyadic spacing gives $\sum_{\rm fine}p_i^{-a}=O(M)$. Discard $v_i<\tau$ for a sufficiently small fixed $\tau$, retaining at least $M/2$ in \eqref{eq:price-norm}. If $\delta_i\ge p_i^K$, the remaining masses satisfy $p_i\le(\tau M)^{-1/(2K+1)}$. This is the only use of that accuracy condition. The same proof works if a fixed positive fraction of \eqref{eq:price-norm} is on $p_i\le M^{-\epsilon}$ for fixed $\epsilon>0$.
+
+For $u\ge2$ integral let $q=\floor{u^D}$. We use a $q$ by $q$ zero-one matrix $H$. The local queries are the full set and the complements of its rows. Duplicate any columns any number of times. On any $x\ge1$ resulting labels the number of distinct traces of size at most $k$ is $O(\min(x,k)^D)$. For a uniform column $W$ of $G=H-(H\mathbf1/q)\mathbf1^\top$ and $Q=\mathbb E WW^\top$ we also require
+\begin{equation}\label{eq:price-mom}
+    \mathbb E W=0,\quad \operatorname{tr}Q\asymp q/u,\quad
+    \operatorname{tr}(Q^2)=O(q/u^2),\quad
+                \mathbb E\|W\|^4=O((q/u)^2).
+\end{equation}
+The benefit of using complements is that a shallow trace has to omit almost the entire local restriction. A centered row is recovered by subtracting a complement from a multiple in $[0,1]$ of the full mask.
+
+\ifproofdetails
+\lead{The local matrix}
+Take independent Bernoulli-$s$ entries with $s=1/u$. Apply the single-mass estimate on large mask sizes from Lemma~\ref{lem:price-masks} with $a=D$, $J=D$. On $y$ distinct sources, the total number of traces is $O(y^D)$, and only $O(1)$ distinct complements can have size below $y/2$, since their omitted rows have size above $y/2$. On clones, a trace of size at most $k$ uses at most $k$ sources and is determined by its source trace. Use the total count if $y\le 2k$, the constant bound otherwise.
+
+Let $Z=H-s\mathbf1\mathbf1^\top$. With high probability all row means $\rho_i$ lie in $[s/2,2s]$, giving the trace by $\sum \rho_i(1-\rho_i)$ as $u\to\infty$. Also $GG^\top\preceq ZZ^\top$. Entries of $ZZ^\top$ have second moments at most $qs^2$ off the diagonal and $qs+q^2s^2$ on it. Hence $\mathbb E_H\operatorname{tr}(Q^2)=O(qs^2)$. For a fixed column of $G$ the entries are independent over rows and bounded in magnitude by one, with second moment $s(1-s)(1-1/q)$. The expected fourth power of its norm is at most $qs+q^2s^2$. Markov's inequality fixes both upper estimates along with the trace and count conditions. For the finitely many remaining $u$ use the identity matrix, enlarging constants.
+\else
+Independent Bernoulli-$1/u$ entries work for large $u$. The \derivation{03-masks}{moment calculation} uses row centering, the single-mass mask estimate at exponent $D$, and the fact that a trace with at most $k$ clones uses at most $k$ distinct sources.
+\fi
+
+\lead{Combining the masks}
+Take $u_i=\max(2,\ceil{v_i})$, $q_i=\floor{u_i^D}$, $R_i=\floor{c p_i^{-a}}$ and $N=\sum_i R_iq_i\asymp cM$ with $c>0$ fixed small. On $N$ common labels draw $R_i$ independent masks of mass $p_i$ for each $i$. In each mask independently give each member a uniform source column and pull back the complement queries. Lemma~\ref{lem:price-masks} applies for fixed $J$ because of the mass cutoff. With high probability every mask has size at most $2Np_i$ since $p_i\ge M^{-1/a}$.
+
+Form an $N$ by $N$ matrix $A$ from the centered rows, extended by zero and multiplied at scale $i$ by $\sqrt{u_i/p_i}$. Its independent columns $V$ have independent centered blocks with second-moment matrices $u_i Q_i$. For $Q_*=\mathbb E VV^\top$ we have
+\[
+ \operatorname{tr}Q_*\asymp N,\quad
+ \operatorname{tr}(Q_*^2)=O(N),\quad
+ \mathbb E\|V\|^4=O\Big(N^2+\sum_i R_i q_i^2/p_i\Big)=O(N^2).
+\]
+Here $R_i p_i\ge1$ uniformly for large $M$, and the comparison constants are independent of $c$. Chebyshev's inequality gives $\operatorname{tr}(A^\top A)\gtrsim N^2$ with high probability. Moreover
+\begin{equation}\label{eq:column-fourth}
+ \mathbb E\operatorname{tr}((A^\top A)^2)
+       =N\mathbb E\|V\|^4+N(N-1)\operatorname{tr}(Q_*^2)=O(N^3).
+\end{equation}
+Fix the other events and a constant-times-expectation bound here by Markov's inequality. Discard squared singular values below a small multiple of $N$ and apply Cauchy--Schwarz to the remaining sum. This leaves $\Omega(N)$ singular values $\Omega(\sqrt N)$.
+
+By Lemma~\ref{lem:random-restriction} and the support count in its application, some half restriction $Z$ satisfies $\|A(\mathbf1_Z-w)\|\gtrsim N$ for all $w$ supported on at most $\gamma N$ labels. Every query from scale $i$ has restricted mass at most $6p_i$. Successful weights, rescaled by $|Z|$, give combined errors at most
+\[
+        12 N f_i\sqrt{u_i/p_i}
+             =12N\sqrt{u_i/(Mv_i)}=O_\tau(\sqrt{cN}).
+\]
+Taking $c$ small contradicts the norm lower bound. This proves the joint lower bound in the second regime of Theorem~\ref{thm:common-price}.
+
+\sources{The \frontierdir{relative-crossover}{one-threshold argument} includes halfspace patches for integral $D$ with $\floor{D/2}\le a$. The \frontierdir{relative-real-exponents}{complement construction} gives real exponents and signed weights. The \frontierdir{relative-many-scales}{common ground set} supplies the sum across fine scales.}

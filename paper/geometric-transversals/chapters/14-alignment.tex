@@ -1,0 +1,8 @@
+Complete both sides to their containing progressions. The norm cannot decrease. Fix the maximizing nonzero frequency on the original block. For a digit pair of lengths $L,N$ every submatrix obtained by fixing the other digits differs from $(e(\theta uv))_{0\le u<L,\,0\le v<N}$ by row and column phases, where $e(t)=\exp(2\pi\mathrm i t)$ and $\theta=\alpha a_i d_j/p$. By Cauchy--Schwarz the full norm is at most the digit norm times the square root of the number of submatrices. Thus the digit norm is at least $\delta\sqrt{LN}$ for a common fixed $\delta>0$.
+
+For later use we give the quantitative implication. A row of the absolute row Gram matrix has sum at least $\delta^2LN$. By the geometric series bound $\min(N,1/(2\|u\theta\|_{\R/\mathbb Z}))$ there are $\gg_\delta L$ integers $u$ in an interval of length $L$ with $\|u\theta\|_{\R/\mathbb Z}\le C_\delta/N$. For sufficiently large $L,N$ two differ by a positive integer $h=O_\delta(1)$. Put $\rho=\|h\theta\|_{\R/\mathbb Z}\le2C_\delta/N$. If $\rho>0$, take a residue class modulo $h$ with $\gg_\delta L$ such integers. The unwrapped phase moves by $\pm\rho$ per step. It encounters $O(1+L\rho)$ neighborhoods of integers and at most $1+2C_\delta/(N\rho)$ admissible steps per neighborhood. Thus
+\[
+       L\ll_\delta 1+L/N+1/(N\rho),
+       \qquad \|h\theta\|_{\R/\mathbb Z}\ll_\delta (LN)^{-1}.
+\]
+The latter also holds for $\rho=0$. Multiply the frequency by the product of the bounded integers $h$ over all long digit pairs. This is still nonzero for sufficiently large primes and gives simultaneous alignment. Split into subboxes by fixing all short digits. This makes only boundedly many parts.

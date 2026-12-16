@@ -1,12 +1,16 @@
 # Geometric Transversals across Scales
 
-**Research** · 工作区修订于 2026-12-15
+**Research** · 工作区修订于 2026-12-17
 
 *Strong ε-Nets, Polytope Facets, and Navigable Graphs*
 
 Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 本目录保存工作区总稿。引用结果请先查[逐项证据](../../docs/results.md)和[量词范围](../../lean/analysis/checks/Transversals.md)。[Zenodo 第三版](https://doi.org/10.5281/zenodo.25242533)收录提交 `d43c0e7` 的两份 PDF。文件摘要和输入清单见[归档说明](../../publications/zenodo/v3/README.md)。工作区后续改动另按提交定位。
+
+本次编译的[主版](geometric-transversals.pdf)为 449 页，[详版](geometric-transversals-expanded.pdf)为 656 页。[双版页码表](../../docs/pages.tsv)从编译结果生成，覆盖 142 项断言。手册第 3、4、5、6、8、9 问的不同回答见[书首](resolutions.tex)。第 6 问的三维加强版和手册第 7 问仍开放，第 2 问暂缓。
+
+从[导论](introduction.tex)的替代行论证进入[保矩舍入](chapters/12-entropy.tex)，再看[固定样本量](chapters/12-fixed-size.tex)、[临界价与投影](chapters/12-critical-inverse.tex)和[图上的共享](chapters/16-inverse.tex)。[相对误差](chapters/03-relative.tex)、[支撑平直性](chapters/10-flatness.tex)及[模关联表](chapters/14-modular.tex)给出三种不同的逆向判据。各定理对秩、允许误差、保持不动的输入有不同要求。
 
 ## 编译
 
@@ -22,8 +26,14 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 | 证据 | 内容 | [主稿](geometric-transversals.pdf) | [展开版](geometric-transversals-expanded.pdf) |
 |---|---|---|---|
-| [R07P](../../docs/results.md#r07p) | 整张切换前缀表 | 7.2 | 7.12 |
-| [X135](../../docs/results.md#x135) | 135 点上两种最优值 | 7.3 | 7.13 |
+| [R03N](../../docs/results.md#r03n) | 手册第 9 问的两种数量假设 | 3.3 | 3.3 |
+| [R03I](../../docs/results.md#r03i) | 相对近似的谱判据 | 3.6 | 3.6 |
+| [R04M](../../docs/results.md#r04m) | 整轴三次词最大长度至 25 个字母 | 4.10 | 4.10 |
+| [R07T](../../docs/results.md#r07t) | 十点最多十九条 | 7.4 | 7.14 |
+| [R07P](../../docs/results.md#r07p) | 整张切换前缀表 | 7.5 | 7.15 |
+| [X135](../../docs/results.md#x135) | 135 点上两种最优值 | 7.8 | 7.18 |
+| [R10B](../../docs/results.md#r10b) | 手册第 8 问的球频率紧阶 | 10.14 | 10.21 |
+| [R10F](../../docs/results.md#r10f) | 从近似代价反推支撑平直性 | 10.20 | 10.27 |
 | [R11U](../../docs/results.md#r11u) | 直纹面 | 11.7 | 11.9 |
 | [R11P](../../docs/results.md#r11p) | 两条移动方程 | 11.11 | 11.13 |
 | [R11F](../../docs/results.md#r11f) | 有界片数覆盖 | 11.12 | 11.14 |
@@ -33,17 +43,28 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 | [R11J](../../docs/results.md#r11j) | 配对投影与第二奇异值 | 11.16 | 11.18 |
 | [R11V](../../docs/results.md#r11v) | 原始三维球的平方距离间隔 | 11.17 | 11.19 |
 | [R11G](../../docs/results.md#r11g) | 平均残差下的增长阶 | 11.18 | 11.20 |
+| [R11K](../../docs/results.md#r11k) | 半径表与双直径 | 11.28 | 11.33 |
+| [R12Z](../../docs/results.md#r12z) | 固定样本量与同时损失 | 12.4 | 12.4 |
+| [R12O](../../docs/results.md#r12o) | 临界曲线的逆向要求 | 12.7 | 12.7 |
+| [R13I](../../docs/results.md#r13i) | 分叉模型的最优首项 | 13.6 | 13.6 |
+| [R14M](../../docs/results.md#r14m) | 模关联预测与算术结构 | 14.11 | 14.11 |
+| [R15F](../../docs/results.md#r15f) | 同一数据库的严格比较频率 | 15.14 | 15.14 |
+| [R16I](../../docs/results.md#r16i) | 近极值导航间隙 | 16.3 | 16.3 |
+| [R17K](../../docs/results.md#r17k) | 三点帽与加权线段深度 | 17.2 | 17.2 |
 | [R19C](../../docs/results.md#r19c) | 平面无向预算判定的强 NP 完全性 | 19.5 | 19.5 |
 | [R19J](../../docs/results.md#r19j) | 欧氏平面联合交换 | 19.12 | 19.12 |
-| [R19D](../../docs/results.md#r19d) | 双曲圆盘的直接算法 | 19.14 | 19.14 |
-| [R19P](../../docs/results.md#r19p) | 有向预算的维数参数化 | 19.15 | 19.15 |
-| [R19S](../../docs/results.md#r19s) | 所有合法切分的显式代表下界 | 19.16 | 19.16 |
+| [R19D](../../docs/results.md#r19d) | 双曲圆盘的直接算法 | 19.21 | 19.21 |
+| [R19P](../../docs/results.md#r19p) | 有向预算的维数参数化 | 19.23 | 19.23 |
+| [R19V](../../docs/results.md#r19v) | 同一输入上的三种预算 | 19.25 | 19.25 |
+| [R19N](../../docs/results.md#r19n) | 解数与扩展复杂性 | 19.27 | 19.27 |
+| [R19S](../../docs/results.md#r19s) | 所有合法切分的显式代表下界 | 19.28 | 19.28 |
+| [RA4](../../docs/results.md#ra4) | 对数围长的零残差判定 | A.6 | A.6 |
 
 定理 19.5 使用允许距离平局的整数点集。任意长度的拼接利用非指定跨界边的半价分摊。归约输出的整数费用为 B₀ − α(G)，分数费用为 B₀ − n/2，其中 n 为源图顶点数。见[笔记 137](../../notes/137_planar_undirected_half_charges.md)。去平局和双曲推广保留在 [A2](../../notes/132_research_frontiers.md#a2)。
 
 ## 研究资料及核验
 
-历史笔记和前期算例见 [Zenodo 首版研究档案](https://doi.org/10.5281/zenodo.25147506)。该记录的首版不包含本部总稿。附录 D 按章提供笔记编号。附录 D 的历史笔记及复算清单对应快照 `63bdad7`。附录 D 末节区分早期来源 `36a22b9`、[原始证据包 26239bc](checks/followup-26239bc.zip) 和[第 11 章增量 df63b3b](checks/darboux-df63b3b.zip)。两份证据包均保留原始字节。主文采用复核后的陈述和证明。新增计算及分段重放方法见[推导与复算范围](../../docs/proof-sources.md)。
+历史笔记和前期算例见 [Zenodo 首版研究档案](https://doi.org/10.5281/zenodo.25147506)。该记录的首版不包含本部总稿。附录 D 按章提供笔记编号。附录 D 的历史笔记及复算清单对应快照 `63bdad7`。本次整合锁定 `bdcb7db`，五份原始证据包和 785 份研究说明逐一对应[复核清单](../../docs/absorption.tsv)。`python -B -X utf8 checks/verify_inventory.py` 核对归档、摘要和章节，本地含该 Git 对象时可加 `--compare`。主文采用复核后的陈述和证明。新增计算及分段重放方法见[推导与复算范围](../../docs/proof-sources.md)。
 
 第 11 章从[直纹面](chapters/11-scroll.tex)进入[移动方程的逐点分档](chapters/11-uniform.tex)。两方程的三个不同幂次分别控制完整对数与逆 Ackermann 档的分界（2）、线性网（3）和有界片数覆盖（4）。[数值秩](chapters/11-moments.tex)、[配对投影与平方距离间隔](chapters/11-paired.tex)、[平均残差](chapters/11-mean-powers.tex)区分逐点、均值与原始三维球的假设。自由三维对数位构造仍开放。
 
@@ -88,8 +109,8 @@ lake env lean ../../paper/geometric-transversals/checks/ProofRoutes.lean
 
 ### 其他结论的复核范围
 
-第 5 章在同一定理中给出轴比种数、跨度和中心线数的联合依赖。第 7 章分别给出 135 点指定表与全体球的最优值 61 和 87、七元三列坐标下恰有 45 条可实现查询，以及十六点的必要条件。第 17 章的欧氏上界 4.88 使用剩余列的 4.90 估计。整数最优为 3 时，线段深度证明进一步给出 2.76954。一般三维精确间隙仍未知。各结论的形式证明范围见[新增声明对照](../../lean/analysis/checks/Transversals.md#补充结论与复核范围)。
+第 5 章在同一定理中给出轴比种数、跨度和中心线数的联合依赖。第 7 章分别给出 135 点指定表与全体球的最优值 61 和 87、两套七元三列坐标下分别恰有 45 和 46 条可实现查询，以及十六点的必要条件。第 17 章的欧氏上界 4.88 使用剩余列的 4.90 估计。整数最优为 3 时，线段深度证明给出严格小于 2.737482979943 的上界。一般三维精确间隙仍未知。各结论的形式证明范围见[新增声明对照](../../lean/analysis/checks/Transversals.md#补充结论与复核范围)。
 
-第 19 章区分了二维无向导航的有限模块算例、允许平局的强 NP 完全性和近似算法。[欧氏平面算法](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/JointPlane.lean)证明固定比值 19899/12569 和 68/43 加任意正误差。[双曲平面算法](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/DiskFinal.lean)通过整数势、带权局部覆盖与强制边计数得到 5/3。两条构造均允许距离并列，详见[联合选边](chapters/19-exchanges.tex)。
+第 19 章区分了二维无向导航的有限模块算例、允许平局的强 NP 完全性和近似算法。当前欧氏算法在至少两个互异点时逐例严格小于 408/263。[较早的欧氏平面形式证明](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/JointPlane.lean)证明固定比值 19899/12569 和 68/43 加任意正误差。[双曲平面算法](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/DiskFinal.lean)通过整数势、带权局部覆盖与强制边计数得到 5/3。两条构造均允许距离并列，详见[联合选边](chapters/19-exchanges.tex)。
 
-第 10 章的三维点列在折算后的对数幂窗口上达到紧阶。第 11 章区分任意样本、低秩支撑和指定乘积表。第 12 章给出对偶矩形任意整数窗口的套数紧阶。椭圆与抛物柱面球的套数发散下界带精度假设。不限位数时，圆柱面构造给出固定比例上界。自由三维的全门槛问题仍见[开放问题表](../../docs/frontiers.md#c1)。
+第 10 章的三维点列在折算后的对数幂窗口上达到紧阶。第 11 章区分任意样本、低秩支撑和指定乘积表。第 12 章给出对偶矩形任意整数窗口的套数紧阶。椭圆、抛物柱面球与圆柱面球的套数发散下界带精度假设。不限位数时，圆柱面构造给出固定比例上界。自由三维的全门槛问题仍见[开放问题表](../../docs/frontiers.md#c1)。

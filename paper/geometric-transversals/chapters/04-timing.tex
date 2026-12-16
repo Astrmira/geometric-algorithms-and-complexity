@@ -1,0 +1,50 @@
+\subsection{The cost of prescribing every switch}\label{sec:time-universal}
+A word is \emph{universal in time} if every strictly increasing list of switch coordinates is possible, with coefficients chosen after seeing the list.
+\begin{theorem}\label{thm:timed}
+For $n\ge2$ active labels, the maximum number of runs in a time-universal word of degree at most $d$ is
+\[
+                 n\quad(d=1),\qquad 2n-1\quad(d=2),\qquad
+                 (d+1)(n-1)\quad(d\ge3).
+\]
+The maximum is unchanged if one requires only a nonempty open set of schedules. For $d\ge3$ the constructions have simple switches, no other maximum ties and full row rank at every schedule. The solution is unique up to common polynomial translation and positive scaling. Times of $B$ bits give normalized rational coefficients of $O_d(B+1)$ bits for odd $d\ge3$ and $O(d(n-1)(dB+\log(dn)))$ bits for even $d\ge4$.
+\end{theorem}
+\begin{proof}
+For $d\ge3$ subtract a common polynomial and normalize one nonzero coefficient. There are at most $(d+1)(n-1)-1$ independent switch times. Lines win on intervals and can follow successive slopes. For quadratics, splitting at the first letter separates the other labels into disjoint alphabets by the absence of $ABAB$. Induction gives $2n-1$, attained by $n-1$ disjoint quadratic excursions above zero.
+
+\lead{Odd degrees}
+Alternate $A=0$ with $C=F=\prod_{j=1}^d(x-t_j)$ at the $d$ central switches. In the first run insert $(d-1)/2$ disjoint excursions of each additional label separated by $A$. In the last run insert one of each separated by $C$. The two orders are independent. There are $d+(n-2)(d+1)$ switches. For one label put $L=\prod_{j<d}(x-l_j)$ at its ordered left endpoints, counting both ends of each window. At its right endpoints $u<v$ take the secant line $g$ of $F/L$, and use $Lg$ for that label.
+
+On $x\ge t_d$ write $F/L=(x-t_d)\prod_{j<d} h_j$ with $h_j=(x-t_j)/(x-l_j)$. These factors are positive and increasing, and
+\[
+     2h_j'+(x-t_d)h_j''=2(t_j-l_j)(t_d-l_j)/(x-l_j)^3>0 .
+\]
+The mixed terms are positive as well. The quotient is strictly convex with derivative tending to one. Thus $0<g'<1$ and $g(t_d)<0$. On the left the sign of $L$ supplies exactly the designated windows. In the central part $Lg<0$, and on the right the secant exceeds the quotient precisely in $(u,v)$. Interpolation at $d+1$ distinct nodes determines each added label once $F$ is fixed. This proves the rank and the bit estimate.
+
+\lead{Even degrees}
+Write $d=2k\ge4$. With baseline $A=0$ use labels $B_1,\ldots,B_{n-1}$. If $n=2$, take minus the product of all $d$ switch factors. Otherwise in block $i=1,\ldots,n-2$ use five switches $a_i,x_i,y_i,z_i,b_i$ in the order
+\[
+                    A,\ B_i,\ B_{i+1},\ B_i,\ B_{i+1},\ A .
+\]
+Use $k-2$ solo windows for each interior label between its two blocks and $k-1$ for each end label on its free side. Each solo window contributes two switches. The count is $5(n-2)+2(k(n-1)-2(n-2))$. The two positive intervals in a block will be $(a,r)$ and $(s,b)$ with $a<s<x<y<z<r<b$. All other positive intervals are disjoint from this block.
+
+\lead{Fitting an overlap}
+For the two labels all roots other than $r$ and $s$ respectively are $\alpha_j\le a$ and $\beta_j\ge b$, including $a,b$. Write $U(t)=\prod(t-\alpha_j)$, $V(t)=\prod(\beta_j-t)$, $f=U/V$. We require $(r-t)f(t)$ to agree with a line $c(t-s)$ at $x,y,z$. Both $f$ and $(b-t)f$ are strictly increasing and strictly convex in $(a,b)$ by their product forms. With $D_{xy},D_{yz}$ the divided slopes of $f$, collinearity gives
+\[
+                   \frac{r-z}{r-x}=\frac{D_{xy}}{D_{yz}} .
+\]
+This gives $z<r<b$, the second inequality by convexity of $(b-t)f$. The interpolating line $L$ is positive at the three nodes. If $L'\le0$, the function $(r-t)/L(t)$ is decreasing on $[x,z]$ by its endpoint values and constant derivative sign. Its second derivative is $-2(L'/L)$ times its first, so it is concave. This contradicts strict convexity of $1/f$ at the three nodes. Thus $c>0$, $s<x$. Applying the same pole bound to $1/f(-t)$ yields $s>a$.
+
+There are no hidden further crossings. For $J=t+2f'/f''$ the second derivative of $(r-t)f-L$ is $f''(r-J)$. Let $w_j$ range over reciprocal distances to all the roots of $U,V$, with signs $\sigma_j=-1,+1$ on the respective sides. Put $T=\sum w_j$, $Q=\sum\sigma_j w_j^2$, $H=\sum w_j^3$. Logarithmic differentiation gives
+\[
+       \frac{f'''}{f'}-\frac32\left(\frac{f''}{f'}\right)^2
+                   =\frac{4TH-3Q^2-T^4}{2T^2}<0 .
+\]
+In the negated numerator fourth powers and cubic-linear terms cancel. Square-square terms have coefficients $6(1+\sigma_i\sigma_j)$ and all terms involving at least three indices are positive. Hence $J'>0$. Rolle's theorem with multiplicities permits only three zeros, all simple. The signs at $s,r$ fix the order.
+
+\lead{Joining the blocks}
+The calculated $s,r$ depend continuously on the other roots. On the product of all boxes $[a_i,x_i]\times[z_i,b_i]$ this gives a continuous map into the interior, because the other blocks are separated even at the box boundary. A Brouwer fixed point gives all hidden roots together. Propagate the positive amplitude ratios $c$ along the path. Each polynomial is minus its amplitude times its endpoint product. It is positive precisely on its $k$ windows. This proves feasibility for every schedule.
+
+To recover the coefficients, factor out the roots at ties with the baseline. Orient each known factor positively in its pair blocks, possible because an interior label has an even number of solo roots between them. The residuals have degree at most one at the ends and two in the interior. The first affine residual determines successive quadratic residuals by three-node interpolation. The last block imposes one affine-fit condition. It is nontrivial. Starting with constant one, each ratio of known factors of the exiting and entering labels is a positive increasing strictly convex product on their block. The incoming residual is positive, nondecreasing and convex there, so the three output values have positive divided slopes and positive second difference. Their quadratic interpolant stays positive and increasing to the right. Finally the three values cannot be affine. Thus the kernel with $A=0$ has dimension one. Normalize the first leading coefficient to $-1$. Clear each evaluation row by the $d$th power of its time denominator and apply the determinant bound to the square system. This proves the bit estimate and gives polynomial bit recovery without computing a fixed point.
+\end{proof}
+For cubics the count is $4n-4$. Corollary~\ref{cor:lattice-envelope} allows the schedule to be chosen as part of the construction. Its superlinear count forces algebraic dependencies among the times.
+\sources{The \frontierdir{odd-universal-envelopes}{odd-degree interpolation} and \frontierdir{even-universal-envelopes}{even-degree overlap construction}.}

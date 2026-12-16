@@ -1,0 +1,107 @@
+\subsection{One integral sample for hitting and estimation}\label{sec:integer-moments}
+Selecting the support can change the denominator of a frequency.
+An extra rounding step gives an exact size while keeping a deterministic
+bound on the change of every prescribed statistic. The same random set
+then works for both questions.
+
+\begin{theorem}[Fixed size and simultaneous losses]\label{thm:integer-moments}
+In Theorem~\ref{thm:moment-rounding} suppose $1\in V$ and
+$\sum_i p_i=m$ is an integer. Put $D=\min(|X|,\floor{d/(1-\beta)})$ and
+\[
+ w_D(f)=\max_{J\subseteq X,\ |J|\le D}\ \min_{c\in\R}
+                          \sum_{i\in J}|f_i-c|.
+\]
+There is one random set $S$ of exactly $m$ labels, of marginals $p_i$.
+Its indicator $z$ belongs almost surely to
+\[
+ K=\{y\in[0,1]^X:\ |\langle f,y-p\rangle|\le w_D(f)
+                                      \text{ for every } f\in V\}.
+\]
+For every closed convex failure set $E$ in the cube put $b=\min(\beta,1/2)$. Then
+\begin{equation}\label{eq:integer-price}
+ \Pr(z\in E)\le e^{-b I(E)},\qquad
+ I(E)=\min_{y\in E\cap K}\sum_i D_{\rm B}(y_i\Vert p_i).
+\end{equation}
+For any finite list of failures with nonnegative penalties $c_j$ one
+set of size $m$ incurs total penalty at most $\sum_j c_j e^{-b I(E_j)}$.
+\end{theorem}
+\begin{proof}
+Draw the partial vector $x$. While two fractional coordinates remain,
+move along their difference to one of the two ends of the feasible
+interval, selecting probabilities to preserve the conditional mean.
+At least one coordinate becomes integral. The integer total rules out
+a lone fractional coordinate. Only the original fractional set $J$
+changes, with zero total change. Subtract any constant from $f$ there
+to obtain the deterministic bound. In particular $w_D(f)$ is at most
+$D(\max f-\min f)/2$, and $w_D(1)=0$.
+
+For arbitrary $a$ use the product $P$ in~\eqref{eq:mgf-moment} with
+exponent $b$. It is concave along every pair move. Indeed, the sign of
+its second derivative along $e_i-e_j$ is the sign of
+\[
+ b(b_{ai}-b_{aj})^2-b_{ai}^2-b_{aj}^2\le0 .
+\]
+At an integral vector the product equals the exponential. Thus
+\[
+ \mathbb E e^{b\langle a,z\rangle}\le\mathbb E P(x)
+ \le\left(\mathbb E P(x)^{\beta/b}\right)^{b/\beta}
+ \le\prod_i(1-p_i+p_i e^{a_i})^b.
+\]
+Use the convex minimax argument of Theorem~\ref{thm:moment-rounding}
+on $E\cap K$, since the final vector always belongs to $K$.
+Sum the expected penalties. For a single halfspace event with normal
+of one sign the same product is concave along pairs even at exponent
+$\beta$, since $b_{ai}b_{aj}\ge0$. This last observation applies to a
+one-sided bound without imposing the extra moment conditions in its
+dual optimization.
+\end{proof}
+
+The factor $1/2$ is sharp for the simultaneous exponential moment
+inequality with unrestricted signed coefficients. For $p=(1/2,1/2)$
+and $m=1$, the difference $z_1-z_2$ has variance one, while the
+difference of two independent bits has variance $1/2$. Comparing
+second derivatives at zero forces $b\le1/2$.
+
+\lead{A test that can be used in three models}
+Set $p_i=m/|X|$. A miss of a prescribed trace $F$ is the closed face
+$y(F)=0$. An error of at least $g_F>0$ in estimating its frequency
+gives the two halfspaces $\pm(y(F)-p(F))\ge mg_F$. The same events
+apply when the labels are candidate edges and $F$ lists those serving
+one ordered demand. In that case $p$ may be nonuniform. To preserve a
+budget, a sufficient condition for avoiding all listed failures is
+$\sum_j e^{-bI(E_j)}<1$. Conversely, if every exact-size sample fails,
+then for every choice of $V$ and every $u>0$ the events of price at
+most $u$ carry at least $1-Me^{-bu}$ of the exponential sum, where
+$M$ is the number of events. A useful stronger conclusion holds if
+every sample incurs penalty at least $L$. The events of price at most
+$u$ must then have total penalty at least
+$L-e^{-bu}\sum_j c_j$. The proof is the same expectation argument.
+
+For a partition into cells take the cell indicators in $V$. If their
+target counts are integers and one wants them exact, all pair moves can
+stay inside cells. Use exact equalities in $K$ for those statistics.
+For a frequency row and $f\in V$, membership in its failure halfspace
+then forces
+\[
+ I(E)\ \ge\
+ \frac{2(mg_F-w_D(f))_+^2}{\|\mathbf1_F-f\|_2^2}.
+\]
+Indeed subtract the statistic, apply Cauchy--Schwarz and use
+$D_{\rm B}(v\Vert p)\ge2(v-p)^2$. A positive numerator over zero
+means impossibility. When both numerator and denominator vanish the lower bound is zero. For a statistic preserved exactly use zero loss
+instead of $w_D(f)$. This is an additive test against a fixed space.
+For instance, split a database into cells with integral target counts.
+For each query $F$ write $a_C=|F\cap C|/|C|$ on the nonempty cells
+and $v_F=\sum_C |C|a_C(1-a_C)$. The orthogonal projection of
+$\mathbf1_F$ onto the cell indicators has value $a_C$ there.
+With $\beta=1/2$, the expected number of errors of size at least
+$g_F$ is at most
+\[
+              2\sum_{F:\,v_F>0}\exp(-m^2g_F^2/v_F).
+\]
+Rows with $v_F=0$ are exact. For a hit requirement use just the lower
+tail with $g_F=|F|/|X|$ for nonempty $F$, removing the factor two on
+those rows. This applies, for example, to all distance comparisons on
+one database in Section~\ref{sec:progress-db}. The spectral converses
+in Chapters~\ref{ch:shallow} and~\ref{ch:samples} explain when many
+directions remain even after choosing the space.

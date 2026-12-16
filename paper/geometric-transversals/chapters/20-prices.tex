@@ -1,0 +1,82 @@
+\subsection{Price thresholds and nonuniform intervals}\label{sec:split-prices}
+
+A price threshold has a short derivation whenever it holds at every Boolean point. Conversely, surviving a prescribed number of rounds forces enough mass to remain even after arbitrarily expensive equations are fixed.
+
+\begin{theorem}[Cost and split rounds]\label{thm:split-cost}
+Use nonnegative integer residual prices $w_e$. If the Boolean minimum is at least $K\ge1$, the inequality $w\cdot z\ge K$ holds after at most $K-1$ complete split rounds. It suffices to use Chv\'atal--Gomory rounding on residuals alone.
+
+Suppose additionally that every set of at most $s$ rows touches at least $1.9$ times as many variables. Let $0\le a_e\le1/2$, and write $a(C)=\sum_{e\in C}a_e$. For integer $R\ge0$ with $10R\le s$, suppose that every odd dependency $C$ satisfies
+\begin{equation}\label{eq:split-weight}
+ a(C)-\max_{U\subseteq C,\ |U|\le5R} a(U)\ \ge\ 1+2R .
+\end{equation}
+Then
+\[
+       \{\tfrac12\mathbf1\}\times\prod_e[a_e,1-a_e]
+                          \subseteq\operatorname{SC}^R(Q).
+\]
+All integer directions on the joint variables are allowed.
+\end{theorem}
+
+\begin{proof}
+\lead{Upper bound}
+An error support must meet all odd dependencies. Conversely, a set meeting them leaves a consistent system on the other rows, by binary elimination. Its solution has error support inside the proposed set. Hence the minimum is the weighted covering number for these cuts.
+
+This next argument works for any covering system. Clip prices at $K$ since a cheaper Boolean cover would use no clipped coordinate. Count $w_e$ copies of the same coordinate as slots, without introducing variables. For total clipped weight $W$ put $q=W-K+1$. For any $q$ slots, the variables absent from them have total price at most $K-1$, including all free variables. They miss a row. Every variable of this row occurs among the slots, so the slot sum is at least one. If every $q+j$ slots sum to at least $1+j$, sum the inequalities for deleting one slot from $q+j+1$ slots and divide by $q+j$. The new lower bound is
+\[
+                     (1+j)(q+j+1)/(q+j)>1+j .
+\]
+The left side has integer multiplicities. Round up, or use that same normal as a split whose lower branch is empty. After $K-1$ rounds this proves the threshold on all slots. Nonnegativity gives the unclipped conclusion. These slot inequalities can be separated by sorting the coordinates with their multiplicities. This does not supply the missing initial odd rows or determine the integer optimum.
+
+\lead{Closing a small set of variables}
+For a seed set $A$ of size at most $R$ maximize
+\[
+                  1.7|F|-|V(F)\setminus A|,\qquad |F|\le s ,
+\]
+where $V(F)$ consists of the incident vertices. A maximizer has at most $5|A|$ edges, by expansion and the empty choice. The objective is supermodular, and the union of two maximizers has size at most $10R\le s$. Thus there is a unique largest maximizer $F_A$. It increases with $A$. Indeed for $A\subseteq A'$ the sum of the objectives for $F_A,F_{A'}$ cannot decrease upon replacing them by their intersection and union, respectively. Maximality proves inclusion.
+
+Put $J=A\cup V(F_A)$. All rows supported in $J$ belong to $F_A$. Every nonempty family $G$ of at most $s/2$ further rows touches strictly more than $1.7|G|$ vertices outside $J$, by adding it to the largest maximizer. In particular each external row has at least two free vertices. Write $\operatorname{cl}A=J$. For $|A|<R$, if $j\in\operatorname{cl}(A\cup\{i\})$, then
+$\operatorname{cl}(A\cup\{j\})\subseteq\operatorname{cl}(A\cup\{i\})$. To see this, set $F=F_{A\cup\{i\}}$ and $G=F_{A\cup\{j\}}$. The gain from adding $G\setminus F$ to $F$ with seed $i$ is at least the gain from adding it to $G\cap F$ with seed $j$, since $j$ is already covered or a seed. The latter gain is nonnegative. The largest-maximizer rule gives $G\subseteq F$.
+
+For one added seed let $J'$ be the enlarged set and $\Delta=F_{A'}\setminus F_A$. For any nonempty $G\subseteq\Delta$ the rows restricted to $J'\setminus J$ have more than $(2\cdot1.7-3)|G|$ vertices incident exactly once, by counting incidences. For one row there are at least two such vertices and for two rows there are at least four incident vertices, hence at least two singletons. For three or more rows the displayed estimate exceeds one. Thus no nonempty row sum has weight zero or one. Arbitrary residuals on $\Delta$ can therefore be imposed after fixing $x$ on $J$, since the restricted rows are independent. Moreover, in the uniform law on each resulting solution space every new coordinate is unbiased, as no coordinate vector lies in the row span.
+
+\lead{Paying by mass}
+At depth $k\le R$ use at most $k$ seeds. Keep a Boolean assignment on $J$ and set every other variable to $1/2$. Internal residuals are forced. On an exceptional set $Z$ of external rows with $a(Z)\le2k$ allow the full interval $[0,1]$. On the remaining external rows keep $[a_e,1-a_e]$. We prove membership of every such point in $\operatorname{SC}^{R-k}(Q)$ by backward induction. Convexity reduces the step to vertices of each such box. At $k=R$ the local hulls hold, since at least two outside variables per external row allow either parity with unbiased marginals. Removing up to $5R$ internal rows and the mass on $Z$ from~\eqref{eq:split-weight} proves every odd cut.
+
+At a vertex take any split. An integral residual needs no change. On each other external coordinate write $y_e=z_e$ or $1-z_e$ so that $y_e=a_e$. Include the sign change in its split coefficient $\pi_e$. If the point already belongs to a closed branch use the next depth without changing anything. Otherwise consider separately the two signs of $\pi_e$.
+
+If on one sign $\sum |\pi_e|a_e\ge1$, stop adding coordinates of that sign as soon as this sum reaches one. Their unweighted mass $\sum a_e$ is less than $3/2$, since the coefficients are nonzero integers. Simultaneously replace these $y_e$ by zero or by $2a_e$, with equal probabilities. The two changes in split value are opposite, each of magnitude at least one. Both points qualify at the next depth by adding the selected coordinates to $Z$, even when $2a_e$ is fractional.
+
+Otherwise all nonintegral residuals used by the split have total mass less than two. Let $U$ be the external variables with odd split coefficient. If $|U|$ is even keep the seed set. Otherwise add one seed whose closure adds an odd number of members of $U$. Indeed, the one-seed closures give a preorder by the inclusion property above. Group equal closures and choose an inclusion-minimal class meeting $U$ oddly. All proper subordinate classes meet $U$ evenly, so a seed in the chosen class works.
+
+Sample every nonintegral residual used by the split and each newly internal nonintegral residual as bits with their prescribed means. Keep old integral values. Given these bits, extend to the newly exposed variables by the uniform affine law above. Every new vertex has mean $1/2$. All remaining half-valued variables together have even coefficient sum, so each outcome gives an integer split value. The only extra external exceptions have total mass less than two. The outcomes belong to the preceding closure by induction and average to the required point. This proves the claim for every split.
+\end{proof}
+
+\begin{corollary}[Thresholds down to constant cost]\label{cor:split-rate}
+Suppose $s=\Theta(m)$ and fix at most $s/2$ residuals $F$ at the low corner zero by taking $a_e=0$ there. For integer prices with $W'=\sum_{e\notin F}w_e=O(m)$ and Boolean minimum at least $K\to\infty$, the rank of $w\cdot z\ge K$ is $\Theta(K)$ for complete split closure and for Chv\'atal--Gomory closure, even if $K=o(m)$. Prices on $F$ may be arbitrarily large. The initial relaxation here is $Q$ without added equations.
+\end{corollary}
+\begin{proof}
+Every odd dependency has more than $s$ rows since otherwise it would touch at most $1.5$ times as many variables. Thus the equations in $F$ are consistent and $K\le W'$. Set $a_e=K/(2W')$ off $F$. Every dependency retains more than $s/2-5R$ such positions. Taking $R=\lfloor cK\rfloor$ for a sufficiently small constant $c>0$ gives~\eqref{eq:split-weight} for all large $K$. The low corner still costs $K/2$. The other direction follows from the slot argument. A complete split round imposes every available Chv\'atal--Gomory cut, so both comparisons apply to both ranks.
+\end{proof}
+
+This also gives an inverse estimate on the interval width. Suppose the unit-cost optimum is $\Omega(m)$ and $s=\Theta(m)$. For $0\le R\le c m$ with $c>0$ sufficiently small, the least $a$ for which the entire uniform box $[a,1-a]^m$ at $x=\mathbf1/2$ survives $R$ complete split rounds is
+\[
+                              \Theta((1+R)/m).
+\]
+Indeed the low corner must satisfy $ma\ge R+1$ by the threshold $K=R+1$. Taking $a=(1+2R)/(s+1-5R)$ suffices. In particular $a=2/s$ can last only a bounded number of rounds under these hypotheses.
+
+The following explicit estimate is useful for comparison with the formal proof.
+\begin{theorem}\label{thm:split}
+Suppose every set of at most $s$ rows touches at least $1.9$ times as many vertices. For $0<\epsilon_0\le1/4$ and $s\ge64/\epsilon_0$ put
+\[
+ T=\ceil{\sqrt{2s/\epsilon_0}},\quad
+ R=\floor{\tfrac14\sqrt{\epsilon_0s/2}},\qquad a_r=2/s+r/T.
+\]
+Then $\{\tfrac12\mathbf1\}\times[a_R,1-a_R]^m\subseteq\operatorname{SC}^R(Q)$ and $a_R<\epsilon_0/4$. This holds for unrestricted integer split coefficients on both sets of variables.
+\end{theorem}
+\begin{proof}
+Here $10R\le s$, $T\le s/4$ and $a_R\le\epsilon_0/32+\epsilon_0/8<\epsilon_0/4$. Thus $(s+1-5R)a_R\ge(s/2)(2/s+R/T)\ge1+2R$ and Theorem~\ref{thm:split-cost} applies.
+\end{proof}
+
+Without odd-dependency cuts set all residuals to zero throughout the construction, starting with the empty assignment. Use the one-seed step at each split and impose zero on all newly internal rows. Thus zero cost can survive $\lfloor s/10\rfloor$ complete rounds in the local system alone.
+
+\sources{Notes 23 and 134, and the \frontierdir{b5-small-target-weighted-rank}{slot and frozen-coordinate bounds}. Charging the total exceptional mass allows all the intervals to vary independently.}

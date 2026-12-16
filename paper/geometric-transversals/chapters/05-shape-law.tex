@@ -168,20 +168,7 @@ The dual upper bounds follow by using a relative threshold in each occupied bin,
 
 Retain one actual parameter in every $J_0$th occupied bin starting with the first, where $J_0=1+\ceil{(\ln8)/\delta}$. For infinitely many bins work with arbitrarily long finite sublists. In the resulting list of length $L=\ceil{M/J_0}$ the horizontal axes increase and the vertical axes decrease by factors at least eight. Take $d=\min\{L-1,\floor{\log_2 t},\floor{\log_2 R}\}$, dropping infinite bounds. The \hyperref[sec:prescribed-ratios]{dual construction for prescribed ratios} uses only these factors. For $d\ge1$ its $2^d$ possible center abscissas are preserved by vertical replication.
 
-For the primal construction reverse the list, giving decreasing $a_i$ and increasing $b_i$. Put $T=\min\{L,\floor{\log_2(R/2)}\}$ and take $r=\floor{(\log_2 T)/8}$ for $T\ge256$. Put $n'=4r\,2^{T-1}$ records in $2^{T-1}$ consecutive vertical groups of size $4r$. At stage $i=1,\ldots,T$ each aligned bucket of $2^{i-1}$ groups and each prefix of $i-1$ horizontal bits specify $4r$ records. Independently split each cell uniformly into children of size $2r$ by the next bit. Two neighboring buckets then supply the next stage with $4r$ records per cell.
-
-For any fixed selection of at most $n'/4$ records, at least $n'/(8r)$ cells at each stage have at least $2r$ unselected records. Conditional on the past each such left child misses the selection independently with probability at least $2^{-4r}$. The probability that some selection hits all left children is at most
-\[
-          2^{n'}\exp(-T n'/(8r\,2^{4r}))<1
-\]
-since $T\ge2^{8r}$ and $2^{4r}/(8r)>\ln2$. Fix a successful assignment. For horizontal bits $u_i$ and low-first group bits $v_j$ use
-\[
-       x=\sum_{i=1}^T 2a_i u_i,\qquad
-       y=\sum_{j=0}^{T-2}2b_{j+1}v_j+\eta,\qquad 0<\eta<b_1/100
-\]
-with distinct small offsets. At stage $i$ take the center retaining terms through $i$ horizontally and terms with $j\ge i-1$ vertically, omitting the offset. The normalized tails are at most $2/7$ and $2/7+1/100$. A differing retained digit costs at least $12/7-1/100$ in one direction by dominance of the largest difference. Thus the actual prescribed axes realize the children strictly.
-
-Take $q=\floor{R/2^{T+1}}\ge1$ separated copies. The global threshold $qn'/R\le r$ is strictly below the child size $2r$, and the cost exceeds $qn'/4\gtrsim Rr$. The bounded cases in both constructions use $\ceil R-1$ disjoint copies of a single allowed shape with centers on one vertical line and the centers as sites.
+For the primal lower bound reverse the list. The axes now decrease horizontally and increase vertically by factors at least eight. The balanced construction of \hyperref[sec:balanced-ratios]{the prescribed-ratio argument} applies directly to these actual semiaxes without a change of scale. The bounded cases in both constructions use $\ceil R-1$ disjoint copies of a single allowed shape with centers on one vertical line and the centers as sites.
 \end{proof}
 \sources{The \recent{c4-fixed-scale-curves}{prescribed-scale construction} and the \recent{c4-curvature-budget}{curvature and secant argument}.}
 \else

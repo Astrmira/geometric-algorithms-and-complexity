@@ -1,0 +1,93 @@
+\section{When a modular incidence table admits prediction}\label{sec:modular}
+The constraints in Section~\ref{sec:rank-spread} concern a fixed dimension. We now allow any bounded rank and ask what a test can predict. This changes the role of the arithmetic. Near the critical number of directions it gives a converse as well as an obstruction.
+
+Let $X,J$ have sizes $q,b$ in a field of order $p$. Test all pairs of sites $(x,y)$ and queries $(j,c)$ for the incidence $y=c+xj$, taking all $p$ values of each vertical label. Let $R$ be the fraction of true incidences accepted and $D$ the fraction of \emph{all} pairs accepted. Write $A_r$ for the largest $|R-D|$ obtained by thresholding a real score matrix of rank at most $r$ at zero, with either fixed tie convention. Thus accepting all pairs gives zero advantage and exact recovery gives $1-1/p$. Put
+\[
+           \sigma(X,J)=\max_{\chi\ne1}\|(\chi(xj))_{x\in X,j\in J}\|_{2\to2},
+\]
+over additive characters. The label shifts must all be present.
+
+\begin{lemma}\label{lem:modular-cut}
+For fixed $r\ge3$,
+\[
+ A_r\ll_r\left(\frac{\sigma(X,J)^2}{qb}\right)^{1/r}.
+\]
+More generally for any $n$ distinct sites in the affine plane and all lines of $b$ chosen directions, $A_r\ll_r\min(1,(p^2/(nb))^{1/r})$.
+\end{lemma}
+\begin{proof}
+\ifproofdetails
+\input{chapters/14-cutting}
+\else
+Center the incidence matrix at $1/p$. Fourier transformation in the two vertical labels gives the nontrivial character blocks above. For arbitrary sites the norm is at most $\sqrt p$ by orthogonality of parallel classes on the full plane. Approximate predicted columns at dyadic scales $t$ by representatives from affine cuttings in dimension $r-1$. Each representative has one parent at half the scale. Their differences have $O_r(t^{r-1})$ types with support at most $2n/t$. Sum the operator norm estimates and use both upper and lower brackets at the last scale. The \derivation{14-cutting}{cutting argument} gives the stated powers.
+\fi
+\end{proof}
+
+Assume now that $p$ is prime, $q,b\to\infty$ and $qb\asymp p$. A proper progression is a box $x_0+\sum_i a_i[0,L_i)$ with integer digits and no repeated values modulo $p$. Call two such progressions with steps $a_i,d_j$ and lengths $L_i,N_j$ \emph{aligned with bound $K$} if, for a single nonzero $\alpha\in\F_p$,
+\[
+                  |\alpha a_i d_j|_p\le Kp/(L_iN_j)\qquad\text{for every }i,j,
+\]
+where $|\cdot|_p$ denotes the absolute least residue. Let $P_K$ be the largest fraction of $X\times J$ covered by a union of at most $K$ pairwise disjoint rectangles $U\times V$ whose sides lie in such a pair of progressions, of dimensions at most $K$ and sizes at most $Kq,Kb$ respectively. The steps and $\alpha$ may differ between rectangles. Either side of a rectangle may omit arbitrary elements of the progression.
+
+\begin{theorem}[Prediction and arithmetic structure]\label{thm:modular-inverse}
+For every fixed $r$ and $\eta>0$ there is a fixed $K$ with $A_r\le P_K+\eta$ for all sufficiently large instances. Conversely for each fixed $K$ there is a fixed $r'$ with
+\[
+                         (1-1/p)P_K\le A_{r'} .
+\]
+The second bound uses a predictor with no false positives. Constants may depend on the bounds in $qb\asymp p$. In particular the following three properties are equivalent along any such sequence.
+\begin{enumerate}
+\item Some bounded rank gives advantage bounded below by a positive constant.
+\item $\sigma(X,J)$ is bounded below by a positive constant times $\sqrt{qb}$.
+\item A single aligned rectangle with bounded parameters covers a positive fraction of the product.
+\end{enumerate}
+\end{theorem}
+The quantifiers matter. The rank of the returning test may increase with the permitted loss. Even coverage arbitrarily close to one allows exceptions and does not certify exact realization in rank five.
+
+\begin{proof}
+Write $E(U)=\sum_t m_U(t)^2$, where $m_U(t)$ counts ordered differences $t$. For a character attaining $\sigma=\sigma(U,V)$ and its matrix $M$, orthogonality gives
+\begin{equation}\label{eq:modular-energy}
+ \sigma^4\le\operatorname{tr}((MM^*)^2)
+   =\sum_t m_U(t)\left|\sum_{v\in V}\chi(tv)\right|^2
+   \le \sqrt{E(U)pE(V)} .
+\end{equation}
+Fix a small $\tau>0$. While a remainder $U\subseteq X$ has $\sigma(U,J)>\tau\sqrt{qb}$ it has size at least $\tau^2 q$, and $E(U)\gg_\tau q^3$ by $E(J)\le b^3$. Remove a subset of size $\gg_\tau q$ in a proper progression of bounded dimension and size $O_\tau(q)$. This uses Balog--Szemer\'edi--Gowers and Green--Ruzsa \cite{ReiherSchoen,GreenRuzsa}. Indeed the first theorem gives a subset $S$ with small difference set. Minimize $\kappa=|Z-S|/|Z|$ over nonempty $Z\subseteq S$. Adding translates by $-S$ one at a time yields $|Z-S-S|\le\kappa|Z-S|$. If a translate of $Z$ adds the translated subset $Z'$, its enlargement by $-S$ adds at most $|Z-S|-|(Z\setminus Z')-S|\le\kappa|Z'|$ points. Thus $|S+S|\le\kappa^2|S|$. The subgroup in the second theorem is trivial since $q=o(p)$. Do the same independently on $J$, using $\sigma(X,V)$. The numbers of pieces and dimensions are bounded in terms of $\tau$.
+
+In the discrepancy of a fixed test, the rectangles consisting of the first remainder times $J$ and the retained first side times the second remainder cost $O_r(\tau^{2/r})$ in total. Indeed a rectangle of relative area $w$ and norm at most $\tau\sqrt{qb}$ contributes at most $O_r(w^{1-1/r}\tau^{2/r})$ by Lemma~\ref{lem:modular-cut}. Among products of retained pieces discard those of local advantage below $\tau$, at total cost at most $\tau$. Every other product has norm $\gg_{r,\tau}\sqrt{qb}$ since each side has positive relative size.
+
+\ifproofdetails
+\input{chapters/14-alignment}
+\else
+Complete such a product to its two progressions. Each two-digit submatrix, with other digits fixed, has the same norm up to row and column phases. Cauchy--Schwarz forces each digit pair to retain a constant fraction of its maximal norm. A large absolute Gram row sum and the geometric series bound give a bounded multiple of the phase within $O(1/(L_iN_j))$ of an integer for each pair of long digits. Take a common multiple, then split off bounded digits. See the \derivation{14-alignment}{simultaneous estimate}.
+\fi
+Hence the retained products split into boundedly many disjoint aligned rectangles. Take $\tau$ sufficiently small before fixing $K$. This proves the first bound. The same decomposition detects a single rectangle if the initial norm is $\ge\delta\sqrt{qb}$. Use $\tau<\delta/4$ and the triangle inequality after extending each block by zero for a maximizing character. The two remainder blocks cost at most $2\tau\sqrt{qb}$. Of the boundedly many remaining blocks one has norm $\gg_\delta\sqrt{qb}$, hence positive relative area. The alignment argument and a largest subrectangle give the third property.
+
+Conversely write $x=x_0+\sum_i a_i u_i$ and $j=j_0+\sum_l d_l v_l$ on a rectangle. Denote centered integer representatives by brackets. Form the integer
+\[
+ Z=[\alpha(y-j_0x)]-[\alpha(c+x_0(j-j_0))]
+                          -\sum_{i,l}[\alpha a_i d_l]u_i v_l .
+\]
+It is congruent to $\alpha(y-c-xj)$, and $|Z|\le(1+K^3)p$. Thus
+\[
+        \frac12-\prod_{|h|\le 1+K^3}(Z-hp)^2
+\]
+is positive at exactly the true incidences. Here $K$ is an integer. The expression for $Z$ has at most $2+K^2$ separated row-column products, so expansion gives bounded rank. Mask each score by the two side indicators, add one inside each mask, sum and subtract one globally. Disjointness leaves the intended scores inside the rectangles and rejects everything else. The recall is their total relative area and $D=R/p$. This proves the converse and finishes the equivalences.
+\end{proof}
+
+\subsection{The cost of vertical symmetry}\label{sec:modular-symmetry}
+A stronger restriction controls the span of all score columns and their translates in the site coordinate $y$. Call its dimension $r_{\rm tr}$. An invariant score, unchanged by $(y,c)\mapsto(y+u,c+u)$, has $r_{\rm tr}$ equal to its ordinary rank.
+
+\begin{theorem}\label{thm:modular-orbit}
+In the prime critical regime of Theorem~\ref{thm:modular-inverse}, if $r_{\rm tr}$ stays bounded and $D\to0$, then $R\to0$. In particular even a positive fixed recall requires a positive accepted fraction. By contrast, if $X=[0,q)$, $J=[0,b)$ and $qb\le p$, ordinary rank at most 15 suffices for exact recovery.
+\end{theorem}
+For the last claim take $t=y-c-xj$ using standard representatives. Since $-2p<t<p$, the score $1-2(t(t+p))^2$ works and expands in the 15 row monomials of total degree at most four. The first claim also applies to scores of bounded rank using a bounded common set of vertical frequencies, since the translates of a column are spanned by its Fourier projections.
+
+\ifproofdetails
+\input{chapters/14-transition}
+\input{chapters/14-orbits}
+\else
+Exact recovery in bounded rank forces both sides to admit almost-covers by progressions of the same bounded dimension. In particular if a fixed positive fraction of one side is in a proper progression of dimension $f$ and comparable size, the other side can be covered up to any fixed loss by boundedly many progressions of dimension at most $f$. For the translation bound, restrict to a product of progressions on which a positive density of triples $(x,j,c)$ accept the correct label and very few others. A fixed square array of such triples can have algebraically independent limiting phases. Their maxima would impose more independent equations than allowed by the ranks of the Fourier coefficients. The proofs use the \derivation{14-transition}{dimension estimate} and the \derivation{14-orbits}{limiting phase argument}.
+\fi
+\sources{The \frontierdir{c6-modular-menu-spectral-mixing}{cutting estimate}, \frontierdir{c6-modular-transition}{field extensions}, \frontierdir{c6-modular-inverse}{progression constraints} and \frontierdir{c6-vertical-orbit-rank-gap}{translation obstruction}. The two-remainder decomposition and the return construction give Theorem~\ref{thm:modular-inverse}.}
+
+\ifproofdetails
+\input{chapters/14-sieves}
+\fi

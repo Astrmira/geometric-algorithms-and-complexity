@@ -1,0 +1,96 @@
+\section{How much grouping can observations lose?}\label{sec:degree-history}
+
+A degree list discards which endpoints occur together. To vary the amount of lost information, partition the ordered slots into fixed bins of sizes $M_1,\ldots,M_B\ge1$, before seeing their contents. Reveal the entire vector of vertex degrees in each bin. Each appearance contributes, even in a repeated triple. Let $m/n\to c\in(0,\infty)$. In this section a label means the hidden binary class of a named vertex. Under the null take an independent label array of the same prior whenever a comparison involves labels.
+
+\begin{theorem}[Degree histories]\label{thm:degree-history}
+Without labels, there are constants $M_0,\eta>0$ depending on $c$ such that if at most $\eta n$ slots lie in bins smaller than $M_0$, the two history laws have total variation $o(1)$. Every estimator based on that history has vanishing mean squared centered overlap. In particular this holds for every fixed partition with $B=o(n)$. If all bins have size at most $2M_0$, one may additionally reveal the ordered triples of every bin containing a repeated vertex anywhere among its positions.
+
+With labels revealed the parameter is $H=\sum_i1/M_i$. Total variation tends to zero exactly when $H\to0$ and to one exactly when $H\to\infty$. When $\min M_i\to\infty$ and $H\to h<\infty$, it tends to
+\[
+       2\Phi(\sqrt{V}/2)-1,\qquad
+       V=\frac{2}{9}(q/p)^3 h ,
+\]
+where $\Phi$ is the standard normal distribution function. Thus comparable bins give a square-root transition with labels. Without labels even a sufficiently small positive fraction of $n$ bins can be uninformative, whereas a bin per slot allows detection at density four.
+\end{theorem}
+
+\begin{proof}
+\lead{The exact symmetric expansion}
+Work conditionally on a typical label vector $\sigma$ of empirical mean $\theta$, $|\theta-p|\le\Delta=C\sqrt{\ln n/n}$. First allow ordered positions sampled independently within each triple and tilt by its weight. Under the null their names are iid uniform. Write
+\[
+ u(i)=\frac{\sigma_i-\theta}{\sqrt{\theta(1-\theta)}},\quad
+ \nu=\frac{\theta-p}{p},\quad \gamma=\frac{\sqrt{\theta(1-\theta)}}p,\qquad
+ (b_1,b_2,b_3)=\frac{(\gamma\nu^2,\gamma^2\nu,\gamma^3)}{1+\nu^3}.
+\]
+The normalized one-slot likelihood is $1+b_1\sum u_i+b_2\sum_{i<j}u_i u_j+b_3u_1u_2u_3$, with indices here referring to positions. In a bin of size $M$ let
+\[
+     c_k=[z^k](1+3b_1z+3b_2z^2+b_3z^3)^M .
+\]
+The bin likelihood after observing degrees is
+\[
+      L_{\sigma,M}=\sum_{k=0}^{3M} c_k\,e_k/\binom{3M}k
+\]
+where $e_k$ is the elementary symmetric polynomial of the $3M$ observed values of $u$, counting repetitions. Indeed all permutations of those positions are equiprobable under the null. For two label vectors of empirical correlation $\rho$ the cross moment is
+\begin{equation}\label{eq:symmetric-coeff}
+   \mathbb E_0 L_{\sigma,M}L_{\tau,M}
+        =\sum_k c_{\sigma,k}c_{\tau,k}\rho^k/\binom{3M}k .
+\end{equation}
+A mismatched pair of position subsets has a mean-zero factor. In particular the squared norm of the $k$th term for one vector is $c_k^2/\binom{3M}k$.
+
+\lead{The first surviving term}
+Uniformly for $1\le M\le m$,
+\begin{equation}\label{eq:bin-cubic}
+ L_{\sigma,M}=1+Z_M+R_M,\quad
+ Z_M=\frac{M b_3 e_3}{\binom{3M}3},\qquad
+ \|R_M\|_2=O\bigl(\sqrt M\Delta^2+\Delta+1/M\bigr).
+\end{equation}
+To prove this, take $i,j,k$ terms of degrees $1,2,3$. In their norm the denominator squared is at least
+$\binom M{i+j+k}\binom M{j+k}\binom Mk$, by separating three blocks. Dividing the multinomial coefficient by the square root gives at most
+\[
+ \binom{j+k}{j}\left[\binom{i+j+k}{i}\binom{M-j-k}{i}/\binom Mk\right]^{1/2}.
+\]
+Use $\binom ab\le(1+t)^a t^{-b}$ on the first two binomials in the numerator. Fix $t>0$ so small that $(1+t)^{3/2}|b_3|$ stays below a constant less than one, possible since $b_3\to(q/p)^{3/2}<1$. After multiplication by $|3b_1|^i|3b_2|^j|b_3|^k$, the resulting geometric sums for $i+j>0$ cost $O(\sqrt M\Delta^2+\Delta)$. The remaining terms with $k\ge2$ have sum of norms at most $\sum_{k=2}^M |b_3|^k/\sqrt{\binom Mk}=O(1/M)$, separating the last two indices. This proves~\eqref{eq:bin-cubic}.
+
+\lead{Revealed labels}
+For $H=O(1)$, Cauchy--Schwarz gives $B\le\sqrt{mH}=O(\sqrt n)$. The sum of the bin variances of $L_{\sigma,M}$ under the null is $O(H+n\Delta^4+B\Delta^2)=O(H)+o(1)$. Independence bounds the second moment of the product by $\exp(O(H)+o(1))$. Hence the variation distance tends to zero for $H=o(1)$ and stays bounded away from one for bounded $H$, the latter by the second-moment inequality applied at likelihood $1/2$.
+
+If also $\min M_i\to\infty$, the sum of the squared remainder norms in~\eqref{eq:bin-cubic} tends to zero. Each remainder has mean zero. Moreover
+\[
+  \mathbb E_0 Z_M^2=b_3^2M^2/\binom{3M}3,\qquad
+  \mathbb E_0 Z_M^4=O(1/M^2).
+\]
+In the fourth moment at most six positions can be distinct, since each occurs at least twice. For $H\to h$, summing gives limiting variance $V$ and vanishing sum of fourth moments. The sum of the independent $Z_M$ tends in law to $N(0,V)$ by the Lyapunov criterion (or to zero for $V=0$). The sum of their squares tends in probability to $V$. The remainder terms do not change either limit by independence and Cauchy--Schwarz. The maximum absolute increment tends to zero, so expanding the log of the product gives $N(-V/2,V)$ under the null. The expectation of $(1-\exp(x))_+$ under this limiting law is the displayed variation distance. All estimates hold uniformly for typical labels.
+
+\lead{Distinct names}
+For these joint conclusions it suffices to remove within-triple repetitions at $B=O(\sqrt n)$. Here is a variance bound that also works for $B=o(n)$. Conditional on the labels, the bin degrees and the complete array of classes of positions, the names in each bin and class are independent uniform permutations of the indicated multisets. In one such cell of $t$ positions, write $g$ for the conditional probability of no collision in a triple. Given just the class pattern, the variance of $g$ is $O(1/n)$. Indeed start with $t$ independent uniform names from that class and average the no-collision indicator over position permutations. Resampling one name changes this average by at most $2D/(t-1)$ for $t\ge2$, where $D$ counts other names matching the old or new one. A permuted position has at most two partners. Since $\mathbb E D^2=O(t/n+t^2/n^2)$, the independent-coordinate variance inequality gives $O(1/n+t/n^2)=O(1/n)$ after summing over $t$ replacements. The case $t=1$ is constant.
+
+The conditional probability of no collisions anywhere is the product of these cell averages. Its conditional variance given the class pattern is $O(B/n)$ by independence and boundedness. Its conditional mean is a product of per-triple probabilities, each $1-O(1/n)$. Changing one triple's class pattern changes that mean by $O(1/n)$, so its variance given just the labels is $O(m/n^2)$. Its expectation is bounded below by an absolute positive constant for fixed $c$. Conditioning on no collisions therefore changes the history by $o(1)$ in total variation given typical labels, by the likelihood formula for conditioning and Cauchy--Schwarz. Do this separately under each law, retaining the original prior. The result is exactly the distinct-within-draw experiment.
+
+\lead{The converse with labels}
+Use the actual distinct experiment. Let $\mu,v,\kappa_3$ denote the one-slot null mean, variance and third centered moment of the high count. Its planted changes obey
+\[
+ \Delta\mu=O(\Delta^2+1/n),\quad
+ \Delta v=O(\Delta+1/n),\quad
+ \Delta\kappa_3=6q^3+o(1).
+\]
+Indeed at $\theta=p$ the tilt with replacement leaves the first two moments unchanged. In the cube of the centered sum only the six products of all positions contribute to the change, each $q^3$. The first-order change of the mean difference also vanishes by $b_1=O(\Delta^2)$. Conditioning one slot on distinctness changes bounded moments by $O(1/n)$.
+
+For the total $S$ in a bin, form
+\[
+ X_M=(S-M\mu)^3-3Mv(S-M\mu)-M\kappa_3 .
+\]
+Its null mean is zero. Its planted mean is
+$M\Delta\kappa_3+3M^2\Delta\mu\,\Delta v+M^3(\Delta\mu)^3=(6q^3+o(1))M$ uniformly in $M\le m$. Under either law the variance is $O(M^3)$ by expanding the sixth centered moment of a sum of bounded independent variables. The statistic $\sum_i X_{M_i}/M_i^2$ therefore has mean separation $(6q^3+o(1))H$ and variance $O(H)$. This gives consistency for $H\to\infty$. Along any subsequence with $H$ bounded above and away from zero, Cauchy--Schwarz applied to the difference of the two laws gives a positive lower bound on variation, since the second moments are bounded. These conditional comparisons average over the common revealed prior.
+
+\lead{Hidden labels}
+For ordinary degree histories refine every large bin into bins of sizes in $[M_0,2M_0]$. Retain the smaller bins. For enriched observations start directly with the stated bounded sizes. In~\eqref{eq:symmetric-coeff} the terms of degrees one and two have magnitudes $O_{M_0}(\Delta^4|\rho|+\Delta^2|\rho|^2)$ per bin. By~\eqref{eq:bin-cubic} and Cauchy--Schwarz the remaining nonconstant terms cost at most $(C/M+o(1))|\rho|^3$, with $C$ independent of the fixed $M_0$. Thus their total coefficient is at most $(Cc/M_0^2+C\eta+o(1))n$.
+
+In the auxiliary experiment also reveal all triples of a bin if there is a repeated name. That event is measurable from degrees. Its probability is $O_{M_0}(1/n)$, and the probability of more than one equal pair of positions is $O_{M_0}(n^{-2})$. Conditional on a unique equal pair and its location, the other distinct names together with the repeated one are sampled without replacement. Their label pairs differ in variation by $O_{M_0}(1/n+|\rho|)$ from independent samples of the product of the empirical margins. Replacing the tilt by the one centered at the empirical margin costs $O_{M_0}(\Delta)$ in a bounded likelihood product. With independent arrays and these centered tilts the product has expectation one, for any permutations used to symmetrize either array. In each nonempty product of triple terms at least one coordinate occurs just once, because only a single pair repeats. Thus exchanging the degree-only cross moment on this event for the fully revealed one changes a bin moment by $O_{M_0}((|\rho|+\Delta+1/n)/n)$.
+
+For independent labels of given typical sizes the hypergeometric tail satisfies $\Pr(|\rho|\ge x)\le2\exp(-c_0nx^2)$ for an absolute $c_0>0$. Choose $M_0$ large and $\eta$ small so the cubic coefficient above is at most $c_0 n/4$. Bounding each bin factor by one plus absolute errors and multiplying, the cross moment is at most $1+o(1)$ on $|\rho|\le n^{-2/5}$. Outside, it is at most $\exp(c_0n|\rho|^2/2)$ for all large $n$. Indeed the remaining exponent is
+\[
+ O_{M_0}\bigl(n\Delta^4|\rho|+n\Delta^2|\rho|^2+|\rho|+\Delta+1/n\bigr).
+\]
+There are at most $n+1$ overlaps at each pair of sizes. The second-moment argument in Section~\ref{sec:fixed-count} proves vanishing variation and overlap. The event of no repetition \emph{inside} any triple is now measurable and has probability tending to $e^{-3c}$ under both laws, uniformly at typical labels. To see this, each of the three pair collisions has probability $(1+O(\Delta))/n$ since the remaining position has centered mean $O(\Delta)$, and the three-way collision costs $O(n^{-2})$. Conditioning therefore preserves both conclusions, and changes the prior by $o(1)$ in variation. Forget the extra information when only degrees are requested.
+\end{proof}
+
+\sources{\frontierdir{b3-degree-history-barrier}{History likelihoods}, \frontierdir{b3-degree-history-square-root}{the square-root sufficient regime}, \frontierdir{b3-blind-degree-linear-scale}{symmetric expansion} and \frontierdir{b3-blind-degree-positive-fraction}{collision enrichment}. The converse and the limit with revealed labels follow from the third-order calculation.}

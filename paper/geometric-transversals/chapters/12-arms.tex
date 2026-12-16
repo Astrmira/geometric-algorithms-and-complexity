@@ -1,0 +1,19 @@
+
+\lead{No global precision bound on separated pieces}
+Write sites as $(x,\cos\varphi,\sin\varphi)$. Split them into groups $P_i$ with positive axial intervals $[a_i,b_i]$, $b_{i+1}\le\sigma a_i$, and angular centers in the same index order in one circular traversal. Assume center separation at least $\delta\in(0,1]$, angular radii at most $\epsilon/4$ and $\sigma\le\epsilon/100$, with $\epsilon=(\delta/100)^2$. Then every ball has at most five exceptional groups. The other hits are complete groups in at most eleven runs. In particular
+\[
+ \tau_r(P)\le O(N/r)+\sum_i\tau_{\ceil{r/10}}(P_i),\qquad
+ \sum_{r=1}^N\tau_r(P)\le O(N\ln(2N))+10\sum_i\sum_{s\ge1}\tau_s(P_i).
+\]
+Here $\tau_s(P_i)=0$ above the group size.
+\ifproofdetails
+
+Write the power as $f(x)+g(\varphi)$ with $f=x^2-2ux$ and $g=K-U\cos(\varphi-\theta)$, $U\ge0$, $W=|K|+U$. If $W>0$, at most two angular centers have $|g|\le\epsilon W$. For $|K|\ge2U$ there are none. Otherwise the cosine values lie in an interval of length at most $6\epsilon$, whose preimage is covered by two arcs shorter than $\delta$ since $\cos a-\cos b\ge2((b-a)/\pi)^2$ for $0\le a<b\le\pi$. Off these groups $g$ has constant sign within each group and magnitude at least $\epsilon W/2$.
+
+At most one interval meets the open range $|u|/2<x<4|u|$. Below it $|f|$ lies between $3|u|x/2$ and $5|u|x/2$, and above it between $x^2/2$ and $3x^2/2$. Its sign is fixed in each regime and its magnitude increases with $x$. Consecutive groups have later maximum at most $(5/3)\sigma$ or $3\sigma^2$ times the earlier minimum. Thus in each regime at most one group meets the magnitude interval $[\epsilon W/2,W]$. Everywhere else one term determines all signs. If $W=0$ use $f$ alone. Each axial regime gives at most one run determined by $f$ and two by $g$, with at most five additional splits from the exceptions.
+\else
+Indeed there are at most two angular centers near the two zeros of a shifted cosine, one axial interval where the linear and quadratic terms compete, and one interval in each of the two remaining regimes where the axial term can match the angular magnitude. The \derivation{12-arms}{separation estimates} are uniform over all radii.
+\fi
+
+If complete runs carry at least $r/2$ hits, one contributes $r/22$ and an interval net in group order suffices. Otherwise an exceptional group contributes $r/10$. Sum over thresholds for the second inequality. In particular if each group lies on one transverse circle or one generator the cost is $O(N/r)$, so $\Omega(\ln N)$ samples are needed on the same polynomial band. If only the internal chart log spans are bounded by a fixed power of each group size, the preceding integrated bound survives by summation. Neither argument restricts the global span.
+\sources{The \frontierdir{c3-circular-bit-menu-lower}{circle charts} and \frontierdir{c3-separated-arm-capacity}{separated groups}.}

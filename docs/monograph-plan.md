@@ -1,14 +1,16 @@
 # 《Geometric Transversals across Scales》专著建设与研究计划
 
-2026 年 12 月 16 日 · 以主线提交 5b7578a 为起点 · 持续修订同一部专著
+2026 年 12 月 17 日 · 本轮复核锁定合作者提交 `bdcb7db` · 持续修订同一部专著
 
 **同一批点、权重或边，究竟能同时满足多少几何要求？当代价接近最坏值时，实例里一定留下了什么结构？** 前一个问题组织全书，后一个问题指导未来的数学研究。希望最终能从一份几何描述预言选择代价，也能从观测到的代价倒推出几何限制，并说清这种推断在换维数、换尺度、容许误差后还能保留多少。
 
 先从一个反差读起。取一族都包含原点的三维单位球。允许在空间里任选位置，一个原点足以刺穿全族。限定只能选样本点，即使只管含有至少 $1/R$ 样本的球，最坏时仍需渐近 $R\ln R$ 个点。球没有变，读者只改了“在哪里选”。下一次只改一个条件，要求同一份样本在所有门槛都这么难。四维的答案已经写进第 10 章，三维的答案将决定我们怎样理解整部书。
 
-**以第 9 问为起点，把第 6 问的三维加强版作为贯穿各轮的检验。** 手册四问提供四种不同的任务，书中自列问题提供能分辨各种解释的实例。任何统一理论都要经受这两套问题的检验。
+**用第 6 问的三维加强版检验统一理论。** 书中已用互相独立的证据回答手册第 3、4、5、6、8、9 问。第 2 问暂缓，第 7 问的一般紧阶仍开放，第 1 问沿用外部对照。手册题号与项目自列的十七组问题各自计数。
 
-**本轮进展。** [合作者增量复核](../notes/138_ball_aperture_and_nested_obstructions.md)固定到 5967cb1。后续[针对第 7 问的上游检查](../notes/196_joint_switch_rank_for_affine_slices.md#upstream)固定到 8927910，得到[两切片的恢复条件](../notes/197_rigid_strips_and_two_slice_recovery.md#inverse)和[可见换面满秩的等价限制](../notes/212_full_visible_rank_preserves_the_cutting_problem.md#result)。[第 9 问](../notes/139_handbook47_relative_approximations.md)按手册定义得到反例，直接计数版得到上界。[仿射删行](../notes/140_affine_deletion_inverse.md)、[多门槛](../notes/141_relative_profiles_and_spectral_inverse.md)和[允许取限制的谱判据](../notes/142_spectral_characterization_under_restriction.md)给出第一组逆定理。[第 8 问](#q8)的书面下界保留整个对数，另得到[从近似代价反推平直性](../notes/150_flatness_inverse_for_halfspace_approximation.md#dichotomy)的二分。[第 7 问](#q7)在三维给出[三次抽样上界](../notes/166_three_stage_cutting_with_ordered_vertical_gaps.md#result)，再对[每个指定尺度](../notes/202_sublinear_power_of_inverse_ackermann_at_every_scale.md#result)降低反 Ackermann 因子。[多轮重排](../notes/207_polylogarithmic_in_inverse_ackermann_cuttings.md#result)进一步将它压到该函数的对数的固定次幂。[保留单只四面体](../notes/210_three_logarithmic_factors_in_the_sparse_cutting.md#proof)消除了删样的附加因子。[分组条件](../notes/167_colored_slice_criterion_and_local_sums.md#colors)下达到目标。[同一份输入的逐尺度估计](../notes/185_sharp_average_cuttings_and_intermediate_degrees.md#main)把可能超额的二进尺度数压到迭代对数。三维[精确分割](../notes/193_filling_rectangular_patches_and_exact_cuttings.md#result)在交点数至多二次时把反 Ackermann 因子压到平方根，[一般精确端](../notes/194_vertices_next_to_boundary_chambers.md#exact)得到严格小于一次的幂。[分轮抽样](../notes/170_window_zones_and_successive_sampling.md#result)和[平面线段的高维提升](../notes/171_two_round_cuttings_and_grid_obstructions.md#lift)则给出整平面模型的轮次紧阶与限制。[标记二维面](../notes/175_real_two_faces_and_one_logarithm.md#result)与[端点失效](../notes/181_marked_zone_averages_by_endpoint_lifetimes.md#main)把各固定维数的首项缩到[单对数](../notes/182_single_logarithm_cuttings_in_all_dimensions.md#result)。[相交超图](../notes/178_sharp_zarankiewicz_for_simplex_intersections.md#result)的紧阶只依赖[部分切割](../notes/177_partial_cuttings_from_chamber_derivatives.md#result)。[多轮的覆盖率](../notes/186_covering_almost_all_true_vertices_by_stopping_chambers.md#result)进一步导出[几乎逐边的逆定理](../notes/187_balanced_products_covering_almost_all_intersections.md#result)。[跨问题表](../notes/164_cross_problem_map.md)把十七组自列问题与这些推导相连。[严格导航的排名间隔](../notes/165_rank_gaps_on_navigable_graphs.md#theorem)给出保住第一步所需的样本紧阶。对[抽象图册](../notes/217_sharp_atlas_bound_in_terms_of_ordinary_crossings.md#result)已确定两参数紧阶。用[半空间强网](../notes/224_affine_separators_from_halfspace_nets_and_obstructed_chords.md#dual)和[闭多边形删样](../notes/226_thinning_closed_polygons_below_a_fixed_roof.md#survive)得到一类[真实三角形在所有尺度的紧阶](../notes/228_sharp_first_term_for_two_projected_layers.md#result)。对[完整可见换面表](../notes/231_one_visible_switch_controls_the_full_quadratic_gap.md#result)，只动一个位置就能用尽[已知相交对数时的全部估计误差](../notes/232_sharp_cost_estimation_from_intersections_and_switches.md#minimax)。用[有限顶点盒](../notes/234_finite_boxes_for_real_simplex_cuttings.md#result)和[相对近似](../notes/234_finite_boxes_for_real_simplex_cuttings.md#relative)把第 7 问的分数覆盖接回第 9 问，结合 9354944 的[单门槛估计](../notes/235_relative_crossover_for_multiple_simplex_covers.md#result)控制指定覆盖重数。第 7 问已[缩到固定对数预算](../notes/237_sparse_log_budget_reduction_for_actual_cuttings.md#result)，[局部凸目标](../notes/246_sharp_local_costs_for_convex_targets.md#main)及[曲线上的首次分歧](../notes/249_margin_certificates_for_adaptive_navigation.md#first)有匹配例。[余题按可传递的结论重排](../notes/164_cross_problem_map.md#remaining)。第 7 问一般情形仍开放，第 2 问暂缓。研究记录与已发布书稿分开维护。
+**本轮交付。** [逐条清单](absorption.tsv)将五份归档中 785 份说明映射到原章节。原始版本、加强版、适用前提、反例和阶段证书分别保留。[C1–C7](geometry-frontiers.md)分列可以引用的结论和还要证明的部分。第 3 章已纳入[手册第 9 问](results.md#r03n)，第 10 章已纳入[第 8 问](results.md#r10b)。第 12、14、16 章新增共同舍入、算术判据和近极值逆向。两版保持 19 章、四个附录，原地替换较弱结论。读者可从[书首](../paper/geometric-transversals/resolutions.tex)进入[双版页码表](pages.tsv)。
+
+**研究经过。** [合作者增量复核](../notes/138_ball_aperture_and_nested_obstructions.md)最初固定到 5967cb1。后续[针对第 7 问的上游检查](../notes/196_joint_switch_rank_for_affine_slices.md#upstream)固定到 8927910，得到[两切片的恢复条件](../notes/197_rigid_strips_and_two_slice_recovery.md#inverse)和[可见换面满秩的等价限制](../notes/212_full_visible_rank_preserves_the_cutting_problem.md#result)。[第 9 问](../notes/139_handbook47_relative_approximations.md)按手册定义得到反例，直接计数版得到上界。[仿射删行](../notes/140_affine_deletion_inverse.md)、[多门槛](../notes/141_relative_profiles_and_spectral_inverse.md)和[允许取限制的谱判据](../notes/142_spectral_characterization_under_restriction.md)给出第一组逆定理。[第 8 问](#q8)的书面下界保留整个对数，另得到[从近似代价反推平直性](../notes/150_flatness_inverse_for_halfspace_approximation.md#dichotomy)的二分。[第 7 问](#q7)在三维给出[三次抽样上界](../notes/166_three_stage_cutting_with_ordered_vertical_gaps.md#result)，再对[每个指定尺度](../notes/202_sublinear_power_of_inverse_ackermann_at_every_scale.md#result)降低反 Ackermann 因子。[多轮重排](../notes/207_polylogarithmic_in_inverse_ackermann_cuttings.md#result)进一步将它压到该函数的对数的固定次幂。[保留单只四面体](../notes/210_three_logarithmic_factors_in_the_sparse_cutting.md#proof)消除了删样的附加因子。[分组条件](../notes/167_colored_slice_criterion_and_local_sums.md#colors)下达到目标。[同一份输入的逐尺度估计](../notes/185_sharp_average_cuttings_and_intermediate_degrees.md#main)把可能超额的二进尺度数压到迭代对数。三维[精确分割](../notes/193_filling_rectangular_patches_and_exact_cuttings.md#result)在交点数至多二次时把反 Ackermann 因子压到平方根，[一般精确端](../notes/194_vertices_next_to_boundary_chambers.md#exact)得到严格小于一次的幂。[分轮抽样](../notes/170_window_zones_and_successive_sampling.md#result)和[平面线段的高维提升](../notes/171_two_round_cuttings_and_grid_obstructions.md#lift)则给出整平面模型的轮次紧阶与限制。[标记二维面](../notes/175_real_two_faces_and_one_logarithm.md#result)与[端点失效](../notes/181_marked_zone_averages_by_endpoint_lifetimes.md#main)把各固定维数的首项缩到[单对数](../notes/182_single_logarithm_cuttings_in_all_dimensions.md#result)。[相交超图](../notes/178_sharp_zarankiewicz_for_simplex_intersections.md#result)的紧阶只依赖[部分切割](../notes/177_partial_cuttings_from_chamber_derivatives.md#result)。[多轮的覆盖率](../notes/186_covering_almost_all_true_vertices_by_stopping_chambers.md#result)进一步导出[几乎逐边的逆定理](../notes/187_balanced_products_covering_almost_all_intersections.md#result)。[跨问题表](../notes/164_cross_problem_map.md)把十七组自列问题与这些推导相连。[严格导航的排名间隔](../notes/165_rank_gaps_on_navigable_graphs.md#theorem)给出保住第一步所需的样本紧阶。对[抽象图册](../notes/217_sharp_atlas_bound_in_terms_of_ordinary_crossings.md#result)已确定两参数紧阶。用[半空间强网](../notes/224_affine_separators_from_halfspace_nets_and_obstructed_chords.md#dual)和[闭多边形删样](../notes/226_thinning_closed_polygons_below_a_fixed_roof.md#survive)得到一类[真实三角形在所有尺度的紧阶](../notes/228_sharp_first_term_for_two_projected_layers.md#result)。对[完整可见换面表](../notes/231_one_visible_switch_controls_the_full_quadratic_gap.md#result)，只动一个位置就能用尽[已知相交对数时的全部估计误差](../notes/232_sharp_cost_estimation_from_intersections_and_switches.md#minimax)。用[有限顶点盒](../notes/234_finite_boxes_for_real_simplex_cuttings.md#result)和[相对近似](../notes/234_finite_boxes_for_real_simplex_cuttings.md#relative)把第 7 问的分数覆盖接回第 9 问，结合 9354944 的[单门槛估计](../notes/235_relative_crossover_for_multiple_simplex_covers.md#result)控制指定覆盖重数。第 7 问已[缩到固定对数预算](../notes/237_sparse_log_budget_reduction_for_actual_cuttings.md#result)，[局部凸目标](../notes/246_sharp_local_costs_for_convex_targets.md#main)及[曲线上的首次分歧](../notes/249_margin_certificates_for_adaptive_navigation.md#first)有匹配例。[余题按可传递的结论重排](../notes/164_cross_problem_map.md#remaining)。第 7 问一般情形仍开放，第 2 问暂缓。研究记录与已发布书稿分开维护。
 
 [出版设计](#book) · [共同对象与传递定理](#transfer) · [三维全门槛](#allscales) · [逆定理](#inverse) · [手册九问](#handbook) · [自列十七组](#ours) · [研究次序与验收](#execution) · [版本维护](#publishing)
 
@@ -125,6 +127,18 @@ $$
 
 ## 四　逆定理应当给出什么新知识
 
+### 已经入书的统一命题与适用边界
+
+| 从什么量出发 | 反推什么 | 哪一步还需要新证明 |
+|---|---|---|
+| [直接浅迹计数下的相对近似](results.md#r03i) | 在尾部条件下，允许先限制输入，紧阶、线性多个大奇异值和删点障碍等价。 | 只在给定原实例上反推、去掉尾部条件或延至端点，均须另证。 |
+| [可定义支撑上的半空间估计](results.md#r10f) | 节省对数因子恰对应去掉低维部分后被有限个仿射平面覆盖。 | 换成环境球后平直支撑也要付对数代价。固定无限半径表的发散率未定。 |
+| [给定统计量与失效代价](results.md#r12i) | 同一保矩分布限制每个闭凸失效事件的概率。再做[整数化](results.md#r12z)可精确保留样本量和整数分区目标，控制双向频率误差与漏命中。 | 通用分布存在性的证明没有给出统一的高效求解程序，任意实矩是允许误差保留。 |
+| [临界强网](results.md#r12o)与[共享导航覆盖](results.md#r16i) | 预先选定少量统计量后，仍留下接近最小质量、对这些统计量不敏感且横截代价高的行族。 | 子族可依赖统计空间。必要条件能否在真实三维球上反向构造仍待解决。 |
+| [分叉模型](results.md#r13i)与[模关联预测](results.md#r14m) | 前者刻画指定树中首项取等的条件，后者将有界秩预测优势等同于正比例对齐矩形。 | 前者允许的额外空刻面、后者返回时的秩增长都会改变精确实现问题。 |
+
+下一次检验可固定同一组近似统计量，用第 12 章在统计量保持时删除一条迹的代价排除候选，再问哪些球面几何迫使大批行同时留下。旧的单向传递和反例仍有用，下面保留尚未由这些定理处理的更强要求。
+
 目标是形成一组有明确损失的定理。正向给结构能省下的代价，逆向从高代价提取可定位的子结构，稳定性说明删点、微扰或放宽误差后还有多少结构，最后才问有无充分必要条件。**每一步都要说明量词和反例。**
 
 ### 从高代价定位难处理的行
@@ -183,7 +197,7 @@ $$
   $$
   对照 [Dutta–Ghosh](https://arxiv.org/pdf/1412.3922#page=5)。在一次完整着色内固定原始 $pn$ 分组。活跃点数为 $m$，第 $j$ 组取对称差尺度 $L(m^{a-1}(pn)^b2^{j(b+1)})^{1/D}$。先查浅层打包、层零的精确约束、配对坐标的范数和端点，再把各轮误差求和。完成一次对半抽取后重设 $n$。单独处理奇数、非整数门槛与样本太小的情形。
 
-两种口径的量词与证明见[笔记 139](../notes/139_handbook47_relative_approximations.md)。直接计数版有部分着色与离散熵两条书面论证，未形式化。$a=1$ 端点、给定输入的逆向、预算在所有参数区间是否紧仍可独立研究。
+[第 3 章](../paper/geometric-transversals/chapters/03-relative.tex)并列两种口径。原始推导见[笔记 139](../notes/139_handbook47_relative_approximations.md)。直接计数版有部分着色与离散熵两条书面论证，未形式化。$a=1$ 端点、给定输入的逆向、预算在所有参数区间是否紧仍可独立研究。
 
 <a id="q8"></a>
 
@@ -197,7 +211,7 @@ $$
 
 **为什么两端够用，中段却不够？** [第 9 问的推论](../notes/141_relative_profiles_and_spectral_inverse.md#balls)在 $d\ge3$ 取 $D=d+1$、$b=\lceil D/2\rceil$、$p=\eta^{2/(b(d+1))}$，用同一份无对数样本控制 $\min(u,1-u)\le p$。三维可取 $p=\eta^{1/4}$。二维另有放宽指数的版本。反过来，把查询限制在任意固定的半质量窄带，又只用一个点和一个球的固定小邻域，[局部下界](../notes/146_sharp_ball_approximation_lower_bound.md#signed)仍保留整个对数。所有困难都能安排到中段。
 
-**证明入口。** [薄壳能量](../notes/146_sharp_ball_approximation_lower_bound.md#energy)和[相切时的高次重叠](../notes/146_sharp_ball_approximation_lower_bound.md#overlap)共同触发[体积定理](../notes/145_stein_frame_volume_obstruction.md#volume)。再用[二进制位](../notes/146_sharp_ball_approximation_lower_bound.md#binary)或[投影计数](../notes/147_ball_lower_bound_cross_checks.md#words)直接排除小样本。[随机输入](../notes/148_ball_discrepancy_on_random_samples.md)只近似已经抽到的有限经验分布。此处没有推出球面均匀面积测度对自由布点的最大偏差下界。
+**证明入口。** [第 10 章的定理及展开证明](../paper/geometric-transversals/chapters/10-counting.tex)已收入两版。 [薄壳能量](../notes/146_sharp_ball_approximation_lower_bound.md#energy)和[相切时的高次重叠](../notes/146_sharp_ball_approximation_lower_bound.md#overlap)共同触发[体积定理](../notes/145_stein_frame_volume_obstruction.md#volume)。再用[二进制位](../notes/146_sharp_ball_approximation_lower_bound.md#binary)或[投影计数](../notes/147_ball_lower_bound_cross_checks.md#words)直接排除小样本。[随机输入](../notes/148_ball_discrepancy_on_random_samples.md)只近似已经抽到的有限经验分布。此处没有推出球面均匀面积测度对自由布点的最大偏差下界。
 
 **后续检验。** [半径表定理](../notes/149_radius_palette_dichotomy_for_approximation.md)证明对任意固定半径表，无对数上界当且仅当表为有限。固定无限表的精确发散率仍待区分。与 C1–C4 对照时分开半径表、可用的坐标间隔、是否只需命中和能否逐尺度换样本。研究记录中的交叉推导尚未经过外部独立审阅或完整形式化。
 
@@ -268,6 +282,8 @@ $$
 
 沿用[研究总表](../notes/132_research_frontiers.md)的编号和[早期七问的去向](../notes/132_research_frontiers.md#crosswalk)。[跨问题表](../notes/164_cross_problem_map.md#dictionary)逐组说明哪些量可以转移，哪些量词会使转移失效。以下各行给出下一步和判据。更细的常数、条件及已有材料由[开放问题表](frontiers.md)维护。手册先做第 9、8、7 问，第 2 问暂缓，长期的精确算法目标沿用[笔记 136](../notes/136_exact_algorithm_plan.md)。 [本轮余题对照](../notes/164_cross_problem_map.md#remaining)把可传递的量、反例和下一项检查列在一起。
 
+下面按问题列下一次能改变结论的检验。各组已定子问题和阶段上界以[完整几何清单](geometry-frontiers.md)和[全书证据](results.md)为准。
+
 ### C　离散几何为统一理论提供反例和极值
 
 | 方向与落点 | 要攻的命题 | 最先做的区分 |
@@ -278,7 +294,7 @@ $$
 | [C4](../notes/132_research_frontiers.md#c4) · 4–5 | 指定轴比表、窄桶位长、给定支撑弧与形状律的充要条件，全轴仿射律 $0\le\lvert\lambda\rvert<3,\ \lvert\lambda\rvert\ne1$ 的原始紧阶 | 固定种数与跨度，对比等距、几何趋近和混合表。用椭圆弧检验无限阶接触的充分性，再试平坦片与退化曲率的平移族 |
 | [C5](../notes/132_research_frontiers.md#c5) · 7–9 | 16–19 点的三点门槛、固定门槛遗漏数首项、小差值过渡 | 从 $H_3(16,3)=11$ 或 $12$ 入手。后者至少需 68 条二点迹，处理等号后仍要处理更多二点迹。把有限证书与渐近估计各自核实 |
 | [C6](../notes/132_research_frontiers.md#c6) · 13–14 | 横截比例趋于 1 的最优速度，四、五维无单纯形刻面的构造，空球接触门槛 | 先给全体刻面等式、其余点严格分离和空性证书，检查提升是否偷偷增加可用接触 |
-| [C7](../notes/132_research_frontiers.md#c7) · 1、4、7 | 全轴三次包络词判别，十点二十标签、七元三列 49/49、额外迹与受限核 | 先用[间隔平方根之和](../notes/248_width_normalized_switches_on_polynomial_envelopes.md#main)测稳定性，再从禁词 ACBCBA 和已有 45/49 构造出发，分开固定坐标失败与任意重布点不可能。135 点指定前缀表已有实现，另问全体球迹 |
+| [C7](../notes/132_research_frontiers.md#c7) · 1、4、7、14 | 全轴三次包络词判别，26 字母起的最大长度、七元三列 46 至 49、额外迹与受限核 | 先用[间隔平方根之和](../notes/248_width_normalized_switches_on_polynomial_envelopes.md#main)测稳定性，再从禁词 ACBCBA 和已有 45/49 构造出发，分开固定坐标失败与任意重布点不可能。135 点指定前缀表已有实现，另问全体球迹 |
 
 ### A　回到 ANN，检验选择代价能否变成算法保证
 
@@ -286,8 +302,8 @@ $$
 |---|---|---|
 | [A1](../notes/132_research_frontiers.md#a1) · 导论、15 | 路径首次分歧、重合、旋转、位宽与复核预算的定量关系 | 已有[逐状态曲线模型](../notes/249_margin_certificates_for_adaptive_navigation.md#first)的紧阶。以[经验排名的首步界](../notes/165_rank_gaps_on_navigable_graphs.md)为对照，固定索引和搜索策略，按内在维数、各向异性、簇间隔和误差独立调合成分布，再用保留真实数据验证。分别报告严格导航、路径和召回 |
 | [A2](../notes/132_research_frontiers.md#a2) · 19 | 允许平局的定理 19.5 向无同目标平局、严格一般位置和双曲输入推进 | 逐行复查扰动丢掉的强制格边与共享列容量，复算整数和 LP 两个最优值。双曲另查坐标位长 |
-| [A3](../notes/132_research_frontiers.md#a3) · 19 | 超越平面 $68/43+\delta$ 与双曲 $5/3$，判明平面 PTAS 或逼近困难性 | 研究两端联合选择的收益。局部模板做不到时，构造跨模板交换或给归约间隙 |
-| [A4](../notes/132_research_frontiers.md#a4) · 15–17 | 三维欧氏与双曲单源 LP 间隙精确值 | 以主线的 $[33/14,4.88]$、$[33/14,5.99]$ 为基准，暂停本地推导，只复核新证书。分开 $K=3$ 的深度界、$5\le K\le12$ 和全局最优，贪心比单列 |
+| [A3](../notes/132_research_frontiers.md#a3) · 19 | 在平面逐例严格小于 $408/263$ 的基础上给出统一改进 与双曲 $5/3$，判明平面 PTAS 或逼近困难性 | 研究两端联合选择的收益。局部模板做不到时，构造跨模板交换或给归约间隙 |
+| [A4](../notes/132_research_frontiers.md#a4) · 15–17 | 三维欧氏与双曲单源 LP 间隙精确值 | 以主线的 $[33/14,4.88]$、$[33/14,5.99]$ 为基准，暂停本地推导，只复核新证书。分开 $K=3$ 的 $2.737482979943$ 以下上界与凸边界精确族、$5\le K\le12$ 和全局最优，贪心比单列 |
 | [A5](../notes/132_research_frontiers.md#a5) · 15、19 | 维数缓慢增长时的时间与近似、保代价最低维数、无向参数复杂性 | 以有向按维数 W[1] 困难为对照，逐步压缩几何标签，检查每一步是否改动共享边和最优值 |
 
 ### B　检验什么信息足以保留精确答案
@@ -295,10 +311,10 @@ $$
 | 方向与落点 | 要攻的命题 | 最先做的区分 |
 |---|---|---|
 | [B1](../notes/132_research_frontiers.md#b1) · 19 | 在所有归约输出上保留一个最优延拓的精确算法 | 从 3-SAT 输出追踪每轮的代表生成、共享、筛选和总位复杂度。指数多个逐列代表仍可能有短公式，模型内下界不能代替一般下界 |
-| [B2](../notes/132_research_frontiers.md#b2) · 附录 A | 围长随规模增长时重量受限奇偶残差仍有统一正间隙 | 量化覆盖层数与三正则源图扩张损失，分别处理纠错、保重、结构还原。每个固定围长的常数可能趋零 |
-| [B3](../notes/132_research_frontiers.md#b3) · 附录 A | 线性密度无标签种植模型的强检测、部分恢复与正则模型阈值 | 固定偏置、观测和零假设，将统计存在性、计算时间、恢复率分开。检测成功不保证逐位恢复 |
+| [B2](../notes/132_research_frontiers.md#b2) · 附录 A | 围长随规模增长时重量受限奇偶残差仍有统一正间隙 | 对数围长的[零残差判定](results.md#ra4)已定。量化覆盖层数与三正则源图扩张损失，分别处理纠错、保重、结构还原。每个固定围长的常数可能趋零 |
+| [B3](../notes/132_research_frontiers.md#b3) · 附录 A | 固定槽数 1.192 至 1.42 的过渡、多项式检测、正则模型阈值 | 固定偏置、观测和零假设，将统计存在性、计算时间、恢复率分开。检测成功不保证逐位恢复 |
 | [B4](../notes/132_research_frontiers.md#b4) · 附录 A | 从最坏情形到指定种植分布的归约 | 先写出两侧支撑、总变差、完备性、可靠性和规模的联合不等式。用全局奇偶统计检验局部不可区分的构造 |
-| [B5](../notes/132_research_frontiers.md#b5) · 18、附录 A | 分裂轮数和残差、SoS 次数和间隙、扩展模型与非局部联合证书 | 逐步复核[完整分裂加强](../notes/134_linear_split_rank.md)。固定原变量、预算约束和切割规则，再比较无预算优化与有预算反驳 |
+| [B5](../notes/132_research_frontiers.md#b5) · 18、附录 A | 分裂轮数和残差、SoS 次数和间隙、扩展模型与非局部联合证书 | 从[完整分裂秩](results.md#ra5)去掉扩张或价格条件。固定原变量、预算约束和切割规则，再比较无预算优化与有预算反驳 |
 
 **回到 P 与 NP 的标准。** 一条桥接定理应写清输入变换、损失、输出和运行时间。若精确算法覆盖多项式归约的全部输出且耗时准多项式，可传回 $\mathsf{NP}\subseteq\mathsf{QP}$。若耗时为确定性多项式，才得到 $\mathsf P=\mathsf{NP}$。几何上界、有限实验与特定证明系统的限制各按本身结论发表。
 
@@ -306,12 +322,14 @@ $$
 
 ## 七　研究按证据推进
 
+以下按原始轮次保留研究经过。本轮入书边界见页首。第 7 问的后续设想保留在独立笔记，待恢复研究时再启动。
+
 | 次序 | 先交付什么 | 什么会改变下一步 |
 |---|---|---|
 | 本轮起点 | 固定合作者提交，按模型、量词和依赖复核增量，登记能改变主线的结果 | 发现假设不符就隔离该步，保留能独立成立的推论。后续远程更新留给下一轮 |
 | 第一轮 | 第 9 问完成两种计数的推导、有限域对照与第 8 问浅层推论 | 反例已由 Lean 核验。直接计数上界有两份书面证明，端点单列 |
 | 同步贯穿 | C1–C3 的共同前缀、精度限制与样本套数，分别做正构造和反向计数 | 每轮新引理都在四维正例、三维受限族和自由三维各试一次。凡依赖位长的推断保留位长条件 |
-| 第二轮 | 第 8 问已有完整对数下界、实权加强及平直性逆定理的书面推导 | 复核连续体积到离散子集的传递和两套互换证明的前提。固定无限半径表的精确速率另列 |
+| 第二轮 | 第 8 问已有完整对数下界、实权加强及平直性逆定理的书面推导 | 已入第 10 章，连续体积到离散子集的传递见仿射词估计。固定无限半径表的精确速率另列 |
 | 第三轮 | 第 7 问在三维将反 Ackermann 因子降到其对数的固定次幂，删样步骤已无额外因子。各固定维数首项还多一个普通对数。相交超图的极值应用与一类凹屋面输入的全尺度切割已得到紧阶 | 在[固定对数预算](../notes/237_sparse_log_budget_reduction_for_actual_cuttings.md#sparse)上控制局部切割的接缝。抽象图册的下界没有达到原始三角形的二次预算，仍要利用真实输入间的联系 |
 | 第四轮 | 已对照十七组并得到共同球面、六种压缩判据、分块信息与排名决策的推导 | 已验证[全轴包络](../notes/248_width_normalized_switches_on_polynomial_envelopes.md#proof)到[严格导航](../notes/249_margin_certificates_for_adaptive_navigation.md#sharp)的传递。先核对不同章节的共同假设，优先保留可被独立实例检验的结论。第 2 问继续暂缓 |
 | 每轮结束 | 给出可复用引理、适用边界、一个失败例和一个未用于设计的预测 | 有实质新结论才改书。某个方向受阻时切换到能区分剩余解释的自列问题 |
@@ -322,7 +340,7 @@ $$
 
 ## 八　研究怎样成为一部可长期引用的出版物
 
-1. **新结果原地升级。** 以结论承担的功能决定位置。第 9 问先接第 3 章，第 8 问接球的提升与计数，第 7 问只有在分割确实进入证明时才接相应章节，第 2 问接第 6 章。C1–C3 优先重写 9–12 章之间的推导。优先替换弱定理、保留仍有独立用途的特例，避免按完成日期追加章节。
+1. **新结果原地升级。** 以结论承担的功能决定位置。第 9 问归第 3 章，第 8 问归第 10 章，第 7 问只有在分割确实进入证明时才接相应章节，第 2 问接第 6 章。C1–C3 优先重写 9–12 章之间的推导。优先替换弱定理、保留仍有独立用途的特例，避免按完成日期追加章节。
 2. **两种篇幅，一个数学版本。** [主版](../paper/geometric-transversals/geometric-transversals.tex)保留完整命题、主要论证与可回查的细节入口。[详版](../paper/geometric-transversals/geometric-transversals-expanded.tex)原处展开推导。统一定理标识、符号、量词、引用和 AI 使用说明。用稳定结果编号跨版本定位，章内编号变动时保留对照。
 3. **一条结果从笔记到正文。** 先写最小假设、证明、反例和旧结论的关系，再做独立推导核查。有限证书只说明它覆盖的规模。Lean 要逐项核对对象、严格性、常数与量词，记录[形式化对应](../lean/analysis/checks/Transversals.md)和纸面余项。新结论获准入书时，同步调整[证据表](evidence.tsv)、[研究问题](frontiers.tsv)、中英文结果页、附录 C/D 和前后导读。
 4. **对读者诚实且便于检索。** [英文纯文本摘要与元数据](../paper/geometric-transversals/abstract.txt)只写本版可支持的成果。引文靠近实际使用的定理，明确文献结论、书中推导和待证推广。后续探索按[公开边界](publication-scope.md)管理。历史发布以[归档记录](../publications/zenodo/v3/README.md)和 [Zenodo v3](https://doi.org/10.5281/zenodo.25242533)为准，后续修订给出可核对的差异，保留旧版可引用性。

@@ -1,0 +1,49 @@
+\begin{proof}
+Use one variable in $[-1,1]$ per pair, with coordinates $(x,-x)$. The paired difference of two indicator rows at distance $t$ has entries of magnitude at most two and squared norm at most $2t$. Ignore finitely many small $n$ by increasing constants.
+
+\lead{One maximal inequality}
+For $r$ live variables and at most $r/4$ prescribed homogeneous constraints on an increment there is a covariance matrix supported on the permitted directions with
+\[
+ 0\preceq U\preceq I,\qquad \operatorname{tr}U\ge r/2,\qquad
+ U\preceq4\operatorname{diag}U .
+\]
+This is the sub-isotropic construction of \cite{Bansal19}. For each test $G\succeq0$ normalize it to diagonal one on its nonzero coordinates. Its trace leaves at most $r/4$ eigenvalues above four. Pull the remaining subspace back by the diagonal scaling, allow the zero coordinates, intersect with the permitted directions and use the orthogonal projection. The test then has $\operatorname{tr}((G-4\operatorname{diag}G)U)\le0$. Separating the compact convex set of possible $U-4\operatorname{diag}U$ from the negative semidefinite cone would produce a contrary positive semidefinite test. This proves simultaneous feasibility.
+
+Start at zero. Freeze within $n^{-3}$ of either endpoint and round only at the end. Take steps $d=n^{-6}U^{1/2}\xi$ for fresh independent fair signs $\xi$. They stay in the box, with $\|d\|^2\le n^{-11}$. Expected squared norm grows by at least $n^{-12}r/2$ per update, so the number of updates is almost surely finite. For a fixed coefficient vector $c$ of entries at most two in magnitude, $s=\sum c_j^2>0$, conditionally from any starting time,
+\begin{equation}\label{eq:joint-tail}
+ \Pr\{\sup |c\cdot(x-x^0)|\ge u\}\le 2e^{-c_* u^2/s}
+ \qquad(0<u\le 2s).
+\end{equation}
+Here $c_*$ is absolute. Use $\lambda=u/(256s)$ and
+\[
+ Y=\lambda c\cdot(x-x^0)-32\lambda^2\sum_j c_j^2(x_j^2-(x_j^0)^2).
+\]
+Put $v=\sum c_j^2\mathbb E[d_j^2\mid\text{past}]$. The increment has mean $-32\lambda^2v$. Its linear part has second moment at most $16\lambda^2 v$ by the covariance inequality and $64\lambda |c_j|\le1$. Its quadratic part has second moment at most $32\lambda^2v\cdot128\lambda^2 n^{-11}$. The full second moment is at most $25\lambda^2v$. The increment has magnitude below one, so $e^Y$ is a supermartingale by $e^x\le1+x+x^2$ on $[-1,1]$. Stop at a positive crossing, where $Y\ge\lambda u-32\lambda^2s$, first truncating time. Repeat with $-c$. This proves \eqref{eq:joint-tail} across all changes of constraints. For integral $c$, larger $u$ are unreachable since $\|c\|_1\le s$.
+
+\lead{Guarding a scale until its own switch}
+Call the time with $m_h/2<r\le m_h=n2^{-h}$ stage $h$. For each $z_i>1$ impose global guards up to, but excluding, stage $h_i=\ceil{3\lgTwo z_i/(a-1)}$. For every $K'=2^l k_i$ up to the first covering $n$, take maximal separated families on the original labels at radii $K'2^{-j}$, $j\ge1$, stopping below one. The empty set serves when the radius covers all rows and at the root $j=0$. Link each representative to a covering parent. At level $j$ the links have length at most $2K'2^{-j}$ and count at most $C_1 n z_i 2^{-al}2^{Dj}$ by \eqref{eq:direct-pack}. When the absolute change from zero reaches
+\[
+         A\sqrt{K'2^{-j}(\ln(2+z_i)+j)}
+\]
+impose orthogonality to that link up to the switch. Stop unsuccessfully if the active guards exceed $m_h/32$ at any time. Overshoots are $O(n^{-5})$ and the smallest used radius is at least $1/2$. Thus the sum along any chain costs $O_A(\sqrt{K'\ln(2+z_i)})$ up to the switch.
+
+For any prescribed large $P$ and small $\epsilon>0$, take $A$ large. By \eqref{eq:joint-tail} the expected number $N_i$ of hits at that scale, including on stopped paths, satisfies
+$\mathbb E N_i\le\epsilon n z_i(2+z_i)^{-P}$ after summing over $l,j$. While guarded, $m_h\ge n z_i^{-3/(a-1)}/2$. A single Markov bound gives probability at most $64\sum_{z_i>1}z_i^{3/(a-1)}\mathbb E N_i/n<1/4$ for any global overload, using dyadic sparsity.
+
+\lead{Local chains and retries}
+Give $z_i\le1$ the budgets $\beta_i=c_0 w_i$ and switched scales $\beta_i=c_0/z_i$, so $\sum\beta_i\le1$ for a small absolute choice depending on the bin bound and $a$. At the start of a local attempt restrict to the at most $2m_h$ live labels and set
+\[
+         t=B\big(m_h^{a-1}k_i^b 2^{(b+1)l}/\beta_i\big)^{1/D}.
+\]
+Use chains of radii $t2^{-j}$, $j\ge0$, on these labels. Level zero is exact, imposing orthogonality to its representatives. Level $j$ has at most $C_2 B^{-D}m_h\beta_i2^{-l}2^{Dj}$ nontrivial rows. For $j\ge1$ use barriers $A'\sqrt{jt2^{-j}}$ on change from the start of the attempt. Impose orthogonality upon reaching the barrier. The error per chain, even on a truncated attempt, is $O(\sqrt t)$.
+
+End the attempt at a stage change, a global stop or a local overload of more than $m_h/32$ constraints. In the last case rebuild local chains at the current point if still in the same stage. Never undo an update. Before each step the constraint count is at most $m_h/16<r/4$. Take $B$ large to use at most $m_h/128$ exact constraints. The conditional expected number of additional hits is at most
+\[
+ C_3 B^{-D}m_h\sum_i\beta_i\sum_{l\ge0}2^{-l}
+ \sum_{j\ge1}2^{Dj}\exp(-c_2(A')^2j)\le m_h/128
+\]
+for large $A'$, by \eqref{eq:joint-tail}. The conditional probability of a retry is at most $1/2$. The chance that any stage needs more than $h+5$ attempts is at most $\sum_{h\ge0}2^{-h-5}<1/4$. These bounds and the global event thus hold together on a successful walk.
+
+Put $\rho=(a-1)/(2D)>0$. Each attempt costs
+$O(2^{l/2}\sqrt{k_i}(z_i/\beta_i)^{1/(2D)}2^{-\rho h})$ since $b+1\le D$. Sum with the factor $h+5$. For switched scales the tail from $h_i$ supplies $O((1+\ln z_i)z_i^{-3/(2D)})$, absorbing the factor $O(z_i^{1/D})$. For the others sum from zero. Rounding and the odd label cost $O(1)$, absorbed since $k_i z_i^{1/D}=(n^{a-1}k_i^b)^{1/D}\ge1$. This proves \eqref{eq:color-cost}.
+\end{proof}

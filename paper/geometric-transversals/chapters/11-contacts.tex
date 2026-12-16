@@ -1,0 +1,125 @@
+\lead{What prevents a hit from moving inward?}
+For a finite ball family, call $D$ an outsider at $p$ when $p\notin D$.
+Write $s_D=\|z_D-p\|-R_D$ and $n_D=(z_D-p)/\|z_D-p\|$ there. Fix
+$0<\eta\le\gamma/4$, $\gamma\le1/2$. A hit $p\in B$ passes the following
+test if its distance from $z_B$ is at least $(1-\eta)R_B$ and its unit
+inward direction $d$ satisfies
+\begin{equation}\label{eq:outsider-price}
+ \left\|d-\sum_D\lambda_D n_D\right\|+
+       \sum_D\lambda_D s_D/(2\eta R_B)\le\gamma,\qquad \lambda_D\ge0 .
+\end{equation}
+Only four outsiders are needed, by conic elimination in dimension four.
+There is no bound on the sum of their coefficients.
+
+\begin{proposition}\label{prop:outsiders}
+All balls having at least $m$ hits failing this test admit a common net
+of size $O((N/m)(1+\ln(1/(\eta\gamma))))$. The estimate has no factor
+for the number of radius scales.
+\end{proposition}
+\ifproofdetails
+\begin{proof}
+Here is the counting rule. Sweep dyadic scales $r$ from fine to coarse.
+In each of $A$ bins a label may cease to be eligible, never to return.
+In a cube of side $r$ assign each depth-$h$ descendant one bin or skip it.
+Take the eligible labels of the assigned bins. If there are at most $P$
+patterns per cube, all sets of size at least $u$ can be hit at cost
+$O((N/u)(1+\ln(2hAP)))$.
+
+For $u\ge8$ put $T=\floor{u/4}$ and sweep each residue class modulo $h$.
+In a bin and descendant with at least $T$ eligible labels store the
+$\floor{T/2}$ longest surviving ones unless a whole old block is still
+present. Charge the shortest surviving $T-\floor{T/2}+1$ labels, breaking
+ties consistently. Before charging an ancestor again some stored label
+must expire, so all previously charged labels there have expired. This
+gives $O(N/u)$ blocks per bin and residue. For a successful pattern using
+only smaller bin counts the merge increases
+$\sum_Q(|Q|-T)_+$ by at least $T$, using nominal counts. Indeed two
+large children suffice, and with at most one there are at least $u-T$
+selected labels outside it. This gives $O(N/u)$ parents per residue.
+Sample at rate $\min(1,C\ln(2hAP)/u)$ and repair missed blocks and
+patterns individually. All have size at least $u/24$, which proves the rule.
+
+For $r\le R_B<2r$ choose a cube with at least $u=m/(2\cdot6^3)$
+failures of one type. For deep hits use all labels, keeping descendants
+whose closure lies in the ball at mesh diameter $\le\eta r/4$.
+Otherwise take mesh diameter $D_0\le\eta\gamma r/1024$, using the first
+sufficient depth. Bins form a $\gamma/64$-net of the unit sphere. In
+bin $w$ require that some $\|v\|\le1$ satisfy
+\[
+  w\cdot v\ge\gamma/2,\qquad
+  n_D\cdot v\le
+  \frac{\|z_D-p\|^2-R_D^2}{2\|z_D-p\|\eta r}
+                       \quad(s_D\le\eta r).
+\]
+Eligibility only expires. The move $p+\eta r v$ remains outside every
+outsider by expansion, or by distance for omitted constraints. When
+\eqref{eq:outsider-price} fails, the maximum of $d\cdot v$ under the
+outsider inequalities and the unit norm bound exceeds $\gamma$.
+Indeed its dual infimum is the left side of~\eqref{eq:outsider-price}
+with the displayed right sides as prices, larger than or equal to the
+old prices. This identity follows by minimax on bounded multiplier
+boxes followed by compactness of the unit ball. The infimum of the old
+cost is attained since the finitely generated cone is closed.
+
+Take a fixed representative of each nonempty descendant. Skip it unless
+its distance from the center is in $[3R_B/4,R_B+D_0]$, and otherwise
+assign the closest inward bin at that representative. The true inward
+directions differ from this bin by less than $\gamma/32$. This includes
+each failing shallow hit. Conversely an eligible label at distance
+$a\in[2R_B/3,R_B+2D_0]$ reduces its squared distance by at least
+$2a\eta r(1/2-1/32)\gamma-\eta^2r^2\ge3\eta\gamma r^2/8$,
+exceeding its possible initial excess. Hence it was already a hit.
+Both assignment rules use polynomially many sign comparisons in
+$1/(\eta\gamma)$ of bounded degree in four ball parameters, so $P$ is
+polynomial as well. Apply the counting rule.
+\end{proof}
+\else
+At a radius scale $r$ move a label by $\eta r v$ subject to preserving
+all outsiders. The linear inequalities from squared distances only
+tighten as $r$ grows. Duality gives the price in~\eqref{eq:outsider-price}.
+Within a direction bin the eligible labels can only disappear. Storing
+the longest surviving half of each heavy group and charging the other
+half bounds the number of repairs independently of the number of scales.
+See the \derivation{11-contacts}{counting argument}.
+\fi
+
+This test distinguishes costs relative to the individual hit from fixed
+absolute tolerances. On the tangent grid of depth $d$ two reference balls
+can serve the absolute test after concentration. In the relative test
+write $P_B(p)=\|p-z_B\|^2-R_B^2$ and require
+$0\le P_D(p)<32(-P_B(p))$. For one grid witness the maximum number of
+distinct hits served by $m$ arbitrary references is
+$\Theta(m\log(2d/m))$, $1\le m\le d$. Serving all hits of the prescribed
+hard list takes $\Theta(2^d)$ references.
+\sources{The \frontierdir{c1-thick-core-forced-contacts}{depth argument},
+\frontierdir{c1-all-radii-expiring-cones}{outsider prices},
+\frontierdir{c1-contact-dictionary}{two normalizations},
+\frontierdir{c1-offgrid-price}{arbitrary references} and
+\frontierdir{c1-price-interpolation}{sharp interpolation}.}
+
+\ifproofdetails
+\lead{Nearly repeated directions}
+For $m$ concentric shells of radii $r_1<\cdots<r_m=R$, let $\Delta$ be
+the minimum gap, $W$ the total weight, $V=m\sum_a\max_i w_{i,a}$ the
+sum of column maxima multiplied by $m$, and $G$ one more than the longest
+run of missing shells in a column. For column angular chord diameters at
+most $\delta$ the exact-ray estimate
+\[
+ \frac{O(1)}k\min\{V(1+\ln(mW/V))^3,\ W((1+\ln m)^2+G)\}
+\]
+persists for centers of norm $\le C$ when $C\delta\le\Delta^2/R$.
+With unrestricted centers set $e=R^3\delta/(r_1\Delta^2)\le1/100$.
+If any equatorial band $|n\cdot v|\le4e$ contains at most $B$ of the
+fixed representative directions, add $O(BW\ln(2M)/k)$, where $M$ is
+the largest number of sites in a column. These estimates control radial
+reuse. On a perturbed circular column with angular spacing $\sigma$ and
+normal displacements along bounded-format curves of second derivative
+$\le B$, a different count is needed. For perturbation scale
+$\epsilon\le1/(2048B)$ count the maximum $M'$ of initial unit tangents
+in $|w\cdot v|\le4096B\epsilon/\sigma^2$. The cost on $n$ sites is
+$O((n/k)(1+\ln\ln(4n)+\ln(1+M'/k)))$ under the specified short-arc
+hypotheses.
+\sources{The \frontierdir{c1-angular-reuse-robust}{bounded-center proof},
+\frontierdir{c1-angular-reuse-all}{unrestricted-center proof} and
+\frontierdir{c1-column-normal-resonance}{normal-curve criterion}.}
+\fi

@@ -1,0 +1,41 @@
+\subsection{What modular pruning can remove}\label{sec:residue-sieves}
+A different use of residues is to discard sites before lifting. Only the \emph{designated} edges below are counted, with arbitrary nonnegative site weights. Two obstructions illustrate why keeping a few unused intersections need not suffice.
+
+\lead{Complete divisor contacts}
+On a smooth projective geometrically integral curve of genus $g\ge1$ over a finite field with rational base point $P_0$, let each designated $d$-edge, $d\ge2$, project to $d$ distinct rational points forming a divisor of one fixed degree-$d$ line bundle. A residue may have many original sites. There is an independent set carrying at least
+\[
+                         \left(9d/2+d^{2g}/(d-1)\right)^{-1}
+\]
+of the total weight. Indeed in the finite group of rational points of the Jacobian let $v(P)=[P-P_0]$. Each edge satisfies $\sum v(P_i)=c$ for a fixed $c$. The map is injective since a principal divisor $P-Q$ for distinct points would give a degree-one map to the projective line. Multiplication by $d$ has degree $d^{2g}$ even in inseparable characteristic \cite{MilneJac,StacksAbelian}. Thus $dv(P)=c$ for at most $d^{2g}$ exceptional residues.
+
+Take a uniform character $\chi$ with values in $\R/\mathbb Z$ and a uniform independent $t$ on that circle. Keep all lifts of $P$ when
+\[
+        \|\chi(v(P))-t\|<1/(4d),\qquad \|dt-\chi(c)\|>1/4 .
+\]
+The triangle inequality forbids an edge. Conditional on $\chi$ the length of admissible $t$ is $\|\chi(dv(P)-c)\|/d$, by subtracting the overlap of two half-circles after multiplication by $d$. For an element of order $m\ge2$ its character value is uniform on the $m$-torsion, with mean distance $\lfloor m^2/4\rfloor/m^2\ge2/9$. This captures at least $2/(9d)$ of the nonexceptional weight in expectation. Alternatively keep the $d-1$ heaviest exceptional residues, or all if fewer. Taking the better bound proves the claim.
+
+On an elliptic curve a complete linear system of degree $d+1$ behaves differently. After $d$ specified rational points the residual space has dimension one by Riemann--Roch. Its single residual point is rational. On a subset forbidding $d+1$ distinct complete contacts this point is absent or repeated, so the $d$ points are the full distinct trace there. This is a finite-field statement only.
+
+\lead{A fixed number of residual roots}
+Take base coordinates in $[q]$. Let $f$ be monic of degree $d+k$ modulo a prime $p$, with $d\ge2$, $k\ge0$. Each designated edge has $d$ distinct base coordinates $x_i$ at which $f$ agrees with a common polynomial of degree at most $d-2$ for that edge. If
+\[
+             p>(k+2)!\prod_{j=1}^{k+1}\binom{d+j-1}{j}q^j ,
+\]
+the sites can be colored with $k+2$ colors without a monochromatic designated edge. Thus one color carries at least $1/(k+2)$ of the total weight.
+
+Write $a_j$ for the descending coefficients of $f$, $a_0=1$, and $h_j$ for the complete homogeneous sums in the $x_i$. Reverse the polynomial difference and divide by $\prod(1-x_i t)$. The quotient has degree at most $k$, so $\sum_{j=0}^{k+1}a_j h_{k+1-j}=0$ modulo $p$. The integer rows $(1,h_1,\ldots,h_{k+1})$ therefore have every full minor divisible by $p$. The displayed bound exceeds every absolute determinant by expansion. Consequently a nonzero real relation $\sum c_j h_j=0$ holds on all edges. For uniform simplex weights $w_i$ the mean of
+\[
+                  U\left(\sum_iw_i x_i\right),\qquad
+             U(z)=\sum_j c_j\binom{d+j-1}{j}z^j ,
+\]
+is exactly this relation by the simplex monomial integral. Color by the intervals cut by the roots of $U$, assigning each root to one adjacent closure. On a monochromatic edge the argument lies almost surely strictly between its extreme coordinates, where $U$ has constant nonzero sign. This is impossible.
+
+\lead{A limit of the isolated-contact calculation}
+For comparison, suppose the same polynomial space of dimension $s+1$ including the constant is used in each of $c$ channels, with nonconstant degrees $e_i$. Assume the isolated-contact tuning asks for slope exponents $b_{ji}$ with $h=\sum b_{ji}\ge d(d-1)$, vertical exponents $\mu_j\ge\max_i(b_{ji}+e_i)$ and sample exponent at least $\sum\mu_j-h/d$. The latter is at least
+\[
+                (d-1)(d/s-1)+c\,s^{-1}\sum_i e_i .
+\]
+Indeed the numerical rank bound requires $d\ge(c+2)(s+1)-1$ on a full interpolation grid. In a monomial order choose a basis with increasing distinct leading monomials. Products of every basis element with the first and then the last exhibit at least $2s+1$ distinct leading monomials. Now average the vertical inequalities. For fixed-degree integer-valued polynomials the required oscillation of order $q^{e_i}$ follows by a top-degree finite difference of step comparable to $q$, since the coefficients have bounded denominators by interpolation.
+
+At $d=10$ this gives $s\le2$ and exponent at least 37. At $d=12$ it gives at least 56 for $s\le2$. For $s=3$ one has $c=1$ and product dimension at most eight. Three nonconstant generators therefore satisfy two independent quadratic relations and no affine one. They generate an algebra of transcendence degree one, since at degree two the prime ideal of relations would have height one and be principal with generator of degree at least two, while at degree three there would be no relations. Restriction to a line where a generator varies is injective on this algebra since a nonzero prime kernel would give dimension zero. Four independent restricted polynomials have sorted degrees at least $0,1,2,3$. The exponent is therefore at least 35, attained in this calculation by the cubic pencil. The full-face sampling argument of Section~\ref{sec:leave-out} has different hypotheses.
+\sources{The \frontierdir{c6-modular-divisor-pruning}{divisor construction} and \frontierdir{c6-residual-root-sieve-obstruction}{residual-root argument}.}

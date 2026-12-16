@@ -1,0 +1,75 @@
+\subsection{Sources and targets inside the database}\label{sec:progress-db}
+When $s,t\in P$ are distinct, the quantity $|P|g_P(s,t)$ is the number of sites before $s$ in order of distance to $t$, with strict comparison. Now the sites used to pose the tests are also available to the sample.
+
+\begin{theorem}[One database]\label{thm:db-frequency}
+For every fixed $d\ge2$, $0<\delta<1$ and sufficiently large $N$,
+\[
+ \sup_{|P|=N,\ P\subset\R^d}
+ \ \min_{\varnothing\ne S\subseteq P,\ |S|\le(1-\delta)N}
+ \ \max_{\substack{s,t\in P\\s\ne t}} |g_P(s,t)-g_S(s,t)|
+              \asymp_{d,\delta} N^{-\lambda}\sqrt{\ln(2N)} .
+\]
+The lower bound survives arbitrary common real weights on $S$. It needs only $O_d(N^{1-1/(2d)})$ sources and as many targets. One may require integer coordinates of $O_d(\log N)$ bits, all unordered pair distances distinct, every $d+1$ sites affinely independent and no $d+2$ cospherical. The same order holds on any fixed definable support of dimension $d$ without the arithmetic and general position requirements. For nonempty unweighted samples the conclusion also holds on excluding $s$ from both denominators whenever the required denominators are positive.
+\end{theorem}
+
+\begin{proof}
+The upper bound is the all-ball estimate by halving to size comparable to $N$. Removing the source in the denominators costs $O_\delta(1/N)$. For the lower bound we reuse a list of sources across a list of targets. The dependence among rows sharing a parameter is essential in this calculation.
+
+\lead{A source displacement shared by all targets}
+Use $n=m^d$ grid sites $x$ near zero. For a target $z$ drawn smoothly near $e_d$ and an independent $w$ uniform in a small interval about $2$, comparison with source $we_d$ is
+\[
+       w>W(x,z)=z_d+\sqrt{z_d^2+\|x\|^2-2\langle x,z\rangle}.
+\]
+Use Section~\ref{sec:thin-filters} with $t=w$ and $D_x=W(x,z)$. Each difference uses the same target and $J+2$ sources $(w-jh)e_d$, independent of $z$. Shrink the target and site patches after fixing the interval. At $x=0$, writing $z=(a,b)$, we have $\nabla_x W=(-a/b,-1)$. Thus vertical separation dominating horizontal separation gives a value gap comparable with the site distance. Otherwise the derivative in $a$ along the horizontal difference is minus its length divided by $b$, up to an error bounded by a constant times the patch diameter times site distance. Smoothness gives the higher derivative bounds. Hence $G=\mathbb E vv^\top\succeq (c/n)I$ by~\eqref{eq:thin-energy}.
+
+\lead{The cost of sharing a parameter}
+An enlarged layer satisfies
+$|\|x-z\|^2-\|we_d-z\|^2|\lesssim h$ and has volume $O(h)$.
+Put $\rho=\|z-z'\|$, $u(w,z)=w^2-2w z_d$. We have
+\[
+ |\langle v(w,z),v(w',z')\rangle|
+ \lesssim \min(1,\sqrt{h/\rho})\,
+     \mathbf1_{\{|u(w,z)-u(w',z')|\le C(\rho+h)\}} .
+\]
+Subtract the two quadratic bands to get the indicator. In polar coordinates about $z$, the first radius varies in an interval of length $O(h)$ bounded away from zero. The second band restricts a directional coordinate to length $O(h/\rho)$. Its density on $[-1,1]$ is proportional to $(1-t^2)^{(d-3)/2}$, giving the displayed bound even at tangency. Use one for the minimum at zero.
+
+For $p>2(d+1)$ the fully independent $p$th absolute moment is $O(h^{d+1})$ by integrating $\rho^{d-1}(\rho+h)\min(1,(h/\rho)^{p/2})$. Here $\partial_w u$ is bounded below. With $w$ shared, dropping the indicator gives second moment $O(h)$ since $d\ge2$, and $p$th moment $O(h^d)$. With $z$ shared, intersection requires $|w-w'|=O(h)$ and both moments are $O(h)$.
+
+Take $\ell=\ceil{n^{1-1/(2d)}}$ independent draws of each parameter and the uniform law on the $\ell^2$ pairs. Its empirical second moment $\widehat G$ and its empirical pair moment obey
+\begin{equation}\label{eq:db-frame}
+ \mathbb E\left[\|\widehat G-G\|_{\rm HS}^2+
+            \mathbb E_{\rm pairs}|\langle v,v'\rangle|^p\right]
+       \lesssim h^{d+1}+h/\ell+\ell^{-2}
+       \lesssim n^{-1-1/(2d)} .
+\end{equation}
+Indeed in the first sum different indices in both parameters cancel by independence. Shared indices have proportions at most $1/\ell$ each and the same pair has proportion $1/\ell^2$. Use $\langle vv^\top,v'v'^\top\rangle_{\rm HS}=\langle v,v'\rangle^2$. This proves the estimate including the diagonal.
+
+\lead{Retaining the test sites}
+Fix draws with the sum in~\eqref{eq:db-frame} at most four times its bound. The empirical energy has at least $n-O(n^{1-1/(2d)})$ eigenvalues above $c/(2n)$ by the squared error bound. With $Q=n^{1/(2d)}$ we can apply Theorem~\ref{thm:affine-words}. The source and target set $E$ has size $(J+3)\ell=o(n)$. On all actual comparison rows let $A$ be the grid columns, $A_E$ the extra columns and $D$ the normalized difference operator. Then $B=DA$ is the row matrix in that theorem, and $\|D\|_{\infty\to\infty}\le2^{J+1}/\sqrt{nh}$.
+
+Choose a fair independent subset $Y$ of the grid and put $P=Y\cup E$. With exponentially high probability $n/3\le |Y|\le 2n/3$. Any allowed weighted approximation uses at most $(1-\delta/2)|Y|$ sites of $Y$. After multiplying by $|P|$ and applying $D$, all contributions from $E$ lie in the fixed space $\operatorname{im}DA_E$ of dimension $o(n)$. By Corollary~\ref{cor:affine-deletion} a row of the original comparisons must have error $\gtrsim_\delta\sqrt{nh\ln(2n)}/|P|$ except with exponentially small probability.
+
+For the changed denominators fix $|Y|$ and the sample labels. Each prediction is determined. Multiply by $|P|-1$, subtract $A_E\mathbf1$ and apply $D$ to get one fixed candidate answer for $B\mathbf1_Y$. For $|Y|\le(1/2+\delta/8)n$ there are at most $(n+1)2^{|E|}\exp(nH(1/2-\delta/4))$ such predictions. Theorem~\ref{thm:affine-words} with $u=0$ and small $\xi$ excludes them except on exponentially few choices. To realize any prescribed size take $m=\floor{(2N)^{1/d}}$. The event $|Y|=N-|E|=(1/2+o(1))n$ has probability $\exp(-o(n))$ by the binomial estimate, larger than the combined failure probability.
+
+\lead{Strictness and encoding}
+For any comparison, except for the source itself, require squared distance difference at least $n^{-5}$ in magnitude. Conditioning on the target and any site outside that source group, the uniform shift has bounded density and the squared radius derivative is bounded below. The failure probability per comparison and site is $O(n^{-5})$. Within a group, distinct shifts differ by at least $h$ and give a comparable separation. There are $O(n^3)$ tests including all candidate sites, so the earlier moment choice can also meet these requirements. Self-comparison is always false.
+
+Move each coordinate in an interval of length $c_d n^{-6}$ centered at the chosen value on a mesh $n^{-(d+13)}$. All required signs persist. The forbidden degeneracies are zeros of $O_d(n^{d+2}+n^4)$ nonzero polynomials of bounded degree, using affine determinants, determinants with an added squared norm and squared distance differences. Each coordinate has more than $n^{d+5}$ choices, so the univariate root bound by induction avoids all of them at once. One dilation gives the integer statement. To place the construction on a definable support take a tangent patch and shrink the fixed finite configuration as in Theorem~\ref{thm:frequency-flat}, now moving the source and target sites as well. The upper bound there follows from the polynomial count and the same halving on that support.
+\end{proof}
+
+The common sample size for additive error $\eta$ is thus of order $M_\infty$, by taking $\delta=1/2$ and inverting the bound. Section~\ref{sec:rank-nav} asks only to preserve specified rank comparisons. Estimating each rank individually imposes a stronger requirement.
+
+\begin{corollary}[Storing weighted ranks]\label{cor:db-width}
+For every large $N$ there is a database with the stated arithmetic and general position properties whose full strict comparison matrix $A$ satisfies
+\[
+ \left|\ln J_A(k,u,\epsilon F_\infty(N))
+                 -(N-k-u)_+\ln(1/\epsilon)\right|\le C_d N .
+\]
+Here $A$ maps candidate weights to counts, all ordered pairs of distinct sites are tests, and $0<\epsilon\le1$.
+\end{corollary}
+\begin{proof}
+Keep the entire grid and the extra sites from~\eqref{eq:db-frame}. To reach exactly $N$, choose the largest $m$ with $m^d+(J+3)\ell\le N$ and fill the remaining $O_d(N^{1-1/d})$ sites far outside all designated balls. Choose general position as above. Thus $N=n+O_d(n^{1-1/(2d)})$. The first volume in~\eqref{eq:two-volumes} follows from all-ball coloring. To get the second, restrict first to the large eigenspace on grid coordinates. Discard empirical rows with average correlation moment above $1/(n\sqrt Q)$. Their mass is $O(1/\sqrt Q)$, so deleting the directions on which their energy exceeds $c/(4n)$ loses $O(n/\sqrt Q)$ further dimensions by trace. On a space $Z$ of codimension $b=O_d(N^{1-1/(4d)})$ the section calculation~\eqref{eq:span-volume}, with $\sqrt Q$ in place of $Q$, bounds the volume at count radius $F_\infty(N)$ by $e^{O_d(N)}$ using the normalized differences. The designated comparisons still agree with all the grid columns after perturbation.
+
+Every singleton is a row of $A$, by taking the unique nearest other site as source and the singleton site as target. Thus $\|Ax\|_\infty\le F_\infty(N)$ puts all coordinates in $[-F_\infty(N),F_\infty(N)]$. Its projection onto $Z^\perp$ has volume at most $(2\sqrt N F_\infty(N))^b=e^{o(N)}$. Slicing parallel to $Z$ and taking differences in each slice now gives the second volume with $r=N$. Apply Theorem~\ref{thm:width-list}.
+\end{proof}
+\sources{Notes 157--158. The all-weights statement uses the singleton rows in addition to the designated comparisons.}

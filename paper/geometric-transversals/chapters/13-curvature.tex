@@ -1,0 +1,71 @@
+\subsubsection{The curvature cost at cap twenty-three}\label{sec:cap23}
+Take $q=23$ and threshold seven. The target is
+$\mathcal L\ge24+m+T_{23}(b)$. It suffices to take $m\ge28$ for the upper bound throughout this calculation. For $h\le4$, $W\le6(k-2)+2\cdot23\cdot21$ suffices. Assume $h\ge5$.
+
+\lead{Accounting outside the tree regions}
+Let $\tau$ count triangular regions of $K$ and put $t=2h-4-\tau$. Outside these regions let $c'=t-e$ count the low components, $a$ their total cycle rank, $\ell'$ their order and $S$ their total number of edges to hubs. Thus $e=D_2$ minus the number of empty triangles, in particular $e\ge0$. Restrict $X,Y,B,E,N$ to this part, using a star subscript. In the two contractions for~\eqref{eq:polar-leaves} one may put a dummy star in each of the $\tau$ unused regions. Thus $X_*\le t$, $Y_*\le t-L_0-p+2a$, where here $L_0,p$ also refer just to this part, and
+\[
+ B_*\le2X_*+3Y_*/2-c'+a-3L_0/2\le 5t/2+e+4a.
+\]
+Subtracting the triangular disks from the total face excess gives
+$E_*=2\ell'+c'-a+D_1-S$. Since $2B_*=3S-4\ell'-6c'+6a-2N_*$,
+\[
+       2(E_*+N_*)\ge S-9t+2e-4a+2D_1.                        \tag{6}\label{eq:outside-hub}
+\]
+For a nonempty triangular disk alone, the same estimates apply with $t=c'=1$, $e=D_1=0$ and an exterior star. Use $a'$ for its cycle rank, $C$ for the number of corners with $i\le2$ and a prime for its other quantities. Direct substitution gives
+\[
+    2(E'+N')-\sum G(i)=5-2B'+4a'-2C.                         \tag{7}\label{eq:curvature-disk}
+\]
+For $a'=0$ this is nonnegative by~\eqref{eq:local-hub}. For $a'\ge1$ it is at least $-5a'$. Indeed when $C=3$ the charge is at most three. When $C\le2$, $B'\le5/2+4a'$ suffices if $C=0$, and saves two if $X'=0$. Otherwise a root touches all three hubs. There cannot be two nonroot leaves using the same hub pair, by contracting the remainder and using the third hub with an exterior star as above. If the root is a leaf, the remainder is in a single sector. If it is internal, three leaves would use all three pairs, giving $C=0$. Thus $Y'=L_1-2+2a'\le2a'$, saving $3/2$ in the bound on $B'$, as required. Set $G(0)=1$ at an empty triangle. Altogether cyclic and empty triangles cost at most $5(D_3-a)+3(D_2-e)$ extra beyond their $2(E'+N')$ budgets.
+
+\lead{Paying for curvature at the hubs}
+For $1\le s\le17$ let
+\[
+ \alpha_s=\min_{j\ge3,\ j\in\mathbb Z}
+ \big(\max(6+s-4j,[s\ \mathrm{odd}])-2(6-j)\big),\quad
+ A_s=s(17-s)+\alpha_s,\quad p_s=(15+2\alpha_s-s)_+/2 .
+\]
+Checking $3\le j\le7$ suffices as the expression is increasing thereafter. The list of $A_s$ is
+\[
+ (11,24,37,46,55,60,65,68,69,66,63,58,51,40,29,16,1).
+\]
+Only $p_1=2$, $p_2=1/2$, $p_3=1$ are positive. At a hub of core degree $j$ put $\beta=2(6-j)+\alpha_s$ and let $G_x$ sum its triangular charges. Summing $\beta$ gives $24+4D_1+\sum_U\alpha_s$. At a hub of positive degree with all sectors triangular, $j\ge3$ and $G_x\ge\max(d_x-4j,[d_x\ \mathrm{odd}])\ge\beta$. At any remaining hub let $v$ be the number of nontriangular sectors and $n$ the number of neighbors there in $L$. Give an isolated hub $v=0$. Averaging $G_x\ge0$ with $G_x\ge d_x-4j-(n-3v)$ yields
+\[
+             \beta-G_x\le(n-3v+3)/2+p_s .
+\]
+With $I$ isolated hubs the sum over affected hubs is at most $S/2+3I/2+\sum p_s$. By~\eqref{eq:outside-hub}, $S/2\le E_*+N_*+8D_1-e+2a$. After the $4D_1$ curvature credit, the remaining cost outside triangles is at most
+$4D_1+3I/2-e+2a-(E_*+N_*)+\sum p_s$.
+Since $3I/2\le D_1$, adding the cyclic and empty charges and using~\eqref{eq:hub-count} gives
+\[
+                \mathcal L\ge24+\sum_U A_s+15D-\sum_U p_s .
+                                                               \tag{8}\label{eq:curvature-all}
+\]
+If $D_1=0$ omit the $p_s$ entirely.
+
+When $D=D_1=1$, replace $15D$ by 17. Indeed $I=a=e=0$ and $E_*\ge1$ in the quadrilateral argument. The two trees there use different triples, by the exterior star argument, so $n\ge1$ at each affected hub. For $s=1,j\ge3$, $\beta\le1$ and we may take $p_1=1/2$. At most one quadrilateral corner has $j=2$. Two consecutive ones would require crossing exterior diagonals, and two opposite ones would fill the exterior with just two triangles, contrary to $h\ge5$.
+
+\lead{A finite residue calculation}
+For $z=9,11$ extend $A_0=0$ by
+\[
+    H_z(17u+c)=u+\min(zc,A_c)\qquad(0\le c<17,\ u\in\mathbb Z).
+\]
+Both functions are subadditive by direct substitution on the $17^2$ residue pairs. Also $H_9(s)\le A_s-p_s$ and $H_{11}(s)\le A_s$. The following short checks are included in \texttt{bounds()} in the cap-23 certificate.
+\begin{itemize}[leftmargin=1.7em]
+\item For $D\ge2$, $15D+H_9(b-D)\ge T_{23}(b)$. Check $2\le D\le18$ since adding 17 increases the expression by 254. For $D=1,D_1=0$, $15+H_{11}(b-1)\ge T_{23}(b)$.
+\item For $D=D_1=1$, even $15+H_9(b-1)$ suffices except at $b=2,3,4,5$. With fewer than $m$ full parts the list is majorized by $m-1$ full parts, 16 and $b$. By~\eqref{eq:polar-odd}, $\mathcal L\ge m+15+f(b)+17$, as required. Otherwise partition $b-1$. With the improved 17 in~\eqref{eq:curvature-all} only two, three or four ones can still fall short. For $v$ such ones the refined penalty gives at least $17+11v-2-(v-1)/2$ beyond $24+m$, sufficient on rounding up.
+\item For $D=0$, $H_{11}$ suffices except at $b=1,2,3,4$. With fewer than $m$ full parts, majorize instead by $m-1$ full parts, 16 and $b+1$ to get $\mathcal L\ge m+15+f(b+1)$. Otherwise the partitions with $\sum A_s<T_{23}(b)$ are
+\[
+       (1),\quad(2),(1,1),\quad(2,1),(1,1,1),\quad(1,1,1,1).
+\]
+\end{itemize}
+
+\lead{The remaining small hubs}
+At $D=0$ the total slack beyond $24+\sum A_s$ is exactly the sum of $G_x-\beta$ and the left sides of~\eqref{eq:curvature-disk}. Call a corner deficient if $i\le2$. At a full hub with $P$ deficient corners, $23\ge4j-2P$, so
+\[
+                 G_x-\beta=2(P+5-j)\ge P-1 .
+\]
+This slack is even. A corner with $i=1$ requests two other deficient corners in its triangle, one with $i=2$ requests one. By~\eqref{eq:local-hub} and~\eqref{eq:curvature-disk} each unmet request pays at least two units of disk slack.
+
+At $s=1$, $j=3$ and the corner counts are $1,1,2$. This requests five deficiencies on three neighbors. Two degree-three vertices are nonadjacent in a triangulation on at least five vertices, since otherwise a tetrahedron closes the sphere. For $v$ such hubs with only full neighbors, the requesting triangles are disjoint as sets of faces. If $F$ requests fail, at most $3v$ full hubs receive at least $5v-F$ deficiencies, yielding total slack at least $2v-F+2F$. For a single such hub each neighbor appears just twice, so evenness gives at least $2(5-F-3)+2F=4$.
+
+At $s=2$, $j=4$ pays two itself, as do counts $1,2,2$ at $j=3$. With $1,1,3$ and full neighbors the two ones request four deficiencies on three hubs, forcing two slack by the same argument. In the mixed partition $(2,1)$ two extra suffice. Either the two pays or both hubs have degree three and the one has only full neighbors. These payments cover the displayed list and finish the bound.

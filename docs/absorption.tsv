@@ -1,0 +1,786 @@
+source	archive	title	chapter	status	review
+VALIDATION.md	foundations-bdcb7db.zip	本批证据与基线回归的分界	audits	复核边界	增量验收与原有基线分列。数值重放不证明一般定理。
+a1-affine-rank-exact-budget/README.md	foundations-bdcb7db.zip	A1: sharp d+1 worst-case exact distance calls under relative error	15-noise	正文结论	相对误差下的最坏精确读数为 d+1，区分仿射维数与环境维数。
+a1-linear-degree-exact-retrieval/README.md	foundations-bdcb7db.zip	A1: constant-degree robust graph retrieval with few exact query reads	15-noise	条件结论	加性误差、指定局部图与精确终止模型，常度与精确读数分别核对。
+a1-multiscale-relative-scalar/README.md	foundations-bdcb7db.zip	A1: logarithmic-scale exact retrieval from relative scalar scores alone	15-noise	条件结论	标量相对误差采用多尺度路径，依赖尺度层数。
+a1-relative-vector-navigation/README.md	foundations-bdcb7db.zip	A1: relative vector errors still permit constant-degree exact retrieval	15-noise	条件结论	向量相对误差与标量相对误差分开。期望保证保留查询分布。
+a1-separated-exact-budget/README.md	foundations-bdcb7db.zip	A1: separated covering nets have a dimension break in exact calls	15-noise	条件结论	核对分离覆盖条件，维数门槛针对受限模型。
+a2-all-port-exterior/README.md	foundations-bdcb7db.zip	A2 all live ports: same-side exterior sieving gives randomized k-only FPT at bounded weight	19-three-rows	正文结论	单侧删除外代数筛，完整三行笛卡尔输入。整数权有界时随机精确，一般有理权只给近似。
+a2-antipodal-convex-arcs/README.md	foundations-bdcb7db.zip	A2：常宽曲线和凸多边形极远见证的有权精确导航	19-weighted	条件结论	对踵弧与凸多边形的极远见证须满足相应顺序。
+a2-axis-menu-exact/README.md	foundations-bdcb7db.zip	A2：独立轴向匹配、通用角菜单精确判据及九点障碍	19-cartesian	正文结论	独立轴向匹配的菜单条件及九点反例，保留通用性量词。
+a2-cartesian-cardinality-and-local-gaps/README.md	foundations-bdcb7db.zip	A2: exact cardinality, unique optimum, and non-separated Cartesian weighted classes	19-cartesian	正文结论	笛卡尔基数、唯一性与局部间隔，不假设全局分离。
+a2-cartesian-sharp-locality/README.md	foundations-bdcb7db.zip	A2: sharp-scale locality for arbitrary weighted Cartesian gap ratio	19-cartesian	正文结论	局部半径依赖间隔比，配套下界与有限宽度算法同列。
+a2-cartesian-weighted-locality/README.md	foundations-bdcb7db.zip	A2: exact finite locality and width algorithm for weighted quasi-uniform Cartesian grids	19-cartesian	正文结论	局部半径依赖间隔比，配套下界与有限宽度算法同列。
+a2-cocircular-weighted-exact/README.md	foundations-bdcb7db.zip	A2：任意同圆点集、严格左右距离序的有权无向精确解	19-weighted	正文结论	同圆顺序与严格偏好下的精确加权模型。
+a2-collision-factor-tree/README.md	foundations-bdcb7db.zip	A2: component factors compress arbitrarily many forced live collisions	19-components	条件结论	按碰撞分量树分解，不限制强制碰撞总数。
+a2-count-and-valuation/README.md	foundations-bdcb7db.zip	A2 count profiles, binary side-budget hardness, and exponential valuation cancellation	19-prices	适用边界	额外二进制预算的困难性和估值消去，不能直接推出单目标有理价困难。
+a2-cut-collision-compression/README.md	foundations-bdcb7db.zip	A2: shared suffixes can be coupled only through their occupied horizontal cuts	19-three-rows	正文结论	共用后缀通过占用的水平切口耦合。
+a2-exact-near-matching-budget/README.md	foundations-bdcb7db.zip	Exact strict undirected navigation near the matching budget	19-weighted	正文结论	在匹配下界附近按超额预算参数化。
+a2-ferrers-port-obstruction/README.md	foundations-bdcb7db.zip	A physical three-row split can obstruct a literal four-port matching gadget	19-components	有限证据	固定价格前沿、端口碰撞和匹配受阻都针对真实三行实例，分开处理所需端口数。
+a2-fixed-price-unbounded-suffix-frontier/README.md	foundations-bdcb7db.zip	A2: an unbounded fixed-price shared-suffix frontier with two exceptional sources	19-components	有限证据	固定价格前沿、端口碰撞和匹配受阻都针对真实三行实例，分开处理所需端口数。
+a2-forced-k3-shared-cut/README.md	foundations-bdcb7db.zip	A2: three exceptions already allow a forced two-live-prefix collision	19-components	有限证据	固定价格前沿、端口碰撞和匹配受阻都针对真实三行实例，分开处理所需端口数。
+a2-forced-three-four-port/README.md	foundations-bdcb7db.zip	Sharp three- and four-live-port collisions occur in literal three-row navigation	19-components	有限证据	固定价格前沿、端口碰撞和匹配受阻都针对真实三行实例，分开处理所需端口数。
+a2-neighbor-live-collisions/README.md	foundations-bdcb7db.zip	A2: a free shared suffix forces an adjacent exceptional neighbor	19-three-rows	正文结论	自由共享后缀强制相邻例外源，核对切口一侧。
+a2-physical-bicriteria/README.md	foundations-bdcb7db.zip	Actual k=0 Cartesian grids encode arbitrary assignments and binary-budget hardness	19-prices	适用边界	实际笛卡尔网格可承载第二价格预算，保留双准则限制。
+a2-rational-option-basis/README.md	foundations-bdcb7db.zip	A2 exact rational option costs without expanding their numeric magnitude	19-prices	条件结论	普通剩余边的归一化价格有界，允许局部选项任意有理价。
+a2-row-profile-and-thin-matching/README.md	foundations-bdcb7db.zip	A2: row-profile compression and arbitrary-gap two-row grids	19-cartesian	正文结论	压缩行轮廓，任意间距的两行可精确处理。
+a2-three-row-exception-matching/README.md	foundations-bdcb7db.zip	Exact weighted navigation in three Cartesian rows with few exceptional sources	19-three-rows	强式涵盖	例外匹配与二端口筛的边界由全端口构造及分裂表示统一说明。
+a2-two-port-colored-matching/README.md	foundations-bdcb7db.zip	A2 two-live-port collision blocks: randomized exact FPT with bounded weights, even on cycles	19-three-rows	强式涵盖	例外匹配与二端口筛的边界由全端口构造及分裂表示统一说明。
+a2-valuated-price-rows/README.md	foundations-bdcb7db.zip	A2 exact dense rational price rows and bounded-size valuated representatives	19-prices	正文结论	带价线性代表压缩对任意二进制价格成立，构造代价和存在性分开。
+a2-weighted-integer-strip/README.md	foundations-bdcb7db.zip	A2：任意长空档的整数窄带，全量无向导航精确算法	19-cartesian	条件结论	整数窄带允许任意长空档。宽度仍是参数。
+a2-weighted-twin-ports/README.md	foundations-bdcb7db.zip	A2 exact weighted twin-port compression handles four live ports	19-components	条件结论	同类端口压缩保留精确权重，要求类型预算。
+a2-width-three-one-split/README.md	foundations-bdcb7db.zip	Three-row weighted navigation: one unknown split per exceptional source	19-three-rows	正文结论	单次分裂与竖向尺度比两条参数路线，按各自限制使用。
+a2-width-three-vertical-aspect-fpt/README.md	foundations-bdcb7db.zip	Weighted three-row strict navigation is FPT at bounded vertical aspect	19-three-rows	正文结论	单次分裂与竖向尺度比两条参数路线，按各自限制使用。
+a3-degree-split/README.md	foundations-bdcb7db.zip	A3: observable degree split improves hyperbolic navigation	19-exchanges	正文结论	双曲圆盘模型用度分拆强化配置上界，先证精确局部覆盖。
+a3-dense-block-exchange-approximation/README.md	foundations-bdcb7db.zip	A3: Euclidean planar navigation via compatible dense blocks and exchanged stars	19-exchanges	强式涵盖	欧氏共享叶、稠密块与星形交换合为无重复计费的近似证明。
+a3-hyperbolic-configuration-sinks/README.md	foundations-bdcb7db.zip	A3: hyperbolic planar undirected navigation, ratio 48/(29−1/e)	19-exchanges	正文结论	双曲圆盘模型用度分拆强化配置上界，先证精确局部覆盖。
+a3-paid-pairs-and-cherries/README.md	frontiers-bdcb7db.zip	A3: paying for slack pairs and rewarding adjacent edges	19-exchanges	正文结论	松弛配对与相邻边联计，欧氏非平凡实例严格小于 408/263。
+a3-shared-leaf-exchanges/README.md	foundations-bdcb7db.zip	A3: paid stars can share their tight leaves	19-exchanges	强式涵盖	欧氏共享叶、稠密块与星形交换合为无重复计费的近似证明。
+a3-star-block-approximation/README.md	foundations-bdcb7db.zip	A3: Euclidean planar undirected navigation improves to 311/196	19-exchanges	强式涵盖	欧氏共享叶、稠密块与星形交换合为无重复计费的近似证明。
+a4-convex-finite-uniform/README.md	followup-26239bc.zip	A4: twelve exact finite LP-gap constants on convex-boundary uniform support	17-boundary	条件结论	一般临界测试先向内平移再扰动。n=28m 的计数余量为 4m(13−m)，仅 m=1,…,12 且最优解均匀凸边界。
+a4-hyperbolic-shell-resonance/README.md	followup-26239bc.zip	Hyperbolic A4: generic quadratic shell response and a linear resonant horizon	17-shells	条件结论	核对双曲余弦式、几乎处处小分母估计、两侧线性下降及 60 阶有限系数。另补整数八方向支撑证明。
+a4-native-deepest-line-obstruction/README.md	followup-26239bc.zip	In A4, even the unique deepest line can give arbitrarily bad pair depth	17-deepest	反例限定	唯一最深直线仍给差点对，三探针最优的原生实例。比较权重无须 LP 最优，不用作一般 LP 下界。
+a4-segment-depth-good-triples/README.md	followup-26239bc.zip	A4: a stronger weighted segment-depth bound from good triples	17-segment	既有推导	一般截线深度保留原有帽面或三元组条件。统一采用本章较强的加权界。
+a4-segment-depth-small-caps/README.md	followup-26239bc.zip	A4: a positive segment-depth guarantee from sampled two-point caps	17-segment	既有推导	一般截线深度保留原有帽面或三元组条件。统一采用本章较强的加权界。
+a4-smooth-shell/README.md	followup-26239bc.zip	A4: exact quadratic LP response near a dense spherical navigation shell	17-shells	条件结论	欧氏阈值 1/2 用二进估值排除零模，三阶余项与离散运输分开。径向尺度归一后允许非零均值。
+a4-three-cap-pairs/README.md	frontiers-bdcb7db.zip	A4: sharp three-cap pair counting, and a weighted segment-depth improvement	17-segment	正文结论	三点迹与线段深度分别复核，2.737483 仅用于 K=3 的上界。
+a5-tie-free-directed-hardness/README.md	foundations-bdcb7db.zip	A5: W[1]-hardness survives distinct global distances in O(log k) dimensions	19-dimension	正文结论	有向带参困难性保留全局距离互异与对数维。
+b1-all-split-representatives/README.md	foundations-bdcb7db.zip	An exponential representative obstruction for every maximal independent set and every half split	19-cubic-rows	正文结论	指数代表障碍量化到每个极大独立集与平衡半切，未推出任意算法下界。
+b2_pinned_lp/README.md	foundations-bdcb7db.zip	Portable exact regression for note 17's high-girth LP fixtures	20-quotient	修订核对	旧算例为筛选后的奇割，完整奇割闭包另用 41 条割认证 NO 值 8。
+b3-adaptive-stars/README.md	foundations-bdcb7db.zip	Adaptive star-access barrier for no-label planted triples	20-access	强式涵盖	自适应星与槽位模型统一到固定元数纯交互，访问下界限于指定接口。
+b3-blind-degree-linear-scale/README.md	foundations-bdcb7db.zip	Blind degree histories need linearly many predetermined bins in B3	20-degrees	强式涵盖	分箱历史的分布比较区分盲观测、带标签及预先固定的划分。
+b3-blind-degree-positive-fraction/README.md	foundations-bdcb7db.zip	A positive fraction of full-input degree-history bins is still blind	20-degrees	强式涵盖	分箱历史的分布比较区分盲观测、带标签及预先固定的划分。
+b3-cluster-basin/README.md	foundations-bdcb7db.zip	A full-input sublinear-seed obstruction for exact cluster message passing	20-expansion	条件结论	全输入簇消息的短支撑障碍按激活规则计，保留种子条件。
+b3-coalesced-odd-bootstrap-1493/README.md	foundations-bdcb7db.zip	B3: coalesced odd-slot occupancy, c ≥ 1.493	20-tree	正文结论	以占用合并、精确有限信道和收缩证明 c≥1.493 的统计极限。
+b3-compensated-collision-bootstrap-1503/FIT-1508.md	foundations-bdcb7db.zip	B3 exact critical-erasure recovery for every fixed c≥1.508, degree-zero/one occupancy fitter	20-tree	强式涵盖	较高密度的拟合与自举步骤保留各自回执，统一使用 1.493 端点，未向下外推。
+b3-compensated-collision-bootstrap-1503/FIT-1511.md	foundations-bdcb7db.zip	B3 planted overlap fitting strengthened by observed isolated vertices	20-tree	强式涵盖	较高密度的拟合与自举步骤保留各自回执，统一使用 1.493 端点，未向下外推。
+b3-compensated-collision-bootstrap-1503/README.md	foundations-bdcb7db.zip	B3 overlap fitting with compensated collision occupancy	20-tree	强式涵盖	较高密度的拟合与自举步骤保留各自回执，统一使用 1.493 端点，未向下外推。
+b3-compensated-logit-bootstrap-1502/README.md	foundations-bdcb7db.zip	B3 exact compensated logit-occupancy bootstrap c≥1.502	20-tree	强式涵盖	较高密度的拟合与自举步骤保留各自回执，统一使用 1.493 端点，未向下外推。
+b3-conditional-entropy-factor-safety/README.md	foundations-bdcb7db.zip	B3: sharp entropy-to-factor coarsening safety and an endpoint guard	20-compression	正文结论	条件熵损失与因子亲和度的比较需端点尾部条件，临界情形另证。
+b3-conditional-true-type-fitter/README.md	foundations-bdcb7db.zip	B3 conditional true-type fitting guard at density 1.51	20-tree	强式涵盖	较高密度的拟合与自举步骤保留各自回执，统一使用 1.493 端点，未向下外推。
+b3-conditioned-detection/README.md	foundations-bdcb7db.zip	No-label planted triples: a TV-zero region and strongly informative fits at density four	20-fixed-count	正文结论	无标签固定样本数，区分总变差、统计拟合与有效算法。
+b3-critical-asymmetric-erasure/README.md	foundations-bdcb7db.zip	Asymmetric cavity bits and an erased-boundary upper: B3 c=4 gap below 1.83×10⁻⁶	20-tree	强式涵盖	四星局部通道、边界先知与留半径拟合合并入树极限，数值夹逼另保留。
+b3-critical-confident-genie/README.md	foundations-bdcb7db.zip	B3 critical erasure: a four-symbol confidence genie tightens the upper bound	20-tree	强式涵盖	四星局部通道、边界先知与留半径拟合合并入树极限，数值夹逼另保留。
+b3-critical-erasure-bootstrap-1514/README.md	foundations-bdcb7db.zip	B3 exact fit+bootstrap c≥1.514	20-tree	强式涵盖	较高密度的拟合与自举步骤保留各自回执，统一使用 1.493 端点，未向下外推。
+b3-critical-erasure-bootstrap-1515/README.md	foundations-bdcb7db.zip	B3 conditioned true-profile fit and 1.515 bootstrap	20-tree	强式涵盖	较高密度的拟合与自举步骤保留各自回执，统一使用 1.493 端点，未向下外推。
+b3-critical-erasure-bootstrap-153/README.md	foundations-bdcb7db.zip	Exact B3 critical-erasure statistical limit at every fixed c ≥ 1.53	20-tree	强式涵盖	较高密度的拟合与自举步骤保留各自回执，统一使用 1.493 端点，未向下外推。
+b3-critical-erasure-bootstrap-157/README.md	foundations-bdcb7db.zip	Exact B3 critical-erasure recovery for every fixed c ≥ 1.57	20-tree	强式涵盖	较高密度的拟合与自举步骤保留各自回执，统一使用 1.493 端点，未向下外推。
+b3-critical-erasure-dense-label-gain/README.md	foundations-bdcb7db.zip	At density four, unlabeled reconstruction beats the null critical erasure law	20-tree	强式涵盖	四星局部通道、边界先知与留半径拟合合并入树极限，数值夹逼另保留。
+b3-critical-erasure-density-bootstrap/README.md	foundations-bdcb7db.zip	Extend the B3 critical-reconstruction limit down to c=7/4	20-tree	强式涵盖	较高密度的拟合与自举步骤保留各自回执，统一使用 1.493 端点，未向下外推。
+b3-critical-erasure-fitted-channel/README.md	foundations-bdcb7db.zip	Stronger c=4 critical reconstruction by the actual fitted color channel	20-tree	强式涵盖	四星局部通道、边界先知与留半径拟合合并入树极限，数值夹逼另保留。
+b3-critical-erasure-four-symbol-bracket/README.md	foundations-bdcb7db.zip	B3 density-four critical erasure: four-symbol bracket	20-tree	强式涵盖	四星局部通道、边界先知与留半径拟合合并入树极限，数值夹逼另保留。
+b3-critical-erasure-leave-radius/README.md	foundations-bdcb7db.zip	Leave-radius-out fitting closes almost all the planted c=4 critical reconstruction gap	20-tree	强式涵盖	四星局部通道、边界先知与留半径拟合合并入树极限，数值夹逼另保留。
+b3-critical-erasure-low-density/README.md	foundations-bdcb7db.zip	Low-density planted four-stars remain unresolvable without labels	20-shadow	正文结论	低密度四星不确定性只在已证总变差范围内传递。
+b3-critical-erasure-neighbor-genie/README.md	foundations-bdcb7db.zip	A strict critical planted incidence-reconstruction bound from unknown star colors	20-tree	强式涵盖	四星局部通道、边界先知与留半径拟合合并入树极限，数值夹逼另保留。
+b3-critical-erasure-ternary-report/README.md	foundations-bdcb7db.zip	B3 near critical pair erasure: keep the ambiguous local report	20-tree	强式涵盖	四星局部通道、边界先知与留半径拟合合并入树极限，数值夹逼另保留。
+b3-critical-erasure-tree-limit/README.md	foundations-bdcb7db.zip	Exact statistical limit for B3 critical common-pair erasure at every c ≥ 4	20-tree	强式涵盖	四星局部通道、边界先知与留半径拟合合并入树极限，数值夹逼另保留。
+b3-critical-erasure-tree-refinement/README.md	foundations-bdcb7db.zip	A six-level held-out local refinement nearly closes the c=4 four-star reconstruction bracket	20-tree	强式涵盖	四星局部通道、边界先知与留半径拟合合并入树极限，数值夹逼另保留。
+b3-critical-pair-erasure/README.md	foundations-bdcb7db.zip	Sharp full-incidence reconstruction scale for the nearly complete B3 pair shadow	20-shadow	正文结论	齐次与有界异质擦除统一为行均值的二阶预算，区分关联恢复与标签恢复。
+b3-degree-history-barrier/README.md	foundations-bdcb7db.zip	B3 planted and null remain indistinguishable from a growing full-input degree history	20-degrees	强式涵盖	分箱历史的分布比较区分盲观测、带标签及预先固定的划分。
+b3-degree-history-square-root/README.md	foundations-bdcb7db.zip	Degree-history blindness extends to every o(sqrt(n)) fixed bin count	20-degrees	强式涵盖	分箱历史的分布比较区分盲观测、带标签及预先固定的划分。
+b3-factor-optimal-coarsening/README.md	foundations-bdcb7db.zip	Sharp-order B3 factor-affinity coarsening and its optimal interior bin law	20-compression	正文结论	区分终端量化与内部因子压缩。检查分割原子、网格误差与最优性。
+b3-factor-tangent/README.md	foundations-bdcb7db.zip	B3 bootstrap: a factor-affinity tangent optimizer for report compression	20-compression	正文结论	区分终端量化与内部因子压缩。检查分割原子、网格误差与最优性。
+b3-inhomogeneous-pair-erasure/README.md	foundations-bdcb7db.zip	Critical exact incidence recovery under arbitrary bounded inhomogeneous pair erasure	20-shadow	正文结论	齐次与有界异质擦除统一为行均值的二阶预算，区分关联恢复与标签恢复。
+b3-joint-logit-bootstrap-1501/README.md	foundations-bdcb7db.zip	B3 jointly optimized logit-occupancy c≥1.501	20-tree	强式涵盖	较高密度的拟合与自举步骤保留各自回执，统一使用 1.493 端点，未向下外推。
+b3-latent-slot-type-bootstrap-14977/README.md	foundations-bdcb7db.zip	B3 latent-true-edge-type occupancy bootstrap at c=1.4977	20-tree	强式涵盖	较高密度的拟合与自举步骤保留各自回执，统一使用 1.493 端点，未向下外推。
+b3-linear-star-barrier/README.md	foundations-bdcb7db.zip	B3 needs linearly many adaptive star/slot accesses at density four	20-access	强式涵盖	自适应星与槽位模型统一到固定元数纯交互，访问下界限于指定接口。
+b3-pair-shadow-exact/README.md	foundations-bdcb7db.zip	The unweighted two-section exactly recovers the sparse B3 triple set	20-shadow	正文结论	完整无权二截面恢复三元边集，允许的随机模型不扩大到任意超图。
+b3-poisson-transfer/README.md	foundations-bdcb7db.zip	B3/B4：固定样本与独立边的同密度单向检测转移	20-fixed-count	适用边界	固定计数与独立边检测的转移有方向。同一密度重数需单独控制。
+b3-sharp-exact-recovery/README.md	foundations-bdcb7db.zip	B3 fixed-count planted triples: sharp logarithmic exact-recovery threshold	20-labels	强式涵盖	阈值首阶及汉明指数统一到留星方法与临界窗口。
+b3-sharp-hamming-exponent/README.md	foundations-bdcb7db.zip	B3 fixed-count planted triples: the sharp number of Hamming errors below exact recovery	20-labels	强式涵盖	阈值首阶及汉明指数统一到留星方法与临界窗口。
+b3-sos-hard-window/README.md	foundations-bdcb7db.zip	A full-input linear-degree SoS obstruction for the original B3 weight window	20-expansion	正文结论	原标签重量区间中的线性阶 SoS 障碍，适用证明系统有明确限制。
+b3-terminal-quantile-channels/README.md	foundations-bdcb7db.zip	B3: ordered terminal confidence channels, and when a random split helps	20-compression	正文结论	区分终端量化与内部因子压缩。检查分割原子、网格误差与最优性。
+b3-thinned-pair-shadow/README.md	foundations-bdcb7db.zip	Bounds for a truly Bernoulli-thinned pair shadow	20-shadow	正文结论	真实共同保留硬币下的稀释模型单列，重复槽位需重新加权。
+b4-rank-transfer/README.md	foundations-bdcb7db.zip	B4：秩保留随机化不把当前最坏情形装置变成 B3 分布	20-transfer	适用边界	秩保留随机化与种植分布的间隔，未排除其他分布归约。
+b5-small-target-weighted-rank/README.md	foundations-bdcb7db.zip	B5: sharp-order complete split rounds for sublinear residual targets, including heavy weighted rows	20-prices	正文结论	次线性目标与重行下完整分裂轮数，区分价格分布。
+ball-thresholds-and-precision/C1.md	followup-26239bc.zip	同一三维球样本覆盖多项式门槛：一个统一的双对数下界	10-clocks	既有推导	区分同一前缀与每个门槛另选样本。原多项式带包含于连续块结果。
+ball-thresholds-and-precision/C2.md	followup-26239bc.zip	自由球关联表的双向位长转移	11-product-precision	既有推导	双向精度转移逐侧成立，半径计为平方半径，未引入有理精确球面等号。
+ball-trace-clone-obstruction/README.md	foundations-bdcb7db.zip	C5: Certified exclusion of five neighborhoods for extending the original sharp fifteen-point sample	07-clones	有限证据	只排除既定十五点证书附近的五种克隆扩充。
+bend-exact-matching-certificate/README.md	foundations-bdcb7db.zip	A2：少量余边时的精确匹配下界，修正弯道端点表	19-weighted	适用边界	直线与弯道端口局部表保留，原固定切口不足以独立表示变量。
+c1-adaptive-digital-transverse-clock/README.md	followup-26239bc.zip	C1: a transversal-split clock for adaptive digital sheets	12-support	条件结论	自适应正交分裂按末段横截机会与各层最大拥挤量计费。正坐标模型拥挤量为零。
+c1-adaptive-terminal-crowding/README.md	followup-26239bc.zip	Adaptive sheets without intermediate crowding control	12-support	条件结论	翻转同胞后仅收末层拥挤，有限词仍付词长对数；无限词有界横截间隔可免拥挤。
+c1-affine-fibre-five/README.md	followup-26239bc.zip	Five shared slice controls eliminate the varying-length escape	12-fibres	既有推导	检验五项切片共享；独立纤维不必具备共享参数。
+c1-all-radii-expiring-cones/README.md	followup-26239bc.zip	C1: polynomially accurate outsider cones at all radius scales	11-contacts	条件结论	外部见证随当前球半径失效，任意半径按方向精度的对数收费，最近锥组合至多取三项。
+c1-allball-axial/README.md	followup-26239bc.zip	Common-core C1 prefixes: the double logarithm is sharp for *all* balls on this sample	12-support	条件结论	指定共核序列允许全部球的积分上界给出多项式带上的最弱门槛。不能推广到任意点列。
+c1-allball-matched/README.md	followup-26239bc.zip	Sharp all-ball scale budget and exceptional set on a matched odometer	10-parent	既有推导	全部球上界与指定父块窗口下界合用，保留窗口间隔要求。
+c1-allball-stretched-windows/README.md	followup-26239bc.zip	Sharp stretched polynomial-window profiles for all balls	10-parent	既有推导	全部球上界与指定父块窗口下界合用，保留窗口间隔要求。
+c1-allr-spread/README.md	followup-26239bc.zip	C1 mass spread: exceptional centers and the entire iid threshold profile	12-support	条件结论	固定分布在全尺度有质量扩散时，逐中心失败概率指数小，允许修补例外中心，得到同一独立样本的全门槛。
+c1-allshift-affine/README.md	followup-26239bc.zip	Beyond global rectangles: oblique linear constraints and local menus	12-couplings	既有推导	斜向线性耦合单列，不扩到任意耦合。
+c1-allshift-circumseparation/README.md	followup-26239bc.zip	Through-sphere crowding on both sides of the hit–hit–marker plane	12-variance	既有推导	三点穿球的拥挤条件须核对两侧竞争表。
+c1-allshift-clock/README.md	followup-26239bc.zip	A truncated clock hits the entire union of horizontal shifts	12-pools	既有推导	截停按给定联合移位的实际占用质量计费。
+c1-allshift-coarse-runs/README.md	followup-26239bc.zip	Forward reuse on the actual hits: no common word or shift schedule	12-runs	既有推导	递推只取实际命中且共同测试不必固定。
+c1-allshift-drift/README.md	followup-26239bc.zip	Moving couplings: sublinear prefix-rank drift, even with all pivot positions occupied	12-couplings	既有推导	移动耦合保留次线性秩漂移的前提。
+c1-allshift-expiry/README.md	followup-26239bc.zip	A genuine three-dimensional expiry bank defeats the release-core proof	12-expiring	既有推导	过期表给受限模型的反例，不能推出自由点集困难。
+c1-allshift-gaps/README.md	followup-26239bc.zip	All complete-shift submenus: a logarithmic average cost per shift	12-shifts	既有推导	完整位移子菜单只按实际间隔收费。
+c1-allshift-inverse/README.md	followup-26239bc.zip	Simultaneous inverse: nested packs of hits that no coarser test can join	12-variance	既有推导	保留筛后命中的嵌套与几乎每个标记的量词。
+c1-allshift-marker-mass/README.md	followup-26239bc.zip	Residual geometry for nearly every marker, not one chosen witness	12-variance	既有推导	保留筛后命中的嵌套与几乎每个标记的量词。
+c1-allshift-marker-payment/README.md	followup-26239bc.zip	Geometric marker payment beyond supported coarser runs	12-runs	既有推导	几何付费和首次可用门槛均在给定非线性菜单上。
+c1-allshift-nonlinear/README.md	followup-26239bc.zip	Nonlinear menus: only first availability on each release chain is expensive	12-runs	既有推导	几何付费和首次可用门槛均在给定非线性菜单上。
+c1-allshift-physical-crowding/README.md	followup-26239bc.zip	Actual spherical crowding forced by unsupported spanning triples	12-variance	既有推导	物理球拥挤条件是失败的必要条件。
+c1-allshift-rank/README.md	followup-26239bc.zip	Whole horizontal widening in rank five: no balance assumption	12-shifts	既有推导	秩五来自球提升，水平展宽的完整表和稀疏矩形分开。
+c1-allshift-rectangles/README.md	followup-26239bc.zip	Sparse Cartesian menus: a rank-five obstruction without completion	12-couplings	既有推导	秩五来自球提升，水平展宽的完整表和稀疏矩形分开。
+c1-allshift-recurrence/README.md	followup-26239bc.zip	A moving-diagonal bypass and a different obstruction from word recurrence	12-couplings	既有推导	联合覆盖、复现、反对角饱和的假设不可互换。
+c1-allshift-repair/README.md	followup-26239bc.zip	One shared sample repairs the entire union pointwise	12-shifts	既有推导	联合覆盖、复现、反对角饱和的假设不可互换。
+c1-allshift-saturation/README.md	followup-26239bc.zip	The moving opposite diagonal: saturation instead of drift	12-couplings	既有推导	联合覆盖、复现、反对角饱和的假设不可互换。
+c1-allshift-stopping/README.md	followup-26239bc.zip	Starting the clock at the first occupied ancestor	12-shifts	既有推导	按首次占用、稀疏菜单或单调过渡分别截停。
+c1-allshift-submenu/README.md	followup-26239bc.zip	An arbitrary submenu of complete shifts	12-shifts	既有推导	按首次占用、稀疏菜单或单调过渡分别截停。
+c1-allshift-transition/README.md	followup-26239bc.zip	One monotone width transition: polylogarithmic in the number of levels	12-shifts	既有推导	按首次占用、稀疏菜单或单调过渡分别截停。
+c1-allshift-two-sided/README.md	followup-26239bc.zip	Expiry and arbitrary two-sided menus with diverging active runs	12-runs	既有推导	双向与典型分布版本均保留稀疏例外项。
+c1-allshift-typical/README.md	followup-26239bc.zip	Entire union of shifts with typical rather than worst-case balance	12-pools	既有推导	双向与典型分布版本均保留稀疏例外项。
+c1-allshift-variance-packing/README.md	followup-26239bc.zip	Exact artificial-ball obstruction: a finite packing of variance witnesses	12-variance	既有推导	方差判据对辅助球充要，未推广为自由实现判据。
+c1-angular-reuse-all/README.md	followup-26239bc.zip	Almost repeated angular columns, unrestricted balls	11-contacts	条件结论	球心无界时须另限近正交带的列数，改善列内多重度项还要求跨壳层的投影对方向分离。
+c1-angular-reuse-robust/README.md	followup-26239bc.zip	Angular reuse without exact repeated rays, for bounded test centers	11-contacts	条件结论	有界球心下保留 Cδ≤Δ²/R，列径向缺口与各壳权重分别计费。
+c1-angular-reuse/README.md	followup-26239bc.zip	Common angular columns on concentric shells: an all-ball reuse obstruction	03-shallow	既有推导	精确共射线按壳层权重计价，角扰动推广见第 11 章。
+c1-braided-core/README.md	followup-26239bc.zip	Heavy in both banks: a robust common support for the braided tables	10-transverse	既有推导	相邻交叉只针对指定父子分裂，保留填充与额外深度成本。
+c1-braided-depth/README.md	followup-26239bc.zip	Arbitrary fixed depth of pairwise transverse exchange banks	10-transverse	既有推导	相邻交叉只针对指定父子分裂，保留填充与额外深度成本。
+c1-braided-fans/README.md	followup-26239bc.zip	Braided exchange tables: two polynomial thresholds with crossing, balanced fibres	10-transverse	既有推导	相邻交叉只针对指定父子分裂，保留填充与额外深度成本。
+c1-braided-padding/README.md	followup-26239bc.zip	Depth padding removes the gap conditions for three prescribed powers	10-transverse	既有推导	相邻交叉只针对指定父子分裂，保留填充与额外深度成本。
+c1-braided-relay/README.md	followup-26239bc.zip	Angular relay: adjacent-row transversality without depth decay	10-transverse	既有推导	相邻交叉只针对指定父子分裂，保留填充与额外深度成本。
+c1-braided-renewal/README.md	followup-26239bc.zip	One atomless law, rational prefixes and almost-everywhere transverse logarithmic scales	10-renewal	既有推导	同一无原子律与其有理访问序列分开。
+c1-braided-transverse/README.md	followup-26239bc.zip	Three transverse powers: each deeper heavy row crosses both earlier partitions	10-transverse	既有推导	多个预定幂次与所有多项式门槛分开，依赖同时行数。
+c1-braided-triple/README.md	followup-26239bc.zip	Three prescribed powers with adjacent crossing and a common heavy core	10-transverse	既有推导	多个预定幂次与所有多项式门槛分开，依赖同时行数。
+c1-braided-width/README.md	followup-26239bc.zip	A growing number of transverse powers; sharp width loss in the exchange product	10-transverse	既有推导	多个预定幂次与所有多项式门槛分开，依赖同时行数。
+c1-cantor-guard-release/README.md	followup-26239bc.zip	Dynamic disk-prefix: a release budget even for Cantor-spaced centers	12-dynamic	既有推导	释放次序对给定磁盘前缀的约束。
+c1-cantor-sparse/README.md	followup-26239bc.zip	Sparse iid thresholds: one law with diverging gain at every intermediate scale	12-support	条件结论	稀疏窗口保留专门的迭代对数速率。后续长偏移与抗删除结果的定量分母不同。
+c1-cantor/README.md	followup-26239bc.zip	One atomless law, unit balls, and all large iid thresholds in three dimensions	10-clocks	既有推导	固定无原子律的质量门槛，另核独立样本与受控访问的区别。
+c1-cell-simplex/README.md	followup-26239bc.zip	C1: actual feasible cells contain simultaneous volume proxies	12-residual	条件结论	严格有理球族在凸安全胞内取最大体积四面体，至少保留 1/125 相对体积。外侧以切平面内缩，未承诺整个原胞。
+c1-column-normal-resonance/README.md	followup-26239bc.zip	Near-circle columns: a necessary tangent resonance for adversarial normal jitter	11-contacts	条件结论	近圆列有界格式法向曲线，M 只数狭窄切向窗内的标签。角间隔与二阶导界不可删。
+c1-common-core/README.md	followup-26239bc.zip	Shared C1 prefixes: one near-full common core, one accumulation point, controlled precision	12-support	条件结论	单积点的有理共核点列，保留精度和收敛条件。与任意连续块定理分开。
+c1-compact-odometer/README.md	followup-26239bc.zip	One compact three-dimensional odometer: all intervals, all thresholds, common-core unit balls	10-clocks	既有推导	稠密访问依赖时钟，不直接推出独立抽样结论。
+c1-cones-meromorphic-revolution/README.md	followup-26239bc.zip	C1: cones and surfaces of revolution, including infinity and singular tips	12-separation	条件结论	固定解析锥线、亚解析旋转面与亚纯端点。常数可依赖曲线，不允许本性奇点。
+c1-contact-dictionary/README.md	followup-26239bc.zip	C1: two absolute blockers versus exponentially many relative blockers	11-contacts	条件结论	共同的绝对容差字典与逐命中单首幂差付费区分；全局开销在指定共切表上指数增长。
+c1-cospherical-mixture-nets/README.md	followup-26239bc.zip	Strong ball nets for arbitrary mixtures of cospherical and planar pieces	12-support	条件结论	球面或平面分片按质量平方根分配门槛，余部按 VC 界收费，余重小于一半门槛时可忽略。
+c1-darboux-closure/README.md	followup-26239bc.zip	C1: the 14-column necessary condition	12-residual	条件结论	十四列秩亏的积分障碍。正则点微扰成简单谱，奇异点先反演为二次曲面。逐门槛不能代替积分。
+c1-darboux-complex/README.md	followup-26239bc.zip	C1: the conjugate-pair Darboux chamber	12-residual	既有推导	简单谱的实与共轭分支均用于同样本积分界，逐门槛有单独估计。
+c1-darboux-rank-obstructions/README.md	followup-26239bc.zip	C1: lift rank, the singular Darboux locus, and a distinction about inversion	12-residual	条件结论	两式独立时无位长限制的线性网。单式有实射影奇点可移至无穷远，光滑截面另证。
+c1-darboux-real-simple-spectrum/README.md	followup-26239bc.zip	C1: the real simple-spectrum Darboux chambers	12-residual	既有推导	简单谱的实与共轭分支均用于同样本积分界，逐门槛有单独估计。
+c1-deep-lex-budget/README.md	followup-26239bc.zip	C1: arbitrarily unbalanced lexicographic charts, all radii	12-support	条件结论	任意深度非平衡树仍要求层内坐标、一般方向和足够小的递归相似比。
+c1-description-exchange/README.md	followup-26239bc.zip	Description-budget thinning for one hereditary C1 sequence	10-fibres	既有推导	描述预算与确定性剪切限制不同，均保留原坐标选择条件。
+c1-deterministic-shear/README.md	followup-26239bc.zip	A deterministic sheared reservoir: no recurrent pairs, yet bounded rank	12-reshuffle	既有推导	描述预算与确定性剪切限制不同，均保留原坐标选择条件。
+c1-disk-prefix-local-avalanche/README.md	followup-26239bc.zip	C1: local avalanche and diffuse ages for ordered planar disks	12-history	既有推导	局部年龄分散仅给硬次序的必要条件。
+c1-dynamic-three-release/README.md	followup-26239bc.zip	C1 dynamic disks: the three-release obstruction	12-dynamic	既有推导	释放次数与路径优先级按各自参数计数。
+c1-dynamic-two-priority-tree/README.md	followup-26239bc.zip	Dynamic disks realize two independent priorities on every rooted tree	10-random-priorities	既有推导	释放次数与路径优先级按各自参数计数。
+c1-exchange-depth-budget/README.md	followup-26239bc.zip	Beyond the square-root exponent, and a radix-depth barrier	10-tilings	既有推导	任意步长、深度与可删比例依赖原方案，伸缩带不等于全门槛。
+c1-exchange-stretched/README.md	followup-26239bc.zip	One 3D unit-ball sample for stretched-exponential thresholds	10-fibres	既有推导	任意步长、深度与可删比例依赖原方案，伸缩带不等于全门槛。
+c1-fibre-calendar/README.md	followup-26239bc.zip	A single sparse hereditary sequence, even with access to deleted sites	10-fibres	既有推导	任意步长、深度与可删比例依赖原方案，伸缩带不等于全门槛。
+c1-fibre-jets/README.md	followup-26239bc.zip	C1: the sparse line roster itself obstructs bounded-degree fibre lifts	12-powers	条件结论	逐列可换有界次数有理映射，需正比例精确重线；由三纤维六个独立喷射排除。
+c1-free-tree-overlap/README.md	followup-26239bc.zip	Arbitrary intervals meeting windows on tree paths cannot carry all scales	12-priorities	既有推导	任意步长、深度与可删比例依赖原方案，伸缩带不等于全门槛。
+c1-full-grid-all-balls/README.md	followup-26239bc.zip	C1: all off-table balls on the full tangent-line label sample	12-support	条件结论	原切线全格等权、无克隆，k 高于深度常数倍时所有球具有线性网。
+c1-gap-reversal/README.md	followup-26239bc.zip	Reversing gaps: hereditary stretched thresholds with arbitrary odd strides in range	10-fibres	既有推导	任意步长、深度与可删比例依赖原方案，伸缩带不等于全门槛。
+c1-head-erasure/README.md	followup-26239bc.zip	Head erasure: a single binary roster for the full polynomial band	12-head	既有推导	完整删前缀、稀疏限制及按实际质量付费分列。
+c1-head-obstruction/README.md	followup-26239bc.zip	A seven-label obstruction and density bound for head erasure	12-head	既有推导	完整删前缀、稀疏限制及按实际质量付费分列。
+c1-head-sparse/README.md	followup-26239bc.zip	Arbitrary sparse head-erasure tests still lose a logarithmic band in rank five	12-head	既有推导	完整删前缀、稀疏限制及按实际质量付费分列。
+c1-head-weighted/README.md	followup-26239bc.zip	Sparse head erasure at its actual mass, with arbitrary weights	12-head	既有推导	完整删前缀、稀疏限制及按实际质量付费分列。
+c1-hereditary-exchange/README.md	followup-26239bc.zip	Hereditary exchange: keeping the logarithmic gain after arbitrary deletions	10-fibres	既有推导	保留删点后仍须在原母表中的约束。
+c1-horizontal-widening-thinning/README.md	followup-26239bc.zip	Horizontal widening: an all-scales cost bound even after arbitrary thinning	12-pools	既有推导	保留删点后仍须在原母表中的约束。
+c1-iid-erasure/README.md	followup-26239bc.zip	The occupancy law survives adaptive erasures on near-exponential windows	10-occupancy	既有推导	独立同分布的偏移窗口、删点、矩和坐标位长分别计量。
+c1-iid-log-moments/README.md	followup-26239bc.zip	Sharp start-window transition for iid ball nets at superlinear log moments	11-log-moments	既有推导	独立同分布的偏移窗口、删点、矩和坐标位长分别计量。
+c1-iid-long-starts/README.md	followup-26239bc.zip	Fixed iid law, almost exponentially many starting indices	10-occupancy	既有推导	独立同分布的偏移窗口、删点、矩和坐标位长分别计量。
+c1-iid-occupancy/README.md	followup-26239bc.zip	One iid law: superlinear strong nets down to every diverging threshold	10-occupancy	既有推导	独立同分布的偏移窗口、删点、矩和坐标位长分别计量。
+c1-iid-precision-bridge/README.md	followup-26239bc.zip	Finite entropy, rare iid windows and the logarithmic-bit problem	11-log-moments	既有推导	独立同分布的偏移窗口、删点、矩和坐标位长分别计量。
+c1-independent-tree/README.md	followup-26239bc.zip	Independent admission and release on an arbitrary tree: the integrated obstruction	12-priorities	既有推导	任意树路径保留两次独立准入与释放条件。
+c1-isotropic-columns/README.md	followup-26239bc.zip	A full-dimensional smoothed result on the tangent-line sample	12-support	条件结论	均匀实心球抖动共享抽样，幅度在样本依赖窗口内；并非任意噪声。
+c1-kinetic-expiry/README.md	followup-26239bc.zip	Why the interleaved meridian fan expires: all-ball localization to one parent	10-meridians	既有推导	仅对应指定子午面点集，所有球上界与构造见证分开。
+c1-kinetic-fan/README.md	followup-26239bc.zip	A single logarithm from genuinely split meridian fans	10-meridians	既有推导	仅对应指定子午面点集，所有球上界与构造见证分开。
+c1-kinetic-guards/README.md	followup-26239bc.zip	Bracketing horizontal guards remove the parent-count surcharge	10-meridians	既有推导	仅对应指定子午面点集，所有球上界与构造见证分开。
+c1-lacunary-disk-prefix-history/README.md	followup-26239bc.zip	C1: ordered planar disk history is a gate for fully nonlinear thin height graphs	12-history	既有推导	盘序列的历史只给必要条件，不声称充分。
+c1-last-heavy-cell-mass-clock/README.md	followup-26239bc.zip	C1: stop the spatial clock at the last heavy cell	12-support	条件结论	末个重格的信息增量给定量逆命题，重原子单列。存在长终段不蕴含对数困难。
+c1-mass-spread/README.md	followup-26239bc.zip	C1: a local mass-spread obstruction for actual 3D point samples	12-support	条件结论	各重邻域的法向外扩质量给出线性网，允许低维奇异分布。
+c1-matched-stretched-windows/README.md	followup-26239bc.zip	Stretched exact-mass windows inside every prescribed polynomial band	10-parent	既有推导	父块与窗宽依赖保留，准确质量按同一输入核。
+c1-matched-windows/README.md	followup-26239bc.zip	Programmable exact-mass windows on one 3D unit-ball support	10-parent	既有推导	父块与窗宽依赖保留，准确质量按同一输入核。
+c1-mixing-odometer/README.md	followup-26239bc.zip	A causal iid-driven process with deterministic all-window strong-net bounds	10-clocks	既有推导	访问过程为独立源的因果因子，非逐点独立。
+c1-movable-rank-inverse/README.md	followup-26239bc.zip	C1: a movable-rank inverse theorem for arbitrary free ball witnesses	12-residual	条件结论	单门槛用 25 元组排除秩≤12，整段用 14 元组排除秩≤13。共同参数维数分别为 24 与 13。
+c1-nested-arbitrary-balls/README.md	followup-26239bc.zip	C1: all cross-node balls on separated nested cylinder digit tables	10-sphere-template	既有推导	层间任意球控制要求规定的嵌套分离。
+c1-odometer-iid/README.md	followup-26239bc.zip	Odometer addendum: iid transfer down to the logarithmic threshold	10-clocks	既有推导	固定序列、奇步长与独立样本三种保证各自保留门槛范围。
+c1-odometer-step/README.md	followup-26239bc.zip	A simultaneous growing menu of odd strides	10-clocks	既有推导	固定序列、奇步长与独立样本三种保证各自保留门槛范围。
+c1-odometer-stretched/README.md	followup-26239bc.zip	A single rational odometer sequence for stretched-exponential thresholds	10-clocks	既有推导	固定序列、奇步长与独立样本三种保证各自保留门槛范围。
+c1-offgrid-price/README.md	followup-26239bc.zip	C1: relative price for one witness, against unrestricted outsider balls	11-contacts	条件结论	相对价格以单首球幂度量，离格参考可在见证之后选，未推广到任意重标。
+c1-one-axis-free/README.md	followup-26239bc.zip	Only one axis needs precision, even for adversarial near-circle columns	12-separation	条件结论	多项式部分由单轴精度定理加强，代数分支和近圆扰动保留原格式与角间隔。
+c1-orthogonal-product-nets/README.md	followup-26239bc.zip	C1: complete orthogonal products have linear strong nets, even with arbitrary weights	12-support	条件结论	所有坐标组合须可选，权重无需独立，完整正交乘积共用所有 ℓp 的网。
+c1-parallel-fibre-tensor/README.md	followup-26239bc.zip	A three-dimensional obstruction to a common interval fibre product	12-fibres	既有推导	共用纤维高度是限制；允许非线性仍需满足共同平行结构。
+c1-parallel-nonlinear-tensor/README.md	followup-26239bc.zip	Arbitrary nonlinear parallel fibres cannot tensor a full logarithm	12-fibres	既有推导	共用纤维高度是限制；允许非线性仍需满足共同平行结构。
+c1-parent-spectrum/README.md	followup-26239bc.zip	Parent multiplexing: sharp all-ball windows up to linear log width	10-parent	既有推导	父块复用计入同一组点上的全体球。
+c1-periodic-exchange/README.md	followup-26239bc.zip	Periodic thinning, arbitrary strides and circuit masks for one C1 sequence	10-fibres	既有推导	周期稀疏化按步长与可用位置的关系计费。
+c1-power-entropy/README.md	followup-26239bc.zip	C1: five power coordinates cannot carry even a cherry-picked dense line dictionary	12-powers	条件结论	共享五维有界次数空间，允许删行及次指数额外命中。仅排除指定直线表中的高横截数。
+c1-prefix-erasure-profile/README.md	followup-26239bc.zip	Random disk priorities: the sharp price of arbitrary post-order erasures	10-random-priorities	既有推导	先抽随机次序再删点，区分给定与对抗删法。
+c1-prefix-random-resilience/README.md	followup-26239bc.zip	Random priority makes prefix nets linear, even after seeing and editing the order	10-random-priorities	既有推导	先抽随机次序再删点，区分给定与对抗删法。
+c1-price-interpolation/README.md	followup-26239bc.zip	C1: sharp local price dictionary interpolation	11-contacts	条件结论	单见证相对价格的上下界同阶 m log(2d/m)，适用 1≤m≤d，和全局所需字典数区分。
+c1-principal-curvature-missing-scale/README.md	followup-26239bc.zip	C1: a missing scale on analytic surfaces away from umbilics	12-residual	既有推导	曲率线图册只对指定正则片；孤立脐点另需首项条件。
+c1-radial-window/README.md	followup-26239bc.zip	Radial lifts of moving halfplane windows: sharp double log for the entire ball family	12-radial	既有推导	运动窗口用共同样本，不混同任意半径与轴线。
+c1-random-reuse-matching/README.md	followup-26239bc.zip	Independent high-radix reuse can become easy by simultaneous matching	10-reuse	既有推导	独立打乱、池内相关与临界常数保留各自分布。
+c1-random-reuse-transition/README.md	followup-26239bc.zip	Sharp transition for independent reuse, including the full interval menu	10-reuse	既有推导	独立打乱、池内相关与临界常数保留各自分布。
+c1-rational-separated/README.md	followup-26239bc.zip	C1: rational profiles, including narrowing horns and surfaces of revolution	12-separation	条件结论	共同有理分母的全长尺度；限定在有界正分母区间时正文给出直接证明。
+c1-reshuffled-pools/README.md	followup-26239bc.zip	How many endpoint roles must move in a reshuffled copy bank?	12-reshuffle	既有推导	独立打乱、池内相关与临界常数保留各自分布。
+c1-reshuffled-rank/README.md	followup-26239bc.zip	Independent address reshuffling typically forces growing sign rank	12-reshuffle	既有推导	独立打乱、池内相关与临界常数保留各自分布。
+c1-resonant-comb/README.md	followup-26239bc.zip	C1: resonant binary combs attain the full *pointwise* logarithm	12-support	条件结论	极端径向间隔仍能满足单门槛对数下界。共用组合对应后缀截半空间，不能援引于全门槛。
+c1-reuse-critical/README.md	followup-26239bc.zip	Independent reuse: exact leading constants throughout the critical strip	10-reuse	既有推导	独立打乱、池内相关与临界常数保留各自分布。
+c1-saddle-all-ball-scales/README.md	followup-26239bc.zip	C1: every ball on a bounded saddle misses a scale	12-residual	条件结论	有界鞍面的双曲坐标受控时适用积分估计，分开原坐标有理和变换后对数跨度两种条件。
+c1-saddle-contact/README.md	followup-26239bc.zip	C1: stationary saddle contacts and a forbidden table at arbitrary scales	12-residual	条件结论	驻点坐标下对笛卡尔子表的任意排列禁形，不假设查询正切。只对给定鞍面参数。
+c1-seven-pair-widening-obstruction/README.md	followup-26239bc.zip	Three scales already obstruct a natural widening of the dynamic tree construction	12-expiring	既有推导	七对阻碍仅针对指定展宽表。
+c1-sharp-data-shells/README.md	followup-26239bc.zip	How many concentric data shells buy a logarithm?	03-shallow	既有推导	壳层数和方向复用分开，不限球心的扰动另有条件。
+c1-shear-colours/README.md	followup-26239bc.zip	Even finitely many independently inverted pencils cannot realize the shear	12-pencils	既有推导	保留共同高度、颜色选择或剪切图册条件。
+c1-shear-contact/README.md	followup-26239bc.zip	Local shape obstruction for the correlated shear, independent of all scales	11-clouds	既有推导	保留共同高度、颜色选择或剪切图册条件。
+c1-shear-defect/README.md	followup-26239bc.zip	A constant common-height defect even with unconstrained shear sites	12-pencils	既有推导	保留共同高度、颜色选择或剪切图册条件。
+c1-shear-pencil/README.md	followup-26239bc.zip	A short voltage walk excludes parallel or concurrent shear fibres	12-pencils	既有推导	保留共同高度、颜色选择或剪切图册条件。
+c1-skew-independent-pools/README.md	followup-26239bc.zip	Horizontal widening with arbitrarily biased independent refinements	12-pools	既有推导	用实际条件质量替代均匀假设，删行仍需满足所列支持条件。
+c1-sparse-conditional-entropy/README.md	followup-26239bc.zip	Sparse horizontal widening via conditional information	12-pools	既有推导	用实际条件质量替代均匀假设，删行仍需满足所列支持条件。
+c1-sparse-exchange/README.md	followup-26239bc.zip	Arbitrary sparse restrictions by moving only survivor paths	10-fibres	既有推导	用实际条件质量替代均匀假设，删行仍需满足所列支持条件。
+c1-strip-power-rank/README.md	followup-26239bc.zip	An exact rank-six obstruction to transferring planar strip powers to 3D balls	12-powers	既有推导	用端点二个左逆加强为精确最大元误差 1/4。
+c1-strip-sign-rank/README.md	followup-26239bc.zip	一张六点、四方向的条带表不能转成三维球	12-powers	已核入书	六点四序覆盖互补类，三序不足，任意严格条带可升到四维。
+c1-tangent-localization/README.md	followup-26239bc.zip	Arbitrary small perturbations of the tangent-line chart localize to disjoint columns	12-support	条件结论	先按分离列局部化。每点替换 w 次后门槛须达 Cw(d+1)，余项按各列真实网相加。
+c1-thick-core-forced-contacts/README.md	followup-26239bc.zip	C1: logarithmic depth pricing and forced sphere contacts	11-contacts	条件结论	代理点须对所有未命中安全。按实际相对深度分配权重，后续任意半径锥判据加强了可比半径分支。
+c1-thinned-product-pivot-gaps/README.md	followup-26239bc.zip	C1: hitting thinned products via one repair coordinate	12-support	条件结论	单修复轴按 g 收费，两轴按 1+log g；只需逐纤维控制最长连续空段。
+c1-transverse-jets/README.md	followup-26239bc.zip	C1: moving mixed jets and concentration at normal contact	12-residual	条件结论	在每块查询矩形上有一项偏导不变号且比值有界。只局部化非横截余部。
+c1-umbilic-and-regular-quadrics/README.md	followup-26239bc.zip	C1: through isolated umbilics, including the whole triaxial ellipsoid	12-residual	条件结论	固定解析片的例外脐点须有首项简单角零点且无迹 Hessian 不消失。紧正则二次曲面另含于统一结果。
+c1-unconditional-horizontal-widening/README.md	followup-26239bc.zip	Unconditional sparse horizontal widening: prediction and an opposite-prefix clock	12-pools	既有推导	任意稀疏水平展宽仍限定原始地址结构。
+c1-uniform-algebraic-separation/README.md	followup-26239bc.zip	C1: uniform algebraic separation, arbitrary rotational profiles, cones and cylinders	12-separation	条件结论	定次数代数旋转面、柱面与锥面，允许输入依赖的实系数，要求笛卡尔位置有多项式位长。
+c1-uniform-all-quadrics/README.md	followup-26239bc.zip	C1: the degree-two obstruction and its inverse for free samples	12-residual	强式涵盖	二次式属于十四维 Darboux 空间。覆盖结论按各组大小的平方根分配门槛。
+c1-uniform-one-sheet-hyperboloids/README.md	followup-26239bc.zip	C1: arbitrary one-sheet hyperboloids and the two long confocal axes	12-residual	既有推导	单叶双曲面属于统一二次曲面障碍。
+c1-uniform-rational-meridians/README.md	followup-26239bc.zip	C1: uniform even for degenerating rational meridians	12-separation	强式涵盖	有理母线消参得到有界次数代数曲线，轴上点单列。分母不能在所用参数处为零。
+c1-uniform-triaxial-ellipsoids/README.md	followup-26239bc.zip	C1: all triaxial ellipsoids, uniformly through both degenerations	12-residual	强式涵盖	任意三轴椭球都是单个二次式，统一常数不依赖轴长或谱隙。
+c1-uniform-two-sheet-hyperboloids/README.md	followup-26239bc.zip	C1: sample-dependent two-sheet hyperboloids, both sheets and infinity	12-residual	强式涵盖	允许两叶同时占用，归入同一二次式。无须将无限远的极点当作普通点。
+c1-weighted-sparse-scale-budget/README.md	followup-26239bc.zip	C1: a scale budget for sparse witness ranges under arbitrary clone weights	12-support	条件结论	任意克隆权重在稀疏表中的积分成本由中间权带控制，不假定表覆盖所有球。
+c1-window-tilings/README.md	followup-26239bc.zip	An exact nested tiling inside every scheduled window	10-tilings	既有推导	精确质量铺砌只在给定窗口日程成立。
+c2-bent/README.md	followup-26239bc.zip	C2: bent stacks, independently varying through tangency	11-product-collapse	既有推导	三维完整乘积表的二次位长下界包含先前较弱结论，折弯与共线只作证明步骤。
+c2-bowl/BENDING.md	followup-26239bc.zip	Arbitrary radii: a necessary bending condition with no negative-kink exception	11-product-precision	强式涵盖	假设的次二次位长序列已被排除，弯曲必要条件不再另作非空结论。
+c2-bowl/EXPONENTIAL.md	followup-26239bc.zip	Polynomial tails in the leaf count for logarithmic bit budgets	11-product-precision	强式涵盖	线性位长的完整乘积表不存在，不单列条件弯曲尾界。
+c2-bowl/PATCH.md	followup-26239bc.zip	Short queries alone: long nonplanar arcs, curvature up to the focal limit	11-product-precision	强式涵盖	局部曲率与横向子集条件可删，由完整表单侧下界直接推出。
+c2-bowl/README.md	followup-26239bc.zip	C2: a power-curvature obstruction beyond planar fibres	11-product-precision	强式涵盖	逐纤维幂曲率夹逼非必需，完整表需二次位长。
+c2-bowl/TRIPLES.md	followup-26239bc.zip	No prescribed ordering or trajectory: a discrete curvature test	11-product-precision	强式涵盖	等半径弯曲三元组的避免假设不再需要。
+c2-coaxial/LOG.md	followup-26239bc.zip	Coaxial cost Ω(m²/log m) through tangency	11-product-precision	强式涵盖	对数窗口限制可删，所有同轴渐变比由二次界覆盖。
+c2-coaxial/README.md	followup-26239bc.zip	C2 at and across tangency: a common axis with slow taper	11-product-precision	强式涵盖	同轴和缓变只是完整表特例，切点处同样成立。
+c2-collapse/CLOSURE.md	followup-26239bc.zip	The depth-m product table has no linear-bit ball realization in 3D	11-product-collapse	既有推导	三维完整乘积表的二次位长下界包含先前较弱结论，折弯与共线只作证明步骤。
+c2-collapse/COLLINEAR.md	followup-26239bc.zip	The one-sided collinear input directly from the contraction and chord lemmas	11-product-collapse	既有推导	三维完整乘积表的二次位长下界包含先前较弱结论，折弯与共线只作证明步骤。
+c2-collapse/HULL.md	followup-26239bc.zip	Common projected hulls and the square-over-log bound	11-product-collapse	既有推导	三维完整乘积表的二次位长下界包含先前较弱结论，折弯与共线只作证明步骤。
+c2-collapse/QUANTITATIVE.md	followup-26239bc.zip	Quantitative obstruction: Ω(m^{3/2}) bits for the whole table	11-product-collapse	既有推导	三维完整乘积表的二次位长下界包含先前较弱结论，折弯与共线只作证明步骤。
+c2-collapse/README.md	followup-26239bc.zip	Convexification forces local collapse of the mixed score matrix	11-product-collapse	既有推导	三维完整乘积表的二次位长下界包含先前较弱结论，折弯与共线只作证明步骤。
+c2-comb-sharpness/README.md	followup-26239bc.zip	C2: the same hard trace table on two one-cluster geometries	11-concentration	条件结论	同一截断硬表可用三维二次位长或四维对数位长单位球，单簇允许损失不同。精度下界按缩放逐轮迭代。
+c2-compass/README.md	followup-26239bc.zip	All-integer balls, including the radii themselves	11-parabolic	既有推导	整数半径须额外舍入，不能只清平方半径分母。
+c2-cross/MASKS.md	followup-26239bc.zip	Crossing arbitrary low-rank masks	11-product-precision	强式涵盖	交叉掩码任意，完整表不需要低秩重叠。
+c2-cross/README.md	followup-26239bc.zip	C2: transverse low-rank fibres cannot both be short	11-product-precision	强式涵盖	横纵秩限制可同时去掉，逐侧计费仍成立。
+c2-cross/SIGN.md	followup-26239bc.zip	Intrinsic sign compression and a bit–overlap tradeoff	11-product-precision	强式涵盖	共同反演处理提升线性符号，数据端无需重叠假设，查询端只对物理表计费。
+c2-edit-distance/README.md	followup-26239bc.zip	Preserving a linear number of net matches costs quadratic precision	11-product-precision	既有推导	用统一的保留命中比例与误报数计量。局部压缩服务于精度下界。
+c2-inversion-concentration/README.md	followup-26239bc.zip	C2: a high-transversal dual must cluster at every patch scale	11-concentration	条件结论	逆尾律下全局部球同时聚簇，损失相对整条迹。反演后颜色坐标只在同组内比较。
+c2-local-max/PATCHES.md	followup-26239bc.zip	Exponentially many unrelated bent-stack patches	11-product-precision	强式涵盖	独立局部弯曲块由密度版二次下界覆盖。
+c2-local-max/README.md	followup-26239bc.zip	C2: nearly quadratic bit cost after changing charts	11-product-precision	强式涵盖	局部最大值与图册条件均可去掉，整表下界强于各窗口结论。
+c2-long/README.md	followup-26239bc.zip	A far-terminal comparison removes the arc loss for rotating lines	11-product-quotient	既有推导	用统一的保留命中比例与误报数计量。局部压缩服务于精度下界。
+c2-long/SAMPLE.md	followup-26239bc.zip	The common cloud step	11-product-quotient	既有推导	用统一的保留命中比例与误报数计量。局部压缩服务于精度下界。
+c2-many-matches/README.md	followup-26239bc.zip	A typical column has only a vanishing fraction of robust hits	11-product-precision	既有推导	用统一的保留命中比例与误报数计量。局部压缩服务于精度下界。
+c2-moving-annulus-outliers/README.md	followup-26239bc.zip	Moving-pole C2: exponentially many arbitrary outliers per fibre	11-product-precision	强式涵盖	异常行只放宽条件数，完整关联表仍受二次下界约束。
+c2-moving/README.md	followup-26239bc.zip	C2: the inversion pole may change at every vertical address	11-product-precision	强式涵盖	每叶独立极点与距离比限制可去掉，偶层中取线性深度乘积子表。
+c2-polar/README.md	followup-26239bc.zip	C2: curved fibres without a common real pole	11-product-precision	强式涵盖	曲纤维不必有极点或分离尺度，数据端下界不变。
+c2-precision-tradeoff/README.md	followup-26239bc.zip	A sharp precision versus false-positive tradeoff for the product table	11-product-collapse	既有推导	用统一的保留命中比例与误报数计量。局部压缩服务于精度下界。
+c2-private-comb/README.md	followup-26239bc.zip	Private apexes cannot be replaced cheaply from shape information	11-concentration	条件结论	私有顶点方向分散的三维实例只需两个点；高横截数实例在五维，投影仅保留几何信息。
+c2-private-cones/README.md	aperture-5967cb1.zip	Arbitrary private apexes: a single angular axis between the radial tails	11-profiles	正文结论	私人顶点、横向尺度和局部近圆的必要条件同时保留。未给出一般对数位排除。
+c2-private-cones/circles.md	aperture-5967cb1.zip	Every patch of a hard 3D ball trace is nearly circular	11-profiles	正文结论	私人顶点、横向尺度和局部近圆的必要条件同时保留。未给出一般对数位排除。
+c2-private-projective/README.md	followup-26239bc.zip	C2: every minimal affine score realization loses private angular diffusion	11-concentration	条件结论	秩五严格分数允许任意射影变换，垂直后缀的长同值段须分开。不能推广至仅保符号。
+c2-private-score-corruption/README.md	followup-26239bc.zip	C2: a dense set of accurate score entries forces angular collapse	11-concentration	条件结论	按全部合格地址计校准率，容差按局部 H²。五列共享后由行列式控制，未假设全表精确。
+c2-protected-matches/README.md	followup-26239bc.zip	A linear number of fragile hits on each typical column	11-product-precision	既有推导	用统一的保留命中比例与误报数计量。局部压缩服务于精度下界。
+c2-public-cones/README.md	followup-26239bc.zip	C2: short-bit hard traces collapse in **direction** at every public apex	11-concentration	强式涵盖	在多项式尾律下，局部簇加内外径向见证可同时控制任意私有顶点；字典为特例。
+c2-radial-profiles/README.md	frontiers-bdcb7db.zip	Hidden transverse scales in short-coordinate ball traces	11-profiles	正文结论	私人顶点、横向尺度和局部近圆的必要条件同时保留。未给出一般对数位排除。
+c2-robust-darboux-rank/README.md	followup-26239bc.zip	One threshold, with error: a rank obstruction for 3D balls	11-darboux	既有推导	固定方程、直径归一与奇点类型分列，保留退化情形幂次缺口。
+c2-robust-darboux-rank/diameter.md	followup-26239bc.zip	A uniform sharp power after normalizing the sample diameter	11-darboux	既有推导	固定方程、直径归一与奇点类型分列，保留退化情形幂次缺口。
+c2-robust-darboux-rank/fixed-form.md	followup-26239bc.zip	The critical exponent for one fixed Darboux form is exactly two	11-darboux	既有推导	固定方程、直径归一与奇点类型分列，保留退化情形幂次缺口。
+c2-robust-darboux-rank/zero-types.md	followup-26239bc.zip	Which fixed zero sets require power two?	11-darboux	既有推导	固定方程、直径归一与奇点类型分列，保留退化情形幂次缺口。
+c2-rotating/LOG.md	followup-26239bc.zip	Logarithmic windows: Ω(d²/log d) on the same rotating fibres	11-product-precision	既有推导	任意旋转直线条件已由自由球心的乘积表定理去掉。
+c2-rotating/README.md	followup-26239bc.zip	C2: even freely rotating centre lines cost Ω(d^{3/2}) bits on the digit table	11-product-precision	既有推导	任意旋转直线条件已由自由球心的乘积表定理去掉。
+c2-sharp-height/README.md	followup-26239bc.zip	Sharp physical precision in the parabolic chart, including data alone	11-parabolic	既有推导	只在抛物坐标参数族内给出首项或二阶项，等宽前提单列。
+c2-sharp-radix/RADIX.md	followup-26239bc.zip	Sharp second term for equal-width levels	11-parabolic	既有推导	只在抛物坐标参数族内给出首项或二阶项，等宽前提单列。
+c2-sharp-radix/README.md	followup-26239bc.zip	The sharp horizontal aspect exponent for the parabolic centre grid	11-parabolic	既有推导	只在抛物坐标参数族内给出首项或二阶项，等宽前提单列。
+c2-sharp-radix/TAIL.md	followup-26239bc.zip	The secondary loss really is of order k log k	11-parabolic	既有推导	只在抛物坐标参数族内给出首项或二阶项，等宽前提单列。
+c2-shear/README.md	followup-26239bc.zip	C2: exact circular tables evading axis extraction	11-shear	既有推导	反例排除共低次法向曲线，未排除全部圆纤维。
+c2-shear/TURN.md	followup-26239bc.zip	All axes can turn, with no circular reverse fibres	11-shear	既有推导	反例排除共低次法向曲线，未排除全部圆纤维。
+c2-signed/LOG.md	followup-26239bc.zip	Dense and curved addendum: Ω(d²/log d)	11-product-precision	强式涵盖	共同反演给出更强二次界，允许弱未命中、混合内外与稀疏保留列。
+c2-signed/README.md	followup-26239bc.zip	C2: dense partial tables, exterior queries and curved centre fibres	11-product-precision	强式涵盖	先选多数列的共同未命中行，严格化后反演。无需共线或公共极点。
+c2-sparse-terminal/README.md	followup-26239bc.zip	Quadratic precision at subexponential column density	11-product-quotient	既有推导	保留列密度、掩码和物理深度分别核对；实际命中不等于有裕量命中。
+c2-terminal-masks/MARGIN.md	followup-26239bc.zip	Real robustness, not just formulas for short rational numbers	11-product-precision	既有推导	保留列密度、掩码和物理深度分别核对；实际命中不等于有裕量命中。
+c2-terminal-masks/README.md	followup-26239bc.zip	Quadratic precision survives arbitrary constant-density column deletion	11-product-collapse	既有推导	保留列密度、掩码和物理深度分别核对；实际命中不等于有裕量命中。
+c2-terminal/README.md	followup-26239bc.zip	A single-label cap and a quadratic precision bound for the full product table	11-product-collapse	既有推导	保留列密度、掩码和物理深度分别核对；实际命中不等于有裕量命中。
+c2-three-rail-width/README.md	followup-26239bc.zip	三条非平行直轨的精确弦宽门槛	12-powers	已核加强	三条直轨的严格正弦使下确界 2L²/3 不能达到，给出逼近式。
+c2-turn/README.md	followup-26239bc.zip	Rotating the parabolic chart changes the sharp integer precision	11-parabolic	既有推导	旋转可改变二阶项，不能外推广到自由表。
+c2-two-ellipse-score-barrier/README.md	followup-26239bc.zip	C2：两个轴比已经阻断 109 的通用三维球幂降维	12-powers	已核入书	秩五不保证同一二次曲面，14 阶子矩阵逆范数为 131/16。仅限制分数表示。
+c2-two-noisy-forms/README.md	followup-26239bc.zip	Two noisy Darboux equations give **linear** strong nets	11-uniform	既有推导	两个移动方程的统一界按实际剩余量幂次分档。
+c2-two-noisy-forms/arbitrary-radii.md	aperture-5967cb1.zip	A sharp local packing criterion for **arbitrary** prescribed radii	11-radius-gates	正文结论	原始侧取遍给定列表，局部间隔、全窗宽度与非常规则跳跃分开计费。
+c2-two-noisy-forms/bracketed-depth.md	aperture-5967cb1.zip	Two-sided witnesses and depth-sensitive cuts for 3D ball nets	11-winners	强式涵盖	分开核验选点与选球的见证，并在每一尺度统一缩小后计数。不把临界窄隙改成匹配阶。
+c2-two-noisy-forms/clipped-wins.md	aperture-5967cb1.zip	Clipped traces and an improved two-sided clearance bound	11-winners	强式涵盖	分开核验选点与选球的见证，并在每一尺度统一缩小后计数。不把临界窄隙改成匹配阶。
+c2-two-noisy-forms/common-shrink.md	aperture-5967cb1.zip	One common shrinkage per scale removes the dual product restriction	11-winners	强式涵盖	分开核验选点与选球的见证，并在每一尺度统一缩小后计数。不把临界窄隙改成匹配阶。
+c2-two-noisy-forms/cubic-moments.md	darboux-df63b3b.zip	Remove the log loss in the rank test: cubic mean residuals suffice	11-moments	既有推导	数值秩用三次矩，避免将平均残差当成逐点。
+c2-two-noisy-forms/cubic-reduction.md	darboux-df63b3b.zip	At power three only double rational quartics can obstruct the cover	11-contact	既有推导	三次临界归约保留双重有理四次曲线例外。
+c2-two-noisy-forms/diameter-product.md	aperture-5967cb1.zip	Unit balls: the product of data diameter and center diameter	11-aperture-means	正文结论	直径乘积、平均预算、半径窗口与对偶调色板各保留相应归一化。
+c2-two-noisy-forms/directional.md	followup-26239bc.zip	Power four for each fixed pair, and a uniform directional criterion	11-conditioning	既有推导	方向证书不等于所有固定对的必要条件。
+c2-two-noisy-forms/dual-atlas.md	aperture-5967cb1.zip	Local palette packing: exact guaranteed cost for dual 3D ball nets	11-radius-dual	正文结论	对偶侧的局部半径数与任意预设集合，和原始侧不同。
+c2-two-noisy-forms/dual-ordered.md	aperture-5967cb1.zip	Dual nets: polynomial local packing suffices for every prescribed radius set	11-radius-dual	正文结论	对偶侧的局部半径数与任意预设集合，和原始侧不同。
+c2-two-noisy-forms/dual-palette.md	aperture-5967cb1.zip	Strong nets selecting balls: arbitrary radius palettes and small mean budgets	11-aperture-means	正文结论	直径乘积、平均预算、半径窗口与对偶调色板各保留相应归一化。
+c2-two-noisy-forms/dual-short-grid.md	aperture-5967cb1.zip	Dual 3D balls: a logarithmic-bit construction with one radius per level	11-aperture-lower	正文结论	子午面格与两类半径配置的下界，按坐标位数、尺度与谁可选择分别使用。
+c2-two-noisy-forms/dual-span.md	aperture-5967cb1.zip	A geometric-mean threshold for dual 3D ball nets	11-aperture-lower	正文结论	子午面格与两类半径配置的下界，按坐标位数、尺度与谁可选择分别使用。
+c2-two-noisy-forms/dual-triangles.md	aperture-5967cb1.zip	Dual 3D ball nets: the exact radius-span law	11-winners	强式涵盖	分开核验选点与选球的见证，并在每一尺度统一缩小后计数。不把临界窄隙改成匹配阶。
+c2-two-noisy-forms/effective-strips.md	darboux-df63b3b.zip	Moving Darboux pairs: inverse-Ackermann order for every fixed p>12/5	11-endpoint	既有推导	移动方程的条带界以上端点统一结果为准。
+c2-two-noisy-forms/equal-tangent.md	aperture-5967cb1.zip	A new linear regime for equal-radius 3D balls, in either direction	11-dispersed	条件结论	等半径两侧在线性区间的充分条件，临界外不作推广。
+c2-two-noisy-forms/exceptional-strips.md	darboux-df63b3b.zip	Inverse-Ackermann nets with boundedly many exceptional strips per test	11-scroll	既有推导	固定铅笔按公共因子、核、平坦接触或覆盖分别分类。
+c2-two-noisy-forms/factors.md	followup-26239bc.zip	Shared-factor pencils: a complete 1, 3/2, 2 trichotomy	11-scroll	既有推导	固定铅笔按公共因子、核、平坦接触或覆盖分别分类。
+c2-two-noisy-forms/fixed-cover-gap.md	darboux-df63b3b.zip	Why the fourth-power covering theorem cannot follow the net exponent to three	11-witnesses	既有推导	固定铅笔按公共因子、核、平坦接触或覆盖分别分类。
+c2-two-noisy-forms/fixed-kernel.md	followup-26239bc.zip	Constant transverse kernel, rotating image: another complete circle classification	11-kernel	既有推导	固定铅笔按公共因子、核、平坦接触或覆盖分别分类。
+c2-two-noisy-forms/fixed-power-three.md	followup-26239bc.zip	The sharp common residual power for fixed Darboux pairs is three	11-pencils	既有推导	固定铅笔按公共因子、核、平坦接触或覆盖分别分类。
+c2-two-noisy-forms/flat-contact.md	followup-26239bc.zip	Flat contacts have a distinct full-log threshold, 4/3	11-flat	既有推导	固定铅笔按公共因子、核、平坦接触或覆盖分别分类。
+c2-two-noisy-forms/four-tubes.md	darboux-df63b3b.zip	Four tubes from approximate Veronese rank four, by five-point interpolation	11-uniform	既有推导	四管覆盖与线性网的误差指数不同。
+c2-two-noisy-forms/four-witnesses.md	aperture-5967cb1.zip	Four witnesses and unequal arms at quadratic aperture	11-winners	强式涵盖	分开核验选点与选球的见证，并在每一尺度统一缩小后计数。不把临界窄隙改成匹配阶。
+c2-two-noisy-forms/guarded-scroll.md	followup-26239bc.zip	A guarded pole gives the exact cubic-scroll order and both residual transitions	11-scroll	既有推导	直纹面投影需要守卫极点或法向符号条件。
+c2-two-noisy-forms/indefinite-normal.md	followup-26239bc.zip	Constant image with an indefinite normal equation	11-image	既有推导	直纹面投影需要守卫极点或法向符号条件。
+c2-two-noisy-forms/mean-aperture.md	aperture-5967cb1.zip	Mean diameter and a shrinking center aperture	11-aperture-means	正文结论	直径乘积、平均预算、半径窗口与对偶调色板各保留相应归一化。
+c2-two-noisy-forms/mean-powers.md	darboux-df63b3b.zip	From constant pointwise cost to sharp powers under mean residuals	11-mean-powers	既有推导	区分逐点、均值、奇异值与球幂裕量；七式边界独立处理。
+c2-two-noisy-forms/mean-staircase.md	darboux-df63b3b.zip	Sharp linear-net thresholds for mean Darboux residuals and singular values	11-moments	既有推导	区分逐点、均值、奇异值与球幂裕量；七式边界独立处理。
+c2-two-noisy-forms/meridian-tiles.md	frontiers-bdcb7db.zip	Anisotropic meridian tiles for the primal radius window	11-aperture-lower	正文结论	子午面格与两类半径配置的下界，按坐标位数、尺度与谁可选择分别使用。
+c2-two-noisy-forms/moving-lifts.md	aperture-5967cb1.zip	A radius-dependent lifting for the dual ball-net transition	11-winners	强式涵盖	分开核验选点与选球的见证，并在每一尺度统一缩小后计数。不把临界窄隙改成匹配阶。
+c2-two-noisy-forms/no-linear-L.md	darboux-df63b3b.zip	Seven constraints: keep the square, drop the linear radial term	11-seven	既有推导	区分逐点、均值、奇异值与球幂裕量；七式边界独立处理。
+c2-two-noisy-forms/paired-projections.md	darboux-df63b3b.zip	The second singular value: the square-root threshold without any logarithmic loss	11-paired	既有推导	区分逐点、均值、奇异值与球幂裕量；七式边界独立处理。
+c2-two-noisy-forms/power-margin.md	darboux-df63b3b.zip	An intrinsic second-moment threshold for power-separated 3D balls	11-paired	既有推导	区分逐点、均值、奇异值与球幂裕量；七式边界独立处理。
+c2-two-noisy-forms/primal-cap.md	aperture-5967cb1.zip	Sharp radius-count dependence for selecting points	11-aperture-lower	正文结论	子午面格与两类半径配置的下界，按坐标位数、尺度与谁可选择分别使用。
+c2-two-noisy-forms/primal-chords.md	aperture-5967cb1.zip	A mixed-scale primal criterion: use all n radii, also across huge jumps	11-radius-gates	正文结论	原始侧取遍给定列表，局部间隔、全窗宽度与非常规则跳跃分开计费。
+c2-two-noisy-forms/primal-gates.md	aperture-5967cb1.zip	Two gates for arbitrary prescribed radii, selecting points	11-radius-gates	正文结论	原始侧取遍给定列表，局部间隔、全窗宽度与非常规则跳跃分开计费。
+c2-two-noisy-forms/primal-segments.md	aperture-5967cb1.zip	Selecting points: packing a segment of weighted cap gradients	11-winners	强式涵盖	分开核验选点与选球的见证，并在每一尺度统一缩小后计数。不把临界窄隙改成匹配阶。
+c2-two-noisy-forms/primal-slack.md	aperture-5967cb1.zip	Using all the radii up to the center-diameter boundary	11-radius-gates	正文结论	原始侧取遍给定列表，局部间隔、全窗宽度与非常规则跳跃分开计费。
+c2-two-noisy-forms/primal-triangles.md	aperture-5967cb1.zip	A distance-weighted triangle closes the linear endpoint for selecting points	11-winners	强式涵盖	分开核验选点与选球的见证，并在每一尺度统一缩小后计数。不把临界窄隙改成匹配阶。
+c2-two-noisy-forms/projection-strips.md	darboux-df63b3b.zip	Moving Darboux pairs: inverse-Ackermann order for p > 23/10	11-endpoint	既有推导	移动二式二次端点的条带成本按逆 Ackermann 函数计。
+c2-two-noisy-forms/quadratic-endpoint.md	darboux-df63b3b.zip	Sharp quadratic endpoint for two moving Darboux restrictions	11-endpoint	既有推导	移动二式二次端点的条带成本按逆 Ackermann 函数计。
+c2-two-noisy-forms/quadratic-scroll.md	followup-26239bc.zip	Every quadratic denominator pencil has sharp inverse-Ackermann cost	11-image	既有推导	常像与法向重根两种退化分别处理。
+c2-two-noisy-forms/radial-pairs.md	aperture-5967cb1.zip	Radial anchors: a shallow-pair bound at quadratic aperture	11-winners	强式涵盖	分开核验选点与选球的见证，并在每一尺度统一缩小后计数。不把临界窄隙改成匹配阶。
+c2-two-noisy-forms/radius-grid.md	aperture-5967cb1.zip	Quantitative upgrade: a square-log budget for the diameter and radius-window tests	11-radius-gates	正文结论	原始侧取遍给定列表，局部间隔、全窗宽度与非常规则跳跃分开计费。
+c2-two-noisy-forms/radius-packing.md	aperture-5967cb1.zip	The square-log radius budget also covers irregular polynomial spread	11-radius-gates	正文结论	原始侧取遍给定列表，局部间隔、全窗宽度与非常规则跳跃分开计费。
+c2-two-noisy-forms/radius-window.md	aperture-5967cb1.zip	How much radius variation destroys the linear strong-net regime?	11-aperture-means	正文结论	直径乘积、平均预算、半径窗口与对偶调色板各保留相应归一化。
+c2-two-noisy-forms/rank-one-normal.md	followup-26239bc.zip	A repeated normal factor, and the remaining constant-line case	11-image	既有推导	常像与法向重根两种退化分别处理。
+c2-two-noisy-forms/rank-staircase.md	darboux-df63b3b.zip	A sharp staircase for the number of inaccurate Darboux equations	11-uniform	既有推导	约束数的临界指数以正文阶梯为准。
+c2-two-noisy-forms/rotating-bands.md	followup-26239bc.zip	The full logarithm has the same cutoff for every doubly rotating pencil	11-circle	既有推导	双旋转圆铅笔中间带限于相应核像类型。
+c2-two-noisy-forms/rotating-circle.md	followup-26239bc.zip	All doubly rotating circle pencils: sharp linear-net powers	11-circle	既有推导	双旋转圆铅笔中间带限于相应核像类型。
+c2-two-noisy-forms/rotating-trichotomy.md	followup-26239bc.zip	Sharp middle band for every doubly rotating circle pencil	11-circle	既有推导	双旋转圆铅笔中间带限于相应核像类型。
+c2-two-noisy-forms/ruled-dichotomy.md	darboux-df63b3b.zip	Which fixed ruled surfaces attain the inverse-Ackermann cost?	11-scroll	既有推导	直纹面及卷轴的固定模型，不等同于移动方程。
+c2-two-noisy-forms/ruled-surfaces.md	darboux-df63b3b.zip	Sharp halfspace nets on arbitrary semialgebraic ruled surfaces in four dimensions	11-scroll	既有推导	直纹面及卷轴的固定模型，不等同于移动方程。
+c2-two-noisy-forms/scroll.md	followup-26239bc.zip	A fixed rotating pair: the sharp threshold for losing the full logarithm	11-scroll	既有推导	直纹面及卷轴的固定模型，不等同于移动方程。
+c2-two-noisy-forms/secants.md	followup-26239bc.zip	Two-point interpolation and one-parameter gluing for noisy Darboux pencils	11-conditioning	既有推导	两点插值保留参数曲线与方向性条件。
+c2-two-noisy-forms/separated-cubics.md	darboux-df63b3b.zip	Seven Darboux equations: sublogarithmic overhead at power 5/3	11-seven	既有推导	七式三次曲线的分离假设由后续铺砌版本统一。
+c2-two-noisy-forms/seven-endpoint.md	darboux-df63b3b.zip	Seven moving equations: the sharp superlinear transition is 3/2	11-seven	既有推导	七式端点、平均情形与特征筛选保留各自误差度量。
+c2-two-noisy-forms/seven-mean.md	darboux-df63b3b.zip	The complete seven-equation row for q>1, including singular value eight	11-moments	既有推导	七式端点、平均情形与特征筛选保留各自误差度量。
+c2-two-noisy-forms/short-staircase.md	darboux-df63b3b.zip	Two short routes to the mean staircase: four quadrics or one path	11-ranks	既有推导	七式端点、平均情形与特征筛选保留各自误差度量。
+c2-two-noisy-forms/shrinking-arms.md	aperture-5967cb1.zip	Shrinking the sphere while trapping a repeated arm	11-winners	强式涵盖	分开核验选点与选球的见证，并在每一尺度统一缩小后计数。不把临界窄隙改成匹配阶。
+c2-two-noisy-forms/slope-strips.md	darboux-df63b3b.zip	A ruling coordinate for moving Darboux pairs: every p > 7/3	11-endpoint	既有推导	条带与尺度选择在各自残差区间使用。
+c2-two-noisy-forms/tiled-cubics.md	darboux-df63b3b.zip	Sharp seven-equation nets through residual power 5/3	11-seven	既有推导	条带与尺度选择在各自残差区间使用。
+c2-two-noisy-forms/trapped-slopes.md	aperture-5967cb1.zip	Equal radii: a strict power gain by trapping slopes at repeated wins	11-winners	强式涵盖	分开核验选点与选球的见证，并在每一尺度统一缩小后计数。不把临界窄隙改成匹配阶。
+c2-two-noisy-forms/uniform-cubic.md	darboux-df63b3b.zip	An alternative proof of the cubic threshold via normalized tubes	11-scales	既有推导	条带与尺度选择在各自残差区间使用。
+c2-two-noisy-forms/uniform-four.md	darboux-df63b3b.zip	Uniform power four via a monomial limit and short rulings	11-uniform	既有推导	四次覆盖界与三次线性网阈值分开。
+c2-two-noisy-forms/uniform-gap.md	followup-26239bc.zip	A strict improvement below six, uniform over varying Darboux pairs	11-conditioning	既有推导	条件数改善只作临界证书的中间估计。
+c2-two-noisy-forms/uniform-middle.md	darboux-df63b3b.zip	A uniform inverse-Ackermann band for two moving Darboux forms	11-endpoint	既有推导	早期中间带由二次端点结果涵盖。
+c2-two-noisy-forms/uniform-seven-halves.md	darboux-df63b3b.zip	Moving Darboux pairs: uniform linear nets at power 7/2	11-uniform	既有推导	七半次充分界由三次统一幂次加强。
+c2-two-noisy-forms/uniform-strips.md	darboux-df63b3b.zip	Past power 5/2: curved strips for moving Darboux pairs	11-endpoint	既有推导	五半次曲条带由二次端点统一涵盖。
+c2-two-noisy-forms/uniform-three.md	darboux-df63b3b.zip	The uniform critical residual power for two Darboux equations is three	11-uniform	既有推导	移动两式三次线性阈值，保留独立归一化。
+c2-two-noisy-forms/uniform-trace.md	darboux-df63b3b.zip	Below power five for arbitrary moving Darboux pairs	11-uniform	既有推导	早期迹计数由统一幂次定理加强。
+c2-two-noisy-forms/unit-aperture.md	frontiers-bdcb7db.zip	The critical power for strong nets of congruent balls	11-aperture-lower	正文结论	子午面格与两类半径配置的下界，按坐标位数、尺度与谁可选择分别使用。
+c2-two-noisy-forms/unit-moments.md	aperture-5967cb1.zip	Unit balls: sharp moment powers and the diameter–margin transition	11-physical	正文结论	欧氏距离余量与幂距离余量区分，半径固定和自由时矩条件不同。
+c2-two-noisy-forms/variable-distance.md	aperture-5967cb1.zip	Variable-radius balls with distance clearance: the logarithm shifted by volume	11-physical	正文结论	欧氏距离余量与幂距离余量区分，半径固定和自由时矩条件不同。
+c3-circular-bit-menu-lower/README.md	followup-26239bc.zip	C3：固定圆柱面多项式位长样本的菜单下界	12-cylinder	强式涵盖	将积分定理推广至逐轴有界正分母的有理函数，两张半圆图与小样本分开收费。基准为自由球。
+c3-cylinder-menu/README.md	followup-26239bc.zip	C3：同圆柱、共点单位球的更小样本菜单	12-cylinder	既有推导	固定圆柱上的菜单上界，不能当作自由三维的样本数下界。
+c3-dual-rectangle-menu/README.md	followup-26239bc.zip	Dual rectangles need logarithmically many samples: a localized integral	12-localized	既有推导	对偶矩形按窗口占据的二进门槛数计，分母是逐门槛最优值。
+c3-separated-arm-capacity/README.md	followup-26239bc.zip	Arbitrary coordinate span on separated circular-cylinder arms	12-arms	条件结论	有序互相分离的组至多五个例外、十一段整组命中。内部复杂度仍须另付，整体位数不受限。
+c4-convex-ellipse-carriers/README.md	followup-26239bc.zip	Unrestricted ellipse nets on convex boundaries and the quasianalytic threshold	05-supports	既有推导	凸支撑和分段支撑要分别控制交点复杂度与权重。
+c4-convex-ellipse-carriers/supports.md	followup-26239bc.zip	Two extensions: support complexity and the axis-flat exception	05-supports	既有推导	凸支撑和分段支撑要分别控制交点复杂度与权重。
+c4-curvature-budget/README.md	followup-26239bc.zip	C4: the sharp curvature budget for a prescribed scale law	05-rates	既有推导	端点速度、临界模量与参数化次数各自限定，保留临界反例。
+c4-curvature-budget/algebraic-rate.md	followup-26239bc.zip	Polynomial versus algebraic scale laws: the interval length is not the distinction	05-endpoint	既有推导	端点速度、临界模量与参数化次数各自限定，保留临界反例。
+c4-curvature-budget/critical-rate.md	followup-26239bc.zip	How the linear constants diverge at critical curvature	05-endpoint	既有推导	端点速度、临界模量与参数化次数各自限定，保留临界反例。
+c4-curvature-budget/endpoint-dichotomy.md	followup-26239bc.zip	At the curvature threshold, even a logarithmic loss of regularity can be fatal	05-endpoint	既有推导	端点速度、临界模量与参数化次数各自限定，保留临界反例。
+c4-curvature-budget/endpoint-dyadic.md	followup-26239bc.zip	Exact dyadic witnesses on one fixed critical scale law	05-endpoint	既有推导	端点速度、临界模量与参数化次数各自限定，保留临界反例。
+c4-curvature-budget/endpoint-obstruction/endpoint-obstruction.md	followup-26239bc.zip	Why the endpoint balance step really needs regularity	05-endpoint	既有推导	端点速度、临界模量与参数化次数各自限定，保留临界反例。
+c4-curvature-budget/endpoint-speed.md	followup-26239bc.zip	Only the two endpoint speeds matter for the uniform degree bound	05-endpoint	既有推导	端点速度、临界模量与参数化次数各自限定，保留临界反例。
+c4-curvature-budget/parametric-degree.md	followup-26239bc.zip	A cubic/quartic transition for polynomially parametrized ellipse laws	05-endpoint	既有推导	端点速度、临界模量与参数化次数各自限定，保留临界反例。
+c4-fixed-scale-curves/README.md	followup-26239bc.zip	C4: one scale per aspect, and the sharp dual law on prescribed palettes	05-shape-law	既有推导	同一比例选一个尺度、全局幂律与联合模量的量词分离。
+c4-global-power-transition/README.md	followup-26239bc.zip	C4: global power-law transition and the cost of a binary grid	05-global	既有推导	同一比例选一个尺度、全局幂律与联合模量的量词分离。
+c4-global-power-transition/palette.md	followup-26239bc.zip	An intrinsic grid criterion for arbitrary comonotone palettes	05-global	既有推导	同一比例选一个尺度、全局幂律与联合模量的量词分离。
+c4-joint-moduli/README.md	followup-26239bc.zip	C4: sharp joint moduli for a fixed carrier and a fixed shape law	05-two-moduli	既有推导	同一比例选一个尺度、全局幂律与联合模量的量词分离。
+c4-joint-ratio-span-center/README.md	followup-26239bc.zip	C4: sharp joint costs of ratios, aspect span and center lines	05-joint	既有推导	比例数、跨度与中心线菜单共同最坏值，保留输入规模截断。
+c4-joint-smoothness/README.md	followup-26239bc.zip	C4: an exact joint regularity threshold for a fixed carrier and a fixed shape law	05-two-moduli	既有推导	共同光滑性按固定支撑上两项模量叠加，非逐个光滑即可。
+c4-lacunary-ellipse-ratios/README.md	followup-26239bc.zip	C4: one accumulating sequence of ratios already costs the full bucket	04-lattice	既有推导	单一聚点比例序列的构造不适用于任意给定序列。
+c4-prescribed-binary-profiles/README.md	followup-26239bc.zip	Prescribed ellipse ratios: extract synchronized splits before drawing the grid	05-prescribed	既有推导	指定二进形状抽取只给充分条件，共面积版本另见本章。
+c4-prescribed-spacing/README.md	followup-26239bc.zip	A constant-spacing lower bound for prescribed ellipse aspect lists	05-prescribed	强式涵盖	对称地平移尾区间，只需两半轴反向分离 √5 倍。保留原五倍轴比，在此基础上可同时要求等面积。
+c4-tangent-grid-window/README.md	followup-26239bc.zip	C4: a flat-window criterion for the primal tangent grid	05-tangent	既有推导	窗口与间隙同步按给定形状列表，保留稀疏限制。
+c4-tangent-grid-window/sparse-arbitrary.md	followup-26239bc.zip	Sparse C4 criterion with no shape regularity at all	05-tangent	既有推导	窗口与间隙同步按给定形状列表，保留稀疏限制。
+c4-tangent-grid-window/sparse.md	followup-26239bc.zip	Sparse palettes: synchronize **bands of gaps**, not individual bits	05-tangent	既有推导	窗口与间隙同步按给定形状列表，保留稀疏限制。
+c5-57-except-k4-five-bad/README.md	followup-26239bc.zip	C5: 57-edge floor outside one explicit equality profile	07-ceiling	强式涵盖	全样本实边至少 57 的条件下界已由无一般位置假设的 68 条统一结论加强。
+c5-completion-flips/README.md	followup-26239bc.zip	C5 spatial certificate: triples completing a missing exact pair	07-pair-cores	有限证据	局部延拓由实际精确球迹推出，反向无保证。
+c5-diamondfree-31/README.md	followup-26239bc.zip	Induced diamond-free twelve-chart cap 31	07-pair-cores	有限证据	无菱形十二点图至多 31 条缺失边。重放 667484 个组合并用单调性删至 32 边。
+c5-exact-pair-graph/README.md	followup-26239bc.zip	C5: pair-graph obstructions for arbitrary sixteen-point configurations	07-pair-cores	有限证据	局部延拓由实际精确球迹推出，反向无保证。
+c5-fixed-fifteen-explicit-radius/README.md	followup-26239bc.zip	A quantitative exclusion neighborhood around the canonical sharp 15-point sample	07-clones	正文结论	独立坐标扰动 2^(−19) 与任意第十六点同时成立，958 个闭盒，38 个删点选择。
+c5-four-site-extenders/README.md	followup-26239bc.zip	A four-site core has at most two complete triple extenders	07-equality	有限证据	局部延拓由实际精确球迹推出，反向无保证。
+c5-h12-strength/README.md	followup-26239bc.zip	C5: twelve-site complement cap 36 and a stronger clique-containing floor	07-ceiling	正文结论	任意总数下十二点缺失边不超过 36，统一删至 37 只使用单调守卫。原含团实边下界由 68 覆盖。
+c5-h52-binary-split/README.md	followup-26239bc.zip	H52 with thirteen-site maximum 37: no twelve-set with 34 edges	07-ceiling	有限证据	在给定缺失边数与最大子表条件下逐级筛除，旧上界以正文汇总为准。
+c5-h52-d4third-triangle-cap-propagation/README.md	followup-26239bc.zip	Two-sided cap propagation from a non-exact triangle in an unsplit cell	07-pair-cores	有限证据	在给定缺失边数与最大子表条件下逐级筛除，旧上界以正文汇总为准。
+c5-h52-eight-cap18/README.md	followup-26239bc.zip	H52: the eight-site ceiling is eighteen	07-equality	有限证据	在给定缺失边数与最大子表条件下逐级筛除，旧上界以正文汇总为准。
+c5-h52-eight-cap19/README.md	followup-26239bc.zip	H52: every eight sites span at most nineteen missing pairs	07-equality	有限证据	在给定缺失边数与最大子表条件下逐级筛除，旧上界以正文汇总为准。
+c5-h52-floor36/README.md	followup-26239bc.zip	H52: thirteen sites span at least 36 missing pairs	07-pair-cores	有限证据	在给定缺失边数与最大子表条件下逐级筛除，旧上界以正文汇总为准。
+c5-h52-forced-completions/README.md	followup-26239bc.zip	Two completions force all four triples; saturated pairs fix the full cells	07-pair-cores	有限证据	在给定缺失边数与最大子表条件下逐级筛除，旧上界以正文汇总为准。
+c5-h52-nested-chain/README.md	followup-26239bc.zip	H52: every 26-edge ten-set forces a nested chain through 33 and 37	07-equality	有限证据	在给定缺失边数与最大子表条件下逐级筛除，旧上界以正文汇总为准。
+c5-h52-nine-site-cap22/README.md	followup-26239bc.zip	H52: unified nine- through thirteen-site ceilings	07-equality	有限证据	在给定缺失边数与最大子表条件下逐级筛除，旧上界以正文汇总为准。
+c5-h52-no-k45/README.md	followup-26239bc.zip	H52: no complete bipartite subgraph K4,5	07-equality	有限证据	在给定缺失边数与最大子表条件下逐级筛除，旧上界以正文汇总为准。
+c5-h52-q36-e31-complete/README.md	followup-26239bc.zip	H52: thirteen-site maximum 36 forces twelve-site maximum 32	07-ceiling	有限证据	在给定缺失边数与最大子表条件下逐级筛除，旧上界以正文汇总为准。
+c5-h52-q36-e32-d2-through-1080/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 1080	07-pair-cores	阶段证书	两低点局部编号到 1080。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-1400/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 1400	07-pair-cores	阶段证书	两低点局部编号到 1400。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-1560/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 1560	07-pair-cores	阶段证书	两低点局部编号到 1560。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-1840/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 1840	07-pair-cores	阶段证书	两低点局部编号到 1840。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-2080/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 2080	07-pair-cores	阶段证书	两低点局部编号到 2080。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-2240/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 2240	07-pair-cores	阶段证书	两低点局部编号到 2240。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-2400/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 2400	07-pair-cores	阶段证书	两低点局部编号到 2400。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-2560/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 2560	07-pair-cores	阶段证书	两低点局部编号到 2560。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-2720/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 2720	07-pair-cores	阶段证书	两低点局部编号到 2720。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-2880/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 2880	07-pair-cores	阶段证书	两低点局部编号到 2880。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-3040/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 3040	07-pair-cores	阶段证书	两低点局部编号到 3040。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-3200/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 3200	07-pair-cores	阶段证书	两低点局部编号到 3200。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-3360/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 3360	07-pair-cores	阶段证书	两低点局部编号到 3360。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-3520/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 3520	07-pair-cores	阶段证书	两低点局部编号到 3520。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-3840/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 3840	07-pair-cores	阶段证书	两低点局部编号到 3840。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-4000/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 4000	07-pair-cores	阶段证书	两低点局部编号到 4000。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-410/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 410	07-pair-cores	阶段证书	两低点局部编号到 410。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-4160/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 4160	07-pair-cores	阶段证书	两低点局部编号到 4160。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-4320/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 4320	07-pair-cores	阶段证书	只覆盖原文标明的前缀，未推及未遍历核心。
+c5-h52-q36-e32-d2-through-730/README.md	followup-26239bc.zip	H52 Q36/E32: two-low core receipts through 730	07-pair-cores	阶段证书	两低点局部编号到 730。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d2-through-90/README.md	followup-26239bc.zip	H52 Q36/E32: start the two-low eleven-core classification	07-pair-cores	阶段证书	两低点局部编号到 90。已由 6111 个核心的完整枚举覆盖，截断处不推断余项。
+c5-h52-q36-e32-d3fourth-prefix/README.md	followup-26239bc.zip	Fourth three-low H52 Q36/E32 degree stratum: cores 1937–3616	07-pair-cores	阶段证书	三低点第四组从 1937 至 3616。采用至 5417 的统一轨道复算，原分片标号总数与类数分列。
+c5-h52-q36-e32-d3fourth-through-3776/README.md	followup-26239bc.zip	Fourth three-low H52 Q36/E32 degree stratum: cores 1937–3776	07-pair-cores	阶段证书	三低点第四组从 1937 至 3776。采用至 5417 的统一轨道复算，原分片标号总数与类数分列。
+c5-h52-q36-e32-d3fourth-through-3936/README.md	followup-26239bc.zip	Fourth three-low H52 Q36/E32 degree stratum: cores 1937–3936	07-pair-cores	阶段证书	三低点第四组从 1937 至 3936。采用至 5417 的统一轨道复算，原分片标号总数与类数分列。
+c5-h52-q36-e32-d3fourth-through-4096/README.md	followup-26239bc.zip	Fourth three-low H52 Q36/E32 degree stratum: cores 1937–4096	07-pair-cores	阶段证书	三低点第四组从 1937 至 4096。采用至 5417 的统一轨道复算，原分片标号总数与类数分列。
+c5-h52-q36-e32-d3fourth-through-4256/README.md	followup-26239bc.zip	Fourth three-low H52 Q36/E32 degree stratum: cores 1937–4256	07-pair-cores	阶段证书	三低点第四组从 1937 至 4256。采用至 5417 的统一轨道复算，原分片标号总数与类数分列。
+c5-h52-q36-e32-d3fourth-through-4416/README.md	followup-26239bc.zip	Fourth three-low H52 Q36/E32 degree stratum: cores 1937–4416	07-pair-cores	阶段证书	三低点第四组从 1937 至 4416。采用至 5417 的统一轨道复算，原分片标号总数与类数分列。
+c5-h52-q36-e32-d3fourth-through-4576/README.md	followup-26239bc.zip	Fourth three-low H52 Q36/E32 degree stratum: cores 1937–4576	07-pair-cores	阶段证书	三低点第四组从 1937 至 4576。采用至 5417 的统一轨道复算，原分片标号总数与类数分列。
+c5-h52-q36-e32-d3fourth-through-4736/README.md	followup-26239bc.zip	Fourth three-low H52 Q36/E32 degree stratum: cores 1937–4736	07-pair-cores	阶段证书	三低点第四组从 1937 至 4736。采用至 5417 的统一轨道复算，原分片标号总数与类数分列。
+c5-h52-q36-e32-d3fourth-through-4896/README.md	followup-26239bc.zip	Fourth three-low H52 Q36/E32 degree stratum: cores 1937–4896	07-pair-cores	阶段证书	三低点第四组从 1937 至 4896。采用至 5417 的统一轨道复算，原分片标号总数与类数分列。
+c5-h52-q36-e32-d3fourth-through-5056/README.md	followup-26239bc.zip	Fourth three-low H52 Q36/E32 degree stratum: cores 1937–5056	07-pair-cores	阶段证书	三低点第四组从 1937 至 5056。采用至 5417 的统一轨道复算，原分片标号总数与类数分列。
+c5-h52-q36-e32-d3fourth-through-5216/README.md	followup-26239bc.zip	Fourth three-low H52 Q36/E32 degree stratum: cores 1937–5216	07-pair-cores	阶段证书	三低点第四组从 1937 至 5216。采用至 5417 的统一轨道复算，原分片标号总数与类数分列。
+c5-h52-q36-e32-d3fourth-through-5417/README.md	followup-26239bc.zip	Fourth three-low H52 Q36/E32 degree stratum: cores 1937–5417	07-pair-cores	阶段证书	只覆盖原文标明的前缀，未推及未遍历核心。
+c5-h52-q36-e32-d3third-prefix79/README.md	followup-26239bc.zip	Third three-low H52 Q36/E32 degree stratum: exact exhaustion	07-pair-cores	阶段证书	只覆盖原文标明的前缀，未推及未遍历核心。
+c5-h52-q36-e32-d3top-complete/README.md	followup-26239bc.zip	H52 Q36 E32: first two three-low eleven-core strata excluded	07-pair-cores	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q36-e32-d4fourth-complete/README.md	followup-26239bc.zip	H52, Q36, E32: no 28-edge eleven-set has four degree-four sites	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q36-e32-d4second/README.md	followup-26239bc.zip	H52, Q36, E32: second degree-four anchor stratum	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q36-e32-d4third-cell/README.md	followup-26239bc.zip	H52 Q36/E32: second rank-three D4 linked shape excluded by a separator	07-ceiling	阶段证书	D4 第三组 418 号分离器。完整四组统一排除，不将早期通过局部同调当作可实现。
+c5-h52-q36-e32-d4third-complete/CYCLE-METHOD.md	followup-26239bc.zip	Linking equations on induced prefixes; phase-free cycle basis	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q36-e32-d4third-complete/README.md	followup-26239bc.zip	H52, Q36, E32: third degree-four anchor stratum excluded	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q36-e32-d4third-planar/README.md	followup-26239bc.zip	H52 Q36/E32: third D4 linked shape fails a planar endpoint star	07-ceiling	阶段证书	D4 第三组 1062、1100 号端点星。完整四组统一排除，不将早期通过局部同调当作可实现。
+c5-h52-q36-e32-d4third-survivor/README.md	followup-26239bc.zip	H52, Q36, E32: first rank-three D4 full-link survivor rejected	07-ceiling	阶段证书	D4 第三组 358 号局部形状。完整四组统一排除，不将早期通过局部同调当作可实现。
+c5-h52-q36-e32-d4top/README.md	followup-26239bc.zip	H52, Q36, E32: no 28-edge eleven-set with degree eight and four lows	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q36-e32-degree4-at-most3/README.md	followup-26239bc.zip	H52, Q36, E32: at most three low sites per maximizing twelve-set	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q36-e32-degree4-at-most4/README.md	followup-26239bc.zip	H52, Q36, E32: a maximizing twelve-set has at most four degree-four sites	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q36-e32-eight/README.md	followup-26239bc.zip	H52 Q36 E32: no eight-set spans nineteen missing pairs	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q36-e32-eleven-degree4-at-most5/README.md	followup-26239bc.zip	H52, Q36, E32: an eleven-set with 28 edges has at most five degree-four sites	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q36-e32-five-low-reverse/README.md	followup-26239bc.zip	H52, Q36, E32: five low sites force four low sites under every heavy extension	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q36-e32-low/README.md	followup-26239bc.zip	H52 Q36 E32: all nine-sets have at most 21 edges	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q36-e32-min3/README.md	followup-26239bc.zip	H52, Q36, E32: maximum eleven-set of size 29	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q36-e32-ten-classification/README.md	followup-26239bc.zip	H52, Q36, E32: a dense ten-set forces many simultaneous maxima	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q36-e32-tencap24/README.md	followup-26239bc.zip	H52, Q36, E32: at most 24 edges on ten sites	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q37-e33-min3/README.md	followup-26239bc.zip	H52, Q=37, E=33: the eleven-site ceiling	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q37-e34/README.md	followup-26239bc.zip	H52 at the 37/34 boundary: just three candidate graphs	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q37-max43/README.md	followup-26239bc.zip	H52 with thirteen-site ceiling 37: fourteen-site ceiling 42	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q38/README.md	followup-26239bc.zip	H52: only thirteen-site maxima 36 or 37 remain	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q39/README.md	followup-26239bc.zip	H52: maximum thirteen-site count at most 38	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-q40/README.md	followup-26239bc.zip	H52: no thirteen sites span 40 missing pairs	07-ceiling	有限证据	有限排除仅作用于指定 H52 子类，正反删点与极值条件按正文合并。
+c5-h52-regular14/README.md	followup-26239bc.zip	H52: at the minimal thirteen-site density, every fourteen-set has at most 41 edges	07-pair-cores	有限证据	规则性或十点核心在相应极值条件下使用，合取后采用更紧上限。
+c5-h52-ten-core-exterior10/README.md	followup-26239bc.zip	H52: a 26-edge ten-set has exactly four heavy exterior sites	07-equality	有限证据	规则性或十点核心在相应极值条件下使用，合取后采用更紧上限。
+c5-h52-ten-core-heavy/README.md	followup-26239bc.zip	H52: a 26-edge ten-set has only three or four heavy exterior sites	07-equality	有限证据	规则性或十点核心在相应极值条件下使用，合取后采用更紧上限。
+c5-h52-ten-core-min5/README.md	followup-26239bc.zip	H52: all 26-edge ten-sets have minimum degree five	07-equality	有限证据	规则性或十点核心在相应极值条件下使用，合取后采用更紧上限。
+c5-h52-ten-site-cap25/README.md	followup-26239bc.zip	H52: every ten-site set spans at most 25 missing pairs	07-equality	有限证据	规则性或十点核心在相应极值条件下使用，合取后采用更紧上限。
+c5-h53-floor37/README.md	followup-26239bc.zip	H53: some thirteen sites span at least 37 missing pairs	07-ceiling	有限证据	H53 及 H54 的限定层筛查，保留不能排除的分支。
+c5-h53-incidence/README.md	followup-26239bc.zip	H53: a 32-edge induced twelve-set is necessary	07-ceiling	阶段证书	53 条缺失边的旧分支。按十三点上尾和剩余关联数排除，旧的中间界无需重复假设。
+c5-h53-mid32/README.md	followup-26239bc.zip	H53: the maximum twelve-set cannot have 32 missing pairs	07-ceiling	有限证据	H53 及 H54 的限定层筛查，保留不能排除的分支。
+c5-h53-mid33/README.md	followup-26239bc.zip	H53: the maximum twelve-set cannot have 33 missing pairs	07-ceiling	有限证据	H53 及 H54 的限定层筛查，保留不能排除的分支。
+c5-h53-regular14/README.md	followup-26239bc.zip	H53: a 43-edge fourteen-set forces a 38-edge thirteen-set	07-ceiling	有限证据	H53 及 H54 的限定层筛查，保留不能排除的分支。
+c5-h53-top34/README.md	followup-26239bc.zip	H53: every twelve sites span at most 33 missing pairs	07-ceiling	阶段证书	53 条缺失边的旧分支。核心生成器已用于统一上尾，旧的分类计数不作为额外假设。
+c5-h53-top38/README.md	followup-26239bc.zip	H53: every thirteen sites span at most 37 missing pairs	07-ceiling	阶段证书	53 条缺失边的旧分支。核心生成器已用于统一上尾，旧的分类计数不作为额外假设。
+c5-h54-at-most-two-four-cliques/README.md	followup-26239bc.zip	H54 has at most two four-cliques	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-bare/README.md	followup-26239bc.zip	H54: at most one four-clique	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-biclique/README.md	followup-26239bc.zip	H54 without four-cliques: no complete bipartite 4 by 4	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-cap33/README.md	followup-26239bc.zip	H54: every twelve sites span at most 33 missing pairs	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-duowide/README.md	followup-26239bc.zip	H54: two-clique exterior at high and low density	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-eight-set-cap/README.md	followup-26239bc.zip	H54: every eight-set spans at most eighteen edges	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-eight-site-cap17/README.md	followup-26239bc.zip	H54: every eight sites span at most seventeen missing pairs	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-eight-site-one-clique/README.md	followup-26239bc.zip	H54: no seventeen-edge eight-site set contains two four-cliques	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-floor32/README.md	followup-26239bc.zip	Every 54-edge graph on sixteen vertices has a 32-edge twelve-set	07-ceiling	正文结论	一般 16 点 54 边图有至少 32 边的十二点集。用度 6、7、至少 8 三类双计数。
+c5-h54-four-cliques-one-site-intersection/README.md	followup-26239bc.zip	H54: distinct four-cliques meet in exactly one site	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-joint-unsplit-cell-link/README.md	followup-26239bc.zip	Joint star and linking test on unsplit cells	07-ceiling	有限证据	H53 及 H54 的限定层筛查，保留不能排除的分支。
+c5-h54-no-biclique/README.md	followup-26239bc.zip	H54: no K4,4 even allowing four-cliques	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-no-disjoint-four-cliques/README.md	followup-26239bc.zip	H54: no two vertex-disjoint four-cliques	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-seven-site-cap14/README.md	followup-26239bc.zip	H54: every seven sites span at most fourteen missing pairs	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-single-clique-seven-exclusions/README.md	followup-26239bc.zip	H54: further single-clique 17-edge exclusions	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-tight32/README.md	followup-26239bc.zip	H54: final exclusion via the E=32 tie	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-tight33/README.md	followup-26239bc.zip	H54: the maximum twelve-set has exactly 32 missing pairs	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-two-clique-exterior21/README.md	followup-26239bc.zip	H54: two four-cliques leave at most twenty edges	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h54-two-clique-packing-cap/README.md	followup-26239bc.zip	H54: the four-clique packing number is at most two	07-ceiling	阶段证书	54 条缺失边的旧分支。用联合单元与前缀测试整层排除，原分型不另列独立结果。
+c5-h55-core/README.md	followup-26239bc.zip	H55, K4-free: 17 edges force two diamonds	07-pair-cores	条件结论	不依赖全图总数的 17 与 18 边八点结构。原 55 缺失边支由 68 实边定理覆盖。
+c5-h55-e56/README.md	followup-26239bc.zip	C5 H55: balanced cuts and the middle joins	07-ceiling	阶段证书	55 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h55-five-site-guard/README.md	followup-26239bc.zip	A five-site geometric exclusion guard for the complement search	07-pair-cores	强式涵盖	在整图意义的诱导前缀上应用五点守卫，不能把局部点集重新得到的球迹当作全图球迹。
+c5-h55-k4-exterior31/README.md	followup-26239bc.zip	H55 four-cliques: excluding the six-double, six-single exterior	07-ceiling	阶段证书	55 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h55-k4-exterior32/README.md	followup-26239bc.zip	H55 four-cliques: both 32-edge exterior profiles excluded	07-ceiling	阶段证书	55 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h55-k4-fifth/README.md	followup-26239bc.zip	H55 four-clique: seven doubles require two empty contacts	07-ceiling	阶段证书	55 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h55-k4-middle/README.md	followup-26239bc.zip	H55 four-clique: at most seven doubles; 17 or 18 contacts	07-ceiling	阶段证书	55 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h55-k4-shell/README.md	followup-26239bc.zip	H55 four-clique: both ends of the attachment spectrum excluded	07-ceiling	阶段证书	55 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h55-k4-sixth/README.md	followup-26239bc.zip	H55 four-cliques: at most six doubles	07-ceiling	阶段证书	55 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h55-linking-cap/README.md	followup-26239bc.zip	H55: radical separation, linking and a twelve-site cap of 33	07-pair-cores	有限证据	局部链环与星形证书按缺边数分层，不作十六点全局排除。
+c5-h55-local-cone-certificates/README.md	followup-26239bc.zip	Eight labeled H55 K4 survivors: local cone certificates	07-ceiling	阶段证书	55 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h55-lowpacking/README.md	followup-26239bc.zip	H55: K4-free forces two disjoint diamonds	07-ceiling	阶段证书	55 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h55-minjoins/README.md	followup-26239bc.zip	H55 packing two: both ends of the minimum-join range	07-ceiling	阶段证书	55 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h55-p3-dense/README.md	followup-26239bc.zip	H55: closing the two dense three-packing cases	07-ceiling	阶段证书	55 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h55-p3-low/README.md	followup-26239bc.zip	H55 K4-free: three-packing leaves a tight twelve-set	07-ceiling	阶段证书	55 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h55-p4/README.md	followup-26239bc.zip	H55, K4-free: excluding a partition into four diamonds	07-ceiling	阶段证书	55 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h56-core/README.md	followup-26239bc.zip	C5 H56: a rigid double core is impossible; 17 edges force a paired core	07-ceiling	阶段证书	56 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h56-diamondfree/README.md	followup-26239bc.zip	C5 H56: maximum packing zero or one is impossible	07-ceiling	阶段证书	56 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h56-four-packing-star/README.md	followup-26239bc.zip	C5 H56: no four-diamond packing, by a simultaneous Delaunay star constraint	07-pair-cores	有限证据	局部链环与星形证书按缺边数分层，不作十六点全局排除。
+c5-h56-k4/README.md	followup-26239bc.zip	H56 cannot contain a four-clique	07-ceiling	阶段证书	56 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h56-packing-three-complete/README.md	followup-26239bc.zip	C5 H56: three disjoint diamonds force four	07-ceiling	阶段证书	56 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h56-packing-two-complete/README.md	followup-26239bc.zip	C5 H56: exclude maximum packing two via a minimum-join exchange	07-ceiling	阶段证书	56 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h57-diamondfree/README.md	followup-26239bc.zip	C5 H57: each diamond must have a disjoint partner	07-ceiling	阶段证书	57 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h57-four-packing-degenerate-closure/README.md	followup-26239bc.zip	The remaining H57 four-diamond class fails even with Delaunay degeneracies	07-ceiling	阶段证书	57 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h57-four-packing-generic-obstruction/README.md	followup-26239bc.zip	C5 H57: four disjoint diamonds force a single abstract graph, impossible in general position	07-ceiling	阶段证书	57 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h57-k4/README.md	followup-26239bc.zip	H57 cannot contain a four-clique	07-ceiling	阶段证书	57 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h57-packing-three-complete/README.md	followup-26239bc.zip	C5 H57: three diamonds force four	07-ceiling	阶段证书	57 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h57-packing-two-complete/README.md	followup-26239bc.zip	C5 H57: maximum diamond packing two is already impossible	07-ceiling	阶段证书	57 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h57-radon-parity/README.md	followup-26239bc.zip	H57 four-diamond packing: a seven-swap orientation contradiction, including degeneracies	07-pair-cores	有限证据	三补点穿刺给定向换号，七次交换乘积为负。五个图符号传播均已复算。
+c5-h57-unpaired-r17/README.md	followup-26239bc.zip	The unpaired 17-edge chart loses one more contact	07-pair-cores	条件结论	K₄ 自由时一条额外边的 K₄,₄ 至多 22 条外接边，利用三补点唯一性排除等号 23。
+c5-h58-diamondfree/README.md	followup-26239bc.zip	C5, H58 without a K4: every diamond needs a disjoint partner	07-ceiling	阶段证书	58 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h58-four-diamond-packing/README.md	followup-26239bc.zip	C5: an eight-edge diamond join forces at most 56 edges; H58 cannot pack four diamonds	07-pair-cores	条件结论	八边连接只余掩码 13260，K₄,₄ 一侧额外匹配，外接至多 20。58 边分支由总界覆盖。
+c5-h58-outer/README.md	followup-26239bc.zip	C5: 62 exact pair traces would require a K4-free complement	07-ceiling	阶段证书	58 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h58-packing-three-complete/README.md	followup-26239bc.zip	C5 H58 cannot contain three disjoint diamonds	07-ceiling	阶段证书	58 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h58-packing-two-complete/README.md	followup-26239bc.zip	C5 H58: a weighted single-anchor inequality and closure of packing two	07-ceiling	阶段证书	58 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h58-r17-and-seven-join/README.md	followup-26239bc.zip	C5 H58: every 17-edge eight-set packs two diamonds; five seven-join masks excluded	07-pair-cores	条件结论	17 边但不含不交双菱形时仅余掩码 13260 和 52275。独立枚举三个四点型。
+c5-h59-diamondfree-closure/README.md	followup-26239bc.zip	C5 H59: a diamond is necessary, and dense diamond-free exterior is impossible	07-ceiling	阶段证书	59 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h59-e6-high-residual/README.md	followup-26239bc.zip	C5 H59: an e6 diamond join forces a sparse eight-site remainder	07-ceiling	阶段证书	59 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h59-e8-analytic/README.md	followup-26239bc.zip	No eight-edge diamond join in K4-free H59	07-ceiling	阶段证书	59 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h59-every-diamond-paired/README.md	followup-26239bc.zip	C5 H59: every diamond has a disjoint diamond in the K4-free case	07-ceiling	阶段证书	59 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h59-four-diamonds/README.md	followup-26239bc.zip	C5 H59: four disjoint diamonds are impossible	07-ceiling	阶段证书	59 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h59-k4-outer-closure/README.md	followup-26239bc.zip	C5: the universal floor reaches 62 exact pair traces	07-ceiling	阶段证书	59 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h59-k4-u4-closure/README.md	followup-26239bc.zip	C5 H59: every K4 has at least five nondouble exterior sites	07-ceiling	阶段证书	59 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h59-packing-two-complete/README.md	followup-26239bc.zip	C5 H59: complete exclusion of maximum packing two	07-ceiling	阶段证书	59 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h59-three-diamonds-dense-high/README.md	followup-26239bc.zip	C5 H59: three disjoint diamonds cannot have total mutual join at least 19	07-ceiling	阶段证书	59 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h59-three-diamonds-full-low/README.md	followup-26239bc.zip	C5 H59: complete exclusion of the remaining three-diamond rosters	07-ceiling	阶段证书	59 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h59-three-diamonds-sparse-complete/README.md	followup-26239bc.zip	H59 packing three: its four-site remainder has at least three edges	07-ceiling	阶段证书	59 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h59-three-diamonds-sparse/README.md	followup-26239bc.zip	H59 three-diamond packing: the last four cannot be independent	07-ceiling	阶段证书	59 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h59-two-diamonds-small-joins/README.md	followup-26239bc.zip	H59 packing two: all diamond joins of size at most five are excluded	07-ceiling	阶段证书	59 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h60-complete-closure/README.md	followup-26239bc.zip	C5: at least 61 exact pair traces on sixteen sites	07-ceiling	阶段证书	60 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h60-deeper-structure/README.md	followup-26239bc.zip	C5: deeper restrictions at the 60-pair-trace equality frontier	07-ceiling	阶段证书	60 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h60-equality-structure/README.md	followup-26239bc.zip	C5: new structure at the 60-pair-trace equality frontier	07-ceiling	阶段证书	60 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h60-join-four-residual-first/README.md	followup-26239bc.zip	C5 H60: the four-edge join between disjoint diamonds is impossible	07-ceiling	阶段证书	60 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h60-k4-four-rosters/README.md	followup-26239bc.zip	Exact C5 H60 K4-label exclusions using the linear overlap theorem	07-ceiling	阶段证书	60 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h60-k4-free-closure/README.md	followup-26239bc.zip	C5 H60: residual-first exact search for the remaining diamond joins	07-ceiling	阶段证书	60 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h60-k4-linear-overlap/README.md	followup-26239bc.zip	Two H60 four-cliques cannot share an H edge	07-ceiling	阶段证书	60 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h60-residual-congestion/README.md	followup-26239bc.zip	C5 H60: dense diamond-free R8 resource restrictions	07-ceiling	阶段证书	60 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h60-shared-anchor-k4/README.md	followup-26239bc.zip	C5 H60: all one-anchor double-label rosters eliminated	07-ceiling	阶段证书	60 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h60-three-diamonds/README.md	followup-26239bc.zip	C5 H60: exactly two is the maximum packing of disjoint diamonds	07-ceiling	阶段证书	60 条缺失边的旧分支。统一上界给至多 52 条。保留此局部方法原件，独立支撑主结论的是统一枚举。
+c5-h62-k4/README.md	followup-26239bc.zip	C5: 59-edge floor when the exact-pair complement has a four-clique	07-ceiling	强式涵盖	全样本实边至少 59 的条件下界已由无一般位置假设的 68 条统一结论加强。
+c5-no-fixed-fifteen-extension/README.md	followup-26239bc.zip	No sixteen-point extension of the canonical sharp fifteen-point sample	07-clones	强式涵盖	取扰动半径零即得。使用统一覆盖，旧的 950 叶与新 958 叶分列。
+c5-omission-fifteen/README.md	followup-26239bc.zip	A fifteen-site cap via a seven-edge omission graph	07-pair-cores	有限证据	局部链环与星形证书按缺边数分层，不作十六点全局排除。
+c5-planar-mixed-links/README.md	followup-26239bc.zip	Planar mixed links of exact triples	07-pair-cores	正文结论	不要求极值。插值得过公共端点的严格分离，球面画图与星三角变换仅给必要条件。
+c5-pole-sign-distance/README.md	followup-26239bc.zip	Independent obstructions in the pole and ordinary sign sectors	07-seven	有限证据	七缺口特定序型和面板的精确证书，不推出所有十六点布局。
+c5-reciprocal-diagonal-completions/README.md	followup-26239bc.zip	Reciprocal diagonal completions in the C5 H60 graph search	07-pair-cores	强式涵盖	互为缺失对时四点共圆、补点互易，已有完成引理包含此结论。
+c5-seven-hole-order-type/README.md	followup-26239bc.zip	The entire seven-hole order type is blocked	07-seven	有限证据	七缺口特定序型和面板的精确证书，不推出所有十六点布局。
+c5-seven-hole-sharp-panel/README.md	followup-26239bc.zip	Seven holes are forced already on a 141-set panel	07-seven	有限证据	七缺口特定序型和面板的精确证书，不推出所有十六点布局。
+c5-sixteen-seven-hole/README.md	followup-26239bc.zip	A physical 16-site near cover and its single-relocation obstruction	07-seven	有限证据	七缺口特定序型和面板的精确证书，不推出所有十六点布局。
+c5-unconditional-57/README.md	followup-26239bc.zip	C5: unconditional 57 exact pair edges for a sixteen-site extremizer	07-ceiling	强式涵盖	全样本实边至少 57 的历史下界已由无一般位置假设的 68 条统一结论加强。
+c5-universal-56/README.md	followup-26239bc.zip	C5: a sixteen-site extremizer needs at least 56 exact pair edges	07-ceiling	强式涵盖	全样本实边至少 56 的历史下界已由无一般位置假设的 68 条统一结论加强。
+c5-universal-58/README.md	followup-26239bc.zip	C5: universal 58-edge floor	07-ceiling	强式涵盖	全样本实边至少 58 的历史下界已由无一般位置假设的 68 条统一结论加强。
+c5-universal-59/README.md	followup-26239bc.zip	C5: universal 59-edge floor	07-ceiling	强式涵盖	全样本实边至少 59 的历史下界已由无一般位置假设的 68 条统一结论加强。
+c5-universal-60/README.md	followup-26239bc.zip	C5: a universal 60-edge floor for any sixteen-point sharp-net example	07-ceiling	强式涵盖	全样本实边至少 60 的历史下界已由无一般位置假设的 68 条统一结论加强。
+c5-universal-63/README.md	followup-26239bc.zip	C5: at least 63 exact pair traces	07-ceiling	强式涵盖	全样本实边至少 63 的历史下界已由无一般位置假设的 68 条统一结论加强。
+c5-universal-64/README.md	followup-26239bc.zip	C5: a universal lower bound of 64 exact pair traces	07-ceiling	强式涵盖	全样本实边至少 64 的历史下界已由无一般位置假设的 68 条统一结论加强。
+c5-universal-65/README.md	followup-26239bc.zip	C5: at least 65 exact pair traces	07-ceiling	强式涵盖	全样本实边至少 65 的历史下界已由无一般位置假设的 68 条统一结论加强。
+c5-universal-pair-floor/README.md	followup-26239bc.zip	C5: every sixteen-point extremizer needs at least 55 exact pair edges	07-ceiling	强式涵盖	全样本实边至少 55 的历史下界已由无一般位置假设的 68 条统一结论加强。
+c6-adaptive-gates/README.md	followup-26239bc.zip	C6: 任意不平衡分叉和端点依赖的单对门，仍有同一首项障碍	13-adaptive	条件结论	任意非均衡分叉。补证按叶大小加权的近等号必要条件，不将指定证书推广到全部空四面体。
+c6-all-ridge-cap-coefficients/README.md	frontiers-bdcb7db.zip	C6: exact cofacial-pair density at every ridge cap	13-caps	修订核对	每个固定脊面上限的线性首项。按四边形精确式校准 a₄ 为 4。
+c6-bilinear-scroll-facets/README.md	followup-26239bc.zip	C6: bilinear scrolls improve the dimension-thirteen facet construction	14-containers	条件结论	双线性盒 d=13 的孤立接触版 D′=124/3。允许超额接触版由同一套单项式构造加强至 16/3。
+c6-cap23-all-residues/README.md	frontiers-bdcb7db.zip	C6: the exact cofacial count at cap 23, in all orders from k = 743	13-curvature	正文结论	奇数上限的有限修正，23 从 743 点起全余数核对。
+c6-chain-width/README.md	followup-26239bc.zip	Full ordered-chain gates in a Delaunay branch scaffold: exact cutwidth boundary	13-adaptive	条件结论	固定叶序时所需链数恰为割宽。局部容量可由连续团取等，全树几何实现另计。
+c6-common-circular-order-finite-obstruction/README.md	followup-26239bc.zip	A finite planar-fiber obstruction for every common nine-residue order and every common four-bit tree	07-spread	强式涵盖	相同九余数或十六余数树序甚至任意排列，截取 0 至 8s 即得矛盾。
+c6-complete-three-columns-p5/README.md	followup-26239bc.zip	Complete p=5 three-column affine menu, by 25 strict 3D balls	07-prefix-balls	有限证据	五元三列完整实现，不能替代七元全表。
+c6-cyclic-five-components/README.md	followup-26239bc.zip	Exact cyclic-five classifier for linear two-occurrence panels	14-euler	条件结论	含两端点时的线序条件纳入允许平行边的统一判据。
+c6-discrete-slope-hyperplane-cover/README.md	followup-26239bc.zip	Two affine strata at the discrete low-rank frontier of C6 square scores	14-scores	强式涵盖	乘法核给更强的两超平面覆盖，保留完整竖直与系数网格要求。
+c6-dual-threshold-ridge-saturation/README.md	frontiers-bdcb7db.zip	C6: the dual threshold budget and its exact saturation range	13-polar	正文结论	大上限极性预算和取等判据，补充近等号时的臂与高次顶点刚性。
+c6-euler-quadruples/README.md	followup-26239bc.zip	Actual quadruple concurrence: Euler-transition classifier for cyclic dimension four	14-euler	条件结论	线性关联时所有偶分量都要占用端点或整个圆周，实际直线表另有非循环实现。
+c6-exact-large-cap-residues/README.md	frontiers-bdcb7db.zip	C6: the exact cofacial-pair count, including off-lattice orders	13-attainment	适用边界	核对奇数构造和偏离整格的修正。24 仍有 m≡5 mod 12、b=8 一支。
+c6-exact-square-score-architecture/README.md	followup-26239bc.zip	Rank limits of the exact square-score architecture in C6	14-scores	条件结论	数值秩 1+m+b，解析阶数和离散秩亏分开。不能推出符号秩障碍。
+c6-finite-affine-fiber/README.md	followup-26239bc.zip	Finite strict support lower bound for affine stereo fibers	14-supports	条件结论	仿射纤维的有限平方小行列式与二阶导扰动界，不覆盖任意非线性实现。
+c6-finite-pair-triple-classifier/README.md	followup-26239bc.zip	Finite C6 support dimension without preserving source order: pair classifier and actual four-fiber reversal	14-euler	条件结论	单点、点对和每个标签至多两次的三元关联分类。保序四纤维的逆转另见纤维判据。
+c6-finite-robust-packing-cyclic/README.md	followup-26239bc.zip	Finite non-affine C6: weighted contact-margin packing and exact cyclic obstruction	14-supports	条件结论	重心内核的体积与间隔乘积，循环面格阈值 2q。固定基数、内部系数盒及归一化分别列明。
+c6-finite-support-uniform-regularity/README.md	followup-26239bc.zip	C6: finite sign compression cannot retain both uniform regularity and margin	14-supports	条件结论	共模连续、有界及固定源距离正间隔共同推出连续下界；进位制丢掉间隔。
+c6-four-fiber-nonlinear/README.md	followup-26239bc.zip	Four-fiber finite C6 obstruction for nonlinear convex-plane or independent quadratic fibers	14-fibers	条件结论	六线四列的严格分割。二次值版同时允许逐图独立系数，按中点根枚举核实 275/566。
+c6-four-full-matchings-p7/README.md	followup-26239bc.zip	Four complete modular midpoint matchings at p=7	07-rosters	有限证据	正例计数按是否保留全部标签和能否改高区分，否定仅及指定对称或固定布局。
+c6-four-marker-half-slope/README.md	followup-26239bc.zip	Four physical markers for unbounded primes with a complete half-slope menu	07-markers	条件结论	每个 p≥7 的三整一部分匹配，(p−3)/2 个全斜率。未将部分匹配写成完整。
+c6-free-integer-four-markers/README.md	followup-26239bc.zip	Crossing four midpoint labels and a one-query gap on three full columns	07-markers	强式涵盖	五元自由点完整 25 条已由另一布局实现；早期布局的 24 条上界只针对该点集。
+c6-graph-plane-facets/README.md	followup-26239bc.zip	Higher-dimensional graph planes improve inscribed simplicial facet transversals	14-containers	条件结论	高维斜率的投影秩过滤和共度上界纳入单项式表，两种取样条件分开。
+c6-halfturn-symmetry-cap/README.md	followup-26239bc.zip	A sharp column symmetry cap for the full three-column modular menu	07-rosters	有限证据	正例计数按是否保留全部标签和能否改高区分，否定仅及指定对称或固定布局。
+c6-hypersimplex-height-lifts/README.md	followup-26239bc.zip	Exact height budget over the fixed K5 hypersimplex projection	14-euler	条件结论	固定超单纯形底投影高度恰为 2。改用 4 的幂将五中心证明推广到任意 t≥4，未强加于自由实现。
+c6-independent-binary-fibers/README.md	followup-26239bc.zip	Independent binary orders cannot occur on a positive density of planar fibers	07-spread	强式涵盖	b≥16 的任意独立二进制次序由 b≥9 时至多两整列直接排除。
+c6-irregular-ladder-sign-rank/README.md	followup-26239bc.zip	An oscillation cost for rank-five sign tests on irregular vertical ladders	14-fibers	正文结论	任意不规则竖列和分段有理函数。共同正的行因子，列间分段可独立，没有一般符号秩下界。
+c6-klein-sumset-rigidity/README.md	followup-26239bc.zip	Additive rigidity in the Klein-four branch	07-rosters	有限证据	正例计数按是否保留全部标签和能否改高区分，否定仅及指定对称或固定布局。
+c6-large-prime-radix-interleaving/README.md	followup-26239bc.zip	Planar fibers: forced interleaving at every large-prime radix	07-spread	强式涵盖	大素因子增长时至多两整列，长度 ℓ 分块平均至多 2/ℓ，比原 ℓ^(−1/5) 更强。
+c6-large-ridge-caps-cubic/README.md	frontiers-bdcb7db.zip	C6: exact large ridge-cap coefficient for cubic facets	13-polar	正文结论	大上限极性预算和取等判据，补充近等号时的臂与高次顶点刚性。
+c6-leave-out-facet-containers/README.md	followup-26239bc.zip	C6: leave out the proposed independent set, not every overloaded contact	14-containers	正文结论	检查原秩退化单形的体积排除、按补集逐一选容器的概率恒等式和删至任意 N。d=5 得 N^(4/5) 乘对数幂。
+c6-middle-cap-exact/README.md	frontiers-bdcb7db.zip	C6: exact finite cofacial counts at three odd caps and a folded end at 24	13-attainment	适用边界	核对奇数构造和偏离整格的修正。24 仍有 m≡5 mod 12、b=8 一支。
+c6-modular-divisor-pruning/README.md	followup-26239bc.zip	Fixed degree complete residue contact can obstruct C6 modular pruning	14-sieves	强式涵盖	d≥2，不同剩余点。积分半圆长度并保留 d−1 个例外点，权重保证提高为 1/(9d/2+d^(2g)/(d−1))。
+c6-modular-inverse/README.md	followup-26239bc.zip	Deterministic modular transition: mutually constrained progressions	14-modular	正文结论	补全两侧余项分解和精确返回构造。临界素数域有界秩优势与对齐等价，允许任意小覆盖损失及增秩。
+c6-modular-menu-spectral-mixing/README.md	followup-26239bc.zip	Modular vertical labels: fixed-rank acceptance cannot predict the dense menu	14-modular	正文结论	截断使用正负括号，dyadic 父代表每步只计新网格规模。全平面范数与一般仿射方向。
+c6-modular-transition/README.md	followup-26239bc.zip	Modular transition qb≈p: random menus fail, and linear slope menus fail for every X	14-modular	条件结论	随机一侧同时适用所有低秩测试。子空间递归的密度系数 p/L 由同陪集分块核实。
+c6-multichannel-exact-pencil/README.md	followup-26239bc.zip	Minimal-dimensional exact rational multi-channel C6 pencil scores	14-scores	条件结论	多通道数值秩阈值与有理单位扰动，逐个 Wronskian 检查统一射线。指定刻面与整个多胞体单纯性分开。
+c6-multigraph-cyclic-classifier/README.md	followup-26239bc.zip	Exact cyclic 4/5/6 support without linear incidence	14-euler	条件结论	只有含奇数重边类的全偶分量强迫闭合，重复转移组成二环时无需端点。
+c6-no-column-three-cycle/README.md	followup-26239bc.zip	No column 3-cycle in the full modular menu	07-rosters	有限证据	正例计数按是否保留全部标签和能否改高区分，否定仅及指定对称或固定布局。
+c6-noncyclic-exact-dimension4/README.md	followup-26239bc.zip	The actual 30-line quadruple panel has unrestricted affine dimension four, not its cyclic six	14-sewing	条件结论	30 条实际直线，390 个观测。43 步加入顶点的认证与有理充分小参数。
+c6-noncyclic-four-blocks/README.md	followup-26239bc.zip	Extend the same separation to four disjoint concurrence blocks	14-sewing	条件结论	保持原 30 条线扩到 40 条，720 个观测。有限核验与一般模板分开。
+c6-odd-cap-strips/README.md	frontiers-bdcb7db.zip	C6: exact caps 19 and 21, and a curvature correction at 23	13-curvature	正文结论	奇数上限的有限修正，23 从 743 点起全余数核对。
+c6-open-pockets/README.md	followup-26239bc.zip	Open-port C6 pockets: arbitrary large connected concurrence components	14-sewing	条件结论	允许两个边界顶点重叠的局部拼合，开链每分量 5a 个中心。
+c6-p7-42-of-49-full-sites/README.md	followup-26239bc.zip	Exact 42 of 49 on one 21-site layout, including a relabelling ceiling	07-rosters	有限证据	正例计数按是否保留全部标签和能否改高区分，否定仅及指定对称或固定布局。
+c6-p7-all-balanced-repartitions/README.md	followup-26239bc.zip	A 44-triple plateau even after arbitrary balanced recolouring	07-rosters	有限证据	正例计数按是否保留全部标签和能否改高区分，否定仅及指定对称或固定布局。
+c6-p7-five-markers-48/README.md	followup-26239bc.zip	p=7: five middle labels, one missing trace	07-rosters	有限证据	正例计数按是否保留全部标签和能否改高区分，否定仅及指定对称或固定布局。
+c6-p7-free-height-stresses/README.md	followup-26239bc.zip	Four disjoint stresses: a 45-test obstruction even with free site heights	07-rosters	有限证据	正例计数按是否保留全部标签和能否改高区分，否定仅及指定对称或固定布局。
+c6-p7-full-layout-44/README.md	followup-26239bc.zip	Exact 44 of 49 at p=7 on a new free layout, via a pair-cover dual	07-rosters	有限证据	正例计数按是否保留全部标签和能否改高区分，否定仅及指定对称或固定布局。
+c6-p7-full-layout-45/README.md	followup-26239bc.zip	45 out of 49 full-site cyclic tests at p=7	07-rosters	有限证据	正例计数按是否保留全部标签和能否改高区分，否定仅及指定对称或固定布局。
+c6-p7-robust-pair-cover-44/README.md	followup-26239bc.zip	A 44-triple plateau stable under perturbations and sphere reversal	07-rosters	有限证据	正例计数按是否保留全部标签和能否改高区分，否定仅及指定对称或固定布局。
+c6-partner-dependent-star/README.md	followup-26239bc.zip	一个四维 Delaunay 分叉同时携带整颗编号星	13-adaptive	条件结论	单层四次参数可随对侧孩子选择整颗星。极限余量和匹配大小已查，未推出多层叠放。
+c6-planar-cycle-classifier/README.md	followup-26239bc.zip	Exact ambient-five criterion for six labels in prescribed planar fiber orders	14-fibers	正文结论	有无未切分二分等价于能否降一维，六标签推广至任意至少五标签。未引入额外点的条件不可删。
+c6-planar-fiber-order-obstruction/README.md	followup-26239bc.zip	An order-independent test for planar fibers in an exact affine realization	07-spread	强式涵盖	b 趋无穷时至多两整列，故密度排除与允许 δq 个例外的 Fourier 结论均成立。
+c6-polynomial-pencil-facets/README.md	followup-26239bc.zip	Polynomial pencils attain stronger inscribed facet-transversal exponents in dimension eight and beyond	14-containers	条件结论	多项式束按系数区间从大到小固定，孤立版 D′ 及对数幂由通式恢复。
+c6-projective-conic-facet-obstruction/README.md	frontiers-bdcb7db.zip	C6: a sharp obstruction to projecting rich Veronese facets to dimension four	14-projection	正文结论	保留同一次射影下丰富直线的条件，可约二次曲线独立计算。
+c6-projective-reducible-sharp/README.md	frontiers-bdcb7db.zip	C6: exact bound for a reducible projective-center conic	14-projection	正文结论	保留同一次射影下丰富直线的条件，可约二次曲线独立计算。
+c6-rank-five-three-direction-spread/README.md	followup-26239bc.zip	A necessary three-direction spread for arbitrary rank-five menu realizations	07-spread	正文结论	固定表强化至 ⌈N/3⌉，平移后 ⌈N/(2+N/p)⌉。最大行最小值处达到该值的行也占用容量。
+c6-rank-five-vertical-polynomials/README.md	followup-26239bc.zip	Rank five loses almost all rich line contacts, even with arbitrary fixed vertical degree	14-fibers	强式涵盖	取整齐网格，g=1，P=1，严格孤立零点给成功列。
+c6-rank-three-midpoint-diagonal/README.md	followup-26239bc.zip	Two rank-three label families cannot carry a midpoint diagonal	07-spread	正文结论	五乘五子表结合三组平移与二维密度定理给 o(qp)，斜率降至 9。
+c6-residual-root-sieve-obstruction/README.md	followup-26239bc.zip	C6: a high-modulus sieve cannot be rescued by a fixed number of residual roots	14-sieves	条件结论	倒数多项式、整数行列式提升和 Dirichlet 单形积分。37、56、35 仅针对要求孤立接触的指定调参。
+c6-ridge-defect-facet-budget/README.md	frontiers-bdcb7db.zip	C6: sharp missing-pair defect of a facet and a refined four-polytope budget	13-defect	正文结论	局部缺失对与四维全局费用分开。缺陷收紧未确定无界脊面时的最佳横截速度。
+c6-ridge-length-phase-transition/README.md	frontiers-bdcb7db.zip	C6: sharp bounded-ridge defect coefficients through twelve, and a barrier beyond	13-caps	修订核对	每个固定脊面上限的线性首项。按四边形精确式校准 a₄ 为 4。
+c6-rings/README.md	followup-26239bc.zip	Closing the pockets: maximally edge-connected obstructions in C6	14-sewing	条件结论	44 步模板随书列出。闭链有 5a+1 个中心，边连通度 4，点连通度至少 3。
+c6-shared-support-scalarization/README.md	followup-26239bc.zip	Exact support dimension for continuous pencils, and discrete scalarization	14-supports	正文结论	连续精确维数与有限有理编码分开，有限无条件区间 [2s+2,3s+2]。投影边界图表用 Borsuk–Ulam 自证维数。
+c6-sharp-exact-rational-pencil/README.md	followup-26239bc.zip	Sharp two-hyperplane obstruction and exact rational pencil realization at equality	14-scores	条件结论	任意低乘积维数的两层障碍、恰达维数的有理平方分数。补入允许整张图接触时的取样率。
+c6-signed-scale-marker-ceiling/README.md	followup-26239bc.zip	The signed-scale endpoints have an absolute three-marker ceiling	07-markers	条件结论	p≥181 时固定有符号端点的三标记上限。五项包络只有四个换点。
+c6-small-ridge-exact-defect/README.md	frontiers-bdcb7db.zip	C6: exact facet deficits when all ridges are triangles or quadrilaterals	13-caps	修订核对	每个固定脊面上限的线性首项。按四边形精确式校准 a₄ 为 4。
+c6-spine-pockets/README.md	followup-26239bc.zip	Arbitrarily many noncyclic K5 blocks in four dimensions	14-sewing	条件结论	反复拼合互不相交的 K₅ 关联分量，统一有理延拓。
+c6-three-markers-coordinate-bit-floor/README.md	followup-26239bc.zip	The off-curve coefficient reader really costs linear coordinate bits	07-markers	条件结论	固定 D 和另两标记在三次矩曲线的位数下界，结式平方自由性及临界放缩已复核。
+c6-three-midpoint-markers-noncyclic/README.md	followup-26239bc.zip	Crossing the cyclic barrier: three complete matchings by literal 3D spheres	07-markers	条件结论	三等差标记用一个曲线外点取得全部物理球面接触，O(p) 位。
+c6-two-midpoint-labels-rational-balls/README.md	followup-26239bc.zip	Sharp two-marker escape for the midpoint argument: physical 3D spheres	07-markers	条件结论	两标记的 Hamilton 环次序，整数参数 O(log p) 位和球面扩张。
+c6-vector-circulation/README.md	followup-26239bc.zip	A global vector-circulation reduction and the sharp limit of depth-order pruning	07-rosters	有限证据	正例计数按是否保留全部标签和能否改高区分，否定仅及指定对称或固定布局。
+c6-vertical-orbit-rank-gap/README.md	followup-26239bc.zip	Alignment allows constant sign rank but forbids bounded vertical orbit span	14-modular	强式涵盖	从精确识别扩至有界平移张成下 D→0 推出 R→0，允许全分数随 c 变化。保留区间 15 秩对照。
+c7-141-mixed-off-line/README.md	foundations-bdcb7db.zip	One 135-point placement realizes 141 true endpoint triples, including all designated layer-2 triples	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-180-multiport/README.md	foundations-bdcb7db.zip	C7: one 135-point layout realizes 180 actual endpoint traces	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-294-extreme-groups/README.md	foundations-bdcb7db.zip	C7: 294 endpoint traces on the same 135 sites	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-513-three-traces/README.md	foundations-bdcb7db.zip	A single rational R(3,4,3) layout realizes 513 of its 621 three-traces	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-516-exact-layout/README.md	foundations-bdcb7db.zip	C7: exactly 516 of the 621 prescribed traces on the full endpoint layout	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-540-moving-site-lower/README.md	foundations-bdcb7db.zip	At least 25 labelled sites must move to complete the current 540-trace design	07-motion-proof	阶段证书	在各自布局删除后只检验未移动标签，不能把删除数当成可移动的充分数。
+c7-544-deletion-relaxation-exact/README.md	foundations-bdcb7db.zip	C7: 25 is exact for deleting labels and testing only the unchanged sites	07-motion-proof	阶段证书	在各自布局删除后只检验未移动标签，不能把删除数当成可移动的充分数。
+c7-544-moving-site-lower/README.md	foundations-bdcb7db.zip	Completing the 544-trace C7 layout requires at least 25 labelled sites to move	07-motion-proof	阶段证书	在各自布局删除后只检验未移动标签，不能把删除数当成可移动的充分数。
+c7-544-two-middle-full-234/README.md	foundations-bdcb7db.zip	C7: 544 strict traces, the same old endpoint balls, and all layer 234	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-545-deletion-relaxation/README.md	foundations-bdcb7db.zip	The 545-trace C7 layout still needs at least 25 sites moved to complete	07-motion-proof	阶段证书	在各自布局删除后只检验未移动标签，不能把删除数当成可移动的充分数。
+c7-545-site65/README.md	foundations-bdcb7db.zip	C7: 545 simultaneous strict prescribed traces via one additional middle edit	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-547-deletion-relaxation/README.md	foundations-bdcb7db.zip	Exactly 25 deletions are also needed for the 547-trace layout	07-motion-proof	阶段证书	在各自布局删除后只检验未移动标签，不能把删除数当成可移动的充分数。
+c7-547-three-site/README.md	foundations-bdcb7db.zip	C7: 547 simultaneous strict prescribed traces via one additional middle edit	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-549-deletion-relaxation/README.md	foundations-bdcb7db.zip	Exactly 25 deletions are also needed for the 549-trace layout	07-motion-proof	阶段证书	在各自布局删除后只检验未移动标签，不能把删除数当成可移动的充分数。
+c7-549-full-012-234/README.md	foundations-bdcb7db.zip	C7: 549 simultaneous strict prescribed traces with both 012 and 234 complete	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-550-affine-anisotropy/README.md	foundations-bdcb7db.zip	C7: a global common-affine deformation barrier and sharp scope controls	07-motion-proof	适用边界	仿射、反演与射影形变限制按指明的 550 参考坐标及变换范围使用。
+c7-550-deletion-relaxation/README.md	foundations-bdcb7db.zip	25 is exact for the 550-trace deletion relaxation	07-motion-proof	有限证据	550 布局删除松弛最小 25、正移动半径与单点增益资格分别复核。
+c7-550-full-both/README.md	foundations-bdcb7db.zip	C7: 550 simultaneous prescribed strict traces, both 012 and 234 complete	07-deformations	有限证据	550 参考表同时覆盖两个端层，作为形变问题的固定输入。
+c7-550-local-exact-frontier/README.md	foundations-bdcb7db.zip	A positive local barrier to any strict 551st C7 trace at the known 550 layout	07-motion-proof	有限证据	550 布局删除松弛最小 25、正移动半径与单点增益资格分别复核。
+c7-550-no-inversion/README.md	foundations-bdcb7db.zip	Entire C7 layout: arbitrary sphere inversion cannot add a missing trace	07-motion-proof	适用边界	仿射、反演与射影形变限制按指明的 550 参考坐标及变换范围使用。
+c7-550-positive-motion/README.md	foundations-bdcb7db.zip	Robust C7 movement barrier at the strict 550-trace reference	07-motion-proof	有限证据	550 布局删除松弛最小 25、正移动半径与单点增益资格分别复核。
+c7-550-projective-full-cube/README.md	foundations-bdcb7db.zip	The full C7 projective cube, with arbitrarily large permitted displacement	07-motion-proof	适用边界	仿射、反演与射影形变限制按指明的 550 参考坐标及变换范围使用。
+c7-550-projective-window/README.md	foundations-bdcb7db.zip	A macroscopic non-affine projective deformation class cannot add a C7 trace	07-motion-proof	适用边界	仿射、反演与射影形变限制按指明的 550 参考坐标及变换范围使用。
+c7-552-exact-one-mover/README.md	foundations-bdcb7db.zip	C7: one-site exchange realizes 552 strict triples	07-deformations	阶段证书	单点、两点及后续新布局均有独立正余量证书。全表实现已达 621。
+c7-554-exact-two-movers/README.md	foundations-bdcb7db.zip	C7: two-site exchange realizes 554 strict triples	07-deformations	阶段证书	单点、两点及后续新布局均有独立正余量证书。全表实现已达 621。
+c7-562-exact/README.md	foundations-bdcb7db.zip	C7: 562 simultaneous strict prescribed triples	07-deformations	阶段证书	单点、两点及后续新布局均有独立正余量证书。全表实现已达 621。
+c7-610-exact/README.md	foundations-bdcb7db.zip	C7: 610 simultaneous strict triples	07-deformations	阶段证书	单点、两点及后续新布局均有独立正余量证书。全表实现已达 621。
+c7-618-exact/README.md	foundations-bdcb7db.zip	C7: 618 simultaneous strict triples	07-deformations	阶段证书	单点、两点及后续新布局均有独立正余量证书。全表实现已达 621。
+c7-621-exact/README.md	foundations-bdcb7db.zip	C7: 621 simultaneous strict triples	07-prefix-balls	有限证据	完整的 621 条指定三元迹在同一 135 点布局上实现，另有整数独立证书及扰动范围。
+c7-all-324-endpoint/README.md	foundations-bdcb7db.zip	All 324 C7 endpoint triples on 135 distinct sites in R³	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-all-q-d-thresholds/README.md	foundations-bdcb7db.zip	A single rational three-dimensional ball layout for every switched-prefix table	07-prefix-balls	正文结论	所有切换前缀表的有理三维实现按参数重建，不保证同一点集跨全部规模。
+c7-eighteen-facet-centers/README.md	foundations-bdcb7db.zip	Eighteen facet-center C7 sectors necessarily lose an old trace	07-motion-proof	强式涵盖	射影正参数图册的顶点、边、面和边界区域由保留原迹的完整排除覆盖。
+c7-face-coupled/README.md	foundations-bdcb7db.zip	Two planar cuts must pay each other for their quadrilateral diagonals	07-surface	强式涵盖	双切口与面费用联合计入曲面上界，平面和共球上限改为 489。
+c7-free-projections-middle/README.md	foundations-bdcb7db.zip	Free projections recover 90 of the 108 skew-line layer-2 triples	07-deformations	适用边界	端点配对的阻碍限定在正交格、特定投影或线载体，斜线上的端点可行性不推出全表。
+c7-gain-chart-net-accounting/README.md	foundations-bdcb7db.zip	C7 exact exchange accounting at the known gain chart	07-motion-proof	反例限定	正射影变换可以交换，但获得新迹时可能丢掉原迹。强命题只禁止无损新增。
+c7-global-planar-cosphere/README.md	foundations-bdcb7db.zip	At most 513 of the 621 C7 traces on any common sphere or plane	07-surface	强式涵盖	双切口与面费用联合计入曲面上界，平面和共球上限改为 489。
+c7-grid-exact-87-open-stability/README.md	foundations-bdcb7db.zip	The 87-point optimum is stable under explicit coordinate perturbations	07-prefix-balls	有限证据	固定整数坐标全部球迹的最优强网为 87，有邻域稳定性。指定 621 条子表另计。
+c7-grid-strong-net-75/README.md	foundations-bdcb7db.zip	A 75-point strong-net lower bound on the existing 135-site grid	07-prefix-balls	有限证据	固定整数坐标全部球迹的最优强网为 87，有邻域稳定性。指定 621 条子表另计。
+c7-grid-strong-net-compatibility/README.md	foundations-bdcb7db.zip	Strong-net lower bound 82 on the fixed 135-site C7 grid	07-prefix-balls	有限证据	固定整数坐标全部球迹的最优强网为 87，有邻域稳定性。指定 621 条子表另计。
+c7-grid-strong-net-exact-87/README.md	foundations-bdcb7db.zip	The 135-site C7 instance has exact strong-net size 87	07-prefix-balls	有限证据	固定整数坐标全部球迹的最优强网为 87，有邻域稳定性。指定 621 条子表另计。
+c7-int32-621/README.md	foundations-bdcb7db.zip	All 621 prescribed C7 triples, on one signed 32-bit grid	07-prefix-balls	有限证据	完整的 621 条指定三元迹在同一 135 点布局上实现，另有整数独立证书及扰动范围。
+c7-inversion-asymmetric-86/README.md	foundations-bdcb7db.zip	Exact C7 optimum 86 on a larger asymmetric inversion prism	07-inversion	有限证据	反演极点对应的 76 至 87 均可达，按极点块、透镜或竖直区间记录证书。
+c7-inversion-origin-cube-86/README.md	foundations-bdcb7db.zip	The C7 inverted chart has optimum 86 on a 5,000-grid-unit pole cube	07-inversion	有限证据	反演极点对应的 76 至 87 均可达，按极点块、透镜或竖直区间记录证书。
+c7-inversion-spectrum-76-87/README.md	foundations-bdcb7db.zip	The C7 inversion spectrum contains every integer 76 through 87	07-inversion	有限证据	反演极点对应的 76 至 87 均可达，按极点块、透镜或竖直区间记录证书。
+c7-inverted-86/README.md	foundations-bdcb7db.zip	The inverted C7 chart alone has exact strong-net number 86	07-inversion	有限证据	反演极点对应的 76 至 87 均可达，按极点块、透镜或竖直区间记录证书。
+c7-last-two-facet-centers/README.md	foundations-bdcb7db.zip	All twenty C7 projective facet centers now have a certified intrinsic old-trace loss	07-motion-proof	强式涵盖	射影正参数图册的顶点、边、面和边界区域由保留原迹的完整排除覆盖。
+c7-layer2-complete/README.md	foundations-bdcb7db.zip	All 108 designated layer-2 endpoint triples, with free projections	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-macro-536/README.md	foundations-bdcb7db.zip	C7: 536 of 621 strict traces on the signed macro carrier variant	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-middle-carrier-obstruction/README.md	foundations-bdcb7db.zip	Carrying every middle point on an endpoint line cannot realize the whole C7 table	07-deformations	适用边界	端点配对的阻碍限定在正交格、特定投影或线载体，斜线上的端点可行性不推出全表。
+c7-middle-pareto/README.md	foundations-bdcb7db.zip	C7: four and five simultaneous strictly realizable middle triples	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-native-621/README.md	foundations-bdcb7db.zip	All 621 traces: an independent integer witness with a perturbation bound	07-prefix-balls	有限证据	完整的 621 条指定三元迹在同一 135 点布局上实现，另有整数独立证书及扰动范围。
+c7-nine-label-deficit/README.md	foundations-bdcb7db.zip	Exact nine-outlier label classification for near-plane/sphere C7 at 550–553	07-outliers	阶段证书	九个离面点的必要标签筛选保留复算。主上界对 550 迹已要求至少 13 个离面点。
+c7-nine-outlier-types/README.md	foundations-bdcb7db.zip	Nine-off-surface C7 packing requires an exact layer and pairing pattern	07-outliers	阶段证书	九个离面点的必要标签筛选保留复算。主上界对 550 迹已要求至少 13 个离面点。
+c7-off-carrier-529/README.md	foundations-bdcb7db.zip	Off-carrier middle sites raise one C7 layout to 529 / 621	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-one-port-routing-cap/README.md	foundations-bdcb7db.zip	The one-opposite-port construction reaches its exact cap: 141	07-deformations	适用边界	端点配对的阻碍限定在正交格、特定投影或线载体，斜线上的端点可行性不推出全表。
+c7-one-skip-transversal/README.md	foundations-bdcb7db.zip	The one-skip boundary and disjoint even deficits	07-profile	正文结论	高门槛奇偶修正和两种遗漏区间只计切换表，完整球族需另证。
+c7-p7-full-layout-46-coplanar-direction-obstruction/README.md	frontiers-bdcb7db.zip	Seven-label affine roster: 46 strict traces on all 21 sites	07-rosters	有限证据	自由 21 点给出 46 条，方向秩至多二的受限阻碍不能排除自由 49 条。
+c7-plane-sphere-outliers/README.md	foundations-bdcb7db.zip	Nine sites must leave any one plane or sphere to realize 550 C7 traces	07-surface	强式涵盖	双切口与面费用联合计入曲面上界，平面和共球上限改为 489。
+c7-pole-cubes-78-79/README.md	foundations-bdcb7db.zip	Two full-dimensional exact pole cells: 78 and 79	07-inversion	有限证据	反演极点对应的 76 至 87 均可达，按极点块、透镜或竖直区间记录证书。
+c7-pole-cubes-80-82/README.md	foundations-bdcb7db.zip	Exact C7 pole cubes 80, 81, 82	07-inversion	有限证据	反演极点对应的 76 至 87 均可达，按极点块、透镜或竖直区间记录证书。
+c7-pole-lens-77/README.md	foundations-bdcb7db.zip	The exact three-dimensional pole lens for a 77-site net	07-inversion	有限证据	反演极点对应的 76 至 87 均可达，按极点块、透镜或竖直区间记录证书。
+c7-pole-prisms-lower-80-82/README.md	foundations-bdcb7db.zip	Robust lower prisms for C7: ≥80, ≥81, and ≥82	07-inversion	有限证据	反演极点对应的 76 至 87 均可达，按极点块、透镜或竖直区间记录证书。
+c7-positive-chart-65535/README.md	foundations-bdcb7db.zip	C7: the 65535/65536 homothetic positive projective chart	07-motion-proof	强式涵盖	射影正参数图册的顶点、边、面和边界区域由保留原迹的完整排除覆盖。
+c7-positive-chart-all-vertices/README.md	foundations-bdcb7db.zip	Complete the intrinsic C7 old-trace certificates at all 36 chart vertices	07-motion-proof	强式涵盖	射影正参数图册的顶点、边、面和边界区域由保留原迹的完整排除覆盖。
+c7-positive-chart-complete-boundary/README.md	foundations-bdcb7db.zip	C7: no strict extension of the 550 roster anywhere in the positive canonical chart, even after Möbius postcomposition	07-motion-proof	强式涵盖	射影正参数图册的顶点、边、面和边界区域由保留原迹的完整排除覆盖。
+c7-positive-chart-edge-corridors/README.md	foundations-bdcb7db.zip	All 54 positive-chart C7 edge corridors lose an authenticated old trace	07-motion-proof	强式涵盖	射影正参数图册的顶点、边、面和边界区域由保留原迹的完整排除覆盖。
+c7-positive-chart-stitched-edges/README.md	foundations-bdcb7db.zip	Four more entire closed C7 chart edges via stitched supports	07-motion-proof	强式涵盖	射影正参数图册的顶点、边、面和边界区域由保留原迹的完整排除覆盖。
+c7-positive-chart-whole-facet-polygons/README.md	foundations-bdcb7db.zip	Whole closed positive-chart C7 denominator facets with intrinsic old-trace losses	07-motion-proof	强式涵盖	射影正参数图册的顶点、边、面和边界区域由保留原迹的完整排除覆盖。
+c7-positive-projective-counterexample/README.md	foundations-bdcb7db.zip	C7: the all-positive projective plus Möbius exclusion is false	07-motion-proof	反例限定	正射影变换可以交换，但获得新迹时可能丢掉原迹。强命题只禁止无损新增。
+c7-projection-middle-obstruction/README.md	foundations-bdcb7db.zip	C7: projected, equidistant skew centers cannot realize the middle layer	07-deformations	适用边界	端点配对的阻碍限定在正交格、特定投影或线载体，斜线上的端点可行性不推出全表。
+c7-projective-fixed-sphere-radius/README.md	foundations-bdcb7db.zip	Exact stability radius of the fixed-sphere C7 near-pole witness	07-motion-proof	反例限定	正射影变换可以交换，但获得新迹时可能丢掉原迹。强命题只禁止无损新增。
+c7-projective-intrinsic-loss/README.md	foundations-bdcb7db.zip	C7: an intrinsic old trace loss at the near-pole gain chart	07-motion-proof	反例限定	正射影变换可以交换，但获得新迹时可能丢掉原迹。强命题只禁止无损新增。
+c7-projective-pole-retention/README.md	foundations-bdcb7db.zip	The near-pole C7 gain does not preserve the original 550	07-motion-proof	反例限定	正射影变换可以交换，但获得新迹时可能丢掉原迹。强命题只禁止无损新增。
+c7-projective-three-pole-sectors/README.md	foundations-bdcb7db.zip	Three explicit isolated-pole sectors cannot retain the original C7 traces	07-motion-proof	强式涵盖	射影正参数图册的顶点、边、面和边界区域由保留原迹的完整排除覆盖。
+c7-q3-d4-r3-tau61/README.md	foundations-bdcb7db.zip	C7: exact transversal number 61 for R(3,4), threshold 3	07-prefix-balls	有限证据	三元四层参数表的横截数 61 与整数布局全体三点球的 87 分开。
+c7-r343-endpoint-product-obstruction/README.md	foundations-bdcb7db.zip	C7: 324 mandatory endpoint choices defeat independently rotated orthogonal product grids	07-deformations	适用边界	端点配对的阻碍限定在正交格、特定投影或线载体，斜线上的端点可行性不推出全表。
+c7-r343-skew-endpoint-geometry/README.md	foundations-bdcb7db.zip	C7: cross-axis fiber obstructions and an exact skew-product endpoint escape	07-deformations	适用边界	端点配对的阻碍限定在正交格、特定投影或线载体，斜线上的端点可行性不推出全表。
+c7-signed-optima/README.md	foundations-bdcb7db.zip	Sixteen universal optimum nets and a 23-site free-motion barrier	07-inversion	正文结论	核对 16 组通用最优解和两张图册协同所需的额外三元迹。
+c7-single-mover-complete-frontier/README.md	foundations-bdcb7db.zip	C7: complete single-mover eligibility at the strict 550 reference	07-motion-proof	有限证据	550 布局删除松弛最小 25、正移动半径与单点增益资格分别复核。
+c7-surface-genus/README.md	foundations-bdcb7db.zip	Surface-genus barrier for simultaneous C7 ball traces	07-surface	强式涵盖	双切口与面费用联合计入曲面上界，平面和共球上限改为 489。
+c7-threshold-parity-correction/README.md	foundations-bdcb7db.zip	The parity correction for the high-threshold transversal	07-profile	正文结论	高门槛奇偶修正和两种遗漏区间只计切换表，完整球族需另证。
+c7-two-chart-minimum/README.md	foundations-bdcb7db.zip	Two ball charts suffice; exactly three extra traces are necessary	07-inversion	正文结论	核对 16 组通用最优解和两张图册协同所需的额外三元迹。
+c7-two-middle-540/README.md	foundations-bdcb7db.zip	C7: 540 strict traces, including two genuine middle-only balls	07-motion-proof	阶段证书	同一坐标表上的局部下界或中间纪录。保留不同载体与自由投影条件，不累加不同布局。
+c7-two-regime-transversal-profile/README.md	foundations-bdcb7db.zip	The switched-prefix table has a two-regime transversal profile	07-profile	正文结论	高门槛奇偶修正和两种遗漏区间只计切换表，完整球族需另证。
+c7-vertical-optimum-phase/README.md	foundations-bdcb7db.zip	One switching triple determines the vertical optimum	07-inversion	有限证据	反演极点对应的 76 至 87 均可达，按极点块、透镜或竖直区间记录证书。
+c7-vertical-window-77/README.md	foundations-bdcb7db.zip	A 77-site net and its exact vertical inversion window	07-inversion	有限证据	反演极点对应的 76 至 87 均可达，按极点块、透镜或竖直区间记录证书。
+common-order-critical-joint/README.md	foundations-bdcb7db.zip	C3 同一临界幂上的最优单样本比例	12-common-order	正文结论	共同线序给出容量充要条件与临界幂，两个折叠的联合解保留参数限制。
+common-order-critical-scale/README.md	foundations-bdcb7db.zip	C3 的临界尺度：同一个幂指数也可能需要两套样本	12-common-order	正文结论	共同线序给出容量充要条件与临界幂，两个折叠的联合解保留参数限制。
+common-order-sample-menu/README.md	foundations-bdcb7db.zip	C3：共同线序的区间层中，样本菜单的精确容量判据	12-common-order	正文结论	共同线序给出容量充要条件与临界幂，两个折叠的联合解保留参数限制。
+cubic-catalan-extrema/README.md	frontiers-bdcb7db.zip	A Catalan state space for order-three words; exact cubic maxima through eleven labels	04-counts	正文结论	极值词上界与三次有理见证下界分开，Catalan 枚举接删除提升并独立重算。
+cubic-envelope-words/README.md	followup-26239bc.zip	C7: a shortest whole-axis cubic obstruction and a bounded block insertion rule	04-lattice	既有推导	整轴三次多项式的词阻碍，不自动覆盖有端点的弧段。
+cubic-exact-twelve-to-fifteen/README.md	frontiers-bdcb7db.zip	C7: the whole-axis cubic maxima at 12–15 labels	04-counts	正文结论	极值词上界与三次有理见证下界分开，Catalan 枚举接删除提升并独立重算。
+cubic-exact-twenty-two/README.md	frontiers-bdcb7db.zip	C7: the exact 22-label cubic-envelope maximum is 109	04-counts	正文结论	极值词上界与三次有理见证下界分开，Catalan 枚举接删除提升并独立重算。
+cubic-extrema-eighteen-twenty-two/README.md	frontiers-bdcb7db.zip	C7: exact cubic envelope maxima at 18–21 labels	04-counts	正文结论	极值词上界与三次有理见证下界分开，Catalan 枚举接删除提升并独立重算。
+cubic-extrema-sixteen-seventeen/README.md	frontiers-bdcb7db.zip	C7: exact cubic maxima at 16 and 17 labels; the complete 16-label catalog	04-counts	正文结论	极值词上界与三次有理见证下界分开，Catalan 枚举接删除提升并独立重算。
+cubic-extrema-twenty-three-twenty-four/README.md	frontiers-bdcb7db.zip	C7: 23 labels give exactly 115; 24 and 25 labels lie within one and two runs	04-counts	补强核对	23 字母精确 115。原 24 和 25 区间用新切口计数与双枚举收紧到 121 和 127。
+cubic-fan-small-extrema/README.md	frontiers-bdcb7db.zip	A cubic fan with 5n−8 whole-axis runs; exact small alphabets	04-counts	正文结论	极值词上界与三次有理见证下界分开，Catalan 枚举接删除提升并独立重算。
+cubic-four-letter-catalog/README.md	frontiers-bdcb7db.zip	Complete four-letter cubic envelopes and a five-letter timing obstruction	04-language	正文结论	四字母可实现目录和五字母定时障碍区分指定时刻与自由时刻。
+cubic-minimum-census/generation.md	foundations-bdcb7db.zip	B1 supplement: complete native cubic enumeration through order 18	19-cubic-rows	有限证据	三正则连通非二部类低阶枚举到 18，加 20 阶正例。代表数依赖切分。
+cubic-representatives/b1_batching_cubic.md	foundations-bdcb7db.zip	B1.2/B1.3：连通非二部三正则图上的精确半批代表	19-cubic-rows	有限证据	三正则连通非二部类低阶枚举到 18，加 20 阶正例。代表数依赖切分。
+cubic-switch-matroid/README.md	frontiers-bdcb7db.zip	C7: freely moving switches, algebraic completions, and the three-letter case	04-switch-rank	正文结论	切换根一般秩、代数补全及三字母时间表。仿射切片等价限制不推出一般分割上界。
+dimension-audit/AUDIT.md	foundations-bdcb7db.zip	A5 独立复核：维数参数、严格改善与等距	19-dimension	条件复核	分开核查参数、维数、去平局与严格改善。
+dimension-sh/README.md	foundations-bdcb7db.zip	A5：SH 下的维数前置因子与输入指数权衡	19-kissing-time	条件结论	对输入指数与维数前因子的限制以指定困难假设为前提。
+euclidean-3d-gap/README.md	foundations-bdcb7db.zip	A4: terminal residual-union completion improves the 3D upper certificate	17-segment	正文结论	欧氏三维上界保留终端余集补全，固定浅度另列更强界。
+even-dimensional-exact-trace-extenders/README.md	foundations-bdcb7db.zip	Even-dimensional exact-trace extenders: at most one	07-extenders	正文结论	完整扩充点的奇偶维数上界及达到例由公共符号条件统一证明。
+even-universal-envelopes/README.md	frontiers-bdcb7db.zip	Sharp prescribed switch lengths in every even degree	04-timing	正文结论	奇偶次数的全指定换面长度统一到 d≥3，保留全轴约定。
+facet-method-boundaries/FIVE.md	foundations-bdcb7db.zip	五维 Veronese 块里简单刻面不能直接消失	14-polytopes	适用边界	五维二次提升与瘦格 Delaunay 构造的障碍只排除相应方法。
+facet-method-boundaries/GRID.md	foundations-bdcb7db.zip	瘦格 Delaunay 构造的容器尺度匹配	14-polytopes	适用边界	五维二次提升与瘦格 Delaunay 构造的障碍只排除相应方法。
+facet-method-boundaries/TREE.md	foundations-bdcb7db.zip	四维空四面体的每对一层方案：精确独立数与最优速度	13-branching	正文结论	逐对一层树构造的最优速度及近极值分枝条件。
+finite-ellipse-palette/README.md	foundations-bdcb7db.zip	C4: Exact cardinality dependence for primal nets of axis-parallel ellipses	05-ratios	正文结论	有限轴比基数的作用和可预先指定半径的条件分开。
+odd-dimensional-exact-trace-extenders/README.md	foundations-bdcb7db.zip	At most two complete exact-trace extenders in every odd dimension	07-extenders	正文结论	完整扩充点的奇偶维数上界及达到例由公共符号条件统一证明。
+odd-dimensional-extender-sharpness/README.md	foundations-bdcb7db.zip	Two extenders are attainable in every odd dimension	07-extenders	正文结论	完整扩充点的奇偶维数上界及达到例由公共符号条件统一证明。
+odd-universal-envelopes/README.md	frontiers-bdcb7db.zip	The sharp everywhere-prescribed envelope length in odd degree	04-timing	正文结论	奇偶次数的全指定换面长度统一到 d≥3，保留全轴约定。
+one-projection-polynomial-nets/README.md	followup-26239bc.zip	Sharp strong nets with only one short data projection	11-projection	既有推导	单轴跨度与按点选择短轴分开，保持样本数上限。
+one-projection-polynomial-nets/budgets.md	followup-26239bc.zip	Mean precision, adaptive axes and local crowding	11-precision	既有推导	单轴跨度与按点选择短轴分开，保持样本数上限。
+parity-regular-gap-and-saturation/README.md	foundations-bdcb7db.zip	B2: exact saturation range, and fixed positive residual gaps at every fixed girth	20-saturation	正文结论	固定围长、饱和区间、对数围长的精确判定分列，不合并成对数围长下的正比例间隙。
+planar-exact-trace-extender-exclusion/README.md	foundations-bdcb7db.zip	The planar four-site core has no complete extender	07-extenders	正文结论	完整扩充点的奇偶维数上界及达到例由公共符号条件统一证明。
+planar-wire-cut-interface/README.md	foundations-bdcb7db.zip	A2：原固定切口不是单变量；保留自适应切口路线	19-weighted	适用边界	直线与弯道端口局部表保留，原固定切口不足以独立表示变量。
+radial-simplex-pole-obstruction/README.md	foundations-bdcb7db.zip	C7: a universal pole obstruction for the radial opposite simplex family	07-extenders	强式涵盖	径向对顶单形族的极点排除由一般十点结果覆盖。
+relative-central-slabs/README.md	frontiers-bdcb7db.zip	One geometric family across all accuracies: central slabs	03-slabs	正文结论	整 a≥2、b=1 的细尺度共用中心条带，任意精度下有不同失败迹。粗端几何紧性未由此推出。
+relative-crossover/README.md	frontiers-bdcb7db.zip	Relative approximations: the sharp crossover near the affine scale	03-coarse	正文结论	单门槛分界与 δ=1 端点，非空子集和无归一化实权分列。
+relative-many-scales/README.md	frontiers-bdcb7db.zip	A common sample: coarse thresholds take a maximum, fine thresholds can add	03-color	正文结论	一次受约束随机游走处理全部门槛。粗端取最大，细端按 b 分开。逆定理另核混合条件。
+relative-real-exponents/README.md	frontiers-bdcb7db.zip	Relative approximations: real exponents and signed weights on both sides	03-masks	条件结论	任意实指数与带符号支撑。一般细端下界保留多项式精度或质量条件。
+relative-tilted-slabs/README.md	frontiers-bdcb7db.zip	Fine relative approximations from thin families of tilted slabs	03-tilted	条件结论	单个宽度与倾角窗口，消元只从定义等式挑主元，不能扩为全体仿射条带。
+robust-knn-trajectory/README.md	foundations-bdcb7db.zip	A1: Adaptive score errors can change the entire path without changing recall	15-noise	条件结论	自适应比较可改变整条路径，同时在给定覆盖与邻域条件下仍保证精确终止。
+straight-wire-all-lengths/README.md	foundations-bdcb7db.zip	A2：孤立直导线的所有长度端点代价，及其局部证书	19-weighted	适用边界	直线与弯道端口局部表保留，原固定切口不足以独立表示变量。
+strict-navigation-berlin52/README.md	frontiers-bdcb7db.zip	Berlin52 exact strict-navigation regression	19-hardness	有限证据	Berlin52 只作固定坐标精确判定对照，不替代复杂性归约。
+ten-point-ball-obstruction/README.md	foundations-bdcb7db.zip	C7.5: The ten-label table has exact bounded-ball maximum 19	07-extenders	正文结论	十点指定 20 迹至多 19 且可达，局部可分不保证共同有界实现。

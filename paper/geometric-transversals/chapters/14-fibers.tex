@@ -1,0 +1,40 @@
+\subsection{An inverse criterion for planar fibers}\label{sec:planar-fibers}
+At each of finitely many fibers prescribe one site for each of $l\ge5$ labels and their cyclic order. The sites on that fiber must form a planar convex polygon in that order. A common list of $l$ affine functions must vanish at their own labels and be strictly positive elsewhere.
+
+\begin{proposition}\label{prop:planar-fibers}
+The minimum ambient dimension is at most $l-2$ if and only if there is a nontrivial bipartition of the labels which no prescribed order separates into two circular intervals. Otherwise it is $l-1$.
+\end{proposition}
+\begin{proof}
+In dimension at most $l-2$ the $l$ score columns have a dependence of mixed signs. At one fiber put the origin inside its polygon and write the scores as $h_j(1-a_j\cdot z)$, $h_j>0$. Each $a_j$ is in the relative interior of the corresponding edge of the polar polygon. They are strictly exposed by the original sites, in the prescribed cyclic order up to reversal. If the positive coefficients were a circular interval, a line would strictly separate these $a_j$ from the others. But the dependence gives both $\sum_j\lambda_j h_j=0$ and $\sum_j\lambda_j h_j a_j=0$, contradicting the separating affine functional.
+
+Conversely use rational points $a_j$ of the unit circle separately in each order. A partition not separated by the order gives alternating labels of opposite parts. Their two same-part chords cross internally. Give the other labels sufficiently small positive rational weights and adjust the four weights so that the masses and first moments agree on the two sides. This is possible since the chord directions are independent and the initial crossing weights are positive. The rows
+\[
+            (h_j(1-a_j\cdot a_i))_{j=1}^l
+\]
+lie in the same signed-sum hyperplane for every fiber. Normalize to unit sum and use the coordinate functions as the scores. On each polygon this positive projective map is injective and preserves the order, since the homogeneous map has rank three. A collision with an earlier row fixes all weight ratios off label $i$, and the signed sum fixes the remaining one. Finitely many rays cannot exhaust the open positive part of the $(l-3)$-dimensional solution space. Without a partition the same construction with unrestricted positive weights gives dimension $l-1$.
+\end{proof}
+
+For $l=6$ any three orders allow dimension four, since an order separates only three of the ten unordered balanced partitions. Four orders can force five. Use intercepts and slopes
+\[
+ A=(19,-4,2,13,-19,9),\qquad B=(-5,-17,-10,-13,3,10)
+\]
+at $X=(-21/4,-319/120,-81/920,123/104)$. The increasing orders of the six values $A_j+X_i B_j$, indexed from zero, are
+\[
+          540231,\quad452013,\quad412530,\quad142305.
+\]
+Their circular intervals include all $62$ nonempty proper subsets. In particular every signing is given by a strict quadratic test of the six values at one of the four abscissas. This last fact also applies without any planar order assumption, as follows.
+
+\begin{theorem}[Local complexity on vertical lines]\label{thm:ladder}
+Let $q\to\infty$, $B=\lfloor M/q\rfloor\to\infty$. At each $x\in[q]$ take any finite list of ordinates in $[1,M]$ with successive gaps at most $g\ge1$, including the two end gaps. Test integer lines $p(x)=c+jx$, $1\le j\le B$, by a real score matrix of rank at most five. Count a successful test at $x$ if $p(x)\in[1,M]$, a label within $g$ has nonpositive score, every label farther than $g$ has positive score, and the scores at this $x$ after a common positive site rescaling are rational functions of degree at most a fixed $D$ on at most $P$ consecutive pieces. Partitions may depend on the line, and denominators need only be nonzero at the labels of their piece.
+
+If $Pg=o(M)$, there are $o(qBM)$ successful tests. In contrast, the rank-at-most-six score $(y-p(x))^2-g^2$ always succeeds where $p(x)\in[1,M]$.
+\end{theorem}
+\begin{proof}
+\ifproofdetails
+\input{chapters/14-ladder}
+\else
+Restrict to a dense block of columns and select four common columns near an affine copy of $X$. A basis of at most five score vectors gives a common partition and allows positive denominator clearing. A scale chosen away from cuts and ties of monomials leaves a dominant positive even power at each selected contact. Multidimensional Szemer\'edi extracts a copy of the six lines on that scale. Their leading three translated coefficients realize all signings by the four orders above, contradicting rank five. See the \derivation{14-ladder}{scale selection and polynomial limit}.
+\fi
+\end{proof}
+For example even on the full integer grid, rank five with any fixed vertical polynomial degree can give exact isolated zeros on $\delta q$ columns for only $o(BM)$ lines, for each fixed $\delta>0$. No score shape is prescribed at the other columns. This leaves arbitrary finite maps and sparse contacts open.
+\sources{The \frontierdir{c6-planar-cycle-classifier}{six-label criterion}, \frontierdir{c6-four-fiber-nonlinear}{four orders}, \frontierdir{c6-rank-five-vertical-polynomials}{polynomial test} and \frontierdir{c6-irregular-ladder-sign-rank}{irregular lists}.}

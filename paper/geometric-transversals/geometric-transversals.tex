@@ -10,12 +10,12 @@
 \pagenumbering{arabic}
 \input{introduction}
 
-\division{Strong nets at a prescribed threshold}{I}{A dyadic grid has many more labels than paths. Each path can witness a missed range. Realizing this grid by geometric inequalities gives a logarithmic lower bound even when every ball has the same radius. A second argument counts shallow traces and determines the leading term of the upper bound.}
+\division{Strong nets at a prescribed threshold}{I}{A dyadic grid has many more labels than paths. Each path can witness a missed range. Realizing this grid by geometric inequalities gives a logarithmic lower bound even when every ball has the same radius. Counting shallow traces determines the leading term. Counting them at several scales also tells us how accurately a sample can estimate the mass of a range.}
 \chapter{One incidence table, three geometries}\label{ch:grid}
 \input{chapters/01-grid}
 \chapter{Equal radii and curvature}\label{ch:unit}
 \input{chapters/02-unit}
-\chapter{Shallow cuts and joint bounds}\label{ch:shallow}
+\chapter{Shallow traces and relative approximation}\label{ch:shallow}
 \input{chapters/03-shallow}
 
 \division{Aspect ratios and envelopes}{II}{Fix a narrow interval of allowed axis ratios before specifying the threshold. A recursive family of cubic polynomials separates three ways of selecting a transversal. The proof of the upper bound needs information about the depth of a trace and about how its points compete for the boundary of an ellipse.}
@@ -37,10 +37,11 @@
 \chapter{The leading term and the critical curve}\label{ch:profile}
 \input{chapters/09-switch}
 
-\division{One sample at many thresholds}{IV}{The order of two choices matters. Here the sample can be fixed before the threshold is announced. We construct sequences that meet all thresholds, then bound the performance of any fixed sample in geometries with more restrictive coordinates.}
-\chapter{Prefixes, sequences and a fixed law}\label{ch:sequence}
+\division{One sample at many thresholds}{IV}{A sequence fixes the input before the threshold is announced. Estimating frequencies asks one subset to serve every query. We show how either demand can force a large sample, and how to detect the structure left when a few statistics fail to capture that cost.}
+\chapter{Sequences, ball frequencies and curvature}\label{ch:sequence}
 \input{chapters/10-four}
 \input{chapters/10-prefix}
+\input{chapters/10-counting}
 \chapter{Precision, entropy and separation}\label{ch:precision}
 \input{chapters/11-precision}
 \input{chapters/11-entropy}
@@ -48,13 +49,13 @@
 \input{chapters/12-samples}
 \input{chapters/12-separation}
 
-\division{Empty spheres and supporting faces}{V}{A sphere with four specified points on its boundary and all other points strictly outside gives a facet after stereographic projection. We use this strict requirement to control every large subset of vertices. A different construction lets us forbid simplex facets altogether.}
+\division{Empty spheres and supporting faces}{V}{A sphere with four specified points on its boundary and all other points strictly outside gives a facet after stereographic projection. We use this strict requirement to control every large subset of vertices. In higher dimensions we can forbid simplex facets altogether. We then ask which parts of an arithmetic incidence pattern admit low-dimensional tests.}
 \chapter{Empty tetrahedra and inscribed polytopes}\label{ch:tetra}
 \input{chapters/13-facets}
-\chapter{Polytopes without simplex facets}\label{ch:nonsimplex}
+\chapter{Facet constructions and arithmetic restrictions}\label{ch:nonsimplex}
 \input{chapters/14-polytopes}
 
-\division{Navigable graphs and covering relaxations}{VI}{In strict navigation, a site can help a target only by reducing its distance. Inversion turns each demand into a halfspace. A lower bound must also account for the fact that every target can itself be chosen as a neighbor.}
+\division{Navigable graphs and covering relaxations}{VI}{In strict navigation, a site can help a target only by reducing its distance. Inversion turns each demand into a halfspace. Targets may themselves be chosen as neighbors. We quantify this freedom, the savings from sharing edges and the cost of preserving an exact budget.}
 \chapter{Strict navigation in two geometries}\label{ch:nav}
 \input{chapters/15-geometry}
 \chapter{Sharing a hard instance across sources}\label{ch:share}
@@ -70,6 +71,7 @@
 \input{chapters/19-extensions}
 \input{chapters/19-exchanges}
 \input{chapters/19-dimension}
+\input{chapters/19-transfer}
 \input{chapters/19-split}
 \input{closing}
 \appendix

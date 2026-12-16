@@ -1,0 +1,56 @@
+\begin{proof}[Proof of Lemma~\ref{lem:aperture-count}]
+First consider a gap $\gamma>0$ bounded above by a constant and a square side $a\gtrsim\sqrt\gamma$. We prove the count $O(n+1/(a\sqrt\gamma))$. For a win by $i$ at $x$ take $X=(Dx,z_i-S_i(x,0))$. Its power for sphere $i$ is zero. Its power for $j$ factors as
+\[
+         P(F_i-F_j)(z_j-z_i+S_i+S_j)\gtrsim P\gamma .
+\]
+Here all centers have vertical coordinates within a sufficiently small constant of one another. For convex weights on wins of $i$ the averaged powers are the powers at the mean plus the common variance $t$ of $X$. Throughout a sufficiently small patch every mean stays below every center. Factoring again gives a gap $\gtrsim\gamma$ at the mean horizontal coordinate and shrinkage $t$. The statement also holds against any fixed list of competitors.
+
+Take one witness per label and occupied square, then a maximal $a$-separated subset per label. A retained point accounts for $O(1)$ squares. At $T=a,2a,\ldots$ take a maximal $2T$-separated subset of the survivors, linking every removed point to a survivor at distance in $[T,2T)$. Once the original diameter for this label is at most $2C_0T$, pay $O(C_0^2)$ for all survivors of that label by planar packing. Otherwise a removed point $x$ has a linked point $y$ and a third original witness $z$ at distance $S>C_0 T$ from $x$.
+
+Choose a coordinate $e$ with $|x_e-y_e|\ge T/\sqrt2$. Intersect the middle half of $[x,y]$ by a cut on a grid of step $T/8$ normal to $e$, at interpolation parameter $\theta$. With $\omega=(z_e-x_e)/(y_e-x_e)$ put weights
+\[
+        1-\theta+s(\omega-1),\quad \theta-s\omega,\quad s,\qquad
+        0\le s\le128T^2/S^2.
+\]
+For large fixed $C_0$ the first two stay above $1/8$. The mean stays on the cut within $O(T)$ of $x$. The cap map has distances between $D$ and $2D$ times horizontal distances. Hence the variance starts at most $4D^2T^2$ and ends at least $16D^2T^2$ by its $x,z$ term. Prescribe $t=8D^2T^2$ for all such charges. On the cut mark the free coordinate $v$ by $v+\partial_vG_i(v,t)$. Opposite wins and convexity separate different labels' marks by $\Omega(\sqrt\gamma)$, by adding the two tangent inequalities. For a given label, color removed points at separation $C_1T$ in each color. Planar packing uses constantly many colors. With $C_1$ large the resulting free coordinates in one color are at least $T$ apart and so are the marks. The bounded mark interval pays $O(1/\sqrt\gamma)$ per cut. Sum $O(1/(T\sqrt\gamma))$ geometrically. Taking $\gamma=g$ proves the first assertion. On a restriction with at most $s$ hits at each counted witness, keep labels independently with probability $1/2$. For each incidence, keeping the indicated hit and removing all other hits has probability at least $2^{-s}$, so this bound also counts such incidences with a factor depending on $s$.
+
+\lead{Counting only the selected part of a trace}
+Fix one witness for each member. In a given group select a subset of its core of size at least $c_1m$, called the clip, by a bounded number of fixed-degree tests. This includes gradient intervals with index ties and the depth cuts below, since square roots have fixed positive signs and the tests are semialgebraic of bounded complexity. The VC dimension is bounded. For $\kappa<c_1/4$ the clips have symmetric differences $\gtrsim c_1 m$. On a uniform sample $S$ of $\ceil{C q}$ labels, the unit-distance sampling inequality gives at least three quarters as many distinct restrictions in expectation, for $C$ sufficiently large. The expected number discarded for empty clip is at most $e^{-Cc_1}$ times the number of members. Discard those with more than $s$ sampled \emph{original} hits as well, at cost at most $2(C+1)/s$ times that number by Markov's inequality. With $s$ fixed large, taking one witness per surviving distinct restriction still counts a constant fraction in expectation. Choose the lower cutoff on $m$ after these constants.
+
+For a square of normalized side $\delta$ with physical reference $v_0$ write $y=v-v_0$, $\zeta=(w-v_0)/r$, $p=-\nabla S_1(\zeta)$. Regard
+\[
+ U(y,p,r)=r[S_1(\zeta-y/r)-S_1(\zeta)]
+\]
+as a function of $(p,r)$. On the patch $U=p\cdot y+O(\|y\|^2)$ with the same remainder estimate through two derivatives in these parameters. Consequently
+\[
+ |U-C(y)-V(y)\cdot(p-p_*)|
+ \le C'\|y\|^2(\|p-p_*\|^2+|r-r_*|)                         \tag{16}\label{eq:win-affine}
+\]
+using the value and $p$ derivative at a reference $(p_*,r_*)$. This is a halfspace comparison in three coordinates on either side.
+
+Set $\ell=\sqrt{W/J}$, $d_0=c_0/\sqrt W$, for a sufficiently small constant $c_0$. Group clips of gradient diameter $O(u)$ at widths $\ell\le u\le1$, using $\delta=c_0/(u\sqrt J)\le d_0$. Grid the directions $\zeta$ at side $Au$ in each square. Each clip lies in a constant neighborhood of a bin, since relative directions divided by $A$ move by $O(f\delta)$ and $f\lesssim W/H\lesssim\ell$. With $p_*,r_*$ taken in the neighborhood the error in~\eqref{eq:win-affine} in units of $\eta$ is
+$O((Ju^2+W)\delta^2)=O(c_0^2)$.
+On participating sampled labels in that neighborhood the halfspace trace contains the restricted clip and has at most $s$ labels since every original miss stays negative. There are linearly many such traces for fixed $s$ by three-dimensional halfspace counting and at most $2^s$ subsets per trace. A bin participates in constantly many neighborhoods. Thus the total sought at a width is bounded by a constant times the number of incidences of sampled clipped labels with occupied squares.
+
+At $u=\ell$ and for starting groups at side $d_0$ in every other width the incidence count is
+\[
+       O(\min(W|S|,\ |S|+\sqrt H/d_0))=O(q+\min(Wq,E)).
+\]
+This uses the number of squares or the win estimate with independent deletion. Constants may depend on the fixed sampling parameters.
+
+\lead{Two choices of width}
+For the first estimate trim the bottom and top $\floor{cm/32}$ core hits in each gradient coordinate, with the same original core in both sorts. Let $w$ be the greater of the two widths of the retained intervals before intersecting the two tests. If $w\le\ell$ use the remaining hits at $\ell$. Otherwise take $u$ a dyadic ceiling of $w$ up to a constant factor. Every retained hit has $\Omega_c(m)$ core partners at gradient distance at least $u/4$ in the more spread coordinate, on its farther discarded side. There is no matching upper bound in terms of $u$. Put $M=1$ in subsequent estimates.
+
+For the second estimate put $M=J^{\xi/4}$ and decrease $u$ from one to $\ell$ by ratios $M$, truncating the last step. At the start a unit gradient disk contains the core, using the common shift of all gradients and the small patch. If the current core has at least $c_2m$ hits and a disk at the next width contains at least $c_2m/100$ of them, descend with those hits and the smaller constant. There are $O_\xi(1)$ steps. Thus the final fraction is bounded below in terms of $c,\xi$. At $\ell$ use the whole resulting core. At an earlier stop every disk of radius $u/M$ contains fewer than $c_2m/100$ of its hits. Every retained hit then has $\Omega_{c,\xi}(m)$ core partners at distance at least $u/M$.
+
+At $u>\ell$ call a retained hit deep if its normalized score above threshold is at least $h_*=c_0/(M\sqrt J)$. When fewer than an eighth of the guaranteed retained count are deep, use the nondeep retained hits as clip. Otherwise for $u<J^{-1/4}$ use the deep retained hits. The latter incidences cost
+\[
+      O\big(q+1/(\delta\sqrt{h_*})\big)=O(q+\sqrt{MJ})
+\]
+by the win estimate with gap $h_*$, since $\delta\gtrsim\sqrt{h_*}$.
+
+For the remaining deep members let $b_0=\floor{\kappa m}$, choosing $\kappa$ small relative to every retained fraction. Give equal weights to the top $b_0$ of \emph{all} transformed positives, another $b_0$ deep hits and any other $b_0$ positives. At its query the average beats any such average of a different member by at least $h_*/3$. Indeed the top group pays for every shared positive and the deep group has the stated surplus. Varying the last third and taking mixtures gives a segment of gradients of length $\gtrsim u/M$. In the trimmed case use the two discarded groups. In the disk case an absence of such a segment would put all but $4b_0$ optional core gradients in one $u/M$-disk, by comparing the $b_0$ largest and smallest in each coordinate. Convexity separates the corresponding marks $x+\nabla G$ of different members by $\gtrsim\sqrt{h_*}$. The bounded mark disk gives
+\[
+          O(M/(u\sqrt{h_*}))=O(M^{3/2}\sqrt J)
+\]
+members directly. This argument leaves only the nondeep incidences.

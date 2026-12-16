@@ -1,0 +1,39 @@
+\lead{A finite insertion rule}
+Use a cyclic four-polytope with rational parameters. At a consecutive edge $uv$ keep a tetrahedral facet $uvxy$ and insert
+\[
+ u+\epsilon(v-u)-\epsilon^2(x-u)-\epsilon^3(y-u)+\epsilon^4(z-u)
+\]
+with any old vertex $z$ outside that facet. For sufficiently small rational $\epsilon>0$ the visible facets are precisely those containing $uv$ other than the kept facet. Indeed use the first nonzero coefficient of each inward affine inequality. General position persists by avoiding finitely many roots, since $u,v,x,y,z$ are affinely independent. Retain the nonvisible facets and cone the new point to each triangle in exactly one visible facet. Call an edge universal here if every other vertex lies in a facet with it. For such an operated edge all pairs remain edges if they were edges previously. An old edge disjoint from $uv$ loses at most one incident facet, one sharing an endpoint loses at most two by its cycle link, and $uv$ has its kept facet. Each vertex outside $uv$ lies in two tetrahedra through $uv$ by that link, at least one visible. Its triangle dropping one endpoint is on the horizon since a visible extension must restore that endpoint. The same triangles connect the new vertex to both endpoints.
+
+\lead{A reproducible local rule}
+Start with consecutive vertices $0,\ldots,7$ and three outside vertices $8,9,10$ in cyclic order. Read across each line, adding labels $11,\ldots,54$ in order and inserting each in the order between the first two entries of its quadruple. The following finite data specify the choices $(u,v,x,y)$.
+\begin{center}\small
+\begin{tabular}{llll}
+(3,4,1,2) & (2,3,5,11) & (4,11,3,12) & (11,13,6,7)\\
+(11,14,3,4) & (14,15,6,13) & (14,16,2,5) & (14,17,7,13)\\
+(2,12,4,13) & (17,18,13,14) & (18,20,3,11) & (2,19,0,1)\\
+(19,22,1,4) & (18,21,5,16) & (18,24,11,20) & (18,25,20,24)\\
+(22,23,25,26) & (18,26,4,11) & (22,27,5,6) & (27,29,14,18)\\
+(27,30,14,29) & (24,25,5,21) & (25,32,23,27) & (32,33,26,28)\\
+(29,30,12,13) & (33,34,28,32) & (32,34,19,23) & (29,35,0,2)\\
+(32,37,2,22) & (35,38,1,2) & (35,40,6,7) & (37,39,4,12)\\
+(40,41,20,21) & (41,43,6,22) & (18,28,30,31) & (33,36,23,25)\\
+(18,45,19,23) & (45,47,16,21) & (47,48,4,12) & (27,31,29,38)\\
+(36,46,38,40) & (41,44,14,27) & (48,49,25,33) & (39,42,13,17)
+\end{tabular}
+\end{center}
+The resulting selected facets, in order from zero, are
+\[
+ (6,22,29,38),\ (0,29,35,41),\ (7,35,43,44),\
+ (22,41,43,52),\ (1,38,44,52).
+\]
+For a finite check initialize the facet list with unions of two disjoint cyclic edges. At each step check membership of the displayed keep set, consecutiveness of its first two vertices and that the union of facets through that edge is the whole vertex set. Count the triples in the removed facets and append the new label to each triple of multiplicity one. This gives the five memberships above. Their intersection graph is $K_5$ minus $(1,4),(0,2)$. Each of $0,1,6,7$ occurs once and every other used label twice.
+
+\lead{Why the same rule composes}
+Use consecutive blocks of eight vertices. The last two of one block are the first two of its successor in a chain. Different chains are disjoint. These two vertices at either end stay fixed during insertions in the block. Every facet contained within a block has unique ownership. The remaining facets are precisely the mixed unions of two disjoint current cyclic edges. To check the induction, a mixed facet through the operated edge must use that edge as one of its two pairs. Otherwise both pairs are within the block. Such a mixed facet is visible. A mixed triangle dropping an endpoint has one visible extension and produces the new consecutive pair. A triangle using the operated edge and one external vertex has two visible extensions from the two neighbors of that vertex and produces none. A local triangle receives an extra visible extension from outside precisely when it consists of the edge and an extreme vertex of the block. There is exactly one such extension. These rules prove the induction and give the identical local facet updates as in the eleven-vertex check. The universal-edge tests also transfer, since every exterior vertex has a mixed facet with the operated edge.
+
+Close each chain by the union of its two outer pairs. This initial facet survives since none of its vertices is an operated endpoint. The selected facets now have intersection graph made of blocks $K_5$ minus two disjoint edges joined by two edges per interface and one closing vertex. Each vertex label occurs twice and any two selected facets meet in at most one label. A component with $a$ blocks has $5a+1$ centers. Every cut is even. Splitting a block costs at least three internal edges, and a cut between blocks in the doubled cycle costs at least four. A single vertex gives equality. Removing at most two vertices leaves each block connected. If the closing vertex survives, at most one doubled interface disappears. If it is removed, every internal interface still has an edge. Thus vertex connectivity is at least three, exactly three for $a\ge2$ by deleting the closing vertex and two ends of an interior interface. For $a=1$ the graph is the octahedral graph, of vertex connectivity four.
+
+Take distinct generic rational centers in the plane, joining adjacent centers by lines. Avoid verticals, repeated slopes and unintended concurrences by avoiding finitely many proper polynomial equations. For three edges without a common center, either a degree-one endpoint can be moved independently, or the edges form a triangle. With $L$ labels there are $L/2$ quadruple sites and $\binom L2-3L$ ordinary double sites. Add private singleton sites. Restrict the constructed dual to the used labels. All the indicated facets and all pairs survive. Doubletons alone exceed $3L-6$, so dimensions at most three are excluded. The cyclic classifier finishes the proof.
+
+The \frontierdir{c6-spine-pockets}{disjoint construction} gives arbitrary numbers of $K_5$ components. With the two one-sided end rules of the \frontierdir{c6-open-pockets}{open construction} one obtains components of orders $5a$ for $a\ge2$ without the closing vertex. In each case the same local argument applies, using the indicated finite rules at the ends. There are also nested examples with \frontierdir{c6-noncyclic-exact-dimension4}{thirty lines} and \frontierdir{c6-noncyclic-four-blocks}{forty lines}: the $390$ sites in the former are preserved among the $720$ sites in the latter.

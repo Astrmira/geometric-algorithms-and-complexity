@@ -1,0 +1,36 @@
+\section{Which demands sustain an extremal gap?}\label{sec:nav-inverse}
+Take any one of the three Euclidean models of Theorem~\ref{thm:navlimit}. Let $x$ be any optimal fractional solution of cost $W$. A row $S$ consists of the variables serving one ordered demand. Write $\tau(\mathcal A)$ for the integral cost of serving only the demands in $\mathcal A$. A star consists of all variables usable from a particular source. A cell of a star can be any subset of its variables. In the undirected problem an edge belongs to two stars and is charged once.
+
+\begin{theorem}[Two regimes of a large gap]\label{thm:gap-inverse}
+Suppose $H\to\infty$ and $\OPT\ge(1-o(1))WH$, where $\OPT$ is the integral cost in the chosen model. Fix $0<\eta<1$. For some $\gamma>0$ the following conclusions hold for all sufficiently large instances.
+
+\begin{enumerate}
+\item Take $H=(d/2)\ln W$ at one source with $d,W\to\infty$, or $H=(d/2)\ln\kappa(d)$ in either full graph with $d\to\infty$. Partition the stars into at most $\gamma WH$ cells in total. A family still costing at least $\gamma WH$ satisfies
+\[
+            1\le x(S)<1+\eta,\qquad
+            \sum_{C:\,x(C)>0}\frac{x(S\cap C)^2}{x(C)}<4\eta
+\]
+in its respective stars. More generally for any space $V$ of dimension at most $\gamma WH$ one may require $L_g(S)<1+\eta$ for the local statistics in \eqref{eq:tilt-value} with any fixed bound $B$, allowing $\gamma$ to depend on $B$.
+
+\item Take $H=\ln N$ in any of the three models. For every space $V$ of dimension at most $\gamma WH$ containing constants, a family still costing at least $\gamma WH$ satisfies
+\begin{equation}\label{eq:thin-edges}
+ W I_{x/W,V}(S)<1+\eta,\qquad
+ 1\le x(S)<1+\eta,\qquad H\sum_{e\in S}x_e^2<\eta .
+\end{equation}
+There are at least $\gamma WH N^{1-\eta}$ such demands. Each admits more than $H/\eta$ positive variables. In this case the deletion preserving $V$ concerns the entire set of variables.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For a single source in item 1 take $R=W$, and for a full graph take $R=\kappa(d)$. In the latter case serve all stars of weight exceeding $R$ by the greedy cover at cost at most $2W$ altogether. Each remaining star has weight at least one, so their number is at most $2W$. They retain cost at least $(1-o(1))WH$. On each local list invert the displacements as in \eqref{eq:euclid-pred}. The halfspaces have dimension $d$ and the price in Theorem~\ref{thm:shared-tilt} is asymptotic to $H$. Corollary~\ref{cor:tilt-inverse} gives the result. Halve the dimension allowance if both a partition and a further space of statistics are prescribed. The proof uses the same copy of an edge in both lists, so there is no factor two in the leading term.
+
+For item 2 put $p_e=\min(1,(1-\delta)H x_e)$ and $\beta=1-\delta$ with $\delta>0$ small relative to $\eta$. Apply Theorem~\ref{thm:moment-rounding}. The support costs at most $(1-\delta+\gamma/\delta)WH$. A missed row avoids saturation. The divergence estimate in Theorem~\ref{thm:entropy-removal} bounds the exponent in the miss probability from below by $(1-\delta)^2 H W I_{x/W,V}(S)$. This dominates $(1-\delta)^2 H x(S)$, by the cost with constants alone. Also the exponent is at least
+\[
+      (1-\delta)^2 H x(S)+
+                   \tfrac12(1-\delta)^3 H^2\sum_{e\in S}x_e^2
+\]
+by $-\ln(1-p)\ge p+p^2/2$. Hence a row violating any condition in \eqref{eq:thin-edges} is missed with probability at most $N^{-1-\eta/4}$ for small $\delta$. There are at most $2NW$ demands, as each variable serves at most $2N$ of them. Repair all such misses at expected cost $o(W)$. Take $\gamma$ sufficiently small compared with $\delta^2$ and subtract from $\OPT$. Even if we also repair all remaining misses, their expected number must be at least $\gamma WH$. Each has miss probability at most $N^{-(1-\delta)^2}\le N^{-1+\eta}$. This proves the count. The support bound follows by Cauchy--Schwarz.
+\end{proof}
+
+For example the second case rules out an extremal sequence in which every demand gets a fixed positive fraction of its fractional mass from $O(\ln N)$ edges. In the first case a row concentrated on a union of cells of bounded total weight fails the test for small enough $\eta$. The conditions hold even for the integer realizations of Theorem~\ref{thm:navlimit} along sequences where the corresponding term is attained. A bound in fixed dimension, such as the three-dimensional gap in Chapter~\ref{ch:depth}, requires a separate estimate.
+\sources{Note 261. The bounded analytic statistic is local to a star in the first assertion. The second assertion allows arbitrary global statistics.}

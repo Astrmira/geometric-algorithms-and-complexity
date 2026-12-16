@@ -1,6 +1,6 @@
 # 132　从 ANN 到计算复杂性与离散几何的待研究问题
 
-**2026-12-15 问题表**　[研究状态索引](../docs/frontiers.md) · [已知界与条件推论](../docs/results.md) ·　[本阶段精确算法计划](136_exact_algorithm_plan.md) · [按主题查原始笔记](research_sources.md) · [原七项路线图](33_open_problems_and_next_frontiers_roadmap.md#L40) · [合并结果与复核范围](55_research_review_guide.md) · [维数归约](../paper/geometric-transversals/chapters/19-dimension.tex) · [完整分裂的线性轮数](134_linear_split_rank.md)
+**2026-12-17 问题表**　[研究状态索引](../docs/frontiers.md) · [已知界与条件推论](../docs/results.md) · [C1–C7 逐题清单](../docs/geometry-frontiers.md) · [本阶段精确算法计划](136_exact_algorithm_plan.md) · [按主题查原始笔记](research_sources.md) · [原七项路线图](33_open_problems_and_next_frontiers_roadmap.md#L40) · [合并结果与复核范围](55_research_review_guide.md) · [维数归约](../paper/geometric-transversals/chapters/19-dimension.tex) · [完整分裂的线性轮数](134_linear_split_rank.md)
 
 研究从一个构图问题开始。给定数据点和边数预算，能否让每个源点对每个样本目标都至少有一步严格靠近目标的选择？有向图允许逐源求最小覆盖，进而引出了半空间、整数间隙和证明复杂性。研究覆盖的极值又产生了强网、包络和多胞体问题。回到实际检索，还要处理量化误差、搜索路径和样本外查询。
 
@@ -8,17 +8,17 @@
 
 ## 研究次序与精确算法线
 
-[专著计划](../docs/monograph-plan.md#execution)维护当前阶段的先后次序。[十七组问题的相互检验](164_cross_problem_map.md)对齐第 7–9 问、三维全门槛及导航决策。第 2 问暂缓。下表保留精确算法线内部的任务顺序。
+[专著计划](../docs/monograph-plan.md#execution)维护当前阶段的先后次序。[十七组问题的相互检验](164_cross_problem_map.md)对齐第 7–9 问、三维全门槛及导航决策。手册第 8、9 问已分别纳入第 10、3 章。第 2 问暂缓，第 7 问保留原题与阶段上界。下表保留精确算法线内部的任务顺序。
 
 **主攻 [B1](#b1) 的最坏情形精确判定。** 具体目标是对任意最大度至多三的简单图，找出能保住最优顶点覆盖的少量局部选择，同时把每个递归子问题缩小一个固定比例。它可以直接联系到 3-SAT。研究不依赖平面装置拼接、种植检测或几何强网的后续问题。
 
 | 工作 | 下一次要交付的结果 | 独立复核 |
 |---|---|---|
-| [B1.1 归约](136_exact_algorithm_plan.md#transfer) | 核对 $M$ 个子句到 $9M$ 个图顶点，再到至多 $21M+2$ 个几何点的规模和三种预算 | [135](135_navigation_transfer.md) 为候选证明。重点检查无向边共用、去平局和反向还原 |
+| [B1.1 归约](136_exact_algorithm_plan.md#transfer) | 保持子问题的规模、位长和可解性 | [135](135_navigation_transfer.md) 的三种预算与无平局坐标已收入[第 19 章](../paper/geometric-transversals/chapters/19-transfer.tex)，一般证明与逐例逆像计数分开核查 |
 | [B1.2 精确算法](136_exact_algorithm_plan.md#batch) | 改为保留一个可延拓的最优解，研究如何共享计算或压缩行族 | [第 19 章](../paper/geometric-transversals/chapters/19-split.tex)已给出适用于全部合法切分的逐列代表下界 |
-| [B1.3 失败条件](136_exact_algorithm_plan.md#limits) | 分开逐列代表、符号表示和一般算法的下界 | [R19S](../docs/results.md#r19s)排除了在全部原始公式图上逐列枚举多项式数量的显式代表。连通非二部三正则的额外限制另查 |
+| [B1.3 失败条件](136_exact_algorithm_plan.md#limits) | 分开逐列代表、符号表示和一般算法的下界 | [R19S](../docs/results.md#r19s)排除了在全部原始公式图上逐列枚举多项式数量的显式代表。连通非二部三正则的指数下界见 [R19B](../docs/results.md#r19b) |
 | [B1.4 时间界](136_exact_algorithm_plan.md#time) | 把分组、生成、筛选和递归的全部费用换回子句数，先争取改进确定性 $2^{O(M/\sqrt{\log M})}$ 基准 | 分别记录受限图族、任意 3-SAT 和全体 NP 的结论 |
-| [B5 表示与证明](#b5) | 复核导航多面体的扩展下界，另求次线性残差目标的分裂轮数 | 描述全部最优解和计算最优值分开研究 |
+| [B5 表示与证明](#b5) | 把目标与轮数的关系推广到其他价格和扩张条件 | 线性扩展下界与现有分裂秩界分别见 [R19N](../docs/results.md#r19n)、[RA5](../docs/results.md#ra5) |
 
 **可独立推进。** [A1](#a1) 真实检索、[A2](#a2) 无平局推广、[A5](#a5) 增长维数下的算法权衡继续保留。[B2](#b2) 研究最坏情形的固定间隙，[B3](#b3) 可先固定 $p=0.52$、密度 4，[B4](#b4) 另核对分布归约。几何线优先 [C1](#c1) 自由三维球同一样本和 [C2](#c2) 位长。短题可选 [C4](#c4) 有限轴比集、[C5](#c5) 的 $H_{16}$ 或 [C6](#c6) 刻面横截速度。[A4](#a4) 暂停本地推导，等合作者更新后再复核。
 
@@ -31,8 +31,8 @@
 | [A3](#a3) | 平面无向逼近 | 欧氏 PTAS 与困难性，双曲改进 |
 | [A4](#a4) | 单源覆盖的三维 LP 常数 | 欧氏与双曲精确值、点对深度 |
 | [A5](#a5) | 维数与运行时间 | 有向 W[1] 困难性已证，增长维数的算法权衡与无向参数复杂性 |
-| [B1](#b1) | **精确算法线**　从严格导航预算到 3-SAT | 精确归约复核、分批选择的生成算法、能传回原问题的最坏时间界 |
-| [B2](#b2) | 重量受限的奇偶判定 | 高围长、严格双正则与固定比例间隙同时成立 |
+| [B1](#b1) | **精确算法线**　从严格导航预算到 3-SAT | 分批选择的生成算法、能传回原问题的最坏时间界 |
+| [B2](#b2) | 重量受限的奇偶判定 | 围长随规模增长、严格双正则与固定比例间隙同时成立 |
 | [B3](#b3) | 无标签种植检测 | 线性密度下的多项式强检测、统计阈值与计算阈值 |
 | [B4](#b4) | 平均情形与最坏情形 | 保持分布与成功率的归约 |
 | [B5](#b5) | 非局部证书及证明复杂性 | 分裂轮数与残差的关系、松弛次数与间隙的联合规律 |
@@ -42,13 +42,15 @@
 | [C4](#c4) | 轴平行椭圆 | 有限轴比集、精度与支撑弧限制 |
 | [C5](#c5) | 球迹的有限极值 | 16 至 19 点、遗漏数常数与门槛过渡 |
 | [C6](#c6) | 空单形与刻面横截 | 最优速度、禁止单纯形刻面后的最低维数 |
-| [C7](#c7) | 包络与有限表实现 | 三阶词、十点的 20 条标签与七元三列实现 |
+| [C7](#c7) | 包络与有限表实现 | 三阶词的一般判别、七元三列 46 至 49 与前缀相变 |
 
 ## A　导航图、近似搜索与维数
 
 <a id="a1"></a>
 
 ### A1　实际搜索的决策稳定性
+
+[第 15 章](../paper/geometric-transversals/chapters/15-noise.tex)已给出有噪距离模型的精确查询次数、[同库比较的频率误差](../docs/results.md#r15f)、[多查询分布](../docs/results.md#r15q)及[保首选动作样本](../docs/results.md#r15r)。从这些最坏保证到具体索引的路径与召回仍需实验。
 
 早期论文 *When Does Low-Bit Quantization Preserve the Decisions of Vector Search?* 第 11 节第 27 页留下以下三问。该文及其原始数据不随本仓分发。已有分析将比较翻转分为真实间隔小和差分误差大两种来源，用共享端点协方差及精确运行回放联系建图决策与邻居表变化。
 
@@ -76,8 +78,8 @@
 
 ### A3　无向图的逼近
 
-- **欧氏平面。** [13](13_path_a_algorithms_and_eth.md#L43) 的 $12/7$、[15 §3](15_route1_low_dim_dichotomy.md#L165) 的 $27/17$ 已由[第 19 章的联合交换](../paper/geometric-transversals/chapters/19-exchanges.tex#L5)加强。固定参数给 $19899/12569$，每个固定 $\delta>0$ 都有确定性多项式时间 $68/43+\delta$ 近似，允许距离平局。能否进一步压低常数、得到 PTAS 或证明 APX 困难？
-- **双曲平面。** [圆盘上的直接算法](../paper/geometric-transversals/chapters/19-exchanges.tex#L124)给出 $5/3$。站点互异，允许距离平局。对有理输入算法为确定性多项式时间。后续可研究更小比值和可共享的多边选择。
+- **欧氏平面。** [13](13_path_a_algorithms_and_eth.md#L43) 的 $12/7$、[15 §3](15_route1_low_dim_dichotomy.md#L165) 的 $27/17$ 已由[第 19 章的联合交换](../paper/geometric-transversals/chapters/19-exchanges.tex#L5)加强。至少两个互异点时，每例严格小于 $408/263$，允许距离平局。原 $19899/12569$ 和 $68/43+\delta$ 两个保证有 Lean 对应。还能否给出统一更小常数、PTAS 或 APX 困难性？[带权精确匹配](../docs/results.md#r19m)已覆盖若干受限支撑。
+- **双曲平面。** [圆盘上的直接算法](../paper/geometric-transversals/chapters/19-exchanges.tex)给出 $5/3$。站点互异，允许距离平局。对有理输入算法为确定性多项式时间。后续可研究更小比值和可共享的多边选择。
 - **已有障碍。** [平行线例子](../paper/manuscript.tex#L833) 限制一类分隔论证。六个等距最近邻成正六边形是平面单源最优出度为六的必要条件。反向不成立，在半径一的正六边形两相邻方向之间补一个半径 $6/5$ 的点即可同时服务两个目标。$27/17$ 只用正向及强制无向边后的剩余度数上界，不依赖 A2。
 
 <a id="a4"></a>
@@ -91,9 +93,9 @@ $$
  \frac{33}{14}\le g_1(\mathbb H^3)\le5.99 .
 $$
 
-**2026-12-15 进度。** 记整数最优值为 $K$，分数最优值为 $W$。欧氏三维有两个独立问题。
+**2026-12-17 进度。** 记整数最优值为 $K$，分数最优值为 $W$。欧氏三维有两个独立问题。
 
-- **固定 $K=3$。** 记 $G_3=\sup_{K=3}3/W$。[第 17 章的加权线段深度证明](../paper/geometric-transversals/chapters/17-segment.tex)给出 $G_3\le138477/50000=2.76954$。对有限概率支撑，有一对点使包含它们的每个闭半空间的质量都至少为 $3841/50000$。证明使用 Baber 的超图密度界，Lean 将这个输入列为假设。另一个问题是能否得到等式 $G_3=3(1-\delta_\downarrow)$。在有限加权点集上，对每对点取包含二者的闭下半空间的最小概率质量，再取所有点对的最大值，最后对所有点集和权重取下确界，得到 $\delta_\downarrow$。这一等式的本地构造已核验三个规模，一般证明待独立复核。
+- **固定 $K=3$。** 记 $G_3=\sup_{K=3}3/W$。[第 17 章的加权线段深度证明](../paper/geometric-transversals/chapters/17-segment.tex)给出 $G_3\le3(1-\beta)<2.737482979943$，其中 $(1-\beta)^{13}(1+13\beta)=13/20$。这一界由小帽计数给出，不需要旧界的密度输入。反演最优支撑在凸包边界时另有 [R17B](../docs/results.md#r17b)。另一个问题是能否得到等式 $G_3=3(1-\delta_\downarrow)$。在有限加权点集上，对每对点取包含二者的闭下半空间的最小概率质量，再取所有点对的最大值，最后对所有点集和权重取下确界，得到 $\delta_\downarrow$。该等式仍按研究问题保留。
 - **全局间隙能否超过 3。** [小分数值定理](42_euclidean_three_dimensional_gap.md#L121)与[三维吻数界](../paper/geometric-transversals/chapters/17-depth.tex#L258)将可能的反例限制为 $5\le K\le12$。即使确定 $G_3$，仍需单独处理这些情形。
 
 | 子问题 | 当前边界和下一步 |
@@ -108,6 +110,8 @@ $$
 <a id="a5"></a>
 
 ### A5　维数参数化、精确算法与近似过渡
+
+[现有位时间](../docs/results.md#r19t)为输入长度的吻数常数倍次幂。较小指数的排除依赖第 19 章明列的 3-SAT 时间假设。
 
 **有向预算按维数 W[1] 困难。** [第 19 章](../paper/geometric-transversals/chapters/19-dimension.tex#L5)给出整数站点、所有无序点对距离互异时的加强版。[R19P](../docs/results.md#r19p)列出 Lean 起点和外部复杂性前提。固定维数的欧氏有向问题可以枚举。枚举中输入规模的指数随 $d$ 变化。FPT 则要求 $f(d)L_{\rm in}^{O(1)}$，其中 $L_{\rm in}$ 是输入位长。[定理 13.4](13_path_a_algorithms_and_eth.md#L87) 的条件时间下界限制了 $f$ 的部分增长率。
 
@@ -130,7 +134,7 @@ $$
 
 取极大独立集后，余图只含路径和环。把独立集分为两批，对第二批每种选择，找出第一批所有并列最优选择。逐列保留的通用方案在上述图族上已失效。下一步问能否直接生成少量选择，只保留至少一个可延拓的全局最优解。每个子问题至多保留原图的 $7/8$ 个顶点。在每个节点非递归工作量均为多项式的前提下，多项式个子问题给出 $\mathsf{NP}\subseteq\mathsf{QP}$，常数个则给出 $\mathsf P=\mathsf{NP}$。**这两种保证均未得到。** 命中每一种后续选择是充分条件，若代价过高，可改为只保住一个全局最优解。
 
-**归约边界。** [135](135_navigation_transfer.md) 给出距离互异的对数维单源、全图有向和全图无向归约候选证明，尚需独立复核。它保持加法误差。固定费用会掩盖乘法差距，不能从这条归约直接推出任意常数逼近困难性。下表保留原始研究目标。
+**归约边界。** [135](135_navigation_transfer.md) 给出距离互异的对数维单源、全图有向和全图无向归约，已见[三预算定理](../docs/results.md#r19v)。[解数结论](../docs/results.md#r19n)另用覆盖的原像。它保持加法误差。固定费用会掩盖乘法差距，不能从这条归约直接推出任意常数逼近困难性。下表保留原始研究目标。
 
 | 原始尝试 | 什么结果才回答原目标 | 目前的限制 |
 |---|---|---|
@@ -159,11 +163,11 @@ $$
 | [18](18_pure_binary_rigidity_and_decompilation.md)、[19](19_pasch_certificates_and_zero_diamond_steiner.md)、[20 §3](20_kikuchi_concentration_and_high_girth_hardness.md#L76) | 某些结构可反推出源公式。消除叶节点、没有短奇偶证书或钻石构型，仍须检查度数、桥和其他全局结构。 |
 | [22 §3–4](22_strict_biregular_wl_blind_hardness.md#L111) | 任意预定固定 Berge 围长的严格 $(3,3)$ 双正则判定构造。1-WL 和有界局部邻域的不可区分性只适用于相应观察方式。 |
 
-**下一步分四项。**
+**两项已落实，两类加强版仍待证明。**
 
-1. 在同一族上实现严格双正则、任意预定固定围长，以及常数 $0<a<b$ 下区分 $D\le am$ 和 $D\ge bm$ 的困难性。写清常数是否依赖围长。双正则强制 $m=n$，不可再要求 $m=4n$。
-2. [22 的任意固定围长归约](22_strict_biregular_wl_blind_hardness.md#L130) 目前用 $2k$ 与 $2k+2$ 分开两侧，该保证除以 $m$ 后趋零。先检查能否引入源图独立数的线性差距，同时控制端口基线与图规模。围长随输入增长需要另外核算装置大小。
-3. 单独复核 [22 的零残差等式](22_strict_biregular_wl_blind_hardness.md#L114) 的最大有效重量范围。文中未割边端口开关直接覆盖到 $W_{\rm base}+3k-\alpha(G)$，足够覆盖所用独立集判定预算。原拟延至 $W_{\rm base}+3k+\alpha(G)$。当前陈述已限于可达区间。要恢复原范围须补出达到下界的赋值，或给出某个门槛的反例。区分优化 NP 困难和判定 NP 完全。
+1. [固定围长](../docs/results.md#ra3)已在同一严格双正则族上实现固定重量比例和正间隙。常数可依赖预定围长。双正则强制 $m=n$。
+2. [对数围长](../docs/results.md#ra4)已给出每个固定 $0<c<1/2$ 在围长至少 $c\log_2m$ 时带重量下限的零残差强 NP 完全性。剩余问题是使正比例间隙在围长增长时仍然统一。
+3. [改接构造](../paper/geometric-transversals/chapters/20-saturation.tex)给出了规定底图和奇路径族的零残差终点及首段正残差公式，含偶数取整的例外。原[笔记 22](22_strict_biregular_wl_blind_hardness.md#L114)的每个不同装置仍须单独检查重量区间。
 4. **能否还原源图。** 严格双正则已排除只看度数的拆解。可在打乱编号后单独研究割点、桥和全局关联能否揭示源图。[20 命题 20.4](20_kikuchi_concentration_and_high_girth_hardness.md) 限制了直接换用无桥立方对偶的方案。还原源图后仍需解出源问题。与 [B4](#b4) 要求逼近指定分布的任务分开。
 
 <a id="b3"></a>
@@ -175,12 +179,14 @@ $$
 | 生成器 | 已有证据 | 待解问题 |
 |---|---|---|
 | 各候选边条件独立，期望边数 $\bar m$ | [17](17_noisy_parity_and_kikuchi_dichotomy.md#L71) 在已知基准概率且 $\bar m/n^{3/2}\to\infty$ 时有 Pasch 强检测。[20](20_kikuchi_concentration_and_high_girth_hardness.md#L14) 另给经验中心化谱法在 $\bar m\ge C(p)n^{3/2}\log n$ 的高概率恢复推导。[独立复核](../experiments/noisy_detection_p052/note17_independent_review.md) 解释线性密度下孤立点对精确恢复的阻碍。 | 求线性密度强检测、部分恢复和中间密度阈值。复核高密度推导中的经验中心化、切片依赖、交叉拟合和对数损失。 |
-| 固定抽取 $m$ 次，有放回，允许整边重复 | [固定边数实验与信息论证明](../experiments/noisy_detection_p052/README.md) 在 $p=0.52,m=4n$ 下已有穷举证书的渐近区分保证。有限代数搜索加局部纠错在 384 点盲测中检出 3/64。 | 构造有渐近成功保证的多项式方法，或证明指定模型下界。证明适用的检测界能否从独立边模型转移。固定边数无放回须另证。 |
+| 固定抽取 $m$ 次，有放回，允许整边重复 | [固定边数实验与信息论证明](../experiments/noisy_detection_p052/README.md) 与[固定槽数模型](../docs/results.md#ra7)在 $p=0.52$ 时给出密度至多 1.192 的不可区分界及极限密度至少 1.42 的穷举检测界。有限代数搜索加局部纠错在 384 点盲测中检出 3/64。 | 构造有渐近成功保证的多项式方法，或证明指定模型下界。证明适用的检测界能否从独立边模型转移。固定边数无放回须另证。 |
 | 保度交换对照 | 保持度数的有限步边交换给出实验对照 | 若要改成理论零假设，须给出精确分布或混合保证。不能把有限步对照当作均匀生成器。 |
 
 **低次方法已有加强。** [两种模型的补充推导](../experiments/parity_weight/linear_density.md) 把独立边模型的计数损失改为 $\sqrt D$。在 $\bar m=4n$ 时，度数 $D\le\alpha(p)n$ 的似然投影给出均值分离障碍。这里的 $\alpha(p)>0$ 是依赖偏置的常数。有放回模型的相关界先限制到典型标签事件，转回原生成器需要统计量有一致幅值界。不能从该结论排除任意非线性读出。
 
 **可分开的理论目标。** 按 $p$ 和密度求信息论阈值，再研究统计查询、低次多项式、SoS、有限域联合检验及一般多项式时间的阈值。复现实验先固定生成器、输入公开信息与见证阈值，报告两类错误。使用真实标签做的局部纠错实验只回答初始化需要多准。
+
+[完整标签](../docs/results.md#ra8)的泊松窗口、[四星树信道](../docs/results.md#ra9)的关联恢复及[单点拆分](../docs/results.md#raq)的压缩最优值各有独立结论。树信道的 1.493 是当前证明的充分条件。
 
 <a id="b4"></a>
 
@@ -189,6 +195,7 @@ $$
 目前没有从 [B2](#b2) 或双曲三维的网格实例到 [B3](#b3) 的保困难度归约。相同的密度、相似的残差或局部不可区分性都不保证输出分布正确。
 
 - **需要的方向。** 若希望借检测算法解决最坏情形判定，要从最坏情形输入生成检测实例。正反两侧分别写出分布、总变差或其他足够的误差界，以及调用次数和最终成功率。反方向归约应另立命题。
+- [直方图菜单定理](../docs/results.md#rat)在指定交换模型中精确计算可达的总变差。它允许无限制计算，尚缺保解和时间保证。
 - **先处理可识别结构。** 检查顶点度数、短环、桥、填充分量和已知反编译算法是否区分归约输出与目标分布。只要一个统计量能区分，就应定位失效的分布主张。
 - **结论边界。** [16 的修订说明](16_path_d_beyond_sos_and_hyperbolic_barriers.md#L8) 已撤回由单个代数缺陷、有限实验直接推出稀疏 LPN、Goldreich 生成器、Feige 假设或 P 与 NP 等价的说法。这些联系需逐一给出归约。
 
@@ -198,10 +205,10 @@ $$
 
 | 分支 | 已有结果 | 可检验的下一问 |
 |---|---|---|
-| 导航图的线性扩展复杂性 | [135 §4.2](135_navigation_transfer.md#extension) 尝试用坐标面保留顶点覆盖多面体，再由有界度独立集下界推出 $2^{\Omega(N/\log N)}$。挂叶构造还给出已知最小值的最优解凸包例子。 | 独立复核截面、投影和点数膨胀，分清所有可行解、所有最优解、单个固定费用求值以及一般算法的区别。 |
+| 导航图的线性扩展复杂性 | [135 §4.2](135_navigation_transfer.md#extension) 及[计数推论](../docs/results.md#r19n)用坐标面保留顶点覆盖多面体，再由有界度独立集下界推出 $2^{\Omega(N/\log N)}$。挂叶构造还给出已知最小值的最优解凸包例子。 | 区分所有可行解、所有最优解、单个固定费用求值以及一般算法的区别。 |
 | 长奇偶依赖 | [06](06_nonlocal_global_weapons.md)、[17 §2](17_noisy_parity_and_kikuchi_dichotomy.md#L36)、[19](19_pasch_certificates_and_zero_diamond_steiner.md) 给出短构型与长依赖的不同表现。对偶距离为 $L$ 时，相应局部凸包加奇依赖割允许代价 $m/L$ 的分数点。 | 在无短证书的稀疏实例上，能否用可生成或可分离的全局证书认证固定正比例残差？有重量门槛时单独检查。 |
 | 谱和代数 | [16](16_path_d_beyond_sos_and_hyperbolic_barriers.md) 包括模 $p$、SoS 与 AIP 的指定耦合、谱及条件核恢复。[射影商提升](../experiments/parity_weight/pasch_lift/README.md) 分开了 Pasch 打包与单一最大特征值的能力。 | 找到在长依赖、带噪和重量约束同时出现时仍稳定的可计算量。明确观察模型并用已知反例测试。 |
-| CG 与完整分裂 | [早期模型](../experiments/parity_weight/pasch_lift/cg_rounds.md)、[21](21_extended_cg_rounds_and_quotient_lifts.md)、[23](23_split_closure_and_disjunctive_barriers.md) 依次处理 CG、受限支撑与任意分裂。[134](134_linear_split_rank.md) 将固定比例目标的任意联合分裂轮数下界从 $\Omega(\sqrt m)$ 提高到 $\Omega(m)$。 | 若需要认证的比例趋于零，最优轮数是多少？在任意支撑下能否像有界支撑一样保护 $[2/s,1-2/s]^m$ 达线性轮？须区分一个分数点被切掉、整个盒子失效与松弛最优值改善。 |
+| CG 与完整分裂 | [早期模型](../experiments/parity_weight/pasch_lift/cg_rounds.md)、[21](21_extended_cg_rounds_and_quotient_lifts.md)、[23](23_split_closure_and_disjunctive_barriers.md) 依次处理 CG、受限支撑与任意分裂。[134](134_linear_split_rank.md) 将固定比例目标的任意联合分裂轮数下界从 $\Omega(\sqrt m)$ 提高到 $\Omega(m)$。 | [RA5](../docs/results.md#ra5) 在指定条件下已给出次线性目标 K 的 Θ(K) 轮。去掉扩张或价格条件后如何变化？在任意支撑下能否像有界支撑一样保护 $[2/s,1-2/s]^m$ 达线性轮？须区分一个分数点被切掉、整个盒子失效与松弛最优值改善。 |
 | 几何 LP、SA、SDP 和 SoS | [02](02_slashline_b_hierarchies.md)、[12](12_path_b_sos_and_moment_embedding.md)、[40 §7](40_quadratic_euclidean_self_cover.md#L171) 处理低阶、固定次数和若干增长层数。[46](46_fixed_dimension_sos_rank.md) 证明固定 $d\ge2$ 欧氏单源无预算优化的最坏精确次数为 $\Theta_d(\sqrt n)$。固定次数且不限样本量时，单源最坏间隙仍等于 $g_1(\mathbb R^d)$。[59](59_symmetric_cover_exact_rank.md) 对一般单位费用覆盖、整数最优值 $k\ge2$ 给出精确次数的最坏阶 $\Theta(\min\{\sqrt{nk},n-k+1\})$。 | 同时令 $d,n,D$ 增长，求最坏间隙与精确次数的联合界，分别研究单源、全图有向、无向和双曲模型。区分固定次数、给定近似比与完全精确。 |
 | 附加的几何有效不等式 | [03](03_geometric_cuts_anatomy.md)、[04](04_crucible_verdict.md) 的自覆盖闭包、极点对偶与谱不等式在有限构型上的效果不同。 | 能否用可多项式分离的割统一改进某个维数区间的保证？分别证明普遍有效性、分离算法和相对基础松弛的改进，特别检验高围长稀疏例。 |
 
@@ -213,11 +220,15 @@ $$
 
 ## C　强网、几何实现与极值
 
+各节保留方法、旧路线和待证加强版。[七组分项清单](../docs/geometry-frontiers.md)并列已定结论、适用条件和余题，逐条对应[锁定的研究说明](../docs/absorption.tsv)。
+
 这里 $N$ 是输入规模，$r$ 是查询至少包含的样本数，整数门槛时记 $R=N/r$，一般写 $R=1/\varepsilon$。$\tau_r(P)$ 表示从 $P$ 中选点命中所有重查询的最小大小，$H(N,r)$ 是给定范围族中该量的最大值。$\alpha$ 表示逆 Ackermann 函数。
 
 <a id="c1"></a>
 
 ### C1　自由三维点集能否同时支持所有门槛
+
+[共同排列与块代价](../docs/geometry-frontiers.md#c1)和[可移动代表的余部秩](../docs/results.md#r12u)约束任何候选反例或构造。前者须先有昂贵门槛，后者需块内见证在独立移动下稳定。
 
 **核心问题。** 是否有绝对常数 $c>0$，使每个充分大的 $N$ 都能先选一组互异点 $P_N\subset\mathbb R^3$，对全部整数 $1\le r\le N$ 同时有
 
@@ -238,6 +249,8 @@ $$
 
 ### C2　自由三维球的精度、间距与低共度构造
 
+[最新分类](../docs/geometry-frontiers.md#c2)已把真实欧氏间隔、平方距离间隔和半径表分开。单半径临界带、对数位与完整对数同时达到、低共度的自由几何实现仍待解决。
+
 **单门槛。** 允许按 $R$ 改变输入，要求 $N=\Theta(R\ln R)$。能否用 $O(\log N)$ 位的数据坐标、球心及半径参数得到 $\Omega(R\ln R)$ 强网下界？分别记录数据端与查询端位长、半径或半径平方的编码。逐项实现某张指定表比实现同阶横截数要求更强。
 
 | 子方向 | 已有结果 | 还可以做什么 |
@@ -255,6 +268,8 @@ $$
 <a id="c3"></a>
 
 ### C3　覆盖一段门槛最少要准备多少套样本
+
+[圆柱面的精度下界](../docs/results.md#r12q)与[共同次序表](../docs/geometry-frontiers.md#c3)提供两个对照。前者允许任意球，后者须按指定块结构选择。
 
 在给定的输入类 $\mathcal A_N$ 内计算逐门槛极值 $H(N,r)$。固定 $0<\eta<1$，令 $K_\eta(I)$ 为最小的 $k$，使存在 $P_1,\ldots,P_k\in\mathcal A_N$，每个 $r\in I$ 都有 $\max_i\tau_r(P_i)\ge\eta H(N,r)$。可按门槛选套，不能按门槛另造输入。
 
@@ -284,6 +299,8 @@ $$
 
 ### C4　变化的轴比范围与受限支撑
 
+[等面积构造](../docs/results.md#r05b)已经允许相邻轴比商仅为五。任意列表的精确分类另见 [C4](../docs/geometry-frontiers.md#c4)。
+
 **固定形状已经解决。** [36x](36x_multiscale_triangle_packing.md) 解决双参数三角形、一般轴平行椭圆和三维球的单对数阶。[38jv](38jv_formal_sharp_bound_in_every_fixed_ellipse_bucket.md)、[38jw](38jw_single_ratio_and_exact_finite_extrema.md) 确定单一轴比原始强网为 $\Theta(R)$，任意固定正宽有界轴比区间为 $\Theta(R\alpha(R))$。旧 2b 的普遍线性猜想已否定。固定桶的弱网为线性，对偶强网为 $\Theta(R\ln(2+\alpha(R)))$，见 [32](32_tightening_four_pillars.md)、[38jo](38jo_transposed_tables_and_sharp_dual_nets.md)。
 
 1. **形状与中心线的联合预算。** [129](129_uniform_ellipse_aspect_bound.md)、[130](130_uniform_dual_ellipse_aspect_bound.md)、[131](131_ellipse_aspect_review.md) 的完整区间结论已包含在[第 5 章](../paper/geometric-transversals/chapters/05-bucket.tex)的联合定理中。$R\ge2,c>1$ 时，轴比在 $[1/c,c]$ 内任取至多 $s$ 种，中心限在至多 $t$ 条水平或竖直线上，令 $U=\min\{s,t,R\}$。原始强网最坏阶为 $R[1+\alpha(U)+\min\{\ln U,\ln(1+\ln c)\}]$，对偶为 $R[\ln(2+\alpha(U))+\min\{s,\ln t,\ln R,\ln c\}]$。若比例表预先给定，[等距偏移与几何趋近](../paper/geometric-transversals/chapters/05-offsets.tex)已有紧阶。任意指定列表对相对间距的依赖仍待分类。
@@ -295,6 +312,8 @@ $$
 <a id="c5"></a>
 
 ### C5　三点球迹、有限极值与遗漏数
+
+[十五点稳定区](../docs/results.md#x15b)内全部旧点同时扰动，再任意加入一点仍无法得到 12。这个排除与 68 个精确点对的必要条件相互独立。
 
 写 $H_N=H(N,3)$，样本在三维，查询为有界开球。研究对象是完整球与样本的交。证书里列举一批球给出下界，不能单独给出对其余所有球的上界。
 
@@ -320,6 +339,8 @@ $$
 
 ### C6　空球接触、空单形与多胞体刻面
 
+[单项式支撑构造](../docs/results.md#r14s)已在每个固定维数至少五时给出多项式级的节省。[四维分叉逆定理](../docs/results.md#r13i)只约束指定超图。全体刻面和最大面长各余数的不同问题见 [C6](../docs/geometry-frontiers.md#c6)。
+
 令 $\alpha(Q)$ 是不包含任何完整刻面的最大顶点子集大小，横截比为 $1-\alpha(Q)/N$。这一节的 $\alpha(Q)$ 是独立数。严格空球接触要求内部无样本，边界恰含指定顶点，不能和 C5 普通开球迹互换。
 
 - **趋近一的速度。** [104](104_pair_branch_tetrahedra.md)、[105](105_formal_branch_tetrahedra.md) 给出四维内接单纯多胞体横截比可趋于一，书面构造的独立数上界为 $(1+o(1))N\sqrt{\ln\ln N/(2\ln N)}$。[107](107_polynomial_facet_decay.md) 在固定 $d\ge5$ 给出 $O_d(N^{1-1/((d-1)^2+1)}(\ln N)^2)$。两者都是构造侧。需给普遍下界或更快的构造，特别是四维能否有多项式改进。对应 Dobbins–Lee 1.9。
@@ -330,12 +351,12 @@ $$
 
 ### C7　包络、几何实现与旧构造的剩余问题
 
-1. **三阶 Davenport–Schinzel 词。** [38jp](38jp_depth_two_pairs_and_real_envelopes.md) 已给全实轴三次多项式包络严格胜者换名次数 $\Theta(n(1+\alpha(n)))$，以及固定桶椭圆并集复杂度和二重覆盖列对数的紧阶。[第 4 章](../paper/geometric-transversals/chapters/04-lattice.tex)还给出对数位整数系数的紧阶以及最短禁词之一 ACBCBA。此词首尾同标，强制全部三次项相同，消去三次项后不可能出现 CBCB。对长度 $m\le5$ 的三阶词，把切换点固定为 $1,\ldots,m-1$，所需的最大绝对整数系数的最坏值恰为 13。上界见 [23 个整数表](../lean/analysis/EpsNetsAnalysis/Transversals/Words/Catalogue.lean)，[下界](../lean/analysis/EpsNetsAnalysis/Transversals/Words/Height.lean)由 ABCBC 的三次相交强制。一般三阶词恰好作为整个包络词的判别仍可研究。只要求在有限横标上读出子序列需另立问题。
+1. **三阶 Davenport–Schinzel 词。** [38jp](38jp_depth_two_pairs_and_real_envelopes.md) 已给全实轴三次多项式包络严格胜者换名次数 $\Theta(n(1+\alpha(n)))$，以及固定桶椭圆并集复杂度和二重覆盖列对数的紧阶。[第 4 章](../paper/geometric-transversals/chapters/04-lattice.tex)还给出对数位整数系数的紧阶以及最短禁词之一 ACBCBA。此词首尾同标，强制全部三次项相同，消去三次项后不可能出现 CBCB。对长度 $m\le5$ 的三阶词，把切换点固定为 $1,\ldots,m-1$，所需的最大绝对整数系数的最坏值恰为 13。上界见 [23 个整数表](../lean/analysis/EpsNetsAnalysis/Transversals/Words/Catalogue.lean)，[下界](../lean/analysis/EpsNetsAnalysis/Transversals/Words/Height.lean)由 ABCBC 的三次相交强制。一般三阶词恰好作为整个包络词的判别仍可研究。只要求在有限横标上读出子序列需另立问题。 [一般次数的时刻极值](../docs/results.md#r04t)与[三次最大长度至 25 字母](../docs/results.md#r04m)已有答案。
 2. **135 点跨层表已实现。** [29 §3.3](29_last_breath_alteration_and_s3_frontiers.md#L99) 的旧问题由[第 7 章的切换前缀构造](../paper/geometric-transversals/chapters/07-prefix-balls.tex#L10)回答。取 $q=3,d=4$，同一批有理点上同时实现 621 条三点迹、216 条四点迹以及其余查询。[X135](../docs/results.md#x135) 还给出另一套整数点。规定的三点迹需要 61 个点，该整数样本上所有至少含三点的球需要 87 个。$H(135,3)\ge87$，一般最坏值的等号未证。
 3. **旧 Target 1 与 Target 2。** [38gv](38gv_affine_envelope_deletions_and_scale_free_coupled_kernels.md) 对两个耦合核给出不依赖横坐标跨度的线性结论。[38gu](38gu_corridor_cost_fragmentation_and_pocket_checks.md) 则排除了原三步口袋直接构成层流树、共振扇区总游程数无条件线性的两条中间猜想。自由全轴三次式则已有 [38jl](38jl_recursive_realization_by_full_cubics.md) 的严格有限表，[38jn](38jn_formal_proof_and_second_moment_for_full_2b.md) 与 [38jo](38jo_transposed_tables_and_sharp_dual_nets.md) 在表及其转置上给出超线性下界，再转成真实椭圆。因此普遍线性目标不能继续作为待证引理。仍可问哪些受限的系数、接触或走廊条件允许线性上界。
 4. **历史证明方法。** [38ig](38ig_unique_mixed_pairs_and_cross_row_mass.md#L78) 的谱半径判据、[38ja](38ja_full_window_quadratic_exclusions_and_shared_envelopes.md) 与 [38jb](38jb_triangular_signs_on_all_retained_suffixes.md) 的二次约束仍可用来分析受限族。若某个统一估计将推出已否定的 2b 线性猜想，应在 [38jl–38jn](38jl_recursive_realization_by_full_cubics.md) 的构造上定位失效条件。详细历史见 [37](37_fat_ellipse_union_and_strong_nets.md)。
-5. **十点的 20 条指定标签。** [29 §3.2](29_last_breath_alteration_and_s3_frontiers.md#L87) 以 $v_0,\ldots,v_4,a_0,\ldots,a_4$ 为标签，要求同时切出 $\{a_i\}\cup\{v_k:k\ne i,j\}$，其中 $i\ne j$。球冠可实现全部 20 条，三维有界球已有 19 条的联合见证。允许重新放置全部十点时能否同时实现 20 条？这里允许额外球迹。四点可被球切出并不保证它们张成凸包的刻面，旧立体角论证不能排除可实现性。[32 §4](32_tightening_four_pillars.md) 的范围族严格包含用其他见证成立，不依赖这张表。
-6. **七元三列。** [给定坐标的证书](../paper/geometric-transversals/chapters/07-rosters.tex)确定 49 条仿射三元组恰有 45 条可实现。其余四条的不可行性依赖这组坐标。换点后能否实现全部 49 条仍待判定。素数 $p\ge5$ 时，全部实现会把保持查询族的站点等距置换群阶限制在四以内。
+5. **十点的 20 条指定标签。** [29 §3.2](29_last_breath_alteration_and_s3_frontiers.md#L87) 以 $v_0,\ldots,v_4,a_0,\ldots,a_4$ 为标签，要求同时切出 $\{a_i\}\cup\{v_k:k\ne i,j\}$，其中 $i\ne j$。球冠可实现全部 20 条，[三维有界球最多同时实现 19 条](../docs/results.md#r07t)，即使全部十点可自由放置且允许额外球迹。四点可被球切出并不保证它们张成凸包的刻面，旧立体角论证不能排除可实现性。[32 §4](32_tightening_four_pillars.md) 的范围族严格包含用其他见证成立，不依赖这张表。
+6. **七元三列。** [给定坐标的证书](../paper/geometric-transversals/chapters/07-rosters.tex)确定 49 条仿射三元组恰有 45 条可实现。其余四条的不可行性依赖这组坐标。[换点后已有 46 条](../docs/results.md#x46)，能否实现全部 49 条仍待判定。素数 $p\ge5$ 时，全部实现会把保持查询族的站点等距置换群阶限制在四以内。 [大素数与预测逆定理](../docs/geometry-frontiers.md#c7)需要全竖直标签或给定端点等额外假设。
 
 **可迁移的新限制。** [248](248_width_normalized_switches_on_polynomial_envelopes.md) 在整轴多项式上对相对间隔的平方根求和，限制同一条词允许怎样的领先量。[250](250_relative_envelopes_of_piecewise_rational_functions.md) 对部分定义的有理函数，给相对于基线的选段界。无权三阶词的精确判别、七元三列的完全实现仍须单独解决。
 

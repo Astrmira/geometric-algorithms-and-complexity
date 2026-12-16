@@ -1,0 +1,91 @@
+\section{An exact transfer with known fibers}\label{sec:nav-fibers}
+
+A linear bound on strong nets and an explicit solution of the fractional problem need not decide an integral budget. We give one point set on which three budgets encode the same vertex cover. We then determine the choices above each cover, including complete graphs of optimal solutions when the optimal cost is known in advance.
+
+\begin{theorem}[Three costs on one point set]\label{thm:three-costs}
+Let $G$ be a simple graph on $n$ vertices with $m\ge1$ edges. Number its vertices $2,\ldots,s$, where $s=n+1$, and let $c$ count edges joining consecutive indices. In deterministic polynomial time construct $N=n+m+2$ integer points in $O(\log N)$ dimensions with $O(\log N)$ bits per coordinate and all unordered distances different. The optimum number of neighbors at a designated source, total arcs, and total undirected edges, respectively, are
+\[
+ \tau(G),\qquad 2s-1+3m-c+\tau(G),\qquad s+2m-c+\tau(G).
+\]
+The natural fractional covers satisfy the same identities with $\tau^*$ in place of $\tau$. One can retrieve a cover with no greater additive error. The graph and numbering can be read from the promised point set.
+\end{theorem}
+
+\begin{proof}
+\lead{A linearly ordered set of equal norms}
+Add the isolated index one. Take $o=0$, $W=256s^4$, $C=8Ws^4=W^2/32$, $B=2C$,
+\[
+ H(x)=\left(C^2-W^2\sum_{j=1}^4x^{2j}\right)^{1/2},\qquad
+ p_i=(B,Wi,Wi^2,Wi^3,Wi^4,\lfloor H(i)\rfloor,u_i,0^\ell).
+\]
+The radicand is positive for $1\le x\le s$. Write the integer $H(i)^2-\lfloor H(i)\rfloor^2<2C$ in base four. For digit $a$ at position $j$ put $a$ coordinates $2^j$ and $3-a$ zeros in $u_i$, using a common digit length. Then $\|p_i\|^2=B^2+C^2$, whereas all mutual distances are at most $2C$.
+
+Distances from $p_i$ increase strictly moving out on either side. Consecutive distances increase with the lower index. Before rounding and padding, $H$ is decreasing concave and the power coordinates are increasing convex. The first power gives squared separation at least $W^2$ for the first comparison, the second power for the second. Rounding changes any squared height difference by less than $2C$, padding adds less than $8C$. The total comparison error is below $20C<W^2$.
+
+\lead{Edge targets}
+For $e=ij$, $i<j$, expand $P_e(t)=1-4(t-i)^2(t-j)^2=\sum_{a=0}^4 c_{ea}t^a$. Take
+\[
+ A_e=(Bc_{e0},(B^2/W)c_{e1},\ldots,(B^2/W)c_{e4}),\qquad
+ q_e=(A_e,0,\ldots,0,8Tz_e),
+ \quad T=1+B+C+\max_e\|A_e\|_1 .
+\]
+Use sign vectors $z_e$ of length $\ell=32\lceil\log_2(2m)\rceil$ with pairwise inner products below $\ell/4$. Fill one row at a time, always choosing the next sign minimizing the sum of $(5/4)^{\langle z,v\rangle}$ over previous rows restricted to the prefix. Each step multiplies the sum by at most $41/40$ by averaging, and $2(41/40)^{32}<(5/4)^8$. Integer arithmetic suffices by multiplying through by $20$ per step.
+
+For $\Delta(x,t)=\|t\|^2-\|x-t\|^2$ we get
+\[
+       \Delta(p_b,q_e)=2B^2P_e(b)-(B^2+C^2).
+\]
+Only endpoints give positive values. For $f\ne e$, $\Delta(q_f,q_e)\le2T^2-(8T)^2\ell/2<-3T^2\le\Delta(p_b,q_e)$. Every $q_f$ is farther from any $p_b$ than $o$ is. From any nonendpoint index a step to a neighboring index increases $P_e$, since one can decrease $|(b-i)(b-j)|$.
+
+\lead{Breaking all ties}
+In order $o,p_1,\ldots,p_s,q_{e_1},\ldots,q_{e_m}$ give point $x_j$ at zero-based index $j$ the new coordinates $((b_N+1)x_j,b_j)$ with $b_j=(2N+1)j^2+j$. Strict comparisons of integer squared distances survive. For $i<j$, $b_j-b_i$ determines $j-i$ by its residue and $j^2-i^2$ by its quotient, so all equalities between different distances disappear. Now the $p_i$ have increasing distance to $o$, and $q_{ij}$ is closer to $p_j$ than to $p_i$. All coordinates have polynomial magnitude.
+
+\lead{Paying for progress}
+At $o$ each edge target allows its two endpoints and itself. Replace an edge target used as a neighbor by either endpoint. This cannot harm other rows. Every nonempty cover also serves all vertex targets. In the other direction the vertex rows and these triples are all the rows at $o$. The isolated point $p_1$ serves no edge target.
+
+At each $p_i$ with $i<s$, the row for $p_{i+1}$ forces the direct arc by the increasing adjacent gaps. For $i>1$ the row for $p_{i-1}$ needs a smaller index. At $p_1$ the row for $o$ forces the direct arc. For $e=ij$ the row from $p_j$ to $q_e$ forces its arc, and the row from $p_i$ allows just $q_e$ or $p_j$. The latter row is paid already exactly when $j=i+1$. For other edges these pairs of choices are disjoint by simplicity. Finally each $q_e$ needs an outgoing arc. This costs $(s-1)+s+(2m-c)+m$ away from $o$. Adjacent arcs in both directions, $p_1$ to $o$, the indicated direct edge-target arcs and $q_e$ to $o$ suffice. In particular adjacent steps serve the nonincident targets.
+
+For undirected edges the chain and $op_1$ are forced. In addition $p_jq_e$ is forced and, for $j>i+1$, exactly one of $p_iq_e,p_ip_j$ suffices. These groups are disjoint from one another and the source coverage variables. Either choice at every such group works simultaneously, because $q_e$ can use $p_j$ to improve toward every other target by the displayed distance inequalities. This proves the third cost.
+
+The group lower bounds are row inequalities on disjoint coordinates, also valid fractionally. At $o$ move mass from each $q_e$ to an endpoint, clipping at one. Conversely every fractional cover has total mass at least one and completes by the same standard choices. These arguments prove the additive guarantee. To recover the graph, take the nearest point to $o$ as $p_1$. All improving neighbors toward it at $o$ are precisely the vertex sites. Sort by norm and read the two endpoints of each remaining target from its improving list.
+\end{proof}
+
+The source rows admit strong nets of size at most $3/\eps+1$ under every weighting and restriction. Take all points of mass at least $\eps/3$ and one extra point if needed for the common vertex row. Yet $K_{3,3}$ and the triangular prism, numbered along Hamilton paths, have the same $s=7$, $m=9$, $c=5$, and $\tau^*=3$. Both have 17 sites. Their integral optima are $(3,38,23)$ and $(4,39,24)$ respectively, by a perfect matching and bipartition in the first graph, and two disjoint triangles and an independent pair in the second.
+
+\subsection{A face with a fixed optimum and variable information}
+
+Write $\mathrm{VC}(H)$ for the convex hull of the incidence vectors of all vertex covers of $H$. First attach one private leaf to every vertex of a graph $H$ on $h$ vertices. The new graph $G$ has optimum $h$. In each of the three models the unit-cost optimum projects onto $\mathrm{VC}(H)$ in the coordinates joining $o$ to the old vertices. Each private edge needs one of its endpoints or its own edge point, in disjoint groups exhausting the source allowance. Thus every old edge must be hit by an old vertex and every cover extends. If $H$ has an edge, the source choices above cover $D$ have multiplicity $2^{h-|D|}$, since either the leaf or its edge point is possible when the old vertex is absent. Raising only the old vertex coordinates by $1/(h+1)$ therefore raises the optimum by $\tau(H)/(h+1)$. A solution paying an extra unit cannot overtake a unit optimum. Clearing denominators uses just two prices.
+
+The following change removes the multiplicity and simultaneously keeps maximum degree three, even for graphs $H$ of unbounded degree.
+\begin{theorem}[Optimal faces and counting]\label{thm:nav-count}
+For any simple $H$ with $h\ge1$ vertices and $l$ edges there is a point set as in Theorem~\ref{thm:three-costs} of size $O(h+l)$ with known optimal costs, obtained from a subcubic graph $G$. The minimum source choices correspond bijectively to all vertex covers of $H$. The hull of optimal undirected choices is affinely isomorphic to
+\[
+                       \mathrm{VC}(H)\times[0,1]^{m-c}.
+\]
+For directed choices it is the product of $\mathrm{VC}(H)$ with the individual optimal neighbor polytopes of the other sources. Every fiber therefore has the same number of integral solutions, computable in polynomial time, in each model.
+\end{theorem}
+\begin{proof}
+Replace vertex $v$ by a cycle of length $2d_v$ for $d_v=\max(2,\deg_H v)$. Attach its old incidences injectively to vertices on the even side, one incidence per vertex. Put $D_0=\sum d_v$. Disjoint cycle matchings give $\tau(G)\ge D_0$, attained by taking all even sides. In the source table every cycle needs $d_v$ choices. There are $2d_v$ cycle targets and each choice serves at most two. Thus at equality no edge point can be used and each cycle target is hit exactly once. The selected sites must alternate. Taking the even side signifies membership in the original cover. The remaining edge rows say exactly that this is a cover of $H$. This proves a bijection with an affine inverse, also for isolated vertices.
+
+In the undirected model the forced edges and $m-c$ independent binary groups in the preceding proof leave exactly $D_0$ choices at $o$ beyond $op_1$. Each binary choice completes every cover, giving the cube. Directed requirements are independent by source. Each $p_i$ needs at most five outgoing arcs because $G$ is subcubic. A $q_e$ needs just one. Enumerating all these constant-size choices separately and multiplying their counts proves the last assertion, without enumerating the Cartesian product.
+\end{proof}
+
+\begin{corollary}\label{cor:nav-counting}
+Counting solutions at or below a supplied budget in any of the three models is $\#\mathsf P$-complete under polynomial-time counting reductions. Hardness holds on inputs with the supplied budget equal to a known optimum. The feasible and optimal hulls can both have linear extension complexity $2^{\Omega(N/\log N)}$.
+\end{corollary}
+\begin{proof}
+An edge vector has a unique encoding and can be checked by integer distance comparisons. For hardness, counting vertex covers is counting independent sets by complementation. To recall a reduction from counting three-literal assignments, make one pair of conflicting states per variable and a clique of witnesses per clause. Witness $j$ requires that the $j$th literal be true and earlier literals false. Join it to all states violating any of these requirements. Independent sets choosing one per variable and clause count satisfying assignments exactly, since the first true literal is unique. To extract this coefficient of the independence polynomial from total counts, replace each vertex by a clique of size $t$ and each edge by all cross edges. This evaluates the polynomial at $t$. Interpolate at polynomially many positive integers. Apply Theorem~\ref{thm:nav-count} and divide by the known multiplicity.
+
+For the extension bound use the bounded-degree family of G\"o\"os, Jain and Watson~\cite{GJW}, whose independent-set polytopes have extension complexity $2^{\Omega(h/\log h)}$. Here $N=O(h)$. Taking a face, projecting and complementing preserve the required lower bound in the reverse direction. The optimal hull is itself a face of the feasible hull.
+\end{proof}
+
+In fact a fixed extended LP containing all integral solutions and exact for all sufficiently small independent \emph{nonnegative} price increments on the $h$ status coordinates must satisfy the same lower bound. Impose the box on those coordinates if needed at a cost of $2h$ inequalities. Any extra point of the projected unit optimum outside $\mathrm{VC}(H)$ also lies outside $\mathrm{VC}(H)+\R_+^h$, since a cover hull is upward closed in the box by randomly adding vertices. Strict separation therefore uses a nonnegative cost vector. Scale it down. The finite integral list can then optimize only within its old minimum, whereas the extra point gives a strictly lower cost. This contradiction proves the projection equality. An LP tailored to a single cost, or an unrestricted algorithm, is outside this conclusion.
+
+\subsection{The two directions of a budget reduction}
+
+For decision, take a formula of $M$ three-literal clauses. Represent a variable occurring $d\ge2$ times by a $2d$-cycle with alternating states, and a single occurrence by an edge. Make a triangle per clause and connect each position to the state making that occurrence false. Variables absent from the formula may be ignored. The independence number is at most $3M+M$, with equality exactly for satisfiable formulas by consistency of alternating states. This gives a subcubic instance on $9M$ vertices, at most $12M$ edges, and cover threshold $5M$. Theorem~\ref{thm:three-costs} thus gives strong NP-completeness on at most $21M+2$ sites with total coordinate bit length $O(M\log^2(2M))$. This triangle reduction may offer multiple choices of a true literal. The counting argument above used a different witness rule.
+
+For the converse, encode a cover of size at most $K$ with one bit per vertex, one binary clause per edge and a balanced binary adder tree. Use a shared fixed zero and express each gate by equivalence. Each full adder uses two XOR gates of four clauses apiece, two AND gates and an OR gate of three clauses apiece, all of width at most three. With padding to the next power of two, the total number of bit additions is at most $\sum_{j\ge1}2nj/2^j=4n$. Compare the sum with $K$ from most significant bit down by tracking equality and strict excess. Reject negative $K$ and omit the comparison for $K\ge n$. Every cover has exactly one extension to auxiliary bits by evaluation in topological order. There are $O(n+m)$ clauses and variables, requiring $O((n+m)\log(2+n+m))$ explicit bits.
+
+Thus for bounded degree the clause-count bound of \cite[Theorem 1]{Claude26} gives deterministic $2^{O(n/\sqrt{\log n})}$ time for counting covers in a budget, taking differences for exact sizes and finding the optimum. Conditioning successive vertex bits retrieves an optimum. Drawing each bit according to its two conditional counts gives exact uniform sampling in the same expected time, using unbiased bits and rejection. Applied to Theorem~\ref{thm:nav-count}, uniform sampling on the original covers and independent uniform choices in the other factors sample the geometric optima uniformly. In that application use the actual graph size in the counting circuit. The bound in terms of $n$ concerns the subcubic budget problem. Compare also the bounded-set algorithm of \cite{KKN26}. Neither conversion provides a polynomial-time algorithm for the general problem.
+
+\sources{Notes 135--136. The checks \file{experiments/verify_navigation_transfer.py}, \file{experiments/verify_navigation_fibers.py} and \file{experiments/verify_vc_budget_cnf.py} independently enumerate small choices, including multiplicities after projection.}

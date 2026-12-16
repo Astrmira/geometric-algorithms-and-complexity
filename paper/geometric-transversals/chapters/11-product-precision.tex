@@ -14,6 +14,7 @@ The preceding argument spends $O(t^2)$ bits for the local three-dimensional tabl
 \]
 There is one data site for each indexed row, and one open ball for each column under consideration. Count errors on indexed rows even when some sites coincide. The cost of a rational realization is the maximum bit length of a numerator or denominator among the coordinates being charged. On the query side charge centers and squared radii.
 \fi
+
 \begin{theorem}[Precision of the product table]\label{thm:product-cost}
 Fix $q\ge2$, $0<\theta\le1$ and $0<\lambda<1$. For some $\eta>0$ depending only on these constants, suppose a fraction at least $e^{-\eta L}$ of the columns each retain at least $\theta(L+1)$ prescribed hits and admit at most $F$ false hits, where $0\le F\le q^{\lambda L}$. In three dimensions the optimal cost is
 \[
@@ -81,7 +82,7 @@ For each fixed $q,\theta$ there are $c,\eta>0$ such that in any exact real reali
 \begin{proof}
 Translate and scale the data to diameter one in the unit ball. Shrink the selected radii by half the indicated normalized depth and round only the data on a mesh finer than one eighth of that depth. The deep hits survive and all misses persist by the triangle inequality. The cost $O(1+cL^2)$ violates the data-only lower bound at $F=0$ for sufficiently small $c$. The integer construction has normalized radial margins at least $\exp(-O_q(L^2))$ by dividing its nonzero integer power margins by the sum of radius and distance and by the diameter.
 \end{proof}
-\sources{The \recent{c2-precision-tradeoff}{error tradeoff}, \recent{c2-many-matches}{partial recall}, \recent{c2-protected-matches}{protected matches}, \recent{c2-edit-distance}{column edits}, \recent{c2-terminal-masks/MARGIN.md}{radial margins} and \noteid{90}.}
+\sources{The \recent{c2-precision-tradeoff}{error tradeoff}, \recent{c2-many-matches}{partial recall}, \recent{c2-protected-matches}{protected matches}, \recent{c2-edit-distance}{column edits}, \recentfile{c2-terminal-masks/MARGIN.md}{radial margins} and \noteid{90}.}
 \else
 Thus $F=O(L)$ still costs quadratic precision. Allowing $F=L^2$ saves a logarithm. This conclusion concerns the prescribed incidence pattern. The sites in Theorem~\ref{thm:precision-bridge} may have a completely different pattern.
 
@@ -92,3 +93,41 @@ For the converse, a short side gives a joint algebraic budget at constant loss b
 Here the key obstruction is agreement of normalized differences. Subtract the powers of two descendant sites on the occupied columns of a block and rescale their range to $[0,1]$. Either the resulting vectors agree to within $e^{-cM}$ up to reversal along the initial part of typical paths, or contraction produces the same problem on collinear fibres. In the former case fix horizontal chords and a common relative bin for the powers by counting faces in the four ball parameters. Project along the chords to a plane. Disjoint middle windows of $h$ digits must now meet a bounded list of marks, each at conditional probability $O(Q^{-h})$. Meeting a fixed fraction costs $\exp(-\Omega(M))$, contradicting the density after the bin count. Applying this first on collinear fibres and then to the contraction excludes both alternatives.
 \sources{The \derivation{11-product-precision}{integer construction and packet selection}, \derivation{11-product-collapse}{contraction argument} and \derivation{11-product-quotient}{planar projection and conditional count}.}
 \fi
+
+\begin{corollary}[A common inversion]\label{cor:signed-product}
+Theorem~\ref{thm:product-cost} still holds for arbitrary strict tests
+$a\|x\|^2+b\cdot x+c>0$ in three dimensions, including mixtures of interiors,
+exteriors and halfspaces. Charge either the rational sites or the rational
+coefficients of the tests. No common sign or rank condition is needed.
+\end{corollary}
+\begin{proof}
+Keep only qualifying columns. Each misses a $1-o(1)$ fraction of all
+$(L+1)q^L$ rows, since it hits at most $L+1+F$. One row therefore misses
+a $1-o(1)$ fraction of these columns. Discard the others.
+
+At bit budget $B$, complete the uncharged side with algebraic numbers of
+bounded degree and height $\exp(O(B+1))$ by fixed-dimensional sign
+sampling \cite[Chapters 11 and 14]{BPR06}. For charged sites sample the
+five coefficients separately for each column, for charged tests sample
+three coordinates separately for each row. Only fixed-degree rational
+polynomials are used in each system. In a cylindrical decomposition each
+individual projection polynomial involves boundedly many of its predecessors
+at each of constantly many levels, so the height bound is independent of
+the number of inequalities. Subtract a sufficiently small common positive
+dyadic of $O(B+1)$ bits from the constant terms to make misses strict.
+The lower bound on nonzero algebraic evaluations keeps all hits.
+
+Choose a pole $p$ sufficiently close to the common missed site but off the
+data. Distinct coordinates and nonzero evaluations have separation
+$\exp(-O(B+1))$, so a single nonzero dyadic displacement of this order
+suffices. Substitute $x=p+y/\|y\|^2$ and multiply by $\|y\|^2$.
+The quadratic coefficient is the old score at $p$, strictly negative.
+Each retained test has a hit, hence yields a genuine open ball. All
+transformed parameters remain short. Rounding the data alone to a common
+dyadic mesh of $O(B+1)$ bits preserves every decision by strictness.
+Apply Theorem~\ref{thm:product-cost}, halving its density exponent to
+absorb the discarded columns. Ordinary ball scores supply the matching
+upper bound.
+\end{proof}
+\sources{The \frontierdir{c2-signed}{signed problem} and
+\frontiersrc{c2-cross/SIGN}{sign replacements}.}

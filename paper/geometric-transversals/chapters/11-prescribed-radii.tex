@@ -1,0 +1,26 @@
+\subsection{Using prescribed radii without changing them}\label{sec:prescribed-radii}
+For points indexed by blocks, the following conditions each suffice for a full depth-$d$ table, $n=2^d$. In the last two cases we can also take every binary horizontal prefix times every nonempty vertical interval.
+\begin{enumerate}[leftmargin=1.7em]
+ \item $J-1\ge2^{1024d^2}$, with any single allowed radius, by Lemma~\ref{lem:grid-costs}.
+ \item $\log_2 K\ge18n+4d^2+51d+41$, with no bound on the largest gap.
+ \item A list of $n$ radii of span $s<A$, minimum gap $\Delta$ and
+ \[
+    \min(s,A-s)/h\ge 2^{28}\theta_*^{-6}\mu^{-3},\qquad
+    \xi=\Delta/(64s),\quad \mu=\xi^2/(4n),\quad
+    \theta_*=(4096/\mu)^{-d}/16 .
+ \]
+\end{enumerate}
+In the last case use every value. Incomparability of the two extreme traces forces $A-s\ge2\eta$ by comparing their distances from a hit of the smaller ball missed by the larger one. This necessary condition alone has no converse here.
+
+For an interval or progression, $K\ge2^{1024d^2}$ suffices by taking a regularly spaced sublist occupying about half the packed span in the third condition. More generally $M$ values of spacing at least $h$, of span at most $\min(A,hM^C)$, suffice when $\log_2 M\ge C'_C d^2$. The selection costs just a square logarithm in the exponent even for irregular lists of polynomial spread.
+
+In the other orientation, balls indexed by blocks, the full depth-$d$ table follows from $K\ge2^{384d}$. More precisely $t$ copies reusing one palette suffice whenever $K\ge 2^{384d+42}t$. For $K\ge k$ and $k/R\ge2^{512}$ take $d=\min(\floor{\log_2 R},\floor{\log_2(k/R)/512})$ and $t=\floor{R/2^d}$. This gives the first lower bound of Theorem~\ref{thm:palette-minimax}. For smaller ratios use $K\le1+AD^2/\eta\le H$ and the singleton bound. Conversely take $D=1$, $\eta=1/(128k^2)$, $A=k\eta$ and $S=\{1+j\eta:0\le j<k\}$. Then $H=1+k$, $J\le2$, $K=k$ and the subset-mean bound matches. This finishes that theorem.
+
+For Theorem~\ref{thm:radius-palette}, if $J$ or $K$ is unbounded near zero first fix the depth needed for the given $R$, then take a clearance allowing this finite table. If $H$ is unbounded but both $J,K$ stay bounded, use the singleton lower bound. Away from zero all budgets $H,J,K$ are bounded. This proves the order classification.
+\ifproofdetails
+\input{chapters/11-radius-gates}
+\input{chapters/11-radius-dual}
+\else
+For point selection, successive halving of a packed interval supplies offsets on one side of a pivot. A horizontal digit shift and a change in the squared norm test the two vertical endpoints separately. For smaller relative gaps, solve for the true inverse slopes and read the endpoints by a chord of a concave polygon. For ball selection, either many right turns supply one radius per level or the ordered list has a subsequence with a large gap after every aligned block. The \derivation{11-radius-gates}{primal construction} and the \derivation{11-radius-dual}{dual construction} give the two extractions and the exact distance comparisons.
+\fi
+\sources{The \aperturesrc{arbitrary-radii}{one-sided extraction}, \aperturesrc{radius-grid}{grid} and \aperturesrc{radius-packing}{profile} arguments, \aperturesrc{primal-gates}{two endpoints}, \aperturesrc{primal-chords}{reciprocal chords} and \aperturesrc{primal-slack}{narrow transverse patch}. For the other direction see the \aperturesrc{dual-ordered}{ordered extraction} and \aperturesrc{dual-atlas}{rotated copies}.}

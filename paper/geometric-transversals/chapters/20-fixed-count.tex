@@ -1,0 +1,60 @@
+\section{A fixed number of observations}\label{sec:fixed-count}
+
+From now on $p=13/25$, $q=1-p$ and $m$ counts observations. Draw independent binary labels $\sigma_i$ with mean $p$, conditional on at least one high label. A slot holds an unordered triple of distinct vertices. Under the null each slot is uniform. Under the alternative, conditional on the labels, sample independently with replacement between slots, giving a triple with $j$ high vertices weight
+\[
+ f_j=1-(-q/p)^j,\qquad
+ (f_0,f_1,f_2,f_3)=(0,25/13,25/169,3925/2197).
+\]
+Equivalently $f(e)=1+\sqrt B\prod_{i\in e}x_\sigma(i)$ with $a=pq$, $B=(q/p)^3$ and $x_\sigma(i)=(\sigma_i-p)/\sqrt a$. Divide by the finite-array mean $Z_\sigma$ to get the likelihood relative to uniform sampling. The limiting type laws are
+\[
+ Q_j=\binom3j p^jq^{3-j},\qquad P_j=Q_j f_j,\qquad
+ P=(0,432,36,157)/625 .
+\]
+Keep multiplicities. Order is ancillary. A \emph{fit} has high fraction within $n^{-2/5}$ of $p$ and all four empirical slot frequencies within $n^{-1/10}$ of $P$. A \emph{cover fit} here also requires zero slots of type zero. This last condition just requires a hit on each triple, with multiple hits allowed.
+
+\begin{theorem}[Hidden labels]\label{thm:fixed-count}
+For $m\le1.192n$, even the ordered observations have total variation $o(1)$ between the two laws. Every estimator has vanishing mean squared correlation with the centered, normalized labels. When $m/n\to c\ge1.42$, testing for a fit distinguishes the laws with both errors $o(1)$. In the planted experiment at $m=4n$, with high probability every fit has Pearson correlation $>.954$ with the hidden labels and at most $(.0229632+o(1))n$ errors.
+\end{theorem}
+
+\begin{proof}
+Logs in this appendix's statistical calculations are natural. For two typical labelings with Pearson correlation $r$ the joint proportions are within $o(1)$ of
+\[
+ u(r)=(q^2+ar,a(1-r),a(1-r),p^2+ar),\qquad I(r)=D(u(r)\Vert u(0)).
+\]
+At endpoints use the nearest limiting feasible $r$. For two independent prior draws conditional on their sizes the probability of a type is at most $\operatorname{poly}(n)e^{-nI_n(r)}$, by the hypergeometric formula. Here $I_n$ uses the actual margins and their product, so $I_n=I+o(1)$ uniformly and $I_n\ge(8a^2-o(1))r^2$ by Pinsker's inequality.
+
+First take $m=\lfloor1.192 n\rfloor$. Restrict the prior to typical sizes and retain each likelihood only if its fraction of type two lies within $n^{-1/10}$ of $\eta=P_2$. The mixture $L_*$ then has null mean $1-o(1)$ by concentration. For $r\ge1/8$ let $J_{jk}(r)$ be the joint counts law of a triple of independent pairs from $u(r)$ and put
+\[
+ A_t(r)=\sum_{j,k}J_{jk}(r) f_j f_k t^{[j=2]+[k=2]}\qquad (t\ge1).
+\]
+The null cross moment is at most $(A_t(r)t^{-2\eta})^m e^{o(n)}$. Indeed the inserted powers cost at most $t^{2m(\eta+n^{-1/10})}$ on this event, distinct sampling changes the one-slot average by $O(1/n)$, and $A_t\ge 1+Br^3$. The following finite inequalities use 419 dyadic tiles $[u,v]$ covering $[1/8,1]$, each with its own rational $t\le15/4$.
+\[
+ I(u)-1.192\max(0,\ln\max_{[u,v]} A_t-2\eta\ln t)>495\cdot10^{-9}.
+\]
+To reproduce them use the cubic's four Bernstein coefficients as an upper bound, obtained from its values at the endpoints and trisections. Bound logs by the series for $2\operatorname{atanh}((x-1)/(x+1))$ with a geometric tail after scaling by powers of two. The \frontierdir{b3-conditioned-detection}{tile verifier} tests these inequalities rationally. Since $I$ increases on this interval, the sum over these types is exponentially small.
+
+For the remaining overlaps omit the truncation. The cross moment is $(1+K)^m$, with $K=B\operatorname{Cov}_e(\prod_{i\in e}x_\sigma(i),\prod_{i\in e}x_\tau(i))/(Z_\sigma Z_\tau)$ for a uniform distinct triple. A bounded array of mean $\mu$ has distinct triple product mean $\mu^3+O(|\mu|/n+n^{-2})$ by expanding the cube of the sum. Apply this also to the pointwise product of the two arrays, of mean $(1+o(1))r+O(n^{-4/5})$. Thus $m|K|=o(1)$ on $|r|\le n^{-2/5}$. Up to $|r|=1/8$ outside that interval, the exponent is at most $1.192(B+o(1))n|r|^3+O(1)$, dominated by $nI_n$ since $8a^2>1.192 B/8$. Further negative overlaps have $K<0$. Consequently $\mathbb E_0 L_*^2=1+o(1)$ and the part with $|r|\ge\epsilon$ vanishes for every fixed $\epsilon>0$.
+
+For clarity, let $\pi$ be the truncated posterior and $v_\sigma$ the centered label vector scaled to unit norm. The last estimate gives $\mathbb E_0 L_*^2\mathbb E_{\pi^{\otimes2}}r^2=o(1)$. On $L_*\ge1/2$ we have $L_*\le2L_*^2$, and the complement has vanishing mass. Therefore under the truncated experiment the posterior second moment matrix $\mathbb E_\pi v_\sigma v_\sigma^\top$ has vanishing expected squared Hilbert--Schmidt norm. Its operator norm bounds the conditional mean squared correlation of any unit estimator. Restoring the removed mass costs $o(1)$, and fewer slots follow by projection.
+
+For the upper bound, the true labels fit with high probability, including the zero exclusion. Under the null a union bound over candidates has rate $H(p)-cD(P\Vert Q)<0$ for $c\ge1.42$, with $H$ binary entropy. Under the alternative, conditional on a typical truth, a candidate of overlap $r$ has limiting law
+\[
+ V_j(r)=Q_j(1+r^3(f_j-1)).
+\]
+The conditional mean of the standardized true spin given a candidate spin $x$ is $rx$ at the limiting margins. The conditional candidate count has log at most $n(H(p)-I(r)+o(1))$. By convexity $D(P\Vert V(r))$ decreases with $r$ and is at least $D(P\Vert Q)$ for $r\le0$. For $0\le r\le477/500$, the same verifier covers the interval with 15 tiles satisfying $4D(P\Vert V(v))+I(u)-H(p)>108641\cdot10^{-9}$. All coordinates of $V$ are bounded away from zero here and down to the negative feasible endpoint. This excludes these fits by a union bound. The error fraction is $2a(1-r)+o(1)$.
+\end{proof}
+
+Conditioning a second moment on typical observations has precedents in community detection \cite{BMNN16}. Here the frequency of type two is sufficient to improve the overlap bound. The search over fits may be exponential.
+
+\subsection{Passing a test from independent edges}
+
+\begin{proposition}\label{prop:poisson-pass}
+For $m\to\infty$, $m=o(n^2)$, strong detection in the independent-edge model at nominal count $m$ transfers to the fixed-count model at $m$ by randomized preprocessing of expected polynomial cost. In particular there is a polynomial-time randomized consistent test for $m\gg n^{3/2}$.
+\end{proposition}
+\begin{proof}
+Write $N=\binom n3$. Draw $\operatorname{Pois}(m)$ slots and collapse identical triples. Replacing the mean by $mZ_\sigma$ costs $O(\sqrt{m/N})$ in total variation, even jointly with labels. Indeed $\operatorname{Var}(Z_\sigma)=B/N$ before removing the exponentially unlikely empty set, by orthogonality, and the distance of Poisson laws is at most the difference of the square roots of their means in absolute value. Now the presence probabilities are independent conditional on labels, with parameters $1-e^{-x_e}$ where $x_e=mf(e)/N$. For $x_e\le1/2$ the squared distance of Bernoulli square-root vectors for these parameters and $x_e$ is at most $x_e^3/2$ since $0\le x_e-1+e^{-x_e}\le x_e^2/2$. Tensorization costs $O(m^{3/2}/N)$ in variation. The same bounds hold under the null.
+
+Condition the first Poisson count on being at most $m$, an event of probability tending to $1/2$. Both errors still vanish. Sample this count $k$ using weights $m^k m!/k!$, then take a uniform $k$-subset of the record indices and collapse duplicates. Integer sampling can be capped with negligible failure probability. For the Pasch test first subsample to $\min(m,\lfloor n^{7/4}\rfloor)$ slots. The transfer preserves strong testing in the indicated direction and leaves the linear-density computational question open.
+\end{proof}
+
+\sources{\frontierdir{b3-conditioned-detection}{Profile tests and moment bounds} and \frontierdir{b3-poisson-transfer}{Poisson comparison}.}

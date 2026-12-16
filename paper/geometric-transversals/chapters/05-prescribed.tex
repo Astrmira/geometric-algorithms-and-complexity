@@ -57,3 +57,28 @@ In the primal construction use $d=\min(\floor{b/5},\floor{\log_2 R})$. In either
 
 If $H\le C\log_2 m$ and $|S|\le m^C$, the ratio upper bound gives $P(S,R)\asymp_C R(1+\ln\min\{|S|,R\})$. If $m\ge R^\delta$ and $H\le C\log_2 m$ the full logarithmic order already follows for fixed $\delta>0$. A bounded profile alone gives no converse for the primal problem.
 \sources{The \recent{c4-prescribed-binary-profiles}{synchronized profile construction} and the grid of Pach and Tardos~\cite{PT13}.}
+
+\lead{Equal area without a bound on the span}\label{sec:balanced-ratios}
+Suppose $S$ contains $L$ ratios separated successively by factors of at least five. Even requiring area $\pi$ the primal cost is
+\[
+              \Omega\!\left(R\big(1+\ln\min\{L,1+\ln R\}\big)\right).
+\]
+In particular one can take $L\ge m/2$ by using alternate occupied bins. This is useful even for enormously separated bins whose synchronized profile is short. The proof uses only that in some order the prescribed horizontal semiaxes $a_i$ decrease and the vertical semiaxes $b_i$ increase by factors at least $\sqrt5$. For the fixed ratios $\rho_i$ in increasing vertical-to-horizontal order take $(a_i,b_i)=(1/\sqrt{\rho_i},\sqrt{\rho_i})$.
+
+Set $T=\min\{L,\floor{\log_2(R/2)}\}$. For $T\ge256$ put $r=\floor{(\log_2 T)/8}$ and start with $n'=4r\,2^{T-1}$ records in $2^{T-1}$ consecutive groups of size $4r$. At level $i=1,\ldots,T$ each aligned bucket of $2^{i-1}$ groups and prefix of $i-1$ horizontal bits specifies $4r$ records. Split each cell independently and uniformly into two children of size $2r$ using the next bit. Merging two neighboring buckets restores the count for the next level.
+
+For any choice of at most $n'/4$ records, at least $n'/(8r)$ cells at each level have $2r$ or more unselected records. Conditional on the past, their left children miss the selection independently with probabilities at least $2^{-4r}$. The probability that any choice hits every left child is at most
+\[
+              2^{n'}\exp(-Tn'/(8r\,2^{4r}))<1 ,
+\]
+since $T\ge2^{8r}$. Fix an assignment for which every such choice fails.
+
+Put $c=59/100$. Use horizontal bits $u_i$ and the low-first bits $v_j$ of the initial group number to set
+\[
+        x=\sum_{i=1}^T (a_i/c)u_i,\qquad
+        y=\sum_{j=1}^{T-1}(b_j/c)v_j+\eta,\qquad 0<\eta<b_1/(2c)
+\]
+with distinct offsets. At level $i$ retain the terms through $i$ horizontally and those from $i$ vertically. Center each axis at that retained start plus half the span allowed for the remaining terms. Both spans are strictly below $0.82$ of the corresponding weight $a_i/c$ or $b_i/c$. Horizontally use $1/(\sqrt5-1)<0.82$. Vertically start with at most half a weight and use $(1+0.82)/\sqrt5<0.82$ at each merge. Distinct starts are separated by at least one weight, since digit weights more than double when read towards the largest. Thus an included record has squared normalized distance below $2(41/59)^2<1$, whereas an incorrect prefix or bucket exceeds $(1-0.41)/c=1$ in one coordinate. Distinct offsets separate the records within each group.
+
+Use $\floor{R/2^{T+1}}$ far-separated copies. The global threshold is at most $r$ and the cost is $\Omega(Rr)$. Bounded cases use $\ceil R-1$ separated singleton tests. This also gives the construction with one prescribed scale at each aspect used below.
+\sources{The \frontierdir{c4-prescribed-spacing}{factor-five construction}. Centering both suffix intervals symmetrically permits the additional common-area constraint.}

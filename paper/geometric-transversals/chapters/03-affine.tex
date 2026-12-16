@@ -1,0 +1,68 @@
+\section{Which plane queries must disappear?}\label{sec:affine-deletion}
+
+For $X=\F_q^d$, $d\ge2$, put $N=q^d$ and $r=(q^d-1)/(q-1)$. Delete $t$ individual affine hyperplanes $\mathcal D$. For an affine flat $F=x_0+U$ let $\mathcal B(F)$ consist of all hyperplanes with normals vanishing on $U$. Its size at codimension $h$ is $T_h=q(q^h-1)/(q-1)$.
+
+\begin{theorem}[Deleting queries and recovering a flat]\label{thm:affine-deletion}
+Let $S$ have $s>0$ points and require $|\mu_S(H)-1/q|\le\delta/q$ off $\mathcal D$, $0\le\delta\le1/(4q)$. Then
+\begin{equation}\label{eq:affine-budget}
+          N/s\le 1+(1-1/q)t+r\delta^2 .
+\end{equation}
+For $\delta=0$ equality holds exactly for $(S,\mathcal D)=(F,\mathcal B(F))$. If $t>0$ and
+$\epsilon=(|N/s-1-(1-1/q)t|+r\delta^2)/t\le1/(1000d)$, some proper flat $F$ satisfies
+\[
+ |\mathcal D\triangle\mathcal B(F)|\le25d\epsilon t,\qquad
+                     |S\triangle F|\le50d\epsilon|F|.
+\]
+Moreover $t\le(1-\alpha)q$, $0<\alpha\le1$, forces
+$s\gtrsim\alpha^2 N/(1+\alpha r\delta^2)$.
+\end{theorem}
+
+\begin{proof}
+Write $p_H=\mu_S(H)$ and $e_H=p_H-1/q$. The incidence Gram matrix is $q^{d-1}I+((q^{d-1}-1)/(q-1))\mathbf1\mathbf1^\top$ by counting normal directions. Thus
+\[
+             N/s-1=q\sum_H e_H^2,\qquad
+    N\mathbf1_S(x)/s-1=q\sum_{H\ni x} e_H .
+\]
+In direction $\nu$ let $l$ be the number deleted, $a_\nu=l/q$, $E_\nu$ the sum of their $e_H^2$. Then
+\begin{equation}\label{eq:affine-loss}
+             D_\nu=(1-1/q)a_\nu-E_\nu
+                    \ge a_\nu(1-a_\nu)/2 .
+\end{equation}
+At $l=0,q$ this follows from $\sum p_H^2\le1$ in a direction. For $0<l<q$ the deleted probability $P$ satisfies $|qP-l|\le1/4$. Hence $q^2 E_\nu\le(qP-1)^2+l-1\le l^2-l/2-7/16$, which gives \eqref{eq:affine-loss}. The retained rows contribute at most $r\delta^2$ to $N/s-1$. This proves \eqref{eq:affine-budget} with slack at least $q\sum D_\nu$. At exact equality every direction is intact or entirely removed. In each removed direction one plane contains $S$. Conversely every direction annihilating the span of $S-S$ must be removed in full, since none of its masses are uniform. Now equality gives $s=|\operatorname{aff} S|$. Every flat realizes the asserted equality by uniformity in the other directions.
+
+\ifproofdetails
+\lead{Recovering both sets}
+Assume $\epsilon>0$ and use $\sum D_\nu\le\epsilon t/q$. Good directions, those with $a_\nu>0$ and $D_\nu\le4\epsilon a_\nu$, account for at least three quarters of the deletions. They have $a_\nu\ge1-8\epsilon$ and a plane of mass at least $\sum p_H^2\ge E_\nu+1/q\ge1-12\epsilon$. Take a basis of their normals. The corresponding high-mass planes cut out a codimension $h$ flat $F$ with $|S\setminus F|\le12d\epsilon s$ and $t\le4T_h/3$. Consequently $N/s\le(4/3+8\epsilon/3)q^h$.
+
+Outside the span of these normals, any plane contains at most $|F|/q$ points of $F$, so its mass is at most $(4/3+8\epsilon/3)/q+12d\epsilon\le3/4$. Thus $D_\nu\ge a_\nu/16$, by \eqref{eq:affine-loss} for $a_\nu\le7/8$ and by $E_\nu\le3/4-1/q$ otherwise. At most $16\epsilon t$ deletions are outside $\mathcal B(F)$. In each direction inside, the plane containing $F$ must be removed. The other planes have total mass at most $12d\epsilon$, and retained planes have mass at least $(1-\delta)/q$. Thus at most $16d\epsilon T_h$ rows in $\mathcal B(F)$ survive. Using $(1-16d\epsilon)T_h\le t$ proves the deletion estimate. Also
+$N/s\le q^h+17\epsilon t\le(1+46\epsilon)q^h$.
+Now $|S\triangle F|=|F|-s+2|S\setminus F|$, with $s\le|F|/(1-12d\epsilon)$, gives the sample estimate.
+
+\lead{The first deletion threshold}
+Let $L=\ceil{1/\alpha}$ and $U$ be the union of deleted planes from directions with $l\ge L$. Its sample mass is at most $t/q+(t/L)\delta\le1-3\alpha/4$. Set the errors of these planes to zero in the pointwise identity and denote the modified right side by $Z$. For uniform $x\in X$, two distinct directions are independent. The omitted errors in a direction sum to at most $\delta$ in magnitude. Using $E_\nu\le l^2/q^2$ for $l<L$ when $l<q$ gives
+\[
+       |\mathbb E Z|\le t\delta/L,\qquad
+       \operatorname{Var}Z\le r\delta^2+Lt/q.
+\]
+Here $l<q$ follows from $t<q$. If $s\le N/2$, on $S\setminus U$ one has $Z=N/s-1\ge N/(2s)$. Thus $3\alpha N/(16s)\le\mathbb E Z^2\le r\delta^2+L+1$, as required. For $s>N/2$ the claim is immediate.
+\else
+For stability, the directions with $a_\nu>0$ and $D_\nu\le4\epsilon a_\nu$ account for at least three quarters of the deletions. They contain planes of mass at least $1-12\epsilon$. Intersect those from a basis of their normals. In the complementary directions \eqref{eq:affine-loss} and the mass outside the resulting flat give $D_\nu\ge a_\nu/16$. For the first threshold, zero out deleted terms from directions losing at least $\ceil{1/\alpha}$ rows in the pointwise identity. The resulting variance is at most $r\delta^2+\ceil{1/\alpha}t/q$, while at least $3\alpha/4$ of the sample mass still sees the original identity. The \derivation{03-affine}{full proof} supplies the constants.
+\fi
+\end{proof}
+
+For fixed $d\ge3$, take $\delta=1/(4q^{(d-1)/2})$, $p=1/q$. With $d_1=d-1$ the handbook hypothesis holds by affine spans and predicts $O(q^{d-1/(d+1)})$. Even deleting $(1-\alpha)q$ arbitrary rows leaves an $\Omega_\alpha(q^d)$ obstruction. Removing a complete direction of $q$ rows lets one hyperplane of $q^{d-1}$ points reproduce every remaining mass exactly.
+
+\subsection{Why restriction matters at the same tolerance}
+
+In dimension three keep just the graphs $z=ax+by+c$. A vertical fibre of size $q$ reproduces every frequency exactly. The $q$ horizontal layers show that for $\delta<1$ no smaller subset works at $p=1/q$. Yet the graph incidence matrix $B$ and the orthogonal projection $P$ to fibrewise constants satisfy
+\[
+             B^\top B=q^2(I-P)+q\mathbf1\mathbf1^\top .
+\]
+Indeed distinct points on one fibre have codegree zero, and points on different fibres have codegree $q$. Thus $q^3-q^2$ singular directions have value $q$.
+
+Take $q$ even and retain $Z=\F_q^2\times L$ with $|L|=q/2$, $m=|Z|=N/2$. At the original $p=1/q,\delta=1/(4q)$, every real approximation supported within $Z$ needs at least $(16/17-O(1/q))m$ labels. Indeed nonhorizontal rows have mass $1/q$ and horizontal rows have mass zero or $2/q$ equally often. Thus $D_Z=\sum_H\max(p,\mu_Z(H))^2=q+3/(2q)$. For $v=w-\mathbf1_Z/m$, $\|Pv\|^2\le\|v\|^2/2$ by fibrewise Cauchy--Schwarz. Write $b=\sum w_x$, $s=|\supp w|$. The Gram identity gives
+\[
+ \delta^2 D_Z\ge q(b-1)^2+\tfrac12q^2\|v\|^2,\qquad
+       \|v\|^2\ge b^2(1/s-1/m)+(b-1)^2/m.
+\]
+Since $b=1+O(1/q)$, substitution gives the bound. Even allowing support anywhere in $X$ costs at least $(15/64-3/(128q^2))N$ labels. Indeed the best fibrewise constant fit to $\mathbf1_Z$ has squared error $N/4$. Ignoring $s$ coordinates saves at most $s$ since fitted constants may be clipped to $[0,1]$ there. Hence $N/4-s\le m^2\delta^2D_Z/q^2$. A union of $q^2/2$ complete fibres of the same size still admits one fibre. The choice of distribution matters even with the query set and tolerance fixed.

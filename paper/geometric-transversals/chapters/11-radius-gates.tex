@@ -1,0 +1,62 @@
+\lead{One-sided offsets}
+Write $r_t=R_0-eu_t$ for $e=\pm1$, $R_0\in[1,2]$ and $0<u_0<\cdots<u_{n-1}\le A/128$. First assume successive ratios at least 256 and $u_0/h\ge2^{b_d}$ with $b_d=4d^2+51d+34$. Under the second condition above, partition the packed window into 128 equal pieces and keep the largest. Retaining every $2^{b_d}$-th entry starting with the first leaves at least $2^{18n}$ values. At each of $18n$ steps halve the span, keep a half with at least half the entries, and record the opposite extreme. Choose a survivor as pivot. Each recorded offset lies between half and all the span at its step. Taking every ninth step starting with the first gives $2n$ offsets decreasing by factors at least 256. Reverse $n$ of one sign.
+
+Read horizontal binary digits as a base-$B_0$ fraction $a_s$, $B_0=4096n$. Put $\theta_*=B_0^{-d}/16$, $\sigma=D\theta_* /(16n)$, $W_t=5-t/n$. For a cell write $a=a_s$, $W=W_t$, $L_0=1+eW$. Take the unique $\lambda\in[u_t/16,u_t]$ solving
+\[
+   R_0^2(1-L_0\lambda)^2+W^2\lambda^2/4+
+                   \sigma^2a^2\lambda(\lambda-1)=r_t^2 ,
+ \qquad C=(\sigma\lambda a,-W\lambda/2,R_0 L_0\lambda).
+\]
+The derivative on $[0,u_t]$ has sign $-e$ and magnitude between $4R_0^2$ and $14R_0^2$. At the two endpoints of the specified subinterval the changes from $R_0^2$ are smaller than $1.6R_0u_t$ and greater than $4R_0u_t$ in magnitude. The target lies between them. The center has norm at most $16u_t$.
+
+For a prefix of length $j$ starting at $v$ and interval $[w,w+p-1]$ let
+\[
+ \theta=B_0^{-j}/16,\quad Y=\theta^2,\quad
+ M=\sqrt{5-(w+p-1/2)/n},\quad X=a_v+\theta M,\quad g=u_w p/(64n).
+\]
+Solve on $[-1,1]$ and put
+\[
+ \begin{split}
+ T&=X^2-Yg+\sigma^2 H_0(T),\qquad H_0(T)=(-eT-Y)^2+T^2/(4R_0^2),\\
+ x&=(\sigma X,\sigma^2(-eT-Y),R_0-\sigma^2T/(2R_0)).
+ \end{split}
+\]
+This is a contraction since $X\le1/2$, $H_0,|H'_0|\le5$. Sites are within $3\sigma$ of the pole. As $\|x\|^2=R_0^2+\sigma^2Yg$, with $y=(a-a_v)/\theta$ the exact power is
+\[
+     \frac{\|x-C\|^2-r_t^2}{\sigma^2\lambda Y}
+           =(M-y)^2-W_t+(1-\lambda)g/\lambda+\sigma^2H_0(T)/Y .
+                                                               \tag{12}\label{eq:radius-read}
+\]
+Outside the prefix $|y|>15$. Inside it $|y|\le1/(255n)$, so replacing the square by $M^2$ costs at most $1/(32n)$, as does the last term. The difference $M^2-W_t$ is $(t-w-p+1/2)/n$. At $t=w-k$, $k\ge1$, the positive norm correction is at least $(127/128)4\cdot256^{k-1}p/n\ge(p+k)/n$. At $t=w+k$, $0\le k<p$, it is at most $p/(4n\cdot256^k)\le(p-k)/(4n)$. Thus the normalized absolute gap is at least $1/(8n)$. Dividing by distance plus radius gives clearance at least $D^2u_0\theta_*^4/(196608n^3)\ge\eta$.
+
+\lead{Reciprocal chords}
+For more general offsets with $u_t/u_{t+1}\le1-\delta$, put $\xi=\delta/32$, $\mu=\xi^2/(4n)$, $B_0=4096/\mu$, $\theta_*=B_0^{-d}/16$, $\sigma=D\theta_*\mu/16$. Now $u_0/h\ge 2^{16}\theta_*^{-4}\mu^{-3}$ suffices. Write $z(u,W)$ for the inverse of the solution $\lambda$ above at $a=0$. It increases with $W$ on $[4,5]$ by implicit differentiation, and $z(u_{t+1},W)/z(u_t,W)\le1-\xi$ since $\partial_u\lambda\ge1/32$. Restoring $a$ changes the reciprocal by at most $\sigma^2 z$. Starting at $W_{n-1}=4$ solve backwards
+\[
+       W_t-W_{t+1}=(1-z_{t+1}/z_t)/n,\qquad z_t=z(u_t,W_t).
+\]
+The endpoints $W_{t+1},W_{t+1}+1/n$ bracket a solution. The graph of $W$ against $z$ is concave, with successive slopes $\beta_t=1/(nz_t)$ increasing with $t$. Use this definition at the final index too. For a nonsingleton interval take the chord $c+gz$ of its endpoints. For a singleton $w$ take the line through its point of slope $(1-\xi/2)\beta_w$. Then $3\le c\le5$, $g>0$, and $c+gz_t-W_t$ is nonpositive inside and at least $2\mu$ outside. At the nearest outside index, the slope difference is at least $\xi/2$ times the corresponding endpoint $\beta$, and the horizontal gap at least $\xi$ times that endpoint's $z$.
+
+Use $M=\sqrt{c+g-\mu}$ in~\eqref{eq:radius-read} with this $g$. The extra $g$ compensates exactly for $(1-\lambda)g/\lambda=g/\lambda-g$. On the correct prefix $|y|\le\mu/255$, so the square error and last term together cost at most $\mu/16$. If $gz_t\le8$, the reciprocal error costs at most $8\sigma^2\le\mu/16$. Otherwise there is already a miss with spare gap. The clearance is at least $D^2\theta_*^4 u_0\mu^3/2^{16}$.
+
+\lead{Using the whole center window}
+For the third condition in Section~\ref{sec:prescribed-radii} set $P_0=\max r_t+s\le3$ and order $u_t=P_0-r_t$ increasingly. Then $s\le u_t\le2s$. Use the same backward construction but now set $z_t=1/\lambda_t=P_0(1+W_t)/u_t$ directly. The required ratio decrease holds since $\delta=\Delta/(2s)$ suffices. Thus $s/18\le\lambda_t\le1/5$. Let
+\[
+ \rho^2=\min(1,(A-s)/s)\,\theta_*^2\mu/1024,\qquad
+ \sigma^2=D^2\rho^2\theta_*^2\mu/1024 .
+\]
+With $W=W_t$, $\lambda=\lambda_t$ choose
+\[
+ \begin{split}
+ Z&=P_0-\sqrt{r_t^2-\rho^2W^2\lambda^2/4+\sigma^2\lambda(1-\lambda)a^2},\\
+ C&=(\sigma\lambda a,-\rho W\lambda/2,Z).
+ \end{split}
+\]
+Rationalizing gives $|Z-u_t|\le3\rho^2\lambda\le2\rho^2s$. The first two coordinates have norm at most $2\rho s$. Hence squared center diameter is at most $s^2(1+40\rho^2)<A^2$. Replace $H_0$ by $(T+Y)^2/\rho^2+T^2/(4P_0^2)$, and take $x=(\sigma X,-\sigma^2(T+Y)/\rho,P_0-\sigma^2T/(2P_0))$. The equation for $T$ remains contractive since $H_0,|H'_0|\le5/\rho^2$. The normalized power is
+\[
+ c+gz_t-W_t-\mu+((M-y)^2-M^2)+
+        \sigma^2H_0(T)/Y+(Z-u_t)T/(P_0\lambda Y).
+\]
+The last two terms cost at most $(5\sigma^2/\rho^2+3\rho^2)/\theta_*^2\le\mu/128$. Thus clearance is at least $\sigma^2\theta_*^2s\mu/216$, as claimed.
+
+\lead{Irregular lists}
+Read the floors of offsets from the least radius in units of $h$ as binary strings of length $\le C\log_2M+1$. A synchronized branching profile chooses decreasing positions where every retained branch splits, fixing all intervening bits separately on each branch. The number of distinct profiles, including the empty one, equals the number of strings. At a split take the union of child profile sets when skipping it, the intersection when using it. Thus the longest profile has length $\Omega_C(\log M)$ by the binomial sum. Drop the first and last quarters, fixing initial choices. Some consecutive $5d$ remaining positions span $O_C(d)$ bits by disjoint grouping. In each group of five keep choices $00$ or $11$ and then $000$. At a split whose second position is $q$ from the right, starting at zero, the two choices differ by at least $h2^{q+1}$ even with the fractional remainders. The resulting $n$ radii have $\Delta/s\ge2^{-O_C(d)}$. The discarded quarters give $s/h\ge2^{\Omega_C(\log M)}$ and $s/A\le2^{-\Omega_C(\log M)}$. This is sufficient for the preceding construction.

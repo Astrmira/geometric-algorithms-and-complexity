@@ -1,0 +1,143 @@
+\subsection{What every choice of representatives must preserve}\label{sec:movable-rank}
+A small perturbation can make an evaluation matrix nonsingular. The more
+informative question is whether a hard incidence table permits even one
+choice of representatives that makes many of its minors vanish.
+
+Write $H=\ceil{\log_2(2N)}$, $J=\log_2(2H)$ and
+$d(p)=(1,p_i,p_i p_j\ (i\le j),p_i\|p\|^2,\|p\|^4)$, with fourteen entries.
+We use two different local bounds for affine signs on the spherical lift.
+\begin{enumerate}
+\item Rank at most twelve gives $\tau_k=O(N/k)$ at every threshold,
+without any precision assumption, by Theorem~\ref{thm:uniform-pencils}.
+On a finite set make the signs strict and choose the margin small enough.
+\item Rank at most thirteen on sites of bounded algebraic degree and
+polynomial bit height gives
+\begin{equation}\label{eq:integrated-darboux}
+                  \sum_k\tau_k=O(NH^2/J^{1/64}).
+\end{equation}
+This uses the integrated estimates on the spectral charts, in addition to
+the individual estimates of Chapter~\ref{ch:precision}.
+\end{enumerate}
+
+\ifproofdetails
+For the second bound write the equation as $y^TAy=0$ on the null cone
+of~\eqref{eq:darboux}. If the real projective section is singular, send a
+singular point to infinity. Both the leading quartic and the three cubic
+coefficients vanish in this chart, leaving the
+\frontierdir{c1-uniform-all-quadrics}{uniform quadric estimate}.
+The pole itself costs at most one label. The estimate includes
+\frontierdir{c1-uniform-triaxial-ellipsoids}{degenerating ellipsoids},
+\frontierdir{c1-uniform-one-sheet-hyperboloids}{one sheet} and
+\frontierdir{c1-uniform-two-sheet-hyperboloids}{two sheets}. At regular
+sites choose opposite signs in sufficiently small neighborhoods. A single
+perturbation of $A$ to simple spectrum preserves these pairs since the
+discriminant is a nonzero polynomial. Choose zeros between each pair.
+The displacement can preserve all original finite signs simultaneously.
+Indeed maximize the strict margin of each trace with coefficients in a
+box. A basic solution uses a bounded number of rows, so every positive
+optimal margin is at least $2^{-N^{O(1)}}$, uniformly over traces.
+The common system and local witnesses can again be sampled at bounded
+degree and polynomial bit height. In signature $(4,1)$ at most one
+conjugate eigenvalue pair occurs since each pair uses an orthogonal plane
+of signature $(1,1)$. Apply the integrated estimates for
+\frontierdir{c1-darboux-real-simple-spectrum}{real marks} or
+\frontierdir{c1-darboux-complex}{a conjugate pair}.
+The same reasoning for algebraic sites uses only a bounded number of
+their entries per minor. Their degrees need not multiply across the sample.
+
+The distinction between transverse and stationary tests can already be
+seen on the saddle $(x,y,xy)$, $|x|,|y|\le1$. Put $U=\operatorname{arsinh}x$,
+$V=\operatorname{arsinh}y$, $s=U+V$, $t=U-V$. For the ball power $F$,
+$G=F/\sqrt{\cosh U\cosh V}$ satisfies $G_{st}=aG$ with $|a|\le3/16$.
+This yields a bounded-size obstruction to permutation submatrices on
+Cartesian grids in $(s,t)$ without precision assumptions. For the
+integrated bound it suffices to control the logarithmic spreads of
+$e^{s/2},e^{t/2}$. See the \frontierdir{c1-saddle-contact}{contact identity}
+and \frontierdir{c1-saddle-all-ball-scales}{scale estimate}.
+Two other extensions are \frontierdir{c1-transverse-jets}{moving rectangles
+on which a partial derivative has fixed sign and bounded ratio} and
+\frontierdir{c1-umbilic-and-regular-quadrics}{analytic charts with
+isolated umbilics}. The latter requires simple angular zeros and
+nonvanishing traceless Hessian of the first nonzero homogeneous term
+after subtraction of the osculating sphere.
+\else
+For~\eqref{eq:integrated-darboux} see the
+\frontierdir{c1-darboux-closure}{spectral reduction}. A real projective
+singularity reduces to an ordinary quadric under inversion. Otherwise
+one can perturb the common equation to simple spectrum while preserving
+all finite decisions, and use the integrated real or conjugate charts.
+\fi
+
+\begin{theorem}[Independent motions]\label{thm:movable-rank}
+Partition the labels into patches and give each label a nonempty
+bounded-format semialgebraic cell of possible positions. For each
+designated trace of size at least $k$, in some patch a lifted sign must
+hold throughout the cells of at least $\rho k$ of its labels and fail
+throughout every outsider cell of that patch, for fixed $\rho>0$.
+Suppose the designated family needs at least $cNH/k$ marks.
+\begin{enumerate}
+\item At one threshold, there is a union of patch remainders on which
+all but $O(1/H)$ of the $25$-tuples in each remainder of positive
+relative size have rank at least thirteen under \emph{every} independent
+choice of positions. Traces retaining at least $\rho k/2$ certified labels
+in the union still need at least $cNH/(2k)$ marks.
+\item Suppose the hypothesis holds throughout $[N^a,N^b]$, $0<a<b<1$,
+with common patches and cells of polynomial description height.
+For any $1\ll t=o(J^{1/64})$ there is one such union with the following
+properties. In each remainder of positive relative size all but $O(1/t)$
+of the $14$-tuples have full rank under every choice. The retained
+traces still require $(c-o(1))NH/k$ marks except at thresholds of total
+harmonic weight $o(H)$.
+\end{enumerate}
+Relative sizes are measured in the original patch. All bounds on exception
+fractions may depend on the prescribed lower bound for this relative size.
+\end{theorem}
+\begin{proof}
+Use $h=25$ for two independent equations and $h=14$ for one. The
+corresponding parameter charts have $h-1$ free coordinates. For two
+equations reduce an invertible two-column minor to the identity, leaving
+$24$ entries. For one normalize a coefficient to one. The event that
+the common zero set meets a cell is a bounded-format predicate after
+quantifier elimination. Hence on $m$ cells at most $O((1+m)^{h-1})$
+patterns occur by the sign condition bound \cite{BPR06}.
+
+If a locus meets at most $M$ cells among $n$, uniformly over loci, then
+at most $O(Mn^{h-1})$ tuples can fail. Indeed assume $M\ge h$, fix a
+witness per bad tuple and sample with probability $1/M$. With probability
+at least $1/(4M^h)$ the tuple is the exact sampled trace of its witness.
+The expected pattern bound is $O((n/M)^{h-1})$ by binomial moments.
+Each such surviving tuple uses a different pattern.
+
+In each patch of initial size $n$ remove groups met by one locus whenever
+more than $n/t$ remaining cells are met. There are at most $t$ groups.
+Apply the tuple bound to the remainder. Every trace losing more than half
+its certified hits has at least $\rho k/(2t)$ of them in a single removed
+group. Choose representatives on the group's locus once. Any mark found
+by a local net is sound because of the outsider condition.
+
+In the first case these local nets cost $O(tN/(\rho k))$ together. Take
+$t$ a sufficiently small constant times $H$. In the second case only
+groups of size at least $\rho N^a/(2t)\ge N^{a/2}$ matter. The fixed
+common equation and separate witness blocks can be sampled at polynomial
+height in the group size. Each local integer threshold is used
+$O(t/\rho)$ times. By~\eqref{eq:integrated-darboux} the total cost is
+$O(tNH^2/(\rho J^{1/64}))=o(NH^2)$. Markov's inequality with weights
+$1/k$ proves the assertion.
+\end{proof}
+
+\lead{Actual feasible cells}
+For strict rational ball data of polynomial height impose a small common
+positive slack, use the closed inner balls for hits and the supporting
+linear lower bounds to squared distance at the nominal sites for misses.
+Intersect with a large box. These convex cells have interior. In each
+choose a maximum-volume tetrahedron. Replacing any vertex by a point of
+the cell shows that all its barycentric coordinates have modulus at most
+one. Homothety of ratio $1/5$ about the centroid therefore puts the cell
+inside the tetrahedron. This retains at least $1/125$ of each cell's
+volume. The maximizing vertices have a choice of polynomial height by
+quantifying twelve competitor coordinates against twelve candidate
+coordinates in fixed dimension. Thus the theorem permits simultaneous
+motion even with arbitrarily many input inequalities.
+\sources{The \frontierdir{c1-darboux-rank-obstructions}{rank tests},
+\frontierdir{c1-movable-rank-inverse}{independent representatives} and
+\frontierdir{c1-cell-simplex}{volume comparison}.}

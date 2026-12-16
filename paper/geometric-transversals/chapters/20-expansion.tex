@@ -1,0 +1,85 @@
+\section{Two consequences of expansion on the full input}\label{sec:full-expansion}
+
+In contrast with restricted access, suppose the whole list of slots is available. One can restrict the messages used by an algorithm, or the certificates allowed in a refutation. The same expansion estimate is useful for both restrictions.
+
+\begin{lemma}\label{lem:slot-expansion}
+In either law of Theorem~\ref{thm:stars}, for each fixed $0<\eta<1/10$ there is $\alpha>0$ such that with high probability every set $F$ of at most $\alpha n$ slots satisfies
+\[
+ |V(F)|\ge(k-1-\eta)|F|,\qquad
+ |\partial F|\ge(k-2-2\eta)|F|,
+\]
+where $\partial$ counts odd incidences. For fixed $K$, the number $Z_K$ of nonempty $F$ with $|F|\le K$ and $|V(F)|\le(k-1)|F|$ is bounded in probability. For every fixed $\rho>0$ there is $\lambda>0$ such that with high probability no set of at most $\lambda n$ vertices meets more than $\rho n$ slots.
+\end{lemma}
+\begin{proof}
+On typical label arrays the weights relative to uniform are bounded. Use the union bound from Theorem~\ref{thm:stars}, adjusting its constant, with $v=\lceil(k-1-\eta)j\rceil-1$. Each fixed term vanishes and the sum has a geometric majorant $2^{-j}$ for sufficiently small $\alpha$. Count incidences to obtain $|\partial F|\ge2|V(F)|-k|F|$. The same union bound with $v=(k-1)j$ gives bounded expectation for the exceptional count on typical arrays. For the last claim the bound $\binom n{\lfloor\lambda n\rfloor}\binom m{\lceil\rho n\rceil}(C\lambda)^{\lceil\rho n\rceil}$ vanishes for small fixed $\lambda$.
+\end{proof}
+
+\subsection{What sparse unary initialization can reach}
+
+A seed permits an arbitrary belief at one vertex. An update computes an exact one-vertex marginal by multiplying a product of incoming beliefs by factors $f$ on a selected cluster of slots and normalizing, when possible. A never-seeded vertex whose messages have always been the prior must enter with that prior. All choices may use the whole input and previous messages. We count the union of vertices ever seeded or given a nonprior output. Joint incoming messages, additional external scores and the array-wide factor $Z_\sigma^{-m}$ lie outside this rule.
+
+\begin{theorem}[Unary support]\label{thm:unary-support}
+With $s\to\infty$, $s=o(n)$ seeds and clusters of $o(n)$ slots per update, the total number reached is at most
+\[
+                      \left(\frac{k-1}{k-2}+o_{\mathbb P}(1)\right)s .
+\]
+The estimate is uniform in schedules. Bounded seed counts reach $O_{\mathbb P}(1)$ vertices. For any nonconstant binary pure product weight $f=1+\beta\prod_i t_i$ with a centered standardized spin $t$, the leading factor is sharp for every such diverging budget, even for true revealed seeds.
+\end{theorem}
+\begin{proof}
+Start the analysis with all eventual seeds marked. For a new target $v$, test an outgoing marginal against a centered function at $v$ and expand its numerator in subsets $F$ of factors $f-1$. Some term uses $v$ and has every other singleton already marked, by centering. Mark all its vertices and add its slots to a cumulative set $E$. Let $j=|F\setminus E|$ before this addition, $u$ the new marks and $b$ the old marks touched by the new slots. Every new mark other than possibly $v$ has degree at least two among the new slots. Thus $kj\ge2u-1+b=u-1+|V(F\setminus E)|$. In particular $u\le(1+\eta)j+1$ and $u>j$ requires at most $(k-1)j$ vertices. With $K=\lceil1/\eta\rceil$, summing gives
+\[
+ |A|\le s+(1+2\eta)|E|+kK Z_K,\qquad
+ (k-2-3\eta)|E|\le s+kK Z_K
+\]
+for the marked set $A$, as long as $|E|\le\alpha n$. Indeed small exceptions use distinct slot sets. A first crossing of $\alpha n/2$ would still obey these inequalities since one step adds at most $\alpha n/2$ slots. This has vanishing probability. Let $\eta$ decrease after taking the large-$n$ limit.
+
+For sharpness use loose paths of $\ell$ slots, with two successive path vertices and $k-2$ private seeds in each slot. Seed also the initial path vertex. A singleton update at the next vertex gives spin mean $\beta$ times the product of the other incoming means, always nonzero. Each path thus adds $\ell$ outputs for $1+(k-2)\ell$ seeds. For fixed $\ell$ the random list contains enough disjoint paths for every sublinear budget. Indeed the count of embeddings including slot indices has expectation $\Theta(n)$ and variance $O(n)$ under the null. A compatible pair sharing $j>0$ slots identifies at least $(k-1)j+1$ vertices, so contributes $O(n)$ in total for each pattern. Pairs on disjoint slots are independent and those sharing vertices have expected count $O(n)$ as well. The conflict graph on embeddings has $\Theta(n)$ vertices with high probability and $O_{\mathbb P}(n)$ edges, so its independent set number divided by $s$ tends to infinity by the degree bound. In the binary planted law one of the two constant-label types has positive weight. Conditional on the labels and the slots of this type one has a uniform sample of linear size on a linear-size class with high probability, giving the same packing conclusion. Paths may be selected from the observed list alone since both seed values work. Taking $\ell$ arbitrarily large proves sharpness. No lower bound on the magnitude of the output is required.
+\end{proof}
+
+A finite Pasch configuration can already give a nonprior output at zero seeds for a biased binary prior. In the term using every factor, a third centered moment appears at the target. On this configuration all proper nonempty terms have an unmarked singleton elsewhere. This explains the need for the exceptional term in a deterministic support argument.
+
+\subsection{Exact row signs and simultaneous weight bounds}
+
+\begin{theorem}[Localized linear forms]\label{thm:linear-forms}
+Fix $\tau>0$. With high probability in either sample law of Theorem~\ref{thm:stars}, for \emph{every} list of signs $b_e\in\{-1,1\}$ there is a degree-$\Omega(n)$ Boolean sum-of-squares pseudoexpectation satisfying
+\[
+ x_i^2=1,\qquad x^e=b_e,\qquad
+ -\tau n\le\sum u_i x_i\le \tau n
+                       \quad\text{for every }u\in[-1,1]^n.
+\]
+Here $x^e=\prod_{i\in e}x_i$. One functional per choice of signs satisfies all the displayed localizing inequalities, each tested against all squares of admissible degree.
+\end{theorem}
+
+\begin{proof}
+Use Lemma~\ref{lem:slot-expansion} with $\eta=1/20$. Take $D=d+1$, $d=\lfloor\zeta n\rfloor$, $L=4D$, with $\zeta>0$ small enough that $3L\le\alpha n$. Reduce by $x_i^2=1$. Through degree $2D$ give $x^S$ moment $\prod_{e\in F}b_e$ if $S=\partial F$ for some $|F|\le L$, and zero otherwise. Such a short witness is unique since its difference from another would have empty boundary. Two subsets of size at most $D$ are equivalent when their symmetric difference has a short witness. Combining two witnesses gives one of size at most $2L$ with boundary size at most $2D$, whence its size is at most $2D/.9<L$. Thus the relation is transitive and its signs multiply. The moment matrix consists of signed rank-one blocks, positive semidefinite with empty moment one. The same estimate after toggling a single slot proves all row equations in the permitted degrees.
+
+We prove that for each $b_*>0$ sufficiently small, by taking $\zeta$ small we can ensure that at most $b_*n$ coordinates take any class of minimum size $a\le d$ to one of minimum size at most $a$. Fix a minimum representative $A$. Collect all short $F$ with $|A\triangle\partial F|=a$, maintaining the union $E$ of slots and $J=A\cup V(E)$. At a step put $F'=F\setminus E$ and $A_0=A\triangle\partial(F\cap E)\subseteq J$. Minimality gives $|A_0|\ge a$. Thus at least half of $\partial F'$ already lies in $J$. As $2|V(F')|\le k|F'|+|\partial F'|$, this step adds at most $k|F'|/2$ vertices. Consequently
+\[
+      (k/2-1-\eta)|E|\le a,\qquad |J|\le a+k|E|/2\le 5a .
+\]
+As before, a first crossing of $\alpha n/2$ cannot occur since each addition has size at most $L$. The resulting $J_A$ contains all minimum representatives.
+
+Retain the slots and enlarge $J_A$ to its closed neighborhood, adjoining every vertex of any slot meeting it. Write $j_0$ for this size. Process all short $F$ with $|A\triangle\partial F|\le a+1$. Now the new vertices number at most $(k|F'|+1)/2$, which is at most $(k/2+1/4)|F'|$ for $|F'|\ge2$. For a single slot this latter estimate holds by integrality for even $k$. For odd $k$, equality with $(k+1)/2$ new vertices would require $|A_0|=a$ and $(k-1)/2$ vertices of the slot in $A_0$. Then $A_0\subseteq J_A$, so the entire slot is already in the neighborhood. It follows throughout that
+\[
+      (k/2-5/4-\eta)|E|\le j_0,\qquad
+      |J|\le j_0+(k/2+1/4)|E|\le10 j_0 .
+\]
+By the last part of Lemma~\ref{lem:slot-expansion}, taking $\zeta$ small ensures $j_0\le b_*n/10$ simultaneously. Use $b_*<\alpha/4$ to justify the same first-crossing argument. A nonincreasing toggle at $i$ gives a short $F$ with $A\triangle\partial F=B\triangle\{i\}$ for some $|B|\le a$. It was processed in the second step and $i\in A\cup\partial F$, since otherwise removing $i$ from $B$ would give a smaller representative of $A$. This proves the coordinate bound.
+
+Collect the coefficients of a polynomial of degree at most $d$ by classes, with the signs of their respective rank-one blocks. Its squared norm for the functional is the Euclidean squared norm of the resulting vector. Multiplication by $\sum_i u_i x_i$ in this quadratic form gives a symmetric matrix on these classes. A toggle is well defined in degree $D$, since toggling both representatives does not change their difference or its sign. Keep destinations of minimum size at most $d$. Every transition has absolute contribution at most one per coordinate. Equal-size transitions have absolute row sums at most $b_*n$. Increasing transitions have row sums at most $n$ and column sums at most $b_*n$ in absolute values, since their reverses decrease. The Schur bound including the transpose gives operator norm at most $(b_*+2\sqrt{b_*})n$. Choose this coefficient below $\tau$. Restrict to degree $2d$.
+\end{proof}
+
+\begin{corollary}[A false witness at density four]\label{cor:false-witness}
+For the triple experiment put $W=\sum_i(1-x_i)/2$ and $R=\sum_e(1-x^e)/2$. With high probability
+\[
+              .40n\le W\le.56n,\qquad R\le .10m
+\]
+has a Boolean solution under planting and none under the null, yet admits the preceding linear-degree relaxation with zero residual under both laws.
+\end{corollary}
+\begin{proof}
+Take all signs positive in Theorem~\ref{thm:linear-forms} with $\tau=.10$. Each residual localizes to zero. The true high labels encoded by $x_i=1$, with the remaining labels encoded by $-1$, give $W/n\to .48$, $R/m\to P_2=.0576$ in probability. In the given window under the null the per-slot odd probability is at least $.495$ for large $n$ by the cube formula. The lower tail has exponent at least $8n(.495-.10)^2>n\ln2$. Sum over all assignments.
+\end{proof}
+
+The universal family of inequalities in Theorem~\ref{thm:linear-forms} is interpreted one localization at a time. For $\tau<1$ no Boolean point obeys the whole family. The corollary uses only the all-ones direction. Neither conclusion rules out other algorithms on the complete list.
+
+\sources{\frontierdir{b3-cluster-basin}{Product-belief closure} and \frontierdir{b3-sos-hard-window}{two successive closures for the hard weight interval}. The argument above allows general arity, arbitrary signs and all bounded directions.}

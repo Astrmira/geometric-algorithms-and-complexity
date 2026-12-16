@@ -1,0 +1,48 @@
+\section{An inverse theorem for the support}\label{sec:flatness}
+
+One can read curvature from the cost of estimating every halfspace. For $d\ge2$ use the abbreviations
+\[
+ M_0=\eta^{-1/\lambda},\qquad
+ M_L=M_0[\ln(2+\min(L,\eta^{-1}))]^{1/(2\lambda)}\quad(1\le L\le\infty).
+\]
+Here $\lambda=(d+1)/(2d)$ refers to the dimension of the support. Let $X\subseteq\R^D$ be fixed, definable in an o-minimal expansion of the real field, of dimension $d$. Semialgebraic supports are examples. For a query family write $N_X$ for the worst minimum size of a subset approximating all its frequencies on any finite nonempty input in $X$.
+
+\begin{theorem}[Flatness from approximation]\label{thm:frequency-flat}
+For all affine halfspaces the following statements are equivalent.
+\begin{enumerate}[leftmargin=1.7em]
+\item $\liminf_{\eta\downarrow0} N_X(\eta)/M_\infty=0$.
+\item Finitely many affine $d$-planes cover $X$ outside a definable subset of dimension below $d$.
+\item $N_X(\eta)\asymp_X M_0$.
+\end{enumerate}
+Otherwise $N_X(\eta)\asymp_X M_\infty$. For all ambient balls the order is always $M_\infty$. For a connected $C^2$ embedded $d$-manifold, without definability, the halfspace cost is $O_X(M_0)$ exactly when the manifold lies in one affine $d$-plane. In the other case the lower bound $\Omega_d(M_\infty)$ holds.
+\end{theorem}
+Thus a single curved direction, even the only one in $(x_1,x_2,x_1^2)$, can force the whole logarithm. The statement for all halfspaces applies to the image of any fixed definable feature map, allowing repeated feature vectors. Restricting the available normal directions can change the conclusion.
+
+\begin{proof}
+\lead{One curved direction}
+Take a symmetric matrix $A$ of norm one with $A_{11}=1$ and $q(x)=x^\top A x/2$. Put $x=(u,y)$ with $y=x_d$. On the graph of $q$ use the halfspaces
+\[
+                     D_x(a)=y+q(x)-a\cdot x<t
+\]
+with $a\in\R^d$ in a smooth small patch about zero and $t$ uniform in a small interval about zero. The difference in $D$ for two points is affine in $a$ with linear coefficient of length their separation. Thus~\eqref{eq:thin-energy} applies. On a slightly larger site patch, $\partial_yD\ge1/2$, and the level graph $y=g(u)$ has $\|\nabla g\|\le1/4$ and $\partial_{11}g\le-1/2$. These follow at zero by implicit differentiation, and uniformly on small patches by compactness of the allowed matrices. Take the site cube sufficiently small inside the parameter margins.
+
+The enlarged layer lies within $O(h)$ of $g$. Two layers with $\rho=\|a-a'\|>0$ meeting require $|t-t'|\lesssim \rho+h$ and, for $e=(a'-a)/\rho=(e',e_d)$,
+\[
+           |e'\cdot u+e_d g(u)-(t-t')/\rho|\lesssim h/\rho .
+\]
+If $|e_d|<1/2$ the directional derivative along $e'$ in unit length is bounded below. Otherwise the second derivative in coordinate one has magnitude at least $1/4$. The same slicing as in Section~\ref{sec:mass-radii} proves the overlap estimate. Now $a$ has $d$ continuous coordinates. Thus $Q=1/h$ in~\eqref{eq:thin-cost}, giving the full lower bound by~\eqref{eq:thin-lower}.
+
+\lead{Passing to a manifold}
+In a connected $C^2$ piece outside any affine $d$-plane, some local graph component has nonzero Hessian at some point. Otherwise each component would be affine on every small convex coordinate patch and intersecting patches would have the same affine hull. Subtract its tangent, rotate and rescale the component to obtain $A$ as above. The rescaled graph $f(rx)/r^2$ tends to $q(x)$ uniformly on compact sets. Fix the finite hard instance first, choosing one strictly separated witness per trace by adjusting its intercept. A sufficiently small $r$ preserves all those signs. Affine changes and coordinate projections pull the tests back to halfspaces of the original space. The scale can depend on the finite instance. For balls on any $C^1$ patch, just use the tangent approximation $(x,f(rx)/r)\to(x,0)$ with centers in the tangent plane and scale the balls with the data.
+
+\lead{Upper bounds and exhaustion}
+Use finite compatible $C^2$ cell decomposition and the dimension rules of \cite[Theorems 2.10 and 2.19]{Loi}. For either family, $l$ tests on $X$ give $O_X(l^d)$ column patterns by \cite[Theorem~2.2]{BasuArr}, applied to $\overline X$ and the closed joint relations for weak inequalities. Strict signs may be realized by adjusting finitely many thresholds on witnesses. The number of rows on $m$ labels is polynomial by the ambient parameters. Lemma~\ref{lem:paired-traces} at $L=\infty$ gives the upper bound $O_X(M_\infty)$.
+
+If all top cells lie on finitely many $d$-planes, assign each label to just one piece. On each plane halfspaces have $O(m^d)$ traces by normalizing one normal coordinate to $\pm1$. The $L=1$ coloring in Lemma~\ref{lem:paired-traces} costs $O(n^\alpha)$, as in \cite{Mat95}. For the remainder of dimension $j<d$, repeat the pairing with exponent $j$. For $j=1$ each row splits $O_X(\ln(2n))$ pairs and random opposite signs give discrepancy $O_X(\ln(2n))$. For $j\ge2$ the bound is $O_X(n^{(j-1)/(2j)}\sqrt{\ln(2n)})$. Both fit $O_X(n^\alpha)$, and dimension zero has finitely many sites. Reverse whole colorings so the total imbalance is at most one, add the errors and halve. If the finite-plane cover fails, some top cell is curved and the preceding lower bound applies.
+
+Finally a projection of a top patch contains an open $d$-cube. On its grid use $D_x=y-a\cdot x$ in~\eqref{eq:thin-energy}. For any subset of size $b\le n/2$ the squared norm of $\mathbf1-(n/b)\mathbf1_S$ is $n(n/b-1)\ge n$. Some filtered row has absolute error at least a constant in these coordinates, so one halfspace has frequency error $\gtrsim n^{-\lambda}$. This gives the remaining lower bound $M_0$. Each projected test lifts to the original space.
+\end{proof}
+
+In dimension one, compatible decomposition with the parameters ordered first gives a uniform bound on the number of intervals and singletons per cell. Concatenating the cell orders and sampling quantiles gives $O_X(1/\eta)$. A nonconstant coordinate on an arc gives the reverse bound for halfspaces, which on a finite set are also attainable by balls.
+
+\sources{Note 150. The frequency criterion applies to a fixed support over all finite restrictions. A single easy instance does not determine the support.}

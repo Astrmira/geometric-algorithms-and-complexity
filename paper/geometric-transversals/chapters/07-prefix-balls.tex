@@ -61,6 +61,9 @@ For $1\le r\le d+1$, the minimal traces of size at least $r$ are exactly the $r$
 \]
 Indeed choose the two outer layers at distance $s$, the inner hit layers and the word at the first hit. The word at the last hit differs exactly at the skipped internal layers. At each intermediate hit the new word supplies the digits before it and the old word supplies the rest. These data are recoverable from the trace.
 
+\input{chapters/07-profile}
+\input{chapters/07-phase}
+
 \subsection{Two different optima on 135 labels}
 For $q=3,d=4$ this gives 621 triples and 216 quadruples in the same configuration. The following comparison uses a second, small integer realization for the triples.
 
@@ -117,6 +120,10 @@ for each of its three indices $i$ and every selected $j$. Each of 1,006 certific
 
 The table uses a restricted family of balls. Its lower bounds carry over to arbitrary balls on a realization. Its upper bounds need not carry over, even on precisely the same sites. Also, a query of \eqref{eq:prefix-criterion} has at most $d+1$ hits. The construction by itself gives no guarantee across polynomially growing thresholds.
 
+\input{chapters/07-inversion}
+\input{chapters/07-surface}
+\input{chapters/07-deformations}
+
 \subsection{Three columns over a prime field}
 \begin{proposition}\label{prop:three-columns}
 There are 15 distinct integer sites $p_{x,y}$ in $\R^3$, indexed by $x\in\{0,1,2\}$ and $y\in\F_5$, with a bounded open ball for every $(c,j)\in\F_5^2$ containing exactly the sites with $y=c+jx$. All squared distance comparisons have absolute margin at least 12.
@@ -148,3 +155,6 @@ For each row with center $a$, take $r^2-\|p_{x,y}-a\|^2$ on the three prescribed
 \end{proof}
 
 \input{chapters/07-rosters}
+
+\input{chapters/07-markers}
+\input{chapters/07-spread}

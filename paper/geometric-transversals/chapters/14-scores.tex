@@ -1,0 +1,56 @@
+\section{What forces the dimension of a square score?}\label{sec:square-scores}
+
+The preceding construction preserves strict inequalities after recomputing the interpolating sphere. Requiring one common representation of the original numerical values gives a different problem. Write $d$ for the dimension after stereographic lifting. On unlifted sites $P\in\R^{d-1}$ all Euclidean sphere scores are in the column space of $(1,P,\|P\|^2)$, of rank at most $d+1$. Positive factors depending only on a site or only on a test do not affect the rank.
+
+Let $V$ have basis $1,f_1,\ldots,f_{m-1}$ on the base sites and put $b=\dim(VV)$, the dimension of the span of pointwise products. Use $c\ge1$ vertical coordinates. The scores are
+\[
+                \sum_{j=1}^c(Y_j-p_j(x))^2-g(x),\qquad p_j\in V,
+\]
+where $g$ is fixed. Use a full product of at least three values per polynomial coefficient and, at each base site, a product of at least three values per vertical coordinate. Retaining this full table for the numerical realization is essential.
+
+\begin{theorem}[The rank threshold]\label{thm:square-scores}
+The rank of the numerical table is $1+cm+b$. When $m\ge2$ and $b\le2m-2$, in any exact sphere representation two proper affine hyperplanes of the feature space cover the base. Neither part can contain $d$ affinely independent lifted sites. Thus even after arbitrary pruning one part contains at least half of any nonnegative total weight and avoids all designated independent $d$-contacts.
+
+For polynomials of degree at most $s\ge1$ on the line with sufficiently many base sites, $m=s+1$, $b=2s+1$. The smallest possible $d$ for the numerical scores below is
+\[
+                         d_*=(c+2)(s+1)-1 .
+\]
+It is attained by rational data with strict independent $d_*$-contacts on arbitrarily large integer grids.
+\end{theorem}
+\begin{proof}
+Interpolation in the test coefficients gives the common quadratic column $\sum Y_j^2-g$, $c$ independent linear blocks $Y_j V$ and the product span. Comparing vertical coefficients proves their independence. For any affine hyperplane through $m-1$ independent feature points write $L$ for its equation. The restriction of $VV$ to that hyperplane has rank at least $m-1$ and kernel containing $LV$, whose dimension equals the rank of $V$ off the hyperplane. Hence the latter rank is at most $b-m+1$. This gives the second hyperplane when $b\le2m-2$. Each proper hyperplane drops the ranks of both $V$ and $VV$ by at least one. The larger space of all sphere scores loses at least the same two dimensions on restriction, so its rank there is at most $d-1$. Inverse stereographic lifting has this same homogeneous rank. For one channel $d\le3m-2$ forces this obstruction whenever the table is realizable.
+
+On a connected interval any $m$ independent real analytic functions have product dimension at least $2m-1$. Choose a basis with strictly increasing orders of vanishing at one interior point. Products of the first basis function with all the others including itself, followed by products of the last with the second through the last, have strictly increasing orders. Generic sufficiently large evaluations retain the rank. For three functions equality means one homogeneous quadratic relation. In a projective chart this is a conic with no real linear factor, since analytic continuation would otherwise force linear dependence.
+
+\lead{A rational realization at equality}
+Put $D=(1+x^2)^s$. Form a vector $w$ using the real and imaginary parts of
+\[
+           (1+\mathrm i x)^k(1+x^2)^{(s-k)/2},
+     \qquad 0\le k\le s,\quad k\equiv s\pmod2 ,
+\]
+omitting the zero imaginary part. Multiply each pair or singleton by a nonzero rational weight, with the squares of the weights summing to one. Such vectors exist by rational stereographic parametrization, including a singleton of weight one. Thus $\sum w_i^2=D$. Dividing by $\sqrt D$ gives distinct trigonometric frequencies in $\arctan x$, so $w$ is a basis through degree $s$. Likewise use the real and imaginary parts of $(1+\mathrm i x)^{2j}(1+x^2)^{s-j}$, $1\le j\le s$, for $H$. Then $\sum H_i^2=sD^2$, and $H,D$ form a basis through degree $2s$. Set
+\[
+            P=\left(H/D,\ (Y_jw_i/D)_{j,i}\right).
+\]
+Since $\|P\|^2=s+\sum_jY_j^2/D$, division by $D$ turns the numerical scores into sphere scores whenever $g$ is a polynomial of degree at most $2s$. We use nonnegative $g$ admitting distinct zero-score points for each test, hence positive radii.
+
+For $c=1$ use $x=z^2$ with positive integral $z\le q$, $Y=y+\tau z$, $g=\tau^2 x$ and $\tau=q^{-3}$. Integer graph residuals give strict positivity off the graph. On a graph the affine coordinates multiplied by $D$ span the even powers of $z$ through $4s$ and the odd ones through $2s+1$. These $d_*$ powers have invertible evaluation on any $d_*$ positive arguments by Descartes' rule.
+
+For $c\ge2$ index the channels from zero and put $k=s+1$, $u_j=x^{jk}$ for $1\le j<c$, $F=1+\sum u_j^2$. Use
+\[
+ \zeta=F^{-1}(2-F,2u_1,\ldots,2u_{c-1}),\qquad
+ Y=y+\zeta/8,\qquad g=1/64 .
+\]
+The vector $\zeta$ has norm one, so every nonzero integer residual still gives strict positivity. On a graph multiply the affine coordinates by $DF$ and subtract the polynomial parts of $Y_jw_i$ using $H,D$. The resulting span has basis
+\[
+ \{x^a:0\le a<ck\}\ \cup\ \{F x^b:0\le b\le2s\}.
+\]
+The first channel supplies $2x^i$ modulo $F x^i$ for $0\le i\le s$ and the others supply the successive blocks. The leading degrees are distinct because $\deg F=2(c-1)k\ge ck$. Each initial Wronskian in order of degree has nonzero leading coefficient by the Vandermonde determinant in these degrees. All are nonvanishing on one ray. Dividing by the first function and differentiating gives a system whose initial Wronskians are the next old Wronskians divided by powers of that first function, by the product rule. Induction and Rolle's theorem bound the number of distinct zeros of any nonzero combination by $d_*-1$ there. For $c=2$ the degrees are consecutive starting at zero, so the basis already spans all degrees through $d_*-1$. Thus on the indicated integer bases every $d_*$ distinct contacts have full rank. Fixed $c,s$ and polynomial ranges give logarithmic coordinate bits. On the entire grid other sites on the same graph may also be contacts.
+\end{proof}
+
+\ifproofdetails
+\input{chapters/14-exact-rates}
+\else
+The \derivation{14-exact-rates}{sampling calculation} distinguishes a graph with a full facet from a graph carrying exactly $d_*$ sites. One can keep the numerical scores exactly and make the independent fraction tend to zero for the designated facets. Requiring the entire polytope to be simplicial after a generic perturbation can change the scores.
+\fi
+\sources{The \frontierdir{c6-exact-square-score-architecture}{rank test}, \frontierdir{c6-discrete-slope-hyperplane-cover}{discrete strata}, \frontierdir{c6-sharp-exact-rational-pencil}{two-hyperplane argument} and \frontierdir{c6-multichannel-exact-pencil}{vector polynomials}.}

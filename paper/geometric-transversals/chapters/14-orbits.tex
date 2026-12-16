@@ -1,0 +1,52 @@
+\subsection{Proof of Theorem~\ref{thm:modular-orbit}}\label{sec:phase-array}
+Suppose $r_{\rm tr}\le r$, $R\ge\delta>0$ and $D\to0$ along a sequence. We take acceptance on the positive side, with either tie convention. By the decomposition in Theorem~\ref{thm:modular-inverse} there are subsets of $X,J$ of positive relative size in proper progressions of bounded dimensions and comparable sizes, with recall bounded below on the product. Indeed the two discarded remainders have small total discrepancy and the sum of all density contributions is $o(1)$. Restriction to a positive-area product preserves $D=o(1)$. Consequently a positive fraction of the triples $(x,j,c)$ in the full boxes, with $c$ uniform in $\F_p$, belong to the selected product and accept $y=c+xj$ while accepting at most $o(p)$ labels $y$. Use a cutoff $\sqrt D$ for the local accepted fraction, with $D$ measured on the selected product. Call these triples good.
+
+\lead{A finite list of frequencies}
+The complex span of all translated columns splits as a direct sum over the vertical frequencies, since projection to each frequency is a linear combination of translations. In the variable $t=y-c$ the real score has the form
+\[
+ B_0(x,j,c)+\sum_{a=1}^v B_a(x,j,c)e(k_a t/p),
+                   \qquad e(u)=\exp(2\pi\mathrm i u).
+\]
+The distinct nonzero frequencies satisfy $\sum_{a=1}^v\operatorname{rank}_{\mathbb C} B_a\le r$, with rows $x$ and columns $(j,c)$. The change from $y$ to $t$ only multiplies each frequency block by column phases. On every good triple some nonconstant coefficient is nonzero. Pass to fixed $v$ and block rank bounds.
+
+Along a diagonal subsequence each integer relation on the $k_a$ modulo $p$ is eventually true or eventually false. The subgroup of eventual relations is saturated since the primes tend to infinity. The quotient is therefore free of rank $s\ge1$. Choose a basis represented by frequencies $\kappa_i$ and express $k_a=\nu_a\cdot\kappa$ modulo $p$ for fixed distinct nonzero vectors $\nu_a\in\mathbb Z^s$. Only finitely many relations are needed for these expressions. The uniform distribution on
+\[
+        Z_p(t)=(e(\kappa_1t/p),\ldots,e(\kappa_st/p))
+\]
+converges to Haar measure on the torus by orthogonality of every fixed nontrivial character.
+
+\lead{Obtaining independent limiting coordinates}
+We show that for any fixed $n$, after harmless translations, there are $x_i$ and $(j_l,c_l)$ forming an $n$ by $n$ array of good triples such that the limits of $Z_p(x_i j_l)$ have all $sn^2$ coordinates algebraically independent over $\mathbb Q$. Translations $x'=x-a$, $j'=j-b_0$ use $y'=y-b_0x$, $c'=c+a(j-b_0)$. They preserve incidence, goodness and the translated dimension. For each bounded digit length fix a favorable value, retaining positive triple density. After subselection all other lengths $L_h,N_g$ tend to infinity. Translate both progressions to start at zero and denote their generators by $a_h,d_g$. Both have at least one growing length.
+
+For $m\in\mathbb Z^s$ put $\theta_{hg}(m)=(m\cdot\kappa)a_h d_g/p$ modulo one. Pass to a subsequence on which for every $m$, positive integer $k$ and pair $h,g$ the quantities
+\[
+                  L_h N_g\|k\theta_{hg}(m)\|_{\R/\mathbb Z}
+\]
+have limits, possibly infinite. The vectors for which some fixed $k$ bounds all these quantities form a saturated subgroup by taking common multiples. Use an integral basis change so the first $l_0$ coordinates span this subgroup. Fix a common $k$ for those basis vectors, restrict all digits to favorable residue classes modulo $k$, and translate away the offsets. This preserves a positive density of good triples. The steps are multiplied by $k$ and lengths are asymptotically divided by $k$. In the new notation the first $l_0$ basis vectors have limits
+\[
+             C_{hg}(m)=\lim L_h N_g [\theta_{hg}(m)]_{\rm cen},
+\]
+where brackets take the centered representative modulo one, after further subselection. These limits extend linearly to the subgroup. Each $m$ outside the subgroup has at least one digit pair for which the displayed distances times lengths diverge for every fixed multiple. Otherwise a common multiple works for every pair. This property persists under the fixed changes in steps.
+
+The map $C$ has trivial integer kernel on the subgroup. If $C(m)=0$ for nonzero $m$, then $\lambda=m\cdot\kappa\ne0$ modulo $p$ eventually, but $\lambda xj/p$ tends to zero modulo one uniformly on the two full boxes $P,Q$. The same holds with $P$ replaced by the $H$-fold sum $HP$ for any fixed $H$. The character sum over $Q$ then has magnitude at least $|Q|/2$ for every $x\in HP$. Parseval gives $|HP|\le4p/|Q|=O(|P|)$ with constant independent of $H$. Cauchy--Davenport \cite{SumsetAFP} gives $|HP|\ge\min(p,H(|P|-1)+1)$, impossible for large fixed $H$.
+
+Sample $n$ independent rows and $n$ independent query pairs uniformly from the full boxes and all shifts. Normalized digits converge to independent uniforms $U_{ih},V_{lg}$ on $[0,1]$. For a basis vector of the subgroup the limiting phase at cell $(i,l)$ is
+\[
+                e\left(\sum_{h,g}C_{hg}(m)U_{ih}V_{lg}\right).
+\]
+All other coordinates across all cells converge to independent Haar variables independent of the digits. To see this, test a nontrivial Fourier product in those coordinates with digits restricted to any fixed positive-width subbox. Choose a cell whose frequency vector $m$ is nonzero and a digit pair with divergence for every fixed multiple. Freeze the other digits. The remaining phase has bilinear term $\theta_{hg}(m)uv$ plus separate linear terms and a constant. A nonvanishing normalized sum would give operator norm $\gg\sqrt{L_hN_g}$ on intervals of comparable sizes. The geometric series estimate in Theorem~\ref{thm:modular-inverse} contradicts divergence. Step approximation proves the assertion.
+
+Every nonzero rational Laurent polynomial in the limiting coordinates has zero set of probability zero. Group terms by exponents of the independent Haar variables. Within each group distinct exponent arrays yield distinct bilinear forms in all the digits, by injectivity on integer vectors separately at each cell. The exponentials of finitely many distinct such forms are linearly independent. Restrict to a ray where their values are distinct and use the Vandermonde determinant in the squared ray parameter. Hence a nonempty coefficient is a nonzero analytic function with null zero set. Conditional on the digits the same argument for trigonometric polynomials applies to the remaining Haar coordinates. Integral basis changes are invertible monomial substitutions.
+
+Finally if the good-triple density is $\gamma$, the probability all $n^2$ cells are good is at least $\gamma^{n^2}$. Condition first on the rows, then use Jensen's inequality for their common neighborhood and again for a single query's neighborhood. The resulting conditional laws on phase arrays are dominated by $\gamma^{-n^2}$ times the original laws, also in any weak subsequential limit by testing nonnegative continuous functions. Avoid the countably many rational polynomial zero sets in this limit and approximate a support point by actual good arrays. This proves the assertion, including the case of scores which vary with $c$.
+
+\lead{Maxima and the dimension count}
+Take $n=2r+1$. At each cell divide the nonconstant coefficients by one of maximum modulus, with the maximizing index fixed along a subsequence, and take limits $b_{ila}$. At least one ratio per cell is one. The field generated by all ratios in the limit has transcendence degree at most $2nr$ over $\mathbb Q$. Indeed before the limit each is a fixed rational function of the entries of rank factorizations of the $n$ by $n$ frequency blocks, at most $2nr$ parameters. Every $2nr+1$ of these functions satisfy a fixed nonzero polynomial relation over $\mathbb Q$, which survives passage to limits. This uses no lower bound on the coefficients.
+
+Now subtract the constant term and divide by the positive modulus of the chosen coefficient, passing also to limiting phases of those divisors. The resulting polynomials on the torus converge uniformly and are real in the limit by density of the sampled subgroups. At each cell the limiting true point $z_{il}$ maximizes the limiting polynomial. Otherwise an open set of strictly larger values would accept a positive fraction of all labels by Haar convergence, contrary to goodness. This step requires only the vanishing local acceptance fraction.
+
+Choose $w\in\mathbb Z^s$ with $w\cdot\nu_a\ne0$ for every $a$. Differentiate at each maximum in direction $w$ and cancel the common phase to obtain
+\[
+                  \sum_a(w\cdot\nu_a)b_{ila}z_{il}^{\nu_a}=0 .
+\]
+Each equation is a nonzero Laurent polynomial in its own cell over the coefficient field. Adjoining the phase coordinates adds at most $(s-1)n^2$ to the transcendence degree. The total is at most $2nr+(s-1)n^2<sn^2$, a contradiction. \hfill$\square$

@@ -1,0 +1,124 @@
+\subsection{Exact structural alternatives}\label{sec:three-examples}
+The following deterministic alternatives use arbitrary rational
+prices. Keep branches admitting the indicated property. Exactness
+for the original instance requires at least one optimal ownership
+witness among those branches.
+
+\paragraph{Component factorizations.}
+With the free cuts priced, take the components of the remaining
+ordinary offer graph before adding dummy vertices. Each component
+charges its minimum matching cost after the options' deletions,
+with any repeated deletion infeasible. These factors and the local
+option prices give the exact branch minimum. Join two blocks if
+their menus touch a common component. If the resulting graph has
+treewidth $w$, standard bag elimination takes
+$F(k)N^{O(w+1)}$ times polynomial bit work. Each factor meets a
+clique so fits in one bag, all domains have size $O(N^5)$, and
+one may try all elimination orders of the blocks.
+
+Alternatively let the incidence graph of blocks and components
+be a forest. In a rooted tree each block sends its minimum price
+for each deletion set at its parent by scanning options and adding
+child prices. At a component remove the prescribed parent set.
+Represent every child that consumes at most one vertex here by
+a token. Its price for taking $v$ becomes a pair offer with $v$,
+its price for taking nothing a singleton. One matching handles
+all such children at once. Enumerate the deletion choices of at
+most $d$ other children first, giving $F(k)N^{O(d+1)}$ times
+polynomial bit work. A parent may delete up to four vertices.
+The count of child tokens needs no bound.
+
+\paragraph{Cost symmetry.}
+Subtract vertex offsets $a_v$ as above. Two deletable vertices
+have the same type if their transposition preserves all normalized
+prices, including missing choices and singletons. This is an
+equivalence relation by conjugation. One may first replace
+dominated pairs by available singletons. For a deletion set $D$
+with type counts $r$ the exact completion price is
+\[
+                 C(r)+\sum_v a_v-\sum_{v\in D}a_v,
+\]
+where $C(r)$ uses any canonical deletion of the same types.
+Color the deletable vertices independently of the cuts by the
+same separating family. Store the cheapest partial plans for each
+set of used colors and type counts, rejecting repetitions and
+charging option prices less the deleted offsets. Injectivity on
+one optimum suffices. With $d$ types this takes
+$F(k)(k+1)^d$ times polynomial work. Plain adjacency does not suffice.
+Give three deletable and two other vertices singleton prices 20 and
+pair savings $(9,1),(8,1),(1,7)$ across the sides. Keeping only
+one of the first three costs $51,52,53$ respectively, while keeping
+pairs $12,13,23$ costs $70,64,65$. Subtracting the two corresponding
+single-retention costs gives $-33,-40,-40$, incompatible with a
+single type and additive offsets.
+\sources{The \frontierdir{a2-collision-factor-tree}{component calculation}
+and \frontierdir{a2-weighted-twin-ports}{cost symmetry test}.}
+
+\ifdefined\DetailedProofs
+\paragraph{Which interactions occur?}
+Four boundary choices need not form the deletion states of a local
+matching gadget. Use rows $-1,0,1$ and columns
+$-.23,-.22,0,2,2.05,2.10,2.20,3.13,3.40$. From zero take the
+first two columns on top and last two below as candidates
+$p_1,p_2,q_1,q_2$. On the first four positive upper targets their
+masks are $1100,1110,0111,0001$. The covering pairs are
+$p_1q_1,p_2q_1,p_2q_2$. If precisely these three deletions of four
+designated vertices allowed a perfect matching, compare the
+matchings for the first and last. Flipping the alternating path
+from $q_1$ gives an empty deletion, a same-side pair or the missing
+mixed pair, all forbidden. This excludes that exact local signature.
+
+A fixed price vector can also require arbitrarily many conditional
+suffixes. Take $c=1$, $b=4^{4m}$, $m\ge2$,
+$d_j=4^{3m+j-1}$ for $1\le j\le m$. Place columns at
+$-b+3$, $-b+5d_j/4$ for $j<m$, then $-1/2,0,2$ and the $d_j$.
+Only zero and two are exceptional. All gaps are below $b$, and
+apart from the small gaps of size at most one and the gap two,
+each gap $a$ has $a^2\gg b$ and possible forward displacements
+in $[a,1.4a]$ or $[2a,\infty)$. This follows by summing the
+geometric progression on the same side and using that the
+gap between the runs exceeds $.9b$. The first window gives
+slack at least $.84a^2-1>2b$, the second gives negative slack.
+From zero the lower endpoint at $d_i$ pays just the suffix
+starting at $d_i$ and its own nearest left demand, since its
+predecessor is at most $d_i/4$. The upper endpoint in the
+$j$th far negative column $-b+\gamma$ pays up to but excluding
+$d_j$, by its cutoff $\gamma+\gamma^2/(2(b-\gamma))$.
+Hence $i\le j$ is required and prices $m-i$ force a different
+cheapest suffix for every prefix in this menu.
+
+The bounds on the number of sharing sources are attained even
+with zero-one prices. Use rows $-1,0,500$ and start with columns
+$-400,-399.5,0,2,4,40,140,180$. The first two lines below
+specify the two participating sources. For the third line add
+$178,580$ and for the fourth add $176,579.5$. The headings give
+the source abscissa, the prefix endpoint on top, the suffix endpoint
+and the abscissa of the first target on top.
+\[
+\begin{array}{c|r|c|r}
+ x & P_x & S & X_1\\\hline
+ 0&-400&(140,0)&2\\
+ 2&-399.5&(140,-1)&4\\
+ 180&580&(40,0)&178\\
+ 178&579.5&(40,-1)&176
+\end{array}
+\]
+For each line require the prefix for $(X_1,500)$ and the suffix
+for $(S_x,500)$, at the source. At the far endpoints require
+the prefix for the downward axial step and the suffix for the
+step back across $(40,140)$. Price every alternative payer of each
+of these demands at one, all other edges at zero. The linked
+certificates check that the designated edges remain free, that
+the free union pays every ordered pair, and that $k=3,5,6$ in
+the three cases. All indicated ownerships are forced. Copies
+of the first instance translated in steps of $10\,000$ with free
+cross-copy edges give arbitrarily many blocks of width zero.
+Indeed the separator gap $9420$ has displacements at most $10\,000$
+or at least twice that gap, so creates no new exception.
+Vertical pairing spans less than 500, and no foreign edge pays
+one of the protected local demands.
+\sources{The \frontierdir{a2-ferrers-port-obstruction}{four-port masks},
+\frontierdir{a2-fixed-price-unbounded-suffix-frontier}{conditional prices},
+\frontierdir{a2-forced-k3-shared-cut}{two live prefixes} and
+\frontierdir{a2-forced-three-four-port}{three and four live prefixes}.}
+\fi

@@ -1,0 +1,46 @@
+\subsection{A check on thin layers}\label{sec:thin-filters}
+
+We now give a geometric way to verify the two hypotheses in Theorem~\ref{thm:affine-words}. The first check concerns pairs of sites. The second concerns pairs of queries. This distinction will also account for the change from one navigation source to many.
+
+Take $n$ sites at mutual distance at least $\Delta\asymp n^{-1/d}$ in a bounded patch of $\R^d$. A regular grid with $m$ sites per axis has $n=m^d$. Suppose the admissible tests include $D_x(a)<t$, where $a$ has a fixed distribution and $t$ is independently uniform in an interval $I$. Assume all $D_x(a)$ stay a fixed positive distance inside $I$, and the tests are also available for small downward shifts of $t$. Fix $J$ with $2J+1>d$. Define
+\[
+ \psi(z)=\sum_{j=0}^{J+1}(-1)^j\binom{J+1}{j}\mathbf1_{\{z>j\}},
+ \qquad h=\theta\Delta,\qquad
+ v_x=\frac{\psi((t-D_x(a))/h)}{\sqrt{nh}} .
+\]
+The row $v$ is a linear combination of $J+2$ test rows with sum of absolute coefficients $2^{J+1}/\sqrt{nh}$. Endpoints have probability zero. The law of $v$ has finite support even for continuous parameters.
+
+\lead{Energy from separation}
+On $(j,j+1]$, $0\le j\le J$, the value of $\psi$ is $(-1)^j\binom Jj$, and it is zero elsewhere. Its first $J$ moments starting at degree zero vanish by differencing polynomials. Thus $K(z)=\int\psi(u)\psi(u+z)\,du$ has vanishing moments up to degree $2J-1$ by expanding $(w-u)^l$. Integrating first in $t$ gives
+\[
+   n|I|\mathbb E v_x v_y=\mathbb E_a K((D_x(a)-D_y(a))/h).
+\]
+For $x\ne y$, $r=\|x-y\|$, suppose the difference either has magnitude at least $c r$ or has density with derivatives of orders $j\le2J$ bounded by $C_j r^{-1-j}$. This test can be applied conditionally with uniform constants. In the first case the kernel vanishes for small $\theta$. In the second Taylor expansion of the density at zero bounds the entry on the right by $O((h/r)^{2J+1})$. There are $O(2^{di})$ sites at distances $[2^i\Delta,2^{i+1}\Delta)$. Hence for a fixed sufficiently small $\theta$, the off-diagonal absolute sum in each row is below $K(0)/2$, and
+\begin{equation}\label{eq:thin-energy}
+                   (c_0/n)I_n\preceq\mathbb E vv^\top\preceq(C_0/n)I_n .
+\end{equation}
+For the density check it suffices that, after division by $r$, a derivative in one parameter direction is bounded away from zero on a convex patch with a smooth interior density, and derivatives up to $2J+1$ in that direction are bounded. A one-dimensional change of variables followed by integration in the other directions proves the assertion. The direction may depend on the pair.
+
+\lead{Correlation from overlap}
+Enlarge the bands to contain disjoint small balls of radius $\Delta/3$ around their sites. Suppose the enlarged bands have volume $O(h)$, so $\|v\|=O(1)$. Suppose also that two such bands have intersection volume at most
+\[
+ Ch\min(1,\sqrt{h/\rho})\,\mathbf1_{\{|t-t'|\le C(\rho+h)\}},
+\]
+where $\rho$ is the distance between their shape parameters $a,a'$ and the minimum is one at zero. The bound divided by $h$ controls $|\langle v,v'\rangle|$ up to constants, since each small ball has volume comparable with $1/n$. If for all $l\ge h$ the second parameter falls within distance $l$ with probability at most
+\[
+                   C l^{d-1}(1+l/h)/Q ,
+\]
+then for any fixed integer $p>2(d+1)$,
+\begin{equation}\label{eq:thin-cost}
+ \sup_v\mathbb E_{v'}|\langle v,v'\rangle|^p
+ \lesssim \frac{h^d}{Q}\sum_{i\ge0}2^{i(d+1-p/2)}
+ \lesssim\frac1{nQ}.
+\end{equation}
+The extra factor $2^ih$ in this calculation comes from the independent $t'$ interval. In particular, $d$ continuous shape coordinates of bounded joint density give $Q=1/h$. When the bound is proved for each generating parameter, taking conditional averages gives the same bound for each positive-mass row.
+
+\lead{Returning to actual frequencies}
+For the fair retained subset $Y$ we may assume $n/3\le|Y|\le2n/3$. A weighted estimate on $Y$ with uniform error $\eta$ gives an estimate of each filtered count to $2^{J+1}|Y|\eta/\sqrt{nh}$ by multiplying its weights by $|Y|$. Corollary~\ref{cor:affine-deletion} therefore forces, with exponentially high probability, error at least
+\begin{equation}\label{eq:thin-lower}
+              c_\delta n^{-\lambda}\sqrt{\ln(2+Q)}
+\end{equation}
+whenever at least a fixed fraction $\delta$ of $Y$ is deleted. Extra fixed columns with arbitrary coefficients are allowed up to the dimension in that corollary. In particular constant offsets are harmless. This is a lower bound for every admissible sample size at once.

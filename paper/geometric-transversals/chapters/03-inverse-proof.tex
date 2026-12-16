@@ -1,0 +1,45 @@
+\begin{proof}[From hard sampling to the spectrum]
+Decrease $\lambda$ to at most one and use the first assertion on $U$. The upper bound gives $Y\subseteq U$ of size $cT\le n\le C_0T$ at tolerance $\lambda g/4$. Indeed multiplying all tolerances by a fixed positive constant at most one increases $T$ by at most a constant factor. Newly fine entries have bounded original $L_i$ and $\sum p_i^{-a(D+1)}=O(T^{D+1})$ over them by dyadic spacing and $p_i^{-a}=O(T)$ there. The same argument works with a maximum. Choose ties in the bin reduction consistently.
+
+Starting from $Y$, at most $1+\ceil{\lgTwo(C_0/c)}$ halvings are needed to go strictly below $cT$. Each output until then has size at least $cT/3$ for large $T$. We will force discrepancies on each halving at most $\epsilon n g(\mu_Y(F))$, with $\epsilon$ chosen sufficiently small in terms of $c,C_0,\lambda$. All counts and tolerances in this argument refer to the \emph{original} $Y$. The odd-label cost is negligible since $T\min_i p_i\delta_i\to\infty$. Indeed $B_i p_i\delta_i$ is $\ln(2+L_i)/\delta_i$ on the coarse side and $p_i^{-(a-1)/(D+1)}\delta_i^{-(D-1)/(D+1)}$ on the fine side. Both diverge if $p_i\delta_i\to0$, and $g(0)$ uses a retained entry up to a factor two. Such discrepancies would keep total additional frequency error below $\lambda g(\mu_Y(F))/4$, contradicting the choice of $U$ since $g$ is 1-Lipschitz.
+
+\lead{Coarse requirements}
+Fix a large $R$. For retained $L_i>R$ put $k_i=np_i,\ z_i=p_i^{-a}/n$ as before. We have $k_i\to\infty$ uniformly and $z_i\le L_i/(c\ln(2+L_i))$. Use Lemma~\ref{lem:common-color} for these indices alone, with $w_i$ proportional to $\sqrt{z_i}$ when $z_i\le1$. At any halving restrict initially to the surviving pairs but use $m_h=n2^{-h}$ throughout, skipping empty stages. The global chains can still be chosen on $Y$, then restricted to the pairs. Their initial counts are bounded using $n$, as in the lemma. The local counts only use the current number of live variables. Rows in the first covering group $|F\cap Y|\le2^lk_i$ therefore cost at most
+\[
+              C_2\sqrt{B_i/n}\, n\,\delta_i\max(p_i,\mu_Y(F)).
+\]
+The constant is independent of $R$. These constraints can share the walk with the additional local constraints below. By increasing the barrier constants one can give each of the two local lists at most $m_h/128$ initial exact constraints and expected additional hits at most $m_h/128$. Restart both lists at a combined overload above $m_h/16$. With global guards at most $m_h/32$ this still uses less than $r/4$ before each update. The same retry and stopping bounds apply. By \eqref{eq:no-tail} choose $R$ so the discrepancy above costs less than $\epsilon/2$ in the corresponding tolerance units, even accounting for the bin reduction.
+
+\lead{The remaining envelope}
+Let $\bar g$ be the lower envelope of the other retained entries. If none remain, the preceding argument alone gives the contradiction. Its power charge $\bar P$ in \eqref{eq:profile-cost} is $O_R(T)$ by the fine bound and the same geometric sum for $1\le L_i\le R$. Use $t_j,\bar g_j,\omega_j$ for this envelope. Empty traces impose no constraint. In band $j$ take maximal separated representatives on $Y$ at Hamming radius $s_j=\xi^2 T^2\bar g_j^2$, or use zero alone if $s_j\ge nt_j$. The total for that band is at most
+\[
+        C_3 n^a(nt_j)^b/s_j^D\le C_4 \xi^{-2D}T\omega_j .
+\]
+Each nonzero representative is an actual trace. Use the smaller full $g$ in \eqref{eq:relative-matrix}. Suppose fewer than $\kappa T$ singular values reach $\kappa$. Take their right singular span and add the representatives whose normalized row residual exceeds $\xi$. The squared Frobenius norm of the tail is at most $n\kappa^2$, so the resulting space $V$ satisfies
+\[
+ \dim V\le (\kappa+C_0\kappa^2/\xi^2)T,\qquad
+ \operatorname{dist}(\mathbf1_{F\cap Y},V)\le\xi T\bar g_j
+                  \quad\text{for each representative}.
+\]
+
+\lead{Late attempts}
+For $h\ge h_0$ use the ordinary local chains on the live pairs for each band, with initial radius
+$B(m_h^{a-1}(nt_j)^b/\omega_j)^{1/D}$ and successive factors $1/2$. The level counts are at most $C_5 B^{-D}m_h\omega_j 2^{Dl}$ at level $l$. As in the coloring lemma, the first level is exact. The cost in one attempt is
+\[
+ O\big((m_h^{a-1}n^b\bar P^{D+1})^{1/(2D)}\bar g_j\big)
+             =O_R(2^{-h(a-1)/(2D)}T\bar g_j).
+\]
+Choose $h_0$ large to make the sum including $h+5$ retries smaller than any prescribed fraction of $T\bar g_j$.
+
+\lead{Early attempts}
+For $h<h_0$ impose the paired image of $V$ exactly at every attempt. Choose $\kappa$ last so this costs at most $m_h/128$. On all of $Y$ build finer chains from $s_j$ at radii $s_j2^{-l}$, then restrict to the live pairs. Keep only the residuals modulo $V$ at level zero and the ordinary parent differences at $l\ge1$. Their paired norms are $O(\xi T\bar g_j 2^{-l/2})$, including at level zero.
+
+For real residuals the maximal inequality used in the coloring lemma holds with adjusted constants for every threshold $u>0$. To see this, discard coordinates with $|c_i|>4s/u$, where $s=\|c\|_2^2$. Their total change is at most $2s/(4s/u)=u/2$. Apply the same exponential calculation to the rest at threshold $u/2$ with $\lambda=u/(2048s)$. Now $\lambda\max |c_i|\le1/512$, which bounds the linear variance and the quadratic term as before, and $\lambda u/2-32\lambda^2 s\gtrsim u^2/s$. The calculation also applies to a vector chosen at the start of an attempt.
+
+Set barriers at $B'\sqrt{1+l}$ times the norm. The expected hit count is at most
+\[
+       C_4 \xi^{-2D} T\sum_{l\ge0}2^{Dl} e^{-c_3(B')^2(1+l)}
+                        \le m_h/128
+\]
+with $B'=O_R(\sqrt{1+h_0+\ln(1/\xi)})$. A barrier overshoot is at most $n^{-11/2}$ times the vector norm. The total error per early attempt is $O(B'\xi T\bar g_j)$. Choose $\xi$ small after $h_0$ to handle all the early attempts, then $\kappa$ as specified. Since $\bar g_j\le2\bar g(\mu_Y(F))$, the remaining envelope also has discrepancy less than $\epsilon/2$ in its own units. The minimum of the two retained tolerances is at most twice the original one. This proves the required contradiction and completes the equivalence.
+\end{proof}

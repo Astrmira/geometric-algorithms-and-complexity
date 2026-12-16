@@ -1,0 +1,66 @@
+\section{A geometric realization at arbitrarily high precision}\label{sec:price-slabs}
+
+Take an integer $a\ge2$ and $D=a+1$. It is useful to have one family for every width. The extra coordinate below makes the width visible to the spectrum.
+
+\begin{theorem}[Central slabs]\label{thm:price-slabs}
+All central slabs $F_r=\{x\in\R^D:|r\cdot x|\le1\}$ have $\Pi(m,k)=O_D(m^ak)$. For every table with sufficiently large fine charge $M$ in \eqref{eq:table-price}, there are $\Theta_D(M)$ points and $\Theta_D(M)$ slabs with distinct traces such that every real weighting supported on at most $c_D M$ points fails the table on at least $c_D M$ of these slabs. All coordinates and coefficients may be rational with $O_D(\log M)$ bits.
+\end{theorem}
+
+\begin{proof}
+Shrink each of finitely many witness normals slightly to make all tests strict. Perturb the points preserving these witnesses so any $D$ are independent and no $D+1$ of the signed hyperplanes $r\cdot x_j=\pm1$ meet in parameter space. For $m<D$ the bound is immediate. Otherwise every chamber has a vertex in its closure since the normals span, and at most $2^D$ chambers meet each vertex. Count depth at a vertex by \emph{strict} strip membership.
+
+A vertex $v$ of depth zero is incident to an unbounded chamber, since $(1+t)v$ lies outside every strip for $t>0$. On $s$ labels each such chamber meets a hyperplane of the form $r_i=\pm R$ for a sufficiently large common $R$. The zone theorem \cite{ESS93} counts $O_D(s^{D-1})$ incident vertices in all. The parallel pairs cause no difficulty. Fix strict interior witnesses on the far hyperplanes and perturb the arrangement generically while preserving them and the simple vertices with their incidence signs. Now sample each label with both boundaries at rate $\rho=1/(k+1)$. Each original vertex of depth at most $k$ appears at depth zero with probability at least $\rho^D(1-\rho)^k\gtrsim k^{-D}$. The expected zero-depth count is $O_D((m/k)^{D-1})$ by binomial moments. This proves the trace estimate.
+
+Use \eqref{eq:price-norm} and the same deletion of $v_i<\tau$. Keep the heavier parity of bin indices. With $P_i$ the upper dyadic endpoints, the retained $P_i$ differ by factors at least four and carry at least $M/4$ of the sum. Put $\ell=D+2$, choose an integer $H_0>8\ell$, and use spacings $h_i=P_i/(H_0u_i)$ with $u_i=\max(2,\ceil{v_i})$. Fix a small $\epsilon\in(0,1/4)$. Drop $h_i>\epsilon/4$, whose total contribution is bounded for fixed $\epsilon$. Take the grid of positive multiples of $h_i$ in the box
+\[
+ 0<t<1/2,\qquad 0<s_1<\epsilon,\qquad
+ 0<s_j<1/2\ (2\le j\le a-1),\qquad P_i/2<z<P_i.
+\]
+The count $N_i$ at this scale and the total $N$ satisfy
+\begin{equation}\label{eq:price-grid}
+ N_i\asymp\epsilon P_i h_i^{-D}\asymp\epsilon p_i^{-a}u_i^D,
+ \quad N\asymp\epsilon M,\quad
+ h_i^{-1}=O((N/\epsilon)^{1/(D-1)}).
+\end{equation}
+All comparison constants here and in the spectral estimates are independent of $\epsilon$.
+
+Sample $N$ independent points $x=(1,w,y)/\eta$. Use independent smooth compactly supported densities within $(0,1)$ for the $a-1$ coordinates of $w$ and within $(1,2)$ for $\eta$. The independent $y$ is uniform on $[-5,a+7]$ of length $T_0$. For each tuple take the $\ell+1$ tests
+\begin{equation}\label{eq:price-slab-tests}
+       |y-t-jh_i-s\cdot w|\le z\eta,\qquad j=0,\ldots,\ell.
+\end{equation}
+These are central slabs with normal $(-t-jh_i,-s,1)/z$. The tested intervals stay inside the sampling interval. Combine the indicators with coefficients $h_i^{-1/2}(-1)^j\binom\ell j$ to obtain the row of a square matrix $A$.
+
+\ifproofdetails
+\input{chapters/03-slab-spectrum}
+\else
+For a random column $V$ the two boundaries contribute disjoint translates of a finite difference of a step function. Vanishing moments through order $\ell-2$ give $\|\mathbb E VV^\top\|_{\rm op}=O_D(1)$, including interactions between widths, because $\eta$ varies independently. The diagonal is constant and positive. At most $O_D(1)$ intercepts per slope and width contribute at a point, so $\|V\|^2=O_D(N)$. By \eqref{eq:column-fourth}, with positive probability the matrix has $\Omega(N)$ singular values of order at least $\sqrt N$. The \derivation{03-slab-spectrum}{off-scale estimate} gives the summable bounds.
+\fi
+
+Each slab has probability $O(p_i)$ and hence sampled count $O(Np_i)$ simultaneously with high probability, since $p_i\ge M^{-1/a}$. Identify equal normals. Two different tests have symmetric difference probability $\gtrsim\min_i h_i$. For unequal widths compare conditional lengths. At equal width the centres differ by $\Delta t+\Delta s\cdot w$. Either the displacement is constant of magnitude at least $h_i$, or a coefficient has magnitude at least $h_i$, and bounded density gives displacement at least $c h_i$ with constant probability. By \eqref{eq:price-grid} we have $N\min h_i\gg\ln N$. Thus all pairs differ on $\Omega(N\min h_i)$ labels with high probability, and still differ after a uniformly random half restriction $Z$ with high probability.
+
+Choose this restriction to satisfy Lemma~\ref{lem:random-restriction} simultaneously against the spans of any $\gamma N$ columns and any $\gamma N$ coordinate axes. The guaranteed distance is $\Omega(N)$ for small $\gamma$, independently of $\epsilon$. Each failed raw test affects at most $\ell+1$ combined rows. On the others successful weights rescaled by $|Z|$ give coordinate errors bounded by
+\[
+       C N f_i/\sqrt{h_i}
+          \lesssim N\sqrt{u_i/(Mv_i)}\lesssim \sqrt\epsilon\sqrt N .
+\]
+Choosing $\epsilon$ small yields a contradiction if at most $\gamma N/(\ell+1)$ distinct tests fail and the support has size at most $\gamma N$. Finally, before taking $Z$, round $w,\eta,y$ to a mesh of $N^{-4}$. With high probability all $O_D(N^2)$ boundary tests and all pairwise $y$ differences have margins above $10D N^{-4}$ by bounded density. Impose these events before fixing the sample. The grid denominators are polynomially bounded by \eqref{eq:price-grid}, proving the bit assertion.
+\end{proof}
+
+\begin{corollary}[A fixed vertical width]\label{cor:tilted-price}
+For one entry with $p$ sufficiently small and $L\le1$, the support lower bound $\Omega(p^{-a}L^{-D/(D+1)})$ also holds for a finite family of affine slabs
+\[
+ |y-t-s\cdot w-z\eta|\le P,\qquad
+ (t,s)\in(0,1)^a,\quad 0<z<2^{-a-2}P
+\]
+on points $(w,\eta,y)$ with $w,\eta$ in the unit cube. Here $P\in(p/2,p]$ is common to the entire family. The example satisfies $\Pi(m,k)=O_a(m^ak)$ and has logarithmic bit length in the support lower bound.
+\end{corollary}
+
+\ifproofdetails
+\input{chapters/03-tilted}
+\else
+The \derivation{03-tilted}{proof} eliminates the $a$ free coordinates by largest pivots among the defining equations. On the remaining line a slab has at most one endpoint in the allowed $z$ interval. The same finite differences work, with the two boundary contributions now displaced by a constant width.
+\fi
+
+Together with the mask construction for the coarse term this finishes Theorem~\ref{thm:common-price}. For central slabs themselves the result is sharp when $H=O(M)$ and $M$ grows. A coarse logarithmic lower bound for these slabs does not follow. For instance, take $p_i=2^{-i}$ for $1\le i\le J$ and set all single fine charges equal to $B=2^{J^2}$. Each $\delta_i$ is then smaller than $p_i^K$ for every fixed $K$ once $J$ is large, yet the joint cost for central slabs is $\Theta(BJ^{1/(D+1)})$. For general real $a,b$ with $b>0$, the argument with abstract masks still needs its mass cutoff unless another realization is available.
+
+\sources{The \frontierdir{relative-tilted-slabs}{fixed-width construction} and the \frontierdir{relative-central-slabs}{central slab construction} use different counts. In both proofs the hard distribution is chosen after finding the spectral block.}

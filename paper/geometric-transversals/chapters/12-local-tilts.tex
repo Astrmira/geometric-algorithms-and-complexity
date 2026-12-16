@@ -1,0 +1,17 @@
+\lead{Sampling an entire group}
+Pad the group by a symbol used by no test with independent Poisson count of mean $a(R-x(U_g))$. The total $m$ has mean $aR$ and is within any fixed small relative error of this mean except with probability $e^{-\Omega(aR)}$. Conditional on $m$, the labels are independent with the padded distribution $\nu=x/R$.
+
+For fixed $0<\eta<1/4$, outside probability $e^{-\Omega_\eta(a)}$ we have
+\begin{equation}\label{eq:poisson-local}
+ |x'(A)-x(A)|\le\eta\max(1,x(A))
+\end{equation}
+for all rows and symmetric differences of two rows. Here are details allowing $D$ to grow. Put $u=1/R$ and $b=\eta/4$. If an empirical frequency differs from $v=\nu(A)$ by more than $b\max(u,v)$, then on another independent batch its frequency differs from $v$ by at most $(b/2)\max(u,v)$ with conditional probability at least $1/2$, by Chebyshev applied to the selected bad set. Pair the two batches and exchange members of each pair by independent fair coins. For a fixed trace on the combined positions, let $l$ be its total count. The difference of the two counts on the indicated event is at least $(b/2)m\max(u,v)$ and at least $(b/8)l$, since the accurate count is at most $(1+b/2)m\max(u,v)$. The sign tail is therefore $2e^{-\Omega(b^2 m/R)}$. There are at most $2(2em/(D+1))^{2(D+1)}$ traces by the halfspace bound, including differences. Their log count is $O(D\ln R)=o(a)$. Rescale by $m/a$ to get \eqref{eq:poisson-local}, having taken the relative error in $m$ at most $\eta/4$.
+
+\lead{Choosing the statistics before sampling}
+Use a fixed realization of this estimate with parameter $\eta$ as an auxiliary sample. Among rows with $L_g(S)\ge\lambda$ and $x(S)\le2\lambda$, keep one representative per trace on the auxiliary sample. Equal traces have symmetric difference of weight at most $\eta$ by~\eqref{eq:poisson-local}. There are $\exp(O(D\ln R))$ representatives. Fix a maximizing $z$ for each representative $T$, independently of the actual Poisson draw. For fixed $z$ the expression including the mass is
+\[
+              \sum_{e\in T} x_e e^{z_e}-\sum_{e\in U_g}x_e\psi(z_e).
+\]
+Both nonnegative sums are at most $2\lambda e^B$ since the first has this bound and the difference is positive. Each changes by at most $\eta$ for $x'$ except with probability $e^{-\Omega_{\eta,B,\lambda}(a)}$. Indeed for coefficients $0\le c_e\le C$ with $\sum x_e c_e\le C'$ the centered log moment generating function of $a\sum c_e(x'_e-x_e)$ at $v$ equals $a\sum x_e\psi(vc_e)=O_{C,C'}(a v^2)$ for $|v|\le1$.
+
+The actual sample satisfies~\eqref{eq:poisson-local} and all these tests simultaneously with the required probability. The expression for the representative differs from the one for a covered row $S$ by at most $2\eta e^B$ under $x'$. Choose $\eta$ sufficiently small. If $x(S)>2\lambda$ the zero statistic suffices by~\eqref{eq:poisson-local}. This proves~\eqref{eq:local-tilt}.

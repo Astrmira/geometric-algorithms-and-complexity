@@ -1,0 +1,40 @@
+\lead{One net on an entire lens}
+Extend $L,R$ to forms on $V(x,y,z)$, where the squared term multiplies $x^2+y^2+z^2$. Their additional coefficients of $x,y$ are
+\[
+\begin{array}{c|rr}
+L&686518130303847571&3890137096580740495\\
+R&694297628939732659068211&795485144953495478838611 .
+\end{array}
+\]
+For $|x|,|y|\le2\,000\,000$, the fixed \frontierdir{c7-vertical-window-77}{77-label selection} works exactly when $L(V(p)),R(V(p))\ge0$. If either fails, the row weakly separates $(59,84,85)$ or $(66,70,122)$ from the selection and is negative at the pole. Interpolate strict signs on the four independent zero contacts by a small perturbation. For sufficiency allow the squared coordinate $u$ to vary freely and impose the two inequalities, the four prism inequalities and $u\ge2tz-t^2$ for $t=-7450000,-3586000$. This bounded polytope has twelve vertices by intersecting four independent planes at a time. For each omitted triple check signed cone membership at all vertices by five-row bases. The proof uses $1\,894+458$ candidate bases. The pole lifts satisfy both tangent inequalities. On the axis the lens gives precisely $[A,B]$.
+
+For the 76-label selection check all $\binom{59}{3}=32\,509$ triples using $1\,653$ bases at each of the three corners
+\[
+ (A,A^2),\quad (C,C^2),\quad ((a+b)/2,ab),\qquad
+                    a=-7450000,\quad b=-6815000,
+\]
+in the $(z,u)$ plane. The third point lies below both endpoint tangents since $(a-t)(b-t)\le0$ at $t=A,C$. The triangle contains the lifted arc. Signs at roots are resolved by integer squaring after fixing the signs of both sides. To the right of $C$ in the window, the third row extended by coefficients
+$4977489342332262487138120,5253389474093863687915876$
+is negative at the pole, positive at label $78$ and zero at $80,107,53,133$. All other labels are negative. Interpolation on those four independent contacts gives the switching trace.
+
+\lead{Whole boxes of poles}
+The same grid has the following exact minima on closed cubes of coordinate radius $w$ centered at $(0,0,z_0)$,
+\[
+\begin{array}{r|rrrrrr}
+ z_0&-3000000&-1850000&-1050000&-700000&-300000&0\\
+ w&10000&50000&10000&10000&5000&5000\\ \hline
+ \text{minimum}&78&79&80&81&82&86 .
+\end{array}
+\]
+The last value holds throughout $[-10000,10000]^2\times[-7000,10000]$. The checks use the \frontierdir{c7-pole-cubes-78-79}{first two cubes}, \frontierdir{c7-pole-cubes-80-82}{next three}, \frontierdir{c7-inversion-origin-cube-86}{centered box} and \frontierdir{c7-inversion-asymmetric-86}{asymmetric extension}. For upper certificates check the sixteen lifted box corners
+$(\pm w,\pm w,z_0+h,z_0^2+2z_0h+k,1)$, with $h=\pm w$ and $k=0,3w^2$, by the same signed bases. They enclose all lifts by independent variation of the remainder between zero and $3w^2$. The upper certificate at the origin uses $w=10000$.
+
+For lower bounds compare the maximum of a signed squared-distance score $s\|mX-c\|^2$ on a proposed triple with its minimum on all other labels and on the pole box. The box minimum uses the closest or farthest coordinate depending on $s=\pm1$. A strict gap produces a separating form. In the first five boxes the corresponding lists contain $3602,3763,4100,4407,4913$ common triples. The \frontierdir{c7-pole-prisms-lower-80-82}{larger prisms} give lower bounds $80$ on $[-10000,10000]^2\times[-810000,-490000]$ and $81$ on its part with $z\ge-710000$. For the asymmetric extension use four overlapping closed slabs in $z$.
+
+\lead{Counting candidates}
+In each finite list group the labels into the five recorded groups of 27. Enumerate independent sets in each group in increasing index order, banning all third sites completing a chosen pair. To exclude a free set of size $h$ it suffices to test exactly $h$ by heredity. In each group keep all choices down to the largest local deficit compatible with the required total. For each pair of groups compute the smallest possible combined deficit by the same compatibility test. Enumerate the deficit profiles satisfying these lower bounds. Assign the smallest remaining domain first, discarding in every unassigned domain choices completing a forbidden triple with the groups already assigned. The test includes triples meeting three groups. Thus any violation is caught by the last group involved. Listing all leaves instead of stopping at the first success gives the common-optimum census.
+
+For the vertical interval the $3487$ common triples and the same list augmented by the switching trace both give within-group caps $(13,12,12,13,13)$. To rule out $60$ and $59$ omissions respectively one tests total deficits $3,4$. There are $5,16$ profiles and $207,1353$ search nodes respectively, with no completions in either search. In the five noncentral boxes the profile counts are $40,69,110,145,185$, again with no completions at one more than the certified number of omissions.
+
+\lead{Stability of the distant value}
+Under coordinate change $\epsilon\le1$ the squared distance in a lower witness changes by at most $(6M+3)\epsilon$ when $M$ bounds the absolute coordinate differences from its center. For each upper witness write the four columns as $(X_j-X_i,1)$ of a matrix $D$, put $b_{ij}=\|X_j\|^2-\|X_i\|^2$, and solve $Dw=e_4$. All systems have $w>0$ and $b^\top w<0$. Put $K=\|D^{-1}\|_\infty$ in induced norm and $z=D^{-\top}b$. If $\epsilon\le1/(16K)$, the perturbation of $D$ has norm at most $8\epsilon$ and the new weights change by at most $16K\epsilon$ by the inverse series. At $\epsilon\le\min_i w_i/(32K)$ they stay positive and sum to one. The change of $b^\top w$ is at most $\epsilon(12R+6+2\sum_{j\le3}|z_j|)$ by subtracting $z^\top(D'-D)w'$ from $(b'-b)^\top w'$, where $R$ bounds all original coordinates in absolute value. Checking the strict inequalities at $2^{-48}$ protects all $6\,793$ lower witnesses and $1\,006$ upper supports without imposing a bound on a new center.

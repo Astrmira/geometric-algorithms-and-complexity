@@ -1,0 +1,23 @@
+\lead{A diameter replaced by a moment}
+When selecting points replace their diameter bound by $V_q\le D$. The criterion for a uniform $O(R)$ bound in Theorem~\ref{thm:radius-palette} is unchanged. Indeed on shells at radii $2^jD$ around a minimizing center the fraction is $O_q(2^{-qj})$, the squared product term grows at most by $4^{j+1}$ and the local packing by $O(4^{j+1})$, using the cover by $K$ intervals of length $2h$ in each window. Give threshold shares proportional to $2^{-qj/2}$. Only reachable points matter and their diameter is at most five. The result is $O_q(R\ln(2+J+K))$. The pointwise lower examples have $V_q$ at most the point diameter. No constant-cost conclusion follows from this argument.
+
+For a common unit radius put $T=A/\eta$. For $V_q\le D$ the free-site worst cost lies between
+\[
+ c_q(1+\min(R,T,U))\quad\text{and}\quad C_q(1+\min(T,U)),\qquad
+                     U=(R(TD)^q)^{1/(1+q)}.
+\]
+For the upper use~\eqref{eq:mark-repair} with $G(a)=Ta$ on a patch of radius $a\le1$. Rescale $w$ by $A$ in the height comparison and divide by $aA$ to bound the first two derivatives. Use the shells of~\eqref{eq:dilute} with $a_*=(RD^q/T)^{1/(1+q)}$, or pay $O(1+T)$ for the whole reachable region. For the lower take the singleton construction at site diameter $\min(1,a_*)/16$ and center diameter $A/16$. Translate the pole site to zero and orient its center along a unit vector $e$. Padding at $-\min(1,a_*)e/2$ misses all queries with clearance when $T\min(1,a_*)$ exceeds a large constant. Indeed each center has norm at least $1-\eta$ and projection onto $e$ at least $1/2$. With $\floor R$ labels only a sufficiently small constant times $\min(R,T,U)$ need be nonpadding. Their moment about the padding site is within budget.
+
+Consequently for $A=\eta^s$, $D=K_0\eta^p$ as a moment budget, $s\ge0$, $p,K_0>0$, the orders over clearance for a common unit radius are
+\[
+ \begin{array}{c|c}
+ s\ge1&1\\
+ s<1,\ p+s\ge1&R^{(1-s)/(1-s+pq)}\\
+ 1/2\le p+s<1&R\\
+ p+s<1/2&R\ln R .
+ \end{array}
+\]
+Split the second row at $\eta=R^{-1/(1-s+pq)}$. The other rows use the preceding shell estimate and the pointwise lower witnesses. These orders hold even for bounded sites.
+
+For selecting balls with a moment bound $b\le1$ on the centers, the displayed two-sided estimate holds for every palette with $T=D/\eta$ and $U=(R(Tb)^q)^{1/(1+q)}$. The same proof uses the dual subset means on each shell, transferring mass to maximal labels only after splitting. Pad by balls of a fixed allowed radius $r_0$ centered at $-\min(1,a_*)e/2$ with the pole center at zero, using $b$ in $a_*$. The paired queries have norm at least $r_0-\eta$ and projection at least $1/2$, giving the same slack. For $q>1$ the linear criterion with $A=b$ still applies. The shell packing grows by at most $O(2^j)$ by subdivision into shorter windows, now outside the logarithm. Shares proportional to $2^{-j(q-1)/2}$ give a summable series. This proof imposes $q>1$ for that last assertion only.
+\sources{The \aperturesrc{diameter-product}{mixed expansion}, \aperturesrc{mean-aperture}{moment and aperture estimate}, \aperturesrc{radius-window}{local interval calculation} and \aperturesrc{dual-palette}{maximal-label reduction}.}

@@ -1,0 +1,188 @@
+\section{When is sharing exactly a matching problem?}\label{sec:edge-menus}
+Return to actual undirected edges, now with arbitrary nonnegative
+rational prices. A demand at $s$ is a nonempty row $C$ of incident
+edges that would pay for it. Fix singleton rows by buying their edges
+and remove every row they hit. Infeasible empty rows are detected
+before this step.
+
+\begin{proposition}\label{prop:faithful-rows}
+Retaining some rows gives the same optimum at every price vector
+exactly when every original row contains a retained row. A selection
+of residual rows giving this equivalence and letting each edge pay
+at most one retained row at either endpoint exists exactly when the
+distinct inclusion-minimal residual rows at each source are pairwise
+disjoint.
+\end{proposition}
+\begin{proof}
+If a row $C$ contains no retained row, the complement of $C$ hits all
+retained rows. Price it at zero and $C$ at one. Even for positive
+prices the ratio can be arbitrarily large. Conversely containment
+directly preserves feasibility. Distinct source stars share at most
+one edge, so residual rows of size at least two at different sources
+cannot contain one another. Every distinct minimal row must survive
+and these rows suffice.
+\end{proof}
+
+When each edge pays at most two demands, let $c_i$ be the cheapest
+price paying demand $i$. An edge of price $w$ paying $i,j$ saves
+$c_i+c_j-w$. Subtract a maximum-weight matching in these savings
+from $\sum c_i$. Indeed buying matched edges and completing missed
+demands singly costs at most this much. Conversely assign each
+demand to one purchased edge. Double assignments form a matching,
+giving the reverse inequality. Clear rational denominators before
+weighted matching. Proposition~\ref{prop:faithful-rows} characterizes
+deletion alone. Auxiliary states or changes of costs can allow
+other exact reductions.
+
+\subsection{Few excess incidences}
+For $n$ active sources (those with residual rows) on $N$ sites,
+consider a residual budget $k$ in unit costs. Let $M$ be the maximum
+matching size among edges that alone suffice at both active ends.
+Then every feasible budget has
+\[
+ k\ge\lceil(2n-M)/3\rceil .
+\]
+Moreover with $s=2k-n\ge0$ one can decide and produce a solution
+in $2^{O(s^2)}N^{3s+O(1)}$ time for the geometric system, with
+polynomial row-processing time for arbitrary explicit systems.
+Mark the $a$ active sites with at least two selected incidences
+and the $b$ inactive ones with any incidence. Then $a+b\le s$
+and marked degree sum is at most $a+s\le2s$. Using the actual
+edge count $k'\le k$ gives $M\ge k'-2(2k'-n)$. For the algorithm,
+enumerate the marks, internal edges and at most $a+s$ distinct
+external endpoints assigned to marks. Check the degrees, budget,
+and all rows at marks and used external endpoints. The remaining
+active sites must admit a perfect matching of mutually sufficient
+edges. The exponent of $N$ is at most $a+b+a+s\le3s$.
+With a single active source an arbitrary abstract system includes
+Set Cover, with $s=2k-1$.
+
+\ifdefined\DetailedProofs
+\paragraph{Two local certificates.}
+In the original isolated \frontierdir{straight-wire-all-lengths}{straight
+wire} of length $l\ge2$, suppress the two caps as sources only and
+let $a,b\in\{0,1\}$ indicate already paid end sources. The residual
+cost is $\ceil{(2l-1-a-b)/2}$. The active wall and tooth sources
+alternate in a path. Either adjacent edge suffices at each. Pair
+consecutive remaining sites and use any adjacent edge for a last
+unpaired site. The incidence count is the lower bound. For the
+finite reduction, nearest witnesses are within 100, so the mandatory
+status is local to horizontal distance 200. With vertical span 400
+a chosen displacement $v$ pointing horizontally toward a distant
+target suffices whenever
+$800|v_x|>\|v\|^2+800|v_y|$ and the horizontal target distance
+exceeds 400. The recorded 1,729 tests check both sides and the
+nearer targets for $2\le l\le20$. Longer wires copy the end windows
+of length 20 at $x\le600$ and $x\ge100l-500$. The other windows
+repeat by translations of 100 with representatives $x=1000,1050$.
+
+In the original \frontierdir{bend-exact-matching-certificate}{bend}
+the four costs in order $00,01,10,11$ are $10,9,9,9$. The mutual
+graph consists of paths of sizes $5,4,5$ and three isolated sites.
+The ports are ends of the two five-site paths. Thus $M=6$ throughout
+and only the last case needs a stronger lower bound. With 15 active
+sources and eight edges, $s=1$ forces the six matching edges on
+three paths of size four and a two-edge star on the isolates. No
+edge between isolates pays all rows of its leaf, by the six recorded
+integer tests. The four explicit covers give the upper bounds.
+These are isolated templates. Section~\ref{sec:planar-certificates}
+uses the separate accounting for shared crossing edges.
+
+One can also search for a cut after seeing a solution. If a regular
+part has only adjacent mutually sufficient edges and selected residual
+edges there have length at most $R$, each nonstandard crossing touches
+a mark. Among parallel cuts spaced by $d$ a mark can affect at most
+$1+\floor{2R/d}$ cuts. More than $s(1+\floor{2R/d})$ cuts force one
+free of such selected edges. The unselected columns are still present.
+For a locality test put the source at zero. Protected forced vectors
+$m$ impose $2m\cdot y\le\|m\|^2$ on an unpaid target $y$.
+Suppose every recession direction has positive dot product with all
+vectors of some protected witness row. Compactness gives finitely
+many such rows. A target whose candidates contain no witness row
+must fail one candidate in each. Intersecting these failure halfplanes
+leaves no nonzero recession direction. With integer vectors of length
+at most $L$, Cramer's rule bounds every resulting vertex by $6L^3$.
+This \frontierdir{planar-wire-cut-interface}{local test} requires
+protection of all candidates of each witness row.
+\fi
+\sources{The \frontierdir{a2-exact-near-matching-budget}{excess-incidence algorithm} and the \frontierdir{a2-axis-menu-exact}{minimal-row test}.}
+
+\subsection{Ordered sites and convex arcs}
+In a strict Robinson order $p_i$, for $i<j<k$ the outer distance
+strictly exceeds both inner distances. Only a right candidate can
+pay the immediate right target. Such a candidate pays all targets
+up to its own index by distance monotonicity, and all later ones by
+the three-point condition. Similarly on the left. A single bipartite
+matching suffices. The diameter endpoints recover the order by
+sorting distances from one end. Examples include points in a
+semicircle and a graph of a 1-Lipschitz function on the line,
+since consecutive forward increments in the latter have nonnegative
+inner product. For a weak order take $(0,0),(10,0),(8,7),(5,20)$.
+The first site can use the second for the first right target, yet
+their squared distances to the last are both 425.
+
+\begin{theorem}\label{thm:arc-matching}
+On a circle, on a smooth strictly convex curve of constant width,
+or in strictly convex polygonal position with each site uniquely
+farthest from some point on the hull boundary, exact minimum cost
+requires at most $n^2,n^6,n^{12}$ general weighted matching calls,
+respectively, for $n\ge4$.
+\end{theorem}
+\begin{proof}
+Cut the boundary at a source $s$. Each candidate $u$ pays an open
+interval cut out by the bisector. With $a_s$ a boundary point from
+which $s$ is uniquely farthest, all these intervals contain $a_s$.
+It suffices to pay the two cyclic neighbors as targets. One can
+test the polygonal hypothesis by intersecting strict linear
+inequalities in the parameter of each boundary segment.
+
+Call $s$ exceptional if one edge pays both demands there.
+Its closed losing arc for such a candidate $u$ lies strictly inside
+the union of the two adjacent gaps with $s$ included, and contains
+$a_u$. Put $r=\|u-a_u\|$, $\ell=\|u-s\|$,
+$z=(u-a_u)\cdot(u-s)/(r\ell)$. The depths of $s,a_u$ in the losing
+halfplane are $\ell/2$ and $rz-\ell/2$, with $0<z\le1$. Traversing
+the arc through both points costs length at least
+\[
+ rz+\sqrt{r^2+\ell^2-2r\ell z}\ \ge\ r
+\]
+by squaring against $r(1-z)$. In a polygon of diameter $D$ one
+has $r\ge D/2$. The perimeter is at most $\pi D$ by integration
+of widths (each segment contributes twice its length to integrated
+absolute projection). Each gap is counted twice, so there are
+fewer than $4\pi$ exceptional sites. For constant width $D$ the
+opposite supporting point lies at distance $D$ since the diameter
+is $D$. Smoothness there and strict convexity make the farthest
+site unique. Now $r=D$ and fewer than $2\pi$ sites are exceptional.
+
+On a circle place $s$ at angle zero. A candidate at angle $a$
+pays exactly $(a/2,a/2+\pi)$. Thus the two adjacent gaps of an
+exceptional site sum to more than $\pi$. Nonadjacent sites cannot
+both qualify. At each exceptional site either forbid all double
+payments there or prepay one such actual edge. Drop contradictory
+branches, charging shared edges once. Each remaining edge pays
+at most two demands in all, so matching completes the proof.
+\end{proof}
+
+For unit costs on a circle, the cyclic tour works. Any feasible
+tree must be the tour with a unique edge removed. Indeed its two
+or more leaves must be exceptional, hence there are exactly two
+adjacent leaves and the tree is a path. Orient the circle with gap
+$g$ from leaf $s$ to leaf $t$. The interior sites occur from $t$
+to $s$. Each interior site needs its two incident edges for
+different directions. An edge between interior sites paying the
+same direction at both ends would require two gaps summing to
+more than $\pi$ by the angle formula. Those gaps exclude the
+two adjacent gaps of $t$ for the forward direction, or of $s$
+for the reverse direction. For opposite directions the joining
+arc must be shorter than twice each endpoint gap on that arc, so
+it has no intermediate site. The interior path is therefore in
+cyclic order. Crosswise attachment of $t$ to the last interior
+site with gap $h$ to $s$ would require $g<h$ at that interior
+site and $g>h$ at $t$. Thus deleting $st$ is feasible exactly
+when the other neighbors $p$ of $s$ and $q$ of $t$ satisfy
+$d(p,t)<d(s,t)$ and $d(q,s)<d(s,t)$. Otherwise the optimum is $n$
+if no deletion works.
+\sources{The \frontierdir{a2-cocircular-weighted-exact}{ordered case} and the \frontierdir{a2-antipodal-convex-arcs}{farthest-point criterion}.}
+
+\input{chapters/19-cartesian}

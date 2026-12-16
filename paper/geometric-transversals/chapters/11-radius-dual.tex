@@ -1,0 +1,59 @@
+\lead{Extracting a palette for ball selection}
+For $t$ copies put $m=\ceil{\sqrt t}$, $\ell=D/(2^{20}m)$, $h'=\eta/\ell^2\le2^{42}th$. It suffices that $K(h')\ge2^{384d}$, which follows by thinning. For a single unrotated copy take $\ell=D$ to recover the stated $2^{384d}$ condition. Retain a most populated sixty-fourth of the window, then every $2^{256d}$-th entry. This leaves at least $2^{116d}$ radii of span at most $A/64$ and spacing at least $g=2^{256d}h'$.
+
+Split each list at the midpoint of its span, ties left. If any path has at least $24d+1$ right turns, use the final leaf $R_0$ as pivot and record the parent minima at right turns $1,25,\ldots,24d+1$. These give $r_i=R_0-m_i$, $m_0\le A/64$, $m_d\ge g$, $m_i/m_{i+1}\ge2^{23}$. Otherwise we can choose $n$ increasing radii such that after each aligned block $[l,u]$ with a successor,
+\[
+                          r_u-r_l\le r_{u+1}-r_u.                \tag{13}\label{eq:after-gap}
+\]
+Indeed let $M(P)$ be the largest power-of-two subsequence size with this property in a tree node $P$, and $a(P)$ the maximum remaining right turns. Then $|P|\le17^{a(P)}M(P)^2$. Follow the left spine and for each parity of depth separately take the right siblings in decreasing depth. Each new sibling is separated from the previous ones by at least their total span, since they lie in the first quarter of its parent. For a sibling with maximum length $b$, truncate the accumulated subsequence to a multiple of $b$, then append its whole witness. Length increases. An aligned block ending strictly inside the new piece stays inside by alignment, and blocks ending at a junction have their gap by separation. Thus the property persists. At final length $B$ there have been at most $B/b$ uses of each $b$, since the integer quotient by $b$ increases on each such use. Also $B\le2M(P)$ by taking a prefix. The sum of the squared sibling maxima for one parity is at most $B\sum_{b\le B,\ b\ \mathrm{dyadic}}b\le8M(P)^2$. Sum both parities and include the minimum leaf to prove the induction. As $a(P)\le24d$ the desired subsequence exists.
+
+\lead{The two possible local tables}
+In the first case take $\rho=\ell/64$, $T=m_0$ and powers of four $L_i\le m_i<4L_i$. For $j=d-i$ set
+\[
+         x_j=\rho\,32^j\sqrt{L_d/L_i},\qquad
+         y_i=\rho\,32^j\sqrt{L_d/L_0},\qquad
+         \alpha_i=L_i x_j^2=L_0 y_i^2.
+\]
+Both scales decrease by factors at least 32. As in the signed meridian construction let the digits be $a,b$, the block origin $X,Y$ and put
+\[
+    \Phi(k,a,b)=((T+kC(a))C(b),(T+kC(a))S(b),kS(a)).
+\]
+Take the point $\Phi(R_0,a,b)$ and center $\Phi(m_i+\alpha_i/4,X,Y)$. The same chord expansion has constant between $-\alpha_i$ and $-0.49\alpha_i$ and squared coefficients in $[3m_i,9m_i]$ and $[3T,18T]$. On hits the added terms are at most $108\alpha_i/31^2$ and on misses one is at least $3(30/31)^2\alpha_i$. This gives clearance at least $\rho^2 m_d/96$.
+
+For~\eqref{eq:after-gap} put $R_0=r_0$, $\sigma=\ell 2^{-16d}$, $b=2^{-32d}$, $x_j=256^{-j}$, $v_i=b\,256^{-i}$. Read horizontal and vertical digits with these weights to obtain $a,V_t$, with $t$ temporarily a vertical index. Define $q_0=H_0=0$ and
+\[
+ R_0^2(1+q_t)^2+\ell^2 q_t^2/4-\sigma^2 H_t=r_t^2,\qquad
+ H_{t+1}-H_t=(q_{t+1}-q_t)(V_t+V_{t+1})/2 .
+\]
+At each step the increasing quadratic has a unique solution. Subtract successive equations to get $\Delta r/6\le\Delta q\le3\Delta r$. Indeed the factor of $\Delta q$ is at least $2-\sigma^2 b$, giving $q_t\le3A/64$, then at most nine. Write $G_t=q_tV_t-H_t$. Its slopes are the adjacent averages of $q$, and $0\le G_t\le bq_t$.
+
+For vertical interval $[l,u]$ of a block at level $i$ with horizontal start $X$ set
+\[
+ p=\max(g/6,q_u-q_l),\quad\alpha=pv_i,\quad \lambda=\alpha/x_j^2,\qquad
+ J_t=\lambda(a-X)^2+G_t-q_uV_t+H_u-\alpha/64.
+\]
+The convex residual is nonnegative and at most $\alpha/255$ inside. To the left the slope deficit is at least $p/2$, to the right the slope excess is at least $p/36$ by~\eqref{eq:after-gap}. The corresponding coordinate separation is at least $254/255$ of a digit scale. Thus $|J_t|\ge\alpha/100$, with negative sign exactly on hits. We have $\lambda\le2^{-16d}p$.
+
+Take the unique fixed point on $[-1,1]$ and use the point
+\[
+ T=a^2+\sigma^2((T-V_t)^2/\ell^2+T^2/(4R_0^2))-G_t,\qquad
+ z=(\sigma a,\sigma^2(T-V_t)/\ell,R_0-\sigma^2 T/(2R_0)).
+\]
+The derivative is bounded by $5b$, so $|T-a^2|\le4b$. With radius $r_u$ take
+\[
+ \begin{split}
+ C&=(\sigma\lambda X,-\ell q/2,R_0(\lambda-q)),\\
+ R_0^2(1-\lambda+q)^2+\ell^2q^2/4+\sigma^2\lambda^2X^2
+      &=r_u^2+\sigma^2(\lambda X^2+H_u-\alpha/64).
+ \end{split}
+\]
+At $q=q_u$ the residual is in $[-10\lambda,0)$, and the derivative at least $3/2$ thereafter. Use the root at most $q_u+8\lambda$. Now the power divided by $\sigma^2$ is $J_t+\lambda(T-a^2)-(q-q_u)V_t$. The error is at most $12b\lambda\le\alpha/4096$. This gives clearance at least $\ell^2 2^{-72d}g/4608$.
+
+\lead{Placing the copies}
+In either case, with north $e$ the first or last coordinate respectively, the points lie within $10\ell$ of a fixed $P_0 e$, $1\le P_0\le3$. The axial and transverse center magnitudes are at most $A/8$ and $A\ell$, and power is at least $-A\ell^2$. In the single-copy version before rotation the first construction has point deviations at most $10\ell/64$, the second at most $3\sigma$. Thus $\ell=D$ works there.
+
+For multiple copies translate both lists by $(A/4)e$. Rotate north to the distinct stereographic directions $(2v,1-\|v\|^2)/(1+\|v\|^2)$ with $v=(a,b)D/(64m)$, $0\le a,b<m$ integral. All lie within $D/16$ of north and distinct chord lengths $\Delta$ are at least $2^{14}\ell$. Both diameters fit and every ball contains zero. Write a point as $Ln_i+v_i$ and corresponding centers as $Un_j+w_j$ in the respective axial frames. Then $1/2\le L\le4$, $A/8\le U\le3A/8$, $\|v_i\|\le10\ell$, $\|w_j\|\le A\ell$. Switching centers from copy $i$ to $j$ increases squared distance by at least
+\[
+          A(\Delta^2/16-16\ell\Delta-40\ell^2)\ge A\Delta^2/32.
+\]
+Here $n_i\cdot w_j=(n_i-n_j)\cdot w_j$ and likewise for $v_i$, giving the factor $\Delta$ in the cross terms. Since $A\ell^2\ge\eta$, every cross pair misses with spare clearance. The same radii serve in all copies.

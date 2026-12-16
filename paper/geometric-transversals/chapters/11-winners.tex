@@ -1,0 +1,83 @@
+\subsection{Counting repeated witnesses at the critical power}\label{sec:aperture-wins}
+Here are the upper bounds of Theorems~\ref{thm:unit-aperture} and~\ref{thm:meridian-window}. We give the argument with both the cost of starting a group of witnesses and the cost of its internal comparisons visible. Only the first depends on the total aperture $H$ separately.
+
+On a patch write $v=Dx$ and let $i$ index balls. Shrink all squared radii by the same $t\ge0$. Take
+\[
+ S_i(x,t)=\sqrt{r_i^2-t-\|w_i-Dx\|^2},\quad
+ F_i(x,t)=(S_i(x,t)-z_i)/P,\quad p_i=(w_i-Dx)/S_i .
+\]
+The functions $G_i$ obtained by subtracting the common reference cap $S_{r_0}(Dx)/P$ at the same shrinkage and adding a common fixed multiple of $\|x\|^2$ have bounded gradients and Hessians, with Hessians at least the identity. Indeed differences of the unscaled derivatives in $x$ cost $O(AD)$ by the bounded mixed derivatives on the patch. Comparisons are unchanged. Put
+\[
+          g=\eta/(2P),\qquad f=BD/A,\qquad
+          b_{ij}=\|\nabla(G_i-G_j)\|=\|p_i-p_j\|/A .
+\]
+We may assume $H\ge2$. At horizontal displacements $O(T)$ and changes $O(D^2T^2)$ in $t$, score and vector-gradient differences change by $O((b_{ij}+f)T)$. Indeed $\partial_x p_i=-D(I+p_i p_i^\top)/S_i$, $\partial_t p_i=p_i/(2S_i^2)$ and $1/S_i=\sqrt{1+\|p_i\|^2}/\sqrt{r_i^2-t}$. Integrate the resulting differential bound.
+
+A stronger estimate holds along a radius of the winning sphere. Set
+$Dx(t)=w_i+\sqrt{1-t/r_i^2}(Dx(0)-w_i)$ so that $p_i$ is constant. For $\Delta_j=F_j-F_i$,
+\[
+\begin{split}
+ 2P\Delta_j'&=(p_j-p_i)\cdot p_i S_i/(r_i^2-t)-(1/S_j-1/S_i),\\
+       -C(Pb_{ij}^2+f)&\le D^2\Delta_j'\le Cf .
+\end{split}                                                    \tag{14}\label{eq:radial-anchor}
+\]
+The first line is the negative Taylor remainder of the convex function $p\mapsto\sqrt{1+\|p\|^2}/\sqrt{r_i^2-t}$ up to $O(B)$. The upper estimate has no squared gradient term. On the path $b_{ij}$ in this differential estimate is evaluated at the current position.
+
+\begin{lemma}[Wins and a band count]\label{lem:aperture-count}
+A win by $i$ at $x$ means its score at $t=0$ exceeds all other retained scores by at least $g$. On $n$ labels, incidences of a label with a square of side $a\gtrsim1/\sqrt H$ containing one of its wins number $O(n+\sqrt H/a)$.
+
+Consider a band $m\le|I|<2m$ of original traces, $q=n/m$, with $m$ above a sufficiently large fixed threshold. Suppose $W<\sqrt J$ and $J$ is large. A family with intersections at most $\kappa m$, $\kappa$ sufficiently small, has at most
+\[
+ \begin{array}{ll}
+ C L^C(q+\min(E,Wq)+\sqrt J),&\text{or}\\
+ C_\xi(q+\min(E,Wq)+J^{1/2+\xi})&
+ \end{array}                                                     \tag{15}\label{eq:aperture-pack}
+\]
+members in the ball-selection chart. In the second estimate $\kappa$ may depend on $\xi$. In each trace the proof can use a core of at least $cm$ original hits for any fixed $c>0$, cut out by boundedly many fixed-degree inequalities. Only the core hits and original misses need keep their gaps, provided all positive labels remain original hits.
+\end{lemma}
+Here and below a small $m$ can be treated by selecting all $n=O_\xi(q)$ labels. In the packing count itself we take $m$ above this fixed threshold.
+
+\ifproofdetails
+\input{chapters/11-win-proof}
+\input{chapters/11-cut-order}
+\else
+For three wins of the same label, put their witnesses on its lower cap. The power difference to each competitor is affine in space. A convex combination preserves this difference and lies on the sphere whose squared radius has decreased by the variance. With two nearby witnesses and one remote witness, that variance can be made the same across a cut, giving a one-dimensional packing estimate. At a repeated shallow occurrence use a fourth witness and a second label present only there. The estimate~\eqref{eq:radial-anchor} localizes the later competitors on a shorter cut. Their derivative order is inherited from the first cut. A binary recursion divides the derivative span without charging it twice. Using dyadic gradient widths costs a polynomial in $L$ on all terms. A bounded number of larger width ratios puts the power loss only on $\sqrt J$. See the \derivation{11-win-proof}{selection of witnesses} and \derivation{11-cut-order}{two-cut calculation}.
+\fi
+
+\begin{corollary}[All shallow pairs in one patch]\label{cor:win-pairs}
+On any restriction to $h$ labels in the chart for selecting balls, the number of distinct pairs co-occurring in traces of restricted size at most a fixed $s$ is
+\[
+                 O_s\big((h+E)L+\sqrt J L^3\big).
+\]
+The estimate holds for selecting points at one radius. For several radii the one-radius estimates can be summed over $O(W)$ groups.
+\end{corollary}
+\begin{proof}
+Independent deletion with probability $1/2$ exposes a given pair as an exact pair with probability at least $2^{-s}$. Fix one witness per exact pair. For gaps $b_{ij}\le\ell=\sqrt{W/J}$ use squares of side $d_0=c_0/\sqrt W$. Direction binning and the local affine estimate count pairs linearly in participating labels within each square. For $\ell>1$ use a single neighborhood, since $J<W$. The win count after independent deletion pays $O(h+E)$ for the incidences.
+
+For larger gaps use dyadic $u\le b_{ij}<2u$ and $\delta=c_0/(u\sqrt J)$. A label $i$ is eligible if its partner is no more than $C u\delta$ below it. Pairs with two eligible labels are again counted linearly in the eligible incidences in the square. The lower label in any other pair has only this partner there, since its higher partner stays above it on the square by the variation bound. Here $f\lesssim P u^2$ and $f/u$ is small, since $u$ is at most a constant times the patch diameter and $\ell$ is smaller.
+
+Apply the two-cut argument of Lemma~\ref{lem:aperture-count} to the eligible occurrences of each label at this width. At four witnesses the four partners are distinct, so color $i$ red, the median partner blue and the other three white by independent three-coloring at constant probability. Eligibility supplies the needed lower score and the actual gradient scale is already $u$. Thus each width costs $O(h+E)$ to start and $O(\sqrt J L^2)$ internally, since only the tree scale still has to be summed. The cut proof requires only $fd_0^2\lesssim c_0^2g$, small $f/u$ and $u\delta=c_0/\sqrt J$, even when $W\ge\sqrt J$. If $H<2$, different exact pairs have witnesses separated by an absolute constant by comparing opposite hits, so the claim follows directly. The radius substitution below gives the point assertion.
+\end{proof}
+
+\lead{From sparse groups to all heavy traces}
+Take a maximal family with pairwise intersections at most $\kappa m$. Every other trace meets an assigned member in at least $\kappa m$ labels. For $G$ members, the uniform law on each member charges every trace assigned to it by at least $\kappa/2$. The sampling and repair argument of Lemma~\ref{lem:support-sample} gives cost $O_\kappa(q\ln(2+G/q))$. Summing geometric bands starting at $q=O(R)$ replaces $q$ by $R$, since $\sum_{j\ge0}(1+j)2^{-j}<\infty$.
+
+This proves~\eqref{eq:window-gain} for ball selection in the range of the lemma. At a single radius swap points and centers for the other orientation. For $k$ distinct radii when selecting points, take the maximal family \emph{before} partitioning by radius and apply the single-radius bound in each piece. Thus the second line of~\eqref{eq:aperture-pack} costs at most $C_\xi k(q+J^{1/2+\xi})$ members. For balls, give each radius class $1/k$ of the absolute threshold. The local parameters $q_i$ then sum to at most $kR$ at the first band, up to a fixed patch factor. Concavity of $x\ln(2+C/x)$ gives a total $O_\xi(kR\ln(2+J^{1/2+\xi}/R))$. For $J\le R^{2-\delta}$ choose $\xi$ so $J^{1/2+\xi}\le R$. This accounts for the different dependence on $k$.
+
+\lead{From points to a common radius}
+For the $W$ alternative split the interval of query radii into $O(W)$ parts of width at most $c\eta/D^2$. Use a common tangent test in each part as follows. Let $r_0$ be the left endpoint, $\lambda=r_0/r$ and $v$ a reference horizontal hit. Replace
+\[
+       w'=\lambda w+(1-\lambda)v,\qquad
+       z'=z-(r-r_0)S_1((w-v)/r).
+\]
+At horizontal position $v_i$ the vertical score loses between zero and $C(r-r_0)\|v_i-v\|^2$ by concavity and Taylor expansion of $S_1$. Indeed apply Jensen to the cap vectors with weights $\lambda,1-\lambda$ and horizontal arguments $(w'-v_i)/r_0,(w-v)/r$. Thus every sign survives with half the margin. The centers stay in a constant enlargement of the original patch. Apply the preceding argument with $O(W)$ groups after the packing.
+
+For the $E$ alternative set $a=\min(1,\max(W^{-1/2},\sqrt H/q))$. Traces with no $m/16$ hits in any horizontal disk of radius $Da$ cost $O(q)$ by the argument below. For each remaining trace use all hits in such a disk as its core. Now split into parts of width $c\eta/(Da)^2$ and choose $v$ from the core. There are $O(1+Wa^2)=O(1+(E/q)^2)$ parts. Every core hit keeps half its gap and every original miss keeps its full gap. Use~\eqref{eq:aperture-pack} at one radius per part with original intersections and depths for sampling. The number of members is bounded by $O(1+(E/q)^2)$ times the corresponding one-radius count. Taking the logarithm gives the $E$ alternative, since $\sqrt J\le\sqrt H\le E$.
+
+\ifproofdetails
+\input{chapters/11-dispersed}
+\else
+For a dispersed trace, double the radius until its densest horizontal disk gains $m/(16j^2)$ hits at step $j$. Using a probability cap inversely proportional to one plus squared normalized distance, three groups of hits give a triangle of mean gradients after rescaling. Its area saves one factor in the horizontal count and pays for the varying radius. For $W\ge\sqrt J$, cuts at side $a$ already suffice by a local affine approximation on both sides. The \derivation{11-dispersed}{dispersion and wide-interval estimates} give the details.
+\fi
+This proves~\eqref{eq:window-gain}. It also gives $O_\xi(R\ln(2+\sqrt H\max(J^\xi,\sqrt W)/R))$. When $H\ge J^{1+\sigma}$ for fixed $\sigma>0$, take $\xi<\sigma/2$ so that the second line of~\eqref{eq:window-gain} only needs $E/R$ besides the constant. The lower bounds of Lemma~\ref{lem:grid-costs} now give the stated matching orders.
+\sources{The \aperturesrc{common-shrink}{common variance}, \aperturesrc{clipped-wins}{clipped count}, \aperturesrc{primal-triangles}{distance-weighted triangle}, \aperturesrc{radial-pairs}{radial comparison} and \aperturesrc{unit-aperture}{constant number of widths}. Earlier forms use \aperturesrc{dual-triangles}{lifted chords}, \aperturesrc{moving-lifts}{moving heights}, \aperturesrc{primal-segments}{segments}, \aperturesrc{equal-tangent}{equal tangents}, \aperturesrc{trapped-slopes}{slope constraints}, \aperturesrc{shrinking-arms}{shorter arms}, \aperturesrc{bracketed-depth}{bracketing} and \aperturesrc{four-witnesses}{four witnesses}.}

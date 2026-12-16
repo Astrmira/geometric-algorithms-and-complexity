@@ -1,0 +1,69 @@
+\section{When does a sample give a compression theorem?}\label{sec:column-width}
+
+A small sample estimates just one average. A set of columns chosen before the weights are known has to answer an entire cube of questions. When the sampling guarantee survives every deletion there is a converse, even for continuous encoders with arbitrary decoders.
+
+Let $A=(a_1,\ldots,a_n)$ have columns of norm at most one in a finite-dimensional real normed space $E$. Let $Q_n=[-1,1]^n$, and $\mu_S=|S|^{-1}\sum_{i\in S}a_i$. Repeated columns are allowed. A restriction deletes columns while retaining the tests and the norm. Suppose $F(1)=1$ and
+\begin{equation}\label{eq:regular-rate}
+ L^{-1}(t/s)^a\le F(t)/F(s)\le L(t/s)^b
+ \qquad(1\le s\le t,\quad 0<a\le b<1).
+\end{equation}
+Powers strictly between zero and one times fixed logarithmic factors satisfy this condition after normalization.
+
+\begin{theorem}[Six forms of a hereditary estimate]\label{thm:six-forms}
+On any class closed under restriction the following properties are equivalent, with uniform constants.
+\begin{enumerate}[leftmargin=1.8em]
+\item For each $1\le k\le n$ there is $1\le|S|\le k$ with
+$\|\mu_S-\mu_{[n]}\|\le C F(k)/k$.
+\item A signing $\chi$ has $|\sum\chi_i|\le1$ and $\|A\chi\|\le C F(n)$.
+\item The volume of $\{x\in Q_n:\|Ax\|\le C F(n)\}$ is at least $e^{-Dn}$.
+\item For every fixed $0<\rho<1$ one set $T$ of at most $\floor{\rho n}$ columns suffices for the entire cube. For every $x\in Q_n$ there is $z$ with $\|z\|_\infty\le C_\rho$ and $\|Ax-A_T z\|\le C_\rho F(n)$.
+\item For some fixed $0<\rho<1$ an output subspace of dimension at most $\floor{\rho n}$ approximates $AQ_n$ to distance $C F(n)$.
+\item For some fixed $0<\rho<1$ a continuous $f:Q_n\to\R^{\floor{\rho n}}$ satisfies
+$f(x)=f(y)\ \Longrightarrow\ \|A(x-y)\|\le C F(n)$.
+\end{enumerate}
+In the first item one ordering works for every contiguous subword of each length $k$. In the last two items every fixed $\rho$ is then possible, with a constant depending on $\rho$.
+\end{theorem}
+\begin{proof}
+\lead{Averages and signs}
+Complete a sample to exactly $k<n$ columns by applying item 1 repeatedly on the remaining columns with budget the deficit $h$. The batch of size $s\le h$ has sum error at most $CsF(h)/h$ about the current mean. In the final sum its multiplier is $(n-k)/(n-k+h-s)\le1$, since that error divided by the remaining size is subtracted from the next mean. By~\eqref{eq:regular-rate},
+\[
+       \sum s F(h)/h\le L F(k) k^{-a}\sum s h^{a-1}\le L F(k)/a
+\]
+by integration over successive intervals $[h-s,h]$. Taking $k=\floor{n/2}$ gives item 2, with a possible extra unit for odd size. Conversely recursively split into balanced sign classes. The mean change from a parent of size $t$ to a child is $O(F(t)/t)$. Since $b<1$, summing towards the root bounds the mean error of each subtree of size $s$ by $O(F(s)/s)$. Each contiguous segment of the leaf order is a disjoint union of maximal full subtrees, at most two per level. Their $F(s)$ sum to $O(F(k))$ by $a>0$ and balanced sizes, proving the strengthened item 1.
+
+\lead{Volume and a coordinate projection}
+For $x\in[0,1]^n$ round to a vertex one binary digit at a time, starting with the finest digit. For odd numerators at denominator $2^j$ use item 2 on precisely these columns, adding or subtracting $2^{-j}$ to clear the digit. The total error is at most $CLF(n)\sum_{j\ge1}2^{-j}$. Approximate arbitrary $x$ by dyadics and take a constant-output subsequence. The $2^n$ translates of the set in item 3 by the vertices cover the unit cube, proving item 3 with $D=\ln2$ after changing $C$.
+
+For a symmetric convex $K\subseteq Q_n$ with $|K|\ge e^{-Dn}$ let $R=\exp((D+\ln 8+1)/\rho)$. Some projection on at least $(1-\rho)n$ coordinates contains $(2R)^{-1}Q_{|I|}$. We give the integer cell argument of \cite{VershCells}. For any nonempty finite set of lattice points, its size is bounded by the sum over coordinate sets of the numbers of unit lattice cells in the projected convex hull, including one empty-coordinate cell. Induct by slicing at the last integer coordinate. Each base cell occurring on $l$ levels counts once without the last axis and provides at least $l-1$ cells between its first and last levels by convexity. A translate of $RK$ contains at least $R^ne^{-Dn}$ lattice points by averaging. If all projections containing a cell had dimension below $(1-\rho)n$, the sum would be at most $2^n(2R+2)^{(1-\rho)n}<R^ne^{-Dn}$. Undo the scaling and average a resulting cube with its negative. This proves the projection assertion.
+
+Apply it to item 3 with $I$ the projected coordinates and $T=[n]\setminus I$. Choose $v\in K$ with $v_I=x_I/(2R)$. Then $z=x_T-2Rv_T$ has norm at most $1+2R$ in maximum norm and $Ax-A_Tz=2RAv$. This proves item 4. Taking the span gives item 5. Approximate $Ax$ in that subspace with slack $F(n)$, use the same approximant on a neighborhood of $x$ and average a finite subcover by a continuous partition of unity. Its basis coordinates give item 6 by the triangle inequality. Equivalently one may decode each fiber by the image of any single representative.
+
+\lead{From a continuous map to balanced signs}
+Begin at $y=0$ and preserve $\sum y_i=0$ in the cube. On its $m$ unfrozen positions $U$ set $D_{ii}=1-|y_i|$, $r=\floor{\rho m}$ and $q=r+1$. While $m\ge2/(1-\rho)$ take $m$ vectors in $\R^{q+1}$, any $q+1$ independent. On the unit sphere $\Sph^q$ the $(q+1)$st smallest absolute inner product with these vectors has positive minimum by compactness. Divide all inner products by this minimum and clip to $[-1,1]$, obtaining an odd continuous vector $z(\theta)$ with at least $m-q$ saturated coordinates. Apply Borsuk--Ulam \cite[Theorem~1.1]{Powell} to
+\[
+            \theta\longmapsto
+            \left(f(Dz(\theta)),\;\sum_i D_{ii}z_i(\theta)\right)\in\R^q
+\]
+using the encoder for $A_U$. At equal antipodal images the last coordinate is zero and $\|A_U Dz\|\le C F(m)/2$. Both updates $y_U\pm Dz$ are legal. The better one freezes at least $(m-q)/2\ge(1-\rho)m/4$ coordinates. Sum the errors geometrically and sign the final bounded number of positions to total imbalance at most one. This is possible since the frozen sum has magnitude at most the number left. Thus item 2 follows.
+\end{proof}
+
+\lead{The dual test}
+For a fixed output subspace $W$ the quotient norm gives
+\[
+ \sup_{x\in Q_n}\operatorname{dist}(Ax,W)=
+ \sup_{\|\varphi\|_*\le1,\ \varphi|_W=0}\sum_i|\varphi(a_i)|.
+\]
+Item 4 with coefficient bound $B$ and error $H$ is exactly
+$\sum_i|\varphi(a_i)|\le B\sum_{i\in T}|\varphi(a_i)|+H\|\varphi\|_*$ for every functional $\varphi$, by comparing support functions. Thus a bound just on functionals annihilating a small chosen set of columns, on all restrictions, yields such a bound on every functional after possibly reselecting columns.
+
+To see the need for deletions, take $m$ complementary pairs of Boolean columns $b_i,\mathbf1-b_i$ on the rows $\{-1,1\}^m$, where $b_i(\sigma)=(1+\sigma_i)/2$. One pair gives the entire mean. Keeping just the $b_i$ leaves every subset available as a row. A sample of at most half the columns now incurs error at least $1/2$.
+
+\begin{theorem}[Finding a restriction at the right scale]\label{thm:local-width}
+Assume the balanced upper bound of Theorem~\ref{thm:six-forms} on all restrictions of $A$. If every sample of size at most $k$ incurs error at least $cF(k)/k$, then for each fixed $0<\rho<1$ some restriction to $m\asymp k$ columns has the following property. Every continuous encoder in $\floor{\rho m}$ dimensions has a fiber of image diameter $\gtrsim F(k)$. Conversely such a diameter lower bound at size $m$ forces the sampling lower bound on a restriction with both size and budget comparable to $m$. These conclusions concern sufficiently large scales.
+\end{theorem}
+\begin{proof}
+Halve to budget $k$. Sizes above $Bk$ contribute $O(B^{b-1}F(k)/k)$, negligible for fixed large $B$. If every restriction of size between $\delta k$ and $Bk$ admitted fibers of image diameter below $\xi F(k)$, run the antipodal procedure on each remaining parent until fewer than $\delta k$ variables are active. This takes boundedly many updates depending on $B,\delta,\rho$. Round the remaining fractional vector by the balanced binary rounding above, first transforming to $[0,1]$. This costs $O(\delta^a F(k))$ in the sum and at most two in total sign imbalance. Flip one sign if needed. The $O(1+\ln B)$ remaining halvings contradict the given bound by choosing first $\delta$, then $\xi$, small, and finally $k$ large.
+
+Conversely if every restriction admitted balancing error below $\xi F(m)$, binary rounding and the coordinate projection would give a continuous encoder with fiber diameter $O_\rho(\xi F(m))$. Thus some restriction costs at least $\xi F(m)$ and has size $\gtrsim m$ by the given upper bound. On that restriction fill half the labels in batches. If each remaining set admitted sampling error below $\xi' F(h)/h$ at every encountered deficit $h\ge\delta m$, those batches would cost $O(\xi' F(m))$ in the sum. Fill the last deficit exactly by the contiguous sample guarantee at cost $O(\delta^a F(m))$. Taking $\delta,\xi'$ sufficiently small contradicts the balancing lower bound. The remaining set and deficit at failure give the assertion.
+\end{proof}
+\sources{Note 160. This argument concerns the existence of a continuous map. It gives no search algorithm for an antipodal coincidence.}

@@ -1,0 +1,28 @@
+\subsection{A random finite input can force the same cost}\label{sec:random-frequencies}
+
+\begin{theorem}\label{thm:random-frequencies}
+Let $P$ consist of $n$ independent draws from any fixed absolutely continuous probability law on $\R^d$, $d\ge2$. For any fixed $0<\delta<1$, with probability at least $1-e^{-\beta n}$ for all sufficiently large $n$,
+\[
+\begin{aligned}
+ \sup_B\left|\sum_{x\in P\cap B}\chi_x\right|&>c F_\infty(n)
+    &&(\chi\in\{-1,0,1\}^P,\ |\supp\chi|\ge\delta n),\\
+ \sup_B\left|\mu_P(B)-\sum_{x\in P\cap B}w_x\right|&>c F_\infty(n)/n
+    &&(w\in\R^P,\ |\supp w|\le(1-\delta)n).
+\end{aligned}
+\]
+The constants can depend on the law and $\delta$. The frequency to be reproduced is that of the realized sample.
+\end{theorem}
+\begin{proof}
+First draw $2n$ sites. Fix a small $\epsilon>0$. Choose a bounded cube and a density cutoff so that the mass outside the cube or above the cutoff is at most $\epsilon/4$. Accept sites in order if they meet both conditions and are at distance at least $a n^{-1/d}$ from every earlier accepted site. For sufficiently small fixed $a>0$ the conditional rejection probability is at most $\epsilon/2$ by the cutoff and the volume of $2n$ small balls. The exponential moment bound for a binomial variable thus shows that, except with exponentially small probability, at most $2\epsilon n$ sites are rejected.
+
+Fix those locations and decisions. Scale the cube into the patch of Section~\ref{sec:mass-radii}. On the $m\ge2(1-\epsilon)n$ accepted sites take $Q=\floor{m^{1/d}}$ equally spaced reciprocal radii between $1/2$ and $1$. The separated-site estimates~\eqref{eq:thin-energy} and~\eqref{eq:thin-cost} apply by choosing $\theta$ small enough. Evaluate each same combination of ball rows on the rejected sites too, retaining the denominator from the accepted sites. Their output span has dimension at most $2\epsilon n$. Theorem~\ref{thm:affine-words} charges this dimension directly. Its error constant may depend on $\epsilon$.
+
+Independently retain each of the $2n$ candidates with probability $1/2$. We count failures of total retained size $n$. For the first assertion, the possible signed words on accepted sites with small error number at most $3^{2\epsilon n+\xi m}$ by translating the ternary alphabet and allowing the rejected span. There are at most $3^{2\epsilon n}$ completions. For any fixed word with at least $\delta n$ nonzero entries the probability that its support is retained is at most $2^{-\delta n}$.
+
+For the second assertion, fix the support $T$ among the accepted sites of a putative approximation and multiply by $n$. Membership bits on $T$ must be one. On the remaining accepted sites there are at most $2^{2\epsilon n+\xi m}$ possible membership words by the forgotten-coordinate assertion with the same rejected span. If $\epsilon\le\delta/4$, then $|T|\le(1-\delta)n\le(1/2-\delta/4)m$. The probability is at most
+\[
+           2^{-m+2\epsilon n+\xi m}\exp(m H(1/2-\delta/4)).
+\]
+Both bounds are exponentially small for sufficiently small $\epsilon,\xi$ depending only on $\delta$. Choose the error constant afterwards. Conditioning on exactly $n$ retained sites costs at most $2n+1$ and gives the required independent draws, since retention was independent of positions.
+\end{proof}
+\sources{Note 148 treats the uniform cube. The affine dimension term lets us discard exceptional density and location sets in the same estimate.}

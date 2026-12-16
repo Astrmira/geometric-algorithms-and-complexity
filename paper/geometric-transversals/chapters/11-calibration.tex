@@ -1,0 +1,117 @@
+\lead{What a common change of coordinates costs}
+A radial cluster can coexist with a large transversal. In the even-block
+table of depth $d$ put $n=2^d(d+3)/4$, $k=\floor{(d+3)/4}+1$.
+Keep the $k$ largest hit levels of every address having at least $k$
+hits. The path partition still forces at least $n/2$ marks, since
+$2^{d-1}(k-1)\le n/2$ and trimming only makes hitting harder.
+The \frontierdir{c2-comb-sharpness}{two unit-ball realizations} use
+$O(\log^2 n)$ bits in three dimensions and $O(\log n)$ in four. Within
+each patch of radius $r$ a single ball of radius $r/n$ loses at most
+one hit in the first. At radius $rn^{-\delta}$ it loses at most
+$1+(2+\delta\log_2 n)/11$ in the second. The mechanism is geometric
+growth of the distances to an origin. If the growth factor is $A>2$,
+the largest distance in a patch with two or more hits is below $4r$.
+Conversely iterating a single-cluster cover with loss $l$ gives
+$k-1\le l(1+\floor{\ln(4S)/(\delta\ln n)})$ on a trace of spread $S$.
+
+The distinction between public and private directions can also be
+tested on actual unit balls. The
+\frontierdir{c2-private-comb}{private-apex construction} has two
+versions. In dimension three the paths have transversal two. In dimension
+five the trimmed table keeps its linear transversal. Both have
+$O(\log n)$-bit coordinates and a private apex at which every cone of
+any fixed polynomially small aperture sees only $O(k^{1/3})$ hits.
+The extra coordinate records $8^i(1+i/d)$ at level $i$ and does not
+enter the affine test. Truncating the address suffix to $\ceil{\log_8 d}$
+digits gives $O(d^{1/3})$ classes. Within one class the normalized
+horizontal offset varies by $O(1/d)$ and is bounded below by $1/8$,
+so a narrow cone allows only $O(1)$ values of $i$. This is consistent
+with Theorem~\ref{thm:free-apex} in both cases.
+
+For precision, write binary addresses in base eight by $W$, use
+$D=8^d$, $H=8^i$, $A=W(u)-H/8$, $L=H^4/D^2$, $V=W(w)$ for a block
+starting at $(u,w)$, and put $X=W(x),Y=W(y)$ for an address. If $j$
+is its least retained level, the target score is
+\[
+                H^2/4-(X-A)^2-L(Y-V)^2-64^j/8.
+\]
+The score has rank five for $d\ge8$. The site features are
+$(1,A,L,LV,A^2+LV^2-H^2/4)$. Vary $A$ at level zero, then use level
+one at $V=0$ and level two at $V\ne0$. For the columns take addresses
+$(0,0),(1,0),(2,0),(0,2^k),(0,2^{k+1})$ with the same $j=d-k+1$.
+Thus every minimal exact factorization up to positive scalings differs
+by a common invertible map and row rescaling.
+
+At a hit let $f=(X-A)/H$, $S_i=Y-V$, $g_i=HS_i/D$ and
+$b_i=f^2+g_i^2-1/4$. Then $1/8\le f\le1/8+1/7$ and
+$1/8\le |b_i|\le1/4$. Every homogeneous displacement, including
+subtraction of a private apex before perspective division, is a scalar
+multiple of
+\[
+       U_0+H f U_1+H^2 b_i U_2+H^4(U_4+S_i U_5)
+\]
+for fixed vectors. At most twelve cones of half-angle $8^{-\delta d}$
+cover all but $O(\sqrt\delta\,d)$ hits, $0<\delta<1$ fixed.
+Indeed powers with distinct slopes are within $4m+5$ in base-eight log
+magnitude at only $O(m)$ levels, $m=\ceil{\delta d}$. For the two terms
+of slope four the top occupied suffix digit must then lie in an interval
+of length $O(m)$. All ambiguous constant-suffix runs but the first have
+total length $O(m)$ by their end positions. On the first combine the
+two vectors exactly. For comparison of the suffix with slopes $p<3$,
+if its top digit has position $a$ from the right starting at zero, the
+log ratio is a constant plus $(3-p)i-(d-i-a)+O(1)$. When $d-i-a$
+is at most $\ceil{\sqrt\delta\,d}$ this loses $O(\sqrt\delta\,d)$ levels.
+Otherwise the run has length at least $\sqrt\delta\,d$, so there are
+$O(1/\sqrt\delta)$ runs each losing $O(m)$ levels. Outside these
+exceptions one term dominates, with at most six axes and two orientations.
+
+\lead{Partial score information}
+Even a dense set of calibrated entries has a consequence. Suppose
+three-dimensional ball powers or four-dimensional affine tests on
+distinct sites reproduce all signs. After common positive row and
+column scalings call a row accurate if it has error at most $\eta H^2$
+on at least a fraction $\alpha$ of the qualifying addresses, counting
+multiplicity. For fixed $\alpha>0$ there exist $\eta,\gamma,\beta>0$
+such that, outside mass $n^{-\gamma}$ under~\eqref{eq:overlap-tail},
+every trace with $\alpha k$ accurate hits has a cone about any given
+apex of aperture $n^{-\gamma}$ containing at least $\beta k$ hits.
+
+Here is the extraction. Set $m=\ceil{\delta d}$ for sufficiently small
+$\delta$ depending on $\alpha$. Discard $i<2m$ and require
+$g_i\ge8^{-m}$. Failure at a level with a later hit at least $m$ levels
+away forces that later label to prescribe $m$ zero vertical digits.
+At most $2^{d-m}$ labels qualify per pair of levels. The bound at $t=1$
+in~\eqref{eq:overlap-tail}, applied to a trace using each such label,
+pays for these exceptions. Otherwise at most $3m$ hits are lost.
+
+Choose five independent qualifying addresses $(X',Y')$. For
+$x=(X'-X)/D$, $y=(Y'-Y)/D$ the columns
+\[
+          (-x^2-64^{j'}/(8D^2),-2x,-1,-2y,-y^2)^T
+\]
+give a matrix whose inverse entries are bounded by $C_\alpha$ except
+with probability $\alpha^5/2$ or less. Indeed qualification has probability
+bounded below by the binomial law of the $d-1$ independent interior
+levels. Before conditioning, the limiting coordinates after taking
+a subsequence of shifts are independent translates of atomless
+base-eight digit laws. No nonzero polynomial vanishes with positive
+probability on this product. The trim term tends uniformly to zero on
+qualifying addresses since $j'\le d-k+1$. Compactness and successive
+conditioning on the first four columns give the assertion.
+
+By averaging there are five such columns jointly accurate on at least
+$\alpha^6 k/4$ surviving hits. Multiplication on the right by the inverse
+recovers the rows
+$(D^2,DHf,H^2 b_i,H^3g_i,H^4)$ to within $5C_\alpha\eta H^2$ per entry.
+Choose $5C_\alpha\eta\le1/32$. The absolute entries lie between
+$8^{-m-2}$ and twice the corresponding nominal scales
+$(D^2,DH,H^2,H^3,H^4)$. Five captured levels spaced by at least
+$20(m+1)$ give independent rows. The ordered determinant term dominates
+the other $119$ by the scale gap, even after these losses. Thus the
+common physical map is invertible. In a displacement from any apex,
+pairwise comparisons of the five vector magnitudes lose at most
+$10(8m+12)$ further levels. On the others a single oriented term
+dominates to angle $8^{-m}$. Pigeonholing among ten directions proves
+the assertion. This test uses numerical calibration beyond the signs.
+\sources{The \frontierdir{c2-private-projective}{suffix calculation}
+and \frontierdir{c2-private-score-corruption}{five-column argument}.}

@@ -1,0 +1,38 @@
+\section{What must a missed ball look like?}\label{sec:local-resistance}
+A short description of the ambient sample need not give a short description of a private center. We can still test the following three conditions simultaneously. Throughout this section $n$ counts points, $1\le m\le n$ is integral and $0<\theta\le1/8$. All hits refer to the original open balls.
+
+\begin{theorem}[Local structure after sampling]\label{thm:private-shapes}
+There is a set of $O((n/m)\ln(2/\theta))$ labels after whose selection every missed trace has the following property. In \emph{every} ball of radius $r>0$ its local hits are within $\theta r$ of a circle or line, with fewer than $m$ exceptions. Positions may repeat.
+
+On distinct sites of spread $S$, a further $O((n/m)\ln((2+\ln S)/\theta))$ labels give a second property. Take any apex $z$ and $0<r\le u$. If at least $m$ hits have distance at most $\theta r/2^{24}$ and at least $m$ have distance at least $2^{24}u/\theta$, the directions of hits at distances in $[r,u]$ fit within chord distance $\theta$ of one antipodal pair, with fewer than $m$ exceptions. With only $L$ possible pairs of dyadic scale bins the logarithm can be replaced by $\ln(2L/\theta)$.
+
+On distinct rational sites with $B$ bits per numerator and denominator fix $K\ge1$ real functions $Y(p)=a+w\cdot p+h\|p\|^2$. A further $O((n/m)\ln(2+BK))$ labels ensure that for \emph{every} $z$, listed $Y$ and real offset $b$, the positive distances $\rho=\|p-z\|$ of the remaining hits satisfy
+\[
+ T^{-1}M(\rho)\le |Y(p)-b|\le T M(\rho),\qquad
+ M(\rho)=\max\{a_0,a_1\rho,a_2\rho^2\},\qquad T=4096 ,
+\]
+apart from at most $4(m-1)$ labels and two intervals $[v,T^3v]$. The coefficients $a_j$ are nonnegative and private to this comparison. The dictionary need have no separation or coefficient bound.
+\end{theorem}
+
+The absolute exception count is measured against the whole trace. The circle, axis and coefficients may all change with the trace and the local test. In particular a projection onto one of the circles could change the trace. The two radial intervals can hold many labels. A sublist obeying $C^{-1}d\rho^\alpha\le |Y-b|\le Cd\rho^\alpha$ for $d>0$, $C\ge1$, $\alpha\notin\{0,1,2\}$ has, apart from the same exceptions, at most five radial bands of ratio $\max(T^3,(TC)^{2/\min_{j=0,1,2}|\alpha-j|})$. Indeed compare separately with each winning monomial.
+
+\begin{lemma}[Sampling shared supports]\label{lem:support-sample}
+Let a bounded-VC family on $n$ labels be covered by $G$ groups. In a group each trace $I$ has a probability law $\nu_I$ supported on it with maximum atom at most $C/m$, and any two satisfy $\nu_I(J)+\nu_J(I)\ge c>0$. One strong net of size
+\[
+                  O_{c,C}\big((n/m)\ln(2+Gm/n)\big)
+\]
+suffices, with dependence also on the VC bound.
+\end{lemma}
+\begin{proof}
+For any distribution $\pi$ on the group, $\sum\pi_I\pi_J\nu_I(J)\ge c/2$. Finite minimax gives a mixture $\nu$ of the laws assigning mass at least $c/2$ to every member. A constant number of independent draws hits the group with probability at least $1/2$. Give every label an independent Poisson count of mean $p=C'\ln(2+Gm/n)/m$. For this group thin the counts with probabilities $m\nu(x)/C$. The resulting sample has law $\nu$ and Poisson size of mean $mp/C$. By the lower tail and independent constant-size blocks, the original sample fails on this group with probability $O(\exp(-\Omega(mp)))$. Repair every failed group with constantly many labels. Linearity of expectation gives the bound.
+\end{proof}
+
+\ifproofdetails
+\input{chapters/11-local-tests}
+\else
+For the circle test charge a cube containing the patch to a merge in a nested grid. At least $m$ labels lie outside every sufficiently fine child. Each charged cube supplies disjoint quartets with a large minor after lifting to $(1,p,\|p\|^2)$. Record constantly many rounded quartets. Two members of one group cannot have nearly disjoint supports, since this would give two independent small evaluations on a quartet. For directions, the inner, outer and two middle sets each supply one list. Cancel the remaining linear coefficient between two balls. For radial profiles use the four magnitudes $1,\rho/r,\rho^2/Q,|Y-b|/s$ and charge a group only when each dominates on $m$ hits. Taking coordinatewise least feasible weights for the first three magnitudes gives the envelope. The \derivation{11-local-tests}{proof of the three tests} includes the real-coefficient bin count and the normalization used in the minor argument.
+\fi
+
+\lead{An inverse statement for logarithmic scales}
+At threshold $k$, set $R=n/k\to\infty$. Suppose the transversal is at least $cR\ln R$ for a fixed $c>0$. For any fixed $\epsilon>0$, some $\delta>0$ has the following consequence. There remains a family of transversal at least $(c/2)R\ln R$ satisfying the first test with $\theta=R^{-\delta}$, $m=\ceil{\epsilon k}$. For $B,K\le R^\delta$ all three tests hold on this \emph{same} family. Indeed $\ln S=O(B)$ and the cost of the union of the three sets is at most half the assumed cost on taking $\delta$ sufficiently small. The loss can be made any fixed positive fraction. One can prescribe the dictionary before forming this family. In Section~\ref{sec:scale-information} we retain this structure on many restrictions at once.
+\sources{The \frontierdir{c2-private-cones}{private-apex argument}, \frontiersrc{c2-private-cones/circles}{local circles} and \frontierdir{c2-radial-profiles}{radial profiles}.}

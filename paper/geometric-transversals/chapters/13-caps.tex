@@ -1,0 +1,105 @@
+\subsection{A local classification by the maximum polygon size}\label{sec:ridge-cap}
+Write $W_q(k)=\max W(F)$ over convex three-polytopes on $k$ vertices with polygon sizes at most $q$. The local input to Theorem~\ref{thm:facet-defect} is $\binom{k}2-W_q(k)$. This optimization concerns one facet at a time.
+
+\begin{theorem}[Cofacial pairs]\label{thm:cofacial}
+For every fixed integer $q\ge3$ one has $W_q(k)=a_q k+O_q(1)$ with
+\[
+ a_q=\begin{cases}
+ q & 3\le q\le5,\\
+ 3/2+3q/4 & 6\le q\le11,\\
+ (q+9)/2-(q\bmod2)/(2(q-6)) &12\le q\le23,\\
+ q/2+4+9/(q-6)& q\ge24 .
+ \end{cases}
+\]
+At $q=3$ the exact answer is $3k-6$, and
+\[
+              W_4(k)=3k-6+\min(k-2,\floor{3k/2}-6)-[k=9].
+\]
+For $q\ge24$ and $k\ge10(q-6)+12$,
+\[
+               W_q(k)\le a_q(k-12)+30 .
+\]
+Equality holds exactly when $h=(k-12)/(q-6)$ is integral and $qh$ is even. Every equality example is cubic. The coefficient also holds in the cubic subclass along every sufficiently large even order. At fixed $q\ge24$, within $s$ pairs of this bound all but $O_q(s+1)$ of the triangular regions of the polar subgraph on vertices of degree at least seven have the three-arm form described below. All but $O_q(s+1)$ of those high vertices have degree $q$ in the polar.
+\end{theorem}
+
+\begin{theorem}[Finite corrections]\label{thm:cofacial-finite}
+Put $r=q-6$, $R=k-12=mr+b$, $0\le b<r$. The following are sufficient starting values for exact formulas.
+\begin{enumerate}[leftmargin=1.7em]
+\item For $q=13,15,17,19,21$ take $m\ge43,25,30,41,53$ respectively. Then
+\[
+ W_q(k)=54+\frac{(q+9)R-b(r-b)}2-\ceil{\frac{m+[b\ \mathrm{odd}]}2}.
+\]
+\item For $q=23$ and $m\ge43$,
+\[
+ W_{23}(k)=\floor{\frac{84+32R-m-T_{23}(b)}2},
+\]
+where $T_{23}$ in order from $b=0$ to $16$ is
+\[
+ (0,15,26,37,46,55,60,65,68,69,66,63,58,51,40,29,16).
+\]
+\item For $q\ge25$ and $m\ge10$,
+\[
+      W_q(k)=30+7R+\floor{\frac{m(r^2+18)+T(b)}2},\qquad
+      T(b)=
+      \begin{cases}
+         0,3,10,17,28,39 & b=0,1,2,3,4,5,\\
+         b^2+18 & b\ge6 .
+      \end{cases}
+\]
+At $q=24$, $m\ge10$, the same right side is an upper bound with equality proved except possibly for $m\equiv5\pmod{12}$ and $b=8$.
+\end{enumerate}
+\end{theorem}
+For example, the constant loss at $q=23$, $b=0$ from the odd formula at smaller caps is twelve pairs. At $q=26$, $k=222$, the result is 3649 against a linear bound of $3694.5$. The free four-dimensional problem cannot be solved just by adding these separate local optima.
+
+\lead{Small caps}
+Triangles give the Euler count. With only triangles and quadrilaterals, let $Q$ count quadrilaterals. Then $W=3k-6+Q$, and the numbers of triangles and edges give the two bounds on $Q$. At nine vertices seven quadrilaterals would make a bipartite sphere quadrangulation with at least five vertices on one side, requiring at least 15 edges instead of 14. The tetrahedron, square pyramid, triangular prism and cube handle $k=4,5,6,8$. For seven polarize the octahedral graph after deleting one edge. After deleting any two vertices the original multipartite graph has no bridge, so 3-connectivity persists. For nine insert a vertex adjacent to three successive corners of a cube face. For $k\ge10$ take the bipartite incidence graph of vertices and faces of a wheel with rim length $s\ge4$, optionally adding a diagonal in the exterior before taking incidences. This gives $2s+2$ or $2s+3$ vertices and all faces quadrilateral. After two deletions use primal or dual connectivity if both are on one side. With one of each removed, each surviving primal edge still has an incident face and each surviving face a vertex. This proves $a_4=4$ and gives $L\ge k-6+8/k+[k=9]/k$ for the preceding priority bound at $k\ge8$.
+
+For $q=5$, $\sum(s-2)=2k-4$ gives $W\le5k-10$. Glue successive dodecahedra on a pentagonal face. The boundary cycle still links the two sides after any two deletions. For $6\le q\le12$ use the dual of a triangulated cylinder with six vertices per ring and a cone at each end. Split each annular cell into the triangles
+\[
+  (i,j),(i+1,j),(i,j+1)\qquad\text{and}\qquad
+  (i+1,j),(i,j+1),(i+1,j+1).
+\]
+Color by type and $i+2j\bmod3$. Each interior vertex sees all six colors. In the cubic dual truncate vertices of $q-6$ colors away from the two ends. This creates triangles and adds one side per cut incidence to the old polygons. All but boundedly many faces are triangles or $q$-gons, attaining the coefficient of the elementary diagonal estimate. These orders have bounded gaps. Inserting a star in a primal face preserves the cap and 3-connectivity and changes the count by $O_q(1)$, filling the gaps here and below.
+
+\lead{The polar identity}
+In the simple 3-connected plane polar graph $H$, let $d_x$ denote vertex degrees, $E$ the sum of face sizes minus three per face, and $N$ the number of degree-four or degree-five vertices. Then
+\[
+  2W=\sum_x d_x(d_x-2),\qquad \sum_x(d_x-2)=2(k-2),\qquad
+                     \sum_x(6-d_x)=12+2E.
+\]
+Split the vertices at a degree threshold into $h$ high vertices $U$ and $\ell$ low vertices $L$. Put $S_X=\sum_{x\in X}(d_x-2)$, $c$ the number of components induced on $L$. For $h\ge3$ the defects
+\[
+ D_1=3h-6-e(U),\quad D_2=2h-4-c,\quad D_3=e(L)-\ell+c,\qquad D=\sum D_i
+\]
+are nonnegative. For $D_2$ contract low components. Each touches at least three high vertices and the simple bipartite edge bound applies. At threshold seven write $s_x=d_x-6$ on $U$. Then
+\[
+\begin{split}
+ 8h-(S_U-S_L)&=20+2D,\qquad R=\sum_U s_x+D,\\
+ {\cal L}:=108+(q+9)R-2W
+    &=\sum_U s_x(r-s_x)+(r+3)D+2(E+N).
+\end{split}                                                    \tag{1}\label{eq:hub-count}
+\]
+The first two identities hold at any threshold. The last uses that $(6-d)(d-3)/2$ is one at degrees four and five and zero at three and six. Another useful identity, summing over all thresholds $j=4,\ldots,q$, is
+\[
+ \tfrac{q+9}{2}(k-2)-6-W
+   = E+\tfrac14\sum_{j=4}^{q}\big(8h_j-S_{U_j}+S_{L_j}\big).
+\]
+Indeed $\sum h_j=\sum(d_x-3)$ and $2W=3S+\sum S_{U_j}$ for $S=2(k-2)$. With at most two high vertices the low graph is connected, so $S_U-S_L\le0$. This gives the universal coefficient $(q+9)/2$. It is sharp precisely at the even caps from 12 through 24.
+
+\lead{What makes the two breaks}
+At threshold seven, when $D=0$, the high graph is a triangulation with one low tree in each face. Even the parity of its corner loads matters. Through cap 23, odd target degrees require positive average cost in $E+N$. At 23, Euler curvature forces additional costs even when all high degrees reach the cap. From 24 on it is more efficient to count leaves of the low components. This controls long arms even when the polar has nontriangular faces.
+
+\ifproofdetails
+\input{chapters/13-polar}
+\input{chapters/13-curvature}
+\input{chapters/13-attainment}
+\else
+For odd $q$, the number of odd high degrees is at most $2(E+N)+5D$, with $5D$ replaced by three when $D=1$. A low tree inside a triangular region has at most one point joined to all three corners. If present, its remaining branches are paths along the three edges. Counting odd corner increments pays for the high-degree parity. Concentrating $s(r-s)+[s\ \mathrm{odd}]$ into full parts and one remainder gives the first finite bound. At 23, a corner with $i>0$ low neighbors costs at least $\max(i-3,[i\ \mathrm{even}])$ in the distribution of $2(E+N)$ on tree faces. Summing the curvature term $2(6-j)$ at vertices of core degree $j$ contributes 24 in a triangulation. The two smallest remainders require a further count at adjacent vertices.
+
+For $q\ge24$ the low-vertex count gives
+\[
+ W\le a_q(k-12)+30-(a_q-4)D_1-(a_q-5)D_2-(a_q-8)D_3 .
+\]
+Changing the degree threshold to twelve reduces the off-lattice optimization to a convex bonus $(s-3)(s-6)/2$ for $s\ge6$. A single smaller hub supplies the exceptional entries of $T$. The lower bounds insert a root in each triangular face, joined to its three corners. Repeated stacking on a fixed boundary edge lengthens a path and increases both endpoint degrees by one. Certified disk pairs have matching boundary loads, so inserting copies of their intervening strips preserves the required degrees. The number of vertices and the cofacial count are affine at each certified step. The \derivation{13-polar}{polar estimates}, \derivation{13-curvature}{curvature calculation} and \derivation{13-attainment}{all-order constructions} give the full proof, including the stability assertion.
+\fi
+\sources{The \frontierdir{c6-small-ridge-exact-defect}{quadrilateral count}, \frontierdir{c6-ridge-length-phase-transition}{colored cylinder}, \frontierdir{c6-dual-threshold-ridge-saturation}{threshold identity}, \frontierdir{c6-large-ridge-caps-cubic}{cubic construction} and \frontierdir{c6-all-ridge-cap-coefficients}{general estimates}. The exact small-cap calculation gives the coefficient four at cap four. The \frontierdir{c6-exact-large-cap-residues}{large-cap seeds}, \frontierdir{c6-middle-cap-exact}{first strips and fold}, \frontierdir{c6-odd-cap-strips}{odd strips} and \frontierdir{c6-cap23-all-residues}{cap-23 disks} certify the finite corrections.}

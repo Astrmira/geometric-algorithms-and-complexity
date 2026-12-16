@@ -1,0 +1,129 @@
+\section{What can a short report preserve?}\label{sec:short-reports}
+
+The message sent to another factor and the one used to make a final decision have different objectives. Their distinction can be seen with five input values. In this section $p\in[1/2,1)$, $q=1-p$, $\tau=q/p$, and the score law $\mu$ is centered on $[-1,\tau]$. Every such law is attainable by using rows $(1-x/\tau)d\mu$ and $(1+x)d\mu$. Let $X'= \mathbb E[X\mid Z]$ be a possibly randomized coarsening and $\nu$ its law. Use independent child draws to define
+\[
+ \varphi(z)=\sqrt{(1-z)(1+\tau z)},\quad g(x)=\sqrt{(1+x)(1-x/\tau)},\qquad
+ F(\mu,\nu)=\iint\varphi(xy)\,d\mu(x)d\nu(y).
+\]
+Write $F(\mu)=F(\mu,\mu)$ for the single-factor affinity and $G(\mu)=\int g\,d\mu$ for ordinary channel affinity. For a terminal decision write $U=\mathbb E X_+$ and $D=\mathbb E|X-\widetilde X|$ for an independent copy $\widetilde X$. Its star value is $1/3+UD^2/2$.
+
+\subsection{Where randomization helps}
+
+\begin{theorem}[One split suffices]\label{thm:one-split}
+For $N$ ordered posterior atoms and at most $m$ reports, the minimum single-factor affinity is attained by deterministic contiguous bins. The maximum terminal star value is attained by contiguous quantile bins with at most one split atom. It can be computed exactly on rational data in $O(mN^3)$ arithmetic operations and $O(mN)$ space. A split can be necessary.
+\end{theorem}
+
+\begin{proof}
+Sort the report means and keep their masses. Transfer them to successive intervals in increasing quantiles of the original score. Every upper tail at a bin boundary now has the largest possible first moment for its mass, by moving weight up the ordered score list. Linear interpolation between the common mass breakpoints proves convex ordering of the report means. Thus $U,D$ cannot decrease and $F$ cannot increase, by applying the relevant convexity or concavity to each child separately.
+
+For the factor objective, expand
+$\varphi(z)=1-\sum_{j\ge1}a_jz^j$ by substituting $(1-\tau)z+\tau z^2$ into $1-\sqrt{1-u}$. The $a_j$ are nonnegative and sum to one by monotone convergence at one, so the expansion is absolutely uniform. It gives the identity
+\begin{equation}\label{eq:factor-tangent}
+   2F(\mu,\nu)-F(\mu)-F(\nu)
+                =\sum_j a_j\left(\int x^j\,d(\mu-\nu)\right)^2.
+\end{equation}
+Hold one child's channel at a current partition. The mixed affinity is the sum over new bins of their mass times a concave function of their mean. Each term is concave in the bin's mass and first moment by the perspective operation. Moving a cut inside an atom until it hits an endpoint or the neighboring cut can therefore be done without increasing the mixed affinity. Drop empty bins and repeat. By~\eqref{eq:factor-tangent} the resulting deterministic bins have no larger actual factor affinity. More generally minimizing the mixed sum by ordinary interval partitioning, including the old cuts among the permitted choices, is a monotone improvement rule. For example the \frontierdir{b3-factor-tangent}{eight-atom comparison} moves the best ordinary affinity cuts $(5,7)$ to $(4,6)$ and strictly lowers the factor affinity.
+
+For the terminal problem normalize total mass to one. Let $A(t)$ be the first moment of the lowest $t$ quantiles. For cuts $0=t_0\le\cdots\le t_m=1$,
+\[
+ U=\max_j(-A(t_j)),\qquad
+ D=2\sum_{j=1}^m\big[t_{j-1}A(t_j)-t_jA(t_{j-1})\big].
+\]
+The first identity takes the best upper tail. For the second, sum differences between each bin and all earlier ones. Select a cut attaining the maximum in $U$. Fix it and move every other interior cut in turn. The objective $D$ is affine until the cut meets an atom endpoint or another cut. One endpoint preserves or increases $D$, and the selected tail remains available. Coincident cuts are dropped. Only the selected cut may now split an atom.
+
+Precompute maximum partial sums of the determinant terms in both directions at whole-atom endpoints for each number of bins by interval dynamic programming. Fix the two neighboring whole endpoints and the number of bins to the left. For the selected cut $t$ between them, each atom interval gives affine functions $u(t)=-A(t)$ and $d(t)$ equal to the best $D$ with the given outer data. Maximize $u(t)d(t)^2$ by testing endpoints and any interior zero of $u'd+2ud'$. A zero of $d$ cannot improve a nonnegative maximum. The best selected tail cannot overestimate the true objective, and some optimal partition is captured. Refinement cannot hurt, so use $\min(m,N)$ bins, handling one bin directly. Enumerating the two neighbors, the split atom and the allocation proves the complexity.
+
+Take masses $(10,10,4,11,7)/42$ and scores $(-715,-85,125,335,545)/1000$ at $p=13/25$. All $3^5$ deterministic maps have maximum $6535/18522$. Keep the first atom alone, group the second with $1/9$ of the third and put the remainder in the last bin. The algorithm gives the strictly larger optimum $52933607/150028200$.
+\end{proof}
+
+For whole atoms alone a faster $O(mN^2)$ procedure is available. A bin $[i,j]$ loses $2\sum_{i\le s<t\le j}w_s w_t(x_t-x_s)$ in $D$, obtainable from prefix sums. This cost is Monge since the quadrangle difference is the sum over the two outer strips. Only the possible bin crossing zero loses in $U$, by the smaller absolute first moment on its two sides. Precompute prefix and suffix programs on both signs, then enumerate this bin and the allocation, including no crossing.
+
+\subsection{A metric and the optimal distribution of bins}
+
+\begin{theorem}\label{thm:factor-loss}
+Let $v=\mathbb E X^2$, $v'=\mathbb E(X')^2$. Then
+\[
+ \frac{\tau^{3/2}}{1+\tau}(v^2-(v')^2)
+       \le F(\nu)-F(\mu)
+       \le\sqrt{\tau}(v+v')\,[G(\nu)-G(\mu)] .
+\]
+The worst minimum loss over all channels with an $m$-report budget is $\Theta_p(m^{-2})$. For a continuous positive density $\rho$ bounded away from zero on a compact interior interval $I$ supporting $\mu$, put
+\[
+       w(x)=\rho(x)\int\frac{(1+\tau)^2y^2}{4\varphi(xy)^3}\,d\mu(y),
+       \qquad A=\int_I w^{1/3}.
+\]
+The optimal loss is asymptotic to $A^3/(12m^2)$. An interval partition into $m$ bins is asymptotically optimal exactly when, with $b_j=m\int_{I_j}w^{1/3}/A$,
+\[
+                     \frac1m\sum_j (b_j-1)^2(b_j+2)\to0 .
+\]
+\end{theorem}
+\begin{proof}
+We have $-\varphi''=(1+\tau)^2/(4\varphi^3)$ and $\varphi\le(1+\tau)/(2\sqrt\tau)$. Also $\varphi(xy)^2\ge\tau g(x)^2$ by concavity of the square in $y$ and checking $-1,\tau$. Thus the negative curvature in $x$ lies between $2\tau^{3/2}y^2/(1+\tau)$ and $\sqrt\tau\,y^2(-g''(x))$. Apply Jensen conditionally, coarsening one child at a time, and use $\mathbb E\operatorname{Var}(X\mid Z)=v-v'$. Endpoints follow by continuity.
+
+In posterior coordinates $t=p(1+x)$, cut $[0,1/2]$ at $(j/n)^4/2$ for $0\le j\le n=\lfloor m/2\rfloor$, and mirror. The negative curvature of $\sqrt{t(1-t)}$ on the lower half is at most $2^{3/2}$ times that of $\sqrt t$. On $[a,b]$ the maximum chord gap of $\sqrt t$ is $(\sqrt b-\sqrt a)^2/(4(\sqrt a+\sqrt b))$. Each conditional Jensen gap of $\sqrt{t(1-t)}$ is therefore at most $1/n^2$. Since $v\le\tau$, this gives loss at most $2\tau^{3/2}/(n^2\sqrt{pq})$. For a uniform score on $[-a,a]$, $0<a<\tau$, any $m$ reconstruction values have mean square error at least $a^2/(3m^2)$ by assigning to nearest values and summing cubed lengths. This also bounds randomized maps from below. A midpoint grid with $N\ge2m$ points has error at least $a^2/(12m^2)$ by coupling to the continuous law in $L^2$, and has variance bounded below. Apply the first inequality.
+
+For the interior law, quantile rearrangement reduces both randomized and deterministic optimization to intervals. Positive density and the first bound force loss at least a constant times $\sum |I_j|^3$. Hence any partition of loss $O(m^{-2})$ has mesh tending to zero. On a bin with mean $x_j$, the weighted squared deviation is $\rho(x_j)|I_j|^3/12+o(|I_j|^3)$ uniformly. Taylor expansion of each child in turn has zero linear contribution. The opposing already-coarsened measure can be replaced in its curvature by $\mu$ with uniform error $o(1)$ by the mesh bound. The two halves give loss
+\[
+ (1+o(1))\,\frac1{12}\sum_j\left(\int_{I_j}w^{1/3}\right)^3 .
+\]
+Equal integrals attain the lower bound by convexity. Since $\sum b_j=m$, the normalized excess is the stated sum by expanding the cube. Conversely that condition forces vanishing mesh, so the same expansion applies.
+\end{proof}
+
+\subsection{When information loss controls factor loss}
+
+Let $Y=p(1+X)$ be the posterior probability, of law $P$, and $Y'=\mathbb E[Y\mid Z]$. With binary entropy $h$, the information loss in nats is $\ell=\mathbb E[h(Y')-h(Y)]$. Define
+\[
+  B_P(t)=\int\varphi((t/p-1)(u/p-1))\,dP(u),
+  \qquad
+  J_f(a,b;s)=f(sa+(1-s)b)-sf(a)-(1-s)f(b).
+\]
+
+\begin{theorem}[Two-point inverse and sharp endpoint rates]\label{thm:entropy-guard}
+For a fixed report law the least $L$ such that $F(\nu)-F(\mu)\le L\ell$ for every randomized coarsening is
+\[
+     L=2\sup_{\substack{a,b\in\supp P,\ a<b\\0<s<1}}
+             \frac{J_{B_P}(a,b;s)}{J_h(a,b;s)}
+\]
+with zero for a constant report. It may be infinite. Uniformly over all channels the loss is $O_p(\sqrt\ell)$ and this order is sharp even for strictly positive rows.
+
+Suppose $p>1/2$ and $\Pr\{Y\le u\}\le C u^\alpha$ near zero with fixed constants and $\alpha>0$. The sharp uniform upper order for this class, allowing constants depending on the tail bound, is
+\[
+ \begin{cases}
+ O(\ell^{(2\alpha+1/2)/(\alpha+1)}),&0<\alpha<1/2,\\
+ O(\ell),&\alpha\ge1/2 .
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+The loss from coarsening one child is the Jensen gap for $B_P$. Conditioning on any output fixes the mean. A law of fixed mean decomposes into two-point laws of that mean and the possible atom at the mean. Indeed couple the negative and positive distances from the mean as measures weighted by their absolute distances. For distances $u,v>0$, a matched distance mass $d$ uses input masses $d/u,d/v$. Thus the displayed supremum bounds the one-child gap divided by $\ell$. Identity~\eqref{eq:factor-tangent} bounds the two-child loss by twice this gap.
+
+Conversely, draw a small submass with relative portions $s,1-s$ from neighborhoods of $a,b$ and merge it to one output. Outside it keep the input scores. As the neighborhoods shrink the ratio of one-child loss to entropy loss tends to the indicated two-point ratio. Randomly applying this operation with probability $\delta$ and keeping the other reports tagged scales both one-child and entropy losses by $\delta$. The correction in~\eqref{eq:factor-tangent} scales by $\delta^2$. Letting $\delta\downarrow0$ proves exactness.
+
+For the universal bound the square-root probability vector $(\sqrt t,\sqrt{1-t})$ changes in squared Euclidean distance by at most the Bernoulli divergence, by Jensen applied to the logarithm of the affinity. The product of its coordinates is 1-Lipschitz in the unit disk. Therefore $G(\nu)-G(\mu)\le\sqrt{\ell/(pq)}$ by Cauchy--Schwarz. Apply Theorem~\ref{thm:factor-loss}.
+
+For the refined bound set $A_\tau=(1-\tau^2)(1+\tau^3)/2$. We have $\varphi((t/p-1)(u/p-1))^2\ge A_\tau(t+u)$. When both scores are nonpositive, use $1-(1-t/p)(1-u/p)\ge(t+u)/(2p)$. Otherwise their product is in $[-\tau,\tau^2]$, where the endpoint minimum suffices. Consequently
+\[
+ -B_P''(t)\le C_p\int(t+u)^{-3/2}\,dP(u).
+\]
+In particular if $\mathbb E Y^{-1/2}<\infty$, comparison with $-h''(t)=1/(t(1-t))$ gives the explicit linear bound
+\[
+ \Delta F\le
+ \frac{(1+\tau)^2}{3\sqrt3\,p^2 A_\tau^{3/2}}\,
+       \mathbb E Y^{-1/2}\ \ell,
+\]
+using $\max_{r\ge0}r/(1+r)^{3/2}=2/(3\sqrt3)$ and the one-child bound.
+
+For the tail assumption put $\beta=\min(\alpha,1/2)$. Summing dyadic shells from $u\le t$ up to a constant gives $-B_P''(t)=O(t^{\beta-3/2})$ for small $t$. This argument still gives $O(1/t)$ at the endpoint $\beta=1/2$. Write
+\[
+        D(t)=\mathbb E[(t-Y)_+-(t-Y')_+]\in[0,t\Pr\{Y\le t\}].
+\]
+The Jensen gap of any of these concave functions is the integral of its negative curvature times $D(t)$, by integrating the hinge representation, first on interior intervals and then by monotone convergence. For $\beta=1/2$ compare directly to the entropy curvature. For $0<\alpha<1/2$, the integral up to $a$ costs $O(a^{2\alpha+1/2})$ and above $a$ it costs $O(a^{\alpha-1/2}\ell)$. Choose $a=\ell^{1/(\alpha+1)}$.
+
+For sharpness put masses $b/2,b/2$ at $u,3u$ and $1-b$ at $(p-2bu)/(1-b)$, where $b=b_0u^\alpha$ with $b_0>0$ small. Use $\alpha=0$ for the universal claim. Merge the first two atoms. Entropy loss is $b((3/2)\ln3-2\ln2)u+O(bu^2)$. The contribution where both children belong to the merged part is asymptotic to
+\[
+ b^2\sqrt{(1+\tau)/p}\left(2-\frac{\sqrt2+4+\sqrt6}{4}\right)\sqrt u .
+\]
+All other conditional Jensen gaps are nonnegative. These rows are strictly positive and have the required uniform tail bound. For $\alpha\ge1/2$ one can also use any fixed nonconstant interior channel and randomly merge a vanishing tagged fraction, giving linear loss. The proof concerns one factor. Accumulation under repeated updates requires a further stability estimate such as the contraction proved above.
+\end{proof}
+
+\sources{\frontierdir{b3-terminal-quantile-channels}{Ordered terminal reports}, \frontierdir{b3-factor-tangent}{tangent identity}, \frontierdir{b3-factor-optimal-coarsening}{optimal interior spacing} and \frontierdir{b3-conditional-entropy-factor-safety}{entropy estimates}. The single-split optimization, stability test, two-point converse and sharp tail orders extend these calculations.}

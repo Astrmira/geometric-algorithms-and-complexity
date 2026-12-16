@@ -1,0 +1,18 @@
+Let $E$ be the incidence matrix minus the constant $1/p$ and $m=bp$. For the full plane, $E^\top E$ is block diagonal with blocks $pI-\mathbf1\mathbf1^\top$ by unique intersection of nonparallel lines. Restriction to any sites gives $\|E\|\le\sqrt p$. For the product problem Fourier transformation in the two label coordinates diagonalizes the translation permutations. The constant block vanishes and the remaining blocks are $(\chi(xj))$, up to conjugation, giving norm $\sigma$. This calculation also works for labels in a nonzero finite vector space containing all products, using its order for $p$ in the centering and its nontrivial additive characters.
+
+For a matrix $B$ with at most $k$ distinct columns,
+\[
+               |\langle E,B\rangle|\le\|E\|\sqrt k\,\|B\|_F
+\]
+by grouping identical columns and Cauchy--Schwarz. Normalize the nonzero column factors of the prediction by their largest absolute coordinate. There are $2r$ choices of coordinate and sign, giving affine tests on parameters in dimension $r-1$ in each chart. Zero factors give one extra type. Perturb the constants towards the tie convention and then to general position without changing the finitely many signs. The parameter points can be moved slightly inside open sign cells to avoid all cutting boundaries.
+
+At each dyadic $t\le n$ use a $1/t$-cutting \cite{ChazelleCut} with $O_r(t^{r-1})$ simplices each crossed by at most $n/t$ test hyperplanes. If fewer than $t$ nonconstant tests occur, use their arrangement. In every occupied cell choose one actual prediction as a representative. Each representative at $t>1$ has one parent at $t/2$, selected at its parameter. The increments have $O_r(t^{r-1})$ types and squared Frobenius norm at most $2nm/t$ when followed from the final cells. No nesting is needed. At the finest scale $T$, replace the representative by either the intersection or the union of all predictions in the cell, with the same bounds. The two resulting brackets $S^\pm$ satisfy
+\[
+             |\langle E,S^\pm\rangle|
+                        \ll_r\|E\|\sqrt{nm}\,T^{(r-2)/2}
+\]
+by geometric summation including the scale one representative. Bound the true incidence contribution by nonnegativity between the brackets. Changing the uniform term costs at most $nm/(pT)$. After division by $nb$ this yields
+\[
+            |R-D|\le T^{-1}+O_r\!\left(\|E\|\sqrt{p/(nb)}\,T^{(r-2)/2}\right).
+\]
+For general sites take the largest dyadic at most $(nb/p^2)^{1/r}$ when this is at least one. For $n=qp$ take the largest dyadic at most $(qb/\sigma^2)^{1/r}$. Both choices are at most $n$ since there are at most $p+1$ directions and $\sigma^2\ge\max(q,b)$ in the product case.

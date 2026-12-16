@@ -1,0 +1,72 @@
+\subsection{Pricing an odd cut in a quotient space}\label{sec:odd-quotient}
+For the second kind of cut, one can tell when the search for a
+violated inequality has exhausted all witnesses. Give
+$(1,B_{e\cdot})\in\F_2^{1+n}$ cost $z_e$ and $(0,e_i)$ cost
+$1-x_i$, where $e_i$ is a unit vector. Let $V_0$ be the span of
+the zero-cost vectors. Pass to the quotient by $V_0$, of dimension
+$r$, and denote by $t$ the image of $(1,0)$.
+
+\begin{proposition}\label{prop:odd-quotient}
+The minimum left side of an odd-row cut equals the shortest
+additive path from zero to $t$ with the given generator costs in
+the quotient. It uses at most $r$ positive-cost generators.
+If $t\ne0$ and $b$ is the first cost at which the generators of
+cost at most $b$ span $t$, the minimum lies in $[b,rb]$.
+In particular every violation forces a relation among the images
+of the generators costing less than one and $t$.
+\end{proposition}
+\begin{proof}
+In the original space, a sum equal to $(1,0)$ chooses an odd set
+of rows and exactly its boundary vertices. Any path in the quotient
+lifts to such a sum after deleting repeated pairs of generators and
+adding a zero-cost correction. Deleting any remaining dependent
+sublist also preserves the sum and decreases cost for positive
+generators. This proves the equality and the length bound. Apply
+the same deletion within the first spanning cost level for the
+upper estimate. A cheaper path would contradict its definition.
+\end{proof}
+
+Gaussian elimination records the free corrections. Processing each
+positive generator once, updating the best price at each of the
+$2^r$ sums from the preceding table, gives exact separation in
+$O((n+m)2^r)$ arithmetic operations after elimination, with identical
+projected generators reduced to a cheapest one. Rank can grow when
+the fractional optimum changes. No bound on the number of calls to
+this procedure or on their largest rank follows from a short last call.
+
+\begin{proposition}\label{prop:pinned-closure}
+For the two \frontierdir{b2_pinned_lp}{fixed 28-equation inputs}
+on 21 variables, use the recorded occurrence copies and consistency
+edges with two contradictory blocks. On the resulting $n=520$ sites
+and $m=468$ triples impose $\sum x_i\ge430$, the local parity hulls
+and all odd-row cuts. The two minima of $\sum z_e$ are respectively
+$4$ and $8$. Both are attained by binary assignments.
+\end{proposition}
+\begin{proof}
+Here are the finite certificate details. Use coordinates $w=(x,z)$.
+The first inequality is $-\sum x_i\le-430$. For every triple, in
+the recorded vertex order followed by its residual, use the eight
+sign vectors $a\in\{-1,1\}^4$ with an odd number $j$ of positive
+entries in lexicographic order, imposing $a\cdot w_{\rm local}\le j-1$.
+These are valid on all even assignments and hence on the local hull.
+Append for each listed odd subset $Y$ the row
+$\sum_{\partial Y}x_i-\sum_Y z_e\le|\partial Y|-1$.
+Write this list as $Aw\le f$. With nonnegative row, lower-box and
+upper-box multipliers $y,l,u$, respectively, the exact checks are
+\[
+        l-u-A^\top y=(0^n,1^m),\qquad
+        -\mathbf1^\top u-f^\top y=\sum z_e .
+\]
+The original nine cuts on the first input give value four. The
+original 57 cuts on the second give $20/3$ for that restricted LP.
+The second input admits a different certificate with 41 cuts giving
+eight. Its binary witness has residual support
+$\{212,213,215,216,426,427,428,429\}$ in zero-based numbering.
+In both integral certificates the assignments obey the weight row
+and the residuals are exactly the triple parities. They therefore
+satisfy every odd-row cut, while the displayed dual identity needs
+only the listed rows. The script
+\file{experiments/verify_full_odd_closure.py} reconstructs the three
+systems and checks the identities over the rationals. The number
+of cuts by itself does not order the bounds.
+\end{proof}

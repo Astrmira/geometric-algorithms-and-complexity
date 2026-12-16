@@ -1,0 +1,198 @@
+\section{Which thresholds can share one order?}\label{sec:common-order}
+The order of the labels matters even when their number is fixed.
+To separate the cost of storing lengths from the geometry that realizes
+them, order $N$ labels and partition this order in each layer $j$ into
+consecutive blocks of length at most $m_j\ge2$. Impose
+$\prod_j m_j\le N^C$ for fixed $C\ge1$. A query takes in each layer
+at most one interval in one block and at most one extra singleton, and
+unites the results. Allow all combinations. We compute $H$ and
+$K_\eta$ within this class. A digital path or a geometric family can
+restrict the combinations, in which case the lower bounds need a new
+realization argument.
+
+\subsection{Away from a critical exponent}
+\begin{theorem}\label{thm:menu-bands}
+On each fixed band $N^a\le r\le N^b$ with
+$C/(h+1)<a\le b<\min(1,C/h)$, $h\ge1$, one table attains
+$H(r)=(h+o(1))N/r$ uniformly to relative error $o(1)$.
+For finitely many such bands put $u_i=\lceil\eta h_i\rceil$ and
+\[
+ A(J)=\sum_{j=1}^{\max_{i\in J}u_i}\max_{i\in J:\ u_i\ge j} b_i.
+\]
+Serving even the upper endpoints in $J$ requires $A(J)\le C$.
+If all $\eta h_i$ are nonintegral and all nonempty groups avoid
+$A(J)=C$, the eventual minimum menu size is the least number of
+parts in a partition into groups of cost $A(J)<C$.
+\end{theorem}
+An isolated exponent uses $r=\lceil N^a\rceil$ when $a=b$.
+\begin{proof}
+Sort capacities in decreasing order, padding with zeros if necessary.
+With $D\le C\log_2 N$ layers, put $B=D+\sum_{j>h}m_j$.
+When $r>B$, take every $q$th label for
+$q=1+\lfloor(r-1-B)/h\rfloor$. An avoiding query collects at most
+$h(q-1)+B$ labels. Here $B=O(N^{C/(h+1)}\log N)=o(r)$.
+
+Conversely, superimpose the boundaries of $u$ designated layers.
+If there are $F$ cells, a set of $t$ labels leaves at most $t+F$ gaps
+of total length $N-t$ in the cells. The longest $u$ gaps, or all
+if fewer, have total length at least
+$(N-t)\min(1,u/(t+F))$. Assign them to distinct layers. For
+$F=o(N/r)$, this defeats every set of size $(1-\delta)uN/r$ or
+less, for each fixed $\delta>0$ and large $N$.
+Take $h$ identical partitions with block length $\lfloor N^\gamma\rfloor$,
+apart from the last block, for $b<\gamma<\min(1,C/h)$.
+
+For the menu, success at $r\sim N^{b_i}$ forces at least $u_i$ layers
+of capacity $\ge N^{b_i-\delta}$ for each fixed $\delta>0$. Otherwise
+the rank construction uses only $u_i-1$ layers, with $o(r)$ left over
+(and no heavy query if $u_i=1$). Taking coordinatewise maxima of
+the required log lengths gives $A(J)\le C$. Conversely increase every
+exponent in the sum by a common small positive amount under strict
+slack. Use equal-length blocks up to rounding within each layer.
+For band $i$ the first $u_i$ layers have $F=o(N/r)$ and
+$u_i>\eta h_i$. Assign each upper endpoint to one successful table
+for the lower bound on the number of parts.
+\end{proof}
+
+For $C=1,\eta=3/4$, the three exponents $.49,.64,.99$ cost $1.48$
+together and need exactly two tables. More generally take $p$ fixed
+noncritical exponents below $\min(1,C/2)$, each at least twice the
+preceding one. Each successful exponent $\alpha$ uses at least
+$\eta C/(2\alpha)$ layers of log length $\log_N m_j\ge3\alpha/4$.
+The intervals $[\alpha/2,3\alpha/4]$ are disjoint and each uses area
+at least $\eta C/8$ under $x\mapsto\#\{j:\log_Nm_j\ge x\}$. Hence
+$\eta p/8\le K_\eta\le p$. In the other direction, even with separate
+orders in the layers, if the product budget is $M\ge N$ and
+$\sqrt M=o(r)$, $r=o(N)$, the capacity after the first layer including
+all singletons is at most $\sqrt M+O(M^{1/3}\log M)=o(r)$.
+One full line then gives the asymptotic maximum $N/r$ throughout.
+See the \frontierdir{common-order-sample-menu}{finite gap checks}.
+
+\subsection{Critical lengths and an inverse theorem}
+\begin{theorem}\label{thm:menu-critical}
+Let $h\ge2$, $\alpha=C/h<1$, $L=N^\alpha$ and $r/L\to\lambda>0$.
+Define $s$ by $g_h(s)=\lambda$, where
+\[
+ g_h(s)=
+ \begin{cases}hs&0<s\le1,\\
+ (h-1)s+s^{1-h}&s\ge1.\end{cases}
+\]
+Then $H(r)\sim N/(Ls)$. If $\lambda\ge h$, every sequence attaining
+$(1-o(1))H(r)$ has sorted capacities satisfying
+\[
+ (m_1,\ldots,m_h)/L\longrightarrow (s,\ldots,s,s^{1-h}).
+\]
+In particular, for any fixed finite list of distinct constants
+$\lambda_i\ge h$, one needs a separate table for each when $\eta$
+is sufficiently close to one and $N$ is large.
+\end{theorem}
+\begin{proof}
+Set $\mu_j=m_j/L$ for $j\le h$. Their product is at most one. For
+$x>0$ the largest sum of $z_j=\min(x,\mu_j)$ is $g_h(x)$.
+For $x\le1$ take all equal. For $x\ge1$ use
+\[
+  1\ge \prod_j z_j
+  \ge x^{h-1}\left(\sum_jz_j-(h-1)x\right)
+\]
+by $\prod(1-d_j)\ge1-\sum d_j$ with $d_j=1-z_j/x$. Take $h-1$
+entries $x$ and one $x^{1-h}$. Thus $g_h$ is strictly increasing,
+and rank spacing $\lfloor xL\rfloor$ with $x<s$ works since the
+remaining capacity is $o(L)$.
+
+Take $x>s$ close to $s$. For $\lambda<h$ take $x<1$ and $h$
+identical partitions of length $\lfloor xL\rfloor$. For
+$\lambda\ge h$ use $h-1$ such partitions and one of length
+$\lfloor wL\rfloor$, with
+$\max(0,\lambda-(h-1)x)<w<x^{1-h}$. A set of size at most
+$(1-\delta)N/(xL)$ leaves arbitrarily many untouched full blocks
+in each partition. Choose distinct long blocks and, if needed,
+a short block disjoint from them, since each long block meets
+$O(1+x/w)$ short ones. Their union exceeds the threshold. Let
+$\delta\downarrow0$ and $x\downarrow s$.
+
+For near equality, rank spacing at every fixed $x>s$ must fail,
+so $\liminf\sum_{j\le h}\min(x,\mu_j)\ge\lambda$. Let $x\downarrow s$.
+Every limit of the vector truncated at $s$ maximizes the sum.
+For $s=1$ all coordinates must be one. For $s>1$ equality in
+the product inequality allows at most one nonzero $d_j$, and the
+truncated product must be one. Hence truncation loses $o(1)$ in
+each coordinate, giving the claimed limit. A shared table with
+ratios tending to one at two distinct constants would have two
+different limits. Finiteness gives uniform separation for the list.
+\end{proof}
+
+For example, two layers of lengths $375,26$ on $10\,000$ labels,
+using full blocks followed by a remainder, have $\tau_{400}=26$.
+One point at the middle of each full long block suffices. With 25
+points a whole long block and a disjoint short one survive.
+The \frontierdir{common-order-critical-scale}{single-scale calculation}
+alone does not determine a feasible joint fraction.
+
+\subsection{An exact test for simultaneous fractions}
+\begin{theorem}\label{thm:menu-joint}
+Take $h=2$ in Theorem~\ref{thm:menu-critical} and finitely many
+$r_i/L\to\lambda_i\ge2$. Put $s_i=g_2^{-1}(\lambda_i)$.
+A nonnegative vector of limiting lower guarantees for
+$\tau_{r_i}/H(r_i)$ is attainable precisely when it is coordinatewise
+bounded by one of the following vectors:
+\[
+ (s_i/\lambda_i)_i,\quad
+ \sum_{\ell=1}^k p_\ell v_b(x_\ell),\qquad
+ v_b(x)_i=\frac{s_i}{x}\left\lfloor\frac{x}{\lambda_i-b}\right\rfloor,
+ \quad 0<b\le1,\quad 0<x_\ell\le1/b,
+\]
+where $p_\ell\ge0$ sum to one. For fixed $b$ only the finitely many
+lengths $x=j(\lambda_i-b)\le1/b$, $j$ a positive integer, and the
+zero vector need be considered.
+\end{theorem}
+\begin{proof}
+Pass to a subsequence on which $m_2/L\to b\in[0,1]$. An interval
+in the first layer must contribute at least
+$q_i=r_i-m_2-\sum_{j>2}m_j-D=(\lambda_i-b+o(1))L$ labels.
+Take every $q_i$th label separately in each first-layer block.
+For $b=0$ this gives the first vector, attained by a single full
+line. Otherwise a block of length $xL$ contributes at most
+$\lfloor xL/q_i\rfloor$. Weight its normalized contribution by
+its fraction of the labels. Group blocks by the vector of these
+integer counts. There are boundedly many groups since
+$m_1/L\le1/b+o(1)$. In each nonzero group replace $x$ by the
+smallest length permitting its counts, the maximum of the counts
+times $q_i/L$ in the respective coordinates. Passing to limits
+can only increase the counts at a jump. This gives the displayed
+bound and the finite list of lengths.
+
+Conversely take a finite mixture. Decrease $b$ slightly to $b'>0$.
+For each prescribed count $j$ in coordinate $i$,
+$b'j(\lambda_i-b')<bj(\lambda_i-b)\le1$ since $\lambda_i\ge2$.
+Thus each positive length can be increased arbitrarily little to
+$x'$ so that $x'>j(\lambda_i-b')$ for every required count and
+$b'x'<1$. Use proportions $p_\ell$ of labels in consecutive
+first-layer blocks of the corresponding lengths $\lfloor x'L\rfloor$,
+with negligible leftovers, and a second partition of length
+$\lfloor b'L\rfloor$. A block with fewer than $j$ hits leaves a
+gap of length at least $x'L/j-O(1)$. For every trial set of size
+at most $N/L$, arbitrarily many full short blocks remain untouched
+since $b'<1$. One avoids that gap and augments it past threshold
+$i$. Thus $j$ hits are necessary in every such first-layer block.
+The requested bounds never exceed $N/L$ in absolute cost since
+$\lfloor x/(\lambda_i-b)\rfloor/x\le1$. Let the perturbation
+decrease to zero along a diagonal sequence.
+\end{proof}
+
+For $\lambda_1=2,\lambda_2=4$ put $A=2+\sqrt3$, $B=2-\sqrt3$.
+The best common limiting ratio is
+\[
+                  \eta_*=\frac{A}{5+\sqrt3}.
+\]
+Indeed, exceeding it requires $1/(2-b)>\eta_*$, hence $b>19/100$,
+and a nonzero second coordinate forces $b\le B$. On this interval
+$1/b<3(2-b)<2(4-b)$. Write $\theta$ for the weight of lengths
+at least $4-b$. The two coordinates are at most
+\[
+      (1-\theta)/(2-b)+2\theta/(4-b),\qquad A\theta/(4-b).
+\]
+Equalizing gives $A/(2A-b(A-1))\le\eta_*$. At $b=B$ use weights
+$1-\eta_*,\eta_*$ on $2-B,4-B$. The theorem realizes this limit,
+recovering the \frontierdir{common-order-critical-joint}{two-threshold
+calculation}. The eventual menu size is one below $\eta_*$ and
+two above it. The limit does not decide rounding at equality.

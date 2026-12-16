@@ -1,0 +1,178 @@
+\subsection{What survives arbitrary binary prices?}\label{sec:valued-extension}
+The option construction gives two different kinds of compression.
+A small list that preserves every continuation need not be easy to
+find. We give an inverse criterion that makes this distinction precise.
+
+\begin{theorem}[Representatives for linear continuations]\label{thm:valued-reps}
+Let $\mathcal V$ be a finite list of vectors over a field with
+a nonarchimedean valuation $\nu$, with $\nu(0)=+\infty$.
+Write $\mathcal O$ for the ring of elements of nonnegative valuation
+and $\mathfrak m$ for those of positive valuation. Let $a$ be the
+rank, choose $a$ coordinates injective on the span, and take a basis
+$B$ from the list of minimum determinant valuation in those coordinates.
+Then every vector has $B$-coordinates in $\mathcal O$.
+For a sublist $S$ the following are equivalent.
+\begin{enumerate}[itemsep=2pt]
+\item For every linear functional $f$,
+$\min_{v\in S}\nu(f(v))=\min_{v\in\mathcal V}\nu(f(v))$.
+\item The $\mathcal O$-spans of $S$ and $\mathcal V$ agree.
+\item The coordinates of $S$ in $B$, reduced modulo $\mathfrak m$,
+have rank $a$.
+\end{enumerate}
+Thus $a$ representatives suffice and are necessary for all linear
+continuations, with empty minimum interpreted as infinity.
+\end{theorem}
+\begin{proof}
+By Cramer's rule each nonzero coordinate is a replacement
+determinant divided by the minimizing one, hence has nonnegative
+valuation. Full rank after reduction gives a square minor of unit
+determinant in $\mathcal O$, whose inverse still has integral
+coordinates. This recovers $B$ in the span of $S$ over $\mathcal O$.
+Such spanning preserves every minimum by the valuation inequality.
+Conversely if the reduction fails to span, lift a nonzero annihilating
+row over the residue field to $\mathcal O$ and extend the resulting
+functional on the span to the ambient space. It has valuation zero
+on some basis element but positive valuation on every selected
+vector. This contradicts preservation.
+\end{proof}
+
+For the assignment in Section~\ref{sec:three-rows}, clear denominators
+formally and use rational functions of $X$ over the field of independent
+edge symbols, with valuation the lowest exponent. A partial chain at
+grade $j$ is its exterior product of the consumed columns multiplied
+by $X$ to its option price. A future chain gives a linear functional
+by exterior multiplication, extraction of the top coordinate and
+multiplication by the common signed pivot determinant. Independent
+edge symbols prevent cancellation among the complete matchings
+for a fixed chain. Thus at most $\binom pj$ representatives suffice
+for all future choices and prices. Actual future choices can test
+fewer functionals. In the abstract model this bound is sharp even
+using selector continuations alone. With $p$ free columns and no
+ordinary rows, permit all $j$-subsets, then request a specified
+complement. Exactly its own $j$-subset completes it. This assertion
+does not require such menus to be realizable geometrically.
+
+\paragraph{An effective case.}
+Allow arbitrary rational prices on all options. Suppose that after
+subtracting supplied vertex offsets the ordinary offer prices are
+integer multiples in $[-U,U]$ of a common positive rational unit.
+Subtract the deleted vertices' offsets from the option prices and
+add the full sum of offsets once. Give dummy vertices offset zero.
+In the ordinary matrix add $U$ units to every edge, a known shift
+since each completion uses $n-p$ edges. Use only the resulting
+ordinary degree $D$ in interpolation. Represent an option by its
+exterior products at all $D+1$ nodes with the same edge symbols
+specialized throughout, placing zeros at deficient nodes. Store its
+rational price separately. At grade $j$ sort partial products by
+price and retain a cheapest spanning basis of at most
+$(D+1)\binom pj$ vectors. For any fixed future chain and ordinary
+price coefficient the completion operation, including interpolation,
+is linear. If nonzero on a discarded vector it is nonzero on an
+earlier retained one. This exchange preserves the optimum by
+induction. A fixed optimal chain survives specialization with high
+probability by the root bound. Reconstruct the remaining assignment
+by matching on its actual undeleted vertices.
+
+One may remove $h$ ordinary rows with arbitrary rational prices and
+make each a new block choosing one of its available columns, including
+dummies, at the true price. Distinct choices exactly restore these
+rows, in quotient dimension $p+h$. Alternatively for $h$ exceptional
+vertices on either side, if all deviations from the bounded prices
+are sums of supplied endpoint labels from lists of size $d$, branch
+over the $d^h$ choices and filter inconsistent matching edges, refunding
+offsets at deleted vertices. These conclusions require a qualifying
+optimum branch when the price condition is imposed selectively.
+\sources{The \frontierdir{a2-rational-option-basis}{price-ordered basis} and
+\frontierdir{a2-valuated-price-rows}{valuated construction}.}
+
+\paragraph{Why leading terms may mislead.}
+Consider a pivot matrix and remaining columns
+\[
+ A_J=\begin{pmatrix}u&0\\P&w\end{pmatrix},\qquad
+ A_T=\begin{pmatrix}a&b\\cX^M&0\end{pmatrix}.
+\]
+In $\det(A_J^{-1}A_T)$ the products involving $Pab/(u^2w)$
+cancel and the result is $-bcX^M/(uw)$. The shared monomial uses
+identical original edge labels in both terms. Put $M=2^r$ and
+realize $P=-DL^{-1}E$ by adjoining a triangular block $L$ with
+nonzero constant diagonal and off-diagonal arcs of $r$ consecutive
+binary diamonds, attached to the two pivots by $D,E$. Give the
+two branches of diamond $i$ costs zero and $2^i$ for $0\le i<r$,
+all connector costs zero. The inverse entry is a signed path sum
+with one term of every order from zero through $M-1$.
+Thus $2^r$ earlier levels can disappear in a single minor. Adding
+one independent selector to both wedges gives the same obstruction
+at grade two. Formal existence of the minimizing basis in
+Theorem~\ref{thm:valued-reps} gives no bit-time valuation algorithm.
+
+\subsection{Counting purchases and charging a second price}
+With a cap on the number of physical edges add an ordinary count
+variable to the price interpolation and keep separate bases at each
+partial option count. Dummy--dummy edges count zero. Real pair and
+singleton offers each count one, while folded choices retain their
+cheapest realization at each count. For each assigned color, sum
+the cost profiles of the other cuts by minimum-cost convolution
+omitting the one occupied cut, and include the replacement at its
+actual count. Inactive colors contribute their own full profiles.
+The constant-size cut matchings allow direct profile enumeration.
+This avoids subtracting the price of a baseline counted at a
+different cardinality. The interpolation degree in count is polynomial,
+and the ordinary price bound must hold for all retained variants.
+
+Indeed take an inclusion-minimal capped optimum $S$ and temporarily
+charge one inside $S$ and $|S|+1$ outside. In the scalar reduction
+some branch costs at most $|S|$. After actual baseline replacement
+it uses no outside edge, and minimality forces its decoded union
+to be $S$. Thus every edge was charged exactly once. The unpruned,
+price-independent choices include this realization at its original
+prices and count. Keeping count profiles and cheaper representatives
+preserves it or improves it. Decoding by union can only decrease
+both quantities. This proves the same randomized bound with the
+additional count cap.
+
+\begin{proposition}\label{prop:two-prices}
+Two arbitrary binary integer cost caps give an NP-complete decision
+problem even with $k=0$ on equally spaced columns and three rows.
+In contrast, minimizing one assignment price in the following
+minimum-cardinality class is ordinary bipartite matching.
+\end{proposition}
+\begin{proof}
+Use $n$ columns $i/(4n)$ for $0\le i<n$ and heights $-1,0,1$.
+At the minimum count $K=5n-3$ the three horizontal paths are forced
+and each adjacent vertical interface is an arbitrary perfect matching,
+by the double-payment condition and the horizontal span below $1/4$.
+All such choices work. A different column can be reached by a straight
+horizontal improvement, and vertical targets use their assigned
+matching. Thus arbitrary assignment prices on the upper interface
+are realized. This also realizes the previous cancellation as a
+price submatrix. Fill absent entries at cost greater than $M$.
+The pivot determinant has nonzero constant term so these changes
+preserve all coefficients through order $M$.
+
+Given positive Subset Sum entries $s_i$ and target
+$0\le T\le\sum s_i$, take twice as many columns as entries.
+Give every edge a secondary charge $C=T+1$ and cap that charge
+at $CK+T$, forcing exactly $K$ edges. Split the upper assignment
+into two-by-two blocks and add $T+1$ on cross-block edges.
+In block $i$ give one diagonal entry primary charge $s_i$ and one
+off-diagonal entry extra secondary charge $s_i$, with all remaining
+charges zero apart from the baseline. With primary cap
+$\sum s_i-T$ the crossed blocks must sum to exactly $T$.
+All comparisons and both charges can be verified in polynomial time.
+\end{proof}
+
+The abstract option problem with two binary prices is already
+$\mathsf W[1]$-hard in $p$. In Multicolored Clique choose one vertex
+per color and one existing edge per pair. In a separate digit for
+each ordered color pair, add the chosen first label and subtract
+the corresponding chosen endpoint. Base $>2n+1$ forces all bounded
+digit differences to vanish if the total does. Shift each menu to
+nonnegative entries, adjusting the target $T$. Complement each
+option price $x$ by $C_i-x$ for a menu maximum $C_i$, and impose
+caps $T,\sum C_i-T$. Each menu may always delete its own fixed
+pair. Likewise $r$ menus with digits $j m^i$, $0\le j<m$ and
+$0\le i<r$, give $m^r$ different unique optima at their own budgets.
+These are claims about the abstract menus. The physical reduction
+above uses a different construction.
+\sources{The \frontierdir{a2-count-and-valuation}{count and cancellation analysis} and
+\frontierdir{a2-physical-bicriteria}{assignment instance}.}

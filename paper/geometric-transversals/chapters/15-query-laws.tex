@@ -1,0 +1,47 @@
+\subsection{The number of distributions needed to witness the loss}\label{sec:query-laws}
+
+A single fixed distribution can charge errors on many rows. Can it witness the same obstruction as choosing the worst row after seeing the sample? For $M,b,k\ge1$ take a nonempty family of at most $M$ tests on a finite nonempty $P$ and $b$ probability laws $\pi_j$ on them. Define
+\[
+ E_d(M,b,k)=\sup_{P,\mathcal F,\pi}
+ \min_{\substack{\varnothing\ne S\subseteq P\\ |S|\le k}}
+ \max_{1\le j\le b}
+ \left(\sum_{F\in\mathcal F}\pi_j(F)|\mu_S(F)-\mu_P(F)|^2\right)^{1/2}.
+\]
+Use either all ball tests in $\R^d$ or just the strict comparisons with $s,t\in P$, $s\ne t$, whenever the latter family is nonempty. The sample sees every law before choosing its labels.
+
+\begin{theorem}[Finite tests and losses]\label{thm:query-laws}
+For fixed $d\ge2$, in each of the two models,
+\[
+ E_d(M,b,k)\asymp_d
+       \frac{\min(M,k)^\alpha}{k}
+         \sqrt{\ln(2+\min\{k,M/k,b/k\})}.
+\]
+Consequently when $M\ge k$, linearly many laws suffice to retain the power but cannot force an extra unbounded factor. A constant fraction of the full logarithmic loss is possible along a sequence with $k\to\infty$ exactly when both $M$ and $b$ are at least $k^{1+c}$ eventually for some fixed $c>0$.
+\end{theorem}
+
+\begin{proof}
+\lead{A partial signing for several norms}
+For finitely many linear maps $T_i$ from $\R^h$ to real Hilbert spaces, choose $t_i\ge C$ with $\sum_i C e^{-ct_i^2}\le h/10$. There is a ternary signing $x$, supported on at least $h/4$ coordinates, with $\|T_i x\|\le C t_i\|T_i\|_{\rm HS}$ simultaneously.
+\ifproofdetails
+For one map, group the right singular vectors in descending order of singular value into blocks $[s,2s-1]\cap[1,h]$, $s=1,2,4,\ldots$. The coordinates $Y_s$ of a random sign vector on a block satisfy $\Pr(\|Y_s\|>v\sqrt s)\le2\cdot5^s e^{-v^2s/8}$ by a half-net on the sphere. Record zero for $\|Y_s\|\le t_i\sqrt s$. In shell $2^{j-1}t_i\sqrt s<\|Y_s\|\le2^jt_i\sqrt s$ record the index $j\ge1$ and a nearest net point at resolution $t_i\sqrt s$. The shell has probability $p_j\le e^{-c4^jt_i^2s}$ for sufficiently large $t_i$. Its net needs at most $(1+2^{j+1})^s$ points by volume packing. The entropy of the record is bounded by a constant times $\sum_{j\ge1}(\sqrt{p_j}+p_j s(j+1))\le C'e^{-c't_i^2s}$. Sum over $s$, then over the maps. A common record has at least $2^{0.9h}$ preimages. Take half a difference at Hamming distance at least $h/4$. Its norm in block $s$ is at most $t_i\sqrt s$. With singular values $\sigma_j$, $\sum_s s\sigma_s^2\le3\sum_j\sigma_j^2$ by charging each block start to its predecessor. This proves the assertion.
+\else
+Group the right singular vectors by index into dyadic blocks starting at $s$ in descending order. For a random sign vector, record zero if the projection norm in a block is at most $t_i\sqrt s$. Otherwise record its dyadic shell and a net point to that accuracy. A half-net tail bound $2\cdot5^s e^{-v^2s/8}$ above $v\sqrt s$ gives entropy $O(e^{-c t_i^2s})$ per block. As in Lemma~\ref{lem:paired-traces}, half a difference with equal records fixes a quarter of the signs. For singular values $\sigma_j$, $\sum_s s\sigma_s^2\le3\sum_j\sigma_j^2$. The \derivation{15-query-laws}{expanded argument} gives the shell count.
+\fi
+
+On $m$ live sites use the pairing in Lemma~\ref{lem:paired-traces}. Let $a_F$ be the row on pair variables. The map $x\mapsto(\sqrt{\pi_j(F)}\langle a_F,x\rangle)_F$ has squared Hilbert--Schmidt norm $O_d(m^{2\alpha})$. Set $t_j=C'\sqrt{\ln(2+b/m)}$ and re-pair the remaining labels after each partial signing. Geometric summation gives balanced signing cost $O_d(m^\alpha\sqrt{\ln(2+b/m)})$. In each dyadic size bin there are boundedly many rounds and the logarithm grows by at most a constant per bin. Point masses give the alternative $b=M$ and all balls give $F_\infty(m)$. Halving as before proves the upper bound when $M\ge k$.
+
+If $M<k<|P|$, keep all row sums and the total sum of the constant vector $k/|P|$ at a vertex of the corresponding slice of $[0,1]^P$. At most $M+1$ positions are fractional by linear dependence. Approximate these by dyadics keeping their integer sum, rounding up the largest remainders. In binary rounding there is an even number of odd numerators. Balance them exactly, paying at most $O_d(M^\alpha)$ before digit scaling since $m^\alpha\sqrt{\ln(2+M/m)}=O_d(M^\alpha)$ for $m\le M+1$. Sum the digit costs, take a constant-output subsequence and divide by $k$. When $|P|\le k$ keep everything.
+
+\lead{One law for the power}
+Put $k_*=\min(M,k)$ and take $n=m^d$ a sufficiently small fixed fraction of $k_*$, up to rounding. For bounded $k_*$ use $2k$ sites with one comparison selecting the target alone. Its frequency $1/(2k)$ incurs at least this much error. Otherwise use the single positive axial $q$ in the proof of Theorem~\ref{thm:common-source-sphere}. Restrict parameters so $c>0$ and all actual targets lie in a small patch each of whose sites belongs to every comparison ball. The source belongs to none. On the grid the normalized differences have covariance at least $(a/n)I_n$ by~\eqref{eq:thin-energy}, since the orientation reversal under complementation gives just a common sign after differencing.
+
+Reduce this distribution to at most $4(n+1)$ rows retaining the lower bound up to a factor of nine. Apply \cite[Theorem~3.1]{BSS} at parameter four to the vectors $(1,v)$ weighted by square roots of their probabilities, whitening on the span. Undoing the whitening bounds the new second moment between the old one and nine times it. The first coordinate puts total weight in $[1,9]$, so normalization gives the claim. Choose actual witnesses for the finitely many rows. Add their targets and the source to the grid and fill to $2k$ with distant sites. At most $4(n+1)(J+2)\le k_*$ comparisons are needed. All added columns vanish after differencing. For $|S|\le k$ the vector $\mathbf1-(2k/|S|)\mathbf1_{S\cap\mathrm{grid}}$ has every coordinate of magnitude at least one. Thus the expected squared filtered count error is bounded below by a positive constant. Draw a filtered row from the reduced distribution, then a constituent test proportionally to its absolute coefficient. Cauchy--Schwarz yields root mean square frequency error $\gtrsim\sqrt{nh}/k\asymp k_*^\alpha/k$ for this fixed law. This argument uses the absence of weights on $S$.
+
+\lead{Many laws for the logarithm}
+Now take $n=m^d$ a sufficiently large fixed multiple of $k$ up to rounding. Put
+\[
+ l=\floor{\min\{n^{1/(2d)},\min(M,b)/(2(J+2)n)\}} .
+\]
+If $l$ is below a sufficiently large constant the first lower bound suffices. Otherwise draw $\ceil{nl}$ rows independently from a fixed realization of~\eqref{eq:db-frame}. The expected additional squared Hilbert--Schmidt error and diagonal moment contribution are each $O(1/(nl))$. Thus some choice satisfies~\eqref{eq:db-frame} with right side $O(1/(nl))$. At least $n-O(n/l)$ eigenvalues are above $c/(2n)$. Use Theorem~\ref{thm:affine-words} at $Q=l$ with $\xi$ small and the affine span of outputs obtainable using the extra sites and any given support of size at most $k$. Its dimension is at most $k+o(n)$. The number of grid supports is at most $\exp(nH(k/n))$. By taking $n/k$ and then the cutoff on $l$ large, the count of all admissible binary inputs is exponentially smaller than $2^n$. Choose one input with between $n/3$ and $2n/3$ retained sites. Including the fixed extra sites as in Theorem~\ref{thm:db-frequency} gives a database on which every sample misses some actual comparison by $\gtrsim n^{-\lambda}\sqrt{\ln l}$. There are at most $\min(M,b)$ such comparisons. Use their point masses and repeat laws if needed. The two logarithms are comparable in this case.
+\end{proof}
+\sources{Note 159. The upper bound for multiple laws uses only the low-crossing pairs. The common-database construction is needed to certify the grid directions by legal queries.}

@@ -1,0 +1,16 @@
+\lead{When plane depth gives the sharp navigation gap}\label{sec:boundary-gap}
+Suppose the support of an optimal fractional solution after inversion is on the boundary of its convex hull. Normalize its weights to probabilities. For $N$ support sites and $2j\le N-4$ assume
+\[
+                      3(j+1)(N-j-2)<\binom N2 .
+\]
+There is a pair such that every demand missed by both omits mass at least the sum of the $j+3$ smallest probabilities.
+
+Indeed shift each finite halfspace threshold slightly inward to make all original incidences strict. Perturb the support to generic convex position while preserving these signs. For a full-dimensional hull translate an interior point to zero and let $\rho$ be its gauge. Move the sites radially to $\rho(x)+t\|x\|^2=1$ for small $t>0$, then perturb generically. In lower dimension lift slightly by a strictly convex quadratic in a normal coordinate before perturbing. Only the incidence table is being preserved. By the convex count \cite[Eq.~(10)]{EGSW26} a pair has plane depth at least $j+1$. Its line intersects the perturbed hull exactly in its segment. For a test missing the pair the convex hull of the included sites misses the line. Project normally to the line and separate the projected hull from the origin. A plane through the pair puts all included sites on one open side. At least $j+1$ sites on the other side and both endpoints are omitted, proving the assertion.
+
+If $\OPT=3$ and the weights are uniform on $N=28m$ sites, the sharp maximum of $\OPT/W$ for $1\le m\le12$ is therefore
+\[
+                          \frac{3(22m-1)}{28m}.
+\]
+Take $j=6m-2$. The strict count has slack $4m(13-m)$, which vanishes at 13. Some demand misses the pair and therefore $1/W\le(22m-1)/(28m)$. The solution of Section~\ref{G23} attains equality because its inverted support lies on a strictly convex quadratic graph. The same maxima hold if $W<3/2$ replaces $\OPT=3$ under the same support hypothesis, by Section~\ref{G21} and the trivial bound two for lower integral optima.
+
+For arbitrary weights on this boundary and $\OPT=3$ the bound is $(3+\sqrt3)/2$. Approximate the probabilities by relative multiplicities of exposed copies. Near a point $p$ with exposing normal $n$ use $p+t v-t^2\|v\|^2n/\|n\|^2$ for distinct tangential $v$. The normals $n+2t v$ expose the individual copies for small $t>0$. Preserve test memberships and perturb to general position. The count gives omitted proportion approaching $1/2-1/\sqrt{12}$ from below. The selected original labels, possibly equal, cannot cover every demand. Taking the limit gives the bound. See the \frontierdir{a4-convex-finite-uniform}{finite values}.

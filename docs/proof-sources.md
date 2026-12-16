@@ -8,15 +8,49 @@
 
 | 研究对象 | 正文起点 | 核查时保留的条件 |
 |---|---|---|
+| 手册第 8、9 问 | [球频率](../paper/geometric-transversals/chapters/10-counting.tex)、[相对误差](../paper/geometric-transversals/chapters/03-relative.tex) | 前者估计质量。后者区分浅层复杂度函数与实际迹数，反例只反驳原计数口径。 |
+| 共同统计量 | [保矩与移除](../paper/geometric-transversals/chapters/12-entropy.tex)、[精确样本量](../paper/geometric-transversals/chapters/12-fixed-size.tex)、[共享导航覆盖](../paper/geometric-transversals/chapters/16-inverse.tex) | 先固定统计空间。允许一般统计量有明确误差，分区计数目标为整数时可精确保留。 |
+| 有界秩预测 | [算术逆向](../paper/geometric-transversals/chapters/14-modular.tex) | 素数域、竖直标签齐全，两侧长度发散且乘积与域阶同阶。不能直接用作三维精确实现。 |
 | 三维球和同心球面 | [第 3 章](../paper/geometric-transversals/chapters/03-shallow.tex) | 支撑的层数和重门槛分别固定。 |
 | 三次包络与轴平行椭圆 | [第 4 章](../paper/geometric-transversals/chapters/04-lattice.tex)、[第 5 章](../paper/geometric-transversals/chapters/05-bucket.tex) | 第 4 章的 [23 个整数表](../lean/analysis/EpsNetsAnalysis/Transversals/Words/Catalogue.lean)覆盖长度至多五的三阶词，固定为 1 起的连续整数切换点时，系数界 13 由 ABCBC 达到。第 5 章同时控制形状数、跨度和中心线数时对允许列表取最坏值。预先给定形状表、凸边界及形状律时分别使用对应的证明。 |
-| 三点球迹与仿射三列 | [第 7 章](../paper/geometric-transversals/chapters/07-eleven.tex)、[七元三列](../paper/geometric-transversals/chapters/07-rosters.tex) | 十六点结论约束假设中的极值样本。七元三列结论有指定的 21 个整数站点。 |
+| 三点球迹与仿射三列 | [第 7 章](../paper/geometric-transversals/chapters/07-eleven.tex)、[七元三列](../paper/geometric-transversals/chapters/07-rosters.tex) | 十六点结论约束假设中的极值样本。两套七元三列坐标分别实现 45 和 46 条。任意布点的最优值仍待确定。 |
 | 同一样本、连续块和固定律 | [第 10 章](../paper/geometric-transversals/chapters/10-exchanges.tex) | 删点后按保留比例折算门槛。独立抽样的几乎必然结论和确定性点列的全称结论分别列明。 |
 | 位数、熵与近二次曲面 | [第 11 章](../paper/geometric-transversals/chapters/11-precision.tex)、[概率部分](../paper/geometric-transversals/chapters/11-entropy.tex) | 区分单轴与双轴、精确秩与带残差的方程对、固定与移动方程、任意点集与指定乘积表。 |
 | 多套样本和受限模型 | [第 12 章](../paper/geometric-transversals/chapters/12-samples.tex) | 对偶矩形任意整数窗口已得紧阶。柱面构造使用固定目标比例。截短表的五维行向量需对各次查询共用。 |
-| 加权线段深度 | [第 17 章](../paper/geometric-transversals/chapters/17-segment.tex) | 最优值为 3 时的上界使用外部超图密度定理。固定六个重标号的推论另有独立证明。 |
+| 加权线段深度 | [第 17 章](../paper/geometric-transversals/chapters/17-segment.tex) | 整数最优为 3 的新界用三点帽计数。早期形式证明使用外部超图密度界。 |
 
 ## 复核的版本
+
+本次冻结 [bdcb7db](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/bdcb7db20ae98fe25def9969ead6121b6e23984e866afcc2aad415e93ca4f60f/experiments/frontier_followup) 的研究子树。以[逐份复核清单](absorption.tsv)中的路径为键，查文件所在的归档、采用章节、当前证明范围及与较强结果的关系。785 是研究说明数。一份说明可能只是中间计数或一个反例，多份说明也可能归入同一条定理。更早的来源和单项复算保留在下文。
+
+| 离线归档 | 子树中的文件数 | 说明数 |
+|---|---:|---:|
+| [followup-26239bc](../paper/geometric-transversals/checks/followup-26239bc.zip) | 2,426 | 495 |
+| [darboux-df63b3b](../paper/geometric-transversals/checks/darboux-df63b3b.zip) | 110 | 29 |
+| [aperture-5967cb1](../paper/geometric-transversals/checks/aperture-5967cb1.zip) | 116 | 31 |
+| [frontiers-bdcb7db](../paper/geometric-transversals/checks/frontiers-bdcb7db.zip) | 177 | 35 |
+| [foundations-bdcb7db](../paper/geometric-transversals/checks/foundations-bdcb7db.zip) | 936 | 195 |
+
+在本仓的 `paper/geometric-transversals` 下，运行 `python -B -X utf8 checks/verify_inventory.py` 核对 3,765 份原件、整体摘要与章节。含完整 Git 对象时加 `--compare` 逐字节对照。首包另有三个子树外文件。729 份摘要表列出 2,933 份原件，另有 103 份由整体摘要覆盖。三个未入版本库的同内容 `PUBLISH.txt` 只检查清单中的摘要，不计为已归档文件。
+
+**分组复算。** 下面的命令均从同一目录运行。基础材料按 `baseline geometry node census native channels` 六组执行，可将 `all` 换为其中一组。需要 Python、Node.js 和 C++20 工具链。图和代数程序按下文准备依赖。完整包络枚举可在 `verify_frontiers.py` 后加 `--tables`，原生程序的编译器选项见各脚本帮助。分组耗时差异很大，摘要核对与复算分别报告。
+
+```powershell
+python -B -X utf8 checks/verify_foundations.py --run all
+python -B -X utf8 checks/verify_early.py --jobs 3
+python -B -X utf8 checks/verify_aperture.py --replay
+python -B -X utf8 checks/verify_frontiers.py --replay
+python -B -X utf8 checks/verify_cut_counts.py
+python -B -X utf8 checks/verify_prefix_profile.py
+python -B -X utf8 checks/verify_pair_local.py
+python -B -X utf8 checks/verify_inverse.py
+python -B -X utf8 checks/verify_modular.py
+python -B -X utf8 checks/verify_tree_channel.py
+```
+
+[逆向论证复算](../paper/geometric-transversals/checks/verify_inverse.py)另展开四坐标有理边际的 206 组舍入树，覆盖 16,686 个有符号方向，逐一核对边际、整数总量、分区计数、统计误差和半指数矩不等式。[局部球迹](../paper/geometric-transversals/checks/verify_pair_local.py)检查任意第十六点的 958 个闭盒及外部区域，并复算十二点无菱形图的 667,484 个候选。它们分别核验有限步骤。一般存在性、余部提取和渐近公式见书面证明。
+
+### 第一批材料的版本关系
 
 [起始版本 36a22b9](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/36a22b972e96ab72e4144b2390c0296269662dea20df85afb251968dcda649fd/experiments/frontier_followup) 与 [核对版本 26239bc](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/26239bc2dd8f32aeb2205a9d95952b3b7eb9ae8310c1f7cb4946c4638310ff6c/experiments/frontier_followup) 锁定第一批对照范围。后者的[离线源包](../paper/geometric-transversals/checks/followup-26239bc.zip)含 2,428 份原始文件及 `CHANGES.txt`。该清单记录两个完整提交号和 1,360 份变更文件。压缩包保存原始字节。定理的采用范围、补证及重算记录另见正文和下表。每份档案应与对应版本的源码配套使用。
 
@@ -103,6 +137,7 @@ python -B -X utf8 checks/verify_pair_two.py --enumerate --terminal --jobs 5
 
 - 对偶矩形任意整数窗口的套数紧阶由 [Menu.sharp_menu](../lean/analysis/EpsNetsAnalysis/Transversals/Menu/Sharp.lean) 给出。局部求和同时考虑相应门槛的一段区间，保留积分中所需的门槛因子。
 - 六点九条带的实矩阵最优误差为 1/4，[Strip.best_error](../lean/analysis/EpsNetsAnalysis/Transversals/Strip/Optimal.lean) 同时证明两侧。固定数值矩阵的距离界与一般五维查询表的限制分列。
-- 三维单源整数最优为 3 的结论用 [Depth.gap_three](../lean/analysis/EpsNetsAnalysis/Transversals/Depth/Cover.lean) 核查。Baber 的密度界出现在定理参数中。一般单源上界仍为 4.88。
+- 三维单源整数最优为 3 的早期 138477/50000 界用 [Depth.gap_three](../lean/analysis/EpsNetsAnalysis/Transversals/Depth/Cover.lean) 核查。Baber 的密度界出现在定理参数中。现行较强界见 [R17K](results.md#r17k)，一般单源上界仍为 4.88。
+- [手册第 9 问](results.md#r03n)的反例有 Lean 声明。正面计数上界、第 8 问的紧阶、临界投影、算术预测、平面 408/263 的严格改进均以书面证明为准。
 - 第 11 章 [Staircase](../lean/analysis/EpsNetsAnalysis/Transversals/Staircase/) 从有界仿射乘积与低秩逼近推出四管覆盖，从十方程逐点二次残差得到统一常数强网。单尺度估计到奇异值及均值的转换有形式证明。全局分片、紧致性、浅层图与近线打包的范围详见[对照表](../lean/analysis/checks/Transversals.md)。
 - 长证明中的低秩曲面分类、移动方程的统一拟合、联合椭圆参数的全部情形及自由三维连续点列的全部量词仍有纯书面推导。第 7 章的图穷举由上述程序和有限化证明共同支撑。

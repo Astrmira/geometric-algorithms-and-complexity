@@ -1,0 +1,32 @@
+\subsection{Two ways to pay for a copy of the grid}\label{sec:aperture-lower}
+For depth $d\ge1$ put $n=2^d$. Each of the constructions below realizes the full complementary-block incidence system of Section~\ref{sec:grid}. We can use $t=\floor{R/n}$ disjoint copies for $n\le R$. Retain the even-indexed blocks, $M=n(d+3)/4$ per copy. A cell with more than $M/n$ incidences in one copy exceeds the global threshold $tM/R$. By Lemma~\ref{lem:paths} the copies together cost at least $tM/2=\Omega(Rd)$ labels. Which side represents the blocks matters.
+
+\begin{lemma}[Three budgets for copies]\label{lem:grid-costs}
+For points indexed by blocks and a common unit radius the $t$ copies admit physical clearance at least
+\[
+             2^{-6m-100}P^2/t^2,\qquad m=6d^2+15d+4 .
+\]
+Interchanging points and centers gives the other direction. For points indexed by blocks and $B>0$ the same copies can instead use $n$ radii from the interval at clearance at least
+\[
+             2^{-6m-120}\min\{BD^2,\sqrt{PBD^2}/t\}.
+\]
+For balls indexed by blocks one radius per level suffices at clearance $\eta$ whenever
+\[
+                 W-1\ge2^{32+24d},\qquad
+               \sqrt{(H-1)(W-1)}/R\ge2^{28+16d}.
+\]
+All copies in each case share their radius list.
+\end{lemma}
+
+For one radius, take $d$ of order $\min(\ln R,\sqrt{\ln(J/R^2)})$ when both terms are large. A prescribed radius in $[1,2]$ only changes constants by scaling. For the variable-radius point construction take $d$ of order $\min(\ln R,\ln k,\sqrt{\ln Z})$. For the ball construction take $d$ of order $\min(\ln R,k,\ln Z)$. In each case choose the implicit multiplier small and use singletons for the bounded regime. This proves the lower bounds of Theorems~\ref{thm:unit-aperture} and~\ref{thm:meridian-window}.
+
+The last two suprema of Theorem~\ref{thm:palette-minimax} now follow. For fixed $H>1$, put $D=1$, $A=B=\min(H-1,1/(H-1))/128$, $\eta=A/(H-1)$. Then $J\le2$ and $W=H$. The dual formula follows from the third construction and the elementary upper bounds. For the primal supremum allow $H$ to grow. One can take $H-1$ dyadic with $\log_2(H-1)=O(\ln R+\ln^2(2+\min(k,R)))$ large enough for the second construction. The point construction thus needs at most this order of bits, and the ball construction takes $O(\ln R)$ bits with polynomial $H$. Both use $A=B=1/(H-1)$ for large $H$ if equality $J=2$ is desired.
+
+For exactly $N=\ceil{R\log_2(2R)}$ labels take $n\le R/4$, $t=\floor{R/(2n)}$ and split the labels evenly among the $tM$ positions. Each position has at least $N/(2tM)$ copies, so the avoiding cell is still strictly heavy. Small distinct perturbations at less than one eighth of the clearance use $O(\ln N)$ additional bits. At $\eta=R^{-2-\delta}$ the common-radius construction takes $d=\Theta_\delta(\sqrt{\ln R})$. It also permits a common tangent line in the primal case. In Sections~\ref{U3}--\ref{U4} use $K=8$ and multiply the common pre-normalization radius by $1024t$, retaining the formula for the sites with this new radius. The negative last term in (U2) only decreases in magnitude. After normalization, axial positions are below $1/(256t)$ and site transverse norms below $(256t)^{-2}$. Translation by $j/(4t)$ along the line separates copies with squared clearance $\Omega(1/t^2)$, while within-copy clearance is $2^{-O(d^2)}/t^2$ or greater. Perturb only the selectable points.
+
+\ifproofdetails
+\input{chapters/11-aperture-coordinates}
+\else
+The common-radius and primal interval constructions use the same signed table $y^2(g-X)^2-2ay+T$. Independent tangential scales at a site and a center multiply in the leading power. To separate copies, place their reference pairs at distance one on a spherical patch, so that the extra squared distance across copies is $P$ times a squared chord. When the radii can vary use a thinner mesh along a meridian, keeping the first tangent vector fixed there. With balls indexed by blocks, a signed surface of revolution realizes two independently spaced digit scales with just one radius per level. The \derivation{11-aperture-coordinates}{coordinate proof} gives the powers, denominators and cross-copy checks.
+\fi
+\sources{The \aperturesrc{unit-aperture}{rational unit lift}, \aperturesrc{meridian-tiles}{anisotropic tiles} and \aperturesrc{dual-span}{signed meridians}. Compare the direct \aperturesrc{primal-cap}{few-radius primal} and \aperturesrc{dual-short-grid}{one-radius-per-level} coordinates.}

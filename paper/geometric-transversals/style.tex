@@ -57,7 +57,7 @@
 \newcommand{\spans}[1]{\mathrel{\longrightarrow_{#1}}}
 \newcommand{\file}[1]{{\small\upshape\texttt{\detokenize{#1}}}}
 \newcommand{\heading}[1]{\par\addvspace{6pt}{\large\bfseries\color{Ink}#1\par}\nopagebreak\vspace{-2pt}}
-\newcommand{\lead}[1]{{\bfseries\color{Sea}#1.}\enspace}
+\newcommand{\lead}[1]{\leavevmode\phantomsection{\bfseries\color{Sea}#1.}\enspace}
 \newcommand{\claim}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{Ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{Ink}#1}}\endgroup\par\smallskip}
 \newcommand{\term}[1]{\textit{#1}}
 \tikzset{pt/.style={circle,fill=Ink,inner sep=1.9pt},arc/.style={-Stealth,thick,draw=Sea},group/.style={draw=Line,fill=Ice,rounded corners=2pt},lab/.style={font=\sffamily\footnotesize,text=Ink}}
@@ -102,3 +102,6 @@
 \newif\ifproofdetails
 \ifdefined\DetailedProofs\proofdetailstrue\fi
 \newcommand{\derivation}[2]{\href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/main/paper/geometric-transversals/chapters/#1.tex}{#2}}
+\newcommand{\frontiersrc}[2]{\href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/bdcb7db20ae98fe25def9969ead6121b6e23984e866afcc2aad415e93ca4f60f/experiments/frontier_followup/#1.md}{#2}}
+\newcommand{\frontierdir}[2]{\frontiersrc{#1/README}{#2}}
+\newcommand{\aperturesrc}[2]{\frontiersrc{c2-two-noisy-forms/#1}{#2}}

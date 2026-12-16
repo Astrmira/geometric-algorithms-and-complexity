@@ -1,0 +1,58 @@
+\section{Estimating the fraction of improving candidates}\label{sec:progress-frequencies}
+
+The same inequality~\eqref{eq:euclid-pred} admits a different question. With candidates $P$, a source $s$ and a target $t$, how accurately can a common sample reproduce
+\[
+          g_P(s,t)=|P|^{-1}\#\{x\in P:\|x-t\|<\|s-t\|\}?
+\]
+The source, if present, contributes zero. A single hit certifies progress. It need not give an accurate estimate of $g_P$.
+
+\subsection{A fixed set of sources}
+Let $X\subseteq\R^D$ be a fixed definable support of dimension $d\ge2$ as in Section~\ref{sec:flatness}. Take a nonempty set of sources $A\subseteq\R^D$, with no definability requirement. Allow every target in $\R^D$. On finite nonempty $P\subseteq X$ require $|g_S-g_P|\le\eta$ simultaneously, using the same nonempty subset $S\subseteq P$. Write $N_{X,A}$ for the worst minimum size and use $M_0,M_L,M_\infty$ of Section~\ref{sec:flatness}. A generalized $d$-sphere here is an affine $d$-plane or a positive-radius $d$-sphere in an affine $(d+1)$-plane.
+
+\begin{theorem}[The common spheres criterion]\label{thm:common-source-sphere}
+Consider the condition that finitely many generalized $d$-spheres $L_i$ satisfy
+\begin{equation}\label{eq:common-spheres}
+       A\subseteq\bigcap_i L_i,\qquad
+       \dim(X\setminus\textstyle\bigcup_i L_i)<d .
+\end{equation}
+The bound $N_{X,A}=O_{X,A}(M_0)$ holds if and only if~\eqref{eq:common-spheres} holds and $A$ is finite.
+\begin{enumerate}[leftmargin=1.7em]
+\item If~\eqref{eq:common-spheres} fails, already one source forces order $M_\infty$.
+\item If it holds and $|A|=L<\infty$, then $c_d M_L\le N_{X,A}\le C_X M_L$ for all sufficiently small $\eta$, with the starting accuracy allowed to depend on $A$.
+\item If it holds and $A$ is infinite then $N_{X,A}/M_0\to\infty$.
+\end{enumerate}
+On $X=\R^d$ the worst price over at most $L$ sources is $\Theta_d(M_L)$ uniformly in $L$. A nontrivial segment of sources suffices for the full $M_\infty$.
+\end{theorem}
+
+\begin{proof}
+At $x\ne s$, inversion $I_s(x)=(x-s)/\|x-s\|^2$ gives $\langle I_s(x),t-s\rangle>1/2$. On finite candidates avoiding $s$, every affine halfspace, up to complement, is of this form after moving its boundary off the data and the origin. Taking complements preserves differences of probabilities in absolute value. An affine $d$-plane $a+V$ in inverted coordinates, $a\perp V$, corresponds for $a=0$ to a plane through $s$. Otherwise the conditions on $z=x-s$ are
+\[
+          z\in V+\R a,\qquad \langle z,a\rangle=\|a\|^2\|z\|^2 .
+\]
+These describe a sphere through $s$ with the inversion point removed. By Theorem~\ref{thm:frequency-flat}, failure of such a top-dimensional cover for one source forces $M_\infty$. If every source has a cover, keep just the pieces of one cover meeting $X$ in dimension $d$. Each of these pieces must occur in every other cover, since distinct generalized $d$-spheres intersect in dimension below $d$. Indeed intersect their affine hulls and, if needed, subtract the squared equations. This proves~\eqref{eq:common-spheres} and the retained pieces depend only on $X$.
+
+On each such piece one source gives $O_d(m^d)$ traces on $m$ labels by inversion, with the source itself fixed to zero. The union has $O_d(Lm^d)$ traces. The dual count and polynomial bound are those for balls on $X$. Apply Lemma~\ref{lem:paired-traces} and treat the lower-dimensional remainder as in Theorem~\ref{thm:frequency-flat}. This gives the asserted upper bounds.
+
+For the lower bound choose a relative open patch in $X\cap L_i$. On a sphere use stereographic projection from a pole avoiding the patch and the finitely many sources considered. In unit coordinates comparison on that sphere is $\langle t,x-s\rangle>0$. Substituting $(2z,\|z\|^2-1)/(1+\|z\|^2)$ gives every sphere or hyperplane through the projected source, up to orientation. Thus it suffices to work in a plane with the given finite sources and a free open patch.
+
+Translate a point in the patch away from the sources to zero and rescale so all $q=s/\|s\|^2$ are uniformly small. In each coordinate $j$ order by $q\preceq_j q'$ when $q'_j-q_j=\|q'-q\|_\infty$. These partial orders together compare each pair. The vector of longest chain lengths ending at a point distinguishes all points. Thus $\ell\ge L^{1/d}$ sources lie on one chain, which after permuting axes satisfies
+\[
+                  |q_d-q'_d|\ge\|q-q'\|/\sqrt d.
+\]
+For $x=(u,y)$, slope $a$ and scalar shift $t$ near zero, use
+\[
+ D_q(x,a)=\frac{y-a\cdot u-(q_d-a\cdot q_{<d})\|x\|^2}
+                      {1-\|q\|^2\|x\|^2},\qquad
+ c=q_d-a\cdot q_{<d}-t\|q\|^2.
+\]
+Then $D_q<t$ is $y-a\cdot u-t-c\|x\|^2<0$. The boundary contains $s$ and the actual target is $(-a,1)/(2c)$, using the complementary orientation if necessary. The exceptional $c=0$ and ties on the candidate grid have probability zero for the finitely many shifts.
+
+\ifproofdetails
+\input{chapters/15-source-bands}
+\else
+Choose the slopes smoothly, the shift uniformly and the chain element uniformly. On a small patch the coefficients in $D_q$ are close in $C^1$ to those of $y-a\cdot u$, giving~\eqref{eq:thin-energy}. Boundary graphs satisfy $g=a\cdot u+t+c(\|u\|^2+g^2)$. On two meeting layers the chain inequality converts separation of parameters into separation of first or second derivatives, giving the slicing bound of Section~\ref{sec:mass-radii}. Once the $q$ values are $h$-separated, at most $O_d(1+l/h)$ of them lie within distance $l$ of a fixed one. Thus~\eqref{eq:thin-cost} applies with $Q=\ell$. See the \derivation{15-source-bands}{derivative estimates}.
+\fi
+
+For each fixed finite set, separation holds for sufficiently fine grids. Since $\ln(2+\ell)\asymp_d\ln(2+L)$, inversion of~\eqref{eq:thin-lower} gives the stated lower bound. Complementation is performed on the two normalized probabilities. For infinite sources take arbitrarily large finite subsets first. For the worst $L$ sources put $\min(L,m)$ values of $q$ equally spaced on a small fixed positive axial interval on the grid with $m$ labels per axis. A given line segment allows the same choice after translating the origin along its line to a point just outside it and rescaling. This proves both uniform assertions.
+\end{proof}
+\sources{Note 156. The common condition requires every source to belong to every retained sphere.}

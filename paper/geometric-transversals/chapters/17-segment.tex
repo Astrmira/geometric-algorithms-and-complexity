@@ -1,14 +1,52 @@
 \lead{Segment depth at integral optimum three}\label{sec:segment-pair}
-For two points $x,y$ of a finite probability support in $\R^3$ define their segment depth to be the least mass of a closed halfspace containing both. The bounding plane is free to move. This distinction matters in applying the plane-depth estimate earlier in the chapter.
+The depth of $xy$ is the least mass of a closed halfspace containing both endpoints. Its bounding plane is free to move. Even two interior points can be among the first three in a projection without ever spanning a hull edge after one deletion.
 
-\begin{theorem}\label{thm:segment}
-Some pair has segment depth at least $3841/50000$. The pair can be distinct whenever the support has at least two points. For any feasible unit-cost system of open halfspaces in $\R^3$ with integral optimum $K=3$ and fractional optimum $W$ this implies
+\begin{theorem}[Three-point caps and weighted depth]\label{thm:segment}
+Among $n\ge11$ points in general position in $\R^3$, at most $6n-18$ unordered pairs belong to a halfspace trace of size at most three. This is sharp. Let $\beta\in(0,1)$ solve
 \[
-                        3/W\le138477/50000=2.76954 .
+ (1-\beta)^{13}(1+13\beta)=13/20.
 \]
-This includes the inverted source problem. If six labels each have weight at least $W/9$ in an optimum, then $3/W\le2$. In particular this holds for an optimum supported uniformly on nine labels.
+Every finite probability support in $\R^3$ contains a pair of depth at least $\beta$, distinct unless the support is a singleton. For any feasible unit-cost system of open halfspace tests on finite sites in $\R^3$ with integral optimum $K=3$ and fractional optimum $W$,
+\[
+                   3/W\le 3(1-\beta)<2.737482979943 .
+\]
+This includes the inverted source problem. If six labels each have weight at least $W/9$ in an optimum, then $3/W\le2$.
 \end{theorem}
+
 \begin{proof}
+\lead{Minimal deletions}
+Translate boundaries slightly so that witnessed traces are strict. At an interior point $p$ let $A$ be the set of points whose deletion exposes $p$ as a vertex, and put $a=|A|$. All are hull vertices. On the remaining points other than $p$ put an edge $xy$ in $D$ if deleting both exposes $p$. Discard isolated vertices. Every tetrahedron enclosing $p$ must contain $A$ and meet every edge of $D$. Whenever $p$ is still interior we may insist on a specified surviving point $z\ne p$ as a tetrahedron vertex. Extend the ray from $z$ through $p$ to a facet of the hull of the other points. General position makes all four coefficients strictly positive.
+
+For a graph without isolates, suppose each vertex can be avoided by some vertex cover of size at most $k$. If $C$ is a minimum cover of size $t$ and $I$ its complement, then
+\[
+              |I|\le t(k-t+1),\qquad |C\cup I|\le\floor{(k+2)^2/4}.
+\]
+Indeed, the part $S$ of $C$ omitted by any such cover is independent and has at most $k-t+|S|$ neighbors in $I$. Every subset $S'$ of $S$ has at least $|S'|$ such neighbors by minimality. Enlarge a union of omission sets until it covers $C$, adding at least one vertex per step. The intersection with the old union has at least its own size in old neighbors. Thus at each step the increase in neighbors is at most $k-t$ plus the increase in the union. At most $t$ steps reach all of $I$.
+
+Delete a vertex of $D$ and take an enclosing tetrahedron. Removing $A$ from its vertices gives a cover avoiding that vertex, with $k=4-a$. Hence $|A\cup V(D)|\le9$. There is a $z\ne p$ outside this union. Insist on $z$ also after each single deletion in $D$. This gives $a\le3$ and $k=3-a$. For $a=0,1,2,3$ the bounds on $|V(D)|$ are $6,4,2,0$ and those on the independence number are $4,2,1,0$, respectively.
+
+\lead{One deletion and the missing pairs}
+Write $H$ for the $h$ hull vertices. An isolated two-point trace on hull vertices is an edge, since the second vertex in a generic projection has an improving neighbor. A two-point trace through an interior $p$ has its other point in $A_p$, and each member of $A_p$ works by strict exposure. Start a multiset with these $3h-6+\sum_p a_p$ two-point traces. For $i\in H$ add the edges of the hull after deleting $i$ which were not two-point traces. If $t_i$ points become vertices, the new hull has $3(h-1+t_i)-6$ edges. Exclude $3h-6-\deg(i)$ surviving hull edges and $a_p-1$ further edges for each newly exposed $p$. The multiset has size
+\[
+              6h-18+\sum_{p\notin H}(5a_p-a_p^2).
+\]
+Every entry belongs to a cap of size at most three. For a missing pair delete the third point $w$ of its cap. Both endpoints cannot now be extreme, since their edge would already have been counted. The interior endpoint $p$ is exposed by additionally deleting its partner $x$, so $xw\in D_p$. Charge the pair to $p$.
+
+For $a_p=0$ there are at most six partners and for $a_p=3$ none. For $i\in A_p$ and $xy\in D_p$, choose a generic direction exposing $p$ after $x,y$ are deleted. Both must rank above $p$ by minimality. In the hull after deleting $i$, the vertex $p$ has an improving incident edge to at least one of them. Thus missing partners are independent in $D_p$, leaving at most two for $a_p=1$.
+
+For $A_p=\{i,j\}$ there is at most one edge $xy$ in $D_p$. If $py$ is missing, $px$ was added in both deletion hulls. Spend its duplicate. A second claimant could only be $x$ with $A_x=\{i,j\}$ and $pw\in D_x$. Choose $z$ outside $\{i,j,p,x,y,w\}$. After deleting $y$, a tetrahedron enclosing $p$ and using $z$ must also use $i,j,x$. After deleting $w$ the analogous tetrahedron enclosing $x$ uses $i,j,p,z$. Each point would have strictly smaller distance to the plane $ijz$ than the other. This excludes double spending. Each interior point therefore contributes at most six, including missing pairs and deducting duplicates. Sharpness follows from the convex examples of \cite[Lemma~6.2]{EGSW26}, since every pair exposed as an edge after at most one deletion qualifies.
+
+\lead{Sampling directly with weights}
+Suppose every distinct pair admits a cap of mass at most $b<\beta$. For a repeated point use its cap with any other point. Draw 16 independent labels and perturb their positions into general position, preserving all chosen strict traces on the copies. Conditional on the labels of two positions, at most one of the other 14 draws hits their chosen cap with probability at least $(1-b)^{13}(1+13b)$. The expected pair count is therefore strictly greater than $\binom{16}2(13/20)=78$, a contradiction. The function decreases strictly on $(0,1)$, and substitution brackets $\beta$ between $87505673352437212/10^{18}$ and the next multiple of $10^{-18}$.
+
+Normalize the fractional cover. The pair misses some open test, so its closed complement carries mass at least $\beta$ and $1/W\le 1-\beta$. On six generic labels there are at most twelve two-point traces. Indeed $a_p\le3$ by insisting on a fifth other label outside $A_p$, so $3h-6+\sum a_p\le12$. Strict traces persist under perturbation. A pair among the six heavy labels which cannot be isolated therefore forces at least $3W/9$ in a missed complement before normalization.
+\end{proof}
+The sharp count concerns the finite trace problem. Neither optimality of the weighted constant nor a change to the all-$K$ bound in Theorem~\ref{thm:records} follows.
+\sources{The \frontierdir{a4-three-cap-pairs}{two-deletion argument}, extending the hull count of \cite[Section~6.2]{EGSW26}. The sampling proof above uses independent draws directly.}
+
+\ifproofdetails
+\heading{A separate proof via the density of good triples}
+The density method gives depth $3841/50000$ and hence $3/W\le138477/50000$. Its six-point obstruction also handles repeated labels.
 Call a halfspace trace of size two a two-set. We first treat six labels, allowing repeated locations.
 
 \lead{A sixth point prevents a complete five-set}
@@ -41,6 +79,6 @@ For $j\le\beta N$ with any fixed $\beta<3841/50000$ the left side has lower limi
 There is a direct weighted proof using the same obstruction. Suppose each distinct pair admits a closed cap of mass at most $\beta<3841/50000$. Fix one cap for each unordered pair. For two copies of the same point use a cap for that point and any other support point. Draw $N$ independent labels with replacement. Mark a triple good by the same rule as above. For each pair of positions, conditioning on the pair leaves probability at most $\beta$ that the third position spoils the triple. Thus the expected good fraction is at least $1-3\beta$. A complete five-set would leave an original support point outside all ten chosen caps, since $10\beta<1$. The six-label obstruction applies even if the sixth point was never drawn. Consequently the expected fraction is at most $\operatorname{ex}(N,K_5^{(3)})/\binom N3$, again impossible. Finiteness lets us choose a common $\beta$ whenever all depths are strictly below the claimed bound. A singleton support has depth one with the pair repeated.
 
 Normalize the optimal fractional cover to a probability distribution. The guaranteed pair misses some open test because $K=3$. Its closed complement has mass at least the segment depth, whereas the test has mass at least $1/W$. Thus $1/W\le1-3841/50000$, giving the stated bound. For six specified labels of weight at least $W/9$ each, take a pair among them which no halfspace can isolate on the six. The complement of a test missed by this pair contains a third such label, so $W\ge 1+3W/9$. This last conclusion uses no density theorem.
-\end{proof}
-Neither the plane through a pair nor the full line spanned by it is required to lie on the boundary of the missed test. The estimate leaves the value of the supremum at $K=3$ open and makes no improvement to the other $K$ in Theorem~\ref{thm:records}.
+
 \sources{The \recent{a4-segment-depth-small-caps}{finite two-set bound}, the \recent{a4-segment-depth-good-triples}{good-triple construction} and the external density theorem~\cite{Baber11}.}
+\fi

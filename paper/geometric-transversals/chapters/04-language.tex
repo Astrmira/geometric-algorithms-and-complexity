@@ -1,0 +1,43 @@
+\subsection{What the word alone determines}\label{sec:cubic-language}
+\begin{theorem}[Whole-axis tests on small alphabets]\label{thm:cubic-small}
+Among words with no equal neighbors on at most four active letters, exactly the order-three words satisfying the following additional condition are realizable by cubics. The condition is that equal tails preclude $ABAB$. Equal spacing suffices. Up to three letters every increasing schedule works. With five letters the same word may admit an open set of schedules and exclude another.
+\end{theorem}
+\begin{proof}
+Necessity and the common-tail construction follow from the alternation and quadratic arguments above. A letter appearing once in the interior can be removed, with a hidden switch between different neighbors, and reinserted by the quadratic window construction. A singleton on a tail can be inserted at $v$ by adding $\pm K(x-v)(1+(x-v)^2)$ to the previous tail polynomial, positive on the new side. These rules work at prescribed coordinates whenever the reduced word permits all schedules. Two words sharing only the last letter of the first as the initial letter of the second can be joined at it by subtracting that polynomial in each block. The second envelope equals zero before its first switch, the first after its last.
+
+\lead{Three letters}
+Use $A=0,B=P,C=F=P+Q$ with tails $A,C$. For two letters take a signed product of the switch factors. For three letters the remaining cases have $B$ repeated. Append a different letter while each two-letter projection contracts to at most four runs. At most nine switches are possible. Up to reversal with $A,C$ interchanged this leaves nine words. The tests for $A,B,C$ are respectively $P,F<0$, $P>0>Q$, and $Q,F>0$. We give the sign constructions below. Write $i$ for the prescribed time $t_i$ and $[ijk]$ for the monic cubic with the indicated roots.
+\begin{enumerate}[leftmargin=1.7em]
+\item For $ABABC$ and $ABABCBC$ use $P=[123]$, with $Q=(x-t_4)(1+(x-t_4)^2)$ and $Q=[456]$ respectively. Before $3$ we have $Q<0$ and after it $P>0$.
+\item For $ABCBABC$ take $P=[145], Q=[236]$. The signs at the endpoints put the three roots of $F$ in $(1,2),(3,4),(5,6)$ under $B$.
+\item For $ABACBC$ take $P$ with roots $1,2,t_3+e$ and $Q$ with roots $t_3-e,4,5$. Use monic $P$ and scale $Q$ positively to make $F(t_3)=0$. For small $e>0$, $F/(x-t_3)>0$ on $[t_2,t_4]$. Its uniform limit is the sum of $(x-t_1)(x-t_2)$ and a positive multiple of $(x-t_4)(x-t_5)$.
+\item For $ABCABC$ use $P=[1y4]$, $Q=\lambda[2z5]$ with $2<y<3<z<4$. Balance $F$ at $3$ by $\lambda>0$. Its other roots lie in $(1,2),(4,5)$.
+\item For $ABCBAC$ use $P=[14u]$, $Q=\lambda[23y]$ with $4<y<5<u$. Balance at $5$. The other roots of $F$ lie in $(1,2),(3,4)$.
+\item For $ABCBCAC$ set $Q=[234]$ and $P=(x-t_1)G$. Interpolate $-Q/(x-t_1)$ affinely at $5,6$ and add $K(x-t_5)(x-t_6)$ to obtain $G$. For large $K>0$ its roots lie in $(4,5),(6,\infty)$, and $F$ vanishes at $5,6$ and in $(1,2)$.
+\item For $ABACABC$ set $P=[125]$, $Q=(x-t_6)G$, now interpolating $-P/(x-t_6)$ at $3,4$ and adding $K(x-t_3)(x-t_4)$. The roots of $G$ lie in $(2,3),(4,5)$, those of $F$ at $3,4$ and in $(5,6)$.
+\item The word $ABACACBC$ is the three-letter odd construction of Theorem~\ref{thm:timed}.
+\end{enumerate}
+All strict choices can be rational for rational data.
+
+\lead{Four letters}
+Canonical naming in order of first appearance gives $1,5,20,59,117,145,103,36,5$ different-tail words using all four letters at lengths 4 through 12. The complete \frontierdir{cubic-four-letter-catalog}{integer table} enumerates the same tree of extensions. It terminates because the internal gaps of any letter have pairwise disjoint alphabets. For each of the 491 words of length $m$ its three nonbaseline cubics are tested at switches $2i-m$. For each winner difference $q$ on $(l,r)$ the four values
+\[
+ 3q(l),\quad 3q(l)+(r-l)q'(l),\quad
+ 3q(r)-(r-l)q'(r),\quad 3q(r)
+\]
+are positive apart from the prescribed endpoint zeros. These are three times the Bernstein coefficients. On tails expand in powers of outward distance. All nonconstant coefficients are positive, with the same endpoint rule. The checked full row rank of the switch equations lets one solve for pivot coefficients continuously, so these schedules persist on open sets.
+
+\lead{Five letters}
+For $W=ABACDADBEBCED$ the same signs and rank test work at switches $0$ through $8$ followed by $25,26,27$. For the negative test take unit switches $1,\ldots,12$.
+Put $L_i=p_{W_i}(i)-p_{W_{i+1}}(i)$. Write $XY(t)=p_X(t)-p_Y(t)$. The five nonnegative gaps
+\[
+               BC(7),\quad BE(10),\quad CA(4),\quad CD(11),\quad DC(6)
+\]
+with weights $(210,648,950,174,287)$ sum, after weighting, to the combination of the $L_i$ with coefficients
+\[
+          (88,135,-340,300,780,217,-42,-108,-432,445,432,108).
+\]
+Check the identity on $1,x,x^2,x^3$ separately for each letter. All five gaps must vanish. After removing the four common coefficients the switch rows have rank 12 and the augmented rows rank 16. Thus only identical polynomials remain. The rank-four gap restrictions on the kernel have a strictly positive unique dependence up to scale. Both rank and positivity persist on a neighborhood.
+\end{proof}
+The test at equal spacing for four labels leaves their universality at arbitrary times open. Neither the five-letter obstruction nor interpolation on three letters classifies general words.
+\sources{The \frontierdir{cubic-switch-matroid}{three-letter constructions} and \frontierdir{cubic-four-letter-catalog}{four-letter enumeration and five-letter dual certificate}.}

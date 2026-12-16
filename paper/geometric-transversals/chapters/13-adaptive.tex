@@ -1,0 +1,39 @@
+\subsection{Unbalanced trees and dependence on the other branch}\label{sec:adaptive-tree}
+
+The logarithmic cost of choosing a child telescopes even when the tree is unbalanced. At each ancestor $u$ of a leaf $i$ with $k_i$ labels, designate at most one pair $P(u,i)$ of labels of that leaf. The choice may change with the leaf. A prescribed edge between two leaves can only be the union of their designated pairs at their first divergence, and requires both pairs to exist. Let $N=\sum_i k_i$, $S=\ln N$ and $s_N=\sqrt{\ln S/(2S)}$.
+
+\begin{theorem}[A necessary shape of extremal trees]\label{thm:adaptive-tree}
+Every such prescribed hypergraph has independence number at least $(1-o(1))Ns_N$. If the ratio tends to one, choose a leaf $i$ with probability $k_i/N$. Then in probability
+\[
+          k_i s_N\longrightarrow 1,\qquad
+                   \sum_{a<b}p_{i,ab}\longrightarrow0 ,
+\]
+where $p_{i,ab}$ is the product, over ancestors designating $ab$ at that leaf, of the fraction of descendant labels in the child leading to $i$. An empty product is one. For a uniformly chosen pair on this leaf, $-\ln p_{i,ab}/\ln k_i\to2$ in probability.
+\end{theorem}
+\begin{proof}
+Mark one child independently at each node, proportionally to descendant label counts. At a leaf permit a pair if all its designated steps follow marks. Different pairs use disjoint random variables on that path. Choosing a maximum clique of permitted pairs at every leaf simultaneously gives an independent set. At a first divergence the two paths cannot both follow the mark. Thus the independence number is at least $\sum_i\mathbb E\omega_i$, with independent edges at each leaf. For fixed $i$ write $k=k_i$ and $w_{ab}=-\ln p_{i,ab}$. Then $\sum w_{ab}\le\ln(N/k)$ by telescoping.
+
+We prove uniformly that $Z=\mathbb E\omega_i/(ks_N)\ge1-o(1)$, with a strict gap whenever $ks_N$ stays away from one. One vertex suffices for $ks_N\le1$. For $k\ge4\sqrt{S\ln S}$, the expected number of missing edges is at most $S$. For $l$ missing edges a random order selects vertices preceding all their nonneighbors, giving a clique of expected size at least $k^2/(k+2l)$ by Cauchy--Schwarz. Thus $\mathbb E\omega_i/k\ge k/(k+2S)$, more than twice $s_N$ for large $N$.
+
+In the remaining range consider $a=ks_N\ge1+\eta$ for fixed $\eta>0$. Choose $\delta>0$ so that $(1+\delta)^2+(1+\delta)/(1+\eta)<2$. Put $r=\floor{(1+\delta)a}+1=O(\ln k)$. A uniform $r$-set has expected pair cost at most
+\[
+ \frac{r(r-1)S}{k(k-1)}
+     \le (1+o(1))\left((1+\delta)^2+
+                         \frac{1+\delta}{1+\eta}\right)\ln k
+\]
+since $\ln k\sim(\ln S)/2$ uniformly here. As in Theorem~\ref{thm:gate-inverse}, a fixed fraction of the sets have cost at most $(2-\xi)\ln k$ for some $\xi>0$, and the variance of the normalized clique count on them is $O_\eta(r^4 k^{-\xi})=o(1)$. Thus $Z\ge1+\delta-o(1)$. In the intervening interval $1<ks_N<1+\eta$ use one vertex, then let $\eta$ decrease to zero.
+
+At equality the weighted mean of $Z$ tends to one. Uniformity gives $Z\to1$ and $ks_N\to1$ in probability. Hence $\mathbb E\omega_i\to1$ in probability over leaves. The probability of at least one edge at that leaf is at least $1-\exp(-\sum p_{i,ab})$. This gives the second assertion. The proportion with $w_{ab}<(2-\delta)\ln k$ is at most $k^{2-\delta}\sum p_{i,ab}/\binom k2$, which vanishes in probability. The mean of $w_{ab}/\ln k$ is at most $S/(\binom k2\ln k)=2+o(1)$ in probability, so the upper tail vanishes as well. Leaves with fewer than two labels have vanishing sampling probability.
+\end{proof}
+
+\lead{A pair chosen after seeing the opposite child}
+The independence estimate applies only to the prescribed edges. Even a single real branch can use a different pair for each partner. In the quartic construction of Theorem~\ref{thm:tetra} take $m=4k^2$ children, $\epsilon=1/(100m)$, $u_i=1+\epsilon i/m$, $0\le i<m$, and $Y(u)=(2u^3/3,u^4/6)$. Use sites
+\[
+ (u_i+\lambda b,\ \lambda^2(Y(u_i)+\lambda bY'(u_i)+\lambda^2 B_b)),
+ \qquad B_b=0\ (b<k),\quad B_k=(2m/\epsilon,2m/\epsilon+m).
+\]
+For $u=u_i$, $v=u_j$, let $D=u^2+4uv+v^2$. The common tangent coefficients are $p=3(u+v)/D$, $q=6/D$, with other-child residual $(z-u)^2(z-v)^2/D$. Their action on $B_k$ is $6m((i+j)/m-1)/D$. On $i+j=m+(k-a)^2$ this differs from $(k-a)^2$ by less than $2m\epsilon$. Writing this value as $\beta$ and $l=k-a$ gives $l(l-1)<\beta<l(l+1)$. Hence $(b-a)(b-k+\beta/l)>0$ for every remaining label. The same interpolation as in Theorem~\ref{thm:tetra} gives strict empty tetrahedra for all these child pairs, with labels $a,k$ at both ends. The two value and two tangent equations are nonsingular for $u\ne v$ and $D>0$. After clearing denominators the finitely many determinants have bounded degree in $\lambda$ and polynomial coefficient size in $k$, so one $\lambda=k^{-C}$ and a further rational general-position perturbation suffice with logarithmic bits. Each $a$ obtains a matching of $\floor{(m-l^2-1)/2}$ pairs. The calculation certifies one branch. Iterating it would require simultaneous control of the different tangent parameters.
+
+\lead{An ordered alternative}
+On each leaf order the labels once. A chain consists of pairs whose intervals have disjoint interiors. Suppose all possible pairs needed at leaf $i$ over all partners and all ancestors are covered by $L_i$ chains. Put $s(L)=\max\{t\in\Z_{\ge1}:\floor{t^2/4}\le L\}$. Then the prescribed independent number is at least $\sum_i\ceil{k_i/s(L_i)}$. Indeed the minimum chain count in a fixed order equals the largest number of edges crossing any cut, by greedily coloring the half-open intervals in order of their left endpoints. A minimal induced $t$-chromatic subgraph has minimum degree at least $t-1$. Its first $\floor{t/2}$ vertices send at least $\floor{t^2/4}$ edges across their cut. Color on each leaf and choose a largest color class. Conversely on $k$ labels the fewest chains permitting independence at most $r$ is exactly $\floor{\ceil{k/r}^2/4}$, by $r$ consecutive balanced cliques. If only the opposite child matters, with one chain per choice, depth $D$ and branching bounded by $B$, this gives $L_i\le(B-1)D$.
+\sources{The \frontierdir{c6-adaptive-gates}{endpoint-dependent model}, \frontierdir{c6-partner-dependent-star}{geometric star} and \frontierdir{c6-chain-width}{ordered-chain count}. The stability conclusion for varying leaf sizes uses the weighted clique argument above.}

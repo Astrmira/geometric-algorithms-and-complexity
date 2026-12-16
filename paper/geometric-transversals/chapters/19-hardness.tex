@@ -316,6 +316,9 @@ $K_3$ (NO for $\alpha \ge 2$) & 768 & 1330 & 83 & 82 (1412) & $\mathbf{1} = \alp
 \label{tab:undirected-e2e}
 \end{table}
 
+\lead{A check on the distance convention}
+On the 52 Berlin sites, with all unordered pairs selectable, exact squared Euclidean comparisons give optimum 79. The \frontierdir{strict-navigation-berlin52}{finite certificate} verifies all $2{,}652$ requests. After 39 mandatory edges and dominance reductions there are 106 rows and 99 columns. Branching on the columns of an uncovered row with lower bounds from disjoint rows certifies a further 40. Under integer-rounded distances this same point set loses the guarantee for the displayed witness at $32\to17$, since the two distances round to 430. This example gives no value for the rounded optimum.
+
 \section{A common approximation ratio of 12/7 in both planes}
 
 In both $\R^2$ and $\Hy^2$, simply undirecting the polynomial-time optimal directed solution (Theorem~\ref{thm:h2}) gives only a trivial $2$-approximation, while taking a Delaunay triangulation gives only a $3$-approximation ($3n-6$ vs.\ $\OPT \ge n-1$). Moreover, cocircular degeneracies can inflate naive empty-circle Delaunay graphs to $\Theta(n^2)$ edges, and even in general position the Gabriel graph is \emph{not} strictly navigable (Proposition~\ref{prop:2d-rigidity-gabriel}). We overcome all three barriers simultaneously to strictly beat $2$ in both flat and negatively curved planes.

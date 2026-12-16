@@ -1,0 +1,61 @@
+\subsection{A topological obstruction to realizing the table}\label{sec:support-audit}
+Consider the 621 prescribed triples on the five ternary layers. A \emph{support} is a simple graph on the labels in which each required trace induces a connected subgraph. The graph has to work for all the traces simultaneously.
+
+\begin{theorem}[Two cuts in the same embedding]\label{thm:surface-price}
+If $M$ of the prescribed triples have a common support on a closed connected surface of Euler genus $\gamma$, then
+\[
+                  4M\le1958+8\gamma+10\min(\gamma,9).
+\]
+For an orientable surface of genus $g$ replace $\gamma$ in the minimum by $g$. In particular the entire table of triples requires Euler genus at least $55$ and orientable genus at least $28$. If the 135 sites are coplanar or cospherical, at most $489$ triples occur. Any realization of $550$ triples has at least $13$ sites off every plane and every sphere. For all $621$ triples at least $26$ sites must be off each such surface.
+\end{theorem}
+
+For points on a sphere every ball cuts a halfspace on their hull. The hull graph connects each trace, since from every vertex except a unique maximizer a linear functional increases along some incident edge. Perturb the functional within the strict margin to break ties. For coplanar sites perturb within the plane preserving the finitely many strict witnesses, then use the planar Delaunay graph. Along a segment from an inside site to the disk center each nearest site is inside by the triangle inequality. Perturb the center to avoid lower-dimensional Voronoi faces and follow successive owners. This last argument works also in dimension three, where the support need no longer be planar. Restriction to sites on a fixed plane or sphere connects all nonempty induced traces, including two-point traces.
+
+\begin{proof}
+Keep only graph edges occurring in prescribed triples. The resulting repertoire has $1\,107$ pairs by~\eqref{eq:prefix-criterion}. For an edge indicator $x_e$ and a realized-triple indicator $y_T$ use
+\[
+ 2y_T\le\sum_{e\subset T}x_e,\qquad
+ y_T\le\sum_{v\in e\subset T}x_e\quad(v\in T).
+\]
+Give the first inequality weight two at every layer pattern except $013,014,034,134$. At those four patterns the weights of the first and the three vertex inequalities in layer order are respectively
+\[
+      (1,0,0,2),\quad (0,0,0,4),\quad (0,4,0,0),\quad (1,2,0,0).
+\]
+Every triple has total coefficient four.
+
+Write $X,Y,Z$ for layers $01,2,34$. Use twice the bipartite edge budget $266+2\gamma$ at each of the cuts $X\mid YZ$ and $XY\mid Z$. In each of the three consecutive layer triples starting at $j=0,1,2$, fix the digits other than digit $j+1$. The six off-diagonal edges between the extreme layers and the three matching paths via the middle form a subdivision of $K_{3,3}$. Give its edge count weight $4,2,4$ according to $j$. Each family contains nine vertex-disjoint blocks. At most $\min(\gamma,9)$ can be complete in a family, or $\min(g,9)$ in the orientable case. Indeed cap disjoint regular neighborhoods and the complementary pieces. For $v$ pieces and $e$ seams the ambient Euler genus is the sum of the capped Euler genera plus $2(e-v+1)$ by additivity of Euler characteristic. A complete block contributes positive genus. Thus each family has at most $99+\min(\gamma,9)$ edges counted with multiplicity before applying its weight.
+
+Subtract the edge demands from these budgets. Each edge has nonnegative residual coefficient. Furthermore, if $xy,yz,xz$ are possible edges with $x\in X,y\in Y,z\in Z$, the edge $xz$ occurs in just the one prescribed triple $xyz$ and has residual two. Both identities follow by listing the triples from their endpoint words. There are $243$ such $xz$ pairs. The short integer calculation in \file{verify\_prefix\_profile.py} checks all coefficients.
+
+\lead{The additional cost of sharing a surface}
+Let $D_A,D_B$ be the deficits from the two bipartite bounds, $R_*$ the sum of residuals on retained edges, and $K_L,K_R$ the two outer families' weighted deficits from their bounds. Then
+\[
+       2054+8\gamma+10\min(\gamma,9)-4M
+            \ge 2D_A+2D_B+R_*+K_L+K_R .                      \tag{19}\label{eq:paid-cuts}
+\]
+We claim the number of $YZ$ edges is at most $3D_A+R_*/4$. Use the first cut graph on the surface. Remove components with $v\le3$ vertices and $e$ edges, charging incident $YZ$ edges by $4v\le3(2v-e)$, since each site has at most four such neighbors. This is exactly affordable from the change in the first deficit. If no larger component exists, $D_A\ge4N/3-4$ on $N$ vertices, sufficient since at most $108$ edges of type $YZ$ are possible and we use $N\ge110$.
+
+For the remaining components a complementary face with total boundary length $l$ and Euler characteristic $\chi$ contributes $l/2-2\chi$ to the remaining deficit. Sum over faces using a regular neighborhood of the embedded graph. Each boundary walk has even length at least four. A walk of length four is a simple quadrangle, since a repeated vertex would force a component consisting of two doubled bridges and just three vertices. Add back the $h$ opposite edges of type $YZ$ in a face. The sum of Euler characteristics increases by $h$ and the total boundary length by $2h$. Every new face has length at least three, so $l+2h\ge3(\chi+h)$. Except for a quadrangular disk this gives
+$h\le l-3\chi\le3(l/2-2\chi)$,
+including faces with several boundary components or positive genus. The same argument before adding edges gives the bipartite budget used above.
+
+In a quadrangular disk a $YZ$ edge is the diagonal of $y x z x'$ with $x,x'\in X$. Its two boundary links $xz,x'z$ pay four units of residual. No such link is used twice in this cut, since it determines the triple and hence the diagonal. This proves the claim. Interchanging left and right bounds the $XY$ edges by $3D_B+R_*/4$. Each outer block contains nine relevant edges and three other edges. Thus the two opposite counts together are at least $144-(K_L+K_R)/4$. It follows from~\eqref{eq:paid-cuts} that
+\[
+ 144\le3(D_A+D_B)+R_*/2+(K_L+K_R)/4
+       \le\tfrac32(2054+8\gamma+10\min(\gamma,9)-4M).
+\]
+This saves $96$ in the numerator. On an orientable surface the smaller family allowance applies throughout.
+
+\ifproofdetails
+\input{chapters/07-outliers}
+\else
+For sites off one plane or sphere, project the certificate onto the inliers. A triple with one outlier forces its remaining edge. A triple with two or more outliers costs at most four units. If $e,m,c$ outliers are on the two outer, two inner and central layers respectively, the opposite-edge demand $144$ decreases by at most $2e+m+6c$. The \derivation{07-outliers}{projected coefficients and finite maximization} give the following upper bounds on the number of realizable triples,
+\[
+\begin{array}{c|rrrrrr}
+\text{at most this many outliers}&0&9&12&13&24&25\\ \hline
+\text{upper bound}&489&532&548&554&613&619 .
+\end{array}
+\]
+\fi
+\end{proof}
+\sources{The \frontierdir{c7-global-planar-cosphere}{planar certificate}, \frontierdir{c7-surface-genus}{surface budget}, \frontierdir{c7-plane-sphere-outliers}{projected coefficients} and \frontierdir{c7-face-coupled}{face count}. Using the Euler characteristics of the individual faces permits both cuts to be charged on the same surface.}

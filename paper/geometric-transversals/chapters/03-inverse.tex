@@ -1,0 +1,72 @@
+\section{When does a large sample force a large spectrum?}\label{sec:price-inverse}
+
+Fix a sequence of tables with $T\to\infty$. A restriction keeps the table and recomputes the frequencies. The following condition says that requirements arbitrarily far into the coarse range account for a vanishing fraction of the price. The maximum over an empty set is zero.
+\begin{equation}\label{eq:no-tail}
+          \lim_{R\to\infty}\limsup
+            \max_{i:\,L_i>R} B_i/T=0 .
+\end{equation}
+Only the retained entries enter this test. It allows $H$ to be of order $T$, as well as arbitrarily many divergent $L_i$.
+
+\begin{theorem}[An inverse theorem across the crossover]\label{thm:relative-inverse}
+Under \eqref{eq:direct-pi} and \eqref{eq:no-tail} the following are equivalent, with constants uniform along the sequence. Each assertion is required for all sufficiently large terms.
+\begin{enumerate}
+\item For some constants $c,\lambda>0$ there is a restriction $U$ with $s_U(\lambda g)\ge cT$.
+\item There are $Y\subseteq X$ and queries $\Rows$ with distinct traces on $Y$, both sizes $O(T)$, such that for some $\kappa>0$ the matrix
+\begin{equation}\label{eq:relative-matrix}
+           A_{Fx}=\frac{\mathbf1_{x\in F}}{Tg(\mu_Y(F))}
+           \quad(F\in\Rows,\ x\in Y)
+\end{equation}
+has at least $\kappa T$ singular values at least $\kappa$.
+\item Some $Y,\Rows$ of sizes $\Theta(T)$ work simultaneously for every fixed $0<\theta<1$ in the following sense. With probability $1-e^{-\Omega_\theta(T)}$ a uniform $\floor{\theta|Y|}$-subset $Z$ has the property that every real vector supported on at most $\gamma T$ labels of $Y$ has at least $\gamma T$ queries satisfying
+\[
+          \left|\sum_{x\in F\cap Y}w_x-\mu_Z(F)\right|>
+                           \lambda' g(\mu_Z(F)).
+\]
+Here $\gamma,\lambda'>0$ may depend on $\theta$. Both the support and weights may be chosen after observing $Z$.
+\end{enumerate}
+Only the implication from the sample lower bound to the spectrum needs the two hypotheses.
+\end{theorem}
+
+For a single threshold with $L\to\infty$, each row of \eqref{eq:relative-matrix} has squared norm at most $|Y|/(T^2p\delta^2)=O(1/\ln(2+L))$. Thus no $O(T)$ rows have the indicated spectrum. Yet Theorem~\ref{thm:common-price} supplies examples needing $\Omega(T)$ labels. At a bounded $L$ the same price obstruction is equivalent, after restriction and a constant change of tolerance, to a large spectrum. This locates precisely where the one-threshold equivalence ceases to hold uniformly.
+
+\subsection{A restriction that defeats many linear descriptions}
+
+\begin{lemma}[Random restriction]\label{lem:random-restriction}
+Suppose a real matrix $A$ with $n$ columns has at least $h$ singular values at least $\sigma>0$, and $b+V$ is any fixed affine subspace of its output space with $\dim V\le h/2$. For a uniform $m$-subset with indicator $z$, put $u=\min(m,n-m)>0$, $\tau=u/n$. Then
+\begin{equation}\label{eq:projection-tail}
+ \Pr\{\operatorname{dist}(Az,b+V)^2<
+              \sigma^2\tau h^2/(128n)\}
+          \le C(1+\sqrt u)\exp(-\tau h/32).
+\end{equation}
+For independent bits with both probabilities at least $\tau$ the prefactor can be omitted.
+\end{lemma}
+
+\begin{proof}
+We give the projection argument explicitly. For general small-ball estimates see \cite{RV15}. Given a rank $r$ orthogonal projection $P$, select $\ceil{r/2}$ pivot columns of $P$, each time projecting away those already selected. The residual squared column lengths sum to the remaining rank, so each pivot can have residual length at least $\sqrt{r/(2n)}$. Normalize the residuals to orthonormal vectors. Expose the nonpivots and then the pivot bits in reverse order. In each new direction the two possible coordinates of $Pz-b'$ differ by at least $\sqrt{r/(2n)}$ for any fixed $b'$. With conditional probability at least $\tau$ the squared coordinate is at least $r/(8n)$. For $l=\ceil{r/2}$ steps the expectation of $e^{-\#\text{ successes}}$ is at most $(1-\tau(1-e^{-1}))^l$. Thus except with probability $e^{-\tau r/16}$ the squared norm is at least $\tau r^2/(32n)$.
+
+Projecting off $V$ loses at most $\dim V$ large singular directions by the min--max principle. Divide the projected translation in the surviving left singular coordinates by the corresponding singular values and apply the preceding estimate in the right singular space of dimension $r\ge h/2$. To obtain the fixed-size law condition independent bits of mean $m/n$ on their sum $m$. This mode has mass $\gtrsim(1+\sqrt u)^{-1}$ by Chebyshev's inequality.
+\end{proof}
+
+\begin{proof}[From spectrum to common failures and back to a hard restriction]
+In \eqref{eq:projection-tail} let $V$ be spanned by at most $\gamma T$ columns of $A$ and at most $\gamma T$ coordinate axes for failed queries. There are $\exp(O(\gamma\ln(1/\gamma)T))$ choices. For small $\gamma$ this leaves distance $\Omega_\theta(\sqrt T)$ simultaneously for all choices except with exponentially small probability. Put $m=|Z|$. Since $g$ is nondecreasing and $g(x)/x$ is nonincreasing, $m g(\mu_Z(F))\le |Y|g(\mu_Y(F))$. If the third assertion failed, $A(mw)$ would come within $O(\lambda'\sqrt T)$ of $Az$ outside the exceptional coordinates. Take $\lambda'$ small. Fixing one successful half restriction now gives the first assertion, since an empirical subset is a particular real vector.
+
+The same proof excludes any preassigned union of $\exp(cT)$ affine spaces of dimensions at most $h/4$ for small $c$, still allowing $\gamma T$ arbitrary coordinate errors. For a fixed dictionary of $T^d$ columns one may thus use $c_d T/\ln T$ arbitrary coefficients. When $u=o(n)$ tends to infinity one can instead take $\floor{c_0u/\ln(en/u)}$ support and error coordinates each, with tolerance factor $c_1\sqrt{u/n}$ and failure probability $e^{-\Omega(u)}$. These follow by counting choices before applying \eqref{eq:projection-tail}.
+\end{proof}
+
+\subsection{Recovering the spectrum from hard sampling}
+
+The proof keeps a fixed family of representatives through several halvings. A low-dimensional approximation to their rows can be preserved exactly while most pairs are free. The last live pairs are handled by the power $m^{(a-1)/(2D)}$ in the local bounds. We must keep the distant coarse requirements accurate throughout these same halvings.
+
+\ifproofdetails
+\input{chapters/03-inverse-proof}
+\else
+\lead{Proof outline}
+Take a quarter-tolerance restriction $Y$ of size $\Theta(T)$. Far coarse constraints use the walk from Lemma~\ref{lem:common-color} and cost an arbitrarily small fraction of their tolerances by \eqref{eq:no-tail}. The remaining envelope has power charge $O(T)$ by \eqref{eq:profile-cost}. In band $j$ pack at squared-distance scale $\xi^2 T^2g_j^2$ in the indicator vectors. This costs $O_\xi(T\omega_j)$ rows. If the combined normalized matrix has few large singular values, keep their right singular vectors and the few exceptional residual rows fixed on early increments. Chaining the other residuals costs $O(\xi\sqrt{\ln(2/\xi)})$ in tolerance units per early stage. Local packing deals with the late stages. The \derivation{03-inverse-proof}{full argument} gives simultaneous control and the order of choices of constants. It would produce a subset smaller than the assumed minimum.
+\fi
+
+\lead{Locating the rows}
+For a table with $P=O(T)$ one can omit the coarse split and use all the original bands. At most $C_1 T\omega_j$ rows come from band $j$. Removing bands of total weight at most $\kappa/(2C_1)$ preserves at least $\kappa T/2$ large directions, by intersecting with the kernels of the removed rows. Thus if $l$ bands of weight $O(1/l)$ carry all but $o(1)$ of the cost, the witnesses must use $\Omega(l)$ bands. The same proof works with $P$ as the yardstick, even if $P/T$ grows, for the implication from a lower bound of order $P$.
+
+For one threshold with bounded $L$, $t_J\in[p,2p]$ in the last band. The preceding weights fall geometrically going backwards. Keeping only a bounded number of final bands gives rows of size $O(pT)$ and $\Omega(T)$ singular values $\Omega(p\delta T)$ before normalization. If $b>0$, the last band has only $O(\alpha^b T)+1$ representatives smaller than $\alpha p T$ by \eqref{eq:direct-pack} at the same packing radius. Deleting them gives sizes $\Theta(pT)$.
+
+\sources{The single and multiple thresholds, the projection lemma and the fixed-input distinction are developed in Notes~139--142. The switch between global and local constraints is from the \frontierdir{relative-many-scales}{simultaneous coloring argument}. The tail condition in Theorem~\ref{thm:relative-inverse} permits the two proofs to be used on the very same restriction.}

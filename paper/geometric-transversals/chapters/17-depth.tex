@@ -96,6 +96,8 @@ where the inequality follows from $(\norm{u_i}\norm{z_i}-R)^2\ge0$ and Cauchy--S
 \heading{Converting a common point to at most $d$ choices}
 We have proved $0\notin\conv V$. Strict separation and scaling provide a point common to all $H_u=\{y:2y\cdot u>\norm u^2\}$. Add $\conv V$ to these halfspaces. Every $d+1$ sets intersect, since any subfamily using the hull contains at most $d$ demands. Helly's theorem now gives a common point in the hull. Scale it outward along the ray from the origin until it reaches the boundary. All strict halfspace tests persist. A boundary point is a convex combination of at most $d$ sites, and each halfspace contains at least one of them. The same conclusion is immediate for a lower-dimensional hull. This proves the small-value theorem.
 
+\input{chapters/17-shells}
+
 \section{A certificate for every cluster size}\label{G22}
 
 The lower endpoint $33/14$ uses the planar construction of Edelsbrunner, Garber, Saghafian and Welzl \cite{EGSW26}. A single auxiliary disk suffices for the mixed pairs.
@@ -245,7 +247,14 @@ The derivative is at least $9/8$ on $[0,1/4]$.
 \]
 Section 6.4 of \cite{EGSW26} obtains about $0.0981$ after optimizing its parameter.}
 
-An open halfspace containing a pair can be shallower than a plane through it. For example, place one point inside a tetrahedron near a vertex. These two sites can be isolated, but a plane through both must cut the opposite triangle.
+\input{chapters/17-boundary}
+
+An open halfspace containing a pair can be shallower than a plane through it. For example, place one point inside a tetrahedron near a vertex. These two sites can be isolated, but a plane through both must cut the opposite triangle. Even a unique maximizer of line depth can give vanishing normalized segment depth when another pair has depth bounded away from zero.
+\ifproofdetails
+\input{chapters/17-deepest}
+\else
+The \derivation{17-deepest}{finite construction} uses almost antipodal projections of a rational cubic and has integer optimum three. Its comparison measure need not be fractionally optimal.
+\fi
 
 \input{chapters/17-segment}
 

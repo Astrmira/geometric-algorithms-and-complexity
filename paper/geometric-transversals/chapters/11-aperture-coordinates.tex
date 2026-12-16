@@ -1,0 +1,103 @@
+\begin{proof}[Proof of Lemma~\ref{lem:grid-costs}]
+Let $[s]_b$ read the $d$ binary digits of $s$ in base $b$. Set $b=2^{12+6d}$, $X_s=[s]_b/b^d$, $y_t=1+[t]_8/8^d$. In this paragraph $t$ indexes a cell. For the block starting at $(u,w)$ with width $2^i$ put
+\[
+ \theta=b^{i-d}/16,\quad l_i=8^{-i},\quad
+ g=X_u+\theta,\quad a=\theta^2 y_w,\quad T=\theta^2(y_w^2-l_i^2/4).
+\]
+At $(X,y)=(X_s,y_t)$, writing $x=(X_s-X_u)/\theta$ gives
+\[
+       F=y^2(g-X)^2-2ay+T
+        =\theta^2\big((y-y_w)^2-l_i^2/4+y^2(x^2-2x)\big).
+\]
+In the first prefix $0\le x\le16/(b-1)\le l_i^2/128$, outside $|x|>15$. In the second $|y-y_w|\le l_i/7$, outside $|y-y_w|\ge6l_i/7$. Thus a match is exactly $F<0$ and $|F|\ge2^{-2m}/8$.
+
+\lead{One unit radius}
+Write $e=(0,0,1)$. For independent $\sigma,h\le2^{-m-20}$, both positive, let $U=1+\sigma^2g^2/4$, $Q=1+h^2y^2$ and take
+\[
+\begin{split}
+ p&=(\sigma g/U,\ \sigma^2ha,\ -\sigma^2g^2/(2U)+\sigma^2h^2T),\\
+ c&=(2\sigma h^2 Xy^2,\ 2hy/Q,\ -(1-h^2y^2)/Q-\sigma^2h^2X^2y^2).
+\end{split}
+\]
+Here $h$ is a local scale. Put $Z=-g^2/(2U)+h^2T$ and $V=(1-h^2y^2)/Q$. The power divided by $2\sigma^2 h^2$ equals
+\[
+\begin{split}
+ &T(1-\sigma^2g^2/(2U))+\sigma^2h^2T^2/2+\sigma^2a^2/2\\
+ &\quad+X^2y^2V+\sigma^2h^2X^4y^4/2+2h^2X^2y^4\\
+ &\quad-2gXy^2/U-2ay/Q-Z(2y^2/Q-\sigma^2 X^2y^2).
+\end{split}
+\]
+The first two lines separately are $(\|p+e\|^2-1)/(2\sigma^2h^2)$ and $(\|c\|^2-1)/(2\sigma^2h^2)$, of magnitude at most four and sixteen. Since $|1-1/U|\le\sigma^2$, $|1-1/Q|\le4h^2$ and $|1-V|\le8h^2$, the whole sum differs from $F$ by at most $1000(\sigma^2+h^2)$. Thus the unscaled absolute power is at least $\sigma^2h^2 2^{-2m}/8$.
+
+For $t$ copies round $D,A$ down to powers of two and put $\rho=2^{-\ceil{\log_2\sqrt t}}$. Choose $t$ grid vectors $v$ in $[0,1/64)^2$ at spacing $\rho/64$. Put
+\[
+     \Delta=A-D,\quad u_v=(v,\Delta\|v\|^2/2)/(1+\Delta^2\|v\|^2/4),
+     \qquad p_v=Du_v,\qquad c_v=-e+Au_v.
+\]
+The identity $2e\cdot u_v=\Delta\|u_v\|^2$ gives
+$\|p_v-c_j\|^2=1+Ps^2$ for $s=\|u_v-u_j\|$. For distinct vectors $s\in[\rho/128,1/8]$ since the first two coordinate derivatives form a symmetric matrix with eigenvalues at least $1/2$ on the grid square. Use a rational orthogonal map $O_v$ carrying $-e$ to $c_v-p_v$ (the negative of the reflection normal to $e-c_v+p_v$). Insert the offsets $O_v p,O_v(c+e)$ in the two lists, with $\sigma=\lambda D\rho$, $h=\lambda A\rho$, $\lambda=2^{-m-20}$. The offsets have norms at most $4\sigma,8h$ and leave slack in both diameters. Across copies the error from $Ps^2$ is bounded by
+\[
+      40\sigma^2h^2+8As\sigma+16Dsh+64\sigma h<Ps^2/2 .
+\]
+Indeed collect the two local powers first, then the two chord products and the product of the offsets. This avoids any ratio $\sigma/h$. Divide by distance plus radius, at most three, and restore the original $P$, losing at most a factor sixteen in its square. This gives the first clearance. Fixed-depth rational operations cost $O(d^2+\ln(2t)+\ln(2/P))$ bits.
+
+\lead{Radii varying with the vertical cell index}
+Let $r_0$ be the upper endpoint. Put
+\[
+ \lambda=2^{-m-24},\quad b=\lambda^2 B,\quad
+ \alpha=\sqrt{bD/A},\quad l=\min(1,1/\sqrt{\alpha t}),\quad
+ \sigma=\lambda Dl .
+\]
+Use the same table with local coordinates
+\[
+\begin{split}
+ U&=-r_0+\sqrt{r_0^2-\sigma^2(g^2+\alpha^2a^2-bT)},\\
+ V&=r_0-\sqrt{r^2-b^2\sigma^2(X^2y^4+y^2/\alpha^2)+b\sigma^2 X^2 y^2},\\
+ p&=(\sigma g,\sigma\alpha a,U),\qquad
+ c=(b\sigma Xy^2,b\sigma y/\alpha,-r_0+V),\qquad r=r_0(1-by^2).
+\end{split}
+\]
+The two local powers $\|p+r_0e\|^2-r_0^2$ and $\|c\|^2-r^2$ are $b\sigma^2 T$ and $b\sigma^2 X^2 y^2$. Rationalizing gives
+$|-2U/\sigma^2-g^2/r_0|\le10\lambda^2$ and
+$|V/b-r_0y^2|\le32\lambda^2$, since $\sigma^2 b/\alpha^2\le\lambda^2$. The power divided by $b\sigma^2$ is $T+X^2y^2-2gXy^2-2ay-(2U/\sigma^2)(V/b)$, within $300\lambda^2$ of $F$.
+
+Use a rectangular grid $(x,y')$ in the same square with spacings $l/64,\alpha l/64$. It has at least $1/(\alpha l^2)\ge t$ locations. Let $\Delta=(A-D)/r_0$, $\xi=2\arctan(\Delta x/2)$, $\zeta=2\arctan(\Delta y'/2)$ and take
+\[
+\begin{split}
+ n&=(\cos\zeta\sin\xi,\sin\zeta,-\cos\zeta\cos\xi),\qquad u=(n+e)/\Delta,\\
+ e_1&=(\cos\xi,0,\sin\xi),\qquad
+ e_2=(-\sin\zeta\sin\xi,\cos\zeta,\sin\zeta\cos\xi).
+\end{split}
+\]
+For $\Delta=0$ take $u=(x,y',0)$. Use base pairs $Du,-r_0e+Au$ and the frame $(e_1,e_2,-n)$ to insert $p,c+r_0e$. Again the base cross power is $Ps^2$ for $s=\|u_i-u_j\|$. Expanding the spherical chord gives $s\ge\frac12\max(|x_i-x_j|,|y'_i-y'_j|)$ and $\|n_i-n_j\|\le s$.
+
+Write $a',b'$ for the respective offsets in copies $i,j$. Apart from the nonnegative local powers the three errors are
+\[
+       2A(u_i-u_j)\cdot a'-2D(u_i-u_j)\cdot b'-2a'\cdot b'.
+\]
+Use $l'=l$ if $x_i\ne x_j$ and $l'=\alpha l$ otherwise, so $s\ge l'/128$. In the latter case $e_1$ is identical in both frames and orthogonal to the chord. Omitting this component leaves tangent lengths at most $2\lambda Dl',6\lambda Al'$ in the two cases. The omitted product is at most $4b\sigma^2\le4\lambda^2P(l')^2$. The normal lengths are at most $2\sigma^2,9b$ and the projection of the chord on each normal is at most $s^2/2$. Thus the two chord terms sum in absolute value to at most $16P\lambda l's+11P\lambda^2s^2$. In $|a'\cdot b'|$ the retained tangent product and the normal product cost at most $30\lambda^2P(l')^2$ together, and the mixed products cost $30\lambda^3Pl's$ using the change in normal. The total error is less than $Ps^2/2$.
+
+Now $P\alpha^2=bD^2$, $b\sigma^2=\lambda^4BD^2l^2$ and $BD^2/\alpha=\sqrt{PBD^2}/\lambda$. The local power is at least $b\sigma^2 2^{-2m}/16$ in magnitude. Dividing the powers by distance plus radius, at most six, gives the second clearance. The two diameters have constant slack. Dyadic rounding at $O(d^2+\ln(2t)+\ln(2/(BD^2)))$ bits per number preserves half the clearance. Use the same rounding for a given vertical index. The radii have at least $b$ slack to either endpoint and $y$ values are separated by $8^{-d}$.
+
+\lead{Radii varying with the block level}
+Here the selectable objects are balls. Let $r_0$ now denote the upper endpoint, $m_i=(B/64)2^{-24i}$ and $r_i'=r_0-m_i$. Set $\kappa=A/D$ for $A/D\ge2$, $\kappa=A/(4D)$ otherwise, $P_0=r_0/(1-\kappa)$ and $T_0=\kappa P_0$. In particular $P_0$ can be negative. Put $j=d-i$ and
+\[
+ x_j=8\cdot32^j\sqrt{\eta/m_i},\quad
+ y_i=8\cdot32^j\sqrt{\eta/\kappa},\quad
+ \alpha_i=m_i x_j^2=\kappa y_i^2=64\eta\cdot32^{2j}.
+\]
+Each scale decreases by a factor at least 32 in its own index. We have $D/x_0=\sqrt{W-1}\,2^{-6-12d}$ and $D/y_0\ge\sqrt{H-1}\,2^{-4-5d}$. The hypotheses give $x_0,y_0\le D/1024$. Take origins $(2h x_0,2l y_0)$ for nonnegative integers $h<D/(512x_0)$, $l<D/(512y_0)$. Their number is at least $\sqrt{(H-1)(W-1)}\,2^{-28-17d}\ge R/2^d$.
+
+Add to each origin the cell's two binary addresses using weights $x_1,\ldots,x_d$ and $y_1,\ldots,y_d$. Write $a,b$ for the result and $X,Y$ for the first cell of a block. All parameters lie in $[0,D/128]$. Define $C(t)=(1-t^2)/(1+t^2)$, $S(t)=2t/(1+t^2)$ and
+\[
+ \Phi(k,a,b)=((T_0+kC(a))C(b/P_0)-T_0,\ (T_0+kC(a))S(b/P_0),\ kS(a)).
+\]
+Use queries $\Phi(r_0,a,b)$ and centers $\Phi(u,X,Y)$ for $u=m_i+\alpha_i/4$. By the two chord identities the power is
+\[
+ (r_i'-\alpha_i/4)^2-(r_i')^2+
+ \frac{4r_0u(a-X)^2}{(1+a^2)(1+X^2)}
+ +\frac{4(T_0+r_0C(a))(T_0+uC(X))(b-Y)^2}
+ {P_0^2(1+(b/P_0)^2)(1+(Y/P_0)^2)} .
+\]
+The two squared coefficients lie in $[3m_i,9m_i]$ and $[3\kappa,6\kappa]$, since $(T_0+r_0C(a))/P_0$ differs from one by at most $2a^2|1-\kappa|$ and $(T_0+uC(X))/P_0$ differs from $\kappa$ by at most $\kappa/10$. The constant lies between $-\alpha_i$ and $-0.49\alpha_i$. On hits both differences are at most the respective scale divided by 31. On misses, including other copies, one is at least $30/31$ of its scale. Thus absolute power is at least $\alpha_i/4$. Queries lie within $4|a|+3|b|$ of $(r_0,0,0)$ and centers have norm at most $u+3\kappa |Y|$, giving both diameters and a common interior point. Division by distance plus radius loses at most six, permitting rounding of the coordinates at mesh $\eta/16$.
+\end{proof}

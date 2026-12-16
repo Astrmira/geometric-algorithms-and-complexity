@@ -1,0 +1,36 @@
+\lead{Three matchings and part of a fourth}
+Label the endpoints $A_i,B_j$ by $i,-j$, taking representatives $0,\ldots,p-1$. Use middle labels $0,\pm1/2$, possible by affine relabeling. Put $T_i=32^{i-p-1}$. At even $i$ assign the parameters $T_i,-T_i/2$ to $A_i,B_i$ respectively and at odd $i$ interchange them. The two side markers have parameters $\pm T_0/32$, the zero marker is $D$ and the optional fourth, for label one, is $E=(0,1,-\delta)$ with $\delta=T_0/2^{20}$. For maximum root magnitude $M\le1/512$ the residuals satisfy
+\[
+ g(D)=Qe_2-e_1e_3+(1+Q)e_4,\qquad
+ g(E)=g(D)+\delta^2+\delta r_3,\qquad
+ r_3=e_1 Q-e_1 e_2+e_3 .
+\]
+Using $|e_j|\le\binom4j M^j$ gives $|g(D)-e_2|\le180M^4$, $|r_3-e_1|\le128M^3$. In the following cases $M\ge T_0/2$ so the extra term at $E$ has magnitude below $M^2/10^4$.
+\begin{itemize}
+\item For unmarked pairs double both endpoints. The smaller magnitude is at most $M/16$, hence $e_2\ge3M^2/4$.
+\item For $i-j=\pm1$ without wrap, use the same-sign adjacent endpoints and double the side marker. Then $e_2\ge M^2(1/32-4/512)$. With wrap use the adjacent small endpoint and its marker as simple roots and double the large endpoint, giving $e_2\ge M^2(1-4/32-1/1024)$.
+\item For $i=j$, set $T=T_i$ and take roots $T,-T/2,2T,-vT$ with $v=1/10,3/10$. Neither negative interval of the quartic contains another sampled site. The two $e_2$ values are $\pm M^2/16$. Mix the two monic residuals to vanish at $D$. Both $r_3$ are positive so $E$ stays outside.
+\item With $E$ present retain from $i-j=2$ exactly $i=3,5,\ldots,p-2$, $j=i-2$. The two parameters are $-M,M/512$ for $M=T_i/2$. Add roots $-M/24,\beta M$ with $\beta=1/32,1/18$. Both lie in the gaps to the next sites $-M/32,M/16$ respectively. Here
+\[
+       e_2/M^2=1/24+\beta/512-(25/24)(\beta+1/512)
+\]
+takes values above $1/200$ and below $-1/200$. Both $r_3<-M/2$, so the mixture vanishing at $E$ is positive at $D$.
+\end{itemize}
+The mixtures preserve all other strict signs. These operations on rationals cost $O(p)$ bits per parameter. The last slopes are $1-i$ and $y'=(-y-2x)/2$ sends them to $0,\ldots,(p-5)/2$. All omitted pairs have another slope.
+
+\lead{Why another complete matching fails on these endpoints}
+Write twice the proposed label as $\pm k$ with $2\le k\le(p-1)/2$. Pair $s+k,s$ or $s,s+k$ respectively, taking $3\le s\le p-2-k$ with parity giving a positive larger parameter $M=T_{s+k}$. There are at least 43 choices with $\log_2 M$ spaced by ten. The smaller parameter is $\sigma m$, where $\sigma=1$ for odd $k$ and $-1$ for even $k$, and $\rho=m/M$ is respectively $32^{-k}$ or $32^{-k}/2$. Move only the smaller index to $s-2$. This pair excludes the proposed label and has smaller parameter $\sigma m/1024$.
+
+After making hits strict, each ball has four roots on the cubic, bracketed by neighboring endpoints around the two hits. For same-sign parameters $k\ge3$, so the brackets are disjoint. Write the roots as $a,A,\sigma b,\sigma B$ with
+\[
+ M/32\le a\le M\le A\le32M,\qquad n/32\le b\le n\le B\le32n
+\]
+where $n=m$ or $m/1024$. At $Z=(u,v,w)$ the residual is
+\[
+ (\|Z\|^2-v)-w r_3+v(Qe_2-e_1e_3+e_4)-u(Qe_3-e_1e_4)+Qe_4 .
+\]
+The last four factors multiplying $-w,v,-u,1$ have signs $+,+,\sigma,+$ and magnitudes between $2^{-32}$ and $2^{12}$ times $M,M^2,M^2m,M^2m^2$ respectively. Indeed with $S=a+A$, $P=aA$, $T=b+B$, $R=bB$, use $ST/P<0.54$, $R/P<0.001$ and $SR/(PT)<0.017$ from $n/M\le1/2048$. Thus $e_1\in[M/2,34M]$, $e_2\in[M^2/128,64M^2]$, $\sigma e_3\in[M^2n/64,1100M^2n]$ and $e_4\in[M^2n^2/1024,1024M^2n^2]$. Substitute $1\le Q\le2$ and $M\le1/1024$.
+
+Compare the five proxies $|\|Z\|^2-v|,|w|M,|v|M^2,|u|\rho M^3,\rho^2 M^4$. If one dominates all others by more than $2^{48}$ the two signs agree. The logarithms of the nonzero proxies are lines of distinct integer slopes in $\log_2 M$. Away from the closed radius-48 neighborhoods of their at most four upper-envelope breaks, the leading line wins by more than 48, by moving toward its intersection with any competitor. Each neighborhood contains at most ten candidate scales. This leaves at least one impossible pair.
+
+\input{chapters/07-marker-bits}
