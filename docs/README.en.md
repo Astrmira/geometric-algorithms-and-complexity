@@ -10,7 +10,7 @@ The current working edition has a 449-page main text and a 656-page expanded tex
 
 ## Reading paths
 
-**Research since the two PDFs.** [A lower bound for planar weak nets via separated bending](../notes/263_planar_weak_nets_by_separated_bending.md#english) gives $\Omega(R(\log R/\log\log R)^2)$ for arbitrary planar convex sets, with unrestricted piercing points. The tight order in Handbook Problem 2 remains open.
+**Research since the two PDFs.** For weak nets for convex sets, the [planar construction](../notes/264_dyadic_directions_in_a_planar_weak_net.md#english) gives $\Omega(R(\log R)^2/\log\log R)$. The [projection lemma](../notes/265_projecting_flat_queries_and_quadratic_moments.md#english) gives $\Omega_s(R^{1+s/2})$ in dimension $\binom{s+2}2$, including a quadratic lower bound in dimension six. The general tight order in Handbook Problem 2 remains open.
 
 | Start with | Read next | Keep fixed |
 |---|---|---|

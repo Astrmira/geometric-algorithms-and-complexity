@@ -270,7 +270,9 @@ $$
 
 ### 2　从矩形的外部刺点走向一般凸集
 
-[笔记 263](../notes/263_planar_weak_nets_by_separated_bending.md) 给出 $\Omega(R(\log R/\log\log R)^2)$ 的平面下界。每条线同时使用许多子集的凸包。一个外部点即使落入多条弯曲线的整凸包，也只能在至多两条线上绕开共同格点。下一步研究能分离的方向数，并寻找与此下界相容的递归。
+[笔记 263](../notes/263_planar_weak_nets_by_separated_bending.md) 给出 $\Omega(R(\log R/\log\log R)^2)$ 的平面下界。每条线同时使用许多子集的凸包。一个外部点即使落入多条弯曲线的整凸包，也只能在至多两条线上绕开共同格点。[笔记 264](../notes/264_dyadic_directions_in_a_planar_weak_net.md) 以同一坐标对上的二进斜率将下界提高到 $\Omega(R(\log R)^2/\log\log R)$。[笔记 266](../notes/266_limits_of_quadratic_grid_replacement.md) 在固定坐标步长的二次型格线模型中得到匹配上界，并给出从替换下界反推尺度数的必要条件。下一步研究一般凸集及不受该模型限制的构造。
+
+[笔记 265](../notes/265_projecting_flat_queries_and_quadratic_moments.md) 证明低维查询族的一般投影只损失有界倍数。对 $d\ge\binom{s+2}2$，得到 $\Omega_s(R^{1+s/2})$。六维已有二次下界。这里只得到充分维数。
 
 平面文献基准为[一般凸集弱网下界](https://arxiv.org/abs/0812.5039) $\Omega(R\ln R)$ 和 [Rubin 上界](https://arxiv.org/abs/1808.02686) $O_\xi(R^{3/2+\xi})$。手册附带的候选上界在平面已被下界排除，紧阶仍是目标。三维另看[下界及比较表](https://arxiv.org/pdf/2610.40982#page=3)和[高维方法](https://arxiv.org/abs/2104.12654)。
 

@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [577 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [580 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -15,7 +15,7 @@
 
 ## 本地研究进展
 
-**手册第 2 问的研究进展。** [平面一般凸集弱网下界](263_planar_weak_nets_by_separated_bending.md)达到 $\Omega(R(\log R/\log\log R)^2)$，允许刺点在整个平面任选。紧阶仍开放。此项尚未计入两版 PDF。
+**手册第 2 问的研究进展。** [平面弱网](264_dyadic_directions_in_a_planar_weak_net.md)给出 $\Omega(R(\log R)^2/\log\log R)$ 下界。[低维查询投影](265_projecting_flat_queries_and_quadratic_moments.md)给出适用于六维的二次下界和一般维数的推论。[二次型格线上的紧阶](266_limits_of_quadratic_grid_replacement.md#upper)有固定步长限制。一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
 
 [合作者材料](../docs/absorption.tsv)已按 `bdcb7db` 固定。[几何问题分项表](../docs/geometry-frontiers.md)给出 C1–C7 的结论和未解边界。[260](260_affine_words_and_fiber_prices.md)、[261](261_moment_preserving_removal_and_shared_covers.md)、[262](262_modular_advantage_and_vertical_orbits.md)分别对应仿射词、保矩舍入与模关联表。[第 3 章](../docs/results.md#r03n)和[第 10 章](../docs/results.md#r10b)已纳入手册第 9、8 问。
 
