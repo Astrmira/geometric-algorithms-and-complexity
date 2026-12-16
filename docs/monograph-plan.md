@@ -271,7 +271,9 @@ $$
 
 ### 2　从矩形的外部刺点走向一般凸集
 
-[笔记 263](../notes/263_planar_weak_nets_by_separated_bending.md) 给出 $\Omega(R(\log R/\log\log R)^2)$ 的平面下界。每条线同时使用许多子集的凸包。一个外部点即使落入多条弯曲线的整凸包，也只能在至多两条线上绕开共同格点。[笔记 264](../notes/264_dyadic_directions_in_a_planar_weak_net.md) 以同一坐标对上的二进斜率将下界提高到 $\Omega(R(\log R)^2/\log\log R)$。[笔记 266](../notes/266_limits_of_quadratic_grid_replacement.md) 在固定坐标步长的二次型格线模型中得到匹配上界，并给出从替换下界反推尺度数的必要条件。下一步研究一般凸集及不受该模型限制的构造。
+[笔记 263](../notes/263_planar_weak_nets_by_separated_bending.md) 给出 $\Omega(R(\log R/\log\log R)^2)$ 的平面下界。每条线同时使用许多子集的凸包。一个外部点即使落入多条弯曲线的整凸包，也只能在至多两条线上绕开共同格点。[笔记 264](../notes/264_dyadic_directions_in_a_planar_weak_net.md) 以同一坐标对上的二进斜率将下界提高到 $\Omega(R(\log R)^2/\log\log R)$。[笔记 266](../notes/266_limits_of_quadratic_grid_replacement.md) 在固定坐标步长、一个坐标保持线性的二次型格线模型中得到匹配上界，并给出从替换下界反推尺度数的必要条件。
+
+[笔记 272](../notes/272_two_quadratic_coordinates_for_planar_weak_nets.md) 让两个平面坐标都含二次项。平方差消去切线方向上的主项，余下的行列式包含三个独立指标，给出平面一般凸集的 $\Omega(R(\log R)^3/(\log\log R)^2)$ 下界。[笔记 273](../notes/273_rational_grid_curves_and_cubic_direction_counts.md) 将对应上界推广到沿格线的有理函数。对每个固定次数，在共同步长、边长和横向速度受控时已有紧阶。取消速度条件还差一个格盒维数因子。下一步优先寻找在更多方向上同时偏离有界次数有理曲线的构造，并检验能否把局部弯曲的计数用于一般上界。
 
 [笔记 265](../notes/265_projecting_flat_queries_and_quadratic_moments.md) 证明低维查询族的一般投影只损失有界倍数。对 $d\ge\binom{s+2}2$，得到 $\Omega_s(R^{1+s/2})$。六维已有二次下界。这里只得到充分维数。
 

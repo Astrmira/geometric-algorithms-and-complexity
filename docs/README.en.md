@@ -10,7 +10,7 @@ The current working edition has a 449-page main text and a 656-page expanded tex
 
 ## Reading paths
 
-**Research since the two PDFs.** For weak nets for convex sets, the [planar construction](../notes/264_dyadic_directions_in_a_planar_weak_net.md#english) gives $\Omega(R(\log R)^2/\log\log R)$. The [projection lemma](../notes/265_projecting_flat_queries_and_quadratic_moments.md#english) gives $\Omega_s(R^{1+s/2})$ in dimension $\binom{s+2}2$, including a quadratic lower bound in dimension six. The general tight order in Handbook Problem 2 remains open.
+**Research since the two PDFs.** For weak nets for convex sets, the [planar construction](../notes/272_two_quadratic_coordinates_for_planar_weak_nets.md#english) gives $\Omega(R(\log R)^3/(\log\log R)^2)$. The [projection lemma](../notes/265_projecting_flat_queries_and_quadratic_moments.md#english) gives $\Omega_s(R^{1+s/2})$ in dimension $\binom{s+2}2$, including a quadratic lower bound in dimension six. A [matching upper bound](../notes/273_rational_grid_curves_and_cubic_direction_counts.md#english) holds for a grid model with a common step, controlled side lengths and horizontal speeds, and fixed-degree rational curves. The general tight order in Handbook Problem 2 remains open.
 
 | Start with | Read next | Keep fixed |
 |---|---|---|
