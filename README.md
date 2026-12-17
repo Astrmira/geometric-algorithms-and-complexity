@@ -16,7 +16,7 @@
 
 两种共同步幅的[等差列模型](notes/294_optimal_grid_growth_and_bits_for_four_indices.md#models)在横向速度不受限时也已得到紧阶。若每个步向量都有固定比例的不交列覆盖，且步向量数至多是列长的固定次幂，[去掉共同步幅](notes/297_modular_anchors_for_polynomially_many_steps.md#main)仍有紧阶。
 
-若坐标只用 $O(\log R)$ 位，[体积比定理](notes/283_volume_ratios_and_weak_nets_in_fixed_dimension.md)给出 $O_d(R^{d-1}\log^2(2R))$，另有[平面下界的位数分析](notes/294_optimal_grid_growth_and_bits_for_four_indices.md#precision)。若所有坐标都是[同一批实参数的有界次有理函数](notes/302_weak_nets_over_finitely_many_real_parameters.md#main)，参数个数和整数系数位数均为 $R^{o(1)}$，则上界为 $R^{d-1+o(1)}$。允许其中一个坐标完全自由，[按整行分块](notes/426_activating_line_blocks_by_alternating_incidence_steps.md#main)给出[平面 $R^{24/19+o(1)}$、固定维数 $R^{d-1+5/19+o(1)}$](notes/427_planar_weak_nets_with_one_free_coordinate_via_line_blocks.md#main)，包括其余坐标均为短有理数的情形。平面不限制横向间距比。
+若坐标只用 $O(\log R)$ 位，[体积比定理](notes/283_volume_ratios_and_weak_nets_in_fixed_dimension.md)给出 $O_d(R^{d-1}\log^2(2R))$，另有[平面下界的位数分析](notes/294_optimal_grid_growth_and_bits_for_four_indices.md#precision)。若所有坐标都是[同一批实参数的有界次有理函数](notes/302_weak_nets_over_finitely_many_real_parameters.md#main)，参数个数和整数系数位数均为 $R^{o(1)}$，则上界为 $R^{d-1+o(1)}$。允许其中一个坐标完全自由，[按时间分段的行块插值](notes/429_time_slabs_for_the_last_step_of_a_recovery_tree.md#main)给出[平面 $R^{5/4+o(1)}$、固定维数 $R^{d-1+1/4+o(1)}$](notes/431_weak_nets_with_one_free_coordinate_at_the_five_quarters_exponent.md#main)，包括其余坐标均为短有理数的情形。平面不限制横向间距比。
 
 [确定性逆定理](notes/360_a_deterministic_inverse_theorem_for_planar_weak_nets.md#main)给出大弱网对直线交点横坐标的必要条件。若仅对横坐标独立加逆多项式幅度的均匀扰动（初始横坐标在单位区间），则以高概率，对事后任意给定的纵坐标均有[平面上界](notes/361_near_linear_weak_nets_after_horizontal_perturbations.md#main) $O(R\log^4(2R))$。另有[有限精度](notes/363_one_scale_anticoncentration_and_an_exact_grid_obstruction.md#main)和[保留一个坐标自由的高维版本](notes/362_weak_nets_with_one_adversarial_coordinate_after_perturbation.md#main)。
 
@@ -54,7 +54,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 741 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 745 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
 
