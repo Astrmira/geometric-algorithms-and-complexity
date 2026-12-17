@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [683 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [694 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -24,6 +24,8 @@
 [确定性逆定理](360_a_deterministic_inverse_theorem_for_planar_weak_nets.md#main)给出大弱网对直线交点横坐标的必要条件。若仅对横坐标独立加逆多项式幅度的均匀扰动（初始横坐标在单位区间），则以高概率，对事后任意给定的纵坐标均有[平面上界](361_near_linear_weak_nets_after_horizontal_perturbations.md#main) $O(R\log^4(2R))$。另有[有限精度](363_one_scale_anticoncentration_and_an_exact_grid_obstruction.md#main)和[保留一个坐标自由的高维版本](362_weak_nets_with_one_adversarial_coordinate_after_perturbation.md#main)。
 
 若每个横坐标都是至多 $d=o(\log R/\log\log R)$ 个不同的二的整数次幂之和，纵坐标任意，则[确定性上界](368_planar_weak_nets_for_lacunary_abscissae_and_their_hierarchies.md#main)为 $R^{1+o(1)}$。更一般地，按到直线的距离分档，递归到共线所需的深度满足同一条件即可。对任意平面点表另有[所有原点同时成立的距离档结论](369_uniform_control_of_distance_bins_about_every_origin.md#main)。
+
+对任意平面点表，[前半行的高度恢复](372_affine_height_recovery_on_arbitrary_planar_inputs.md#main)已去掉横坐标的算术限制。后半行仍须控制近共线误差。现有[多点匹配归约](379_reduction_to_linear_matchings_and_separated_directions.md#main)和[折线分区](380_crossings_and_partitions_for_separated_affine_rows.md#cells)，只用三点时要注意[重复同一对点的反例](376_a_quadratic_example_for_matchings_of_affine_errors.md#main)。
 
 一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
 
