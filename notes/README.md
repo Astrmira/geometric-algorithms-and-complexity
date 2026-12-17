@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [705 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [709 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -25,7 +25,7 @@
 
 若每个横坐标都是至多 $d=o(\log R/\log\log R)$ 个不同的二的整数次幂之和，纵坐标任意，则[确定性上界](368_planar_weak_nets_for_lacunary_abscissae_and_their_hierarchies.md#main)为 $R^{1+o(1)}$。更一般地，按到直线的距离分档，递归到共线所需的深度满足同一条件即可。对任意平面点表另有[所有原点同时成立的距离档结论](369_uniform_control_of_distance_bins_about_every_origin.md#main)。
 
-对任意平面点表，[前半行的高度恢复](372_affine_height_recovery_on_arbitrary_planar_inputs.md#main)已去掉横坐标的算术限制。后半行仍须控制近共线误差。现有[多点匹配归约](379_reduction_to_linear_matchings_and_separated_directions.md#main)和[折线分区](380_crossings_and_partitions_for_separated_affine_rows.md#cells)，只用三点时要注意[重复同一对点的反例](376_a_quadratic_example_for_matchings_of_affine_errors.md#main)。
+对任意平面点表，[前半行的高度恢复](372_affine_height_recovery_on_arbitrary_planar_inputs.md#main)已去掉横坐标的算术限制。后半行仍须控制近共线误差。现有[多点匹配归约](379_reduction_to_linear_matchings_and_separated_directions.md#main)和[折线分区](380_crossings_and_partitions_for_separated_affine_rows.md#cells)，只用三点时要注意[重复同一对点的反例](376_a_quadratic_example_for_matchings_of_affine_errors.md#main)。[共同凸函数的匹配紧阶](392_separated_matchings_on_grids_with_a_common_convex_perturbation.md#sum)和[网格的局部刚性](393_local_projective_rigidity_for_five_slopes_on_four_columns.md#main)需要额外结构。[小表与全局的分离](395_global_obstructions_in_locally_realizable_layered_matchings.md#main)说明单独检查固定规模的子表不足以推出所需界。
 
 一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
 
