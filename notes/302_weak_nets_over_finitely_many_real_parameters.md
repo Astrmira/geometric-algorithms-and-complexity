@@ -2,6 +2,8 @@
 
 2026-12-17 · [English proof](#english) · [平面双尺度定理](301_planar_weak_nets_without_horizontal_spread.md#main) · [退化截面](288_arithmetic_preservation_for_affine_sections.md#span) · [有界维半代数强网](https://arxiv.org/pdf/1702.03676)
 
+**后续。** [357](357_a_cubic_exponent_for_weak_nets_with_one_free_coordinate.md#main) 将保留一个自由坐标的平面指数降至 $1.3532099641\ldots$，在固定维数 $d$ 再加 $d-2$。这里保留原估计和后续引用的证明。
+
 <a id="main"></a>
 
 ## 1　限制多少个坐标
@@ -66,6 +68,8 @@ $$
 <a id="english"></a>
 
 ## Rational expressions in real parameters persist under slicing
+
+[Note 357](357_a_cubic_exponent_for_weak_nets_with_one_free_coordinate.md#english) improves the one-free-coordinate exponent to $d-2+1.3532099641\ldots$. The argument below is retained for reference.
 
 Fix $d\ge2$. In some affine coordinates, suppose the controlled coordinates are rational functions in a common list of $b=R^{o(1)}$ arbitrary real parameters, with integer numerators and denominators of bounded degree, $R^{o(1)}$ bits per coefficient and nonzero evaluated denominators.
 

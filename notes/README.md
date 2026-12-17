@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [666 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [671 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -19,7 +19,7 @@
 
 两种共同步幅的[等差列模型](294_optimal_grid_growth_and_bits_for_four_indices.md#models)在横向速度不受限时也已得到紧阶。若每个步向量都有固定比例的不交列覆盖，且步向量数至多是列长的固定次幂，[去掉共同步幅](297_modular_anchors_for_polynomially_many_steps.md#main)仍有紧阶。
 
-若坐标只用 $O(\log R)$ 位，[体积比定理](283_volume_ratios_and_weak_nets_in_fixed_dimension.md)给出 $O_d(R^{d-1}\log^2(2R))$，另有[平面下界的位数分析](294_optimal_grid_growth_and_bits_for_four_indices.md#precision)。若有一个坐标完全自由，其余坐标为 $R^{o(1)}$ 位有理数，[平面](287_ordered_strips_and_planar_weak_nets_with_one_rational_coordinate.md)和[高维](288_arithmetic_preservation_for_affine_sections.md)上界为 $R^{d-2+(1+\sqrt{17})/4+o(1)}$。若以少量实参数的[有界次有理函数](302_weak_nets_over_finitely_many_real_parameters.md#main)表示坐标，参数个数和系数位数均为 $R^{o(1)}$，则全部坐标受限时有 $R^{d-1+o(1)}$，保留一个自由坐标时有 $R^{d-2+\sqrt 2+o(1)}$。[平面证明](301_planar_weak_nets_without_horizontal_spread.md#main)不限制横向间距比。
+若坐标只用 $O(\log R)$ 位，[体积比定理](283_volume_ratios_and_weak_nets_in_fixed_dimension.md)给出 $O_d(R^{d-1}\log^2(2R))$，另有[平面下界的位数分析](294_optimal_grid_growth_and_bits_for_four_indices.md#precision)。若有一个坐标完全自由，其余坐标为 $R^{o(1)}$ 位有理数，[平面](287_ordered_strips_and_planar_weak_nets_with_one_rational_coordinate.md)和[高维](288_arithmetic_preservation_for_affine_sections.md)上界为 $R^{d-2+(1+\sqrt{17})/4+o(1)}$。若以少量实参数的[有界次有理函数](302_weak_nets_over_finitely_many_real_parameters.md#main)表示坐标，参数个数和系数位数均为 $R^{o(1)}$，则全部坐标受限时有 $R^{d-1+o(1)}$，保留一个自由坐标时有[改进上界](357_a_cubic_exponent_for_weak_nets_with_one_free_coordinate.md#main) $R^{d-1+\alpha+o(1)}$，其中 $\alpha(1+\alpha)^2=1-\alpha$，$\alpha=0.3532099641\ldots$，不限制横向间距比。
 
 一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
 

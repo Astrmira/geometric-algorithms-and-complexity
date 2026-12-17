@@ -16,7 +16,7 @@
 
 两种共同步幅的[等差列模型](notes/294_optimal_grid_growth_and_bits_for_four_indices.md#models)在横向速度不受限时也已得到紧阶。若每个步向量都有固定比例的不交列覆盖，且步向量数至多是列长的固定次幂，[去掉共同步幅](notes/297_modular_anchors_for_polynomially_many_steps.md#main)仍有紧阶。
 
-若坐标只用 $O(\log R)$ 位，[体积比定理](notes/283_volume_ratios_and_weak_nets_in_fixed_dimension.md)给出 $O_d(R^{d-1}\log^2(2R))$，另有[平面下界的位数分析](notes/294_optimal_grid_growth_and_bits_for_four_indices.md#precision)。若有一个坐标完全自由，其余坐标为 $R^{o(1)}$ 位有理数，[平面](notes/287_ordered_strips_and_planar_weak_nets_with_one_rational_coordinate.md)和[高维](notes/288_arithmetic_preservation_for_affine_sections.md)上界为 $R^{d-2+(1+\sqrt{17})/4+o(1)}$。若以少量实参数的[有界次有理函数](notes/302_weak_nets_over_finitely_many_real_parameters.md#main)表示坐标，参数个数和系数位数均为 $R^{o(1)}$，则全部坐标受限时有 $R^{d-1+o(1)}$，保留一个自由坐标时有 $R^{d-2+\sqrt 2+o(1)}$。[平面证明](notes/301_planar_weak_nets_without_horizontal_spread.md#main)不限制横向间距比。
+若坐标只用 $O(\log R)$ 位，[体积比定理](notes/283_volume_ratios_and_weak_nets_in_fixed_dimension.md)给出 $O_d(R^{d-1}\log^2(2R))$，另有[平面下界的位数分析](notes/294_optimal_grid_growth_and_bits_for_four_indices.md#precision)。若有一个坐标完全自由，其余坐标为 $R^{o(1)}$ 位有理数，[平面](notes/287_ordered_strips_and_planar_weak_nets_with_one_rational_coordinate.md)和[高维](notes/288_arithmetic_preservation_for_affine_sections.md)上界为 $R^{d-2+(1+\sqrt{17})/4+o(1)}$。若以少量实参数的[有界次有理函数](notes/302_weak_nets_over_finitely_many_real_parameters.md#main)表示坐标，参数个数和系数位数均为 $R^{o(1)}$，则全部坐标受限时有 $R^{d-1+o(1)}$，保留一个自由坐标时有[改进上界](notes/357_a_cubic_exponent_for_weak_nets_with_one_free_coordinate.md#main) $R^{d-1+\alpha+o(1)}$，其中 $\alpha(1+\alpha)^2=1-\alpha$，$\alpha=0.3532099641\ldots$，不限制横向间距比。
 
 一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
 
@@ -42,7 +42,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 666 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 671 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
 

@@ -2,6 +2,8 @@
 
 2026-12-17 · [English proof](#english) · [稳定恢复](300_two_horizontal_scales_for_stable_interpolation.md#main) · [有间距比条件的上界](287_ordered_strips_and_planar_weak_nets_with_one_rational_coordinate.md#main) · [手册第 2 问](https://arxiv.org/pdf/1702.03676#page=21) · [整数与有理数复算](../experiments/verify_three_role_recovery.py)
 
+**后续。** [357](357_a_cubic_exponent_for_weak_nets_with_one_free_coordinate.md#main) 将保留一个自由坐标的平面指数降至 $1.3532099641\ldots$，在固定维数 $d$ 再加 $d-2$。这里保留原估计和后续引用的证明。
+
 <a id="main"></a>
 
 ## 1　结论与范围
@@ -154,6 +156,8 @@ $$
 <a id="english"></a>
 
 ## Planar weak nets with no bound on horizontal spread
+
+[Note 357](357_a_cubic_exponent_for_weak_nets_with_one_free_coordinate.md#english) improves the one-free-coordinate exponent to $d-2+1.3532099641\ldots$. The argument below is retained for reference.
 
 Let $P$ be a nonempty planar table of $n$ labels, allowing coincidences. A weak $1/R$-net meets every convex set containing at least $n/R$ labels.
 
