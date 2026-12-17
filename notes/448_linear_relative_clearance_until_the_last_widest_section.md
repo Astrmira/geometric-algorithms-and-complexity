@@ -135,6 +135,8 @@ $\eta=1$ 时保留从参考线直至每一根最宽竖截线的全部横区间�
 
 **限制。** 极小面积仍能含有必须分开的输入特征。本文没有用面积折抵冲突数或四面体数。取很小的 $\eta$ 时，(1) 仍会多付一项。
 
+**后续。** [450](450_sharp_relative_clearance_cost_in_crossed_convex_channels.md#main) 已证明，若一直保留到收窄尾部，逐列固定比例在平面上的最坏代价为 $\Theta(n\alpha(n))$。[453](453_sharp_cost_of_ordered_crossed_channel_walls_in_any_fixed_number_of_directions.md#main) 另排除了用别边直达来截短这些墙的统一二次保证。
+
 <a id="english"></a>
 
 ## English proof
@@ -254,3 +256,5 @@ Extend the reference segment to a line without enlarging the selected family. Th
 [Exact checks](../experiments/verify_lateral_clearance.py) include 373 lateral channels, 213 pairs with overlapping horizontal projections, 98 designated winners and 272 triple comparisons before and after the change of coordinates in 444. They do not establish the general bound.
 
 Small area does not bound the number of input features or conflicts. No filling theorem is inferred from these approximations.
+
+**Update.** [450](450_sharp_relative_clearance_cost_in_crossed_convex_channels.md#english) proves a sharp worst-case cost of $\Theta(n\alpha(n))$ for keeping a fixed relative fraction through the narrowing tails. [453](453_sharp_cost_of_ordered_crossed_channel_walls_in_any_fixed_number_of_directions.md#english) rules out a uniform quadratic guarantee even with early stopping based on direct reach from other input edges.

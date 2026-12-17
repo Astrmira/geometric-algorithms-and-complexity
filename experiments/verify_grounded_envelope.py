@@ -79,31 +79,33 @@ def small(x):
     return F(1, 2 ** max(1, x.denominator.bit_length()-x.numerator.bit_length()+2))
 
 
-def construct(d, target, eta, scale, stats):
+def construct(d, target, eta, scale, stats, singleton_ports=2):
     m = len(target)
     check(all(a < b for a, b in zip(target, target[1:])), "目标斜率次序有误")
     if d == 1 or m == 1:
         events = []
         x = F(1)
-        for i in range(2):
+        # 宽度一的基例可增加独立组，用较小整数核验嵌套长行。
+        groups = singleton_ports if m == 1 and d > 1 else 2
+        for i in range(groups):
             events.append((x, True, tuple(range(i*m, i*m+m))))
             for _ in range(d-1):
                 x *= 2*scale
                 events.append((x, False, (i,)))
             x *= 2*scale
-        table = Table(target*2, events)
+        table = Table(target*groups, events)
     else:
         high = target[-1]
         prev = target[-2]
         lower = (high+prev)/2
         alpha = min(eta, (high-prev)/3)
-        inner = construct(d, target[:-1], alpha, max(5*scale, 3*high/(high-lower)), stats)
+        inner = construct(d, target[:-1], alpha, max(5*scale, 3*high/(high-lower)), stats, singleton_ports)
         inner.scale()
         times = [x for x, _ in inner.ports()]
         eps = small(inner.margin())
         delta = small(min(eta/3, high/(10*scale), eps*high/32))
         err = small(min(eps*times[0]/16, min(b-a for a,b in zip(times,times[1:]))/3))
-        outer = construct(d-1, times, err, 128*scale*high/(delta*times[0]), stats)
+        outer = construct(d-1, times, err, 128*scale*high/(delta*times[0]), stats, singleton_ports)
         xi = small(min(eps/16, outer.margin()/8))
         slopes = [high+delta*a for a in outer.slope]
         events = []
