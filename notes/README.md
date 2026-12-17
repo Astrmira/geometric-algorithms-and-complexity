@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [694 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [698 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -29,7 +29,9 @@
 
 一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
 
-**手册第 7 问的三维进展。** 在每份截线表中，若能分成固定多组，每组内的相交度数相差至多固定倍数，就有[目标阶切割](290_degree_profiles_and_peeling_for_spatial_cuttings.md#one)。[逐层计费](291_weighting_the_layers_of_a_single_face.md#cost)还允许层数无界而规模集中。[三维例子](292_dense_slice_packets_separating_cutting_certificates.md#result)说明覆盖范围严格超过旧分组判据。一般情形仍开放，这组结果也在两版 PDF 之后。
+**手册第 7 问的三维进展。** 设 $I,m$ 分别为实际相交对数和三重交数，$L=\log_2(2+\alpha(n+2))$，$\alpha$ 为反 Ackermann 函数。[双向删点](382_two_sided_coarsening_with_a_bound_on_the_remaining_overlay.md#main)和[逐格分隔](383_controlling_both_interpolation_meshes_before_coarsening.md#main)给出[零冲突精确分割](384_exact_spatial_cuttings_with_a_logarithm_only_on_true_pairs.md#main) $O(n^2+m+I L)$。当 $I=O((n^2+m)/L)$ 时达到目标阶。
+
+**任意冲突门槛。** 在每份截线表中，若能分成固定多组，每组内的相交度数相差至多固定倍数，就有[目标阶切割](290_degree_profiles_and_peeling_for_spatial_cuttings.md#one)。[逐层计费](291_weighting_the_layers_of_a_single_face.md#cost)还允许层数无界而规模集中。[三维例子](292_dense_slice_packets_separating_cutting_certificates.md#result)说明覆盖范围严格超过旧分组判据。一般情形仍开放，这组结果也在两版 PDF 之后。
 
 [合作者材料](../docs/absorption.tsv)已按 `bdcb7db` 固定。[几何问题分项表](../docs/geometry-frontiers.md)给出 C1–C7 的结论和未解边界。[260](260_affine_words_and_fiber_prices.md)、[261](261_moment_preserving_removal_and_shared_covers.md)、[262](262_modular_advantage_and_vertical_orbits.md)分别对应仿射词、保矩舍入与模关联表。[第 3 章](../docs/results.md#r03n)和[第 10 章](../docs/results.md#r10b)已纳入手册第 9、8 问。
 
