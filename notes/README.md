@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [745 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [751 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -20,6 +20,8 @@
 两种共同步幅的[等差列模型](294_optimal_grid_growth_and_bits_for_four_indices.md#models)在横向速度不受限时也已得到紧阶。若每个步向量都有固定比例的不交列覆盖，且步向量数至多是列长的固定次幂，[去掉共同步幅](297_modular_anchors_for_polynomially_many_steps.md#main)仍有紧阶。
 
 若坐标只用 $O(\log R)$ 位，[体积比定理](283_volume_ratios_and_weak_nets_in_fixed_dimension.md)给出 $O_d(R^{d-1}\log^2(2R))$，另有[平面下界的位数分析](294_optimal_grid_growth_and_bits_for_four_indices.md#precision)。若所有坐标都是[同一批实参数的有界次有理函数](302_weak_nets_over_finitely_many_real_parameters.md#main)，参数个数和整数系数位数均为 $R^{o(1)}$，则上界为 $R^{d-1+o(1)}$。允许其中一个坐标完全自由，[按时间分段的行块插值](429_time_slabs_for_the_last_step_of_a_recovery_tree.md#main)给出[平面 $R^{5/4+o(1)}$、固定维数 $R^{d-1+1/4+o(1)}$](431_weak_nets_with_one_free_coordinate_at_the_five_quarters_exponent.md#main)，包括其余坐标均为短有理数的情形。平面不限制横向间距比。
+
+对任意平面坐标，[有序仿射提升的计数](433_long_rows_in_ordered_affine_lifts.md#main)给出[大弱网的必要条件](435_exponential_amplification_in_planar_weak_net_obstructions.md#main)。同一个三点限制能从许多内部不交的早期行表中精确推出，但用全部早期行时最小系数一范数仍须指数增长。[单条目标行](437_local_amplification_with_four_earlier_rows.md#main)可以出现这种现象，同时控制大量目标行仍开放。
 
 [确定性逆定理](360_a_deterministic_inverse_theorem_for_planar_weak_nets.md#main)给出大弱网对直线交点横坐标的必要条件。若仅对横坐标独立加逆多项式幅度的均匀扰动（初始横坐标在单位区间），则以高概率，对事后任意给定的纵坐标均有[平面上界](361_near_linear_weak_nets_after_horizontal_perturbations.md#main) $O(R\log^4(2R))$。另有[有限精度](363_one_scale_anticoncentration_and_an_exact_grid_obstruction.md#main)和[保留一个坐标自由的高维版本](362_weak_nets_with_one_adversarial_coordinate_after_perturbation.md#main)。
 
