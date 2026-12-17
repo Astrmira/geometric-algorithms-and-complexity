@@ -24,6 +24,8 @@
 
 对任意平面点表，[前半行的高度恢复](notes/372_affine_height_recovery_on_arbitrary_planar_inputs.md#main)已去掉横坐标的算术限制。后半行仍须控制近共线误差。现有[多点匹配归约](notes/379_reduction_to_linear_matchings_and_separated_directions.md#main)和[折线分区](notes/380_crossings_and_partitions_for_separated_affine_rows.md#cells)，只用三点时要注意[重复同一对点的反例](notes/376_a_quadratic_example_for_matchings_of_affine_errors.md#main)。[共同凸函数的匹配紧阶](notes/392_separated_matchings_on_grids_with_a_common_convex_perturbation.md#sum)和[网格的局部刚性](notes/393_local_projective_rigidity_for_five_slopes_on_four_columns.md#main)需要额外结构。[小表与全局的分离](notes/395_global_obstructions_in_locally_realizable_layered_matchings.md#main)说明单独检查固定规模的子表不足以推出所需界。
 
+在第 2 问中，若平面弱网的 $3/2$ 指数无法降低，则对每个 $23/48<\theta<1/2$，近极值的分层匹配可以[只用 $n^\theta$ 个实参数](notes/405_a_subsquare_root_parameter_reduction_for_planar_weak_nets.md#main)生成。[固定两个坐标](notes/403_one_recovered_point_per_label_preserving_many_error_scales.md#main)后还可控制[误差对数的加法关系](notes/404_additive_structure_of_logs_of_bounded_rational_expressions.md#use)。这给出受限输入的幂次改进，一般上界仍待突破。
+
 一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
 
 **手册第 7 问的三维进展。** 设 $I,m$ 分别为实际相交对数和三重交数，$L=\log_2(2+\alpha(n+2))$，$\alpha$ 为反 Ackermann 函数。[双向删点](notes/382_two_sided_coarsening_with_a_bound_on_the_remaining_overlay.md#main)和[逐格分隔](notes/383_controlling_both_interpolation_meshes_before_coarsening.md#main)给出[零冲突精确分割](notes/384_exact_spatial_cuttings_with_a_logarithm_only_on_true_pairs.md#main) $O(n^2+m+I L)$。当 $I=O((n^2+m)/L)$ 时达到目标阶。另有[迭代对数边界项](notes/387_iterated_logarithm_cost_for_boundary_vertices_on_a_surface.md#main)。无三重交时可把[裂缝与拼接图回路](notes/390_slits_and_the_graph_of_true_folds_without_triple_points.md#main)分开，按[各分支的换面密度](notes/391_cutting_selected_folds_and_charging_each_component_separately.md#main)计费。
@@ -50,7 +52,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 709 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 719 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
 
