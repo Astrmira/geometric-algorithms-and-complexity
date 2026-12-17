@@ -2,7 +2,7 @@
 
 2026-12-17 · [有理曲线估计](273_rational_grid_curves_and_cubic_direction_counts.md) · [平面下界](272_two_quadratic_coordinates_for_planar_weak_nets.md) · [手册第 2 问](https://arxiv.org/pdf/1702.03676#page=21)
 
-后续[四指标下界](294_optimal_grid_growth_and_bits_for_four_indices.md#models)证明 $(\alpha,\beta)=(0,1)$ 的一般速度共同步幅情形也已达紧阶。
+后续[四指标下界](294_optimal_grid_growth_and_bits_for_four_indices.md#models)证明 $(\alpha,\beta)=(0,1)$ 的一般速度共同步幅情形也已达紧阶。去掉共同步幅后的改进见 [295](295_speed_levels_without_a_common_step.md#main) 与 [297](297_modular_anchors_for_polynomially_many_steps.md#main)。
 
 <a id="main"></a>
 

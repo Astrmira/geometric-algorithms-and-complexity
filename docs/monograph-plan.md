@@ -276,7 +276,9 @@ $$
 
 [笔记 272](../notes/272_two_quadratic_coordinates_for_planar_weak_nets.md) 让两个平面坐标都含二次项。平方差消去切线方向上的主项，余下的行列式包含三个独立指标，给出平面一般凸集的 $\Omega(R(\log R)^3/(\log\log R)^2)$ 下界。[笔记 273](../notes/273_rational_grid_curves_and_cubic_direction_counts.md) 将对应上界推广到沿格线的有理函数。对每个固定次数，在共同步长、边长和横向速度受控时已有紧阶。[笔记 275](../notes/275_progressions_sparse_supports_and_entropy.md) 用加法熵和素数幂分块处理任意实点支撑上的等差列，其中短列要求步向量有充分复用。
 
-[笔记 293](../notes/293_four_direction_indices_in_planar_weak_nets.md#main) 把平面一般凸集的下界提高到 $\Omega(R(\log R)^4/(\log\log R)^3)$。同时编码方向编号和它的平方，行列式中消掉的第四个指标能独立改变横向速度。每个刺点最多留下四组方向需要按二进步长求和。[笔记 294](../notes/294_optimal_grid_growth_and_bits_for_four_indices.md#models) 因而在共同步幅的格盒模型，以及每个方向都有固定比例覆盖的共同步幅任意支撑模型中取得紧阶，横向速度可任意变化。任意支撑若没有共同步幅，275 的上界还多一个因子。一般凸集的上界也还没有匹配。[整数复算](../experiments/verify_four_index_bending.py)涉及方向编码、行列式、两层外推及二次矩。
+[笔记 293](../notes/293_four_direction_indices_in_planar_weak_nets.md#main) 把平面一般凸集的下界提高到 $\Omega(R(\log R)^4/(\log\log R)^3)$。同时编码方向编号和它的平方，行列式中消掉的第四个指标能独立改变横向速度。每个刺点最多留下四组方向需要按二进步长求和。[笔记 294](../notes/294_optimal_grid_growth_and_bits_for_four_indices.md#models) 因而在共同步幅的格盒模型，以及每个方向都有固定比例覆盖的共同步幅任意支撑模型中取得紧阶，横向速度可任意变化。一般凸集的上界也还没有匹配。[整数复算](../experiments/verify_four_index_bending.py)涉及方向编码、行列式、两层外推及二次矩。
+
+[笔记 295](../notes/295_speed_levels_without_a_common_step.md#local) 在每一档速度单独选锚点。每个步向量都有固定比例的不交列覆盖时，去掉共同步幅后，上界与共同步幅情形只差一个 $\log\log R$ 因子。[笔记 296](../notes/296_short_integer_models_for_popular_differences.md#main) 证明反复出现的点差可以同时编为 $O(\log^2 N)$ 位的整数，所有短加法关系双向保持。由此[笔记 297](../notes/297_modular_anchors_for_polynomially_many_steps.md#main) 在步向量数至多是列长的固定次幂时去掉最后这个因子。另见[笔记 298](../notes/298_sparse_boxes_and_rounding_a_linear_speed.md#main) 的稀疏格盒，不限各边长比或方向覆盖率。共同步幅、步向量数受控、可由线性形式近似速度且步分量受控三种情形各有紧阶。任意步向量数的一般情形仍有缺口。上述上界只对等差列的半数子集查询成立。[复算](../experiments/verify_progression_anchors.py)覆盖整数模型、闭路、速度档和模素数锚点。
 
 [笔记 265](../notes/265_projecting_flat_queries_and_quadratic_moments.md) 证明低维查询族的一般投影只损失有界倍数。对 $d\ge\binom{s+2}2$，得到 $\Omega_s(R^{1+s/2})$。六维已有二次下界。[笔记 274](../notes/274_an_encoded_mean_in_quadratic_moment_lifts.md) 在平移平方项中压进一个均值，得到 $d\ge\binom{s+3}2-1$ 时的 $\Omega_s(R^{1+s/2}\log R)$，包括五维与九维的对数加强。这里只得到充分维数。
 
@@ -296,7 +298,9 @@ $$
 
 [笔记 285](../notes/285_sampling_blocks_by_binary_interpolation_trees.md) 控制两棵二叉树共享指定叶位时的证明数。[笔记 286](../notes/286_bounded_round_recovery_in_sparse_tables.md) 从少量标号出发，每轮补齐已经知道两种颜色的行。在满足式 (1) 的稀疏表上，固定轮数足以恢复几乎所有行中的几乎所有标号，种子数有幂次节省。
 
-[笔记 287](../notes/287_ordered_strips_and_planar_weak_nets_with_one_rational_coordinate.md) 将凸集按允许的平移量排序。前一半记录近似确定一批高度，后一半记录则要求这些高度产生许多分开的尺度。若横坐标为 $R^{o(1)}$ 位有理数、纵坐标任意，得到 $R^{(1+\sqrt{17})/4+o(1)}$ 的平面上界。还可用短有理线性组合和受控的横距比。由[笔记 288](../notes/288_arithmetic_preservation_for_affine_sections.md)，对固定 $d$、一个坐标任意且另 $d-1$ 个坐标为 $R^{o(1)}$ 位有理数，得到 $R^{d-2+(1+\sqrt{17})/4+o(1)}$。这条路线的两个限制分别是误差传播依赖横距比，残差计数依赖横坐标的短表示。二者都要去掉才能代入无约束问题。
+[笔记 287](../notes/287_ordered_strips_and_planar_weak_nets_with_one_rational_coordinate.md) 将凸集按允许的平移量排序。前一半记录近似确定一批高度，后一半记录则要求这些高度产生许多分开的尺度。若横坐标为 $R^{o(1)}$ 位有理数、纵坐标任意，得到 $R^{(1+\sqrt{17})/4+o(1)}$ 的平面上界。还可用短有理线性组合和受控的横距比。由[笔记 288](../notes/288_arithmetic_preservation_for_affine_sections.md)，对固定 $d$、一个坐标任意且另 $d-1$ 个坐标为 $R^{o(1)}$ 位有理数，得到 $R^{d-2+(1+\sqrt{17})/4+o(1)}$。在这一较小的指数下，误差传播仍用到横距比。
+
+[笔记 299](../notes/299_three_roles_in_bounded_depth_recovery.md#main) 将三种位置的传递与普通精度的短路分开，按证明树叶块首次出现的层数抽样。[笔记 300](../notes/300_two_horizontal_scales_for_stable_interpolation.md#main) 对相近的两个位置保留更高精度，外推到远处仍控制总误差。因此[笔记 301](../notes/301_planar_weak_nets_without_horizontal_spread.md#main) 在横坐标由 $R^{o(1)}$ 个共同实参数的有界次有理函数生成、整系数位数 $R^{o(1)}$、纵坐标完全自由时得到 $R^{\sqrt 2+o(1)}$，无须横向间距比假设。[分层抽样与跨位置插值的复算](../experiments/verify_three_role_recovery.py)涵盖不同叶块的概率、加权二阶矩和两端三角形判据。[笔记 302](../notes/302_weak_nets_over_finitely_many_real_parameters.md#main) 把实参数条件传到高维，留一个坐标自由时指数为 $d-2+\sqrt 2$，全部坐标受控时为 $d-1$，均允许次多项式因子。仍须摆脱生成元条件才能处理一般实坐标。
 
 下一步检验第 276 篇式 (8) 的同格点对能否少付一次方向分型费用，以及同一凸集中许多三角形造成的例外能否一起处理。即使去掉全部对数，上下界仍有幂次差距。在没有横向结构的输入上，要越过 $3/2$，可尝试改变短点对与三角形两笔费用的平衡，或建立直接适用的尺度计数。
 

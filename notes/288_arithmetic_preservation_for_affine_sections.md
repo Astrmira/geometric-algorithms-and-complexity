@@ -16,7 +16,7 @@ $$
 $$
           \boxed{F_d(R,B)\le R^{d-2+(1+\sqrt{17})/4+o(1)}} .       \tag{2}
 $$
-这允许在每条竖线上放任意多个高度任意的点。三维指数约为 $2.28078$。两个结论也适用于有限支撑的概率权重。所有坐标都受控时，[体积比上界](283_volume_ratios_and_weak_nets_in_fixed_dimension.md#main)更强。
+这允许在每条竖线上放任意多个高度任意的点。三维指数约为 $2.28078$。两个结论也适用于有限支撑的概率权重。若允许受限坐标为少量实参数的有界次有理函数，见[笔记 302](302_weak_nets_over_finitely_many_real_parameters.md#main)。所有坐标都受控时，[体积比上界](283_volume_ratios_and_weak_nets_in_fixed_dimension.md#main)更强。
 
 在[第 279 篇](279_planar_transfer_for_weak_nets_in_every_dimension.md)中，投影点及中心点可作充分小的一般位置扰动。这里所需位数不能依赖总点数或纵向间距，因此要在原坐标上处理退化。关键是允许截点使用少于 $a+1$ 个位置，并从密集的元组表中找出许多张成**同一个空间**的元组。
 

@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [608 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [616 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -15,7 +15,13 @@
 
 ## 本地研究进展
 
-**手册第 2 问的研究进展。** 取 $R=1/\varepsilon$。平面一般凸集的[下界](293_four_direction_indices_in_planar_weak_nets.md)为 $\Omega(R(\log R)^4/(\log\log R)^3)$，[上界](276_a_polylogarithmic_loss_for_general_planar_weak_nets.md)为 $O(R^{3/2}\log^2(2R))$。三维有[截平面传递](277_slicing_spatial_weak_nets_by_a_plane.md)给出的 $O(R^{5/2}\log^3(2R))$ 上界。在任意固定维数 $d\ge3$ 有[到平面的一步传递](279_planar_transfer_for_weak_nets_in_every_dimension.md) $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_dR)$。高维有[五维的对数加强](274_an_encoded_mean_in_quadratic_moment_lifts.md)和[六维的二次下界](265_projecting_flat_queries_and_quadratic_moments.md)。两种共同步幅的[等差列模型](294_optimal_grid_growth_and_bits_for_four_indices.md#models)在横向速度不受限时也已得到紧阶。若坐标只用 $O(\log R)$ 位，[体积比定理](283_volume_ratios_and_weak_nets_in_fixed_dimension.md)给出 $O_d(R^{d-1}\log^2(2R))$，另有[平面下界的位数分析](294_optimal_grid_growth_and_bits_for_four_indices.md#precision)。若有一个坐标完全自由，其余坐标为 $R^{o(1)}$ 位有理数，[平面](287_ordered_strips_and_planar_weak_nets_with_one_rational_coordinate.md)和[高维](288_arithmetic_preservation_for_affine_sections.md)上界为 $R^{d-2+(1+\sqrt{17})/4+o(1)}$。一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
+**手册第 2 问的研究进展。** 取 $R=1/\varepsilon$。平面一般凸集的[下界](293_four_direction_indices_in_planar_weak_nets.md)为 $\Omega(R(\log R)^4/(\log\log R)^3)$，[上界](276_a_polylogarithmic_loss_for_general_planar_weak_nets.md)为 $O(R^{3/2}\log^2(2R))$。三维有[截平面传递](277_slicing_spatial_weak_nets_by_a_plane.md)给出的 $O(R^{5/2}\log^3(2R))$ 上界。在任意固定维数 $d\ge3$ 有[到平面的一步传递](279_planar_transfer_for_weak_nets_in_every_dimension.md) $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_dR)$。高维有[五维的对数加强](274_an_encoded_mean_in_quadratic_moment_lifts.md)和[六维的二次下界](265_projecting_flat_queries_and_quadratic_moments.md)。
+
+两种共同步幅的[等差列模型](294_optimal_grid_growth_and_bits_for_four_indices.md#models)在横向速度不受限时也已得到紧阶。若每个步向量都有固定比例的不交列覆盖，且步向量数至多是列长的固定次幂，[去掉共同步幅](297_modular_anchors_for_polynomially_many_steps.md#main)仍有紧阶。
+
+若坐标只用 $O(\log R)$ 位，[体积比定理](283_volume_ratios_and_weak_nets_in_fixed_dimension.md)给出 $O_d(R^{d-1}\log^2(2R))$，另有[平面下界的位数分析](294_optimal_grid_growth_and_bits_for_four_indices.md#precision)。若有一个坐标完全自由，其余坐标为 $R^{o(1)}$ 位有理数，[平面](287_ordered_strips_and_planar_weak_nets_with_one_rational_coordinate.md)和[高维](288_arithmetic_preservation_for_affine_sections.md)上界为 $R^{d-2+(1+\sqrt{17})/4+o(1)}$。若以少量实参数的[有界次有理函数](302_weak_nets_over_finitely_many_real_parameters.md#main)表示坐标，参数个数和系数位数均为 $R^{o(1)}$，则全部坐标受限时有 $R^{d-1+o(1)}$，保留一个自由坐标时有 $R^{d-2+\sqrt 2+o(1)}$。[平面证明](301_planar_weak_nets_without_horizontal_spread.md#main)不限制横向间距比。
+
+一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
 
 **手册第 7 问的三维进展。** 在每份截线表中，若能分成固定多组，每组内的相交度数相差至多固定倍数，就有[目标阶切割](290_degree_profiles_and_peeling_for_spatial_cuttings.md#one)。[逐层计费](291_weighting_the_layers_of_a_single_face.md#cost)还允许层数无界而规模集中。[三维例子](292_dense_slice_packets_separating_cutting_certificates.md#result)说明覆盖范围严格超过旧分组判据。一般情形仍开放，这组结果也在两版 PDF 之后。
 
