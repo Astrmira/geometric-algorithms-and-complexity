@@ -34,6 +34,8 @@
 
 在任意冲突门槛下，若[开缝切片的相交团](notes/408_sampled_clique_profiles_for_three_dimensional_cuttings.md#criteria)大小一致有界，则三维切割有 $O(r^2+m(r/n)^3)$ 块。允许大团时还可[筛选原面上的换线](notes/412_support_of_actual_switches_after_degree_and_clique_pruning.md#main)。一般问题仍开放。
 
+第 7 问的两种竖墙有不同的近似代价。若从原边[拐一次就能到达的每个间隙](notes/445_quadratic_barrier_for_fractional_walls_in_bent_accessible_gaps.md#main)都要封住任意指定的固定正比例，某些无三重交输入仍需 $\Omega(n^2\alpha(n))$ 个四面体。只看原边实际穿过的凸通道，侧向延长可用[线性总片数同时近似两侧](notes/448_linear_relative_clearance_until_the_last_widest_section.md#main)，保留到最后一根最宽竖截线。下降到零的尾部和三维填充仍待处理。
+
 **任意冲突门槛。** 在每份截线表中，若能分成固定多组，每组内的相交度数相差至多固定倍数，就有[目标阶切割](notes/290_degree_profiles_and_peeling_for_spatial_cuttings.md#one)。[逐层计费](notes/291_weighting_the_layers_of_a_single_face.md#cost)还允许层数无界而规模集中。[加法叠加](notes/348_fractional_face_combination_with_an_additive_cost_per_segment.md#main)将新增费用改按原段数计，[截线判据](notes/352_fractional_slice_bounds_and_recurrent_topological_obstructions.md#main)也允许分数覆盖。[三维例子](notes/292_dense_slice_packets_separating_cutting_certificates.md#result)说明覆盖范围严格超过旧分组判据。一般情形仍开放，这组结果也在两版 PDF 之后。
 
 | 研究问题 | 当前可以直接使用的结论 | 适用范围与来源 |
@@ -56,7 +58,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 757 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 762 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
 
