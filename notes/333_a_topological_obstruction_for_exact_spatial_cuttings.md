@@ -28,6 +28,8 @@ $$
 $$
 两份都先删点时 $B_0=O(R)$。可把 $L$ 换成 $\lceil\log_2(2+\alpha(n+2))\rceil$，改变绝对常数即可。因此对两份都先删点的选择，(1) 至少给出 309 的 $O(N+R(1+\log(2+\alpha(n+2))))$。在回路很快消失时可去掉这项损失，即使 $X/R$ 无界。
 
+**后续。** [339](339_exact_spatial_cuttings_with_few_intersecting_pairs.md#main) 用两端同时插值与真实曲面的拓扑，给出只看相交对数的另一条充分条件。那里没有假设这里的 $B_t$ 已经很小。
+
 <a id="proof"></a>
 
 ## 2　证明
