@@ -302,6 +302,10 @@ $$
 
 [笔记 299](../notes/299_three_roles_in_bounded_depth_recovery.md#main) 将三种位置的传递与普通精度的短路分开，按证明树叶块首次出现的层数抽样。[笔记 300](../notes/300_two_horizontal_scales_for_stable_interpolation.md#main) 对相近的两个位置保留更高精度，外推到远处仍控制总误差。因此[笔记 301](../notes/301_planar_weak_nets_without_horizontal_spread.md#main) 在横坐标由 $R^{o(1)}$ 个共同实参数的有界次有理函数生成、整系数位数 $R^{o(1)}$、纵坐标完全自由时得到 $R^{\sqrt 2+o(1)}$，无须横向间距比假设。[分层抽样与跨位置插值的复算](../experiments/verify_three_role_recovery.py)涵盖不同叶块的概率、加权二阶矩和两端三角形判据。[笔记 302](../notes/302_weak_nets_over_finitely_many_real_parameters.md#main) 把实参数条件传到高维，留一个坐标自由时指数为 $d-2+\sqrt 2$，全部坐标受控时为 $d-1$，均允许次多项式因子。仍须摆脱生成元条件才能处理一般实坐标。
 
+[截面高度与共用三角形](../notes/303_heights_of_sections_and_a_common_triangle.md#triangle)用同三个末标号对许多锚元组同时取平均，锚和截点只抽一次强网。因此不限制坐标表达式时，仍有[仿射不变的尺度判据](../notes/304_weak_nets_from_occupied_simplex_volume_ratios.md#main)。若归一化单形体积只占 $J$ 个二进区间，平面上界 $O(R J^3\log(2R))$，高维上界 $O_d(R^{d-1}J^4\log(2R))$，空档可以任意大。
+
+[条件重抽逆定理](../notes/305_fractional_weights_and_local_inverse_theorems_for_sections.md#main)给出更强的必要条件。若费用大于 $C R^{d-1}T\log(2R)$，在某批子表中能以正接受率选出单形。分别固定两组位置重抽时，两种体积比同时回到原档的概率至多为 $O_d(1/T)$，相应条件熵之和至少为 $\log_2 T-O_d(1)$。[指数间距的抛物线](../notes/306_lacunary_parabolas_and_the_cost_of_volume_records.md#main)即使满足极低回档率，实际费用仍可远小于位移规划的预算。后续需要能辨别这类点集与[四指标下界](../notes/293_four_direction_indices_in_planar_weak_nets.md#main)的几何条件。
+
 下一步检验第 276 篇式 (8) 的同格点对能否少付一次方向分型费用，以及同一凸集中许多三角形造成的例外能否一起处理。即使去掉全部对数，上下界仍有幂次差距。在没有横向结构的输入上，要越过 $3/2$，可尝试改变短点对与三角形两笔费用的平衡，或建立直接适用的尺度计数。
 
 <a id="ours"></a>
