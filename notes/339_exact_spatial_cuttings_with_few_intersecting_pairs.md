@@ -24,6 +24,8 @@ $$
 
 这些是充分条件。对有二次多个相交对的稀疏三重交输入，还可取 [309](309_exact_spatial_subdivisions_with_an_additive_triple_term.md#exact) 和 [333](333_a_topological_obstruction_for_exact_spatial_cuttings.md#main) 的界。本文没有给出任意 $r$ 的抽样稳定性。
 
+**后续。** [342](342_localizing_the_pair_term_to_inverse_ackermann_scales.md#main) 先在完整交叠上切片，把第 (2) 式中相交对的系数压到反 Ackermann 函数的对数。带把手的一项也有新界。
+
 <a id="straight"></a>
 
 ## 2　外边界上只反复保留真正需要的点
