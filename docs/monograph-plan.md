@@ -1,6 +1,6 @@
 # 《Geometric Transversals across Scales》专著建设与研究计划
 
-2026 年 12 月 17 日 · 本轮复核锁定合作者提交 `bdcb7db` · 持续修订同一部专著
+2026 年 12 月 18 日 · 本轮复核锁定合作者提交 `bdcb7db` · 持续修订同一部专著
 
 **同一批点、权重或边，究竟能同时满足多少几何要求？当代价接近最坏值时，实例里一定留下了什么结构？** 前一个问题组织全书，后一个问题指导未来的数学研究。希望最终能从一份几何描述预言选择代价，也能从观测到的代价倒推出几何限制，并说清这种推断在换维数、换尺度、容许误差后还能保留多少。
 
@@ -317,7 +317,9 @@ $$
 
 [笔记 299](../notes/299_three_roles_in_bounded_depth_recovery.md#main) 将三种位置的传递与普通精度的短路分开，按证明树叶块首次出现的层数抽样。[笔记 300](../notes/300_two_horizontal_scales_for_stable_interpolation.md#main) 对相近的两个位置保留更高精度，外推到远处仍控制总误差。因此[笔记 301](../notes/301_planar_weak_nets_without_horizontal_spread.md#main) 在横坐标由 $R^{o(1)}$ 个共同实参数的有界次有理函数生成、整系数位数 $R^{o(1)}$、纵坐标完全自由时得到 $R^{\sqrt 2+o(1)}$，无须横向间距比假设。[分层抽样与跨位置插值的复算](../experiments/verify_three_role_recovery.py)涵盖不同叶块的概率、加权二阶矩和两端三角形判据。[笔记 302](../notes/302_weak_nets_over_finitely_many_real_parameters.md#main) 把实参数条件传到高维，留一个坐标自由时指数为 $d-2+\sqrt 2$，全部坐标受控时为 $d-1$，均允许次多项式因子。
 
-**同一标号的多次使用。** [重数抽样](../notes/353_counting_all_earlier_translations_in_planar_weak_nets.md#main)保留了第 $t$ 大的先前平移，允许在[选择子表](../notes/354_density_selection_and_spread_over_recovery_blocks.md#main)时缩短行。把每个位置可选的块数与相邻行给出的约束[同时计入二阶矩](../notes/355_two_sources_of_savings_in_binary_recovery_trees.md#main)，得到[三位置恢复](../notes/356_recovery_with_many_block_choices_at_each_position.md#main)的新门槛。令 $\alpha(1+\alpha)^2=1-\alpha$，$\alpha=0.3532099641\ldots$。[无间距比限制的上界](../notes/357_a_cubic_exponent_for_weak_nets_with_one_free_coordinate.md#main)降至 $R^{d-1+\alpha+o(1)}$，适用于一个坐标自由、其余坐标有共同短表示的情形。在这条插值路线内，若要转到任意实坐标，仍需控制横距分档及插值残差的档数。
+**同一标号的多次使用。** [重数抽样](../notes/353_counting_all_earlier_translations_in_planar_weak_nets.md#main)保留了第 $t$ 大的先前平移，允许在[选择子表](../notes/354_density_selection_and_spread_over_recovery_blocks.md#main)时缩短行。把每个位置可选的块数与相邻行给出的约束[同时计入二阶矩](../notes/355_two_sources_of_savings_in_binary_recovery_trees.md#main)，得到[三位置恢复](../notes/356_recovery_with_many_block_choices_at_each_position.md#main)的新门槛。令 $\alpha(1+\alpha)^2=1-\alpha$，$\alpha=0.3532099641\ldots$。[无间距比限制的上界](../notes/357_a_cubic_exponent_for_weak_nets_with_one_free_coordinate.md#main)降至 $R^{d-1+\alpha+o(1)}$，适用于一个坐标自由、其余坐标有共同短表示的情形。
+
+**一个自由坐标的平面指数降到 $24/19$。** 把[密度选择与几何关联上界](../notes/423_weighted_transitions_across_a_geometric_incidence_table.md#main)用于行到点、点到行的每次转移。[按整行分块](../notes/426_activating_line_blocks_by_alternating_incidence_steps.md#layers)后，一棵推导树的每个叶位可从同一组块抽样。控制[任意部分重合](../notes/424_partial_leaf_prescriptions_in_binary_recovery_trees.md#message)时按到最近满后代的距离分成[七种状态](../notes/425_a_six_level_bound_for_every_leaf_pattern.md#six)。这给出[平面 $R^{24/19+o(1)}$、固定维数 $R^{d-1+5/19+o(1)}$](../notes/427_planar_weak_nets_with_one_free_coordinate_via_line_blocks.md#main)，要求除一个坐标外其余可用同一批亚幂个实参数短表示。对一般实坐标，若平面界失败，则[由少量真实高度插值得到的表仍必须有大量分离误差](../notes/427_planar_weak_nets_with_one_free_coordinate_via_line_blocks.md#inverse)。要把结论推广到一般情形，需对这些误差作进一步控制。
 
 **只看横坐标的必要条件。** 将横坐标归一化到单位区间。[代表线](../notes/358_early_line_choices_and_projected_crossing_counts.md#main)把同一标号的不同方向变成直线交点，[平衡分解](../notes/359_a_balanced_decomposition_of_ordered_affine_bands.md#main)用先前平移的重数控制其余出现。在固定逆多项式精度下，若平面弱网超过充分大常数倍的 $R\log^4(2R)$，[逆定理](../notes/360_a_deterministic_inverse_theorem_for_planar_weak_nets.md#main)强制某 $s=O(R\log^3(2R))$ 条线的交点预测 $\Omega(sn/(R\log^4(2R)))$ 个横坐标。因而[仅扰动横坐标](../notes/361_near_linear_weak_nets_after_horizontal_perturbations.md#main)就能以高概率对一切纵坐标同时得到 $O(R\log^4(2R))$。还有[高维版本](../notes/362_weak_nets_with_one_adversarial_coordinate_after_perturbation.md#main)与[有限精度版本](../notes/363_one_scale_anticoncentration_and_an_exact_grid_obstruction.md#main)。等距横坐标可由两簇平行线精确预测。下一步需利用多组投影共用的关联，或证明有很多预测时可恢复新的算术结构。
 
