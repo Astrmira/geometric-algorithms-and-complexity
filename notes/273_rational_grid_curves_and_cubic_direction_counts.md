@@ -2,6 +2,8 @@
 
 2026-12-17 · [English proof](#english) · [双二次坐标下界](272_two_quadratic_coordinates_for_planar_weak_nets.md) · [一个线性坐标的情形](266_limits_of_quadratic_grid_replacement.md)
 
+后续[四指标下界](294_optimal_grid_growth_and_bits_for_four_indices.md#models)也达到了没有横向速度限制时的上界，最长边可以不超过最短边的平方。
+
 <a id="main"></a>
 
 ## 1　适用范围

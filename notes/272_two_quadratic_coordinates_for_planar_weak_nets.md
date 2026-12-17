@@ -2,6 +2,8 @@
 
 2026-12-17 · [English proof](#english) · [手册 §47.6 第 2 问](https://arxiv.org/pdf/1702.03676#page=21) · [投影引理](265_projecting_flat_queries_and_quadratic_moments.md#transfer)
 
+后续[四指标构造](293_four_direction_indices_in_planar_weak_nets.md#main)把一般下界提高到 $\Omega(R(\log R)^4/(\log\log R)^3)$。本篇在受控横向速度的等差列模型中仍给出紧阶。
+
 <a id="main"></a>
 
 ## 1　结论

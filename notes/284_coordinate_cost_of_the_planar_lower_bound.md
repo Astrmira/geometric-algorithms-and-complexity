@@ -2,6 +2,8 @@
 
 2026-12-17 · [English proof](#english) · [构造](272_two_quadratic_coordinates_for_planar_weak_nets.md) · [体积比上界](283_volume_ratios_and_weak_nets_in_fixed_dimension.md) · [长短弦](273_rational_grid_curves_and_cubic_direction_counts.md#blocks)
 
+后续[四指标构造与位数](294_optimal_grid_growth_and_bits_for_four_indices.md#precision)把定理 1 的下界及定理 2 的匹配区间从 $G(R)$ 扩展到 $G_4(R)=(\log R)^4/(\log\log R)^3$。
+
 <a id="main"></a>
 
 ## 1　两参数界

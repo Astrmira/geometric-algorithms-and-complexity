@@ -274,7 +274,9 @@ $$
 
 [笔记 263](../notes/263_planar_weak_nets_by_separated_bending.md) 给出 $\Omega(R(\log R/\log\log R)^2)$ 的平面下界。每条线同时使用许多子集的凸包。一个外部点即使落入多条弯曲线的整凸包，也只能在至多两条线上绕开共同格点。[笔记 264](../notes/264_dyadic_directions_in_a_planar_weak_net.md) 以同一坐标对上的二进斜率将下界提高到 $\Omega(R(\log R)^2/\log\log R)$。[笔记 266](../notes/266_limits_of_quadratic_grid_replacement.md) 在固定坐标步长、一个坐标保持线性的二次型格线模型中得到匹配上界，并给出从替换下界反推尺度数的必要条件。
 
-[笔记 272](../notes/272_two_quadratic_coordinates_for_planar_weak_nets.md) 让两个平面坐标都含二次项。平方差消去切线方向上的主项，余下的行列式包含三个独立指标，给出平面一般凸集的 $\Omega(R(\log R)^3/(\log\log R)^2)$ 下界。[笔记 273](../notes/273_rational_grid_curves_and_cubic_direction_counts.md) 将对应上界推广到沿格线的有理函数。对每个固定次数，在共同步长、边长和横向速度受控时已有紧阶。取消速度条件还差一个格盒维数因子。[笔记 275](../notes/275_progressions_sparse_supports_and_entropy.md) 用加法熵和素数幂分块处理任意实点支撑上的等差列，其中短列要求步向量有充分复用。
+[笔记 272](../notes/272_two_quadratic_coordinates_for_planar_weak_nets.md) 让两个平面坐标都含二次项。平方差消去切线方向上的主项，余下的行列式包含三个独立指标，给出平面一般凸集的 $\Omega(R(\log R)^3/(\log\log R)^2)$ 下界。[笔记 273](../notes/273_rational_grid_curves_and_cubic_direction_counts.md) 将对应上界推广到沿格线的有理函数。对每个固定次数，在共同步长、边长和横向速度受控时已有紧阶。[笔记 275](../notes/275_progressions_sparse_supports_and_entropy.md) 用加法熵和素数幂分块处理任意实点支撑上的等差列，其中短列要求步向量有充分复用。
+
+[笔记 293](../notes/293_four_direction_indices_in_planar_weak_nets.md#main) 把平面一般凸集的下界提高到 $\Omega(R(\log R)^4/(\log\log R)^3)$。同时编码方向编号和它的平方，行列式中消掉的第四个指标能独立改变横向速度。每个刺点最多留下四组方向需要按二进步长求和。[笔记 294](../notes/294_optimal_grid_growth_and_bits_for_four_indices.md#models) 因而在共同步幅的格盒模型，以及每个方向都有固定比例覆盖的共同步幅任意支撑模型中取得紧阶，横向速度可任意变化。任意支撑若没有共同步幅，275 的上界还多一个因子。一般凸集的上界也还没有匹配。[整数复算](../experiments/verify_four_index_bending.py)涉及方向编码、行列式、两层外推及二次矩。
 
 [笔记 265](../notes/265_projecting_flat_queries_and_quadratic_moments.md) 证明低维查询族的一般投影只损失有界倍数。对 $d\ge\binom{s+2}2$，得到 $\Omega_s(R^{1+s/2})$。六维已有二次下界。[笔记 274](../notes/274_an_encoded_mean_in_quadratic_moment_lifts.md) 在平移平方项中压进一个均值，得到 $d\ge\binom{s+3}2-1$ 时的 $\Omega_s(R^{1+s/2}\log R)$，包括五维与九维的对数加强。这里只得到充分维数。
 
@@ -290,7 +292,7 @@ $$
 
 [笔记 282](../notes/282_planar_weak_nets_from_a_finite_list_of_vertical_shifts.md) 用竖直平移把平面上的难例限制到窄带内有重子集的情况。[笔记 283](../notes/283_volume_ratios_and_weak_nets_in_fixed_dimension.md) 在任意固定维数得到 $O_d(R^{d-1}\log^2(2\Sigma))$，其中 $\Sigma$ 是输入单形最大体积与最小非零体积之比。这个量仿射不变。若输入坐标只用 $O(\log R)$ 位，平面上界降至 $O(R\log^2(2R))$，三维降至 $O(R^2\log^2(2R))$。投影允许退化，重超平面的截点用线段网，余下用窄带的逆像控制。
 
-[笔记 284](../notes/284_coordinate_cost_of_the_planar_lower_bound.md) 取 $G(R)=(\log R)^3/(\log\log R)^2$。在 $b\ge C\log R$ 位整点上，平面下界为 $\Omega(R\min(b,G(R)))$。共同层号、有界次数的有理列模型在 $b\le G(R)$ 时达到 $\Theta(Rb)$。对一般输入，达到 $R G(R)$ 量级要求 $\Omega(\sqrt{G(R)})$ 位，现有构造用 $O(G(R))$ 位。
+结合[笔记 284](../notes/284_coordinate_cost_of_the_planar_lower_bound.md) 和[新构造的位数](../notes/294_optimal_grid_growth_and_bits_for_four_indices.md#precision)，取 $G_4(R)=(\log R)^4/(\log\log R)^3$。在 $b\ge C\log R$ 位整点上，平面下界为 $\Omega(R\min(b,G_4(R)))$。共同层号、有界次数的有理列模型在 $C\log R\le b\le G_4(R)$ 时达到 $\Theta(Rb)$。对一般输入，达到 $R G_4(R)$ 量级要求 $\Omega(\sqrt{G_4(R)})$ 位，现有构造用 $O(G_4(R))$ 位。
 
 [笔记 285](../notes/285_sampling_blocks_by_binary_interpolation_trees.md) 控制两棵二叉树共享指定叶位时的证明数。[笔记 286](../notes/286_bounded_round_recovery_in_sparse_tables.md) 从少量标号出发，每轮补齐已经知道两种颜色的行。在满足式 (1) 的稀疏表上，固定轮数足以恢复几乎所有行中的几乎所有标号，种子数有幂次节省。
 
