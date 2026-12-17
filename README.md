@@ -22,7 +22,7 @@
 
 [确定性逆定理](notes/360_a_deterministic_inverse_theorem_for_planar_weak_nets.md#main)给出大弱网对直线交点横坐标的必要条件。若仅对横坐标独立加逆多项式幅度的均匀扰动（初始横坐标在单位区间），则以高概率，对事后任意给定的纵坐标均有[平面上界](notes/361_near_linear_weak_nets_after_horizontal_perturbations.md#main) $O(R\log^4(2R))$。另有[有限精度](notes/363_one_scale_anticoncentration_and_an_exact_grid_obstruction.md#main)和[保留一个坐标自由的高维版本](notes/362_weak_nets_with_one_adversarial_coordinate_after_perturbation.md#main)。
 
-若每个横坐标都是至多 $d=o(\log R/\log\log R)$ 个不同的二的整数次幂之和，纵坐标任意，则[确定性上界](notes/368_planar_weak_nets_for_lacunary_abscissae_and_their_hierarchies.md#main)为 $R^{1+o(1)}$。更一般地，按到直线的距离分档，递归到共线所需的深度满足同一条件即可。对任意平面点表另有[所有原点同时成立的距离档结论](notes/369_uniform_control_of_distance_bins_about_every_origin.md#main)。
+若每个横坐标都是至多 $d=o(\log R/\log\log R)$ 个不同的二的整数次幂之和，纵坐标任意，则[确定性上界](notes/368_planar_weak_nets_for_lacunary_abscissae_and_their_hierarchies.md#main)为 $R^{1+o(1)}$。更一般地，按到直线的距离分档，递归到共线所需的深度满足同一条件即可。[逐层选择门槛](notes/487_optimizing_height_thresholds_through_a_tree_of_abscissa_bins.md#main)给出显式系数，深度一时至多 $R\exp(\sqrt{(\log 2)\log R}+O(\log\log R))$。相应[分离方向关联数的下界](notes/482_sparse_digit_exchanges_in_a_ball_give_many_rich_directions.md#main)只限制中间计数。对任意平面点表另有[所有原点同时成立的距离档结论](notes/369_uniform_control_of_distance_bins_about_every_origin.md#main)。
 
 对任意平面点表，[前半行的高度恢复](notes/372_affine_height_recovery_on_arbitrary_planar_inputs.md#main)已去掉横坐标的算术限制。后半行仍须控制近共线误差。现有[多点匹配归约](notes/379_reduction_to_linear_matchings_and_separated_directions.md#main)和[折线分区](notes/380_crossings_and_partitions_for_separated_affine_rows.md#cells)，只用三点时要注意[重复同一对点的反例](notes/376_a_quadratic_example_for_matchings_of_affine_errors.md#main)。[共同凸函数的匹配紧阶](notes/392_separated_matchings_on_grids_with_a_common_convex_perturbation.md#sum)和[网格的局部刚性](notes/393_local_projective_rigidity_for_five_slopes_on_four_columns.md#main)需要额外结构。[小表与全局的分离](notes/395_global_obstructions_in_locally_realizable_layered_matchings.md#main)说明单独检查固定规模的子表不足以推出所需界。
 
@@ -58,7 +58,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 793 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 801 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
 
