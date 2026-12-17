@@ -8,6 +8,8 @@ $$
                       \mathcal A(\mathcal A(x))^{1+\delta}.
 $$
 
+**后续。** [346](346_sharp_weighted_combination_for_a_single_segment_face.md#main) 和 [348](348_fractional_face_combination_with_an_additive_cost_per_segment.md#main) 去掉下文的迭代损失，并给出加法叠加。[352](352_fractional_slice_bounds_and_recurrent_topological_obstructions.md#peel) 将其用于同一份剥离。下文保留原估计与证明。
+
 <a id="overlay"></a>
 
 ## 1　一组线段可以单独指定自己的权

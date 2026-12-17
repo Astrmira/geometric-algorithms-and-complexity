@@ -30,6 +30,8 @@ $$
 
 **后续。** [339](339_exact_spatial_cuttings_with_few_intersecting_pairs.md#main) 用两端同时插值与真实曲面的拓扑，给出只看相交对数的另一条充分条件。那里没有假设这里的 $B_t$ 已经很小。
 
+**后续。** [352](352_fractional_slice_bounds_and_recurrent_topological_obstructions.md#exact) 只留在局部度数及删段后同时满足限制的实际换面，仍能沿用这里的秩和。
+
 <a id="proof"></a>
 
 ## 2　证明
