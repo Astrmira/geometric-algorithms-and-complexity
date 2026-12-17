@@ -2,6 +2,8 @@
 
 2026-12-17 · [English proof](#english) · [原串出现次数](406_local_clique_costs_for_third_order_sequences.md#weighted) · [面边界](407_single_faces_charged_by_actual_intersecting_cliques.md#main) · [固定份数叠加](183_dominating_segments_and_single_face_complexity.md#overlay)
 
+本篇给出只用开边分离的另一种推导。[345](345_counting_old_sides_after_new_segments_are_added.md#main) 已有旧面项系数为一的估计，[346](346_sharp_weighted_combination_for_a_single_segment_face.md#main) 已有式 (3) 及权重版本。[348](348_fractional_face_combination_with_an_additive_cost_per_segment.md#main) 进一步允许分数覆盖。下面的开边论证保留各次出现的方向，方便与交替团合用。
+
 <a id="main"></a>
 
 ## 1　删去其余段，再回到原面
@@ -39,6 +41,8 @@ $$
 <a id="english"></a>
 
 ## English proof
+
+This is an alternative open-edge proof. [345](345_counting_old_sides_after_new_segments_are_added.md#main) already gives coefficient one on the old face term, [346](346_sharp_weighted_combination_for_a_single_segment_face.md#main) gives (3) and its weighted version, and [348](348_fractional_face_combination_with_an_additive_cost_per_segment.md#main) treats fractional covers. The argument here keeps the oriented occurrences for use with alternation cliques.
 
 In an arrangement of finitely many segments $S=A\sqcup B$ in general position, take the face $F$ at $q$ and the face $F_B$ at the same point after deleting $A$. Count oriented edges with bridge multiplicity. The number of uses on $F$ supported by $B$ satisfies
 $$

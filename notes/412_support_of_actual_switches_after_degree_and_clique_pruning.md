@@ -9,12 +9,12 @@
 取 [408](408_sampled_clique_profiles_for_three_dimensional_cuttings.md#main) 的一般位置、原边 $e$、开缝图 $G_e$ 和 $p=r/n$。任意固定 $i\ge1$、$A\ge1$、$b>0$ 和正整数 $J$。**在抽样之前**逐切片计算
 $$
  \begin{aligned}
-   B_e&=L_i(2+\min\{\omega(G_e),\lceil r\rceil\}),\\
+   B_e&=L_i(2+\min\{\omega(G_e),\lceil r\rceil,p|E(G_e)|/|V_e|\}),\\
    M_e&=\{u\in V_e:A<p d_u<b B_e\},\\
    K_{e,j}&=K_j(G_e[M_e]),\qquad H_e=K_{e,J}.
  \end{aligned}                                                          \tag{1}
 $$
-$d_u$ 数相交的不同标签，$K_j$ 用 [409 §2](409_one_sided_clique_counts_and_simultaneous_cores.md#peel) 的全部向后计数门槛。沿原边的所有通道仍按**未删减的样本** $R$ 计算。以 $X_e^{H}(R)$ 表 [268](268_cuttings_from_the_channels_met_by_input_edges.md#result) 的 $X_e(R)$ 中两条定义段在换线处都属于 $H_e$ 的次数。含直接及侧向两类，均按通道计。其余记为 $X_e^{\rm out}(R)$。
+空表直接跳过。$B_e$ 用 [411 §2](411_packing_the_surviving_face_uses_in_every_closed_neighborhood.md#sample) 末尾与 [351 §4](351_sparse_recurrent_crossings_on_a_single_face.md#sample) 合并的门槛。$d_u$ 数相交的不同标签，$K_j$ 用 [409 §2](409_one_sided_clique_counts_and_simultaneous_cores.md#peel) 的全部向后计数门槛。沿原边的所有通道仍按**未删减的样本** $R$ 计算。以 $X_e^{H}(R)$ 表 [268](268_cuttings_from_the_channels_met_by_input_edges.md#result) 的 $X_e(R)$ 中两条定义段在换线处都属于 $H_e$ 的次数。含直接及侧向两类，均按通道计。其余记为 $X_e^{\rm out}(R)$。
 
 **定理 1。** 有
 $$
@@ -72,7 +72,7 @@ $$
 
 ## English proof
 
-Use [408](408_sampled_clique_profiles_for_three_dimensional_cuttings.md#main) in general position with $p=r/n$. Fix $i\ge1$, $A\ge1$, $b>0$ and a positive integer $J$. In each slit graph $G_e$ set $B_e=L_i(2+\min\{\omega(G_e),\lceil r\rceil\})$ and retain $M_e=\{u:A<pd_u<b B_e\}$, where $d_u$ counts distinct neighboring labels. Before sampling, compute the cores $K_{e,j}$ of $G_e[M_e]$ from [409](409_one_sided_clique_counts_and_simultaneous_cores.md#peel) and set $H_e=K_{e,J}$. Count switches on the original full sample using [268](268_cuttings_from_the_channels_met_by_input_edges.md#result), including lateral extensions. Write $X_e^H$ for switches with both defining pieces in $H_e$, and $X_e^{\rm out}$ for the rest.
+Use [408](408_sampled_clique_profiles_for_three_dimensional_cuttings.md#main) in general position with $p=r/n$. Fix $i\ge1$, $A\ge1$, $b>0$ and a positive integer $J$. In each nonempty slit graph $G_e$ use the combined threshold of [411, §2](411_packing_the_surviving_face_uses_in_every_closed_neighborhood.md#sample) and [351, §4](351_sparse_recurrent_crossings_on_a_single_face.md#sample), setting $B_e=L_i(2+\min\{\omega(G_e),\lceil r\rceil,p|E(G_e)|/|V_e|\})$ and retain $M_e=\{u:A<pd_u<b B_e\}$, where $d_u$ counts distinct neighboring labels. Before sampling, compute the cores $K_{e,j}$ of $G_e[M_e]$ from [409](409_one_sided_clique_counts_and_simultaneous_cores.md#peel) and set $H_e=K_{e,J}$. Count switches on the original full sample using [268](268_cuttings_from_the_channels_met_by_input_edges.md#result), including lateral extensions. Write $X_e^H$ for switches with both defining pieces in $H_e$, and $X_e^{\rm out}$ for the rest.
 
 **Support estimate.** The sum $p\sum_e\mathbb E X_e^{\rm out}$ is $O_{i,A,b,J}(r^2)$. Consequently the cutting size is bounded by a constant depending only on these parameters times
 $$

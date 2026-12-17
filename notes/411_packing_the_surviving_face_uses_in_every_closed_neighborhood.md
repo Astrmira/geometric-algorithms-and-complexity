@@ -2,6 +2,8 @@
 
 2026-12-17 · [English proof](#english) · [投影估计](410_projecting_a_face_walk_onto_a_subarrangement.md#main) · [支配估计](407_single_faces_charged_by_actual_intersecting_cliques.md#dominate) · [早先的中等次数区间](185_sharp_average_cuttings_and_intermediate_degrees.md#window)
 
+邻域筛选及随机标记去掉高端的做法已有 [351 §2、§4](351_sparse_recurrent_crossings_on_a_single_face.md#remove)。该文用平均相交次数。本篇把 [407](407_single_faces_charged_by_actual_intersecting_cliques.md#dominate) 的相交团尺度接到同一方法上，并对原面上各段的全部使用计重。两种尺度可以逐表取小。
+
 <a id="main"></a>
 
 ## 1　一次删除，同时限制所有邻域内的重数
@@ -51,11 +53,19 @@ $$
 $$
 逐段加上入样因子 $p$。固定样本的线性项取期望也只付 $p|V|$，得 (4)。$\square$
 
-这里删除高端的起点是 $b B_0$，可以任意指定常数 $b>0$。[185 §3](185_sharp_average_cuttings_and_intermediate_degrees.md#window) 用的是 $8B\log(2+B)$。更重要的是，(4) 直接估计原样本面上由这些段产生的使用，允许保留其余交点的具体位置。
+**两种尺度取小。** 记 $J$ 为全表相交对数，非空时 (4) 的 $B_0$ 可进一步换为
+$$
+             B_*=\min\{B_0,L_i(2+pJ/|V|)\}.
+$$
+第二个参数用 [351 §4](351_sparse_recurrent_crossings_on_a_single_face.md#sample)。当样本中相交的标签数至少为 $bL_i(2+pJ/|V|)/2$ 时，该文标记覆盖概率下界换为 $1-e^{-b/2}$。交点数改为有向边数只需常数倍及线性端点项。静态式 (1) 也可取 $B=\min\{L_i(2+\omega),L_i(2+J/s)\}$，在本篇式 (2) 中并用 [289 式 (1)](289_localizing_the_cost_of_a_dominating_family.md#main) 即可。
+
+这里删除高端的起点是 $b B_*$，可以任意指定常数 $b>0$。[185 §3](185_sharp_average_cuttings_and_intermediate_degrees.md#window) 用的是 $8B\log(2+B)$。更重要的是，(4) 直接估计原样本面上由这些段产生的使用，允许保留其余交点的具体位置。
 
 <a id="english"></a>
 
 ## English proof
+
+The neighborhood selection and marking method of [351, §§2 and 4](351_sparse_recurrent_crossings_on_a_single_face.md#remove) uses average intersection counts. Here we apply that method at the clique scale of [407](407_single_faces_charged_by_actual_intersecting_cliques.md#dominate), keeping the multiplicity of the original uses. The smaller scale can be chosen table by table.
 
 Fix a face $F$ of an arrangement of $s$ segments. Let $G$ be their intersection graph, $f_u$ the number of oriented edges of $F$ supported by $u$, $N[v]$ a closed neighborhood, $N[D]$ the union of the neighborhoods centered at $D$, and $B=L_i(2+\omega(G))$ for fixed $i\ge1$ as in [183](183_dominating_segments_and_single_face_complexity.md#result).
 
@@ -69,4 +79,4 @@ As long as a closed neighborhood carries more than $2C_i B$ remaining uses, add 
 
 **Predetermined degrees.** Use one slit table $V$ of [408](408_sampled_clique_profiles_for_three_dimensional_cuttings.md#main) with at most two disjoint pieces per label. Sample $n$ labels at rate $p$, $r=np\ge1$. Let $d_u$ count the distinct labels meeting $u$, $x_u=pd_u$, $B_0=L_i(2+\min\{\omega(G),\lceil r\rceil\})$. For any face chosen after sampling, with absent pieces contributing zero, the expected total use on $x_u\le A$ or $x_u\ge b B_0$ is $O_{i,A,b}(p|V|)$ for fixed $A\ge1$ and $b>0$.
 
-Given retention of $u$, the number $Z_u$ of sampled neighboring labels is binomial of mean $x_u$ and $f_u\le2(1+2Z_u)$. This covers the low end. If the sample has more than $4r$ labels, its conditional contribution per retained segment is $O((1+r)e^{-cr})$ by the binomial upper tail for $1+\operatorname{Bin}(n-1,p)$ and Cauchy–Schwarz. Otherwise the sample clique parameter is at most $C'_i B_0$ since a clique uses distinct labels. On the high end with $Z_u\ge x_u/2$ use the deterministic degree estimate on the whole realized sample with $b/(2C'_i)$. The other high-end uses contribute at most $2(1+x_u)e^{-x_u/8}$ per retained segment by the lower tail. Multiplying by $p$ and adding the expected sample size proves (4). This charges the actual uses and replaces the upper endpoint $8B\log(2+B)$ of [185](185_sharp_average_cuttings_and_intermediate_degrees.md#window) by $bB_0$.
+Given retention of $u$, the number $Z_u$ of sampled neighboring labels is binomial of mean $x_u$ and $f_u\le2(1+2Z_u)$. This covers the low end. If the sample has more than $4r$ labels, its conditional contribution per retained segment is $O((1+r)e^{-cr})$ by the binomial upper tail for $1+\operatorname{Bin}(n-1,p)$ and Cauchy–Schwarz. Otherwise the sample clique parameter is at most $C'_i B_0$ since a clique uses distinct labels. On the high end with $Z_u\ge x_u/2$ use the deterministic degree estimate on the whole realized sample with $b/(2C'_i)$. The other high-end uses contribute at most $2(1+x_u)e^{-x_u/8}$ per retained segment by the lower tail. Multiplying by $p$ and adding the expected sample size proves (4). For nonempty tables with $J$ intersecting pairs one can take $B_*=\min\{B_0,L_i(2+pJ/|V|)\}$ by [351, §4](351_sparse_recurrent_crossings_on_a_single_face.md#sample), using a marking probability of coverage at least $1-e^{-b/2}$ at the sampled threshold. Charging directed uses adds only constant multiplicity and a linear endpoint term. In the deterministic bound take the minimum with $L_i(2+J/s)$ by [289, (1)](289_localizing_the_cost_of_a_dominating_family.md#main). This charges the actual uses and replaces the upper endpoint $8B\log(2+B)$ of [185](185_sharp_average_cuttings_and_intermediate_degrees.md#window) by $bB_*$.

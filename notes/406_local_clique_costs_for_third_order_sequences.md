@@ -2,6 +2,8 @@
 
 2026-12-17 · [English proof](#english) · [分块界](183_dominating_segments_and_single_face_complexity.md#blocks) · [几何应用](407_single_faces_charged_by_actual_intersecting_cliques.md#main)
 
+以下从 [347 §2](347_local_gaps_and_additive_restricted_davenport_schinzel_bounds.md#local) 的端位分段出发。这里增加交替图的局部团参数。式 (4) 给出一条简单的分部证明，更强的加法型叠加界见 [347 §3](347_local_gaps_and_additive_restricted_davenport_schinzel_bounds.md#add)。
+
 <a id="main"></a>
 
 ## 1　按地点截短字母表
@@ -50,6 +52,8 @@ $$
 <a id="english"></a>
 
 ## English proof
+
+The endpoint decomposition comes from [347, §2](347_local_gaps_and_additive_restricted_davenport_schinzel_bounds.md#local). Here the parameter is the local clique size in the alternation graph. For a stronger additive combination inequality than the elementary partition argument below see [347, §3](347_local_gaps_and_additive_restricted_davenport_schinzel_bounds.md#add).
 
 Consider a word $W$ without an alternating subsequence $ababa$ on distinct symbols. Let $G$ be any graph on its $s$ symbols containing every pair alternating four times. Write $\omega$ for its clique number and $\omega_a$ for the maximum size of a clique containing $a$. Set $\mathcal A(t)=1+\alpha(\lceil t\rceil+2)$ for the inverse Ackermann function. Use $L_i$ from [183](183_dominating_segments_and_single_face_complexity.md#result).
 
