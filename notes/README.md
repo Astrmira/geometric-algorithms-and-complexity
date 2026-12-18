@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [904 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [909 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -44,6 +44,8 @@
 **手册第 7 问的三维零冲突端。** 对 $n$ 张有标号的闭三角形，$m$ 计有公共点的无序三元组。[笔记 590](590_quadratic_plus_triples_exact_tetrahedral_subdivisions_for_triangles.md#main)给出 $O(n^2+m)$ 只四面体，内部两两不交并避开所有输入。允许增加顶点和公共面的不同剖分。这覆盖 $r=n$ 及 $n/r$ 有界的情形。**任意冲突预算和高维原题仍开放。**
 
 证明先在两色交叠上[交替稀疏](583_alternating_two_thinnings_and_paying_for_short_relative_curves.md#main)，把费用压到[逐档剩余同调秩之和](584_a_dyadic_sum_of_inner_ranks_for_general_two_color_roofs.md#main)。[同一张桥图](585_one_bridge_graph_with_a_summable_tail_for_the_full_cycle_rank.md#main)的重边回路秩有幂次尾界，因而能选[对数费用可求和的截线](589_a_disk_cut_system_on_actual_plates_with_summable_logarithmic_widths.md#main)。遇到旧墙时[沿墙接回已有切口](587_cutting_a_surface_by_first_visits_to_transverse_tracks.md#route)，只固定首次横穿的部分。[沿下层仿射弦分盘](588_filling_over_affine_cut_arcs_using_a_second_relative_generating_family.md#main)后，余下的截线仍能控制降低上层的成本。
+
+**任意冲突门槛。** 在固定切片中，[互不相交的凸多边形按总边数压缩](593_compressing_disjoint_planar_polygons_by_boundary_witnesses.md#main)，由此控制[看到样本后任选的空截面](594_exponential_occupancy_of_adaptive_sample_empty_planar_cells.md#main)。抽样率为 $p=r/n$ 时，样本的任意精确四面体分割中，[短截段及开缝的交点费用](595_short_traces_in_arbitrary_exact_sample_subdivisions.md#main)期望仅 $O(r^2)$。尚需控制真实面片、交线分段和原边到访。另有[端点时钟](591_ordered_endpoint_lists_under_random_edge_cuts.md#main)与[预分割增长判据](592_absorbing_full_and_short_slice_costs_by_the_growth_of_a_fixed_partition.md#main)。
 
 **早期的相交对估计。** 设 $I,m$ 分别为实际相交对数和三重交数，$L=\log_2(2+\alpha(n+2))$，$\alpha$ 为反 Ackermann 函数。[双向删点](382_two_sided_coarsening_with_a_bound_on_the_remaining_overlay.md#main)和[逐格分隔](383_controlling_both_interpolation_meshes_before_coarsening.md#main)给出[零冲突精确分割](384_exact_spatial_cuttings_with_a_logarithm_only_on_true_pairs.md#main) $O(n^2+m+I L)$。当 $I=O((n^2+m)/L)$ 时达到目标阶。另有[迭代对数边界项](387_iterated_logarithm_cost_for_boundary_vertices_on_a_surface.md#main)。无三重交时可把[裂缝与拼接图回路](390_slits_and_the_graph_of_true_folds_without_triple_points.md#main)分开，按[各分支的换面密度](391_cutting_selected_folds_and_charging_each_component_separately.md#main)计费。
 
