@@ -50,6 +50,8 @@
 
 后续的[边界扇形引理](notes/568_trimming_boundary_fans_at_the_outermost_blue_crossbar.md#main)沿最靠外的蓝截段切开，证明[盘上无内部蓝点、无下层峰时的线性填充](notes/569_linear_filling_with_no_interior_peaks_or_roof_vertices_on_a_disk.md#main)。[三维零冲突分割](notes/570_removing_the_mixed_triple_loss_in_exact_spatial_subdivisions.md#all)已达 $O(m+n^2\mathcal A(L_n))$，其中 $\mathcal A(x)=1+\alpha(\lceil x\rceil+2)$，$L_n=1+\log_2(2+\mathcal A(n))$。全部三重交只付线性费用。精确端仍有分组合并的反 Ackermann 因子。第 7 问的任意冲突预算和高维情形仍开放。
 
+第 7 问还有一条独立路线。[插入红色间隔](notes/575_inserting_red_intervals_and_charging_only_blue_prefix_records.md#main)只按蓝色间隔上的前缀纪录计费。若每对真三角形有 $x$ 次横穿，其[非空蓝间隔数](notes/576_a_summable_tail_and_the_fragmentation_of_repeated_true_pairs.md#gaps)至多 $O(x^\lambda)$，其中 $0<\lambda<1$ 固定，就有 $O(n^2+m)$ 的精确分割。一般输入可改用[指定红间隔使用次数的选择数](notes/577_counting_red_assignments_with_prescribed_multiplicities_by_polynomial_capacity.md#capacity)。如精确端失败，[单一叶室](notes/578_localizing_the_prescribed_multiplicity_obstruction_in_one_partition_leaf.md#room)中就必须存在超过任意固定指数规模的交换。
+
 **任意冲突门槛。** 在每份截线表中，若能分成固定多组，每组内的相交度数相差至多固定倍数，就有[目标阶切割](notes/290_degree_profiles_and_peeling_for_spatial_cuttings.md#one)。[逐层计费](notes/291_weighting_the_layers_of_a_single_face.md#cost)还允许层数无界而规模集中。[加法叠加](notes/348_fractional_face_combination_with_an_additive_cost_per_segment.md#main)将新增费用改按原段数计，[截线判据](notes/352_fractional_slice_bounds_and_recurrent_topological_obstructions.md#main)也允许分数覆盖。[三维例子](notes/292_dense_slice_packets_separating_cutting_certificates.md#result)说明覆盖范围严格超过旧分组判据。一般情形仍开放，这组结果也在两版 PDF 之后。
 
 | 研究问题 | 当前可以直接使用的结论 | 适用范围与来源 |
@@ -72,7 +74,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 888 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 892 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
 
