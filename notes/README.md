@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [881 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [884 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -45,9 +45,11 @@
 
 凸弧上所有贴弧面合计的内区仍待控制。现在有[分叉秩界](525_two_kinds_of_repetition_on_the_laminar_contact_forest.md#main)和[同根释放后的区间分离](531_a_vacant_rectangle_and_disjoint_future_blocks_after_a_release.md#children)，而[整批端点组](532_many_shared_endpoint_groups_on_simultaneous_long_parabolic_runs.md#main)可以同时反复出现在任意多条长串上。
 
-三维零冲突端有两个独立改进。[只查被挡住的四边形](535_charging_only_the_obstacles_enclosed_by_two_seams_and_two_walls.md#two)免去多项式分室界的整图边界乘子。[凸室内的被动截面](539_convex_rooms_charge_the_logarithm_only_to_active_boundary_chambers.md#main)可以大量分开拼合段，回路对数只按活跃相交对和活跃边界腔室的三重交计。[逐室分割与回填](542_an_auxiliary_curved_roof_and_a_straight_subsurface_with_injective_homology.md#fill)已将两项改进用于一般输入。[所得估计](543_an_unrestricted_triple_count_in_the_reduction_to_fixed_degree_inner_zones.md#main)只让混合三重交承担迭代对数，平面内区只须考虑固定次数。[移位后的森林](556_a_forest_from_left_edges_to_the_next_mark.md#forest)控制所有批次的非末项。[圆与二阶导数比有界凸图的整个内区](557_linear_inner_zones_of_circles_and_convex_graphs_with_bounded_curvature_ratio.md#main)现有线性证明。[代数曲线与三维精确端](558_fixed_degree_linear_zones_and_a_smaller_spatial_subdivision_bound.md#spatial)给出固定次数的线性单面界并去掉空间分割中的内区损失。分组合并和混合三重交仍有额外因子。
+三维零冲突端有两个独立改进。[只查被挡住的四边形](535_charging_only_the_obstacles_enclosed_by_two_seams_and_two_walls.md#two)免去多项式分室界的整图边界乘子。[凸室内的被动截面](539_convex_rooms_charge_the_logarithm_only_to_active_boundary_chambers.md#main)可以大量分开拼合段，回路对数只按活跃相交对和活跃边界腔室的三重交计。[逐室分割与回填](542_an_auxiliary_curved_roof_and_a_straight_subsurface_with_injective_homology.md#fill)已将两项改进用于一般输入。[所得估计](543_an_unrestricted_triple_count_in_the_reduction_to_fixed_degree_inner_zones.md#main)只让混合三重交承担迭代对数，平面内区只须考虑固定次数。[移位后的森林](556_a_forest_from_left_edges_to_the_next_mark.md#forest)控制所有批次的非末项。[圆与二阶导数比有界凸图的整个内区](557_linear_inner_zones_of_circles_and_convex_graphs_with_bounded_curvature_ratio.md#main)现有线性证明。[代数曲线与三维精确端](558_fixed_degree_linear_zones_and_a_smaller_spatial_subdivision_bound.md#spatial)给出固定次数的线性单面界并去掉空间分割中的内区损失。
 
-[被动切面的分叉计数](559_passive_plane_cuts_do_not_increase_total_branching_on_active_plates.md#main)把混合三重交的影响进一步定位到长带。[断桥](562_an_optimized_bridge_cut_bound_for_mixed_triples.md#main)和[沿原墙直链切开](565_a_spatial_cutting_criterion_from_chains_in_the_original_wall_diagram.md#main)给出两个独立的充分条件。[有理数例子](567_straight_chains_fill_a_strip_that_is_expensive_for_every_bridge_deletion.md#model)中每种断桥估价都超线性，直链给出线性填充。这些条件尚未覆盖任意输入。
+[被动切面的分叉计数](559_passive_plane_cuts_do_not_increase_total_branching_on_active_plates.md#main)把混合三重交的影响进一步定位到长带。[断桥](562_an_optimized_bridge_cut_bound_for_mixed_triples.md#main)和[沿原墙直链切开](565_a_spatial_cutting_criterion_from_chains_in_the_original_wall_diagram.md#main)给出两个独立的充分条件。[有理数例子](567_straight_chains_fill_a_strip_that_is_expensive_for_every_bridge_deletion.md#model)中每种断桥估价都超线性，直链给出线性填充。
+
+后续的[边界扇形引理](568_trimming_boundary_fans_at_the_outermost_blue_crossbar.md#main)沿最靠外的蓝截段切开，证明[盘上无内部蓝点、无下层峰时的线性填充](569_linear_filling_with_no_interior_peaks_or_roof_vertices_on_a_disk.md#main)。[三维零冲突分割](570_removing_the_mixed_triple_loss_in_exact_spatial_subdivisions.md#all)已达 $O(m+n^2\mathcal A(L_n))$，其中 $\mathcal A(x)=1+\alpha(\lceil x\rceil+2)$，$L_n=1+\log_2(2+\mathcal A(n))$。全部三重交只付线性费用。精确端仍有分组合并的反 Ackermann 因子。第 7 问的任意冲突预算和高维情形仍开放。
 
 **任意冲突门槛。** 在每份截线表中，若能分成固定多组，每组内的相交度数相差至多固定倍数，就有[目标阶切割](290_degree_profiles_and_peeling_for_spatial_cuttings.md#one)。[逐层计费](291_weighting_the_layers_of_a_single_face.md#cost)还允许层数无界而规模集中。[三维例子](292_dense_slice_packets_separating_cutting_certificates.md#result)说明覆盖范围严格超过旧分组判据。一般情形仍开放，这组结果也在两版 PDF 之后。
 
