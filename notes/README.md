@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [952 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [957 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -60,6 +60,8 @@
 **相邻排已经接成四边形曲面。** 预先指定的第 $k$ 次换面处，[整列深度可随 $k$ 线性增长](625_linear_depth_even_at_a_prescribed_rank_on_a_sampled_roof.md#main)。改用[只从一端付费](626_cost_of_any_number_of_additional_crossbars_with_one_priced_end.md#main)的横线，[从边界事件读回附近的换面](627_recovering_the_first_roof_changes_from_boundary_points.md#main)，再为[未配对的红边](628_pricing_unmatched_sides_across_two_different_vertical_intervals.md#main)补齐真高度。中部凸包的切割期望总数仍为 $O(r^2+mp^3)$。在余下的长列里，[闭层不遇任何标记原边](629_closed_layers_without_marked_edges_and_the_four_old_sides.md#main)，相应三角形每次进入取出层都能在旧矩形的四条直边上找到交点。
 
 **阶梯形分支达到三维目标阶。** [两种端态的指数矩](630_exponential_conflict_moments_on_both_end_states_of_the_roof_sweep.md#main)和[避开标记三角形的中间切割](631_the_middle_cutting_can_avoid_all_marked_triangles.md#main)给出[余域内真实相交段的加权总数](632_linear_weighted_trace_complexity_in_the_entire_remaining_domain.md#pairs)。用[删样后保留的端线](633_preserving_a_long_column_and_charging_both_extended_blue_ends.md#keep)与[次序表](634_reading_sampled_records_with_unknown_gaps_in_sorted_lists.md#main)支付[对齐整列的拆分](635_all_red_splits_of_aligned_full_columns_have_summable_conflicts.md#main)和[整个矩形分支](636_the_whole_true_roof_over_every_rectangular_component.md#main)。进一步，[每个结束列都能作证](637_one_ending_column_pays_for_every_red_split_of_a_histogram.md#through)，[结束行未知时的名单仍嵌套](638_sharp_cuttings_on_histogram_components_by_nested_roof_prefixes.md#nested)。只要各长列齐一端，相邻两列从此端一直配到短列末尾，另一端任意起伏，所有这样的分支合计期望只需 $O(r^2+mp^3)$ 只四面体。
+
+**列树允许分叉和两端缩进。** 在另一个方向上，[换轴查表](639_exponential_transfer_by_short_paths_in_several_ordered_tables.md#main)与[对岸的一条弦](640_any_coarsening_of_the_selected_endpoints_on_one_red_side.md#one)足以处理[每个孩子整侧贴在父列一段上的树](641_sharp_cuttings_for_rooted_trees_of_nested_columns.md#main)。[移动切口的检验](642_a_moving_red_side_can_be_tested_without_nested_conflict_lists.md#test)还允许从[没有逐行标记的内部红侧起步](643_column_trees_can_start_at_an_unregistered_interior_red_wall.md#main)。若起始侧在直接墙上，内部可混用不同方向，合计期望仍为 $O(r^2+mp^3)$。
 
 **早期的相交对估计。** 设 $I,m$ 分别为实际相交对数和三重交数，$L=\log_2(2+\alpha(n+2))$，$\alpha$ 为反 Ackermann 函数。[双向删点](382_two_sided_coarsening_with_a_bound_on_the_remaining_overlay.md#main)和[逐格分隔](383_controlling_both_interpolation_meshes_before_coarsening.md#main)给出[零冲突精确分割](384_exact_spatial_cuttings_with_a_logarithm_only_on_true_pairs.md#main) $O(n^2+m+I L)$。当 $I=O((n^2+m)/L)$ 时达到目标阶。另有[迭代对数边界项](387_iterated_logarithm_cost_for_boundary_vertices_on_a_surface.md#main)。无三重交时可把[裂缝与拼接图回路](390_slits_and_the_graph_of_true_folds_without_triple_points.md#main)分开，按[各分支的换面密度](391_cutting_selected_folds_and_charging_each_component_separately.md#main)计费。
 
