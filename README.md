@@ -42,7 +42,7 @@
 
 凸弧上所有贴弧面合计的内区仍待控制。现在有[分叉秩界](notes/525_two_kinds_of_repetition_on_the_laminar_contact_forest.md#main)和[同根释放后的区间分离](notes/531_a_vacant_rectangle_and_disjoint_future_blocks_after_a_release.md#children)，而[整批端点组](notes/532_many_shared_endpoint_groups_on_simultaneous_long_parabolic_runs.md#main)可以同时反复出现在任意多条长串上。
 
-三维零冲突端有两个独立改进。[只查被挡住的四边形](notes/535_charging_only_the_obstacles_enclosed_by_two_seams_and_two_walls.md#two)免去多项式分室界的整图边界乘子。[凸室内的被动截面](notes/539_convex_rooms_charge_the_logarithm_only_to_active_boundary_chambers.md#main)可以大量分开拼合段，回路对数只按活跃相交对和活跃边界腔室的三重交计。[逐室分割与回填](notes/542_an_auxiliary_curved_roof_and_a_straight_subsurface_with_injective_homology.md#fill)已将两项改进用于一般输入。[所得估计](notes/543_an_unrestricted_triple_count_in_the_reduction_to_fixed_degree_inner_zones.md#main)只让混合三重交承担迭代对数，平面内区只须考虑固定次数。一般紧阶仍开放。
+三维零冲突端有两个独立改进。[只查被挡住的四边形](notes/535_charging_only_the_obstacles_enclosed_by_two_seams_and_two_walls.md#two)免去多项式分室界的整图边界乘子。[凸室内的被动截面](notes/539_convex_rooms_charge_the_logarithm_only_to_active_boundary_chambers.md#main)可以大量分开拼合段，回路对数只按活跃相交对和活跃边界腔室的三重交计。[逐室分割与回填](notes/542_an_auxiliary_curved_roof_and_a_straight_subsurface_with_injective_homology.md#fill)已将两项改进用于一般输入。[所得估计](notes/543_an_unrestricted_triple_count_in_the_reduction_to_fixed_degree_inner_zones.md#main)只让混合三重交承担迭代对数，平面内区只须考虑固定次数。[合并树上的排列检验](notes/549_the_permutation_4231_and_choosing_the_ends_of_the_merged_paths.md#main)给出终点有序时的线性界。[每批标记的时间窗](notes/552_a_laminar_time_window_for_each_mark_and_the_components_at_its_opening.md#main)内必须发生足够多的合并。跨层的总数和一般紧阶仍开放。
 
 **任意冲突门槛。** 在每份截线表中，若能分成固定多组，每组内的相交度数相差至多固定倍数，就有[目标阶切割](notes/290_degree_profiles_and_peeling_for_spatial_cuttings.md#one)。[逐层计费](notes/291_weighting_the_layers_of_a_single_face.md#cost)还允许层数无界而规模集中。[加法叠加](notes/348_fractional_face_combination_with_an_additive_cost_per_segment.md#main)将新增费用改按原段数计，[截线判据](notes/352_fractional_slice_bounds_and_recurrent_topological_obstructions.md#main)也允许分数覆盖。[三维例子](notes/292_dense_slice_packets_separating_cutting_certificates.md#result)说明覆盖范围严格超过旧分组判据。一般情形仍开放，这组结果也在两版 PDF 之后。
 
@@ -66,7 +66,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 857 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 866 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
 
