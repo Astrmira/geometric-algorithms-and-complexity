@@ -231,6 +231,12 @@ $$
 
 [题面和引文核对](../notes/151_handbook47_cuttings_and_exact_subdivisions.md#sources)区分后续论文的转述和 Pellegrini 作者稿中的递推。一般位置时排列顶点与 $d$ 元组计数的差额可以吸收。原题还要求 $O_d(n^{d-1}+m)$ 的零冲突精确分割，可由复制每个标签两次看出。
 
+**手册第 7 问的三维零冲突端。** 对 $n$ 张有标号的闭三角形，$m$ 计有公共点的无序三元组。[笔记 590](../notes/590_quadratic_plus_triples_exact_tetrahedral_subdivisions_for_triangles.md#main)给出 $O(n^2+m)$ 只四面体，内部两两不交并避开所有输入。允许增加顶点和公共面的不同剖分。这覆盖 $r=n$ 及 $n/r$ 有界的情形。**任意冲突预算和高维原题仍开放。**
+
+证明先在两色交叠上[交替稀疏](../notes/583_alternating_two_thinnings_and_paying_for_short_relative_curves.md#main)，把费用压到[逐档剩余同调秩之和](../notes/584_a_dyadic_sum_of_inner_ranks_for_general_two_color_roofs.md#main)。[同一张桥图](../notes/585_one_bridge_graph_with_a_summable_tail_for_the_full_cycle_rank.md#main)的重边回路秩有幂次尾界，因而能选[对数费用可求和的截线](../notes/589_a_disk_cut_system_on_actual_plates_with_summable_logarithmic_widths.md#main)。遇到旧墙时[沿墙接回已有切口](../notes/587_cutting_a_surface_by_first_visits_to_transverse_tracks.md#route)，只固定首次横穿的部分。[沿下层仿射弦分盘](../notes/588_filling_over_affine_cut_arcs_using_a_second_relative_generating_family.md#main)后，余下的截线仍能控制降低上层的成本。
+
+接下来优先在 $mr\le n^3$、$p=r/n$ 时控制[冲突三次矩](../notes/590_quadratic_plus_triples_exact_tetrahedral_subdivisions_for_triangles.md#remaining)。要么让自适应分割在独立删样后保有可核对的冲突见证，要么在重冲突处局部重建。已有[三步抽样](../notes/210_three_logarithmic_factors_in_the_sparse_cutting.md#proof)的保留证明依赖其特定选墙与取锥，不能直接用于新的生成森林和插值。
+
 **接下来使用的等价题面。** 由[标号侧相对近似](../notes/237_sparse_log_budget_reduction_for_actual_cuttings.md#sparse)，只需在 $s=2^j$，$n=s\lceil A_d\log(2+s)\rceil$，$m\le n^d/s$ 的有理一般位置输入上，给出 $O_d(s^{d-1})$ 个内点不交的单形。冲突预算仍是 $\lceil A_d\log(2+s)\rceil$。若只做分数版，空间一侧也可限定为[固定数量的等权点](../notes/236_equal_point_tests_for_fractional_simplex_cuttings.md#result)。[四面体的全门槛例子](../notes/238_all_scales_for_tetrahedron_conflicts_with_linear_cuttings.md#obstacles)说明想预先保证所有候选都安全，抽取的标签数可比构造一份实际切割多一个对数。
 
 - **一般三维。** 在[较早的抽样递推](../notes/152_local_sampling_without_an_intersection_loss.md#result)之后，[三次抽样](../notes/166_three_stage_cutting_with_ordered_vertical_gaps.md#result)给出 $O(r^2(1+\alpha(r))+m(r/n)^3)$。$\alpha$ 是反 Ackermann 函数。沿截面从近到远排序，让一次先到的墙同时消去许多远处的虚交候选。只在最后一次加样时使用稳定性。早期报告写过这个阶，这里给出一条单独的证明。
@@ -264,9 +270,9 @@ $$
 
 **混合三重交的额外费用已经消去。** [边界扇形](../notes/568_trimming_boundary_fans_at_the_outermost_blue_crossbar.md#bar)只沿最靠外的一条蓝截段切开，外侧余下的横穿逐项对应蓝端点。先在侧段重画上界，再在尖部重画下界，[保住严格峰预算](../notes/569_linear_filling_with_no_interior_peaks_or_roof_vertices_on_a_disk.md#tip)，从而可以每轮删去固定比例的自由点。盘或圆环没有蓝内点和下层倾斜峰时得到线性填充。
 
-[一般三维零冲突端](../notes/570_removing_the_mixed_triple_loss_in_exact_spatial_subdivisions.md#all)现为 $O(m+n^2\mathcal A(L_n))$，$\mathcal A(x)=1+\alpha(\lceil x\rceil+2)$，$L_n=1+\log_2(2+\mathcal A(n))$。下一步在 540 的分割树中争取 $E=O(1+n^2+m)$ 且 $D L^2=O(1+n^2+m)$。只控制一个固定次数分组的单面复杂度仍然不够。三维任意冲突预算与高维原题仍开放。
+[三维精确端的先前估计](../notes/570_removing_the_mixed_triple_loss_in_exact_spatial_subdivisions.md#all)为 $O(m+n^2\mathcal A(L_n))$，$\mathcal A(x)=1+\alpha(\lceil x\rceil+2)$，$L_n=1+\log_2(2+\mathcal A(n))$。
 
-第 7 问还有一条独立路线。[插入红色间隔](../notes/575_inserting_red_intervals_and_charging_only_blue_prefix_records.md#main)只按蓝色间隔上的前缀纪录计费。若每对真三角形有 $x$ 次横穿，其[非空蓝间隔数](../notes/576_a_summable_tail_and_the_fragmentation_of_repeated_true_pairs.md#gaps)至多 $O(x^\lambda)$，其中 $0<\lambda<1$ 固定，就有 $O(n^2+m)$ 的精确分割。一般输入可改用[指定红间隔使用次数的选择数](../notes/577_counting_red_assignments_with_prescribed_multiplicities_by_polynomial_capacity.md#capacity)。如精确端失败，[单一叶室](../notes/578_localizing_the_prescribed_multiplicity_obstruction_in_one_partition_leaf.md#room)中就必须存在超过任意固定指数规模的交换。每室记 $q_C,r_C$ 为有向蓝表数与非空红间隔数，$s_C$ 为活跃标签数。下一步在固定树深 $k$ 下给各表选位置，总位置费用限制在 $O(1+n^2+m)$，尝试证明各室 $\ln Z_C=O(q_C+r_C+2^k s_C^2)$。要计来自室外的墙。大量交换仅是失败的必要条件。
+另有独立的次序判据。[插入红色间隔](../notes/575_inserting_red_intervals_and_charging_only_blue_prefix_records.md#main)只按蓝色间隔上的前缀纪录计费。若每对真三角形有 $x$ 次横穿，其[非空蓝间隔数](../notes/576_a_summable_tail_and_the_fragmentation_of_repeated_true_pairs.md#gaps)至多 $O(x^\lambda)$，其中 $0<\lambda<1$ 固定，就有 $O(n^2+m)$ 的精确分割。一般输入可改用[指定红间隔使用次数的选择数](../notes/577_counting_red_assignments_with_prescribed_multiplicities_by_polynomial_capacity.md#capacity)。[单一叶室](../notes/578_localizing_the_prescribed_multiplicity_obstruction_in_one_partition_leaf.md#room)的交换计数可用于研究受限的切口次序。
 - **地形的内部顶点。** 在单张凹屋面下，上下三角形预算为 $U,V$，下层内部顶点预算 $k\le V$，两两阻挡点预算 $p$。[允许交叠的覆盖与内点不交的填充](../notes/331_sharp_filling_cost_in_terms_of_interior_vertices.md#main)最坏阶均为 $\Theta(U+V+k\log(2+\min\{k,U,p\}))$。只用边界顶点的底面已得到线性界。
 - **平行截面上的反面检查。** [圆周叶序上的弦](../notes/311_weighted_chord_routing_in_a_cyclic_leaf_order.md#main)给出总路长 $O(k+\sum d_i^{3/2}+X)$，按[核心区间合并端点](../notes/312_coalescing_chord_ends_along_polygon_sides.md#cores)后可以同时限制每个凸窗口中的分点。[平面窗口定理](../notes/313_triangulating_a_segment_arrangement_for_convex_windows.md#main)由此控制全部窗口访问的三角形数。若把同一批线段平移成[柱面板片](../notes/314_covering_vertical_plates_and_parallel_windows.md#budget)，各平行截面可任放三角形，只要所计投影三元组 $M=O(n^2+m)$，仍有二次加真实交点的零冲突分割。[圆盘内的分层](../notes/315_boundary_triangulations_with_quadratic_distance_cost.md#main)进一步给出[有序树的最小边负载平方和](../notes/316_squared_edge_loads_for_ordered_chord_routes.md#main) $\Theta(\sum d_i^2+X)$ 和[两族弦同格的权积界](../notes/317_two_families_of_chords_and_mixed_loads.md#main)。
 - **任意截短及全部尺度。** [按窗口深度停下](../notes/318_cuttings_adapted_to_the_depth_of_windows.md#main)同时控制所有格的高次矩和指定点的局部矩，给出[从底面提升一维](../notes/319_lifting_cuttings_through_parallel_windows.md#lift)的柱面上界。在三维，[先裁板片再剖分空隙](../notes/320_truncated_vertical_triangles_and_tilted_windows.md#main)得到 $O((r+p^2 I)^2+p^3m_{VVW})$，其中 $I$ 只数非竖直三角形之间的真实交对。只含竖直及水平板片时，允许同高和任意截短，所有 $r$ 均达到手册上界。一般位置下大量非竖直真交线的投影仍可能产生过多分点。
@@ -438,7 +444,7 @@ $$
 | 第一轮 | 第 9 问完成两种计数的推导、有限域对照与第 8 问浅层推论 | 反例已由 Lean 核验。直接计数上界有两份书面证明，端点单列 |
 | 同步贯穿 | C1–C3 的共同前缀、精度限制与样本套数，分别做正构造和反向计数 | 每轮新引理都在四维正例、三维受限族和自由三维各试一次。凡依赖位长的推断保留位长条件 |
 | 第二轮 | 第 8 问已有完整对数下界、实权加强及平直性逆定理的书面推导 | 已入第 10 章，连续体积到离散子集的传递见仿射词估计。固定无限半径表的精确速率另列 |
-| 第三轮 | 第 7 问在三维将反 Ackermann 因子降到其对数的固定次幂，删样步骤已无额外因子。各固定维数首项还多一个普通对数。相交超图的极值应用与一类凹屋面输入的全尺度切割已得到紧阶 | 在[固定对数预算](../notes/237_sparse_log_budget_reduction_for_actual_cuttings.md#sparse)上控制局部切割的接缝。抽象图册的下界没有达到原始三角形的二次预算，仍要利用真实输入间的联系 |
+| 第三轮 | 第 7 问三维零冲突端已得二次项加三重交数，任意参数在三维将反 Ackermann 因子降到其对数的固定次幂，删样步骤已无额外因子。各固定维数首项还多一个普通对数。相交超图的极值应用与一类凹屋面输入的全尺度切割已得到紧阶 | 在[固定对数预算](../notes/237_sparse_log_budget_reduction_for_actual_cuttings.md#sparse)上控制局部切割的接缝。把样本精确分割的规模界传给样本外冲突三次矩 |
 | 第四轮 | 已对照十七组并得到共同球面、六种压缩判据、分块信息与排名决策的推导 | 已验证[全轴包络](../notes/248_width_normalized_switches_on_polynomial_envelopes.md#proof)到[严格导航](../notes/249_margin_certificates_for_adaptive_navigation.md#sharp)的传递。先核对不同章节的共同假设，优先保留可被独立实例检验的结论。当时暂缓第 2 问 |
 | 每轮结束 | 给出可复用引理、适用边界、一个失败例和一个未用于设计的预测 | 有实质新结论才改书。某个方向受阻时切换到能区分剩余解释的自列问题 |
 

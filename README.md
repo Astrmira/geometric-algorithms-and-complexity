@@ -38,7 +38,11 @@
 
 一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
 
-**手册第 7 问的三维进展。** 设 $I,m$ 分别为实际相交对数和三重交数，$L=\log_2(2+\alpha(n+2))$，$\alpha$ 为反 Ackermann 函数。[双向删点](notes/382_two_sided_coarsening_with_a_bound_on_the_remaining_overlay.md#main)和[逐格分隔](notes/383_controlling_both_interpolation_meshes_before_coarsening.md#main)给出[零冲突精确分割](notes/384_exact_spatial_cuttings_with_a_logarithm_only_on_true_pairs.md#main) $O(n^2+m+I L)$。当 $I=O((n^2+m)/L)$ 时达到目标阶。另有[迭代对数边界项](notes/387_iterated_logarithm_cost_for_boundary_vertices_on_a_surface.md#main)。无三重交时可把[裂缝与拼接图回路](notes/390_slits_and_the_graph_of_true_folds_without_triple_points.md#main)分开，按[各分支的换面密度](notes/391_cutting_selected_folds_and_charging_each_component_separately.md#main)计费。
+**手册第 7 问的三维零冲突端。** 对 $n$ 张有标号的闭三角形，$m$ 计有公共点的无序三元组。[笔记 590](notes/590_quadratic_plus_triples_exact_tetrahedral_subdivisions_for_triangles.md#main)给出 $O(n^2+m)$ 只四面体，内部两两不交并避开所有输入。允许增加顶点和公共面的不同剖分。这覆盖 $r=n$ 及 $n/r$ 有界的情形。**任意冲突预算和高维原题仍开放。**
+
+证明先在两色交叠上[交替稀疏](notes/583_alternating_two_thinnings_and_paying_for_short_relative_curves.md#main)，把费用压到[逐档剩余同调秩之和](notes/584_a_dyadic_sum_of_inner_ranks_for_general_two_color_roofs.md#main)。[同一张桥图](notes/585_one_bridge_graph_with_a_summable_tail_for_the_full_cycle_rank.md#main)的重边回路秩有幂次尾界，因而能选[对数费用可求和的截线](notes/589_a_disk_cut_system_on_actual_plates_with_summable_logarithmic_widths.md#main)。遇到旧墙时[沿墙接回已有切口](notes/587_cutting_a_surface_by_first_visits_to_transverse_tracks.md#route)，只固定首次横穿的部分。[沿下层仿射弦分盘](notes/588_filling_over_affine_cut_arcs_using_a_second_relative_generating_family.md#main)后，余下的截线仍能控制降低上层的成本。
+
+**早期的相交对估计。** 设 $I,m$ 分别为实际相交对数和三重交数，$L=\log_2(2+\alpha(n+2))$，$\alpha$ 为反 Ackermann 函数。[双向删点](notes/382_two_sided_coarsening_with_a_bound_on_the_remaining_overlay.md#main)和[逐格分隔](notes/383_controlling_both_interpolation_meshes_before_coarsening.md#main)给出[零冲突精确分割](notes/384_exact_spatial_cuttings_with_a_logarithm_only_on_true_pairs.md#main) $O(n^2+m+I L)$。当 $I=O((n^2+m)/L)$ 时达到目标阶。另有[迭代对数边界项](notes/387_iterated_logarithm_cost_for_boundary_vertices_on_a_surface.md#main)。无三重交时可把[裂缝与拼接图回路](notes/390_slits_and_the_graph_of_true_folds_without_triple_points.md#main)分开，按[各分支的换面密度](notes/391_cutting_selected_folds_and_charging_each_component_separately.md#main)计费。
 
 在任意冲突门槛下，若[开缝切片的相交团](notes/408_sampled_clique_profiles_for_three_dimensional_cuttings.md#criteria)大小一致有界，则三维切割有 $O(r^2+m(r/n)^3)$ 块。允许大团时还可[筛选原面上的换线](notes/412_support_of_actual_switches_after_degree_and_clique_pruning.md#main)。一般问题仍开放。
 
@@ -50,9 +54,9 @@
 
 [被动切面的分叉计数](notes/559_passive_plane_cuts_do_not_increase_total_branching_on_active_plates.md#main)把混合三重交的影响进一步定位到长带。[断桥](notes/562_an_optimized_bridge_cut_bound_for_mixed_triples.md#main)和[沿原墙直链切开](notes/565_a_spatial_cutting_criterion_from_chains_in_the_original_wall_diagram.md#main)给出两个独立的充分条件。[有理数例子](notes/567_straight_chains_fill_a_strip_that_is_expensive_for_every_bridge_deletion.md#model)中每种断桥估价都超线性，直链给出线性填充。
 
-后续的[边界扇形引理](notes/568_trimming_boundary_fans_at_the_outermost_blue_crossbar.md#main)沿最靠外的蓝截段切开，证明[盘上无内部蓝点、无下层峰时的线性填充](notes/569_linear_filling_with_no_interior_peaks_or_roof_vertices_on_a_disk.md#main)。[三维零冲突分割](notes/570_removing_the_mixed_triple_loss_in_exact_spatial_subdivisions.md#all)已达 $O(m+n^2\mathcal A(L_n))$，其中 $\mathcal A(x)=1+\alpha(\lceil x\rceil+2)$，$L_n=1+\log_2(2+\mathcal A(n))$。全部三重交只付线性费用。精确端仍有分组合并的反 Ackermann 因子。第 7 问的任意冲突预算和高维情形仍开放。
+后续的[边界扇形引理](notes/568_trimming_boundary_fans_at_the_outermost_blue_crossbar.md#main)沿最靠外的蓝截段切开，证明[盘上无内部蓝点、无下层峰时的线性填充](notes/569_linear_filling_with_no_interior_peaks_or_roof_vertices_on_a_disk.md#main)。[先前的三维零冲突分割](notes/570_removing_the_mixed_triple_loss_in_exact_spatial_subdivisions.md#all)达到 $O(m+n^2\mathcal A(L_n))$，其中 $\mathcal A(x)=1+\alpha(\lceil x\rceil+2)$，$L_n=1+\log_2(2+\mathcal A(n))$。全部三重交只付线性费用。
 
-第 7 问还有一条独立路线。[插入红色间隔](notes/575_inserting_red_intervals_and_charging_only_blue_prefix_records.md#main)只按蓝色间隔上的前缀纪录计费。若每对真三角形有 $x$ 次横穿，其[非空蓝间隔数](notes/576_a_summable_tail_and_the_fragmentation_of_repeated_true_pairs.md#gaps)至多 $O(x^\lambda)$，其中 $0<\lambda<1$ 固定，就有 $O(n^2+m)$ 的精确分割。一般输入可改用[指定红间隔使用次数的选择数](notes/577_counting_red_assignments_with_prescribed_multiplicities_by_polynomial_capacity.md#capacity)。如精确端失败，[单一叶室](notes/578_localizing_the_prescribed_multiplicity_obstruction_in_one_partition_leaf.md#room)中就必须存在超过任意固定指数规模的交换。
+另有独立的次序判据。[插入红色间隔](notes/575_inserting_red_intervals_and_charging_only_blue_prefix_records.md#main)只按蓝色间隔上的前缀纪录计费。若每对真三角形有 $x$ 次横穿，其[非空蓝间隔数](notes/576_a_summable_tail_and_the_fragmentation_of_repeated_true_pairs.md#gaps)至多 $O(x^\lambda)$，其中 $0<\lambda<1$ 固定，就有 $O(n^2+m)$ 的精确分割。一般输入可改用[指定红间隔使用次数的选择数](notes/577_counting_red_assignments_with_prescribed_multiplicities_by_polynomial_capacity.md#capacity)。[单一叶室](notes/578_localizing_the_prescribed_multiplicity_obstruction_in_one_partition_leaf.md#room)的交换计数可用于研究受限的切口次序。
 
 **任意冲突门槛。** 在每份截线表中，若能分成固定多组，每组内的相交度数相差至多固定倍数，就有[目标阶切割](notes/290_degree_profiles_and_peeling_for_spatial_cuttings.md#one)。[逐层计费](notes/291_weighting_the_layers_of_a_single_face.md#cost)还允许层数无界而规模集中。[加法叠加](notes/348_fractional_face_combination_with_an_additive_cost_per_segment.md#main)将新增费用改按原段数计，[截线判据](notes/352_fractional_slice_bounds_and_recurrent_topological_obstructions.md#main)也允许分数覆盖。[三维例子](notes/292_dense_slice_packets_separating_cutting_certificates.md#result)说明覆盖范围严格超过旧分组判据。一般情形仍开放，这组结果也在两版 PDF 之后。
 
@@ -76,7 +80,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 894 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 904 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
 
