@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [909 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [916 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -38,6 +38,8 @@
 在同一反设下，[重新选公共横窗](571_common_horizontal_windows_with_long_subchains_after_recovery.md#quantile)后可保住[整层互不共点的长链](572_balanced_layers_of_disjoint_chains_with_many_choices_in_every_slot.md#main)。以 $m$ 为原行长，有 $m^{1+o(1)}$ 层，每层 $m^{2+o(1)}$ 行，每行每窗 $m^{1/2+o(1)}$ 项。另有[行密度对极小奇异值重数的限制](573_only_constantly_many_small_singular_directions_under_row_spread.md#main)。若横距比为 $R^{O(1)}$，则超过 $R^{1+a}$ 固定幂次的大弱网要求[同一常数维极小正奇异空间](574_late_errors_are_carried_by_a_bounded_dimensional_space_of_small_positive_singular_values.md#main)同时重现大量晚期误差，$0<a<1/2$。
 
 **共同谱条件已推广到[任意平面实坐标](580_a_common_bounded_dimensional_spectral_obstruction_for_arbitrary_planar_inputs.md#main)。** 同一个[横距分位数](579_spectral_multiplicity_at_a_horizontal_quantile_and_growth_at_the_same_scale.md#quantile)既决定早期小值传播的损失，又迫使后期高度按足够大的倍率增长。即使剪短时删光集中在窄区间的标号，仍可用原行号计费。仍未排除极小正奇异方向，一般上界指数未变。
+
+**同时改变点和直线。** [横距分位数也控制斜率](596_slope_spread_from_a_horizontal_quantile_and_a_growing_component.md#main)。在[双侧密度条件](597_two_sided_density_and_stable_propagation_on_affine_rows_and_pencils.md#main)下，局部固定[常数个点](598_a_constant_number_of_point_pins_for_both_moving_coordinates.md#main)便能稳定两坐标。由此可把大反例送到[选定方程的精确正则解](599_a_well_conditioned_square_system_with_exact_incidences_and_late_triples.md#main)。用[两侧独立抽样](601_two_sided_power_density_survives_independent_vertex_sampling.md#main)，可取[多份互不共用标号和行的方程组](602_many_disjoint_regular_systems_recover_the_same_long_rows.md#main)，都能恢复同一批晚期长行。仅保留正则性和三点匹配会容许[平方级构造](600_a_uniformly_conditioned_incidence_system_with_quadratically_many_matched_triples.md#main)。第 2 问的紧阶仍开放。
 
 一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
 

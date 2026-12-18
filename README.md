@@ -36,6 +36,8 @@
 
 **共同谱条件已推广到[任意平面实坐标](notes/580_a_common_bounded_dimensional_spectral_obstruction_for_arbitrary_planar_inputs.md#main)。** 同一个[横距分位数](notes/579_spectral_multiplicity_at_a_horizontal_quantile_and_growth_at_the_same_scale.md#quantile)既决定早期小值传播的损失，又迫使后期高度按足够大的倍率增长。即使剪短时删光集中在窄区间的标号，仍可用原行号计费。仍未排除极小正奇异方向，一般上界指数未变。
 
+**同时改变点和直线。** [横距分位数也控制斜率](notes/596_slope_spread_from_a_horizontal_quantile_and_a_growing_component.md#main)。在[双侧密度条件](notes/597_two_sided_density_and_stable_propagation_on_affine_rows_and_pencils.md#main)下，局部固定[常数个点](notes/598_a_constant_number_of_point_pins_for_both_moving_coordinates.md#main)便能稳定两坐标。由此可把大反例送到[选定方程的精确正则解](notes/599_a_well_conditioned_square_system_with_exact_incidences_and_late_triples.md#main)。用[两侧独立抽样](notes/601_two_sided_power_density_survives_independent_vertex_sampling.md#main)，可取[多份互不共用标号和行的方程组](notes/602_many_disjoint_regular_systems_recover_the_same_long_rows.md#main)，都能恢复同一批晚期长行。仅保留正则性和三点匹配会容许[平方级构造](notes/600_a_uniformly_conditioned_incidence_system_with_quadratically_many_matched_triples.md#main)。第 2 问的紧阶仍开放。
+
 一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
 
 **手册第 7 问的三维零冲突端。** 对 $n$ 张有标号的闭三角形，$m$ 计有公共点的无序三元组。[笔记 590](notes/590_quadratic_plus_triples_exact_tetrahedral_subdivisions_for_triangles.md#main)给出 $O(n^2+m)$ 只四面体，内部两两不交并避开所有输入。允许增加顶点和公共面的不同剖分。这覆盖 $r=n$ 及 $n/r$ 有界的情形。**任意冲突预算和高维原题仍开放。**
@@ -82,7 +84,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 909 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 916 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
 
