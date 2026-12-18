@@ -1,4 +1,4 @@
-"""用每个交点的完整上下符号重建抛物线内区，复核 517 至 519 与 522。"""
+"""用每个交点的完整上下符号重建抛物线内区，复核 517 至 519、522、530 与 531。"""
 
 from collections import Counter, defaultdict
 from fractions import Fraction as Q
@@ -29,6 +29,51 @@ def repeated(blocks, flank, before=None):
             i = add(-2*Q(2)**(span-8*w), Q(2)**(span-4*w))
             wanted[origin+Q(2)**(span-9*w)] = (k, j, i, r)
     return data, wanted
+
+
+def check_forest(data, rows, stats):
+    # 扫描森林只用共同在场次序，因此可以直接用未删减的全部上链片。
+    last = {}
+    marked = set()
+    released = 0
+
+    def parents():
+        out = {}
+        for j, k in combinations(last, 2):
+            if data[j][0] > data[k][0]:
+                j, k = k, j
+            if data[k][0] < last[j]:
+                assert last[k] <= last[j] and data[j][1] < data[k][1]
+                if k not in out or data[j][0] > data[out[k]][0]:
+                    out[k] = j
+        assert all(out.get(k) == j for j, k in marked)
+        return out
+
+    events = [(t, row, None) for t, row in rows]
+    events.extend((b, None, j) for j, (_, b) in enumerate(data))
+    for t, row, dead in sorted(events):
+        owner = parents()
+        if row is None:
+            if dead in last:
+                assert dead not in owner
+                freed = {(j, k) for j, k in marked if j == dead}
+                marked.difference_update(freed)
+                released += len(freed)
+                del last[dead]
+            continue
+        path = row[::-1]
+        assert all(j not in owner for j in path)
+        last.update({j: t for j in path})
+        edges = set(zip(path, path[1:]))
+        assert not edges & marked
+        marked.update(edges)
+        owner = parents()
+        assert path[0] not in owner
+        assert all(owner[k] == j for j, k in edges)
+        stats["扫描行"] += 1
+    assert not last and not marked
+    assert released == sum(len(row)-1 for _, row in rows)
+    stats["标记释放"] += released
 
 
 def check(data, wanted, stats):
@@ -101,6 +146,9 @@ def check(data, wanted, stats):
 
     # 按接触次序核验同在场时的二字母顺序，补上没有上换线的面。
     seen = set()
+    rows = []
+    positions = {}
+    word = []
     for active, t in sorted(contact.items(), key=lambda pair: pair[1]):
         if not active:
             continue
@@ -109,7 +157,10 @@ def check(data, wanted, stats):
             winners = [row[0][1], *(event[2] for event in row)]
         else:
             winners = [min(active, key=lambda k: (t-data[k][0])*(data[k][1]-t))]
+        rows.append((t, winners))
         for j in winners:
+            positions[t, j] = len(word)
+            word.append(j)
             for k in active:
                 if k == j:
                     continue
@@ -120,6 +171,7 @@ def check(data, wanted, stats):
                     assert (k, j) not in seen
                 stats["同在场比较"] += 1
 
+    check_forest(data, rows, stats)
     groups = defaultdict(list)
     for j, records in by_letter.items():
         for rank, (t, y, x, k, i, A) in enumerate(records):
@@ -129,6 +181,10 @@ def check(data, wanted, stats):
                 assert y < y1 and x < x1 and t < data[k1][0] and data[i][1] < t1
                 assert t < A1
                 stats["中心复用对"] += 1
+                # 同行的末部和首部也在两个见证之间，不只复核严格中间的行。
+                for h in word[positions[t, j]+1:positions[t1, j]]:
+                    assert h == j or not data[j][0]-10*d <= data[h][0] < t
+                    stats["空矩形见证"] += 1
             if rank+2 < len(records):
                 assert records[rank+2][1] > y+128*d
                 key = group(data[j][0], data[k][0]), rank % 2
