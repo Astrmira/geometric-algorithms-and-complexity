@@ -1,5 +1,7 @@
-"""以整数及有理数检查笔记 571 至 574 的有限步骤。"""
+"""以整数及有理数检查笔记 571 至 574、579 至 580 的有限步骤。"""
 
+from bisect import bisect_left
+from random import Random
 from fractions import Fraction as Q
 from itertools import combinations, product
 from math import prod
@@ -112,8 +114,58 @@ def check_propagation():
     return count
 
 
+def check_quantile_widths():
+    """按全表次序取宽度。允许全表有并列值，行内严格递增。"""
+    rng = Random(579)
+    count = narrow = lost = 0
+    for shift in (0, 12, 100, 1000, 4096):
+        for _ in range(80):
+            # 将多数位置挤在极短区间，最后一批位置保持普通横距。
+            x = [Q(i, 512 << shift) for i in range(192)] + [Q(i, 512) for i in range(256, 384)]
+            labels = sorted(x + rng.sample(x, 45))
+            for s in (16, 24, 32):
+                block = s // 8 - 1
+                row = sorted(rng.sample(x[:192], 72) + rng.sample(x[192:], 42))
+                idx = [bisect_left(labels, z) // block for z in row]
+                first = min(range(len(row) - 2 * s + 1), key=lambda i: row[i + 2 * s - 1] - row[i])
+                left = (idx[first] + 1) * block
+                right = idx[first + 2 * s - 1] * block - 1
+                assert left <= right
+                w = labels[right] - labels[left]
+                cluster = [a for a in row if labels[left] <= a <= labels[right]]
+                assert len(cluster) >= s and 0 < w <= row[first + 2 * s - 1] - row[first]
+                # 只在旧行上记窄带。新行可以失去整批用于计费的出现。
+                kept = sorted(set(row) - set(cluster[:s]))
+                assert all(kept[i + 2 * s - 1] - kept[i] >= w for i in range(len(kept) - 2 * s + 1))
+                lost += not set(kept).intersection(cluster[:s])
+                p = max(Q(2), 1 / (160 * w))
+                assert p * min(160 * w, Q(16, 100)) <= 1
+                assert p**12 >= 8 / w
+                narrow += p > 2
+                count += 1
+    return count, narrow, lost
+
+
+def check_selection_loss():
+    """按有理数比较行长、密度选择目标和两次剪短后的参数恒等式。"""
+    count = 0
+    for j, n, m in product(range(1, 9), repeat=3):
+        for x, y, z in product(range(1, j + 1), range(1, n + 1), range(1, m + 1)):
+            # 密度指数从二分之三降到四分之五，行长指数从四升到八。
+            a, b, d = Q(x, j), Q(y, n), Q(z, m)
+            if a**4 * d**16 > b**6:
+                continue
+            value4 = a**4 * d**32 / b**5
+            assert value4 <= b * d**16
+            assert Q(x * z, y) / Q(m, z) == Q(j * m, n) * a / b * d**2
+            count += 1
+    return count
+
+
 if __name__ == "__main__":
     print("三窗和四窗的有理数换算通过，组数", check_windows())
     print("同层互异分配与穷举一致，组数", check_matching())
     print("密度、前缀选择及补集传播通过，子集数", check_prefix())
     print("三点外推界通过，组数", check_propagation())
+    print("横距分位数与高度分档通过，总组数、窄档数、删除全部见证组数", check_quantile_widths())
+    print("密度选择的损失界和参数换算通过，组数", check_selection_loss())

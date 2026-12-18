@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [892 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [894 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -36,6 +36,8 @@
 在第 2 问中，若平面弱网的 $3/2$ 指数无法降低，则对每个 $1/6<\theta<1/2$，近极值的分层匹配可以[只用 $n^\theta$ 个实参数](420_the_sixth_power_matching_reduction_and_log_rank_below_cubic.md#main)生成。借助[中间行穿越计数](417_counting_pencils_by_the_cells_crossed_by_intermediate_rows.md#main)还能在[同一批严格凹链上保留全部三点误差](422_all_chords_on_the_same_long_chains_at_every_rank_exponent.md#main)。[额外的对数加法秩条件](420_the_sixth_power_matching_reduction_and_log_rank_below_cubic.md#rank)可推出幂次改进，一般上界仍待突破。
 
 在同一反设下，[重新选公共横窗](571_common_horizontal_windows_with_long_subchains_after_recovery.md#quantile)后可保住[整层互不共点的长链](572_balanced_layers_of_disjoint_chains_with_many_choices_in_every_slot.md#main)。以 $m$ 为原行长，有 $m^{1+o(1)}$ 层，每层 $m^{2+o(1)}$ 行，每行每窗 $m^{1/2+o(1)}$ 项。另有[行密度对极小奇异值重数的限制](573_only_constantly_many_small_singular_directions_under_row_spread.md#main)。若横距比为 $R^{O(1)}$，则超过 $R^{1+a}$ 固定幂次的大弱网要求[同一常数维极小正奇异空间](574_late_errors_are_carried_by_a_bounded_dimensional_space_of_small_positive_singular_values.md#main)同时重现大量晚期误差，$0<a<1/2$。
+
+**共同谱条件已推广到[任意平面实坐标](580_a_common_bounded_dimensional_spectral_obstruction_for_arbitrary_planar_inputs.md#main)。** 同一个[横距分位数](579_spectral_multiplicity_at_a_horizontal_quantile_and_growth_at_the_same_scale.md#quantile)既决定早期小值传播的损失，又迫使后期高度按足够大的倍率增长。即使剪短时删光集中在窄区间的标号，仍可用原行号计费。仍未排除极小正奇异方向，一般上界指数未变。
 
 一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
 
