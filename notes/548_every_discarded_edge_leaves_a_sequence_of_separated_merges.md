@@ -47,7 +47,7 @@ $$
 
 令 $q=t_e(12i+4)$。若 $q<v$，则 $d_q>129(g-a_j)>a_j-a_h$。因此 $s$ 不可能落在 $(q,v)$，由 531 对 $q,v$ 即知。若 $s=q$，在 $q$ 的上链上先读 $j$ 再读 $h$，仍由 531 定理 1 的同行版本排除。当 $q=v$ 时本来就有 $s<q$。若 $b_h>q$，则在 $s,q$ 共同在场时先读 $h$ 后读 $j$，再次矛盾。这就给出 (3)。
 
-当 $i>1$ 时，刚证出 $s_{i-1}<t_e(12i-8)$。再过四次到 $p_i$，由 544 式 (3) 的四步估计得 $d_{p_i}>129(s_{i-1}-a_j)$。$i=1$ 直接从 $u$ 算。又 $A_{g_i}\ge a_j+127d_{g_i}/128>p_i$。合并必然各不相同，(2) 成立。$\square$
+当 $i>1$ 时，刚证出 $s_{i-1}<t_e(12i-8)$。再过四次到 $p_i$，由 544 式 (3) 及其接触版本得 $\min\{d_{p_i},p_i-a_j\}>129(s_{i-1}-a_j)$。$i=1$ 直接从 $u$ 算。又 $A_{g_i}\ge a_j+127d_{g_i}/128>p_i$。合并必然各不相同，(2) 成立。$\square$
 
 <a id="lock"></a>
 
@@ -101,7 +101,7 @@ $$
 
 At discard time the successive maxima for $u$ have crossed $g_k$ and are still below $v$. Fix one crossing of $g=g_i$, writing $m,s,r,h$ without subscripts. We have $r,u\in W_m$ and $u\le m<g<s<v$. By 544, $r<u$, hence $h\ne j$. The estimates (4) and (5) of 547 only require the component bound on $W_m$, the presence of $j$ at $m$, and the edge estimates of 544. They give $a_h>a_j-(m-a_j)/20$. By 531 at $g,v$, the witness at $s$ requires $a_h<a_j-10d_g$. Thus $m-a_j>200d_g$ and $A_g<m$. If $r>a_j$, both chords are active at $r,u$ with the earlier start $h$ witnessed first, contradicting 522. Equality with a contact is excluded, so $r<a_j$.
 
-Set $q=t_e(12i+4)$. If $q<v$, then $d_q>129(g-a_j)>a_j-a_h$. Theorem 1 of 531 at $q,v$ excludes $q<s<v$. It also excludes $s=q$ since in that row $j$ would precede $h$. For $q=v$ we already have $s<q$. If $b_h>q$, the order of witnesses at $s,q$ contradicts 522 once more. This proves (3). For $i>1$ we now have $s_{i-1}<t_e(12i-8)$. The next four steps give the entry estimate at $p_i$ by 544, and for $i=1$ the estimate follows from $u$. Another four steps give $A_{g_i}\ge a_j+127d_{g_i}/128>p_i$. In particular the merges are distinct. This proves (2).
+Set $q=t_e(12i+4)$. If $q<v$, then $d_q>129(g-a_j)>a_j-a_h$. Theorem 1 of 531 at $q,v$ excludes $q<s<v$. It also excludes $s=q$ since in that row $j$ would precede $h$. For $q=v$ we already have $s<q$. If $b_h>q$, the order of witnesses at $s,q$ contradicts 522 once more. This proves (3). For $i>1$ we now have $s_{i-1}<t_e(12i-8)$. The next four steps give the estimate at $p_i$ for both $d_{p_i}$ and $p_i-a_j$ by 544, and for $i=1$ the estimate follows from $u$. Another four steps give $A_{g_i}\ge a_j+127d_{g_i}/128>p_i$. In particular the merges are distinct. This proves (2).
 
 **Theorem 2.** Subdivide every merge edge once and mark the subdivision vertex $X_i(e)$ on $m_i\to s_i$. For another discarded edge $f$ with source in $W_{s_{i-1}(e)}$, no mark of $f$ lies on the closed tree path from $X_i(e)$ to $X_k(e)$. Thus at a common mark the subtrees rooted at the respective preceding $s$'s are pairwise disjoint, using $s_0$ at a first mark.
 

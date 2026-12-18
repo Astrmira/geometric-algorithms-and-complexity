@@ -41,11 +41,11 @@ $h$ 的进入不早于 $x$，故其进入距离大于 $128d$。这里不要求�
 $$
          d_{\rm new}>129(b_i-a_j).                                \tag{3}
 $$
-确实第二个后继的进入位置已大于 $b_i$，第四个的进入距离超过第二个的 $129$ 倍，后面只会继续增加。
+这里还可把 $d_{\rm new}$ 换成新接触减去 $a_j$。记第 $h$ 个原始后继的接触和进入距离为 $t_h,d_h$。由 518，$a_j+d_2>b_i$，而 $t_3$ 已过第二条后继的退出弦右端，故 $t_3>a_j+129d_2$。第四个进入在 $t_3$ 右侧且 $t_4>t_3$，再往后两种量各自递增。这个推导也适用于未通过 525 删减的原始后继，那里不要求进入点在本次接触左侧。
 
 对 $u\to v$，取 $u$ 的第四个原始后继 $g$，还有至少四次才到 $v$。由 (2)、(3)，
 $$
-  129 l_u\le129(u-a_j)<d_g<g-a_j<d_v/129,\qquad
+  129 l_u\le129(u-a_j)<g-a_j<d_v/129,\qquad
                0.98d_v<\delta\le d_v,\qquad l_v>99d_v.
 $$
 这给出 (1)，并说明 $g$ 的确位于 $(u,A_v)$。特别地所有入边按 $u$ 递增排时，$\delta$ 逐次缩小超过百倍。任意两条同源出边，在源点处起点较小的中心，其目标时刻小于另一条的 $g$。因为较小中心的右端不超过较大中心的退出弦右端，而 $g$ 已过这个右端。故同一行的出边按中心起点递增排列时，其终点也严格递增。图简单。
@@ -96,9 +96,9 @@ $$
 $$
 The entry of $h$ occurs at or after $x$, giving entry distance greater than $128d$. This works across different runs of a row.
 
-At least four original records later in the same column, the new entry distance exceeds $129(b_i-a_j)$ and hence $129(t-a_j)$. Indeed by 518 the second subsequent entry is past $b_i$, the fourth distance exceeds $129$ times the second and later entries move right. For each edge take the fourth contact after $u$ in the original column as $g$. At least four more steps remain before $v$. Thus
+At least four original records later in the same column, the new entry distance exceeds $129(b_i-a_j)$ and hence $129(t-a_j)$. The same lower bound holds for the new contact minus $a_j$. Indeed by 518 the second subsequent entry is past $b_i$. The third subsequent contact is past the second subsequent exit chord's right endpoint, hence exceeds $a_j+129d_2$ where $d_2$ is the second subsequent entry distance. Both the fourth entry and the fourth contact are farther right, and each sequence increases thereafter. No comparison between entry and contact at an untrimmed intermediate record is needed. For each edge take the fourth contact after $u$ in the original column as $g$. At least four more steps remain before $v$. Thus
 $$
-        129l_u\le129(u-a_j)<d_g<g-a_j<d_v/129,\qquad
+        129l_u\le129(u-a_j)<g-a_j<d_v/129,\qquad
                  0.98d_v<\delta\le d_v,\qquad l_v>99d_v .
 $$
 These imply the asserted bounds. For incoming edges in increasing source order, $\delta$ decreases by a factor exceeding $100$ each time. At a common source the target for the earlier start is before $g$ for the later start, since the former center ends by the right endpoint of the latter's exit neighbor. In particular the outgoing targets are strictly increasing with start and the graph is simple.

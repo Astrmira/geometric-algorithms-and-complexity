@@ -24,7 +24,7 @@ $$
 
 在每条边 $u\to v$ 的原始列 $j$ 上，标出 $u$ 之后第 $4,8,\ldots,8b$ 次原始接触。最后一次离 $v$ 至少还差四步。给各接触独立着黑白两色，保留两端黑、且 $2b$ 个标出时刻中至少 $b$ 个白的边。两端和这批时刻互异，每条边保留概率至少为 $1/8$，取达到期望的着色。这就给出 (1)。对保留边取其任意 $b$ 个白时刻 $g_1<\cdots<g_b$。置 $g_0=u,\ D_i=g_i-a_j$，则
 $$
-   d_{g_i}>129D_{i-1},\qquad D_i>d_{g_i},\qquad
+   \min\{d_{g_i},D_i\}>129D_{i-1},\qquad
                       d_v>129D_b .                                \tag{2}
 $$
 由 544，这些白时刻逐个满足私有时刻性质。全图仍满足 545 式 (4) 的有向路长度估计。颜色可在全图统一选择。没有按 $b$ 次独立筛选边而付指数损失。
@@ -72,7 +72,7 @@ edges. In the graph strictly before any vertex $v$, one cannot go from an immedi
 
 **Extraction.** Use the largest color class after refinement modulo $4(2b+1)$ in each original column of internal records. Only connect consecutive records in this class in each column. This loses at most $n$ edges from its size. For each edge $u\to v$ on center $j$ mark the original contacts at offsets $4,8,\ldots,8b$ after $u$. Independently color all contact times black or white with equal probability. Keep an edge if both endpoints are black and at least $b$ marked times are white. The probability is at least $1/8$ and we take a coloring attaining at least the expectation. Choose $b$ such white times $g_1<\cdots<g_b$. Put $g_0=u$, $D_i=g_i-a_j$. As in 544,
 $$
-           d_{g_i}>129D_{i-1},\qquad D_i>d_{g_i},\qquad d_v>129D_b .
+           \min\{d_{g_i},D_i\}>129D_{i-1},\qquad d_v>129D_b .
 $$
 Each white time has the private-point property. The directed path estimate (4) of 545 holds.
 
