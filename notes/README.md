@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [823 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [824 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -41,7 +41,7 @@
 
 在任意冲突门槛下，若[开缝切片的相交团](408_sampled_clique_profiles_for_three_dimensional_cuttings.md#criteria)大小一致有界，则三维切割有 $O(r^2+m(r/n)^3)$ 块。允许大团时还可[筛选原面上的换线](412_support_of_actual_switches_after_degree_and_clique_pruning.md#main)。一般问题仍开放。
 
-第 7 问的竖墙代价取决于要保留的区段。若从原边[拐一次就能到达的每个间隙](445_quadratic_barrier_for_fractional_walls_in_bent_accessible_gaps.md#main)都要封住任意指定的固定正比例，某些无三重交输入仍需 $\Omega(n^2\alpha(n))$ 个四面体。只看原边实际穿过的凸通道，侧向延长可用[线性总片数同时近似两侧](448_linear_relative_clearance_until_the_last_widest_section.md#main)，保留到最后一根最宽竖截线。[收窄尾部的平面紧界](450_sharp_relative_clearance_cost_in_crossed_convex_channels.md#main)是 $\Theta(n\alpha(n))$。即使允许[任意排序、固定种方向和遇别边直达即停](453_sharp_cost_of_ordered_crossed_channel_walls_in_any_fixed_number_of_directions.md#main)，在尾部逐列保留正比例仍可迫使 $\Omega(n^2\alpha(n))$ 个四面体。同一输入另有二次自由分割。现在可用[两条出口线](461_two_exit_lines_localize_a_single_arrangement_face.md#main)同时处理直接与侧向换面。[凸窗口](464_opening_slits_by_different_convex_windows_on_each_triangle.md#main)现可处理[任意三重交](467_roof_windows_with_arbitrary_triple_points.md#main)。按室计数时，只需留意[隔开入选横穿的三重交](468_edge_rooms_and_the_triples_that_split_used_folds.md#main)。[同步换扇心](472_a_synchronized_run_bound_for_actual_surface_fillings.md#main)给出省去边界迭代对数的充分条件。[分块填充](507_replacing_blocks_of_changing_base_chains_in_a_surface_filling.md#main)还可容许中间底点分批退出。[位反转例](508_a_long_descending_fan_with_asynchronous_exit_times.md#reverse)区分两种分组费用。一般输入还缺选窗和总费用估计。
+第 7 问的竖墙代价取决于要保留的区段。若从原边[拐一次就能到达的每个间隙](445_quadratic_barrier_for_fractional_walls_in_bent_accessible_gaps.md#main)都要封住任意指定的固定正比例，某些无三重交输入仍需 $\Omega(n^2\alpha(n))$ 个四面体。只看原边实际穿过的凸通道，侧向延长可用[线性总片数同时近似两侧](448_linear_relative_clearance_until_the_last_widest_section.md#main)，保留到最后一根最宽竖截线。[收窄尾部的平面紧界](450_sharp_relative_clearance_cost_in_crossed_convex_channels.md#main)是 $\Theta(n\alpha(n))$。即使允许[任意排序、固定种方向和遇别边直达即停](453_sharp_cost_of_ordered_crossed_channel_walls_in_any_fixed_number_of_directions.md#main)，在尾部逐列保留正比例仍可迫使 $\Omega(n^2\alpha(n))$ 个四面体。同一输入另有二次自由分割。现在可用[两条出口线](461_two_exit_lines_localize_a_single_arrangement_face.md#main)同时处理直接与侧向换面。[凸窗口](464_opening_slits_by_different_convex_windows_on_each_triangle.md#main)现可处理[任意三重交](467_roof_windows_with_arbitrary_triple_points.md#main)。按室计数时，只需留意[隔开入选横穿的三重交](468_edge_rooms_and_the_triples_that_split_used_folds.md#main)。[同步换扇心](472_a_synchronized_run_bound_for_actual_surface_fillings.md#main)给出省去边界迭代对数的充分条件。[分块填充](507_replacing_blocks_of_changing_base_chains_in_a_surface_filling.md#main)还可容许中间底点分批退出。[位反转例](508_a_long_descending_fan_with_asynchronous_exit_times.md#reverse)区分两种分组费用。一般输入还缺选窗和总费用估计。切片方向另得[抛物线弦下包络的线性界](510_linear_lower_envelopes_of_parabola_chords.md#main)，只数按同一方向看见的包络。
 
 **任意冲突门槛。** 在每份截线表中，若能分成固定多组，每组内的相交度数相差至多固定倍数，就有[目标阶切割](290_degree_profiles_and_peeling_for_spatial_cuttings.md#one)。[逐层计费](291_weighting_the_layers_of_a_single_face.md#cost)还允许层数无界而规模集中。[三维例子](292_dense_slice_packets_separating_cutting_certificates.md#result)说明覆盖范围严格超过旧分组判据。一般情形仍开放，这组结果也在两版 PDF 之后。
 
