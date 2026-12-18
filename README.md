@@ -54,6 +54,8 @@
 
 **上、下余部只剩四边形排。** 把[三面点切到边界](notes/620_slicing_all_interior_roof_vertices_without_a_moment_loss.md#main)，按[仿射片的邻接树](notes/621_extreme_fold_chords_survive_parallel_subdivision.md#main)分排。减半时[读回一条完整子弦](notes/622_reading_one_subchord_on_the_smaller_real_sample.md#main)，即可在原预算内[将各排两端抬到真实高度](notes/623_exponential_cost_for_the_hull_of_all_outer_chords.md#main)。每格其余的截面只入一排。若没有[真实三重交](notes/624_transverse_sections_left_after_raising_the_outer_chords.md#main)，单张截面和相交对的公共段都横贯该排。
 
+**相邻排已经接成四边形曲面。** 预先指定的第 $k$ 次换面处，[整列深度可随 $k$ 线性增长](notes/625_linear_depth_even_at_a_prescribed_rank_on_a_sampled_roof.md#main)。改用[只从一端付费](notes/626_cost_of_any_number_of_additional_crossbars_with_one_priced_end.md#main)的横线，[从边界事件读回附近的换面](notes/627_recovering_the_first_roof_changes_from_boundary_points.md#main)，再为[未配对的红边](notes/628_pricing_unmatched_sides_across_two_different_vertical_intervals.md#main)补齐真高度。中部凸包的切割期望总数仍为 $O(r^2+mp^3)$。在余下的长列里，[闭层不遇任何标记原边](notes/629_closed_layers_without_marked_edges_and_the_four_old_sides.md#main)，相应三角形每次进入取出层都能在旧矩形的四条直边上找到交点。
+
 **早期的相交对估计。** 设 $I,m$ 分别为实际相交对数和三重交数，$L=\log_2(2+\alpha(n+2))$，$\alpha$ 为反 Ackermann 函数。[双向删点](notes/382_two_sided_coarsening_with_a_bound_on_the_remaining_overlay.md#main)和[逐格分隔](notes/383_controlling_both_interpolation_meshes_before_coarsening.md#main)给出[零冲突精确分割](notes/384_exact_spatial_cuttings_with_a_logarithm_only_on_true_pairs.md#main) $O(n^2+m+I L)$。当 $I=O((n^2+m)/L)$ 时达到目标阶。另有[迭代对数边界项](notes/387_iterated_logarithm_cost_for_boundary_vertices_on_a_surface.md#main)。无三重交时可把[裂缝与拼接图回路](notes/390_slits_and_the_graph_of_true_folds_without_triple_points.md#main)分开，按[各分支的换面密度](notes/391_cutting_selected_folds_and_charging_each_component_separately.md#main)计费。
 
 在任意冲突门槛下，若[开缝切片的相交团](notes/408_sampled_clique_profiles_for_three_dimensional_cuttings.md#criteria)大小一致有界，则三维切割有 $O(r^2+m(r/n)^3)$ 块。允许大团时还可[筛选原面上的换线](notes/412_support_of_actual_switches_after_degree_and_clique_pruning.md#main)。一般问题仍开放。
@@ -92,7 +94,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 938 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 943 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
 

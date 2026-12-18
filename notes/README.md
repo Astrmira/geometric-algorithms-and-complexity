@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [938 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [943 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -56,6 +56,8 @@
 **任意投影边数的中间层。** 补回直接墙后，[合并两条零厚边之间的成串四边形](616_compressing_parallel_chords_between_zero_thickness_sides.md#bands)，其余格切成梯形。用[两类保留见证](617_local_retention_of_trapezoids_bands_and_exposed_tips.md#main)，先对[新切口的纯标记](618_charging_new_projection_cuts_by_thinning_the_real_faces.md#lists)计费，再传回[全部原输入](619_unscaled_exponential_moments_for_all_spatial_column_cores.md#result)。各子格的角列凸包都能在第七问的三维目标总预算内切完，原边进入整只子格的次数也有指数矩。
 
 **上、下余部只剩四边形排。** 把[三面点切到边界](620_slicing_all_interior_roof_vertices_without_a_moment_loss.md#main)，按[仿射片的邻接树](621_extreme_fold_chords_survive_parallel_subdivision.md#main)分排。减半时[读回一条完整子弦](622_reading_one_subchord_on_the_smaller_real_sample.md#main)，即可在原预算内[将各排两端抬到真实高度](623_exponential_cost_for_the_hull_of_all_outer_chords.md#main)。每格其余的截面只入一排。若没有[真实三重交](624_transverse_sections_left_after_raising_the_outer_chords.md#main)，单张截面和相交对的公共段都横贯该排。
+
+**相邻排已经接成四边形曲面。** 预先指定的第 $k$ 次换面处，[整列深度可随 $k$ 线性增长](625_linear_depth_even_at_a_prescribed_rank_on_a_sampled_roof.md#main)。改用[只从一端付费](626_cost_of_any_number_of_additional_crossbars_with_one_priced_end.md#main)的横线，[从边界事件读回附近的换面](627_recovering_the_first_roof_changes_from_boundary_points.md#main)，再为[未配对的红边](628_pricing_unmatched_sides_across_two_different_vertical_intervals.md#main)补齐真高度。中部凸包的切割期望总数仍为 $O(r^2+mp^3)$。在余下的长列里，[闭层不遇任何标记原边](629_closed_layers_without_marked_edges_and_the_four_old_sides.md#main)，相应三角形每次进入取出层都能在旧矩形的四条直边上找到交点。
 
 **早期的相交对估计。** 设 $I,m$ 分别为实际相交对数和三重交数，$L=\log_2(2+\alpha(n+2))$，$\alpha$ 为反 Ackermann 函数。[双向删点](382_two_sided_coarsening_with_a_bound_on_the_remaining_overlay.md#main)和[逐格分隔](383_controlling_both_interpolation_meshes_before_coarsening.md#main)给出[零冲突精确分割](384_exact_spatial_cuttings_with_a_logarithm_only_on_true_pairs.md#main) $O(n^2+m+I L)$。当 $I=O((n^2+m)/L)$ 时达到目标阶。另有[迭代对数边界项](387_iterated_logarithm_cost_for_boundary_vertices_on_a_surface.md#main)。无三重交时可把[裂缝与拼接图回路](390_slits_and_the_graph_of_true_folds_without_triple_points.md#main)分开，按[各分支的换面密度](391_cutting_selected_folds_and_charging_each_component_separately.md#main)计费。
 
