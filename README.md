@@ -50,7 +50,9 @@
 
 **从墙面到三维中间凸包。** 沿[预定路线](notes/610_first_failure_decodes_a_gap_after_any_fixed_sequence_of_turns.md#decode)仅凭第一处失效就能恢复一个新增标签。[平行辅助墙](notes/611_parallel_transverse_walls_with_one_turn_on_direct_edge_walls.md#main)只转一次，[相邻列凸包](notes/612_exponential_wall_costs_for_the_entire_unsampled_population.md#main)和[整张侧面的两端列凸包](notes/614_exponential_prices_across_an_entire_vertical_facet.md#main)对全部未选输入都有指数矩。每个竖直侧面[保留至多两个纯边标记](notes/613_preserving_a_cell_under_deletion_of_edge_only_marks.md#main)就能保住原格。用各投影角点上的竖列生成[三维中间凸包](notes/615_exponential_conflicts_per_projected_side_in_the_spatial_core.md#main)，冲突按投影边分摊后有指数矩。对投影边数有固定上界的格，这些凸包可按第七问的目标总预算切完。
 
-**任意投影边数的中间层。** 补回直接墙后，[合并两条零厚边之间的成串四边形](notes/616_compressing_parallel_chords_between_zero_thickness_sides.md#bands)，其余格切成梯形。用[两类保留见证](notes/617_local_retention_of_trapezoids_bands_and_exposed_tips.md#main)，先对[新切口的纯标记](notes/618_charging_new_projection_cuts_by_thinning_the_real_faces.md#lists)计费，再传回[全部原输入](notes/619_unscaled_exponential_moments_for_all_spatial_column_cores.md#result)。各子格的角列凸包都能在第七问的三维目标总预算内切完，原边进入整只子格的次数也有指数矩。尚未覆盖各凸包上、下的正体积余部。
+**任意投影边数的中间层。** 补回直接墙后，[合并两条零厚边之间的成串四边形](notes/616_compressing_parallel_chords_between_zero_thickness_sides.md#bands)，其余格切成梯形。用[两类保留见证](notes/617_local_retention_of_trapezoids_bands_and_exposed_tips.md#main)，先对[新切口的纯标记](notes/618_charging_new_projection_cuts_by_thinning_the_real_faces.md#lists)计费，再传回[全部原输入](notes/619_unscaled_exponential_moments_for_all_spatial_column_cores.md#result)。各子格的角列凸包都能在第七问的三维目标总预算内切完，原边进入整只子格的次数也有指数矩。
+
+**上、下余部只剩四边形排。** 把[三面点切到边界](notes/620_slicing_all_interior_roof_vertices_without_a_moment_loss.md#main)，按[仿射片的邻接树](notes/621_extreme_fold_chords_survive_parallel_subdivision.md#main)分排。减半时[读回一条完整子弦](notes/622_reading_one_subchord_on_the_smaller_real_sample.md#main)，即可在原预算内[将各排两端抬到真实高度](notes/623_exponential_cost_for_the_hull_of_all_outer_chords.md#main)。每格其余的截面只入一排。若没有[真实三重交](notes/624_transverse_sections_left_after_raising_the_outer_chords.md#main)，单张截面和相交对的公共段都横贯该排。
 
 **早期的相交对估计。** 设 $I,m$ 分别为实际相交对数和三重交数，$L=\log_2(2+\alpha(n+2))$，$\alpha$ 为反 Ackermann 函数。[双向删点](notes/382_two_sided_coarsening_with_a_bound_on_the_remaining_overlay.md#main)和[逐格分隔](notes/383_controlling_both_interpolation_meshes_before_coarsening.md#main)给出[零冲突精确分割](notes/384_exact_spatial_cuttings_with_a_logarithm_only_on_true_pairs.md#main) $O(n^2+m+I L)$。当 $I=O((n^2+m)/L)$ 时达到目标阶。另有[迭代对数边界项](notes/387_iterated_logarithm_cost_for_boundary_vertices_on_a_surface.md#main)。无三重交时可把[裂缝与拼接图回路](notes/390_slits_and_the_graph_of_true_folds_without_triple_points.md#main)分开，按[各分支的换面密度](notes/391_cutting_selected_folds_and_charging_each_component_separately.md#main)计费。
 
@@ -90,7 +92,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 933 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 938 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
 
