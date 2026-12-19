@@ -64,6 +64,8 @@
 
 **两向截短。** [折线的保留](notes/651_recovering_a_fold_a_fixed_number_of_steps_inside_a_regular_chain.md#main)使[纵向截短](notes/652_trimming_both_ends_of_every_column_preserves_the_cutting_estimates.md#main)可以[打断短接触上的圈](notes/653_weak_contacts_can_break_cycles_and_narrow_dominoes_can_be_removed.md#main)。[沿真交段传送](notes/654_transporting_a_negative_chord_end_along_a_true_fold.md#main)允许[临时分列后还原](notes/655_temporary_blue_cuts_with_nearby_witnesses_and_a_return_to_the_original_columns.md#main)，故还能[截短行和蓝接触](notes/656_shortening_horizontal_contacts_even_when_both_rows_continue.md#main)。若纵向截短后已是森林，横向截短后仍有诱导多米诺的[充要条件](notes/657_the_exact_obstruction_to_two_directional_trimming_is_a_rectangular_domino.md#main)是原格中同一块只缺两个对角的连续阵同时满足高度、宽度下限。没有这种阵时达到三维目标阶。
 
+**相邻两行的公共边。** 把两端对齐且整侧相配的相邻长列合成块。用[唯一延续](notes/658_a_triangle_has_at_most_one_regular_continuation_across_each_side.md#unique)从[实际交线的两端分别计费](notes/659_an_intersection_segment_cannot_change_all_rows_without_paying_at_both_ends.md#two)，再用[粗屋面](notes/660_transferring_chords_across_whole_blocks_and_reading_one_coarse_roof.md#coarse)和[稀疏插值](notes/661_sparse_interpolation_removes_the_product_of_edge_load_and_roof_size.md#two)消去原边数与行数的乘积。先得[每行只经有界多块](notes/662_sharp_cuttings_with_bounded_blocks_per_row_even_with_holes_and_large_crossings.md#main)的三维目标阶。再证[常规相交通路至少有两条相邻公共行](notes/663_regular_crossings_require_two_consecutive_common_rows.md#main)，结合[逐段行权](notes/664_local_row_weights_and_sharp_cuttings_for_bounded_blue_contacts.md#main)，只须同一段未断开的蓝接触经过的块数有界。单行可以任意长，允许大交错和任意多的孔。
+
 **早期的相交对估计。** 设 $I,m$ 分别为实际相交对数和三重交数，$L=\log_2(2+\alpha(n+2))$，$\alpha$ 为反 Ackermann 函数。[双向删点](notes/382_two_sided_coarsening_with_a_bound_on_the_remaining_overlay.md#main)和[逐格分隔](notes/383_controlling_both_interpolation_meshes_before_coarsening.md#main)给出[零冲突精确分割](notes/384_exact_spatial_cuttings_with_a_logarithm_only_on_true_pairs.md#main) $O(n^2+m+I L)$。当 $I=O((n^2+m)/L)$ 时达到目标阶。另有[迭代对数边界项](notes/387_iterated_logarithm_cost_for_boundary_vertices_on_a_surface.md#main)。无三重交时可把[裂缝与拼接图回路](notes/390_slits_and_the_graph_of_true_folds_without_triple_points.md#main)分开，按[各分支的换面密度](notes/391_cutting_selected_folds_and_charging_each_component_separately.md#main)计费。
 
 在任意冲突门槛下，若[开缝切片的相交团](notes/408_sampled_clique_profiles_for_three_dimensional_cuttings.md#criteria)大小一致有界，则三维切割有 $O(r^2+m(r/n)^3)$ 块。允许大团时还可[筛选原面上的换线](notes/412_support_of_actual_switches_after_degree_and_clique_pruning.md#main)。一般问题仍开放。
@@ -102,7 +104,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 971 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 978 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
 
