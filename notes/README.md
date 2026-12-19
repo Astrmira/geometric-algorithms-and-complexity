@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [964 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [971 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -64,6 +64,8 @@
 **列树允许分叉和两端缩进。** 在另一个方向上，[换轴查表](639_exponential_transfer_by_short_paths_in_several_ordered_tables.md#main)与[对岸的一条弦](640_any_coarsening_of_the_selected_endpoints_on_one_red_side.md#one)足以处理[每个孩子整侧贴在父列一段上的树](641_sharp_cuttings_for_rooted_trees_of_nested_columns.md#main)。[移动切口的检验](642_a_moving_red_side_can_be_tested_without_nested_conflict_lists.md#test)还允许从[没有逐行标记的内部红侧起步](643_column_trees_can_start_at_an_unregistered_interior_red_wall.md#main)。若起始侧在直接墙上，内部可混用不同方向，合计期望仍为 $O(r^2+mp^3)$。
 
 **不要求全局层流。** [原边在移动侧的交点](644_only_edges_meeting_the_moving_side_can_invalidate_a_shorter_test.md#main)和[一组共用名单的二次费用](645_a_quadratic_local_cost_for_repeated_labels_from_one_list.md#main)给出[混合方向列树的路径界](646_mixed_column_trees_with_an_explicit_charge_for_the_longest_path.md#main)。对整个列接触树，[全局层流](647_the_laminar_sets_of_maximal_rows_determine_both_ends_of_every_merger.md#main)还能放宽。由[两岸分别给端点](648_the_two_blue_ends_of_a_graph_can_be_paid_on_different_red_sides.md#main)和[交集树的两次选边](649_a_tree_of_intersections_from_laminarity_inside_each_column.md#ends)，只要每列内部的交集成层流族，亦即行列关联无诱导多米诺，就有[三维目标阶](650_sharp_cuttings_for_components_without_an_induced_domino.md#main)，不再限制深度或墙方向。
+
+**两向截短。** [折线的保留](651_recovering_a_fold_a_fixed_number_of_steps_inside_a_regular_chain.md#main)使[纵向截短](652_trimming_both_ends_of_every_column_preserves_the_cutting_estimates.md#main)可以[打断短接触上的圈](653_weak_contacts_can_break_cycles_and_narrow_dominoes_can_be_removed.md#main)。[沿真交段传送](654_transporting_a_negative_chord_end_along_a_true_fold.md#main)允许[临时分列后还原](655_temporary_blue_cuts_with_nearby_witnesses_and_a_return_to_the_original_columns.md#main)，故还能[截短行和蓝接触](656_shortening_horizontal_contacts_even_when_both_rows_continue.md#main)。若纵向截短后已是森林，横向截短后仍有诱导多米诺的[充要条件](657_the_exact_obstruction_to_two_directional_trimming_is_a_rectangular_domino.md#main)是原格中同一块只缺两个对角的连续阵同时满足高度、宽度下限。没有这种阵时达到三维目标阶。
 
 **早期的相交对估计。** 设 $I,m$ 分别为实际相交对数和三重交数，$L=\log_2(2+\alpha(n+2))$，$\alpha$ 为反 Ackermann 函数。[双向删点](382_two_sided_coarsening_with_a_bound_on_the_remaining_overlay.md#main)和[逐格分隔](383_controlling_both_interpolation_meshes_before_coarsening.md#main)给出[零冲突精确分割](384_exact_spatial_cuttings_with_a_logarithm_only_on_true_pairs.md#main) $O(n^2+m+I L)$。当 $I=O((n^2+m)/L)$ 时达到目标阶。另有[迭代对数边界项](387_iterated_logarithm_cost_for_boundary_vertices_on_a_surface.md#main)。无三重交时可把[裂缝与拼接图回路](390_slits_and_the_graph_of_true_folds_without_triple_points.md#main)分开，按[各分支的换面密度](391_cutting_selected_folds_and_charging_each_component_separately.md#main)计费。
 
