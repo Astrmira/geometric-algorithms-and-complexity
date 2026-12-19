@@ -149,7 +149,10 @@ def 二分(块, l, r):
     raise AssertionError("缺少中位块")
 
 
-def 核验行片(表, 邻, 前列, 首, 朝, 已取, 分类, 序):
+def 核验行片(表, 邻, 前列, 首, 朝, 已取, 分类, 序, 切口=None, 终止表=None):
+    # 切口按每个行单位记录原来对岸的列，保留的接触仍在邻表中。
+    if 切口 is None:
+        切口 = {}
     基 = 公共(表, (前列, 首))
     assert 基[0] < 基[1]
     列块, 区, 项, 方向, 带 = [], [], [], [], {}
@@ -202,10 +205,22 @@ def 核验行片(表, 邻, 前列, 首, 朝, 已取, 分类, 序):
                 assert (y, z) == (max(a, 表[e][0]), min(b, 表[e][1]))
                 子 = 建(e, y, z, 列, 1 if y == a else (-1 if z == b else 0))
             else:
+                对岸 = 切口.get((d, 朝, y))
+                if 对岸 is not None:
+                    while z < b and 切口.get((d, 朝, z)) == 对岸:
+                        z += 1
+                    assert (y, z) == (max(a, 表[对岸][0]), min(b, 表[对岸][1]))
+                    for 端点 in (y, z):
+                        assert any(端点 in 表[u] for u in 列+(前列, 对岸))
+                    if 终止表 is not None:
+                        终止表.append((列, y, z, 朝, 对岸))
+                    计["终止带"] += 1
+                    if z-y > 1:
+                        计["多行终止带"] += 1
                 加入(列, y, z)
             项[编].append((子, y, z))
             y = z
-        assert len(项[编]) >= 2 or (b-a == 1 and 项[编][0][0] is None)
+        assert len(项[编]) >= 2 or 项[编][0][0] is None
         return 编
 
     建(首, *基, (), 0)
@@ -216,6 +231,10 @@ def 核验行片(表, 邻, 前列, 首, 朝, 已取, 分类, 序):
             f = a if y < a else b
             分类[d, y] = (序, "列", f)
             内, 外 = (a, a-1) if y < a else (b-1, b)
+            向内 = 邻[d, -朝].get(内)
+            assert 向内 is not None
+            if 向内 != 邻[d, -朝].get(外):
+                assert f in 表[向内]
             for 侧 in (-1, 1):
                 e = 邻[d, 侧].get(内)
                 if e is not None and e == 邻[d, 侧].get(外):
@@ -282,7 +301,10 @@ def 核验行片(表, 邻, 前列, 首, 朝, 已取, 分类, 序):
             加入(列, *端(a, b))
 
         s = 端(*区[链[0]])[0]
-        t = [s+1]+[端(*区[i])[1] for i in 链]
+        d0 = 端(*先[1:])[1]
+        t = [d0]+[端(*区[i])[1] for i in 链]
+        if d0 > s+1:
+            计["占满首项" if d0 == t[1] else "部分首项"] += 1
         assert t[0] <= t[1] and all(t[j] < t[j+1] for j in range(1, n))
         for j, p in enumerate(块):
             assert 端(*表[p[-1]])[1] == t[j+1]
