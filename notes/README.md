@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [998 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [1005 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -15,7 +15,9 @@
 
 ## 本地研究进展
 
-**手册第 2 问的研究进展。** 取 $R=1/\varepsilon$。平面一般凸集的[下界](684_planar_weak_nets_beyond_the_arithmetic_progression_bound.md)为 $\Omega\!\left(\frac{R(\log R)^4}{(\log\log R)^{9/4}\log\log\log R}\right)$，[上界](276_a_polylogarithmic_loss_for_general_planar_weak_nets.md)为 $O(R^{3/2}\log^2(2R))$。三维有[截平面传递](277_slicing_spatial_weak_nets_by_a_plane.md)给出的 $O(R^{5/2}\log^3(2R))$ 上界。在任意固定维数 $d\ge3$ 有[到平面的一步传递](279_planar_transfer_for_weak_nets_in_every_dimension.md) $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_dR)$。高维有[五维的对数加强](274_an_encoded_mean_in_quadratic_moment_lifts.md)和[六维的二次下界](265_projecting_flat_queries_and_quadratic_moments.md)。
+**手册第 2 问的研究进展。** 取 $R=1/\varepsilon$。平面一般凸集的[下界](688_recursive_improvement_for_planar_weak_nets_and_piercing.md)为 $\Omega_\eta\!\left(\frac{R(\log R)^4}{(\log\log R)^{9/4}(\log\log\log R)^{9/16+\eta}}\right)$（任意固定 $\eta>0$），[上界](276_a_polylogarithmic_loss_for_general_planar_weak_nets.md)为 $O(R^{3/2}\log^2(2R))$。三维有[截平面传递](277_slicing_spatial_weak_nets_by_a_plane.md)给出的 $O(R^{5/2}\log^3(2R))$ 上界。在任意固定维数 $d\ge3$ 有[到平面的一步传递](279_planar_transfer_for_weak_nets_in_every_dimension.md) $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_dR)$。高维有[五维的对数加强](274_an_encoded_mean_in_quadratic_moment_lifts.md)和[六维的二次下界](265_projecting_flat_queries_and_quadratic_moments.md)。
+
+[递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
 两种共同步幅的[等差列模型](294_optimal_grid_growth_and_bits_for_four_indices.md#models)在横向速度不受限时也已得到紧阶。若每个步向量都有固定比例的不交列覆盖，且步向量数至多是列长的固定次幂，[去掉共同步幅](297_modular_anchors_for_polynomially_many_steps.md#main)仍有紧阶。
 
