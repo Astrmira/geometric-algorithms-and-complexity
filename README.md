@@ -60,6 +60,8 @@
 
 **列树允许分叉和两端缩进。** 在另一个方向上，[换轴查表](notes/639_exponential_transfer_by_short_paths_in_several_ordered_tables.md#main)与[对岸的一条弦](notes/640_any_coarsening_of_the_selected_endpoints_on_one_red_side.md#one)足以处理[每个孩子整侧贴在父列一段上的树](notes/641_sharp_cuttings_for_rooted_trees_of_nested_columns.md#main)。[移动切口的检验](notes/642_a_moving_red_side_can_be_tested_without_nested_conflict_lists.md#test)还允许从[没有逐行标记的内部红侧起步](notes/643_column_trees_can_start_at_an_unregistered_interior_red_wall.md#main)。若起始侧在直接墙上，内部可混用不同方向，合计期望仍为 $O(r^2+mp^3)$。
 
+**不要求全局层流。** [原边在移动侧的交点](notes/644_only_edges_meeting_the_moving_side_can_invalidate_a_shorter_test.md#main)和[一组共用名单的二次费用](notes/645_a_quadratic_local_cost_for_repeated_labels_from_one_list.md#main)给出[混合方向列树的路径界](notes/646_mixed_column_trees_with_an_explicit_charge_for_the_longest_path.md#main)。对整个列接触树，[全局层流](notes/647_the_laminar_sets_of_maximal_rows_determine_both_ends_of_every_merger.md#main)还能放宽。由[两岸分别给端点](notes/648_the_two_blue_ends_of_a_graph_can_be_paid_on_different_red_sides.md#main)和[交集树的两次选边](notes/649_a_tree_of_intersections_from_laminarity_inside_each_column.md#ends)，只要每列内部的交集成层流族，亦即行列关联无诱导多米诺，就有[三维目标阶](notes/650_sharp_cuttings_for_components_without_an_induced_domino.md#main)，不再限制深度或墙方向。
+
 **早期的相交对估计。** 设 $I,m$ 分别为实际相交对数和三重交数，$L=\log_2(2+\alpha(n+2))$，$\alpha$ 为反 Ackermann 函数。[双向删点](notes/382_two_sided_coarsening_with_a_bound_on_the_remaining_overlay.md#main)和[逐格分隔](notes/383_controlling_both_interpolation_meshes_before_coarsening.md#main)给出[零冲突精确分割](notes/384_exact_spatial_cuttings_with_a_logarithm_only_on_true_pairs.md#main) $O(n^2+m+I L)$。当 $I=O((n^2+m)/L)$ 时达到目标阶。另有[迭代对数边界项](notes/387_iterated_logarithm_cost_for_boundary_vertices_on_a_surface.md#main)。无三重交时可把[裂缝与拼接图回路](notes/390_slits_and_the_graph_of_true_folds_without_triple_points.md#main)分开，按[各分支的换面密度](notes/391_cutting_selected_folds_and_charging_each_component_separately.md#main)计费。
 
 在任意冲突门槛下，若[开缝切片的相交团](notes/408_sampled_clique_profiles_for_three_dimensional_cuttings.md#criteria)大小一致有界，则三维切割有 $O(r^2+m(r/n)^3)$ 块。允许大团时还可[筛选原面上的换线](notes/412_support_of_actual_switches_after_degree_and_clique_pruning.md#main)。一般问题仍开放。
@@ -98,7 +100,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 957 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 964 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
 
