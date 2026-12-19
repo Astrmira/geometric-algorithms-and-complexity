@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [986 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
+[学术入口](../README.md) · [994 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -70,6 +70,8 @@
 **相邻两行的公共边。** 把两端对齐且整侧相配的相邻长列合成块。用[唯一延续](658_a_triangle_has_at_most_one_regular_continuation_across_each_side.md#unique)从[实际交线的两端分别计费](659_an_intersection_segment_cannot_change_all_rows_without_paying_at_both_ends.md#two)，再用[粗屋面](660_transferring_chords_across_whole_blocks_and_reading_one_coarse_roof.md#coarse)和[稀疏插值](661_sparse_interpolation_removes_the_product_of_edge_load_and_roof_size.md#two)消去原边数与行数的乘积。先得[每行只经有界多块](662_sharp_cuttings_with_bounded_blocks_per_row_even_with_holes_and_large_crossings.md#main)的三维目标阶。再证[常规相交通路至少有两条相邻公共行](663_regular_crossings_require_two_consecutive_common_rows.md#main)，结合[逐段行权](664_local_row_weights_and_sharp_cuttings_for_bounded_blue_contacts.md#main)，只须同一段未断开的蓝接触经过的块数有界。单行可以任意长，允许大交错和任意多的孔。
 
 **任意单调带。** 若列接触图是一条从各列一侧进、另一侧出的路径，且上下两端沿路同向移动，[三维目标阶成立](672_boundary_records_and_reading_all_monotone_strips_without_a_step_bound.md#main)。首末高度、端点跳幅、重复列数和单次蓝接触长度都可无界。用[两端被使用的概率](665_weighted_decoding_of_random_intervals_with_one_short_lookup.md#main)支付[随机分组及公共折线](666_random_boundaries_and_a_common_fold_in_monotone_strips.md#choice)，[沿行延长](667_one_sided_extension_to_the_two_row_ends_of_a_monotone_strip.md#extend)后分[两个方向推进](668_two_sweeps_sharing_a_random_fold_and_their_marked_conflicts.md#main)。在[有界步长](669_sharp_cuttings_for_monotone_strips_of_unbounded_internal_height.md#main)之外，[从首次封口逆推](670_decoding_below_floor_ghosts_from_a_one_sided_wall_trace.md#collapse)让[同一负号端可以支付任意远端](671_one_marked_price_per_selected_fold_for_all_opposite_ends.md#main)，再按外露小边分摊跳幅。
+
+**反复折返。** 在有公共行的每段上，若中间上端比两侧较高者至多高固定行数，下端也满足反向条件，[三维目标阶仍成立](678_sharp_cuttings_with_arbitrarily_many_shallow_reversals_on_each_row.md#main)。折返次数不限。[相邻列包含](673_weighted_records_for_boundaries_with_contained_columns.md#count)时按候选高度分摊费用，[沿新行外线读表](675_reading_the_actual_triangles_after_arbitrary_reversals_of_a_strip.md#axes)将[超出实测量的部分](674_exponential_tail_for_the_excess_over_observed_contacts_at_weighted_anchors.md#main)单列。[只截短一次正号端](676_shortening_a_chord_once_at_its_positive_end.md#one)，配合[压缩与平方和](677_packing_rows_after_compressing_shallow_changes_of_both_ends.md#density)控制重复使用。对任意路径又有[同时覆盖所有距离的余项](679_one_exponential_remainder_for_all_distances_from_a_selected_fold.md#all)和[按实际退回量计的界](680_an_averaged_escape_cost_for_strips_with_unbounded_excursions.md#main)。
 
 **早期的相交对估计。** 设 $I,m$ 分别为实际相交对数和三重交数，$L=\log_2(2+\alpha(n+2))$，$\alpha$ 为反 Ackermann 函数。[双向删点](382_two_sided_coarsening_with_a_bound_on_the_remaining_overlay.md#main)和[逐格分隔](383_controlling_both_interpolation_meshes_before_coarsening.md#main)给出[零冲突精确分割](384_exact_spatial_cuttings_with_a_logarithm_only_on_true_pairs.md#main) $O(n^2+m+I L)$。当 $I=O((n^2+m)/L)$ 时达到目标阶。另有[迭代对数边界项](387_iterated_logarithm_cost_for_boundary_vertices_on_a_surface.md#main)。无三重交时可把[裂缝与拼接图回路](390_slits_and_the_graph_of_true_folds_without_triple_points.md#main)分开，按[各分支的换面密度](391_cutting_selected_folds_and_charging_each_component_separately.md#main)计费。
 
