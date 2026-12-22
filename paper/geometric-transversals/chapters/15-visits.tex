@@ -1,0 +1,119 @@
+The history required to charge for distances can be much smaller
+than the set of discovered sites. In a connected simple undirected
+layer, start at a single seed and scan ordered adjacency lists
+serially. Score each site on first discovery, counting the seed.
+Record it even on rejection. Each adjacency position is scanned at
+most once, and the last affordable score takes effect. Queues,
+expansion flags and the scan position are stored separately.
+
+\begin{proposition}[Remembering first visits]\label{prop:first-visit-memory}
+Put $h=|E|-n+1$ and let $n_c$ count the vertices in nonsingleton
+components after deleting the bridges. One static index built in
+$O(n+|E|)$ time works for every choice of seed. For $h>0$ the
+additional membership state needed to reproduce the sequence of
+paid scores uses $O(h\log(1+n_c/h))$ bits. A tree needs no such
+state. Each membership decision and update takes constant word time.
+\end{proposition}
+\begin{proof}
+Find the bridges by depth-first search and contract the components
+left by their deletion. Root the resulting tree once. For each
+bridge, the preorder interval of its child tells which side
+contains the current seed. A scan toward that side always finds a
+known site. A scan away always discovers a new one, since there is
+no other access and this position cannot have been scanned earlier.
+This disposes of the singleton components.
+
+In each remaining component choose a spanning tree. Mark as portals
+the endpoints of its chords and the branch vertices of the tree.
+Every leaf is a chord endpoint, since otherwise its tree edge would
+be a bridge. There are $h$ chords in total. The degree sum therefore
+gives $O(h)$ portals and $O(h)$ paths between consecutive portals.
+Keep one bit per portal. On each path with $\ell>0$ internal sites
+keep the two lengths already scored from the ends and the endpoints
+of one further interval, with zero denoting absence.
+
+Only the seed or the first crossing of the unique incoming bridge
+can start a run in the middle of a path in that component. Record
+such an entry as a singleton interval. All other new internal scores
+extend a recorded run by one position, counting a first step from
+a portal as an extension of a zero length. A child bridge cannot
+reveal its own parent. When two runs meet, extending either suffices.
+Thus membership in the union is exact after each scan. On the
+cycle $0,1,2,3,4,0$, deleting chord $23$ gives the path
+$2,1,0,4,3$. Two end runs alone cannot represent seed $0$.
+
+Static path positions and bit offsets give constant word access.
+For $h\le n_c$ sum $4\lceil\log_2(1+\ell)\rceil$ by concavity.
+For $h>n_c$ use an $n_c$-bit table. Both give the claimed bound.
+\ifproofdetails
+Reset can also take time proportional to the number of changed
+records plus one. For $p$ records group their dirty bits into words
+of $w\ge\lceil\log_2(n+1)\rceil$ bits. List a group only when its
+mask first becomes nonzero. The masks and the list of at most
+$\lceil p/w\rceil$ indices take $O(p+w)$ bits including word
+rounding. Enumerate set bits by word bit scans, clear the indicated
+fields, then clear the masks. No traversal from a new seed is needed.
+\fi
+\end{proof}
+
+Even with exact planar scores the visible queue alone can fail.
+Fix the layer, seed, rules and a specified checkpoint in the run.
+If a retained site and a distinct potential future site have fixed
+raw scores, the two distance circles allow at most two queries.
+Determinism thus leaves at most one bit of ambiguity about the
+history at that checkpoint. This counts histories, with no assertion
+that reconstructing one is cheap. The bound is attained by width-one
+search that scans all neighbors of the current site and retains the
+best improvement. For queries $(0,\pm1)$ take
+\[
+ f=(7,0),\quad l=(7,1),\quad r=(7,-1),\quad a=(4,0),\quad
+ u=(2,0),\quad g=(1,0),\quad j=(12,0),\quad b=(13,0).
+\]
+Use the undirected graph given by the neighbor lists
+$f:lr$, $l:jaf$, $r:baf$, $a:ulr$, $u:jga$ with reverse incidences
+at the remaining sites. From $f$ both runs pay six scores through
+discovery of $u$ and are about to expand $u$ with squared score five.
+One has rejected $j$, the other $b$. The potential next list
+$j,g,a$ has identical scores $145,2,17$. With one score left the
+first run skips $j$ and returns $g$ while the second spends its
+budget on $j$ and returns $u$. The lists before filtering agree,
+but the billed sequences differ.
+
+In three dimensions the information needed to resume can grow even
+for one fixed additional budget. Suppose that a hidden query is
+accessible only through scheduled scores, with no free replay of
+earlier readings. Keep the current best site, its score, the next
+scan position and the number of paid scores. Width-one search on
+distinct rational sites of maximum degree three can require
+$\Omega(\log n)$ further bits in this model.
+
+For $m\ge1$ join $m$ diamonds in series. Fork $f_i$ has two
+successors $l_i,r_i$, both leading to $a_i$, which leads to $f_{i+1}$
+or, at the last step, to the start of a path $g_0,\ldots,g_m$.
+All edges are undirected. At $l_i,r_i$ scan an extra neighbor
+$j_i,b_i$, respectively, before $a_i$. At $g_{i-1}$ scan $j_i$
+before $g_i$. These are all $7m+1$ sites. Put
+\[
+ U(t)=\frac{(1-t^2,2t)}{1+t^2},\qquad D=20(m+1),\qquad
+ q_k=(U((2k+1)/D),0),\quad 0\le k\le m.
+\]
+Place $f_i,a_i$ on the vertical axis at heights $F_i=4(m-i)+m+5$
+and $F_i-2$, respectively. At height $F_i-1$ put $l_i,r_i$ at
+horizontal vectors $v_i,-v_i$, where $v_i$ is $U(2i/D)$ rotated
+counterclockwise by $\pi/2$. Place $j_i,b_i$ on the axis at
+$\pm(10m+i)$ and $g_i$ at height $m+1-i$. The height decreases
+force progress through each diamond. The sign of the horizontal
+dot product with $v_i$ is the sign of $2k+1-2i$, so exactly the
+first $k$ diamonds take the left branch.
+
+Starting at $f_1$, all runs are about to expand $g_0$ after
+$5m+1$ scores, with identical retained data. Of the $j_i$ exactly
+$j_1,\ldots,j_k$ have been scored and rejected. All possible new
+readings on the path are independent of $k$. Reaching $g_i$ costs
+$i+\max(0,i-k)$ more scores. Hence a budget of $m$ further scores
+returns $g_{\lfloor(m+k)/2\rfloor}$. Distinguishing the
+$\lfloor m/2\rfloor+1$ or more outputs proves the bound. It does
+not apply to a search allowed to inspect the query vector directly.
+\sources{The charged sequences and the integer perturbation used
+in Chapter~\ref{ch:hard} are checked in
+\file{verify_search_memory.py}.}

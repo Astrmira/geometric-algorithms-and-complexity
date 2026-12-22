@@ -1,0 +1,144 @@
+There is also an exact denominator test when one cuts the edge
+box instead of adding edges. Take an actual odd cycle $C$ of
+length $n=2l+1$ in any graph and intersect $Q(G)$ with
+$x(C)\le l$.
+
+\begin{proposition}[One odd cycle and two triangles]\label{prop:cycle-denominators}
+At a genuinely new vertex the possible least common denominators
+of all coordinates are exactly
+\[
+ \{3,5,\ldots,n\}\ \cup\ \{4,6,\ldots,2n\}.
+\]
+Every listed value occurs on a unit-sum maximum face of a connected
+example.
+
+With two distinct triangle inequalities let $k$ be the number of
+vertices they share. At a vertex that is new even relative to
+each of the two singly cut polytopes, the complete lists are
+\[
+\begin{array}{c|l}
+ k&\text{denominators}\\\hline
+ 2&3,4,6\\
+ 1&3,4,5,6,8,10\\
+ 0&3,4,5,6,8,10,12 .
+\end{array}
+\]
+All occur on a unit-sum maximum face of a connected graph.
+For denominators $8,10,12$ the least graph orders for disjoint
+triangles are respectively $9,10,10$. For a single shared vertex
+both $8$ and $10$ first occur at order nine. Each of these five
+minima allows a unique unit-sum maximizer.
+\end{proposition}
+\begin{proof}
+Along a tight edge the two coordinates sum to one. Thus tight
+components with a tight box are integral, those with an odd cycle
+are fixed at half, and every remaining bipartite component carries
+one free scalar, including an isolated nonfixed site. These are
+all local degrees of freedom because the other inequalities are
+slack. In particular all original vertices are half-integral.
+
+A new vertex cuts the relative interior of an old edge. Its
+violating endpoint has $x(C)=l+1/2$ by half-integrality and the
+sum of the cycle inequalities. Every cycle coordinate there is
+half. On the old edge exactly one component varies, and it meets
+$C$. At the opposite endpoint the changing cycle coordinates are
+therefore zeros and ones by alternation and half-integrality.
+Let $D$ be their number of zeros minus their number of ones.
+The opposite endpoint lies strictly below the cut, so $2\le D\le n$.
+The new vertex occurs at fraction $1/D$ of the edge. Throughout
+the changing component its coordinates are $(D\pm1)/(2D)$.
+The other coordinates are fixed half-integers. This gives exactly
+the stated restrictions, including the possibility of an additional
+factor two from a fixed half outside the ring.
+
+For odd $D$ partition the ring into $D$ paths of odd numbers of
+vertices. Alternate $s=(D-1)/(2D)$ and $1-s$ on each, starting
+and ending at $s$. Add a matched pair $w,w'$ with values $1-s,s$
+and join $w$ to one initial vertex per path. These tight edges
+leave one parameter which the cut fixes. The denominator is $D$.
+Attaching a triangle at half by one slack edge to a small ring
+vertex gives $2D$. For even $D$ take $D$ consecutive small vertices,
+join all to $w$, set the remaining ring vertices to half and join
+one of these to a triangle at half. Again the only free parameter
+is fixed by the cut, now giving $2D$. In every case the ring,
+the pair and any triangle attain their separate upper bounds
+$l,1,3/2$. The free parameter could move both ways before the cut.
+
+For the two triangles the old active rows must have rank
+$|V|-2$. If the rank were higher, at most one cut would be
+needed. Thus both triangle rows are tight and independent on the
+old two-dimensional face. A zero on either triangle would make
+the opposite edge tight and fix the sum already, so all its
+coordinates are positive and its edges slack. If one free
+component takes value $1/2$, a triangle using it needs two
+smaller values from the other, forcing $1/4$ and denominator four.
+
+Otherwise call the smaller values in the two free components
+$s,t\in(0,1/2)$, keeping the two names distinct even if $s=t$.
+Let $h$ denote a fixed half. The possible triples of labels are
+\[
+ S_i=(s^i,t^{3-i}),\quad H_j=(h,s^j,t^{2-j}),\quad
+ L_s=(1-s,t,t),\quad L_t=(1-t,s,s),
+\]
+where exponents denote repetitions. Two independent $S$ rows
+force $s=t=1/3$, and two $H$ rows give $1/4$. Each case permits
+two shared sites by taking consecutive indices. For $S_i,H_j$
+interchange $s,t$ to take $i\le1$. The only admissible pairs
+$(i,j)$ are $(0,1),(0,2),(1,2)$, giving denominators $6,12,8$
+and allowing respectively $1,0,1$ shared labels. With $L_s$
+substitute $s=2t$. An $S_i$ gives $t=1/(3+i)$ for $i=2,3$,
+and an $H_j$ gives $t=1/(4+2j)$ for $j=1,2$. Each list allows
+one shared label in the first case and none in the second.
+Two distinct $L$ rows are impossible. A fixed half elsewhere
+can double an odd denominator.
+
+Identify any permitted common labels and include the triangle
+edges. Connect the two sides of each free component by a tight
+bipartite tree. A singleton needs no edge, while several sites
+on one side alone require one added complement. If a fixed half
+is needed, complete the half sites to a triangle, or add a
+separate half triangle. Connect any remaining components by
+slack edges between small sites or between a small site and a
+half. The old face has just the two required parameters.
+To ensure optimality, if needed attach a private leaf to each
+vertex with the complementary value. All leaf edges are tight
+and sum to an upper bound on the objective. Restricting to
+equality on them preserves the two parameters and the denominator.
+
+For the minimum orders, start with $6-k$ sites, add the missing
+complements just described, and count at least three sites for any
+fixed half, since only a tight odd cycle can fix it. At denominator
+eight the shared case is $S_1,H_2$ and needs two complements and
+two further halves. Disjointly, $L_s,H_2$ needs only one complement
+and two further halves. Denominator ten uses $L_s,S_2$, one missing
+complement and an outside half triangle. Twelve uses $S_0,H_2$,
+two complements and two further halves. These are lower bounds
+without the private leaves.
+\ifproofdetails
+Here are the matching graphs, numbered from zero. Include
+triangle $012$ and either $034$ for $k=1$ or $345$ for $k=0$.
+The middle column lists all further edges except for the final
+slack connector indicated separately.
+\[
+\begin{array}{cc|l|c|c}
+ k & D & \text{tight edges} & \text{connector} & \max\sum x_i\\\hline
+ 1&8 &05,35,16,26,47,48,78&-&33/8\\
+ 1&10&05,25,13,14,67,68,78&06&41/10\\
+ 0&8 &03,04,16,26,57,58,78&-&31/8\\
+ 0&10&03,13,26,46,56,78,79,89&07&43/10\\
+ 0&12&06,16,26,37,47,58,59,89&03&53/12
+\end{array}
+\]
+For the incidence matrix $A$ of the two triangles and the listed
+tight edges, solve $Ax=\mathbf1$, $A^{\mathsf T}y=\mathbf1$.
+In each row $A$ is invertible, $x$ is feasible of denominator
+$D$, and $y>0$. Thus every optimum makes all those constraints
+tight, proving uniqueness.
+\else
+The expanded proof gives all five graphs. Solving the tight rows
+and their transposes gives positive dual weights and a unique
+optimum in each case.
+\fi
+\end{proof}
+\sources{The two-row calculation and the five extremal graphs
+are checked in \file{verify_triangle_denominators.py}.}

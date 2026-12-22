@@ -23,7 +23,9 @@ The programs in \file{experiments/three_point_balls/} can be run independently. 
 \bottomrule
 \end{tabular}
 \end{center}
-In \file{experiments/}, use the following two scripts for the coordinate constructions.\\
+In \file{experiments/}, \file{verify_cubic_seven.py} reads the rational data in \file{cubic_seven_windows.json} and uses SymPy to certify both envelopes of Theorem~\ref{thm:seven-pairs}. Its rational interval calculation also verifies the two quartic collisions after Proposition~\ref{prop:two-widths}. Run \file{verify_local_five.py} for the two sharp local tests, \file{verify_shared_geometry.py} for the seven-site crossing intervals, the column examples and the tetrahedral digits, and \file{verify_cap24_complete.py} for the finite cases in~\eqref{eq:cap24}. For the signed-order search in Theorem~\ref{thm:column-path}, compile \file{verify_cubic_path_order.rs} with \file{rustc -O} and run the resulting binary. The search checks the finite obstruction on three copies. The coplanar obstruction has a separate proof.
+
+Two further programs check the coordinate constructions.\\
 \file{verify_short_ball_grid.py} checks the three-dimensional grid.\\
 \file{verify_simultaneous_scales.py} checks the prefix construction.\\
 Notes 39, 41, 44, 45, 48, 52, 54, 57 and 60 contain full arguments and commands. Lean checks the 15-site lower bound in \file{ThreePointWitness} and both 66-site optima in \file{MomentExact}.
@@ -38,7 +40,7 @@ For Chapter~\ref{ch:precision}, \file{python checks/verify_darboux.py} verifies 
 The seven-point construction makes the distance-ordered algorithm attain the factor six. Its integer and fractional optima coincide. Their worst possible ratio in dimension three lies between $33/14$ and $4.88$ by Section~\ref{sec:record}. The small-value theorem rules out a gap greater than three for integer optima of size at most four.
 
 \heading{Reproducing the calculations}
-The checks are in the repository's \file{experiments/} directory.
+The checks are in the repository's \file{experiments/} directory. The program \file{verify_search_memory.py} checks $3{,}416$ continuation budgets after Proposition~\ref{prop:first-visit-memory} and the integer perturbation in Chapter~\ref{ch:hard}. The program \file{verify_strict_convex_nine.py} checks all pairs of rows in Proposition~\ref{prop:nine-crossing}. For Theorem~\ref{thm:crossing-costs}, \file{verify_convex_prices.py} checks the disjoint rows, the crossing constraints and the plane constituents for the two radial orders. The program \file{verify_prices_and_windows.py} compares the interval criterion in Theorem~\ref{thm:bond-windows} with direct determinant searches at endpoints and interior test values through $m=4$ and checks the ordering of the explicit rational construction through $m=7$. It also checks finite examples for the thin annuli, the one-source residual bound and squared-length prices. For Proposition~\ref{prop:cycle-denominators}, \file{verify_triangle_denominators.py} enumerates the possible tight triangle pairs, then solves the primal and dual systems of the five minimum examples over the rationals.
 \begin{center}
 \small
 \begin{tabular}{@{}p{.45\linewidth}p{.48\linewidth}@{}}

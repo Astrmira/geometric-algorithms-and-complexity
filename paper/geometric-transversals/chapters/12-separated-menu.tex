@@ -1,0 +1,45 @@
+Two elementary exclusions help distinguish reuse of the points from
+merely combining several constructions. Write $\tau_k(X)$ for the
+cost at threshold $k$.
+
+\begin{proposition}[Separated blocks and separated prefixes]\label{prop:separated-menu}
+Suppose $X$ is partitioned into blocks, each partitioned into indivisible
+rows of possibly unequal sizes. Each allowed trace meets at most $q$
+blocks and takes at most $D_i$ whole rows in block $i$, with
+$1\le D_i\le D$. For any list of thresholds increasing by factors at
+least two,
+\[
+             \sum_k \frac{k\tau_k(X)}{ND}\le 2q.
+\]
+Thus covering all dyadic thresholds in the polynomial band above at
+the stated expensive rate needs $\Omega_c((\ln N)^2/(qD))$ such
+samples, even if the partitions may differ.
+\end{proposition}
+\begin{proof}
+Charge a row of size $w$ in block $i$ the scale $s=qD_iw$.
+Every heavy trace contains a whole row with $s\ge k$, since otherwise
+each participating block contributes less than $k/q$. Take one
+representative from every eligible row. Its total contribution is
+at most $2s/(ND)\le2qw/N$. Sum over rows and then over samples.
+\end{proof}
+
+There is a geometric counterpart even when the rows may be cut.
+Take the leaves of a complete $b$-ary hierarchy. At each level all
+sites below a node are within Euclidean distance $\delta\le1$ of its
+center $a$, with $\|a\|_\infty\le M$. For each five centers at that
+level suppose the matrix $U$ of rows $(1,a,\|a\|^2)$ is invertible
+and
+\[
+              (6M+6)\delta<1/\|U^{-1}\|_\infty
+\]
+in the induced matrix norm. The parameters may change with the
+level. Then $\tau_k(X)\le4bN/k$ for \emph{all} balls. Indeed normalize
+the five coefficients of the ball power to maximum absolute value one.
+Cutting a node partly forces absolute power at its center at most
+$(6M+6)\delta$, by expansion. Five such nodes contradict the inverse
+norm bound. Among the maximal fully selected subtrees there are
+therefore at most $4(b-1)$ of any one size, apart from a possible
+whole root. Summing the geometric series, the largest such size is at
+least $k/(4b)$. Take one representative at every node of the smallest
+available size at least $k/(4b)$. This hypothesis is a quantitative
+restriction on separation, not a consequence of having digit addresses.

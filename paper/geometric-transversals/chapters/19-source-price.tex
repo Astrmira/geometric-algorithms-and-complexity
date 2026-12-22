@@ -1,0 +1,32 @@
+\phantomsection\label{sec:one-source-gap}The same inversion gives a sharp distinction between residual
+and total costs. Suppose all unsatisfied rows have one source,
+the drawing may have crossings, and every remaining pair can be
+bought at unit price. If the residual covering LP has value $L$,
+the residual integer price is at most $\lfloor2L\rfloor$, with
+supremal ratio two. Indeed for $L>0$ the normalized fractional
+solution gives each demand half-plane mass at least $1/L$.
+Apply \cite[Theorem~5.1]{KPW92} at thresholds increasing to
+$1/L$ from below. Rational masses can be replicated at nearby
+distinct sites after tightening the finite open half-planes
+slightly to preserve their traces. The bound
+$\lceil2/\varepsilon\rceil-1$ gives the asserted integer estimate.
+
+For sharpness take $m\ge2$ distinct rational $x_i$ with
+$0.49\le|x_i|\le0.5$, using both signs, and choose
+$0<\zeta<\min(0.001,\min_{i\ne j}(x_i-x_j)^2)$. Use the source
+zero, a site $a=(-1/10,0)$, and the actual sites
+\[
+ t_i=(1+x_i^2,5x_i),\qquad
+ v_i=\frac{(1,-2x_i/5)}{1-x_i^2+\zeta},\qquad
+ q_i=\frac{2v_i}{\|v_i\|^2}.
+\]
+Prepay the clique off zero and the edge to $a$. All other sources
+reach zero directly or improve via $a$. From zero, $q_i$ serves
+$t_j$ precisely when $(x_i-x_j)^2>\zeta$, and all $q_i$ serve all
+$q_j$. Indeed their first coordinates lie between $1.4$ and $1.5$
+and their second coordinates have magnitude at most $0.3$.
+The site $a$ serves no $t_j$ and no $t_i$ serves a target of the
+opposite sign. Hence each available purchase serves at most $m-1$
+of the $m$ specified targets. Two different $q_i$ suffice, and
+weight $1/(m-1)$ on each attains the LP lower bound $m/(m-1)$.
+Only unpurchased edges are charged in this comparison.

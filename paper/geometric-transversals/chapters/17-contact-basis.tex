@@ -1,0 +1,82 @@
+To see how the same calculation changes for two directions of
+opening, take a table of cells with horizontal and vertical
+adjacencies, each color forming disjoint paths. A contact is a
+maximal run of parallel units joined by elementary squares.
+Assume the joining order in each run is a path. Over
+$\mathbb F_2$, quotient the cycle space of the cell graph by the
+boundaries of these squares and call the result $Z$. Summing
+the horizontal units along each contact identifies $Z$ with the
+cycle space of the column graph. Indeed contract each vertical path.
+Even degrees lift uniquely since a tree has a unique correction for
+any even set of odd vertices. Each square becomes the sum of two
+consecutive horizontal units of one contact. These generate exactly
+the vectors of even sum on that contact. Interchanging the directions
+gives the same description in row coordinates.
+
+Group rows into ordered strips. Each row is a consecutive block
+in one strip, whose two banks have the same table order.
+Vertical units form monotone partial matchings between banks of
+distinct strips, possibly reversing order. Their index spans for
+different neighbors on one bank are disjoint. Each vertical
+contact occupies consecutive positions in both tables. Its
+successive pairs are joined by elementary squares, one horizontal
+step within a row on each side. Thus a horizontal unit has at
+most one such joint per bank and these joints give exactly its
+horizontal contact path. The strip graph $H$ has
+one edge $\lambda$ per matched pair of banks.
+Write $s_{\lambda,i}$ for the parity on its $i$th vertical contact
+in the order on one chosen bank. Then
+$y_\lambda=\sum_i s_{\lambda,i}$ is a cycle on $H$ by summing row
+parities. Give each gap between contacts a vertex with potential
+$f_{\lambda,j}=\sum_{i\le j}s_{\lambda,i}$, and add an exterior
+vertex $o$ of potential zero.
+
+Every contact coordinate now has the form
+\[
+                        f_u+f_v+\ell_e(y)
+\]
+on an edge $e=uv$ of a graph $D$ on the gaps, with $\ell_e$
+linear. For a vertical contact use its consecutive gaps, using
+$o$ at either extreme and adding $y_\lambda$ at the final end.
+For horizontal units take the prefix sum of incident vertical
+bits on the two banks up to that position. Allocate a vertical
+contact's total arbitrarily among its units, introducing temporary
+prefix vertices within that contact. On either bank at most one
+pairing straddles the position. Completed pairings contribute
+their totals, and the straddling one contributes a prefix or its
+complement in the total. This gives the displayed form. Each
+temporary vertex occurs twice within a horizontal contact and
+cancels on summing. A break between rows requires the prefix
+to vanish, so insert its equation as a mandatory free edge.
+Conversely these equations recover the vertical contact totals
+and the prefix rule restores even degree in every row, proving
+that the potentials and $y$ subject to these constraints describe
+exactly $Z$.
+
+Give each selectable edge a nonnegative price, allowing infinity,
+and suppose the finite coordinates span $Z^*$. In $D_t$ include
+all mandatory edges and those of price at most $t$, keeping all
+vertices. Put
+\[
+ Y_t=\left\{y\in Z_1(H):
+             \sum_{e\in C}\ell_e(y)=0\text{ for every cycle }C
+                                  \text{ of }D_t\right\}.
+\]
+Then the least cost $B$ of a basis of contact coordinates is
+\[
+                   B=\operatorname{mst}(D)+
+                         \int_0^\infty\dim Y_t\,dt .         \tag{G33a}
+\]
+Here mandatory edges have zero price. Indeed setting all cheap
+coordinates to zero is consistent precisely for $y\in Y_t$, by
+propagating potentials on a spanning forest and testing its
+fundamental cycles, loops included. It leaves one free potential
+per component except the one containing $o$. Hence the dimension
+remaining is the component count minus one plus $\dim Y_t$.
+At large $t$ this vanishes by the spanning hypothesis. Greedy
+basis selection takes a maximal independent set at every threshold.
+Integrating the number still needed proves the identity, since
+the component term integrates to the minimum spanning tree cost.
+In particular a forest $H$ makes the second term zero. The
+identity concerns this coordinate model. A separate geometric
+argument is needed to justify the cost of any particular opening.

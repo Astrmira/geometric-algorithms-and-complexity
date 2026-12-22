@@ -1,0 +1,160 @@
+The radial scale at which the circle test ceases to control the
+whole hierarchy can also be specified. First, its second level
+is essential even on the circle. Put $a=(1,0)$, $b=(0,1)$ and
+take $m$ points each of types $R=(-\cos\theta,\sin\theta)$ and
+$L=(\sin\phi,-\cos\phi)$ with distinct angles in $(0,1/10)$
+within each type. All sides but $ab$ serve every row except
+$a\to b,b\to a$. At $a$ the remaining $L$ neighbor serves even
+the $R$ targets since $\pi/2+\theta+\phi<\pi-\theta$, and likewise
+at $b$. The alternatives to $ab$ are the stars $aR,bL$, crossing
+completely between stars. In $H^1$ every $aR$ coordinate is at
+most $x_{ab}$ by the reverse row, so $x_{ab}\ge1/(m+1)$.
+For equality keep the other sides throughout. In the forward row
+use each singleton $aR$ in one outcome and $ab$ with the whole
+$bL$ star in the last, all equally likely. Reverse the roles for
+the reverse row. These laws have identical marginals. Since $ab$
+is compulsory in $H^2$, charging it one and all other edges
+$m^{-3}$ gives an unbounded price ratio.
+
+\begin{theorem}[Nonuniform thin annuli]\label{thm:thin-nav}
+Let $n\ge8$ sites have minimum angular gap $\sigma>0$, maximum
+gap at most $\pi/3$, and radii in $[1-\delta,1+\delta]$ where
+$\delta\le(1-\cos\sigma)/3$. Let $b$ count the sources with a row
+missed by the hull cycle. Each has just one such row and these
+sources are nonconsecutive. At unit prices both integer optima
+are $n+\lceil b/2\rceil$, the ordinary LP is
+$n+b/2$ for $b\ne1$ and $n+1$ for $b=1$, and
+$H^{\max(2,b)}=P$. At positive levels below $b$ the price is
+the ordinary LP price. At all higher levels it is the integer price.
+\end{theorem}
+\begin{proof}
+Put $q=1-\cos\sigma<3/10$, $a=1-\delta>9/10$, $A=1+\delta$.
+Since $a>A\cos\sigma$, each radial direction exposes its site.
+A candidate whose cosine of angular distance to a target exceeds
+the source's by at least $1.41q$ improves strictly. Indeed the
+worst source radius is $a$, and by convexity it suffices to check
+candidate radii $a,A$. At $A$ the squared gain is at least
+$-4\delta+2a(1.41q-2\delta)>0$.
+
+Write the shorter source-to-target angle as $\pi-\eta$. If
+$\eta\ge\sigma/4$ and the first neighbor along this arc at angle
+$g$ is not the target, then $\pi-\eta\ge g+\sigma$ and its cosine
+gain is
+\[
+ 2\sin(g/2)\sin(\eta+g/2)
+ \ \ge\ 2\sin(\sigma/2)\sin(3\sigma/4)\ \ge\ 1.41q .
+\]
+For the last inequality use $\sin x\ge x-x^3/6$ at
+$x=3\sigma/4<0.6$. Thus a missed target lies within $\sigma/4$
+of the antipode, giving uniqueness. Both adjacent sites are then
+angularly closer and must have larger radii than the source, by
+the same endpoint test on $[a,r_s]$. In particular the failing
+sources are nonconsecutive. A site at separation $\alpha\ge3\sigma/2$
+from such a source has cosine gain at least
+$\cos\eta-\cos(\alpha-\eta)\ge1.41q$. Thus the two adjacent
+gaps there are below $3\sigma/2$, and every nonneighbor can help.
+
+Consider a neighboring target at displacement $g\le\pi/3$.
+A candidate separated from the target by at least $g+\sigma$
+loses at least $2(1+2\cos\sigma)q$ in squared distance on the unit
+circle. Radial changes cost at most $12\delta+4\delta^2$, strictly
+less. Thus, measuring angles from the source along that gap, the
+alternative candidates lie in $(g,2g+\sigma)$, short of $\pi$.
+The reverse alternatives are in $(2\pi-g-\sigma,2\pi)$.
+These disjoint ordered intervals force the side in the paired
+plane hull. Moreover a nonside appears in at most one neighboring
+row. If it paid both ends along its shorter arc of length $\alpha$,
+their first targets would either coincide, requiring opposite
+strict comparisons, or give
+$g_1+\sigma+g_2\le\alpha<2\min(g_1,g_2)+\sigma$, impossible.
+
+Call the $b$ sources marked. A row from a neighbor into a marked
+site $s$ can use as an alternative only the other neighbor of $s$.
+Indeed a nonneighbor has squared distance to $s$ at least
+$2a r_s(1-\cos 2\sigma)$, while either neighbor is at most
+$4\delta^2+2A r_s(1-\cos(3\sigma/2))$ away in squared distance.
+After division by $2A r_s q$ the former exceeds $5/2$ and the
+latter is at most $9/4+2/27$.
+
+For an ordinary LP dual put unit weight toward the marked end
+on each incident side, half in both directions on each remaining
+side, and half on every missed row. The unit-weight neighboring
+rows use only unmarked endpoints off the hull. A half-weight
+neighboring row uses at least one unmarked endpoint. Since each
+nonside occurs in at most one neighboring row, every load is at
+most one. For $b=1$ orient each remaining side away from using
+the unique marked site as an alternative, possible by the disjoint
+intervals above. Give these chosen rows and the missed row weight
+one. This proves the ordinary lower bounds.
+
+Keep the hull and pair consecutive marked sites in their own cyclic
+order, joining an unmatched last site to the first if necessary.
+For one marked site use a second neighbor. This is a plane optimum.
+For odd $b\ge3$ put half on each side of the marked polygon.
+In a block with fewer than $b$ rows each requested missed row
+asks us to color its two incident polygon edges differently.
+The constraints form a proper subgraph of a cycle. Either color
+class with the hull therefore works, and averaging the two choices
+gives the stated marginal. Finally every side is fixed at level
+two, so the single block of all missed rows suffices for vector
+equality as in Theorem~\ref{thm:circle-hull}.
+\end{proof}
+
+\begin{corollary}[Strict increases at every depth]\label{cor:row-depth}
+For every $b\ge2$ there are strictly convex rational sites with
+distinct pair lengths and no four cocircular, within $O(b^{-2})$
+of the unit circle, for which $H^{b-1}\supsetneq H^b=P$.
+Odd depths admit a unit-price separation. At even depths strictly
+positive rational prices suffice.
+\end{corollary}
+\begin{proof}
+Use a regular angular grid, with $q=1-\cos(2\pi/n)$, radius
+$1-q/3$ at selected nonadjacent sites and $1+q/3$ elsewhere.
+Each selected site misses its antipode on the cycle. The most
+favorable case has an outer antipode, and the squared gain of a
+neighbor is then $4-2(1+q/3)^2(2-q)<0$ for $0<q\le1/2$.
+An unselected site progresses along the shorter arc, since moving
+its neighbor inward from the common outer radius can only help
+for a distinct target by radial monotonicity. For odd $b$ take
+$n=2b$ and select every second site. For $b\ge5$ apply
+Theorem~\ref{thm:thin-nav}. When $b=3$, the same price proof
+applies directly. Adjacent squared lengths are $13/12$ and
+nonadjacent ones are at least $25/12$. At an inner site the
+neighbor toward either other inner target improves, while neither
+neighbor improves toward the antipode. The six outer-to-inner
+neighbor rows have disjoint supports, since the alternatives for
+one inner target compare its two neighbors oppositely. Half on
+the three missed rows completes the dual, and the half triangle
+gives the matching lower-level marginal.
+
+For even $b$ use $n=2(b+2)$, selecting indices $2,4,\ldots,2b$
+from zero. Label the even sites in cyclic order
+$A_0,A_b,A_{b-1},\ldots,A_1,A_{b+1}$. The path edges
+$e_i=A_iA_{i+1}$, $0\le i\le b$, have just one crossing, between
+$e_0,e_b$. Each missed row at $A_i$ sees precisely $e_{i-1},e_i$
+among these edges. Put one on the hull, half on the path, zero
+elsewhere. For any proper subset of missed rows, require opposite
+colors on each requested pair and on the crossing pair. This is a
+forest, so the two color classes realize the marginal. All $b$
+requests would impose an odd cycle of opposite colors. In fact
+the crossing and the covered pairs must all be complementary in
+every constituent, since each pair has total marginal one.
+
+To separate prices, charge each side $\xi>0$, each path end
+$1-\lambda$ with $0<\lambda<1$, each internal path edge two and
+each remaining edge $b+1$. The half point costs $n\xi+b-\lambda$.
+A plane integer solution costing less than $n\xi+b$ would have
+to take exactly one path end and pay each missed row exactly once,
+the same odd-cycle contradiction. The odd-indexed path edges attain
+$n\xi+b$. This also handles $b=2$.
+
+The response and exclusion inequalities used here have strict
+slack of order at least $q$ on the regular grids, except for
+comparisons between the two neighbors where either ordering is
+allowed. The exposed cyclic order is strict as well. Round on a
+sufficiently fine rational grid, clear denominators and apply the
+integer perturbation in Theorem~\ref{thm:crossing-costs}.
+After rescaling, the same support arguments persist, including
+the disjoint-row argument at six sites. The perturbed angle gaps need not satisfy
+the numerical band condition anew.
+\end{proof}

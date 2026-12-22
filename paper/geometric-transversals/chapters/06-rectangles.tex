@@ -165,7 +165,7 @@ Taking $j=4$ proves (W6), including repeated draws.
 \heading{Counting partitions as in \cite[Lemma 3.2]{REK}}
 Given $4s$ indexed points, at most $3^{4s}$ partitions into unordered quadruples have disjoint closed bounding boxes. Scan in increasing horizontal order, breaking ties by index. Keep the latest point of each unfinished group active. Encode each new point by one symbol for opening a group, extending from below or level, or extending from above. In the latter two cases use the nearest active height in the indicated direction. Any intervening active point has an unfinished box spanning the current horizontal coordinate and meeting the current box at its height. This is impossible, and also excludes ambiguous ties. Retire a group once its fourth point arrives.
 
-\section{From fractional to integral piercing}\label{W7}
+\section{Piercing rectangles and arbitrary planar convex sets}\label{W7}
 
 Let $\mu$ be a finitely supported probability measure giving every rectangle mass at least $1/r$. Draw $m$ independent points. For some outcome the unhit rectangles have packing number at most
 \[
@@ -189,3 +189,7 @@ For an integer check, $(\sum_{j=0}^{36}(493/32)^j/j!)^4>24(8965\cdot240)^4$. Eve
 {\small
 
 See Note 53 and \file{experiments/verify_rectangle_piercing.py} for finite checks of labels, transfers, the joint probabilities and the numerical inequality.}
+
+\input{chapters/06-weak-plane}
+
+\input{chapters/06-density}

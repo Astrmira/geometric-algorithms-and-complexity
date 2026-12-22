@@ -1,0 +1,137 @@
+Two local tests restrict a possible witness even when the other sites
+are completely free. Call five sites \emph{safe} on a sample if they
+contain no exact triple of that sample. A ball trace can be shrunk to
+an exact triple by breaking ties and moving the radius. Thus a safe
+five on a subsample remains safe when further sites are inserted.
+
+\begin{theorem}[Sharp local tests for five omissions]\label{thm:local-five}
+Ten sites on a sphere or plane, or eleven sites on a vector polynomial
+curve of degree at most three, always contain a safe five. Neither
+local sample size can be lowered. For a cubic with independent
+nonconstant coefficient vectors the conclusion persists under
+sufficiently small arbitrary perturbations of the eleven sites.
+In particular any of these tests on sixteen sites gives $\tau_3\le11$.
+\end{theorem}
+\begin{proof}
+On a sphere, ball tests are halfspace tests. On a plane lift to
+$(x,y,x^2+y^2)$ and again use halfspaces. In both cases all sites
+are extreme. For the cubic argument order the sites by their real
+parameters. In both arguments we assume for contradiction that every
+candidate five contains a strict triple. The finite checks and
+the sharp examples are reproduced by
+\texttt{verify\_local\_five.py}.
+\ifproofdetails
+
+For ten extreme sites perturb into general position preserving all
+the finitely many strict witnesses. The hull is a triangulated sphere.
+A top triple under a linear functional and its complement are connected
+in the hull graph, by monotone edge paths. A triangle among the top
+three must be a face since a nonfacial triangle disconnects the
+complement. Otherwise the triple is a path $a,v,b$. Deleting $v$
+makes $a,b$ the two highest sites, hence adjacent. The faces surviving
+deletion leave a polygon on the cyclic neighbors of $v$. Its filling
+is a triangulation without new vertices, since all other sites are
+still extreme. Thus $ab$ must be a diagonal of this filling.
+
+Orient the original faces consistently, assigning the same sign to
+the volume of each ordered face with each fourth site. Each triangle
+of a filling, oriented with the boundary of the removed star, requires
+the same sign at all other surviving vertices and the opposite sign
+at $v$. Otherwise the triangle would have been a face before deletion.
+Express all signs in increasing label order by permutation parity.
+Enumerate the polygon triangulations at each vertex and discard
+inconsistent signs. Select one filling per vertex, branching first on
+the fewest remaining options. Prune whenever a face-free five-set
+has no available path of the indicated kind. Only consistency of
+these signs and coverage are used.
+
+For completeness generate the spheres from the tetrahedron by splitting
+one vertex along two different members of its cyclic link, assigning
+the two arcs to the new endpoints and joining both to the chosen
+neighbors. Conversely an edge in no separating triangle has only its
+two facial common neighbors and can be contracted above size four.
+Such an edge exists by taking one incident to an interior vertex on
+an innermost side of a separating triangle, or any edge if there is
+no separator. Identify equal triangulations by numbering in first
+encounter order across the faces, minimizing over the initial directed
+edge and the two orientations. At orders four through ten this gives
+$1,1,2,5,14,50,233$ spheres. The last two orders leave $30$ and zero
+consistent assignments at the level of spheres. The nine planar sites
+\[
+ (-6,3),(-1,-2),(-1,-4),(-2,-6),(3,1),(-1,4),(-5,-5),(-3,-3),(0,-6)
+\]
+have 25 certified strict disk triples covering all 126 five-sets.
+Inverse stereographic projection carries them to spherical caps,
+giving the same lower example on the sphere.
+
+For the second test write $X(t)=at^3+bt^2+ct+d$. If $a=0$, every
+other rank among the first nine is safe. Three isolated negative
+sites would need six roots counting the positive tails, whereas ball
+power has degree at most four. Otherwise divide power by $\|a\|^2$.
+Its three leading terms are $t^6+\lambda t^5+\mu t^4$, independent
+of the ball. On a five-set $F$ the fourth divided difference is
+\[
+ D(F)=\frac{(\sum_F t)^2+\sum_F t^2}{2}
+                        +\lambda\sum_F t+\mu .
+\]
+This follows by polynomial division by $\prod_F(x-t)$.
+Introduce indicators $T$ of exact triples, $H(F)=[D(F)<0]$ and
+$Z(L)=[\sum_L t+\lambda\ge0]$ on six-sets. The divided-difference
+weights have signs $+,-,+,-,+$. A triple meeting $F$ exactly at
+its odd positions forces $H(F)$, and one meeting it at just its two
+even positions forces $\neg H(F)$. For $x<y$ in $L$,
+\[
+       D(L\setminus\{x\})-D(L\setminus\{y\})
+                       =(y-x)(\textstyle\sum_L t+\lambda).
+\]
+Hence as the deleted parameter increases the $H$ bits are nondecreasing
+if $Z$ is true and nonincreasing otherwise. Replacing an index by
+the next unoccupied index one step up cannot decrease $Z$.
+
+Require a triple in each of the eight five-sets of zero-based
+lexicographic ranks $111,115,160,189,285,287,356,385$ among the
+$\binom{11}5$ choices. With the preceding implications for consecutive
+deletions and unit index steps this gives 9,122 clauses on
+$165+462+462$ variables. The certificate derives the empty clause
+in 86 steps. At each step negate the proposed clause and use only
+unit propagation on earlier clauses to reach a contradiction.
+
+For the perturbation assertion the original four-site determinants
+are nonzero by the Vandermonde formula. On each five-set use its
+continuous affine dependence weights, keeping the first at its
+original divided-difference value. Signs persist. Use their sum against
+$\|p\|^2/\|a\|^2$ as the new $D$. Nonzero original six-set sums
+$\sum_L t+\lambda$ preserve the strict order of the six values of
+$D$ by continuity. For a zero sum, subtract the affine interpolant
+of the heights at the four interior sites of $L$. For deletion $j$
+the new value is $\alpha_j e_1+\beta_j e_6$, where $e_1,e_6$ are the
+two endpoint residuals and the coefficients are the positive endpoint
+weights, zero for an omitted endpoint. The ratios $\alpha_j/\beta_j$
+increase strictly from zero to infinity. At the unperturbed positions
+the four middle ratios are a common positive multiple of
+$(t_j-t_1)/(t_6-t_j)$ within $L$, so strictness persists. Thus the
+six bits still admit a monotone direction. Choosing either feasible
+direction for each old zero preserves all index-step implications,
+since such a step strictly increased the old sum.
+
+Finally the ten sites at successive integers $1,\ldots,10$ on
+\[
+          (800t^3-16360t^2+103219t,\ 800t^2,\ 800t)
+\]
+have 59 certified exact triples covering all 252 five-sets. Interpolate
+the squared norms by an affine function at each four-set. No fifth
+height ties. Perturb the four independent values in all sixteen ways
+without changing any other comparison and retain the three-site
+traces. A negative power guarantees a positive squared radius.
+\else
+On ten extreme sites enumerate all 233 hull triangulations, using the
+signs of supporting tetrahedral volumes before and after each deletion.
+No consistent family covers the five-sets. On the cubic, ball powers
+have common coefficients in degrees four through six. Their fourth
+divided differences on five-sets have monotone signs within each
+six-set ordered by the omitted index. Eight prescribed five-sets
+already contradict the resulting implications. The expanded proof
+gives both reductions, handles vanishing divided differences under
+perturbation and supplies the nine- and ten-site sharp examples.
+\fi
+\end{proof}

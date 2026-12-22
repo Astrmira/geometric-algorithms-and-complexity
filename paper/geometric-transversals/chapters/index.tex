@@ -2,7 +2,7 @@
 The proof locations below refer to this text. Numbered links lead to the corresponding technical notes at the \href{https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/63bdad7238ebb965f0085188884283f0e502c2a63576872641e287b0d5190c6a}{source snapshot} used in \cite{Archive}. A group may include an earlier estimate or a finite counterexample used in developing the proof. For the precise hypotheses use the statement at the indicated location. The independent variables in Chapter~\ref{ch:nav}, the reduced disk family in Chapter~\ref{ch:depth} and the rank certificates in Chapter~\ref{ch:rank} are treated in the accompanying manuscript and Lean sources. Appendix~\ref{ch:lean} identifies the corresponding declarations.
 
 \section{Problems in the literature}
-The \hyperref[ch:resolutions]{opening summary} lists the answers. The distinctions below specify which part of each proof addresses the question as posed. Problems~3--6, 8 and 9 refer to Mustafa and Varadarajan~\cite[Section~47.6]{MV17}.
+The \hyperref[ch:resolutions]{opening summary} lists the answers. The distinctions below specify which part of each proof addresses the question as posed. The problem numbers refer to Mustafa and Varadarajan~\cite[Section~47.6]{MV17}. For the two partial answers, Theorems~\ref{thm:weak-plane} and~\ref{thm:guide-area} treat Problem~2 in the plane. Theorem~\ref{thm:exact-cutting} and Proposition~\ref{prop:pencil-cut} treat Problem~7 in three dimensions. See the proof files in the companion archive, in particular Notes 276 and 681, 685--688 for the planar bounds, and 151, 190--191, 335, 340, 463 and 587--590 for the exact subdivision.
 
 \lead{Problem 3, rectangles} In Chapter~\ref{ch:weak}, $\tau\le74\tau^*$ alone gives the weak-net bound by scaling the measure by $1/\eps$. The estimate for $\tau^*$ in terms of the packing number is needed for the separate piercing result. Chapter~\ref{ch:samples} treats the dual problem.
 
@@ -14,7 +14,7 @@ The \hyperref[ch:resolutions]{opening summary} lists the answers. The distinctio
 
 \lead{Problem 8, ball frequencies} Theorem~\ref{thm:ball-approx} gives the matching upper and lower orders for a subset of the input approximating all frequencies. The lower estimate already allows signed weights. Theorem~\ref{thm:frequency-flat} separates the analogous halfspace estimates by support. See Notes 143--150 and 260.
 
-\lead{Problem 9, relative error} The definition of shallow complexity counts at most $O(m\phi(m,k))$ traces. Theorem~\ref{thm:relative-nine} gives a counterexample under that convention and proves the estimate under a direct bound on the count. The inverse statement in Theorem~\ref{thm:relative-inverse} uses the latter hypothesis and the stated tail condition. See Notes 139--142.
+\lead{Problem 9, relative error} The definition of shallow complexity counts at most $O(m\phi(m,k))$ traces. Halfspace discrepancy contradicts the proposed estimate under this convention. Theorem~\ref{thm:relative-nine} gives an affine-plane counterexample even under further restrictions, and proves the estimate under a direct bound on the count. The inverse statement in Theorem~\ref{thm:relative-inverse} uses the latter hypothesis and the stated tail condition. See Notes 139--142.
 
 \lead{Envelopes} The construction in Chapter~\ref{ch:cubic} yields full cubic polynomials with a superlinear envelope as asked by Wiernik and Sharir~\cite{WS}. It gives an extremal order, leaving the realization of any particular abstract sequence a different question.
 

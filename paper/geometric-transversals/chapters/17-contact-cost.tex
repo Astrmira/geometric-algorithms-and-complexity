@@ -1,0 +1,39 @@
+\phantomsection\label{sec:contact-cycle-price}There is also an exact way to measure one cost of removing cycles
+in a sampled decomposition. In the column construction of Notes
+782, 819 and 826, vertices are columns and edges are maximal
+side contacts, counted with multiplicity. Let $h_c$ count the
+rows of contact $c$, and $l_c$ be its full charge for opening
+the contact. With $M=r^2+m(r/n)^3$ the two geometric estimates
+used here are
+\[
+ l_c\ge h_c,\qquad
+ \mathbb E\sum_c(l_c-C h_c)_+=O(M)
+\]
+from Notes 914, 916 and 918. Note 826 permits any set of contacts
+whose removal leaves a forest, at cost $O(M+\mathbb E\sum l_c)$
+with the sum over the removed contacts. Thus for this construction
+we obtain the upper bound
+\[
+ O\left(M+\sum_{j\ge1}\mathbb E\beta(G_{\ge j})\right),\qquad
+ \beta(G)=|E(G)|-|V(G)|+\#\text{components}(G),
+\]
+where $G_{\ge j}$ keeps contacts with $h_c\ge j$. Indeed a
+maximum-weight spanning forest at the integer weights $h_c$ keeps
+a maximal forest at every threshold, so the sum of the cycle ranks
+is exactly the minimum discarded weight. The positive-part
+estimate applies to this sample-dependent choice simultaneously.
+In particular a forest needs no additional term. A large sum
+measures a cost of this particular construction.
+
+\ifproofdetails
+\input{chapters/17-contact-basis}
+\else
+If openings are allowed in both directions, the analogous minimum
+coordinate cost is a spanning-tree price plus an integral of
+remaining cycle dimensions. The expanded edition gives the
+identity and explains why the second term vanishes for a forest
+of ordered strips.
+\fi
+\sources{Notes 826, 857, 872, 914, 916, 918--920 and 923--928.
+The weights and the allowable openings refer to the same sampled
+table throughout.}

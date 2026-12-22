@@ -51,7 +51,9 @@ The group lower bounds are row inequalities on disjoint coordinates, also valid 
 
 The source rows admit strong nets of size at most $3/\eps+1$ under every weighting and restriction. Take all points of mass at least $\eps/3$ and one extra point if needed for the common vertex row. Yet $K_{3,3}$ and the triangular prism, numbered along Hamilton paths, have the same $s=7$, $m=9$, $c=5$, and $\tau^*=3$. Both have 17 sites. Their integral optima are $(3,38,23)$ and $(4,39,24)$ respectively, by a perfect matching and bipartition in the first graph, and two disjoint triangles and an independent pair in the second.
 
-\subsection{A face with a fixed optimum and variable information}
+\input{chapters/19-native-prices}
+
+\subsection{Optimal faces, extra edges and odd-cycle inequalities}
 
 Write $\mathrm{VC}(H)$ for the convex hull of the incidence vectors of all vertex covers of $H$. First attach one private leaf to every vertex of a graph $H$ on $h$ vertices. The new graph $G$ has optimum $h$. In each of the three models the unit-cost optimum projects onto $\mathrm{VC}(H)$ in the coordinates joining $o$ to the old vertices. Each private edge needs one of its endpoints or its own edge point, in disjoint groups exhausting the source allowance. Thus every old edge must be hit by an old vertex and every cover extends. If $H$ has an edge, the source choices above cover $D$ have multiplicity $2^{h-|D|}$, since either the leaf or its edge point is possible when the old vertex is absent. Raising only the old vertex coordinates by $1/(h+1)$ therefore raises the optimum by $\tau(H)/(h+1)$. A solution paying an extra unit cannot overtake a unit optimum. Clearing denominators uses just two prices.
 
@@ -79,6 +81,10 @@ For the extension bound use the bounded-degree family of G\"o\"os, Jain and Wats
 \end{proof}
 
 In fact a fixed extended LP containing all integral solutions and exact for all sufficiently small independent \emph{nonnegative} price increments on the $h$ status coordinates must satisfy the same lower bound. Impose the box on those coordinates if needed at a cost of $2h$ inequalities. Any extra point of the projected unit optimum outside $\mathrm{VC}(H)$ also lies outside $\mathrm{VC}(H)+\R_+^h$, since a cover hull is upward closed in the box by randomly adding vertices. Strict separation therefore uses a nonnegative cost vector. Scale it down. The finite integral list can then optimize only within its old minimum, whereas the extra point gives a strictly lower cost. This contradiction proves the projection equality. An LP tailored to a single cost, or an unrestricted algorithm, is outside this conclusion.
+
+\input{chapters/19-face-edges}
+
+\input{chapters/19-face-cut}
 
 \subsection{The two directions of a budget reduction}
 

@@ -6,6 +6,37 @@
 
 两个编译入口共用 19 章、四个附录和一套参考文献。主稿在原定理处给出适用范围、估计和关键推导。长证明入口按同一顺序展开计算、局部引理和有限分类。引用时应给出对应源码版本及定理名称。部分引理的加入会改变编号和页码。
 
+[页表](pages.tsv)逐项给出两个版本的正文编号、印刷页及 PDF 页。第 2 问的两侧界见第 6 章和笔记 276、681、685–688。第 7 问的三维细分见第 17 章和笔记 151、190–191、335、340、463、587–590。接触图的加权删边与双向坐标基还用到 826、857、872、914、916、918–920、923–928。两题一般情形都保留为开放问题。第 9 问的两个反例适用范围不同，半空间简证没有使用有限域计数的附加维数限制。
+
+在总仓或第四版资料包根目录运行下列命令。Python 3.11 或更新版本即可。第一项需要 SymPy 并读取同目录的 `cubic_seven_windows.json`。最后两行用 Rust 编译并运行次序枚举，以下可执行文件名按 Windows 书写。不要打开 Python 的断言优化。
+
+~~~powershell
+python -B -X utf8 experiments/verify_cubic_seven.py
+python -B -X utf8 experiments/verify_shared_geometry.py
+python -B -X utf8 experiments/verify_local_five.py
+python -B -X utf8 experiments/verify_cap24_complete.py
+python -B -X utf8 experiments/verify_strict_convex_nine.py
+python -B -X utf8 experiments/verify_prices_and_windows.py
+python -B -X utf8 experiments/verify_search_memory.py
+python -B -X utf8 experiments/verify_convex_prices.py
+python -B -X utf8 experiments/verify_triangle_denominators.py
+rustc --edition=2021 -O experiments/verify_cubic_path_order.rs -o "$env:TEMP\gt-v4-orders.exe"
+& "$env:TEMP\gt-v4-orders.exe"
+~~~
+
+| 复核对象 | 计算承担的部分 | 一般结论的依据 |
+|---|---|---|
+| 七对三次窗口 | 两个整轴包络各 59 个根区间、切换时刻与秩，另核四次反例的两个有理区间及参数导数 | 书中保留一条时间关系后对其余参数作局部延拓 |
+| 双比例、列窗口、四面体数位 | 七点九交、十七个平面窗口、十五点空间布置、三四层共 138,624 个严格符号 | 临界商上射线、共面障碍和变底平均下界分别在第 5、10、11 章证明 |
+| 局部五点遗漏 | 平面和球面、三次多项式曲线的两种有限分类及锐例 | 不含这两类结构的十六点样本仍需研究 |
+| 最大面长 24 | 小球面、短缝清单及有限范围内的整数表示 | 大阶表示与同面点对计数见第 13 章 |
+| 九点无交导航 | 从整数坐标重建 72 行和全部 2,556 个两行块 | 任意深度的严格增强另用薄环构造 |
+| 严格交换、薄环与边价 | 1 至 4 个可交换负载共 144 个参数值的整图可达性，显式有理构造至 7 个负载的排序和 180 次按秩查询，四组薄环，指定规模单源及平方价格测试 | 任意规模的证明用消元、几何对偶及归约 |
+| 续搜与整数扰动 | 16 张三维图的 152 个历史和 3,416 种预算，三组整数样本的全体距离、定向与共圆比较 | 查询仅经按次计费的评分可见。整数扰动保严格比较，允许打破原平局 |
+| 交叉松弛的强制分母 | 两种径向次序的 11 个实例，最大实例 87 点、7,482 个有向需求 | 任意规模下界由不交支撑、交叉团和奇环不等式给出 |
+| 两条三角形割 | 23 对无半值自由变量的独立等式，5 个最小连通例的原始向量和正对偶 | 紧分量分类给出全部分母与图阶下界 |
+| 三份五点路径 | 15 个标签中 105 对查询的有符号交替次序穷举 | 代数曲线上的交替上界与共面障碍分开证明 |
+
 | 研究对象 | 正文起点 | 核查时保留的条件 |
 |---|---|---|
 | 手册第 8、9 问 | [球频率](../paper/geometric-transversals/chapters/10-counting.tex)、[相对误差](../paper/geometric-transversals/chapters/03-relative.tex) | 前者估计质量。后者区分浅层复杂度函数与实际迹数，反例只反驳原计数口径。 |

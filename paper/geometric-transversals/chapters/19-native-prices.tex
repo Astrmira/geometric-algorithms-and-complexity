@@ -1,0 +1,121 @@
+If edge price is squared length, a second harmonic can enforce
+the cover constraints in constant dimension. This uses all sites
+as potential neighbors. The unit-price identities of
+Theorem~\ref{thm:three-costs} have a different quantifier.
+
+\begin{theorem}[Squared lengths]\label{thm:native-prices}
+For a rational point set with price equal to squared Euclidean
+length, the budget problem at a single specified source is
+$\mathsf{NP}$-complete in dimension four. The integral and
+fractional optima of the construction are exactly $\tau(G)$ and
+$\tau^*(G)$. With all sources required, the directed and undirected
+budget problems are $\mathsf{NP}$-complete in dimension five even
+when all unordered pair lengths are distinct.
+\end{theorem}
+\begin{proof}
+Let $G$ have $m\ge3$ vertices and at least one edge. Identify
+two-vectors with complex numbers, using juxtaposition for complex
+multiplication and a dot for the real inner product. Set
+\[
+ U(x)=\frac{(1-x^2,2x)}{1+x^2},\qquad
+ u_i=U(i/(20m)),\quad (a,b)=U(1/(100(m+1))),\quad
+ q_i=(a u_i,b u_i^2).
+\]
+For $e=ij$, set $\delta=1/(2(20m)^4)$,
+$C_e=1+u_i\cdot u_j/2-\delta$, and
+\[
+ t_e=\left(\frac{u_i+u_j}{2aC_e},-\frac{u_i u_j}{4bC_e}\right).
+\]
+The core consists of zero, $Q=\{q_i\}$ and $T=\{t_e\}$.
+Each $q_i$ has norm one. Since $\|u_i-u_j\|\le1/10$ and
+$\|u_i^2-u_j^2\|\le1/5$, each $q_i$ serves every target in $Q$
+from zero. The double-angle identity yields
+\[
+ 2q_l\cdot t_e-1=
+ \frac{\delta-(1-u_i\cdot u_l)(1-u_j\cdot u_l)}{C_e}.
+\]
+For unequal indices $1-u_i\cdot u_l\ge(20m)^{-2}$ by direct
+substitution. The sign is positive precisely at the two endpoints,
+and the absolute margin is at least $\gamma=1/(3(20m)^4)$.
+Moreover $0<C_e\le3/2$ and $\|t_e\|\ge1/(6b)>m+1$.
+The sites in $T$ are distinct. The norm of the second block
+determines $C_e$, so the two blocks recover both $u_i+u_j$ and
+$u_i u_j$, hence the unordered pair. Thus a cover works at its
+cardinality. Even in the LP, any positive
+total weight $Y$ on $T$ can be removed and $Y$ added to every
+candidate, clipping at one. Every row remains covered at smaller
+cost. The vertex-cover constraints imply the common $Q$ demand
+because the graph has an edge. This proves both equalities.
+
+For all sources, make the same cover necessary at many copies of
+zero. Let $P=\{0\}\cup Q\cup T$. Take $U_0\ge1$ integral bounding
+all squared distances in $P$ and $D\le1$ positive bounding the
+nonzero ones from below. Use the following fixed sites at height zero,
+without the origin:
+\[
+ Q\cup T\cup
+ \{a_{t,p}=t+\eta(p-t):t\in T,\ p\in P\setminus\{t\}\}.
+\]
+Write $N=|Q|+|T||P|$, $H=10(N+1)^2(U_0+1)$ and $R=2H+8$.
+Add $s_i=(0,h_i)$ and $t_i=(t,h_i)$ for every $t\in T$ and
+$1\le i\le R$, with $h_i=\epsilon i/R$. Choose positive rationals
+$\eta,\epsilon$ in that order, small enough that
+\[
+ \eta<\min\left\{\frac{D}{8U_0},\frac{\gamma}{16U_0},
+          \frac1{10RN U_0}\right\},\qquad
+ \epsilon^2<\min\left\{\frac{\eta D}{4},\frac{\gamma}{16},
+                 \frac1{100 R^2(N+1)^2}\right\}.
+\]
+The fixed sites are distinct by separation of the core and injectivity
+of the map $p\mapsto a_{t,p}$ at fixed $t$. The core has logarithmic
+bit length per coordinate, so $U_0,1/D,H,R$ can be taken polynomial
+in $m$, and all choices above have polynomial bit complexity.
+
+Toward its own $t_i$, $s_i$ cannot improve via another copy $s_j$,
+since the squared loss is $(h_j-h_i)^2$. Its tests via $Q$ have the
+original signs. More generally, for a target $(t+v,y)$ with
+$\|v\|\le\eta\sqrt{U_0}$ and $0\le y\le\epsilon$, the change in a
+candidate test is at most $2\eta U_0+3\epsilon^2<\gamma/2$.
+Every neighbor other than copies and candidates has horizontal norm
+greater than $m+1/2$ and costs more than all $m$ candidates together.
+Thus each $s_i$ spends at least $(1+h_i^2)\tau(G)$ on edges to
+noncopies. These charges are disjoint even for undirected edges.
+
+Conversely, link each copy to a minimum cover in $Q$, make the
+copies a clique, make the fixed sites a clique, and link every
+fixed site to $s_1$. Link each $t$ to all its $t_i$. From each
+$t_i$ include edges to $t$, its fellow copies of $t$, and all
+$a_{t,p}$, including $p=0$. In the directed case use the indicated
+directions and both directions within cliques. The copy sources
+work by the margin test. Each fixed source reaches the copies via
+$s_1$ and the private targets via the corresponding base or a direct
+edge. A private source $t_i$ uses $t$ for fixed sites near $t$.
+Toward a site above $p+v$ in another group, including $p=0$, its
+step to $a_{t,p}$ gains horizontally at least
+\[
+ (2\eta-\eta^2)\|p-t\|^2-2\eta\|p-t\|\|v\|
+ \ \ge\ \eta D .
+\]
+The vertical loss is at most $\epsilon^2$. This proves every row.
+Beyond the cover purchases the fixed clique and links to $s_1$
+cost at most $(N^2+N)(U_0+1)$. All remaining costs are bounded by
+$RN\eta^2U_0+4R^2(N+1)^2\epsilon^2$, giving overhead below $H$.
+
+Put $A_R=\sum_i(1+h_i^2)$. The optimum lies between
+$A_R\tau(G)$ and $A_R\tau(G)+H$. Use budget $A_R k+H+1$ to test
+$\tau(G)\le k$. We may perturb the rational sites to separate all
+pair lengths. Preserve the strict tests used above and change the
+sum of the absolute price changes over all ordered pairs by less
+than one. Such a rational radius of polynomial bit length follows
+from the minimum of the nonzero rational comparison margins and
+the bound on coordinate magnitudes. Move sites successively by
+small vectors $(z,z^2,\ldots,z^5)$. Against previous sites an
+equality of a new length with an old one excludes at most ten
+values of $z$, and equality of two new lengths gives a nonzero
+polynomial since their previous endpoints differ. Avoid coincidences
+as well. A polynomial grid inside the radius suffices at each step.
+Every solution after perturbation still obeys the same lower charge
+when priced at the original lengths, and the displayed construction
+still works. Since $A_R\ge R$, both budget implications survive.
+Rational comparisons and summation give membership in $\mathsf{NP}$.
+\end{proof}

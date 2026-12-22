@@ -1,0 +1,137 @@
+At threshold two the spacing question has a different exact
+formulation. Fix $N$ distinct sites, vary the sites when taking the
+worst case, and write $Q_\rho(x,y)=x^2+\rho y^2$, where $\sqrt\rho$
+is the horizontal to vertical ratio.
+
+\begin{theorem}[Two prescribed ratios at threshold two]\label{thm:two-ratio-pairs}
+For six sites the worst cost is four for a single ratio and five for
+any two distinct ratios. For seven sites and two ratios with quotient
+$g>1$ (larger divided by smaller), the worst cost is six precisely
+when $g>g_*$, and five otherwise. The endpoint is algebraic and
+\[
+             1\le g_*\le\sqrt{2537461178973/94941992798}<5.17 .
+\]
+If seven-site examples of cost six exist with $g\to1$, the minimum
+interpoint distance must tend to zero after making the first metric
+Euclidean and normalizing the diameter to one.
+\end{theorem}
+
+\begin{proof}
+The required cost is the vertex cover number of the union of the
+exact-pair graphs. Perturb a center to break ties and shrink any heavy
+ellipse to two sites. Conversely an exact pair admits a strictly empty
+ellipse through both endpoints. Move the center toward the farther
+endpoint until equality. Differences from its score are affine along
+the motion and stay positive for every other site. In the lift by
+$Q_\rho$ this is a lower edge, so one graph is planar.
+
+Choose three vectors $A,B,C$ surrounding the origin with equal squared
+norm for a reference parameter strictly between the two given ones
+and with distinct squared vertical coordinates. For example take
+$(-6,8),(-8,-6),(10,0)$ in the reference Euclidean coordinates.
+Add $tA,tB,tC$, $0<t<1$. Under either metric write $n_A=Q_\rho(A)$
+and similarly for the other vertices. If $n_A>n_B$, the triangles
+$AB(tA)$ and $B(tA)(tB)$ are strict lower faces. Indeed the two
+interpolating planes have intercepts $-tn_A,-tn_B$, with residuals
+$t(1-t)(n_A-n_B)$ at $tB$ and $(1-t)(n_A-n_B)$ at $A$ respectively.
+Their linear parts are positive on $A,B$ and hence negative on $C$.
+The central triangle is also strict, since its plane has positive
+intercept $k$ and residual $(1-t)n_A+(1/t-1)k$ at $A$, and cyclically.
+Every side of such a triangle can be exposed by lowering the plane at
+its third vertex. Thus one ratio already gives two disjoint triangles
+and needs four sites, the planar maximum here. The other ratio reverses
+all comparisons and supplies the opposite three diagonals. The union
+is $K_6$. Adding a sufficiently remote site retains the lower bound
+five on seven sites.
+
+Here is a test for any larger example. A segment $e$ is an exact pair
+if and only if it has no site in its relative interior and at every
+proper crossing with a segment $f$ its linear interpolant of $Q_\rho$
+is strictly below that on $f$. For sufficiency translate and take
+linear coordinates with the endpoints $(0,0),(1,0)$, retaining the
+transformed positive form $Q$. A supporting plane through them has
+height $xQ(1,0)+sy$. Collinear sites impose exactly the stated
+condition. Each site above the line gives an upper bound on $s$,
+each below a lower bound. Compatibility for any such pair is the
+interpolation inequality where its segment meets the line. Outside
+the open unit interval this holds automatically by strict convexity
+and $x(x-1)\ge0$.
+
+A full $K_7$ has no collinear triple. Crossing edges must occur in
+opposite layers exclusively. Each comparison is affine in $\rho$,
+so moving the parameters farther apart preserves it. Scaling the
+vertical axis normalizes the smaller parameter to one. Feasibility is
+open by strictness, and semialgebraic over the rationals by projection
+of these finite inequalities. Hence the feasible quotients, if
+nonempty, form an open ray with algebraic endpoint. To certify the
+upper bound use the seven sites
+\[
+ \begin{gathered}
+ (-693,1500),\ (-1020,-807),\ (595,-18),\ (-132,54),\\
+ (-299,-212),\ (573,-17),\ (-297,-207).
+ \end{gathered}
+\]
+There are nine crossings. With edge vectors $a,b$ and intersection
+fractions $t,s$, compare $t(1-t)Q_\rho(a)$ and $s(1-s)Q_\rho(b)$.
+The least upper endpoint for the edges requiring small $\rho$ is
+$4015819/8813169$ on edge $34$, and the largest lower endpoint is
+$287917/23642$ on edge $26$ (indices from zero). All remaining
+constraints are weaker or absent. Taking the square root of the
+quotient gives the bound. The precise value of $g_*$ remains open.
+
+\ifproofdetails
+To prove the collision assertion suppose a subsequential limit has
+seven distinct sites. If it is collinear, rotate and translate the
+current extreme pair onto the horizontal axis and divide the vertical
+coordinates by their largest absolute value $s\to0$. Pass again to
+a limit, now two-dimensional with distinct abscissas. The two forms
+in these coordinates are $x^2+s^2y^2$ and that expression plus
+$(g^2-1)(ux+vsy)^2$ for a unit vector $(u,v)$. Thus in either case
+both lifts have the same limiting form $Q$, Euclidean or $x^2$, which
+is strictly convex on every line through two limiting sites.
+
+Fix a realizing layer for each edge along a subsequence. A bounded
+sequence of supporting slopes puts the two endpoints in a common
+lower cell in the limit. Diverging slopes, after division by their
+norm, put the pair on a common hull support line. Every site is
+exposed by its tangent plane. The lower cells are strictly convex
+polygons. None has $m\ge5$ vertices, since all $m(m-3)/2$ diagonals
+would be required, and each layer can use at most $m-3$ by persistence
+of crossings. With $b$ boundary sites including collinear ones, a
+triangulation has $18-b$ edges and $12-b$ triangles. The two layers
+can therefore cover at most $18-b+\floor{(12-b)/2}$ cofacial pairs,
+allowing one extra diagonal per quadrilateral. The additional hull
+pairs number at most $\sum c_i(c_i+1)/2$, where $c_i$ counts interior
+sites on the $i$th extreme side.
+
+For $b\le5$ the total is at most nineteen. For $b=6$ one would need
+five sites on one side and three quadrilaterals exhausting all six
+triangles. Its four consecutive subedges need four different faces,
+a contradiction. For $b=7$ only six on one side and one off it can
+reach 21. But all five consecutive pairs and six spokes are then
+strict lower edges for $Q$. On the side use the chord through
+neighboring heights, or the tangent at a spoke endpoint. Adjust the
+transverse slope to put the tip strictly above the chord, or exactly
+on the tangent plane for a spoke. These strict certificates persist
+in both layers by continuity, keeping equality at the two moving
+endpoints. Two planar graphs with at most fifteen edges each and
+eleven common edges cannot cover $K_7$.
+
+There is a finite analogue. For integer coordinates in $[-M,M]^2$,
+$M\ge1$, both squared parameters within $1/(32qM^4)$ of the same
+positive rational $p/q$ force cost at most five on seven sites.
+Discard collinear triples by the pair criterion. Each four-site
+lift determinant is $A+B\rho$ with integer coefficients and
+$|B|\le32M^4$ by expanding in its height column. No changing root
+other than $p/q$ can lie in the open interval. Every lower triangle
+of either triangulation is therefore weakly lower at $p/q$. Both
+refine one subdivision, and the preceding cofacial count applies
+without extra hull pairs.
+\else
+The expanded proof counts pairs in the common limiting lower
+subdivision and on its hull lines. In the collinear case it first
+rescales the transverse coordinate and keeps the limiting quadratic
+form $x^2$. The same count gives a finite exclusion interval for
+bounded integer coordinates.
+\fi
+\end{proof}

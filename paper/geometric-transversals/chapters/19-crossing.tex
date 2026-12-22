@@ -1,0 +1,68 @@
+The circle conclusion can fail even for strictly convex sites. The
+first few levels can have different prices, and price equality can
+precede equality of the full hulls.
+
+\begin{proposition}[The cost of a crossing]\label{prop:nine-crossing}
+For the following nine sites numbered from zero in cyclic order,
+the ordinary covering LP and integer optimum are both $11$ at unit
+prices. The minima over $H^2,H^3,P$ are $23/2,12,12$, respectively,
+and $H^4=P$.
+\[
+\begin{gathered}
+ (160,-26),\ (146,39),\ (30,81),\ (-42,95),\ (-93,103),\\
+ (-94,28),\ (-93,-24),\ (-91,-85),\ (92,-63).
+\end{gathered}
+\]
+\end{proposition}
+\begin{proof}
+For a row $i\to j$ list $ih$ whenever
+$\|p_h-p_j\|^2<\|p_i-p_j\|^2$. The rows
+$01,08,20,23,34,45,51,56,60,67,78$, written here in source order,
+have pairwise disjoint supports. The nine sides $F$ together with
+$36,58$ cover all rows. For each side its two reciprocal rows
+either force that side directly or have only crossing pairs of
+alternatives. Thus $x_F=\mathbf1$ in $H^2$. The complete supports of
+the rows left uncovered by $F$ are
+\[
+\begin{array}{c|l@{\qquad}c|l}
+3\to7&35,36,37,38&5\to1&05,15,25,35,58\\
+6\to0&06,16,26,36,68&8\to2&18,28,38,48,58 .
+\end{array}
+\]
+These finite checks use the displayed distance test and alternating
+endpoints for a crossing. Write $a,b,c,d$ for the coordinates of
+$35,36,38,58$ and $U_i$ for the total mass of columns private to
+source $i$ among these four rows. Let $W$ be the mass off $F$.
+Rows $3,5$ together require $a+c+U_3+U_5\ge1$, since $b,d$ cross.
+Adding $b+U_6\ge1$ yields $W\ge2+d$. Summing the individual rows
+$5,8,6$ yields $W\ge3-d$. Hence $W\ge5/2$.
+
+Give $a,b,c,d,w=68$ mass $1/2$ each and all other nonsides zero.
+Split these five edges into two colors with $b,d$ opposite, the only
+crossing constraint. For each requested pair of residual rows make
+its two supports bichromatic. With $b$ red, rows $5,6,8$ ask for
+$a$ red, $w$ blue, $c$ red, respectively. Row $3$ asks for at least
+one blue among $a,c$. Any two requests are compatible. Adding $F$
+to each color gives the two equally weighted witnesses, also for
+pairs containing already covered rows.
+
+In the block $3,5,8$, using $d$ excludes $b$, leaving a purchase for
+$3$. Omitting $d$ leaves disjoint supports for $5,8$. Thus
+$a+c+U_3+U_5+U_8\ge2-d$ in $H^3$, whence $W\ge3$ by row $6$.
+The sides and $16,18,35$ attain equality. In the four-row hull every
+positive-weight constituent of a representation with $x_F=\mathbf1$
+contains $F$, so it serves all original rows. This proves the vector
+identity at level four.
+\end{proof}
+
+If the sides are fixed at one, the level-one price is $34/3$.
+Weight the four rows in source order $3,5,6,8$ by $(1,2,3,2)/3$
+and use $b+d\le1$ to get $W\ge7/3$. For equality take $a,b,c$ at
+$1/3$ and $d,w$ at $2/3$. For row $3$ use the three equiprobable
+choices $\{b\},\{a,d,w\},\{c,d,w\}$. For any other row use
+$\{a,b,c\}$ once and $\{d,w\}$ twice, always with $F$.
+This last minimum is conditional on the sides.
+\sources{The integer checks, including all $2{,}556$ two-row blocks,
+are in \texttt{experiments/verify\_strict\_convex\_nine.py}.}
+
+\input{chapters/19-crossing-prices}

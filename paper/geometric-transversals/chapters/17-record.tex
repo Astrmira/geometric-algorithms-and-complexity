@@ -1,4 +1,4 @@
-\section{Paying only for new tests}\label{sec:record}
+\section{Sampling for coverage and spatial cuttings}\label{sec:record}
 A single additional point can hit several previously missed halfspaces. The relevant event is membership in their union. Counting a particular missed test instead throws away this freedom.
 
 \begin{theorem}\label{thm:records}
@@ -77,7 +77,7 @@ Put $u=C-x$, $w=q-u$. Both polynomials in $A,B$ have nonnegative coefficients, s
 \]
 The right side is convex for $0\le w\le1$. Both endpoint values are below $5.952$, using $M<1.2042$ and $e^{-1.4}<1/4$, obtained by taking reciprocals of the positive Taylor sums through degree 24. The disk lift $(x,y)\mapsto(x,y,x^2+y^2)$ is in convex position.
 
-\subsection{Arbitrary support}
+\subsection{Arbitrary support and the cost of controlling conflicts}
 For $q\ge49/120$, $K\ge12$ is impossible. Apply \eqref{eq:repaircost} at mass $49/120$, multiply by $12/K$, and increase the nonnegative initial and intermediate costs back to their old values. This gives exactly the excluded inequality for 12. For $K<12$ use the preceding small-optimum argument.
 
 Assume $q\le49/120$. With a Poisson number of draws of mean $s$ denote the expected hull size and probability of a useful next draw by $H(s)$ and $U(s)$. Oriented face counting and the deletion argument give
@@ -119,3 +119,9 @@ For $r_0=60/49$ the nonincreasing upper bound $\widehat W$ constructed in Sectio
 Write $r=1/(2q)\ge r_0$. The smaller side has scaled cumulative mass at most $z^2/2-qz^3/3$ on $[0,r]$, with equality at $r$, by Section~\ref{G32}. Its contribution is therefore at most $\int_0^r(z-qz^2)\widehat W(z)\,dz<5.99-2.87q$. For $z\ge r_0$ the function $z^3 W(z)$ decreases. Indeed $f$ vanishes there, and the logarithmic derivative of $B_f$ is at most $1/(z-1/2)$, which added to $3/z$ is below $c$. The larger side contributes at most $W(r)/(12q^2)\le (2q/3)r_0^3\widehat W(r_0)<.76q$. The sum is below $5.99-.06q$.
 \end{proof}
 \sources{Notes 63, 69 and 113--115.}
+
+\input{chapters/17-cuttings}
+
+\input{chapters/17-plane-families}
+
+\input{chapters/17-contact-cost}

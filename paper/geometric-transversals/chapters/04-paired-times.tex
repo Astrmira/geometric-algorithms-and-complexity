@@ -1,0 +1,166 @@
+A second constraint on a schedule arises when two envelopes differ
+only by a constant on each label. Write the two lists as
+$p_i(t)$ and $p_i(t)+d_i$, with the offsets strictly increasing in
+the label. A run is a maximal interval with one strict winner.
+Pair finite runs of the same label in the two lists. For a pair
+$(a,b),(c,d)$ require
+\[
+                   a<c<b<d,\qquad b-a=d-c .
+\]
+Require also that the closed spans $[a,d]$ of successive pairs be
+disjoint in their given order.
+
+\begin{theorem}[Seven pairs under constant offsets]\label{thm:seven-pairs}
+Seven rational cubics suffice for seven such pairs on the entire
+real axis. The seven common widths vary over an open set. All rational
+vectors in a sufficiently small neighborhood of the certified width
+vector admit rational coefficients. No upper bound on the number of
+pairs is asserted.
+\end{theorem}
+\begin{proof}
+The two words, in order, are
+\[
+     52054353021262064131,\qquad52054353421262064631 .
+\]
+Mark runs $1,4,7,9,13,16,18$, starting with run zero. The data in
+\texttt{cubic\_seven\_windows.json} specify the three common
+nonconstant coefficients and the two constants for each label,
+then the fourteen marked endpoints of each word. The following
+checks in \texttt{verify\_cubic\_seven.py} use rational arithmetic.
+Isolate the real roots of all 21 differences in each list. There are
+59 disjoint simple root intervals per list. Evaluate at a rational
+point in every complementary interval, including both tails, and
+retain precisely the changes of winner. Each marked time is an exact
+root of its indicated difference within the corresponding isolating
+interval, above every third curve. Direct subtraction gives the
+ordered offsets and the stated inequalities and equalities.
+Simplicity, distinct leading coefficients and the strict comparisons
+preserve both words near these data.
+
+The local assertion has a short linear proof. Write the 28 marked
+ties as a homogeneous system in the 35 coefficients. For labels
+$0,2$ there are three old times $a,b,c$ and two new times $d,e$.
+The five rows involve just five coefficient differences and have a
+nonzero null vector. In particular their times satisfy
+\[
+     d^2+de+e^2-(a+b+c)(d+e)+ab+ac+bc=0 ,
+\]
+by subtracting the values of $(t-a)(t-b)(t-c)$ at $d,e$. The full
+row rank is at most 27 and equals 27 by elimination modulo $1\,000\,003$
+with invertible denominators. Keep those five times fixed. Each
+belongs to a different one of the fourteen marked runs. Prescribe
+all fourteen widths independently near their initial values by moving
+the other endpoint on these five runs and fixing one endpoint of
+each remaining run. The dependence persists and the same 27-row
+minor remains invertible. Retain the free coefficients and solve for
+the pivot coefficients. The solution varies continuously, is rational
+on rational input and realizes the actual switches by the strict
+conditions above. Restricting to paired equalities gives the claim.
+\end{proof}
+
+There is a complementary inverse question for one comparison. Fix
+both zeros bounding a negative lobe of a polynomial of degree at most
+three. By an affine change of time and positive scaling the profile is
+\[
+     W_\eta(t)=(t^2-1)(1+\eta t),\qquad -1\le\eta\le1 .
+\]
+For a time $y$ on the strictly increasing arm let $x_\eta(y)$ be
+the other time in the lobe at the same height. A right interval
+$[y,z]$ records a left width $x_\eta(y)-x_\eta(z)$.
+
+\begin{proposition}[Two width observations]\label{prop:two-widths}
+Two such observations with $y_1<y_2$ and $z_1<z_2$ determine the
+profile up to scale whenever both are admissible. In particular two
+different starts with the same displacement suffice. One observation
+can fail.
+\end{proposition}
+\begin{proof}
+The minimum is at $c_\eta=\eta/(1+\sqrt{1+3\eta^2})$. For
+$c_\eta<y<1$ put $D_\eta=1-2\eta y+\eta^2(4-3y^2)$. Division by
+$x-y$ in the equal-height condition gives
+\[
+ x_\eta(y)=\frac{-1-\eta y+\sqrt{D_\eta}}{2\eta},\qquad
+ x_\eta'(y)=-\frac12-\frac{1+3\eta y}{2\sqrt{D_\eta}},
+ \qquad \partial_\eta x_\eta'(y)=\frac{-2(y-\eta)}{D_\eta^{3/2}} .
+\]
+The positive root gives the left point, and $x_0(y)=-y$ by continuity.
+For $a<b$ let $\Delta=x_b-x_a$ on the common arm. If $b\le0$, then
+$y>c_b\ge b$ so $\Delta'<0$. Otherwise $y>0$. Write
+$B_\eta=1+3\eta y$. Where $B_a\le0$ we have $\Delta'<0$. Else the
+sign is that of
+\[
+ \frac{B_a^2D_b-B_b^2D_a}{4(b-a)}
+                =(a+b)(1-3y^2)-2(1-3ab)y.
+\]
+For $a+b\le0$ the right side is convex, nonpositive at zero and
+negative at one. For $a+b>0$ it has one positive root and changes
+from positive to negative. The possible region $B_a\le0$ is a final
+interval. Hence $\Delta$ is strictly monotone or has one strict
+maximum with monotone arms. An equality $\Delta(y)=\Delta(z)$ with
+$y<z$ requires opposite arms. As $y$ increases, its matching $z$
+must decrease. The two ordered observations therefore cannot agree
+for different profiles.
+
+At $y=3/5,z=4/5$ the two roots of
+$29124\eta^2-42875\eta+15000=0$ are admissible and both give width
+$8/25$. Indeed they lie in $(1/2,5/7)$ and $(5/7,9/10)$.
+The square roots at $z$ and $y$ are respectively
+$5/11+202\eta/275$ and that quantity plus $11\eta/25$,
+as follows by squaring and reducing modulo the quadratic.
+\end{proof}
+
+The degree restriction is essential. Put
+$W_{a,b}=(t^2-1)(1+at+bt^2)$ and fix displacement $1/10$.
+There is an open set of ordered start pairs for which two
+distinct, asymmetric, strictly convex quartics give the same
+two widths. Indeed take parameters
+$P=(9/25,23/25)$ and $Q=(11/30,19/40)$.
+Both second derivatives have positive minimum
+$2(1-b)-3a^2/(4b)$, and both profiles increase from $2/5$ to $1$.
+For the width of $P$ minus that of $Q$, the signs at the ends of
+$10^{-4}[4357,4358]$ are $-,+$, and at those of
+$10^{-4}[8187,8188]$ they are $+,-$. Continuity gives a pair of
+coincidences. On the two intervals the width gradients in the
+parameters of $Q$ have signs $(-,+)$ and $(+,+)$, respectively.
+Thus the Jacobian in these parameters is invertible. Vary the two
+starts and solve for $Q$ by the implicit function theorem.
+\ifproofdetails
+Here are reproducible rational bounds for these tests. Bisect
+$[-1,2/5]$ 32 times for the left point $x$ at each endpoint $y$
+and its translate. Keep the half bracketing the change from
+$W(t)>W(y)$ to $W(t)\le W(y)$. Interval subtraction gives the
+stated signs with absolute differences above $10^{-6}$. On
+each entire interval enclose $x$ by reversing the endpoint bounds.
+Implicit differentiation gives
+\[
+ (\partial_a x,\partial_b x)=\frac{y-x}{W'(x)}
+ \bigl(x^2+xy+y^2-1,\ (x+y)(x^2+y^2-1)\bigr).
+\]
+Use monotonicity to bound $W'(x)<0$ at the two extremes of $x$.
+Interval products in this formula and subtraction of the translated
+values give the stated signs with absolute values above $1/100$.
+\fi
+
+There is still local recovery close to the even profiles. Take
+$b$ in a fixed compact interval in $(-1,1)$ and fix any two
+ordered pairs $0<y_i<z_i<1$ as in the proposition. For all
+sufficiently small $|a|>0$ the two widths determine $(a,b)$
+within this region. At $a=0$ the left point is $-y$ and
+$W'(t)=2tC_b(t)$ with $C_b(t)=1+b(2t^2-1)>0$ on $[-1,1]$.
+Thus the unique minimum and admissibility persist uniformly.
+Subtract $z_i-y_i$ from width $i$ to obtain an analytic contrast
+$aU_i(a,b)$. Differentiating at $a=0$ gives
+\[
+             U_i(0,b)=
+ \frac{(1+b)(z_i^2-y_i^2)}{C_b(y_i)C_b(z_i)}>0 .
+\]
+At fixed small first contrast solve uniquely for $a$ as a
+function of $b$. At zero contrast the logarithmic derivative of
+$U_2/U_1$ along this solution is the sum of
+$(2t^2-1)/C_b(t)$ over $y_1,z_1$ minus the sum over $y_2,z_2$.
+It is uniformly negative by strict increase in positive $t$.
+This persists at small contrast. The ratio of the two nonzero
+contrasts now determines $b$, and the first determines $a$.
+At $a=0$ all these even profiles have identical widths.
+\sources{The envelope and quartic interval certificates are
+checked in \file{verify_cubic_seven.py}.}

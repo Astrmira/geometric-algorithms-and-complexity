@@ -1,0 +1,50 @@
+One source already distinguishes two dimension thresholds. Here
+only the table between designated candidates and a disjoint list of
+targets is prescribed. Other rows, including steps via the targets
+themselves, are unconstrained.
+
+\begin{theorem}[Dimension of a first-step table]\label{thm:step-table}
+Let $A$ be the sign matrix with a positive entry for each allowed
+strict improvement. Append a negative column, then a positive row
+including the corner, to get $B$. The least real Euclidean dimension
+for distinct labeled sites is $\max(1,\operatorname{signrank}(B)-1)$.
+For $m\ge2k+1$, $k\ge1$, the table of all subsets of at most $k$
+of the $m$ candidates has dimension $2k$. Adding their complements
+raises it to $2k+1$.
+\end{theorem}
+\begin{proof}
+With source zero, invert $q_i$ to $v_i=2q_i/\|q_i\|^2$.
+A target $t$ accepts it exactly when $v_i\cdot t>1$.
+Slightly contracting all targets makes negative entries strict
+while preserving positives. Rows $(v_i,-1)$ and columns $(t,1)$,
+with the origin column and last-coordinate functional, give the
+upper bound on sign rank. Conversely, take a real factorization of
+a matrix with signs $B$ of minimum rank $r$. Positively scale its
+column vectors so the last row takes value one on all of them.
+In this affine space of dimension $r-1$ put the appended column at
+zero. Each original row has negative constant term and can be scaled
+to $v_i\cdot t-1$. A small perturbation preserves all strict signs
+while making inversion possible and labels distinct. The rank-one
+case has only negative original entries and fits on a line.
+
+For $d=2k$ and $|S|\le k$ write
+\[
+ p(x)=\tfrac12-(x-m-1)^{2(k-|S|)}\prod_{a\in S}(x-a)^2
+     =\sum_{j=0}^d p_j x^j .
+\]
+Take $v_i=(1,i,\ldots,i^{d-1})/i^d$ and
+$t=(p_0,\ldots,p_{d-1})$. Then $v_i\cdot t-1=p(i)/i^d$.
+For both choices of sign use $v_i=(1,i,\ldots,i^d)$ and
+$t=(1,0,\ldots,0)\pm(p_0,\ldots,p_d)$. These explicit rational
+coordinates use $O(k\log(m+1))$ bits per coordinate, also after
+inverting the candidates.
+
+In dimension $d'<2k$, Radon partition of $d'+2$ candidates after
+inversion gives a side of size at most $k$ whose convex hull meets
+the other side, impossible for the corresponding sparse column.
+In dimension $2k$ partition $2k+1$ inverted candidates together
+with zero. If the side avoiding zero has size at most $k$, choose it.
+Otherwise choose the complement of the at most $k$ candidates on
+the side containing zero. Both choices would strictly separate
+the two sides since zero is always negative.
+\end{proof}

@@ -3,7 +3,7 @@ A distance reading, a relative lead over competing actions and an
 empirical rank use different units. Two tests make the distinction
 quantitative.
 
-\subsection{The first divergent decision}
+\subsection{Decisions, first visits and parameter intervals}
 Fix a deterministic search with fixed initial state and candidate
 set at each state. The state includes all history affecting actions
 and transitions, including any queue. Stopping is an action or an
@@ -58,6 +58,10 @@ their oscillation to meet or exceed the true gap on the exact path.
 With shared random errors the probability of divergence is bounded
 by the union of those events along that path, with no independence
 requirement. Neither test estimates the probability of later reunion.
+
+\input{chapters/15-visits}
+
+\input{chapters/15-bond}
 
 \subsection{A common sample for ranks}
 For $N\ge2$ distinct database sites, a graph and $L$ database targets,

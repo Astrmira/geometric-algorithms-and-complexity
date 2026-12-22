@@ -107,7 +107,7 @@ protection of all candidates of each witness row.
 \fi
 \sources{The \frontierdir{a2-exact-near-matching-budget}{excess-incidence algorithm} and the \frontierdir{a2-axis-menu-exact}{minimal-row test}.}
 
-\subsection{Ordered sites and convex arcs}
+\subsection{Ordered sites, crossings and the cost of planarity}
 In a strict Robinson order $p_i$, for $i<j<k$ the outer distance
 strictly exceeds both inner distances. Only a right candidate can
 pay the immediate right target. Such a candidate pays all targets
@@ -164,25 +164,11 @@ branches, charging shared edges once. Each remaining edge pays
 at most two demands in all, so matching completes the proof.
 \end{proof}
 
-For unit costs on a circle, the cyclic tour works. Any feasible
-tree must be the tour with a unique edge removed. Indeed its two
-or more leaves must be exceptional, hence there are exactly two
-adjacent leaves and the tree is a path. Orient the circle with gap
-$g$ from leaf $s$ to leaf $t$. The interior sites occur from $t$
-to $s$. Each interior site needs its two incident edges for
-different directions. An edge between interior sites paying the
-same direction at both ends would require two gaps summing to
-more than $\pi$ by the angle formula. Those gaps exclude the
-two adjacent gaps of $t$ for the forward direction, or of $s$
-for the reverse direction. For opposite directions the joining
-arc must be shorter than twice each endpoint gap on that arc, so
-it has no intermediate site. The interior path is therefore in
-cyclic order. Crosswise attachment of $t$ to the last interior
-site with gap $h$ to $s$ would require $g<h$ at that interior
-site and $g>h$ at $t$. Thus deleting $st$ is feasible exactly
-when the other neighbors $p$ of $s$ and $q$ of $t$ satisfy
-$d(p,t)<d(s,t)$ and $d(q,s)<d(s,t)$. Otherwise the optimum is $n$
-if no deletion works.
+\input{chapters/19-plane-caps}
 \sources{The \frontierdir{a2-cocircular-weighted-exact}{ordered case} and the \frontierdir{a2-antipodal-convex-arcs}{farthest-point criterion}.}
+
+\input{chapters/19-crossing}
+
+\input{chapters/19-annular-prices}
 
 \input{chapters/19-cartesian}

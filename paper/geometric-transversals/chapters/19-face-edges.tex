@@ -1,0 +1,185 @@
+The fractional cover has a related sensitivity question. Complement
+its coordinates and write
+\[
+ Q(G)=\{x\in[0,1]^V:x_i+x_j\le1\ (ij\in E)\}.
+\]
+Let $F(G)$ maximize the unit sum on $Q(G)$. In the presence of a
+perfect matching its value is always $|V|/2$, attained at all halves.
+How many new edges must act together to change the dimension of this
+face while the value stays fixed?
+
+\begin{theorem}[A minimal drop in dimension]\label{thm:matching-face}
+Suppose $d=\dim F(G)>0$, $G$ has a perfect matching, and a set of
+$k$ new edges first lowers the dimension, in the sense that no
+proper subset does so. Then $k\le d+1$, and $k\le d$ if $G$ is
+connected and $d\ge2$. In the latter equality case the resulting
+face is either a nondegenerate segment or the all-half point.
+Both occur for every $d\ge2$, even with an unchanged unique perfect
+matching.
+\end{theorem}
+\begin{proof}
+Center at half and work in the $d$-space parallel to the old face.
+Every edge gives a linear form $y_i+y_j\le0$. Omit zero forms.
+Full dimension is equivalent to simultaneous strictness of these
+inequalities, by averaging and scaling into the boxes. Failure is
+equivalent by strict separation to zero in the convex hull of the
+forms. A minimal such list is affinely independent with positive
+coefficients and includes every new form. Thus $k\le d+1$.
+If $k=d+1$ the new forms positively span the dual space. The
+negative of any nonzero old form is a conic combination of at most
+$d$ new forms, contradicting minimality. Hence every old edge
+is identically tight, leaving at most one free variable in a
+connected graph by alternating along paths.
+
+At $k=d$, a minimal dependence using an old form spans the whole
+dual and forces zero. Otherwise the new forms positively span a
+hyperplane. Its annihilator is a line. No nonzero old form can
+lie in the hyperplane, and no two can take opposite signs on
+the line. In either case an old form or a positive combination
+could be cancelled by at most $d-1$ new forms. Thus a nontrivial
+segment survives. The dimension-one exception is real. On the
+six-cycle numbered from zero, $02$ and $35$ impose opposite
+half-intervals. They preserve exactly the two original matchings
+since using both would leave nonadjacent vertices $1,4$.
+
+For sharpness start with two triangles joined by one edge.
+The ordinary perfect matching is unique. Both triangles support
+the fractional matching of weight $1/2$ on each triangle edge,
+forcing all six coordinates to half at optimum. Fix a vertex $p$
+there. Each additional matched pair contributes centered values
+$a_i,-a_i$, so signed sums below specify actual edges, using $p$
+as the zero endpoint for unary forms. All forms are bounded above
+by zero.
+
+For a segment take $d-1$ pairs and a further pair $w,-w$.
+Include old edges for $w$ and $w+a_i$ for all $i$. Insert
+\[
+ -a_1,\quad a_1-a_2,\ \ldots,\ a_{d-2}-a_{d-1},\quad a_{d-1}.
+\]
+Together they force all $a_i=0$, leaving $-1/2\le w\le0$.
+Omitting any one permits strictness of the rest by taking their
+values negative, then taking $w$ sufficiently negative and scaling.
+For a point use $d$ pairs and old edges $-a_1$ and $-a_1-a_i$
+for $i\ge2$. Insert the basis $a_i-a_{i+1}$ for $i<d$ and $a_d$.
+Their sum is $a_1$, so all are forced to zero. Give any omitted
+basis entry value $4d+1$ and all others value $-1$ before scaling
+to witness strictness. In both constructions the old graph is
+connected. The mate of $w$ forces that pair where present.
+All other links to the triangles meet $p$, so parity precludes
+using one in an ordinary perfect matching. Among free pairs no
+edge joining two negative ends can then be used since no edge joins
+two positive ends. The remaining ordered chain forces the original
+matching from its last positive end backwards.
+\end{proof}
+
+The same centered coordinates describe the cost of implementing
+conflicts by projection. Take a wheel, give every rim vertex and
+the hub a private matched leaf, and call the nonleaf vertices
+original vertices. Select rim terminals with at least one unselected
+rim vertex between consecutive terminals. Color them $A,B$, both
+nonempty, in $r$ circular runs of each color. Require the projection
+of the new optimal face onto the old sites to equal the old face
+with \emph{every} cross-color conflict $x_a+x_b\le1$ imposed.
+The old graph must remain induced. Add new vertices in matched
+pairs, retaining the specified old matching. Here planarity allows
+any embedding.
+
+\begin{theorem}[The price of alternating boundary runs]\label{thm:rim-runs}
+The minimum number of additional matched pairs in a planar
+realization is exactly $r$ if additional perfect matchings are
+allowed. For $r\ge3$ a realization with a unique perfect matching
+is impossible.
+\end{theorem}
+\begin{proof}
+Write $\bar v$ for the matched mate. Centering gives
+$y_{\bar v}=-y_v$, and every edge $uv$ gives arcs
+$u\to\bar v$ and $v\to\bar u$ denoting weak order. Complement
+reverses paths. A partial assignment on matched pairs respecting all
+induced path orders extends. Take $l_v$ to be the maximum of
+$-1/2$ and assigned values reaching $v$, allowing empty paths.
+Then $(l_v-l_{\bar v})/2$ has the required orders and values.
+
+The only nonidentity orders on old sites valid throughout the
+target are from original vertices to mates of conflicting original
+vertices. This follows by setting all originals slightly negative,
+then making a single one or a nonconflicting pair positive at the
+same magnitude. Every demanded cross-color pair must therefore
+have a path from its $A$ terminal to the mate of its $B$ terminal.
+Otherwise both could be made positive by the extension formula.
+No old site can occur internally on such a simple path, as it
+would have to be both a leaf and an original vertex. Choose one
+representative per run and such paths for all cross pairs.
+Their directed union uses at most one orientation of each new
+pair. Using both would, by reversing and complementing one prefix,
+imply a conflict within $A$ or a unary bound. Expand an arc
+$u\to v$ by the edges $u\bar v,\bar v v$, dropping the last
+matching edge at the destination. This gives physical paths in
+the rim disk. Indeed in any embedding of the wheel the other
+faces are triangles and the terminal endpoints are nonconsecutive.
+A meeting away from the ends now gives a common directed vertex
+by consistency of orientations.
+
+A strongly connected component of this directed union that
+receives $s$ sources and reaches $s$ sinks alternating on the
+rim needs at least $s$ pairs. To see this, a nontrivial component
+expands to a 2-connected graph. Its directed cycles give alternating
+cycles sharing a full matching edge whenever they share a directed
+vertex, and these cycles cover the component in a connected chain.
+Its outer boundary is therefore a simple cycle. Stop incoming paths
+at their first entry and start outgoing ones at their last exit.
+The external incoming and outgoing networks are disjoint, since
+a common directed vertex would belong to the component. They
+meet opposite ends of its matched pairs. In each connected piece
+of either network take a tree to one of its boundary contacts.
+Parallel copies along a thin neighborhood of the tree give disjoint
+arcs to that contact, allowing repeated ends. Disjoint arcs across
+an annulus preserve cyclic order, so $2s$ alternating rim contacts
+require at least $2s$ distinct inner vertices. For a singleton
+component the two ends of its matching edge separate the two
+networks, impossible for $s\ge2$ by the disk crossing rule.
+
+For $r\ge3$ choose a representative path from $a_0$ to $b_0$
+whose open boundary arcs contain respectively
+$k=\lfloor(r-1)/2\rfloor$ and $l=r-1-k$ representatives of each
+color. On this directed path, for each source on the first arc take
+its earliest reachable internal vertex, and for each sink on the
+other arc the last vertex reaching its mate. Each such source--sink
+path crosses the chosen path. Thus the maximum of the first indices
+is at most the minimum of the last. A vertex between them receives
+all these sources and reaches all these sinks. Exchange the two
+arcs to get a second vertex. If they lie in one component it serves
+all $r$ pairs of representatives, including the ends. Otherwise the
+earlier component reaches all sinks and receives at least $k+1$
+sources. The later one receives all sources and reaches at least
+$k+1$ sinks. Select alternating contacts by taking one opposite
+representative between successive chosen ones. The components
+together cost at least $2(k+1)\ge r$. In either case a nontrivial
+component is necessary, so an alternating cycle gives another
+perfect matching. For $r=2$ one pair would connect the two $A$
+contacts and the two $B$ contacts by disjoint trees, an impossibility.
+For $r=1$ the old projection alone is insufficient.
+
+Conversely use an inner cycle of $2r$ vertices in run order,
+matching successive pairs. Attach each run by a fan to the
+corresponding cycle vertex. At optimum the cycle values alternate
+between $-z,z$ in centered coordinates, with $-z$ at $A$ fans.
+The interval $\max_A y_a\le z\le-\max_B y_b$ is nonempty exactly
+for the desired conflicts. For $r=1$ use a single edge in place
+of the cycle. The old leaves can be placed locally.
+\end{proof}
+
+Even three new conflicts can distinguish pairwise from simultaneous
+realizability. On a six-rim wheel with private leaves but no spacers,
+ask for $03,14,25$. Any two use one pair, grouping the two adjacent
+terminals of one parity class \emph{among the four retained terminals}
+at one end and the other class at the other end. The two extra
+cross conflicts are rim edges, and the private leaves preserve
+uniqueness. For clarity, for $03,14$ the groups are $\{0,4\}$
+and $\{1,3\}$. For all three, the paths from even to odd sites
+meet pairwise by alternation. In the acyclic graph of strongly
+connected components, sort one meeting per pair topologically.
+The middle meeting receives all three sources and reaches all
+three sinks, since consecutive meetings share a directed path.
+The same boundary argument forces three pairs and another matching.
+The inner hexagon realizes the projection since the six old rim
+edges and three new conflicts give precisely all even--odd pairs.

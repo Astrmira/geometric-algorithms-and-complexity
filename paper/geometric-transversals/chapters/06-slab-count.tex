@@ -1,0 +1,78 @@
+\begin{proof}[Proof of the upper bound]
+We use Rubin's slabs, near-tangent directions and short edges
+\cite{RubinPlane}. We choose a cut and a disjoint family of
+intercepts before sampling the partition. The windows have already
+been fixed when we make these choices. This allows both an average
+crossing bound and a pointwise bound on the number of hulls using
+any partition vertex.
+
+\emph{Setup.} Put $n=|P|$, $k=\lceil n/R\rceil$, $T=\lceil\log_2(2R)\rceil$. It suffices to hit every $K=\operatorname{conv} S$ for $S\subseteq P$ of size $k$. We may assume distinct horizontal coordinates, no three points collinear, and $n$ arbitrarily large for each fixed $R$. To see this, replace each point by equally many nearby generic copies. The set of all copies of an original $S$ is still heavy. For sufficiently small perturbations every originally empty intersection of the finitely many designated hulls remains empty, by compactness. Each new piercing point can therefore be replaced by a common point of the corresponding original hulls.
+
+Split the points in increasing horizontal coordinate into $B$ balanced coarse slabs, each divided into $s=2^{\lceil\log_2(M T^3)\rceil}$ balanced fine slabs. Use vertical boundaries avoiding $P$. The constants $B,C,M$ are large and chosen in that order. Recursively handle every $S$ with at least $k/100$ labels in a coarse slab or at least $k/(CT)$ in a fine slab. Take a strong $h/n$-net for triangles with $h=\eta k/(T\sqrt R)$ for a small constant $\eta>0$. Its size is $O((n/h)\log(2n/h))=O(R^{3/2}T^2)$ by the VC bound for triangles~\cite{HW87}. Every triangle contained in a remaining $K$ contains fewer than $h$ sample points. Take $n$ sufficiently large to have $h>2$.
+
+\emph{Angular windows.} For any remaining $S$, a coarse slab $\tau$ contains at least $k/(3B)$ of its middle half in horizontal order. The coarse crowding bound leaves at least $k/8$ labels on either side of $\tau$. Pick labels $p,q$ on the left and right, respectively. At least $k/(6B)$ labels in $\tau$ lie on one side of $pq$, say above, reflecting the vertical coordinate for the other case. Let $Q$ be all labels of $S$ in $\tau$ above $pq$.
+
+For $u\in Q$ let $E_u$ consist of $p$ and the points of $Q$ in strictly earlier fine slabs, and $G_u$ of $q$ and the points of $Q$ in strictly later fine slabs. Call $u$ eligible if it is above every segment joining $E_u$ to $G_u$. At most $2h$ labels per fine slab fail this test. Indeed, $E_u,G_u$ are fixed within the slab. The upper hull of their union spans it with one edge. All failing labels are between that edge and $pq$, hence in the convex hull of its endpoints and $p,q$, covered by two triangles inside $K$.
+
+Writing $m(u,v)$ for slope, define for eligible $u$
+\[
+ \theta_u=\min_{a\in E_u}m(a,u),\qquad
+ W_u=\{w\in P\cap\tau:x_w>x_u,\ m(u,q)\le m(u,w)\le\theta_u\},
+                 \qquad D_u=|W_u|.
+\]
+The ground set in the window is the full sample in the fixed coarse slab. For eligible $u,z$ in strictly increasing fine slabs, $m(u,q)<m(u,z)<\theta_u$ and $\theta_z\le m(u,z)$. Hence $z\in W_u$ and $W_z\subset W_u$. More precisely, each $w\in W_z$ lies above or on $zq$ and below or on the extension of $uz$, with $x_z<x_w<x_q$. It satisfies $m(u,q)\le m(u,w)\le m(u,z)$. For any vertical line $L$ between $u,z$ this implies
+\[
+                         uw\cap L\subseteq K\cap L,                 \tag{W8}
+\]
+since the crossing lies between those of $uq$ and $uz$. The point $w$ itself may lie outside $K$.
+
+For any set $A$ of eligible points, consider ordered pairs $u,v\in A$ in the same fine slab with $x_u<x_v$. At most $3h|A|$ pairs have $v\notin W_u$. Indeed, for $m(u,v)<m(u,q)$ and fixed $u$, all such $v$ are in triangle $puq$. For $m(u,v)>\theta_u$ and fixed $v$, each such $u$ is below a chord from $E_u$ to $v$. Use the highest of these chords in the slab, namely the one of smallest slope to $v$. All those $u$ are in the hull of the two chord endpoints and $p,q$. The bounds are respectively $h$ per $u$ and $2h$ per $v$.
+
+\emph{Choosing the cut.} There are $\Omega_B(k)$ eligible labels since $s h=o(k)$ as $R\to\infty$. Withhold the rightmost quarter. For every retained $u$ there are still $\Omega_B(k)$ eligible labels strictly later in fine-slab order, by the fine crowding bound. Therefore $c_B k\le D_u\le n$ for a constant $c_B>0$. Group the retained labels by $D_u\in[2^j,2^{j+1})$, into $O_B(T)$ types. The spans in fine-slab indices of distinct types have disjoint interiors since the windows are nested across strictly ordered slabs. Their lengths sum to at most $s$. For each type choose a label $z$ in its last occupied fine slab. Remove all labels in that final slab of this type from consideration as left endpoints. This costs at most $O_B(T)k/(CT)$ labels in total. Choose $C$ large enough that at least $c'_B k$ candidates remain.
+
+Use the dyadic tree on the $s$ fine slabs in $\tau$. For each candidate $u$ write $d_u\ge1$ for the fine-slab index difference from $u$ to its chosen $z$. Take the power of two $b\le d_u<2b$ and assign $u$ to the dyadic block $I$ of $b$ slabs containing it. The right boundary $L$ of $I$ separates $u$ from $z$. At each scale each type uses at most two blocks because the possible indices of $u$ occupy $b$ consecutive positions.
+
+Write $w=b/s$ and fix a sufficiently small constant $a_0>0$. Define
+\[
+       \xi(w)=a_0\begin{cases}w,&w\ge1/T,\\
+                              (wT)^{1/8}/T,&w<1/T.\end{cases}
+\]
+Some type and block receive at least $\xi(w)k$ candidates. Otherwise sum the thresholds. At $w\ge1/T$ the sum of used widths per type is bounded by a constant times its span divided by $s$, by geometric summation. At smaller widths the sum of $(wT)^{1/8}/T$ per type is $O(1/T)$. Accounting for both possible blocks per type and scale gives $O_B(a_0 k)$ labels overall, a contradiction.
+
+For each $K$ fix such a block and type. Let $A_K$ be its assigned candidates and $z_K$ the later label of this type. For all $u\in A_K$ we have $D_{z_K}\ge D_u/2$. Group the hulls only by $\tau$, reflection choice and $I$, keeping all types together. Put $n_I=|P\cap I|\le2wn$.
+
+\emph{Partitioning for disjoint intercepts.} For one such group let $\mathcal K$ be any subfamily with pairwise disjoint intercepts on $L$, of size $m$. The maximum such size is the piercing number on $L$, by the greedy algorithm repeatedly taking the smallest upper endpoint of a remaining closed interval. Every point belongs to at most $8R$ members of $\mathcal K$. Indeed, for a point to the left of $L$, the right-hand label sets of all members containing it are disjoint, since a common label would give a common crossing on $L$. Each has at least $k/8$ such labels. The other side is symmetric, and a point on $L$ belongs to at most one member. The $m$ supporting lines of the base edges $pq$ are distinct since their crossings on $L$ belong to the intercepts.
+
+For integer $r\ge s$ with $n_I\ge r^2$, suppose $m>Rr$. We claim there is a partition of $I$ refining the fine slabs, with at most $2n_I/r^2$ sample points per open cell and at most $2r$ sample points on the boundaries, such that
+\[
+ \sum_{K\in\mathcal K}
+  \#\{\text{open cells containing points of }P\cap K\cap I\}
+                      =O(mr+Rr^2).                                 \tag{W9}
+\]
+Choose $r$ of the base lines uniformly without replacement. Use their arrangement with the fine boundaries inside $I$, clipping in a large box enclosing all hulls in its interior. At most $2r$ labels lie on sampled lines. For each $u\in P\cap I$ prescribe a slightly larger horizontal coordinate $x'_u$ preserving the order and slab, avoiding abscissas of pair intersections of base lines. Also require $(x'_u,y_u)$ to stay on the same side of each base line not through $u$ as $u$ itself. These choices are possible by finiteness.
+
+In each open cell sort labels horizontally. Select every $b_0=\lceil n_I/r^2\rceil$-th label with a uniformly random phase, and at each selected $x'_u$ run a vertical wall from the floor to the roof of the cell. There are $O(r^2)$ walls and at most $b_0$ labels per resulting open cell. For fixed $u$, in the order of heights of all $m$ base lines at $x'_u$, the expected number of unselected lines up to the nearest sampled line on either side of $y_u$ is at most $m/(r+1)$ on each side. Indeed the probability of missing the first $j$ positions of a fixed list is $\binom{m-j}r/\binom mr$, and one can truncate the list at the boundary. Thus including the two possible boundary lines gives $O(m/r)$ expected crossings for the potential wall. Skipping $u$ on a sampled line only decreases this estimate. Given the arrangement, each potential wall occurs with probability at most $1/b_0$. Overall the expected wall-line crossings are $O((n_I/b_0)m/r)=O(mr)$. Fix a realization at most this large.
+
+When the $O(r)$ full lines including fine boundaries are inserted, the trace of a new line in any given $K$ is an interval. The number of pieces cut out of it is at most one plus its intersections with preceding lines inside $K$. Thus initial cell visits are bounded by $1+O(r)$ plus the number of line-pair intersections in $K$, counted with multiplicity. Each added vertical wall increasing the number of visits meets $K$. The base edge of $K$ spans every abscissa in $I$. Convexity on the vertical through the wall implies that the wall either meets this base edge or has an endpoint in $K$. There are $O(r^2)$ line-pair intersections and wall endpoints, each used by at most $8R$ members. Together with the wall-line bound this proves (W9).
+
+\emph{Counting pairs.} Take
+\[
+                 r=\left\lceil\sqrt R\min\{1,\sqrt{wT}\}\right\rceil .
+\]
+Since $w\ge1/s$ and $s=O_M(T^3)$, we have $r\ge s$ for all sufficiently large $R$. Also $r/\xi(w)=O_{a_0}(T\sqrt R)$, so $\eta$ may be fixed small enough to have $h\le c\,\xi(w) k/r$ for any required absolute small constant $c>0$.
+
+When $m>Rr$, by (W9) at least half the members visit $O(r)$ open cells. For each, let $a=|A_K|\ge \xi(w)k$. At most $2r$ of its candidates are on boundaries. By Cauchy–Schwarz there are $\Omega(a^2/r)$ ordered left-to-right pairs in common open cells, since $n$ may be taken arbitrarily large for fixed $R$. They lie in common fine slabs. Deleting the at most $3ha$ pairs with $v\notin W_u$ leaves $\Omega(\xi(w)^2 k^2/r)$ usable pairs.
+
+Fix a pair $(u,v)$ and a type $J\le D_u<2J$. Each time it is counted, $W_u$ is a consecutive segment of length below $2J$ containing $v$ in the fixed angular order at $u$ of the sample points of $\tau$ to its right. All these segments use fewer than $4J$ possible entries altogether. Each contains $W_{z_K}$ of size at least $J/2$. By (W8) every entry of the latter set gives an edge from $u$ crossing the corresponding intercept on $L$. These sets of entries are disjoint for distinct members. Thus a pair is charged only $O(1)$ times per type and $O_B(T)$ times altogether. All cells together have $O(n_I^2/r^2)$ pairs. Including the case $m\le Rr$, we obtain
+\[
+               m=O_B\left(Rr+\frac{T R^2}{r}(w/\xi(w))^2\right).
+\]
+
+\emph{Summation.} There are $1/w$ blocks per width for each fixed coarse slab and reflection. Over $w\ge1/T$ the bound sums to $O(R^{3/2}T^2)$, using $r\asymp\sqrt R$ and $w/\xi(w)=1/a_0$. Over $w<1/T$ put $x=wT$. Then $r\asymp\sqrt{Rx}$ and $w/\xi(w)=x^{7/8}/a_0$. After multiplying by $1/w$ the two terms are $O(R^{3/2}T x^{-1/2})$ and $O(R^{3/2}T^2 x^{1/4})$. Since $x\ge T/s\ge1/(2MT^2)$ the geometric sums are $O_M(R^{3/2}T^2)$.
+
+Let $f(R)$ be the worst-case minimum size. Accounting for the two crowding cases and the triangle net gives
+\[
+       f(R)\le B f(200R/B)+Bs f(2CT R/(Bs))+O(R^{3/2}T^2).
+\]
+The coarse and fine slab sample sizes are at most $2n/B$ and $2n/(Bs)$ respectively. Against the induction bound proportional to $R^{3/2}T^2$, the two recursive coefficients are at most $200^{3/2}/\sqrt B$ and $(2C)^{3/2}/\sqrt{BM}$. First choose $B$ to make the first below $1/4$, then $C$ for the type selection and $M$ to make the second below $1/4$. Fix $a_0$ and finally $\eta$. Both recursive arguments are between $1$ and $R/2$ for large enough $R$. Bounded $R$ needs only a bounded net. For example, use $O(R)$ vertical slabs of size below $k/4$ and take every $\lfloor k^2/32\rfloor$-th crossing of sample segments along each boundary, counted with multiplicity. Some boundary has at least $k/4$ labels of $S$ on each side, so at least $k^2/16$ crossings lie in its intercept. This proves the upper bound by induction.
+\end{proof}

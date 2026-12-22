@@ -2,15 +2,20 @@
 
 **几何算法与计算复杂性** · Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
-[英文导读](docs/README.en.md) · [主版 PDF](paper/geometric-transversals/geometric-transversals.pdf) · [完整版 PDF](paper/geometric-transversals/geometric-transversals-expanded.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25242533) · [逐项查证](docs/results.md) · [开放问题](docs/frontiers.md) · [复算](docs/verification.md) · [引用与版本](docs/citation.md)
+[英文导读](docs/README.en.md) · [主版 PDF](paper/geometric-transversals/geometric-transversals.pdf) · [完整版 PDF](paper/geometric-transversals/geometric-transversals-expanded.pdf) · [Zenodo v4](https://doi.org/10.5281/zenodo.25499008) · [Zenodo 历次版本](https://doi.org/10.5281/zenodo.25147505) · [逐项查证](docs/results.md) · [开放问题](docs/frontiers.md) · [复算](docs/verification.md) · [引用与版本](docs/citation.md)
 
 从向量检索出发，给定一个点集，最少需要多少条边，才能从任意起点沿距离严格下降的路径到达每个目标？固定起点后，每条备选边都能覆盖一组目标。怎样命中这些集合，连接了严格导航、几何横截与组合优化。
 
 [英文总稿 *Geometric Transversals across Scales*](paper/geometric-transversals/) 用 19 章和四个附录展开这些问题。[论文目录](paper/README.md) 单列五条分篇路线。[完整推导入口](paper/geometric-transversals/geometric-transversals-expanded.tex)可在同一章节内展开长证明。[复算说明](docs/proof-sources.md)列出从原始记录到结论的核验步骤。
 
-**当前工作区**　主版 449 页，详版 656 页。[142 项断言的双版页码表](docs/pages.tsv)给出正文编号、印刷页和 PDF 跳转页。[合作者材料逐项复核](docs/absorption.tsv)固定在 `bdcb7db`，按章节记录采用条件、替代结果和有限证书。[几何七组问题](docs/geometry-frontiers.md)分别列出已定结论和未解加强版。
+**当前工作区**　主版 485 页，详版 705 页。[172 项断言的双版页码表](docs/pages.tsv)给出正文编号、印刷页和 PDF 跳转页。[早期合作者材料清单](docs/absorption.tsv)固定在 `bdcb7db`，按章节记录采用条件、替代结果和有限证书。[几何七组问题](docs/geometry-frontiers.md)分别列出已定结论和未解加强版。
+
+**按问题查本版。** [第 2 问](docs/results.md#r06p)增加平面一般凸集的上下界和[局部密度结论](docs/results.md#r06d)。[第 7 问](docs/results.md#r17z)给出三维零冲突细分、一般采样界和[有序平面族](docs/results.md#r17p)的结论。两问的完整紧阶仍开放。[第 8 问](docs/results.md#r10b)已有紧阶。[第 9 问](docs/results.md#r03n)按手册定义为否，直接计数版为是。几何中最大面长至少 24 的[大阶有限修正](docs/results.md#r13f)已覆盖每个余数。算法部分区分[首次计分](docs/results.md#r15h)、[严格交换的可达区间](docs/results.md#r15d)、[无交导航](docs/results.md#r19k)、[强制分母](docs/results.md#r19z)和[平方边价](docs/results.md#r19q)。
 
 ## 从数学问题开始
+
+<details>
+<summary>第 2 问的证明笔记与尚待解决的子问题</summary>
 
 **手册第 2 问的研究进展。** 取 $R=1/\varepsilon$。平面一般凸集的[下界](notes/688_recursive_improvement_for_planar_weak_nets_and_piercing.md)为 $\Omega_\eta\!\left(\frac{R(\log R)^4}{(\log\log R)^{9/4}(\log\log\log R)^{9/16+\eta}}\right)$（任意固定 $\eta>0$），[上界](notes/276_a_polylogarithmic_loss_for_general_planar_weak_nets.md)为 $O(R^{3/2}\log^2(2R))$。三维有[截平面传递](notes/277_slicing_spatial_weak_nets_by_a_plane.md)给出的 $O(R^{5/2}\log^3(2R))$ 上界。在任意固定维数 $d\ge3$ 有[到平面的一步传递](notes/279_planar_transfer_for_weak_nets_in_every_dimension.md) $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_dR)$。高维有[五维的对数加强](notes/274_an_encoded_mean_in_quadratic_moment_lifts.md)和[六维的二次下界](notes/265_projecting_flat_queries_and_quadratic_moments.md)。
 
@@ -44,7 +49,12 @@
 
 **同时改变两个坐标时的刚性。** 如果第二问的平面上界没有固定幂次改进，则早期表在[八个射影方向之外](notes/757_at_most_one_direction_beyond_infinitesimal_projectivities.md#main)至多还有一个极小奇异方向。[固定四点标架](notes/759_a_projective_frame_and_one_coordinate_for_near_critical_tables.md#main)后，只用一个实系数的[正则关联方程组](notes/760_one_scalar_in_a_regular_projective_incidence_system_for_late_determinants.md#main)就能读出晚期长行的多层行列式。变量数和代数次数仍未压低。独立地，对 $n$ 个互异实平面点与 $n$ 条互异直线，若有 $n^{4/3-o(1)}$ 个关联，则可在两侧各保留 $n^{1-o(1)}$ 个顶点，使[联合微分核维数至多九](notes/762_nine_dimensional_rigidity_for_real_point_line_arrangements.md#main)。
 
-一般凸集的紧阶仍开放。以上进展尚未纳入两版 PDF。
+一般凸集的紧阶仍开放。第 6 章已吸收上下界主证明以及局部密度下的导线构造。其余支线可从上述笔记逐项查阅。
+
+</details>
+
+<details>
+<summary>第 7 问的证明笔记与尚待解决的子问题</summary>
 
 **手册第 7 问的三维零冲突端。** 对 $n$ 张有标号的闭三角形，$m$ 计有公共点的无序三元组。[笔记 590](notes/590_quadratic_plus_triples_exact_tetrahedral_subdivisions_for_triangles.md#main)给出 $O(n^2+m)$ 只四面体，内部两两不交并避开所有输入。允许增加顶点和公共面的不同剖分。这覆盖 $r=n$ 及 $n/r$ 有界的情形。**任意冲突预算和高维原题仍开放。**
 
@@ -126,7 +136,9 @@
 
 另有独立的次序判据。[插入红色间隔](notes/575_inserting_red_intervals_and_charging_only_blue_prefix_records.md#main)只按蓝色间隔上的前缀纪录计费。若每对真三角形有 $x$ 次横穿，其[非空蓝间隔数](notes/576_a_summable_tail_and_the_fragmentation_of_repeated_true_pairs.md#gaps)至多 $O(x^\lambda)$，其中 $0<\lambda<1$ 固定，就有 $O(n^2+m)$ 的精确分割。一般输入可改用[指定红间隔使用次数的选择数](notes/577_counting_red_assignments_with_prescribed_multiplicities_by_polynomial_capacity.md#capacity)。[单一叶室](notes/578_localizing_the_prescribed_multiplicity_obstruction_in_one_partition_leaf.md#room)的交换计数可用于研究受限的切口次序。
 
-**任意冲突门槛。** 在每份截线表中，若能分成固定多组，每组内的相交度数相差至多固定倍数，就有[目标阶切割](notes/290_degree_profiles_and_peeling_for_spatial_cuttings.md#one)。[逐层计费](notes/291_weighting_the_layers_of_a_single_face.md#cost)还允许层数无界而规模集中。[加法叠加](notes/348_fractional_face_combination_with_an_additive_cost_per_segment.md#main)将新增费用改按原段数计，[截线判据](notes/352_fractional_slice_bounds_and_recurrent_topological_obstructions.md#main)也允许分数覆盖。[三维例子](notes/292_dense_slice_packets_separating_cutting_certificates.md#result)说明覆盖范围严格超过旧分组判据。一般情形仍开放，这组结果也在两版 PDF 之后。
+**任意冲突门槛。** 在每份截线表中，若能分成固定多组，每组内的相交度数相差至多固定倍数，就有[目标阶切割](notes/290_degree_profiles_and_peeling_for_spatial_cuttings.md#one)。[逐层计费](notes/291_weighting_the_layers_of_a_single_face.md#cost)还允许层数无界而规模集中。[加法叠加](notes/348_fractional_face_combination_with_an_additive_cost_per_segment.md#main)将新增费用改按原段数计，[截线判据](notes/352_fractional_slice_bounds_and_recurrent_topological_obstructions.md#main)也允许分数覆盖。[三维例子](notes/292_dense_slice_packets_separating_cutting_certificates.md#result)说明覆盖范围严格超过旧分组判据。一般情形仍开放。第 17 章收入一般界、有序支撑族和接触图计价。其余充分条件按各自假设保留在笔记中。
+
+</details>
 
 | 研究问题 | 当前可以直接使用的结论 | 适用范围与来源 |
 |---|---|---|
@@ -150,11 +162,13 @@
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
 - **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1242 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
-- **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v3 构建说明](publications/zenodo/v3/README.md)提供两个编译入口、资料清单和文件摘要。
+- **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v4 构建说明](publications/zenodo/v4/README.md)列出本版取材、核验方法与三份文件的校验值。
 
 ## 版本与引用
 
-[Zenodo v3，2026-12-15](https://doi.org/10.5281/zenodo.25242533) 收录 291 页主版、440 页完整版和复核资料包。该次发布共用 [86 项声明的页码对照](publications/zenodo/v3/pages.tsv)。[引用格式](docs/citation.md)含 BibTeX 和定理 19.5 的定位示例。
+[Zenodo v4，2026-12-22](https://doi.org/10.5281/zenodo.25499008) 收录 485 页主版、705 页完整版和离线资料包。两版在相同章节给出手册第 8、9 问的解答和第 2、7 问的部分结果。[172 项陈述的页码对照](publications/zenodo/v4/pages.tsv)同时列出定理编号、印刷页码和 PDF 页码。[引用格式](docs/citation.md)附有 BibTeX 和定理 19.5 的定位示例。
+
+[Zenodo v3，2026-12-15](https://doi.org/10.5281/zenodo.25242533) 收录 291 页主版、440 页完整版和复核资料包。该次发布共用 [86 项声明的页码对照](publications/zenodo/v3/pages.tsv)。
 
 [Zenodo 首版，2026-12-13](https://doi.org/10.5281/zenodo.25147506) 固定了研究快照 `63bdad7`。[系列 DOI](https://doi.org/10.5281/zenodo.25147505) 指向整条版本记录。这里的总稿与新增形式证明在首版之后整理，引用时应给出实际使用的版本、章节和声明名。分篇各自保留题名、作者顺序与发布状态。
 

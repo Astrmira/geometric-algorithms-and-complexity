@@ -10,18 +10,18 @@ Language
 English
 
 Abstract
-A geometric query can ask for a single witness or an accurate count. For balls in three dimensions and axis-parallel ellipses in the plane, the worst minimum size of a strong 1/R-net is asymptotic to R ln R, even for unit balls containing a common point. On N sites at threshold r, with R=N/r tending to infinity, it is asymptotic to N(1 − exp(−ln R/r)). For halfspaces in fixed dimension d ≥ 4 the leading term is (⌊d/2⌋ − 1) R ln R. Weak nets for planar axis-parallel rectangles have linear size.
+A geometric query can ask for a single witness or an accurate count. For balls in three dimensions and axis-parallel ellipses in the plane, the worst minimum size of a strong 1/R-net is asymptotic to R ln R, with the same asymptotic for unit balls containing a common point. On N sites at threshold r, with R=N/r tending to infinity, it is asymptotic to N(1 − exp(−ln R/r)). For halfspaces in fixed dimension d ≥ 4 the leading term is (⌊d/2⌋ − 1) R ln R. Weak nets for planar axis-parallel rectangles have linear size.
 
 For ellipse axis ratios in any fixed interval of positive length bounded away from zero and infinity, the primal strong, dual strong and weak orders are R α(R), R ln(2+α(R)) and R, where α is the inverse Ackermann function. Our construction gives Θ(n α(n)) runs on an envelope of n full cubic polynomials with logarithmic-bit integer coefficients.
 
-One sequence in four dimensions attains the optimal order at every threshold for unit balls. For fixed d ≥ 2, the optimal worst-case sample size for estimating all ball frequencies to additive error η has order η^(−2d/(d+1)) (ln(1/η))^(d/(d+1)). For relative error, the proposed bound fails under the handbook definition of shallow complexity and holds under a direct bound on the trace count.
+One sequence in four dimensions attains the optimal order at every threshold for unit balls. We solve Problems 8 and 9 in Chapter 47 of the Handbook of Discrete and Computational Geometry. For fixed d ≥ 2, the optimal size of a subset estimating all ball frequencies to additive error η is Θ_d(η^(−2d/(d+1)) (ln(1/η))^(d/(d+1))) in the worst case. For relative approximation we disprove the proposed bound under the handbook definition of shallow-cell complexity and prove it under a direct count of shallow traces.
 
-Rounding with prescribed statistics gives inverse theorems for nets and for covers with shared edges. In the critical regime for modular incidence we characterize when bounded-rank scores have positive prediction advantage.
+For Problems 2 and 7 we give partial results on weak nets for planar convex sets and cuttings for triangles in space. Rounding with prescribed statistics gives inverse theorems for nets and covers with shared edges. At critical density we characterize positive prediction advantage for bounded-rank scores on modular incidences.
 
 Inscribed simplicial four-polytopes can require a fraction 1 − o(1) of their vertices to meet all facets. In each fixed dimension d ≥ 6 this holds even without simplex facets. The undirected strict navigation budget is strongly NP-complete on integer sites in the plane. In growing dimension we determine the leading integrality gaps for single-source, directed and undirected navigation.
 
 Keywords
-Strong epsilon-nets, ball discrepancy, absolute and relative approximations, inverse theorems, geometric transversals, discrete geometry, Davenport–Schinzel sequences, axis-parallel ellipses, sign rank, numerical rank, quadratic residuals, power margin, Delaunay tetrahedra, convex polytopes, navigable graphs, strong NP-completeness, integrality gaps, sum of squares, Lean 4
+Strong epsilon-nets, weak epsilon-nets, convex sets, triangle cuttings, shallow-cell complexity, ball discrepancy, absolute and relative approximations, inverse theorems, geometric transversals, discrete geometry, Davenport–Schinzel sequences, axis-parallel ellipses, sign rank, numerical rank, quadratic residuals, power margin, Delaunay tetrahedra, convex polytopes, navigable graphs, strong NP-completeness, integrality gaps, sum of squares, Lean 4
 
 Related research archive
-https://doi.org/10.5281/zenodo.25147506
+https://doi.org/10.5281/zenodo.25147505

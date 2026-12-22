@@ -1,0 +1,217 @@
+The distinction between free crossings and a plane drawing is already
+visible in the geometry of a single demand. In the latter model every
+purchased edge is a straight segment, and proper crossings are forbidden.
+For $j\ge1$ define
+\[
+ H^j=\bigcap_{|J|\le j}\operatorname{conv}\{\mathbf1_G:
+       G\text{ is plane and serves every ordered row in }J\},
+ \qquad P=\operatorname{conv}\{\mathbf1_G:G\text{ is plane and navigable}\}.
+\]
+All physical pairs are available. The same vector can have different
+convex decompositions for different $J$.
+
+\begin{theorem}[Circle and tree tests]\label{thm:circle-hull}
+On a circle, $H^2=P$ even with distance ties. At unit prices the
+ordinary covering LP, the integer problem with or without crossings,
+and every $H^j$ have a common value. For $n\ge3$ it is $n-1$ if
+the path deleting a widest angular gap navigates, and $n$ otherwise.
+\end{theorem}
+\begin{proof}
+For a consecutive gap $g<\pi$ at angles $0,g$, indirect responders
+in the two directions lie in $(g,2g)$ and $(2\pi-g,2\pi)$.
+If a different gap of size at least $g$ exists, it contains the
+possible overlap in its empty interior. The two alternatives would
+therefore cross. Hence all sides except possibly one widest side
+are forced in $H^2$. If the widest gap is at least $\pi$, the
+complementary path navigates by monotonicity of chord length on a
+semicircle. Otherwise serving the two immediate neighbor rows at
+each source suffices. Indeed an angular step $0<\phi<2g$ serving
+the next site also serves each target at displacement
+$g\le\beta\le\pi$. Use the decomposition for the remaining two
+reciprocal rows. Every constituent of positive weight contains all
+forced sides and thus navigates. This gives the vector equality.
+
+The path omitting a widest gap is a Euclidean minimum spanning tree.
+For any chord, one boundary route between its ends has angular
+length at most $\pi$ and all its sides are at most as long as the
+chord. If that route uses the omitted side, all sides on the other
+route are no longer than that side. This verifies the tree exchange
+criterion, also for the omitted side itself.
+
+In any finite metric, build a specified minimum spanning tree by
+Kruskal, ordering its edges first at ties. When $uv$ joins two
+components, every first step in the row $u\to v$ crosses between
+these components, since any point closer to $v$ is already connected
+to it. Distinct merges have disjoint pair sets, giving $n-1$ disjoint
+rows. If the tree misses $s\to t$, root it at $s$. At each merge
+take the parent-to-child row except at edges incident to $s$, where
+we take the reverse. In the former case the premerge child component
+is on the child side of the tree edge and cannot contain $s$.
+In the latter the only possible shared edge with the missed row
+is the tree edge itself, which misses it. We now have $n$ disjoint
+rows. This proves the LP lower bounds. The path or the full cycle
+gives the corresponding plane upper bound.
+\end{proof}
+
+For general plane drawings there is still an exact way to fill
+gaps in the response sets. Assume no three sites collinear. For
+$s\to t$ take the smallest closed angular interval of responder
+rays at $s$ within the open semicircle facing $t$. This semicircle
+contains them since
+$2(z-s)\cdot(t-s)>\|z-s\|^2$ for every responder $z$.
+
+\begin{lemma}[Angular intervals at every level]\label{lem:angular-rows}
+Replacing all the rows by their angular intervals leaves every
+$H^j$ unchanged. It suffices to keep all sources for each target
+that is retained.
+\end{lemma}
+\begin{proof}
+Suppose a ray to $u$ hits the interval for $s\to t$ without
+improving. It lies strictly between true responder rays. The open
+disk $D=B(t,\|s-t\|)$ cuts the line $su$ in the relative interior
+of the segment $su$, since the ray faces $t$ and $u\notin D$.
+On the open side opposite $t$ there is a responder. Choose a site
+$p$ on that side nearest to $t$. Then $p\in D$, and all responders
+for $p\to t$ are on the side of $t$. Each ray in the latter
+interval meets the segment between the two extreme responders at
+some $v$ in the smaller open disk $B(t,\|p-t\|)$ on that side.
+For a singleton use the responder itself. A site on that ray before
+$v$ belongs to the smaller disk and is therefore also on the side
+of $t$. A site beyond $v$ has the segment $pv$ on its way.
+Either way a hit crosses $su$ properly inside $D$. Thus the
+singleton interval hull for $p\to t$ forces $x_{su}=0$. All such
+false responses disappear from every positive-weight constituent of
+every block decomposition, proving the reverse inclusion. The
+forward inclusion follows from containment of each response set.
+\end{proof}
+
+\begin{theorem}[Interior sites and optional hull sides]\label{thm:plane-caps}
+With rational signed edge prices, required and forbidden edges,
+and no three collinear sites, the minimum-price plane navigable
+graph can be recovered in $n^{O(k+1)}$ rational operations for
+$k$ interior sites. The bounds for $k=0,1,2$ are respectively
+$O(n^4),O(n^4),O(n^6)$. No hull edge need be prepaid.
+\end{theorem}
+\begin{proof}
+Exclude forbidden purchases. Subtract a bonus greater than
+$2\sum_e|w_e|$ from each required edge price, check at the end that
+all were bought, and undo the bonuses. Use the global angular
+intervals of Lemma~\ref{lem:angular-rows} throughout. A gap between
+successive purchased rays is legal exactly when it contains no
+entire interval in its open interior. At a hull vertex order the
+rays from hull successor to predecessor. Missing hull sides have
+sentinel ranks $0,n$ at the corresponding extremes. For a gap $(l,r)$
+legality says
+\[
+ r\le T_s(l)=\min\bigl(\{b:[a,b]\text{ is a demand at }s,\ a>l\}
+                   \cup\{n\}\bigr).
+\]
+At an interior site unroll the circular order, copying each demand
+with its endpoints in forward order. A gap shorter than a turn uses
+the same test on this doubled list, with a sentinel beyond the end.
+Suffix minima give all thresholds. Angle order and short spans use
+only determinants and dot products.
+
+First consider a simple polygon with all its vertices on its
+boundary and no further sites inside. Each boundary edge is
+purchased, except that original hull sides may be virtual. At each
+corner test the gap from successor to predecessor in counterclockwise
+order through the polygon, including a reflex corner. A virtual
+hull side gives the corresponding sentinel. For each visible closing
+segment $ij$ store the least dissection cost on the boundary interval
+$i,\ldots,j$ and the allowed mode of $ij$, including its price.
+Consecutive indices use just the side cost. For a longer interval
+take the face on $ij$. Its other sides form an increasing chain
+from $i$ to $j$ of at least two links, each using a smaller stored
+interval. Use only internal diagonals or boundary links. In a simple
+polygon such diagonals with nonalternating endpoints do not cross,
+and the chain and its subpolygons partition this region.
+The first and last corners use $ij$. At each intermediate $s$
+a partial chain is indexed by its last link and mode. To extend it
+to a given successor of rank $l$, take the minimum over predecessor
+ranks at most $T_s(l)$ and add the new link's stored cost. Here ranks
+at $s$ are unrolled in the wedge of the original polygon, so all
+these tests refer to the same linear order. Prefix minima computed
+once at $s$ give $O(n^2)$ work per interval and $O(n^4)$ overall.
+Each purchased diagonal is charged once. The outermost closing
+side is tried in all allowed modes. Saved minimizers recover the
+graph. This includes the convex case.
+
+To see why this construction suffices for fixed $k$, add the hull
+cycle virtually to a feasible graph. The result is 2-connected.
+Indeed the graph was connected by navigation. If deleting $v$
+separated a component $C$ from the remaining hull, $C$ would
+consist of interior sites. For each hull target other than $v$,
+a closest member of $C$ could progress only via $v$. Thus $v$ is
+strictly closer to every hull target than any fixed $p\in C$ is,
+also to $v$ itself if it is on the hull. Averaging the squared
+distance differences against a convex representation of $p$ by
+hull sites gives $\|v-p\|^2<0$. Start with the hull cycle. Every
+component off the current 2-connected subgraph has two distinct
+attachments to it. Join them through that component by a simple
+path, retaining the path and repeating until all sites occur.
+Each path preserves 2-connectivity and adds at least one interior
+site. In all at most $2k$ actual edges have been added. Enumerate
+these possible sets, keeping plane 2-connected drawings on all
+sites after adjoining the hull. Their bounded faces are simple
+polygons. Charge the added edges once, use them as paid separators
+of zero further cost, and solve the faces independently. Every
+internal separator is real, so no angular gap can straddle it.
+This proves the first bound.
+
+For one interior site $q$, there must be at least two purchased
+spokes. A sole neighbor would be closer to every hull target than
+$q$, contradicting the same averaging argument. Between consecutive
+spokes $qa,qb$ the face incident to $q$ has an outer chain from
+$a$ to $b$ in hull order. A link $uv$ cuts off the convex cap of
+the intervening hull arc exactly when
+$\operatorname{orient}(u,v,q)>0$. Indeed the segment sweeps the
+short angular interval from $q$, so the complementary sweep cannot
+be used, even in a reflex sector. Precompute these caps in the
+doubled hull order by the preceding recurrence. Price each sector
+by the same chain computation with the two genuine spokes at the
+ends and the gap at $q$ tested separately. One link now suffices
+if legal. This costs $O(n^2)$ for each of $O(n^2)$ sectors.
+For each starting spoke, unroll one turn and take a shortest
+forward path back to its copy, charging each sector and its arriving
+spoke. Forbid a full-turn step. Assembly costs $O(n^3)$.
+
+For two interior sites $q,r$ first consider a purchased outer chord
+crossing $qr$. Guess this chord, charge it once and apply the
+one-site construction on each side with the chord as a real
+separator. Retain all global demand tests even for targets on the
+opposite side. This costs $O(n^6)$.
+
+Otherwise insert $qr$ in the drawing, either purchased or virtual.
+Each interior site needs a hull spoke and together they need at
+least two distinct hull attachments by the averaging argument.
+The hull, the spokes and $qr$ now form a 2-connected drawing.
+Cut the hull by the line of $qr$, from the $q$ end to the $r$
+end. On either half of the boundary in this order the $q$ spokes
+precede the $r$ spokes, allowing a double endpoint in that order.
+This is exactly the nonalternation test in the half polygon.
+Consequently there are two changes of label in the cyclic list
+of selected spokes. Contracting $qr$ for the face count alone
+gives a star in a cycle. Consecutive occurrences therefore bound
+one sector, with $qr$ on its boundary exactly at a change of
+label. A double attachment gives a triangle with empty outer arc.
+Price the same chains as before, requiring both interior points to
+lie strictly to the left of every oriented cap base. A separating
+base would cross $qr$, and conversely a cap excluding both points
+contains no other spoke endpoint in its open arc. This characterizes
+the legal caps.
+
+In a same-label sector check the actual interior gap and exclude
+the direction to the other interior site from its interior.
+If $qr$ is bought, a mixed sector tests the two gaps up to that
+edge. The cyclic shortest path enforces the stated order on each
+half, uses both labels and disallows a full-turn step. Pay $qr$
+once. If $qr$ is virtual, defer both mixed tests. For transitions
+$(q,a)$ to $(r,b)$ and $(r,c)$ to $(q,d)$ the actual gaps are
+$a$ to $d$ at $q$ and $c$ to $b$ at $r$ in forward angular order.
+Test these merged gaps, requiring two distinct spokes per label.
+Enumerate the four occurrences in order in $O(n^4)$ choices, with
+the cheapest same-label paths between them precomputed in
+$O(n^3)$ by forward scans. This handles both nonseparating cases
+in $O(n^4)$ and completes the construction.
+\end{proof}

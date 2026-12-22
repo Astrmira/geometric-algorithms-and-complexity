@@ -1,0 +1,143 @@
+What does the coordinate cost of sharing several thresholds look like
+on a single explicit sample? Let $Q_0,Q_1,Q_2,Q_3$ be
+$(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ in this order. Put
+$s_0=1$, $s_j=b_js_{j-1}$, $b_j\ge2$. Use all $4^d$ sums
+$\sum_{j=0}^{d-1}s_jQ_{i_j}$, reading the largest digit first.
+The first unequal digit dominates the tail in a differing coordinate,
+so the sites are distinct. At every prefix ask for any two of its four
+children together with all their descendants, excluding all other
+sites. Each such test is allowed its own ball.
+
+\begin{theorem}[Scale cost of a tetrahedral digit table]\label{thm:digit-base}
+For constant base $b$ the complete table exists at every finite depth
+exactly when $b\ge\beta$, where
+\[
+ \beta^2(\beta-1)(\beta-2)=1,\qquad
+ 2.17872<\beta<2.17873.
+\]
+For arbitrary $2\le b_j\le C$ supporting the table, every interval of
+$L$ successive ratios has geometric mean at least
+$\beta\exp(-O_C(1)/L)$. On intervals with $L\to\infty$ attaining the
+limiting mean $\beta$, all but $o(L)$ ratios lie in any fixed
+neighborhood of $\beta$.
+\end{theorem}
+At a level with $h$ remaining digits each parent requires hits in three
+children, giving $3\cdot4^{d-h-1}$ hits at threshold $2\cdot4^h$.
+This is an exact count for that level of the specified table. It gives a
+simultaneous factor $3/2$ over $N/r$ for balls and does not estimate
+the additional cost of other ball traces.
+
+\begin{proof}
+Normalize the current digit to unit weight. Write
+$t=t_h=\sum_{j<h}s_j/s_h$, $u=1/b_h$ for $h\ge1$, and $B=b_{h+1}$
+at a nonroot digit. Thus $t_0=0$, $t_h=(1+t_{h-1})/b_h<1$.
+A necessary inequality at every $1\le h\le d-2$ is
+\begin{equation}\label{eq:digit-test}
+ J=(B-1)(t-1)+u(t-u)<0.
+\end{equation}
+Indeed consider the five words, after a common prefix,
+\[
+ 20\,3^h,\quad21\,3^h,\quad 02\,1\,2^{h-1},\quad
+ 22\,1\,0^{h-1},\quad23\,1\,0^{h-1}.
+\]
+Only the first two should be selected. Write $f=-B+t-u$.
+With rows $(1,x)$ for these normalized sites, the alternating
+four-row minors, starting positive in the cofactor expansion, are
+\[
+ 16\big((u-1)f,-uf,t-1,-(t-1)(f+1),tf\big).
+\]
+They have signs $++---$ and annihilate affine terms. Their scalar
+product with the squared norms is $-128 fJ$ by expansion. Every
+separating ball would make this product strictly negative.
+
+For constant $b$, $(b-1)b^2J=-p(b)-(b^3-b^2+b)b^{-h}$
+where $p(b)=b^2(b-1)(b-2)-1$. This proves necessity and gives
+strictness even at the limiting root. For the varying ratios,
+substitution into~\eqref{eq:digit-test} gives
+\[
+ \frac{(1+t_h-t_{h+1})(1-t_h)(1+t_{h-1})^2}
+      {t_{h+1}t_h^2t_{h-1}}>1\qquad(h\ge2).
+\]
+Take logs on any interior interval. Use
+$\ln(1+t_h-t_{h+1})\le t_h-t_{h+1}$ and telescope. Since
+$1/C\le t_h<1$ for $h\ge1$, with $x_h=\ln(1+1/t_h)$ this gives
+\[
+ \sum_h g(x_h)\ge-O_C(1),\qquad
+ g(x)=2x+\ln(e^x-1)+\ln(e^x-2).
+\]
+The increasing strictly concave function $g$ vanishes at $\ln\beta$.
+Jensen's inequality gives the claimed bound, since
+$\ln b_h-x_h=\ln(1+t_{h-1})-\ln(1+t_h)$ and at most two end
+indices need be dropped. The gap to the tangent at $\ln\beta$ is
+uniformly positive off any neighborhood in $(\ln2,\ln(1+C)]$.
+At equality in the limit its average tends to zero, forcing $x_h$
+and hence each pair of successive $t$'s to converge in density.
+The recurrence then gives the assertion for $b_h$.
+
+\ifproofdetails
+In fact~\eqref{eq:digit-test} suffices if all bases lie in
+$[2.17,2.20]$, or if they are constant and at least $2.17$.
+After subtracting the common prefix, symmetry reduces the selected
+children to $0,1$. At the root separate by the sign of the first
+coordinate, using a ball centered sufficiently far on that axis.
+Otherwise use center $c e_1$ with $c=2B-2$. Set
+\[
+ W=c+1-t,\quad m=2u-t,\quad
+ F=(c-1+t)^2+2+2t^2,\quad G=2+W^2+2m^2.
+\]
+For $h=0$ set $m=0$. The tail lies in $t\operatorname{conv}\{Q_i\}$.
+Checking its four vertices gives the upper bound $F$ on the selected
+squared distances since $c\ge2$. Every signed scalar tail has absolute
+value at least $m$ by dominance of its first term.
+
+For sibling $2$, let $A$ be the tail weight with negative first
+coordinate. The tail is $(t-2A,U+V,U-V)$ with $|V|\le A$ and
+$|U|\ge(m-A)_+$ by completing the omitted signs. The squared distance
+minus $2+W^2$ is
+\[
+ 2U^2+2V^2+4V+4WA+4A^2
+ \ \ge\ 2(m-A)_+^2+4(c-t)A\ \ge\ 2m^2.
+\]
+Sibling $3$ is symmetric. If the preceding digit differs by a vector
+with nonpositive first coordinate, projection along that difference
+gives squared distance at least $2W^2\ge G$. Otherwise symmetry gives
+difference $(2,-2,0)$. Group the current and lower digits by negative
+second coordinate with weight $A$. Their contribution with the
+preceding difference and center subtracted is
+$(2+U+V,-W-2A,U-V)$. Now $|U+1|\ge(m-A)_+$ by completing the signs,
+since the leading sign is $\pm1$ and $2-t\ge m$. The same estimate
+with $U+1$ gives $G$.
+
+For a first difference at least two digits up, let $a$ bound all
+bases below. Projection along this difference gives squared distance
+at least $D=2((2a-3)B-t)^2$. Indeed the leading scale contributes
+twice its weight in units of $\sqrt2$, intermediate digits cost at
+most twice their weights and the remaining digits and center cost
+$1+t+c/2$. Moving the first difference farther up cannot decrease
+this bound. For the interval case take $a=2.17$ and replace $t$ by
+$1/(a-1)$ to lower bound $D-F$. The resulting quadratic is concave
+in $B$ and its endpoint values exceed $0.15$ and $0.21$ respectively.
+For constant $B\ge2.17$ take $a=B$ and $T=1/(B-1)$. At $t=T$ the
+difference increases with $B$. Indeed $2B^2-3B-T\ge(2B-3+T)/2$
+for $B\ge2$ and the former expression has derivative at least five,
+the latter numerator at most two. Thus $D>F$ in both cases.
+Finally $G-F=-8J$ for $h\ge1$ and $G-F=4c$ at $h=0$. A radius
+strictly between the bounds completes the construction.
+\else
+For sufficiency put the selected children at first coordinate $1$,
+and at a nonroot digit use center $(2B-2,0,0)$. The squared-distance
+gap to the other siblings and adjacent prefixes is at least $-8J$
+when $h\ge1$ and $8B-8$ when $h=0$. The expanded proof bounds the
+more distant prefixes separately and proves sufficiency also for
+all mixed bases in $[2.17,2.20]$ satisfying~\eqref{eq:digit-test}.
+The root separates by the sign of the first coordinate.
+\fi
+\end{proof}
+
+For example the first failure at $b=2.17872$ is depth $18$, whereas
+$b=2.17873$ works at every depth with rational coordinates and ball
+parameters of $O(\log N)$ bits. The latter follows by clearing the
+fixed denominators at each scale and taking intermediate squared
+radii. Even the root can use the same center at this base. A large
+mean alone does not suffice. Alternating $2$ and $12/5$ gives
+limiting tails $17/19$ and $15/19$, with $J=1/20$ in one phase.

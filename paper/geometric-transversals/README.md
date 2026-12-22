@@ -1,14 +1,14 @@
 # Geometric Transversals across Scales
 
-**Research** · 工作区修订于 2026-12-17
+**Research** · 工作区修订于 2026-12-22
 
 *Strong ε-Nets, Polytope Facets, and Navigable Graphs*
 
 Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
-本目录保存工作区总稿。引用结果请先查[逐项证据](../../docs/results.md)和[量词范围](../../lean/analysis/checks/Transversals.md)。[Zenodo 第三版](https://doi.org/10.5281/zenodo.25242533)收录提交 `d43c0e7` 的两份 PDF。文件摘要和输入清单见[归档说明](../../publications/zenodo/v3/README.md)。工作区后续改动另按提交定位。
+本目录保存工作区总稿。引用结果请先查[逐项证据](../../docs/results.md)和[量词范围](../../lean/analysis/checks/Transversals.md)。[Zenodo 第四版](https://doi.org/10.5281/zenodo.25499008)的[归档说明](../../publications/zenodo/v4/README.md)列出文件校验值、两版页码和复核步骤。[第三版](https://doi.org/10.5281/zenodo.25242533)对应提交 `d43c0e7`。[历次版本](https://doi.org/10.5281/zenodo.25147505)分别保留当时的原件。引用后续工作区改动时请另附提交号。
 
-本次编译的[主版](geometric-transversals.pdf)为 449 页，[详版](geometric-transversals-expanded.pdf)为 656 页。[双版页码表](../../docs/pages.tsv)从编译结果生成，覆盖 142 项断言。手册第 3、4、5、6、8、9 问的不同回答见[书首](resolutions.tex)。第 6 问的三维加强版和手册第 7 问仍开放，第 2 问暂缓。
+本次编译的[主版](geometric-transversals.pdf)为 485 页，[详版](geometric-transversals-expanded.pdf)为 705 页。[双版页码表](../../docs/pages.tsv)从编译结果生成，覆盖 172 项断言。手册第 3、4、5、6、8、9 问的不同回答见[书首](resolutions.tex)。第 2、7 问分别在第 6、17 章给出阶段性定理，两问的完整紧阶和第 6 问的三维加强版仍开放。
 
 从[导论](introduction.tex)的替代行论证进入[保矩舍入](chapters/12-entropy.tex)，再看[固定样本量](chapters/12-fixed-size.tex)、[临界价与投影](chapters/12-critical-inverse.tex)和[图上的共享](chapters/16-inverse.tex)。[相对误差](chapters/03-relative.tex)、[支撑平直性](chapters/10-flatness.tex)及[模关联表](chapters/14-modular.tex)给出三种不同的逆向判据。各定理对秩、允许误差、保持不动的输入有不同要求。
 
@@ -28,12 +28,19 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 |---|---|---|---|
 | [R03N](../../docs/results.md#r03n) | 手册第 9 问的两种数量假设 | 3.3 | 3.3 |
 | [R03I](../../docs/results.md#r03i) | 相对近似的谱判据 | 3.6 | 3.6 |
-| [R04M](../../docs/results.md#r04m) | 整轴三次词最大长度至 25 个字母 | 4.10 | 4.10 |
-| [R07T](../../docs/results.md#r07t) | 十点最多十九条 | 7.4 | 7.14 |
-| [R07P](../../docs/results.md#r07p) | 整张切换前缀表 | 7.5 | 7.15 |
-| [X135](../../docs/results.md#x135) | 135 点上两种最优值 | 7.8 | 7.18 |
-| [R10B](../../docs/results.md#r10b) | 手册第 8 问的球频率紧阶 | 10.14 | 10.21 |
-| [R10F](../../docs/results.md#r10f) | 从近似代价反推支撑平直性 | 10.20 | 10.27 |
+| [R04M](../../docs/results.md#r04m) | 整轴三次词最大长度至 25 个字母 | 4.12 | 4.12 |
+| [R04P](../../docs/results.md#r04p) | 七对等宽三次窗口 | 4.8 | 4.8 |
+| [R04Y](../../docs/results.md#r04y) | 三次负瓣辨识与四次反例 | 4.9 | 4.9 |
+| [R05T](../../docs/results.md#r05t) | 六点与七点的双比例临界商 | 5.6 | 5.6 |
+| [R06P](../../docs/results.md#r06p) | 手册第 2 问的平面一般界 | 6.1 | 6.1 |
+| [R06D](../../docs/results.md#r06d) | 方格点数上界与小面积部分 | 6.2 | 6.2 |
+| [R07P](../../docs/results.md#r07p) | 整张切换前缀表 | 7.6 | 7.16 |
+| [X135](../../docs/results.md#x135) | 135 点上两种最优值 | 7.9 | 7.19 |
+| [R07T](../../docs/results.md#r07t) | 十点最多十九条 | 7.5 | 7.15 |
+| [R07L](../../docs/results.md#r07l) | 五点遗漏的两个锐局部判据 | 7.2 | 7.11 |
+| [R10B](../../docs/results.md#r10b) | 手册第 8 问的球频率紧阶 | 10.15 | 10.22 |
+| [R10F](../../docs/results.md#r10f) | 从近似代价反推支撑平直性 | 10.21 | 10.28 |
+| [R10C](../../docs/results.md#r10c) | 列与路径乘积的深度分界 | 10.5 | 10.7 |
 | [R11U](../../docs/results.md#r11u) | 直纹面 | 11.7 | 11.9 |
 | [R11P](../../docs/results.md#r11p) | 两条移动方程 | 11.11 | 11.13 |
 | [R11F](../../docs/results.md#r11f) | 有界片数覆盖 | 11.12 | 11.14 |
@@ -43,28 +50,48 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 | [R11J](../../docs/results.md#r11j) | 配对投影与第二奇异值 | 11.16 | 11.18 |
 | [R11V](../../docs/results.md#r11v) | 原始三维球的平方距离间隔 | 11.17 | 11.19 |
 | [R11G](../../docs/results.md#r11g) | 平均残差下的增长阶 | 11.18 | 11.20 |
-| [R11K](../../docs/results.md#r11k) | 半径表与双直径 | 11.28 | 11.33 |
+| [R11K](../../docs/results.md#r11k) | 半径表与双直径 | 11.30 | 11.35 |
+| [R11DG](../../docs/results.md#r11dg) | 四面体数位临界底数 | 11.23 | 11.28 |
+| [R11PC](../../docs/results.md#r11pc) | 私有块平方净空 | 11.29 | 11.34 |
 | [R12Z](../../docs/results.md#r12z) | 固定样本量与同时损失 | 12.4 | 12.4 |
 | [R12O](../../docs/results.md#r12o) | 临界曲线的逆向要求 | 12.7 | 12.7 |
-| [R13I](../../docs/results.md#r13i) | 分叉模型的最优首项 | 13.6 | 13.6 |
+| [R12B2](../../docs/results.md#r12b2) | 分离块与分离前缀 | 12.8 | 12.8 |
+| [R13I](../../docs/results.md#r13i) | 分叉模型的最优首项 | 13.6 | 13.7 |
+| [R13F](../../docs/results.md#r13f) | 同面点对极值的有限修正 | 13.4 | 13.4 |
 | [R14M](../../docs/results.md#r14m) | 模关联预测与算术结构 | 14.11 | 14.11 |
 | [R15F](../../docs/results.md#r15f) | 同一数据库的严格比较频率 | 15.14 | 15.14 |
+| [R15H](../../docs/results.md#r15h) | 首次计分的额外存储 | 15.18 | 15.18 |
+| [R15D](../../docs/results.md#r15d) | 电导变化下严格可达的参数窗口 | 15.19 | 15.19 |
 | [R16I](../../docs/results.md#r16i) | 近极值导航间隙 | 16.3 | 16.3 |
 | [R17K](../../docs/results.md#r17k) | 三点帽与加权线段深度 | 17.2 | 17.2 |
-| [R19C](../../docs/results.md#r19c) | 平面无向预算判定的强 NP 完全性 | 19.5 | 19.5 |
+| [R17Z](../../docs/results.md#r17z) | 手册第 7 问三维零冲突与一般采样界 | 17.4 | 17.4 |
+| [R17P](../../docs/results.md#r17p) | 有序支撑族与保留标记 | 17.5 | 17.5 |
 | [R19J](../../docs/results.md#r19j) | 欧氏平面联合交换 | 19.12 | 19.12 |
-| [R19D](../../docs/results.md#r19d) | 双曲圆盘的直接算法 | 19.21 | 19.21 |
-| [R19P](../../docs/results.md#r19p) | 有向预算的维数参数化 | 19.23 | 19.23 |
-| [R19V](../../docs/results.md#r19v) | 同一输入上的三种预算 | 19.25 | 19.25 |
-| [R19N](../../docs/results.md#r19n) | 解数与扩展复杂性 | 19.27 | 19.27 |
-| [R19S](../../docs/results.md#r19s) | 所有合法切分的显式代表下界 | 19.28 | 19.28 |
+| [R19D](../../docs/results.md#r19d) | 双曲圆盘的直接算法 | 19.30 | 19.30 |
+| [R19P](../../docs/results.md#r19p) | 有向预算的维数参数化 | 19.32 | 19.32 |
+| [R19C](../../docs/results.md#r19c) | 平面无向预算判定的强 NP 完全性 | 19.5 | 19.5 |
+| [R19S](../../docs/results.md#r19s) | 所有合法切分的显式代表下界 | 19.42 | 19.42 |
+| [R19V](../../docs/results.md#r19v) | 同一输入上的三种预算 | 19.35 | 19.35 |
+| [R19N](../../docs/results.md#r19n) | 解数与扩展复杂性 | 19.38 | 19.38 |
+| [R19O](../../docs/results.md#r19o) | 圆周上的两行判据 | 19.15 | 19.15 |
+| [R19K](../../docs/results.md#r19k) | 少量内点与带符号费用 | 19.17 | 19.17 |
+| [R19Z](../../docs/results.md#r19z) | 无交松弛的价格与强制分母 | 19.19 | 19.19 |
+| [R19U](../../docs/results.md#r19u) | 薄环的整数与分数单价 | 19.20 | 19.20 |
+| [R19W](../../docs/results.md#r19w) | 任意层的严格增强 | 19.21 | 19.21 |
+| [R19E](../../docs/results.md#r19e) | 高于最小树价格的参数 | 19.28 | 19.28 |
+| [R19I](../../docs/results.md#r19i) | 单源首步表的实现维数 | 19.33 | 19.33 |
+| [R19Q](../../docs/results.md#r19q) | 平方边价与全异距 | 19.36 | 19.36 |
+| [R19F](../../docs/results.md#r19f) | 匹配面维数的最小下降 | 19.39 | 19.39 |
+| [R19Y](../../docs/results.md#r19y) | 匹配扩展与轮缘交替段 | 19.40 | 19.40 |
+| [R19L](../../docs/results.md#r19l) | 单奇圈与两条三角形割的分母谱 | 19.41 | 19.41 |
+| [R19X](../../docs/results.md#r19x) | 同一分配下的双预算 | 19.27 | 19.27 |
 | [RA4](../../docs/results.md#ra4) | 对数围长的零残差判定 | A.6 | A.6 |
 
 定理 19.5 使用允许距离平局的整数点集。任意长度的拼接利用非指定跨界边的半价分摊。归约输出的整数费用为 B₀ − α(G)，分数费用为 B₀ − n/2，其中 n 为源图顶点数。见[笔记 137](../../notes/137_planar_undirected_half_charges.md)。去平局和双曲推广保留在 [A2](../../notes/132_research_frontiers.md#a2)。
 
 ## 研究资料及核验
 
-历史笔记和前期算例见 [Zenodo 首版研究档案](https://doi.org/10.5281/zenodo.25147506)。该记录的首版不包含本部总稿。附录 D 按章提供笔记编号。附录 D 的历史笔记及复算清单对应快照 `63bdad7`。本次整合锁定 `bdcb7db`，五份原始证据包和 785 份研究说明逐一对应[复核清单](../../docs/absorption.tsv)。`python -B -X utf8 checks/verify_inventory.py` 核对归档、摘要和章节，本地含该 Git 对象时可加 `--compare`。主文采用复核后的陈述和证明。新增计算及分段重放方法见[推导与复算范围](../../docs/proof-sources.md)。
+历史笔记和前期算例见 [Zenodo 首版研究档案](https://doi.org/10.5281/zenodo.25147506)。该记录的首版不包含本部总稿。附录 D 按章提供笔记编号。附录 D 的历史笔记及复算清单对应快照 `63bdad7`。早期材料锁定 `bdcb7db`，五份原始证据包和 785 份研究说明逐一对应[复核清单](../../docs/absorption.tsv)。`python -B -X utf8 checks/verify_inventory.py` 核对归档、摘要和章节，本地含该 Git 对象时可加 `--compare`。12 月 21 日增量按具体定理和证书吸收，未改变历史清单。主文采用复核后的陈述和证明。新增计算及分段重放方法见[推导与复算范围](../../docs/proof-sources.md)。
 
 第 11 章从[直纹面](chapters/11-scroll.tex)进入[移动方程的逐点分档](chapters/11-uniform.tex)。两方程的三个不同幂次分别控制完整对数与逆 Ackermann 档的分界（2）、线性网（3）和有界片数覆盖（4）。[数值秩](chapters/11-moments.tex)、[配对投影与平方距离间隔](chapters/11-paired.tex)、[平均残差](chapters/11-mean-powers.tex)区分逐点、均值与原始三维球的假设。自由三维对数位构造仍开放。
 

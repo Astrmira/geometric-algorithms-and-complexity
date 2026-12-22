@@ -1,0 +1,185 @@
+Even before requiring a constituent to serve an individual row,
+the price can detect a difference between two crossing constraints.
+In the ordinary covering LP with the unit box let $Q_\times$ impose
+$\sum_{e\in C}x_e\le1$ for every set $C$ of pairwise crossing edges.
+Let $P_\times$ require instead that $x$ belong to the convex hull of
+all plane edge sets. The rows in both cases are imposed only on
+the marginal. Thus $P\subseteq H^1\subseteq P_\times\subseteq Q_\times$.
+
+\begin{theorem}[Forced denominators at a strict price gap]\label{thm:crossing-costs}
+For each integer $r\ge2$ there are $2r+7$ strictly convex integer
+sites in the plane with all lengths distinct and no four cocircular. Write $B=3r+7$.
+At unit prices the unrestricted integral and LP minima are $B$.
+The minima over $Q_\times$, $P_\times$ and $P$ are respectively
+\[
+       B+\frac1{r+2},\qquad B+\frac3{3r+5},\qquad B+1.
+\]
+The same edge has coordinate equal to the excess over $B$ in
+all minimizers of each of the two fractional models. Both reduced denominators
+are unbounded. Coordinates of $O(\log r)$ bits suffice.
+\end{theorem}
+\begin{proof}
+The nine initial sites in cyclic order, numbered from zero, are
+\[
+\begin{gathered}
+(-8,75),\ (390,0),\ (1120,120),\ (1506,190),\ (1624,215),\\
+(1340,610),\ (515,1420),\ (454,1442),\ (-8,80).
+\end{gathered}
+\]
+Replace site $1$ by $J_0,\ldots,J_m$ in order, with $m=2r-2$.
+Let $T=(1420,-125)$, $V=(125,1420)=p_6-p_1$ and put
+\[
+ a_i=200mi+2i^2,\qquad h_i=2(m-i)+11(i\bmod 2),\qquad
+ J_i=p_1+\tau a_i T+(\tau^2a_i^2/2-\tau^3h_i)V
+\]
+for small positive rational $\tau$. Write $M_i=J_{2i}$,
+$F=J_0$, $L=J_m$. The old triples have strictly positive cyclic
+orientation, and $\det(T,p_t-p_1)>0$ for each other old site $t$.
+Three new sites have positive leading orientation by the parabola.
+Successive chain spacings increase to leading order.
+Distances along the chain to $2,3,4,5$ decrease and those to
+$0,7,8$ increase by the signs of $T\cdot(p_t-p_1)$.
+Squared distances to $6$ divided by $\|V\|^2$ are
+$1+2\tau^3 h_i+O_r(\tau^4)$. Thus each $M_i$ is a local minimum
+and $L$ is the global chain minimum. All signs used here are strict
+with a nonzero leading coefficient. After clearing constant
+denominators these polynomials have bounded degree and coefficients
+of polynomial size in $r$. Thus an inverse polynomial $\tau$
+suffices. After clearing denominators we can preserve all strict
+distance comparisons and orientations while also removing distance
+ties, collinear triples and cocircular quadruples. Here is a
+deterministic perturbation for any integer input $p_1,\ldots,p_n$.
+With $R=\max_i\|p_i\|_\infty$, set
+\[
+ K=2n^2,\qquad M=1+16n^9+32(R+1)n^3,\qquad
+ p'_i=Mp_i+(Ki,i^2).
+\]
+For $i<j$ the squared tag length is
+$K^2(j-i)^2+(j-i)^2(i+j)^2$. Its quotient and remainder on division
+by $K^2$ recover $j-i$ and $i+j$. These lengths are below $5n^6$,
+so they stay distinct modulo $M$. The orientation and circle
+determinants of the tags are, up to sign, $K$ times the respective
+Vandermonde products, with an extra factor equal to the sum of the
+four indices for the circle test. Indeed subtracting $K^2$ times
+the second coordinate column leaves the fourth powers in the norm
+column. Both determinants are nonzero and at most $8n^9$ in
+absolute value, so remain nonzero modulo $M$. In a nonzero old
+squared-length comparison or orientation, the leading term has
+magnitude at least $M^2$. The mixed and constant terms together
+are at most $24MRn^3+5n^6<M^2$. This gives the stated bit bound.
+The operation need not preserve a rule that uses an old equality.
+
+Use the edges
+\[
+ \begin{gathered}
+ a=L5,\quad d=L6,\quad l=L2,\quad c_i=M_i7,\quad z=27,\quad
+ u=28,\quad f=58,\quad g=78,\quad h=F8,\\
+ U=\{0F,08,23,34,35,56,67\}\cup\{J_iJ_{i+1}:i<m\},\\
+ A=\{M_iM_{i+1}:i<r-1\},\qquad C=\{c_i:0\le i<r\}.
+ \end{gathered}
+\]
+The following $B$ rows have disjoint supports. In the table $J$
+stands for every site in the chain, and entries list the other
+endpoint of a purchase.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+0\to F&J & 2\to6&5,6,7,J\\
+8\to4&2,3,4,5,J &8\to0&0\\
+3\to2,4,5&\text{only the respective target}&5\to7&6,7\\
+7\to6&6&J_i\to J_{i+1}&J_{i+1}\\
+M_i\to6&\multicolumn{3}{l}{5,6,7,\ \text{and the }J_j
+                         \text{ with }h_j<h_{2i}.}
+\end{array}
+\]
+For the fixed entries compare the nine original squared distances,
+replacing a response by $1$ with all chain responses. The spacing
+and radial tests give the last two variable rows. The even-source
+rows all have target $6$, so no edge can pay two of them. Their
+odd chain neighbors are farther from $6$. The same comparisons
+give $8\to7$ with responses $5,6,7$, $7\to8$ with $0,2,8,J$,
+and $2\to L$ with $0,8,J$.
+
+Write edge names also for their marginals. Let $E$ be the cost
+minus $B$, precisely the sum of packed slacks and all unpacked
+mass. Write $y=x_{68}$, $b_0=x_{07}$, $b_2=x_{02}$, $o$ for
+the sum on odd chain spokes to $7$, and $s$ for the slack on
+$2\to6$. All of $g,y,b_0,b_2,o,s$ are separate terms in $E$.
+Put $\xi=1-f$. Then $\xi\le g+y$ and $c_i,z\le\xi$ by crossings
+with $f$. Hence in $Q_\times$
+\[
+ 1\le b_0+o+g+z+\sum_i c_i\le
+      b_0+o+(r+2)g+(r+1)y\le(r+2)E.
+\]
+In $P_\times$ the crossing triangle $d,f,z$ gives $d+z\le\xi$.
+The crossing cycle $a,z,f,c_{r-1},u$ has length five, so its
+sum is at most two. Combining with $a+d+c_{r-1}\ge1$ from
+$L\to6$ gives $u+2z\le2\xi$. Comparing $2\to L$ with $2\to6$
+gives $z\le u+b_2+s$. Thus
+\[
+ 1\le b_0+o+g+(r+2/3)\xi+(b_2+s)/3\le (r+5/3)E .
+\]
+In both bounds only $g$ attains the final coefficient, so equality
+forces $g=E$.
+
+Keep $U$ throughout. For $Q_\times$ put $1-1/(r+2)$ on
+$A\cup\{a,l,f\}$, $1/(r+2)$ on $C\cup\{z,u,g\}$ and zero
+elsewhere off $U$. The only positive crossings are those of
+$u$ with $C$, of $a$ with $z,u$, and of $f$ with $z,C$.
+They contain no triangle. For $P_\times$ average the following
+plane additions with the indicated multiplicities.
+\[
+\begin{array}{c|l}
+ 3r&A\cup\{a,l,f\}\\
+ 2&A\cup\{u,l,f\}\\
+ 2&C\cup\{z,g\}\\
+ 1&C\cup\{a,d,l,h,g\}.
+\end{array}
+\]
+For the ordinary integer solution replace $M_0M_1$ by $c_0$ in
+the first addition. For the plane integer solution keep that first
+addition and add $g$. Their sizes and the marginal costs are as
+claimed. Integrality rounds the strict lower bound for the plane
+price up to $B+1$.
+\ifproofdetails
+To check coverage, here are the rows left by $U$ and sufficient
+responding edges in each.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+M_i\to6,\ i<r-1&M_iM_{i+1},c_i & L\to6&a,d,c_{r-1}\\
+L\to2,3,4,5&a,l &2\to0,J,8&l,u\\
+2\to6,7&l,z &5\to J&a,f\\
+7\to0,8&C,z,g &8\to2,3,4&f,u,h\\
+8\to5,6,7&f,g &&
+\end{array}
+\]
+For example $F\to7$ uses $0F$ since the old squared difference
+is $-1327$, whereas $8\to4$ cannot use $08$ since its difference
+is $1375$. Inside the chain step toward the target. Toward a fixed
+old site other than $6$ follow the sign of the tangential projection
+until reaching the indicated end. Toward $6$ an odd site steps to
+an even neighbor. For an old source targeting any chain site use
+the comparison toward the old site $1$. Substitution gives total
+response at least one in each marginal and coverage in the two
+integer solutions.
+
+The radial order alone can remove the fractional gap. For $r\ge3$
+replace $h_i$ by $2i+11(i\bmod2)$. The same packing works with
+$F$ now the minimum. Write $a'=F5$, $d'=F6$. For $i>0$ the
+triangles $a',u,c_i$ and $d',f,c_i$ with $a'+d'+c_0\ge1$
+give $u+2c_i\le \xi+c_0\le2\xi$. In the first lower bound use
+$z\le u+b_2+s$ and sum over $i>0$. The coefficient of $u$ is
+$1-(r-1)/2\le0$, giving $1\le(r+1)E$ already in $Q_\times$.
+Keep $U$ and take $A\cup\{l,a',f\}$ and $C\cup\{l,h,g\}$ with
+multiplicities $r,1$. Now the shortcuts respond toward $6$
+from right to left, $l$ serves $L\to2,3,4,5$, and $a',f$ both
+serve $5\to J$. The other checks are unchanged. Both minima
+are $B+1/(r+1)$.
+\else
+The chain edges handle internal targets and all monotone steps.
+The remaining old comparisons reduce to the nine coordinates.
+The expanded proof lists the responses and shows how reversing
+the radial order alone removes the fractional gap.
+\fi
+\end{proof}
+\sources{The two radial orders, including all $7{,}482$ rows for
+$r=40$, are checked in \file{verify_convex_prices.py}.}

@@ -1,0 +1,164 @@
+An individual comparison can be affine in one parameter even when
+reachability has many disjoint parameter intervals. Consider a path
+with positive site loads $x_i$ and positive bond conductances $c_i$.
+Its matrix is $\operatorname{diag}(x)+\sum_i c_i(e_i-e_{i+1})
+(e_i-e_{i+1})^{\mathsf T}$. A move swaps adjacent loads only when
+the full determinant strictly decreases.
+
+\begin{theorem}[One varying bond]\label{thm:bond-windows}
+For $n=m+5$, $m\ge1$, one can choose rational loads, a fixed initial
+and final order, and fixed conductances except at the final bond,
+so that the set of conductances permitting a path between the two
+orders has exactly $m!$ components in $[3/10,1/3]$. All are open
+intervals strictly inside this band. The fixed numbers can use
+$O(m^2)$ bits each, and in this construction a single rational
+membership query and a successful path can be computed in
+polynomial bit time.
+\end{theorem}
+\begin{proof}
+Elimination from either end across a bond $c$ sends a load plus
+incoming residual $u$ to $R_c(u)=cu/(c+u)$. Write $\phi=R_1$.
+For neighboring loads $x,y$ with outside residuals $L,R$,
+the determinant before minus that after the exchange has sign
+$(x-y)(R-L)$ by the two-by-two Schur complement. The outermost
+load at either end can therefore only decrease when it changes.
+
+Call the $m$ loads that can be permuted and then restored the
+loans. Start with a descending list $X$ of distinct loans in
+$(\mu,\mu+\Delta)$, where $\mu=4/15$ and
+$\Delta=6^{-m}/(1000m)$. Take $H=4$, $d=1/10$, $4<C<5$, and orders
+\[
+ (2/3,X,H,d,3,C)\quad\longrightarrow\quad (2/3,X,d,C,3,H).
+\]
+All bonds are unit except $e=3/5$ immediately after $X$ and the
+last bond $\theta$. The first site never changes on a successful
+path. The last changes exactly once, from $C$ to $H$.
+
+Let $g=\phi(2/3)=\phi(\mu+g)=2/5$. The residual $P$ from $X$
+across $e$ satisfies $6/19\le P<6/19+m\Delta$ in any order,
+by monotonicity and the Lipschitz bound one. Before $H$ moves,
+the right residual entering $X$ exceeds $R_e(4)=12/23$.
+After $d$ replaces it and the three high loads are on the right,
+it is below $R_e(d+1)=33/85$. At the common load $\mu$, each
+unit transfer on incoming residuals in $[0,1]$ has derivative
+at least $1/6$. Hence the first residual stays above $g$ by at
+least $(14/115)6^{-m}$ through the strip, and the second stays
+below by at least $6^{-m}/85$. Perturbations change these by at
+most $m\Delta$, while left residuals are in $[g,g+m\Delta]$.
+Thus before the replacement we may move a higher load of $X$
+rightwards, and afterwards only leftwards. Any permutation can
+be prepared from descending order and undone later.
+
+We check that a successful route cannot bypass the replacement.
+Before it the last three loads must be $(d,3,C)$ or $(3,d,C)$.
+The first move of $H$ to the left is impossible since the left
+residual is below $0.401$ and the right exceeds
+$\phi(d+\phi(3))=17/37$. Swapping $d,3$ on the right cannot
+be reversed while $H$ stays put, since $R_\theta(C)<1/3$ and
+$\phi(4+P)>4/5$. After such a swap the proposed rightward move
+of $H$ has right residual below $\phi(d+1/3)=13/43<6/19$.
+Thus $H$ must exchange with $d$, which is legal since the right
+residual exceeds $3/4$ and $P<3/5$. Subsequently no low load can
+move right into the three high sites. The right residual exceeds
+$3/4$ and the left is below $3/5$. If $d$ moves into $X$ it cannot
+return across $e$, since the left residual is at most
+$\phi(2/3+1)=5/8$ and the right again exceeds $3/4$.
+So $d$ stays fixed on any successful route.
+
+Put $F=\phi(d+P)$. As a function of the ordered loads in $X$,
+its positive partial derivatives strictly increase with position.
+Each preceding derivative contains the same factors and one
+additional transfer derivative strictly below one. Integrating
+along a two-load exchange shows that moving the higher load left
+strictly decreases $F$. At the first exchange of $H$ into the
+middle of the last three positions we need $F<R_\theta(C)$.
+After the endpoint exchange, reaching the final order requires
+$R_\theta(H)<F'$ for the then current $F'\le F$. Conversely,
+holding this word fixed, the three steps
+\[
+ (H,3,C)\to(3,H,C)\to(3,C,H)\to(C,3,H)
+\]
+work under exactly those two strict bounds. Thus the complete set
+in the band is the union over words of
+\[
+ \left(\frac{CF}{C-F},\frac{HF}{H-F}\right).
+\]
+Since $79/269\le F<3/10$, all endpoints lie strictly inside the band.
+
+We can separate all these intervals with short rational data.
+Set $\epsilon=6^{-m}/(2000m)$, take loads $\mu+\epsilon^j$
+for $1\le j\le m$, and put $C=4+\epsilon^{m+1}$. Throughout
+the load box the unit transfer derivatives inside $X$ are in
+$(1/6,1/2)$, since the incoming left residual is at least $g$
+and at most one. The derivative across $e$ exceeds $1/10$,
+and the last derivative at $d+P$ exceeds $1/3$. The difference
+between the partial derivatives at any later and earlier loan
+positions thus exceeds $6^{-m}/10$. Indeed the smaller derivative
+is less than half the larger, and the latter is above
+$6^{1-m}/30$.
+
+Order the words lexicographically by the positions of the loads
+in decreasing order of value. At the first difference $j$, moving
+the excess $\epsilon^j$ to the later position with all smaller
+excesses set to zero raises $F$ by at least $6^{-m}\epsilon^j/10$.
+Restoring the smaller excesses changes the difference by at most
+$2m\epsilon^{j+1}$. Thus $F$ increases by more than
+$6^{-m}\epsilon^j/12$. The gaps between reciprocals are at least
+as large, whereas the reciprocal intervals all have width
+$1/4-1/C<\epsilon^{m+1}/16$. This proves separation.
+
+Given rational $\theta$ in the band, binary search the $m!$
+ranks for the first $F>R_\theta(H)$. Accept just when it exists
+and $F<R_\theta(C)$. Decode a rank by successive factorial digits,
+placing each load in a remaining position. Each of the
+$O(m\log(2m))$ evaluations uses $O(m)$ transfers. Adding a
+rational load and applying the transfer increases numerator and
+denominator lengths by at most the load length plus a constant,
+even without reduction. This gives polynomial bit time, including
+the strict test at endpoints. Preparation, exchange and reversal
+use at most $m(m-1)+4$ moves.
+\end{proof}
+
+There is also a general upper bound for any one varying bond.
+Each permutation determinant is affine in this parameter by
+the rank-one update. End swaps have fixed signs, so at most
+$E=\max(0,n-3)n!/2$ undirected swaps can change direction,
+each at most once. The reachable set is open, being a union
+of strict path tests. Every gap of positive width consumes two
+distinct swap events. A single excluded point between intervals
+also consumes at least two. Otherwise the paths on its two sides
+would have to traverse the unique changing edge in opposite
+directions. The prefix to one end on the first path and the
+suffix from that end on the second are strict at equality, a
+contradiction. Hence there are at most $1+\lfloor E/2\rfloor$
+components, within a polynomial factor of the example.
+
+For instance, the four loads $\mu+j/10^8$ with
+$C=4+10^{-10}$ give 24 intervals. The derivative comparison also gives an exact
+pruning rule if labels are partitioned into classes with specified
+positions. Within each class fill its positions in decreasing or
+increasing order to minimize or maximize $F$, respectively.
+This remains valid for interleaved classes and fixed intervening
+sites. For $k\ge2$ distinguished labels in a fixed number of classes
+and $r>k$ free positions, the other free labels forming one background
+class, the boundary of the test
+\[
+ \min F<R_\theta(C),\qquad \max F>R_\theta(H)
+\]
+over placement patterns takes $O_k(r^{k-1})$ extremal evaluations
+for fixed class count. Indeed fix the first $k-2$ distinguished
+positions with their classes and the ordered classes of the last
+two positions $i<j$. Moving one of these positions forward by
+one free place exchanges its fixed extreme label with a background
+load of rank $i-k+2$ or $j-k+1$, respectively. Thus the minimum
+first decreases then increases in each coordinate and the maximum
+first increases then decreases, with turn locations independent
+of the other coordinate. Split each test at the two turns. On each
+of at most four rectangles clipped by $i<j$, orient axes so truth
+is a suffix within a row and a common true cell can only be lost
+as rows advance. Scan the first true position, clamping to the
+legal interval in the next row. A backward step can use only newly
+available cells, and each diagonal endpoint moves monotonically
+by at most $r$ in total. Hence each scan costs $O(r)$ evaluations
+for $O_k(r^{k-2})$ records. Surviving patterns still require a
+discrete witness. The possible $F$ values need not fill their span.

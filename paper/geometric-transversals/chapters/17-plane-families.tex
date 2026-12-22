@@ -1,0 +1,177 @@
+For ordered families there is a way to keep the original quota
+without the moment assumption. We give the precise local version
+since continuing a finite triangle to its plane can itself change
+the leading order.
+
+\begin{proposition}[Ordered plane families]\label{prop:pencil-cut}
+In a bounded convex box, split the input into a fixed number of
+families of distinct supporting planes. In each family the planes
+are parallel or form a pencil, disjoint and ordered throughout
+the open box, with the common line of a pencil outside its interior.
+Take a partition into a bounded number of convex polytopes of
+bounded complexity. In each part use only the families whose finite
+triangles can enter its interior. Let $e_*,m_*$ count, over the
+parts, the pairs and triples of labels in distinct active families
+whose supporting planes meet in the closed part.
+For a uniformly chosen set of $r$ distinct marks require every
+marked triangle to avoid all open cells, while the quota
+$q=\lfloor n/r\rfloor$ applies to the full input. With $p=r/n$,
+the expected minimum size is
+\[
+                   O(1+r+p^2e_*+p^3m_*).
+\]
+One part suffices for a face-to-face construction when the full
+support counts are used. Without prescribed marks, the target
+order follows whenever $m_*=O(m)$, in particular if no part
+has more than two active families.
+\end{proposition}
+\begin{proof}
+Divide the integer quota as evenly as possible into $q_j$ over
+the families. In each family keep the marks and, independently
+of them, one uniform residue class of the original ranks modulo
+$q_j+1$. In each part draw the retained planes of the active
+families. Consecutive retained ranks leave at most $q_j$ missing,
+including the two end intervals. Thus every chamber meets the
+quota. The same label may continue into another part but is
+counted only once in any cell.
+
+On each retained support the other planes of its own family give
+at most one line. Every other family cuts a pencil or parallel
+lines, with only linear complexity within a pencil after merging
+coincidences. The lines reaching the part charge pairs, and
+crossings between two other families charge triples. Boundary
+faces similarly charge at most pairs. Triangulate the resulting
+faces compatibly within the part and cone the chambers. The
+count is linear in one plus the retained support, pair and triple
+counts. Parts may be triangulated independently. For $j$ fixed
+specified labels from distinct families, the probability all
+survive is $O(p^j)$ by expanding the choices of mark or residue.
+In a uniform sample without replacement inclusion of any $a$
+specified labels has probability at most $p^a$. Summation proves
+the bound. An outcome at most the expectation suffices if no
+marks were prescribed.
+\end{proof}
+
+The following examples distinguish support counts, actual contacts
+and agreement on common faces. In the box $[-1/2,1]^3$ take
+$k$ planes of each type
+\[
+ x=a(y+1/2),\qquad y=b(z+1/2),\qquad z=c(x+1/2)
+\]
+with distinct parameters in $(1/8,1/6)$ within each type. The
+three axes are pairwise skew. On each plane use the same triangle
+in its two free coordinates. A triple of supports meets at a
+unique point since $1-abc>0$, and all coordinates are in $(0,1/10)$
+by bounding their maximum $M<(M+1/2)/6$.
+With free-coordinate triangle
+$\operatorname{conv}\{(-1/4,-1/4),(3/4,-1/4),(-1/4,3/4)\}$
+all $k^3$ triple points are in the relative interiors. With
+$\operatorname{conv}\{(-1/5,4/5),(4/5,-1/5),(4/5,4/5)\}$
+none survives. Every cross pair still meets along an interval,
+as one sees for the first two families by setting $z=3/4$ and
+cyclically for the others. In the second example cut by the three
+coordinate planes at value $1/4$. A high coordinate excludes its
+own family, while the all-low box misses every triangle because
+the free coordinates must sum to at least $3/5$. Thus in the
+two examples the expected marked optima for $3\le r\le3k$ are
+respectively $\Theta(r^3)$ and $\Theta(r^2)$. Retaining all
+marked planes throughout the second box would cost $\Theta(r^3)$.
+
+Here are the lower bounds, which allow nonmatching subdivisions.
+At a relative-interior point common to marked triangles with
+independent normals, each incident tetrahedron lies locally on
+one side of each plane. Three independent normals therefore force
+a vertex. For an interval of intersection of two marked triangles
+choose an interior point away from mesh vertices. Each incident
+tetrahedron must have an edge along the pair line and at least
+four tetrahedra are needed for the four sectors. Thus $b$ distinct
+such lines cost at least $4b/6$ tetrahedra, or $4b$ for parallel
+lines since a tetrahedron has at most one edge in a fixed direction.
+The displayed pencils have distinct pair lines and distinct triple
+points. Taking expectations uses $(r)_j/(n)_j$ for the falling
+factorials, with $j=2,3$. These lower bounds concern protected
+marks. Unmarked input triangles may enter a cell up to the quota.
+
+Even an isolated contact can be expensive under a face-to-face
+requirement. In $[0,10]^2\times[-1,1]$ put
+$a_i=4+i/(k+1)$ for $1\le i\le k$. At $x=a_i$ place the marked
+triangle with base $1\le y\le9$ at height $u$ and apex
+$(a_i,5,-3/4)$. Add the $k$ images exchanging $x,y$ and
+reversing height. Take $2k$ more small disjoint triangles,
+one strictly inside each of $k$ distinct lower $x$-strips at
+$z<-4/5$ and $k$ distinct upper $y$-strips at $z>4/5$, avoiding
+all grid walls. With $r=2k$ the quota is two. At $u=0$ the two
+halves cut separately into strips need only $12(k+1)$ tetrahedra.
+In a conforming mesh every $(a_i,a_j,0)$ must lie on a vertex
+or on an edge parallel to the vertical axis. Indeed, each finite
+triangle is on the mesh skeleton, so approaching the contact within
+its relative interior gives a closed mesh facet in its plane
+containing that point. The common face lies on their intersection.
+Distinct contacts have distinct minimal faces and a conforming mesh
+therefore costs $\Omega(k^2)$. For $0<u\le1/8$ all $k^2$ contacts
+contain transverse intervals and even a nonmatching mesh costs at
+least $4k^2$. The full grid gives $O(k^2)$ in either case. There
+are no triple points. The interval lower bound in order persists
+under sufficiently small generic perturbations since the marked
+pairs meet transversely in their relative interiors and the lines
+remain distinct.
+
+A useful sufficient condition for matching the faces has a purely
+local formulation. Suppose a face-to-face subdivision has convex
+parts of bounded facet count, colored in two classes across common
+facets. In each part one parallel family is retained. Suppose affine
+functions on the parts agree on every shared face, edge and vertex,
+do not vanish identically on a shared facet, and put the indicated
+finite pieces strictly on the assigned side of zero, with opposite
+signs across neighbors. These tests use only vertex inequalities
+and equality of affine restrictions. Cut at zero and extend the
+retained supports only in the assigned half. Require separately
+that the original conflict quota holds in each resulting block.
+If the old facets have bounded additional fixed trace complexity,
+the cost of a conforming mesh is
+\[
+ O\left(B+I+L+\sum_e d_e |S_e|\right).
+\]
+Here $B$ counts parts, $I$ counts retained plane--part incidences,
+$L$ counts prescribed finite boundary traces, $S_e$ is the union
+of subdivision points on an old edge $e$, and $d_e$ counts its
+incident parts. Additional crossings of prescribed constraints
+must be included in the trace count. Indeed the two parallel
+families on a common facet end on opposite sides of the same line.
+Their traces have no proper crossings. Merge endpoints, transmit
+the ordered union on every old edge to every incident part,
+triangulate each face once and cone from interior points. There
+are $O(B+I)$ convex blocks of bounded original complexity, and
+each triangular face is charged at most twice. Bounded edge
+incidence reduces the cost to $O(B+I+L)$.
+
+For the necessity of coordinating terminations, take three
+successive box slabs. In each end slab use $k$ planes $y=a_i$
+and in the middle slab $2k$ planes $z=b_j$, with all $a_i$ in
+$(1/3,1/2)$ and $b_j$ in $(1/2,2/3)$. Put small triangular
+patches on the end planes below $z=1/5$ with bases on the adjacent
+interface. Put half the middle patches at each interface, with
+bases at $y>4/5$. Continuing every plane across its whole slab
+forces $2k^2$ crossings on each interface, all outside the finite
+patches. The common separator $z=1/3$ permits linear size.
+
+Agreement of local affine functions is strictly weaker than global
+affine separation. Extrude the medial subdivision of the unit right
+triangle to a prism. On each side of the central triangle take the
+cyclically corresponding base point at fraction $t\in(7/16,1/2)$.
+In the adjacent corner triangle take a vertical triangular patch
+with that base point at heights $1/4,33/100$ and its apex at height
+$17/25$, translated horizontally from the base point by $3/4$
+of the vector from the side midpoint to the outer corner. This
+apex is inside the corner triangle since $|t-1/2|<1/16$.
+In the central prism take a horizontal triangular patch at height
+$3/5$ with a vertex over the centroid and a base on one side.
+The three low base points and the three high apices each average
+horizontally to the centroid. Their convex hull contains the
+central vertex, precluding strict global separation. Nevertheless
+the height $51/100$ in the center and $51/100+(26/100)l$ in a
+corner, with $l$ the barycentric coordinate of its outer vertex,
+agree on all shared faces. Each apex has $l=3/4$ and lies strictly
+below its local height. The central patch is above its own.
+This illustrates why the certificate concerns numerical agreement
+on the actual faces.

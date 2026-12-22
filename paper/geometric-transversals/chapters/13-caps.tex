@@ -37,7 +37,7 @@ where $T_{23}$ in order from $b=0$ to $16$ is
 \[
  (0,15,26,37,46,55,60,65,68,69,66,63,58,51,40,29,16).
 \]
-\item For $q\ge25$ and $m\ge10$,
+\item For $q\ge24$ and $m\ge10$,
 \[
       W_q(k)=30+7R+\floor{\frac{m(r^2+18)+T(b)}2},\qquad
       T(b)=
@@ -46,7 +46,10 @@ where $T_{23}$ in order from $b=0$ to $16$ is
          b^2+18 & b\ge6 .
       \end{cases}
 \]
-At $q=24$, $m\ge10$, the same right side is an upper bound with equality proved except possibly for $m\equiv5\pmod{12}$ and $b=8$.
+In particular, for every integer $j\ge0$,
+\begin{equation}\label{eq:cap24}
+                   W_{24}(326+216j)=5176+3564j .
+\end{equation}
 \end{enumerate}
 \end{theorem}
 For example, the constant loss at $q=23$, $b=0$ from the odd formula at smaller caps is twelve pairs. At $q=26$, $k=222$, the result is 3649 against a linear bound of $3694.5$. The free four-dimensional problem cannot be solved just by adding these separate local optima.
@@ -100,6 +103,15 @@ For $q\ge24$ the low-vertex count gives
 \[
  W\le a_q(k-12)+30-(a_q-4)D_1-(a_q-5)D_2-(a_q-8)D_3 .
 \]
-Changing the degree threshold to twelve reduces the off-lattice optimization to a convex bonus $(s-3)(s-6)/2$ for $s\ge6$. A single smaller hub supplies the exceptional entries of $T$. The lower bounds insert a root in each triangular face, joined to its three corners. Repeated stacking on a fixed boundary edge lengthens a path and increases both endpoint degrees by one. Certified disk pairs have matching boundary loads, so inserting copies of their intervening strips preserves the required degrees. The number of vertices and the cofacial count are affine at each certified step. The \derivation{13-polar}{polar estimates}, \derivation{13-curvature}{curvature calculation} and \derivation{13-attainment}{all-order constructions} give the full proof, including the stability assertion.
+Changing the degree threshold to twelve reduces the off-lattice optimization to a convex bonus $(s-3)(s-6)/2$ for $s\ge6$. A single smaller hub supplies the exceptional entries of $T$. The lower bounds insert a root in each triangular face, joined to its three corners. Repeated stacking on a fixed boundary edge lengthens a path and increases both endpoint degrees by one. Certified disk pairs have matching boundary loads, so inserting copies of their intervening strips preserves the required degrees. The number of vertices and the cofacial count are affine at each certified step.
+For $q=24$, $m\equiv5\pmod{12}$ and $b=8$, replace the strips
+by a triangular torus modulo six rotations. Two caps and a folded
+hexagonal boundary leave one vertex of final degree 14 and $m$ of
+degree 24. Integral representations of $3(m+1)/2+4$ by
+$a^2+ab+b^2-2v^2$ give all large orders. Exact face lists handle
+short seams. Recovering the directions of the period and the slit
+also gives $\pi^2Y^2/3888+O(Y^{3/2})$ nonisomorphic cores in the
+specified family up to parameter $3(m+1)/2+4\le Y$. The \derivation{13-polar}{polar estimates}, \derivation{13-curvature}{curvature calculation} and \derivation{13-attainment}{strip constructions} together with the
+\href{https://doi.org/10.5281/zenodo.25147505}{triangular lattice construction in the companion archive} give the full proof, including the stability assertion.
 \fi
-\sources{The \frontierdir{c6-small-ridge-exact-defect}{quadrilateral count}, \frontierdir{c6-ridge-length-phase-transition}{colored cylinder}, \frontierdir{c6-dual-threshold-ridge-saturation}{threshold identity}, \frontierdir{c6-large-ridge-caps-cubic}{cubic construction} and \frontierdir{c6-all-ridge-cap-coefficients}{general estimates}. The exact small-cap calculation gives the coefficient four at cap four. The \frontierdir{c6-exact-large-cap-residues}{large-cap seeds}, \frontierdir{c6-middle-cap-exact}{first strips and fold}, \frontierdir{c6-odd-cap-strips}{odd strips} and \frontierdir{c6-cap23-all-residues}{cap-23 disks} certify the finite corrections.}
+\sources{The \frontierdir{c6-small-ridge-exact-defect}{quadrilateral count}, \frontierdir{c6-ridge-length-phase-transition}{colored cylinder}, \frontierdir{c6-dual-threshold-ridge-saturation}{threshold identity}, \frontierdir{c6-large-ridge-caps-cubic}{cubic construction} and \frontierdir{c6-all-ridge-cap-coefficients}{general estimates}. The exact small-cap calculation gives the coefficient four at cap four. The \frontierdir{c6-exact-large-cap-residues}{large-cap seeds}, \frontierdir{c6-middle-cap-exact}{first strips and fold}, \frontierdir{c6-odd-cap-strips}{odd strips} and \frontierdir{c6-cap23-all-residues}{cap-23 disks} give the seed cases. For the remaining class at $q=24$ see~\eqref{eq:cap24} and \file{verify_cap24_complete.py}.}

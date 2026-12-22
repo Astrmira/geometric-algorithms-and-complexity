@@ -1,0 +1,85 @@
+It matters here that purchases are discrete. For divisible
+quantities with two simultaneous linear budgets there is a short
+sampling argument in the price plane, an instance of multidimensional
+search as in \cite{DGMWSearch}. In particular it does not suffice
+to optimize the two budgets with different choices of quantities.
+
+\begin{proposition}[A shared allocation]\label{prop:two-budget}
+Let $g_i>0$ and $c_i,d_i$ be rational, allowing either sign for
+the two costs. With $0\le x_i\le1$ the common optimum
+\[
+ \max_{c\cdot x,d\cdot x\le0}g\cdot x
+  =\min_{\lambda,\mu\ge0}
+     \sum_i\max(0,g_i-\lambda c_i-\mu d_i)
+\]
+and both witnesses can be found in expected $O(n)$ rational
+arithmetic operations and $O(n)$ space. The guarantee is exact
+for every returned answer.
+\end{proposition}
+\begin{proof}
+The equality is LP duality after minimizing out the box prices.
+Keep a closed vertical trapezoid, initially the quadrant, and write
+the objective on it as an affine function plus $m$ remaining
+hinges. Bounds may be infinite. A line query in $O(m+1)$ operations
+either finds a minimizer or locates all minimizers strictly on one
+side. First minimize on the clipped line. In one dimension each
+hinge adds a positive derivative jump. Select a median breakpoint
+by linear selection, evaluate both one-sided slopes, and keep
+the half containing a minimum, folding the other terms into the
+affine part. The work sums geometrically. Endpoints, rays and
+constant intervals are included. An empty trace already decides
+the side. At a trace minimum minimize the directional derivative
+on the active-wall cone with the line normal paired with the
+direction equal to $+1$ or $-1$. These are again one-dimensional
+hinge problems, using only hinges at zero in addition to the
+linear derivative. An unbounded decrease also gives a finite
+negative witness. No negative direction means optimality by
+convexity. If one side descends, the other cannot contain a better
+point, by interpolation on the line. Query the axes first, so
+unless finished every optimum is interior.
+
+For $m>31$ sample 31 indexed hinge lines without replacement,
+folding constants first. Query the sampled lines and the verticals
+through their pairwise intersections and intersections with the
+inherited sloping or horizontal bounds. Include vertical sample
+lines themselves and ignore parallel pairs. Unless finished,
+keep the slab between adjacent events containing the optima and
+its nearest upper and lower supports among the sample and existing
+bounds. Their order is constant throughout the slab. Count the
+original lines meeting the open trapezoid. If more than half do,
+retry from the unchanged state. Otherwise keep its closure and
+fold every noncrossing hinge according to its interior sign,
+valid on the boundary by continuity.
+
+Fix a minimizer independently of this draw. In a sample of 32,
+at most six lines witness its trapezoid, two supports and at most
+two defining lines per vertical end. A hit on a line or event
+needs at most two witnesses. Deletion outside these witnesses
+cannot enlarge the cell or undo the hit, even with coincident
+events. A newly inserted line meeting the old open cell must
+change it or cause a hit. Exposing the last of the 32 lines
+uniformly therefore bounds the expected conflict count for 31
+by $6(m-31)/32$, counting a hit as zero. Earlier termination on a
+different optimum only helps. The acceptance or termination
+probability is at least $5/8$. Thus the expected work is linear
+by halving. At constant size query every remaining line and wall.
+An interior optimum of an affine piece can be continued to a
+boundary at the same value.
+
+To recover $x$, fill positive reduced gains and omit negative ones.
+On ties the remaining mass $\sum g_i x_i$ is fixed by the optimal
+value. If both multipliers are positive, obtain the extreme
+$c$-moments at that mass by weighted selection on $c_i/g_i$,
+then interpolate to the required moment. The $d$-moment follows
+from $\lambda c_i+\mu d_i=g_i$ on ties. If just one multiplier
+vanishes, minimize the corresponding inactive cost, since the
+active one is fixed. Existence in each case follows by complementary
+slackness. At the origin all gains are positive. Each weighted
+selection uses median partition and takes linear work.
+\end{proof}
+
+In particular, if the two charges are $p_i-\kappa g_i$ and
+$r_i-\kappa g_i$, scaling a common feasible vector by a factor
+$T$ first permits gain $1/4$ at $T=1/(4Y)$ for optimum $Y>0$.
+A zero optimum makes the target unattainable. This is an
+arithmetic bound for the divisible subproblem.

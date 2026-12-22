@@ -1,0 +1,135 @@
+A product construction would reuse the same planar sites after every
+merge of the columns. Its obstruction already occurs on two paths.
+A window in a rooted tree means a nonempty contiguous part of a downward
+path. Its depth is measured in edges from the root. We require strict
+traces, which on a finite set amounts to choosing the radius between the
+largest selected distance and the smallest rejected distance.
+
+\begin{theorem}[Products of columns and paths]\label{thm:column-path}
+On the complete binary tree of depth two one planar placement realizes
+every product of a window and an interval of columns by balls in
+$\RR\times\RR^2$, for arbitrarily many columns. At depth three even
+three parallel copies fail. In fact take just five roles $r,A,G,u,v$
+on the paths $rAGu,rAGv$. Mark one copy $P_i$ of each role. Assume
+that the five marked sites are coplanar and that each is a convex
+combination of the other copies of its own role. No balls realize both
+full paths on the marked copy alone and all nine singletons and tree
+edges on all copies together.
+\end{theorem}
+
+\begin{proof}
+Take $(0,0)$, its children $(\pm2,0)$, and their children
+$(\pm3,\pm1)$ on the corresponding side. Use the site itself, the edge
+midpoint, or the circumcenter $(\pm1,\pm2)$ with the signs of the leaf.
+Each of the seventeen windows is tied for first place with a gap of at
+least two in squared distance. Put the columns in an interval of length
+less than one and use the midpoint of the requested interval. Its
+extra squared distance is less than one and every excluded column
+is strictly farther in that coordinate.
+
+For the obstruction let $D_i(c)=\|P_i-c\|^2$ in the marked plane.
+Averaging the other copies' squared distances with the given convex
+coefficients gives $D_i(c)+w_i$ after dropping the common squared
+height of the center. Here $w_i$ is the mean squared displacement from
+$P_i$ and is independent of the test. At a center $c$ for a marked
+path $I$, and a center $d$ for a test $J$ on all copies, we have
+\[
+ \max_{j\in I}D_j(c)<D_i(c)+w_i\quad(i\in I),\qquad
+ D_i(d)+w_i<D_j(d)\quad(i\in J,\ j\notin J).
+\]
+Subtracting gives strict separation of $I\cap J$ from $I\setminus J$
+by projection on $d-c$. The singleton tests make all four path
+vertices extreme, and the edge tests fix the cyclic order $r,A,G,u$
+or $r,A,G,v$, with the same orientation.
+
+Raise the squared-norm lift of each $i\in I$ by
+$\max_{j\in I}D_j(c)-D_i(c)<w_i$, leaving the others unchanged.
+The path becomes a lower face. Every singleton and edge test on all
+copies remains strict on these modified lifts. Each tested pair
+therefore gives an exposed lower edge. To see this, move its center
+toward a singleton witness of the farther endpoint until the two tie.
+Every other score stays strictly above that endpoint by affinity of
+differences. Of the two rays from $G$ to $u,v$, the one closer to
+$Gr$ enters the interior of the other quadrilateral, since both are
+on the side of $Gr$ opposite $A$ with the same orientation. Coincident
+rays would already prevent isolating the longer edge by convexity.
+Flatten the quadrilateral entered by the other edge. In its interior
+the lifted edge is strictly above the face plane, impossible for a
+lower edge. Three parallel columns give the required convex combinations
+at the middle column.
+\end{proof}
+
+\ifproofdetails
+There is also an exact test for a prescribed planar catalogue. At a
+center $c$ let $w_I$ be the spread of the squared distances on $I$
+and $g_I$ the least excluded squared distance minus the largest selected
+one. Set the latter to infinity for an empty complement. Define
+\[
+ w_*=\max_I\inf_{c:g_I(c)>0} w_I(c),\qquad
+ g_*=\min_I\sup_c g_I(c).
+\]
+For four parallel columns, require all singletons, the first and last
+pairs and the full set, each with every $I$. Some spacing works exactly
+when $w_*<g_*$. Indeed define $W,G$ analogously on the horizontal
+coordinate. The nearest rejected site gives exactly the two conditions
+$w_I<G$ and $W<g_I$. For successive gaps $a,b,c$ the two interior
+singletons have best gaps $ab,bc$, by equating the two neighboring
+distances. For all four the least spread, at the midpoint of the
+extremes, is $\max\{a(b+c),c(a+b)\}$. These force the inequality.
+Conversely take $w_*<Q<g_*$ and $a=c=\xi$, $b=Q/\xi$,
+$\xi^2<g_*-Q$. The singleton optimizers and pair midpoints have
+zero spread and gap at least $Q$. The full set only needs
+$g_I>Q+\xi^2$ and may change the planar center.
+
+Coplanarity matters even with symmetric alternatives. Use the marked
+sites
+\[
+ (0,0,0),\ (2,0,0),\ (3,1,0),\ (3,1,1),\ (3,1,-1)
+\]
+in role order, and add and subtract $\delta E_i$ with $\delta=1/128$,
+$E_r=(2,-1,0)$, $E_A=(2,1,0)$ and $E_G=E_u=E_v=(1,2,0)$.
+At $(1,2,\pm1/2)$ the marked path has squared distance $21/4$, the
+wrong leaf $29/4$, and either shift adds $5\delta^2$ by orthogonality.
+For all-copy singletons use radius $1/2$ at the marked site. For the
+four edges use their marked midpoints and squared radii $2,1,1,1$
+in tree order. The displacement $\sqrt5/128$ preserves every strict
+comparison. This realizes precisely the eleven requirements above.
+In contrast, exact isolation along an open $C^1$ family of copies
+cannot work even for the two marked paths alone if each path must lie
+on its sphere and all nearby copies must be strictly outside. Wherever
+one quadruple is affinely independent its circumsphere depends smoothly
+on the four sites. Each site velocity is tangent by two-sided isolation.
+Differentiating the four equalities now forces the center velocity
+orthogonal to three independent differences, hence zero, and the
+radius is constant too. This contradicts isolation. If both quadruples
+are coplanar, their three common sites determine the same circle and
+the other leaf cannot be excluded.
+
+A separate finite obstruction applies when each of three copies must
+admit both of its fine paths, in addition to the nine all-copy tests.
+The fifteen points cannot lie on one rational parametric curve in
+$\RR^3$ with three polynomial numerators and a common denominator,
+all of degree at most three. Even arbitrary site weights common to the
+queries are allowed. Indeed the difference of two ball powers is
+affine in the point. On the symmetric difference of their traces its
+sign is prescribed, and multiplication by the denominator therefore
+permits at most three alternations of the resulting signs. If the
+denominator is cubic, take a real root $\alpha$ and substitute
+$t=\alpha+1/s$, multiplying all four polynomials by $s^3$.
+No sample is at a pole, and now the denominator has degree at most two.
+
+For reproducibility the whole finite check is as follows. Order the
+fifteen labels one at a time. Use first appearances to order the three
+copies and name the first leaf $u$. Start the denominator positive and
+allow at most two changes between entries. For each of the 105 query
+pairs delete agreements and count changes of the remaining signs
+multiplied by the current denominator signs. Prune at four. Also prune
+a prefix if some unused label would already force a fourth change for
+either possible polarity (only the current polarity once the budget is
+spent). This is sound since the prefix followed by that label is a
+subsequence of any completion. Counting nodes on entry before this
+last pruning rule gives $4\,593\,124$, $458\,240$ and zero at lengths
+$13,14,15$. The complete recurrence is implemented in
+\texttt{verify\_cubic\_path\_order.rs}. General spatial placements
+need not obey this alternation rule.
+\fi

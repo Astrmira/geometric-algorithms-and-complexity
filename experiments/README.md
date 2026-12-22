@@ -76,6 +76,16 @@ E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用
 | <a id="nas"></a>NAS | 改接、缺陷码字与奇路径饱和区 | [verify_saturation_switches.py](../experiments/verify_saturation_switches.py) | [RA4](../docs/results.md#ra4) |
 | <a id="n19s"></a>N19S | 两种切分的精确值与混合奇偶秩 | [verify_split_inverses.py](../experiments/verify_split_inverses.py) | [R19B](../docs/results.md#r19b) |
 | <a id="n19c"></a>N19C | 顶点覆盖预算的线性编码、唯一扩展与计数 | [verify_vc_budget_cnf.py](../experiments/verify_vc_budget_cnf.py) | [R19N](../docs/results.md#r19n) |
+| <a id="v4c7"></a>V4C7 | 七对等宽三次窗口、局部自由度及四次双读数反例 | [verify_cubic_seven.py](../experiments/verify_cubic_seven.py) | [R04P](../docs/results.md#r04p) · [R04Y](../docs/results.md#r04y) |
+| <a id="v4g"></a>V4G | 七点双比例、列窗口与三四层四面体数位球 | [verify_shared_geometry.py](../experiments/verify_shared_geometry.py) | [R05T](../docs/results.md#r05t) · [R10C](../docs/results.md#r10c) · [R11DG](../docs/results.md#r11dg) |
+| <a id="v4c5"></a>V4C5 | 五点遗漏的平面、球面与多项式曲线局部判据 | [verify_local_five.py](../experiments/verify_local_five.py) | [R07L](../docs/results.md#r07l) |
+| <a id="v4c1"></a>V4C1 | 三份五点路径的符号次序穷举 | [verify_cubic_path_order.rs](../experiments/verify_cubic_path_order.rs) | [R10C](../docs/results.md#r10c) |
+| <a id="v4c6"></a>V4C6 | 最大面长 24 的剩余同余类与有限面表 | [verify_cap24_complete.py](../experiments/verify_cap24_complete.py) | [R13F](../docs/results.md#r13f) |
+| <a id="v4a3"></a>V4A3 | 严格凸九点的有交与无交代价、两行分块价格 | [verify_strict_convex_nine.py](../experiments/verify_strict_convex_nine.py) | [X9N](../docs/results.md#x9n) |
+| <a id="v4ab"></a>V4AB | 薄环、单源、平方边价与严格行列式交换窗口 | [verify_prices_and_windows.py](../experiments/verify_prices_and_windows.py) | [R15D](../docs/results.md#r15d) · [R19U](../docs/results.md#r19u) · [R19W](../docs/results.md#r19w) · [R19R](../docs/results.md#r19r) · [R19Q](../docs/results.md#r19q) |
+| <a id="v4h"></a>V4H | 三维续搜的固定预算与平面整数扰动 | [verify_search_memory.py](../experiments/verify_search_memory.py) | [R15H](../docs/results.md#r15h) · [R19Z](../docs/results.md#r19z) |
+| <a id="v4p"></a>V4P | 严格凸点上两种无交松弛的价格与强制分母 | [verify_convex_prices.py](../experiments/verify_convex_prices.py) | [R19Z](../docs/results.md#r19z) |
+| <a id="v4t"></a>V4T | 双三角形割的分母谱、最小连通图与唯一最优对偶 | [verify_triangle_denominators.py](../experiments/verify_triangle_denominators.py) | [R19L](../docs/results.md#r19l) |
 
 ## 其他实验
 

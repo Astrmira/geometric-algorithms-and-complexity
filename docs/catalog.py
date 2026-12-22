@@ -92,6 +92,16 @@ def programs(root=ROOT, *, current=False):
         rows["NAS"] = "experiments/verify_saturation_switches.py"
         rows["N19S"] = "experiments/verify_split_inverses.py"
         rows["N19C"] = "experiments/verify_vc_budget_cnf.py"
+        rows["V4C7"] = "experiments/verify_cubic_seven.py"
+        rows["V4G"] = "experiments/verify_shared_geometry.py"
+        rows["V4C5"] = "experiments/verify_local_five.py"
+        rows["V4C1"] = "experiments/verify_cubic_path_order.rs"
+        rows["V4C6"] = "experiments/verify_cap24_complete.py"
+        rows["V4A3"] = "experiments/verify_strict_convex_nine.py"
+        rows["V4AB"] = "experiments/verify_prices_and_windows.py"
+        rows["V4H"] = "experiments/verify_search_memory.py"
+        rows["V4P"] = "experiments/verify_convex_prices.py"
+        rows["V4T"] = "experiments/verify_triangle_denominators.py"
     return rows
 
 

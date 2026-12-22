@@ -92,6 +92,8 @@ Index the $N$ sites by $i=1,\ldots,N$. Add $t a_i$ to the last coordinate, where
 For general position apply a second perturbation $p_i\mapsto p_i+t(i,i^2,\ldots,i^d)$ to the resulting sites. Every affine determinant on $d+1$ sites has a nonzero Vandermonde leading coefficient. For $d+2$ sites the leading coefficient of the lifted determinant with columns $1,x_1,\ldots,x_d,\|x\|^2$ is the evaluation determinant of $1,z,\ldots,z^d,\sum_{r=1}^d z^{2r}$ on their positive IDs. It is nonzero by Rolle's theorem since the last polynomial has positive derivative of order $d+1$ on the positive axis. If $P=2+\max_{i,r}|p_{i,r}|+N^d$, expansion bounds all determinant and distance-difference coefficients by $(d+2)!(48dP^2)^{d+2}$. Use this bound as $B$ above and clear denominators. This optional step keeps polynomial bit length.
 \end{proof}
 
+\input{chapters/19-incidence}
+
 \input{chapters/19-kissing-time}
 
 \sources{\frontiersrc{dimension-audit/AUDIT}{The distance-tie obstruction}, \frontierdir{a5-tie-free-directed-hardness}{protected labels} and \frontierdir{dimension-sh}{clause grouping}. The five-coordinate realization and the use of the actual kissing numbers are proved here.}

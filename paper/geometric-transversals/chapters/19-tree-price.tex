@@ -1,0 +1,103 @@
+A single price admits a different parameter that does not require a
+product structure. The geometric order of possible edges determines
+which purchases can replace one another, while their prices determine
+how many such replacements the budget permits.
+
+\begin{theorem}[Excess over the cheapest tree]\label{thm:price-tree}
+On distinct rational sites in the Euclidean plane, allow every
+undirected edge at a nonnegative integer price given in binary.
+Let $C_*$ be the minimum price of a spanning tree, ignoring navigation.
+For integral $k\ge0$, a strictly navigable graph of price at most
+$C_*+k$ can be found, or its nonexistence certified, in
+$2^{O(k\log(k+2))}\operatorname{poly}(L)$ time, where $L$ is the
+input bit length. Equal distances are allowed.
+\end{theorem}
+\begin{proof}
+Include all free edges $F$. Starting with their $t$ components,
+run Kruskal on positive edges in order of squared Euclidean length,
+breaking ties consistently. Write $T$ for the $t-1$ merge edges.
+When $e=uv$ joins $A\ni u$ to $B\ni v$, its block $C_e$ consists of
+all pairs between $A$ and $B$. The blocks partition pairs across
+original free components. Every possible first edge from $u$ toward
+$v$ lies in $C_e$, since a site closer to $v$ has already been
+connected to $v$. The reverse row also lies in $C_e$ and the two rows
+intersect only in $e$. This argument uses strict improvement.
+
+Write $c$ for price, $m_e=\min_{f\in C_e}c(f)$,
+$M=\sum_{e\in T}m_e$ and $J=\{e\in T:c(e)>m_e\}$.
+Choosing a minimizer per block and a free tree per initial component
+gives a spanning tree, so $M\ge C_*$. Navigation costs at least
+$M+|J|$. In each marked block one either buys the marked edge or
+pays for two distinct edges at prices at least $m_e\ge1$.
+Reject if this lower bound exceeds the budget. Thus $|J|\le k$.
+
+Every feasible graph is connected. After including $F$ we can extract
+a spanning tree using exactly $t-1$ positive edges. Hence there are
+at most $t-1+k$ positive purchases. Each omission from $T$ costs an
+extra edge in its own block, so there are at most $k$ omissions and
+at most $2k$ positive additions outside $T$. Call a site deficient
+if it lacks a first step to some target. More than $4k$ deficient
+sites in $F\cup T$ allow rejection, since a purchase can help only
+its actual endpoints.
+
+Search over omissions $K\subseteq T$ up to depth $k$, starting at
+$\varnothing$. At each node let $H=F\cup(T\setminus K)$ and let $U$
+be its deficient sites. Then $|U|\le 4k+2|K|$. Branch on a remaining
+edge in $J$, one incident to $U$, or a merge with both children
+meeting $U$. There are $O(k)$ choices. Indeed, each actual site has
+degree at most six in $T$. At an angle smaller than $60^\circ$ the
+opposite side is shorter than the longer edge, preventing the later
+merge. Also at most $\max(0,|U|-1)$ merges have two marked children,
+by pruning the merge tree to the initial components meeting $U$ and
+suppressing unary vertices.
+
+Among cheapest solutions containing $F$, minimize the number of
+omissions, and call their set $D$. If $K\subsetneq D$ and none of
+$D\setminus K$ qualifies, every remaining omission $e$ has both
+endpoints outside $U$ and one child disjoint from $U$. Choose a
+purchased first step toward the endpoint in that child from the
+opposite endpoint. It lies in $C_e$, avoids $U$, is outside $T$,
+and costs at least $m_e=c(e)$. Restore these omissions and remove
+the chosen steps, which are distinct by disjointness of the blocks.
+Sources in $U$ lose nothing and all other sources now have all
+their incident edges of $H$. This contradicts minimality. Thus some
+branch reaches $D$.
+
+At every node test completion of $H$ by at most $a=k+|K|$ positive
+edges outside $T$, at total additional price at most $C_*+k-c(H)$.
+Failure of this test does not prune the children. Guess at most $a$
+pairs inside $U$, in $2^{O(k\log(k+2))}$ ways. Further useful edges
+have a unique endpoint in $U$, so their costs can be minimized
+separately and the tables convolved by count. Include positive
+pairs within an initial free component among these options.
+
+For completeness, the half-plane reduction of
+\cite[Lemma~1]{LiuWangPlanes} preserves an upper bound on count.
+Translate the source to zero and replace a candidate $q$ by
+$z=q/\|q\|^2$. The demand toward $x$ is $x\cdot z>1/2$.
+Sort the remaining demands by normal direction on a circle.
+Give each maximal consecutive run hit by one candidate its price.
+Any covering set can be replaced by at most one run per vertex of
+its convex hull. Assign each direction to a maximizing vertex,
+choosing consistently on cone boundaries. Its assigned directions
+are consecutive and it hits all assigned demands. The point and
+segment cases use the full circle and two semicircles, respectively.
+Conversely a run cover gives a point cover by deduplication,
+increasing neither count nor price.
+
+For a nonempty list guess a run covering the first demand. In an
+optimal run cover no other run contains this run, by positivity.
+Discard such supersets. The remaining runs restrict to intervals
+on the linear complement. Store the least price for each covered
+prefix and count, extending by an interval covering the first
+uncovered demand up to its right endpoint. The empty list needs no
+purchase. This computation uses only rational comparisons and integer
+sums, polynomial in input length after capping counts by the number
+of candidates. Together with the branching bound it gives the stated
+time and allows reconstruction.
+\end{proof}
+
+For example, on $(0,0),(-2,1),(12,0),(14,2)$ numbered from zero,
+make $03,12,23$ free and all other edges unit price. The free graph
+is connected, yet the first step from $0$ toward $1$ must use $01$.
+Contraction is valid for the tree price and the merge count alone.

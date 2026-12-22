@@ -1,6 +1,6 @@
 # Geometric Transversals across Scales · Zenodo v3
 
-[Zenodo v3 · 2026-12-15](https://doi.org/10.5281/zenodo.25242533) · [主版](../../../paper/geometric-transversals/geometric-transversals.pdf) · [完整版](../../../paper/geometric-transversals/geometric-transversals-expanded.pdf) · [引用说明](../../../docs/citation.md) · [历史版本构建](../README.md)
+[Zenodo v3 · 2026-12-15](https://doi.org/10.5281/zenodo.25242533) · [主版 291 页](https://zenodo.org/records/25242533/files/Geometric-Transversals-v3.pdf?download=1) · [完整版 440 页](https://zenodo.org/records/25242533/files/Geometric-Transversals-v3-Expanded.pdf?download=1) · [引用说明](../../../docs/citation.md) · [历史版本构建](../README.md)
 
 本版固定于 [d43c0e7](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/d43c0e72af850f99b67537f8270d08b9c2b48e9f22c6330d644d3c8df3c07e2e)，沿用 Xu Cao、Wenxuan Xiao、Wenrui Zhao 的署名顺序。两份 PDF 单独提供。资料包保留复核需要的全部源码与证书。两版均含 19 章、附录 A–D 和参考文献。
 

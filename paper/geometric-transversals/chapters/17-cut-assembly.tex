@@ -1,0 +1,36 @@
+Put $N=1+n^2+m$, summing over both end surfaces. We use the
+following two surface estimates from the companion. In Note 589
+a compact subsurface $Q$ contains the ordinary crossings in its
+interior. Boundary complexity, boundary incidences, remaining
+overlay corners outside, and the number of synchronized wall
+tracks are $O(N)$. There are $\beta_1(Q)$ disjoint proper straight
+sections $\gamma_i$ on actual faces cutting $Q$ to disks, with
+$q_i$ transverse track crossings on section $i$. The construction
+orders the sections by crossing count. The first-visit lemma
+of Note 587 changes from these sections to cuts along walls. Its
+contact bound is $a+2\beta_1(Q)$ for $a$ tracks, and it needs at
+most $2\beta_1(Q)$ wall arcs. These estimates keep the original
+walls on the lower mesh while allowing the upper mesh to use a
+different family of cuts.
+
+Apply Note 587 to the subsurface $Q$, wall tracks and rejected-bridge sections $\gamma_i$ of Note 589. There are $O(N)$ tracks and sections with $\sum_i\log_2(2+q_i)=O(N)$. Obtain $O(N)$ selected section intervals $H$ meeting the original walls a total of $O(N)$ times. On the slit surface $T=Q_H$ the resulting proper arcs $R$ run on walls, end on $H$, and avoid $H$, $\partial Q$ and original synchronized vertices in their interiors. They cut to disks. The remaining section arcs $\mathcal D$ span relative first homology, with
+\[
+                 \sum_{\delta\in\mathcal D}
+                    \log_2(2+|\delta^\circ\cap R|)=O(N).
+\]
+
+On the two complete projected end surfaces prescribe true heights at all original overlay vertices outside the interior of $Q$, including the outer roof. Also prescribe the endpoints, corners and necessary subdivisions of $\partial Q$ and $H$, including all contacts with original wall edges, all boundary crossings of true creases and all selected interval ends even when consecutive intervals merge. There are $O(N)$ incidences by Notes 589 and 190. Ignore crossings with temporary interpolation diagonals.
+
+Apply Sections 2–4 of Note 340 independently to the two ends. Add points to the wall lists on the given end, enforce concavity on straight sides and take the upper hull in each cell. The new floor $b$ is concave in each original cell and at most $u$. The two floors remain ordered and their convex middle bodies cost $O(N)$ tetrahedra. Keep original walls and discard temporary diagonals. Within each true affine piece of each cell all vertices of the polygonal parts outside the interior of $Q$ have been prescribed. Hence $b=u$ there by the argument of Section 2 of Note 463. On $H$ the same follows from the chord inequality. No temporary separators are added. Only $O(1+n)$ interior vertices of $T$ can be strict maxima of $b$ after affine tilting. Unraised maxima were maxima for the original interpolation, covered by Note 335. Raised unprescribed vertices have a tight chord through them. All prescribed vertices have been exposed or removed.
+
+The straight pieces of $\partial Q$ and $H$ have affine $b=u$, so cannot cross a true bend of the cell hull transversely. Include them in straight triangulations of the flat pieces using only the hull vertices, prescribed points and original wall edges. This takes $O(N)$ triangles. Retain every original wall on restriction to $T$, including in zero gaps. Each arc of $R$ is contained in one synchronized wall edge and has no prescribed point in its interior. The construction of Note 340 on a supporting side gives exactly linear interpolation between consecutive subdivisions. The two banks on this end are synchronized and additions on the opposite end do not propagate here. Thus $b$ is affine on each entire arc of $R$, regardless of the number of roof switches above. Its ends are registered contacts with $H$.
+
+On $T$ triangulate $u$ separately, keeping true creases, boundary, $\mathcal D$ and the remaining possible strict peaks. Do not impose the wall drawing on this mesh. True creases and remaining section arcs have boundary endpoints and disjoint interiors. Use the true plates of Note 589 with the sectors opened at cuts, adding the prescribed peaks and required boundary subdivisions. Both triangulations together have size $M=O(N)$, with $z=O(1+n)$ upper interior vertices. The roof $u$ is locally concave in the interior, the lower cuts
+are affine and the surviving sections span
+$H_1(T,\partial T;\mathbb F_2)$. These are the hypotheses of the
+filling estimate of Note 588. With $l_\delta=|\delta^\circ\cap R|$
+it gives
+\[
+                  O\Bigl(M+\sum_\delta\log_2(2+l_\delta)+z\log_2^2(2+M)\Bigr)\ll N+(1+n)\log_2^2(2+N)=O(N)
+\]
+since $m\le\binom n3$.

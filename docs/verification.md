@@ -4,7 +4,9 @@
 
 先在结果表选一个编号，读完同一行中的假设、结论与限制。随后沿正文标签、机器声明或程序复核相应方向。E 系列程序编号按历史清单的行号排列，同一个程序可以支持几个不同的断言。
 
-工作区 [双版页码](pages.tsv)按证据编号查询。`main` 与 `expanded` 分别表示主稿和详版，`n` 是标签编号，无编号段落填 `-`。`print` 是印刷页，`pdf` 是从 1 开始的 PDF 引用目标页。TeX 将命题标题与编号标签分到相邻页时两者可能差一页。复核推导应以同名标签为准。历史版本另查[第三版页表](../publications/zenodo/v3/pages.tsv)。
+工作区的[双版页码](pages.tsv)按证据编号查询。`main` 与 `expanded` 分别表示主稿和详版，`n` 是标签编号，无编号段落填 `-`。`print` 是印刷页，`pdf` 是从 1 开始的 PDF 引用目标页。TeX 将命题标题与编号标签分到相邻页时两者可能差一页。复核推导应以同名标签为准。查证已发布的定理请对照[第四版页表](../publications/zenodo/v4/pages.tsv)或[第三版页表](../publications/zenodo/v3/pages.tsv)。
+
+本次新增核验列在[程序表](programs.tsv)的 `V4` 编号下。`V4C1` 需要 Rust 编译器，`V4C7` 依赖 SymPy 并读取同目录的 `cubic_seven_windows.json`。这些计算的适用范围见[附录 B](../paper/geometric-transversals/chapters/checks.tex)及[复算说明](proof-sources.md)。一般推导与 Lean 形式化分别按断言核对。
 
 ## 三个例子
 
@@ -36,6 +38,10 @@ python -X utf8 -B paper/geometric-transversals/checks/verify_b1_sat.py
 python -X utf8 -B paper/geometric-transversals/checks/verify_planar_assembly.py --lean lean/analysis/EpsNetsAnalysis/Transversals/Lattice/Tables.lean
 python -X utf8 -B paper/geometric-transversals/checks/verify_planar_drawings.py --full
 ```
+
+## 按版本复核资料包
+
+[第四版资料包](https://zenodo.org/records/25499008/files/Geometric-Transversals-v4-Materials.tar.xz?download=1)已包含 485 页与 705 页的两份 PDF。解包后直接在解包根目录打开 `index.html`。先运行 `python -X utf8 -B reproduce.py --hashes` 核对清单，再运行 `python -X utf8 -B docs/pages.py` 查验 172 项陈述的引用目标。页码核对需要 PyMuPDF。按 `programs.html` 选择 78 个复核入口中的相应程序。详细依赖、文件校验值和手册四问的位置见[第四版说明](../publications/zenodo/v4/README.md)。
 
 [第三版资料包](https://doi.org/10.5281/zenodo.25242533)的 `programs.html` 列出 46 个复核入口。只验证资料包时，在解包目录运行 `python -X utf8 -B assemble.py`。要核对全部原件，请先按[离线阅读步骤](../publications/zenodo/v3/README.md#阅读与复核)补入两份 PDF，再到 **`offline/` 目录**执行下面的命令。`reproduce.py` 负责其中 32 项历史复算（E01–E31 和 N43）。其余 14 项按各自的命令和依赖运行。需要 Python 3.11 或更新版本。E14、E30 另需 C++20 编译器，可在开发者命令行运行，或用环境变量 `CXX` 指定编译器路径。
 

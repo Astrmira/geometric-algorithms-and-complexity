@@ -1,0 +1,115 @@
+So far a missed test incurred a cost only when it required a
+new witness. In a spatial partition every cell must keep the
+number of missed objects below a common threshold. For $n$
+labeled closed triangles in $\mathbb R^3$ let
+$m$ count unordered triples with a common point. Write $w(\Delta)$
+for the number of original triangles meeting the open interior of
+a tetrahedron. A $1/r$-cutting, $1\le r\le n$, covers space by
+closed tetrahedra with disjoint interiors and $w(\Delta)\le n/r$.
+Use the usual unbounded simplices outside a bounding tetrahedron.
+Steiner points are permitted. Adjacent cells may subdivide their
+common region differently. The target in dimension three in
+\cite[Section~47.6, Problem~7]{MV17} is $O(r^2+m(r/n)^3)$.
+In particular replacing the first exponent by $2+\xi$ for each
+fixed $\xi>0$ does not give the asserted estimate.
+
+\begin{theorem}[Zero conflicts and sampling]\label{thm:exact-cutting}
+There is a subdivision with $w=0$ in every cell of size
+$O(n^2+m)$. This gives the target for bounded $n/r$. At arbitrary
+$r$ there is a cutting of size
+\[
+  O\bigl(r^2\log^2(2r)+m(r/n)^3\log^3(2r)\bigr).
+\]
+For a sample $S$ of independent labels of probability $p=r/n$,
+the expected size of the zero-conflict subdivision of $S$ is
+$O(r^2+mp^3)$. For this sampling argument the same order for
+$\mathbb E\sum_\Delta (p\,w(\Delta))^3$, with conflicts against
+the \emph{original} input, would suffice to remove the logarithms.
+\end{theorem}
+
+\begin{proof}
+We give the assembly of the exact subdivision, with the geometric
+lemmas numbered as in the accompanying proofs. A vertical gap is
+an open interval on a vertical line between consecutive input
+sheets or the boundary of the enclosing tetrahedron. For a generic
+input, project the upper and lower ends separately, reversing the
+lower height so that both ends face outward. Keep separate copies
+of the projection when they represent different gaps. The convex
+cells and synchronized wall subdivisions of Notes 190--191 and the
+ordered interpolation of Note 335 give an inner approximation on
+the two ends, with a convex middle part in each cell. The task is
+to fill between each interpolated surface $b$ and its actual
+piecewise affine roof $u$ without drawing the whole overlay.
+
+\ifproofdetails
+\input{chapters/17-cut-assembly}
+\else
+Put $N=1+n^2+m$. The surface construction in Notes 587 and 589
+cuts along selected subarcs of sections and pays $O(N)$ contacts
+with the walls. Prescribing true heights there leaves wall arcs
+affine for their full length. They cut the remaining surface into
+disks. On the opposite mesh there is a spanning set of relative
+arcs $\delta$ with $\sum_\delta\log(2+l_\delta)=O(N)$, where
+$l_\delta$ counts crossings of the retained wall arcs. The two
+meshes separately have total size $M=O(N)$ and only $z=O(n+1)$
+interior upper vertices are needed. The filling lemma of Note 588
+charges
+\[
+ O\left(M+\sum_\delta\log(2+l_\delta)+z\log^2(2+M)\right)=O(N).
+\]
+The expanded proof explains where the hypotheses on the two
+meshes enter. The logarithm on each section is essential to this
+accounting.
+\fi
+Along generic vertical lines the filled intervals and the convex
+middle parts partition the original gaps. A conflict in an open
+tetrahedron would include a relatively open patch of a triangle
+and thus appear on these lines. Closed coverage follows by density.
+For general inputs perturb inside a fixed enclosing tetrahedron.
+Every originally empty triple stays empty by compactness. Pass to
+a convergent subsequence of the bounded lists of tetrahedra.
+Full-dimensional limits have disjoint interiors and still cover,
+since one may first avoid the finitely many lower-dimensional
+limits and then take closure. An interior conflict persists by
+keeping the same convex combination of the input vertices, which
+is impossible. The exterior costs a constant number of cells.
+
+The expected exact count follows from the second binomial moment
+and triple inclusion probability $p^3$. To get the unconditional
+bound, sample with probability $\min(1,Cr\log(2r)/n)$ instead.
+With probability above $3/4$ the sample hits every conflict list
+of size greater than $n/r$ by the VC net theorem~\cite{HW87}.
+Indeed intersection of an input triangle with an open tetrahedron
+is a fixed-complexity semialgebraic test in the tetrahedron
+vertices, by elimination of the barycentric coordinates. Equivalently
+one may condition on the sample size, use concentration and the
+uniform sampling theorem without replacement. With positive
+probability the exact count also stays within four times its
+expectation. Finally an overweight cell can be refined at cost
+$O(1+(p\,w(\Delta))^3)$ by cutting the supporting planes of its
+conflicts~\cite{ChazelleCut}, clipping and triangulating the
+constant-complexity pieces. This proves the moment criterion.
+\end{proof}
+
+Here is a sufficient stability estimate which separates the two
+expectations. Choose the exact subdivision $\mathcal D(S)$ from
+$S$ alone and thin $S$ independently by half to $T$. Suppose each
+cell of $\mathcal D(T)$ specifies at most $b$ lists of original
+labels outside $T$, without access to $S\setminus T$. Suppose
+a cell $\Delta$ of $\mathcal D(S)$ can be assigned with conditional
+probability at least $a>0$ given $S$ to one such list, with
+simultaneous multiplicity at most $b$, so the list avoids $S$
+and has size at least $c\,w(\Delta)$, for fixed $b,c>0$.
+Given $T$ the remaining inclusion probability is $p/(2-p)$
+independently. Thus
+\[
+ a\,\mathbb E\#\{\Delta:w(\Delta)\ge u\}
+ \le b^2 e^{-cpu/2}\,\mathbb E|\mathcal D(T)|.
+\]
+Summing over dyadic values of $pu$ gives the required third
+moment. Containment of a fine cell in a coarse cell alone is
+insufficient, since a deleted label can meet the coarse cell.
+This stability condition is not known here for the general
+exact construction.
+\sources{Notes 151, 190--191, 335, 340, 463 and 587--590, with
+the preceding surface and interpolation lemmas in the companion.}
