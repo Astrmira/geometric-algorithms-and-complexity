@@ -83,11 +83,19 @@ $$
 
 ### 连续分隔后的另一条路线
 
-在三维先用 985 切完中间体，不必让每一道人为接头在上下两端都变成零厚度。对剩余体积，若能给出空四面体填充，994 式 (2) 将最后的检验降为逐个三角面恢复。即使某个面的三个高度经全图联立后才知道，仍可用小表顶点名单代替。若很多面复用同一条投影边，用 995 要核对实际重数，不能直接当作一次。997 则可直接处理最初的局部抬升。尚缺能对任意规模、任意层数统一求和的构造。
+在三维先用 985 切完中间体，不必让每一道人为接头在上下两端都变成零厚度。对剩余体积，若能给出空四面体填充，994 式 (2) 将最后的检验降为逐个三角面恢复。即使某个面的三个高度经全图联立后才知道，仍可用小表顶点名单代替。若很多面复用同一条投影边，用 995 要核对实际重数，不能直接当作一次。997 则可直接处理最初的局部抬升。后续结果允许操作次数随输入增长。
 
 ### 从候选配对到单个名字
 
 [998](../../notes/998_one_price_per_prediction_instead_of_one_price_per_pair.md)、[999](../../notes/999_charging_full_sections_by_unpaired_point_records_and_boundary_cones.md)、[1000](../../notes/1000_odd_boundary_crossings_on_a_tree_of_routed_edges.md)、[1001](../../notes/1001_fractional_pairing_of_predictions_with_only_marginal_prices.md) 先为每个顶点的预测分别定价，再处理任意配对及路径的奇数次边界穿越。[1002](../../notes/1002_one_visible_label_per_edge_instead_of_consistent_vertex_signs.md)、[1003](../../notes/1003_a_matching_test_for_single_hits_with_nonuniform_vertex_budgets.md)、[1004](../../notes/1004_a_single_label_matching_criterion_for_all_dimensions_with_moving_heights.md)、[1005](../../notes/1005_one_less_local_power_after_charging_the_real_common_points_globally.md) 把足够条件改写成单标签分组的分数匹配，并将实际公共点在全图只付一次。还缺满足匹配界和重数要求的几何候选表，直接采用全部可行高度会失败。
+
+[1011](../../notes/1011_short_routes_in_region_intersection_graphs_on_a_surface.md)、[1012](../../notes/1012_endpoint_prices_with_logarithmic_short_loop_rank.md)、[1013](../../notes/1013_expected_trace_prices_and_sampled_binary_rank.md)、[1014](../../notes/1014_moving_tetrahedra_in_a_vertical_atlas_with_local_holes_and_rims.md) 用平均迹数给曲面上的短路径计费。[1015](../../notes/1015_a_common_cell_pays_for_undetected_rims_as_well_as_full_sections.md)、[1016](../../notes/1016_a_logarithmic_conflict_bound_on_arbitrarily_branching_cell_trees.md)、[1017](../../notes/1017_one_separator_cell_controls_a_whole_adaptive_simplex.md)、[1018](../../notes/1018_the_actual_small_layout_has_linear_closed_rim_and_corner_budgets.md) 只需给自适应单形第一次遇到的分隔格定价。实际小样本布局有闭格原边及三列凸包预算。适用条件包括所用邻接图的分隔、单形覆盖和分隔格的实际负载。
+
+### 压缩红网时哪些费用已经付清
+
+[1019](../../notes/1019_unbounded_star_levels_and_a_sampled_test_on_the_original_red_mesh.md)、[1020](../../notes/1020_removing_unprotected_interior_vertices_at_a_subquadratic_price.md) 先在有递归分隔的曲面上加一次独立标记。[1021](../../notes/1021_a_nested_guard_for_all_future_straight_triangles_in_a_surface_patch.md)、[1022](../../notes/1022_a_moment_preserving_contraction_round_with_an_arbitrary_number_of_handles.md)、[1023](../../notes/1023_near_linear_cost_in_the_compression_ratio_on_the_two_full_red_atlases.md) 改为对整片内可能出现的直边三角形取嵌套标记，每次压缩结束重新平面化。这样允许任意亏格，末网还附带可交给下一轮的名单。
+
+令 $M$ 为初始三角形数，$H=1+P+\beta+z$ 计边界小段、第一 Betti 数和指定峰。只用原角可压到 $O(H+M/K)$ 只三角形。已抬出部分按手册配额切割的费用期望为 $O(NK\exp(O((1+\log\log(4+K))^2)))$。$H$ 可与 $M$ 同阶，末网到真实屋面的空间也未必消失。一般三维和更高维的原题仍开放。
 
 ## 复算
 
@@ -117,5 +125,7 @@ $$
 | [prediction_prices.py](prediction_prices.py) | 端点预算、非均匀容量匹配、留出一位和多数表的精确比较 |
 | [routed_edges.py](routed_edges.py) | 三角形横穿、树边漏检、边界及两种填充的奇偶校验 |
 | [sphere_seed.py](sphere_seed.py) | 五元球面构造的 70 个四次系数、指定导数逆、五个归一化方程、末向量独立性和第 1007 篇的暴露恒等式 |
+| [trace_prices.py](trace_prices.py) | 短闭步的二层图检验、不等概率独立限制下的差分矩和秩矩、大小两表的条件律 |
+| [patch_marks.py](patch_marks.py) | 三角形开交的连通性、经中间网的名单传递、嵌套标记和独立删星的矩 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。
