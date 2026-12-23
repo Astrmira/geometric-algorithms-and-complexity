@@ -74,9 +74,9 @@ $$
 ## 4　三维推论和更高维的范围
 
 **推论 2。** 固定 $d\ge3$。将 (1) 代入[到平面的一步传递](279_planar_transfer_for_weak_nets_in_every_dimension.md#main) $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_d R)$，由 $T(C_dR)=O_d(T)$、$H(C_dR)=O_d(H)$ 得
-$
+$$
               f_d(R)=O_d(R^{d-1/2} T^{5/2}\sqrt H).
-$
+$$
 $d=3$ 时也可直接用[截平面传递](277_slicing_spatial_weak_nets_by_a_plane.md#main)，此前同一传递给的是 $O(R^{5/2} T^3)$。$d\ge4$ 时，279 所列的 Rubin 一般界有更小的主幂，这里只说明平面估计如何传递。
 
 <a id="english"></a>

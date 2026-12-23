@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1404 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1416 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -15,7 +15,7 @@
 
 ## 本地研究进展
 
-**手册第 2 问的研究进展。** 取 $R=1/\varepsilon$，$X=\log_2\log_2 R$，$Y=\log_2 X$。对充分大的 $R$，平面一般凸集的[下界](931_variable_digit_widths_and_a_dense_low_coordinate.md#main)是 $\Omega(R(\log R)^4\log\log Y/(X^2 Y\log Y))$，[上界](1090_an_improved_logarithmic_factor_in_the_planar_weak_net_bound.md#main)是 $O(R^{3/2}(\log R)^{3/2}\sqrt X)$。[三维推论](1090_an_improved_logarithmic_factor_in_the_planar_weak_net_bound.md#higher)给出 $O(R^{5/2}(\log R)^{5/2}\sqrt X)$。在任意固定维数 $d\ge3$ 有[到平面的一步传递](279_planar_transfer_for_weak_nets_in_every_dimension.md) $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_dR)$。高维有[五维的对数加强](274_an_encoded_mean_in_quadratic_moment_lifts.md)和[六维的二次下界](265_projecting_flat_queries_and_quadratic_moments.md)。
+**手册第 2 问的研究进展。** 取 $R=1/\varepsilon$，$X=\log_2\log_2 R$，$Y=\log_2 X$。对充分大的 $R$，平面一般凸集的[下界](931_variable_digit_widths_and_a_dense_low_coordinate.md#main)是 $\Omega(R(\log R)^4\log\log Y/(X^2 Y\log Y))$，[上界](1102_a_three_halves_logarithmic_power_for_weak_nets_in_the_plane.md#main)是 $O(R^{3/2}(\log R)^{3/2})$。[三维推论](1102_a_three_halves_logarithmic_power_for_weak_nets_in_the_plane.md#higher)给出 $O(R^{5/2}(\log R)^{5/2})$。在任意固定维数 $d\ge3$ 有[到平面的一步传递](279_planar_transfer_for_weak_nets_in_every_dimension.md) $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_dR)$。高维有[五维的对数加强](274_an_encoded_mean_in_quadratic_moment_lifts.md)和[六维的二次下界](265_projecting_flat_queries_and_quadratic_moments.md)。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 

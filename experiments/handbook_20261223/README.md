@@ -15,7 +15,9 @@
 | [931](../../notes/931_variable_digit_widths_and_a_dense_low_coordinate.md) | $X^2 T\log T/\log\log T$ | 调节各段长度，让不同记录共用连续的低位 |
 | [934](../../notes/934_integer_positions_with_span_proportional_to_the_number_of_records.md) | 同上一行 | 压缩坐标。整数坐标每轴用 $b\ge C\log R$ 位时，下界为 $R$ 乘 $b$ 与上一行增益两者的较小值，略去绝对常数 |
 
-[几何转移复核](sources/transfer-review.md)说明从整数记录到真实点集和外部刺点的步骤。平面上界在 [1088](../../notes/1088_a_common_distribution_of_partitions_for_convex_sets_spanning_a_slab.md)、[1089](../../notes/1089_two_angular_orders_and_one_cut_for_a_whole_type.md)、[1090](../../notes/1090_an_improved_logarithmic_factor_in_the_planar_weak_net_bound.md) 降至 $O(R^{3/2}(\log R)^{3/2}\sqrt X)$。先给所有基边选一份随机分割分布，再按左右角序的共同档号分配凸集的访问次数。代入已有截平面定理，三维为 $O(R^{5/2}(\log R)^{5/2}\sqrt X)$。上下界仍有主幂差。
+[几何转移复核](sources/transfer-review.md)说明从整数记录到真实点集和外部刺点的步骤。平面上界在 [1088](../../notes/1088_a_common_distribution_of_partitions_for_convex_sets_spanning_a_slab.md)、[1089](../../notes/1089_two_angular_orders_and_one_cut_for_a_whole_type.md)、[1090](../../notes/1090_an_improved_logarithmic_factor_in_the_planar_weak_net_bound.md) 降至 $O(R^{3/2}(\log R)^{3/2}\sqrt X)$。先给所有基边选一份随机分割分布，再按左右角序的共同档号分配凸集的访问次数。
+
+**更新的上界。** [1091](../../notes/1091_piercing_initial_segments_of_moving_points_and_the_planar_weak_net.md)、[1092](../../notes/1092_a_stretched_grid_obstruction_for_one_sided_trajectories.md)、[1093](../../notes/1093_a_two_sided_reduction_with_a_common_start_and_separated_slopes.md)、[1094](../../notes/1094_overlapping_rank_lists_synchronize_the_slope_gaps_in_an_interior_interval.md)、[1095](../../notes/1095_linear_piercing_across_all_widths_for_pairs_away_from_both_ends.md) 说明单向轨迹的限制和双向角窗的中段刺穿。[1096](../../notes/1096_a_product_penalty_on_two_flows_and_a_shifted_dyadic_tree.md)、[1097](../../notes/1097_logarithmically_many_exceptional_ratio_bins_for_a_table_of_affine_functions.md)、[1098](../../notes/1098_vertical_segments_at_unknown_heights_and_logarithmic_horizontal_concentration.md)、[1099](../../notes/1099_logarithmically_many_distance_bins_simultaneously_about_every_origin.md) 证明每条仿射基线只需排除对数个横距档，并给出可事后选择原点的版本。[1100](../../notes/1100_one_threshold_for_both_angular_lists_near_the_end_of_a_type.md)、[1101](../../notes/1101_additive_count_of_width_classes_for_all_angular_types_in_a_slab.md)、[1102](../../notes/1102_a_three_halves_logarithmic_power_for_weak_nets_in_the_plane.md) 给靠近端点的点对指定共用门槛，将全带的横距段数与类型数相加。平面一般凸集弱网为 $O((R\log(2R))^{3/2})$，三维为 $O((R\log(2R))^{5/2})$。上下界仍有主幂差。
 
 [1036](../../notes/1036_a_prefix_packing_bound_for_the_four_exponent_construction.md)、[1037](../../notes/1037_binary_decrement_operators_limit_even_correlated_clock_words.md)、[1038](../../notes/1038_an_exponential_translation_loss_without_independent_marker_coordinates.md) 研究前缀表的容量。[1039](../../notes/1039_a_half_norm_after_discarding_few_reverse_outputs.md)、[1040](../../notes/1040_recoding_the_first_exception_and_the_sharp_prefix_loss.md)、[1041](../../notes/1041_grouping_irregular_prefix_steps_by_their_product.md) 先只删一小批反向输出，再把第一次例外发生的输出重编码成新起点。[1042](../../notes/1042_capacity_and_concentration_in_clocks_with_separated_marker_digits.md)、[1043](../../notes/1043_the_optimal_rate_in_the_separated_prefix_clock_model.md) 证明在 1042 指定的四项规则下，931 的时刻编码率 $S/W^4$ 已达紧阶。这里 $S$ 是记录数，$W$ 是普通位置数。一般弱网仍没有匹配上界。
 
@@ -171,5 +173,8 @@ $$
 | [active_ribbons.py](active_ribbons.py) | 独立观察、非平行岸的行端覆盖、区间合并、409,114 个插入排列及真面读段重数 |
 | [wide_layers.py](wide_layers.py) | 折面有理截面、单双弦分类、交对的贯穿判据及随机起步的宽度分布 |
 | [common_partitions.py](common_partitions.py) | 有放回抽样的前缀质量、开格访问费、双向角窗包含、同条失配和二次幂截线 |
+| [trajectory_windows.py](trajectory_windows.py) | 伸长网格上的真实凸包、公共角序、双侧分位和同一中段凭据的复用 |
+| [distance_bins.py](distance_bins.py) | 二进质量比、随机平移的边界层、分离格、剪切竖段和多路后缀 |
+| [endpoint_tags.py](endpoint_tags.py) | 陡弧及平弧的两侧角窗、断点与开区间的共用门槛、按粗带边界分段 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。
