@@ -105,6 +105,15 @@ $$
 $$
 这里每次原蓝接触单独计入，$w_b$ 同时计直接与横侧。一般输入上的该项仍未界定。
 
+### 三维的另一种构造完全去掉了辅助横墙
+
+[1044](../../notes/1044_sublinear_moments_of_the_upstream_sizes_in_a_random_stopping_forest.md)、[1045](../../notes/1045_candidate_lists_with_separate_arrivals_and_firing_times.md)、[1046](../../notes/1046_a_fresh_column_test_with_rim_stops.md)、[1047](../../notes/1047_a_monotone_firing_rule_using_only_original_edge_planes.md)、[1048](../../notes/1048_fractional_exponential_tails_at_adaptive_extension_junctions.md)、[1049](../../notes/1049_simultaneous_edge_only_shots_after_all_real_firings.md)、[1050](../../notes/1050_monotone_selection_of_real_gap_pieces_with_linear_projected_size.md) 把到场与出发分开，最终允许末批标记相互横穿。原始墙只在某条输入原边的竖平面上。[1051](../../notes/1051_reserve_sampling_on_both_sheets_of_an_adaptive_junction.md)、[1052](../../notes/1052_every_whole_vertical_facet_has_a_priced_end_hull_without_parallel_walls.md)、[1053](../../notes/1053_promotion_after_the_last_batch_fixes_the_entire_wall_set.md)、[1054](../../notes/1054_four_plane_tests_price_any_choice_of_corners_in_a_raw_cell.md) 估计两面接头和整面弦，再固定最后一批原始墙，从中抽取真面。在一只初始原始格内，每个后加标签只要四个二值读数。[1055](../../notes/1055_all_large_raw_cells_leave_only_strips_on_input_walls.md)、[1056](../../notes/1056_charging_the_compressed_bands_by_their_two_outer_sides.md)、[1057](../../notes/1057_synchronizing_the_original_sides_by_spatial_marks.md)、[1058](../../notes/1058_both_end_states_and_all_middle_bodies_without_transverse_walls.md)、[1059](../../notes/1059_zero_detour_for_every_surviving_red_contact.md) 分别处理任意边数的非条格和跨过许多内墙的带格，得到以下进展。
+
+* 所有中间体的切割数和极大行、长列、单格列的闭图冲突指数矩之和，期望均为 $O(N)$。
+* 每条成对红小边的两个换面点都有通往实际原边的零绕行路径。删至真间隔路径图的截断代价适用于全部红接触。
+
+还需控制从行到列的内部切割，尤其是一组连线被分成许多接触段时的累计费用。此前 1035 的单表条件属于旧分割，未在这里假定两种分割的随机资料相同。
+
 ## 复算
 
 在本目录中用 Python 3.10 或更高版本执行，保留断言。程序只读本地数据或自行生成小实例，无需运行附件中附带的程序。表中每一行可以单独运行，命令示例为 `python -X utf8 -B verify.py`。 一次运行全部核验可用 `python -X utf8 -B replay.py`，见[本地记录](全量复算.txt)。
@@ -138,5 +147,6 @@ $$
 | [terminal_prices.py](terminal_prices.py) | 严格墙截段、浅层词序、事后选宽、原边截层和真面终点含删去单格时的宽度指派 |
 | [adaptive_packages.py](adaptive_packages.py) | 圆周分组、不等概率双样本和事后选空多边形的逐样本最大值 |
 | [prefix_records.py](prefix_records.py) | 翻位算子、反向输出删边、前缀重编码、分层递推与带符号数字的位置分离 |
+| [original_walls.py](original_walls.py) | 截停、重复标签的删尾、首次失败、四个读数、特殊片和四角上壳、三种抽薄 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。

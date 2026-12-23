@@ -13,7 +13,7 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "section_defects", "facet_merge", "joint_recovery", "projective_basis",
          "flag_limits", "projection_entropy", "synchronized_roofs", "moving_prisms", "facet_prices",
          "prediction_prices", "routed_edges", "sphere_seed", "trace_prices", "patch_marks",
-         "terminal_prices", "adaptive_packages", "prefix_records")
+         "terminal_prices", "adaptive_packages", "prefix_records", "original_walls")
 
 
 def main():
