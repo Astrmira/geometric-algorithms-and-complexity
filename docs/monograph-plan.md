@@ -264,6 +264,8 @@ $$
 $$
 [1087](../notes/1087_a_bernoulli_first_state_costs_only_the_sampling_rate_times_the_crossings.md) 按 $1/A$ 的概率独立保留红接触，直接做到该时刻的四角图，总期望 $O(N)$。下一步要从这份状态降到每根原列的下图。沿原有插入次序逐道处理剩余的蓝接触两端仍可能付出 $\log A$。这一阶段尚未改善 1074 的全局上界。
 
+**宽上层的改进。** [1103](../notes/1103_discarding_input_vertices_in_disjoint_pieces_of_a_true_roof.md)、[1104](../notes/1104_all_vertical_sides_have_constant_trace_dimension_even_across_unboundedly_many_folds.md)、[1105](../notes/1105_a_single_physical_roof_hit_pays_all_complete_rectangles_containing_it.md)、[1106](../notes/1106_an_unscaled_exponential_rim_budget_for_arbitrarily_disjoint_complete_layers.md)、[1107](../notes/1107_all_actual_face_crossings_on_a_rim_gap_survive_adaptive_restriction.md) 对实际顶点、竖侧和上沿分别估计，在互不重叠的完整层上得到原边量的同时指数矩。[1108](../notes/1108_ordinary_end_prices_anchored_at_physical_exits_of_an_unsampled_edge.md)、[1109](../notes/1109_selecting_whole_rows_at_actual_exits_and_controlling_the_inner_graph.md)、[1110](../notes/1110_a_linear_arrangement_price_for_any_disjoint_complete_roof_layers.md)、[1111](../notes/1111_wide_disjoint_layers_at_the_exact_reciprocal_width_rate.md)、[1112](../notes/1112_exact_exit_and_split_checks_on_oblique_roofs.md) 只在出口累计足额时选行，以凹的四角拼接图限制同一实际交段的重复。在任取开部不交、高度至少二且宽度至少 $W$ 的这批层上，切割总价由 $O(N+r^2 A(1+\log W)^2/W)$ 降至 $O(N+r^2 A/W)$。$W=A$ 已足以支付一批宽层。它未支付下图之间的过渡或所有窄层，原问仍开放。
+
 先攻 $mr\le n^d$。稠密区取 $s=n^d/m<r$，若稀疏命题成立，先做 $s$ 级粗分，再对内部冲突数 $t_\Delta>n/r$ 的块按支撑超平面以 $rt_\Delta/n$ 细分。裁剪、三角化只费维数常数，总量 $O_d(s^{d-1}(r/s)^d)$。因此稀疏区也可改攻
 
 $$
