@@ -15,7 +15,7 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "prediction_prices", "routed_edges", "sphere_seed", "trace_prices", "patch_marks",
          "terminal_prices", "adaptive_packages", "prefix_records", "original_walls",
          "whole_batches", "active_ribbons", "wide_layers", "common_partitions",
-         "trajectory_windows", "distance_bins", "endpoint_tags", "ordered_exits")
+         "trajectory_windows", "distance_bins", "endpoint_tags", "ordered_exits", "crossed_graphs")
 
 
 def main():
