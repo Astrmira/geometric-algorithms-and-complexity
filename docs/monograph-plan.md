@@ -1,6 +1,6 @@
 # 《Geometric Transversals across Scales》专著建设与研究计划
 
-2026 年 12 月 22 日 · 旧批次以 `bdcb7db` 为界 · 本轮另复核 12 月 21 日资料快照 · 持续修订同一部专著
+2026 年 12 月 23 日 · 旧批次以 `bdcb7db` 为界 · 另核对 12 月 21 日及 23 日资料 · 持续修订同一部专著
 
 **同一批点、权重或边，究竟能同时满足多少几何要求？当代价接近最坏值时，实例里一定留下了什么结构？** 前一个问题组织全书，后一个问题指导未来的数学研究。希望最终能从一份几何描述预言选择代价，也能从观测到的代价倒推出几何限制，并说清这种推断在换维数、换尺度、容许误差后还能保留多少。
 
@@ -221,6 +221,12 @@ $$
 
 ### 7　什么使高维单形分割昂贵
 
+**12 月 23 日研究进度。** [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)记录了不放回归约、双链例子以及若干只限制特定构造的反例。任意固定维可以改为寻找满足边界预算、真实截面加权旗数低的凸分割，见 [930](../notes/930_cuttings_from_rim_budgets_and_actual_section_flags.md)。三维任意有环列图上，[935](../notes/935_uniform_edge_moments_in_each_scale_of_random_red_insertion.md)、[936](../notes/936_counting_actual_pairs_once_in_a_whole_blue_merge.md)、[937](../notes/937_a_nearly_second_log_moment_for_unrestricted_spatial_cycles.md) 把原四次对数条件降至要求 $\mathbb E\sum_b L(w_b)^2(1+\log L(w_b))=O(r^2+mp^3)$，其中 $L(t)=1+\log(1+t)$，$w_b$ 为一条蓝接触内部的红缝数。[938](../notes/938_recovering_multiple_crossings_from_one_gap_and_a_fixed_line.md) 给出固定起步位置的局部交点估计。后续 [939](../notes/939_decoding_partial_segments_and_lines_selected_along_an_axis.md)、[940](../notes/940_counting_only_segments_crossing_a_whole_merge_from_side_to_side.md)、[941](../notes/941_tracing_a_preserved_band_through_a_smaller_table.md)、[942](../notes/942_returning_to_the_same_crossing_before_changing_the_old_endpoint.md)、[943](../notes/943_a_logarithmic_moment_on_actual_segments_and_blue_contacts.md) 允许以实际相交段的一次对数矩，换取把蓝接触的代价再降为 $L(w)(1+\log L(w))^3$。这条路线的两个尾界都须核实。仍需控制跨墙重复或改选分割，尤其不能从某个辅助费用的反例推出原题的反例。以下保留原先各路线的适用条件。
+
+**维数范围。** 手册第 7 问要求每个固定的 $d\ge3$。[173](../notes/173_dimension_transfer_for_unrestricted_cuttings.md) 将低维难例送到高维。另一个方向，在共同的简单超平面排列上，[944](../notes/944_gluing_signed_planar_sections_at_arrangement_vertices.md)、[945](../notes/945_counting_high_dimensional_cuttings_by_planar_terminations_and_crossings.md) 给出一个跨维数的办法。在平面截面的同一顶点，沿同一侧面作出的全部决定要一致。若还满足原边界配额，则只要控制截面端点、虚十字及实际穿墙的加权和。零冲突时没有最后一项。每张截面单独便宜，尚未得到共同的低价选择。随后 [946](../notes/946_three_facet_states_and_a_product_at_every_chamber_corner.md)、[947](../notes/947_a_local_flag_formula_even_with_nonsimple_auxiliary_supports.md) 去掉了前置原边界配额。简单排列上按每个角的三态值乘积计价。允许非简单辅助排列后，局部旗数最优值与最少单形数同阶。要找的是原题量级的可行赋值，只有局部相容还不够。
+
+[955](../notes/955_full_crossings_charged_to_interfaces_with_an_unmatched_corner.md)、[956](../notes/956_mixed_corners_and_removable_pairs_in_actual_marked_sections.md)、[957](../notes/957_three_weighted_defects_without_a_rim_quota_or_signed_displacements.md) 把未遇原片的完整十字归到邻面的失配角或可撤除的整面。在指定简单排列和分割上，需同时控制角的状态变化、支撑交平坦与原片的漏碰，以及截面中相等却不遇标记的邻面。[958](../notes/958_repricing_a_matching_facet_by_the_rims_on_the_opposite_side.md)、[959](../notes/959_one_visitor_section_and_the_exact_saving_of_a_facet_merge.md) 给出合并两块的精确价格变化。合并会把一侧的访客支撑带到另一侧。在不能再这样降价的分割中，未切片的相等邻面可按每面截断的新增费用计，尚无一般输入上的总费用界。
+
 给定 $\mathbb R^d$ 中 $n$ 个 $(d-1)$ 维单形，$m$ 个无序 $d$ 元组有公共点。对 $1\le r\le n$，目标是内部两两不交、覆盖全空间、每块内部至多遇到 $n/r$ 个输入的单形分割，总数 $O_d(r^{d-1}+m(r/n)^d)$。 [第 17 章](results.md#r17z)已证明三维零冲突端及一般采样上界。若 $n/r$ 有界，或[有序支撑族](results.md#r17p)的三重支撑交数有相应控制，达到目标阶。[双向坐标基的价格](results.md#r17w)衡量指定拼法。一般情形仍缺冲突三次矩或不依赖它的细分。以下记录探索路径和各自的假设。
 
 先攻 $mr\le n^d$。稠密区取 $s=n^d/m<r$，若稀疏命题成立，先做 $s$ 级粗分，再对内部冲突数 $t_\Delta>n/r$ 的块按支撑超平面以 $rt_\Delta/n$ 细分。裁剪、三角化只费维数常数，总量 $O_d(s^{d-1}(r/s)^d)$。因此稀疏区也可改攻
@@ -383,6 +389,16 @@ $$
 <a id="q2"></a>
 
 ### 2　从矩形的外部刺点走向一般凸集
+
+**12 月 23 日研究进度。** 以 [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)中的 Q4480 为基准，[929](../notes/929_multiscale_binary_clocks_for_planar_weak_nets.md)、[931](../notes/931_variable_digit_widths_and_a_dense_low_coordinate.md) 先后改进平面构造。写 $X=\log_2\log_2 R$，$T=\log_2 X$，$G=(\log_2 R)^4\log_2\log_2 T/(X^2T\log_2 T)$。所得下界为 $\Omega(RG)$，允许输入集外的任意刺点。[934](../notes/934_integer_positions_with_span_proportional_to_the_number_of_records.md) 还在每轴 $b\ge C\log R$ 位的整点集上给出 $\Omega(R\min\{b,G\})$。原题仍隔着主幂差。
+
+**上界反设。** [948](../notes/948_recovering_all_early_heights_from_subpower_many_real_sites.md)、[949](../notes/949_a_near_linear_arithmetic_threshold_for_true_early_ratios.md)、[950](../notes/950_fixed_depth_recovery_in_independent_batches.md) 证明给定横坐标时，近临界早期表用 $m^{o(1)}$ 个真实高度即可恢复到误差界内。固定深度还可以用独立批加一轮跨批读取。[951](../notes/951_a_common_horizontal_scale_for_many_late_determinants.md)、[952](../notes/952_no_low_degree_algebraic_approximants_even_in_unrelated_fields.md) 由此排除大量真实比例同时有低次、短系数的代数近似，允许逐项另选数域。[953](../notes/953_a_light_child_at_every_prescribed_rank_in_a_true_row.md)、[954](../notes/954_simultaneous_power_spread_in_rows_and_pencils.md) 在另一份同样来自原表的早期表上，把每次连线、求交时因横距或方向太近而排除的候选数压到 $m^{o(1)}$。
+
+**共同恢复与匹配。** [960](../notes/960_one_endpoint_from_a_smaller_table_and_one_from_the_parent.md)、[961](../notes/961_pruning_all_levels_of_the_dual_partition_at_once.md)、[962](../notes/962_joint_recovery_of_every_site_from_an_arbitrarily_small_power.md) 在 954 的早期表上同时恢复两列坐标。对任意固定 $\epsilon>0$ 足够小，一套 $m^\epsilon$ 个真实点就够，轮数为 $O(1/\epsilon)$。[963](../notes/963_the_planar_matching_reduction_for_every_positive_parameter_exponent.md)、[964](../notes/964_a_subpower_additive_rank_bound_at_every_polynomial_precision.md) 将匹配表使用的参数数目放宽到任意固定正幂，给出适用于任意固定多项式的对数秩充分条件。余下要对某个固定 $\theta>0$，在所有固定有理式复杂度 $D$ 下排除仅用 $n^\theta$ 个实参数的近临界匹配，或者直接利用同一表内的大量恢复方式。这两条都是充分路线。
+
+**独立的点线结论。** [965](../notes/965_backward_missing_sets_and_independent_forward_batches.md)、[966](../notes/966_bounded_depth_generation_of_near_extremal_real_point_line_incidence_graphs.md) 将分批补全用于两侧规模满足文中条件的近极值实点线构型。舍去消失比例的关联后，固定轮数的连线、求交就能从任意小固定幂个原点标签生成全部保留对象。[967](../notes/967_a_regular_incidence_basis_with_subpower_many_free_seed_coordinates.md) 在第 2 问的反设下，把早期正则方程组选成生成关联加少量额外关联。以种子坐标消元后保留了误差控制，仍待控制方程组产生的尺度数。
+
+**三投影与刚性。** [968](../notes/968_parabolic_flag_boxes_force_atomic_conditional_motions.md)、[969](../notes/969_exact_local_correction_of_a_four_term_polynomial_test.md)、[970](../notes/970_projective_agreement_on_a_positive_measure_set_of_real_flags.md)、[971](../notes/971_eight_tangent_directions_under_an_absolutely_continuous_flag_limit.md) 从有密度的实关联极限推出八维刚性。[972](../notes/972_entropy_of_two_separated_draws_from_the_same_real_line.md)、[973](../notes/973_pairwise_absolute_continuity_for_additive_triples_on_the_real_line.md)、[974](../notes/974_diffuse_real_flags_at_the_critical_rectangle_exponent_have_density.md) 由两侧无原子推出密度。[975](../notes/975_eliminating_the_extra_real_parameter_in_all_diffuse_limits.md)、[976](../notes/976_one_diffuse_projection_suffices_for_the_real_flag_limit.md)、[977](../notes/977_rank_intervals_and_multiplicative_scales_in_an_incidence_table.md)、[978](../notes/978_three_distinct_limiting_directions_over_a_common_point_law.md)、[979](../notes/979_finite_separated_partitions_and_a_three_projection_entropy_loss.md)、[980](../notes/980_a_diffuse_affine_chart_for_critical_finite_incidence_tables.md) 用三组方向的投影熵损失证明可以选到所需的图。由 [981](../notes/981_no_ninth_negligible_motion_and_an_integer_system_without_parameters.md)，在弱网反设下可以去掉最后的实参数。下一步要利用方基外的关联约束，单靠正则代数根仍无合用的次数界。[982](../notes/982_eight_dimensional_rigidity_in_real_extremal_point_line_arrangements.md) 单独给出真实近极值点线表上恰为八维的刚性子构型，含两侧规模不平衡的情形。
 
 **书中现有界。** [第 6 章](results.md#r06p)给出平面下界 $R(\log R)^{4-o(1)}$ 与上界 $O(R^{3/2}\log^2(2R))$，精确的迭代对数因子见定理。只要每个 $1/R$ 方格至多含 $Dr/R$ 个点，[局部点数条件](results.md#r06d)已足以推出 $O_D(R\log(2R))$。线性结论覆盖面积 $a_D/(R\log(2R))$ 以下的部分。带代表点面积间隔的微扰格点可扩至 $a/R$，一般输入仍需研究。下面保留从低次下界到目前结论的逐步构造。
 

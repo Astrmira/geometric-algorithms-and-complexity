@@ -1,0 +1,97 @@
+# 手册第 2、7 问的研究交接与复算
+
+2026-12-23 · [专著建设与研究计划](../../docs/monograph-plan.md) · [手册原题，第 47.6 节](https://arxiv.org/pdf/1702.03676#page=21) · [冻结材料复核](audit.md) · [原件清单](manifest.tsv)
+
+这里分开保存 12 月 23 日收到的材料和接手后的推导。结果以本目录链接的笔记为准。专著 v4 和该版的证据目录保持原样。**两道原题均开放。** 复算只检查列出的有限命题。
+
+## 第 2 问　平面弱网的最坏大小
+
+给定有限点集，任取平面点去刺中包含至少 $1/R$ 比例输入点的所有凸集。手册问各固定维的紧阶。设 $X=\log_2\log_2R$，$T=\log_2 X$，以下写充分大的 $R$。沿用同一套几何转移，平面下界写成 $R(\log_2R)^4$ 除以一个因子。
+
+| 证明 | 分母 | 变化 |
+|---|---|---|
+| [Q4477](sources/Q4477.md)、[Q4478](sources/Q4478.md)、[Q4479](sources/Q4479.md)、[Q4480](sources/Q4480.md) | $X^2 2^{O(\sqrt T)}$ | 从两种整数读法到统一参数，以最后一份为准 |
+| [929](../../notes/929_multiscale_binary_clocks_for_planar_weak_nets.md) | $X^2 T^3/\log T$ | 每个时刻只平移一个初段 |
+| [931](../../notes/931_variable_digit_widths_and_a_dense_low_coordinate.md) | $X^2 T\log T/\log\log T$ | 调节各段长度，让不同记录共用连续的低位 |
+| [934](../../notes/934_integer_positions_with_span_proportional_to_the_number_of_records.md) | 同上一行 | 压缩坐标。整数坐标每轴用 $b\ge C\log R$ 位时，下界为 $R$ 乘 $b$ 与上一行增益两者的较小值，略去绝对常数 |
+
+[几何转移复核](sources/transfer-review.md)说明从整数记录到真实点集和外部刺点的步骤。一般平面上界仍为 $O(R^{3/2}\log^2(2R))$。下界中的迭代对数改进没有缩小两端的主幂差。
+
+另外三份原件 [Q4541](sources/Q4541.md)、[Q4542](sources/Q4542.md)、[Q4544](sources/Q4544.md) 研究上界反设中的重建、参数化和短环。它们保留几何前提。不能把给定关联和横坐标的重建当成无条件的平面弱网上界。
+
+在逼近 $3/2$ 指数的反设下，[948](../../notes/948_recovering_all_early_heights_from_subpower_many_real_sites.md)、[949](../../notes/949_a_near_linear_arithmetic_threshold_for_true_early_ratios.md) 把给定横坐标的早期高度恢复压到 $m^{o(1)}$ 个真值，逐行有理近似门槛提高到 $Q^{m^{1-\gamma}}$。[950](../../notes/950_fixed_depth_recovery_in_independent_batches.md)、[951](../../notes/951_a_common_horizontal_scale_for_many_late_determinants.md)、[952](../../notes/952_no_low_degree_algebraic_approximants_even_in_unrelated_fields.md) 用独立批和一次跨批读取，给出与同一横距对应的 $m^{1-o(1)}$ 档真实面积。即使逐项另选数域，低次且系数短的代数近似也不能覆盖所有早期读法。$m$ 是近临界表的行长，$Q=8/w$，$w$ 是保留下来的横距。任意实横坐标尚未排除。
+
+[953](../../notes/953_a_light_child_at_every_prescribed_rank_in_a_true_row.md)、[954](../../notes/954_simultaneous_power_spread_in_rows_and_pencils.md) 进一步在同一份表上选出多个横距，每行的短横区间和每个标号的窄方向束均只容纳 $m^{o(1)}$ 次关联。容许对数幂深度的连线、求交而不淹没晚期高度。
+
+**两列坐标的共同恢复。** [960](../../notes/960_one_endpoint_from_a_smaller_table_and_one_from_the_parent.md)、[961](../../notes/961_pruning_all_levels_of_the_dual_partition_at_once.md)、[962](../../notes/962_joint_recovery_of_every_site_from_an_arbitrarily_small_power.md) 利用小表给出的一个端点和在母表抽到的另一个端点，免去两张小表的重叠矩条件。任取固定 $0<\epsilon<1$，用 $m^\epsilon$ 个真实点和 $O(1/\epsilon)$ 轮连线求交即可同时恢复早期表全部横纵坐标，无需给定横坐标。能取 $\lfloor m^{3-\epsilon}\rfloor$ 套互不复用标号的种子。此处恢复带误差，晚期选定弓高的相对误差至多 $2^{-m^{1-o(1)}}$。
+
+[963](../../notes/963_the_planar_matching_reduction_for_every_positive_parameter_exponent.md)、[964](../../notes/964_a_subpower_additive_rank_bound_at_every_polynomial_precision.md) 把分离匹配归约所需的实参数指数从大于 $1/6$ 降到任意固定正数。逼近原上界还要求存在至少 $m^{1-o(1)}$ 个两两相隔一的真实弓高对数，在任意多项式精度下的加法秩均为 $m^{o(1)}$。参数指数越小，所给的有理式次数上界越大。尚不能排除这种实数表。
+
+[965](../../notes/965_backward_missing_sets_and_independent_forward_batches.md)、[966](../../notes/966_bounded_depth_generation_of_near_extremal_real_point_line_incidence_graphs.md) 给出分批传播的方法，另得近极值实点线构型的生成定理。在规定的点数、线数范围内，能保留几乎全部关联，只读任意小固定幂个原有点，固定轮数内由连线与求交生成所保留的点和线。这个结论不需要第 2 问的反设。
+
+[967](../../notes/967_a_regular_incidence_basis_with_subpower_many_free_seed_coordinates.md) 在第 2 问的反设下，把早期正则方程组消成种子坐标上的方阵。每条方程只用有限个种子，次数不随 $m$ 变化，但取决于种子数的指数。方程的总数还会增长，不能直接用固定维的消元估计排除晚期尺度。
+
+### 临界点线表的逆向结论
+
+[968](../../notes/968_parabolic_flag_boxes_force_atomic_conditional_motions.md)、[969](../../notes/969_exact_local_correction_of_a_four_term_polynomial_test.md)、[970](../../notes/970_projective_agreement_on_a_positive_measure_set_of_real_flags.md)、[971](../../notes/971_eight_tangent_directions_under_an_absolutely_continuous_flag_limit.md) 从实关联极限的密度得到八维微分核。[972](../../notes/972_entropy_of_two_separated_draws_from_the_same_real_line.md)、[973](../../notes/973_pairwise_absolute_continuity_for_additive_triples_on_the_real_line.md)、[974](../../notes/974_diffuse_real_flags_at_the_critical_rectangle_exponent_have_density.md) 证明临界矩形估计下，只要点位置和线位置都无原子，实关联律就在三个自由坐标上有密度。[975](../../notes/975_eliminating_the_extra_real_parameter_in_all_diffuse_limits.md)、[976](../../notes/976_one_diffuse_projection_suffices_for_the_real_flag_limit.md)、[977](../../notes/977_rank_intervals_and_multiplicative_scales_in_an_incidence_table.md)、[978](../../notes/978_three_distinct_limiting_directions_over_a_common_point_law.md)、[979](../../notes/979_finite_separated_partitions_and_a_three_projection_entropy_loss.md)、[980](../../notes/980_a_diffuse_affine_chart_for_critical_finite_incidence_tables.md) 先把极限条件降到一侧的一维投影，再由三组极限方向及投影熵的严格损失保证这样的换图存在。
+
+[981](../../notes/981_no_ninth_negligible_motion_and_an_integer_system_without_parameters.md) 因而从 967 中去掉最后一个自由实参数。剩下 $2s_0-8$ 个种子坐标、同样多条整数方程，精确成立的是入基关联。仍缺足够强的根次数、数值尺度或其他结构控制。
+
+[982](../../notes/982_eight_dimensional_rigidity_in_real_extremal_point_line_arrangements.md) 是独立的真实点线结果。对每个固定极值密度，若点线规模的两个比 $N^2/J,J^2/N$ 都充分大，能选出各占正比例的点、线和关联，使联合微分核恰为八维射影运动。对照 [Currier、Solymosi 和 Yu 的定理 1.3](https://arxiv.org/pdf/2409.06115#page=2)。该篇还给出密度有次幂损失趋零时的定量形式，见其中定理 2。
+
+## 第 7 问　按真实公共点计费的单形分割
+
+对每个固定的 $d\ge3$，给定 $n$ 张有标号的 $(d-1)$ 维单形。令 $m$ 为具有公共点的无序 $d$ 元组数。设 $1\le r\le n$，$p=r/n$。原题要求每只满维开单形至多遇到 $1/p$ 个标签，内部两两不交，覆盖全空间，规模 $O_d(r^{d-1}+mp^d)$。三维写 $N=r^2+mp^3$。
+
+| 证明 | 可以使用的结论 | 范围 |
+|---|---|---|
+| [Q891V](sources/Q891V.md)、[Q898O](sources/Q898O.md) | 不放回的对数配额归约，局部双链与两枚例外的构造 | 未推出一般输入的低价分解 |
+| [930](../../notes/930_cuttings_from_rim_budgets_and_actual_section_flags.md) | 可按原片边界预算和真实截面的旗数计费。递归切割另有逐刀公式 | 任意固定维，低价分割的存在性仍待证明 |
+| [932](../../notes/932_changing_the_positive_roof_endpoint_at_record_drops.md)、[933](../../notes/933_reflecting_a_roof_chord_and_distributing_group_costs.md) | 在行路径上换端，允许单侧深折返 | 旧抽样下的工具。加强抽样的树结论见 [819](../../notes/819_the_three_dimensional_cutting_for_all_column_trees.md#main) |
+| [935](../../notes/935_uniform_edge_moments_in_each_scale_of_random_red_insertion.md)、[936](../../notes/936_counting_actual_pairs_once_in_a_whole_blue_merge.md)、[937](../../notes/937_a_nearly_second_log_moment_for_unrestricted_spatial_cycles.md) | 原边费按宽度档有指数矩，整批只按实际相交对计费 | 任意三维列图。仍需控制下列蓝接触的总和 |
+| [938](../../notes/938_recovering_multiple_crossings_from_one_gap_and_a_fixed_line.md) | 固定起点和固定检验线的批量恢复，一低一高交点的矩估计 | 起点和检验线的选取、两线同时在高处的情形须另计 |
+| [939](../../notes/939_decoding_partial_segments_and_lines_selected_along_an_axis.md)、[940](../../notes/940_counting_only_segments_crossing_a_whole_merge_from_side_to_side.md) | 允许检验时线段中途出现或消失，只单列贯穿整个区域的交段 | 仍需要判断真实端点和可以预读的起点 |
+| [941](../../notes/941_tracing_a_preserved_band_through_a_smaller_table.md)、[942](../../notes/942_returning_to_the_same_crossing_before_changing_the_old_endpoint.md)、[943](../../notes/943_a_logarithmic_moment_on_actual_segments_and_blue_contacts.md) | 带格的收缩边、回到原交点换端、两张表的对数矩条件 | 另一条充分条件，同时要求对实际交段计费 |
+| [944](../../notes/944_gluing_signed_planar_sections_at_arrangement_vertices.md)、[945](../../notes/945_counting_high_dimensional_cuttings_by_planar_terminations_and_crossings.md) | 不同平面截面能拼成同一个凸分割的充要条件，以及按端点、虚十字和实际穿墙计费的充分条件 | 任意固定维，在共同的简单支撑排列中使用。低价的相容选择仍待证明 |
+| [946](../../notes/946_three_facet_states_and_a_product_at_every_chamber_corner.md)、[947](../../notes/947_a_local_flag_formula_even_with_nonsimple_auxiliary_supports.md) | 用侧面三态和角点乘积免去预先的原边界配额。含任意辅助支撑时，局部旗数最小值与最少切割数同阶 | 每个固定维度，等价公式尚缺统一上界 |
+| [955](../../notes/955_full_crossings_charged_to_interfaces_with_an_unmatched_corner.md)、[956](../../notes/956_mixed_corners_and_removable_pairs_in_actual_marked_sections.md)、[957](../../notes/957_three_weighted_defects_without_a_rim_quota_or_signed_displacements.md) | 用一侧有角而另一侧无角的点和可以撤除的整面控制虚十字。在真实截面中按三项加权计费 | 对给定简单排列和分割，补入价格的同阶判据。仍须同时控制三项 |
+| [958](../../notes/958_repricing_a_matching_facet_by_the_rims_on_the_opposite_side.md)、[959](../../notes/959_one_visitor_section_and_the_exact_saving_of_a_facet_merge.md) | 按两侧访客表算出撤去整面的精确差价。局部最小分割可对每面超支截断计费 | 不保证每次合并都便宜。还需控制状态变化、漏碰的支撑截面和截断超支 |
+
+具体地，在 782 的抽样中令 $w_b$ 为蓝接触 $b$ 内部遇到的红接触数，$L(w)=1+\log(1+w)$。937 的切割数上界为
+$$
+ O\left(N+\mathbb E\sum_b L(w_b)^2(1+\log L(w_b))\right).
+$$
+这改进了同一表示下的四次对数条件。若该和大，并不能反推其他切割都昂贵。
+
+在 943 的路线中，将每对非真面的实际公共段在第三张真面处截断为 $\chi$，依真实三角形标签取乘权 $\mu_\chi$，段内红接触数记为 $\ell_\chi$。沿用 $L$ 并写 $J=1+\log L$。充分条件变成
+$$
+ \mathbb E\sum_b L(w_b)J(w_b)^3+\mathbb E\sum_\chi\mu_\chi L(\ell_\chi)=O(N).
+$$
+尚未证明两套充分条件等价。单独知道两张表的总权都为 $O(N)$，还不足以控制以上两个和。
+
+冻结资料页 01 的第 7610 行报告 Q846S 对旧算法辅助缺口费的障碍，第 7728 行起概述 Q859T 的递归切面与叶端条件。此处只把这两段当作线索。930 给出独立的计数证明，937 不要求支付该辅助缺口费。
+
+## 复算
+
+在本目录中用 Python 3.10 或更高版本执行，保留断言。程序只读本地数据或自行生成小实例，无需运行附件中附带的程序。表中每一行可以单独运行，命令示例为 `python -X utf8 -B verify.py`。 一次运行全部核验可用 `python -X utf8 -B replay.py`，见[本地记录](全量复算.txt)。
+
+| 脚本 | 检查内容 |
+|---|---|
+| [verify.py](verify.py) | Q4477–4480 的整数表和取整，Q898O 的有理虚交点、非退化和双链。见[复算记录](复算记录.txt) |
+| [section_gluing.py](section_gluing.py) | 四边形条件、侧面入射和交点分类，含两张截面独立延长时的不相容例子 |
+| [facet_states.py](facet_states.py) | 三态局部价格、远端访客传递、非简单顶点和重合标签的局部旗数 |
+| [section_defects.py](section_defects.py) | 二至四维的角失配、标记穿过截面及截面相合而原面不同的例子 |
+| [facet_merge.py](facet_merge.py) | 独立枚举抽样与逐次插入两种算法核对合并差价，含合并会变贵的情形 |
+| [multiscale.py](multiscale.py) · [variable_width.py](variable_width.py) · [prefix_span.py](prefix_span.py) | 两种读码，位移并集，时刻分离，变宽及共同删重 |
+| [anchored_growth.py](anchored_growth.py) | 固定步数递推、单锚与分批读取、逐行分式变换、弓高面积、伴随矩阵的零根 |
+| [light_child.py](light_child.py) | 嵌套二进网格、按组取轻子、不同秩的共同距离、两次关联界的指数 |
+| [joint_recovery.py](joint_recovery.py) | 逐层删除、抽两个不同来源的端点、整数直线表上的递归求交、条件抽样分布及指数余量 |
+| [projective_basis.py](projective_basis.py) | 不平衡点线数下的指数、射影标架、首次生成的关联和消元前后的有理方阵秩 |
+| [flag_limits.py](flag_limits.py) | 抛物缩放、三阶差分、四边形的有理秩与轮换取样的条件概率上界 |
+| [projection_entropy.py](projection_entropy.py) | 三投影熵缺额、四层条件读数、不同方向数下的共线微分核和只固定四点时的方基 |
+| [section_flags.py](section_flags.py) | 用整数齐次坐标计算切面旗数，含经过旧顶点的切割 |
+| [roof_routes.py](roof_routes.py) · [reflection.py](reflection.py) | 弦传递、记录最低点和换端 |
+| [red_priorities.py](red_priorities.py) | 次序概率、父分界、续并子树和名单重数 |
+| [gap_decode.py](gap_decode.py) · [through_segments.py](through_segments.py) | 有理交点读回、斜四角上的交段、连续换端、横切带和次序概率 |
+
+[清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。

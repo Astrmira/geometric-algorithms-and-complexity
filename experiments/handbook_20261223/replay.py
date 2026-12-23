@@ -1,0 +1,41 @@
+"""核对十份原件的散列，逐个重放有限核验，仅运行本目录内列明的程序。"""
+import csv
+import hashlib
+from pathlib import Path
+import subprocess
+import sys
+
+
+HERE = Path(__file__).resolve().parent
+CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags",
+         "roof_routes", "reflection", "red_priorities", "gap_decode", "through_segments",
+         "section_gluing", "facet_states", "anchored_growth", "light_child",
+         "section_defects", "facet_merge", "joint_recovery", "projective_basis",
+         "flag_limits", "projection_entropy")
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError("请保留断言")
+    with (HERE/"manifest.tsv").open(encoding="utf-8-sig", newline="") as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t"))
+    assert len(rows) == len({row["document"] for row in rows}) == 10
+    for row in rows:
+        data = (HERE/row["document"]).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == row["sha256"], row["document"]
+    print("十份原件散列与清单一致。")
+    for name in CASES:
+        print(f"\n正在运行 {name}.py", flush=True)
+        result = subprocess.run(
+            [sys.executable, "-X", "utf8", "-B", name+".py"], cwd=HERE,
+            stdout=subprocess.PIPE, encoding="utf-8", check=True,
+        )
+        print(result.stdout.rstrip(), flush=True)
+        if name == "verify":
+            expected = (HERE/"复算记录.txt").read_text(encoding="utf-8-sig")
+            assert result.stdout.strip() == expected.strip(), "原件复算结果和既存记录不一致"
+    print(f"\n全部 {len(CASES)} 组有限核验通过。独立数学证明和使用限制请见各篇笔记。")
+
+
+if __name__ == "__main__":
+    main()
