@@ -124,6 +124,15 @@ $$
 
 [1074](../../notes/1074_a_single_logarithm_of_inverse_ackermann_for_three_dimensional_cuttings.md) 将该界用于所有三维输入。真正缺少的是在一般稀疏输入上消去剩余的对数，或另找不经逐档求和的分割。以上推导只更新研究材料。
 
+**真实停止与重复片段。** [1075](../../notes/1075_sampling_the_unmarked_pairs_without_moving_any_wall.md)、[1076](../../notes/1076_localizing_long_rows_before_cutting_the_passive_traces.md)、[1077](../../notes/1077_a_power_tail_for_true_stops_of_actual_through_pairs.md) 用独立观察和被动截痕切开前的四边形证明，实际交段从第三张真面读回的长记录有幂次尾界。原端和真面停止的期望费用合计 $O(N)$。这里 $N=r^2+mp^3$。[1078](../../notes/1078_the_exact_width_law_for_released_dividers_and_the_registration_cost.md)、[1079](../../notes/1079_many_long_contacts_on_the_same_two_active_quadrilaterals.md) 算出独立次序下撤线宽度 $k$ 的期望次数恰为 $2/k$，并把高费用限制到同一对活跃四边形上反复出现的长接触。[1080](../../notes/1080_long_actual_traces_on_a_long_row_are_ordered_across_the_whole_row.md)、[1081](../../notes/1081_common_ordered_lists_across_many_fragments_of_a_true_crease.md) 还给出真实长截线的例外权界和跨片段的有序名单。
+
+**可以直接切完的体积。** [1082](../../notes/1082_one_sparse_set_of_cells_tests_all_complete_rectangles_at_once.md)、[1083](../../notes/1083_a_hit_fills_the_entire_plane_section_of_a_clean_layer.md) 用一次标记同时检查任意完整矩形。没有标记时，遇到工作层的观察三角片给出完整平面截面。[1084](../../notes/1084_averaging_the_rim_cost_over_every_internal_wall_of_a_wide_rectangle.md)、[1085](../../notes/1085_pricing_each_unselected_ordinary_switch_in_its_own_raw_side.md)、[1086](../../notes/1086_cutting_arbitrary_disjoint_wide_roof_layers_at_the_target_cost.md) 对任意事后选取、小格不重叠且至少 $W$ 列的完整矩形，把真上界到各自四角图的体积切完，合计期望
+$$
+             O\left(N+r^2 A\frac{(1+\log W)^2}{W}\right),
+             \qquad A=1+\alpha(\lceil r\rceil+2).
+$$
+[1087](../../notes/1087_a_bernoulli_first_state_costs_only_the_sampling_rate_times_the_crossings.md) 按 $1/A$ 的概率独立保留红接触，直接做到该时刻的四角图，总期望 $O(N)$。下一步要从这份状态降到每根原列的下图。沿原有插入次序逐道处理剩余的蓝接触两端仍可能付出 $\log A$。这一阶段尚未改善 1074 的全局上界。
+
 ## 复算
 
 在本目录中用 Python 3.10 或更高版本执行，保留断言。程序只读本地数据或自行生成小实例，无需运行附件中附带的程序。表中每一行可以单独运行，命令示例为 `python -X utf8 -B verify.py`。 一次运行全部核验可用 `python -X utf8 -B replay.py`，见[本地记录](全量复算.txt)。
@@ -159,5 +168,7 @@ $$
 | [prefix_records.py](prefix_records.py) | 翻位算子、反向输出删边、前缀重编码、分层递推与带符号数字的位置分离 |
 | [original_walls.py](original_walls.py) | 截停、重复标签的删尾、首次失败、四个读数、特殊片和四角上壳、三种抽薄 |
 | [whole_batches.py](whole_batches.py) | 四角符号、接缝、两头都未知的闭层原边事件、补回试验与整批登记宽度的次序尾 |
+| [active_ribbons.py](active_ribbons.py) | 独立观察、非平行岸的行端覆盖、区间合并、409,114 个插入排列及真面读段重数 |
+| [wide_layers.py](wide_layers.py) | 折面有理截面、单双弦分类、交对的贯穿判据及随机起步的宽度分布 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。

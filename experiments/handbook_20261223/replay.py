@@ -14,7 +14,7 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "flag_limits", "projection_entropy", "synchronized_roofs", "moving_prisms", "facet_prices",
          "prediction_prices", "routed_edges", "sphere_seed", "trace_prices", "patch_marks",
          "terminal_prices", "adaptive_packages", "prefix_records", "original_walls",
-         "whole_batches")
+         "whole_batches", "active_ribbons", "wide_layers")
 
 
 def main():

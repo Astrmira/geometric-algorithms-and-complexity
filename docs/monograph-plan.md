@@ -255,7 +255,14 @@ $$
 $$
 在 $mr\le n^3$ 时为 $O(r^2\Lambda)$，先前的三次方已降到一次。$\Lambda$ 仍无界，三维一般尺度和任意固定维度两项均开放。
 
-下一步要控制同一真间隔组被切成许多段时的总成本，以及行图映到路径后可能留下的圈。另可直接研究 1073 的两份登记表或改换归并次序。
+**真实停止与重复片段。** [1075](../notes/1075_sampling_the_unmarked_pairs_without_moving_any_wall.md)、[1076](../notes/1076_localizing_long_rows_before_cutting_the_passive_traces.md)、[1077](../notes/1077_a_power_tail_for_true_stops_of_actual_through_pairs.md) 用独立观察和被动截痕切开前的四边形证明，实际交段从第三张真面读回的长记录有幂次尾界。原端和真面停止的期望费用合计 $O(N)$。这里 $N=r^2+mp^3$。[1078](../notes/1078_the_exact_width_law_for_released_dividers_and_the_registration_cost.md)、[1079](../notes/1079_many_long_contacts_on_the_same_two_active_quadrilaterals.md) 算出独立次序下撤线宽度 $k$ 的期望次数恰为 $2/k$，并把高费用限制到同一对活跃四边形上反复出现的长接触。[1080](../notes/1080_long_actual_traces_on_a_long_row_are_ordered_across_the_whole_row.md)、[1081](../notes/1081_common_ordered_lists_across_many_fragments_of_a_true_crease.md) 还给出真实长截线的例外权界和跨片段的有序名单。
+
+**可以直接切完的体积。** [1082](../notes/1082_one_sparse_set_of_cells_tests_all_complete_rectangles_at_once.md)、[1083](../notes/1083_a_hit_fills_the_entire_plane_section_of_a_clean_layer.md) 用一次标记同时检查任意完整矩形。没有标记时，遇到工作层的观察三角片给出完整平面截面。[1084](../notes/1084_averaging_the_rim_cost_over_every_internal_wall_of_a_wide_rectangle.md)、[1085](../notes/1085_pricing_each_unselected_ordinary_switch_in_its_own_raw_side.md)、[1086](../notes/1086_cutting_arbitrary_disjoint_wide_roof_layers_at_the_target_cost.md) 对任意事后选取、小格不重叠且至少 $W$ 列的完整矩形，把真上界到各自四角图的体积切完，合计期望
+$$
+             O\left(N+r^2 A\frac{(1+\log W)^2}{W}\right),
+             \qquad A=1+\alpha(\lceil r\rceil+2).
+$$
+[1087](../notes/1087_a_bernoulli_first_state_costs_only_the_sampling_rate_times_the_crossings.md) 按 $1/A$ 的概率独立保留红接触，直接做到该时刻的四角图，总期望 $O(N)$。下一步要从这份状态降到每根原列的下图。沿原有插入次序逐道处理剩余的蓝接触两端仍可能付出 $\log A$。这一阶段尚未改善 1074 的全局上界。
 
 先攻 $mr\le n^d$。稠密区取 $s=n^d/m<r$，若稀疏命题成立，先做 $s$ 级粗分，再对内部冲突数 $t_\Delta>n/r$ 的块按支撑超平面以 $rt_\Delta/n$ 细分。裁剪、三角化只费维数常数，总量 $O_d(s^{d-1}(r/s)^d)$。因此稀疏区也可改攻
 
