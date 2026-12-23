@@ -31,6 +31,10 @@
 
 [967](../../notes/967_a_regular_incidence_basis_with_subpower_many_free_seed_coordinates.md) 在第 2 问的反设下，把早期正则方程组消成种子坐标上的方阵。每条方程只用有限个种子，次数不随 $m$ 变化，但取决于种子数的指数。方程的总数还会增长，不能直接用固定维的消元估计排除晚期尺度。
 
+### 高维样本能否同时限制位置与精度
+
+[1006](../../notes/1006_quantitative_projection_and_empty_intersections_for_all_subsets.md)、[1007](../../notes/1007_polynomial_grids_in_convex_and_general_position_at_the_higher_dimensional_thresholds.md) 保留两档下界，样本可以同时满足凸位置、一般位置、整点和每坐标 $O_d(\log R)$ 位。[1008](../../notes/1008_one_pencil_certifies_a_fixed_projection_on_every_finite_table_of_hyperplanes.md)、[1009](../../notes/1009_quadratic_sphere_maps_with_a_spanning_pencil_from_five_variables_on.md)、[1010](../../notes/1010_the_higher_dimensional_weak_net_lower_bounds_on_a_single_round_sphere.md) 固定一张二次投影，只改变原空间坐标，得到 $s\ge3,\ d\ge\binom{s+2}2$ 时同一球面上 $\Omega_d(R^{1+s/2})$ 的弱网下界。限制只施加给样本，任意刺点都要计入。五元起点用精确有理数界和压缩映射，之后升维使用解析证明。
+
 ### 临界点线表的逆向结论
 
 [968](../../notes/968_parabolic_flag_boxes_force_atomic_conditional_motions.md)、[969](../../notes/969_exact_local_correction_of_a_four_term_polynomial_test.md)、[970](../../notes/970_projective_agreement_on_a_positive_measure_set_of_real_flags.md)、[971](../../notes/971_eight_tangent_directions_under_an_absolutely_continuous_flag_limit.md) 从实关联极限的密度得到八维微分核。[972](../../notes/972_entropy_of_two_separated_draws_from_the_same_real_line.md)、[973](../../notes/973_pairwise_absolute_continuity_for_additive_triples_on_the_real_line.md)、[974](../../notes/974_diffuse_real_flags_at_the_critical_rectangle_exponent_have_density.md) 证明临界矩形估计下，只要点位置和线位置都无原子，实关联律就在三个自由坐标上有密度。[975](../../notes/975_eliminating_the_extra_real_parameter_in_all_diffuse_limits.md)、[976](../../notes/976_one_diffuse_projection_suffices_for_the_real_flag_limit.md)、[977](../../notes/977_rank_intervals_and_multiplicative_scales_in_an_incidence_table.md)、[978](../../notes/978_three_distinct_limiting_directions_over_a_common_point_law.md)、[979](../../notes/979_finite_separated_partitions_and_a_three_projection_entropy_loss.md)、[980](../../notes/980_a_diffuse_affine_chart_for_critical_finite_incidence_tables.md) 先把极限条件降到一侧的一维投影，再由三组极限方向及投影熵的严格损失保证这样的换图存在。
@@ -81,6 +85,10 @@ $$
 
 在三维先用 985 切完中间体，不必让每一道人为接头在上下两端都变成零厚度。对剩余体积，若能给出空四面体填充，994 式 (2) 将最后的检验降为逐个三角面恢复。即使某个面的三个高度经全图联立后才知道，仍可用小表顶点名单代替。若很多面复用同一条投影边，用 995 要核对实际重数，不能直接当作一次。997 则可直接处理最初的局部抬升。尚缺能对任意规模、任意层数统一求和的构造。
 
+### 从候选配对到单个名字
+
+[998](../../notes/998_one_price_per_prediction_instead_of_one_price_per_pair.md)、[999](../../notes/999_charging_full_sections_by_unpaired_point_records_and_boundary_cones.md)、[1000](../../notes/1000_odd_boundary_crossings_on_a_tree_of_routed_edges.md)、[1001](../../notes/1001_fractional_pairing_of_predictions_with_only_marginal_prices.md) 先为每个顶点的预测分别定价，再处理任意配对及路径的奇数次边界穿越。[1002](../../notes/1002_one_visible_label_per_edge_instead_of_consistent_vertex_signs.md)、[1003](../../notes/1003_a_matching_test_for_single_hits_with_nonuniform_vertex_budgets.md)、[1004](../../notes/1004_a_single_label_matching_criterion_for_all_dimensions_with_moving_heights.md)、[1005](../../notes/1005_one_less_local_power_after_charging_the_real_common_points_globally.md) 把足够条件改写成单标签分组的分数匹配，并将实际公共点在全图只付一次。还缺满足匹配界和重数要求的几何候选表，直接采用全部可行高度会失败。
+
 ## 复算
 
 在本目录中用 Python 3.10 或更高版本执行，保留断言。程序只读本地数据或自行生成小实例，无需运行附件中附带的程序。表中每一行可以单独运行，命令示例为 `python -X utf8 -B verify.py`。 一次运行全部核验可用 `python -X utf8 -B replay.py`，见[本地记录](全量复算.txt)。
@@ -106,5 +114,8 @@ $$
 | [synchronized_roofs.py](synchronized_roofs.py) | 同步边界、平衡三角剖分、异号次数与两端插值 |
 | [moving_prisms.py](moving_prisms.py) | 分离开冲突与闭接触，穷举各有效样本、固定角集合、极点保留及两阶段抽薄 |
 | [facet_prices.py](facet_prices.py) | 四面体内重心与边界分解，含竖直面、固定上盖、变高角对及等号例外 |
+| [prediction_prices.py](prediction_prices.py) | 端点预算、非均匀容量匹配、留出一位和多数表的精确比较 |
+| [routed_edges.py](routed_edges.py) | 三角形横穿、树边漏检、边界及两种填充的奇偶校验 |
+| [sphere_seed.py](sphere_seed.py) | 五元球面构造的 70 个四次系数、指定导数逆、五个归一化方程、末向量独立性和第 1007 篇的暴露恒等式 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。

@@ -11,7 +11,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "roof_routes", "reflection", "red_priorities", "gap_decode", "through_segments",
          "section_gluing", "facet_states", "anchored_growth", "light_child",
          "section_defects", "facet_merge", "joint_recovery", "projective_basis",
-         "flag_limits", "projection_entropy", "synchronized_roofs", "moving_prisms", "facet_prices")
+         "flag_limits", "projection_entropy", "synchronized_roofs", "moving_prisms", "facet_prices",
+         "prediction_prices", "routed_edges", "sphere_seed")
 
 
 def main():
