@@ -56,6 +56,12 @@
 | [946](../../notes/946_three_facet_states_and_a_product_at_every_chamber_corner.md)、[947](../../notes/947_a_local_flag_formula_even_with_nonsimple_auxiliary_supports.md) | 用侧面三态和角点乘积免去预先的原边界配额。含任意辅助支撑时，局部旗数最小值与最少切割数同阶 | 每个固定维度，等价公式尚缺统一上界 |
 | [955](../../notes/955_full_crossings_charged_to_interfaces_with_an_unmatched_corner.md)、[956](../../notes/956_mixed_corners_and_removable_pairs_in_actual_marked_sections.md)、[957](../../notes/957_three_weighted_defects_without_a_rim_quota_or_signed_displacements.md) | 用一侧有角而另一侧无角的点和可以撤除的整面控制虚十字。在真实截面中按三项加权计费 | 对给定简单排列和分割，补入价格的同阶判据。仍须同时控制三项 |
 | [958](../../notes/958_repricing_a_matching_facet_by_the_rims_on_the_opposite_side.md)、[959](../../notes/959_one_visitor_section_and_the_exact_saving_of_a_facet_merge.md) | 按两侧访客表算出撤去整面的精确差价。局部最小分割可对每面超支截断计费 | 不保证每次合并都便宜。还需控制状态变化、漏碰的支撑截面和截断超支 |
+| [983](../../notes/983_synchronizing_both_roof_atlases_without_losing_the_column_moment.md)、[984](../../notes/984_balanced_boundary_triangulations_with_full_fiber_conflict_moments.md)、[985](../../notes/985_a_priced_continuous_separator_on_the_unpunctured_true_atlases.md)、[986](../../notes/986_traces_and_probe_intersections_after_synchronous_interpolation.md) | 任意多的墙边分点可同步。中间体有指数矩，连续分隔的内部峰只按真实原顶点计，真实探测片有加权预算 | 三维。另行把全部纯标记边钉在中间体时，峰数需加所钉事件 |
+| [987](../../notes/987_three_free_heights_and_the_visible_constraints_of_an_empty_prism.md)、[988](../../notes/988_one_thinning_for_real_and_pure_contacts_in_a_moving_prism.md)、[989](../../notes/989_pricing_all_four_spatial_heights_by_four_upper_endpoints.md)、[990](../../notes/990_paying_only_a_logarithmic_moment_of_the_visible_constraints.md) | 只找回四个投影和真正上端就能容许四个实际高度同时变化，逐名只需付三次对数矩 | 不保证能在一张短表中同时找回四个位置 |
+| [991](../../notes/991_eliminating_whole_sides_with_dependent_bottom_heights.md)、[992](../../notes/992_a_single_barycentric_polytope_for_all_vertical_lifts_of_a_simplex.md) | 固定底高关系可消去整条侧面的可见费，重心参数可以统一处理所有提升 | 可重建的仿射限制才可用于降低维数 |
+| [993](../../notes/993_centers_cost_less_than_the_boundary_in_every_fixed_dimension.md)、[994](../../notes/994_recovering_each_facet_separately_even_when_its_projection_collapses.md) | 任意固定维可逐面查表。内部重心的 $d$ 次冲突矩为 $O_d(r(1+\log r)^{d-1})$ | 面表长度和剩余可见约束须有总量界 |
+| [995](../../notes/995_separating_the_fixed_triangle_from_the_three_moving_side_prisms.md)、[996](../../notes/996_moments_for_visible_pairs_on_real_creases_and_direct_walls.md) | 三维固定三端名单与变高角对分账，沿实际交线的费用按每对的分片数估计 | 需计实际重用次数与抬升体对原顶点的覆盖重数 |
+| [997](../../notes/997_a_path_to_one_corner_pays_local_roof_changes_without_thinning.md) | 一条通往角点的路径可支付整组三角形的抬升 | 任意预定常数轮的有界度删星。费用常数仍依赖轮数 |
 
 具体地，在 782 的抽样中令 $w_b$ 为蓝接触 $b$ 内部遇到的红接触数，$L(w)=1+\log(1+w)$。937 的切割数上界为
 $$
@@ -70,6 +76,10 @@ $$
 尚未证明两套充分条件等价。单独知道两张表的总权都为 $O(N)$，还不足以控制以上两个和。
 
 冻结资料页 01 的第 7610 行报告 Q846S 对旧算法辅助缺口费的障碍，第 7728 行起概述 Q859T 的递归切面与叶端条件。此处只把这两段当作线索。930 给出独立的计数证明，937 不要求支付该辅助缺口费。
+
+### 连续分隔后的另一条路线
+
+在三维先用 985 切完中间体，不必让每一道人为接头在上下两端都变成零厚度。对剩余体积，若能给出空四面体填充，994 式 (2) 将最后的检验降为逐个三角面恢复。即使某个面的三个高度经全图联立后才知道，仍可用小表顶点名单代替。若很多面复用同一条投影边，用 995 要核对实际重数，不能直接当作一次。997 则可直接处理最初的局部抬升。尚缺能对任意规模、任意层数统一求和的构造。
 
 ## 复算
 
@@ -93,5 +103,8 @@ $$
 | [roof_routes.py](roof_routes.py) · [reflection.py](reflection.py) | 弦传递、记录最低点和换端 |
 | [red_priorities.py](red_priorities.py) | 次序概率、父分界、续并子树和名单重数 |
 | [gap_decode.py](gap_decode.py) · [through_segments.py](through_segments.py) | 有理交点读回、斜四角上的交段、连续换端、横切带和次序概率 |
+| [synchronized_roofs.py](synchronized_roofs.py) | 同步边界、平衡三角剖分、异号次数与两端插值 |
+| [moving_prisms.py](moving_prisms.py) | 分离开冲突与闭接触，穷举各有效样本、固定角集合、极点保留及两阶段抽薄 |
+| [facet_prices.py](facet_prices.py) | 四面体内重心与边界分解，含竖直面、固定上盖、变高角对及等号例外 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。
