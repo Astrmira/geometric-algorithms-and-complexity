@@ -49,6 +49,12 @@
 
 对每个固定的 $d\ge3$，给定 $n$ 张有标号的 $(d-1)$ 维单形。令 $m$ 为具有公共点的无序 $d$ 元组数。设 $1\le r\le n$，$p=r/n$。原题要求每只满维开单形至多遇到 $1/p$ 个标签，内部两两不交，覆盖全空间，规模 $O_d(r^{d-1}+mp^d)$。三维写 $N=r^2+mp^3$。
 
+**三维新上界。** 见 [1074](../../notes/1074_a_single_logarithm_of_inverse_ackermann_for_three_dimensional_cuttings.md) 定理 1。对每个指定的 $r$，记 $\Lambda=1+\log(3+\alpha(\lceil r\rceil+2))$，其中 $\alpha$ 为逆 Ackermann 函数，$a=mp^3/r^2$。三维对某个绝对常数 $\delta>0$ 得到
+$$
+              O\big(mp^3+r^2(1+a)^{1-\delta}\Lambda\big).
+$$
+在 $mr\le n^3$ 时为 $O(r^2\Lambda)$，先前的三次方已降到一次。$\Lambda$ 仍无界，三维一般尺度和任意固定维度两项均开放。
+
 | 证明 | 可以使用的结论 | 范围 |
 |---|---|---|
 | [Q891V](sources/Q891V.md)、[Q898O](sources/Q898O.md) | 不放回的对数配额归约，局部双链与两枚例外的构造 | 未推出一般输入的低价分解 |
@@ -112,7 +118,11 @@ $$
 * 所有中间体的切割数和极大行、长列、单格列的闭图冲突指数矩之和，期望均为 $O(N)$。
 * 每条成对红小边的两个换面点都有通往实际原边的零绕行路径。删至真间隔路径图的截断代价适用于全部红接触。
 
-还需控制从行到列的内部切割，尤其是一组连线被分成许多接触段时的累计费用。此前 1035 的单表条件属于旧分割，未在这里假定两种分割的随机资料相同。
+[1060](../../notes/1060_one_bank_pays_the_four_point_core_at_every_recovered_mark.md)、[1061](../../notes/1061_arbitrary_pairs_of_marked_fibres_and_the_projection_of_entering_rims.md)、[1062](../../notes/1062_a_bounded_degree_red_mesh_on_the_whole_original_atlas.md)、[1063](../../notes/1063_one_sided_prices_synchronize_all_lateral_chords_of_the_long_columns.md)、[1064](../../notes/1064_a_continuous_floor_with_local_exponential_prices_and_no_marked_rims.md) 给出逐端点的凸包价格和连续下层。切开各长列的蓝端后，下层减去任意仿射函数都没有内部严格极大点。[1065](../../notes/1065_one_bottom_chord_replaces_the_sign_test_on_every_anchored_rectangle.md)、[1066](../../notes/1066_only_marks_of_the_facing_gaps_are_needed_to_keep_a_long_column.md)、[1067](../../notes/1067_three_intervals_survive_and_a_moving_side_never_crosses_an_old_seam.md)、[1068](../../notes/1068_any_subset_of_the_incoming_switches_can_be_opened_and_filled.md) 由同一张墙上的底弦读出固定名单，只保留紧邻真高度的对岸关系。完整长列在删纯标记后可恢复成至多五列的并。
+
+[1069](../../notes/1069_pair_scans_from_any_nonband_end_and_the_source_end_of_a_band.md)、[1070](../../notes/1070_band_rim_pair_scans_use_a_single_chain_of_zero_sides.md) 分开处理能从本岸起步的实交与带格另一岸的入边。[1071](../../notes/1071_one_interior_crease_tests_both_unknown_blue_ends.md)、[1072](../../notes/1072_a_full_batch_rim_price_registered_once_at_every_removed_divider.md)、[1073](../../notes/1073_pricing_whole_batches_by_expected_registration_counts.md) 即使两道蓝端都未知，仍可从一条内部真折线分别检查两侧的原边名单。整批根的入边价由每个撤除分界按自己的宽度付一次。因此只需整批切割一次，逐档估计实际登记数。
+
+[1074](../../notes/1074_a_single_logarithm_of_inverse_ackermann_for_three_dimensional_cuttings.md) 将该界用于所有三维输入。真正缺少的是在一般稀疏输入上消去剩余的对数，或另找不经逐档求和的分割。以上推导只更新研究材料。
 
 ## 复算
 
@@ -148,5 +158,6 @@ $$
 | [adaptive_packages.py](adaptive_packages.py) | 圆周分组、不等概率双样本和事后选空多边形的逐样本最大值 |
 | [prefix_records.py](prefix_records.py) | 翻位算子、反向输出删边、前缀重编码、分层递推与带符号数字的位置分离 |
 | [original_walls.py](original_walls.py) | 截停、重复标签的删尾、首次失败、四个读数、特殊片和四角上壳、三种抽薄 |
+| [whole_batches.py](whole_batches.py) | 四角符号、接缝、两头都未知的闭层原边事件、补回试验与整批登记宽度的次序尾 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。
