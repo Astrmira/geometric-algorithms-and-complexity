@@ -77,7 +77,7 @@ $$
 $$
  \mathbb E\sum_b L(w_b)J(w_b)^3+\mathbb E\sum_\chi\mu_\chi L(\ell_\chi)=O(N).
 $$
-尚未证明两套充分条件等价。单独知道两张表的总权都为 $O(N)$，还不足以控制以上两个和。
+第 1031 篇已去掉第二项，见下文。单独知道两张表的总权都为 $O(N)$，还不足以控制以上两个和。
 
 冻结资料页 01 的第 7610 行报告 Q846S 对旧算法辅助缺口费的障碍，第 7728 行起概述 Q859T 的递归切面与叶端条件。此处只把这两段当作线索。930 给出独立的计数证明，937 不要求支付该辅助缺口费。
 
@@ -96,6 +96,12 @@ $$
 [1019](../../notes/1019_unbounded_star_levels_and_a_sampled_test_on_the_original_red_mesh.md)、[1020](../../notes/1020_removing_unprotected_interior_vertices_at_a_subquadratic_price.md) 先在有递归分隔的曲面上加一次独立标记。[1021](../../notes/1021_a_nested_guard_for_all_future_straight_triangles_in_a_surface_patch.md)、[1022](../../notes/1022_a_moment_preserving_contraction_round_with_an_arbitrary_number_of_handles.md)、[1023](../../notes/1023_near_linear_cost_in_the_compression_ratio_on_the_two_full_red_atlases.md) 改为对整片内可能出现的直边三角形取嵌套标记，每次压缩结束重新平面化。这样允许任意亏格，末网还附带可交给下一轮的名单。
 
 令 $M$ 为初始三角形数，$H=1+P+\beta+z$ 计边界小段、第一 Betti 数和指定峰。只用原角可压到 $O(H+M/K)$ 只三角形。已抬出部分按手册配额切割的费用期望为 $O(NK\exp(O((1+\log\log(4+K))^2)))$。$H$ 可与 $M$ 同阶，末网到真实屋面的空间也未必消失。一般三维和更高维的原题仍开放。
+
+[1024](../../notes/1024_exterior_angles_and_maximal_quadrilaterals_on_a_probe_plate.md)、[1025](../../notes/1025_the_quadrilateral_bound_survives_every_other_real_probe_at_once.md)、[1026](../../notes/1026_simultaneous_runs_along_the_four_sides_of_an_actual_intersection_segment.md) 沿连续中间面的探测截面合并交替四边形。[1027](../../notes/1027_four_ordered_neighbours_on_strict_red_walls_of_the_original_columns.md)、[1028](../../notes/1028_shallow_changes_and_inversions_along_every_strict_pair_segment.md) 在原长列的严格共墙上按四个方向统计邻居和浅层变化，允许底高不同。[1029](../../notes/1029_charging_physical_stops_on_a_probe_rim_by_a_single_real_gap.md)、[1030](../../notes/1030_a_real_stop_is_next_to_a_blue_contact_as_wide_as_the_walk.md)、[1031](../../notes/1031_the_single_blue_contact_log_moment_suffices_without_any_pair_moment.md) 另从 942 的实际行走出发，原边停止只需真实间隔，真面停止只需到达行旁的原蓝接触。原来第 943 篇所需的交段矩可以移除。现在仅需
+$$
+                   \mathbb E\sum_b L(w_b)J(w_b)^3=O(N).
+$$
+这里每次原蓝接触单独计入，$w_b$ 同时计直接与横侧。一般输入上的该项仍未界定。
 
 ## 复算
 
@@ -127,5 +133,6 @@ $$
 | [sphere_seed.py](sphere_seed.py) | 五元球面构造的 70 个四次系数、指定导数逆、五个归一化方程、末向量独立性和第 1007 篇的暴露恒等式 |
 | [trace_prices.py](trace_prices.py) | 短闭步的二层图检验、不等概率独立限制下的差分矩和秩矩、大小两表的条件律 |
 | [patch_marks.py](patch_marks.py) | 三角形开交的连通性、经中间网的名单传递、嵌套标记和独立删星的矩 |
+| [terminal_prices.py](terminal_prices.py) | 严格墙截段、浅层词序、事后选宽、原边截层和真面终点含删去单格时的宽度指派 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。
