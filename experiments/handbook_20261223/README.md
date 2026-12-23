@@ -17,6 +17,8 @@
 
 [几何转移复核](sources/transfer-review.md)说明从整数记录到真实点集和外部刺点的步骤。一般平面上界仍为 $O(R^{3/2}\log^2(2R))$。下界中的迭代对数改进没有缩小两端的主幂差。
 
+[1036](../../notes/1036_a_prefix_packing_bound_for_the_four_exponent_construction.md)、[1037](../../notes/1037_binary_decrement_operators_limit_even_correlated_clock_words.md)、[1038](../../notes/1038_an_exponential_translation_loss_without_independent_marker_coordinates.md) 研究前缀表的容量。[1039](../../notes/1039_a_half_norm_after_discarding_few_reverse_outputs.md)、[1040](../../notes/1040_recoding_the_first_exception_and_the_sharp_prefix_loss.md)、[1041](../../notes/1041_grouping_irregular_prefix_steps_by_their_product.md) 先只删一小批反向输出，再把第一次例外发生的输出重编码成新起点。[1042](../../notes/1042_capacity_and_concentration_in_clocks_with_separated_marker_digits.md)、[1043](../../notes/1043_the_optimal_rate_in_the_separated_prefix_clock_model.md) 证明在 1042 指定的四项规则下，931 的时刻编码率 $S/W^4$ 已达紧阶。这里 $S$ 是记录数，$W$ 是普通位置数。一般弱网仍没有匹配上界。
+
 另外三份原件 [Q4541](sources/Q4541.md)、[Q4542](sources/Q4542.md)、[Q4544](sources/Q4544.md) 研究上界反设中的重建、参数化和短环。它们保留几何前提。不能把给定关联和横坐标的重建当成无条件的平面弱网上界。
 
 在逼近 $3/2$ 指数的反设下，[948](../../notes/948_recovering_all_early_heights_from_subpower_many_real_sites.md)、[949](../../notes/949_a_near_linear_arithmetic_threshold_for_true_early_ratios.md) 把给定横坐标的早期高度恢复压到 $m^{o(1)}$ 个真值，逐行有理近似门槛提高到 $Q^{m^{1-\gamma}}$。[950](../../notes/950_fixed_depth_recovery_in_independent_batches.md)、[951](../../notes/951_a_common_horizontal_scale_for_many_late_determinants.md)、[952](../../notes/952_no_low_degree_algebraic_approximants_even_in_unrelated_fields.md) 用独立批和一次跨批读取，给出与同一横距对应的 $m^{1-o(1)}$ 档真实面积。即使逐项另选数域，低次且系数短的代数近似也不能覆盖所有早期读法。$m$ 是近临界表的行长，$Q=8/w$，$w$ 是保留下来的横距。任意实横坐标尚未排除。
@@ -97,9 +99,9 @@ $$
 
 令 $M$ 为初始三角形数，$H=1+P+\beta+z$ 计边界小段、第一 Betti 数和指定峰。只用原角可压到 $O(H+M/K)$ 只三角形。已抬出部分按手册配额切割的费用期望为 $O(NK\exp(O((1+\log\log(4+K))^2)))$。$H$ 可与 $M$ 同阶，末网到真实屋面的空间也未必消失。一般三维和更高维的原题仍开放。
 
-[1024](../../notes/1024_exterior_angles_and_maximal_quadrilaterals_on_a_probe_plate.md)、[1025](../../notes/1025_the_quadrilateral_bound_survives_every_other_real_probe_at_once.md)、[1026](../../notes/1026_simultaneous_runs_along_the_four_sides_of_an_actual_intersection_segment.md) 沿连续中间面的探测截面合并交替四边形。[1027](../../notes/1027_four_ordered_neighbours_on_strict_red_walls_of_the_original_columns.md)、[1028](../../notes/1028_shallow_changes_and_inversions_along_every_strict_pair_segment.md) 在原长列的严格共墙上按四个方向统计邻居和浅层变化，允许底高不同。[1029](../../notes/1029_charging_physical_stops_on_a_probe_rim_by_a_single_real_gap.md)、[1030](../../notes/1030_a_real_stop_is_next_to_a_blue_contact_as_wide_as_the_walk.md)、[1031](../../notes/1031_the_single_blue_contact_log_moment_suffices_without_any_pair_moment.md) 另从 942 的实际行走出发，原边停止只需真实间隔，真面停止只需到达行旁的原蓝接触。原来第 943 篇所需的交段矩可以移除。现在仅需
+[1024](../../notes/1024_exterior_angles_and_maximal_quadrilaterals_on_a_probe_plate.md)、[1025](../../notes/1025_the_quadrilateral_bound_survives_every_other_real_probe_at_once.md)、[1026](../../notes/1026_simultaneous_runs_along_the_four_sides_of_an_actual_intersection_segment.md) 沿连续中间面的探测截面合并交替四边形。[1027](../../notes/1027_four_ordered_neighbours_on_strict_red_walls_of_the_original_columns.md)、[1028](../../notes/1028_shallow_changes_and_inversions_along_every_strict_pair_segment.md) 在原长列的严格共墙上按四个方向统计邻居和浅层变化，允许底高不同。[1029](../../notes/1029_charging_physical_stops_on_a_probe_rim_by_a_single_real_gap.md)、[1030](../../notes/1030_a_real_stop_is_next_to_a_blue_contact_as_wide_as_the_walk.md)、[1031](../../notes/1031_the_single_blue_contact_log_moment_suffices_without_any_pair_moment.md) 另从 942 的实际行走出发，原边停止只需真实间隔，真面停止只需到达行旁的原蓝接触。原来第 943 篇所需的交段矩可以移除。[1032](../../notes/1032_linear_vc_dimension_for_disjoint_planar_convex_unions_and_unlabelled_traces.md)、[1033](../../notes/1033_adaptive_exponential_load_for_disjoint_planar_ranges_after_sampling.md)、[1034](../../notes/1034_all_short_slice_terms_above_a_quadratic_budget_are_summable.md)、[1035](../../notes/1035_two_double_logarithms_in_the_single_blue_condition.md) 再用平面分组与实际原边端点表去掉逐层的短段三次项。现在仅需
 $$
-                   \mathbb E\sum_b L(w_b)J(w_b)^3=O(N).
+                   \mathbb E\sum_b L(w_b)J(w_b)^2=O(N).
 $$
 这里每次原蓝接触单独计入，$w_b$ 同时计直接与横侧。一般输入上的该项仍未界定。
 
@@ -134,5 +136,7 @@ $$
 | [trace_prices.py](trace_prices.py) | 短闭步的二层图检验、不等概率独立限制下的差分矩和秩矩、大小两表的条件律 |
 | [patch_marks.py](patch_marks.py) | 三角形开交的连通性、经中间网的名单传递、嵌套标记和独立删星的矩 |
 | [terminal_prices.py](terminal_prices.py) | 严格墙截段、浅层词序、事后选宽、原边截层和真面终点含删去单格时的宽度指派 |
+| [adaptive_packages.py](adaptive_packages.py) | 圆周分组、不等概率双样本和事后选空多边形的逐样本最大值 |
+| [prefix_records.py](prefix_records.py) | 翻位算子、反向输出删边、前缀重编码、分层递推与带符号数字的位置分离 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。
