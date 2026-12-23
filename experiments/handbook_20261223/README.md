@@ -15,7 +15,7 @@
 | [931](../../notes/931_variable_digit_widths_and_a_dense_low_coordinate.md) | $X^2 T\log T/\log\log T$ | 调节各段长度，让不同记录共用连续的低位 |
 | [934](../../notes/934_integer_positions_with_span_proportional_to_the_number_of_records.md) | 同上一行 | 压缩坐标。整数坐标每轴用 $b\ge C\log R$ 位时，下界为 $R$ 乘 $b$ 与上一行增益两者的较小值，略去绝对常数 |
 
-[几何转移复核](sources/transfer-review.md)说明从整数记录到真实点集和外部刺点的步骤。一般平面上界仍为 $O(R^{3/2}\log^2(2R))$。下界中的迭代对数改进没有缩小两端的主幂差。
+[几何转移复核](sources/transfer-review.md)说明从整数记录到真实点集和外部刺点的步骤。平面上界在 [1088](../../notes/1088_a_common_distribution_of_partitions_for_convex_sets_spanning_a_slab.md)、[1089](../../notes/1089_two_angular_orders_and_one_cut_for_a_whole_type.md)、[1090](../../notes/1090_an_improved_logarithmic_factor_in_the_planar_weak_net_bound.md) 降至 $O(R^{3/2}(\log R)^{3/2}\sqrt X)$。先给所有基边选一份随机分割分布，再按左右角序的共同档号分配凸集的访问次数。代入已有截平面定理，三维为 $O(R^{5/2}(\log R)^{5/2}\sqrt X)$。上下界仍有主幂差。
 
 [1036](../../notes/1036_a_prefix_packing_bound_for_the_four_exponent_construction.md)、[1037](../../notes/1037_binary_decrement_operators_limit_even_correlated_clock_words.md)、[1038](../../notes/1038_an_exponential_translation_loss_without_independent_marker_coordinates.md) 研究前缀表的容量。[1039](../../notes/1039_a_half_norm_after_discarding_few_reverse_outputs.md)、[1040](../../notes/1040_recoding_the_first_exception_and_the_sharp_prefix_loss.md)、[1041](../../notes/1041_grouping_irregular_prefix_steps_by_their_product.md) 先只删一小批反向输出，再把第一次例外发生的输出重编码成新起点。[1042](../../notes/1042_capacity_and_concentration_in_clocks_with_separated_marker_digits.md)、[1043](../../notes/1043_the_optimal_rate_in_the_separated_prefix_clock_model.md) 证明在 1042 指定的四项规则下，931 的时刻编码率 $S/W^4$ 已达紧阶。这里 $S$ 是记录数，$W$ 是普通位置数。一般弱网仍没有匹配上界。
 
@@ -170,5 +170,6 @@ $$
 | [whole_batches.py](whole_batches.py) | 四角符号、接缝、两头都未知的闭层原边事件、补回试验与整批登记宽度的次序尾 |
 | [active_ribbons.py](active_ribbons.py) | 独立观察、非平行岸的行端覆盖、区间合并、409,114 个插入排列及真面读段重数 |
 | [wide_layers.py](wide_layers.py) | 折面有理截面、单双弦分类、交对的贯穿判据及随机起步的宽度分布 |
+| [common_partitions.py](common_partitions.py) | 有放回抽样的前缀质量、开格访问费、双向角窗包含、同条失配和二次幂截线 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。
