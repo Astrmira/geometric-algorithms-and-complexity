@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1561 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1570 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -15,9 +15,9 @@
 
 ## 本地研究进展
 
-**手册第 2 问的研究进展。** 取 $R=1/\varepsilon$，$X=\log_2\log_2 R$，$T=\log_2 X$，$\eta=\log_2 3-2/3$。对充分大的 $R$，平面一般凸集的[下界](1237_a_planar_weak_net_lower_bound_by_choosing_free_positions_on_each_line.md#main)是 $\Omega(R(\log R)^4/(X^2 T^\eta))$，[上界](1102_a_three_halves_logarithmic_power_for_weak_nets_in_the_plane.md#main)是 $O(R^{3/2}(\log R)^{3/2})$。[三维推论](1102_a_three_halves_logarithmic_power_for_weak_nets_in_the_plane.md#higher)给出 $O(R^{5/2}(\log R)^{5/2})$。[逐线选位](1234_selecting_the_first_free_digits_and_separating_their_suffixes_with_one_integer_coordinate.md#main)还给出[空凸多边形和增长的 $(p,q)$ 下界](1238_empty_convex_polygons_and_the_growing_hadwiger_debrunner_range_after_the_line_lift.md#hd)。在任意固定维数 $d\ge3$ 有[到平面的一步传递](279_planar_transfer_for_weak_nets_in_every_dimension.md) $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_dR)$。高维有[五维的对数加强](274_an_encoded_mean_in_quadratic_moment_lifts.md)和[六维的二次下界](265_projecting_flat_queries_and_quadratic_moments.md)。
+**手册第 2 问的研究进展。** 取 $R=1/\varepsilon$，$X=\log_2\log_2 R$，$T=\log_2 X$，$\eta=\log_2 3-2/3$。对充分大的 $R$，平面一般凸集的[下界](1237_a_planar_weak_net_lower_bound_by_choosing_free_positions_on_each_line.md#main)是 $\Omega(R(\log R)^4/(X^2 T^\eta))$，[上界](1102_a_three_halves_logarithmic_power_for_weak_nets_in_the_plane.md#main)是 $O(R^{3/2}(\log R)^{3/2})$。[任意三维点表](../notes/1255_a_nearly_quadratic_upper_bound_for_unrestricted_spatial_weak_epsilon_nets.md#main)有 $R^2\exp(O(\sqrt{\log(2R)}))$ 的上界，见[独立证明](../notes/1256_nearly_quadratic_weak_epsilon_nets_for_convex_sets_in_three_dimensions_full_proof.md#english)。三维[下界](https://arxiv.org/abs/2610.40982)为 $\Omega(R^{3/2})$。[逐线选位](1234_selecting_the_first_free_digits_and_separating_their_suffixes_with_one_integer_coordinate.md#main)还给出[空凸多边形和增长的 $(p,q)$ 下界](1238_empty_convex_polygons_and_the_growing_hadwiger_debrunner_range_after_the_line_lift.md#hd)。在任意固定维数 $d\ge3$ 有[到平面的一步传递](279_planar_transfer_for_weak_nets_in_every_dimension.md) $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_dR)$。高维有[五维的对数加强](274_an_encoded_mean_in_quadratic_moment_lifts.md)和[六维的二次下界](265_projecting_flat_queries_and_quadratic_moments.md)。
 
-**第 2 问在有投影条件时的上界。** 在某个秩 $d-2$ 的投影上，若非零单形体积的最大最小比 $\Delta$ 满足 $\log(2\Delta)=o(\log^2 R)$，则有 [$R^{d-1+o(1)}$ 上界](../notes/1245_weak_nets_with_two_unrestricted_coordinates_and_a_single_projected_volume_ratio.md#main)，其余两个坐标任意。三维只要[一个坐标的间距比](../notes/1241_quadratic_up_to_subpowers_in_space_with_only_one_coordinate_of_polynomial_spread.md#main)满足此条件。也可[只扰动前 $d-2$ 个坐标](../notes/1247_perturbing_only_d_minus_two_coordinates_even_with_arbitrary_dependence_between_labels.md#main)。任意输入的紧阶仍开放。
+**第 2 问在有投影条件时的上界。** 当 $d\ge4$ 时，在某个秩 $d-2$ 的投影上，若非零单形体积的最大最小比 $\Delta$ 满足 $\log(2\Delta)=o(\log^2 R)$，则有 [$R^{d-1+o(1)}$ 上界](../notes/1245_weak_nets_with_two_unrestricted_coordinates_and_a_single_projected_volume_ratio.md#main)，其余两个坐标任意。也可[只扰动前 $d-2$ 个坐标](../notes/1247_perturbing_only_d_minus_two_coordinates_even_with_arbitrary_dependence_between_labels.md#main)。任意输入的紧阶仍开放。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
