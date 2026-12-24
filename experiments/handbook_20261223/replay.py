@@ -19,7 +19,7 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "strip_paths", "resampled_facets", "weighted_cutting",
          "four_dimensional_cutting", "parallel_sections", "grouped_normals", "inner_peeling",
          "positive_models", "local_moments", "two_scale_clock", "single_deletion", "alternating_cuttings",
-         "free_digits")
+         "free_digits", "radial_sections")
 
 
 def main():
