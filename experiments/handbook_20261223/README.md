@@ -153,6 +153,8 @@ $$
 
 **五维的一般输入。** [1183](../../notes/1183_counting_vertices_of_a_clipped_simple_polytope_by_old_faces_and_new_constraints.md)、[1184](../../notes/1184_peeling_an_inner_polytope_with_one_order_for_total_size_and_every_line.md) 只用两张紧面为五维顶点计费。用同一放松次序同时控制全部新块的顶点总数和每条直线遇到的块数。[1185](../../notes/1185_shrinking_the_vertex_count_to_the_next_lower_power_of_the_facet_count.md)、[1186](../../notes/1186_a_near_linear_size_filling_with_sublinear_line_cost_in_the_number_of_facets_in_dimension_five.md) 将顶点数递归降到 $H^{1+\sigma}$，在近线性的总规模下得到按面数严格次线性的直线开穿越数。[1187](../../notes/1187_a_weighted_core_for_plane_sections_and_a_finite_distribution_of_fillings_in_dimension_five.md)、[1188](../../notes/1188_pointwise_expected_section_visits_suffice_in_the_weighted_cutting_induction.md)、[1189](../../notes/1189_the_handbook_cutting_bound_for_four_simplices_in_five_dimensions.md) 把二维截面的任意权重放到原顶点上抽样，由有限极小极大取得逐平面期望。固定下一份测试输入后选一份确定结果，得到全部方向、所有 $1\le r\le n$ 的五维切割界。六维中直接套用上述递归只降到 $H^{2+\sigma}$，还不足够。
 
+**六维及以上的局部范围。** [1190](../../notes/1190_retaining_only_one_positive_cut_per_ancestor_in_the_model_polytope.md)、[1191](../../notes/1191_a_dimension_dependent_tradeoff_for_simultaneous_expected_flat_visits_and_size.md) 在每层递归中先保留一道正侧约束，到终端才裁回实际块，得到规模、最坏直线与逐截面期望的同时界。[1192](../../notes/1192_the_power_range_in_which_all_local_tests_work_simultaneously_in_every_dimension.md)、[1193](../../notes/1193_bounding_the_residual_by_the_count_of_faces_of_codimension_one_below_half.md) 对六维和七维的简单室，只要顶点数不超过 $s^{3/2-\epsilon}$，或相邻面无序对数不超过 $s^{9/7-\epsilon}$，这三项都符合要求，$s$ 为单轮放大倍数。[1194](../../notes/1194_weighted_hits_by_polytopes_with_few_generators_in_an_arbitrary_five_dimensional_section.md)、[1195](../../notes/1195_the_cutting_bound_in_every_dimension_for_supports_of_combined_normal_rank_at_most_five.md) 给出五维的少点凸包测试和任意维中法向量总秩至多五的推论。[1196](../../notes/1196_the_core_facet_exponent_and_the_threshold_needed_for_flat_costs.md)、[1197](../../notes/1197_simple_polytopes_for_which_every_shallow_core_needs_the_full_facet_exponent.md) 证明单个内接多胞体的面数在一般情形可被迫达到完整指数，限制了直接减少分支的办法。六维及以上的一般输入仍待处理。
+
 ## 复算
 
 在本目录中用 Python 3.10 或更高版本执行，保留断言。程序只读本地数据或自行生成小实例，无需运行附件中附带的程序。表中每一行可以单独运行，命令示例为 `python -X utf8 -B verify.py`。 一次运行全部核验可用 `python -X utf8 -B replay.py`，见[本地记录](全量复算.txt)。
@@ -200,6 +202,7 @@ $$
 | [parallel_sections.py](parallel_sections.py) | 祖先分界的透视参数区间、三至八维截面删棱前后的支撑值、三维差集的有理点复算 |
 | [grouped_normals.py](grouped_normals.py) | 整面与对侧子面的顶点收费、三至七维投影交块的严格见证、直线区间两种计数及平移后相交的秩 |
 | [inner_peeling.py](inner_peeling.py) | 四至七维有理裁剪、变化前后的顶点恒等式、全部放松次序、直线区间及五维平面权重 |
+| [positive_models.py](positive_models.py) | 正侧裁剪与真实归属、六七维的幂次、矩曲线局部簇的精确交点 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。
