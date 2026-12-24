@@ -16,7 +16,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "terminal_prices", "adaptive_packages", "prefix_records", "original_walls",
          "whole_batches", "active_ribbons", "wide_layers", "common_partitions",
          "trajectory_windows", "distance_bins", "endpoint_tags", "ordered_exits", "crossed_graphs",
-         "strip_paths", "resampled_facets", "weighted_cutting")
+         "strip_paths", "resampled_facets", "weighted_cutting",
+         "four_dimensional_cutting")
 
 
 def main():

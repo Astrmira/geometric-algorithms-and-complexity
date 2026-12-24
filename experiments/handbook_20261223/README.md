@@ -2,7 +2,7 @@
 
 2026-12-24 · [专著建设与研究计划](../../docs/monograph-plan.md) · [手册原题，第 47.6 节](https://arxiv.org/pdf/1702.03676#page=21) · [冻结材料复核](audit.md) · [原件清单](manifest.tsv)
 
-这里分开保存 12 月 23 日收到的材料和接手后的推导。结果以本目录链接的笔记为准。专著 v4 和该版的证据目录保持原样。**第 2 问的紧阶与第 7 问的高维部分仍开放。** 复算只检查列出的有限命题。
+这里分开保存 12 月 23 日收到的材料和接手后的推导。结果以本目录链接的笔记为准。专著 v4 和该版的证据目录保持原样。**第 2 问的紧阶与第 7 问的五维及以上部分仍开放。** 复算只检查列出的有限命题。
 
 ## 第 2 问　平面弱网的最坏大小
 
@@ -51,11 +51,11 @@
 
 对每个固定的 $d\ge3$，给定 $n$ 张有标号的 $(d-1)$ 维单形。令 $m$ 为具有公共点的无序 $d$ 元组数。设 $1\le r\le n$，$p=r/n$。原题要求每只满维开单形至多遇到 $1/p$ 个标签，内部两两不交，覆盖全空间，规模 $O_d(r^{d-1}+mp^d)$。三维写 $N=r^2+mp^3$。
 
-**第 7 问的三维情形，全部实参数。** [1154](../../notes/1154_the_handbook_cutting_bound_for_triangles_in_three_dimensions.md#main) 用 [1153](../../notes/1153_a_contracting_two_cost_recurrence_for_three_dimensional_simplex_cuttings.md#main) 的双量递推，给出内部两两不交的单形切割。每只开部至多遇到 $n/r$ 个标号，对每个 $1\le r\le n$，所需单元数为
+**第 7 问，三维和四维全部实参数。** [1154](../../notes/1154_the_handbook_cutting_bound_for_triangles_in_three_dimensions.md#main) 和 [1165](../../notes/1165_the_handbook_cutting_bound_for_tetrahedra_in_four_dimensions.md#main) 分别在 $d=3,4$ 给出内部两两不交的单形切割。每只开部至多遇到 $n/r$ 个标号，对每个 $1\le r\le n$，单元数为
 $$
-                    O\big(r^2+m(r/n)^3\big).
+                 O_d\big(r^{d-1}+m(r/n)^d\big),\qquad d=3,4.
 $$
-这里 $m$ 只计具有真实公共点的三元组。[1148](../../notes/1148_a_smaller_unconditional_three_dimensional_cutting_bound_by_resampling_and_regrouping.md#main) 的附加因子已经消去。证明覆盖退化输入，允许不共形接缝。以下保留早期方法及其内部问题。手册第 7 问的 $d\ge4$ 部分仍开放。
+这里 $m$ 只计有真实公共点的无序 $d$ 元组。证明覆盖退化输入，允许不共形接缝。[1153](../../notes/1153_a_contracting_two_cost_recurrence_for_three_dimensional_simplex_cuttings.md#main) 和 [1164](../../notes/1164_pay_extra_filling_cost_only_for_large_cells_whose_vertices_all_lie_on_old_facets.md#main) 分别说明三维和四维如何控制下一层的穿越数。以下保留早期方法及其内部问题。手册中 $d\ge5$ 的部分仍开放。
 
 | 证明 | 可以使用的结论 | 范围 |
 |---|---|---|
@@ -145,6 +145,8 @@ $$
 
 **三维全部配额的证明。** [1150](../../notes/1150_linear_size_tetrahedra_with_logarithmic_line_stabbing_inside_a_convex_polytope.md)、[1151](../../notes/1151_regrouping_any_coarse_tetrahedra_with_a_uniform_bound_on_the_size_of_each_component.md) 给出低度独立集删角填充与任意粗划分上的有界合并。[1152](../../notes/1152_refining_the_merged_cells_with_a_separate_bound_for_physical_edge_visits.md)、[1153](../../notes/1153_a_contracting_two_cost_recurrence_for_three_dimensional_simplex_cuttings.md)、[1154](../../notes/1154_the_handbook_cutting_bound_for_triangles_in_three_dimensions.md) 将四面体数 $F$ 与实际原边的加权到访数 $X$ 分开估计。用足够大的固定倍率 $s$，再选固定权重 $\lambda$，新划分的 $F+\lambda X$ 至多为旧量的 $s^2/2$ 倍加 $O(r^2+m(r/n)^3)$。小概率时归纳，大概率时每格切开常数张支撑面。
 
+**四维全部配额的证明。** [1155](../../notes/1155_one_rim_and_several_supports_in_arbitrary_dimension.md)、[1156](../../notes/1156_erasing_old_seams_and_counting_actual_line_segments_in_every_fixed_dimension.md)、[1157](../../notes/1157_paying_for_all_local_arrangement_vertices_before_the_final_simplicial_fill.md) 把第一轮合并和第二轮局部补抽推广到固定维数。[1158](../../notes/1158_a_sufficient_sublinear_flat_crossing_condition_for_the_full_cutting_problem.md)、[1159](../../notes/1159_it_suffices_to_control_sections_that_avoid_all_new_facets.md) 表明，截面一旦碰到新支撑，可以改按更高编号的截面计价。[1160](../../notes/1160_simultaneous_cap_changes_on_two_three_dimensional_faces_in_four_space.md)、[1161](../../notes/1161_inside_and_outside_hierarchies_for_the_join_of_two_three_dimensional_bodies.md)、[1162](../../notes/1162_a_polynomial_partition_for_all_chords_between_designated_facets_in_dimension_four.md) 先给出覆盖，再由三维凸体的内外分层得到开部不交的划分，控制指定旧面之间的弦。[1163](../../notes/1163_counting_early_cut_edges_in_three_dimensions_gives_a_power_saving_for_plane_stabbing_in_four.md)、[1164](../../notes/1164_pay_extra_filling_cost_only_for_large_cells_whose_vertices_all_lie_on_old_facets.md)、[1165](../../notes/1165_the_handbook_cutting_bound_for_tetrahedra_in_four_dimensions.md) 在三维删角的早期按被切棱数计价，对四维平面得到严格次二次穿越数。大室若没有完全由新支撑产生的顶点，全部顶点都在旧面上，可用旧面内的平方和承担额外划分费用。
+
 ## 复算
 
 在本目录中用 Python 3.10 或更高版本执行，保留断言。程序只读本地数据或自行生成小实例，无需运行附件中附带的程序。表中每一行可以单独运行，命令示例为 `python -X utf8 -B verify.py`。 一次运行全部核验可用 `python -X utf8 -B replay.py`，见[本地记录](全量复算.txt)。
@@ -188,6 +190,7 @@ $$
 | [endpoint_tags.py](endpoint_tags.py) | 陡弧及平弧的两侧角窗、断点与开区间的共用门槛、按粗带边界分段 |
 | [resampled_facets.py](resampled_facets.py) | 两份外框的触边条件、强制入样、断树权重及每层端点计数 |
 | [weighted_cutting.py](weighted_cutting.py) | 三维删角中的邻接与体积、直线穿过的开段、双量收缩中扰动与常数的顺序 |
+| [four_dimensional_cutting.py](four_dimensional_cutting.py) | 共同邻点、平面截棱、极体外扩、四维两岸凸包的逐点与整线判别、三项加权收缩 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。
