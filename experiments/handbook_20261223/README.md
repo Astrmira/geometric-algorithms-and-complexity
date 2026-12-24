@@ -2,7 +2,7 @@
 
 2026-12-24 · [专著建设与研究计划](../../docs/monograph-plan.md) · [手册原题，第 47.6 节](https://arxiv.org/pdf/1702.03676#page=21) · [冻结材料复核](audit.md) · [原件清单](manifest.tsv)
 
-这里分开保存 12 月 23 日收到的材料和接手后的推导。结果以本目录链接的笔记为准。专著 v4 和该版的证据目录保持原样。**第 2 问的紧阶与第 7 问的五维及以上部分仍开放。** 复算只检查列出的有限命题。
+这里分开保存 12 月 23 日收到的材料和接手后的推导。结果以本目录链接的笔记为准。专著 v4 和该版的证据目录保持原样。**第 2 问的紧阶与第 7 问的六维及以上部分仍开放。** 复算只检查列出的有限命题。
 
 ## 第 2 问　平面弱网的最坏大小
 
@@ -51,11 +51,11 @@
 
 对每个固定的 $d\ge3$，给定 $n$ 张有标号的 $(d-1)$ 维单形。令 $m$ 为具有公共点的无序 $d$ 元组数。设 $1\le r\le n$，$p=r/n$。原题要求每只满维开单形至多遇到 $1/p$ 个标签，内部两两不交，覆盖全空间，规模 $O_d(r^{d-1}+mp^d)$。三维写 $N=r^2+mp^3$。
 
-**第 7 问，三维和四维全部实参数。** [1154](../../notes/1154_the_handbook_cutting_bound_for_triangles_in_three_dimensions.md#main) 和 [1165](../../notes/1165_the_handbook_cutting_bound_for_tetrahedra_in_four_dimensions.md#main) 分别在 $d=3,4$ 给出内部两两不交的单形切割。每只开部至多遇到 $n/r$ 个标号，对每个 $1\le r\le n$，单元数为
+**第 7 问，三维、四维和五维全部实参数。** [1154](../../notes/1154_the_handbook_cutting_bound_for_triangles_in_three_dimensions.md#main)、[1165](../../notes/1165_the_handbook_cutting_bound_for_tetrahedra_in_four_dimensions.md#main) 和 [1189](../../notes/1189_the_handbook_cutting_bound_for_four_simplices_in_five_dimensions.md#main) 分别在 $d=3,4,5$ 给出内部两两不交的单形切割。每只开部至多遇到 $n/r$ 个标号，对每个 $1\le r\le n$，单元数为
 $$
-                 O_d\big(r^{d-1}+m(r/n)^d\big),\qquad d=3,4.
+                 O_d\big(r^{d-1}+m(r/n)^d\big),\qquad d=3,4,5.
 $$
-这里 $m$ 只计有真实公共点的无序 $d$ 元组。证明覆盖退化输入，允许不共形接缝。[1153](../../notes/1153_a_contracting_two_cost_recurrence_for_three_dimensional_simplex_cuttings.md#main) 和 [1164](../../notes/1164_pay_extra_filling_cost_only_for_large_cells_whose_vertices_all_lie_on_old_facets.md#main) 分别说明三维和四维如何控制下一层的穿越数。五维中，若支撑法向量落在固定多个三维线性子空间的并内，[分组情形](../../notes/1182_the_sharp_cutting_bound_for_five_dimensional_inputs_with_grouped_support_normals.md#main)也达到同阶，常数允许依赖组数。手册中 $d\ge5$ 的一般情形仍开放。以下保留早期方法及其内部问题。
+这里 $m$ 只计有真实公共点的无序 $d$ 元组。证明覆盖退化输入，允许不共形接缝。[1153](../../notes/1153_a_contracting_two_cost_recurrence_for_three_dimensional_simplex_cuttings.md#main) 和 [1164](../../notes/1164_pay_extra_filling_cost_only_for_large_cells_whose_vertices_all_lie_on_old_facets.md#main) 分别说明三维和四维如何控制下一层的穿越数。五维用[截面抽样](../../notes/1187_a_weighted_core_for_plane_sections_and_a_finite_distribution_of_fillings_in_dimension_five.md#weights)控制逐平面期望，[完整证明](../../notes/1189_the_handbook_cutting_bound_for_four_simplices_in_five_dimensions.md#main)已去掉法向量分组条件。手册中 $d\ge6$ 的一般情形仍开放。以下保留早期方法及其内部问题。
 
 | 证明 | 可以使用的结论 | 范围 |
 |---|---|---|
@@ -149,7 +149,9 @@ $$
 
 **固定维数的直线界和高维截面。** [1166](../../notes/1166_routing_a_convex_hull_query_through_two_separator_sections.md)、[1167](../../notes/1167_a_single_order_of_removing_inequalities_changes_every_line_interval_only_logarithmically_often.md)、[1168](../../notes/1168_polynomial_size_simplicial_partitions_with_arbitrarily_small_power_line_stabbing_in_every_fixed_dimension.md)、[1169](../../notes/1169_remembering_ancestor_sections_gives_polylogarithmic_line_stabbing_in_every_fixed_dimension.md) 证明允许引入新顶点、不要求共形、允许多项式规模时，任意凸多胞体的内外可以同时划分，每条直线只穿过多对数只开单形。[1170](../../notes/1170_sampling_both_vertices_and_supports_limits_the_cost_of_each_clipped_simplex.md) 同时抽顶点和支撑，把简单多胞体的总数限制到 $O(v^{1+\eta})$ 时，按顶点数仍有严格次线性的直线界。[1171](../../notes/1171_interpolation_of_parallel_sections_counts_only_the_original_vertices_on_each_test_flat.md)、[1172](../../notes/1172_only_edges_incident_to_interior_vertices_are_needed_for_the_gain_between_parallel_sections.md) 证明平行截面插值时，每层所访问的增量数不超过被测截面的原顶点数，只需保留邻接开带内顶点的棱。[1173](../../notes/1173_an_almost_quadratic_size_allowance_for_the_large_chambers_in_every_fixed_dimension.md) 用旧面上的复杂度平方和，将大室的规模条件放宽到 $O((2+g)^A v^{2-\tau})$，并覆盖 $v\le s^{1+\kappa}$ 的局部情形。更大室的多种穿越数与总数仍需同时控制。
 
-**五维中按支撑方向分组。** [1174](../../notes/1174_one_sided_certification_and_erasure_of_artificial_facets_in_an_exact_partition.md) 给出精确凸分割的单侧删面条件。[1175](../../notes/1175_overlay_size_from_line_stabbing_by_paying_for_one_face_per_two_dimensions.md)、[1176](../../notes/1176_explicit_costs_for_three_dimensional_shores_and_interpolated_four_dimensional_slabs.md)、[1177](../../notes/1177_product_examples_for_the_overlay_bound_and_an_internal_plane_with_many_open_visits.md) 估计多份低直线穿越划分的共同细分，给出四维平行截面的具体费用与积例。[1178](../../notes/1178_covering_codimension_two_faces_turns_a_line_bound_into_simultaneous_section_bounds.md)、[1179](../../notes/1179_a_dimension_only_tuple_bound_for_arbitrary_collections_with_low_line_stabbing.md) 分别用余维二覆盖和开体共点元组控制截面，与组数无关的交块数上界为 $O_d(N^{\lfloor d/2\rfloor} L^{\lceil d/2\rceil})$，其中单体复杂度固定，$N$ 是各组的单体总数，$L$ 是直线进入各组开体的总数上限。[1180](../../notes/1180_filling_by_pulling_back_three_dimensional_partitions_in_several_normal_spaces.md)、[1181](../../notes/1181_translations_preserve_the_normal_spaces_through_sampling_and_the_change_of_test_input.md)、[1182](../../notes/1182_the_sharp_cutting_bound_for_five_dimensional_inputs_with_grouped_support_normals.md) 令每组法向量张成至多三维的空间，只用平移换测试输入。在五维，任意固定多组下得到 $O_{T_0}(r^4+m(r/n)^5)$。在更高维，若所有组的总秩至多五或只有两组，同样有手册所问的界。未对一般位置的任意多方向证明这个结论。
+**五维中按支撑方向分组。** [1174](../../notes/1174_one_sided_certification_and_erasure_of_artificial_facets_in_an_exact_partition.md) 给出精确凸分割的单侧删面条件。[1175](../../notes/1175_overlay_size_from_line_stabbing_by_paying_for_one_face_per_two_dimensions.md)、[1176](../../notes/1176_explicit_costs_for_three_dimensional_shores_and_interpolated_four_dimensional_slabs.md)、[1177](../../notes/1177_product_examples_for_the_overlay_bound_and_an_internal_plane_with_many_open_visits.md) 估计多份低直线穿越划分的共同细分，给出四维平行截面的具体费用与积例。[1178](../../notes/1178_covering_codimension_two_faces_turns_a_line_bound_into_simultaneous_section_bounds.md)、[1179](../../notes/1179_a_dimension_only_tuple_bound_for_arbitrary_collections_with_low_line_stabbing.md) 分别用余维二覆盖和开体共点元组控制截面，与组数无关的交块数上界为 $O_d(N^{\lfloor d/2\rfloor} L^{\lceil d/2\rceil})$，其中单体复杂度固定，$N$ 是各组的单体总数，$L$ 是直线进入各组开体的总数上限。[1180](../../notes/1180_filling_by_pulling_back_three_dimensional_partitions_in_several_normal_spaces.md)、[1181](../../notes/1181_translations_preserve_the_normal_spaces_through_sampling_and_the_change_of_test_input.md)、[1182](../../notes/1182_the_sharp_cutting_bound_for_five_dimensional_inputs_with_grouped_support_normals.md) 令每组法向量张成至多三维的空间，只用平移换测试输入。在五维，任意固定多组下得到 $O_{T_0}(r^4+m(r/n)^5)$。在更高维，若所有组的总秩至多五或只有两组，同样有手册所问的界。这里的分组证明保留作高维特例。
+
+**五维的一般输入。** [1183](../../notes/1183_counting_vertices_of_a_clipped_simple_polytope_by_old_faces_and_new_constraints.md)、[1184](../../notes/1184_peeling_an_inner_polytope_with_one_order_for_total_size_and_every_line.md) 只用两张紧面为五维顶点计费。用同一放松次序同时控制全部新块的顶点总数和每条直线遇到的块数。[1185](../../notes/1185_shrinking_the_vertex_count_to_the_next_lower_power_of_the_facet_count.md)、[1186](../../notes/1186_a_near_linear_size_filling_with_sublinear_line_cost_in_the_number_of_facets_in_dimension_five.md) 将顶点数递归降到 $H^{1+\sigma}$，在近线性的总规模下得到按面数严格次线性的直线开穿越数。[1187](../../notes/1187_a_weighted_core_for_plane_sections_and_a_finite_distribution_of_fillings_in_dimension_five.md)、[1188](../../notes/1188_pointwise_expected_section_visits_suffice_in_the_weighted_cutting_induction.md)、[1189](../../notes/1189_the_handbook_cutting_bound_for_four_simplices_in_five_dimensions.md) 把二维截面的任意权重放到原顶点上抽样，由有限极小极大取得逐平面期望。固定下一份测试输入后选一份确定结果，得到全部方向、所有 $1\le r\le n$ 的五维切割界。六维中直接套用上述递归只降到 $H^{2+\sigma}$，还不足够。
 
 ## 复算
 
@@ -197,6 +199,7 @@ $$
 | [four_dimensional_cutting.py](four_dimensional_cutting.py) | 共同邻点、平面截棱、极体外扩、四维两岸凸包的逐点与整线判别、三项加权收缩 |
 | [parallel_sections.py](parallel_sections.py) | 祖先分界的透视参数区间、三至八维截面删棱前后的支撑值、三维差集的有理点复算 |
 | [grouped_normals.py](grouped_normals.py) | 整面与对侧子面的顶点收费、三至七维投影交块的严格见证、直线区间两种计数及平移后相交的秩 |
+| [inner_peeling.py](inner_peeling.py) | 四至七维有理裁剪、变化前后的顶点恒等式、全部放松次序、直线区间及五维平面权重 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。
