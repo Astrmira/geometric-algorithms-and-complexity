@@ -17,7 +17,7 @@
 <details>
 <summary>第 2 问的证明笔记与尚待解决的子问题</summary>
 
-**手册第 2 问的研究进展。** 取 $R=1/\varepsilon$，$X=\log_2\log_2 R$，$Y=\log_2 X$。对充分大的 $R$，平面一般凸集的[下界](notes/931_variable_digit_widths_and_a_dense_low_coordinate.md#main)是 $\Omega(R(\log R)^4\log\log Y/(X^2 Y\log Y))$，[上界](notes/1102_a_three_halves_logarithmic_power_for_weak_nets_in_the_plane.md#main)是 $O(R^{3/2}(\log R)^{3/2})$。[三维推论](notes/1102_a_three_halves_logarithmic_power_for_weak_nets_in_the_plane.md#higher)给出 $O(R^{5/2}(\log R)^{5/2})$。在任意固定维数 $d\ge3$ 有[到平面的一步传递](notes/279_planar_transfer_for_weak_nets_in_every_dimension.md) $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_dR)$。高维有[五维的对数加强](notes/274_an_encoded_mean_in_quadratic_moment_lifts.md)和[六维的二次下界](notes/265_projecting_flat_queries_and_quadratic_moments.md)。
+**手册第 2 问的研究进展。** 取 $R=1/\varepsilon$，$X=\log_2\log_2 R$，$T=\log_2 X$，$\eta=\log_2 3-2/3$。对充分大的 $R$，平面一般凸集的[下界](notes/1237_a_planar_weak_net_lower_bound_by_choosing_free_positions_on_each_line.md#main)是 $\Omega(R(\log R)^4/(X^2 T^\eta))$，[上界](notes/1102_a_three_halves_logarithmic_power_for_weak_nets_in_the_plane.md#main)是 $O(R^{3/2}(\log R)^{3/2})$。[三维推论](notes/1102_a_three_halves_logarithmic_power_for_weak_nets_in_the_plane.md#higher)给出 $O(R^{5/2}(\log R)^{5/2})$。[逐线选位](notes/1234_selecting_the_first_free_digits_and_separating_their_suffixes_with_one_integer_coordinate.md#main)还给出[空凸多边形和增长的 $(p,q)$ 下界](notes/1238_empty_convex_polygons_and_the_growing_hadwiger_debrunner_range_after_the_line_lift.md#hd)。在任意固定维数 $d\ge3$ 有[到平面的一步传递](notes/279_planar_transfer_for_weak_nets_in_every_dimension.md) $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_dR)$。高维有[五维的对数加强](notes/274_an_encoded_mean_in_quadratic_moment_lifts.md)和[六维的二次下界](notes/265_projecting_flat_queries_and_quadratic_moments.md)。
 
 [递归取点](notes/685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](notes/691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](notes/689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](notes/690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
@@ -58,7 +58,7 @@
 
 **手册第 7 问的三维零冲突端。** 对 $n$ 张有标号的闭三角形，$m$ 计有公共点的无序三元组。[笔记 590](notes/590_quadratic_plus_triples_exact_tetrahedral_subdivisions_for_triangles.md#main)给出 $O(n^2+m)$ 只四面体，内部两两不交并避开所有输入。允许增加顶点和公共面的不同剖分。这覆盖 $r=n$ 及 $n/r$ 有界的情形。任意三维配额的证明见 1154。
 
-**第 7 问，任意固定维数。** [统一证明](notes/1232_the_simplex_cutting_bound_in_every_fixed_dimension_by_alternating_two_refinements.md#main)对所有 $d\ge3$ 和实数 $1\le r\le n$ 给出 $O_d(r^{d-1}+m(r/n)^d)$ 个单形，开内部各至多遇到 $n/r$ 个原片。$m$ 只数有公共点的无序 $d$ 元组。证明交替使用降低边界穿越次数与减少单形数的两种细分，允许不共形接缝。见[证明与复算](experiments/handbook_20261223/README.md)。 早期分维数证明见[三维](notes/1154_the_handbook_cutting_bound_for_triangles_in_three_dimensions.md#main)、[四维](notes/1165_the_handbook_cutting_bound_for_tetrahedra_in_four_dimensions.md#main)和[五维](notes/1189_the_handbook_cutting_bound_for_four_simplices_in_five_dimensions.md#main)。
+**第 7 问，任意固定维数。** [统一证明](notes/1232_the_simplex_cutting_bound_in_every_fixed_dimension_by_alternating_two_refinements.md#main)对所有 $d\ge3$ 和实数 $1\le r\le n$ 给出 $O_d(r^{d-1}+m(r/n)^d)$ 个单形，开内部各至多遇到 $n/r$ 个原片。$m$ 只数有公共点的无序 $d$ 元组。证明交替使用降低边界穿越次数与减少单形数的两种细分，允许不共形接缝。见[证明与复算](experiments/handbook_20261223/README.md)。 [英文完整证明](notes/1233_a_self_contained_proof_of_the_simplex_cutting_bound_in_every_fixed_dimension.md#english)将各个步骤写在同一篇中。早期分维数证明见[三维](notes/1154_the_handbook_cutting_bound_for_triangles_in_three_dimensions.md#main)、[四维](notes/1165_the_handbook_cutting_bound_for_tetrahedra_in_four_dimensions.md#main)和[五维](notes/1189_the_handbook_cutting_bound_for_four_simplices_in_five_dimensions.md#main)。
 
 证明先在两色交叠上[交替稀疏](notes/583_alternating_two_thinnings_and_paying_for_short_relative_curves.md#main)，把费用压到[逐档剩余同调秩之和](notes/584_a_dyadic_sum_of_inner_ranks_for_general_two_color_roofs.md#main)。[同一张桥图](notes/585_one_bridge_graph_with_a_summable_tail_for_the_full_cycle_rank.md#main)的重边回路秩有幂次尾界，因而能选[对数费用可求和的截线](notes/589_a_disk_cut_system_on_actual_plates_with_summable_logarithmic_widths.md#main)。遇到旧墙时[沿墙接回已有切口](notes/587_cutting_a_surface_by_first_visits_to_transverse_tracks.md#route)，只固定首次横穿的部分。[沿下层仿射弦分盘](notes/588_filling_over_affine_cut_arcs_using_a_second_relative_generating_family.md#main)后，余下的截线仍能控制降低上层的成本。
 
@@ -162,7 +162,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1546 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1552 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v4 构建说明](publications/zenodo/v4/README.md)列出本版取材、核验方法与三份文件的校验值。
 
