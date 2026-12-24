@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1709 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1718 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -22,6 +22,8 @@
 **第 2 问的高维上下界。** 对每个固定 $d\ge3$ 和任意点集，[统一定理](../notes/1263_unrestricted_weak_epsilon_nets_of_size_r_to_d_minus_one_times_a_subpower.md#main) 给出 $f_d(R)\le R^{d-1}\exp(C_d\sqrt{\log(2R)})$，见[完整英文证明](../notes/1265_full_proof_of_a_dimension_minus_one_upper_exponent_for_weak_epsilon_nets.md#english)。六维起，[单行投影](1367_weak_epsilon_nets_with_a_polylogarithmic_loss_at_exponent_d_minus_one.md#english)把余项降到多对数。[双行投影](1379_weak_nets_in_dimensions_seven_and_higher_with_upper_exponent_dimension_minus_two.md#english)与[内部双缺口的补充证明](1386_weak_nets_from_dimension_six_on_via_two_internal_gaps_and_complex_projections.md#english)进一步给出所有固定 $d\ge6$ 的一般上界 $R^{d-2}\exp(C_d\log^{a_d}(2R))$，六、七维取 $a_d=2/3$，八维起取 $a_d=1/2$。此前[限制投影跨度](../notes/1245_weak_nets_with_two_unrestricted_coordinates_and_a_single_projected_volume_ratio.md#main)和[部分坐标扰动](../notes/1247_perturbing_only_d_minus_two_coordinates_even_with_arbitrary_dependence_between_labels.md#main)的条件都已去掉。对每个固定 $s\ge1$，在 $d\ge\binom{s+3}{2}-2$ 维，[取整超平面](../notes/1274_dual_widths_for_rounded_hyperplanes_double_the_leading_lower_exponent.md#main)给出 $\Omega_s(R^{s+1})$ 的下界，[同一球面上的一般位置](../notes/1275_the_rounded_lower_bounds_on_a_single_sphere_and_for_hadwiger_debrunner_numbers.md#main)也成立。四、八、十三、十九维分别达到二、三、四、五次幂。[独立英文证明](../notes/1280_rounded_hyperplanes_and_the_dimension_of_weak_net_lower_bounds.md#english)同时给出误差读数的最小维数。七、十二、十八维的[下界](../notes/1281_a_logarithmic_gain_from_the_one_missing_variance_in_rounded_hyperplanes.md#main)分别提高到 $\Omega(R^2\log R)$、$\Omega(R^3\log R)$、$\Omega(R^4\log R)$。[分类与逆定理](../notes/1290_piercing_affine_projections_of_rounded_hyperplanes.md#english)确定了这批指定测试在任意仿射投影下的最坏横截数，刻画了多出对数的固定投影。允许[任意定次分片有理函数](../notes/1301_dimension_thresholds_for_rational_images_of_rounded_hyperplanes.md#english)作坐标，固定片数下这批测试的最坏阶仍不变。一般凸集的紧阶仍开放。
 
 **五维的条件上界与任意环境中的低维查询。** 令 $R=1/\varepsilon$。在五维，四个有理坐标各允许 $R^A$ 比特的分子和分母，$A$ 为任意固定常数。最后一坐标可为任意实数。此时 [五维证明](1395_a_near_cubic_weak_net_bound_with_four_polynomial_bit_coordinates.md#english)给出 $R^{3+o(1)}$，尚未去掉位数条件。[平坦子空间上的结论](1393_one_net_for_queries_supported_on_different_flats_in_an_arbitrary_real_vector_space.md#main)允许不同查询的重标号分别在不同的低维仿射空间里，常数只依赖证据的维数。
+
+**低秩矩阵的乘积近似。** [统一证明](../notes/1404_multiplicative_lists_for_low_rank_matrices_and_a_conditional_weak_net_bound.md#english)给出一种去掉位数条件的充分条件。每行固定 $K$ 个数时，秩二的最坏列长为 $\Theta_{K,C}(M^{1/K})$。元素非负且普通秩至多三的情形也已得到所需的表。一般秩三仍有缺口，五维所需的一般秩六尚未解决。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
