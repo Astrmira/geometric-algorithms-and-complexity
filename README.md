@@ -45,6 +45,8 @@
 
 **同组割线与射影维数。** 对平面上 $q$ 维整数向量的射影像，若整数绝对值至多 $H$，[延长同组割线](notes/1460_extending_a_same_class_secant_to_a_distant_group.md#main)给出 $O_\xi(R^{1+\xi}+R\log^{9/2}(2R)\,q^{5/2}\log(2qH))$ 的弱网上界。反过来，[带割线界的临界表](notes/1461_a_hereditary_lower_bound_on_projective_dimension_from_secants_in_ordered_rows.md#main)中 $m^{3+o(1)}$ 个标号即使允许指定小扰动，用多项式高度的整数向量作射影表示仍须 $q\ge m^{2/5-o(1)}$。一般平面主幂尚未改变。
 
+**原始点集上的方向条件。** 若平面弱网需要 $R^{3/2-o(1)}$ 个点，则[原输入中的互异点](notes/1462_full_scale_extraction_of_ordered_rows_from_the_original_planar_input.md#main)上[多批割线的方向差](notes/1464_many_scales_of_secant_differences_after_independent_changes_of_direction_parameters.md#main)必须占据接近平方根数量的相隔尺度，且[可从中选出没有短整数关系的端点](notes/1465_choosing_independent_endpoints_of_pairs_with_separated_differences.md#main)。[逐子集的充分条件](notes/1467_a_power_saving_for_planar_weak_nets_from_directions_at_a_fraction_of_the_centers.md#main)允许在方向值上检验加法或乘法增长，得到 $O_{\delta,C}(R^{3/2-c})$ 的弱网。$c>0$ 依赖所给条件，一般平面主幂仍未对齐。
+
 [递归取点](notes/685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](notes/691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](notes/689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](notes/690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
 两种共同步幅的[等差列模型](notes/294_optimal_grid_growth_and_bits_for_four_indices.md#models)在横向速度不受限时也已得到紧阶。若每个步向量都有固定比例的不交列覆盖，且步向量数至多是列长的固定次幂，[去掉共同步幅](notes/297_modular_anchors_for_polynomially_many_steps.md#main)仍有紧阶。
@@ -188,7 +190,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1775 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1781 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v4 构建说明](publications/zenodo/v4/README.md)列出本版取材、核验方法与三份文件的校验值。
 

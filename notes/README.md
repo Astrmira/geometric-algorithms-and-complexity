@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1775 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1781 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -42,6 +42,8 @@
 **重端点与局部面积。** 平面上，只需记录[两批重端点要求的弦高区间](1456_chord_intervals_for_two_groups_of_positive_mass_and_a_gap_in_the_convex_hull.md#main)。若放大区间后的逐点不交数平均为 $Q$，则有 $O_\xi(R^{1+\xi}+R(1+Q)\log R)$ 的弱网。见[预定区间表与前缀抽样](1454_a_prescribed_family_of_horizontal_intervals_and_a_single_logarithm_for_chord_heights.md#main)及[显式参数界](1455_an_explicit_tradeoff_between_chord_heights_and_horizontal_dispersion.md#main)。若逐点三角形面积的最长倍增序列平均长度为 $D$，[一次横向选档](1457_one_horizontal_selection_for_local_triangle_areas_and_two_heavy_groups.md#main)将面积法的上界改进至 $O_\xi(R^{1+\xi}+RD\log^3 R)$。这些量在一般输入上仍可很大。
 
 **同组割线与射影维数。** 对平面上 $q$ 维整数向量的射影像，若整数绝对值至多 $H$，[延长同组割线](1460_extending_a_same_class_secant_to_a_distant_group.md#main)给出 $O_\xi(R^{1+\xi}+R\log^{9/2}(2R)\,q^{5/2}\log(2qH))$ 的弱网上界。另见[近端点与斜率差](1458_the_nearer_endpoint_and_differences_of_opposite_secant_slopes.md#main)、[另两点均可换组的估计](1459_a_partition_inequality_for_triangle_areas_and_projective_images_of_integer_vectors.md#main)。反过来，[带割线界的临界表](1461_a_hereditary_lower_bound_on_projective_dimension_from_secants_in_ordered_rows.md#main)中 $m^{3+o(1)}$ 个标号即使允许指定小扰动，用多项式高度的整数向量作射影表示仍须 $q\ge m^{2/5-o(1)}$。一般平面主幂尚未改变。
+
+**原始点集上的方向条件。** 若平面弱网需要 $R^{3/2-o(1)}$ 个点，则[原输入中的互异点](1462_full_scale_extraction_of_ordered_rows_from_the_original_planar_input.md#main)上[多批割线的方向差](1464_many_scales_of_secant_differences_after_independent_changes_of_direction_parameters.md#main)必须占据接近平方根数量的相隔尺度，且[可从中选出没有短整数关系的端点](1465_choosing_independent_endpoints_of_pairs_with_separated_differences.md#main)。见[独立换参](1463_almost_constant_derivatives_on_dense_subgraphs_of_real_incidence_tables.md#main)与[无短关系时的精确和集界](1466_exact_growth_by_short_relation_free_sets_via_monomial_shadows.md#main)。[逐子集的充分条件](1467_a_power_saving_for_planar_weak_nets_from_directions_at_a_fraction_of_the_centers.md#main)允许在方向值上检验加法或乘法增长，得到 $O_{\delta,C}(R^{3/2-c})$ 的弱网。$c>0$ 依赖所给条件，一般平面主幂仍未对齐。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
