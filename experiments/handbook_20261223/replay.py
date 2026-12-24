@@ -24,7 +24,7 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "block_energy", "pencil_keys", "branch_thresholds", "projected_cones",
          "parameter_cones", "double_gaps", "separated_gaps", "cut_mesh", "matrix_lists",
          "vertical_merges", "critical_real_flags", "nested_marks", "rectangle_selection",
-         "triangle_readings", "lattice_chords", "marker_entropy")
+         "triangle_readings", "lattice_chords", "marker_entropy", "coordinate_entropy")
 
 
 def main():
