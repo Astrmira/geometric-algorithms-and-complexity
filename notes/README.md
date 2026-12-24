@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1748 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1755 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -30,6 +30,8 @@
 **平面上界的跨尺度截线。** [参数格](../notes/1420_from_spanning_bases_to_separating_cuts_in_a_tree.md#main)把几何刺穿化为树上的分割。[合并时的分段计数](../notes/1425_charging_changes_between_consecutive_large_cells_along_parameter_paths.md#charge)和[嵌套分界](../notes/1426_a_common_cut_inside_nested_cells_saves_a_logarithm.md#descent)使同一条截线在多层起作用，平面上界相对[竖线合并证明](../notes/1408_joining_records_on_a_vertical_line_improves_the_planar_weak_net_bound.md#main)省去一个三重对数。见[完整英文证明](../notes/1428_reusing_cuts_across_scales_in_planar_weak_nets.md#english)。
 
 **矩形第二选择与平面凸集。** 在 $n$ 个平面点上选 $m$ 对，最大矩形覆盖数的[全密度紧阶](../notes/1429_the_second_selection_lemma_for_axis_parallel_rectangles_at_every_density.md#main)为 $\Theta(1+m/n+(m/n)^2/\log(2n^2/m))$。其[加权形式](../notes/1430_a_weighted_rectangle_selection_inequality_and_weak_nets_for_staircases.md#main)给出共同拐角矩形并的 $\Theta(R\log(2R))$ 弱网。[按批次数分割](../notes/1431_prefix_cuts_with_cost_logarithmic_in_the_number_of_arrival_times.md#main)和[沿树相加](../notes/1432_summing_the_prefix_bounds_by_the_logarithmic_mass_drop_of_side_subtrees.md#main)将树分割系数降至 $O(\log(2s)\log\log(4s))$，[平面一般凸集的完整证明](../notes/1434_from_rectangle_selection_to_weak_nets_for_planar_convex_sets.md#english)得到 $O(R^{3/2}\log R\sqrt{\log\log R\,\log\log\log R})$。另有[高维盒的选择下界](../notes/1433_one_fewer_logarithm_in_the_second_selection_bound_for_higher_dimensional_boxes.md#main)。
+
+**和集、面积与弱网。** 令 $h=\lceil(d+1)/2\rceil$，给点集任取正齐次提升 $A$。若 $|hA|=K_h|A|$，则有 [$O_d(R K_h\log(2R K_h))$ 的弱网](../notes/1440_a_sharp_number_of_summands_for_weak_nets_from_projective_sumsets.md#english)。平面与三维只需两重和集。加数个数在单形中容纳正比例个和的要求下最优。对平面点 $p$，若以它为顶点的非零三角形面积最多能逐次翻倍 $D_p$ 项，[局部面积方法](../notes/1439_weak_nets_from_local_triangle_areas_and_images_of_integer_boxes.md#english)给出 $O_\xi(R^{1+\xi}+R\log^4(2R)\sum_p\mu_pD_p)$ 的上界。证明使用[移动原点的距离控制](../notes/1438_logarithmically_many_distance_bins_simultaneously_at_every_origin.md#english)和[线性形式及其商的倍增长度首项](../notes/1435_sharp_counts_of_doubling_values_of_integer_linear_forms_and_their_quotients.md#english)。平面临界表的[逐顶点面积](../notes/1436_many_separated_triangle_areas_at_a_single_prescribed_vertex_outside_a_small_set.md#english)还排除了[过低维的整数坐标表示](../notes/1437_affine_and_projective_integer_coordinates_for_the_planar_weak_net_obstruction.md#english)。这些条件尚未导出任意点集上的主幂改进。另得[随机平均点的两个紧阶](../notes/1441_inscribed_polytopes_for_random_averages_and_a_sharp_simplex_selection_theorem.md#english)。固定成功概率和维数 $d\ge2$，预选内接多胞体捕获 $s$ 次均匀独立抽样的平均点，最坏需 $\Theta_d(1+n/s)$ 个输入顶点。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
