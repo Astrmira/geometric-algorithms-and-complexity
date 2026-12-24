@@ -23,7 +23,7 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "projected_moments", "rational_lifts", "local_flags", "projective_cycles", "projective_heights",
          "block_energy", "pencil_keys", "branch_thresholds", "projected_cones",
          "parameter_cones", "double_gaps", "separated_gaps", "cut_mesh", "matrix_lists",
-         "vertical_merges")
+         "vertical_merges", "critical_real_flags")
 
 
 def main():

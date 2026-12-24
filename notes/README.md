@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1722 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1733 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -24,6 +24,8 @@
 **五维的条件上界与任意环境中的低维查询。** 令 $R=1/\varepsilon$。在五维，四个有理坐标各允许 $R^A$ 比特的分子和分母，$A$ 为任意固定常数。最后一坐标可为任意实数。此时 [五维证明](1395_a_near_cubic_weak_net_bound_with_four_polynomial_bit_coordinates.md#english)给出 $R^{3+o(1)}$，尚未去掉位数条件。[平坦子空间上的结论](1393_one_net_for_queries_supported_on_different_flats_in_an_arbitrary_real_vector_space.md#main)允许不同查询的重标号分别在不同的低维仿射空间里，常数只依赖证据的维数。
 
 **低秩矩阵的乘积近似。** [统一证明](../notes/1404_multiplicative_lists_for_low_rank_matrices_and_a_conditional_weak_net_bound.md#english)给出一种去掉位数条件的充分条件。每行固定 $K$ 个数时，秩二的最坏列长为 $\Theta_{K,C}(M^{1/K})$。元素非负且普通秩至多三的情形也已得到所需的表。一般秩三仍有缺口，五维所需的一般秩六尚未解决。
+
+**近极值点线表的实坐标。** [完整证明](1419_real_incidence_laws_and_polynomial_tests_on_near_extremal_tables.md#english)刻画了临界范数不等式下的非原子关联分布。对同一张临界图上彼此分离的多份实坐标，允许极小关联误差，每行分别选取的定次多项式也只能在少一个固定幂次的同行元组上近似为零。能否由后期条带得到足够多的此类约束，仍然开放。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
