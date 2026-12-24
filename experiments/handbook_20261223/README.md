@@ -155,6 +155,8 @@ $$
 
 **六维及以上的局部范围。** [1190](../../notes/1190_retaining_only_one_positive_cut_per_ancestor_in_the_model_polytope.md)、[1191](../../notes/1191_a_dimension_dependent_tradeoff_for_simultaneous_expected_flat_visits_and_size.md) 在每层递归中先保留一道正侧约束，到终端才裁回实际块，得到规模、最坏直线与逐截面期望的同时界。[1192](../../notes/1192_the_power_range_in_which_all_local_tests_work_simultaneously_in_every_dimension.md)、[1193](../../notes/1193_bounding_the_residual_by_the_count_of_faces_of_codimension_one_below_half.md) 对六维和七维的简单室，只要顶点数不超过 $s^{3/2-\epsilon}$，或相邻面无序对数不超过 $s^{9/7-\epsilon}$，这三项都符合要求，$s$ 为单轮放大倍数。[1194](../../notes/1194_weighted_hits_by_polytopes_with_few_generators_in_an_arbitrary_five_dimensional_section.md)、[1195](../../notes/1195_the_cutting_bound_in_every_dimension_for_supports_of_combined_normal_rank_at_most_five.md) 给出五维的少点凸包测试和任意维中法向量总秩至多五的推论。[1196](../../notes/1196_the_core_facet_exponent_and_the_threshold_needed_for_flat_costs.md)、[1197](../../notes/1197_simple_polytopes_for_which_every_shallow_core_needs_the_full_facet_exponent.md) 证明单个内接多胞体的面数在一般情形可被迫达到完整指数，限制了直接减少分支的办法。六维及以上的一般输入仍待处理。
 
+**延后切分时的两种计数。** [1198](../../notes/1198_a_deletion_inequality_for_the_second_moment_of_window_cell_complexity.md)、[1199](../../notes/1199_moving_two_vertices_of_one_trace_cell_back_one_round_at_equal_sampling_rates.md)、[1200](../../notes/1200_the_second_moment_of_local_arrangements_after_successive_random_samples_in_any_trace_dimension.md) 对固定轮数的局部插入，在每个固定的横截 $D$ 维平面上证明截格顶点平方和的期望为 $O(R^D\log^{\lfloor D/2\rfloor}(2R))$，其中根窗面数固定，$R$ 为一加末轮的期望样本数。[1201](../../notes/1201_testing_real_simplex_traces_without_a_quota_on_an_entire_intermediate_polytope.md)、[1202](../../notes/1202_a_local_first_moment_with_the_actual_line_count_and_the_rim_count_separated.md) 同时控制最终单形的真实配额和全部虚顶点的费用。[1203](../../notes/1203_using_only_local_active_labels_and_paying_quadratically_for_new_flags_at_merged_seams.md)、[1204](../../notes/1204_two_second_moments_for_interior_and_window_vertices_and_the_cost_of_very_large_cells.md) 截面名单可只保留实际进入当前单形的标号。合并造成的遗漏按两张不同的真实边界面支付。[1205](../../notes/1205_only_the_line_column_can_still_amplify_an_unpaid_proper_flag.md)、[1206](../../notes/1206_a_refined_tail_when_a_large_chamber_has_many_window_vertices_or_few_available_rims.md) 给出逐项的放大系数。很大室的数量已可控制，直线列转入低编号截面时的放大与大室转回直线列的费用尚未同时吸收。
+
 ## 复算
 
 在本目录中用 Python 3.10 或更高版本执行，保留断言。程序只读本地数据或自行生成小实例，无需运行附件中附带的程序。表中每一行可以单独运行，命令示例为 `python -X utf8 -B verify.py`。 一次运行全部核验可用 `python -X utf8 -B replay.py`，见[本地记录](全量复算.txt)。
@@ -203,6 +205,7 @@ $$
 | [grouped_normals.py](grouped_normals.py) | 整面与对侧子面的顶点收费、三至七维投影交块的严格见证、直线区间两种计数及平移后相交的秩 |
 | [inner_peeling.py](inner_peeling.py) | 四至七维有理裁剪、变化前后的顶点恒等式、全部放松次序、直线区间及五维平面权重 |
 | [positive_models.py](positive_models.py) | 正侧裁剪与真实归属、六七维的幂次、矩曲线局部簇的精确交点 |
+| [local_moments.py](local_moments.py) | 二至六维有理排列的面偶重复、导数恒等式、局部启用后两套紧墙同时提前及漏记的两个边界面 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。
