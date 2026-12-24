@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1451 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1463 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -136,6 +136,8 @@
 [138](138_ball_aperture_and_nested_obstructions.md) 记录 5967cb1 时的阶段检查，复核三维球并给出共同前缀的必要条件。[139](139_handbook47_relative_approximations.md) 区分手册第 9 问的两种计数，[140](140_affine_deletion_inverse.md) 研究删行后能否反推样本结构，[141](141_relative_profiles_and_spectral_inverse.md) 研究多门槛相对近似和球的两端质量，[142](142_spectral_characterization_under_restriction.md)补齐允许取限制后的谱判据。这里是研究记录，尚未改动专著的结论表。
 
 手册第 8 问先读[146 的主证明](146_sharp_ball_approximation_lower_bound.md)，对照[145 的体积定理](145_stein_frame_volume_obstruction.md)与[147 的替代推导](147_ball_lower_bound_cross_checks.md)。[143](143_ball_approximation_and_signed_compression.md) 说明哪些压缩方案等价，[144](144_local_half_mass_equivalence_for_balls.md) 处理半质量局部化。[148](148_ball_discrepancy_on_random_samples.md) 换成随机经验分布，[149](149_radius_palette_dichotomy_for_approximation.md) 限制半径表，[150](150_flatness_inverse_for_halfspace_approximation.md) 给出半空间近似的平直性逆定理。下界针对最坏有限输入，连续面积测度和自由布点另计。该组为书面研究推导，未作全链形式化。
+
+第 7 问的三维一般参数改进见 [1148](1148_a_smaller_unconditional_three_dimensional_cutting_bound_by_resampling_and_regrouping.md#main)，可从[不对齐的公共面](1142_erasing_a_common_polygon_inside_two_unmatched_facets_preserves_convexity.md#main)读起。仍未去掉最后的无界因子。
 
 手册第 7 问从[题面、文献和等价条件](151_handbook47_cuttings_and_exact_subdivisions.md)读起。[152](152_local_sampling_without_an_intersection_loss.md) 给出三维抽样递推。[153](153_convex_extensions_with_crossing_chords.md) 的凸扩张允许真实相交，[154](154_sharp_cuttings_under_boundary_avoidance.md) 用一道区间上的两端约束控制长交线被反复切断的次数。在支撑避开其他输入相对边界的父格内得到全部参数的目标上界。在[删去少量标签后只剩稀疏边界例外](155_sparse_boundary_exceptions_and_local_chords.md)时也能达到目标。[抽样切片](162_sampled_slice_zones_and_false_supports.md)把真实交点与虚延长区分开，[可见墙面下界](163_visible_edge_walls_and_segment_envelopes.md)说明只靠重选投影方向仍可能多出反 Ackermann 因子。[三次抽样和空隙次序](166_three_stage_cutting_with_ordered_vertical_gaps.md)把三维一般上界降到只多反 Ackermann 因子，[截线分组](167_colored_slice_criterion_and_local_sums.md)在允许组间稠密交叉时给出新的充分条件。[交点分离](168_separating_slice_vertices_and_interval_duality.md)给出平行隔断的对偶。[有限方向](169_early_stops_with_finitely_many_directions.md)和[有界轮数](172_adaptive_depth_and_local_plane_arrangements.md)会限制提前截停的能力。各固定维数的一般上界见[凸窗内的分轮抽样](170_window_zones_and_successive_sampling.md)，固定轮数的精确结论及不限轮数的 BSP 下界见[高维提升](171_two_round_cuttings_and_grid_obstructions.md)。[一般切割的跨维度传递](173_dimension_transfer_for_unrestricted_cuttings.md)在同一份提升中保住每个冲突门槛上的最优规模。在各维一般情形，[低维截面递推](174_log_squared_cuttings_by_lower_dimensional_zones.md)给出对数平方上界，[标记二维面](175_real_two_faces_and_one_logarithm.md)将其改进为单对数乘反 Ackermann 因子。[调和计数](176_harmonic_envelopes_and_apertures.md)另处理固定观察方向的跨尺度求和。进一步由[伪弦](179_harmonic_zones_of_pseudochords.md)、[整弦的重复计数](180_full_chords_and_visible_endpoints_in_nested_cells.md)与[端点的失效轮次](181_marked_zone_averages_by_endpoint_lifetimes.md)得到[各固定维数的单对数上界](182_single_logarithm_cuttings_in_all_dimensions.md)。
 

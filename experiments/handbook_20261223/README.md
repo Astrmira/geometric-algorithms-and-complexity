@@ -51,11 +51,11 @@
 
 对每个固定的 $d\ge3$，给定 $n$ 张有标号的 $(d-1)$ 维单形。令 $m$ 为具有公共点的无序 $d$ 元组数。设 $1\le r\le n$，$p=r/n$。原题要求每只满维开单形至多遇到 $1/p$ 个标签，内部两两不交，覆盖全空间，规模 $O_d(r^{d-1}+mp^d)$。三维写 $N=r^2+mp^3$。
 
-**三维新上界。** 见 [1074](../../notes/1074_a_single_logarithm_of_inverse_ackermann_for_three_dimensional_cuttings.md) 定理 1。对每个指定的 $r$，记 $\Lambda=1+\log(3+\alpha(\lceil r\rceil+2))$，其中 $\alpha$ 为逆 Ackermann 函数，$a=mp^3/r^2$。三维对某个绝对常数 $\delta>0$ 得到
+**三维一般参数的新上界。** [1148](../../notes/1148_a_smaller_unconditional_three_dimensional_cutting_bound_by_resampling_and_regrouping.md#main) 用相邻凸体间的完整截面重做划分。记 $p=r/n$，$a=mp^3/r^2$，$L(v)=1+\log(3+\alpha(\lceil v\rceil+2))$，$T=2+L(r)$，$\alpha$ 为逆 Ackermann 函数。对某个绝对常数 $\delta>0$ 得到
 $$
-              O\big(mp^3+r^2(1+a)^{1-\delta}\Lambda\big).
+              O\big(mp^3+r^2(1+a)^{1-\delta}(1+\log T)L(T)\big).
 $$
-在 $mr\le n^3$ 时为 $O(r^2\Lambda)$，先前的三次方已降到一次。$\Lambda$ 仍无界，三维一般尺度和任意固定维度两项均开放。
+在 $mr\le n^3$ 时为 $O(r^2(1+\log T)^2)$。相比 [1074](../../notes/1074_a_single_logarithm_of_inverse_ackermann_for_three_dimensional_cuttings.md#main) 的 $O(r^2 L(r))$ 有渐近改进。新系数仍无界。三维一般参数的常数因子界和手册所问的各个固定维数仍开放。
 
 | 证明 | 可以使用的结论 | 范围 |
 |---|---|---|
@@ -141,6 +141,8 @@ $$
 
 **三维剩余交对的两条有序路径。** [1125](../../notes/1125_a_linear_sum_of_squares_for_pairs_below_any_spliced_roof.md)、[1126](../../notes/1126_the_actual_exterior_prices_of_all_internal_blue_lines_over_every_insertion.md)、[1127](../../notes/1127_a_bounded_height_window_for_every_unpaid_actual_pair_in_the_sweep.md) 先把任意分段上沿以下的交对按两侧的梯形计费，随机选切口，将剩余相交限制在短窗口。[1128](../../notes/1128_localizing_every_short_walk_on_observed_slice_segments_by_independent_initial_colours.md)、[1129](../../notes/1129_convex_shortcuts_make_the_walk_bound_exponential_in_the_number_of_links.md)、[1130](../../notes/1130_both_observed_input_faces_reach_the_real_roof_in_the_same_active_leaf.md)、[1131](../../notes/1131_the_observed_paths_to_the_roof_have_disjoint_links_on_each_nonreal_triangle.md)、[1132](../../notes/1132_the_number_of_complete_paths_on_one_carrier_grows_linearly_with_the_length_cap.md)、[1133](../../notes/1133_localization_at_a_depth_chosen_by_the_observed_path_length_without_a_global_cutoff.md)、[1134](../../notes/1134_removing_passive_traces_from_the_ordered_quadrilaterals_at_the_cost_of_actual_triples.md) 在观察样本内把两张输入片通向真实上沿的路径放进同一叶室。按路径实际长度选深度，依次穿过的四边形组只需线性次合并，剔除被动片另收真实三重交点。[1135](../../notes/1135_reducing_red_exits_to_many_repetitions_of_the_same_two_ordered_observed_paths.md)、[1136](../../notes/1136_the_two_quota_estimate_with_empty_ordered_strips_on_both_actual_faces.md)、[1137](../../notes/1137_rational_side_crossings_and_exact_checks_of_walks_and_ordered_words.md) 在双配额估计中扣除已付的项后，每个留下的出口都有大量沿同一条交线、两翼完整次序相同的见证，相邻对应连线之间没有其他观察片穿过载片内部。还缺这些重复出口的总计数，三维原问仍开放。
 
+**三维重新分格。** [1138](../../notes/1138_descending_vertically_to_either_of_two_nonreal_rays_before_reversing_to_an_exit.md)、[1139](../../notes/1139_a_closed_empty_polygon_at_a_red_exit_with_every_boundary_point_in_one_leaf.md)、[1140](../../notes/1140_counting_complete_polygon_cycles_by_extreme_points_of_the_ordered_transition_lists.md)、[1141](../../notes/1141_the_convex_hull_of_two_ordered_sections_and_the_laminarity_of_consecutive_prisms.md) 用竖直逆查使一整圈截面都在同一叶室，按有序转移表的端点计循环种类，相邻截面的凸包开部相交时必有严格包含。[1142](../../notes/1142_erasing_a_common_polygon_inside_two_unmatched_facets_preserves_convexity.md)、[1143](../../notes/1143_a_zone_estimate_for_actual_pairs_across_the_unmerged_part_of_a_facet.md)、[1144](../../notes/1144_pruning_the_merger_forest_by_rim_mass_and_counting_line_visits_to_all_components.md)、[1145](../../notes/1145_closed_contacts_delta_and_second_perturbation_relative_to_a_fixed_polyhedral_partition.md) 把凸拼接直接用于所有人工分面。两岸各自检查触边条件即可，补抽后按实际原边量断开合并森林。[1146](../../notes/1146_refining_low_rim_mass_polyhedral_partitions_without_paying_all_parent_pair_visits.md)、[1147](../../notes/1147_all_fixed_moments_of_small_balanced_sweep_cells_and_their_early_rim_mass.md)、[1148](../../notes/1148_a_smaller_unconditional_three_dimensional_cutting_bound_by_resampling_and_regrouping.md)、[1149](../../notes/1149_rational_audit_of_two_frames_forced_sample_vertices_and_the_pruning_charges.md) 先用平分树给出原格的固定阶矩，再把早期扫过的部分按统一补抽样本合并并切到精配额。由此改进一般上界，无须证明旧格上的重复交对很少。剩余增长来自较晚时段的粗格总数和外部粗格的进一步切割。
+
 ## 复算
 
 在本目录中用 Python 3.10 或更高版本执行，保留断言。程序只读本地数据或自行生成小实例，无需运行附件中附带的程序。表中每一行可以单独运行，命令示例为 `python -X utf8 -B verify.py`。 一次运行全部核验可用 `python -X utf8 -B replay.py`，见[本地记录](全量复算.txt)。
@@ -182,6 +184,7 @@ $$
 | [trajectory_windows.py](trajectory_windows.py) | 伸长网格上的真实凸包、公共角序、双侧分位和同一中段凭据的复用 |
 | [distance_bins.py](distance_bins.py) | 二进质量比、随机平移的边界层、分离格、剪切竖段和多路后缀 |
 | [endpoint_tags.py](endpoint_tags.py) | 陡弧及平弧的两侧角窗、断点与开区间的共用门槛、按粗带边界分段 |
+| [resampled_facets.py](resampled_facets.py) | 两份外框的触边条件、强制入样、断树权重及每层端点计数 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。
