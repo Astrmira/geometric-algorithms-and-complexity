@@ -21,7 +21,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "positive_models", "local_moments", "two_scale_clock", "single_deletion", "alternating_cuttings",
          "free_digits", "radial_sections", "oblique_chords", "ordered_simplexes", "rounded_hyperplanes",
          "projected_moments", "rational_lifts", "local_flags", "projective_cycles", "projective_heights",
-         "block_energy", "pencil_keys", "branch_thresholds", "projected_cones")
+         "block_energy", "pencil_keys", "branch_thresholds", "projected_cones",
+         "parameter_cones", "double_gaps")
 
 
 def main():
