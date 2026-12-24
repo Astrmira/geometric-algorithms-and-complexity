@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1760 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1764 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -34,6 +34,8 @@
 **和集、面积与弱网。** 令 $h=\lceil(d+1)/2\rceil$，给点集任取正齐次提升 $A$。若 $|hA|=K_h|A|$，则有 [$O_d(R K_h\log(2R K_h))$ 的弱网](../notes/1440_a_sharp_number_of_summands_for_weak_nets_from_projective_sumsets.md#english)。平面与三维只需两重和集。加数个数在单形中容纳正比例个和的要求下最优。对平面点 $p$，若以它为顶点的非零三角形面积最多能逐次翻倍 $D_p$ 项，[局部面积方法](../notes/1439_weak_nets_from_local_triangle_areas_and_images_of_integer_boxes.md#english)给出 $O_\xi(R^{1+\xi}+R\log^4(2R)\sum_p\mu_pD_p)$ 的上界。证明使用[移动原点的距离控制](../notes/1438_logarithmically_many_distance_bins_simultaneously_at_every_origin.md#english)和[线性形式及其商的倍增长度首项](../notes/1435_sharp_counts_of_doubling_values_of_integer_linear_forms_and_their_quotients.md#english)。平面临界表的[逐顶点面积](../notes/1436_many_separated_triangle_areas_at_a_single_prescribed_vertex_outside_a_small_set.md#english)还排除了[过低维的整数坐标表示](../notes/1437_affine_and_projective_integer_coordinates_for_the_planar_weak_net_obstruction.md#english)。这些条件尚未导出任意点集上的主幂改进。另得[随机平均点的两个紧阶](../notes/1441_inscribed_polytopes_for_random_averages_and_a_sharp_simplex_selection_theorem.md#english)。固定成功概率和维数 $d\ge2$，预选内接多胞体捕获 $s$ 次均匀独立抽样的平均点，最坏需 $\Theta_d(1+n/s)$ 个输入顶点。
 
 **平面格点和整数向量的像。** 平面格多边形的全体格点有线性弱网，当且仅当[平面 Danzer 问题有肯定答案](1442_planar_lattice_weak_nets_and_the_danzer_rogers_problem.md#main)。同一等价关系推广到[格上的对数凹权重](1443_log_concave_lattice_probabilities_and_weak_nets.md#main)，允许无限支撑。若平面点来自固定维的 $b$ 位整数向量，任意实仿射或射影映射下都有 [$O(Rb^2)$ 的弱网](1444_vertical_distances_to_chords_on_affine_and_projective_integer_images.md#main)。[局部尺度数的例子](1445_sharp_local_chord_and_area_counts_in_every_affine_frame.md#main)即使逐点另选坐标也达到相应上界，限制的是候选表的长度。五维若有四个坐标是这类射影像且 $b\le R^{O(1)}$，则[弱网大小至多为 $R^{3+o(1)}$](1446_a_finite_number_of_scale_intervals_and_projective_projections_in_dimension_five.md#example)，第五坐标任意。
+
+**平面下界构造中的多表平移。** 若每层从若干短表中各取一项相加，只在整步两端检验位置，则在逐层允许固定正比例组合时，[前缀损失指数仍至少为 $\eta$](1449_sharp_prefix_costs_for_sums_of_several_markers.md#main)。每层恰用 $r$ 张表，且每张表长至少为该层步号数的固定正幂时，紧指数为 $r\eta/\log_2(r+1)$。证明使用[中间状态的质量截断](1447_products_of_translation_steps_with_unrestricted_intermediate_states.md#main)和[条件熵分割](1448_decomposing_a_translation_table_by_conditional_entropy.md#main)。在允许组合[任意稀疏](1450_an_unconditional_gap_for_prefix_codings_from_sparse_sums.md#main)时得到严格弱一些的估计，尚未排除从稀疏组合获益的可能。这些界只约束编码方法。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
