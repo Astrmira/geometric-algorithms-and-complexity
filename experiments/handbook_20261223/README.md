@@ -1,6 +1,6 @@
 # 手册第 2、7 问的研究交接与复算
 
-2026-12-23 · [专著建设与研究计划](../../docs/monograph-plan.md) · [手册原题，第 47.6 节](https://arxiv.org/pdf/1702.03676#page=21) · [冻结材料复核](audit.md) · [原件清单](manifest.tsv)
+2026-12-24 · [专著建设与研究计划](../../docs/monograph-plan.md) · [手册原题，第 47.6 节](https://arxiv.org/pdf/1702.03676#page=21) · [冻结材料复核](audit.md) · [原件清单](manifest.tsv)
 
 这里分开保存 12 月 23 日收到的材料和接手后的推导。结果以本目录链接的笔记为准。专著 v4 和该版的证据目录保持原样。**两道原题均开放。** 复算只检查列出的有限命题。
 
@@ -139,6 +139,8 @@ $$
 
 **整轮过渡的原边项与尚未估出的实际交对。** [1113](../../notes/1113_width_discount_for_a_fixed_roof_position_and_for_a_fixed_exterior_carrier.md)、[1114](../../notes/1114_a_summable_rim_moment_over_every_width_of_the_entire_insertion_sweep.md)、[1115](../../notes/1115_the_total_leaf_price_at_the_actual_width_and_maximal_extension_of_a_batch.md) 对穿过给定单位与恰好用给定外侧区分计数，控制红拆的两个孩子和整批蓝并在所有宽度上的入边矩。[1116](../../notes/1116_two_independent_partitions_of_the_same_roof_and_their_cheaper_common_part.md)、[1117](../../notes/1117_exit_selection_at_a_shrinking_threshold_in_every_blue_batch.md)、[1118](../../notes/1118_a_parent_partition_with_no_logarithm_in_the_rim_terms.md) 将第一次分段的图与按实际出口选行的图逐点取低，得到整轮求和不带对数的原边项。[1119](../../notes/1119_charging_an_actual_pair_endpoint_even_inside_overlapping_ancestral_caps.md)、[1120](../../notes/1120_a_reduction_to_repeated_red_exits_of_pairs_with_many_observers.md)、[1121](../../notes/1121_stopping_the_priority_sweep_at_an_arbitrary_rate_bounds_both_ends.md)、[1122](../../notes/1122_local_refinement_at_a_finer_quota_charges_the_inverse_ackermann_factor_only_on_rims.md)、[1123](../../notes/1123_a_two_quota_bound_with_only_the_high_multiplicity_red_pair_term_at_the_old_scale.md)、[1124](../../notes/1124_exact_checks_of_two_crossed_partitions_and_priority_stopping.md) 将同一对三角形的实际交段按原端、真上沿、红侧退出分开。在三维稀疏区间 $mp^3\le r^2$，置 $L(r)=1+\log(2+A(r))$，$u=r/L(r)$，对充分大的 $r$ 得 $O(r^2[L(L(r))^2+\mathcal E_\nu(u)/u^2])$。余项只计在大批观察位置上反复使用的实际交对。尚无使此式改进一般上界的余项估计，且第一项仍有损失。
 
+**三维剩余交对的两条有序路径。** [1125](../../notes/1125_a_linear_sum_of_squares_for_pairs_below_any_spliced_roof.md)、[1126](../../notes/1126_the_actual_exterior_prices_of_all_internal_blue_lines_over_every_insertion.md)、[1127](../../notes/1127_a_bounded_height_window_for_every_unpaid_actual_pair_in_the_sweep.md) 先把任意分段上沿以下的交对按两侧的梯形计费，随机选切口，将剩余相交限制在短窗口。[1128](../../notes/1128_localizing_every_short_walk_on_observed_slice_segments_by_independent_initial_colours.md)、[1129](../../notes/1129_convex_shortcuts_make_the_walk_bound_exponential_in_the_number_of_links.md)、[1130](../../notes/1130_both_observed_input_faces_reach_the_real_roof_in_the_same_active_leaf.md)、[1131](../../notes/1131_the_observed_paths_to_the_roof_have_disjoint_links_on_each_nonreal_triangle.md)、[1132](../../notes/1132_the_number_of_complete_paths_on_one_carrier_grows_linearly_with_the_length_cap.md)、[1133](../../notes/1133_localization_at_a_depth_chosen_by_the_observed_path_length_without_a_global_cutoff.md)、[1134](../../notes/1134_removing_passive_traces_from_the_ordered_quadrilaterals_at_the_cost_of_actual_triples.md) 在观察样本内把两张输入片通向真实上沿的路径放进同一叶室。按路径实际长度选深度，依次穿过的四边形组只需线性次合并，剔除被动片另收真实三重交点。[1135](../../notes/1135_reducing_red_exits_to_many_repetitions_of_the_same_two_ordered_observed_paths.md)、[1136](../../notes/1136_the_two_quota_estimate_with_empty_ordered_strips_on_both_actual_faces.md)、[1137](../../notes/1137_rational_side_crossings_and_exact_checks_of_walks_and_ordered_words.md) 在双配额估计中扣除已付的项后，每个留下的出口都有大量沿同一条交线、两翼完整次序相同的见证，相邻对应连线之间没有其他观察片穿过载片内部。还缺这些重复出口的总计数，三维原问仍开放。
+
 ## 复算
 
 在本目录中用 Python 3.10 或更高版本执行，保留断言。程序只读本地数据或自行生成小实例，无需运行附件中附带的程序。表中每一行可以单独运行，命令示例为 `python -X utf8 -B verify.py`。 一次运行全部核验可用 `python -X utf8 -B replay.py`，见[本地记录](全量复算.txt)。
@@ -180,5 +182,6 @@ $$
 | [trajectory_windows.py](trajectory_windows.py) | 伸长网格上的真实凸包、公共角序、双侧分位和同一中段凭据的复用 |
 | [distance_bins.py](distance_bins.py) | 二进质量比、随机平移的边界层、分离格、剪切竖段和多路后缀 |
 | [endpoint_tags.py](endpoint_tags.py) | 陡弧及平弧的两侧角窗、断点与开区间的共用门槛、按粗带边界分段 |
+| [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。
