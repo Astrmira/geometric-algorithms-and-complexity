@@ -55,7 +55,7 @@
 $$
                  O_d\big(r^{d-1}+m(r/n)^d\big),\qquad d=3,4.
 $$
-这里 $m$ 只计有真实公共点的无序 $d$ 元组。证明覆盖退化输入，允许不共形接缝。[1153](../../notes/1153_a_contracting_two_cost_recurrence_for_three_dimensional_simplex_cuttings.md#main) 和 [1164](../../notes/1164_pay_extra_filling_cost_only_for_large_cells_whose_vertices_all_lie_on_old_facets.md#main) 分别说明三维和四维如何控制下一层的穿越数。以下保留早期方法及其内部问题。手册中 $d\ge5$ 的部分仍开放。
+这里 $m$ 只计有真实公共点的无序 $d$ 元组。证明覆盖退化输入，允许不共形接缝。[1153](../../notes/1153_a_contracting_two_cost_recurrence_for_three_dimensional_simplex_cuttings.md#main) 和 [1164](../../notes/1164_pay_extra_filling_cost_only_for_large_cells_whose_vertices_all_lie_on_old_facets.md#main) 分别说明三维和四维如何控制下一层的穿越数。五维中，若支撑法向量落在固定多个三维线性子空间的并内，[分组情形](../../notes/1182_the_sharp_cutting_bound_for_five_dimensional_inputs_with_grouped_support_normals.md#main)也达到同阶，常数允许依赖组数。手册中 $d\ge5$ 的一般情形仍开放。以下保留早期方法及其内部问题。
 
 | 证明 | 可以使用的结论 | 范围 |
 |---|---|---|
@@ -149,6 +149,8 @@ $$
 
 **固定维数的直线界和高维截面。** [1166](../../notes/1166_routing_a_convex_hull_query_through_two_separator_sections.md)、[1167](../../notes/1167_a_single_order_of_removing_inequalities_changes_every_line_interval_only_logarithmically_often.md)、[1168](../../notes/1168_polynomial_size_simplicial_partitions_with_arbitrarily_small_power_line_stabbing_in_every_fixed_dimension.md)、[1169](../../notes/1169_remembering_ancestor_sections_gives_polylogarithmic_line_stabbing_in_every_fixed_dimension.md) 证明允许引入新顶点、不要求共形、允许多项式规模时，任意凸多胞体的内外可以同时划分，每条直线只穿过多对数只开单形。[1170](../../notes/1170_sampling_both_vertices_and_supports_limits_the_cost_of_each_clipped_simplex.md) 同时抽顶点和支撑，把简单多胞体的总数限制到 $O(v^{1+\eta})$ 时，按顶点数仍有严格次线性的直线界。[1171](../../notes/1171_interpolation_of_parallel_sections_counts_only_the_original_vertices_on_each_test_flat.md)、[1172](../../notes/1172_only_edges_incident_to_interior_vertices_are_needed_for_the_gain_between_parallel_sections.md) 证明平行截面插值时，每层所访问的增量数不超过被测截面的原顶点数，只需保留邻接开带内顶点的棱。[1173](../../notes/1173_an_almost_quadratic_size_allowance_for_the_large_chambers_in_every_fixed_dimension.md) 用旧面上的复杂度平方和，将大室的规模条件放宽到 $O((2+g)^A v^{2-\tau})$，并覆盖 $v\le s^{1+\kappa}$ 的局部情形。更大室的多种穿越数与总数仍需同时控制。
 
+**五维中按支撑方向分组。** [1174](../../notes/1174_one_sided_certification_and_erasure_of_artificial_facets_in_an_exact_partition.md) 给出精确凸分割的单侧删面条件。[1175](../../notes/1175_overlay_size_from_line_stabbing_by_paying_for_one_face_per_two_dimensions.md)、[1176](../../notes/1176_explicit_costs_for_three_dimensional_shores_and_interpolated_four_dimensional_slabs.md)、[1177](../../notes/1177_product_examples_for_the_overlay_bound_and_an_internal_plane_with_many_open_visits.md) 估计多份低直线穿越划分的共同细分，给出四维平行截面的具体费用与积例。[1178](../../notes/1178_covering_codimension_two_faces_turns_a_line_bound_into_simultaneous_section_bounds.md)、[1179](../../notes/1179_a_dimension_only_tuple_bound_for_arbitrary_collections_with_low_line_stabbing.md) 分别用余维二覆盖和开体共点元组控制截面，与组数无关的交块数上界为 $O_d(N^{\lfloor d/2\rfloor} L^{\lceil d/2\rceil})$，其中单体复杂度固定，$N$ 是各组的单体总数，$L$ 是直线进入各组开体的总数上限。[1180](../../notes/1180_filling_by_pulling_back_three_dimensional_partitions_in_several_normal_spaces.md)、[1181](../../notes/1181_translations_preserve_the_normal_spaces_through_sampling_and_the_change_of_test_input.md)、[1182](../../notes/1182_the_sharp_cutting_bound_for_five_dimensional_inputs_with_grouped_support_normals.md) 令每组法向量张成至多三维的空间，只用平移换测试输入。在五维，任意固定多组下得到 $O_{T_0}(r^4+m(r/n)^5)$。在更高维，若所有组的总秩至多五或只有两组，同样有手册所问的界。未对一般位置的任意多方向证明这个结论。
+
 ## 复算
 
 在本目录中用 Python 3.10 或更高版本执行，保留断言。程序只读本地数据或自行生成小实例，无需运行附件中附带的程序。表中每一行可以单独运行，命令示例为 `python -X utf8 -B verify.py`。 一次运行全部核验可用 `python -X utf8 -B replay.py`，见[本地记录](全量复算.txt)。
@@ -194,6 +196,7 @@ $$
 | [weighted_cutting.py](weighted_cutting.py) | 三维删角中的邻接与体积、直线穿过的开段、双量收缩中扰动与常数的顺序 |
 | [four_dimensional_cutting.py](four_dimensional_cutting.py) | 共同邻点、平面截棱、极体外扩、四维两岸凸包的逐点与整线判别、三项加权收缩 |
 | [parallel_sections.py](parallel_sections.py) | 祖先分界的透视参数区间、三至八维截面删棱前后的支撑值、三维差集的有理点复算 |
+| [grouped_normals.py](grouped_normals.py) | 整面与对侧子面的顶点收费、三至七维投影交块的严格见证、直线区间两种计数及平移后相交的秩 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。

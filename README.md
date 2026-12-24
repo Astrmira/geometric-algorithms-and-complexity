@@ -58,7 +58,7 @@
 
 **手册第 7 问的三维零冲突端。** 对 $n$ 张有标号的闭三角形，$m$ 计有公共点的无序三元组。[笔记 590](notes/590_quadratic_plus_triples_exact_tetrahedral_subdivisions_for_triangles.md#main)给出 $O(n^2+m)$ 只四面体，内部两两不交并避开所有输入。允许增加顶点和公共面的不同剖分。这覆盖 $r=n$ 及 $n/r$ 有界的情形。任意三维配额的证明见 1154。
 
-**第 7 问的三维和四维解答（后续研究笔记）。** 设 $m$ 只计有公共点的 $d$ 元组。对全部 $1\le r\le n$，[三维](notes/1154_the_handbook_cutting_bound_for_triangles_in_three_dimensions.md#main)和[四维](notes/1165_the_handbook_cutting_bound_for_tetrahedra_in_four_dimensions.md#main)均给出 $O_d(r^{d-1}+m(r/n)^d)$ 只单元，每只开内部至多遇到 $n/r$ 个标号。四维证明同时跟踪[平面和直线的穿越次数](notes/1164_pay_extra_filling_cost_only_for_large_cells_whose_vertices_all_lie_on_old_facets.md#main)。**手册原题中 $d\ge5$ 的部分仍开放。** 见[证明与复算](experiments/handbook_20261223/README.md)。
+**第 7 问的三维和四维解答（后续研究笔记）。** 设 $m$ 只计有公共点的 $d$ 元组。对全部 $1\le r\le n$，[三维](notes/1154_the_handbook_cutting_bound_for_triangles_in_three_dimensions.md#main)和[四维](notes/1165_the_handbook_cutting_bound_for_tetrahedra_in_four_dimensions.md#main)均给出 $O_d(r^{d-1}+m(r/n)^d)$ 只单元，每只开内部至多遇到 $n/r$ 个标号。四维证明同时跟踪[平面和直线的穿越次数](notes/1164_pay_extra_filling_cost_only_for_large_cells_whose_vertices_all_lie_on_old_facets.md#main)。五维中，若支撑法向量落在固定多个三维线性子空间的并内，[分组情形](notes/1182_the_sharp_cutting_bound_for_five_dimensional_inputs_with_grouped_support_normals.md#main)也达到同阶，常数允许依赖组数。**手册原题中 $d\ge5$ 的一般情形仍开放。** 见[证明与复算](experiments/handbook_20261223/README.md)。
 
 证明先在两色交叠上[交替稀疏](notes/583_alternating_two_thinnings_and_paying_for_short_relative_curves.md#main)，把费用压到[逐档剩余同调秩之和](notes/584_a_dyadic_sum_of_inner_ranks_for_general_two_color_roofs.md#main)。[同一张桥图](notes/585_one_bridge_graph_with_a_summable_tail_for_the_full_cycle_rank.md#main)的重边回路秩有幂次尾界，因而能选[对数费用可求和的截线](notes/589_a_disk_cut_system_on_actual_plates_with_summable_logarithmic_widths.md#main)。遇到旧墙时[沿墙接回已有切口](notes/587_cutting_a_surface_by_first_visits_to_transverse_tracks.md#route)，只固定首次横穿的部分。[沿下层仿射弦分盘](notes/588_filling_over_affine_cut_arcs_using_a_second_relative_generating_family.md#main)后，余下的截线仍能控制降低上层的成本。
 
@@ -162,7 +162,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1487 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1496 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v4 构建说明](publications/zenodo/v4/README.md)列出本版取材、核验方法与三份文件的校验值。
 
