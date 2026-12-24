@@ -147,6 +147,8 @@ $$
 
 **四维全部配额的证明。** [1155](../../notes/1155_one_rim_and_several_supports_in_arbitrary_dimension.md)、[1156](../../notes/1156_erasing_old_seams_and_counting_actual_line_segments_in_every_fixed_dimension.md)、[1157](../../notes/1157_paying_for_all_local_arrangement_vertices_before_the_final_simplicial_fill.md) 把第一轮合并和第二轮局部补抽推广到固定维数。[1158](../../notes/1158_a_sufficient_sublinear_flat_crossing_condition_for_the_full_cutting_problem.md)、[1159](../../notes/1159_it_suffices_to_control_sections_that_avoid_all_new_facets.md) 表明，截面一旦碰到新支撑，可以改按更高编号的截面计价。[1160](../../notes/1160_simultaneous_cap_changes_on_two_three_dimensional_faces_in_four_space.md)、[1161](../../notes/1161_inside_and_outside_hierarchies_for_the_join_of_two_three_dimensional_bodies.md)、[1162](../../notes/1162_a_polynomial_partition_for_all_chords_between_designated_facets_in_dimension_four.md) 先给出覆盖，再由三维凸体的内外分层得到开部不交的划分，控制指定旧面之间的弦。[1163](../../notes/1163_counting_early_cut_edges_in_three_dimensions_gives_a_power_saving_for_plane_stabbing_in_four.md)、[1164](../../notes/1164_pay_extra_filling_cost_only_for_large_cells_whose_vertices_all_lie_on_old_facets.md)、[1165](../../notes/1165_the_handbook_cutting_bound_for_tetrahedra_in_four_dimensions.md) 在三维删角的早期按被切棱数计价，对四维平面得到严格次二次穿越数。大室若没有完全由新支撑产生的顶点，全部顶点都在旧面上，可用旧面内的平方和承担额外划分费用。
 
+**固定维数的直线界和高维截面。** [1166](../../notes/1166_routing_a_convex_hull_query_through_two_separator_sections.md)、[1167](../../notes/1167_a_single_order_of_removing_inequalities_changes_every_line_interval_only_logarithmically_often.md)、[1168](../../notes/1168_polynomial_size_simplicial_partitions_with_arbitrarily_small_power_line_stabbing_in_every_fixed_dimension.md)、[1169](../../notes/1169_remembering_ancestor_sections_gives_polylogarithmic_line_stabbing_in_every_fixed_dimension.md) 证明允许引入新顶点、不要求共形、允许多项式规模时，任意凸多胞体的内外可以同时划分，每条直线只穿过多对数只开单形。[1170](../../notes/1170_sampling_both_vertices_and_supports_limits_the_cost_of_each_clipped_simplex.md) 同时抽顶点和支撑，把简单多胞体的总数限制到 $O(v^{1+\eta})$ 时，按顶点数仍有严格次线性的直线界。[1171](../../notes/1171_interpolation_of_parallel_sections_counts_only_the_original_vertices_on_each_test_flat.md)、[1172](../../notes/1172_only_edges_incident_to_interior_vertices_are_needed_for_the_gain_between_parallel_sections.md) 证明平行截面插值时，每层所访问的增量数不超过被测截面的原顶点数，只需保留邻接开带内顶点的棱。[1173](../../notes/1173_an_almost_quadratic_size_allowance_for_the_large_chambers_in_every_fixed_dimension.md) 用旧面上的复杂度平方和，将大室的规模条件放宽到 $O((2+g)^A v^{2-\tau})$，并覆盖 $v\le s^{1+\kappa}$ 的局部情形。更大室的多种穿越数与总数仍需同时控制。
+
 ## 复算
 
 在本目录中用 Python 3.10 或更高版本执行，保留断言。程序只读本地数据或自行生成小实例，无需运行附件中附带的程序。表中每一行可以单独运行，命令示例为 `python -X utf8 -B verify.py`。 一次运行全部核验可用 `python -X utf8 -B replay.py`，见[本地记录](全量复算.txt)。
@@ -191,6 +193,7 @@ $$
 | [resampled_facets.py](resampled_facets.py) | 两份外框的触边条件、强制入样、断树权重及每层端点计数 |
 | [weighted_cutting.py](weighted_cutting.py) | 三维删角中的邻接与体积、直线穿过的开段、双量收缩中扰动与常数的顺序 |
 | [four_dimensional_cutting.py](four_dimensional_cutting.py) | 共同邻点、平面截棱、极体外扩、四维两岸凸包的逐点与整线判别、三项加权收缩 |
+| [parallel_sections.py](parallel_sections.py) | 祖先分界的透视参数区间、三至八维截面删棱前后的支撑值、三维差集的有理点复算 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。
