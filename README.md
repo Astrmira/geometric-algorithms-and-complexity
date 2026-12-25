@@ -87,6 +87,8 @@
 
 **从二次方程估计实画法数。** [张量的有序展开](notes/1560_choosing_the_next_tensor_slot_by_a_positive_matrix.md#main)和[对称幂的熵增量](notes/1561_entropy_of_separated_directions_from_local_quadratic_identities.md#main)允许逐点选局部方程。对两两内积趋零的方向，用[四阶矩和左逆](notes/1562_removing_the_large_components_of_the_fourth_moment_operator.md#main)把解数的对数压到 $d^{6/13+o(1)}$，其中 $d$ 是公共空间维数。若平衡投影到该空间的距离小于对数的任意负幂，[交换子检验](notes/1563_a_commutator_test_for_drawings_and_an_inverse_power_precision_criterion.md#main)将分离实画法数压到 $\exp((\log m)^{12/13+o(1)})$。现有谱近似只有 $o(1)$ 精度，这个改进仍需附加条件，也未覆盖全部复嵌入。
 
+**平移表的可达主幂。** 给任意实表 $|F_{ij}|\le T$，若把 $(F_{ij}+u+v)^m$ 按 $(i,u)$、$(j,v)$ 排列后秩至多 $r$，令 $e$ 为满足 $\binom{e+m}m\le r$ 的最大整数。[混合导数](notes/1564_translated_powers_mixed_derivatives_and_rectangles_without_linear_terms.md#main)与[一致矩形划分](notes/1565_a_uniform_partition_bound_from_the_rank_of_translated_powers.md#main)给出[平移弱网的主幂上界 $e$](notes/1566_sharp_weak_net_exponents_for_translates_with_low_rank_power_tables.md#main)，固定足够大维数可达。每个测试需在一行的定宽带中取正比例列数的标号，标号可任意映入欧氏空间。[逐对权和取整](notes/1567_stability_of_the_translation_bound_with_pair_weights_and_rounded_residuals.md#main)也有相同限制，[相位矩阵](notes/1568_approximation_of_oscillatory_matrices_by_rectangles_and_a_matching_fourier_grid.md#main)在精确秩条件下给出匹配例。用坐标和一项公共高度读出完整平移平方表时，五维主幂为二。一般凸集没有这一限制。
+
 [递归取点](notes/685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](notes/691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](notes/689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](notes/690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
 两种共同步幅的[等差列模型](notes/294_optimal_grid_growth_and_bits_for_four_indices.md#models)在横向速度不受限时也已得到紧阶。若每个步向量都有固定比例的不交列覆盖，且步向量数至多是列长的固定次幂，[去掉共同步幅](notes/297_modular_anchors_for_polynomially_many_steps.md#main)仍有紧阶。
@@ -230,7 +232,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1877 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1882 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v4 构建说明](publications/zenodo/v4/README.md)列出本版取材、核验方法与三份文件的校验值。
 

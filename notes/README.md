@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1877 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1882 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -84,6 +84,8 @@
 **五维缺失比例。** 对[秩四矩阵的充分条件](1527_the_five_dimensional_weak_net_cut_needs_only_matrices_of_rank_four.md#main)，[闭路不动点](1553_short_bilinear_readings_and_a_common_fixed_point_on_the_projective_line.md#main)和[逐边精度的树路搬运](1554_edge_scale_transport_and_one_reciprocal_step_for_projective_distances.md#main)给出双线性读数和射影距离的短表。沿树累加有向面积可处理[两端平面坐标在余量平方根精度内有短有理仿射对应](1555_tree_area_potentials_and_the_square_root_test_for_rank_four.md#main)的所有非零项。缺少这种对应的极小项仍未解决。
 
 **从二次方程估计实画法数。** [张量的有序展开](1560_choosing_the_next_tensor_slot_by_a_positive_matrix.md#main)和[对称幂的熵增量](1561_entropy_of_separated_directions_from_local_quadratic_identities.md#main)允许逐点选局部方程。对两两内积趋零的方向，用[四阶矩和左逆](1562_removing_the_large_components_of_the_fourth_moment_operator.md#main)把解数的对数压到 $d^{6/13+o(1)}$，其中 $d$ 是公共空间维数。若平衡投影到该空间的距离小于对数的任意负幂，[交换子检验](1563_a_commutator_test_for_drawings_and_an_inverse_power_precision_criterion.md#main)将分离实画法数压到 $\exp((\log m)^{12/13+o(1)})$。现有谱近似只有 $o(1)$ 精度，这个改进仍需附加条件，也未覆盖全部复嵌入。
+
+**平移表的可达主幂。** 给任意实表 $|F_{ij}|\le T$，若把 $(F_{ij}+u+v)^m$ 按 $(i,u)$、$(j,v)$ 排列后秩至多 $r$，令 $e$ 为满足 $\binom{e+m}m\le r$ 的最大整数。[混合导数](1564_translated_powers_mixed_derivatives_and_rectangles_without_linear_terms.md#main)与[一致矩形划分](1565_a_uniform_partition_bound_from_the_rank_of_translated_powers.md#main)给出[平移弱网的主幂上界 $e$](1566_sharp_weak_net_exponents_for_translates_with_low_rank_power_tables.md#main)，固定足够大维数可达。每个测试需在一行的定宽带中取正比例列数的标号，标号可任意映入欧氏空间。[逐对权和取整](1567_stability_of_the_translation_bound_with_pair_weights_and_rounded_residuals.md#main)也有相同限制，[相位矩阵](1568_approximation_of_oscillatory_matrices_by_rectangles_and_a_matching_fourier_grid.md#main)在精确秩条件下给出匹配例。用坐标和一项公共高度读出完整平移平方表时，五维主幂为二。一般凸集没有这一限制。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
