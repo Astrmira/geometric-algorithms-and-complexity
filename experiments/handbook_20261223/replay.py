@@ -50,7 +50,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "cubic_partitions_complex_flags_and_nested_cuts",
          "ordered_tensor_moments_and_flag_commutators",
          "mixed_derivatives_and_translated_power_partitions",
-         "strip_signs_reciprocal_scales_and_density")
+         "strip_signs_reciprocal_scales_and_density",
+         "flag_recurrence_and_separation_exponents")
 
 
 def main():
