@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1809 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1814 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -54,6 +54,8 @@
 **五维中的射影对数急降链。** [共同参数上的多项式商](1483_logarithmic_scales_of_polynomial_quotients_in_shared_real_parameters.md#main)只有少数几段对数尺度。结合[交比的候选区间](1484_a_menu_of_logarithmic_cross_ratio_scales_for_five_dimensional_weak_nets.md#main)，[逐坐标选根的局部射影模型](1485_local_projective_models_with_algebraic_coordinates_over_real_parameters.md#main)也有近三次弱网。对任意输入，[不交积计数](1486_interval_selection_from_disjoint_products_with_linearly_many_observed_scales.md#main)、[七组行列式](1487_seven_witness_groups_for_one_undetermined_cut_in_dimension_five.md#main)和[嵌套区间配对](1488_nested_intervals_charge_a_selected_value_only_to_available_marks.md#main)给出[切口的两种结果](1489_the_five_dimensional_cut_either_has_cheap_marked_choices_or_rapidly_decreasing_increments.md#main)。[定理 1](1490_five_dimensional_weak_nets_outside_rapid_chains_of_projective_increments.md#main)用 $O(R^{4-\tau/7+\xi})$ 个点保证每个漏掉的重表都有任意预定固定长度、急降因子 $R^A$ 的整组链。排除此结构时可取 $\tau=1$，得 $O(R^{27/7+\xi})$。一般五维上界的主幂仍是 $4$。
 
 **五维每点可有一个独立实参数。** [定理 2](1495_nearly_cubic_weak_nets_in_five_dimensions_with_a_free_parameter_at_each_label.md#main)允许每份重表的固定正比例子表各选一套齐次坐标，每个点各选自己的有界次、系数位数至多 $R^A$ 的代数曲线和参数。此时弱网大小为 $O_\xi(R^{3+\xi})$。证明用[三个线性形式之间的关系](1494_a_polynomial_relation_between_three_ordered_rows.md#main)确定缺失的比值。另一条路用[任意域上子空间之和的首个非零位置](1491_leading_positions_of_sums_of_subspaces.md#main)处理[两个端点各自实参数的有理线性组合](1492_multiplicative_lists_for_sums_of_local_real_readings.md#main)。[一般五维的充分条件](1493_polynomial_logarithmic_error_at_a_five_dimensional_cut.md#main)只需把抽样余子式矩阵各项的对数误差控制在多项式内，任意实秩六矩阵上的所需估计仍待证明。
+
+**平面每点可选不同的曲线。** [曲线的限制及一阶导数](1496_reading_a_plane_curve_from_a_nearby_line_even_at_a_singular_point.md#main)在奇点也能恢复横坐标，误差放大至多 $64d^3/w$。[逐中心选根](1497_implicit_algebraic_readings_on_rows_and_pencils_of_a_critical_table.md#main)排除了临界表上太多的这种读数。因而若每个点可在自己的[定次曲线](1498_a_planar_weak_net_power_saving_with_a_different_implicit_curve_at_each_site.md#main)或[次数至多 $R^c$ 的曲线](1499_implicit_curves_of_growing_degree_in_the_planar_weak_net_test.md#main)上任意取位置，整系数的对数高度至多 $R^{1/2-\delta}$，则平面弱网上界为 $O(R^{3/2-c})$。[三角形方程消元](1500_one_free_parameter_and_logarithmically_many_algebraic_steps_per_planar_site.md#main)还允许每点从自己的一个实参数出发做 $c\log R$ 步四则运算和开方，整数常量服从同样位长限制。这里 $\delta\in(0,1/2)$ 固定，$c>0$ 足够小。一般平面的上界主幂仍为 $3/2$。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
