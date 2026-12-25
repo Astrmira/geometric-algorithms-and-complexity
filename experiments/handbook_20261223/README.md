@@ -6,7 +6,7 @@
 
 ## 第 2 问　平面弱网的最坏大小
 
-给定有限点集，任取平面点去刺中包含至少 $1/R$ 比例输入点的所有凸集。手册问各固定维的紧阶。设 $X=\log_2\log_2R$，$T=\log_2 X$，以下写充分大的 $R$。沿用同一套几何转移，平面下界写成 $R(\log_2R)^4$ 除以一个因子。
+给定有限点集，任取平面点去刺中包含至少 $1/R$ 比例输入点的所有凸集。手册问各固定维的紧阶。设 $X=\log_2\log_2R$，$T=\log_2 X$，以下写充分大的 $R$。下表把平面下界写成 $R(\log_2R)^4$ 除以一个因子。
 
 | 证明 | 分母 | 变化 |
 |---|---|---|
@@ -18,6 +18,7 @@
 | [1213](../../notes/1213_the_two_scale_lower_bound_for_weak_nets_and_fractional_piercing.md) | $X^2 T^\eta(\ell\log\ell)^{2/3}$ | 短表和宽段共用位置。$\ell=\log_2 T$ |
 | [1218](../../notes/1218_a_dense_two_scale_planar_lower_bound_with_an_integer_bit_budget.md) | $X^2 T^\eta\ell^{2/3}/(\log\ell)^{\eta-2/3}$ | 低位、高位各集中删重一次。所得增益也可按第 934 篇的形式截到整点位数 |
 | [1237](../../notes/1237_a_planar_weak_net_lower_bound_by_choosing_free_positions_on_each_line.md) | $X^2 T^\eta$ | 逐线改变时刻，提升后在每个给定方向内保持直线不交，不再需要变宽预留 |
+| [1508](../../notes/1508_an_exponent_below_two_in_the_planar_weak_net_lower_bound.md#main) | $X^{1.96725}$ | 条件频数按列计费，只需一个正号列的平方项，公用线性形式保住两种编号及各行平移 |
 
 [几何转移复核](sources/transfer-review.md)说明从整数记录到真实点集和外部刺点的步骤。平面上界在 [1088](../../notes/1088_a_common_distribution_of_partitions_for_convex_sets_spanning_a_slab.md)、[1089](../../notes/1089_two_angular_orders_and_one_cut_for_a_whole_type.md)、[1090](../../notes/1090_an_improved_logarithmic_factor_in_the_planar_weak_net_bound.md) 降至 $O(R^{3/2}(\log R)^{3/2}\sqrt X)$。先给所有基边选一份随机分割分布，再按左右角序的共同档号分配凸集的访问次数。
 
@@ -97,6 +98,8 @@ $$
 **平面每点可选不同的曲线。** [曲线的限制及一阶导数](../../notes/1496_reading_a_plane_curve_from_a_nearby_line_even_at_a_singular_point.md#main)在奇点也能恢复横坐标，误差放大至多 $64d^3/w$。[逐中心选根](../../notes/1497_implicit_algebraic_readings_on_rows_and_pencils_of_a_critical_table.md#main)排除了临界表上太多的这种读数。因而若每个点可在自己的[定次曲线](../../notes/1498_a_planar_weak_net_power_saving_with_a_different_implicit_curve_at_each_site.md#main)或[次数至多 $R^c$ 的曲线](../../notes/1499_implicit_curves_of_growing_degree_in_the_planar_weak_net_test.md#main)上任意取位置，整系数的对数高度至多 $R^{1/2-\delta}$，则平面弱网上界为 $O(R^{3/2-c})$。[三角形方程消元](../../notes/1500_one_free_parameter_and_logarithmically_many_algebraic_steps_per_planar_site.md#main)还允许每点从自己的一个实参数出发做 $c\log R$ 步四则运算和开方，整数常量服从同样位长限制。这里 $\delta\in(0,1/2)$ 固定，$c>0$ 足够小。一般平面的上界主幂仍为 $3/2$。
 
 **树分割与树上矩形。** [二分区间的边界副本](../../notes/1501_boundary_copies_and_the_limit_of_binary_interval_potentials.md#main)和[任意加权区间的稀疏子表](../../notes/1502_a_sparse_trace_obstruction_for_every_fixed_interval_potential.md#main)证明，只按固定区间势逐次下降计费的系数至少为 $\Omega((\log s/\log\log s)^2)$，这不限制树分割本身。对向上路径乘区间，[逐点匹配约束](../../notes/1503_a_sharp_local_matching_bound_for_upward_paths_times_intervals.md#main)在上限为二时已经允许 $\Theta(n\log n/\log\log n)$ 条边。另用[逐轮平分起点](../../notes/1504_equivalence_of_tree_rectangle_density_and_one_coordinate_entropy.md#main)证明，树上加权密度的单对数界与平面单端坐标熵界等价。两条等价命题均待证明，一般平面的弱网界保持不变。
+
+**平面下界跨过二重对数的平方。** [四列平移的熵判据](../../notes/1505_an_entropy_criterion_for_translating_four_position_tables.md#main)配合[十一行五列整数表](../../notes/1506_a_five_column_integer_witness_below_the_second_power.md#main)，经[公用线性形式压缩](../../notes/1507_turning_a_fixed_vector_table_into_short_integer_clocks.md#main)与[省去一个平方项的投影](../../notes/1508_an_exponent_below_two_in_the_planar_weak_net_lower_bound.md#main)，将平面一般凸集弱网下界提高到 $\Omega(R(\log R)^4/(\log\log R)^{1.96725})$。写 $G=(\log_2 R)^4/(\log_2\log_2 R)^{1.96725}$，输入限 $m\ge C\log R$ 位时有 $\Omega(R\min\{m,G\})$。对于 $M\ge R$ 个以内的测试和 $L=1+\log_2(M/R)\le G$，[有限族紧阶](../../notes/1509_the_size_of_a_test_family_and_empty_convex_polygons.md#main)为 $\Theta(RL)$。第 2 问的主幂差仍在。
 
 [1036](../../notes/1036_a_prefix_packing_bound_for_the_four_exponent_construction.md)、[1037](../../notes/1037_binary_decrement_operators_limit_even_correlated_clock_words.md)、[1038](../../notes/1038_an_exponential_translation_loss_without_independent_marker_coordinates.md) 研究前缀表的容量。[1039](../../notes/1039_a_half_norm_after_discarding_few_reverse_outputs.md)、[1040](../../notes/1040_recoding_the_first_exception_and_the_sharp_prefix_loss.md)、[1041](../../notes/1041_grouping_irregular_prefix_steps_by_their_product.md) 先只删一小批反向输出，再把第一次例外发生的输出重编码成新起点。[1042](../../notes/1042_capacity_and_concentration_in_clocks_with_separated_marker_digits.md)、[1043](../../notes/1043_the_optimal_rate_in_the_separated_prefix_clock_model.md) 证明在 1042 指定的四项规则下，931 的时刻编码率 $S/W^4$ 已达紧阶。这里 $S$ 是记录数，$W$ 是普通位置数。一般弱网仍没有匹配上界。
 
@@ -342,6 +345,8 @@ $$
 | [triangular_steps.py](triangular_steps.py) | 5,461 组次数预算、750 组公共乘子降幂、600 组含降秩情形的子式关系 |
 | [interval_credits.py](interval_credits.py) | 4,083 个非叶区间、360 组加权计费、96 组交叠区间与 420 棵记录树，验证边界复制、迹费用与未分开选择 |
 | [tree_path_intervals.py](tree_path_intervals.py) | 36,612 个位置的匹配，36 张重复表内 1,860 个单位组的逐层覆盖与总覆盖 |
+| [position_entropy.py](position_entropy.py) | 十一行五列频数表的有理熵区间、15,474 条四字母辅助记录及严格指数界 |
+| [clock_projection.py](clock_projection.py) | 1,620 组同余、651,420 项移位、刻意引入的冲突及 194 组单平方项投影 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
 [清单](manifest.tsv)同时记录文件和来源压缩包的 SHA-256。只收录这里直接使用的十份材料，重复文件只留一份。逐项适用范围、未复核前提和最新补件间的差别见[独立审查](audit.md)。

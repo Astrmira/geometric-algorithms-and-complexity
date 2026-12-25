@@ -32,7 +32,9 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "implicit_curve_reading",
          "triangular_steps",
          "interval_credits",
-         "tree_path_intervals")
+         "tree_path_intervals",
+         "position_entropy",
+         "clock_projection")
 
 
 def main():
