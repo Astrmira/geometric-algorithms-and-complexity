@@ -45,7 +45,9 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "sharp_surface_degrees_and_multipoint_bounds",
          "surface_factors_and_curve_net_costs",
          "opposite_medians_and_independent_releases",
-         "spectral_counts_and_complex_drawings")
+         "spectral_counts_and_complex_drawings",
+         "tree_transport_area_and_short_readings",
+         "cubic_partitions_complex_flags_and_nested_cuts")
 
 
 def main():
