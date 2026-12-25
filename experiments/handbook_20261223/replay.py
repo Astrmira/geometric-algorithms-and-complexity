@@ -42,7 +42,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "quotient_marks_and_five_groups",
          "local_expansions_and_rational_chords",
          "weighted_interpolation_and_space_curves",
-         "sharp_surface_degrees_and_multipoint_bounds")
+         "sharp_surface_degrees_and_multipoint_bounds",
+         "surface_factors_and_curve_net_costs")
 
 
 def main():

@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1856 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1860 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -74,6 +74,8 @@
 **每条直线可单独选代数公式。** 把任意维实空间中的点送到平面，同一点只给一个像。各源直线上两个像坐标分别满足有界次代数方程，允许逐点选根。[一张 $O(R^{4/3})$ 的网](1539_a_four_thirds_weak_net_with_independent_algebraic_rules_on_the_lines.md#main)能刺中全部行内质量至少 $1/R$ 的子列的像凸包，不限坐标位数。证明从[带权插值秩](1534_weighted_rank_with_unequal_incidence_degrees_and_row_costs.md#main)和[直线的平面分块](1535_splitting_weighted_rich_lines_into_disjoint_plane_blocks_and_individual_lines.md#main)出发，先处理[平面上有共同映射的情形](1536_a_four_thirds_weak_net_for_planar_images_of_rich_lines_in_any_real_dimension.md#main)，再用[曲线上的展开空间](1537_constant_spaces_of_taylor_coefficients_along_rich_algebraic_curves.md#main)和[空间曲线分块](1538_a_weighted_decomposition_for_rich_space_curves_with_bounded_pair_multiplicity.md#main)去掉共同映射条件。一般重凸集不保证有这样的行内子列。
 
 **无穷多条曲线经过一般点的曲面。** 对次数至多 $D$ 的不可约曲线，[曲面次数的精确上界为 $D^2$](1540_the_sharp_degree_of_a_surface_infinitely_ruled_by_curves.md#main)。光滑图 $Z=(Y-X^D)^D$ 反驳了 [Sharir 与 Solomon 在第 7 页提出的线性次数猜测](https://arxiv.org/pdf/2007.04081#page=7)。[超过平方的一半](1541_an_inverse_theorem_above_half_the_maximum_degree_for_infinitely_ruled_surfaces.md#main)就必有平面直线给出的双有理模型，等于一半时可为非有理曲面。[同时指定 $s$ 个光滑点](1542_several_points_and_the_degree_cost_of_a_family_of_curves.md#main)时，无穷多条共同曲线把上界降至 $D^2/s$。这条关联几何结论与手册第 2 问的一般弱网紧阶分开计。
+
+**空间曲线的平面像。** 可以把共用点多的曲线分给[分割多项式的真实不可约因子](1543_assigning_rich_curve_incidences_to_actual_factors_of_a_partition_polynomial.md#main)，并[按点质量计费](1544_weighted_curve_blocks_with_bounded_multiplicity_only_on_larger_tuples.md#main)。在次数超过 $D^2/2$ 的曲面上，即使每行独立改变有限值半代数关系，[弱网仍为 $O(R^{4/3})$](1545_two_parameter_weak_nets_on_surfaces_above_the_half_degree_threshold.md#main)。若这类空间曲线像需要 $R^{3/2-o(1)}$ 个刺点，[一张次数至多 $D^2/2$ 的曲面就能承受同一幂次](1546_low_degree_surfaces_required_for_large_weak_nets_on_images_of_space_curves.md#main)，只需把门槛降到四分之一。一般平面凸集还没有这样的曲线表示。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
