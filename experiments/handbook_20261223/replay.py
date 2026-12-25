@@ -38,7 +38,9 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "word_matching_and_rank_steps",
          "translation_moments_and_entropy_certificate",
          "projected_halfspaces_and_strip_signs",
-         "trace_cells_and_balanced_blocks")
+         "trace_cells_and_balanced_blocks",
+         "quotient_marks_and_five_groups",
+         "local_expansions_and_rational_chords")
 
 
 def main():

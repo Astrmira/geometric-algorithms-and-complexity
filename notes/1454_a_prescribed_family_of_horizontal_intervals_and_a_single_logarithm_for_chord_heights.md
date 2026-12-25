@@ -20,7 +20,7 @@ $$
 
 固定表后，在每个区间内截取同一条斜线上方的带，厚度可逐个指定。双抽样把 $2N$ 个样本分成两半。给定公共底线决定的次序和截口，每一带都是一张表中的前缀。若第二半需要恰好 $k$ 个位置，$t$ 张表分配这 $k$ 个位置的方式数至多 $\binom{k+t-1}{t-1}$，当 $k$ 为足够大常数倍的 $t$ 时至多 $2^{k/2}$。这免去了逐个枚举 $t$ 个高度的额外对数。
 
-每个上方点按 [1444 的候选表](1444_vertical_distances_to_chords_on_affine_and_projective_integer_images.md#proof) 下移到原高度的 $1/8$ 到 $3/16$ 之间。在弦的左半段，每个区间上的三角形至少达到该区间最高点的一半。故全部平移点落在一组可独立定厚的内接带中。完整的量词、赋权与退化情况见下文。
+每个上方点按 [1444 的候选表](1444_vertical_distances_to_chords_on_affine_and_projective_integer_images.md#proof) 下移到原高度的 $1/16$ 到 $3/16$ 之间。在弦的左半段，每个区间上的三角形至少达到该区间最高点的一半。故全部平移点落在一组可独立定厚的内接带中。完整的量词、赋权与退化情况见下文。
 
 <a id="english"></a>
 
@@ -105,6 +105,6 @@ Consider the hull of the sites of any heavy convex set missing the guards and se
 
 Clip the list to $J=[x_u,(x_u+x_v)/2]$. In each clipped interval with selected sites take their maximum height $H_I$ above $b$. The triangle on a maximizing site and the two extremes reaches height at least $H_I/2$ throughout the clipped interval. To the left of the maximizing site this follows from (1), and to its right from the choice of half. Thus the strips of Lemma 2 with $d_I=H_I/2$ lie in the hull, using $d_I=0$ for empty intervals.
 
-For a covered site of height $h$ take $j=[h]$ and $m=\lfloor16h/2^j\rfloor-2$. Its downward translate has residual in $[2,3)2^j/16$, between $h/8$ and $3h/16$. The union of strips therefore carries normalized weight at least $c_\xi/(RW)$ and is hit. This proves (2). $\square$
+For a covered site of height $h$ take $j=[h]$ and $m=\lfloor16h/2^j\rfloor-2$. Its downward translate has residual in $[2,3)2^j/16$, strictly between $h/16$ and $3h/16$. The union of strips therefore carries normalized weight at least $c_\xi/(RW)$ and is hit. This proves (2). $\square$
 
 For affine and projective images of integer vectors of dimension $q$ and height at most $H$, put $U=\log_2(2qH)$. The [determinant counts at a fixed site](1444_vertical_distances_to_chords_on_affine_and_projective_integer_images.md#english) give respectively $A=O(q^3U)$ and $A=O(q^4U)$, with no precision restriction on the real map. In these bounds the size of the support and the horizontal bin count introduce no additional logarithm. One can also take the minimum with the [local area bounds](1439_weak_nets_from_local_triangle_areas_and_images_of_integer_boxes.md#english). The estimates concern restricted inputs of [Handbook Problem 2](https://arxiv.org/pdf/1702.03676#page=21).
