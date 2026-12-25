@@ -99,6 +99,8 @@
 
 **逐目标支撑的弱网。** [富仿射空间删去一个最重真子空间后的临界矩](notes/1602_a_strong_weighted_moment_bound_for_rich_flats_after_one_lower_flat_is_removed.md#main)可以无对数地对所有尺度求和。[每份重子表各自落在至多 $e$ 维的有界复杂度半代数集上](notes/1603_a_common_projection_and_a_bound_one_power_above_the_individual_support_dimension.md#main)时，结合[分块穿越和局部剩余质量](notes/1605_a_transfer_from_partition_crossings_and_local_residual_moments_to_hull_transversals.md#main)，任意固定环境维数中得到[$O(R^{e+1-\delta})$ 的共同弱网](notes/1606_a_fixed_power_saving_for_varying_semialgebraic_supports_in_every_dimension.md#main)，$\delta>0$ 可依赖格式与维数。允许每一行各用一条半代数映射且重复标号的像一致时，[仿射空间从二维起](notes/1604_sharp_power_for_arbitrary_semialgebraic_images_on_individually_prescribed_affine_flats.md#main)和[完整球面迹从三维起](notes/1607_arbitrary_round_spheres_of_dimension_at_least_three_have_the_single_support_weak_net_power.md#main)得到 $O(R^e\log^C(2R))$，在物理维数和格式足够大时主幂匹配。一般支撑与无支撑限制的紧阶仍待确定。
 
+**共轭坐标的逆定理。** 在半径 $H$ 的全实数域盒中，域次数为 $k$，$m=H^k$。[对 $t$ 个不同嵌入做定次多项式检验](notes/1608_a_sharp_exponent_for_polynomial_tests_on_conjugate_coordinates.md#main)至少损失 $1/t$ 个变量的指数。[不可约非线性式有额外亏损](notes/1609_uniform_nonlinear_savings_by_determinants_at_all_real_embeddings.md#main)，因而[允许小误差的临界主项只能落在相对迹超平面上](notes/1610_an_inverse_theorem_for_near_equality_in_conjugate_polynomial_tests.md#main)。[按实际不可约因子的支集细分](notes/1611_a_rank_bound_for_the_jacobians_of_translated_polynomial_tests.md#main)，非整块时损失至少为 $4/(3t)$。[任意多份射影对齐的主幂由最小整块决定](notes/1612_the_sharp_agreement_exponent_for_projective_maps_between_embeddings.md#main)。[有界根判别式的全实塔](notes/1613_many_stable_real_drawings_at_a_prescribed_incidence_density_loss.md#main)给出密度预算 $e^{-D}$ 下至少 $\Omega(D)$ 份对大子集稳定的实射影画法，$D\to\infty$ 且 $D=o(\log m)$。这些数域结论尚未排除一般平面弱网反设中的带误差点线表。
+
 [递归取点](notes/685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](notes/691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](notes/689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](notes/690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
 两种共同步幅的[等差列模型](notes/294_optimal_grid_growth_and_bits_for_four_indices.md#models)在横向速度不受限时也已得到紧阶。若每个步向量都有固定比例的不交列覆盖，且步向量数至多是列长的固定次幂，[去掉共同步幅](notes/297_modular_anchors_for_polynomially_many_steps.md#main)仍有紧阶。
@@ -242,7 +244,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1921 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1927 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v4 构建说明](publications/zenodo/v4/README.md)列出本版取材、核验方法与三份文件的校验值。
 

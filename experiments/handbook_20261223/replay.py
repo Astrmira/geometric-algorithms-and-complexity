@@ -56,7 +56,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "disjoint_intervals_and_local_algebraic_readings",
          "weighted_row_cost_and_balanced_incidences",
          "quadratic_lifts_circles_and_generic_projections",
-         "residual_moments_and_moving_supports")
+         "residual_moments_and_moving_supports",
+         "conjugate_tests_and_projective_agreement")
 
 
 def main():
