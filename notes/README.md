@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1873 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1877 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -82,6 +82,8 @@
 **平面上界中的矩形问题。** [排列耦合等价于逐列独立延后](1547_permutation_couplings_are_equivalent_to_delaying_each_column_independently.md#main)。若预期下界失败，同一行抽两次，[晚点到截止时刻的距离通常远小于两点间距](1548_a_price_threshold_and_independent_time_cuts_for_delayed_columns.md#main)。两项进展都没有改变一般平面弱网的幂次。
 
 **五维缺失比例。** 对[秩四矩阵的充分条件](1527_the_five_dimensional_weak_net_cut_needs_only_matrices_of_rank_four.md#main)，[闭路不动点](1553_short_bilinear_readings_and_a_common_fixed_point_on_the_projective_line.md#main)和[逐边精度的树路搬运](1554_edge_scale_transport_and_one_reciprocal_step_for_projective_distances.md#main)给出双线性读数和射影距离的短表。沿树累加有向面积可处理[两端平面坐标在余量平方根精度内有短有理仿射对应](1555_tree_area_potentials_and_the_square_root_test_for_rank_four.md#main)的所有非零项。缺少这种对应的极小项仍未解决。
+
+**从二次方程估计实画法数。** [张量的有序展开](1560_choosing_the_next_tensor_slot_by_a_positive_matrix.md#main)和[对称幂的熵增量](1561_entropy_of_separated_directions_from_local_quadratic_identities.md#main)允许逐点选局部方程。对两两内积趋零的方向，用[四阶矩和左逆](1562_removing_the_large_components_of_the_fourth_moment_operator.md#main)把解数的对数压到 $d^{6/13+o(1)}$，其中 $d$ 是公共空间维数。若平衡投影到该空间的距离小于对数的任意负幂，[交换子检验](1563_a_commutator_test_for_drawings_and_an_inverse_power_precision_criterion.md#main)将分离实画法数压到 $\exp((\log m)^{12/13+o(1)})$。现有谱近似只有 $o(1)$ 精度，这个改进仍需附加条件，也未覆盖全部复嵌入。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
