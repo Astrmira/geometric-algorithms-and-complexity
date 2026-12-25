@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1860 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1866 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -76,6 +76,10 @@
 **无穷多条曲线经过一般点的曲面。** 对次数至多 $D$ 的不可约曲线，[曲面次数的精确上界为 $D^2$](1540_the_sharp_degree_of_a_surface_infinitely_ruled_by_curves.md#main)。光滑图 $Z=(Y-X^D)^D$ 反驳了 [Sharir 与 Solomon 在第 7 页提出的线性次数猜测](https://arxiv.org/pdf/2007.04081#page=7)。[超过平方的一半](1541_an_inverse_theorem_above_half_the_maximum_degree_for_infinitely_ruled_surfaces.md#main)就必有平面直线给出的双有理模型，等于一半时可为非有理曲面。[同时指定 $s$ 个光滑点](1542_several_points_and_the_degree_cost_of_a_family_of_curves.md#main)时，无穷多条共同曲线把上界降至 $D^2/s$。这条关联几何结论与手册第 2 问的一般弱网紧阶分开计。
 
 **空间曲线的平面像。** 可以把共用点多的曲线分给[分割多项式的真实不可约因子](1543_assigning_rich_curve_incidences_to_actual_factors_of_a_partition_polynomial.md#main)，并[按点质量计费](1544_weighted_curve_blocks_with_bounded_multiplicity_only_on_larger_tuples.md#main)。在次数超过 $D^2/2$ 的曲面上，即使每行独立改变有限值半代数关系，[弱网仍为 $O(R^{4/3})$](1545_two_parameter_weak_nets_on_surfaces_above_the_half_degree_threshold.md#main)。若这类空间曲线像需要 $R^{3/2-o(1)}$ 个刺点，[一张次数至多 $D^2/2$ 的曲面就能承受同一幂次](1546_low_degree_surfaces_required_for_large_weak_nets_on_images_of_space_curves.md#main)，只需把门槛降到四分之一。一般平面凸集还没有这样的曲线表示。
+
+**同一张图可以画成多少种点线构型。** 在近极值关联图上，[混合范数选权](1549_a_mixed_norm_gives_exact_hypercontractivity_and_polylogarithmic_spectral_counts.md#main)和[分位数估计](1551_two_probability_ranges_and_near_quadratic_logarithmic_spectral_dimension.md#main)把接近 $1/2$ 的奇异值个数压到 $(\log m)^{2+o(1)}$。结合[复射影稳定性](1550_complex_stability_and_a_uniform_comparison_radius_in_the_projective_plane.md#main)，选出保留规模幂次的同一个子图后，[复实现数与每份实现的坐标域次数](1552_quasipolynomially_many_complex_drawings_and_a_degree_bound_from_the_graph_alone.md#main)都至多为 $\exp((\log m)^{2+o(1)})$。带误差时得到同等大小的覆盖，中心可以带误差。这里 $m$ 是度数尺度。
+
+**平面上界中的矩形问题。** [排列耦合等价于逐列独立延后](1547_permutation_couplings_are_equivalent_to_delaying_each_column_independently.md#main)。若预期下界失败，同一行抽两次，[晚点到截止时刻的距离通常远小于两点间距](1548_a_price_threshold_and_independent_time_cuts_for_delayed_columns.md#main)。两项进展都没有改变一般平面弱网的幂次。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
