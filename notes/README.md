@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1847 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1853 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -70,6 +70,8 @@
 **由半空间测试的回答识别难例。** [分层配对](1521_dual_trace_growth_and_weak_nets_with_guaranteed_halfspace_depth.md#main)把 $O(t^e)$ 种进出位串转成带深度保证的 $R^{e+o(1)}$ 弱网。[稀有位串抽样](1522_a_robust_inverse_theorem_for_weak_nets_from_populated_sign_patterns.md#main)和[按测试分歧分组](1524_balanced_blocks_from_the_mass_outside_the_most_populous_cells.md#main)进一步给出[逆向约束](1525_large_weak_nets_force_cells_of_inverse_ambient_volume_at_linear_test_budget.md#main)。若需要 $R^h$ 个弱网点，$1<e<h<d$，则有 $R^\sigma\le t\le C R$ 个半空间分出超过 $t^e$ 个区域，每个至少有 $c n/R^d$ 个标号。[共用半代数编码](1523_weak_nets_for_shared_semialgebraic_encodings_have_sharp_parameter_exponent.md#main)在 $e$ 个参数上给出 $O(R^e\log^C R)$ 上界，整数 $e\ge2$ 且 $d\ge\binom{e+2}2-2$ 时有匹配的下界主幂。一般点集的紧阶仍开放。
 
 **每次查询可用不同的低维仿射空间。** 对任意维的有理编码作同一个实射影映射到平面。若位数为多对数，[一张大小 $R(\log R)^{O(1)}$ 的弱网](1533_weak_nets_for_heavy_flats_in_high_dimensional_rational_encodings.md#main)就能刺中所有在固定维数以下含重子列的凸集。[短 Taylor 展开](1531_recovering_a_rational_flat_from_short_taylor_expansions.md#main)给出[在每个中心共用的短表示](1532_a_common_short_linear_representation_on_overlapping_rational_flats.md#main)。[曲线上的联合展开](1529_one_local_algebra_for_all_derivatives_on_rich_rational_curves.md#main)还给出[首项阶数的四次方紧例](1530_fourth_power_law_for_transverse_orders_on_rich_curves.md#main)。五维的[排序选值](1526_jumping_in_sorted_order_at_a_cut_with_lists_depending_on_the_other_marks.md#main)把近三次网的[矩阵充分条件](1527_the_five_dimensional_weak_net_cut_needs_only_matrices_of_rank_four.md#main)由秩六降至秩四，[无急降链时](1528_five_witness_groups_and_the_exponent_nineteen_fifths_outside_rapid_chains.md#main)的指数降到 $19/5+\xi$。一般秩四条件和手册第 2 问紧阶仍开放。
+
+**每条直线可单独选代数公式。** 把任意维实空间中的点送到平面，同一点只给一个像。各源直线上两个像坐标分别满足有界次代数方程，允许逐点选根。[一张 $O(R^{4/3})$ 的网](1539_a_four_thirds_weak_net_with_independent_algebraic_rules_on_the_lines.md#main)能刺中全部行内质量至少 $1/R$ 的子列的像凸包，不限坐标位数。证明从[带权插值秩](1534_weighted_rank_with_unequal_incidence_degrees_and_row_costs.md#main)和[直线的平面分块](1535_splitting_weighted_rich_lines_into_disjoint_plane_blocks_and_individual_lines.md#main)出发，先处理[平面上有共同映射的情形](1536_a_four_thirds_weak_net_for_planar_images_of_rich_lines_in_any_real_dimension.md#main)，再用[曲线上的展开空间](1537_constant_spaces_of_taylor_coefficients_along_rich_algebraic_curves.md#main)和[空间曲线分块](1538_a_weighted_decomposition_for_rich_space_curves_with_bounded_pair_multiplicity.md#main)去掉共同映射条件。一般重凸集不保证有这样的行内子列。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
