@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1786 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1791 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -46,6 +46,8 @@
 **原始点集上的方向条件。** 若平面弱网需要 $R^{3/2-o(1)}$ 个点，则[原输入中的互异点](1462_full_scale_extraction_of_ordered_rows_from_the_original_planar_input.md#main)上[多批割线的方向差](1464_many_scales_of_secant_differences_after_independent_changes_of_direction_parameters.md#main)必须占据接近平方根数量的相隔尺度，且[可从中选出没有短整数关系的端点](1465_choosing_independent_endpoints_of_pairs_with_separated_differences.md#main)。见[独立换参](1463_almost_constant_derivatives_on_dense_subgraphs_of_real_incidence_tables.md#main)与[无短关系时的精确和集界](1466_exact_growth_by_short_relation_free_sets_via_monomial_shadows.md#main)。[逐子集的充分条件](1467_a_power_saving_for_planar_weak_nets_from_directions_at_a_fraction_of_the_centers.md#main)允许在方向值上检验加法或乘法增长，得到 $O_{\delta,C}(R^{3/2-c})$ 的弱网。$c>0$ 依赖所给条件，一般平面主幂仍未对齐。
 
 **一般平面上界再改进。** 记 $\log^{(i)}$ 为第 $i$ 次迭代对数。[纵向最大覆盖权的增量](1470_charging_intersecting_rectangle_layers_to_increments_of_a_vertical_maximum.md#main)给出[只计起点横坐标熵的矩形估计](1471_a_one_sided_entropy_bound_for_rectangle_selection_with_a_triply_logarithmic_loss.md#main)，只损失密度倒数的三重对数。[沿树相加](1472_a_fourth_iterated_logarithm_in_the_planar_weak_net_bound.md#main)将任意平面点集的弱网上界改进为 $O(R^{3/2}\log R\sqrt{\log^{(2)}R\,\log^{(4)}R})$。另见[反序尾号构造的精确深度](1468_why_independent_reversed_tags_do_not_separate_rectangle_depths.md#main)和[两轴分位的同时耦合](1469_coupling_opposite_coordinate_partitions_for_rectangle_selection.md#main)。树分割上下界相差至多序号数的三重对数，手册第 2 问紧阶仍开放。
+
+**矩形选择的证明和剩余问题。** [两次相邻排序](1473_a_local_matching_bound_on_each_vertical_cut_by_two_adjacent_sorts.md#main)在每条竖直割线上给出匹配，导出[密度界的独立证明和两端矩估计](1474_an_elementary_density_bound_and_endpoint_moments_for_rectangle_selection.md#main)。[多组位逆序](1475_sharp_moment_loss_for_a_certificate_at_an_unspecified_target.md#main)说明，若允许相交子族任选一个终点支付，矩估计的损失已紧。保留两个指定极值终点后，可用[双终点耦合](1476_rectangle_selection_tested_at_the_coordinate_minimum_of_two_coupled_targets.md#main)表述更强的问题。[排列条件的推论](1477_from_permutation_couplings_to_the_sharp_order_of_tree_marks_a_conditional_reduction.md#main)给出树分割紧阶的充分条件。该条件尚待证明，一般平面的无条件上界仍见[四重对数界](1472_a_fourth_iterated_logarithm_in_the_planar_weak_net_bound.md#main)。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 

@@ -26,7 +26,7 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "vertical_merges", "critical_real_flags", "nested_marks", "rectangle_selection",
          "triangle_readings", "lattice_chords", "marker_entropy", "coordinate_entropy",
          "heavy_chords", "class_pairs", "pencil_ranges", "tagged_reversal",
-         "rectangle_increments")
+         "rectangle_increments", "cut_matchings", "target_couplings")
 
 
 def main():
