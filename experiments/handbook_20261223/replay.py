@@ -58,7 +58,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "quadratic_lifts_circles_and_generic_projections",
          "residual_moments_and_moving_supports",
          "conjugate_tests_and_projective_agreement",
-         "weighted_overlaps_lattice_rectangles_and_joint_residues")
+         "weighted_overlaps_lattice_rectangles_and_joint_residues",
+         "marked_incidence_rectangles_and_pair_directions")
 
 
 def main():
