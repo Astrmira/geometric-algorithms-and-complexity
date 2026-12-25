@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1796 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1804 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -50,6 +50,8 @@
 **矩形选择的证明和剩余问题。** [两次相邻排序](1473_a_local_matching_bound_on_each_vertical_cut_by_two_adjacent_sorts.md#main)在每条竖直割线上给出匹配，导出[密度界的独立证明和两端矩估计](1474_an_elementary_density_bound_and_endpoint_moments_for_rectangle_selection.md#main)。[多组位逆序](1475_sharp_moment_loss_for_a_certificate_at_an_unspecified_target.md#main)说明，若允许相交子族任选一个终点支付，矩估计的损失已紧。保留两个指定极值终点后，可用[双终点耦合](1476_rectangle_selection_tested_at_the_coordinate_minimum_of_two_coupled_targets.md#main)表述更强的问题。[排列条件的推论](1477_from_permutation_couplings_to_the_sharp_order_of_tree_marks_a_conditional_reduction.md#main)给出树分割紧阶的充分条件。该条件尚待证明，一般平面的无条件上界仍见[四重对数界](1472_a_fourth_iterated_logarithm_in_the_planar_weak_net_bound.md#main)。
 
 **排列耦合的必要结构。** [包含森林](1478_a_strictly_later_hit_from_a_forest_of_unserved_intervals.md#main)保证一次严格晚到的命中。[逐点删去](1479_a_leave_one_out_criterion_for_permutation_couplings_and_an_alternating_obstruction.md#main)给出可以放大命中质量的充分条件和一族反例。[链生成函数](1480_a_grid_of_pair_masses_from_the_generating_function_of_chains.md#main)给出依赖链数的局部估计。若一般条件失败，同一行的固定规模随机样本必须以高概率呈现[间距分离](1481_widely_separated_triples_in_any_obstruction_to_the_permutation_coupling.md#main)和[先降后升的价格](1482_projecting_sources_between_two_probes_forces_valley_order_and_empty_strips.md#main)，并排除整张表上若干条带内的低价终点。反例针对两种具体规则，一般条件仍开放。
+
+**五维中的射影对数急降链。** [共同参数上的多项式商](1483_logarithmic_scales_of_polynomial_quotients_in_shared_real_parameters.md#main)只有少数几段对数尺度。结合[交比的候选区间](1484_a_menu_of_logarithmic_cross_ratio_scales_for_five_dimensional_weak_nets.md#main)，[逐坐标选根的局部射影模型](1485_local_projective_models_with_algebraic_coordinates_over_real_parameters.md#main)也有近三次弱网。对任意输入，[不交积计数](1486_interval_selection_from_disjoint_products_with_linearly_many_observed_scales.md#main)、[七组行列式](1487_seven_witness_groups_for_one_undetermined_cut_in_dimension_five.md#main)和[嵌套区间配对](1488_nested_intervals_charge_a_selected_value_only_to_available_marks.md#main)给出[切口的两种结果](1489_the_five_dimensional_cut_either_has_cheap_marked_choices_or_rapidly_decreasing_increments.md#main)。[定理 1](1490_five_dimensional_weak_nets_outside_rapid_chains_of_projective_increments.md#main)用 $O(R^{4-\tau/7+\xi})$ 个点保证每个漏掉的重表都有任意预定固定长度、急降因子 $R^A$ 的整组链。排除此结构时可取 $\tau=1$，得 $O(R^{27/7+\xi})$。一般五维上界的主幂仍是 $4$。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 

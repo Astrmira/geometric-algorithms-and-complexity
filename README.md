@@ -53,6 +53,8 @@
 
 **排列耦合的必要结构。** [包含森林](notes/1478_a_strictly_later_hit_from_a_forest_of_unserved_intervals.md#main)保证一次严格晚到的命中。[逐点删去](notes/1479_a_leave_one_out_criterion_for_permutation_couplings_and_an_alternating_obstruction.md#main)给出可以放大命中质量的充分条件和一族反例。[链生成函数](notes/1480_a_grid_of_pair_masses_from_the_generating_function_of_chains.md#main)给出依赖链数的局部估计。若一般条件失败，同一行的固定规模随机样本必须以高概率呈现[间距分离](notes/1481_widely_separated_triples_in_any_obstruction_to_the_permutation_coupling.md#main)和[先降后升的价格](notes/1482_projecting_sources_between_two_probes_forces_valley_order_and_empty_strips.md#main)，并排除整张表上若干条带内的低价终点。反例针对两种具体规则，一般条件仍开放。
 
+**五维中的射影对数急降链。** [共同参数上的多项式商](notes/1483_logarithmic_scales_of_polynomial_quotients_in_shared_real_parameters.md#main)只有少数几段对数尺度。结合[交比的候选区间](notes/1484_a_menu_of_logarithmic_cross_ratio_scales_for_five_dimensional_weak_nets.md#main)，[逐坐标选根的局部射影模型](notes/1485_local_projective_models_with_algebraic_coordinates_over_real_parameters.md#main)也有近三次弱网。对任意输入，[不交积计数](notes/1486_interval_selection_from_disjoint_products_with_linearly_many_observed_scales.md#main)、[七组行列式](notes/1487_seven_witness_groups_for_one_undetermined_cut_in_dimension_five.md#main)和[嵌套区间配对](notes/1488_nested_intervals_charge_a_selected_value_only_to_available_marks.md#main)给出[切口的两种结果](notes/1489_the_five_dimensional_cut_either_has_cheap_marked_choices_or_rapidly_decreasing_increments.md#main)。[定理 1](notes/1490_five_dimensional_weak_nets_outside_rapid_chains_of_projective_increments.md#main)用 $O(R^{4-\tau/7+\xi})$ 个点保证每个漏掉的重表都有任意预定固定长度、急降因子 $R^A$ 的整组链。排除此结构时可取 $\tau=1$，得 $O(R^{27/7+\xi})$。一般五维上界的主幂仍是 $4$。
+
 [递归取点](notes/685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](notes/691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](notes/689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](notes/690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
 两种共同步幅的[等差列模型](notes/294_optimal_grid_growth_and_bits_for_four_indices.md#models)在横向速度不受限时也已得到紧阶。若每个步向量都有固定比例的不交列覆盖，且步向量数至多是列长的固定次幂，[去掉共同步幅](notes/297_modular_anchors_for_polynomially_many_steps.md#main)仍有紧阶。
@@ -196,7 +198,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1796 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1804 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v4 构建说明](publications/zenodo/v4/README.md)列出本版取材、核验方法与三份文件的校验值。
 
