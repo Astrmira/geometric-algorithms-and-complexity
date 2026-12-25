@@ -35,7 +35,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "tree_path_intervals",
          "position_entropy",
          "clock_projection",
-         "word_matching_and_rank_steps")
+         "word_matching_and_rank_steps",
+         "translation_moments_and_entropy_certificate")
 
 
 def main():
