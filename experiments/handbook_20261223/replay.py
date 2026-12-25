@@ -37,7 +37,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "clock_projection",
          "word_matching_and_rank_steps",
          "translation_moments_and_entropy_certificate",
-         "projected_halfspaces_and_strip_signs")
+         "projected_halfspaces_and_strip_signs",
+         "trace_cells_and_balanced_blocks")
 
 
 def main():
