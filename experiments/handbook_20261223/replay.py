@@ -34,7 +34,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "interval_credits",
          "tree_path_intervals",
          "position_entropy",
-         "clock_projection")
+         "clock_projection",
+         "word_matching_and_rank_steps")
 
 
 def main():

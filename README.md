@@ -63,6 +63,8 @@
 
 **平面下界跨过二重对数的平方。** [四列平移的熵判据](notes/1505_an_entropy_criterion_for_translating_four_position_tables.md#main)配合[十一行五列整数表](notes/1506_a_five_column_integer_witness_below_the_second_power.md#main)，经[公用线性形式压缩](notes/1507_turning_a_fixed_vector_table_into_short_integer_clocks.md#main)与[省去一个平方项的投影](notes/1508_an_exponent_below_two_in_the_planar_weak_net_lower_bound.md#main)，将平面一般凸集弱网下界提高到 $\Omega(R(\log R)^4/(\log\log R)^{1.96725})$。写 $G=(\log_2 R)^4/(\log_2\log_2 R)^{1.96725}$，输入限 $m\ge C\log R$ 位时有 $\Omega(R\min\{m,G\})$。对于 $M\ge R$ 个以内的测试和 $L=1+\log_2(M/R)\le G$，[有限族紧阶](notes/1509_the_size_of_a_test_family_and_empty_convex_polygons.md#main)为 $\Theta(RL)$。第 2 问的主幂差仍在。
 
+**有序仿射提升的平均重数。** [四列位置的熵公式](notes/1510_the_exact_entropy_problem_for_a_common_translation_in_four_position_tables.md#main)表明当前时钟法只能调整对数因子。对精确有序仿射提升，写 $Z=\log_2(2N)$、$X=\log_2 Z$。[一次关系](notes/1511_linear_relations_and_counting_exceptional_steps_in_ordered_affine_lifts.md#main)在行长 $q\ge C Z^2$、本层共线数 $B\le q/4$ 时给出 $I/D_*=O(Z^2)$。[同行共用的未处理层表](notes/1512_a_shared_list_of_unresolved_layers_by_splitting_failed_intervals.md#main)把[平均重数的紧阶](notes/1513_the_order_of_average_multiplicity_for_rows_longer_than_a_cubed_logarithm.md#main)延伸到 $q=Z^{\alpha+o(1)}$ 的每个固定 $\alpha>3$，此时 $B=o(q)$ 下最坏为 $\Theta((Z/X)^2)$。这排除了将上述弱网下界中的所有行原样改为层内不交的有序仿射提升，不排除其他几何构造。
+
 [递归取点](notes/685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](notes/691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](notes/689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](notes/690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
 两种共同步幅的[等差列模型](notes/294_optimal_grid_growth_and_bits_for_four_indices.md#models)在横向速度不受限时也已得到紧阶。若每个步向量都有固定比例的不交列覆盖，且步向量数至多是列长的固定次幂，[去掉共同步幅](notes/297_modular_anchors_for_polynomially_many_steps.md#main)仍有紧阶。
@@ -206,7 +208,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1823 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1827 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v4 构建说明](publications/zenodo/v4/README.md)列出本版取材、核验方法与三份文件的校验值。
 

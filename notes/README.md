@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1823 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1827 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -60,6 +60,8 @@
 **树分割与树上矩形。** [二分区间的边界副本](1501_boundary_copies_and_the_limit_of_binary_interval_potentials.md#main)和[任意加权区间的稀疏子表](1502_a_sparse_trace_obstruction_for_every_fixed_interval_potential.md#main)证明，只按固定区间势逐次下降计费的系数至少为 $\Omega((\log s/\log\log s)^2)$，这不限制树分割本身。对向上路径乘区间，[逐点匹配约束](1503_a_sharp_local_matching_bound_for_upward_paths_times_intervals.md#main)在上限为二时已经允许 $\Theta(n\log n/\log\log n)$ 条边。另用[逐轮平分起点](1504_equivalence_of_tree_rectangle_density_and_one_coordinate_entropy.md#main)证明，树上加权密度的单对数界与平面单端坐标熵界等价。两条等价命题均待证明，一般平面的弱网界保持不变。
 
 **平面下界跨过二重对数的平方。** [四列平移的熵判据](1505_an_entropy_criterion_for_translating_four_position_tables.md#main)配合[十一行五列整数表](1506_a_five_column_integer_witness_below_the_second_power.md#main)，经[公用线性形式压缩](1507_turning_a_fixed_vector_table_into_short_integer_clocks.md#main)与[省去一个平方项的投影](1508_an_exponent_below_two_in_the_planar_weak_net_lower_bound.md#main)，将平面一般凸集弱网下界提高到 $\Omega(R(\log R)^4/(\log\log R)^{1.96725})$。写 $G=(\log_2 R)^4/(\log_2\log_2 R)^{1.96725}$，输入限 $m\ge C\log R$ 位时有 $\Omega(R\min\{m,G\})$。对于 $M\ge R$ 个以内的测试和 $L=1+\log_2(M/R)\le G$，[有限族紧阶](1509_the_size_of_a_test_family_and_empty_convex_polygons.md#main)为 $\Theta(RL)$。第 2 问的主幂差仍在。
+
+**有序仿射提升的平均重数。** [四列位置的熵公式](1510_the_exact_entropy_problem_for_a_common_translation_in_four_position_tables.md#main)表明当前时钟法只能调整对数因子。对精确有序仿射提升，写 $Z=\log_2(2N)$、$X=\log_2 Z$。[一次关系](1511_linear_relations_and_counting_exceptional_steps_in_ordered_affine_lifts.md#main)在行长 $q\ge C Z^2$、本层共线数 $B\le q/4$ 时给出 $I/D_*=O(Z^2)$。[同行共用的未处理层表](1512_a_shared_list_of_unresolved_layers_by_splitting_failed_intervals.md#main)把[平均重数的紧阶](1513_the_order_of_average_multiplicity_for_rows_longer_than_a_cubed_logarithm.md#main)延伸到 $q=Z^{\alpha+o(1)}$ 的每个固定 $\alpha>3$，此时 $B=o(q)$ 下最坏为 $\Theta((Z/X)^2)$。这排除了将上述弱网下界中的所有行原样改为层内不交的有序仿射提升，不排除其他几何构造。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
