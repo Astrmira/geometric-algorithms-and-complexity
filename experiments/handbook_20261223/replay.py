@@ -60,7 +60,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "conjugate_tests_and_projective_agreement",
          "weighted_overlaps_lattice_rectangles_and_joint_residues",
          "marked_incidence_rectangles_and_pair_directions",
-         "cubic_entropy_and_incidence_spectrum")
+         "cubic_entropy_and_incidence_spectrum",
+         "digit_routing_and_substitution_trees")
 
 
 def main():

@@ -1,6 +1,6 @@
 # 研究笔记怎么读
 
-[学术入口](../README.md) · [1950 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
+[学术入口](../README.md) · [1956 篇主题索引](research_sources.md) · [总稿断言](../docs/results.md) · [未决方向](../docs/frontiers.md) · [专著建设与研究计划](../docs/monograph-plan.md) · [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)
 
 一条编号指向一份研究记录。早期工作可能保留已经改变的猜想、常数、证明尝试和数值实验。引用现有结论前，先查命题对应表，再回到原笔记复核推导。
 
@@ -104,6 +104,8 @@
 **实秩七、逐项赋权与分数覆盖。** [只计指定点对](1623_rich_planes_with_prescribed_pairs_and_a_weighted_degree_bound.md#main)与[重直线切片](1624_cutting_off_rich_lines_in_planes_and_three_flats.md#main)给出[三张公共超平面的两种延拓估计](1625_two_conditional_extension_estimates_for_six_dimensional_incidence_tables.md#main)，从而把[完整矩形紧阶推至六维](1626_the_sharp_zero_rectangle_exponent_for_real_matrices_of_rank_seven.md#main)。允许在零位任意选边，由[带选择的条件估计](1627_selected_incidences_in_small_real_rank_and_conditional_extensions.md#main)及[同一平面内多份点对取并](1628_choosing_pairs_on_many_different_subsets_of_one_plane.md#main)，[实秩 $3\le p\le7$ 的最大零矩形](1629_arbitrary_entry_weights_on_the_zeros_of_a_real_rank_seven_matrix.md#main)只按选中质量计费仍有紧阶 $\Theta_p(t^{1+p/2})$。[逐行分数覆盖和平均误差下的整数覆盖](1630_sharp_fractional_row_coverage_and_the_limit_of_rectangle_certificates.md#main)最坏费用均为 $\Theta_p(R^{p/2})$。逐行整数费用还差至多一个对数。由此确定的是相应凸包下界证书的极限，一般凸集弱网仍开放。
 
 **三次矩分组和复射影画法。** [协方差平方根的二阶变分](1631_an_entropy_variation_that_bounds_all_centered_cubic_moments.md#main)使所有归一化三次型可共用一份分组，固定小精度的[最坏组数为 $\exp(\Theta(\sqrt d))$](1632_sharp_square_root_entropy_for_partitions_controlling_cubic_moments.md#main)。对临界点线表用[显式尾部截断](1633_a_power_weight_with_explicit_tail_and_a_quantitative_spectral_cut.md#main)与[带对数修正的分位递推](1634_a_logarithmic_quantile_correction_for_the_singular_value_count.md#main)，得到[复画法数的多项式范围](1635_polynomially_many_complex_projective_drawings_at_an_explicit_density.md#main)。两向有割线表示、两侧各至多 $m^3$ 个标号、边数至少 $m^4 e^{-D}$ 时，$D=o(\log m/\log\log m)$ 即可在保留幂次的诱导子图上使[共同域次数和精确画法数均为子幂](1636_a_subpower_field_degree_up_to_the_logarithmic_density_threshold.md#main)。近似画法的覆盖另计重数。仍缺近似到精确的修复与坐标高度界。
+
+**排列耦合的两类封闭性。** [互补前缀下的跨层运输](1637_simultaneous_delayed_marks_for_all_switches_of_a_mixed_radix_permutation.md#main)在每列五份预算内实现全部局部数位表。[按时间和高度划分例外](1638_counting_the_exceptions_of_a_delayed_mark_by_two_digit_scales.md#main)给出[混合进制封闭性](1639_closure_of_the_permutation_coupling_bound_under_mixed_radix_switches.md#main)，常数与位数无关。即使数位反转加递增副本，[限制最近合格列作证](1640_a_necessary_lookback_among_eligible_columns_even_for_digit_reversal.md#main)也会损失无界因子。另用[连续高度段和单调块](1641_delayed_marks_for_complete_ordinate_intervals_and_ordered_blocks.md#main)处理[任意深度的替换树](1642_permutation_couplings_for_substitution_trees_of_unbounded_depth.md#main)，只要求每个商排列能分成固定条数的单调子列。两类结果都没有覆盖任意排列，平面凸集弱网的一般界不变。
 
 [递归取点](685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
