@@ -59,6 +59,8 @@
 
 **平面每点可选不同的曲线。** [曲线的限制及一阶导数](notes/1496_reading_a_plane_curve_from_a_nearby_line_even_at_a_singular_point.md#main)在奇点也能恢复横坐标，误差放大至多 $64d^3/w$。[逐中心选根](notes/1497_implicit_algebraic_readings_on_rows_and_pencils_of_a_critical_table.md#main)排除了临界表上太多的这种读数。因而若每个点可在自己的[定次曲线](notes/1498_a_planar_weak_net_power_saving_with_a_different_implicit_curve_at_each_site.md#main)或[次数至多 $R^c$ 的曲线](notes/1499_implicit_curves_of_growing_degree_in_the_planar_weak_net_test.md#main)上任意取位置，整系数的对数高度至多 $R^{1/2-\delta}$，则平面弱网上界为 $O(R^{3/2-c})$。[三角形方程消元](notes/1500_one_free_parameter_and_logarithmically_many_algebraic_steps_per_planar_site.md#main)还允许每点从自己的一个实参数出发做 $c\log R$ 步四则运算和开方，整数常量服从同样位长限制。这里 $\delta\in(0,1/2)$ 固定，$c>0$ 足够小。一般平面的上界主幂仍为 $3/2$。
 
+**树分割与树上矩形。** [二分区间的边界副本](notes/1501_boundary_copies_and_the_limit_of_binary_interval_potentials.md#main)和[任意加权区间的稀疏子表](notes/1502_a_sparse_trace_obstruction_for_every_fixed_interval_potential.md#main)证明，只按固定区间势逐次下降计费的系数至少为 $\Omega((\log s/\log\log s)^2)$，这不限制树分割本身。对向上路径乘区间，[逐点匹配约束](notes/1503_a_sharp_local_matching_bound_for_upward_paths_times_intervals.md#main)在上限为二时已经允许 $\Theta(n\log n/\log\log n)$ 条边。另用[逐轮平分起点](notes/1504_equivalence_of_tree_rectangle_density_and_one_coordinate_entropy.md#main)证明，树上加权密度的单对数界与平面单端坐标熵界等价。两条等价命题均待证明，一般平面的弱网界保持不变。
+
 [递归取点](notes/685_two_injective_height_indices_from_recursive_binary_positions.md#main)还给出[空凸多边形和增长参数的 Hadwiger–Debrunner 下界](notes/691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。[相关增量的熵界](notes/689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main)解释了[四个位置共同平移的首项指数](notes/690_the_seven_fourths_exponent_for_four_translated_positions.md#main)，该计数上界只适用于相应的数位模型。
 
 两种共同步幅的[等差列模型](notes/294_optimal_grid_growth_and_bits_for_four_indices.md#models)在横向速度不受限时也已得到紧阶。若每个步向量都有固定比例的不交列覆盖，且步向量数至多是列长的固定次幂，[去掉共同步幅](notes/297_modular_anchors_for_polynomially_many_steps.md#main)仍有紧阶。
@@ -202,7 +204,7 @@
 
 - **引用或复核**　[逐项结果表](docs/results.md)分别标明断言性质和 Lean 对应程度。[形式化对照](lean/analysis/checks/Transversals.md)列出已验证的量词和仍缺的桥接。[复算说明](docs/verification.md)区分有限证书、普遍性论证与自动验证。
 - **继续研究**　[17 组研究问题](docs/frontiers.md)分别标出已知界、缺失前提和待做的工作。[问题详表](notes/132_research_frontiers.md)保留全部子问题。[精确算法计划](notes/136_exact_algorithm_plan.md)列出下一轮实验。
-- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1814 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
+- **查原始推导**　[笔记导读](notes/README.md)说明版本替代关系。[主题索引](notes/research_sources.md)收录 1818 篇编号笔记。[实验目录](experiments/README.md)给出复算路径和历史工具。[手册第 2、7 问](experiments/handbook_20261223/README.md)列出 v4 后的推导与复算。
 - **看后续研究**　[专著建设与研究计划](docs/monograph-plan.md)将手册九问和项目自列的 17 组方向对应到书中各章。研究记录与已出版结论分开标明。
 - **准备分篇与归档**　[分篇范围](paper/README.md)记录论证重叠。[发布边界](docs/publication-scope.md)区分总稿、前期档案和后续工作。[Zenodo v4 构建说明](publications/zenodo/v4/README.md)列出本版取材、核验方法与三份文件的校验值。
 

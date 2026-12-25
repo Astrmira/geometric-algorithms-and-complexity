@@ -30,7 +30,9 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "interval_forest", "chain_grid", "dual_probes", "polynomial_bins",
          "nested_values", "seven_groups", "leading_positions", "curve_cuts",
          "implicit_curve_reading",
-         "triangular_steps")
+         "triangular_steps",
+         "interval_credits",
+         "tree_path_intervals")
 
 
 def main():
