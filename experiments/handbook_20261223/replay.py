@@ -92,7 +92,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "thickened_flags_and_coarse_incidence",
          "denominator_localization_and_mixed_input",
          "denominator_walk_energy",
-         "opposite_walks_and_intersecting_strips")
+         "opposite_walks_and_intersecting_strips",
+         "preceding_position_and_displacement")
 
 
 def main():
