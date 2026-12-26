@@ -470,6 +470,7 @@ $$
 | [preceding_position_and_displacement.py](preceding_position_and_displacement.py) | 1736　前置一步、奇数步反向、共同移位与 $34/167$ |
 | [concave_turns_and_area_progressions.py](concave_turns_and_area_progressions.py) | 1737–1738　凹行换向与两段共同面积档、同差格心对和等差数列重数 |
 | [window_cost_and_large_height_exponents.py](window_cost_and_large_height_exponents.py) | 1739　历史块与高度窗口的相交数、三个折点和五项等差数列下界 |
+| [reserved_carries_and_ordered_slope_tags.py](reserved_carries_and_ordered_slope_tags.py) | 1740–1741　连续段进位、第二和式恒定时的行列式、同层和跨层参照 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
