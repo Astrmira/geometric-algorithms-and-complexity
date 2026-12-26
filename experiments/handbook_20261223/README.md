@@ -443,6 +443,7 @@ $$
 | [offset_translation_entropy.py](offset_translation_entropy.py) | 1682–1683　负号特殊列的两个输出、十六行七列的整数频数及有理熵界 |
 | [angular_motion_gap.py](angular_motion_gap.py) | 1684–1685　双球面混合矩、尾递推、四次余项及各尺度指数的有理核验 |
 | [secant_seed_cost.py](secant_seed_cost.py) | 1686–1688　小二分图的割边与生成、递推指数、五个有理网格的种子微分秩 |
+| [prescribed_leaves_and_scale_costs.py](prescribed_leaves_and_scale_costs.py) | 1689–1691　叶位置的互异收费及二阶矩、割线切分的归纳指数与短区间分界 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
