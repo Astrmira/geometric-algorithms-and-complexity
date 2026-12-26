@@ -86,7 +86,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "strip_and_direction_transfer",
          "all_steps_sum_difference",
          "denominator_group_incidence",
-         "two_terminal_steps")
+         "two_terminal_steps",
+         "projective_quantile_recursion")
 
 
 def main():
