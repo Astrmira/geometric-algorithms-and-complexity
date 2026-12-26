@@ -65,7 +65,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "ancestor_intervals", "opposite_grids", "adaptive_cells", "simultaneous_secant_cuts",
          "angular_rows_and_scale_transfer", "one_sided_angular_windows",
          "floored_rank_cuts", "local_triangle_and_cluster_counts",
-         "explicit_projective_motion")
+         "explicit_projective_motion",
+         "offset_translation_entropy")
 
 
 def main():
