@@ -465,6 +465,7 @@ $$
 | [projective_sector_and_flag_selection.py](projective_sector_and_flag_selection.py) | 1725–1726　扇区质量指数、两段共点间距与冲突对计数 |
 | [thickened_flags_and_coarse_incidence.py](thickened_flags_and_coarse_incidence.py) | 1727–1728　近点对、加厚重数及多尺度全部近关联的整数复核 |
 | [denominator_localization_and_mixed_input.py](denominator_localization_and_mixed_input.py) | 1729–1730　分母组在凹行里的两段覆盖、格内计数、混合门槛与重格筛选 |
+| [denominator_walk_energy.py](denominator_walk_energy.py) | 1731–1732　交替和支撑、加法能量、互异移位路径与射影维数指数 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
