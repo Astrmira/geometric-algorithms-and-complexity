@@ -453,6 +453,7 @@ $$
 | [small_dense_sets_and_local_rank.py](small_dense_sets_and_local_rank.py) | 1706–1707　小稠密集停层、分割收费、余点补齐、邻域增长及种子费用指数 |
 | [overlapping_activation.py](overlapping_activation.py) | 1708–1709　重叠子图与有效编号、按部分输出移除、预算与格点下界 |
 | [opposite_translation_and_outer_chords.py](opposite_translation_and_outer_chords.py) | 1710–1711　反向平移熵界的有理系数、条件卷积、同弦两面积及多见证选点 |
+| [cluster_extreme_pairs.py](cluster_extreme_pairs.py) | 1712–1713　分量端点对、带误差割线、单行分配和跨段的指数余量 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
