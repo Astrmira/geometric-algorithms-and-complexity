@@ -83,7 +83,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "common_unit_and_projective_bins",
          "alternating_entropy_chain",
          "projective_mass_iteration",
-         "strip_and_direction_transfer")
+         "strip_and_direction_transfer",
+         "all_steps_sum_difference")
 
 
 def main():
