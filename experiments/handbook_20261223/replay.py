@@ -94,7 +94,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "denominator_walk_energy",
          "opposite_walks_and_intersecting_strips",
          "preceding_position_and_displacement",
-         "concave_turns_and_area_progressions")
+         "concave_turns_and_area_progressions",
+         "window_cost_and_large_height_exponents")
 
 
 def main():
