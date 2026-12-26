@@ -447,6 +447,7 @@ $$
 | [compressed_witnesses_and_rank_blocks.py](compressed_witnesses_and_rank_blocks.py) | 1692–1694　链顶三步路、代表残差、原旗重数、秩块指数和消元费用 |
 | [local_motion_rank_and_unequal_degrees.py](local_motion_rank_and_unequal_degrees.py) | 1695–1696　整除子图、局部微分的两端权重、变门槛增长和不等次数消元 |
 | [multiple_translation_decompositions.py](multiple_translation_decompositions.py) | 1697–1698　同时抽取三列时的条件熵与多拆法下界有理证书 |
+| [gaussian_translation_entropy.py](gaussian_translation_entropy.py) | 1699–1700　高斯熵极限的有理数界与模素数读数的秩计数 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
