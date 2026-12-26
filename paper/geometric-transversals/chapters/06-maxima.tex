@@ -90,6 +90,43 @@ projection $F(p_x,y)\ge t>F(z_x,y)$, so the last abscissa satisfying the test at
 in the rectangle. The same estimate applies. Summing over cells uses $\sum_C\sqrt{m_C
 n_C}\le\sqrt{mn}$, as their product-grid cells are disjoint.
 
+\lead{Two losses at finite parameters}
+For $s\ge2$ an integer, let $\mathcal P(s)$ be the larger of one and the
+supremum of
+\[
+              \frac{\alpha^2}{B(\log(8/\alpha)+u^{64})},
+              \qquad B=\sum_z\nu_z b_z .
+\]
+Allow integers $2\le u\le s$, only pairs $p\le z$ in both coordinates,
+and positive prices of ratio at most $2^u$ satisfying
+\begin{equation}\label{eq:price-probe}
+            S(z\wedge z')\le b_z+b_{z'}\qquad\text{for all targets }z,z'.
+\end{equation}
+Here $S$ is the weighted depth, the meet takes coordinatewise minima
+and targets may coincide or have no incident edge. Any intersecting
+family covers the meet of two targets attaining its two minimum top
+coordinates. Thus $D\le2\max b_z$ and \eqref{eq:rectangle-density}
+gives $\mathcal P(s)\ll2^s$. The exponent $64$ will absorb polynomial
+costs in a subdivision.
+
+Write $\mathcal H(M)$ for the larger of one and the supremum of
+\[
+              \frac{\alpha^2}{D(H+W/M)},\qquad H=1+H(\mu_x),
+\]
+over $W\ge1$ and tables in the lemma with at most $2^W$ distinct source
+abscissae. All orientations are allowed. We prove
+\begin{equation}\label{eq:entropy-prices}
+ \begin{aligned}
+ \mathcal H(M)&\ll\mathcal P(\lceil c\ell_2(M)\rceil),\\
+ \alpha^2&\ll DH\,\mathcal P(\lceil c\ell_3(1/\alpha)\rceil),\\
+ \mathcal P(M)&\ll\log(2M)\mathcal H(M)
+ \end{aligned}
+\end{equation}
+with absolute constants, for integers $M\ge2$. The middle estimate
+is independent of the alphabet size. The term $W/M$ lets the first
+estimate use only $\lceil\log M\rceil$ levels even for arbitrarily
+large alphabets. We start with the first two estimates.
+
 Take a coordinate orientation carrying at least a quarter of the weight, reflecting axes
 as needed, and use only these pairs. We keep $\alpha$ for the original total and $D$ for
 the original depth bound. For the chosen orientation we may work with $p_x<z_x$ and
@@ -101,11 +138,16 @@ finite endpoint coordinates.
 
 \lead{Separation in one coordinate and merging in the other}
 
-Put $L_j=2^j$ and $\lambda=\sqrt D$. Let $\mathcal X_0$ have just one block. For $1\le
-j\le J$ put each source abscissa of marginal mass at least $2^{-L_j}$ in a singleton block
-and make each remaining nonempty gap a block. The partitions refine. Their block counts
-are at most $2^{L_j+1}+1$. Assign each pair to the first $j$ at which the two abscissae
-separate.
+For the finite alphabet take $L_*=\max(1,W/M)$ and $J=\lceil\log M\rceil$.
+For the unrestricted estimate take $L_*=1$ and
+$J=\lceil\log\log(8/\alpha)\rceil$. Put $L_j=2^jL_*$ and $\lambda=\sqrt D$.
+Start with just one horizontal block. At step $j$ isolate each
+source abscissa of marginal mass at least $2^{-L_j}$ in a singleton
+block and make each remaining nonempty gap a block. In the finite
+alphabet case isolate all source abscissae at the last step, since
+$L_J\ge W$. The partitions refine and have at most $2^{L_j+1}+1$
+blocks. Assign each pair to the first $j$ at which its two abscissae
+separate. In the finite alphabet case this assigns every pair.
 
 Pairs still unassigned have sources at abscissae of mass below $2^{-L_J}$. These sources
 together have mass at most $H/L_J$. If the unassigned weight is at least $\alpha/8$, apply
@@ -116,9 +158,9 @@ assume at least $\alpha/8$ was assigned.
 Let $m_1=1$, and let $m_j$ for $j>1$ be the total mass of sources at abscissae of marginal
 mass below $2^{-L_{j-1}}$. At step $j$ all assigned sources belong to this list. We have
 \[
-                              \sum_{j=1}^J L_j m_j\le 4H.           \tag{E3}\label{eq:E3}
+                              \sum_{j=1}^J L_j m_j\ll L_*+H.           \tag{E3}\label{eq:E3}
 \]
-Indeed each abscissa of mass $p>0$ is charged $2$ and a geometric sum of terms $L_j<2\log(1/p)$.
+Indeed an abscissa of mass $p>0$ pays $2L_*$ and a geometric sum of terms $L_j<2\log(1/p)$.
 
 Take a dyadic power $\lambda_0$ in $[\lambda,2\lambda)$, at most one. The target ordinate
 order is divided into consecutive blocks $\mathcal Y_0$ of target mass $\lambda_0$. This
@@ -128,7 +170,7 @@ Extend to the entire ordinate grid by placing the cuts between the prescribed co
 target pieces. Include the two outer tails. For $1\le k\le J$ merge consecutive blocks to
 target mass
 \[
-                          b_k=\min(1,\lambda_0 2^{4L_k})
+                          b_k=\min(1,\lambda_0 2^{\lceil4L_k\rceil})
 \]
 per block, giving nested $\mathcal Y_k$.
 
@@ -140,7 +182,7 @@ separated in $\mathcal Y_j$ have total weight
 \]
 Indeed each rectangle contains the last abscissa of its source block in $\mathcal X_j$ at
 some boundary of $\mathcal Y_j$, using the first row of the next block. The sum over $j$
-is $O(\lambda)$, since a nonzero term has $|\mathcal Y_j|=1/(\lambda_0 2^{4L_j})$.
+is $O(\lambda)$, since a nonzero term has $|\mathcal Y_j|=1/(\lambda_0 2^{\lceil4L_j\rceil})$.
 
 Every remaining pair has a first merging level $1\le k\le j$ in its ordinate. Move its
 source to the first abscissa of the next $\mathcal X_j$ block and the first ordinate of
@@ -172,60 +214,61 @@ moved source and target in different intervals is at most
                                  4 K_k\sqrt{D m_j}.                  \tag{E5}\label{eq:E5}
 \]
 
-Keep the other pairs within each cell and interval. Group the targets by $d_k(z)$, using
-the first group $d_k(z)\le D/K_k$ and then
-\[
-                   2^{l-1}D/K_k<d_k(z)\le 2^l D/K_k,
-                            \qquad 1\le l\le\lceil\log K_k\rceil .
-\]
-Write $t_l=2^l D/K_k$, including $l=0$, and $n_{kl}$ for the mass of all targets in this
-increment group over the entire layer. By \eqref{eq:V2} the depth in any fixed cell,
-interval and group is at most $3t_l$.
 
-For such a piece let $a$ be the mass of the source list in the cell and interval, counting
-a source only once there, and $b$ the corresponding target mass in the specified group.
-The value $a$ can be reused for each $l$. We always have $b\le b_k$. If the pair weight
-$e$ of this piece satisfies
+For any two targets $z,z'$ in one cell and band, the layer
+depth at their meet is bounded by
 \[
-                               e\le a\lambda 2^{-j},                 \tag{E6}\label{eq:E6}
+                         D/K_k+d_k(z)+d_k(z').
 \]
-set it aside. At fixed $(j,k,l)$ this costs at most $m_j\lambda 2^{-j}$, by disjointness
-of the source lists over cells and intervals. Even summed over all $r,k,l$ the cost is
-$O(\lambda)$, since for each $j$ there are at most $j$ choices of $k$ and $O(1+j)$ choices
-of $l$.
+Indeed use the two probes in \eqref{eq:V2}, putting the one with
+smaller abscissa first. The proof needs only that their meet lies
+in each counted box. Lowering the ordinate to the old maximizing
+ordinate at the lower probe stays above all the old block starts.
+The probes themselves need no incident pair. Thus
+\eqref{eq:price-probe} holds for this piece with
+$b_z=D/K_k+d_k(z)$, of ratio at most $1+K_k$.
 
-Otherwise $\log(8ab/e)\le\log(8b_k 2^j/\lambda)=O(L_k+j)$ by the vertical mass bound.
-Estimate~\eqref{eq:rectangle-density} gives $e\le C\sqrt{t_l ab(L_k+j)}$. Summing by
-Cauchy over cells and intervals, for fixed $k,l$ the resulting bound is
+Write $a,b$ for its source and target masses and $e$ for its weight.
+Omit pieces with $e\le a\lambda 2^{-j}$. This costs $O(\lambda)$
+in all, since for each $j$ there are at most $j$ choices of $k$ and
+each layer uses disjoint lists over the cells and bands. Otherwise
+$b\le b_k$ gives $\log(8ab/e)\ll L_k+j$. Put
 \[
-                             C\sqrt{m_j(L_k+j)t_l n_{kl}}.          \tag{E7}\label{eq:E7}
+ u_k=\max(2,\lceil\log(1+K_k)\rceil),\qquad
+ s_J=\lceil\log(8+4J)\rceil .
 \]
+Then $u_k\le s_J$ and $u_k^{64}\ll 2^k\le L_k$.
+Normalize the masses by $a,b$ and both the pair weights and the
+prices by $ab$. The definition of $\mathcal P$ gives
+\[
+      e^2\ll \mathcal P(s_J)a(L_k+j)
+          \sum_{z\ \mathrm{in\ the\ piece}}\nu_z b_z .
+\]
+For fixed $r$, the sums on the right total $O(D)$ by \eqref{eq:E4}
+and $\sum_{k\le J}1/K_k=O(1)$. In fact before the cap the terms
+are geometrically summable, and after it their sum is at most one.
 
-\lead{Summing the increments}
+With $P_r=\sum_{k=1}^{J-r}m_{k+r}(L_k+k+r)$, Cauchy--Schwarz gives
+a total of $O(\sqrt{D\mathcal P(s_J)P_r})$ for this difference.
+The crossing terms \eqref{eq:E5} obey the same estimate since
+$\sum_k K_k^2/L_k=O(1)$. From \eqref{eq:E3},
+\[
+                         P_r\ll(r+1)2^{-r}(L_*+H) .
+\]
+Sum the square roots over $r$. The two choices of $J$ bound $s_J$
+by $c\ell_2(M)$ and $c\ell_3(1/\alpha)$ respectively. This proves
+the first two estimates of \eqref{eq:entropy-prices}.
 
-Put $P_r=\sum_{k=1}^{J-r}m_{k+r}(L_k+k+r)$. First, \eqref{eq:E5} summed over $k$ is
-$O(\sqrt{DP_r})$ since $\sum_{k\ge1}K_k^2/L_k=O(1)$.
+\input{chapters/06-opposite-grid}
+\input{chapters/06-price-order}
 
-The bottom groups in \eqref{eq:E7} together cost $O(\sqrt{DP_r})$ by Cauchy, using $n_{k0}\le1$ and
-\[
-                            \sum_{k=1}^{J-r}1/K_k=O(1).
-\]
-Indeed before the cap the terms are geometrically summable, and the other terms sum to at
-most one. For the other groups,
-\[
-                     \sum_{k,l\ge1} t_l n_{kl}
-                         \le 2\sum_z\nu_z\sum_k d_k(z)\le 2D,        \tag{E8}\label{eq:E8}
-\]
-with the sum taken over the indicated positive group indices at each $k$. Use
-\eqref{eq:E4} here for the same targets in all layers. By Cauchy on \eqref{eq:E7} the
-total for these groups is
-\[
-                                O(\sqrt{D P_r \log(2J)}),
-\]
-because each $k$ uses at most $\lceil\log J\rceil$ positive indices. Finally \eqref{eq:E3} implies
-\[
-                             P_r\le C(r+1)2^{-r}H.
-\]
-Indeed $L_k=2^{-r}L_{k+r}$ and $k+r\le(r+1)2^k$. The sum of $\sqrt{(r+1)2^{-r}}$
-converges. Adding the bounds over $r$ and the discarded $O(\lambda)$ terms gives
-$\alpha/8\le C\sqrt{DH\log(2J)}$. This proves the one-sided estimate.
+\lead{Iterating the estimates}
+We have $\mathcal P(s)\le A\ell_1(s)\mathcal P(\lceil c\ell_2(s)\rceil)$.
+First $\mathcal P(s)\ll_\xi\ell_1(s)^{1+\xi}$. Indeed, for all
+sufficiently large $s$, $v=\lceil c\ell_2(s)\rceil<s$ and
+$A\ell_1(v)^{1+\xi}\le\ell_1(s)^\xi$. Induct from the finite
+initial range. Expanding another $a$ times gives
+$\mathcal P(s)\ll_{a,\xi}g_1(s)$. Fixed multipliers and rounding
+affect later fixed iterates by bounded factors. The middle estimate
+of \eqref{eq:entropy-prices} now gives the lemma. The other choices
+of marginal follow by interchanging lists or axes.

@@ -1,0 +1,95 @@
+\lead{Separating expensive layers by binary digits}
+For $J\ge2$ take an integer $d\ge M^{60}$. Use $J$ blocks of bits
+of lengths $d_j=2^j d$ in order, $W=\sum_{j=1}^J d_j$ and $N=2^W$.
+Give each word source probability $1/N$. Read it forward for the
+abscissa and backwards for the ordinate, with a zero separator
+after each block in the latter reading. Compare fixed-length
+strings lexicographically.
+
+In class $j$ take one target per word of mass $1/(JN)$. Read forward
+through block $j$ for its abscissa and pad with zeros. Read backwards
+from the last block through block $j$ for its ordinate. Set the
+separator just after reading block $j$ to one and all other
+separators and unread bits to zero.
+
+Within block $j$ take any consecutive segment of $l_j=J+2-j$ bits.
+Fix all other digits and join all sources with zeros at both ends
+of the segment to all class $j$ targets with ones at both ends.
+Use the full product weights. Both coordinates strictly increase,
+and the first and last differences in the full words identify the
+segment. Put $C=d\,2^{J+2}=d_j2^{l_j}$. A segment admits $N/2^{l_j}$
+outside settings, each with $2^{l_j-2}$ words per side. For a fixed
+segment, distinct outside settings have disjoint rectangle spans
+in at least one coordinate, since they differ in a forward or
+reverse prefix preserved by the truncations. Thus the weight
+and maximum depth of class $j$ satisfy
+\[
+   e_j=\frac{(d_j-l_j+1)2^{l_j}}{16JN}\ge\frac{C}{32JN},
+   \qquad D_j\le\frac{d_j4^{l_j}}{16JN^2}
+                   =\frac{C2^{l_j}}{16JN^2}.
+\]
+The ordinate of a class $j$ target sees no class $i<j$ edge.
+Both ordinate endpoints of such an edge share a prefix through
+the separator after block $j$ with that bit zero. The probe has
+a one there. Thus $b_j=C2^{l_j}/(8JN^2)$ covers $\sum_{i\ge j}D_i$.
+Each class $j$ abscissa has probability at least
+$2^{-\sum_{i\le j}d_i}/J$. Since $W/M<2d$, the parenthesis in
+the claimed inequality is at most $4d_j$. The sum is at most
+$\sum_j4d_j b_j/J=C^2/(2JN^2)$, and $\alpha\ge C/(32N)$.
+
+\lead{The matching bound on trees}
+Write $n,m$ for the numbers of leaf and ancestor labels, respectively.
+For $k=1$ set aside one edge at each nonisolated leaf label to a
+highest ancestor among its neighbors. At most one other edge can
+end at each $z$. Indeed if two do, say $xz,x'z$ with
+$y_x\le y_{x'}$, the edge set aside at $x'$ and $xz$ form a
+matching at $(z,y_{x'})$. A star gives the lower bound.
+
+For $n\ge k$ and any integer $b\ge2$, group nodes with at least
+$k$ leaf labels below them by $kb^j\le s(v)<kb^{j+1}$, where $s(v)$
+counts these labels. In a connected component of one group there
+are fewer than $b$ terminal nodes by disjointness of their subtrees.
+Use all paths from the component root to its terminal nodes. Each
+leaf below the root chooses one path extending its ancestral line
+in the component, and projects to the last node of that line there.
+Copy each ancestor label onto every path containing it. Assign each
+edge ending in the component to the path of its leaf. Projection
+only shortens the path, preserving the matching bound.
+
+On one path the \handnote{1473_a_local_matching_bound_on_each_vertical_cut_by_two_adjacent_sorts}{two-sort inequality}
+bounds the number of comparable pairs by $2k$ times the number
+of labels. Use depth and reflected height as coordinates and put
+ancestor labels first at ties. A gap of depths on a path can be
+tested at a node. Component roots within one group are incomparable,
+so each leaf pays once per group and each ancestor fewer than $b$
+times in total. Adding the nodes with $s(v)<k$ gives
+\[
+           |E|\le km+2k\big((1+\lfloor\log_b(n/k)\rfloor)n+bm\big).
+\]
+Take $b=\max(2,\lceil\sqrt{1+\log(N/k)}\rceil)$, or use the
+trivial $nm$ if $n<k$.
+
+For the lower bound take all words of length $d\ge2$ in base
+$b\ge2$ as leaves of the prefix tree. Each leaf has one label,
+of height its zero-based rank in lexicographic order read backwards.
+At a node of depth $r<d$, for each fixed suffix of length $d-r-1$
+place one ancestor label adjacent to the $b$ leaves obtained by
+varying digit $r+1$. Its height is the largest of those leaf heights
+plus $1/2$. Then $n=b^d$, $m=db^{d-1}$ and $|E|=db^d$.
+At a point $(v,y)$ of depth $t$, contributing edges ending at $v$
+share one label. Indeed a suffix prescribes an interval of reversed
+ranks, and extending its upper end by $1/2$ still leaves the intervals
+at the same depth disjoint. For contributing strict ancestors
+these extended intervals are nested and specify at least the last
+$d-t$ digits. The node $v$ fixes the first $t$ digits, so all those
+edges have a single common leaf. These two stars give $k=2$.
+Binary refinement preserves the bound since every edge through
+a new node also goes through the top of the refinement.
+
+Replace each label by $h=\lfloor k/2\rfloor$ copies and each edge
+by all pairs of copies. Set $b=d$ and take the largest $d\ge2$ with
+$2hd^d\le N$. For large $N/k$ this gives
+$d=\Theta(\log(N/k)/\log(2+\log(N/k)))$. Repeat in disjoint subtrees
+to use at least half the labels, padding with isolated labels.
+For bounded $N/k$ use a complete bipartite graph with smaller side
+$\min(k,\lfloor N/2\rfloor)$.

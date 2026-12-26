@@ -5,17 +5,19 @@ pair starts. For a fixed convex hull, most useful lines have similar
 parameters, but the required accuracy depends on that hull. We will
 mark a forest of parameter squares once, so that the same marks work
 at all accuracies. This requires a one-sided version of
-Theorem~\ref{thm:box-density}.
+Theorem~\ref{thm:box-density}. Fix $a,\xi$ in the definition
+of $g_b$ in Theorem~\ref{thm:weak-plane} throughout the upper
+bound. The constants in the estimates may depend on them.
 
 \begin{lemma}[Entropy of one coordinate]\label{lem:ordered-entropy}
 Take two finite planar probabilities $\mu,\nu$ and weights
 $0\le w_{pz}\le\mu_p\nu_z$ of total $\alpha>0$. Let $D$ be the
 maximum depth of the boxes $B(p,z)$ with these weights. Write
 $H=1+H(\mu_x)$, using the Shannon entropy of the horizontal marginal
-with equal coordinates grouped, and $J=\lceil\log\log(8/\alpha)\rceil$.
+with equal coordinates grouped.
 Then
 \[
-                       D\ge c\,\frac{\alpha^2}{H\log(2J)} .
+                     D\ge c\,\frac{\alpha^2}{H g_4(1/\alpha)} .
 \]
 We may use either coordinate of either list.
 \end{lemma}
@@ -26,31 +28,65 @@ We may use either coordinate of either list.
 \end{proof}
 \else
 \emph{Proof outline.}
-Refine the horizontal order by isolating source coordinates of mass
-at least $2^{-2^j}$ at step $j$. If $m_j$ is the remaining source
-mass just before this step, then $\sum_j 2^j m_j\le4H$. At the same
-time merge the target ordinates into larger and larger intervals.
-An edge first separates horizontally at some step $j$ and first
-merges vertically at some step $k$. Apart from terms bounded by
-$O(\sqrt{DH})$ one can arrange $k\le j$. Fix $r=j-k$. Moving the
-lower left corner of each box inward to the corresponding block
-boundaries makes the depth from earlier layers nonincreasing along
-each horizontal block. Its vertical prefix maximum has nonnegative
-increments which sum to at most $D$ at each target. Two extremal
-targets control the weight through any common point. Applying
-\eqref{eq:rectangle-density} within each increment class gives,
-after Cauchy--Schwarz,
+We price targets individually. Let $S$ be the rectangle depth.
+For pairs $p\le z$ in both coordinates, require
+$S(z\wedge z')\le b_z+b_{z'}$ at all coordinatewise minima of
+targets and write $B=\sum\nu_z b_z$. Let $\mathcal P(s)$ be the
+best constant, at least one, in
 \[
- O\left(\sqrt{D\log(2J)\sum_{k=1}^{J-r}m_{k+r}(2^k+k+r)}\right).
+      \alpha^2\le\mathcal P(s)B(\log(8/\alpha)+u^{64})
 \]
-The sum under the root is $O((r+1)2^{-r}H)$, which permits summation
-over $r$. The logarithmic loss counts the noninitial increment classes
-in which a source list can recur.
-\sources{The \derivation{06-maxima}{vertical maximum argument} gives
-the two extremal witnesses and all truncation estimates.}
+for price ratio at most $2^u$, $2\le u\le s$ integral.
+Let $\mathcal H(M)$ denote the analogous constant in
+$\alpha^2\le\mathcal H(M)D(H+W/M)$ with at most $2^W$ source
+abscissae. We use two different subdivisions.
+
+In the first, isolate source abscissae of mass at least
+$2^{-L_j}$ with $L_j=2^j\max(1,W/M)$, and merge intervals
+of target ordinates. For fixed difference between first
+separation and first merging levels, the vertical prefix maximum
+of the depth has increments summing to at most $D$ at each target.
+At merging level $k$ use these increments plus $D/K_k$ as prices,
+where $K_k=\min(\lceil\log M\rceil,2^{\lfloor k/4\rfloor})$.
+After separating pairs crossing bands of the old maximum, these
+prices pay for every meet. Their ratio is at most $1+K_k$ and
+$\sum_k 1/K_k=O(1)$. Thus
+$\mathcal H(M)\ll\mathcal P(\lceil c\ell_2(M)\rceil)$.
+With $L_j=2^j$ and $\lceil\log\log(8/\alpha)\rceil$ levels,
+the same proof gives
+$\alpha^2\ll DH\mathcal P(\lceil c\ell_3(1/\alpha)\rceil)$.
+
+For the converse, opposite quadrants at two coordinate medians
+reduce meets to horizontal rays. Refine both axes in $M$ steps
+of branching $2^W$, with $W=\lceil(\log(8/\alpha)+M^{64})/M\rceil$.
+After trimming conflicts between distinct layers at bounded cost,
+each row occupies at most $2M-1$ pairs of separation levels.
+A large price increase admits an earlier cheap probe, leaving
+$O(M)$ copies of each source across price classes.
+
+In the grid of the two levels order pairs by strict decrease
+of the first index and strict increase of the second. Increments
+of a horizontal maximum sum along chains to at most the target
+price. On an antichain the parent cells nest, and the smaller
+of the two coordinate information costs sums to $O(W)$ after
+truncation. Giving the increments consecutive intervals along
+chains and integrating over the resulting antichains bounds the
+sum of the products at $z$ by $O(b_z W)$. Applying the entropy
+estimate with floor $W/M$ in each dyadic increment class costs
+$O(\log(2M))$ uses of a source. Hence
+\[
+ \mathcal P(M)\ll\log(2M)\mathcal H(M)
+            \ll\ell_1(M)\mathcal P(\lceil c\ell_2(M)\rceil).
+\]
+Induction first gives $\mathcal P(M)\ll_\xi\ell_1(M)^{1+\xi}$.
+Expanding a further $a$ times gives $\mathcal P(M)\ll_{a,\xi}g_1(M)$,
+which proves the stated estimate.
+\sources{See the \derivation{06-maxima}{vertical maximum argument},
+\derivation{06-opposite-grid}{chain and antichain estimate} and
+\derivation{06-price-order}{ordering of price classes}.}
 \fi
 
-Put $g(t)=1+\log^{(3)}(16t)$ for $t\ge1$.
+Put $g(t)=g_4(t)$ for $t\ge1$.
 
 \begin{lemma}[Cuts in a parameter forest]\label{lem:forest-cuts}
 Put weighted records of total weight $U$ at the leaves of a rooted

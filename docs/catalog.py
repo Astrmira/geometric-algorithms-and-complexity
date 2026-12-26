@@ -114,6 +114,7 @@ def programs(root=ROOT, *, current=False):
         rows["GA1"] = "experiments/geometry_20261224/verify_lifts.py"
         rows["GA2"] = "experiments/geometry_20261224/verify_profiles.py"
         rows["H2E"] = "experiments/handbook_20261223/position_entropy.py"
+        rows["H2G"] = "experiments/handbook_20261223/opposite_grids.py"
         rows["H7C"] = "experiments/handbook_20261223/alternating_cuttings.py"
     return rows
 

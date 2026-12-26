@@ -1,0 +1,121 @@
+\lead{Which price classes can reuse a source}
+We now have a single source probability $\mu$ and a target probability
+$\nu$ with pairs $p\le z$ of total weight $e>0$. Suppose again
+$S(x,y_z)\le b_z$ for $x\le x_z$, this time with price ratio up to
+$2^M$. Write $B=\sum_z\nu_z b_z$,
+$L=\log(8/e)+M^{64}$ and $W=\lceil L/M\rceil$. We show
+\begin{equation}\label{eq:horizontal-price}
+                        e^2\ll B L\log(2M)\mathcal H(M).
+\end{equation}
+
+Split coordinate ties with sources first. Use $2^{MW}$ equal
+target-mass blocks on each axis. A label may be cut along both axes.
+On its own mass interval take the union of the two sets of breakpoints
+and put the copies in piece order on both axes. Split the incoming
+weights proportionally and keep the same prices. Extend the blocks
+to the sources in order. Collapsing the refinements preserves every
+covered portion of an edge and takes the test point to the original
+leftward ray. Hence the horizontal tests still hold.
+
+Use $M$ refinements of branching $2^W$ on each axis. Pairs still
+together on either axis at the last step cost at most
+$2\cdot 2^{-MW}\le e/4$. Group the others by first separation
+levels $(j,h)$. On a positive row write $r_{pz}=w_{pz}/\mu_p$ for
+the remaining weights per unit of source mass and put
+\[
+           C_p=\sum_{z\le z'}r_{pz}r_{pz'},\qquad
+           \sum_p\mu_p C_p\le\sum_z\nu_z S(z)\le B .
+\]
+For the first inequality enlarge $r_{pz}$ to $\nu_z$ retaining
+$p\le z$, so the other edge covers $z$.
+
+Order each row's layers by increasing $j$ and then decreasing $h$.
+Between two layers with different $j$ every earlier target is farther
+right. For equal $j$ every earlier target is lower. In either case
+a violation of the other strict comparison makes a comparable pair.
+Remove at most $2\sqrt{C_p}$ per unit of source mass per pair of
+layers to enforce both comparisons. For instance, if abscissae are
+already ordered remove the highest $\sqrt{C_p}$ weight of the earlier
+layer, or all if smaller. A later target conflicting with what remains
+conflicts with this entire removed weight. Such later targets therefore
+have weight at most $\sqrt{C_p}$. When ordinates are already ordered
+remove the leftmost portion instead. Split weights if necessary.
+Apply this successively to the remaining table. The total cost is
+at most $2M^4\sqrt B$ by Cauchy--Schwarz.
+
+In a row the occupied layers now have nondecreasing $j$ and
+nonincreasing $h$, since a strict increase in both forces comparability.
+Thus there are at most $2M-1$ occupied layers. Use consecutive
+half-open price classes of ratio $Q=M^{16}$ starting at the minimum
+price and indexed in increasing order. There are at most $M$ classes.
+On entry to a layer let $i$ be the smallest class index seen in earlier
+layers of the row, taking the largest index when none has been seen.
+An entry of class $\ell$ is regular if $\ell\le i+1$.
+
+\lead{A large increase gives a cheap probe}
+Group irregular entries by $(j,h,i,\ell)$. In each contributing row
+choose an earlier target $v_p$ of class $i$. Raise the source ordinate
+to $y_{v_p}$. This is below all current targets of that row and
+$x_{v_p}$ exceeds their abscissae. At a common point $(x,y)$ of the
+new boxes take the highest raised ordinate $y_{v_p}$ among them.
+Every corresponding original box covers $(x,y_{v_p})$, and
+$x\le x_{v_p}$. Hence the depth is at most $b_{\ell,\min}/Q$,
+where $b_{\ell,\min}$ is the lower class boundary.
+
+The mass $n_\ell$ of the whole class satisfies $b_{\ell,\min}n_\ell\le B$.
+Omit groups of weight at most $e/M^8$ at total cost at most $e/16$,
+since there are at most $M^4$ groups. In the others the logarithm
+in \eqref{eq:rectangle-density} after normalization is at most
+$\log(8M^8/e)=O(L)$. The square of each group weight is at most
+$C BL/Q$. Thus irregular weight costs at most
+$e/16+C M^4\sqrt{BL/Q}\le e/16+C\sqrt{BL}$.
+
+In a layer at most two regular classes have index at least the
+previous minimum. Pay for all lower occupied classes by the decrease
+in that minimum, at most $M$ in the whole row. Each row therefore
+uses at most $5M$ regular triples $(j,h,\ell)$. Give it a copy of
+its source mass per such triple. Their total masses $a_\ell$ by
+class satisfy $\sum_\ell a_\ell\le5M$.
+
+Apply \eqref{eq:opposite-grid} separately to each regular class,
+with its entire target list. Each retained edge occurs just once
+so the horizontal test persists. Normalize source and target masses
+by $a_\ell,n_\ell$ and both weights and prices by $a_\ell n_\ell$.
+The price ratio is at most $M^{16}$ and $W\ge M^{63}$. For regular
+weight $e_\ell$ this gives
+\[
+              e_\ell^2\ll W\log(2M)\mathcal H(M)
+                               a_\ell\sum_{z\in\ell}\nu_z b_z .
+\]
+Cauchy--Schwarz gives a total of $O(\sqrt{MW B\log(2M)\mathcal H(M)})$.
+Use $MW\le2L$, add the discarded terms and absorb $e/4+e/16$.
+This proves \eqref{eq:horizontal-price}.
+
+\lead{From meets to horizontal rays}
+Finally take any table in the definition of $\mathcal P(s)$ with
+parameter $u\le s$ and total weight $\alpha$. The same comparable-pair
+sum over rows is at most $2B$ by the diagonal in \eqref{eq:price-probe}.
+Take marginal medians $X,Y$ of the row weights. Among all targets
+dominating the source, consider the closed northwest and southeast
+quadrants at $(X,Y)$. If either has less than a quarter of the row
+weight, both southwest and northeast quadrants have at least a
+quarter. The comparable pairs therefore bound the total weight of
+these rows by $4\sqrt{2B}$. Either $\alpha^2\le128B$ or the remaining
+rows carry at least half the weight.
+
+Choose a cheapest target $v_p$ in the two opposite quadrants for
+each remaining row, allowing targets with no incident pair. Keep
+rows with a common choice of quadrant of total weight at least
+$\alpha/4$. Exchange axes if necessary to put that quadrant northwest.
+Move each source to $(X,p_y)$ and keep only southeast edges.
+Weight at least $\alpha/16$ survives.
+
+At $(x,y_z)$ with $x\le x_z$ the tested target $z$ belongs to the
+southeast quadrant of every contributing row. Of their chosen
+northwest targets take the rightmost $v_p$. Its abscissa is at least
+every contributing original source abscissa and at most $x$, while
+$y_{v_p}\ge y_z$ and $b_{v_p}\le b_z$. Hence all corresponding
+original boxes contain $z\wedge v_p$. By \eqref{eq:price-probe}
+the horizontal test holds with prices $2b_z$. Apply
+\eqref{eq:horizontal-price} with $M=u$ and use monotonicity of
+$\mathcal H$ to obtain the last estimate in \eqref{eq:entropy-prices}.

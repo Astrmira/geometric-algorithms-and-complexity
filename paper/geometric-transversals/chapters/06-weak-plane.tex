@@ -11,7 +11,9 @@ Problem~2 in \cite[Section~47.6]{MV17} asks for the order of growth.
 Already in the plane the powers of $R$ in the two estimates differ.
 
 \begin{theorem}[Planar convex sets]\label{thm:weak-plane}
-Use binary logarithms and let $\log^{(j)}$ denote $j$ iterations.
+Use binary logarithms, put $\ell_0(t)=t$,
+$\ell_{i+1}(t)=\log(2\ell_i(t))$ for $t\ge1$, and denote ordinary
+iteration by $\log^{(j)}$.
 Put
 \[
        \beta=\frac{7869}{4000}=1.96725,\qquad
@@ -20,8 +22,15 @@ Put
 For all sufficiently large $R$,
 \[
  R G(R)\ll f_2(R)\ll R^{3/2}\log R\,
-                \sqrt{\log^{(2)}R\,\log^{(4)}R}.
+                \sqrt{\log^{(2)}R\,\log^{(5)}R}\,\log^{(7)}R.
 \]
+More generally, fix an integer $a\ge0$ and $\xi>0$, and put
+\[
+       g_b(t)=\left(\prod_{i=0}^{a-1}\ell_{b+2i}(t)\right)
+                                   \ell_{b+2a}(t)^{1+\xi}.
+\]
+Then $f_2(R)\ll_{a,\xi}R^{3/2}\ell_1(R)\sqrt{\ell_2(R)g_5(R)}$.
+The displayed example takes $a=1$ and $\xi=1$.
 Restricting the sample to the integer square $[-2^{b_*},2^{b_*}]^2$
 still gives a lower bound $\Omega(R\min\{b_*,G(R)\})$ whenever
 $b_*\ge C\log R$ for a sufficiently large absolute $C$.

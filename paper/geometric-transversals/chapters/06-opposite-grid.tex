@@ -1,0 +1,140 @@
+\lead{Two refining partitions}
+We turn to the last estimate of \eqref{eq:entropy-prices}.
+Here we need a second subdivision in which \emph{both} partitions
+refine. Let $X_0,\ldots,X_M$ and $Y_0,\ldots,Y_M$ be interval
+partitions of the two axes, with at most $2^W$ children per block
+and $W\ge M^{60}$. The targets have the same probability $\nu$ at
+every layer $(j,h)\in[M]^2$. Each layer has its own source list
+of mass $m_{jh}$, with $\sum m_{jh}=1$. The pair weights are bounded
+by the products of the corresponding endpoint masses. Each pair
+$p\le z$ at layer $(j,h)$ first separates in $X_j$ and $Y_h$,
+so its endpoints share a parent cell
+$P=X_{j-1}(x_z)\times Y_{h-1}(y_z)$.
+
+Let $S$ denote the total depth and $e$ the total weight. For this
+grid suppose prices of ratio at most $M^{16}$ satisfy
+\[
+              S(x,y_z)\le b_z\quad(x\le x_z),\qquad B=\sum_z\nu_z b_z .
+\]
+We claim
+\begin{equation}\label{eq:opposite-grid}
+                   e^2\ll WB\log(2M)\mathcal H(M).
+\end{equation}
+Indeed $D=\max b_z\le M^{16}B$ bounds all depths. At any point
+covered, go up to the lowest top side among boxes covering it and
+use the test at that target. Assume $B<1$, since $e\le1$. Put
+$\lambda=\sqrt B$ and $N(P)=\nu(P)$. Retain only parents with
+\[
+                           \lambda\le N(P)\le2^{3W}\lambda .
+\]
+Lighter cells cost at most $\lambda$ after summing over sources.
+In any one layer at most $2^{-3W}/\lambda$ cells are heavier.
+In each such cell all pairs are pierced at the at most $2^{2W}$
+intersections of child boundaries, taking the first coordinates
+of the new blocks. The total cost is at most
+$M^2 2^{-W}D/\lambda=O(\lambda)$.
+
+In each retained layer move the sources to the first coordinates
+of the next children on both axes. This move only shrinks the
+boxes. All depths below are for the resulting boxes.
+
+\lead{Increments along chains}
+Let $S_{jh}$ count all layers $j'\ge j,\ h'\le h$. With zero
+boundary values at $j=M+1$ or $h=0$, put
+\[
+ \begin{aligned}
+ A_{jh}(x,y)&=\max_{v\le x,\ v\in X_{j-1}(x)} S_{jh}(v,y),\\
+ F_{jh}(x,y)&=\max_{v\le x,\ v\in X_{j-1}(x)} S_{j+1,h-1}(v,y),\\
+ d_{jh}&=A_{jh}-A_{j+1,h-1}.
+ \end{aligned}
+\]
+Then $A_{j+1,h-1}\le F_{jh}\le A_{jh}$. In a parent cell $F_{jh}$
+is nondecreasing in $x$ and nonincreasing in $y$, since the old
+bottom edges begin at blocks of $Y_{h-1}$ or coarser partitions.
+The horizontal test gives $A_{jh}(z)\le b_z$.
+
+Order the layers by strict decrease of $j$ and strict increase of
+$h$. For any predecessor $(j',h')$ of $(j,h)$ we have
+$A_{j'h'}\le A_{j+1,h-1}$. Along any chain the increments at $z$
+therefore sum to at most $b_z$. In an intersecting family of the
+current layer let $z^x,z^y$ minimize the respective coordinates.
+Its weight $w$ satisfies
+\[
+ \begin{aligned}
+ w&\le A_{jh}(z^y)-A_{j+1,h-1}(z^x)\\
+  &\le F_{jh}(z^y)-F_{jh}(z^x)+d_{jh}(z^x)+d_{jh}(z^y).
+ \end{aligned}
+\]
+To see this choose $v$ attaining the old maximum at $z^x$, using
+$x_{z^x}$ when the old family is empty. The left edges begin
+at $X_j$ blocks. Every box of the family still covers $(v,y_{z^y})$.
+Moving down in the parent cell cannot lower the old depth, and this
+point is available for the maximum at $z^y$.
+
+\lead{Coordinate costs along antichains}
+At a positive-mass target $z$ in a retained parent $P$, let $P_x,P_y$
+be the cells containing $z$ after refining just the indicated axis
+by one step. Set
+\[
+ r_{jh}(z)=\max\left\{\frac WM,\,
+       \min\left(W,\log\frac{N(P)}{N(P_x)},\log\frac{N(P)}{N(P_y)}\right)\right\}.
+\]
+On an antichain both indices can be ordered nondecreasingly, so
+there are fewer than $2M$ terms. Each next parent refines at least
+one of the two preceding child strips. Therefore the inner minimum
+is bounded by the logarithmic mass drop to the next parent. These
+drops sum to at most $3W$ by the retained range. The final term
+adds at most $W$ and all the floors add at most $2W$. Thus the
+sum on any retained antichain is at most $6W$.
+
+Let $\tau=D/M^{18}$ and $d'_{jh}=\max(\tau,d_{jh})$. The sum on any
+chain is at most $b_z+M\tau\le2b_z$. At $z$ give each retained layer
+a half-open interval of length $d'_{jh}(z)$ that starts at the maximum
+right endpoint of its strict predecessors, or zero if it has none.
+The chain bound puts these intervals in $[0,2b_z]$. At any position
+the intervals covering it come from an antichain. Integrating the
+antichain estimate gives
+\begin{equation}\label{eq:grid-product}
+           \sum_{j,h\ \mathrm{retained}}d'_{jh}(z) r_{jh}(z)\le12 b_z W .
+\end{equation}
+Retention uses only the parent, even for a target with no incoming
+edge in that layer.
+
+\lead{Summing over the grid}
+In each parent divide $[0,D]$ into $M^{18}$ equal bands of $F_{jh}$.
+As before, assign internal endpoints to the upper band. By
+\eqref{eq:V3} with axes exchanged, crossing pairs have weight at most
+\[
+  4M^{18}\sum_{j,h}\sqrt{D m_{jh}}
+       \le4M^{19}\sqrt D\le4M^{27}\sqrt B\le4\sqrt{WB}.
+\]
+In each parent and band group the targets by $d'_{jh}$ into
+$O(\log(2M))$ dyadic classes, each with upper endpoint $t$ at most
+twice its members. Subdivide by which term attains the inner minimum
+in $r_{jh}$, breaking ties once. The intersecting family estimate
+gives depth at most $\tau+2t\le3t$ for each piece.
+
+In the first-coordinate case move each target abscissa to the start
+of its $X_j$ strip. Since sources start at strip boundaries, the
+boxes only shrink. Under the normalized target law of this piece
+the new coordinate entropy is at most
+\[
+                   \mathbb E\log\frac{N(P)}{N(P_x)}
+                           \le\mathbb E r_{jh}.
+\]
+Indeed the strip probabilities in the entire parent give a reference
+law for the cross-entropy inequality. Use the other axis in the
+second-coordinate case. When the minimum is $W$ use either axis,
+since the projected support has at most $2^W$ elements.
+
+Apply the definition of $\mathcal H(M)$ with the projected targets
+as the first list. Since $r_{jh}\ge W/M\ge1$, for source mass $a$
+and piece weight $e_0$ this gives
+\[
+          e_0^2\ll\mathcal H(M)\,a
+             \sum_{z\ \mathrm{in\ the\ piece}}\nu_z d'_{jh}(z)r_{jh}(z).
+\]
+All the $a$ sum to $O(\log(2M))$ by the class count and disjointness
+of parents and bands in each layer. Each target belongs to at most
+one piece per layer. Cauchy--Schwarz and \eqref{eq:grid-product}
+prove \eqref{eq:opposite-grid}.
