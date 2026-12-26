@@ -439,6 +439,7 @@ $$
 | [one_sided_angular_windows.py](one_sided_angular_windows.py) | 1668–1670　19,683 组五区间，11,376 次跨段误差比较，3,840 个上链样本和 600 个退化梯形 |
 | [floored_rank_cuts.py](floored_rank_cuts.py) | 1671–1674　10,236 个出界格、6,080 次双坐标质量比较、10,064 组分离记录，另核对各档费用和两侧平衡 |
 | [local_triangle_and_cluster_counts.py](local_triangle_and_cluster_counts.py) | 1675–1678　闭三角形与标记平局、分色前后共同邻居数、重格计费、近点包围及对数指数 |
+| [explicit_projective_motion.py](explicit_projective_motion.py) | 1679–1681　非零残差下的矩阵运动、混合迹、极化及明示指数的逐项余量 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
