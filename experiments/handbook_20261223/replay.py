@@ -73,7 +73,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "compressed_witnesses_and_rank_blocks",
          "local_motion_rank_and_unequal_degrees",
          "multiple_translation_decompositions",
-         "gaussian_translation_entropy")
+         "gaussian_translation_entropy",
+         "closure_labels_and_slow_growth")
 
 
 def main():
