@@ -71,7 +71,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "secant_seed_cost",
          "prescribed_leaves_and_scale_costs",
          "compressed_witnesses_and_rank_blocks",
-         "local_motion_rank_and_unequal_degrees")
+         "local_motion_rank_and_unequal_degrees",
+         "multiple_translation_decompositions")
 
 
 def main():
