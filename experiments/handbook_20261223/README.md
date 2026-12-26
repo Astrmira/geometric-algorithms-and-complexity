@@ -460,6 +460,7 @@ $$
 | [strip_and_direction_transfer.py](strip_and_direction_transfer.py) | 1719–1720　直带扩张、方向分量、固定点可任选三角形与前驱块间距 |
 | [all_steps_sum_difference.py](all_steps_sum_difference.py) | 1721　逐步反读熵界、差值重数与射影维数指数 |
 | [denominator_group_incidence.py](denominator_group_incidence.py) | 1722　组内关联上界、删项后的组数与六步重数估计 |
+| [two_terminal_steps.py](two_terminal_steps.py) | 1723　末两步的共享熵、反向分布及射影维数幂 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
