@@ -88,7 +88,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "denominator_group_incidence",
          "two_terminal_steps",
          "projective_quantile_recursion",
-         "projective_sector_and_flag_selection")
+         "projective_sector_and_flag_selection",
+         "thickened_flags_and_coarse_incidence")
 
 
 def main():

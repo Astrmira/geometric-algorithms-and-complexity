@@ -463,6 +463,7 @@ $$
 | [two_terminal_steps.py](two_terminal_steps.py) | 1723　末两步的共享熵、反向分布及射影维数幂 |
 | [projective_quantile_recursion.py](projective_quantile_recursion.py) | 1724　分位数递推、球壳半径指数及两侧局部冲突 |
 | [projective_sector_and_flag_selection.py](projective_sector_and_flag_selection.py) | 1725–1726　扇区质量指数、两段共点间距与冲突对计数 |
+| [thickened_flags_and_coarse_incidence.py](thickened_flags_and_coarse_incidence.py) | 1727–1728　近点对、加厚重数及多尺度全部近关联的整数复核 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
