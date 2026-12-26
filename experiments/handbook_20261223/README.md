@@ -468,6 +468,7 @@ $$
 | [denominator_walk_energy.py](denominator_walk_energy.py) | 1731–1732　交替和支撑、加法能量、互异移位路径与射影维数指数 |
 | [opposite_walks_and_intersecting_strips.py](opposite_walks_and_intersecting_strips.py) | 1733–1735　反向链的精确熵式、同差配对、相交带计数和射影维数门槛 |
 | [preceding_position_and_displacement.py](preceding_position_and_displacement.py) | 1736　前置一步、奇数步反向、共同移位与 $34/167$ |
+| [concave_turns_and_area_progressions.py](concave_turns_and_area_progressions.py) | 1737–1738　凹行换向与两段共同面积档、同差格心对和等差数列重数 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
