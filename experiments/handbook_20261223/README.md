@@ -476,6 +476,7 @@ $$
 | [seven_step_clock_and_moments.py](seven_step_clock_and_moments.py) | 1746–1747　两段时刻的有符号展开、七步行列式、同一集合的平移数和旧分解穷举 |
 | [mixed_displacement_endpoints.py](mixed_displacement_endpoints.py) | 1748–1749　两种联合律的换向、任意首端的终止式及射影整数像的维数门槛 |
 | [two_offsets_in_the_seven_step_moment.py](two_offsets_in_the_seven_step_moment.py) | 1750　七种偏移下 232 项条件熵及条件互信息的分数消元 |
+| [fixed_positions_and_mixed_translation_moments.py](fixed_positions_and_mixed_translation_moments.py) | 1751–1752　四列混合矩与逐步已知位置的两组条件熵证书 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
