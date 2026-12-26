@@ -61,7 +61,9 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "weighted_overlaps_lattice_rectangles_and_joint_residues",
          "marked_incidence_rectangles_and_pair_directions",
          "cubic_entropy_and_incidence_spectrum",
-         "digit_routing_and_substitution_trees")
+         "digit_routing_and_substitution_trees",
+         "ancestor_intervals", "opposite_grids", "adaptive_cells", "simultaneous_secant_cuts",
+         "angular_rows_and_scale_transfer")
 
 
 def main():
