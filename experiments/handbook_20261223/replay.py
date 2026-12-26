@@ -75,7 +75,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "multiple_translation_decompositions",
          "gaussian_translation_entropy",
          "closure_labels_and_slow_growth",
-         "ordered_cores_and_label_growth")
+         "ordered_cores_and_label_growth",
+         "small_dense_sets_and_local_rank")
 
 
 def main():
