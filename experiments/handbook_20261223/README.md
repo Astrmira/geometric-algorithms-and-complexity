@@ -449,6 +449,7 @@ $$
 | [multiple_translation_decompositions.py](multiple_translation_decompositions.py) | 1697–1698　同时抽取三列时的条件熵与多拆法下界有理证书 |
 | [gaussian_translation_entropy.py](gaussian_translation_entropy.py) | 1699–1700　高斯熵极限的有理数界与模素数读数的秩计数 |
 | [closure_labels_and_slow_growth.py](closure_labels_and_slow_growth.py) | 1701–1703　不交子图替换、稳定编号的入边、增长门槛与两类次数预算 |
+| [ordered_cores_and_label_growth.py](ordered_cores_and_label_growth.py) | 1704–1705　最小子图的顺序、删边后的图距离邻域与提前执行独立传播 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
