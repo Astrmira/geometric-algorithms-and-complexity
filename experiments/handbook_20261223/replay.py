@@ -79,7 +79,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "small_dense_sets_and_local_rank",
          "overlapping_activation",
          "opposite_translation_and_outer_chords",
-         "cluster_extreme_pairs")
+         "cluster_extreme_pairs",
+         "common_unit_and_projective_bins")
 
 
 def main():
