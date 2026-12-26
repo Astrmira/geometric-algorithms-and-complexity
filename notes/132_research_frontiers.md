@@ -10,6 +10,8 @@
 
 [专著计划](../docs/monograph-plan.md#execution)维护先后次序。当前优先研究[手册第 2 问](../docs/results.md#r06p)的任意凸集弱网。第 7 问的[任意固定维数存在性](../docs/results.md#r17z)和[加权推论](../docs/results.md#r17a)已入第 17 章。构造时间另列。第 8、9 问分别见第 10、3 章。[跨问题表](164_cross_problem_map.md)保留原先研究的思路与限制。
 
+第 2 问的平面主幂仍分离。[网格与价格递推](1647_a_fifth_iterated_logarithm_for_planar_weak_nets.md#main)给出任意有限概率的 $O(R^{3/2}\log R\sqrt{\log^{(2)}R\,\log^{(5)}R}\,\log^{(7)}R)$ 上界，$\log^{(j)}$ 表示迭代。[同一终点付费的反例](1648_a_joint_price_and_coordinate_information_bound_fails.md#main)限制一种局部估计。即便完全去掉价格分档的损失，当前几何递推仍保留 $R^{3/2}$。
+
 **长期目标 [B1](#b1) 的最坏情形精确判定。** 具体目标是对任意最大度至多三的简单图，找出能保住最优顶点覆盖的少量局部选择，同时把每个递归子问题缩小一个固定比例。它可以直接联系到 3-SAT。研究不依赖平面装置拼接、种植检测或几何强网的后续问题。
 
 | 工作 | 下一次要交付的结果 | 独立复核 |
