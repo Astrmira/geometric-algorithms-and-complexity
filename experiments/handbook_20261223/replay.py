@@ -99,7 +99,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "reserved_carries_and_ordered_slope_tags",
          "four_positions_and_reversed_slopes",
          "two_strip_displacement_smoothing",
-         "seven_step_clock_and_moments")
+         "seven_step_clock_and_moments",
+         "mixed_displacement_endpoints")
 
 
 def main():

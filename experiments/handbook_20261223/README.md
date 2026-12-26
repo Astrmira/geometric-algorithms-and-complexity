@@ -474,6 +474,7 @@ $$
 | [four_positions_and_reversed_slopes.py](four_positions_and_reversed_slopes.py) | 1742–1743　四个普通位置、反向斜率、补齐代价和单集合检验 |
 | [two_strip_displacement_smoothing.py](two_strip_displacement_smoothing.py) | 1744–1745　条件重抽、两步位移、五步递推与射影维数指数 |
 | [seven_step_clock_and_moments.py](seven_step_clock_and_moments.py) | 1746–1747　两段时刻的有符号展开、七步行列式、同一集合的平移数和旧分解穷举 |
+| [mixed_displacement_endpoints.py](mixed_displacement_endpoints.py) | 1748–1749　两种联合律的换向、任意首端的终止式及射影整数像的维数门槛 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
