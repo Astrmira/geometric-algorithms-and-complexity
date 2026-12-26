@@ -64,7 +64,7 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "digit_routing_and_substitution_trees",
          "ancestor_intervals", "opposite_grids", "adaptive_cells", "simultaneous_secant_cuts",
          "angular_rows_and_scale_transfer", "one_sided_angular_windows",
-         "floored_rank_cuts")
+         "floored_rank_cuts", "local_triangle_and_cluster_counts")
 
 
 def main():

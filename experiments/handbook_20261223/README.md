@@ -20,7 +20,7 @@
 | [1237](../../notes/1237_a_planar_weak_net_lower_bound_by_choosing_free_positions_on_each_line.md) | $X^2 T^\eta$ | 逐线改变时刻，提升后在每个给定方向内保持直线不交，不再需要变宽预留 |
 | [1508](../../notes/1508_an_exponent_below_two_in_the_planar_weak_net_lower_bound.md#main) | $X^{1.96725}$ | 条件频数按列计费，只需一个正号列的平方项，公用线性形式保住两种编号及各行平移 |
 
-当前任意平面有限概率的[无条件上界](../../notes/1674_balancing_the_two_costs_below_the_square_root_of_a_logarithm.md#main)为 $O(R^{3/2}(\log R)^{1/2-\delta})$，其中 $\delta>0$ 为绝对常数。下文保留早期估计及其适用范围。
+当前任意平面有限概率的[无条件上界](../../notes/1678_a_power_of_the_logarithm_below_three_halves_in_planar_weak_nets.md#main)为 $O(R^{3/2}/(\log(2R))^\delta)$，其中 $\delta>0$ 为绝对常数。下文保留早期估计及其适用范围。
 
 [几何转移复核](sources/transfer-review.md)说明从整数记录到真实点集和外部刺点的步骤。平面上界在 [1088](../../notes/1088_a_common_distribution_of_partitions_for_convex_sets_spanning_a_slab.md)、[1089](../../notes/1089_two_angular_orders_and_one_cut_for_a_whole_type.md)、[1090](../../notes/1090_an_improved_logarithmic_factor_in_the_planar_weak_net_bound.md) 降至 $O(R^{3/2}(\log R)^{3/2}\sqrt X)$。先给所有基边选一份随机分割分布，再按左右角序的共同档号分配凸集的访问次数。
 
@@ -438,6 +438,7 @@ $$
 | [angular_rows_and_scale_transfer.py](angular_rows_and_scale_transfer.py) | 1660–1667　128,000 次小权重比较，127,218 组三行秩比较，120 组有理解，7,680 个抽样子集，106,598 次竖直平移及 49,017 次内插比较 |
 | [one_sided_angular_windows.py](one_sided_angular_windows.py) | 1668–1670　19,683 组五区间，11,376 次跨段误差比较，3,840 个上链样本和 600 个退化梯形 |
 | [floored_rank_cuts.py](floored_rank_cuts.py) | 1671–1674　10,236 个出界格、6,080 次双坐标质量比较、10,064 组分离记录，另核对各档费用和两侧平衡 |
+| [local_triangle_and_cluster_counts.py](local_triangle_and_cluster_counts.py) | 1675–1678　闭三角形与标记平局、分色前后共同邻居数、重格计费、近点包围及对数指数 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
