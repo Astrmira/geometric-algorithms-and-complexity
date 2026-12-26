@@ -77,7 +77,48 @@ def verify_digits(base, width, copies):
     return seen, count, largest, peak
 
 
+def verify_side_sizes():
+    """不使用渐近记号，验证二进对数为整数的各档副本数、容量与边数。"""
+    cases = used = stars = 0
+    for n in range(1, 16):
+        for m in range(1, 16):
+            # 根标号到全部叶及指定叶上的其余标号。
+            root = [(x, 0) for x in range(n)]
+            others = [(0, z) for z in range(1, m)]
+            assert len(root) + len(others) == n + m - 1
+            assert matching(root) == matching(root[:1] + others) == 1
+            stars += 1
+    for k in (2, 3, 4, 7, 11):
+        h = k // 2
+        for span in range(1, 61):
+            n = k << span
+            for m in [k + 1, n // 2, n, 2 * n, n * span, 10 * n * span]:
+                if m <= k:
+                    continue
+                b = 4 + (8 * n * span + m - 1) // m
+                d = 0
+                while b ** (2 * (d + 1)) <= n // k:
+                    d += 1
+                cases += 1
+                if d < 2:
+                    assert n // k < b ** 4
+                    continue
+                leaves = h * b ** d
+                ancestors = h * d * b ** (d - 1)
+                copies = n // leaves
+                assert 2 * leaves <= n
+                assert n <= 2 * copies * leaves <= 2 * n
+                assert 8 * n * ancestors <= m * leaves
+                assert copies * ancestors <= m
+                assert copies * leaves * h * d == copies * ancestors * h * b
+                used += 1
+    assert used
+    return cases, used, stars
+
+
 def main():
+    cases, used, stars = verify_side_sizes()
+    print(f"核验两侧参数 {cases} 组，其中多层构造 {used} 组，森林取等构造 {stars} 组。")
     places = total = 0
     for base, width, copies in [(2, 2, 1), (3, 2, 2), (2, 5, 3), (3, 4, 1),
                                 (4, 3, 2), (4, 4, 1), (5, 5, 1)]:

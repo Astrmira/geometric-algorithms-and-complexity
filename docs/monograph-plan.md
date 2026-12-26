@@ -451,10 +451,10 @@ $$
 
 ### 2　从矩形的外部刺点走向一般凸集
 
-当前基准是[定理 6.3](results.md#r06p)。记 $R=1/\varepsilon$，括号上标表示迭代，则
+当前基准是[定理 6.3](results.md#r06p)。记 $R=1/\varepsilon$，$\log^* R$ 是把 $R$ 取二进对数至不大于一所用的次数。由[新的价格递推结果](../notes/1651_a_log_star_loss_for_planar_weak_nets.md#main)，存在绝对常数 $A>1$ 使
 $$
  R\frac{(\log R)^4}{(\log\log R)^{7869/4000}}
- \ll f_2(R) \ll R^{3/2}\log R\sqrt{\log^{(2)}R\,\log^{(5)}R}\,\log^{(7)}R.
+ \ll f_2(R) \ll R^{3/2}\log R\sqrt{(\log\log R)A^{\log^* R}}.
 $$
 [三维](results.md#r06w)和[六维起](results.md#r06u)给出一般上界，[五维](results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](results.md#r06e)的等价性只用于指定五维测试。[排列耦合](results.md#r06c)在分块类成立，推广到任意排列将给出 $O(R^{3/2}\log R\sqrt{\log\log R})$。要降低 $3/2$ 还需改进平面几何递推或换一种构造。后面的研究路径记录中，早期较弱参数以这里的定理为准。
 
@@ -569,7 +569,7 @@ $$
 
 **早期的四重对数界。** 记 $\log^{(i)}$ 为第 $i$ 次迭代对数。[纵向最大覆盖权的增量](../notes/1470_charging_intersecting_rectangle_layers_to_increments_of_a_vertical_maximum.md#main)给出[只计起点横坐标熵的矩形估计](../notes/1471_a_one_sided_entropy_bound_for_rectangle_selection_with_a_triply_logarithmic_loss.md#main)，只损失密度倒数的三重对数。[沿树相加](../notes/1472_a_fourth_iterated_logarithm_in_the_planar_weak_net_bound.md#main)将任意平面点集的弱网上界改进为 $O(R^{3/2}\log R\sqrt{\log^{(2)}R\,\log^{(4)}R})$。另见[反序尾号构造的精确深度](../notes/1468_why_independent_reversed_tags_do_not_separate_rectangle_depths.md#main)和[两轴分位的同时耦合](../notes/1469_coupling_opposite_coordinate_partitions_for_rectangle_selection.md#main)。树分割上下界相差至多序号数的三重对数，手册第 2 问紧阶仍开放。
 
-**矩形选择的证明和剩余问题。** [两次相邻排序](../notes/1473_a_local_matching_bound_on_each_vertical_cut_by_two_adjacent_sorts.md#main)在每条竖直割线上给出匹配，导出[密度界的独立证明和两端矩估计](../notes/1474_an_elementary_density_bound_and_endpoint_moments_for_rectangle_selection.md#main)。[多组位逆序](../notes/1475_sharp_moment_loss_for_a_certificate_at_an_unspecified_target.md#main)说明，若允许相交子族任选一个终点支付，矩估计的损失已紧。保留两个指定极值终点后，可用[双终点耦合](../notes/1476_rectangle_selection_tested_at_the_coordinate_minimum_of_two_coupled_targets.md#main)表述更强的问题。[排列条件的推论](../notes/1477_from_permutation_couplings_to_the_sharp_order_of_tree_marks_a_conditional_reduction.md#main)给出树分割紧阶的充分条件。该条件在一般排列上仍开放。[新的无条件上界](../notes/1647_a_fifth_iterated_logarithm_for_planar_weak_nets.md#main)只用有界价格比的估计。
+**矩形选择的证明和剩余问题。** [两次相邻排序](../notes/1473_a_local_matching_bound_on_each_vertical_cut_by_two_adjacent_sorts.md#main)在每条竖直割线上给出匹配，导出[密度界的独立证明和两端矩估计](../notes/1474_an_elementary_density_bound_and_endpoint_moments_for_rectangle_selection.md#main)。[多组位逆序](../notes/1475_sharp_moment_loss_for_a_certificate_at_an_unspecified_target.md#main)说明，若允许相交子族任选一个终点支付，矩估计的损失已紧。保留两个指定极值终点后，可用[双终点耦合](../notes/1476_rectangle_selection_tested_at_the_coordinate_minimum_of_two_coupled_targets.md#main)表述更强的问题。[排列条件的推论](../notes/1477_from_permutation_couplings_to_the_sharp_order_of_tree_marks_a_conditional_reduction.md#main)给出树分割紧阶的充分条件。该条件在一般排列上仍开放。[新的无条件上界](../notes/1651_a_log_star_loss_for_planar_weak_nets.md#main)只用有界价格比的估计。
 
 **排列耦合的必要结构。** [包含森林](../notes/1478_a_strictly_later_hit_from_a_forest_of_unserved_intervals.md#main)保证一次严格晚到的命中。[逐点删去](../notes/1479_a_leave_one_out_criterion_for_permutation_couplings_and_an_alternating_obstruction.md#main)给出可以放大命中质量的充分条件和一族反例。[链生成函数](../notes/1480_a_grid_of_pair_masses_from_the_generating_function_of_chains.md#main)给出依赖链数的局部估计。若一般条件失败，同一行的固定规模随机样本必须以高概率呈现[间距分离](../notes/1481_widely_separated_triples_in_any_obstruction_to_the_permutation_coupling.md#main)和[先降后升的价格](../notes/1482_projecting_sources_between_two_probes_forces_valley_order_and_empty_strips.md#main)，并排除整张表上若干条带内的低价终点。反例针对两种具体规则，一般条件仍开放。
 
@@ -629,9 +629,9 @@ $$
 
 **排列耦合的两类封闭性。** [互补前缀下的跨层运输](../notes/1637_simultaneous_delayed_marks_for_all_switches_of_a_mixed_radix_permutation.md#main)在每列五份预算内实现全部局部数位表。[按时间和高度划分例外](../notes/1638_counting_the_exceptions_of_a_delayed_mark_by_two_digit_scales.md#main)给出[混合进制封闭性](../notes/1639_closure_of_the_permutation_coupling_bound_under_mixed_radix_switches.md#main)，常数与位数无关。即使数位反转加递增副本，[限制最近合格列作证](../notes/1640_a_necessary_lookback_among_eligible_columns_even_for_digit_reversal.md#main)也会损失无界因子。另用[连续高度段和单调块](../notes/1641_delayed_marks_for_complete_ordinate_intervals_and_ordered_blocks.md#main)处理[任意深度的替换树](../notes/1642_permutation_couplings_for_substitution_trees_of_unbounded_depth.md#main)，只要求每个商排列能分成固定条数的单调子列。两类结果都没有覆盖任意排列。
 
-**一般平面上界。** [带下限的坐标熵](../notes/1644_entropy_with_a_floor_from_a_bounded_price_range.md#main)把所需的价格比与坐标总数分开。[两套细分](../notes/1645_opposite_grids_and_the_product_of_depth_and_coordinate_cost.md#main)中，最大值增量沿链相加，较小的坐标代价沿反链相加。[逐行整理价格档](../notes/1646_ordering_the_price_classes_in_each_row.md#main)给出递推，推出任意平面有限概率的[无条件上界](../notes/1647_a_fifth_iterated_logarithm_for_planar_weak_nets.md#main) $O(R^{3/2}\log R\sqrt{\log^{(2)}R\,\log^{(5)}R}\,\log^{(7)}R)$。这里 $\log^{(i)}$ 表示迭代。根号中的五重对数及外面的七重对数仍有改进空间，主幂仍是 $3/2$。
+**一般平面上界。** [带下限的坐标熵](../notes/1644_entropy_with_a_floor_from_a_bounded_price_range.md#main)把所需的价格比与坐标总数分开。[两套细分](../notes/1645_opposite_grids_and_the_product_of_depth_and_coordinate_cost.md#main)中，最大值增量沿链相加，较小的坐标代价沿反链相加。[逐行整理价格档](../notes/1646_ordering_the_price_classes_in_each_row.md#main)给出了[五重对数界](../notes/1647_a_fifth_iterated_logarithm_for_planar_weak_nets.md#main)。[逐列合并纵向区间](../notes/1649_adaptive_ordinate_partitions_and_intervals_of_common_cells.md#main)后，两端同格的层数构成区间。按区间长度求和可[去掉价格递推前的对数因子](../notes/1650_reducing_the_price_range_without_a_logarithmic_loss.md#main)。于是任意平面有限概率的[上界](../notes/1651_a_log_star_loss_for_planar_weak_nets.md#main)为 $O(R^{3/2}\log R\sqrt{(\log\log R)A^{\log^* R}})$。其中 $A>1$ 为绝对常数，$\log^* R$ 为把 $R$ 取二进对数至不大于一所用的次数。剩余因子比固定次数迭代对数的任意正幂都慢，但仍未得到统一价格界，主幂仍是 $3/2$。
 
-**两种局部限制。** [祖先路径与区间的乘积](../notes/1643_the_sharp_matching_bound_for_ancestor_paths_times_intervals.md#main)在每点匹配数为二时已经允许 $\Theta(N\log N/\log\log N)$ 条边。[带分隔位的逆序表](../notes/1648_a_joint_price_and_coordinate_information_bound_fails.md#main)表明，同一终点的价格乘以横坐标信息可能少算一个对数因子。两者都未排除一般排列的耦合界。
+**两种局部限制。** [祖先路径与区间的乘积](../notes/1503_a_sharp_local_matching_bound_for_upward_paths_times_intervals.md#main)在每点匹配数为二时已经允许 $\Theta(N\log N/\log\log N)$ 条边。[分别固定两侧标号数](../notes/1643_the_sharp_matching_bound_for_ancestor_paths_times_intervals.md#unbalanced)可确定不平衡时的紧阶，单向高度且局部匹配数为一时恰为森林的边数上界。[带分隔位的逆序表](../notes/1648_a_joint_price_and_coordinate_information_bound_fails.md#main)表明，同一终点的价格乘以横坐标信息可能少算一个对数因子。两者都未排除一般排列的耦合界。
 
 [笔记 280](../notes/280_transverse_tables_and_projected_products_of_simplices.md) 把上述唯一表示条件化为单形直积投影的顶点保留，确定三元位置的精确数目。由[笔记 281](../notes/281_preserving_skeleta_when_adding_segment_factors.md) 的线段扩张引理，$r\ge1$ 个维数 $n_i\ge2$ 的单形与任意 $s$ 条线段的直积，允许改变实现时可投影到至多 $2k+r+1$ 维并保留 $k$ 维及以下骨架。在 $k\le\sum_i\lfloor(n_i-2)/2\rfloor+\max(0,\lfloor(s-1)/2\rfloor)$ 时匹配 [MPP 的下界](https://arxiv.org/pdf/0908.4177#page=26)。更高骨架的全参数最小维数与弱网的紧阶分别待定。
 

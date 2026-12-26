@@ -3,6 +3,8 @@
 2026-12-26 UTC · 手册第 2 问 · [参数树](1420_from_spanning_bases_to_separating_cuts_in_a_tree.md#english) · [两次相邻排序](1473_a_local_matching_bound_on_each_vertical_cut_by_two_adjacent_sorts.md#main) · [English proof](#english)
 
 <a id="main"></a>
+[笔记 1503](1503_a_sharp_local_matching_bound_for_upward_paths_times_intervals.md#main)已给出固定总标号数时的紧阶。第 1 至 4 节在单向高度模型重述该结果，补明二叉化。第 5 节分别固定两侧标号数，并给出 $k=1$ 的精确值。
+
 ## 1　树上的局部匹配
 
 在有限有根树的叶上放 $n$ 个标号 $x$，在任意结点放 $m$ 个标号 $z$，允许共址。每个标号另有实数高度 $y$。二分简单图中的边 $xz$ 要求 $z$ 是 $x$ 的祖先（可相等），且 $y_x\le y_z$。它代表集合
@@ -67,10 +69,34 @@ $$
 
 此处的反例只针对用局部匹配控制边数的第一步。一个星形可以有很大总权重。特别是取 $b=d$ 且不复制时，若两列分别均匀、各边取端点概率的乘积，密度为 $d/n$，最大深度在 $d/n^2$ 与 $2d/n^2$ 之间。下界来自一个祖先标号的全部边，上界来自两个星心。它没有推翻带权深度界，也没有增加[参数树实际标记数](1420_from_spanning_bases_to_separating_cuts_in_a_tree.md#english)的已知下界。
 
+<a id="unbalanced"></a>
+## 5　两侧标号数分别固定时的紧阶
+
+**定理 3。** 设 $n,m\ge1$，$F(n,m,k)$ 是上述单向高度模型中固定两侧大小时的最大边数。允许任意树或只允许二叉树，两者都满足
+
+* $F(n,m,1)=n+m-1$。
+* $k\ge\min(n,m)$ 时 $F(n,m,k)=nm$。
+* 对 $2\le k<\min(n,m)$，令 $L=\log(n/k)$，$Z=nL/m$，则
+$$
+          F(n,m,k)\asymp k\left(n+m+
+                     \frac{nL}{\log(2+Z)}\right).
+$$
+
+**证明。** 局部匹配数为一时，图无环。若有环，在环上取所在结点最深的祖先标号 $z$。它在环上的两个叶邻居记为 $x,x'$，设 $y_x\le y_{x'}$。从 $x'$ 到环上另一个祖先标号的路径必经 $z$ 所在结点。该边与 $xz$ 在该结点的高度 $y_{x'}$ 处构成二匹配。故边数至多 $n+m-1$。把一个祖先标号放在根并连到所有叶，其余祖先标号放在一个指定叶并只连到该叶标号。取每叶一个标号并让所有祖先标号高度较高。在指定叶所有经过的边共用一个叶标号，别处共用根标号，达到等号。第二种情形用完全二分图即可。
+
+第三种情形在 (2) 中取 $b=\lceil\sqrt{2+Z}\rceil$。有 $\log b\gtrsim\log(2+Z)$，且 $bm\lesssim m+nL/\log(2+Z)$，得到上界。下界的 $k\max(n,m)$ 项用一侧的 $k$ 个标号连到另一整侧即可。再取
+$$
+             b=\lceil4+8Z\rceil,\qquad
+             d=\left\lfloor\frac{L}{2\log b}\right\rfloor .
+$$
+若 $d<2$，最后一项已被 $kn$ 控制。否则按第 3 节构造，复制 $h=\lfloor k/2\rfloor$ 份后每份构造用 $n_0=h b^d\le h\sqrt{n/k}\le n/2$ 个叶标号，祖先标号与叶标号之比为 $d/b\le L/b\le m/(8n)$。取 $\lfloor n/n_0\rfloor$ 份互不相交的构造，使用至少 $n/2$ 个叶标号和至多 $m$ 个祖先标号。每个已用叶标号有 $hd$ 条边。补孤立标号并作二叉化，下界成立。$\square$
+
+因此非平凡区内，第二侧比第一侧多到 $m\ge n\log(n/k)$ 时，$O(km)$ 已足够。反方向 $m\le n(k/n)^\delta$ 时，每个固定 $\delta>0$ 有 $O_\delta(kn)$。只有中间范围需要保留对数项。允许两种高度方向时，对 $k\ge2$ 分方向求和即可，同阶下界仍由单向构造给出。
+
 <a id="english"></a>
 # The sharp matching bound for ancestor paths times intervals
 
-**Abstract.** For rectangles formed by a path to an ancestor and a real interval, a local matching bound of two permits order $N\log N/\log\log N$ edges on $N$ labels. We determine the extremal order for every matching bound. The tree can be binary.
+**Abstract.** The bound in terms of the total number of labels is due to [Note 1503](1503_a_sharp_local_matching_bound_for_upward_paths_times_intervals.md#english). We recall it for increasing heights, with the binary refinement, then give the sharp bound for prescribed sizes of the two sides and the exact answer at local matching number one.
 
 ## 1. Model and upper bound
 
@@ -109,3 +135,22 @@ At a point $(v,y)$ of tree depth $t$, the edges ending at $v$ share one ancestor
 For $k\ge2$ replace each label by $h=\lfloor k/2\rfloor$ copies and each edge by all pairs of copies. At most $2h$ labels cover every point. Set $b=d$ and take the largest $d\ge2$ with $2hd^d\le N$. For large $N/k$ this gives $d=\Theta(\log(N/k)/\log(2+\log(N/k)))$. Repeat the construction in disjoint subtrees to use at least half the labels and pad with isolated labels. For bounded $N/k$ take a complete bipartite graph with smaller side $\min(k,\lfloor N/2\rfloor)$. This proves the theorem.
 
 The obstruction concerns local matchings. For example with $b=d$ and no copies, put uniform probability on each list and take product weights on the edges. Density is $d/n$, and the maximum depth lies between $d/n^2$ and $2d/n^2$ by the degree and the two stars. This does not disprove a weighted depth estimate or improve the lower bound for [the number of marks](1420_from_spanning_bases_to_separating_cuts_in_a_tree.md#english).
+
+## 3. Prescribed sizes of the two sides
+
+**Theorem 2.** In the increasing height model take $n,m\ge1$ and let $F(n,m,k)$ be the maximum edge count for these two sizes. This function is $n+m-1$ at $k=1$ and $nm$ at $k\ge\min(n,m)$. In the remaining range $2\le k<\min(n,m)$ put $L=\log(n/k)$ and $Z=nL/m$. Then
+$$
+            F(n,m,k)\asymp k\left(n+m+
+                      \frac{nL}{\log(2+Z)}\right).
+$$
+All statements hold on binary trees as well.
+
+At $k=1$ a cycle is impossible. Choose on it an ancestor label $z$ at greatest depth. Order its two cycle neighbors $x,x'$ by $y_x\le y_{x'}$. The other cycle edge at $x'$ passes the node of $z$. It and $xz$ form a matching at height $y_{x'}$ there. Thus the graph is a forest. For equality take one label per leaf, one root label adjacent to every leaf and all other ancestor labels at one designated leaf, adjacent only to its own label. Give ancestor labels higher coordinates. At that leaf all edges share its label, and elsewhere they share the root label. For $k\ge\min(n,m)$ take the complete bipartite graph.
+
+In the remaining range apply the bound of Section 1 with $b=\lceil\sqrt{2+Z}\rceil$. Then $\log b\gtrsim\log(2+Z)$ and $bm\lesssim m+nL/\log(2+Z)$. For the lower bound join $k$ labels on one side to every label on the larger side. To get the last term take
+$$
+        b=\lceil4+8Z\rceil,\qquad d=\left\lfloor\frac{L}{2\log b}\right\rfloor.
+$$
+For $d<2$ that term is already $O(kn)$. Otherwise the construction of Section 2 with $h=\lfloor k/2\rfloor$ copies per label uses $n_0=hb^d\le h\sqrt{n/k}\le n/2$ leaf labels. The ratio of ancestor to leaf labels is $d/b\le L/b\le m/(8n)$. Taking $\lfloor n/n_0\rfloor$ disjoint instances uses at least $n/2$ leaves and at most $m$ ancestor labels. Every used leaf label has degree $hd$, proving the remaining lower bound. Pad with isolated labels and refine the tree to be binary.
+
+For $k\ge2$ allowing both height orientations costs at most a factor two by splitting the graph. The exact forest claim uses the prescribed orientation.
