@@ -1,0 +1,141 @@
+\begin{proposition}[Occurrence as a subsystem]\label{prop:profile-occurrence}
+At $4n$ slots under either law, for each fixed $0<\xi<1/2$ and
+each simple cubic triple system on $k\le n^\xi$ vertices fixed
+independently of the sample, the construction of
+Theorem~\ref{thm:profile-reduction} occurs on $O(k\log n)$
+vertices with probability tending to one. The counts in that
+theorem are imposed on the selected triples only.
+\end{proposition}
+
+\begin{proof}
+Here is a direct argument using disjoint exploration trees.
+Under the weighted law condition on typical labels as before.
+Use a Poisson prefix of mean $3.96n$ of the independent sequence,
+which fits in $4n$ slots with high probability. Counts on distinct
+triples are independent Poisson variables. Split the vertices into
+two halves $M,Q$, each with typical proportions in the weighted
+case, by rounding. Use separate families of triples with one,
+two or three vertices in $M$.
+
+For $w\in M$ the number of triples incident to $w$ with two
+vertices in $Q$ has mean $2.97+o(1)$. Call $w$ available if it
+has at least one. For a pair in $M$ the number of triples on that
+pair with one vertex in $Q$ has mean $(11.88+o(1))/n$.
+Both calculations are uniform, since the average of $f$ over even
+one further typical label is $1+o(1)$. Reveal counts first,
+leaving identities in $Q$ unrevealed. The pair events are
+independent and dominate independent graph edges of probability
+$10/n$. The unused third family is independent of both.
+
+Reserve a block of $.1n$ vertices of $M$ for roots, with typical
+proportions, rounding sizes. Among the others at least $.35n$
+vertices are available with high probability by independent
+concentration. Among the roots a positive fraction have at least
+two pendant choices, also when restricted to high roots in the
+weighted case. On those roots there are linearly many disjoint
+copies of the three center triples
+$(a,b,u),(u,c,v),(y,y',v)$ with high probability.
+Indeed, conditional on the root list, any specified triple there
+has occurrence probability $\Theta(n^{-2})$ independently.
+Count isolated copies of this seven-vertex pattern within the
+root list. The expectation is $\Theta(n^7 n^{-6})$, since
+avoiding the $O(n^2)$ other incident triples costs only a constant
+factor. Disjoint copies have joint probability at most
+$1+O(1/n)$ times the product, since $O(n)$ excluded triples are
+shared. Overlapping isolated copies are identical up to bounded
+multiplicity. The variance is $O(n)$. Reserve other available
+roots for old vertices, using only a sufficiently small fraction
+of the copies.
+
+At each old root require three private branches. At each center
+require one at each of $a,b,c$ and two at each of $u,y,y'$.
+Their final depths can be prescribed separately to have either
+parity. For a branch start at its root and successively retain
+a fresh layer twice the size of its predecessor up to size
+$L=2^{\lceil\log_2\sqrt{n\ln n}\rceil}$. For the other parity take
+one more doubling. Retain a single parent per child. Keep all
+retained vertices out of future explorations, even on failure.
+Use $O(k+\log n)$ trials with fresh roots for each of the two
+kinds of demand, so the total expense is $o(n)$. At least $.3n$
+fresh available vertices outside the root block remain throughout.
+For a layer of size $l\le L$ their independent probabilities of
+a neighbor in that layer are at least $1-(1-10/n)^l$.
+For separate branches at the same root first reserve all the
+distinct first children in one exposure. The probability of
+obtaining the required constant number is bounded below.
+Thereafter each layer has expected offspring at least $2.9l$
+for large $n$, with failure probability at most $\exp(-c_0l)$
+by a binomial tail. The product of the success bounds over
+doubling sizes is positive. All exposed edges have an endpoint
+in an already used layer. Therefore each complete trial has
+conditional success probability bounded below uniformly, and
+by binomial domination sufficiently many trials give $k$
+successes of each kind with high probability.
+
+Pair the branches as required by the source, for a total of
+$6k$ connections. Between two final layers the edges are
+unexposed, and the probability of no edge is at most
+$\exp(-10L^2/n)$. With high probability one edge joins each
+pair. Choose the depth parities so each arm has even length and
+the three segments $u$ to $y$, $y$ to $y'$ and $y'$ to $u$ have
+parities odd, even and odd. The trees give simple paths with
+disjoint interiors, of length $O(\log n)$.
+
+Use only the selected paths and centers. At the vertices requiring
+one or two pendant triples use that many reserved occurrences.
+Reveal the corresponding vertices in $Q$ for these and the
+selected links. Conditional on the counts and selections these
+choices are independent between occurrences, with each individual
+vertex probability $O(1/n)$, by bounded weights and the means
+computed above. Within a pendant pair the vertices are distinct
+by definition. Collision probability is $O((k\log n)^2/n)=o(1)$.
+This proves the assertion for actual triples with private leaves.
+\end{proof}
+
+\begin{proposition}[An obstruction for disjoint linear constraints]\label{prop:local-triples}
+Let $k\to\infty$ and fix an independent simple cubic triple
+system on $k$ sites. Suppose there are at most $cn$ independent
+slots, each specified triple having probability at most $A/n^3$,
+possibly conditional on an event of typical labels of probability
+$1-o(1)$. With high probability there is no representation of
+the following kind. Split each old site into copies by partitioning
+its three occurrences, mapping the copies injectively into the
+new sites. For each old triple a separate set of slots imposes
+homogeneous binary parity equations implying even sum on the
+three specified copies, with all other bits free in that set of
+equations. Within each split site require equality on the edges
+of a connected graph of its copies, each equality by another
+such set of slots. All sets of slots are pairwise disjoint.
+\end{proposition}
+\begin{proof}
+A linear consequence is a sum of equations. For $r=2,3$ it
+requires $t$ slots with exactly those $r$ odd-degree vertices,
+so $t\equiv r\bmod 2$ and at most $v=(3t+r)/2$ active vertices.
+For $r\le t\le\epsilon n$ the expected number of possible witnesses
+is at most
+\[
+ \binom{\lfloor cn\rfloor}{t}\binom nv
+        \left(A\binom v3/n^3\right)^t
+       \le C^t(t/n)^{(t-r)/2}.
+\]
+Thus the cases $t=r$ have bounded expectation. For $t>r$ the
+sum tends to zero for small fixed $\epsilon$, since beyond
+$2r+2$ the summands are bounded by $2^{-t}$ and every fixed
+one tends to zero. Larger witnesses use more than $\epsilon n$
+slots, allowing only $O(1)$ disjoint ones. With high probability
+there are at most $\sqrt k$ witnesses of each exceptional size.
+Thus the number of additional copies is at most $\sqrt k+O(1)$,
+and at least $J=k-\sqrt k-O(1)$ old triples require literal
+slots ($t=1$). Even allowing $k/4$ additional copies, the probability
+of this many literal slots is at most $C_1^k n^{5k/4-2J}=o(1)$.
+Indeed there are at most $5^k$ partitions, $n^{5k/4}$ injections
+and $2^k$ choices of retained triples. Each specified triple costs
+at most $cA/n^2$ after choosing its slot. This proves the claim.
+\end{proof}
+
+The two propositions concern different constraints on the same
+kind of support. Neither supplies a reduction preserving the law
+of the full sample. In particular the minimum cover size in
+Theorem~\ref{thm:profile-reduction} counts only the selected
+vertices. Theorem~\ref{thm:profile-extension} explains why
+counting all slots instead matters even for a small selected set.

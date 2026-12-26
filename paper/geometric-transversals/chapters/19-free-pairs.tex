@@ -1,0 +1,146 @@
+\lead{When the placement of old sites is free}
+Give each old label $i$ a single pole of value $y_i$. Each paid
+pair has two poles of values $z,-z$ joined by a matching edge.
+Values range in a common nontrivial symmetric interval. Each wire
+between poles requires their values to sum to at most zero.
+Require the physical graph on the actual poles to be planar.
+The old projection must consist exactly of the solutions of
+$y_i+y_j\le0$ on the edges of a prescribed simple graph $H$.
+We consider both conventions for allowing a wire between old poles.
+There are no other prescribed edges or rotations.
+
+\begin{theorem}[The number of different neighborhoods]\label{thm:free-pairs}
+Let $k$ count distinct open neighborhoods in $H$. Under either
+convention the least number of paid pairs, including detection of
+infeasibility, can be computed in $f(k)\operatorname{poly}(|H|)$
+time. Every finite optimum is at most $2k^2+2k$. The worst finite
+optimum has order $k^2$ even on bipartite demands. At budget $t$
+it suffices to keep at most $32t+3$ representatives of each
+neighborhood, retaining the entire class if smaller.
+\end{theorem}
+
+\begin{proof}
+As in Theorem~\ref{thm:rim-runs}, a comparison between signed
+poles $a,b$ gives the two directed arcs $a\to\bar b$ and
+$b\to\bar a$. At an old variable the positive literal is a pure
+source and its formal negative a pure sink. The interval extension
+argument there shows that old reaches specify the exact projection,
+using smaller closed symmetric endpoints containing the prescribed
+values if necessary. Thus we need exactly the ordered reaches
+$i\to\bar j$ of the demand graph and no self-reach. A missing
+demand can be violated by making its two variables positive and
+all others equally negative. A self-reach would forbid a single
+positive variable.
+
+\lead{A quadratic bound in the number of individual old sites}
+Temporarily allow direct old wires. Contract each matching edge
+for the purpose of keeping a plane rotation, remembering the
+signs of the wire ends. The two literal signs need not have a
+planar directed graph. Remove wires and vertices off all old
+source-to-sink paths. A remaining sign cannot reach its opposite,
+by adjoining an old prefix and its reversed complement. Collapse
+strong components in complementary pairs. Their projections to
+the plane graph are connected and disjoint for different pairs
+of components, so these are physical edge contractions. A cyclic
+order with many sign changes is allowed at this intermediate
+stage.
+
+For a literal $u$ write $A(u),B(u)$ for its old predecessors
+and old successors. Delete comparisons implied by alternative
+paths. Contract a hidden-to-hidden arc $u\to v$ if the two
+$A$ sets or the two $B$ sets coincide. Also contract the sole
+incoming arc of a hidden sign of indegree one, and dually the
+sole outgoing arc for outdegree one. Each operation also acts
+on the reversed complementary arc. For clarity, the sets
+$\{u,v\}$ and $\{\bar u,\bar v\}$ have no reach in either
+direction, as a reach would give a path from a productive sign
+to its opposite. Hence the two alternative paths survive a
+deletion. For equal $A$ sets, any old source entering either
+end already reaches both. Contracting that branch creates no
+new old reach and cannot change reach to or from the other
+branch. There the $B$ sets agree, so the dual argument applies.
+The degree-one rule has the required equality and keeps any
+merged old source or sink pure. Removing alternative paths before
+contracting ensures acyclicity after contraction. Each reduction
+decreases graph size. Remove duplicates and tautologies throughout.
+Parallel comparisons with one differing sign force a self-reach,
+and with both signs different force a component identification.
+
+In a remaining connected physical component with $l$ old sites
+and at least three vertices, every hidden sign has both degrees
+at least two. Along hidden arcs $A$ strictly grows. On each
+facial walk call a corner a break when the consecutive wires use
+the same sign at that vertex. Write $s(f)$ for breaks on the face
+and $a(v)$ for sign changes around a hidden vertex. Every face
+has at least two breaks. Zero would give a directed closed walk,
+one a path to the opposite sign. A triangle with only two would
+give a redundant wire along its other two sides. Thus if $T$
+counts triangles, corner counting and Euler give
+\[
+ \sum_f(s(f)-2)+\sum_{v\ {\rm hidden}}(a(v)-2)=2l-4,\qquad
+ T\le 2l-4 .
+\]
+All other faces have length at least four, counting both sides
+of a bridge. Therefore
+\[
+ \sum_{v\ {\rm hidden}}(\deg v-4)
+        +\sum_{v\ {\rm old}}\deg v\le 4l-8+T\le6l-12 .
+\]
+Match as many incoming arcs to outgoing arcs as possible at
+each hidden sign. Acyclicity partitions the arcs into directed
+paths. Counting their unmatched ends at both signs gives at most
+$6l-12$ paths, since the imbalance of each hidden sign is at
+most $\deg v-4$. Each path contains at most $l$ hidden signs by
+strict growth of $A$. Each hidden vertex is counted at least
+four times over the two signs, so their number is at most
+$(6l-12)l/4$.
+
+A hidden site with $2j$ sign changes can be physically split
+using $j$ pairs. For $j>1$ place one per successive negative and
+positive block around a small disk, with wires enforcing
+$z_i\le z_{i+1}$ cyclically. These force equality, each pair now
+has contiguous poles and the drawing is planar. For $j=1$ one
+pair suffices. The extra cost in a component is at most $l-2$
+by the corner count. Smaller components need no hidden sites.
+Summation gives at most twice the square of the number of old
+sites.
+
+\lead{Multiplicity and exact optimization}
+Equal open neighborhoods form independent classes, with complete
+or empty adjacency between classes. For existence keep one member
+of each. Old sources and sinks can be deleted without changing
+other reaches. Conversely replace each representative by a paid
+pair, attaching the class members by $y_i\le z$ in a free sector
+and transferring the original wires to its positive pole.
+Take $z$ equal to the class maximum to lift every admissible
+assignment. This also removes direct old wires if forbidden,
+giving the stated budget cap.
+
+For exact cost at $t$ first remove direct wires whose reaches
+already use hidden sites. The remaining direct neighbors are
+determined by the desired row and the set of first hidden signs
+entered from that old label. No set can contain both signs of
+a pair. There are at most $1+16t$ such sets. Indeed there are
+at most $2t$ singletons. For doubletons keep one old witness
+per unordered pair of physical sites and suppress it in the
+planar incidence graph. There are at most $3t$ edges with four
+sign choices each. For larger sets keep one witness per signed
+set. The resulting simple planar bipartite graph has at least
+three incidences per witness, hence at most $2t$ witnesses.
+This counting contracts the matching edges only.
+
+Among $32t+3$ equal rows three now have identical physical
+neighbors. They have degree at most two by exclusion of $K_{3,3}$.
+Such a label can be copied freely, by isolated vertices, a fan,
+or parallel two-edge paths in a thin neighborhood. Copies use
+the same poles and create no new reach between clones, since
+there was no self-reach. Restore one class at a time, pruning
+direct wires again if needed. Enumerate $t$ up to the cap,
+retaining the stated multiplicities. Enumerate all simple
+comparison graphs on these poles and $t$ paid pairs, checking
+planarity on actual poles and reachability on literals. This
+costs a function of $k$ times polynomial input size.
+
+\lead{Necessity of a quadratic cost}
+\input{chapters/19-prism}
+\end{proof}

@@ -1,0 +1,80 @@
+\begin{theorem}\label{thm:all-radii-profiles}
+Let $G:[1,\infty)\to[1,\infty)$ be nondecreasing, $G(1)=1$,
+with $G(x)/x$ nonincreasing. One infinite sequence of distinct
+sites inside the unit ball in $\R^3$ satisfies
+\[
+         \tau_{M,r}(P_N)\asymp G(N/r)
+\]
+with absolute constants for every prefix $P_N$, every threshold
+$1\le r\le N$ and every nonempty radius set $M\subset[1,\infty)$.
+One ordering of each prefix suffices for all these purchases.
+
+Conversely, if a positive function on rational $N/r$ gives such
+estimates with uniform constants for every singleton radius
+$q\ge1$, it is comparable on that domain to a function $G$ of
+the stated form. For the converse the input may vary with $N$
+but must serve all thresholds and radii at that size.
+\end{theorem}
+
+\begin{proof}
+First consider $1\le r\le s\le N$ on the eventual family.
+A minimum $s$-net $Q$ satisfies
+\[
+         \tau_{\mathcal E,s}\le\tau_{\mathcal E,r}
+                       \le O(s/r)\,|Q|.
+\]
+Indeed in each of the six charts thicken the convex hull of the
+images of $Q$ by a small cube and add the upward vertical ray.
+Make the cube small enough that a strict witness for each
+nonempty trace missing $Q$ still separates it from this polyhedron.
+There are $O(|Q|)$ facets by planarity applied to the hull of
+the cube corners and the vertical projection. The sites strictly
+beyond each facet form an eventual trace avoiding $Q$, hence number
+fewer than $s$. Take a halfspace net at absolute threshold $r/3$
+on each such list, at cost $O(s/r)$ by~\cite{HKSS}. A lower
+halfspace witness has a maximizing point on the polyhedron.
+Its normal is a nonnegative combination of at most three incident
+facet normals. Every site in the trace lies beyond at least one
+of these facets. One of the lists thus suffices.
+
+For a proposed law $F$ and rationals $1\le x\le y$ choose a common
+$N$ with $N/x,N/y$ integral, then one radius beyond stabilization.
+The preceding inequality gives $F(x)\lesssim F(y)\lesssim
+(y/x)F(x)$. The function
+$\sup_{y\in\mathbb Q,\ y\ge1}F(y)\min(1,x/y)$,
+normalized at one, has the stated shape and is comparable to
+$F$ on the rationals.
+
+For sufficiency write $R=N/r$. The concave majorant of $G$ gives
+a probability distribution with ordered atomic weights $w_j$
+and remaining mass $d$ such that
+\[
+                G(R)\asymp dR+\sum_j\min(1,Rw_j).
+\]
+Assign each atom a small group of sites about one point of the
+moment curve. Six initial sites of a group hit every large ball
+meeting it. Any ball can split only constantly many groups,
+since its power restricts to a polynomial of degree six.
+At any one prescribed radius an interval of whole groups is a
+ball trace. A digit-reversal sequence distributes the points so
+that even a long tail of small atoms has the required total mass.
+\ifproofdetails
+\input{chapters/10-profile-construction}
+\else
+The \derivation{10-profile-construction}{allocation and geometric
+realization} give both bounds uniformly in the radius. Ordering
+the resulting nets by dyadic cost gives the purchase order.
+\fi
+\end{proof}
+
+The universal quantifier over singleton radii matters. For any
+$D>1$ one sequence inside the unit ball costs $\Theta(N/r)$ on
+every menu in $[1,\infty)$ meeting $[1,D)$, yet at most four sites
+suffice for the entire interval $[D,\infty)$. At $r=1$ these costs
+are exactly $N$ and four for $N\ge4$.
+\ifproofdetails
+\input{chapters/10-radius-jump}
+\else
+The \derivation{10-radius-jump}{endpoint construction} also gives
+a two-sided stability estimate on a fixed finite input.
+\fi

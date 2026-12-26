@@ -1,0 +1,78 @@
+\paragraph{Keeping the integer price when all lengths are distinct.}
+\label{sec:distinct-ports}
+Resolving a nearest-neighbor tie can remove an entire mandatory row.
+Instead replace each site $s$ by three to five sites, called its ports.
+In the lower bound we choose a \emph{single} target port against all the tied competitors of a row.
+In the upper bound we assign each bought edge one endpoint in each of its two clusters.
+The two assignments are independent. Thus the number of edges between clusters can stay exactly the same.
+
+\begin{proof}[Proof of Theorem~\ref{thm:2d-undirected-np} for $P^*$]
+Write the new points as $s+\eta p$ for $p\in K_s$, before a common rotation of the offsets and a final perturbation.
+The 24 rational lists in the \geomcheck{certificates/candidate_profiles.json}{coordinate certificate}
+consist of three or four points on a translated unit circle, with at most one additional point in the interior of a polygon side.
+Join consecutive points in their boundary order. The resulting cycle meets every internal demand.
+No other cluster can help an internal demand for sufficiently small $\eta$.
+
+For a cluster of size four or five, every feasible internal graph needs the full cycle \emph{cost}.
+Indeed it is connected, by strict descent to every destination. Of the 695 candidate spanning trees, 688 have a row on which every neighbor is strictly farther.
+In each remaining tree some rows have just one neighbor tied with the source and no closer one. The strict comparisons required of those ties form a directed cycle among unordered pair lengths.
+These exclusions persist whenever the initially strict comparisons are preserved.
+The sole three-point list occurs once per turn. Its only possible two-edge tree consists of the two short edges.
+Charge two there and the size of the list everywhere else to obtain $I_0$.
+
+For an original demand with source $s$ and target $t$ put $H_s(t)=\max_{p\in K_s}\ip{t-s}{p}$.
+For each required row the certificate supplies $w\in K_t$ satisfying
+\[
+ H_s(t)-H_u(t)+\ip{s-u}{w}>0
+ \quad\text{whenever }u\ne s,\quad \norm{u-t}=\norm{s-t}.
+\]
+The minimum squared distance from the $s$ cluster to $t+\eta w$ is
+$\norm{s-t}^2-2\eta(H_s(t)+\ip{s-t}{w})+O(\eta^2)$.
+Consequently a closest port of $s$ can only improve by an edge to a cluster strictly closer in the original row.
+We apply this to the singleton rows forcing edges and to one representative of every retained residual row.
+After contraction we may use all the earlier row charges. Multiple realizations of a distinguished edge yield only one Boolean variable, since every transferred row needs credit only once.
+
+There is one extra unit per turn. At $s=(-200,200)$ write the three ports as $0,1,2$ in order of the short path.
+Two obligatory edges to $(-135,235)$ and $(-235,135)$ must leave from $0$ and $2$, respectively.
+Row 41, towards $(-300,300)$, must be paid for at port 1.
+If the internal edge $02$ is missing, the demands from $0$ towards $(-100,-100)$ and from $2$ towards $(100,0)$ each need another external edge.
+The available internal step fails in both cases. The respective obligatory neighbors are farther by $13450$ and $450$ in squared distance.
+Both new edges have full local cost because their possible other ends lie within maximum norm 461 of the center.
+Neither gets row 41. At their other ends the two certificates $D_0,D_1$ have disjoint positive lists, with all positive charges equal to one.
+Hence at least two units in total are unused across the two bounds. For integral unused amounts $u_0+u_1\ge2$,
+\[
+ \max(18-d_0+u_0,18-d_1+u_1)\ \ge\ 19-\min(d_0,d_1).
+\]
+This follows by inspecting equal and unequal bits separately.
+Buying $02$ gives the same bound by its internal cost. We may therefore increase $c_C$ by one in the integer argument.
+Each such change adds two positions to a wire, preserving parity and adding one to $k_e$.
+
+For the converse, use the old optimal construction and all the internal cycles.
+Fix a state at $s$. Partition its purchased neighbors among the outer ports so that for every external target $t$ each maximizing port for $\ip{t-s}{p}$ gets a neighbor $u$ satisfying
+\[
+                 2\ip{u-s}{t-s}>\norm{u-s}^2 .
+\]
+The assignment is fixed for the entire state. Extra edges in a mixed state may be assigned arbitrarily.
+After separating the finitely many projections, each nonmaximizing port has an incident boundary edge of increasing projection, by convexity.
+For small $\eta$ it strictly improves the distance to every port of $t$. The maximizing port uses its assigned external edge.
+This pays $I_0+c_{\rm turn}$ internally and exactly $B_0-\alpha(G)$ externally.
+
+\ifproofdetails
+\input{chapters/19-distinct-check}
+\else
+The \geomcheck{verify_ports.py}{exact verification} covers 32,793 source positions, testing the assigned neighbors on every near target and the entire normal cone for far targets.
+A rational rotation separates the projections. Successive choices on a polynomial grid avoid all forbidden equalities while retaining the strict comparisons.
+The \derivation{19-distinct-check}{local checks and denominator bounds} justify these operations uniformly over the drawings.
+\fi
+\end{proof}
+
+The distance order gives two further realizations. Translate the integer set into a disk of radius $M\ge1$ centered at zero and scale it by $\lambda=1/(10(M+1)^2)$ with $M$ an integer.
+For the Poincar\'e disk, comparing distances is equivalent to comparing
+\[
+ \frac{\norm{p-q}^2}{(1-\lambda^2\norm p^2)(1-\lambda^2\norm q^2)} .
+\]
+For the sphere use inverse stereographic projection of $\lambda p$ and the same expression with both signs positive, by the chord-length formula.
+In either expression the change from $\norm{p-q}^2$ is at most $16\lambda^2M^4<1/2$.
+The original distinct integer values differ by at least one, so both rational configurations have exactly the same feasible edge sets.
+Further fixed rational scaling puts the spherical image in any prescribed fixed cap around the image of zero.
+This transfers the budget decision with polynomially bounded numerators and denominators.

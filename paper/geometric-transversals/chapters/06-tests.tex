@@ -1,0 +1,78 @@
+\heading{How many polygons are needed?}
+For a sample in the plane, take at most $M$ convex tests of mass at
+least $1/R$ under its uniform probability. Let $T(R,M)$ be the worst
+minimum number of arbitrary real piercing points. Write $T_b(R,M)$ for
+the restriction to closed convex polygons with at most $b$ vertices
+whose intersection with the sample is exactly their vertex set.
+
+\begin{theorem}[Exact polygon traces]\label{thm:polygon-traces}
+For large $R$, integers $M\ge R$ and $b\ge3$, put $L=1+\log(M/R)$.
+Then
+\[
+ cR\min\{b,L,G(R)\}\le T_b(R,M)\le C R\min\{b,L\}.
+\]
+Thus $T_b(R,M)=\Theta(R\min\{b,L\})$ if $\min\{b,L\}\le G(R)$.
+If $L\le G(R)$ then $T(R,M)=\Theta(RL)$ as well.
+For $1\le M<R$ both quantities equal $M$.
+\end{theorem}
+
+\begin{proof}
+For $M\ge R$ a uniform sample of $\lceil R\ln(M/R)\rceil$ independent
+points leaves at most $R$ misses in expectation. Add a point for each
+miss. In the restricted problem, one test already forces the input
+size to be at most $Rb$.
+
+For the lower bound we check the trace of each half-row. On a lifted
+line only free digits can vary in the product. Multiplying the clock
+difference by $4^{U_j}$ gives an integer from the first $j$ digits
+and a remainder of absolute value at most $1/3$. The final coordinate
+difference is integral, hence the suffix is fixed. Every choice of
+the earlier free digits occurs on the row.
+
+In the generic linear projection also keep the image of each off-line
+point off the projected line. This requires only polynomially many
+additional nonzero determinant conditions. Small bending keeps these
+points outside the full row hull. At a row point with time $\tau_0$
+the tangent normal $(-\lambda,1)$ evaluates on each other row
+displacement to $\rho E_v(\tau-\tau_0)^2>0$. Thus every row point
+is exposed. Preserve all the resulting empty point-hull intersections
+when removing collinearities. Each half-row hull has exactly its
+prescribed vertices as trace.
+
+Set $u=\min\{b,G(R)\}$ and first omit the family size restriction.
+There are $\Theta(Ru)$ general position integer points and polygons
+with the same number $l=\Theta(u)$ of vertices, $N/R\le l\le b$,
+where $N$ now denotes the total sample size. The transversal number
+is $\Omega(Ru)$ and the coordinates use $O(\log R+u)$ bits. Indeed
+the construction above gives $l\le C_1G(R)$ for some $C_1\ge1$.
+For large $u$ start on the increasing branch at $G(R')=u/C_1$
+and use $\lfloor R/R'\rfloor$ separated copies. The row count is
+at most $N$ and each row supplies at most $2^{2l}$ tests. This gives
+at most $R\,2^{C_2u}$ tests for an absolute $C_2\ge1$.
+
+Finally put $v=\min\{b,L,G(R)\}$. For large $v$ use the side budget
+$\lfloor v/(2C_2)\rfloor$. The number of tests is at most
+$R\,2^{v/2}\le M$ and the lower bound is still $\Omega(Rv)$. For
+bounded $v$, or $M<R$, take $\min\{M,\lfloor R\rfloor\}$ disjoint
+triangles of consecutive triples on the integer parabola.
+\end{proof}
+
+\begin{corollary}[Growing intersection parameters]\label{cor:growing-pq}
+For large integers $p$, $b\ge3$ and
+$3\le q\le c_0\min\{b,G(p)\}$, the planar Hadwiger--Debrunner
+number satisfies
+\[
+              \mathrm{HD}_2(p,q)\ge c_1\frac pq\min\{b,G(p)\}>p.
+\]
+Here one takes finite families of at least $p$ nonempty compact
+convex sets in which some $q$ of every $p$ meet. Polygons with the
+exact traces above suffice.
+\end{corollary}
+\begin{proof}
+Use $R=p/q$ and omit the family size restriction. Uniformly in
+this range $G(R)\sim G(p)$. Fix $c_1$ from the lower bound and
+then $0<c_0<c_1$. The transversal number ensures there are more
+than $p$ polygons. Any $p$ of them have at least $pN/R=qN$
+incidences with the sample, so some sample point is a common
+vertex of at least $q$ polygons.
+\end{proof}

@@ -13,6 +13,8 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 第 1–6 章讨论强网、包络与穿刺。第 7–12 章区分有限实例、单门槛极值、共同样本与坐标精度。第 11 章在[移动二次方程](geometric-transversals/chapters/11-uniform.tex)中给出逐点锐分档，用[配对投影](geometric-transversals/chapters/11-paired.tex)处理数值秩和三维球平方距离间隔，另列[平均残差下的增长阶](geometric-transversals/chapters/11-mean-powers.tex)。第 13–14 章研究空球和刻面。第 15–19 章回到导航覆盖、松弛和预算判定。附录 A 给出独立的奇偶模型，附录 B–D 依次列出复算、形式声明及原始推导。
 
+查看[手册第 2 问的上下界](../docs/results.md#r06p)、[第 7 问的切割定理](../docs/results.md#r17z)及[定理 19.5 的严格一般位置构造](../docs/results.md#r19cp)，可直接使用[当前双版页码](../docs/pages.tsv)。[协作资料与复算](../experiments/geometry_20261224/README.md)区分已经入书的定理、独立程序与早期附件。
+
 ## 分篇对照
 
 以下记录的是仓库内的成文情况。公开版本单列可验证的出处。目录中有具名 PDF 或投稿字段，不据此推断已投稿、获接收或已公开。

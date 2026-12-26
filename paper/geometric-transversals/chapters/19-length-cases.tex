@@ -1,0 +1,92 @@
+\lead{A circle and its neighborhood}
+At a source of angle zero the targets paid by a helper of angle
+$\gamma$ lie in $(\gamma/2,\pi+\gamma/2)$. These intervals all
+contain $\pi$. It suffices to pay the two adjacent targets at each
+source, called its marks. This assertion persists under sufficiently
+small perturbations of a fixed tuple. An equality at either interval
+end concerns at most one target there. Moving that end slightly
+represents either outcome in the old order while keeping $\pi$
+inside. Below, angles refer to the reference unit circle, costs and
+strict progress to the actual tuple. All strict comparisons at the
+reference persist simultaneously by finiteness.
+
+In a closed semicircle the ordered path on the spanning arc is
+strictly navigating and is the unique minimum spanning tree by
+strict cycle exchange. Otherwise all gaps are less than $\pi$.
+On either arc of a diagonal at most one of the two marks pointing
+into that arc can be paid by it. Indeed its angular span would have
+to be at most twice each end gap. With more than one intervening
+site this is impossible, and with one site the two actual strict
+comparisons at that target contradict each other. If all gaps are
+less than $2\pi/3$, a helper other than the target for a mark of
+gap $g$ must have displacement in $(g,2g]$, hence a strictly longer
+chord than the side of gap $g$. No rim edge can pay a mark pointing
+away from it, since its reverse displacement exceeds $4\pi/3$.
+Charging half the length of the marked side per mark proves that
+the rim is optimal.
+
+\ifproofdetails
+\input{chapters/19-circle-check}
+\else
+When some gap reaches $2\pi/3$, remove the at most three gaps of
+size at least $\pi/2$. The \derivation{19-circle-check}{exchange
+argument on the remaining paths} forces their sides and shows
+that some optimum omits at most one rim edge. The two marks across
+that edge can be repaired without crossing, since two crossing
+repairs cost more than the edge itself.
+\fi
+
+\lead{The first strict difference}
+For four and five sites we give a finite linear real arithmetic
+proof. Label a crossing pair $02,13$ in cyclic order, leaving
+label $4$ for the unused vertex if present. Take independent
+positive distances $d_{ij}$ subject just to
+\[
+    d_{ac}+d_{bd}>\max(d_{ab}+d_{cd},d_{ad}+d_{bc})
+                       \qquad(a<b<c<d).
+\]
+These inequalities follow at the crossing point. Introduce an edge
+bit per pair, require both diagonals and impose every row by the
+disjunction of $st$ and the choices $su$ with $d_{ut}<d_{st}$.
+For each noncrossing mask without isolated vertices require that
+either its cost be at least the sum selected by the bits, or one
+row fail. The linked exact check finds these formulas unsatisfiable,
+using respectively 25 and 176 masks. Weak failure includes ties.
+
+For six sites in cyclic order take
+\[
+ (-1,12),\ (-23,0),\ (-20,-6),\ (8,-11),\ (23,-2),\ (23,0).
+\]
+The forced edges $03,12,34,45$ have total length $W_0$. The rows
+$1\to0,2\to3,5\to0$ allow respectively
+\[
+ \{01,13\},\qquad \{02,23,24,25\},\qquad \{05,15,25,35\}.
+\]
+The only shared purchase $25$ crosses $03$. The cheapest separate
+choices are $01,02,35$. These and the alternative $01,25$ each
+complete the forced set, by checking the thirty rows. Thus
+\[
+ U-W_0=\sqrt{628}+\sqrt{1885}
+ <\sqrt{628}+\sqrt{685}+\sqrt{346}=C-W_0 .
+\]
+
+\lead{One interior site}
+A Delaunay triangulation costs at most $(3n-6)U$, since every
+solution is connected. For the converse use a short convex chain of
+$k+1$ sites $b,c,u_1,\ldots,u_{k-1}$ near a unit vector $c$ and a
+second chain near zero with an interior point $d$ and sites $q_i$.
+Among the first chain, $c$ alone is closest to $d$, and $b,u_i$
+come first and second at $q_i$. Every segment from $c$ to the
+second chain crosses every $bu_i$. Thus $c$ must buy a connection
+across, blocking every $bu_i$ in a plane solution. Now every $u_i$
+needs its own connection for $q_i$, and so does $b$ for $q_1$.
+Unrestricted, two connections $bd,cd$ suffice together with short
+edges within the chains. For fixed $k$ all connections tend to
+length one and the internal costs tend to zero. The ratio tends
+to $(k+1)/2$ for both $n=2k+1$ and $2k+2$.
+\ifproofdetails
+\input{chapters/19-interior-check}
+\else
+The \derivation{19-interior-check}{coordinates and routing check}
+also give a plane realization of the $k+1$ connections.
+\fi

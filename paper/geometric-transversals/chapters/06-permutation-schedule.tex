@@ -1,0 +1,74 @@
+Before normalization, give each label ten copies of a unit mark,
+each of which can be placed at its ordinate at any time no earlier
+than its own. A query calls a label exceptional if it is eligible
+and has fewer than $k$ marks in its rectangle.
+
+Use one original copy. For another copy divide all ordinates from
+the bottom into groups of $k$, the last possibly shorter. Release
+a group's marks at the last arrival in the group and its successor
+combined, ignoring a missing successor. Any interval of consecutive
+ordinates wholly eligible has at most $3k$ exceptions. Omit the
+bottom $2k$ and top $k$ positions. Each remaining label has its
+group and its preceding group inside the interval. The preceding
+group releases $k$ suitable marks.
+
+Consider disjoint blocks ordered in time and monotonically in
+ordinate, each an interval in both coordinates. Form bundles in
+that order, ending each as soon as its size reaches $k$. There
+may be a final short bundle. From each closed bundle reserve $k$
+marks from the last block if it is large (size at least $k$),
+otherwise from the whole bundle. In an increasing list release
+them at the last time of the next bundle when it exists.
+The wholly eligible blocks form a consecutive sublist. Its two
+cut bundles and the first and last wholly included closed bundles
+each cost at most $4k$ exceptions, since either there are fewer
+than $2k$ labels or fewer than $k$ followed by a single large
+block. In the latter case use the interval bound on that block
+if included. A short final bundle costs at most $k$. Every interior
+closed bundle receives $k$ marks from its predecessor in an
+increasing list or $k$ original marks from its successor in a
+decreasing list. This gives at most $17k$ exceptions in wholly
+eligible blocks.
+
+Choose a largest child as heavy at each internal node. Stop at
+size less than $k$ or at a leaf. Following heavy edges gives
+paths ending at sets of size at most $k$. At each node group
+the light children in four quadrants by whether they precede or
+follow the heavy child and are below or above it. Within a group
+use the preceding rule on at most $d$ monotone lists of children.
+The wholly eligible children in a group cost at most $17dk$.
+On a path, the groups in each fixed quadrant form another
+monotone list, since all later nodes lie inside the heavy child.
+Although a group may have gaps, these groups have disjoint
+bounding intervals in both orders. Apply the bundle rule again.
+At each of the four boundaries one large group now costs at
+most $17dk$ in addition to the fewer than $k$ earlier labels.
+Thus wholly eligible groups cost at most $(68d+5)k$. At most
+two other groups straddle query cuts. Their wholly eligible
+children cost at most $34dk$ in total. Summing over four quadrants
+gives $(408d+20)k$ along one path.
+
+To see that all reservations can be made, consider a laminar
+family of large sets in which sizes at least halve on proper
+descent. Two copies per label suffice. If $m(A)$ counts members
+inside $A$ including itself, then $km(A)\le 2|A|-k$.
+Induct on maximal proper members. With at least two, sum their
+bounds and add $k$. With only one, its size is at most $|A|/2$.
+Assign copies from the bottom up. Large light children meet this
+condition, and small light children are disjoint, requiring
+one further copy. All groups together are laminar, and if
+$G_2\subsetneq G_1\subsetneq G_0$, then $G_2$ lies in a light
+child at a node inside $G_0$, so $|G_2|\le |G_0|/2$.
+Split the large groups by parity of nesting depth, using four
+copies. Small groups are disjoint and use one. The budget is
+$2+3+5=10$ copies including the original and interval marks.
+
+Visit the root path, descending only at partially eligible light
+children of size at least $k$. The terminal node and at most two
+partially eligible small light children cost at most $3k$ per
+visited path. For each of the two query cuts all descents straddling
+it are nested with sizes at least halving. There are at most
+$1+2\lfloor\log(n/k)\rfloor$ visited paths. Divide by ten and
+leave unused copies at their own labels. The number of exceptions
+at threshold $k/10$ is at most
+$(408d+23)k(1+2\lfloor\log(n/k)\rfloor)$.

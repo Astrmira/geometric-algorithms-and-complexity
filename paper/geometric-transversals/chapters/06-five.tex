@@ -1,0 +1,108 @@
+\heading{The extra coefficient in dimension five}
+The construction uses at most $1+\lceil d/2\rceil$ independent
+labels. For $d=5$ this gives four, whereas $d-2=3$. A three-label
+construction is possible if the scale of one more coefficient can
+be located. We develop two criteria. They also allow the supporting
+flat of a test to vary.
+
+For columns $v=(1,x)$ spanning a space of dimension $D$ take a
+linear map on this span of image rank $p\ge D-1$. Its \emph{spread}
+is the ratio of the largest to the smallest nonzero absolute
+determinant of $p$ image columns, in any one basis of the image,
+without rescaling the columns. This is independent of the basis.
+Take spread one at rank zero.
+
+\begin{theorem}[A bounded spread on each heavy list]\label{thm:five-spread}
+In dimension five let $0<\eta\le1$. Suppose every $k$-list
+contains at least $\eta k$ labels forming a list that admits such
+a map of spread at most $\Delta$. For every fixed $\delta>0$
+a weak $1/R$-net exists of size at most
+\[
+                R^3\exp(C_{\eta,\delta}\log^{2/3}(2R))
+                             (1+\log\Delta)^\delta .\tag{F1}\label{eq:F1}
+\]
+For fixed $A>0$ and $\log\Delta\le R^A$ this gives $R^{3+o(1)}$.
+In particular four coordinates in any fixed affine system may be
+rational with numerators and denominators of at most $R^A$ bits,
+and the fifth arbitrary.
+\end{theorem}
+
+\begin{theorem}[A different flat for each hull]\label{thm:variable-support}
+Fix $u\ge4$. On any finite list in a real vector space a single set
+hits the hull of every $k$ labels of affine dimension at most $u$
+and has size at most
+\[
+    \begin{cases}
+        R^{u-1}\exp(C_u\sqrt{\log(2R)})& u=4,5,\\
+        R^{u-2}\exp(C_u\log^{2/3}(2R))& u=6,7,\\
+        R^{u-2}\exp(C_u\sqrt{\log(2R)})& u\ge8.
+    \end{cases}
+\]
+The same bound holds for all sublists of mass at least $1/R$ for
+a finitely supported probability.
+\end{theorem}
+
+\input{chapters/06-critical-marks}
+
+\heading{A projective criterion}
+We can work directly with logarithms of ratios at the two cuts.
+For $v_p=(1,x_p)$ in dimension five let $[I,p]$ denote the
+determinant on five columns $I$ followed by $v_p$. For a sublist
+$T$ let $\mathcal D(T)$ consist of all values at least one of
+\[
+                 \log_2\left|\frac{[I,p][J,q]}{[I,q][J,p]}\right|
+\]
+with all columns from $T$, all four factors nonzero and $I,J$
+having four columns in common. Invertible homogeneous transformations
+and separate nonzero column scalings cancel in the quotient.
+
+\begin{theorem}[Intervals of logarithmic cross-ratios]\label{thm:five-intervals}
+Fix $0<\eta\le1$, a positive integer $Q$ and $\delta>0$. Prescribe
+$P\ge1$ intervals $[a,aL]$, with $a\ge1$ and $L\ge2$. Suppose each
+$k$-list in dimension five contains a sublist $T$ of at least $\eta k$
+labels for which $\mathcal D(T)$ is covered by at most $Q$ of the
+intervals. They may be chosen separately for each $T$. There is a
+weak $1/R$-net of size at most
+\[
+                R^3\exp(C_{\eta,Q,\delta}\log^{2/3}(2R)) P L^\delta .
+\]
+In particular $P=R^{o(1)}$ and $L=R^{O(1)}$ give $R^{3+o(1)}$.
+\end{theorem}
+
+\begin{proof}
+\input{chapters/06-cross-ratios}
+\end{proof}
+
+Fix a positive integer $q$, $A>0$ and $0<\eta\le1$. Prescribe
+$M\ge1$ tuples $z\in\mathbb R^q$. Say that $u$ is admissible at
+$z$ if some integer polynomial $G$ satisfies
+\[
+ \deg G\le R^A,\quad \log_2\|G\|_1\le R^A,\qquad
+              G(z,Y)\not\equiv0,\quad G(z,u)=0.
+\]
+The norm is the sum of absolute coefficients. The nonvanishing
+condition after specialization is essential.
+
+\begin{corollary}[Local algebraic coordinates]\label{cor:five-algebraic}
+In dimension five suppose each $k$-list has at least $\eta k$ labels
+forming a sublist $T$ of homogeneous rank below six or of the
+following form. After an invertible homogeneous transformation of
+$T$ and separate nonzero column scalings, all its coordinates are
+admissible at one of the prescribed tuples. Then for each fixed
+$\xi>0$ a weak $1/R$-net has size at most
+\[
+                         C_{q,A,\eta,\xi} M R^{3+\xi}.
+\]
+The transformation, scalings and tuple may depend on $T$.
+The equations and roots may vary with the coordinate.
+\end{corollary}
+
+\begin{proof}
+\input{chapters/06-algebraic-inputs}
+\end{proof}
+
+The two hypotheses differ. The spread criterion leaves one
+coordinate completely free. The algebraic criterion allows shared real
+parameters arbitrarily close to singularities, but it constrains all
+the homogeneous coordinates. One can take the union of the two nets
+when each heavy list has a suitable sublist of either kind.

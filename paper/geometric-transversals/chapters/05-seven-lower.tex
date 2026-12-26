@@ -1,0 +1,259 @@
+\lead{Enumerating the possible orders}
+Perturb the points so that all chords have different directions.
+All strict empty witnesses persist by moving each center continuously
+on the new bisector. In order of projection, record the orientation
+of each increasing triple. On any four indices the four signs in
+lexicographic order change at most once. Indeed every secant slope
+is a weighted mean of the intervening consecutive slopes. The first
+and last signs compare successive slopes, and in a peak or valley
+the two intermediate comparisons have the indicated order.
+For equal signs the crossing is $ac,bd$ on $a<b<c<d$.
+For a change between the two middle signs it is $ad,bc$.
+The other two patterns have a point inside a triangle.
+Retain the assignments whose graph on chords, joining proper
+crossings, is bipartite. These are necessary tests only.
+
+The \geomcheck{verify_seven.py}{finite enumeration} tries both signs
+at each triple, testing a four-set as soon as it is complete. It
+partitions the resulting 2,268 words by the $7!$ relabelings,
+accounting for orientation. In each class choose the ordered pair
+in the \geomcheck{certificates/plan.json}{list of pairs}. Rotate
+the projection normal until this chord has zero projection. From
+one side the pair is adjacent in the designated order, and its
+interchange must also give a word of the same class. Enumerating
+all such permutations gives 62 cases. The adjacent chord's limiting
+direction is determined by its triangle with the next point, or
+the preceding point at the right end. All other projections are
+distinct. A common order exists in all three coordinate systems
+by transporting the projection as a covector.
+
+\lead{The linear comparisons}
+Use the geometric mean coordinates, in which the maps to the
+two endpoint geometries, up to scale, multiply one coordinate by
+$b=\sqrt g$ and $1/b$. Measure line directions in units of $\pi$
+from the negative vertical, aligning the exchanged chord vertically
+in each system. For a positive triangle the directions of $ab,ac,bc$
+increase, and for a negative one they decrease. Give consecutive
+inequalities and both endpoint bounds on nonvertical chords a
+common strictly positive margin $\xi$. The exchanged value is zero
+or one. In the appropriate endpoint coordinates the two angles
+subtended by a winning diagonal at the opposite vertices sum to at
+most $\pi$. Each angle is a direction difference, complemented
+if the observer projects between the ends. This supplies linear
+inequalities for each two-coloring of the crossings.
+
+Here are the remaining bounds used by the check. Put $R=711/500>b$
+and $\gamma=(R+1/R)/2$. Before aligning the verticals, write the two
+angular displacements as $D_+,D_-$, in units of $\pi$. Then
+\[
+ |D_\pm|\le 57/1000,\qquad |D_++D_-|\le 1/100 .
+\]
+Indeed for $f_b(x)=\arg(\cos x+i b\sin x)$ the tangent of its
+displacement has absolute value at most $(b-1)/(2\sqrt b)$.
+Multiplication of the two complex numbers for $b,1/b$ gives
+a tangent bound $(\gamma-1)/2$ for the sum. The derivative
+$b/(\cos^2 x+b^2\sin^2 x)$ lies in $[1/R,R]$. The two derivatives
+sum to a number in $[2/\gamma,2\gamma]$. Hence the Lipschitz
+bounds for $D_+,D_-,D_+-D_-,D_++D_-$ are respectively
+$R-1,R-1,R-1/R,2(\gamma-1)$. Apply them on both complementary
+arcs wherever the triangle orders imply a comparison. Two common
+additive constants restore the rotations undone by alignment.
+Shifting each by one makes it nonnegative. Together with 63
+directions, $\xi$ and a coordinate equal to one, there are 67
+nonnegative coordinates.
+
+\lead{Angles that must coincide}
+For a convex quadruple let $(i,t),(p,r)$ be two different partitions
+into opposite pairs of chords, allowing either ordering of $p,r$.
+Let $U$ be the positive arc from direction $p$ to $i$ modulo $\pi$
+and $V$ that from $t$ to $r$, in mean coordinates. At a metric
+interpolating the endpoint quadratic forms the four sites are
+cocircular, by the change of diagonal. On a circle a chord direction
+is half the sum of the endpoint arguments plus $\pi/2$ modulo
+$\pi$. Hence the two arcs become equal there.
+
+The map from the mean to this metric has singular value ratio
+at most $\sqrt G$. Under a linear map of ratio $b'$ the tangent
+of the half-length of any such arc changes by a factor between
+$1/b'$ and $b'$. Indeed, integrating the derivative of $f_{b'}$
+over a fixed arc gives its extremes when centered on a principal
+axis. Thus in either order
+\[
+ U\le2\arctan(G\tan(V/2)).
+\]
+In normalized units $u=U/\pi,v=V/\pi$ the check takes the two
+endpoint tangents of this concave function and eleven interior
+tangents, rounding intercepts upward by alternating arctangent
+series. In particular $U/V,V/U\le G$.
+
+A further bound keeps the two arc midpoints $\alpha,\beta$.
+For the transformed arc the cotangent is
+$(a\cos U+b_0\cos(2\alpha-\phi))/\sin U$, by taking the dot
+product over the determinant. Here $a>|b_0|$ and
+$|b_0|/a\le(G-1)/(G+1)$ by the singular value ratio.
+Equality of the transformed cotangents implies
+\[
+ a|\sin(U-V)|\le |b_0|\,
+        |\sin V\,e^{2\mathrm i\alpha}-\sin U\,e^{2\mathrm i\beta}|.
+\]
+Squaring and rearranging gives
+\[
+ \sin^2(\alpha-\beta)\ge
+ \sin^2((U-V)/2)+\frac{G}{(G-1)^2}
+                      \frac{\sin^2(U-V)}{\sin U\sin V}.
+\]
+For $\Delta=|U-V|$ the half-angle bound gives
+$\Delta\le 2\arctan((G-1)/(2\sqrt G))<3/4$ by maximization.
+The smaller arc is at least $50\Delta/51$.
+Since $\operatorname{sinc} x=\int_0^1\cos(tx)\,dt$ decreases
+on $[0,\pi]$, has derivative bounded in absolute value by $1/2$
+and is at least $29/32$ up to $3/4$,
+\[
+ \frac{\operatorname{sinc}^2\Delta}
+      {\operatorname{sinc}U\,\operatorname{sinc}V}
+ \ge\frac{\operatorname{sinc}\Delta}
+          {\operatorname{sinc}(50\Delta/51)}
+ \ge 489/493>(199/200)^2 .
+\]
+This correction matters because $G>2$. Put $z=2(\alpha-\beta)/\pi$,
+using the positive lifts of the arcs, so $|z|\le3$. For $s>1$,
+$0<d<1/2$ satisfying
+\[
+   \sin^2(\pi d)<(199/200)^2\frac{G}{s}
+                                   \left(\frac{s-1}{G-1}\right)^2,
+\]
+we may branch on $u\le sv$ or on $u\ge sv$ and
+$2j+2d\le z\le2j+2-2d$ for $-2\le j\le1$ integral.
+Indeed in the latter case the sine bound excludes the gaps.
+The checker verifies the split using a rational sine upper
+bound and verifies all five children.
+
+For each of 54 projection cases in 27 classes it enumerates every
+coloring up to exchange. At each of the 370 leaves in these 78 trees
+a positive integer combination of rows written with right side
+zero and sense $\le$ has nonnegative coefficients and strictly
+positive coefficient at $\xi$. The 7,959 terms are checked against
+the regenerated rows. The two further reflected classes also fail.
+Classes 21 and 30 are reflections of each other.
+
+\lead{The remaining type}
+For clarity the 35 orientation bits of class 21, read from least
+significant upward, encode $254+2^{20}\cdot31231$. Triples are
+ordered by last, first and then middle index, and one means positive.
+Line $25$ separates $0,1$ from $3,4,6$, and $34$ separates $0,6$
+from $1,2,5$. The lines cannot be parallel since $0$ is on the
+outer side of each. Taking them as axes, the signs at $053,253,342$
+give the following coordinates after scaling and possibly reflecting:
+\[
+ \begin{array}{c|ccccccc}
+ i&0&1&2&3&4&5&6\\ \hline
+ p_i&(-a,-b)&(-c,d)&(0,\sigma)&(t,0)&(u,0)&(0,v)&(e,-f).
+ \end{array}
+\]
+All displayed letters are positive, $\sigma v=tu=1$ and
+$\sigma,t<1$. Sites $4,0$ are on the same side of $26$, hence
+$e>u(1+fv)$. The crossings, with the two diagonals separated by
+a slash, are
+\[
+ 02/15,\ 03/16,\ 04/16,\ 04/36,\ 14/23,\
+ 14/35,\ 24/35,\ 26/35,\ 26/45.
+\]
+In particular the metric $H$ supplying $35$ supplies $23,45$,
+and the other metric $L$ supplies $14,24,26$. Write $H'$ for the
+one supplying $03,04$ and $L'$ for the other. We allow both
+choices of $H'$.
+
+Normalize each quadratic to $Q(x,y)=x^2+2Uxy+Cy^2$ and write
+$V=\sqrt{C-U^2}$. For $2345$ the power at $2$ relative to the
+ellipse through $345$ is $\sigma(\sigma-v)(C-1)$.
+Thus $C_H<1<C_L$. In what follows letters without a metric index
+refer to $L$. With $K=G^2$,
+\[
+       1<C\le K,\qquad
+       (K-1)^2 U^2\le (K-1)^2 C-K(C-1)^2 .
+\]
+Indeed $C$ is bounded by comparing the two axial Rayleigh
+quotients. In the upper half-plane the distance between the
+points $(U,V)$ for the two forms is $\log g$. Dividing each
+matrix by $V$ gives determinant one, and the trace of the relative
+matrix is $2+((U-U')^2+(V-V')^2)/(VV')=g+g^{-1}$.
+The distance of $L$ to the unit semicircle is
+$\operatorname{arsinh}((C-1)/(2V))$, as is seen by applying
+$z\mapsto(z-1)/(z+1)$. It is at most $\log G$.
+
+For $X=(x,y)$ off $34$ define the two quantities
+\[
+ I_X=(x-t)(x-u)/y+2Ux+Cy,\qquad T_X=Q(X-p_3)/|y|.
+\]
+Power relative to the ellipse through $3,4,X$ at $Y$ is
+$y_Y(I_Y-I_X)$. Write
+\[
+       p=(a+t)/b,\quad r_0=(e-t)/f,\quad s_0=(c+t)/d.
+\]
+At $H'$ the winner $04$ puts $6$ outside the ellipse through
+$034$, giving $T_{0,H'}-T_{6,H'}\le-(u-t)(p+r_0)$.
+For crossing $03/16$ write the intersection as
+$\lambda_0p_0+\lambda_3p_3=\mu_1p_1+\mu_6p_6$, with positive
+weights summing to one on either side. Put $\ell=\mu_1d/(\lambda_0 b)$.
+The two coordinates give
+$\ell(s_0-r_0)=p+r_0$. Comparing heights relative to $p_3$
+at $L'$, the winner $16$ gives
+$T_{0,L'}\ge(1+\ell)T_{6,L'}+\ell T_{1,L'}$.
+Each ratio of two energies changes by a factor at most $K$
+between the two metrics. The same holds for one energy by
+comparison with the unit horizontal vector. Applying these facts
+first to $T_0/T_6$, then to $T_1/T_6$ and $T_6$, yields
+\[
+              K\ge1+\ell\left(1+\frac{T_1}{KT_6}\right)
+                              +\frac{(u-t)(p+r_0)}{T_6}.
+\]
+
+Let $h=t^2$, $r=r_0/t$, $s=s_0/t$, $J=hr$.
+The side condition at $26$ gives $J>v>1$. At $L$ the winner $14$
+implies $I_1\le I_2$, that is,
+\[
+       c(s_0-2U+C/s_0)+s+C/s\le v+C/v.
+\]
+The first term is positive. Hence $v<r<s<C/v<C$ and
+$T_1>hs-2tU+C/s=:P_s>0$. For the winner $26$, compare $4$ with
+the ellipse through $256$ using the other axis. This gives
+\[
+       C(f+\sigma)(f+v)-2Ufe+e^2\le (u+C/u)e .
+\]
+Substitute $e=t+fr_0$ and divide by $f$. The result is
+\[
+ 0<T_6\le r[1+h(C-2)]+2tU-C(\sigma+v)-(C-1)(1-h)/f
+                  \le (r-2)C-J+2tU=:E .
+\]
+Since $\ell>r/(s-r)$ and $(u-t)(p+r_0)>(1-h)r$ we obtain
+\[
+   r<(K-1)s/K,\qquad
+   K((K-1)s-Kr)E>rP_s+K(1-h)r(s-r).
+\]
+In particular $\ell_0=K/(K-1)<s<C\le K$. Rewrite the second
+inequality as $tUrD>N$ with
+\[
+\begin{split}
+ D&=2s\bigl(K(K-1)s-(K^2-1)r\bigr)>0,\\
+ N&=r\bigl(Js^2+rC+K(r-J)s(s-r)\\
+   &\hspace{40mm}{}-Ks((K-1)s-Kr)((r-2)C-J)\bigr).
+\end{split}
+\]
+Use the closed unit cube in $x,y,z,w$ by setting
+\[
+ \begin{gathered}
+ C=\ell_0+(K-\ell_0)x,\quad s=\ell_0+(C-\ell_0)y,\\
+ r=1+((K-1)s/K-1)z,\qquad J=1+w(r-1).
+ \end{gathered}
+\]
+On this cube both $N$ and
+\[
+  P=(K-1)^2N^2-rJD^2\bigl((K-1)^2 C-K(C-1)^2\bigr)
+\]
+are strictly positive. The \geomcheck{verify_seven.py}{rational
+calculation} expands in tensor Bernstein bases of degrees
+$(5,4,3,1)$ and $(10,8,6,2)$ respectively. Bisecting boxes and
+applying the midpoint averaging rule gives all positive coefficients
+on three boxes for $N$ and five for $P$. The basis is nonnegative
+and sums to one. But squaring $tUrD>N>0$ and using the bound on
+$U^2$ forces $P<0$, since $t^2r^2=rJ$. This finishes the lower bound.

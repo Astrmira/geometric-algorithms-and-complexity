@@ -1,95 +1,105 @@
-So far a missed test incurred a cost only when it required a
-new witness. In a spatial partition every cell must keep the
-number of missed objects below a common threshold. For $n$
-labeled closed triangles in $\mathbb R^3$ let
-$m$ count unordered triples with a common point. Write $w(\Delta)$
-for the number of original triangles meeting the open interior of
-a tetrahedron. A $1/r$-cutting, $1\le r\le n$, covers space by
-closed tetrahedra with disjoint interiors and $w(\Delta)\le n/r$.
-Use the usual unbounded simplices outside a bounding tetrahedron.
-Steiner points are permitted. Adjacent cells may subdivide their
-common region differently. The target in dimension three in
-\cite[Section~47.6, Problem~7]{MV17} is $O(r^2+m(r/n)^3)$.
-In particular replacing the first exponent by $2+\xi$ for each
-fixed $\xi>0$ does not give the asserted estimate.
+A sample used for coverage may miss a test if we can afford to
+repair it later. In a spatial partition every open cell must
+respect the conflict quota. Extending all input simplices to
+their supporting hyperplanes can create intersections that the
+original input never had. We count the actual intersections.
 
-\begin{theorem}[Zero conflicts and sampling]\label{thm:exact-cutting}
-There is a subdivision with $w=0$ in every cell of size
-$O(n^2+m)$. This gives the target for bounded $n/r$. At arbitrary
-$r$ there is a cutting of size
+\begin{theorem}[Simplex cuttings]\label{thm:exact-cutting}
+Fix $d\ge3$. Let $T_1,\ldots,T_n$ be labeled closed
+$(d-1)$-simplices in $\R^d$. Let $m$ count unordered sets of
+$d$ labels whose simplices share a point. For every real
+$1\le r\le n$ there is a $1/r$-cutting with
 \[
-  O\bigl(r^2\log^2(2r)+m(r/n)^3\log^3(2r)\bigr).
+    O_d\bigl(r^{d-1}+m(r/n)^d\bigr)\quad\text{cells},\qquad
+    w(\Delta)=\#\{i:T_i\cap\Delta^\circ\ne\varnothing\}\le n/r .
+    \tag{C1}\label{eq:cut-phase-1}
 \]
-For a sample $S$ of independent labels of probability $p=r/n$,
-the expected size of the zero-conflict subdivision of $S$ is
-$O(r^2+mp^3)$. For this sampling argument the same order for
-$\mathbb E\sum_\Delta (p\,w(\Delta))^3$, with conflicts against
-the \emph{original} input, would suffice to remove the logarithms.
+The cells are closed full-dimensional simplices covering space
+with disjoint interiors. The usual unbounded simplices are allowed
+outside a bounded region. Additional vertices are permitted and
+neighboring cells need not meet face to face. A subdivision with
+zero interior conflicts has size $O_d(n^{d-1}+m)$.
 \end{theorem}
 
+This solves the existence question in
+\cite[Section~47.6, Problem~7]{MV17} in every fixed dimension
+asked there. The result gives no construction-time bound.
+
 \begin{proof}
-We give the assembly of the exact subdivision, with the geometric
-lemmas numbered as in the accompanying proofs. A vertical gap is
-an open interval on a vertical line between consecutive input
-sheets or the boundary of the enclosing tetrahedron. For a generic
-input, project the upper and lower ends separately, reversing the
-lower height so that both ends face outward. Keep separate copies
-of the projection when they represent different gaps. The convex
-cells and synchronized wall subdivisions of Notes 190--191 and the
-ordered interpolation of Note 335 give an inner approximation on
-the two ends, with a convex middle part in each cell. The task is
-to fill between each interpolated surface $b$ and its actual
-piecewise affine roof $u$ without drawing the whole overlay.
+Enclose the input strictly in a large $d$-simplex $W$. Call the
+$d$ facets of an input simplex its \emph{rims}, keeping their
+parent labels. In a simplicial partition $\mathcal P$ of $W$ with
+quota $1/q$, $nq\ge1$, put
+\[
+ \begin{split}
+  A_P&=\{i:T_i\cap P^\circ\ne\varnothing\},\quad
+  x_P=q\#\{E:E\text{ is a rim meeting }P^\circ\},\\
+  F&=|\mathcal P|,\qquad Y=\sum_P x_P .
+ \end{split}
+\]
+Thus $|A_P|\le1/q$, $x_P\le d$ and $Y\le dF$. The second cost
+measures how often an extension to a supporting hyperplane can
+introduce a false intersection. A step of factor $h$ changes
+$q$ to $p=hq$. Write
+\[
+          U(p)=(np)^{d-1}+mp^d,\qquad L_h=\log(2h).
+\]
+
+There are two operations with the following conditional estimates
+for the new costs $F',Y'$.
+\[
+\begin{aligned}
+ \mathrm A\quad t^{1-d}\mathbb E F'&\le t^C F,&
+ t^{1-d}\mathbb E Y'&\le t^{-\alpha}F+B_t U(p),\\
+ \mathrm B\quad s^{1-d}\mathbb E F'&\le s^{-\gamma}F+B_s(Y+U(p)),&
+ s^{1-d}\mathbb E Y'&\le s^\epsilon Y+B_s U(p).
+\end{aligned}
+\tag{C2}\label{eq:cut-phase-2}
+\]
+Use $h=t$ in A and $h=s$ in B. The positive constants
+$C,\alpha,\gamma$ depend only on $d$. For any $\epsilon>0$,
+$s$ can be taken sufficiently large with the same $\gamma$.
+The notation $B_h$ allows constants depending on the chosen
+factor and parameters fixed with it. All estimates apply at
+sufficiently small $p$, with $\lesssim$ suppressing only dimensional
+constants. The decisive feature is the absence of an $F$ term
+in the last inequality. Repeated applications of B can then
+absorb the excess number of cells created by A.
 
 \ifproofdetails
-\input{chapters/17-cut-assembly}
+\input{chapters/17-chambers}
+\input{chapters/17-seams}
 \else
-Put $N=1+n^2+m$. The surface construction in Notes 587 and 589
-cuts along selected subarcs of sections and pays $O(N)$ contacts
-with the walls. Prescribing true heights there leaves wall arcs
-affine for their full length. They cut the remaining surface into
-disks. On the opposite mesh there is a spanning set of relative
-arcs $\delta$ with $\sum_\delta\log(2+l_\delta)=O(N)$, where
-$l_\delta$ counts crossings of the retained wall arcs. The two
-meshes separately have total size $M=O(N)$ and only $z=O(n+1)$
-interior upper vertices are needed. The filling lemma of Note 588
-charges
-\[
- O\left(M+\sum_\delta\log(2+l_\delta)+z\log^2(2+M)\right)=O(N).
-\]
-The expanded proof explains where the hypotheses on the two
-meshes enter. The logarithm on each section is essential to this
-accounting.
+\input{chapters/17-two-costs}
 \fi
-Along generic vertical lines the filled intervals and the convex
-middle parts partition the original gaps. A conflict in an open
-tetrahedron would include a relatively open patch of a triangle
-and thus appear on these lines. Closed coverage follows by density.
-For general inputs perturb inside a fixed enclosing tetrahedron.
-Every originally empty triple stays empty by compactness. Pass to
-a convergent subsequence of the bounded lists of tetrahedra.
-Full-dimensional limits have disjoint interiors and still cover,
-since one may first avoid the finitely many lower-dimensional
-limits and then take closure. An interior conflict persists by
-keeping the same convex combination of the input vertices, which
-is impossible. The exterior costs a constant number of cells.
+\input{chapters/17-combine}
 
-The expected exact count follows from the second binomial moment
-and triple inclusion probability $p^3$. To get the unconditional
-bound, sample with probability $\min(1,Cr\log(2r)/n)$ instead.
-With probability above $3/4$ the sample hits every conflict list
-of size greater than $n/r$ by the VC net theorem~\cite{HW87}.
-Indeed intersection of an input triangle with an open tetrahedron
-is a fixed-complexity semialgebraic test in the tetrahedron
-vertices, by elimination of the barycentric coordinates. Equivalently
-one may condition on the sample size, use concentration and the
-uniform sampling theorem without replacement. With positive
-probability the exact count also stays within four times its
-expectation. Finally an overweight cell can be refined at cost
-$O(1+(p\,w(\Delta))^3)$ by cutting the supporting planes of its
-conflicts~\cite{ChazelleCut}, clipping and triangulating the
-constant-complexity pieces. This proves the moment criterion.
+Taking $r=n$ leaves at most one conflict per cell. Cutting along
+its support and triangulating at constant cost gives the last assertion.
 \end{proof}
+
+\input{chapters/17-weighted}
+
+\lead{A different use of an exact subdivision}
+In dimension three the two ends of vertical gaps also yield the
+zero-conflict bound. They give an independent way to see which
+moment a single sample would have to control.
+\ifproofdetails
+\input{chapters/17-boundary-alternative}
+\else
+The \derivation{17-boundary-alternative}{vertical construction}
+uses synchronized subdivisions and interpolated heights.
+\fi
+
+For a Bernoulli sample $S$ at rate $p=r/n$ an exact subdivision
+$\mathcal D(S)$ of the sample has expected size $O(r^2+mp^3)$
+when chosen by the zero-conflict bound, by the second binomial
+moment and triple inclusion probability $p^3$. If in addition
+$\mathbb E\sum_{\Delta\in\mathcal D(S)}(p w(\Delta))^3$ has this
+order, then cutting the supports of conflicts in each overweight
+cell costs $O(1+(p w(\Delta))^3)$ by~\cite{ChazelleCut} and
+bounded-complexity triangulation. The two-operation proof avoids
+assuming this moment estimate.
 
 Here is a sufficient stability estimate which separates the two
 expectations. Choose the exact subdivision $\mathcal D(S)$ from
@@ -109,7 +119,6 @@ independently. Thus
 Summing over dyadic values of $pu$ gives the required third
 moment. Containment of a fine cell in a coarse cell alone is
 insufficient, since a deleted label can meet the coarse cell.
-This stability condition is not known here for the general
-exact construction.
-\sources{Notes 151, 190--191, 335, 340, 463 and 587--590, with
+The sufficient condition concerns this particular sampling procedure.
+\sources{The \handnote{1233_a_self_contained_proof_of_the_simplex_cutting_bound_in_every_fixed_dimension}{complete simplex cutting argument} and the separate surface construction in Notes 151, 190--191, 335, 340, 463 and 587--590, with
 the preceding surface and interpolation lemmas in the companion.}

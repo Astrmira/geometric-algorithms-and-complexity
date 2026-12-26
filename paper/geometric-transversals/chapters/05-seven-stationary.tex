@@ -1,0 +1,85 @@
+\lead{Minimizing over the stated family}
+Let $h=1-k$, $v=2k+w(1+k)$, $c=h^2/4$ and $\lambda=\kappa/Z$.
+Substitution gives
+\[
+ \begin{split}
+ rB&=-(1+w)+\kappa h/2,\qquad u C=(1+w)^2+\kappa v,\\
+ u\det Q&=\kappa(Z-\kappa c),\\
+ F=(g(Q)+g(Q)^{-1})^2&=\frac{(1+\lambda v)^2}
+                                {u\lambda(1-c\lambda)} .
+ \end{split}
+\]
+The domain is nonempty, for instance $r=-8/21,t=-2,q=-16/15$
+with $w=rt-1$, $k=r^2+w^2$ and $M=r(q+rd-t)$.
+
+Every bounded sublevel of $F$ is compact in the open domain.
+Indeed $Q_{11}=1$ bounds both eigenvalues away from zero and
+infinity when their ratio is bounded. Work along a convergent
+subsequence of the bounded parameters $k,M,w$. Since $Z>M$,
+$1+w>(1+A)/2$. If $u\to0$, the first identity forces
+$\kappa h/2-(1+w)\to0$, so $\kappa$ stays bounded away from zero.
+The determinant identity forces $Z-\kappa h^2/4\to0$. In the
+limit $Z=(1+w)^2$, $h=1-w^2$, hence $1+w=h/2$, impossible.
+Now $k$ stays positive. If $A\to0$, then
+$\kappa h\to\infty$ by $h\ge1-M$, contradicting the first
+identity. If $M\to1$, then $k<1$ in the limit and
+\[
+     1-A(Z-1)>1-(1-k)(k+2\sqrt k)
+                   =(k+\sqrt k-1)^2\ge0 .
+\]
+Thus again $\kappa h$ would diverge. Finally $Z=M$ in the limit
+would give $\kappa=M/(A(1-M))$, making
+$Z-\kappa c\le0$ by $4A(1-M)\le h^2$. This proves compactness
+without a classification of collisions in general configurations.
+
+At an interior minimum the derivative in a freely varying
+$\lambda$ cannot vanish. Indeed $4(v+c)=4u+Z^2$ and the only
+such critical value is $\lambda=1/(v+2c)$, giving
+$F=4+Z^2/u$. By the chain rule both derivatives of this last
+function would have to vanish. Its $w$ derivative forces
+$w=-2k/(1+k)$, where the value $(1+k)^2/k$ decreases with $k$.
+Consequently $\kappa_M=0$ at fixed $k,Z$. Write
+\[
+  \kappa=\frac{k/h}{M-k}-\frac ZM+
+                 \frac{1+1/h-Z}{1-M}.
+\]
+The last numerator is positive by $w<\sqrt k$ and the preceding
+square identity. Thus $(M-k)^2\kappa_M$ is strictly increasing
+with positive derivative, so $\kappa_{MM}>0$ at its zero.
+
+For $M\ne1/2$ solve for
+\[
+ Z=\frac{M^2(2M^2-2Mk+k^2-k)}{(M-k)^2(2M-1)}.
+\]
+Along this branch $Z_M\ne0$ by implicit differentiation, since
+$\kappa_{MZ}=1/M^2-1/(1-M)^2$. Both derivatives of the substituted
+$F(k,M)$ must vanish. For reproducibility the
+\geomcheck{verify_tangent.py}{elimination} cancels from the
+numerators only factors of $M,Z,Z_M$, the positive scaled trace
+$Z+\kappa v$, and $M(1-2k)+k^2-k$. The last factor cannot vanish,
+as substitution there gives
+\[
+ u=-\frac{(k-1)^2(k^2-3k+1)^2}{4k^2(2k-1)^2}\le0 .
+\]
+The remaining polynomials have bidegrees $(10,11),(8,8)$.
+Their resultant in $M$ has eleven distinct irreducible factors.
+For each, the last nonzero subresultant modulo the factor gives
+a necessary equation for $M$. Besides $k, k-1$, two factors
+$5k-1,9k-1$ force $u<0$, four force $u=0$, $k^2-3k+1$ forces
+$M=1$, and $2k^2-4k+1$ forces $M=1/2$. The quartic in the
+statement gives
+\[
+       M=(-232k^3+1238k^2-318k+67)/140 .
+\]
+For the exceptional branch $M=1/2$ the original equation
+$\kappa_M=0$ gives $k=1-\sqrt2/2$. The two original derivative
+numerators in $k,Z$ have common factor, after removing the nonzero
+trace, exactly $Z(Z+2k-7/2)$. The second root has
+$u=(4k-7)/16<0$.
+
+There must be a minimum, and only the quartic candidate remains.
+Reducing $F$ modulo that quartic gives the displayed formula for
+$g_\circ$. The \geomcheck{verify_seven.py}{root isolation}
+counts one root in $(0,1)$ and bounds the cubic there, giving
+$2.36550083843849<g_\circ<2.36550083843853$. The construction
+approaches this value, so $g_*\le g_\circ$.

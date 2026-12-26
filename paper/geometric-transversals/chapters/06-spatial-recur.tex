@@ -1,0 +1,64 @@
+\lead{Two selections and the recurrence}
+
+It suffices to hit the hull of every $k$-sublist $S$ of the input. If $n\le R^2$ take the
+input itself. Assume distinct abscissae, no three collinear $xy$ projections and no four
+coplanar points. To see why, observe that among finitely many sublists all empty
+intersections of their hulls persist under sufficiently small perturbation, by
+compactness. Each perturbed hitting point can thus be replaced by an original common point
+of the hulls it hits.
+
+We describe two recursive selections. With a sublist of length $N$ and threshold $m$
+recurse on the spatial problem at $N/m$. The conclusions below concern an $S$ whose hull
+is missed by the recursive nets. The constant $\lambda>0$ is chosen sufficiently small,
+independently of $R$.
+
+First use a simplicial partition of the $xy$ projections with parameter $s=\lceil
+E^2\rceil$. At most $s$ blocks have size at most $4n/s$ each, their points lying in the
+relative interiors of their simplices. Each line strictly crosses at most $C_{\rm sp}\sqrt
+s$ such simplices. Recurse on each block with threshold $\lambda k/(200 C_{\rm sp}\sqrt
+s)$. One representative per block forms a list $Z$ meeting every range defined by signs of
+at most 100 lines containing at least $\lambda k$ labels of $S$. Indeed if a
+representative and a point in its block disagree, one line strictly crosses that simplex
+by relative interior. All affected blocks together contain fewer than $\lambda k/2$ labels
+of $S$.
+
+Next consider at most $E^{C_0}$ orderings of input sublists, allowed to use $Z$. Split
+each in rank order into at most $t=\lceil E^{C_0+94}\rceil$ consecutive blocks of size at
+most $2n/t$. Recurse at threshold $k/(3E^{42})$. One representative per block hits every
+interval with at least $k/E^{42}$ labels of $S$, since only two boundary blocks can
+interfere. This greater precision is needed only in preselected orders.
+
+\textbf{Charts.} From $Z$ we can enumerate $E^{O(1)}$ pairs of sublists and coordinate
+changes, one of which places at least $c_0k$ labels of $S$ on each of two bands
+\[
+                   -.001\le x\le0,\qquad 1\le x\le1.001 .            \tag{H2}\label{eq:H2}
+\]
+Indeed for $m=10^8$ split $S$ in $x$ order into $2m+1$ nearly equal groups and choose a
+separator from $Z$ in the closed span of each odd group. Each intervening interval
+contains at least $c_0 k$ labels, $c_0=1/(4m+4)$, provided $\lambda<c_0$. Choose a
+shortest interval and the more distant end interval. Reflect and translate so they are
+$[-d,0]$ and an interval starting at $L\ge(m/2-2)d$. With $h=L/2000$ apply
+\[
+               (x,y,z)\longmapsto
+           \left(\frac{x(L+h)}{L(x+h)},\frac{y}{x+h},\frac{z}{x+h}\right).
+\]
+This gives \eqref{eq:H2}. Enumerate four separators and reflections, including a possible
+interchange by $x\mapsto1-x$. In each chart retain only those two intervals and work with
+the hull $K$ of the images of the retained $S$. The projectivity preserves segments there,
+so hits of $K$ invert to valid hits of the original hull. Discard candidates outside the
+image chart. Planar line signs on the bands pull back to line signs there. A constant
+number of additional signs restricts the intervals. The second selection is used in the
+ordering of the right band by slope from each left $c\in Z$, for every chart and
+orientation. This fixes $C_0$.
+
+\textbf{Cost.} If all nonrecursive costs sum locally to $R^2 E^{O(1)}$, the whole cost has
+this form. For $F(R)=R^2 E^B$, the first recursive sum divided by $F(R)$ is at most
+\[
+ C_\lambda^2\exp\left(B\left[
+         \sqrt{\log(2 C_\lambda R/\sqrt s)}-\sqrt{\log(2R)}\right]\right).
+\]
+The difference tends to $-1/2$. The second ratio is at most $O(E^{C_0+84}/t)$ by
+monotonicity. Take $B$ above the local exponent and large enough that both ratios are
+below $1/4$ for large $R$. Subparameters are then at most $R/2$. For bounded parameters
+the standard weak net theorem gives a fixed bound. Induction with a common multiplier
+proves the claim.

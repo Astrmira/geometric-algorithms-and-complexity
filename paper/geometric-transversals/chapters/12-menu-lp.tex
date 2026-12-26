@@ -1,0 +1,65 @@
+\lead{Unaligned layers on a polynomial range}
+One can approximate the entire set of joint guarantees even when
+there is no common partition. The approximation retains each
+integer threshold in the prescribed range.
+
+\begin{theorem}\label{thm:menu-approx}
+Fix $0<a<b<1$, $C\ge1$ and $\xi>0$, and supply the integer product
+bound $\floor{N^C}$. On $I=[N^a,N^b]\cap\mathbb Z$ put $P_r=N/r$.
+For sufficiently large $N$, a union of rational polyhedra of
+total description size polynomial in $N$ approximates the downward
+closed set of attainable vectors $(\tau_r)_{r\in I}$. In each direction
+subtracting $\xi P_r$ per coordinate and truncating at zero
+suffices. The polyhedra use auxiliary variables. One can list them
+in polynomial time and realize a feasible rational guarantee to
+the stated error in expected polynomial time.
+
+For fixed $0<\delta<\min(\eta,1-\eta)$ one can thus return $J$
+tables satisfying
+\[
+          K_{\eta-\delta}(I)\le J\le K_{\eta+\delta}(I)
+\]
+and attaining fraction $\eta-\delta$ at every threshold in $I$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:slots} the integer interval budgets cost only
+$O_C(\log^2 N)=o(P_r)$ beyond the actual price. Group the thresholds
+where some block length is comparable with $r$. The length
+product bounds the number of such layers and the scale ratio in
+each group. A layer needs a detailed partition in at most one
+group. Elsewhere it either spends its entire length budget or
+can be treated as unpartitioned up to the cost of its boundaries.
+
+For each group the variables give frequencies of partitions on
+short consecutive pieces. The constraints require the mean
+interval-piercing cost to be large for every choice of integer
+budgets. To recover one common table, sample these pieces in the
+same label order in every group. A small terminal portion forces
+each short layer to spend its whole budget. The distinction
+between taking the same label order and taking disjoint subsamples
+is essential to the error estimate.
+\ifproofdetails
+\input{chapters/12-menu-program}
+\else
+The \derivation{12-menu-program}{program and rounding argument}
+bounds all boundary costs and verifies the guarantees simultaneously.
+\fi
+Finally $H(r)\ge\floor{P_r}$ and the menu size for any fixed
+fraction is bounded on $I$ by Theorem~\ref{thm:menu-window}.
+Estimate $H$ by optimizing each coordinate and taking suffix
+maxima. The additive error stays at most $\xi P_r$ by monotonicity.
+Group the estimates by a geometric ratio $1+\delta/32$ and keep
+the last threshold of each nonempty group. There are $O_\delta(\ln N)$
+such thresholds. For each candidate number of tables assign these
+thresholds in all possible ways, testing feasibility at fraction
+$\eta$ of the estimates within each assigned group. This takes
+polynomial time for boundedly many tables. For $\xi<\delta/100$,
+a menu at $\eta+\delta$ passes these tests, and reconstruction
+from the first feasible assignment gives at least $\eta-\delta/2$
+at each retained threshold. Monotonicity within each group gives
+$\eta-\delta$ throughout. Fixed real constants in comparisons
+may equivalently be rounded inward within the available slack.
+\end{proof}
+The argument uses independent choices in the layers. It does not
+represent their arbitrary unions by Euclidean balls.

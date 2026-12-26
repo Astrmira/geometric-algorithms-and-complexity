@@ -1,0 +1,61 @@
+Write $\ell$ for the least retained radius, $P=\max(S,\ell)$
+and $p_*=P e_y$ in the meridian plane. Write the radius of the
+cap in radians as $\gamma\le\pi$. For each retained $u_t$ take
+$c_t=S(\cos\theta_t,\sin\theta_t)$ with $|p_*-c_t|=u_t$,
+$0<\theta_t<\pi$. These choices exist since
+$|P-S|<u_t<P+S$. Their angular spread is at most $2(D/512)/S$
+by differentiating the distance. For $P=S$ use
+$u=2S\sin(\theta/2)$, and for $P=\ell\ge S$ use
+$-0.02\le\cos\theta\le1/2$ and $du/d\theta=PS\sin\theta/u$.
+The arc fits strictly inside $U$ after a common rotation.
+
+Choose $\max\theta_t<\beta<\min(\pi,\min\theta_t+\pi/2)$,
+$V=(\cos\beta,\sin\beta)$, and write
+$c_t=\lambda_t(p_*+W_tV)$, $z_t=1/\lambda_t$.
+Here $\lambda_t=S\sin(\beta-\theta_t)/(P\sin\beta)>0$
+and $W_t=P\sin\theta_t/\sin(\beta-\theta_t)$ increases.
+The function $z=|p_*+WV|/S$ is strictly convex and increasing on
+this arc. Its inverse $W(z)$ has tangent height at $z=1$
+\[
+ W_t+(1-z_t)W'(z_t)=(S^2-p_*\cdot c_t)/(c_t\cdot V)>0
+\]
+because $P^2<S^2+u_t^2$. For each consecutive interval take its
+endpoint chord $b+gz$, a tangent for a singleton. Its height
+$b+g$ is positive by interpolation or comparison with the nearer
+endpoint tangent. By strict concavity
+$b+gz_t-W_t-\mu$ is negative exactly inside the interval for
+sufficiently small $\mu>0$, with $b+g>\mu$.
+
+Write $A_s$ for the $k$ horizontal bits read after the radix point
+in a large base $H$. For a prefix $v$ of length $j$ with zero
+extension $A_v$, set
+\[
+       \sqrt Y=H^{-j}/C,\qquad X=A_v+\sqrt{Y(b+g-\mu)} .
+\]
+Within this prefix $|A_s-A_v|/\sqrt Y\le C/(H-1)$ and outside
+it the ratio is at least $C(1-1/(H-1))$. Taking $C$ large first,
+then $H$ large, makes $(A_s-X)^2/Y-W_t+(z_t-1)g$ strictly
+negative precisely for the desired product.
+
+Write $\lambda(\zeta)$ for the first coordinate in the basis
+$p_*,V$. For small $\sigma>0$ solve
+\[
+ |\zeta|^2+\sigma^2\lambda(\zeta)^2 A_s^2=S^2,\qquad
+ S^2+P^2-2p_*\cdot\zeta-u_t^2=\sigma^2\lambda(\zeta)A_s^2 .
+\]
+At $\sigma=0$ the gradients at $c_t$ are independent. Thus
+$\zeta=\lambda(p_*+W V)\to c_t$ and $z=1/\lambda\to z_t$.
+Use center $C_{st}=(\sigma\lambda A_s,\zeta)$ and site
+$p=(\sigma X,p_*+\sigma^2U_0)$ where
+$2p_*\cdot U_0=-X^2+Yg$ and $2V\cdot U_0=Y$.
+The exact identity
+\[
+ \frac{|p-C_{st}|^2-u_t^2}{\sigma^2\lambda Y}
+     =\frac{(A_s-X)^2}Y-W+(z-1)g+\frac{\sigma^2z|U_0|^2}Y
+\]
+preserves the finite sign table. To make several copies first
+choose distinct small rotations about $V$ through the sphere
+center. At $\sigma=0$ a relative angle $\omega$ increases a
+foreign squared distance by
+$2P S\sin\beta\sin(\beta-\theta_t)(1-\cos\omega)>0$.
+Only then choose $\sigma$ and the subsequent clone perturbations.

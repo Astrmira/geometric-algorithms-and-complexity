@@ -1,63 +1,42 @@
+\section{Weak nets for convex sets}\label{sec:weak-convex}
+
 The permission to pierce outside the sample is the same for
 rectangles and arbitrary convex sets. Its effect on the answer
-is different. Let $f_2(R)$ be the worst minimum size of a weak
-$1/R$-net for all planar convex sets over finite nonempty samples.
+is different. Let $f_d(R)$ be the supremum, over finite nonempty
+samples in $\mathbb R^d$, of the least number of points meeting
+every convex set that contains at least a $1/R$ fraction of the
+sample. We also give upper bounds for finite probabilities.
 For context see \cite{BMNWeak,BBZWeak,KellerWeak,RubinPlane}.
-Here the planar part of \cite[Section~47.6, Problem~2]{MV17}
-still has a gap between the two bounds.
+Problem~2 in \cite[Section~47.6]{MV17} asks for the order of growth.
+Already in the plane the powers of $R$ in the two estimates differ.
 
 \begin{theorem}[Planar convex sets]\label{thm:weak-plane}
-Use base-two logarithms. For large $R$ set
-$L_1=\lceil\log\log R\rceil$, $L_{j+1}=\lceil\log L_j\rceil$,
-stopping at the first $L_s$ below a sufficiently large absolute
-constant. Then
+Use binary logarithms and let $\log^{(j)}$ denote $j$ iterations.
+Put
 \[
-  R\Phi(R)\ll f_2(R)\ll R^{3/2}\log^2(2R),
-   \qquad
-  \Phi(R)=\frac{(\log R)^4}{\prod_{j=1}^s L_j^{9/4^j}} .
+       \beta=\frac{7869}{4000}=1.96725,\qquad
+       G(R)=\frac{(\log R)^4}{(\log\log R)^\beta}.
 \]
-In particular the lower bound is
-$\Omega_\eta(R(\log R)^4/((\log\log R)^{9/4}
-(\log\log\log R)^{9/16+\eta}))$ for each fixed $\eta>0$.
-It uses only finitely many polygons on $\Theta(R\Phi(R))$ sites
-in general position with $O(\Phi(R))$ bits per integer coordinate.
+For all sufficiently large $R$,
+\[
+ R G(R)\ll f_2(R)\ll R^{3/2}\log R\,
+                \sqrt{\log^{(2)}R\,\log^{(4)}R}.
+\]
+Restricting the sample to the integer square $[-2^{b_*},2^{b_*}]^2$
+still gives a lower bound $\Omega(R\min\{b_*,G(R)\})$ whenever
+$b_*\ge C\log R$ for a sufficiently large absolute $C$.
+The lower bounds use general position samples and finite families
+of convex polygons of fractional transversal number at most $R$.
+The upper bound holds for all finitely supported planar probabilities.
 \end{theorem}
 
-\ifproofdetails
-\input{chapters/06-recursive-times}
-\input{chapters/06-slab-count}
-\else
-\emph{Proof outline.}
-For the lower bound each of $D$ directions in a product of $N$
-labels contains disjoint rows of length $q\asymp D$ covering a
-constant fraction of the labels. Project to the plane with a small
-quadratic perturbation and take the convex hulls of all half-rows.
-At a proposed piercing point the transverse error in a row equals
-its signed curvature coefficient times a mean square displacement.
-One marks the times within the corresponding root mean square of
-the center. Every representation of that point in a half-row uses a
-mark. Two height indices, one for the intercept and one for the
-slope, let a single point use only $O(q)$ marks across \emph{all}
-the rows, yet more than half the labels of every row must be marked.
-The resulting cost is $\Omega(N)$. The recursive number of records
-obeys $g(n)\asymp n^{7/4}g(\lceil\log n\rceil)^{1/4}/\log n$.
-With $q\asymp 2^{4n}g(n)$ and $\log N=\Theta(n2^n)$ this gives the
-stated iterated logarithms after taking separated copies.
+The two proofs both use entropy, on opposite sides of the incidence
+relation. To force a large net, we encode many directions with a
+small alphabet and translate several position lists at once. To build
+a small net, we charge a record only for the information needed to
+locate its arrival along a path. We give the construction first.
 
-For the upper bound split by horizontal order. Handle a high
-concentration in a slab recursively, and hit heavy triangles
-first. In the remaining convex hulls fix a vertical cut, take
-disjoint intercepts there, and only then choose an auxiliary
-partition. Each partition vertex is in at most $8R$ such hulls.
-Short edges in the partition have bounded multiplicity for each
-dyadic size of an angular window. With $T=\lceil\log(2R)\rceil$
-and $s\asymp MT^3$ fine slabs per coarse slab the resulting bound is
-\[
- f_2(R)\le B f_2(200R/B)+Bs f_2(2CTR/(Bs))+O(R^{3/2}T^2).
-\]
-Choosing the constants $B,C,M$ successively makes the sum of
-the two induction coefficients less than one.
-\sources{The expanded edition gives the construction, the marking
-argument and the full recurrence. See also Notes 276, 681 and
-685--688 for the proofs and finite checks.}
-\fi
+\input{chapters/06-recursive-times}
+\input{chapters/06-tests}
+\input{chapters/06-slab-count}
+\input{chapters/06-coupling}

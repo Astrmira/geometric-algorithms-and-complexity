@@ -1,0 +1,41 @@
+Take the angular code (U1), rotated into the patch using a fixed
+large $K$. Write $h_i=1/(K8^i)$. In a copy based at $X$ take
+$x_s=X+\lambda A_s/B^k$ and at the horizontal block start $l$
+take $u=x_l$. Set
+\[
+ \rho_i=\lambda B^{i-k}/D,\qquad
+ a=\rho_i(1-h_i^2/4),\quad b=\rho_i^2/2.
+\]
+Here $D$ is fixed so large that $1+Cz-cz^2<0$ for $z\ge D/2$.
+Choose $B$ of order $h_k^{-2}$ with a sufficiently large constant
+and $\lambda$ small enough that $\rho_i^2/4\le h_k^2/100$.
+At $u$ the test divided by $\rho_i^2$ is
+$\cos(t-w)-(1-h_i^2/4)^2-\rho_i^2/4$, with margins exceeding
+$h_i^2/3$ by (U1). Within the block
+$|\Delta|/\rho_i\le D/(B-1)$, so the first error bound costs at
+most $h_k^2/12$. Outside, the first different digit gives
+$|\Delta|/\rho_i\ge D/2$ and the second bound excludes the site.
+Shift $X$ by multiples of $4\lambda$ for the copies. Choosing
+$\lambda$ sufficiently small keeps them on one patch of diameter
+less than one, and the same second estimate excludes all foreign
+copies. For the disjoint traces at small budgets use centers on a
+single normal circle with clusters at radial distance $2-\eta$
+from its center. The query centers themselves can be placed on
+an arbitrarily short arc.
+
+For a circle of radius $A>0$ put
+$E(x)=(1-x^2,2x,0)/(1+x^2)$ and $T(x)=(-E_2,E_1,0)$.
+Use $\gamma=AE$ and
+$q=(A+\cos t)E+\sin t\,e_3$ near the outside. The parameter is
+no longer arc length. Instead the formulas hold with
+\[
+ g=(\gamma-p)\cdot T,\qquad
+ f=2(A+\cos t)/(1+x^2),\qquad g'=2p\cdot E/(1+x^2).
+\]
+Both bounds remain uniform on a short patch. For rational $A$
+use (U1) directly for the sine and cosine and choose a dyadic
+$\lambda$ comparable to $h_k/(J+1)$ with a small constant.
+The $k$ radix digits and the product of the angular denominators
+cost $O_A(k^2+\log(2+N))$ bits. Cloning and padding work as
+before. The \geomcheck{verify_tubes.py}{rational checks} test
+the signs before parity selection as well as the copy budgets.

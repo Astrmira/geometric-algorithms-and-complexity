@@ -1,0 +1,73 @@
+\lead{What if only the center follows a path?}
+Freeing the radius breaks the interval argument. A substitute counts
+ties of the nearest sites. For a proper nonempty trace $S$ write
+$V_S$ for the open set of centers strictly separating its sites
+from the others by distance. Write
+$\Phi_s(m)=\max_{1\le n\le m}\lambda_s(n)/n$, with $\lambda_s$
+the Davenport--Schinzel length of order $s$.
+
+\begin{theorem}\label{thm:center-paths}
+If $\overline{V_S}$ meets one of $g$ rationally parametrized
+curves of degree at most $s\ge2$ (three numerators and one common
+denominator), all such ball traces of size at least $r$ can be hit
+at cost
+\[
+        O\big(R[1+\log(2+g)+\log\Phi_s(\ceil{64R})]\big).
+\]
+For semialgebraic curves of fixed format the conclusion holds
+with a bounded order depending on the format. On sites of height
+at most $H$ this latter conclusion still holds within distance
+$H^{-C}$ of the curves for a sufficiently large constant depending
+only on their format.
+
+For one fixed compact $C^\infty$ center path the cost is
+$o(R\log R)$ as $R\to\infty$ under any one of the following
+conditions, for any fixed $A>0$.
+\begin{enumerate}
+\item Every excluded site's distance exceeds the radius by at least
+$R^{-A}$.
+\item The path is regular and the centers have rational height
+at most $R^A$.
+\item Only the sites have rational height at most $R^A$.
+\end{enumerate}
+In the third case one may instead perturb arbitrary sites
+independently and uniformly in cubes of side at least $R^{-A}$.
+Then the conclusion holds with probability $1-O_b(R^{-b})$ for
+each fixed $b>0$.
+\end{theorem}
+\begin{proof}
+Order the scores $|p|^2-2p\cdot c(t)$. A genuine prefix changes at
+a tie. At a contact of a closed cell the tie may contribute any
+split induced by a separating center, hence a three-dimensional
+halfspace trace on the tied shell. At a minimum involving several
+sites, list them in order just to the left. Counting even tangencies
+with their multiplicities bounds the resulting word for a polynomial
+path by $\lambda_s$. Sampling turns this into a shallow count and
+then a net by Theorem~\ref{thm:planes-and-lines}'s argument.
+\ifproofdetails
+\input{chapters/02-tangencies}
+\input{chapters/02-guide-limit}
+\else
+The \derivation{02-tangencies}{count at ties} allows multiple
+coincident scores. The \derivation{02-guide-limit}{limit argument}
+uses one semialgebraic set for all traces at once.
+\fi
+
+For the last assertions it suffices, for each $\eta>0$, to cover the
+required traces by $O_\eta(R^\eta)$ paths of bounded complexity,
+allowing also paths with a bounded number of intersections with
+each site bisector. The outer constant in the net estimate is
+absolute and $\Phi_s(m)=m^{o(1)}$ for fixed $s$~\cite{PettieDS}.
+An exterior gap allows piecewise Taylor approximation of the path.
+Short rational centers give bounded-degree relations by divided
+differences. For short sites, if a bisector cuts a short path
+interval many times, the entire interval stays so close to it
+that every relevant closed cell touches it.
+\ifproofdetails
+\input{chapters/02-path-precision}
+\else
+The \derivation{02-path-precision}{precision and perturbation
+proof} also gives a necessary geometric condition for the full
+logarithm.
+\fi
+\end{proof}

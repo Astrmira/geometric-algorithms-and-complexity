@@ -1,0 +1,166 @@
+\section{When every test can choose a curve or a sphere}\label{sec:weak-curves}
+
+The upper half of the table comparison needs no map exposing the
+rows. It therefore also applies when different supports prescribe
+different maps.
+
+\begin{theorem}[Varying curves and round spheres]\label{thm:curve-net}
+In a fixed physical dimension and at fixed description complexity
+there is a constant $\delta>0$ with the following properties.
+\begin{enumerate}
+\item If each heavy subset is required to lie on its own semialgebraic
+support of dimension at most one, its hull and all others can be
+hit in $O(R^{5/3-\delta})$ points.
+Consequently in part three of Theorem~\ref{thm:chart-net} for
+$k=2$ the cost is $O(R^2)$ if each row has planar physical images.
+\item Give distinct labels in any Euclidean space fixed images
+in $\mathbb R^d$. On every listed round $e$-sphere in its own
+affine $(e+1)$-flat, all the labels lying there must respect a
+semialgebraic relation of bounded complexity with finite output
+fibers on the sphere. The relation can differ between spheres.
+For the image hulls of subsets of mass at least $1/R$ on any
+single listed sphere, one transversal of the following size suffices
+uniformly in the source dimension,
+\[
+   O(R^{25/11-\delta})\quad(e=2),\qquad
+   O(R^e\log^C(2R))\quad(e\ge3).
+\]
+The constants may depend on $e$. The latter power is attained in
+target dimension at least $d_e$ at sufficient fixed complexity.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\lead{Reducing to algebraic curves}
+Use one witness per subset. Cell decomposition writes each witness
+as boundedly many points and graphs over one real parameter $t$
+chosen among the coordinates. On a graph each other coordinate
+$x_j$ satisfies one of boundedly many polynomial equations in
+$(t,x_j)$, nonzero after specialization in $t$. Indeed eliminate
+the other coordinates. If no such polynomial vanished, the
+membership predicate would persist on an interval of $x_j$.
+Factor over $\mathbb C$ and choose a vanishing irreducible factor
+of positive $x_j$-degree for each $j$. None of these factors can
+specialize identically to zero at any complex $t$, as then it
+is divisible by a linear factor in $t$. For each possible choice
+the common complex zero set has finite fibers over $t$. It has
+dimension at most one, and the sum of its component degrees is
+bounded by the cumulative B\'ezout inequality
+\cite{CumulativeBezout}. Thus each subset lies on boundedly many
+points and irreducible curves of bounded degree $B$. A curve
+distinct from its complex conjugate has at most $B^2$ real points.
+Pay for all sufficiently heavy singletons once, at cost $O(R)$.
+For the other subsets a real-defined irreducible curve supplies
+a fixed fraction of the required mass. Remove duplicate curves.
+
+A generic real linear projection to the plane keeps the selected
+points distinct and the curve closures distinct and irreducible
+of degree at most $B$. In fact avoid the finitely many points
+at infinity of the projective curves with the projection center.
+Images are then closed, and pulling a general line back to a
+hyperplane gives the degree bound. For two different curves
+choose a finite point of one outside the other. Projection to the
+same point as some point of the other imposes two independent
+linear conditions on the forms, while the latter point varies in
+dimension one. Avoid this proper exceptional set for every pair.
+These arguments work over $\mathbb C$ and the real matrices are
+Zariski dense. Extra incidences only increase the count.
+
+Put $s=\binom{B+2}2-1$. The incidence bound of Sharir and Zahl
+\cite{SZSegments} for the full coefficient family gives
+$I(N)\ll_\eta N^{(7s-6)/(5s-4)+\eta}$ for every $\eta>0$,
+including the $N^{4/3}$ term. On an individual curve use
+Theorem~\ref{thm:chart-net}. For uniform complexity here, on
+a nonconstant linear parameter $t$ of a curve the closures of
+its coordinate projections $(t,x_j)$ have equations of degree at
+most $B$, of positive $x_j$-degree, with no identically zero
+specialization. Their simultaneous real solutions already give
+a support of dimension at most one. Equations
+\eqref{eq:table-cost} and \eqref{eq:row-cost} therefore give
+any power strictly greater than $(5s-4)/(3s-2)<5/3$.
+For the planar rows use Theorem~\ref{thm:weak-plane} on the
+off-line portion of the flat argument and the curve bound on all
+deleted portions together. This removes both logarithmic losses.
+
+\lead{Two descriptions of the same spheres}
+Retain finitely many spheres, one for each relevant trace. Put
+$k=e+1$. In the feature coordinates $(x,\|x\|^2)$ the sphere
+of center $c$, radius $r$ and affine span $A$ has exactly the
+trace of the $k$-flat
+\[
+       F=\{(x,t):x\in A,\ t=2c^\top x+r^2-\|c\|^2\}.
+\]
+Different spheres give different flats. A proper subflat cuts
+the sphere in a smaller sphere, a singleton or the empty set.
+Independently, a generic projection to $\mathbb R^k$ preserves
+membership in all these spheres on the finite input by the
+dimension argument of Theorem~\ref{thm:chart-net}. It is injective
+on each $A$, so the projected memberships are quadratic tests.
+The partition in that theorem gives $O(v^k)$ parts and $O(v^e)$
+mixed parts per sphere. On a single sphere, the image support has
+dimension at most $e$ and bounded complexity by elimination.
+Its cost is $O(t^e\log^C(2t))$ at ratio $t$.
+
+Suppose the joint cost on proper subflat portions is at most
+$O(t^b\log^C(2t))$, $1\le b\le e$. For $0<a<1$ and $p\ge e$
+we claim that $O(R^p\log^C(2R))$ suffices whenever
+\begin{equation}\label{eq:spherical-moment}
+  \max\left\{b+(k-b)a,\ k-(k-1)a,\ (k+2-a)/2\right\}<p .
+\end{equation}
+Use rational weights, taking a factor two in threshold if needed.
+Take the images of labels heavier than $\omega=R^{-p}$ and remove
+them. Replicate with arbitrarily large common denominator.
+Partition to a large fixed depth $h$ with $v=\lceil R^{a/h}\rceil$
+and $r_0=v^h\asymp_h R^a$. At level $j$ the mass per part is
+$O_h(v^{-kj})$, since we can absorb all rounding in the
+denominator. Follow each row until the first wholly contained
+or disjoint part on each path, leaving $O_h(r_0^e)$ mixed leaves.
+
+Assign each first contained part to just one row for which it is
+first contained. Group assigned parts by row. Their total mass is
+at most $h+1$, so pay the individual cost on each such union at
+threshold $1/(4R)$, in total $O_h(R^e\log^C(2R))$. Parts assigned
+elsewhere lie on proper subflats of the row in question. At level
+$j$ there are $O_h(v^{ej+1})$ first contained parts per row,
+since their parents were mixed. If a quarter of the required
+mass is on such parts assigned elsewhere, one part carries
+$\gg_h 1/(Rv^{ej+1})$ of it. Apply the joint subflat bound
+inside every part at that threshold. The total is
+\[
+       O_h\big(R^b v^b r_0^{k-b}\log^C(2R)\big).
+\]
+In each mixed leaf delete a heaviest proper subflat separately
+for each mixed row. If a quarter is in these portions, the same
+bound works with threshold $\gg_h 1/(Rr_0^e)$.
+
+Otherwise at least a quarter remains in the mixed leaves off
+the deleted subflats. Disregard row-leaf pairs with residual mass
+below $t_* = c_h/(Rr_0^e)$, losing at most $1/(8R)$ on any row
+for small $c_h$. Write $s_i$ for the sum of retained residual
+masses on row $i$. In a leaf of mass $w$ combine copies and
+apply Lemma~\ref{lem:flat-moment} after normalization. The sum
+of retained $k$-th powers there is $O(w^k(1+\omega w/t_*^2))$.
+By H\"older along at most $O_h(r_0^e)$ leaves per row, using
+$\sum w\le1$ and $\max w\ll_h r_0^{-k}$,
+\[
+        \sum_i s_i^k\ll_h r_0^{1-k}(1+\omega R^2r_0^{e-1}).
+\]
+Pay once per row at ratio $8Rs_i\ge1$, bounding its $e$-th
+power by its $k$-th power. The last two terms of
+\eqref{eq:spherical-moment} bound both resulting exponents.
+The first term absorbs the factor $v^b$ above for sufficiently
+large fixed $h$. This proves the claim.
+
+For $e=2$ the curve estimate gives $b<5/3$. At $a=5/11$ only
+the third term reaches $25/11$. Increase $a$ slightly and take
+$p<25/11$. For higher $e$ each smaller sphere inherits a rule
+on \emph{all} its labels from any one parent. This permits
+induction separately at every smaller dimension. Take $a=3/8$.
+For $e=3$ use $b=7/3$, giving $71/24,23/8,45/16$, all below
+three. For $e\ge4$ take $b=e-1$ and all three are below $e$.
+This proves the estimates. For the lower bound encode the sample
+of the quadratic construction on one sphere by inverse
+stereographic projection. Reading its stereographic coordinates
+and applying the same quadratic map recovers the original physical
+positions.
+\end{proof}

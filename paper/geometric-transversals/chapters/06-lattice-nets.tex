@@ -1,0 +1,68 @@
+\lead{Saturated samples and the Danzer problem}
+For the integer-coordinate lower bound in Theorem~\ref{thm:weak-plane}
+one may choose which lattice sites to keep. Requiring all of them
+inside the hull changes the question.
+
+\begin{theorem}[Lattice polygons and volume nets]\label{thm:danzer-grid}
+Let $D_d(R)$ be the minimum size of a transversal in the unit cube
+for its compact convex subsets of volume at least $1/R$. Let $L_d(R)$
+be the worst weak net size on uniform finite nonempty samples
+$P=\operatorname{conv}(P)\cap\mathbb Z^d$. Denote by $W_{d,N}$ and
+$S_{d,N}$ the weak and strong minima on the centers of the $N^d$
+equal cubical cells of the unit cube. For $N\ge4dR$,
+\[
+ D_d(R)\le W_{d,N}(2R)\le L_d(2R),\qquad S_{d,N}(R)\le D_d(2R).
+\]
+For every $R\ge1$,
+\[
+                        L_2(R)\le D_2(48R)+4R.
+\]
+Thus $L_2(R)=O(R)$ is equivalent to the existence of a planar
+Danzer set of growth $O(T^2)$, meeting every convex body of unit
+area with at most $O(T^2)$ points in the ball of radius $T$ about
+the origin.
+\end{theorem}
+
+\begin{proof}
+Write $B=[-1,1]^d$ and $K_{-t}=\{x:x+tB\subseteq K\}$.
+For a convex body in the cube, erosion one coordinate at a time
+gives $|K_{-t}|\ge|K|-2dt$, by integrating interval lengths.
+The cells with centers in $K$ cover $K_{-1/(2N)}$, proving the
+first comparison. The grid is affinely equivalent to a lattice box.
+Conversely let $K$ be the hull of at least $N^d/R$ centers.
+Then $A=K+B/(2N)$ is inside the cube and has volume at least
+$1/R$. By separation $(K+tB)_{-t}=K$. Hence
+$|K_{-1/(2N)}|=|A_{-1/N}|\ge1/(2R)$. Rounding a volume net
+to nearest centers in the maximum norm proves the strong bound.
+
+For $n=|P|$ put $k=\lceil n/R\rceil$ and let $q$ be the largest
+power of two at most $k$. For each coordinate select a sparsest
+residue class modulo $q$. Their union costs at most $dn/q<2dR$.
+Any segment containing $k$ sites contains $q$ consecutive sites
+in a primitive lattice direction, by saturation. Some coordinate
+of that direction is odd, so the sites cover all its residues.
+
+In the plane any noncollinear $s\ge k$ sites have hull area at
+least $(s-2)/2\ge k/6$, by triangulating with every site.
+The entire sample has hull area at most $n$, since every triangle
+of a triangulation on all sites has area $1/2$. Otherwise the
+half-open parallelogram on two edge vectors contains a nonzero
+lattice point by the index formula. That point or its reflection
+in the center is a nonvertex lattice point of the triangle,
+contrary to saturation and the triangulation. There are fewer than
+$2n$ triangles.
+
+Send a maximum-area sample triangle to $0,e_1,e_2$. By replacing
+one vertex, all images belong to $[-1,1]^2$. Its inverse image
+is a parallelogram of area at most $8n$. Normalize it to the unit
+square and use a volume net at parameter $48R$ on the noncollinear
+hulls. The collinear case was handled above. The equivalence now
+follows from Solomon and Weiss \cite{SolomonWeiss}. Their rectangle
+formulation gives the same order since a convex body contains a
+rectangle of some orientation of a fixed fraction of its area,
+for example by taking a rectangle in a largest inscribed ellipse.
+\end{proof}
+
+If a probability on the completed polygon has atoms at most $M/n$,
+use the same argument at parameter $MR$. This also accounts for
+missing sites at the price of the reciprocal density in the completion.

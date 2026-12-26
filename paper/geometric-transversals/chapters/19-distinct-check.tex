@@ -1,0 +1,55 @@
+Here are details of the finite certificate and the uniform choices of scale.
+For an integer parameter $z$ in a list use $u=z/10^8$ and
+$((1-u^2)/(1+u^2),2u/(1+u^2))$, with $(-1,0)$ at infinity.
+A probe divides the indicated side in the specified fraction with denominator $10^8$.
+Translations in the list have denominator $10^7$.
+The entries of \file{defs} specify the ordinary wall and tooth profiles for each orientation.
+Use the four cardinal vectors elsewhere, except for the coordinate replacements in \file{over} and translations in \file{shifts}.
+Use the transformed local rule within maximum distance 7000 of each center, and a rigidly transformed straight rule between these neighborhoods.
+All special replacements occur within distance 750. The 20000 separation makes these instructions consistent.
+
+The \geomcheck{verify_ports.py}{verifier} expands each template in $[-6500,6500]^2$.
+It tests sources within 4000 of the origin, using the earlier row and column generators.
+All necessary targets have representatives within 900 of the source. A tied rival lies within $900+\floor{900\sqrt2}=2172$.
+For a retained row with more than one possible target it suffices to exhibit one of them.
+The three specified targets at the triangular cluster are also tested directly.
+The other-end positive lists of the two turn certificates are
+\[
+ \{(-200,-100),(-100,-100)\},\qquad
+ \{(100,100),(100,200),(100,300)\}.
+\]
+In the row table 41 is the only row at the exceptional source.
+Each certificate assigns it one unit. This is why the two extra purchases cannot both be absorbed by either choice of the port inequality without leaving slack in the other choice.
+Extra copies of a mandatory edge beyond its representative pay their full cost.
+
+Outside the 4000 neighborhoods the inspected window sees ordinary straight geometry or the unmodified lattice.
+For a straight strip the test minimizes source support and maximizes competing support over all rotated and reflected ordinary lists, including the separately rounded lists used at joins.
+For \emph{each} target list it then finds a single actual port passing all these inequalities with margin greater than 13.
+The five templates involve 131,889 rows with ties and 385,795 rival comparisons before counting mirror alternatives.
+The buffer at the edge of the drawing has only cardinal profiles. Removing absent competitors there preserves the lower tests.
+
+For the upper test take all mandatory neighbors and each prescribed residual choice in turn.
+For a fixed outer port and a possible subset of neighbors test every actual near direction for which that port maximizes the projection, including ties.
+On each side of $\norm v_\infty=900$ intersect its closed normal cone with
+$2\ip{u-s}{v}\le\norm{u-s}^2$ for every assigned neighbor $u$.
+Empty intersection on all four sides excludes failure in every farther direction, since a positive gain stays positive under radial extension.
+These are closed rational interval tests. Accumulate unions of disjoint passing subsets, one subset per outer port. Unused neighbors may be assigned anywhere.
+For a straight segment the test on the exact source profile can be transported by a rigid motion. The target offsets play no role in these strict gains.
+At an outer boundary every possible direction has a dominant component towards an available cardinal step. Its magnitude is at least 100 for a nonzero lattice displacement, or at least 900 for a distant target. Thus the appropriate length-100 step gives strict progress.
+
+All local bounds are strict on finite sets or compact segments. In a sufficiently small fixed interval of rotations they persist, and no new maximizing port appears at a near direction.
+For the far test one may pull a rotated normal cone back to its original position and renormalize the direction to the side of the square. Its displacement tends uniformly to zero.
+Choose a rational rotation by the same circle parametrization. For $m=|P|$, at most $O(m^2)$ nonzero polynomials of degree at most two forbid equality of two projections on a direction $t-s$.
+A common grid of polynomial denominator in that interval supplies a permissible rotation.
+All nonzero projections of differences are then bounded away from zero by an inverse polynomial, since the unrotated denominators are fixed.
+The same holds for the internal strict comparisons and the first-order terms used above.
+Choose $\eta$ to be a sufficiently small reciprocal integer of polynomial magnitude so that every leading nonzero term dominates its remaining terms, whose coefficients are polynomially bounded.
+These choices can also be checked by rational arithmetic on the finite input.
+
+Before the last perturbation the coordinates have a common polynomial denominator.
+The strict squared-distance comparisons therefore survive in boxes of a common inverse-polynomial radius.
+Place each port in turn on a common rational grid inside its box, avoiding the preceding points, the lines and perpendicular bisectors of pairs, the circles through triples, and circles about previous points with radii equal to already realized lengths.
+There are $O(m^3)$ such loci, each meeting at most $2L$ sites of an $L$ by $L$ grid.
+Taking $L$ a sufficiently large polynomial leaves a point available at every step.
+The cycle, projection and contraction arguments use only comparisons retained by these choices.
+Clearing the common denominator gives the asserted integer instance.

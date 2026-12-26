@@ -1,0 +1,128 @@
+\lead{The polynomials on one interval}
+Put $b=1/4$, $x=t-b$, $K(t)=2x^3$, and choose small rational
+$\sigma>0$. Set $\mu=1-\sigma^2$ and use the two scores
+\[
+       H_l(t)=x^3+\mu x^2/2+\sigma^6G_l(x/\sigma),
+       \qquad K(t)+H_l(t-1).
+\]
+Their difference, second minus first, has one simple zero in
+$(0,1)$. Indeed without the $G_l$ term the zero is $x=1/2$
+and the derivative is $6(x-1/2)^2+3/2-\mu$. The perturbation
+of this derivative is affine with coefficients $O(\sigma^3)$.
+Thus near the compressed runs at $x=\sigma\alpha_j$ only the
+first scores matter.
+
+For each boundary including the two ends put $z_i=\sigma\alpha_i$,
+$a_i=b+z_i$. Temporarily use the three scores
+\[
+       U_i^0,\quad U_i^0+(t-a_i)^3,\quad U_i^0+2(t-a_i)^3,
+ \qquad U_i^0=Q_b-Q_{a_i}+C_i,
+\]
+where $Q_a(t)=((t-a)^4+2(t-a)^3+(t-a)^2)/2$. The quartics cancel,
+and $Q_a(t)-Q_a(t-1)=2(t-a)^3$. For constants $D_i>0$ chosen
+below put
+$C_i=-(1-\mu)z_i^2/2-z_i^4/2+D_i\sigma^4$.
+The maximum of these three scores minus $x^3+\mu x^2/2$ is exactly
+\[
+ R_i=z_i x-z_i^2/2+C_i-\mu x^2/2+
+              |x-z_i|^3+\bigl(x^4-(x-z_i)^4\bigr)/2 .
+\]
+On a fixed bounded interval of $x/\sigma$ containing all the
+boundaries in its interior, $R_i''=-1+O(\sigma)$,
+$R_i(z_i)=D_i\sigma^4$ and $R_i'(z_i)=O(\sigma^3)$.
+Thus $R_i(z_i+\sigma^2 y)/\sigma^4$ converges with first derivative
+on bounded $y$ intervals to $D_i-y^2/2$. Subtracting the compressed
+$G_l$ term changes neither limit nor strict concavity. Each triple
+therefore wins on just one short interval in this region, with
+endpoints $x=z_i+\sigma^2(\pm\sqrt{2D_i}+o(1))$. Outside a fixed
+multiple of $\sigma^2$ from $z_i$ it loses by strict concavity.
+These neighborhoods are disjoint. On either side of each original
+switch the correct old label is uniquely highest among the $H_l$.
+Thus the intervening runs have the stated neighbors.
+
+Put $\tau=\sigma^8$, $w=\tau/4$ and
+$F_i(t)=(t-a_i)^3-\tau^2(t-a_i)$. Replace the two increments
+by $F_i(t),F_i(t-w)$ with sum $I_i(t)$. Use the new start $U_i$
+determined by
+\[
+ U_i(0)=U_i^0(0),\qquad U_i(t)-U_i(t-1)=K(t)-I_i(t).
+\]
+The right side has degree at most two, so the triangular difference
+system has a unique cubic solution. The coefficients change by
+$O(\sigma^8)$, preserving the outer contacts in the scaled limit
+on the same sides of the switches. More explicitly the two outer
+contacts use the start and end scores respectively, where the
+increments have fixed signs, and move by $O(\sigma^6)$ by their
+slopes. The central score wins exactly on the two indicated runs
+near the boundary,
+\[
+         (a_i-\tau,a_i-\tau+w),\qquad
+         (a_i+\tau,a_i+\tau+w),
+\]
+by the signs of the two increments. Throughout these runs the old
+scores and the other triples are strictly below.
+
+\lead{Sharing labels}
+In period $j=0,\ldots,q-1$ use
+$\sum_{m<j,\,m\ge0}K(t-m)+P(t-j)$ for each local score $P$.
+Every end equals the next start as a polynomial. In the open
+period all increments of earlier periods are positive and those of
+later periods negative, by their real roots. Hence no other period
+can interfere. The leading coefficients of a triple are $2z_i+w$,
+$2z_i+w+1$ and $2z_i+w+2$ before translation. The old starts
+have leading coefficients $1+\sigma^3\operatorname{lc}(G_l)$.
+These residues modulo two are distinct except at the intended
+identifications, since $\alpha_i$ are positive and distinct.
+This counts $(L+1)(2q+1)+h(q+1)$ labels.
+
+\lead{One analytic choice of the constants}
+Add $b_l s$ to the initial $H_l$ and $A_i(s)$ to the initial
+$U_i$. Drop the offset by $2s$ across each old group, and by
+$s,s$ across each triple, continuing with the shared offset into
+the next period. The two contacts of a central run are now solutions
+of $F_i(t)=s$ and $F_i(t-w)=s$. Since the derivatives were positive,
+the two endpoints move equally to the right.
+
+For retained run $j$ let $f_j(y)$ be $H_{l_j}$ minus the preceding
+triple's end at its old left contact plus $y$, and $g_j(y)$ the next
+triple's start minus $H_{l_j}$ at its old right contact plus $y$.
+Both vanish at zero. The derivatives divided by $\sigma^2$ tend to
+$\sqrt{2D_{j-1}}$ and $\sqrt{2D_j}$ respectively. Equal displacements
+$h_j$ require exactly
+\[
+ A_{j-1}=(b_{l_j}+2)s+f_j(h_j),\qquad
+ A_j=b_{l_j}s-g_j(h_j).
+\]
+If $j,j+1$ are both retained, put
+$\Delta_j=b_{l_j}-b_{l_{j+1}}-2>0$ and $D_j=\Delta_j^2/8$.
+Start each consecutive stretch with $h_j=s/\sigma^2$. Solve
+$g_j(h_j)+f_{j+1}(h_{j+1})=\Delta_j s$ successively using the
+analytic inverse of $f_{j+1}$. The two scaled derivatives in that
+equation tend to $\Delta_j/2$. Differentiating at zero and inducting
+gives $\sigma^2 h_j'(0)\to1$. For the fixed finite word all shifts
+are positive for sufficiently small positive $s$.
+
+For a shared boundary the limiting derivative of $A_j$ is
+$(b_{l_j}+b_{l_{j+1}}+2)/2$. The unordered pairs in these forms
+are distinct by the earlier order argument. Choose the $b_l$ rational
+in bounded open intervals, avoiding integer differences among these
+forms and the $b_l$ themselves. Only finitely many proper hyperplanes
+are excluded. At a boundary with one constraint choose the free
+$\sqrt{2D_i}$ positive rational to avoid the same finitely many
+residues. With no constraint choose the initial slope freely.
+For small fixed $\sigma$ the actual derivatives remain distinct
+modulo one. Within a group the different labels have distinct
+integer decrements. Thus all offsets are distinct near zero. Add
+a common large multiple of $s$ to make them positive, and order
+labels by offset.
+
+Finally approximate the phases by rationals, keeping the difference
+equations for the polynomials exact. All strict inequalities on
+compact spans away from the contacts, the simple contacts with
+their prescribed neighbors, and the positive derivatives and
+nonintegral differences persist. Recompute the inverse equations
+at the new contacts. The widths now agree exactly for this one
+rational list. For small $s$ each shifted run overlaps its old run
+and the finitely many closed spans stay disjoint. This gives
+$2(L+1)$ pairs per period from the triples and at least $L-2h$
+from the intervening runs.

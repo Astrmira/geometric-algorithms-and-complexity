@@ -1,0 +1,104 @@
+\lead{Four sites at a sharp transition}
+Set $a=h=1/8$, $o=(0,0,-D)$ and $\delta=D-\sqrt{D^2-a^2}$.
+Start with the sites $(ae_i,-\delta)$ for
+$e_i=(-1,0),(3/5,4/5),(3/5,-4/5)$, and $(0,0,h)$.
+At the origin the region of centers no farther from zero than
+from these four sites is given by
+\[
+        c_z\le h/2,\qquad ae_i\cdot c_{xy}\le\delta(c_z+D).
+\]
+It is a tetrahedron with one vertex $o$ and the other three of
+norm below $1/2$, since the triangle of directions contains the
+disk of radius $1/\sqrt5$ and $\delta\le a^2/D$.
+Replacing zero by a nearby $x$ on the sphere about $o$ of radius
+$D$ retains the vertex $o$ and the other three stay within
+distance $1/2$ of $x$. Indeed zero is interior to the simplex
+of the four sites and each intersection is transverse.
+On this center region the distance to the nearest of the four
+sites is at most $D$. On the boundary it equals the distance
+to $x$, bounded using the vertices. In the interior a maximum
+must be a vertex of a nearest-site cell, hence the circumcenter
+of all four sites, of height $(h^2-a^2-\delta^2)/(2(h+\delta))$
+and radius below $1/2$. This proves the large-radius bound.
+
+Continue the sequence on a sufficiently short great-circle arc
+of that sphere near zero in the $xz$-plane. Any ball takes at
+most two intervals in the arc order, giving the linear upper
+bound. To isolate a consecutive block at any $1\le q<D$, enclose
+it by an arc just longer than the block, with radial midpoint
+direction $n$ and angular half-width $\psi$. The ball of radius
+$q$ centered at
+\[
+     o+\big(D\cos\psi-\sqrt{q^2-D^2\sin^2\psi}\big)n
+\]
+cuts out exactly the corresponding cap. The coefficient is positive.
+The cap excludes the three bottom sites and the radial excess
+beyond $D$ is at most $D^2\sin^2\psi/q<h$ if the initial arc
+is short enough. Thus it misses the fourth site as well.
+Take disjoint blocks of $r$ sites, or the full trace for bounded
+$N/r$. Each of the four initial sites is strictly exposed and
+hence isolable at any radius.
+
+\lead{Stability for a fixed finite sample}
+Let $G$ be an $r$-net for balls of exact radius $D$. Add
+$O(((N-|G|)/r)\log(2+|G|))$ sites to serve a two-sided
+neighborhood at once. Indeed invert the remaining sites at each
+$j\in G$ by $x\mapsto(x-j)/|x-j|^2$ and let $T$ be the maximum
+of the resulting stabilization radii. The assertion is immediate
+if fewer than $r$ sites remain. If $G$ is empty, finitely many
+enclosing radii give a neighborhood with no heavy ball.
+
+For a missed heavy ball $(c,q)$ with $q<D$, some $j\in G$
+satisfies $|c-j|\le D$. Then $K=|c-j|^2-q^2$ lies in
+$(0,D^2-q^2]$. Inversion gives exactly the ball with center
+$(c-j)/K$ and radius $q/K$. Thus $q/(D^2-q^2)>T$ suffices.
+On the right require that no minimum enclosing radius be in
+$(D,q]$. This holds on some right neighborhood by finiteness.
+The trace has an enclosing center $c_0$ of radius at most $D$.
+Moving from $c$ toward $c_0$ by the smaller of $|c-c_0|$ and
+$b=\sqrt{q^2-D^2}$ suffices to enclose it at radius $D$.
+Indeed for $t=b/|c-c_0|<1$ the squared distances are at most
+$(1-t)q^2+tD^2-t(1-t)|c-c_0|^2\le D^2$.
+Some $j\in G$ therefore has $|c-j|\le D+b$, giving $K\le2Db$.
+It suffices that $q/(2Db)>T$. Apply the six-chart shallow count
+on each inverted table, summing before the logarithm as in
+Theorem~\ref{thm:planes-and-lines}. Only original sites are bought.
+
+\lead{A directional difference}
+On a sufficiently small right neighborhood, each missed trace
+can even be covered by $O(|G|+1)$ radius-$D$ balls disjoint from
+$G$. For a nonempty trace recurring arbitrarily close from above
+take centers $z+w\to z$. Interior sites of $(z,D)$ are selected
+and exterior sites excluded. If no member of $G$ lies on the
+limiting sphere the assertion follows. Otherwise boundary sites
+are selected by $w\cdot(p-z)\ge t=(|w|^2+D^2-q^2)/2$.
+For $t>0$ replace $w$ by $2tw/|w|^2$ at radius $D$, preserving
+all boundary signs. For $t\le0$ the active vectors $j-z$ for
+$j\in G$ on the sphere generate a pointed cone since their
+products with $w$ are strictly negative. No selected boundary
+vector is in it. Its coefficients in such a representation
+would have sum at least one by equal norms, giving a scalar
+product strictly below $t$. The cone has $O(|G|+1)$ defining
+inequalities by a polygonal section, adding equations for its
+span if needed. For each outward normal $u$, a small positive
+shift from $z$ along $u$ at radius $D$ excludes all of $G$ and
+takes the strictly violating sites as well as the interior ones.
+Finiteness excludes all other traces on a common right neighborhood.
+In particular a missed trace there has $O((|G|+1)(r-1))$ sites.
+
+The factor in this cover is necessary. On the unit sphere put
+$g\ge12$ sites of $G$ equally spaced at height $-1/2$ and $m$
+sites within longitude $g^{-3}$ of each of them at height
+$-1/2+\gamma$, $0<\gamma<c/g^2$. A unit ball avoiding $G$
+meets at most two such groups. Its cut is a cap with positive
+threshold, unless the ball is concentric. A vertical normal
+cannot work. Normalize the horizontal component to one, writing
+the vertical component as $v$. A selected site forces $v<4$.
+Comparison with the nearest longitude in $G$ forces its azimuthal
+cosine relative to the normal to be at least
+$\cos(\pi/g)-O(\gamma)$. Three groups would require a distance
+at least $2\pi/g-g^{-3}$, impossible for small $c$. Thus $r=2m+1$
+works. But every $q>1$ cuts the cap above the intermediate height
+$z_*=-1/2+\gamma/2$ using center
+$(z_*+\sqrt{z_*^2+q^2-1})e_z$. This missed trace needs at least
+$g/2$ unit balls avoiding $G$.

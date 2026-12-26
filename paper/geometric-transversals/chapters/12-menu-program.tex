@@ -1,0 +1,86 @@
+\lead{Scales and integer budgets}
+List ordered capacity words of product at most $\floor{N^C}$.
+There are $O(N^{2C})$ because $\sum_{m\ge2}m^{-2}<1$ and each
+word contributes at least $N^{-2C}$ to the geometric series of
+inverse squared products. Take $d>2C/a$. Beyond the $d$ largest
+entries the sum is $o(r)$ uniformly. Spacing $\floor{r/(4d)}$
+gives $H(r)\le C_1P_r$ with $C_1=6d$.
+
+It suffices to take $0<\xi<1$. Fix small rational constants
+$\zeta<\xi/(100C_1)$ and $c<\min(\zeta/(10C_1),1/(16d))$,
+then $A>100d/\xi$. For each layer intersect $[m_j/A,m_j/c]$
+with the real span of $I$. At most $d$ layers contribute.
+Merge overlapping or touching intervals into groups $J$ with
+endpoints $s_J,t_J$ and $t_J/s_J\le T=(A/c)^d$.
+On a group call the contributing layers active. Every other
+layer is either short ($m_j<cr$) or long ($m_j>Ar$) throughout.
+Outside all groups only these last two types occur.
+Give every singleton budget one and every short interval its
+full capacity. The remaining budget
+$\Lambda_r=r-1-D-\sum_{\rm short}m_j$ exceeds $r/2$ for large $N$.
+
+\lead{Local programs}
+Take $B>100T/\xi$. In a group cut the order into pieces of length
+$M=\ceil{B s_J}$ with $q=\floor{N/M}$ full pieces. For the outer
+bound merge adjacent blocks in each layer as long as their sum
+fits. This only enlarges the query family. In a full piece each
+active layer now has at most $\ceil{2M/m_j}+4$ blocks by pairing
+neighbors. Enumerate all such partitions respecting the individual
+length caps. The joint types $E$ have polynomial cardinality since
+$m_j\ge cs_J$ and there are at most $d$ layers. Treat each long
+layer as one block on the piece. For each integer list $g$ for
+active and long layers with sum at most $\Lambda_r$ compute the
+exact greedy piercing number $w_g(E)$ in a piece. With one
+probability vector $\pi$ per group and guarantee coordinates
+$0\le y_r\le (C_1+1)P_r$, impose
+\[
+                q\sum_E \pi_E w_g(E)\ge y_r .
+\]
+One may omit budgets below $u s_J$ in any coordinate for sufficiently
+small fixed $u>0$ depending on $c,C_1$. Indeed one such active
+slot alone costs at least
+$M/(g_j+1)-(\ceil{2M/m_j}+4)>10C_1 B$ per piece, and an unpartitioned
+slot costs at least as much as this lower estimate. For the other
+budgets $w_g(E)=O(B/u)$ by uniform spacing. There are at most
+$N(N+1)^d$ budget tests per group. Empirical type frequencies of
+the given table satisfy the inequalities with its price reduced by
+at most $q+O(B/u)$, since one additional label at each cut hits all
+crossing intervals and the remainder admits uniform spacing.
+This loss is at most $(T/B+o(1))P_r$. Outside the groups replace
+the inequalities by
+\[
+       y_r\le\floor{N/(1+\floor{\Lambda_r/k})}
+\]
+for $k\ge1$ long layers, and by $y_r=0$ for $k=0$.
+This is the exact unpartitioned budget price, attained by equalizing
+the budgets, since only their minimum matters.
+
+\lead{Realizing a common order}
+Reserve the last $\ceil{\zeta N}$ labels, using full blocks of
+length $m_j$ there in each layer apart from the final remainder.
+On the rest of the order each group samples its own full pieces
+independently according to $\pi$, installing just its active
+layers. Each layer is installed at most once. Fill unused portions
+legally and merge adjacent blocks wherever possible.
+Charging any short interval less than $m_j$ now requires hitting
+at least $\zeta N/m_j-2>5C_1P_r$ full reserved blocks. Withholding
+a singleton budget requires all $N$ points. For long layers add
+a point at every actual block boundary to any budget cover.
+This covers all crossing intervals at extra cost at most
+$\sum_{\rm long}(2N/m_j+2)\le(2d/A+o(1))P_r$. Thus one may
+lower-bound the original price by the sum of the unpartitioned
+long-layer and active-layer joint costs within the sampled pieces,
+less this boundary cost and the error in Lemma~\ref{lem:slots}.
+Merging active blocks has only added tests.
+
+For each retained budget the expected sum on the sampled full
+pieces is at least $(1-2\zeta)y_r$. Hoeffding's inequality and
+a union bound over all the tests give simultaneous downward error
+$O_{B,u,d}(\sqrt{q\log N})=o(P_r)$ with probability tending to one.
+Indeed $q=\Omega_B(N^{1-b})$ and $r/s_J\le T$. The omitted small
+budgets already cost more on these pieces alone. Outside all
+groups use the same boundary estimate on the whole order. The
+total loss is below $\xi P_r$. All required local sums can be
+checked before accepting the sample. Rational sampling and repeating
+on failure give expected polynomial bit time in $N$ and the input
+lengths.

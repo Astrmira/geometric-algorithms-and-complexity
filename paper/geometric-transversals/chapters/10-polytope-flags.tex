@@ -1,0 +1,120 @@
+\lead{Flat supports}
+Triangulate the polytope into a fixed number $b$ of tetrahedra.
+A heavy trace has at least $\lceil r/b\rceil$ observations in
+one of them, changing the estimates by constant factors. We
+keep all $N$ trials and use sets inside that tetrahedron $T$.
+For centers in $T$ the inball argument applies again.
+
+Project an exterior center $y$ onto $p\in T$. Let the smallest
+face containing $p$ have codimension $k$. Choose its vertex
+$v_0$ of largest barycentric weight at $p$, hence weight at
+least $1/4$. The other vertices of the face give $3-k$ tangential
+barycentric coordinates. The remaining $k$ vertices $v_j$ give
+nonnegative coordinates $t_j$. With $D=\|p-y\|$ put
+$\rho^2=q^2-D^2$. We need only $\rho^2>0$. The exact ball test is
+\[
+ \|x-p\|^2+2\sum_j d_jt_j\le\rho^2,\qquad
+ d_j=\langle p-y,v_j-v_0\rangle\ge0.
+\]
+Indeed the face directions are orthogonal to $p-y$. The fixed
+basis of vertex differences gives $\max_j d_j\gtrsim_T D$.
+Write
+\[
+ s=\min(1,\rho),\qquad h_j=\min(1,\sqrt{d_j^2+\rho^2}-d_j).
+\]
+The trace has tangential deviations $O_T(s)$ and
+$t_j\le C_T h_j$. Conversely a box of small positive increments
+of these orders lies inside the trace. This remains true for a
+common inner box when each width is binned within a factor of
+two and the tangential coordinates of $p$ are binned at a
+sufficiently small multiple of $s$. Start the tangential
+intervals at the upper ends of the latter bins. The total
+increment can be kept below $1/4$, so the box stays in $T$.
+
+For $k=1,2$ and $\rho<1$ one width is $O_T(s^2/a)$.
+Indeed if $\rho\ge q/2$ use $h_j\le\rho$, and otherwise use
+$\max d_j\gtrsim_T q$. Any other width is at most $s$.
+The box volume is of order $s^{3-k}\prod h_j$. As above the
+expected cost summed over all scales and positions is
+\[
+ O_T\left(\sum_{s=1,1/2,\ldots}s^{k-3}H_k(CRs^4/a)\right)
+   =O_T(1+(R/a)^{(3-k)/4}).
+\]
+
+\lead{Saving the last normal coordinate}
+For $\rho\ge1$, or for $k=3$ at any $\rho$, there are only
+constantly many tangential bins. Put $L=\max(2,(2+r)^{1/6})$ and
+bin the first $k-1$ normal widths in $(b_j/L,b_j]$,
+$b_j=L^{-i_j}$, $i_j\ge0$. Leave $z=t_k$ free. Take the common
+outer column $V$ cut by $T$, with initial widths $C_T b_j$,
+and an inner column with widths $c_T b_j/L$. The latter uses
+the common inner tangential box and is available throughout
+$0\le z\le c_T$. Write $v=\prod_{j<k}b_j$. Below height
+$w\le1$ the outer mass is at most $Cvw$ and the inner mass
+at least $cvw/L^2$.
+
+If $n_V$ reaches the local threshold $r'=\lceil r/b\rceil$,
+buy an inner observation of minimum height $z_*$, using
+$z_*=1$ and no purchase if absent. A missed test from the
+group must have $h_k<z_*/c_T$, so all its observations lie
+in $D_* = V\cap\{z\le C' z_*\}$ for a fixed $C'\ge1$.
+Buy these observations when $n_{D_*}\ge r'$.
+For any integer $l\ge1$ set $w=l/(4CNv)$. When $w<1$,
+$n_{D_*}\ge l$ requires at least $l$ observations below $w$
+in $V$ or none below $w/C'$ in the inner column. When $w\ge1$
+use only the total count in $V$. The probability is at most
+$2\exp(-c'l/L^2)$. Summing the tail gives expected extra cost
+$O((r'+L^2)\exp(-c''r'/L^2))=O(1)$. For $Nv\ll r'$ use
+the small-mean bound of \eqref{eq:common-subset} on $n_V$
+itself when active. The expected cost per group is therefore
+$O(\min(1,Rv))$. Summing in the $i_j$ gives $O(L_r^{k-1})$
+by grouping equal sums of indices. This proves the upper bound.
+
+\lead{One vertex for the lower bound}
+A disk inside a facet gives the term $\sqrt{R/a}$. Set
+$\rho=(Cq/R)^{1/4}$. If this exceeds a fixed small constant the
+term is bounded. Otherwise $\rho<q/2$ for large $K_0$. Place
+centers at outward distance $\sqrt{q^2-\rho^2}$ over points
+separated by $3\rho$ in the disk. The resulting disjoint traces
+have volume $\gtrsim\rho^4/q$, enough for mean count $8r$.
+For $a\le1$ this bound absorbs $L_r^2$.
+
+Now suppose $a\ge1$. At a vertex taken as the origin choose
+two facets sharing an edge. Let $F_1,F_2$ be their nonnegative
+support forms, and $F_3$ strictly positive on the nonzero
+tangent cone. Choose inward rays $e_3$ along the edge, $e_2$
+in the first facet off the edge and $e_1$ in the interior.
+The matrix $(F_j(e_i))_{j,i}$ is lower triangular with positive
+diagonal. For $0<h_1\le h_2\le h_3$ small, the test
+\[
+      \frac{\|x\|^2}{u^2}+\sum_j F_j(x)/h_j\le1
+\]
+lies on $K$ inside the box $0\le F_j(x)\le h_j$. If $u\ge h_3$
+it contains the box $\sum_i t_i e_i$, $0\le t_i\le c h_i$
+for small fixed $c$. Indeed $F_j$ sees only the first $j$
+coordinates. The radius is
+$\big(u^2+u^4\|\sum_j\nabla F_j/h_j\|^2/4\big)^{1/2}$,
+strictly increasing to infinity.
+
+Take $m=\lfloor\log_2(R/C_0)\rfloor$,
+$b'=\lceil\log_2(C_1(2+r))\rceil$ and $l=\lfloor m/b'\rfloor$.
+Bounded $l$ needs only one ball. Otherwise choose
+$i_1+i_2+i_3=l$ and let the negative binary logarithms of the
+widths be
+\[
+            b'i_1,\qquad b'i_2,\qquad b'i_3+m-b'l .
+\]
+There are $\Omega(l^2)$ choices in decreasing order with all
+three exponents between $.29m$ and $.38m$, by restricting to
+a small open triangle of proportions around $(.36,.33,.31)$.
+Thus $h_3^2/h_1=o(1)$, and at $u=h_3$ the radius is less than
+one. We can realize exactly the prescribed $q$ for every box.
+Each inner volume is $\gtrsim 2^{-m}$, giving mean at least
+$8r$ for large $C_0$. Two outer boxes whose indices have
+$\ell_1$ distance $2j$ intersect in volume $O(2^{-m-b'j})$.
+There are $O((1+j)^2)$ neighbors at that distance. Hence for
+large $C_1$ the expected number of observations shared with
+any other box is less than $1/10$ per box. With probability at
+least $1/2$ a given test is both heavy and shares no observation
+with another test. Summing proves the lower bound, including at
+nonsimple vertices.

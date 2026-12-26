@@ -5,7 +5,7 @@
 
 Write $R=1/\eps$. A range is \emph{heavy} if it contains at least a fraction $1/R$ of a finite sample. A strong net hits every heavy range using only sample points. A weak net may use points anywhere. For a fixed family of ranges, let $F(1/R)$ be the supremum of the minimum strong net size over all finite samples.
 
-\section*{Six problems from the \emph{Handbook}}
+\section*{Seven problems from the \emph{Handbook}}
 We follow the numbering in Mustafa and Varadarajan, \emph{Handbook of Discrete and Computational Geometry} (2017), Section~47.6~\cite{MV17}.
 
 \begingroup
@@ -25,6 +25,9 @@ Yes. Even for unit balls containing the origin, $F(1/R)\sim R\ln R$. Here a weak
 
 \asked{Problem 6}{Can one sample force large nets at every threshold?}
 Yes. We construct a sequence of distinct rational points in $\R^4$. For unit balls containing a common point, every prefix of length $N$ requires at least $c\min\{N,R(1+\ln R)\}$ hits for every $R\ge1$, with an absolute constant $c>0$. The net may change with $R$. The same bound holds for the first $N$ terms along any arithmetic progression of indices with positive odd step (Theorem~\ref{thm:four}).
+
+\asked{Problem 7, solved}{How many cells suffice for a cutting of simplices?}
+For $n$ labeled closed $(d-1)$-simplices in $\R^d$, let $m$ count the $d$-element sets of labels with nonempty common intersection. For every fixed $d\ge3$ and $1\le r\le n$, a cutting with $O_d(r^{d-1}+m(r/n)^d)$ cells exists. Each cell interior meets at most $n/r$ input simplices. We allow additional vertices and do not require face-to-face adjacency. The result concerns existence. Theorem~\ref{thm:exact-cutting} and Corollary~\ref{cor:weighted-cutting} also give weighted and prescribed-mark versions.
 
 \asked{Problem 8, solved}{Can one drop the logarithmic factor in absolute approximation for balls?}
 No. An $\eta$-approximation must reproduce the frequency of every ball to within $\eta$. For fixed $d\ge2$ the optimal worst-case sample size is
@@ -86,13 +89,13 @@ At the critical product size over a prime field, a score of bounded rank predict
 
 A graph permits \emph{strict navigation} if, for every source $s$ and target $t\ne s$, some neighbor of $s$ is strictly closer to $t$ than $s$ is. Each ordered pair $(s,t)$ gives a covering constraint. An undirected edge can satisfy constraints at both endpoints.
 
-\lead{The edge budget in the plane} Given integer sites in the plane and an integer $K$, can we choose at most $K$ undirected edges so that the graph permits strict navigation? Theorem~\ref{thm:2d-undirected-np} proves that this decision problem is strongly $\mathsf{NP}$-complete. Edges may cross. A tie never counts as progress. If we forbid crossings, pairs of rows already determine the whole feasible hull on a circle. Arbitrarily close to a circle every level of this hierarchy can be necessary (Theorem~\ref{thm:circle-hull} and Corollary~\ref{cor:row-depth}). Even with all distances distinct, imposing the rows only in expectation can force unbounded denominators at unit prices (Theorem~\ref{thm:crossing-costs}).
+\lead{The edge budget in the plane} On integer sites, deciding whether at most $K$ undirected edges suffice is strongly $\mathsf{NP}$-complete even when all unordered pairs have different lengths, no three sites are collinear and no four are concyclic (Theorem~\ref{thm:2d-undirected-np}). Edges may cross. If we forbid crossings, pairs of rows determine the whole feasible hull on a circle. Arbitrarily close to a circle every level of this hierarchy can be necessary (Theorem~\ref{thm:circle-hull} and Corollary~\ref{cor:row-depth}).
 
-For a simple connected cubic planar graph $G$ on $n$ vertices, the reduction constructs, in polynomial time, $O(n^2)$ sites with integer coordinates of magnitude $O(n)$ and a computable baseline $B_0$. The minimum edge count and the optimum of the fractional covering relaxation are
+The theorem gives two constructions from a simple connected cubic planar graph $G$ on $n$ vertices. The first uses $O(n^2)$ sites $P$ with integer coordinates of magnitude $O(n)$ and a computable baseline $B_0$. Its exact values are
 \[
  \OPT_{\rm undir}=B_0-\alpha(G),\qquad \LP_{\rm undir}=B_0-n/2,
 \]
-where $\alpha(G)$ is the independence number of $G$. Theorems~\ref{thm:plane-exchanges} and~\ref{thm:disk-direct} give approximation factors $408/263$ and $5/3$ for the Euclidean and hyperbolic planes, respectively.
+where $\alpha(G)$ is the independence number. In the second construction small clusters replace the sites. Their internal costs and a correction at turns add a known integer to the first optimum, while all distances become distinct. The fractional identity applies to the first construction. Theorems~\ref{thm:plane-exchanges} and~\ref{thm:disk-direct} give approximation factors $408/263$ and $5/3$ for the Euclidean and hyperbolic planes, respectively.
 
 \lead{The integrality gap in growing dimension} For $N$ Euclidean sites in dimension $d$, the worst ratio of integral to fractional cover cost has the same leading term for a single source, a directed graph and an undirected graph. As $\min\{N,d\}\to\infty$, that term is
 \[
@@ -103,10 +106,16 @@ where $\kappa(d)$ is the kissing number. A single integer configuration witnesse
 \lead{Optimization and refutation} With $n$ candidate neighbors in fixed Euclidean dimension $d\ge2$, exact unit-cost optimization at one source requires sum-of-squares degree $\Theta_d(\sqrt n)$ in the worst case. If the system explicitly imposes an infeasible integer budget $K$, level $K+1$ suffices to refute it (Sections~\ref{G12} and~\ref{G15}).
 
 \section*{What these answers leave open}
-\lead{Handbook Problems 2 and 7} For arbitrary planar convex sets the weak-net bounds range from $R(\log R)^{4-o(1)}$ to $O(R^{3/2}\log^2(2R))$. A local density bound gives $O(R\log(2R))$ and a linear bound at small areas. For slightly displaced grids the linear range extends to area $a/R$ (Theorem~\ref{thm:guide-area}). For $n$ triangles in space with $m$ intersecting triples, Theorem~\ref{thm:exact-cutting} gives a subdivision into $O(n^2+m)$ cells with no interior conflicts. At intermediate scales the general cutting bound still has logarithmic losses.
+\lead{Handbook Problem 2} How many points suffice to meet every convex set containing a fraction $1/R$ of a sample? For the planar worst case, with $\log^{(j)}$ denoting $j$ iterations, Theorem~\ref{thm:weak-plane} gives
+\[
+  \frac{R(\log R)^4}{(\log\log R)^{7869/4000}}
+    \ll f_2(R)\ll R^{3/2}\log R
+               \sqrt{\log^{(2)}R\,\log^{(4)}R}.
+\]
+The powers of $R$ still differ. In space $f_3(R)\le R^2\exp(O(\sqrt{\log(2R)}))$ and in every fixed dimension $d\ge6$ we obtain $f_d(R)\le R^{d-2+o(1)}$ (Theorems~\ref{thm:spatial-weak} and~\ref{thm:two-hidden}).
 
 \lead{How many samples suffice in three dimensions} For balls in $\R^3$, can we prepare a bounded list of $N$-point samples so that, for every $r$, some sample requires at least a fixed positive fraction of $H(N,r)$ hits? Theorem~\ref{thm:cylinder-menu} gives $O(\ln N/\ln\ln N)$ samples with unrestricted precision. Corollary~\ref{cor:precision} rules out a bounded list for sites on $2z=y^2$ with polynomially many bits per coordinate. The question for unrestricted sites remains open.
 
 \lead{The single-source gap in three dimensions} What is the largest possible integrality gap at a single source in $\R^3$? The supremum lies between $33/14$ and $4.88$ (Theorem~\ref{thm:records}). When the integral optimum is three, Theorem~\ref{thm:segment} gives the stronger upper bound $3(1-\beta)<2.737482979943$.
 
-\lead{Strict navigation without ties} The reduction in Theorem~\ref{thm:2d-undirected-np} uses ties to force edges. Does strong $\mathsf{NP}$-completeness persist when the distances from each site to all other sites are distinct? Theorem~\ref{thm:native-prices} separates all distances for squared-length prices in dimension five. The planar question concerns unit prices.
+\lead{The price of forbidding crossings} On sites in strictly convex position Theorem~\ref{thm:plane-length} gives a constant comparison for total Euclidean length after subtracting forced edges. One interior site already allows a linear ratio. How much can a crossing save when every edge costs one? The distinct-distance reduction allows crossings, and its cluster replacement changes the number of sites.

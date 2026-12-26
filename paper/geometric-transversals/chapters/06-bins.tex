@@ -1,0 +1,171 @@
+\lead{Excluding a short list of distance bins}
+
+We give the horizontal concentration argument to keep track of the number of distance bins
+independently of coordinate precision. In the next two estimates only, for $s>0$ write
+$[s]=\lfloor\log_2 s\rfloor$.
+
+\emph{Exclusion estimate.} Fix $M\ge2$ indexed lines $a_i x+b_i$ and a constant $0<\xi<1$.
+For each index there are three lists $X_i,D_i,B_i$ of $O_\xi(\log M)$ integers. At any
+point $(x,y)$ with $x>0$ write
+\[
+  z_i=a_i,\quad w_i=(y-b_i)/x,\quad h_i=y-a_ix-b_i,\quad
+  d_i=h_i/x .
+\]
+Use only $h_i>0$ with $[x]\notin X_i$.
+
+\begin{enumerate}
+\item A subfamily with $|z_i-z_j|>128\max(d_i,d_j)$ for every distinct pair has size $O_\xi(M^\xi)$.
+\item If also $[d_i]\notin D_i$ and $[h_i]\notin B_i$, the same bound holds for pairwise
+disjoint $[z_i,w_i]$.
+\end{enumerate}
+
+\emph{Verification.} We need a binary tree estimate. For $\alpha\in(0,1)$ there is
+$C_\alpha$ such that for any two probability vectors $p,q$ on two children,
+\[
+ \sum_{b=0}^1(p_bq_b)^\alpha
+  \exp\big(-C_\alpha\log(1/p_b)\log(1/q_b)\big)\le1,                 \tag{S3}\label{eq:S3}
+\]
+with zero terms interpreted by continuity. Put $e=\min(1/8,\alpha/2)$. If both coordinates
+on one child are at least $1-e$, let $v$ be the larger probability on the other. The first
+term is at most $1-\alpha v$, the other at most $v^2$ for $C_\alpha\log(1/e)\ge2$.
+Otherwise each child has a probability below $1-e$. Choose $0<\eta<e$ with
+$\eta^\alpha<\alpha e/2$. If a probability exceeds $1-\eta$ its child contributes at most
+$1-\alpha e$ and the other at most $\eta^\alpha$. In the remaining case take
+$C_\alpha\log^2(1/(1-\eta))\ge\log2$.
+
+For two measures each of mass at most $M$ on the same binary tree, let $S$ be the path sum
+of the products of their two logarithmic mass drops at each step. Multiplying
+\eqref{eq:S3} down the tree gives
+\[
+                \sum \exp(-C_\alpha S)\le M^{2\alpha}               \tag{S4}\label{eq:S4}
+\]
+over any antichain of nodes each carrying at least one unit of each measure.
+
+Write $\mu,\nu$ for the counting measures on the slopes and intercepts, respectively, and
+$\nu'$ for the image of $\nu$ under $b\mapsto(y-b)/x$. For a unit or larger atom $z$ of a
+measure $\sigma$ put
+\[
+ A_{\sigma,z}^{(b)}(j)
+    =\log{\sigma([z-2^{j+2},z+2^{j+2}])\over
+               \sigma([z-2^{j-b-1},z+2^{j-b-1}])}.
+\]
+Its sum over integral $j$ is at most $(b+3)\log M$ by telescoping. Define
+\[
+ E_i(k)=4\sum_{t\ge1}2^{-t}\sum_j
+       A_{\mu,a_i}^{(t+1)}(j) A_{\nu,b_i}^{(t+2)}(j+k+1).
+\]
+Summing first over $k$ and then over $j$ gives $\sum_k E_i(k)=O(\log^2 M)$. Set
+$\alpha=\xi/8$, $\kappa=\xi/(32 C_\alpha)$ and exclude in $X_i$ those $k$ with
+$E_i(k)>\kappa\log M$.
+
+To see the role of this sum, use a finite range of dyadic lengths with a common shift
+uniform over the largest period. At the step to cells of length $2^j$, take the
+logarithmic mass drop for the atom $z_i$ under $\mu$ and for $w_i$ under $\nu'$, each on
+its own path. If the smaller distance to a cell boundary lies in $[2^{j-t-1},2^{j-t})$,
+the two drops are bounded by the two $A$ terms above for $k=[x]$. Indeed each parent fits
+inside its outer centered interval and each child contains the inner interval, converting
+the second coordinate back by the scale factor $x$. The event has probability at most
+$4\cdot 2^{-t}$. Thus the expected sum of products is at most $E_i(k)$.
+
+For a separated family select a length in $[16d_i,32d_i)$ for each interval. Take the
+largest length of the tree greater than sixteen times the span of all endpoints and
+include all selected lengths. With probability at least $15/16$ the endpoints have a
+common root. Each interval fits in a cell of its own selected length with probability at
+least $15/16$. For each index the sum of products is at most $8\kappa\log M$ except with
+probability at most $1/8$. Some shift therefore retains at least three quarters of the
+family satisfying all three requirements. Their cells form an antichain by separation. The
+two paths coincide through each such cell. By \eqref{eq:S4} the retained size is at most
+$M^{2\alpha+8C_\alpha\kappa}=M^{\xi/2}$.
+
+For the second claim exclude in $D_i$ the indices $j$ where the $\mu$-mass about $a_i$ at
+radius $2^{j+22}$ is at least twice that at radius $2^{j-15}$. Use $\nu,b_i$ for $B_i$.
+Each list has at most $37\log_2 M$ entries. Off these lists the mass at radius $2^{20}d_i$
+is less than twice the mass at radius $2^{-14}d_i$, for $\mu$ at $z_i$ and $\nu'$ at
+$w_i$.
+
+Enlarge each disjoint interval to the ball of radius $256d_i$ about $z_i$. At any point
+$v$ only constantly many enlargements from a single length bin can overlap. Separate the
+bins modulo 26 and take one representative per occupied bin through $v$, in decreasing
+length order. For consecutive representatives $i,j$ we have $d_j\le2^{-25}d_i$. The ball
+about $v$ of radius $2^{18}d_i$ contains both small endpoint balls and is contained in
+both large ones. The next such ball misses the small ball at the endpoint of $i$ farther
+from the interval $j$, since their intervals are disjoint. Hence at least one measure on
+these nested balls drops by a factor of two. Their product decreases from at most $M^2$ to
+at least one. This proves depth $O(\log M)$ for the enlargements. Color them greedily by
+left endpoints into that many disjoint families. Each color satisfies separation, so the
+first estimate with its spare exponent proves the second claim.
+
+\lead{Horizontal concentration}
+
+\emph{Concentration estimate.} Given $N$ labels of positive, distinct abscissae in general
+position and a threshold $1\le K\le N$, put $R_0=\max(2,N/K)$. There are $O(R_0^{5/4})$
+points such that, in every missed compact convex set, all but fewer than $K$ contained
+labels occupy $O(\log(2R_0))$ dyadic abscissa bins.
+
+\emph{Verification.} We may assume $K$ is larger than a sufficiently large constant times
+$\log(2R_0)$, since otherwise the whole input suffices. Put $B=\lceil C\log(2R_0)\rceil$
+for a sufficiently large constant, $q=\lfloor K/B\rfloor$. It suffices to hit the hull of
+every $K$-selection with at most $q$ labels per bin. Indeed, if the sum of counts clipped
+at $q$ is smaller than $K$, the bins containing at least $q$ labels number at most $K/q$
+and all other bins contribute fewer than $K$ labels.
+
+Join the extreme selected labels. After reflecting if necessary at least $K/3$ selected
+labels lie strictly above this base. We can replace the base by one of
+$M=O(R_0^2\log^2(2R_0))$ fixed graphs while retaining downward segments from at least
+$K/20$ labels to that graph inside the hull. To see this, dualize each label to the line
+$ax+b=y$ in the parameter plane. Take a strong net of $O(R_0\log(2R_0))$ labels hitting
+each open triangle crossed by at least $K/100$ dual lines. This range space has bounded VC
+dimension by the signs at three vertices. Triangulate the arrangement of the sampled lines
+in a box containing all possible base parameters. For a closed triangle containing the
+base parameter, discard labels whose dual lines cross its interior. For each remaining
+upper label all three vertex graphs are at or below it there, and some vertex graph is at
+least as high as the base. Choose a common vertex by counting. Equality loses at most two
+labels by general position. All triangle vertices form the required list, which may be
+padded to size two.
+
+Apply the exclusion estimate with $\xi=1/32$ in the original coordinates and after
+$(x,y)\mapsto(1/x,y/x)$, which maps segments to segments in the positive half-plane. In
+the latter chart slopes and intercepts exchange roles and heights become $h_i/x$. Exclude
+both horizontal lists for the chosen index, converting each reciprocal bin into at most
+two original bins. For sufficiently large $C$ the cap $q$ loses at most $K/40$ labels.
+
+We use balanced search trees on each parameter list. For a stored parameter and any real
+query, their two search paths of length $O(\log(2M))$ meet at a key between the values,
+allowing equality. Use the first separating or terminating comparison.
+
+For labels off both remaining lists $D_i,B_i$, pierce the eligible slope intervals at each
+label by the minimum-right-endpoint rule in the exclusion estimate. This takes $O(M^\xi)$
+keys per label. For a chosen slope $a$ put $b=y-ax$. Whenever this key pierces an interval
+for $i$, both $a\ge a_i$ and $b\ge b_i$. Register all pairs of search path keys for $a,b$
+at the label. Some registered pair lies on the two paths for $a_i,b_i$ with each
+coordinate between its two values. Its graph at the label lies between the chosen baseline
+and the label because $x>0$. If at least $K/80$ labels are in this case, a common pair
+works for $\Omega(K/\log^2(2M))$ labels. On each registered graph take every corresponding
+threshold number of registered abscissae in their sorted order. Convexity gives a hit.
+Round positive thresholds up, using sufficiently small absolute factors throughout.
+
+Otherwise at least $\Omega(K/\log(2M))$ labels have positive heights in one bin $[A,2A)$
+in one of the two charts. At each label in that chart scan eligible indices in increasing
+$d_i$, keeping an index if its slope differs from all retained slopes by more than
+$128d_i$. the exclusion estimate bounds the retained number by $O(M^\xi)$. Register the
+slope search paths of these indices. For every eligible index $i$ there is a registered
+key $a$ on its own slope path with $|a-a_i|\le128d_i$. Thus for $\Omega(K/\log^2(2M))$
+labels we can fix a single $a$ and have $|y-ax-b_i|\le129h_i$. Subdivide the resulting
+interval of length $516A$ into a constant number of intervals of length $A$. Some
+$D=\Omega(K/\log^2(2M))$ labels lie in one subinterval and carry downward segments of
+length $A$ in the hull.
+
+For any $N'$ labels registered to one slope, this last condition can be pierced for all
+heights $A$ at cost $O((N'/D)\log^2(2N'/D))$ when $N'\ge D$. Sort by $y-ax$ and bisect by
+rank down to leaves of size at most $D/2$, using all labels if $D\le3$. At each internal
+node project the right child's abscissae to the graph of the left child's largest sorted
+value in these coordinates. Take every $\lceil D/(2h)\rceil$-th projection in horizontal
+order for tree height $h$. Follow the first selected label to its leaf. At least $D/2$
+others belong to right siblings on that path. Some sibling supplies the threshold and the
+chosen graph is reached by the downward segments there. The horizontal span in the sheared
+chart lies in the hull. All projections have positive abscissa, permitting the inverse
+transformation.
+
+The registration totals are $O(N M^\xi\log^2(2M))$ in the first case and $O(N
+M^\xi\log(2M))$ in the second. Deduplicate each list, so its size is at most $N$. Summing
+the costs gives $O(R_0 M^\xi\log^6(2MR_0))=O(R_0^{5/4})$.

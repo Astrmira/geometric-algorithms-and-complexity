@@ -1,0 +1,98 @@
+\lead{Fixed fraction}
+Fix a small $\delta>0$, and take $X_0$ large and $a>0$ small in
+terms of $C,\delta$. For $X_0\le x\le aL$ the spacing
+$q=\floor{(1-\delta)rx/(CL)}$ has $\ln q\ge x$ and $D<\delta r/2$.
+Thus $H(r)\le(1+O(\delta))CLN/(rx)$. To serve
+$X\le x\le(1+\delta)X$ use
+\[
+      m=\ceil{\exp((1+2\delta)X)},\qquad
+      h=\floor{CL/\ln m}.
+\]
+Taking $a$ small controls the floor so $h\ge(1-4\delta)CL/x$.
+Both $h/r$ and $r/(hm)$ are at most $\delta$ since they are
+$O_C(e^{-X}/X)$ and $O_C(Xe^{-\delta X})$. Also $r/N=o(1)$
+uniformly. Equation~\eqref{eq:menu-gaps} gives at least
+$(1-O(\delta))CLN/(rx)$. Take $\delta$ small in terms of $\eta$.
+
+Below $X_0$ the rightmost value of $H$ is still $\Omega(N)$.
+Take $m$ a sufficiently large constant and $h=\floor{CL/\ln m}$
+in~\eqref{eq:menu-gaps}. Group by geometric intervals of values of
+$H$ with ratio less than $1/\eta$, storing an optimal table at the
+last threshold of each group. This takes constantly many tables.
+
+Above $aL$ it suffices to treat $N^{a/2}\le r\le N$.
+Order capacities decreasingly, appending zeros. For fixed
+$d>4C/a$ the tail past $d$ has sum $O(LN^{C/(d+1)})=o(r)$.
+Thus $\floor{N/r}\le H(r)\le 6dN/r$ by one full block and the
+spacing $\floor{r/(4d)}$. Surround each $N^{C/j}$, $1\le j\le d$,
+and $N$ by a multiplicative neighborhood of factor $A$, a large
+constant. Each such region costs constantly many tables by the
+same grouping of $H$ values. Elsewhere let $j$ be largest with
+$N^{C/j}>Ar$. The next capacities through $d$ are at most $r/A$.
+Consequently a spacing of
+$1+\floor{(r-1-D-\sum_{i>j}m_i)/j}$ gives
+$H(r)\le(1+O_d(1/A)+o(1))jN/r$.
+One table with $j$ equal layers of capacity
+$\min(N,\floor{N^{C/j}})$ gives the matching lower bound
+within the same error by~\eqref{eq:menu-gaps}.
+For $A$ large this proves the upper estimate. In the middle
+range, counting windows of ratio $1+\delta$ for the upper bound
+and three for the lower gives the formula, since
+$\ln(2+r/L)\asymp1+\max(0,x)$. Cutting off the ends loses only
+constantly many scales. Taking $x$ at least a factor two inside
+each endpoint before rounding $Le^x$ to integers keeps the lower
+charges disjoint and loses at most two more scales.
+
+\lead{Small fractions}
+All constants may now depend only on $C_0$. For $x\ge X_0$ use
+$H(r)\le A LN/(rx)$, $A=4C_0$, by the same spacing with
+$q=\floor{rx/(2C_0L)}$. Put $T=\eta L$, $z=\ln(1/\eta)$.
+At $x\ge2AT$ one full block suffices. At $x\le X_0$ the fixed
+low-end construction suffices for $\eta$ small. For doubling
+windows $[X,2X]$ from $X_0$ to $2AT$, use
+\[
+   m=\ceil{\exp(4X+z)},\qquad
+   b_X=K T(1+z/X),\qquad h=\floor{b_X/\ln m}
+\]
+with $K\ge 40A$ fixed. Then $KT/(10X)\le h\le KT/X$,
+$r/(hm)\le10Xe^{-2X}/K$ and $h/r\le K\eta e^{-X}/X$.
+When this range is nonempty, $T$ is bounded below, $z=O(\ln L)$
+and the choice of $\eta_0$ ensures $m\le N$ and $r\le N/2$.
+By~\eqref{eq:menu-gaps} we obtain $\tau_r\ge\eta H(r)$.
+Each allocation uses at most $L/2$ for $\eta_0$ sufficiently small,
+since $\eta(1+z/X_0)\to0$. Their sum is
+$O(T(\ln(2+T)+z))$. Packing in order into tables of capacity
+$CL$ wastes at most half a table per closed bin.
+Together with the disjoint integral charges this proves
+$K_\eta\asymp1+\eta\ln(2+L)$.
+
+\lead{One table}
+A positive guarantee at $r=N$ forces $D+\sum m_j\ge N$,
+hence the largest layer leaves logarithmic capacity
+$G\le(C-1)L+O(\ln(2+L))$. Suppose $T$ is large.
+On the separated middle scales up to $cT$ for sufficiently small
+$c$, deleting the largest layer costs at most half of the
+required $\Omega(T/x)$ layers. Thus $G\gtrsim T\ln(2+T)$.
+At $r=\ceil L$, $H(r)\ge c_1N$ for a fixed $c_1>0$.
+Spacing $q=\ceil{2/(c_1\eta)}$ selects too few labels.
+Taking $\eta$ small, as we may by the many-table lower bound,
+$q\ge5$ and $q\le L/2$ for large $T$. Consequently
+\[
+       L\le q+1+G/\ln2+Gq/\ln q .
+\]
+This gives $G\gtrsim T\ln(1/\eta)$. Combining the estimates gives
+$T\ln L=O((C-1)L+\ln(2+L))$.
+
+Conversely one full layer alone guarantees $\Omega(1/(1+L))$,
+by the spacing bound or the trivial $N$ bound at $r=O(L)$.
+If $s=(C-1)L$ exceeds a large constant times $\ln(2+L)$, put
+$T=c_2s/\ln(2+L)$ and $\eta=T/L$ for small $c_2>0$.
+Use the full layer for the upper end and the doubling allocations
+for the middle. At $r_0=\ceil{e^{X_0}L}$ use
+$h=\ceil{16\eta r_0}$ and $m=\ceil{8/\eta}$, which give
+$\tau_{r_0}\ge\eta N$ by~\eqref{eq:menu-gaps}.
+The lower and middle layers together use $O(T\ln(2+L))\le s$.
+Combining them in the same order preserves each guarantee since
+unused layers may select nothing. At $C=1$ the same construction
+with a separate budget $L$ for these layers and one full layer
+in the other table proves the two-table assertion.

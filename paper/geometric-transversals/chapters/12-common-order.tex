@@ -130,56 +130,73 @@ alone does not determine a feasible joint fraction.
 
 \subsection{An exact test for simultaneous fractions}
 \begin{theorem}\label{thm:menu-joint}
-Take $h=2$ in Theorem~\ref{thm:menu-critical} and finitely many
-$r_i/L\to\lambda_i\ge2$. Put $s_i=g_2^{-1}(\lambda_i)$.
-A nonnegative vector of limiting lower guarantees for
-$\tau_{r_i}/H(r_i)$ is attainable precisely when it is coordinatewise
-bounded by one of the following vectors:
+With $h,L$ as in Theorem~\ref{thm:menu-critical}, take finitely
+many $r_i/L\to\lambda_i\ge h$ and put $s_i=g_h^{-1}(\lambda_i)$.
+Fix $1\le a<h$. Among the $h$ principal layers let $a$ have a
+common partition, and the others have lengths at most $(1+o(1))L$.
+All remaining lengths sum to $o(L)$. Write
+$d_i=\lambda_i-(h-a-1)$. A vector of nonnegative limiting lower
+guarantees for $\tau_{r_i}/H(r_i)$ in this class is attainable
+precisely when it is bounded coordinatewise by one of
 \[
- (s_i/\lambda_i)_i,\quad
- \sum_{\ell=1}^k p_\ell v_b(x_\ell),\qquad
- v_b(x)_i=\frac{s_i}{x}\left\lfloor\frac{x}{\lambda_i-b}\right\rfloor,
- \quad 0<b\le1,\quad 0<x_\ell\le1/b,
+ (a s_i/d_i)_i,\qquad
+ \sum_{\ell} p_\ell v_b(x_\ell),\qquad
+ v_b(x)_i=\frac{s_i}{x}\floor{\frac{ax}{d_i-b}},
+ \quad 0<b\le1,\quad 0<x_\ell\le b^{-1/a}.
 \]
-where $p_\ell\ge0$ sum to one. For fixed $b$ only the finitely many
-lengths $x=j(\lambda_i-b)\le1/b$, $j$ a positive integer, and the
-zero vector need be considered.
+The mixture is finite with probability weights $p_\ell$.
+For fixed $b$ one need only consider the zero vector and
+$x=j(d_i-b)/a\le b^{-1/a}$ for positive integers $j$.
+At $h=2$ this covers all tables. For $h>2$ it includes the case
+of only one long layer and the common partitions attaining each
+individual critical maximum.
 \end{theorem}
 \begin{proof}
-Pass to a subsequence on which $m_2/L\to b\in[0,1]$. An interval
-in the first layer must contribute at least
-$q_i=r_i-m_2-\sum_{j>2}m_j-D=(\lambda_i-b+o(1))L$ labels.
-Take every $q_i$th label separately in each first-layer block.
-For $b=0$ this gives the first vector, attained by a single full
-line. Otherwise a block of length $xL$ contributes at most
-$\lfloor xL/q_i\rfloor$. Weight its normalized contribution by
-its fraction of the labels. Group blocks by the vector of these
-integer counts. There are boundedly many groups since
-$m_1/L\le1/b+o(1)$. In each nonzero group replace $x$ by the
-smallest length permitting its counts, the maximum of the counts
-times $q_i/L$ in the respective coordinates. Passing to limits
-can only increase the counts at a jump. This gives the displayed
-bound and the finite list of lengths.
+Pass to a subsequence on which the other $h-a$ normalized lengths
+converge to numbers $b_j\in[0,1]$. Put $B=\sum b_j$ and
+$b=\max(0,B-(h-a-1))$. Subtract the capacity of all these layers,
+the tail and all singletons from $r_i$, giving $a(q_i-1)+1$
+up to rounding, where we take
+$q_i=1+\floor{(r_i-1-\text{total subtracted})/a}$.
+Then $q_i/L\to(\lambda_i-B)/a\ge(d_i-b)/a\ge1$.
+Select every $q_i$th position within each common block.
+The missed union is too small. For $b=0$ this gives the first
+vector. Otherwise $\prod b_j\ge 1-\sum(1-b_j)=b$, so the length
+of any common block divided by $L$ is at most $b^{-1/a}+o(1)$.
+A block of length $xL$ costs at most $\floor{xL/q_i}$ at threshold
+$i$. Weight these costs per label by the proportion of labels in
+each class of blocks with the same vector of integer counts.
+There are boundedly many classes. Replace positive lengths by the
+least length permitting the counts, take subsequential limits of
+the weights and use upper semicontinuity of the floor at jumps.
+This gives the mixture and the finite list.
 
-Conversely take a finite mixture. Decrease $b$ slightly to $b'>0$.
-For each prescribed count $j$ in coordinate $i$,
-$b'j(\lambda_i-b')<bj(\lambda_i-b)\le1$ since $\lambda_i\ge2$.
-Thus each positive length can be increased arbitrarily little to
-$x'$ so that $x'>j(\lambda_i-b')$ for every required count and
-$b'x'<1$. Use proportions $p_\ell$ of labels in consecutive
-first-layer blocks of the corresponding lengths $\lfloor x'L\rfloor$,
-with negligible leftovers, and a second partition of length
-$\lfloor b'L\rfloor$. A block with fewer than $j$ hits leaves a
-gap of length at least $x'L/j-O(1)$. For every trial set of size
-at most $N/L$, arbitrarily many full short blocks remain untouched
-since $b'<1$. One avoids that gap and augments it past threshold
-$i$. Thus $j$ hits are necessary in every such first-layer block.
-The requested bounds never exceed $N/L$ in absolute cost since
-$\lfloor x/(\lambda_i-b)\rfloor/x\le1$. Let the perturbation
-decrease to zero along a diagonal sequence.
+For the converse let the $h-a$ short lengths be $h-a-1$ copies
+of $1$ and one of $b>0$ in units of $L$. Scale them all by
+$t<1$ close to one, and write $B=h-a-1+b$. For each required
+positive count $j$,
+\[
+          t^{h-a}b\,[j(\lambda_i-tB)/a]^a
+\]
+is strictly increasing for $0<t<1$, since the derivative has
+the sign of $(h-a)\lambda_i-htB>0$. Hence each prescribed
+$x$ can be moved arbitrarily little to $x'$ with
+$t^{h-a}b(x')^a<1$ and $x'>j(\lambda_i-tB)/a$ for all required
+counts. Use the stated proportions of labels in common blocks
+of lengths $\floor{x'L}$, allowing negligible leftovers, and
+uniform partitions in the shorter layers. Blocks of zero
+contribution can be filled with short blocks.
+\ifproofdetails
+\input{chapters/12-joint-attainment}
+\else
+A block with fewer than $j$ hits leaves a gap of length at least
+$x'L/j-O(1)$. Gaps in $a$ deficient blocks and one untouched
+block per short layer give a disjoint heavy union. The
+\derivation{12-joint-attainment}{gap argument} also treats $b=0$.
+\fi
 \end{proof}
 
-For $\lambda_1=2,\lambda_2=4$ put $A=2+\sqrt3$, $B=2-\sqrt3$.
+For $h=2$, $\lambda_1=2,\lambda_2=4$ put $A=2+\sqrt3$, $B=2-\sqrt3$.
 The best common limiting ratio is
 \[
                   \eta_*=\frac{A}{5+\sqrt3}.
@@ -196,3 +213,7 @@ $1-\eta_*,\eta_*$ on $2-B,4-B$. The theorem realizes this limit,
 recovering the \frontierdir{common-order-critical-joint}{two-threshold
 calculation}. The eventual menu size is one below $\eta_*$ and
 two above it. The limit does not decide rounding at equality.
+
+\input{chapters/12-windows}
+\input{chapters/12-phases}
+\input{chapters/12-menu-lp}

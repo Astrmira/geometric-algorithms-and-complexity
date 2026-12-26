@@ -1,0 +1,121 @@
+\section{A point on a spatial chord}\label{sec:spatial-weak}
+
+A segment between two input labels belongs to every hull using
+both. Its midpoint, however, need not be shared with any other
+useful segment. In space one can move along the segment by a ratio
+of local angular scales. For many pairs at once the resulting
+points lie in the hull of a common short list. A strong net on
+pairs can detect that hull without enumerating the list.
+
+\begin{theorem}[Spatial weak nets]\label{thm:spatial-weak}
+For any finite list in $\mathbb R^3$ or any finitely supported
+probability there and any $R\ge2$, the convex sets of mass at least
+$1/R$ admit a weak net of size at most
+\[
+                         R^2\exp(C\sqrt{\log(2R)}).
+\]
+Here $C$ is absolute. The factor multiplying $R^2$ is unbounded.
+\end{theorem}
+
+Compare \cite{RubinHigher,BBZWeak}. The exponent two is the one
+suggested for the upper estimate in dimension three by
+\cite[Section~47.6, Problem~2]{MV17}. The following argument
+allows arbitrarily small separations between input points.
+
+In this proof use natural logarithms except for dyadic bins. Put
+\[
+ \begin{gathered}
+ k=\lceil n/R\rceil,\qquad E=\exp\sqrt{\log(2R)},\\
+ p=10^{-10},\quad q=10^{-24},\quad D=10^9,\quad \Gamma=10^{12}.
+ \end{gathered}
+\]
+Work at sufficiently large $R$. All powers implicit in $E^{O(1)}$
+are absolute. A strong net at threshold $m$ on $N$ labels hits
+every range containing at least $m$ of them. If $N<m$ take
+the empty set. We use VC sampling \cite{HW87,MV17} and Matou\v{s}ek's
+simplicial partition theorem in the form of
+\cite[Theorem~2.8]{RubinHigher}. A fixed Boolean rule on $M$
+polynomial signs of bounded degree on a domain of fixed dimension
+has VC dimension $O(M\log(2M))$. Indeed lifting to monomials gives
+at most $(l+1)^{O(M)}$ traces on $l$ labels. Thus when $M=E^{O(1)}$
+we can use uniform additive approximations of prescribed accuracy
+$E^{-O(1)}$ with $E^{O(1)}$ samples, and strong nets of size
+$(N/m)E^{O(1)}$ for $N/m\le R^{O(1)}$. Multisets are allowed.
+For fixed complexity the latter cost is $O((N/m)\log(2N/m))$.
+
+\ifproofdetails
+\input{chapters/06-spatial-slices}
+\else
+\lead{What is needed in a planar section}
+We use three estimates. First, fix a nonconstant affine coordinate
+$x$ on $N$ planar labels. At cost $(N/K)E^{O(1)}$ for $N/K\le R^2$,
+in each missed convex set and about \emph{every} origin $c$,
+all but fewer than $2K$ labels occupy $O(E^{30})$ signed dyadic
+bins of $x-c$. Zero has its own bin. The estimate follows by
+bounding disjoint intervals of slopes at a label and decomposing
+the suffix $x>c$ into canonical pieces in rank order.
+
+Second, if every segment joining two opposite lists crosses a
+plane inside a fixed convex section, one can keep a constant
+fraction of each list, enlarge one retained list to a simplex on
+its own side, and still have all crossings in that section. In a
+$3$ by $3$ array of crossings at least one entry has a convex
+representation avoiding its row or its column. Otherwise the nine
+indispensable edges give a $K_{3,3}$ in a three-dimensional hull
+graph. Sampling such arrays and cutting by the resulting planes
+gives the simplex.
+
+Third, at cost $(N/K)E^{O(1)}$ for $N/K\le R^{3/2}$, one can hit
+a planar convex set in which at least $K$ labels $w$ admit
+$w\pm(w-z)/4$ for a common unknown $z$. Apply the first estimate
+about the coordinate of $z$ and subdivide each occupied bin into
+a constant number of narrow strips. In a strip the allowable
+segments give a quadrilateral covering the selected labels. A
+triangle net suffices.
+\sources{The \derivation{06-spatial-slices}{three planar estimates}
+include the uniformity argument for the moving origin.}
+\fi
+
+\input{chapters/06-spatial-recur}
+\input{chapters/06-spatial-angles}
+\ifproofdetails
+\input{chapters/06-spatial-center}
+\else
+To obtain \eqref{eq:H4}, enlarge one side to a simplex in the
+middle section. About an appropriate opposite slope, the moving
+origin estimate leaves only $O(E^{30})$ bins apart from a small
+exception. A projection far in height from every projected vertex
+then spans a strip inside the section. A triangle net controls
+these cases. Two additive approximations, first for slope intervals
+and then for the resulting exceptional fractions, make the test
+available at preselected input rows.
+
+We also use oblique planes through representative rows. In such a
+section the distance of a projected crossing from its origin is
+comparable to its near endpoint's height divided by the chosen
+slope scale. If the enlarged simplex lies on the near side, the
+third planar estimate applies. If on the far side, the first
+estimate controls the height bins. Replacing an unknown center by
+a representative at the smallest retained distance makes the
+number of planes $E^{O(1)}$.
+\fi
+
+\lead{Two fixed partitions}
+\input{chapters/06-spatial-blocks}
+\ifproofdetails
+\input{chapters/06-spatial-proof}
+\else
+On the right choose a maximal disjoint collection of slope
+intervals of radius $L_B/\Gamma$ passing the first test in
+\eqref{eq:H4}. There are at most $E^{40}$ and their triples cover
+the eligible centers by the Lipschitz property of a distance
+quantile. On the left, sample a constant number of actual centers
+and use the oblique estimates. Subdivision of the retained distance
+bins costs $O(E^{100})$ test lines for each opposite label, hence
+only $o(1)$ of the blocks by weight. These choices certify the
+partitions after the nets have been fixed.
+\sources{See the \derivation{06-spatial-center}{middle and oblique
+sections} and the \derivation{06-spatial-proof}{two partition
+estimates} for the constants and all exceptional fractions.}
+\fi
+\input{chapters/06-spatial-pairs}

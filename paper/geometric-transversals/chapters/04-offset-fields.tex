@@ -1,0 +1,106 @@
+\lead{The arithmetic of an optimal choice}
+Rational profiles need not allow rational offsets. In the next
+two results the offsets must be pairwise distinct and the labels
+can be numbered in their order. Degree means field degree over
+$\mathbb Q$. We use differences of offsets so that adding a
+common constant has no effect.
+
+\begin{theorem}[Exact degree for a prescribed translation]\label{thm:offset-fields}
+Suppose a rational list of polynomials of degree at most three
+admits at most $m$ pairs when every horizontal translation must
+equal one, and $m$ is attained. Some optimizing choice has its
+offset differences in a field of degree at most $9^m$. For
+every $m\ge1$ a list of $2m+1$ rational cubics requires that
+degree, with no old runs or endpoint competitors prescribed.
+
+On the same list, allowing arbitrary positive translations gives
+optimum $m$. If the $m$ translations must agree within each of
+$g$ nonempty prescribed groups of successive-pair indices, the
+least degree for the offsets is $3^{2m-g}$, and for the offsets
+and translations together it is $9^m$. These minima persist if
+different groups must have distinct translations.
+\end{theorem}
+
+\begin{proof}
+First fix any optimal selection and its offsets for translation
+one. Each finite old endpoint is a zero of a nonzero rational
+polynomial of degree at most three. Thus all old and new
+endpoints lie in a common field of degree at most $3^{2m}$.
+Join each new owner to every competitor tying it at either
+endpoint of its selected interval. Within each graph component
+the offset differences are fixed in that field. Approximate
+one offset per component by a rational, keeping these differences.
+A competitor in another component has a positive uniform deficit
+on the entire closed interval. A sufficiently close approximation
+preserves all strict victories, endpoint ties and offset
+distinctness. The same upper bound works for a prescribed list
+of $m$ feasible old runs.
+
+For the lower bound choose $2m$ distinct primes and let $r_i,s_i$
+be their individual positive cube roots divided by one large
+integer, all less than $1/100$. Put $a_i=20i$, $b_i=a_i+5$ for
+$0\le i<m$. Starting at $D_0=0$, define
+\[
+ O_i-D_i=(t-a_i)^3-r_i^3,\qquad
+ D_{i+1}-O_i=(t-b_i)^3-s_i^3.
+\]
+All coefficients are rational. Adding the same $t^3$ to the
+whole list makes even the initial polynomial cubic without
+changing any comparison. Every later minus earlier
+difference in this chain is strictly increasing onto $\mathbb R$,
+even after offsets are added. The old consecutive switches are
+$\alpha_i=a_i+r_i,\ \beta_i=b_i+s_i$, strictly ordered, as is
+seen by summing adjacent differences. Of the $2m-1$ finite old
+runs no two consecutive ones can both be used, by the closed-span
+condition. Thus the only way to attain $m$ is to use exactly the
+$O_i$ runs.
+
+In the new list a nonempty gap must separate successive selected
+runs. The order is forced by strict increase of the differences
+and there are only finitely many ties. The only possible strict
+winner in that gap is $D_{i+1}$. The two extreme labels still win
+on the tails. Hence for each actual translation
+$0<h_i<\beta_i-\alpha_i$ the offset differences must be
+\[
+ u_i=d_{D_i}-d_{O_i}=(r_i+h_i)^3-r_i^3,\qquad
+ v_i=d_{O_i}-d_{D_{i+1}}=(s_i+h_i)^3-s_i^3 .
+\]
+Conversely all such translations work. The differences are positive,
+the switches remain ordered with disjoint selected spans, and
+the same sums of adjacent differences give the full new list.
+
+We claim $\mathbb Q(u_i,v_i)=\mathbb Q(r_i/s_i,h_i/s_i)$.
+Suppress $i$ and let $K=\mathbb Q(u,v)$. Over $K(\zeta_3)$
+adjoin $r,s,r+h,s+h$, all of whose cubes lie in $K$. The Galois
+group acts by cube roots of unity on each of the four quantities.
+If $r,s$ have different characters, their two eigenspaces in
+$(r+h)-(s+h)=r-s$ must both occur on the left. The two terms
+must match individually, forcing $h=0$ or a positive number to
+be negative. Thus $\tau=r/s$ is fixed, and being real it lies
+in $K$. For $z=h/s$ the difference $(u-v)/s^3$ gives
+$3(\tau-1)z^2+3(\tau^2-1)z\in K$. Hence $z$ has degree at most
+two over $K$. Since $(1+z)^3\in K$, its real cube root lies in
+$K$ as well. Indeed a nontrivial quadratic factor would leave a
+linear factor, whose root in the real field is the unique real
+root. The reverse inclusion follows by substitution.
+
+Over $\mathbb Q(\zeta_3)$ the $2m$ prime roots have independent
+phases. Inductively their monomials with exponents zero through
+two are a basis of distinct characters. A cube root of a new
+prime in the preceding field would be an eigenvector, hence a
+multiple of one monomial by a scalar in $\mathbb Q(\zeta_3)$.
+Cube and take the norm of the resulting equality in that base
+field. At the new prime the valuation is two on one side and a
+multiple of three on the other. This proves the induction.
+
+For a group with common translation choose $j$ in the group.
+All ratios $r_i/s_j,s_i/s_j$ in that group belong to the offset
+field by the claim. Fixing these ratios leaves just one free
+phase per group. The real field they generate therefore has
+degree at least $3^{2m-g}$ by extension of scalars and at most
+that by counting generators. Take $h_i=s_j$ throughout the group
+to attain the bound. The translations for distinct groups then
+differ. Knowing also the actual translations recovers all $s_i$
+and $r_i$. This proves the joint minimum and proves the stated
+$9^m$ lower bound when all $h_i=1$.
+\end{proof}

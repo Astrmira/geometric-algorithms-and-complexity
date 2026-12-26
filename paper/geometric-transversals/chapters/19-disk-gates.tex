@@ -1,0 +1,61 @@
+\begin{corollary}[Several prescribed faces]\label{cor:face-ownership}
+Replace the wheel by a simple 3-connected planar graph with a
+private matched leaf at each vertex. Prescribe the spaced
+two-color construction on each of several faces, allowing different
+colors for a shared vertex. The exact minimum number of additional
+pairs is $\sum_f r_f$, where $r_f$ counts runs of either color on
+face $f$.
+\end{corollary}
+\begin{proof}
+By the polyhedral characterization and Whitney's theorem
+\cite{EricksonMaps}, facial boundaries are induced cycles in the
+unique spherical embedding and two distinct faces share at most
+a vertex or an edge. Spaced terminals of any one face are
+nonadjacent and have just that common face. No other face can
+supply a same-color conflict between them. Every cross route,
+after the final matching edge is dropped, is confined to this
+face. Apply Theorem~\ref{thm:rim-runs} separately, with disjoint
+interiors. The rings in those interiors give the upper bound,
+since their scalar intervals can be chosen independently once
+the old values are given.
+\end{proof}
+
+\begin{proposition}[Certifying the positive demands]\label{prop:rim-certificates}
+For $r\ge3$ in a polarity-consistent disk network with no internal
+old terminals, the least number of prescribed directed reachabilities
+sufficient to force all the cross reachabilities is
+$\max(|A|,|B|)$. This does not test absence of extra conflicts.
+\end{proposition}
+\begin{proof}
+An unmentioned terminal can be left unattached in the ring.
+For the upper bound choose one anchor per run. With indices
+modulo $r$, use the $r$ paths
+$A_i\to B_{i+\lfloor(r-1)/2\rfloor}$, writing a sink for its
+mate. For odd $r$ every two paths meet, so switching their
+suffixes gives all anchor demands. For even $r$ they meet except
+possibly for sources $r/2$ runs apart. The only missing demands
+can then be $A_i\to B_{i-1}$. The already obtained
+$A_i\to B_{i+1}$ and $A_{i+1}\to B_{i-1}$ have alternating ends
+and supply them. Take an interior vertex $c$ of the common
+component on these routes.
+
+Choose an incoming tree from the $A$ anchors to $c$ by choosing
+one successor decreasing distance to $c$ and retaining the anchor
+paths. A route between different gaps of these anchors must
+meet this tree, by the simple tree path between two separating
+anchors. Its source therefore reaches $c$. Dually between
+different $B$ gaps its sink is reached from $c$.
+
+Reserve one anchor slot per run and pair the other slots across
+colors until the smaller side runs out. For a pair in $A_i,B_j$,
+put the $A$ slot before its anchor if $j=i$ and after it if
+$j=i-1$. Put the $B$ slot after its anchor if $i=j$ and before
+it if $i=j+1$. All other choices are free. This only selects
+the rank of the anchor and assigns slots to the actual terminals
+on its two sides. The paired endpoints now lie in different gaps
+for both anchor sets. One route per such pair thus handles both
+terminals. For a leftover $A_i$ use a path to anchor $B_{i+1}$,
+and for a leftover $B_j$ use one from anchor $A_{j-1}$. Each
+avoids the two possible gaps on the required side. The cost is
+$r+\max(|A|-r,|B|-r)$.
+\end{proof}

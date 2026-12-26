@@ -1,0 +1,49 @@
+\lead{Uniform tolerance for real coefficients}
+Each nonempty $V_S$ has a point in a common cube of side
+$H^{O(1)}$. For instance, pick the orthant of a strict witness and
+maximize a common slack capped at one. An optimal vertex exists
+by pointedness and has this size by Cramer's rule. If a center
+is outside a twice larger cube, the segment to the small witness
+meets a face inside $V_S$. Six planes therefore suffice there.
+
+Inside the larger cube consider a single prescribed guide and the
+family of traces witnessed near it. Clip the guide to a still
+larger closed cube $Q$. Treat the coefficients $\theta$ of its
+description as variables, and require its dimension to be at most
+one. This is a bounded-format condition, since a set of dimension
+at least two has a coordinate projection containing an open
+rectangle. For each required trace ask for
+\[
+    y\in Q\cap G_\theta,\quad c\in\overline{V_S},
+                 \quad |y-c|\le t .
+\]
+Use one sign-invariant cylindrical decomposition with variables
+in the order $(t,\theta,y,c)$, including the polynomial $t$,
+all bisector comparisons and the bounded-format tests
+\cite{BPR06}. The truth of each existential test is constant
+on a $(t,\theta)$-cell. Intersect the acceptable cell lists
+before projecting out $\theta$. This uses a fixed number of
+variables, independently of the number of traces. With full
+coefficient and subresultant projection the individual polynomials
+on the $t$-axis have bounded degrees and height $H^{O(1)}$.
+Indeed each projection step uses coefficients of one or two
+bounded-degree polynomials and a bounded number of steps suffices.
+Only the number of polynomials can grow with the list.
+The first positive endpoint, if any, is therefore at least
+$H^{-O(1)}$. Feasibility at $2H^{-C}$ for sufficiently large $C$
+gives a common admissible cell over the first positive interval.
+
+Choose $\theta(t)$ inside that cell with bounded description.
+A section uses an indexed real root of one delineating polynomial.
+In a sector take the midpoint of finite boundaries, a unit offset
+from the sole boundary or zero on the entire line. This selection
+recurses only through the boundedly many coefficient variables.
+Each root index is bounded by the corresponding degree. The
+selected path thus uses boundedly many polynomials, regardless
+of which ones were chosen. Restrict to a bounded initial interval
+of $t>0$. The set $\{(t,y):y\in Q\cap G_{\theta(t)}\}$ has
+dimension at most two. The slice of its closure at zero lies
+in the frontier and has dimension at most one, with bounded
+format by elimination. Compactness of $Q$ gives a point of this
+slice in each required $\overline{V_S}$. This proves the claim
+even when the coefficient path has no finite limit.

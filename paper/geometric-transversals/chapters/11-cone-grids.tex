@@ -1,0 +1,44 @@
+Represent a ball by a vector in $\R^5$ evaluating on
+$(|p|^2,p,1)$, up to positive scaling. For each realized trace
+take its full open cone of strictly separating forms, without
+requiring all forms to be balls. Those whose closures meet any
+of $L$ specified linear hyperplanes at nonzero vectors cost
+$O(R\log(2+L))$. Indeed, for each hyperplane $t=0$ choose linear
+coordinates $x_1,\ldots,x_4,t$. At a contact normalize one
+$x_i$ to $\pm1$ and move a short way into the open cone.
+After renormalization $t$ reaches one of $\pm\xi$, for a common
+sufficiently small $\xi>0$ by finiteness. The resulting sixteen
+affine charts per hyperplane have dimension three. Apply the
+preceding count, retaining the VC bound for the original family.
+
+On any fixed input this still works if the closed cones merely
+come within a small tolerance, uniformly in the chosen hyperplanes.
+Normalize forms by their $1$-norm and hyperplane normals by their
+sup norm. In rank at most four one can restrict all forms to a common
+four-space and cover its nonzero members by eight affine charts. Otherwise the closed
+cones are pointed. For each cone close to one hyperplane select
+two normalized extreme rays bracketing zero, or a single ray
+within tolerance. The latter exists in the one-sign case by
+the triangle inequality applied to a conic representation.
+Demand the bracketing inequalities on a new normal, or equality
+for a single ray, keeping the old maximizing coordinate fixed at
+its signed unit value and all others in $[-1,1]$.
+There are only finitely many such constraint systems, so sufficiently
+small common slack implies zero slack. The new plane works for
+every selected cone, since pointedness rules out cancellation
+to the origin. At site height $H\ge2$ the rays have height
+$H^{O(1)}$ by minors. A positive minimum slack is at least
+$H^{-O(1)}$ by a vertex computation in fixed dimension. Thus a
+tolerance $H^{-C}$ suffices uniformly.
+
+In any fixed invertible coordinate system in form space take the
+walls $x_i=(j/m)x_k$ for $i\ne k$, $|j|\le m$, now using all
+five coordinates. After hitting the heavy traces touching these
+walls, every remaining closed cone away from zero has a fixed
+largest absolute coordinate with fixed sign. All ratios to it
+stay in intervals of length $1/m$, by connectedness. In particular
+if the cost is at least $cR\log R$, choose $m=\ceil{R^{a}}$ with
+$a>0$ sufficiently small in terms of $c$. Traces with such confined
+cones must still cost at least $(c/2)R\log R$ for large $R$.
+This statement concerns all separating forms of a trace, even when
+the exhibited physical balls have been chosen on a much smaller set.

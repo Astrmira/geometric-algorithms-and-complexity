@@ -1,0 +1,145 @@
+\lead{Packing polynomial images in maximum norm}
+
+Let $V_l$ be nested spaces of real functions on a parameter set $\mathcal X$ containing
+constants, such that products of functions of degrees $i,j$ belong to $V_{i+j}$. Suppose
+\[
+                        \dim V_l\le C(1+l)^q                          \tag{D2}\label{eq:D2}
+\]
+for fixed $C,q$. On a product of $q$ plane algebraic curves of bounded degree,
+restrictions of polynomials of total degree at most $l$ have this property. Indeed in each
+coordinate pair reduce by the leading monomial of a nonzero defining polynomial in graded
+order. Only $O(1+l)$ monomials of degree at most $l$ remain in each pair.
+
+\emph{Packing estimate.} Let $F$ have any finite number of coordinates in $V_E$. Among
+vectors $F(x)/a$ for $x\in\mathcal X$, $a>0$, of maximum norm at most one, a set separated
+in maximum norm by a fixed $0<\delta\le1$ has size
+\[
+                       O_{C,q,\delta}((1+E)^q\log^{6q+7}(2+E)).
+\]
+There is no dependence on the number of coordinates. The bound extends to pointwise limits
+of such families, by simultaneously approximating any finite packing at half the
+separation.
+
+\emph{Proof.} Consider $N\ge2$ separated vectors. Set
+\[
+    \eta=1/(4\log(2N)),\quad p=1-\eta,\quad h=\lceil8\log(2N)/\eta\rceil .
+\]
+In any current subset of $M\ge2$ vectors some coordinate has span at least $\delta$.
+Divide its span into $h$ equal intervals. For one interval the number $c$ in its open
+interior is at most $\eta\min(a,b)$, where $a,b$ count the two closed sides including
+their endpoints. Otherwise moving from the appropriate end, the smaller side would grow by
+a factor greater than $1+\eta$ for at least $\lfloor h/2\rfloor$ consecutive steps, by
+monotonicity of the two counts. This exceeds $N$.
+
+Keep the two closed sides as children. Assuming $a\le b$, we have
+\[
+               M^p\le b^p+p(1+\eta)a b^{p-1}\le b^p+a^p .
+\]
+At least $N^p\ge e^{-1/4}N$ singleton leaves survive. Visit the larger child first at
+every split, breaking ties. A path visits a second child at most $\log_2 N$ times. At any
+split a univariate polynomial of degree $O(\delta^{-2}h^2\log(2N))$ is valued in $[0,1]$
+on $[-1,1]$, at most $(4N)^{-2}$ on the first side and at least $1-(4N)^{-2}$ on the
+second. Take the probability that a binomial proportion with success parameter the
+rescaled coordinate passes the midpoint in the desired direction, and apply Hoeffding's
+inequality.
+
+For leaf $i$ multiply only the polynomials for steps to a second child. The result $P_i$
+has degree at most $L=O_\delta(\log^6(2N))$ and lies in $[0,1]$ on the cube. It is at
+least $1/2$ on this leaf and at most $(4N)^{-2}$ on every earlier leaf, by the first
+divergence.
+
+Let $r$ be the rank of their value vectors on the leaves. In an orthonormal basis of this
+span write $u_j$ for evaluation at leaf $j$ as a column, and $v_i$ for the coefficient
+vector of the values of $P_i$. Thus $\sum u_j u_j^T=I_r$ and $\|v_i\|_2^2\le N$. With
+$M_i=N^{-1}I_r+\sum_{j<i}u_j u_j^T$,
+\[
+              v_i^T M_i v_i\le2,\qquad |u_i^T v_i|\ge1/2 .
+\]
+Thus $u_i^TM_i^{-1}u_i\ge1/8$. At each step the determinant grows by at least $9/8$ by the
+matrix determinant lemma. The total factor is $(1+N)^r$. Hence $r\ge c_*N/\log(2N)$.
+
+For every homogeneous degree $l\le L$, substitution of $F(x)/a$ gives evaluations from
+$V_{El}$ with a common entrywise scaling by $a^{-l}$. Thus $r\le C(L+1)(1+EL)^q$. Absorb
+logarithms first to obtain $\log(2N)=O_{C,q,\delta}(\log(2+E))$ and then substitute to get
+the bound.
+
+\lead{A cone cover with one exception list per cone}
+
+\emph{Cone cover.} Let the coordinates of $z:\mathcal X\to\mathbb R^h$ belong to $V_b$ as
+in \eqref{eq:D2}, with $b,C,q,h$ fixed. Given any $n$ linear forms $L_j$ in these
+coordinates and any $s\ge2$, there is a cover of $z(\mathcal X)$ by
+\[
+                     O(s^q\log^{7q+7}(2s))                          \tag{D3}\label{eq:D3}
+\]
+closed polyhedral cones with at most $C_h$ generators each. In each cone all but at most
+$n/s$ forms do not take both strict signs. In particular if $z(x)=\sum_l d_l w_l$ in one
+cone, $d_l\ge0$, then simultaneously on the nonexceptional indices
+\[
+                    |L_j(z(x))|=\sum_l d_l |L_j(w_l)| .             \tag{D4}\label{eq:D4}
+\]
+The generators need not be in the image. The exception list works for the entire cone.
+
+\emph{Proof.} Quotient out the common kernel and add the two signs of each kernel basis
+vector at the end. Ignore zero forms. Keep the notation $h$ for the resulting dimension
+and assume it is positive. Take a strong net on the forms for sets $\{j:L_j(a)L_j(b')<0\}$
+at fraction $1/(C_h^2 s)$, where $C_h$ will exceed the generator bound below. This uses
+$O_h(s\log(2s))$ sampled forms by the VC theorem \cite{HW87,MV17}, since the test involves
+two linear signs in fixed dimension. Include a basis. Write $V$ for the matrix of the $N$
+sampled rows.
+
+Choose $u$ nonzero under all sampled forms and put $z_\epsilon=z(x)+\epsilon u$. For fixed
+$x$ and sufficiently small positive $\epsilon$ all sampled evaluations are nonzero. For
+every $h$-subset $B$ of the sample, in index order, take
+\[
+                A_B=\det V_B \prod_{j\notin B}L_j(z_\epsilon) .
+\]
+All entries are in $V_{bN}$. Normalize by the largest absolute entry and let $\epsilon$
+decrease to zero. The limit exists with maximum norm one by polynomial dependence on
+$\epsilon$. Take a maximal $\delta$-separated subset of these limit vectors,
+$\delta=1/(1000h^3)$. The packing estimate gives \eqref{eq:D3} centers. Assign each
+parameter to a center within distance $\delta$.
+
+At a center take a unit absolute coordinate $B$. Write $L_j=\sum_{i\in B}c_{ji}L_i$. For
+$j$ outside the basis,
+\[
+     \frac{c_{ji}L_i(z_\epsilon)}{L_j(z_\epsilon)}
+                           =\pm A_{B-i+j}/A_B ,
+\]
+where the sign just sorts the rows. For basis rows the fractions are unit vectors. Thus
+throughout the ball the limits $d_{ji}$ of the fractions exist and sum to one per row.
+They are within $3\delta$ of the center values $d^0_{ji}$, which have magnitude at most
+one.
+
+Split further according to the eventual signs of the basis evaluations, a factor at most
+$2^h$. In the corresponding closed orthant of $v_i=L_i(w)$, choose for every sample row
+$j$ an index $k=k(j)$ with $|d^0_{jk}|\ge1/h$. Impose
+\[
+       \left|c_{ji}v_i-\frac{d^0_{ji}}{d^0_{jk}}c_{jk}v_k\right|
+                          \le \frac{|c_{jk}v_k|}{4h}\quad (i\in B).  \tag{D5}\label{eq:D5}
+\]
+The ratio $d_{ji}/d_{jk}$ differs from $d^0_{ji}/d^0_{jk}$ by at most
+$12h^2\delta<1/(4h)$. Hence $z_\epsilon$ satisfies \eqref{eq:D5} for sufficiently small
+positive $\epsilon$. By closedness this includes $z(x)$ even at zeros. Summing
+\eqref{eq:D5} gives
+\[
+                |L_j(w)-c_{jk}v_k/d^0_{jk}|\le |c_{jk}v_k|/4 .
+\]
+No sample row takes both signs strictly. For each ordered pair $i,k$ the linear
+inequalities in the chosen orthant give only upper and lower bounds on $|v_i|$ relative to
+$|v_k|$. Keep the strongest of each kind. Including the orthant, there are at most
+$2h^2+h$ inequalities. Slicing by $\sum|v_i|=1$ gives at most $2^{2h^2+h}$ vertices and
+hence as many generating rays. A zero cone has none. We may take $C_h$ larger than this
+bound plus twice the original dimension, using the original dimension throughout in
+setting the sample size.
+
+An original conflicting form takes opposite strict signs at some generator pair. Sum the
+sample guarantee over all pairs to obtain the claimed bound and \eqref{eq:D4}.
+
+\textbf{Use of the lemma.} For polynomial tests at input labels, take $z$ to be the vector
+of parameter monomials and $L_j$ the coefficient row of the test at label $j$. If there
+are a fixed number of tests per label, take them all together and discard any label
+exceptional in one of them. On the appropriate cone a nonzero absolute test value is
+comparable to a largest summand in \eqref{eq:D4}. When that summand index is fixed across
+labels, this gives a known function of the label times a common unknown positive unit.
+Both the number of choices and the comparison factor are bounded independently of the
+coefficients and of $s$.

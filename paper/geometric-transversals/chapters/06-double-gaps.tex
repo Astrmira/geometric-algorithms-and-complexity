@@ -1,0 +1,181 @@
+\lead{Two distinct internal gaps}
+
+Let $g$ lie just after visible index $L$, and $h$ just after $K$, with
+\[
+                  0\le L<K\le m-2,\qquad U=L+1 .
+\]
+We allow $U=K$. Choose one anchor group $A_j$ per visible row and leave two long batches
+of working groups in the gaps. Split the second batch into an early and a late part. Use
+the construction in the partition step. That construction of the curves uses only the
+codimension of the flat, so it applies equally to separated missing rows. We have known
+projected anchor representatives $a_j$, their interpolation coefficients $\lambda_j$, and
+nonzero polynomials $C_j$ of bounded degree $B$ in the plane. Some choice from the
+preselected menu satisfies
+\[
+ \begin{gathered}
+ a=\sum_j\lambda_j(a)a_j,\qquad y=\Lambda a+p g+q h,\\
+ C_j(\zeta_j)=0,\qquad \zeta_j=\Lambda a_j+p\alpha_j+q\gamma_j,\\
+ |\alpha_j|\le G_j=u_j(a_j)\max_{x\in A_j} g(x)/u_j(x),\qquad
+ |\gamma_j|\le T_j=u_j(a_j)\max_{x\in A_j} h(x)/u_j(x).
+ \end{gathered}                                                     \tag{X2}\label{eq:X2}
+\]
+Here $p,q$ are independent plane vectors. The points $\zeta_j$, the map $\Lambda$ and the
+two vectors are unknown. A projected function at a label uses only its projected column.
+
+For labels $v,w$ in the first and second batches, respectively, put
+\[
+       E(v)=h(v)+\sum_j|\lambda_j(v)|T_j,\qquad
+       D(w)=g(w)+\sum_j|\lambda_j(w)|G_j .
+\]
+The two quantities need not be comparable to $h(v),g(w)$. We claim
+\[
+ \begin{split}
+  \sum_j|\lambda_j(v)|G_j&=O_m(g(v)/H),\qquad
+  \sum_j|\lambda_j(w)|T_j=O_m(h(w)/H),\\
+  E(v)D(w)&=O_m(g(v)h(w)/H),\\
+  |\lambda_i(w)|E(v)&=O_m(|\lambda_i(v)|h(w)/H)
+                        \qquad(i=L,U).
+ \end{split}                                                       \tag{X3}\label{eq:X3}
+\]
+
+The first line follows by \eqref{eq:D12}, for each row in its own gap. To recall the
+calculation, for $j\le L$ we have
+\[
+     |\lambda_j(v)|=(1+O_m(1/H))
+       \frac{u_L(v)}{u_j(a_j)}\prod_{l=j+1}^L S_l(a_l)^{-1},
+              \qquad S_l=u_l/u_{l-1}.
+\]
+For $j\ge U$ use numerator $u_U(v)$ and product $\prod_{l=U+1}^j S_l(a_{l-1})$. The
+analogous formulas at $w$ use $K,K+1$. The determinant proof corrects adjacent inversions
+in each product. Each correction gains at least $H$, so the sorted diagonal gives the
+estimate. For $j\le L$ the product is at most $u_j(x)/u_L(x)$ for $x\in A_j$. Use the
+maximizer for $G_j$ and the growth of $g/u_L$ to obtain the first estimate on the left.
+The other side and the second batch follow by the same calculation.
+
+Put $R_j=|\lambda_j(w)/\lambda_j(v)|$. Up to relative errors $O_m(1/H)$ we have
+\[
+ \frac{R_{j+1}}{R_j}=
+ \begin{cases}
+ S_U(a_U)/S_U(v)&j=L,\\
+ S_{j+1}(a_{j+1})/S_{j+1}(a_j)&U\le j<K,\\
+ S_{K+1}(w)/S_{K+1}(a_K)&j=K,\\
+ 1&\text{otherwise}.
+ \end{cases}
+\]
+In particular $R_i\le 2 R_j$ for $i\le j$. The products also give
+\[
+              R_U\le 2u_K(w)/u_K(v),\qquad
+              R_K\ge u_U(w)/(2u_U(v)).                             \tag{X4}\label{eq:X4}
+\]
+For example in $R_U$ use $S_l(a_l)\ge S_l(v)$, and in $R_K$ use $S_l(a_{l-1})\le S_l(w)$.
+The ratio $G_j/T_j$ is between the extreme values of $g/h$ on $A_j$.
+
+Expand $D(w)E(v)$. In $|\lambda_i(w)|G_i|\lambda_j(v)|T_j$ for $i\le j$ we may interchange
+$v,w$ at cost at most two by the ordering of the $R_i$. For $i>j$ instead use $G_iT_j\le
+T_iG_j/H$. Each gives the required bound by the first line of \eqref{eq:X3}. For
+$|\lambda_i(w)|G_i h(v)$ use $G_i/T_i\le g(v)/(Hh(v))$ if $i>L$, and $R_i
+h(v)=O_m(h(w)/H)$ otherwise by \eqref{eq:X4} and the growth of $h/u_K$. For
+$g(w)|\lambda_j(v)|T_j$ use $T_j/G_j\le h(w)/(H g(w))$ if $j\le K$, and
+$g(w)/R_j=O_m(g(v)/H)$ otherwise by \eqref{eq:X4} and the decrease of $g/u_U$. Finally
+$g(w)h(v)\le g(v)h(w)/H$.
+
+For $i=L,U$, the bound for $R_i h(v)$ just used holds for both indices by \eqref{eq:X4}.
+In $R_i E(v)$ each term with $j\ge i$ uses $R_i\le 2R_j$. For $j<i$ we have $j\le L$, so
+$|\lambda_j(v)|T_j=O_m(h(v)/H)$ by the left estimate since $h$ also follows $L$. This
+proves \eqref{eq:X3}.
+
+\lead{Removing a constant term in each interpolated scale}
+
+For any label $x$ put
+\[
+    G(x)=g(x)-\sum_j\lambda_j(x)\alpha_j,\qquad
+    T(x)=h(x)-\sum_j\lambda_j(x)\gamma_j .
+\]
+By \eqref{eq:X3}, $G(v)=g(v)(1+O_m(1/H))$ and $T(w)=h(w)(1+O_m(1/H))$. For each $i=L,U$ test $C_i$ at
+\[
+         Z_i(x)=\frac{y(x)-\sum_{j\ne i}\lambda_j(x)\zeta_j}{\lambda_i(x)}
+              =\zeta_i+\frac{pG(x)+qT(x)}{\lambda_i(x)} .           \tag{X5}\label{eq:X5}
+\]
+Include all physical pure partial derivatives $\partial_l^r C_i$ for $l=1,2$ and $1\le
+r\le B$. As in the interpolation step, clearing denominators on the left side uses just
+the $m-1=t$ other curve points. The polynomial cone cover of the cone cover, gives a
+common decomposition of the absolute values of the tests on nonexceptional labels for each
+of the two choices of $i$. Each absolute value, if nonzero, is comparable to its largest
+summand. For a fixed summand index we know a reading up to a common unit. All working
+labels have nonzero denominators. The right side of \eqref{eq:X5} allows changes of
+expansion center without changing any test.
+
+\textbf{Bases on the two sides.} Interpolate $u_r$, $r\ge U$, at the left anchors
+$a_0,\ldots,a_L$ in the span of $u_0,\ldots,u_L$, using basis functions $\ell_j$ there.
+Write
+\[
+                       V_r=u_r-\sum_{j\le L}\ell_j u_r(a_j).
+\]
+These functions are a basis for the forms vanishing at the left anchors, with identity
+coefficients in the right coordinates. Moreover
+\[
+                       V_r(v)=u_r(v)(1+O_m(1/H)).
+\]
+Indeed the smaller Cramer determinant gives $|\ell_j(v)|\le2u_L(v)/u_L(a_j)$, and
+$u_r/u_L$ grows by at least $H$. Reverse this construction at the right anchors
+$a_{K+1},\ldots,a_{m-1}$ to obtain a basis $W_r$, $r\le K$, with
+$W_r(w)=u_r(w)(1+O_m(1/H))$. Expand
+\[
+          \sum_{j\ge U}\lambda_j\gamma_j=\sum_{r\ge U} b_r V_r,\qquad
+          \sum_{j\le K}\lambda_j\alpha_j=\sum_{r\le K} c_r W_r .
+\]
+The other terms in the two residuals are controlled by the one-sided Cramer estimates, giving
+\[
+ \begin{split}
+       T(v)&=h(v)(1+O_m(1/H))-\sum_{r\ge U} b_r V_r(v),\\
+       G(w)&=g(w)(1+O_m(1/H))-\sum_{r\le K} c_r W_r(w).
+ \end{split}                                                       \tag{X6}\label{eq:X6}
+\]
+
+Among the nonzero contributions in each sum, including the true row, any ratio of absolute
+values in increasing full row order grows between groups by factors of at least $H/4$. For
+each pair discard at most one group where the ratio comes within a factor $H^{1/4}$ of
+one. Each residual is its largest term up to relative error $O_m(H^{-1/4})$. Retain groups
+with the same leading index by a finite choice. This argument will also be applied after
+removing one term of \eqref{eq:X6}.
+
+\textbf{Translations.} Set $\kappa_L=0$. Expand $\lambda_U$ in the $V$ basis and let $d_U$
+be its $V_U$ coefficient. Take $\kappa_U=b_U/d_U$. For $i=L,U$ let $e_{iK}$ be the $W_K$
+coefficient of $\lambda_i$ and take $\rho_i=c_K/e_{iK}$. These choices have nonzero
+denominators and satisfy
+\[
+           |\kappa_i\lambda_i(v)|=O_m(E(v)),\qquad
+           |\rho_i\lambda_i(w)|=O_m(D(w)).                            \tag{X7}\label{eq:X7}
+\]
+In fact for $j\ge U$ the $V_U$ coefficient of $\lambda_j$ equals its $u_U$ coefficient.
+This coefficient times $u_U(v)$ is $\lambda_j(v)(1+O_m(1/H))$. Keeping only the terms of
+the replacement determinant that use row $U$ at the inserted column preserves the sorted
+diagonal product. All dropped terms are smaller by at least $H$. The same holds for $j\le
+K$ with $W_K$ and $w$. Use these estimates in the expansions defining $b_U,c_K$, bounding
+by sums of absolute values.
+
+In the first batch expand $C_i$ at $\zeta_i-q\kappa_i$, in the second at
+$\zeta_i-p\rho_i$. The respective variables in the plane basis $p,q$ are
+\[
+ \begin{array}{ll}
+ X_A=G(v)/\lambda_i(v), &Y_A=T(v)/\lambda_i(v)+\kappa_i,\\
+ X_B=G(w)/\lambda_i(w)+\rho_i, &Y_B=T(w)/\lambda_i(w).
+ \end{array}                                                        \tag{X8}\label{eq:X8}
+\]
+For $i=U$ the term involving $V_U$ is removed in the first batch. For either $i$ the term
+involving $W_K$ is removed in the second. Apply the leading term argument of \eqref{eq:X6}
+also to the modified sums. Up to a common unit per entry and relative error
+$O_m(H^{-1/4})$, the resulting absolute scales are as follows.
+\[
+ \begin{array}{c|c|c}
+    & |X| & |Y|\\ \hline
+ A,\ i=L & g/u_L & h/u_L\ \text{or}\ u_j/u_L,\ j>L\\
+ A,\ i=U & g/u_U & h/u_U\ \text{or}\ u_j/u_U,\ j>U\\
+ B,\ i=L,U & g/u_K\ \text{or}\ u_j/u_K,\ j<K & h/u_K
+ \end{array}                                                        \tag{X9}\label{eq:X9}
+\]
+In the first line both scales and their ratio $|Y/X|$ increase. In the other two lines
+$|X|$ decreases and $|Y|$ increases. All stated changes have factors at least $H/5$. When
+$T(v)$ in \eqref{eq:X6} is dominated by the true $h$, we may also use the unshifted test
+$i=U$ in the first batch. The two true scales then move in opposite directions and the
+expansion center is the actual zero $\zeta_U$.

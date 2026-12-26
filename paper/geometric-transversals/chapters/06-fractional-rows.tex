@@ -1,0 +1,56 @@
+\lead{Arbitrary dual weights}
+
+Write $q=1+p/2$. The fractional problem is a finite linear program by introducing one
+nonnegative shortage variable for each zero. Its dual is
+\[
+ \begin{aligned}
+    \text{maximize}\quad &\sum_{(i,x)\in E} u_{ix}-R^{-1}\sum_i v_i,\\
+    \text{subject to}\quad
+       &0\le u_{ix}\le v_i\mu_x,\qquad v_i\ge0,\\
+       &\sum_{(i,x)\in B}u_{ix}\le1\qquad(B\in\mathcal B).
+ \end{aligned}                                                       \tag{ZR1}\label{eq:ZR1}
+\]
+If $V=\sum_i v_i>0$, take row weights $v_i/V$ and entry coefficients $u_{ix}/(v_i\mu_x)$,
+setting a zero denominator to coefficient zero. Put $t=\sum u_{ix}/V$. By the
+selected-incidence estimate some rectangle collects at least $c_p V t^q$ of the variables
+$u_{ix}$. Consequently the objective, if positive, is at most
+\[
+                  V(t-1/R)\le C_p(t-1/R)/t^q\le C_p R^{q-1}.
+\]
+The case $V=0$ is immediate. Strong duality proves the fractional upper bound.
+
+\lead{Integral coverage}
+
+For the average problem use the fixed row and column measures, marking only uncovered zero
+entries. If their mass is $s$, a single rectangle removes at least $c_p s^q$ by that same
+estimate. In a doubling band $u<s\le2u$ at most $O_p(u^{1-q})$ steps are needed. Summing
+from $u=1/R$ proves the upper bound.
+
+For the simultaneous problem take a fractional solution for $2R$ of cost $D=O_p(R^{q-1})$.
+Enlarge each rectangle to one specified by a vector subspace $U$ of $\mathbb R^p$: for a
+factorization by row vectors $a_i$ and column vectors $b_x$, take $U$ to be the span of
+its columns, and include every $b_x\in U$ and every $a_i\in U^\perp$. This is still a zero
+rectangle. A zero entry that receives less than $1/2$ unit of coverage has shortage at
+least $1/2$. Such entries together have column mass at most $1/R$ on each row. It suffices
+to hit, in the space of these subspaces, all ranges
+\[
+                   \{U:b_x\in U,\ a_i\in U^\perp\}
+\]
+of rectangle weight at least $1/2$. If $D<1/2$ nothing is required. Otherwise normalize
+the weights by $D$.
+
+These ranges have bounded VC dimension. Represent $U$ by its orthogonal projection matrix
+$P_U$ and impose $P_U b_x=b_x$ and $P_U a_i=0$. Each trace is the restriction of an affine
+flat in $\mathbb R^{p^2}$. Affine flats have VC dimension at most $p^2+1$, since an
+affinely dependent list cannot be shattered. The strong $\eps$-net theorem at threshold
+$1/(2D)$ gives $O_p(D\log(2+D))$ rectangles. This proves the asserted upper bound.
+
+\lead{Lower bound on coverage}
+
+Use the lattice table just constructed in dimension $d=p-1$, encoded by evaluations of
+affine equations. For $R$ sufficiently large choose a scale comparable to $R$ with zero
+density $s\ge2/R$, using the bounded ratios between successive scales. Its largest
+rectangle has mass at most $C_p R^{-q}$. Even the average requirement needs coverage of at
+least $1/R$ of the product measure, and every unit of fractional cost can cover at most
+$C_p R^{-q}$. This proves all lower bounds. A matrix with a single zero suffices for
+bounded $R$.

@@ -1,0 +1,90 @@
+\lead{Moving a family of centers at once}
+For a proper nonempty trace $S$ its open region of possible centers is
+\[
+ V_S=\{c:\ |p-c|^2<|q-c|^2\quad(p\in S,\ q\notin S)\}.
+\]
+Every actual realization belongs to this polyhedron, even at a
+boundary tie within a class. Conversely any point of $V_S$ works
+with an intermediate radius. Map $c$ to $v=(c,1)/\max(1,\|c\|_\infty)$.
+In each of the seven charts $v_i=\pm1$ (only $+1$ for $i=4$)
+allow all other coordinates in $(-2,2)$ with $v_4>0$.
+The closure of each nonempty chart cell is a polytope. All its
+vertices, including those at infinity, have height $H^{O(1)}$
+by Cramer's rule applied to the homogeneous comparisons and chart
+faces. Use the same list of all vertices for every trace.
+
+Let $w$ be the normalized four-vector of one plane equation. A
+point in the slab gives $|w\cdot v|\le\eta=H^{-C}$. The projection of
+$w$ onto the span of list vectors with $|w\cdot v|\le t$ has norm
+at most $H^{C_0}t$. Indeed take an independent sublist of length
+at most four and bound its smallest singular value by a nonzero
+minor. For $B=100H^{C_0}$ and $C$ large the five spans at
+$t=\eta,B\eta,\ldots,B^4\eta$ have dimension at most three.
+Two successive ones agree. Subtract from $w$ its projection at the
+earlier threshold. The result $w'\ne0$ annihilates all vertices up
+to the later threshold and preserves all farther signs.
+
+On each relevant closed cell the extrema of $w'\cdot v$ therefore
+bracket zero. The functional cannot be constant there, since it
+would vanish on a full-dimensional chart. Choose $\xi>0$ smaller
+than every nonzero absolute vertex value. One of the two levels
+$\pm\xi$ cuts the open cell. In a fixed chart each level homogenizes
+to a plane in the physical center coordinates. Discard empty
+levels. This proves the bound, with trivial traces obtained by a
+sufficiently small or large ball.
+
+\lead{A linear cost with no small family of center surfaces}
+Take $l$ groups, $r=\ceil{\log_2(l+2)}$, $N=l(r+6)$, and
+$S=2^{\ceil{\log_2(l+1)}}$. Set
+$\delta=S^{-64}$, $E=S^{70}$ and $Q=S^{900}$. In group $i$,
+$1\le i\le l$, round
+\[
+     \gamma(i/S+j/E),\qquad
+     \gamma(t)=(5^t,7^t,11^t),\quad 0\le j<r,
+\]
+coordinatewise to multiples of $1/Q$. Add the six sites
+$a_i\pm\delta e_k$ around the first rounded point $a_i$.
+For large $l$ the sites are distinct. Each group has $r$ core
+sites inside the ball of radius $\delta/3$ about $a_i$ and this
+ball contains nothing else. Thus $\Omega(R)$ selections are needed.
+
+For fixed strictly increasing exponents the evaluation determinant
+of their exponentials at increasing nodes in $[0,1]$ is bounded
+above and below by positive multiples of the node Vandermonde.
+Divided differences extend the ratio continuously to coincident
+nodes. The confluent determinants cannot vanish, since division
+by the first exponential and Rolle's theorem bound the number of
+zeros with multiplicity of a nonzero sum of $m$ terms by $m-1$.
+The Wronskian fixes the positive sign. Consequently every ordered
+five-row determinant of $(1,p,|p|^2)$ on the core sites is positive.
+Indeed before rounding, the last column is a sum with bases
+$25,49,121$, all larger than $11$. The determinant is
+$\Omega(E^{-10})$ and the change is $O(1/Q)$. Each of the six
+translated lists of first points has the same property by column
+operations. On each of the seven lists ball membership changes at
+most four times. Six alternating signs would contradict the
+cofactor dependence with alternating signs, after making the
+radius test strict. Taking an interval net on each list gives
+$O(R)$ sites in all.
+
+Even after deleting $b$ sites, at least $l-b$ groups remain
+intact. In each such group a ball cutting out a nonempty subset of
+its core but nothing else has center $a_i+v$ with
+$\|v\|_\infty<\delta$. Compare a selected $a_i+d$,
+$\|d\|_\infty\le\delta/32$, with the nearest axial guard to get
+$2\delta\|v\|_\infty\le\delta^2+6\delta\|v\|_\infty/32$.
+For a fixed positive degree $D$ put
+$m=\binom{D+3}3$ and $\alpha=\min(1,60/(m-1))$.
+A nonzero polynomial of degree at most $D$, normalized by its
+largest absolute coefficient, has absolute value $O_D(\delta)$ at
+$\gamma(i/S)$ whenever its zero set meets this center box.
+Its monomials restrict to $m$ different exponentials by unique
+factorization. On $m$ nodes of separation $\Delta$, the same
+determinant estimate on the full matrix and its minors bounds
+the inverse entries by $O_D(\Delta^{1-m})$. Hence
+$1\le O_D(\delta\Delta^{1-m})$ would be necessary. This fails
+for large $l$ on every residue class modulo
+$\ceil{l^{1-\alpha}}$, where $\Delta=\Omega(l^{-\alpha})$.
+Each surface can serve fewer than $m$ groups in each class.
+Thus $\Omega_D((1-b/l)l^\alpha)$ surfaces are necessary on the
+same inputs for every fixed $D$.

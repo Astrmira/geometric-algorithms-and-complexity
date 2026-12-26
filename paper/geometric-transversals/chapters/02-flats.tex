@@ -1,0 +1,99 @@
+\heading{Which side of the incidence table lies in the planes?}
+Keep $R=N/r$ and write $L(a)=\min\{r,\log(2+R),a\}$. A restriction
+to $g$ planes has two different effects on the same hitting problem.
+
+\begin{theorem}\label{thm:planes-and-lines}
+For $g\ge1$ the worst strong-net sizes for balls in $\R^3$ are
+\[
+\begin{array}{ll}
+ \Theta(R L(g)) &\text{sites on $g$ planes},\\
+ \Theta(R L(\log(2+g))) &\text{centers on $g$ planes},\\
+ \Theta(R L(\log(2+g))) &\text{sites on $g$ parallel lines or $g$ coaxial circles}.
+\end{array}
+\]
+The planes in each lower bound can be parallel. Every lower bound
+uses unit balls, while the upper bounds allow arbitrary radii.
+In the second line parallel lines already suffice for the centers.
+\end{theorem}
+\begin{proof}
+Assign each site on several planes to just one of them. A heavy
+ball has relative density at least $1/R$ on some nonempty part.
+Planar disk nets there cost $O(R)$ per plane. For a plane of
+\emph{centers} $c=c_0+au+bv$, lift the sites instead to
+\[
+     (u\cdot p,v\cdot p,|p|^2-2c_0\cdot p).
+\]
+All tests become halfspaces in three dimensions. On any $m$
+sites there are $O(m(j+1)^2)$ traces of size at most $j$ per
+plane, by the sample-hull argument of Section~\ref{S13} in
+dimension three. Sum these counts before applying the shallow-cell
+net bound~\cite[Theorem 6.2]{Mustafa22}. We use it below in the form
+\[
+ \#\{\text{traces of size at most $j$ on $m$ sites}\}
+  \le m(j+1)^{O(1)}\Phi(m)
+ \quad\Longrightarrow\quad
+ O\bigl(R(1+\log(2+\Phi(\ceil{64R})))\bigr)
+\]
+for ball traces, with nondecreasing $\Phi$, absolute polynomial
+constants and the bound on every subsample. For $R<2$ the ordinary
+VC bound suffices.
+
+On parallel lines all sites in each line are ordered by distance
+to the same axial coordinate of the center. Keep those with fewer
+than $j$ strictly closer competitors on their line. Each is eligible
+on one interval between the midpoints with its $j$th neighbors
+when present. On coaxial circles use the common azimuth instead.
+Moving clockwise through angle $\alpha\le\pi$ from a label, its
+closer competitors lie in the clockwise open arc of length $2\alpha$
+from it. Thus eligibility is again an interval, now circular.
+An axial center takes whole circles and needs no special ordering.
+There are $O(m+1)$ candidate lists, each of length at most $g(j+1)$.
+The VC bound on each list gives $\Phi(m)=O((g+1)^4)$.
+In all three cases one can also take the general VC net or all sites.
+
+For the lower bounds use the copies in Theorem~\ref{thm:unit-budget},
+without the cap $2^k\le Q/R$. Their centers use just $2^k$ parallel
+lines. To put the \emph{sites} in $k+1$ planes, write $T$ for the
+normalizer called $R$ in (U2). At level $i$ let $a$ be the first
+coordinate of $v_w$. With $K=1$ we have $a>9/10$. Replace the
+transverse part of the normalized site by $\theta^2 v_w/(2T^2a)$
+and its axial part by $(A_u+\theta m/\sqrt a)/T$.
+After multiplying the new normalized power by $a$ it reads
+\[
+    v_t\cdot v_w-(m-\sqrt a\,x)^2-\theta^2/(4T^2a).
+\]
+The two margins of Section~\ref{U4} persist. The first transverse
+coordinate now depends only on $i$. Axial replication, including
+the separation scaling of Theorem~\ref{thm:unit-budget}, preserves
+these planes. One may round $m/\sqrt a$ within $h^2/1000$ and
+place clones along the axis, at cost $O(k^2+\log(2N))$ bits.
+
+For the last line return to (U2). The pairs $(i,w)$ specify fewer
+than $2^{k+1}$ lines, and the pairs $(i,u)$ fewer than $2^{k+1}$
+coaxial circles. Translate along the axis to reuse the lines.
+To reuse the circles rotate the $J$ copies about the axis with
+azimuths separated by $1/(10J)$ on a short arc and use $K=100J$.
+A foreign direction then has dot-product deficit greater than
+$2/K^2$, exceeding even the largest match allowance.
+Perturb clones on their carriers and put leftover sites far along
+one line or on the opposite arc of one circle.
+Take $k$ a small constant times the indicated $L$, rounded down
+so the carrier count fits. For bounded $L$, disjoint clusters on
+one line or a sufficiently large circle suffice.
+\end{proof}
+
+The small-plane upper bound is stable on sites of rational height
+at most $H\ge2$ (numerators and denominators bounded by $H$).
+Centers within $H^{-C}$ of any $g$ real planes, for an absolute
+$C$, give traces realizable on at most $14g$ exact center planes
+when the radii may change. The converse fails even for linear-size
+nets. There are short rational inputs on which representing the
+heavy traces requires polynomially many bounded-degree surfaces
+even if each representative need only pick out a nonempty subset
+of its trace.
+\ifproofdetails
+\input{chapters/02-flat-witnesses}
+\else
+See the \derivation{02-flat-witnesses}{simultaneous perturbation
+and counterexample} for the exponent and the effect of deleting sites.
+\fi

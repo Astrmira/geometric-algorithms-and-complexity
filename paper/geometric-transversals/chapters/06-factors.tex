@@ -1,0 +1,83 @@
+\lead{Counting exceptional linear factors}
+
+Let $U$ be a finite dimensional space of real linear forms and write $\mathcal
+P_H(U)=\operatorname{Sym}^H U$ for homogeneous polynomials of degree $H\ge1$. Let
+$V\subseteq\mathcal P_H(U)$ be any subspace. For a linear form $\ell\ne0$, let $V_\ell$ be
+the subspace of members divisible by $\ell$. In projective space set
+\[
+ \begin{aligned}
+ G(V)&=\{[\ell]:\ell^2\text{ divides a nonzero member of }V\},\\
+ E_t(V)&=G(V)\cup\{[\ell]:\dim V_\ell\ge t+1\}.
+ \end{aligned}
+\]
+These are algebraic conditions. Indeed, take minors of multiplication by $\ell^j$ on forms
+of degree $H-j$ followed by passage to the quotient by $V$. For $j>H$ the corresponding
+divisible subspace is zero. Dimensions of sets below are real semialgebraic dimensions. We
+use smooth cell decomposition and the usual dimension properties, recalled below.
+
+\emph{Factor count.} If $\dim E_t(V)\ge t$ then $\dim V\ge\binom{t+2}2$. If $\dim
+E_t(V)\ge t+1$ then $\dim V\ge d_{t+1}+1$.
+
+First suppose $\dim G(V)\ge m'$. Choose a smooth $m'$-dimensional patch on which the
+greatest possible multiplicity $j\ge2$ is constant. Locally choose representatives
+$\ell(x)$ and a section
+\[
+                  F(x)=\ell(x)^j B(x)\in V,\quad F(0)\ne0,
+                  \qquad x\in\mathbb R^{m'}.
+\]
+After stratifying by ranks one can solve the polynomial coefficient equations using a
+fixed nonzero minor. All differentiability needed here is of finite order at most $H$.
+Modulo $\ell=\ell(0)$ the polynomial $B(0)$ is nonzero and the linear forms
+$\partial_i\ell(0)$ are independent, by maximal multiplicity and the use of projective
+coordinates of full tangent rank.
+
+For $|\beta|=q\le j$, differentiation gives
+\[
+ \partial^\beta F(0)
+  \equiv \frac{j!}{(j-q)!}\ell^{j-q}B(0)
+           \prod_i(\partial_i\ell(0))^{\beta_i}
+                                    \pmod{\ell^{j-q+1}}.            \tag{Q3}\label{eq:Q3}
+\]
+Exactly $q$ different factors must be differentiated to reach the lowest possible
+divisibility. Divide by $\ell^{j-q}$ and reduce modulo $\ell$. At fixed $q$ the resulting
+leading terms are independent by independence of monomials and the integral domain
+property. Proceeding by increasing divisibility gives $\binom{m'+j}j$ independent members
+of $V$. This suffices in the two cases $m'=t,t+1$.
+
+Next take a smooth $m'$-dimensional patch in $E_t(V)\setminus G(V)$. Choose $b=t+1$
+independent sections $F_s(x)=\ell(x)B_s(x)$ by the same rank argument. The $B_s(0)$ are
+independent modulo $\ell$, since otherwise a nonzero combination of the $F_s(0)$ is
+divisible by $\ell^2$. The first derivatives of $F_s$ modulo $\ell$ give products of these
+polynomials with $m'$ independent linear forms.
+
+Make the latter coordinate variables $X_i$. Row reduce the polynomials for a monomial
+order to have distinct leading monomials $M_s$. Among the $m'b$ products $X_i M_s$ any
+pair $s\ne s'$ causes at most one coincidence, since the quotient must be a ratio of two
+different variables. Hence at least $m'b-\binom b2$ distinct leading monomials occur. This
+many products are independent. Add the $b$ original independent members, all zero modulo
+$\ell$. We obtain
+\[
+                         \dim V\ge b+m'b-\binom b2.
+\]
+At $m'=t,t+1$ this gives $\binom{t+2}2$ and $d_{t+1}+1$ respectively. The dimension of a
+finite union is the maximum of the dimensions, proving the factor count.
+
+\lead{Restricting at a regular direction}
+
+\emph{Regular direction estimate.} If $\dim E_t(V)\ge t$ and there is $[\ell_0]\notin
+E_t(V)$ with $\dim V_{\ell_0}=t$, then $\dim V\ge d_{t+1}$.
+
+Write $V_{\ell_0}=\ell_0 W$, $\dim W=t$. Restrict the forms of $V$ to $\ell_0=0$,
+obtaining $V'$ in the variables $U/\mathbb R\ell_0$. We have $\dim V'=\dim V-t$. The
+directions dividing any nonzero member of $W$ form a set of dimension at most $t-1$.
+Indeed, the incidence over $\mathbb P(W)$ has finite fibers by unique factorization.
+Remove these directions from $E_t(V)$.
+
+For every remaining direction $[\ell]$, restriction is injective on $V_\ell$. Otherwise
+some nonzero $\ell_0 F$ for $F\in W$ is divisible by $\ell$, forcing $\ell$ to divide $F$.
+Both types of exceptions therefore persist after restriction. In particular a member
+divisible by a square stays nonzero. Projecting from $[\ell_0]$ has finite fibers on
+$E_t(V)$ since this algebraic set omits the center and each fiber lies on a projective
+line through it. Thus $\dim E_t(V')\ge t$. The factor count gives $\dim
+V'\ge\binom{t+2}2$, so $\dim V\ge t+\binom{t+2}2=d_{t+1}$, proving the regular direction
+estimate.

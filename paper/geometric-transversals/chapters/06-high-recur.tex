@@ -1,0 +1,95 @@
+\lead{Recursion with two coordinates omitted}
+
+\textbf{Order of constants.} First fix \eqref{eq:D6} and the degree bound $B$. This fixes
+the cancellation lemma and the dimensions and degrees for the packing and cone estimates.
+All comparison factors in the readings can now be bounded uniformly for large $H$. Fix $H$
+and then the length in the ordered groups lemma to allow the alignment, anchors, recovery,
+Ramsey selection and final reserved slots. All losses of groups in these steps are bounded
+in terms of the fixed data, or are fixed finite color selections. The ordered groups lemma
+gives $c_0>0$. Take $j$ large enough for \eqref{eq:D7} as required and for
+\[
+                2^t(C_d b^{d-dt(1-\beta)})^j < 1/8 .
+\]
+Take $\lambda$ small enough for the chart replacement and \eqref{eq:D10}, whose mass
+requirement can depend on the tree size. Choose the exception threshold constant
+$\lambda'>0$ so small that the at most three lists used for a successful recovery together
+remove less than $c_0 k/10$. Finally take $\mu>0$ less than half the guaranteed surviving
+fraction per designated group. In particular the large tree depth affects the number of
+candidate curves, never the degree used to choose $H$.
+
+\textbf{Recursive nets.} Use the classical weak-net theorem \cite{MV17} for bounded $R$.
+For sufficiently large $R$ take all labels if $n\le R^t$. Otherwise $k>R^{t-1}$ suffices
+for the fixed requirements. Each recursion below takes a weak net on the original full
+labels of the indicated subset at a real count threshold. Skip subsets smaller than the
+threshold. We give the numbers of children and upper bounds on the child ratios of size to
+threshold. All constants are fixed in terms of $d$.
+
+\begin{enumerate}
+\item Take all full-tree leaves at threshold $k/b^{d\beta j}$. There are at most $(C_d
+b^d)^j$ children with ratio at most $2R/b^{dj(1-\beta)}$ for $n\ge b^{dj}$.
+\item Take the occupied projected components at threshold $\lambda k/r^{t-1}$. There are
+$O(r^t)$ children with ratio at most $C_1R/r$ for $n\ge r^t$.
+\item For all candidate data in the recovery arguments take every separate cone exception
+list at threshold $\lambda'k$. There are at most $C r^A s^t\log^A(2s)$ children of ratio
+at most $C_2R/s$, by \eqref{eq:D3} and the exponent $m-1=t$. The counts add over the
+separate tests even though subsequent formulas may use more than one cover.
+\item Among all choices so far there are at most $C(rs)^A$ candidate scalar lists in the
+scalar selection, increasing the constant $A$ as needed. Put $v_0=\lceil(rs)^{B_0}\rceil$
+with $B_0(t-1)>A+1$. Recurse at threshold $\mu k$ separately on the parts of each sorted
+list. This gives at most $C(rs)^A v_0$ children of ratio at most $C_3R/v_0$ for $n\ge
+v_0$.
+\end{enumerate}
+
+If $\operatorname{conv}S$ is missed by these nets, all assumed count bounds on $S$ hold
+simultaneously. Indeed otherwise that convex hull itself would meet the threshold of a
+child. There are at most $C(rs)^{A'}$ local formulas for fixed $A'$, since only bounded
+products of the choices and at most two recorded thresholds are used.
+
+\textbf{Local nets.} For each formula of arity $b'$ evaluate it on all ordered input
+tuples where defined with the required positivity. Keep multiplicities, giving a list of
+size at most $n^{b'}$. For a missed $S$ some list has at least $(ck)^{b'}$ entries in the
+common hull in the positive sum construction. By Carathéodory the hull is covered by at
+most $C'_d$ simplices contained in $\operatorname{conv}S$, allowing lower-dimensional
+simplices. Thus a strong net on each image list for simplices at threshold
+$(ck)^{b'}/C'_d$ suffices. These ranges have bounded VC dimension by their descriptions
+with a bounded number of affine tests. The VC theorem \cite{HW87,MV17} gives total local
+cost
+\[
+                        O((rs)^{A'} R^{b_0}\log(2R)).                \tag{D28}\label{eq:D28}
+\]
+
+\textbf{Closing the recurrence.} Put $L=\log(2R)$, $a=a_d$, and take
+\[
+       r=\lceil\exp(L^{1-a})\rceil,\qquad
+       s=\lceil\exp(\gamma L^{2-2a})\rceil .
+\]
+Fix $0<\gamma<1/2$ with $B_0\gamma<1/2$. For $a=1/2$ require also $A'\gamma<t-b_0$,
+possible by \eqref{eq:D27}. For sufficiently large $R$ we have the required size bounds on
+$n$, the displayed upper ratios of nonempty recursions are between $2$ and $R$, and all
+children have fewer labels. Induct on the number of labels with target $C_* R^t\exp(K
+L^a)$, using the upper ratios as child parameters.
+
+The first family costs less than $1/8$ of this target by the choice of $j$. By concavity,
+$(L-u)^a\le L^a-a L^{a-1}u$ for $0\le u<L$. The next two shares are therefore bounded
+respectively by
+\[
+             C C_1^t e^{-Ka/2},\qquad
+             C C_2^t r^A\log^A(2s)
+                     \exp(-Ka\gamma L^{1-a}/2).
+\]
+Taking $K$ sufficiently large makes both less than $1/8$ for all sufficiently large $R$.
+The fourth share is $O((rs)^A v_0^{1-t})=o(1)$. The local cost in \eqref{eq:D28} is
+$o(R^t)$ for $a=1/2$. For $a=2/3$ its logarithm is at most $t\log R+A'\gamma L^a+o(L^a)$.
+Increase $K$ to absorb this term and then choose $C_*$ to cover bounded ratios. This
+proves Theorem~\ref{thm:two-hidden} for generic inputs, after a final enlargement of
+$C_d$.
+
+\textbf{Degeneracies and weights.} There are only finitely many subfamilies of the
+$k$-label hulls. Every empty intersection stays empty under sufficiently small
+perturbations, by compactness of a ball containing the perturbed hulls and continuity of
+finite convex hulls. Perturb the list to satisfy all the general position conditions. For
+each net point hitting some perturbed hulls, the corresponding original hulls have
+nonempty intersection. Choose any point in that intersection and drop unused net points.
+This transfers the bound to arbitrary lists. Rational weights use repeated labels. For
+arbitrary probability measures of finite support, approximate the weights by rational ones
+within total variation $1/(2R)$ and apply the bound at $2R$, enlarging the constant.

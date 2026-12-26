@@ -1,0 +1,99 @@
+\lead{Counting subflats across the large scales}
+
+A $j$-flat $A$ is called $\alpha$-nondegenerate here if it has positive mass and every
+proper affine subflat carries at most $\alpha w(A)$. We first prove a bound for
+sufficiently small fixed $\alpha_j>0$ using counting measure on $n$ distinct points. Put
+$r_A=|A\cap X|$. For each $j\ge1$, write $\mathcal A$ for all the $\alpha_j$-nondegenerate
+$j$-flats. Then
+\[
+              \sum_{A\in\mathcal A:\ r_A\ge h} r_A^j
+                             \ll_j n^j+n^{j+1}/h^2 .                \tag{RM3}\label{eq:RM3}
+\]
+
+We use the following two results, stated together in \cite[Theorems~1--5]{LundFlat}.
+
+\begin{itemize}
+\item The Szemerédi–Trotter bound for lines and the rich-flat bound of Elekes and Tóth,
+also in Lund's stronger form, give at most $O_j(n^{j+1}/s^{j+2}+n^j/s^j)$ nondegenerate
+$j$-flats with at least $s$ points. For $s\le j$ use the trivial count $O_j(n^{j+1})$ of
+flats spanned by the input.
+\item For $j\ge2$ choose $\alpha_j$ strictly below the concentration constant in Beck's
+theorem on spanning $(j-1)$-flats. Each $A$ then contains $\gg_j r_A^j$ distinct
+$(j-1)$-flats spanned by $A\cap X$. For $j=1$ use the $r_A$ points themselves.
+\end{itemize}
+
+For $r_A<\sqrt n$ sum the rich-flat estimate on dyadic classes starting at $\max(h,1)$.
+The contribution of a class starting at $s<\sqrt n$ is $O_j(n^{j+1}/s^2)$, including the
+second term. This gives the second term in \eqref{eq:RM3}.
+
+For $r_A\ge\sqrt n$ there are $O_j(n^{j/2})$ flats in $\mathcal A$. Use Beck's bound on
+each and count the union of their collections of spanned $(j-1)$-flats. The universe has
+size at most $\binom nj$. Two distinct $j$-flats contain at most one common $(j-1)$-flat.
+Hence the sum of the collection sizes is at most
+\[
+                       \binom nj+\binom{O_j(n^{j/2})}{2}=O_j(n^j),
+\]
+where the second term counts pairs. This uses $b\le 1+\binom b2$ for multiplicity $b\ge1$.
+It proves \eqref{eq:RM3}. The single count above $\sqrt n$ is important because the second
+term of the rich-flat estimate alone would give a constant times $n^j$ at every large
+scale.
+
+\lead{Arbitrary weights on nondegenerate flats}
+
+For a sufficiently small constant $\beta_j>0$ depending on $\alpha_j$, we claim
+\[
+       \sum_{\substack{\dim A=j,\ w(A)\ge u\\
+                  A\ \beta_j\text{-nondegenerate}}}w(A)^j
+                                \ll_j 1+\omega/u^2 .                \tag{RM4}\label{eq:RM4}
+\]
+This holds also for $j=0$, where nondegeneracy is automatic. The number of points of mass
+at least $u$ is at most $1/u$, and if it is positive then $u\le\omega$.
+
+Take $j\ge1$. On a $\beta_j$-nondegenerate flat the product mass of ordered affinely
+independent $(j+1)$-tuples is at least $(1-\beta_j)^j w(A)^{j+1}$ by sequential choice.
+Such tuples determine their flat. Thus the sum of $w(A)^j$ over the indicated flats is at
+most $O_j(1/u)$. If $u\le C_j\omega$ this implies \eqref{eq:RM4}, so take $u>C_j\omega$
+for a sufficiently large fixed $C_j$.
+
+Sample points independently with probabilities $w_x/\omega$. Let $n'$ be the sample size.
+For each flat under consideration write $z=w(A)/\omega$. With probability at least $3/4$
+the sample in $A$ has at least $z/2$ points and is $\alpha_j$-nondegenerate. Here is a
+verification uniform in $A$. The lower-tail failure has probability at most $\exp(-z/8)$.
+If a proper subflat contains at least $\alpha_j z/2$ sampled points, then one spanned by
+$i\le j$ of those points does. Sum over ordered choices of these $i$ points. The sum of
+the probabilities that the chosen points occur is at most $z^i$. Conditional on their
+occurrence the other points in their proper span have mean at most $\beta_j z$. With
+$\beta_j\le\alpha_j/16$ and $z$ large, the probability they supply the remaining $\alpha_j
+z/2-i$ points is at most $\exp(-c_j z)$ by the upper-tail Chernoff bound. Summing over
+$i=1,\ldots,j$ proves the assertion.
+
+Also $\mathbb P(n'>8/\omega)\le1/8$ by Markov's inequality. On samples of size at most
+$8/\omega$, sum \eqref{eq:RM3} with $h=u/(2\omega)$ and multiply by $(2\omega)^j$. Each
+desired flat contributes at least $w(A)^j$ with probability at least $1/2$, including the
+sample size restriction. Taking expectations proves \eqref{eq:RM4}.
+
+\lead{A smaller flat and its extensions}
+
+Fix $\beta>0$ smaller than all the $\beta_j$ for $1\le j\le k$. Starting at any $F$ in
+\eqref{eq:residual-moment}, if there is a proper subflat with more than a $\beta$ fraction
+of the current mass, pass to such a subflat. Stop at a nondegenerate flat $A$ of dimension
+$j\le k$, possibly a point. Fix one choice for each $F$. We have
+\[
+                   w(A)\ge\beta^k w(F)\ge\beta^k t .                \tag{RM5}\label{eq:RM5}
+\]
+
+For fixed $A$ choose $k-j$ successive labels of $F$ outside the affine span of $A$ and the
+previously chosen labels. At every step before the last the span is proper in $F$, so the
+mass available is at least $\sigma(F)$. This holds also for the last choice. The product
+mass of successful tuples is at least $\sigma(F)^{k-j}$. Such a tuple together with $A$
+determines $F$, so among all $F$ assigned to this $A$,
+\[
+                       \sum_F \sigma(F)^{k-j}\le1 .
+\]
+If $j=k$ this just counts $A$ itself. By \eqref{eq:RM5},
+\[
+                       \sum_F \sigma(F)^k
+                            \le \beta^{-kj}w(A)^j .
+\]
+Sum over possible $A$ using \eqref{eq:RM4} with $u=\beta^k t$, and then over the $k+1$
+choices of $j$. This proves \eqref{eq:residual-moment}.

@@ -1,0 +1,159 @@
+\subsection{Anchors for strips and directions for a rigid lens}
+The same half-grid prices two different restrictions. One
+constrains the location of a planar strip. The other constrains
+the orientation of a single solid in three dimensions.
+
+\begin{theorem}\label{thm:strip-menus}
+On $N$ planar sites at threshold $r$, put $R=N/r$.
+In each of the following models the worst minimum size of a
+strong net is
+\[
+               \Theta\bigl(R\min\{r,\log(2+R),\log(2+g)\}\bigr).
+\]
+\begin{enumerate}
+\item A single set of at most $g$ points, anywhere in the plane,
+pierces the entire family of closed strips.
+\item Each test is the intersection of two unit balls in $\R^3$.
+Their centers are $6/5$ apart on a line parallel to the site
+plane, of one of at most $g$ directions.
+\end{enumerate}
+For the lower bounds we may choose collinear piercing points
+in the first model, and require that all solids contain a common
+ball of radius $1/4$ in the second. The direction set in the
+lower bound is chosen with the example.
+\end{theorem}
+
+\begin{proof}
+Both classes have bounded VC dimension since each is obtained
+by intersecting two halfplanes or two disks on the site plane.
+This gives the terms $R\log(2+R)$ and, by buying all sites, $N$.
+For the remaining upper bound we estimate shallow traces on
+any $m$ labels, then use \cite[Theorem 6.2]{Mustafa22}.
+
+\lead{An anchor}
+A strip through $a$ splits into two strips
+$0\le u\cdot(x-a)\le h$ with opposite unit normals. One keeps
+at least half the sites. For fixed $a$ these one-sided strips
+have $O(m(j+1))$ nonempty traces of size at most $j$.
+Indeed keep one representative per trace and change the bounds
+to $-\delta,h+\delta$, for a common sufficiently small positive
+$\delta$, making all comparisons strict. Perturb the sites
+generically, preserving the comparisons. A site at $a$ may
+stay within distance $\delta$.
+
+As the normal rotates, each projection is active when it exceeds
+$-\delta$. On each of eight sectors of length $\pi/4$, its active
+domain is empty, full, initial or terminal, since both complementary
+arcs for each site originally away from $a$ have length close to
+$\pi$. Two projections cross at most once per sector. On any $s$
+sites the lower envelope has $O(s)$ pieces. For terminal domains
+its sequence cannot contain $A,B,A,B$, since after the first $B$
+both are present. The same argument in reverse works for initial
+domains. The order-two sequence bound gives at most $2s-1$
+pieces within each type, and overlaying the three envelopes
+preserves linear complexity.
+Sampling at rate $1/(j+1)$ exposes every crossing with fewer
+than $j$ lower active sites on the sampled envelope with
+probability $\Omega((j+1)^{-2})$. There are $O(m(j+1))$ such
+crossings, each changing at most one relevant prefix. The
+$O(m)$ domain endpoints each change at most $j+1$ prefixes.
+This proves the trace bound and hence the claimed upper bound
+after summing over anchors and using threshold $r/2$.
+
+\lead{An axial direction}
+Fix the direction horizontally, and put $t=3/5$.
+Up to translation a nontrivial section is the intersection
+$A_s$ of two disks of radius $s>t$ centered at $(\pm t,0)$.
+Its support in direction $u_\theta=(\cos\theta,\sin\theta)$ is
+\[
+ h_s(\theta)=
+ \begin{cases}
+ s-t|\cos\theta| & |\cos\theta|\ge t/s,\\
+ \sqrt{s^2-t^2}|\sin\theta| & |\cos\theta|<t/s .
+ \end{cases}
+\]
+These are the two possibilities for a support point, on a
+circular arc or at an endpoint. The first derivatives agree
+at the joins, so $h_s+h_s''=s\,{\bf1}_{|\cos\theta|>t/s}$
+almost everywhere, with no atomic part. This increases with $s$.
+Consequently for $s'\ge s$, $H=h_{s'}-h_s$ is a support
+function. The curve $H u_\theta+H'u_\theta^\perp$ has derivative
+$(H+H'')u_\theta^\perp$ on its pieces, so its projection on
+$u_\phi$ is maximized at $\theta=\phi$. Taking its convex hull
+proves the claim.
+
+Thus two translated sections satisfy $B=A+C$ for a convex
+summand $C$ incorporating the translation. The directions with
+$h_A>h_B$ form a single open arc or the empty set since they
+are strictly negative on $C$. The caps of $A$ cut off beyond
+the corresponding supporting lines of $B$ cover $A\setminus B$
+by separation. Nearby directions have overlapping caps, so this
+difference is connected when nonempty. Four transverse crossings
+would disconnect it, as seen by radial projection from a common
+interior point. For finite traces slightly enlarge each $s$
+first, even past one for this counting argument, then perturb
+translations and sizes to ensure transversality. This includes
+point sections. The pseudo-disk trace bound of
+Buzaglo, Pinchasi and Rote~\cite{BPR13} now gives $O(m(j+1)^2)$
+shallow traces per direction. Summing before sampling yields
+$O(R\log(2+g))$.
+
+\lead{The common lower bound}
+For large $w=\min\{r,\log_2(2+R),\log_2(2+g)\}$ take the
+largest power of two $k\le w/16$ and use $D,M$ from
+Section~\ref{sec:half-grid}. Then $M+1\le g$ and $M\le R/8$.
+Replace each site by $\lceil4r/k\rceil$ close distinct sites
+and take $J=\lfloor N/N_0\rfloor$ copies, where
+$N_0=(kM/2)\lceil4r/k\rceil$. An avoided line of $k/4$ sites
+now carries at least $r$ observations.
+
+For strips, send $(i,j)$ in copy $l$ to
+$(x,y)=(i+1,j+8Mlx)$. The line becomes
+$y=(b+8Ml)x+c-b$. Its intercept is independent of $l$, with
+at most $M+1$ possible values. Other copies miss the line by
+more than one vertical unit. Offsets below $1/16$ vertically
+and strips of vertical half-width $1/4$ preserve all tests.
+For lenses, first widen the finitely many lines to strict strips
+$|n\cdot x-b|<h$. About a parent point $p$ use sites $p+\delta x$
+and sphere centers with horizontal coordinates
+$p+\delta b n\pm t n$ at height
+$z=\sqrt{1-t^2-2t\delta h}$. The exact section test is
+\begin{equation}\label{eq:lens-strip}
+         |n\cdot x-b|+\delta\|x-bn\|^2/(2t)\le h .
+\end{equation}
+The whole footprint is within $\sqrt{2t\delta h}$ of
+$p+\delta b n$. Thus small $\delta$ preserves all signs and
+confines each copy to its own disk. Place the disks close to
+zero, so every center is within $3/4$ of $(0,0,4/5)$.
+In either construction surplus sites can avoid all designated
+tests. We need at least $JkM/4096=\Omega(Rw)$ sites. For bounded
+$w$ use $\lfloor R\rfloor$ disjoint groups of $r$ sites, with
+thin strips through one anchor or tiny parallel lens sections.
+\end{proof}
+
+\begin{corollary}\label{cor:one-lens}
+The conclusion of Theorem~\ref{thm:four}, including odd
+progressions, logarithmic site precision and the fixed law,
+holds for the rigid lenses on a planar sequence with unrestricted
+directions. The witnesses can contain the same ball of radius
+$1/4$ and have rational centers.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:lens-strip} on the line and prefix strips in place
+of Lemma~\ref{lem:quadratic}. For parent tolerance $2^{-b_0}$
+translate the zero child to the parent. Normalization leaves
+margins at least $2^{-O(k)}$, and all magnitudes are at most
+$2^{O(k)}$. Choose $\delta=2^{-C(k+b_0)}$ with $C$ large enough
+for both the signs and confinement of the entire footprint.
+Approximate the unit normal by a rational unit vector using
+the rational circle parametrization in a bounded chart. Round
+the midpoint and height with $C'(k+b_0)$ bits, $C'$ sufficiently
+large. This preserves the squared-distance margins and disk
+containment with slack. Opposite offsets use the same rational
+normal, preserving the exact separation. Descendant disks of
+radius $2^{-C''(k+b_0)}$ preserve all previous signs and remain
+disjoint. Start all trees near the origin and include a lens
+covering all sites for the bounded range of scales. The address
+counts, precision recurrence and probability estimate of
+Section~\ref{sec:odd-planting} apply unchanged.
+\end{proof}

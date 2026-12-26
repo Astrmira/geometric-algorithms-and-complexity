@@ -1,0 +1,49 @@
+\lead{Completing the upper bound}
+
+Use $P=[0,1]^k$. Start at scale one and halve down to the last $L\ge\eta$. For every row
+outside the rounding exceptions take the first scale where $g,s_{j_0}$ both exceed $a$.
+Finest failures cost $O(M^t)$ by \eqref{eq:Q6} and the unconditional part of the local
+cost estimate. The first scale costs $O(M^t)$ directly. On each later successful scale the
+relevant parameters are in $E_V(L)=\mathcal B_V(2L)$. Cover by $O(L^{-t})$ balls of small
+constant times $L$ by \eqref{eq:Q6}, subdividing a bounded number of times and recentering
+on the relevant part. The local cost estimate with $j=j_0$ costs $O((L/\eta)^t)$ per ball.
+This gives the upper bound $O(M^t\log M)$, as needed for $d=d_{t+1}-1$.
+
+Assume now $n\le d_{t+1}-1$. For $0<b<a$ take the closed subfamily
+\[
+ A_{V,b}(L)=\{p\in E_V(L):g(V(p,L)),s_{j_0}(V(p,L))\ge a,\
+                                 s_{j_0+1}(V(p,L))\le b\}.
+\]
+There is a fixed $b>0$ for which
+\[
+                   \sup_V\sum_{L=1,1/2,\ldots}
+                                 L^t N_L(A_{V,b}(L))<\infty .      \tag{Q10}\label{eq:Q10}
+\]
+Otherwise choose $b_i\to0$ and $V_i$ with sums tending to infinity. Apply the moving graph
+lemma with parameters $(V_i,b_i)$. At the resulting points and scales take a subsequential
+limit $W_i=V_i(p_i,L_i)\to W$. By construction,
+\[
+                   g(W),s_{j_0}(W)\ge a,\qquad s_{j_0+1}(W)=0.
+\]
+Thus $[Y]\notin E_t(W)$ and $\dim W_Y=t$. For each base point in \eqref{eq:Q7} take
+bounded preimages $q_i$. We have $p_i+L_i q_i\in E_{V_i}(l_i)$ and
+\[
+                  V_i(p_i+L_i q_i,2l_i)=W_i(q_i,2l_i/L_i).
+\]
+The relative scales tend to zero. By \eqref{eq:Q5}, every limit point $q$ satisfies
+$[\ell_q]\in E_t(W)$. The projection in \eqref{eq:Q7} gives $\dim E_t(W)\ge t$. The
+regular direction estimate now forces $\dim W\ge d_{t+1}$, a contradiction proving
+\eqref{eq:Q10}.
+
+On the part in \eqref{eq:Q10}, use the local cost estimate with $j=j_0$ for a total cost
+$O(M^t)$. On the other successes use $j=j_0+1$ and the fixed threshold $b$. The total cost
+there is
+\[
+             O\left(\sum_{L\ge\eta} L^{-t}(L/\eta)^{t-1}\right)
+                                       =O(M^t)
+\]
+over dyadic scales. Combining the pieces and applying the denominator reduction proves the upper bound.
+
+The constants may depend on degree and number of pieces. The theorem imposes no upper
+bound of this order on all heavy subset hulls of the image sample. Its upper bound
+concerns precisely the tests selected by rounded hyperplanes at fixed density.

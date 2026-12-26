@@ -1,0 +1,37 @@
+\begin{proposition}[Recovering an order from heavy traces]
+\label{prop:order-rigidity}
+Let $k\ge2$ and $N>(2k+4)(4r+1)$. If a range space of VC
+dimension at most $2k$ contains every union of at most $k$
+intervals of size at least $r$ in each of two orders on the
+same labels, those orders coincide up to reversal.
+\end{proposition}
+\begin{proof}
+Fix two pairs, possibly sharing endpoints. Greedily choose
+$2k+1$ auxiliary labels at rank distance greater than $r$ in
+both orders from all endpoints and one another. At each step
+each earlier label forbids at most $4r+1$ labels. For either
+pair take $W$ consisting of that pair and all the auxiliaries.
+
+On $W$ every union of at most $k$ intervals extends to a heavy
+union with the same restriction. Span each run in the full
+order. If an auxiliary occurs, extend a length-$r$ interval
+from it toward any other label of $W$. If only endpoints occur
+and a slot is free, add an interval in a gap adjacent to an
+auxiliary. In the remaining case $k=2$ and the endpoints are
+separated by an auxiliary. Extend from one endpoint toward
+the other by a length-$r$ interval. No extra label of $W$
+is introduced.
+
+If the induced paths on $W$ differ, choose a pair adjacent in
+the second and nonadjacent in the first. In the first path
+extend it to an independent $(k+1)$-set $S$. Deleting both
+vertices and their neighbors leaves a path forest on at least
+$2k-3$ vertices, with an independent set of size at least $k-1$.
+Interlace $S$ with a separating vertex in each of its $k$ gaps.
+On these $2k+1$ labels only $S$ cannot be cut out in $k$ runs
+of the first order. The second order supplies it. The extension
+argument now contradicts the VC bound. The orientation on
+each $W$ is determined by two common auxiliaries, so it agrees
+for both initial pairs. As these pairs were arbitrary the
+orientation is global.
+\end{proof}

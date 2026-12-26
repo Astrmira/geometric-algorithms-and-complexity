@@ -1,0 +1,149 @@
+\paragraph{What does a crossing save in Euclidean length?}
+Keep all ordered demands. Buy undirected edges at their Euclidean
+lengths, once per edge. Write $U$ for the minimum cost and $C$ for
+the minimum when the straight segments must form a plane graph.
+If $s$ is among the nearest other sites to $t$, the demand $s\to t$
+forces $st$, even in a tie. Let $W_0$ be the cost of the union of
+these forced edges.
+
+\begin{theorem}\label{thm:plane-length}
+On a planar set in strictly convex position,
+\[
+             C-W_0\le 41.64\,(U-W_0).
+\]
+For rational input one can construct a plane solution with coefficient
+$42$ in deterministic polynomial bit time. One has $C=U$
+on a neighborhood of every fixed tuple of distinct
+cocircular sites, and on every strictly convex set of at most five
+sites. Six sites can have $C>U$. With even one interior site the
+worst ratio $C/U$ has order $n$.
+\end{theorem}
+
+\begin{proof}
+The point of subtracting $W_0$ is that forced edges may be long.
+We can put them back last. We first prove the uniform bound and
+then give the exact cases and obstructions.
+
+\lead{Which chords can be prescribed}
+For a chord $ab$ use the following admissibility test.
+\[
+     \min\{|at|,|bt|\}<|vt|
+     \quad\text{for all ordered pairs }v,t
+     \text{ on opposite open arcs cut off by }ab .
+\]
+A plane set of chords extends to a plane solution exactly when each
+passes this test. Indeed, given a violation, take the nearest site
+to $t$ on the open arc of $v$. It cannot improve without crossing
+$ab$. Conversely add the rim and triangulate each face by a Delaunay
+triangulation of its vertices. For the row $s\to t$ look in the
+face entered by $st$. Either $t$ belongs to the face or the first
+side crossed has an endpoint closer to $t$ than $s$. In either
+case some Delaunay neighbor of $s$ in that face improves the row.
+Indeed the closed Voronoi cell of $s$ is the intersection of its
+facet halfplanes, and $t$ violates one of them. This reasoning works
+even for an external query and at cocircular degeneracies. A row
+along a side is immediate. In particular the forced edges are
+admissible and cannot cross any admissible chord.
+
+\lead{Inserting a plane graph}
+Suppose that a plane set of admissible chords of maximum length $B$
+is fixed. A second plane graph of maximum length $M$ serves a list
+of rows, each assigned to a particular edge at its source. We can
+serve the list compatibly with the fixed chords, using admissible
+edges of length at most $B+2M$. No assumption of admissibility is
+needed on the second graph.
+
+To see this, keep its uncrossed edges and follow each interrupted
+edge from a marked end to the first fixed side it crosses.
+Group those ends by the face and side reached and adjoin the two
+endpoints of the side. One endpoint improves each marked row.
+For a target on the far side apply the test at the source. For a
+target on the near side apply it at the former helper, which already
+improved the row. A target on the side is immediate. All distances
+in a group are at most $B+2M$. Triangulate each group as above.
+Within a face these choices do not interfere. In fact each segment
+from a marked end to its contact on the side cuts the face into two.
+Another side and all the ends reaching it lie on one closed side
+of that cut, since the incoming segments do not cross. Thus chords
+of the other group do not cross those segments. In turn each such
+chord leaves the first side and all ends reaching it on one closed
+side. The same separation applies to a retained edge.
+
+We can remove failures of the test by shortening. If $v,t$ witness a
+failure at $ab$, put $p=vt\cap ab$. Strict triangle inequalities give
+$|vp|<\min(|ap|,|bp|)$, so $v$ is inside the diameter disk of $ab$.
+Both $av$ and $bv$ are shorter than $ab$. Each endpoint can replace
+the other by $v$ on every row it served. For a target $q$ on the open
+arc from $t$ to $v$ through $a$ the crossing of $bq$ and $vt$ gives
+\[
+          |bq|+|vt|>|vq|+|bt|,\qquad |vq|<|bq|.
+\]
+On the other arc interchange $a,b$. The endpoint cases use the
+shorter spokes, and at $t$ the weak witness inequality suffices.
+
+In the fixed dissection take the face containing the failed chord.
+If $v$ is outside it, a separating fixed side has its outside arc on
+the $v$ side of $ab$. One endpoint strictly improves on $v$ toward
+$t$ and hence is a witness in the face, different from $a,b$.
+Choose the closest face vertex to $t$ on this open side of $ab$.
+From this vertex towards $t$, the first current edge crossed, up to
+and including $ab$, fails the same test. Its endpoints are on the
+closed side in question. Delete that edge and transfer its marked
+rows to the two visible spokes inside the first current face.
+No fixed edge can fail. Discard unmarked new edges. Every transfer
+strictly decreases the helper length at the same source, allowing
+fewer than $n$ transfers per mark. This proves the insertion claim.
+
+\lead{Paying for only two edges}
+In an unrestricted optimum assign each row still unpaid after
+$W_0$ to one improving incident edge. A group consists of the
+targets assigned to one ordered pair $(s,u)$, augmented by $u$
+itself. Put $\lambda=|su|$. Over all groups
+$\sum\lambda\le 2(U-W_0)$.
+
+Any collection of admissible spokes serving one group has a subcover
+of at most two spokes. Indeed the targets improved by a helper form
+an interval in cyclic order after $s$, by the perpendicular bisector
+test. If a minimal cover had three private targets $x<y<z$ belonging
+to three different spokes, the spoke $sh$ serving $y$ would have
+$h$ strictly between $x,z$, since it serves $h$ but neither extreme.
+Also $h\ne u$. One extreme $T$ lies across $sh$ from $u$, contradicting
+admissibility by $|uT|<|sT|\le |hT|$. One retained spoke serves $u$
+itself and therefore has length less than $2\lambda$.
+
+\lead{Putting the groups in order}
+Use increasing diameters $L=(5/3)^{j+\theta}$, $j\in\mathbb Z$.
+At each level translate a triangular lattice packing of disks of
+diameter $L$, avoiding all boundary contacts. Take a group the first
+time $s,u$ are in the same disk. Delaunay triangulations of the
+sites in the individual disks form one plane graph of maximum
+length $L$. It serves all groups taken then, even for targets
+outside the disk. Insert it, keep the two-spoke subcovers and fix
+them. With $\beta=5/3$ the maximum length so far is bounded by
+$2L/(1-1/\beta)=5L$. The contribution of each group is at most
+$5L+2\lambda$.
+
+For a uniform log phase and independent uniform translations, the
+first successful diameter has expectation less than $3.764\lambda$.
+Indeed the probability of a common disk, for $r=\lambda/L\le1$,
+is the lens area divided by the lattice cell area,
+$(\arccos r-r\sqrt{1-r^2})/\sqrt3$. Summing the successive miss
+probabilities gives the estimate below. Thus the coefficient is at
+most $2(5\cdot3.764+2)=41.64$. The forced edges now go back
+without a crossing.
+\ifproofdetails
+\input{chapters/19-length-check}
+\else
+For the algorithm minimize the separate interval cover at each
+source, try 128 phases and choose translations by conditional
+expectation. At the first level reaching the diameter of the set
+use a single Delaunay triangulation. The
+\derivation{19-length-check}{integral and rounding bounds} give
+the stated bit complexity and coefficient.
+\fi
+
+\input{chapters/19-length-cases}
+\end{proof}
+\sources{The \geomcheck{verify_length.py}{rational integral estimate,
+linear real arithmetic check and six-site enumeration} use distinct
+tests for strict progress and weak failure.}

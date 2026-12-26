@@ -1,0 +1,164 @@
+\paragraph{Keeping the threshold fixed as the girth grows.}
+At $W=2N/3$ the zero test has a useful exact-cover interpretation.
+In a cubic triple system with $N$ sites, complement the chosen set.
+The complement has size at most $N/3$. If $n_j$ triples meet it in
+$j$ sites, then $n_2+2n_3\le n_0$. The residual of the original
+choice is $n_0+n_2$. Hence zero residual means exactly one site
+of the complement in every triple, and residual at most $\eta N$
+means at most $3\eta N/2$ exceptions to this rule.
+
+\begin{theorem}\label{thm:fixed-weight-lifts}
+Let $H$ be connected, simple, 3-uniform and 3-regular with $N$
+sites, $3\mid N$, and Berge girth at least $c\log_2 N$.
+\begin{enumerate}
+\item For each fixed rational $0<c<2/5$, deciding $D(H,2N/3)=0$ is
+strongly NP-complete under deterministic reductions.
+\item For each fixed $0<c<1/2$ there is a randomized polynomial
+reduction from an NP-hard promise to distinguishing zero from
+$D(H,2N/3)>\eps N$, for an absolute $\eps>0$. A completed
+reduction preserves every yes instance. The abort probability tends to zero, as does the probability
+of a false positive on a no instance.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first hardness assertion also holds as a promise for real $c$
+in the same interval, by choosing a slightly larger rational constant.
+We give a common connected starting point for the two constructions.
+Petrank's gap~\cite[Definition~4.2 and Theorem~4.4]{Pet94}
+asks for a subset of triplets covering each element exactly once,
+with at most three occurrences per element. In the negative case
+every subset fails at least $\delta_0 m$ of the $m$ elements for
+a fixed $\delta_0>0$. Use three disjoint copies to make the sizes
+divisible by three. Each of the $l\le m$ triplets supplies a bit
+in three distinct element rows.
+
+Give the three occurrences separate bits $x_1,x_2,x_3$. For each
+triplet introduce two bits $a,b$ and six rows
+$(x_i,a),(x_i,b)$, $1\le i\le3$, each requiring exactly one
+chosen bit. All bits now occur three times. Pad the short rows
+to three with distinct new bits, used once so far. In groups of
+three padding bits $u,v,w$, introduce a fresh $p$ and the rows
+\[
+                       (p,u,v),\ (p,v,w),\ (p,w,u).
+\]
+These force $p=1$ and $u=v=w=0$. Make one group for each triplet
+using two padding bits of its six rows and a third from the next
+triplet cyclically. This joins all triplets. Group the remaining
+padding bits arbitrarily. Isolated elements can be excluded in
+advance since they preclude a yes instance. The resulting incidence
+graph is connected, cubic on both sides and has $k=4m+9l$ vertices
+on each side. Repeated neighborhoods at this step are harmless.
+
+Every perfect choice extends. Conversely, with $b'$ failed rows
+in the padded system, removing the padding leaves at most $3b'$
+failures among the original and equality rows. Each group with
+a nonzero padding bit costs at least one failed guard row and
+affects at most three other rows. Restoring the majority in each
+split triplet changes at most one element row per inconsistent
+triplet, which already had a failed equality row. Thus the base
+has gap $\delta=\delta_0/39$ for the exactly-one condition.
+
+\lead{Preserving all exact solutions}
+For an incidence graph of girth $g$ we use a cyclic cover of prime
+order $L=O(2^{5g/2})$ with girth at least $3g$. The labels on the
+incidences exclude short closed walks. Choosing the labels of a
+perfect matching last also makes every nonconstant Fourier block
+of the incidence matrix invertible. Since the constant vector
+$1/3$ solves the affine row equations, every exact solution on
+the cover is constant on each fiber. The cover is connected.
+\ifproofdetails
+\input{chapters/20-cyclic}
+\else
+The \derivation{20-cyclic}{walk count and determinant argument}
+give a deterministic construction in polynomial bit time.
+\fi
+
+Iterate to the first index with $g_j\ge 2c'\log_2 k_j$, with
+$c<c'<2/5$ rational, using the actual girth $g_j$ and part size
+$k_j$. We may require at least one lift. Since girths triple,
+\[
+ \log_2 k_j\le\log_2 k_0+\tfrac52\sum_{i<j}g_i+O(j)
+             \le\log_2 k_0+\tfrac54 g_j+O(j).
+\]
+Before stopping, $g_j<2c'\log_2 k_j$ and $j=O(\log g_j)$,
+so $(1-5c'/2)g_j\le 2c'\log_2 k_0+O(\log g_j)$.
+Every preterminal girth is $O_c(\log(2+k_0))$ and the final
+step still has polynomial size. The first lift already excludes
+repeated neighborhoods. This proves the first assertion by exact
+verification of a binary witness.
+
+\lead{Preserving a uniform gap}
+Instead give each incidence an independent uniform matching
+between fibers of size $L$. Set $N=kL$. For prescribed selected
+fractions $p_v$ in variable fibers and distributions $q_e$ of the
+eight possible triples of bits in row fibers, the exact expected
+number of choices of this type is
+\[
+        \frac{\prod_e {L\choose (Lq_e(z))_z}}
+             {\prod_v {L\choose Lp_v}^{\,2}} .
+\]
+This applies when the marginals match. For a fixed selection each
+incoming bit string is uniform at its weight, independently at
+every incidence. The initial choices cancel one of the three
+binomial factors per variable. For a row law $q$ with marginals
+$p_i$ put $\Phi(q)=\frac23\sum_i h(p_i)-H(q)$, with natural
+entropies. On the exactly-one patterns $3\Phi$ is the sum of the
+three pairwise mutual informations since each pair determines
+the row. It is nonnegative and vanishes only at a point mass.
+Rounding the $p_v$ at $1/2$ must fail at least $\delta k$ base
+rows. This gives a uniform positive entropy loss whenever the
+average fraction of exceptional rows is sufficiently small.
+\ifproofdetails
+\input{chapters/20-lift-entropy}
+\else
+The \derivation{20-lift-entropy}{averaged estimate} gives failure
+probability $\exp(-\Omega(N))$ for the required gap before
+removing short cycles.
+\fi
+
+Fix rational $c<c'<1/2$ and take $L=3k^a$ for an integer
+$a>(1+2c')/(1-2c')$. Put $g=2\ceil{c'\log_2 N}$.
+The expected number of incidence cycles shorter than $g$ is
+$O(k2^g)$. Indeed there are $O(k2^j)$ directed nonbacktracking
+walks of length $j$ in the base. A simple lifted cycle projects
+to a cyclically nonbacktracking one. Given a starting sheet and
+a simple prefix, the last matching has at least $L-j$ unexposed
+partners and the closing probability is at most $1/(L-j)$.
+Sum over the $L$ starts. Thus with probability tending to one,
+the number $C$ of short cycles is $O(k2^g\log N)$ and
+$gC+O(2^g)=o(L)$.
+
+On such a cycle switch one incidence with another in the same
+base matching, outside all short cycles and at distance greater
+than $g$ from both ends. The preceding count ensures availability.
+No new short cycle uses one new incidence, by distance. One
+using both must either cross between the distant neighborhoods
+or use an old alternative path of length at least $g-1$ for
+the second incidence. Thus at most $C$ switches suffice.
+Each changes at most two rows. If the cover is disconnected,
+join two components by switching copies of the same base incidence.
+Each component covers the base, so there are at most $L$ components.
+A regular bipartite graph of degree three has no bridge by counting
+degrees on the two sides of a cut of size one. Thus this switch
+joins the components, and the two alternative paths each have
+length at least $g-1$. No short cycle is introduced.
+The total change in residual is at most $2(C+L)=o(N)$, uniformly.
+All switches preserve lifted perfect choices.
+
+Abort on exceeding the cycle budget. The enumeration and switches
+take polynomial time, since $g=O(\log N)$ and degrees are bounded.
+Uniform permutations can be generated with a polynomial cap on
+random bits, aborting on rejection overflow with negligible
+probability. Giving the answer yes on abort makes the composed
+decision one-sided. The finitely many small sizes can be handled
+directly.
+\end{proof}
+
+A deterministic polynomial decision algorithm on this last promise
+would imply $\mathsf{NP}\subseteq\mathsf{coRP}$. With deterministic
+quasipolynomial time on the promise one obtains randomized
+quasipolynomial time for every NP language. In these comparisons
+$N$ counts sites in the output of the reduction. A bound
+$2^{O(N/\log N)}\operatorname{poly}(N)$ in this parameter need not
+give the same bound in the original input length.

@@ -1,0 +1,107 @@
+\lead{A lower bound from complementary widths}
+
+First retain the full list of moments
+\[
+                        X,Y,XX^\top,XY
+\]
+in integer sample units on the first $t-1$ horizontal coordinates $X$ and the height $Y$,
+setting all unused slopes to zero. With no duplications this takes $d_t$ coordinates.
+Scaling by $M$ is allowed. Each position of this smaller grid is repeated equally often in
+the large grid. Take all copies of any chosen position. It suffices to treat $k=t$ with
+the full moments. For $t=1$ take the $M$ different constant rows.
+
+Use integer units $X=j$, $Y=My$ and parameters $a\in[M]_0^{t-1}$, $b\in[M]_0$. Then
+\[
+                     Y=b+a^\top X/M+e,\qquad |e|\le1 .
+\]
+Fix one piercing point. Say a row participates if the point lies in at least one of its
+tests. A convex representation on such a test gives a probability law on its positions.
+All representations agree on the means of $X,Y$, the covariance matrix $V$ of $X$, and
+$D=\operatorname{Cov}(X,Y)$. Let $V$ have eigenvalues $\sigma_i^2$, where
+$\sigma_i=O_t(M)$. In the corresponding orthonormal coordinates,
+\[
+                 |D_i-\sigma_i^2 a_i/M|\le\sigma_i .
+\]
+Here and below a slope component in the eigenbasis need not be integral. Together with the
+bounded slope box, this gives widths $O_t(M/(1+\sigma_i))$. Thicken the integer slopes in
+their original coordinates by disjoint unit cubes. Since all the indicated widths have
+upper bounds at least a fixed positive constant after adjusting constants, rotation and
+thickening cost only a constant factor in the product of the bounds. The mean equation
+leaves a bounded number of integer intercepts per slope. Thus the number of participating
+rows is at most
+\[
+                         C_t M^{t-1}/\prod_i(1+\sigma_i).          \tag{Q2}\label{eq:Q2}
+\]
+Mark every position within $\sqrt{t-1}\,\sigma_i$ of the mean in each eigenvector
+direction. Every represented support contains a mark by the expectation of the sum of the
+standardized squares, with constant directions exact. The same unit cube argument bounds
+the marks on each row by $C_t\prod_i(1+\sigma_i)$. Each piercing point therefore
+contributes $O_t(M^{t-1})$ marks in total.
+
+On any row at least $(1-\delta)M^{t-1}$ positions must be marked by the piercing set.
+Otherwise an unmarked dense sublist gives a test missed by all points. Since there are
+$M^t$ rows, this proves the lower bound $\Omega_{t,\delta}(M^t)$.
+
+\lead{Dropping one square}
+
+For the logarithmic lower bound use the case $k=t+1$, using equal repetitions as before
+for larger $k$. In integer units write the horizontal grid as $(X,Z)$ with
+$X\in[M]_0^{t-1}$ and $Z\in[M]_0$. Retain
+\[
+                     X,Z,Y,XX^\top,XZ,XY,ZY,
+\]
+a total of $d_{t+1}-1$ distinct coordinates. Use $a\in[M]_0^{t-1}$, $b\in[M]_0$ and $c$ a
+power of two with $1\le c<M$. The row satisfies
+\[
+                   Y=b+a^\top X/M+cZ/M+e,\quad -1<e\le0 .
+\]
+All representations of a piercing point agree on the means of the retained coordinates. In
+particular for fixed $c$ the argument of \eqref{eq:Q2}, with $D$ replaced by
+$\operatorname{Cov}(X,Y)-c\operatorname{Cov}(X,Z)/M$, gives at most $C_t
+M^{t-1}/\prod_i(1+\sigma_i)$ choices of $(a,b)$. When $t=1$ use the empty product.
+
+The variance of $Z$ is missing. Choose $v$ with $Vv=\operatorname{Cov}(X,Z)$, possible
+because a vector in the kernel of $V$ gives a constant linear form in $X$. Fix the same
+choice for all representations. Put $U=Z-\mathbb E Z-v^\top(X-\mathbb E X)$. Then
+$\operatorname{Cov}(X,U)=0$ and $J=\operatorname{Cov}(U,Y)$ is fixed. Though $s^2=\mathbb
+E U^2$ may vary, it equals $\operatorname{Cov}(U,Z)$ and is at most $M^2$. Thus
+\[
+                          |J-cs^2/M|\le s .
+\]
+At the least participating value $c_0$ this gives $J\le(c_0+1)M$. Substitution at every
+other $c$ gives $s\le B_c=M\sqrt{(c_0+2)/c}$. In particular $\sum_c(1+B_c)=O(M)$ over
+participating powers of two.
+
+Mark the positions satisfying the preceding eigenvector bounds with $\sqrt t$ in place of
+$\sqrt{t-1}$ and also $|U|\le\sqrt t\,B_c$. Every represented support contains a mark by
+the sum of standardized squares, using $B_c$ in the last direction. At each marked
+horizontal $X$ at most $1+2\sqrt t\,B_c$ integers $Z$ are possible, irrespective of the
+size of $v$. Multiplying by the count of $(a,b)$ and summing over $c$ gives $O_t(M^t)$
+marks per piercing point. Each of the $\Theta(M^t\log M)$ parameter tuples requires at
+least $(1-\delta)M^t$ marks on its row. This proves the other lower bound for the rounded
+rows.
+
+If extra coordinates or repeated labels were used, make all images distinct by a
+sufficiently small generic linear perturbation of the map. For fixed $M$ there are
+finitely many tests, even for the full parameter cube. Every empty intersection of a
+subfamily stays empty under small changes of the samples, by taking subsequences of
+hypothetical common points in a bounded set. A common tolerance works for all subfamilies.
+Every new piercing point hitting some tests thus has an old replacement hitting their
+originals.
+
+For the assertion about all convex sets use the smaller samples with no repetitions,
+$\delta=1/2$ and $M=\lfloor R/(2k)\rfloor$. Every test contains at least a fraction
+$1/(2kM)\ge1/R$ of the distinct samples. It must therefore be hit by a weak net in the
+sense of \cite[Section~47.6, Problem~2]{MV17}. For $t=1$ in dimension one take the
+distinct heights directly. Embedding in higher dimension preserves the lower bound. For
+$t\ge2$ the retained horizontal squares allow us to write the input after an affine change
+as $(X,V',\|X\|^2)$ with $X$ nonempty. Put $z=(sX/2,s^2V'/2)$ and use the unit point
+$(2z,1-\|z\|^2)/(1+\|z\|^2)$. An invertible affine change of this point gives
+\[
+             (X,V',\|X\|^2+s^2\|V'\|^2)/(1+\|z\|^2).
+\]
+Divide the first two blocks by $s,s^2$ and take twice one minus the final coordinate
+divided by $s^2$. For fixed $M$ the result tends to the input as $s\to0$. Empty
+intersections persist, and a still smaller perturbation on the sphere gives general
+position since every open spherical patch affinely spans the ambient space. This proves
+the unrestricted lower bounds.

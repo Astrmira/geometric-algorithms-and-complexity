@@ -1,0 +1,149 @@
+\paragraph{Encoding the same choices by visits.}
+Instead of two prices, suppose we are given a sequence of planar
+targets and a bound on the number of turns. A path between two
+specified points is polygonal, with strictly increasing $x$, in
+a bounded convex rational polygonal room. Each target must be
+visited in order at a point strictly inside a link. A target may
+contain a bend. A turn is an actual change of slope. All target
+polygons below are open and have rational vertices.
+
+\begin{theorem}\label{thm:ordered-visits}
+With at most two rectangular components per target the decision
+problem for at most $K$ turns is NP-complete and $\mathsf W[1]$-hard
+in $K$, even between horizontal walls when the closed horizontal
+projections of successive targets are strictly separated. The same
+holds for exactly $K$ turns.
+
+For $h$ single convex targets with at most $f$ sides each, both
+decisions are fixed-parameter tractable in $h+f$, including
+overlapping targets with unknown assignment to links. With assigned
+links and the pairwise separations specified below, feasibility
+takes polynomial bit time.
+\end{theorem}
+
+\begin{proof}
+We give the two-choice reduction first. It uses the reflection
+method of Kostitsyna, L\"offler, Polishchuk and
+Staals~\cite{KLPS16}. Here the visits themselves force the turns
+near the walls. No holes or prescribed bend locations are needed.
+
+For the same Subset Sum input take $m$ entries $a_i>0$ of total $A$
+and target $0\le T\le A$. Set
+\[
+ H=10(A+1),\quad D=2mH+A,\quad \eta=1/(100m),\quad
+ \delta=1/(200mD).
+\]
+Go from $(0,0)$ to $(2mH+T,0)$ with $-\delta<y<2+\delta$,
+using $K=2m-1$. For each $i$ require a visit close to height one
+at one of the two abscissae $c_i(a)$, $a=0,a_i$, then at $d_i$,
+where
+\[
+         c_i(a)=(2i-3/2)H-a/2,\qquad d_i=(2i-1/2)H.
+\]
+The open rectangles have horizontal and vertical half-widths
+$\eta,\delta/2$. Between the $j$th and $(j+1)$st of these $2m$
+visits require one more visit in
+\[
+           |x-jH|<A+1,\qquad |y-Y_j|<\delta/2,
+\]
+where $Y_j=2$ for odd $j$ and zero otherwise. The projections are
+strictly separated.
+
+For choices $a$ with partial sums $S_i$ ending at $T$, take the
+successive vertices of heights $0,2,0$ at
+\[
+   (2i-2)H+S_{i-1},\qquad (2i-1)H-S_i,\qquad 2iH+S_i .
+\]
+The link midpoints give the height-one visits. Move each visit
+at a turn slightly back along its incoming link, using openness.
+Conversely, each intervening excursion forces an extremum strictly
+between successive height-one visits. These use all $2m-1$ turns.
+Their heights are within $\delta$ of the specified extremes by
+the walls. Thus each height-one visit is on the corresponding
+link and its affine parameter differs from $1/2$ by less than
+$2\delta$. Writing $X_j$ for actual vertex abscissae and $C_j$
+for the chosen midpoint abscissa gives
+\[
+     |X_{j-1}+X_j-2C_j|<2\eta+4\delta D=0.04/m .
+\]
+Subtract on each pair of links and sum. The selected sum differs
+from $T$ by less than $0.08$ and so equals it. This proves
+hardness with binary input.
+
+\ifproofdetails
+\input{chapters/19-visit-lists}
+\else
+For the parameter bound use the preceding reduction of Multicolored
+Clique to $k+\binom{k}{2}$ lists of integers. The
+\derivation{19-visit-lists}{separated rectangles for a list}
+encode one list on a single rising link with two components
+per target. The turn budget is still twice the number of lists
+minus one.
+\fi
+
+\lead{Recovering a path}
+For a nominal link with assigned open targets, group consecutive
+visits into blocks. Maintain their common intersection, starting
+a new block when the next visit is outside it. Include the link
+endpoint as the last item. The last visit in each block represents
+it. Every later representative lies outside each earlier block,
+since otherwise convexity along the link would include the visit
+that ended that block. Guess the blocks and, for each ordered
+block pair, a strict facet of the earlier intersection violated
+weakly at the later representative. Impose the corresponding
+closed halfplane on the later block. The resulting regions $A_i$,
+including the last one for the feasible next endpoint, are now
+separated in the following sense. For $i<j$ a known vector $n_{ij}$
+satisfies
+\[
+          n_{ij}\cdot X<n_{ij}\cdot Y
+                 \qquad(X\in A_i,\ Y\in A_j).
+\]
+Conversely visits can be expanded near their representative in
+strict order because the original targets are open. In the last
+block choose points just before the endpoint.
+
+Given such separations at every link, a backward pass keeps a
+convex set of feasible starting points for each suffix. Indeed let
+$I$ consist of slopes $m$ with $n_{ij}\cdot(1,m)>0$ for every pair,
+intersected with any prescribed slope interval. From $P$ we need
+one slope in $I$ reaching every $A_i$ strictly to its right. These
+slope sets are intervals. Their pairwise tests give exact convex
+constraints on $P$, as shown below. Thus a branch is decidable in
+polynomial bit time.
+\ifproofdetails
+\input{chapters/19-visit-cones}
+\else
+The \derivation{19-visit-cones}{projection argument} retains the
+strict inequalities. In particular a new corner determined by two
+independent supports inherited from a suffix already occurs as a
+vertex of that suffix, unless a fixed input support suffices.
+This gives additive growth of the coordinate bit lengths.
+\fi
+
+With $h_i$ targets on link $i$ the number of branches is at most
+$2^{h_i}\max(1,fh_i)^{h_i(h_i+1)/2}$. Products over links cost
+at most $2^h\max(1,fh)^{h(h+1)/2}$. For unassigned visits one
+can always cap the minimum at $h$ turns if feasible. Connect the
+chosen visits in order by segments and take each visit slightly
+before its new vertex. With prescribed end slopes keep two short
+end pieces as well, giving $h+2$. Thus the number of assignments
+to consider is $2^{O(h)}$ by consecutive partitions with empty
+lists allowed.
+
+For exactly $K$ turns one can test all nominal knots for genuine
+changes of slope. Fix the visit fractions from a feasible path.
+The resulting strict gate constraints leave the affine hull of
+the linear path constraints unchanged. The determinant for each
+turn must be nonzero somewhere on that hull. This suffices
+simultaneously since a finite union of proper algebraic zero sets
+cannot cover a relatively open set. For $K\ge h+5$ use a short
+unused subsegment of a link. Replace it by a chain through
+$K-m-2$ interior samples of a small strictly concave arc in a
+triangle on the subsegment, where $m\le h+2$ is the current
+turn count. This adds exactly $K-m$ turns, preserving both end
+slopes. Thus even a binary $K$ does not require a long certificate.
+For unions, guess a component per target before the branch test.
+All guesses are polynomial in input length, proving membership
+in NP.
+\end{proof}

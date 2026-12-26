@@ -1,0 +1,24 @@
+If the barycentric coordinates are nonnegative but some vanish,
+the positive support lies on a sphere centered in its convex hull.
+The same holds for the whole simplex when all coordinates are
+positive. In either case its unique minimum enclosing ball has
+center $o$ and radius $Q_*$. An additional site on that sphere
+outside the positive support is strictly separable from that
+support by strict convexity. The corresponding halfspace trace
+cannot occur at equality.
+
+Conversely it suffices to consider an eventual trace with infimum
+$Q_*$. The full trace attains its minimum. For a proper trace take
+a minimizing projection piece as above. The normal-cone condition,
+using an independent subset of generators with positive multipliers,
+gives
+\[
+     x=i+\sum_{p\in S\setminus\{i\}}\alpha_p(p-i)
+             -\sum_{w\notin S}\alpha_w(w-i)
+\]
+where only the chosen active differences occur. These sites and
+$i$ form a maximizing simplex. Its circumcenter is strictly interior,
+so no negative multiplier occurs and all its vertices are insiders.
+No outsider can tie by the hypothesis on further sites. Thus $x$
+realizes the trace at equality. No trace with a finite upper endpoint
+can enter there.

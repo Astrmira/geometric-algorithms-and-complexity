@@ -1,0 +1,107 @@
+\section{Which powers can a rounded hyperplane force?}\label{sec:rounded}
+
+The chord argument chooses one point to serve many pairs. We now
+reverse the question. How many different rows can share a piercing
+point? For one family of tests we can answer this in every dimension.
+The same examples give lower bounds for arbitrary convex sets.
+
+Fix $k\ge2$, a target dimension $d\ge1$, a degree bound $h\ge2$, a
+piece bound $m\ge1$ and $0<\delta<1$. Write
+$[M]_0=\{0,\ldots,M-1\}$ for $M\ge2$. Take the full sample of positions
+\[
+       j\in[M]_0^{k-1},\qquad u=(1,j/M),\qquad y\in[kM]_0/M.
+\]
+For $p\in[0,1]^k$ take the row defined by
+$y=\lfloor Mp^\top u\rfloor/M$. Partition the sample arbitrarily into
+at most $m$ pieces. On each, every coordinate of a map $\Phi$ into
+$\mathbb R^d$ is a rational function of $j/M,y$ of numerator and
+denominator degrees at most $h$. Denominators need only be nonzero
+where used. All choices may depend on $M$.
+
+A test is the convex hull of the images of at least $\delta M^{k-1}$
+positions in a row. Count positions before mapping. Let
+$\tau_\Phi(M)$ be the least number of points in $\mathbb R^d$
+meeting all these tests.
+
+\begin{theorem}[Dimension thresholds]\label{thm:rounded-dimension}
+Set
+\[
+       d_i=i(i+3)/2-1,\qquad t=\max\{1\le i\le k:d_i\le d\}.
+\]
+With constants depending only on $k,d,h,m,\delta$,
+\[
+  \sup_\Phi\tau_\Phi(M)=
+  \begin{cases}
+     \Theta(M^t\log M),&t<k,\ d=d_{t+1}-1,\\
+     \Theta(M^t),&\text{otherwise}.
+  \end{cases}
+\]
+The orders are unchanged if $p$ ranges only over $[M]_0^k/M$.
+A single polynomial map of degree at most two, injective on the sample,
+suffices for the lower bounds.
+\end{theorem}
+
+\begin{corollary}[Unrestricted convex sets]\label{cor:rounded-convex}
+For fixed $t\ge1$,
+\[
+  f_{d_t}(R)=\Omega_t(R^t),\qquad
+  f_{d_{t+1}-1}(R)=\Omega_t(R^t\log R).
+\]
+Both conclusions extend to all larger ambient dimensions.
+For $t\ge2$ the samples may be in affine general position on a
+single sphere. The two sequences for $t\ge2$ start at
+$4,8,13,19$ and $7,12,18,25$, respectively.
+\end{corollary}
+
+\input{chapters/06-widths}
+
+\heading{Why the logarithm occurs in just one dimension}
+The upper bound is for the specified row tests. Arbitrary heavy
+subsets of the same sample need not come from rows. The proof
+has two parts. We count exceptional linear factors, then use a
+limit of the rescaled parameter sets to detect the dimensions in
+which those factors can be charged at many different scales.
+
+\input{chapters/06-factors}
+\ifproofdetails
+\input{chapters/06-rounding}
+\input{chapters/06-moving}
+\input{chapters/06-finish-rounding}
+\else
+\emph{Completion of the upper bound.}
+For $d\ge d_k$ take all positions. Otherwise clear denominators on
+one piece, homogenize and put the resulting forms into a space $V$
+of dimension $n=d+1$. On a dense part of a row with a fixed denominator
+sign, a positive combination of evaluation functionals gives a point
+in the desired hull after division by the denominator coordinate.
+Allowing sums of coefficients in $[1/2,3/2]$ gives truncated cones.
+In coordinates $(u,M(y-p^\top u))$ each contains a ball of fixed
+radius, apart from near-rational slopes that together cost $O(M)$
+points. The ball follows from equidistribution of the rounding errors
+and the fact that a positive-volume support spans the dual of the
+homogeneous polynomial space.
+
+For dyadic $1/M\le L\le1$ rescale the height by substituting
+$Y\mapsto p^\top X+L Y$. Write $g$ for the least singular value of
+projection of the transformed space onto height degrees at most one,
+and $s_j$ for the $j$th singular value of projection onto degree zero.
+If $g,s_j$ are bounded away from zero, a parameter ball of small
+constant times $L$ costs $O((ML)^{n-j})$ points by a mesh in the
+contracted directions. Use the first scale with $g,s_{n-t}>1/4$.
+The parameters that failed at $2L$ are covered by $O(L^{-t})$
+such balls. Otherwise a rescaled limit would have an exceptional
+locus of dimension greater than $t$, contrary to the factor count.
+This gives $O(M^t)$ per scale.
+
+If $n<d_{t+1}$, the balls on which $s_{n-t+1}$ is bounded below save
+a power of $ML$. On the rest, divergence of the covering costs weighted
+by $L^t$ as the threshold tends to zero would give two widely separated
+scales over the same open set of $t$ base coordinates. The limit at
+the larger scale has a regular direction with exactly $t$ independent
+multiples. The smaller scale gives a $t$-dimensional exceptional locus
+in the same space. The regular direction estimate rules this out.
+\sources{The \derivation{06-rounding}{cone and rounding argument},
+the \derivation{06-moving}{moving graph lemma} and the
+\derivation{06-finish-rounding}{summation over scales} give the
+uniform bounds, including parameters on cell boundaries.}
+\fi

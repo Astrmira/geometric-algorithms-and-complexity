@@ -1,0 +1,34 @@
+For a nonempty eventual trace disjoint from the four vertices,
+a limit of unit directions of unbounded centers gives a weak
+separator $n\cdot p-b$, with $b>0$ since the tetrahedron surrounds
+zero. Take any strict ball separator $w\cdot p-k-|p|^2$ for the
+same trace. With $\lambda=\alpha b/(1-\alpha k)$, the sum of
+the primary score and $\lambda$ times the secondary one has strict
+signs and, after division by $1+\alpha|p|^2$, is
+\[
+          (n+\lambda w)\cdot X_\alpha(p)-(b+\lambda k).
+\]
+Conversely, for a strict halfspace with unit normal $v$ missing
+the four transformed vertices but meeting the table, its threshold
+$t$ is positive and at most $\max_P|p|$. Multiplying the comparison
+by the denominator gives a ball centered at $v/(2\alpha t)$ of
+squared radius $1/(4\alpha^2t^2)-1/\alpha$, uniformly above
+$Q_*^2$ for small $\alpha$. The map is injective on the bounded
+table for small $\alpha$. Finiteness makes one choice of $\alpha$
+suffice. For rational inputs of $B$ bits take the centroid and
+use fixed-dimensional vertex bounds on weak separators normalized
+by one largest coordinate, and on strict secondaries maximizing
+a margin capped at one. All needed positive margins, including
+$b$, are at least $2^{-O(B+1)}$ and the coefficients at most
+$2^{O(B+1)}$. Thus $\alpha=2^{-C(B+1)}$ suffices for large
+absolute $C$.
+
+If instead all vertices of the hull are selected, the remaining
+eventual traces are exactly the intrinsic ball traces on individual
+facets missing these vertices. The weak separator then supports
+the hull, so all selected labels of the trace are in a single
+facet. Intersect a strict ball witness with its hyperplane.
+Conversely, given an intrinsic witness $(z,\rho)$ on a facet,
+translate its center to $z+tn$ along the outer unit normal
+and use radius $\sqrt{t^2+\rho^2}$. All other sites off that
+facet eventually drop out.

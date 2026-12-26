@@ -1,0 +1,139 @@
+\lead{Projection onto integer rows}
+For a finite list of integer rows $z$ of Euclidean norm at most
+$D\ge1$ and rank $r$, the binary logarithms of the nonzero $|zY|$
+at any fixed real vector $Y$ lie in at most $r$ intervals of total
+length at most $r\log_2(3D)$. Scan the rows in order of increasing $|zY|$, retaining zeros in the scan. Add a row $z_i$
+to a basis each time the span increases. Write $V_i$ for the span after this step, $d_i$
+for the distance of $z_i$ to $V_{i-1}$, and
+\[
+ a_i=|z_iY|,\qquad b_i=D\|\operatorname{proj}_{V_i}Y\|_2,\qquad b_0=0 .
+\]
+From this step until the next increase all readings lie in $[a_i,b_i]$. If $b_i>0$, then
+$c_i=\max(a_i,b_{i-1})>0$ as well. The intervals $[c_i,b_i]$ for these indices still cover
+all positive readings. Indeed, if $a_i<b_{i-1}$, the portion up to $b_{i-1}$ was already
+covered, since $a_i$ is no smaller than the preceding starting value $a_{i-1}$. The same
+assertion follows by induction starting at the first positive reading.
+
+The component of $Y$ in the new unit direction has magnitude at most $(a_i+b_{i-1})/d_i$. As $d_i\le D$,
+\[
+ b_i\le b_{i-1}+D(a_i+b_{i-1})/d_i\le (3D/d_i)c_i .
+\]
+The product of the $d_i$ is the volume of the independent integer rows and is at least one
+by a nonzero integer minor. All factors $3D/d_i$ are at least one, including for the
+initial zero readings. Summing the logarithms proves the bound.
+
+\lead{A product estimate}
+
+Let $q,D$ be positive integers and $H\ge1$. For a fixed $z\in\mathbb R^q$ let $\mathcal L$ consist of
+\[
+                          \log_2|P(z)/Q(z)|
+\]
+for integer polynomials of total degree at most $D$ and coefficient one-norm at most $2^H$
+each, with both values nonzero. We impose no size or separation conditions on $z$.
+
+For $t$ readings $v_i$ and any integer $b\ge2$ suppose all $b^t$ sums $\sum_i e_i v_i$,
+$0\le e_i<b$ integral, have mutual distances at least $u>0$. Then
+\[
+ b^t\le {q+t(b-1)D\choose q}
+               \left(1+\frac{\log_2 3+t(b-1)H}{u}\right).          \tag{JL2}\label{eq:JL2}
+\]
+Indeed after clearing the common denominator $\prod_i Q_i(z)^{b-1}$ the products are
+absolute values at $z$ of
+\[
+                       \prod_i P_i^{e_i}Q_i^{b-1-e_i}.
+\]
+Their total degrees are at most $t(b-1)D$. By submultiplicativity of the coefficient
+one-norm the integer coefficient vectors have Euclidean norm at most $2^{t(b-1)H}$. Use
+the monomials at $z$ as the common real vector in the integer row estimate above. Writing
+$N$ for the binomial coefficient in \eqref{eq:JL2}, we get at most $N$ intervals of total
+binary logarithmic length at most $N(\log_2 3+t(b-1)H)$. The common denominator merely
+shifts the logarithms. An interval of length $l$ contains at most $1+l/u$ separated
+readings. This proves \eqref{eq:JL2}.
+
+\lead{At most one further interval per parameter}
+
+\emph{Logarithmic intervals.} Put $B=8(6D)^q$ and $E=4(q+1)B(H+1)$. The positive part of
+$\mathcal L$ lies in $[0,E]$ together with at most $q$ intervals $[a,2Ba]$ with $a>E$.
+Also there are at most $q$ fixed readings $v_i$ such that every $v\in\mathcal L$ satisfies
+\[
+       |m v-\textstyle\sum_i m_i v_i|<E,\qquad
+       1\le m<B,\quad |m_i|<B,\quad m,m_i\in\mathbb Z .            \tag{JL1}\label{eq:JL1}
+\]
+The two choices of representatives may be different.
+
+\emph{Proof.} In \eqref{eq:JL2} take $t=q+1,b=B,u=E$. The binomial coefficient is at most
+$(6BD)^q$, by $\binom{n}{q}\le(en/q)^q$ and $1+(q+1)(B-1)D/q\le2BD$. The second factor is
+less than two, contradicting $B^{q+1}$.
+
+Greedily take the smallest remaining value $a>E$ and remove $[a,2Ba]$. Successive
+selections are in ratio greater than $2B$. At the largest differing digit in any two sums,
+the absolute contribution of the smaller positions is less than half the reading at that
+digit. At the first position the separation already exceeds $E$, and at any later position
+half the reading exceeds $E$. Thus at most $q$ selections are possible.
+
+For \eqref{eq:JL1} take a maximal collection whose digit sums are separated by at least
+$E$. It too has size at most $q$. On adding a reading outside this collection, a violating
+pair must have distinct digits at that new reading. Subtraction and a choice of sign give
+\eqref{eq:JL1}. Selected readings represent themselves.
+
+\lead{Eliminating a bounded number of roots}
+
+A determinant on six columns involves at most 36 admissible numbers. For each, truncate
+its equation at its highest term nonzero at $z$, leaving degree $d_i\ge1$ in the root
+variable and leading coefficient $a_i$ nonzero at $z$. Take its companion matrix, acting
+on the corresponding factor of a tensor product of dimension
+\[
+                         N=\prod_i d_i\le R^{36A}.
+\]
+These commuting matrices have entries with denominators dividing the corresponding $a_i$.
+After evaluation at $z$ the chosen roots are their eigenvalues on one common vector, the
+tensor product of corresponding eigenvectors. This works also for multiple roots.
+
+Apply the determinant polynomial in the entries of a six by six matrix to these commuting
+matrices. Multiplication by $a=\prod_i a_i^6$ gives a polynomial matrix $B$ over the
+integers. The degrees and logarithms of the coefficient norms of its nonzero entries are
+bounded by $R^{O_A(1)}$. Indeed a monomial uses at most six matrix factors, each matrix
+multiplication sums at most $N$ terms per entry, and clearing denominators adds at most a
+bounded number of leading coefficients as factors. Thus
+\[
+                            \det(Ya I_N-B)
+\]
+still has degree and logarithmic coefficient norm polynomial in $R$. Expansion costs at
+most another $\log_2(N!)$ in the logarithmic bound beyond the product estimate. The
+leading coefficient is nonzero at $z$. The determinant reading in question is a root. Only
+the coordinates entering this one determinant were used.
+
+\lead{Returning to cross-ratios}
+
+For any nonzero root $u$ just obtained, the largest term in absolute value in its degree
+$N$ equation is at most $N$ times the second largest. Comparing the two terms, with $m$
+their positive exponent difference, gives
+\[
+          \left|m\log_2|u|-\log_2|P(z)/Q(z)|\right|
+                               \le \log_2 N,\qquad 1\le m\le N .
+\]
+Apply this four times to a logarithmic cross-ratio $\lambda\ge1$ in the cross-ratio bound.
+Multiply through by the product of the four integers $m$ and combine the polynomial
+factors. With an integer $W=R^{O_A(1)}$ uniform over all these choices,
+\[
+            |b\lambda-v|\le W,\qquad 1\le b\le W,\qquad
+                          v\in\mathcal L(z;W,W).                   \tag{FM3}\label{eq:FM3}
+\]
+Here $\mathcal L$ is the set of logarithms in the product estimate above with degree and
+logarithmic coefficient bound both $W$. The integer exponents used to combine the factors
+are polynomially bounded, so the new degree and logarithmic height have the same type of
+bound.
+
+Use the logarithmic intervals, with constants $B_*,E$. If $v\le E+2W$ then $1\le\lambda\le
+E+3W$. Otherwise $v$ belongs to one of at most $q$ intervals $[a',2B_*a']$. Since $v>2W$,
+\eqref{eq:FM3} gives
+\[
+                 \max(1,a'/(2W))\le\lambda\le 4B_*a'.
+\]
+The ratio of the endpoints is at most $8B_*W$. Thus one tuple requires at most $q+1$
+intervals, all with multiplicative widths bounded by $R^C$ for $C=C(q,A)$. Invertible real
+transformations and separate column factors cancel in each cross-ratio. Take the union of
+the dictionaries and use the criterion with $Q=q+1$, $P\le M(q+1)$ and $C\delta<\xi/2$.
+Absorbing the subpower factor proves the algebraic bound.
+
+No such inexpensive models for arbitrary real input lists are asserted here.

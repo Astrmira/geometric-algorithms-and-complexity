@@ -1,0 +1,58 @@
+\lead{Integer certificate for the second translation}
+For this calculation only write $R$ for $R'$,
+$X=(B,C,Z,A)$, and draw $W$ from the conditional law of $V$
+given $X$, independently of $V$. Let $[L]$ be the average joint
+entropy of the expressions in $L$ under all six permutations
+of $B,C,Z$ and both permutations of $V,W$, substituting first
+and taking entropy under the original law. Write $T=B+C+Z-V$,
+$s=B+C+Z-W$, $d=A-W$. Use the following further symbols, with
+the letter $h$ inside a list standing for $C+Z-W$ only,
+\[
+\begin{array}{c|lll}
+ (P,Q,R)&B-V&C-V&Z-V\\
+ (p,q,r)&B-W&C-W&Z-W\\
+ (a,e,g)&B+C-V&B+Z-V&C+Z-V\\
+ (x,f,h)&B+C-W&B+Z-W&C+Z-W\\
+ (b,i,j)&B-A&C-A&Z-A\\
+ (c,l,n)&B+V-A&C+V-A&Z+V-A\\
+ (k,m,o)&B+W-A&C+W-A&Z+W-A
+\end{array}
+\]
+In the array each triple consists of a multiplier $t$, a
+conditioning list $L$ ($0$ for the empty list) and one or two
+symbols. The triple contributes respectively $t([Lu]-[L])$ or
+$t([Lu]+[Lv]-[L]-[Luv])$, nonnegative in either case.
+\begin{verbatim}
+4 0 ZA      2 B fi      2 c Db      4 Fb A
+18 0 Zq     2 V Dh      6 BC Zx     2 Fb Zm
+2 0 Zd      4 P Vr      4 BV cg     6 BCZ jh
+4 0 Zx      4 T aR      2 BQ pj     2 BCF io
+2 0 Zi      2 T Rj      8 BF i      10 BCF im
+2 0 Wj      8 F Z       2 BF ik     2 BAT kn
+4 0 rd      2 F Zd      2 VA nx     4 BAF jk
+4 0 Rq      4 F dj      1 Vx qp     1 VaW qo
+6 0 sd      2 F kj      1 Vx Wn     1 Vbh rq
+2 0 hk      6 a QP      6 PT eb     2 BCVF lo
+6 B Zx      4 b Ad      2 Tb g      2 BATl nk
+\end{verbatim}
+To reproduce the sum, expand the 168 signed terms. Form each
+integer row lattice in column order $(B,C,Z,V,A,W)$. Use as key
+the lexicographically least row Hermite normal form without zero
+rows over the twelve substitutions. Equal lattices give expressions
+determining each other by integral combinations. Sum by key and
+drop the empty list. With $Y=(B,C+W,Z+W,A,3W)$ the surviving
+terms are
+\[
+ \begin{aligned}
+  &22[B]+26[P]+12[D]+4[A]-16[F]+22[X]\\
+  &\qquad -20[XV]-2[XVW]+2[Y]-2[YV].
+ \end{aligned}
+\]
+As $Y$ is determined by $X,W$,
+$[YV]-[Y]\ge [XVW]-[XW]=h$. Also $[XV]=[X]+h$ and
+$[XVW]=[X]+2h$ by conditional independence. Thus the sum
+is at most $22[B]+26[P]+12[D]+4[A]-16[F]-26h$.
+Multiplying by $3/2$ and undoing the averaging gives
+\eqref{eq:second-translation}.
+The \href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/5e258a477daf36cd111c3f4ad814f331c709dd071e3fb720623a665be9695728/experiments/handbook_20261223/translation_moments_and_entropy_certificate.py}{integer lattice check}
+uses no evaluations of entropy.

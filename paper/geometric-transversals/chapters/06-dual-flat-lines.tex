@@ -1,0 +1,125 @@
+\lead{Counting three-flats}
+Let $\mathcal A$ be a family of $N$ distinct affine three-flats.
+Each $A$ carries a measure $\nu_A\le\mu$ of mass $t$ on $X\cap A$
+with atoms at most $\omega$. Assume that each plane has $\nu_A$-mass at
+most $t/2$, and each line at most $t^2/16$. We claim
+\begin{equation}\label{eq:flat-number}
+                           N\ll t^{-2}+\omega t^{-5}.
+\end{equation}
+Starting in a fixed plane $D\subset A$, a point outside it determines
+$A$ and is available in mass at least $t/2$. At most $2/t$ members
+therefore contain $D$. Starting with the empty set and successively
+extending the span four times gives $N\le(2/t)^4$. Define
+\[
+       \nu_{AB}(x)=\frac{\nu_A(x)\nu_B(x)}{\mu(x)},\qquad
+       w_{AB}=\sum_{x\in X}\nu_{AB}(x)
+\]
+with zero terms at zero-mass labels. Then $\nu_{AB}$ is bounded by both measures. Cauchy–Schwarz gives
+\[
+              \sum_{A\ne B}w_{AB}\ \ge\ N^2t^2-Nt.                  \tag{NF0}\label{eq:NF0}
+\]
+Indeed summing over all ordered pairs amounts to integrating the square of the sum of
+their densities with respect to $\mu$, and each diagonal costs at most $t$.
+
+Discard pairs of overlap below $t^2/4$, of total cost at most $N^2t^2/4$. We may suppose $N\ge t^{-2}$ and $t$ sufficiently small, since the independent tuple
+argument gives $N\le (2/t)^4$. For distinct members with $w_{AB}\ge t^2/4$, the
+intersection $D=A\cap B$ is a plane. In $A$ write
+\[
+                 z_{A,D}=\nu_A(D)-\max_{\ell\subset D}\nu_A(\ell)
+\]
+where $\ell$ ranges over lines. Then $z_{A,D}\ge w_{AB}-t^2/16\ge w_{AB}/2\ge t^2/8$. For
+each $A$, Lemma~\ref{lem:flat-moment} on $\nu_A/t$ gives
+\[
+          \sum_{D:\,z_{A,D}\ge t^2/8} z_{A,D}^2
+                       \ll t^2(1+\omega/t^3).                       \tag{NF2}\label{eq:NF2}
+\]
+
+\lead{Dual lines and pencils in the original space}
+
+Project to dimension four and dualize in projective space. For each plane $D$ arising from
+a counted pair, use its dual line $l_D$. Its incident points correspond exactly to the
+members containing $D$, since a generic projection preserves also the dimension of the
+joint span of a member and a plane up to the target dimension. Project the dual points and
+lines in turn to affine three-space. Choose a chart and projection preserving incidences
+and nonincidences on these finite lists and the dimensions of all spans of the dual points
+up to dimension three. In particular any coplanar subset in the last projection was
+already coplanar. Each selected line contains at least two dual points. Write $r_D$ for
+the number of dual points on it. By the extension count, $r_D\le2/t$.
+
+For any fixed plane $\Pi$ of this three-space and a fixed dual point of $A$ in $\Pi$ we have
+\[
+            \sum_{D\subset A:\ l_D\subset\Pi} z_{A,D}\le t.         \tag{NF3}\label{eq:NF3}
+\]
+If there are at least two of the indicated lines, their preimages and all the other
+indicated lines lie in one projective plane of the dual four-space, since each is spanned
+by its incident points. The dual of that projective plane is a line in the primal
+projective four-space. All the primal planes represented in the sum lie in the projected
+$A$ and contain that line in their projective closures. Projection was injective on $A$.
+In the original $A$, the planes thus have disjoint portions off a common projective line.
+If this line is at infinity their affine parts are disjoint. Otherwise deleting the common
+affine line costs at most the maximum used to define each $z_{A,D}$. Summing proves
+\eqref{eq:NF3}. The cases of zero or one line are immediate.
+
+\lead{Heavy planes at one line multiplicity}
+
+Group lines by $r\le r_D<2r$ for dyadic $2\le r\le2/t$. At this level put
+\[
+                            S=N(rt/2)^{1/4}.
+\]
+Call a plane heavy if it contains at least $S$ of the dual points \emph{after} deleting a
+most populated line in it. The number of heavy planes is at most
+\[
+                      C (N/S)^2(1+N/S^2)\ll (N/S)^2
+\]
+by Lemma~\ref{lem:flat-moment} for counting measure, since $N\ge t^{-2}$ and $r\ge2$.
+Charge every selected line in any heavy plane to one such plane. For one plane the counted
+ordered pairs contribute at most $4rNt$ by \eqref{eq:NF3}, since $w_{AB}\le2z_{A,D}$ and
+each point on a line has fewer than $2r$ partners there. Thus this part of the overlap
+costs
+\[
+                      O\big(Nrt (N/S)^2\big)=O\big(N(rt)^{1/2}\big)
+\]
+at this level. The dyadic sum is $O(N)$.
+
+\lead{Remaining lines}
+
+The remaining lines in a single plane number at most $C(S^2/r^3+S/r)$ for $r\ge4$. In fact
+removing a most populated line leaves fewer than $S$ points. Apart from that line itself,
+every remaining line loses at most one point. Apply the planar rich-line bound to the
+points left there, absorbing the one deleted line since $S\ge r$ for small $t$.
+
+Let $M$ be the number of remaining lines at the level. Apply the Guth--Katz point-line
+bound as stated in \cite[Theorem~1]{SharirSolomonLines}. With $s$ the maximum number of
+remaining lines on one plane this gives
+\[
+               r M\ll N^{1/2}M^{3/4}+N^{2/3}M^{1/3}s^{1/3}+N+M.
+\]
+For sufficiently large $r$ absorb the final term and use the bound on $s$, obtaining
+\[
+                    M\ll N^2/r^4+NS/r^3+N/r .                       \tag{NF4}\label{eq:NF4}
+\]
+Here the second incidence term gives $N\sqrt s/r^{3/2}$, and $N\sqrt S/r^2$ is the
+geometric mean of $NS/r^3$ and $N/r$. For bounded $r$, \eqref{eq:NF4} follows directly by
+counting pairs of points. Consequently
+\[
+        \sum_{\rm remaining}r_D^3
+         \ll\sum_r (N^2/r+NS+Nr^2)\ll N^2 .                         \tag{NF5}\label{eq:NF5}
+\]
+Indeed $\sum_r S\ll N$ and $N/t^2\le N^2$. The level-dependent cutoff is used in both
+\eqref{eq:NF3} and \eqref{eq:NF5}.
+
+\lead{Summation}
+
+For the remaining lines, sum $2r_D z_{A,D}$ over point-line incidences with $z_{A,D}\ge
+t^2/8$. This bounds the counted overlap. Cauchy–Schwarz, \eqref{eq:NF2} and \eqref{eq:NF5}
+bound it by
+\[
+               C (N t^2(1+\omega/t^3))^{1/2} N .
+\]
+The discarded small overlaps total at most $N^2t^2/4$. Combining this with the $O(N)$
+contribution of the heavy planes and the lower bound $N^2t^2-Nt$ on total off-diagonal
+overlap gives \eqref{eq:flat-number} by the quadratic inequality in $\sqrt N$.
+
+The heavy-plane step only uses the number of dual points off a line. This avoids any extra
+hypothesis on parallel families in the original space or on collinear dual points
+unrelated to the specified overlaps.

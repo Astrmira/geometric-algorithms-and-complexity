@@ -1,0 +1,74 @@
+The distinction between a prescribed width and a width preserved
+by a change of constants is substantial. In the latter problem
+one can get asymptotically more pairs than labels. Write $M_{\rm pair}(N)$
+for the maximum with the overlap and disjoint-span requirements above.
+
+\begin{theorem}\label{thm:many-pairs}
+For rational cubics and real offsets,
+\[
+                   M_{\rm pair}(N)\ge (3/2-o(1))N .
+\]
+For each constructed list the offsets can be taken on one real
+analytic curve through zero. They are distinct and positive at all
+sufficiently small positive parameter values. The same pairs work
+throughout this interval.
+\end{theorem}
+
+\begin{proof}
+Take $h$ cubics $G_l$ with $L$ consecutive strict upper-envelope
+runs on a compact interval. We will obtain, for every integer $q\ge1$,
+\[
+ \begin{aligned}
+   N&=(2L+2+h)q+L+1+h,\\
+   M_{\rm pair}(N)&\ge (3L+2-2h)q .
+ \end{aligned}
+\]
+It suffices that $L/h$ be unbounded, by
+Corollary~\ref{cor:lattice-envelope}. For a fixed list take the
+largest $q$ fitting the desired size and fill the remaining places
+with copies of an existing polynomial lowered by different positive
+constants. With sufficiently small distinct offsets they never win.
+
+First perturb the input to generic rational coefficients while
+preserving one strict sample per run. Count the resulting runs,
+so $L$ can only increase. Take distinct leading coefficients,
+simple switches and no triple contacts, and translate time to put
+the consecutive boundaries at
+$0<\alpha_0<\cdots<\alpha_L$, with the two outside points inside
+the end runs. Let $l_j$ win between $\alpha_{j-1}$ and $\alpha_j$.
+Delete the first and last occurrence of each label from consideration,
+retaining at least $L-2h$ runs. If $A,B$ are consecutive in the
+original word and both occurrences are retained, an earlier $B$
+and a later $A$ give $BABA$. Thus $A$ first appears later than $B$,
+or there would be five alternations. Such an ordered transition
+cannot occur twice among the retained adjacencies, again by five
+alternations. Give each label a number $b_l$ increasing in order
+of first occurrence, with consecutive gaps greater than two.
+
+We use $q$ translates of the unit time interval. In each, a run of
+the old envelope survives between two short intervals centered near
+its endpoints. Inside each short interval three new cubics supply
+two runs whose widths are preserved automatically. The end polynomial
+of each group is the start polynomial in the next unit interval.
+Consequently an endpoint costs two new labels per period and an
+old label costs one. The remaining issue is to make the changes
+of constants agree at all the shared endpoints.
+\ifproofdetails
+\input{chapters/04-many-pairs-check}
+\else
+For adjacent retained runs $A,B$, let $g_A,f_B$ be the positive
+score differences after a small forward displacement at the right
+and left contacts. Choose the intervening short interval so both
+initial slopes, after a common rescaling, approach
+$(b_A-b_B-2)/2$. The common offset there requires
+\[
+       g_A(h_A)+f_B(h_B)=(b_A-b_B-2)s .
+\]
+Starting with a positive displacement and solving along each
+consecutive stretch by analytic inversion preserves positivity.
+The \derivation{04-many-pairs-check}{explicit cubics and the
+simultaneous displacement equations} verify the two runs per
+endpoint and the $L-2h$ additional runs against all labels on
+the whole real line.
+\fi
+\end{proof}

@@ -1,0 +1,162 @@
+\section{From many supporting flats to one transversal}\label{sec:weak-supports}
+
+Theorem~\ref{thm:variable-support} allows the supporting flat to
+vary for dimension at least four. For smaller flats, incidences
+between different supports give another way to control the total
+cost. Two difficulties are separate. The same labels can occur on
+many flats. Even on one flat, different tests may require different
+distributions of weight.
+
+\begin{lemma}[The mass left off one subflat]\label{lem:flat-moment}
+Let $w$ be a measure of mass at most one on finitely many distinct
+points $X$ of a real affine space, with atoms at most $\omega\in(0,1]$.
+For every affine $k$-flat $F$, $k\ge1$, put
+\[
+ \sigma(F)=w(F)-\max_{G\subset F,\ \dim G=k-1}w(G).
+\]
+Only finitely many flats have positive residual mass, since the
+positive labels in such a flat span it. For $0<t\le1$,
+\begin{equation}\label{eq:residual-moment}
+      \sum_{\dim F=k,\ \sigma(F)\ge t}\sigma(F)^k
+                  \ll_k 1+\omega/t^2 .
+\end{equation}
+Thus for $n$ distinct points, if $r(F)$ counts the points left in
+$F$ after a heaviest proper subflat is deleted,
+$\sum_{r(F)\ge h}r(F)^k\ll_k n^k+n^{k+1}/h^2$.
+\end{lemma}
+
+\begin{proof}
+\input{chapters/06-flat-moments}
+\end{proof}
+
+To address the second difficulty, let $X$ have a measure $\mu$ of
+mass at most one. Each of finitely many rows $i$ specifies
+$E_i\subseteq X$ and points representing those labels. On the row,
+specify some subsets $J\subseteq E_i$ of each of finitely many
+types $j$, with caps $h_j(u)=c_j u^{b_j}$, $c_j>0$, $b_j\ge1$.
+Keep only distinct traces of each type. Count a row in $N(u)$ if
+it supports a measure $\theta\le\mu$ of mass $u$ with
+$\theta(J)\le h_j(u)$ for every specified subset.
+
+\begin{lemma}[One weight for all surviving tests]\label{lem:row-weight}
+A test is the hull of the images of $T\subseteq E_i$ with
+$\mu(T)\ge t$, $0<t\le1$. First hit the hulls of images of all
+subsets of each specified $J$ of mass at least $h_j(t)/8$.
+Suppose for arbitrary probability weights on an individual row a
+nondecreasing function $H(v)$ bounds the net size at threshold $1/v$.
+The remaining tests can be hit at additional cost at most
+\begin{equation}\label{eq:row-weight}
+               \sum_{u=2^a t\le1,\ a\in\mathbb Z_{\ge0}}
+                        N(u) H(4u/t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\input{chapters/06-one-weight}
+\end{proof}
+
+Now give the distinct points themselves mass $\mu$ in any real
+affine space. Take a finite family $\mathcal T$ of subsets of mass at
+least $1/R$ and affine dimension at most three. For each $T$ choose a
+three-flat $A_T$ containing it, embedding the ambient space in a
+larger one if needed. For each used point put
+\[
+              F_x=\bigcap_{T\in\mathcal T:\ x\in T} A_T,\qquad
+              J(v)=|\{x:F_x=\{x\},\ \mu(x)>v\}|.
+\]
+Only the tests that use $x$ enter its intersection.
+
+\begin{theorem}[Varying three-flats]\label{thm:three-flats}
+For $R\ge2$ and $0<v\le1$ the hulls of the sets in $\mathcal T$
+have transversal number
+\[
+            \tau_R\le J(v)+ R^2\exp(C\sqrt{\log(2R)})+C vR^5
+\]
+with an absolute constant. In particular $\tau_R=O(R^{5/2})$.
+For atoms at most $R^{-3}$ the bound is
+$R^2\exp(O(\sqrt{\log(2R)}))$.
+\end{theorem}
+
+\begin{proof}
+We first suppose all atoms are at most $v$. The hulls of collinear
+subsets of mass at least $1/q$ can be hit at cost $O(q\log(2q))$,
+since segments have VC dimension at most two in any affine space.
+For planar subsets the cost is $O(q^2)$. Indeed take every atom of
+mass greater than $q^{-2}$ and remove it. In each remaining support
+plane delete a heaviest line. A surviving test has mass at least
+$1/(2q)$ on that line or off it. The segment net handles all lines
+at once. For each plane with $\sigma(P)\ge1/(2q)$ use
+Theorem~\ref{thm:weak-plane} on its off-line part at reciprocal
+threshold $2q\sigma(P)$. The cost is $O((2q\sigma(P))^2)$, also
+for bounded parameters. The sum of the squared masses is bounded
+by Lemma~\ref{lem:flat-moment} with the new atom cap.
+
+Use the distinct three-flats as rows, with their original points.
+For all planes and all lines in each row impose the respective caps
+\[
+                         h_2(u)=u/2,\qquad h_1(u)=u^2/16 .
+\]
+Write $t=1/R$. The preliminary nets at thresholds $t/16$ and
+$t^2/128$ cost $O(R^2\log(2R))$.
+
+\ifproofdetails
+\input{chapters/06-dual-flat-lines}
+\else
+We need the uniform count $N(u)\ll u^{-2}+v u^{-5}$. Here is how
+the two terms arise. Choose one cap-respecting measure $\nu_A$ per
+row and write $N=N(u)$. Assume $N\ge u^{-2}$. Sum the overlap
+$\sum_x\nu_A(x)\nu_B(x)/\mu(x)$ on positive atoms over ordered
+distinct rows. This gives at least $N^2u^2-Nu$. Overlaps of size at
+least $u^2/4$ come from plane intersections by the line cap.
+Dualize these planes to lines and write $r_D$ for the multiplicity
+on such a line. Pencils of primal planes off their common line
+have disjoint remainders. At level $r\le r_D<2r$, remove dual planes
+with at least $N(ru/2)^{1/4}$ points off a heaviest line.
+Lemma~\ref{lem:flat-moment} and the pencil count charge all removals
+$O(N)$ in total. On the remaining lines the three-dimensional
+incidence theorem \cite{SharirSolomonLines} gives
+$\sum_D r_D^3=O(N^2)$. Cauchy--Schwarz and the residual moment on
+each $\nu_A/u$ bound the remaining large overlaps by
+$O(N\sqrt{Nu^2(1+v/u^3)})$, giving the claimed count.
+\sources{The \derivation{06-dual-flat-lines}{dual incidence count}
+gives the projection argument and both dyadic sums.}
+\fi
+
+Apply Lemma~\ref{lem:row-weight} with
+$H(w)=w^2\exp(C_0\sqrt{\log(2w)})$ by
+Theorem~\ref{thm:spatial-weak}. In the count just proved use mass $u$
+and atom cap $v$. Over $u=2^a/R\le1$ the additional cost is at most
+\[
+ C_1\sum_{0\le a\le\log_2 R}(R^2+vR^5 2^{-3a})\exp(C_2\sqrt{1+a}).
+\]
+The first term sums to at most $R^2\exp(C\sqrt{\log(2R)})$.
+The series multiplying $vR^5$ is summable.
+
+For an arbitrary measure take the $J(v)$ prescribed points first,
+discard all tests hit and remove unused labels. Every remaining
+point heavier than $v$ can be split into distinct points of mass
+at most $v$ on a line through it in $F_x$. Choose these within
+distance $\delta$ of the old point in the finite-dimensional span
+of the chosen flats, avoiding coincidences. In each test replace
+that point by all its copies. The mass is unchanged and the test
+remains on its chosen flat. By compactness, for sufficiently small
+$\delta$ all originally empty intersections of the finitely many
+hulls remain empty. Replace each piercing point by a point in the
+original hulls it serves. This proves the estimate. Use
+$v=R^{-5/2}$ and $J(v)\le1/v$ for the first consequence, and
+$v=R^{-3}$ for the second.
+\end{proof}
+
+\begin{corollary}[Points determined by incident flats]\label{cor:fixed-atoms}
+If $\tau_R\ge\eta R^{5/2}$ for fixed $\eta>0$ and large $R$, every
+choice of the supporting flats fixes at least $c_\eta R^{5/2}$
+points of mass between $c_\eta R^{-5/2}$ and $C_\eta R^{-5/2}$.
+Each is the singleton intersection of at most four incident flats.
+\end{corollary}
+\begin{proof}
+Choose $v=cR^{-5/2}$ with $Cc\le\eta/4$. Then $J(v)\ge\eta R^{5/2}/2$,
+while fewer than $\eta R^{5/2}/4$ points have mass above
+$4R^{-5/2}/\eta$. Starting with any incident flat, intersect with
+another whenever the dimension can drop. A singleton needs at most
+three such drops.
+\end{proof}

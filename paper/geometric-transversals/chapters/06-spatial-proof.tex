@@ -1,0 +1,46 @@
+\textbf{Right blocks.} Fix $a$. About each slope passing the first test of \eqref{eq:H4}
+draw a closed interval of radius $r_b=L_B(a,b)/\Gamma$. A maximal pairwise disjoint family
+has size at most $E^{40}$ by mass. The radius of a fixed distance quantile on a real list
+is $1$-Lipschitz in the center, by the triangle inequality. Thus intersecting intervals
+have radii differing by at most their sum divided by $\Gamma$, hence within a factor two.
+Each eligible center belongs to the concentric triple of a selected interval. Test the
+boundary lines of these triples through $a$. Outside an $O(E^{40}/\sqrt M)$ fraction the
+entire block lies in that triple and differs from the center by at most
+$12r_b\le10^{-6}L_B$. Average and add the first exception of \eqref{eq:H4}.
+
+\textbf{Finding centers on the left.} Omit the at most $20p+o(1)$ fraction with
+$H_A>L_B/D$. Seek $a_0\ne a$ in $A$ with $d_a\le L_A$, satisfying \eqref{eq:H3} with
+$w=a_0$ and the first test of \eqref{eq:H4} at $(a_0,b)$. The distance requirement
+supplies a fraction at least $p$ including $a$. The expected fraction excluded by the
+other requirements including inequality of labels is at most $5q+o(1)$ by \eqref{eq:H3}
+and \eqref{eq:H4}, averaged before any omissions. Outside another fraction $10q/p+o(1)$
+there are at least $p|A|/2$ choices. Some sample of $s_*$ independent uniform actual
+centers leaves at most $e^{-20}$ additional uncovered fraction by averaging. This sample
+is used only in the proof.
+
+For a covered pair take such a center. With $\theta_0,W,U$ as in the argument replacing the center we have
+\[
+\begin{split}
+ (x_{b'}-x_{a_0})(\theta(a_0,b')-\theta_0)
+   &=(x_{b'}-x_a)(\theta(a,b')-\theta)\\
+   &\quad +(x_{b'}-x_b)(\theta-\theta_0).
+\end{split}
+\]
+After division, absolute distances compare entrywise with factors in $[1/1.002,1.002]$ and
+additive error at most $.001d_a$. Since $d_a\le H_A\le L_B/D$, taking quantiles gives
+\[
+         .99 L_B\le W\le1.01 L_B,\qquad .99 H_B\le U\le1.01 H_B.
+\]
+Condition \eqref{eq:H3} gives $H_B|x_a-x_{a_0}|\le(x_b-x_{a_0})d_a$. Thus \eqref{eq:H9} holds.
+
+\textbf{Left blocks.} Fix $b$. Apply the distance estimate at each eligible sampled
+center, losing fraction at most $s_*\delta$. In each remaining bin $[r,2r)$, slope differs
+from the center by at most $2r$ and abscissa by at most $6r/U$. Split this box with steps
+$r/2,r/U$. The $O(s_* E^{100})$ test lines over all centers cost fraction $o(1)$ of
+crossing blocks. Every label of the block of a covered remaining $a$ now differs from $a$
+by at most $r/2\le L_A$ in slope and $r/U\le10L_A/H_B$ in abscissa. Averaging over $b$,
+the total failure fraction including the right blocks is at most
+\[
+                       20p+10q/p+e^{-20}+s_*\delta+o(1)<.1 .
+\]
+This proves \eqref{eq:H11}.

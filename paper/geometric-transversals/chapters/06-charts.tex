@@ -1,0 +1,136 @@
+\section{What a common parameter space buys}\label{sec:weak-charts}
+
+A support constraint and a constraint on the coordinates used to
+describe the labels need not be the same. Given labels at positions
+$y_x$ in a fixed $\mathbb R^d$, give each a code $u_x\in\mathbb R^e$.
+Suppose every closed halfspace trace at the positions is readable
+on these same codes by a Boolean combination of boundedly many
+polynomial signs of bounded degree. Coefficients and formulas may
+depend on the halfspace. All complexity bounds in this section
+are fixed. All nets consist of points of physical space and all
+mass thresholds refer to the defining labels.
+
+\begin{theorem}[One code or one support per test]\label{thm:chart-net}
+At threshold $1/R$, $R\ge2$, the following sizes suffice, with fixed
+exponents $C$ that may differ.
+\begin{enumerate}
+\item A common code of dimension $e\ge1$ gives
+$O(R^e\log^C(2R))$ for all convex sets. The same bound holds on
+a single semialgebraic support of dimension at most $e$ and
+bounded complexity.
+\item If each test is the hull of labels on its own such support,
+one set of $O(R^{e+1}\log^C(2R))$ points suffices.
+\item Let the labels be distinct points of an arbitrary affine space.
+On each of finitely many distinct $k$-flats, $k\ge2$, designate
+one subset of the labels on that flat. On this subset the pairs
+$(x,y_x)$ must satisfy a bounded-complexity semialgebraic relation
+with finite output fibers in affine coordinates on the flat. Each
+flat can use its own relation. For heavy subsets of individual
+designated sets the bound is $O(R^k\log^C(2R))$, uniformly in
+the source dimension.
+\end{enumerate}
+The powers in the first and third assertions are attained already
+by one quadratic map for $d\ge d_e$ and $d\ge d_k$, respectively,
+at sufficient fixed complexity, with $d_j$ as in
+Theorem~\ref{thm:rounded-dimension}.
+\end{theorem}
+
+\begin{proof}
+\lead{Partition and depth}
+For $N$ labels with codes in $\mathbb R^e$, and $2\le v\le N^{1/e}$
+integral, partition into $O(v^e)$ parts of size at most $2N/v^e$.
+Each of the required sign predicates is mixed on at most $C_0v^{e-1}$
+parts. Indeed choose a formula for each of the finitely many traces.
+Replace each three-way sign by two shifted strict tests, preserving
+all memberships. Perturb the codes independently, preserving these
+strict signs, so that the evaluations on any at most
+$\binom{e+j}e$ labels of the monomials of degree at most $j$
+are independent, for every degree needed. Such evaluations exist by
+linear independence of the functions. Avoid the finitely many
+determinant zero sets. No position $y_x$ changes.
+
+Now bisect all current sign classes simultaneously for
+$\lceil\log_2 v^e\rceil$ steps by polynomial ham sandwich
+\cite{KMSPartition}. At step $i$ starting at zero use the first
+degree with more than $2^i$ monomials. The zero labels have
+independent lifts since these lifts lie in a proper hyperplane,
+so assign them signs by a small coefficient change, rounding
+each half up at worst. The product has degree $O_e(v)$.
+Its open complementary components give the parts. A shifted
+nonconstant polynomial cutting a part must vanish in that
+component. The component bound \cite{BaroneBasu} gives both
+the number of parts and the mixed bound, applied also on each
+of the bounded-degree hypersurfaces.
+
+For any $s$ positions one can list $O_d(s^{a_d})$ possible
+centerpoints, $a_d\ge1$, before assigning weights. Intersect all
+hulls of subsets with strictly more than $d/(d+1)$ of the mass.
+Helly's theorem gives a point of the intersection, of halfspace
+depth at least $1/(d+1)$ of the mass. A vertex suffices. Affine
+hulls of subsets and their relative facet spans are specified by
+at most $d+1$ positions each. Choose equations for each such
+affine hull and an extension of each relative facet equation in
+it. Enumerate the intersections of $d$ independent boundaries.
+This includes a vertex also in lower dimension.
+
+At a node of size $N$ and required count $N/r$ choose
+$v=\lceil r^\gamma\rceil$ with $0<\gamma<1/a_d$, or a large
+constant for bounded $r$. Use singleton parts if $v^e>N$.
+List the center candidates for one representative per part.
+Give each representative the count of target labels in its part.
+If the chosen center misses the target hull, a halfspace through it
+missing all target labels has representative mass at least
+$N/((d+1)r)$. Only mixed parts contribute. Unless the parts are
+singletons, one part carries at least $N/((d+1)rC_0v^{e-1})$
+target labels. Recurse on all feasible parts at that count.
+The child ratios are at most $2(d+1)C_0r/v$ and their $e$-th
+powers sum to $O(r^e)$. For bounded $r$ the prescribed constant
+makes the first bound less than one. For large $r$ it is at most
+$r^{1-\gamma/2}$. There are $O(1+\log\log(3R))$ levels, with
+local cost $O(r^e)$, giving the first estimate. Rational
+approximation of the finitely many masses at threshold $1/(2R)$
+followed by replication proves the weighted version.
+
+By uniform semialgebraic cell decomposition and elimination
+\cite{StarchenkoNotes}, a bounded-complexity set of dimension at
+most $e$ is a union of boundedly many cells, each a graph over
+at most $e$ of the coordinates with bounded description complexity.
+Use the first estimate on each cell, padding the codes by zeros.
+A heavy set has a fixed fraction of its requisite mass in one
+cell. This proves the assertion for a common support.
+
+\lead{Varying witnesses}
+Choose one witness $V$ for each eligible subset. A single projection
+to $\mathbb R^{e+1}$ preserves every required membership and
+nonmembership. Indeed for $y\notin V$ the pairs $(P,z)$ with
+$z\in V$ and $P(z-y)=0$ have dimension at most
+$e+(e+1)(d-1)<(e+1)d$. Avoid their projections for the finite
+list. Projected membership is a bounded-complexity predicate.
+At ratio $r$ partition these codes with $v=\lfloor r^{1/(e+1)}\rfloor$.
+Use all labels if $N\le r^{e+1}$, and the ordinary constant-size
+weak net for bounded $r$. For every part contained in some witness
+choose one such witness and use the first estimate there at ratio
+$2r$, at total cost $O(r^{e+1}\log^C(2r))$. If half the target
+count lies on parts contained in its witness, one such part
+has the required fraction. The witness used there can be different.
+Otherwise recurse on all feasible parts at count $N/(2rC_0 v^e)$.
+Child ratios are $O(r/v)$ and their $(e+1)$-st powers sum to
+$O(r^{e+1})$. The same depth calculation proves the second estimate.
+
+\lead{Prescribed maps on flats}
+Take the images of all labels heavier than $R^{-2}$ and discard
+these labels. In every $k$-flat $F$ delete a heaviest proper subflat
+using all remaining source labels. If the target has mass at least
+$1/(2R)$ off that subflat, apply the first assertion at parameter
+$2R\sigma(F)$ on the designated remainder. Its images lie on a
+bounded-complexity support of dimension at most $k$, by finite
+fibers and elimination. Lemma~\ref{lem:flat-moment} bounds the sum
+of $\sigma(F)^k$ for $\sigma(F)\ge1/(2R)$ by a constant. On the
+deleted portions use the second assertion once, with $e=k-1$.
+This works even when the same subflat receives incompatible
+prescriptions outside the designated sets. The shared images
+$y_x$ are fixed. The lower bounds use the full list of moments
+$X,Y,XX^\top,XY$ in the proof of
+Theorem~\ref{thm:rounded-dimension} on a single flat, or just
+the identity for one parameter.
+\end{proof}

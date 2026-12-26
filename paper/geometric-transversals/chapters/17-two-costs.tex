@@ -1,0 +1,78 @@
+\lead{How the two estimates are obtained}
+We summarize the argument. The
+\derivation{17-chambers}{arrangement estimates and operation A}
+and the \derivation{17-seams}{merging and restoration proof for B}
+give the details of~\eqref{eq:cut-phase-2}.
+At each step work with a generic input arbitrarily close to the
+target, chosen after the current partition. Compactness preserves
+all originally empty $d$-fold intersections. Sample supporting
+hyperplanes at rate $c_dp\log(2h)$ in each working window,
+conditioning on a size bound and on hitting all open-simplex
+conflict lists larger than $1/(2p)$. The window lists have size
+at most $O_d(h^{d+1}/q)$, so double sampling gives success
+probability at least $1/2$. Before the next step move the input
+slightly, choosing one generic perturbation valid for all
+finitely many outcomes. At most $d(d+1)$ generic labels can
+touch a given output simplex without entering it. Each such
+contact costs one algebraic relation over the coordinates of
+the simplex, of which there are only $d(d+1)$. This explains the
+half quota and allows the next rims to miss their parental supports.
+
+For the chamber count let $v$ count vertices and $v_o$ the ones
+on a window wall. On sampling $N$ hyperplanes at rate $z$ in a
+simple $D$-window with $g$ facets, the estimate used twice is
+\[
+   \mathbb E\sum vv_o\lesssim
+     (2+g)^D(1+Nz)^{D-1}(1+\log(1+Nz))^{D-1}.
+\]
+If one marks instead vertices on walls from a list of $l$ labels,
+multiply the right side by $lz$. To see the exponent, count pairs
+of faces of complementary dimensions as close as possible,
+the second on a marked wall. Orienting edges by a linear functional
+compares this count to the product of vertex counts. Inserting
+a hyperplane creates pairs on that plane and duplicates old pairs
+only when it cuts both faces. The first charge has at most $D-1$
+possible sampled planes for a window mark. Each duplication is
+counted in dimension $D-1$ on the inserted plane. Integrating
+the resulting differential inequality gives the logarithmic powers.
+
+Operation A samples in each old simplex. If $v_o>t^{1/(4d^2)}$
+the product bound pays for the chamber with a power saving.
+Otherwise isolate the hull of the old-wall vertices. A new rim
+section stays in that hull unless it has a vertex in the old
+interior. Such a vertex is determined by a rim face and at most
+$d-2$ sampled supports, and belongs to only one old open simplex.
+The hull itself needs at most $O_d(t^{1/4})$ simplices. Counting
+the visits on the $(d-2)$-dimensional rims gives the claimed
+saving in $Y'$.
+
+Operation B first samples globally at the lower rate $bq$,
+$b=s^{1/(1000d^3)}$. Keep separate any cell with large rim
+mass, a sampled rim or too many sampled supports. Elsewhere
+erase a common wall piece only if both sides cut it strictly
+inside their own old facets. The pieces then agree and their
+union across the wall is convex. These adjacencies form a forest.
+Pruning it leaves windows of at most $\ceil{b^{d+1}}$ pieces.
+Trace each actual intersection of $d-1$ labels along its segment.
+Crossing a sampled wall costs a true $d$-fold point. At a surviving
+old seam the sampled facet piece must reach the facet boundary
+unless a piece was set aside. Inserting the defining $d-1$
+planes and applying the preceding product bound in dimension
+$d-1$ saves a factor $b$ up to logarithms.
+
+Sample again in each merged window. In chambers with more than
+$s^{1/2}$ vertices restore the old walls when the sampled sections
+are full. The product bound pays for this restoration. A failure
+of fullness is confined to windows with a selected label carrying
+a rim. Its probability and the new rim charge are both proportional
+to the sum of old rim masses in that window. Their product can
+be made arbitrarily small relative to that sum. In the ordinary
+windows undo the conditioning separately in each nonnegative
+charge. Linearity of expectation then allows a common second
+indicator vector on all windows when computing these charges.
+The first cells of each old simplex partition it exactly once.
+Consequently the union of the two samples is counted just once
+per old simplex at rate $O_d(p\log(2s))$. The resulting $Y$
+coefficient after normalization is only $(\log(2s))^{O_d(1)}$.
+This last averaging concerns the upper bound, without any
+independence assumption on the conditioned subdivisions.

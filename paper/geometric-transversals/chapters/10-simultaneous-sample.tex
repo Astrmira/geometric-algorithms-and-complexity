@@ -1,0 +1,58 @@
+\lead{One realization at every threshold}
+For disjoint test caps the indicators of heaviness have pairwise
+nonpositive covariance. Condition on each observation's membership
+in the first cap. The conditional probability that the second
+is heavy decreases in these independent bits, whereas the first
+indicator increases. The covariance sign follows by conditioning
+one bit at a time. Thus the variance of the heavy count is at
+most its expectation, giving a lower failure probability $O(R^{-p})$.
+
+For $r\ge C_1\log(2R)$ there are $O(R^p)$ groups with
+$N\mu(V)\ge r/16$ by the same series estimate. Each has empty
+$U$ with probability at most $\exp(-c_1r)$. In the lighter groups
+the probability of $n_V\ge r$ is at most
+$(\mathrm e N\mu(V)/r)^r$. Sum this using one factor
+$\mathrm e R\mu(V)$ and bounding the rest by $\mathrm e/16$.
+For sufficiently large $C_1$ the total upper failure probability
+is $O(R^{-2})$.
+
+For $r<C_1\log(2R)$ put
+$\delta_0=p/(4(3s-\kappa))$ and $H_*=R^{-1/s+\delta_0}$.
+The total expected charge from $H<R^{-B_0}$ is
+$O(R^{1-B_0(s-\kappa)})$, at most $O(R^{-2})$ for fixed large
+$B_0$. The levels above $H_*$ and the constant groups cost
+$O(R^{p-\delta_0\kappa})$ in expectation. Apply Markov's
+inequality to these two tails.
+
+There remain $O(\log(2R))$ levels. At each level group the
+templates by the physical cube of side $\sqrt H$ containing
+$p_1$. Deduplicate purchases within each cube, using a fixed
+label order, and call their number $Y_C$. Even when many normals
+occur at the same point, $Y_C$ depends only on observations in
+\[
+ A_C=\{x\in K:\operatorname{dist}(x,C)\le C_2\sqrt H,\
+                                     t(x)\le C_2 H\}.
+\]
+The sets $A_C$ have bounded overlap at each level and mass
+$O(H^s)$. With the same rules and thresholds, deleting an
+observation changes $Y_C$ by at most $n_{A_C}$, and only for
+observations in $A_C$. Thus the sum of squared changes for this
+cube is at most $n_{A_C}^3$. By the deletion form of the
+Efron--Stein inequality (bound each conditional variance by
+squared distance to the value with that input deleted) and
+Cauchy--Schwarz across the levels,
+\[
+ \operatorname{Var}\Big(\sum_C Y_C\Big)
+ \ll \log(2R)\sum_{H\le H_*} H^{-\kappa}
+       (\lambda_H+3\lambda_H^2+\lambda_H^3)
+ \ll R^{p+\delta_0(3s-\kappa)}\log^4(2R),
+ \qquad \lambda_H=C_3NH^s .
+\]
+Here the third moment follows by expanding into distinct
+observations. Each power of $H$ in the sum is positive. Since
+the mean is $O(R^p)$, Chebyshev gives an upper failure bound
+$O(R^{-\xi})$ for some $\xi>0$ including both tails.
+Sum over dyadic thresholds with $R\ge R_0/2$. Monotonicity
+interpolates the two-sided bounds. Append new labels at successively
+smaller dyadic thresholds. The prefix sizes form a geometric
+sum bounded by a constant times $R^p$.

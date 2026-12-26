@@ -1,0 +1,85 @@
+For exterior gap $\mu=R^{-A}$ take Taylor polynomials of degree
+$k-1$ on $O_{\Gamma,k}(1+\mu^{-1/k})$ intervals to approximate the
+path $\Gamma$ to within $\mu/4$. Increasing the radius by $\mu/2$
+at a new center preserves each required trace.
+
+For regular $\Gamma$ cover the parameter interval by finitely many
+pieces with one strictly monotone coordinate $x$. Set $T=R^A$,
+$m=\binom{D+2}2$. On an interval of length $\ell$ the determinant
+of the $m$ monomials of degree at most $D$ in $(x,y)$ evaluated
+at $m$ parameters is $O_{\Gamma,D}(\ell^{m(m-1)/2})$ by successive
+divided differences. At rational centers of height at most $T$
+a nonzero determinant has magnitude at least $T^{-2Dm}$ by
+clearing two denominators to power $D$ per row. Thus on intervals
+of length $c_{\Gamma,D}T^{-4D/(m-1)}$ the entire list satisfies
+one nonzero relation in $(x,y)$ and another in $(x,z)$.
+Remove factors in $x$ alone, paying one center for each exceptional
+abscissa. Away from the finitely many additional zeros of leading
+coefficients, the fibers over $x$ are finite. The remaining
+centers lie on a set of dimension at most one of format depending
+only on $D$. Take $D$ large compared with $A/\eta$.
+
+For the third assertion let $H_{pq}$ be a site bisector and $F_U$
+the flat of centers equidistant from two to four affinely independent
+sites in $U$. Let $\Delta$ be the minimum of one and all strictly
+positive distances between such $H_{pq}$ and $F_U$.
+A bisector disjoint from a closed order cell $\overline{V_S}$ is
+at distance at least $\Delta$ from it. Indeed its signed linear
+functional attains a positive minimum there after orientation,
+since the image of a polyhedron is a polyhedron.
+At a minimizing point its normal lies in the span of the tight
+constraint normals. The tight pairs all join members of the same
+tied shell across the cut, and every such cross pair is tight.
+Their normals span the differences on the shell. Choose an
+affine basis $U$ of it. The functional is constant on $F_U$,
+as required. Short sites have $\Delta\ge T^{-O(1)}$ by clearing
+denominators in these fixed-size linear systems.
+
+Divide the parameter interval into
+$O_{\Gamma,k}(1+\Delta^{-1/k})$ pieces of length at most
+$c_{\Gamma,k}\Delta^{1/k}$. Either each bisector has fewer than
+$k$ distinct parameter zeros on a piece, or one has at least
+$k$. In the latter case interpolation of its unit-normal functional
+at those zeros bounds its absolute value throughout the piece
+by $\|\Gamma^{(k)}\|_\infty\ell^k/k!<\Delta$. Every cell in
+question therefore touches that plane in closure. In both cases
+the preceding shallow count applies. Taking $k$ sufficiently large
+establishes the required exponent.
+
+\lead{A necessary condition and the effect of perturbations}
+If the cost is at least $cR\log R$, then for every fixed $B>0$
+and sufficiently large $R$ there must be $\Omega_c(N)$ disjoint
+groups of at most six sites witnessing
+$0<\operatorname{dist}(H_{pq},F_U)\le R^{-B}$.
+Indeed remove the endpoints of a maximal disjoint family of
+such groups. Use threshold $r/2$ on each of the removed and
+remaining sets, skipping sets below threshold. The remaining
+sites have the preceding sublogarithmic estimate, using parameter
+at most $2R$ in the counts. The removed sites must therefore
+account for a positive fraction of $N$ by the VC bound.
+
+Under independent cube perturbations the probability for one
+specified group to witness a positive distance at most $\delta$
+is $O(\delta R^A)$. One of $p,q$, say $q$, is outside $U$.
+Condition on all the other sites and take a circumcenter $O$
+of $U$. At positive distance the bisector functional is constant
+on $F_U$, so
+\[
+       \big||q-O|-|p-O|\big|
+       \le 2\delta |q-p|/(|q-O|+|p-O|)\le 2\delta .
+\]
+A shell of this width meets any cube of side $s$ in volume
+$O(\delta s^2)$. Split into six regions by the signed largest
+radial coordinate in the cube frame and integrate along that
+coordinate, where the radial derivative has magnitude at least
+$1/\sqrt3$. To avoid dependence on $N$ take
+$\ceil{C_bR^2\log(2R)}$ independent uniform labels with replacement,
+independently of the perturbations. The VC sampling bound gives
+absolute error at most $1/(2R)$ for all balls with failure
+probability $O_b(R^{-b})$. Conditional on the sampled labels,
+a union bound over their distinct groups gives
+$\Delta\ge R^{-(A+b+20)}$ with the same probability bound.
+Apply the third argument at fraction $1/(2R)$ on this sample.
+Repeated sites are indistinguishable and do not increase shallow
+counts. Every successful sample gives a net for the original
+realization, proving the stated probability over the sites alone.

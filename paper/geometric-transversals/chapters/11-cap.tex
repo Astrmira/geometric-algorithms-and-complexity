@@ -1,0 +1,72 @@
+\lead{A prescribed spherical cap without clearance}
+Take $N$ distinct sites, threshold $1\le r\le N$ and $R=N/r$.
+We now remove the clearance constraint, prescribe the whole
+radius set $M\subset(0,\infty)$ and confine the centers to a
+spherical cap. Arbitrarily close radii then count separately.
+
+\begin{theorem}\label{thm:cap-menu}
+Let $U$ be an open cap of positive angular radius on a sphere in
+$\R^3$, or the whole sphere. Let $D$ be its chordal diameter and
+$K=\sup_x|M\cap[x,x+D]|$, allowing infinity. For nonempty $M$,
+the worst minimum strong-net size is
+\[
+ \Theta\bigl(R\min\{r,\log(2+R),\log(2+K)\}\bigr)
+\]
+with absolute constants. The sites may depend on $N,r,U,M$.
+\end{theorem}
+\begin{proof}
+Represent each heavy trace once. If any exist let $q$ be the least
+radius among these finitely many representatives. Every one of
+radius at least $q+D$ contains an entire representative of radius
+$q$. Thus it suffices to pay for $K$ radii. With the origin at the
+sphere center and $S$ its radius, membership at one such radius
+$u$ is the affine test $2p\cdot c\ge|p|^2+S^2-u^2$ in $c$.
+
+More generally, on any affine three-dimensional flat of parameters
+$(2c,u^2-|c|^2)$, $m$ sites give $m$ affine tests in three variables.
+The number of traces of size at most $j$ is $O(m(j+1)^2)$.
+Make one witness per trace strict by shifting the thresholds
+slightly, perturb generically and clip to a box containing the
+witnesses. Charge each cell to a vertex. Sampling the tests at
+rate $1/(j+2)$ retains the defining tests and drops all positive
+conflicts with probability $\Omega((j+2)^{-3})$. The polytope
+where all sampled tests fail has expected $O(1+m/(j+2))$ vertices
+in dimension three. This proves the count for $j\le m$;
+the full arrangement count suffices beyond it.
+Summing before applying the shallow-cell estimate of
+Theorem~\ref{thm:planes-and-lines} costs $O(R\log(2+K))$.
+The other two caps are immediate.
+
+For the lower bound take $n=2^k$ distinct prescribed radii from
+an interval of width $D/512$. We can do so when $512n\le K$.
+There is a common point and a short arc of centers on the sphere
+at precisely these distances from the point. A projective
+coordinate on the arc makes the ordered centers a strictly concave
+graph. Its chords encode all consecutive intervals of the list.
+A second coordinate then reads the horizontal prefixes of
+Section~\ref{U2}, keeping each radius unchanged.
+\ifproofdetails
+\input{chapters/11-prescribed-cap}
+\else
+The \derivation{11-prescribed-cap}{two equations for each center}
+enforce both the given sphere and the given radius. Rotations about
+a single axis allow disjoint copies in the same cap.
+\fi
+
+Use $k\le r$ with $2^k\le R/8$ and $512\cdot2^k\le K$ as large as
+possible. The copies and multiplicities of Theorem~\ref{thm:unit-budget}
+give $\Omega(Rk)$ sites required. For bounded parameters choose
+$\floor R$ different centers on a small arc at any one radius $q$.
+Near the outward radial point of norm $S+q$ for each direction
+place $r$ sites just inside its own ball and outside all the others.
+Unused sites in either construction can be placed far away.
+\end{proof}
+The affine argument also explains why a single small region of the
+parameter space can support a large price only if it is resolved
+finely in every projective direction.
+\ifproofdetails
+\input{chapters/11-cone-grids}
+\else
+The \derivation{11-cone-grids}{projective argument} gives a uniform
+neighborhood estimate and a necessary condition on entire sign cones.
+\fi

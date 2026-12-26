@@ -1,0 +1,194 @@
+\lead{Prescribing a positive sum}
+
+We now have one of two situations.
+
+\begin{itemize}
+\item If the two missing rows are isolated with at least one at an end, the $m=d-1$
+visible rows have readings $u_i$ from \eqref{eq:D8}.
+\item In all other cases we have $d$ visible rows, including one newly read row from the
+corresponding recovery argument. Exactly one row remains missing.
+\end{itemize}
+
+Reindex the visible rows in order as $F_0,\ldots,F_{l-1}$ with readings $V_i$. Absorb the
+unknown positive units into the actual rows. Thus on the retained groups
+\[
+                   C^{-1}F_i(v)\le V_i(v)\le C F_i(v).               \tag{D20}\label{eq:D20}
+\]
+The $F_i$ are linear. The $V_i$ may be nonlinear and are used only on single input
+columns. Full separation is preserved by positive row scalings. The ordinary readings have
+known adjacent ratio bounds after omission of the newly read row, if present. We choose
+$H$ sufficiently large in terms of $C,D$. In the preceding arguments $C$ is bounded
+independently of $H$ once $B,D$ and the constants in the cancellation and derivative
+lemmas are fixed.
+
+\textbf{Ordering the marks and references.} Each missing row is isolated. Fix one column
+in each group for comparisons and references. For a missing row $g$ with visible neighbors
+$L,J=L+1$, put
+\[
+                   P=g/F_L,\qquad Q=F_J/g .
+\]
+Color increasing triples of the fixed columns $p<x<q$ by the truth of
+\[
+                       P(x)Q(x)\le P(p)Q(q),                        \tag{D21}\label{eq:D21}
+\]
+simultaneously for all internal missing rows. Use finite Ramsey to retain any required
+constant number of groups homogeneous for all these decisions. Marks may still vary
+independently over their entire groups.
+
+Give each visible row a fixed reference $b_i$. Make blocks of visible rows with the following rules.
+
+\begin{itemize}
+\item When \eqref{eq:D21} holds, require $L$ to be a singleton with a mark after its
+reference. Otherwise require $J$ to be a singleton with a mark before its reference.
+\item A missing first row requires the first visible row to be a singleton with a mark
+before its reference. A missing last row requires the last visible row to be a singleton
+with a mark after its reference.
+\item Two requirements on the same row use two marks flanking its reference. In each
+remaining run make as many consecutive pairs as possible, leaving at most one singleton.
+None of these pairs straddles a gap since each internal gap already has an assigned
+singleton.
+\end{itemize}
+
+Use one mark per block except for a singleton with two requirements. In a pair $\{i,i+1\}$
+place the mark between $b_i$ and $b_{i+1}$. An unassigned singleton can use either order.
+Place all groups of each block before all groups of the next, in distinct slots. Leave
+sufficiently many spare groups between slots for the comparisons and choices below. A mark
+$A$ is an arbitrary column from the designated group. Let $i(A)$ be the first visible row
+of its block and $d(A)$ the number of marks of that block.
+
+\textbf{Thresholds.} For adjacent visible rows take a positive threshold $s_i$ for $F_i/F_{i-1}$.
+
+\begin{itemize}
+\item Within a pair use $s_i=V_i(A)/V_{i-1}(A)$.
+\item At an ordinary cut between blocks take a value exceeding the actual ratios on all
+earlier blocks by factors at least $H^{1/3}$ and below those on all later blocks by the
+same factors.
+\item At a cut with a missing row, temporarily take $s_J=F_J(x)/F_L(x)=P(x)Q(x)$ for a
+fixed intermediate reference $x$ strictly between the blocks.
+\end{itemize}
+
+Define a homogeneous sum by
+\[
+       w_0=1,\qquad w_i=s_i w_{i-1},\qquad
+       X=\sum_A\frac{w_{i(A)}}{d(A)V_{i(A)}(A)} A .                \tag{D22}\label{eq:D22}
+\]
+Its affine output is obtained by dividing by its first coordinate. The sum is positive.
+Our aim is to put all outputs for independent choices of the marks inside a common convex
+hull of constantly many labels of $S$.
+
+\textbf{Visible comparisons.} For each $i$ in the block of $A$, its summand contributes
+between $w_i/(2C)$ and $Cw_i$ to $F_i(X)$, by \eqref{eq:D20} and the internal threshold
+rule. In the normalized rows $F_i/w_i$ each step away from this block loses a factor at
+least $H^{1/3}$. Inside other pairs the loss is at least $H/C^2$ by separation from their
+marks. It follows that
+\[
+   F_i(X)\asymp_{C,D} w_i,\qquad
+   \frac{F_j(b_i)/F_j(X)}{F_i(b_i)/F_i(X)}
+                     =O_{C,D}(H^{-1/3})\qquad(j\ne i).             \tag{D23}\label{eq:D23}
+\]
+Indeed at $b_i$ the adjacent normalized ratios point to row $i$, including within a pair
+because its mark is between its two references. At a gap reference $x$ the two normalized
+rows $F_L/w_L,F_J/w_J$ are equal and dominate the other visible rows. At a reference
+outside all blocks the nearer end row dominates.
+
+\textbf{Missing comparisons.} Let $A_L$ be the latest mark of the incident left block of
+an internal gap and $A_J$ the earliest mark on the right. Splitting \eqref{eq:D22} at this
+gap gives
+\[
+               g(X)\asymp_{C,D}
+                  \max\{w_LP(A_L),\,w_J/Q(A_J)\}.                 \tag{D24}\label{eq:D24}
+\]
+For example $P$ on the left is at most $P(A_L)$, the total contribution in $F_L$ is
+$O_{C,D}(w_L)$, and $A_L$ alone contributes at least $w_L/(2C)$. On the right use $1/Q$.
+
+Since $w_J/w_L=P(x)Q(x)$, \eqref{eq:D24} gives $g(X)=O_{C,D}(w_L P(x)/H)$. Thus at $x$
+every visible entry divided by its value on $X$ is at most $O_{C,D}(1/H)$ times
+$g(x)/g(X)$. At any fixed reference $b$ before $A_L$, the bound $P(b)\le P(A_L)/H$ gives
+\[
+                     \frac{g(b)}{g(X)}
+                 \le O_{C,D}(1/H)\frac{F_L(b)}{F_L(X)} .           \tag{D25}\label{eq:D25}
+\]
+After $A_J$ use $Q$ and $F_J$.
+
+When \eqref{eq:D21} holds, all left visible references precede $A_L$. For any right
+visible reference $b$, use spare fixed columns $p<A_L$ and $x<q<b$ with $p<x$. Then
+\[
+                  w_J/w_L\le P(p)Q(q)\le P(A_L)Q(b)/H^2 .
+\]
+Using \eqref{eq:D24} gives \eqref{eq:D25} with $J$ in place of $L$ for this $b$. If
+\eqref{eq:D21} fails all right visible references follow $A_J$. For a left reference $b$
+use $b<p<x$ and $q>A_J$ with $x<q$. Now $w_J/w_L\ge H^2 P(b)Q(A_J)$, giving
+\eqref{eq:D25}. The spare positions can be chosen on the required sides of the mark groups
+for every choice of their labels.
+
+The reference for another missing row is before $A_L$ or after $A_J$, since a whole block
+separates the gaps. Thus the current missing entry there is small relative to a visible
+one, which is already small relative to the assigned missing entry. For a missing initial
+row $g$, take a reference before all blocks. The ratio $g/F_0$ decreases by factors of at
+least $H$. All marks are after this reference and the first mark contributes at least
+$w_0/(2C)$ in $F_0$. Hence $g(X)/F_0(X)$ is at most the ratio at the initial reference
+divided by $H$ and at least a constant times the ratio at the first mark. Every other
+reference follows that mark. This proves the required comparisons on both sides. The final
+case follows by reversing the order.
+
+\textbf{Containment.} For every full row $f_i$ we have an assigned reference $b(i)$ such
+that for large $H$,
+\[
+            \frac{f_j(b(i))/f_j(X)}{f_i(b(i))/f_i(X)}
+                      \le 1/(4D)\qquad(j\ne i).                    \tag{D26}\label{eq:D26}
+\]
+Scale every row by the reciprocal of its value at $X$ and each reference column to put
+ones on the diagonal. The matrix is $I+E$ with maximum absolute row sum of $E$ below
+$1/4$. Its inverse sends the vector of ones within maximum distance $1/3$ of that vector,
+giving positive coefficients. Invertibility of the full coordinate system puts $X$ in the
+positive cone of the references.
+
+If an internal gap threshold lies between the actual ratios at two fixed intermediate
+references, use those two choices as endpoints. Check \eqref{eq:D26} at all corners for
+the internal gaps together. For fixed marks \eqref{eq:D22} is affine separately in every
+block cut, by the prefix products defining the $w_i$. Interpolation before affine
+normalization puts $X$ in the cone of the union of all these references. We obtain a
+single hull of at most $D+2$ labels of $S$ for all the outputs.
+
+\lead{Choosing the thresholds without additional marks}
+
+At a block cut between ordinary readings, reserve two intermediate groups. Use the
+geometric mean of the upper ratio bound for the first and the lower ratio bound for the
+second in the projected chart. Surround them by two further intermediate reference groups.
+The factor $H$ between the chart intervals and \eqref{eq:D20} ensure that the threshold
+lies between the actual ratios at the two references and has at least the margins in the
+positive sum construction from the neighboring blocks. In this use the two readings are
+adjacent also in the original projected chart.
+
+There may be up to two cuts involving the newly read row. For each candidate reading and
+neighboring ratio separately, sort the labels where both readings are defined and positive
+by their ratio, breaking ties by label. Split into at most $v_0$ parts each of size at
+most $\lceil n/v_0\rceil$ and retain the extreme values of each nonempty part. Suppose
+that no part contains $\mu k$ or more labels of $S$. Every designated group of at least
+$2\mu k$ remaining labels then spans at least two parts. Some recorded value lies between
+its extreme reading ratios, also in case of ties.
+
+Reserve such a group at the cut, between two intermediate reference groups. Its recorded
+value lies between the actual ratios at the two references by \eqref{eq:D20} and full
+separation, and has the required margins. This uses no mark. When there is a missing row
+at a cut, use the interpolation in the positive sum construction. Within a pair continue
+to use the ratio on its mark, even if one of the readings is new.
+
+With one missing row there are $d$ visible rows and one required singleton. The remaining
+$d-1$ rows form at most two runs, giving at most $1+\lceil d/2\rceil$ marks altogether.
+With two isolated gaps, one required row is an endpoint among the $d-1$ visible rows,
+because the two internal gaps have already been treated. Two distinct requirements leave
+$d-3$ rows in at most two runs, needing at most $\lceil d/2\rceil-1$ further marks.
+Coincident requirements leave one run of $d-2$ rows with the same bound. Including the two
+required marks gives
+\[
+             b_0=1+\lceil d/2\rceil\le t,\qquad
+             b_0<t\quad\text{for }d\ge8 .                          \tag{D27}\label{eq:D27}
+\]
+
+Everything needed to evaluate a formula is now prescribed except the marks. Enumerate the
+block choices, group indices, readings, and recorded thresholds described above. The full
+coordinates, anchor points on the curves, comparison columns, orientations chosen by
+Ramsey and the successful reference columns need not be known. For one formula of arity
+$b'\le b_0$, every tuple in the product of $b'$ groups of at least $c k$ labels each has
+an image in the common small hull, where $c>0$ depends only on $d$.

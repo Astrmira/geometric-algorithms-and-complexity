@@ -1,0 +1,79 @@
+\lead{The numerical estimate}
+Let $t\lambda$ be the first eligible diameter. Then $1\le t<\beta$
+with density $1/(t\log\beta)$. The miss probability is at most
+\[
+ Q(r)=\min\left\{1,\frac{233}{2500}+
+ \frac{2887}{2500}\left(r-\frac{r^3}6-\frac{r^5}{40}-
+                         \frac{r^7}{112}\right)\right\}.
+\]
+Indeed at zero use $\pi>333/106$ and elsewhere integrate
+$2\sqrt{1-r^2}/\sqrt3$, truncating the square root after the
+negative term of degree six. The bound is nondecreasing. The
+tail sum for the hitting diameter divided by $\lambda$ is at most
+\[
+ \frac1{\log\beta}\int_1^\beta
+ \left[1+(\beta-1)\sum_{k\ge1}\beta^{k-1}
+                  \prod_{i=0}^{k-1} Q(1/(t\beta^i))\right]dt .
+\]
+Use 512 equal subintervals and the left endpoints, since the
+integrand is nonincreasing. Keep $k\le30$ and add to the integrand
+$(\beta-1)\beta^{30}4^{-27}/(1-\beta/4)$, using
+$Q(\beta^{-4})<1/4$. This rational upper sum is below $1.922316$.
+The first six terms of $2\operatorname{arctanh}(1/4)$ give
+$\log\beta>0.5108$, as required.
+
+\lead{Finite deterministic choices}
+For each source use the ordered list of residual targets. At its
+first uncovered target try each incident interval covering it and
+recurse after its right end. This suffix recurrence minimizes cost.
+Round lengths upward by a factor at most $1.001$ using rational
+upper bounds. The actual group sum is now at most
+$2.002(U-W_0)$. An empty list needs no purchase.
+
+Use phases $i/128$ for $0\le i<128$. Rounding the continuous phase
+up to this grid, with the appropriate index shift at one, multiplies
+each matched diameter by at most $\beta^{1/128}<1.0041$. At every
+matched level its miss bound can only decrease. Earlier eligibility
+can only help, by coupling the successive trials with the same
+uniform numbers. Stop at the first diameter $H$ reaching the
+diameter of the whole set, and use the whole set as one group
+of sites there. This can only lower the estimated cost. Start
+below the minimum separation. The resulting number $K$ of levels
+is polynomial in the input bit length.
+
+For each phase bound all miss probabilities from above by rationals,
+using $Q$, rounding it up within $\delta$ and capping at one.
+Ineligible pairs have miss bound one. Choose a dyadic $\delta$ with
+$10^5HK\delta\le\min\lambda$ and polynomial bit length. For one
+pending group the successive upper costs, apart from $2\lambda$,
+are
+\[
+      V_{\rm last}=5H,\qquad
+      V_j=(1-\widehat Q_j)5L_j+\widehat Q_j V_{j+1}.
+\]
+Rounding increases the bound by at most $5HK\delta$ per group by
+telescoping. Choose a phase minimizing the sum. At each level choose
+a translation minimizing the sum of $5L_j$ for captured groups
+and $V_{j+1}$ for misses. The average for uniform translation is
+at most the previous sum of bounds, since $V_{j+1}\ge 5L_j$.
+No independence between different groups is used. The coefficient
+is below
+\[
+           1.001\,(10\cdot1.0041\cdot3.764+4+0.0001)<42.
+\]
+
+For clarity, in the fundamental parallelogram each site contributes
+only constantly many boundary circles. Membership is constant in
+each open cell of their arrangement. One can enumerate representatives
+by slicing at the intersection and extremal abscissae, then between
+successive ordinates over each open slab. Coincident circles need
+only be listed once. The boundaries have measure zero. Scale and
+lattice arithmetic lie in the fixed field
+$\mathbb Q(\sqrt3,\beta^{1/128})$, with only a bounded number of
+additional square roots in a single sample or comparison. To find
+the relevant lattice translates, reduce each point modulo the basis
+by taking floors, then check the bounded neighborhood of the reduced
+cell. These floors and the rational upper bounds use polynomially
+many bits. The recurrence uses rational multipliers and sums in
+the fixed field, so the bit sizes remain polynomial. All navigation
+tests themselves are exact.

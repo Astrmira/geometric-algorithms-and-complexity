@@ -1,0 +1,150 @@
+\lead{Covering bad parameter sets}
+
+We use the basic semialgebraic facts of smooth cell decomposition, dimension under
+projection, and the strict dimension drop from a nonempty set $A$ to $\overline A\setminus
+A$. See \cite{StarchenkoNotes}. In any fixed semialgebraic family we can partition each
+fiber into a uniformly bounded number of graphs over open coordinate domains with
+uniformly bounded first derivatives, counting points as pieces of dimension zero. Indeed,
+on each smooth cell choose a maximal absolute coordinate minor on the tangent space. The
+projection is locally invertible and the tangent graph has entries of magnitude at most
+one by Cramer's rule. Partition by this choice, put the chosen coordinates first after the
+parameters and decompose again. The fibers over those coordinates are discrete and
+semialgebraic, hence finite. The pieces of full cell dimension are graphs, and lower
+dimensions follow by induction. All choices can be made semialgebraically with parameters
+first.
+
+In a bounded box this gives a covering bound $O(\lambda^{-b})$ for any member of such a
+family of dimension at most $b$. For a graph over $b$ coordinates, take cubes of side
+$\lambda$ meeting the part of its domain at distance greater than $2\sqrt b\,\lambda$ from
+the complement. Each such cube is inside the domain and has graph of diameter
+$O(\lambda)$. From any remaining domain point take a shortest segment to the complement.
+The open segment stays inside the domain, so the graph point lies within $O(\lambda)$ of
+the lower-dimensional set obtained by taking the closure of the graph and removing the
+graph. Induct on dimension. All these sets belong fiberwise to fixed semialgebraic
+families. A constant enlargement of a ball costs a bounded factor in the number of balls.
+
+Put $j_0=n-t$, $a=1/4$. In a fixed bounded closed box $P$, let
+\[
+ \mathcal B_V(L)=\{p\in P:\min(g(V(p,L)),s_{j_0}(V(p,L)))\le a\}.
+\]
+These are closed fibers of a fixed semialgebraic family, using orthonormal bases for the
+subspaces. When increasing a scale $l$ to $L$, the coefficients of height degree $i$ are
+multiplied by $(L/l)^i$. The ratio of the degree zero layer to all higher layers and the
+ratio of the first two layers to all higher layers decrease by a factor at least $L/l$
+when finite, taking the norms of the respective blocks. By the min-max characterization of
+$s_{j_0}$ on subspaces of codimension at most $j_0-1$, and the minimum over unit vectors
+for $g$, both singular values decrease weakly with the scale. If either is at most $a$ at
+scale $l$, that singular value is at most
+\[
+                         \frac{a}{\sqrt{1-a^2}}\frac lL             \tag{Q5}\label{eq:Q5}
+\]
+at scale $L$. In particular the bad sets increase with $L$.
+
+Write $\ell_p=Y-p^\top X$. At scale one the vanishing of $g$ means that a nonzero member
+of $V$ is divisible by $\ell_p^2$. The vanishing of $s_{j_0}$ means that $\dim
+V_{\ell_p}\ge t+1$. Consequently, if $V_i\to W$, $p_i\to p$, $L_i\to0$ and $p_i\in\mathcal
+B_{V_i}(L_i)$, then $[\ell_p]\in E_t(W)$ by \eqref{eq:Q5} and continuity at scale one. The
+same implication needs only the two singular value conditions, without membership in any
+specific box.
+
+Write $N_L$ for the minimum number of radius-$L$ balls covering a set. We claim the
+following uniform local estimate for all centers $p_*$ and $0<L\le s\le1$.
+\[
+          N_L(\mathcal B_V(2L)\cap\overline B(p_*,s))
+                                    \le C(s/L)^t .                 \tag{Q6}\label{eq:Q6}
+\]
+Indeed, $\dim V=n=d+1\le d_{t+1}$, so by the factor count, $\dim E_t(V)\le t$ for all such
+spaces. Consider first the whole box. A bounded derivative graph of dimension $b>t$ in
+this bad set cannot have a base ball of radius $s_i$ with $s_i/L_i\to\infty$ along any
+sequence. Otherwise let $p_i$ be the graph point above the base center. Pass to a
+subsequence with the same coordinate choice and convergent subspaces $W_i=V_i(p_i,s_i)\to
+W$. Over every fixed point of the open unit base ball the rescaled graph points $q_i$ stay
+bounded by the derivative bound along the radius. By
+\[
+           V_i(p_i+s_i q_i,2L_i)=W_i(q_i,2L_i/s_i)
+\]
+and \eqref{eq:Q5}, every limit point $q$ satisfies $[\ell_q]\in E_t(W)$. This would put a
+$b$-dimensional ball in a coordinate projection of that locus, a contradiction. The limit
+$W$ is fixed even though the graph points for different base coordinates may use different
+subsequences.
+
+Move every graph of dimension greater than $t$ within distance $O(L)$ to its
+lower-dimensional frontier by the shortest base segments. The frontiers are in the same
+closed set. Decompose them and repeat at most $k$ times. The whole-box bound $O(L^{-t})$
+now follows from the dimension covering estimate. Rescaling at $p_*,s$ by the same
+composition law and applying the whole-box bound on the unit box gives \eqref{eq:Q6}.
+
+\lead{Summing moving graphs across scales}
+
+The following lemma applies to any fixed semialgebraic families with the stated metric
+property. We give its sequential form to allow thresholds among the parameters.
+
+\emph{Moving graph lemma.} Let $A_\theta(L)\subseteq E_\theta(L)$ be bounded closed fibers
+of fixed semialgebraic families in a fixed box in $\mathbb R^k$, $0<L\le1$. Assume
+$E_\theta(L)$ increases with $L$ and satisfies \eqref{eq:Q6} in place of $\mathcal
+B_V(2L)$ for $1\le t<k$. Suppose along a sequence of parameters
+\[
+              \sum_{L=1,1/2,1/4,\ldots} L^t N_L(A_{\theta_i}(L))
+                                      \longrightarrow\infty .
+\]
+Then on a subsequence there are $L_i\to0$, $l_i/L_i\to0$ and $p_i\in A_{\theta_i}(L_i)$
+such that for some fixed coordinate projection $\Pi$ onto $t$ coordinates and some fixed
+$D_0<\infty$,
+\[
+         B_t(0,1)\subseteq
+         \Pi\left(\frac{E_{\theta_i}(l_i)-p_i}{L_i}
+                                    \cap B_k(0,D_0)\right).         \tag{Q7}\label{eq:Q7}
+\]
+
+Use the graph decompositions above for the $A$ sets, with $\theta,L$ first and functions
+continuous on their parameter and base cells. A graph of dimension $b>t$ has base inradius
+$O(L)$ by the metric assumption. A base ball of radius $s'$ maps into a ball of comparable
+radius, but needs at least $(s'/L)^b$ balls by projection. Cap $s'$ at a small fixed
+constant in applying \eqref{eq:Q6}. Move high-dimensional graphs within $O(L)$ to their
+frontiers and iterate using closedness of $A$. Graphs of dimension less than $t$ cost
+$O(L^{1-t})$, summable with the weight $L^t$.
+
+For each remaining graph $f_{\theta,L}$ on an open base domain
+$D_{\theta,L}\subseteq\mathbb R^t$ suppress $\theta$ and write $D_L^-$ for points at
+distance at least $\sqrt L$ from the complement of $D_L$. With volume in the base,
+\[
+           L^t N_L(\operatorname{graph} f_L)
+                              \le C_1\big(\sqrt L+|D_L^-|\big).     \tag{Q8}\label{eq:Q8}
+\]
+The part within base distance $2\sqrt t\,L$ of the complement lies within $O(L)$ of the
+lower-dimensional graph frontier. Cover the rest by cubes of side $L$ lying in the domain.
+Their graphs have diameter $O(L)$. Cubes not contained in $D_L^-$ are within $O(\sqrt L)$
+of the base boundary, a uniformly semialgebraic set of dimension at most $t-1$. The
+dimension covering estimate at radius $\sqrt L$ bounds this neighborhood volume by
+$O(\sqrt L)$. Disjoint cube interiors give \eqref{eq:Q8}.
+
+Fix $\theta,x$ and any interval $I\subseteq[s/2,s]$ where $x\in D_L^-$ throughout. For small $s$ we have
+\[
+                       \operatorname{diam}\{f_L(x):L\in I\}
+                                                    \le C_2 s.     \tag{Q9}\label{eq:Q9}
+\]
+No derivative bound in the scale variable is assumed. Otherwise, for a large fixed $A_0$,
+take a continuous subpath ending when displacement first reaches $A_0s$. Some height
+coordinate changes by at least $A_0s/\sqrt k$. The base ball of radius $\gamma A_0s$ about
+$x$ stays in every domain along the subpath since $\gamma A_0s<\sqrt{s/2}$ for
+sufficiently small $s$. Choose $\gamma>0$ fixed so that the bounded base derivatives keep
+each of the two endpoint heights within $A_0s/(8\sqrt k)$ of its value at $x$. By
+continuity in $L$, projection onto the base and this extra coordinate contains a common
+cylinder of base radius $\gamma A_0s$ and height at least $A_0s/(2\sqrt k)$. The relevant
+points stay within a ball of radius $O(A_0s)$ and belong to $E_\theta(s)$ by nesting. The
+projection thus requires $\Omega(A_0^{t+1})$ balls of radius $s$, contrary to
+\eqref{eq:Q6} for large fixed $A_0$.
+
+By \eqref{eq:Q8} along a subsequence one graph family has divergent sums of interior base
+volumes. Integration over the fixed box gives base points $x_i$ in unboundedly many dyadic
+interiors. For fixed $\theta_i,x_i$ the real scales with $x_i\in D_L^-$ form uniformly
+boundedly many intervals and points by semialgebraicity. Choose an interval containing
+arbitrarily many dyadic scales. Taking $L_i$ about halfway down this list and $l_i$
+halfway through the remaining smaller scales gives $L_i\to0$, $l_i/L_i\to0$ and $l_i\ge
+L_i^2$. One may truncate intervals extending to zero first.
+
+Summing \eqref{eq:Q9} over consecutive bands from $L_i$ to $l_i$ puts the two graph points
+at distance $O(L_i)$. At the smaller scale the domain contains the open ball of radius
+$L_i$ about $x_i$ since $\sqrt{l_i}\ge L_i$. The entire graph over that ball stays within
+a fixed multiple of $L_i$ of the point at the larger scale by the base derivative bound.
+This proves \eqref{eq:Q7} and the moving graph lemma.

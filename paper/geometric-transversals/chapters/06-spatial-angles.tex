@@ -1,0 +1,29 @@
+\lead{Two angular tests in the middle section}
+
+Write $\theta(u,v)=(y_v-y_u)/(x_v-x_u)$. For sublists $A,B$ of designated left and right
+labels of $S$, and $a\in A,b\in B$, put $\theta=\theta(a,b)$. Write $L_A,H_A$ for the
+$p,2p$ quantiles of $|\theta(w,b)-\theta|$ over $w\in A$, and $L_B,H_B$ for the $q,2q$
+quantiles of $|\theta(a,w)-\theta|$ over $w\in B$. Include the center and use the first
+radius attaining the stated fraction. The lists below have size at least $c_1 k$ for a
+constant $c_1>0$, and $k>R$ is sufficiently large. The radii are positive.
+
+For fixed $a$ and real $c$, at most $5q|B|$ labels $b$ satisfy $|\theta-c|<H_B$. On either
+side the interval from $c$ to $\theta$ then contains fewer than $\lceil2q|B|\rceil$
+slopes. Similarly the other side has bound $5p|A|$. In particular for fixed distinct
+$a,w\in A$,
+\[
+                  |\theta(a,w)-\theta(a,b)|\ge H_B                 \tag{H3}\label{eq:H3}
+\]
+holds outside a fraction $5q$ of $B$.
+
+\emph{Middle section estimate.} After $R^2 E^{O(1)}$ preselected points on $H=\{x=1/2\}$,
+a missed $K$ gives such sublists $A,B$, after a possible interchange, with
+\[
+\begin{split}
+ \Pr_{a,b}\left[\#\{w\in B:|\theta(a,w)-\theta(a,b)|
+                 \le L_B/\Gamma\}<|B|E^{-40}\right]&=o(1),\\
+ \Pr_{a,b}[H_A>L_B/D]&\le20p+o(1).
+\end{split}                                                         \tag{H4}\label{eq:H4}
+\]
+All probabilities refer to independent uniform labels unless indicated otherwise. Errors
+are uniform in the input.

@@ -1,0 +1,134 @@
+\section{From selected pairs to unions with a common corner}
+
+For points $p,z$ let $B(p,z)$ be the closed axis-parallel box with
+opposite corners $p,z$. The preceding argument hit heavy boxes.
+To pierce a union we first need to know how much of the union one
+point can see. The relevant quantity is the depth of boxes on a
+prescribed set of pairs, as in \cite{SSSelect,AGRSelect}.
+Logarithms in this section and in the planar bounds below are binary.
+
+\begin{theorem}[Rectangle selection at every density]\label{thm:box-density}
+Choose $m$ distinct unordered pairs of $n$ points, $1\le m\le\binom n2$.
+Write $d=m/n$ and $L=\log(2n^2/m)$. The least possible maximum depth
+of their boxes, counting pairs, is
+\[
+                     \Theta(1+d+d^2/L).
+\]
+Coordinate ties are allowed. For points distinct in both coordinate
+orders, the same bound holds for open boxes.
+
+For two finite lists of masses $a,b$, take pairs of total weight $e>0$,
+each pair having weight at most the product of its endpoint masses.
+The maximum weighted depth $D$ satisfies
+\begin{equation}\label{eq:rectangle-density}
+                  e^2 \le C D a b \log(8ab/e).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Preserve strict comparisons and break ties by a generic perturbation.
+A common interior point after perturbation certifies an original closed
+intersection, by examining the extreme endpoints in each projection.
+With no ties the two orders already determine common interior
+intersections. Write $D$ for maximum interior depth after perturbation.
+
+A vertex of degree at least $2d$ has at least $d/2$ neighbors in one
+quadrant. A nearby point there shows $D\ge d/2$, and $D\ge1$.
+Set $k=\lceil16L\rceil\ge32$. For $d<16k$ these estimates suffice.
+Otherwise keep each vertex independently with probability $p=16k/d$,
+and count the unordered families of $k$ pairwise crossing straight
+edges in the induced graph. Write $Z$ for their number. Deleting one
+edge from each such family leaves at most $8k$ times the number of
+retained vertices in edges, by \cite[Theorem~1.2]{StraightCross}. Thus
+\[
+                      \mathbb E Z\ge mp^2-8knp=8knp>1 .
+\]
+The open boxes of each family meet pairwise, hence all meet. Two
+edges suffice to specify a witness. Choose one giving the rightmost
+left boundary and one giving the highest bottom boundary. If they
+coincide, add another edge. Break choices by index. Increase both
+extreme coordinates by a fixed amount smaller than half the minimum
+coordinate gap. The result is in every open box of the family.
+There are at most $m^2$ choices of the two edges and then at most
+$\binom D{k-2}$ choices for the remaining edges. Every crossing family
+uses $2k$ distinct vertices. Consequently
+\[
+          \mathbb E Z\le (mp^2)^2
+                    \left(\frac{\mathrm e Dp^2}{k-2}\right)^{k-2}.
+\]
+If $D<d^2/(65536k)$ the parenthesis is below $1/32$. Inserting
+$mp^2=256k^2 n^2/m$, $4\log k\le k$ and $2\log(n^2/m)\le k/8$ gives a
+bound less than one. Using two sampled edges to specify the point has
+kept the logarithm dependent on density alone.
+
+For the matching example choose $N=2^u\le n<2N$. If $m>N^2/4$,
+the upper bound $m$ suffices. Otherwise take the $N$ points
+$(i,\operatorname{rev}_u(i))$, $0\le i<N$, reversing the $u$ binary
+digits, and add isolated points. For $1\le l\le u$ put
+$g=2^l$, $h=u-l+1$. At level $0\le j<h$, fix the first $j$ bits
+of the first coordinate and the first $u-l-j$ of the second.
+Each cell leaves $l$ digits free. Take its $g^2/4$ pairs differing
+in the next bit of the first coordinate. This bit specifies the
+level uniquely. The boxes from distinct cells at one level are
+disjoint, so we have $Ng/4$ pairs and depth at most $g^2/4$ per level.
+Take the least $l$ with $hNg/4\ge m$. For $l=1$ use just
+$\lceil2m/N\rceil$ levels. Otherwise
+$(h+1)Ng/8<m\le hNg/4$, so $N/g=2^{h-1}$ gives $L=O(h)$ and
+$g=O(d/h)$. The depth is at most $hg^2/4=O(d^2/L)$. Delete excess
+pairs and perturb preserving the coordinate orders.
+
+For the weighted statement first normalize both lists. Replace a
+point of probability $p$ by $\lfloor Np\rfloor$ copies and pad the two
+lists to $2N$ vertices altogether with isolated labels. For each pair
+of normalized weight $w$ take $\lfloor N^2w\rfloor$ distinct edges
+between its copies, or all available edges if fewer. The total is
+$(e/(ab)+o(1))N^2$. Apply the closed-box result, divide by $N^2$ and
+let $N$ tend to infinity. Each original pair contributes at most
+its normalized weight after division.
+\end{proof}
+
+Call a set a staircase with corner $z$ if it contains $B(p,z)$ for each
+of its points $p$. All four quadrants are permitted.
+
+\begin{corollary}[Common corners]\label{cor:corner-net}
+For arbitrary finite planar probabilities the worst minimum size of
+a weak $1/R$-net for staircases is $\Theta(R\log(2R))$.
+\end{corollary}
+
+\begin{proof}
+For the upper bound first restrict $z$ to a finite list. Given an input
+probability $\mu$, let a test consist of $z$ and subweights
+$0\le s_p\le\mu_p$ of total $\alpha=1/(2R)$. Its payoff at $u$ is
+$\sum_p s_p{\bf1}_{u\in B(p,z)}$. Only the vertices of each subweight
+polytope and the grid of endpoints are needed. Under any law on tests
+the averaged payoff is a box depth with weights
+$\mathbb E[s_p{\bf1}_{\{\text{corner}=z\}}]$ bounded by the products
+of input and corner probabilities. Equation~\eqref{eq:rectangle-density}
+and finite minimax give a single probability $\lambda$ on grid points
+giving payoff at least $c\alpha^2/\log(8/\alpha)$ against every test.
+
+For each corner, the sites $p$ with
+$\lambda(B(p,z))<c\alpha/\log(8/\alpha)$ have total mass less than
+$\alpha$. Otherwise a test supported there contradicts the guarantee.
+The linear rectangle bound of Section~\ref{W7} hits every remaining
+box with $O(R\log(2R))$ points. For arbitrary corners, on each axis keep
+the input coordinates and a representative of each complementary
+interval as possible corner coordinates. Replace every piercing
+coordinate off the input list by the finite endpoints of its
+complementary interval in all combinations. This costs a factor at
+most four. Since the opposite endpoint is an input coordinate,
+each hit for the representative corner gives a hit for the true one.
+
+For the lower bound take large $R$, put $a=32/(R\log R)$,
+$h=\lfloor\log(1/a)\rfloor-2$ and choose a uniform corner in
+$[1/2,1]^2$. Form southwest rectangles of widths $2^{-j}$ and
+heights $a2^j$ for $1\le j\le h$. Each given point hits each translated
+rectangle with probability at most $4a$. With fewer than $1/(16a)$
+points there is a corner for which at least half the rectangles
+are missed. Their union is a staircase. Their outer horizontal halves
+have disjoint interiors of area $a/2$ each. On a uniform grid of
+cell centers in the unit square of mesh below one tenth of their
+shortest side, each interior carries mass at least $a/4$, uniformly
+in the translation. The missed union thus carries at least
+$ha/8\ge1/R$.
+\end{proof}

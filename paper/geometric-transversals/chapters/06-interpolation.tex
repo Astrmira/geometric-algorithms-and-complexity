@@ -1,0 +1,143 @@
+\lead{Interpolation in the missing two rows}
+
+Assume first that the two missing rows are consecutive. Write $L$ for the nearest visible
+index to the left of the gap, if present, and $J$ for the nearest to the right, if
+present. An initial gap can be reversed by reversing both the rows and the groups. We use
+the ordered projected basis $a_i$ and its linear functionals $\lambda_i$, defined by
+\[
+                          a=\sum_i\lambda_i(a)a_i .
+\]
+On any working group and for $i\le L$,
+\[
+ \begin{split}
+     \operatorname{sign}(\lambda_i(a))&=(-1)^{L-i},\\
+     |\lambda_i(a)|&=(1+O_m(1/H))\frac{u_L(a)}{u_i(a_i)}
+             \prod_{\ell=i+1}^L \frac{u_{\ell-1}(a_\ell)}{u_\ell(a_\ell)} .
+ \end{split}                                                       \tag{D12}\label{eq:D12}
+\]
+Indeed, an ordered projected determinant in the $u$ coordinates, with one column per
+group, is its diagonal product times $1+O_m(1/H)$. Correcting an adjacent inversion in the
+permutation of columns assigned to rows increases the absolute product by at least $H$.
+Apply Cramer's rule, sorting the replacement column into the gap. For $i\ge J$ the formula
+has sign $(-1)^{i-J}$, numerator $u_J(a)$ and product of
+$u_{\ell+1}(a_\ell)/u_\ell(a_\ell)$ over $J\le\ell<i$.
+
+Take an original column $v'=(a',y')$ in $A_i$ attaining $G_i$. The product in
+\eqref{eq:D12} is at most $u_i(a')/u_L(a')$ by separation of the chart intervals. Hence
+\[
+       |\lambda_i(a)\alpha_i|
+          \le 2u_L(a)g(v')/u_L(a')\le 3g(v)/H .
+\]
+The last inequality follows from \eqref{eq:D8} and the full order. Apply the reversed
+estimate on the right, and repeat with $h$ for $\gamma_i$. Consequently
+\[
+ \begin{split}
+       y-\sum_i\lambda_i(a)\zeta_i &=p\widetilde g+q\widetilde h,\\
+       \widetilde g=g-\sum_i\lambda_i\alpha_i &=g(1+O_m(1/H)),\\
+       \widetilde h=h-\sum_i\lambda_i\gamma_i &=h(1+O_m(1/H)).
+ \end{split}                                                       \tag{D13}\label{eq:D13}
+\]
+This estimate is componentwise in the unknown basis $p,q$ and is independent of its conditioning.
+
+\textbf{Omit one anchor.} For $\lambda_i(a)\ne0$ use
+\[
+          Y_i(v)=\frac{y-\sum_{\ell\ne i}\lambda_\ell(a)\zeta_\ell}
+                             {\lambda_i(a)}
+                =\zeta_i+\frac{p\widetilde g+q\widetilde h}{\lambda_i(a)} .
+                                                                    \tag{D14}\label{eq:D14}
+\]
+Test $C_i$ and both first partial derivatives at $Y_i(v)$. Multiplication by
+$\lambda_i(a)^B$ makes each a polynomial of bounded degree in the other $m-1$ points. Its
+coefficients are known functions of the input label. The domain is a product of $m-1=t$
+known plane curves, so \eqref{eq:D2} holds with exponent $t$. Apply the cone cover to the
+three tests on all labels, setting the cleared tests to zero where the formula is unused.
+At resolution $s$ there are $O(s^t\log^{O(1)}(2s))$ cones, each with at most $3n/s$
+exceptional labels. On working groups we can divide \eqref{eq:D4} by $|\lambda_i(a)|^B$.
+Different omitted indices use separate covers.
+
+We say a preselected function $W$ \emph{reads} the row $g$ on a sublist if $W$ is positive there and
+\[
+                    C^{-1}c g(v)\le W(v)\le Cc g(v)                \tag{D15}\label{eq:D15}
+\]
+for some common unknown $c>0$ and a bounded $C$ depending only on fixed data. By
+\eqref{eq:D4}, after fixing an index of a largest summand, we can read the absolute value
+of any nonzero test in this sense. Products, ratios and any fixed bounded powers of such
+readings are also allowed on the labels where the required quantities are positive. The
+number of index choices per cone is bounded. We now show how to read one of $g,h$.
+
+\lead{Recovering a row at an interior gap}
+
+Choose the nearest anchor on each side of an interior gap. For a terminal gap choose any
+two distinct left anchors. Work outside the corresponding exception lists for the points
+in \eqref{eq:D11}. The later recursion will ensure that together these lists remove only a
+small fraction of each group.
+
+For a left anchor $i$, set
+\[
+    X=\widetilde g/|\lambda_i|,\qquad Y=\widetilde h/|\lambda_i|,\qquad
+    A_i(X,Y)=C_i(\zeta_i+\sigma_i(pX+qY)),\quad
+    \sigma_i=\operatorname{sign}\lambda_i .
+\]
+Here $A_i$ denotes a polynomial, no longer an anchor group. By \eqref{eq:D8},
+\eqref{eq:D12} and \eqref{eq:D13}, each of $X,Y,Y/X$ increases by factors of at least
+$H/4$ between groups. At a right anchor reverse the groups and interchange $g,h$ and $p,q$
+throughout this argument. In each case $A_i$ is nonzero with zero constant term, and its
+value is $C_i(Y_i(v))$. Let $M_i>0$ be the largest absolute monomial contribution at the
+label. Fix $0<\epsilon<1/2$, to be specified in the cancellation argument.
+
+\textbf{Case of a large value.} Suppose $|A_i(X,Y)|\ge\epsilon M_i$. The upper bound
+$(B+1)^2M_i$ is automatic. If a largest term is pure, say $X^a$ times a nonzero
+coefficient, then $|\lambda_i||C_i(Y_i(v))|^{1/a}$ reads $g$ up to a unit, by
+\eqref{eq:D13}. The other pure power reads $h$. In each formula an absolute test value is
+replaced by its known function from \eqref{eq:D4}.
+
+If a second term is within a factor $100(B+1)^3$ of the maximum, fix the two exponent
+pairs. This comparison forces, outside a bounded number of discarded groups,
+\[
+                            Y\asymp C_* X^\alpha,\qquad\alpha>1 .    \tag{D16}\label{eq:D16}
+\]
+Indeed a comparison fixes $X^eY^f$ within a bounded factor of a fixed positive number for
+a nonzero exponent difference $(e,f)$. If $f=0$ this is possible in only one group when
+$H$ is large. Otherwise put $\alpha=-e/f$. For $\alpha\le0$, $Y/X^\alpha$ increases by at
+least $H/4$, and for $0<\alpha\le1$ use $Y/X^\alpha=(Y/X)^\alpha Y^{1-\alpha}$. Thus all
+comparisons with $\alpha\le1$ cost at most a bounded number of groups in total. In
+\eqref{eq:D16}, $C_*$ may depend on the coefficients, and the possible exponents form a
+fixed finite set. For a leading exponent pair $(a,b)$ the quantity
+$|\lambda_i||C_i(Y_i(v))|^{1/(a+\alpha b)}$ now reads $g$.
+
+It remains to handle an isolated mixed largest term. Both $X|\partial_X A_i|$ and
+$Y|\partial_Y A_i|$ are between $M_i/2$ and $2BM_i$, since all other terms together
+contribute at most $B(B+1)^2 M_i/(100(B+1)^3)$ to either scaled derivative. In the
+physical gradient the two derivatives multiply, up to sign, the dual rows $p^*,q^*$ of
+$p,q$. Discard at most one group in which the quantities $\|p^*\|_\infty/X$ and
+$\|q^*\|_\infty/Y$ are comparable within $16B$. This is justified by the growth of $Y/X$.
+Else one gradient term dominates the other by a factor at least four. Hence
+\[
+                     |\lambda_i|
+           \frac{|C_i(Y_i(v))|}{\|\nabla C_i(Y_i(v))\|_\infty}
+\]
+reads one row, even when the dual vectors are nearly parallel. Fix the dominating row, a
+maximizing physical component and the largest summand indices in \eqref{eq:D4}.
+
+\textbf{Two small values at an interior gap.} If $|A_i|<\epsilon M_i$, at least one other
+contribution has magnitude at least $M_i/(2(B+1)^2)$. Thus the comparison leading to
+\eqref{eq:D16} is still valid. For two small values the opposite orientations and
+\eqref{eq:D12} give
+\[
+         h/u_L\asymp c_1(g/u_L)^\alpha,\qquad
+         g/u_J\asymp c_2(h/u_J)^\beta,\qquad \alpha,\beta>1 .
+\]
+Here the constants of proportionality absorb the fixed factors in \eqref{eq:D12}, and
+$\beta$ denotes the second exponent in this display. Eliminating $h$ shows that the known
+function
+\[
+                u_L\left(\frac{u_J}{u_L}\right)^{(\beta-1)/(\alpha\beta-1)}
+\]
+reads $g$. All multiplicative errors are bounded uniformly since the exponent choices are finite.
+
+This proves the desired recovery for an interior gap. The possible cases and summand
+indices give a bounded coloring of the remaining labels, once the relevant cones have been
+chosen. Retain a most frequent color in each group, then groups with the same color. This
+leaves a fixed positive fraction of $k$ in each of as many groups as desired if the
+initial number was sufficiently large. The same reasoning handles a terminal gap whenever
+at least one large value occurs on a fixed fraction of each of sufficiently many groups.

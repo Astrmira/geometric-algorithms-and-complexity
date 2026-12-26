@@ -1,0 +1,100 @@
+\lead{Freeing the radius}
+On a circular cylinder of radius $A\ne1$ the principal curvatures
+in one orientation are $0,1/A$. Compact parts therefore satisfy
+the upper bound of Theorem~\ref{thm:center-curvature}. This holds
+on the entire cylinder by assigning sites to axial unit intervals.
+A unit ball meets at most four such groups, and the same local
+constant works on all translates. Use threshold $r/4$ on each
+group of size at least $r/4$ and sum the costs. At $A=1$ the
+full logarithm returns.
+
+With free radii even a small curved patch suffices. Indeed, near
+a point where a regular $C^2$ surface has nonzero normal curvature
+in some direction, normalize its normal section in that direction
+to have osculating circle of radius one. Its graph can be written
+\[
+    (X,F(X,Z),Z),\qquad F(X,Z)=\sqrt{1-Z^2}+O(|X|)+o(Z^2).
+\]
+Use the construction (U2) with $v_t=(\sqrt{1-Z_t^2},Z_t)$.
+At fixed depth $k$ take $K$ so large that the last error is at most
+$(K8^k)^{-2}/200$ throughout $|Z|\le 2/(7K)$. Contract axially
+as in Theorem~\ref{thm:unit-budget}, reducing the scale of all the
+translations as well, until the same is true of the first error.
+Keep the sites and use the actual center on the graph with radius
+its distance to the axis. The constant transverse term cancels,
+so the normalized power changes only by the change in the dot
+product, less than $h^2/100$. Cross-copy exclusion persists.
+Thus $R L(\log(2+R))$ is attained up to constants locally on every
+such patch. All spheres remain tangent to one line. If the patch
+is $C^{2,\alpha}$, $\log K=O_\alpha(k+1)$ suffices and rounding the
+sites in the original coordinates costs $O(k^2+\log(2N))$ bits
+with constants depending on the patch.
+
+\begin{theorem}\label{thm:motion-price}
+For a fixed compact smooth path of balls, with the center and
+radius in the same Denjoy--Carleman class as in
+Section~\ref{sec:matched-arcs}, all paths have linear strong nets
+if and only if $\sum_j1/\mu_j$ diverges. In the convergent case
+one fixed regular embedded center arc with unit radius attains
+the full order $\Theta(R L(\log(2+R)))$. The sites may depend on
+$N,r$.
+
+Restrict the actual queries to rational center and radius of
+height at most $2^b$. Every fixed $C^\infty$ path costs
+$O(R)+o(Rb)$ as $b\to\infty$, uniformly over real sites.
+Under derivative bounds $\exp(O((j+1)^p))$, $1<p\le2$,
+the sharp order is $\Theta(R L(1+b^{1-1/p}))$ for
+$b\ge C_p\log(2N)$. For Gevrey order $\sigma>1$ the corresponding
+order is $\Theta(R L(\log(2+b)))$ for $b\ge C_\sigma\log(2N)$.
+In each case the upper constant may depend on the fixed path and
+one path realizes all the lower bounds for its class.
+\end{theorem}
+
+\begin{proof}
+With $c(t)$ the center and $s(t)$ the radius, membership is the sign
+of a linear combination of the coordinates of
+$U=(1,c,|c|^2-s^2)$. In the divergent case these functions remain
+in the class by the product rule. Compactness after quotienting
+out the kernel, as in Section~\ref{sec:matched-arcs}, bounds the
+number of intervals of membership. Sweep along the path, charging
+the intervals covering the first unhit heavy position and buying
+the one reaching farthest. Each interval is charged at most once.
+
+For the rational restriction use one parameter per query. For
+each site perturb the constant term to make all ties strict
+with the desired sign. Maximize the minimum signed value over
+coefficient vectors of sup norm at most one, capping the margin
+at one. A vertex in six variables gives margin
+$\delta\ge 2^{-C(b+1)}$ by Cramer's rule. This separator need only
+certify the original site's signs. If $j+1$ alternating signs
+span length $\ell$, all terms of the divided difference have the
+same sign. Hence $(j+1)!\delta\le M_j\ell^j$ with
+$M_j=\sum_i\|U_i^{(j)}\|_\infty$. Consecutive blocks sharing just
+their endpoints give at most
+\[
+       Z=j+O\left(j\big(M_j/((j+1)!\delta)\big)^{1/j}\right)
+\]
+changes per site. Cut the list into maximal successive blocks
+with at most $r/2$ individual membership changes. Charging also the
+jump to the next block bounds their number by $O(1+RZ)$.
+Each block containing a heavy row has at least $r/2$ common sites.
+Sample with probability $\min(1,4\log(2+Z)/r)$ and repair missed
+common sets, at total expected cost $O(R\log(2+Z))$.
+Fix $j$ before taking $b\to\infty$ and then let $j$ grow.
+For the two quantitative bounds take $j$ of order $(1+b)^{1/p}$
+and $1+b$, respectively, using the product rule.
+
+For the lower bounds use the arc
+$(P(t),(1-t^2)/(1+t^2),2t/(1+t^2))$. At depth $k$ reserve
+one small interval per direction of (U2). There $P$ is affine
+of positive slope through zero. By the axial contraction we can
+prescribe each axial coordinate while keeping the angular change
+below the strict margin. The intervals are disjoint across depths.
+\ifproofdetails
+\input{chapters/02-motion-bumps}
+\else
+The \derivation{02-motion-bumps}{choice of slopes} controls both
+derivatives and bit lengths. The height bound also holds for the
+sites in these constructions.
+\fi
+\end{proof}

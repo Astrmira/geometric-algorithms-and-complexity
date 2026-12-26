@@ -1,0 +1,196 @@
+\lead{Encoding allowable translations}
+
+A table has $S$ records $(a,b,c,z,t)$ in a free abelian group of finite rank, each with
+$M\ge2$ distinct allowable translations $v$. Both
+\[
+                F=b+c+z-a,\qquad I=F-a+t
+\]
+must be injective on the records. For each expression
+\[
+                    a,\quad 2a-t,\quad b,\quad c,\quad 2c-t,\quad z           \tag{T1}\label{eq:T1}
+\]
+at most $K$ values occur before translation, and at most $K$ after subtracting $v$ over
+all records and their translations. At this stage we put no separate bound on $t$. The
+geometric application places the velocity corresponding to $b$ at the smaller of two
+scales and needs just one of their squares.
+
+Let $(J,U)$ be integer valued with a finite rational law. Write $J=X_1+X_2+X_3$ with each
+$X_i$ determined by $J$. In bits put
+\[
+ \begin{aligned}
+ p&=H(U),& h&=H(U\mid J),& E&=\sum_i H(X_i),\\
+ d&=\tfrac13\sum_i\big(H(X_i-U)-H(X_i)\big),&
+ v_0&=\tfrac23p-d,& L&=h+v_0 .
+ \end{aligned}                                                        \tag{T2}\label{eq:T2}
+\]
+Suppose $p,v_0>0$. For an independent fair bit $D_0$ suppose
+\[
+       \sum_i H(2X_i+D_0-U)\le 3+\sum_i H(X_i-U).                    \tag{T3}\label{eq:T3}
+\]
+
+\emph{Entropy criterion.} For every $\beta>(E-H(J)+2p)/L$, some finite table satisfies $S M^\beta>K^4$.
+
+\lead{Conditional choices and marginal costs}
+
+We concatenate vectors in disjoint coordinates. Records and translations are multiplied
+independently. This preserves both injections and multiplies the cardinality bounds. For
+now we maintain separate budgets for the four columns $a,b,c,z$ before and after
+translation. For $a,c$ each budget must cover its second expression in \eqref{eq:T1} as
+well. We take the larger bound on the two cardinalities.
+
+Take $n$ divisible by the denominators of the joint law of $(J,D_0,U)$. Use all words of
+length $n$ with the prescribed counts of $(J,D_0)$, giving each word all $U$ words with
+the required joint counts. The latter number is independent of the ordering of the first
+word. A type with frequencies $P_s$ has $n!/\prod_s(nP_s)!$ words, with logarithm
+$nH(P)+O(\log n)$. Applying this within classes gives the conditional formula. Every image
+under a letterwise map also has a fixed type, which bounds its number of values.
+
+Use three independent stretches of length $n$, cyclically permuting the three summands.
+Put $N=3n$. At each letter set
+\[
+ a=t=0,\qquad (b,c,z)=(2X_i,\,2X_j+D_0,\,2X_k),\qquad v=2U .
+\]
+Both outputs equal $2J+D_0$, determining the original word. The logarithms of the record
+count and the number of translations per record are $N(H(J)+1)$ and $Nh$, respectively, up
+to $O(\log N)$. In the next display all logarithmic budgets are divided by $N$, up to
+$o(1)$, and $e_0=E/3$.
+\[
+\begin{array}{c|cc}
+  &\text{original}&\text{translated}\\ \hline
+ a&0&p\\
+ b,z\ \text{each}&e_0&e_0+d\\
+ c&e_0+1&e_0+1+d
+\end{array}
+\]
+Parity recovers $D_0$ in $c-v$. The translated second expression is $2(2X_j+D_0-U)$, whose
+average cost is covered by \eqref{eq:T3}. The sum of original budgets minus the log record
+count, in the same units, is $E-H(J)$.
+
+\lead{Three auxiliary words}
+
+Put $m=\lceil 2^{Np/3}\rceil$. Use three independent blocks, one for each choice of a
+distinguished column among $b,c,z$. With $x=2\mathbf e_r$ in the standard basis, choose
+\[
+        1\le r\le m,\qquad w\in\{0,1,2,3\}^m,\qquad w_r\ge2 .
+\]
+The distinguished column takes $w$, the remaining columns and $t$ take $x$, and the only
+translation is $v=x$. Both codes are $w+x$. The unique coordinate at least four determines
+$r$, and then $w$ is recovered. The distinguished column needs at most $4^m$ values at
+either end. When it is $c$, we also have
+\[
+         2c-t=2(w-\mathbf e_r),\qquad 2c-t-v=2(w-2\mathbf e_r),
+\]
+again with at most $4^m$ possibilities each. Every other column needs $m$ values before
+translation and one after.
+
+There are exactly $m4^m/2$ records per block. Thus the excess of the original log budgets
+over the log count is $2\log m+1$ per block, before normalization. All three blocks
+together reduce the translated cost relative to the original by $p$ in column $a$ and by
+$2p/3$ in each of the other columns. They add $2p$ to the normalized excess. The large
+terms $2m$ cancel exactly.
+
+\lead{Equalizing the budgets}
+
+Put $P=\lceil 2^{Nv_0}\rceil$. In a new coordinate let $a=-\alpha$, $0\le\alpha<P$, with
+the other entries zero. Use all translations $0\le v<P$. The codes are $\alpha,2\alpha$.
+Each expression for $a$ needs at most $P$ values before translation and $3P$ afterwards.
+The other columns acquire at most $P$ values each after translation. This block has zero
+original excess and adds $v_0$ to the normalized log translation count. The resulting
+translated costs minus the original ones are
+\[
+            p-p=0,\qquad d-2p/3+v_0=0\quad\text{(three times)},
+\]
+up to $o(1)$.
+
+Round the larger log budget at the two ends of each column up to $k_i$ bits, and let
+$k_*=\max_i k_i$. Give each column an independent integer of $k_*-k_i$ bits in its own new
+coordinate, using zero there for $t$ and all translations. Both outputs recover all four
+integers since their coefficients are nonzero. Setting $K=2^{k_*}$ adds exactly as many
+bits to the log count as to the total budgets. We have obtained
+\[
+    4\log K-\log S=N(E-H(J)+2p)+o(N),\qquad
+    \log M=NL+o(N).
+\]
+Taking one sufficiently large finite $N$ proves the criterion. This choice can be fixed
+independently of the eventual weak-net parameter.
+
+\lead{The eleven-row witness}
+
+
+Use row $J$ and column $U$ with the following counts, completing the positive rows by
+$n_{j,u}=n_{-j,-u}$. The sum is $100002$.
+
+\[
+\begin{array}{r|rrrrr}
+      &-2&-1&0&1&2\\ \hline
+ -5&1&4&0&0&0\\
+ -4&15&124&16&0&0\\
+ -3&54&1249&446&2&0\\
+ -2&65&4185&4173&59&0\\
+ -1&28&5764&16415&738&0\\
+  0&4&3347&26624&3347&4
+\end{array}                                                        \tag{Y1}\label{eq:Y1}
+\]
+Divide the entries by their sum. The three functions
+\[
+             X_i=\left\lfloor\frac{J+i-1}{3}\right\rfloor,\qquad i=1,2,3
+\]
+sum to $J$ on every row. All three can be correlated with the same translation, while
+there are still many choices of column words for a fixed row word.
+
+\lead{Rational verification}
+
+Use an independent fair bit $D_0$. All entropies are in bits. The table gives lower
+endpoints, with the next integer a strict upper endpoint in each row.
+
+\[
+\begin{array}{c|r}
+ X &\lfloor 10^9 X\rfloor \\ \hline
+ H(J)&2341433974\\
+ p=H(U)&1235789541\\
+ h=H(U\mid J)&1003024299\\
+ E=\sum_i H(X_i)&3062587978\\
+ Y=\sum_i H(X_i-U)&3674410978\\
+ Q=\sum_i H(2X_i+D_0-U)&6160673710\\
+ v_0=(2p-Y+E)/3&619918694\\
+ L=h+v_0&1622942994\\
+ E-H(J)+2p&3192733086
+\end{array}                                                        \tag{Y2}\label{eq:Y2}
+\]
+For an intermediate check, copy every cell once for each bit with its original count,
+giving a total of $200004$. The positive frequencies of $2X_1+D_0-U$ and $2X_2+D_0-U$ in
+increasing order of value are
+\[
+ \begin{gathered}
+ (16,943,22074,45641,71923,52950,5987,468,2),\\
+ (65,4733,20075,75129,75129,20075,4733,65).
+ \end{gathered}
+\]
+The third list reverses the first. For total $n$ and positive cell counts $m$ use $\log_2
+n-\sum_m(m/n)\log_2 m$, obtaining the conditional entropy by subtraction.
+
+To reproduce the rounding in \eqref{eq:Y2}, write every positive integer as $2^k x$ with
+$1\le x<2$. On $1\le x\le2$ set $y=(x-1)/(x+1)$. The logarithmic series and its geometric
+tail give
+\[
+     0\le\ln x-2\sum_{j=0}^{15}\frac{y^{2j+1}}{2j+1}
+           \le\frac{2y^{33}}{33(1-y^2)}.                            \tag{Y3}\label{eq:Y3}
+\]
+Use the same estimate at $x=2$ for the denominator. Round each binary logarithm outwards
+to multiples of $10^{-12}$ before taking the rational linear combinations in
+\eqref{eq:Y2}.
+
+\lead{Choosing the exponent}
+
+We have $p,v_0>0$, and $Q<3+Y$ with more than $0.51$ bits to spare. Finally,
+\[
+     \frac{E-H(J)+2p}{L}
+        <\frac{3192733087}{1622942994}<\frac{7869}{4000}.
+\]
+The entropy criterion now applies with $\beta=7869/4000$. The strict margin allows
+logarithmic overheads in the geometric realization. No optimality of the counts is
+assumed.
+
+The script
+\href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/5e258a477daf36cd111c3f4ad814f331c709dd071e3fb720623a665be9695728/experiments/handbook_20261223/position_entropy.py}{\texttt{position\_entropy.py}}
+checks the rational intervals and the auxiliary words through length six.

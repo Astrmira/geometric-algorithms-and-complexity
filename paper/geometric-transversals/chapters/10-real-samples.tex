@@ -1,0 +1,146 @@
+\subsection{A density near the boundary fixes the exponent}\label{sec:sample-body}
+A distribution can force a difficult family in its support even
+when the samples drawn from it are easy to hit. We now require
+every selected point to be one of the $N$ observations. A ball is
+heavy if it contains at least $r$ observations, and $R=N/r$.
+Write $\tau_{M,r}$ for the minimum size of such a net for the
+given set of radii $M$, with no restriction on centers.
+
+\begin{theorem}[Independent points in a convex body]\label{thm:boundary-law}
+Fix a compact convex body $K\subset\mathbb R^d$ with interior,
+$d\ge2$, and $\alpha>-1$. Let the observations be independent,
+possibly with different laws, supported on $K$. Suppose the average
+law $\mu$ has density comparable to
+$\operatorname{dist}(x,\partial K)^\alpha$ on its interior
+and no boundary mass. For any nonempty $M\subset[a,b]$ with
+fixed $0<a\le b<\infty$, put
+\[
+             \kappa=(d-1)/2,\qquad s=(d+1)/2+\alpha,\qquad
+             p=\kappa/s .
+\]
+For sufficiently large $R$, uniformly in the radius set,
+\[
+                   \mathbb E\tau_{M,r}\asymp R^p .
+\]
+For fixed $M$ the same two-sided bounds hold simultaneously for
+all integer thresholds with $R\ge R_0$, with probability at least
+$1-O(R_0^{-\xi})$ for some $\xi>0$. On this event a single order
+of the observed sites supplies all the nets as prefixes of size
+$O(R^p)$. Constants may depend on $K,d,\alpha,a,b$ and the density
+bounds.
+\end{theorem}
+
+In three dimensions the exponent $1/(2+\alpha)$ ranges over
+$(0,1)$. A positive bounded density gives the square root. Even
+a single fixed positive radius gives the lower bound. We restrict
+it to large $R$ because a given small radius may admit no heavy
+ball for $r$ near $N$.
+
+\begin{proof}
+For measurability, any fixed set of radii can be reduced to a
+countable dense subset together with its right-isolated members,
+also countable. A ball containing specified sites and avoiding
+other specified sites can be enlarged slightly without losing
+these properties. For each remaining radius feasibility of these
+finite comparisons is semialgebraic.
+
+\lead{A common subset and a common containing set}
+Write $n_V$ for the number observed in $V$. For a group of balls
+suppose $U\subseteq B\cap K\subseteq V$ and $\mu(U)\ge c\mu(V)$.
+If $n_V<r$ do nothing. Otherwise take one observation in $U$
+when possible and all observations in $V$ when $U$ is empty.
+The expected cost is
+\begin{equation}\label{eq:common-subset}
+                       O_c(\min(1,R\mu(V))).
+\end{equation}
+Indeed the activation probability is at most $\min(1,R\mu(V))$.
+Writing $\lambda=N\mu(V)$, the mean charge for an empty $U$
+is at most $\lambda\exp(1-c\lambda)$ by singling out each point
+in $V$ and requiring all others to miss $U$. For $\lambda<r/16$
+and $r\ge4$ the same conditioning and a binomial upper tail on
+the other points in $V$ give $O(\lambda\exp(-c' r))$. For $r<4$
+use $\lambda$ itself.
+
+\lead{One surface for all normal directions}
+For a center outside $K$ write it as $p_0+D n$, with nearest point
+$p_0$, outward unit normal $n$ and $D>0$. With radius $q=D+h$
+put $z(x)=\langle n,p_0-x\rangle$. Membership for $x\in K$ means
+\[
+                  \|x-p_0\|^2+2D z(x)\le h(2D+h).
+\]
+We may ignore $h\le0$ almost surely. The pair $(p_0,n)$ is encoded
+by $w=p_0+n$ on the boundary of $K+B(0,1)$. For a second such
+pair $(p_1,n_1)$, monotonicity of support gives
+\[
+ 0\le\langle n,p_0-p_1\rangle\le
+ \langle n-n_1,p_0-p_1\rangle,\qquad
+ \|p_0-p_1\|^2+\|n-n_1\|^2\le\|w-w_1\|^2.
+\]
+The boundary has a mesh of radius $t<1$ with $O_K(t^{1-d})$
+points. Indeed its radial function from an inball center is the
+reciprocal of a bounded Lipschitz gauge bounded away from zero
+on the unit sphere.
+
+For small dyadic $H$ group $H\le h<2H$ by a mesh of radius
+$\delta\sqrt H$, with small fixed $\delta$. Then $a/2\le D\le b$.
+At a mesh point $p_1+n_1$ take
+\[
+ V=\{x\in K:\|x-p_1\|\le C\sqrt H,\
+                 \langle n_1,p_1-x\rangle\le CH\},
+ \qquad U=p_1+\lambda_0(V-p_1).
+\]
+The support inequalities put $B\cap K$ in $V$ for fixed large
+$C$. In $U$ the distance to $p_0$ is at most
+$(\delta+\lambda_0 C)\sqrt H$ and $z(x)$ at most
+$(\delta^2+\lambda_0 C(1+\delta))H$. Small fixed $\delta$ and
+$\lambda_0$ therefore give $U\subset B\cap K$.
+
+Write $t(x)=\operatorname{dist}(x,\partial K)$. This is concave
+on $K$ as the infimum of support depths. For $\alpha\ge0$
+contraction gives $\mu(U)\gg\lambda_0^{d+\alpha}\mu(V)$.
+For $-1<\alpha<0$ let $m=\max_V t$. Contracting towards a deepest
+point shows $|\{x\in V:t(x)<u\}|\le d(u/m)|V|$ for $0<u<m$.
+Integration gives $\int_V t^\alpha\ll |V|m^\alpha$ whereas
+$\int_U t^\alpha\ge\lambda_0^d|V|m^\alpha$. Null sets have no cost.
+
+The mass of $V$ is $O(H^s)$. More generally the strip of depth
+$O(H)$ in any ball of radius $O(\sqrt H)$ has this bound.
+On each inner parallel surface the area in such a ball is
+$O_d(H^\kappa)$, by splitting according to the sign and largest
+coordinate of the unit normal and projecting onto the other
+coordinates. Each projection is one-to-one on the corresponding
+graph with area Jacobian at least $1/\sqrt d$ almost everywhere.
+Integrate against $u^\alpha$ by coarea, since the depth has
+gradient of length one almost everywhere. Hence the total expected
+cost from \eqref{eq:common-subset} is
+\[
+                  O\left(\sum_H H^{-\kappa}\min(1,RH^s)\right)
+                                      =O(R^p).
+\]
+For penetration bounded away from zero or centers inside $K$,
+a finite number of constant-size groups suffices. Indeed each
+such ball contains the intersection of $K$ with a fixed-radius
+neighborhood of its nearest point in $K$. Take a sufficiently
+fine fixed mesh of $K$, using smaller neighborhoods there for
+$U$ and all of $K$ for $V$.
+
+\lead{Disjoint caps at just one radius}
+A positive-area subset of the boundary admits interior tangent
+balls of some fixed radius, by the rolling estimate of Sch\"utt
+and Werner \cite{SWFloating}. Choose $q\in M$. By the same local
+area bound take $\gg H^{-\kappa}$ such points $p_0$ separated
+by more than $2\sqrt{2bH}$. The radius-$q$ balls centered at
+$p_0+(q-H)n$ cut disjoint caps out of $K$. Each cap contains
+a cylinder of tangential radius $c_0\sqrt H$ between inward
+depths $H/3$ and $H/2$ from its support plane. Indeed for small
+$c_0$ this cylinder is inside the tangent ball with clearance
+at least $H/8$, and inside the test ball by its quadratic
+inequality. Thus its actual depth in $K$ lies between $H/8$
+and $H/2$. Each cap has mass $\gg H^s$. Take
+$H=(C_0/R)^{1/s}$ to get expected occupancy at least $8r$.
+Each cap is heavy with probability bounded below, and different
+heavy caps require different observed sites. This proves the
+expectation lower bound.
+
+\input{chapters/10-simultaneous-sample}
+\end{proof}

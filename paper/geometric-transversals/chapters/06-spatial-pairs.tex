@@ -1,0 +1,113 @@
+\lead{Directed balancing along a chord}
+
+Let $U,V$ be disjoint lists in the two bands of sizes $u,v\ge2$, respectively. Either band
+can play the first role. For $a\in U,b\in V$ subtract the affine interpolants in $x$
+through $a,b$ from $y,z$, leaving $Y,Z'$. Their common zero set is the line $ab$. Omit
+$a,b$. A pair of opposite $Y$ signs has a unique interior balance point with $Y=0$.
+Require at least one member of each pair to lie in $U$. Two allowed balance points with
+opposite $Z'$ signs yield, by one more segment, a point on the line $ab$ whose abscissa
+lies between theirs.
+
+\textbf{Directed count.} Among pairs $(a,b)$ for which $V\setminus\{b\}$ has both $Y$ signs, at most
+\[
+                        3(u+v)+2v(v-1)                               \tag{H12}\label{eq:H12}
+\]
+fail to supply these two balance points.
+
+Indeed all remaining $Y$ are nonzero and the ratios $s=Z'/Y$ are distinct by general
+position. The sign at a balance point is the sign of $s_+-s_-$. At least one pair is
+allowed. In case of failure reflect $Z'$ if necessary so every allowed difference is
+positive. If all differences, including those within $V$, are positive, a plane $Z'=sY$
+with $s$ strictly between the negative-side and positive-side ratios exposes the edge
+$ab$. Planarity gives at most $3(u+v)$ such edges.
+
+Otherwise some $c,d\in V\setminus\{b\}$ have $Y_c>0>Y_d$ and $s_c<s_d$. Each remaining
+$w\in U$ satisfies $s_w>s_d>s_c$ on the positive side and $s_w<s_c$ on the negative side.
+Thus the plane $Z'=s_cY$ through $a,b,c$ has all other $U$ strictly on one side. For fixed
+$b,c$, the triangle $abc$ is incident to the edge $bc$ in the hull of $U\cup\{b,c\}$. Its
+two incident facets allow at most two choices of $a$, regardless of the reflection. This
+gives the other term in \eqref{eq:H12}.
+
+\textbf{A common sample.} Take $u=10^{11},v=10^4$. With $A$ first, sample $u$ labels in
+each sufficiently large block of $A$ and $v$ in $B$, uniformly without replacement within
+each sample, independently across samples. For independent uniform queries $a,b$ in $A,B$,
+remove $a$ from its block sample if present and otherwise remove the last random entry.
+Insert $a$ to form $U$ and do the same for $b,V$. Conditional on the unordered lists and
+the block, the marked pair is uniform on $U\times V$. At most two $b$ are extreme in slope
+from $a$. Adding this exception to \eqref{eq:H12} bounds the failure probability for a
+large block by
+\[
+                          5/v+(3+2(v-1))/u.
+\]
+All witnesses other than the marked pair come from the common samples. Repeat
+independently with $B$ first. The union $W_*$ of the samples has size $O(M)$. The small
+blocks cost at most $2uM/\min(|A|,|B|)=o(1)$, since $k>R$. The two sampling failure bounds
+sum to less than $.002$.
+
+Require every other far label $b'$ to satisfy $|\theta(a,b')-\theta|\ge H_B$ in the first
+direction. In reverse require every other far $a'$ to satisfy $|\theta(a',b)-\theta|\ge
+H_A$ and \eqref{eq:H3} with $w=a'$. Before any conditioning, the additional loss is at
+most $v(4q+4p+5q)$ by the quantile definitions and \eqref{eq:H3}, allowing for exclusion
+of the marked label. These far samples can be defined even for queries in small near
+blocks. By \eqref{eq:H11} and averaging, fix common samples such that at least half of all
+actual pairs pass all requirements.
+
+\textbf{Prescribing a point.} For every successful query and every choice
+\[
+            L_A\le r_A\le H_A,\quad L_B\le r_B\le H_B,\qquad
+            h=r_A/r_B,\quad x_t=x_a+1000h(x_b-x_a),
+\]
+we have $h\le1/D$. In the first direction near labels have $|Y|\le2r_A$ and $x\le
+x_a+10h$, while far labels have $|Y|\ge r_B$. Each allowed balance point gives a far label
+weight at most $2h$, so lies to the left of $x_t$.
+
+In reverse, near labels $w$ have $|Y_w|\le 2\cdot10^{-6}r_B$ and $x_w-x_t>.99$. Far labels
+$a'$ satisfy $|Y_{a'}|\ge r_A$ and, by \eqref{eq:H3}, $|Y_{a'}|\ge r_B|x_{a'}-x_a|$. Thus
+the ratio of far to near weights satisfies
+\[
+       \frac{|Y_w|}{|Y_{a'}|}(x_t-x_{a'})_+
+                     \le 2\cdot 10^{-6}(1002+1)<.01 .
+\]
+All allowed balance points lie to the right. Each direction supplies both signs of $Z'$,
+yielding a point of the common hull on the line $ab$ on the prescribed side. Consequently
+\[
+                      a+1000h(b-a)\in\operatorname{conv}W_*           \tag{H13}\label{eq:H13}
+\]
+by convexity. The two auxiliary points on the line need not themselves belong to the segment $[a,b]$.
+
+\lead{Charging only two labels}
+
+At each successful pair the closed slope annuli with radii $[L_A,H_A]$ and $[L_B,H_B]$
+contain at least $p|A|, q|B|$ actual labels respectively. Restricted to their bands and
+pulled back, they are sign ranges covered by the first recursive selection. Thus some
+representatives $u_0,v_0\in Z$, possibly outside $S$, give eligible radii
+\[
+          r_A=|\theta(u_0,b)-\theta(a,b)|,\qquad
+          r_B=|\theta(a,v_0)-\theta(a,b)|.
+\]
+
+For each possible choice preselect a strong net on \emph{all} input pairs in the bands for the ranges
+\[
+              r_B>0,\qquad a+1000(r_A/r_B)(b-a)\in T ,
+\]
+where $T$ ranges over hulls of at most four points. This has bounded VC dimension by
+clearing denominators on each sign piece, including affine equalities for
+lower-dimensional simplices. Store the images of the pairs under the displayed map, and
+invert the chart.
+
+By Carathéodory's theorem, $\operatorname{conv}W_*$ is covered by $O(M^4)$ such simplices
+contained in $K$. By \eqref{eq:H13}, pigeonholing successful pairs by representatives and
+one covering simplex gives some range containing at least
+\[
+                          c k^2/(|Z|^2 M^4)
+\]
+pairs for an absolute $c>0$. This is the threshold used for the pair nets. It costs $R^2
+E^{O(1)}$ on at most $n^2$ pairs for each of $E^{O(1)}$ choices. It hits $K$ without
+enumerating the unknown $W_*$, the true centers or either true sublist.
+
+The middle and oblique sections and the pair nets together have local cost $R^2 E^{O(1)}$.
+Summing the recurrence and undoing the perturbation proves the bound for lists.
+
+The same bound holds for every finitely supported probability measure. Use repeated labels
+for rational weights and approximate real weights on the same support within $1/(2R)$ in
+total variation, taking parameter $2R$.

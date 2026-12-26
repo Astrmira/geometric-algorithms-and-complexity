@@ -1,0 +1,73 @@
+\lead{How much can a different table save?}
+For the tables of \eqref{eq:T1} let $\gamma$ be the infimum of
+$(4\log K-\log S)/\log M$. Split the six expressions into the
+four columns $\{a,2a-t\},\{b\},\{c,2c-t\},\{z\}$. For any finite
+integer law on the record $X=(a,b,c,z,t)$ and translation $v$, put
+\[
+  h_0=H(v\mid X),\quad J_0=\min(H(F),H(I)),\qquad
+  C_i=\max_{u\text{ in column }i}\max\{H(u),H(u-v)\}.
+\]
+The codes need not be injective for this law.
+
+\begin{proposition}[The price of the common translation]\label{prop:translation-price}
+One has
+\[
+  \gamma=\inf_{h_0>0}\frac{\sum_i C_i-J_0}{h_0},
+  \qquad
+  \frac{13}{8}\le\gamma<\frac{3192733087}{1622942994}.
+\]
+Rational probabilities suffice.
+\end{proposition}
+
+\begin{proof}
+Sample records and then their translations uniformly in a finite
+table. One integer linear form can preserve the finitely many
+required distinct values, by avoiding finitely many hyperplanes.
+Thus the infimum over laws is at most $\gamma$.
+Conversely approximate the probabilities by rationals and take
+words of the prescribed joint type at length $n$. Every record
+word has $M$ translation words with
+$\log M=nh_0+O(\log n)$. Regard the record words as edges
+between their $F$ and $I$ words. Coordinate permutations act
+transitively on each side. Counting edges with multiplicities
+in this biregular graph verifies Hall's condition on the smaller
+side. Retain a matching saturating that side, with all translations.
+Then $\log S=nJ_0+O(\log n)$. For each column choose an integer
+logarithmic budget $k_i=nC_i+O(\log n)$ bounding all its image
+sizes in bits. Pad it with $k_*-k_i$ private free bits on a new
+axis, $k_*=\max_i k_i$, with $t,v$ zero there. Both codes have
+nonzero coefficient on each private axis. This multiplies the
+record count by $2^{4k_*-\sum k_i}$ with $K=2^{k_*}$.
+Taking limits proves the equality.
+
+The strict upper bound follows from the preceding explicit law.
+For the lower bound write $(A,B,C,Z,V)=(a,b,c,z,v)$,
+$P=B-V,Q=C-V,R'=Z-V,D=V-A$ and $h=H(V\mid A,B,C,Z)$.
+We use
+\begin{equation}\label{eq:second-translation}
+\begin{split}
+ 24H(F)+39h\ \le\ &6H(A)+18H(D)+11(H(B)+H(C)+H(Z))\\
+                   &+13(H(P)+H(Q)+H(R')) .
+\end{split}
+\end{equation}
+As $h\ge h_0$ and $H(F)\ge J_0$, division by $24$ gives the
+claimed lower bound. In fact if $F$ distinguishes the records
+and record $s$ has $m_s$ distinct translations, weight the
+records proportionally to $m_s^{13/8}$ and choose a translation
+uniformly given the record. Then
+$\sum_s m_s^{13/8}\le K^4$. No restriction on the second code
+is needed for this inequality.
+\ifproofdetails
+\input{chapters/06-entropy-certificate}
+\else
+The certificate for \eqref{eq:second-translation} draws a second
+conditionally independent translation, adds conditional entropy
+and mutual information inequalities and groups terms by their
+integer row lattices.
+\sources{The \derivation{06-entropy-certificate}{complete entropy sum}
+specifies all the coefficients for this step.}
+\fi
+\end{proof}
+
+This price limits the position table. It does not bound the size
+of a weak net for arbitrary planar samples from above.

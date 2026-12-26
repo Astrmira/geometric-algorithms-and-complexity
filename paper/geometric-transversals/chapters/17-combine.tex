@@ -1,0 +1,70 @@
+\lead{Composing the operations}
+
+Take $0<\epsilon<\alpha\gamma/(4(C+1))$. Choose $s$ for B and fix its constants. Set
+$a=s^{-\gamma}<1$ and $l=s^\epsilon>1$. Choose $t$ sufficiently large for A, and put
+\[
+ k=\left\lceil\frac{(C+1)\log t}{\gamma\log s}\right\rceil,\qquad H=t s^k .
+\]
+Use A once and B exactly $k$ times. Divide the two evolving quantities by the cumulative
+growth factor to power $d-1$. On the part coming from the starting state the B matrix has
+power
+\[
+ \begin{pmatrix}a&B_s\\0&l\end{pmatrix}^{k}
+ =\begin{pmatrix}a^k&B_s(l^k-a^k)/(l-a)\\0&l^k\end{pmatrix}.
+\]
+Iterated conditional expectation therefore bounds the normalized coefficient of the
+starting $F$ in the final size by
+\[
+          a^kt^C+\frac{B_s}{l-a}l^kt^{-\alpha}
+             \le t^{-1}+\frac{B_s l}{l-a}t^{-3\alpha/4}.
+\]
+Choose $t$ large enough that this is at most $1/2$. Only constants fixed before $t$ occur
+here. All additive terms have a fixed number of steps left. If the remaining factor is
+$h_*$, then $h_*^{d-1}U(p)\le U(h_*p)$. Hence there is a deterministic path through the
+finite experiment with
+\[
+                     F_{\rm end}\le \tfrac12 H^{d-1} F+B_H U(Hq).
+ \tag{C14}\label{eq:cut-phase-14}
+\]
+We choose a path by its final size alone. Each intermediate state is valid, since the next
+generic input already satisfies its quota. Every final state has $Y_{\rm end}\le d F_{\rm
+end}$.
+
+\lead{Endpoints and limits}
+
+Fix $p_0>0$ small enough for all quota and probability restrictions above, also for the
+initial sample below. If $p=r/n\le p_0$, let $j=\lfloor\log_H r\rfloor$ and
+$u_0=r/H^j\in[1,H)$. In the whole window $W$ start with the initial sample at rate
+$c_d(u_0/n)\log(2H)$. The sampling argument applies with $h=H$ since $n\le H/(u_0/n)$. A
+successful sample has at most $8c_d H\log(2H)$ members. Subdivide its chambers by flags and
+choose the next generic input as before. This gives a state of bounded size with quota
+$n/u_0$.
+
+Iterate \eqref{eq:cut-phase-14} exactly $j$ times. The initial contribution is
+$O_d(r^{d-1})$. For $p_i=H^i u_0/n$, the contribution created in block $i$ is at most
+\[
+       B_H 2^{-(j-i)}H^{(j-i)(d-1)}U(p_i)\le B_H 2^{-(j-i)}U(p).
+\]
+Their sum has order $U(p)$.
+
+If $p>p_0$ and $p_0 n\ge1$, first construct the partition at $r_0=p_0 n$. In each cell cut
+by the supports of all labels meeting the interior, at most $1/p_0$ of them, and subdivide
+by flags. This costs a fixed factor and removes all interior hits. If $p_0 n<1$ do this in
+$W$ itself.
+
+For a sequence of shrinking input neighborhoods take the partitions obtained for the final
+inputs in those neighborhoods. The bound is uniform, since all intermediate common-point
+counts were bounded by the target $m$. Pass to a subsequence with a fixed number of
+simplices and convergent vertex lists in $W$. Every point of $W$ is covered
+by at least one limit, by passing to a further subsequence for that point. The finite
+union of the full-dimensional limits is closed and contains the dense complement of
+the degenerate limits. Its members have disjoint interiors since any shared interior
+point would be interior to both approximants for large indices. If a target simplex meets
+the interior of a limit cell, the same convex combination of its perturbed vertices lies
+inside the approximating cell eventually. Thus the quota holds on the target as well.
+
+Finally take cones from an interior point of $W$ over its facets and retain their closed
+portions beyond the facets. Each is a fixed-complexity pointed polyhedron. Homogenize each
+to a pointed cone in one higher dimension, triangulate a bounded transverse section and
+intersect the resulting simplicial cones with the original affine chart. This adds $O_d(1)$
+unbounded simplices with no input conflicts. This proves the cutting bound.

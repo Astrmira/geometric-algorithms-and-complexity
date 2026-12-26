@@ -1,0 +1,45 @@
+Orient each incidence from its row to its variable. A label $a_e$
+in $\mathbb Z/L\mathbb Z$ joins sheet $s$ to sheet $s+a_e$.
+A simple lifted cycle projects to a cyclically nonbacktracking
+closed walk of signed label sum zero. Require a nonzero sum on
+every such base walk of positive length less than $3g$.
+
+No listed walk has signed traversal counts all zero as integers.
+Otherwise every used edge would be traversed in both directions.
+The connected support has minimum degree two and cannot be just
+a cycle. It contains either two edge-disjoint cycles or a theta
+graph. Indeed remove one cycle. If the remainder is a forest,
+a nontrivial tree supplies a path between two cycle vertices,
+since no leaf off the cycle is possible. The three cycles of the
+theta graph use each edge twice, so the support has at least
+$3g/2$ edges in either case. This contradicts length below $3g$.
+
+An edge occurs with nonzero coefficient in only $O(2^{5g/2})$
+distinct conditions. Rotate to put one occurrence first, allowing
+both directions. A suffix of length $\floor{(g-1)/2}$ returning
+to the start is unique if it exists, since two such paths would
+give a shorter cycle. There are at most two choices per remaining
+step. Sum the resulting geometric progression over lengths.
+This is polynomial in the part size by tree growth up to half
+the girth.
+
+Put a perfect matching on the diagonal by Hall's theorem. Choose
+a prime $L>3g$ exceeding the per-edge bound by at least two,
+of the stated order by Bertrand's postulate. Assign the off-diagonal
+labels first, then the matching labels in order. When a sum is
+completed it rules out one residue. With $\zeta$ a primitive
+$L$th root of unity, use entries $\zeta^{a_e}$ on the incidences,
+zero elsewhere. At diagonal $i$ also require the leading minor
+of order $i$ to be nonzero. It is affine in this entry with
+coefficient the preceding nonzero minor, so this excludes at most
+one further choice. The test is exact by reducing the monomial
+determinant modulo $1+t+\cdots+t^{L-1}$. For example interpolate
+at $i(L-1)+1$ consecutive integers starting at zero. The entries,
+determinants and interpolation denominators have polynomial bit
+length by the degree bound and the permutation formula.
+
+Every nonconstant Fourier block is obtained by replacing $\zeta$
+by $\zeta^j$, $1\le j<L$. These conjugate determinants are nonzero.
+The trivial block is the original incidence matrix. A shortest
+base cycle has nonzero total label and therefore generates all
+sheets, proving connectedness.

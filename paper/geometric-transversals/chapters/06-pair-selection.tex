@@ -1,0 +1,89 @@
+\lead{Selecting pairs on different parts of one plane}
+Let a finite list of real point labels have measure $\lambda$ of total mass $w$, with mass
+at any one location at most $\omega$. Allow repeated locations. Color ordered pairs
+arbitrarily by the powers of two $1\le Z\le(r/\omega)^2$ and write $M_Z$ for the product
+mass of color $Z$. For a plane $F$ delete a fixed line of maximum $\lambda$-mass in it,
+leaving a set of labels $P_F$ of mass $\sigma(F)$. At each of finitely many planes specify
+any finite collection of subsets $T$ of its labels. Assume
+\[
+ \begin{gathered}
+       r/2\le\lambda(T)\le 2r,\qquad
+       \lambda(T\cap l)\le\gamma r\quad\text{for every line }l,\\
+       \omega\le c r,\qquad w\omega^2\le r^3,                        \tag{ZP1}\label{eq:ZP1}
+ \end{gathered}
+\]
+where $c,\gamma$ are sufficiently small absolute constants.
+
+One can retain for each $T$ a set of ordered pairs from $T\cap P_F$, of distinct locations
+and of product mass at least $c' r^2$. For a fixed plane $F$ write $U_F(Z)$ for the union
+of all its retained pairs of color $Z$. For every $L\ge1$ the same choices satisfy
+\[
+ \sum_{F:\,\sigma(F)\le Lr}(\lambda\times\lambda)(U_F(Z))
+     \ll L^{2/3} M_Z(1+\omega w Z^{1/30}/r^2),                     \tag{ZP2}\label{eq:ZP2}
+\]
+\[
+ \sum_{F:\,\sigma(F)> Lr}(\lambda\times\lambda)(U_F(Z))
+     \ll w^2(1+\omega w/(Lr)^2).                                   \tag{ZP3}\label{eq:ZP3}
+\]
+In \eqref{eq:ZP3} one can even sum the left side over all colors. Indeed it is bounded by
+the sum of $\sigma(F)^2$, so \eqref{eq:ZP3} follows from Lemma~\ref{lem:flat-moment}.
+
+\lead{Choosing directions with limited mass}
+
+Fix $T$ on $F$. Put $Q=T\cap P_F$, so $\lambda(Q)\ge (1/2-\gamma)r$. Call a
+distinct-location pair in $Q$ usable if its line $l$ satisfies both
+\[
+        \lambda(Q\cap l)\le D\omega,\qquad
+        \lambda(P_F\cap l)\le D'\omega L_F^{2/3},
+        \qquad L_F=\max(1,\sigma(F)/r),                              \tag{ZP4}\label{eq:ZP4}
+\]
+for large absolute $D,D'$ chosen in that order.
+
+Pairs at the same location cost at most $2r\omega$. For the first condition use the
+weighted rich-line bound of Lemma~\ref{lem:flat-moment} on $Q$. At any doubling level
+$v\ge D\omega$ there are $O(r/v+\omega r^2/v^3)$ lines of mass in $[v,2v)$. Multiplication
+by $4v^2$ and summation up to $\gamma r$ bound the discarded pair mass by
+$C(\gamma+1/D)r^2$.
+
+For the second condition write $s=\sigma(F)$ and $v=D'\omega L_F^{2/3}$. There are
+$O(s/v+\omega s^2/v^3)$ lines of mass at least $v$ on $P_F$. On each such line the pairs
+passing the first condition cost at most $(D\omega)^2$. This gives a total at most
+\[
+     C D^2\left(\frac{r\omega L_F^{1/3}}{D'}+\frac{r^2}{(D')^3}\right).
+\]
+Here $\omega L_F^{1/3}\le r$ by \eqref{eq:ZP1}, using $\omega/r\le1$ and
+$w/r\le(r/\omega)^2$ when there are any specified sets. With small $c,\gamma$ and large
+$D,D'$ a constant times $r^2$ remains.
+
+For each first label $x$ and each color $Z$, discard its usable pairs of that color if
+their second labels have mass below $\eta r Z^{-1/60}$. The cost over all $x,Z$ is at most
+$2\eta r^2\sum_Z Z^{-1/60}$. Fix a sufficiently small absolute $\eta$ to leave at least
+$c'r^2$ on $T$. This specifies all choices, independently of $L$.
+
+\lead{Projecting once for a given first label}
+
+Fix $x,Z$. Write $d_x$ for the mass of all second labels of color $Z$ from $x$ at
+locations different from that of $x$. Project them from $x$ to the projective space of
+directions. At each direction put its full mass truncated to $D\omega$, obtaining a
+measure of total mass at most $d_x$.
+
+Each plane $F$ with a retained pair from $x$ in color $Z$ gives a distinct line of
+directions carrying at least $u=\eta r Z^{-1/60}$. Indeed the contributing set $T$
+supplied that much mass of second labels, and the first inequality of \eqref{eq:ZP4}
+ensures that the truncation retains at least their mass in each direction. We claim that
+the sum of truncated line masses over these lines is
+\[
+                             O(d_x+\omega d_x^2/u^2).                \tag{ZP5}\label{eq:ZP5}
+\]
+
+In fact $u/\omega\ge\eta(r/\omega)^{29/30}\ge2D$ upon choosing $c$ in \eqref{eq:ZP1}
+sufficiently small after the other constants. Deleting a heaviest direction therefore
+leaves at least half the line mass. The claim follows from the weighted first moment of
+Lemma~\ref{lem:flat-moment}, after normalizing by $d_x$ if it is positive.
+
+For each direction the union of all retained second labels on a given plane with
+$\sigma(F)\le Lr$ has mass at most $D'\omega L^{2/3}$ by the second inequality of
+\eqref{eq:ZP4}. It is also at most the untruncated mass of that direction. Thus it costs
+at most $C L^{2/3}$ times the truncated mass. Sum \eqref{eq:ZP5} over $x$ with weights
+$\lambda_x$. Since $\sum_x\lambda_x d_x\le M_Z$ and $d_x\le w$, this proves
+\eqref{eq:ZP2}.

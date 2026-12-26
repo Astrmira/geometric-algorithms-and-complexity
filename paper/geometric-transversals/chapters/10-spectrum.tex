@@ -1,0 +1,105 @@
+\lead{Which radii give the same table?}
+For a finite set $P\subset\R^3$ let $\mathcal D$ consist of the
+circumradii of its affinely independent subsets in their affine
+hulls, including zero for singletons. Put $Q_*=\max\mathcal D$.
+Write $\mathcal B_q(P)$ for the traces of closed balls of exact
+radius $q>0$.
+
+\begin{theorem}\label{thm:radius-spectrum}
+Each nonempty proper ball trace occurs on one interval of radii,
+with finite endpoints in $\mathcal D$. A finite upper endpoint is
+excluded. A positive lower endpoint is included precisely when
+the smallest enclosing ball of the trace excludes all outsiders.
+Thus any prescribed radius set needs only one of its values per
+occupied gap of $\mathcal D$ and each occupied critical value.
+
+All $\mathcal B_q(P)$ for $q>Q_*$ equal one family $\mathcal E$.
+None for $q<Q_*$ equals it. At $q=Q_*>0$ equality holds precisely
+when every maximizing simplex has its circumcenter in its relative
+interior and no further site on its circumsphere.
+\end{theorem}
+\begin{proof}
+For a trace $S$, the coordinates $(c,z)$ with $z=q^2-|c|^2$
+satisfy
+\[
+        |p|^2-2p\cdot c\le z<|w|^2-2w\cdot c
+        \qquad(p\in S,\ w\notin S).
+\]
+Their feasible set is convex and the radius is continuous there,
+allowing zero before intersecting with the positive axis.
+Any proper trace can increase its radius slightly.
+
+For the infimum fix a farthest insider $i$ and take the polyhedron
+$|p-c|\le|i-c|\le|w-c|$ for the indicated pairs. Use only pieces
+with a witness strict across the two classes. Project $i$ to this
+polyhedron. The projection $x$ can be approached along the segment
+to the strict witness. Active normals come from bisectors through
+the same pivot $i$. A basis of them gives, together with $i$, an
+affinely independent set whose circumcenter is $x$, since $x-i$
+lies in their span. The same argument without outsiders handles
+the full trace. Attainment with strict outsider slack requires
+the unconstrained enclosing radius, since otherwise moving toward
+its center improves the radius. For a finite supremum reverse
+the roles, fixing a nearest outsider. The open order cell must
+be bounded since centers tending to infinity force radii tending
+to infinity. The distance to this outsider is maximized at a
+vertex of its closed piece. Three independent active bisectors
+with this pivot give the required circumradius. The value can
+be approached from the strict side. This proves stabilization.
+
+For sharpness let $o=\sum_i\lambda_i p_i$ be the circumcenter
+of a maximizing simplex in barycentric coordinates. Then
+\[
+       \sum_i\lambda_i|p_i-c|^2=Q_*^2+|o-c|^2 .
+\]
+With nonnegative coefficients a smaller radius misses the full
+trace. With negative coefficients choose a strict halfspace
+containing the positive support and excluding the negative one.
+Its trace belongs to $\mathcal E$ since distant balls realize
+every strict halfspace pattern. The identity forces $q>Q_*$.
+\ifproofdetails
+\input{chapters/10-spectrum-end}
+\else
+The \derivation{10-spectrum-end}{equality argument} uses the
+signs of the multipliers in the projection above.
+\fi
+\end{proof}
+
+At rational coordinate height $2^B$ the squared critical values
+have $O(B+1)$ bits by their Gram systems. The onset can still
+grow exponentially. Take three unit-circle sites in $z=0$
+enclosing zero strictly and one at $(0,0,2^{-B})$. All triangle
+radii stay bounded, and the tetrahedron has radius
+$(1+2^{-2B})2^{B-1}$ with its center outside the simplex.
+
+\lead{Reducing the eventual family to halfspaces}
+Apart from the trivial traces, $\mathcal E$ consists exactly of
+traces with unbounded open center cell. Each such cell admits a
+ray from a strict witness, by the recession inequalities.
+Choose a common large $T$ so every such ray meets a face of
+$[-T,T]^3$ and the six face planes avoid all bounded cells.
+On $c_j=\pm T$ map $p$ to
+$(p_i,p_k,|p|^2\mp2Tp_j)$, where $i,k$ are the other axes.
+The six families of lower halfspace traces give exactly
+$\mathcal E$. Indeed the slopes give the two free center coordinates,
+and a nonempty strict cut determines a positive squared radius.
+Vertical strict cuts can be tilted on a finite list.
+
+There is also a single representation at additive cost four.
+For full-dimensional $P$, choose any tetrahedron of sites and an
+interior point as origin. On
+\[
+                      X_\alpha(p)=p/(1+\alpha |p|^2)
+\]
+for all sufficiently small $\alpha>0$, ordinary halfspaces have
+exactly the traces in $\mathcal E$ among those missing the four
+vertices. Thus their minimum strong-net sizes differ by at most
+four simultaneously for all thresholds. On the original sites
+a trace and its complement both belong to $\mathcal E$ precisely
+for halfspace traces, by subtracting two strict power tests.
+\ifproofdetails
+\input{chapters/10-one-chart}
+\else
+The \derivation{10-one-chart}{single representation and facet
+restriction} include boundary degeneracies.
+\fi

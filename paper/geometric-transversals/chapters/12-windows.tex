@@ -1,0 +1,94 @@
+\lead{The cost of covering an entire window}
+Use $L=\ln N$ temporarily, in place of a critical length.
+The double logarithm below concerns the number of stored tables.
+It does not count selected labels within a table.
+
+\begin{theorem}\label{thm:menu-window}
+For $N\ge2$, fixed $C\ge1$, $0<\eta<1$ and every integer
+window $1\le u\le v\le N$,
+\[
+ K_\eta([u,v])\asymp_{C,\eta}
+ 1+\ln\frac{\ln(2+v/L)}{\ln(2+u/L)} .
+\]
+Uniformly for $1\le C\le C_0$ and $0<\eta\le\eta_0(C_0)$,
+$K_\eta([1,N])\asymp_{C_0}1+\eta\ln(2+L)$.
+The best fraction attainable on $[1,N]$ with exactly one table is
+\[
+       \asymp_{C_0}\frac{1+(C-1)L/\ln(2+L)}{1+L}.
+\]
+In particular at $C=1$ going from one table to two raises the
+order from $1/\ln N$ to $1/\ln\ln N$ as $N$ grows.
+\end{theorem}
+\begin{proof}
+Let $D$ count layers. Selecting every $q$th label leaves at most
+\[
+    D+\sum_j\min(q,m_j)\le D+CLq/\ln q\qquad(q\ge5)
+\]
+labels in any missed query. Indeed $m/\ln m\le q/\ln q$ for
+integers $2\le m\le q$ and $q\ge5$. Conversely, for $h$ identical
+partitions into blocks of length $m$ and a remainder, $t$ selected
+sites leave at most $t+\ceil{N/m}$ gaps of total length $N-t$.
+Assign the largest $h$ gaps to different layers, or take them all
+if fewer. Thus
+\begin{equation}\label{eq:menu-gaps}
+      \tau_r\ \ge\
+ \min\left\{N-r+1,\frac{hN-r\ceil{N/m}}{r+h}\right\}.
+\end{equation}
+
+For $x=\ln(r/L)$ from a large constant to a small multiple of $L$,
+these estimates give $H(r)\asymp CLN/(rx)$. A table attaining
+fraction $\eta$ must have $\Omega(\eta CL/x)$ layers with
+$\ln m_j\ge x/2$. The remaining layers and singletons contribute
+at most $D(e^{x/2}+1)\le r/4$, and for $w>0$ such large layers
+a spacing of $\floor{r/(2w)}$ suffices. Hence every successful
+scale consumes $\Omega(\eta CL)$ of the integral
+\[
+ \int_0^\infty\#\{j:\ln m_j\ge y\}\,dy=\sum_j\ln m_j\le CL
+\]
+over $[x/4,x/2]$. Geometrically separated $x$ give disjoint
+charges. Conversely, within a sufficiently short multiplicative
+window in $x$, identical partitions attain any prescribed fixed
+fraction below one.
+\ifproofdetails
+\input{chapters/12-storage}
+\else
+The \derivation{12-storage}{rounding and endpoint estimates}
+give the first assertion and the construction for varying $\eta$.
+The additional constraint with one table comes from $r=N$.
+A query covering all labels forces one layer to have length
+$\Omega(N/L)$, leaving only $(C-1)L+O(\ln(2+L))$ logarithmic
+capacity for the other scales.
+\fi
+\end{proof}
+
+\lead{Separating intervals without counting overlaps}
+Let $k$ slots each allow any one member of a family of intervals
+closed under taking subintervals, including the empty choice.
+All slots act independently on one order. Write $T_r$ for the
+least cost, over integer budgets $g_j\ge0$, $\sum_j g_j\le r-1$,
+of hitting every interval in slot $j$ longer than $g_j$.
+For fixed budgets this is ordinary interval piercing.
+\begin{lemma}\label{lem:slots}
+For hitting the actual unions one has
+\[
+                 \tau_r\le T_r\le\tau_r+k(k-1).
+\]
+\end{lemma}
+\begin{proof}
+The upper bound on the length of any missed union gives the
+first inequality. Take an optimal hitting set for unions. For
+each slot take the largest positive length $g_j$ admitting $k$
+disjoint unhit intervals of that length, or zero if none exists.
+One interval from each positive slot can be chosen disjointly.
+Among all remaining candidates take the one ending first and
+discard its slot. Any intersecting candidate from another slot
+contains that endpoint, so at most one is lost there. Continue.
+The union misses the hitting set, proving $\sum g_j<r$.
+Within each slot fewer than $k$ disjoint unhit intervals can
+exceed its budget, by truncation. Greedy interval piercing adds
+at most $k-1$ points per slot.
+\end{proof}
+Count a free singleton as a separate slot. With $D=O(\log N)$
+layers the error is $O(\log^2 N)$ even for unaligned partitions.
+It need not vanish exactly. With $k=N=r$ singleton slots,
+$\tau_r=1$ but $T_r=N$.

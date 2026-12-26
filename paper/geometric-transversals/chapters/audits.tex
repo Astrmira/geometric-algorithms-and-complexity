@@ -1,4 +1,3 @@
-
 \section{Rational weights for the useful-draw bound}\label{sec:weights}
 For each $K$, the entries below give $n,T$, followed by the sequence of $R_t$ for $t=m-1,\ldots,T$ and then the ramp coefficients $\lambda_j$ starting at $j=0$. Here $m=K+\mathbf1_{\{K=12\}}$ and $q=49/(10K)$. In the first list $j[w_0,\ldots,w_b]$ means a mixture of consecutive tents starting at $j$, normalized by the sum of the weights. A plain index uses one tent. A superscript in parentheses denotes a run of identical indices. The second list is divided by 10000 with trailing zeros understood. For each row test the function
 \[
@@ -141,3 +140,39 @@ Together the five source collections in \file{checks/} cover 3,765 files in the 
 For Chapter~\ref{ch:cubic}, \file{verify_cut_counts.py} checks the finite word counts used by Theorem~\ref{thm:cubic-max}. For Chapter~\ref{ch:eleven}, \file{verify_pair_local.py} checks the local restrictions in the pair argument. The calculations for prescribed coordinates remain distinct from the bound over all configurations. In Chapters~\ref{ch:precision} and~\ref{ch:samples}, \file{verify_aperture.py} checks the radius and diameter calculations, and \file{verify_inverse.py} checks selected exact identities and finite examples. For the prediction tests in Chapter~\ref{ch:nonsimplex}, \file{verify_modular.py} checks small finite fields. These computations do not establish asymptotic bounds by extrapolation.
 
 For the approximation problems the programs \file{experiments/verify_relative_approximations.py} and \file{experiments/verify_ball_approximation.py} test finite identities in the two proofs. For the navigation transfer, \file{experiments/verify_navigation_fibers.py} compares costs and multiplicities on small graphs. The hypotheses for arbitrary sizes appear in the respective chapters.
+
+\lead{Checks on geometry and integer budgets}
+The \geomcheck{README.md}{independent calculations} keep certificates
+separate from the programs that read them. The
+\geomcheck{verify_seven.py}{seven-site search} starts with oriented
+triples. Its 2,268 candidates reduce to 31 directed classes and
+62 one-sided frames. The \geomcheck{verify_tangent.py}{upper example}
+checks the two metric assignments and the stationary equations
+of the restricted family. Neither computation identifies the
+global minimizer. The \geomcheck{verify_tubes.py}{unit-ball calculation}
+checks the integer scales and strict distance comparisons.
+
+The \geomcheck{verify_tables.py}{interval calculation} compares
+actual unions with separated budgets. The
+\geomcheck{verify_phases.py}{periodic calculation} instead enumerates
+the possible budgets and follows the earliest-ending interval
+rule until a residue recurs. It obtains 65,934 offset and threshold
+comparisons and separately realizes all 4,047 nonempty unions
+of at most two intervals on eighteen points by integer power signs.
+
+For the integer navigation reduction
+\geomcheck{verify_ports.py}{the port calculation} checks 695
+internal trees and 131,889 required rows with a tied competitor.
+The \geomcheck{verify_length.py}{length calculation} handles
+the four-, five- and six-site cases separately. The
+\geomcheck{verify_wheels.py}{boundary calculation} counts trees
+and noncrossing diagrams. The
+\geomcheck{verify_bonds.py}{determinant comparisons} use actual
+integer weights, and the \geomcheck{verify_profiles.py}{profile check}
+enumerates assignments on finite components. The
+\geomcheck{verify_lifts.py}{incidence calculation} compares exact
+covers before and after joining components on 136 small tables
+and checks a 79-sheeted cyclic cover of bipartite girth twelve.
+These tests certify
+the counts and signs specified in the respective proofs. The
+unbounded size statements require the general arguments.

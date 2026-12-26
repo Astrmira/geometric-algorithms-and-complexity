@@ -1,0 +1,60 @@
+\begin{proposition}[Local optimization with prescribed competitor rates]\label{prop:donor-rates}
+In a fixed list of polynomials of degree at most three give some
+labels prescribed offsets $\lambda_j\eta$ with distinct rates.
+Consider all bounded old runs of the other labels whose endpoints
+are simple crossings with unique competitors from the prescribed
+set. For all sufficiently small $\eta>0$, among offsets in a
+fixed sufficiently small neighborhood of zero the maximum number
+of these runs that can be paired is a maximum-weight bipartite
+matching. The graph can be determined from Taylor coefficients
+through order nine.
+\end{proposition}
+
+\begin{proof}
+For a run $(a,b)$ of $i$ with left and right competitors $H,R$,
+put $U=p_i-p_H$, $V=p_i-p_R$. Any feasible translation $h$
+tends to zero as all offsets tend to zero. Otherwise pass to a
+positive limit at most $b-a$. A point just after $b$ would be
+strictly inside the new interval, yet the old right competitor
+wins against $i$ there by a fixed margin. For small offsets the
+specified competitors therefore still give the two endpoint ties.
+It follows that
+\[
+ S(h)=U(a+h)-V(b+h)=(\lambda_H-\lambda_R)\eta,\qquad
+ d_i=\lambda_H\eta-U(a+h).
+\]
+Since $S'(0)>0$, discard $\lambda_H\le\lambda_R$ and otherwise
+take the unique local analytic solution. Group the resulting
+offset functions by equality near zero and discard any group
+equal to a prescribed offset. Join an owner to each of its
+groups with weight the number of its runs in that group.
+
+To test equality use the parametrized curve
+\[
+ X(t)=S(t)/(\lambda_H-\lambda_R),\qquad
+ Y(t)=\lambda_H X(t)-U(a+t).
+\]
+It has $X'(0)\ne0$, and the irreducible closure of its complex
+image has degree at most three by intersecting with a generic
+line. For different closures the other implicit equation gives
+a nonzero polynomial of degree at most nine on this parametrization.
+Its order at zero is at least the order of contact of the two
+graphs. For distinct branches of the same irreducible equation
+$F$, both analytic linear factors $Y-f_j(X)$ divide it jointly,
+by division followed by substitution on the other branch.
+Then $F_Y$ on the first branch vanishes to at least the contact
+order. Its polynomial in $t$ is nonzero by irreducibility and
+has degree at most six. Prescribed lines are included in this
+test. Thus agreement through order nine suffices.
+
+For sufficiently small positive $\eta$ distinct functions in
+this finite list take distinct values. One owner needs one value
+and two owners cannot share it. Conversely realize a matching
+by the actual analytic values, taking unrelated distinct linear
+rates on unused free labels. Simplicity at the two ends and
+compact strict margins away from them preserve each entire
+winning interval. Old eligible intervals already have disjoint
+closures because their unique competitors are prescribed and
+their owners are not. Small shifts preserve disjoint spans
+and positive overlaps, proving attainment.
+\end{proof}

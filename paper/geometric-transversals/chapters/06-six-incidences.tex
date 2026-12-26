@@ -1,0 +1,128 @@
+\lead{Counting the same six incidences in two orders}
+For independent point labels $x,y$ and hyperplane labels $A,C,E$ put
+\[
+ \begin{split}
+     D_{xy}&=S_x\cap S_y,\qquad \tau=\nu(D_{xy}),\\
+     Q_{AC}&=S_A\cap S_C,\qquad w=\mu(Q_{AC}),\\
+     T&=Q_{AC}\cap S_E,\qquad m=\mu(T).
+ \end{split}
+\]
+All these are selected sets and masses. Transpose and dualize if needed so that
+\[
+                S=\mathbb E\tau^3=\mathbb E m^2\ge\mathbb E w^3,
+                  \qquad S\ge t^6,\qquad \mathbb E w\ll t^2.          \tag{ZX2}\label{eq:ZX2}
+\]
+
+\lead{Reductions on the triple side}
+
+If two hyperplane locations coincide, the contribution is at most $3a\mathbb E w^2$. For
+instance for $A,C$ at one location use $m\le\mu(S_A\cap S_E)$ and sum out $C$. For three
+distinct collinear dual locations with $A,C$ fixed, their line $l$ satisfies
+\[
+                       \int_{E\in l}m\,d\nu(E)\le B,
+\]
+since the selected edges counted here lie in $l^*\times l$. Using $m\le w$ gives a cost at
+most $B\mathbb E w$. Together these terms are $O(\delta S)$.
+
+Fix $b>0$ small and $K$ large. Discard $m<bt^3$, and group the rest by
+\[
+             r\le m<2r,\qquad r=bt^3 R,\qquad R=1,2,4,\ldots .
+\]
+On each level discard $w>W=Kr/t$. Since $\Pr[w>W]\le S/W^3$,
+summing $4r^2 S/W^3$ over these levels and adding the cost
+of $m<bt^3$ gives at most $(b^2+C/(bK^3))S$.
+
+Fix a sufficiently small $\gamma>0$ as in \eqref{eq:ZP1}. Suppose a line carries at least
+$\gamma r$ of $T$. For fixed $A,C$, Lemma~\ref{lem:flat-moment} applied on $Q_{AC}$ counts
+$O_\gamma((w/r)(1+a w/r^2))$ possible lines. Each lies in $A\cap C\cap E$ since $a<\gamma
+r$. By \eqref{eq:ZI3} the possible $E$ per line have mass at most $B/(\gamma r)$.
+Multiplying by $4r^2$ and averaging gives $O_\gamma(B(\mathbb E w+aS^{2/3}/r^2))$ per
+level. The sum is $O_{b,\gamma}((\delta+\delta^2)S)$ since $S^{1/3}\ge t^2$ and
+$t^{1/2}\log(2/t)$ is bounded.
+
+\lead{A full three-dimensional intersection}
+
+Take an independent triple of dual locations. Write $J=A\cap C\cap E$ and $\Pi=J^*$. First
+suppose every plane carries at most half of $T$. Fix $A,C$ and use $\lambda=\mu|_{Q_{AC}}$
+throughout. For each possible $J$ remove a plane of largest $\lambda$-mass in it, leaving
+a set $P_J$ of mass $\sigma(J)$. Then $\sigma(J)\ge r/2$ and
+\[
+                             \mu(T\cap P_J)\ge m/2 .
+\]
+Instead of all pairs in $T$ it suffices to charge four times the mass of pairs in $T\cap P_J$.
+
+When $\nu(\Pi\cap D_{xy})\ge\kappa t^{7/2}$ for such a pair, its contribution over all
+triples and all scales is bounded using the heavy plane estimate above, since the three
+selected hyperplanes belong to $D_{xy}$ and span $\Pi$. After multiplication by four the
+bound is $4\xi S$ for fixed $\kappa,\xi>0$ and sufficiently small $\delta$.
+
+For the remaining pairs in a fixed $P_J$, possible $E$ have mass at most $\kappa t^{7/2}$
+for each pair. By the strong moment of Lemma~\ref{lem:flat-moment},
+\[
+           \sum_{\sigma(J)\ge r/2}\sigma(J)^2
+                \ll \frac{w^3}{r}(1+a w/r^2).
+\]
+The other contribution is therefore at most $C\kappa S(t^{7/2}/r)(1+aW/r^2)$ per scale.
+The sum is $O_b(\kappa(1+\delta K) S)$ by substituting $r=bt^3 R$. The deletion inside $J$
+makes the estimate independent of other selected subsets supported on the same $J$.
+
+\lead{A common plane with many possible selections}
+
+For every remaining ordered triple choose one plane $F\subset J$ with $\mu(T\cap F)>m/2$.
+Let $H=F^*$. In the notation of the pair selection argument, the prescribed sets in the
+plane are the various $T\cap F$ for the same $A,C,r$. They have mass between $r/2$ and
+$2r$ and give at most $\gamma r$ to every line.
+
+Color the ordered pairs by $Z=1$ if $\tau\le t^2$ and otherwise by the power of two $Z$
+with $Zt^2/2<\tau\le Zt^2$. Since $Z\le 2C_0/t$, the condition $Z\le(r/a)^2$ holds by
+taking $\delta$ small. Also
+\[
+                     w a^2/r^3\le K a^2/(t r^2)\ll_b K\delta^2 .
+\]
+Thus the pair selection argument applies to $\lambda$ and these colors. Since
+$m^2\le4r^2$, it suffices to bound the retained pair mass times a fixed absolute constant.
+
+Pairs with $\tau>t^{3/2}$ cost $O(\delta S)$ by \eqref{eq:ZE4}. For
+\[
+                       h_Z=\kappa t^{5/2} Z^{2/3}
+\]
+the retained pairs with $\nu(H\cap D_{xy})\ge h_Z$ cost at most $\xi S$ before the
+constant multiplier, by the three-flat extension estimate above. These uses are
+simultaneous over all scales: each ordered triple has just one level and one chosen plane,
+and each pair has one color.
+
+For the other pairs, fix $A,C,r,Z,F$ and a retained pair $(x,y)$ in the union $U_F(Z)$ of
+retained pairs. All possible $E$ lie in $H\cap D_{xy}$ and have total weight below $h_Z$.
+We can consequently charge
+\[
+                          h_Z\sum_F(\lambda\times\lambda)(U_F(Z))   \tag{ZX3}\label{eq:ZX3}
+\]
+at these fixed $A,C,r,Z$, even though each $E$ had its own subset. Write $M_Z$ for the
+product mass of all pairs of this color under $\lambda$. By counting the two marked
+hyperplanes after fixing the pair, using $\mathbb E\tau^2\le S^{2/3}\le S/t^2$ for $Z=1$,
+\[
+                            \mathbb E_{A,C}M_Z\le 2S/(Zt^2).
+\]
+
+Take $L=Z^{2/5}$ in the pair selection estimates. For planes with residual mass at most
+$Lr$, \eqref{eq:ZP2} and $w\le W$ bound the average of \eqref{eq:ZX3} by
+\[
+ C\kappa S t^{1/2}Z^{2/3+4/15-1}(1+aW Z^{1/30}/r^2)
+     \ll_b \kappa S\left(t^{1/2}Z^{-1/15}
+                          +\delta K R^{-1}Z^{-1/30}\right).          \tag{ZX4}\label{eq:ZX4}
+\]
+For larger residual mass use \eqref{eq:ZP3} and $\mathbb E w^2\le S/t^2$, $\mathbb E
+w^3\le S$. This costs at most
+\[
+       C_b\kappa S\left(t^{1/2} Z^{2/3}
+                              +\delta R^{-2} Z^{-2/15}\right).      \tag{ZX5}\label{eq:ZX5}
+\]
+Only $Z\le 2t^{-1/2}$ occur after the tail exclusion. Thus the first term of
+\eqref{eq:ZX5} summed over $Z$ is $O_b(\kappa S t^{1/6})$ per $R$. This absorbs the
+$O_b(\log(2/t))$ levels of $R$, as does $t^{1/2}$ in \eqref{eq:ZX4}. All the other sums
+converge geometrically. This gives $O_b(\kappa(1+\delta K)S)$ including the constant from
+retention.
+
+Choose $b$ small and $K$ large, then take $\kappa,\xi$ small and $\delta$ sufficiently
+small. The total is strictly less than $S$, a contradiction proving the desired exponent
+in dimension six.

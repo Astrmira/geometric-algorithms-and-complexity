@@ -1,0 +1,47 @@
+\lead{Integer calibration}
+Let $n=2m+8$, $M=2^{20}n^2S^3(n+W)^2$ and $k_0=M/(10(n+W))$.
+Use $M$ on the central bonds and round all nominal conductances
+$k_j\ge k_0$ upward to integers. For an arm of mass $T'$ with
+prefix masses $P_j$, including the final bond to the light loads,
+the exact response is
+\[
+          T'-\sum_j P_j^2/k_j+E,\qquad
+          0\le E\le 2n^2S^3/k_0^2<1/(1000M).
+\]
+Indeed the actual input $z$ at step $j$ differs from $P_j$ by
+at most $(j-1)S^2/k_0$. Replacing $z^2/(\ceil{k_j}+z)$ by
+$P_j^2/\ceil{k_j}$ increases the loss by at most
+$(2j-1)S^3/k_0^2$, and using $k_j$ instead costs at most
+$S^2/k_0^2$ more. Also $k_0\ge128nS^2$.
+
+On the right use $M$ except just after the first member of each
+pair. With $P$ the sum before that pair use
+\[
+        k_j=M\bigl((P+A_i)^2-(P+B_i)^2\bigr)/w_i.
+\]
+Let $D_0=\sum_j MP_j^2/k_j$ for the initial right arm. Reversing
+pair $i$ decreases this sum by $w_i$ independently of all other
+pairs. Set $D=D_0-b$ and $y=T-D/M$. Thus the right response is
+$y+(\sum_{i\in I}w_i-b)/M+E_I$ for the reversed pairs $I$.
+
+On the left set
+\[
+  \Delta=(X+U)^2-(X+V)^2,\qquad
+  B=\frac{(X+U)^2+(X+V)^2}{4\Delta}.
+\]
+The three nominal conductances in order are
+\[
+         MX^2/(D-B-1),\qquad 2M\Delta,\qquad M(T+3)^2 .
+\]
+The last right bond contributes $T^2$ to $D_0$ and the variable
+terms contribute at least $W$. Thus $T^2\le D\le(n+W)T^2$.
+Also $X\ge T/3$, $\Delta\ge T^2/7$ and $B<4$ for $m\ge10$.
+This checks the required lower bounds. The three left losses in
+units of $1/M$ have sum $D\pm1/4$, the larger loss first.
+Consequently $L_\mp-3=y\mp1/(4M)+E_\mp$. The strict interval
+test accepts exactly $\sum_{i\in I}w_i=b$.
+The prefix differences have $O(\log m)$ bits and there are only
+$m$ rational summands with nontrivial denominators. All arithmetic
+and output sizes are polynomial in the binary input length.
+The \geomcheck{verify_bonds.py}{finite checks} also evaluate complete
+tridiagonal determinants along the constructed paths.

@@ -1,0 +1,86 @@
+\lead{Capping the contribution at a start}
+
+Consider one bounded slab $\ell<x<b$, with $s\ge2$ ordered strips. Fix the common
+distribution of the shared partition estimate. For each pair $i=(u,v)$, ordered by
+$x_u<x_v$, let $\rho_i$ be its probability of belonging to one group. Take $u$ as its
+start and the line through the two labels as $L_i$. Ignore zero weights. Write
+$U=\sum_i\rho_i$.
+
+Suppose every hull to be pierced contains a base $pq$ with $x_p<\ell<b<x_q$, selects at
+least $\delta k$ labels above it inside the slab and selects at most $k/(CT)$ per strip.
+Assume the expected number of groups met is at most $C_0r$, and every triangle in the hull
+contains fewer than $h=\eta k/r$ input labels. Here $\delta>0,C_0\ge1$ are fixed, $C$ is
+sufficiently large, $\eta$ sufficiently small and $k/r$ sufficiently large in terms of
+them.
+
+With $D(s)^2=\log(2s)g(s)$, the cost of piercing all these hulls is
+\[
+                 O_{\delta,C_0}\left(R^{5/4}
+                        +{U r T D(s)^2\over k^2}\right).
+\]
+
+\emph{Verification.} On the left half of the slab subdivide every dyadic bin of $x-\ell$
+into 128 equal intervals, clipping to that half. Do the same for $b-x$ on the right.
+Assign endpoints uniquely and take closures when using the strip estimate. Every resulting
+interval can be extended by 100 lengths in each direction inside the slab. Apply the
+concentration estimate to the two distance coordinates on the slab with threshold
+$\lceil\delta k/8\rceil$, omitting vacuous families. At cost $O_\delta(R^{5/4})$ each
+missed hull has at least $\delta k/2$ selected labels in at most $A T$ intervals, for a
+fixed $A$. Retain just these labels.
+
+Fix a hull and a realization of the groups. A pair of retained labels passes if its line
+dominates the base on $[x_p,x_q]$. Failure at $x_q$ puts $v$ inside the triangle $puq$,
+and failure at $x_p$ puts $u$ inside $pvq$. Thus among $m$ retained labels in a group at
+most $2hm$ pairs fail. Put $D=\delta k/(8C_0 r)$ and require $D\ge8$, $h\le D/16$. Use
+groups with $m\ge D$. Each has at least $m^2/4$ passing pairs. Give each such pair weight
+$D/m$, at most one. A single start supplies at most $D$ and a used group supplies at least
+$mD/4$. Smaller groups contain at most $DC_0r=\delta k/8$ retained labels in expectation.
+
+Averaging therefore gives total weight at least $\delta kD/16$ with every record bounded
+by its fixed weight $\rho_i$, and each start still supplying at most $D$. Some interval
+has weight at least $W=\delta kD/(16AT)$ from starts. With $C\ge64D_0A/\delta$ each strip
+supplies at most $kD/(CT)\le W/(4D_0)$ there.
+
+Apply the strip estimate to each short interval with the original record weights and the
+strips restricted to that interval. Each record is used only in the interval of its start.
+Its other endpoint need not lie in the interval. The base extends across $I^+$ and the
+passing lines dominate it there. The total additional cost is $O(D(s)^2U/W)$ as claimed.
+
+\lead{The recurrence}
+
+Choose large constants $B,C,M$ in this order. Subdivide into $B$ bounded vertical slabs of
+balanced population and then into $s$ balanced strips per slab. With
+$T=\lceil\log(2R)\rceil$ and $E=\sqrt{\log(2T)g(T)}$, use
+\[
+ s=2^{\lceil\log_2(MT^3)\rceil},\quad
+ r=\lceil\sqrt R\,E\rceil,\quad h=\eta k/r .
+\]
+For sufficiently large $R$ we have $s\le r$. Replication gives at least $r^2$ labels per
+slab and arbitrarily large $k/r$. Recurse if a selection has $k/100$ or more labels in one
+slab, or $k/(CT)$ or more in one strip. A strong triangle net at cost $O_\eta(RrT)$
+ensures the triangle hypothesis of the capped pair count for missed hulls.
+
+In the middle half of the selected labels in horizontal order, some slab contains at least
+$k/(3B)$ labels. Since no slab contains $k/100$ selected labels, there are selected
+endpoints on both sides outside that slab. The line joining them has at least $\delta k$
+selected labels on one side inside the slab, where $\delta=1/(6B)$. Handle both
+orientations. Use the shared partition estimate with all possible base lines and add its
+guards. For a slab of $N$ labels,
+\[
+             U\le N\lceil N/r^2\rceil/2\le n^2/r^2.
+\]
+Apply the capped pair count. Its constants determine $C,\eta$ once $B$ is fixed. Since
+$D(s)=O_M(E)$, the total nonrecursive cost for fixed constants is
+\[
+ O\left(RrT+r^2+R^{5/4}+{R^2 T E^2\over r}\right)
+                    = O(R^{3/2} T E).
+\]
+
+For equal weights the two recursive terms use $B$ calls at parameter $200R/B$ and $Bs$
+calls at parameter $2CTR/(Bs)$, allowing for rounding. As $E$ is nondecreasing, relative
+to $R^{3/2}TE$ the coefficients are at most $200^{3/2}/\sqrt B$ and
+$(2C)^{3/2}/\sqrt{BM}$. Choose $B$ and then $M$ after $C$ so that each is below one
+quarter. The parameters at least halve for large $R$. The elementary quadratic bound at
+bounded parameters completes the induction. Approximate real weights by rational weights
+within total variation $1/(2R)$ and use the equal-weight result at $2R$. This proves the
+upper bound.

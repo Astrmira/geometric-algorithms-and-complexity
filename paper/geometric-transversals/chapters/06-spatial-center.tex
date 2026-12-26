@@ -1,0 +1,150 @@
+Apply one-sided enlargement to the designated lists and $K\cap H$. This fixes $c_1$
+independently of $\lambda$. Take the designated rows in $T$ as $A$ and the retained
+columns as $B$. For any input row $a\in T$ in the left band put
+\[
+              m(a,b)=\min_{v\text{ vertex of }T}
+                         |\theta(v,b)-\theta(a,b)|.
+\]
+The rank observation gives $m<H_A$ on a fraction at most $20p$ of the actual pairs. It
+remains to bound the fraction where $m\ge L_B/D$.
+
+For each of $RE^{O(1)}$ preselected input rows defined below, on either side, project the
+entire opposite input onto $H$ through this row. Use the planar lemma in $y$ at threshold
+$\lfloor k/E^2\rfloor$ and a triangle strong net at threshold $k/E^{50}$. The former ratio
+is at most $R^2$ and both costs are $RE^{O(1)}$ per row.
+
+For a selected $a$ in $T$, the projections $q_b=P_H(a,b)$ for $b\in B$ all lie in $K$. Let
+$\rho_b$ denote the $q/4$ distance quantile about $\theta(a,b)$ in $\theta(a,B)$. We show
+that, except for fraction $O(E^{-2})$ of $b$,
+\[
+ \#\{w\in B:|\theta(a,w)-\theta(a,b)|\le \rho_b/\Gamma\}
+               \ge |B|E^{-39},\qquad m(a,b)<\rho_b/D.               \tag{H5}\label{eq:H5}
+\]
+Choose $O(1/q)$ reference slopes spaced by at most $q|B|/8$ in rank order, including both
+ends. Assign each $b$ to a reference within $\rho_b$. Since
+$y(q_b)=y_a+(1/2-x_a)\theta(a,b)$, apply the same planar lemma about every projected
+reference. After $O(k/E^2)$ exceptions there are $O(E^{30})$ signed dyadic bins, including
+single levels for zero. Split each bin into $\lceil100\Gamma D\rceil$ equal parts. Each
+group's slope diameter is at most $\rho_b/(100\Gamma D)$ for every member. Groups smaller
+than $|B|E^{-39}$ lose fraction $O(E^{-9})$, giving the first part of \eqref{eq:H5}.
+
+Within each group retain labels with $m\ge\rho_b/D$. Each projection is in the hull of the
+projected vertices by the common denominator sign. Its absolute $y$ difference from each
+projected vertex is at least $(x_b-1/2)m\ge\rho_b/(2D)$. Grouping the convex combination
+above and below the projection gives a segment through it spanning the full retained $y$
+interval. The extremes on the two boundary lines span a quadrilateral in $K$ containing
+all retained projections. At a single level use the two extremes. The triangle net bounds
+their number by $2k/E^{50}$ per group. This proves \eqref{eq:H5}.
+
+\textbf{Transfer to actual rows.} After $B$ is known, choose a uniform multiset $C$ of
+prescribed length $E^{O(1)}$ approximating all closed slope intervals from every left
+point to additive error $E^{-44}$. Its $q/2$ radius $r_b$ lies between $\rho_b$ and $L_B$.
+Mark a pair if the $C$ fraction within $r_b/\Gamma$ is below $2E^{-40}$ or if $m\ge
+r_b/D$. Pairs passing \eqref{eq:H5} are unmarked. Failure of the first test in
+\eqref{eq:H4} or $m\ge L_B/D$ implies a mark.
+
+For fixed $C,T$ this predicate on $b$ uses $E^{O(1)}$ bounded-degree signs with $a$ as
+parameter, by pairwise comparisons of absolute values to order the radii and then
+counting, with positive denominators. A further prescribed-length multiset $C'$ from $B$
+approximates the marked fraction for every $a$ within $1/E$. On the original left input
+preselect a strong net at threshold $k/E$ for the ranges of $a\in T$ whose marked fraction
+on $C'$ exceeds $3/E$, with $T,C,C'$ arbitrary. The same sign bound with a fixed rule
+applies to the whole test. These are the promised $RE^{O(1)}$ preselected rows, requiring
+no knowledge of $K$. For the actual parameters, every selected row in $T$ has true marked
+fraction $O(E^{-2})$. Hence the range contains fewer than $k/E$ actual rows. All other
+actual rows have marked fraction at most $4/E$. This proves \eqref{eq:H4}.
+
+\lead{Oblique sections and an unknown center}
+
+Fix a left point $c$, slope $s_0$, scale $h>0$, and sign $\gamma=\pm1$. Use the plane
+\[
+      H=\{\ell=0\},\qquad
+      \ell(x,y)=\gamma\big[y-y_c-(s_0+\gamma h/100)(x-x_c)\big].
+\]
+Suppose $K$ contains at least $k/E^{42}$ right input labels with
+\[
+                       |\theta(c,b)-s_0|\le h/1000 .                \tag{H6}\label{eq:H6}
+\]
+Consider any list of at most $k$ left labels in $K$ with
+\[
+          0<\alpha=\ell(a)\le10^{-5}h,\qquad |x_a-x_c|\le10\alpha/h .\tag{H7}\label{eq:H7}
+\]
+
+\textbf{Oblique section claim.} For each fixed $\tau>0$, after $R^2 E^{O(1)}$ points on
+$H$, a missed set has the considered left heights in at most $E^{100}$ dyadic bins after
+fewer than $\tau k$ exceptions.
+
+Indeed $\beta=-\ell(b)\in[.009h,.012h]$ for \eqref{eq:H6}. Using $1\le x_b-x_c\le1.002$ gives
+\[
+   x(P_H(a,b))-x_c=
+       \frac{\alpha(x_b-x_c)+\beta(x_a-x_c)}{\alpha+\beta}
+                  \in[50\alpha/h,150\alpha/h].                       \tag{H8}\label{eq:H8}
+\]
+Remove all left bins of size at least $k/E^{100}$. If at least $\tau k$ labels remain,
+apply one-sided enlargement to the remainder and the right labels in \eqref{eq:H6},
+retaining fraction $c_*>0$ on each side.
+
+If the simplex is on the left, exclude labels with $|\alpha-\ell(v)|<\alpha/2$ for some
+vertex $v$. Each vertex removes at most four bins since the endpoint ratio is three. At
+least $c_*\tau k/2$ labels remain. A strong net at this threshold for a simplex
+intersected with \eqref{eq:H7} and the vertex exclusions supplies an input anchor in the
+simplex, possibly outside $K$. The radial estimate gives allowance at least $1/4$ about
+the same center for all retained right projections, since $\beta\ge2\alpha$. For each
+selected anchor apply the radial net to projections of the full \eqref{eq:H6} input at
+threshold $c_* k/E^{42}$, with ratio at most $R^{3/2}$ for large $R$. This hits $K$.
+
+If the simplex is on the right, preselect an anchor in its intersection with \eqref{eq:H6}
+by a strong net at threshold $c_* k/E^{42}$. For each such anchor apply the planar lemma
+on projections of the full \eqref{eq:H7} list in $x$ at threshold $\lfloor c_*\tau
+k/8\rfloor$. About $x_c$, at least half the retained left labels must project into
+$O(E^{30})$ bins. Each arises from at most five height bins by \eqref{eq:H8}, so these
+contain at most $O(E^{30} k/E^{100})$ labels, a contradiction. Each direction uses
+$RE^{O(1)}$ anchors and $RE^{O(1)}$ points per anchor. This proves the claim.
+
+\textbf{Replacing an unknown center.} Choose
+\[
+    s_*=\lceil40/p\rceil,\quad \delta=1/(10^4s_*),\quad
+    \tau=\delta c_1/10,\quad 0<\lambda<\min(c_0,\delta c_1/100,qc_1/100).
+\]
+These constants are fixed before any input selections. Use as $c$ every left
+representative from $Z$. For each one enumerate a representative $b_0$ of the fine right
+slope ordering of the recursive selections and a right $b_1\in Z$. Take
+\[
+               s_0=\theta(c,b_0),\qquad h=|\theta(c,b_1)-s_0| .
+\]
+For $h>0$ apply the oblique section claim with both signs. There are $E^{O(1)}$ choices, all preselected.
+
+Consider any actual $a_0\in A,b\in B$ passing the first test of \eqref{eq:H4}. Set
+$\theta_0=\theta(a_0,b)$, $W=L_B(a_0,b)$, $U=H_B(a_0,b)$. We claim that among the actual
+rows satisfying
+\[
+   d_a=|\theta(a,b)-\theta_0|,\quad
+          0<d_a\le 2W/D,\quad |x_a-x_{a_0}|\le 3d_a/U,              \tag{H9}\label{eq:H9}
+\]
+the distances use $O(E^{100})$ bins after fewer than $\delta |A|$ exceptions. In
+particular this is uniform in the true center.
+
+If fewer than $\delta |A|/2$ rows qualify we are done. Otherwise let $d_*$ be the largest
+of the smallest $\lceil\delta |A|/4\rceil$ distances. These rows satisfy
+\[
+ |x-x_{a_0}|\le3d_*/U,\qquad
+ |y-y_{a_0}-\theta_0(x-x_{a_0})|\le1.002d_* .                        \tag{H10}\label{eq:H10}
+\]
+Indeed the absolute transverse offset is $(x_b-x_a)d_a$. Thus there is a left $c\in Z$
+satisfying \eqref{eq:H10}. Discard distances below $d_*$ and record the constant number of
+bins up to $10^4d_*$. For right inputs $w$ with $|\theta(a_0,w)-\theta_0|\le U$, shifting
+to $c$ changes the slope by at most $5d_*\le10W/D$. The at least $|B|E^{-40}\ge k/E^{42}$
+real labels within $W/\Gamma$ of $\theta_0$ as seen from $a_0$ now lie within $10^{-6}W$
+of $\theta_0$ as seen from $c$. Choose $b_0$ in that interval. The angular annulus from
+$a_0$ between radii $W,U$ contains at least $q|B|$ real labels, so it contains some right
+$b_1\in Z$. Hence $.99W\le h\le1.01U$, and the actual cluster satisfies \eqref{eq:H6}.
+
+For $d_a\ge10^4d_*$ choose $\gamma$ to agree with the original transverse offset. The
+error in replacing its absolute value by $\alpha=\ell(a)$ is at most
+\[
+        1.002d_*+(10^{-6}W+h/100)\,3(d_a+d_*)/U<.04d_a.
+\]
+Thus $.95d_a\le\alpha\le1.05d_a$, $\alpha\le10^{-5}h$ and $|x_a-x_c|\le10\alpha/h$. The
+two oblique section estimates discard fewer than $2\tau k$ labels. Each height bin gives
+constantly many distance bins. Including the initial exceptions proves the claim for
+\eqref{eq:H9}, without any bound on $U/W$.

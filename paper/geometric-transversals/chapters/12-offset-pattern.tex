@@ -1,0 +1,38 @@
+For the reverse bound take $a=\lfloor H/2\rfloor$ and
+$c=\lceil H/2\rceil$. Assume $H\ge2$, $d\ge1$. Start with
+an empty short cell. Between two successive empty cells $K$
+steps apart use coordinates from the start of the first and put
+\[
+       x_j=js-1+v_j,\quad 1\le j<K,\qquad v_0=0 .
+\]
+Use nonnegative integer increments $v_j-v_{j-1}$ bounded by
+$a,c$ according to the alternating layers pairing cells $j-1,j$.
+For the gap check use virtual endpoints $x_0=-1$ and $x_K$
+equal to the first coordinate after the last empty cell.
+
+If $K=2\lceil(d+1)/H\rceil$ then $v_K=d+1$. Total capacity
+is at least $d+1$. Require the first and last increments to be
+at least one and distribute the remainder within capacities.
+Then $1\le v_j\le d$ internally. Even $j$ give a purchase in
+$[js,js+d)$, odd $j$ in $[(j-1)s+d,(j+1)s)$. The two outside
+gaps of an occupied long cell have sizes $s-d-1+v_j$ and
+$s-v_j$, both at most $s-1$.
+
+Otherwise $K=2m+1$ is odd, since an even value cannot improve
+the first term. Here $mH<d+1$ and $KH\ge2(s+1)$, so
+$D=s+1-d\le\lfloor H/2\rfloor$. Empty cells alternate in length
+and $v_K=s+1$. The total capacity is at least $\lfloor KH/2\rfloor$.
+Require endpoint increments at least $1,D$ when starting short
+and $D,1$ when starting long. These minima fit and sum to at
+most $s+1$. For a short start the internal values are again in
+$[1,d]$. For a long start they are in $[D,s]$, placing even
+purchases in $[js,js+2s-d)$ and odd ones in
+$[(j-1)s+2s-d,(j+1)s)$. Every cell has length at most
+$s+D-1\le\min(g_A,g_B)$.
+
+In both patterns the gaps between consecutive $x_j$ respect the
+budget by the increment bound. The individual cell bounds handle
+gaps at either end of a pair of occupied cells. Repeat on the
+line and restrict to the $N$ labels. Truncation does not enlarge
+gaps. Each $K$ cells save one purchase and the number of cells
+is $N/s+O(1)$ with an absolute constant.

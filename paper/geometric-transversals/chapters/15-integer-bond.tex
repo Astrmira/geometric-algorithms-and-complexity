@@ -1,0 +1,108 @@
+For fixed integer data one can ask just whether a path exists,
+with no varying parameter. The next result distinguishes the number
+of components from the difficulty of a single membership query.
+
+\begin{theorem}\label{thm:integer-bonds}
+Give the path distinct positive integer loads of odd sum $S$ and
+integer conductances at least $128nS^2$. Suppose that in the
+destination order the weighted median is the fourth smallest load.
+Deciding reachability by strict determinant decreases is NP-complete.
+So is deciding whether the endpoint Kendall distance is attained.
+The reduction uses binary integers.
+\end{theorem}
+
+\begin{proof}
+An arm read from outside in has response obtained by iterating
+$s\mapsto R_c(s+x)$ from zero. Its loss relative to its mass is
+at most $nS^2/\min c$, by adding the losses $z^2/(c+z)$.
+Thus unequal integer exterior masses give the correct strict
+comparison. Equal masses require the exact responses.
+
+The weighted median is the site where cumulative mass first exceeds
+$S/2$. On either side a swap must move the heavier load inward.
+When the median $x$ swaps with its right neighbor $y$, let $A,B$
+be the left and right masses excluding both. If $y<x$, the swap
+requires $B\ge A$, so $A+y<B+x$ and $x$ remains median.
+If $y>x$, then $A\ge B$, so $y$ becomes median. The mirror
+argument works on the left. Thus changes of median strictly
+increase its weight.
+
+Within a shortest path, while the median is unchanged, all transfers
+across it have one direction. Otherwise take consecutive opposite
+transfers of $u$ and $v$. For $D$ the initial mass on the donating
+side minus that on the receiving side, excluding the median, the
+two tests require $D-u\ge0$ and $2u-D-v\ge0$. Thus $v\le u$.
+The innermost load on the receiving side starts at $u$ and can only
+increase by internal swaps, so the transfer back is of $u$ itself
+and it did not move between the transfers. Delete the two transfers.
+All intervening swaps still lie on the same sides and have the same
+inward orientation. This contradicts minimality. Consequently at
+most four phases of at most $n$ transfers occur. Between transfers
+or changes of median, internal swaps reduce an inversion count and
+number at most $n^2$. This gives a polynomial certificate. Exact
+integer determinants can be checked by the tridiagonal recurrence.
+
+\lead{Two comparisons}
+Reduce from positive integer Subset Sum with weights $w_i$, total
+$W$, and target $0<b<W$. Pad with unusable weights to $m\ge10$.
+Read both arms from outside in. The right arm starts with $100m$,
+then $m$ pairs
+\[
+    (A_i,B_i)=(200m+20i+10,200m+20i),\quad 1\le i\le m .
+\]
+Its total is $T=420m^2+130m$. The left arm starts at $(X,U,V)$
+where $X=\floor{T/2}$, $U=\floor{T/3}$, $V=T+3-X-U$.
+In the destination reverse each right pair and transpose $U,V$.
+Between the arms put four loads, written left to right,
+\[
+                     2415\ \longrightarrow\ 1524 .
+\]
+The sum is $2T+15$, and the endpoint medians are $4,5$.
+Heavier loads cannot become median or cross it. Nor can one of
+them pass inward of a light load on its side. It would block that
+load from the median forever, contrary to the destination. Thus
+the heavy arms occupy the same positions throughout. Internal moves
+can reverse each pair only once, so only the indicated transpositions
+are possible. Each such move strictly increases its arm's response
+since $0<R'_c(z)<1$ at positive $z$.
+
+Give the three central bonds equal conductance. A short way to
+check all possible histories is to allow both directions at each
+tie of exterior masses. On the 24 permutations, allow $AxyB\to AyxB$
+when $(x-y)(\sum B-\sum A-3)\ge0$ for the two outer subwords
+$A,B$. Closing forward from $2415$ and backward from $1524$ and
+intersecting gives just
+\[
+           2415,\ 2145,\ 1245,\ 2154,\ 1254,\ 1524 .
+\]
+Thus on a successful path the first central move is $2415\to2145$
+and the first arrival at $1524$ is from $1254$. This argument
+includes histories that repeat states of the four central loads.
+If $L_-,L_+$ are the
+initial and final left responses, the right response $R$ at the
+first move must satisfy
+\[
+                        L_--3<R<L_+-3 .
+\]
+The first test compares $2+L$ with $5+R$ under the same increasing
+map. The last compares $1+L'$ with $4+R'$ in the opposite direction,
+and $R'\ge R$. Conversely hold any right selection in that interval
+fixed, and use
+$2415\to2145\to2154\to1254\to1524$,
+transposing $U,V$ just before the last step. Both middle moves
+have a strict exterior mass difference of six in the required
+direction. Prepare the selected right pairs before this path and
+finish the remaining pairs afterwards. Its length $m+5$ equals
+the number of reversed pairs.
+
+\ifproofdetails
+\input{chapters/15-bond-calibration}
+\else
+The \derivation{15-bond-calibration}{integer choice of conductances}
+places the two endpoints of the interval within $1/(1000M)$ of
+$y\mp1/(4M)$ and the right response within $1/(1000M)$ of
+$y+(\sum_{i\in I}w_i-b)/M$ for the reversed pairs $I$.
+Here $M$ has polynomial bit length. Thus the interval test is
+equivalent to the prescribed integer sum.
+\fi
+\end{proof}

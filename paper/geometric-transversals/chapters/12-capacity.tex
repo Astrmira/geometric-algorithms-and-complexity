@@ -1,0 +1,59 @@
+\lead{A finite family on actual spherical caps}
+We can compute the best uniform fraction in the construction of
+Theorem~\ref{thm:cap-menu} if we retain just the prescribed
+queries. Partition the $N$ sites into disjoint groups. In a group
+of depth $d$ put a positive number $w_i$ of distinct sites at
+each of the $2^d(d+3)/4$ labels of Section~\ref{U2} and require
+all its cell queries, including the whole corresponding clusters
+and no sites of other groups. Allow also disjoint ordered groups
+whose queries are intervals, and unused sites. Each prescribed
+query must be realized by a ball with the given center and radius
+constraints on the entire table. No extra ball traces are charged.
+
+\begin{theorem}\label{thm:cap-storage}
+In the notation of Theorem~\ref{thm:cap-menu} put
+$L=\min(\ln(2+K),\ln(2+N))$ and
+$V_r=R\min(r,\ln(2+R),\ln(2+K))$ where $R=N/r$.
+Over $s$ tables of this form the largest possible value of
+$\min_{1\le r\le N}\max_{i\le s}\tau_r(P_i)/V_r$ is
+\[
+              \asymp\min\{1,\ 1/L+s/\ln(2+N)\}.
+\]
+\end{theorem}
+\begin{proof}
+Restrict a group to one site per cluster. The avoiding paths
+force half the labels at threshold $\ceil{(d+3)/4}$.
+Theorem~\ref{thm:cap-menu} implies $d+1=O(L)$.
+Each query sees at most $d+1$ labels, so at threshold $r$ it
+suffices to take one site per cluster with $w_i\ge r/(d+1)$.
+Summing over $r$ costs at most $(d+1)\sum w_i$ in this group.
+The interval part costs at most $N/r$ even after maximizing over
+tables. But the sum of $V_r$ from $\ceil{N^{1/4}}$ to
+$\floor{N^{1/2}}$ is $\Omega(NL\ln N)$.
+This proves the upper bound, together with the pointwise estimate.
+
+One ordered group alone gives $\floor{N/r}$. To realize it, fix
+one radius and choose a center $c$ inside the cap and a contact
+$p$ with $p,c$ linearly independent relative to the sphere center.
+On the line through $p$ perpendicular to both, the midpoint and
+squared half-length of the cut interval are independent local
+parameters of the center. Their differentials at tangency are
+the axial functional and $2(p-c)\cdot dc$ on the tangent plane,
+which are independent. Thus a sufficiently short finite list
+realizes every interval.
+
+For $s\ge2$ distribute the $O(\ln(2+N))$ upper dyadic threshold
+representatives, including $N$, evenly among the other $s-1$
+tables. Each assigned threshold $r'\in[r,2r]$ receives
+$\Omega(\theta N)$ sites where $\theta=\min(1,s/\ln(2+N))$.
+If $\theta V_r/R$ is bounded the first table suffices. Otherwise
+the new ratio $R'$ is at least a constant times $\theta R$ and
+$\ln(2+R')\gtrsim\ln(2+R)$, since $\ln(2+R)$ is then at least
+a large multiple of $1/\theta$. The cap construction gives
+$\Omega(\theta V_r)$ with this allocation. Use prefixes of the
+same list of prescribed radii in one short window for every
+assigned group. In the proof of Theorem~\ref{thm:cap-menu}
+choose all rotations for the whole table first and then all
+perturbations. This excludes every foreign group, including those
+serving other thresholds.
+\end{proof}

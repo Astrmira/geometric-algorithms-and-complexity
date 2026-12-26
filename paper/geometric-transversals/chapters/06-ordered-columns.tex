@@ -1,0 +1,208 @@
+\lead{Ordered groups}
+
+For now work with inputs in general position, in the full and projected spaces and under
+the finitely many monomial lifts in the partition step. By general position for a lift we
+mean linear independence for each selection of as many or fewer labels as the number of
+monomials, including the constant. One can impose these dense conditions by arbitrarily
+small perturbations. The monomials are independent as functions, so there exist evaluation
+points giving an invertible matrix. Each required rank condition thus avoids a proper
+algebraic subset. We will remove genericity in the final transfer.
+
+A list of groups is separated in coordinates $z_0,\ldots,z_{a-1}$ if all these entries are
+positive and each ratio $z_i/z_{i-1}$ on each group exceeds every value of that ratio on
+the preceding group by a factor greater than $H$. Within a group the variation may be
+arbitrarily large.
+
+\emph{Ordered groups lemma.} For fixed $H>1$ and length $M$, if $k$ is sufficiently large,
+there are $M$ ordered disjoint groups of labels of $S$, each of size at least $c_0k$,
+simultaneously separated in two invertible linear coordinate systems $f=Uv$ in full space
+and $u=Ta$ in projection. The constant $c_0>0$ depends only on $D,H,M$.
+
+\textbf{Vector extraction.} We include the special case of P\'or's theorem
+\cite[Theorem~1.3]{PorSequence} that we need. For $a\ge2$, every sufficiently long
+sequence in linear general position in $\mathbb R^a$ has a subsequence of any prescribed
+constant length separated in some invertible linear coordinates, with one vector per
+group.
+
+Color increasing $a$-tuples by determinant sign. For an increasing $(a+2)$-tuple and $1\le
+j<a$, set aside the first $j-1$ and last $a-1-j$ columns as lists $L,U$. Call the
+remaining four $p,q,r,z$ in order. Write $[p,q]=\det(L,p,q,U)$. Use all the truth values
+\[
+                        [p,r][q,z]>H[p,q][r,z]
+\]
+as a second coloring. Two applications of finite Ramsey give an arbitrarily long
+prescribed subsequence homogeneous for both colorings. Orient increasing determinants
+positively.
+
+Fix $j$ and choose the outside lists from the two ends, leaving at least $2\lceil
+H\rceil+10$ terms. In the plane modulo the outside lists every increasing pair has
+positive determinant. These vectors lie in a common open half-plane, as seen by putting
+the first at angle zero and the rest strictly between zero and $\pi$. Normalize them by
+positive scaling to $(1,x)$ with $x$ increasing. The quotient of the two products of
+determinants is
+\[
+   \left(1+\frac{x_r-x_q}{x_q-x_p}\right)
+   \left(1+\frac{x_r-x_q}{x_z-x_r}\right).
+\]
+Take a smallest adjacent gap for one end pair and an adjacent gap at the far end of the
+longer side for the other. The middle spans at least $\lceil H\rceil$ gaps. This makes the
+quotient greater than $H$. Homogeneity gives the inequality throughout for each $j$.
+
+Choose $a-1$ left and $a-1$ right anchors $l_i,h_i$ in increasing order on each side.
+Leave the desired length between them. The forms
+\[
+            z_i(x)=\det(l_1,\ldots,l_i,x,h_{i+1},\ldots,h_{a-1})
+                \qquad (0\le i<a)
+\]
+are positive on the middle sequence. Evaluation on $l_1,\ldots,l_{a-1}$ and a middle
+vector gives independence by triangularity. For middle $x<y$, use the four columns
+$l_j,x,y,h_j$ with earlier left and later right anchors set aside. This gives
+$z_j(y)z_{j-1}(x)>H z_j(x)z_{j-1}(y)$.
+
+\textbf{From a sample to large groups.} Apply vector extraction first in projection and
+then in full space on the resulting subsequence. All regions given by positivity and
+interval constraints on adjacent ratios in both systems are intersections of a bounded
+number of affine halfspaces. Thus on any $a$ labels they give at most $C(a+1)^g$ traces,
+with $g$ a fixed integer. Choose a constant sample length $N$ sufficient to retain
+$M(g+1)$ terms after both extractions.
+
+There is a sample of $N$ distinct labels of $S$ such that every such region containing at
+least $g+1$ sampled labels has mass at least $1/(2h)$, for some fixed large $h$. Indeed
+take independent samples of $N$ and $h$ labels with replacement. If the first fails, fix a
+violating region. The second then avoids it with probability at least $1/2$. But randomly
+designating the first $N$ positions among the pooled samples gives probability at most
+\[
+                     C(N+h+1)^g (N/(N+h))^{g+1}
+\]
+that any trace of size at least $g+1$ lies entirely among those positions. Take $h$ making
+this below $1/8$. Then take $k$ large enough that the probability of a collision in the
+first sample is less than $1/4$.
+
+On the extracted sequence take consecutive groups of $g+1$ terms. For each group take the
+closed interval between the extreme values of each ratio in each system. Include every
+label in $S$ satisfying all these constraints and positivity. The resulting groups have
+the desired mass and stay separated, proving the ordered groups lemma.
+
+\lead{Two partitions and the projected anchors}
+
+\textbf{Partition facts.} In dimension $p$ and for an integer $b\ge2$, take a sequence of
+nonzero polynomials of total degree $O_p(b)$ with no input zeros, giving at most $C_p b^p$
+strict sign classes of size at most $\lceil n/b^p\rceil$. To obtain them use the
+polynomial ham sandwich theorem \cite{KMSPartition} for $\lceil\log_2 b^p\rceil$ steps. At
+step $i$ starting at zero, bisect at most $2^i$ current lists simultaneously at the least
+degree with more than $2^i$ monomials. The degree is $O_p(2^{i/p})$. The zero labels have
+independent lifts by genericity, as their lifts lie on a hyperplane. We can therefore
+perturb the coefficients to assign signs individually to them and round each half up at
+worst.
+
+The complement of the product zero set has $O_p(b^p)$ connected components. The number of
+strict sign classes realized on an affine $t$-flat is $O_p(b^t)$, since the product
+restricts to a polynomial there. If it vanishes identically there are no strict signs
+there. A hypersurface given by any nonzero polynomial of bounded degree meets only
+$O(b^{p-1})$ open components. These statements follow from the component bound of Barone
+and Basu \cite{BaroneBasu} on the ambient space, the flat and the hypersurface
+respectively. The last constant can depend on the degree bound.
+
+\textbf{Full space.} Choose $t/d<\beta<1-1/t$, possible for $d>4$. Fix $b$ large so that
+\[
+        C_d b^{t-d\beta}<1,\qquad C_d b^{d-dt(1-\beta)}<1 .        \tag{D6}\label{eq:D6}
+\]
+Iterate the full partition on the nonempty strict sign classes for $j$ levels. Each
+individual polynomial has degree bounded by a fixed $B=O_d(b)$, independent of $j$. There
+are at most $(C_d b^d)^j$ leaves, each with at most $n/b^{dj}+1$ labels by repeated
+rounding. Suppose every leaf contains fewer than $k/b^{d\beta j}$ labels of $S$. For every
+affine $t$-flat, the number of labels of $S$ whose entire strict sign path is realized
+somewhere on the flat is at most
+\[
+                        (C_d b^{t-d\beta})^j k .                    \tag{D7}\label{eq:D7}
+\]
+Indeed the flat realizes at most $C_d b^t$ choices at each node. The depth $j$ can thus be
+used to achieve any fixed positive fraction after fixing $B$.
+
+\textbf{Projection.} Independently partition the $x$ coordinates with parameter $r$ into
+connected open components as above. Retain one representative per occupied component.
+Suppose each component contains fewer than $\lambda k/r^{t-1}$ labels of $S$. Then any
+bounded number of semialgebraic tests of bounded complexity agree with the results at the
+respective representatives on all but $O(\lambda k)$ labels of $S$. A discrepancy requires
+a zero of some nonidentically zero test polynomial in the component. This also works with
+bounded real quantifiers, by quantifier elimination over the reals \cite{StarchenkoNotes}
+applied with coefficients as free variables. The bound holds for each choice of tests,
+which may depend on $S$.
+
+A projected chart consists of $T$ and positive bounded closed intervals for each adjacent
+ratio in each ordered group, with the prescribed separation between intervals. Membership
+and positivity use a fixed number of affine tests after clearing denominators. For every
+realizable record of all their signs on the representatives keep one admissible chart.
+These $r^{O(1)}$ choices suffice because there are $O(r^t)$ representatives and a fixed
+number of affine tests, each with polynomially many sign records. For the chart from the
+ordered groups lemma take the retained one with the same record. Applied to the two
+charts, the discrepancy bound allows us to discard $O(\lambda k)$ labels to satisfy the
+new chart on every group. We choose $\lambda$ so that each group retains at least $c_0
+k/2$ labels. The full system is unchanged. Write $u$ for the retained projected system
+from now on.
+
+\textbf{Visible rows.} After retaining a consecutive piece of groups of any prescribed
+fixed length, given sufficiently many to begin with, we have
+\[
+          u_i(a)=c_i F_i(v)(1+\delta_i(v)),\qquad
+          c_i>0,\qquad |\delta_i(v)|\le 1/100,                   \tag{D8}\label{eq:D8}
+\]
+where $F_0,\ldots,F_{m-1}$ are distinct full rows in order. Expand each $u_i$ in the full
+rows. For each two nonzero terms, the absolute ratio of the later to the earlier grows by
+a factor greater than $H$ between groups. Discard any group whose interval of ratios meets
+$[1/(100D),100D]$. This deletes at most one group per pair when $H>(100D)^2$. Cut between
+groups wherever such a ratio passes from one side to the other. A bounded number of cuts
+and deletions leaves a long piece. On it the largest term per row is fixed and positive,
+and the sum of the other absolute terms is at most one hundredth of its size. Consecutive
+dominant indices must increase by the separation of $u$. This gives \eqref{eq:D8}.
+
+The two remaining full rows, in order, are $g,h$. The visible submatrix of the expansion
+of $u$ is invertible, by strict diagonal dominance after scaling the columns by the
+visible entries of any retained label. Consequently $(a,g,h)$ are invertible coordinates
+and
+\[
+                y=\Lambda a+p g(v)+q h(v)                         \tag{D9}\label{eq:D9}
+\]
+with independent physical plane vectors $p,q$. The affine part of $g=h=0$ is the $t$-flat
+$Z$ given by $y=\Lambda a$. All these full-space data are used only in the proof.
+
+\textbf{Anchors on plane curves.} If $g,h$ are nonconsecutive and one is an end row,
+proceed directly to the positive sum. In all other cases set aside one anchor group $A_i$
+per visible index in order. Leave arbitrarily many working groups in each gap containing
+missing rows. For consecutive missing rows these groups form one batch, possibly before
+the first or after the last anchor. For two distinct internal gaps use two batches. Choose
+$j$ large enough that \eqref{eq:D7} is less than $c_0k/10$.
+
+For a constant fraction of each $A_i$, one common polynomial $P_i$ from the full tree
+satisfies $P_i(a,y)\ne0$ and $P_i(a,\Lambda a)P_i(a,y)\le0$. Indeed, away from
+\eqref{eq:D7}, at least one test on the path fails at $(a,\Lambda a)$, and the tree has
+bounded size. Put
+\[
+          G_i=\max_{v\in A_i}g(v)/u_i(a),\qquad
+          J_i=\max_{v\in A_i}h(v)/u_i(a).
+\]
+The segment from $(a,\Lambda a)$ to the input certifies the following test on its
+projection, by \eqref{eq:D9}.
+\[
+ \begin{gathered}
+      P_i(a,\cdot)\not\equiv0,\qquad
+      P_i(a,\Lambda a+p\alpha+q\gamma)=0\quad\text{for some}\\
+      |\alpha|\le G_i u_i(a),\qquad |\gamma|\le J_i u_i(a).
+ \end{gathered}                                                     \tag{D10}\label{eq:D10}
+\]
+For sufficiently small $\lambda$, some projected representative $a_i$ satisfies this test
+and the interval and positivity tests of $A_i$, by the discrepancy estimate. These
+representatives can be taken from the original list, without requiring membership in $S$.
+
+Enumerate the $r^{O(1)}$ possible tuples of chart, representatives and node polynomials,
+retaining nonzero curves
+\[
+          C_i(Y)=P_i(a_i,Y).
+\]
+For one such tuple there are points
+\[
+          \zeta_i=\Lambda a_i+p\alpha_i+q\gamma_i,\qquad
+          C_i(\zeta_i)=0                                           \tag{D11}\label{eq:D11}
+\]
+satisfying the bounds in \eqref{eq:D10}. Only the curves and the projected columns are
+preselected. In particular the points $\zeta_i$ are still unknown.

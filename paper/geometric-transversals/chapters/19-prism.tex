@@ -1,0 +1,57 @@
+For $m\ge2$ put sources $L_i,T_j$ at the left and top of an
+$m$ by $m$ array, and sinks $R_i,B_j$ at the right and bottom.
+Rows increase downward and columns to the right. Demand
+$L_iR_j,T_iB_j$ precisely for $j\ge i$, together with every
+$L_iB_j,T_iR_j$. Use one cycle of a $4m$-prism in the order
+of the data sites around the square. Make the other cycle's
+vertices private sources. Replace every prism edge by its own
+alternating chain of new demands of length six for equal types
+and five for opposite types, with separate private internal
+terminals. These are old labels, so a chain does not transmit
+a path through its internal vertices. There are $O(m)$ labels
+and at least $m$ neighborhoods. A grid directed right and down
+realizes the data demands with $m^2$ pairs. Each junction has
+consecutive incoming and outgoing blocks. Draw the chains outside
+with direct wires, or use a pair per chain edge if necessary.
+
+Conversely select routes for all frame adjacencies and the
+$2m$ axial demands $L_iR_i,T_jB_j$. For bipartite demands the
+chosen routes consistently use one sign per hidden pair,
+since opposite signs would yield a same-side or self conflict.
+Contract matching edges, and if needed strong components, to
+obtain a planar directed graph with at most the paid number of
+internal sites. Choose unique shortest routes with common generic
+positive lengths. Two routes meeting would force both switched
+demands.
+
+Independent frame adjacencies have disjoint paths. Two switched
+frame edges would give a four-cycle. If one switched demand
+instead joins data sites, the other would join their private
+neighbors, impossible by the subdivision lengths. An axial path
+likewise avoids every frame edge not incident with its ends.
+Indeed for a private-private frame edge at least one endpoint
+has no data neighbor. For a data-private frame edge its private
+endpoint has just that one data neighbor.
+
+To retain these disjointness facts in a drawing, contract the
+shared prefixes of incident frame paths at each frame source,
+and the shared suffixes at each sink, including the roots
+themselves. They are prefixes and suffixes by uniqueness of
+shortest subpaths. The branch sets are disjoint, since distinct
+frame edges through any vertex must form a star by bipartiteness.
+The remaining connectors have disjoint interiors. Contract
+connector interiors adjacent to data terminals into those
+terminals. No frame edge has two data ends. An axial route can
+meet a branch set shared by two frame edges only at a branch
+rooted at one of its ends, by the preceding avoidance and
+bipartiteness. Trim any returns to its ends. The resulting frame
+is an embedded subdivided prism and the axial interiors avoid it.
+
+By uniqueness of the prism embedding, nonconsecutive data
+terminals of an axial pair have only the data cycle's face in
+common. All axial paths lie in its disk. No two rows meet, since
+a switch would violate the triangular demand order, and likewise
+no two columns. Each row meets each column by alternation.
+These $m^2$ different meetings are all interior vertices,
+unaffected by the frame contractions. Thus $m^2$ pairs are
+necessary, and exactly that many suffice with direct wires.

@@ -1,0 +1,64 @@
+Use parameters $0<k<M<1$, $u=k-w^2>0$ and
+$Z=1+k+2w>M$. Set
+\[
+ \begin{gathered}
+ A=M-k,\quad r=-\sqrt u,\quad p=r/A,\quad
+ t=(1+w)/r,\quad q=(A-w)/r,\quad d=1+t^2,\\
+ U=2t-rd,\quad V=1-t^2+rtd,\qquad
+ \kappa=\frac{M^2-A(Z-M)}{AM(1-M)},\\
+ B=-t+\kappa U/2,\qquad C=t^2+\kappa V,\qquad
+ Q=\begin{pmatrix}1&B\\B&C\end{pmatrix}\succ0 .
+ \end{gathered}
+\]
+Positive definiteness is part of the domain. Put
+$T(x)=(x,1)/(1+x^2)$, $Q_j=(1-j)I+jQ$. For $\eta>0$ put
+\[
+ L_j=r(r-p)/\eta+2jBr+(1+j(C-1))\eta,\qquad m=-p/L_{1/2}.
+\]
+Take, in label order from zero,
+\[
+ (r,\eta),\quad(p,0),\quad T(q),\quad(-a,-ma),\quad
+ T(t),\quad T(t)+b(V,-U),\quad(0,0).
+\]
+First choose small $\delta>0$ and use the two metrics
+$Q_{-\delta},Q_{1+\delta}$. Then take $\eta$ sufficiently small,
+and finally $a,b$ independently sufficiently small and positive.
+Simultaneous diagonalization converts these metrics to the prescribed
+axis form. As $\delta\downarrow0$ their ratio of axis ratios tends to
+$g(Q)=\sqrt{\lambda_{\max}(Q)/\lambda_{\min}(Q)}$.
+
+To check the signs take determinants with rows
+$(x,y,Q_j(x,y),1)$ in increasing label order. Divide by $a$ if both
+$3,6$ occur and by $b$ if both $4,5$ occur, then let $a,b\to0$.
+This replaces one row in each coincident pair by its directional
+derivative. Eight crossings have the following signs in the
+subsequent limit $\eta\to0$:
+\[
+\begin{array}{c|cc}
+\text{labels}&I&Q\\ \hline
+0124,\ 0125,\ 0345,\ 0456,\ 2346,\ 2356 &0&-\\
+1245,\ 3456 &+&0
+\end{array}
+\]
+Thus the two widened endpoints give opposite strict signs. For
+$0136$ keep $\eta$ positive. The divided determinant is
+$-p\eta m(j-1/2)(2Br+(C-1)\eta)$,
+which changes sign for all sufficiently small $\eta$, since
+$Q\ne I$ by the row $0345$. The diagonals $06,13$ here occur
+nowhere else. The \geomcheck{verify_tangent.py}{determinant check}
+expands all 35 areas and the nine rows, verifying that every
+repeated diagonal has the same owner. For example the nonzero
+entry at $0345$ is $-r^2$, and all area signs follow from
+$p<r<0$, $q>t$, $r(q+rd-t)=M$ and $r(q+t)-1=A$.
+The four areas $013,016,036,136$ that vanish at $\eta=0$ have
+signs $+,+,-,-$ at positive $\eta$. By the crossing criterion these
+are strict witnesses on actual sites.
+
+\ifproofdetails
+\input{chapters/05-seven-stationary}
+\else
+The \derivation{05-seven-stationary}{minimization} shows that the
+quartic gives the unique minimum of $g(Q)$ on this parameter
+domain. The perturbations give feasible ratios arbitrarily close
+to it. Thus $g_*\le g_\circ$, with no assertion of equality.
+\fi

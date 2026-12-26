@@ -102,6 +102,19 @@ def programs(root=ROOT, *, current=False):
         rows["V4H"] = "experiments/verify_search_memory.py"
         rows["V4P"] = "experiments/verify_convex_prices.py"
         rows["V4T"] = "experiments/verify_triangle_denominators.py"
+        rows["G02"] = "experiments/geometry_20261224/verify_tubes.py"
+        rows["G05L"] = "experiments/geometry_20261224/verify_seven.py"
+        rows["G05U"] = "experiments/geometry_20261224/verify_tangent.py"
+        rows["G12"] = "experiments/geometry_20261224/verify_tables.py"
+        rows["G12P"] = "experiments/geometry_20261224/verify_phases.py"
+        rows["G15"] = "experiments/geometry_20261224/verify_bonds.py"
+        rows["G19P"] = "experiments/geometry_20261224/verify_ports.py"
+        rows["G19L"] = "experiments/geometry_20261224/verify_length.py"
+        rows["G19W"] = "experiments/geometry_20261224/verify_wheels.py"
+        rows["GA1"] = "experiments/geometry_20261224/verify_lifts.py"
+        rows["GA2"] = "experiments/geometry_20261224/verify_profiles.py"
+        rows["H2E"] = "experiments/handbook_20261223/position_entropy.py"
+        rows["H7C"] = "experiments/handbook_20261223/alternating_cuttings.py"
     return rows
 
 
@@ -238,6 +251,7 @@ def result_text(rows, notes, loc, en=False):
 
 def frontier_text(rows):
     out = ["# 待研究方向", "", "[研究入口](../README.md) · [逐项成果](results.md) · [C1–C7 分项结论](geometry-frontiers.md) · [原始问题与全部子问题](../notes/132_research_frontiers.md) · [按主题查笔记](../notes/research_sources.md)", "",
+           "[手册第 2 问](monograph-plan.md#execution)另列为当前主线，[第 7 问的存在性定理](results.md#r17z)已收入第 17 章。", "",
            "每行只跟踪还需要证明、检验或设计的内容。已有构造、条件定理和界可以作为起点。下列状态均不计作已解决。", "",
            "“拟开展”指列出的下一项任务尚无随仓完备结果，不能据此推断从未有人尝试。“待复核”保留已有书面推导。“已有界”仍缺匹配方向。“缺前提”明确指出条件推论的断点。“在研”列出正在研究的目标。", ""]
     for group, label in AREAS.items():
@@ -264,6 +278,7 @@ def programs_text(rows):
     out = ["# 计算证书、穷举和探索程序", "",
            "[结果表](../docs/results.md) · [核验步骤](../docs/verification.md) · [总稿原始复算清单](../paper/geometric-transversals/checks/replay.tsv) · [原始笔记](../notes/README.md)", "",
            "每个编号对应一个程序。E01–E31 按总稿清单的行号排列。额外复算中，N07 核对第 7 章的十点与十五点见证，N114 直接用附录 B 的数据复算第 17 章的两轮上界，N135 核对第 19 章的公式归约。N137 复核无向预算归约的坐标及证书，N137G 另查两张完整装配。F 系列复核新增材料，见[推导与复算范围](../docs/proof-sources.md)。下列链接打开工作区文件。需要逐字重放时使用归档中的同名文件，尤其留意 E04 的历史版本。", "",
+           "[G 系列的源表、复算与范围](geometry_20261224/README.md)和[手册第 2、7 问的复算](handbook_20261223/README.md)分别维护。程序索引选列与证据表直接对应的入口。", "",
            "E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用性需读第 7 章。E19 核对含 380 个基础圆盘的早期版本。第 17 章把这些圆盘压到一个，须另查正文及形式声明。N43 的两个精确值不决定同样规模的最坏情形。", "",
            "| 编号 | 核验对象 | 源文件 | 对应断言 |", "|---|---|---|---|"]
     for entry in table_rows:

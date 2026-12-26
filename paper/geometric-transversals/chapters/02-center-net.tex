@@ -1,0 +1,83 @@
+\lead{One parameter plane per group}
+Restrict sites to the compact closed unit neighborhood of the
+center set. Cover its product with the center set by finitely many
+small product neighborhoods $W\times V$. The first factor lies
+in a fixed semialgebraic surface chart. For sites in $V$ use auxiliary
+objects extending beyond $W$, with all extra clipping boundaries
+clear of $W$. Shrinking about the reference pair gives these choices
+uniformly. A strict nonzero power needs a full box or no object.
+At a regular zero use the power as one coordinate, in a fixed
+small rectangle about zero. Cutting by a nearby level gives a
+rectangle of bounded aspect ratio in those coordinates.
+
+At a critical zero rotate coordinates so $F_{11}$ has strict sign.
+Writing the other coordinate as $t$, solve $F_1(h(t,p),t)=0$.
+The exact identity
+\[
+ F(z_1,t)=G_p(t)+(z_1-h(t,p))^2 A_p(z_1,t)
+\]
+defines a $C^1$ coefficient by divided differences, with value
+$F_{11}/2$ on the diagonal. The nonzero sign is uniform locally.
+The coordinate $y=(z_1-h)\sqrt{|A_p|}$ gives a uniformly
+bi-Lipschitz change on smaller neighborhoods. If the original
+Hessian is negative definite, $G_p''$ is strictly negative by the
+Schur complement. Completing the square the same way in one
+variable gives a constant minus two squares. Here $G_p$ is $C^3$
+because $G_p'=F_t(h,t)$. Shrink the site neighborhood and level
+variation so the resulting disks fit inside the chart.
+
+\lead{Clipping in a positive direction}
+Otherwise use $F=y^2+G_p(t)$. A small signed level adjustment gives
+$y^2+H(t)$, with $|H''|\le2C$. Choose $Y>0$ small and then
+$L,\alpha>0$ small enough that $|H|\le Y^2/16$ for
+$|t|\le L+\alpha Y$, by further shrinking $V$ and the adjustment.
+Use two trapezoids, one reflected from the other across $y=0$.
+In the upper one take
+\[
+     0\le y\le Y,\qquad |t|\le L+\alpha y,\qquad y^2+H(t)\ge0 .
+\]
+This is the region between $Y$ and the continuous lower graph
+$\max(0,(|t|-L)/\alpha,\sqrt{\max(0,-H(t))})$. The graphs meet
+only at the two ends, giving a compact simply connected object
+with interior.
+
+At a point of height at most $Y/2$ the whole triangle of
+displacements $(v,\pm av)$, $0\le v\le Y/4$,
+$0\le a\le\eta$, stays inside. Choose one sign making
+$\pm H'(t)\ge0$ and take $\eta\le\alpha$, $C\eta^2\le1/4$.
+The allowed horizontal span expands fast enough and the gain
+in power is at least $v^2-Ca^2v^2$. Above $Y/2$ use the convex
+band cut off at $Y/4$, wholly inside the object and containing a
+fixed disk. Thus in any disk centered on the object and not
+containing it in its interior, the component containing the center
+occupies a fixed positive area fraction. In the first case use
+the sector up to the smaller of the test radius and $Y/4$, and
+in the second contract the band about the point by the test
+radius divided by a fixed diameter bound. These fractions remain
+uniform under the inverse changes of coordinates, by pulling
+back a smaller concentric disk and bounding area distortion. The
+disk and regular cases have the same property by convexity in
+their model coordinates.
+
+All objects for the group are mapped back into the \emph{same}
+original $z$ plane. Their description complexity is bounded.
+The fixed charts, implicit functions, derivatives, divided
+differences and coordinate changes are semialgebraic, so
+quantifier elimination~\cite{BPR06} gives fixed formulas with
+site and level as parameters.
+
+\lead{Returning to the sites}
+Choose one center for each distinct heavy trace. A single sufficiently
+small signed adjustment makes every comparison there strict, treating
+equalities as hits for closed balls and misses for open balls.
+Thus an isolated zero left by a disk need never serve a witness.
+In each group move the finitely many auxiliary test positions off
+all dividing curves $y=0$, preserving every decision. Small generic
+translations of the objects, if needed, now also preserve these
+decisions. If there are $m$ groups, every heavy trace has a group
+in which its witness meets objects of at least $r/m$ distinct
+parents. In a group of $d$ objects with $d\ge r/m$, use the dual
+net at fraction $r/(2md)$, and skip smaller groups. Since
+$\sum d\le2mN$, summing the bounds gives the claimed size.
+Return the parent of each chosen object. At each represented
+witness the parent belongs to the original trace.

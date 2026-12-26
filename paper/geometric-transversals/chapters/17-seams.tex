@@ -1,0 +1,293 @@
+\lead{Removing seams for operation B}\label{sec:cut-phase-6}
+
+Fix
+\[
+ \beta=\frac1{1000d^3},\quad b=s^\beta,\quad
+ H_0=\lceil b^2\rceil,\quad J=\lceil b^{d+1}\rceil,\quad
+ G_0=J(d+1+H_0).
+\]
+A parameter $0<\theta\le1$ will be chosen after $s$. Until then all $B_s$ are independent
+of $\theta$. Take one global independent sample of labels at rate $bq$. Freeze $P$ if
+$x_P>\theta$, a sampled rim meets $P$, or more than $H_0$ labels of $A_P$ were sampled. The
+expected number frozen is at most
+\[
+                    (\theta^{-1}+b)Y+F/b.
+\]
+This follows by a union bound on rims and Markov's inequality on sample sizes. Leave frozen
+simplices as separate windows. In each usable simplex cut by the supports of sampled
+members of $A_P$. Each is a full actual section, since the support section is connected and
+misses the input rim there. The expected total number of resulting pieces, including frozen
+ones, is $O_d(b^d F)$ by the region count and fixed binomial moments.
+
+\lead{Erasing a facet} Consider overlapping facets of two usable old simplices on opposite
+sides of a common hyperplane. At a point of the overlap off all sampled walls, consider the
+two closed pieces cut out on those facets by the samples. Join the adjacent small cells if
+each closed piece is contained strictly in the relative interior of its own old facet.
+
+The two pieces then coincide. On any ray within the common hyperplane starting at the
+chosen point, an earlier exit from one piece must be caused by a true sampled support
+within the other old facet. The opposite side uses this same section, contradicting a later
+exit. The common piece $D$ is a whole facet of each small cell. The sampled halfspaces
+cutting out its ridges are shared with the same signs on both sides. Their intersection
+restricts to exactly $D$ on its hyperplane. Thus a segment between the cells crosses that
+hyperplane in $D$, proving convexity of their union.
+
+The selected adjacencies form a forest, and any subset can be merged. Here are the details
+needed for nonconforming old walls. On a small cell all distinct selected facets are
+disjoint even as closed sets, by strict containment and convexity. When two bodies are
+merged across $D$, they intersect precisely in $D$. Every other selected facet of either
+body is a positive distance from the other body, so its local boundary and the supporting
+halfspaces at its ridges stay unchanged. By convexity these supports remain global. The
+facet cannot be extended in its own hyperplane, since joining an added point to a relative
+interior point would extend it arbitrarily close to the old boundary. All remaining
+selected facets on the merged body stay disjoint. These properties inductively permit each
+merge. A cycle would leave two bodies sharing two such facets immediately before the last
+merge on a spanning path, which is impossible.
+
+In each rooted tree count vertices upward, stopping transmission at a vertex once its
+accumulated count exceeds $J$, and mark that vertex. Cut all edges incident to marked
+vertices. The disjoint accumulated counts give at most the initial number of pieces divided
+by $J$ marks, leaving components of size at most $J$. Merge along the remaining edges. The
+resulting windows $Q$ satisfy
+\[
+ \mathbb E\#\{Q\}\lesssim b^d F,\qquad
+ \#\{\text{facets of } Q\}\le G_0,\qquad
+ N_Q=\#\{i:T_i\cap Q^\circ\ne\varnothing\}\le J/q. \tag{C8}\label{eq:cut-phase-8}
+\]
+For the last estimate every hit meets a constituent closed old simplex and then its interior by genericity.
+
+A window contains at most one small cell from any given $P$. Otherwise merge last an edge
+separating two of them on their tree path. A segment between interior points of the two
+small cells lies entirely in $P^\circ$, yet would have to cross a selected facet on the old
+skeleton. This is impossible. It follows that whenever $P^\circ$ and $Q^\circ$ meet, $P\cap
+Q$ is precisely the corresponding closed small cell. Equality on the interiors suffices by
+taking segments from a common interior point. Thus the different windows over a usable $P$
+partition it into exactly its first sample cells.
+
+\lead{Counting actual lines} Define
+\[
+ I_Q=q^{d-1}\#\left\{I: |I|=d-1,\quad Q^\circ\cap\bigcap_{i\in I}T_i\ne\varnothing\right\}.
+\]
+We claim
+\[
+ \mathbb E\sum_Q I_Q\lesssim
+ (nq)^{d-1}+b m q^d+
+ \frac{(1+\log b)^{d-2}}{b}F+(b+\theta^{-1})Y . \tag{C9}\label{eq:cut-phase-9}
+\]
+For each nonempty such intersection follow its single actual segment. General position
+gives transverse old-wall crossings off the lower skeleton and away from the segment
+endpoints. A segment with a sampled defining label cannot enter the interior of any usable
+merged window. At points off old walls it would lie on a retained sample section. Frozen
+visits are paid separately.
+
+Every other segment pays once to start. Within usable old cells each change across a
+sampled wall gives a true $d$-fold point. Each true tuple supplies at most $d$ such
+segments and has a sampled member with probability at most $dbq$. These charges give the
+first two terms. Crossings into or out of frozen cells or old cells containing a marked
+tree vertex cost $O_d(1)$ per such old cell after weighting. Indeed at most $q^{1-d}$
+defining sets can enter it and each segment has at most two exits or entrances in total.
+This also pays frozen visits. Inside an old cell containing a tree mark we still charge all
+internal sample crossings to true tuples. The expected number of marks is $O_d(b^d
+F/J)\lesssim F/b$.
+
+At every remaining change on an old facet, the selected adjacency would have merged the two
+cells unless at least one closed sample piece touched the relative boundary of its own old
+facet. Fix this side, an old facet $B$ of $P$. Defining sets involving a label with a rim
+entering $P^\circ$ cost $O_d(x_P)$ here by counting the remaining $d-2$ labels in $A_P$.
+
+For the others fix the list of full actual sections of $P$ cutting the relative interior of
+$B$. On a usable $P$ this list gives exactly the sampled walls on $B$. Drop the usability
+condition for the upper bound. Put $D=d-1$. Our $D$ labels are absent from the first sample
+and their common point lies in a sample piece touching the relative boundary of $B$.
+Keeping all other indicators fixed, force these $D$ labels into the arrangement. Follow a
+segment from the common point to a boundary witness. There is an incident closed chamber
+containing the segment, since the newly inserted walls all pass through the starting point.
+If the segment is on some walls, take an adjacent full-dimensional chamber. This chamber
+has the common point as a vertex and a vertex on the boundary of $B$. Different defining
+sets give different vertices. The probability ratio of absent to present indicators is at
+most $(bq)^{-D}$. Summing over the sets, their expected weighted count is bounded by
+\[
+ q^D (bq)^{-D}\,\mathbb E\sum v v_o
+                    \lesssim (1+\log b)^{D-1}/b
+\]
+by \eqref{eq:cut-phase-3} on $B$, whose list has size at most $1/q$. Summation over the old
+facets proves \eqref{eq:cut-phase-9}.
+
+\lead{Sampling again and restoring old walls}\label{sec:cut-phase-7}
+
+Given the first sample, use the support sample of the quota argument on each $Q$ with $h=s$
+and $\rho=c_dpL_s$. Give even labels outside its list independent dummy indicators of this
+rate. They do not cut $Q$. Condition on the two successes separately in each window. For a
+nonfrozen window let $\mathcal P(Q)$ denote its contributing old simplices and put
+\[
+ z_Q=\sum_{P\in\mathcal P(Q)}x_P\le J\theta,\qquad
+ \sum_{Q\ {\rm nonfrozen}} z_Q\lesssim (1+H_0)^dY. \tag{C10}\label{eq:cut-phase-10}
+\]
+The second assertion counts first sample cells in each usable $P$. Call the window
+exceptional if a second indicator, including a dummy, selects any label with a rim in the
+interior of any contributing $P$. Its conditional probability is at most $2\rho z_Q/q$.
+
+In every other nonfrozen window, called ordinary, all supports actually used in the second
+sample are full true sections of $Q^\circ$. Otherwise a segment within a support from an
+actual hit to a missing point would give a rim meeting $Q^\circ$. It would meet a
+contributing closed $P$, hence also $P^\circ$, contrary to the indicators.
+
+\lead{Subdividing the chambers} In frozen $Q=P$ use the flag subdivision directly. Else
+approximate $Q$ from strictly inside by simple windows with at most $G_0$ walls in general
+position with all input supports. One can shrink about an interior point and perturb the
+inequalities by a much smaller amount. Use a common sequence for all second outcomes in
+this window. Each nonempty open sign pattern in the original window eventually occurs, and
+no others occur. Its closed chambers converge to the original one by approximation from an
+interior point. Pass to a common subsequence on which all their vertex counts $\widehat v$
+stabilize, possible since every list is finite.
+
+For exceptional windows, and for ordinary chambers with $\widehat v\le s^{1/2}$, use limits
+of flag subdivisions, costing at most $d!\widehat v$ simplices per chamber. In taking
+limits here and below, compactness gives a subsequence of vertex lists. Full-dimensional
+limits have disjoint interiors since each interior point eventually stays interior.
+Discarding lower-dimensional limits still covers the chamber by density and closedness.
+
+For an ordinary chamber $C$ with $\widehat v>s^{1/2}$ restore the old walls within it.
+Subdivide each full-dimensional $D=C\cap P$ by flags. It is a simple chamber of current
+supports in the old simplex, since $Q\cap P$ was one first sample cell. Each such
+intersection has at most $C_d\widehat v$ vertices. Before passing to the limit, intersect a
+simple chamber with the $d+1$ inequalities of $P$. Each new vertex lies on a unique minimal
+old face, where a subset of the added tight inequalities determines it uniquely. There are
+at most $2^d\widehat v$ old faces and a bounded number of added subsets per face. For a
+full-dimensional intersection, convergence follows by using a common interior point. The
+number of vertices cannot increase in the limit, as witnessed by a separate uniquely
+exposing linear functional for each limit vertex. Restoration thus costs at most $C_d
+J\widehat v$ per large chamber.
+
+Every output lies in a closed second chamber and has the required half quota for the
+current input. All choices of subsequences and subdivisions are made before fixing the
+common next input. Every successful window has at most $B_s$ outputs independently of
+$\theta$, by \eqref{eq:cut-phase-8} and the size test.
+
+\lead{Counting vertices before restoration} Put $\widehat v=v$ for frozen chambers. We
+first bound $\mathbb E\sum\widehat v$ counting vertices with chamber multiplicity. Use the
+inner windows above, with the same estimates before passage to a subsequence. A vertex has
+$a$ tight sampled supports and $d-a$ window walls, and touches at most $2^d$ chambers.
+Write $R_Q$ for the number of current rims meeting $Q^\circ$. Nonfull labels on its actual
+list number at most $R_Q$.
+
+\begin{itemize}
+\item For $0\le a\le d-2$, count choices of walls using \eqref{eq:cut-phase-8}. The expected total is at most
+\[
+ C_d b^d F(1+G_0)^d(1+c_dsL_s J)^{d-2}
+             \lesssim (s L_s)^{d-2} b^{4d^2} F.
+\]
+\item For $a=d-1$ with all labels full in $Q^\circ$, the common line supplies at most two
+endpoints in the inner window. The line meets $Q^\circ$ at a true common point of these
+labels. In a frozen window it reaches the interior by transversality. The conditional
+contribution is at most $C_d(sL_s)^{d-1} I_Q$.
+\item For $a=d$ with all labels full, a true common point is in at most one open window.
+Conditional on the first sample, its defining labels appear there with probability at most
+$2\rho^d$. This contributes at most $B_s mp^d$ in total.
+\item For the last two values of $a$ with a nonfull label, the estimate per window is
+\[
+ C_d\big(\rho^{d-1}R_Q N_Q^{d-2}+\rho^d R_Q N_Q^{d-1}\big)
+                              \le B_s q R_Q .
+\]
+The first term again uses the two endpoints of a line. Since $qR_Q\le z_Q$ for a nonfrozen
+window and $qR_P=x_P$ otherwise, \eqref{eq:cut-phase-10} pays for their sum.
+\end{itemize}
+
+Using \eqref{eq:cut-phase-9}, the bounds give
+\[
+ \begin{aligned}
+ \mathbb E\sum\widehat v
+ &\lesssim \left((s L_s)^{d-2} b^{4d^2}
+       +(s L_s)^{d-1}\frac{(1+\log b)^{d-2}}{b}\right) F\\
+ &\hspace{12mm}{}+ B_s\big((1+\theta^{-1})Y+U(p)\big).
+ \end{aligned} \tag{C11}\label{eq:cut-phase-11}
+\]
+
+\lead{Extra cost of restoration} In an ordinary window any vertex internal to the inner
+window comes from a true $d$-fold point. We can pay for entire such windows by $B_smp^d$ as
+above. In all remaining large chambers the vertices are on the inner window walls. For them
+$\widehat v\le s^{-1/2}\widehat v\widehat v_o$. Drop these restrictions after this bound
+and use \eqref{eq:cut-phase-3} for the whole arrangement in each inner window, allowing a
+factor two for conditioning. Formula \eqref{eq:cut-phase-8} bounds the expected extra cost
+by
+\[
+ \begin{aligned}
+ &C_d J b^d F s^{-1/2}(2+G_0)^d
+           (1+c_dsL_s J)^{d-1}\log^{d-1}(2+c_dsL_s J)\\
+ &\hspace{15mm}\le C'_d s^{d-1-1/2} b^{5d^2} L_s^{3d} F .
+ \end{aligned} \tag{C12}\label{eq:cut-phase-12}
+\]
+All bounds are uniform in the inner approximations. We can take stable subsequences also
+for the wall counts in this finite experiment.
+
+After division by $s^{d-1}$ the $F$ coefficients in \eqref{eq:cut-phase-11} and
+\eqref{eq:cut-phase-12} together, including subdivision constants, are at most
+$s^{-\beta/2}$ for large $s$. Indeed the three powers before logarithms are $-1+4d^2\beta$,
+$-\beta$ and $-1/2+5d^2\beta$. This proves the first B bound with $\gamma=\beta/2$, once
+$\theta$ is fixed.
+
+\lead{Rim mass after restoration}
+
+For frozen windows apply \eqref{eq:cut-phase-7} directly to each old simplex, conditional
+on the first sample, and bound by the sum of the nonnegative charges over all old
+simplices. For each exceptional window all possible next rims entering it together number
+at most $z_Q/q$. A hit can be moved off the old skeleton by genericity of the next input,
+and then implies a current rim in a contributing $P^\circ$. By the deterministic output
+bound and the probability of exception, the total conditional expectation here is at most
+\[
+             B_s\sum_Q (\rho z_Q/q)(p z_Q/q)
+                \le B'_s\sum_Q z_Q^2\le B''_s\theta Y, \tag{C13}\label{eq:cut-phase-13}
+\]
+where \eqref{eq:cut-phase-10} was used. Choose $\theta$ so that $B''_s\theta\le1$. This
+fixes all remaining constants in the size estimate.
+
+The key point for ordinary windows is to count an entire arrangement just once per old
+simplex, even though it may have contributed to many windows. Fix before either draw the
+list
+\[
+ L(P)=\{i\in A_P:\text{no rim of }T_i\text{ meets }P^\circ\}.
+\]
+For a usable $P$ the first sample on this list is exactly the one used there. Within
+$P^\circ\cap Q^\circ$ for ordinary $Q$, the actual arrangement equals the arrangement of
+the union of both indicator lists restricted to $L(P)$. Indeed every used second wall
+cutting this open intersection is a true section throughout $Q^\circ$ and its label has no
+rim in $P^\circ$. Conversely any selected wall from $L(P)$ crossing this open intersection
+has an actual point there, so its label belongs to the appropriate list. This proves
+equality of the partitions on the open intersection.
+
+Let $D$ be a chamber of this union arrangement in $P$ contained in the first sample cell
+contributed to $Q$. It lies in a unique final chamber $C$ there. Each next rim hit in an
+output may be assigned to a $D^\circ$ by taking a hit point off the old skeleton. If old
+walls were restored, the outputs inside $D$ are exactly its flag subdivision. Use the
+nonnegative charges of \eqref{eq:cut-phase-7}. Otherwise the whole of $C$ contributes at
+most $C_ds^{1/2}$ outputs, so count at most this many for each rim meeting $D^\circ$. The
+two charges can both be included on every $D$.
+
+Here is the order of averaging that justifies using \eqref{eq:cut-phase-5} and \eqref{eq:cut-phase-7}.
+
+\begin{enumerate}
+\item Fix the first sample. In each window bound the assigned cost by the two charges just
+described, computed inside the contributing first cells. They depend only on the first
+sample, the second indicators for that window and the common fixed next input. They are
+defined on all second indicator sets by using the union on $L(P)$ whether or not the window
+would be ordinary. Drop the restriction to ordinary windows and the success conditioning at
+a cost of at most two in each summand. This step takes an expectation of a sum.
+\item The unconditioned second indicators, including dummies, have the same marginal
+distribution in all windows. For the expectation of the upper bound we can replace them by
+\emph{one common independent vector}. Only linearity of expectation is used. This
+replacement makes no assertion about the joint conditional law of the actual outputs.
+\item For this common vector, summing over windows contributing to a usable $P$ gives
+exactly the charges on its entire union arrangement. Each first sample cell occurs once by
+the merging argument and the union arrangement refines those cells. Extend the sum to every
+$P$ using the same predetermined $L(P)$, then average the first sample.
+\end{enumerate}
+
+The resulting per-label rate on $L(P)$ is $bq+\rho-bq\rho\lesssim pL_s$, independently
+across labels. Apply \eqref{eq:cut-phase-7} and $C_d s^{1/2}$ times \eqref{eq:cut-phase-5}.
+The estimates for ordinary, exceptional and frozen windows give
+\[
+                   s^{1-d}\mathbb E Y'\le C_d L_s^{C_d}Y+B_s U(p).
+\]
+The displayed coefficient of $Y$ is independent of $\theta$ and is at most $s^\epsilon$ for
+sufficiently large $s$. This proves the second B bound on the very same outcomes as the
+first one.

@@ -1,0 +1,156 @@
+\lead{Simultaneous cancellation and parallel tangents}
+
+We isolate the case where both tested polynomials have small values in many groups on the
+same side. All constants in the following lemma are uniform in the two polynomials and the
+plane basis.
+
+\emph{Cancellation lemma.} Fix $B\ge1$ and put $N=2^{2\binom{B+2}{2}}+1$. There exist
+$H_0>1$ and $0<\epsilon<1/2$ depending only on $B$ with the following property. Let
+$C_1,C_2$ be nonzero plane polynomials of degrees at most $B$, with zeros
+$\zeta_1,\zeta_2$ respectively. Use independent plane vectors $p,q$. At $N$ successive
+positions $s$ take $g_s,h_s>0$ and nonzero real $\ell_{is}$ of fixed sign for each
+$i=1,2$, with
+\[
+      \frac12\le
+      \left|\frac{\ell_{1s}\ell_{2s'}}{\ell_{2s}\ell_{1s'}}\right|
+      \le 2 \qquad(1\le s,s'\le N).                                 \tag{D17}\label{eq:D17}
+\]
+Suppose $X_{is}=g_s/|\ell_{is}|$, $Y_{is}=h_s/|\ell_{is}|$ and $Y_{is}/X_{is}$ each
+increase by at least a factor $H_0$ between positions. Define
+\[
+      A_{is}(X,Y)=C_i\!\left(\zeta_i+\frac{p g_s X+q h_s Y}{\ell_{is}}\right)
+\]
+and let $M_{is}$ be its largest absolute coefficient. Assume $|A_{is}(1,1)|\le\epsilon
+M_{is}$ for every $i,s$. Then at a common position $s$ there are plane points
+\[
+           \zeta'_i=\zeta_i+\frac{p g_s x_i+q h_s y_i}{\ell_{is}},
+                  \qquad |x_i|,|y_i|\le3                            \tag{D18}\label{eq:D18}
+\]
+and integers $0\le r_i<B$ such that $\zeta'_i$ are smooth zeros of the physical
+derivatives $\partial_1^{r_i} C_i$. The two tangents are parallel and both curvatures are
+nonzero. The physical direction of differentiation is fixed in advance.
+
+\emph{Proof.} If such constants do not exist, take counterexamples with growth tending to
+infinity and relative values tending to zero. Pass to simultaneous coefficient limits
+$U_{is}$ of $A_{is}/M_{is}$. They are nonzero, have zero constant term and vanish at
+$(1,1)$. In particular their supports contain at least two monomials each. There are two
+positions $s_0<s_1$ repeating the pair of supports.
+
+For $i=1,2$ write $a_i,b_i$ for the growth factors of $X_{is},Y_{is}$ from $s_0$ to $s_1$
+along the sequence of counterexamples. For each exponent difference $(e,f)$ on a repeated
+support one has $a_i^e b_i^f\asymp1$. Indeed the absolute ratio of the two coefficients
+has a finite positive limit at both positions and changes by precisely this factor. Since
+$a_i,b_i,b_i/a_i$ diverge, every nonzero difference has $e,f\ne0$ and $-e/f>1$. Taking
+logarithms gives $\log b_i/\log a_i\to-e/f$. By \eqref{eq:D17} the growth factors are
+comparable across the two polynomials. Thus at both positions the two supports lie on
+lines
+\[
+                               a+\alpha b=w_i
+\]
+in the exponent plane, with the same $\alpha>1$ for both.
+
+Write the first physical coordinate vector as $e_1=p c+q d'$. Its direction in the
+rescaled variables is parallel to $(c/g_s,d'/h_s)$ for both polynomials. At one of the two
+positions, on a subsequence, the unit direction tends to a signed coordinate axis. Indeed,
+when both components are nonzero the ratio of their absolute values grows by an unbounded
+factor from one position to the other. If a component vanishes infinitely often, take that
+subsequence.
+
+At this position, near $(1,1)$,
+\[
+              U_{is}(X,Y)=X^{w_i}U_{is}(1,Y/X^\alpha).
+\]
+The univariate polynomial $U_{is}(1,\cdot)$ is nonzero because different monomials in the
+support have different second exponents. If its root at one has multiplicity $\nu_i$,
+locally the limit is a nonvanishing smooth factor times $(Y-X^\alpha)^{\nu_i}$. Both
+coordinate axes are transverse to this curve near $(1,1)$. Differentiating $\nu_i-1$ times
+along the limiting axis gives a simple zero along the same arc.
+
+Set $r_i=\nu_i-1$. The corresponding directional derivatives of the normalized polynomials
+in the rescaled unit directions converge in $C^2$ on compact sets. They are nonzero scalar
+multiples of the pullbacks of the physical derivatives in the statement. By the implicit
+function theorem, their zeros contain two graphs converging in $C^2$ to $Y=X^\alpha$ over
+a common small closed interval around one. The limiting slope is strictly below $\alpha$
+at the left endpoint and strictly above it at the right. Both graphs therefore attain
+slope $\alpha$, and their curvatures stay nonzero. The points can be taken with both
+coordinates of magnitude at most three. Returning to physical space uses invertible linear
+parts that differ only by a scalar. This preserves parallelism and nonvanishing curvature,
+a contradiction.
+
+\lead{The recovered parameter at a terminal gap}
+
+We first verify the precise polynomial function bound that is needed for another
+application of the cone cover.
+
+\emph{Tangent pairs.} On pairs of smooth real zeros of two given nonzero plane polynomials
+of degrees at most $B$, with nonzero curvatures and parallel tangents, polynomial
+functions of total degree at most $e$ have dimension $O_B(1+e)$.
+
+\emph{Proof.} At a smooth zero exactly one real irreducible factor vanishes and it occurs
+simply. Work with a pair of such factors $F,G$ admitting at least one pair in question.
+Take a small open arc of each factor near this pair with nonzero curvature throughout. A
+polynomial vanishing on such an arc is divisible by the factor. Otherwise choose
+coordinates with first coordinate nonconstant along the arc. The Euclidean algorithm in
+the other variable over the rational function field of the first coordinate, with
+denominators cleared, would give a nonzero univariate polynomial vanishing on an interval.
+
+Thus the monomials left by graded division by each factor are separately independent as
+functions on the arcs. Their products are independent on the product of arcs by applying
+independence twice. Write $H(e)$ for the dimension of these products of total degree at
+most $e$, with $H(e)=0$ for $e<0$. Each plane factor leaves only $O_B(1)$ monomials in
+each exact degree. Consequently $H(e)-H(e-c)=O_{B,c}(1+e)$ for fixed $c$.
+
+On the product of arcs, multiplication by
+\[
+                       T=\det(\nabla F,\nabla G)
+\]
+is injective on the span of the products. Nonparallel pairs are dense by the curvature
+condition, shrinking the arcs if needed. Thus the multiples by $T$ of the $H(e-\deg T)$
+products remain independent after division by $F,G$. They vanish on all pairs satisfying
+$F=G=T=0$. Since division preserves restrictions to every such pair and does not increase
+degree, their space of restrictions has dimension at most $H(e)-H(e-\deg T)$. Summing this
+upper bound over the finitely many factor pairs proves the lemma.
+
+\textbf{Application.} Work with a final gap, reversing both orders for an initial gap.
+Reserve a long later batch of groups. On a sufficiently long earlier batch use two
+omitted-anchor tests as in the interior-gap argument, with $\epsilon$ from the
+cancellation lemma. If enough groups have at least half of their surviving labels with at
+least one large value, the interior-gap argument applies. Otherwise take one simultaneous
+cancellation from each of $N$ distinct groups in order. At these labels set
+\[
+        g_s=\widetilde g(v_s),\qquad h_s=\widetilde h(v_s),
+                \qquad \ell_{is}=\lambda_i(a(v_s)),
+\]
+temporarily numbering the two tested anchors $1,2$. The coefficient maximum in the
+cancellation lemma is exactly the maximum monomial contribution at the selected label in
+the interior-gap argument. By \eqref{eq:D12} the two denominators are each a fixed nonzero
+multiple of $u_L$ up to relative error $O_m(1/H)$, giving \eqref{eq:D17}. The growth
+bounds hold for large $H$ by \eqref{eq:D13}. Move the two anchors using \eqref{eq:D18},
+leaving the other $\zeta_i$ unchanged.
+
+For a later working label $v$ and the position $s$ used for the move,
+\[
+       \left|\frac{\lambda_i(a)}{\lambda_i(a(v_s))}\right|
+                   \le 2\,\frac{u_L(a)}{u_L(a(v_s))}.
+\]
+Both $g/u_L$ and $h/u_L$ increase between groups by at least $H/2$. Thus in the basis
+$p,q$ each change to \eqref{eq:D13} is bounded by $O_m(g/H)$ and $O_m(h/H)$ respectively.
+With the new anchors we still have
+\[
+      y-\sum_i\lambda_i(a)\zeta'_i=p g'+q h',\qquad
+      g'=g(1+O_m(1/H)),\quad h'=h(1+O_m(1/H)).                     \tag{D19}\label{eq:D19}
+\]
+
+For each choice of physical derivative orders, use the parameter domain consisting of the
+pairs in the tangent pair estimate on the two derivative curves, times the $m-2$ other
+original curves. Zero derivative polynomials need not be used. The growth in \eqref{eq:D2}
+is at most $O_{m,B}((1+e)^{m-1})$ by the tangent pair estimate and the individual curve
+bounds. Apply the cone cover to both physical components on the left in \eqref{eq:D19}.
+Each cone has at most $2n/s$ exceptional labels. No label $v_s$ needs to be enumerated.
+
+Outside at most one later group, $\|p\|_\infty g'$ and $\|q\|_\infty h'$ differ by a
+factor greater than four by the growth of $h/g$. Thus the maximum norm in \eqref{eq:D19}
+reads a row after fixing the larger term, the maximizing component and a largest summand
+in \eqref{eq:D4}. Again retain a common choice on a fixed positive fraction of
+sufficiently many groups. Only the two omitted-anchor exception lists and at most one
+moved-pair exception list have been used for this particular $S$.

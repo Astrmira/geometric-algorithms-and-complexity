@@ -1,0 +1,35 @@
+\begin{corollary}[Weights and prescribed marks]\label{cor:weighted-cutting}
+Assign nonnegative weights $w_i$ and fix a quota $\tau>0$.
+Put $a_i=\min(w_i/\tau,2)$, $A=\sum a_i$.
+A subdivision with total conflict weight at most $\tau$ per open
+cell exists with size
+\[
+ O_d\left(1+A^{d-1}
+       +\sum_{\substack{|I|=d\\\cap_{i\in I}T_i\ne\varnothing}}
+                           \prod_{i\in I}a_i\right).
+\]
+In particular, choose $r$ distinct labels uniformly, $1\le r\le n$
+integral. Require all chosen labels to miss every open cell, and
+allow at most $n/r$ conflicts with the full input. The expected
+minimum size still has bound~\eqref{eq:cut-phase-1}.
+\end{corollary}
+\begin{proof}
+If $A\le1$ no interior refinement is needed. Otherwise take a
+large integer $M$ and make $k_i=\ceil{Ma_i}$ labeled copies of
+each simplex. Apply Theorem~\ref{thm:exact-cutting} with parameter
+$(\sum k_i)/M$. A cell has at most $M$ copies in its conflict list,
+so no truncated label can enter it and the weight quota holds.
+Tuples on $d$ distinct original labels contribute at most the
+displayed sum with $a_i$ replaced by $k_i/M$. A tuple on
+$l<d$ distinct labels contributes, after summing over multiplicities,
+at most $O_d((\sum k_i/M)^l)$ in total, since $k_i/M\le2$.
+Take $M$ large on the fixed finite input. This accounts in
+particular for all intersections introduced by copying.
+
+For the marked assertion put $\tau=1$, give unmarked labels
+weight $p=r/n$ and marked labels weight two. Then $A\le3r$.
+For a fixed set of $j$ labels the probability that all are marked
+is at most $p^j$. Expanding $\prod_{i\in I}(p+2\mathbf1_{\{i\ {\rm marked}\}})$
+bounds the expected product by $(3p)^d$. Sum over the original
+$m$ sets.
+\end{proof}

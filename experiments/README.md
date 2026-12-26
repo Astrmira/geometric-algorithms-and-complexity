@@ -1,8 +1,10 @@
 # 计算证书、穷举和探索程序
 
-[结果表](../docs/results.md) · [核验步骤](../docs/verification.md) · [总稿原始复算清单](../paper/geometric-transversals/checks/replay.tsv) · [原始笔记](../notes/README.md) · [手册第 2、7 问交接与复算](handbook_20261223/README.md)
+[结果表](../docs/results.md) · [核验步骤](../docs/verification.md) · [总稿原始复算清单](../paper/geometric-transversals/checks/replay.tsv) · [原始笔记](../notes/README.md)
 
 每个编号对应一个程序。E01–E31 按总稿清单的行号排列。额外复算中，N07 核对第 7 章的十点与十五点见证，N114 直接用附录 B 的数据复算第 17 章的两轮上界，N135 核对第 19 章的公式归约。N137 复核无向预算归约的坐标及证书，N137G 另查两张完整装配。F 系列复核新增材料，见[推导与复算范围](../docs/proof-sources.md)。下列链接打开工作区文件。需要逐字重放时使用归档中的同名文件，尤其留意 E04 的历史版本。
+
+[G 系列的源表、复算与范围](geometry_20261224/README.md)和[手册第 2、7 问的复算](handbook_20261223/README.md)分别维护。程序索引选列与证据表直接对应的入口。
 
 E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用性需读第 7 章。E19 核对含 380 个基础圆盘的早期版本。第 17 章把这些圆盘压到一个，须另查正文及形式声明。N43 的两个精确值不决定同样规模的最坏情形。
 
@@ -86,6 +88,19 @@ E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用
 | <a id="v4h"></a>V4H | 三维续搜的固定预算与平面整数扰动 | [verify_search_memory.py](../experiments/verify_search_memory.py) | [R15H](../docs/results.md#r15h) · [R19Z](../docs/results.md#r19z) |
 | <a id="v4p"></a>V4P | 严格凸点上两种无交松弛的价格与强制分母 | [verify_convex_prices.py](../experiments/verify_convex_prices.py) | [R19Z](../docs/results.md#r19z) |
 | <a id="v4t"></a>V4T | 双三角形割的分母谱、最小连通图与唯一最优对偶 | [verify_triangle_denominators.py](../experiments/verify_triangle_denominators.py) | [R19L](../docs/results.md#r19l) |
+| <a id="g02"></a>G02 | 有限查询预算、弯管构造的严格符号 | [verify_tubes.py](../experiments/geometry_20261224/verify_tubes.py) | [R02Q](../docs/results.md#r02q) · [R02B](../docs/results.md#r02b) |
+| <a id="g05l"></a>G05L | 七点比例商下界的方向表和有理排除证书 | [verify_seven.py](../experiments/geometry_20261224/verify_seven.py) | [R05T](../docs/results.md#r05t) |
+| <a id="g05u"></a>G05U | 七点上界的度量判定和三参数族驻点 | [verify_tangent.py](../experiments/geometry_20261224/verify_tangent.py) | [R05T](../docs/results.md#r05t) |
+| <a id="g12"></a>G12 | 多表阈值、槽位与可实现并集 | [verify_tables.py](../experiments/geometry_20261224/verify_tables.py) | [R12J](../docs/results.md#r12j) · [R12N](../docs/results.md#r12n) · [R12LP](../docs/results.md#r12lp) |
+| <a id="g12p"></a>G12P | 双偏移贪心、周期与物理球迹 | [verify_phases.py](../experiments/geometry_20261224/verify_phases.py) | [R12Y](../docs/results.md#r12y) · [R12X](../docs/results.md#r12x) |
+| <a id="g15"></a>G15 | 正整数电导、子集和与严格行列式下降 | [verify_bonds.py](../experiments/geometry_20261224/verify_bonds.py) | [R15B](../docs/results.md#r15b) |
+| <a id="g19p"></a>G19P | 无平局装配的内部树与转角价格 | [verify_ports.py](../experiments/geometry_20261224/verify_ports.py) | [R19CP](../docs/results.md#r19cp) |
+| <a id="g19l"></a>G19L | 欧氏长度的积分界、小规模排除与严格分离 | [verify_length.py](../experiments/geometry_20261224/verify_length.py) | [R19CL](../docs/results.md#r19cl) |
+| <a id="g19w"></a>G19W | 交替边界的有向树和匹配计数 | [verify_wheels.py](../experiments/geometry_20261224/verify_wheels.py) | [R19Y](../docs/results.md#r19y) · [R19YC](../docs/results.md#r19yc) |
+| <a id="ga1"></a>GA1 | 三元组连通化和二分关联图的循环覆盖 | [verify_lifts.py](../experiments/geometry_20261224/verify_lifts.py) | [RAL](../docs/results.md#ral) |
+| <a id="ga2"></a>GA2 | 计数剖面、覆盖赋值和同时预算 | [verify_profiles.py](../experiments/geometry_20261224/verify_profiles.py) | [RAP](../docs/results.md#rap) · [RAR](../docs/results.md#rar) |
+| <a id="h2e"></a>H2E | 四列平移的熵界与有理区间 | [position_entropy.py](../experiments/handbook_20261223/position_entropy.py) | [R06P](../docs/results.md#r06p) · [R06T](../docs/results.md#r06t) |
+| <a id="h7c"></a>H7C | 单纯形细分的面偶、标记与放大估计 | [alternating_cuttings.py](../experiments/handbook_20261223/alternating_cuttings.py) | [R17Z](../docs/results.md#r17z) · [R17A](../docs/results.md#r17a) |
 
 ## 其他实验
 

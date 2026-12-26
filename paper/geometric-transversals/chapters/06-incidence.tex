@@ -1,0 +1,175 @@
+\section{An incidence exponent as a weak-net exponent}\label{sec:unit-exponent}
+
+Here the supports are plane curves, and the query is the convex
+hull of the images of a heavy subset on \emph{one} curve.
+The output need not lie on that curve. Even the special case
+of one prescribed radius gives a classical extremal problem.
+
+\begin{theorem}[One map for a family of curves]\label{thm:incidence-exponent}
+Let $\mathcal C$ be a family of plane algebraic curves of degree
+at most $D$ whose distinct members have no common complex component.
+Let $I(N)$ be the maximum number of incidences of at most $N$
+points and at most $N$ distinct curves. Write $F_\Phi(R)$ for
+the worst minimum transversal size for the indicated tests under
+a fixed map $\Phi$, over all finitely supported probabilities.
+Put $n_j=\binom{j+2}2$, $d=n_{2D}-n_D$. Use the monomials of
+degrees at most $2D$, including one, followed by almost any fixed
+linear map to $\mathbb R^d$. For $p>1$ and real $\beta$,
+\begin{align*}
+ I(N)&=O\big(N^{2-1/p}\log^\beta(2N)\big)\\
+ &\quad\Longleftrightarrow\quad
+ F_\Phi(R)=O\big(R^p\log^{p\beta}(2R)\big).
+\end{align*}
+The equivalence also holds with $o$ on both sides or $\Theta$ on
+both sides.
+\end{theorem}
+
+\begin{corollary}[Unit distances]\label{cor:unit-exponent}
+For the family of unit circles set $s=x^2+y^2$ and
+\[
+ \Phi(x,y)=P(1,x,y,x^2,xy,y^2,xs,ys,s^2)^\top
+\]
+with almost any fixed real $5$ by $9$ matrix $P$. The same three
+equivalences hold with $I(N)$ replaced by the maximum $U(N)$ of
+the number of unordered unit distances on $N$ planar points.
+In particular the upper limiting logarithmic exponents $f$ of
+$F_\Phi$ and $u$ of $U$ satisfy $f=1/(2-u)$.
+\end{corollary}
+
+\begin{proof}[Proof of both statements]
+\lead{An operation on tables}
+In a finite incidence table with rows $E_i$ and column weights $w$
+of sum one, define
+\[
+ t_i(A)=R w(E_i\setminus A),\quad
+ H(R)=\min_A\left(|A|+\sum_{i:t_i(A)\ge1}t_i(A)\right).
+\]
+Write $H_*$ for the supremum over tables and weights. The following
+inequalities hold for every class closed under restrictions and
+all $1\le m\le N$.
+\begin{equation}\label{eq:table-cost}
+\begin{aligned}
+ R I(N)<N^2 &\ \Longrightarrow\ H_*(R)\le N+RI(N)/N<2N,\\
+ H_*(R)\le m &\ \Longrightarrow\
+             I(N)/N\le I(m)/m+(N+m)/R .
+\end{aligned}
+\end{equation}
+For the first implication delete the fewer than $N$ columns of
+weight greater than $1/N$. On any at most $N$ rows the total
+residual mass is at most $I(N)/N$, by keeping the $N$ largest
+column degrees in the scalar product bound. Thus fewer than $N$
+rows can remain heavy and the same estimate applies to all of
+them. For the second take an extremizer with uniform weights.
+On the at most $m$ deleted columns there are at most
+$(N/m)I(m)$ incidences, by keeping the $m$ highest row degrees.
+Remaining heavy and light rows contribute at most $Nm/R$ and
+$N^2/R$, respectively.
+
+Put $U_0(N)=N^{2-1/p}\log^\beta(2N)$,
+$V(R)=R^p\log^{p\beta}(2R)$ and $W(N)=N^2/U_0(N)$.
+Bounds of orders $O,o,\Theta$ transfer between $I$ relative to
+$U_0$ and $H_*$ relative to $V$. Indeed in the first line take
+$N=\lceil A V(R)\rceil$, so $W(N)/R\to A^{1/p}p^{-\beta}$.
+Take $A$ large for $O$ and arbitrary for $o$. In reverse, take
+$m=\lfloor N/2\rfloor$ and $R=a W(N)$, so
+$V(R)/N\to a^p p^{-p\beta}$. Choose $a$ small for $O$ and
+arbitrary for $o$. The second line sums geometrically since
+$(U_0(m)/m)/(U_0(N)/N)\to 2^{-1+1/p}<1$.
+For $o$ let $a$ tend to infinity after taking the upper limit.
+
+Under the upper bounds, if $H_*\gg V$, take $R=aW(N)$ with $a$
+large enough that $H_*(R)>2N$. Then $I(N)\ge U_0(N)/a$.
+If $I(N)\ge cU_0(N)$, take $m=\lfloor\lambda N\rfloor$ with
+$\lambda$ small enough to make $I(m)/m\le cU_0(N)/(2N)$.
+Choosing $a>4/c$ forces $H_*(aW(N))>m$. Monotonicity and
+$W(N+1)/W(N)\to1$ fill the intervening scales.
+
+\lead{Geometric upper bound}
+If on one row the cost at ratio $t$ is at most $C t^a$ under
+arbitrary weights, then on that table
+\begin{equation}\label{eq:row-cost}
+ \tau_R\le (1+C2^a)\sum_{0\le j\le\log_2 R}2^{aj}H(R/2^j).
+\end{equation}
+Take the images of the union of all optimal deletion sets at these
+parameters. A row of residual mass in $[2^j/R,2^{j+1}/R)$
+was heavy even after just its own scale's deletion. At that scale
+there are at most $H(R/2^j)$ such rows. Apply the row estimate
+to its normalized remainder. For the polynomial map, each row
+has a bounded-complexity image of dimension at most one. Thus
+Theorem~\ref{thm:chart-net} allows any $1<a<p$. The bound sums
+without changing the logarithmic power. Indeed the ratio of the
+two logarithms $\log(2R)$ and $\log(2R/2^j)$ is at most $1+j$,
+and $2^{(a-p)j}(1+j)^{|p\beta|}$ is summable. The same domination
+works for $o$.
+
+\lead{A bound in the opposite direction}
+Before projection, the square of the curve equation is a
+nonnegative linear functional vanishing precisely on its row.
+By multiplication of the equation by all monomials of degree
+at most $D$, the row rank is at most $d$. Its affine span has
+dimension at most $d-1$ because the constant coordinate is one.
+Two different rows share at most $D^2$ labels by B\'ezout.
+
+For a minimum transversal before projection, consider a point used
+on two or more rows. Every convex representation of it uses only
+labels in the intersection of all the rows it serves, by the
+nonnegative functionals. Delete these common labels at cost
+at most $D^2$ per such point. On each residual row order the
+labels by a generic linear function, cutting a block whenever
+its weight first reaches $1/R$. Completed blocks have disjoint
+hulls on that row, each served by a point used on that row only.
+If there are $b_i$ completed blocks, delete the last label of
+each. The remaining weight is less than $(b_i+1)/R$, even for
+a large last atom. Any row still heavy has $b_i\ge1$ and pays
+at most $2b_i$ in the sum. This bounds $H(R)$ by
+$\max(D^2,3)$ times the original transversal size.
+
+A generic linear projection to $\mathbb R^d$ costs at most a
+further factor $d$. In fact let $a_i+U_i$ be finitely many
+affine flats of dimensions at most $k<d$. Take $P$ injective on
+each flat, with both coefficient and augmented ranks maximal
+for each subsystem of
+\[
+                 z=P(a_i+u_i),\qquad u_i\in U_i.
+\]
+These are finitely many nonvanishing minor conditions. Through
+any solution the system on the involved indices continues
+differentiably for nearby $P$ by fixing free variables and
+solving on a pivot minor. For velocity $L$, putting $x_i=a_i+u_i$,
+one has $\dot z=Lx_i+P\dot u_i$. Thus if $w_i\perp PU_i$ and
+$\sum_i w_i=0$, then $\sum_i w_ix_i^\top=0$ since $L$ is
+arbitrary. The same zero-sum relation holds after multiplying
+each $w_i$ by $\ell(x_i)$ for any linear form $\ell$. Iterate
+and interpolate on a form separating the distinct lifts. The
+normal vectors sum to zero separately at every lift. Hence
+the sums of normal spaces grouped by lift form a direct sum.
+Each has dimension at least $d-k$, giving at most
+$\lfloor d/(d-k)\rfloor$ lifts. Lift each piercing point this
+many ways to get the claim.
+
+There are countably many finite incidence tables. Choose one
+representative of each, avoiding the exceptional projection sets
+for these representatives simultaneously. This is enough because
+$H$ depends only on the table and the weights. Thus
+$H_*(R)\le d\max(D^2,3)F_\Phi(R)$. Together with
+\eqref{eq:row-cost} this transfers $O$ and $o$. For the remaining
+direction for $\Theta$, if $F_\Phi\gg V$ under the upper bounds,
+the summable tail in \eqref{eq:row-cost} costs less than half
+this lower bound after a fixed number of terms. Monotonicity of
+$H_*$ on the first terms gives $H_*\gg V$.
+
+\lead{Circles}
+The square of $s+ax+by+c$ is still readable in the nine coordinates
+of the corollary. The four independent products of the
+unsquared equation with $1,x,y,s$ vanish on the row, so the rank
+is at most five. Use the preceding proof. Taking the same set as
+points and centers, then taking the union of the two sets, gives
+$2U(N)\le I(N)\le2U(2N)$. Taking infima of admissible upper
+exponents proves the last formula, including $u=1$ since
+$F_\Phi(R)\gg R$ by singleton tests. Counting common neighbors
+of pairs of circles gives $u\le3/2$.
+\end{proof}
+
+This equivalence concerns a restricted family in five dimensions.
+A net for all convex sets also hits these hulls. The converse
+need not follow.

@@ -88,7 +88,10 @@ any embedding.
 The minimum number of additional matched pairs in a planar
 realization is exactly $r$ if additional perfect matchings are
 allowed. For $r\ge3$ a realization with a unique perfect matching
-is impossible.
+is impossible. In fact at any budget, in the union of one directed
+witness per cross demand, there is a unique strongly connected
+component receiving every $A$ and reaching every $B$ mate.
+It contains at least $r$ new matched pairs.
 \end{theorem}
 \begin{proof}
 Write $\bar v$ for the matched mate. Centering gives
@@ -138,25 +141,35 @@ require at least $2s$ distinct inner vertices. For a singleton
 component the two ends of its matching edge separate the two
 networks, impossible for $s\ge2$ by the disk crossing rule.
 
-For $r\ge3$ choose a representative path from $a_0$ to $b_0$
-whose open boundary arcs contain respectively
-$k=\lfloor(r-1)/2\rfloor$ and $l=r-1-k$ representatives of each
-color. On this directed path, for each source on the first arc take
-its earliest reachable internal vertex, and for each sink on the
-other arc the last vertex reaching its mate. Each such source--sink
-path crosses the chosen path. Thus the maximum of the first indices
-is at most the minimum of the last. A vertex between them receives
-all these sources and reaches all these sinks. Exchange the two
-arcs to get a second vertex. If they lie in one component it serves
-all $r$ pairs of representatives, including the ends. Otherwise the
-earlier component reaches all sinks and receives at least $k+1$
-sources. The later one receives all sources and reaches at least
-$k+1$ sinks. Select alternating contacts by taking one opposite
-representative between successive chosen ones. The components
-together cost at least $2(k+1)\ge r$. In either case a nontrivial
-component is necessary, so an alternating cycle gives another
-perfect matching. For $r=2$ one pair would connect the two $A$
-contacts and the two $B$ contacts by disjoint trees, an impossibility.
+For $r\ge3$ use all terminals. Fix $a$ in run $A_0$ and $b$ in
+run $B_1$ in the cyclic order $A_0,B_0,A_1,B_1,\ldots$.
+Let $L$ be the open arc from $a$ to $b$ in that order and $R$
+the other arc. Fix a simple directed route from $a$ to the mate
+of $b$. On its interior take, for each $A$ on $L$, the first
+vertex reachable from that terminal and, for each $B$ on $R$,
+the last vertex reaching its mate. Each first index is at most
+each last index, since the corresponding cross route meets the
+fixed path. A vertex $u$ between the two extrema receives all
+these sources and reaches all these sinks. Exchanging $L,R$
+gives another vertex $v$.
+
+If $u$ comes first, the network entering $u$ from $a,A_1$ and
+the network leaving $v$ for $B_0,b$ meet, by the alternation
+$a,B_0,A_1,b$ (take a representative in each named run). Thus
+$v$ also reaches $u$. In reverse order use $b,A_2,B_2,a$ on the
+other arc. In both cases a single component serves every terminal.
+For uniqueness, the incoming paths from two alternating sources
+to one such component meet the outgoing paths from the other
+component to the two alternating sinks. Use either component
+first to obtain mutual reachability. In this argument paths may
+be joined inside their respective components before applying
+the disk crossing rule to the two connected sets. A common
+component need not lie on every individual route.
+
+The component therefore costs at least $r$ pairs and contains a
+directed cycle, which expands to an alternating cycle.
+For $r=2$ one pair would connect the two $A$ contacts and the
+two $B$ contacts by disjoint trees, an impossibility.
 For $r=1$ the old projection alone is insufficient.
 
 Conversely use an inner cycle of $2r$ vertices in run order,
@@ -167,6 +180,9 @@ The interval $\max_A y_a\le z\le-\max_B y_b$ is nonempty exactly
 for the desired conflicts. For $r=1$ use a single edge in place
 of the cycle. The old leaves can be placed locally.
 \end{proof}
+
+\input{chapters/19-disk-gates}
+\input{chapters/19-wheel-counts}
 
 Even three new conflicts can distinguish pairwise from simultaneous
 realizability. On a six-rim wheel with private leaves but no spacers,
@@ -183,3 +199,5 @@ three sinks, since consecutive meetings share a directed path.
 The same boundary argument forces three pairs and another matching.
 The inner hexagon realizes the projection since the six old rim
 edges and three new conflicts give precisely all even--odd pairs.
+
+\input{chapters/19-free-pairs}

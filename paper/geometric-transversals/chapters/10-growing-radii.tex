@@ -1,0 +1,110 @@
+\subsection{When large balls distinguish smooth and flat supports}
+\label{sec:growing-radii}
+A lower bound on the radius can vary with the threshold. If
+it grows, tangent cuts become almost planar. The curvature of
+the support then determines whether a large family of disjoint
+caps can survive.
+
+\begin{theorem}[Large radii in three dimensions]\label{thm:growing-radii}
+In Theorem~\ref{thm:boundary-law} take $d=3$, $\alpha=0$ and
+normalize $\operatorname{diam}K=1$. Allow any nonempty set of
+radii $M$ with $a=\inf M\ge K_0R^{-1/3}$. For $K_0$ and $R$
+sufficiently large, put
+\[
+  L_r=1+\frac{\log R}{\log(2+r)},\qquad I=1+a^{-3}.
+\]
+Then
+\[
+\begin{aligned}
+ \mathbb E\tau_{M,r}
+    &\asymp \max\{I,\sqrt{R/a},L_r^2\}
+        &&\text{for a fixed polytope},\\
+ \mathbb E\tau_{M,r}
+    &\asymp \max\{I,\sqrt{R(1+1/a)}\}
+        &&\text{for a fixed $C^2$ body of positive principal curvatures}.
+\end{aligned}
+\]
+All constants may depend on the body and the density bounds.
+Any one $q\in M\cap[a,2a]$ suffices for all the lower bounds.
+\end{theorem}
+
+Thus for $a\ge R$ a smooth support still costs order $\sqrt R$.
+For a polytope the remaining term comes from a single vertex.
+The balls used there intersect, yet many require different
+observations to hit them.
+
+\begin{proof}
+For centers in $K$, group them by a net of mesh
+$\min(a,1)/8$. Each group has a common ball about its net point
+of radius $\min(a,1)/4$, intersected with $K$. Its mass is
+$\Omega_K(\min(a,1)^3)$, by contraction of a fixed inball.
+Take an observation from
+each nonempty common ball. Given a missed test and one of its
+observations, move from the observation toward the center by
+three mesh units, stopping at the center if closer. By convexity
+the new point lies in $K$. A net point within one mesh unit of
+it has its common ball inside the test, since $q$ is at least
+eight mesh units. That common ball must be empty. Thus at each
+empty common ball it suffices to buy all observations within
+four mesh units of its net point.
+The empty-set estimate in \eqref{eq:common-subset} gives expected
+cost $O(I)$. Conversely if $q$ is small, fit $\Omega(q^{-3})$
+disjoint balls of radius $q$ inside an inball. Each has mean
+count at least $8r$ by the choice of $K_0$. For $q$ bounded
+below use one concentric ball. This gives $\Omega(I)$.
+
+\lead{Positive curvature}
+For $p\in\partial K$ let $n_p$ be the outer unit normal. Uniformly
+in $p$,
+\[
+   \langle n_p,p-x\rangle\ge c_K\|x-p\|^2\quad(x\in K).
+\]
+On the boundary the upper estimate with another constant holds
+as well. Taylor's formula gives both locally, and compactness
+and strict convexity give them off the diagonal. Use the chord
+from $p$ to extend the lower estimate to the interior.
+For small $t\ge0$ the coordinates $x=u-t n_u$ give a boundary
+tube with volume element comparable to $dt$ times surface area,
+by the inverse function theorem and compactness.
+
+Take center $p+D n_p$, $D>0$, radius $q=D+h$, and set
+$g(q)=q/(1+q)$. For $0<h<h_0$ sufficiently small the trace is
+between two patches
+\[
+    0\le t\le c h,\quad \|u-p\|\le c s,\qquad s^2=h g(q)
+\]
+with small and large constants $c$. Indeed $t\le
+\langle n_p,p-x\rangle\le h$ inside the ball, and the membership
+inequality in the preceding proof gives
+$\|x-p\|^2\lesssim h(2D+h)/(1+D)\asymp s^2$.
+Conversely the left side of that inequality is
+$O_K((1+D)\|u-p\|^2+t^2+Dt)$, which proves containment for
+small $c$. For $h\ge h_0$ use the subcap with the same center
+and height $h_0/2$, hence a fixed finite mesh of common subsets.
+On a missing subset buying all $N$ sites costs $O(1)$ in
+expectation.
+
+Bin $s,h$ dyadically and use a sufficiently fine constant
+multiple of $s$ as mesh on the surface. There are $O(s^{-2})$
+positions, each with comparable inner and outer volumes of
+order $s^2h$. Put
+\[
+ H_k(y)=\sum_{j_1,\ldots,j_k\ge0}
+          \min(1,y2^{-\sum j_i}).
+\]
+Grouping by the sum gives $H_k(y)=O_k(y)$ for $y\le1$ and
+$O_k((1+\log y)^k)$ otherwise. Since $h\le s^2/g(a)$, the
+total from \eqref{eq:common-subset} is bounded by
+\[
+   O\left(\sum_{s=1,1/2,\ldots}s^{-2}H_1(CRs^4/g(a))\right)
+      =O(1+\sqrt{R/g(a)}).
+\]
+Here one splits where the argument of $H_1$ passes through one.
+For the reverse estimate take $h=C'(R g(q))^{-1/2}$ with $C'$
+large. Then $h<\min(h_0,q/2)$ by the hypotheses. Pack
+$\Omega(s^{-2})$ disjoint outer patches on the boundary. Each
+inner patch has expected count $\Omega(N s^2h)\ge8r$. This
+proves the second formula.
+
+\input{chapters/10-polytope-flags}
+\end{proof}

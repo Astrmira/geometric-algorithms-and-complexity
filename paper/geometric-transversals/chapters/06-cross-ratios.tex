@@ -1,0 +1,64 @@
+\lead{The cost of one interval}
+The qualification of $T$ is hereditary since restriction only removes determinants. It
+suffices to hit qualifying lists at parameter $R/\eta$. In the recursion use the current
+threshold and parameter. A reduction to rank at most five on a fixed fraction is handled
+by the four-dimensional case of Theorem~\ref{thm:variable-support}, at a constant multiple
+of the current parameter.
+
+In full rank omit the extra image of the extraction argument. Keep the original span and
+the two working projections. Apply the simultaneous ordered extraction on the constant
+sample as there. Use the original rows $F_0,\ldots,F_5$ given by determinants against
+sample anchors in the ordered groups lemma. Keep these original rows fixed. Consecutive
+anchor lists have four common columns. Write $S_j=F_j/F_{j-1}$, with cuts at $j=2,4$.
+
+For each pair of ordered sample entries $p<q$ in the extracted sequence, color it by the
+two choices of intervals covering $\log_2(S_j(q)/S_j(p))$, $j=2,4$. The separation exceeds
+two, so both numbers belong to $\mathcal D(T)$. Use only the chosen cover for this list, with at most
+$Q^2$ colors for the pairs. Finite Ramsey gives a subsequence of any prescribed constant
+length. During enlargement impose the same extrema of the sampled adjacent ratios on each
+group as in the ordered group lemma. For every two labels $A,B$ from earlier and later
+groups we have
+\[
+              a_j\le \log_2(S_j(B)/S_j(A))\le a_j L .               \tag{FQ3}\label{eq:FQ3}
+\]
+Indeed to minimize the quotient use the last sampled value in the earlier group and the
+first in the later one, and reverse the extrema for the maximum. Both are among the
+colored pairs. No new tests enter the enlarged regions. The sample sizes, trace bound,
+small concentration cutoff and choice of the common perturbation of the working
+projections are justified as in the extraction argument. In particular \eqref{eq:FQ3}
+holds on the original data, independent of any such perturbation.
+
+\lead{One scaled progression per interval}
+
+Use the preselection and recovery of the recovery argument. Of the two cuts at most one is
+still undetermined and it has a reading on at least one side. Assume the right row $V$ has
+a reading $W_V$. Take the spare columns $Z_0,\ldots,Z_{m+1}$ of the three-mark
+construction, for an integer $m>2/\delta$. At this cut write $S=S_j$ and $a=a_j$. By
+\eqref{eq:FQ3},
+\[
+              w_i=\log_2(S(Z_{i+1})/S(Z_i))\in[a,aL].
+\]
+Since $w_m/w_0\ge1/L$, some $i<m$ satisfies $w_{i+1}\ge L^{-1/m}w_i$. Put the left block
+between $Z_i$ and $Z_{i+1}$ and the right block after the reserved stretch. For each
+choice of the left mark $A$,
+\[
+                  a\le x=\log_2(S(Z_{i+1})/S(A))\le w_i .
+\]
+Use a geometric progression starting at $a$, in ratio $1+L^{-1/m}$, stopping at the first
+term at least $aL$. Its first term $z\ge x$ satisfies
+\[
+                  x\le z\le x+L^{-1/m}x\le x+w_{i+1}.
+\]
+Choose $(W_V(A)/W_V(B))2^z$ with right mark $B$. As above the threshold $S(A)2^z$ lies
+between the two fixed reference ratios. If only the left row is read, reverse both orders
+and use a negative exponent. The logarithmic increments in reversed order for the
+reciprocal ratio have exactly the same bounds. The common simplex argument is unchanged.
+
+Each interval costs $O_\delta(L^{1/m}\log(2L))$ choices. Pool them all, using either
+orientation, for the local count in the local net construction. This introduces the
+multiplier $P L^\delta$ in the induction. Pass the same dictionary and multiplier to every
+child. The four recursive shares are unchanged. If the multiplier exceeds the sixth power
+of the current parameter, use the classical weak-net bound at that node as above.
+Otherwise the additional logarithm in the local strong-net cost is absorbed by the
+logarithm of twice the current parameter. This proves the cross-ratio bound, with
+constants enlarged to account for $\eta$.

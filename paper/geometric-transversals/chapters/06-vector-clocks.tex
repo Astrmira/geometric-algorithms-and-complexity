@@ -1,0 +1,100 @@
+\lead{The integer realization}
+
+Assume $0<\beta<2$ and a fixed translation table as above with parameters $(S_0,M_0,K_0)$
+satisfying $S_0 M_0^\beta>K_0^4$. For sufficiently large real $X$ we construct $S$ integer
+records $(a,b,c,z,t)$, with $m$ candidate positions $1\le U_1<\cdots<U_m\le B$ for each,
+and a common set $\mathcal W$ of $W$ ordinary positions, such that
+\[
+ B\asymp S,\quad \log S+\log W=O(\log X),\quad
+ m\asymp X,\quad S/W^4\asymp X^{-\beta}.                            \tag{K1}\label{eq:K1}
+\]
+All positions and entries are $O(B)$ in absolute value. We have $a-t\le0$ and both
+$F=b+c+z-a$ and $I=F-a+t$ are injective. With $w=\lceil S^{1/16}\rceil$, for every
+candidate of each record,
+\[
+ \begin{gathered}
+ e-U_j\in\mathcal W\quad\text{for every}\\
+ e\in\{a,2a-t,b,c,2c-t,z\}\cup\{t-d:0\le d\le32w,\ d\in\mathbb Z\}.
+ \end{gathered}                                                       \tag{K2}\label{eq:K2}
+\]
+Only one expression is needed for $b$.
+
+Take $\pi=2^{-100}$ and any integer $X\le p\le12X$. We designate prefixes of lengths $j$
+including the full length, with $\pi m\ge 2p$ and $\sum_j4/(\pi j)<1/4$. Select any $p$
+positions with at least $\min(p,\pi j/2)$ in each designated prefix of length $j$. Use
+independent binary digits at powers $4^{-U_j}$ in these positions to form $2^p$ base-four
+times. Let $\mu(u)$ be the largest fraction in a closed interval of radius $2^{-u}$,
+maximizing over all records, allowed selections and centers. For fixed $C>0$ we obtain
+\[
+                     \sum_{u=0}^{\lfloor CB\rfloor}\mu(u)=O_C(1).    \tag{K3}\label{eq:K3}
+\]
+All constants may depend on the fixed table.
+
+\lead{Making room for the clock}
+
+Let $D$ bound separately the cardinalities of $t$ and $t-v$ on the fixed table. Adjoin to
+$a,b,c,z$ one private integer each on four separate axes, ranging from $0$ to $A-1$, with
+$t$ and translations zero on those axes. The new parameters are
+\[
+                      s=S_0 A^4,\qquad M=M_0,\qquad k=K_0 A .
+\]
+Both outputs recover all four private integers. Even the doubled expressions require at
+most $A$ times as many values. The bound $D$ stays fixed. Choose a fixed integer $A$ so
+large that
+\[
+               s>M^2,\quad k<s,\quad D s^{1/16}<k,\quad sM^\beta>k^4.
+\]
+Take $r=\lceil\log_M(2^{110}X)\rceil$ direct factors. There are $s^r$ records with $M^r$
+allowable translations each. Every component of every vector still belongs to a fixed
+bounded interval of integers.
+
+\lead{One linear map for all the entries}
+
+Fix an integer $C_0\ge1$ bounding the absolute components of all differences of two $F$
+values, two $I$ values, or translations within a record. Put $P=64 C_0 s^r$ and choose a
+linear form modulo $P$ with independent uniform coefficients. Any of the indicated nonzero
+differences vanishes with probability at most $C_0/P$. Indeed, conditioning on the
+coefficients outside a nonzero component $d$ leaves at most $\gcd(|d|,P)\le C_0$ choices.
+No primality is needed.
+
+Delete one endpoint of each collision for either code and every record with a collision
+between its translations. The expected number deleted is at most
+\[
+              \left(2\binom{s^r}{2}+s^r\binom{M^r}{2}\right)
+                               C_0/P<s^r/2 .
+\]
+Fix a realization retaining $s^r/2\le S\le s^r$ records. Use the same form to represent
+all entries and translations in $[0,P)$, then subtract $P$ from $a$. Both codes remain
+distinct modulo $P$, hence also as integers, and $a-t<0$. Write $\bar v$ for a translation
+representative.
+
+\lead{The cost of a short initial interval}
+
+Set $B=4P$. Let $L$ be the least power of two at least $8\pi^{-1}\log_2 B$. We have
+$L=O(\log X)$ and eventually $L<P$. For each record use
+\[
+                 1,\ldots,L,\qquad 2L+\bar v
+                 \quad\text{for all its translations, in order}.
+\]
+The $m=L+M^r$ positions are distinct within a record and at most $B$. For each of the
+first six expressions in \eqref{eq:K2}, before or after translation, there are at most
+$k^r$ residues. Passing to integer values costs a constant factor since their range has
+length $O(P)$. The initial interval costs a further factor $L$ on the unshifted table. On
+the final part we need just the common offset $2L$. The clock expressions cost $O((L+1)D^r
+w)$ in total. The union of the required positions thus has size
+\[
+               O\big((L+1)(k^r+D^r s^{r/16})\big)=O((L+1)k^r).
+\]
+Take $W=\lceil(S X^\beta)^{1/4}\rceil$. Since $M^r\asymp X$ and $sM^\beta/k^4>1$, the last
+cost is $o(W)$. We have $S\gtrsim X^2$ and $\beta<2$, so $W=O(B)$ and we may pad to this
+size within an interval of length $O(B)$ about zero.
+
+\lead{Uniform concentration}
+
+Designate all powers of two from $2^{110}$ to $L$ and the full length. Then $\pi m\ge2p$
+and $\sum_j4/(\pi j)<1/4$. For $2j\le u<4j$ with a designated power of two $j<L$, fix all
+selected digits beyond $j$. The remaining times belong to a translate of the grid of step
+$4^{-j}$, so at most three can lie in the interval. This gives $\mu(u)\le
+3\cdot2^{-\min(p,\pi j/2)}$. For $u\ge2L$ the same estimate at $j=L$ is at most $3B^{-4}$
+since $\log B=O(\log X)$. The initial range has fixed length, and $\sum_j j2^{-\pi
+j/2}<\infty$ handles all intermediate ranges. This proves \eqref{eq:K3}.

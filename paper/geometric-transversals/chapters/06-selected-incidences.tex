@@ -1,0 +1,100 @@
+Let $x,A$ range over point and hyperplane labels in real projective dimension $d$, with
+probability measures $\mu,\nu$. Distinct labels can have identical locations, and their
+selections can differ. Give every pair a number $f(x,A)\in[0,1]$, zero unless $x\in A$.
+Define
+\[
+ t=\mathbb E f(x,A),\qquad
+ B=\max_F\sum_{x\in F,\,A\in F^*}\mu_x\nu_A f(x,A).                  \tag{ZI1}\label{eq:ZI1}
+\]
+This maximum equals the largest selected mass in a geometrically complete rectangle. The
+coefficient need not be positive on that entire rectangle. A coefficient in $[0,1]$ can be
+implemented by splitting each hyperplane label into copies, one for each interval between
+its successive coefficient values including the endpoints $0,1$. The fraction of the
+weight assigned to each interval is its length. On that copy select exactly the pairs
+whose coefficient is at least the right endpoint. This preserves both quantities in
+\eqref{eq:ZI1}. We work with such binary tables.
+
+For each label $A$ let $S_A$ denote its selected point labels, and symmetrically write
+$S_x$ for the selected hyperplane labels. All degrees and common degrees use these sets.
+For geometric counting we add weights at the same location \textbf{after} any required
+restriction on labels.
+
+To prove $B\gg t^q$ for a fixed $q>1$ we may suppose all
+degrees lie between $c_0t$ and $C_0t$ with constants depending
+only on $q$. Maximize the selected mass on two subsets of
+masses $a',b'$ divided by $(a'b')^{1-1/q}$, and normalize there.
+The new density $t'$ satisfies $a'b'(t')^q\ge t^q$.
+A fraction $z$ on either side carries at most $t'z^{1-1/q}$
+of the normalized selected mass. Thus labels of degree above
+$Kt'$ account for at most $t'K^{1-q}$ per side. Delete them
+with $K$ large. Iteratively remove labels with remaining degree
+below $t'/8$ in the same weights. These removals cost at most
+$t'/4$ and at least $t'/2$ total mass remains. Both surviving
+sides have mass at least $1/(2K)$. After renormalizing we have
+the desired degree bounds. Restoring the two normalizations
+loses only a constant factor in the claimed estimate.
+
+Write $t$ for the new density and $B$ for the new maximum.
+The star of a location gives an upper bound on the total weight
+there, namely
+
+\[
+                              a=B/(c_0t),                            \tag{ZI2}\label{eq:ZI2}
+\]
+by using the full geometric star. Also, for any flat $F$ and $u>0$,
+\[
+            \nu\{A:F\subseteq A,\ \mu(S_A\cap F)\ge u\}\le B/u .     \tag{ZI3}\label{eq:ZI3}
+\]
+Both facts are symmetric in the two sides.
+
+\lead{Powers through dimension five}
+
+ In the setting of \eqref{eq:ZI1}, for $2\le d\le5$,
+\[
+                            B\gg_d t^{(d+3)/2}.                     \tag{ZI4}\label{eq:ZI4}
+\]
+
+After normalization suppose $B\le\delta t^{(d+3)/2}$. Put $p_0=c_0t$ and
+$\eta=B/p_0^{(d+3)/2}$, so that $a=\eta p_0^{(d+1)/2}$. In the plane the selected mass on each
+line is at least $p_0$, and deleting a single location costs at most $a$. By
+Lemma~\ref{lem:flat-moment} there are at most $C p_0^{-1}(1+a/p_0^2)$ such locations on the
+line side. Their total weight is $O(\eta+\eta^2)$, impossible for small $\eta$.
+
+In higher dimension take a submeasure of $\mu$ of mass $p_0$ on each $S_A$, with density
+$g_A(x)\le1$ on the labels. The overlap of two such measures is the measure with density
+$g_A g_C$. Its average mass is at least $p_0^2$ by Cauchy--Schwarz. Pairs at the same
+hyperplane location contribute at most $ap$ in total. Discard overlaps below $p_0^2/4$ and
+group the rest in doubling levels $[u,2u)$ starting at $p_0^2/4$.
+
+If a flat of dimension at most $d-3$ has more than half the overlap, descend inside $A\cap
+C$ to a $j$-flat holding at least $c_d u$ with at most half of its portion on any proper
+subflat. For fixed $A$ the counts are $O_d(p_0/u)$ for points and $O_d((p_0/u)^j(1+ap/u^2))$
+for $1\le j\le d-3$ by Lemma~\ref{lem:flat-moment} on the submeasure of $A$. The eligible
+$C$ for a recorded flat have total mass at most $B/(c_d u)$ by \eqref{eq:ZI3}. Thus the
+contribution is at most
+\[
+               C_d B\left(p_0^{-1}+
+                  \sum_{j=1}^{d-3}p_0^{-j}(1+a/p_0^3)\right)
+                  \ll_d(\eta+\eta^2)p_0^2 .                           \tag{ZI5}\label{eq:ZI5}
+\]
+
+Otherwise $D=A\cap C$ has dimension $d-2$ and residual mass at least $u/2$ on the fixed
+row $A$. There are $O_d(J)$ choices for $J=(p_0/u)^{d-2}(1+ap/u^2)$. Give each $D$ the
+weight
+\[
+                  b_D=\nu\{A:D\subset A,\ \mu(S_A\cap D)\ge u\}.
+\]
+Both partners are counted by this weight. We have $b_D\le B/u$ by \eqref{eq:ZI3}. For
+$s\ge2a$ at most $C(s^{-1}+a s^{-3})$ different $D$ have $b_D\ge s$, since the
+corresponding dual lines have at least this much unrestricted geometric mass. Below $s$
+the pair mass is $O_d(Js)$. Above $s$, sum $b_D^2$ by doubling levels to $B/u$, giving
+$O(a/s+B/u)$. Taking $s=\sqrt{a/J}$, or bounding by one if $s<2a$, gives
+$O_d(\sqrt{aJ}+B/u)$.
+
+The sum of $2u$ times this bound over the levels is
+\[
+      O_d\left(B\log(2/p_0)+\sqrt a\,F_d(p_0)+a p_0^{(3-d)/2}\right),
+\]
+where $F_3(p_0)=p_0$, $F_4(p_0)=p_0\log(2/p_0)$ and $F_5(p_0)=\sqrt{p_0}$, by summing the geometric
+progressions. This is $O_d((\sqrt\eta+\eta)p_0^2)$. Together with \eqref{eq:ZI5} and the
+discarded terms this contradicts the overlap lower bound for small $\eta$.

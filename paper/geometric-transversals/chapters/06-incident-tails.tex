@@ -1,0 +1,116 @@
+\lead{Three hyperplanes and two points}
+In dimension six assume for a contradiction that
+$B\le\delta t^{9/2}$ with $\delta$ sufficiently small,
+$t>0$ and all degrees in $[c_0t,C_0t]$. In the following use
+$a=c_0^{-1}\delta t^{7/2}$ as the atom bound. For random point
+labels $x,y$ define
+\[
+   D_{xy}=S_x\cap S_y,\qquad \tau=\nu(D_{xy}),\qquad
+   S_0=\mathbb E \tau^3 .
+\]
+For $j=3,4$ let $L_j$ be the greatest mass on a $j$-flat in
+$x^*\cap y^*$ under $\nu$ restricted to $D_{xy}$. The star
+denotes the locus of hyperplanes incident to the indicated point.
+
+For $p_j=(j+4)/2$ and $z>0$,
+\[
+    \Pr_y[L_j\ge z\mid x]\ll B t^{p_j-1} z^{-p_j}.                  \tag{ZE3}\label{eq:ZE3}
+\]
+In particular, with $S_0=\mathbb E\tau^3\ge t^6$,
+\[
+ \mathbb E L_3^3\ll \delta^{6/7}t^6,\qquad
+ \mathbb E\big[\tau^3{\bf1}_{\tau>t^{3/2}}\big]\ll\delta t^6.        \tag{ZE4}\label{eq:ZE4}
+\]
+
+Fix $x$ and normalize $\nu$ on $S_x$ of mass $d_0\asymp t$. For each eligible $y$ choose
+one witnessing $j$-flat. Project the locations in $x^*$ and the witnessing flats
+generically to projective dimension $j+1$. The flats become hyperplanes. All listed
+memberships and nonmemberships survive by the ranks of each flat and its span with one
+point. In row $y$ mark only labels in the chosen flat that belong to $S_y$. Each such row
+has selected mass at least $z/d_0$. Every ambient rectangle in this table lifts to
+incidences in the original table, with at least its selected integral after rescaling. If
+the eligible mass is $p'>0$, use \eqref{eq:ZI4} in dimension $j+1$ to get
+\[
+                        B\gg p' d_0 (z/d_0)^{p_j}.
+\]
+A generic affine chart may be used in that theorem. This proves \eqref{eq:ZE3}.
+
+For $j=3$ the tail is bounded by $\min(1,C\delta(t^2/z)^{7/2})$. Integrating the third
+moment gives the first bound of \eqref{eq:ZE4}. For distinct locations $x,y$, $\tau=L_4$
+and the tail is at most $C\delta t^{15/2}z^{-4}$. Coincident locations have probability at
+most $a$ and $\tau\le C_0t$, so the same tail bound holds with another constant for all
+pairs. Summing the third moment above $t^{3/2}$ gives the second inequality. Finally
+$\mathbb E\tau\ge t^2$ by Cauchy--Schwarz on the degrees, so $S_0\ge t^6$.
+
+\lead{Heavy spanned planes}
+
+On a finite real projective point measure of total mass $m$, atom bound $a$ and largest
+plane mass $P$, the product mass of ordered noncollinear triples whose plane has mass at
+least $s$ satisfies
+\[
+                           O(m^2 P + a m^3/s).                       \tag{ZE5}\label{eq:ZE5}
+\]
+For $s\le 4a$ this follows from $m^3$. For planes of mass $\asymp v$ with no line carrying
+more than half, Lemma~\ref{lem:flat-moment} bounds their number by $C((m/v)^2+a m^3/v^4)$.
+Multiply by $O(v^3)$ and sum over doubling scales between $s$ and $P$. For the other
+planes choose a line of mass $b$ above half their mass. For a fixed line, a noncollinear
+triple has at least one sample off it. The planes have disjoint parts there, so the cost
+is at most $3(2b)^2m$. The weighted rich-line bound gives
+\[
+                    \sum_{b\ge s/2} b^2\ll m P+a m^2/s
+\]
+by the same summation, since the line masses are at most $P$. This proves \eqref{eq:ZE5}.
+
+Let $\mathcal I$ denote the event that three independent $\nu$-points $A,C,E$ all belong
+to $D_{xy}$. It has probability $S_0$. All plane and
+three-flat masses in the next two events are measured on this restricted list.
+
+For fixed $\kappa>0$ and any $\xi>0$, if $\delta$ is small enough in the bound on $B$,
+each of the following events together with $\mathcal I$ has probability at most $\xi S_0$.
+
+\begin{enumerate}
+\item The three dual points span a plane of mass at least $\kappa t^{7/2}$.
+\item The three dual points lie in a three-flat inside $x^*\cap y^*$ of restricted mass at least
+\[
+                  h(\tau)=\kappa t^{5/2}\max(1,\tau/t^2)^{2/3}.       \tag{ZE6}\label{eq:ZE6}
+\]
+\end{enumerate}
+
+For the first assertion use \eqref{eq:ZE5} with $m=\tau$, $P\le L_3$ and $s=\kappa
+t^{7/2}$. The first term integrates to at most $C S_0^{2/3}(\mathbb E
+L_3^3)^{1/3}\ll\delta^{2/7} S_0$. For the second use $a/s\ll\delta/\kappa$. This proves
+the first assertion.
+
+\lead{Heavy three-dimensional extensions}
+
+For $\tau>0$ normalize $\nu$ on $D_{xy}$. If $h=h(\tau)>\tau$ there is no such extension.
+Otherwise the normalized atom bound obeys
+\[
+                   \frac{a}{\tau}\left(\frac{\tau}{h}\right)^3
+                                  \le C\delta/\kappa^3.              \tag{ZE7}\label{eq:ZE7}
+\]
+Let $b_{xy}$ denote the maximum line mass on the restricted list $D_{xy}$ before
+normalization. When $b_{xy}\le\lambda h$, \eqref{eq:ZC3} bounds the conditional
+probability of an extension by $C(L_3/\tau+\lambda)$ for sufficiently small $\delta$.
+Multiply by $\tau^3$ and integrate. This costs $O((\delta^{2/7}+\lambda)S_0)$.
+
+The exceptional lines can be counted globally. For any $l\ge2a$, the probability over
+$x,y$ that $b_{xy}\ge l$ is at most
+\[
+          C(l^{-1}+a l^{-3})(B/l)^2.                               \tag{ZE8}\label{eq:ZE8}
+\]
+Indeed there are $O(l^{-1}+a l^{-3})$ lines of full mass at least $l$ by
+Lemma~\ref{lem:flat-moment}. For each, both labels belong to its dual flat and must each
+select mass at least $l$ on this line. The dual of \eqref{eq:ZI3} bounds the eligible mass
+by $B/l$.
+
+Use the scale $Z=1$ for $\tau\le t^2$ and $Z=2^i$ for $Zt^2/2<\tau\le Zt^2$, $i\ge1$. Take
+$l=2^{-2/3}\lambda\kappa t^{5/2} Z^{2/3}$, which is at least $2a$ for small $\delta$.
+Multiplying \eqref{eq:ZE8} by $(Zt^2)^3$ gives an upper bound
+\[
+                C_{\lambda,\kappa} t^6
+                       (\delta^2 t^{3/2} Z+\delta^3 Z^{-1/3})
+\]
+for the exceptional contribution on this scale. The sum is $O_{\lambda,\kappa}(\delta^2
+t^6)$ because $Z\le 2C_0/t$ for nonempty scales. Choose $\lambda$ small and then $\delta$
+small. This proves the second assertion.

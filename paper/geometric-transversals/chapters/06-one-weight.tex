@@ -1,0 +1,61 @@
+\lead{A common weight on one row}
+
+Consider a row with a surviving test $T$. For each specified $J$ of type $j$ we have
+\[
+                         \mu(T\cap J)<h_j(t)/8.                       \tag{WG2}\label{eq:WG2}
+\]
+Indeed the hull on the intersection lies in the tested hull. Reducing the restriction of
+$\mu$ to $T$ proportionally to mass $t$ shows that the row is counted at $t$.
+
+Choose the largest dyadic multiple $u=2^a t\le1$ at which this row is counted. On $E_i$
+maximize $\sum_x p_x$ subject to
+\[
+       0\le p_x\le\mu(x),\qquad \sum_{x\in J}p_x\le h_j(2u)
+                               \quad(J\text{ of type }j).
+\]
+The maximum is strictly less than $2u$. When $2u>1$ this follows from total mass.
+Otherwise a feasible mass at least $2u$ could be reduced to $2u$. This argument uses only
+maximality on the finite list of scales.
+
+By finite linear programming duality there are nonnegative numbers $y_x$ and $a_{j,J}$ with
+\[
+ \begin{aligned}
+             y_x+\sum_{j,J:\ x\in J}a_{j,J}&\ge1
+                                      &&(x\in E_i),\\
+      \sum_{x\in E_i}\mu(x)y_x+\sum_{j,J}a_{j,J}h_j(2u)&<2u .
+ \end{aligned}                                                       \tag{WG3}\label{eq:WG3}
+\]
+We can decrease any $y_x>1$ to one. Put $W_i(x)=\mu(x)y_x$ on the row and zero elsewhere.
+This measure is determined before choosing which surviving tests it will serve.
+
+For any such test $T$ choose $\theta\le\mu$ on $T$ of mass $t$. Multiply the first
+inequality of \eqref{eq:WG3} by $\theta(x)$ and sum. By \eqref{eq:WG2} and
+$h_j(t)/h_j(2u)\le t/(2u)$,
+\[
+       W_i(T)\ge t-\sum_{j,J}a_{j,J}\theta(J)
+                \ge t-\frac{t}{16u}\sum_{j,J}a_{j,J}h_j(2u)
+                \ge 7t/8 .                                         \tag{WG4}\label{eq:WG4}
+\]
+Normalize $W_i$, whose mass is less than $2u$. The surviving subsets have normalized mass
+at least $t/(4u)$. One net of cost at most $H(4u/t)$ works on this row. At most $N(u)$
+rows use that scale. Summing proves \eqref{eq:row-weight}.
+
+\lead{Exponents and variations}
+
+Suppose $N(u)\le C u^{-p}$ and $H(v)\le C v^s L(v)$ with $L$ nondecreasing and
+$L(v)=v^{o(1)}$. With $R=1/t\ge2$, \eqref{eq:row-weight} is at most a constant times
+\[
+                  \begin{cases}
+                    R^p,                 &s<p,\\
+                    R^p L(4R)\log(2R),   &s=p,\\
+                    R^s L(4R),           &s>p.
+                  \end{cases}                                         \tag{WG5}\label{eq:WG5}
+\]
+For the first case use $L(4v)\ll v^{(p-s)/2}$ in the dyadic sum. For the other two bound
+it by $L(4R)$ before summing.
+
+The argument still works if different specified sets have different positive cap functions
+with $h(u)/u$ nondecreasing on $(0,2]$. It only uses preliminary hits on subsets belonging
+to surviving tests and contained in a specified set. In particular \eqref{eq:WG2} can
+instead be imposed directly on a mass-$t$ submeasure of each test, in which case that same
+submeasure is used in \eqref{eq:WG4}.

@@ -1,0 +1,41 @@
+\lead{Many choices on the same link}
+The integer lists from Multicolored Clique are nonnegative.
+Let $m$ be their number, $s_*$ their maximum size after deleting
+duplicates and $A$ the sum of their maxima. Keep the construction
+with $H=10^6 m s_*(A+1)^2$ and recompute $D,\delta$. On a rising
+link sort the distinct choices of $c_i(a)$ as $c_1<\cdots<c_s$.
+Use $s$ targets, numbered $j=0,\ldots,s-1$, each within $\delta/16$
+of height $y_j=1+4j(A+1)/H$. In the horizontal coordinate
+$x-\Delta_j$, with $\Delta_j=2j(A+1)$, impose the following open
+intervals, writing $w=\eta/4$:
+\[
+ \begin{cases}
+ (c_1-w,c_s+w)&j=0,\\
+ (c_1-w,c_j+w)\ \cup\ (c_{j+1}-w,c_s+w)&1\le j<s .
+ \end{cases}
+\]
+The span before translation is at most $A/2+2w$ and the translations
+differ by $2(A+1)$. The entire group fits strictly between the
+two neighboring extreme targets or endpoints. All visits in the
+group have heights in $(3/4,5/4)$. The intervening extrema still
+exhaust the turns, one between the last visit of one group and
+the first of the next. Thus each group uses only one link.
+
+Every turn has horizontal distance at most $3\delta D/2<\eta$
+from the corresponding near-extremum visit, by interpolation on
+its incident link with vertical change greater than one. Hence
+$|X_j-jH|<A+1+\eta$. On a rising link the inverse slope $l$
+satisfies $|l-H/2|<3(A+1)$ and $l\le D$.
+If $r$ is its true abscissa at height one, then at any visit of
+target $j$ in the group,
+\[
+  |x-\Delta_j-r|
+       <12s_*(A+1)^2/H+D\delta/16<\eta/8 .
+\]
+Consequently $r$ lies in the bounding interval expanded by $\eta/8$
+and avoids all the gaps between successive intervals of radius
+$3\eta/8$ about the $c_i$. Thus $|r-c_i|<\eta$ for some choice,
+and the integer argument applies. Conversely on the path of a
+valid selection, use the exact heights $y_j$. The same estimate
+places the visits strictly inside the required components.
+The budget $2m-1$ depends only on the clique parameter.

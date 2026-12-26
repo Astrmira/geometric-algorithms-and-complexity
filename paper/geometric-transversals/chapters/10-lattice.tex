@@ -1,0 +1,90 @@
+\subsection{Complete Cartesian samples}\label{sec:ball-lattice}
+
+A common uniform marginal law alone does not give the behavior of
+independent observations. Translate the entire grid by one uniform
+vector modulo the unit cube. Every label becomes uniform, but the
+unordered sample is just an ordinary translate of the same grid.
+The next estimate quantifies the effect of its complete faces.
+
+\begin{theorem}[Grid, radius set and threshold]\label{thm:cartesian}
+Let $P=\{0,\ldots,m-1\}^d/m$, $d\ge2$, $m\ge2$, and $R=m^d/r$.
+Let $M_r$ consist of the radii in $M\subset(0,\infty)$ for which
+some ball contains at least $r$ sites. An empty $M_r$ gives
+cost zero. Otherwise put $a=\inf M_r$, $A=a+1/m$ and
+$p=(d-1)/(d+1)$. Then
+\[
+ \tau_{M,r}(P)\asymp_d
+       \max\{1,\min(1,A)^{-d},m^{d-1}/r,(R/A)^p\}.
+\]
+One order suffices for all thresholds for fixed $M$. For $r=1$
+and nonempty $M$ with every radius at least
+$\sqrt{(m-1)^2+d-1}/(2m)$ the cost is exactly $m^d-(m-2)^d$.
+\end{theorem}
+
+\begin{proof}
+If $ma<\sqrt d$ take all sites, within the claimed upper bound.
+Otherwise take a regular subgrid including endpoints in each
+coordinate, with spacing at most a small multiple of $\min(1,a)$
+or one grid step when this is larger. This costs
+$O_d(\min(1,A)^{-d})$ and handles centers in the hull.
+
+For an exterior center let $p_0$ be its nearest point in the cube
+hull, let $D$ be the distance, $q$ the radius and $s^2=q^2-D^2$.
+On the coordinates clamped at an end write $u_i$ for the inward
+offset and $d_i$ for the outward offset of the center. Then
+membership means
+\[
+    \sum_{\rm free}(x_i-p_{0i})^2+
+          \sum_{\rm clamped}(u_i^2+2d_i u_i)\le s^2 .
+\]
+One clamped direction has extent $O_d(s^2/q)$, using $u_i\le s$
+for $s\ge q/2$ and $\max d_i\gg_d q$ otherwise. Thus
+$r\le(1+2ms)^d$ and
+$r\ll_d(1+ms)^{d-1}(1+ms^2/a)$.
+For bounded $r$ take every boundary site. The projection of a hit
+site obtained by zeroing the clamped offsets is a boundary site
+still in the ball. Otherwise $ms\ge1$ and
+\[
+       s\gg_d\ell=\min\{1,r^{1/(d-1)}/m,(A/R)^{1/(d+1)}\}.
+\]
+Use regular subgrids on all proper faces including lower-dimensional
+ones, fine enough to put a point within $s$ of $p_0$ in that
+face, or take the full face if this would require spacing below
+one step. The projection argument applies in the latter case.
+This costs $O_d(\ell^{1-d})$. At threshold one each boundary
+site is forced by a tangent ball. Under the stated radius bound,
+even an inside center has a boundary site in the ball by rounding
+on a nearest face. This proves the equality.
+
+Choose a single active $q\le2A$. For $q\le1/8$ translate a
+witnessing ball by grid vectors, keeping its center at least
+$q$ from the hull boundary. This preserves all its $r$ witnesses,
+since they remain on the grid. At spacing
+$\lceil2mq+1\rceil$ in grid units one obtains
+$\gg_d(q+1/m)^{-d}$ disjoint translates, using the original
+witness alone for bounded $m$. This gives the bulk lower bound,
+also by activity when $q>1/8$. Activity implies
+$r\le(1+2mq)^d$. If $mA\le K_d r^{1/d}$, then
+$A\asymp_d R^{-1/d}$ so the bulk bound suffices for every term.
+
+Otherwise $q\gg_d K_d r^{1/d}/m$. Take centers just outside
+one face at normal distance $\sqrt{q^2-s^2}$ and separated
+tangential grid positions of spacing at least $3s$ away from
+its boundary. For $1/m\le s\le c_d$ and $s<q/2$ there are
+$\gg_d s^{1-d}$ disjoint footprints. Each contains a grid box of
+tangential half-width $c'_d s$ and normal depth $c'_d s^2/q$,
+hence at least $\gg_d(1+ms)^{d-1}(1+ms^2/q)$ sites.
+Take first $s=C_d(q/R)^{1/(d+1)}$, choosing $C_d$ and then $K_d$
+large. This forces the last term, with bounded terms already
+covered when $s>c_d$. A separate face bound is needed only if
+$A\ge r^{2/(d-1)}/m$. Take $s=C_d r^{1/(d-1)}/m$.
+Then $q>2s$ for large $r$ by this condition, and for bounded
+$r$ by the choice of $K_d$. The face layer alone supplies $r$
+points. This gives the remaining term.
+
+The displayed cost is nonincreasing on the active thresholds.
+Group thresholds by dyadic cost, take a net at the smallest
+threshold in each group, and append the nets in increasing cost
+order without repeating sites. The sum through any group is
+bounded by a constant times that group's cost.
+\end{proof}

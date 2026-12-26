@@ -1,0 +1,55 @@
+In detail, take $K=2^{k+7}$ and rotate all transverse directions
+by the rational circle point with parameter $2^{-k-3}$.
+The new parameters $t_{ki}$, indexed by directions $i$, lie in
+$[2^{-k-3},2^{-k-3}+2^{-k-6}]$. They are rational with
+$O(k^2)$ bits. Their pairwise separations at a depth are at
+least $1/(2K8^k)$ by (U1) and the speed bound two. Put
+$w_k=2^{-4k-12}$ and
+\[
+ P(t)=\sum_{k\ge1,i} a_k(t-t_{ki})
+           \chi((t-t_{ki})/w_k),\qquad 0\le t\le1/4 ,
+\]
+where $0<a_k\le1$ are dyadic and $\chi$ is a smooth cutoff equal
+to one on $[-1/2,1/2]$ and zero outside $(-1,1)$.
+For $J$ copies choose a positive dyadic $\lambda$ within a factor
+two below $a_k(K8^k)^{-2}/(10^4(J+1))$.
+For the axial coordinate $X=\lambda(4j+A_s/T)$ in copy $j$
+($T$ again denotes the normalizer of (U2)), take
+$t=t_{ki}+X/a_k$. Then $P(t)=X$ and the direction changes by
+less than $(K8^k)^{-2}/100$. The power and separation bounds hold
+with room for rational clones. The bit cost is
+$O(k^2+\log(2N)+\log(1/a_k))$.
+For a bounded target use separated directions on the fixed arc
+with axial coordinate zero, placing $r$ sites near the point
+twice each transverse direction and slightly inside the corresponding
+unit ball.
+
+For a summable reciprocal-quotient class take a smaller
+nonquasianalytic weight $W$ with $(W_j/M_j)^{1/j}\to0$ as in
+Section~\ref{sec:matched-arcs}. A cutoff with derivative bounds
+$AB^j W_j$ follows by multiplying two shifted, scaled smooth steps
+obtained by integrating a compactly supported bump
+\cite{RainerUET}. Each fixed rescaling then satisfies all Beurling
+bounds for $M$. Choose $a_k$ so small that the $j$th derivative on
+every interval of depth $k$ is at most $2^{-k}k^{-j} M_j$ for all
+$j$. The series extends by zero to the left of zero with every
+derivative zero there. This follows successively by the mean value
+theorem. The rational circle parametrization belongs to the
+Beurling class since $j/\mu_j\to0$ by summability and monotonicity.
+It also ensures regularity and injectivity.
+
+For $1<p\le2$ take a Gevrey-two cutoff and
+$a_k=2^{-\ceil{k^{p/(p-1)}}}$. A cutoff of order $\sigma_0$
+bounds the $j$th derivative on these intervals by
+$C^{j+1}(j!)^{\sigma_0}(j+1)a_kw_k^{1-j}$.
+Maximizing $-k^{p/(p-1)}+4jk$ gives $O_p(j^p)$ in the logarithm.
+For the Gevrey case take $1<\sigma_0<\sigma$ and
+$a_k=2^{-2^{Ak}}$ with $A$ an integer satisfying
+$4/A\le\sigma-\sigma_0$. Maximizing
+$u^{4j/A}2^{-u}$ gives at most $C_A^{j+1}(j!)^{4/A}$.
+The support intervals separate and all fixed derivatives tend to
+zero at the accumulation point. Choosing depth a sufficiently small
+constant times the respective $L$ in the statement respects the
+bit budget. Bounded depths use a fixed positive-length interval
+outside the supports and rational parameters with separation
+$\Omega(1/N)$.

@@ -1,8 +1,12 @@
 # Geometric Transversals across Scales 的 Lean 4 证明对照
 
+## 当前书面版本与既有形式证明
+
+[最新对照](../../../docs/results.md)中，44 项标为核心有对应，35 项标为部分。其余条目另读书面证明。第 6 章的一般凸集弱网、第 17 章的任意固定维数切割，以及 [12 月 24 日协作材料](../../../experiments/geometry_20261224/README.md)中的新加强版均未据此新增 Lean 覆盖。引文优先用证据编号、定理名和书面标签定位。以下分日期保留各次核验范围。
+
 ## 2026-12-17 书面修订的形式证明边界
 
-[总表](../../../docs/results.md)按 142 条断言列出核心对应、部分对应或另读正文。库内旧定理的名字和量词保持不变。第 3 章的[仿射平面反例](../EpsNetsAnalysis/Handbook47/RelativeCounterexample.lean)中，`sample_lower` 给出 8q³ < 9|S|，`handbook_counterexample` 给出任意大素数、三次浅迹计数与两组指数矛盾。命名空间为 `EpsNets3D.Handbook47`。直接计数正面界、第 8 问球频率估计、保矩舍入、模预测及导航近极值的新增结论按书面证明记录。章节里已有形式证明的早期命题不自动覆盖这些加强版。
+当时的总表按 142 条断言列出核心对应、部分对应或另读正文。库内旧定理的名字和量词保持不变。第 3 章的[仿射平面反例](../EpsNetsAnalysis/Handbook47/RelativeCounterexample.lean)中，`sample_lower` 给出 8q³ < 9|S|，`handbook_counterexample` 给出任意大素数、三次浅迹计数与两组指数矛盾。命名空间为 `EpsNets3D.Handbook47`。直接计数正面界、第 8 问球频率估计、保矩舍入、模预测及导航近极值的新增结论按书面证明记录。章节里已有形式证明的早期命题不自动覆盖这些加强版。
 
 2026 年 12 月 15 日 · [总稿](../../../paper/geometric-transversals/geometric-transversals.tex) · [新增证明入口](../EpsNetsAnalysis/Transversals/All.lean) · [类型和公理查询](Transversals.lean)
 
@@ -325,7 +329,7 @@ $$
 
 ## 第 19 章的平面无向预算
 
-[定理 19.5](../../../paper/geometric-transversals/chapters/19-hardness.tex#L143)给出允许距离平局的无条件强 NP 完全性。[局部性](../EpsNetsAnalysis/Transversals/Lattice/Locality.lean)把方框边界的见证推广到远处目标。[位图证书](../EpsNetsAnalysis/Transversals/Lattice/Tables.lean)使用 `decide +kernel` 检验四张实际矩阵。[计费定理](../EpsNetsAnalysis/Transversals/Lattice/Chart.lean)将逐列容量变成实数下界，并恢复每种端口选择的内部列清单。
+[定理 19.5](../../../paper/geometric-transversals/chapters/19-hardness.tex#L149)的第一组点 P 允许距离平局。下列声明对应这一构造。[另一组点 P*](../../../docs/results.md#r19cp)消去平局的证明和另行核验的端口表不属于此组声明。[局部性](../EpsNetsAnalysis/Transversals/Lattice/Locality.lean)把方框边界的见证推广到远处目标。[位图证书](../EpsNetsAnalysis/Transversals/Lattice/Tables.lean)使用 `decide +kernel` 检验四张实际矩阵。[计费定理](../EpsNetsAnalysis/Transversals/Lattice/Chart.lean)将逐列容量变成实数下界，并恢复每种端口选择的内部列清单。
 
 [交替计数](../EpsNetsAnalysis/Transversals/Lattice/Alternating.lean)、[可行清单](../EpsNetsAnalysis/Transversals/Lattice/Plans.lean)和[读出下界](../EpsNetsAnalysis/Transversals/Lattice/Readout.lean)处理任意长度的导线。[四边证书](../EpsNetsAnalysis/Transversals/Lattice/Fence.lean)把闭段端点检验推到整条射线。[近邻保持](../EpsNetsAnalysis/Transversals/Lattice/Window.lean)、[模板传递](../EpsNetsAnalysis/Transversals/Lattice/Transport.lean)和[逐源拼合](../EpsNetsAnalysis/Transversals/Lattice/Mosaic.lean)处理截取、轴变换与外边界。
 

@@ -25,7 +25,7 @@ Indeed the numerator before normalization is at most $1/2-a^2$, and a negative n
 \end{proof}
 
 \begin{theorem}[Encoding a colored clique]\label{thm:directed-dimension}
-The specified-source and full directed edge budgets on integer sites are $\mathsf{W}[1]$-hard with dimension as parameter, even with all unordered pair distances distinct. Given $k+1$ vectors satisfying~\eqref{eq:strict-code} in dimension $\ell$, the respective dimensions are $10+\ell$ and $15+\ell$. In particular one may take $\ell=8\lceil\log_2(k+1)\rceil$ in ordinary polynomial time. Both problems also exclude feasible $(1+\varepsilon)$-approximation in time $f(d,1/\varepsilon)$ times a fixed polynomial in the input length unless $\mathsf{FPT}=\mathsf{W}[1]$. One may additionally require affine and cospherical general position at polynomial bit length.
+The specified-source budget and the full directed and undirected edge budgets on integer sites are $\mathsf{W}[1]$-hard with dimension as parameter, even with all unordered pair distances distinct. Given $k+1$ vectors satisfying~\eqref{eq:strict-code} in dimension $\ell$, the dimension is $10+\ell$ for one source and $15+\ell$ for either full budget. In particular one may take $\ell=8\lceil\log_2(k+1)\rceil$ in ordinary polynomial time. All three problems also exclude feasible $(1+\varepsilon)$-approximation in time $f(d,1/\varepsilon)$ times a fixed polynomial in the input length unless $\mathsf{FPT}=\mathsf{W}[1]$. One may additionally require affine and cospherical general position at polynomial bit length.
 \end{theorem}
 
 \begin{proof}
@@ -49,7 +49,7 @@ Use the core consisting of $p_u$ and $t_{F,j}=(0,Ab_F,AD_0w_j)$. With source zer
 \paragraph{One coordinate order and five coordinates for protection.}
 For the full problem, replace zero by $R=L^2$ roots, with $L$ specified below. A small perturbation of equidistant roots can destroy the reduction. If every test target is closer to the first root than to the second, closer to the second than to the third, and so on, one edge to the preceding root already pays for all tests at every later root.
 
-Write $j=a+Lb$ uniquely with $0\le a,b<L$. At each of $D=k+3$ positions $u=0,\ldots,D-1$, the label of root $j$ is $f_j(u)=a+bu$. Two roots agree at most once. Given any root $j$ and at most $k+2$ competitors, some position distinguishes $j$ from every competitor.
+Write $j=a+Lb$ uniquely with $0\le a,b<L$. Use $D=k+3$ for the directed problem and $D=2k+4$ for the undirected one. At each of the $D$ positions $u=0,\ldots,D-1$, the label of root $j$ is $f_j(u)=a+bu$. Two roots agree at most once. Given any root $j$ and fewer than $D$ competitors, some position distinguishes $j$ from every competitor.
 
 The auxiliary block of root $j$ and the tag for position $u$ and label $0\le v\le LD$ are
 \[
@@ -84,7 +84,22 @@ There are $m=n+(k+n^2)(k+1)D(LD+1)$ core sites. With $d=15+\ell$, put
 \]
 Since $m\le ML$, we have $R>2m\,3^d$. By Theorem~\ref{thm:kissing} every core source needs at most $\kappa(d)\le3^d$ neighbors, also after separating distances. The last inequality follows by packing disjoint open balls of radius $1/2$ into a ball of radius $3/2$. This linear dependence on $m$ is what allows degree-one root labels.
 
-Thus a clique gives a feasible budget $K=Rk+2(R-1)+m\,3^d$. Without a clique, the roots alone cost more than $K+R/2$. Since $K<R(k+3)$, use $\varepsilon=1/(2(k+3))$ for approximation. For a specified source the gap is $k$ versus at least $k+1$, so use $\varepsilon=1/(2k)$. All counts and coordinate magnitudes so far are bounded by fixed polynomials in $n$ for the stated codes. If desired, replicating input vertices within colors up to a total of at least $2^k$ before the construction preserves the clique answer and gives $d=O(\log\log N)$ for $N$ output points at parameterized cost.
+For the full directed graph a clique gives a feasible budget $K=Rk+2(R-1)+m\,3^d$. Without a clique, the roots alone cost more than $K+R/2$. Since $K<R(k+3)$, use $\varepsilon=1/(2(k+3))$ for approximation. For a specified source the gap is $k$ versus at least $k+1$, so use $\varepsilon=1/(2k)$. All counts and coordinate magnitudes so far are bounded by fixed polynomials in $n$ for the stated codes. If desired, replicating input vertices within colors up to a total of at least $2^k$ before the construction preserves the clique answer and gives $d=O(\log\log N)$ for $N$ output points at parameterized cost.
+
+\paragraph{What sharing an edge saves.}
+In an undirected solution let $c_j,r_j$ count the core and root neighbors of root $j$.
+If $c_j\le k$ and $r_j<D$, an unused test copy and a position distinguishing $j$ from all $r_j$ competitors force a clique, exactly as above.
+In a negative instance $c_j\ge k+1$ or $r_j\ge 2k+4$. Hence
+\[
+ c_j+r_j/2\ \ge\ k+1+B_j/2
+\]
+since $r_j\ge B_j$ and $B_j\le2$. Summing charges a root edge twice at half price and each root-to-core edge once.
+The lower bound is $R(k+1)+R-1$.
+For a clique take the chain, the $k$ edges from each root to the selected vertices, and the union of the stars for every core source, including their demands towards roots. This costs at most
+$K'=Rk+R-1+m\,3^d<R(k+2)$.
+The lower bound exceeds $K'+R/2$. Thus a feasible approximation with $\varepsilon=1/(2(k+2))$ would decide the clique instance.
+Increasing the number of distinguishing positions has changed the price comparison without increasing the dimension.
+The conclusion for the plane in Theorem~\ref{thm:2d-undirected-np} concerns exact decision. This argument gives a multiplicative gap in growing dimension.
 
 \paragraph{Removing all ties in the existing coordinates.}
 Index the $N$ sites by $i=1,\ldots,N$. Add $t a_i$ to the last coordinate, where $a_i=2N^2i+i^2$. For $i<j$ the quotient and remainder of $a_j-a_i$ on division by $2N^2$ recover $j-i$ and $j^2-i^2$, hence the pair. Every difference of squared distances of distinct unordered pairs now has a nonzero quadratic coefficient. A sufficiently small rational $t$ preserves every strict sign and separates all pairs, even if some old descriptions coincided. Explicitly, if all absolute coefficients are at most $B\ge1$, use $t=1/(4B)$. After factoring off the lowest power, the tail has size at most $Bt/(1-t)<1$ against a nonzero integer. The same argument separates coincident sites. Clear denominators. Here $B$ is polynomial in $N$ and the old coordinate bound.

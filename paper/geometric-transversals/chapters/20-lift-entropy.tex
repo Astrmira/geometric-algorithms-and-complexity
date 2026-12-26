@@ -1,0 +1,35 @@
+Write $\rho$ for the non-exact mass of a row law $q$ and $\ell$
+for its restriction to the exactly-one patterns, normalized
+arbitrarily there if $\rho=1$. The binary mixture inequality gives
+\[
+      \Phi(q)\ge\Phi(\ell)-3h(\rho)-\rho\log32.
+\]
+Indeed the change in a marginal entropy is at most
+$h(\rho)+\rho\log2$, and in the full entropy at most
+$h(\rho)+\rho\log8$. If rounding fails and $\rho\le1/10$, at
+least two of the three marginals of $\ell$ are at least $1/5$.
+Either two unconditioned marginals reach $1/2$, or all are
+below $1/2$ and no conditioned one exceeds $5/9$.
+The joint law of these two bits never puts both at one but
+their product law does so with probability at least $1/25$.
+The log-sum inequality gives mutual information at least
+$-\log(1-1/25)$, hence $\Phi(\ell)\ge1/100$.
+
+For mean non-exact mass $r$, at most $10rk$ rows exceed the
+cutoff. By concavity of binary entropy,
+\[
+     k^{-1}\sum_e\Phi(q_e)\ge
+            (\delta-10r)/100-3h(r)-r\log32.
+\]
+Put $x=\delta/100$, $\Lambda=\log(100/x)$ and
+$r_*=x/(100\Lambda)$. For $r\le r_*$ the last bound exceeds
+$0.9x$, since $h(r_*)\le r_*(1+\log(1/r_*))\le x/50$.
+There are at most $(L+1)^{9k}$ type lists. The multinomial upper
+bound and the binomial lower bound
+$\binom{L}{Lp}\ge e^{Lh(p)}/(L+1)$ bound the expected number of
+low-error assignments by
+\[
+                   (L+1)^{11k}\exp(-0.9xkL).
+\]
+Residual at most $2r_*N/3$ would give such an assignment. Thus
+one may use $\eps=r_*/3$ after the switches below.

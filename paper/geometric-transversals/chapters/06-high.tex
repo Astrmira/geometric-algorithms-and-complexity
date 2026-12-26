@@ -1,0 +1,120 @@
+\section{Using two coordinates lost under projection}\label{sec:two-hidden}
+
+In the spatial argument a short list of input labels supplied a
+common hull for many prescribed points. The same objective in
+higher dimensions leads to a question about ordered groups of
+columns. We see their projections. Which ratios between successive
+coordinates can we recover well enough to prescribe a point in
+the original space?
+
+\begin{theorem}[Two omitted coordinates]\label{thm:two-hidden}
+For every fixed $d\ge6$ and all $R\ge2$,
+\[
+  f_d(R)\le R^{d-2}\exp\big(C_d(\log(2R))^{a_d}\big),\qquad
+  a_d=\begin{cases}2/3 & d=6,7,\\1/2 & d\ge8.\end{cases}
+\]
+The same bound holds for finite lists with repetitions and for all
+finitely supported probabilities.
+\end{theorem}
+
+Use natural logarithms and set
+\[
+ t=d-2,\quad m=t+1=d-1,\quad D=d+1=m+2,\quad k=\lceil n/R\rceil.
+\]
+Write a homogeneous column as $v=(a,y)$ with $a=(1,x)$,
+$x\in\mathbb R^t$, $y\in\mathbb R^2$. We project onto the first
+$m$ entries. Fix any $k$-label list $S$ whose hull the recursive
+nets miss. In each subset used in a recursive call, $S$ has fewer
+labels than that call's threshold.
+
+From these restrictions we obtain a finite list of formulas using
+at most $1+\lceil d/2\rceil$ independent labels each. One formula maps
+a product of large groups of $S$ into the hull of at most $D+2$
+labels of $S$. We do not know which groups or which hull will
+work. A strong net for simplices on each list of outputs suffices.
+Two counts are crucial. Each cone of polynomial parameters must have
+just one list of exceptional labels, even though a test may have
+many coefficients. And of the $m$ unknown points on plane curves
+used to recover a coordinate, we can afford at most $m-1$ independent
+parameters.
+
+\input{chapters/06-poly-cones}
+\input{chapters/06-ordered-columns}
+
+\heading{Recovering one of the missing rows}
+A reading of a positive row $g$ is a preselected function $W$ such
+that $C^{-1}c g(v)\le W(v)\le C c g(v)$ on all the surviving labels
+of the chosen groups. Here $C$ is bounded in terms of fixed data,
+and the unknown $c>0$ must be the same throughout. The common scale
+can later be absorbed in the row. For consecutive missing rows,
+or two missing rows in distinct internal gaps, we require one more
+reading. In both cases a fixed positive fraction of $k$ survives
+in each of as many groups as prescribed in advance.
+
+\ifproofdetails
+\input{chapters/06-interpolation}
+\input{chapters/06-parallel-tangents}
+\input{chapters/06-double-gaps}
+\input{chapters/06-physical-derivatives}
+\else
+\lead{Consecutive rows}
+Expand $a=\sum_i\lambda_i(a)a_i$. The determinant in the $u$
+coordinates is its sorted diagonal product up to a relative
+$O_m(1/H)$ error, since correcting each inversion gains at least
+$H$. Cramer's rule and separation thus give
+\[
+ y-\sum_i\lambda_i(a)\zeta_i
+   =p g(v)(1+O_m(1/H))+q h(v)(1+O_m(1/H))
+\]
+in the unknown physical basis $p,q$, even if it is poorly conditioned.
+Omit one anchor and evaluate its curve at
+$(y-\sum_{\ell\ne i}\lambda_\ell(a)\zeta_\ell)/\lambda_i(a)$.
+After clearing denominators only $m-1$ curve parameters remain.
+A dominant pure power reads a row. For an isolated mixed term, the
+ratio of value to gradient norm reads one, since the two scaled
+derivatives can be comparable in at most one group. Comparable
+monomials instead give a relation $Y\asymp c X^\alpha$ between
+the two scales, with $\alpha>1$ off a bounded number of groups.
+
+For an internal gap, the two neighboring anchors give opposite
+orientations of this relation and hence recover a row. At an end,
+persistent cancellation at two anchors gives a different constraint.
+Normalize the two polynomials at many successive positions. A
+repeated pair of limiting monomial supports lies on two lines with
+the same exponent ratio. After a bounded number of physical
+differentiations the two zero sets have smooth arcs converging
+locally to the same power graph. They admit an exact pair of
+parallel tangents of nonzero curvature. Moving both anchors to
+that pair preserves the estimates at later groups. The parallel
+tangent equation reduces their combined polynomial growth to
+$O_B(1+e)$ in degree $e$, saving one parameter.
+\sources{See the \derivation{06-interpolation}{interpolation estimates}
+and the \derivation{06-parallel-tangents}{cancellation and tangent
+pair lemmas}.}
+
+\lead{Two internal gaps}
+Use working groups in each gap. For a column $v$ in the first
+batch and $w$ in the second, the wrong-coordinate interpolation
+errors can be large individually. Their product is
+$O_m(g(v)h(w)/H)$ by comparing the ordered ratios
+$|\lambda_i(w)/\lambda_i(v)|$. Translations remove a possible
+constant contribution to each scale. If physical derivatives give
+no reading in either batch, each of two curves then has a complex
+exceptional projection value close to its original anchor in a
+common direction. Indeed, without an exceptional value the root
+through the anchor would extend to a holomorphic function on a disk.
+The bounds in the two boxes would force it both to omit a nearby
+value and to move too far for its bounded valence.
+
+The two real parts of these exceptional values satisfy polynomial
+equations in the same direction parameter. Together with the other
+$m-2$ unrestricted scalar readings they have growth
+$O_{m,B}((1+e)^{m-1})$. The cone cover again applies. Each successful
+choice uses at most three exceptional lists of size $O_B(n/s)$ apiece.
+\sources{The \derivation{06-double-gaps}{two-gap product bound} and
+the \derivation{06-physical-derivatives}{derivative and complex
+projection arguments} include the projection values at degree drops.}
+\fi
+
+\input{chapters/06-positive-sums}
+\input{chapters/06-high-recur}

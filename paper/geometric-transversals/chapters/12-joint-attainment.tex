@@ -1,0 +1,26 @@
+Only trial sets of size at most $N/L$ need be considered,
+since the required cost is no more than that. If a block has
+fewer than $j$ hits, it has a gap of length at least
+$x'L/j-O(1)$. In $a$ deficient blocks choose such gaps, one for
+each principal slot. Their total length is strictly more than
+$(\lambda_i-tB)L$ by a fixed margin in units of $L$.
+In each short layer the block length is at most $tL$, so
+$\Omega_t(N/L)$ full blocks are untouched. One can choose one
+per short layer disjoint from all earlier choices, since each
+earlier interval has length $O_{b,h,t}(L)$ and excludes only
+boundedly many blocks there. This contradicts the hitting
+property. At most $a-1$ common blocks can be deficient, a bounded
+loss in the counts.
+
+For $b=0$ take $h-a-1$ short layers of length $\floor{tL}$ and
+one bounded layer. Use common blocks of length $\floor{L^{1+\xi}}$
+for sufficiently small $\xi>0$ with $a\xi<1$ and $L^{1+\xi}=o(N)$.
+The product constraint holds. Require in each full common block
+\[
+     \floor{\frac{aL^\xi}{\lambda_i-t(h-a-1)+\delta}}
+\]
+hits for a small fixed $\delta>0$. From a deficient block one
+can cut out just the needed $O(L)$ part of its gap with a positive
+margin. The same disjoint union argument applies, and the exceptional
+blocks cost only $O(L^\xi)=o(N/L)$. Let $\delta\downarrow0$ and
+$t\uparrow1$ along a diagonal sequence for all thresholds.

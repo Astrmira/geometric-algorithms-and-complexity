@@ -1,15 +1,15 @@
 # 七组几何问题的结论与剩余问题
 
-本表以专著的定理为准。早期材料固定在 [bdcb7db](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/bdcb7db20ae98fe25def9969ead6121b6e23984e866afcc2aad415e93ca4f60f/experiments/frontier_followup)，12 月 21 日收录的几何资料另经复核，采用结果见[中英文证据表](evidence.tsv)。早期原件逐项采用范围见[复核清单](absorption.tsv)，全体 A、B、C 问题见[研究地图](../notes/132_research_frontiers.md)。[专著计划](monograph-plan.md)说明问题间的联系。
+这里按所问对象区分答案。旧资料在 [bdcb7db](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/bdcb7db20ae98fe25def9969ead6121b6e23984e866afcc2aad415e93ca4f60f/experiments/frontier_followup)。12 月 21 日和 24 日的材料按结论合并，采用的证明与条件见[中英文证据表](evidence.tsv)、[双版页码](pages.tsv)和[复算说明](../experiments/geometry_20261224/README.md)。手册第 2 问的一般凸集弱网另见[第 6 章](results.md#r06p)。
 
 给定 $N$ 个可选标签，$\tau_r$ 是命中所有含至少 $r$ 个标签的查询所需的最少标签数，$R=N/r$。同一类输入上的最坏值记作 $H(N,r)$。下文的「已定」指题中量词下已有证明，「有条件」包括只对指定模型、固定坐标或某一参数区间成立的定理。「仍待解」只列尚未由这些证明推出的结论。有限证书与渐近构造分开计。
 
 | 组别 | 已能回答的代表问题 | 剩余问题中最能区分现有解释的一问 |
 |---|---|---|
-| [C1](#c1) | 三维逐门槛首项、四维同一序列全门槛、三维稳健短窗口 | 三维同一批点能否在一段多项式门槛上始终付出完整对数？ |
-| [C2](#c2) | 真实距离矩、半径表与球心直径的分类、临界幂次两侧 | 对数位三维原始强网能否达到 $R\ln R$？ |
-| [C3](#c3) | 对偶矩形任意窗口、共同次序表的临界容量与双层联合比例 | 自由三维能否只准备常数套点集？ |
-| [C4](#c4) | 椭圆的形状数、跨度、中心线数联合阶与多种固定支撑 | 给定任意比例表后，哪些间距统计量决定代价？ |
+| [C1](#c1) | 四维同一序列全门槛，三维稳健窗口、受限增长律、参数接触与支撑分类 | 三维同一批点能否在一个多项式门槛窗口始终付出完整对数？ |
+| [C2](#c2) | 查询预算紧阶、半径谱、曲率与球冠半径表、真实距离矩 | 对数位三维原始强网能否达到 $R\ln R$？ |
+| [C3](#c3) | 共同次序的整数窗口和对齐临界保证、指定球冠分组的全门槛存储阶 | 自由三维能否只准备常数套点集？ |
+| [C4](#c4) | 形状数、跨度及中心线数的联合阶，七点临界商大于一 | 三参数族的临界商上界是否全局最优？ |
 | [C5](#c5) | 三点门槛至 15 点、固定门槛遗漏数的幂次 | $H(16,3)$ 等于 11 还是 12？ |
 | [C6](#c6) | 四维横截比可趋一、刻面局部缺陷与极值首项 | 四维独立数能否降至 $O(N^{1-\delta})$？ |
 | [C7](#c7) | 十点表恰有 19 条、135 点整表、整轴三次包络至 25 字母 | 一般三阶词的整轴判据是什么？七元三列能否实现全部 49 条？ |
@@ -19,6 +19,10 @@
 ## C1　一次选点，反复更换门槛
 
 **已定。** 三维球与轴平行椭圆在 $R\to\infty$ 时均有 $H(N,r)\sim N(1-e^{-\ln R/r})$。特别地，$r/\ln R\to\infty$ 时首项是 $R\ln R$，$r\sim\lambda\ln R$ 时选取比例趋于 $1-e^{-1/\lambda}$。这里每个 $r$ 都可换输入。手册第 6 问的存在性已由四维单位球达到，同一条有理点列可同时服务所有门槛，另有固定无原子律。参见[临界曲线](../notes/110_threshold_profile.md)和[固定序列](../notes/93_fixed_sequence_unit_balls.md)。
+
+[半径下限为一的前缀问题](results.md#r10p)有完整的双向答案。若 $G(1)=1$、$G$ 非降且 $G(x)/x$ 非增，则一条三维单位球内点列对所有前缀、门槛和非空半径集合 $M\subset[1,\infty)$ 同时实现 $\Theta(G(R))$。反向只用单半径即可。该条件限制增长至多线性，不能据此把三维最坏的 $R\log R$ 同时放到一个样本上。
+
+[平面条带和刚性透镜](results.md#r10s)把限制移到查询侧。$g$ 个公共刺点或 $g$ 个轴向都给出 $R\min\{r,\log(2+R),\log(2+g)\}$ 的最坏阶。透镜是两个球的交。单个球另有[辅助迹准则](results.md#r10a)和[参数超平面准则](results.md#r10h)。
 
 **有条件。**
 
@@ -37,6 +41,12 @@
 
 **已定。** [真实距离矩](../paper/geometric-transversals/chapters/11-physical.tex)对固定 $p,q,K>0$、$V_q\le K\eta^p$、在容许间隔 $\eta$ 上取上确界，区分有界与自由样本、单位球与任意半径，给出了每一档的幂次。这里每个点到每个查询球面的欧氏距离都至少为 $\eta$。平方距离差和提升后单位法向量的间隔另有定理。
 
+[有限查询](results.md#r02q)给出三维单位球的精确数量尺度。至多 $Q$ 个查询时，
+$$
+ H_Q(N,r)\asymp\min\{Q,R\min(r,\log(2+R),\log(2+Q/R))\}.
+$$
+共同严格内点不改变这个阶。若站点和球心都只有对数位，下界还要在内层与 $\sqrt{\log(2+N)}$ 取最小。另有[球迹的半径区间和稳定端点](results.md#r10r)。在球心受限于指定球冠且没有净空要求时，令 $K$ 为长度等于弦直径的区间所含允许半径数的上确界，[最坏代价](results.md#r11mc)为 $\Theta(R\min(r,\log(2+R),\log(2+K)))$。下一表改用带净空的模型。
+
 [半径表分类](../paper/geometric-transversals/chapters/11-aperture.tex)令点直径至多 $D$、球心直径至多 $A$，$0<A,D\le1$，半径在非空 $S\subset[1,2]$ 中。令 $K$ 为宽 $A$ 的窗口内 $S$ 中最多能取多少个两两相距至少 $\eta/D^2$ 的值。给定 $D,A,S$ 随 $\eta$ 的变化，逐个 $R$ 再对 $\eta$ 取上确界，原始、对偶两侧按首个满足的条件同阶。
 
 | 当 $\eta\downarrow0$ 时的条件 | 最坏阶 |
@@ -47,6 +57,7 @@
 
 **有条件。**
 
+- [支撑的角色](results.md#r02f)会改变主项。站点受限于 $g$ 个平面付 $g$，球心受限于 $g$ 个平面只付 $\log(2+g)$，两者均先与 $r,\log(2+R)$ 取最小再乘 $R$。弯曲单位管面上[形算子检验](results.md#r02b)区分完整对数构造和迭代对数上界。[固定运动](results.md#r02m)有准解析类的分界，有限位高与[中心轨迹](results.md#r02p)另有条件。
 - 固定预算令 $H=1+AD/\eta$，$J=1+(AD)^2/\eta$。单一半径且 $J\le R^{2-\delta}$ 时两侧均为 $\Theta_\delta(\min(H,R))$。$J\ge R^{2+\delta}$ 时至少为 $\Omega_\delta(R\sqrt{\ln R})$，在 $A=D=1$、$\eta=R^{-2-\delta}$ 已能只用对数位。允许在宽 $B\le A$ 的区间内选至多 $k$ 个半径，令 $W=1+BD^2/\eta$，$Z=\min(W,\sqrt{HW}/R)$。前一个幂次区内对偶代价恰为 $\Theta_\delta(\min(H,kR,R\ln(2+\min(R,Z))))$。原始一侧和临界区间的[重复见证计数](../paper/geometric-transversals/chapters/11-winners.tex)给出上界。固定任意半径表、允许选择最难表、只承诺表中有许多分离值，对应三种量词。
 - [十四列评价](../paper/geometric-transversals/chapters/11-darboux.tex)秩至多 12 时线性，至多 13 且每个数 $B$ 位时为 $O(\min\{N,R[1+\ln\min\{R,B\}]\})$。[移动方程](../paper/geometric-transversals/chapters/11-uniform.tex)覆盖 2 至 13 条逐点约束。[数值秩](../paper/geometric-transversals/chapters/11-moments.tex)、[平均残差](../paper/geometric-transversals/chapters/11-mean-powers.tex)和[成对投影](../paper/geometric-transversals/chapters/11-paired.tex)分别保留矩和归一化条件。
 - 数据和查询两端的有理位长可在固定维自由球表上相互转移。平行中心、柱面支撑、双切椭圆及[乘积表](../paper/geometric-transversals/chapters/11-product-precision.tex)各有更强限制。乘积表的指定真命中比例和假命中预算下，位长紧阶 $\Theta(L^2/\ln(2+F/L))$ 也适用于内球、外球、半空间任意混合的严格测试。$L$ 为词长，$F\le q^{\lambda L}$，$0<\lambda<1$。保留整张分数表与只保留命中符号的要求不同。[局部圆、方向和径向剖面](../paper/geometric-transversals/chapters/11-profiles.tex)的必要性对未被小网命中的查询成立，拟合对象可随查询和观察尺度改变。
@@ -66,13 +77,21 @@ $$
  \quad(I=[u,v]),\qquad \ln_+x=\max(0,\ln x).
 $$
 
+在[共同次序表](results.md#r12n)内令 $L=\ln N$，层长乘积至多 $N^C$。固定 $C,\eta$ 时，窗口 $[u,v]$ 的最少表数为
+$$
+ \Theta_{C,\eta}\!\left(1+\ln\frac{\ln(2+v/L)}{\ln(2+u/L)}\right).
+$$
+在[球冠的指定分组查询](results.md#r12k)内，用 $s$ 张表同时保住所有门槛的最佳比例为 $\Theta(\min\{1,1/L'+s/\ln(2+N)\})$，其中 $L'=\min\{\ln(2+K),\ln(2+N)\}$。这里额外的球迹不参与计价。
+
 **有条件。**
 
 - [共同次序表](../paper/geometric-transversals/chapters/12-common-order.tex)在层容量乘积至多 $N^C$、每层可独立取一个块内区间和一个单点时，非临界窗口在避开取整与预算等号的条件下化为有限分组。临界尺度 $L=N^{C/h}$、$r/L\to\lambda\ge h\ge2$、$C/h<1$ 时，近最优强迫前 $h$ 个归一化容量收敛到 $(s,\ldots,s,s^{1-h})$，其中 $s\ge1$ 且 $(h-1)s+s^{1-h}=\lambda$。双层任意有限组 $\lambda_i\ge2$ 的联合保证有精确可行域。$\lambda=2,4$ 的最佳共同极限比例是 $(2+\sqrt3)/(5+\sqrt3)$，恰在等号的有限舍入需另算。
+- [多个主层共用分划](results.md#r12j)时有一般层数的联合可行域。[双偏移](results.md#r12y)保留整数相位与共振端点。[多项式门槛区间](results.md#r12lp)内给出逐坐标误差 $\xi N/r$ 的联合近似。实现所有重区间并时，还要满足[两序刚性](results.md#r12x)。
+- 全部真实球查询下，[边界密度](results.md#r10e)、[半径变化](results.md#r10g)、[高斯观测](results.md#r10n)、[完整格点](results.md#r10k)和[格内扰动](results.md#r10j)分别给出期望阶、确定性阶或同时估计。随机模型的高概率结论限于各自假设。
 - 在 $[N^a,N^b]$、固定 $0<a<b<1$，多项式位数的轴平行椭圆与抛物柱面球均有 $\Omega((\ln\ln N)^{1/64})$ 至 $O(\ln N)$。不限位数、固定某个正比例时，[共同圆柱面](../paper/geometric-transversals/chapters/12-cylinder.tex)上的 $O(\ln N/\ln\ln N)$ 套样本可以对照自由三维球的最优值。在同一单位圆柱面上，若数据为多项式位有理数，就算查询球完全自由，对照自由三维最优值仍至少需 $\Omega((\ln\ln N)^{1/64})$ 套。[有序分离的轴段](../paper/geometric-transversals/chapters/12-arms.tex)在文中的角间距和轴向收缩假设下，每球最多五个例外组，其余命中至多十一段整组，允许各段的精度不同。
 - [分离块与前缀](results.md#r12b2)有两条独立限制。若每迹至多取 $q$ 个块、每块至多 $D$ 个整行，倍增门槛上 $\sum_k k\tau_k/(ND)\le2q$。若每层五中心矩阵的逆范数满足分离不等式，完整 $b$ 叉前缀树的所有球迹均有 $\tau_k\le4bN/k$。两条结论都有额外前提。
 
-**仍待解。** 自由三维能否只存常数套？去掉位数限制后，受限支撑上是否仍必发散？有位数限制时的紧阶、三层以上临界比例的联合可行域、临界等号及共同次序表到真实几何的实现均要独立处理。
+**仍待解。** 自由三维能否只存常数套？去掉位数限制后，受限支撑上是否仍必发散？有位数限制时的紧阶、未对齐的三层以上临界比例的联合可行域、临界等号及共同次序表到真实几何的实现均要独立处理。
 
 <a id="c4"></a>
 
@@ -90,9 +109,9 @@ $$
 - [指定列表](../paper/geometric-transversals/chapters/05-offsets.tex)已包括等距偏移和几何趋近，若 $L$ 个指定轴比的相邻商至少为 5，即使所有椭圆的面积均为 $\pi$，原始端也有[下界](../paper/geometric-transversals/chapters/05-prescribed.tex) $\Omega(R(1+\ln\min\{L,1+\ln R\}))$。任意列表和可任选列表须分开。
 - [双重正则性](../paper/geometric-transversals/chapters/05-two-moduli.tex)对紧弧 $C^{m,\omega}$ 和紧区间形状律 $g\in C^{1,\Omega}$ 给出整个类都线性的充要条件 $m\ge d$ 且 $\Omega(t^{m-d}\omega(t))=O(t^p)$。一般为 $(d,p)=(4,2)$，无轴向切线或 $\sup |g'|<3$ 时为 $(3,1)$。固定解析紧弧与任意光滑紧弧的结论不同。
 - [全轴仿射律](../paper/geometric-transversals/chapters/05-global.tex)的半轴是 $\exp(g(s)\pm s)$，$g(s)=\lambda s+c$。$|\lambda|\ge3$ 时两侧均线性，$|\lambda|<3$ 时对偶完整对数、原始至少双对数，$|\lambda|=1$ 时原始也为完整对数。[平移族](../notes/50_translates_and_lp_balls.md)的三维 $\ell_p$ 单位球在 $1<p<\infty$ 有完整对数，端点 $1,\infty$ 为线性。
-- [二点门槛](results.md#r05t)下，六点最坏值由单一比例的四升至任意两个不同比例的五。七点的值从五升至六恰在比例商 $g>g_*$ 时发生，其中 $1\le g_*<5.17$ 为代数数。若 $g_*=1$，先将第一度量化为欧氏并归一化直径，则比例商趋一的六击样本必有点间距趋零。
+- [二点门槛](results.md#r05t)下，六点最坏值由单一比例的四升至任意两个不同比例的五。七点的值从五升至六恰在较大与较小的轴比之商 $g>g_*$ 时发生。已证 $101/50\le g_*\le g_\circ<2.36550083843853$。左端由[方向表与符号排除](../experiments/geometry_20261224/verify_seven.py)给出，右端是[三参数族的精确最小值](../experiments/geometry_20261224/verify_tangent.py)。
 
-**仍待解。** 七点临界商是否为一及其精确值、给定任意比例表或某一对具体弧与形状律时的充要条件、$|\lambda|<3$ 且 $|\lambda|\ne1$ 的原始紧阶、退化曲率和有限精度的联合影响。固定光滑弧上的无限阶接触只是必要性线索，椭圆自身的一段弧即可说明充分性问题。
+**仍待解。** 七点临界商精确值及三参数族的全局最优性、给定任意比例表或某一对具体弧与形状律时的充要条件、$|\lambda|<3$ 且 $|\lambda|\ne1$ 的原始紧阶、退化曲率和有限精度的联合影响。固定光滑弧上的无限阶接触只是必要性线索，椭圆自身的一段弧即可说明充分性问题。
 
 <a id="c5"></a>
 
@@ -130,6 +149,7 @@ $$
 - [十点二十条请求](../paper/geometric-transversals/chapters/07-extenders.tex)在自由三维中最多同时实现 19 条，允许其余球迹。上界对同一个严格凸高度函数也成立。对 $2h$ 点核心、每个 $h$ 子集都须能配上指定外点且排除其余点的完全扩展问题，平面 $h=2$ 为零，$2h-2$ 维且 $h\ge3$ 为一，$2h-1$ 维且 $h\ge2$ 为二。
 - [切换前缀表](../paper/geometric-transversals/chapters/07-prefix-balls.tex)在所有字母表与深度有共同三维实现。135 点例的 621 条指定三点迹和 216 条四点迹同时出现。只算指定三点迹需选 61 个点。指定整数样本的所有至少三点球需 87 个，[跨所有反演图表](../paper/geometric-transversals/chapters/07-inversion.tex)共用一个网也恰好 87，共有 16 个最优网。对开极点区域，76 至 87 的每个整数都出现。相邻区域一次只改变一个单位。
 - [七对等宽窗口](results.md#r04p)可在同一组七条有理三次式逐条改变常数前后实现，宽度可在邻域内独立变动。[单一负瓣的逆问题](results.md#r04y)固定两零点时，两次有序宽度观测足以确定三次曲线至正比例。四次曲线即使严格凸也有反例。靠近偶函数族时，离开对称线后有局部恢复结论。
+- [渐近配对数](results.md#r04a)在 $N$ 条有理三次式、实偏移下至少为 $(3/2-o(1))N$。偏移可沿同一条解析曲线选择。固定单位平移时，[最优 $m$ 对的偏移差数域次数](results.md#r04d)最坏为 $9^m$。另有指定速率、简单端点条件下的[局部匹配公式](results.md#r04r)。
 - [支撑图限制](../paper/geometric-transversals/chapters/07-surface.tex)给出 $4M\le1958+8\gamma+10\min(\gamma,9)$，其中 $M$ 是支持的指定三元组数，$\gamma$ 为 Euler 亏格。平面或共球面至多 489 条。550 条至少有 13 点在每一给定平面或球面之外，621 条至少 26 点，且支撑图的 Euler 亏格至少 55。旧固定 550 布局的局部禁区仍有效，换布点后 551 的存在性已由整表实现涵盖。
 
 **有条件。** [七元三列](../paper/geometric-transversals/chapters/07-rosters.tex)在一套坐标上恰好 45 条，换布点后另一套恰好 46 条。若三列各在直线上且方向张成至多二维，任何拉丁方请求至多 40 条。完全实现还会限制保查询的等距群。[切换前缀的相变](../paper/geometric-transversals/chapters/07-phase.tex)在固定 $q\ge3$ 时给出纤维刚性，交界处归一化损失介于 $\Omega_q(n^{1/3})$ 和 $O_q(\sqrt n)$。旧 Target 1 和 Target 2 已确定的耦合核线性上界、失败的走廊与层流猜想，均应保留各自系数限制。
@@ -138,4 +158,4 @@ $$
 
 [模关联逆定理](../paper/geometric-transversals/chapters/14-modular.tex)在素数域、$q,b\to\infty$、$qb\asymp p$ 且竖直标签齐全时，把某个有界秩的预测优势、非平凡 Fourier 块范数达到 $\Omega(\sqrt{qb})$、$X\times J$ 内有一个占正比例且参数有界的对齐矩形三者等同。这里优势是召回率与全表接受率之差的绝对值。允许返回的秩改变。附加竖直平移张成维数有界后，接受率趋零蕴含召回率趋零。普通秩在两坐标连续且 $qb\le p$ 时至多 15 即可精确恢复。
 
-**仍待解。** 常数偏移可产生的等宽配对极值、任意字母表的整轴词判别与指定时刻判别，$n>25$ 的一般最大长度关系，七元三列的自由最优值 $46$ 至 $49$，135 点反演的全局最小值、自由样本的 $H(135,3)$ 和前缀相变误差的正确幂次。旧 2b 普遍线性猜想、十点二十条及 135 点整表同时实现不再列作开放问题。
+**仍待解。** 与渐近下界匹配的等宽配对上界或更大的构造、任意字母表的整轴词判别与指定时刻判别，$n>25$ 的一般最大长度关系，七元三列的自由最优值 $46$ 至 $49$，135 点反演的全局最小值、自由样本的 $H(135,3)$ 和前缀相变误差的正确幂次。旧 2b 普遍线性猜想、十点二十条及 135 点整表同时实现不再列作开放问题。

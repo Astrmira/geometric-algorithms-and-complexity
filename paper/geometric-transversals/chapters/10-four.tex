@@ -6,7 +6,7 @@ There is a bounded sequence of distinct rational points in $\R^4$ such that ever
 for unit balls containing one common point. Term $i$ has $O(\log(i+2))$ bits per coordinate. There is also a fixed atomless law for which almost surely every sufficiently large independent prefix satisfies the assertion for all $R$ at once.
 \end{theorem}
 
-\section{A finite family of lines with many avoidances}
+\section{A finite family of lines with many avoidances}\label{sec:half-grid}
 The following fixed-cardinality form of the sampling argument of Hoshen and Samotij~\cite{HS26} allows the indices of the sites to be stored in a whole number of bits. Take $k$ a large power of two, $M=2^{4k}$, $A=M/(4k)$, $n=kM$. On $\{0,\ldots,k-1\}\times\{0,\ldots,M-1\}$ use the lines $j=bi+c$ for integers $0\le b<A$ and $0\le c<M/2$. There exists a set $D$ of $n/2$ sites such that every subset of $D$ of size at most $n/4096$ misses a line with at least $k/4$ sites in $D$.
 
 Indeed retain independently with probability $1/2$. The number of missed lines has mean $L=AM2^{-k}/2$ and variance at most $L+nA^2 4^{-k}$ since two lines meet at most once. Its lower tail below $L/2$ has probability $o(n^{-1/2})$. Conditional on a given site being absent, the incident lines avoid the other retained points independently. A Chernoff bound and a union bound make the chance of a missed-line degree above $4A2^{-k}$ also $o(n^{-1/2})$. Call a set good if it misses a family with these size and degree guarantees. Goodness is inherited by subsets.
@@ -45,7 +45,7 @@ Use $j=1$ and
 \]
 where final $W$ on the right is the strip half-width. The polynomial is half the squared strip comparison.
 
-\section{Nesting without changing the radius}
+\section{Nesting without changing the radius}\label{sec:odd-planting}
 At a parent $p$ with direction $n$ require children within $2^{-b}$ of $p$ and centers within $2^{-b}$ of $p+n$. Use the lemma at one sixteenth of the tolerance, rotate $-e$ to $n$ and translate child zero to $p$. Round the other sites and centers on a sufficiently fine dyadic grid. All strict margins and separations are at least $2^{-C(k+b)}$ for an absolute $C$ after enlarging it. For each child $p_i$ extend the ray to its singleton center until reaching $p_i+n_i$ at distance one. Distances to siblings increase along this extension because all children are close to $p$ and the center is close to $p+n$. The new direction differs from $n$ by $O(2^{-b})$. Prescribe exponent $b'=\ceil{C'(k+b)}$ at the child, with $C'$ sufficiently large. Total future displacement of the sites and of the centers relative to each new anchor is $O(2^{-b'})$. Hence old tests retain every sign and every new test excludes entire sibling subtrees. Start with finitely many closely spaced roots on the first axis with direction $-e$, choosing the initial tolerance smaller than the strict separation at other roots. All centers stay within $1/4$ of $-e$. The point $-e/2$ is common to them all. A further unit ball centered there covers all sites.
 
 \begin{proof}[Completion of Theorem~\ref{thm:four}]
@@ -59,4 +59,5 @@ Fix $z$. Each of $2^{p+r}$ groups contains $kM/2$ base-site blocks, $K=k2^z/2$ i
 
 Fair independent infinite address bits yield an atomless law by separation. At resolution $z$ there are at most $2^{2z}$ witnessing balls of mass at least $1/(2H2^z)$. The probability of fewer than half the expected count for any one is at most $\exp(-N/(16H2^z))$. Replacing $8H$ in the sample-size condition by $256H$ makes the double sum over $N,z$ finite. Borel--Cantelli gives the assertion.
 \end{proof}
+\input{chapters/10-strips}
 \sources{Notes 75, 91 and 93. The strip transfer is also proved in \file{QuadraticUnit.lean}. The next construction in dimension five has a direct address rule and avoids the probabilistic choice of the base set.}

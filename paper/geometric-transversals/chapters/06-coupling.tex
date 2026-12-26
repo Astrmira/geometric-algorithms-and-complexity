@@ -1,0 +1,181 @@
+\heading{The cost of using a source more than once}
+The loss $\log(2J)$ in Lemma~\ref{lem:ordered-entropy} can be
+isolated in a question about two orders. Write the labels of a
+permutation as times $1,\ldots,n$ and ordinates $y_i$. Put entry
+$(i,j)$ of a doubly stochastic matrix at
+$(\max(i,j),\min(y_i,y_j))$, forming a measure $\lambda$ of
+mass $n$. Ask whether for each $1\le h\le n$ one can choose the
+matrix so that for every $T,a$,
+\begin{equation}\label{eq:permutation-question}
+ \#\{i\le T:y_i\ge a,\
+       \lambda([i,T]\times[a,y_i])<ch/\log(4n/h)\}<h .
+\end{equation}
+The constant $c>0$ should be absolute. We first give a case
+where the height of a recursive description is immaterial.
+
+\begin{theorem}[Substitution of ordered blocks]\label{thm:permutation-blocks}
+Suppose a rooted tree partitions the permutation into intervals
+in both orders, with the full set at the root and singletons at
+the leaves. At each internal node the order of the child ordinate
+intervals, read in time order, is a union of at most $d$ monotone
+subsequences, each allowed its own direction. Then
+\eqref{eq:permutation-question} holds with $c=c_d>0$ independent
+of the depth and the number of children.
+\end{theorem}
+
+\begin{proof}
+\lead{A single marginal suffices}
+Allow each unit at ordinate $y_j$ to be shared among times $t\ge j$,
+with no budget at the receiving times. Suppose both the given
+permutation and its reflected inverse
+$y^*(t)=n+1-y^{-1}(n+1-t)$ have such schedules satisfying
+\eqref{eq:permutation-question} for every $h$. We show how to
+recover the doubly stochastic constraint.
+
+In coordinates $(n+1-i,y_i)$ take the uniform target law $\nu$.
+Allow an arbitrary finite source probability $\mu$, with weights
+$0\le w_{pu}\le\mu_p\nu_u$ on pairs $p\le u$ of total $\alpha>0$.
+Write $S$ for their closed rectangle depth and put
+\[
+ E=\sum_z\nu_z\sup_{x\le x_z} S(x,y_z),\qquad
+ M=\max_{\pi\in\Pi(\nu,\nu)}\mathbb E_\pi S(z\wedge u)
+\]
+where both marginals of $\pi$ equal $\nu$ and $\wedge$ takes
+coordinatewise minima. The schedule gives
+$E\gg_c\alpha^2/\log(4/\alpha)$. Indeed take
+$h=\lfloor n\alpha/2\rfloor$ if positive. Exceptions cost at
+most $\alpha/2$ in pair weight. Integrate the depth against the
+schedule divided by $n$. For $n\alpha<2$ the original targets
+give $E\ge\alpha/n$.
+
+Transport duality and symmetry give prices $b_z$ with
+$S(z\wedge u)\le b_z+b_u$ and $2\sum\nu_zb_z=M$.
+They are nonnegative by the diagonal constraints. Put
+$r_{pu}=w_{pu}/\mu_p$ on positive source atoms, $a_p=\sum_u r_{pu}$.
+Then
+\[
+ \sum_p\mu_p\sum_{z\le u}r_{pz}r_{pu}
+       \le\sum_z\nu_z S(z)\le M .
+\]
+Take coordinate medians $X,Y$ separately in each nonempty row.
+Among \emph{all} targets dominating $p$ let $A$ be the closed
+northwest quadrant at $(X,Y)$ and $C$ the southeast one.
+If either has row mass less than $a_p/4$, the southwest and
+northeast quadrants each have at least $a_p/4$. Thus these bad
+rows have total weight at most $4\sqrt M$.
+
+Unless $M\ge\alpha^2/64$, choose a cheapest target $v_p$ in
+$A\cup C$ on each remaining row. For rows of total weight at
+least $\alpha/4$ it belongs to $A$, possibly after exchanging
+axes, which uses the reflected inverse. Move their sources to
+$(X,p_y)$, keep only edges to $C$ and discard the other rows'
+edges. Weight at least $\alpha/16$ survives. At $(x,y_z)$ with
+$x\le x_z$ every contributing row has $z\in C$. Choose among
+its witnesses the $v_p$ of largest abscissa. This abscissa is
+at least every contributing original source abscissa and at most
+$x$. Also $y_{v_p}\ge y_z$ and $b_{v_p}\le b_z$. Thus all original
+boxes being counted cover $v_p\wedge z$. The new depth there
+at the probe $(x,y_z)$ is bounded by $2b_z$. Averaging its
+horizontal suprema gives at most $M$. Applying the schedule to
+this new table proves $M\gg_c\alpha^2/\log(4/\alpha)$.
+
+A test now chooses $T,a$ and $h$ eligible indices, meaning
+$i\le T$, $y_i\ge a$. Against any mixture of tests use their
+corners as sources, keeping the test identity, and assign
+$1/n$ of each source's mass to each of its selected targets.
+Then $\alpha=h/n$, and the maximum expected sum of their rectangle
+masses under a doubly stochastic matrix is $n^2 M$. Finite
+minimax gives a single matrix with payoff at least
+$c'h^2/\log(4n/h)$ on every test. This proves the reduction.
+
+\lead{Sharing a schedule among all levels}
+\ifproofdetails
+\input{chapters/06-permutation-schedule}
+\else
+Choose a largest child at every node and follow these choices
+in paths down to size at most $k$. In each of the four quadrants
+around a chosen child, order the other children in at most $d$
+monotone lists. Along a path the groups in one quadrant are
+also ordered in both coordinates, since all later groups lie
+inside the chosen child. In each list bundle consecutive sets
+until the total reaches $k$. Release $k$ marks from a bundle
+at the end of its successor on increasing lists. Decreasing lists
+use the successor's original marks. Only boundary bundles need
+special treatment. Large blocks are laminar and at least halve
+on proper descent, while groups at least halve in two descents.
+Ten copies per label suffice for all the lists. The two query
+cuts each traverse at most $\lfloor\log(n/k)\rfloor$ light edges
+to sets of size at least $k$. This leaves at most
+$(408d+23)k(1+2\lfloor\log(n/k)\rfloor)$ exceptions at
+threshold $k/10$ after normalization.
+\sources{The \derivation{06-permutation-schedule}{simultaneous schedule}
+gives the boundary charges and allocation of copies.}
+\fi
+
+Set $L=\log(4n/h)$, $k=\lfloor\eta h/L\rfloor$ with $\eta>0$
+small in terms of $d$. For positive $k$ the exception count is
+less than $h$ since $k\ge\eta h/(2L)$ and
+$\eta(1+\log(L/\eta)/L)$ tends uniformly to zero for $L\ge2$.
+For zero $k$ keep each mark at its own label. The reflected
+inverse has the same tree property, so the reduction applies.
+\end{proof}
+
+\begin{proposition}[A sufficient condition for fewer forest cuts]\label{prop:all-permutations}
+If \eqref{eq:permutation-question} holds for all permutations
+with one constant, one may replace $\log(2J)$ by one in
+Lemma~\ref{lem:ordered-entropy} and $g(s)$ by one in
+Lemma~\ref{lem:forest-cuts}. This would give
+$f_2(R)=O(R^{3/2}\log R\sqrt{\log\log R})$.
+\end{proposition}
+
+\begin{proof}
+The hypothesis gives $M\gg\alpha^2/\log(4/\alpha)$ for every
+finite target law. Indeed for a uniform permutation integrate
+as in the schedule argument. Approximate arbitrary laws by
+equal copies, assigning each copy pair the original pair density
+times the new product masses. Order ties independently, using
+the first eligible rank for each source coordinate. Compare
+boxes after collapsing the ranks, which preserves membership.
+A convergent subsequence of collapsed couplings has the required
+marginals and value.
+
+In the proof of Lemma~\ref{lem:ordered-entropy} work in one
+cell and one interval of width $D/K_k$ of $F_k$ at layer
+$j=k+r$. Use the whole target mass $b$ there, source mass $a$
+and pair weight $e$. The depth at $z\wedge u$ for any two
+targets there is at most $D/K_k+d_k(z)+d_k(u)$. Indeed the
+old vertical block argument applies to the two probes themselves.
+Lower the ordinate to the old maximizing ordinate at the lower
+probe. All counted lower sides begin old blocks, and moving
+left within the cell cannot lower the old depth. Neither probe
+has to be the endpoint of a counted rectangle.
+
+Discard pieces with $e\le a\sqrt D\,2^{-j}$ at total cost
+$O(\sqrt D)$, as there are at most $j$ choices of $k$ for each
+$j$. Otherwise $\log(4ab/e)=O(2^k+j)$ by the cell mass bound.
+Apply the estimate on $M$ after normalizing by $a,b,ab$.
+Averaging the two-probe bound under any coupling gives
+\[
+ e^2\ll a(2^k+j)
+             \left(bD/K_k+2\sum_z\nu_z d_k(z)\right).
+\]
+The sum is over the targets of this piece. Each source is now
+counted just once in its layer. Cauchy--Schwarz over cells,
+intervals and $k$ for this difference uses $\sum_k1/K_k=O(1)$
+and $\sum_k d_k(z)\le D$. The result is
+$O(\sqrt{D\sum_k m_{k+r}(2^k+k+r)})$, also the cost of crossing
+intervals. Sum over $r$ as before. In the prefix and forest
+proofs take $g=1$, and in the last balance take
+$E=\sqrt{\log(2T)}$. This proves the conditional claims.
+\end{proof}
+
+The tree hypothesis permits all separable permutations and all
+trees of bounded arity. It gives no uniform constant for an
+arbitrary quotient at the root.
+
+The \handnote{1639_closure_of_the_permutation_coupling_bound_under_mixed_radix_switches}{mixed radix argument} also permits
+local digit permutations to vary with complementary prefixes.
+It requires a uniform bound on those local problems. A restriction
+to the most recent eligible columns can lose an unbounded factor
+\handnote{1640_a_necessary_lookback_among_eligible_columns_even_for_digit_reversal}{even for digit reversal}, where the unrestricted
+coupling bound holds.

@@ -1,0 +1,104 @@
+\lead{Truncated cones and the rounding error}
+
+We may take all $kM^k$ samples if $d\ge d_k$. Henceforth assume $d<d_k$. Work on one piece
+of a map. Clear denominators and homogenize with $X_0=1$ to degree $H=dh$. Write
+$X=(X_0,\ldots,X_{k-1})$ and let $Y$ be the height variable. Use $U$ spanned by $X,Y$.
+Choose an $n=d+1$ dimensional space $V\subseteq\mathcal P_H(U)$ containing the numerators
+$F_i$ and common denominator $D$. There is room since $H\ge2$. Use the Euclidean inner
+product with monomials orthonormal, also on the dual.
+
+Within any selected sublist one piece and denominator sign occur on at least $\delta'
+M^{k-1}$ positions, where $\delta'=\delta/(2m)$. For this set of positions $I$ consider
+the following truncated cone of evaluation functionals.
+\[
+ \mathcal C_I=\left\{\sum_{j\in I} a_j\operatorname{ev}(u_j,y_j):
+          a_j\ge0,\quad 1/2\le\sum_{j\in I} a_j\le3/2\right\}.
+\]
+For every $z\in\mathcal C_I|_V$ we have $z(D)\ne0$ and
+\[
+                 \frac{(z(F_1),\ldots,z(F_d))}{z(D)}
+                            \in\operatorname{conv}\Phi(I)
+\]
+by the weights $a_jD(u_j,y_j)/z(D)$. Thus on each piece it suffices to pierce all the
+truncated cones at density $\delta'$ restricted to $V$, even taking all positions in the
+original grid when constructing this larger family. Discard candidates with zero
+denominator. We need no uniform lower bound on its magnitude.
+
+Write $\eta=1/M$ and $e=(y-p^\top u)/\eta$. There are $B,\rho>0$ depending only on
+$k,H,\delta'$ such that except when
+\[
+ \exists\,q\in\{1,\ldots,B\},\quad b\in\{0,\ldots,q\}^{k-1},\qquad
+          \max_{1\le i<k}|qMp_i-Mb_i|\le B,                     \tag{Q4}\label{eq:Q4}
+\]
+each truncated cone evaluated at the normalized positions $(u,e)$ contains a full ball of
+radius $\rho$ in $\mathcal P_H(U)^*$. The centers have bounded norms. All rows in
+\eqref{eq:Q4} together cost $O(M)$ points in the original evaluation coordinates.
+
+Indeed, suppose the ball assertion fails along a sequence with $B\to\infty$, $\rho\to0$.
+Necessarily $M\to\infty$. For each fixed nonzero integer $l$, the maximum over $i\ge1$ of
+$\operatorname{dist}(lMp_i,M\mathbb Z)$ tends to infinity. On any rectangular box of
+positions the sum of $\exp(2\pi\mathrm i l M p^\top u)$ divided by $M^{k-1}$ tends to
+zero. In a maximizing coordinate the geometric series divided by $M$ is bounded in
+magnitude by the reciprocal of twice that distance. Approximation by trigonometric
+polynomials on fixed boxes gives joint equidistribution of $j/M,e$ in
+$[0,1]^{k-1}\times[-1,0]$. Cutting the circle at zero changes no limiting mass.
+
+Give every selected position mass $M^{-(k-1)}$. A subsequential limit has mass at least
+$\delta'$ and is dominated by volume. At $X_0=1$, the homogeneous monomials become all
+distinct monomials through degree $H$. A nonzero polynomial vanishes only on a set of
+volume zero. The image support thus contains a linear basis. A positive linear combination
+with sum one has slack in all the coefficient constraints defining the truncated cone. By
+continuity of the inverse matrix, bases from sufficiently small neighborhoods of these
+basis elements give a common positive-radius ball. Each neighborhood eventually contains a
+selected point, a contradiction.
+
+For \eqref{eq:Q4}, split $j$ by residue class modulo $q$. Within a class, $My-b^\top j/q$
+has fixed fractional part and varies over an interval of length at most $2(k-1)B+1$. It
+lies in $[-2kM,2kM]$. Thus some list determined by $q,b$, the class and this value
+contains a fixed positive fraction of the grid as selected positions. There are only
+$O(M)$ such lists in total. On each, $y$ is affine in $u$, so evaluation is a linear image
+of the horizontal monomials. The horizontal version of the same limit argument gives a
+fixed-radius ball in a bounded box in the truncated cone for every fixed positive fraction
+of the grid for sufficiently large $M$. Use the image of a constant mesh separately on
+each list. For bounded $M$ take the sample. This proves both assertions.
+
+\lead{Local piercing by linear algebra}
+
+For $L>0$ put
+\[
+      T_{p,L}F=F(X,p^\top X+L Y),\qquad V(p,L)=T_{p,L}V .
+\]
+We have $T_{q,l}T_{p,L}=T_{p+Lq,Ll}$. The truncated cone of the normalized samples maps to
+the original one under $T_{p,\eta}^*$. Write $P_0,P_{\le1}$ for orthogonal projections to
+monomials with $Y$ degree zero and at most one. For any $n$-space $W$ put
+\[
+         s_j(W)=\sigma_j(P_0|_W),\qquad
+         g(W)=\sigma_n(P_{\le1}|_W).
+\]
+Take singular values in decreasing order, padded by zeros to the dimension of the domain.
+
+\emph{Local cost.} Suppose $\eta\le L\le1$ and $W=V(p_*,L)$ satisfies $g(W),s_j(W)\ge
+a>0$. For sufficiently small fixed $c>0$ the nonexceptional parameters with $\|p-p_*\|\le
+cL$ cost $O((L/\eta)^{n-j})$ points. All constants can depend on $k,H,\delta',a$. A
+parameter ball of radius $\eta$ costs a constant without any singular value hypotheses.
+
+Work in $W^*$ before mapping back to $V^*$ by the dual of $T_{p_*,L}|_V$. Set
+$q=(p-p_*)/L$, $\lambda=\eta/L$ and $B=T_{q,\lambda}|_W$. The desired sets contain the
+images under $B^*$ of the balls for the normalized samples. Let $J\subseteq W$ be a
+leading $j$-dimensional right singular space for $P_0|_W$. The operator $T_{q,1}$ is
+uniformly close to the identity for small $q$, after which height layer $i$ is multiplied
+by $\lambda^i$. It follows that
+\[
+        \|Bv\|\ge(a/2)\|v\|\quad(v\in J),\qquad
+        \|Bv\|\ge(a\lambda/2)\|v\|\quad(v\in W).
+\]
+In addition $\|B\|$ is uniformly bounded.
+
+Identify $W$ with $W^*$. Move each image center to a sufficiently fine constant mesh in
+its $J$ coordinates by moving its preimage at most $\rho/4$. This is possible since $P_J
+B^*=(B|_J)^*$ has a right inverse of norm at most $2/a$. A remaining preimage ball of
+radius $\rho/2$ maps onto a set containing a ball of radius $\rho a\lambda/4$ about the
+new center. A mesh at this last radius in the $n-j$ complementary directions suffices.
+Both meshes cover fixed bounded boxes and are common to all the parameters in the ball. At
+$L=\eta$ and $\|q\|\le1$, the inverse of $T_{q,1}$ is uniformly bounded, giving the
+unconditional constant cost.

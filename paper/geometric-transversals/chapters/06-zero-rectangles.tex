@@ -1,0 +1,176 @@
+\subsection{The limit of a certificate from exposed rows}
+\label{sec:zero-rectangles}
+An exposed face of a point configuration gives a row of zeros
+of a nonnegative matrix. If one point pierces hulls in many
+such rows, those rows must share enough columns. We can put
+a sharp bound on what the resulting rectangular certificates
+alone can prove. We use real incidence geometry. For related
+bounds with prescribed cardinalities see
+\cite{ApfelbaumSharir,DoBipartite,MSTIncidence}.
+
+Let $E$ be the zero entries of a finite real matrix and
+$\mathcal B$ the rectangles $I\times X$ contained in $E$.
+A column probability $\mu$ is fixed. For nonnegative rectangle
+weights $z_B$ of total cost $\sum_B z_B$ put
+\[
+       e_i(z)=\sum_{x:(i,x)\in E}\mu_x
+                  \left(1-\sum_{B\ni(i,x)}z_B\right)_+ .
+\]
+Require $e_i(z)\le1/R$ in every row. We also consider integral
+weights, either with this same requirement or with just
+$\sum_i\nu_i e_i(z)\le1/R$ for a specified row probability $\nu$.
+
+\begin{theorem}[Weighted zero rectangles]\label{thm:zero-rectangles}
+Fix $3\le p\le7$ and assume real rank at most $p$.
+For arbitrary row and column probabilities give each zero a
+coefficient in $[0,1]$ and all other entries coefficient zero.
+If the product average is $t$, one all-zero rectangle has
+coefficient integral at least $c_p t^{1+p/2}$. This exponent is sharp.
+
+For $R\ge2$, the worst minimum costs for fractional coverage
+in every row and for integral coverage on average are both
+$\Theta_p(R^{p/2})$. For integral coverage in every row the
+worst cost lies between $c_pR^{p/2}$ and $C_pR^{p/2}\log(2R)$.
+\end{theorem}
+
+A physical interpretation requires the rows to be exposed.
+Suppose each column has a fixed image, and in every row an
+affine function is nonnegative on the images and vanishes
+precisely on the zero columns of that row. Test every hull of
+zero columns of one row of mass at least $1/R$. Each piercing
+point supplies one rectangle. Use the rows where it hits a test,
+and the columns common to their zero sets. Indeed, in
+\emph{any} convex representation of the point, every column of
+positive coefficient lies on all these faces. A pierced test
+therefore includes a covered column. The uncovered mass in each
+row must be strictly below $1/R$. The implication need not
+reverse. A rectangle supplies no point common to all the hulls
+using its columns.
+
+\begin{proof}
+\lead{Selected incidences}
+Factor the matrix as scalar products in $\R^p$. All zero row
+vectors form one rectangle with all columns, and similarly
+for zero column vectors. If either accounts for $t/4$ we are
+done. Otherwise remove them and normalize. If the remaining
+sides have masses $a_1,a_2$, a lower bound in the normalized
+table is multiplied by $a_1a_2$ while its density is at least
+$t/(2a_1a_2)$. Thus it suffices to work with points and
+hyperplanes of real projective dimension $d=p-1$.
+In this language we must find a flat $F$ for which the selected
+mass in $F\times F^*$ is large, where $F^*$ consists of the
+hyperplanes containing $F$. Every nonempty zero rectangle
+extends to such a rectangle by taking the span of its points.
+Only the ambient entries have to be zeros. Selected entries
+can be missing inside the rectangle.
+\ifproofdetails
+\input{chapters/06-selected-incidences}
+\input{chapters/06-incident-sections}
+\input{chapters/06-incident-tails}
+\input{chapters/06-pair-selection}
+\input{chapters/06-six-incidences}
+\else
+The \derivation{06-selected-incidences}{argument through
+dimension five} restricts to degrees of order $t$. The mean
+common mass of two rows is then at least $t^2$. At each
+dyadic level of this mass either a lower-dimensional flat
+holds most of it, or Lemma~\ref{lem:flat-moment} bounds the
+number of intersections. Counting in the dual space as well
+gives a contradiction if every rectangle has mass below
+$\delta t^{(d+3)/2}$, for small $\delta$.
+
+In dimension six use two point labels and three hyperplane
+labels. The probability of all six selected incidences is at
+least $t^6$. Orient the table to maximize this probability.
+The \derivation{06-incident-sections}{section count} and
+\derivation{06-incident-tails}{conditional estimates} control
+triples in heavy dual flats. If the common mass concentrates
+on a primal plane, different third labels can choose different
+parts of that plane. The \derivation{06-pair-selection}{selection
+of pairs} controls their union within each plane. The
+\derivation{06-six-incidences}{two orders of counting} now
+bound the probability by less than itself if all rectangles
+have mass below $\delta t^{9/2}$.
+\fi
+
+\lead{A matching example}
+\ifproofdetails
+\input{chapters/06-rectangle-lattice}
+\else
+The \derivation{06-rectangle-lattice}{balanced lattice construction}
+in dimension $d=p-1$ gives both cardinalities of order $R^{p/2}$
+and density of order $1/R$. Every complete rectangle has product
+mass $O_p(R^{-1-p/2})$, even with coefficient one on every
+incidence. The scales have bounded successive ratios.
+\fi
+
+\input{chapters/06-fractional-rows}
+\end{proof}
+
+\begin{corollary}[Changing coordinates on the same rows]\label{cor:lattice-change}
+For every $d\ge2$ there are grids in $\mathbb R^d$ and families of
+hyperplane slices with the following property for arbitrarily large
+$R$. In each slice take every subset of at least $n/R$ grid points,
+where $n$ is the number of points in the grid. Their hulls have
+strong and weak costs $\Theta_d(R)$. After one quadratic map into
+$\mathbb R^{d(d+1)/2}$, the hulls of the images of the very same subsets
+have weak cost $\Theta_d(R^{(d+1)/2})$.
+\end{corollary}
+\begin{proof}
+Use the full grid $[M]^d$ of the preceding construction with
+$k=d-1$, $h=L^{1/k}$, $M=\lceil Lh^2\rceil$, $W=M/h$ and
+$R=A ML$. Fix $A$ large enough that every retained row has at
+least $2n/R$ points. There are $\gg_d R$ disjoint parallel rows,
+giving the first lower bound. Points of any one row have separation
+at least $c_d h$.
+
+A tested subset has at least $W^k/A$ points. In its supporting
+hyperplane a strip of width $\xi M$ about any proper flat contains
+at most $C_d(\xi+1/W)W^k$ points by packing. Choose $\xi$ small
+and $L$ large. Successively choosing points away from the current
+span gives a simplex of $k$-volume $\gg_d M^k$ with every facet
+of measure $O_d(M^{k-1})$. Its barycenter sees an inscribed ball
+of radius $cM$. Also, covering the row by $O_d((W/D)^k)$ balls
+of radius $Dh$ gives one containing $\gg_{d,A}D^k$ points.
+For large fixed $D$ these span the row, since a proper flat
+contains only $O_d(D^{k-1})$ of them. Rounding coefficients
+in $k$ independent differences shows that the direction lattice
+$\Lambda$ of the slice has covering radius at most $Ch$.
+
+Take a power of two $q\asymp_d W$ with $qCh<cM$. The inscribed
+ball meets every residue class of the slice modulo $q\Lambda$.
+These representatives belong to the grid. A basis of the saturated
+lattice $\Lambda$ extends to an integer unimodular basis, so on some
+$k$ coordinates it has an odd minor and is invertible modulo $q$.
+For each choice of $k$ coordinates buy a least populated joint
+residue class of the whole grid. One of these choices hits the hull
+and together they cost at most $\binom dk n/q^k=O_d(R)$.
+
+Now lift by the linear and quadratic monomials. The square of the
+hyperplane equation exposes each row. On that hyperplane these
+monomials and the constant span at most $D'=d(d+1)/2$ functions.
+As in the projection argument of Theorem~\ref{thm:incidence-exponent},
+a generic projection to dimension $D'$ allows each piercing point
+to be lifted in at most $D'$ ways. For each lift take the rows
+on which it hits a test and mark, on those rows, all labels common
+to them. Each test hit by the lift contains a marked label, since
+each exposing functional is nonnegative and vanishes at the lift.
+The marks form a complete rectangle, of area $O_d(L^d)$ by the
+lattice construction. Fewer than $n/R$ entries can remain unmarked
+on any row. Each of $\asymp_d n$ rows therefore requires
+$\gg_d L^d$ marks. This gives the lower bound $\Omega_d(n)$,
+and $n\asymp_d R^{(d+1)/2}$. All image labels suffice.
+\end{proof}
+
+\sources{\handnote{1622_linear_affine_transversals_and_maximal_quadratic_cost_on_the_same_lattice_table}{Joint residues on separated slices} and
+\handnote{1594_exposed_rows_after_projection_and_the_cost_of_removing_heavy_labels}{projection of exposed rows}.
+A related question asks how many projective drawings a dense
+incidence graph admits. The estimates use
+\handnote{1631_an_entropy_variation_that_bounds_all_centered_cubic_moments}{entropy variation},
+\handnote{1632_sharp_square_root_entropy_for_partitions_controlling_cubic_moments}{partitions for cubic moments},
+\handnote{1633_a_power_weight_with_explicit_tail_and_a_quantitative_spectral_cut}{a spectral bound after truncation} and a
+\handnote{1634_a_logarithmic_quantile_correction_for_the_singular_value_count}{quantile estimate}.
+The conclusions on the
+\handnote{1635_polynomially_many_complex_projective_drawings_at_an_explicit_density}{whole graph under expansion} and on a
+\handnote{1636_a_subpower_field_degree_up_to_the_logarithmic_density_threshold}{large induced subgraph under two secant representations}
+use different hypotheses.}

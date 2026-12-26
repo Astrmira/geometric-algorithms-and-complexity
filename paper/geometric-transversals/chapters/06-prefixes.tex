@@ -1,0 +1,93 @@
+\lead{Two prefix bounds}
+Set $g(t)=1+\log^{(3)}(16t)$ for $t\ge1$, with the superscript denoting iteration.
+A weighted record has an arrival time $i$ and an integer label $a$ in $[s]$. Total weight
+is $U$. A mark $(j,t)$ blocks it for a cutoff $T'$ and an anchor label $x$ if
+\[
+                         i\le j\le T',\qquad
+                         \min(a,x)\le t<\max(a,x).
+\]
+Consider the weight in the prefix $i\le T'$ on labels different from $x$ that is not
+blocked. Write $H_t$ for the entropy of the arrival time of a record sampled in proportion
+to weight.
+
+Suppose $U\ge w>0$. Using
+\[
+ O\big((U/w)\min\{\log(2U/w),\ \log(2s),\
+                         (1+H_t)g(U/w)\}\big)
+\]
+marks makes this unblocked weight less than $w$ for every query.
+For $U<w$ use no marks.
+
+For the entropy term, proceed as in Corollary~\ref{cor:corner-net}. For $a>x$ use the site
+$(i,a-1)$ with its probability under normalized record weights, and corner $(T',x)$. The
+allowed marks form their closed rectangle. Put $\alpha=w/(2U)$. Take a test consisting of
+a query and subweights on its eligible records, bounded by their probabilities and of
+total $\alpha$. The payoff at a point is the sum of subweights whose rectangles contain
+it.
+
+For any law on tests the expected payoff is the depth function for weighted pairs of total
+$\alpha$, bounded in weight by products of the record law and the query marginal.
+Lemma~\ref{lem:ordered-entropy} gives some point with expected payoff at least
+\[
+                          c\alpha^2/((1+H_t)g(U/w)).
+\]
+The source law includes all records, including those ineligible for a particular query.
+Finite minimax gives a single probability on points with this guarantee for every test.
+Only grid points and vertices of the subweight polytopes are needed. If there are no
+tests, no marks are required in this direction.
+
+For each query, eligible records whose rectangles have point probability below
+$c\alpha/((1+H_t)g(U/w))$ have total record probability less than $\alpha$. Otherwise a
+test on them contradicts the guarantee. Section~\ref{W7} hits the remaining rectangles at
+the claimed cost. Round down both coordinates, preserving membership in rectangles with
+integer endpoints, and omit unused marks. Reverse the label order for $a<x$ and add the
+two bounds.
+
+Using \eqref{eq:rectangle-density} in the same proof gives the first
+term. To get the second, pack consecutive batches greedily with budget
+$sw$, isolating any heavier batch. Use all cuts at the end of every
+nonfinal block and also at a heavy final singleton. This costs
+$O(U/w)$ marks. Indeed two successive blocks have combined mass
+exceeding $sw$, and one light block needs no boundary cuts.
+Only the block containing the cutoff still matters, so apply the first
+bound inside each light block.
+
+\lead{Summing over a forest}
+Use binary refinement, moving marks at inserted nodes to the original merging node at the
+end. Mass means original subtree weight. The cases $s=1$ and $U<q$ are immediate.
+
+For nodes of mass at least $sq$ start upward paths at minimal such nodes and at mergers of
+two such children. There are $O(U/(sq))$ paths. Put every cut at each path start, limiting
+its entire contribution to any unseparated selection to a single label. Use the successive
+side subtrees along each path as batches. Apply the $\log(2s)$ prefix bound at threshold
+$q/2$. This costs $O((U/q)\log(2s))$ in all since the side subtrees are disjoint across
+these paths. An anchor from the first selected side batch leaves less than $q/2$ at other
+labels, because the anchor has already arrived at any blocking mark. Including the anchor
+label and the starting subtree adds at most $q/2$. If no side batch contributes then the
+starting subtree alone is insufficient.
+
+For nodes of mass in $[q,sq)$ take connected components at each fixed value of the floor
+of the logarithm of mass divided by $q$. Each is a path. Take the entire starting subtree
+as the initial batch and the successive side additions as further batches. Let $M<sq$ be
+the top mass and $u_i$ the positive batch masses.
+
+For the batches of mass below $q$ together, the first prefix bound at threshold $q/4$ costs
+\[
+                    O\left(\sum_{u_i<q}(u_i/q)\log(4M/q)\right).
+\]
+For the remaining batches use the entropy term at threshold $q/4$ on their single ordered
+list. With $V=\sum_{u_i\ge q}u_i$ their time entropy multiplied by $V$ equals
+$\sum_{u_i\ge q}u_i\log(V/u_i)$. Thus the cost is at most
+\[
+                  C g(s)\sum_{u_i\ge q}(u_i/q)(1+\log(M/u_i)).
+\]
+We used $g(4s)=O(g(s))$. Place marks at the corresponding nodes. In both lists use the
+same anchor from the first selected batch in the complete prefix and the cutoff induced on
+that list. Any blocked selected record at another label would be separated from the
+anchor. Hence an unseparated selection has less than $q/2$ away from that label and at
+most $q/4$ on it.
+
+Each record is charged on at most one path per mass level. Its batch on the next path
+contains the preceding top subtree. Therefore its sum of $\log(M/\max(q,u_i))$ over all
+these paths is at most $\log s$. There are $O(\log(2s))$ paths on its route. This proves
+the forest estimate.

@@ -1,0 +1,160 @@
+\heading{How many queries force the logarithm?}
+We now reserve $N$ for the total number of sites, $r$ for an
+integer threshold in $[1,N]$, $R=N/r$ and $Q\ge1$ for the number
+of available queries.
+
+\begin{theorem}\label{thm:unit-budget}
+For at most $Q$ prescribed unit balls in $\R^3$ the worst minimum
+size of a strong net is
+\[
+    \Theta\bigl(\min\{Q,\ R\min(r,\log(2+R),\log(2+Q/R))\}\bigr).
+\]
+The same order holds with a common strict interior point. If both
+sites and centers must have rational coordinates of $O(\log(2+N))$
+bits, inserting $\sqrt{\log(2+N)}$ in the inner minimum gives
+a lower bound. Thus the unrestricted order is sharp for short
+coordinates whenever this last cap costs only a constant factor.
+\end{theorem}
+\begin{proof}
+Take one site per heavy query, all sites, or the VC net.
+For the fourth bound sample independently with probability
+$\min(1,\log(2+Q/R)/r)$, using natural logarithms. If the
+probability is below one, repair the missed queries at expected
+extra cost at most $Q/(2+Q/R)$.
+
+For the lower bound first take $\min(Q,\floor R)$ disjoint
+traces of $r$ sites each. For example take unit directions $e_j$
+on a short circular arc separated by $\Omega(1/N)$, centers
+$(1-\eta)e_j$ and tiny clusters near $(2-3\eta)e_j$, with
+$\eta=c/(N+1)^2$ for small $c>0$. The origin is common to all
+balls. The squared distance to a foreign center gains
+$(2-3\eta)(1-\eta)|e_j-e_l|^2$ over the matching distance
+squared. Rational circle parameters $j/(10N)$ and inverse
+polynomial perturbations suffice. Use distant sites for padding.
+
+Otherwise take the largest positive integer $k$ with
+\[
+         k\le r,\qquad n=2^k\le R/8,\qquad n\le Q/R ,
+\]
+also imposing $k\le\sqrt{\log_2(2+N)}$ for short coordinates.
+If none exists the disjoint traces suffice. The full binary grid
+in Section~\ref{U2} has $M=(k+3)n/4$ labels. For
+$h=\floor{(k+3)/4}$, selecting fewer than $M/2$ leaves
+more than $M/2$ labels on $n/2$ avoiding paths. One path has
+at least $h$ labels. Thus the $n^2$ queries force at least $M/2$
+choices at threshold $h$.
+
+Replace each site by $\ceil{r/h}$ nearby distinct sites of the
+same incidences. A copy uses $G=M\ceil{r/h}$ sites, where
+$rn\le G\le4rn$ since $n\le M/h\le2n$ and $h\le r$.
+Take $J=\floor{N/G}$ copies with no cross incidences. There are
+at most $Jn^2\le Rn\le Q$ queries and they require
+$JM/2\ge R(k+3)/64$ choices. Indeed projecting any net to the
+original labels in each copy must hit its $h$-heavy queries.
+
+For the separation use the unit normalization of (U2). Scale all
+axial coordinates by $\lambda=1/(100(J+1))$ and all transverse
+\emph{site} coordinates by $\lambda^2$, retaining the transverse
+unit directions of the centers. The normalized test is unchanged
+except that the last error term gains a factor $\lambda^2$.
+Translate copies axially by $4j\lambda$. A foreign axial gap
+exceeds $3\lambda$, while the possible transverse gain in squared
+distance is at most $\lambda^2$. The centers stay within distance
+one of $(0,1,0)$. All signs are strict with rational data of
+$O(k^2+\log(2+N))$ bits. The squared margins are at least
+$2^{-O(k^2+\log(2+N))}$, so the clones can be chosen with the
+same bit order. This proves both statements.
+\end{proof}
+
+\input{chapters/02-flats}
+
+\heading{Bending the locus of the centers}
+The grid does not require a straight axis. Let $\gamma$ be a
+regular $C^2$ space curve parametrized locally by arc length.
+Write $n(x,t)$ for the unit normal of angle $t$ in a parallel
+normal frame, and put
+\[
+ q(x,t)=\gamma(x)+n(x,t),\qquad
+ f(x,t)=1-\gamma''(x)\cdot n(x,t).
+\]
+The distinction below concerns the surface of \emph{centers}.
+The sites are free in space.
+
+\begin{theorem}\label{thm:center-curvature}
+On any open parameter patch with $f>0$ the full order of
+Theorem~\ref{thm:unit-budget} holds. For a circular spine of
+fixed positive rational radius on its outer sheet the same
+short-coordinate lower bound holds as well.
+
+Conversely, let the centers lie on a compact subset of a regular
+$C^3$ semialgebraic surface. For each of the two unit normals let
+$S$ denote the shape operator with convention $S=-dn$. If $I-S$
+is everywhere positive definite or has a strictly negative direction
+at each point, with the alternative allowed to vary, a strong net
+has size
+\[
+                    O\bigl(R(1+\log^* (2+R))\bigr).
+\]
+The constant depends on the fixed surface and compact set.
+This includes compact regular semialgebraic $C^3$ parts of a
+unit tube with $f<0$.
+\end{theorem}
+
+\begin{proof}
+For the first part parallel transport in the normal planes gives
+$q_x=f\gamma'(x)$. For a site
+$p=\gamma(u)+a\gamma'(u)+b n(u,w)$ set $F=1-|q-p|^2$,
+$g=(\gamma-p)\cdot\gamma'$. Then
+\[
+ F(u,t)=2b\cos(t-w)-a^2-b^2,\quad F_x=-2fg,\quad
+ g(u)=-a,\quad g'=1+(\gamma-p)\cdot\gamma'' .
+\]
+On a sufficiently short fixed patch and for small offsets $a,b$,
+both $f$ and $g'$ have positive lower and finite upper bounds.
+Thus for $\Delta=x-u$, with fixed $C,c>0$,
+\[
+ \begin{aligned}
+ |F(x,t)-F(u,t)|&\le C(a+|\Delta|)|\Delta|,\\
+ F(x,t)&\le F(u,t)+Ca|\Delta|-c\Delta^2 .
+ \end{aligned}
+\]
+These are estimates on actual powers, by integration.
+
+\ifproofdetails
+\input{chapters/02-bent-grid}
+\else
+At each block scale $\rho$ set $a=\rho(1-h^2/4)$,
+$b=\rho^2/2$ with $h$ as in (U1). Use the same angular code and a
+sufficiently large horizontal radix. A matching block has
+$|\Delta|/\rho$ arbitrarily small compared with $h^2$.
+For all other blocks this ratio exceeds a fixed large constant.
+The two displayed bounds preserve the signs of the grid in these
+respective cases. The \derivation{02-bent-grid}{scales and rational
+circle parametrization} give the same copies and query counts.
+\fi
+
+For the upper bound use local center coordinates $z$ and consider
+one planar object $\{z:1-|q(z)-p|^2\ge0\}$ per site $p$.
+At a critical zero the site is $q+n$ and the Hessian in an
+orthonormal tangent frame is $-2(I-S)$. A negative definite
+Hessian gives small disks in suitable coordinates. In the other
+case a positive direction gives the exact form $y^2+G(t)$.
+Splitting at $y=0$ and clipping by expanding trapezoids yields
+locally fat objects in a common parameter plane. The dual net
+theorem of Aronov, de Berg, Ezra and Sharir~\cite[Theorem~5.1]{ABES14}
+selects $O(R(1+\log^*(2+R)))$ of their parent sites.
+\ifproofdetails
+\input{chapters/02-center-net}
+\else
+The \derivation{02-center-net}{local area estimates and projection}
+verify the hypotheses, including traces supported on boundaries.
+\fi
+
+For the tube, in the radial orientation the two curvatures are
+$-1$ and $(1-f)/f$. If $f<0$, the latter is below $-1$ and the
+opposite orientation has a curvature greater than one. If $f>0$,
+the opposite orientation has curvatures $1$ and $1-1/f<1$.
+Thus even the two regular sheets of a spindle torus fall on different
+sides of the test. An isolated singular positive semidefinite
+$I-S$ alone supplies no such lower-bound argument.
+\end{proof}

@@ -1,0 +1,124 @@
+\begin{theorem}[One point in each smaller cell]\label{thm:cell-jitter}
+For every $i\in\{0,\ldots,m-1\}^d$ take one uniform point of
+$(i+[0,\delta]^d)/m$, $0<\delta\le1$. Pairwise independence
+suffices. For unit balls, $R=m^d/r$ sufficiently large and
+$p=(d-1)/(d+1)$,
+\[
+     \mathbb E\tau_r\asymp_d
+           \max\left\{R^p,\ \min\{m^{d-1}/r,(R/\delta)^p\}\right\}.
+\]
+For $m=b^l$ with $b\ge d$ a fixed prime there is an explicit
+deterministic sample with one site per smaller cell attaining this
+order simultaneously, with constants depending only on $b,d$.
+A single ordering gives all the indicated prefixes for this sample.
+\end{theorem}
+
+\begin{proof}
+Put $\kappa=(d-1)/2$, $L=(m-1+\delta)/m$.
+The average law $\mu$ is the product of the equally weighted
+one-dimensional mixtures. An interval of length $u\le L$
+anchored at either end of $[0,L]$ has mass
+\[
+              F(u)\asymp u+m^{-1}\min(1,mu/\delta)
+\]
+by counting complete periods and the first partial cell. Thus
+$F(cu)\asymp_c F(u)$ for fixed $0<c<1$. Anywhere inside the
+interval a length at least $4/m$ has comparable mass to its length.
+
+Use the clamped coordinates of Theorem~\ref{thm:cartesian} on
+$[0,L]^d$. When the distance $D$ to the cube is bounded away
+from one on the inside, a fixed coarse grid of cell indices gives
+the upper bound there, since each actual point moves only
+$O_d(1/m)$. Ignore $D>1$. For $H\le1-D<2H$ small and dyadic
+write $n_i=d_i/D$ for the normal components. For each choice of
+clamped coordinates and signs, mesh both the tangential position
+and the normal direction at spacing $c_d\sqrt H$. Together these
+use $O_d(H^{-\kappa})$ groups. The outer and inner boxes $V,U$
+of a group have tangential radii constant multiples of $\sqrt H$
+and anchored normal widths constant multiples of
+$H/\max(\sqrt H,n_i)$ at the representative, clipped to the cube.
+Use large constants for $V$, small ones for $U$, then a smaller
+mesh constant. The clamped inequality proves both inclusions,
+since each linear and quadratic term on $U$ can be made an
+arbitrarily small multiple of $H$, while each on the ball is
+$O(H)$. One normal width is $O_d(H)$.
+
+For $H\ge C_d/m^2$ all clipped inner tangential intervals have
+length at least $4/m$. Thus
+\[
+ \mu(U)\gg_d\mu(V),\qquad \mu(V)\ll_d\Phi(H)
+  =H^\kappa\big[H+m^{-1}\min(1,mH/\delta)\big].
+\]
+Equation~\eqref{eq:common-subset} still holds. Indeed
+$\operatorname{Var} n_A\le\mathbb E n_A$ for every fixed $A$.
+If $\lambda=\mathbb E n_V$, then
+$\Pr(n_U=0)\le\min(1,C/\lambda)$.
+Write $n_V=\lambda+(n_V-\lambda)$ and apply Cauchy--Schwarz
+to the centered part on this event for an $O(1)$ expected charge.
+For $\lambda\le r/2$ use the same argument on $n_V\ge r$,
+of probability at most $4\lambda/r^2$, for $O(\lambda/r)$.
+
+For $H\ge1/m$ the geometric sum costs $O(R^p)$. Below $1/m$
+each ball meets only $O_d((m\sqrt H)^{d-1})$ cells for
+$H\ge C_d/m^2$, by the narrow normal direction. Summing over
+feasible levels alone costs $O_d(m^{d-1}/r)$. If
+$r\le(\delta m)^\kappa$, sum up to $\delta/m$ using
+$\Phi(H)\ll H^{\kappa+1}/\delta$ and count the groups above
+that value directly. This costs
+$O_d((R/\delta)^p+(m/\delta)^\kappa)=O_d((R/\delta)^p)$.
+The omitted finer levels contain only boundedly many labels
+per ball and require attention only for bounded $r$. Take all
+points in boundary layers of width $O_d(1/m^2)$, of expected
+number $O_d(m^{d-1}\min(1,1/(m\delta)))$. This fits both estimates.
+
+For the reverse bound put
+\[
+ H_*=\min\left\{R^{-1/(\kappa+1)},\
+      \max\{(r/m^{d-1})^{1/\kappa},(\delta/R)^{1/(\kappa+1)}\}\right\}.
+\]
+Then $1\le R\Phi(H_*)\le2$, $H_*\ge m^{-2}$, and $H_*^{-\kappa}$
+is the asserted order. On one face use disjoint footprints at
+depth $H=C'_dH_*$ with tangential centers separated by
+$4\sqrt H$. Each contains an anchored box with normal width
+$cH$ and tangential radii $c\sqrt H$. Increasing $C'_d$ makes
+each tangential interval longer than $4/m$ and the expected count
+at least $8(r+1)$. Pairwise independence gives a fixed positive
+probability of heaviness per box. Sum over $\gg_d H_*^{-\kappa}$
+disjoint footprints.
+
+\lead{A deterministic choice}
+Take $n=dl$, distinct $\alpha_j$ in the field of $b$ elements,
+and all polynomials $f$ of degree below $n$ over this field.
+Use the coefficients of $f(T+\alpha_j)$ from lowest to highest
+as the first $n$ base-$b$ digits of $u_j$, taking the midpoint
+of the last digit cell. Prescribing prefixes of lengths $l_j$
+with $\sum l_j\le n$ gives exactly $b^{n-\sum l_j}$ choices,
+by the Chinese remainder theorem for $(T-\alpha_j)^{l_j}$.
+In particular there is one label in each grid cell. Map each
+coordinate by the increasing function
+\[
+         u\longmapsto
+           \big(\lfloor mu\rfloor+\delta(mu-\lfloor mu\rfloor)\big)/m .
+\]
+It pushes uniform length to the required marginal. For any
+physical axis box $B$ its preimage is a box, and
+\[
+ cN\mu(B)-C\le |P\cap B|\le C(1+N\mu(B)),\qquad N=m^d.
+\]
+Indeed inscribe a base-$b$ interval in each latent interval of
+positive length $u$ with length greater than $u/(3b)$.
+For an upper cover use at most three intervals per coordinate
+at elementary length between $u$ and $bu$, coarsening to total
+prefix length $n$ if needed. A zero length is handled by taking
+arbitrarily short containing intervals. Apply the prefix counts.
+
+For $H\ge C_d/m^2$ each group now costs $O(1)$ since empty
+$U$ implies $N\mu(V)=O(1)$. For large $r$ any heavy group
+requires $H\gg H_*$ by the box count, and no finer omitted ball
+is heavy. For bounded $r$ handle levels below
+$\max(H_*,C_d/m^2)$ by the boundary slabs of thickness
+$O_d(H_*)$. Their total count is
+$O(1+NF(H_*))=O(H_*^{-\kappa})$. The preceding disjoint boxes
+all reach threshold by the lower box count after increasing
+$C'_d$. Finally group by dyadic cost as for the complete grid.
+\end{proof}

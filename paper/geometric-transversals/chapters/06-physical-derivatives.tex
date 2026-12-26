@@ -1,0 +1,206 @@
+\lead{Reading a scale by physical derivatives}
+
+Write $A(X,Y)=C(z+pX+qY)=\sum c_{ab} X^aY^b$ in any of these expansions. At a label put
+$M=\max |c_{ab}X^aY^b|$. Call a term large if its absolute contribution is at least
+$\delta M$, with $\delta=1/(100(B+1)^4)$. A true scale in \eqref{eq:X9} involves $g$ or
+$h$, and a known scale uses only the $u$ coordinates.
+
+\textbf{Derivative lemma.} After discarding a bounded number of groups, a bounded set of
+readings suffices in either of the following cases.
+
+\begin{itemize}
+\item If one scale is true and the other known, it suffices that some large term involves
+the true variable.
+\item If both scales are true and move oppositely, it suffices that some nonconstant term is large.
+\end{itemize}
+
+In both assertions at least one of the true rows is read, with the choice allowed to
+depend on the label by a finite coloring.
+
+\emph{Proof.} Start from the given large term and all larger ones. Include all terms
+within a factor $1/\eta$ of the smallest currently included contribution until no more
+qualify. Put $N=(B+1)^2$ and choose $\eta>0$ with $N2^{2B}(B+1)!^2\eta<1/100$. Each
+included term has magnitude at least $\delta\eta^N M$. All excluded terms are smaller than
+the least included magnitude times $\eta$.
+
+For a single included term the value has magnitude comparable to $M$. With one known scale
+divide by the known power of it and extract a root. A pure power works directly. For an
+isolated mixed term with both scales unknown, $|X A_X|,|Y A_Y|$ lie between $M/2$ and
+$2BM$. The physical gradient is $A_Xp^*+A_Yq^*$ for the dual basis. Outside at most one
+group one of $\|p^*\|_\infty/|X|,\|q^*\|_\infty/|Y|$ dominates by more than $16B$. The
+ratio of the absolute value to the gradient norm reads the corresponding scale.
+
+Two included terms imply $|X|^e|Y|^f\asymp c_*$ for their exponent difference $(e,f)$ and
+a fixed positive unit $c_*$. A zero exponent costs at most one group per pair by
+separation, which we discard. Thus one known scale gives the other. With two true scales
+moving oppositely, differences of opposite signs also cost at most one group per pair. The
+remaining included terms have a unique member $(a_*,b_*)$ strictly largest in both
+exponents, with both positive.
+
+Discard at most one further group so one dual scale dominates the other by a sufficiently
+large factor $D_B$. Suppose the first dominates and choose $j$ maximizing $|p_j^*|$. On
+$A(Xx,Yy)$ take the derivative $(\partial_x+\theta\partial_y)^{a_*}$ at $(1,1)$, where
+$\theta=Xq_j^*/(Yp_j^*)$. This equals $(X/p_j^*)^{a_*}\partial_j^{a_*}C$ at the test
+point. Among the included terms the pure $x$ derivative keeps only the largest pair.
+Excluded terms in that derivative contribute less than a hundredth of the magnitude of
+that pair. All terms involving $\theta$ contribute at most $N2^{2B}(B+1)!^2 M/D_B$, also
+less than a hundredth for sufficiently large $D_B$. Hence
+\[
+           |\partial_j^{a_*} C|\asymp
+            |p_j^*|^{a_*}|c_{a_* b_*}|\,|Y|^{b_*}.
+\]
+This reads $|Y|$. Reverse the roles if the second dual scale dominates. Only the physical
+derivative index, fixed powers, known functions and choices of largest summands are used.
+
+\textbf{Consequences.} If the unshifted test at $i=U$ is available with both true scales
+in the first batch, it has zero constant term and hence works. Otherwise the first line of
+\eqref{eq:X9} has a known second scale. Thus at any first-batch label with no reading by
+this lemma, for both $i=L,U$ every term involving $X_A$ has magnitude below $\delta M$ in
+the respective expansion. Likewise, at any second-batch label with no reading, for both
+$i$ every term involving $Y_B$ has magnitude below the corresponding threshold. The
+centers can be different in the two batches.
+
+\lead{A lemma on two complex boxes}
+
+Let $F$ be a nonzero complex polynomial of degree at most $B$ with $F(0,0)=0$. For
+projection onto $y$ use its squarefree part $F_0$. Let $\Sigma$ be the zeros of its
+leading coefficient in $x$ times $\operatorname{Res}_x(F_0,\partial_x F_0)$ if the $x$
+degree is positive, and the zeros of $F_0(y)$ otherwise. This is a finite set since the
+positive-degree polynomial is squarefree over $\mathbb C(y)$. The set includes degree
+drops and whole fibers. It is unchanged under $x\mapsto ax+by+c$ with $a\ne0$, and
+transforms naturally under invertible affine changes of $y$, since only degree drops and
+repeated roots on a fiber are at issue.
+
+\textbf{Box lemma.} Suppose in $F(X_A x,b+Y_A y)$ every coefficient involving $x$ has
+magnitude below $\delta$ times the largest absolute coefficient. Suppose in $F(a+X_B x,Y_B
+y)$ the same holds for coefficients involving $y$. All four scales are nonzero. Put
+$L_*=|b|+|Y_A|$, $R_*=|a|+|X_B|$. There is a constant $c_B>0$ such that
+\[
+          L_*\le c_B |Y_B|,\qquad L_* R_*\le c_B |X_A Y_B|           \tag{X10}\label{eq:X10}
+\]
+imply $\Sigma$ contains a value of magnitude at most $|Y_B|$.
+
+\textbf{Bounded valence.} If $z$ is holomorphic in $|y|<T$, vanishes at zero, omits
+$x_*\ne0$ and takes each value at most $B$ times outside a finite exceptional set of
+values, then
+\[
+            |z(y)|\le C_B |x_*| |y|/T\qquad (|y|\le T/2).            \tag{X11}\label{eq:X11}
+\]
+Here is a short argument in the spirit of Bloch \cite{Bloch25}. Rescale to $T=1$ and take
+$f=\log(1-z/x_*)$ with $f(0)=0$. The constant case is immediate. Maximize
+$(3/4-|\xi|)|f'(\xi)|$ on the closed disk of radius $3/4$, obtaining $M$ at $\xi$. In the
+disk of radius $r=(3/4-|\xi|)/2$ about $\xi$, the derivative is bounded by $2|f'(\xi)|$.
+Cauchy estimates on its Taylor coefficients bound its difference from $f'(\xi)$ by
+$2|f'(\xi)|/15$ on the concentric disk of radius $r/16$. Integrating and applying Rouché's
+theorem to the linear term shows that the image contains a disk of radius
+$r|f'(\xi)|/32=M/64$. If this exceeds $2\pi(B+1)$, the disk contains $B+1$ distinct points
+differing by integer multiples of $2\pi i$ and giving a common nonexceptional value of $z$
+under the exponential formula. This contradicts the valence assumption. Thus $M=O_B(1)$,
+giving $|f'|\le4M$ on the half disk. Integrate and use $z=x_*(1-e^f)$ to obtain
+\eqref{eq:X11}.
+
+\textbf{Proof of the box lemma.} If the closed disk of radius $|Y_B|$ contains no
+exceptional projection value, the root through the origin extends to a single holomorphic
+function $x=z(y)$ on the open disk. Indeed the roots of the squarefree polynomial are
+locally simple with constant count, hence form a covering of the simply connected disk.
+For all but finitely many $x$ the polynomial $F(x,\cdot)$ is nonzero, so the valence bound
+applies.
+
+In the first polynomial the largest coefficient has $x$ degree zero. Cauchy estimates give
+some $|\eta|\le1$ with $|F(0,b+Y_A\eta)|$ at least that magnitude. The sum of the absolute
+contributions involving $x$ is less than one hundredth of this on the unit bidisk. Thus at
+$y_*=b+Y_A\eta$ there is no root with $|x|\le |X_A|$. Similarly in the second polynomial
+for some $|\xi|\le1$ the value $x_*=a+X_B\xi$ is omitted on the whole disk of radius
+$|Y_B|$. It is nonzero since the origin is a root. Choose $c_B<\min(1/2,1/(2C_B))$ in
+\eqref{eq:X10}. Then $|X_A|<|z(y_*)|\le C_B R_* L_*/|Y_B|<|X_A|$, a contradiction.
+
+\lead{Two projection values in one direction}
+
+Suppose some label $v$ in the first batch and some $w$ in the early second batch give no
+reading in the derivative argument. For $i=L,U$ take
+\[
+                 F(x,y)=C_i(\zeta_i+px+qy).
+\]
+It vanishes at the origin. Use $b=-\kappa_i$, $a=-\rho_i$ and the four scales in
+\eqref{eq:X8}. The small-monomial conditions in the derivative argument are exactly the
+hypotheses on the two sets of coefficients in the box lemma. By \eqref{eq:X3},
+\eqref{eq:X7} and \eqref{eq:X8},
+\[
+ \begin{split}
+   |X_A|&\asymp g(v)/|\lambda_i(v)|,\qquad
+   |Y_B|\asymp h(w)/|\lambda_i(w)|,\\
+   L_*&=O_m(E(v)/|\lambda_i(v)|),\qquad
+   R_*=O_m(D(w)/|\lambda_i(w)|).
+ \end{split}
+\]
+Both ratios in \eqref{eq:X10} are $O_m(1/H)$ by \eqref{eq:X3}. Hence each polynomial has
+an exceptional projection value of magnitude at most $|Y_B|$ in these coordinates.
+
+Take a real linear form $\psi$ annihilating $p$, with one coefficient normalized to one.
+We have $\psi(q)\ne0$. The exceptional set of $C_i$ for projection by $\psi$ is obtained
+from that of $F$ by $y\mapsto \psi(\zeta_i)+\psi(q)y$. Consequently there is a real part
+$b_i$ of a complex exception satisfying
+\[
+       |b_i-\psi(\Lambda a_i)|
+          \le |\psi(q)|\big(|\gamma_i|+2h(w)/|\lambda_i(w)|\big)
+          \le 3|\psi(q)|h(w)/|\lambda_i(w)|.                         \tag{X12}\label{eq:X12}
+\]
+For the other $m-2$ indices set $b_j=\psi(\Lambda a_j)$. On every later label $w'$ in the second gap,
+\[
+          \psi(y(w'))-\sum_j \lambda_j(w') b_j
+                =\psi(q)h(w')\big(1+O_m(1/H)\big).                 \tag{X13}\label{eq:X13}
+\]
+Indeed for $i=L,U$ the magnitude of $\lambda_i$ is proportional to $u_K$ up to small
+relative error, and $h/u_K$ grows by at least $H/2$. Neither the direction nor either
+exceptional value has to be known.
+
+\textbf{Parameter count.} Write $\psi=(1,\theta)$ or $(\theta,1)$, using the complementary
+physical coordinate as fiber coordinate. The coordinate change has determinant $\pm1$.
+Take the fixed squarefree part of $C_i$ before this change, using real coefficients since
+conjugate factors occur together. In each branch of fixed actual fiber degree and degree
+of the exceptional polynomial, that polynomial $D_i(\theta,z)$ has bounded degree and real
+coefficients. Skip nonzero constant branches. The polynomial
+\[
+           E_i(\theta,b)=
+                 \operatorname{Res}_z(D_i(\theta,z),D_i(\theta,2b-z))
+\]
+is nonzero in $b$ for each such $\theta$ since its roots come only from half sums of two
+roots of $D_i$. All real parts are included by conjugation. This argument does not require
+a real critical point.
+
+On the parameters $\theta,b_0,\ldots,b_{m-1}$ impose $E_i(\theta,b_i)=0$ for $i=L,U$. The
+dimension of polynomial functions of total degree at most $e$ on this set is
+\[
+                         O_{m,B}((1+e)^{m-1}).                       \tag{X14}\label{eq:X14}
+\]
+Indeed on each branch of fixed actual degrees reduce powers of the two constrained
+variables by their respective equations. Clear denominators by a common power $e$ of each
+nonvanishing leading coefficient. This costs $O_B(1+e)$ in $\theta$ degree and leaves
+bounded powers of the two constrained variables. Count monomials in $\theta$ and the $m-2$
+remaining scalars and sum over the bounded number of branches.
+
+Apply the cone cover, to the left side of \eqref{eq:X13}, at cost $O(s^t\log^{O(1)}(2s))$
+cones each with at most $n/s$ exceptions. On the applicable cone a largest summand reads
+$h$ on later nonexceptional labels up to a common unit, after a bounded choice of summand
+index.
+
+\lead{Recovering a row in the second batch}
+
+For each choice of preselected curves prepare the two separate omitted-test covers in the
+translation step and the cover in the projection argument. Remove first the exceptions of
+the two actual omitted-test cones. On the first batch and the early second batch make the
+bounded deletions and finite selections of the translation and derivative steps. If all
+remaining labels of one of these batches admit a reading, keep the most frequent reading
+type per group and then the groups with a common type. This leaves a fixed positive
+fraction of $k$ in each of as many groups as required. Otherwise select one failure label
+in each batch. The projection argument applies to the late second batch and gives a
+reading after removal of a single further exception list and a finite color selection. The
+two failure labels do not enter the formula.
+
+The separate recursion counts add. A fixed number of derivatives per omitted point changes
+only the constant in the size bound $O_B(n/s)$ for an exception list. Every cover uses
+function growth exponent $m-1=t$. Their choices need be multiplied only in the count of
+local formulas, still polynomial in the partition parameters. All comparison constants are
+bounded in terms of $m,B$, allowing the same order of choices as in the recurrence below.
+Fix the base partition degree first, then the separation and group constants, then the
+tree depth and the recursion thresholds.

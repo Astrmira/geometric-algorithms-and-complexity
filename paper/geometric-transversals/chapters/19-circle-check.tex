@@ -1,0 +1,69 @@
+Suppose now a gap reaches $2\pi/3$. Call gaps at least $\pi/2$
+large and the others small. There are at most three large gaps.
+Every diagonal pays at most one small mark, since two on opposite
+arcs would require the two small gaps to sum to at least $\pi$.
+A replacement for a small side of gap $d$ has displacement in
+$(d,2d]$, costs strictly more and cannot be the other incident rim
+edge. In an unrestricted optimum choose a witness for each large
+mark. Every diagonal is among those witnesses. Otherwise it can be
+deleted or replaced by its single cheaper small side.
+
+Here is why every small side must be bought.
+For one large gap $st$, a missing small side $ab$ requires two
+distinct diagonals, one at each end of $ab$, also serving one large
+mark each. If the two sides share a vertex, the diagonal between
+the remaining endpoints would have to improve both toward the
+shared vertex. Otherwise in order $t,a,b,s$ the pair $as,bt$ can
+be replaced by $ab,st$ at a strict saving. The pair $ta,bs$ would
+require each of the disjoint arcs from $t$ to $a$ and from $b$ to
+$s$ to span at least $2\pi-2d>\pi$ by the small marks.
+
+For two or three large gaps, the paths between them, called clusters,
+have total span less than $\pi$. Helpers for a small mark cannot
+leave its cluster, since $d+\pi/2>2d$, and must lie in the forward
+direction there. A first or last side cannot be missing. For an
+interior missing side $ab$ in cluster order $x,a,b,y$, with $x,y$
+the ends, its replacements have to be $ay,bx$ since they must
+also serve the large marks at the ends. Replace this crossing pair
+by $xy,ab$. Indeed, facing out across gap $g$, an inward helper
+must have displacement at least $2\pi-2g$. Moving strictly farther
+within the cluster therefore makes strict progress already on
+the reference circle. This preserves both large marks and strictly
+reduces cost.
+
+Only the large marks remain. Once all but one rim sides are bought,
+two crossing repairs for the last two marks are strictly dearer than
+the missing side, by the quadrilateral inequality. It suffices to
+reach this situation.
+
+With two large gaps let $q$ be the one of lower actual cost and $p$
+the other, so $q\le p$ also in reference angle. A mark facing $q$
+cannot use an internal helper. The sum of the cluster spans is
+$2\pi-p-q\le2\pi-2q$. Equality could help only at the other end
+of a cluster with a singleton opposite, and the distance there to
+the target is the actual cost of $p$, too large. Every edge between
+clusters costs at least the side of $q$, since both arcs contain a
+whole large gap and equality at the reference is possible only on
+a large side. A singleton forces $q$ by the mark toward it.
+Otherwise, if $q$ is absent, two distinct edges between clusters
+repair its marks. Replace one by $q$ unless both are indispensable
+for the two marks across $p$. In that case the repairs are the
+crossing matching on the four ends and buying $p,q$ is cheaper.
+
+With three large gaps each pair of clusters has its unique cheapest
+connection at the facing side. The arc through that gap $g$ spans
+at most $\pi$ and the total cluster span is at most $\pi-g<2\pi-2g$,
+excluding internal helpers. Four connections cost strictly more
+than the three facing sides, by $4\sqrt2>3\sqrt3$ and concavity
+of $2\sin(g/2)$ at the reference. The support on clusters is a
+triangle or a star. In a triangle buy the three facing sides.
+In a star with center $X$ and leaves $Y,Z$, progress in both
+directions across the missing $YZ$ gap implies that its side costs
+strictly more than both $XY$ and $XZ$ sides. Thus the mark from
+$X$ toward $Y$ cannot use $Z$, and conversely for the other spoke.
+A singleton leaf forces its side from the center. A singleton center
+forces it from the leaf. Otherwise replace the edge serving the
+facing mark from $Y$ to $X$ by their side. At its old $X$ endpoint
+it could only have helped the mark toward $Y$. Do the same on
+the other spoke. At most one diagonal remains. This proves the
+claimed equality throughout the neighborhood.

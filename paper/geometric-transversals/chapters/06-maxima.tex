@@ -1,0 +1,231 @@
+\lead{A vertical maximum}
+
+Let $X,Y$ be finite linearly ordered coordinate sets. A box $[p,z]_\Box$ means the closed
+product of coordinate intervals, with $p\le z$ in both coordinates. Intersections can be
+tested on $X\times Y$. Fix interval partitions $\mathcal X_i,\mathcal Y_i$ of $X,Y$,
+respectively, for $0\le i\le d$. The first partitions refine with increasing $i$, the
+second coarsen. Equal consecutive partitions are allowed.
+
+At step $i\ge1$ each rectangle is contained in a cell of $\mathcal X_{i-1}\times\mathcal
+Y_i$. Its left boundary is the first column of a block of $\mathcal X_i$ and its bottom
+boundary the first row of a block of $\mathcal Y_{i-1}$. There is no boundary condition on
+its target $z$. Rectangles have nonnegative weights.
+
+Write $S_i$ for the cumulative depth function through step $i$, $S_0=0$, and $D=\max S_d$.
+Let $J_i(y)$ be the block of $\mathcal Y_i$ containing $y$. Define $A_0=0$ and
+\[
+ \begin{aligned}
+   A_i(x,y)&=\max\{ S_i(x,v):v\in J_i(y),\ v\le y\},\\
+   F_i(x,y)&=\max\{ S_{i-1}(x,v):v\in J_i(y),\ v\le y\},\\
+   d_i(x,y)&=A_i(x,y)-A_{i-1}(x,y).
+ \end{aligned}                                                       \tag{V1}\label{eq:V1}
+\]
+Both the addition of a layer and the enlargement of the vertical block can contribute to the increment.
+
+\emph{Increment estimate.} We have $A_{i-1}\le F_i\le A_i$ and $\sum_i d_i(x,y)\le D$
+pointwise. Within each current cell $F_i$ is nonincreasing in $x$ and nondecreasing in
+$y$. If a nonempty subfamily at step $i$ has a common point, take targets $z^x,z^y$ with
+minimum first and minimum second coordinate, respectively. Its weight $W$ satisfies
+\[
+ \begin{aligned}
+       W &\le A_i(z^x)-A_{i-1}(z^y)\\
+         &\le F_i(z^x)-F_i(z^y)+d_i(z^x)+d_i(z^y).
+ \end{aligned}                                                       \tag{V2}\label{eq:V2}
+\]
+
+\emph{Verification.} The nested maxima give the pointwise inequalities and the increments
+telescope. Every earlier rectangle has its left boundary at the beginning of a block of a
+partition coarser than or equal to $\mathcal X_{i-1}$. Thus for fixed ordinate, moving
+left inside a block of $\mathcal X_{i-1}$ cannot decrease $S_{i-1}$. Taking a prefix
+maximum inside the current vertical block proves the monotonicities.
+
+The intersecting subfamily is in one current cell. Put $u=z^x_x$ and choose $v$ attaining
+$A_{i-1}(z^y)$ in the block $J_{i-1}(z^y_y)$. The point $(u,v)$ is in every rectangle of
+the subfamily. Indeed all horizontal projections contain $u$ by the common intersection.
+All top coordinates are at least $z^y_y$, and every bottom coordinate is at most $z^y_y$
+and is a first element of an old vertical block. Hence each bottom is at most $v$. This is
+where the old block in $A_{i-1}$ is needed.
+
+Since $u\le z^y_x$ within one block of $\mathcal X_{i-1}$,
+\[
+                  S_i(u,v)\ge S_{i-1}(z^y_x,v)+W=A_{i-1}(z^y)+W .
+\]
+The current block at $z^x$ contains $v$, and $v\le z^y_y\le z^x_y$. Thus $A_i(z^x)\ge
+S_i(u,v)$. This proves the first inequality in \eqref{eq:V2}. The second follows from
+$A_{i-1}\le F_i\le A_i$.
+
+In particular, in a subfamily whose target values of $F_i$ lie in an interval of length
+$b$ and whose target increments are at most $t$, the depth is bounded by $b+2t$. The two
+extremal targets in \eqref{eq:V2} can be different.
+
+\lead{Crossing a level of the monotone function}
+
+We recall the interval estimate in the required weighted form. Let sources and targets of
+masses $m,n$ on a line have ordered pairs $u\le v$ with weights at most the products of
+their two endpoint masses. Suppose the closed intervals have maximum depth at most $D$.
+Their total weight is at most $2\sqrt{Dmn}$. To see this, fix $a>0$. At each target $v$,
+the sources with source mass less than $a$ in $[u,v]$ have total mass at most $a$, since
+these intervals are nested. These short pairs contribute at most $an$. Integrating the
+depth against the source mass bounds the rest by $Dm/a$. Optimize over $a$. Repeated
+coordinates cause no problem.
+
+\emph{Level crossing estimate.} In one layer let source and target lists have masses $m,n$
+and use pair weights at most the products of the endpoint masses. At each cell fix a
+function $F$ nonincreasing in $x$ and nondecreasing in $y$ and a threshold $t$. Pairs
+belonging to the same cell whose two endpoints lie on opposite sides of the test $F\ge t$
+have total weight at most
+\[
+                                  4\sqrt{Dmn},                        \tag{V3}\label{eq:V3}
+\]
+where $D$ bounds the layer depth. The functions and thresholds can vary by cell.
+
+\emph{Verification.} Work first in one cell. For $F(p)<t\le F(z)$ and $p_x\le x\le z_x$ we
+have $F(x,p_y)<t\le F(x,z_y)$. The first ordinate in the cell reaching the threshold at
+$x$ is determined by $x$ and the fixed test, and lies between the two endpoint ordinates.
+Thus all intervals of first coordinates containing $x$ give rectangles containing a single
+point. The interval estimate applies.
+
+For $F(z)<t\le F(p)$ use the second coordinates instead. Throughout the vertical
+projection $F(p_x,y)\ge t>F(z_x,y)$, so the last abscissa satisfying the test at $y$ lies
+in the rectangle. The same estimate applies. Summing over cells uses $\sum_C\sqrt{m_C
+n_C}\le\sqrt{mn}$, as their product-grid cells are disjoint.
+
+Take a coordinate orientation carrying at least a quarter of the weight, reflecting axes
+as needed, and use only these pairs. We keep $\alpha$ for the original total and $D$ for
+the original depth bound. For the chosen orientation we may work with $p_x<z_x$ and
+$p_y<z_y$. Within any coordinate tie put the sources before the targets, retaining all
+equal source abscissae as a single coordinate. This keeps $H$ unchanged. Any common point
+of a family of the resulting boxes gives a common point before tie breaking, by collapsing
+coordinates. In particular the new depth does not exceed $D$. We need only the grid of the
+finite endpoint coordinates.
+
+\lead{Separation in one coordinate and merging in the other}
+
+Put $L_j=2^j$ and $\lambda=\sqrt D$. Let $\mathcal X_0$ have just one block. For $1\le
+j\le J$ put each source abscissa of marginal mass at least $2^{-L_j}$ in a singleton block
+and make each remaining nonempty gap a block. The partitions refine. Their block counts
+are at most $2^{L_j+1}+1$. Assign each pair to the first $j$ at which the two abscissae
+separate.
+
+Pairs still unassigned have sources at abscissae of mass below $2^{-L_J}$. These sources
+together have mass at most $H/L_J$. If the unassigned weight is at least $\alpha/8$, apply
+\eqref{eq:rectangle-density} to these sources and the entire target list. Since
+$\log(64/\alpha)=O(L_J)$, this gives $\alpha^2=O(DH)$, as required. We may therefore
+assume at least $\alpha/8$ was assigned.
+
+Let $m_1=1$, and let $m_j$ for $j>1$ be the total mass of sources at abscissae of marginal
+mass below $2^{-L_{j-1}}$. At step $j$ all assigned sources belong to this list. We have
+\[
+                              \sum_{j=1}^J L_j m_j\le 4H.           \tag{E3}\label{eq:E3}
+\]
+Indeed each abscissa of mass $p>0$ is charged $2$ and a geometric sum of terms $L_j<2\log(1/p)$.
+
+Take a dyadic power $\lambda_0$ in $[\lambda,2\lambda)$, at most one. The target ordinate
+order is divided into consecutive blocks $\mathcal Y_0$ of target mass $\lambda_0$. This
+is exact by splitting a target label at a division into consecutive copies and splitting
+its incident weights proportionally. Ties can again be separated and then collapsed.
+Extend to the entire ordinate grid by placing the cuts between the prescribed consecutive
+target pieces. Include the two outer tails. For $1\le k\le J$ merge consecutive blocks to
+target mass
+\[
+                          b_k=\min(1,\lambda_0 2^{4L_k})
+\]
+per block, giving nested $\mathcal Y_k$.
+
+Pairs in a common $\mathcal Y_0$ block have total weight at most $\lambda_0$, by summing
+the product bound over sources. Among pairs assigned to horizontal step $j$, those still
+separated in $\mathcal Y_j$ have total weight
+\[
+                    \le (2^{L_j+1}+1)(|\mathcal Y_j|-1)D .
+\]
+Indeed each rectangle contains the last abscissa of its source block in $\mathcal X_j$ at
+some boundary of $\mathcal Y_j$, using the first row of the next block. The sum over $j$
+is $O(\lambda)$, since a nonzero term has $|\mathcal Y_j|=1/(\lambda_0 2^{4L_j})$.
+
+Every remaining pair has a first merging level $1\le k\le j$ in its ordinate. Move its
+source to the first abscissa of the next $\mathcal X_j$ block and the first ordinate of
+the next $\mathcal Y_{k-1}$ block. These choices exist, do not pass the target, and depend
+only on the source at fixed $(j,k)$. Keep the original labels and masses. Each new
+rectangle lies in the original one and in a single cell of
+\[
+                               \mathcal X_{j-1}\times\mathcal Y_k .
+\]
+Its left and bottom boundaries are first elements of blocks of $\mathcal X_j$ and
+$\mathcal Y_{k-1}$, respectively.
+
+\lead{Layers with a fixed difference of levels}
+
+Fix $r\ge0$. Process the layers $j=k+r$, $1\le k\le J-r$, in order of $k$. This is exactly
+the setting of the increment estimate, with partitions $\mathcal X_{r+k}$ and $\mathcal
+Y_k$ indexed by $k$ starting at zero. Use all the shrunk rectangles for this difference
+when defining its functions $A_k,F_k,d_k$. In particular
+\[
+                   d_k\ge0,\qquad \sum_{k=1}^{J-r}d_k(z)\le D
+                                     \quad\text{for every }z.       \tag{E4}\label{eq:E4}
+\]
+
+Within each cell divide $[0,D]$ into $K_k=\min(J,2^{\lfloor k/4\rfloor})$ equal intervals
+for $F_k$, assigning internal endpoints to the higher interval. The value $D$ belongs to
+the last interval. By the level crossing estimate~\eqref{eq:V3}, the layer weight with
+moved source and target in different intervals is at most
+\[
+                                 4 K_k\sqrt{D m_j}.                  \tag{E5}\label{eq:E5}
+\]
+
+Keep the other pairs within each cell and interval. Group the targets by $d_k(z)$, using
+the first group $d_k(z)\le D/K_k$ and then
+\[
+                   2^{l-1}D/K_k<d_k(z)\le 2^l D/K_k,
+                            \qquad 1\le l\le\lceil\log K_k\rceil .
+\]
+Write $t_l=2^l D/K_k$, including $l=0$, and $n_{kl}$ for the mass of all targets in this
+increment group over the entire layer. By \eqref{eq:V2} the depth in any fixed cell,
+interval and group is at most $3t_l$.
+
+For such a piece let $a$ be the mass of the source list in the cell and interval, counting
+a source only once there, and $b$ the corresponding target mass in the specified group.
+The value $a$ can be reused for each $l$. We always have $b\le b_k$. If the pair weight
+$e$ of this piece satisfies
+\[
+                               e\le a\lambda 2^{-j},                 \tag{E6}\label{eq:E6}
+\]
+set it aside. At fixed $(j,k,l)$ this costs at most $m_j\lambda 2^{-j}$, by disjointness
+of the source lists over cells and intervals. Even summed over all $r,k,l$ the cost is
+$O(\lambda)$, since for each $j$ there are at most $j$ choices of $k$ and $O(1+j)$ choices
+of $l$.
+
+Otherwise $\log(8ab/e)\le\log(8b_k 2^j/\lambda)=O(L_k+j)$ by the vertical mass bound.
+Estimate~\eqref{eq:rectangle-density} gives $e\le C\sqrt{t_l ab(L_k+j)}$. Summing by
+Cauchy over cells and intervals, for fixed $k,l$ the resulting bound is
+\[
+                             C\sqrt{m_j(L_k+j)t_l n_{kl}}.          \tag{E7}\label{eq:E7}
+\]
+
+\lead{Summing the increments}
+
+Put $P_r=\sum_{k=1}^{J-r}m_{k+r}(L_k+k+r)$. First, \eqref{eq:E5} summed over $k$ is
+$O(\sqrt{DP_r})$ since $\sum_{k\ge1}K_k^2/L_k=O(1)$.
+
+The bottom groups in \eqref{eq:E7} together cost $O(\sqrt{DP_r})$ by Cauchy, using $n_{k0}\le1$ and
+\[
+                            \sum_{k=1}^{J-r}1/K_k=O(1).
+\]
+Indeed before the cap the terms are geometrically summable, and the other terms sum to at
+most one. For the other groups,
+\[
+                     \sum_{k,l\ge1} t_l n_{kl}
+                         \le 2\sum_z\nu_z\sum_k d_k(z)\le 2D,        \tag{E8}\label{eq:E8}
+\]
+with the sum taken over the indicated positive group indices at each $k$. Use
+\eqref{eq:E4} here for the same targets in all layers. By Cauchy on \eqref{eq:E7} the
+total for these groups is
+\[
+                                O(\sqrt{D P_r \log(2J)}),
+\]
+because each $k$ uses at most $\lceil\log J\rceil$ positive indices. Finally \eqref{eq:E3} implies
+\[
+                             P_r\le C(r+1)2^{-r}H.
+\]
+Indeed $L_k=2^{-r}L_{k+r}$ and $k+r\le(r+1)2^k$. The sum of $\sqrt{(r+1)2^{-r}}$
+converges. Adding the bounds over $r$ and the discarded $O(\lambda)$ terms gives
+$\alpha/8\le C\sqrt{DH\log(2J)}$. This proves the one-sided estimate.

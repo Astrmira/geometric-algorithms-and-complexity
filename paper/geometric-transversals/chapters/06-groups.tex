@@ -1,0 +1,86 @@
+\lead{From parameters to points} A record now consists of a start $(x_i,y_i)$ in an
+interval $I$ of length $w>0$, a line $L_i$ through it of slope $\gamma_i$, and weight
+$\rho_i>0$ of total $U$. Partition $I$ into at most $s$ ordered strips with boundaries
+avoiding starts. Let $I^+$ extend $I$ by $100w$ at each end.
+
+\emph{Strip estimate.} Suppose a compact convex set contains the graph of an affine
+function $b$ throughout $I^+$. It selects weight at least $W>0$ in records with starts in
+the set and $L_i\ge b$ throughout $I^+$. The selected weight per record is bounded by
+$\rho_i$ and per strip by $W/(4D_0)$, where $D_0=7000^2$. All such sets can be pierced by
+$O(D(s)^2U/W)$ points.
+
+\emph{Verification.} Let $c$ be the midpoint and $H_0$ the height of the upper boundary
+above $b$ there. The vertical height above $b$ is concave and nonnegative on $I^+$.
+Joining to base endpoints gives height at least $0.99H_0$ throughout $I$ and
+$h_i=y_i-b(x_i)\le H_0/0.99$ at selected starts. Also $w|\gamma_i-b'|\le h_i/100$ by the
+extension. If $H_0=0$, all selected lines coincide with $b$. Use the point over $c$ on
+every line of weight at least $W$.
+
+For $H_0>0$ use half-open dyadic squares in $(L_i(c),w\gamma_i)$ with side $H_0/2000<a\le
+H_0/1000$. Selected records lie in a square of side $3H_0$, hence in at most $D_0$ grid
+squares. One square carries selected weight at least $q=W/D_0$. Use
+Lemma~\ref{lem:forest-cuts} in the inclusion forest of occupied squares. At a marked
+descendant, possibly this square itself, choose any line $L$ stored in the marked square
+of side $a'$. At the strip boundary $z$ use the two heights $L(z)\pm3a'$. All lines there
+differ by at most $2a'$ throughout $I$. When the mark separates two selected records,
+their chord reaches at least $L(z)-2a'$ at $z$. Thus the lower point works if it is at or
+above $b(z)$. Otherwise the higher point lies above $b(z)$ since a selected line dominates
+$b$ and differs from $L$ by at most $2a'$. Its height above $b(z)$ is less than
+$6a'<0.99H_0$.
+
+At a fine level separating distinct parameter pairs stop the forest and use the exact line
+for any terminal mark. The chord is then on this line. For larger scales the occupied
+partition eventually stabilizes, so keep the finest representative of its final partition.
+This only reduces the side required in the estimates. The number of points satisfies the
+claim.
+
+\lead{A distribution of partitions shared by all cuts}
+
+We first recall the elementary quadratic bound $f_2(D)=O(D^2)$ for $D\ge1$. For $N$ equal
+copies with threshold $k_0=\lceil N/D\rceil$, recursively bisect in horizontal order,
+stopping below $k_0/2$. At depth $j$ set $a_j=k_0(1-2^{-1/4})2^{-j/4}/4$. On each dividing
+line take every $\lfloor a_j^2\rfloor$-th crossing of segments connecting the two
+children, with multiplicities, ordered by height. Take $N$ sufficiently large that all
+used $a_j\ge2$. If each child has at least $a_j$ selected labels the section is hit.
+Otherwise follow a heavier child, losing in all at most $\sum_j a_j=k_0/4$, so some split
+must succeed. At depth $j$ the cost is $O(2^j(N2^{-j}/a_j)^2)$, summable to $O(D^2)$.
+
+\emph{Shared partition estimate.} In a bounded horizontal coordinate interval consider a
+vertical slab with $N\ge r^2$ labels of distinct abscissae, subdivided into $s\le r$
+vertical strips by lines avoiding the labels. Fix finitely many candidate nonvertical base
+lines avoiding these labels. There are $O(r^2)$ guards and a single distribution of
+partitions into groups of size at most $\lceil N/r^2\rceil$ within individual strips.
+Every convex set missing the guards and containing a whole candidate base across the slab
+meets $O(r)$ groups in expectation.
+
+\emph{Verification.} Enclose the labels and base segments in a rectangle bounded by the
+slab sides. For any probability on the candidates sample $r$ lines independently with
+replacement. Use their arrangement with the strip boundaries, ignoring duplicate lines. In
+each open cell order its points horizontally. Put a vertical wall just after every
+$b=\lceil N/r^2\rceil$-th point with phase uniform in $\{1,\ldots,b\}$. Choose potential
+wall positions in advance by moving each abscissa slightly to the right, preserving all
+candidate sides at its original height, crossing no other abscissa or strip boundary and
+avoiding all proper candidate intersection abscissae. Each wall goes from the cell bottom
+to the cell top.
+
+At a potential wall, order the candidate lines on each side of the given height by
+distance. The expected mass strictly before the first sampled position on each side is at
+most $1/(r+1)$, since the probability of missing a fixed prefix of mass at least $u$ is at
+most $(1-u)^r$. Conditional on the lines the wall is present with probability $1/b$. Hence
+the expected probability-weighted number of crossings of open walls is at most
+$2N/(b(r+1))\le2r$. The finite list of possible partitions with walls is independent of
+the probability. By finite minimax there is a common distribution with expected crossing
+count at most $2r$ for each candidate. Approximate by rational weights with bound $3r$.
+
+Count arrangement intersections with multiplicities, including the rectangle boundary, and
+both endpoints of all new walls. Their total is $O(r^2)$. For any convex set as in the
+statement the number of groups met is bounded by $1+O(r)$ plus the open wall crossings of
+its base and the counted vertices in the set. Indeed, insert the old lines one by one. The
+cells gained at one insertion are bounded by one plus the earlier intersections on its
+trace in the set. A wall that further increases the count meets the set. Vertical
+convexity between that meeting point and the base at the same abscissa gives either an
+open wall crossing by the base or a wall endpoint in the set.
+
+Apply the quadratic bound to the expected counting measure of the vertices with threshold
+$r$, by rational replication. If the total is below $r$ use no guards. This costs $O(r^2)$
+and completes the proof.

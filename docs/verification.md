@@ -4,6 +4,8 @@
 
 先在结果表选一个编号，读完同一行中的假设、结论与限制。随后沿正文标签、机器声明或程序复核相应方向。E 系列程序编号按历史清单的行号排列，同一个程序可以支持几个不同的断言。
 
+[本批协作核验](../experiments/geometry_20261224/README.md)附单独的输入摘要和脚本输出。完整运行需要 SymPy 和 Z3 的 Python 接口。可在根目录执行 `python -B -X utf8 experiments/geometry_20261224/replay.py`。第 2、7 问的整组脚本从[手册专题](../experiments/handbook_20261223/README.md)进入。
+
 工作区的[双版页码](pages.tsv)按证据编号查询。`main` 与 `expanded` 分别表示主稿和详版，`n` 是标签编号，无编号段落填 `-`。`print` 是印刷页，`pdf` 是从 1 开始的 PDF 引用目标页。TeX 将命题标题与编号标签分到相邻页时两者可能差一页。复核推导应以同名标签为准。查证已发布的定理请对照[第四版页表](../publications/zenodo/v4/pages.tsv)或[第三版页表](../publications/zenodo/v3/pages.tsv)。
 
 本次新增核验列在[程序表](programs.tsv)的 `V4` 编号下。`V4C1` 需要 Rust 编译器，`V4C7` 依赖 SymPy 并读取同目录的 `cubic_seven_windows.json`。这些计算的适用范围见[附录 B](../paper/geometric-transversals/chapters/checks.tex)及[复算说明](proof-sources.md)。一般推导与 Lean 形式化分别按断言核对。
