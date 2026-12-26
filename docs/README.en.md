@@ -15,12 +15,12 @@ The [working monograph](../paper/geometric-transversals/README.md) has 595 pages
 <details>
 <summary>Proof notes and open cases for Problem 2</summary>
 
-**Planar convex sets.** Write $R=1/\varepsilon$ and let parentheses on a logarithm denote iteration. [Theorem 6.3](../paper/geometric-transversals/geometric-transversals.pdf#page=105) and its [expanded proof](../paper/geometric-transversals/geometric-transversals-expanded.pdf#page=144) give
+**Planar convex sets.** Write $R=1/\varepsilon$ and let $\log^*R$ count the binary logarithms needed to reach a value at most one. For an absolute constant $A>1$, [Theorem 6.3](../paper/geometric-transversals/geometric-transversals.pdf#page=105) and its [expanded proof](../paper/geometric-transversals/geometric-transversals-expanded.pdf#page=144) give
 $$
  R\frac{(\log R)^4}{(\log\log R)^{7869/4000}}\ll f_2(R)\ll
- R^{3/2}\log R\sqrt{\log^{(2)}R\,\log^{(5)}R}\,\log^{(7)}R.
+ R^{3/2}\log R\sqrt{(\log\log R) A^{\log^* R}}.
 $$
-See the [lower construction](../notes/1508_an_exponent_below_two_in_the_planar_weak_net_lower_bound.md#english), [upper estimate](../notes/1647_a_fifth_iterated_logarithm_for_planar_weak_nets.md#english), [finite polygon families](results.en.md#r06f) and [permutation problem](results.en.md#r06c). There are unconditional bounds in [three dimensions](results.en.md#r06w) and [dimension six and above](results.en.md#r06u). The [near-cubic bound in dimension five](results.en.md#r06a) has extra hypotheses. The [unit-distance equivalence](results.en.md#r06e) concerns one restricted family of image hulls.
+See the [lower construction](../notes/1508_an_exponent_below_two_in_the_planar_weak_net_lower_bound.md#english), [upper estimate](../notes/1651_a_log_star_loss_for_planar_weak_nets.md#english), [finite polygon families](results.en.md#r06f) and [permutation problem](results.en.md#r06c). There are unconditional bounds in [three dimensions](results.en.md#r06w) and [dimension six and above](results.en.md#r06u). The [near-cubic bound in dimension five](results.en.md#r06a) has extra hypotheses. The [unit-distance equivalence](results.en.md#r06e) concerns one restricted family of image hulls.
 
 The [recursive construction](../notes/685_two_injective_height_indices_from_recursive_binary_positions.md#english) also gives [empty polygons and a uniform Hadwiger–Debrunner consequence](../notes/691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#english). An [entropy bound](../notes/689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#english) explains the [leading exponent of four positions with many common translations](../notes/690_the_seven_fourths_exponent_for_four_translated_positions.md#english). This last upper bound concerns the position model only.
 

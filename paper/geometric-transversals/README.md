@@ -44,10 +44,10 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 | [R06W](../../docs/results.md#r06w) | 三维一般凸集弱网 | [6.13](geometric-transversals.pdf#page=127) | [6.13](geometric-transversals-expanded.pdf#page=177) |
 | [R06G](../../docs/results.md#r06g) | 取整行与一般凸集的维数下界 | [6.15](geometric-transversals.pdf#page=131) | [6.15](geometric-transversals-expanded.pdf#page=187) |
 | [R06U](../../docs/results.md#r06u) | 六维起的一般上界 | [6.16](geometric-transversals.pdf#page=135) | [6.16](geometric-transversals-expanded.pdf#page=194) |
-| [R06A](../../docs/results.md#r06a) | 五维的有条件近三次上界 | [6.17](geometric-transversals.pdf#page=146) | [6.17](geometric-transversals-expanded.pdf#page=214) |
-| [R06I](../../docs/results.md#r06i) | 可变三维支撑与原子逆推 | [6.23](geometric-transversals.pdf#page=157) | [6.23](geometric-transversals-expanded.pdf#page=225) |
-| [R06E](../../docs/results.md#r06e) | 平面单位距离与五维受限弱网 | [6.27](geometric-transversals.pdf#page=160) | [6.27](geometric-transversals-expanded.pdf#page=230) |
-| [R06Z](../../docs/results.md#r06z) | 加权零矩形与逐行覆盖 | [6.30](geometric-transversals.pdf#page=166) | [6.30](geometric-transversals-expanded.pdf#page=236) |
+| [R06A](../../docs/results.md#r06a) | 五维的有条件近三次上界 | [6.17](geometric-transversals.pdf#page=145) | [6.17](geometric-transversals-expanded.pdf#page=214) |
+| [R06I](../../docs/results.md#r06i) | 可变三维支撑与原子逆推 | [6.23](geometric-transversals.pdf#page=156) | [6.23](geometric-transversals-expanded.pdf#page=225) |
+| [R06E](../../docs/results.md#r06e) | 平面单位距离与五维受限弱网 | [6.27](geometric-transversals.pdf#page=159) | [6.27](geometric-transversals-expanded.pdf#page=230) |
+| [R06Z](../../docs/results.md#r06z) | 加权零矩形与逐行覆盖 | [6.30](geometric-transversals.pdf#page=165) | [6.30](geometric-transversals-expanded.pdf#page=236) |
 | [R06AC](../../docs/results.md#r06ac) | 同一格点表在二次映射前后 | [6.31](geometric-transversals.pdf#page=167) | [6.31](geometric-transversals-expanded.pdf#page=246) |
 | [R07L](../../docs/results.md#r07l) | 五点遗漏的两个锐局部判据 | [7.2](geometric-transversals.pdf#page=178) | [7.11](geometric-transversals-expanded.pdf#page=272) |
 | [R07T](../../docs/results.md#r07t) | 十点最多十九条 | [7.5](geometric-transversals.pdf#page=180) | [7.15](geometric-transversals-expanded.pdf#page=277) |

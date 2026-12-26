@@ -1,140 +1,129 @@
-\lead{Two refining partitions}
-We turn to the last estimate of \eqref{eq:entropy-prices}.
-Here we need a second subdivision in which \emph{both} partitions
-refine. Let $X_0,\ldots,X_M$ and $Y_0,\ldots,Y_M$ be interval
-partitions of the two axes, with at most $2^W$ children per block
-and $W\ge M^{60}$. The targets have the same probability $\nu$ at
-every layer $(j,h)\in[M]^2$. Each layer has its own source list
-of mass $m_{jh}$, with $\sum m_{jh}=1$. The pair weights are bounded
-by the products of the corresponding endpoint masses. Each pair
-$p\le z$ at layer $(j,h)$ first separates in $X_j$ and $Y_h$,
-so its endpoints share a parent cell
-$P=X_{j-1}(x_z)\times Y_{h-1}(y_z)$.
-
-Let $S$ denote the total depth and $e$ the total weight. For this
-grid suppose prices of ratio at most $M^{16}$ satisfy
+\lead{When the ends of a pair share a cell}
+We turn to the price recurrence in \eqref{eq:entropy-prices}.
+Start with a horizontal test. For probability lists $\mu,\nu$ and
+pairs $p\le z$ of total weight $e>0$, assume that
 \[
-              S(x,y_z)\le b_z\quad(x\le x_z),\qquad B=\sum_z\nu_z b_z .
+       S(x,y_z)\le b_z\quad(x\le x_z),\qquad
+       B=\sum_z\nu_z b_z,\qquad
+       \frac{\max b_z}{\min b_z}\le2^M .
 \]
-We claim
-\begin{equation}\label{eq:opposite-grid}
-                   e^2\ll WB\log(2M)\mathcal H(M).
+For $M\ge2$ integral set
+\[
+ \begin{gathered}
+ L=\log(8/e)+M^{64},\qquad N=M^2,\qquad W=\lceil L/N\rceil,\\
+ \lambda=\sqrt B,\qquad \beta=2^{2W}\lambda,\qquad u_*=\lceil13\log M\rceil .
+ \end{gathered}
+\]
+Our goal is
+\begin{equation}\label{eq:horizontal-price}
+                         e^2\ll BL\mathcal P(u_*).
 \end{equation}
-Indeed $D=\max b_z\le M^{16}B$ bounds all depths. At any point
-covered, go up to the lowest top side among boxes covering it and
-use the test at that target. Assume $B<1$, since $e\le1$. Put
-$\lambda=\sqrt B$ and $N(P)=\nu(P)$. Retain only parents with
-\[
-                           \lambda\le N(P)\le2^{3W}\lambda .
-\]
-Lighter cells cost at most $\lambda$ after summing over sources.
-In any one layer at most $2^{-3W}/\lambda$ cells are heavier.
-In each such cell all pairs are pierced at the at most $2^{2W}$
-intersections of child boundaries, taking the first coordinates
-of the new blocks. The total cost is at most
-$M^2 2^{-W}D/\lambda=O(\lambda)$.
+The maximum depth is at most $\max b_z\le2^M B$. Indeed we can
+raise any common point to the lowest top side of a covering box.
 
-In each retained layer move the sources to the first coordinates
-of the next children on both axes. This move only shrinks the
-boxes. All depths below are for the resulting boxes.
+Use $N$ refinements $\mathcal X_i$ of the abscissae, starting with
+a single block and giving each block $2^W$ children of equal target
+mass. Split coordinate ties with sources first, and subdivide
+target labels as needed to keep the target mass at each ordinate at
+most $\beta$. If both axes require splitting one label, take the
+union of the two sets of breakpoints on its mass interval. Put
+copies in piece order on both axes, splitting incoming weights
+proportionally and retaining prices. Extend the abscissa partition
+to sources in order. Collapsing the refinements preserves each
+covered portion of an edge and returns every horizontal probe to
+the original leftward ray.
+
+At level $i$ take a column $J$ of $\mathcal X_{i-1}$. In this
+column alone, merge consecutive ordinate blocks of its parent
+column, starting with singletons at level zero. From the bottom
+take maximal groups of target mass at most $\beta$ in $J$.
+Each inherited block is still admissible. Each pair of adjacent
+new blocks has combined mass greater than $\beta$, so the number
+of boundaries is at most $2\nu(J\times Y)/\beta$. Write
+$\mathcal Y_i(x)$ for the resulting partition in the column at $x$.
+Along each column path these partitions only coarsen.
+
+Pairs still together in $\mathcal X_N$ cost at most
+$2^{-NW}\le e/8$, by the product bound on each row.
+For a pair first separated horizontally at step $j$, suppose
+the ordinates have yet to merge at level $j$. The box contains
+a point at the beginning of a child column and the beginning
+of a noninitial ordinate block of its parent. We need at most
+$2^W$ abscissae per such boundary. Summing over columns and
+levels bounds this weight by
+\[
+                2N2^W\,2^M B/\beta\ll\sqrt B.
+\]
+For every remaining pair the levels where both ends lie in one
+cell form a nonempty interval $[h,j]$. Its left endpoint is the
+first merger of the ordinates along the source column path.
+Its right endpoint is the first separation of the abscissae.
+
+\lead{Grouping intervals by length}
+Choose the power of two $r$ with $r\le j-h+1<2r$. Let $k$ be
+the first multiple of $r$ at least $h$. Then
+\[
+ a_k=\max(1,k-r+1)\le h\le k\le j\le
+ c_k=\min(N,k+2r-2).
+\]
+For fixed $r$ and fixed residue of $k/r$ modulo four, group the
+pairs with the same $k$ in one layer. The intervals $[a_k,c_k]$
+are disjoint and ordered by $k$ within the resulting chain.
+Across the four chains at $r$ there are at most $N/r$ layers.
+The total number of layers is at most $2N$.
+
+In each source row, targets in an earlier layer of a chain
+are strictly farther right and lower than those in a later
+layer. Indeed the earlier abscissa separates first. At the
+earlier ordinate merger the later target is still in a block
+strictly above the source. This order will limit the number of
+times the row pays for a change in price.
 
 \lead{Increments along chains}
-Let $S_{jh}$ count all layers $j'\ge j,\ h'\le h$. With zero
-boundary values at $j=M+1$ or $h=0$, put
+Within one chain keep any subset of the pairs. In layer $k$ move
+each source to the first abscissa of its next block in
+$\mathcal X_{c_k}$ and the first ordinate of its next block in
+$\mathcal Y_{a_k-1}(x_p)$. Both exist. The move depends only
+on the source and layer. It shrinks each box within the cell
+at level $k$.
+
+For the moved depths $S_k$ put $R_k=\sum_{l\ge k} S_l$ and
+$R_{>k}=\sum_{l>k} S_l$ in this chain. Let $J_k(x)$ be the
+column of $\mathcal X_{k-1}$ at $x$, and define
 \[
  \begin{aligned}
- A_{jh}(x,y)&=\max_{v\le x,\ v\in X_{j-1}(x)} S_{jh}(v,y),\\
- F_{jh}(x,y)&=\max_{v\le x,\ v\in X_{j-1}(x)} S_{j+1,h-1}(v,y),\\
- d_{jh}&=A_{jh}-A_{j+1,h-1}.
+ A_k(x,y)&=\max_{v\le x,\,v\in J_k(x)}R_k(v,y),\\
+ F_k(x,y)&=\max_{v\le x,\,v\in J_k(x)}R_{>k}(v,y),\\
+ d_k&=A_k-A_{k^+},
  \end{aligned}
 \]
-Then $A_{j+1,h-1}\le F_{jh}\le A_{jh}$. In a parent cell $F_{jh}$
-is nondecreasing in $x$ and nonincreasing in $y$, since the old
-bottom edges begin at blocks of $Y_{h-1}$ or coarser partitions.
-The horizontal test gives $A_{jh}(z)\le b_z$.
+where $k^+$ is the next larger layer, with terminal value
+$A_{k^+}=0$. We have $A_{k^+}\le F_k\le A_k$ by nesting.
+In particular $\sum_k d_k(z)\le b_z$ for every target.
 
-Order the layers by strict decrease of $j$ and strict increase of
-$h$. For any predecessor $(j',h')$ of $(j,h)$ we have
-$A_{j'h'}\le A_{j+1,h-1}$. Along any chain the increments at $z$
-therefore sum to at most $b_z$. In an intersecting family of the
-current layer let $z^x,z^y$ minimize the respective coordinates.
-Its weight $w$ satisfies
-\[
+Within each cell $F_k$ is nondecreasing horizontally and
+nonincreasing vertically. To check the second assertion, fix
+$v$ in the column. Every later box covering $v$ lies in a
+descendant column. Its bottom begins a block of an ordinate
+partition coarser along this path, since $a_l-1\ge k$ for $l>k$.
+Moving down inside the current ordinate block preserves coverage.
+All $v$ in the maximum share this current block, even though
+their later partitions may differ.
+
+Take any two targets $z,w$ in a cell, with $z^x,z^y$ supplying
+the lesser abscissa and ordinate, respectively. No incident
+edges are required. We claim
+\begin{equation}\label{eq:opposite-grid}
  \begin{aligned}
- w&\le A_{jh}(z^y)-A_{j+1,h-1}(z^x)\\
-  &\le F_{jh}(z^y)-F_{jh}(z^x)+d_{jh}(z^x)+d_{jh}(z^y).
+ S_k(z\wedge w)&\le A_k(z^y)-A_{k^+}(z^x)\\
+              &\le F_k(z^y)-F_k(z^x)+d_k(z^y)+d_k(z^x).
  \end{aligned}
-\]
-To see this choose $v$ attaining the old maximum at $z^x$, using
-$x_{z^x}$ when the old family is empty. The left edges begin
-at $X_j$ blocks. Every box of the family still covers $(v,y_{z^y})$.
-Moving down in the parent cell cannot lower the old depth, and this
-point is available for the maximum at $z^y$.
-
-\lead{Coordinate costs along antichains}
-At a positive-mass target $z$ in a retained parent $P$, let $P_x,P_y$
-be the cells containing $z$ after refining just the indicated axis
-by one step. Set
-\[
- r_{jh}(z)=\max\left\{\frac WM,\,
-       \min\left(W,\log\frac{N(P)}{N(P_x)},\log\frac{N(P)}{N(P_y)}\right)\right\}.
-\]
-On an antichain both indices can be ordered nondecreasingly, so
-there are fewer than $2M$ terms. Each next parent refines at least
-one of the two preceding child strips. Therefore the inner minimum
-is bounded by the logarithmic mass drop to the next parent. These
-drops sum to at most $3W$ by the retained range. The final term
-adds at most $W$ and all the floors add at most $2W$. Thus the
-sum on any retained antichain is at most $6W$.
-
-Let $\tau=D/M^{18}$ and $d'_{jh}=\max(\tau,d_{jh})$. The sum on any
-chain is at most $b_z+M\tau\le2b_z$. At $z$ give each retained layer
-a half-open interval of length $d'_{jh}(z)$ that starts at the maximum
-right endpoint of its strict predecessors, or zero if it has none.
-The chain bound puts these intervals in $[0,2b_z]$. At any position
-the intervals covering it come from an antichain. Integrating the
-antichain estimate gives
-\begin{equation}\label{eq:grid-product}
-           \sum_{j,h\ \mathrm{retained}}d'_{jh}(z) r_{jh}(z)\le12 b_z W .
 \end{equation}
-Retention uses only the parent, even for a target with no incoming
-edge in that layer.
-
-\lead{Summing over the grid}
-In each parent divide $[0,D]$ into $M^{18}$ equal bands of $F_{jh}$.
-As before, assign internal endpoints to the upper band. By
-\eqref{eq:V3} with axes exchanged, crossing pairs have weight at most
-\[
-  4M^{18}\sum_{j,h}\sqrt{D m_{jh}}
-       \le4M^{19}\sqrt D\le4M^{27}\sqrt B\le4\sqrt{WB}.
-\]
-In each parent and band group the targets by $d'_{jh}$ into
-$O(\log(2M))$ dyadic classes, each with upper endpoint $t$ at most
-twice its members. Subdivide by which term attains the inner minimum
-in $r_{jh}$, breaking ties once. The intersecting family estimate
-gives depth at most $\tau+2t\le3t$ for each piece.
-
-In the first-coordinate case move each target abscissa to the start
-of its $X_j$ strip. Since sources start at strip boundaries, the
-boxes only shrink. Under the normalized target law of this piece
-the new coordinate entropy is at most
-\[
-                   \mathbb E\log\frac{N(P)}{N(P_x)}
-                           \le\mathbb E r_{jh}.
-\]
-Indeed the strip probabilities in the entire parent give a reference
-law for the cross-entropy inequality. Use the other axis in the
-second-coordinate case. When the minimum is $W$ use either axis,
-since the projected support has at most $2^W$ elements.
-
-Apply the definition of $\mathcal H(M)$ with the projected targets
-as the first list. Since $r_{jh}\ge W/M\ge1$, for source mass $a$
-and piece weight $e_0$ this gives
-\[
-          e_0^2\ll\mathcal H(M)\,a
-             \sum_{z\ \mathrm{in\ the\ piece}}\nu_z d'_{jh}(z)r_{jh}(z).
-\]
-All the $a$ sum to $O(\log(2M))$ by the class count and disjointness
-of parents and bands in each layer. Each target belongs to at most
-one piece per layer. Cauchy--Schwarz and \eqref{eq:grid-product}
-prove \eqref{eq:opposite-grid}.
+Take $v$ attaining $A_{k^+}(z^x)$, or use the abscissa of $z^x$
+at the terminal step. Current boxes covering the meet start at
+boundaries of $\mathcal X_{c_k}$. They still cover it after moving
+left to $v$, since $k^+-1\ge c_k$ when a next layer exists.
+The later boxes counted at $v$ and the ordinate of $z^x$ still
+cover the point after moving down to the ordinate of $z^y$.
+This point is available for $A_k(z^y)$, proving the first inequality.
+The second follows from $A_{k^+}\le F_k\le A_k$.

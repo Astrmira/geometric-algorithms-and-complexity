@@ -119,13 +119,14 @@ abscissae. All orientations are allowed. We prove
  \begin{aligned}
  \mathcal H(M)&\ll\mathcal P(\lceil c\ell_2(M)\rceil),\\
  \alpha^2&\ll DH\,\mathcal P(\lceil c\ell_3(1/\alpha)\rceil),\\
- \mathcal P(M)&\ll\log(2M)\mathcal H(M)
+ \mathcal P(M)&\ll\mathcal P(\lceil13\log M\rceil) .
  \end{aligned}
 \end{equation}
-with absolute constants, for integers $M\ge2$. The middle estimate
-is independent of the alphabet size. The term $W/M$ lets the first
-estimate use only $\lceil\log M\rceil$ levels even for arbitrarily
-large alphabets. We start with the first two estimates.
+with absolute constants for integers $M\ge2$. The first two
+bounds transfer the price estimate to entropy. The last one
+reduces the price ratio at constant cost. For the first bound,
+$W/M$ lets us use only $\lceil\log M\rceil$ levels even for
+arbitrarily large alphabets.
 
 Take a coordinate orientation carrying at least a quarter of the weight, reflecting axes
 as needed, and use only these pairs. We keep $\alpha$ for the original total and $D$ for
@@ -263,12 +264,16 @@ the first two estimates of \eqref{eq:entropy-prices}.
 \input{chapters/06-price-order}
 
 \lead{Iterating the estimates}
-We have $\mathcal P(s)\le A\ell_1(s)\mathcal P(\lceil c\ell_2(s)\rceil)$.
-First $\mathcal P(s)\ll_\xi\ell_1(s)^{1+\xi}$. Indeed, for all
-sufficiently large $s$, $v=\lceil c\ell_2(s)\rceil<s$ and
-$A\ell_1(v)^{1+\xi}\le\ell_1(s)^\xi$. Induct from the finite
-initial range. Expanding another $a$ times gives
-$\mathcal P(s)\ll_{a,\xi}g_1(s)$. Fixed multipliers and rounding
-affect later fixed iterates by bounded factors. The middle estimate
-of \eqref{eq:entropy-prices} now gives the lemma. The other choices
-of marginal follow by interchanging lists or axes.
+Write $v(s)=\lceil13\log s\rceil$ and take $C\ge1$ with
+$\mathcal P(s)\le C\mathcal P(v(s))$. For sufficiently large $s$,
+$v(s)<s$ and $v(v(s))\le\log s$. Hence two applications reduce
+the parameter to at most $\log s$ at cost $C^2$. Use
+$\mathcal P(s)\ll2^s$ on the bounded initial range. Taking
+$A\ge\max(2,C^2)$ gives $\mathcal P(s)\ll A^{\log^*s}=g(s)$.
+
+For fixed $a,b>0$ eventually $at^b\le2^t$, so $g(at^b)\le A g(t)$.
+If $\log^*t=m$, then $j<m$ logarithms leave more than the result
+of applying $x\mapsto 2^x$ to one $m-j-1$ times. This proves the
+growth comparison in Theorem~\ref{thm:weak-plane}. The middle
+estimate of \eqref{eq:entropy-prices} gives the lemma. Interchanging
+lists or axes gives the other choices of marginal.

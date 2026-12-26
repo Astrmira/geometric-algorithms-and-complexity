@@ -39,11 +39,15 @@ $\sum_j4d_j b_j/J=C^2/(2JN^2)$, and $\alpha\ge C/(32N)$.
 
 \lead{The matching bound on trees}
 Write $n,m$ for the numbers of leaf and ancestor labels, respectively.
-For $k=1$ set aside one edge at each nonisolated leaf label to a
-highest ancestor among its neighbors. At most one other edge can
-end at each $z$. Indeed if two do, say $xz,x'z$ with
-$y_x\le y_{x'}$, the edge set aside at $x'$ and $xz$ form a
-matching at $(z,y_{x'})$. A star gives the lower bound.
+At $k=1$ the graph is a forest. Otherwise choose an ancestor
+label $z$ of greatest depth on a cycle, with two cycle neighbors
+$x,x'$ ordered by $y_x\le y_{x'}$. The other cycle edge at $x'$
+passes the node of $z$. It and $xz$ give a matching of size two
+at height $y_{x'}$ there. For equality use one label per leaf,
+one root label adjacent to every leaf, and all other ancestor labels
+at a designated leaf, adjacent only to its label. Give the ancestor
+labels greater heights. For $k\ge\min(n,m)$ use the complete
+bipartite graph.
 
 For $n\ge k$ and any integer $b\ge2$, group nodes with at least
 $k$ leaf labels below them by $kb^j\le s(v)<kb^{j+1}$, where $s(v)$
@@ -67,7 +71,9 @@ times in total. Adding the nodes with $s(v)<k$ gives
            |E|\le km+2k\big((1+\lfloor\log_b(n/k)\rfloor)n+bm\big).
 \]
 Take $b=\max(2,\lceil\sqrt{1+\log(N/k)}\rceil)$, or use the
-trivial $nm$ if $n<k$.
+trivial $nm$ if $n<k$. For prescribed sides in the intermediate
+range set $Z=nL/m$ and take $b=\lceil\sqrt{2+Z}\rceil$ instead.
+Then $\log b\gg\log(2+Z)$ and $bm\ll m+nL/\log(2+Z)$.
 
 For the lower bound take all words of length $d\ge2$ in base
 $b\ge2$ as leaves of the prefix tree. Each leaf has one label,
@@ -93,3 +99,12 @@ $d=\Theta(\log(N/k)/\log(2+\log(N/k)))$. Repeat in disjoint subtrees
 to use at least half the labels, padding with isolated labels.
 For bounded $N/k$ use a complete bipartite graph with smaller side
 $\min(k,\lfloor N/2\rfloor)$.
+
+For prescribed sides with $2\le k<\min(n,m)$, joining $k$ labels
+to the larger side gives $k\max(n,m)$ edges. To obtain the other
+term take $b=\lceil4+8Z\rceil$ and $d=\lfloor L/(2\log b)\rfloor$.
+If $d<2$ that term is already $O(kn)$. Otherwise each instance
+uses $n_0=hb^d\le h\sqrt{n/k}\le n/2$ leaf labels and the ratio
+of ancestor to leaf counts is $d/b\le m/(8n)$. Use
+$\lfloor n/n_0\rfloor$ disjoint instances, so at least half the
+leaf labels have degree $hd$. Add isolated labels as needed.

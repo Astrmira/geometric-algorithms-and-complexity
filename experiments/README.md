@@ -101,6 +101,7 @@ E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用
 | <a id="ga2"></a>GA2 | 计数剖面、覆盖赋值和同时预算 | [verify_profiles.py](../experiments/geometry_20261224/verify_profiles.py) | [RAP](../docs/results.md#rap) · [RAR](../docs/results.md#rar) |
 | <a id="h2e"></a>H2E | 四列平移的熵界与有理区间 | [position_entropy.py](../experiments/handbook_20261223/position_entropy.py) | [R06P](../docs/results.md#r06p) · [R06T](../docs/results.md#r06t) |
 | <a id="h2g"></a>H2G | 网格深度的双探针、链与反链乘积和逐行价格 | [opposite_grids.py](../experiments/handbook_20261223/opposite_grids.py) | [R06P](../docs/results.md#r06p) |
+| <a id="h2i"></a>H2I | 逐列合并的同格区间、移动与价格增量 | [adaptive_cells.py](../experiments/handbook_20261223/adaptive_cells.py) | [R06P](../docs/results.md#r06p) |
 | <a id="h7c"></a>H7C | 单纯形细分的面偶、标记与放大估计 | [alternating_cuttings.py](../experiments/handbook_20261223/alternating_cuttings.py) | [R17Z](../docs/results.md#r17z) · [R17A](../docs/results.md#r17a) |
 
 ## 其他实验

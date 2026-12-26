@@ -1,5 +1,5 @@
 \heading{The cost of using a source more than once}
-The factor $g_4(1/\alpha)$ in Lemma~\ref{lem:ordered-entropy} can be
+The factor $g(1/\alpha)$ in Lemma~\ref{lem:ordered-entropy} can be
 isolated in a question about two orders. Write the labels of a
 permutation as times $1,\ldots,n$ and ordinates $y_i$. Put entry
 $(i,j)$ of a doubly stochastic matrix at
@@ -122,7 +122,7 @@ inverse has the same tree property, so the reduction applies.
 
 \begin{proposition}[A sufficient condition for fewer forest cuts]\label{prop:all-permutations}
 If \eqref{eq:permutation-question} holds for all permutations
-with one constant, one may replace $g_4(1/\alpha)$ by one in
+with one constant, one may replace $g(1/\alpha)$ by one in
 Lemma~\ref{lem:ordered-entropy} and $g(s)$ by one in
 Lemma~\ref{lem:forest-cuts}. This would give
 $f_2(R)=O(R^{3/2}\log R\sqrt{\log\log R})$.
@@ -189,9 +189,9 @@ there are examples with $W\ge M^{60}$ and
  \alpha^2\ge\frac{J}{512}\sum_z\nu_z b_z
              \left(1+\frac{W}{M}+\log\frac{1}{\nu_x\{x_z\}}\right).
 \]
-This explains why the grid proof sums products of \emph{increments}
-under joint constraints. It leaves open a uniform bound for
-\eqref{eq:permutation-question}.
+The conditional partitions above use the mass of the whole cell
+to estimate the local logarithm. They avoid this obstruction.
+The example leaves open a uniform bound for \eqref{eq:permutation-question}.
 
 A separate limitation appears if one replaces one coordinate of
 a box by a path from a leaf to an ancestor. Give each leaf label
@@ -204,7 +204,14 @@ of edges is $\Theta(N)$ for $k=1$, and for $2\le k\le N$ it is
              \Theta\!\left(kN\left(1+
                   \frac{\log(N/k)}{\log(2+\log(N/k))}\right)\right).
 \]
-This holds even on binary trees with several labels permitted
+More precisely, fix $n$ leaf labels and $m$ ancestor labels,
+both positive. The maximum is $n+m-1$ at $k=1$ and $nm$ at
+$k\ge\min(n,m)$. For $2\le k<\min(n,m)$ put $L=\log(n/k)$.
+The sharp order is then
+\[
+         k\left(n+m+\frac{nL}{\log(2+nL/m)}\right).
+\]
+These estimates hold even for binary trees with several labels
 per node. The obstruction concerns matchings. It gives no increase
 in the required number of forest cuts.
 \ifproofdetails

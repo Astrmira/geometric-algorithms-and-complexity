@@ -11,26 +11,20 @@ Problem~2 in \cite[Section~47.6]{MV17} asks for the order of growth.
 Already in the plane the powers of $R$ in the two estimates differ.
 
 \begin{theorem}[Planar convex sets]\label{thm:weak-plane}
-Use binary logarithms, put $\ell_0(t)=t$,
-$\ell_{i+1}(t)=\log(2\ell_i(t))$ for $t\ge1$, and denote ordinary
-iteration by $\log^{(j)}$.
-Put
+Use binary logarithms and let $\log^*t$ count the iterations
+needed to reach a value at most one, starting at $t\ge1$.
+Write $\ell_0(t)=t$, $\ell_{i+1}(t)=\log(2\ell_i(t))$ and put
 \[
        \beta=\frac{7869}{4000}=1.96725,\qquad
        G(R)=\frac{(\log R)^4}{(\log\log R)^\beta}.
 \]
-For all sufficiently large $R$,
+There is an absolute constant $A>1$ such that with $g(t)=A^{\log^*t}$
+we have, for all sufficiently large $R$,
 \[
- R G(R)\ll f_2(R)\ll R^{3/2}\log R\,
-                \sqrt{\log^{(2)}R\,\log^{(5)}R}\,\log^{(7)}R.
+ R G(R)\ll f_2(R)\ll R^{3/2}\log R\,\sqrt{(\log\log R)g(R)} .
 \]
-More generally, fix an integer $a\ge0$ and $\xi>0$, and put
-\[
-       g_b(t)=\left(\prod_{i=0}^{a-1}\ell_{b+2i}(t)\right)
-                                   \ell_{b+2a}(t)^{1+\xi}.
-\]
-Then $f_2(R)\ll_{a,\xi}R^{3/2}\ell_1(R)\sqrt{\ell_2(R)g_5(R)}$.
-The displayed example takes $a=1$ and $\xi=1$.
+The function $g$ grows more slowly than every positive power
+of any fixed iterate of the logarithm.
 Restricting the sample to the integer square $[-2^{b_*},2^{b_*}]^2$
 still gives a lower bound $\Omega(R\min\{b_*,G(R)\})$ whenever
 $b_*\ge C\log R$ for a sufficiently large absolute $C$.
@@ -42,8 +36,8 @@ The upper bound holds for all finitely supported planar probabilities.
 The two proofs both use entropy, on opposite sides of the incidence
 relation. To force a large net, we encode many directions with a
 small alphabet and translate several position lists at once. To build
-a small net, we charge a record only for the information needed to
-locate its arrival along a path. We give the construction first.
+locate its arrival along a path. The key subdivision merges ordinate
+intervals separately in each column. We give the construction first.
 
 \input{chapters/06-recursive-times}
 \input{chapters/06-tests}
