@@ -4,19 +4,24 @@ The proof locations below refer to this text. Links in the original concordance 
 The \hyperref[ch:resolutions]{opening summary} lists the answers. The distinctions below specify which part of each proof addresses the question as posed. The problem numbers refer to Mustafa and Varadarajan~\cite[Section~47.6]{MV17}.
 
 \lead{Problem 2, arbitrary convex sets}
-The planar bounds in Theorem~\ref{thm:weak-plane} use the
-\handnote{1508_an_exponent_below_two_in_the_planar_weak_net_lower_bound}{position distributions} and the
-\handnote{1651_a_log_star_loss_for_planar_weak_nets}{ordered forest estimate}.
-The upper bound uses \handnote{1644_entropy_with_a_floor_from_a_bounded_price_range}{bounded price ratios},
-\handnote{1649_adaptive_ordinate_partitions_and_intervals_of_common_cells}{conditional partitions in each column}
-and the \handnote{1650_reducing_the_price_range_without_a_logarithmic_loss}{recurrence for these ratios}.
+The lower bound of Theorem~\ref{thm:weak-plane} uses
+\handnote{1508_an_exponent_below_two_in_the_planar_weak_net_lower_bound}{position distributions}. The
+upper bound combines the \handnote{1651_a_log_star_loss_for_planar_weak_nets}{ordered forest estimate} with
+\handnote{1663_one_distribution_controlling_angular_overlap_and_all_inscribed_quadrilaterals}{simultaneous direction and quadrilateral bounds},
+\handnote{1665_transferring_horizontal_separation_between_disjoint_intervals_of_rows}{separation across intervals of rows} and
+\handnote{1656_algebraic_height_and_an_exactness_threshold_for_approximate_incidence_tables}{height control for approximate drawings}. The
+\handnote{1667_saving_a_fixed_power_of_the_logarithm_in_planar_convex_weak_nets}{planar recurrence} saves a fixed power of the first logarithm.
+The forest estimate uses \handnote{1644_entropy_with_a_floor_from_a_bounded_price_range}{bounded price ratios},
+\handnote{1649_adaptive_ordinate_partitions_and_intervals_of_common_cells}{conditional partitions in each column} and the
+\handnote{1650_reducing_the_price_range_without_a_logarithmic_loss}{recurrence for these ratios}.
 The thresholds in higher dimensions use the
 \handnote{1256_nearly_quadratic_weak_epsilon_nets_for_convex_sets_in_three_dimensions_full_proof}{spatial construction},
 \handnote{1301_dimension_thresholds_for_rational_images_of_rounded_hyperplanes}{rounded hyperplanes} and
 \handnote{1386_weak_nets_from_dimension_six_on_via_two_internal_gaps_and_complex_projections}{two internal gaps}.
-The \handnote{1642_permutation_couplings_for_substitution_trees_of_unbounded_depth}{permutation condition} is sufficient for a smaller
-upper bound even beyond the proved class if it can be established
-for all permutations. These comparisons leave the order open.
+\handnote{1642_permutation_couplings_for_substitution_trees_of_unbounded_depth}{The permutation estimate} is proved for substitution trees
+with restricted local orders. Its extension to all permutations
+would give a sharp mark count for parameter forests. The planar
+net bound holds without this extension.
 
 \lead{Problem 3, rectangles} In Chapter~\ref{ch:weak}, $\tau\le74\tau^*$ alone gives the weak-net bound by scaling the measure by $1/\eps$. The estimate for $\tau^*$ in terms of the packing number is needed for the separate piercing result. Chapter~\ref{ch:samples} treats the dual problem.
 

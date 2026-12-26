@@ -1,0 +1,147 @@
+\lead{Recurring sites and two height gaps}
+We show that the ordered chains just obtained cannot exist.
+The distinction between factors $L^{o(1)}$ and $m^{o(1)}$ will
+matter. The first are affordable in the number of flags used
+to construct an algebraic model. We can spend the second in
+a separate test of any large set of sites.
+
+Here are two selection rules. Let $h\to\infty$ bound the losses
+in the side sizes $m^3$ and flag count $m^4$, increasing $h$ by
+fixed powers as needed. We will use $h=L^{o(1)}$ on the main
+table and $h=m^{o(1)}$ on auxiliary tables. By (WN1), degrees
+at least $t$ on the point side account for $O(J+J^2/t^2)$ flags
+for $t$ above a constant. The other side is symmetric.
+Cap degrees at $mh^3$, losing $o(m^4/h)$ flags.
+For sets of sizes $a m^3,b m^3$ the number of flags divided by
+$m^4$ is at most
+\[
+       h\min\{(ab)^{3/5},(ab)^{2/3}+(a+b)/m\}
+\]
+after enlarging $h$. Indeed for $0<a\le b$ use
+$\min(a,b/m)\le a^{2/5}(b/m)^{3/5}$ and $a\ge m^{-3}$.
+
+First, for fixed $k_0$, one can find $k_0$ disjoint successive
+intervals of rows and at least $m^3/h^{O(1)}$ common sites, each
+occurring at least $m/h^{O(1)}$ times in each interval.
+Divide the rows into $q=\lceil h^{40}\rceil$ balanced intervals.
+Assign each site to the interval where it occurs most often.
+The normalized sum of these maxima is at most
+$h\sum a_i^{3/5}b_i^{3/5}\le h^2(2h/q)^{1/5}=o(1/h)$
+by H\"older. Thus we can omit sites with over $1/(2k_0)$ of
+their uses in one interval, and sites of degree below $m/(4h^2)$.
+Each remaining site has at least $k_0$ intervals with at least
+$1/(2q)$ of its uses. Pay at most $q^{k_0}$ for a common choice.
+
+Second, on any such table maximize the normalized flag count
+divided by $(ab)^p$ over nonempty rectangles, with $p=11/20$.
+This retains side sizes and count within fixed powers of $h$
+since $p<3/5$. In the resulting table a rectangle of relative
+side sizes $a,b$ has flag fraction at most $(ab)^p$.
+Deleting a vertex shows that its degree is at least $p$ times
+the average on its side. The table is connected, since disjoint
+components would have $\sum (a_i b_i)^p<1$.
+
+Use the first rule with $k_0=5$, at $h=L^{o(1)}$. Name the
+intervals $E,Z,W_0,T_0,F$ in order, and the common sites $U$.
+Write $\tau,H_-,H_+,H_F$ for the maximum height in $E$, the
+minimum and maximum heights in $W_0$, and the minimum height in
+$F$. Set
+\[
+    G_0=\min\{\ln(H_-/\tau),\ln(H_F/H_+)\},\qquad
+                   w=\exp(-G_0/m^{0.0004}).
+\]
+Use $D=Z$ or $T_0$ inside the smaller gap. All heights in $D$
+have logarithmic span at most $G_0$.
+
+\lead{Spreading directions}
+We give a normalization argument used twice below.
+Suppose an early interval, a later interval and common sites
+have sizes and degrees as in the first selection rule with
+$h=m^{o(1)}$. On the early interval suppose every horizontal
+window of length $b\le1$ on each row has at most $m^\alpha$
+entries, $0<\alpha\le0.002$. Suppose the log ratio from the
+largest early height to the smallest later height is at least
+$m^\xi\log(2m/b)$ for a fixed $\xi>0$.
+Apply the second rule on the early interval and the common
+sites. Put $n_0$ equal to the sum of the two resulting side sizes.
+Use the endpoint chords on the retained rows. Their vertical
+errors are at most the largest early height, since the original
+bands had half-width $H_i/100$.
+
+On the later interval discard the first half of each retained
+site's uses, counting them for history. Some row has $m^{1-o(1)}$
+remaining entries, each with $m^{1-o(1)}$ earlier uses above or
+at the minimum later height. By (WN2) at most $m^{o(1)}$ of
+these fit in a band of half-width one sixteenth of that minimum.
+The chord of their extremes therefore has an interpolation error
+larger than this half-width. If the early chord slopes have range
+$S$, subtract the least slope times $x$. Along connected paths
+the vertical oscillation is at most $n_0$ times $S$ plus twice
+the largest early height per step. Thus $S$ is at least the
+minimum later height divided by $32n_0$. Translate vertically
+and divide by $S$, scaling all heights too. Early ordinates and
+intercepts are bounded by $3n_0$, slopes range from zero to one,
+and the minimum later height is at most $32n_0$.
+Two chords with unit slope difference and spans at least $b$
+give sup distance at least $b/4$ from any affine function.
+
+Take $\omega=(2m/b)^{-\log^2(2m)}$. In a direction interval of
+length $\omega$ with left end $s$, each component of rows linked
+by common sites has oscillation $O(n_0\omega)$ for $Y-sx$,
+where $Y$ is the new ordinate. The early error is $o(\omega)$.
+We claim that each component uses fewer than $m^{2.003}$ sites.
+\ifproofdetails
+Mark the sites of a larger component. For marked fraction $a$,
+at least $pa$ of the flags are marked. Rows with at most $m^\alpha$
+marks account for a fraction $m^{-0.998+o(1)}=o(a)$ or less.
+By the relative rectangle bound, the other rows occupy fraction
+at least $c a^{9/11}$. Each allows interpolation from two marks
+at distance at least $b$. Mark all their neighbors, reaching
+at least $c'a^{9/11}$ of the sites. Repeating from the enlarged
+set gives a constant fraction in $O(1+\log\log m)$ rounds.
+
+To finish, keep marking a row from more than $m^\alpha$ known
+sites, and a site from any known row. Once both fractions are
+bounded below, writing them as $x,y$, the fraction of flags
+between known and unknown vertices is at least
+\[
+                  1-(xy)^p-((1-x)(1-y))^p .
+\]
+This has a positive lower bound until both unknown fractions
+are below a small fixed constant. Ignore at most
+$m^{3+\alpha+o(1)}$ crossing flags unable to effect an update.
+The rectangle bound gives a constant increase on one side.
+If $z$ is the larger unknown fraction and $v$ remains unknown
+on one side after the next round, minimum degree gives
+$(p/2)v\le(vz)^p$. Thus the next maximum is at most $Cz^{11/9}$.
+This reaches zero in $O(1+\log\log m)$ more rounds.
+\else
+Starting with the sites of a larger component, a marked fraction
+$a$ has at least $pa$ of the flags. Rows with at most $m^\alpha$
+marks contribute $o(a)$, so the rectangle bound allows
+interpolation on at least $c a^{9/11}$ of the rows. Repeat on
+their neighbors to reach a constant fraction. Once both marked
+fractions are positive constants, edges between marked and
+unmarked vertices give constant progress away from the endpoints.
+For a small maximum unmarked fraction $z$, the next maximum is
+$O(z^{11/9})$ by the same rectangle bound and minimum degrees.
+\fi
+Each round amplifies the previous error plus twice the early
+error by at most $8/b$. After $O(1+\log\log m)$ rounds the
+oscillation is $o(b)$ throughout, a contradiction.
+
+If the component has $A$ points and $D'$ rows, (WN1) and
+minimum degree give
+\[
+              D'\le m^{o(1)}(A^2/m^3+A/m)\le m^{1.006+o(1)}.
+\]
+Partition the slope axis into half-open $\omega$-bins. In each
+component drop all flags at points of local degree at least
+$m^{0.006}$. The cost is at most
+$O(\sum(D'+(D')^2/m^{0.012}))\le m^{4-0.006+o(1)}$,
+since each row pays once. A closed interval of length $\omega$
+now contains at most $2m^{0.006}$ slopes in any pencil.
+Remove points losing over half their flags at comparable cost
+and keep the original chords.
+
+\input{chapters/06-row-clusters}

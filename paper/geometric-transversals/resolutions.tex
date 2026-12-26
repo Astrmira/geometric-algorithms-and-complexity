@@ -106,13 +106,12 @@ where $\kappa(d)$ is the kissing number. A single integer configuration witnesse
 \lead{Optimization and refutation} With $n$ candidate neighbors in fixed Euclidean dimension $d\ge2$, exact unit-cost optimization at one source requires sum-of-squares degree $\Theta_d(\sqrt n)$ in the worst case. If the system explicitly imposes an infeasible integer budget $K$, level $K+1$ suffices to refute it (Sections~\ref{G12} and~\ref{G15}).
 
 \section*{What these answers leave open}
-\lead{Handbook Problem 2} How many points suffice to meet every convex set containing a fraction $1/R$ of a sample? For the planar worst case, Theorem~\ref{thm:weak-plane} gives, for an absolute $A>1$,
+\lead{Handbook Problem 2} How many points suffice to meet every convex set containing a fraction $1/R$ of a sample? For the planar worst case, Theorem~\ref{thm:weak-plane} gives, for an absolute $\delta>0$,
 \[
   \frac{R(\log R)^4}{(\log\log R)^{7869/4000}}
-    \ll f_2(R)\ll R^{3/2}\log R
-               \sqrt{(\log\log R) A^{\log^*R}} .
+    \ll f_2(R)\ll R^{3/2}(\log R)^{1-\delta} .
 \]
-Here $\log^*R$ counts the binary logarithms needed to reach a value at most one. The powers of $R$ still differ. In space $f_3(R)\le R^2\exp(O(\sqrt{\log(2R)}))$ and in every fixed dimension $d\ge6$ we obtain $f_d(R)\le R^{d-2+o(1)}$ (Theorems~\ref{thm:spatial-weak} and~\ref{thm:two-hidden}).
+The upper bound uses a choice of directions at individual sites and a restriction on near-incidences between points and lines. The powers of $R$ still differ. In space $f_3(R)\le R^2\exp(O(\sqrt{\log(2R)}))$ and in every fixed dimension $d\ge6$ we obtain $f_d(R)\le R^{d-2+o(1)}$ (Theorems~\ref{thm:spatial-weak} and~\ref{thm:two-hidden}).
 
 \lead{How many samples suffice in three dimensions} For balls in $\R^3$, can we prepare a bounded list of $N$-point samples so that, for every $r$, some sample requires at least a fixed positive fraction of $H(N,r)$ hits? Theorem~\ref{thm:cylinder-menu} gives $O(\ln N/\ln\ln N)$ samples with unrestricted precision. Corollary~\ref{cor:precision} rules out a bounded list for sites on $2z=y^2$ with polynomially many bits per coordinate. The question for unrestricted sites remains open.
 

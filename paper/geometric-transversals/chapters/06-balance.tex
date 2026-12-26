@@ -1,86 +1,128 @@
-\lead{Capping the contribution at a start}
-
-Consider one bounded slab $\ell<x<b$, with $s\ge2$ ordered strips. Fix the common
-distribution of the shared partition estimate. For each pair $i=(u,v)$, ordered by
-$x_u<x_v$, let $\rho_i$ be its probability of belonging to one group. Take $u$ as its
-start and the line through the two labels as $L_i$. Ignore zero weights. Write
-$U=\sum_i\rho_i$.
-
-Suppose every hull to be pierced contains a base $pq$ with $x_p<\ell<b<x_q$, selects at
-least $\delta k$ labels above it inside the slab and selects at most $k/(CT)$ per strip.
-Assume the expected number of groups met is at most $C_0r$, and every triangle in the hull
-contains fewer than $h=\eta k/r$ input labels. Here $\delta>0,C_0\ge1$ are fixed, $C$ is
-sufficiently large, $\eta$ sufficiently small and $k/r$ sufficiently large in terms of
-them.
-
-With $D(s)^2=\log(2s)g(s)$, the cost of piercing all these hulls is
+\lead{Choosing directions and piercing points together}
+Consider a slab normalized to $[0,1]$ with $s$ ordered strips.
+Every hull $Q$ under consideration contains a baseline
+$b_Q(x)=s_Qx+b_Q$ across the slab. At least $\beta_0 k$ of its
+selected labels are strictly above the baseline with $0<x_p\le1/2$.
+At most $k/(CT)$ selected labels are in any one strip. Here
+$\beta_0>0$ is fixed and $C$ will be sufficiently large.
+Set
 \[
-                 O_{\delta,C_0}\left(R^{5/4}
-                        +{U r T D(s)^2\over k^2}\right).
+ m=\sqrt R,\qquad L=\log(2m),\qquad
+ u=m/L^\gamma,\qquad W=m^3/L^\gamma .
+\]
+Assume every closed triangle in a candidate hull contains fewer
+than $\eta k/u$ input labels. We will fix small positive $\eta$
+and $\gamma$ in this order.
+
+Apply horizontal concentration to the left half with threshold
+$\lceil\beta_0 k/4\rceil$, at cost $O_{\beta_0}(R^{5/4})$.
+In each remaining hull keep a set $S_Q$ of at least $\beta_0 k/2$
+selected labels in $O_{\beta_0}(T)$ dyadic bins. Split each bin
+$[X,2X)$ into $2^{18}$ equal intervals and assign endpoints uniquely.
+Thus $S_Q$ uses at most $A_0T$ short intervals. For a label $p$
+in a short interval $I$, put
+\[
+ h_Q(p)=y_p-b_Q(x_p),\qquad z_{Qp}=(x_p,y_p-h_Q(p)/2),\qquad
+ C_{Qp}=[s_Q-1000h_Q(p)/x_p,s_Q+1000h_Q(p)/x_p].
+\]
+Every line through $p$ with slope in $C_{Qp}$ dominates the baseline
+throughout $I^+$. Indeed every abscissa there is within
+$101X/2^{18}<x_p/1000$ of $x_p$, and $I^+$ is in the slab.
+
+Take $t=\lfloor\beta_0 k/4\rfloor$. A test $i$ chooses a hull $Q_i$
+and any $t$ labels $T_i$ in $S_{Q_i}$. Abbreviate the corresponding
+data by $h_i,z_{ip},C_{ip}$. A record $e=(p,a)$ serves $i$ if
+$p\in T_i$ and $a\in C_{ip}$. Keep one record for each service
+pattern. For a probability $\mu$ on all the $z_{ip}$, let $g_i(\mu)$
+be the greatest mass of a closed convex quadrilateral in $Q_i$,
+allowing triangles, segments and points. It is continuous in $\mu$
+since there are only finitely many traces. Minimize $\sum_e a_e+b$
+under nonnegativity and
+\[
+                 \sum_{e\text{ serving }i}a_e+b g_i(\mu)\ge t
+                           \qquad\text{for every }i.
+\]
+If this costs at most $tW$ for some $\mu$, a bounded VC dimension
+net at threshold $1/(2W)$ pierces all hulls reaching that
+quadrilateral mass, at cost $O(W\log(2W))$. Every test on any
+remaining hull receives at least $t/2$ from records alone.
+Capping the compatible weight at one per start still gives at least
+$t/2$ across $S_Q$. Either $t$ starts reach one or we can test $t$
+starts below one.
+
+Some short interval receives weight at least $q=t/(2A_0T)$.
+The cap per strip is at most $k/(CT)\le q/(4D_0)$ by choice of $C$.
+Apply the strip estimate on each short interval with its original
+records, each of which is used just once. This branch costs
+\[
+                  O(R^{5/4}+W\log(2W)+WT D(s)^2).
 \]
 
-\emph{Verification.} On the left half of the slab subdivide every dyadic bin of $x-\ell$
-into 128 equal intervals, clipping to that half. Do the same for $b-x$ on the right.
-Assign endpoints uniquely and take closures when using the strip estimate. Every resulting
-interval can be extended by 100 lengths in each direction inside the slab. Apply the
-concentration estimate to the two distance coordinates on the slab with threshold
-$\lceil\delta k/8\rceil$, omitting vacuous families. At cost $O_\delta(R^{5/4})$ each
-missed hull has at least $\delta k/2$ selected labels in at most $A T$ intervals, for a
-fixed $A$. Retain just these labels.
+\lead{The alternative distribution}
+Suppose instead every one of the programs costs more than $tW$.
+Let $P$ consist of $\nu_i\ge0$ summing to $W$ with
+$\sum_{i\text{ served by }e}\nu_i\le1$ for every record $e$.
+The programs are feasible using records alone. Duality and scaling
+down give, for each $\mu$, a vector $\nu\in P$ with
+$\nu\cdot g(\mu)\le1$. To choose the distribution from the same
+weights that it tests, put
+\[
+          \mu_\nu=(tW)^{-1}\sum_j\nu_j\sum_{p\in T_j}\delta_{z_{jp}}.
+\]
+By Brouwer's theorem the continuous map
+$\nu\mapsto\operatorname{proj}_P(\nu-g(\mu_\nu))$ on the nonempty
+compact convex set $P$ has a fixed point $\lambda$. The projection
+inequality gives $(\nu-\lambda)\cdot g(\mu_\lambda)\ge0$ for all
+$\nu\in P$. Hence $\lambda\cdot g(\mu_\lambda)\le1$.
+Drop tests with $g_i(\mu_\lambda)>2/W$. The remaining weights
+sum to at least $W/2$, the record constraints persist, and for
+every remaining test $i$ and every allowed quadrilateral $A\subseteq Q_i$,
+\[
+                 \sum_j\lambda_j\#\{p\in T_j:z_{jp}\in A\}\le2t .
+\]
 
-Fix a hull and a realization of the groups. A pair of retained labels passes if its line
-dominates the base on $[x_p,x_q]$. Failure at $x_q$ puts $v$ inside the triangle $puq$,
-and failure at $x_p$ puts $u$ inside $pvq$. Thus among $m$ retained labels in a group at
-most $2hm$ pairs fail. Put $D=\delta k/(8C_0 r)$ and require $D\ge8$, $h\le D/16$. Use
-groups with $m\ge D$. Each has at least $m^2/4$ passing pairs. Give each such pair weight
-$D/m$, at most one. A single start supplies at most $D$ and a used group supplies at least
-$mD/4$. Smaller groups contain at most $DC_0r=\delta k/8$ retained labels in expectation.
+We will exclude this alternative for a fixed $\gamma>0$ and all
+large $R$. Otherwise take counterexamples with $\gamma\to0$,
+$m\to\infty$, so $u=mL^{o(1)}$ and $W=m^3L^{o(1)}$.
+The proof must retain this precision in the powers of $L$.
 
-Averaging therefore gives total weight at least $\delta kD/16$ with every record bounded
-by its fixed weight $\rho_i$, and each start still supplying at most $D$. Some interval
-has weight at least $W=\delta kD/(16AT)$ from starts. With $C\ge64D_0A/\delta$ each strip
-supplies at most $kD/(CT)\le W/(4D_0)$ there.
-
-Apply the strip estimate to each short interval with the original record weights and the
-strips restricted to that interval. Each record is used only in the interval of its start.
-Its other endpoint need not lie in the interval. The base extends across $I^+$ and the
-passing lines dominate it there. The total additional cost is $O(D(s)^2U/W)$ as claimed.
+\input{chapters/06-angular-sample}
+\input{chapters/06-row-intervals}
+\input{chapters/06-seven-points}
 
 \lead{The recurrence}
+We have proved the first branch for some fixed $0<\gamma<1$.
+Divide into $B$ balanced slabs and, within each, into
+$s=2^{\lceil\log_2(MT^3)\rceil}$ balanced strips. Recurse when
+$k/100$ or more selected labels are in one slab or $k/(CT)$ or
+more in one strip. Otherwise one slab contains at least $k/(3B)$
+of the middle half of the selection in horizontal order. There are
+selected exterior endpoints on both sides of the slab. Their line
+supplies the baseline. Allow both vertical and horizontal reflections,
+so $\beta_0=1/(12B)$ suffices. A strong triangle net at cost
+$O_\eta(RuT)$ gives the required triangle condition on missed hulls.
 
-Choose large constants $B,C,M$ in this order. Subdivide into $B$ bounded vertical slabs of
-balanced population and then into $s$ balanced strips per slab. With
-$T=\lceil\log(2R)\rceil$ and $E=\sqrt{\log(2T)g(T)}$, use
+Choose $B$ large, then the constants of the slab argument,
+then $M$ large. Since $D(s)^2=L^{o(1)}$, the nonrecursive cost is
 \[
- s=2^{\lceil\log_2(MT^3)\rceil},\quad
- r=\lceil\sqrt R\,E\rceil,\quad h=\eta k/r .
+  O(R^{5/4}+RuT+W\log(2W)+WT D(s)^2)
+                              =O(R^{3/2}T^{1-\gamma/2}).
 \]
-For sufficiently large $R$ we have $s\le r$. Replication gives at least $r^2$ labels per
-slab and arbitrarily large $k/r$. Recurse if a selection has $k/100$ or more labels in one
-slab, or $k/(CT)$ or more in one strip. A strong triangle net at cost $O_\eta(RrT)$
-ensures the triangle hypothesis of the capped pair count for missed hulls.
+Allowing for rounding, the $B$ calls at $200R/B$ and $Bs$ calls at
+$2CTR/(Bs)$ have relative coefficients at most
+$200^{3/2}/\sqrt B$ and $(2C)^{3/2}/\sqrt{BM}$ respectively.
+Both are less than a quarter for the indicated choices.
+Parameters at least halve for large $R$. Start on bounded
+parameters with the quadratic estimate. For general finite weights
+use rational approximation within total variation $1/(2R)$ and the
+equal-weight conclusion at $2R$. This proves the upper bound of
+Theorem~\ref{thm:weak-plane} with $\delta=\gamma/2$.
 
-In the middle half of the selected labels in horizontal order, some slab contains at least
-$k/(3B)$ labels. Since no slab contains $k/100$ selected labels, there are selected
-endpoints on both sides outside that slab. The line joining them has at least $\delta k$
-selected labels on one side inside the slab, where $\delta=1/(6B)$. Handle both
-orientations. Use the shared partition estimate with all possible base lines and add its
-guards. For a slab of $N$ labels,
-\[
-             U\le N\lceil N/r^2\rceil/2\le n^2/r^2.
-\]
-Apply the capped pair count. Its constants determine $C,\eta$ once $B$ is fixed. Since
-$D(s)=O_M(E)$, the total nonrecursive cost for fixed constants is
-\[
- O\left(RrT+r^2+R^{5/4}+{R^2 T E^2\over r}\right)
-                    = O(R^{3/2} T E).
-\]
-
-For equal weights the two recursive terms use $B$ calls at parameter $200R/B$ and $Bs$
-calls at parameter $2CTR/(Bs)$, allowing for rounding. As $E$ is nondecreasing, relative
-to $R^{3/2}TE$ the coefficients are at most $200^{3/2}/\sqrt B$ and
-$(2C)^{3/2}/\sqrt{BM}$. Choose $B$ and then $M$ after $C$ so that each is below one
-quarter. The parameters at least halve for large $R$. The elementary quadratic bound at
-bounded parameters completes the induction. Approximate real weights by rational weights
-within total variation $1/(2R)$ and use the equal-weight result at $2R$. This proves the
-upper bound, since $\log(2T)g(T)\ll(\log\log R)g(R)$ for large $R$.
+\ifproofdetails
+\input{chapters/06-pair-alternative}
+\else
+\sources{The \handnote{1667_saving_a_fixed_power_of_the_logarithm_in_planar_convex_weak_nets}{recurrence}
+uses a \handnote{1663_one_distribution_controlling_angular_overlap_and_all_inscribed_quadrilaterals}{single distribution for the two tests}.
+An \derivation{06-pair-alternative}{alternative using pairs in cells}
+gives $O(R^{3/2}T\sqrt{\log(2T)g(T)})$ without the incidence analysis.}
+\fi

@@ -1,0 +1,102 @@
+\lead{An alternative using pairs within cells}
+For comparison, a choice of records by sampling pairs gives
+$O(R^{3/2}T\sqrt{\log(2T)g(T)})$. This proof uses the same forest
+and horizontal concentration estimates. It avoids the use of a
+limit of point--line configurations.
+
+\emph{Shared partition estimate.} In a bounded horizontal coordinate interval consider a
+vertical slab with $N\ge r^2$ labels of distinct abscissae, subdivided into $s\le r$
+vertical strips by lines avoiding the labels. Fix finitely many candidate nonvertical base
+lines avoiding these labels. There are $O(r^2)$ guards and a single distribution of
+partitions into groups of size at most $\lceil N/r^2\rceil$ within individual strips.
+Every convex set missing the guards and containing a whole candidate base across the slab
+meets $O(r)$ groups in expectation.
+
+\emph{Verification.} Enclose the labels and base segments in a rectangle bounded by the
+slab sides. For any probability on the candidates sample $r$ lines independently with
+replacement. Use their arrangement with the strip boundaries, ignoring duplicate lines. In
+each open cell order its points horizontally. Put a vertical wall just after every
+$b=\lceil N/r^2\rceil$-th point with phase uniform in $\{1,\ldots,b\}$. Choose potential
+wall positions in advance by moving each abscissa slightly to the right, preserving all
+candidate sides at its original height, crossing no other abscissa or strip boundary and
+avoiding all proper candidate intersection abscissae. Each wall goes from the cell bottom
+to the cell top.
+
+At a potential wall, order the candidate lines on each side of the given height by
+distance. The expected mass strictly before the first sampled position on each side is at
+most $1/(r+1)$, since the probability of missing a fixed prefix of mass at least $u$ is at
+most $(1-u)^r$. Conditional on the lines the wall is present with probability $1/b$. Hence
+the expected probability-weighted number of crossings of open walls is at most
+$2N/(b(r+1))\le2r$. The finite list of possible partitions with walls is independent of
+the probability. By finite minimax there is a common distribution with expected crossing
+count at most $2r$ for each candidate. Approximate by rational weights with bound $3r$.
+
+Count arrangement intersections with multiplicities, including the rectangle boundary, and
+both endpoints of all new walls. Their total is $O(r^2)$. For any convex set as in the
+statement the number of groups met is bounded by $1+O(r)$ plus the open wall crossings of
+its base and the counted vertices in the set. Indeed, insert the old lines one by one. The
+cells gained at one insertion are bounded by one plus the earlier intersections on its
+trace in the set. A wall that further increases the count meets the set. Vertical
+convexity between that meeting point and the base at the same abscissa gives either an
+open wall crossing by the base or a wall endpoint in the set.
+
+Apply the quadratic bound to the expected counting measure of the vertices with threshold
+$r$, by rational replication. If the total is below $r$ use no guards. This costs $O(r^2)$
+and completes the proof.
+
+\lead{Capping the contribution at a start}
+
+Consider one bounded slab $\ell<x<b$, with $s\ge2$ ordered strips. Fix the common
+distribution of the shared partition estimate. For each pair $i=(u,v)$, ordered by
+$x_u<x_v$, let $\rho_i$ be its probability of belonging to one group. Take $u$ as its
+start and the line through the two labels as $L_i$. Ignore zero weights. Write
+$U=\sum_i\rho_i$.
+
+Suppose every hull to be pierced contains a base $pq$ with $x_p<\ell<b<x_q$, selects at
+least $\delta k$ labels above it inside the slab and selects at most $k/(CT)$ per strip.
+Assume the expected number of groups met is at most $C_0r$, and every triangle in the hull
+contains fewer than $h=\eta k/r$ input labels. Here $\delta>0,C_0\ge1$ are fixed, $C$ is
+sufficiently large, $\eta$ sufficiently small and $k/r$ sufficiently large in terms of
+them.
+
+With $D(s)^2=\log(2s)g(s)$, the cost of piercing all these hulls is
+\[
+                 O_{\delta,C_0}\left(R^{5/4}
+                        +{U r T D(s)^2\over k^2}\right).
+\]
+
+\emph{Verification.} On the left half of the slab subdivide every dyadic bin of $x-\ell$
+into 128 equal intervals, clipping to that half. Do the same for $b-x$ on the right.
+Assign endpoints uniquely and take closures when using the strip estimate. Every resulting
+interval can be extended by 100 lengths in each direction inside the slab. Apply the
+concentration estimate to the two distance coordinates on the slab with threshold
+$\lceil\delta k/8\rceil$, omitting vacuous families. At cost $O_\delta(R^{5/4})$ each
+missed hull has at least $\delta k/2$ selected labels in at most $A T$ intervals, for a
+fixed $A$. Retain just these labels.
+
+Fix a hull and a realization of the groups. A pair of retained labels passes if its line
+dominates the base on $[x_p,x_q]$. Failure at $x_q$ puts $v$ inside the triangle $puq$,
+and failure at $x_p$ puts $u$ inside $pvq$. Thus among $m$ retained labels in a group at
+most $2hm$ pairs fail. Put $D=\delta k/(8C_0 r)$ and require $D\ge8$, $h\le D/16$. Use
+groups with $m\ge D$. Each has at least $m^2/4$ passing pairs. Give each such pair weight
+$D/m$, at most one. A single start supplies at most $D$ and a used group supplies at least
+$mD/4$. Smaller groups contain at most $DC_0r=\delta k/8$ retained labels in expectation.
+
+Averaging therefore gives total weight at least $\delta kD/16$ with every record bounded
+by its fixed weight $\rho_i$, and each start still supplying at most $D$. Some interval
+has weight at least $W=\delta kD/(16AT)$ from starts. With $C\ge64D_0A/\delta$ each strip
+supplies at most $kD/(CT)\le W/(4D_0)$ there.
+
+Apply the strip estimate to each short interval with the original record weights and the
+strips restricted to that interval. Each record is used only in the interval of its start.
+Its other endpoint need not lie in the interval. The base extends across $I^+$ and the
+passing lines dominate it there. The total additional cost is $O(D(s)^2U/W)$ as claimed.
+
+Use $r=\lceil\sqrt R\sqrt{\log(2T)g(T)}\rceil$, the same slab
+and strip thresholds and a triangle net at height $\eta k/r$.
+Apply the partition estimate to all candidate bases, adding
+its guards. In a slab with $N\ge r^2$ labels, ensured by replication,
+$U\le N\lceil N/r^2\rceil/2\le n^2/r^2$. Thus the nonrecursive
+cost is $O(RrT+r^2+R^{5/4}+R^2 T D(s)^2/r)$. With $s$ of order
+$T^3$ the two recursive terms are absorbed as above, proving the
+stated alternative bound.

@@ -147,7 +147,7 @@ Round positive thresholds up, using sufficiently small absolute factors througho
 Otherwise at least $\Omega(K/\log(2M))$ labels have positive heights in one bin $[A,2A)$
 in one of the two charts. At each label in that chart scan eligible indices in increasing
 $d_i$, keeping an index if its slope differs from all retained slopes by more than
-$128d_i$. the exclusion estimate bounds the retained number by $O(M^\xi)$. Register the
+$128d_i$. The exclusion estimate bounds the retained number by $O(M^\xi)$. Register the
 slope search paths of these indices. For every eligible index $i$ there is a registered
 key $a$ on its own slope path with $|a-a_i|\le128d_i$. Thus for $\Omega(K/\log^2(2M))$
 labels we can fix a single $a$ and have $|y-ax-b_i|\le129h_i$. Subdivide the resulting

@@ -11,20 +11,15 @@ Problem~2 in \cite[Section~47.6]{MV17} asks for the order of growth.
 Already in the plane the powers of $R$ in the two estimates differ.
 
 \begin{theorem}[Planar convex sets]\label{thm:weak-plane}
-Use binary logarithms and let $\log^*t$ count the iterations
-needed to reach a value at most one, starting at $t\ge1$.
-Write $\ell_0(t)=t$, $\ell_{i+1}(t)=\log(2\ell_i(t))$ and put
+Use binary logarithms and put
 \[
        \beta=\frac{7869}{4000}=1.96725,\qquad
        G(R)=\frac{(\log R)^4}{(\log\log R)^\beta}.
 \]
-There is an absolute constant $A>1$ such that with $g(t)=A^{\log^*t}$
-we have, for all sufficiently large $R$,
+There is an absolute $\delta>0$ such that for all sufficiently large $R$,
 \[
- R G(R)\ll f_2(R)\ll R^{3/2}\log R\,\sqrt{(\log\log R)g(R)} .
+              R G(R)\ll f_2(R)\ll R^{3/2}(\log R)^{1-\delta}.
 \]
-The function $g$ grows more slowly than every positive power
-of any fixed iterate of the logarithm.
 Restricting the sample to the integer square $[-2^{b_*},2^{b_*}]^2$
 still gives a lower bound $\Omega(R\min\{b_*,G(R)\})$ whenever
 $b_*\ge C\log R$ for a sufficiently large absolute $C$.
@@ -33,11 +28,14 @@ of convex polygons of fractional transversal number at most $R$.
 The upper bound holds for all finitely supported planar probabilities.
 \end{theorem}
 
-The two proofs both use entropy, on opposite sides of the incidence
-relation. To force a large net, we encode many directions with a
-small alphabet and translate several position lists at once. To build
-locate its arrival along a path. The key subdivision merges ordinate
-intervals separately in each column. We give the construction first.
+The lower bound uses a small alphabet to encode directions and
+translates several position lists at once. For the upper bound we
+choose a weighted list of directions at each site. If those lists
+cannot be made short enough, many of the same sites must recur on
+strictly concave chains. We compare the early chains with an
+algebraic configuration and use three points on a later chain to
+contradict the resulting determinant bound. We give the lower
+construction first.
 
 \input{chapters/06-recursive-times}
 \input{chapters/06-tests}

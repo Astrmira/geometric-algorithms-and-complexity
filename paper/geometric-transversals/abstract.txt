@@ -16,7 +16,7 @@ For ellipse axis ratios in any fixed interval of positive length bounded away fr
 
 One sequence in four dimensions attains the optimal order at every threshold for unit balls. We solve Problems 7, 8 and 9 in Chapter 47 of the Handbook of Discrete and Computational Geometry. For n simplices of codimension one in fixed dimension d ≥ 3 with m intersecting d-tuples, we prove the existence of 1/r-cuttings of size O_d(r^(d−1) + m(r/n)^d). For fixed d ≥ 2, the optimal worst-case sample size for estimating all ball frequencies to additive error η is Θ_d(η^(−2d/(d+1)) (ln(1/η))^(d/(d+1))). For relative approximation we disprove the proposed bound under the handbook definition of shallow-cell complexity and prove it under a direct count of shallow traces.
 
-For Problem 2 we bound the planar weak-net function for convex sets between Ω(R (log R)^(4−o(1))) and R^(3/2) (log R)^(1+o(1)). Its order remains open. Rounding with prescribed statistics gives inverse theorems for nets and covers with shared edges.
+For Problem 2 we bound the planar weak-net function for convex sets between Ω(R (log R)^(4−o(1))) and O(R^(3/2) (log R)^(1−δ)) for some absolute δ > 0. Its order remains open. Rounding with prescribed statistics gives inverse theorems for nets and covers with shared edges.
 
 Inscribed simplicial four-polytopes can require a fraction 1 − o(1) of their vertices to meet all facets. In fixed dimensions d ≥ 6 this holds even without simplex facets. The undirected strict navigation budget is strongly NP-complete on planar integer sites even with all distances distinct. In growing dimension we determine the leading integrality gaps for single-source, directed and undirected navigation.
 

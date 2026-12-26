@@ -1,0 +1,130 @@
+\lead{A small algebraic model}
+In $E,W_0,F$ remove sites that lost more than half their uses
+in any one of these intervals, losing a power-saving number
+of flags by the degree bounds. Apply the direction normalization
+with $E,F$ and $b=w$. The second selection rule here uses
+$h=L^{o(1)}$. For the $N$ sites and $J$ rows of this early
+table write $n_0=N+J$. Retain the height notation after scaling.
+We have
+\[
+ \tau\le H_- e^{-G_0},\qquad H_+\le32n_0 e^{-G_0},\qquad
+       \log(1/\omega)\le G_0/m^{0.0003}.
+\]
+The last inequality uses $\omega=(2m/w)^{-\log^2(2m)}$.
+On this table with direction deletions made, apply the cluster
+estimate at $v=\omega$, with residual $\sigma=\tau$. This gives
+genuine gaps greater than $\xi=r^2$ in both lists. Thus, for
+$B=16n_0/\xi$ and $M=\lceil\max(N,J)^{1/3}\rceil$,
+\[
+      \log B\le G_0/m^{0.0002},\qquad
+      M=m L^{o(1)},\qquad A\ge M^4 L^{-o(1)}
+\]
+where $A$ counts the remaining flags. We have $4\tau<\xi^2$.
+Use intervals of radius $2\tau/\xi$ about each slope to cover
+the secants in that row. They are disjoint in a pencil. The
+same holds in the transpose using $(s_i,b_i)$ as points and
+$-x_p$ as slopes. Thus (WN1) and the cut proving it apply in
+both orientations.
+
+For a projective frame $\mathcal F$ of four ordered points send
+them to the three coordinate points and the all-ones vector.
+For three points $a,b,c$, possibly sharing labels with the frame,
+let $D_{\mathcal F}(a,b,c)$ be the absolute determinant of their
+transformed columns, each divided by a component of largest
+modulus. This is independent of representatives and the initial
+coordinate system. Indeed the frame fixes the transformation up
+to a scalar. In the basis of the first three vectors one divides
+the coordinates of a tested point by the corresponding coordinates
+of the fourth.
+
+We use the following assertion, with $\ell=1+\log\log(4M)$.
+For at least $M^3L^{-o(1)}$ sites one can move the points
+in the original affine chart by at most $B^{O(\ell)}\tau$ so
+that for every such choice of seven moved points
+\[
+                 D_{\mathcal F}=0\quad\text{or}\quad
+                 D_{\mathcal F}\ge\exp(-M^{o(1)}).                 \tag{WN3}
+\]
+The bound is uniform over the choices. The hypotheses used are
+the two gap bounds, the coordinate bound $B$, the side and flag
+bounds above and $\tau\le B^{-h\ell}$ with $h\to\infty$.
+The weighting, balancing and infinitesimal argument below adapt
+ideas from Tidor's structural proof \cite{TidorFlags}.
+For the exact configurations see \cite{SolymosiTidor}.
+
+\ifproofdetails
+\input{chapters/06-small-model}
+\else
+Here is how the scales in this assertion arise. Apply the two
+oriented cuts at scales $t=(\log M)^{(5/4)^j/10}$ through $M$.
+A common refinement has at most the sum of the individual
+vertex-copy counts, because each block is consecutive on each
+ordered star after deletion. Simultaneous minimum degree pruning
+gives nested tables with at most $t^{3.01}$ vertices per side and
+minimum degree at least $t^{0.99}$. In a parent table, $t^{2.16}$
+known vertices on one side give at least a constant times
+$t^{2.565}$ vertices on the other with two known neighbors by
+(WN1). Repeating gives more than $t^{2.7}$ known vertices, enough
+to pass to the next parent. Thus joins and meets from one small
+table reach a large subtable in $O(\ell)$ rounds.
+
+On the bottom scale $t=(\log M)^{1/10}$, choose a rectangle
+by the second selection rule. Weight the flags so bounded
+nonnegative tests on opposite sides satisfy the limiting
+$L^{3/2}$ product inequality. After balancing the point vectors,
+the projector entries attain equality in its quadratic variation.
+The cubic variation rules out any surviving infinitesimal
+motion orthogonal to projective transformations. With four
+points fixed this gives an invertible square system of actual
+incidence equations with inverse differential bounded by
+$B^{O(\ell)}$. Its regular root and the subsequent joins and
+meets move the points by at most $B^{O(\ell)}\tau$.
+There are $O(t^3)$ variables, and the expressions for seven
+points have degree at most $2^{O(\ell)}$. Eliminating by a
+cubic deformation gives logarithmic height at most
+$\exp(O(t^3))2^{O(\ell)}=M^{o(1)}$, yielding (WN3).
+\sources{See the \derivation{06-small-model}{cuts, propagation and elimination}
+and the \derivation{06-incidence-variation}{regularity argument}.
+The expanded edition gives both proofs here.}
+\fi
+
+\lead{Seven points on two height scales}
+Return to the early table just before the deletion for genuine
+gaps. Each site used for (WN3) still has $mL^{-o(1)}$ early
+occurrences there. Rows with fewer than $m^{1/2}$ such sites
+together contribute at most $m^{3.5+o(1)}$ flags. Thus some
+center has $m^{1-o(1)}$ remaining long rows. Choose two of
+them with slope gap at least $\omega$. In each choose two
+further sites whose abscissae, together with that of the
+center, have gaps at least $\omega$. Both choices are possible
+by the interval occupancies. These four additional sites are
+distinct by pair uniqueness. Translate the two lines through
+the center and move the four points vertically to them at cost
+at most $2\tau$ each. Each determinant of three of them now has
+modulus at least $\omega^3$, the product of a horizontal gap,
+a horizontal distance to the center and the slope gap.
+
+Use the sites of (WN3) also in $W_0$. As in the argument on
+$F$, discard the first half of their uses in this interval,
+counting these for history. Some row has $m^{1-o(1)}$ remaining
+entries and by (WN2) an entry deviates from the chord of their
+extremes by more than $H_-/16$. The extreme abscissae have
+separation at least $w$. Since this row is within $H_+/100$
+of a line, the determinant of the three original sites has
+modulus between $wH_-/16$ and $H_+/50$.
+
+Apply the displacements of (WN3) to the actual points.
+They are at most $B^{O(\ell)}\tau\le H_-e^{-G_0/2}$.
+The errors in both determinant comparisons are
+$O(n_0(\tau+H_-e^{-G_0/2}))$, negligible relative to both
+$\omega^3$ and $wH_-$. The four moved points therefore give
+a frame $\mathcal F$ with all four minors at least $\omega^3/2$
+in modulus, and the other three have nonzero determinant of
+modulus at most $H_+$. Cofactors give frame matrix and inverse
+norms at most $(n_0/\omega)^{O(1)}$. It follows that
+\[
+                0<D_{\mathcal F}\le(n_0/\omega)^{O(1)}H_+
+                          \le e^{-G_0/2}.
+\]
+This contradicts (WN3) since $G_0\ge m^{1-o(1)}$. Thus the
+alternative distribution is impossible along the proposed sequence.

@@ -1,12 +1,18 @@
 \heading{The upper bound. What a vertical cut needs to remember}
-We use Rubin's division into slabs and short pairs \cite{RubinPlane}.
-The pairing of two points records a line and the strip in which the
-pair starts. For a fixed convex hull, most useful lines have similar
-parameters, but the required accuracy depends on that hull. We will
-mark a forest of parameter squares once, so that the same marks work
-at all accuracies. This requires a one-sided version of
-Theorem~\ref{thm:box-density}. Use $g$ as in
-Theorem~\ref{thm:weak-plane}.
+Use Rubin's subdivision into slabs \cite{RubinPlane}.
+A record specifies a line through a site and the strip containing
+that site. We first show how to convert records into piercing
+points when many of them work for one convex hull. Their useful
+precision may vary from one hull to another. A single forest of
+parameter squares handles all precisions.
+
+Write $\ell_0(t)=t$ and $\ell_{i+1}(t)=\log(2\ell_i(t))$.
+For $t\ge1$ let $\log^*t$ count the logarithms needed to reach a
+value at most one. With an absolute $A>1$ put $g(t)=A^{\log^*t}$.
+This grows more slowly than any positive power of any fixed
+iterate of the logarithm. The following one-sided form of
+Theorem~\ref{thm:box-density} will also be useful in the separate
+question about permutations below.
 
 \begin{lemma}[Entropy of one coordinate]\label{lem:ordered-entropy}
 Take two finite planar probabilities $\mu,\nu$ and weights

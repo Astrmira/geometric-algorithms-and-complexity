@@ -116,6 +116,8 @@ def programs(root=ROOT, *, current=False):
         rows["H2E"] = "experiments/handbook_20261223/position_entropy.py"
         rows["H2G"] = "experiments/handbook_20261223/opposite_grids.py"
         rows["H2I"] = "experiments/handbook_20261223/adaptive_cells.py"
+        rows["H2S"] = "experiments/handbook_20261223/simultaneous_secant_cuts.py"
+        rows["H2T"] = "experiments/handbook_20261223/angular_rows_and_scale_transfer.py"
         rows["H7C"] = "experiments/handbook_20261223/alternating_cuttings.py"
     return rows
 

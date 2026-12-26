@@ -1,0 +1,254 @@
+\lead{A flag law for the bottom table}
+We prove the required regularity directly for real data.
+First choose a probability $\lambda$ on the flags of $H$
+with marginals $\mu,\nu$. We want edge masses at most
+$t^{-4+o(1)}$, vertex masses at most $t^{-3+o(1)}$ and,
+uniformly for $0\le f,g\le1$,
+\[
+             \mathbb E_\lambda fg
+        \le \|f\|_{3/2,\mu}\|g\|_{3/2,\nu}+o(1).                 \tag{WN4}
+\]
+Maximize $t^{-4}\sum_{ij\in H}a_i c_j$ with $0\le a_i,c_j\le b$
+and uniform $L^{3/2}$ norms at most one on the respective sides.
+Write $M_b$ for the maximum. Through $1\le b\le t^{1/8}$
+we have $t^{-o(1)}\le M_b\le t^{o(1)}$. For the upper bound
+use $[0,1]$ and dyadic levels, with level counts at most
+$t^{3+o(1)}u^{-3/2}$ for upper endpoint $u$. In (WN1) the
+mixed term weighted by both endpoints is at most $t^{4+o(1)}$
+per pair of levels and the linear terms at most $t^{3+1/4+o(1)}$.
+Constant weights give the lower bound.
+
+There exist $k\to\infty$ and $1\le b\le t^{1/k}$ such that
+$M_{kb}\le(1+1/k)M_b$. For each fixed $k\ge8$ telescope over
+powers of $k$ up to $t^{1/k}$, then let $k$ grow slowly.
+At a maximizer for $b$ use masses $a_i c_j/(t^4 M_b)$ on flags.
+They and their marginals meet the mass bounds by the degree cap.
+Use as reference measures the uniform ones multiplied by
+$a^{3/2}$ and $c^{3/2}$. Multiply $a,c$ by $f,g$ and divide
+each by the larger of its test's reference norm and $1/k$.
+These weights are feasible at cutoff $kb$. This gives (WN4)
+with the reference measures and error $O(1/k)$. Constant
+tests force both reference masses into $[1-O(1/k),1]$.
+Taking one test constant and the other proportional to
+$1+k^{-1/2}\mathbf1_A$, expansion gives the actual marginal
+on $A$ at most the reference mass there plus $O(k^{-1/2})$.
+Use complements and reverse the two sides to get (WN4).
+
+\lead{Projective normalization and equality in the quadratic variation}
+Represent a point and line by unit columns $u,v$ in the
+directions $(x,y,1)$ and $(-s,1,-b)$, respectively. Directions
+are compared by the sine of their acute angle. Every strip
+$|w^\top u|\le B^{-20}$ with $\|w\|=1$ has mass at most
+$t^{-1+o(1)}$. Indeed rows with one point there cost at most
+the row count in flags. Two such points in a row have unit
+wedge length at least $\xi/(4B^2)$. The projections of $w$
+and the row normal onto their span thus have norms
+$O(B^2(B^{-20}+\tau)/\xi)$. These normals are all this close
+to $w$ projectively. Reading slopes costs at most $O(B^2)$
+on the original charts. All these slopes lie within one window
+shorter than $\xi$ and contribute at most once per site.
+Use the flag mass bound.
+
+Minimize $\mathbb E_\mu\log\|A u\|$ over real determinant-one
+matrices. With $\|A\|=D$ the lower bounds on $\|Au\|$ are
+$D^{-2}$ everywhere and $DB^{-20}$ off one strip. Comparison
+with the identity gives a minimizer with $D\le B^{40}$ and
+$\|A^{-1}\|\le D^2$. Varying on the left by exponentials of
+symmetric traceless matrices gives, after the point change $A$,
+line change $A^{-\top}$ and unit renormalization,
+\[
+               X=uu^\top,\quad Y=vv^\top,\quad
+               \mathbb E X=I/3,\qquad |v^\top u|\le B^{O(1)}\tau .
+\]
+
+Take any joint weak limit of these endpoint data with any
+additional tight finite-dimensional records attached to their
+respective sides. By bounded continuous approximation (WN4)
+holds without error for all bounded nonnegative tests in the
+limit. For centered real $f,g$ with finite third moments use
+$|1+zf|,|1+zg|$ for real $z$ of either sign, bounding their
+product below by the signed product. Truncation permits these
+tests. In the norm expansion the quadratic and cubic coefficients
+are $\mathbb E f^2/4$ and $-\mathbb E f^3/24$, and likewise for
+$g$, by dominated convergence after subtracting lower terms.
+Hence
+\[
+             \mathbb E fg\le(\mathbb E f^2+\mathbb E g^2)/4.
+                                                                  \tag{WN5}
+\]
+This extends to finite second moments. At equality, varying
+this quadratic form in either test shows that the conditional
+mean of $g$ given the first side is $f/2$ and conversely.
+The second moments match, also by polarization for two equality
+pairs. At equality with finite third moments we also have
+$\mathbb E f^3+\mathbb E g^3=0$.
+
+Apply (WN5) entrywise to $X-I/3$ and $-(Y-\mathbb EY)$.
+The sum on the left is $1/3$ by orthogonality and the right
+side is at most $1/3$, with equality only if $\mathbb EY=I/3$.
+All entries give equality. Include the conditional means
+of the opposite projectors on the finite tables among the
+side records. They remain conditional means given the side
+records in the limit, by testing against bounded continuous
+functions. Consequently on the finite tables
+\[
+     \|\mathbb E[Y\mid i]-(I-X)/2\|_2+
+     \|\mathbb E[X\mid j]-(I-Y)/2\|_2=o(1)
+\]
+in marginal mean square using the Frobenius norm, with $i,j$
+denoting the point and line labels.
+
+\lead{Discarding negligible mass}
+Remove vertices of mass below $t^{-6}$ or conditional error
+above $1/100$. They have total mass $o(1)$. Put $\theta=2^{-28}$
+and choose a small fixed $\rho>0$. Remove vertices losing at
+least $1/100$ of their conditional mass, and pairs of remaining
+sets $A,C$ violating
+\[
+       \lambda(A,C)\le\theta(\mu(A)+\nu(C))
+                     \quad\text{when}\quad \mu(A)+\nu(C)\le\rho .
+\]
+Repeat until neither operation applies. Each removal after
+the initial step charges disjoint flags internal to the deleted
+part. At deleted mass $z\le2\rho$ their combined mass lies
+between $\theta(z-o(1))$ and $(z/2)^{4/3}+o(1)$ by (WN4).
+Thus $z=o(1)$, and no step can cross this range since the mass
+added is at most $\rho$ or one vertex mass.
+
+Choose four retained points as frame. In the original unit
+representatives we can choose the second point outside a strip
+whose central plane contains the first, then the third outside
+the strip of their span and the fourth outside the strips of
+all three pair spans. The strip estimate gives these choices.
+All four absolute minors are at least $B^{-O(1)}$ by successive
+projections. Sending the frame to the coordinate points and
+the all-ones vector uses a matrix with it and its inverse
+bounded by $B^{O(1)}$, by cofactors. This also holds in the
+balanced coordinates. In the frame use a largest component
+of each other column to normalize it to one, and keep that
+component fixed for variations.
+
+\lead{The differential in the fixed frame}
+Let $f_e=v_e^\top u_e$ denote the incidence polynomials in
+these frame charts, using the chart columns at the two ends
+of $e$. At the actual coordinates $z$ and for
+$Q=B^{1+\log\log(4t)}$ we claim
+\[
+                     \|w\|_\infty\le Q^{O(1)}\|Df(z)w\|_\infty .
+\]
+Otherwise along a subsequence take $\|w\|_\infty=1$ with
+$\tau,\|Df(z)w\|_\infty\le Q^{-h}$ for $h\to\infty$.
+Transport these velocities to the balanced unit representatives.
+They are tangent to the spheres and bounded by $B^{O(1)}$.
+Their differentiated unit incidence equations have errors at
+most $B^{O(1)}Q^{-h}$. Indeed the incidence reading in the new
+chart is the old reading multiplied by two normalization
+factors, and the factors and their first derivatives are
+bounded by fixed powers of $B$.
+
+On the retained vertices project the velocities orthogonally,
+in the sum of the two marginal squared norms, onto the motions
+\[
+          \big((I-X)A u,-(I-Y)A^\top v\big),\qquad \operatorname{tr} A=0.
+\]
+The projecting matrix has norm at most $B^{O(1)}$.
+To see this, its motion at each of the four retained points
+has norm at most $t^3 B^{O(1)}$ by their masses. Conjugate to
+the frame. The motions at the coordinate points bound all
+off-diagonal entries, and the motion at the all-ones point then
+bounds the differences of the diagonal entries. Use trace zero
+and the condition bounds to return. Subtract this motion on
+the entire table. It changes the differentiated equations by
+at most $B^{O(1)}\tau$ because its two unnormalized terms cancel
+and the radial terms multiply the actual reading.
+
+Write $d$ for the retained norm of the remainder. Suppose
+$d\ge Q^{-h/2}$ along a subsequence. Divide the remainder by
+$d$, obtaining $a,b$ with total squared norm one, and extend
+by zero on deleted vertices. We have $u^\top a=v^\top b=0$
+and on all retained edges
+\[
+                         |v^\top a+b^\top u|=o(1)
+\]
+uniformly. The normalized motions could a priori concentrate
+on vertices of small mass. We exclude this explicitly.
+
+For nonzero $a$ the retained conditional second moment of
+$|v^\top a|$ is at least $0.48\|a\|^2$ in the original
+conditional measure by the conditional error and pruning
+bounds. Thus retained neighbors detecting at least half its
+length have conditional mass at least $1/5$. The reverse holds
+for $b$. Let $P(R)$ be the sum of the two marginal probabilities
+of lengths exceeding $R$. For all large fixed $R_0$ and all
+$R\ge R_0$, a detecting neighbor of a velocity longer than $R$
+has velocity longer than $R/4$. Since $P(R/4)\le16/R^2$,
+the retained set bound gives
+\[
+                              P(R)\le10\theta P(R/4).
+\]
+Iteration gives uniformly bounded sixth moments, as
+$10\theta\,4^6<1$. In particular the squares are uniformly
+integrable.
+
+Take a joint limit including the velocities. It still has total
+squared norm one, is orthogonal to every matrix motion and
+satisfies $v^\top a+b^\top u=0$. The projector conditional
+identities hold given all side records by (WN5).
+Set $F=a u^\top$ and $G'=-v b^\top$. Orthogonality to
+traceless matrix motions and the zero traces give
+$\mathbb EF+\mathbb EG'=0$. Furthermore
+\[
+       \mathbb E\langle F,G'\rangle_{\rm F}
+        =\mathbb E|v^\top a|^2
+        =\tfrac12\mathbb E\|a\|^2
+        =\tfrac12\mathbb E\|b\|^2=1/4 .
+\]
+Apply (WN5) to the centered entries of $F,G'$. With
+$M_0=\mathbb EF$ this gives
+$1/4+\|M_0\|_{\rm F}^2\le(1-2\|M_0\|_{\rm F}^2)/4$.
+Thus both means vanish and each pair of entries gives equality.
+
+Equality pairs form a linear space by positive semidefiniteness.
+Polarize the cubic identity with one entry of the projector
+pair and two entries of the velocity pair. The $I/3$ terms
+cancel by the matching second moments. Thus the expectations
+of $X_{ij}F_{ik}F_{jk}$ and $Y_{ij}G'_{ik}G'_{jk}$ agree for
+all $i,j,k$. Summing gives
+\[
+            \mathbb E\operatorname{tr}(F^\top X F)
+                  =\mathbb E\operatorname{tr}((G')^\top Y G').
+\]
+The left side is zero since $Xa=0$. The right side is $1/2$
+since $Yv=v$. This proves $d<Q^{-h/2}$ eventually.
+
+Each retained vertex now has remainder at most $t^3 Q^{-h/2}$,
+and there are $t^{3-o(1)}$ retained vertices on each side by
+the upper mass bounds. Generate the remaining vertices in $H$
+by the same growth argument as for $G$. At a new vertex use
+two known neighbors. Their original wedge length is at least
+$\xi/(4B^2)$ and hence in balanced coordinates at least
+$B^{-O(1)}$. Their readings against the new unit direction are
+$O(B^{O(1)}\tau)$, so projection to its tangent plane still
+gives a basis there with inverse norm at most $B^{O(1)}$.
+The differentiated equations bound the new remainder by
+$B^{O(1)}$ times the previous maximum plus $B^{O(1)}Q^{-h}$.
+In $O(1+\log\log(4t))$ rounds and on return to the original
+frame the entire remainder is at most $Q^{O(1)-h/2}$.
+At the four fixed frame points the initial variation was zero.
+The same off-diagonal and diagonal argument now makes the
+matrix motion in that frame $o(1)$ at every label. This
+contradicts $\|w\|_\infty=1$ and proves the claimed bound.
+
+\lead{One regular square system}
+There are $2|V(H)|-8$ free coordinates. Choose a full-rank
+square row submatrix $J$ of $Df(z)$ of largest absolute
+determinant. Each other row has coefficients of modulus at most
+one in this basis by row replacement. Thus
+$\|J^{-1}\|_\infty\le Q^{O(1)}$. Write $F_0$ for the selected
+equations. The map $u\mapsto u-J^{-1}F_0(u)$ moves $z$ by
+at most $Q^{O(1)}\tau$, has derivative zero there and has
+second derivative bounded by $Q^{O(1)}$. On the closed ball
+of twice the initial displacement it is a contraction into
+itself with $DF_0$ invertible throughout. At zero displacement
+we already have a regular root. This gives a real regular root
+at distance at most $Q^{O(1)}\tau$, as required.

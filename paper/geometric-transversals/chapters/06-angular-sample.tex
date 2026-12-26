@@ -1,0 +1,143 @@
+\lead{A common sample}
+Select tests independently with probabilities $c\lambda_i$, for a
+small absolute $c>0$. Independently sample labels at rate $\pi=u/k$.
+Write $V_i$ for the sampled labels in $T_i$. A selected test is a
+row and an occurrence of a sampled label on it is a flag.
+There are $\pi t c\sum\lambda_i\gg cWu$ flags in expectation.
+At each sampled label delete both flags in every pair of intersecting
+slope intervals. One interval contains an endpoint of the other.
+At each endpoint the record constraint bounds the total test weight
+by one, so the expected cost is at most $4c^2W\pi t$.
+
+Also keep only vertices of the upper chain of the hull of $V_i$
+and the two baseline endpoints. Both deletions use the original
+sample. If a sampled label is a nonvertex, it is in the hull formed
+without it. The latter event is independent of sampling that label.
+Restoring its sampling only increases the hull. Triangulation and
+the triangle condition therefore bound the expected nonvertex count
+on a selected row by
+\[
+  \pi\,\mathbb E\big|T_i\cap\conv(V_i\cup\{\text{baseline ends}\})\big|
+                      \le \pi(\pi t+1)\eta k/u .
+\]
+With $c,\eta$ sufficiently small the two losses together cost
+less than a quarter of the initial expectation. The surviving
+chains are strictly concave. Each secant is above the baseline
+at both slab ends, so at a participating $p$ its slope differs
+from $s_{Q_i}$ by at most $h_i(p)/x_p$.
+
+\lead{Counting earlier uses}
+For $p,r\in T_i$ let $A$ be the hull of their vertical segments to
+the baseline, allowing $p=r$. For each $q\in T_i$ sum the weights
+of tests $j$ with $q\in T_j$ and $z_{jq}\in A$, writing $M_A(q)$
+for this sum. Since $\sum_{q\in T_i}M_A(q)\le2t$, at most $8t/a$
+labels have $M_A(q)\ge a/4$. Conditional on sampling the endpoints,
+at most $C_1(u/a+L)$ such labels are sampled, except with
+probability $m^{-30}$, by a Bernoulli tail bound. If $M_A(q)<a/4$,
+the expected number of contributing selected tests at $q$ is at most
+$ca/4$, plus at most one conditional on selecting $i$. For integral
+$a\ge C_2L$ its probability of reaching $a$ is at most $m^{-30}$.
+
+Use the first bound only for sampled endpoints and the second for
+sampled triples. For each fixed test conditional on its selection,
+multiply the failure bounds by the sampling probability of the
+distinct labels in the tuple before summing. Thus for
+$1\le a\le\lceil3W\rceil$ the total failure probability per selected
+test is $O((1+u)^3(1+W)m^{-30})$. Sum over tests in expectation.
+With probability tending to one these estimates hold, there are at
+most $3W$ rows and $3m^2u$ sites, and all selected rows have at
+most $2u$ entries. Here $n\le m^2k$. Conditional on the selected
+rows each $|V_i|$ has second moment $O(u^2)$. Cauchy--Schwarz and
+the second moment of the row count bound that of the initial flag
+count by $O(W^2u^2)$. Thus exceptional outcomes contribute $o(Wu)$
+to the initial expectation. Fix a good sample with $\gg Wu$ flags
+after the deletions.
+
+\lead{Secants with a separate interval at each flag}
+On any restriction to $n_0$ points and $j$ rows the flag count satisfies
+\[
+                    A\ll(n_0j)^{2/3}+n_0+j.                    \tag{WN1}
+\]
+It suffices that each flag interval contain the secant slopes
+through that point in that row, with intervals disjoint at a
+shared point. Two points then occur together at most once.
+Intervals in one row meet pairwise. Enlarge slightly preserving
+disjointness and choose one common interior parameter per row.
+For the proof below, perturb for grouping only, keeping the
+secants inside. Use distinct parameters avoiding all dual crossings.
+
+\ifproofdetails
+\input{chapters/06-secant-cut}
+\else
+Dualize $p$ to $\ell_p(z)=y_p-x_pz$. Sample the lines at rate
+$r/n_0$ and use their vertical decomposition. Drop a flag when
+its line is sampled or when a sampled line crosses its segment on
+the flag interval. Each ordered pair is charged at most once.
+Remaining segments in a row meet pairwise, so at the common
+parameter they occupy one gap. For $1\le r\le n_0$, discarding
+also high-conflict cells leaves $O(r^2)$ groups with at most
+$O(n_0/r)$ points each at a loss of at most $A/2+O(r n_0)$.
+Use the second moment bound $O(n'+j'\sqrt{n'})$ for a group
+on $n'$ points and $j'$ rows. Each row contributes once, so
+$r=(j^2/n_0)^{1/3}$ gives (WN1) when in range. Outside the range
+use pair uniqueness on the appropriate side.
+\sources{The \derivation{06-secant-cut}{sampling estimate} includes
+the bound for a fixed query and the two orders used later.}
+\fi
+
+\lead{Locating one common horizontal scale}
+The disjoint intervals at any shared label give
+\[
+          x_p/2\le (b_i-b_j)/(s_j-s_i)\le2x_p
+\]
+for the slopes and intercepts of the baselines. Sort the rows
+separately by slope and by intercept, breaking ties and making $r$
+balanced rank blocks in each order. Between consecutive blocks take
+a boundary value. In row $i$ list the positive finite ratios
+$z=|b_i-b_*|/|s_i-s_*|$ using all pairs of boundary values.
+Include every dyadic bin meeting $[z/4,4z]$.
+
+At one point take three rows in distinct blocks of both orders.
+Choose the extreme row $i$ farther in slope from the middle one,
+and call the gap $D$. Use boundaries between the other two rows.
+The orders are opposite. The distances to these boundaries are in
+$[D,2D]$ and $[x_pD/2,4x_pD]$, respectively. Thus row $i$ lists
+the bin of $x_p$. In the bipartite graph between the two block
+lists, flags missing their bin at $p$ therefore have matching
+number at most two. Assign them to at most four blocks using the
+ends of a maximal matching. With $N,J$ total sites and rows,
+the sum of point counts over assigned blocks is at most $4N$.
+By (WN1) the number of misses is
+$O((NJ)^{2/3}r^{-1/3}+N+J)$.
+
+Take $r=L^{o(1)}$ large enough to retain half the flags. Keep a
+most frequent listed bin per row, from at most $O(r^2)$ bins.
+There remain $m^4L^{-o(1)}$ flags and both sides are disjoint
+across the bins. Omit bins contributing at most twice the linear
+terms of (WN1). The remaining counts $A_d$ have
+$\sum A_d^{3/4}\ll\sum (N_dJ_d)^{1/2}\le\sqrt{NJ}$.
+Hence some bin $[X,2X)$ retains $m^4L^{-o(1)}$ flags.
+
+In that bin row heights have ratio at most two, by secant comparison
+at the two slab ends. Keep a largest group per row in intervals
+of ratio $1.005$, with minimum $H_i$. Order the rows by increasing
+$H_i$, allowing ties. Drop rows shorter than half the average
+and truncate the others to that half rounded down. By (WN1) and
+the row cap we have $m^3 L^{o(1)}$ rows and as many sites up to
+the same factors, with row length $mL^{o(1)}$.
+Under $x\mapsto(x-X)/X$ each row is within $H_i/100$ of its
+baseline translated up by $H_i$. All secant slopes are within
+$10H_i$ of its direction, and these intervals remain disjoint
+at shared sites.
+
+For any affine band of half-width $v$ and integer $a\ge1$,
+consider sites of a row in the band having at least $a$ earlier
+uses at heights $H_j\ge16v$. The number of these sites is
+\[
+                              O(uL/a+L).                           \tag{WN2}
+\]
+Indeed take the trapezoid $A$ defined by their extreme sites.
+Every counted shift lies above the current baseline since
+$h_j(q)\le1.005H_i$. It lies below the upper chord because the
+shift is at least $8v$. The two sampling estimates give
+$O(u/a+L)$ when $a\ge C_2L$. For smaller $a$ use the row cap.

@@ -1,0 +1,148 @@
+\lead{Keeping the cuts simultaneous}
+We prove (WN3). Trim high degrees and use the second selection
+rule on the table with genuine gaps. This gives a graph $G$
+with relative rectangle exponent $p=11/20$, side sizes
+$M^3L^{o(1)}$ and flag count $A_G=\Delta M^4$, where
+$\Delta=L^{o(1)}$. Pad to $M^3$ vertices per side with isolates
+for the cuts only. Put
+\[
+       t_*=(\log M)^{1/10},\qquad
+       t_j=t_*^{(5/4)^j}\le M,\quad j\ge0,\qquad K_j=K_0+10j .
+\]
+Fix the two star orders once for all scales using the preselected
+parameters of the two representations in (WN1).
+
+At scale $t=t_j$ apply the cut proving (WN1) to the transpose
+with parameter $R'=M/t$ and conflict threshold factor $K=K_j$.
+Each original site goes to just one group. Each of $O((R')^2)$
+groups uses at most $2Mt^2$ sites and $KM^2t$ rows. Within
+each apply the cut in the original orientation, again at $R'$.
+There result $O((M/t)^4)$ blocks with at most $2Kt^3$ vertices
+per side. The total loss at this scale is at most
+\[
+                  C\big((K+1)M^4/t+e^{-K/2}A_G\big).
+\]
+Indeed, in either cut delete singletons on the unsampled
+side first. With $n'$ vertices on the sampled side the remaining
+edge count is at most $(n')^2$ by pair uniqueness. Thus sampling
+and crossings cost $O(R'n')$, also covering deletion of the
+whole group if $n'<R'$. In the second cut these $n'$ sum to
+at most $M^3$. The singletons there cost at most
+$O((R')^2 KM^2t)=O(KM^4/t)$. Use the fixed-query estimate for
+the exponential terms and choose the loss and block bounds
+simultaneously as in (WN1).
+
+At one site, block names are consecutive among survivors in
+the second cut since the first cut assigns it to one group.
+On a row the first cut gives consecutiveness, and the second
+assigns the row to one block within each first group.
+Intersect the surviving flag sets at all levels. At stage $j$
+group by the tuple of names from all levels $i\ge j$.
+Along an ordered star each tuple change requires a change of
+some name, and the number of runs of that name is just the
+number of its different values. This remains true under any
+further deletions. Thus the number of nonempty vertex copies
+at stage $j$ is at most
+\[
+       C M^4\sum_{i\ge j}K_i/t_i\ll M^4(1+j)/t_j .
+\]
+Here a copy is a vertex together with one of its incident tuples.
+
+Add a root containing all surviving flags, at scale $M$.
+Whenever a copy at scale $t$ has positive degree below
+$t^{0.99}$ delete all its remaining flags everywhere.
+Also enforce minimum degree $c\Delta t_*$ at the bottom.
+Each copy pays at most once, with total cost
+\[
+ O\left(M^4\left(M^{-0.01}+
+          \sum_j(1+j)t_j^{-0.01}+c\Delta\right)\right).
+\]
+The sum is $O(t_*^{-0.01})=o(\Delta)$. With $K_0$ large
+and $c$ small the cuts and pruning together leave at least
+half of $A_G$. Follow any surviving flag through the nested
+groups. At each scale $t$ the side sizes are at most $t^{3.01}$
+and at the bottom at most $O(t_*^3)$.
+
+\lead{Two rounds per scale}
+In a round add every vertex with at least two neighbors known
+at the start. In a parent at scale $t$, suppose $u\ge t^{2.16}$
+vertices on one side are known. On the opposite side let $v$
+count vertices with two such neighbors. Between the two sets
+are at least $ut^{0.99}-t^{3.01}\ge ut^{0.99}/2$ flags.
+By (WN1), $v\gg\sqrt u\,t^{1.485}$. Two rounds therefore give
+successive lower bounds of constant multiples of $t^{2.565}$
+and $t^{2.7675}$. Starting with at least $t_*^{2.7}$ known
+vertices on a side of the bottom group suffices, since
+$2.7(4/5)=2.16$. The last scale jump to the root is no larger.
+This gives at least $M^{2.7}$ vertices on one side in
+$O(\ell)$ rounds. Finish in $G$ by the growth argument in the
+direction normalization, using two known neighbors for both
+updates. Indeed the flags at vertices with just one known
+neighbor cost at most $2M^3$, negligible compared with the
+known incidence count from fraction $M^{-0.3}$ onwards.
+The small unknown fractions obey the same $11/9$ power bound.
+
+At the bottom write $t=t_*$. Both sides have size $t^{3+o(1)}$,
+since the minimum degree is at least $c\Delta t=t^{1-o(1)}$
+and (WN1) bounds the total. In detail for $u\le v$ the two
+sizes, $t^{1-o(1)}v\ll(uv)^{2/3}+u+v$ implies
+$u\ge t^{3-o(1)}$. The flag count is $t^{4+o(1)}$.
+Trim high degrees and apply the second selection rule once
+more to obtain $H$ of the same orders with maximum degree
+$t^{1+o(1)}$ and relative rectangle exponent $11/20$.
+
+\input{chapters/06-incidence-variation}
+
+\lead{Propagation and height}
+Take the regular root just obtained on $H$. Return to the
+original coordinates for error estimates. To recover each next
+vertex take the cross product of its two known neighbors.
+The reference unit columns have wedge length at least
+$\xi/(4B^2)$ by the gaps. Their normalized cross product is within
+$B^{O(1)}\tau$ of the true target in projective distance, by
+solving the two readings in their span. Perturbing the inputs
+by at most $\epsilon$ adds $B^{O(1)}\epsilon$ to the error.
+In $O(\ell)$ rounds all inputs stay independent and all resulting
+affine errors are at most $B^{O(\ell)}\tau$. Only the two ends
+need changes of chart. Carry out the algebraic operations in
+the chosen frame, using homogeneous cross products with no
+intermediate divisions. In particular the real model used here
+is the same one for every choice of seven points.
+
+The square system $F(Z)=0$ has $d=O(t_*^3)$ variables, degree
+at most two and bounded integer coefficient one-norms. An
+unfolded expression for each generated column has at most
+$q=2^{O(\ell)}$ leaves. By the formula for the frame invariant
+the signed test before absolute value is $U/V$ evaluated at
+the root, with $V\ne0$ and with degrees and logarithmic
+coefficient one-norms at most $Cq$. This uses a bounded number
+of rational operations after the cross products, with choices
+of nonzero components made on the model.
+
+For either polynomial $U$ or $V$, here denoted by $P$, deform
+to $s Z_i^3=F_i(Z)$. The regular root gives a branch near $s=0$
+by the implicit function theorem. Multiply each of the $3^d$
+monomials of individual degrees below three by $P$. Reduce in
+a fixed order replacing each $Z_i^3$ by $F_i/s$. Every step
+lowers total degree, hence each branch uses at most
+$k=2d+\lceil Cq\rceil$ steps. Clearing denominators by $s^k$
+gives a matrix $M_P(s)$ of integer polynomials whose row
+coefficient one-norms are at most $\exp(O(d+q))$.
+At the deformed root the monomial vector, including a constant
+one, is an eigenvector with eigenvalue $s^k P$. Thus in
+\[
+                       \det(s^k X I-M_P(s))
+\]
+the coefficient of the lowest nonvanishing power of $s$ is a
+nonzero integer polynomial vanishing at the original value of
+$P$. The determinant is nonzero by its top power of $X$.
+The log coefficient bound is $O(3^d(d+q+1))$ by expansion.
+Remove zero-root factors and use the elementary root bound in
+both directions. For a nonzero numerator the resulting absolute
+quotient is at least
+\[
+             \exp\big(-\exp(O(t_*^3))2^{O(\ell)}\big)
+                               =\exp(-M^{o(1)}).
+\]
+This proves (WN3). No denominator estimate for a frame in the
+original real coordinates enters this last bound.
