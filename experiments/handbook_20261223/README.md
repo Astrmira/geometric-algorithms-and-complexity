@@ -456,6 +456,7 @@ $$
 | [cluster_extreme_pairs.py](cluster_extreme_pairs.py) | 1712–1713　分量端点对、带误差割线、单行分配和跨段的指数余量 |
 | [common_unit_and_projective_bins.py](common_unit_and_projective_bins.py) | 1714–1715　同一对数单位下的高度门槛、分母取整、历史分批和区间抽稀 |
 | [alternating_entropy_chain.py](alternating_entropy_chain.py) | 1716　交替抽样的有理反读等式、熵增量及维数门槛 |
+| [projective_mass_iteration.py](projective_mass_iteration.py) | 1717–1718　交替小球的有理余量、扇区、独立抽样与保序仿射图 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 

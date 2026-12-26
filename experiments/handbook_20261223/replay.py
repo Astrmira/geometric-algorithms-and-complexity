@@ -81,7 +81,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "opposite_translation_and_outer_chords",
          "cluster_extreme_pairs",
          "common_unit_and_projective_bins",
-         "alternating_entropy_chain")
+         "alternating_entropy_chain",
+         "projective_mass_iteration")
 
 
 def main():
