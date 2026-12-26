@@ -1,23 +1,24 @@
-\lead{Excluding a short list of distance bins}
+\lead{Recognizing a horizontal scale}
+The cost of choosing one abscissa bin depends on how many bins
+a hull uses. We will need a short list of bins for each line, with
+a bound on the incidences that escape all the lists. The list length
+will depend on the number of rank blocks even when there are many
+more lines. Write $[x]=\lfloor\log_2 x\rfloor$.
 
-We give the horizontal concentration argument to keep track of the number of distance bins
-independently of coordinate precision. In the next two estimates only, for $s>0$ write
-$[s]=\lfloor\log_2 s\rfloor$.
-
-\emph{Exclusion estimate.} Fix $M\ge2$ indexed lines $a_i x+b_i$ and a constant $0<\xi<1$.
-For each index there are three lists $X_i,D_i,B_i$ of $O_\xi(\log M)$ integers. At any
-point $(x,y)$ with $x>0$ write
+Fix $M\ge2$ indexed lines $a_i x+b_i$, $0<\xi<1/2$ and an
+integer $2\le r\le M$. Order the indices first by slope and
+separately by intercept. Break ties consistently and split each
+order into $r$ consecutive blocks with sizes differing by at most one.
+At $(x,y)$ with $x>0$ put
 \[
-  z_i=a_i,\quad w_i=(y-b_i)/x,\quad h_i=y-a_ix-b_i,\quad
-  d_i=h_i/x .
+   z_i=a_i,\quad w_i=(y-b_i)/x,\quad h_i=y-a_i x-b_i,\quad d_i=h_i/x.
 \]
-Use only $h_i>0$ with $[x]\notin X_i$.
-
-\begin{enumerate}
-\item A subfamily with $|z_i-z_j|>128\max(d_i,d_j)$ for every distinct pair has size $O_\xi(M^\xi)$.
-\item If also $[d_i]\notin D_i$ and $[h_i]\notin B_i$, the same bound holds for pairwise
-disjoint $[z_i,w_i]$.
-\end{enumerate}
+\emph{Rank estimate.} From the lines and $r$ alone we can choose
+sets $X_i$ of $O_\xi(\log r)$ integers with the following property.
+Consider indices with $h_i>0$, $[x]\notin X_i$ and
+$|z_i-z_j|>128\max(d_i,d_j)$ for every distinct pair.
+If they occupy different blocks in each order, there are
+$O_\xi(r^\xi)$ indices.
 
 \emph{Verification.} We need a binary tree estimate. For $\alpha\in(0,1)$ there is
 $C_\alpha$ such that for any two probability vectors $p,q$ on two children,
@@ -33,51 +34,81 @@ $\eta^\alpha<\alpha e/2$. If a probability exceeds $1-\eta$ its child contribute
 $1-\alpha e$ and the other at most $\eta^\alpha$. In the remaining case take
 $C_\alpha\log^2(1/(1-\eta))\ge\log2$.
 
-For two measures each of mass at most $M$ on the same binary tree, let $S$ be the path sum
-of the products of their two logarithmic mass drops at each step. Multiplying
-\eqref{eq:S3} down the tree gives
+For two measures of mass at most $r$ on the same tree, let $S$
+be the path sum of the products of their logarithmic mass drops.
+Multiplying \eqref{eq:S3} down the tree gives
 \[
-                \sum \exp(-C_\alpha S)\le M^{2\alpha}               \tag{S4}\label{eq:S4}
+            \sum\exp(-C_\alpha S)\le r^{2\alpha}                \tag{S4}\label{eq:S4}
 \]
-over any antichain of nodes each carrying at least one unit of each measure.
+over any antichain of nodes of mass at least one for both measures.
 
-Write $\mu,\nu$ for the counting measures on the slopes and intercepts, respectively, and
-$\nu'$ for the image of $\nu$ under $b\mapsto(y-b)/x$. For a unit or larger atom $z$ of a
-measure $\sigma$ put
+Put mass $r/M$ per index on the slopes and intercepts to get
+$\mu,\nu$. Write $\nu'$ for the image of $\nu$ under
+$b\mapsto(y-b)/x$. With $\sigma^+(A)=\max(1,\sigma(A))$ put
 \[
- A_{\sigma,z}^{(b)}(j)
-    =\log{\sigma([z-2^{j+2},z+2^{j+2}])\over
-               \sigma([z-2^{j-b-1},z+2^{j-b-1}])}.
+ A_{\sigma,z}^{(b)}(j)=\log
+ \frac{\sigma^+([z-2^{j+2},z+2^{j+2}])}
+      {\sigma^+([z-2^{j-b-1},z+2^{j-b-1}])}.
 \]
-Its sum over integral $j$ is at most $(b+3)\log M$ by telescoping. Define
+Its sum over $j$ is at most $(b+3)\log r$ by telescoping.
+Use
 \[
  E_i(k)=4\sum_{t\ge1}2^{-t}\sum_j
        A_{\mu,a_i}^{(t+1)}(j) A_{\nu,b_i}^{(t+2)}(j+k+1).
 \]
-Summing first over $k$ and then over $j$ gives $\sum_k E_i(k)=O(\log^2 M)$. Set
-$\alpha=\xi/8$, $\kappa=\xi/(32 C_\alpha)$ and exclude in $X_i$ those $k$ with
-$E_i(k)>\kappa\log M$.
+The sum over $k$ is $O(\log^2 r)$. Choose $\alpha=\xi/16$ and
+$\kappa>0$ with $2\alpha+8C_\alpha\kappa\le\xi/4$. List in $X_i$
+all $k$ with $E_i(k)>\kappa\log r$.
 
-To see the role of this sum, use a finite range of dyadic lengths with a common shift
-uniform over the largest period. At the step to cells of length $2^j$, take the
-logarithmic mass drop for the atom $z_i$ under $\mu$ and for $w_i$ under $\nu'$, each on
-its own path. If the smaller distance to a cell boundary lies in $[2^{j-t-1},2^{j-t})$,
-the two drops are bounded by the two $A$ terms above for $k=[x]$. Indeed each parent fits
-inside its outer centered interval and each child contains the inner interval, converting
-the second coordinate back by the scale factor $x$. The event has probability at most
-$4\cdot 2^{-t}$. Thus the expected sum of products is at most $E_i(k)$.
+Shift a finite range of dyadic lengths uniformly over the largest
+period. At a step to length $2^j$ take the logarithmic mass drops
+for $z_i$ under $\mu$ and $w_i$ under $\nu'$, each on its own path,
+using the floor of one for every mass. If the smaller distance
+to a child boundary is in $[2^{j-t-1},2^{j-t})$, an event of
+probability at most $4\cdot 2^{-t}$, the two drops are bounded
+by the two $A$ terms for $k=[x]$. Each parent fits inside its
+outer centered interval and each child contains the inner one,
+with distances in the second coordinate multiplied by $x$ when
+returning to intercepts. Thus the expected sum of products is at
+most $E_i([x])$.
 
 For a separated family select a length in $[16d_i,32d_i)$ for each interval. Take the
 largest length of the tree greater than sixteen times the span of all endpoints and
 include all selected lengths. With probability at least $15/16$ the endpoints have a
 common root. Each interval fits in a cell of its own selected length with probability at
-least $15/16$. For each index the sum of products is at most $8\kappa\log M$ except with
+least $15/16$. For each index the sum of products is at most $8\kappa\log r$ except with
 probability at most $1/8$. Some shift therefore retains at least three quarters of the
 family satisfying all three requirements. Their cells form an antichain by separation. The
-two paths coincide through each such cell. By \eqref{eq:S4} the retained size is at most
-$M^{2\alpha+8C_\alpha\kappa}=M^{\xi/2}$.
+two paths agree up to the selected cell. On the retained paths
+an antichain of cells with both masses at least one has size at
+most $r^{\xi/4}$ by \eqref{eq:S4}, since no floor was active up
+to these cells. When $r=M$ this already counts all retained cells.
 
-For the second claim exclude in $D_i$ the indices $j$ where the $\mu$-mass about $a_i$ at
+For general $r$ follow these paths only while both masses are
+at least $r^{\xi/4}$. The leaves of this subtree satisfy the same
+antichain bound. At a first exit, one mass is below $r^{\xi/4}$.
+The corresponding ranks form a consecutive interval of fewer than
+$M r^{-1+\xi/4}$ indices. It meets at most $2+2r^{\xi/4}$ blocks.
+This also handles a root below the threshold. First exits of mass
+at least one in both coordinates form an antichain, so their total
+cost is $O(r^{\xi/2})$.
+
+For any other first exit one mass is below one, allowing at most
+four indices. Its logarithmic drop with the floor is at least
+$(\xi/4)\log r$, so the other drop is at most $32\kappa/\xi$.
+For large $r$ the second mass must be above one, since otherwise
+the product alone exceeds the budget. A sibling continuing in
+the subtree thus retains at most $1-2^{-32\kappa/\xi}$ of this
+second measure. Along any path to a leaf there are only
+$O_\xi(\log r)$ such drops for either measure. Exits without a
+continuing sibling occur at most twice per leaf. This proves
+the rank estimate, with bounded $r$ immediate from the block count.
+
+\emph{Disjoint intervals.} For $r=M$ we also allow disjoint
+$[z_i,w_i]$ in place of the stronger separation above, provided
+we exclude $O_\xi(\log M)$ additional values of $[d_i]$ and $[h_i]$
+per index. Denote these lists by $D_i,B_i$.
+Exclude in $D_i$ the indices $j$ where the $\mu$-mass about $a_i$ at
 radius $2^{j+22}$ is at least twice that at radius $2^{j-15}$. Use $\nu,b_i$ for $B_i$.
 Each list has at most $37\log_2 M$ entries. Off these lists the mass at radius $2^{20}d_i$
 is less than twice the mass at radius $2^{-14}d_i$, for $\mu$ at $z_i$ and $\nu'$ at
@@ -93,7 +124,7 @@ from the interval $j$, since their intervals are disjoint. Hence at least one me
 these nested balls drops by a factor of two. Their product decreases from at most $M^2$ to
 at least one. This proves depth $O(\log M)$ for the enlargements. Color them greedily by
 left endpoints into that many disjoint families. Each color satisfies separation, so the
-first estimate with its spare exponent proves the second claim.
+bound $O_\xi(M^{\xi/4})$ for separated families at $r=M$ proves the claim.
 
 \lead{Horizontal concentration}
 
@@ -123,7 +154,7 @@ least as high as the base. Choose a common vertex by counting. Equality loses at
 labels by general position. All triangle vertices form the required list, which may be
 padded to size two.
 
-Apply the exclusion estimate with $\xi=1/32$ in the original coordinates and after
+Apply the preceding estimates with $\xi=1/32$ in the original coordinates and after
 $(x,y)\mapsto(1/x,y/x)$, which maps segments to segments in the positive half-plane. In
 the latter chart slopes and intercepts exchange roles and heights become $h_i/x$. Exclude
 both horizontal lists for the chosen index, converting each reciprocal bin into at most
@@ -134,7 +165,7 @@ query, their two search paths of length $O(\log(2M))$ meet at a key between the 
 allowing equality. Use the first separating or terminating comparison.
 
 For labels off both remaining lists $D_i,B_i$, pierce the eligible slope intervals at each
-label by the minimum-right-endpoint rule in the exclusion estimate. This takes $O(M^\xi)$
+label by the minimum-right-endpoint rule in the preceding estimates. This takes $O(M^\xi)$
 keys per label. For a chosen slope $a$ put $b=y-ax$. Whenever this key pierces an interval
 for $i$, both $a\ge a_i$ and $b\ge b_i$. Register all pairs of search path keys for $a,b$
 at the label. Some registered pair lies on the two paths for $a_i,b_i$ with each
@@ -147,7 +178,7 @@ Round positive thresholds up, using sufficiently small absolute factors througho
 Otherwise at least $\Omega(K/\log(2M))$ labels have positive heights in one bin $[A,2A)$
 in one of the two charts. At each label in that chart scan eligible indices in increasing
 $d_i$, keeping an index if its slope differs from all retained slopes by more than
-$128d_i$. The exclusion estimate bounds the retained number by $O(M^\xi)$. Register the
+$128d_i$. The rank estimate bounds the retained number by $O(M^\xi)$. Register the
 slope search paths of these indices. For every eligible index $i$ there is a registered
 key $a$ on its own slope path with $|a-a_i|\le128d_i$. Thus for $\Omega(K/\log^2(2M))$
 labels we can fix a single $a$ and have $|y-ax-b_i|\le129h_i$. Subdivide the resulting

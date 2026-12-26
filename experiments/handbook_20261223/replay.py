@@ -63,7 +63,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "cubic_entropy_and_incidence_spectrum",
          "digit_routing_and_substitution_trees",
          "ancestor_intervals", "opposite_grids", "adaptive_cells", "simultaneous_secant_cuts",
-         "angular_rows_and_scale_transfer")
+         "angular_rows_and_scale_transfer", "one_sided_angular_windows",
+         "floored_rank_cuts")
 
 
 def main():

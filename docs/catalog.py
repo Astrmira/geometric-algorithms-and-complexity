@@ -118,6 +118,8 @@ def programs(root=ROOT, *, current=False):
         rows["H2I"] = "experiments/handbook_20261223/adaptive_cells.py"
         rows["H2S"] = "experiments/handbook_20261223/simultaneous_secant_cuts.py"
         rows["H2T"] = "experiments/handbook_20261223/angular_rows_and_scale_transfer.py"
+        rows["H2U"] = "experiments/handbook_20261223/one_sided_angular_windows.py"
+        rows["H2V"] = "experiments/handbook_20261223/floored_rank_cuts.py"
         rows["H7C"] = "experiments/handbook_20261223/alternating_cuttings.py"
     return rows
 

@@ -116,31 +116,5 @@ original hulls. This permits arbitrarily large $n$ for fixed $R$.
 Write $T=\lceil\log(2R)\rceil$.
 
 \input{chapters/06-groups}
-\ifproofdetails
 \input{chapters/06-bins}
-\else
-\lead{Concentration in horizontal distance}
-For $N$ labels of positive distinct abscissae in general position and
-$1\le K\le N$, put $R_0=\max(2,N/K)$. At cost $O(R_0^{5/4})$ we
-can ensure that in each missed hull all but fewer than $K$ of its
-labels occupy $O(\log(2R_0))$ dyadic abscissa bins. This is uniform in
-the precision of the coordinates.
-
-Here is the idea of the estimate. Cap each bin at
-$\lfloor K/(C\log(2R_0))\rfloor$. When the capped counts still add to
-$K$, approximate the lower chord of a selection by one of
-$O(R_0^2\log^2(2R_0))$ lines using a triangle net in the dual plane.
-Use also the chart $(x,y)\mapsto(1/x,y/x)$ to exchange slopes and
-intercepts. The exceptional horizontal bins for a line are those in
-which the two logarithmic drops of local mass have a large correlation.
-Their number is $O(\log(2R_0))$, so the cap controls all of them.
-Off those bins, randomly shifted dyadic trees bound the number of
-separated slope intervals at a site. Searching the slope and
-intercept lists then supplies one line hitting many downward segments
-in the hull, or one slope at which many such segments have comparable
-heights. A rank bisection in that direction suffices in the latter
-case.
-\sources{See the \derivation{06-bins}{exclusion and concentration estimates}
-for the product of the two mass drops and the rank count.}
-\fi
 \input{chapters/06-balance}

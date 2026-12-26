@@ -104,6 +104,8 @@ E11 证明下界所需的实例，E14 枚举上界所需的组合对象，适用
 | <a id="h2i"></a>H2I | 逐列合并的同格区间、移动与价格增量 | [adaptive_cells.py](../experiments/handbook_20261223/adaptive_cells.py) | [R06P](../docs/results.md#r06p) |
 | <a id="h2s"></a>H2S | 双向割线切分、低度修剪与七点标架 | [simultaneous_secant_cuts.py](../experiments/handbook_20261223/simultaneous_secant_cuts.py) | [R06P](../docs/results.md#r06p) |
 | <a id="h2t"></a>H2T | 方向与截距秩、变分条件、抽样和跨段横距 | [angular_rows_and_scale_transfer.py](../experiments/handbook_20261223/angular_rows_and_scale_transfer.py) | [R06P](../docs/results.md#r06p) |
+| <a id="h2u"></a>H2U | 高度前缀与退化梯形、两种坐标下的单侧方向 | [one_sided_angular_windows.py](../experiments/handbook_20261223/one_sided_angular_windows.py) | [R06P](../docs/results.md#r06p) |
+| <a id="h2v"></a>H2V | 秩块阈值、参数树标记与对偶切分的两侧规模 | [floored_rank_cuts.py](../experiments/handbook_20261223/floored_rank_cuts.py) | [R06P](../docs/results.md#r06p) |
 | <a id="h7c"></a>H7C | 单纯形细分的面偶、标记与放大估计 | [alternating_cuttings.py](../experiments/handbook_20261223/alternating_cuttings.py) | [R17Z](../docs/results.md#r17z) · [R17A](../docs/results.md#r17a) |
 
 ## 其他实验

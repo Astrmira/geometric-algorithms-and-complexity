@@ -16,9 +16,9 @@ Use binary logarithms and put
        \beta=\frac{7869}{4000}=1.96725,\qquad
        G(R)=\frac{(\log R)^4}{(\log\log R)^\beta}.
 \]
-There is an absolute $\delta>0$ such that for all sufficiently large $R$,
+There is an absolute $0<\delta<1/2$ such that for all sufficiently large $R$,
 \[
-              R G(R)\ll f_2(R)\ll R^{3/2}(\log R)^{1-\delta}.
+              R G(R)\ll f_2(R)\ll R^{3/2}(\log R)^{1/2-\delta}.
 \]
 Restricting the sample to the integer square $[-2^{b_*},2^{b_*}]^2$
 still gives a lower bound $\Omega(R\min\{b_*,G(R)\})$ whenever
@@ -28,14 +28,16 @@ of convex polygons of fractional transversal number at most $R$.
 The upper bound holds for all finitely supported planar probabilities.
 \end{theorem}
 
-The lower bound uses a small alphabet to encode directions and
-translates several position lists at once. For the upper bound we
-choose a weighted list of directions at each site. If those lists
-cannot be made short enough, many of the same sites must recur on
-strictly concave chains. We compare the early chains with an
-algebraic configuration and use three points on a later chain to
-contradict the resulting determinant bound. We give the lower
-construction first.
+The lower bound encodes directions with a small alphabet and
+translates several position lists at once. The upper bound has
+two steps. First we assign weighted directions to the sites in a
+vertical slab. A hull whose sites occupy many horizontal scales
+gives more choices of direction, enough to pay for selecting one
+scale. This gives the exponent $1/2$ on the logarithm. To go
+further we study the strictly concave chains that a more expensive
+assignment would force. An algebraic model for early chains is
+incompatible with the determinants on a later chain. We give the
+lower construction first.
 
 \input{chapters/06-recursive-times}
 \input{chapters/06-tests}

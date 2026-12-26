@@ -451,12 +451,12 @@ $$
 
 ### 2　从矩形的外部刺点走向一般凸集
 
-当前基准是[定理 6.3](results.md#r06p)。记 $R=1/\varepsilon$。由[方向记录与有序凹行](../notes/1667_saving_a_fixed_power_of_the_logarithm_in_planar_convex_weak_nets.md#main)，存在绝对常数 $\delta>0$ 使
+当前基准是[定理 6.3](results.md#r06p)。记 $R=1/\varepsilon$。由[按横距档分组与有序凹行](../notes/1674_balancing_the_two_costs_below_the_square_root_of_a_logarithm.md#main)，存在绝对常数 $\delta>0$ 使
 $$
  R\frac{(\log R)^4}{(\log\log R)^{7869/4000}}
- \ll f_2(R) \ll R^{3/2}(\log R)^{1-\delta}.
+ \ll f_2(R) \ll R^{3/2}(\log R)^{1/2-\delta}.
 $$
-[三维](results.md#r06w)和[六维起](results.md#r06u)给出一般上界，[五维](results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](results.md#r06e)的等价性只用于指定五维测试。[排列耦合](results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。平面上界已可独立改进。要降低 $3/2$，还需把低密度下有序表的损失从对数幂推进为主参数的正幂，或另找构造。后面的研究路径记录中，早期较弱参数以这里的定理为准。
+[三维](results.md#r06w)和[六维起](results.md#r06u)给出一般上界，[五维](results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](results.md#r06e)的等价性只用于指定五维测试。[排列耦合](results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。平面上界已可独立改进。平方根对数的证明可绕过代数高度界。要进一步降低对数指数，可单独研究从带权梯形到实际刺点的代价，以及同等密度下有序凹行的数量上限。要降低 $3/2$，还需把低密度下有序表的损失从对数幂推进为主参数的正幂，或另找构造。后面的研究路径记录中，早期较弱参数以这里的定理为准。
 
 **12 月 23 日研究进度。** 以 [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)中的 Q4480 为基准，[929](../notes/929_multiscale_binary_clocks_for_planar_weak_nets.md)、[931](../notes/931_variable_digit_widths_and_a_dense_low_coordinate.md) 先后改进平面构造。写 $X=\log_2\log_2 R$，$T=\log_2 X$，$G=(\log_2 R)^4\log_2\log_2 T/(X^2T\log_2 T)$。所得下界为 $\Omega(RG)$，允许输入集外的任意刺点。[934](../notes/934_integer_positions_with_span_proportional_to_the_number_of_records.md) 还在每轴 $b\ge C\log R$ 位的整点集上给出 $\Omega(R\min\{b,G\})$。原题仍隔着主幂差。
 
@@ -633,7 +633,9 @@ $$
 
 **沿价格递推得到的平面上界。** [带下限的坐标熵](../notes/1644_entropy_with_a_floor_from_a_bounded_price_range.md#main)把所需的价格比与坐标总数分开。[两套细分](../notes/1645_opposite_grids_and_the_product_of_depth_and_coordinate_cost.md#main)中，最大值增量沿链相加，较小的坐标代价沿反链相加。[逐行整理价格档](../notes/1646_ordering_the_price_classes_in_each_row.md#main)给出了[五重对数界](../notes/1647_a_fifth_iterated_logarithm_for_planar_weak_nets.md#main)。[逐列合并纵向区间](../notes/1649_adaptive_ordinate_partitions_and_intervals_of_common_cells.md#main)后，两端同格的层数构成区间。按区间长度求和可[去掉价格递推前的对数因子](../notes/1650_reducing_the_price_range_without_a_logarithmic_loss.md#main)。这条路线对任意平面有限概率给出的[上界](../notes/1651_a_log_star_loss_for_planar_weak_nets.md#main)为 $O(R^{3/2}\log R\sqrt{(\log\log R)A^{\log^* R}})$。其中 $A>1$ 为绝对常数，$\log^* R$ 为把 $R$ 取二进对数至不大于一所用的次数。剩余因子比固定次数迭代对数的任意正幂都慢，但仍未得到统一价格界，主幂仍是 $3/2$。
 
-**平面一般凸集的对数幂改进。** [斜率和截距的秩分块](../notes/1662_locating_horizontal_scales_from_slope_and_intercept_ranks.md#main)定位共同横距档，[对方向与内接四边形同时配权](../notes/1663_one_distribution_controlling_angular_overlap_and_all_inscribed_quadrilaterals.md#main)后可[抽取严格凹行](../notes/1664_extracting_ordered_concave_rows_with_sublogarithmic_losses.md#main)。用[辅助行段传递横向间距](../notes/1665_transferring_horizontal_separation_between_disjoint_intervals_of_rows.md#main)，再以[七点行列式排除高密度有序表](../notes/1666_a_logarithmic_gap_for_ordered_concave_incidence_tables.md#main)。于是[一般平面上界](../notes/1667_saving_a_fixed_power_of_the_logarithm_in_planar_convex_weak_nets.md#main)为 $O(R^{3/2}(\log R)^{1-\delta})$，$\delta>0$ 是绝对常数。此法不要求任意排列的耦合猜想。手册第 2 问仍有主幂差距。
+**平面一般凸集的对数幂改进。** [斜率和截距的秩分块](../notes/1662_locating_horizontal_scales_from_slope_and_intercept_ranks.md#main)定位共同横距档，[对方向与内接四边形同时配权](../notes/1663_one_distribution_controlling_angular_overlap_and_all_inscribed_quadrilaterals.md#main)后可[抽取严格凹行](../notes/1664_extracting_ordered_concave_rows_with_sublogarithmic_losses.md#main)。用[辅助行段传递横向间距](../notes/1665_transferring_horizontal_separation_between_disjoint_intervals_of_rows.md#main)，再以[七点行列式排除高密度有序表](../notes/1666_a_logarithmic_gap_for_ordered_concave_incidence_tables.md#main)。由此[先得到的上界](../notes/1667_saving_a_fixed_power_of_the_logarithm_in_planar_convex_weak_nets.md#main)为 $O(R^{3/2}(\log R)^{1-\delta})$，$\delta>0$ 是绝对常数。此法不要求任意排列的耦合猜想。手册第 2 问仍有主幂差距。
+
+**平面上界的两步证明。** 用[设定质量下限的秩块估计](../notes/1671_rank_blocks_from_two_mass_distributions_with_a_floor.md#main)，每行只需预选 $O(\log r)$ 个横距档，就能控制跨越 $r$ 个秩块的例外关联。[多尺度方向配权](../notes/1672_angular_packing_for_rows_spread_over_many_horizontal_scales.md#main)与按每档点数选择的竖条共同给出[$O(R^{3/2}\sqrt{\log R})$](../notes/1673_a_square_root_of_a_logarithm_in_the_planar_weak_net_bound.md#main)，这一步可只用三角形网和割线计数。再用[竖段高度前缀](../notes/1668_an_angular_packing_bound_without_a_preliminary_triangle_net.md#main)替代三角形网，允许梯形负载增大一个对数，在寻找共同横距前先对偶切分，得到[$O(R^{3/2}(\log R)^{1/2-\delta})$](../notes/1674_balancing_the_two_costs_below_the_square_root_of_a_logarithm.md#main)，其中 $\delta>0$ 为未显式计算的绝对常数。另有[单侧方向区间](../notes/1669_recovering_a_common_horizontal_scale_from_disjoint_one_sided_intervals.md#main)和[整带上的有限权重版本](../notes/1670_a_weighted_bound_for_all_lines_through_a_site_above_the_base_on_the_slab.md#main)。这些推导没有消去上下界间 $R$ 的幂次差。
 
 **两种局部限制。** [祖先路径与区间的乘积](../notes/1503_a_sharp_local_matching_bound_for_upward_paths_times_intervals.md#main)在每点匹配数为二时已经允许 $\Theta(N\log N/\log\log N)$ 条边。[分别固定两侧标号数](../notes/1643_the_sharp_matching_bound_for_ancestor_paths_times_intervals.md#unbalanced)可确定不平衡时的紧阶，单向高度且局部匹配数为一时恰为森林的边数上界。[带分隔位的逆序表](../notes/1648_a_joint_price_and_coordinate_information_bound_fails.md#main)表明，同一终点的价格乘以横坐标信息可能少算一个对数因子。两者都未排除一般排列的耦合界。
 

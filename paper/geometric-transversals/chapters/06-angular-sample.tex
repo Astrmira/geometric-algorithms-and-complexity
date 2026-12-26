@@ -1,57 +1,75 @@
-\lead{A common sample}
-Select tests independently with probabilities $c\lambda_i$, for a
-small absolute $c>0$. Independently sample labels at rate $\pi=u/k$.
-Write $V_i$ for the sampled labels in $T_i$. A selected test is a
-row and an occurrence of a sampled label on it is a flag.
-There are $\pi t c\sum\lambda_i\gg cWu$ flags in expectation.
-At each sampled label delete both flags in every pair of intersecting
-slope intervals. One interval contains an endpoint of the other.
-At each endpoint the record constraint bounds the total test weight
-by one, so the expected cost is at most $4c^2W\pi t$.
-
-Also keep only vertices of the upper chain of the hull of $V_i$
-and the two baseline endpoints. Both deletions use the original
-sample. If a sampled label is a nonvertex, it is in the hull formed
-without it. The latter event is independent of sampling that label.
-Restoring its sampling only increases the hull. Triangulation and
-the triangle condition therefore bound the expected nonvertex count
-on a selected row by
+\lead{Two bounds on direction weights}
+We first work with an arbitrary family of hulls in the slab
+$0\le x\le1$. Each row $i$ consists of a baseline
+$b_i(x)=s_i x+c_i$ and $t$ of the $n$ labels, forming a list $T_i$.
+Its hull $Q_i$ contains the list and the baseline across the
+slab. At each entry $p$ require $0<x_p\le1/2$ and put
 \[
-  \pi\,\mathbb E\big|T_i\cap\conv(V_i\cup\{\text{baseline ends}\})\big|
-                      \le \pi(\pi t+1)\eta k/u .
+ h_i(p)=y_p-b_i(x_p)>0,\qquad z_{ip}=(x_p,y_p-h_i(p)/2).
 \]
-With $c,\eta$ sufficiently small the two losses together cost
-less than a quarter of the initial expectation. The surviving
-chains are strictly concave. Each secant is above the baseline
-at both slab ends, so at a participating $p$ its slope differs
-from $s_{Q_i}$ by at most $h_i(p)/x_p$.
+The vertical segments from any two entries down to the baseline
+span a trapezoid in $Q_i$. Allow either baseline endpoint in
+place of an entry and allow repetitions. Write $D=n/t$.
+For positive row weights $\lambda_i$ of total $W$, require
+\[
+ C_{ip}=[s_i-1000h_i(p)/x_p,s_i+1000h_i(p)/x_p],\qquad
+ \sum_{i:\,p\in T_i,\,a\in C_{ip}}\lambda_i\le1
+\]
+at every label $p$ and slope $a$. Suppose that on each of
+the prescribed trapezoids $A$,
+\[
+     \sum_j\lambda_j\#\{p\in T_j:z_{jp}\in A\}\le Kt,
+          \qquad 1\le K\le10\log_2(2D).
+\]
+Two estimates will be used together. For some absolute
+$0<\gamma<1/2$ we have
+\[
+ W\ll D^{3/2}\sqrt K\,(\log(2D))^{-\gamma}.                 \tag{WP1}
+\]
+For any integer $r\ge2$, if each row has at most
+$t/(C_0\log(2r))$ entries per dyadic abscissa bin, then
+\[
+ W\ll D^{3/2}\sqrt K\,r^{-3/8}+D(K+r^{1/8}) .              \tag{WP2}
+\]
+Here $C_0$ is a large absolute constant. We can always use (WP2)
+at $r=1$. The advantage of (WP2) is that even a moderate
+restriction on the number of entries per bin gives a large saving.
 
-\lead{Counting earlier uses}
-For $p,r\in T_i$ let $A$ be the hull of their vertical segments to
-the baseline, allowing $p=r$. For each $q\in T_i$ sum the weights
-of tests $j$ with $q\in T_j$ and $z_{jq}\in A$, writing $M_A(q)$
-for this sum. Since $\sum_{q\in T_i}M_A(q)\le2t$, at most $8t/a$
-labels have $M_A(q)\ge a/4$. Conditional on sampling the endpoints,
-at most $C_1(u/a+L)$ such labels are sampled, except with
-probability $m^{-30}$, by a Bernoulli tail bound. If $M_A(q)<a/4$,
-the expected number of contributing selected tests at $q$ is at most
-$ca/4$, plus at most one conditional on selecting $i$. For integral
-$a\ge C_2L$ its probability of reaching $a$ is at most $m^{-30}$.
+\lead{Sampling sites and rows}
+Let $d=W/D$. At any used label the vertical segment of the row
+of greatest height contains all shifts there. Thus $d\le Kt$
+by summation. Put $u=d/(2048K)$ and assume $u$ exceeds a large
+absolute constant. Otherwise $W=O(DK)$ suffices in both bounds.
+Independently select rows with probabilities $c\lambda_i$ for
+small fixed $c>0$, and independently sample labels at rate
+$\pi=u/t$. A flag is an occurrence of a sampled site in a
+selected row. There are $cWu$ flags in expectation.
 
-Use the first bound only for sampled endpoints and the second for
-sampled triples. For each fixed test conditional on its selection,
-multiply the failure bounds by the sampling probability of the
-distinct labels in the tuple before summing. Thus for
-$1\le a\le\lceil3W\rceil$ the total failure probability per selected
-test is $O((1+u)^3(1+W)m^{-30})$. Sum over tests in expectation.
-With probability tending to one these estimates hold, there are at
-most $3W$ rows and $3m^2u$ sites, and all selected rows have at
-most $2u$ entries. Here $n\le m^2k$. Conditional on the selected
-rows each $|V_i|$ has second moment $O(u^2)$. Cauchy--Schwarz and
-the second moment of the row count bound that of the initial flag
-count by $O(W^2u^2)$. Thus exceptional outcomes contribute $o(Wu)$
-to the initial expectation. Fix a good sample with $\gg Wu$ flags
-after the deletions.
+At each label keep only occurrences for which the total original
+weight with height at most the present one is at least $d/8$.
+This loses at most $nd/8=Wt/8$ in original occurrence weight
+by taking complete tie groups. In expectation this costs at most
+$cWu/8$ flags. Also delete both flags in each interval conflict
+at a sampled label. An endpoint of one interval belongs to the
+other, so the direction loads bound the expectation by $4c^2Wu$.
+All deletion counts use the original sample.
+
+Write $V_i$ for the sampled sites in $T_i$. Keep only vertices
+on the upper chain of the hull $F_i$ of $V_i$ and the baseline
+ends. Each $p\in T_i\cap F_i$ passing the height test contributes
+at least $d/8$ in shift weight to $F_i$, which contains its
+entire vertical segment. The region between the upper chain and the
+baseline is the union of at most $|V_i|+1$ prescribed trapezoids.
+A sampled nonvertex is in the hull formed without it. Membership in that
+smaller hull is independent of the site's selection, and restoring
+the site only enlarges the hull. Thus the expected loss per
+selected row among occurrences passing the height test is at most
+\[
+          \pi\,8Kt(u+1)/d=(u+1)/256.
+\]
+The remaining rows are strictly concave. Each secant extended to
+the slab ends is above or on the baseline, so its slope at $p$
+differs from $s_i$ by at most $h_i(p)/x_p$.
 
 \lead{Secants with a separate interval at each flag}
 On any restriction to $n_0$ points and $j$ rows the flag count satisfies
@@ -85,33 +103,106 @@ use pair uniqueness on the appropriate side.
 the bound for a fixed query and the two orders used later.}
 \fi
 
-\lead{Locating one common horizontal scale}
-The disjoint intervals at any shared label give
+\lead{A saving from the number of occupied bins}
+Take the lists $X_i$ of the rank estimate with $\xi=1/8$,
+using the baselines of all $J$ originally sampled rows. These
+lists use no information from the sample of sites. Use empty
+lists for $r=1$. At any of the $N$ sampled sites consider the
+remaining flags with $[x_p]\notin X_i$. Disjointness gives
+the required slope separation. Join the two rank blocks of
+each such row. The ends of a maximal matching cover these
+flags with $O(r^{1/8})$ blocks. Assign each flag to one of
+the covering blocks. Their assigned site counts sum to
+$O(Nr^{1/8})$ and every block has at most $2J/r$ rows.
+By (WN1) and H\"older the total number of these flags is
 \[
-          x_p/2\le (b_i-b_j)/(s_j-s_i)\le2x_p
+                  O((NJ)^{2/3}r^{-1/4}+N r^{1/8}+J).           \tag{WP3}
 \]
-for the slopes and intercepts of the baselines. Sort the rows
-separately by slope and by intercept, breaking ties and making $r$
-balanced rank blocks in each order. Between consecutive blocks take
-a boundary value. In row $i$ list the positive finite ratios
-$z=|b_i-b_*|/|s_i-s_*|$ using all pairs of boundary values.
-Include every dyadic bin meeting $[z/4,4z]$.
+If $r>J$, take lists at $J$ instead. The estimate for
+singletons gives $O(J^{1/8})$ flags per site directly, with
+$J\le1$ immediate.
 
-At one point take three rows in distinct blocks of both orders.
-Choose the extreme row $i$ farther in slope from the middle one,
-and call the gap $D$. Use boundaries between the other two rows.
-The orders are opposite. The distances to these boundaries are in
-$[D,2D]$ and $[x_pD/2,4x_pD]$, respectively. Thus row $i$ lists
-the bin of $x_p$. In the bipartite graph between the two block
-lists, flags missing their bin at $p$ therefore have matching
-number at most two. Assign them to at most four blocks using the
-ends of a maximal matching. With $N,J$ total sites and rows,
-the sum of point counts over assigned blocks is at most $4N$.
-By (WN1) the number of misses is
-$O((NJ)^{2/3}r^{-1/3}+N+J)$.
+Under the bin cap the expected loss to listed bins is at most
+$cWu/8$ for sufficiently large $C_0$, by conditioning on the
+rows before sampling sites. Thus at least $cWu/2$ flags remain
+in expectation for sufficiently small $c$. The initial vertex
+counts are independent with means $Du,cW$. Concavity in each
+variable and (WP3) give
+\[
+         Wu\ll (DuW)^{2/3}r^{-1/4}+Du r^{1/8}+W .
+\]
+Absorbing the last term gives
+$W\ll D^2r^{-3/4}/u+Dr^{1/8}$, which yields (WP2).
 
-Take $r=L^{o(1)}$ large enough to retain half the flags. Keep a
-most frequent listed bin per row, from at most $O(r^2)$ bins.
+There is a shorter route to the exponent $1/2$ on the logarithm
+in the weak net bound. Suppose instead that every closed triangle
+in a row hull contains at most $t/(128u)$ input labels and take
+$u$ as a free parameter between a large constant and $t$.
+Omit the height test and the trapezoid constraint. Triangulating
+$F_i$ and leaving one site out costs at most $(u+1)/128$ sampled
+nonvertices per selected row. The same counting argument gives
+\[
+                 W\ll D^2r^{-3/4}/u+Dr^{1/8}.                   \tag{WP4}
+\]
+We will specify the resulting net below.
+
+\lead{Counting earlier uses}
+It remains to prove (WP1). Otherwise, by (WP2) at $r=1$,
+take a sequence with
+\[
+  m=\sqrt{D/K}\to\infty,\quad L=\log(2m),\quad
+  W=K^2m^3L^{o(1)},\qquad u=mL^{o(1)} .
+\]
+In particular $K=O(L)$. Use the sample with the height test,
+without deleting any listed bins.
+
+For $p,r\in T_i$ let $A$ be the hull of their vertical segments to
+the baseline, allowing $p=r$. For each $q\in T_i$ sum the weights
+of rows $j$ with $q\in T_j$ and $z_{jq}\in A$, writing $M_A(q)$
+for this sum. Since $\sum_{q\in T_i}M_A(q)\le Kt$, at most $4Kt/a$
+labels have $M_A(q)\ge a/4$. Conditional on sampling the endpoints,
+at most $C_1(Ku/a+L)$ such labels are sampled, except with
+probability $m^{-30}$, by a Bernoulli tail bound. If $M_A(q)<a/4$,
+the expected number of contributing selected rows at $q$ is at most
+$ca/4$, plus at most one conditional on selecting $i$. For integral
+$a\ge C_2L$ its probability of reaching $a$ is at most $m^{-30}$.
+
+Use the first bound only for sampled endpoints and the second for
+sampled triples. For each fixed row conditional on its selection,
+multiply the failure bounds by the sampling probability of the
+distinct labels in the tuple before summing. Thus for
+$1\le a\le\lceil3W\rceil$ the total failure probability per selected
+row is $O((1+u)^3(1+W)m^{-30})$. Sum over rows in expectation.
+With probability tending to one these estimates hold, both vertex
+counts are within a factor two of their means and all selected rows have at
+most $2u$ entries. Conditional on the selected
+rows each $|V_i|$ has second moment $O(u^2)$. Cauchy--Schwarz and
+the second moment of the row count bound that of the initial flag
+count by $O(W^2u^2)$. Thus exceptional outcomes contribute $o(Wu)$
+to the initial expectation. Fix a good sample with $\gg Wu$ flags
+after the deletions.
+
+\lead{Balancing the sample before locating a scale}
+Write $N,J$ for the original sample sizes and $A_0$ for the
+surviving flag count. Then
+\[
+      N=Km^3L^{o(1)},\qquad J=K^2m^3L^{o(1)},\qquad
+      A_0=K^2m^4 L^{o(1)} .
+\]
+Apply the cut proving (WN1) with parameter $K$ and conflict
+threshold a large constant times $N/K$. Subdivide by row count
+so each group uses at most $\lceil J/K^2\rceil$ rows.
+At a loss of at most
+$A_0/2+O(KN+K A_0/N)=A_0/2+o(A_0)$ there are $O(K^2)$ groups,
+each on $O(N/K)$ points. One group therefore retains at least
+$m^4 L^{-o(1)}$ flags on at most $m^3 L^{o(1)}$ vertices per side.
+This cancellation of $K^2$ is why we can afford the larger
+trapezoid budget.
+
+Restrict to this group and reuse $N,J$ for its sizes.
+In (WP3) take $r=L^{o(1)}$ large enough that at least half
+the flags are in listed bins. Keep a most frequent listed bin
+per row, from $O(\log(2r))$ choices.
 There remain $m^4L^{-o(1)}$ flags and both sides are disjoint
 across the bins. Omit bins contributing at most twice the linear
 terms of (WN1). The remaining counts $A_d$ have
@@ -140,4 +231,7 @@ Indeed take the trapezoid $A$ defined by their extreme sites.
 Every counted shift lies above the current baseline since
 $h_j(q)\le1.005H_i$. It lies below the upper chord because the
 shift is at least $8v$. The two sampling estimates give
-$O(u/a+L)$ when $a\ge C_2L$. For smaller $a$ use the row cap.
+$O(Ku/a+L)$ when $a\ge C_2L$. For smaller $a$ use the row cap.
+Since $K=O(L)$ this proves (WN2). The cut and the later choice
+of order cannot increase the number of sampled contributions
+in any original trapezoid.

@@ -1,128 +1,171 @@
-\lead{Choosing directions and piercing points together}
-Consider a slab normalized to $[0,1]$ with $s$ ordered strips.
-Every hull $Q$ under consideration contains a baseline
-$b_Q(x)=s_Qx+b_Q$ across the slab. At least $\beta_0 k$ of its
-selected labels are strictly above the baseline with $0<x_p\le1/2$.
-At most $k/(CT)$ selected labels are in any one strip. Here
-$\beta_0>0$ is fixed and $C$ will be sufficiently large.
-Set
-\[
- m=\sqrt R,\qquad L=\log(2m),\qquad
- u=m/L^\gamma,\qquad W=m^3/L^\gamma .
-\]
-Assume every closed triangle in a candidate hull contains fewer
-than $\eta k/u$ input labels. We will fix small positive $\eta$
-and $\gamma$ in this order.
-
-Apply horizontal concentration to the left half with threshold
-$\lceil\beta_0 k/4\rceil$, at cost $O_{\beta_0}(R^{5/4})$.
-In each remaining hull keep a set $S_Q$ of at least $\beta_0 k/2$
-selected labels in $O_{\beta_0}(T)$ dyadic bins. Split each bin
-$[X,2X)$ into $2^{18}$ equal intervals and assign endpoints uniquely.
-Thus $S_Q$ uses at most $A_0T$ short intervals. For a label $p$
-in a short interval $I$, put
-\[
- h_Q(p)=y_p-b_Q(x_p),\qquad z_{Qp}=(x_p,y_p-h_Q(p)/2),\qquad
- C_{Qp}=[s_Q-1000h_Q(p)/x_p,s_Q+1000h_Q(p)/x_p].
-\]
-Every line through $p$ with slope in $C_{Qp}$ dominates the baseline
-throughout $I^+$. Indeed every abscissa there is within
-$101X/2^{18}<x_p/1000$ of $x_p$, and $I^+$ is in the slab.
-
-Take $t=\lfloor\beta_0 k/4\rfloor$. A test $i$ chooses a hull $Q_i$
-and any $t$ labels $T_i$ in $S_{Q_i}$. Abbreviate the corresponding
-data by $h_i,z_{ip},C_{ip}$. A record $e=(p,a)$ serves $i$ if
-$p\in T_i$ and $a\in C_{ip}$. Keep one record for each service
-pattern. For a probability $\mu$ on all the $z_{ip}$, let $g_i(\mu)$
-be the greatest mass of a closed convex quadrilateral in $Q_i$,
-allowing triangles, segments and points. It is continuous in $\mu$
-since there are only finitely many traces. Minimize $\sum_e a_e+b$
-under nonnegativity and
-\[
-                 \sum_{e\text{ serving }i}a_e+b g_i(\mu)\ge t
-                           \qquad\text{for every }i.
-\]
-If this costs at most $tW$ for some $\mu$, a bounded VC dimension
-net at threshold $1/(2W)$ pierces all hulls reaching that
-quadrilateral mass, at cost $O(W\log(2W))$. Every test on any
-remaining hull receives at least $t/2$ from records alone.
-Capping the compatible weight at one per start still gives at least
-$t/2$ across $S_Q$. Either $t$ starts reach one or we can test $t$
-starts below one.
-
-Some short interval receives weight at least $q=t/(2A_0T)$.
-The cap per strip is at most $k/(CT)\le q/(4D_0)$ by choice of $C$.
-Apply the strip estimate on each short interval with its original
-records, each of which is used just once. This branch costs
-\[
-                  O(R^{5/4}+W\log(2W)+WT D(s)^2).
-\]
-
-\lead{The alternative distribution}
-Suppose instead every one of the programs costs more than $tW$.
-Let $P$ consist of $\nu_i\ge0$ summing to $W$ with
-$\sum_{i\text{ served by }e}\nu_i\le1$ for every record $e$.
-The programs are feasible using records alone. Duality and scaling
-down give, for each $\mu$, a vector $\nu\in P$ with
-$\nu\cdot g(\mu)\le1$. To choose the distribution from the same
-weights that it tests, put
-\[
-          \mu_\nu=(tW)^{-1}\sum_j\nu_j\sum_{p\in T_j}\delta_{z_{jp}}.
-\]
-By Brouwer's theorem the continuous map
-$\nu\mapsto\operatorname{proj}_P(\nu-g(\mu_\nu))$ on the nonempty
-compact convex set $P$ has a fixed point $\lambda$. The projection
-inequality gives $(\nu-\lambda)\cdot g(\mu_\lambda)\ge0$ for all
-$\nu\in P$. Hence $\lambda\cdot g(\mu_\lambda)\le1$.
-Drop tests with $g_i(\mu_\lambda)>2/W$. The remaining weights
-sum to at least $W/2$, the record constraints persist, and for
-every remaining test $i$ and every allowed quadrilateral $A\subseteq Q_i$,
-\[
-                 \sum_j\lambda_j\#\{p\in T_j:z_{jp}\in A\}\le2t .
-\]
-
-We will exclude this alternative for a fixed $\gamma>0$ and all
-large $R$. Otherwise take counterexamples with $\gamma\to0$,
-$m\to\infty$, so $u=mL^{o(1)}$ and $W=m^3L^{o(1)}$.
-The proof must retain this precision in the powers of $L$.
-
 \input{chapters/06-angular-sample}
 \input{chapters/06-row-intervals}
 \input{chapters/06-seven-points}
 
-\lead{The recurrence}
-We have proved the first branch for some fixed $0<\gamma<1$.
-Divide into $B$ balanced slabs and, within each, into
-$s=2^{\lceil\log_2(MT^3)\rceil}$ balanced strips. Recurse when
-$k/100$ or more selected labels are in one slab or $k/(CT)$ or
-more in one strip. Otherwise one slab contains at least $k/(3B)$
-of the middle half of the selection in horizontal order. There are
-selected exterior endpoints on both sides of the slab. Their line
-supplies the baseline. Allow both vertical and horizontal reflections,
-so $\beta_0=1/(12B)$ suffices. A strong triangle net at cost
-$O_\eta(RuT)$ gives the required triangle condition on missed hulls.
+\lead{Choosing the strip width from the number of sites per bin}
+We now convert (WP1) and (WP2) into the planar upper bound.
+Recall $k=\lceil n/R\rceil$ and $T=\lceil\log_2(2R)\rceil$.
+Divide into a large constant $P$ of balanced vertical slabs.
+Recurse if one slab contains at least $k/100$ of the selected
+labels. Otherwise some slab contains at least $k/(3P)$ of the
+middle half in horizontal order, with selected exterior endpoints
+on both sides. Their joining line gives a baseline across this
+slab. Normalize its horizontal interval to $[0,1]$. Allowing both
+reflections, at least $\beta k$ selected labels are strictly above
+the baseline at $0<x\le1/2$, where $\beta=1/(12P)$.
 
-Choose $B$ large, then the constants of the slab argument,
-then $M$ large. Since $D(s)^2=L^{o(1)}$, the nonrecursive cost is
+Apply horizontal concentration to the left half with threshold
+$\lceil\beta k/4\rceil$ at cost $O_\beta(R^{5/4})$. Each missed
+hull keeps at least $\beta k/2$ selected labels in at most $A T$
+dyadic abscissa bins for a constant $A$. Group these bins by
+their retained counts,
 \[
-  O(R^{5/4}+RuT+W\log(2W)+WT D(s)^2)
-                              =O(R^{3/2}T^{1-\gamma/2}).
+          k/(2B)<m_{\rm bin}\le k/B,\qquad B=1,2,4,\ldots .
 \]
-Allowing for rounding, the $B$ calls at $200R/B$ and $Bs$ calls at
-$2CTR/(Bs)$ have relative coefficients at most
-$200^{3/2}/\sqrt B$ and $(2C)^{3/2}/\sqrt{BM}$ respectively.
-Both are less than a quarter for the indicated choices.
-Parameters at least halve for large $R$. Start on bounded
-parameters with the quadratic estimate. For general finite weights
-use rational approximation within total variation $1/(2R)$ and the
-equal-weight conclusion at $2R$. This proves the upper bound of
-Theorem~\ref{thm:weak-plane} with $\delta=\gamma/2$.
+Dropping groups with $B>C_3T$ costs at most $Ak/C_3$ labels.
+Take $C_3>4A/\beta$. Since $\sum_B B^{-1/4}<\infty$, some group
+contributes at least $2t$ labels for
+\[
+                t=\lfloor c_0 k B^{-1/4}\rfloor,\qquad
+                D=n/t\asymp R B^{1/4},
+\]
+with a fixed sufficiently small $c_0>0$. Keep that group as
+$S_Q$ for the hull $Q$. It occupies at most $2B$ bins.
+
+Pay separately for each dyadic $B\le C_3 T$. For this $B$
+split each slab into $s_B=\lceil M B^5\rceil$ balanced strips.
+Recurse if any one strip has at least $k/(C_4 B^2)$ selected
+labels. Choose $C_4$ before $M$. The different subdivisions
+require no common refinement.
+
+\lead{A program for two types of piercing}
+For each $B$, slab and reflection use all tests
+$i=(Q_i,T_i)$ choosing $t$ labels of $S_{Q_i}$.
+Use $h_i,z_{ip},C_{ip}$ of the direction bounds. A record
+$e=(p,a)$ serves $i$ if $p\in T_i$ and $a\in C_{ip}$.
+Keep one representative per service pattern. Take $r=B^{32}$
+in (WP2), using $r=1$ on a bounded initial range of $B$.
+Indeed the cap $k/B$ is at most $t/(C_0\log(2r))$ for all
+sufficiently large $B$.
+
+Put $X=R^{3/2}\sqrt T$. Any direction packing of the tests
+with trapezoid budget $K=2T$ has weight satisfying
+\[
+ W\ll X B^{3/8}T^{-\gamma},\qquad
+ W\ll X B^{3/8-12}+R B^{1/4}(T+B^4)
+\]
+by (WP1) and (WP2). Since
+$\min(a,b+c)\le a^{1/4}b^{3/4}+c$ for $a,b,c\ge0$, these
+weights are all less than $W_*/2$ for
+\[
+       W_*=C_5\big(X T^{-\gamma/4} B^{3/8-9}
+                          +R B^{1/4}(T+B^4)\big)
+\]
+with $C_5$ large enough.
+
+For a probability $\mu$ on the finite list of shifts $z_{ip}$,
+write $g_i(\mu)$ for the greatest mass of a prescribed trapezoid
+of test $i$. This is continuous as the maximum of finitely many
+linear functions. Minimize $\sum_e a_e+T b$ under nonnegativity
+and
+\[
+                  \sum_{e\text{ serving }i}a_e+b g_i(\mu)\ge t
+                            \qquad\text{for every }i .
+\]
+We claim this costs at most $tW_*$ for some $\mu$. Otherwise
+duality and scaling down give, for every $\mu$, a vector $\nu$
+of nonnegative row weights of sum $W_*$ satisfying the direction
+loads and $\nu\cdot g(\mu)\le T$. The program is feasible by
+records alone. Let $\mathcal P$ be the compact convex set given
+by the direction loads, nonnegativity and the specified sum.
+For $\nu\in\mathcal P$ put
+\[
+             \mu_\nu=(tW_*)^{-1}\sum_j\nu_j
+                                    \sum_{p\in T_j}\delta_{z_{jp}} .
+\]
+By Brouwer's theorem the continuous map
+$\nu\mapsto\operatorname{proj}_{\mathcal P}(\nu-g(\mu_\nu))$
+has a fixed point $\lambda$. The projection inequality gives
+$(\nu-\lambda)\cdot g(\mu_\lambda)\ge0$ for every $\nu\in\mathcal P$.
+Hence $\lambda\cdot g(\mu_\lambda)\le T$. Drop tests with
+$g_i(\mu_\lambda)>2T/W_*$. Weight at least $W_*/2$ remains,
+and each prescribed trapezoid of every remaining test has shift
+weight at most $2Tt$. This contradicts the choice of $W_*$.
+
+Use a bounded VC dimension net for quadrilaterals, allowing
+degeneracies, at threshold $T/(2W_*)$. This costs $O(W_*)$
+since $\log(2W_*)=O(T)$. Every test of any missed hull receives
+at least $t/2$ in record weight. Capping the compatible weight
+at one per start still gives at least $t/2$ over $S_Q$.
+Indeed either $t$ starts reach one or we can test $t$ below one.
+
+\lead{Charging each record once}
+Divide each dyadic bin $[Y,2Y)$ into $2^{18}$ equal short
+intervals with unique assignments. A record is used only in
+the interval of its start. Some interval of the hull receives
+at least $q=t/(2^{20}B)$ compatible weight since there are at
+most $2B$ bins. Choose $C_4$ large enough that
+$k/(C_4B^2)\le q/(4D_0)$. Every compatible line dominates
+the baseline on the extended interval $I^+$, since the horizontal
+distance from its start is at most $101Y/2^{18}<x_p/1000$ and
+$I^+$ lies in the slab. The strip estimate and total record
+weight $tW_*$ give cost $O(D(s_B)^2 B W_*)$.
+
+Even $O(s_B B W_*)$ suffices here. For this simpler estimate
+in the parameter forest at threshold $v$, sum residual weight
+from below. Mark a node whenever the sum reaches $v/2$ and
+then pass zero upward. Also mark all branch points of the
+paths to these marks, at most doubling their number. Put
+every strip cut at each mark. In a subtree of selected weight
+at least $v$ the highest mark is unique and less than $v/2$
+of the weight is outside its subtree. With cap $v/4$ per strip
+two selected records below that mark are separated.
+
+With the factor $s_B B=O(B^6)$ the leading term has exponent
+$-21/8$ on $B$. Summing over dyadic $B$ and adding the initial
+cost gives
+\[
+       O(X T^{-\gamma/4}+R T^{11}+R^{5/4})
+                   =O(R^{3/2}T^{1/2-\gamma/4}).
+\]
+The factor $T^{-\gamma/4}$ is the contribution of the ordered
+chains. To obtain just $O(X)$ one can first hit all triangles
+containing at least $k/(128u_*)$ labels, where $u_*=\sqrt{R/T}$,
+at cost $O(Ru_*T)$. Use only the record variables in the
+program on missed hulls. With $u=u_*t/k$ in (WP4), tending to
+infinity uniformly in $B$, duality gives a total record weight
+of at most
+\[
+                O\big(t(X B^{3/4-24}+R B^{17/4})\big).
+\]
+The same charging argument sums to $O(X)$. This proof of the
+square root bound is independent of the algebraic model.
+
+\lead{The recurrence}
+Allowing for rounding there are $P$ calls at $200R/P$ and,
+for each dyadic $B$, at most $P s_B$ at $2C_4 B^2 R/(P s_B)$.
+The relative coefficient for $R^{3/2}T^{1/2-\gamma/4}$ is at most
+\[
+           \frac{200^{3/2}}{\sqrt P}
+        +  \frac{(2C_4)^{3/2}}{\sqrt{PM}}
+                    \sum_{B=1,2,4,\ldots}B^{-1/2}.
+\]
+Take $P$ large first, then the constants of the slab argument
+and finally $M$ large, making each term less than a quarter and
+at least halving the parameters. Use the quadratic estimate for
+bounded parameters. Approximate any finite probability by rational
+weights within total variation $1/(2R)$ and apply the equal-weight
+result at $2R$. This proves the upper bound of
+Theorem~\ref{thm:weak-plane} with $\delta=\gamma/4$.
 
 \ifproofdetails
 \input{chapters/06-pair-alternative}
 \else
-\sources{The \handnote{1667_saving_a_fixed_power_of_the_logarithm_in_planar_convex_weak_nets}{recurrence}
-uses a \handnote{1663_one_distribution_controlling_angular_overlap_and_all_inscribed_quadrilaterals}{single distribution for the two tests}.
+\sources{The \handnote{1671_rank_blocks_from_two_mass_distributions_with_a_floor}{rank estimate}
+and \handnote{1672_angular_packing_for_rows_spread_over_many_horizontal_scales}{angular packing}
+give a \handnote{1673_a_square_root_of_a_logarithm_in_the_planar_weak_net_bound}{square root of the logarithm}.
+The \handnote{1674_balancing_the_two_costs_below_the_square_root_of_a_logarithm}{additional saving}
+uses the cut before the common horizontal scale is chosen.
 An \derivation{06-pair-alternative}{alternative using pairs in cells}
-gives $O(R^{3/2}T\sqrt{\log(2T)g(T)})$ without the incidence analysis.}
+gives $O(R^{3/2}T\sqrt{\log(2T)g(T)})$.}
 \fi
