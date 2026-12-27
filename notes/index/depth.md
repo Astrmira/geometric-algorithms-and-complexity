@@ -116,3 +116,6 @@
 | 真实凹链的弓高 | 早段近似吻合的斜率多项式，后段弦差商的全部自由度与最少检验数 | [1833](../1833_normalized_late_chord_gaps_from_polynomial_readings_on_actual_early_rows.md) |
 | 分离画法的计数 | 一份公共三次型的极大轨道，复矩阵法向二阶导数与真实临界点 | [1834](../1834_exact_maximum_orbits_of_one_cubic_for_separated_complex_drawings.md) |
 | 实复坐标的共同极限 | 平衡复坐标相对均匀旗标的条件矩，实复混合均匀因子的独立性 | [1835](../1835_a_projection_dichotomy_and_joint_independence_for_mixed_uniform_flags.md) |
+| 复画法极限分类 | 复旗标奇异部分的几何结构、复积分最佳常数和全部无原子尖锐律 | [1836](../1836_a_rectangle_bound_on_complex_flags_forces_full_density_or_real_forms.md)、[1837](../1837_the_sharp_complex_flag_inequality_and_classification_of_diffuse_limits.md) |
+| 同行四点与数域 | 允许共轭的复多项式小值计数，一张检验表同时生成各份画法的坐标域 | [1838](../1838_rowwise_polynomial_tests_for_complex_drawings_including_conjugates.md)、[1839](../1839_one_short_list_of_cross_ratios_generates_each_coordinate_field.md) |
+| 逆幂精度下的计数 | 在有序展开前给停止项加权，临界谱上的方向检验与 $3/8$ 指数 | [1840](../1840_weighting_the_stopping_terms_in_the_ordered_expansion_of_quadratic_identities.md)、[1841](../1841_a_conditional_three_eighths_exponent_for_all_complex_drawings.md) |
