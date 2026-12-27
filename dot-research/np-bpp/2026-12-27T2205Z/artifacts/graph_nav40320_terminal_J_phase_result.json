@@ -1,0 +1,94 @@
+{
+  "J_component_groups": [
+    8,
+    8,
+    8
+  ],
+  "actual_J_component_response_exact": true,
+  "actual_J_owned_rows": 1728,
+  "combined_disjoint_J_terminal_L1_lower": 16,
+  "combined_min_count": 6,
+  "combined_min_examples": [
+    [
+      0,
+      36,
+      36
+    ],
+    [
+      36,
+      0,
+      36
+    ],
+    [
+      36,
+      36,
+      0
+    ],
+    [
+      36,
+      36,
+      72
+    ],
+    [
+      36,
+      72,
+      36
+    ],
+    [
+      72,
+      36,
+      36
+    ]
+  ],
+  "conditional_b0_H_exact": true,
+  "cycle_phase_counts": [
+    13,
+    9,
+    10
+  ],
+  "group_count": 3,
+  "groups": [
+    {
+      "bad_component_histogram": {
+        "0": 2,
+        "7": 4,
+        "8": 8186
+      },
+      "half_aggregate_min_bad_components": 8,
+      "joint_exact_aggregates": [
+        0,
+        72
+      ],
+      "joint_exact_phase_words": 2,
+      "phase_words": 8192
+    },
+    {
+      "bad_component_histogram": {
+        "0": 2,
+        "8": 510
+      },
+      "half_aggregate_min_bad_components": 8,
+      "joint_exact_aggregates": [
+        0,
+        72
+      ],
+      "joint_exact_phase_words": 2,
+      "phase_words": 512
+    },
+    {
+      "bad_component_histogram": {
+        "0": 2,
+        "8": 1022
+      },
+      "half_aggregate_min_bad_components": 8,
+      "joint_exact_aggregates": [
+        0,
+        72
+      ],
+      "joint_exact_phase_words": 2,
+      "phase_words": 1024
+    }
+  ],
+  "terminal_aggregate_min": 0,
+  "terminal_isolatedJ_owned_rows": 2304
+}
