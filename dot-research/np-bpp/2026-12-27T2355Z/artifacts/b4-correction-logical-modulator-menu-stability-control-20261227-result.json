@@ -1,0 +1,247 @@
+{
+  "stats": [
+    {
+      "n": 1,
+      "domains": 3,
+      "partials": 5,
+      "consistent": 5,
+      "forceTests": 3,
+      "pairTests": 0
+    },
+    {
+      "n": 2,
+      "domains": 15,
+      "partials": 67,
+      "consistent": 63,
+      "forceTests": 100,
+      "pairTests": 5
+    },
+    {
+      "n": 3,
+      "domains": 165,
+      "partials": 2495,
+      "consistent": 2067,
+      "forceTests": 5517,
+      "pairTests": 465
+    }
+  ],
+  "bad": [],
+  "switch": [
+    {
+      "m": 1,
+      "n": 4,
+      "feasible": 8,
+      "opt": 1,
+      "rawParityEdgeCount": 5,
+      "rawBalanced": false,
+      "negativeDisjointTriangles": 1,
+      "branches": [
+        {
+          "pin": 0,
+          "feasible": 4,
+          "opt": 1,
+          "fixedCount": 2,
+          "residualEdges": [
+            [
+              1,
+              3,
+              1
+            ]
+          ],
+          "balanced": true
+        },
+        {
+          "pin": 1,
+          "feasible": 4,
+          "opt": 1,
+          "fixedCount": 2,
+          "residualEdges": [
+            [
+              2,
+              3,
+              1
+            ]
+          ],
+          "balanced": true
+        }
+      ]
+    },
+    {
+      "m": 2,
+      "n": 7,
+      "feasible": 32,
+      "opt": 2,
+      "rawParityEdgeCount": 12,
+      "rawBalanced": false,
+      "negativeDisjointTriangles": 2,
+      "branches": [
+        {
+          "pin": 0,
+          "feasible": 16,
+          "opt": 2,
+          "fixedCount": 3,
+          "residualEdges": [
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              4,
+              6,
+              1
+            ]
+          ],
+          "balanced": true
+        },
+        {
+          "pin": 1,
+          "feasible": 16,
+          "opt": 2,
+          "fixedCount": 3,
+          "residualEdges": [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              5,
+              6,
+              1
+            ]
+          ],
+          "balanced": true
+        }
+      ]
+    },
+    {
+      "m": 3,
+      "n": 10,
+      "feasible": 128,
+      "opt": 3,
+      "rawParityEdgeCount": 21,
+      "rawBalanced": false,
+      "negativeDisjointTriangles": 3,
+      "branches": [
+        {
+          "pin": 0,
+          "feasible": 64,
+          "opt": 3,
+          "fixedCount": 4,
+          "residualEdges": [
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              4,
+              6,
+              1
+            ],
+            [
+              7,
+              9,
+              1
+            ]
+          ],
+          "balanced": true
+        },
+        {
+          "pin": 1,
+          "feasible": 64,
+          "opt": 3,
+          "fixedCount": 4,
+          "residualEdges": [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              5,
+              6,
+              1
+            ],
+            [
+              8,
+              9,
+              1
+            ]
+          ],
+          "balanced": true
+        }
+      ]
+    },
+    {
+      "m": 4,
+      "n": 13,
+      "feasible": 512,
+      "opt": 4,
+      "rawParityEdgeCount": 32,
+      "rawBalanced": false,
+      "negativeDisjointTriangles": 4,
+      "branches": [
+        {
+          "pin": 0,
+          "feasible": 256,
+          "opt": 4,
+          "fixedCount": 5,
+          "residualEdges": [
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              4,
+              6,
+              1
+            ],
+            [
+              7,
+              9,
+              1
+            ],
+            [
+              10,
+              12,
+              1
+            ]
+          ],
+          "balanced": true
+        },
+        {
+          "pin": 1,
+          "feasible": 256,
+          "opt": 4,
+          "fixedCount": 5,
+          "residualEdges": [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              5,
+              6,
+              1
+            ],
+            [
+              8,
+              9,
+              1
+            ],
+            [
+              11,
+              12,
+              1
+            ]
+          ],
+          "balanced": true
+        }
+      ]
+    }
+  ]
+}
