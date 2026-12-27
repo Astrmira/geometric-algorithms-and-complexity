@@ -69,3 +69,12 @@ The owner-free rank-zero orientation recognition now has independent full proof 
 No universal NP inclusion yet.
 
 - [1312Z](2026-12-27T1312Z/README.md): audited all-target fiber constancy and conditional ultranear exact amplification; inherited orientation reserve-cycle norm obstruction; global source local allocation limitation and exact parity quota rank interpolation.
+
+## Additional evidence through 13:20 UTC
+
+- [1316Z](2026-12-27T1316Z/README.md): arbitrary orientation integer-bank PSD energy, common-support rank obstruction, actual original score-tight OR3 groups, bounded-cap truncated Pfaffian count algebra.
+- [1320Z](2026-12-27T1320Z/README.md): independently audited exact odd-weight objective identity W_min=N/3+2L·OPT_source on accepted rank-light compiler outputs, raw monotone canonicalization; direct PSD discrepancy criterion; independent truncated-ring kernel replay.
+
+This exact objective identity is a strong transfer and a precise explanation of the remaining hard residual; there is not yet a uniform way to optimize it in quasi-polynomial time.
+
+- [1324Z](2026-12-27T1324Z/README.md): conditional exact modular count saturation, sampled syndrome affine acquisition, and actual extended qHorn component anchor modulator.
