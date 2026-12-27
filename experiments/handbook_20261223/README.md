@@ -483,6 +483,7 @@ $$
 | [floored_edge_weights.py](floored_edge_weights.py) | 1760–1763　矩阵权下限、完整短行的核与跨尺度费用的有理数复算 |
 | [mixed_diagonals_and_two_draws.py](mixed_diagonals_and_two_draws.py) | 1764　两种混合次序的一阶矩、两次平移和两套整数熵恒等式 |
 | [two_subtables_of_the_nineteen_readings.py](two_subtables_of_the_nineteen_readings.py) | 1765　十九读数表和两个子表的三份加权熵证书 |
+| [optimal_gaussian_and_gram_shells.py](optimal_gaussian_and_gram_shells.py) | 1766–1769　高斯全局极值的区间核验、速率和低秩碰撞 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 

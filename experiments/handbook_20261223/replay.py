@@ -108,7 +108,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "size_biased_pair_interpolation",
          "floored_edge_weights",
          "mixed_diagonals_and_two_draws",
-         "two_subtables_of_the_nineteen_readings")
+         "two_subtables_of_the_nineteen_readings",
+         "optimal_gaussian_and_gram_shells")
 
 
 def main():
