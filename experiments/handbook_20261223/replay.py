@@ -118,7 +118,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "six_cross_pairs_and_mixed_multiplicities",
          "private_slope_digits_and_fixed_gaussian_prefixes",
          "two_cross_pairs_and_three_joint_projections",
-         "matrix_contrasts_and_vector_gaussian_bound")
+         "matrix_contrasts_and_vector_gaussian_bound",
+         "hermite_gap_and_commuting_gaussian_channels")
 
 
 def main():
