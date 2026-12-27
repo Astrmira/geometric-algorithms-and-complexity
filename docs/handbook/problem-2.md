@@ -21,6 +21,8 @@ $$
 
 在端点表上，[1833](../../notes/1833_normalized_late_chord_gaps_from_polynomial_readings_on_actual_early_rows.md#main) 把早段近似吻合的 $b$ 次斜率多项式传到真实后段弦，归一化弓高比有 $(b+1)^2$ 个自由度。[1834](../../notes/1834_exact_maximum_orbits_of_one_cubic_for_separated_complex_drawings.md#main) 将分离的实、复画法送到同一三次型的精确极大轨道。[1835](../../notes/1835_a_projection_dichotomy_and_joint_independence_for_mixed_uniform_flags.md#main) 给出相对均匀旗标的条件矩二分。[1837](../../notes/1837_the_sharp_complex_flag_inequality_and_classification_of_diffuse_limits.md#main) 已将平衡无原子复旗标极限分成实均匀与复均匀两型。[1839](../../notes/1839_one_short_list_of_cross_ratios_generates_each_coordinate_field.md#main) 给出所有复画法共用的短交比表。[1841](../../notes/1841_a_conditional_three_eighths_exponent_for_all_complex_drawings.md#main) 在逆幂投影精度下把画法计数的对数降至谱维数的 $3/8+o(1)$ 次幂。[1844](../../notes/1844_a_positive_spectral_band_test_for_complex_drawings_at_vanishing_accuracy.md#main) 只用已有的趋零投影误差，将画法数的子幂界归结到图上一个正谱区间的平方和估计。该估计和大族三角形的公共内部点问题仍待解决。
 
+[1853](../../notes/1853_subpower_absolute_heights_for_all_complex_drawings_of_a_large_incidence_subgraph.md#main) 在同一张临界子图上对全部精确复画法给出 $m^{o(1)}$ 的绝对对数高度，允许密度为 $m^{-o(1)}$。[1854](../../notes/1854_at_the_limiting_power_all_low_degree_drawings_are_independent_of_the_actual_flags.md#main) 得到主幂达到 $3/2$ 的必要条件。早段任意 $m^{4-o(1)}$ 面旗若能以点位误差 $h/m^3$ 精确拟合，标架归一后的共同域次数就必须至少为 $m^{1-o(1)}$，这里 $h$ 是后段的最小高度。低次数精确画法平衡后在极限中与实际早段独立。一般误差下的精确化及大次数域仍未排除。
+
 ## 其他维数和受限模型
 
 [三维](../results.md#r06w)和[六维起](../results.md#r06u)给出一般上界，[五维](../results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](../results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](../results.md#r06e)的等价性只用于指定五维测试。[排列耦合](../results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。

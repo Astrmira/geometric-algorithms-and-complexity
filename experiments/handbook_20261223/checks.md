@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 211 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 214 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -244,8 +244,11 @@
 | 209 | [complex_flags_and_radial_constants.py](complex_flags_and_radial_constants.py) | 1836–1839　复三角形和换元行列式、径向积分与等号、交比换基、共轭变量评价矩阵 | [记录](全量复算.txt#L1298-L1301) |
 | 210 | [weighted_stops_and_flag_tests.py](weighted_stops_and_flag_tests.py) | 1840–1841　有序展开的权矩阵恒等式、轴向三阶中心矩、点线两端交换子检验的系数 | [记录](全量复算.txt#L1303-L1306) |
 
-## 第 211 至 211 组
+## 第 211 至 214 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
 | 211 | [quadratic_variance_and_mixed_slots.py](quadratic_variance_and_mixed_slots.py) | 1842–1844　高斯参考式、符号模型方差、二三位置混合展开与大特征值辅助方程 | [记录](全量复算.txt#L1308-L1311) |
+| 212 | [local_incidence_and_frame_lifts.py](local_incidence_and_frame_lifts.py) | 1845–1848　剩余平面、点线首次位移与同线点对的乘积公式 | [记录](全量复算.txt#L1313-L1316) |
+| 213 | [veronese_and_hessian_costs.py](veronese_and_hessian_costs.py) | 1849–1852　逐层秩亏、Hessian 结式的换基与二元根的聚集 | [记录](全量复算.txt#L1318-L1321) |
+| 214 | [balanced_cuts_and_exact_fits.py](balanced_cuts_and_exact_fits.py) | 1851–1854　线球数的幂次比较、两次平衡切分和弓高误差 | [记录](全量复算.txt#L1323-L1326) |
