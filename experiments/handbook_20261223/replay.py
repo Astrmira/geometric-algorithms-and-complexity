@@ -105,7 +105,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "fixed_positions_and_mixed_translation_moments",
          "four_couplings_and_two_center_adjustments",
          "quadratic_pair_and_nineteen_readings",
-         "size_biased_pair_interpolation")
+         "size_biased_pair_interpolation",
+         "floored_edge_weights")
 
 
 def main():
