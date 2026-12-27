@@ -1,0 +1,5 @@
+# B2 / NP randomized quasi-polynomial research — 2026-12-27 16:15 UTC
+
+Nine scoped manuscripts. Exact all-PM repairability is reduced to principal reachable-set maximum-weight PM tests under ACTUALLY certified integer unit-transfer witnesses; acquisition of those witnesses is not guaranteed. The independent matroid-base model is a separate conditional structure, independently checked. The actual TU bank residual real-rank algorithm is parameterized by measured rank k, with n^{O(k)} complexity, not a bound k=O(log n) on general input. B4's prime-rank torsion barrier is method-specific and includes a complementary exact matching escape. The modulus-three true endpoint matroid criterion and bounded-neighborhood pin acquisition were independently checked by C7; raw linear source lower bound is only for that acquisition method. Width/core and LP order algorithms have the exact stated rank/face/target conditions; the compiler note is a revised copy including the formulation-specific antichain obstruction. Not a general NP⊆BPTIME(n^{O(log n)}) or NP⊆BPP proof.
+
+Original manuscripts remain frozen at prior paths. This batch is add-only; SHA256SUMS records exact bytes.
