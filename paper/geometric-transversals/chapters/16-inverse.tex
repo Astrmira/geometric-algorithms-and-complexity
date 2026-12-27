@@ -1,37 +1,71 @@
 \section{Which demands sustain an extremal gap?}\label{sec:nav-inverse}
-Take any one of the three Euclidean models of Theorem~\ref{thm:navlimit}. Let $x$ be any optimal fractional solution of cost $W$. A row $S$ consists of the variables serving one ordered demand. Write $\tau(\mathcal A)$ for the integral cost of serving only the demands in $\mathcal A$. A star consists of all variables usable from a particular source. A cell of a star can be any subset of its variables. In the undirected problem an edge belongs to two stars and is charged once.
+
+Take any of the three Euclidean models of Theorem~\ref{thm:navlimit}. Write $x$ for any optimal fractional solution of cost $W$ and $S$ for the set of variables serving an ordered demand. Let $\tau(\mathcal A)$ be the integral cost of serving just the demands in $\mathcal A$. The variables usable from a source form its star. An undirected edge belongs to two stars and is charged once. Write $L_V(S)=W I_{x/W,V}(S)$ for the exact cost of removing a row, with $V$ containing constants.
 
 \begin{theorem}[Two regimes of a large gap]\label{thm:gap-inverse}
-Suppose $H\to\infty$ and $\OPT\ge(1-o(1))WH$, where $\OPT$ is the integral cost in the chosen model. Fix $0<\eta<1$. For some $\gamma>0$ the following conclusions hold for all sufficiently large instances.
-
+Suppose $H\to\infty$ and $\OPT\ge(1-o(1))WH$. Take either
 \begin{enumerate}
-\item Take $H=(d/2)\ln W$ at one source with $d,W\to\infty$, or $H=(d/2)\ln\kappa(d)$ in either full graph with $d\to\infty$. Partition the stars into at most $\gamma WH$ cells in total. A family still costing at least $\gamma WH$ satisfies
-\[
-            1\le x(S)<1+\eta,\qquad
-            \sum_{C:\,x(C)>0}\frac{x(S\cap C)^2}{x(C)}<4\eta
-\]
-in its respective stars. More generally for any space $V$ of dimension at most $\gamma WH$ one may require $L_g(S)<1+\eta$ for the local statistics in \eqref{eq:tilt-value} with any fixed bound $B$, allowing $\gamma$ to depend on $B$.
-
-\item Take $H=\ln N$ in any of the three models. For every space $V$ of dimension at most $\gamma WH$ containing constants, a family still costing at least $\gamma WH$ satisfies
-\begin{equation}\label{eq:thin-edges}
- W I_{x/W,V}(S)<1+\eta,\qquad
- 1\le x(S)<1+\eta,\qquad H\sum_{e\in S}x_e^2<\eta .
-\end{equation}
-There are at least $\gamma WH N^{1-\eta}$ such demands. Each admits more than $H/\eta$ positive variables. In this case the deletion preserving $V$ concerns the entire set of variables.
+\item $H=(d/2)\ln W$ at one source with $d,W\to\infty$, or $H=(d/2)\ln\kappa(d)$ in either full graph with $d\to\infty$, or
+\item $H=\ln N$ in any of the three models.
 \end{enumerate}
+For fixed $0<\eta<1$ and $B\ge1$ some $\gamma>0$ works for every space $V$ of at most $\gamma WH$ global statistics including the constant. A family of at least $\gamma WH e^{(1-\eta)H}$ demands still costs at least $\gamma WH$ and satisfies, row by row,
+\begin{equation}\label{eq:thin-edges}
+     1\le x(S)<1+\eta,\qquad H\sum_{e\in S}x_e^2<\eta,\qquad L_V^B(S)<1+\eta .
+\end{equation}
+Thus in both regimes each such row can be cleared completely by some $y\ge0$ with $\mathcal D_x(y)<1+\eta$ and $\|y-x\|_{V,*}<\eta/B$. In the second regime one can insist on $L_V(S)<1+\eta$, preserving the statistics exactly.
 \end{theorem}
 
 \begin{proof}
-For a single source in item 1 take $R=W$, and for a full graph take $R=\kappa(d)$. In the latter case serve all stars of weight exceeding $R$ by the greedy cover at cost at most $2W$ altogether. Each remaining star has weight at least one, so their number is at most $2W$. They retain cost at least $(1-o(1))WH$. On each local list invert the displacements as in \eqref{eq:euclid-pred}. The halfspaces have dimension $d$ and the price in Theorem~\ref{thm:shared-tilt} is asymptotic to $H$. Corollary~\ref{cor:tilt-inverse} gives the result. Halve the dimension allowance if both a partition and a further space of statistics are prescribed. The proof uses the same copy of an edge in both lists, so there is no factor two in the leading term.
+Choose $0<\delta<\eta/100$, then $\gamma<\delta^2/8$. In both regimes use \eqref{eq:shared-miss} with $s=(1-\delta)H$ and $\beta=1-\delta$. The expected support costs at most $(1-\delta+\gamma/\delta)WH$.
 
-For item 2 put $p_e=\min(1,(1-\delta)H x_e)$ and $\beta=1-\delta$ with $\delta>0$ small relative to $\eta$. Apply Theorem~\ref{thm:moment-rounding}. The support costs at most $(1-\delta+\gamma/\delta)WH$. A missed row avoids saturation. The divergence estimate in Theorem~\ref{thm:entropy-removal} bounds the exponent in the miss probability from below by $(1-\delta)^2 H W I_{x/W,V}(S)$. This dominates $(1-\delta)^2 H x(S)$, by the cost with constants alone. Also the exponent is at least
-\[
-      (1-\delta)^2 H x(S)+
-                   \tfrac12(1-\delta)^3 H^2\sum_{e\in S}x_e^2
-\]
-by $-\ln(1-p)\ge p+p^2/2$. Hence a row violating any condition in \eqref{eq:thin-edges} is missed with probability at most $N^{-1-\eta/4}$ for small $\delta$. There are at most $2NW$ demands, as each variable serves at most $2N$ of them. Repair all such misses at expected cost $o(W)$. Take $\gamma$ sufficiently small compared with $\delta^2$ and subtract from $\OPT$. Even if we also repair all remaining misses, their expected number must be at least $\gamma WH$. Each has miss probability at most $N^{-(1-\delta)^2}\le N^{-1+\eta}$. This proves the count. The support bound follows by Cauchy--Schwarz.
+In the first regime take $R=W$ at one source, $R=\kappa(d)$ in a full graph. In the latter serve stars of weight exceeding $R$ by the greedy cover at total cost at most $2W$. At most $2W$ stars remain, since each has weight at least one. Invert displacements as in \eqref{eq:euclid-pred}. The local tests are halfspaces and the price of Theorem~\ref{thm:shared-tilt} is $(1+o(1))H$. Use its sample with relative mass error at most $\delta$ and \eqref{eq:local-tilt} at $\lambda=1+\eta$, with slack small enough to give $1+\eta/2$ on the right. Failed lists cost $o(W)$ in expectation. If $x(S)\le2$, the loss in $H\sum_{e\in S}x_e^2$ is $o(1)$ by \eqref{eq:retained-square}. Consequently each row violating any part of \eqref{eq:thin-edges} has exponent at least $(1+\eta/4)H$ on a successful list. Indeed for the square term use $x'(S)\ge1-\delta$ and add $(1-\delta)(\eta-o(1))/2$ before multiplying by $(1-\delta)^2$. The same shallow count by primed mass as in Theorem~\ref{thm:shared-tilt} pays $o(W)$ for these repairs, with exponent at least $(1-\delta)^2 jH$ in bands $j\le x'(S)<j+1$, $j\ge2$.
+
+In the second regime use $x'=x$ directly. There are at most $2NW$ demands and \eqref{eq:shared-miss} uses the exact deletion cost. Violations of the strengthened conditions again cost $o(W)$ to repair.
+
+The remaining family therefore has transversal at least $\delta WH/2$. Even if all remaining misses are repaired individually their expected number must be at least $\delta WH/2$. Each demand on a successful list has miss probability at most $e^{-(1-\delta)^3 H}$, and all failed lists were served. This proves the count. Finally, \eqref{eq:global-removal} implies the claim about $y$, as clearing the row alone costs at least $x(S)\ge1$.
 \end{proof}
 
-For example the second case rules out an extremal sequence in which every demand gets a fixed positive fraction of its fractional mass from $O(\ln N)$ edges. In the first case a row concentrated on a union of cells of bounded total weight fails the test for small enough $\eta$. The conditions hold even for the integer realizations of Theorem~\ref{thm:navlimit} along sequences where the corresponding term is attained. A bound in fixed dimension, such as the three-dimensional gap in Chapter~\ref{ch:depth}, requires a separate estimate.
+Each retained demand has more than $H/\eta$ positive variables by Cauchy--Schwarz. Partition the stars into at most $\gamma WH/2$ cells and add the cell indicators to a space of half the dimension allowance. The same family then satisfies \eqref{eq:partition-inverse} in the corresponding stars. In particular the geometric regime excludes a fixed share of the mass on just $O(H)$ edges as effectively as the regime controlled by the number of sites.
 
-The bounded analytic statistic is local to a star in the first assertion. The second assertion allows arbitrary global statistics.
+\begin{proposition}[Exact statistics with a small residual]\label{prop:star-erasure}
+In the first regime let $\ln d=o(\ln R)$, with $R$ as in the proof. One can require on the same family a second witness $y\ge0$ satisfying
+\[
+                 y-x\perp V,\qquad\mathcal D_x(y)<1+\eta,
+                         \qquad y(S)<\eta .
+\]
+It clears a subset $T_S\subseteq S$ with $x(S\setminus T_S)$ arbitrarily small. The two witnesses may differ. The dimension condition holds automatically for the two full graphs.
+\end{proposition}
+
+\begin{proof}
+For any fixed small $\epsilon>0$, within each star associate to every row $S$ an inner set $T_S$ missing at most $\epsilon$ of its mass. For $j\le x(S)<j+1$ we claim that among all stars there are at most
+\begin{equation}\label{eq:inner-sets}
+                  W e^{H+o(H)}(j+1)^d
+\end{equation}
+distinct such sets. The inner sets need not be halfspace traces.
+
+\input{chapters/16-inner-sets}
+
+Choose $0<\epsilon'<\eta/20$, $0<\delta<\epsilon'/20$, $A>8/\delta$, then $\epsilon$ small enough that
+\[
+ A\epsilon<\eta/4,\quad \epsilon<\epsilon'/10,\qquad
+       (\sqrt{\epsilon}+\sqrt{\epsilon+\epsilon'})^2<\eta .
+\]
+Prebuy all labels of weight above $A/H$ for at most $WH/A$. On each unserved row the loss in $H\sum x_e^2$ on passing to $T_S$ is at most $A\epsilon$. Apply \eqref{eq:shared-miss} to the inner sets with $x'=x$, $s=(1-\delta)H$, $\beta=1-\delta$. Repair the inner sets of rows violating the mass or square condition in \eqref{eq:thin-edges} or having $L_V(T_S)\ge1+\epsilon'$. The maximum in \eqref{eq:shared-miss} is at least $1+\epsilon'$ and at least $j-\epsilon$. Thus \eqref{eq:inner-sets} pays $o(W)$ for repairs. As before, reducing $\gamma$ leaves the required cost and count, since even an inner set has mass at least $1-\epsilon$.
+
+On the remaining rows $L_V^B(S)\le L_V(T_S)+e^B\epsilon<1+\eta$ by reducing $\epsilon$ once more. Use a minimizer for $L_V(T_S)$ as the second witness. Its cost outside $T_S$ is below $\epsilon'+\epsilon$. The inequality $u\ln(u/v)-u+v\ge(\sqrt u-\sqrt v)^2$ and the triangle inequality give $\sqrt{y(S)}\le\sqrt\epsilon+\sqrt{\epsilon'+\epsilon}$. Finally $\kappa(d)$ grows at least exponentially by greedily selecting sign vectors of length $d$ at Hamming distance at least $d/4$ and normalizing to unit length. A Hamming ball of radius $d/4$ contains at most $2^d e^{-\Omega(d)}$ words.
+\end{proof}
+
+\lead{The same polytope at low density}
+For a general fractional cover admitting \eqref{eq:inner-sets} with $d=o(H)$ and arbitrarily small fixed loss $\epsilon$, assign each label to a class. Suppose $x(X_i)/W\to\pi_i$ and every row's vector $(x(S\cap X_i)/x(S))_i$ lies within $o(1)$ of $\conv K$ as in Theorem~\ref{thm:quota-profile}. Then
+\[
+               \limsup\tau/(WH)\le\min_{z\in C_K}\pi\cdot z .
+\]
+For fixed feasible $z$ and $\xi>0$ use independent omissions with probabilities $e^{-Hx_e(z_i+\xi)}$ on class $i$. The exponent for $T_S$ divided by $H$ is at least $(1+\xi-o(1))x(S)-(\|z\|_\infty+\xi)\epsilon$. Take $\epsilon$ small, repair by \eqref{eq:inner-sets}, then let $\xi$ decrease. The coefficient is sharp for the given fractional weights on halfspace subfamilies. Use Theorem~\ref{thm:quota-profile} with $x_e=1/r$ and $W=N/r$, then take $a\downarrow0$ diagonally with price error $o(a)$ and $\ln r=o(H)$, so \eqref{eq:inverse-bands} permits $T_S=S$. Apply Corollary~\ref{cor:quota-phase}. Here $W$ need not be the minimum fractional cost.
+
+\lead{After a partial purchase}
+In fact, whenever $x$ is a fractional cover of mass $W$, the row count is at most $W e^{H+o(H)}$ and $\tau\ge(1-o(1))WH$, the analogue of Proposition~\ref{prop:residual-rows} is
+\[
+ \ln\sup_\pi\min_{|P|\le\alpha WH}
+              \Pr_{S\sim\pi}(P\cap S=\varnothing)=-\alpha H+o(H)
+\]
+uniformly for $0\le\alpha\le\alpha_0<1$. After buying $P$ independently omit each remaining label with probability $e^{-(1-\alpha-\xi)Hx_e}$. At least $(\xi-o(1))WH$ repairs are expected and each unserved row contributes at most $e^{-(1-\alpha-\xi)H}$. Divide by the row count and let $\xi$ decrease. This proves the lower bound with the uniform law. Drawing $\floor{\alpha WH}$ labels from $x/W$ with replacement proves the upper bound. For $H=\ln N$ this leaves at least $W N^{1-\alpha-o(1)}$ demands after every such purchase.

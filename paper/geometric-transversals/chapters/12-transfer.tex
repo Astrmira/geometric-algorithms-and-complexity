@@ -1,13 +1,19 @@
 \section{A common inverse test for nets and graph covers}\label{sec:tilted-covers}
 
-The factor $\ln M$ in a bound using $M$ tests can greatly exceed the leading term in Theorem~\ref{thm:profile}. We show how to substitute the shallow count while retaining the improvement due to statistics. The same calculation will apply to a single set of edges shared by many sources.
+A count of all demands can greatly exceed the shallow count that gives the leading term in Theorem~\ref{thm:profile}. We substitute that count while preserving the ability to test global statistics.
 
-Give the available labels nonnegative weights $x_e$ of sum $W$. The notation $x(S)$ denotes their sum on $S$. In group $g$ each test $S$ is a subset of a local list $U_g$. Allow any overlaps among the lists and assume $x(S)\ge1$. Choose a space $V$ of statistics on the labels, with dimension $d$. Fix $B>0$ and write $\psi(t)=e^t-1-t$. Define
+Give the labels $E$ nonnegative weights $x_e$ of sum $W$. In group $g$ each test $S$ is a subset of a local list $U_g$. Allow arbitrary overlaps of these lists and assume $x(S)\ge1$. For a space $V$ of statistics on $E$ of dimension $d$ and fixed $B>0$, write $\psi(z)=e^z-1-z$. Put
 \begin{equation}\label{eq:tilt-value}
- L_g(S)=x(S)+\max_z\left(
-       \sum_{e\in S} x_e z_e-\sum_{e\in U_g\setminus S}x_e\psi(z_e)\right)
+ L_V^B(S)=\max_{\substack{z\in V\\\|z\|_\infty\le B}}
+    \left(\sum_{e\in S}x_e e^{z_e}-\sum_{e\in E}x_e\psi(z_e)\right).
 \end{equation}
-over $z\in V$ supported on $U_g$ with $\|z\|_\infty\le B$. This maximum exists and is nonnegative. A statistic is useful when its positive sum on the row outweighs its exponential cost off the row. The support requirement ensures that using it at one group has no cost elsewhere in the rounding estimate.
+The penalty runs over all labels. Restricting $z$ to a single list gives the local test $x(S)+\sum_{e\in S}x_e z_e-\sum_{e\in U_g\setminus S}x_e\psi(z_e)$, maximized over the permitted statistics. Taking $z=0$ gives $L_V^B(S)\ge x(S)$.
+
+For $y\ge0$ set $\mathcal D_x(y)=\sum_e(y_e\ln(y_e/x_e)-y_e+x_e)$ with the conventions of Theorem~\ref{thm:moment-rounding}. Write $\|v\|_{V,*}=\max_{z\in V,\|z\|_\infty\le1}|\langle v,z\rangle|$. Then
+\begin{equation}\label{eq:global-removal}
+ L_V^B(S)=\min_{y\ge0,\ y(S)=0}\{\mathcal D_x(y)+B\|y-x\|_{V,*}\}.
+\end{equation}
+Indeed use $\langle x-y,z\rangle$ for the linear term and exchange the minimum and maximum by convex minimax. The coordinate minima off $S$ occur at $y_e=x_e e^{z_e}$. One may first work on a large box, since $z$ is bounded and the entropy has bounded sublevel sets.
 
 \begin{theorem}[Shallow counting with shared labels]\label{thm:shared-tilt}
 Suppose the $J\ge1$ groups satisfy $J=O(W)$, $x(U_g)\le R$, and their local tests are halfspace traces in dimension $D\ge4$. Each group may use different coordinates for the same label. Put
@@ -17,47 +23,50 @@ Suppose the $J\ge1$ groups satisfy $J=O(W)$, $x(U_g)\le R$, and their local test
 \]
 As $R\to\infty$, allow $D$ to vary and assume $d=O(WH)$. For fixed $\lambda\ge1$,
 \begin{equation}\label{eq:shared-tilt}
- \tau\{(g,S): L_g(S)\ge\lambda\}
+ \tau\{(g,S): L_V^B(S)\ge\lambda\}
        \le \big(\sqrt{WH/\lambda}+\sqrt d\big)^2+o(WH).
 \end{equation}
 A label is bought once, regardless of how many groups it serves.
 \end{theorem}
 
 \begin{proof}
-Fix slack $0<\rho<1/2$. Make independent Poisson numbers of copies of the labels with means $a x_e$, where $a=D\ln^3 R$. A copy is visible in every list containing its label. Let $x'_e$ be the number of copies divided by $a$. We first show that for every group, with failure probability $\exp(-\Omega(a))$, its size in copies is at most $2aR$ and
-\begin{equation}\label{eq:local-tilt}
-     L_g(S)\ge\lambda\quad\Longrightarrow\quad
-       L'_g(S)\ge(1-\rho/4)\lambda
+Fix $0<\rho<1/2$. Put $a=D\ln^3 R$. Keep each label with $x_e\ge1/a$ at its original weight. For the others use independent Poisson counts of mean $ax_e$, divided by $a$. Write $x'$ for the new weights. Each label has a single draw shared by all its lists. The deterministic part ensures that
+\begin{equation}\label{eq:retained-square}
+       H\sum_{e\in S}(x'_e)^2\ge H\sum_{e\in S}x_e^2-(H/a)x(S).
 \end{equation}
-for every test. Primes use the same space and replace $x$ by $x'$. Constants here may depend on $B,\lambda,\rho$.
+For each group separately, except with probability $\exp(-\Omega(a))$, the support on its list has size at most $3aR$, all rows and their pairwise symmetric differences $A$ satisfy $|x'(A)-x(A)|\le\eta\max(1,x(A))$, and
+\begin{equation}\label{eq:local-tilt}
+     L_V^B(S)\ge\lambda\quad\Longrightarrow\quad
+       L_V^{B\prime}(S)\ge(1-\rho/4)\lambda
+\end{equation}
+for every test, for sufficiently small fixed $\eta$. The prime uses $x'$ in both sums.
 
 \ifproofdetails
 \input{chapters/12-local-tilts}
 \else
-Pad a group by an unused symbol to weight $R$. The two-sample argument of Section~\ref{S14} controls all row masses and symmetric differences to error $\eta\max(1,x(S))$ for any fixed small $\eta$. A second consequence is a cover of the rows of mass at most $2\lambda$ in symmetric difference of weight at most $\eta$, of size $\exp(O_\eta(D\ln R))$. Fix one maximizing statistic per representative. Its two weighted sums concentrate simultaneously by Poisson tails. For each fixed statistic the expression being optimized, including $x(S)$, changes by at most $e^B$ times the weight of a symmetric difference. On heavier rows take zero. The local calculation explains why the dimension of the proposed statistics does not enter this sampling step.
+The deterministic portion has at most $aR$ labels on the list. Pad the random portion with an unused symbol to expected count $aR$ and use the two-sample estimate of Section~\ref{S14}. The logarithm of the trace count is $O(D\ln R)=o(a)$. Fix one such auxiliary sample. Among the rows of mass at most $2\lambda$ passing the test on the left of \eqref{eq:local-tilt}, fix a maximizing statistic for one representative per auxiliary trace. Equal traces have symmetric difference of mass at most $\eta$. For each fixed statistic both nonnegative sums in \eqref{eq:tilt-value} are bounded by $2\lambda e^B$, including the global penalty. Their coefficients are bounded, so both concentrate to accuracy $\eta$ outside probability $\exp(-\Omega(a))$ by Poisson exponential moments. There are $\exp(O(D\ln R))$ representatives per list. Passing to another row with the same auxiliary trace changes the primed expression by at most $2e^B\eta$. For heavier rows use zero.
 \fi
 
-Buy a separate net for each failed group at cost $O(RH)$ by (S3), using the normalized local weights and deleting empty groups. The total expected cost here is $o(W)$. No independence between groups is required. On the copies preserve the statistics pulled back from $V$ and the constant. For
+Buy a separate net for each failed group at cost $O(RH)$ by (S3). The expected cost is $o(W)$ without independence between groups. For
 \[
  t=(1+\rho)H/\lambda,\qquad
- \beta=\frac{\sqrt{Wt}}{\sqrt{Wt}+\sqrt{d+1}},\qquad p=\frac{t}{a\beta},
+ \beta=\frac{\sqrt{Wt}}{\sqrt{Wt}+\sqrt{d+1}},\qquad s=t/\beta
 \]
-use Theorem~\ref{thm:moment-rounding} with all entries equal to $p$, which is below one for large $R$ since $H=O(D\ln R)$ and $\beta$ is bounded away from zero. Select every positive coordinate. Since the expected number of copies is $aW$, the expected support is at most
-\[
-                Wt/\beta+(d+1)/(1-\beta)=(\sqrt{Wt}+\sqrt{d+1})^2.
-\]
+apply Theorem~\ref{thm:moment-rounding} with $p_e=\min(1,sx'_e)$, preserving $V$ and constants. Take all positive coordinates. Their expected count is at most $sW+(d+1)/(1-\beta)=(\sqrt{Wt}+\sqrt{d+1})^2$.
 
-For a row, any feasible vector $y$ on the copies missing it has binary divergence at least $pa L'_g(S)$. Indeed in the dual formula for the divergence use a maximizing statistic on all copies, subtracting a constant tending to infinity on the hit positions. Its scalar product with $y$ equals $p$ times the full sum of the statistic. Apply $\ln(1+p(e^u-1))\le p(e^u-1)$ on the other positions and $\ln(1-p)\le-p$ on the hit positions. Hence the miss probability is at most $e^{-tL'_g(S)}$.
+Conditionally on $x'$, a missed row avoids every saturated label. Write $V^+=V+\operatorname{span}\{\mathbf1\}$ and $L_{V^+}'(S)$ for the minimum of $\mathcal D_{x'}(y)$ under $y\ge0$, $y(S)=0$, $y-x'\perp V^+$. As in Theorem~\ref{thm:entropy-removal}, a feasible rounded vector $v$ missing the row gives $y=(v+sx'-p)/s$. Thus the sum of binary divergences is at least $sL_{V^+}'(S)$. Counting only the missed coordinates and using $-\ln(1-p)\ge p+p^2/2$ gives a second bound. In particular
+\begin{equation}\label{eq:shared-miss}
+ \Pr(\text{miss }S\mid x')\le
+ \exp\left[-\beta s\max\left\{L_{V^+}'(S),\ x'(S)+
+                              \tfrac s2\sum_{e\in S}(x'_e)^2\right\}\right].
+\end{equation}
+By \eqref{eq:global-removal}, $L_{V^+}'(S)\ge L_V^{B\prime}(S)$. The same calculation works for deterministic weights.
 
-For each successful group count distinct traces in the sample of copies. The first class has $x'(S)<2\lambda$, and subsequent classes have $j\lambda\le x'(S)<(j+1)\lambda$, $j\ge2$. Index the first class by $j=1$. By (S4) each class has at most
-\[
-            R^h(C_\lambda\ln^3 R)^D(j+1)^D
-\]
-traces, padding by unused positions if necessary. The estimate holds on repeated positions. The probability of missing a trace that requires service is at most $e^{-j(1+\rho/2)H}$ by \eqref{eq:local-tilt} for the first class and by $L'_g(S)\ge x'(S)$ thereafter. One hit in such a trace repairs all tests represented by it. Since $JR^h\le W e^H$ and $H\ge (D/5)\ln R$, summing over $j$ and the groups costs $o(W)$ in expectation. Identify copies of each label, take one outcome no more expensive than the mean and let $\rho$ decrease to zero.
+Count traces on the positive labels of each successful list. The first class has $x'(S)<2\lambda$, and subsequent classes have $j\lambda\le x'(S)<(j+1)\lambda$, $j\ge2$. Each positive label weighs at least $1/a$. By (S4) each class has at most $R^h(C_\lambda\ln^3 R)^D(j+1)^D$ traces, padding by unused positions if necessary. For $j=1$ the miss probability on the required rows is at most $e^{-(1+\rho/2)H}$ by \eqref{eq:local-tilt}, and for $j\ge2$ it is at most $e^{-j(1+\rho)H}$. One repair per missed trace suffices. Since $JR^h\le We^H$ and $H\ge(D/5)\ln R$, expected repairs cost $o(W)$. Let $\rho$ decrease.
 \end{proof}
 
 \begin{corollary}[What remains near the leading term]\label{cor:tilt-inverse}
-Under these hypotheses, if $\tau\ge(\theta-o(1))WH$ for fixed $0<\theta\le1$, for every fixed $\lambda>1/\theta$ some $\gamma>0$ works as follows. For \emph{every} $V$ with $d\le\gamma WH$, the rows with $L_g(S)<\lambda$ still have transversal at least $\gamma WH$.
+Under these hypotheses, if $\tau\ge(\theta-o(1))WH$ for fixed $0<\theta\le1$, for every fixed $\lambda>1/\theta$ some $\gamma>0$ works as follows. For \emph{every} $V$ with $d\le\gamma WH$, the rows with $L_V^B(S)<\lambda$ still have transversal at least $\gamma WH$.
 
 In particular take $\theta=1$, $\lambda=1+\eta$ and $B=1$. Partition each list into cells with at most $\gamma WH$ cells in total. There is a family still costing at least $\gamma WH$ on which, row by row,
 \begin{equation}\label{eq:partition-inverse}

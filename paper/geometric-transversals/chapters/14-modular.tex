@@ -15,11 +15,7 @@ For fixed $r\ge3$,
 More generally for any $n$ distinct sites in the affine plane and all lines of $b$ chosen directions, $A_r\ll_r\min(1,(p^2/(nb))^{1/r})$.
 \end{lemma}
 \begin{proof}
-\ifproofdetails
-\input{chapters/14-cutting}
-\else
-Center the incidence matrix at $1/p$. Fourier transformation in the two vertical labels gives the nontrivial character blocks above. For arbitrary sites the norm is at most $\sqrt p$ by orthogonality of parallel classes on the full plane. Approximate predicted columns at dyadic scales $t$ by representatives from affine cuttings in dimension $r-1$. Each representative has one parent at half the scale. Their differences have $O_r(t^{r-1})$ types with support at most $2n/t$. Sum the operator norm estimates and use both upper and lower brackets at the last scale. The cutting argument gives the stated powers.
-\fi
+We use the general comparison of Theorem~\ref{thm:advantage-rank} below, whose proof is independent of this section. Let $E$ be the incidence matrix minus the constant $1/p$. For the full plane, $E^\top E$ is block diagonal with blocks $pI-\mathbf1\mathbf1^\top$ by unique intersection of nonparallel lines. Restriction to any sites gives $\|E\|\le\sqrt p$. In the product case Fourier transformation in the vertical labels gives the nontrivial character blocks above and a zero constant block, hence norm $\sigma$. A rectangle of pairs has discrepancy at most $\|E\|\sqrt{p/(nb)}$ by Cauchy--Schwarz, since there are $nb$ incidences and $bp$ lines. A rank-one threshold or its complement is a disjoint union of at most two rectangles. Apply the comparison with $n=qp$ in the product case and with the general norm bound otherwise.
 \end{proof}
 
 Assume now that $p$ is prime, $q,b\to\infty$ and $qb\asymp p$. A proper progression is a box $x_0+\sum_i a_i[0,L_i)$ with integer digits and no repeated values modulo $p$. Call two such progressions with steps $a_i,d_j$ and lengths $L_i,N_j$ \emph{aligned with bound $K$} if, for a single nonzero $\alpha\in\F_p$,
@@ -90,3 +86,5 @@ Exact recovery in bounded rank forces both sides to admit almost-covers by progr
 \ifproofdetails
 \input{chapters/14-sieves}
 \fi
+
+\input{chapters/14-advantage}

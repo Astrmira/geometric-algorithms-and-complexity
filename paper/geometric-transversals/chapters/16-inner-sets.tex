@@ -1,0 +1,21 @@
+\lead{Counting the inner sets}
+Choose a strict representative for each trace, perturb the list to general position preserving the representatives, and add $d+1$ general auxiliary points of weight zero avoiding their boundaries. On each list take
+$m=\ceil{C d^3 R\epsilon^{-2}\ln^2(4dR/\epsilon)}$ independent positions from $x/R$, padded with an unused symbol. There is a sample satisfying
+\[
+       |R\widehat p(U)-x(U)|\le b\max(1,x(U)),
+                    \qquad b=\epsilon/(4(d+1))
+\]
+for all halfspaces and pairwise symmetric differences. Indeed the two-sample argument of Section~\ref{sec:tilted-covers} bounds failure by $\exp(O(d\ln(m/d))-\Omega(b^2m/R))$, less than one for large $C$.
+\ifproofdetails
+For a selected failing set of probability $v$ the second sample has error at most $b\max(1/R,v)/2$ with probability at least half. After pairing and random exchanges, a trace of total size $l$ would require a discrepancy at least $bm/(2R)$ and at least $bl/8$. The sign tail on at most $l$ disagreements gives the exponential factor. There are at most $2(2em/(d+1))^{2(d+1)}$ traces on the paired positions.
+\fi
+
+Discard repeated sample labels and unused symbols for the arrangement. In the $(d+1)$-dimensional space of affine forms the remaining points and auxiliaries define a central arrangement. The full sign cones have pointed closures since the auxiliaries span affinely. Cut each cone by setting the sum of its defining forms with the prescribed signs equal to one. The section is a bounded simple $d$-polytope. Subdivide using barycentres of face chains. Each extreme ray is incident to at most $2^d$ full cones, with $d!$ complete chains starting there in each.
+
+Move the finitely many strict representatives off subdivision boundaries without changing their signs. Shrink each occupied simplex slightly towards its barycentre, retaining all its representatives. The new vertices are in one open sample cell. Their positive traces agree with every one of these representatives on the sample, and hence differ from it in mass at most $b$ in symmetric difference. Take their intersection for $T_S$. By linearity it lies inside every represented row, and the loss is at most $(d+1)b$.
+
+For a row in band $j$ the ray of its chain has at most $K=\ceil{2m(j+1)/R}+d+1$ points strictly positive, including auxiliaries. The supporting-plane count in the proof of (S4) gives at most $C_1^d((m+d+1)/d)^{\floor{d/2}}(K/d)^{d-\floor{d/2}}$ such rays.
+\ifproofdetails
+Indeed cap $K$ at the size $M$ of the arrangement list and sample its points with probability $p=d/(2K)$. A ray retains its $d$ ties and loses every positive point with probability at least $p^d e^{-d}$. There are at most $2\sum_{i\le\floor{d/2}}\binom Mi p^i$ expected oriented supporting planes, by the simple-polytope count used there.
+\fi
+Multiply by $2^d d!$ and the number of stars. Writing $h=\floor{d/2}$, the extra logarithmic cost above $R^h(j+1)^{d-h}$ per star is $O_\epsilon(d\ln(d\ln(4dR)))=o(H)$. Since $JR^h\le W e^{H+o(H)}$ for $J$ remaining stars, this proves \eqref{eq:inner-sets}.

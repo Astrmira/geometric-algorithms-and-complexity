@@ -1,0 +1,88 @@
+\subsection{The price of fixing the queries first}\label{sec:law-prices}
+
+Write $\mathcal B$ for the support of $\nu$, $\mathcal F$ for all the rows and $\mathcal P$ for probability laws. Put $e_S=\mu_S-\mu_X$.
+
+\begin{theorem}[Sharp mean square prices]\label{thm:query-price}
+Under the hypotheses of Theorem~\ref{thm:common-query-law}, for every fixed $0<\alpha<1$,
+\[
+ \begin{aligned}
+ \sup_{\pi\in\mathcal P(\mathcal B)}
+ \min_{1\le |S|\le\alpha N}\|e_S\|_{L^2(\pi)}
+    &\sim\sqrt{(1-\alpha)/\alpha}\,\sqrt r/N,\\
+ \sup_{\pi\in\mathcal P(\mathcal F)}
+ \min_{1\le |S|\le\alpha N}\|e_S/\mu_X\|_{L^2(\pi)}
+    &\sim\sqrt{(1-\alpha)/(\alpha r)} .
+ \end{aligned}
+\]
+The same $\nu$ attains both lower bounds for all fixed fractions. They still hold for arbitrary real weights supported on at most $\alpha N$ labels with $M_2\le B$ for any fixed $B$, in the notation of Section~\ref{sec:signed-threshold}. The upper bounds apply to this class when $B>(1-\alpha)/\alpha$.
+\end{theorem}
+\begin{proof}
+Use \eqref{eq:common-subset-price} with $c<\min(\alpha,1-\alpha)$ and $|F|/r\to1$ uniformly on $\mathcal B$. Conversely for a uniform $\floor{\alpha N}$-subset of density $\lambda$, the one- and two-point selection probabilities give
+\[
+       \mathbb E_S e_S(F)^2
+        =\frac{1-\lambda}{\lambda}\frac{|F|(N-|F|)}{N^2(N-1)}.
+\]
+Average against any $\pi$ and take a sample no worse than the mean square. For relative error the bound is largest at $|F|=r$.
+
+For real weights put $b_i=Nw_i-1$. It suffices to treat subsequences with $\mathbb E_\nu(u_F^\top b)^2=O(1)$. Since $N\sum_i(p_i-1/N)^2\le N\max p_i-1=o(1)$, Cauchy--Schwarz gives $N^{-1}\sum b_i=\sum p_i b_i+o(1)=O(1/\sqrt r)+o(1)$. Clip $b_i$ to $[-T,T]$ for fixed large $T$. The resulting $b'_i$ have mean $O(B/T)+o(1)$, and $1+b'_i$ still vanish off the support. Thus $N^{-1}\sum (b'_i)^2\ge\alpha^{-1}-1-O_{\alpha,B}(1/T)-o(1)$ by Cauchy--Schwarz. Apply \eqref{eq:common-frame} to $bb^\top/(1+B)$ with $L=T^2/(1+B)$, then increase $T$.
+\end{proof}
+
+\lead{A different order of play}
+Suppose $r\sim\ln(N/r)$ for a nearly extremal sample of three-dimensional balls and $\alpha=1/2$. Every sample of at most half the points misses a heavy ball, so the best worst relative error is $1+o(1)$. The mean square game has root error $(1+o(1))/\sqrt r$.
+
+More generally, for $\alpha<\liminf(1-e^{-a})$ it takes at least $\exp(\Omega(r))$ predetermined laws to force a fixed root mean square relative error $\delta\in(0,1)$ on each such sample of size at most $\alpha N$. For a uniform $\floor{\alpha N}$-subset the relative error on a given row is bounded by a constant and exceeds $\delta/2$ in absolute value with probability $e^{-\Omega(r)}$. Indeed the exponential moment of $|F\cap S|$ at $t>0$ is at most $(1-\lambda+\lambda e^t)^{|F|}$ by expanding the product, and the complement gives the other tail. A successful law must give a fixed positive mass to these exceptional rows. Apply Markov's inequality and sum over the laws. When $\ln N=O(r)$ the order of the logarithm is sharp. Rows longer than $Cr$ cost at most $(1-e^{-2a_+/C}+o(1))N$ by independent omissions and repair. For large fixed $C$ the remaining rows still cost more than $\alpha N$. Put one point mass on each of them and use \eqref{eq:inverse-bands}.
+
+\begin{proposition}[Residual rows]\label{prop:residual-rows}
+For $0\le\alpha\le\alpha_0<\liminf(1-e^{-a})$,
+\[
+ \ln\sup_{\pi\in\mathcal P(\mathcal F)}\min_{|P|\le\alpha N}
+         \Pr_{F\sim\pi}(F\cap P=\varnothing)=r\ln(1-\alpha)+o(H)
+\]
+uniformly. The uniform law on all rows of size at most $Cr$ suffices for a fixed large $C$.
+\end{proposition}
+\begin{proof}
+After buying $P$, omit each remaining label with probability $q=e^{-a+\xi}/(1-|P|/N)$, bounded away from one for small fixed $\xi>0$. The expected cost before repair is $(1-e^{-a+\xi})N$. By \eqref{eq:full-price} repairs must cost $\Omega_\xi(N)$ in expectation. Long rows contribute $o(N)$ for $C$ sufficiently large independently of smaller $\xi$. Thus at least $\Omega_\xi(N q^{-r})$ short rows avoid $P$. Divide by their total count bound and decrease $\xi$. A uniform $\floor{\alpha N}$-subset gives the converse.
+\end{proof}
+
+\subsection{Removing the moment bound}
+
+\begin{theorem}[Unrestricted real weights]\label{thm:query-signed}
+If $\liminf H/r>\ln2$, the relative error formula of Theorem~\ref{thm:query-price} holds for all real weights of support at most $\alpha N$, without a normalization or size bound. A single law on $r\le|F|\le Cr$ works for every fixed $\alpha$, with $C$ independent of $N$.
+\end{theorem}
+
+\begin{proof}
+Take $a_->\ln2$, $0<b<a_--\ln2$, $C>1+a_+/b$. In \eqref{eq:gaussian-omission} the cap now handles all longer rows and fewer than $K=\floor{Ne^{br/2}}$ exceptional rows. As before there are at least $K$ available rows. Write $\omega_F=r/|F|$. Require the payoffs
+\[
+   \omega_F (u_F^\top z)^2/g_\alpha-1,\qquad
+   z_i=Nw_i-1,\quad g_\alpha=(1-\alpha)/\alpha,\quad
+   c\le\alpha\le1-c,\quad |\supp w|\le\alpha N
+\]
+to have means at least $-\epsilon$ for a law with atoms at most $1/K$. Failure has a finite witness by compactness of this set of laws even though the weights are unbounded. Minimax gives a mixture $\pi_j$ of tests below $-\epsilon$ on every ordinary row. Set $m=\sum\pi_j z_j$, $L=\sum\pi_j z_jz_j^\top/g_j$ with $g_j=g_{\alpha_j}$. Hence, for $k=|F|\le Cr$ on ordinary rows,
+\[
+      u_F^\top L u_F\le(1-\epsilon)k/r,\qquad
+           \left|\sum_{i\in F}m_i\right|\le O_{c,C}(\sqrt k).
+\]
+
+Use $a_i=a+\delta_N\pm m_i$, $v_i=0$ in \eqref{eq:gaussian-omission}, with $\delta_N$ as before. Both repairs cost $o(N)$. For $D\ge e^{a_--b}>2$ we have
+\[
+ \tfrac12(\min(D,e^x)+\min(D,e^{-x}))
+       \ge\min(\cosh x,D/2)\ge1+\min(x^2/2,\xi)
+\]
+for fixed $\xi>0$. Apply this with $D=e^{a+\delta_N-b}$ and average the two experiments. Thus $\sum\min(m_i^2,1)=o(N)$.
+
+Let $d_{ji}$ record membership of $i$ in the support of test $j$. The inequality
+\[
+ z_{ji}^2/g_j\ge 1/g_j+2(z_{ji}+1)-(g_j+1)^2 d_{ji}/g_j
+\]
+is equality off the support and follows by squaring $z_{ji}-g_j$ on it. The mixture of the right sides is $2m_i+T_i$ with $|T_i|=O_c(1)$ and average $T_i$ at least one since $(g_j+1)\alpha_j=1$. Off $o(N)$ positions $m_i=o(1)$ uniformly. Thus for sufficiently large fixed $B_0$ the mean of $\min(L_{ii},B_0)$ is at least $1-o(1)$.
+
+Use $t$ times Gram vectors of $L$ and $a_i=a'=a+t^2(1-\epsilon/2)/2$. The exponent paid on ordinary rows is at least
+$H+(a-t^2C/2)(k-r)+t^2\epsilon k/4$. For small fixed $t$ repairs cost $o(N)$. By symmetry of a standard normal $Z$ the preceding cap inequality with $D=e^{a'-b}$ gives
+\[
+ e^{a'}\mathbb E q_i\ge1+\mathbb E\min(t^2\min(L_{ii},B_0)Z^2/2,\xi)
+ \ge1+\tfrac12t^2\min(L_{ii},B_0)-O(e^{-c'/t^2}).
+\]
+Averaging now beats $e^{-a}$ by a fixed amount for sufficiently small $t$. This proves feasibility. Let $\epsilon,c$ decrease diagonally. The quantity $\omega_F(u_F^\top z)^2$ is $r$ times the squared relative error. The uniform subset still gives the upper bound.
+\end{proof}
+
+The endpoint in Theorem~\ref{thm:signed-threshold} concerns the worst row. The assertion about a common law for unbounded weights at that endpoint remains open.
