@@ -502,6 +502,7 @@ $$
 | [weighted_intersections_for_rotating_markers.py](weighted_intersections_for_rotating_markers.py) | 1812–1813　单层外推码交叠、加权尾部原像及三槽联合编码的两种熵分解 |
 | [vector_gaussian_with_equal_shifted_covariances.py](vector_gaussian_with_equal_shifted_covariances.py) | 1814　共同移后精度下的五块消元、两次有理合同及谱配对 |
 | [negative_precision_shrinkage_and_original_covariances.py](negative_precision_shrinkage_and_original_covariances.py) | 1815　原位协方差相等时的两次比较和负号精度收缩 |
+| [depth_packing_and_ordered_sampling.py](depth_packing_and_ordered_sampling.py) | 1816–1818　逐行深度与最少删除、极点清单、装填下界和抽样截断 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
