@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 110 批次、1384 个批次文件（另有两份历史索引/说明），约 15.18 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 112 批次、1412 个批次文件（另有两份历史索引/说明），约 15.41 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 ## 研究问题与当前状态
 
@@ -61,5 +61,7 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - [所有证明记录](../notes/dot-b2/proof-index.tsv)按主题标签、批次和原始路径列出。标签用于查阅，并不表示已完成或经过最终审定。
 - [实验、输入与结果索引](../experiments/b2_dot_20261227/replay-index.tsv)保持脚本和相应实际行数据的名字；[完整批次目录](../experiments/b2_dot_20261227/batches.md)分别列出原始批次 README、校验文件。
 - [仓库完整文件清单](b2-dot-manifest.tsv)为本次 Git 快照（路径、大小、Git blob SHA-256）；每个原始批次另有内容 SHA256SUMS。研究证明的独立审查、失败/UNKNOWN、构造假设和有限对照在相应原件中说明。
+
+追加研究：[实际 Jacobian/拟阵交、相关 NAE 行列式与分数重铺](../dot-research/np-bpp/2026-12-27T2010Z/README.md)、[基不变稳定代数、真实重铺线性增益及精确物理差距](../dot-research/np-bpp/2026-12-27T2015Z/README.md)。条件性方法的有限独立复算已通过；未建立一般结构定理。
 
 后续新增的原始研究批次继续保存在 dot 分支原档案路径；整理时只更新支线索引，不影响 main 的正式编号与出版边界。
