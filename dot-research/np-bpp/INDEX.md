@@ -28,3 +28,15 @@ The general native fixed-positive-gap promise, and therefore NP ⊆ BPTIME(n^{O(
 - [1158Z](2026-12-27T1158Z/README.md): exact shore-aligned weighted Hall-layer response mincut, independent 373,248 finite matching checks, 1,024 mincut optimizations, and actual localized surplus/rechart conditions.
 
 The new results do not establish a universal low-rank, small-obstruction or positive-surplus condition, and do not resolve NP ⊆ BPTIME(n^{O(log n)}) or NP ⊆ BPP.
+
+## Additional evidence through 12:18 UTC
+
+- [1202Z](2026-12-27T1202Z/README.md): global concavity with explicit slack-impurity correction, deterministic complete transport rounding, matching-law recourse.
+- [1206Z](2026-12-27T1206Z/README.md): robust planted YES uniform-law all-PM/gauge obstruction; global congruent phase Hall oracle; fixed-PM raw gauge recovery.
+- [1210Z](2026-12-27T1210Z/README.md): variable-p integer lattice feasibility with standard dimension-FPT integer programming; sharper provider concave certificate, source-girth-free tail progress.
+- [1214Z](2026-12-27T1214Z/README.md): exact optimal-face lexicographic mincost escape, two exact fixed n60/m100 sources and one remaining single-defect source, actual signed alignment obstruction.
+- [1218Z](2026-12-27T1218Z/README.md): arbitrary raw relabel reconstruction of the explicit gradient family, actual nonzero-d=5 direct profile control, rank-modulator acquisition under a deletion-only comparator, actual near-word provider saturation/union recourse.
+
+These advances are conditional algorithm and mechanism-obstruction results; they are not a proof of the universal NP inclusion.
+
+- [1222Z](2026-12-27T1222Z/README.md): physical quotient-lattice near rounding, cumulative stabilizer rank accounting, and a verified long support exact-gain control.

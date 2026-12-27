@@ -1,0 +1,7 @@
+# NP / quasipolynomial randomized time research — 2026-12-27 12:22 UTC
+
+- C4: actual cohomology quotient norm, saturated lattice basis, rational Euclidean section, standard LLL/Babai and exact rowwise deterministic rounding. Conditional polynomial near-word acquisition if measured aggregate basis/Gram–Schmidt quotient norm is small; variable-p LP can improve fixed profile. No universal short-basis guarantee or executed lattice backend.
+- Graph: universally safe dictionary translation-stabilizer preprocessing on the distinct actual affine high readouts with a zero dummy. Across repeated quotient contractions interleaved with other fixes, cumulative stabilizer rank at most log(initial dictionary size), with exact offset tracking and renewed signed alignment. This does not force small residual codimension.
+- B4: actual branch-budget unbounded-chain partition and single long-path control. Independent C4 proof audit passed; root independently re-ran the fixed L13 control, raw and summary identical: N555/M925, 1,263 actual connected supports, 1,168,275 physical original-row checks; cap12 gain0, three length14 exact repairs, each with full actual SDR recourse of size344. Analytic minimum length applies to this h=1 exact-gain control, not general fixed-gap algorithms.
+
+Run the B4 replay JavaScript and compare its raw and summary to the separate JSON artifacts. No universal NP inclusion proven.
