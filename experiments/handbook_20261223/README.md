@@ -494,6 +494,7 @@ $$
 | [two_cross_pairs_and_three_joint_projections.py](two_cross_pairs_and_three_joint_projections.py) | 1795–1796　两对交叉读数的恒等式、三组联合读数的歧义与二进表 |
 | [matrix_contrasts_and_vector_gaussian_bound.py](matrix_contrasts_and_vector_gaussian_bound.py) | 1797–1798　矩阵差分行列式、两种消元及全维高斯临界参数 |
 | [hermite_gap_and_commuting_gaussian_channels.py](hermite_gap_and_commuting_gaussian_channels.py) | 1799–1800　有理区间核验 Hermite 分阶余量、截断投影不等式及分数权重的逐列超模重排 |
+| [gaussian_observation_cuts_and_overlapping_messages.py](gaussian_observation_cuts_and_overlapping_messages.py) | 1801–1803　同码保留十个读数，七个删项集合、重叠编号的两种最小值和次模排序 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
