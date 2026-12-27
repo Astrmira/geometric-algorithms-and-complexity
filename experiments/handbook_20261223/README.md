@@ -491,6 +491,7 @@ $$
 | [triangular_hashes_and_rotating_gaussian_prefixes.py](triangular_hashes_and_rotating_gaussian_prefixes.py) | 1785–1788　上三角投影联合概率、末层进位与三重对数幂次低于四 |
 | [six_cross_pairs_and_mixed_multiplicities.py](six_cross_pairs_and_mixed_multiplicities.py) | 1789–1790　交叉对缺额分解、条件熵和两个混合矩端点 |
 | [private_slope_digits_and_fixed_gaussian_prefixes.py](private_slope_digits_and_fixed_gaussian_prefixes.py) | 1791–1794　五项斜率标记、小素数降秩和固定首层时的三重对数指数 |
+| [two_cross_pairs_and_three_joint_projections.py](two_cross_pairs_and_three_joint_projections.py) | 1795–1796　两对交叉读数的恒等式、三组联合读数的歧义与二进表 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
