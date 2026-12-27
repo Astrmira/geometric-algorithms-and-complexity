@@ -496,6 +496,7 @@ $$
 | [hermite_gap_and_commuting_gaussian_channels.py](hermite_gap_and_commuting_gaussian_channels.py) | 1799–1800　有理区间核验 Hermite 分阶余量、截断投影不等式及分数权重的逐列超模重排 |
 | [gaussian_observation_cuts_and_overlapping_messages.py](gaussian_observation_cuts_and_overlapping_messages.py) | 1801–1803　同码保留十个读数，七个删项集合、重叠编号的两种最小值和次模排序 |
 | [scalar_pivot_and_two_probability_triangles.py](scalar_pivot_and_two_probability_triangles.py) | 1804–1806　七变量对偶的三类删项及分段增益界，含整个概率三角形的插值误差 |
+| [nested_translation_and_endpoint_weights.py](nested_translation_and_endpoint_weights.py) | 1807–1808　四列的共同矩阵、嵌套矩和临界权的指数差 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
