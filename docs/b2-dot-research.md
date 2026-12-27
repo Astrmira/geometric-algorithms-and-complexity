@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 121 批次、1494 个批次文件（另有两份历史索引/说明），约 15.96 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 126 批次、1541 个批次文件（另有两份历史索引/说明），约 16.25 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 ## 研究问题与当前状态
 
@@ -67,5 +67,7 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 继续推进：[宏块重铺、不可逆中性释放](../dot-research/np-bpp/2026-12-27T2020Z/README.md)、[异常列宽与相关行列式的条件准多项式算法](../dot-research/np-bpp/2026-12-27T2022Z/README.md)、[替代平面命中与二次轮廓获取](../dot-research/np-bpp/2026-12-27T2024Z/README.md)、[宽二锚点、证书秩障碍与分数间隙获取](../dot-research/np-bpp/2026-12-27T2026Z/README.md)。在真实环形有限控制中，原始平面命中下界随模块数增长，而替代重铺命中秩为 2；已独立检查 577,584 次物理行。仍未证明一般输入满足任何上述有利参数或比较族。
 
 新增：[相关 SCC 标记传递与物理端口结构](../dot-research/np-bpp/2026-12-27T2029Z/README.md)、[递归 SCC 层次与付费重铺参数分离](../dot-research/np-bpp/2026-12-27T2031Z/README.md)、[混合 STAR/TOP 确定性拟阵交](../dot-research/np-bpp/2026-12-27T2034Z/README.md)、[有限域辛形式局部仿射像与端口分隔](../dot-research/np-bpp/2026-12-27T2035Z/README.md)、[自动正态向量拟阵分块及虚拟常量平衡](../dot-research/np-bpp/2026-12-27T2037Z/README.md)。全局重铺命中秩即使在易解真实 YES 上也可能线性；实际直和分块可在相应族恢复局部常秩，不推出普适性质。
+
+继续：[局部选项拟阵与高阶布局障碍](../dot-research/np-bpp/2026-12-27T2040Z/README.md)、[平面标记矩、无模板有限域获取与临界树广播](../dot-research/np-bpp/2026-12-27T2042Z/README.md)、[Pasch 重铺和整格饱和新增奇偶约束](../dot-research/np-bpp/2026-12-27T2044Z/README.md)、[全局等向几何和单切换阈值图](../dot-research/np-bpp/2026-12-27T2046Z/README.md)、[安全固定生成新分块与循环气体采样](../dot-research/np-bpp/2026-12-27T2048Z/README.md)。临界树广播证明依赖提供的带噪真实解观测，显式常数极小，仅为渐近结论；不是目标未知的通用算法。方法障碍仍不能作为一般复杂度下界。
 
 后续新增的原始研究批次继续保存在 dot 分支原档案路径；整理时只更新支线索引，不影响 main 的正式编号与出版边界。
