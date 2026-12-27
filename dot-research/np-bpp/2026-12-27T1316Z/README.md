@@ -1,0 +1,7 @@
+# NP / quasipolynomial randomized time research — 2026-12-27 13:16 UTC
+
+- C4: exact positive-semidefinite orientation objective for a shared actual integer-kernel bank, measured near condition and standard PSD MaxQP approximation scope; root independently verified 39 exact rational orientation energies on three fixed ring bases, no SDP optimizer execution or generic energy guarantee. Separate actual common damaged-row graphic rank lower on rank-light Feige compiler, not an arbitrary sparse-capture or solver lower.
+- C7: actual original OR3 residual-group score/excess target propagation and weighted original-defect objective, with true full row patterns and local exact union recognition. Conditional tight allocation/target survival gives original near; no universal tightness result.
+- Graph: exact truncated local-ring skew-shift count-labeled Pfaffian acquisition with bounded count caps, actual label factor parity and witness checks. Root reproduced the fixed full-degree finite-field abstract control exactly: 40 cases, 936 grid evaluations, 80 recursive checks, zero false positives and two genuine coefficient misses under sampled τ. This validates prior full-degree Pfaffian count/pins, not execution of the new truncated-ring backend.
+
+Run independent-arc-orientation-bank-PSD-energy-replay.py (SymPy) and graph_3772_pfaffian_count_control.py (Python 3). The latter output path was normalized; result digest unchanged. Universal NP inclusion remains unproved.
