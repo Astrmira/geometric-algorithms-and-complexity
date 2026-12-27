@@ -23,6 +23,8 @@ $$
 
 [1853](../../notes/1853_subpower_absolute_heights_for_all_complex_drawings_of_a_large_incidence_subgraph.md#main) 在同一张临界子图上对全部精确复画法给出 $m^{o(1)}$ 的绝对对数高度，允许密度为 $m^{-o(1)}$。[1854](../../notes/1854_at_the_limiting_power_all_low_degree_drawings_are_independent_of_the_actual_flags.md#main) 得到主幂达到 $3/2$ 的必要条件。早段任意 $m^{4-o(1)}$ 面旗若能以点位误差 $h/m^3$ 精确拟合，标架归一后的共同域次数就必须至少为 $m^{1-o(1)}$，这里 $h$ 是后段的最小高度。低次数精确画法平衡后在极限中与实际早段独立。一般误差下的精确化及大次数域仍未排除。
 
+[1862](../../notes/1862_joint_flag_entropy_at_arbitrarily_split_polynomial_resolutions.md#main) 和 [1863](../../notes/1863_separate_lists_on_each_early_line_for_actual_and_low_degree_real_drawings.md#actual) 把实画法的独立性推进到多项式精度。在选定的早段子图上，取实际表和固定多份两两不等价的低次数精确实画法，按各自平衡坐标读半径 $m^{-a_j}$ 的旗标格，令 $D=\min(1,\sum a_j)$。在任意 $m^{4-o(1)}$ 面保留旗上，联合熵为 $(4D+o(1))\log m$，给定点或行后均为 $(D+o(1))\log m$。
+
 ## 其他维数和受限模型
 
 [三维](../results.md#r06w)和[六维起](../results.md#r06u)给出一般上界，[五维](../results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](../results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](../results.md#r06e)的等价性只用于指定五维测试。[排列耦合](../results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。

@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	4f94da9797fbccf230904e0f046276b9678aa668b7dabe1d60da7f8f1554ed91	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	03fe36e1a3af874959047a29e809c389e061b310cb1fc664bcffabe7fac192dd	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -877,6 +877,15 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	4f
 1852	笔记	notes/1852_the_hessian_and_binary_factors_transfer_pencil_costs_to_balls.md	用曲线的 Hessian 排除近线分量，把线束费用转回小球费用	1848,1850,1851	-	699b37c8f4c1dd019dd73031344b704095a2ac040a491d12452acc28f9ba1644	-	-
 1853	笔记	notes/1853_subpower_absolute_heights_for_all_complex_drawings_of_a_large_incidence_subgraph.md	近极值实点线图的全部复画法可在同一大子图上取次幂绝对对数高度	1331,1652,1635,1846,1852,1324,1845,1653,1416,1848,1854,1833,1762	-	a9bb480fb0146dcc06df263484ef4d33b496718eaf195fb7993bb729e7f9e46e	-	-
 1854	笔记	notes/1854_at_the_limiting_power_all_low_degree_drawings_are_independent_of_the_actual_flags.md	极限主幂要求早段的所有低次数精确画法都与实际画法独立	1818,1833,1853,1837,1726,1846,1550,1835	-	f4d221a6ac5b97ca1fc5a5509e076b5243f1daef0d5fc0597ee89d1462376613	-	-
+1855	笔记	notes/1855_adaptive_weak_observations_reveal_three_quarters_of_the_information_at_each_endpoint.md	任意次换画法的逐步观测，点与线各获得总信息的四分之三	1846,1856	-	dc6c317d604dffec4601abd570fa680299bf0861f6b9318915090ef1e3f75aa3	-	-
+1856	笔记	notes/1856_switching_between_real_and_complex_drawings_of_one_hidden_flag.md	同一面隐藏旗可以反复改用任意实复画法，直至任意小的固定幂次	1855,1412,1838	-	8a017593a1cf4a5fdf63598557f36d1af91e848f25f417a01bb1459d4fb9e2cd	-	-
+1857	笔记	notes/1857_maintaining_sharp_tests_and_small_rectangle_bounds_throughout_the_observations.md	在每次观测之前同时恢复有界测试与小矩形不等式	1855,1856	-	8044f310b4e759d6aa5ecf1ede5ed3aa3ad466aafcbada24fd62a8977db7384c	-	-
+1858	笔记	notes/1858_propagating_agreement_back_from_a_sequence_of_smaller_posterior_graphs.md	后验规模不断缩小时，局部画法的相容性仍可传回全图	1857,1550,1416,1837,1725,1856,1835	-	8066e68dd93b25a9e5afa8a97c8755787bbfcb685308336540cf1b0eb1c90377	-	-
+1859	笔记	notes/1859_the_mean_log_stretch_of_real_balancing_frames_in_one_observation.md	实射影平衡标架在一次观测中的平均对数伸缩	1855,1858	-	41774f1b3a32f24a1f51d199946a5aa22dacb5170b89f9a2c877c49fc81b7ed8	-	-
+1860	笔记	notes/1860_each_real_frame_stretches_only_during_its_own_observations.md	任意分配实画法的观测时间，每份标架只按自己的时间伸缩	1857,1858,1859	-	b7a57a18b95a718996d86bab48253b3cb33ae3997b295c2078f5241a2739dc11	-	-
+1861	笔记	notes/1861_volume_and_transport_of_anisotropic_real_flag_boxes.md	实旗标的四次方体积及三种方向误差的传递	1860,1862	-	4e41313274e02d0c674accaf86a8568b4f75cfb56dc6beb1baaadccbb61987db	-	-
+1862	笔记	notes/1862_joint_flag_entropy_at_arbitrarily_split_polynomial_resolutions.md	把精度分给互不相容的实画法，联合旗标和给定端点后的熵同时相加	1846,1857,1860,1861,1863,1855,1416,1858,1859	-	882a6e5749585b536575ca2aaa6527e06b850e4e90c45d06f69ff6f0c01a8216	-	-
+1863	笔记	notes/1863_separate_lists_on_each_early_line_for_actual_and_low_degree_real_drawings.md	早段每一条线可以另选方向表，真实点和低次数实画法的联合占用仍有幂次下界	1854,1858,1862,1861,1846,1416,1856,1835	-	087d63dc45aee294538b49e1848e26e0ab4c8e8ef836991af467e6f39c525856	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1215,4 +1224,6 @@ quadratic_variance_and_mixed_slots.py	复算	experiments/handbook_20261223/quadr
 local_incidence_and_frame_lifts.py	复算	experiments/handbook_20261223/local_incidence_and_frame_lifts.py	1845–1848 剩余平面、点线首次位移与同线点对的乘积公式	1845,1846,1847,1848	-	25cc4aa70777657e6786de9dc781a01e392d3b5a38d4d58a9cb4986c8e95fca4	experiments/handbook_20261223/全量复算.txt#L1313-L1316	3054a430022b03d909d244a5e85bf0dc53abd5b75d3dc45e6f439f96061af5b6
 veronese_and_hessian_costs.py	复算	experiments/handbook_20261223/veronese_and_hessian_costs.py	1849–1852 逐层秩亏、Hessian 结式的换基与二元根的聚集	1849,1850,1851,1852	-	f0698606c3c90e7fde0c91e3eed99cb4b835e37d548a47b3a6cf0ad3cb995f38	experiments/handbook_20261223/全量复算.txt#L1318-L1321	4acd301d3c3e8595ed326770bec3b3085ab21b27f4d3d17bedad0fb505dd8a4c
 balanced_cuts_and_exact_fits.py	复算	experiments/handbook_20261223/balanced_cuts_and_exact_fits.py	1851–1854 线球数的幂次比较、两次平衡切分和弓高误差	1851,1852,1853,1854	-	cea6d8ff62fedd8b86067af2ca20a20d4438f4870d639e3a20becc73fcae726d	experiments/handbook_20261223/全量复算.txt#L1323-L1326	be65a1d760cf87a2a638cd2ca1e5a1557d9f0725563d4033021c15c7e19e436e
+flag_information_checks.py	复算	experiments/handbook_20261223/flag_information_checks.py	1855–1858 后验增益、两种附加问题的相对熵与逐步传播	1855,1856,1857,1858	-	b5386d6b0144b191b2bbfd687d19297ee84d91f9fe58ec7cdf12198b2720cab7	experiments/handbook_20261223/全量复算.txt#L1328-L1330	7381216f23eb1a0d3df90c0801bee569b36dbcc39e6db789080e5e7ec3fceb2f
+real_flag_frames_and_entropy.py	复算	experiments/handbook_20261223/real_flag_frames_and_entropy.py	1859–1863 实球面变分、平衡矩阵漂移、方向误差与联合熵指数	1859,1860,1861,1862,1863	-	77ad7cff14e0d239d77ba2d5c2cec8881a41d9ada46a56d2f7899373fd66286b	experiments/handbook_20261223/全量复算.txt#L1332-L1334	58cf146fa7c86485609a6ad587984001f85ea0564de8fdc42110e7d680e70ab9
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

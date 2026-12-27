@@ -142,7 +142,9 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "quadratic_variance_and_mixed_slots",
          "local_incidence_and_frame_lifts",
          "veronese_and_hessian_costs",
-         "balanced_cuts_and_exact_fits")
+         "balanced_cuts_and_exact_fits",
+         "flag_information_checks",
+         "real_flag_frames_and_entropy")
 
 
 def main():
