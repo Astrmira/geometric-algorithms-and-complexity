@@ -133,7 +133,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "pencil_depth_and_disjoint_rows",
          "projective_tangents_and_curvature_lists",
          "direction_entropy_and_depth_limit",
-         "slope_scales_and_local_curvature")
+         "slope_scales_and_local_curvature",
+         "local_arcs_and_moving_horizontal_coordinates")
 
 
 def main():

@@ -508,6 +508,7 @@ $$
 | [projective_tangents_and_curvature_lists.py](projective_tangents_and_curvature_lists.py) | 1823–1824　图像的二阶导数、射影换参、局部消元和双弦夹逼 |
 | [direction_entropy_and_depth_limit.py](direction_entropy_and_depth_limit.py) | 1825–1826　有缺项的熵估计、整数关系与不等距曲线上的耐删除竖移 |
 | [slope_scales_and_local_curvature.py](slope_scales_and_local_curvature.py) | 1827–1828　加权中位数树、近似直行的斜率清单、复根距离与逐点导数 |
+| [local_arcs_and_moving_horizontal_coordinates.py](local_arcs_and_moving_horizontal_coordinates.py) | 1829–1830　相交分支的分离多项式、两坐标卷积首项与横向求值秩 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
