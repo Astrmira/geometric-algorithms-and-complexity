@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	03fe36e1a3af874959047a29e809c389e061b310cb1fc664bcffabe7fac192dd	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	f35bd6b9ce9064cc20912b570f2f3031261d2552a6b7c3a51bf405c5c1550a3c	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -886,6 +886,10 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	03
 1861	笔记	notes/1861_volume_and_transport_of_anisotropic_real_flag_boxes.md	实旗标的四次方体积及三种方向误差的传递	1860,1862	-	4e41313274e02d0c674accaf86a8568b4f75cfb56dc6beb1baaadccbb61987db	-	-
 1862	笔记	notes/1862_joint_flag_entropy_at_arbitrarily_split_polynomial_resolutions.md	把精度分给互不相容的实画法，联合旗标和给定端点后的熵同时相加	1846,1857,1860,1861,1863,1855,1416,1858,1859	-	882a6e5749585b536575ca2aaa6527e06b850e4e90c45d06f69ff6f0c01a8216	-	-
 1863	笔记	notes/1863_separate_lists_on_each_early_line_for_actual_and_low_degree_real_drawings.md	早段每一条线可以另选方向表，真实点和低次数实画法的联合占用仍有幂次下界	1854,1858,1862,1861,1846,1416,1856,1835	-	087d63dc45aee294538b49e1848e26e0ab4c8e8ef836991af467e6f39c525856	-	-
+1864	笔记	notes/1864_complex_short_segments_at_several_scales_and_small_projections.md	复数短线段的方向可以逐层变化，仍能打破一族小投影	1845,1865	-	297cf94666ef203e2bab7e7a002518658fb8190f49089dfddadea11c05ecae16	-	-
+1865	笔记	notes/1865_near_projective_planes_in_complex_space_and_nonconcentration_in_every_star.md	复射影平面里，星上的尺度分散排除接近有限平面的关联数	1845,1864,1866	-	ef8edb9437dd269fe5c4bd7cc88cd2e46094e495145db2d2fabba8983d415770	-	-
+1866	笔记	notes/1866_a_single_scale_gain_for_complex_flag_laws_and_posterior_strip_bounds.md	复射影关联律的单尺度增益与观测过程中所有复标架的带界	1725,1865,1858,1862	-	c8b8808c983b90930c64039d2c0de815c5a9fd0698a9e54485dd19672182e6c4	-	-
+1867	笔记	notes/1867_joint_entropy_at_polynomial_resolution_for_real_and_complex_embeddings.md	所有实复嵌入的多尺度联合熵，实嵌入计一维，复共轭对计二维	1866,1859,1862,1863,1861,1857,1858,1835,1860,1854	-	3f6eca9b08ebdaf1773d71ce964ddc827fab352247db8d075736f052a768d37e	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1226,4 +1230,5 @@ veronese_and_hessian_costs.py	复算	experiments/handbook_20261223/veronese_and_
 balanced_cuts_and_exact_fits.py	复算	experiments/handbook_20261223/balanced_cuts_and_exact_fits.py	1851–1854 线球数的幂次比较、两次平衡切分和弓高误差	1851,1852,1853,1854	-	cea6d8ff62fedd8b86067af2ca20a20d4438f4870d639e3a20becc73fcae726d	experiments/handbook_20261223/全量复算.txt#L1323-L1326	be65a1d760cf87a2a638cd2ca1e5a1557d9f0725563d4033021c15c7e19e436e
 flag_information_checks.py	复算	experiments/handbook_20261223/flag_information_checks.py	1855–1858 后验增益、两种附加问题的相对熵与逐步传播	1855,1856,1857,1858	-	b5386d6b0144b191b2bbfd687d19297ee84d91f9fe58ec7cdf12198b2720cab7	experiments/handbook_20261223/全量复算.txt#L1328-L1330	7381216f23eb1a0d3df90c0801bee569b36dbcc39e6db789080e5e7ec3fceb2f
 real_flag_frames_and_entropy.py	复算	experiments/handbook_20261223/real_flag_frames_and_entropy.py	1859–1863 实球面变分、平衡矩阵漂移、方向误差与联合熵指数	1859,1860,1861,1862,1863	-	77ad7cff14e0d239d77ba2d5c2cec8881a41d9ada46a56d2f7899373fd66286b	experiments/handbook_20261223/全量复算.txt#L1332-L1334	58cf146fa7c86485609a6ad587984001f85ea0564de8fdc42110e7d680e70ab9
+complex_projection_and_frame_checks.py	复算	experiments/handbook_20261223/complex_projection_and_frame_checks.py	1864–1867 复投影的碰撞幂次、星上计数、单纯形积分与实复标架伸缩	1864,1865,1866,1867	-	8f1d1203bcbdbb01a4a5db0e5cef72f9db665f72175908917a0b9dd991b62c69	experiments/handbook_20261223/全量复算.txt#L1336-L1339	72235dc6084143ad6b90bc939bfec79a8b28d86db565a8882cb3406297e6d673
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

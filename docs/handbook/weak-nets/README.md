@@ -69,6 +69,7 @@ $$
 | 只用现有的谱投影精度 | [1842](../../../notes/1842_quadratic_variance_at_sharp_pairing_and_a_finite_spectral_window.md#main) 控制二次型方差。[1843](../../../notes/1843_mixed_quadratic_and_cubic_expansions_for_a_fourth_order_tensor.md#main)、[1844](../../../notes/1844_a_positive_spectral_band_test_for_complex_drawings_at_vanishing_accuracy.md#main) 给出正谱中的中间段检验。[1844 第 6 节](../../../notes/1844_a_positive_spectral_band_test_for_complex_drawings_at_vanishing_accuracy.md#signal) 说明必须读到哪些画法。 | 固定维极限中的常数方差界还不能排除随维数增加的平方和饱和。 |
 | 精确画法的高度及实际早段 | [1853](../../../notes/1853_subpower_absolute_heights_for_all_complex_drawings_of_a_large_incidence_subgraph.md#main) 给出临界图上所有精确复画法的次幂绝对对数高度。[1854](../../../notes/1854_at_the_limiting_power_all_low_degree_drawings_are_independent_of_the_actual_flags.md#main) 允许只拟合部分旗及标号合并，给出坐标域次数下界和低次数画法的极限独立性。 | 主幂达到 $3/2$ 仍可能对应没有精确画法的图，或需要次数至少 $m^{1-o(1)}$ 的精确画法。 |
 | 自适应观测与实射影坐标 | [1862](../../../notes/1862_joint_flag_entropy_at_arbitrarily_split_polynomial_resolutions.md#main) 给出多项式精度下的联合熵。[1863](../../../notes/1863_separate_lists_on_each_early_line_for_actual_and_low_degree_real_drawings.md#main) 允许沿每条线另选一份方向名单，适用于实际早段与低次数精确实画法。 | 允许画法数任意固定，尚不能用这个结论计算全部画法数。 |
+| 复画法和全部嵌入类型 | [1866](../../../notes/1866_a_single_scale_gain_for_complex_flag_laws_and_posterior_strip_bounds.md#strips) 给出实型、复型共同的带界，[1867](../../../notes/1867_joint_entropy_at_polynomial_resolution_for_real_and_complex_embeddings.md#fields) 把实处和非实共轭对同时放入联合熵。 | 可从大次数的域里任取固定多处。联合读取的处数还不能按域次数增长。 |
 
 ### 平面之外与特殊输入
 
