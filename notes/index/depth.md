@@ -119,3 +119,5 @@
 | 复画法极限分类 | 复旗标奇异部分的几何结构、复积分最佳常数和全部无原子尖锐律 | [1836](../1836_a_rectangle_bound_on_complex_flags_forces_full_density_or_real_forms.md)、[1837](../1837_the_sharp_complex_flag_inequality_and_classification_of_diffuse_limits.md) |
 | 同行四点与数域 | 允许共轭的复多项式小值计数，一张检验表同时生成各份画法的坐标域 | [1838](../1838_rowwise_polynomial_tests_for_complex_drawings_including_conjugates.md)、[1839](../1839_one_short_list_of_cross_ratios_generates_each_coordinate_field.md) |
 | 逆幂精度下的计数 | 在有序展开前给停止项加权，临界谱上的方向检验与 $3/8$ 指数 | [1840](../1840_weighting_the_stopping_terms_in_the_ordered_expansion_of_quadratic_identities.md)、[1841](../1841_a_conditional_three_eighths_exponent_for_all_complex_drawings.md) |
+| 临界谱的二次型方差 | 尖锐常数、有限窗误差和同一有序展开中的两种输出 | [1842](../1842_quadratic_variance_at_sharp_pairing_and_a_finite_spectral_window.md)、[1843](../1843_mixed_quadratic_and_cubic_expansions_for_a_fourth_order_tensor.md) |
+| 只用已有的趋零精度 | 正谱中二次谐波的极大点，限制画法数所需的中间段与每份画法的必要读数 | [1844](../1844_a_positive_spectral_band_test_for_complex_drawings_at_vanishing_accuracy.md) |
