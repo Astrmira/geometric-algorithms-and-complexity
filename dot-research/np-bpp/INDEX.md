@@ -90,3 +90,5 @@ This exact objective identity is a strong transfer and a precise explanation of 
 These are correct scoped mechanisms, not a proof of a uniform quasi-polynomial algorithm for SAT or NP.
 
 - [1348Z](2026-12-27T1348Z/README.md): audited overlapping heat-bath transport LP and private GF(2) protector chart, conditional rank-certified quota saturation, and raw cycle port delta-matroid obstruction.
+
+- [1352Z](2026-12-27T1352Z/README.md): actual direct activation release tokens, quadratic all-profile roof recourse, private protector/bijunctive chart; three independently replayed exact finite controls.
