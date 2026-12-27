@@ -1,0 +1,10 @@
+# Exact witness policy acquisition and native affine-width controls
+
+- The actual restricted grant-bank policy-distance theorem gives exact improving policy edit distance via a capped old-score gap. Fixed actual N1035/m1725 source generated and checked independently: 32 unit terminal releases, 16 witness policies, 1,280 exact forced mincuts; the standalone replay reproduced the raw and all observed fields exactly. This is not a universal low-gap claim.
+- Actual native width controls use a chain of Latin modules and a two-dimensional grid of Latin modules, plus a pinning gadget and double gadget. Both generator and independent verifier were replayed, yielding byte-identical JSON after normalizing temporary paths to relative names. The formal proof distinguishes exact native feasibility from a fixed-gap promise, and bounds specific chart/layout parameters rather than general running time.
+
+Run both graph scripts and the standalone Python control from the controls directory. SHA256SUMS describes the published representation, after portable path normalization.
+
+- The actual negative-root/real-linkage parameter and fixed-port composition remove an assumed active-owner count in the restricted transfer model. The fixed N75 source has degree five, 125 distinct rows; its independent JS replay exactly reproduced the raw and result objects, including the four port costs (0,1,1,2). A forced ordinary OUT start needs eta even with no receiving-slot use. This is a restricted composition theorem.
+
+An independently added exact module-respecting branch-layout DP constructs coordinate normals from the raw incidence rows, enumerates every module cut, and checks every candidate width via recursive exhaustive splitting. On fixed low N72, 256 cuts give optimum module width 1 and a physical-leaf refinement width 2; on fixed high N144, 65,536 cuts give optimum module width 4 and refinement width 4. Optimality is claimed only for indivisible-module layouts; the constructed refined physical layouts are upper bounds.
