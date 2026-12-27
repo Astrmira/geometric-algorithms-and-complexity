@@ -6,7 +6,7 @@
 
 [本批协作核验](../experiments/geometry_20261224/README.md)附单独的输入摘要和脚本输出。完整运行需要 SymPy 和 Z3 的 Python 接口。可在根目录执行 `python -B -X utf8 experiments/geometry_20261224/replay.py`。第 2、7 问的整组脚本从[手册专题](../experiments/handbook_20261223/README.md)进入。
 
-v5 的[双版页码](pages.tsv)覆盖 247 项断言，按证据编号查询。`main` 与 `expanded` 分别表示主稿和详版，`n` 是标签编号，无编号段落填 `-`。`print` 是印刷页，`pdf` 是从 1 开始的 PDF 引用目标页。TeX 将命题标题与编号标签分到相邻页时两者可能差一页。复核推导应以同名标签为准。查证已发布的定理请对照[第四版页表](../publications/zenodo/v4/pages.tsv)或[第三版页表](../publications/zenodo/v3/pages.tsv)。
+v5 的[双版页码](pages.tsv)覆盖 247 项断言，按证据编号查询。`main` 与 `expanded` 分别表示主稿和详版，`n` 是标签编号，无编号段落填 `-`。`print` 是印刷页，`pdf` 是从 1 开始的 PDF 引用目标页。TeX 将命题标题与编号标签分到相邻页时两者可能差一页。复核推导应以同名标签为准。查证归档定理请对照对应的[第五版页表](https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800/docs/pages.tsv)、[第四版页表](../publications/zenodo/v4/pages.tsv)或[第三版页表](../publications/zenodo/v3/pages.tsv)。
 
 [程序表](programs.tsv)中，v5 的平面弱网复核包括位置表和前缀参数 `H2GS`、`H2SG`、`H2PF`，上界中的关联和精度估计 `H2LC`、`H2CB`、`H2LK`、`H2MW`，以及深度装填与模型限制 `H2DP`、`H2IC`、`H2FH`。按[程序编号](../experiments/catalog.md)查对应断言，按[脚本名称](../experiments/handbook_20261223/checks.md)查检查范围和输出行。
 
@@ -44,6 +44,8 @@ python -X utf8 -B paper/geometric-transversals/checks/verify_planar_drawings.py 
 ```
 
 ## 按版本复核资料包
+
+[第五版归档](../publications/zenodo/v5/README.md)列出两份 PDF、源码包与双语索引的 MD5 和 SHA-256。按包内 `README.txt` 复编两版后，可用 `python appendices.py check v5-offline.pdf` 核对重新装入详版的三份附件。
 
 [第四版资料包](https://zenodo.org/records/25499008/files/Geometric-Transversals-v4-Materials.tar.xz?download=1)已包含 485 页与 705 页的两份 PDF。解包后直接在解包根目录打开 `index.html`。先运行 `python -X utf8 -B reproduce.py --hashes` 核对清单，再运行 `python -X utf8 -B docs/pages.py` 查验 172 项陈述的引用目标。页码核对需要 PyMuPDF。按 `programs.html` 选择 78 个复核入口中的相应程序。详细依赖、文件校验值和手册四问的位置见[第四版说明](../publications/zenodo/v4/README.md)。
 
