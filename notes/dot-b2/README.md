@@ -2,7 +2,7 @@
 
 [支线研究导读](../../docs/b2-dot-research.md) · [主仓笔记](../README.md) · [B2 原有问题](../../docs/frontiers.md#b2) · [批次目录](../../experiments/b2_dot_20261227/batches.md) · [证明索引 TSV](proof-index.tsv)
 
-本目录不进入 main 的正式编号笔记清单，也不重编号现有 B2 原始记录。当前快照收录 618 份证明/研究笔记，原件仍在 [dot-research/np-bpp](../../dot-research/np-bpp/)。主题标签仅方便查找；同一证明的不同版本、反例、失败和条件性研究均保留。
+本目录不进入 main 的正式编号笔记清单，也不重编号现有 B2 原始记录。当前快照收录 638 份证明/研究笔记，原件仍在 [dot-research/np-bpp](../../dot-research/np-bpp/)。主题标签仅方便查找；同一证明的不同版本、反例、失败和条件性研究均保留。
 
 | 主题 | 记录数 | 说明 |
 | --- | ---: | --- |
