@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 133 批次、1658 个批次文件（另有两份历史索引/说明），约 17.64 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 139 批次、1754 个批次文件（另有两份历史索引/说明），约 18.70 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 ## 研究问题与当前状态
 
@@ -71,5 +71,7 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 继续：[局部选项拟阵与高阶布局障碍](../dot-research/np-bpp/2026-12-27T2040Z/README.md)、[平面标记矩、无模板有限域获取与临界树广播](../dot-research/np-bpp/2026-12-27T2042Z/README.md)、[Pasch 重铺和整格饱和新增奇偶约束](../dot-research/np-bpp/2026-12-27T2044Z/README.md)、[全局等向几何和单切换阈值图](../dot-research/np-bpp/2026-12-27T2046Z/README.md)、[安全固定生成新分块与循环气体采样](../dot-research/np-bpp/2026-12-27T2048Z/README.md)。临界树广播证明依赖提供的带噪真实解观测，显式常数极小，仅为渐近结论；不是目标未知的通用算法。方法障碍仍不能作为一般复杂度下界。
 
 重点进展：[固定 N40320 原始诊断](../dot-research/np-bpp/2026-12-27T2101Z/README.md)、[完整原始数据、精确有理 LP 与整格证书](../dot-research/np-bpp/2026-12-27T2104Z/README.md)、[独立复算全部物理 CNF 与精确 NO 反证](../dot-research/np-bpp/2026-12-27T2112Z/README.md)。真实秩448→307、巨块352→115；所有 133 反证节点/154 单位推导和96小块117504次物理行检查独立通过，明确只证明无精确解，不是固定间隔 NO。另有[普适平衡 exact5 源 XOR 选择法的自动对数深度与条件推进](../dot-research/np-bpp/2026-12-27T2115Z/README.md)，缺乏有利概率尾界，仍非一般结论。
+
+后续硬例研究：[rank2 加权基与物理证明边界](../dot-research/np-bpp/2026-12-27T2120Z/README.md)、[局部矩阵与原生命题边界](../dot-research/np-bpp/2026-12-27T2122Z/README.md)、[N40320 完整实数零空间商图与左奇偶证明负载](../dot-research/np-bpp/2026-12-27T2125Z/README.md)、[合法近似实测与48区域真实菜单](../dot-research/np-bpp/2026-12-27T2130Z/README.md)、[高源围长采样、Witt 分解与 Brickman 实数局部凸性](../dot-research/np-bpp/2026-12-27T2132Z/README.md)、[真实库存的谱算法失败、二次矩一致性与外部约束投影](../dot-research/np-bpp/2026-12-27T2135Z/README.md)。原始库存精确 NO 已证明；真实可行的合法近似上界和各种方法的失败证书均保留。固定间隔 NO 及普适 NP 结论仍未证明。
 
 后续新增的原始研究批次继续保存在 dot 分支原档案路径；整理时只更新支线索引，不影响 main 的正式编号与出版边界。
