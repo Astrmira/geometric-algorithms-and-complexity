@@ -78,3 +78,13 @@ No universal NP inclusion yet.
 This exact objective identity is a strong transfer and a precise explanation of the remaining hard residual; there is not yet a uniform way to optimize it in quasi-polynomial time.
 
 - [1324Z](2026-12-27T1324Z/README.md): conditional exact modular count saturation, sampled syndrome affine acquisition, and actual extended qHorn component anchor modulator.
+
+## Additional evidence through 13:44 UTC
+
+- [1328Z](2026-12-27T1328Z/README.md): strong all-orientation sparse capture obstruction independently audited; paired occurrence actual component and global 2CNF exact solver condition.
+- [1332Z](2026-12-27T1332Z/README.md): ultranear-scale sparse support obstruction and conditional bounded separator/cubic gauge solver.
+- [1336Z](2026-12-27T1336Z/README.md): actual fixed 120-variable local matching propagation stall (no new binary constraints in 223,537 checks), conditional affine rank-dependent LLL.
+- [1340Z](2026-12-27T1340Z/README.md): anchor-free physical 2h+a rechart, actual common-coordinate defect and LLL quotient slices.
+- [1344Z](2026-12-27T1344Z/README.md): global 2SAT+matching cluster exact coupling, zero-temperature block heatbath with verified Dobrushin condition, direct physical critical-owner rechart, arbitrary region reconciliation, effective event stabilizer LLL, conditional perfect occurrence graph solver.
+
+These are correct scoped mechanisms, not a proof of a uniform quasi-polynomial algorithm for SAT or NP.

@@ -1,0 +1,11 @@
+# NP / quasipolynomial randomized time research — 2026-12-27 13:44 UTC
+
+- NAV: exact zero-temperature block heatbath, uniform global-optimum stationary law, and measured Dobrushin TV contraction giving high-probability global exact optimum without a supplied target. Independent C7 proof review passed, genuine exact5 semantic block motifs with arbitrary cubic quotient and explicit limiting equality phases. No generic contractivity or block acquisition guarantee.
+- C3: actual signed SCC quotient and exact unit-pin 2SAT Helly; coupled global Q + local provider matching via cluster conflict graph/modulator. Independent C7 proof review passed. Root independent analytic strict source control N30/M40 maxocc7: all 125 Q core assignments enumerated, none satisfy four provider rows; exact Hall deficit in three cliques, while all 1,783 Q-consistent ≤2 actual pin patterns leave forced-pin-only local group feasibility. Not exact5/highgirth or a fixed-gap hardness claim.
+- B4: direct physical critical-owner pair 2SAT fixed owner/phase1 classification, arbitrary actual incumbent, no prerequisite SDR/degree cap; measured activation enumeration and nonincrease of physical 2h+a potential. No generic small activation or next full matching guarantee.
+- C7: exact arbitrary-region copy reconciliation, actual directional weights and local truth-pattern charge optimization. Corrected mincut gives conditional physical near bound, no universal small penalty; exact regional SAT relations that are already graph-cut representable are themselves bijunctive (explicit limitation, not a new solving class there).
+- Graph: revised actual affine LLL event quotient by projected menu stabilizer, effective rank resampling and absorbed contained-rowspace events. Strict easy semantic degree10→4 option instance certificate; no universal sparse graph or raw highgirth claim.
+
+Run controls/independent-Q-cluster-Hall-versus-forced-pin-control.py (Python 3). Universal NP inclusion remains open.
+
+C4: actual proper exact-five occurrence conflict graph absence of induced antiholes of length≥7; conditional paid whole-clause odd-hole deletion and perfect graph MWIS with explicit owner cost. No universal small deletion or arbitrary graph tractability.
