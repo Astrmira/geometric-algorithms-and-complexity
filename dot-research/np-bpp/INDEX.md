@@ -100,3 +100,5 @@ These are correct scoped mechanisms, not a proof of a uniform quasi-polynomial a
 - [1400Z](2026-12-27T1400Z/README.md): actual connected logarithmic-girth primal-three-cover family with uniform dual fixed gap N/800 and low-cycle nonmaximality N/1600 for every PM and target; two independent audits, root physical repair replay. Conditional objective-neutral transport and honest affine private recourse boundary.
 
 - [1404Z](2026-12-27T1404Z/README.md): real tight-clique all-target feedback, initial verified forest shared minimax regret obstruction ≥1/6, polynomial random tripartite pre-repair kernel and rank-one repair bounds, conditional nonlocal FPT/phase separator and joint transport; two independent finite physical controls.
+
+- [1408Z](2026-12-27T1408Z/README.md): balanced exact5 majority expansion energy barrier (actual n690 root replay), audited true-support/weighted radius LP and conditional bounded-flip exact search, expanded physical separator/mincut and small heterogeneous-row conditions.
