@@ -1,0 +1,86 @@
+# Actual directed-row arc orientation: saturated real-kernel masks, shared XOR, complete rank-zero acquisition and exact affine MinRank
+
+2026-12-27. Primary stronger acquisition for the no-owner/no-paid exact arc cohomology theorem. It replaces heavy graphic topology reconstruction by one explicit actual shared GF2 linear system. Complete polynomial decision of whether some row orientation has zero cohomology rank. Partial compatible banks yield measured positive nonzero-rank reduction. No assertion that rank0 or small rank always exists, no generic MinRank algorithm.
+
+## 1. Recall exact actual arc rank and integer-profile solver
+
+Use the true A on physical proper ternary rows. Each row has two possible cyclic orientations; actual directed material arcs are a tagged triangle per row. For a chosen orientation H sends a material h to its value on each outgoing arc, J is directed arc incidence, Y actual full fundamental circulation matrix. The earlier proof `c4-benign-native-actual-directed-ternary-row-arc-no-owner-successor-DSU-exact-cohomology-rank-orientation-graphic-recognition-20261227-proof.md` shows that
+  W(eps)={h in ker_R A : YHh=0}
+is precisely the actual quotient gradient space after merging all successors of each material into one DSU class. Let C(v) own class, S(v) successor class, one material edge C(v)->S(v), c quotient classes and b raw connected components. Then
+  W(eps)={ h_v=theta_{S(v)}-theta_{C(v)} },
+  dim W(eps)=c-b,  d_arc=d_R-(c-b), d_R=dim ker_R A.
+This permits loops, parallel material edges, arbitrary orientation choices. Actual row cycle telescoping proves gradients in the true kernel, not a hidden chart.
+
+Variable real p in P0={p:Ap=1, box} admits exact physical circle arc partition iff YHp integral; any true binary exact x meets it. Full rank0 d_arc=0 means YHp constant on P0; evaluate at actual uniform p0=1/3. If integer, actual rational forest phases and arc sector words yield exact ordinary W=N/3,D0, verified all original rows; if noninteger, no true binary exact target. Thus acquire orientation rank0 completely, then solve original exactly IF such orientation exists. Failure to find rank0 is not original NO. The nonzero-rank integer-profile/SNF/RR backend remains applicable to any orientation.
+
+## 2. Actual saturated real integer-kernel code
+
+Compute exact Smith normal form (unimodular multipliers) of the original integral incidence A, giving a saturated integer basis z_1,...,z_d of
+  Lambda_A=ker_R A intersect Z^N,
+  d=d_R.
+This is the full integer lattice, not merely cleared denominators of a rational vector-space basis. Standard polynomial Kannan–Bachem arithmetic as cited earlier. Its reduction
+  F2 = [z_1 mod2, ..., z_d mod2]
+has exactly d independent columns over GF(2). Elementary proof: if a nontrivial sum over coefficients a_i in {0,1} has all coordinates even, the integer vector (sum_i a_i z_i)/2 lies again in Lambda_A, hence integral combination of z_i; independence gives each a_i even, contradiction. Every reduced mask in the column span C_R is an actual true EVEN kernel vector: A h=0 mod2, each actual row has zero or two mask-one entries. We use this saturated-real code, NOT the whole GF2 kernel when its dimension can exceed d_R. If d=0, empty bank; any orientation has d_arc0 by the rank formula, and uniform phase test decides exactly as above. Zero material normals do not invalidate the code or orientation theorem; independently they already rule out true binary solution because p0 fixed to1/3 there.
+
+## 3. One exact shared linear XOR system, no graph recognizer
+
+Fix a canonical cyclic order a->b->c->a in every actual row (e.g. natural material IDs), epsilon_r=0 for that order, epsilon_r=1 for reverse. For any actual mask h in C_R (over GF2), introduce binary potential t_v specific to this mask on each physical material. Want on each actual chosen arc u->v:
+  t_v+t_u=h_u (mod2).
+Because each physical material's gain h_u is one bit regardless of incident row, this is exactly potential/cut consistency on successor graph.
+
+There is a SIMPLE LINEAR form jointly in epsilon and t. For canonical orientation, t_b+t_a=h_a and t_c+t_a=h_c, using h_a+h_b+h_c=0 on every actual row. For reverse, t_b+t_a=h_b and t_c+t_a=h_a. Thus the two equations on that actual row are exactly
+  t_b+t_a = h_a + epsilon_r h_c,
+  t_c+t_a = h_c + epsilon_r h_b      (over GF2).
+The third chosen arc equation follows by summing and the actual even row identity. Here h bits are input constants for this mask, so epsilon product is just a coefficient 0/1, not a quadratic system. Build these two actual linear equations per row for each selected mask, with separate t variables per mask but ONE shared epsilon_r per physical row. Gaussian elimination gives exact feasibility and orientation; infeasible certificate is a row combination 0=1 with actual source equation labels.
+
+For a feasible assignment, every actual material's successors have the same t (equal to t_u+h_u). Hence t constant on actual DSU quotient classes. Define actual ternary gradient
+  h'_u=t_{successor(u)}-t_u
+using ordinary integer difference of the two values 0,1. It is independent of choice of actual successor. This h' lies in {-1,0,1}^N, agrees with mask h modulo2, and on each chosen directed row triangle the differences telescope to zero. It is a genuine true integer kernel vector and actual real tension, in W(eps). This is a binary-CUT witness, not a claim every arbitrary ternary multi-level gradient can be represented by a single binary potential bit.
+
+For a bank of r GF2-independent actual masks h_i, one feasible shared system gives r true integer gradients h'_i whose reductions are independent. They are also real independent (an odd determinant minor mod2 is a nonzero integer determinant). Consequently dim W(eps)>=r and
+  d_arc<=d_R-r.
+Actual epsilon and all physical successor/gradient equations may be replayed independently; no pseudo-kernel transformations.
+
+## 4. COMPLETE polynomial recognition of existence of rank-zero orientation
+
+Take the fixed entire d_R basis of masks F2 from the saturated integer kernel, and solve the single shared linear system above. If feasible, obtained real tension bank rank d_R, so d_arc=0. Conversely suppose ANY actual orientation has d_arc=0. By the exact structural formula, full real kernel is the gradient space of its actual material-edge quotient graph. Every INTEGER vector z in this kernel is realized by INTEGER vertex potentials modulo one additive constant per connected component: choose real realizing theta, subtract its value at each root, and propagate along ordinary quotient graph edge paths; each actual edge difference z_v is integer, so all adjusted vertex potentials integer. Loops zero impose no difficulty. Reduce these integer potentials modulo two, giving actual binary t_v (at C(v)) on every material. For any oriented arc u->v, successor v has class S(u), so its parity difference is z_u mod2. Thus every fixed saturated basis mask admits binary cut potentials in THAT SAME orientation. The shared system is feasible. This argument works even if the full GF2 kernel has additional nonsaturated directions and even if some true normal is zero. 
+
+Therefore:
+  **some row cyclic orientation has d_arc=0 iff the shared XOR system on a saturated real-kernel mask basis is feasible.**
+Polynomial exact acquisition via integer SNF and GF2 elimination only. No Bixby–Wagner, graph-topology or sign-realization oracle is necessary; this is stronger/simpler self-contained recognition for actual ternary rows. It agrees with the earlier signed-graphic recognition characterization when all real material normals nonzero, and also handles possible loops/zero normals. No generic graph claim.
+
+If feasible, use returned epsilon, then original uniform p0 constant cycle profile test of section1, giving true exact YES or exact NO. If infeasible, prove NO rank-zero orientation, not original exact NO. The ordinary problem may still be YES via positive cohomology image dimension and variable p.
+
+## 5. Equivalent actual signed support/pair-graph description and binary-cut caveat
+
+For a single even mask h, its support S meets each actual row in 0 or2 materials. A binary cut gradient h' realizing this mask has +1/-1 on the two active materials in every active row. Thus actual pair graph on S (one edge joining the two materials of each actual 2-mask row) must be bipartite; assign any initial signs along its bipartition. Each actual connected pair component has an independent sign flip variable. On zero-mask materials, the binary cut has out-bit and in-bit equal to one common variable T_v. An allzero row's directed 3-cycle preserves a zero/one vertex subset only if all three T equal (empty or entire subset), so merge these zero variables by actual all-zero rows. 
+
+For active row with base signs one plus material u, one minus material v and zero w, after a chosen pair-component sign flip: if T_w=0, the unique allowable cyclic orientation sends the plus material to the minus material; if T_w=1, the opposite (minus to plus). To see this, let out-label ell=h'_plus? more explicitly for h'=+1 out=1,in=0; h'=-1 out=0,in=1; h'=0 out=in=T. If T=0, sole out-one plus must map to sole in-one minus. If T=1, sole out-zero minus must map to sole in-zero plus. In either case the remaining matching arcs in the directed 3-cycle also preserve all flags. Thus epsilon_r equals a fixed row parity XOR the pair-component flip XOR the zero-class T. Build these equations for each mask with mask-private signs/zero-class variables and shared row orientations. They are exactly equivalent to the direct linear system: any t solution induces binary gradient h' and its sign/zero flags, and any such preserving cut flags give t_v=in(v) and satisfy all actual directed arc equations. The direct two-equation form avoids separately constructing these support graphs, but both are exact. If support pair graph nonbipartite that mask cannot be a cut for any orientation; direct linear system necessarily infeasible for it.
+
+One actual ternary real gradient may use potentials on multiple integer levels and need not itself be binary-cut realizable. Our necessary-sufficient recognition deliberately uses SATURATED mask parity and chooses a NEW binary-potential gradient h' with the same parity, not assumes a given ternary h' is that cut. Conversely any orientation attaining quotient gradient rank r has a bank of r independent binary-cut masks: take one quotient-vertex indicator potential per nonroot vertex. Their true integer gradients reduce to independent GF2 columns by ordinary graph incidence rank c-b. All lie in C_R and are compatible in that same orientation. Hence the maximum achievable gradient rank equals the largest rank of an actual compatible mask bank, though finding such maximum for arbitrary positive residual rank is not solved.
+
+## 6. Exact affine GF2 MinRank identity for ALL orientations
+
+This is an algebraic reformulation, not a generic MinRank solver. Fix canonical arc graph once, with canonical incidences J0 (over GF2 orientation signs irrelevant), actual fundamental cycle reduction Y0 over GF2. For a canonical edge u->v in row r, the gain on that canonical orientation after choosing epsilon_r is now
+  h_u + epsilon_r (h_u+h_v)   over GF2,
+since epsilon0 uses outgoing u, while epsilon1 actual reverse v->u uses h_v and reversing sign is identical in GF2. Let H0,H1 be the canonical arc tail/head 0/1 matrices, and Eps diagonal on arc rows, repeating each actual row's bit on its three arcs. The exact obstruction on the saturated mask basis is
+  M(eps) = Y0 [ H0 + Eps (H0+H1) ] F2   over GF2.
+This is an explicitly actual affine matrix-valued linear map of row orientation bits. Y0 spans ker J0^T over GF2 by the same actual fundamental forest construction; no rank loss in reducing that integer cycle basis. For a coefficient vector f, M(eps)f=0 iff the actual mask F2 f admits GF2 potentials t on the chosen orientation (equivalent to previous linear equations).
+
+The space of all such masks is the exact GF2 gradient cut space on actual successor quotient: t constant on quotient classes, mask is t_S+t_C. Conversely arbitrary binary quotient potentials give a true integer gradient whose reduction belongs to C_R, not merely the full GF2 kernel. Thus this kernel dimension is c-b over GF2 (ordinary graph incidence rank), exactly equal to the corresponding real gradient rank. Since F2 has d_R independent columns,
+  **rank_GF2 M(eps) = d_R-(c-b)=d_arc(eps)**,
+for every orientation, not just favorable ones. Each single row-bit affine matrix update has rank <=2: its unprojected three changed gain rows are h_a+h_b,h_b+h_c,h_c+h_a, whose sum is zero, and multiplication by Y0 cannot increase rank. This describes an actual structured affine binary MinRank problem across row choices. Rank0 is the linear system already solved. Small positive rank remains open; do not conflate low-rank update with generic lowrank minimization.
+
+## 7. Mechanical partial bank acquisition and its precise limitations
+
+Given any independently computable actual mask library in C_R (or actual ternary cut-support candidates verified to lie there), test shared XOR, get certified actual orientation and exact independent mask rank. Greedy add compatible masks to improve the measurable lower gradient rank; noncompatible masks may become possible in a different joint choice, so no global greedy optimality. For any chosen bank of r independent compatible masks, d_arc<=d_R-r and use actual variable-p integer solver at that measured rank. The proof depends only on actual homogeneous lattice and row equations; no hidden target states.
+
+A deterministic exact **basis deletion** parameter is available. Start with the fixed d_R saturated-basis masks (independent). If their shared system inconsistent, Gaussian elimination supplies an actual parity contradiction 0=1, supported on equations of a finite nonempty set of mask labels. Any compatible retained subset must omit at least one such mask, because keeping all preserves the contradiction independent of which other masks omitted. Branch on omitting each label, depth b. Each node recompute actual shared equations; success with <=b omitted masks gives bank rank>=d_R-b and orientation d_arc<=b. If there is a compatible subset of this basis missing at most b labels, this complete search finds it; time d_R^{O(b)} poly(N), strict QP for b=O(log N). If full search fails, it refutes only that fixed-basis deletion condition, not all lowrank orientations. Gaussian conflict support can also be used on other fixed libraries with explicit rank/delete budget.
+
+Why a better library can matter: suppose an orientation has d_arc=k, so actual gradient masks form a codimension-k subspace W2 of C_R. Group an arbitrary saturated basis by its syndrome in C_R/W2, at most 2^k labels. Every zero-syndrome basis mask belongs to W2. For every nonzero syndrome group choose one representative; all XOR differences with that representative lie in W2. These masks are independent (their coordinate vectors in the original fixed basis have a unique nonrepresentative index plus its representative, and zero-syndrome singletons unique). Total rank at least d_R-(2^k-1). Thus the mechanical library of all singletons/pairwise XORs of saturated basis contains a large compatible independent bank when a low-rank orientation exists, even if no large subset of the original basis compatible. However selecting such a bank/partition without knowing the syndrome groups and a common orientation remains nontrivial; no generic QP from this existential library claim. A fixed low-rank orientation may require a very different basis. No universal rank upper or MinRank guarantee.
+
+## 8. Independent exact controls and scope
+
+Parent independently implemented saturated Smith kernel masks and the shared XOR recognition (using the equivalent pair-graph construction of section5) on the three predetermined raw base ring stocks m=4,6,8, d_R=5,7,9. Each accepted and each reconstructed orientation had actual d_arc0. Separately 12 predeclared small random cubic N=9 stocks, 3 skipped only for duplicate/nonproper rows; for 9 proper stocks exhaustive all 2^9 row orientations compared existence of d_arc0 to shared XOR recognition, all match: 2 accept, 7 reject. No seed, threshold or search cap tuning. Parent retains independent exact script/evidence for archival. The newer direct two-equation implementation is algebraically equivalent; no raw rerun claimed by this author. The earlier highgirth rank/form constructions and root's independently checked arc DSU controls support the underlying theorem, not generic rank0.
+
+This is stronger complete polynomial rank0 acquisition than signed graphic recognition, including zeros and real/GF2 rank gap; it is also an exact affine binary MinRank formulation for nonzero rank. Partial bank methods are actual candidate/certificate algorithms, not a general solution of affine MinRank. Highgirth does not by itself guarantee rank0 (further reduction-facing structural obstruction under study). No universal NP subset QP/BPP inclusion.
