@@ -485,6 +485,7 @@ $$
 | [two_subtables_of_the_nineteen_readings.py](two_subtables_of_the_nineteen_readings.py) | 1765　十九读数表和两个子表的三份加权熵证书 |
 | [optimal_gaussian_and_gram_shells.py](optimal_gaussian_and_gram_shells.py) | 1766–1769　高斯全局极值的区间核验、速率和低秩碰撞 |
 | [multilevel_slope_and_gram_cost.py](multilevel_slope_and_gram_cost.py) | 1770–1775　四条窄条件、分层区间计数、调整高度的重数、二次恒等式和三重对数费用 |
+| [mixed_free_time_digits.py](mixed_free_time_digits.py) | 1776–1778　提升后的实线不交、分段进位上界、首层费用和五次方下界 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
