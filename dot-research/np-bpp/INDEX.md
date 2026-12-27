@@ -102,3 +102,5 @@ These are correct scoped mechanisms, not a proof of a uniform quasi-polynomial a
 - [1404Z](2026-12-27T1404Z/README.md): real tight-clique all-target feedback, initial verified forest shared minimax regret obstruction ≥1/6, polynomial random tripartite pre-repair kernel and rank-one repair bounds, conditional nonlocal FPT/phase separator and joint transport; two independent finite physical controls.
 
 - [1408Z](2026-12-27T1408Z/README.md): balanced exact5 majority expansion energy barrier (actual n690 root replay), audited true-support/weighted radius LP and conditional bounded-flip exact search, expanded physical separator/mincut and small heterogeneous-row conditions.
+
+- [1412Z](2026-12-27T1412Z/README.md): **blind polynomial exact solver on an audited random tripartite connected logarithmic-girth family via rank-light repair**, not arbitrary NP; adaptive forest pin-budget obstruction and native primal LP/mincut row-chart, independent physical controls.
