@@ -1,0 +1,3 @@
+# B2 / NP research — 2026-12-27 18:43 UTC
+
+Actual component union activation exact cubic gain and two-stage CE, strict raw balanced exact5 n6/m10 control. Root all64 component subsets: singleton gains0,0,0,−1,−1,−2; full complement ties; 12 exact words and expected gain6480/46656=5/36 at p5/6. Fixed singleton schedule voluntarily pays all15 mandatory events, not a universal progress theorem. Independent synthetic Kuratowski base cycle-polar free/coset rank histograms: K5 free dim14/alt15, K3,3 free5/alt6, min odd target rank2 both. This checks small projected sector arithmetic, not a highgirth raw-source experiment.
