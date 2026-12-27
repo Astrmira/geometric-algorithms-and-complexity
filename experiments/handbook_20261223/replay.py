@@ -123,7 +123,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "gaussian_observation_cuts_and_overlapping_messages",
          "scalar_pivot_and_two_probability_triangles",
          "nested_translation_and_endpoint_weights",
-         "five_variable_gaussian_threshold")
+         "five_variable_gaussian_threshold",
+         "three_growth_factors_for_the_prefix_table")
 
 
 def main():

@@ -498,6 +498,7 @@ $$
 | [scalar_pivot_and_two_probability_triangles.py](scalar_pivot_and_two_probability_triangles.py) | 1804–1806　七变量对偶的三类删项及分段增益界，含整个概率三角形的插值误差 |
 | [nested_translation_and_endpoint_weights.py](nested_translation_and_endpoint_weights.py) | 1807–1808　四列的共同矩阵、嵌套矩和临界权的指数差 |
 | [five_variable_gaussian_threshold.py](five_variable_gaussian_threshold.py) | 1809–1810　四列标量高斯阈值的定点盒、驻点排除和对数夹逼 |
+| [three_growth_factors_for_the_prefix_table.py](three_growth_factors_for_the_prefix_table.py) | 1811　三种切点尺度、轮换平方列、末层尺寸和改进的一般下界幂次 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
