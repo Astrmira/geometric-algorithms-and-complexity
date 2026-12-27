@@ -1,0 +1,77 @@
+# Global unordered monomial reachability poset gives minimum monotone strips and optimal weighted paid-strip acquisition on a true residual cut face
+
+2026-12-27. This is the stronger mechanical acquisition theorem for the independently checked original-omitted-literal residual rescue polynomial and the previously proved monotone-strip order branching. It removes the arbitrary preliminary choice of a disjoint chain partition of residual SCCs. A further standard mincost-flow chain-union calculation gives the best positive-coefficient mass coverable by a fixed strip budget, hence a precise verified additive near bound on the actual original-source optimum within the tested shortened-cut face. No universal small strip count or paid weight bound.
+
+## 1. Start from actual physical original rescue on residual order
+
+Use the existing true actual source/root-cut face: exact maximum flow of the shortened actual clause bank, residual SCC collapse, pins, saturated reverse-residual indicator z_u-z_v for each potentially failing original row tag, and actual omitted-literal products. This gives the exact ORIGINAL source error polynomial F over the entire feasible optimum shortened-cut closure face. Degree at most two with distinct two-literal offers, at most three if repeated offers. Simplify squarefree products by actual residual reachability z_i<=z_j => z_i z_j=z_i, substituting constants/aliases, and aggregate exact coefficient contributions from every physical row. Hard closure retains these equalities. In particular repeated factors and comparable-coordinate product factors are already reduced. Constant shortened failures and parallel row tags are accounted as in that proof.
+
+Negative quadratic/cubic monomials are directly mincut-representable by private auxiliary graph terms; unary signs harmless. Let P_d be the list of remaining POSITIVE monomials of degree d, d=2 or3. Each is identified by the unordered set of its d distinct current unpinned SCC coordinates and its strictly positive aggregated integer coefficient c_P. Distinct monomials are represented exactly once after aggregation, not once per generating row. Factors have survived pairwise comparability simplification, so each monomial's factors are an antichain in the residual reachability poset. The theorem below also works in the presence of comparable factors, but they can be simplified first.
+
+Write x<=y to mean the MECHANICALLY VERIFIED residual implication z_x<=z_y on every feasible cut (after SCC collapse, this is a partial order of actual coordinates). The naive earlier method first chose a chain partition of coordinates and then grouped tuple indices by chain IDs. That is unnecessary.
+
+## 2. Exact global MONOMIAL poset and minimum strips, with track witnesses
+
+For two unordered monomial factor sets P,Q of the same size d, define
+                         P precedes Q
+if there exists a bijection phi:P->Q such that phi(p)<=p for every p in P in the actual residual order. Thus moving from P to Q weakly DECREASES each matched readout bit. Checking the relation requires at most d!<=6 matchings of these small factor sets, each checked against the actual reachability bit table. Retain one deterministic witness bijection for every comparable pair. Equality is allowed. No arbitrary SCC chain cover is consulted.
+
+This is a PARTIAL ORDER on the list of positive degree-d factor sets:
+- Reflexive by identity.
+- Transitive by composing the witness bijections and the residual transitive order.
+- Antisymmetric: given witnesses phi:P->Q and psi:Q->P in both directions, their composition sigma=psi phi is a permutation of P with sigma(p)<=phi(p)<=p. Along each finite permutation cycle, transitivity gives a cyclic string of weak inequalities returning to the same element. Residual SCCs are collapsed, so antisymmetry there forces equality all the way; in particular sigma(p)=p and phi(p)=p. Hence P and Q are literally the same factor set. No preexisting indexing is used; equivalent SCC readouts have already been identified.
+
+For any chain P_1 precedes P_2 precedes ... precedes P_L, give the first tuple any order of its d factors and propagate this coordinate-label order through each consecutive witness bijection. The result is d actual tracks x_(j,1),...,x_(j,L), j=1,...,d, with x_(j,l+1)<=x_(j,l) in residual order. Every original monomial in the chain is the product of its d actual track bits at that position; the arbitrary track labels do not change its coefficient or sign. A coordinate may recur at different tuple positions, and the proof allows such repetitions. Conversely any such strip of d ordered coordinate tracks with each coordinate weakly decreasing in residual order gives a chain of these unordered monomials, since pointwise matching of track positions witnesses every consecutive precedence (and all transitive comparisons).
+
+Therefore the EXACT minimum number of such monotone strips covering ALL positive degree-d terms (disjoint partition of their actual factor-set list, coordinate permutations unrestricted) is the minimum chain-cover size of this explicitly computed monomial poset. Obtain it mechanically by the standard Dilworth matching construction on the bipartite graph of strict precedence pairs: a maximum matching supplies predecessor/successor links, graph acyclic, resulting disjoint paths are chains. This is polynomial in the displayed monomial count, using at most six tests per pair; actual signed coefficients/pass-through tags are retained on each node. It is globally minimum for the specified degree-d monotone-strip notion, NOT an assertion of globally minimum ANY possible graph-cut reformulation. The earlier chosen-coordinate-chain partition's strips are valid chains here, hence this acquisition can never require more strips than that fixed earlier choice, and may need fewer. No assumption on poset width or global raw graph treewidth.
+
+## 3. Relative prefix branching and exact original rescue
+
+For a fixed feasible actual residual cut, each track's actual Boolean sequence is nonincreasing by its witnessed order. Consequently the set of positions of ones in that track is a prefix of the strip order. There is one track with minimum prefix length (maybe several ties), whose bit is <=every other track bit at EVERY tuple in this strip. Branch on which of the d tracks is such a minimum: add actual hard implications saying its bit <=each other track bit at every tuple position. For every actual feasible cut there exists at least one admissible branch (take that cut's minimum prefix count), so the union of these subfaces equals the entire tested original cut face. The branch is not presumed valid for all cuts, and no target is fixed to an unsupported root bit.
+
+In a branch, the d-factor positive product of EACH tuple equals the selected minimum bit, by the actual Boolean implication relations just imposed. Replace it by the minimum bit with exactly the original positive coefficient. All other nonlinear terms are nonpositive and represented by standard submodular graph-cut terms (for -c product of k Boolean bits, min auxiliary b of c b(k-1-sum actual bits), all negative pair coefficients). All residual closure arcs, original pins, and the added order comparisons remain hard constraints. Reject contradictory branches, choose a certified hard capacity larger than the full finite objective range (or literal hard closure), solve mincut, reconstruct actual root bits and verify all original rows. This maintains full coverage of the actual optimum shortened face; it imposes no extra target loss within that face. As before, a true original word outside the shortened face is not guaranteed to survive.
+
+With s_2,s_3 the GLOBAL minimum strip counts obtained above for degrees two and three separately, exact original objective minimization on this face takes
+                         2^s_2 3^s_3 poly(N).
+Thus a measured O(log^2 N) total strip budget is strict quasipolynomial independently of t or positive-root pin cover. The minimum strip count is a new actual structural acquisition; it could still be large on worst-case sources.
+
+Optional alternative grouping: pad each degree-two monomial with a single virtual constant-one factor (not a physical variable or row), and define the same degree-three monomial poset with a sentinel top coordinate obeying z_i<=1 for all actual SCCs. A padded product equals its original pair exactly. The same bijection/track/branch proof holds even with a constant factor, because a comparison against one means either a tautology or a real pin to one. This may permit mixed pair/triple strips, giving 3^s_joint rather than 2^s_2 3^s_3; compare the two actual measured counts. It is not claimed that optimizing one count always minimizes this exponential cost over all mixed strip covers.
+
+## 4. Optimal weighted acquisition with a fixed strip budget and certified additive payment
+
+This section avoids requiring ALL positive monomials to have a small strip cover. For each degree-d actual monomial poset, fix an integer budget k_d (clamp at number of terms). Find the maximum-weight subset of its vertices coverable by at most k_d pairwise disjoint chains, with node weight the actual positive coefficient c_P.
+
+This is a standard ordinary mincost flow on the strict-order DAG, with exact physical monomial nodes:
+- Split each monomial P into in/out nodes, internal arc capacity one and cost -c_P, so using that vertex earns exactly its original coefficient once.
+- For every strict precedence P<Q add a zero-cost arc P_out->Q_in (sufficient capacity one or k_d); all such transitive comparisons were mechanically verified with witness bijections.
+- Source connects to every in-node and every out-node to sink, capacity one per vertex start/end.
+- Send exactly k_d units from source to sink, allowing an additional direct zero-cost source->sink arc of capacity k_d (empty strips).
+
+This network is acyclic except for no reverse-forward cycles in the original directed network, integral, and polynomial size. Integral flows decompose into at most k_d nonempty directed source-sink paths (plus empty units), with disjoint used monomial vertices due to cap1. Each path is a valid chain by strict precedence, each visited vertex contributes its weight exactly once, and every feasible collection of disjoint chains gives such a flow. Thus the optimum maximum covered coefficient weight is exact and witnesses actual track comparisons recoverable as above. No hidden assignment or target is consulted. Costs all integer with polynomial bit length, since they are actual integer rescue coefficients. This acquires the best weighted coverage for the stated chain-union budget, not merely a greedy maximal strip bank.
+
+Let R be the disjoint selected positive terms (perform separately for d=2,3 or the padded joint alternative), and let D be all omitted POSITIVE monomials with total original coefficient
+                              W_drop=sum_(P in D)c_P.
+Optimize the modified exact-on-face polynomial
+                   F_keep(z)=F(z)-sum_(P in D)c_P prod_(i in P) z_i.
+The retained positive monomials are handled by the acquired strips using at most 2^k_2 3^k_3 branches (or 3^k joint); all negative terms and unary/constants intact, hard residual closure preserved. This modified expression is a lower surrogate for true original error on the face, and may itself be negative. That is NOT a physical failed-row count and is never reported as such. As every omitted factor product is an actual Boolean 0/1, for EVERY feasible cut
+                              F_keep(z)<=F(z)<=F_keep(z)+W_drop.
+Let z* minimize the kept expression exactly by the strip branches. For a true minimum-F cut z_opt in the tested face,
+               F(z*) <= F_keep(z*)+W_drop
+                     <= F_keep(z_opt)+W_drop
+                     <= F(z_opt)+W_drop.
+Thus the actual reconstructed and verified original word is additive-W_drop optimal within the tested shortened face. In particular if that face contains a true satisfying word, the output has genuine original B<=W_drop. A small measured omitted coefficient weight can therefore yield an actual near result even when the full positive-interaction graph, vertex cover and total strip width are large. The omitted weight is a sum of reduced positive polynomial coefficients (not presumed distinct physical rows or a literal row-deletion count); the inequality follows from the exact actual Boolean objective, and original rows are checked. The true native legal packing transfer is via the separately proved actual source compiler D=3B, not via a guessed row payment.
+
+For chosen k_2,k_3 the acquisition optimizes exactly this weighted bound. One can choose budgets in advance and compute the resulting W_drop. If W_drop is too large, this particular certificate fails; it is not a lower bound on ordinary exact-source feasibility. No generic small W_drop or target-in-face condition follows. This is complementary to exact full minimum-strip cover, the actual positive-pin cover and the small-t flow path enumeration.
+
+## 5. One fixed small poset arithmetic check (not an asserted source realization)
+
+For transparent predeclared control, take six abstract residual coordinates a,b,c,d,e,f, with every low coordinate d,e,f <= every high coordinate a,b,c and no other strict comparisons. The two positive monomials are a b (coefficient2) and e f (coefficient3). In the verified fixed coordinate-chain partition (a,d),(b,e),(c,f), these two pairs belong to different chain-ID groups and require two strips for that chosen method. The positive interaction graph has two disjoint edges, so vertex cover two. The global unordered-monomial poset instead has {a,b} preceding {e,f} via a->e,b->f, one actual track chain, hence minimum strip count one and one-strip covered coefficient weight five.
+
+A single exact enumeration of all 64 abstract Boolean states retained the 15 satisfying this poset. Both strip orientations cover seven states simultaneously and each covers four further states exclusively; their union covers all 15. For each valid orientation branch every original positive product sum equals the appropriate linear minimum-track expression. All 22 branch/state linearization checks passed, matching the prefix-order proof. Control result:
+  fixed-partition strips 2; global strips 1; positive vertex cover 2;
+  15 feasible closure words, branch counts 7 both +4 only each, 22 exact linearizations.
+No source or native incidence realization, highgirth or hardness is claimed for this abstract six-coordinate arithmetic check. The preceding separate analytic actual source control already verifies a linear-t, large positive-pin-cover, one-strip family using physical proper rows; no new source stock sweep performed.
+
+## 6. Scope
+
+This is a globally minimum mechanical strip acquisition for positive monomial factor sets of a fixed exact residual rescue polynomial, and an optimal weighted k-chain coverage certificate for paid-strip near rescue. It does not find a favorable shortened parent bank, guarantee that a true source target lies in its optimum face, or give a universal small measured strip/omitted-weight budget. Earlier root normalization/pinning scope and possible missing target offers remain explicit. No generic NP inclusion, arbitrary near approximation or complexity lower bound is asserted. Every recovered final word is a physical original source assignment, not a polynomial-term objective alone.
