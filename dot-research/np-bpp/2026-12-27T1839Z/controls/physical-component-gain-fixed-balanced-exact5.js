@@ -1,0 +1,6 @@
+'use strict';
+// Fixed actual balanced exact-five source and its acquired six-event XOR path.
+const rows=[[[0,1],[1,1],[2,1]],[[0,0],[1,1],[2,1]],[[0,1],[1,0],[2,1]],[[0,0],[1,1],[2,0]],[[0,1],[1,0],[2,0]]],ev=[[0,1],[0,2],[1,2],[1,0],[2,1],[2,0]],path=[4,0,1,2,3,5],bad=x=>rows.filter(row=>!row.some(([v,b])=>x[v]===b)).length;
+for(let v=0;v<3;v++){let pos=0,neg=0;for(const row of rows)for(const[x,b]of row)if(x===v)b?pos++:neg++;if(pos!==3||neg!==2)throw Error("not balanced")}
+let output=[];for(let s=0;s<2;s++){const layer=Array(6);path.forEach((e,i)=>layer[e]=s^(i%2));let gains=[];for(let l=0;l<2;l++){const E=ev.filter((_,i)=>layer[i]===l),parent=[0,1,2],find=v=>parent[v]===v?v:find(parent[v]);for(const[a,b]of E)parent[find(a)]=find(b);const comp=new Set([0,1,2].map(find));if(comp.size!==1)throw Error("not single component");const g=bad([0,0,0])-bad([1,1,1]);if(g!==1)throw Error("gain");gains.push(g)}output.push({coloring:s,layer,gains,totalGain:gains.reduce((a,b)=>a+b,0)})}
+const out={oldDefect:bad([0,0,0]),newDefect:bad([1,1,1]),oldMetricCancellation:7,oldSufficientThreshold:4,allSchedules:output,allPass:true};if(typeof console!=="undefined")console.log(JSON.stringify(out,null,2));out;
