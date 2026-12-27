@@ -18,7 +18,7 @@
 
 ## 深入阅读
 
-- **第 2 问**　[平面下界](weak-nets/lower.md) · [平面上界](weak-nets/upper.md) · [临界关联表](weak-nets/incidences.md) · [维数传递](weak-nets/dimension.md) · [English](problem-2.en.md)
+- **第 2 问**　[接手与复核](weak-nets/README.md) · [平面下界](weak-nets/lower.md) · [平面上界](weak-nets/upper.md) · [临界关联表](weak-nets/incidences.md) · [维数传递](weak-nets/dimension.md) · [English](problem-2.en.md)
 - **第 7 问**　[统一证明](problem-7.md) · [分维结果](cuttings/dimensions.md) · [接触与分隔](cuttings/contacts.md) · [三维拼合](cuttings/walls.md) · [早期估计](cuttings/earlier.md) · [English](problem-7.en.md)
 - **第 8、9 问**　[绝对近似](../monograph-plan.md#q8) · [相对近似](../monograph-plan.md#q9) · [文献对照](../handbook-8-9-literature-20261221.md)
 

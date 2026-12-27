@@ -22,7 +22,7 @@
 | 目的 | 入口 |
 | --- | --- |
 | 查某个研究方向的全部笔记 | [按问题查全部编号笔记](research_sources.md) |
-| 从近期结论进入第二问 | [平面上下界与主幂判据](../docs/handbook/problem-2.md) · [近期笔记](index/depth.md) |
+| 从近期结论进入第二问 | [接手与复核](../docs/handbook/weak-nets/README.md) · [平面上下界与主幂判据](../docs/handbook/problem-2.md) · [近期笔记](index/depth.md) |
 | 区分第七问的最终证明与早期限制 | [统一证明](../docs/handbook/problem-7.md) · [逐维估计](index/cuttings.md) · [三维路径](index/walls.md) |
 | 理解编号与旧结论的演变 | [按编号看研究沿革](index/history.md) · [协作与跨专题背景](index/background.md) |
 | 找旧研读稿和相应源码 | [四份内部研读稿](drafts/README.md) |

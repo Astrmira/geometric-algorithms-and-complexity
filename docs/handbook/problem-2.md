@@ -1,6 +1,6 @@
 # 第 2 问　一般凸集的弱网
 
-[手册九问](README.md) · [English](problem-2.en.md) · [第 6 章导读](../../paper/geometric-transversals/README.md) · [当前断言](../results.md#r06p) · [研究规划](../monograph-plan.md#q2)
+[接手与复核](weak-nets/README.md) · [手册九问](README.md) · [English](problem-2.en.md) · [第 6 章导读](../../paper/geometric-transversals/README.md) · [当前断言](../results.md#r06p) · [研究规划](../monograph-plan.md#q2)
 
 给定有限点集，用任意位置的点刺中包含至少 $1/R$ 比例输入点的每个凸集。记平面所需点数的最坏值为 $f_2(R)$。**一般紧阶仍开放。**
 
@@ -17,7 +17,7 @@ $$
 
 [命题 6.4](../results.md#r06dp)用半平面深度比较装填和刺点数。[定理 6.8](../results.md#r06dx)给出主幂的双向判据。对 $1<q\le3/2$，记 $h=q/(q-1)$。上极限指数至少为 $q$，当且仅当沿某个 $m\to\infty$ 的序列，能在 $m^{h+o(1)}$ 个点上排出同量级的严格凹链，每行长度和每点度数均为 $m^{1+o(1)}$，任一位置对各行的闭半平面深度之和至多为 $m^{1+o(1)}$。[带次序条件的加强版](../../notes/1818_every_power_threshold_is_equivalent_to_a_sparse_table_of_concave_chains.md#main)另给出共点处的斜率分离。
 
-在 $q=3/2$ 处，要判定的是约 $m^3$ 个点与约 $m^3$ 行能否同时满足这些条件。构造出相应的表可抬高下界。在某个 $q<3/2$ 就排除这样的表可降低上界的主幂。[整数时刻受限的方向族](../../notes/1826_the_sharp_depth_packing_limit_for_popular_directions_with_polynomial_clocks.md#main)和[首次弯曲前的系数秩](../../notes/1830_horizontal_coefficients_must_span_almost_all_row_functions_before_first_bending.md#main)给出两类构造所受的限制，均未排除一般表。
+在 $q=3/2$ 处，要判定的是约 $m^3$ 个点与约 $m^3$ 行能否同时满足这些条件。构造出相应的表可抬高下界。排除端点 $q=3/2$ 的全部此类序列就足以降低上界的主幂。端点还可用[顶点不重复且内部有公共点的三角形](weak-nets/README.md#decision)检验。[整数时刻受限的方向族](../../notes/1826_the_sharp_depth_packing_limit_for_popular_directions_with_polynomial_clocks.md#main)和[首次弯曲前的系数秩](../../notes/1830_horizontal_coefficients_must_span_almost_all_row_functions_before_first_bending.md#main)给出两类构造所受的限制，均未排除一般表。
 
 ## 其他维数和受限模型
 
@@ -28,6 +28,8 @@ $$
 在任意固定维数 $d\ge3$ 有[到平面的一步传递](../../notes/279_planar_transfer_for_weak_nets_in_every_dimension.md) $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_dR)$。[逐线选位](../../notes/1234_selecting_the_first_free_digits_and_separating_their_suffixes_with_one_integer_coordinate.md#main)还给出[空凸多边形和增长的 $(p,q)$ 下界](../../notes/1509_the_size_of_a_test_family_and_empty_convex_polygons.md#hd)。
 
 ## 按证明查阅
+
+继续研究先读[接手页](weak-nets/README.md)。从仓库根目录运行 `python -B -X utf8 docs/q2.py` 可只查有变动的材料。加 `--find 1822` 可查已登记的引文和[相关复算](weak-nets/checks.md)。
 
 | 研究方向 | 主要内容 |
 | --- | --- |

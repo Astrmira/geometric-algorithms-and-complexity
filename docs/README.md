@@ -52,6 +52,8 @@ python -B -X utf8 docs/catalog.py --find 1818 R06DX H2DP C1
 
 表中没有列出直接关联时，仍可按[笔记主题](../notes/research_sources.md)或[手册问题](handbook/README.md)查找。笔记号和手册题号分别计数。
 
+第 2 问另有[研究接手页](handbook/weak-nets/README.md)。运行 `python -B -X utf8 docs/q2.py` 查看材料变化，或加 `--find 1822` 查原文引向哪些笔记、谁又引用了它、哪些程序可供复算。
+
 ## 更新索引
 
 | 新增内容 | 编辑位置 |

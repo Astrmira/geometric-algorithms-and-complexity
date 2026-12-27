@@ -1,6 +1,6 @@
 # 平面弱网的上界与特殊输入
 
-[第 2 问的现状](../problem-2.md) · [九问索引](../README.md) · [分项复算](../../../experiments/handbook_20261223/checks.md) · [v5 断言](../../results.md#r06p)
+[接手与复核](README.md) · [第 2 问的现状](../problem-2.md) · [九问索引](../README.md) · [分项复算](../../../experiments/handbook_20261223/checks.md) · [v5 断言](../../results.md#r06p)
 
 同一套点线关联可以有不同的凸包代价。一般平面上界、对重集形状的限制和对坐标的限制在此分别列出。
 

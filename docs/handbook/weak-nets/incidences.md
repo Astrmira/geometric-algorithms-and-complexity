@@ -1,6 +1,6 @@
 # 从大弱网到近极值点线表
 
-[第 2 问的现状](../problem-2.md) · [九问索引](../README.md) · [分项复算](../../../experiments/handbook_20261223/checks.md) · [v5 断言](../../results.md#r06p)
+[接手与复核](README.md) · [第 2 问的现状](../problem-2.md) · [九问索引](../README.md) · [分项复算](../../../experiments/handbook_20261223/checks.md) · [v5 断言](../../results.md#r06p)
 
 这一组问题研究大弱网所强迫的结构。分别追踪横距、共同恢复、实坐标以及弯曲条件，区分必要条件与双向刻画。
 
@@ -11,6 +11,8 @@
 <a id="part-1"></a>
 
 ## 反设、密度和种子
+
+**按当前目标选入口。** [主幂的双向判据](README.md#decision)适用于全部固定门槛，端点另有 [1821](../../../notes/1821_the_total_depth_of_rows_through_a_prescribed_site.md#main)、[1822](../../../notes/1822_an_endpoint_test_by_disjoint_triangles_and_the_cost_of_an_upper_power_saving.md#main) 的三角形检验。下文旧问题中的第九个自由度已有 [981](../../../notes/981_no_ninth_negligible_motion_and_an_integer_system_without_parameters.md#main)、[982](../../../notes/982_eight_dimensional_rigidity_in_real_extremal_point_line_arrangements.md#main) 的后续结果。精确级数构造先查 [1830](../../../notes/1830_horizontal_coefficients_must_span_almost_all_row_functions_before_first_bending.md#main) 的行内秩条件。
 
 **上界反设。** [948](../../../notes/948_recovering_all_early_heights_from_subpower_many_real_sites.md)、[949](../../../notes/949_a_near_linear_arithmetic_threshold_for_true_early_ratios.md)、[950](../../../notes/950_fixed_depth_recovery_in_independent_batches.md) 证明给定横坐标时，近临界早期表用 $m^{o(1)}$ 个真实高度即可恢复到误差界内。固定深度还可以用独立批加一轮跨批读取。[951](../../../notes/951_a_common_horizontal_scale_for_many_late_determinants.md)、[952](../../../notes/952_no_low_degree_algebraic_approximants_even_in_unrelated_fields.md) 由此排除大量真实比例同时有低次、短系数的代数近似，允许逐项另选数域。[953](../../../notes/953_a_light_child_at_every_prescribed_rank_in_a_true_row.md)、[954](../../../notes/954_simultaneous_power_spread_in_rows_and_pencils.md) 在另一份同样来自原表的早期表上，把每次连线、求交时因横距或方向太近而排除的候选数压到 $m^{o(1)}$。
 

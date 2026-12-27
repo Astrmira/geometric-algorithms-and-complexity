@@ -12,7 +12,7 @@
 
 | 问题 | 目前知道什么 | 从哪里读 |
 | --- | --- | --- |
-| [第 2 问 · 凸集弱网](docs/handbook/problem-2.md) | 平面上下界的主幂仍有差距。严格凹链上的等价判据可用于研究两端。 | [定理 6.3](paper/geometric-transversals/geometric-transversals.pdf#page=102) · [详证](paper/geometric-transversals/geometric-transversals-expanded.pdf#page=143) · [定理 6.8](paper/geometric-transversals/geometric-transversals.pdf#page=117) |
+| [第 2 问 · 凸集弱网](docs/handbook/problem-2.md) | 平面上下界的主幂仍有差距。严格凹链上的等价判据可用于研究两端。 | [接手与复核](docs/handbook/weak-nets/README.md) · [定理 6.3](paper/geometric-transversals/geometric-transversals.pdf#page=102) · [详证](paper/geometric-transversals/geometric-transversals-expanded.pdf#page=143) · [定理 6.8](paper/geometric-transversals/geometric-transversals.pdf#page=117) |
 | [第 7 问 · 单形切割](docs/handbook/problem-7.md) | 每个固定维数 $d\ge3$ 都有满足所求大小界的切割。构造时间另论。 | [定理 17.4](paper/geometric-transversals/geometric-transversals.pdf#page=416) |
 | [第 8、9 问 · 频率估计](docs/handbook/README.md) | 绝对近似已有紧阶。相对近似按手册定义有反例，直接计数版有正面结论。 | [绝对近似](docs/results.md#r10b) · [相对近似](docs/results.md#r03n) |
 | [严格导航](docs/model.md) | 平面无向边预算即使没有距离平局仍强 NP 完全。 | [定理 19.5](paper/geometric-transversals/geometric-transversals.pdf#page=433) |

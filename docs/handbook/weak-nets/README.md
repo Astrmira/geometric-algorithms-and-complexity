@@ -1,0 +1,89 @@
+# 第二问接手页　一般凸集的弱网
+
+[题目和现行公式](../problem-2.md) · [按材料查原件](materials.tsv) · [按复算查记录](checks.md) · [研究沿革](#routes) · [复核办法](#check)
+
+**紧阶仍开放。** 取 $R=1/\varepsilon$。平面上任意位置的刺点要命中所有含至少 $1/R$ 输入的凸集，最坏所需点数记为 $f_2(R)$。现在值得判断的是哪些固定的 $q>1$ 能达到。构造和排除都指向同一个条件。
+
+从 [v5](https://doi.org/10.5281/zenodo.25692010) 的三项书面证明开始。页码按 PDF 文件计。详版含推导。原始程序只核对有限步骤，这三项在[证据表](../../evidence.tsv)中都是 `text`。
+
+| 要用的结果 | 可以直接引用的范围 | 主版 / 详版 | 回查入口 |
+|---|---|---|---|
+| [定理 6.3](../../results.md#r06p) | $R G(R)\ll f_2(R)\ll R^{3/2}/\sqrt{\ln R}$。下界给出困难点集，上界覆盖有限支撑概率。 | [102](../../../paper/geometric-transversals/geometric-transversals.pdf#page=102) / [143](../../../paper/geometric-transversals/geometric-transversals-expanded.pdf#page=143) | 下界 [1811](../../../notes/1811_three_growth_factors_for_the_planar_weak_net_lower_bound.md#main)，上界 [1707](../../../notes/1707_a_square_root_logarithmic_saving_for_planar_weak_epsilon_nets.md#main) |
+| [命题 6.4](../../results.md#r06dp) | $D(P,k)/2\le\tau(P,\lceil k/2\rceil)$，$\tau(P,k)\ll D(P,k)\log^3(2D(P,k))$。两个门槛不同。 | [103](../../../paper/geometric-transversals/geometric-transversals.pdf#page=103) / [144](../../../paper/geometric-transversals/geometric-transversals-expanded.pdf#page=144) | [1816](../../../notes/1816_a_two_sided_depth_packing_test_for_planar_weak_nets.md#main)，抽样见 [1817](../../../notes/1817_carrying_depth_through_ordered_row_sampling.md#main) |
+| [定理 6.8](../../results.md#r06dx) | 上极限指数达到给定门槛的充要条件。正文给出基本形式，[1818](../../../notes/1818_every_power_threshold_is_equivalent_to_a_sparse_table_of_concave_chains.md#main) 还给出斜率、行序和历史计数。 | [117](../../../paper/geometric-transversals/geometric-transversals.pdf#page=117) / [178](../../../paper/geometric-transversals/geometric-transversals-expanded.pdf#page=178) | [正文及展开证明](../../../paper/geometric-transversals/chapters/06-depth-exponent.tex) |
+
+这里 $G(R)=(\log_2R)^4/(X^\beta(\ln X)^\xi)$，$X=\log_2\log_2 R$，$\beta\approx1.94007526$，$\xi\approx3.88886508$。整数方框 $[-2^b,2^b]^2$ 的保证为 $\Omega(R\min\{b,G(R)\})$，要求 $b\ge C\log R$。
+
+<a id="decision"></a>
+
+## 继续研究时先作哪一步判断
+
+写 $\alpha=\limsup_{R\to\infty}\log f_2(R)/\log R$。设 $1<q\le3/2$，$h=q/(q-1)$。沿某个 $m\to\infty$ 的序列，考察 $N=m^{h+o(1)}$ 个互异平面点上的 $J=m^{h+o(1)}$ 行 $T_i$。每行长度都是 $m^{1+o(1)}$。关键条件为
+
+$$
+ B=\sup_{z\in\mathbb R^2}\sum_i d_{T_i}(z)\le m^{1+o(1)},\qquad
+ d_T(z)=\min_{H\ni z}\#(H\cap T).
+$$
+
+$H$ 取闭半平面。$B$ 衡量给定行表的最大总深度。在带标号的样本 $P$ 上，$\tau(P,k)$ 是刺中全部 $k$ 元子表凸包所需的最少点数。$D(P,k)$ 是所有 $k$ 元行的非负权重总和的最大值，约束为每个 $z$ 处 $\sum_T\lambda_T d_T(z)\le k$。[1816](../../../notes/1816_a_two_sided_depth_packing_test_for_planar_weak_nets.md#main) 给出有限检验，只需看输入点及两条非平行点对直线的交点。只查输入点会漏掉行外的刺点。
+
+| 想推动哪一端 | 最少须完成什么 | 得到什么 |
+|---|---|---|
+| 构造 | 找到满足上式的表。[1818](../../../notes/1818_every_power_threshold_is_equivalent_to_a_sparse_table_of_concave_chains.md#main) 第 3 项允许直接从无序行开始。 | 取最短行长 $l$，令 $R=N/\lceil l/2\rceil$，删除计数给出至少 $Jl/(2B)$ 个刺点。故 $\alpha\ge q$，只保证沿序列。 |
+| 排除 | 对某个固定 $q\le3/2$ 排除这样的序列。可直接排除 [1818](../../../notes/1818_every_power_threshold_is_equivalent_to_a_sparse_table_of_concave_chains.md#main) 第 4 项的加强表，使用逐点度数、严格凹性、共点斜率分离和历史计数。 | $\alpha<q$，从而存在固定 $\eta>0$ 使 $f_2(R)=O(R^{q-\eta})$。排除端点 $q=3/2$ 本身已经足够。 |
+
+取加强表时，每点的行度为 $m^{1+o(1)}$。各行按非降高度 $H_i$ 排序，离各自的直线 $s_ix+b_i$ 至多 $H_i/100$，割线斜率与 $s_i$ 相差至多 $10H_i$。共点行的斜率差超过 $\exp((\log m)^2)\max(H_i,H_j)$。历史条件是，对任意仿射函数 $g$、$v\ge0$ 和整数 $b\ge1$，每行落在 $|y-g(x)|\le v$ 且此前已在至少 $b$ 条高度不低于 $16v$ 的行中出现过的点，至多有 $m^{o(1)}(m/b+1)$ 个。以上误差须一致。
+
+举例说，$m^4$ 量级的点和行对应 $q=4/3$，$m^3$ 量级对应 $q=3/2$。只在某个有限规模找不到表、只控制单行深度、只在上界中省去对数，都不能判定这个门槛。
+
+### 端点另有一个有限几何量
+
+[1821](../../../notes/1821_the_total_depth_of_rows_through_a_prescribed_site.md#main) 和 [1822](../../../notes/1822_an_endpoint_test_by_disjoint_triangles_and_the_cost_of_an_upper_power_saving.md#main) 第 1 节给出了 $q=3/2$ 的另一种等价表述。取 $N,J=m^{3+o(1)}$，$A=m^{o(1)}\ge1$。点在 $[0,1]\times[-1,1]$，最大范数间距大于 $m^{-3}$，点度至多 $Am$。严格凹行长在 $[m/A,Am]$，横距大于 $m^{-3}$。各行在直线 $s_ix+b_i$ 的竖向误差 $H_i/100$ 内，$|s_i|\le2$，$0<H_i\le m^{-100}$，共点行斜率差至少 $m^{-3}$。
+
+令 $M$ 为一族三角形的最大个数。每个三角形的三个顶点来自同一行，允许同一行贡献多次。全族不重复使用顶点，并有同一个点落在所有三角形的**严格内部**。此时
+
+$$
+ M\le B\le Am+10M .
+$$
+
+所以端点可等价地问能否做到 $M\le m^{1+o(1)}$。固定刺点后，正深度各行至多共用一个标号。删它只损失 $Am$。余下的困难在没有共享标号的行之间。若要一次删项对所有刺点都有效，[1821](../../../notes/1821_the_total_depth_of_rows_through_a_prescribed_site.md#main) 定理 2 还需高度次序与历史条件。[1822](../../../notes/1822_an_endpoint_test_by_disjoint_triangles_and_the_cost_of_an_upper_power_saving.md#main) 定理 2 从上界已降幂的假设推出新的分块关联，逆向推理尚缺。
+
+<a id="routes"></a>
+
+## 研究沿革与使用边界
+
+旧交接 `2ee146d9` 截止于 1674。恢复工作时按下表选取相关的一行。编号指向原笔记。文中的后续阅读链接有时相互指回，不能据此推断证明依赖。
+
+| 遇到的老问题 | 已经做到哪里 | 什么时候再打开 |
+|---|---|---|
+| 交接中 C–I 的局部三角形、最近支配对、大簇和辅助行 | [1675](../../../notes/1675_local_triangle_nets_and_nearest_dominated_sites.md#main) 共享预刺点，[1676](../../../notes/1676_cleaning_an_incidence_table_with_unrestricted_point_pair_multiplicity.md#main) 处理重复点对，[1677](../../../notes/1677_an_early_table_of_high_relative_density_and_a_finite_choice_of_coordinates.md#main) 保留早段密度并选坐标，[1678](../../../notes/1678_a_power_of_the_logarithm_below_three_halves_in_planar_weak_nets.md#main) 已取得负对数幂。 | 改动样本、删项或先后顺序时查这些引理。原交接里的候选式不能整体当作定理。 |
+| 怎样把完整的平方根对数省下来 | [1693](../../../notes/1693_merging_points_and_rows_with_population_dependent_triangle_thresholds.md#main) 合并点与行，[1694](../../../notes/1694_one_double_and_one_triple_logarithm_in_the_planar_weak_net_bound.md#main) 给出中间图，[1706](../../../notes/1706_a_cubic_seed_bound_with_an_early_block_of_low_numerical_nullity.md#main) 控制种子和余下方向，[1707](../../../notes/1707_a_square_root_logarithmic_saving_for_planar_weak_epsilon_nets.md#main) 完成上界。[1760](../../../notes/1760_a_floor_in_the_local_matrix_weights_and_a_short_precision_bound.md#main) 是局部精度补充。 | 涉及中间图密度、长方程数量或精度时查[对应证明](../../../paper/geometric-transversals/chapters/06-balance.tex)。旧上界已被覆盖。 |
+| 固定四点后还剩第九个自由度 | [762](../../../notes/762_nine_dimensional_rigidity_for_real_point_line_arrangements.md#main) 的九维界之后，[981](../../../notes/981_no_ninth_negligible_motion_and_an_integer_system_without_parameters.md#main)、[982](../../../notes/982_eight_dimensional_rigidity_in_real_extremal_point_line_arrangements.md#main) 在各自条件下处理临界表与实点线子构型。 | 要把精确关联用于近似关联时，核对误差、子表损失和晚期行，见 [1412](../../../notes/1412_critical_weights_and_conditioned_balancing_for_inexact_incidence_tables.md#main)、[1656](../../../notes/1656_algebraic_height_and_an_exactness_threshold_for_approximate_incidence_tables.md#main)。 |
+| 分母从旧下界的 $X^{1.96725}$ 走到今天 | [1508](../../../notes/1508_an_exponent_below_two_in_the_planar_weak_net_lower_bound.md#main) → [1766](../../../notes/1766_the_optimal_gaussian_for_the_three_positive_columns.md#main) → [1791](../../../notes/1791_five_monomials_from_a_private_interval_for_the_slope_tag.md#main)、[1792](../../../notes/1792_gram_shells_with_a_fixed_first_cut_and_coordinate_dependent_integer_scales.md#main)、[1793](../../../notes/1793_small_prime_rank_losses_in_triangular_projections_with_a_fixed_first_cut.md#main)、[1794](../../../notes/1794_removing_the_fourth_logarithm_in_the_planar_weak_net_lower_bound.md#main) → [1811](../../../notes/1811_three_growth_factors_for_the_planar_weak_net_lower_bound.md#main)。变的是数位和多对数损失。 | 只在需要具体常数、位数或要突破[共用平移表](../../results.md#r06t)的限制时重看。[分步比较](lower.md#part-1) |
+| 只改方向和整数时刻 | [1825](../../../notes/1825_direction_compression_by_entropy_with_holes_and_unrelated_row_clocks.md#main)、[1826](../../../notes/1826_the_sharp_depth_packing_limit_for_popular_directions_with_polynomial_clocks.md#main) 对固定覆盖比例、多项式跨度及逐点导数兼容等条件下的深度装填下界量给出紧阶 $R(\log R)^4/(\log\log R)^3$。 | 新方案须指出脱离了哪项条件。该界只限制这种构造给出的保证值。 |
+| 去掉方向高度或覆盖率 | [1827](../../../notes/1827_slope_scales_about_arbitrary_site_centres_on_approximately_straight_rows.md#main)、[1828](../../../notes/1828_piercing_with_local_algebraic_curvature_rules_and_no_common_curve_family.md#main) 允许逐点换中心或按查询另选曲线。仍需源点共线、图像条件与逐点曲率规则。 | 任意维源点的 $O(R^{4/3})$ 限于该模型。一般凹链尚无这套规则。 |
+| 用多层微扰实现凹链 | [1819](../../../notes/1819_a_vertical_polynomial_rank_bound_for_first_bending_on_flags.md#main)、[1820](../../../notes/1820_moving_both_coordinates_and_the_cost_of_varying_slope_jets.md#main) 看逐点斜率，[1829](../../../notes/1829_detecting_bending_by_local_arcs_at_low_polynomial_evaluation_rank.md#main)、[1830](../../../notes/1830_horizontal_coefficients_must_span_almost_all_row_functions_before_first_bending.md#main) 看首次弯曲前的行内横坐标。精确级数、同层重数和首项共线数的条件缺一不可。 | 需要解释实数近似表如何得到共同级数，或怎样使几乎所有关联所在行的求值秩达到 $m^{1-o(1)}$。本层 $X_\ell$ 不计入秩。 |
+
+### 平面之外与特殊输入
+
+- [三维与维数传递](dimension.md)中，[1256](../../../notes/1256_nearly_quadratic_weak_epsilon_nets_for_convex_sets_in_three_dimensions_full_proof.md#main) 给出任意三维输入的独立证明。[279](../../../notes/279_planar_transfer_for_weak_nets_in_every_dimension.md#main) 给出到平面的传递。四维可用[支撑维数界](../../results.md#r06v)。五维的近三次结论要检查[投影](../../results.md#r06a)或[交比](../../results.md#r06j)条件。六维起的[一般界](../../results.md#r06u)与[取整超平面下界](../../results.md#r06g)分列。
+- [特殊输入和矩形选择](upper.md)、[近极值关联表](incidences.md)、[平移与位置表](lower.md)保留早期推导。第 6 章开头的 [R06](../../results.md#r06) 是手册第 3 问。它的形式证明不覆盖一般凸集。
+- [早期 696 篇](../../../notes/index/weak-nets.md)与[后续 156 篇](../../../notes/index/depth.md)保留原文件和中文分组。[材料表](materials.tsv)给出逐篇题名、文件、显式引用和校验值。另有[原件及复算](checks.md)和[双版页码](../../pages.tsv)。
+
+<a id="check"></a>
+
+## 下次接手只看变化
+
+在仓库根目录运行首行。查询只读取已登记的材料表。最后一条才会执行复算。
+
+```powershell
+python -B -X utf8 docs/q2.py
+python -B -X utf8 docs/q2.py --find 1822 1830
+python -B -X utf8 docs/q2.py --find 首次弯曲
+python -B -X utf8 docs/q2.py --replay 1822
+```
+
+- **没有变化**　沿用上面的书面结论和[有限复算记录](checks.md)，直接审查新想法使用的假设。发现证明疑点仍应回看原文。
+- **笔记或正文有变化**　先看改动涉及的命题、直接引文和后续引用。仅页码变化时更新定位即可。新证明若改变了假设，再沿使用它的结果追查。
+- **程序或实际读取的输入变化**　按提示重放受影响的程序，包括导入它的程序。题名相近、同批提交或同属一条断言都不能证明程序核过某篇笔记的全部内容。
+- 新进展应写清改变的假设、结论、证明位置和剩余缺口。登记方法见[复核记录](checks.md#maintain)。只有结论或适用范围改变时才需改上面的研究判断。
