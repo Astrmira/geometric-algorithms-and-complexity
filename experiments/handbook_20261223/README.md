@@ -481,6 +481,8 @@ $$
 | [quadratic_pair_and_nineteen_readings.py](quadratic_pair_and_nineteen_readings.py) | 1755–1756　消去首项的两列乘积、十九个读数与七步表的同集比较 |
 | [size_biased_pair_interpolation.py](size_biased_pair_interpolation.py) | 1757–1759　插值重抽样、消失分支及两份输入共享的概率指数 |
 | [floored_edge_weights.py](floored_edge_weights.py) | 1760–1763　矩阵权下限、完整短行的核与跨尺度费用的有理数复算 |
+| [mixed_diagonals_and_two_draws.py](mixed_diagonals_and_two_draws.py) | 1764　两种混合次序的一阶矩、两次平移和两套整数熵恒等式 |
+| [two_subtables_of_the_nineteen_readings.py](two_subtables_of_the_nineteen_readings.py) | 1765　十九读数表和两个子表的三份加权熵证书 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
