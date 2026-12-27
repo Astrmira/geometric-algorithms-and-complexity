@@ -1,0 +1,7 @@
+# NP / quasipolynomial randomized time research — 2026-12-27 13:36 UTC
+
+- C3: constant ≤7 same-sign row-conflict colors on balanced exact5 produce actual locally exact ordinary matching groups; global forced-pin Hall implication propagation and measured unions. Root reproduced the separate predeclared n120/m200 xorshift source raw hash 17654e...6906 and complete result exactly: 5 groups, all 200 sole-witness triples possible, 223,537 actual matching calls, zero new unary/pair clauses or entailed original rows; deterministic Q word defect35 vs majority10 (keep majority). Source exact status UNKNOWN. Honest countercontrol to naive local-to-global inference, no tuning.
+- B4: actual cap2 phase0 + classified phase1 reserve activation/owner-state exact threshold 2SAT search without preavoiding unused reservations. Independent NAV proof review passed. Conditional low activation count, not generic.
+- Graph: actual affine target-menu resampling with rank dependency, exact R1/R2 and LLL conditions using real menu misses. Explicit easy semantic quota control where first-order union bound and pair merging fail but LLL certificate succeeds; no generic sparse dependency or native highgirth claim. Separate revised finite-menu affine merge proof adds target-specific coset and odd-degree Bonferroni certificate, with true joint affine projection counts.
+
+Run the fixed C3 replay with Node. Universal NP inclusion unproved.
