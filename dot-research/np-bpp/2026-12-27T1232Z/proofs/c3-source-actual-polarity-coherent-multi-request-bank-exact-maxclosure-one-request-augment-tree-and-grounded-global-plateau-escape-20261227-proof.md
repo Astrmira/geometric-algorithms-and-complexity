@@ -1,0 +1,116 @@
+# Actual polarity-coherent request banks: exact global maxclosure, bounded one-request augment trees, and target-free escape on the actual net-gain plateau
+
+2026-12-27. Source-provider recourse following the symmetric leaf mixed exact objective, while also valid directly on ordinary proper exact-five sources irrespective of sign balance. A request bank chooses actual external literal occurrences to replace an occupied row's old provider or fill an empty row. All simultaneous subsets are row-capacity feasible by construction. The principal tractable condition is one requested polarity per original variable, NOT small supports or bounded mixed-parent parameter. Exact provider matching nonempty constraints may be relaxed in the intermediate choice and restored by actual source canonicalization. No raw experiment.
+
+## 1. Baseline coherent provider selection and actual request acquisition
+
+Start from a genuine source word w and a nonempty coherent provider subset at every actual original variable, at most one chosen occurrence in every original row; every currently satisfied original row has exactly one chosen true provider and every currently false row is unoccupied. This is a mechanically obtainable rechart from any actual word on a proper exact5 source: its incidence graph has a full variable matching by Hall; minimize initially false matched literals and assign their satisfying bits, preserving every oldgood row by the already audited actual swap proof; fill every other satisfied row with one true literal. This may improve/change the original starting word, but preserves all its oldgood rows and gives an actual fully covered baseline. We work relative to this actual measured recharted word. For any source whose incidence graph has this full matching, the same acquisition applies.
+
+For each original variable g, let B_g be its current actual selected provider set, k_g=|B_g|>=1. All providers in B_g have the polarity made true by its current root bit, called SAME for g. Its opposite source literal polarity is called OPP. In balanced exact5 k_g<=3; for arbitrary exact5 k_g<=5 (or actual maximum same-sign occurrences).
+
+A request is one actual original occurrence NOT selected in this baseline, with its actual row r and gadget g. If r is occupied, its baseline provider belongs to a DIFFERENT gadget: properness means r contains at most one occurrence of g, so a distinct new incidence in that row cannot be another occurrence of its current baseline provider variable. If r is unoccupied the request can simply fill it.
+
+Choose a bank of requests satisfying two explicit restrictions:
+(i) at most ONE request in each actual original row, and
+(ii) for each gadget, all its requests have ONE polarity (all SAME or all OPP, with no restriction if it has no requests). There can be any number of such same-polarity requests in a gadget up to its actual occurrences. The bank is fixed before the following exact optimization; no assumption that all chosen requests should be activated.
+
+The one-request-per-gadget-and-row special case can be acquired by an ordinary weighted bipartite matching from gadgets to original rows via their actual nonbaseline occurrence edges, with any predetermined target-independent weights. A multi-request bank can be acquired by first selecting a single requested polarity per gadget and then one actual eligible occurrence per row (e.g. fixed lex rule, measured residual priorities, or true providers from an independently obtained second root word). In particular if a second coherent provider word supplies at most one per row, its differing occupied edges form a valid bank: every gadget's offers there come from its single true polarity. The bank itself requires no hidden target and can involve all variables and arbitrarily many requests.
+
+The exact algorithm and the constructive acquisition scope are separate. No claim that static request weights or a fixed chosen direction always yield an improving bank.
+
+## 2. Every subset is row-feasible; exact supermodular bonus objective
+
+For each request r in the bank use a Boolean activation z_r. If z_r=1, place its actual occurrence as the selected provider in that row, automatically removing the old provider if that row was occupied. If z_r=0 keep the old provider if any. Thus every original row has at most one provider for EVERY simultaneous activation choice. No other removal is made: an unused request never destroys its old provider. Some gadget may temporarily have no provider or mixed polarities. This intermediate selection is NOT asserted to be a full lower-one provider circulation, but has actual disjoint selected row incidences for exact root decoding.
+
+For each gadget g write I_g(z) for the number of its k_g baseline provider rows whose unique bank request is activated (incoming displacement). It is a sum of those distinct switches, so 0<=I_g<=k_g. Let Q_g(z) be the number of request incidences of g activated. It is a sum of its own bank switches. These switch sets are disjoint for the same g: a new request of g cannot target a row already provided by g, by the actual properness fact in §1.
+
+If g has only SAME requests, its selected true-count majority maximum is exactly
+
+    k_g - I_g + Q_g.
+
+If g has only OPP requests, its two selected polarity counts are k_g-I_g and Q_g; its actual dominant provider score is
+
+    max(k_g-I_g, Q_g)
+        = k_g-I_g + (I_g+Q_g-k_g)_+.                        (1)
+
+For a gadget without requests use the evident no-add case k_g-I_g. The total projected score sum_g max(P_g,N_g) determines a true source upper bound on error: choose each root polarity maximizing its actual selected provider count, choose either if the gadget is empty/tied. Those agreeing actual providers belong to DISTINCT original rows because row capacity was maintained, so actual U<=m-sum_g max(P_g,N_g). No artificial score for empty gadgets: their max is zero. This inequality is true irrespective of whether additional literals satisfy more rows.
+
+At the coherent filled baseline score is sum_g k_g=m-U(w). The exact score gain over all request subsets is therefore
+
+    linear ( -sum_g I_g + sum_same_g Q_g )
+         + sum_opp_g (I_g+Q_g-k_g)_+.                      (2)
+
+There is one ordinary maximum-weight closure/mincut that optimizes ALL activated request subsets exactly. Each actual switch has its linear coefficient from (2) (for each request to an occupied row -1; for same-polarity request +1). For an opposite-request gadget use
+
+    (sum_{i in incoming_i or own_i} z_i - k_g)_+
+       = max_{b_g in {0,1}} b_g (sum_i z_i-k_g).
+
+Introduce a private auxiliary selector node b_g of weight -k_g. For each switch in the actual indicated sum introduce a private auxiliary reward node of weight +1 requiring BOTH that switch node and b_g (two directed closure implications). For fixed z,b, collect every eligible nonnegative reward node; their sum is exactly b_g times the switch count. Optimizing b_g gives the displayed positive hinge. These nodes are objective encodings, not physical rows, literals, provider incidences, or extra potential defects. All actual request effects and baseline counts remain genuine. Finite dominating implication capacities exceed the sum of absolute finite weights; integer maxclosure/mincut computes the exact optimum. The empty request subset has score gain zero. There is no sign-mixed nonconvex hinge because the bank has only one requested polarity per gadget. If both requested polarities were allowed at one gadget, its gain would involve a negative coefficient inside the hinge and this closure proof would not apply.
+
+Take the optimal actual selected request subset and decode its majority-provider root signs as above. If gain>0, this is a strict actual source-defect improvement relative to w, whether or not every oldgood row stayed true. If its root word is even better than the score bound, use the direct measured error. Restore nonempty coherent matching when needed by the genuine mincost true-matching canonicalization and actual root-provider fill (§1): it preserves every row of this decoded word that is currently true, may change root bits to obtain a matching, and yields a real full matching profile with no worse actual source error. This restoration does not claim to stay within the request bank. Empty intermediate gadgets therefore present no logical gap. There is no universal positive score gain claim.
+
+This is not branching on a two-state provider pattern per gadget with overfilling constraints. Automatic displacement occurs only when a request is chosen, unrequested baseline rows are restored automatically, and row conflicts are impossible. It is also not the complementary law preservation theorem for two full matchings: the bank may come from various parents, some rows unoccupied, and a selected subset need not preserve any fractional incidence law. For two pure coherent parent words it is related to known two-parent offered-literal shortening; a bank generated by the second parent's differing occupied rows is permitted even when the parents are not saturated. The exact monotone positive hinge with polarity-consistent multiple requests, input bank acquisition, and final feasible restoration are the stated mechanism. It does not improve a generic two-parent NP guarantee.
+
+## 3. Exact one-request tree characterization and bounded target-free bank acquisition
+
+In the special case at most ONE request per gadget, Q_g∈{0,1}. An opposite request yields a bonus in (1) exactly if its switch is active AND ALL k_g original baseline providers were displaced. If any baseline row has no request, the bonus is impossible. Otherwise it is one positive conjunction requiring that actual opposite request and every request on its distinct k_g old provider rows; these are genuine distinct switches (unique requests per row and gadget). This is a particularly simple instance of the maxclosure above.
+
+The total score gain has a useful exact count form:
+
+    #activated requests into originally unoccupied rows
+      minus #activated OPP requests whose ALL baseline providers
+                              are NOT displaced.              (3)
+
+Proof: same-sign requests earn one provider score; opposite requests earn one only when all old providers have been displaced (Q=1,P=0). A request to an originally occupied row removes one old provider, a request to an originally vacant row does not. Sum these integer contributions.
+
+Form a directed functional graph of the ACTIVE requests: each requesting gadget g has one outgoing arc to the baseline owner h of its requested row if that row was occupied, or to a terminal vertex labelled by that actual originally unoccupied row if not. An inactive gadget has no outgoing arc. True original row IDs label the arcs, and one-request conditions give each active gadget outdegree1 and each terminal actual bad row indegree1. The graph may have multiple incoming arcs at a gadget (claiming its distinct baseline provider rows), but each weak component has a unique eventual terminal or directed cycle. This follows by following the single outgoing function; an undirected edge joins vertices with the same eventual sink/cycle. A weak component ending at an actual unoccupied-row terminal is an in-arborescence of REQUESTING gadgets feeding that terminal: since there is a sink no directed cycle, and connected outdegree1 away from the sink gives exactly tree edge count, including the terminal arc.
+
+By (3), a component without an unoccupied row terminal has nonpositive contribution (zero gains minus nonnegative penalty). A component ending at one has gain 1 minus its number of incompletely displaced opposite requests. Therefore ANY positive one-request subset contains a component with ONE actual bad-row terminal and ZERO such penalties. Isolate just that component's requests; no other components share the displaced baseline rows/owner gadgets because such sharing is an arc or forbidden row collision. Every requesting gadget in this component receives its new provider and hence remains nonempty. Same-sign requesters keep their original sign, while each opposite requester has every old provider removed and its one new opposite provider selected, so can change sign coherently. Every originally occupied row remains occupied (only replaced by another actually agreeing provider). All other gadgets keep baseline coherence. Thus this extracted component alone gives a TRUE oldgood-preserving strict source gain of at least one, without needing to use the more general mixed/empty restoration.
+
+This yields a target-free bounded-size positive-bank acquisition, not merely an arbitrary bank optimizer:
+
+- Choose any actual currently bad row and one of its three actual literal occurrences as its root request.
+- If the requester has SAME polarity as its current root word, do not require incoming repairs. It can keep all its old providers and add the requested row.
+- If requester is OPP, require every one of its actual k_g baseline provider rows to be claimed by one child request. Each such row has at most two other actual variable occurrences (proper triples); choose one as its child requester for that row. Recurse on each child with its own actual polarity.
+- Require all requester gadgets distinct; actual requested rows then are distinct (one terminal unoccupied row, each other request is to one actual baseline provider row of its parent, and baseline row sets are disjoint across gadgets). Check actual IDs anyway. A branch hitting an already used gadget cannot give the one-request arborescence, so reject it. For any candidate do not introduce more than a fixed K gadgets.
+
+Why completeness for bounded positive one-request subsets: its zero-penalty terminal component above is an actual directed tree. If a SAME-sign node has incoming subtrees, discard those entire subtrees: their removed request edges simply restore the relevant old providers; no obligation at the SAME node required losing them. No other retained node loses its required displacer, because the removed subtrees are attached only to that SAME node by their outgoing directions. Removing requests cannot introduce a row collision. Repeat. The pruned tree has SAME leaves and OPP internal nodes, each OPP node receives exactly one distinct child request per actual old baseline provider row (all released by zero penalty, no other incoming rows possible). All actual chosen edges, distinct gadgets and row labels are enumerated by the above backward search. Conversely every completed enumerated tree has exactly those obligations fulfilled, no wrong-sign retained providers at an opposite node, no empty gadget, no lost old occupied row, and its terminal bad row is repaired. Verify actual root truth before acceptance.
+
+There are h possible actual bad-row terminals and at most3 first requester choices. Every OPP node has <=3 child requirements in balanced exact5 (k_g<=3), each with <=2 candidate alternate occurrences. For K total gadgets the finite bounded search has O(poly(N) 2^{3K}) branches/work up to polynomial indexing and truth checks; for arbitrary proper exact5 with k_g<=5 use 2^{5K} instead. A deterministic recursive traversal with one unresolved required row at a time and depth cap on selected gadgets realizes this bound (duplicate/context checks polynomial). Thus complete within the class of positive one-request bank components of size <=K, and a genuine target-free acquisition of a useful bank when successful. There is no universal such bounded-size witness or favourable bank: NAV's actual linear-radius Hamming plateau already rules out uniform small actual strict-gain supports, and one-request trees may remain large or absent. More general multi-request maxclosure may activate a globally much larger support.
+
+A found request tree can be used alone (true coherent gain), or its actual requests can be fixed into a larger compatible bank and remaining requests acquired by any deterministic matching of unused requester gadgets/row IDs (or multi same-polarity row choices). Exact maxclosure on the enlarged bank cannot lose the known gain. No claim that an arbitrary weighted matching independently finds the useful tree.
+
+## 4. Target-free global multi-request escape on the actual linear-radius plateau
+
+This is a concrete analytic acquisition of a nonlocal bank on the SAME positive-density Hamming plateau family proved and independently audited in NAV's
+ B2-native-source-ordinary-exact5-actual-positive-density-YES-linear-radius-Hamming-net-gain-plateau-and-local-canonicalization-reduction-obstruction-proof-20261227.md.
+No new carrier, raw search, target or hidden label map is supplied. This source is proper ordinary exact-five but NOT globally sign-balanced and NOT high source girth; the direct coherent-provider request method above applies to this class, not the symmetric cap2 mixed gadget reduction which assumes balanced signs. We use the analytically known structure only to prove the raw-count rule works.
+
+Recall that at the allzero incumbent every actual directed core arc e=(u,v) has its distinct original row (not u OR v OR z_e), with two-out/two-in Hamiltonian-permutation core. Four actual guard rows per z_e are (not z_e OR a_e/b_e with each sign pattern). All actual reward rows are disjoint allpositive triples of selected core labels; all padding/filler rows are already true. The true source has h=Omega(N) bad reward rows, and no strict true NET improving move in any support changing <=alpha n core labels (even freely changing all auxiliaries), as independently audited. Nevertheless setting all cores true and leaving auxiliaries false is exact. We do not feed that target to the algorithm.
+
+At allzero compute actual old1 owner count d(v) for EVERY actual variable:
+- Each core variable owns exactly TWO old1 arc rows, its two outgoing arcs; incoming arc literals, reward literals and core filler literals are positive false under allzero, hence add no oldtrue ownership.
+- Each z_e owns exactly ONE old1 guard row (not z_e OR a_e OR b_e), the other three guards have at least two true literals.
+- Each a_e,b_e owns ZERO old1 rows (all guards containing their negative true literal have not z_e true too; filler rows have at least two true negative private literals).
+- The true filler rows have two or three true literals, no additional old1 ownership.
+
+Thus the actual RAW set {v:d(v)=2} is precisely the core, recognizable by row truth counts without a construction label. Every actual old1 row owned by a d=2 variable has two false candidates, exactly one of d=2 (its core head v), and the other d=1 (z_e). All original bad rows consist of three d=2 variables.
+
+The allzero original word admits a true full incidence matching: each core chooses one unique outgoing arc row (distinct across owners), each z_e chooses its allpositive-aux guard row with sole true not z_e, each a_e,b_e chooses one of its two distinct guards with the corresponding negative literal true, using e.g. (not z_e OR not a_e OR b_e) for a_e and (not z_e OR a_e OR not b_e) for b_e. These row choices are distinct across all variables and arc tags. Consequently the standard target-free mincost true matching canonicalization at allzero finds zero flip cost (not needed to know this explicit witness), retains the actual word, and filling every other satisfied row gives a coherent provider baseline. Each core's provider set is NECESSARILY exactly its two outgoing arc rows: those are its only actual true literal occurrences at allzero, and each arc row's sole true literal is its owner. All aux variable baseline sets are nonempty and remain unchanged in the upcoming requests.
+
+Acquire the following bank by ACTUAL counts only:
+- For each old1 row whose owner has d=2, request its false candidate having d=2.
+- For each actual bad row, request any of its actual false literals by ID tie.
+- For all other rows no request.
+
+Each requested occurrence is distinct from the baseline provider (old1 sole oldtrue owner; bad row unoccupied), each selected bank row has just one request. Every requester is a d=2 actual variable, and all requests are OPP relative to allzero. Thus this is a valid polarity-consistent MULTI-request bank; some gadgets necessarily have two incoming provider requests, so the one-request cap would be insufficient.
+
+Select ALL its request switches. Every core owner loses both of its old selected outgoing arc providers (each such row requested by its core head), and acquires its two incoming positive arc occurrences, plus possibly an actual reward occurrence. Its new provider set is nonempty, purely positive. No auxiliary gadget loses any baseline provider, because the only replaced baseline rows are the old1 arc rows uniquely owned by cores. All actual formerly occupied rows remain occupied and every formerly bad reward row is now occupied. The entire actual provider selection is coherent, with score equal to total m_source. No score can exceed m_source under row capacity. Therefore the exact fixed-bank maxclosure returns maximum score m_source, and decoding gives a true original satisfying word, regardless of tie and without knowing the allcore1 witness. This gain h=Omega(N) is necessarily a large nonlocal change by NAV's previous proved Hamming plateau theorem; it does not contradict that local obstruction.
+
+This specific acquisition is also compatible with the earlier dual-Horn oldgood-protector greatest-support mechanism: each selected baseline provider that flips can be replaced by an actual false literal in the chosen core, and all protected other owners remain unflipped. We do not assert novelty for that generic dual-Horn condition or that the analytical plateau is difficult for global algorithms. The new statement here is that this target-free raw-count rule acquires a polarity-consistent multi-request bank whose EXACT global maxclosure optimizer achieves full physical source score on the very same robust local-gain counterfamily, with all row-capacity and provider polarity identities, no experimental retuning.
+
+## 5. Scope and further gap
+
+The multi-request maxclosure permits arbitrarily many simultaneous actual occurrence switches, including multiple opposing providers per gadget, without row conflicts and without assuming small minority counts. Its one-request special case admits a complete target-free bounded-size zero-penalty augment-tree acquisition. The robust plateau example gives one proven nonlocal natural acquisition. It remains unproved that arbitrary satisfiable source incumbents above a prescribed fixed error always admit a polynomially or quasipolynomially discoverable polarity-consistent request bank of positive gain. Choosing the desired polarity per variable and which eligible provider request per row is the remaining coupled acquisition, not solved by optimizing a fixed bank. A positive gain is always verified physically and restored to a genuine coherent provider state; absence of gain in a measured bank is not original NO.
+
+No universal NP inclusion or fixed-gap source solver, no arbitrary hard-source highgirth construction, no generic algorithmic lower bound, and no new numeric run. Independent audit requested.
