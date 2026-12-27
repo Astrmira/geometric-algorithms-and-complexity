@@ -1,0 +1,6 @@
+'use strict';
+// Actual canonical-filler N45 chart, physical defect Q=3 copies*(six core row/column defects).
+const defects=[],Q=[];for(let s=0;s<16;s++){const u=s&1,v=(s>>1)&1,w=(s>>2)&1,z=(s>>3)&1,g=[u,v,1^u^v,w,z,1^w^z,1^u^w,1^v^z,1^u^v^w^z];const a=[];for(let i=0;i<3;i++)a.push(+(g[3*i]+g[3*i+1]+g[3*i+2]===3));for(let i=0;i<3;i++)a.push(+(g[i]+g[i+3]+g[i+6]===3));defects.push(a);Q.push(3*a.reduce((x,y)=>x+y,0))}
+const c=[108n,-24n,1n],p=q=>c[0]+c[1]*BigInt(q)+c[2]*BigInt(q)**2n,mom=Array.from({length:6},(_,j)=>Q.reduce((s,q)=>s+BigInt(q)**BigInt(j),0n));let H=0n,K=0n;for(let i=0;i<3;i++)for(let j=0;j<3;j++){H+=c[i]*c[j]*mom[i+j];K+=c[i]*c[j]*mom[i+j+1]}if(H<=0n||K!==0n)throw Error("not true filter");
+let word=0,branches=[];for(let i=0;i<4;i++){const W=[0n,0n],Z=[0n,0n];for(let s=0;s<16;s++)if((s&((1<<i)-1))===word){const b=(s>>i)&1,w=p(Q[s])**2n;W[b]+=w;Z[b]+=w*BigInt(Q[s])}let b=W[0]>0n?0:1;if(!W[b]||Z[b]!==0n)throw Error("CE");word|=b<<i;branches.push({bit:i,weight:W.map(String),weightedDefect:Z.map(String),chosen:b})}
+if(Q[word]!==0)throw Error("bad actual word");const o={actualProfiles:16,momentNumerators:mom.map(String),filter:c.map(String),H:String(H),K:String(K),trueWeightedMean:0,chosenWord:word,actualQ:Q[word],branches,allPass:true};if(typeof console!=="undefined")console.log(JSON.stringify(o,null,2));o;
