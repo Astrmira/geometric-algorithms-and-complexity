@@ -1,0 +1,5 @@
+# 2026-12-27 23:45 UTC — B2 scoped structural evidence
+
+These are independent abstract mathematical results and fixed finite controls, not a universal high-girth promise solver or an NP inclusion. C7's normal-flat closure and NAV's robust lattice transport were independently reviewed; the mixed free/torsion exact shore DP and spectral metric addendum were checked by the complementary researcher. The signed-pair convex proximity/soft-2SAT theorem was independently reviewed in sections 2–5. C3's fixed K3 control was replayed exactly and the two owner assignments and every one of 640 rows independently checked: defect 6 to 0. The C4 optional-face characterizations are conditional on their stated structural hypotheses; neither claims universal small width. See the individual proofs for full quantifiers and counterexamples.
+
+The C3 replay accepts `artifacts/c3-actual-two-sided-reference-tight-K3-fixed-prior-physical-zero-matching-result-20261227.json` as its input; only original raw rows, original owners and majority signs are used; the result matches exactly. The original prior raw stock is also preserved in the 2340Z batch.
