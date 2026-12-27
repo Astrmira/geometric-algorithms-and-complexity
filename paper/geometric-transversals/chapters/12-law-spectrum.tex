@@ -1,0 +1,41 @@
+\subsection{Two scales in the same spectrum}\label{sec:law-spectrum}
+Let $M=\mathbb E_\nu u_Fu_F^\top$ for the law of Theorem~\ref{thm:common-query-law}. Testing \eqref{eq:common-frame} on each orthogonal projection and its complement yields
+\begin{equation}\label{eq:trace-frame}
+ \mathbb E_\nu\|\operatorname{proj}_V u_F\|^2
+        =\dim V/N+o(1)\quad\text{uniformly in }V,\qquad
+                  \|M-I/N\|_{S_1}=o(1).
+\end{equation}
+For the trace norm use the positive spectral projection of the difference, which has trace zero. The exceptional rows can depend on $V$. Removing any $N e^{(1-\xi)H}$ rows costs only $o(1)$ probability for fixed $\xi>0$.
+
+\begin{corollary}[The same law after restriction]\label{cor:law-restriction}
+Fix $0<\theta<1$. With probability $1-e^{-\Omega_\theta(N)}$ over a uniform $\floor{\theta N}$-subset $Z$, every real vector $w$ supported on at most $\gamma N$ labels satisfies
+\[
+ \nu\left\{F:\left|\sum_{i\in F}w_i-\mu_Z(F)\right|>
+                       \gamma\sqrt r/N\right\}\ge\gamma
+\]
+for some $\gamma=\gamma(\theta)>0$. The support and weights may depend on $Z$.
+\end{corollary}
+\begin{proof}
+Independently of $Z$, draw $m=\floor{N/2}$ rows successively from $\nu$, each conditioned to have squared distance at least $1/4$ from the preceding span after normalization. By \eqref{eq:trace-frame} the unconditioned mean squared distance is at least $1/2-o(1)$, so each conditional law is bounded by $4\nu$. For the matrix $A$ of the normalized rows, $\det(AA^\top)\ge4^{-m}$ and $\operatorname{tr}(AA^\top)=m$. At least half the eigenvalues of $AA^\top$ exceed $e^{-6}$, since otherwise the log determinant is at most $-3m+m$.
+
+Apply Lemma~\ref{lem:random-restriction} to every span of at most $\xi N$ columns and $\xi N$ coordinate axes. For small $\xi$ the $\exp(O(\xi\ln(1/\xi))N)$ choices leave squared distance at least $c_\theta N$ from $A\mathbf1_Z$ except with exponentially small probability. If at most $\xi N$ sampled rows fail, approximate by $|Z|Aw$ and correct the failed coordinates. The squared distance is at most $m\gamma^2$ since $|F|\ge r$. Conversely for any bad $Z$ fix a violating $w$. Fewer than $4m\gamma$ failures are expected in the conditional draws. With probability at least half at most $\xi N$ fail for small $\gamma$. Comparing the two orders of sampling proves the claim.
+\end{proof}
+
+\begin{proposition}[Large directions forced by geometry]\label{prop:law-spectrum}
+For halfspace traces in fixed $D\ge4$ with $R=N/r$, $h=\floor{D/2}$ and $H=(h-1)\ln R$, let $\lambda_j$ be the decreasing eigenvalues of $M$. For positive constants depending only on $D$,
+\[
+ \lambda_1\sim1/R,\qquad
+ \sum_{j\le\min(N,\ceil{C_D t^h})}\lambda_j\ge c_D t/R\quad(1\le t\le R),
+ \qquad \lambda_{j+1}\ge\frac{c_D}{R j^{h-1}}\quad(1\le j\le c_D R).
+\]
+\end{proposition}
+\begin{proof}
+For unit $v$, $v^\top Mv\le\mathbb E_\nu\sum_{i\in F}v_i^2\le(1+o(1))r\sum p_i v_i^2\le(1+o(1))/R$. Test the constant unit vector for the reverse bound.
+
+By the shallow cutting theorem~\cite{MatShallow}, all traces of size at most $k=\min(N,\ceil{2N/t})$ fit inside $O_D(t^h)$ sets of size $O_D(k)$, one containing set per trace. Indeed dualize in each of the two orientations after choosing a generic vertical direction. In each cell containing a low-level point take its trace and add the hyperplanes crossing the cell. Strict query witnesses can be moved off cell boundaries. For $k$ comparable to $N$ take the full set. Project onto the span of the containing indicators. Each normalized row $u_F$ has squared projection at least $|F|/|T|\gg_D t/R$ by using its containing set $T$. Average and maximize the trace over projections of this rank. Finally take $t=Kj$ for a sufficiently large constant $K$. The first $j$ terms contribute at most $2j/R$, leaving $\Omega_D(j/R)$ in at most $O_D(j^h)$ further terms.
+\end{proof}
+
+Thus even the second eigenvalue can exceed the average by a factor of order $r$, consistently with \eqref{eq:trace-frame}. A prediction interpretation is given after Theorem~\ref{thm:advantage-rank}.
+
+\lead{From one threshold to many}
+A short row typical under $\nu$ depends on the threshold. To use one input across scales one must also compare the rows retained at different thresholds. We next do this using a common order of the labels.

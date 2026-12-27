@@ -1,18 +1,29 @@
-Let $E$ be the incidence matrix minus the constant $1/p$ and $m=bp$. For the full plane, $E^\top E$ is block diagonal with blocks $pI-\mathbf1\mathbf1^\top$ by unique intersection of nonparallel lines. Restriction to any sites gives $\|E\|\le\sqrt p$. For the product problem Fourier transformation in the two label coordinates diagonalizes the translation permutations. The constant block vanishes and the remaining blocks are $(\chi(xj))$, up to conjugation, giving norm $\sigma$. This calculation also works for labels in a nonzero finite vector space containing all products, using its order for $p$ in the centering and its nontrivial additive characters.
+\lead{Choosing the row and column weights}
+Write $E=P-Q$ and $K=\max_{s_i,t_j=\pm1}|\sum E_{ij}s_it_j|\le2\epsilon$. The factorization form of Grothendieck's inequality~\cite{PisierGT} gives probability vectors $a,b$ such that
+\begin{equation}\label{eq:sign-factor}
+ |f^\top E g|\le CK\left(\sum a_i f_i^2\right)^{1/2}
+                    \left(\sum b_j g_j^2\right)^{1/2}.
+\end{equation}
+\ifproofdetails
+Here is the argument. Put $c=\ln(1+\sqrt2)$. For unit vectors $u_i,v_j$ take the orthogonal sum of their odd tensor powers with coefficients $\sqrt{c^l/l!}$, multiplying also by $(-1)^{(l-1)/2}$ on the second side. The new vectors have norm one and cross inner products $\sin(c\langle u_i,v_j\rangle)$. Project onto one Gaussian direction in their finite span and take signs. Uniformity of angle gives expected products $(2c/\pi)\langle u_i,v_j\rangle$. Thus $|\sum E_{ij}\langle u_i,v_j\rangle|\le CK$, also for norms at most one by padding in orthogonal coordinates.
 
-For a matrix $B$ with at most $k$ distinct columns,
+Seek $2f^\top E g\le CK(\sum a_i f_i^2+\sum b_j g_j^2)$ simultaneously. Failure gives by compactness and separation a finite nonnegative mixture of violated inequalities. Absorbing square roots of the coefficients into the vectors, this would yield
 \[
-               |\langle E,B\rangle|\le\|E\|\sqrt k\,\|B\|_F
+ 2\sum_l f_l^\top E g_l> CK\left(\max_i\sum_l f_{li}^2+
+                                      \max_j\sum_l g_{lj}^2\right).
 \]
-by grouping identical columns and Cauchy--Schwarz. Normalize the nonzero column factors of the prediction by their largest absolute coordinate. There are $2r$ choices of coordinate and sign, giving affine tests on parameters in dimension $r-1$ in each chart. Zero factors give one extra type. Perturb the constants towards the tie convention and then to general position without changing the finitely many signs. The parameter points can be moved slightly inside open sign cells to avoid all cutting boundaries.
+The vector bound on the tuples indexed by $l$ and the arithmetic-geometric mean inequality preclude this. Rescale $f,g$ to obtain \eqref{eq:sign-factor}.
+\fi
+For a matrix $B$ with at most $m$ distinct columns, group equal columns, apply \eqref{eq:sign-factor} to the common column and the indicator of its group, then use Cauchy--Schwarz. This gives
+\[
+ |\langle E,B\rangle|\le CK\sqrt m\left(\sum_{i,j}a_i b_j B_{ij}^2\right)^{1/2}.
+\]
 
-At each dyadic $t\le n$ use a $1/t$-cutting \cite{ChazelleCut} with $O_r(t^{r-1})$ simplices each crossed by at most $n/t$ test hyperplanes. If fewer than $t$ nonconstant tests occur, use their arrangement. In every occupied cell choose one actual prediction as a representative. Each representative at $t>1$ has one parent at $t/2$, selected at its parameter. The increments have $O_r(t^{r-1})$ types and squared Frobenius norm at most $2nm/t$ when followed from the final cells. No nesting is needed. At the finest scale $T$, replace the representative by either the intersection or the union of all predictions in the cell, with the same bounds. The two resulting brackets $S^\pm$ satisfy
+\lead{Summing the scales}
+Normalize the column factors of a rank-$k$ score by the largest absolute coordinate. Its index and sign give $2k$ affine charts of dimension $k-1$, with one more type for the zero vector. Each row gives an affine test in a chart. Perturb towards the tie convention to preserve the finite pattern strictly. At each dyadic $t\le T$ use a $1/t$-cutting~\cite{ChazelleCut} for row measure $(a+\mu)/2$ with $O_k(t^{k-1})$ cells per chart. In dimension one use quantiles. For weights, approximate the measure in total variation within $1/t$ by rational masses, repeat each test proportionally and perturb copies preserving all signs. Move the finite column parameters off cell boundaries without changing any signs. All copies of every test varying in a cell cross it. Thus varying rows have mass $O(1/t)$.
+
+In each occupied cell choose an actual prediction column as representative. Its parent is the representative at its location on the preceding scale. Follow these choices back from scale $T$, with a last step to the union or intersection of predictions in each finest cell. No nesting of the cuttings is needed. Each difference at scale $t$ has $O_k(t^{k-1})$ column types and support in each column of $a$-mass $O(1/t)$. The two final brackets differ in $Q$-probability by $O(1/T)$ because $Q$ is a product. Bound the true $P$-probability between the two brackets by positivity. Summing the preceding estimates including the initial representatives gives
 \[
-             |\langle E,S^\pm\rangle|
-                        \ll_r\|E\|\sqrt{nm}\,T^{(r-2)/2}
+        A_k\ll_k T^{-1}+\epsilon\sum_{t=1,2,4,\ldots,T} t^{(k-2)/2}.
 \]
-by geometric summation including the scale one representative. Bound the true incidence contribution by nonnegativity between the brackets. Changing the uniform term costs at most $nm/(pT)$. After division by $nb$ this yields
-\[
-            |R-D|\le T^{-1}+O_r\!\left(\|E\|\sqrt{p/(nb)}\,T^{(r-2)/2}\right).
-\]
-For general sites take the largest dyadic at most $(nb/p^2)^{1/r}$ when this is at least one. For $n=qp$ take the largest dyadic at most $(qb/\sigma^2)^{1/r}$. Both choices are at most $n$ since there are at most $p+1$ directions and $\sigma^2\ge\max(q,b)$ in the product case.
+Take $T\asymp1/\epsilon$ for $k=2$ and $T\asymp\epsilon^{-2/k}$ for $k\ge3$, or let $T$ grow if $\epsilon=0$.

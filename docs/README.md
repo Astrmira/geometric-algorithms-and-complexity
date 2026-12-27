@@ -13,7 +13,7 @@
 | 所有凸集和单纯形切割有哪些结论？ | 任意平面凸集的弱网上下界主幂仍不同。第 7 问的切割存在性已解决 | [平面](results.md#r06p) · [三维](results.md#r06w) · [六维起](results.md#r06u) · [切割](results.md#r17z) |
 | 三维球的强网需要多大？ | 最坏首项为 R ln R，即使单位球要求包含共同点 | [阶、系数和样本的区别](results.md#r01) · [第 1–3 章](../paper/geometric-transversals/chapters/01-grid.tex) |
 | 还要准确估计每个查询的频率呢？ | 手册第 8 问有紧阶。第 9 问按原定义有反例，直接浅迹计数下有正面定理 | [绝对近似](results.md#r10b) · [相对近似](results.md#r03n) · [谱判据](results.md#r03i) |
-| 怎样识别高代价实例？ | 保矩舍入把命中与频率估计放在同一固定样本量下。近极值的必要条件可迁移到共享选边 | [固定样本量](results.md#r12z) · [临界逆向](results.md#r12o) · [共享覆盖](results.md#r16i) |
+| [怎样识别高代价实例？](../paper/geometric-transversals/geometric-transversals.pdf#page=7) | 有限类配额给出首项可达的充要条件。临界近极值输入上可先定查询分布，再选样本。共享边同样可检验全局统计量 | [分类判据](results.md#r09q) · [共同分布](results.md#r12cl) · [秩一预测](results.md#r14a) · [共享覆盖](results.md#r16i) |
 | 固定椭圆形状后有什么变化？ | 原始与对偶网有轴比种数、跨度和中心线数的联合紧阶。预先指定形状表时另有精确结果 | [联合定理](results.md#r05j) · [两类列表](results.md#r05l) · [矩形刺穿](results.md#r06) |
 | 给定形状和参数时还有哪些精确结果？ | 七点双比例临界商至少为 101/50。三次包络上的实偏移可以同时配对至少 (3/2−o(1))N 个窗口 | [临界商](results.md#r05t) · [配对](results.md#r04a) · [数域次数](results.md#r04d) |
 | 给定样本大小与整数门槛时呢？ | 三点球迹在 11 至 15 点有精确等式。若 16 点需要选 12 点，则至少 68 对本身是球迹 | [有限见证](results.md#r07) · [16 点必要条件](results.md#r07h) · [首项与曲线](results.md#r09) |
@@ -65,7 +65,7 @@ python -B -X utf8 docs/catalog.py --find 1818 R06DX H2DP C1
 
 ## 版本与引用
 
-[v5 仓库快照，2026-12-27](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/1f1938df8759b1ba22194a8904923fd0293b3c0d68866d6639d71ac1b42533ae) 收录 568 页主版与 892 页详版，两个版本共用[234 项断言的页码表](pages.tsv)。详版把证明所用的原始材料收在[附录 B、C、D](../paper/geometric-transversals/README.md)的三个 PDF 附件中。复算和 Lean 重放还需相应环境。
+[v5 仓库快照，2026-12-27](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800) 收录 582 页主版与 905 页详版，两个版本共用[247 项断言的页码表](pages.tsv)。详版把证明所用的原始材料收在[附录 B、C、D](../paper/geometric-transversals/README.md)的三个 PDF 附件中。复算和 Lean 重放还需相应环境。
 
 [Zenodo v4，2026-12-22](https://doi.org/10.5281/zenodo.25499008) 收录 485 页主版、705 页完整版和离线资料包。两版在相同章节给出手册第 8、9 问的解答和第 2、7 问的部分结果。[172 项陈述的页码对照](../publications/zenodo/v4/pages.tsv)同时列出定理编号、印刷页码和 PDF 页码。[引用格式](citation.md)附有 BibTeX 和定理 19.5 的定位示例。
 

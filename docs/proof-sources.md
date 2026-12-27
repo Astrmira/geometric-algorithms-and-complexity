@@ -49,8 +49,10 @@ rustc --edition=2021 -O experiments/verify_cubic_path_order.rs -o "$env:TEMP\gt-
 | 研究对象 | 正文起点 | 核查时保留的条件 |
 |---|---|---|
 | 手册第 8、9 问 | [球频率](../paper/geometric-transversals/chapters/10-counting.tex)、[相对误差](../paper/geometric-transversals/chapters/03-relative.tex) | 前者估计质量。后者区分浅层复杂度函数与实际迹数，反例只反驳原计数口径。 |
-| 共同统计量 | [保矩与移除](../paper/geometric-transversals/chapters/12-entropy.tex)、[精确样本量](../paper/geometric-transversals/chapters/12-fixed-size.tex)、[共享导航覆盖](../paper/geometric-transversals/chapters/16-inverse.tex) | 先固定统计空间。允许一般统计量有明确误差，分区计数目标为整数时可精确保留。 |
-| 有界秩预测 | [算术逆向](../paper/geometric-transversals/chapters/14-modular.tex) | 素数域、竖直标签齐全，两侧长度发散且乘积与域阶同阶。不能直接用作三维精确实现。 |
+| 共同统计量 | [保矩与移除](../paper/geometric-transversals/chapters/12-entropy.tex)、[精确样本量](../paper/geometric-transversals/chapters/12-fixed-size.tex)、[共享覆盖](results.md#r16i) | 先定统计空间。几何项下清空整行且近似保矩，另一个证人可在附加维数条件下精确保矩并留下任意小残量。 |
+| 输入能否达到首项 | [类配额](results.md#r09q)、[矩分界](results.md#r09w) | 可达性在指定几何子族上实现，允许维数增长。对给定输入只给出必要条件。 |
+| 共同查询分布 | [先选分布](results.md#r12cl)、[均方根误差](results.md#r12ms)、[任意实权](results.md#r12sw) | 先定分布再选预算和样本。无界实权的匹配首项要求临界比例严格高于一半。 |
+| 有界秩预测 | [秩一比较](results.md#r14a)、[有限交换群](results.md#r14g)、[算术逆向](results.md#r14m) | 与乘积基准比较时允许假阳性。算术对齐及无假阳性返回保留素数域、全竖直标签与临界规模条件。 |
 | 三维球和同心球面 | [第 3 章](../paper/geometric-transversals/chapters/03-shallow.tex) | 支撑的层数和重门槛分别固定。 |
 | 三次包络与轴平行椭圆 | [第 4 章](../paper/geometric-transversals/chapters/04-lattice.tex)、[第 5 章](../paper/geometric-transversals/chapters/05-bucket.tex) | 第 4 章的 [23 个整数表](../lean/analysis/EpsNetsAnalysis/Transversals/Words/Catalogue.lean)覆盖长度至多五的三阶词，固定为 1 起的连续整数切换点时，系数界 13 由 ABCBC 达到。第 5 章同时控制形状数、跨度和中心线数时对允许列表取最坏值。预先给定形状表、凸边界及形状律时分别使用对应的证明。 |
 | 三点球迹与仿射三列 | [第 7 章](../paper/geometric-transversals/chapters/07-eleven.tex)、[七元三列](../paper/geometric-transversals/chapters/07-rosters.tex) | 十六点结论约束假设中的极值样本。两套七元三列坐标分别实现 45 和 46 条。任意布点的最优值仍待确定。 |

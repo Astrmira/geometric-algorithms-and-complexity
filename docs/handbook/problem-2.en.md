@@ -10,14 +10,14 @@ How many points, chosen anywhere in the plane, suffice to meet every convex set 
 
 ## Current bounds and the exponent test
 
-**Planar convex sets.** For $R=1/\varepsilon$ and $X=\log_2\log_2 R$, [Theorem 6.3](../../paper/geometric-transversals/geometric-transversals.pdf#page=101) and its [expanded proof](../../paper/geometric-transversals/geometric-transversals-expanded.pdf#page=142) give
+**Planar convex sets.** For $R=1/\varepsilon$ and $X=\log_2\log_2 R$, [Theorem 6.3](../../paper/geometric-transversals/geometric-transversals.pdf#page=102) and its [expanded proof](../../paper/geometric-transversals/geometric-transversals-expanded.pdf#page=143) give
 $$
  G(R)=\frac{(\log_2 R)^4}{X^\beta(\ln X)^\xi},\qquad
  R G(R)\ll f_2(R)\ll\frac{R^{3/2}}{\sqrt{\ln R}}.
 $$
 The [construction](../../notes/1811_three_growth_factors_for_the_planar_weak_net_lower_bound.md#english) gives $\beta\approx1.94007526$ and $\xi\approx3.88886508$. In an integer square of radius $2^b$ it gives $\Omega(R\min\{b,G(R)\})$ for $b\ge C\log R$. The [upper bound](../../notes/1707_a_square_root_logarithmic_saving_for_planar_weak_epsilon_nets.md#english) applies to every finitely supported planar probability. It uses an ordered table of approximate incidences and a [precision estimate](../../notes/1760_a_floor_in_the_local_matrix_weights_and_a_short_precision_bound.md#english) for a small graph.
 
-[Proposition 6.4](../results.en.md#r06dp) relates piercing to total halfplane depth. [Theorem 6.8](../../paper/geometric-transversals/geometric-transversals.pdf#page=116) characterizes each possible power $1<q\le3/2$. With $h=q/(q-1)$, the upper limiting exponent is at least $q$ precisely when, along a sequence $m\to\infty$, there are $m^{h+o(1)}$ sites and as many strictly concave chains, up to subpower factors. All degrees and row sizes must be $m^{1+o(1)}$ and the sum of the row depths at every point must be at most $m^{1+o(1)}$. The [ordered version](../../notes/1818_every_power_threshold_is_equivalent_to_a_sparse_table_of_concave_chains.md#english) adds restrictions on slopes and earlier incidences. The exponent remains open.
+[Proposition 6.4](../results.en.md#r06dp) relates piercing to total halfplane depth. [Theorem 6.8](../../paper/geometric-transversals/geometric-transversals.pdf#page=117) characterizes each possible power $1<q\le3/2$. With $h=q/(q-1)$, the upper limiting exponent is at least $q$ precisely when, along a sequence $m\to\infty$, there are $m^{h+o(1)}$ sites and as many strictly concave chains, up to subpower factors. All degrees and row sizes must be $m^{1+o(1)}$ and the sum of the row depths at every point must be at most $m^{1+o(1)}$. The [ordered version](../../notes/1818_every_power_threshold_is_equivalent_to_a_sparse_table_of_concave_chains.md#english) adds restrictions on slopes and earlier incidences. The exponent remains open.
 
 The equivalence tests both directions. Building the required chains would raise the lower bound. Excluding the tables at some $q<3/2$ would improve the upper exponent. Restrictions on a special model leave the general case open.
 

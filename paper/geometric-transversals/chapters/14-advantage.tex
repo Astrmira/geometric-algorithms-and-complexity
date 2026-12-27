@@ -1,0 +1,66 @@
+\section{How much can one sign predict?}\label{sec:rank-one}
+
+Theorem~\ref{thm:modular-inverse} extracts arithmetic structure from prediction. To isolate the role of rank, let $P$ be any probability on pairs of labels and $Q=\mu\otimes\pi$ a product probability on the same table. Let $A_k$ be the maximum absolute difference of acceptance probabilities under $P,Q$ for a real score of rank at most $k$, thresholded at zero with either fixed tie convention. In particular a rank-one score can test whether two signs agree.
+
+\begin{theorem}[Sharp comparison with rank one]\label{thm:advantage-rank}
+Write $\epsilon=A_1$. Then
+\[
+         A_2\ll\epsilon\ln(2/\epsilon),\qquad
+         A_k\ll_k\epsilon^{2/k}\quad(k\ge3),
+\]
+with value zero at $\epsilon=0$. Both orders are attained on finite tables even when $Q$ is uniform and the two marginals of $P$ agree with those of $Q$.
+\end{theorem}
+
+\begin{proof}
+\input{chapters/14-cutting}
+
+\lead{Matching finite tables}
+Set $m=k-2$, $M=10000L^3$, $n=(2L)!$ for integers $L\to\infty$. Use rows $(x,y)$ and columns $(j,c)$ with $x,j\in\{0,1/n,\ldots,(n-1)/n\}^m$ and $y,c\in\{0,1/M,\ldots,(M-1)/M\}$. Write $u=x\cdot j/(2m)$, taken as zero for $m=0$. Relative to uniform $Q$ put
+\[
+ \frac{P}{Q}=1+\frac1L\sum_{\ell\in\Lambda}\sin(2\pi\ell(y-c-u)),\qquad
+ \Lambda=\begin{cases}
+ \{1,\ldots,L\}&m=0,\\
+ \{L,\ldots,2L-1\}&m>0 .
+ \end{cases}
+\]
+This is nonnegative and averaging over either vertical coordinate leaves one. The score $y-c-u$ has rank at most $k$. The integral over its positive part in the unit square of vertical coordinates is, for each summand,
+\[
+ \int_u^1(1-v)\sin(2\pi\ell(v-u))\,dv
+     =\frac{1-u}{2\pi\ell}-\frac{\sin(2\pi\ell(1-u))}{(2\pi\ell)^2}
+     \ge 1/(20\ell).
+\]
+Here $u\le1/2$. Grid oscillation and boundary squares cost at most $(4\pi\ell+4)/M$. Thus the advantage is $\Omega(\ln L/L)$ for $k=2$ and $\Omega(1/L)$ otherwise.
+
+View $P/Q-1$ as an averaging operator between uniform $L^2$ spaces. The distinct signed vertical frequencies give orthogonal blocks, each with factor $1/(2L)$. For $m>0$ the remaining block is, up to conjugation, the tensor product of $m$ copies of
+\[
+ n^{-1}(\exp(-2\pi\mathrm i ab/N_\ell))_{0\le a,b<n},
+ \qquad N_\ell=2mn^2/\ell .
+\]
+Since $N_\ell$ is an integer at least $n$, Fourier orthogonality bounds the norm of each copy by $\sqrt{N_\ell}/n=\sqrt{2m/\ell}$. Thus the operator norm is $O_k(L^{-k/2})$, also for $m=0$. This bounds every rectangle discrepancy. A rank-one threshold event or its complement is a disjoint union of at most two rectangles. Hence $\epsilon=O_k(L^{-k/2})$, proving sharpness.
+\end{proof}
+
+\begin{corollary}[Vertical translations]\label{cor:vertical-advantage}
+Let $X,J$ be finite nonempty sets, $G$ a nontrivial finite abelian group and $h:X\times J\to G$ any map. Use uniform pairs as the baseline and uniform incidences $y=c+h(x,j)$ as the signal, taking every $y,c\in G$. For
+\[
+        \rho=\max_{\chi\ne1}\frac{\|(\chi(h(x,j)))_{x,j}\|_{2\to2}}
+                                            {\sqrt{|X||J|}}
+\]
+over additive characters, one has $\rho^2/\pi\le A_1\le\rho/2$. Consequently a fixed positive advantage at any bounded rank is equivalent to a fixed positive advantage at rank one and to a nonvanishing lower bound on $\rho$.
+\end{corollary}
+
+\begin{proof}
+Fourier expansion in $y,c$ gives the stated normalized blocks and a zero constant block. Both marginals agree, so a rectangle discrepancy is bounded by $\rho/4$ after centering its two indicators. This proves the upper bound.
+
+For an extremizing block let $Tb(x)=\mathbb E_j\chi(h(x,j))b(j)$ and take unit $L^2$ vectors with $Tb=\rho a$, $T^*a=\rho b$. Then $\rho\|b\|_\infty\le\mathbb E|a|$. Put $U=\overline{a(x)}\chi(y)/|a(x)|$ (use phase one at zeros) and $V=b(j)\overline{\chi(c)}/\|b\|_\infty$. The expectation difference of $UV$ is $\rho\mathbb E|a|/\|b\|_\infty\ge\rho^2$. For a uniform angle $\theta$ use row signs $\operatorname{sgn}\Re(e^{\mathrm i\theta}U)$ and column signs of conditional mean $\Re(e^{-\mathrm i\theta}V)$. Their expected product is $(2/\pi)\Re(UV)$ by integration. Accept equal signs and fix one realization. The equivalence follows from Theorem~\ref{thm:advantage-rank}.
+\end{proof}
+
+False positives matter here. In the prime field table a rectangle of true incidences with two rows can have only one column, since two distinct sites determine at most one line. A rank-one test without false positives therefore has recall at most $2/(p\min(q,b))$ for $q,b>1$.
+
+\lead{The critical sample revisited}
+For the same law as in Proposition~\ref{prop:law-spectrum}, let $P(i,F)=\nu(F)\mathbf1_F(i)/|F|$ and $Q(i,F)=\nu(F)/N$. Halfspace membership has threshold rank at most $D+1$ and advantage $1-(1+o(1))/R$. For fixed $D$, Theorem~\ref{thm:advantage-rank} and the two-rectangle description yield a set of labels $U$ and a family of queries $\mathcal A$ with
+\[
+ \left|\sum_{F\in\mathcal A}\nu(F)
+           \left(\frac{|F\cap U|}{|F|}-\frac{|U|}{N}\right)\right|
+               \ge c_D>0 .
+\]
+The label marginal is within $o(1)$ of uniform in total variation by Theorem~\ref{thm:common-query-law}. The advantage comes from dependence between the label and the query. It coexists with the average projection estimate \eqref{eq:trace-frame}.
