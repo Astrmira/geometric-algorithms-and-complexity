@@ -500,6 +500,7 @@ $$
 | [five_variable_gaussian_threshold.py](five_variable_gaussian_threshold.py) | 1809–1810　四列标量高斯阈值的定点盒、驻点排除和对数夹逼 |
 | [three_growth_factors_for_the_prefix_table.py](three_growth_factors_for_the_prefix_table.py) | 1811　三种切点尺度、轮换平方列、末层尺寸和改进的一般下界幂次 |
 | [weighted_intersections_for_rotating_markers.py](weighted_intersections_for_rotating_markers.py) | 1812–1813　单层外推码交叠、加权尾部原像及三槽联合编码的两种熵分解 |
+| [vector_gaussian_with_equal_shifted_covariances.py](vector_gaussian_with_equal_shifted_covariances.py) | 1814　共同移后精度下的五块消元、两次有理合同及谱配对 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
