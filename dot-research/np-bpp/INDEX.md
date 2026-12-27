@@ -94,3 +94,7 @@ These are correct scoped mechanisms, not a proof of a uniform quasi-polynomial a
 - [1352Z](2026-12-27T1352Z/README.md): actual direct activation release tokens, quadratic all-profile roof recourse, private protector/bijunctive chart; three independently replayed exact finite controls.
 
 - [1356Z](2026-12-27T1356Z/README.md): independently audited dynamic directed-SCC optimum pinning, defect-scaled exact private menu and perfect-graph backfill, raw low-cycle dual defect identity and root replay.
+
+## Further structural boundaries
+
+- [1400Z](2026-12-27T1400Z/README.md): actual connected logarithmic-girth primal-three-cover family with uniform dual fixed gap N/800 and low-cycle nonmaximality N/1600 for every PM and target; two independent audits, root physical repair replay. Conditional objective-neutral transport and honest affine private recourse boundary.
