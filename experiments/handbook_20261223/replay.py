@@ -129,7 +129,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "vector_gaussian_with_equal_shifted_covariances",
          "negative_precision_shrinkage_and_original_covariances",
          "depth_packing_and_ordered_sampling",
-         "vertical_ranks_and_paired_motions")
+         "vertical_ranks_and_paired_motions",
+         "pencil_depth_and_disjoint_rows")
 
 
 def main():
