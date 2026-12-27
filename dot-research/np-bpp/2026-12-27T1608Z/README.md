@@ -1,0 +1,5 @@
+# B2 / NP randomized quasi-polynomial research — 2026-12-27 16:08 UTC
+
+Six proof manuscripts and a five-file actual two-stock replay, plus root independent check. The independently checked N18 chain absorption, exact signed transfer-policy certificates, integral paid-row contraction, and raw source forest/graphic limitations are scoped, not universal. The compiler gauge proof distinguishes direct NAE acquisition on its favorable case and the formulation-specific initial parity obstruction; it is not a generic lower bound. The two predeclared B4 controls show near/UNKNOWN with improved residuals; no positive fixed-gap or universal SAT conclusion. Root independently replayed both stocks and matched 14 exact fields; every raw row was checked (CE 7→3, 11→7). Raw exact bytes and the replay are included; independently checked main transfer-bank bound was archived in 1559Z. Independent root seam enumeration checked all actual perfect matchings and all 32 closed-set dual assignments; all original rows and stated caveats retained.
+
+SHA256SUMS records the frozen exact bytes.
