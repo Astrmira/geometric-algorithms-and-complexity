@@ -1,0 +1,51 @@
+{
+  "actualSixDefectTruthTables": [
+    34952,
+    61440,
+    33825,
+    41120,
+    52224,
+    36873
+  ],
+  "spanDimension": 5,
+  "restrictionRanks": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "singleParity": {
+    "sum": 0,
+    "covers": 6
+  },
+  "individualMasks": [
+    {
+      "sum": 20,
+      "covers": 1
+    },
+    {
+      "sum": 28,
+      "covers": 0
+    }
+  ],
+  "spanOfTwo": {
+    "sum": 0,
+    "covers": 6
+  },
+  "greedyHalvingSteps": [
+    {
+      "before": {
+        "sum": 48,
+        "covers": 0
+      },
+      "after": {
+        "sum": 0,
+        "covers": 6
+      },
+      "uniformExpected": 24
+    }
+  ],
+  "allPass": true
+}
