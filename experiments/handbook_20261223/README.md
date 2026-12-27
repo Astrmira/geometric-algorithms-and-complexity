@@ -489,6 +489,7 @@ $$
 | [rotating_truncated_cube.py](rotating_truncated_cube.py) | 1779–1781　截断盒穷举及平方读数、轮换前缀、二元熵费用的有理区间 |
 | [two_readings_and_a_second_terminal_coupling.py](two_readings_and_a_second_terminal_coupling.py) | 1782–1784　同格两个读数、换末端配对与维数指数 3242/15921 |
 | [triangular_hashes_and_rotating_gaussian_prefixes.py](triangular_hashes_and_rotating_gaussian_prefixes.py) | 1785–1788　上三角投影联合概率、末层进位与三重对数幂次低于四 |
+| [six_cross_pairs_and_mixed_multiplicities.py](six_cross_pairs_and_mixed_multiplicities.py) | 1789–1790　交叉对缺额分解、条件熵和两个混合矩端点 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
