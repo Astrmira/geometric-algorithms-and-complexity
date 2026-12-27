@@ -1,0 +1,5 @@
+# B2 abstract exact-one research — 2026-12-27 21:59 UTC
+
+Conditional results only. Adaptive biased phase laws and finite-difference marginals concern a relaxed distribution, not a guaranteed physical satisfying word or a general SAT algorithm. The private-region price and signed-root objective are scoped to actual chart constraints. NAV's legal defect 72 is a fixed-chart result; it does not give a global fixed-gap lower bound. B4's productive pair-difference quotient is a parameterized conditional direction, not a uniform bound. Neither NP inclusion has been proved.
+
+C7: independently reran raw quotient NO replay, eight true reconstructed source patterns, and fixed 000 backfill. Independent direct original-row check: N40320, W13416, histogram [72,40248,0,0], D72. Input reconstruction is in 2104Z/raw and 2125Z/data. Exact NO uses earlier verified real kernel completeness; near witness does not establish a fixed-gap promise. C4 complete line relations and guarded nonlinear phase theorem, B4 private-diagonal constant-branch parameterized search and syndrome terminal are conditional, with no uniform small rank bound.

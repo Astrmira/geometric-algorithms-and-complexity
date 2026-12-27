@@ -1,0 +1,102 @@
+{
+  "count": {
+    "alias_members": 480,
+    "pair_classes_and_owners": 336,
+    "phase_components": 99,
+    "pins": 240,
+    "rank1_proofs": 144,
+    "signed_rows": 96,
+    "source_chart": 8
+  },
+  "exact_replay": {
+    "affine_dim_after_pins": 67,
+    "map_sha256": "da2e73b6d0d2591578cbd62283eb611966e863031c0038b0c07a14766508beb7",
+    "physical_raw_cover_verified": true,
+    "retained_dim": 112,
+    "retained_rank": 368,
+    "source_patterns": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "source_roots": [
+      67,
+      69,
+      177
+    ],
+    "status": "EXACT_NO_ALL_EIGHT_SOURCE_PATTERNS"
+  },
+  "independent_direct_row_check": {
+    "N": 40320,
+    "W": 13416,
+    "histogram": [
+      72,
+      40248,
+      0,
+      0
+    ],
+    "physical_bitword_sha256": "dfc392de1227b1dcfb046e1840b8d6dde35b1df474aceb972c17804dfb6a880f"
+  },
+  "raw_sha256": "245b0039dbb8920035325a2b6df1301152bd3a9b4e2c93c485093847a29d8b4e",
+  "scope": "Exact NO uses the earlier verified real quotient completeness; not fixed-positive-gap NO.",
+  "word_replay": {
+    "bad_quotient_rows": [
+      429,
+      600,
+      1280
+    ],
+    "physical_B": 72,
+    "physical_D": 72,
+    "physical_W": 13416,
+    "physical_bitword_sha256": "dfc392de1227b1dcfb046e1840b8d6dde35b1df474aceb972c17804dfb6a880f",
+    "physical_hist": {
+      "0": 72,
+      "1": 40248
+    },
+    "quotient_B": 3,
+    "quotient_D": 3,
+    "quotient_W": 559,
+    "quotient_hist": {
+      "0": 3,
+      "1": 1677
+    },
+    "quotient_selected_sha256": "4b5d924c2b2d2a8ea6dbbdd4a077986413c085d97e888510dbf319799ee2939d"
+  }
+}
