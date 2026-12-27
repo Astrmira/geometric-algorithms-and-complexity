@@ -1,0 +1,5 @@
+# B2 / NP randomized quasi-polynomial research — 2026-12-27 15:59 UTC
+
+Six scoped manuscripts. The B4 bank transfer theorem and moment calculation were independently checked by C4; a two-sided slack refinement gives a sharper conditional bound (independently checked by NAV). The edited directed color-repair manuscript is a separate revision, preserving the original 1555Z proof bytes; C4 passed its width-one argument and the clarification is recorded. Its integer-count extension is a conditional existence-equivalent flow/reachability scheme (including a width-two example). The native odd-signature quotient addendum depends on exact alias closure and separately verified full-repeat lift conditions. The supplemented graphic quotient proof gives a concrete rank-one/torsion-two carrier and fixed-size attachment search, not general recognition. No universal acquisition or universal NP randomized quasi-polynomial/poly-time result is established.
+
+SHA256SUMS records the frozen exact manuscript bytes.
