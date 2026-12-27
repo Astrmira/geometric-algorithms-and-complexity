@@ -59,3 +59,13 @@ The 8,400-variable replay validates one actual carrier and does not certify the 
 The linear-rank obstruction is specific to the current reduction's low-extra-rank output and the orientation rank method. It does not prove any lower bound on arbitrary NP algorithms. General NP inclusion remains unresolved.
 
 - [1300Z](2026-12-27T1300Z/README.md): pre-repair rank-light entropy and proposed rank-controlled girth repair joint distribution; exact tight score-group face recognition, reserve-menu probability, actual factor redundancy. The post-repair proof remains under independent final audit.
+
+## Further verified progress through 13:08 UTC
+
+The owner-free rank-zero orientation recognition now has independent full proof review and two independent exact XOR control implementations. The proposed post-repair rank-light lemma in the 1300Z batch subsequently passed full independent review; combined with the separate all-word gap event on the same typed random lift it preserves low extra kernel rank through physical highgirth repairs. This remains a reduction/chart theorem, not a SAT-solving theorem.
+
+- [1308Z](2026-12-27T1308Z/README.md): deterministic raw heavy-normal frequency quotient recovery on the accepted rank-light distribution; exact source reconstruction; conditional sampled parity directional near projection and exact small-excess residual methods.
+
+No universal NP inclusion yet.
+
+- [1312Z](2026-12-27T1312Z/README.md): audited all-target fiber constancy and conditional ultranear exact amplification; inherited orientation reserve-cycle norm obstruction; global source local allocation limitation and exact parity quota rank interpolation.
