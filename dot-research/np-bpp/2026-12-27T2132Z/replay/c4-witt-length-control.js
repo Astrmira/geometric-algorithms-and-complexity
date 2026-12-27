@@ -1,0 +1,7 @@
+// Exhaustive finite F2 quadratic-form product-length verification on r=3 and r=4.
+function run(){const out=[];for(let r of [3,4]){const coords=[];for(let i=0;i<r;i++)for(let j=i;j<r;j++)coords.push([i,j]);let D=coords.length,all=1<<D;function prod(a,b){let q=0;for(let k=0;k<D;k++){let [i,j]=coords[k],x=((a>>i)&1)*((b>>j)&1);if(i!==j)x^=((a>>j)&1)*((b>>i)&1);q|=x<<k}return q}const P=new Set();for(let a=0;a<1<<r;a++)for(let b=0;b<1<<r;b++)P.add(prod(a,b));let dist=Array(all).fill(99),queue=[0];dist[0]=0;for(let i=0;i<queue.length;i++){let a=queue[i];for(const b of P){let q=a^b;if(dist[q]===99){dist[q]=dist[a]+1;queue.push(q)}}}
+function value(q,x){let v=0;for(let k=0;k<D;k++){let [i,j]=coords[k];if((q>>k)&1)v^=((x>>i)&1)&((x>>j)&1)}return v}
+function prediction(q){let rad=[];for(let x=0;x<1<<r;x++){let yes=true;for(let j=0;j<r;j++)if(value(q,x^(1<<j))^value(q,x)^value(q,1<<j)){yes=false;break}if(yes)rad.push(x)}let k=(r-Math.log2(rad.length))/2;if(rad.some(v=>value(q,v)))return k+1;if(k===0)return 0;let zeros=0;for(let x=0;x<1<<r;x++)zeros+=1-value(q,x);let split=zeros===2**(r-1)+2**(r-k-1);return k+(split?0:1)}
+let hist={};for(let q=0;q<all;q++){let pred=prediction(q);if(pred!==dist[q])throw Error("Witt length");hist[pred]=(hist[pred]||0)+1}out.push({r,forms:all,products:P.size,hist})}return {out,scope:"finite complete F2 quadratic forms exact product length; not raw D4 or over extension field proof"}
+}
+run()
