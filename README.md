@@ -6,18 +6,18 @@
 
 从向量检索出发，给定一个点集，最少需要多少条边，才能从任意起点沿距离严格下降的路径到达每个目标？固定起点后，每条备选边都能覆盖一组目标。怎样命中这些集合，连接了严格导航、几何横截与组合优化。
 
-**[Geometric Transversals across Scales](paper/geometric-transversals/README.md) · v5**　全书 19 章、四个附录。主版 568 页，详版 892 页。只下载一份时，选详版即可离线阅读完整推导。附录 B、C、D 的三个压缩包收在 PDF 附件面板中，分别提供程序和原始证书、Lean 源码、研究笔记与索引。
+**[Geometric Transversals across Scales](paper/geometric-transversals/README.md) · v5**　全书 19 章、四个附录。主版 582 页，详版 905 页。只下载一份时，选详版即可离线阅读完整推导。附录 B、C、D 的三个压缩包收在 PDF 附件面板中，分别提供程序和原始证书、Lean 源码、研究笔记与索引。
 
 ## 从数学问题开始
 
 | 问题 | 目前知道什么 | 从哪里读 |
 | --- | --- | --- |
-| [第 2 问 · 凸集弱网](docs/handbook/problem-2.md) | 平面上下界的主幂仍有差距。严格凹链上的等价判据可用于研究两端。 | [定理 6.3](paper/geometric-transversals/geometric-transversals.pdf#page=101) · [详证](paper/geometric-transversals/geometric-transversals-expanded.pdf#page=142) · [定理 6.8](paper/geometric-transversals/geometric-transversals.pdf#page=116) |
-| [第 7 问 · 单形切割](docs/handbook/problem-7.md) | 每个固定维数 $d\ge3$ 都有满足所求大小界的切割。构造时间另论。 | [定理 17.4](paper/geometric-transversals/geometric-transversals.pdf#page=402) |
+| [第 2 问 · 凸集弱网](docs/handbook/problem-2.md) | 平面上下界的主幂仍有差距。严格凹链上的等价判据可用于研究两端。 | [定理 6.3](paper/geometric-transversals/geometric-transversals.pdf#page=102) · [详证](paper/geometric-transversals/geometric-transversals-expanded.pdf#page=143) · [定理 6.8](paper/geometric-transversals/geometric-transversals.pdf#page=117) |
+| [第 7 问 · 单形切割](docs/handbook/problem-7.md) | 每个固定维数 $d\ge3$ 都有满足所求大小界的切割。构造时间另论。 | [定理 17.4](paper/geometric-transversals/geometric-transversals.pdf#page=416) |
 | [第 8、9 问 · 频率估计](docs/handbook/README.md) | 绝对近似已有紧阶。相对近似按手册定义有反例，直接计数版有正面结论。 | [绝对近似](docs/results.md#r10b) · [相对近似](docs/results.md#r03n) |
-| [严格导航](docs/model.md) | 平面无向边预算即使没有距离平局仍强 NP 完全。 | [定理 19.5](paper/geometric-transversals/geometric-transversals.pdf#page=419) |
+| [严格导航](docs/model.md) | 平面无向边预算即使没有距离平局仍强 NP 完全。 | [定理 19.5](paper/geometric-transversals/geometric-transversals.pdf#page=433) |
 
-[手册九问](docs/handbook/README.md) · [按研究主题读全书](docs/README.md#研究问题与主要结论) · [17 组开放方向](docs/frontiers.md) · [234 项断言的双版页码](docs/pages.tsv)
+[逆定理导读](paper/geometric-transversals/geometric-transversals.pdf#page=7) · [手册九问](docs/handbook/README.md) · [按研究主题读全书](docs/README.md#研究问题与主要结论) · [17 组开放方向](docs/frontiers.md) · [247 项断言的双版页码](docs/pages.tsv)
 
 ## 按用途阅读
 
@@ -29,4 +29,4 @@
 
 ## 版本与引用
 
-[v5 仓库快照](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/1f1938df8759b1ba22194a8904923fd0293b3c0d68866d6639d71ac1b42533ae)尚未在 Zenodo 发布。引用 v5 请注明提交号和定理编号。[Zenodo v4](https://doi.org/10.5281/zenodo.25499008)及[历次归档](https://doi.org/10.5281/zenodo.25147505)只对应各自收录的结果。[发布材料](publications/README.md) · [引用格式](docs/citation.md)
+[v5 仓库快照](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800)尚未在 Zenodo 发布。引用 v5 请注明提交号和定理编号。[Zenodo v4](https://doi.org/10.5281/zenodo.25499008)及[历次归档](https://doi.org/10.5281/zenodo.25147505)只对应各自收录的结果。[发布材料](publications/README.md) · [引用格式](docs/citation.md)

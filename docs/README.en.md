@@ -6,7 +6,7 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 Can every site reach every target by strictly decreasing its distance at each step? For one source, each candidate neighbor covers the targets it improves. The geometry determines the available sets. This leads to two related questions. How small can a transversal be, and how well do fractional and semidefinite relaxations predict its size?
 
-**[Geometric Transversals across Scales](../paper/geometric-transversals/README.md) · v5** spans 19 chapters and four appendices. The main edition has 568 pages. For offline reading, download the 892-page expanded edition. It includes the full derivations. Its PDF attachments for Appendices B, C and D contain the programs and original certificates, Lean sources, and research notes.
+**[Geometric Transversals across Scales](../paper/geometric-transversals/README.md) · v5** spans 19 chapters and four appendices. The main edition has 582 pages. For offline reading, download the 905-page expanded edition. It includes the full derivations. Its PDF attachments for Appendices B, C and D contain the programs and original certificates, Lean sources, and research notes.
 
 ## Reading paths
 
@@ -15,8 +15,8 @@ Can every site reach every target by strictly decreasing its distance at each st
 - **[Problem 8](results.en.md#r10b)** has a sharp rate. **[Problem 9](results.en.md#r03n)** has a negative answer under the handbook definition and a positive one under direct trace counting.
 - **[Navigation](results.en.md#r19c)** leads to strong NP-completeness in the plane, even [without distance ties](results.en.md#r19cp).
 
-For other topics see the [chapter guide](reading.en.md), the [opening survey](../paper/geometric-transversals/resolutions.tex) and the [open questions](frontiers.md). Use the [page concordance](pages.tsv) to locate 234 statements in both editions.
+See the [guide to the inverse theorems](../paper/geometric-transversals/geometric-transversals.pdf#page=7) for the order of choice in estimation and covering. For other topics see the [chapter guide](reading.en.md), the [opening survey](../paper/geometric-transversals/resolutions.tex) and the [open questions](frontiers.md). Use the [page concordance](pages.tsv) to locate 247 statements in both editions.
 
 From the repository root, `python -B -X utf8 docs/catalog.py --find 1818 R06DX H2DP` locates a note, a statement and a computation. The output uses Chinese descriptions and repository paths.
 
-The [v5 repository snapshot](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/1f1938df8759b1ba22194a8904923fd0293b3c0d68866d6639d71ac1b42533ae) has no Zenodo release. Cite the commit and theorem number for v5. The [v4 archive](https://doi.org/10.5281/zenodo.25499008) and [earlier releases](https://doi.org/10.5281/zenodo.25147505) have their own contents and page numbers.
+The [v5 repository snapshot](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800) has no Zenodo release. Cite the commit and theorem number for v5. The [v4 archive](https://doi.org/10.5281/zenodo.25499008) and [earlier releases](https://doi.org/10.5281/zenodo.25147505) have their own contents and page numbers.
