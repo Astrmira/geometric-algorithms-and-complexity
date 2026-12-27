@@ -6,7 +6,7 @@
 
 | 引用对象 | 稳定入口 | 附加定位 |
 |---|---|---|
-| 专著第五版，2026-12-27 | [Git 提交 `10750d1a6392`](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800) | 仓库版 `v5`，尚未在 Zenodo 发布。主版 582 页，详版 905 页，参见[247 项断言的双版页码](pages.tsv)。 |
+| 专著第五版，2026-12-27 | [10.5281/zenodo.25692010](https://doi.org/10.5281/zenodo.25692010) | 版本 `v5`，[提交 `10750d1a6392`](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800)。主版 582 页，详版 905 页，参见[247 项断言的双版页码](https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800/docs/pages.tsv)。 |
 | 专著第四版，2026-12-22 | [10.5281/zenodo.25499008](https://doi.org/10.5281/zenodo.25499008) | 版本 `v4`。主版 485 页，完整版 705 页，参见[172 项陈述的页码对照](../publications/zenodo/v4/pages.tsv)。 |
 | 专著第三版，2026-12-15 | [10.5281/zenodo.25242533](https://doi.org/10.5281/zenodo.25242533) | 版本 `v3`，取材提交 `d43c0e7`。请注明主版或完整版，参见[两版页码对照](../publications/zenodo/v3/pages.tsv)。 |
 | 专著第二版，2026-12-14 | [10.5281/zenodo.25160343](https://doi.org/10.5281/zenodo.25160343) | 版本 `2026-12-14.851f2ad`，171 页正文及当期资料包。 |
@@ -17,6 +17,24 @@
 | 综合稿与形式证明 | [综合稿目录](../paper/geometric-transversals/README.md) · [Lean 逐章对照](../lean/analysis/checks/Transversals.md) | 找到实际包含该陈述的文件和版本。综合稿来自首版之后，不给综合稿套用首版 DOI。 |
 
 对 115 点例子，可写“Note 43, Theorem 1, second row”，笔记 52 和 `BridgeWitness.fixed_eight` 给出下界，`FiniteScale.one_fifteen` 在同一样本上证明两个最优值及其比。若要引用 $H(N,3)$ 的普遍上界，请定位[第 7 章](../paper/geometric-transversals/chapters/07-eleven.tex)。六点仿射相关给出 $N\ge6$ 时的 $N-3$ 上界，十一点障碍给出 $N\ge11$ 时的 $N-4$ 上界。[整数复算](../paper/geometric-transversals/checks/verify_small_traces.py)核对的是达到这两档上界的有限样本。若引用新版 82m+1 的三维导航构造，应定位第 17 章与 `Cluster.integer`，旧版 47 的证书使用不同数量的辅助点。
+
+## 第五版专著
+
+Xu Cao, Wenxuan Xiao, and Wenrui Zhao. *Geometric Transversals across Scales: Strong ε-Nets, Polytope Facets, and Navigable Graphs*. Version v5. Zenodo, 2026. [DOI](https://doi.org/10.5281/zenodo.25692010)
+
+[主版、详版、索引与源码](../publications/zenodo/v5/README.md)共用第五版 DOI。引用定理时请写明版本、定理编号和所读 PDF 的页码。手册第 7 问见定理 17.4（R17Z），主版第 416 页、详版第 717 页。逆定理导读在两版第 7 页，共同查询分布见定理 12.8（R12CL），主版第 283 页、详版第 528 页。第 2 问的一般紧阶仍未确定。
+
+```bibtex
+@misc{cao_xiao_zhao_2026_25692010,
+  author = {Cao, Xu and Xiao, Wenxuan and Zhao, Wenrui},
+  title = {Geometric Transversals across Scales: Strong {$\varepsilon$}-Nets, Polytope Facets, and Navigable Graphs},
+  year = {2026},
+  publisher = {Zenodo},
+  version = {v5},
+  doi = {10.5281/zenodo.25692010},
+  url = {https://doi.org/10.5281/zenodo.25692010}
+}
+```
 
 ## 第四版专著
 
@@ -78,6 +96,6 @@ Xu Cao, Wenxuan Xiao, and Wenrui Zhao. *Geometric Algorithms and Complexity: Str
 
 工作区总稿有[正文与详细推导两个入口](proof-sources.md)。建议同时记下取用版本、章节、定理名和[逐项证据编号](results.md)。长证明会改变后续引理和页码。原始计算的提交号只标记其输入，引用加强后的结论时还要指向包含补证的版本。
 
-**v5 仓库版（2026-12-27）** 的[双版页码](pages.tsv)覆盖 247 项断言，主版 582 页，详版 905 页。引用平面弱网的定理 6.3、主幂判据 6.8、切割定理 17.4 或平面无平局构造时，请同时给出实际使用的 Git 提交号和版本。第四版 DOI 仅对应第四版归档，v5 尚未在 Zenodo 发布。
+第五版之后的修订请另附取用的 Git 提交号。各版 DOI 只对应其已归档的文件。
 
 独立稿的题名、作者和版本由该稿决定。对于尚无公开标识的版本，在内部复核时记录提交号、路径与声明名。若后来获得单独标识，引用实际使用的论文或档案版本。首次发布的日期和文件指纹只能说明当时有哪些文本可供核查。

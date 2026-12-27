@@ -2,6 +2,8 @@
 
 [总仓](../../README.md) · [发布范围](../../docs/publication-scope.md) · [读者如何引用](../../docs/citation.md) · [全部核验步骤](../../docs/verification.md)
 
+[第五版](https://doi.org/10.5281/zenodo.25692010) 收录 582 页主版、905 页详版、双语索引和编译源码包。详版内嵌附录 B、C、D 的三份材料。[归档说明](v5/README.md)列出四个文件的下载地址与校验值。[双版页表](https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800/docs/pages.tsv)定位 247 项陈述。
+
 [第四版](https://doi.org/10.5281/zenodo.25499008) 提供 485 页主版、705 页完整版和一个离线资料包。按 [v4 构建说明](v4/README.md)核对三份文件的摘要，按[页码对照](v4/pages.tsv)在两版中定位 172 项陈述。查证具体结果时，可以将[取材清单](v4/inputs.tsv)与包内的中英文导读合用。
 
 [第三版](https://doi.org/10.5281/zenodo.25242533) 使用 [v3 构建入口](v3/README.md)，包含 291 页主版、440 页完整版及一份资料包。两版选用同一提交 `d43c0e7`。查阅具体声明时，请对照[页码表](v3/pages.tsv)。
@@ -54,4 +56,4 @@ python -X utf8 -B publications/zenodo/build.py --out ../gac-zenodo-20261214
 
 ## Zenodo 上的版本关系
 
-[首版档案](https://doi.org/10.5281/zenodo.25147506)、[第二版](https://doi.org/10.5281/zenodo.25160343)、[第三版](https://doi.org/10.5281/zenodo.25242533)和[第四版](https://doi.org/10.5281/zenodo.25499008)共用[系列标识](https://doi.org/10.5281/zenodo.25147505)。后续更新沿用该系列的 **New version** 操作。每版分别检查文件、默认预览、作者与单位、摘要、许可、关联工作和发布日期，保留原版本记录。详见 [Zenodo 版本说明](https://help.zenodo.org/docs/deposit/manage-versions/)。
+[首版档案](https://doi.org/10.5281/zenodo.25147506)、[第二版](https://doi.org/10.5281/zenodo.25160343)、[第三版](https://doi.org/10.5281/zenodo.25242533)、[第四版](https://doi.org/10.5281/zenodo.25499008)和[第五版](https://doi.org/10.5281/zenodo.25692010)共用[系列标识](https://doi.org/10.5281/zenodo.25147505)。后续更新沿用该系列的 **New version** 操作。每版分别检查文件、默认预览、作者与单位、摘要、许可、关联工作和发布日期，保留原版本记录。详见 [Zenodo 版本说明](https://help.zenodo.org/docs/deposit/manage-versions/)。

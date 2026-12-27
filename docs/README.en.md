@@ -19,4 +19,4 @@ See the [guide to the inverse theorems](../paper/geometric-transversals/geometri
 
 From the repository root, `python -B -X utf8 docs/catalog.py --find 1818 R06DX H2DP` locates a note, a statement and a computation. The output uses Chinese descriptions and repository paths.
 
-The [v5 repository snapshot](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800) has no Zenodo release. Cite the commit and theorem number for v5. The [v4 archive](https://doi.org/10.5281/zenodo.25499008) and [earlier releases](https://doi.org/10.5281/zenodo.25147505) have their own contents and page numbers.
+Cite [Zenodo v5](https://doi.org/10.5281/zenodo.25692010) with the edition and theorem number. The [two PDFs](https://zenodo.org/records/25692010) match [commit `10750d1a6392`](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800). See the [file checksums](../publications/zenodo/v5/README.md) and [earlier releases](https://doi.org/10.5281/zenodo.25147505).

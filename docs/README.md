@@ -65,7 +65,7 @@ python -B -X utf8 docs/catalog.py --find 1818 R06DX H2DP C1
 
 ## 版本与引用
 
-[v5 仓库快照，2026-12-27](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800) 收录 582 页主版与 905 页详版，两个版本共用[247 项断言的页码表](pages.tsv)。详版把证明所用的原始材料收在[附录 B、C、D](../paper/geometric-transversals/README.md)的三个 PDF 附件中。复算和 Lean 重放还需相应环境。
+[Zenodo v5，2026-12-27](https://doi.org/10.5281/zenodo.25692010) 收录 582 页主版与 905 页详版，两个版本共用[247 项断言的页码表](https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800/docs/pages.tsv)。详版把证明所用的原始材料收在[附录 B、C、D](../paper/geometric-transversals/README.md)的三个 PDF 附件中。复算和 Lean 重放还需相应环境。
 
 [Zenodo v4，2026-12-22](https://doi.org/10.5281/zenodo.25499008) 收录 485 页主版、705 页完整版和离线资料包。两版在相同章节给出手册第 8、9 问的解答和第 2、7 问的部分结果。[172 项陈述的页码对照](../publications/zenodo/v4/pages.tsv)同时列出定理编号、印刷页码和 PDF 页码。[引用格式](citation.md)附有 BibTeX 和定理 19.5 的定位示例。
 

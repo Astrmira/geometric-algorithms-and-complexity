@@ -2,7 +2,7 @@
 
 [总仓](../README.md) · [证据表](../docs/results.md) · [版本与引用](../docs/citation.md) · [发布前的重叠核对](../docs/publication-scope.md)
 
-## 专著 v5 · 仓库版
+## 专著 v5 · [Zenodo 归档](https://doi.org/10.5281/zenodo.25692010)
 
 **[Geometric Transversals across Scales](geometric-transversals/geometric-transversals.pdf)**\
 *Strong ε-Nets, Polytope Facets, and Navigable Graphs*

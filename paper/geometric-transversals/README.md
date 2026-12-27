@@ -1,12 +1,12 @@
 # Geometric Transversals across Scales
 
-**v5** · 2026-12-27 · 仓库版
+**v5** · 2026-12-27 · [Zenodo DOI](https://doi.org/10.5281/zenodo.25692010)
 
 *Strong ε-Nets, Polytope Facets, and Navigable Graphs*
 
 Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
-本目录保存第五版书稿，尚未在 Zenodo 发布。引用结果请先查[逐项证据](../../docs/results.md)和[量词范围](../../lean/analysis/checks/Transversals.md)。[Zenodo 第四版](https://doi.org/10.5281/zenodo.25499008)的[归档说明](../../publications/zenodo/v4/README.md)列出文件校验值、两版页码和复核步骤。[第三版](https://doi.org/10.5281/zenodo.25242533)对应提交 `d43c0e7`。[历次版本](https://doi.org/10.5281/zenodo.25147505)分别保留当时的原件。引用后续工作区改动时请另附提交号。
+[第五版归档](../../publications/zenodo/v5/README.md)提供两版 PDF、源码包、双语索引及文件校验值。引用结果请先查[逐项证据](../../docs/results.md)和[量词范围](../../lean/analysis/checks/Transversals.md)。[Zenodo 第四版](https://doi.org/10.5281/zenodo.25499008)的[归档说明](../../publications/zenodo/v4/README.md)列出文件校验值、两版页码和复核步骤。[第三版](https://doi.org/10.5281/zenodo.25242533)对应提交 `d43c0e7`。[历次版本](https://doi.org/10.5281/zenodo.25147505)分别保留当时的原件。引用后续工作区改动时请另附提交号。
 
 本次编译的[主版](geometric-transversals.pdf)为 582 页，[详版](geometric-transversals-expanded.pdf)为 905 页。[双版页码表](../../docs/pages.tsv)从编译结果生成，覆盖 247 项断言。手册第 2 至 9 问见[书首](resolutions.tex)。第 17 章已解决第 7 问的存在性问题。第 2 问的一般紧阶和第 6 问的三维加强版仍开放。
 

@@ -29,7 +29,7 @@ The [earlier inventory](absorption.tsv) and [collaboration records](../experimen
 
 ## Versions
 
-The [v5 snapshot](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800) contains the 582-page main edition and the 905-page expanded edition. Its [247 statements](pages.tsv) have matching identifiers across the two editions. The expanded PDF carries the source materials for Appendices B, C and D as three ZIP attachments.
+The [Zenodo v5 archive](https://doi.org/10.5281/zenodo.25692010) contains the 582-page main edition and the 905-page expanded edition. Its [247 statements](https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800/docs/pages.tsv) have matching identifiers across the two editions. The expanded PDF carries the source materials for Appendices B, C and D as three ZIP attachments.
 
 [Zenodo v4](https://doi.org/10.5281/zenodo.25499008) includes the 485-page main edition, the 705-page expanded edition and an offline archive. Both editions solve Handbook Problems 8 and 9 and give partial results for Problems 2 and 7. The [v4 concordance](../publications/zenodo/v4/pages.tsv) locates 172 statements in both PDFs. The [release guide](../publications/zenodo/v4/README.md) lists file checksums and instructions for reproducing this version.
 

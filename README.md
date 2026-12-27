@@ -29,7 +29,7 @@
 
 ## 版本与引用
 
-[v5 仓库快照](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800)尚未在 Zenodo 发布。引用 v5 请注明提交号和定理编号。[Zenodo v4](https://doi.org/10.5281/zenodo.25499008)及[历次归档](https://doi.org/10.5281/zenodo.25147505)只对应各自收录的结果。[发布材料](publications/README.md) · [引用格式](docs/citation.md)
+[Zenodo v5](https://doi.org/10.5281/zenodo.25692010) · [书稿快照 `10750d1a6392`](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/10750d1a6392c1c0eb54522399099e4903d53645d5b5697fdd13080c9df41800) · [归档文件与校验值](publications/zenodo/v5/README.md) · [引用格式](docs/citation.md) · [历次归档](https://doi.org/10.5281/zenodo.25147505)
 
 ## dot 分支的 B2 研究支线
 
