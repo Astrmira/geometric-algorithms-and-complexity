@@ -1,0 +1,126 @@
+{
+  "results": [
+    {
+      "L": 1,
+      "YES": false,
+      "block_support_defects": [
+        1
+      ],
+      "block_support_sizes": [
+        3566
+      ],
+      "defect": 1,
+      "exact_DP": 1,
+      "m": 12630,
+      "n": 7578,
+      "proper_distinct_balanced_connected": true,
+      "raw_sha256": "91c17065ded1f078006712ffbb6138c4d5d5ec0b1cabe7532663167e3213103e",
+      "right_endpoint_tables": [
+        {
+          "00": 1,
+          "01": 1,
+          "10": 2,
+          "11": 1
+        }
+      ],
+      "supports_disjoint": true
+    },
+    {
+      "L": 1,
+      "YES": true,
+      "block_support_defects": [
+        0
+      ],
+      "block_support_sizes": [
+        3566
+      ],
+      "defect": 0,
+      "exact_DP": 0,
+      "m": 12630,
+      "n": 7578,
+      "proper_distinct_balanced_connected": true,
+      "raw_sha256": "1e829e33346702b477620f4ee2c04c083ec7ba5005c4fccbe2859102b594a337",
+      "right_endpoint_tables": [
+        {
+          "00": 0,
+          "01": 1,
+          "10": 1,
+          "11": 2
+        }
+      ],
+      "supports_disjoint": true
+    },
+    {
+      "L": 2,
+      "YES": false,
+      "block_support_defects": [
+        1,
+        1
+      ],
+      "block_support_sizes": [
+        3566,
+        3566
+      ],
+      "defect": 2,
+      "exact_DP": 2,
+      "m": 25350,
+      "n": 15210,
+      "proper_distinct_balanced_connected": true,
+      "raw_sha256": "6573d4ace7aaee474aeb14e90c038045f16c1812ec752b3787759eaa671013dd",
+      "right_endpoint_tables": [
+        {
+          "00": 1,
+          "01": 1,
+          "10": 2,
+          "11": 1
+        },
+        {
+          "00": 2,
+          "01": 2,
+          "10": 3,
+          "11": 2
+        }
+      ],
+      "supports_disjoint": true
+    },
+    {
+      "L": 2,
+      "YES": true,
+      "block_support_defects": [
+        0,
+        0
+      ],
+      "block_support_sizes": [
+        3566,
+        3566
+      ],
+      "defect": 0,
+      "exact_DP": 0,
+      "m": 25350,
+      "n": 15210,
+      "proper_distinct_balanced_connected": true,
+      "raw_sha256": "80fc7f2d3b8b7cbf0a5eb207ce684b86be6befcb76cce7bd8e9300f5a4317931",
+      "right_endpoint_tables": [
+        {
+          "00": 0,
+          "01": 1,
+          "10": 1,
+          "11": 2
+        },
+        {
+          "00": 0,
+          "01": 1,
+          "10": 1,
+          "11": 2
+        }
+      ],
+      "supports_disjoint": true
+    }
+  ],
+  "six_active_interval_table": {
+    "00": 1,
+    "01": 1,
+    "10": 1,
+    "11": 1
+  }
+}
