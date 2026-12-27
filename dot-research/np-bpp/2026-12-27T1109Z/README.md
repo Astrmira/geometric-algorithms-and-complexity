@@ -1,0 +1,15 @@
+# Required matching refinements and actual extra-slot head rechart
+
+The source-only two-row activation can be modeled exactly by two required owner nodes with an OFF pair. With fixed receiver profiles, the global direct backend reproduced the old N396 raw fixture: Q=-8 without receiver activation and Q=-9 with it, both exact original words. The paid fake-ingress majorizer is safe relative to a tight model reference but not automatically monotone in the true physical objective: N396 paid tie leaves one actual defect even though the no-miss model achieved zero; fixed d3 prepay on N75 stalls at one defect despite exact satisfiability. Direct replay independently matches the frozen result exactly using the existing N396 raw and N75 negative-control raw from batches 2026-12-27T1037Z and 2026-12-27T1045Z.
+
+On the fixed Q2003 B8 plateau (same source recipe and B8 word in batch 2026-12-27T1056Z), the designated-extra mincost matching cost is b=1036, actual false-head matching deficit39. All eight obtained root closures are actually clean; every trial repairs one old bad row and loses zero, deterministic best B7. Root independently regenerated every original row and checked every root word: 80,120 row evaluations, exact agreement. The previous two-method B6 word remains the better incumbent. Matching and reduced-cost certificates are provided; root's separate row-verification script does not re-solve the mincost matching.
+
+No general fixed-gap inclusion claimed.
+
+Fixed B6 soft-deletion lower-credit test: exact mincut 26,617, integer optimum 5,919, selects all 6,009 variables for deletion with zero reward-row footprints and no retained tree candidate, hence B6→6 unchanged. Root replay verifies all numerical fields and complete unchanged word. The independently proved Rado contraction/soft boundary submodular credit theorem is not invalidated by the coarse lower-credit backend's failure.
+
+On original fixed B6 the Hall-all-three auxiliary matching selects a pseudoforest with cycle rank10 (previous greedy chose 235); same L5 small-tree DP gives six positive trials, three compatible actual trees, true gain3 and B3. This is a different fixed backend on the same adaptive control, not an independent blind sample.
+
+The fixed covered-row exchange shortest-path backend genuinely improved B6→5 (two flips) and identical continuation B5→4→3→3 with no further positive chosen path. Root independently checks the B6 and B5 full original words. The equal-mincost protected-root replacement with canonical saturating true matching is vacuous as a nonlocal mechanism; the covered-row exchange is different. Each exit uses only one deterministic lex-minimum path; no claim about all paths.
+
+Actual bipartite mixed-region two-extreme Hall completion theorem is accompanied by the fixed K2,3-based N135 base fixture (three low regions). Both raw and result files replay byte-identically after portable path normalization: 1,024 parity words, 138,240 actual row checks, 72 exact words, all three real mandatory-boundary region extremes feasible. General high-girth statement depends on the earlier lift theorem.
