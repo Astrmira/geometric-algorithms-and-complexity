@@ -1,0 +1,29 @@
+# Exact Set Cover in an arbitrary one-signal guarded-pod layout
+
+This is an exact finite combinatorial reduction and a boundary of the general layout optimization problem. It is not a fixed-gap reduction, a logarithmic-girth native construction, or evidence about general solver running time. The positive incidence-frontier DP is separate.
+
+## Local factors and physical accounting
+
+Use the previously verified balanced exact-five occurrence completion and guarded odd-cycle pod. A pod on an odd cycle of length ell has K=2ell original proper ternary rows, two opposite inequality clauses per cycle edge, each with the same guard. Expose each of the K guard occurrences as its own physical signal copy. Private cycle root occurrences may also be inconsistent in the completion. Nevertheless the exact minimum local physical defect for fixed guard-copy bits is one when all guard literals are false, and zero otherwise.
+
+Indeed, if all guard literals are false, satisfying all pod semantic clauses and all private alias links would imply an odd cycle of pairwise inequalities, impossible. Conversely, alternate along the path after cutting one cycle edge; the two phases make either one of the two rows on that edge false, so any enabled guard can hide the only defect. If no guard is enabled, exactly one defect is realized. This upper witness keeps every private root uniform. The lower includes arbitrary private cheating, and all such rows are locally owned. Signal alias links are independent padded implication pairs: their exact minimum cost is one per disagreement (and zero otherwise). Fillers can be satisfied by uniform auxiliary choices. Thus the actual physical optimum equals the minimum over signal-copy words of the number of adjacent disagreements plus the number of pods without a correct occurrence. No original semantic consistency assumption is made.
+
+## Reduction
+
+Take a nonempty unweighted Set Cover universe U and m nonempty indexed sets whose union is U; let q=B=2m+1. Choose an even K=2ell, ell odd, with K at least max(6,m), and K=O(m+1). For each element e create q distinct private positive pods of size K, each requiring at least one signal occurrence equal to one. For each such pod put one exposed occurrence into each interval I_j with e belonging to set j; put its remaining K-deg(e) occurrences in any one such interval. All private pod roots are fresh.
+
+Create m+1 guard blocks G_0,...,G_m, each with B distinct negative pods of size six, requiring at least one zero. Place all six occurrences of each negative pod in its own guard block. Order the occurrence copies of the single common semantic signal along one physical equality path as G_0,I_1,G_1,...,I_m,G_m. Within blocks use any fixed order. All original semantic clauses are proper, despite sharing the semantic signal across pods; all pod cycle vertices are fresh. In the final physical completion every exposed occurrence gets its own copy.
+
+If a set cover of size k is given, set all copies in its intervals to one and all other copies to zero. Each positive pod is enabled and every guard block has a zero. At most two transitions per chosen interval, in fact exactly two because intervening guard blocks are nonempty. All local witnesses extend, giving physical cost 2k. In particular OPT_phys <= 2m.
+
+Conversely, consider any completed physical assignment of defect at most 2m. Each guard block contains a zero: otherwise its B independently owned pods each incur at least one physical defect, exceeding the budget. For the same reason each element has at least one containing interval with a one: if all its containing intervals had all-zero signal copies, all q pods for this element incur one defect each, again exceeding the budget. Therefore selecting the intervals which contain a one gives a genuine set cover. Fix one zero in each guard block. From the preceding selected zero to the following selected zero, every selected interval forces at least two transitions; these path segments are edge disjoint, with at most shared endpoints. Every transition forces at least one defect in its own disjoint equality packet. Consequently defect >= 2 times the number of selected intervals >= 2 OPT_SC. Apply this to a physical optimum (already bounded above by 2m). Hence OPT_phys=2 OPT_SC, with exact extraction of a set cover from any optimum.
+
+No reliance on semantic alias compliance or on private clone compliance occurs in the lower bound. Both kinds of cheating are paid via disjoint physical owner sets, and fillers cannot cancel defects.
+
+## Size and scope
+
+The original source has R0=q|U|K+6B(m+1) proper rows and 1+R0/2 semantic roots. This is polynomial in explicit Set Cover size. Using the established balanced exact-five occurrence completion, the physical variable count is 67R0-16+11a with padding a in {0,1,2} chosen for the required divisibility, and the physical row count is 5/3 of that. The signal occurrence chain includes all exposed copies and ties all pod components; private-cycle aliases and padded equality packets maintain connectivity, while filler placement is the previously checked connected construction. Every physical source variable has exactly five occurrences with sign counts two and three. This is ordinary source incidence, not native B2 girth.
+
+For example, the three elements and the three two-element subsets have optimum two. Here q=B=7,K=6,R0=294. The physical optimum is four. These are analytic counts, not a new raw execution.
+
+The arbitrary ordered one-signal layout can therefore encode the exact set-selection problem despite having only one semantic signal and completely explicit local response tables. The positive bounded-frontier DP still applies on layouts of small frontier, but neither a small frontier nor a favorable gap follows from this reduction. It does not establish any universal NP inclusion or lower bound for arbitrary algorithms.
