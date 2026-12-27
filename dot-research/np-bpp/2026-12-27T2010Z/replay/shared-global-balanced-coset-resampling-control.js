@@ -1,0 +1,8 @@
+'use strict';
+// Synthetic true semantic profile menu with global a,b and nonlinear shifted bad pattern.
+function bad(x){const a=x&1,b=(x>>1)&1,z=x>>2;return z===(14^((a&b)?2:0))}
+const misses=Array.from({length:64},(_,x)=>x).filter(bad),periods=Array.from({length:64},(_,s)=>s).filter(s=>Array.from({length:64},(_,x)=>x).every(x=>bad(x)===bad(x^s)));if(misses.length!==4||periods.length!==1||periods[0]!==0)throw Error("not nonlinear period");
+const density=[];for(let ab=0;ab<4;ab++){const bads=Array.from({length:16},(_,z)=>(z<<2)|ab).filter(bad);density.push(bads.length);if(bads.length!==1)throw Error("not balanced");for(let x of bads){const images=new Set(Array.from({length:16},(_,q)=>x^(q<<2)));if(images.size!==16||[...images].some(y=>(y&3)!==ab))throw Error("resample")}}
+const t=3,h=t*t,id=(p,q)=>((p+t)%t)*t+((q+t)%t),E=[];for(let p=0;p<t;p++)for(let q=0;q<t;q++){const i=id(p,q);E.push([i,id(p+1,q)],[i,id(p,q+1)])}const inc=Array.from({length:h},()=>[]);E.forEach(([a,b],j)=>{inc[a].push(j);inc[b].push(j)});
+let counts=[];for(let ab=0;ab<4;ab++){let good=0;for(let z=0;z<1<<E.length;z++){let ok=true;for(let i=0;i<h;i++){const p=inc[i].reduce((s,e,j)=>s|(((z>>e)&1)<<j),0);if(bad((p<<2)|ab)){ok=false;break}}if(ok)good++}counts.push(good)}
+const o={localImageSize:60,forbiddenProfiles:misses,translationStabilizer:periods,cosetBadCounts:density,gridEvents:h,sharedBits:2,localIndependentEdgeBits:E.length,globalProfileWords:4*(1<<E.length),goodProfilesBySharedBits:counts,localBadProbability:"1/16",allPass:true};if(typeof console!=="undefined")console.log(JSON.stringify(o,null,2));o;
