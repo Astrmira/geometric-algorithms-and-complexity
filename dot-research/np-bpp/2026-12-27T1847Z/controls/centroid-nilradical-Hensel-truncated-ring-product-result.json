@@ -1,0 +1,58 @@
+[
+  {
+    "k": 2,
+    "ringSize": 4,
+    "unitTargetAndXChecks": 4,
+    "unitProductCount": 2,
+    "expected": 2,
+    "allPass": true
+  },
+  {
+    "k": 3,
+    "ringSize": 8,
+    "unitTargetAndXChecks": 16,
+    "unitProductCount": 4,
+    "expected": 4,
+    "allPass": true
+  },
+  {
+    "k": 4,
+    "ringSize": 16,
+    "unitTargetAndXChecks": 64,
+    "unitProductCount": 8,
+    "expected": 8,
+    "allPass": true
+  },
+  {
+    "k": 5,
+    "ringSize": 32,
+    "unitTargetAndXChecks": 256,
+    "unitProductCount": 16,
+    "expected": 16,
+    "allPass": true
+  },
+  {
+    "k": 6,
+    "ringSize": 64,
+    "unitTargetAndXChecks": 1024,
+    "unitProductCount": 32,
+    "expected": 32,
+    "allPass": true
+  },
+  {
+    "k": 7,
+    "ringSize": 128,
+    "unitTargetAndXChecks": 4096,
+    "unitProductCount": 64,
+    "expected": 64,
+    "allPass": true
+  },
+  {
+    "k": 8,
+    "ringSize": 256,
+    "unitTargetAndXChecks": 16384,
+    "unitProductCount": 128,
+    "expected": 128,
+    "allPass": true
+  }
+]

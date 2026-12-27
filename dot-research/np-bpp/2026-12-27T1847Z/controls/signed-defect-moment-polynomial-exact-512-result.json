@@ -1,0 +1,133 @@
+{
+  "CE": {
+    "word": 297,
+    "bits": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "defect": 0,
+    "branches": [
+      {
+        "bit": 0,
+        "branchSums": [
+          "2160",
+          "2400"
+        ],
+        "denominator": 256,
+        "chosen": 1
+      },
+      {
+        "bit": 1,
+        "branchSums": [
+          "1440",
+          "960"
+        ],
+        "denominator": 128,
+        "chosen": 0
+      },
+      {
+        "bit": 2,
+        "branchSums": [
+          "720",
+          "720"
+        ],
+        "denominator": 64,
+        "chosen": 0
+      },
+      {
+        "bit": 3,
+        "branchSums": [
+          "240",
+          "480"
+        ],
+        "denominator": 32,
+        "chosen": 1
+      },
+      {
+        "bit": 4,
+        "branchSums": [
+          "240",
+          "240"
+        ],
+        "denominator": 16,
+        "chosen": 0
+      },
+      {
+        "bit": 5,
+        "branchSums": [
+          "0",
+          "240"
+        ],
+        "denominator": 8,
+        "chosen": 1
+      },
+      {
+        "bit": 6,
+        "branchSums": [
+          "120",
+          "120"
+        ],
+        "denominator": 4,
+        "chosen": 0
+      },
+      {
+        "bit": 7,
+        "branchSums": [
+          "120",
+          "0"
+        ],
+        "denominator": 2,
+        "chosen": 0
+      },
+      {
+        "bit": 8,
+        "branchSums": [
+          "0",
+          "120"
+        ],
+        "denominator": 1,
+        "chosen": 1
+      }
+    ]
+  },
+  "histogram": [
+    39,
+    153,
+    190,
+    97,
+    30,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "meanNumerator": "960",
+  "meanDenominator": 512,
+  "momentNumerators": [
+    "512",
+    "960",
+    "2352",
+    "6678",
+    "21276",
+    "74550"
+  ],
+  "polynomialExpectationNumerator": "4560",
+  "polynomialExpectationDenominator": 512,
+  "all512Words": true,
+  "allBadIntegerSigns": true,
+  "allPass": true
+}

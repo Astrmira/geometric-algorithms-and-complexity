@@ -1,0 +1,17 @@
+'use strict';
+function verify(result){
+ const rows=[[[0,1],[4,1],[1,1]],[[0,1],[5,1],[1,1]],[[2,1],[4,1],[3,1]],[[2,1],[5,0],[3,1]]],q=4,o=12,N=40,V=80,nv=6,occ=rows.flatMap((r,j)=>r.map(([v,b],l)=>[v,b,j,j>>1,l])),owned=Array.from({length:nv},()=>[]);
+ for(let k=0;k<o;k++)owned[occ[k][0]].push(k);const nxt=[];for(const a of owned)for(let i=0;i<a.length;i++)nxt[a[i]]=a[(i+1)%a.length];
+ const edges=[],wv=[],yv=[],wt=[],yt=[],gar=[];const add=(a,b,t,k,p,w)=>{edges.push([a,b,t,k,p,w]);return edges.length-1};
+ for(let k=0;k<o;k++){wv[k]=[];for(let p=0;p<2;p++){const y=p?nxt[k]:k,z=2*k+1-p;wv[k][p]=add(z,2*o+k,"WV",k,p,2);yv[z]=add(2*o+y,z,"YV",y,p,2)}}
+ for(let j=0;j<q;j++){wt[j]=[];yt[j]=[];for(let l=0;l<3;l++){const k=3*j+l,z=2*k+occ[k][1],c=l===0?2:1;wt[j][l]=add(z,3*o+j,"WT",j,l,c);yt[j][l]=add(3*o+j,z,"YT",j,l,c)}}
+ for(let z=0;z<2*o;z++){const k=z>>1,w=2-((z%2===occ[k][1])?(k%3===0?2:1):0);gar[z]=add(z,z,"G",z,0,w)}
+ function decode(M){if(M.size!==N||new Set([...M].map(e=>edges[e][0])).size!==N||new Set([...M].map(e=>edges[e][1])).size!==N)throw Error("not PM");let p=[],w=[];for(const e of M){const[a,b,t,k,j]=edges[e];if(t==="WV")p[k]=j;if(t==="WT")w[k]=j}if(w.some((l,j)=>p[3*j+l]!==occ[3*j+l][1]))throw Error("false W test");return{p,w,coherent:owned.every(a=>new Set(a.map(k=>p[k])).size===1)}}
+ const bank=[];for(let state=0;state<4;state++){const a=state&1,b=state>>1,p=[],ws=[],ys=[];for(let bl=0;bl<2;bl++){const bb=b^bl,j=2*bl;p.splice(3*j,0,a,1-a,1-a,bb,1-b,1-bb);ws[j]=a?0:(!bb?1:2);ws[j+1]=bb?0:(!a?1:2);ys[j]=a===bb?ws[j]:ws[j+1];ys[j+1]=a===bb?ws[j+1]:ws[j]}
+ const W=new Set(p.map((v,k)=>wv[k][v]).concat(ws.map((l,j)=>wt[j][l]))),S=new Set([...W].map(e=>edges[e][0])),Y=new Set(ys.map((l,j)=>yt[j][l])),SY=new Set([...Y].map(e=>edges[e][1]));const M=new Set([...W,...Y,...[...S].filter(z=>!SY.has(z)).map(z=>yv[z]),...Array.from({length:2*o},(_,z)=>z).filter(z=>!S.has(z)).map(z=>gar[z])]);decode(M);bank.push(M)}
+ const S=edges.map((_,e)=>[0,1,2,3].filter(i=>bank[i].has(e))),states=result.actual_states,M=new Set();let singles=0,broken=0;
+ for(let e=0;e<edges.length;e++){if(S[e].length!==edges[e][5])throw Error("multiplicity");const[a,b,t,k,p]=edges[e];if(S[e].includes(states[a])!==S[e].includes(states[N+b]))throw Error("membership mismatch");if(S[e].includes(states[a]))M.add(e);if(S[e].length===1){singles++;if(states[a]!==states[N+b]){broken++;const j=t==="G"?occ[k>>1][2]:k;if(j!==result.released_clause)throw Error("wrong released clause")}}}
+ const d=decode(M);if(!d.coherent||JSON.stringify([...M].sort((a,b)=>a-b))!==JSON.stringify(result.state0_matching)||JSON.stringify(d.w)!==JSON.stringify(result.selected_positions))throw Error("solution mismatch");if(rows.some(row=>!row.some(([v,b])=>result.truth[v]===b)))throw Error("not SAT");if(d.p.some((b,k)=>result.truth[occ[k][0]]!==b))throw Error("truth mismatch");
+ return {giantSide:N,edges:edges.length,singletonEdges:singles,brokenSingletonEdges:broken,release:result.released_clause,priorCoherent:bank.map(M=>decode(M).coherent),membershipsVerified:true,actualPM:true,allFourClausesTrue:true,truth:result.truth,allPass:true}
+}
+if(typeof require!=="undefined"){const fs=require("fs"),path=require("path");const result=JSON.parse(fs.readFileSync(process.argv[2]||path.join(__dirname,"graph_petrank_quartet_singleton_clause_release_strict_result.json"),"utf8"));console.log(JSON.stringify(verify(result),null,2))}
