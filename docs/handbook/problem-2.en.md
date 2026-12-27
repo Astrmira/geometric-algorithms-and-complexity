@@ -59,6 +59,8 @@ The common spectral condition now extends to [arbitrary planar coordinates](../.
 
 **Moving both coordinates.** If no fixed power improvement holds for planar weak nets, the early table has [at most one further small singular direction](../../notes/757_at_most_one_direction_beyond_infinitesimal_projectivities.md#english) beyond the eight projective motions. [Fixing a frame](../../notes/759_a_projective_frame_and_one_coordinate_for_near_critical_tables.md#english) leaves just one real coefficient in a [regular incidence system](../../notes/760_one_scalar_in_a_regular_projective_incidence_system_for_late_determinants.md#english) recovering the late determinants. Its size and algebraic degree remain issues. Independently, among $n$ distinct real planar points and $n$ distinct lines with $n^{4/3-o(1)}$ incidences, one can keep $n^{1-o(1)}$ vertices on each side with [joint tangent dimension at most nine](../../notes/762_nine_dimensional_rigidity_for_real_point_line_arrangements.md#english).
 
+On a table extracted at the endpoint, [Note 1833](../../notes/1833_normalized_late_chord_gaps_from_polynomial_readings_on_actual_early_rows.md#english) transfers nearly matching slope polynomials of degree $b$ on the early rows to actual late chords. The normalized deviations have $(b+1)^2$ degrees of freedom. [Note 1834](../../notes/1834_exact_maximum_orbits_of_one_cubic_for_separated_complex_drawings.md#english) associates separated complex drawings with exact orbits of local maxima of a common cubic. [Note 1835](../../notes/1835_a_projection_dichotomy_and_joint_independence_for_mixed_uniform_flags.md#english) gives a conditional moment dichotomy over a uniform coordinate. Counting these orbits sharply remains open.
+
 <a id="part-4"></a>
 
 ## Higher dimensions

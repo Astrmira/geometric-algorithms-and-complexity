@@ -2,7 +2,7 @@
 
 [接手页](README.md) · [全部材料](materials.tsv) · [笔记与程序分组](../../../experiments/guides/weak-nets.tsv) · [查询工具](../../q2.py)
 
-首轮整理基于 2026 年 12 月 27 日 UTC 的 [`8e4420b1`](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/8e4420b1f868b21bf684ed1816050ed3d4e0382eae293ab530cafb2bc88b258e)。数学内容沿用 v5 及同一仓库中的原笔记。以下计数按材料类型分列。
+首轮整理基于 2026 年 12 月 27 日 UTC 的 [`8e4420b1`](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/8e4420b1f868b21bf684ed1816050ed3d4e0382eae293ab530cafb2bc88b258e)。数学内容沿用 v5 及同一仓库中的原笔记。下表与本页各项数字记录首轮核对时的范围。后续新增材料及复算按[当前材料表](materials.tsv)查阅。
 
 | 材料 | 本次核对了什么 | 何时回查 |
 |---|---|---|

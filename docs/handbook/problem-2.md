@@ -19,6 +19,8 @@ $$
 
 在 $q=3/2$ 处，要判定的是约 $m^3$ 个点与约 $m^3$ 行能否同时满足这些条件。构造出相应的表可抬高下界。排除端点 $q=3/2$ 的全部此类序列就足以降低上界的主幂。端点还可用[顶点不重复且内部有公共点的三角形](weak-nets/README.md#decision)检验。[整数时刻受限的方向族](../../notes/1826_the_sharp_depth_packing_limit_for_popular_directions_with_polynomial_clocks.md#main)和[首次弯曲前的系数秩](../../notes/1830_horizontal_coefficients_must_span_almost_all_row_functions_before_first_bending.md#main)给出两类构造所受的限制，均未排除一般表。
 
+在端点表上，[1833](../../notes/1833_normalized_late_chord_gaps_from_polynomial_readings_on_actual_early_rows.md#main) 把早段近似吻合的 $b$ 次斜率多项式传到真实后段弦，归一化弓高比有 $(b+1)^2$ 个自由度。[1834](../../notes/1834_exact_maximum_orbits_of_one_cubic_for_separated_complex_drawings.md#main) 将分离的实、复画法送到同一三次型的精确极大轨道。[1835](../../notes/1835_a_projection_dichotomy_and_joint_independence_for_mixed_uniform_flags.md#main) 给出相对均匀旗标的条件矩二分。仍需控制极大轨道的总数，或直接找到共用内部点的大族三角形。
+
 ## 其他维数和受限模型
 
 [三维](../results.md#r06w)和[六维起](../results.md#r06u)给出一般上界，[五维](../results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](../results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](../results.md#r06e)的等价性只用于指定五维测试。[排列耦合](../results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。
@@ -38,4 +40,4 @@ $$
 | [近极值关联表](weak-nets/incidences.md) | 主幂反设、恢复和首次弯曲前的秩 |
 | [维数传递](weak-nets/dimension.md) | 三维、五维的条件界和更高维的一般界 |
 
-[第 6 章正文](../../paper/geometric-transversals/chapters/06-weak-plane.tex) · [早期专题索引](../../notes/index/weak-nets.md) · [近期 156 篇](../../notes/index/depth.md) · [逐个复算](../../experiments/handbook_20261223/checks.md) · [原始材料与审查](../../experiments/handbook_20261223/audit.md)
+[第 6 章正文](../../paper/geometric-transversals/chapters/06-weak-plane.tex) · [早期专题索引](../../notes/index/weak-nets.md) · [近期进展](../../notes/index/depth.md) · [逐个复算](../../experiments/handbook_20261223/checks.md) · [原始材料与审查](../../experiments/handbook_20261223/audit.md)

@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	eb6b6e490fa32382c20805a7d62d56e0ddd5c35e68d17c6870d8aee320c526bb	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	71138f1d5ba50684d6edf21a64ed95b79b1548c053275df52fd48f58867d69a8	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -853,6 +853,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	eb
 1828	笔记	notes/1828_piercing_with_local_algebraic_curvature_rules_and_no_common_curve_family.md	曲率只在样本点受约束，允许每次查询另画一条非代数曲线	1827,1823,1535,1539,1824	-	3276cf296014e0f2cae55829ccc993b5eb3bc6ab9db7324bfe26ff5abc05be22	-	-
 1829	笔记	notes/1829_detecting_bending_by_local_arcs_at_low_polynomial_evaluation_rank.md	低次多项式的求值秩不足时，几乎每个标号都能沿局部弧检测弯曲	1820,1830	-	779ead35a941cf3f1eb2ef32de86fbe66bae6eb580aac20b7995c67c3baa433a	-	-
 1830	笔记	notes/1830_horizontal_coefficients_must_span_almost_all_row_functions_before_first_bending.md	两坐标可同时运动，首次弯曲前的横坐标求值秩必须达到行长的主幂	1829,1820,1511,1818	-	0cadac06f59d1b61b81ada2b55a604a7f8597687faffc87a30db58c950965331	-	-
+1831	笔记	notes/1831_conditional_sharp_inequalities_and_polynomial_readings_on_flags.md	固定实际点线以后，额外资料仍服从尖锐的条件不等式	1409,1411,1415,1832	-	8d1d9ad58561554d8675da68bef41af4077c5bc0d6279b4495fcff4561a24f85	-	-
+1832	笔记	notes/1832_stable_interpolation_for_fixed_bidegrees_on_near_incidence_tables.md	有限近关联表上任意固定双次数的稳定插值	1831,1412,1415,1833,1416,1414,1413	-	d870321d32647f92f3d074ec74ca319aab6a7b7c35e8d5d4562b6e9c09743439	-	-
+1833	笔记	notes/1833_normalized_late_chord_gaps_from_polynomial_readings_on_actual_early_rows.md	从真实早段读出后段的全部定次斜率多项式弓高比	1818,1726,1832,1412,1303	-	79f9c4a0f0fd649a2d7252d7c073e485bac2cfcb4ca4384e93710ec6955107d6	-	-
+1834	笔记	notes/1834_exact_maximum_orbits_of_one_cubic_for_separated_complex_drawings.md	每份分离的复画法都给出同一个低维三次型的一条精确极大轨道	1635,1550,1563,1633,1634,1562	-	18cbbf634c03c38f61186772d953ff0dcf51dcb235af4635625097d4a9ddf69f	-	-
+1835	笔记	notes/1835_a_projection_dichotomy_and_joint_independence_for_mixed_uniform_flags.md	任意复坐标在均匀旗标上的投影二分，及实复混合的联合独立	1831,1411,1834	-	a5c529252cec7fd9f76d2ec9944fbf9c076d7654f82be466da129652a150b3ba	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1183,4 +1188,6 @@ projective_tangents_and_curvature_lists.py	复算	experiments/handbook_20261223/
 H2IC	复算	experiments/handbook_20261223/direction_entropy_and_depth_limit.py	1825–1826 有缺项的熵估计、整数关系与不等距曲线上的耐删除竖移	1825,1826	H2DP	b04093a828d2c7568d091f29b55c94ef3f5f3d702b148db761f8ced45c933bbc	experiments/handbook_20261223/全量复算.txt#L1274-L1277	9f07867673ef7ccf37329a7c8c84285c8eaf26d93c6ce54c2af44b63ce986f14
 slope_scales_and_local_curvature.py	复算	experiments/handbook_20261223/slope_scales_and_local_curvature.py	1827–1828 加权中位数树、近似直行的斜率清单、复根距离与逐点导数	1827,1828	-	12e357a146abf2ec8fb1330aa8b1506276fa55fb808e2f7f417fc6a4a0de5f05	experiments/handbook_20261223/全量复算.txt#L1279-L1282	86ab35d8d35a88316faa3281b00d75f32c7dd3b3e6c651a6a9453a7aa5d24cb7
 H2FH	复算	experiments/handbook_20261223/local_arcs_and_moving_horizontal_coordinates.py	1829–1830 相交分支的分离多项式、两坐标卷积首项与横向求值秩	1829,1830	-	1be5d128dbe154d9f95a9443cb43130c08523996e441e375778810eaf1946761	experiments/handbook_20261223/全量复算.txt#L1284-L1287	bd391acd84d307a5426d54e19ae3476238ea627523151919f603be6371c008dc
+flag_polynomial_transfer.py	复算	experiments/handbook_20261223/flag_polynomial_transfer.py	1832–1833 双次数基底和方向微分方程的核维数、偏导秩、真实弓高比与积分恒等式	1832,1833	-	f4185814a13e15294f57730f8f112e565e411df5dd4ab12fda44507792048a42	experiments/handbook_20261223/全量复算.txt#L1289-L1292	d23b049313bb157637ee1d7af83ef66d472532f75bdd0be7c8be47eab9bbc831
+critical_cubic_orbits.py	复算	experiments/handbook_20261223/critical_cubic_orbits.py	1834–1835 复矩阵反射与三阶迹恒等式、实复均匀模型的法向谱和轨道维数	1834,1835	-	6aba9c5a280d62f2a6ed3e04c8207d3d6967500e287bbc357acf423b33813dda	experiments/handbook_20261223/全量复算.txt#L1294-L1296	a031ff3dcb288daac43b0c31534ff31ab82b6c2ebd1b82232c2bde9c87d95e41
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

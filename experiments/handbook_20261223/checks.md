@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 206 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 208 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -204,7 +204,7 @@
 | 174 | [fixed_positions_and_mixed_translation_moments.py](fixed_positions_and_mixed_translation_moments.py) | 1751–1752　四列混合矩与逐步已知位置的两组条件熵证书 | [记录](全量复算.txt#L1107-L1109) |
 | 175 | [four_couplings_and_two_center_adjustments.py](four_couplings_and_two_center_adjustments.py) | 1753–1754　四种配对的端点互换、共用距离档及维数指数 | [记录](全量复算.txt#L1111-L1114) |
 
-## 第 176 至 206 组
+## 第 176 至 208 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -239,3 +239,5 @@
 | 204 | [direction_entropy_and_depth_limit.py](direction_entropy_and_depth_limit.py) | 1825–1826　有缺项的熵估计、整数关系与不等距曲线上的耐删除竖移 | [记录](全量复算.txt#L1274-L1277) |
 | 205 | [slope_scales_and_local_curvature.py](slope_scales_and_local_curvature.py) | 1827–1828　加权中位数树、近似直行的斜率清单、复根距离与逐点导数 | [记录](全量复算.txt#L1279-L1282) |
 | 206 | [local_arcs_and_moving_horizontal_coordinates.py](local_arcs_and_moving_horizontal_coordinates.py) | 1829–1830　相交分支的分离多项式、两坐标卷积首项与横向求值秩 | [记录](全量复算.txt#L1284-L1287) |
+| 207 | [flag_polynomial_transfer.py](flag_polynomial_transfer.py) | 1832–1833　双次数基底和方向微分方程的核维数、偏导秩、真实弓高比与积分恒等式 | [记录](全量复算.txt#L1289-L1292) |
+| 208 | [critical_cubic_orbits.py](critical_cubic_orbits.py) | 1834–1835　复矩阵反射与三阶迹恒等式、实复均匀模型的法向谱和轨道维数 | [记录](全量复算.txt#L1294-L1296) |
