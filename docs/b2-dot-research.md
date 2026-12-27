@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `1b4781f91c26686df7cd78dc18b6e5b34c2d28fc4d3bb6f14d127231d331b478`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 63 批次、800 个批次文件（另有两份历史索引/说明），约 10.14 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `1b4781f91c26686df7cd78dc18b6e5b34c2d28fc4d3bb6f14d127231d331b478`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 65 批次、817 个批次文件（另有两份历史索引/说明），约 10.37 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 ## 研究问题与当前状态
 
@@ -26,6 +26,8 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 
 - [真实整数行商类的全局转移与确定性期望界](../dot-research/np-bpp/2026-12-27T1540Z/proofs/b2_native_actual_source_integer_row_quotient_class_count_transfer_global_deterministic_CE_near_proportional_dual_ray_DP_primal_and_large_single_class_linear_lean_family_20261227-proof.md)，以及[压缩精确目标与总曲率检查](../dot-research/np-bpp/2026-12-27T1540Z/proofs/b2_native_actual_source_integer_quotient_transfer_compressed_exact_physical_deficit_bijunctive_and_total_context_submodular_gauge_DP_recognition_primal_20261227-proof.md)。已验证大单一商类实例；并非任意输入具备该结构。
 - [同一真实高围长局部陷阱的全局秩轻量解法](../dot-research/np-bpp/2026-12-27T1540Z/proofs/graph-audit-native-same-linear-packing-trap-five-bucket-entropy-rank-light-repair-blind-poly-exact-escape-proof-20261227.md)：局部交换障碍可以与特定随机族的盲多项式解法同时成立；不是通用复杂性下界。
+
+- [整数图循环格的饱和 TU 结构](../dot-research/np-bpp/2026-12-27T1544Z/README.md)：局部真实转移和精确 NAE 条件，独立核验；[全局带奇偶约束的最小割与有向颜色修复](../dot-research/np-bpp/2026-12-27T1555Z/README.md)：条件解法及边界对照，C4 已独立核对相关两个证明。实际删边二分化集合、剩余奇偶秩、颜色计数与可交换性仍须在输入上获取，未证明普适小界。
 
 ## 证据与核验
 
