@@ -1,0 +1,54 @@
+# Actual one-owner directed lasso repair, shortest acquisition and girth safety
+
+Frozen 2026-12-27. Ordinary proper OR3 source, relative to any actual incumbent word. A constructive bypass of fixed maximum false-head matching assumptions. No random or numerical run.
+
+## 1. Exact lasso witness theorem
+
+Use x_v=1 for a flip of actual label v. Old0,old1,old2,old3 denote row true counts at the incumbent; old1 with oldtrue owner a and false heads b,c has exact rule x_a -> (x_b OR x_c). Old3 prohibits all three flips. Assume in this theorem that every label owns at most one actual old1 row and there are no old2 rows. A label owning no old1 is a terminal. Build a directed graph on actual labels using the two genuine arcs a->b,a->c for the owned row of a (if present). No arc is fabricated, all distinct endpoints by properness. Old3 rows are actual forbidden triples of label activity. Select any actual old0 root row r; to repair it, choose at least one of its three actual false labels as a seed. The objective here is repair r while preserving ALL oldgood rows, so original defect strictly decreases. Other old0 rows cannot become worse.
+
+A directed lasso is either a simple directed path ending at a terminal, or a simple directed path ending in a directed cycle, whose tail and cycle otherwise have no repeated labels. A path of one terminal label is permitted. Its support consists of every distinct actual label on the path/tail/cycle. Every selected nonterminal has a successor inside the support, so the support satisfies all true old1 implications. It preserves all old3 rows iff it contains none of their full actual triples.
+
+**Theorem.** A true no-loss repair with a particular seed s exists iff there is a directed lasso beginning at s whose support contains no full old3 triple. Necessity: take any actual comparator flip set T containing s and preserving all oldgood. Each selected nonterminal's actual old1 rule has a head in T. Follow arbitrary such heads; since T is finite, stop at a terminal or at the first repeated label. The preceding simple path or path-plus-cycle lies entirely inside T. Its support is a legitimate lasso and cannot contain a forbidden old3 triple since T does not. Sufficiency was checked directly on all row types. The lasso uses only actual graph arcs and requires no distinct-head SDR or maximum matching. It may retain just a small subset of a global unknown target. If an original exact target exists, every bad row admits a no-loss repair, and at least one of its three seeds has such a lasso, in this structural class.
+
+If old2 rows are present, this necessity/retraction argument is generally not valid: removing part of a comparator can remove its oldfalse repair head while retaining both flipped oldtrue antecedents. We will give a separate sufficient short-lasso statement for that case, not exact equivalence.
+
+## 2. Polynomial shortest lasso without negative-triple restrictions
+
+Restrict the directed graph to any given allowed set of actual labels, but retain terminal status only for labels which owned NO old1 row in the full actual graph. A formerly nonterminal whose both heads were forbidden is not a terminal and cannot end a lasso.
+
+For a fixed allowed seed s, compute directed distances from s. For each reachable actual terminal v, a candidate minimum support size is dist(s,v)+1. For each reachable v lying on a nonempty directed cycle, compute d_cyc(v)=min over arcs v->u of 1+dist(u,v), ignoring unreachable terms. This is the length of a shortest nonempty directed return cycle through v, and the candidate size is dist(s,v)+d_cyc(v). These quantities and their actual paths are obtainable by ordinary directed BFS, with no hidden target. If all candidates are absent, no lasso exists.
+
+The minimum of these finite candidate values is exactly the minimum possible lasso support size in the allowed graph. Every simple terminal path or lasso splits into a seed-to-end/pivot path and, in the latter case, a nonempty cycle through the pivot, so the distance minimum is no larger than the true optimum. Conversely, concatenate the computed shortest path and chosen shortest return cycle. If they overlap earlier, stop at the first repeated label instead; this gives an actual lasso beginning at s, with distinct support size at most the candidate value. For a terminal path, its shortest path is simple by definition. Thus the resulting lasso has size no larger than the distance minimum, giving equality. All successor arcs remain valid in the original graph. No artificial return edge is included.
+
+Compute these shortest lassos for each of the three actual seeds of a bad row. Even a longer returned lasso may be accepted if full actual old3 checks succeed; negative triples are not silently ignored.
+
+## 3. Physical Berge-girth short-lasso safety
+
+Let actual source Berge girth be g. The old1 arcs used by one lasso each have a distinct actual owner row: each selected owner chooses exactly one successor in the path/cycle, and a simple lasso never reuses its owner as a new vertex. Any simple undirected path along these chosen edges thus uses distinct actual old1 rows and labels. If an original old3 row includes any two distinct labels on such a path, the path plus that distinct actual old3 row produces a Berge cycle of length (path edge count + 1). This is a physical incidence fact, not a directed-distance-only surrogate.
+
+The following elementary geometric bound holds for the undirected lasso on L distinct labels. Among any three of its distinct labels, some pair has undirected path distance <=floor(L/2). For a terminal path (no cycle), order the three vertices along it. The sum of the two adjacent gaps is at most L-1, so one is at most floor((L-1)/2). If there is a cycle of length c and a tail with t edges (t+c=L):
+- if all three are on the cycle, one shortest cyclic gap is at most floor(c/3);
+- if all three are on the tail, one adjacent gap is at most floor(t/2);
+- if one is on the tail and two on the cycle, the two cycle labels are at distance at most floor(c/2);
+- if two are on the tail, write their distances from the attachment as a<=b<=t. The third label is on the cycle at distance d<=floor(c/2) from attachment. Two candidate pair distances are b-a and a+d, whose sum is b+d<=t+floor(c/2)<=L; at least one is at most floor(L/2).
+Attachment can be classified with either side, which does not alter the bounds.
+
+Thus if any old3 row had all three labels flipped by a lasso of size L, it would create an actual Berge cycle of length <=floor(L/2)+1. Consequently every actual lasso with L<=2g-3 automatically avoids every old3 forbidden triple. For a pure directed cycle (zero tail) the stronger bound floor(L/3)+1 applies, giving automatic avoidance if L<=3g-4. These are sufficient not necessary bounds. If g is infinite, no such physical obstruction occurs at any finite support.
+
+If old2 rows exist as well, even two selected oldtrue labels in one old2 row in a connected lasso of L labels yield an actual Berge cycle of length <=L, since a simple old1 path joins them and the old2 row is distinct. Therefore L<g is a sufficient actual no-loss guarantee even with old2 rows, as long as each selected nonterminal's one old1 obligation is supplied. For longer L and old2 rows, the theorem in Section 1 is not equivalent; an explicit true old2 test/repair is needed. No old2 absence or safety is silently inferred from large girth.
+
+## 4. Sound conflict branching beyond the geometric bound
+
+If the mechanically shortest lasso in the current allowed label set contains a full actual old3 triple F, any feasible lasso avoids at least one of its three actual labels. Branch into the three children forbidding one respective label of F and recompute the shortest allowed lasso. All terminal statuses remain original. If a child forbids the seed, it has no lasso. If a child has no allowed lasso at all, prune; if testing a length cap Lmax and its shortest support exceeds Lmax, that child has no feasible lasso within Lmax. If a proposed lasso violates no actual old3 row, output it and verify all original source rows.
+
+This is a complete finite search for the stated lasso domain: any comparator lasso stays permitted along at least one child after every actual forbidden-triple contradiction. Each step forbids a previously permitted label, so without a depth or node cap the tree is finite. With a depth cap D time O(3^D poly(N)); a cap only gives UNKNOWN about larger depths. No promise that some feasible lasso is short or D small on arbitrary high-girth source is established. This exact branching is on genuine original negative triples, not a surrogate matching conflict. The full source can be tested for a true no-loss repair of the selected root by trying all three seeds. Do not equate a failed capped trial with original NO.
+
+## 5. Actual acquired directed condition for universal local repair on a measured word
+
+For a given one-owner/no-old2 incumbent, one can mechanically test whether any bad seed reaches a terminal within the safe length or obtains a directed lasso support <=2g-3 via the distance minimum. A particularly explicit sufficient property is: the actual directed graph is strongly connected and has directed diameter D<=3g-5. Then any actual seed s has an outgoing arc s->u, and a shortest directed path from u back to s has length <=D. Choosing a shortest return cycle through s gives a genuine simple pure cycle of length <=D+1<=3g-4. Its actual support is safe by the pure-cycle bound, so it repairs that root with no oldgood loss. Both directed diameter and the source girth can be mechanically verified on the actual graph. More locally the same statement holds for any seed lying in a strongly connected component with such an actual internal diameter. A terminal seed repairs immediately. This is a measurable sufficient condition, not a universal consequence of high girth.
+
+After any accepted strict move, reclassify all original row truth types and rebuild the actual owner graph: the one-owner/no-old2 hypotheses, graph diameter, and short-path property can change. If these conditions continue to hold or a true lasso is independently verified, one can repeat at most the starting number of bad rows. There is no assertion they automatically persist. The prior genuine high-girth old1-nearmaximum obstruction is consistent with this theorem: it refutes an overly strict matching-readout family, not the existence of unrestricted lassos.
+
+## Scope
+
+This gives an exact witness description, polynomial shortest acquisition, genuine geometric no-loss guarantee, and conditional complete conflict-branching backend in a precisely stated structural source class. It uses neither a maximum head matching nor bad-goal distinct selected-head pins. No general short witness, small depth, or NP inclusion is claimed; no new stock trial was needed.

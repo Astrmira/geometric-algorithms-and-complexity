@@ -1,0 +1,63 @@
+# Deterministic actual directed lasso FPT via Hermite partition representation
+
+Frozen 2026-12-27. This is a nonlinear support backend for the actual one-old1-owner/no-old2 lasso theorem, avoiding maximum matching closure. Generic exterior representative linear algebra is standard; the specific deterministic bounded-support partition representation and its actual lasso gluing are the subject here. C7 and B4 confirmed no identical prior frozen result in their lanes.
+
+## Theorem and physical scope
+
+Take an ordinary balanced exact-five proper signed source, actual incumbent, and a particular initially bad actual OR3 row. Assume every actual label owns at most one old1 row and there are no old2 rows. Let ell>=1 be a length cutoff (number of distinct actual labels). There is a deterministic algorithm using time 2^{O(ell)} poly(N) that decides whether one of the three actual bad-row labels has a genuine directed lasso of support size <=ell preserving all original oldgood rows, and returns its actual flip set on success. Here a directed lasso is an actual simple path to a label with no owned old1 row, or a simple tail into a directed cycle. The actual owner->false-head graph has two outgoing choices for each nonterminal. Every selected label must have its chosen successor inside the lasso except a terminal endpoint.
+
+The exact witness/retraction theorem was proved in
+ B2-native-source-actual-one-owner-no-old2-directed-lasso-exact-root-compensation-shortest-girth-safety-and-conflict-branch-proof-20261227.md.
+Every true no-loss comparator containing the seed admits some such lasso, perhaps long. Thus the length-parametrized algorithm is exact for existence of a lasso within ell, not for arbitrary unbounded comparator existence. High actual source girth can certify particular short lassos geometrically, but ell is not universally small.
+
+## 1. Encode genuine old3 prohibitions as a constant number of partition independence conditions
+
+The only possible oldgood violations of a genuine lasso under the stated hypotheses are full flips of an old3 row. Old3 contains three actual distinct labels, and each is true at the incumbent. Every label has at most three true occurrences at a balanced word. Hence the graph on actual old3 rows, joining rows sharing an actual label, has maximum degree at most 3*(3-1)=6. Greedy coloring gives at most seven colors of rows. Within each color, actual forbidden triples are pairwise disjoint. Use exactly seven color partitions, allowing empty color classes. In a given partition the groups consist of its disjoint actual old3 triples, with capacity two, and singleton groups for every label not in one of these triples, with capacity one. This includes all actual labels; different color partitions use their own groups. Distinct-label supports satisfying every partition exactly correspond to sets containing no entire old3 triple. This statement is a physical support identity, independent of the directed graph. No phantom entries or projected group ownership are introduced.
+
+## 2. Deterministic rank-O(ell) representation for each capacity-two partition
+
+Fix a prime q greater than max(N,2ell,3), so that the number of groups is below q and the characteristic exceeds 2ell. One may find a prime in a polynomial-sized interval by Bertrand's postulate and deterministic trial division/primality testing; field arithmetic uses O(log q) bits. Cap ell at n if needed. Each group g of a fixed partition receives a distinct field element alpha_g. In the common vector space F_q^(2ell) define columns
+      E_g = (1, alpha_g, alpha_g^2, ..., alpha_g^(2ell-1))^T,
+      D_g = (0, 1, 2alpha_g, ..., (2ell-1)alpha_g^(2ell-2))^T.
+For the three distinct actual labels of a capacity-two group choose the three distinct constants c=0,1,2 and set their columns to E_g+c D_g. For a singleton group use E_g. The seven partitions have separate such column matrices and may use the same field.
+
+**Claim.** For a sequence of at most ell actual labels, its columns in this representation are independent iff the labels are all distinct and at most two belong to any triple group. Necessity: repetition repeats a column, and all three triple columns lie in the two-dimensional span of E_g,D_g. For sufficiency, the sequence touches b<=ell distinct groups. The full family of their 2b columns E_g,D_g is independent: restrict to the first 2b coordinates and transpose, giving the square evaluation map from polynomials of degree <2b to their values and derivatives at these b distinct scalars. A polynomial in the kernel is divisible by (z-alpha_g)^2 for every g (value and derivative vanish), hence by their product of degree 2b; since its degree is smaller it is zero. So the square map is invertible. This is the standard confluent evaluation argument, with no probabilistic truncation or hidden full-support assumption. Within each triple group, any two selected E_g+c D_g with distinct c are independent in that pair's span; in a singleton the one E_g is nonzero. The independent direct family across all touched groups now proves the claim. Even when no old3 triples occur, all-singleton color groups enforce distinctness. No statement is needed for supports of size greater than ell.
+
+Thus for bounded supports we have deterministic 2ell-dimensional actual representations whose independence tests precisely enforce every old3 condition and the no-repeat property.
+
+## 3. Actual path tensors and representative invariant
+
+For a sequence W=(v_1,...,v_p) of p<=ell labels, define
+      z(W) = tensor over j=1,...,7 of
+             (a_j(v_1) wedge ... wedge a_j(v_p)),
+where a_j is the column of label v in color j. This tensor belongs to the tensor product of seven p-th exterior powers of F_q^(2ell), dimension
+      D_p = binom(2ell,p)^7 <= 2^(14ell).
+By the representation claim, z(W) is nonzero exactly when the sequence uses distinct actual labels and contains no full actual old3 triple. Over a field a tensor product of nonzero vectors is nonzero. We use actual path order for wedge signs, but no cancellation of witnesses is required on acceptance.
+
+Appending an actual label u is the fixed linear map
+      z -> tensor_j (lambda_{a_j(u)}) applied to z,
+where lambda_{a_j(u)} is right exterior multiplication by that column from p-th to (p+1)-st exterior space. This tensor product of linear maps is itself linear. If an actual path extension repeats a label or violates an old3 row, its tensor becomes zero by the exact representation. Otherwise it is precisely the tensor of the extended actual sequence. A later common suffix is a composition of these fixed linear maps, hence linear. The legality of a transition in the planned directed path/lasso search depends on the actual endpoint and phase; repeat/old3 support conditions alone are handled by zero tensors.
+
+In a state keep an ordinary basis for the span of tensors of all genuine legal partial sequences reaching that state, retaining an actual sequence/witness for every basis vector. This can be maintained incrementally by Gaussian elimination: discard zero tensors and incoming tensors dependent on the current basis. If a discarded sequence could extend by a common allowed suffix to a nonzero tensor, linearity implies at least one retained basis tensor would also have a nonzero image under that same suffix. Equivalently the images of the basis span the images of every legal prefix in the state. This is the precise representative assertion, with actual endpoints/pivot maintained; it is not a claim that basis vectors themselves share the actual support. The retained vectors are actual sequence tensors, not arbitrary linear combinations used as fake witnesses.
+
+## 4. Directed lasso DP, phase and closure
+
+Try each of the three actual false head labels s of the chosen bad row, one at a time. Build the actual old1 owner->false-head digraph. A terminal means no original old1 owned row; a node whose allowed outgoing choices are exhausted is not a terminal. For a seed, initialize a length-one state containing its actual tensor.
+
+Terminal path search can use states (current actual endpoint v,length p) and extend along actual outgoing arcs, increasing length by one, retaining only the actual bases in Section 3. Accept if a state at an actual terminal is nonempty. This witnesses the simple path ending there.
+
+For a cycle lasso, enumerate a designated actual pivot c among all labels. States include the chosen seed s and pivot c, phase tail or cycle, current actual endpoint v, and number p of distinct labels so far. In tail phase, directed extensions append the next actual label and increase p. At any state with actual endpoint c, transfer its complete basis to cycle phase with *no added label*, because the first occurrence of c is already part of the support. In cycle phase, extend along genuine arcs to any new actual label (wedge maps reject repeats automatically). At a cycle-phase endpoint v distinct from c, if an actual arc v->c exists, accept the lasso by closing along that real arc without appending a second copy of c or multiplying its wedge column again. This has a nonempty cycle of length at least two (proper old1 rules have distinct owner and heads) and no repeated labels between tail and cycle except closure. There is no phase switch back to tail. Terminal-state acceptance in the separate tail path search is enough.
+
+Process lengths p increasingly. At fixed p complete all basis insertions into tail states from shorter prefixes, then transfer the pivot endpoint to cycle phase at the same p, then process cycle states including insertions from earlier cycle lengths. All actual transition maps either increase length or are the one tail-to-cycle transfer; this schedule is acyclic. The exact endpoint and pivot are fixed in each state, so any suffix closing at c is legal for any earlier representative with nonzero tensor along it. A cycle closing condition uses endpoint v, pivot c, phase, not the eliminated path history. The non-repeat invariant ensures the pivot occurs once before closure. Thus the span invariant of Section 3 proves completeness by induction on the actual transition DAG.
+
+Any accepted state has a stored genuine actual witness support. The closing arc is a real old1 successor, every selected nonterminal has a selected successor in the tail/cycle, and every old3 row avoids all three flips. The chosen bad seed is selected, no old2 rows exist by hypothesis, so this is a genuine no-loss strict improvement. Recompute every original row for the final word before accepting. There is no probabilistic false NO or false YES in the length-limited domain.
+
+Conversely any actual lasso of size <=ell satisfying the source oldgood rules can be followed in the DP using its actual seed and pivot, and its tensor is nonzero. The span invariant preserves at least one nonzero completed witness, so some state accepts. This proves exactness for the length-limited lasso problem, not merely finding one with high probability.
+
+## 5. Complexity and high-girth scope
+
+The number of states per seed is polynomial in n and ell: terminal states O(n ell), cycle states with pivot O(n^2 ell), two phases. Each state retains at most D_p basis sequences. Each actual directed vertex has at most two outgoing arcs in the one-owner graph. Exterior tensor coordinate maps, Gaussian span maintenance, and storage of the corresponding short actual paths use a polynomial in the dimensions, ell, n and log q. Since every D_p<=2^(14ell), the whole deterministic runtime is 2^{O(ell)} poly(N), for the constant seven partitions. No random rank projection is used. One can cap ell at n. When ell=O(log N) this is polynomial; ell=O(log^2 N) yields quasipolynomial. A failure at a smaller bound only excludes a lasso of that length, not a longer true comparator.
+
+The actual source girth is not required by the tensor backend. Shortest-lasso geometry from the preceding theorem sometimes supplies a simpler polynomial sufficient certificate, and the tensor method can also handle longer supports with real old3 triple interactions up to the chosen cutoff. A genuine high-girth source need not a priori admit a polylog-length lasso. In particular neither absence of old2 nor one-owner structure is claimed preserved after accepting a move. The technique does not assume a fixed maximum head matching or force distinct selected heads across bad rows, so it is outside the restricted-domain obstruction. This is a structural exact FPT in the actual length parameter, not a universal QP theorem or a general complexity lower bound.
+
+Independent algebra/DP audit requested. No run on existing source stock.
