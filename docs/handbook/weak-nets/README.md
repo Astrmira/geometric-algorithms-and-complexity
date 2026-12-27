@@ -63,12 +63,14 @@ $$
 | 只改方向和整数时刻 | [1825](../../../notes/1825_direction_compression_by_entropy_with_holes_and_unrelated_row_clocks.md#main)、[1826](../../../notes/1826_the_sharp_depth_packing_limit_for_popular_directions_with_polynomial_clocks.md#main) 对固定覆盖比例、多项式跨度及逐点导数兼容等条件下的深度装填下界量给出紧阶 $R(\log R)^4/(\log\log R)^3$。 | 新方案须指出脱离了哪项条件。该界只限制这种构造给出的保证值。 |
 | 去掉方向高度或覆盖率 | [1827](../../../notes/1827_slope_scales_about_arbitrary_site_centres_on_approximately_straight_rows.md#main)、[1828](../../../notes/1828_piercing_with_local_algebraic_curvature_rules_and_no_common_curve_family.md#main) 允许逐点换中心或按查询另选曲线。仍需源点共线、图像条件与逐点曲率规则。 | 任意维源点的 $O(R^{4/3})$ 限于该模型。一般凹链尚无这套规则。 |
 | 用多层微扰实现凹链 | [1819](../../../notes/1819_a_vertical_polynomial_rank_bound_for_first_bending_on_flags.md#main)、[1820](../../../notes/1820_moving_both_coordinates_and_the_cost_of_varying_slope_jets.md#main) 看逐点斜率，[1829](../../../notes/1829_detecting_bending_by_local_arcs_at_low_polynomial_evaluation_rank.md#main)、[1830](../../../notes/1830_horizontal_coefficients_must_span_almost_all_row_functions_before_first_bending.md#main) 看首次弯曲前的行内横坐标。精确级数、同层重数和首项共线数的条件缺一不可。 | 需要解释实数近似表如何得到共同级数，或怎样使几乎所有关联所在行的求值秩达到 $m^{1-o(1)}$。本层 $X_\ell$ 不计入秩。 |
+| 用早段预测实际弯曲 | [1831](../../../notes/1831_conditional_sharp_inequalities_and_polynomial_readings_on_flags.md#main)、[1832](../../../notes/1832_stable_interpolation_for_fixed_bidegrees_on_near_incidence_tables.md#main) 给出双次数公共读数与稳定插值。[1833](../../../notes/1833_normalized_late_chord_gaps_from_polynomial_readings_on_actual_early_rows.md#main) 在实际后段用 $(b+1)^2$ 个不共顶点的三角形检测 $b$ 次斜率读数的全部非平凡部分。 | 次数固定。检测弓高还不保证三角形有公共内部点。 |
+| 用复画法数限制域次数 | [1834](../../../notes/1834_exact_maximum_orbits_of_one_cubic_for_separated_complex_drawings.md#main) 在维数 $(\log m)^{2+o(1)}$ 内得到公共三次型的精确极大轨道和法向谱隙。[1835](../../../notes/1835_a_projection_dichotomy_and_joint_independence_for_mixed_uniform_flags.md#main) 区分均匀因子与其他复坐标。 | 新方程含正交投影。不能直接套用 [1562](../../../notes/1562_removing_the_large_components_of_the_fourth_moment_operator.md#main) 的计数，也未分类所有复极限。 |
 
 ### 平面之外与特殊输入
 
 - [三维与维数传递](dimension.md)中，[1256](../../../notes/1256_nearly_quadratic_weak_epsilon_nets_for_convex_sets_in_three_dimensions_full_proof.md#main) 给出任意三维输入的独立证明。[279](../../../notes/279_planar_transfer_for_weak_nets_in_every_dimension.md#main) 给出到平面的传递。四维可用[支撑维数界](../../results.md#r06v)。五维的近三次结论要检查[投影](../../results.md#r06a)或[交比](../../results.md#r06j)条件。六维起的[一般界](../../results.md#r06u)与[取整超平面下界](../../results.md#r06g)分列。
 - [特殊输入和矩形选择](upper.md)、[近极值关联表](incidences.md)、[平移与位置表](lower.md)保留早期推导。第 6 章开头的 [R06](../../results.md#r06) 是手册第 3 问。它的形式证明不覆盖一般凸集。
-- [早期 696 篇](../../../notes/index/weak-nets.md)与[后续 156 篇](../../../notes/index/depth.md)保留原文件和中文分组。[材料表](materials.tsv)给出逐篇题名、文件、显式引用和校验值。另有[原件及复算](checks.md)和[双版页码](../../pages.tsv)。
+- [早期 696 篇](../../../notes/index/weak-nets.md)与[后续进展](../../../notes/index/depth.md)保留原文件和中文分组。[材料表](materials.tsv)给出逐篇题名、文件、显式引用和校验值。另有[原件及复算](checks.md)和[双版页码](../../pages.tsv)。
 
 <a id="check"></a>
 

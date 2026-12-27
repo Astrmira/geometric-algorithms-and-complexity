@@ -4,7 +4,7 @@
 
 第 2 问近期的平面上下界、半平面深度、首次弯曲与形式级数。
 
-[逼近临界指数的必要条件与平面上界](#part-1) · [多组方向、射影整数像与位置表](#part-2) · [条件熵、前缀分解与下界](#part-3) · [深度装填、凹链与同点展开](#part-4)
+[逼近临界指数的必要条件与平面上界](#part-1) · [多组方向、射影整数像与位置表](#part-2) · [条件熵、前缀分解与下界](#part-3) · [深度装填、凹链与同点展开](#part-4) · [条件读数、实际弓高和复画法](#part-5)
 
 <a id="part-1"></a>
 
@@ -105,3 +105,14 @@
 | 平面弱网与方向压缩 | 沿常见方向逐行任意缺项仍可压缩方向，整数时刻跨度为列长固定次幂时给出深度装填的匹配上、下界 | [1825](../1825_direction_compression_by_entropy_with_holes_and_unrelated_row_clocks.md)、[1826](../1826_the_sharp_depth_packing_limit_for_popular_directions_with_polynomial_clocks.md) |
 | 平面弱网与逐点方向规则 | 斜率中心逐点可变，允许近似直行。只对样本处的曲率量级作代数约束时，平面源点有近线性横截，任意维源点有 $O(R^{4/3})$ 界 | [1827](../1827_slope_scales_about_arbitrary_site_centres_on_approximately_straight_rows.md)、[1828](../1828_piercing_with_local_algebraic_curvature_rules_and_no_common_curve_family.md) |
 | 平面弱网与形式级数 | 用低次求值秩在样本点检测局部弯曲，证明两坐标同时运动时首次弯曲前横向系数的行内秩下界，允许任意斜率级数 | [1829](../1829_detecting_bending_by_local_arcs_at_low_polynomial_evaluation_rank.md)、[1830](../1830_horizontal_coefficients_must_span_almost_all_row_functions_before_first_bending.md) |
+
+<a id="part-5"></a>
+
+## 条件读数、实际弓高和复画法
+
+| 方向 | 查什么 | 笔记编号 |
+|---|---|---|
+| 实旗标与近关联表 | 给定底旗标的尖锐不等式、固定双次数公共多项式的分类和稳定性 | [1831](../1831_conditional_sharp_inequalities_and_polynomial_readings_on_flags.md)、[1832](../1832_stable_interpolation_for_fixed_bidegrees_on_near_incidence_tables.md) |
+| 真实凹链的弓高 | 早段近似吻合的斜率多项式，后段弦差商的全部自由度与最少检验数 | [1833](../1833_normalized_late_chord_gaps_from_polynomial_readings_on_actual_early_rows.md) |
+| 分离画法的计数 | 一份公共三次型的极大轨道，复矩阵法向二阶导数与真实临界点 | [1834](../1834_exact_maximum_orbits_of_one_cubic_for_separated_complex_drawings.md) |
+| 实复坐标的共同极限 | 平衡复坐标相对均匀旗标的条件矩，实复混合均匀因子的独立性 | [1835](../1835_a_projection_dichotomy_and_joint_independence_for_mixed_uniform_flags.md) |
