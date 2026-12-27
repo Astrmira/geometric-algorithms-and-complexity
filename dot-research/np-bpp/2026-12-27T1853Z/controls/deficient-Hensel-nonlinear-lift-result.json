@@ -1,0 +1,60 @@
+{
+  "zw": [
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      6
+    ]
+  ],
+  "counts": [
+    {
+      "k": 2,
+      "quotientWordCount": 8,
+      "expected": 8,
+      "allPass": true
+    },
+    {
+      "k": 3,
+      "quotientWordCount": 16,
+      "expected": 16,
+      "allPass": true
+    },
+    {
+      "k": 4,
+      "quotientWordCount": 32,
+      "expected": 32,
+      "allPass": true
+    },
+    {
+      "k": 5,
+      "quotientWordCount": 64,
+      "expected": 64,
+      "allPass": true
+    },
+    {
+      "k": 6,
+      "quotientWordCount": 128,
+      "expected": 128,
+      "allPass": true
+    },
+    {
+      "k": 7,
+      "quotientWordCount": 256,
+      "expected": 256,
+      "allPass": true
+    }
+  ],
+  "nonlinearDeficit": "z1*w1=1",
+  "allPass": true
+}
