@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 105 批次、1302 个批次文件（另有两份历史索引/说明），约 14.53 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 110 批次、1384 个批次文件（另有两份历史索引/说明），约 15.18 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 ## 研究问题与当前状态
 
@@ -53,6 +53,8 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 近期真正原生语义压缩与分析证书：[成对 NAE 匹配、原生 majority、缺陷 Hensel 提升和超可积桥](../dot-research/np-bpp/2026-12-27T1853Z/README.md)、[gain-graphic 成组源、实际 C6 反例及带符号森林](../dot-research/np-bpp/2026-12-27T1857Z/README.md)、[真实 N45 秩4奇偶压缩](../dot-research/np-bpp/2026-12-27T1904Z/README.md)、[真实 N405 联通压缩、谱滤波与重叠 NAE4](../dot-research/np-bpp/2026-12-27T1908Z/README.md)、[私有图精确加权投影和原生森林代价](../dot-research/np-bpp/2026-12-27T1912Z/README.md)。N405 原生三正则低围长控制核维95，16384 个核心状态独立复算得60 个精确核心解；另一个真实平衡 exact5 构造720变量1200行，经私有星状图剥离找回16个 NAE6 区并实际求解为零缺陷。超可积桥表明总随机变量次数 O(log n) 的严格正期望证书给出逆多项式成功概率，不需要数值裕量下界，但尚无一般存在性。固定 ID0 奇偶策略与仿射扩张仍保留实际矛盾核，不是源问题 NO。所有结果保留适用范围，未证明普适 NP 准多项式或 BPP。
 
 进一步：[高围长类型提升、有限域 holonomy、精确 min-plus provider](../dot-research/np-bpp/2026-12-27T1918Z/README.md)、[原生掩码的张成空间半衰和实际 alias 根分支](../dot-research/np-bpp/2026-12-27T1925Z/README.md)、[真实含 NO 的加权 NAE 定理、谱折叠与双旗](../dot-research/np-bpp/2026-12-27T1930Z/README.md)、[真实盲 Fano 解析、掩码均匀律边界与实际秩容量](../dot-research/np-bpp/2026-12-27T1934Z/README.md)、[实际 Walsh 等周与加法关系译码](../dot-research/np-bpp/2026-12-27T1938Z/README.md)。真实 Fano 单模块960/1600 平衡 exact5，配对 YES/NO 最优实际缺陷分别0/1；从原始物理行盲找回别名/保护因子，两个混合填充 NO 模块真实最优2，由行不交的内在矛盾下界和实际回填上界独立验证。原生掩码张成覆盖在可测限制秩 c 下只需约 c+log N 个掩码，但全-span 限制秩与均匀 masked-law 在特定高围长提升构造族有严格方法障碍。上述真实 NO 固定差距依然是结构类而非 NP-hard 归约，普适结果未证。
+
+近期研究：[真实非均匀掩码、加法能量与根矩阵结构](../dot-research/np-bpp/2026-12-27T1945Z/README.md)、[固定差距 Fano hub 基例与单方向加法折叠](../dot-research/np-bpp/2026-12-27T1950Z/README.md)、[真全词间隙熵转移与 DM/Whitney 获取](../dot-research/np-bpp/2026-12-27T1956Z/README.md)、[分数物理修正与真实支持下界](../dot-research/np-bpp/2026-12-27T2000Z/README.md)、[符号 NAE 行列式、近似 Fourier 平移与联合物理改进](../dot-research/np-bpp/2026-12-27T2005Z/README.md)。随机类型提升的全词固定间隙熵估计经独立核查通过，配合已有 rank-light 验证使既有结构化 YES 也有结构化固定差距 NO 的高围长族成为真实目标；尚无本次大规模随机提升复算，也非普适解法。条件性加法频谱能量若在所有未决分支保持 K=O(1)，单方向合并给确定性多项式递归；原始有界度全布尔立方的频谱不能直接满足这类条件。真实 NAE Pólya 行列式在可签名图上提供精确软配分数，有限 Fano NO/YES 独立枚举一致；不要把可签名性推广到任意源。继续只声称经过验证的条件与实测，不把其等同于原 NP 普适目标。
 
 ## 证据与核验
 
