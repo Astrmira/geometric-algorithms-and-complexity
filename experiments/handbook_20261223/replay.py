@@ -111,7 +111,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "two_subtables_of_the_nineteen_readings",
          "optimal_gaussian_and_gram_shells",
          "multilevel_slope_and_gram_cost",
-         "mixed_free_time_digits")
+         "mixed_free_time_digits",
+         "rotating_truncated_cube")
 
 
 def main():
