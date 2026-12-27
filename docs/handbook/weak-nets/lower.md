@@ -1,6 +1,6 @@
 # 平面弱网的下界构造与位置表
 
-[第 2 问的现状](../problem-2.md) · [九问索引](../README.md) · [分项复算](../../../experiments/handbook_20261223/checks.md) · [v5 断言](../../results.md#r06p)
+[接手与复核](README.md) · [第 2 问的现状](../problem-2.md) · [九问索引](../README.md) · [分项复算](../../../experiments/handbook_20261223/checks.md) · [v5 断言](../../results.md#r06p)
 
 先看分母的演变，再查每次改进改变了哪一项。用同一字母表示的参数在不同构造中可能有不同含义。
 

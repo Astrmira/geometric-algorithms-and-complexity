@@ -1,6 +1,6 @@
 # 一般凸集弱网的维数传递与条件上界
 
-[第 2 问的现状](../problem-2.md) · [九问索引](../README.md) · [分项复算](../../../experiments/handbook_20261223/checks.md) · [v5 断言](../../results.md#r06p)
+[接手与复核](README.md) · [第 2 问的现状](../problem-2.md) · [九问索引](../README.md) · [分项复算](../../../experiments/handbook_20261223/checks.md) · [v5 断言](../../results.md#r06p)
 
 首先分清环境维数和查询维数，再比较一般点集、特定坐标高度、低秩与逐点可动模型。
 

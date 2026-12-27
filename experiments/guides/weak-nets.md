@@ -2,6 +2,8 @@
 
 [实验入口](../README.md) · [按编号查程序](../catalog.md) · [通用核验步骤](../../docs/verification.md) · [第 2 问](../../docs/handbook/problem-2.md)
 
+[第二问接手页](../../docs/handbook/weak-nets/README.md) · [早期输出](weak-nets-early.txt) · [第二问分组与输出](../../docs/handbook/weak-nets/checks.md)
+
 下列程序保留各自的输入条件、复算命令和适用范围。命令中的 `experiments/` 以仓库根目录为起点。阶段结果请对照最新断言和原笔记。
 
 [位置、投影与一般凸集](#part-1) · [坐标恢复与匹配](#part-2) · [整数读数与射影刚性](#part-3) · [多尺度结构和曲线](#part-4)
@@ -37,9 +39,9 @@
 - [非等距列的整数与有理数复算](../verify_four_fine_indices.py)核对[两段数位](../../notes/682_four_fine_indices_on_a_shared_set_of_binary_positions.md#digits)、[四个幂的展开](../../notes/683_separating_slopes_without_an_integer_direction_tag.md#main)、[共同前缀](../../notes/684_planar_weak_nets_beyond_the_arithmetic_progression_bound.md#fine)和[二阶矩](../../notes/681_marking_unequally_spaced_rows_by_two_slope_references.md#proof)。运行 `python -B -X utf8 experiments/verify_four_fine_indices.py`。
 - [递归数位复算](../verify_recursive_time_codes.py)核对[两个模编号](../../notes/685_two_injective_height_indices_from_recursive_binary_positions.md#main)、[多层时刻表](../../notes/686_uniform_interval_counts_and_coverage_through_every_time_scale.md#main)、[斜率修正](../../notes/687_a_small_slope_correction_shared_by_all_coarse_indices.md#main)和[刺点费用](../../notes/688_recursive_improvement_for_planar_weak_nets_and_piercing.md#charge)。运行 `python -B -X utf8 experiments/verify_recursive_time_codes.py`。
 - [平移与熵复算](../verify_translated_positions.py)核对[相关增量](../../notes/689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#tools)、[共同位移](../../notes/690_the_seven_fourths_exponent_for_four_translated_positions.md#main)及[列内的分离](../../notes/691_piercing_and_hadwiger_debrunner_consequences_of_recursive_times.md#main)。运行 `python -B -X utf8 experiments/verify_translated_positions.py`。
+- [双侧刚性复算](../verify_two_sided_incidence_rigidity.py)核验[关联雅可比](../../notes/598_a_constant_number_of_point_pins_for_both_moving_coordinates.md#pins)、[投影链](../../notes/600_a_uniformly_conditioned_incidence_system_with_quadratically_many_matched_triples.md#inverse)、[抽样积分](../../notes/601_two_sided_power_density_survives_independent_vertex_sampling.md#sparse)和[混合读取](../../notes/602_many_disjoint_regular_systems_recover_the_same_long_rows.md#read)。运行 `python -B -X utf8 experiments/verify_two_sided_incidence_rigidity.py`。
 - [单一方向与朝向射线](../verify_one_direction_and_orientation_rays.py)复算[三方向插值、最大子式换行、误差比与极射线分解](../../notes/753_an_extreme_height_ray_preserving_all_weak_orientation_signs.md#check)。运行 `python -B -X utf8 experiments/verify_one_direction_and_orientation_rays.py`。
 - [射影刚性复算](../verify_projective_incidence_rigidity.py)核验[点线微分核、射影标架、面积因子和密度指数](../../notes/762_nine_dimensional_rigidity_for_real_point_line_arrangements.md#check)。运行 `python -B -X utf8 experiments/verify_projective_incidence_rigidity.py`。
-- [截点与删除费用](../verify_active_posts_and_deletion_costs.py)复算[同名证据均分、竖列秩和两侧扫描的放回读法](../../notes/777_a_short_trace_to_a_zero_side_and_checks_of_post_recovery.md#check)。运行 `python -B -X utf8 experiments/verify_active_posts_and_deletion_costs.py`。
 
 <a id="part-4"></a>
 

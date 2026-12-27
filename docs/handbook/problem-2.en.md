@@ -1,6 +1,6 @@
 # Problem 2 · Weak nets for convex sets
 
-[English guide](../README.en.md) · [中文](problem-2.md) · [Problem 7](problem-7.en.md) · [Evidence](../results.en.md#r06p)
+[English guide](../README.en.md) · [中文](problem-2.md) · [Research handoff in Chinese](weak-nets/README.md) · [Problem 7](problem-7.en.md) · [Evidence](../results.en.md#r06p)
 
 How many points, chosen anywhere in the plane, suffice to meet every convex set containing at least a $1/R$ fraction of the input? The optimal order remains open.
 
@@ -19,7 +19,7 @@ The [construction](../../notes/1811_three_growth_factors_for_the_planar_weak_net
 
 [Proposition 6.4](../results.en.md#r06dp) relates piercing to total halfplane depth. [Theorem 6.8](../../paper/geometric-transversals/geometric-transversals.pdf#page=117) characterizes each possible power $1<q\le3/2$. With $h=q/(q-1)$, the upper limiting exponent is at least $q$ precisely when, along a sequence $m\to\infty$, there are $m^{h+o(1)}$ sites and as many strictly concave chains, up to subpower factors. All degrees and row sizes must be $m^{1+o(1)}$ and the sum of the row depths at every point must be at most $m^{1+o(1)}$. The [ordered version](../../notes/1818_every_power_threshold_is_equivalent_to_a_sparse_table_of_concave_chains.md#english) adds restrictions on slopes and earlier incidences. The exponent remains open.
 
-The equivalence tests both directions. Building the required chains would raise the lower bound. Excluding the tables at some $q<3/2$ would improve the upper exponent. Restrictions on a special model leave the general case open.
+The equivalence tests both directions. Constructing the tables along an unbounded sequence would raise the lower bound for the limsup exponent. Ruling out all such sequences at $q=3/2$ would already give a fixed power saving. [Note 1822](../../notes/1822_an_endpoint_test_by_disjoint_triangles_and_the_cost_of_an_upper_power_saving.md#main) gives an equivalent test at this endpoint using triangles with disjoint vertices and a common interior point. Restrictions on a special model leave the general case open.
 
 <a id="part-2"></a>
 

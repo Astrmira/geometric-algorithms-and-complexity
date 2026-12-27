@@ -6,7 +6,7 @@
 
 ## 第 2 问　平面弱网的最坏大小
 
-一般平面凸集的紧阶仍开放。先查[当前上下界和主幂判据](../../docs/handbook/problem-2.md)。下界构造可复算[三层前缀参数](three_growth_factors_for_the_prefix_table.py)，上界可复算[局部三角形网](local_triangle_and_cluster_counts.py)，两种方向共用的条件见[深度装填](depth_packing_and_ordered_sampling.py)。
+一般平面凸集的紧阶仍开放。[第二问复核记录](../../docs/handbook/weak-nets/checks.md)单列本题的程序和历史输出。先查[当前上下界和主幂判据](../../docs/handbook/problem-2.md)。下界构造可复算[三层前缀参数](three_growth_factors_for_the_prefix_table.py)，上界可复算[局部三角形网](local_triangle_and_cluster_counts.py)，两种方向共用的条件见[深度装填](depth_packing_and_ordered_sampling.py)。
 
 ## 第 7 问　按真实公共点计费的单形分割
 

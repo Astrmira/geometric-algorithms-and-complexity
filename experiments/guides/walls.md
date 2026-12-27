@@ -39,7 +39,6 @@
 - [交替稀疏](../verify_alternating_roof_thinning.py)核对[两端开缝](../../notes/581_thinning_red_seams_by_splitting_only_the_ends_of_blue_contacts.md#thin)、模二相对链限制和[逐层长面秩](../../notes/584_a_dyadic_sum_of_inner_ranks_for_general_two_color_roofs.md#long)。运行 `python -B -X utf8 experiments/verify_alternating_roof_thinning.py`。
 - [截线替换](../verify_track_cuts_and_relative_generators.py)在离散曲面上核对[接回轨道](../../notes/587_cutting_a_surface_by_first_visits_to_transverse_tracks.md#route)、每个前缀的亏秩及[三维精确分割](../../notes/590_quadratic_plus_triples_exact_tetrahedral_subdivisions_for_triangles.md#choose)所用剩余生成系的费用。运行 `python -B -X utf8 experiments/verify_track_cuts_and_relative_generators.py`。
 - [截面证书](../verify_disjoint_section_witnesses.py)核验[端点时钟](../../notes/591_ordered_endpoint_lists_under_random_edge_cuts.md#law)、[无交叉分组](../../notes/593_compressing_disjoint_planar_polygons_by_boundary_witnesses.md#count)和[对称差抽样](../../notes/594_exponential_occupancy_of_adaptive_sample_empty_planar_cells.md#pack)。运行 `python -B -X utf8 experiments/verify_disjoint_section_witnesses.py`。
-- [双侧刚性复算](../verify_two_sided_incidence_rigidity.py)核验[关联雅可比](../../notes/598_a_constant_number_of_point_pins_for_both_moving_coordinates.md#pins)、[投影链](../../notes/600_a_uniformly_conditioned_incidence_system_with_quadratically_many_matched_triples.md#inverse)、[抽样积分](../../notes/601_two_sided_power_density_survives_independent_vertex_sampling.md#sparse)和[混合读取](../../notes/602_many_disjoint_regular_systems_recover_the_same_long_rows.md#read)。运行 `python -B -X utf8 experiments/verify_two_sided_incidence_rigidity.py`。
 
 <a id="part-3"></a>
 
@@ -62,6 +61,7 @@
 
 ## 内区、截线和直通路径
 
+- [截点与删除费用](../verify_active_posts_and_deletion_costs.py)复算[同名证据均分、竖列秩和两侧扫描的放回读法](../../notes/777_a_short_trace_to_a_zero_side_and_checks_of_post_recovery.md#check)。运行 `python -B -X utf8 experiments/verify_active_posts_and_deletion_costs.py`。
 - [横截面和短内线](../verify_transverse_probes_and_short_traces.py)复核[分隔费用、长侧线停止及方向信号](../../notes/787_sharp_three_dimensional_cuttings_on_all_paths_with_a_common_fold.md#check)。运行 `python -B -X utf8 experiments/verify_transverse_probes_and_short_traces.py`。
 - [外链和前弦](../verify_return_chord_and_path_merges.py)复算[有限截段、轻段归并和实际降面](../../notes/797_exact_checks_for_the_return_chord_and_the_two_sided_path_sweep.md#check)。运行 `python -B -X utf8 experiments/verify_return_chord_and_path_merges.py`。
 - [极值与行片](../verify_extremal_splits_and_branching_row_sweeps.py)复算[不平衡分裂、内部回弦与列树继承链](../../notes/810_finite_checks_for_extremal_splits_and_branching_row_sweeps.md#check)。运行 `python -B -X utf8 experiments/verify_extremal_splits_and_branching_row_sweeps.py`。
