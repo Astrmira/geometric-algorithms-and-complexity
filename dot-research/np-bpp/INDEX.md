@@ -40,3 +40,12 @@ The new results do not establish a universal low-rank, small-obstruction or posi
 These advances are conditional algorithm and mechanism-obstruction results; they are not a proof of the universal NP inclusion.
 
 - [1222Z](2026-12-27T1222Z/README.md): physical quotient-lattice near rounding, cumulative stabilizer rank accounting, and a verified long support exact-gain control.
+
+## Later evidence through 12:32 UTC
+
+- [1226Z](2026-12-27T1226Z/README.md): real linear-radius local NET-gain obstruction; sparse lattice capture and fixed-PM obstruction; independently checked 181,440 physical rows on three previously studied near-projection controls.
+- [1232Z](2026-12-27T1232Z/README.md): nonlocal multi-request maximum closure, actual 8,400-variable carrier exact solution; dynamic Hall tree/learned clause; omitted-literal rescue on actual cut optimum face; two laminar quota families and categorical proof-packing limitations.
+
+The 8,400-variable replay validates one actual carrier and does not certify the asymptotic expansion property. The separate local-net-gain theorem is analytic. A general promise algorithm and NP inclusion are still open.
+
+- [1236Z](2026-12-27T1236Z/README.md): owner-free arc cohomology rank formula and exact conditional graphic recognition; residual cut original rescue; actual Hall safe repeats and exceptional quota flow.
