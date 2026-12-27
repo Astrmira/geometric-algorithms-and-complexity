@@ -1,0 +1,50 @@
+{
+  "out": [
+    {
+      "r": 2,
+      "K": 6,
+      "L": 2,
+      "n": 48,
+      "pods": 8,
+      "lower": {
+        "value": 2,
+        "actual": 2
+      },
+      "upper": {
+        "value": 2,
+        "actual": 2
+      }
+    },
+    {
+      "r": 4,
+      "K": 8,
+      "L": 3,
+      "n": 192,
+      "pods": 24,
+      "lower": {
+        "value": 3,
+        "actual": 3
+      },
+      "upper": {
+        "value": 3,
+        "actual": 3
+      }
+    },
+    {
+      "r": 6,
+      "K": 10,
+      "L": 4,
+      "n": 480,
+      "pods": 48,
+      "lower": {
+        "value": 4,
+        "actual": 4
+      },
+      "upper": {
+        "value": 4,
+        "actual": 4
+      }
+    }
+  ],
+  "scope": "finite exact full-port run objective, not full balanced physical compiler replay"
+}

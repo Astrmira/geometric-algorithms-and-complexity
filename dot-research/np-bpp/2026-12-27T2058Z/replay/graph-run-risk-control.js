@@ -1,0 +1,6 @@
+// Independent finite run-risk shortest path, high-order interleaved pod blocks.
+function run(){const out=[];for(const [r,K,L] of [[2,6,2],[4,8,3],[6,10,4]]){let pods=[],n=2*r*K*L;for(let z=0;z<L;z++)for(let j=0;j<2*r;j++)pods.push({b:j%2,p:Array.from({length:K},(_,i)=>z*2*r*K+i*2*r+j)});function opt(upper){let dp=Array.from({length:n+1},()=>[1e9,1e9]),prev=Array.from({length:n+1},()=>[null,null]);dp[0]=[-1,-1];for(let e=1;e<=n;e++)for(let b=0;b<2;b++)for(let l=0;l<e;l++){let cost=0;for(const p of pods){if(p.b!==b&&p.p[0]>=l&&p.p[K-1]<e)cost++;if(upper&&p.b===b&&p.p.some((q,i)=>i+1<K&&q<l&&e<=p.p[i+1]))cost++}let val=dp[l][1-b]+1+cost;if(val<dp[e][b]){dp[e][b]=val;prev[e][b]=l}}
+let b=dp[n][0]<=dp[n][1]?0:1,value=dp[n][b],w=Array(n).fill(0),e=n;while(e>0){let l=prev[e][b];for(let i=l;i<e;i++)w[i]=b;e=l;b=1-b}let actual=pods.filter(p=>p.p.every(i=>w[i]!==p.b)).length;for(let i=1;i<n;i++)actual+=+(w[i]!==w[i-1]);return {value,actual}}
+const lower=opt(false),upper=opt(true);if(lower.value!==L||upper.value!==L||upper.actual!==L)throw Error("strict");out.push({r,K,L,n,pods:pods.length,lower,upper})}return {out,scope:"finite exact full-port run objective, not full balanced physical compiler replay"};
+}
+run()

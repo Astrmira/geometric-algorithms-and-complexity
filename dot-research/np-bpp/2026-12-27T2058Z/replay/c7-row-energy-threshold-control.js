@@ -1,0 +1,5 @@
+// Finite actual N9 row-energy threshold scan, exact target and deliberately spurious kernel vector.
+function run(){const rows=[[0,3,4],[0,4,5],[0,5,3],[1,6,7],[1,7,8],[1,8,6],[2,3,6],[2,4,7],[2,5,8]],rt=Math.sqrt(2),target=[rt,rt,rt,-1/rt,-1/rt,-1/rt,-1/rt,-1/rt,-1/rt],p=Math.sqrt(5)/2,q=Math.sqrt(27/28),D=(-p+q)/2,G=(-p-q)/2,sp=[-2*D,-2*G,-D-G,D,D,D,G,G,G];
+function scan(v){let bp=[0,Math.PI/3];for(const a of v){if(Math.abs(a)<=rt){let x=Math.acos(a/rt);for(const t of [x,x-2*Math.PI/3])if(t>0&&t<Math.PI/3)bp.push(t)}}bp.sort((a,b)=>a-b);let best=9,profile=null,mean=0;for(let i=1;i<bp.length;i++)if(bp[i]>bp[i-1]){const t=(bp[i]+bp[i-1])/2,bits=v.map(a=>+(a>rt*Math.cos(t)||a<rt*Math.cos(t+2*Math.PI/3)));let d=rows.filter(r=>r.reduce((s,j)=>s+bits[j],0)!==1).length;mean+=d*(bp[i]-bp[i-1])/(Math.PI/3);if(d<best){best=d;profile=bits}}const energy=rows.map(r=>Math.abs(r.reduce((s,j)=>s+v[j]*v[j],0)-3));return {best,profile,mean,meanEnergy:energy.reduce((a,b)=>a+b,0)/9,selected:profile.reduce((a,b)=>a+b,0)}}const A=scan(target),B=scan(sp);if(A.best!==0)throw Error("exact");return {A,B,scope:"actual lowgirth N9 numerical threshold finite check only"};
+}
+run()
