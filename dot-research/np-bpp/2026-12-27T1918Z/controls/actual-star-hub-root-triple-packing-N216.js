@@ -1,0 +1,14 @@
+'use strict';
+// Actual star-hub cubic control, n divisible by 6. Small n=6.
+const n=6,edges=[];for(let s=0;s<2;s++)for(let j=0;j<n;j+=2)for(let a=0;a<2;a++)for(let b=0;b<2;b++)edges.push({s,t:s,B:j+a,C:j+b});for(let i=0;i<n;i++){edges.push({s:0,t:1,B:i,C:i});edges.push({s:1,t:0,B:i,C:(i+1)%n})}
+const vars=[],def=name=>{vars.push(name);return vars.length-1},B=Array.from({length:2},(_,s)=>Array.from({length:n},(_,i)=>def("B"+s+"_"+i))),C=Array.from({length:2},(_,s)=>Array.from({length:n},(_,i)=>def("C"+s+"_"+i))),A=edges.map((e,i)=>def("Ae"+i)),local=edges.map((e,i)=>[def("al"+i),def("bl"+i),def("cl"+i)]),rows=[],rowA=[],classes=[[],[]];
+for(let e=0;e<edges.length;e++){const{s,t,B:b,C:c}=edges[e],l=local[e],ex=[A[e],B[s][b],C[t][c]],k=s^t;classes[k].push(e);rows.push(l.slice());rowA.push([l[0],k]);for(let j=0;j<3;j++){const r=l.slice();r[j]=ex[j];rows.push(r);rowA.push([r[0],k])}}
+const hubs=[];for(let k=0;k<2;k++){const h=2*classes[k].length/3,graph=[];for(let i=0;i<h;i++)graph.push([i,(i+1)%h]);for(let i=0;i<h/2;i++)graph.push([i,i+h/2]);if(graph.length!==classes[k].length)throw Error("hub count");const L=Array.from({length:h},(_,j)=>[def("Bh"+k+"_"+j),def("Ch"+k+"_"+j)]);hubs.push(L);graph.forEach(([u,v],j)=>{const e=classes[k][j];for(const w of[u,v]){rows.push([A[e],...L[w]]);rowA.push([A[e],k])}})}
+const N=vars.length,deg=Array(N).fill(0);for(const row of rows)for(const v of row)deg[v]++;if(N!==36*n||rows.length!==N||deg.some(x=>x!==3)||new Set(rows.map(r=>r.join(","))).size!==N)throw Error("not raw cubic");
+let M=rows.map(r=>r.reduce((s,v)=>s^(1n<<BigInt(v)),0n)),rank=0;for(let j=0;j<N;j++){const b=1n<<BigInt(j);let i=rank;while(i<N&&!(M[i]&b))i++;if(i===N)continue;[M[i],M[rank]]=[M[rank],M[i]];for(let k=rank+1;k<N;k++)if(M[k]&b)M[k]^=M[rank];rank++}if(N-rank!==4*n+3)throw Error("rank");
+let exact=0n,profiles=[];
+for(let a0=0;a0<2;a0++)for(let a1=0;a1<2;a1++)for(let u=0;u<2;u++){const aa=[a0,a1],d=a0^a1,x=Array(N);for(let s=0;s<2;s++)for(let i=0;i<n;i++){x[B[s][i]]=u^(s&d);x[C[s][i]]=1^a0^u^(s&d)}edges.forEach(({s,t,B:b,C:c},e)=>{x[A[e]]=aa[s^t];x[local[e][0]]=x[A[e]];x[local[e][1]]=x[B[s][b]];x[local[e][2]]=x[C[t][c]]});
+ for(let k=0;k<2;k++)for(const[v,w]of hubs[k]){x[v]=0;x[w]=1^aa[k]}if(rows.some(r=>r.reduce((s,v)=>s^x[v],0)!==1))throw Error("not odd");const ok=rows.every(r=>r.reduce((s,v)=>s+x[v],0)===1);let count=ok?1n:0n;if(ok)for(let k=0;k<2;k++)if(aa[k]===0)count*=2n**BigInt(hubs[k].length);exact+=count;profiles.push({a0,a1,u,exactStarAndChosenHubs:ok,exactCount:String(count)})}
+if(exact!==2n**BigInt(4*n+1)+1n)throw Error("count");
+if(rowA.some(([v,k],i)=>!rows[i].includes(v)))throw Error("A cover");
+const out={n,N,rank,nullity:N-rank,stars:edges.length,hubSizes:hubs.map(a=>a.length),AClasses:classes.map(a=>a.length),allRowsHaveAClassOccurrence:true,coreProfiles:profiles,exactIntegerWords:String(exact),allPass:true};if(typeof console!=="undefined")console.log(JSON.stringify(out,null,2));out;

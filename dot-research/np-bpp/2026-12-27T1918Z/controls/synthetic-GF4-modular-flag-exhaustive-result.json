@@ -1,0 +1,46 @@
+[
+  {
+    "blocks": 1,
+    "rank": 3,
+    "layers": [
+      1,
+      3,
+      3
+    ],
+    "pairPropertyChecks": 6,
+    "allFunctionals": 64,
+    "exactNonzeroCount": 3,
+    "expected": 3,
+    "greedy": [
+      1,
+      3,
+      1
+    ],
+    "allPass": true
+  },
+  {
+    "blocks": 2,
+    "rank": 6,
+    "layers": [
+      1,
+      3,
+      3,
+      2,
+      3,
+      3
+    ],
+    "pairPropertyChecks": 13,
+    "allFunctionals": 4096,
+    "exactNonzeroCount": 6,
+    "expected": 6,
+    "greedy": [
+      1,
+      3,
+      1,
+      2,
+      1,
+      2
+    ],
+    "allPass": true
+  }
+]
