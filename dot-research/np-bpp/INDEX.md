@@ -49,3 +49,13 @@ These advances are conditional algorithm and mechanism-obstruction results; they
 The 8,400-variable replay validates one actual carrier and does not certify the asymptotic expansion property. The separate local-net-gain theorem is analytic. A general promise algorithm and NP inclusion are still open.
 
 - [1236Z](2026-12-27T1236Z/README.md): owner-free arc cohomology rank formula and exact conditional graphic recognition; residual cut original rescue; actual Hall safe repeats and exceptional quota flow.
+
+## Additional evidence through 12:54 UTC
+
+- [1242Z](2026-12-27T1242Z/README.md): complete owner-free rank-zero orientation recognition by saturated Smith kernel and shared XOR; independent exhaustive small orientation controls; actual mixed request bank and weighted quota exception acquisition.
+- [1250Z](2026-12-27T1250Z/README.md): actual Feige compiler exact affine chart, blind source reconstruction and orientation-independent linear rank barrier for that compiler on low-extra-rank lifts; fresh exact5 one-round dynamic head rechart; implicit closure quota learning and circuit-bank obstruction.
+- [1254Z](2026-12-27T1254Z/README.md): independent 2,100-row raw compiler base reconstruction with exact physical backfill; no-owner approximate sparse split capture, soft residual graph-cut majorizer, high-label factor parity and restricted bank exact capacity certificate.
+
+The linear-rank obstruction is specific to the current reduction's low-extra-rank output and the orientation rank method. It does not prove any lower bound on arbitrary NP algorithms. General NP inclusion remains unresolved.
+
+- [1300Z](2026-12-27T1300Z/README.md): pre-repair rank-light entropy and proposed rank-controlled girth repair joint distribution; exact tight score-group face recognition, reserve-menu probability, actual factor redundancy. The post-repair proof remains under independent final audit.
