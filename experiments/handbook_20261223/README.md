@@ -506,6 +506,7 @@ $$
 | [vertical_ranks_and_paired_motions.py](vertical_ranks_and_paired_motions.py) | 1819–1820　按退出时刻和重数合并求值秩、成对运动与稀疏阶数的斜率系数 |
 | [pencil_depth_and_disjoint_rows.py](pencil_depth_and_disjoint_rows.py) | 1821–1822　共点处的删除、弦高、闭三角形与内部、分块指派 |
 | [projective_tangents_and_curvature_lists.py](projective_tangents_and_curvature_lists.py) | 1823–1824　图像的二阶导数、射影换参、局部消元和双弦夹逼 |
+| [direction_entropy_and_depth_limit.py](direction_entropy_and_depth_limit.py) | 1825–1826　有缺项的熵估计、整数关系与不等距曲线上的耐删除竖移 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
