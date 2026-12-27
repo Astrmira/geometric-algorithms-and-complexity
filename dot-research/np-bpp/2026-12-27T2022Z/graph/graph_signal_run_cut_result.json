@@ -1,0 +1,108 @@
+{
+  "actual_guard_min": {
+    "0": 0,
+    "1": 1
+  },
+  "actual_guarded_alias_link_table": {
+    "00": 0,
+    "01": 1,
+    "10": 1,
+    "11": 0
+  },
+  "equality_endpoint_table_cases": 9216,
+  "pin_safe_endpoint_table_cases": 48,
+  "results": [
+    {
+      "L": 1,
+      "YES": false,
+      "actual_signal_alias_disagreements": 1,
+      "cut": 1,
+      "defect": 1,
+      "dummies": 1,
+      "inconsistent_signal_groups": 1,
+      "inter_run_cost": 0,
+      "local_run_cost": 1,
+      "m": 24465,
+      "n": 14679,
+      "original_exact_opt": 2,
+      "proper_distinct_balanced_connected": true,
+      "raw_sha256": "dfaafc6942074bb42207e722be74d1c6c2b729540c8b7880033dc8bd79be402f",
+      "support_false_rows": [
+        1
+      ],
+      "support_sizes": [
+        3550
+      ]
+    },
+    {
+      "L": 1,
+      "YES": true,
+      "actual_signal_alias_disagreements": 0,
+      "cut": 0,
+      "defect": 0,
+      "dummies": 1,
+      "inconsistent_signal_groups": 0,
+      "inter_run_cost": 0,
+      "local_run_cost": 0,
+      "m": 24465,
+      "n": 14679,
+      "original_exact_opt": 0,
+      "proper_distinct_balanced_connected": true,
+      "raw_sha256": "ace0945896b24cc0251fe3b85d056787e2485d967e1398d121ad9511a9acd77e",
+      "support_false_rows": [
+        0
+      ],
+      "support_sizes": [
+        3550
+      ]
+    },
+    {
+      "L": 2,
+      "YES": false,
+      "actual_signal_alias_disagreements": 2,
+      "cut": 2,
+      "defect": 2,
+      "dummies": 0,
+      "inconsistent_signal_groups": 2,
+      "inter_run_cost": 0,
+      "local_run_cost": 2,
+      "m": 49340,
+      "n": 29604,
+      "original_exact_opt": 4,
+      "proper_distinct_balanced_connected": true,
+      "raw_sha256": "620e77610cf05036920ca82accde6c370236c3dd6b31891142bc43e650a3938b",
+      "support_false_rows": [
+        1,
+        1
+      ],
+      "support_sizes": [
+        3598,
+        3598
+      ]
+    },
+    {
+      "L": 2,
+      "YES": true,
+      "actual_signal_alias_disagreements": 0,
+      "cut": 0,
+      "defect": 0,
+      "dummies": 0,
+      "inconsistent_signal_groups": 0,
+      "inter_run_cost": 0,
+      "local_run_cost": 0,
+      "m": 49340,
+      "n": 29604,
+      "original_exact_opt": 0,
+      "proper_distinct_balanced_connected": true,
+      "raw_sha256": "a181142148bca3e768c0e17d568d5c734146309970856036fce05ee9289270d3",
+      "support_false_rows": [
+        0,
+        0
+      ],
+      "support_sizes": [
+        3598,
+        3598
+      ]
+    }
+  ]
+}
