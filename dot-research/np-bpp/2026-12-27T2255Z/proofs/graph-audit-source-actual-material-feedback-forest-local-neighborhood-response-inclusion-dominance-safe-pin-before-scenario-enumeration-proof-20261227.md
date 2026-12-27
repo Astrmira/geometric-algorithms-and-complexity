@@ -1,0 +1,35 @@
+# Actual material-feedback forest: locally certified safe pins before scenario enumeration
+
+Use the actual Boolean region-response setting of graph-audit-source-actual-material-feedback-forest-Boolean-scenario-vector-weighted-nogood-exact-common-observation-response-inclusion-compression-proof-20261227.md. Delete a verified set D of private actual material vertices to expose a retained incidence forest, retaining every original row even if it becomes isolated. The observation boundary consists of the original degree-one material IDs and is disjoint from D. An assignment to D gives every retained component exact residual row requirements. No hidden exterior restrictions are considered inside this response problem. The aim is to preserve the full actual Boolean boundary response, not necessarily every original exact word.
+
+## 1. Actual local dependency bank
+
+Construct the bipartite incidence of D variables versus retained forest components: v∈D touches component C iff some original row in C contains material v. Isolated retained row vertices count as components. Distinct occurrences are deduplicated for this adjacency, but all original row incidences are retained to compute actual residual requirements. Each private material has at most its original degree many touched components, here at most three.
+
+For v∈D let H(v) denote its touched components, and let U(v) be the set of OTHER currently unpinned D materials touching any component in H(v). Already safely pinned D materials contribute their fixed values to all actual rows. If v touches no component (not possible for an ordinary used material, but harmless), it can be pinned arbitrarily.
+
+For every assignment alpha to U(v) and for b=0,1, define R_b(alpha) to be the full actual boundary response of the union of components H(v) with v=b and neighbor values alpha, including previously fixed material values. These components have disjoint actual boundary labels because the retained incidence is a forest and no boundary material was deleted. The response product includes all actual residual row constraints in those components, including isolated rows. Thus R_b may be empty, and in an empty-boundary component its menu is either the singleton empty word or empty. The residual requirements are fully determined by alpha,b and previous pins; no other unpinned D value touches those components.
+
+For each alpha compare the two local full response menus using the exact two-scenario forest DP: all actual boundary leaves choose the same full 0/1 bit across scenarios, and the root mask detects whether a common boundary profile extends in one case but not the other. This provides exact inclusion (including emptiness) and actual counterexample profile if inclusion fails. Its complexity is polynomial in the actual touched forest size, independent of the cardinality of local full response menus.
+
+## 2. Fixed safe pin condition and proof
+
+If for every alpha one finds
+
+    R_1(alpha) subset R_0(alpha),
+
+then pin v=0. Likewise if all R_0(alpha) subset R_1(alpha), pin v=1. Both conditions are purely actual, verified independently of any unknown target.
+
+Proof: take any full boundary profile from any genuine original exact physical assignment respecting prior safe pins. Its current v value is either already canonical or not. In the latter case, keep every other D bit and every actual material in unaffected components fixed. Their physical row requirements and truth are unchanged, since v occurs only within H(v). The old full boundary restriction on H(v) lies in the noncanonical local menu for the true neighbor pattern alpha. By the verified inclusion it has some actual exact forest backfill in the canonical menu, with precisely the same boundary bits. Replace all private retained material bits in H(v) by that backfill and set v to its canonical bit. Every original row now remains exactly-one, including all original rows in H(v) and isolated ones; no other actual row touches the replaced private component materials except through the already fixed D coordinates. All actual boundary coordinates, including those outside H(v), are unchanged. Conversely every exact word with the pin is an original exact word. Therefore the entire full boundary response is preserved exactly, even though individual original witnesses may be lost.
+
+The proof also covers previously pinned D coordinates: they are held fixed in local residual rows and not changed by the backfill. Thus the test can be repeated mechanically after every successful safe pin. Keep the same actual component graph and update their residual RHS constants; remove the pinned variable from the unpinned neighbor sets. This is not claiming restored material vertices need to be physically added to the retained forest.
+
+The cost per candidate is at most 2^{|U(v)|} poly(N), not 2^{|D|}. Trying every currently unpinned candidate repeatedly costs at most a polynomial number of such tests overall (at most |D| successful eliminations); any failed test is simply unresolved. If all examined local neighborhoods have size O(log N), these preprocessing tests are polynomial. No universal bound on neighborhood sizes, successful pin count, or remaining scenario count follows. The subsequent exact common-observation algorithm must still account for all remaining D assignments unless an independently verified complete response bank is available. This differs from pairwise scenario inclusion AFTER full enumeration: here a local neighborhood condition proves the same pin for every remote scenario at once BEFORE enumerating them.
+
+## 3. Conditional local canonical functions, no automatic recursive elimination claim
+
+A weaker condition is that for every alpha at least one of R_0(alpha),R_1(alpha) contains the other, with the containment direction potentially depending on alpha. Choose a canonical f_v(alpha) of the larger local menu, with a fixed tie rule. The preceding proof shows the nonlinear relation v=f_v(U(v)) preserves the full actual boundary response. If both menus empty, either choice is harmless for that alpha because no original extension exists through these components.
+
+This acquires a verified local deterministic table using the same actual tests; it can reduce enumeration provided remaining scenarios satisfying these tables are obtained completely. However successive functional eliminations can induce dependencies among neighboring material labels and enlarge their scopes. Fixed-pin closure above avoids this complication. We do NOT claim arbitrary such functions can be eliminated sequentially while keeping the original neighborhood bounds, and do not replace actual row requirements with functions unless all resulting responses are certified.
+
+No target labels, source witness, hidden physical phase, or approximate objective assumption is used. All local tests concern true full boundary response inclusion, not convex relaxation or affine projections. This is a conditional safe response compression, not a general exact-one solver or fixed-gap assertion.

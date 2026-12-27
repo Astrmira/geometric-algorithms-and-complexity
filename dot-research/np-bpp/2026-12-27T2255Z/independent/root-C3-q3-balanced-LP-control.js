@@ -1,0 +1,2 @@
+const words=[];for(let x=0;x<8;x++){let b=Array.from({length:3},(_,j)=>(x>>j)&1),u=Number(b.every(v=>!v)),F=2*b.reduce((a,v)=>a+v,0)+5*u;words.push({omitted:b,activated_penalty:u,objective:F})}const min=Math.min(...words.map(x=>x.objective));if(min!==2)throw Error("wrong");const out={all_reward_selections:words,integer_optimum:min,LP_lower_certificate:"2*sum(b)+5*u >= 2*sum(w)+5*u >= 2+3*u >= 2",attained_by:{b:[1,0,0],w:[1,0,0],u:0}};
+console.log(JSON.stringify(out));
