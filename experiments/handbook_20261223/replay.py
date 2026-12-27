@@ -126,7 +126,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "five_variable_gaussian_threshold",
          "three_growth_factors_for_the_prefix_table",
          "weighted_intersections_for_rotating_markers",
-         "vector_gaussian_with_equal_shifted_covariances")
+         "vector_gaussian_with_equal_shifted_covariances",
+         "negative_precision_shrinkage_and_original_covariances")
 
 
 def main():
