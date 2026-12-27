@@ -487,6 +487,7 @@ $$
 | [multilevel_slope_and_gram_cost.py](multilevel_slope_and_gram_cost.py) | 1770–1775　四条窄条件、分层区间计数、调整高度的重数、二次恒等式和三重对数费用 |
 | [mixed_free_time_digits.py](mixed_free_time_digits.py) | 1776–1778　提升后的实线不交、分段进位上界、首层费用和五次方下界 |
 | [rotating_truncated_cube.py](rotating_truncated_cube.py) | 1779–1781　截断盒穷举及平方读数、轮换前缀、二元熵费用的有理区间 |
+| [two_readings_and_a_second_terminal_coupling.py](two_readings_and_a_second_terminal_coupling.py) | 1782–1784　同格两个读数、换末端配对与维数指数 3242/15921 |
 | [residual_moments_and_moving_supports.py](residual_moments_and_moving_supports.py) | 1602–1607 的余维一计数、带权扩张、球面提升和幂次平衡 |
 | [strip_paths.py](strip_paths.py) | 侧面梯形、凸室内最少转折数、重复跳过的次数及两翼的完整路径合并 |
 
