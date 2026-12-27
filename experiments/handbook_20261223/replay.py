@@ -115,7 +115,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "rotating_truncated_cube",
          "two_readings_and_a_second_terminal_coupling",
          "triangular_hashes_and_rotating_gaussian_prefixes",
-         "six_cross_pairs_and_mixed_multiplicities")
+         "six_cross_pairs_and_mixed_multiplicities",
+         "private_slope_digits_and_fixed_gaussian_prefixes")
 
 
 def main():
