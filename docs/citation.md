@@ -6,6 +6,7 @@
 
 | 引用对象 | 稳定入口 | 附加定位 |
 |---|---|---|
+| 专著第五版，2026-12-27 | [Git 提交 `1f1938df8759`](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/1f1938df8759b1ba22194a8904923fd0293b3c0d68866d6639d71ac1b42533ae) | 仓库版 `v5`，尚未在 Zenodo 发布。主版 568 页，详版 892 页，参见[234 项断言的双版页码](pages.tsv)。 |
 | 专著第四版，2026-12-22 | [10.5281/zenodo.25499008](https://doi.org/10.5281/zenodo.25499008) | 版本 `v4`。主版 485 页，完整版 705 页，参见[172 项陈述的页码对照](../publications/zenodo/v4/pages.tsv)。 |
 | 专著第三版，2026-12-15 | [10.5281/zenodo.25242533](https://doi.org/10.5281/zenodo.25242533) | 版本 `v3`，取材提交 `d43c0e7`。请注明主版或完整版，参见[两版页码对照](../publications/zenodo/v3/pages.tsv)。 |
 | 专著第二版，2026-12-14 | [10.5281/zenodo.25160343](https://doi.org/10.5281/zenodo.25160343) | 版本 `2026-12-14.851f2ad`，171 页正文及当期资料包。 |

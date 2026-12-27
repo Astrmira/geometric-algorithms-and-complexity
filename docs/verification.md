@@ -8,7 +8,7 @@
 
 v5 的[双版页码](pages.tsv)覆盖 234 项断言，按证据编号查询。`main` 与 `expanded` 分别表示主稿和详版，`n` 是标签编号，无编号段落填 `-`。`print` 是印刷页，`pdf` 是从 1 开始的 PDF 引用目标页。TeX 将命题标题与编号标签分到相邻页时两者可能差一页。复核推导应以同名标签为准。查证已发布的定理请对照[第四版页表](../publications/zenodo/v4/pages.tsv)或[第三版页表](../publications/zenodo/v3/pages.tsv)。
 
-[程序表](programs.tsv)中，v5 的平面弱网复核包括位置表和前缀参数 `H2GS`、`H2SG`、`H2PF`，上界中的关联和精度估计 `H2LC`、`H2CB`、`H2LK`、`H2MW`，以及深度装填与模型限制 `H2DP`、`H2IC`、`H2FH`。各项的检查范围见[手册专题](../experiments/handbook_20261223/README.md)与[全量复算](../experiments/handbook_20261223/全量复算.txt)。
+[程序表](programs.tsv)中，v5 的平面弱网复核包括位置表和前缀参数 `H2GS`、`H2SG`、`H2PF`，上界中的关联和精度估计 `H2LC`、`H2CB`、`H2LK`、`H2MW`，以及深度装填与模型限制 `H2DP`、`H2IC`、`H2FH`。按[程序编号](../experiments/catalog.md)查对应断言，按[脚本名称](../experiments/handbook_20261223/checks.md)查检查范围和输出行。
 
 第四版核验沿用 `V4` 编号。`V4C1` 需要 Rust 编译器，`V4C7` 依赖 SymPy 并读取同目录的 `cubic_seven_windows.json`。这些计算的适用范围见[附录 B](../paper/geometric-transversals/chapters/checks.tex)及[复算说明](proof-sources.md)。一般推导与 Lean 形式化分别按断言核对。
 
@@ -123,6 +123,6 @@ python -X utf8 -B docs/catalog.py --write
 python -X utf8 -B docs/catalog.py
 ```
 
-第一条根据 [evidence.tsv](evidence.tsv)、[frontiers.tsv](frontiers.tsv) 和 [programs.tsv](programs.tsv) 重建中英文结果表、问题索引和实验入口。第二条只核对编号、路径、定理声明位置和生成内容。数学口径仍需作者逐条复核。
+第一条根据 [evidence.tsv](evidence.tsv)、[frontiers.tsv](frontiers.tsv) 和 [programs.tsv](programs.tsv) 重建中英文结果表、问题表和[程序目录](../experiments/catalog.md)。它也按[笔记分表](../notes/research_sources.md)更新篇数，并把[脚本说明](../experiments/handbook_20261223/checks.tsv)与实际重放顺序、输出范围配对。第二条只核对编号、路径、定理声明位置和生成内容。数学口径仍需作者逐条复核。
 
 修订论文后，用 `tectonic --keep-intermediates` 分别编译两个入口。在总仓根目录执行 `python -B -X utf8 docs/pages.py --write`，从对应的 `.aux` 和 `.pdf` 重建工作区页表，再用 `python -B -X utf8 docs/pages.py --aux` 核对。构建在独立目录时两次都传 `--folder` 和该目录路径。

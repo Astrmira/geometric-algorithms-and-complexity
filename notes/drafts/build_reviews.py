@@ -1,4 +1,4 @@
-"""Build the internal reading editions. Requires pdfLaTeX, reportlab and pypdf."""
+"""使用 pdfLaTeX、reportlab 与 pypdf 生成内部研读稿。"""
 
 from io import BytesIO
 from pathlib import Path
@@ -10,9 +10,8 @@ from reportlab.pdfgen.canvas import Canvas
 
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-WORK = ROOT / "tmp" / "pdfs"
-OUT = ROOT / "output" / "pdf"
+WORK = HERE / "build"
+OUT = HERE / "pdf"
 PAPERS = (
     ("rectangle-piercing", "Explicit bounds for piercing rectangles", 7),
     ("congruent-balls", "Strong nets for translates in three dimensions", 13),
@@ -22,7 +21,7 @@ PAPERS = (
 
 
 def running_matter(width, height, page, total, title):
-    """Draw the running heads, separators and folios as vector content."""
+    """用矢量绘制页眉、分隔线与页码。"""
     stream = BytesIO()
     pdf = Canvas(stream, pagesize=(width, height), invariant=True)
     left = 25 * 72 / 25.4
@@ -64,7 +63,7 @@ def build(slug, title, expected_pages):
     writer = PdfWriter(clone_from=WORK / f"{slug}.pdf")
     total = len(writer.pages)
     if total != expected_pages:
-        print(f"{slug} has {total} pages. Check the page references.")
+        print(f"{slug} 共 {total} 页，请核对页码引用。")
     for i, page in enumerate(writer.pages, 1):
         w, h = float(page.mediabox.width), float(page.mediabox.height)
         page.merge_page(running_matter(w, h, i, total, title))

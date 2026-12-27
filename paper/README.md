@@ -29,7 +29,7 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 ## 历史文件
 
-- [早期导航稿](manuscript.tex)保留公式和装配探索。引用精确次数时以[第 18 章的模型](geometric-transversals/chapters/18-rank.tex)为准。平面无向困难性引用[定理 19.5](geometric-transversals/chapters/19-hardness.tex#L143)。早期稿的单列拼接论证已由[按活跃端点分摊费用的证明](../notes/137_planar_undirected_half_charges.md)取代。
+- [早期导航稿](manuscript.tex)保留公式和装配探索。引用精确次数时以[第 18 章的模型](geometric-transversals/chapters/18-rank.tex)为准。平面无向困难性引用[定理 19.5](geometric-transversals/chapters/19-hardness.tex#L127)。早期稿的单列拼接论证已由[按活跃端点分摊费用的证明](../notes/137_planar_undirected_half_charges.md)取代。
 - [匿名稿](focs26_3d_balls_eps_nets.tex)与[具名投稿资料](arxiv/)分开维护。发表记录按实际的公开标识核对。
-- [内部研读稿](../notes/drafts/)及其[输出](../output/pdf/)供回溯使用。先核对其中的常数、量词和版本，再考虑引用。
-- 文献原件位于 `papers/`，用于查证出处。总仓的成果清单不把这些第三方论文计入作者工作。
+- [内部研读稿及源码](../notes/drafts/)和[早期 PDF](../notes/drafts/pdf/)供回溯使用。先核对其中的常数、量词和版本，再考虑引用。
+- [Conway 等人的论文原件](references/2507.13296.pdf)供[笔记 01](../notes/01_conway_theorem9_anatomy.md)核对出处。第三方文献单独保存在 `references/`。
