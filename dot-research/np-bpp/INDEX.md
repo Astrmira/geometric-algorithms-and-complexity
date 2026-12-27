@@ -19,3 +19,12 @@ The latest exact zero-defect word, preceding 1-defect word, and audit are in [11
 ## Main open issue
 
 The general native fixed-positive-gap promise, and therefore NP ⊆ BPTIME(n^{O(log n)}) / NP ⊆ BPP, remain unresolved. Individual finite exact controls and scoped structural conditions should not be interpreted as a general guarantee. The current direction is to develop verified existence-preserving nonlinear reductions or mechanically acquire a provably small global obstruction, rather than requiring every valid solution's affine chart to have low width.
+
+## Later evidence (2026-12-27, through 11:58 UTC)
+
+- [1140Z](2026-12-27T1140Z/README.md): genuine high-source-girth near-incumbent matching-domain obstruction; not an unrestricted lower bound.
+- [1144Z](2026-12-27T1144Z/README.md): exact physical free-default replays and direct integer-cycle image rank conditions.
+- [1150Z](2026-12-27T1150Z/README.md): explicit high-real-nullity / zero-cohomology family, independently audited char0 existence lift, and conditional connected-chunk/transport algorithms.
+- [1158Z](2026-12-27T1158Z/README.md): exact shore-aligned weighted Hall-layer response mincut, independent 373,248 finite matching checks, 1,024 mincut optimizations, and actual localized surplus/rechart conditions.
+
+The new results do not establish a universal low-rank, small-obstruction or positive-surplus condition, and do not resolve NP ⊆ BPTIME(n^{O(log n)}) or NP ⊆ BPP.
