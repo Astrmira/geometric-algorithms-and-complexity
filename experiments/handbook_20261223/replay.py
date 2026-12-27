@@ -136,7 +136,9 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "slope_scales_and_local_curvature",
          "local_arcs_and_moving_horizontal_coordinates",
          "flag_polynomial_transfer",
-         "critical_cubic_orbits")
+         "critical_cubic_orbits",
+         "complex_flags_and_radial_constants",
+         "weighted_stops_and_flag_tests")
 
 
 def main():
