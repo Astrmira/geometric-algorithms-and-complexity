@@ -1,0 +1,550 @@
+{
+  "smallBetaControls": [
+    {
+      "b": 0,
+      "dim": 0,
+      "expected": [
+        "1"
+      ],
+      "transition": [
+        {
+          "r": 0,
+          "plus": "0",
+          "same": "1",
+          "minus": "0"
+        }
+      ],
+      "stage": [
+        {
+          "k": 0,
+          "rankTotals": [
+            "1"
+          ],
+          "perMatrix": [
+            "1"
+          ]
+        },
+        {
+          "k": 1,
+          "rankTotals": [
+            "1"
+          ],
+          "perMatrix": [
+            "1"
+          ]
+        },
+        {
+          "k": 2,
+          "rankTotals": [
+            "1"
+          ],
+          "perMatrix": [
+            "1"
+          ]
+        },
+        {
+          "k": 3,
+          "rankTotals": [
+            "1"
+          ],
+          "perMatrix": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "b": 1,
+      "dim": 0,
+      "expected": [
+        "1",
+        "0"
+      ],
+      "transition": [
+        {
+          "r": 0,
+          "plus": "0",
+          "same": "4",
+          "minus": "0"
+        }
+      ],
+      "stage": [
+        {
+          "k": 0,
+          "rankTotals": [
+            "1",
+            "0"
+          ],
+          "perMatrix": [
+            "1",
+            null
+          ]
+        },
+        {
+          "k": 1,
+          "rankTotals": [
+            "4",
+            "0"
+          ],
+          "perMatrix": [
+            "4",
+            null
+          ]
+        },
+        {
+          "k": 2,
+          "rankTotals": [
+            "16",
+            "0"
+          ],
+          "perMatrix": [
+            "16",
+            null
+          ]
+        },
+        {
+          "k": 3,
+          "rankTotals": [
+            "64",
+            "0"
+          ],
+          "perMatrix": [
+            "64",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "b": 2,
+      "dim": 1,
+      "expected": [
+        "1",
+        "0",
+        "1"
+      ],
+      "transition": [
+        {
+          "r": 0,
+          "plus": "6",
+          "same": "10",
+          "minus": "0"
+        },
+        {
+          "r": 2,
+          "plus": "0",
+          "same": "10",
+          "minus": "6"
+        }
+      ],
+      "stage": [
+        {
+          "k": 0,
+          "rankTotals": [
+            "1",
+            "0",
+            "0"
+          ],
+          "perMatrix": [
+            "1",
+            null,
+            "0"
+          ]
+        },
+        {
+          "k": 1,
+          "rankTotals": [
+            "10",
+            "0",
+            "6"
+          ],
+          "perMatrix": [
+            "10",
+            null,
+            "6"
+          ]
+        },
+        {
+          "k": 2,
+          "rankTotals": [
+            "136",
+            "0",
+            "120"
+          ],
+          "perMatrix": [
+            "136",
+            null,
+            "120"
+          ]
+        },
+        {
+          "k": 3,
+          "rankTotals": [
+            "2080",
+            "0",
+            "2016"
+          ],
+          "perMatrix": [
+            "2080",
+            null,
+            "2016"
+          ]
+        }
+      ]
+    },
+    {
+      "b": 3,
+      "dim": 3,
+      "expected": [
+        "1",
+        "0",
+        "7",
+        "0"
+      ],
+      "transition": [
+        {
+          "r": 0,
+          "plus": "42",
+          "same": "22",
+          "minus": "0"
+        },
+        {
+          "r": 2,
+          "plus": "0",
+          "same": "58",
+          "minus": "6"
+        }
+      ],
+      "stage": [
+        {
+          "k": 0,
+          "rankTotals": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "perMatrix": [
+            "1",
+            null,
+            "0",
+            null
+          ]
+        },
+        {
+          "k": 1,
+          "rankTotals": [
+            "22",
+            "0",
+            "42",
+            "0"
+          ],
+          "perMatrix": [
+            "22",
+            null,
+            "6",
+            null
+          ]
+        },
+        {
+          "k": 2,
+          "rankTotals": [
+            "736",
+            "0",
+            "3360",
+            "0"
+          ],
+          "perMatrix": [
+            "736",
+            null,
+            "480",
+            null
+          ]
+        },
+        {
+          "k": 3,
+          "rankTotals": [
+            "36352",
+            "0",
+            "225792",
+            "0"
+          ],
+          "perMatrix": [
+            "36352",
+            null,
+            "32256",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "b": 4,
+      "dim": 6,
+      "expected": [
+        "1",
+        "0",
+        "35",
+        "0",
+        "28"
+      ],
+      "transition": [
+        {
+          "r": 0,
+          "plus": "210",
+          "same": "46",
+          "minus": "0"
+        },
+        {
+          "r": 2,
+          "plus": "96",
+          "same": "154",
+          "minus": "6"
+        },
+        {
+          "r": 4,
+          "plus": "0",
+          "same": "136",
+          "minus": "120"
+        }
+      ],
+      "stage": [
+        {
+          "k": 0,
+          "rankTotals": [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "perMatrix": [
+            "1",
+            null,
+            "0",
+            null,
+            "0"
+          ]
+        },
+        {
+          "k": 1,
+          "rankTotals": [
+            "46",
+            "0",
+            "210",
+            "0",
+            "0"
+          ],
+          "perMatrix": [
+            "46",
+            null,
+            "6",
+            null,
+            "0"
+          ]
+        },
+        {
+          "k": 2,
+          "rankTotals": [
+            "3376",
+            "0",
+            "42000",
+            "0",
+            "20160"
+          ],
+          "perMatrix": [
+            "3376",
+            null,
+            "1200",
+            null,
+            "720"
+          ]
+        },
+        {
+          "k": 3,
+          "rankTotals": [
+            "407296",
+            "0",
+            "9596160",
+            "0",
+            "6773760"
+          ],
+          "perMatrix": [
+            "407296",
+            null,
+            "274176",
+            null,
+            "241920"
+          ]
+        }
+      ]
+    },
+    {
+      "b": 5,
+      "dim": 10,
+      "expected": [
+        "1",
+        "0",
+        "155",
+        "0",
+        "868",
+        "0"
+      ],
+      "transition": [
+        {
+          "r": 0,
+          "plus": "930",
+          "same": "94",
+          "minus": "0"
+        },
+        {
+          "r": 2,
+          "plus": "672",
+          "same": "346",
+          "minus": "6"
+        },
+        {
+          "r": 4,
+          "plus": "0",
+          "same": "904",
+          "minus": "120"
+        }
+      ],
+      "stage": [
+        {
+          "k": 0,
+          "rankTotals": [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "perMatrix": [
+            "1",
+            null,
+            "0",
+            null,
+            "0",
+            null
+          ]
+        },
+        {
+          "k": 1,
+          "rankTotals": [
+            "94",
+            "0",
+            "930",
+            "0",
+            "0",
+            "0"
+          ],
+          "perMatrix": [
+            "94",
+            null,
+            "6",
+            null,
+            "0",
+            null
+          ]
+        },
+        {
+          "k": 2,
+          "rankTotals": [
+            "14416",
+            "0",
+            "409200",
+            "0",
+            "624960",
+            "0"
+          ],
+          "perMatrix": [
+            "14416",
+            null,
+            "2640",
+            null,
+            "720",
+            null
+          ]
+        },
+        {
+          "k": 3,
+          "rankTotals": [
+            "3810304",
+            "0",
+            "229985280",
+            "0",
+            "839946240",
+            "0"
+          ],
+          "perMatrix": [
+            "3810304",
+            null,
+            "1483776",
+            null,
+            "967680",
+            null
+          ]
+        }
+      ]
+    }
+  ],
+  "coset": {
+    "beta": 5,
+    "gens": [
+      "0-1",
+      "2-3",
+      "2-4"
+    ],
+    "target": "3-4",
+    "q": 7,
+    "LrankHist": [
+      1,
+      0,
+      4,
+      0,
+      3,
+      0
+    ],
+    "targetCosetHist": [
+      0,
+      0,
+      4,
+      0,
+      4,
+      0
+    ],
+    "transform": [
+      {
+        "k": 0,
+        "N0": "1",
+        "Nt": "0",
+        "unionNumerator": "64",
+        "unionDenominator": "1"
+      },
+      {
+        "k": 1,
+        "N0": "118",
+        "Nt": "24",
+        "unionNumerator": "6016",
+        "unionDenominator": "1024"
+      },
+      {
+        "k": 2,
+        "N0": "27136",
+        "Nt": "13440",
+        "unionNumerator": "876544",
+        "unionDenominator": "1048576"
+      },
+      {
+        "k": 3,
+        "N0": "12648448",
+        "Nt": "9805824",
+        "unionNumerator": "181927936",
+        "unionDenominator": "1073741824"
+      }
+    ]
+  },
+  "allPass": true
+}
