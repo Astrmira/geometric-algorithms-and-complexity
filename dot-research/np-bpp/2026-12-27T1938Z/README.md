@@ -1,0 +1,3 @@
+# B2 / NP research — 2026-12-27 19:38 UTC
+
+Weighted cube edge-isoperimetric bound on rank of high-overlap folding directions, measured actual Fourier support only; weighted relation Tanner expander decoder via true checks and spectral radius condition, no generic expansion/error bound. Root synthetic GF2^5 full nonzero subspace 31 frequencies,155 triple checks, all497 error sets size≤2 recovered true labels, max2 flips (easy additive subspace also low doubling). General rank-t affine nonzero factor greedy direct-sum backdoor approximation, rank1 residual actual exact linear leaf; prior native rank2 plane-hit credited, no generic small hitting rank or t>1 leaf solver. No universal NP inclusion.
