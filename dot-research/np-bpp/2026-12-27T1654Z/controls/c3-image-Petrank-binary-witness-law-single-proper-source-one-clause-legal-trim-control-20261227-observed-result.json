@@ -1,0 +1,93 @@
+[
+  {
+    "witness": 1,
+    "truth": [
+      1,
+      0,
+      0
+    ],
+    "f": 1,
+    "sourceElements": 126,
+    "sourceTriplets": 99,
+    "selectedBefore": 45,
+    "selectedAfter": 42,
+    "elementHistogramBefore": {
+      "1": 117,
+      "2": 9
+    },
+    "elementHistogramAfter": {
+      "0": 6,
+      "1": 114,
+      "2": 6
+    },
+    "removedFalseWitnessTests": [
+      "0:0:test1",
+      "0:1:test1",
+      "0:2:test1"
+    ],
+    "baseRows": 1395,
+    "baseMaterials": 1395,
+    "allCubic": true,
+    "connected": true,
+    "chosenComplementWeight": 465,
+    "actualD": 12,
+    "rowHistogram": {
+      "0": 6,
+      "1": 1383,
+      "2": 6
+    },
+    "rowHistogramByType": {
+      "eq": {
+        "1": 594
+      },
+      "element": {
+        "0": 6,
+        "1": 114,
+        "2": 6
+      },
+      "guard": {
+        "1": 675
+      }
+    }
+  },
+  {
+    "witness": 0,
+    "truth": [
+      1,
+      0,
+      0
+    ],
+    "f": 0,
+    "sourceElements": 126,
+    "sourceTriplets": 99,
+    "selectedBefore": 42,
+    "selectedAfter": 42,
+    "elementHistogramBefore": {
+      "1": 126
+    },
+    "elementHistogramAfter": {
+      "1": 126
+    },
+    "removedFalseWitnessTests": [],
+    "baseRows": 1395,
+    "baseMaterials": 1395,
+    "allCubic": true,
+    "connected": true,
+    "chosenComplementWeight": 465,
+    "actualD": 0,
+    "rowHistogram": {
+      "1": 1395
+    },
+    "rowHistogramByType": {
+      "eq": {
+        "1": 594
+      },
+      "element": {
+        "1": 126
+      },
+      "guard": {
+        "1": 675
+      }
+    }
+  }
+]
