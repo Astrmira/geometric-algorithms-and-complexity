@@ -1,0 +1,58 @@
+{
+  "NO": {
+    "fillerTriples": 212,
+    "guards": 70,
+    "equalities": 35,
+    "corePhysicalRows": 14,
+    "semanticRoots": 7,
+    "NAEFactors": 7,
+    "sinks": [
+      {
+        "size": 7,
+        "even": false
+      }
+    ],
+    "badSinks": 1,
+    "allPass": true,
+    "physicalBad": 1
+  },
+  "YES": {
+    "fillerTriples": 212,
+    "guards": 70,
+    "equalities": 35,
+    "corePhysicalRows": 14,
+    "semanticRoots": 7,
+    "NAEFactors": 7,
+    "sinks": [
+      {
+        "size": 7,
+        "even": true
+      }
+    ],
+    "badSinks": 0,
+    "allPass": true,
+    "physicalBad": 0
+  },
+  "twoNO": {
+    "fillerTriples": 424,
+    "guards": 140,
+    "equalities": 70,
+    "corePhysicalRows": 28,
+    "semanticRoots": 14,
+    "NAEFactors": 14,
+    "sinks": [
+      {
+        "size": 7,
+        "even": false
+      },
+      {
+        "size": 7,
+        "even": false
+      }
+    ],
+    "badSinks": 2,
+    "allPass": true,
+    "physicalBackfillBad": 2
+  },
+  "allPass": true
+}
