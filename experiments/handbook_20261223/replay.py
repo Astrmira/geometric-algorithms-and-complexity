@@ -103,7 +103,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "mixed_displacement_endpoints",
          "two_offsets_in_the_seven_step_moment",
          "fixed_positions_and_mixed_translation_moments",
-         "four_couplings_and_two_center_adjustments")
+         "four_couplings_and_two_center_adjustments",
+         "quadratic_pair_and_nineteen_readings")
 
 
 def main():
