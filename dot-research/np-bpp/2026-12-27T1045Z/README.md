@@ -1,0 +1,11 @@
+# Blind native lifted dictionary quotient and base family control
+
+Standalone addendum to batch 2026-12-27T1043Z: the general translation-stabilizer phase branch count is polynomial in the number of actual distinct coordinate normals. On the good growing-base lift distribution, the quotient has base-scale size, and nonrepeat legal odd words are excluded by the physical weight bound. This does not solve the remaining source SAT problem. Blind distinct-row degree rules nevertheless solve the two constructed low/high-width YES families.
+
+Root independent finite check on actual BASE n72 and n144 (copied raw arrays from the earlier batch): 17 and 24 homogeneous dictionary forms, trivial stabilizers, 8 and 16 distinct row types, exact selected physical weights 24 and 48, all 216 original rows verified. Abstract full-coset extensions with one or two extra dimensions have stabilizer sizes 2 and 4 respectively; these algebraic extensions are not a physical lift simulation.
+
+New contained-footprint recourse and robust LP retention guarantee for verified positive uniform classes: independently constructed actual m5 base N225 verifies 42 incidence swaps, rank217/nullity8, 25 distinct rowtypes, 19 low classes and 11 high classes. The maximum LP recourse deficit is 81, low-bank physical packing D27, W66; one high class completes exact W75. The finite fixture is not a log-girth simulation. Its growing-lift theorem depends on the separately archived rank-light/exact-target law. It does not show a universal small retained bank.
+
+Actual three-port required-matching mimics have a complementary-profile minimum-tie condition. The N267 prism base control and N75 negative table both replayed with exact raw and result equality: the prism's small three-port bank admits a model primal certificate restoring all 445 original source rows; the unique complementary minimum table is a negative mimic control. This is not a generic blossom run on the positive stock or a universal small region decomposition.
+
+The high-source-girth balanced phase approximation is also robust to a small number of nonbalanced sign exceptions, with an explicit linear exception term. This does not imply arbitrary fixed gap on the exact5 source or native logarithmic-girth lift.
