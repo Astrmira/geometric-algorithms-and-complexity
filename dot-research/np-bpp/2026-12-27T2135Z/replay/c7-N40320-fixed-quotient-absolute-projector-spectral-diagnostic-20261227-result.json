@@ -1,0 +1,149 @@
+{
+  "AK_fro": 9.477011166055252e-14,
+  "N": 40320,
+  "P_idempotence_probe": 1.9160188353179904e-14,
+  "P_ones_err": 2.6548494626092945e-14,
+  "certified_real_dim": 448,
+  "fiber": 24,
+  "n": 1680,
+  "gram_null_eig_max": 6.192727471626911e-15,
+  "gram_null_eig_min": -5.231434800231773e-15,
+  "gram_positive_eig_min": 0.0734791151562193,
+  "raw_sha256": "245b0039dbb8920035325a2b6df1301152bd3a9b4e2c93c485093847a29d8b4e",
+  "map_sha256": "da2e73b6d0d2591578cbd62283eb611966e863031c0038b0c07a14766508beb7",
+  "quotient_cover_verified": true,
+  "no_source_labels": true,
+  "predeclared": true,
+  "runtime_seconds": 2.87715744972229,
+  "kernel": {
+    "eigenvalues": [
+      2.5831997012122785,
+      2.585760146925582
+    ],
+    "rayleigh": 2.583199701212278,
+    "eigen_residual": 1.5096352810611705e-13,
+    "Af_norm": 1.8882365198158215e-13,
+    "energy_mean_abs": 5.957142857142857,
+    "threshold_intervals": 1,
+    "threshold": 0.5235987755982988,
+    "bound_D_fraction": 1,
+    "raw": {
+      "B": 1680,
+      "D": 1674,
+      "W": 10,
+      "rows_hist": [
+        1668,
+        0,
+        6,
+        6
+      ],
+      "physical": {
+        "B": 40320,
+        "D": 40176,
+        "W": 240,
+        "rows_hist": [
+          40032,
+          0,
+          144,
+          144
+        ]
+      }
+    },
+    "legal": {
+      "B": 864,
+      "D": 708,
+      "W": 560,
+      "rows_hist": [
+        510,
+        816,
+        198,
+        156
+      ],
+      "physical": {
+        "B": 20736,
+        "D": 16992,
+        "W": 13440,
+        "rows_hist": [
+          12240,
+          19584,
+          4752,
+          3744
+        ]
+      }
+    },
+    "legal_selected_ids_encoding": {
+      "inclusive_range": [
+        0,
+        553
+      ],
+      "additional": [
+        886,
+        996,
+        1221,
+        1222,
+        1223,
+        1302
+      ]
+    }
+  },
+  "full": {
+    "Delta": 4.591129128647095,
+    "cheeger_bound": 3.2567489472045694,
+    "conditional_ratio_pass": false,
+    "cut": 626.1459937331081,
+    "cuts_scanned": 1436,
+    "eigen_residual": 4.122429731861022e-15,
+    "eigenvalues": [
+      4.732091125720143e-16,
+      1.1550986051489636,
+      1.155513746766489
+    ],
+    "rayleigh": 1.1550986051489616,
+    "ratio": 0.8326409491131757,
+    "raw": {
+      "B": 1680,
+      "D": 960,
+      "W": 752,
+      "rows_hist": [
+        912,
+        0,
+        48,
+        720
+      ],
+      "physical": {
+        "B": 40320,
+        "D": 23040,
+        "W": 18048,
+        "rows_hist": [
+          21888,
+          0,
+          1152,
+          17280
+        ]
+      }
+    },
+    "legal": {
+      "B": 1623,
+      "D": 1314,
+      "W": 560,
+      "rows_hist": [
+        966,
+        57,
+        348,
+        309
+      ],
+      "physical": {
+        "B": 38952,
+        "D": 31536,
+        "W": 13440,
+        "rows_hist": [
+          23184,
+          1368,
+          8352,
+          7416
+        ]
+      }
+    },
+    "legal_selected_ids": "Full 560 IDs emitted in original run stdout; the exact replay script emits them again. No manually transcribed unverified list retained."
+  }
+}
