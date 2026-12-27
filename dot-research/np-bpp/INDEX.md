@@ -88,3 +88,5 @@ This exact objective identity is a strong transfer and a precise explanation of 
 - [1344Z](2026-12-27T1344Z/README.md): global 2SAT+matching cluster exact coupling, zero-temperature block heatbath with verified Dobrushin condition, direct physical critical-owner rechart, arbitrary region reconciliation, effective event stabilizer LLL, conditional perfect occurrence graph solver.
 
 These are correct scoped mechanisms, not a proof of a uniform quasi-polynomial algorithm for SAT or NP.
+
+- [1348Z](2026-12-27T1348Z/README.md): audited overlapping heat-bath transport LP and private GF(2) protector chart, conditional rank-certified quota saturation, and raw cycle port delta-matroid obstruction.
