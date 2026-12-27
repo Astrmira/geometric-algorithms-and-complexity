@@ -1,0 +1,9 @@
+'use strict';
+// Actual Fano hub robust-NO finite base x=3, class K3,3 hub graph.
+const x=3,lines=[];for(let a=1;a<=7;a++)for(let b=a+1;b<=7;b++){const r=[a-1,b-1,(a^b)-1].sort((u,v)=>u-v);if(!lines.some(z=>z.join(",")===r.join(",")))lines.push(r)}lines.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);
+let n=0,rows=[],A=[],hub=[];for(let c=0;c<7;c++){const ae=Array.from({length:x},()=>Array.from({length:x},()=>n++)),pq=Array.from({length:2*x},()=>[n++,n++]);A.push(ae);hub.push(pq);for(let i=0;i<x;i++)for(let j=0;j<x;j++){rows.push([ae[i][j],...pq[i]],[ae[i][j],...pq[x+j]])}}
+const inc=Array.from({length:7},(_,v)=>lines.flatMap((r,i)=>r.includes(v)?[i]:[]));for(let i=0;i<7;i++)for(let j=0;j<x;j++)rows.push(lines[i].map(v=>A[v][inc[v].indexOf(i)][j]));
+const N=n,deg=Array(N).fill(0);rows.forEach(r=>r.forEach(v=>deg[v]++));if(N!==49*x||rows.length!==N||deg.some(d=>d!==3)||new Set(rows.map(r=>r.join(","))).size!==N)throw Error("not cubic");
+let M=rows.map(r=>r.reduce((s,v)=>s^(1n<<BigInt(v)),0n)),rank=0;for(let j=0;j<N;j++){const b=1n<<BigInt(j);let i=rank;while(i<N&&!(M[i]&b))i++;if(i===N)continue;[M[i],M[rank]]=[M[rank],M[i]];for(let k=rank+1;k<N;k++)if(M[k]&b)M[k]^=M[rank];rank++}
+let oddProfiles=[],exact=0;for(let a=0;a<128;a++){const bit=v=>(a>>v)&1;if(lines.some(r=>r.reduce((s,v)=>s^bit(v),0)!==1))continue;const good=lines.every(r=>r.reduce((s,v)=>s+bit(v),0)===1);oddProfiles.push({a,weight:a.toString(2).replace(/0/g,"").length,centralExact:good});if(good)exact++}if(N-rank!==45||oddProfiles.length!==8||exact!==0)throw Error("count");
+const out={x,N,rank,nullity:N-rank,heavyClasses:A.length,heavyMultiplicity:9,privateAxes:84,oddAProfiles:oddProfiles,exactIntegerWords:0,allRowsHitAclass:rows.every(r=>r.some(v=>A.flat(2).includes(v))),allPass:true};if(typeof console!=="undefined")console.log(JSON.stringify(out,null,2));out;

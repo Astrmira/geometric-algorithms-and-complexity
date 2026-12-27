@@ -1,0 +1,5 @@
+'use strict';
+// Synthetic support-only exact quotient by a single most popular nonzero direction.
+function stats(A){const R=new Map();for(const a of A)for(const b of A)R.set(a^b,(R.get(a^b)||0)+1);const M=A.length,E=[...R.values()].reduce((s,x)=>s+x*x,0),K=Math.ceil(M**3/E);const best=[...R].filter(([z])=>z!==0).sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0];if(!best)return {M,K};const[z,r]=best,p=31-Math.clz32(z),next=[...new Set(A.map(x=>((x>>p)&1)?x^z:x))];if(next.length!==M-r/2||M>=2*K&&r<M/(2*K))throw Error("single-fold bound");return{M,K,energy:E,maximumNonzeroOverlap:r,direction:z,quotientSize:next.length,next}}
+const out=[];for(const dims of [[5,4,3,2,1],[7,6,5,4,3]]){let A=[0],off=0;for(const d of dims){for(let x=1;x<1<<d;x++)A.push(x<<off);off+=d}const steps=[];while(A.length>1){const s=stats(A);steps.push(Object.fromEntries(Object.entries(s).filter(([k])=>k!=="next")));A=s.next}out.push({dims,steps,maxMeasuredK:Math.max(...steps.map(s=>s.K)),folds:steps.length,allPass:true})}
+if(typeof console!=="undefined")console.log(JSON.stringify(out,null,2));out;
