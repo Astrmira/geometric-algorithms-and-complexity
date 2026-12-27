@@ -1,0 +1,15 @@
+# Independent audit addendum: Fano-mode actual fixed-gap base and universal iid cubic integer-gap transfer
+
+2026-12-27. Immutable mother notes were not overwritten:
+- B2-native-seven-Fano-mode-hub-cubic-all-word-fixed-integer-gap-NO-raw-root-packing-proof-20261227.md (14,246B)
+- B2-native-generic-iid-typed-cubic-integer-defect-gap-entropy-transfer-seven-Fano-mode-highgirth-two-sided-raw-root-packing-proof-20261227.md (20,486B)
+
+Independent exact analytic reviews:
+1. C4 base §§1–4 PASS: proper cubic 49x/d0=14x+3, integer Fano obstruction and odd line Q=x, 3-matchings macro cut union entropy and connectivity bound; mixed-hub actual charge, minority rounding and physical central row loss, all-word gap rho/196, legal D>=2Q/3. No raw rerun.
+2. C4 generic transfer §§1–6 PASS: exact row type multinomial/binomial squared, 11n0 profile exponent, J entropy identity, parity/Pinsker local two-band constants and true count expectation eliminating low/all-three bands, global Jensen h(kappa), beta/24000 entropy, actual 2K repair loss. Constant-success conditioning, distribution gap vs measured rank, and heavy stabilizer raw decoder also verified. No raw.
+3. C7 generic transfer §§1–4 PASS (and §6 consistency): same exact counting, entropy and rounding constant checks, adaptive 2K repairs and legal parity conversion; heavy halfmax thresholds, odd cardinal stabilizer, wrong-branch class-min weight certificate, actual support hitting/2SAT. §5 imports independently audited existing generic ranklight repair. No raw.
+4. B4 independent §§1–4 PASS: actual pulled sets independent fixed word, denominator squared and prefactor, entropy identity and local onehot rounding (also general large delta rows via GLOBAL concavity), beta/24000 safe, actual repair and legal q3<=D/2. No raw.
+
+Root independent actual finite control: fixed Fano base x=3, every H_c=K_{3,3}, deterministic lex incident-line slot pairing from mother. Actual N147 proper connected cubic; raw GF2 rank102/nullity45, seven heavy classes multiplicity9, 84 private axes multiplicity1; all eight valid A odd profiles (seven weight3 lines, one allones weight7) not integer exact on central rows. Every actual physical row hits a real A alias. Root independently verified complete physical finite recipe. The companion three-A-root YES base t4,N147 independently verified rank97/nullity50 and exact-word count 3*2^32 among2^50 odd words, all onehot core patterns equal counts and 111 none.
+
+Conclusion: rigorous base fixed all-word gap and generic iid lift all-word gap audited, yielding a genuine structured connected logarithmic-girth two-sided promise family via prior verified ranklight repair with constant acceptance probability. The NO fixed gap is a high-probability property of the stated randomized generator, not a deterministic consequence of measured rank/bias acceptance. Raw exact NO nonetheless proved for every measured accepted Fano lift by repeated-phase recovery and weight branch rejection. No actual numeric random lift replay, NP-hardness for this family, general B2 polynomial solver or NP inclusion claimed.
