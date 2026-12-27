@@ -146,20 +146,17 @@ $\min(a-b,3b)\le3\sqrt{N(Z)/21}$, the first $v'\ge12$ satisfies
 \]
 This proves the infinite part with an explicit cutoff.
 
-Here is the entire finite verification rule, in
-\texttt{verify\_cap24\_complete.py}. For $1255\le T<4\cdot10^6$,
+For $1255\le T<4\cdot10^6$,
 $T\equiv13\pmod{18}$, mark all $a^2+ab+b^2<8\cdot10^6$ with
 $a\ge b\ge0$. Try $v=12,15,\ldots$ while
 $T+2v^2>(2v+20)^2$, accepting a marked norm $T+2v^2$.
 Of 222,153 targets, all except 34 succeed, with largest first
 success 63. For those 34 use $v\in\{3,6,9\}$ and verify the actual
-face list instead. For the 66 orders $h=42,54,\ldots,822$ the
-certificate gives separate triples $(a,b,v)$ and again checks
-the full lists. For $h=18,30$ it supplies faces and loads directly.
+face list instead. For the 66 orders $h=42,54,\ldots,822$ use separate triples
+$(a,b,v)$ and at $h=18,30$ work with the faces and loads directly.
 In these 102 cases require distinct nondegenerate triangles, two
 faces per edge, connectedness, one cycle per link and Euler
-characteristic two, both before and after expansion. The verifier
-checks the degree equations, the expanded counts and the cofacial
+characteristic two, both before and after expansion. Also check the degree equations, the expanded counts and the cofacial
 sum. The inequalities for long seams are never extrapolated to these
 short ones.
 

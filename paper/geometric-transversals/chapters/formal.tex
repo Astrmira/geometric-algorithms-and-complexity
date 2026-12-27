@@ -1,5 +1,10 @@
 This appendix compares mathematical statements with their Lean~4 counterparts. Unless otherwise indicated, paths are relative to \file{lean/analysis/} in the repository and the first two sections use the namespace \file{EpsNets3D}. Some proofs in the text give stronger conclusions or use fewer hypotheses than the corresponding declarations. Coverage applies to the individual statements identified here. The bounds for general convex sets, simplex cuttings, paired cubic windows, the seven-site critical quotient, the curvature and sampling extensions and the finite correction~\eqref{eq:cap24} and the geometric and pricing extensions of Chapter~\ref{ch:hard} rely on the written arguments and, where specified, the separate computations in Appendix~\ref{ch:check}.
 
+In the expanded PDF, \file{C-Lean.zip} contains the sources, toolchain
+pins and project manifests. Rebuilding requires the corresponding Lean
+toolchain and dependencies. The statement-level index in
+\file{docs/evidence.tsv} records the modules and declaration names.
+
 \section{Which extremum is formalized?}
 The primal predicate quantifies over a finite set $P$ and a proposed $S\subseteq P$, then tests the cardinality of every trace. In a lower bound the choice of $P$ precedes the universal quantifier over $S$ and the missed range can depend on $S$. The extremal size is taken over all nonempty finite samples. The strong-net predicate, the inclusive-threshold predicate and the dual selection problem must be compared separately.
 
@@ -16,6 +21,48 @@ For the lower bound, \file{TwoB.recursive_cubics} constructs the recursive table
 
 For the upper bound, in the namespace \file{TwoB.Upper}, \file{Strategy.integral} carries out the recursion on row multiplicities under a guard hypothesis. The geometric and combinatorial steps include \file{no_exclusive_five} for arcs under its position and separation hypotheses and \file{Layer.guards} for a layer satisfying the specified incidence conditions. The final statement \file{TwoB.sharp_bucket} takes only $0<l<h$ as input.
 
+\subsection{The six grid families}\label{app:lean}
+The Lean~4 project uses Mathlib~\cite{MU21,Mathlib20}.
+The proof uses two heaviness predicates, with the strict threshold in the finite lower bound and the inclusive threshold in the extremal function.
+For each nonempty input the entire input is a net, so the minimum is over a nonempty set of integers.
+The upper bound uses the inclusive threshold as well.
+The modules below are in the \texttt{EpsNetsAnalysis} library.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{.42\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}@{}}
+\toprule
+Mathematical statement & Modules\\
+\midrule
+Grid, transfer and VC dimension &
+\texttt{BinaryGrid}, \texttt{BinaryVC}\\
+Encoding and margins &
+\texttt{BinaryScales}, \texttt{BinaryMargins}\\
+Planar and spatial realizations &
+\texttt{BinaryPlanar}, \texttt{BinaryBalls}\\
+Finite witnesses at real thresholds &
+\texttt{BinaryPrimal}\\
+Dyadic witnesses and bit bounds &
+\texttt{BinaryBits}, \texttt{RationalWitness}\\
+Finite sampling and trace growth &
+\texttt{SamplePairs}, \texttt{SampleSwaps}, \texttt{SampleUpper}, \texttt{TraceDimension}, \texttt{GrowthGeometry}\\
+Strong nets and extremal bounds &
+\texttt{NetDefinitions}, \texttt{TightBounds}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The finite witness theorem uses existence of a common positive scale for the lift.
+The theorem \texttt{rational\_grid} additionally verifies the explicit scale of Lemma~\ref{lem:scale}, the signs on every entry and the dyadic bounds.
+The VC dimension check applies to the selected family of distinct traces.
+The file \texttt{analysis/checks/Axioms.lean} lists the declarations for the axiom audit.
+The archive instructions describe the build and the correspondence between notation and declaration names.
+
+\lead{The short cubic words}
+The \href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/main/lean/analysis/EpsNetsAnalysis/Transversals/Words/Catalogue.lean}{table of 23 integer witnesses}
+in \file{Words/Catalogue.lean} uses increasing powers within each
+tuple of coefficients in Proposition~\ref{prop:shortest-word}.
+
 \section{Finite instances and faces}
 \lead{Six through ten sites}
 The separate project \file{lean/critical} proves $H_N\le N-3$ for $N\ge6$ and equality at nine and ten. See \file{critical_three_ball_proof} in \file{FrontierBreakthroughs.lean}. Its ten-site certificate uses 54 explicit balls on the coordinates \file{pointsP10_3_optimal}. Chapter~\ref{ch:eleven} uses the same coordinates and derives 71 triples by interpolation. Restriction to smaller samples gives all five lower bounds for $6\le N\le10$.
@@ -24,7 +71,10 @@ The separate project \file{lean/critical} proves $H_N\le N-3$ for $N\ge6$ and eq
 The file \file{ThresholdExamples.lean} exhibits the two lower bounds in \file{eleven_twelve}. The declaration \file{ThreePointWitness.fifteen_site_obstruction} concerns an explicit site set. The universal upper bound is proved separately in \file{Transversals.Eleven.all_samples} below. In \file{NineteenExact.lean}, \file{Nineteen.nineteen_site_obstruction} quantifies over subsets of size at least six of the nineteen sites. Every such subset contains the entire trace of a ball having exactly three sites. In particular, one can omit at most five sites on that input.
 
 \lead{Clusters and switches}
-In \file{MomentExact.lean}, \file{MomentClusters.threshold_ten} and the two optimum declarations concern the integer and fractional costs of specific clusters. For the full range in Sections~\ref{S7}--\ref{S9}, \file{Transversals.Bands.band} in \file{Transversals/Remaining/BandOptima.lean} constructs one integer sample for every $M,t\ge3$ and proves both optima simultaneously for all $t\le r\le 2t-2$. It uses the second realization, including arbitrary continuous balls. The coordinate sizes in the original table are separate finite checks. The commands also import the strip transfer, the finite switching estimate, the empty-tetrahedron construction, the digit-path and grid-corner witnesses, exclusive packing and ordered-piece estimates. In particular \file{DigitPaths.thousand_four} treats the finite bound $H(1000,4)\ge729$. These are separate from the limiting law at growing thresholds.
+For the 66 sites of Chapter~\ref{ch:eleven}, \file{MomentClusters.lean} gives
+\file{threshold_ten}. At threshold ten, \file{integral_optimum} and
+\file{fractional_optimum} in \file{MomentExact.lean} establish
+costs $20$ and $33/5$ for all real open balls on this sample. For the full range in Sections~\ref{S7}--\ref{S9}, \file{Transversals.Bands.band} in \file{Transversals/Remaining/BandOptima.lean} constructs one integer sample for every $M,t\ge3$ and proves both optima simultaneously for all $t\le r\le 2t-2$. It uses the second realization, including arbitrary continuous balls. The coordinate sizes in the original table are separate finite checks. The commands also import the strip transfer, the finite switching estimate, the empty-tetrahedron construction, the digit-path and grid-corner witnesses, exclusive packing and ordered-piece estimates. In particular \file{DigitPaths.thousand_four} treats the finite bound $H(1000,4)\ge729$. These are separate from the limiting law at growing thresholds.
 
 \lead{Incidence counts}
 In \file{Polytope4DEuler.lean} the declaration \file{unconditional_convexHull_4d_rich_facets} uses an actual convex hull. This is a stronger geometric interface than a count conditional on abstract vertex--facet data. It concerns the number of rich facets. Converting a bound on how many facets exist to a transversal bound requires additional information.
@@ -145,6 +195,21 @@ The declaration \file{Curvature.marked} counts marked incidences under a forbidd
 The declaration \file{Eleven.convex_obstruction} assumes only convex independence of eleven real four-dimensional sites. The proof preserves strict cuts under perturbation and derives the link order and the labeling rules in Section~\ref{S5}. The declaration \file{Eleven.Hull.board} assigns every putative counterexample to one of the seven possible maximum link sizes. For example, \file{Resolution.m6_realized} derives the required clauses from such a labeling and \file{Resolution.m6_unsat} refutes their conjunction for every assignment. All seven pairs of proofs enter \file{Eleven.impossible}. The kernel checks the direct formulation independently of the boundary enumeration in Sections~\ref{S3}--\ref{S4}. The intermediate counts in that enumeration are separate computational data.
 
 The declaration \file{Eleven.lifted_obstruction} proves the free-four-set property for the paraboloid lift. The proof of \file{Eleven.all_samples} uses \file{Eleven.trim} to remove one of four hits even in the presence of ties. It gives the upper bound for every sample of size $N\ge11$ and all real open balls. The declaration \file{Eleven.exact_values} combines it with the lower witnesses for $11\le N\le15$. The declarations \file{Eleven.H_upper} and \file{Eleven.H_exact} express both conclusions using the extremal function $H$ with the inclusive threshold. The two versions of the multiplicity estimate are \file{Eleven.convex_multiplicity} for convex position in $\R^4$ and \file{Eleven.multiplicity} for the lift. Reproduction instructions are in \file{checks/Eleven.md}.
+
+\lead{Boolean refutations and free sets}
+For the seven eleven-site cases the reduction gives a satisfying
+assignment of each initial clause from any hypothetical counterexample.
+The Lean kernel verifies the initial clauses used and checks the
+derivation of the empty clause. The proof with the maximal face word
+uses $516{,}586$ initial clauses and $66{,}434{,}259$ binary resolution
+steps across the cases. CaDiCaL supplies proof hints.
+\file{NineteenExact} uses 213 balls on the original sample.
+For the prefix construction in \file{Transversals/Remaining},
+\file{Witnesses.lean} retains just the triples used in the exclusion,
+\file{Centres.lean} certifies all 621 on one integer sample and
+\file{Run.lean} has 5,742 leaves. At a leaf a reachable count $a$
+with six-bit suffix $b$ sets bit $64a+b$. Comparing with
+$2^{64\cdot49}$ tests that the count is below 49.
 
 \lead{Ball tables}
 The proof of Theorem~\ref{thm:prefix-balls} starts with \file{Radix.separate}, which controls the largest differing digit. Strict separation for every query follows in \file{PrefixGrid.uniform}. With the endpoint digits fixed, \file{PrefixTable.sizes} counts the labels and queries. One injective rational realization works for the whole table by \file{PrefixTable.simultaneous}. For these coordinates \file{PrefixBits.precision} bounds every numerator by $2H$ in absolute value with common denominator $H$, including the squared radius. Counting minimal traces is separate.

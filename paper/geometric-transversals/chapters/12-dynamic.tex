@@ -88,8 +88,8 @@ In both cases $l\le(24/25)(L-1/400)$, so release costs at least a twenty-fifth o
 
 Again $0<d_i<2U_0$. Each release strictly decreases $U$, while survival of site 4 gives $U\ge10^{-5}U_0$ by the two live bounds. A release with $d_i\le U$ decreases the current $U$ by at least $(2U-d_i)/50\ge U/50$. There are fewer than 575 such steps. In all other releases $d_i>10^{-5}U_0$. For two such indices $i>j$, at the release of $i$ the losses are at least $0.8h_i^2/25$ for $i$ and at most $65536 h_j^2$ for $j$. Their ratio is $d_i/d_j<200000$, impossible if $i-j\ge7$. Thus at most seven other steps occur. This contradicts the $d-7$ releases.
 \end{proof}
-\sources{The \recent{c1-dynamic-two-priority-tree}{two-priority construction}, \recent{c1-dynamic-three-release}{equal pitch} and \recent{c1-cantor-guard-release}{separated digits}. The exclusions use the stated restrictions on centers, prefixes and guards.}
+
+The exclusions use the stated restrictions on centers, prefixes and guards.
 \else
 For equal pitch the guard inequalities bound excess squared radius by four. An interior vertical run of length $w\ge16$ then needs advantage between $w^2/8$ and $w^2$. Comparing a surviving run to two successively released runs of lengths $32$ and $512$ contradicts this bound. For separated digits each release either decreases the current horizontal displacement by a fixed fraction or forces the released digit into a bounded range of scales.
-\sources{The \derivation{12-dynamic}{tangent disks and release inequalities} and \derivation{12-priorities}{path decomposition and exceptional ranks}.}
 \fi

@@ -106,7 +106,6 @@ Use the same stretch recursion as in \eqref{eq:run-stretch}, on the remaining hi
 
 For decreasing lists divide the shift axis into intervals of length $H$. Only the first $G$ positions starting at the first available shift in each interval can lack an earlier witness. Their total contribution is $O(G/H)$. For the second assertion take also $L\le M/4$. Each pair is available either $G$ positions earlier or $G$ later in its run. Use the preceding argument on the former targets and Theorem~\ref{thm:runs} with $R=1$ on the latter.
 \end{proof}
-\sources{The \recent{c1-allshift-nonlinear}{release chains}, \recent{c1-allshift-coarse-runs}{later tests}, \recent{c1-allshift-marker-payment}{linear combinations} and \recent{c1-allshift-two-sided}{earlier tests}.}
 \else
 On a missed path discard cells lighter than $\epsilon k/D$ and pay directly for cells of weight at least $k/(\epsilon D)$ and for unchanged cells. Choose the comparison gap from a geometric grid. Repeated failure of a cheap selection forces long sequences of nonflat cells at a common weight scale. The extra positive form at a middle marker, together with the original signs, supplies the interpolation needed for the edge count. For increasing lists the later test is automatic. For decreasing lists reverse the comparison, losing only the short initial parts. A long run has either an earlier or a later comparison.
 

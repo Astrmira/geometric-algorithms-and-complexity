@@ -29,10 +29,14 @@ $C_\alpha$ such that for any two probability vectors $p,q$ on two children,
 with zero terms interpreted by continuity. Put $e=\min(1/8,\alpha/2)$. If both coordinates
 on one child are at least $1-e$, let $v$ be the larger probability on the other. The first
 term is at most $1-\alpha v$, the other at most $v^2$ for $C_\alpha\log(1/e)\ge2$.
-Otherwise each child has a probability below $1-e$. Choose $0<\eta<e$ with
-$\eta^\alpha<\alpha e/2$. If a probability exceeds $1-\eta$ its child contributes at most
-$1-\alpha e$ and the other at most $\eta^\alpha$. In the remaining case take
-$C_\alpha\log^2(1/(1-\eta))\ge\log2$.
+Otherwise each child has a probability below $1-e$. Put
+$\eta=2^{-1/\alpha}$. If each child also has a probability at
+most $\eta$, each contributes at most $1/2$. Otherwise one
+has both probabilities above $\eta$ and contributes at most
+$1-\alpha e$. Its sibling contributes at most
+$\exp(-C_\alpha\eta^2)$. Thus, with natural logarithms in
+\eqref{eq:S3}, we may take
+$C_\alpha=2+4^{1/\alpha}\ln(1/(\alpha e))$.
 
 For two measures of mass at most $r$ on the same tree, let $S$
 be the path sum of the products of their logarithmic mass drops.
@@ -82,7 +86,12 @@ family satisfying all three requirements. Their cells form an antichain by separ
 two paths agree up to the selected cell. On the retained paths
 an antichain of cells with both masses at least one has size at
 most $r^{\xi/4}$ by \eqref{eq:S4}, since no floor was active up
-to these cells. When $r=M$ this already counts all retained cells.
+to these cells. For $r=M$ this already counts all retained cells.
+In fact for any $0<\alpha<1$, $\kappa>0$, without relating
+them to $\xi$, the horizontal list has length
+$O(\kappa^{-1}\ln M)$ and the separated family has size at most
+$2M^{2\alpha+8C_\alpha\kappa}$ by the same shift and
+\eqref{eq:S4}. We will need this dependence for spatial slices.
 
 For general $r$ follow these paths only while both masses are
 at least $r^{\xi/4}$. The leaves of this subtree satisfy the same
@@ -98,7 +107,7 @@ four indices. Its logarithmic drop with the floor is at least
 $(\xi/4)\log r$, so the other drop is at most $32\kappa/\xi$.
 For large $r$ the second mass must be above one, since otherwise
 the product alone exceeds the budget. A sibling continuing in
-the subtree thus retains at most $1-2^{-32\kappa/\xi}$ of this
+the subtree thus retains at most $1-\exp(-32\kappa/\xi)$ of this
 second measure. Along any path to a leaf there are only
 $O_\xi(\log r)$ such drops for either measure. Exits without a
 continuing sibling occur at most twice per leaf. This proves
@@ -128,8 +137,8 @@ bound $O_\xi(M^{\xi/4})$ for separated families at $r=M$ proves the claim.
 
 \lead{Horizontal concentration}
 
-\emph{Concentration estimate.} Given $N$ labels of positive, distinct abscissae in general
-position and a threshold $1\le K\le N$, put $R_0=\max(2,N/K)$. There are $O(R_0^{5/4})$
+\emph{Concentration estimate.} Given $N$ labels of positive abscissae,
+allowing ties and repetitions, and a threshold $1\le K\le N$, put $R_0=\max(2,N/K)$. There are $O(R_0^{5/4})$
 points such that, in every missed compact convex set, all but fewer than $K$ contained
 labels occupy $O(\log(2R_0))$ dyadic abscissa bins.
 
@@ -140,8 +149,11 @@ every $K$-selection with at most $q$ labels per bin. Indeed, if the sum of count
 at $q$ is smaller than $K$, the bins containing at least $q$ labels number at most $K/q$
 and all other bins contribute fewer than $K$ labels.
 
-Join the extreme selected labels. After reflecting if necessary at least $K/3$ selected
-labels lie strictly above this base. We can replace the base by one of
+First take a strong segment net at threshold $K/100$.
+The selected extreme abscissae differ by the bin cap. Join the
+two extreme labels. In a missed hull fewer than $K/100$ selected
+labels lie on that segment, so after reflection at least $K/3$
+lie strictly above it. We can replace the base by one of
 $M=O(R_0^2\log^2(2R_0))$ fixed graphs while retaining downward segments from at least
 $K/20$ labels to that graph inside the hull. To see this, dualize each label to the line
 $ax+b=y$ in the parameter plane. Take a strong net of $O(R_0\log(2R_0))$ labels hitting
@@ -150,8 +162,8 @@ dimension by the signs at three vertices. Triangulate the arrangement of the sam
 in a box containing all possible base parameters. For a closed triangle containing the
 base parameter, discard labels whose dual lines cross its interior. For each remaining
 upper label all three vertex graphs are at or below it there, and some vertex graph is at
-least as high as the base. Choose a common vertex by counting. Equality loses at most two
-labels by general position. All triangle vertices form the required list, which may be
+least as high as the base. Choose a common vertex by counting. Equality loses fewer than $K/100$
+labels by the segment net applied along that graph in the hull. All triangle vertices form the required list, which may be
 padded to size two.
 
 Apply the preceding estimates with $\xi=1/32$ in the original coordinates and after
@@ -197,6 +209,22 @@ chosen graph is reached by the downward segments there. The horizontal span in t
 chart lies in the hull. All projections have positive abscissa, permitting the inverse
 transformation.
 
-The registration totals are $O(N M^\xi\log^2(2M))$ in the first case and $O(N
-M^\xi\log(2M))$ in the second. Deduplicate each list, so its size is at most $N$. Summing
-the costs gives $O(R_0 M^\xi\log^6(2MR_0))=O(R_0^{5/4})$.
+The registration totals are $O(N M^\xi\log^2(2M))$ in the first
+case and $O(N M^\xi\log(2M))$ in the second. Deduplicate within
+each list, keeping label multiplicities, so its size is at most $N$.
+Summing gives $O(R_0 M^\xi\log^6(2MR_0))=O(R_0^{5/4})$.
+
+\lead{The same argument with longer lists}
+For the spatial application take $E=\exp\sqrt{\ln(2R)}$ and
+$N/K\le R^3$. We can hit all $K$-selections using at most
+$K/E^{20}$ labels per bin at cost $(N/K)E^{O(1)}$.
+Indeed $M\le R^{10}$ for large $R$. Take $r=M$ in the rank
+estimate, $\alpha=1/\ln E$ and $\kappa=\alpha/(8C_\alpha)$.
+Then $C_\alpha\le E^2$, the horizontal lists have length at
+most $E^3$, and separated families have size at most
+$2M^{3\alpha}=E^{O(1)}$. The disjoint-interval argument adds
+only $O(\log M)$ colors. The two horizontal exclusions now
+lose at most $3E^3 K/E^{20}$ labels, and the height and slope
+lists $B_i,D_i$ still have length $O(\log M)$. Thus the same
+registrations work with $E^{O(1)}$ in place of $O(M^\xi)$.
+This estimate is uniform over the labels and their spacings.

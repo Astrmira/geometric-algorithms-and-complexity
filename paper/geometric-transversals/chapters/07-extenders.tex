@@ -48,7 +48,8 @@ In even dimension $2h-2$ for $h\ge3$ use two antipodal unit vectors on a line an
 In odd dimension put $n=2h$. In the hyperplane $\sum z_i=1$ in $\R^n$ use the coordinate vectors as core and
 $x=(1/n,\ldots,1/n)$, $y=(n,-1,\ldots,-1)$. The score $1+\sum a_i z_i-\|z\|^2$ has values $a_i$ on the core, $1+(\sum a_i-1)/n$ at $x$, and $2-n^2-n+n a_1-\sum_{i>1}a_i$ at $y$. For a balanced set use signs $\pm1$ to include just $x$ in addition. Change one excluded entry other than the first to $-(n+1)^2$ to include just $y$ instead. For any proper nonempty subset start with its signs and change one negative entry to $-2n$. Then $x,y$ have scores at most $-2/n$ and $3n-n^2$, respectively.
 \end{proof}
-\sources{The \frontierdir{odd-dimensional-exact-trace-extenders}{odd-dimensional obstruction}, \frontierdir{odd-dimensional-extender-sharpness}{odd construction}, \frontierdir{even-dimensional-exact-trace-extenders}{even case} and \frontierdir{planar-exact-trace-extender-exclusion}{plane}. The common sign argument gives both upper bounds directly. The more specific four-site restriction in the \derivation{07-equality}{equality analysis} also counts missing pairs.}
+
+The same sign argument gives both upper bounds. For four sites it also counts missing pairs.
 
 \subsection{A ten-site table with one unavoidable loss}\label{sec:ten-label}
 Choose five core labels $v_0,\ldots,v_4$ and five others $a_0,\ldots,a_4$. Require the twenty exact traces
@@ -78,24 +79,8 @@ Thus a minimizer $j$ lies in $\{0,1\}$. In the identity
 \]
 at most one coefficient on the right is positive. The last coordinate forces exactly one. Solving for that lift writes its height as the mean height of a convex combination giving its position, plus a strictly positive increment. This contradicts convexity, since the height is $\psi$ of that position.
 
-For attainment use the following two rows of integer sites, in label order,
-\[
-\begin{array}{c|rrrrr}
-v&(-3,-4,1)&(-2,2,-1)&(0,1,6)&(3,-2,1)&(-1,-1,2)\\
-a&(0,16,-3)&(-40,-14,37)&(-8,4,-12)&(-11,4,2)&(12,-2,-8).
-\end{array}
-\]
-For row $i$ and column $j$ use the center below. The dash at $(4,3)$ is the only omitted test off the diagonal.
-\[
-\begin{array}{c|ccccc}
-&0&1&2&3&4\\ \hline
-0&-& (41,31,60)&(3,7,-5)&(4,14,14)&(10,10,3)\\
-1&(21,8,115)&-&(-38,-101,8)&(-17,-43,43)&(36,-96,98)\\
-2&(0,4,-7)&(-18,-43,-18)&-&(-7,-4,-7)&(-2,-7,-11)\\
-3&(-5,7,8)&(-12,-5,13)&(-10,-3,-1)&-&(-25,8,9)\\
-4&(11,7,2)&(43,-68,45)&(2,-6,-10)&-&-
-\end{array}
-\]
+Take the \hyperref[cert:ten-label]{two rows of sites and nineteen centers in Appendix~\ref{app:sites}}. The only missing off-diagonal test is $(4,3)$.
 Taking the midpoint of the maximum inside and minimum outside squared distances gives a positive squared radius in each case. The smallest difference between those two distances squared is five.
 \end{proof}
-\sources{The \frontierdir{radial-simplex-pole-obstruction}{radial simplex case} and the \frontierdir{ten-point-ball-obstruction}{arbitrary-site sign obstruction}. The integer data here are rounded after scaling the rational example by ten. The affine lift makes the same upper proof apply to every strictly convex height.}
+
+The integer data here are rounded after scaling the rational example by ten. The affine lift makes the same upper proof apply to every strictly convex height.

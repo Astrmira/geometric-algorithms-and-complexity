@@ -39,8 +39,6 @@ A tag of parameter $x$ passes exactly when $\|U(x)-U(j/Q)\|^2<1/(4Q^2)$. For $x,
 
 At $a=b$ the indicated projection sees both unary lengths and both payloads since $p+2r+1=l_f(b)$ and $q+2r+1=f+5r+2$. On these choices it gives equality on $r$ bits, requiring $2^r$ products, with distinct full traces. The selected vertical prefix cannot be paired with a horizontal prefix whose first one occurs later than $p$, since $d-p-q+r=b$. Thus on levels $f$ through $f+2r+1$ the zero horizontal prefix cannot be extended to preserve every available vertical choice with the same exterior. For aligned blocks of length $24\le L\le n$, taking $r=\floor{(L-3)/5}$ loses a positive fraction of the central mass at every shift under that requirement.
 \end{proof}
-\sources{The \recent{c1-seven-pair-widening-obstruction}{seven pairs} and \recent{c1-allshift-expiry}{decreasing lists}.}
 \else
 This separates the exact product condition from the cost bound. Realize the decreasing lists by fixing isolated strings in the two words. A matching of $2^r$ opposite restrictions forces as many products while each nonzero query takes just two private tags and one interval of central levels.
-\sources{The \derivation{12-couplings}{block decomposition, dimension estimates and recurring strings} and \derivation{12-expiring}{explicit decreasing lists}.}
 \fi

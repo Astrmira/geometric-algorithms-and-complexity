@@ -34,7 +34,7 @@ for every test. Primes use the same space and replace $x$ by $x'$. Constants her
 \ifproofdetails
 \input{chapters/12-local-tilts}
 \else
-Pad a group by an unused symbol to weight $R$. The two-sample argument of Section~\ref{S14} controls all row masses and symmetric differences to error $\eta\max(1,x(S))$ for any fixed small $\eta$. A second consequence is a cover of the rows of mass at most $2\lambda$ in symmetric difference of weight at most $\eta$, of size $\exp(O_\eta(D\ln R))$. Fix one maximizing statistic per representative. Its two weighted sums concentrate simultaneously by Poisson tails. For each fixed statistic the expression being optimized, including $x(S)$, changes by at most $e^B$ times the weight of a symmetric difference. On heavier rows take zero. The \derivation{12-local-tilts}{local calculation} explains why the dimension of the proposed statistics does not enter this sampling step.
+Pad a group by an unused symbol to weight $R$. The two-sample argument of Section~\ref{S14} controls all row masses and symmetric differences to error $\eta\max(1,x(S))$ for any fixed small $\eta$. A second consequence is a cover of the rows of mass at most $2\lambda$ in symmetric difference of weight at most $\eta$, of size $\exp(O_\eta(D\ln R))$. Fix one maximizing statistic per representative. Its two weighted sums concentrate simultaneously by Poisson tails. For each fixed statistic the expression being optimized, including $x(S)$, changes by at most $e^B$ times the weight of a symmetric difference. On heavier rows take zero. The local calculation explains why the dimension of the proposed statistics does not enter this sampling step.
 \fi
 
 Buy a separate net for each failed group at cost $O(RH)$ by (S3), using the normalized local weights and deleting empty groups. The total expected cost here is $o(W)$. No independence between groups is required. On the copies preserve the statistics pulled back from $V$ and the constant. For
@@ -71,4 +71,5 @@ Choose $\gamma$ so $(1/\sqrt\lambda+\sqrt\gamma)^2+2\gamma<\theta$ and use subad
 \end{proof}
 
 \input{chapters/12-critical-inverse}
-\sources{Notes 110 and 261. The shared-label applications are given in Section~\ref{sec:nav-inverse}.}
+
+The shared-label applications are given in Section~\ref{sec:nav-inverse}.

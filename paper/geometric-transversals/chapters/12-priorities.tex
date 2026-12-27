@@ -59,7 +59,6 @@ Ignore subtrees of mass zero. For $B\ge2$ integral, group vertices by $\floor{\l
 
 Use $h=k/(2D)$ in each component. Apply \eqref{eq:path-ranks} with $K=2B$ on the contracted tree for complete chains before the last chain, and the insertion rule on each individual chain for the last prefix. A missed test contributes less than $2h$ in each component. Each label belongs to just one component and chain. Summing over dyadic thresholds gives cost $O(ND[\ln(2N)+B^2\ln(2B)])$. Take $B=\max(2,\floor{(\log_2(2N))^{1/3}})$.
 \end{proof}
-\sources{The \recent{c1-free-tree-overlap}{interval case} and \recent{c1-independent-tree}{two independent priorities}.}
 \else
 Group nodes by $\floor{\log_B M_v}$, where $M_v$ is the number of labels in a nonempty subtree and $B=\max(2,\floor{(\log_2(2N))^{1/3}})$. Each path meets at most $D=1+\floor{\log_B N}$ components. Contract the chains in a component to fewer than $2B$ colors. At threshold $h=k/(2D)$ pay $O(m/h)$ for final chain prefixes on $m$ labels. For whole chains pay $O((m+B|E_h|)/h)$ where a label is exceptional if its lower orthant contains between $h/(32B)$ and $O(B^2 h)$ labels of some color. Each count is exceptional on $O(\ln(2B))$ dyadic scales. Summing costs $O(ND[\ln(2N)+B^2\ln(2B)])$.
 \fi

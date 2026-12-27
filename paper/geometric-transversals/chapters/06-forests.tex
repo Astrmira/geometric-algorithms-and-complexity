@@ -1,0 +1,74 @@
+\section{How many strip boundaries must be marked?}\label{sec:plane-boundaries}
+The weak net proof can afford to try every strip boundary at a
+marked node. For a general collection of line parameters we can
+save most of this cost. We give the bound separately, since the
+open question about permutations concerns this sharper estimate.
+
+Write $\ell_0(t)=t$ and $\ell_{i+1}(t)=\log(2\ell_i(t))$.
+For $t\ge1$ let $\log^*t$ count the logarithms needed to reach a
+value at most one. With an absolute $A>1$ put $g(t)=A^{\log^*t}$.
+This grows more slowly than any positive power of any fixed
+iterate of the logarithm. The following one-sided form of
+Theorem~\ref{thm:box-density} will also be useful in the separate
+question about permutations below.
+
+\begin{lemma}[Entropy of one coordinate]\label{lem:ordered-entropy}
+Take two finite planar probabilities $\mu,\nu$ and weights
+$0\le w_{pz}\le\mu_p\nu_z$ of total $\alpha>0$. Let $D$ be the
+maximum depth of the boxes $B(p,z)$ with these weights. Write
+$H=1+H(\mu_x)$, using the Shannon entropy of the horizontal marginal
+with equal coordinates grouped.
+Then
+\[
+                     D\ge c\,\frac{\alpha^2}{H g(1/\alpha)} .
+\]
+We may use either coordinate of either list.
+\end{lemma}
+
+\ifproofdetails
+\begin{proof}
+\input{chapters/06-maxima}
+\end{proof}
+\else
+\emph{Proof outline.}
+Split the source abscissae by mass, merging ordinate intervals at
+successive levels. Differences of vertical prefix maxima give prices
+on targets. For a fixed offset of the splitting and merging levels
+these differences telescope. In a column of comparable prices the
+rectangle estimate applies directly. For prices of ratio at most
+$2^M$, conditional partitions in opposite quadrants reduce the
+comparison to prices of ratio polynomial in $M$. The resulting
+constant obeys $\mathcal P(M)\ll\mathcal P(\ceil{13\log M})$,
+giving $g(M)$ after iteration.
+\fi
+
+\begin{lemma}[Cuts in a parameter forest]\label{lem:forest-cuts}
+Put weighted records of total weight $U$ at the leaves of a rooted
+forest, with ordered labels in $\{1,\ldots,s\}$. A mark at a node cuts
+between two successive labels and separates records in its subtree on
+opposite sides of the cut. Given $q>0$, one can place
+\[
+                 O\big((U/q)D(s)^2\big)\quad\text{marks},
+          \qquad D(s)^2=\log(2s)g(s),
+\]
+so that the following holds in every subtree. Each selection of weight
+at least $q$ bounded by the record weights and with at most $q/4$ per
+label has two positively selected records separated by a mark in that
+subtree.
+\end{lemma}
+
+\begin{proof}
+\ifproofdetails
+\input{chapters/06-prefixes}
+\else
+On a path, regard side subtrees as arriving batches. A mark
+separating a record from the first selected label by the query
+time is a point in a rectangle with time and label as coordinates.
+Minimax and Lemma~\ref{lem:ordered-entropy} control the cost using
+the entropy of arrival times. Split paths at dyadic subtree masses.
+For a record arriving in a batch of mass $u$ on a path of top mass
+$M<sq$, its logarithmic charge is $\log(M/\max(q,u))$.
+These charges telescope along the route to the root. Above $sq$
+one can afford all cuts at mergers of two such subtrees.
+\fi
+\end{proof}

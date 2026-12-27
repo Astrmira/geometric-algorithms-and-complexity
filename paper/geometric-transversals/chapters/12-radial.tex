@@ -31,8 +31,8 @@ Each potential record has probability $p^j(1-p)^m$ with $j\le3$ defining sites a
 
 For sharpness order the planar rectangle example of Pach and Tardos~\cite[Theorem~4]{PT13} by first coordinate. Send the second coordinate rank $j$ to $(j,j^2)$. Its membership in an integer rank interval $[u,v]$ is the halfplane test $(j-u+1/2)(v+1/2-j)>0$ on this parabola. All rectangle traces are therefore among the ball traces. This last assertion uses samples large enough for the chosen density.
 \end{proof}
-\sources{The \recent{c1-radial-window}{radial lift and hull histories}. The required separation depends on the rays.}
+
+The required separation depends on the rays.
 \else
 For an interval $[l,r]$ use the ball with center $\lambda h/2$ and squared radius $\|\lambda h/2\|^2-\lambda B^{l-1/2}$, where $\lambda=B^{r+1/2}$ and $h\cdot d_i$ strictly separates the desired halfplane with hits at least one. Conversely the nonzero magnitudes $|h\cdot d_i|$ for any row $h$ fall into at most three groups of bounded ratio by linear dependence. On either side of the turning point of $B^i\|d_i\|^2+C/B^i$ the threshold passes each group in at most one step for sufficiently large $B$, apart from a possible central exception. Splitting there gives the windows. A balanced tree of interval splits uses one shared sample of rate $\min(1,A\ln\log_2(4N/k)/k)$ and repairs on the evolving hull edges. For sharpness order the rectangle construction of \cite{PT13} by the first coordinate and send second-coordinate rank $j$ to $(j,j^2)$.
-\sources{The \derivation{12-history}{record and time-window estimates} and \derivation{12-radial}{group separation and hull repairs}.}
 \fi

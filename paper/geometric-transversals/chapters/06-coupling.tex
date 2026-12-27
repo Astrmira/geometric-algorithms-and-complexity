@@ -108,8 +108,6 @@ cuts each traverse at most $\lfloor\log(n/k)\rfloor$ light edges
 to sets of size at least $k$. This leaves at most
 $(408d+23)k(1+2\lfloor\log(n/k)\rfloor)$ exceptions at
 threshold $k/10$ after normalization.
-\sources{The \derivation{06-permutation-schedule}{simultaneous schedule}
-gives the boundary charges and allocation of copies.}
 \fi
 
 Set $L=\log(4n/h)$, $k=\lfloor\eta h/L\rfloor$ with $\eta>0$
@@ -171,11 +169,11 @@ The tree hypothesis permits all separable permutations and all
 trees of bounded arity. It gives no uniform constant for an
 arbitrary quotient at the root.
 
-The \handnote{1639_closure_of_the_permutation_coupling_bound_under_mixed_radix_switches}{mixed radix argument} also permits
+The mixed radix argument also permits
 local digit permutations to vary with complementary prefixes.
 It requires a uniform bound on those local problems. A restriction
 to the most recent eligible columns can lose an unbounded factor
-\handnote{1640_a_necessary_lookback_among_eligible_columns_even_for_digit_reversal}{even for digit reversal}, where the unrestricted
+even for digit reversal, where the unrestricted
 coupling bound holds.
 
 \lead{Two limits of local estimates}
@@ -214,7 +212,4 @@ per node. The obstruction concerns matchings. It gives no increase
 in the required number of forest cuts.
 \ifproofdetails
 \input{chapters/06-local-prices}
-\else
-\sources{See the \handnote{1648_a_joint_price_and_coordinate_information_bound_fails}{binary separator construction}
-and the \handnote{1643_the_sharp_matching_bound_for_ancestor_paths_times_intervals}{two-star construction and upper bound}.}
 \fi

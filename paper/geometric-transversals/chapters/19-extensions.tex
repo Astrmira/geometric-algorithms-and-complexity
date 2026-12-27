@@ -3,17 +3,19 @@
 For finite planar Euclidean point sets, with arbitrary ties, a polynomial-time algorithm constructs an undirected strictly navigable graph of cost at most $27\OPT/17$.
 \end{theorem}
 \begin{proof}
-Start with the $M$ mandatory edges. For each vertex $u$ let $r_u$ be the least number of additional neighbors required at $u$. By Proposition~\ref{prop:2d-rigidity-gabriel}, $r_u\le4$. These values and attaining sets are computable even by enumeration. Form a graph of all nonmandatory pairs $uv$ for which choosing the pair lowers both $r_u$ and $r_v$ by one. Take a maximum matching of size $a$ in it. Install the matching and complete each vertex separately. Since a vertex sees at most one matching edge, the total cost is at most
-\[
-                   M+\sum_u r_u-a .
-\]
+In \eqref{eq:branch1-bound} allow any nonmandatory pair
+lowering both residual minima by one. Since $r_u\le4$ by
+Proposition~\ref{prop:2d-rigidity-gabriel}, enumeration suffices.
+With a maximum matching of size $a$, each vertex still sees at
+most one new edge and completing separately costs at most
+$M+\sum_u r_u-a$ in total.
 For comparison let $E^*$ be the residual edges of an optimum. Write $\deg_{E^*}(u)=r_u+\sigma_u$ and $\Sigma=\sum_u\sigma_u$. At vertices with positive surplus, at most $5\Sigma$ incidences occur, since $4+\sigma_u\le5\sigma_u$. Every edge with both endpoints of zero surplus belongs to the matching graph. Indeed its inclusion is part of a minimum completion at each endpoint and a single edge decreases the minimum by at most one. The graph of these edges has maximum degree four. Vizing's edge-coloring theorem gives
 $a\ge(|E^*|-5\Sigma)/5$. Therefore
 \[
  M+2|E^*|-\Sigma-a\le M+\tfrac95|E^*|
        =\tfrac95\OPT-\tfrac45 M\le\tfrac95\OPT-\tfrac25 n .
 \]
-Here $2M\ge n$ for $n\ge2$. For $\OPT/n\le17/9$ this is at most $27\OPT/17$. Above that threshold the positive-length Voronoi dual of the second branch of Theorem~\ref{thm:12-7-approx} costs less than $3n$. Take the cheaper construction. Instances of one or two sites are immediate.
+Here $2M\ge n$ for $n\ge2$. For $\OPT/n\le17/9$ this is at most $27\OPT/17$. Above that threshold the positive-length Voronoi dual in Theorem~\ref{thm:12-7-approx} costs less than $3n$. Take the cheaper construction. Instances of one or two sites are immediate.
 \end{proof}
 
 \section{Directed decisions in hyperbolic three-space}\label{sec:hthree}
@@ -53,4 +55,5 @@ For a planar integer sample with no equal distances from any one point, both dir
 \begin{proof}
 Use disk coordinates $p/D$ for an integer $D$ with $D^2>2(1+\max_{i,j}\|p_i-p_j\|^2)(1+\max_i\|p_i\|^2)$. At a common target the compared quantities are proportional to $\|p_i-p_j\|^2/(1-\|p_i\|^2/D^2)$. Cross multiplication changes an integer difference by less than one, so its sign persists. The disk-to-Lorentz map is rational. This argument requires a nonzero difference before the map. A tie in a lattice construction demands separate treatment.
 \end{proof}
-\sources{Notes 10, 13 and 15. The matching and directed hyperbolic results are independent of the planar lattice construction in Section~\ref{sec:planar-certificates}.}
+
+The matching and directed hyperbolic results are independent of the planar lattice construction in Section~\ref{sec:planar-certificates}.

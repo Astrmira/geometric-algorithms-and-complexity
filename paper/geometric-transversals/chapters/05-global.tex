@@ -80,7 +80,6 @@ since $A$ is $4$-Lipschitz. This also holds for $j=i$. It exceeds $A_{i-1}+6(i+1
 
 Finally take one parameter in every other occupied bin. Across each step $A$ increases by at least one or $B$ decreases by at least one, and both are monotone in those directions. Swap axes and reverse order if necessary to extract $\Omega(M)$ increasing $A$ values with gaps at least one. Spending $6(i+1)+4$ steps at stage $i$ gives depth $\Omega(\sqrt M)$. In a logarithm taking the square root loses only a constant factor. Use arbitrarily long finite lists when $M$ is infinite.
 \end{proof}
-\sources{The \recent{c4-global-power-transition}{global slope and chord construction}.}
 
 \lead{The span of a product drawing}
 Let $d(\mathcal S)$ be the supremal depth at which the both-even blocks on $2^d$ columns and $2^d$ rows can be realized by translates from a nonempty collection of shapes $\mathcal S$. Test points must be a Cartesian product with distinct coordinates on each axis. Both orderings and the shape for every individual block are free. Depth zero is allowed.
@@ -139,7 +138,6 @@ For $n$ ordered shapes the chain length can be evaluated with $O(n^2)$ compariso
                                           >(3-\lambda)|x_0| ,
 \]
 since $x_1-x_0\ge(1-1/q)|x_0|$. Thus $d\le17$. These upper bounds concern the prescribed product traces. Other point placements can have higher cost.
-\sources{The \recentfile{c4-global-power-transition/palette.md}{intrinsic chain criterion} and the \recent{c4-global-power-transition}{span estimates}.}
 \else
 If $|\lambda|\ge3$, two distinct boundaries have at most two common points. Otherwise apply $\operatorname{diag}(e^{-s},e^s)$ to the triangle of three such points. Its area is unchanged and its side-length product must equal four times its area times $e^{g(s)}$. Each logarithmic side length has derivative in $[-1,1]$, with strict inequality for some side, so two different parameters would force $|\lambda|<3$. Equal parameters reduce to circles. The planar support and net theorems for pseudodisks now give both linear bounds~\cite{RR18,PR08,KS25}.
 
@@ -148,5 +146,4 @@ For the inner slopes one can choose $d+1$ shapes with $c_i\le b_i/8$, $c_i\le c_
 For a Cartesian product of test coordinates and a free choice of shape per both-even block, let $d$ be the maximal realizable depth on a parameter interval of binary length $L\ge1$. Writing $\lambda$ for the absolute slope, $1+d\asymp1+\sqrt L+(1-\lambda)L$ for $0\le\lambda\le1$, $1+d\asymp_\lambda1+\ln(1+L)$ for $1<\lambda<3$, and $d\le9$ for $\lambda\ge3$.
 
 The transposed drawing has ellipses centered at $(x_s,b_t)$ with semiaxes $(a_t,b_t)$ and data sites for the blocks. Set $(a,b)=(2^{f(B)},2^B)$ on an interval $I$ and $T=\sup\{|J|:J\subset I\text{ an interval},\ \operatorname{osc}_J f\le1\}$. A window of length $192\cdot3^d$ with $a$ varying by at most a factor of two gives depth $d$ by the prescribed-ratio construction with enlarged gaps. Thus $P\gtrsim R(1+\min\{\log R,\log(1+T)\})$. For concave $f$ with secants in $[-1,1/2)$ this drawing has maximal depth $d_*$ with $1+d_*\asymp1+\log(1+T)$. In particular a bounded depth at equal area constrains this drawing alone.
-\sources{The \derivation{05-global}{chord and depth estimates}, \derivation{05-shape-law}{balanced splitting argument} and \derivation{05-tangent}{common-tangent and sparse-tree bounds}.}
 \fi

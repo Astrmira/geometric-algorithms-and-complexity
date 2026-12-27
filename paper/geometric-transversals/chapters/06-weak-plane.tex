@@ -11,14 +11,15 @@ Problem~2 in \cite[Section~47.6]{MV17} asks for the order of growth.
 Already in the plane the powers of $R$ in the two estimates differ.
 
 \begin{theorem}[Planar convex sets]\label{thm:weak-plane}
-Use binary logarithms and put
+Write $X=\log_2\log_2 R$. There are constants $\beta,\xi$ with
 \[
-       \beta=\frac{7869}{4000}=1.96725,\qquad
-       G(R)=\frac{(\log R)^4}{(\log\log R)^\beta}.
+       1.9400752627<\beta<1.9400752628,\qquad
+       3.8888650821<\xi<3.8888650822
 \]
-There is an absolute $0<\delta<1/2$ such that for all sufficiently large $R$,
+such that, for all sufficiently large $R$,
 \[
-              R G(R)\ll f_2(R)\ll R^{3/2}(\log R)^{1/2-\delta}.
+ G(R)=\frac{(\log_2 R)^4}{X^\beta(\ln X)^\xi},\qquad
+              R G(R)\ll f_2(R)\ll \frac{R^{3/2}}{\sqrt{\ln R}} .
 \]
 Restricting the sample to the integer square $[-2^{b_*},2^{b_*}]^2$
 still gives a lower bound $\Omega(R\min\{b_*,G(R)\})$ whenever
@@ -28,18 +29,18 @@ of convex polygons of fractional transversal number at most $R$.
 The upper bound holds for all finitely supported planar probabilities.
 \end{theorem}
 
-The lower bound encodes directions with a small alphabet and
-translates several position lists at once. The upper bound has
-two steps. First we assign weighted directions to the sites in a
-vertical slab. A hull whose sites occupy many horizontal scales
-gives more choices of direction, enough to pay for selecting one
-scale. This gives the exponent $1/2$ on the logarithm. To go
-further we study the strictly concave chains that a more expensive
-assignment would force. An algebraic model for early chains is
-incompatible with the determinants on a later chain. We give the
-lower construction first.
+There are two ways in which a collection of heavy hulls can be
+expensive. It may have many different directions, or it may keep
+returning to the same sites at different scales. For the lower
+bound we construct many directions while limiting the number of
+rows that a single point can pierce deeply. For the upper bound
+we use the order along a convex chain to constrain repeated visits
+to pairs of sites. The gap between the powers of $R$ remains open.
 
+\input{chapters/06-depth-packing}
 \input{chapters/06-recursive-times}
 \input{chapters/06-tests}
 \input{chapters/06-slab-count}
+\input{chapters/06-depth-exponent}
+\input{chapters/06-forests}
 \input{chapters/06-coupling}

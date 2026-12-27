@@ -1,0 +1,172 @@
+\lead{Ten sites}
+\phantomsection\label{cert:ten-sites}
+Take the following integer sites.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+$(-75,-44,-67)$ & $(44,-69,75)$ & $(4,-3,-16)$ & $(119,57,-44)$ & $(31,15,-14)$\\
+$(-9,14,41)$ & $(15,80,-42)$ & $(-19,-21,-21)$ & $(-5,13,14)$ & $(-59,64,66)$
+\end{tabular}
+\end{center}
+
+\lead{The boundary enumeration}\label{app:survivors}
+In Section~\ref{S4}, the count in the last column supplies the
+parents for the next size.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Parents & Pass (S1) & Boundary checks & Candidates & Survive\\
+\midrule
+6 &1&15&15&2&2\\
+7 &2&93&81&5&5\\
+8 &5&572&346&31&31\\
+9 &31&8,687&4,087&769&697\\
+10 &697&485,786&207,672&45,233&10,069\\
+11 &10,069&16,025,965&5,414,021&657,736&\textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Fifteen sites}
+\phantomsection\label{cert:fifteen-sites}
+Apply the \hyperref[cert:ten-sites]{same affine interpolation test} to the following integer points, indexed from zero in row order.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+$(22,-7,-19)$ & $(-19,5,2)$ & $(-8,-26,31)$ & $(21,6,15)$ & $(15,-11,-16)$\\
+$(4,-16,5)$ & $(36,4,27)$ & $(2,7,4)$ & $(-9,10,1)$ & $(5,7,7)$\\
+$(-35,25,-16)$ & $(15,6,12)$ & $(7,-14,-4)$ & $(23,-9,-35)$ & $(8,-5,5)$
+\end{tabular}
+\end{center}
+The triples
+\[
+ (0,2,4),\quad(1,3,6),\quad(5,7,14),\quad(8,9,11),\quad(10,12,13)
+\]
+partition this sample.
+
+\lead{Five neighborhoods for insertion}
+For the fifteen sites in Section~\ref{S5} use the following bounds.
+In the following rows the designated point $i$ has no exact pair with any of the other three members of $F$,
+\[
+\begin{array}{c|ccccc}
+ i&5&9&10&11&13\\ \hline
+ F&0,5,10,11&4,6,9,13&0,5,10,14&1,4,5,11&1,5,11,13\\
+ \text{radius}&5/598&2/925&5/58&573/1126144&565/32137 .
+\end{array}
+\]
+
+\lead{Nineteen sites}\label{cert:nineteen-sites}
+Number these points from zero, reading across each row.
+\[
+\begin{array}{rrrr}
+ \scriptstyle(393,-287,4)&\scriptstyle(-322,200,251)&\scriptstyle(-119,1319,139)&\scriptstyle(195,198,-399)\\
+ \scriptstyle(279,-162,136)&\scriptstyle(139,112,147)&\scriptstyle(344,257,-547)&\scriptstyle(-193,-14,-56)\\
+ \scriptstyle(-265,-18,13)&\scriptstyle(-90,25,-139)&\scriptstyle(-2205,-927,988)&\scriptstyle(124,117,-345)\\
+ \scriptstyle(107,361,-90)&\scriptstyle(884,-923,117)&\scriptstyle(-38,83,-125)&\scriptstyle(143,99,147)\\
+ \scriptstyle(361,-155,-391)&\scriptstyle(319,-214,98)&\scriptstyle(-53,-62,39)
+\end{array}
+\]
+
+\lead{Signed weights for the nested samples}\label{cert:four-signs}
+In each row below a pair $(i,c_i)$ gives a site and a signed weight. The other weights vanish.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Positive & Negative \\
+\midrule
+$(4,410679),(7,195990)$ & $(5,-50858),(17,-266511),(18,-289300)$\\
+$(4,6121),(12,1000)$ & $(0,-1080),(5,-2982),(17,-3059)$\\
+$(2,79422),(16,403012)$ & $(6,-278197),(9,-60673),(17,-143564)$\\
+$(7,1413337),(12,356115)$ & $(1,-342707),(9,-1348111),(14,-78634)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{The ten-site table for Theorem~\ref{thm:ten-label}}\label{cert:ten-label}
+For attainment use the following two rows of integer sites, in label order,
+\[
+\begin{array}{c|rrrrr}
+v&(-3,-4,1)&(-2,2,-1)&(0,1,6)&(3,-2,1)&(-1,-1,2)\\
+a&(0,16,-3)&(-40,-14,37)&(-8,4,-12)&(-11,4,2)&(12,-2,-8).
+\end{array}
+\]
+For row $i$ and column $j$ use the center below. The dash at $(4,3)$ is the only omitted test off the diagonal.
+\[
+\begin{array}{c|ccccc}
+&0&1&2&3&4\\ \hline
+0&-& (41,31,60)&(3,7,-5)&(4,14,14)&(10,10,3)\\
+1&(21,8,115)&-&(-38,-101,8)&(-17,-43,43)&(36,-96,98)\\
+2&(0,4,-7)&(-18,-43,-18)&-&(-7,-4,-7)&(-2,-7,-11)\\
+3&(-5,7,8)&(-12,-5,13)&(-10,-3,-1)&-&(-25,8,9)\\
+4&(11,7,2)&(43,-68,45)&(2,-6,-10)&-&-
+\end{array}
+\]
+
+\lead{Sixteen sites with seven holes}\label{cert:seven-sites}
+Consider the following integer sites indexed from zero.
+\begin{center}\scriptsize
+\begin{tabular}{rlrl}
+\toprule
+$i$&$p_i$&$i$&$p_i$\\
+\midrule
+0&(22496262,-7103429,-18860323)&8&(-14137626,8648041,866952)\\
+1&(-18611799,7451158,1046397)&9&(5006989,7009584,6959508)\\
+2&(-9578434,-28068788,33498060)&10&(-26074734,17854047,-5916454)\\
+3&(21232946,6215046,15356826)&11&(15453906,5944092,12383282)\\
+4&(17146781,-10876811,-16707330)&12&(8350758,-13181968,-5131130)\\
+5&(5415916,-18220921,8179711)&13&(25341124,-6822722,-36341418)\\
+6&(43673553,11477698,29775872)&14&(9388375,2254312,10461448)\\
+7&(870141,7798634,4403223)&15&(108552,104365,117585)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{The three columns in Proposition~\ref{prop:three-columns}}\label{cert:three-columns}
+Use the following sites for $y=0,1,2$ and obtain negative labels by applying $U(a,b,e)=(-a,-b,e)$.
+\[
+\begin{array}{c|rrr}
+ x & p_{x,0}&p_{x,1}&p_{x,2}\\\hline
+ 0&(0,0,-62)&(-35,-58,26)&(-6,-36,14)\\
+ 1&(0,0,21)&(-46,19,-66)&(110,6,-19)\\
+ 2&(0,0,-42)&(18,-39,-16)&(-141,-200,104)
+\end{array}
+\]
+The following rows specify the center and squared radius. The ball for $(-c,-j)$ is the image under $U$.
+\[
+\begin{array}{cc|rr@{\qquad}cc|rr}
+ c&j&\text{center}&r^2&c&j&\text{center}&r^2\\\hline
+ 0&0&(0,0,-21)&1817&4&1&(58,-8,33)&4981\\
+ 1&0&(-56,-65,-51)&7401&0&2&(86,191,-158)&54134\\
+ 2&0&(255,-272,272)&190396&1&2&(-53,-31,-28)&3981\\
+ 0&1&(-125,-302,-271)&151326&2&2&(32,-33,-19)&2621\\
+ 1&1&(220,-149,416)&225427&3&2&(-189,109,362)&164479\\
+ 2&1&(-51,-11,-10)&3654&4&2&(101,282,-217)&113596\\
+ 3&1&(36,12,-23)&2935&&&&
+\end{array}
+\]
+
+\lead{The pole at the transition in Theorem~\ref{thm:chart-grid}}\label{cert:pole}
+The table gives the coefficients of $z^2,z,1$, in that order.
+{\scriptsize\[
+\begin{array}{c|r@{\;}r@{\;}r}
+L&-323030637951&-3436376250719002199&-7672967784349062974225874\\
+R&-14158527408763883&-2443634862820594183922689&-8582301163364617893197825978726\\
+C&-49306046106698035&-18084889952957076245786373&-120963351378384435697367063916774
+\end{array}
+\]}
+
+For the lens argument extend the rows to $V(x,y,z)$.
+Their additional coefficients of $x,y$ are
+\[
+\begin{array}{c|rr}
+L&686518130303847571&3890137096580740495\\
+R&694297628939732659068211&795485144953495478838611 .
+\end{array}
+\]
+
+The two additional coefficients for $C$ are $4977489342332262487138120,5253389474093863687915876$.
+
+For the separate eleven-point sample in Section~\ref{S5},
+\file{lower.py} in the three-point directory enumerates the free
+four-sets.

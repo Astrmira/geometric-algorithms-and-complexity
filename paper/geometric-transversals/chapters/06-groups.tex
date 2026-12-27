@@ -7,7 +7,7 @@ avoiding starts. Let $I^+$ extend $I$ by $100w$ at each end.
 function $b$ throughout $I^+$. It selects weight at least $W>0$ in records with starts in
 the set and $L_i\ge b$ throughout $I^+$. The selected weight per record is bounded by
 $\rho_i$ and per strip by $W/(4D_0)$, where $D_0=7000^2$. All such sets can be pierced by
-$O(D(s)^2U/W)$ points.
+$O(sU/W)$ points.
 
 \emph{Verification.} Let $c$ be the midpoint and $H_0$ the height of the upper boundary
 above $b$ there. The vertical height above $b$ is concave and nonnegative on $I^+$.
@@ -18,8 +18,17 @@ every line of weight at least $W$.
 
 For $H_0>0$ use half-open dyadic squares in $(L_i(c),w\gamma_i)$ with side $H_0/2000<a\le
 H_0/1000$. Selected records lie in a square of side $3H_0$, hence in at most $D_0$ grid
-squares. One square carries selected weight at least $q=W/D_0$. Use
-Lemma~\ref{lem:forest-cuts} in the inclusion forest of occupied squares. At a marked
+squares. One square carries selected weight at least $q=W/D_0$. Form the
+inclusion forest of occupied squares. Moving up from the leaves,
+add unspent weights. Mark a node when the sum reaches $q/2$
+and then pass zero upwards. Mark also the branch points of paths
+to these marks, at most doubling their number. Put all strip cuts
+at each mark. A subtree of selected weight at least $q$ has a
+unique highest mark, with less than $q/2$ outside that mark's
+subtree. The cap $q/4$ per strip therefore gives a cut separating
+two selected starts below it.
+
+At a marked
 descendant, possibly this square itself, choose any line $L$ stored in the marked square
 of side $a'$. At the strip boundary $z$ use the two heights $L(z)\pm3a'$. All lines there
 differ by at most $2a'$ throughout $I$. When the mark separates two selected records,

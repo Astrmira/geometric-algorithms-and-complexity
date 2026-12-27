@@ -25,8 +25,6 @@ Split $x/2$ among the pieces of $I$ in proportion to $\sqrt{p_i}$.
 Halfspace traces on a sphere and disk traces on a plane have linear nets.
 Spend the other half on the residue by the VC bound. It can be omitted
 when $q<x/2$.
-\sources{The \frontierdir{c1-weighted-sparse-scale-budget}{sparse list}
-and \frontierdir{c1-cospherical-mixture-nets}{weighted pieces}.}
 
 \ifproofdetails
 \lead{A net independent of the metric}
@@ -65,8 +63,6 @@ consecutive values on every fiber suffices for $O(g/\epsilon)$ on
 finite Euclidean data. Two such coordinates give
 $O((1+\log g)/\epsilon)$. Thus in every orthonormal frame a full
 logarithmic cost requires polynomial gaps on at least two axes.
-\sources{The \frontierdir{c1-orthogonal-product-nets}{product construction}
-and \frontierdir{c1-thinned-product-pivot-gaps}{fiber repair}.}
 
 \lead{Where the small scales are spent}
 There is also a local test without a coordinate budget. For probability
@@ -78,7 +74,7 @@ depth with $I_j(x)\le L$. Set $a_j=L-I_j$ and
  \{a_j:j\le H,\ a_j\le2(H-j)+6\log_2(a_j+2)\}\big).
 \]
 Use zero at atoms of mass at least $\eta$. The
-\frontierdir{c1-last-heavy-cell-mass-clock}{last-heavy-cell bound}
+last-heavy-cell bound
 is $O((1+\int K\,d\mu)/\epsilon)$. Hence a full logarithm forces
 $K\gtrsim L$ on a positive mass. There the terminal interval has length
 at least $a_j/2-O(\log L)$ and average information increment at most
@@ -87,9 +83,9 @@ thresholds. For an adaptive series
 $\sum_i 2^{-i}(b_i e_i+c_i f_i)$ with independent fair bits and
 orthonormal pairs chosen from earlier bits, one can count instead the
 splits transverse to each fixed direction. The
-\frontierdir{c1-adaptive-digital-transverse-clock}{terminal window}
+terminal window
 charges maximal intermediate crowding. The
-\frontierdir{c1-adaptive-terminal-crowding}{sibling calculation}
+sibling calculation
 uses only terminal crowding, and yields $O(\epsilon^{-1}\log\log(4/\epsilon))$
 for infinite words with bounded gaps between transverse opportunities.
 
@@ -101,29 +97,29 @@ radius $t$ up to the diameter and unit normal $\nu$,
 \]
 then independent draws almost surely give $\tau_k=O_\kappa(N/k)$
 eventually at every threshold. The
-\frontierdir{c1-mass-spread}{mass estimate} and
-\frontierdir{c1-allr-spread}{empirical repair}
+mass estimate and
+empirical repair
 allow exceptional centers to be selected individually.
-By contrast, the \frontierdir{c1-cantor-sparse}{sparse sampling law}
+By contrast, the sparse sampling law
 gives eventual gain at least a constant times
 $\ln(eu)/[(1+\ln\ln(eu))(1+\ln(1+\ln\ln(eu)))^2]$ for
 $u=\min(k,\ln(eN/k))$. It makes no such spread assumption.
 
 \lead{Testing every ball on a fixed construction}
-On the \frontierdir{c1-common-core}{convergent common-core sequence},
+On the convergent common-core sequence,
 the minimum of $k\tau_k/N$ on each fixed polynomial band is of order
 $\ln\ln N$ even for all open balls. The
-\frontierdir{c1-allball-axial}{axial estimate} gives integrated cost
+axial estimate gives integrated cost
 $O(N\ln N\ln\ln N)$, also on the
-\frontierdir{c1-deep-lex-budget}{unbalanced hierarchies} with the
+unbalanced hierarchies with the
 prescribed local separations. Large radial gaps alone allow a
-\frontierdir{c1-resonant-comb}{contrary pointwise example}.
-On the full unreplicated \frontierdir{c1-full-grid-all-balls}{tangent grid}
+contrary pointwise example.
+On the full unreplicated tangent grid
 the cost drops to $O(N/k)$ for $k\ge C\ln N$. After replacing each label
 by $w$ sufficiently close sites, the
-\frontierdir{c1-tangent-localization}{localization bound}
+localization bound
 adds the sum of column costs at $\ceil{k/8}$, for $k\ge Cw\ln N$.
 For $w=1$ and sufficiently small independent uniform solid-ball
-displacements the \frontierdir{c1-isotropic-columns}{column bound}
+displacements the column bound
 retains the linear order with probability at least $1-N^{-3}$.
 \fi

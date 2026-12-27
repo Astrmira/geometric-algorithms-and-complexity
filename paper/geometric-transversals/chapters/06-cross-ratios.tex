@@ -28,37 +28,17 @@ small concentration cutoff and choice of the common perturbation of the working
 projections are justified as in the extraction argument. In particular \eqref{eq:FQ3}
 holds on the original data, independent of any such perturbation.
 
-\lead{One scaled progression per interval}
-
-Use the preselection and recovery of the recovery argument. Of the two cuts at most one is
-still undetermined and it has a reading on at least one side. Assume the right row $V$ has
-a reading $W_V$. Take the spare columns $Z_0,\ldots,Z_{m+1}$ of the three-mark
-construction, for an integer $m>2/\delta$. At this cut write $S=S_j$ and $a=a_j$. By
-\eqref{eq:FQ3},
-\[
-              w_i=\log_2(S(Z_{i+1})/S(Z_i))\in[a,aL].
-\]
-Since $w_m/w_0\ge1/L$, some $i<m$ satisfies $w_{i+1}\ge L^{-1/m}w_i$. Put the left block
-between $Z_i$ and $Z_{i+1}$ and the right block after the reserved stretch. For each
-choice of the left mark $A$,
-\[
-                  a\le x=\log_2(S(Z_{i+1})/S(A))\le w_i .
-\]
-Use a geometric progression starting at $a$, in ratio $1+L^{-1/m}$, stopping at the first
-term at least $aL$. Its first term $z\ge x$ satisfies
-\[
-                  x\le z\le x+L^{-1/m}x\le x+w_{i+1}.
-\]
-Choose $(W_V(A)/W_V(B))2^z$ with right mark $B$. As above the threshold $S(A)2^z$ lies
-between the two fixed reference ratios. If only the left row is read, reverse both orders
-and use a negative exponent. The logarithmic increments in reversed order for the
-reciprocal ratio have exactly the same bounds. The common simplex argument is unchanged.
-
-Each interval costs $O_\delta(L^{1/m}\log(2L))$ choices. Pool them all, using either
-orientation, for the local count in the local net construction. This introduces the
-multiplier $P L^\delta$ in the induction. Pass the same dictionary and multiplier to every
-child. The four recursive shares are unchanged. If the multiplier exceeds the sixth power
-of the current parameter, use the classical weak-net bound at that node as above.
-Otherwise the additional logarithm in the local strong-net cost is absorbed by the
-logarithm of twice the current parameter. This proves the cross-ratio bound, with
-constants enlarged to account for $\eta$.
+Use the recovery argument and pair the rows as before. At most
+one cut lacks a threshold and it has a reading on at least one
+side. For that cut, divide the binary logarithms in the spare
+column argument by $a_j$. Every increment and the displacement
+from a mark to the next spare column now lie in $[1,L]$ by
+\eqref{eq:FQ3}. With $m>2/\delta$ use the same geometric
+progression in ratio $1+L^{-1/m}$. A selected value $z$ therefore
+multiplies the known ratio by $2^{a_j z}$, or by $2^{-a_j z}$
+in the reversed order. The intervening threshold and reference
+simplex are unchanged. The cost per interval is
+$O_\delta(L^{1/m}\log(2L))$. Pool the $P$ progressions and
+carry the factor $P L^\delta$ through the induction exactly
+as for (F5), using the classical bound when the multiplier
+exceeds the sixth power of the current parameter.

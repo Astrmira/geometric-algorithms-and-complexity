@@ -185,15 +185,15 @@ def counts(edges):
 
 
 def ten_sites():
-    """直接读取正文整数表，避免复制坐标时产生第二套数据。"""
+    """直接读取附录 B 的整数表，避免复制坐标时产生第二套数据。"""
     import re
     from pathlib import Path
-    body = (Path(__file__).resolve().parent.parent/'chapters/07-extenders.tex').read_text(encoding="utf8")
+    body = (Path(__file__).resolve().parent.parent/'chapters/appendix-sites.tex').read_text(encoding="utf8")
     a,b = body.split('For attainment use the following two rows',1)[1].split('For row $i$ and column $j$',1)
     def triples(text):
         return [tuple(map(int,row)) for row in re.findall(r'\((-?\d+),(-?\d+),(-?\d+)\)',text)]
     points = triples(a)
-    centers = triples(b.split(r'\begin{array}',1)[1])
+    centers = triples(b.split(r'\begin{array}',1)[1].split(r'\end{array}',1)[0])
     assert len(set(points))==len(points)==10 and len(centers)==19
     gaps = []
     for i,j in product(range(5),repeat=2):

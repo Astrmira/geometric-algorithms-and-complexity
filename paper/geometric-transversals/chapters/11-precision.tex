@@ -37,7 +37,8 @@ The one-projection estimate therefore applies. To match the bound with both side
 
 Let $r=\min(N,R)$, take the largest power $D$ of two below or equal to $\min(r/4,(B/C_1)^{1/3})$, and $q=\floor{r/(4D)}$. For bounded parameters use separated clusters. Otherwise use $q$ copies of the table of Chapter~\ref{ch:grid}, each with $(3+\log_2D)D/4$ labels. Separate ellipse copies by horizontal translations $3j$. For balls translate by $j/(4q)$ along the common axis and choose the lift scale $2^{-16D^3-4\ceil{\log_2(2N)}}$ with radius-window parameter $1/4$. Between copies the horizontal separation exceeds $1/(8q)$ while the vertical coordinate is at most $2^{-10D^3}(2N)^{-4}$. The horizontal square excludes every cross-copy incidence. The rational margins are at least $2^{-O(D^3+\log N)}$. Delete labels or distribute distinct close horizontal copies as in Section~\ref{S12}. The $qD/2$ avoiding paths partition all unused labels, so their average forces $\Omega(\min(N,r(1+\ln D)))$ selections. Every parameter still uses $O(D^3+\log N)$ bits. This proves the estimate.
 In particular, for $N=\Theta(R\ln R)$ and a sufficiently large logarithmic bit budget the order is $R\ln\ln R$. This restriction concerns the two-coordinate representation. General spatial samples have an extra coordinate.
-\sources{Notes 71--73. In the common-tangent cylinder family of Chapter~\ref{ch:unit}, a simultaneous restriction to $m$ radii replaces $\min(R,B)$ by $\min(R,B,m)$ by the same copies with $D\le m$.}
+
+In the common-tangent cylinder family of Chapter~\ref{ch:unit}, a simultaneous restriction to $m$ radii replaces $\min(R,B)$ by $\min(R,B,m)$ by the same copies with $D\le m$.
 
 \lead{Mean precision and nearby distinct values}
 \begin{corollary}\label{cor:mean-projection}
@@ -62,7 +63,6 @@ For $L\ge1$ count the distinct projected values within the corresponding diamete
              O_d(R[K(1+\ln(1+L))+\theta_K(1+\ln R)]) .
 \]
 Indeed split off the tail, assigning every other site to an axis of count at most $K$. On that axis color the distinct values greedily using $K$ colors, separating those within the indicated distance. Each color has $H\le1+\ceil L$. Give the tail threshold $N/(2R)$ and each of the at most $2K$ colors threshold $N/(4KR)$. Summing proves the estimate. At every fixed $L=A\log_2 R$, $A>0$, a full logarithm therefore forces a positive fraction with $\Omega_{c,d,A}(\ln R/\ln\ln R)$ distinct nearby values on both axes. These need not be the same neighbors.
-\sources{The \recentfile{one-projection-polynomial-nets/budgets.md}{variable-axis precision budgets}.}
 
 \input{chapters/11-sections}
 \input{chapters/11-darboux}

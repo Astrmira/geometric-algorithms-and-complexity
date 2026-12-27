@@ -97,8 +97,6 @@ Indeed in the preceding argument if $I$ straddles $a$, its diameter is at least 
 
 Assign index $i$ a target $(2i+2h_i)/3$. Group each high index ($d_i\ge A_i$) with its following run of low indices. In a group of three use $d_i$ and $d_{i+2}\ge h_{i+1}-C$, paying all targets up to $O(1)$ for equal $h$ and $O(\log k)$ otherwise. Only $o(k)$ groups incur the latter cost. Beyond the first $O(\log k)$ indices, groups of one or two are paid by the high alone. In a longer group the high and $d_{i+2}+d_{i+3}$ pay the first four or five targets, choosing the length to leave an even remainder. Pay each remaining pair with the two-step inequality at its preceding low. For an initial run of lows omit its first index and pair the rest, dropping one final index if necessary. End losses and small indices cost $O(k+\log^2 k)$. This gives the stronger lower bound $k^2/3+(2/3-o(1))k\log k$ also in \eqref{eq:parabolic-tail}.
 
-\sources{The \recent{c2-sharp-radix}{three-level expansion}, with the reduced gap budget and equal-width argument in the accompanying notes.}
-
 \lead{Paying for the data alone}
 
 First keep the axes and origin fixed. Let $Q=\max(D,D^2)/\lambda$, and bound the absolute values of nonzero data coordinates between $h$ and $M$. For the interior row of the expansion proof at $i=6$, $y/z\in[D,2D]$ and $L_8^2\ge zD^2/(2\lambda)$. Use $z$ for $D\ge1$ and $y$ otherwise to obtain $L_8^2\ge hQ/4$. At the horizontal root, for one fixed matched $T$, the row is common to all horizontal labels. Hence
@@ -202,7 +200,8 @@ The expected sum of absolute nonconstant coefficients through $Q=2^{7k}$ is at m
 \begin{proof}[Completion of Theorem~\ref{thm:parabolic-precision}]
 On the second grid replace $v$ by a mesh point $u$ in the queries alone. The values $T'=u-1/u$ stay in $[1,2]$ for large $k$ and differ from $T$ by at most $8\cdot2^{-3k}$. The change in \eqref{eq:parabolic-normal} is at most $32\cdot2^{-3k}=o(M^{-2})$. Now take $J=2^{32}M^2 B^2$ in the same frame. The centers are integral since $BT'$ is integral, and the radii $SRT'(u+1/u)/2$ are integral as well. The rounding estimates still hold, and the additional $2\log B$ bits are $o(k^2)$. This proves the final leading coefficient. The mesh argument is an existence proof.
 \end{proof}
-\sources{The \recent{c2-sharp-height}{fixed chart}, \recent{c2-turn}{rotated determinant} and \recent{c2-compass}{integer radii}. The common orthogonal frame above also supplies the rotated position bound.}
+
+The common orthogonal frame above also supplies the rotated position bound.
 \else
 In particular the integer upper construction is available for unrestricted balls. The coefficient in the lower bound uses the chart. Theorem~\ref{thm:product-cost} gives the order without the chart.
 
@@ -218,5 +217,4 @@ Taking every third index and using $\prod\alpha_i\le r^{-r}$ on $r=k/3+O(1)$ cho
 \end{equation}
 for any fixed positive integer $a$ and fixed integer $b\ge0$. Discarding boundedly many end levels costs only $O(k)$ in the lower sum. In increasing label order the smallest gap is at most $L_1$, giving the aspect lower bound.
 With equal widths the corresponding entropy deficits over interior levels control both outer gaps, giving the second coefficient. Coordinate costs then follow by clearing the denominators forced by the squared distances. For integer radii a divisor mesh simultaneously approximates a parameter and its reciprocal.
-\sources{The \derivation{11-parabolic}{three-level interpolation, arithmetic lower bounds and matching constructions}.}
 \fi

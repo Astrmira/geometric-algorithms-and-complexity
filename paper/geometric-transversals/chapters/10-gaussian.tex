@@ -16,6 +16,7 @@ supplies strong nets of size $O_A(R)$ by prefixes.
 \end{theorem}
 
 \begin{proof}
+\ifproofdetails
 Normalize to $\sigma=1$ and $\|m_i\|\le A$. Let $f$ be the
 average density. Divide each unit cube at $z\in\mathbb Z^3$
 into equal cubes $Q$ of side $\ell_Q=1/(1+\lceil\|z\|\rceil)$,
@@ -90,4 +91,25 @@ disjoint-cap variance argument gives the matching lower bound
 with failure probability $O_A(1/R)$. For bounded $R$ one ball
 can contain the sample. Sum over dyadic thresholds and append
 the nets as before.
+\else
+Normalize $\sigma=1$ and $\|m_i\|\le A$. Near each $z\in\mathbb Z^3$
+partition its unit cube into cubes $Q$ of side
+$\ell_Q\asymp(1+\|z\|)^{-1}$. The average density is comparable
+to its supremum $f_Q$ on any fixed enlargement. Allocate weights
+$w_Q=c(1+\|z\|)^{-7}$ of total below one. Some $Q$ contributes
+at least $rw_Q$ labels to every heavy ball, and
+$\sum_Q M_Q=O_A(R)$ for $M_Q=R f_Q\ell_Q^3/w_Q$.
+
+For $M_Q>1/16$ divide into $\asymp M_Q$ small cells, with
+expected counts far below $rw_Q$. Take one observation in each
+of a bounded number of nearby probes per cell. Balls wider than
+a few cells contain a probe, smaller balls meet boundedly many
+cells. Buy all labels of a cell if a probe is empty or the cell
+is overloaded. In the remaining cubes buy only on reaching
+$rw_Q$. The extra cost has mean and variance $O_A(R)$ by
+exponential tails and the deletion inequality, since the probes
+have bounded overlap. Disjoint balls of radii $C_A R^{-1/3}$ in
+a central cube force the reverse order. Sum the $O_A(1/R)$
+failure probabilities over dyadic thresholds.
+\fi
 \end{proof}

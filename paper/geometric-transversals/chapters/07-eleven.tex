@@ -31,15 +31,7 @@ Take all sites with $u_i>0$ and add sites with $u_i=0$ to obtain a triple $T$. I
 The strict inequality uses the positive entries of $u$, of which there is at least one. Thus omitting $T$ from the full sample leaves a net. Any ball missing the retained sites could contain at most two of the omitted ones.
 
 \heading{Ten sites on which no four can be omitted}
-\phantomsection\label{cert:ten-sites}
-Take the following integer sites.
-\begin{center}
-\small
-\begin{tabular}{@{}rrrrr@{}}
-$(-75,-44,-67)$ & $(44,-69,75)$ & $(4,-3,-16)$ & $(119,57,-44)$ & $(31,15,-14)$\\
-$(-9,14,41)$ & $(15,80,-42)$ & $(-19,-21,-21)$ & $(-5,13,14)$ & $(-59,64,66)$
-\end{tabular}
-\end{center}
+Take the \hyperref[cert:ten-sites]{ten points of Appendix~\ref{app:sites}}.
 Every four-set contains a triple cut out by an open ball on the full sample. This property passes to every subset of the sites. Consequently any net on any $N$ of these sites, $6\le N\le10$, must select at least $N-3$ of them.
 
 \heading{Checking the triples by affine interpolation}
@@ -52,7 +44,7 @@ The $\binom{10}{4}=210$ systems yield $71$ distinct triples. Grouping the four-s
   \text{four-sets}&0&53&65&54&38
 \end{array}
 \]
-The zero in the first column proves the covering assertion. The calculation uses integer determinants throughout and can be repeated with \file{checks/verify_small_traces.py}.
+The zero in the first column proves the covering assertion. The calculation uses integer determinants throughout.
 
 \heading{A finite ratio above three}
 Eleven clusters of six integer sites give
@@ -60,7 +52,7 @@ Eleven clusters of six integer sites give
   \abs P=66,\qquad \tau_{10}(P)=20,\qquad \tau^*_{10}(P)=33/5,\qquad
           \frac{10\tau_{10}(P)}{66}=\frac{100}{33}>3 .
 \]
-Here $\tau^*$ is the minimum total fractional weight. Lean verifies both optima for all real open balls on these 66 sites. A larger member with 175 sites achieves $576/175$ at threshold 12. These are witnesses for individual samples. The optimum over all samples at a specified size can be larger.
+Here $\tau^*$ is the minimum total fractional weight. A larger member with 175 sites achieves $576/175$ at threshold 12. These are witnesses for individual samples. The optimum over all samples at a specified size can be larger.
 
 \heading{The normalized cost at a prescribed rational ratio}
 For rational $k\ge1$ let
@@ -130,24 +122,10 @@ The positive and negative parts give intersecting convex hulls. A side cannot be
 \]
 This follows by taking the quotient by the span of $A$. The sorting parity of each product is the same. The three signed terms cannot all have the same sign.
 
-The program keeps a 64-bit set of possibilities for each six-set. It propagates forced minor signs, eliminates inconsistent partitions and uses any two equal known term signs to force the third term sign. Four-sets containing a triangular face are satisfied. Each other four-set must choose a triple inducing two edges. Single choices are forced. Otherwise the search branches on using or disabling a candidate triple. It accepts as soon as all four-sets have witnesses and propagation is consistent, even if some signs remain undetermined.
+Keep the at most 64 possibilities for each six-set. Propagate forced minor signs, eliminate inconsistent partitions and use any two equal known term signs to force the third term sign. Four-sets containing a triangular face are satisfied. Each other four-set must choose a triple inducing two edges. Single choices are forced. Otherwise the search branches on using or disabling a candidate triple. Accept as soon as all four-sets have witnesses and propagation is consistent, even if some signs remain undetermined.
 
-\begin{center}
-\small
-\begin{tabular}{@{}rrrrrr@{}}
-\toprule
-$n$ & Parents & Pass (S1) & Boundary checks & Candidates & Survive\\
-\midrule
-6 &1&15&15&2&2\\
-7 &2&93&81&5&5\\
-8 &5&572&346&31&31\\
-9 &31&8,687&4,087&769&697\\
-10 &697&485,786&207,672&45,233&10,069\\
-11 &10,069&16,025,965&5,414,021&657,736&\textbf{0}\\
-\bottomrule
-\end{tabular}
-\end{center}
-Starting with the four-simplex, any real counterexample would survive by induction. Its chosen deletion occurs in the preceding row. Its actual signs and witnesses survive at least one branch of every split. The empty last row proves the obstruction.
+The numbers of survivors at sizes $6,\dots,11$ are $2,5,31,697,10\,069,0$ (Appendix~\ref{app:sites}).
+Starting with the four-simplex, any real counterexample would survive by induction. Its chosen deletion survives at the preceding size. Its actual signs and witnesses survive at least one branch of every split. The zero at size eleven proves the obstruction.
 
 \lead{Multiplicity} A free four-set on eleven points remains free in a larger sample. Counting pairs of a free four-set and an eleven-set containing it yields at least $\binom N4/\binom{11}4$ free four-sets in total.
 
@@ -158,10 +136,11 @@ An alternative verification uses no boundary input. Create variables for sorted 
 
 The link of an edge is a convex polygon, obtained by sectioning the tangent cone transverse to the edge. Its vertices correspond to incident triangles, its edges to incident facets. Split the calculation by maximum link size $m\in\{3,\ldots,9\}$. Label a maximizing edge $0,1$ and its polygon consecutively $2,\ldots,m+1$. Require the cyclic facets and impose positive signs on $[01ijk]$ for increasing link triples. Indeed, quotient by the two homogeneous columns of the edge and normalize the remaining link rays by a positive section. The sign is the orientation of three vertices of a convex polygon. Choose the cyclic direction or reflect globally.
 
-When some vertices remain unnamed, at least one known triple can be extended to a facet by an unnamed vertex, by connectedness of the facet graph. Order known triples by their reversed index lists. Name a vertex extending the first eligible triple. This rule leaves at least one labeling of every configuration. We ran all seven cases both with and without maximizing the face word over rotations, reversals and endpoint swaps. DRAT-trim verified all fourteen proofs. Note 39 gives the formulas and input hashes.
+When some vertices remain unnamed, at least one known triple can be extended to a facet by an unnamed vertex, by connectedness of the facet graph. Order known triples by their reversed index lists. Name a vertex extending the first eligible triple. This rule leaves at least one labeling of every configuration.
 
-\heading{Kernel verification}
-We formalized the direct proof with the maximal face word. We give two details of the reduction from real coordinates. First let $a,b$ be the endpoints of a maximizing edge, and take $x,y$ with $\{a,b,x,y\}$ a facet. Choose a common sign for $D(u,v,w)=\pm[abuvw]$ so that $D(x,y,u)>0$ on the rest of the link. Fix one such $z$. After $x,y$ list the remaining vertices $u$ by increasing
+\heading{From a geometric configuration to a Boolean assignment}
+Fix the maximal face word.
+First let $a,b$ be the endpoints of a maximizing edge, and take $x,y$ with $\{a,b,x,y\}$ a facet. Choose a common sign for $D(u,v,w)=\pm[abuvw]$ so that $D(x,y,u)>0$ on the rest of the link. Fix one such $z$. After $x,y$ list the remaining vertices $u$ by increasing
 \[
                        \frac{D(x,z,u)}{D(x,y,u)} .
 \]
@@ -169,38 +148,23 @@ The three-term identity shows that $u$ precedes $v$ exactly when $D(x,u,v)>0$. G
 
 Second, the naming step needs only one facet extending a known triple. Fix an unnamed vertex $x$ and a named vertex $y$. Among facets on named vertices, normalize each supporting functional to vanish on its facet and take value $-1$ at $x$. Such facets exist from the initial link. Choose $F$ minimizing the value at $y$ and write $p$ for its functional. If all four neighboring facets use only named vertices, write $p_i$ for the normalized functional across $F\setminus\{i\}$. Then $p_i-p$ vanishes on $\{x\}\cup(F\setminus\{i\})$, is negative at $i$ and nonnegative at $y$. A functional exposing $x$ and vanishing there is a positive linear combination of these four differences, by interpolation on $F\cup\{x\}$. This contradicts its negative value at $y$. We may therefore choose the first eligible triple at every step.
 
-These arguments, the sign exclusions and the two labeling rules yield a Boolean assignment from every hypothetical counterexample. For each $m$ the Lean kernel checks that this assignment satisfies each initial clause used in the refutation. It also checks the derivation of the empty clause from those clauses. Across the seven cases the checked proofs use $516{,}586$ initial clauses and $66{,}434{,}259$ binary resolution steps. CaDiCaL supplies proof hints. The proof of the obstruction uses neither a solver verdict as a hypothesis nor the boundary counts in Section~\ref{S4}.
+These arguments, the sign exclusions and the two labeling rules
+give a Boolean assignment for every hypothetical counterexample.
+In each of the seven cases the resulting clauses imply the empty
+clause. This exclusion is independent of the boundary counts in
+Section~\ref{S4}.
 
 \heading{One witness for five exact values}
-\phantomsection\label{cert:fifteen-sites}
-Apply the \hyperref[cert:ten-sites]{same affine interpolation test} to the following integer points, indexed from zero in row order.
-\begin{center}
-\small
-\begin{tabular}{@{}rrrrr@{}}
-$(22,-7,-19)$ & $(-19,5,2)$ & $(-8,-26,31)$ & $(21,6,15)$ & $(15,-11,-16)$\\
-$(4,-16,5)$ & $(36,4,27)$ & $(2,7,4)$ & $(-9,10,1)$ & $(5,7,7)$\\
-$(-35,25,-16)$ & $(15,6,12)$ & $(7,-14,-4)$ & $(23,-9,-35)$ & $(8,-5,5)$
-\end{tabular}
-\end{center}
-The $\binom{15}4=1365$ systems give 178 distinct certified triple traces. Every one of the $\binom{15}5=3003$ five-sets contains one. Keeping just the triples wholly in the first $11,12,13,14$ points retains $62,86,110,142$ triples, respectively, still covering all five-sets. Omitting five points therefore fails. The upper bound gives equality. The triples
-\[
- (0,2,4),\quad(1,3,6),\quad(5,7,14),\quad(8,9,11),\quad(10,12,13)
-\]
-partition the sample, proving $\tau_3^*=5$ by comparison with uniform weights $1/3$. A separate eleven-point example in the certificate has just one free four-set.
+Apply the same affine interpolation test to the \hyperref[cert:fifteen-sites]{fifteen points of Appendix~\ref{app:sites}}, indexed from zero in row order.
+The $\binom{15}4=1365$ systems give 178 distinct certified triple traces. Every one of the $\binom{15}5=3003$ five-sets contains one. Keeping just the triples wholly in the first $11,12,13,14$ points retains $62,86,110,142$ triples, respectively, still covering all five-sets. Omitting five points therefore fails. The upper bound gives equality. The five disjoint triples listed with those points partition the sample, proving $\tau_3^*=5$ by comparison with uniform weights $1/3$. On a different eleven-point sample there is just one free four-set (Appendix~\ref{app:sites}).
 
 \section{Four further sample optima}\label{S6}
 
-For $16\le N\le19$ we now have $N-5\le H_N\le N-4$. The lower values are exact on nested samples. Number these points from zero, reading across each row.
-\[
-\begin{array}{rrrr}
- \scriptstyle(393,-287,4)&\scriptstyle(-322,200,251)&\scriptstyle(-119,1319,139)&\scriptstyle(195,198,-399)\\
- \scriptstyle(279,-162,136)&\scriptstyle(139,112,147)&\scriptstyle(344,257,-547)&\scriptstyle(-193,-14,-56)\\
- \scriptstyle(-265,-18,13)&\scriptstyle(-90,25,-139)&\scriptstyle(-2205,-927,988)&\scriptstyle(124,117,-345)\\
- \scriptstyle(107,361,-90)&\scriptstyle(884,-923,117)&\scriptstyle(-38,83,-125)&\scriptstyle(143,99,147)\\
- \scriptstyle(361,-155,-391)&\scriptstyle(319,-214,98)&\scriptstyle(-53,-62,39)
-\end{array}
-\]
-Delete sites $3,8,10$ in sequence, keeping the original indices. Using the four-point perturbation of Note 39, \file{nineteen.py} certifies triples on the full sample and restricts them after deletion. Every six-set contains a certified triple.
+For $16\le N\le19$ we now have $N-5\le H_N\le N-4$. The lower values are exact on nested samples. Use the \hyperref[cert:nineteen-sites]{nineteen points of Appendix~\ref{app:sites}} in row order starting at zero.
+Delete sites $3,8,10$ in sequence, keeping the original indices.
+Use the four-point perturbation to find triples on the full sample
+and retain the surviving triples after each deletion. Every six-set
+contains one.
 
 \begin{center}
 \begin{tabular}{rrrrrr}
@@ -216,23 +180,11 @@ $N$&Triples&Six-sets&$\tau_3$&$\tau_3^*$&Ratio\\
 \end{center}
 
 \heading{Four obstructions for all real open balls}
-Leave out only the five indices $F=\{2,4,7,12,16\}$. In each row below a pair $(i,c_i)$ gives a site and a signed weight. The other weights vanish.
-\begin{center}\small
-\begin{tabular}{@{}ll@{}}
-\toprule
-Positive & Negative \\
-\midrule
-$(4,410679),(7,195990)$ & $(5,-50858),(17,-266511),(18,-289300)$\\
-$(4,6121),(12,1000)$ & $(0,-1080),(5,-2982),(17,-3059)$\\
-$(2,79422),(16,403012)$ & $(6,-278197),(9,-60673),(17,-143564)$\\
-$(7,1413337),(12,356115)$ & $(1,-342707),(9,-1348111),(14,-78634)$\\
-\bottomrule
-\end{tabular}
-\end{center}
+Leave out only the five indices $F=\{2,4,7,12,16\}$. Take the four \hyperref[cert:four-signs]{signed rows of Appendix~\ref{app:sites}} with positive pairs $\{4,7\},\{4,12\},\{2,16\},\{7,12\}$.
 For each row, $\sum_i c_i=0$, $\sum_i c_i p_i=0$ and $\sum_i c_i\norm{p_i}^2>0$. Thus $\sum_i c_i(\norm{p_i-z}^2-R^2)>0$ for all $z,R$. A ball avoiding the selected sites and containing both positive sites would give a negative sum. Every triple in $F$ contains one of the four positive pairs. Hence the displayed selection suffices on all four samples.
 
 \heading{Fractional equality}
-The program verifies the partitions of Note 57 into three- and four-site blocks. Give the triple in each three-block dual weight one. Give each triple in each four-block weight $1/3$. All these triples are certified and each site has unit dual load. The uniform primal weight $1/3$ attains the dual value $N/3$. Lean verifies both optima in \file{NineteenExact} using 213 full-sample balls.
+Partition the sites into blocks of sizes three and four as in Appendix~\ref{ch:check}. Give the triple in each three-block dual weight one. Give each triple in each four-block weight $1/3$. All these triples are certified and each site has unit dual load. The uniform primal weight $1/3$ attains the dual value $N/3$.
 
 \input{chapters/07-clones}
 \input{chapters/07-seven}
@@ -345,7 +297,7 @@ All weights including the remainder at $O$ are positive since $\lambda\to a/m$. 
 \[
  -\norm{u_i}^2+K\frac{\norm{d_j}^2-\norm{d_k}^2}{j-k},\qquad d_l=(1,l+i,l^2+li+i^2).
 \]
-The quotient is at least $2i^3$ for $i>0$ and at least one at zero by expansion. This gives the final obstruction. Note 54 checks the finite cases by integer barycentric identities.
+The quotient is at least $2i^3$ for $i>0$ and at least one at zero by expansion. This gives the final obstruction.
 
 \heading{A second integer realization}
 The following variant proves the whole interval of thresholds with a quadratic form of rank one as the starting point. It also gives a single calculation for both obstructions above. Keep the same $p_{i,a}$ and $K$, and take the integer sites

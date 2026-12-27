@@ -164,7 +164,14 @@ Since $\cosh$ is strictly increasing on $[0,\infty)$ and $t_0 \ge 1 > 0$, writin
   &\iff u_0 t_0 - u_1 t_1 - u_2 t_2 < s_0 t_0 - s_1 t_1 - s_2 t_2
   \\ &\iff (u_1 - s_1) T_1 + (u_2 - s_2) T_2 > u_0 - s_0.\end{aligned}
 \end{equation}
-For each fixed source $s$, this is an exact 2D open-halfplane set cover instance. By Wang and Xue~\cite{WX24}, the running time for one source is
+At fixed $s$ this is a planar halfplane cover on the target points.
+Strict comparisons can be read as closed tests by moving each
+boundary infinitesimally inward. On finite data this drops exactly
+the ties. Equivalently compare the affine score first and put zero
+on the uncovered side, with generic perturbations of the input of
+smaller order. The same reduction works on any residual target
+list and in the Euclidean plane by expanding squared distances.
+By Wang and Xue~\cite[Theorem~15]{WX24}, one source costs
 \[ O(n^{4/3}\log^{5/3}n\log^{O(1)}\log n).\]
 This gives $\tilde{O}(n^{7/3})$ total time. For any source $s$, write $S=\mathbf s/s_0$ and $[u,s]=u_0s_0-\langle\mathbf u,\mathbf s\rangle$. For $u\ne s$ we have $[u,s]>1$ by Cauchy--Schwarz and the hyperboloid equation. The comparison is equivalent to
 \[

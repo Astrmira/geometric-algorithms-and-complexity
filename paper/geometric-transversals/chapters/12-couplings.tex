@@ -53,7 +53,6 @@ Take $g,B,L,T$ to be the ceilings of $z^{-1},z^{-2},z^{-5},\sqrt{rD/m}$ respecti
 
 With a fixed direction each entry costs $O(L)$ shifts directly, so $U=O(DL^2)$. Write $H=\ln(2D)$ and $x=(H^4/D)^{1/11}$. For large $D$ take the ceilings of $H/x,H/x^2,H^2/x^5$ for $g,B,L$ respectively, using the first logarithmic option.
 \end{proof}
-\sources{The \recent{c1-allshift-rectangles}{product decomposition}, \recent{c1-allshift-affine}{affine directions} and \recent{c1-allshift-drift}{prefix projection ranks}.}
 
 \lead{Two bounds without a restriction on sign rank}
 The next estimates also permit arbitrary subsets of the indicated tests.
@@ -83,7 +82,6 @@ Round $P$ up. Use inclusion-minimal cells of weight at least $k/(2P)$ across all
 \end{proof}
 
 For instance a library of $P$ squarefree words satisfies this position bound. Two occurrences in one word separated by at most the string length would give a square. One explicit supply of words uses successive differences of the parity of the binary digit sum, encoded by three symbols. Write that parity as $b_j$. There is no segment of length $2p+1$ with period $p>0$. A least such period cannot be even by taking every second position and using $b_{2j}=b_j$, $b_{2j+1}=1-b_j$. For odd $p$, every one of the first $p$ pairs of consecutive positions or its translate by $p$ starts at an even index, so the entries alternate, contradicting periodicity. A repeated length-$p$ block of differences would give a constant $b_{j+p}-b_j$ for $p+1$ consecutive indices. A nonzero constant is impossible on the three positions spaced by $p$ and zero gives the forbidden period.
-\sources{The \recent{c1-allshift-saturation}{extension count} and \recent{c1-allshift-recurrence}{recurrence criterion}.}
 \else
 In each product use the horizontal and vertical continuations independently to get the marker obstruction on short blocks. Summing the exceptional levels and optimizing the block length gives the dimension comparison. The last two estimates also hold without sign rank restrictions. In the few-extension case, the logarithm of the number of possible pairs pays for a common sample followed by repairs. The recurrence assumption instead bounds the number of possible alignments of a substring.
 

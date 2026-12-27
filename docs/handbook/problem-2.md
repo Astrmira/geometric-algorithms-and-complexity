@@ -1,0 +1,39 @@
+# 第 2 问　一般凸集的弱网
+
+[手册九问](README.md) · [English](problem-2.en.md) · [第 6 章导读](../../paper/geometric-transversals/README.md) · [当前断言](../results.md#r06p) · [研究规划](../monograph-plan.md#q2)
+
+给定有限点集，用任意位置的点刺中包含至少 $1/R$ 比例输入点的每个凸集。记平面所需点数的最坏值为 $f_2(R)$。**一般紧阶仍开放。**
+
+## 平面已知界
+
+**v5 的[定理 6.3](../results.md#r06p)。** 取 $R=1/\varepsilon$，$X=\log_2\log_2 R$。对充分大的 $R$，
+$$
+ G(R)=\frac{(\log_2 R)^4}{X^\beta(\ln X)^\xi},\qquad
+ R G(R)\ll f_2(R)\ll\frac{R^{3/2}}{\sqrt{\ln R}}.
+$$
+其中 $\beta\approx1.94007526$，$\xi\approx3.88886508$。[下界](../../notes/1811_three_growth_factors_for_the_planar_weak_net_lower_bound.md#main)来自多组方向共用数位的构造，[上界](../../notes/1707_a_square_root_logarithmic_saving_for_planar_weak_epsilon_nets.md#main)适用于任意平面有限支撑概率。
+
+## 判断主幂的共同条件
+
+[命题 6.4](../results.md#r06dp)用半平面深度比较装填和刺点数。[定理 6.8](../results.md#r06dx)给出主幂的双向判据。对 $1<q\le3/2$，记 $h=q/(q-1)$。上极限指数至少为 $q$，当且仅当沿某个 $m\to\infty$ 的序列，能在 $m^{h+o(1)}$ 个点上排出同量级的严格凹链，每行长度和每点度数均为 $m^{1+o(1)}$，任一位置对各行的闭半平面深度之和至多为 $m^{1+o(1)}$。[带次序条件的加强版](../../notes/1818_every_power_threshold_is_equivalent_to_a_sparse_table_of_concave_chains.md#main)另给出共点处的斜率分离。
+
+在 $q=3/2$ 处，要判定的是约 $m^3$ 个点与约 $m^3$ 行能否同时满足这些条件。构造出相应的表可抬高下界。在某个 $q<3/2$ 就排除这样的表可降低上界的主幂。[整数时刻受限的方向族](../../notes/1826_the_sharp_depth_packing_limit_for_popular_directions_with_polynomial_clocks.md#main)和[首次弯曲前的系数秩](../../notes/1830_horizontal_coefficients_must_span_almost_all_row_functions_before_first_bending.md#main)给出两类构造所受的限制，均未排除一般表。
+
+## 其他维数和受限模型
+
+[三维](../results.md#r06w)和[六维起](../results.md#r06u)给出一般上界，[五维](../results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](../results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](../results.md#r06e)的等价性只用于指定五维测试。[排列耦合](../results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。
+
+[任意三维点表](../../notes/1255_a_nearly_quadratic_upper_bound_for_unrestricted_spatial_weak_epsilon_nets.md#main)有 $R^2\exp(O(\sqrt{\log(2R)}))$ 的上界，见[独立证明](../../notes/1256_nearly_quadratic_weak_epsilon_nets_for_convex_sets_in_three_dimensions_full_proof.md#english)。三维[下界](https://arxiv.org/abs/2610.40982)为 $\Omega(R^{3/2})$。
+
+在任意固定维数 $d\ge3$ 有[到平面的一步传递](../../notes/279_planar_transfer_for_weak_nets_in_every_dimension.md) $f_d(R)\le C_d R^{d-2}\log(2R) f_2(C_dR)$。[逐线选位](../../notes/1234_selecting_the_first_free_digits_and_separating_their_suffixes_with_one_integer_coordinate.md#main)还给出[空凸多边形和增长的 $(p,q)$ 下界](../../notes/1509_the_size_of_a_test_family_and_empty_convex_polygons.md#hd)。
+
+## 按证明查阅
+
+| 研究方向 | 主要内容 |
+| --- | --- |
+| [下界与位置表](weak-nets/lower.md) | 多层时刻、平移、双码与分母的演变 |
+| [上界与特殊输入](weak-nets/upper.md) | 横距分档、矩形选择和坐标条件 |
+| [近极值关联表](weak-nets/incidences.md) | 主幂反设、恢复和首次弯曲前的秩 |
+| [维数传递](weak-nets/dimension.md) | 三维、五维的条件界和更高维的一般界 |
+
+[第 6 章正文](../../paper/geometric-transversals/chapters/06-weak-plane.tex) · [早期专题索引](../../notes/index/weak-nets.md) · [近期 156 篇](../../notes/index/depth.md) · [逐个复算](../../experiments/handbook_20261223/checks.md) · [原始材料与审查](../../experiments/handbook_20261223/audit.md)

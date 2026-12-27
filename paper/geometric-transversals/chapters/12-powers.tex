@@ -24,7 +24,7 @@ grid sites. In each vertical fiber allow a bounded number of rational
 maps of bounded degree into three-space, assigning the sites to these
 maps arbitrarily. Exact ball realization of a positive fraction of all
 lines, each with $\Omega(k)$ retained hits, is impossible. In the
-\frontierdir{c1-fibre-jets}{fiber proof} discard hits without same-map
+fiber proof discard hits without same-map
 neighbors on both sides at normalized distance at most $M^{-1/2}$.
 Each column loses $O(\sqrt M)$ sites, each on at most $A$ lines.
 Averaging leaves $211$ fixed separated columns sharing a positive
@@ -36,7 +36,7 @@ assume a bounded list of bounded-degree rational maps in the two
 normalized coordinates together. A ball having $\Omega(k)$ hits on
 one listed line and at most $kM^{o(1)}$ hits altogether can be covered,
 simultaneously for all such balls, with $o(kM)$ labels. The
-\frontierdir{c1-power-entropy}{five-feature argument} bounds the
+five-feature argument bounds the
 remaining line patterns after exceptions by $M^{1+o(1)}$. For $B$
 patterns of size at least $ak$, sampling at rate
 $[\ln(1+B/M)+\ln k]/(ak)=o(1)$ leaves at most $M/k$ expected repairs.
@@ -151,9 +151,7 @@ $(1,0),(1,1),(0,1)$ and centers projecting onto $\{-L,0,L\}^2$ gives
 a sharp infimum $2L^2/3$ for the largest squared half-chord when all
 chords are positive. Both restrictions depend on the chosen model.
 \fi
-\sources{The \frontierdir{c1-strip-sign-rank}{four orders},
-\frontierdir{c2-two-ellipse-score-barrier}{rank-five test} and
-\frontierdir{c2-three-rail-width}{chord calculation}.}
+
 \begin{theorem}\label{thm:strip-powers}
 Use the six sites in the order
 \[
@@ -211,10 +209,10 @@ $(\mu^2,-2\mu,1,2\mu\nu,-2\nu,\nu^2-W^2)$. At rank at most five a nonzero functi
 
 For a fixed width the functional defines a nonzero quadratic relation. Two distinct widths on one axis force its last coefficient to vanish and again give a fixed relation. A site corresponds to the dual line $\nu=Y-\mu X$, which meets the conic in at most two points unless it is a component. At most two distinct lines can be components. Take these exceptional sites first. Each remaining site belongs to at most two center lines, giving at most $2N/k$ further heavy lines by incidence counting. This last count concerns exact lines and allows positive site weights with $N$ replaced by their sum.
 \end{proof}
-\sources{The \recent{c1-strip-power-rank}{rank obstruction}. The endpoint matrices above give the exact uniform distance for the six-site example.}
+
+The endpoint matrices above give the exact uniform distance for the six-site example.
 \else
 In the basis $X^2,XY,Y^2,X,Y,1$ the coefficient row is
 $(\mu^2,-2\mu,1,2\mu\nu,-2\nu,\nu^2-W^2)$. At rank at most five a nonzero functional annihilates all these rows. Three offsets at one width force the quadratic and linear terms in $\nu$ to vanish for that slope. Two slopes then kill both coefficients of the mixed and linear offset terms. Three slopes kill the remaining quadratic in $\mu$, a contradiction.
 For common width any annihilator gives the conic. Two widths on the same axis instead eliminate the squared-offset coefficient. Dualizing a site gives a line in the $(\mu,\nu)$ plane. At most two of these lines are components of the conic, and every other line meets it in at most two points, proving the count.
-\sources{The \derivation{12-powers}{coefficient and conic calculation}.}
 \fi

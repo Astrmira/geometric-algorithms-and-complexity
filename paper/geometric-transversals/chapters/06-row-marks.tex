@@ -1,47 +1,41 @@
 \lead{Rows and prescribed directions}
 
-Take $X=\log\log R$ and the integers $S,W,B,m$ and records of the clock construction. Let
-$h\ge2$ be an integer and $q=2^p$ with
+Use the integers $S,W,B,m$ and records in \eqref{eq:K1}.
+Let $h\ge2$ and $q=2^p$ with $q/2<h^4S\le q$, $X\le p\le12X$.
+Pair each record with $\ell,i,j,k\in\{0,\ldots,h-1\}$.
+Use $C_0h$ ordinary coordinates, a clock for each record, and one
+integer coordinate. In ordinary coordinates place independent
+binary digits at powers of four indexed by $\mathcal W$, and in
+each clock at powers indexed by $\{-U_r\}$. The integer ranges
+over $[0,2\cdot4^B)$. The product size satisfies
 \[
-                     q/2<h^4S\le q,\qquad X\le p\le12X.
+                    \log_2 N=C_0hW+mS+2B+1.                       \tag{P2}\label{eq:P2}
 \]
-Combine each record with $\ell,i,j,k\in\{0,\ldots,h-1\}$ for $h^4 S$ prescribed
-directions. Use a product with $C_0h$ ordinary coordinates, a clock for each record, and
-an extra integer coordinate. Place independent binary digits at powers of four indexed by
-$\mathcal W$ in the ordinary coordinates and by $\{-U_r\}$ in each clock. The final
-integer ranges over $[0,2\cdot4^B)$. The sample size is given by
-\[
-                        \log N=C_0h W+mS+2B+1.                       \tag{P2}\label{eq:P2}
-\]
-Use a sufficiently large fixed $C_0$, with unused coordinates stationary.
-
-Take $H=2^{C_1B}$ for a sufficiently large absolute integer $C_1$. Number the records from
-zero in increasing order of $F$, and use sixteen base-$w$ digits $d_0,\ldots,d_{15}$, most
-significant first, where $w=\lceil S^{1/16}\rceil$. Put
+Use a large fixed $C_0$, leaving unused coordinates stationary.
+Take $H=2^{C_1B}$ with $C_1$ a sufficiently large fixed integer.
+With $r=r(F)$ define the following values on a prescribed velocity.
 \[
  \begin{gathered}
-  \theta=\sum_{r=0}^{15}4^{-2rw-d_r},\qquad
-  L_*=H^{4h+\ell}+H^i+H^{h+j}+H^{2h+k},\\
-  A_v=L_*4^a+H^{-1}4^{2t-a}\theta,\quad T_v=4^t,\\
+  L_*=H^{4h+\ell}+H^i+H^{h+j}+H^{2h+k},\qquad T_v=4^t,\quad
+  A_v=L_*4^a+rT_v,\\
   B_v=4^bH^{-16h^2(j+2)},\quad C_v=4^cH^{-16h(i+1)},\quad
   Z_v=4^zH^{-16h^3(k+1)},\\
-                       A'_v=A_v^2/T_v,\qquad C'_v=C_v^2/T_v .
+  A'_v=A_v^2/T_v=4^{2a-t}L_*^2+2r4^aL_*+r^2T_v,\qquad
+  C'_v=C_v^2/T_v .
  \end{gathered}                                                       \tag{P3}\label{eq:P3}
 \]
-All are values of common linear forms on the prescribed velocities. Each direction moves
-its own clock with speed one. For the four terms of $L_*$ use four groups, choosing a
-coordinate by the power of $H$ and moving it with speed $4^a$. For the sixteen ordered
-terms of $L_*^2$ choose by the sum of powers with speed $4^{2a-t}$. Indeed,
-\[
-              A'_v=L_*^2 4^{2a-t}+2H^{-1}L_*4^t\theta
-                             +H^{-2}4^{3t-2a}\theta^2 .
-\]
-The middle term uses $4\cdot16$ groups with speeds $4^{t-2rw-d_r}$. The last term and the
-correction in $A_v$ depend only on the record and use its clock coefficients. The five
-remaining forms $T_v,B_v,C_v,Z_v,C'_v$ use one group each, selected by the corresponding
-coarse index. Every group uses $O(h)$ coordinates and exactly $89$ ordinary coordinates
-move. The clock and the first four groups distinguish all prescribed directions up to
-parallelism. The positions needed are covered by \eqref{eq:K2}.
+All are values of common linear forms. Move the record's clock
+with speed one and use its coefficients for $T_v,rT_v,r^2T_v$.
+For $L_*$ choose one coordinate in each of four groups, indexed
+by the power of $H$, and move it with speed $4^a$. The sixteen
+ordered products in $L_*^2$ use sixteen groups indexed by the sum
+of powers, each of range $O(h)$, with speed $4^{2a-t}$.
+The mixed term uses $4\cdot5$ groups with speeds $4^{a-d_j(F)}$
+and coefficient two times the corresponding power of $H$.
+The four remaining forms $B_v,C_v,Z_v,C'_v$ each use a group
+indexed by the appropriate coarse index. Thus $44$ ordinary
+coordinates move, all covered by \eqref{eq:K2}. The clock and the
+first four groups distinguish directions up to parallelism.
 
 As we now verify, each prescribed direction supplies rows covering at least $3N/8$ labels.
 Each row consists of $q$ points $P_0+\tau v'$ where $v'$ includes the final integer speed.
@@ -59,7 +53,7 @@ translates positions. Thus changes are precisely arbitrary whole-group flips on 
 groups. The free positions are intrinsic to the entire line.
 
 At a uniform product point the groups are independently free with probability at least
-$\pi=2^{-100}$. A designated prefix of length $j$ contains fewer than $\pi j/2$ free
+$\pi=2^{-44}$. A designated prefix of length $j$ contains fewer than $\pi j/2$ free
 positions with probability at most $4/(\pi j)$ by the variance bound. The prefix condition
 of the clock construction and a union bound therefore give lines covering at least three
 quarters of the base points. Use the first $p$ free positions, the last at $U_j$. For each
@@ -72,7 +66,10 @@ If two lifted real lines of the same prescribed direction meet, they project to 
 base line and use the same selected positions. The initial clock difference comes only
 from later bits. Multiplied by the final speed it has absolute value at most $1/3$ and is
 an integer by intersection. Hence the suffix and initial height agree, giving the same
-real line. Time spacing follows from the base-four grid.
+real line. The same argument for any product point on this line fixes
+the suffix, so the row contains every product point of the line.
+Time spacing follows from the base-four grid, and the selected
+prefix counts give \eqref{eq:K3}.
 
 \lead{Omitting one square}
 
@@ -96,7 +93,7 @@ $\Phi=(S_1,W_1)+\rho(Q_1,Q_2)$ with $\rho>0$ small. Define
 \[
  \begin{gathered}
   e=i+hj+h^2k,\quad
-  \omega=16h(1+2h+h^2+e)+4h+\ell,\quad J=a-t,\quad \mu=L_*4^J,\\
+  \omega=16h(1+2h+h^2+e)+4h+\ell,\quad \theta=a-t,\quad \mu=L_*4^\theta,\\
    s=D\Phi_1(P)v',\qquad \lambda=D\Phi_2(P)v'/s,\qquad
    E_v=Q_2(v')-\lambda Q_1(v').
  \end{gathered}
@@ -105,31 +102,50 @@ Uniformly on the convex hull of the source sample,
 \[
  \begin{gathered}
        s>0,\qquad \tfrac12H^{-\omega}4^F<E_v<4H^{-\omega}4^F,\\
-       |\lambda-\mu-H^{-1}4^{-J}\theta|<H^{-2}.
+       |\lambda-\mu-r(F)|<H^{-14h}.
  \end{gathered}                                                       \tag{P4}\label{eq:P4}
 \]
-Before perturbation the horizontal speed is $(1+o(1))H^{4h+\ell}4^a$ and the slope differs
-from $A_v/T_v$ by at most $(B_v+C_v)/T_v$. The determinant gives the height bound. All
-fine exponents are $O(B)$, leaving strict margins.
+Before perturbation the horizontal speed is $(1+o(1))H^{4h+\ell}4^a$ and
+\[
+ \frac{A_v}{T_v}-\frac{W_0(v')}{S_0(v')}
+ =\frac{A_v(B_v+C_v)+C_v^2}{T_v S_0(v')}<H^{-15h}.
+\]
+The determinant divided by $S_0(v')$ gives the height bound.
+All fine exponents are $O(B)$, leaving strict margins. Choose
+$C_1$ so the slope error is also below $4^{-10p_*}/100$.
 
-\lead{The original lines associated to one stabbing point}
+\lead{Lifting a point of intersection}\label{sec:row-lifts}
+The same argument will apply to curves in
+Section~\ref{sec:unit-exponent}. Project finitely many affine flats
+$a_i+U_i$ of dimensions at most $k<d$ by a generic linear map
+$P$ to $\R^d$. It is injective on each flat. If
+$z=Px_i$, $x_i\in a_i+U_i$, then
+\[
+    \sum_i w_i=0,\quad w_i\perp PU_i
+       \quad\Longrightarrow\quad
+    \sum_{i:x_i=x}w_i=0\quad\text{for every }x .
+\]
+Indeed require maximal coefficient and augmented ranks for the
+linear equations $z=P(a_i+u_i)$, $u_i\in U_i$, on every subfamily.
+At a solution both ranks stay equal nearby. Fix free coordinates
+and solve on a pivot minor to continue the solution differentiably.
+For arbitrary velocity $L$, $\dot z=Lx_i+P\dot u_i$, whence
+$\sum_i w_ix_i^\top=0$. Thus multiplying $w_i$ by any linear
+function of $x_i$ preserves the relation. Iterate and interpolate
+on a form separating the lifts. The normal spaces grouped by lift
+therefore sum directly, allowing at most $\floor{d/(d-k)}$ lifts.
 
-Choose the linear projection to give distinct sample abscissae, keep nonparallel lines
-nonparallel and parallel distinct lines distinct, and avoid concurrence for any three
-pairwise nonparallel lines without a common point. For the last assertion, if concurrence
-persisted on an open set of projections, differentiate in any matrix direction $D$. The
-intersection derivative $y'$ would satisfy $n_i^\top y'=n_i^\top DP_i$, where $n_i$ are
-the current image normals and $P_i$ the preimages on the lines. Eliminate the left sides
-using the relation between the three normals, all three coefficients being nonzero.
-Varying $D$ one column at a time forces equality of all coordinates of the $P_i$, a
-contradiction. Thus only finitely many nonzero polynomial conditions need be avoided.
-
-In bending the rows preserve all empty intersections of pairs and triples of full row
-hulls in the linear image. If a stabbing point lies in just one or two full hulls, mark
-them completely. Otherwise any three original lines involved are concurrent, with the
-common point on all three original segments. Fixing two lines gives a single common point
-$P$ for all involved rows. Disjointness within a prescribed direction bounds their number
-by $h^4S\le q$.
+For our lines use $(S_1,W_1)$ as the projection to the plane. Require distinct
+sample abscissae, distinct images of parallel lines and preservation
+of nonparallelism. Three concurrent image lines then have a single
+lift since their three normals satisfy a relation with no coefficient
+zero. Here one needs only the rank conditions on triples.
+Keep all empty pair and triple intersections of the projected
+row segments empty under bending. At a point stabbing at most two
+full row hulls mark those rows completely. Otherwise the original
+segments of every three rows involved meet. Two lines now fix the
+same source point, henceforth denoted by $P$, on all these segments. At most $h^4S\le q$ rows are
+involved by disjointness within each prescribed direction.
 
 Write the stabbing point as $\Phi(P)+\rho(U,V)$. In any involved row let $P=P_0+\tau_0
 v'$. For any convex representation of the stabbing point within that row, exact quadratic
@@ -148,41 +164,41 @@ involved reference rows of distinct slopes, affine extrapolation gives
 \lead{Bounding the number of marks by a constant times the row length}
 
 Keep the largest two distinct values of $e$ present, choosing one reference per value. For
-smaller values the height ratio in \eqref{eq:P5} is at most $H^{-15h}$. The reference
-slopes differ by more than $H^{-1}$ and all slopes are in $(0,H^{5h})$. Indeed, different
-$\ell,J$ separate the main powers. For equal $\ell,J$ the three lower powers of $L_*$
-distinguish different $e$ and dominate the correction even after multiplication by $4^J$.
-Within each retained $e$ similarly keep the largest two distinct $\ell$. Now the height
-ratio is at most $H^{-1/2}$ and the larger reference slope exceeds the smaller by a factor
-of at least four, both above the discarded slopes. Keep all values when there are fewer
-than two. Equation \eqref{eq:P5} gives $R_v<4^{-2B}/4$ for every discarded row, allowing
-at most one mark each. At most four groups with fixed coarse indices remain.
+smaller values the height ratio in \eqref{eq:P5} is below $H^{-14h}$.
+The reference slopes differ by more than one and lie in $(0,H^{6h})$.
+Different $\ell,\theta$ separate the leading powers. For equal
+$\ell,\theta$ the lower powers of $L_*$ distinguish different $e$
+with gap at least $H-1$ before multiplication by $4^\theta$.
+Within each retained $e$ similarly keep the largest two distinct
+$\ell$. Now the height ratio is at most $H^{-1/2}$ and the larger
+reference slope dominates all lower slopes by a factor of at least
+four. Keep all values when there are fewer than two. Thus every
+discarded row has $R_v<4^{-2B}/4$, allowing at most one mark.
+At most four groups with fixed coarse indices remain.
 
-A collection with distinct nonnegative integer indices $r=O(B)$ and $R_v\le C_2 4^{-r}$
-costs $O(q)$ marks by summing \eqref{eq:K3} with a fixed shift in precision. If $U=V=0$
-each row costs at most one mark. Otherwise divide each retained group into three classes.
+Within one group take the smallest $F_0$ as reference and mark
+that row completely. For the others put
+$Z_F=E_v/|\lambda-\lambda_0|$ and $Z_{\min}=\min_F Z_F$.
+Subtracting the two equations for $V-\lambda U$ gives
+$|U|\ll Z_{\min}$ since $E_0\ll E_v$. Thus
+\[
+            R_v\ll 4^{F_0-F}+Z_{\min}/Z_F .
+\]
+For $\theta\ne\theta_0$ the leading powers give
+$Z_F\asymp (H^{-\omega}/L_*)4^{\min(F-\theta_0,I)}$.
+Each exponent occurs at most twice. For $\theta=\theta_0$ the
+five digits give $Z_F\asymp H^{-\omega}4^{F+l(F)}$ with multiplicity
+at most fifteen. In each class increase $Z_{\min}$ to the minimum
+there. The differences from the least exponent in each class and
+the differences $F-F_0$ are nonnegative integers of size $O(B)$.
+For a term of order $4^{-u}$ the marking radius is of order
+$2^{-u}$. Using the larger term and summing \eqref{eq:K3} with
+a constant shift of precision bounds the cost by $O(q)$.
 
-\begin{itemize}
-\item For $|V|\ge4\mu|U|$, use the minimum $F_0$ in the class. Equation \eqref{eq:P4}
-gives $R_v\le32\cdot4^{F_0-F}$.
-\item For $\mu|U|\ge4|V|$, use the minimum $I_0$. Since $\mu/2<\lambda<2\mu$,
-\eqref{eq:P4} gives $R_v\le96\cdot4^{I_0-I}$.
-\item Otherwise the $\mu$ values are within a factor of sixteen, giving constantly many
-$J$. Fix $J$. Within a common prefix of the sixteen digits keep the smallest two occupied
-next digits, taking one reference from each. If there are fewer, keep all. For the
-remaining digits the slope quotient in \eqref{eq:P5} is at most eight since the first
-differing contributions are separated by a factor of at least four and the tails and
-$H^{-2}$ errors are negligible. Use $r=F-F_2$, with $F_2$ the code of the second
-reference. Recurse on the retained groups. Here we use that the order of the full digit
-words is the order of $F$, hence $r>0$ for the discarded branches. There are at most two
-retained branches per step for sixteen steps, with at most one row per leaf.
-\end{itemize}
-
-Injectivity of the two codes gives the total bound $O(q)$. Take as tests all image hulls
-of half the entries of each row. The union of the marks of a transversal must cover more
-than half of each row. There are at least $h^4S\cdot3N/(8q)=\Omega(N)$ rows, proving a
-lower bound $\Omega(N)$ on the transversal number. Mass $2/q$ at each sample point gives
-fractional cost at most $2N/q$.
+Thus one point costs $O(q)$ deletions across
+$h^4S\cdot\Omega(N/q)=\Omega(N)$ rows. The half-row argument of
+Section~\ref{sec:plane-lower} gives the asserted $\Omega(N)$
+piercing cost at fractional cost at most $2N/q$.
 
 \lead{Preserving empty intersections} For planar rational points whose coordinate
 numerators and positive denominators have at most $D$ bits, moving each point by at most
@@ -198,12 +214,12 @@ holds uniformly over all choices.
 
 \lead{Parameters and precision}
 
-For $\lfloor X/2\rfloor\le n\le\lceil2X\rceil$ put $h=2^n$, $p=4n+\lceil\log S\rceil$ and
-$R_n=2N/q$. By \eqref{eq:P2} and $S,W,B=X^{O(1)}$ we have $\log R_n\sim C_0hW$ and $\log
+For $\lfloor X/2\rfloor\le n\le\lceil2X\rceil$ put $h=2^n$, $p=4n+\lceil\log_2 S\rceil$ and
+$R_n=2N/q$. By \eqref{eq:P2} and $\ln S,\ln W,\ln B=o(X)$ we have $\log_2 R_n\sim C_0hW$ and $\log_2
 N=o(q)$ uniformly. The ratio of consecutive logarithms tends to two. Choose $R_n\le
 R<R_{n+1}$, obtaining
 \[
-                      q\asymp(\log R)^4 S/W^4\asymp G(R).
+                      q\asymp(\log_2 R)^4 S/W^4\asymp G(R).
 \]
 
 We have $\log H=O(B)$, largest coarse power $O(h^4)$ and $h^4B=O(q)$. Original

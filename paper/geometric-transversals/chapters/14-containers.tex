@@ -57,7 +57,7 @@ Call $R\subseteq\mathcal G$ admissible if at each grid site at most $H/4$ graphs
 \ifproofdetails
 \input{chapters/14-blocking}
 \else
-Group a current set $V$ on unblocked graphs into pieces of order $|V|/M$. While this exceeds a sufficiently large multiple of $q^{m-1}$, the root bound for nonzero polynomials leaves a positive fraction of good tuples per piece. The projection minors control the number of graphs per prescribed subset. Applying \cite[Theorem~3.1]{BS18} and regrouping shrinks each set by a fixed factor. The \derivation{14-blocking}{degree estimates} keep track of the two logarithms.
+Group a current set $V$ on unblocked graphs into pieces of order $|V|/M$. While this exceeds a sufficiently large multiple of $q^{m-1}$, the root bound for nonzero polynomials leaves a positive fraction of good tuples per piece. The projection minors control the number of graphs per prescribed subset. Applying \cite[Theorem~3.1]{BS18} and regrouping shrinks each set by a fixed factor. The degree estimates keep track of the two logarithms.
 \fi
 
 \lead{Expose the complement of the independent set}
@@ -80,4 +80,5 @@ There is a useful stronger incidence requirement with a weaker rate. One can req
  \qquad E'=2(d-1)(d/s-1).
 \]
 Then the bound is $O_{A,d}(N^{1-1/D'}(\ln N)^{E'/D'})$. In the same construction increase $M$ to order $q^{D'+d-1}(\ln q)^{2d(d-1)/s}$ so that $H\asymp(q\ln^2 q)^{d(d-1)}$, and use $p=c/(q^m H^{1/d})$. With $f=M H^{-1/d}$ the expected sample size is $cf$, the mean in each terminal container for $R=\varnothing$ is $O(f/q)$, and their log count is $O(f/q)$. Binomial tails give simultaneous occupancy $O(f/q)$. The expected number of sampled $(d+1)$-tuples on graphs is at most $(s+1)HM(q^m)^{d+1}p^{d+1}=O(c^{d+1}f)$. Delete one point per such tuple, taking $c$ small. Now $f\asymp q^{D'}(\ln q)^{E'}$, with consecutive ratios tending to one, so trimming works as before. This recovers the denominator $(d-1)^2+1$ for lines and $124/3$ for the bilinear construction in dimension thirteen.
-\sources{Notes 106--107 and the \frontiersrc{facet-method-boundaries/GRID}{line estimate}, \frontierdir{c6-graph-plane-facets}{graph planes}, \frontierdir{c6-polynomial-pencil-facets}{polynomial pencils}, \frontierdir{c6-bilinear-scroll-facets}{bilinear graphs} and \frontierdir{c6-leave-out-facet-containers}{complement sampling}. Theorem~\ref{thm:nosimplex} addresses Question 1.6 of \cite{DL}. The rates give one side of Question 1.9.}
+
+Theorem~\ref{thm:nosimplex} addresses Question 1.6 of \cite{DL}. The rates give one side of Question 1.9.

@@ -173,71 +173,31 @@ reference matrix differs from the identity by less than $1/4$ in maximum absolut
 Its inverse maps the vector of ones to a positive vector. After affine normalization the
 output lies in one fixed reference simplex for all the successful choices.
 
-\lead{Counting and induction}
+\lead{Changes to the recurrence}
+Use the four families and order of constants of the
+two-coordinate recurrence. Choose the spare groups for (F5)
+before fixing the extraction sample, concentration cutoff and
+full tree depth. For a projection prefix of dimension $p\le t$
+use threshold $\lambda k/r^{p-1}$. It contributes $O(r^p)$
+children of ratio $O(R/r)$, covered by the original share at
+$p=t$. The full leaves, cone exceptions and sorted parts have
+the preceding counts with ambient working dimension $q=t+2$.
+Heredity justifies each recursive call. For $u=4,5$ in
+Theorem~\ref{thm:variable-support}, omit full leaves and cones,
+taking $a=1/2$, $r=\ceil{\exp\sqrt{\log(2R)}}$ and $s=2$.
+The mark bound $b_0=1+\ceil{u/2}$ equals $t$ in these cases,
+and the local cost is absorbed by increasing $K$. For $u\ge6$
+use the previous choice of $a,r,s$ unchanged.
 
-Use the order of constants in the two-coordinate recurrence. First fix the full partition
-base $b_*$ and $t/q<\beta<1-1/t$ if needed. The degree of each individual polynomial is
-now fixed. Choose the separation, the number of groups including the slots for the chosen
-$m$, and the simultaneous extraction and enlargement constants. Only then choose a fixed
-depth $J$ of the full tree to make the flat contribution in \eqref{eq:D7} less than
-$ck/10$ and the leaf recursion share small. Choose the discrepancy, exception and sorting
-thresholds successively to remove small enough fractions of each group.
-
-For projection parameter $r$, cone resolution $s$ and sorted-list partition size
-$v_0=\lceil(rs)^{B_0}\rceil$, the numbers of children and upper bounds on their ratios of
-size to threshold are as follows. Here $C,A$ absorb fixed constants and exponents.
-\[
-\begin{array}{c|c|c}
-  &\text{number}&\text{ratio}\\ \hline
- \text{full leaves}&(C_q b_*^q)^J&2R/b_*^{qJ(1-\beta)}\\
- \text{prefix components}&C r^p&CR/r\quad(1\le p\le t)\\
- \text{cone exceptions}& C r^A s^t\log^A(2s)& CR/s\\
- \text{sorted parts}& C(rs)^A v_0& CR/v_0
-\end{array}
-\]
-The second line includes dimension $t$ for the main projection. Use the thresholds of the
-two-coordinate recurrence, with $\lambda k/r^{p-1}$ for a prefix. The first and third
-lines are absent for Theorem~\ref{thm:variable-support} when $u=4,5$. If a qualifying list
-reaches a threshold in a child, heredity provides the hit. Otherwise all preselection and
-recovery estimates hold. In the proof of Theorem~\ref{thm:five-spread} this induction is
-in the original space and can use Theorem~\ref{thm:variable-support} independently.
-
-If $n\le R^t$ take the entire list. Otherwise all fixed group requirements hold for large
-$R$. For each formula of arity $j$ evaluate all ordered tuples, keeping multiplicities.
-For Theorem~\ref{thm:five-spread} pool all choices \eqref{eq:F5}, including the reversed
-option if appropriate. At least $(ck)^j$ tuples, after decreasing $c$ by a fixed factor,
-contribute one image each in a common hull of bounded size. The hull is covered by a
-bounded number of simplices inside it. A strong net for simplices on each pooled list
-therefore gives total local cost
-\[
-                       C(rs)^{A'} R^{b_0}\log(2R) W ,
-\]
-where for Theorem~\ref{thm:five-spread} we use $b_0=t=3,\ W=(1+\log\Delta)^\delta$ and for
-Theorem~\ref{thm:variable-support} use $b_0=1+\lceil u/2\rceil,\ W=1$. If $W\ge R^{q+1}$
-in Theorem~\ref{thm:five-spread} use the classical weak-net bound instead. Otherwise the
-extra logarithm of the menu size is absorbed by $O(\log(2R))$.
-
-Induct on the number of labels with target $C_*R^t\exp(K L^a)W$ where $L=\log(2R)$. For
-Theorem~\ref{thm:five-spread} and for Theorem~\ref{thm:variable-support} with $u=6,7$ take
-$a=2/3$. For $u\ge8$ take $a=1/2$. Use $r=\lceil\exp(L^{1-a})\rceil$ and
-$s=\lceil\exp(\gamma L^{2-2a})\rceil$. The four shares are bounded by
-\[
-       1/8,\quad O(e^{-Ka/2}),\quad
-       O\big(r^A\log^A(2s)e^{-Ka\gamma L^{1-a}/2}\big),\quad
-       O((rs)^A v_0^{1-t})
-\]
-as in the two-coordinate recurrence, since $p\le t$ and $W$ cancels. Take $B_0(t-1)>A+1$
-and $\gamma$ sufficiently small with $B_0\gamma<1/2$ and, for $a=1/2$, $A'\gamma<t-b_0$.
-For Theorem~\ref{thm:variable-support} with $u=4,5$ instead use $a=1/2$,
-$r=\lceil\exp(\sqrt L)\rceil$ and $s=2$. There is no cone or full-leaf recursion. In all
-cases large $K$ makes the remaining recursive shares small and absorbs the local cost. In
-Theorem~\ref{thm:five-spread} the additional lower-rank cost from
-Theorem~\ref{thm:variable-support} is $R^3\exp(O(\sqrt L))$, which fits. Take $C_*$ large
-for bounded ratios.
-
-Finally approximate finite probability weights in Theorem~\ref{thm:variable-support} by
-rational weights within total variation $1/(2R)$, applying the estimate with repeated
-labels at $2R$. The qualifying flat still carries enough mass. For the near cubic
-consequence of Theorem~\ref{thm:five-spread}, given any $\xi>0$ choose $\delta$ with
-$A\delta<\xi/2$ and then take $R$ sufficiently large. No constants are required to be
-uniform as $\delta$ tends to zero.
+In Theorem~\ref{thm:five-spread} we have $b_0=t=3$, $a=2/3$.
+Pool the menus (F5) on each list. A successful choice may
+depend on the tuple, but at least $(ck)^3$ tuples still supply
+one entry each in a common small hull. Thus (D28) acquires
+the factor $W=(1+\log\Delta)^\delta$. When $W<R^6$ the extra
+logarithm in the strong net bound is $O(\log(2R))$. Otherwise
+use the classical weak-net bound. Include the same $W$ at every
+recursive call so the shares are unchanged. The lower-rank cost
+$R^3\exp(O(\sqrt{\log(2R)}))$ fits as well. For $\log\Delta\le R^A$
+choose $\delta$ with $A\delta<\xi/2$ for each target excess $\xi>0$.
+Repeated labels and rational approximation as above give the
+finite probability version for variable supports.

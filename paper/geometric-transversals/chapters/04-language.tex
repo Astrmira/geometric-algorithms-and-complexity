@@ -20,7 +20,7 @@ Use $A=0,B=P,C=F=P+Q$ with tails $A,C$. For two letters take a signed product of
 All strict choices can be rational for rational data.
 
 \lead{Four letters}
-Canonical naming in order of first appearance gives $1,5,20,59,117,145,103,36,5$ different-tail words using all four letters at lengths 4 through 12. The complete \frontierdir{cubic-four-letter-catalog}{integer table} enumerates the same tree of extensions. It terminates because the internal gaps of any letter have pairwise disjoint alphabets. For each of the 491 words of length $m$ its three nonbaseline cubics are tested at switches $2i-m$. For each winner difference $q$ on $(l,r)$ the four values
+Canonical naming in order of first appearance gives $1,5,20,59,117,145,103,36,5$ different-tail words using all four letters at lengths 4 through 12. Generate this tree by extending each prefix by one admissible letter. It terminates because the internal gaps of any letter have pairwise disjoint alphabets. For each of the 491 words of length $m$ its three nonbaseline cubics are tested at switches $2i-m$. For each winner difference $q$ on $(l,r)$ the four values
 \[
  3q(l),\quad 3q(l)+(r-l)q'(l),\quad
  3q(r)-(r-l)q'(r),\quad 3q(r)
@@ -40,4 +40,3 @@ with weights $(210,648,950,174,287)$ sum, after weighting, to the combination of
 Check the identity on $1,x,x^2,x^3$ separately for each letter. All five gaps must vanish. After removing the four common coefficients the switch rows have rank 12 and the augmented rows rank 16. Thus only identical polynomials remain. The rank-four gap restrictions on the kernel have a strictly positive unique dependence up to scale. Both rank and positivity persist on a neighborhood.
 \end{proof}
 The test at equal spacing for four labels leaves their universality at arbitrary times open. Neither the five-letter obstruction nor interpolation on three letters classifies general words.
-\sources{The \frontierdir{cubic-switch-matroid}{three-letter constructions} and \frontierdir{cubic-four-letter-catalog}{four-letter enumeration and five-letter dual certificate}.}

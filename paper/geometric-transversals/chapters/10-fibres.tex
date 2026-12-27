@@ -127,8 +127,8 @@ Let $N$ distinct offsets lie in an interval of length at most $2NB/k$ in numbers
 \begin{proof}
 Use the ambient window of length $N'$ containing the offsets. Then $N\le N'\le2NB/k$, $\log_2 N'\sim Z$ and $kN'/M\le 2B/\delta$. Increase the fixed power $A$ by one in the first case. The factor $1/4$ in the stretched exponent gives the needed slack in the other. In particular taking the first $N$ selections from a periodic pattern of period at most $N$ and mean spacing $h$ uses at most $Nh+N$ positions, sufficient when $hk\le B$. There is no description-length condition on the offsets.
 \end{proof}
-\sources{Notes 108 and 117, \recent{c1-sparse-exchange}{sparse exchanges}, \recent{c1-gap-reversal}{reversal in gaps}, the \recent{c1-exchange-stretched}{finite windows}, \recent{c1-hereditary-exchange}{hereditary estimate} and the \recent{c1-fibre-calendar}{product construction}. Corollary~\ref{cor:arbitrary-offsets} includes the \recent{c1-periodic-exchange}{periodic} and \recent{c1-description-exchange}{description-bounded} cases.}
+
+Corollary~\ref{cor:arbitrary-offsets} includes the periodic and description-bounded cases.
 \else
 Use the exchange factor with $L=P$ and $b$ rounded up from $16b_0$, repeating on complete fibres covering at least $N/2$ sites. For arbitrary offsets in a window apply the theorem with that window's length and the actual survivor count.
-\sources{The \derivation{10-fibres}{two exposures, exchange factors and offset estimates}.}
 \fi

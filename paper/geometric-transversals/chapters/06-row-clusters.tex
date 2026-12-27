@@ -1,30 +1,29 @@
-\lead{Removing clusters on both sides}
-We give a counting estimate for the preceding normalization.
-Suppose both sides have size $m^{3+o(1)}$, all coordinates in the
-point plane and the slope-intercept plane have modulus at most
-$B_0=m^5$, and the vertical residuals are at most $\sigma$.
-Assume codegrees at most one and at most $m^{0.01}$ abscissae
-in each row, or slopes in each pencil, per closed interval of
-length $v\le1$. Use the maximum norm in both planes. Put
+\lead{Counting nearby labels}
+Suppose the active endpoints among $N_0$ site and $J$ line labels
+in their respective planes have coordinates bounded by $B_0\ge2$,
+with residuals at most $\sigma$. A closed interval of length $v\le1$
+contains at most $q$ neighboring abscissae in a row or slopes at
+a site. Count all same-side labels in closed square neighborhoods,
+including unused labels. For $b_0\ge2$ put
 \[
- r_0=v/(100B_0),\qquad r_j=r_{j-1}^{10},\qquad k_0=6000,\qquad r=r_{k_0}.
+ r_0=v/(100B_0),\qquad r_j=r_{j-1}^{10},\quad
+ k_0\ge8\ln(2+N_0+J)/\ln b_0,\qquad r=r_{k_0}.
 \]
-If $\sigma\le r$, flags at vertices with at least $\sqrt m$
-labels in their closed $4r$-neighborhood cost at most
-$m^{4-0.12+o(1)}$. At the same total cost we can leave all
-row and pencil gaps greater than $r^2$.
-
-\ifproofdetails
-For a label $z$ let $n_z(a)$ count its neighbors on the same
-side within distance $a$, including itself. At fewer than $400$
-levels does $n_z(r_{j-1})>m^{0.01}n_z(r_j)$. Average just over
-the flags to be counted. At one level at least half have neither
-endpoint exceptional. Write $R'=r_{j-1}$ and $r'=r_j$.
+If $\sigma\le r$, the flags at either end with at least $T'$
+labels within $4r$ cost at most
+\[
+           O\left(q b_0((N_0J)^{2/3}(T')^{-1/3}+N_0+J)\right).     \tag{W5}
+\]
+For label $z$ let $n_z(a)$ count same-side labels within $a$.
+At most $k_0/8$ levels have $n_z(r_{j-1})>b_0n_z(r_j)$.
+Average over the flags to be counted. At one level at least
+half are nonexceptional at both ends.
+Write $R'=r_{j-1}$ and $r'=r_j$.
 Use half-open grid squares of side $r'$ and take as representative
 of each used square one endpoint of a retained flag in it.
 Give the square weight equal to the number of original labels
 at distance at most $4r'$ from the square. The total weight is
-$O(m^{3+o(1)})$ on each side, by bounded overlap.
+$O(N_0)$ and $O(J)$, by bounded overlap.
 
 Join two representatives once if their squares support a retained
 flag. The residual is at most $5B_0r'$. On a representative row,
@@ -34,56 +33,45 @@ For close slopes at a point the same holds for intercepts.
 Such a collection has diameter less than $R'-r'$. Choose a
 member $z$ minimizing $n_z(r')$. All the $r'$-neighborhoods lie
 inside its $R'$-neighborhood with overlap at most $25$, so the
-collection has at most $25m^{0.01}$ members. Greedily color the
-edges with $O(m^{0.01})$ colors to separate gaps at most $d$
+collection has at most $25b_0$ members. Greedily color the
+edges with $O(b_0)$ colors to separate gaps at most $d$
 at either endpoint. Within one color the intervals of radius
 $10B_0r'/d$ around the slopes contain the secants and are
 disjoint at a point, since $20B_0r'<d^2$.
 Thus between any $a,b$ representatives the count is
-$O(m^{0.01}((ab)^{2/3}+a+b))$ by (WN1).
+$O(b_0((ab)^{2/3}+a+b))$ by (WN1).
 
-An edge of square weights $A,B'$ represents at most
-$m^{0.01}\min(A,B')$ original flags by the local interval bounds.
-One weight is at least $\sqrt m$. For edges heavy at the point
-end and dyadic $z\ge1$, count squares of weights at least
-$\max(z,\sqrt m)$ and $z$, respectively, writing $a_z,b_z$ for
-their numbers. Pay $z$ on the corresponding edges. This covers
-the smaller weight, and
+An edge of square weights $A,B'$ represents at most $q\min(A,B')$
+flags by the two local bounds. For the heavy site end sum over
+dyadic $z\ge1$ with square weights at least $\max(z,T')$ and $z$,
+respectively. If the square counts are $a_z,b_z$, then
 \[
- \sum_z z(a_z+b_z)\le m^{3+o(1)},\qquad
+ \sum_z z(a_z+b_z)\ll N_0+J,\quad
  \sum_z z(a_z b_z)^{2/3}
- \le m^{4+o(1)}\sum_z\frac{z}{(z\max(z,\sqrt m))^{2/3}}
- \ll m^{4-1/6+o(1)} .
+ \ll (N_0J)^{2/3}\sum_z\frac{z}{(z\max(z,T'))^{2/3}}
+ \ll (N_0J)^{2/3}(T')^{-1/3}.
 \]
-Allow both choices of heavy end and the factor $m^{0.02}$
-for colors and multiplicity. This proves the first estimate.
-\else
-At all but $400$ levels per vertex the count within $r_{j-1}$
-is at most $m^{0.01}$ times that within $r_j$. At one level at
-least half the flags in question have this property at both ends.
-Group their endpoints into squares of side $r_j$ and give each
-square weight equal to the number of labels within $4r_j$ of it.
-The graph of occupied square pairs satisfies (WN1) with a factor
-$O(m^{0.01})$ by separating close directions and abscissae at
-resolution $r_{j-1}^2$. Each edge represents at most $m^{0.01}$
-times the smaller weight. One weight is at least $\sqrt m$.
-Summing the two weight tails costs
-$O(m^{0.02}(m^{4-1/6+o(1)}+m^{3+o(1)}))$.
-\fi
-After dropping those flags, a gap at most $r^2$ puts the two
-labels within $4r$ of each other by the residual bound. Each
-label has fewer than $\sqrt m$ possible partners and each pair
-occurs together at most once. Drop both flags of all these pairs.
+Exchange the heavy ends to obtain (W5), with no assumption on
+the number of rows through a pair.
+
+When both sides have size $m^{3+o(1)}$, use $B_0=m^5$,
+$q=b_0=m^{0.01}$, $k_0=6000$ and $T'=\sqrt m$. The cost is at
+most $m^{4-0.12+o(1)}$. If pairs occur at most once on both sides,
+we can also drop every gap of at most $r^2$ at this cost.
+Indeed its endpoints lie within $4r$ of each other by the residual
+bound. Each label has fewer than $\sqrt m$ candidate partners,
+each charged once.
 
 \lead{An auxiliary coordinate system for any large subset}
 Take any $S\subseteq U$ with $|S|=m^{3-o(1)}$.
-Restrict $D$ to $S$. There are $m^{4-o(1)}$ flags.
-We first have $G_0\ge m^{1-o(1)}$. Indeed, in any height bin
-of ratio two, (WN2) with the whole row band bounds occurrences
-beyond the first $a$ at a site in its bin. Choose $a=m^{o(1)}$
-large enough that $O(uL/a+L)$ times the row count is less than
-half the flag count. The other occurrences cost at most $a|S|$
-per bin, proving the assertion.
+Restrict $D$ to $S$ before extracting upper chains with the
+baseline ends. A chain with $l$ nonbaseline vertices covers
+its entries with $l+1$ trapezoids, so it retains at least a
+$1/(2h)$ fraction in a nonempty row. Hence there are still
+$m^{4-o(1)}$ flags. Every secant extends above the baseline
+at the ends. In $x'$ its slope differs from the baseline slope
+by at most $1.005H_i$ as $X\le x_p$. Each row is within
+$H_i/100$ of its raised baseline. Both (WN1) and (WN2) apply.
 
 Drop rows shorter than half the average and truncate the others
 to that length rounded down. In each row make consecutive groups
@@ -102,9 +90,10 @@ each such step halves the population. Within a group the
 assigning intervals are nested.
 
 Keep the most frequent length at each site, losing at most a
-logarithmic factor. Apply the first selection rule for three
-successive row intervals, and let $s$ be a median length of
-their common sites. In the first and last intervals keep sites
+logarithmic factor. Maximize $\Phi$ again and use the same
+interval selection with three successive intervals, preserving
+the scales up to $m^{o(1)}$. Let $s$ be a median length of their
+common sites. In the first and last intervals keep sites
 with lengths at least $s$. Any group meeting this condition
 has span at least $s/6$. Thus a window of length $b=s/16$
 meets at most two such groups per row and contains at most $4l$
@@ -118,7 +107,7 @@ Partition the middle heights into bins of ratio
 $P=\max(2,1/(160s))$. The bin minimum is at least sixteen
 times the preceding half-width. Applying (WN2) in each group
 bounds the occurrences beyond the first $a$ at a site in its
-bin by $O(uL/a+L)$ per group. There are $m^{4-0.001+o(1)}$
+bin by $O(mL/a+L)$ per group. There are $m^{4-0.001+o(1)}$
 groups and $m^{4-o(1)}$ middle occurrences of interest, so
 $a=m^{1-0.001+o(1)}$ can be chosen to keep this cost below half.
 The first occurrences require $m^{0.001-o(1)}$ nonempty bins.
@@ -131,14 +120,12 @@ with $\alpha=0.002$. In the resulting coordinates $x$ is
 unchanged, $Y=a_1y+b_1x+c_1$ with $a_1>0$, and $|Y|\le m^5$.
 Take $v=(2m/b)^{-\log^2(2m)}$ using the window length $b$ above.
 The error is at most a polynomial times the exponential of
-the negative height gap, hence at most $r$ in the cluster
-estimate. In particular
+the negative height gap, hence at most $r$ in the estimate (W5). In particular
 \[
               \log(1/r)\le G_0/m^{0.0007}.
 \]
 Both interval occupancies are at most $m^{0.01}$. Drop sites
-with at least $\sqrt m$ labels within $4r$. By the cluster
-estimate and the retained site degrees $m^{1-o(1)}$, the rest
+with at least $\sqrt m$ labels within $4r$. By the estimate (W5) and the retained site degrees $m^{1-o(1)}$, the rest
 form a set $S'$ of size $m^{3-o(1)}$. Each horizontal interval
 of length $v$ contains at most $m^{2.01}$ of its sites by summing
 the row bound $m^{0.002}$ and dividing by the minimum site degree.
@@ -154,7 +141,8 @@ omitting small marked degrees gives $m^{3-o(1)}$ sites $S$
 with at least $m^{1-o(1)}$ marks each. Take their auxiliary
 subset $S'$. Even on $S'$ we still have $m^{4-o(1)}$ marks.
 
-Use just these marks. Drop entries within distance $v$ in
+Extract upper chains on just these marks in the original rows,
+again retaining $m^{4-o(1)}$ flags. Drop entries within distance $v$ in
 abscissa of either extreme of each row. Each row pays at most
 four $v$-bins. Each bin has at most $m^{2.01}$ sites. By (WN1)
 the total cost is at most $m^{3.67+o(1)}$, since

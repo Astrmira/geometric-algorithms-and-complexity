@@ -1,7 +1,7 @@
 \lead{What the extra pairs can change}
 Assume $r\ge3$. Call a specified old matching edge unstable if
-some ordinary perfect matching omits it. We now count perfect
-matchings of the graph, not optimal points of the edge box.
+some ordinary perfect matching omits it. We count ordinary perfect matchings
+of the underlying graph.
 
 \begin{theorem}[Surplus pairs and ordinary matchings]\label{thm:wheel-counts}
 With $r+s$ additional pairs at most $s$ old edges are unstable.
@@ -24,101 +24,91 @@ to the two-by-$r$ ladder.
 \end{theorem}
 
 \begin{proof}
-Every edge in any perfect matching is tight at every optimum by
-summing the edge inequalities. Thus along an alternating cycle
-all centered values agree up to sign. Two different old pairs
-cannot participate in the same alternating cycle, since the old
-original values vary independently in an open negative box.
-Nor can an old pair at $t$ participate together with a pair of
-the common component. Its common oriented value $z$ satisfies
-$\max_A y_a\le z\le-\max_B y_b$. Taking $y_t$ slightly negative
-and all other original values zero forces $z=0$, while
-$y_t\ne0$. This assignment lifts by exact projection.
+Summing the edge inequalities makes every edge of a perfect
+matching tight at every optimum. Thus an alternating cycle fixes
+its centered values up to one scalar and signs. The old originals
+vary independently in an open negative box, so two old pairs
+cannot occur on the same cycle or on cycles sharing a pair.
+An old edge $t$ also cannot be coupled this way to the common
+component. Set $y_t<0$ near zero and all other old originals
+zero. Exact projection lifts this assignment, with
+$\max_A y_a\le z\le-\max_B y_b$ forcing $z=0$.
 
-For each unstable edge take its cycle in the symmetric difference
-with a matching omitting it. It uses a new pair outside the common
-component, since the induced old perfect matching is unique.
-Cycles for different old edges cannot share any new pair, by
-the open-box argument. Thus $u\le s$, and independent flips
-together with a directed cycle in the common component give
-the stated multiplicity. For sharpness insert a matched pair
-beside each of $u$ old matching edges, making a square with that
-edge. Its inequalities merely copy the old values with appropriate
-signs. Pad with pendant paths of length two whose tips force
-their matching edges. The bare ring now has exactly the required
-independent switches.
+Each unstable edge lies on a cycle in the symmetric difference
+with a matching omitting it. Uniqueness on the old graph forces
+the cycle to use a new pair, hence a distinct one outside the
+component. This gives $u\le s$ and independent flips, besides
+a cycle flip within the component. For sharpness make a square
+at each chosen old edge with one new pair copying its values,
+and pad the bare ring with pendant paths of length two. Only the
+squares and ring can flip. When $u=s$ all outside pairs are
+used, one per switch. The same value tests exclude mixing
+switches or meeting the component. Both alternative cross
+pairings on a switch would force zero, so only one is possible.
+This gives the product formula.
 
-When $u=s$, the outside pairs are exhausted, one per unstable
-edge. No other alternating cycle can mix such a pair with another
-outside pair or with the component, by the same value tests.
-The two pairs of each switch admit only one alternative matching,
-since both cross pairings would force the old value to be zero.
-All remaining choices are precisely the perfect matchings on
-the common component.
+At $s=0$ the alternating contact bound places all $2r$ new
+vertices on the exposed cycle, one per rim run. Every further
+edge joins opposite colors since $z$ can take either sign.
+An exterior chord would cut off a required rim contact. Conversely
+any noncrossing interior chords between opposite colors preserve
+the projection, being tight identically.
 
-At budget $r$ all $2r$ new vertices lie on the exposed cycle of
-that component by the alternating contact bound. Its colors
-alternate. All further hidden edges join opposite colors because
-$z$ can be forced to either sign by old assignments. They are
-noncrossing interior chords. Indeed each cycle vertex has a
-contact to the rim, with no outside pair available, so an exterior
-chord cutting off a nonempty boundary arc would obstruct a contact.
-Conversely any such diagram is realized by the ring with these
-chords. They are tight throughout its extension.
+\lead{Face bits}
+\ifproofdetails
+Number perimeter vertices from zero. On side $j,j+1$ take the
+matching bit exclusive-or the parity of $j$. Around $j$ from
+the preceding side to this one, keep that bit until crossing
+a selected chord, then change $0$ to $1$ at odd $j$ and $1$ to
+$0$ at even $j$. Opposite chord ends have opposite parity and
+traverse the same two faces in reverse, prescribing a consistent
+dual arrow toward the larger bit. Propagate from a boundary face
+along the dual tree, changing across selected chords. Successive
+perimeter faces are joined by their vertex fan, so propagation
+agrees with all perimeter bits, including across interior faces.
+Conversely monotone bits change at most once per fan. Select
+chords across changes and undo the perimeter parity. Each vertex
+is matched by that change or by one perimeter edge. Thus the
+zero faces form precisely an order ideal.
 
-\lead{From a matching to face bits}
-The inner faces of the dissected polygon have a tree as weak dual.
-Number perimeter vertices from zero. Give edge $j$ to $j+1$
-the bit equal to its matching indicator exclusive-or the parity
-of $j$. In sweeping the incident faces at $j$ from the preceding
-edge to this one, the bit is constant unless a selected chord
-is crossed. In that case it changes from zero to one at odd $j$
-and from one to zero at even $j$. The opposite end of each chord
-has the opposite parity and reads the faces in reverse order.
-This prescribes a consistent dual arrow for each chord. Propagate
-the bit of one boundary face on the tree, changing across the
-selected chords. The path between the faces of successive
-perimeter edges is their common vertex fan, so all perimeter
-bits agree, even when some faces have no perimeter edge.
-Conversely, monotone face bits change at most once in each fan.
-Select every chord where they differ and recover the perimeter
-indicators from parity. A change matches the vertex by just
-that chord, and absence of a change by just one perimeter edge.
-The zero faces are exactly an order ideal.
+In a consistent face traversal incoming and outgoing chords
+start at opposite colors. Successive chords of the same type
+need an odd gap of perimeter edges, unlike types an even gap.
+Interleave the minority type to leave just
+$|\deg^+-\deg^-|$ odd gaps, also for a leaf. The face needs at
+least $4-\deg$ outer edges, of the same parity. This gives
+\eqref{eq:tree-price}. Conversely form these alternating polygons,
+put all even slack in one gap and glue along the dual tree.
+Each gluing replaces a boundary edge by a path of length at
+least three on fresh internal vertices with matching end colors.
+\else
+Traverse each face with the same orientation and direct the
+dual tree by the initial color of each chord side. The matching
+bit of a perimeter edge, adjusted by its index parity, propagates
+to face bits changing exactly across selected chords. These bits
+are monotone along arrows. Conversely each vertex fan has at
+most one change, which recovers its matched edge. The zero faces
+form an ideal. Equal consecutive arrow types at a face require
+an odd gap of boundary edges. Interleaving types minimizes these
+gaps, subject to a face length of at least four. This gives
+\eqref{eq:tree-price} and constructs the diagram by gluing faces.
+\fi
 
-For a face of degree $d$ the incoming and outgoing sides have
-opposite initial colors in a consistent traversal. Between
-successive chord sides of the same type one needs an odd number
-of outer edges, and between different types an even number.
-By interleaving the minority type the least number of same-type
-gaps is the absolute difference of the two counts, including
-degree one. At least $4-d$ outer edges are also necessary.
-The two requirements have the same parity, proving
-\eqref{eq:tree-price}. Conversely build the corresponding alternating
-polygon at each face and add any remaining even slack in one
-gap. Glue along the tree, each time replacing an exposed edge
-by a path of length at least three with fresh internal vertices.
-Endpoint colors agree on reversed sides. Every vertex stays
-on the perimeter and the resulting diagram has the prescribed
-tree and orientations.
-
-\lead{The absolute maximum}
-Any bounded face longer than four admits an additional chord
-between opposite colors. This strictly increases the count,
-since that chord alone leaves two even paths. In a quadrangulation
-remove the two internal vertices of a three-edge ear with base
-$uv$, leaving $G'$. The number of matchings is the sum of the
-counts on $G'$ and on $G'-\{u,v\}$. The latter is bounded by
-closing the remaining boundary path with one edge if necessary.
-Starting with one edge and a square, induction gives $F_{r+1}$.
-The ladder attains the recurrence. Equality forces $G'$ to be
-the ladder on $m=r-1$ columns. Its perimeter is forced since
-a Hamiltonian cycle using a chord would leave a connected path
-after deleting the chord ends, contrary to separation. An end
-rung occurs in $F_m$ matchings. For $m\ge3$ a rail between
-columns $i,i+1$ occurs in $F_i F_{m-i}<F_m$, since the opposite
-rail is forced. Thus equality requires attachment at an end
-rung. For a square all choices are equivalent.
+\lead{The maximum}
+A longer face admits a further chord between opposite colors,
+strictly increasing the count since its deletion of two endpoints
+leaves even boundary paths. In a quadrangulation remove the
+two internal vertices of a three-edge ear with base $uv$.
+The two counts to add are those on the remainder $G'$ and
+$G'-\{u,v\}$. Close the latter boundary path if needed.
+Induction from an edge and a square gives $F_{r+1}$, attained
+by the ladder. Equality forces $G'$ to be the ladder with
+$m=r-1$ columns. Its perimeter is unique since deleting both ends
+of a proper chord disconnects it. Of boundary edges only an end
+rung occurs in $F_m$ matchings for $m\ge3$. A rail between
+columns $i,i+1$ forces its opposite and gives
+$F_i F_{m-i}<F_m$. Thus the ear extends the ladder. The square
+has equivalent choices.
 \end{proof}
 
 \begin{corollary}[Bounded alternating moves]\label{cor:wheel-moves}

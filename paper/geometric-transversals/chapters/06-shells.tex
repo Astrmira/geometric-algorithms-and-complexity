@@ -1,0 +1,285 @@
+\lead{Three columns with a common sum constraint}
+The second ingredient supplies many translations at once. We first
+give the count for this block, then explain how to pay for its
+images using the preceding words.
+
+Use a covariance matrix $\Sigma$ of order three with diagonal one
+and other entries $\rho$. Put $f=3(1+2\rho)$ and $w=(1-\rho)^2/3$,
+so $\det\Sigma=fw$. A shift is specified by a regression vector $a'$
+and a residual variance $v'>0$. Its rates are
+\[
+ \mu=\Sigma a',\quad u=v'+a'{}^\top\mu,\quad y_j=1+u-2\mu_j,
+ \qquad (H,P)=\tfrac12(\ln v',\ln u)-\tfrac14\ln w\,(1,1).
+\]
+At the last step $a'=\alpha\mathbf1$, $v'=\nu$. Denote the rates by
+$H_*,P_*$ and the common $y_j$ by $y$. Write
+$V_*=2P_*/3-\tfrac12\ln y$, $D=H_*+V_*$. The choice of parameters
+satisfies
+\[
+       \beta D=2P_*-\tfrac12\ln(fw),\qquad
+       H_*>0.65,\quad 0.39<V_*<0.40,\quad 1.05<D<1.06.        \tag{T2}
+\]
+Here are exact specifications to avoid a loss in the exponent from
+rounding. For trial $\beta$ between $1.94007526274942999305$ and
+$1.94007526274942999306$ put $k=5\beta/6-1$, $c_0=1-k$.
+Solve on $[0.5414,0.5415]$ for $t_0$ in
+\[
+ t_0(2r-1+t_0)(5r-t_0)=(1-t_0)(2k-t_0)(3r-t_0).
+\]
+The difference increases with derivative greater than one and
+changes sign. Set
+\[
+ \begin{gathered}
+ d_0=(2r-1+t_0)/(\beta-1),\quad q_0=2r/(5r-t_0),\quad
+ T_0=1-(1-d_0)q_0,\\
+ \rho=\frac{1-c_0T_0}{1+2c_0T_0},\quad
+ \alpha=\frac{1-d_0}{3},\quad
+ \nu=\frac{\beta(1-d_0)T_0}{(1+2c_0T_0)q_0}.
+ \end{gathered}
+\]
+At the two endpoints the difference in (T2), left minus right, lies
+respectively in $(-1.02,-1.01)10^{-20}$ and $(3.85,3.86)10^{-22}$.
+Use the smallest root. To reproduce the bounds, bisect for $t_0$
+95 times. Reduce logarithm arguments by powers of two to $x\in[1,2]$.
+For $b=(x-1)/(x+1)$ sum $2b^{2j+1}/(2j+1)$ for $0\le j<40$,
+with remainder between zero and $2b^{81}/(81(1-b^2))$.
+This also gives $0.54<\rho<0.55$ and $P_*>0.81$.
+
+\lead{What the column block supplies}
+Take cuts $0=h_0<h_1<\cdots<h_s=n$ with
+$A\le h_1\le12A$ for a large fixed integer $A$, and successive
+positive ratios between $1.4$ and $3$. A segment is an interval
+between any two cuts. For each positive cut $h$ use a choice
+$(a'_h,v'_h)$ from a fixed finite list with $H_h>0.16$ and
+$3u_h-4\mu_{h3}>10^{-10}$, including the terminal choice at $n$.
+Put $\sigma_i=A^2i^2$ and, for segments $I$ of length $d$, put
+\[
+ K_I=\prod_{i\in I}(\sigma_i\sqrt{2\pi e}),\qquad
+ L_I=K_Iw^{d/4},\qquad
+ E_1=E_2=n^{1/4}K_n/L_n,\quad E_3=n^{-1/2}K_n .
+\]
+A scalar subscript denotes a prefix. There are integer matrices
+$Y=[B,C,Z]$ with distinct sums $B+C+Z$, each admitting shifts
+$U_h$ supported on the prefix through $h$. With $\lambda=10^{-12}$
+the record count $S_*$ and final number of shifts per record $M_*$
+satisfy
+\[
+ S_*\asymp n^{-1/2}K_n f^{n/2},\qquad
+ M_*\asymp n^{-5/4}e^{nH_*},\qquad
+ |\{Y_j\}|\ll E_j .                                             \tag{T3}
+\]
+At each proper cut there are at least $e^{(H_h-3\lambda)h}$
+shifts per record. Over all records the counts satisfy
+\[
+ \begin{array}{c|cc}
+   &|\{U_h\}|&|\{Y_j-U_h\}|\\ \hline
+ h<n&\le e^{(P_h+3\lambda)h}&\le E_j y_{hj}^{h/2}e^{3\lambda h}\\
+ h=n&\ll n^{1/4}e^{nP_*}&\ll E_j y^{n/2}.
+ \end{array}                                                    \tag{T4}
+\]
+For $2Z+D'-U_h$, with $D'\in\{0,1\}^n$ arbitrary, multiply the
+third bound for a translated column by $O(2^n)$.
+
+\lead{Counting integer matrices}
+Write a tilde for dividing each row by $\sigma_i$. Use tolerances
+$0<\eta\ll\epsilon\ll\lambda$, then take $A$ large. We first
+count matrices for which
+\[
+ \widetilde Y^\top\widetilde Y=n\Sigma+O(\sqrt n),\qquad
+ \|\widetilde Y_j\|^2=n+O(1),\qquad
+ \|\widetilde B+\widetilde C+\widetilde Z\|^2=nf+O(1).
+\]
+Require the Gram matrix on each segment to be within $\eta d$
+of $d\Sigma$ entrywise. There are
+$\gtrsim n^{-2}K_n^3(fw)^{n/2}$ such matrices.
+
+Indeed, for fixed column count the density of the centered Gram
+matrix of $n$ independent normal rows, divided by $\sqrt n$ after
+centering, is bounded above and below on compact sets. To see this,
+whiten the rows. Orthogonalizing successive columns gives independent
+normal entries above the diagonal of the triangular factor, with
+independent chi lengths of degrees $n,n-1,\ldots$ on its diagonal.
+Their densities after subtracting $\sqrt n$ are bounded above and
+below on bounded intervals by Stirling's formula. For triangular
+deviation $D'$ the Gram map is
+$D'\mapsto D'+D'{}^\top+D'{}^\top D'/\sqrt n$ with bounded inverse
+Jacobian there. Transforming back proves the assertion. The four
+independent thin conditions therefore cost $n^{-2}$. On this region
+the reciprocal normal density is within constant factors of
+$(2\pi e)^{3n/2}(fw)^{n/2}$ since $\Sigma^{-1}$ lies in the span of
+the identity and the all-ones matrix.
+
+Conditional on the full Gram matrix $G$, the normalized columns have
+the law $W(W^\top W)^{-1/2}G^{1/2}$ for a standard normal matrix $W$.
+For each segment, normal square tails on columns and pairwise sums
+give $\|W_I^\top W_I-d\,\mathrm{Id}\|\le c\eta d$ except with
+probability $O_\eta(e^{-c_\eta d})$. At right endpoint $h_i$
+there are at most $i$ segments and each has length at least $2h_i/7$.
+Summing, also for the whole matrix, retains a constant fraction
+with room to spare in the tolerance. Every normalized entry at row
+$i$ is $O(\sqrt{A+i})$ by the shortest prefix covering it.
+Multiplying by $\sigma_i$ and rounding changes normalized inner
+products by at most
+$O(\sum_i(\sqrt{A+i}/\sigma_i+1/\sigma_i^2))=O(1)$.
+Counting unit cells proves the asserted bound.
+
+At a proper cut use shifts with residual
+$R'=\widetilde U_h-\widetilde Y a'_h$ on the prefix. On each
+segment in it require squared length $dv'_h+O(\eta d)$ and inner
+products $O(\eta d)$ with the columns. An independent normal
+residual of variance $v'_h$ meets these conditions with probability
+at least half by the same tails, now including linear forms.
+Inverse density and rounding give at least
+$K_h(v'_h)^{h/2}e^{-\epsilon h}$ choices. At $n$ impose also
+$\|\widetilde U_n\|^2=nu_n+O(1)$ and
+$\widetilde Y^\top\widetilde U_n=n\mu_n+O(1)$.
+In the column span choose the residual with inner products
+$n\mu_n-\alpha G\mathbf1$. These are $O(\sqrt n)$ with sum $O(1)$,
+so the correction has bounded length and bounded inner product with
+the column sum. Allow widths $n^{-1/2}$ in three orthonormal
+coordinates and squared radius in $[n\nu,n\nu+1]$ in the complement.
+The volume by Stirling, with rounding as above, gives at least
+$c n^{-2}K_n\nu^{n/2}$ choices. A constant fraction still meets the
+segment conditions. In fact a normal vector projected to the
+complement loses a component of bounded length with high probability.
+This changes segment squared norms and inner products by
+$O(\sqrt d+1)$ on the preceding good events. Normalizing its length
+to the prescribed radius then multiplies by
+$\sqrt\nu(1+O(c\eta))$.
+
+\lead{How often can two sums agree?}
+For a normalized ball on $I$ of squared radius $d b^2+E$, $b$ in a
+fixed compact positive interval, the count is at most
+\[
+               C d^{-1/2}K_I b^d\exp(C\max(E,0)).
+\]
+Thicken by unit cells, using the coordinate bounds above also for
+the center, then apply the ball volume formula. Prescribed residues
+modulo any prime on $l$ coordinates save $2^{-l}$ by using disjoint
+cells of length two there. Thus at a fixed record the possible
+shift restrictions number at most $K_I(v'_h)^{d/2}e^{\epsilon d}$.
+
+For a fixed column sum $F'$ subtract $\widetilde F'/3$ from the
+normalized columns. The first two centered columns have Gram matrix
+$dG_0+O(\eta d)$ with
+$G_0=(1-\rho)\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)/3$.
+The third is determined. Since $\det G_0=w$, the matching normal
+density gives at most $L_I^2e^{\epsilon d}$ choices. One can
+prescribe residues on one column given the other, thickening
+the latter by unit cells first. At full length the count improves
+to $O(n^{-3/2}L_n^2)$. Indeed the two components along the sum are
+bounded, since the Gram errors are $O(\sqrt n)$. Fixing them, the
+three original squared lengths specify all three Gram entries in
+the complement to $O(1)$. The preceding Gram density in dimension
+$n-1$ costs $n^{-3/2}$. The exponent of the normal density stays
+within $O(1)$ of its central value since the sum of squared centered
+lengths is $2n(1-\rho)+O(1)$.
+
+Given one matrix, a rank one difference preserving its sum has form
+$zj^\top$ with primitive integer $j$, $\sum j_i=0$,
+$\|j\|^2\ge2$. Only $d^{O(1)}$ directions occur since the right
+endpoint is at most $7d/2$ and the integer entries are polynomially
+bounded there. Applying the new Gram constraint to $j$ gives
+\[
+ \left\|\widetilde z+\frac{\widetilde Y_I j}{\|j\|^2}\right\|^2
+       \le d\left((1-\rho)/2+O(\eta)\right).
+\]
+This gives at most $L_I e^{-0.04d}$ rivals, since
+$(\ln 3)/4-(\ln2)/2<-0.04$ with room for the polynomial.
+
+\lead{Making the sum injective}
+Take independent uniform linear forms $\ell_i$ on suffixes
+$(h_{i-1},n]$ modulo primes $p_i$. Choose the primes successively
+so $Q_h=\prod_{h_i\le h}p_i$ lies between the target below and
+twice that target, using a prime between $x$ and $2x$ for $x>1$.
+The targets are
+\[
+            L_h e^{\lambda h}\quad(0<h<n),\qquad
+            C_0 n^{-3/4}L_n\quad(h=n),\qquad Q_0=1 .
+\]
+The last increase is possible since $n-h_{s-1}\ge2n/7$.
+Label each record by all $(\ell_i B,\ell_i C)$. For each cut keep
+shifts with the first $i$ labels $\ell_j U_{h_i}$ equal to a
+uniform random common target, independently chosen for each cut.
+
+For two difference columns let the successive rational suffix ranks
+be two through cut $k$, one through $h$, zero thereafter, allowing
+$k=0$ or $k=h$. The probability of vanishing labels would be
+$1/(Q_kQ_h)$ if every rank were preserved. The loss is at most
+$h^{O(1)}$. A nonzero minor from the last rank two suffix works on
+all earlier ones, and a nonzero entry from the last nonzero block
+works for rank one. Any offending prime divides one of these two
+integers of polynomial size. Each prime occurs boundedly often as
+$\ln p_i\asymp h_i\ln h_i$ and the cuts grow geometrically.
+The same argument applies to a single column and to any consecutive
+range of rows.
+
+When this polynomial matters we use a second estimate. An offending
+prime is polynomial in $h$, so $h_i\ln h_i=O(\ln h)$, whence
+$h_i<h/2$ for large $A$. A rank loss from two gives a common
+nonzero modular relation on the two differences throughout
+$(h_{i-1},h]$. For a single column all these differences vanish
+modulo $p_i$. There are polynomially many choices of row and
+relation. Solving for a column and using the longer cells saves
+a factor $h^{O(1)}2^{-h/2}$ in the coarse counts.
+
+At a given record count other records with the same sum and labels.
+If $k<h$ their number before the label test is at most
+$L_k^2e^{\epsilon k}L_{(k,h]}e^{-0.04(h-k)}$, using one for the
+empty prefix. The expected loss sums to arbitrarily little as
+$A$ increases, since $h-k\ge2h/7$. For $k=h<n$ the factor
+$e^{-(2\lambda-\epsilon)h}$ absorbs the polynomial. For $k=h=n$
+the good contribution is $O(n^{-3/2}L_n^2/Q_n^2)=O(C_0^{-2})$,
+and the longer cells make the exceptional contribution exponentially
+small. Take the total below $1/20$.
+
+\lead{Keeping many shifts without enlarging their images}
+If a record has $N_h$ candidate shifts, its selected count has
+mean $N_h/Q_h$. For a pair with last difference at cut $k$ the
+joint probability is $1/Q_h$ times the probability of zero labels
+on the difference. When $k=h$ this gives independence except at
+a rank loss, whose contribution to relative variance is exponentially
+small by the longer cells and the residual count. The diagonal and
+earlier differences contribute at most
+\[
+ \frac{Q_h}{N_h}\left(1+\sum_{0<k<h}
+       \frac{k^{O(1)} K_k(v'_h)^{k/2} e^{\epsilon k}}{Q_k}\right).
+\]
+Each term is at most a polynomial times
+$\exp(-H_h(h-k)+(\lambda+2\epsilon)h)$, including $k=0$.
+Since $H_h>0.16$, the probability of losing half the mean at any
+cut is below $1/20$ for large $A$.
+
+Finally bound the images in the label class of a fixed record.
+For the first two original columns, classify candidates by the
+last differing cut $k$. At $n$ the full ball divided by $Q_n$
+costs $O(E_j)$, with the exceptional terms covered by longer cells.
+The unchanged column and earlier terms
+$k^{O(1)}K_k e^{\epsilon k}/Q_k$ are exponentially smaller.
+An independent full target divides the last translated ball count
+directly by $Q_n$. The shift image uses $Q_h$ in the same way.
+
+For an earlier shift the prefix and tail squared radii of a translated
+column are at most $h(y_{hj}+O(\eta))$ and $n-h+O(\eta h+1)$,
+by subtracting the original prefix from the full squared length.
+The two balls together cost at most
+$C n^{-1/2}K_n y_{hj}^{h/2}e^{\lambda h/2}$, retaining the tail
+factor even for bounded $h$. For columns one and two let $k$ be the
+larger of $h$ and the last difference from the reference column.
+The target through $h$ and the remaining label tests give probability
+$1/Q_k$ absent a rank loss. At $k=n$ use the two balls and the
+longer cells for exceptional rows past the target. At $k<n$ the
+tail beyond $k$ is fixed. The two balls through $k$ now give at most
+$C K_k y_{hj}^{h/2}e^{\lambda k/2}$ possibilities. Even after
+multiplication by $k^{O(1)}/Q_k$ their sum is exponentially small
+relative to $E_j y_{hj}^{h/2}$. Column three needs only the direct
+ball bound. For $2Z+D'-U_h$ double the radii, since
+$4+u_h-4\mu_{h3}<4y_{h3}$ and the bits change normalized squared
+lengths by $O(1)$. This costs $O(2^n)$, also at $n$.
+
+Use Markov's inequality with large constant factors at $n$ and
+$e^{3\lambda h}$ at proper cuts. Geometric growth makes the total
+failure probability below $1/10$ per record. Fix choices keeping
+at least half the records, remove rivals and pass to the largest
+label class. Division by $Q_n^2$ for records and $Q_n$ for shifts,
+followed by trimming, gives (T3) and (T4).

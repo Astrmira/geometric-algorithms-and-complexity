@@ -224,7 +224,7 @@ since $Yv=v$. This proves $d<Q^{-h/2}$ eventually.
 Each retained vertex now has remainder at most $t^3 Q^{-h/2}$,
 and there are $t^{3-o(1)}$ retained vertices on each side by
 the upper mass bounds. Generate the remaining vertices in $H$
-by the same growth argument as for $G$. At a new vertex use
+by the two-neighbor growth argument for a graph with the rectangle fraction bound. At a new vertex use
 two known neighbors. Their original wedge length is at least
 $\xi/(4B^2)$ and hence in balanced coordinates at least
 $B^{-O(1)}$. Their readings against the new unit direction are
@@ -238,17 +238,3 @@ At the four fixed frame points the initial variation was zero.
 The same off-diagonal and diagonal argument now makes the
 matrix motion in that frame $o(1)$ at every label. This
 contradicts $\|w\|_\infty=1$ and proves the claimed bound.
-
-\lead{One regular square system}
-There are $2|V(H)|-8$ free coordinates. Choose a full-rank
-square row submatrix $J$ of $Df(z)$ of largest absolute
-determinant. Each other row has coefficients of modulus at most
-one in this basis by row replacement. Thus
-$\|J^{-1}\|_\infty\le Q^{O(1)}$. Write $F_0$ for the selected
-equations. The map $u\mapsto u-J^{-1}F_0(u)$ moves $z$ by
-at most $Q^{O(1)}\tau$, has derivative zero there and has
-second derivative bounded by $Q^{O(1)}$. On the closed ball
-of twice the initial displacement it is a contraction into
-itself with $DF_0$ invertible throughout. At zero displacement
-we already have a regular root. This gives a real regular root
-at distance at most $Q^{O(1)}\tau$, as required.

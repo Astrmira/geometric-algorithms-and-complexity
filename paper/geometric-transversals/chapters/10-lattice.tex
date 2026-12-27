@@ -22,6 +22,7 @@ $\sqrt{(m-1)^2+d-1}/(2m)$ the cost is exactly $m^d-(m-2)^d$.
 \end{theorem}
 
 \begin{proof}
+\ifproofdetails
 If $ma<\sqrt d$ take all sites, within the claimed upper bound.
 Otherwise take a regular subgrid including endpoints in each
 coordinate, with spacing at most a small multiple of $\min(1,a)$
@@ -87,4 +88,32 @@ Group thresholds by dyadic cost, take a net at the smallest
 threshold in each group, and append the nets in increasing cost
 order without repeating sites. The sum through any group is
 bounded by a constant times that group's cost.
+\else
+A subgrid handles interior centers at cost $O_d(\min(1,A)^{-d})$.
+For an exterior center let $D$ be its distance to the grid hull,
+$q$ its radius and $s^2=q^2-D^2$. From its projection, free
+coordinates have offsets $v_i$ and clamped coordinates have
+inward offsets $u_i$ opposite the center's outward offsets $d_i$.
+The test reads
+\[
+  \sum v_i^2+\sum(u_i^2+2d_i u_i)\le s^2 .
+\]
+One normal width is $O_d(s^2/q)$. Thus a heavy test requires
+$r\ll_d(1+ms)^{d-1}(1+ms^2/a)$.
+For large $r$ this bounds $s$ below by a constant times
+$\min\{r^{1/(d-1)}/m,(A/R)^{1/(d+1)}\}$ when $ma\ge\sqrt d$.
+Mesh every proper face at this scale, using the complete face
+if finer than one step. Projecting any hit site onto that face
+preserves membership. Bounded $r$ needs only the boundary for
+exterior centers, and small $ma$ allows all sites.
+
+Conversely translate one active ball with $q\le2A$ by grid
+vectors for the interior term. On a face pack disjoint patches
+of width $s$ and depth $\asymp s^2/q$. The first layer supplies
+the face term and the whole box the volume term. Tangency forces
+every boundary site at $r=1$, and rounding on a nearest face
+gives the stated exact cutoff as a sufficient radius. Append
+nets at successive dyadic costs, taking the least threshold
+in each cost class.
+\fi
 \end{proof}

@@ -34,6 +34,7 @@ The balls used there intersect, yet many require different
 observations to hit them.
 
 \begin{proof}
+\ifproofdetails
 For centers in $K$, group them by a net of mesh
 $\min(a,1)/8$. Each group has a common ball about its net point
 of radius $\min(a,1)/4$, intersected with $K$. Its mass is
@@ -107,4 +108,32 @@ inner patch has expected count $\Omega(N s^2h)\ge8r$. This
 proves the second formula.
 
 \input{chapters/10-polytope-flags}
+\else
+The interior costs $O(I)$ by a mesh of spacing $\min(a,1)/8$.
+Take one site in each occupied mesh neighborhood, adding all
+nearby sites when it is empty. Moving a missed site toward the
+center certifies such an empty neighborhood. Packing radius-$q$
+balls in an inball gives the reverse order for small $q$.
+
+For a curved boundary the preceding quadratic test at penetration
+$h$ gives patches of thickness $\asymp h$ and width
+$s\asymp\sqrt{hq/(1+q)}$. At each dyadic pair $(s,h)$ there
+are $O(s^{-2})$ positions of mass $O(s^2h)$ with comparable
+inner patches. Put $g=a/(1+a)$. Summing \eqref{eq:common-subset}
+over $h\lesssim s^2/g$ and then $s$ costs $O(\sqrt{R/g})$,
+attained by disjoint caps with $s^4\asymp g/R$.
+
+In a tetrahedron the face and edge terms follow by the same
+sum with one normal width at most $Cs^2/a$ and all others at
+most $Cs$. A facet realizes $\sqrt{R/a}$. At a vertex there are
+three variable widths. Bin two in ratios
+$\max(2,(2+r)^{1/6})$ and choose the lowest observation in a
+common inner column along the third. The tail for a missed
+column makes the expected extra cost bounded per active scale
+pair, giving $O(L_r^2)$. Conversely choose width triples of
+product $\asymp1/R$ separated in ratios of order $2+r$ along
+a vertex, an edge and a facet. Their intersections have small
+total expected occupancy per test, so $\gg L_r^2$ of them in
+expectation require separate sites when $a\ge1$.
+\fi
 \end{proof}

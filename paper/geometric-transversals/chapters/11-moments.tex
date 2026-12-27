@@ -28,14 +28,18 @@ All singular values here refer to the normalized spherical matrix.
 \end{proof}
 
 \lead{The second transition for seven equations}
-It remains to transfer the middle upper bound of Theorem~\ref{thm:residual-staircase}. Write $h=\sqrt\gamma$ and suppose $M_q\le C_0 h^3$, $q>1$. As proved in the \derivation{11-seven}{seven-equation argument}, residual at most $K_1h^3$ for \emph{variable} $K_1\ge1$ permits $O(K_1)$ parts with cost $O(r[1+\alpha(\max(2,r))])$ per part at inverse fraction $r\ge1$. The uniformity in $K_1$ is essential. Use the layer $\delta_i\le h^3$ and then $2^{j-1}h^3<\delta_i\le2^j h^3$. Their fractions obey $f_j\le C_0^q2^{-q(j-1)}$ for $j\ge1$. Write $p_l$ for the fractions of the nonempty parts over all layers. By Cauchy--Schwarz
+It remains to transfer the middle upper bound of Theorem~\ref{thm:residual-staircase}. Write $h=\sqrt\gamma$ and suppose $M_q\le C_0 h^3$, $q>1$. As proved in the
+\ifproofdetails
+\hyperref[eq:seven-parts]{seven-equation argument},
+\else
+seven-equation argument,
+\fi
+residual at most $K_1h^3$ for \emph{variable} $K_1\ge1$ permits $O(K_1)$ parts with cost $O(r[1+\alpha(\max(2,r))])$ per part at inverse fraction $r\ge1$. The uniformity in $K_1$ is essential. Use the layer $\delta_i\le h^3$ and then $2^{j-1}h^3<\delta_i\le2^j h^3$. Their fractions obey $f_j\le C_0^q2^{-q(j-1)}$ for $j\ge1$. Write $p_l$ for the fractions of the nonempty parts over all layers. By Cauchy--Schwarz
 \[
                   B=\sum_l\sqrt{p_l}\lesssim
                      \sum_{j\ge0}\sqrt{2^j f_j}=O_{q,C_0}(1).
 \]
 Give part $l$ absolute threshold $(N/R)\sqrt{p_l}/B$. The resulting inverse fractions $RB\sqrt{p_l}$ sum to $RB^2$ and each is at most $RB$. This proves the middle upper bound. Taking the last seven right singular vectors gives $M_2\le\sqrt7\,s_8$, and the pointwise examples give $s_8\le\sqrt7\,\delta$. Thus the entire row transfers in both cases. The middle upper bound for $q=1$ does not follow from this summation.
-
-\sources{The \pencilsrc{mean-staircase}{moment argument}, \pencilsrc{cubic-moments}{scale estimate}, \pencilsrc{quadratic-endpoint}{two-transition test} and \pencilsrc{seven-mean}{seven-equation transfer}.}
 
 \input{chapters/11-paired}
 \input{chapters/11-mean-powers}

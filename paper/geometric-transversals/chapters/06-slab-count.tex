@@ -1,109 +1,12 @@
-\heading{The upper bound. What a vertical cut needs to remember}
-Use Rubin's subdivision into slabs \cite{RubinPlane}.
-A record specifies a line through a site and the strip containing
-that site. We first show how to convert records into piercing
-points when many of them work for one convex hull. Their useful
-precision may vary from one hull to another. A single forest of
-parameter squares handles all precisions.
-
-Write $\ell_0(t)=t$ and $\ell_{i+1}(t)=\log(2\ell_i(t))$.
-For $t\ge1$ let $\log^*t$ count the logarithms needed to reach a
-value at most one. With an absolute $A>1$ put $g(t)=A^{\log^*t}$.
-This grows more slowly than any positive power of any fixed
-iterate of the logarithm. The following one-sided form of
-Theorem~\ref{thm:box-density} will also be useful in the separate
-question about permutations below.
-
-\begin{lemma}[Entropy of one coordinate]\label{lem:ordered-entropy}
-Take two finite planar probabilities $\mu,\nu$ and weights
-$0\le w_{pz}\le\mu_p\nu_z$ of total $\alpha>0$. Let $D$ be the
-maximum depth of the boxes $B(p,z)$ with these weights. Write
-$H=1+H(\mu_x)$, using the Shannon entropy of the horizontal marginal
-with equal coordinates grouped.
-Then
-\[
-                     D\ge c\,\frac{\alpha^2}{H g(1/\alpha)} .
-\]
-We may use either coordinate of either list.
-\end{lemma}
-
-\ifproofdetails
-\begin{proof}
-\input{chapters/06-maxima}
-\end{proof}
-\else
-\emph{Proof outline.}
-We price targets individually. Let $S$ be the rectangle depth.
-For pairs $p\le z$ in both coordinates, require
-$S(z\wedge z')\le b_z+b_{z'}$ at all coordinatewise minima of
-targets and write $B=\sum\nu_z b_z$. Let $\mathcal P(s)$ be the
-best constant, at least one, in
-\[
-      \alpha^2\le\mathcal P(s)B(\log(8/\alpha)+u^{64})
-\]
-for price ratio at most $2^u$, $2\le u\le s$ integral.
-We need two different ways of merging ordinate intervals.
-
-First isolate source abscissae of mass at least $2^{-2^j}$
-at step $j$ and merge intervals of target ordinates. For each
-fixed difference between first separation and first merging levels,
-the vertical prefix maximum of depth has increments summing to at
-most $D$ at each target. At merging level $k$ add $D/K_k$ to each
-increment to get a price, where $K_k$ is the smaller of the number
-of levels and $2^{\lfloor k/4\rfloor}$. We can afford the addition
-since $\sum_k1/K_k=O(1)$. Group pairs by bands of the old maximum.
-Inside each band the prices control every meet, and pairs joining
-different bands satisfy an interval estimate. With
-$\lceil\log\log(8/\alpha)\rceil$ levels this gives
-$\alpha^2\ll DH\mathcal P(\lceil c\ell_3(1/\alpha)\rceil)$.
-
-To reduce the price ratio, opposite quadrants at two medians
-first reduce meet tests to horizontal rays. Write
-$L=\log(8/e)+M^{64}$ for weight $e$ and price ratio at most $2^M$.
-Take $N=M^2$ refinements of the abscissae with branching $2^W$,
-$W=\lceil L/N\rceil$. This time merge ordinate intervals separately
-in each column up to mass $2^{2W}\sqrt B$. Apart from a controlled
-weight of edges, the levels where the two ends share a cell form
-a nonempty interval.
-
-For intervals of length in $[r,2r)$, with $r$ a power of two,
-group by a common multiple of $r$ in the interval. Four residue
-classes give chains of at most $N/r$ groups with disjoint level
-ranges. In a chain of $m$ groups each row's targets move left
-and up. A large price increase exposes a cheaper probe, leaving
-at most $2m+M$ copies per source. Increments of a horizontal
-maximum sum to at most the target price. Using the cell mass
-bound and these new prices gives a cost per chain of
-\[
-           O\left(\sqrt{(2m+M)WB\mathcal P(\lceil13\log M\rceil)}\right).
-\]
-Since $\sum_{\rm chains}\sqrt{2m+M}=O(\sqrt N)$, we get
-$\mathcal P(M)\ll\mathcal P(\lceil13\log M\rceil)$.
-Two iterations reduce a sufficiently large parameter to at most
-its logarithm. This gives $\mathcal P(M)\ll g(M)$.
-\sources{See the \derivation{06-maxima}{vertical maximum argument},
-\derivation{06-opposite-grid}{conditional partitions} and
-\derivation{06-price-order}{price recurrence}.}
-\fi
-
-\begin{lemma}[Cuts in a parameter forest]\label{lem:forest-cuts}
-Put weighted records of total weight $U$ at the leaves of a rooted
-forest, with ordered labels in $\{1,\ldots,s\}$. A mark at a node cuts
-between two successive labels and separates records in its subtree on
-opposite sides of the cut. Given $q>0$, one can place
-\[
-                 O\big((U/q)D(s)^2\big)\quad\text{marks},
-          \qquad D(s)^2=\log(2s)g(s),
-\]
-so that the following holds in every subtree. Each selection of weight
-at least $q$ bounded by the record weights and with at most $q/4$ per
-label has two positively selected records separated by a mark in that
-subtree.
-\end{lemma}
-
-\begin{proof}
-\input{chapters/06-prefixes}
-\end{proof}
+\section{An upper bound from repeated incidences}\label{sec:plane-upper}
+Use Rubin's subdivision into slabs \cite{RubinPlane}. We are
+going to charge the cost of a slab to weighted lines through
+individual sites. The dual program has one row for each possible
+choice of sites in a hull. Many rows surviving a preliminary
+set of piercing points would force a dense table of approximate
+point--line incidences. We will compare two measurements on
+the same points. The earliest rows almost determine their
+coordinates, while later rows force a small but nonzero area.
 
 For equal weights it suffices to pierce the hulls of the selections of
 $k=\lceil n/R\rceil$ out of $n$ labels. We may replicate uniformly
@@ -113,8 +16,30 @@ each originally empty intersection of these hulls remains empty under
 small perturbations, simultaneously for the finitely many subfamilies.
 A piercing point can therefore be replaced by a point in all its
 original hulls. This permits arbitrarily large $n$ for fixed $R$.
-Write $T=\lceil\log(2R)\rceil$.
+Write $T=\lceil\log_2(2R)\rceil$.
 
+\ifproofdetails
 \input{chapters/06-groups}
 \input{chapters/06-bins}
+\else
+Two elementary reductions enter the argument. A balanced binary
+split of the abscissae and quantiles of segment crossings give
+$O(R^2)$ points, sufficient to start the induction. In a half-slab,
+$O(R^{5/4})$ more points ensure that, up to any prescribed small
+constant fraction of $k$ exceptions, the selected sites of a
+missed hull occupy $O(T)$ dyadic abscissa bins. To see the second
+idea, discretize the line joining the extreme sites by a cutting
+in its parameter plane. At each site compare the slope and intercept
+orders of these candidate lines. For $r$ balanced consecutive blocks
+in each order, the rank estimate assigns each candidate line
+$O_\xi(\log(2r))$ bins. At a site, consider lines passing below
+it, with slopes separated pairwise by more than $128$ times
+the larger height divided by the abscissa. Among lines missing
+the site's bin and using distinct blocks in each order there
+are only $O_\xi(r^\xi)$ for any fixed $0<\xi<1/2$. This permits
+registering the remaining candidate directions with few keys.
+Quantiles along the registered lines then hit any selection
+spread thinly over too many bins.
+\fi
+
 \input{chapters/06-balance}

@@ -71,8 +71,8 @@ Order the labels by a uniform permutation. Draw a common radius $r$ uniformly on
 \]
 Integration cancels all but the end intervals and gives at most $8h\ln n/\Delta\le p=C_0g\ln(n+1)/M$ for $C_0=192$. Broad tests restricted to one fixed slice realize every $A$. There are at most $(n+1)^5$ such traces by the lifted halfspace bound. In $1+\ceil{5\ln(n+1)/\ln(1/p)}$ independent partitions the probability that some $A$ always splits is less than one. Fix successful partitions. In each use disk nets at threshold $k$ within every cluster. Every heavy $A$ survives whole in one cluster and the total weight per partition is $W$.
 \end{proof}
-\sources{The \recent{c1-parallel-fibre-tensor}{slab projection}, \recent{c1-affine-fibre-five}{two length controls} and \recent{c1-parallel-nonlinear-tensor}{arbitrary spacing}. All bounds concern the prescribed base traces.}
+
+All bounds concern the prescribed base traces.
 \else
 Use the distance $\sup_x|F_i(x)-F_j(x)|$ between the unnormalized cumulative height counts. Tested indices show each $A$ has diameter at most $g+1$. On a cluster of diameter $\Delta=M/12$ the two middle tertiles of a reference fibre bracket a representative of every label and lie between its extremes. This gives the same two-disk reduction. Assign each label to its first center in random order within a common uniform radius in $[\Delta/4,\Delta/2]$. If $N(s)$ counts centers within $s$ of a fixed hit, the split probability at radius $s$ is at most $\ln N(s+g+1)-\ln N(s-g-1)$. Integrating leaves only the end intervals and gives $192g\ln(n+1)/M$. Repeat independently and take a union bound over at most $(n+1)^5$ traces.
-\sources{The \derivation{12-fibres}{projection and partition proofs}, including common offsets and noncollinear displacements.}
 \fi

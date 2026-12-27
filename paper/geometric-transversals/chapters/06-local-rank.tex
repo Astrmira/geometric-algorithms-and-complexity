@@ -1,0 +1,67 @@
+\lead{How many directions need longer equations?}
+If $P\ne H$ the first block is ordinary, with (W8) and $w$ vertices.
+For each edge $e=ij$ use a row
+$(Dx)_e=a_{ie}x_i+a_{je}x_j$ on two coordinates per vertex.
+Suppose the coefficient rows have norm at most $B\ge2n$ and
+any two at the same vertex have determinant of modulus at least
+$1/B$. Write $r_0$ for the dimension of the right singular
+subspace at values at most $B^{-n^K}$, including the kernel,
+for a large absolute $K$. We show
+\[
+                        \min(S,r_0)\ll M^{19/20}.               \tag{W9}
+\]
+Coordinates can be fixed by setting their variations to zero.
+
+As before retain the union of $\ceil a$ edges chosen at each
+vertex and split into at most $2w$ copies with degrees in $[a,3a]$.
+The edges project injectively so (W8) holds for any set of at
+most $\beta'w$ copies. Duplicating the variables cannot decrease
+their norm or increase the residual norm. Put
+$\kappa=t^{.001}/a$, $\delta=B^{-100n^2}$. For $y_e\le0$ minimize
+\[
+ \sum_i\ln\det G_i-\kappa\sum_e y_e,\qquad
+ G_i=\delta\,\mathrm{Id}+\sum_{e\ni i}e^{y_e}a_{ie}^{\top}a_{ie}.
+\]
+A minimum exists since the log determinants are bounded below.
+With $q_{ie}=e^{y_e/2}a_{ie}G_i^{-1/2}$ and
+$\lambda_{ie}=\|q_{ie}\|^2$, differentiation gives
+\[
+ \lambda_{ie}+\lambda_{je}\le\kappa,\qquad
+ \lambda_{ie}+\lambda_{je}=\kappa\quad(y_e<0),\qquad
+ \sum_{e\ni i}q_{ie}^{\top}q_{ie}=\mathrm{Id}-\delta G_i^{-1}.
+\]
+
+Let $W(u)$ consist of copies at which the least eigenvalue is
+at most $u$. For $i\in W(u)$ at most one incident weight can
+exceed $B^6u$, since two row outer products have sum of least
+eigenvalue at least $1/(2B^4)$. If $B^6u<1$, all other edges
+attain equality above. At most $4/\kappa$ have
+$\lambda_{ie}\ge\kappa/2$ by the trace bound. At least $a/2$
+edges therefore have
+$\kappa/2\le\lambda_{je}\le B^8u/\lambda_{\min}(G_j)$.
+Each destination receives at most $4/\kappa$ of them.
+Consequently $|W(u)|\le t^{-1/2000}|W(B^{10}u)|$ for large $t$.
+Starting at $2\delta$ and iterating $n$ times proves that
+$W(2\delta)$ is empty.
+
+In the copied singular subspace set $z_i=G_i^{1/2}x_i$. On a unit
+vector of this image the errors $|q_{ie}z_i+q_{je}z_j|$ are at
+most $\delta^{-1/2}B^{-n^K}\le B^{-20}$. Put $h_i=\|z_i\|^2$.
+When $h_i\ge B^{-8}$, the sum of $|q_{ie}z_i|^2$ at $i$ is at
+least $h_i/2$. Neighbors with $h_j<h_i/(48a\kappa)$ contribute
+at most $3a(2h_i/(48a)+2B^{-40})<h_i/4$.
+Each term is at most $\kappa h_i$, so at least $1/(4\kappa)$
+neighbors have $h_j\ge t^{-1/500}h_i$.
+
+Start at the largest $h_*\ge1/(2w)$ and lower this threshold
+by a factor $t^{1/500}$ per step. While the next set has size
+at most $wt^{-1/4}$, (W8) forces growth by at least
+$1/(8\kappa t^{.95})\ge t^{.03}$. Within
+$1+\ceil{(100/3)\ln w/\ln t}$ steps the size exceeds this limit.
+The total threshold loss is at most $w^{1/8}$ as $w\ge t^{.99}$,
+so all steps are valid. Unit total energy gives
+$h_*\le w^{1/8}t^{1/4}/w$. Each evaluation at a vertex has
+rank at most two. Summing its squared Hilbert--Schmidt norm
+bounds $r_0$ by $Cw^{1/8}t^{1/4}$. If $t\le M$ use (W7),
+with $j=O(1+\ln\ln t)$, to get (W9). For $t>M$ use the
+seed bound directly.

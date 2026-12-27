@@ -97,8 +97,6 @@ Cut a bridge to obtain two rooted pieces of odd order at least five, each with o
 
 For each eligible graph enumerate maximal independent sets and halves. Use deletion of a vertex versus deletion of its closed neighborhood for the independence number. The mask of a row records every column it maximizes. Check first for a full mask and then for a pair whose union is full. The archived census implements this procedure, independently of the path and cycle calculation above.
 \else
-For orders $4,6,\ldots,18$ the \derivation{19-cubic-rows}{smaller-order census} covers all connected simple cubic graphs by bridge cuts, smoothing and triangle or diamond contractions. Every eligible graph has a split with one or two rows.
+For orders $4,6,\ldots,18$ the smaller-order census covers all connected simple cubic graphs by bridge cuts, smoothing and triangle or diamond contractions. Every eligible graph has a split with one or two rows.
 \fi
 \end{proof}
-
-\sources{\frontierdir{b1-all-split-representatives}{Cubic padding}, \frontiersrc{cubic-representatives/b1_batching_cubic}{the two splits and the twenty-site certificate}, and \frontiersrc{cubic-minimum-census/generation}{the smaller-order census}. The shared-form rank estimate and the exact costs of both splits use the arguments above.}

@@ -1,14 +1,26 @@
 # Geometric Transversals across Scales
 
-**Research** · 工作区修订于 2026-12-26
+**v5** · 2026-12-27 · 仓库版
 
 *Strong ε-Nets, Polytope Facets, and Navigable Graphs*
 
 Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
-本目录保存工作区总稿。引用结果请先查[逐项证据](../../docs/results.md)和[量词范围](../../lean/analysis/checks/Transversals.md)。[Zenodo 第四版](https://doi.org/10.5281/zenodo.25499008)的[归档说明](../../publications/zenodo/v4/README.md)列出文件校验值、两版页码和复核步骤。[第三版](https://doi.org/10.5281/zenodo.25242533)对应提交 `d43c0e7`。[历次版本](https://doi.org/10.5281/zenodo.25147505)分别保留当时的原件。引用后续工作区改动时请另附提交号。
+本目录保存第五版书稿，尚未在 Zenodo 发布。引用结果请先查[逐项证据](../../docs/results.md)和[量词范围](../../lean/analysis/checks/Transversals.md)。[Zenodo 第四版](https://doi.org/10.5281/zenodo.25499008)的[归档说明](../../publications/zenodo/v4/README.md)列出文件校验值、两版页码和复核步骤。[第三版](https://doi.org/10.5281/zenodo.25242533)对应提交 `d43c0e7`。[历次版本](https://doi.org/10.5281/zenodo.25147505)分别保留当时的原件。引用后续工作区改动时请另附提交号。
 
-本次编译的[主版](geometric-transversals.pdf)为 604 页，[详版](geometric-transversals-expanded.pdf)为 891 页。[双版页码表](../../docs/pages.tsv)从编译结果生成，覆盖 232 项断言。手册第 3 至 9 问见[书首](resolutions.tex)。第 17 章已解决第 7 问的存在性问题。第 2 问的一般紧阶和第 6 问的三维加强版仍开放。
+本次编译的[主版](geometric-transversals.pdf)为 568 页，[详版](geometric-transversals-expanded.pdf)为 892 页。[双版页码表](../../docs/pages.tsv)从编译结果生成，覆盖 234 项断言。手册第 2 至 9 问见[书首](resolutions.tex)。第 17 章已解决第 7 问的存在性问题。第 2 问的一般紧阶和第 6 问的三维加强版仍开放。
+
+**离线阅读**　详版 PDF 收录长证明，并在附件面板提供以下三个压缩包。正文通过书内章节与定理编号互相引用。
+
+| 附录 | PDF 附件 | 内容 |
+| --- | --- | --- |
+| [B](chapters/calculations.tex) | `B-Computations.zip` | 原始证书、坐标、实验程序和五份历史归档 |
+| [C](chapters/formal.tex) | `C-Lean.zip` | Lean 源码、工具链版本、项目清单与证明范围 |
+| [D](chapters/source-register.tex) | `D-Research.zip` | 研究笔记、书稿源码、证据索引与历史版本对照 |
+
+三个包可解压到同一个空目录。按 PDF 页码或链接在 D 包的 `docs/appendix-links.tsv` 中查找本地文件。旧稿和现稿不同的，另存于 `versions/`。离线阅读无需安装证明工具。重放程序或 Lean 时需准备相应环境。
+
+第 6 章从[平面弱网](chapters/06-weak-plane.tex)进入。用[半平面深度](chapters/06-depth-packing.tex)计量一个点能同时刺中多少行，再读[下界构造](chapters/06-recursive-times.tex)、[上界证明](chapters/06-slab-count.tex)和[主幂判据](chapters/06-depth-exponent.tex)。后者给出双向条件，构造与排除会分别推动下界和上界。旧的[点对分解](chapters/06-pair-alternative.tex)作为早期路线保留在源码目录，不参与编译。两版沿用[12 月 26 日书稿](https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/2ee146d9d266d42bb8b0ce74adcb810a9726d1c995e7c6f579e1a4f6d78fe53d/paper/geometric-transversals)的全部证据编号，定理号与页码按本版重排。
 
 从[导论](introduction.tex)的替代行论证进入[保矩舍入](chapters/12-entropy.tex)，再看[固定样本量](chapters/12-fixed-size.tex)、[临界价与投影](chapters/12-critical-inverse.tex)和[图上的共享](chapters/16-inverse.tex)。[相对误差](chapters/03-relative.tex)、[支撑平直性](chapters/10-flatness.tex)及[模关联表](chapters/14-modular.tex)给出三种不同的逆向判据。各定理对秩、允许误差、保持不动的输入有不同要求。
 
@@ -18,7 +30,19 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 主文件为 [geometric-transversals.tex](geometric-transversals.tex)。[front.tex](front.tex) 保存作者与摘要。摘要后、目录前的 [What Has Been Resolved?](resolutions.tex) 按原题编号列出答案与证明位置，并说明仍然开放的情形。[introduction.tex](introduction.tex) 是导论，[chapters](chapters/) 按章收录正文与附录，[closing.tex](closing.tex) 汇总开放问题。[abstract.txt](abstract.txt) 另存适合元数据字段的无 TeX 纯文本。
 
-[下载完整证明展开版 PDF](geometric-transversals-expanded.pdf)。展开版与主稿共用 19 章和四个附录，长推导紧跟对应定理。要从[展开版入口](geometric-transversals-expanded.tex)重新编译，在同一目录运行 `tectonic geometric-transversals-expanded.tex`。两个入口的页码和部分后续引理编号会变化，引用时优先用[证据表](../../docs/results.md)中的标签和实际版本。默认 PDF 保留主要估计、假设、证明思路和指向详细计算的链接。
+[下载完整证明展开版 PDF](geometric-transversals-expanded.pdf)。展开版与主稿共用 19 章和四个附录，长推导紧跟对应定理。要从[展开版入口](geometric-transversals-expanded.tex)重新编译，在同一目录运行 `tectonic geometric-transversals-expanded.tex`。两个入口的页码和部分后续引理编号会变化，引用时优先用[证据表](../../docs/results.md)中的标签和实际版本。主版给出主要估计、假设和证明思路。想只读一个文件，请选详版。
+
+Tectonic 单独运行时生成无附件的阅读版。安装 PyMuPDF 后，可在本目录用 Python 3.11 或更高版本运行 `python appendices.py check geometric-transversals-expanded.pdf` 检查仓库详版的附件。在有完整 Git 历史的仓库中重新打包时，先把要入书的所有源文件纳入暂存区。在独立的 `build` 目录编译，避免覆盖原件。
+
+```text
+mkdir build
+tectonic --outdir build geometric-transversals-expanded.tex
+python appendices.py collect build/geometric-transversals-expanded.pdf build/attachments
+python appendices.py bind build/geometric-transversals-expanded.pdf build/attachments build/offline.pdf
+python appendices.py check build/offline.pdf
+```
+
+已有同版附件时可直接执行 `bind` 和 `check`。详版的页码与附件索引必须一致。
 
 ## 本次核对的定理编号
 
@@ -26,105 +50,107 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 | 证据 | 内容 | [主稿](geometric-transversals.pdf) | [展开版](geometric-transversals-expanded.pdf) |
 |---|---|---|---|
-| [R02Q](../../docs/results.md#r02q) | 三维单位球的有限查询预算 | [2.1](geometric-transversals.pdf#page=27) | [2.1](geometric-transversals-expanded.pdf#page=27) |
-| [R02M](../../docs/results.md#r02m) | 球的光滑运动与准解析边界 | [2.4](geometric-transversals.pdf#page=30) | [2.4](geometric-transversals-expanded.pdf#page=32) |
-| [R03N](../../docs/results.md#r03n) | 手册第 9 问的两种数量假设 | [3.3](geometric-transversals.pdf#page=43) | [3.3](geometric-transversals-expanded.pdf#page=49) |
-| [R03I](../../docs/results.md#r03i) | 相对近似的谱判据 | [3.6](geometric-transversals.pdf#page=46) | [3.6](geometric-transversals-expanded.pdf#page=53) |
-| [R04P](../../docs/results.md#r04p) | 七对等宽三次窗口 | [4.8](geometric-transversals.pdf#page=65) | [4.8](geometric-transversals-expanded.pdf#page=75) |
-| [R04A](../../docs/results.md#r04a) | 三次窗口的渐近配对下界 | [4.9](geometric-transversals.pdf#page=65) | [4.9](geometric-transversals-expanded.pdf#page=75) |
-| [R04D](../../docs/results.md#r04d) | 固定平移的数域次数 | [4.10](geometric-transversals.pdf#page=66) | [4.10](geometric-transversals-expanded.pdf#page=77) |
-| [R04Y](../../docs/results.md#r04y) | 三次负瓣辨识与四次反例 | [4.12](geometric-transversals.pdf#page=68) | [4.12](geometric-transversals-expanded.pdf#page=79) |
-| [R04M](../../docs/results.md#r04m) | 整轴三次词最大长度至 25 个字母 | [4.15](geometric-transversals.pdf#page=71) | [4.15](geometric-transversals-expanded.pdf#page=82) |
-| [R05T](../../docs/results.md#r05t) | 二点门槛的双比例临界商及其上下界 | [5.6](geometric-transversals.pdf#page=90) | [5.6](geometric-transversals-expanded.pdf#page=102) |
-| [R06B](../../docs/results.md#r06b) | 任意点对密度的矩形选择 | [6.1](geometric-transversals.pdf#page=103) | [6.1](geometric-transversals-expanded.pdf#page=142) |
-| [R06S](../../docs/results.md#r06s) | 拐角阶梯的弱网 | [6.2](geometric-transversals.pdf#page=104) | [6.2](geometric-transversals-expanded.pdf#page=143) |
-| [R06P](../../docs/results.md#r06p) | 手册第 2 问的平面一般界 | [6.3](geometric-transversals.pdf#page=105) | [6.3](geometric-transversals-expanded.pdf#page=144) |
-| [R06C](../../docs/results.md#r06c) | 排列耦合的递归分块类 | [6.9](geometric-transversals.pdf#page=130) | [6.9](geometric-transversals-expanded.pdf#page=182) |
-| [R06D](../../docs/results.md#r06d) | 方格点数上界与小面积部分 | [6.11](geometric-transversals.pdf#page=132) | [6.11](geometric-transversals-expanded.pdf#page=187) |
-| [R06W](../../docs/results.md#r06w) | 三维一般凸集弱网 | [6.13](geometric-transversals.pdf#page=136) | [6.13](geometric-transversals-expanded.pdf#page=190) |
-| [R06G](../../docs/results.md#r06g) | 取整行与一般凸集的维数下界 | [6.15](geometric-transversals.pdf#page=141) | [6.15](geometric-transversals-expanded.pdf#page=200) |
-| [R06U](../../docs/results.md#r06u) | 六维起的一般上界 | [6.16](geometric-transversals.pdf#page=144) | [6.16](geometric-transversals-expanded.pdf#page=208) |
-| [R06A](../../docs/results.md#r06a) | 五维的有条件近三次上界 | [6.17](geometric-transversals.pdf#page=155) | [6.17](geometric-transversals-expanded.pdf#page=228) |
-| [R06I](../../docs/results.md#r06i) | 可变三维支撑与原子逆推 | [6.23](geometric-transversals.pdf#page=166) | [6.23](geometric-transversals-expanded.pdf#page=239) |
-| [R06E](../../docs/results.md#r06e) | 平面单位距离与五维受限弱网 | [6.27](geometric-transversals.pdf#page=169) | [6.27](geometric-transversals-expanded.pdf#page=243) |
-| [R06Z](../../docs/results.md#r06z) | 加权零矩形与逐行覆盖 | [6.30](geometric-transversals.pdf#page=175) | [6.30](geometric-transversals-expanded.pdf#page=249) |
-| [R06AC](../../docs/results.md#r06ac) | 同一格点表在二次映射前后 | [6.31](geometric-transversals.pdf#page=176) | [6.31](geometric-transversals-expanded.pdf#page=260) |
-| [R07L](../../docs/results.md#r07l) | 五点遗漏的两个锐局部判据 | [7.2](geometric-transversals.pdf#page=187) | [7.11](geometric-transversals-expanded.pdf#page=285) |
-| [R07T](../../docs/results.md#r07t) | 十点最多十九条 | [7.5](geometric-transversals.pdf#page=189) | [7.15](geometric-transversals-expanded.pdf#page=290) |
-| [R07P](../../docs/results.md#r07p) | 整张切换前缀表 | [7.6](geometric-transversals.pdf#page=194) | [7.16](geometric-transversals-expanded.pdf#page=294) |
-| [X135](../../docs/results.md#x135) | 135 点上两种最优值 | [7.9](geometric-transversals.pdf#page=198) | [7.19](geometric-transversals-expanded.pdf#page=298) |
-| [R10C](../../docs/results.md#r10c) | 列与路径乘积的深度分界 | [10.7](geometric-transversals.pdf#page=234) | [10.9](geometric-transversals-expanded.pdf#page=345) |
-| [R10R](../../docs/results.md#r10r) | 半径谱及其端点 | [10.10](geometric-transversals.pdf#page=236) | [10.14](geometric-transversals-expanded.pdf#page=353) |
-| [R10P](../../docs/results.md#r10p) | 一条点列的全门槛增长律 | [10.15](geometric-transversals.pdf#page=240) | [10.19](geometric-transversals-expanded.pdf#page=358) |
-| [R10E](../../docs/results.md#r10e) | 凸体边界密度与期望代价 | [10.23](geometric-transversals.pdf#page=247) | [10.30](geometric-transversals-expanded.pdf#page=381) |
-| [R10G](../../docs/results.md#r10g) | 半径变化时的多面体与光滑凸体 | [10.24](geometric-transversals.pdf#page=249) | [10.31](geometric-transversals-expanded.pdf#page=383) |
-| [R10N](../../docs/results.md#r10n) | 高斯样本 | [10.25](geometric-transversals.pdf#page=251) | [10.32](geometric-transversals-expanded.pdf#page=386) |
-| [R10K](../../docs/results.md#r10k) | 全格点上的任意半径表 | [10.26](geometric-transversals.pdf#page=252) | [10.33](geometric-transversals-expanded.pdf#page=387) |
-| [R10J](../../docs/results.md#r10j) | 格内扰动与确定性实现 | [10.27](geometric-transversals.pdf#page=253) | [10.34](geometric-transversals-expanded.pdf#page=388) |
-| [R10B](../../docs/results.md#r10b) | 手册第 8 问的球频率紧阶 | [10.28](geometric-transversals.pdf#page=255) | [10.35](geometric-transversals-expanded.pdf#page=389) |
-| [R10F](../../docs/results.md#r10f) | 从近似代价反推支撑平直性 | [10.34](geometric-transversals.pdf#page=261) | [10.41](geometric-transversals-expanded.pdf#page=397) |
-| [R11U](../../docs/results.md#r11u) | 直纹面 | [11.7](geometric-transversals.pdf#page=270) | [11.9](geometric-transversals-expanded.pdf#page=415) |
-| [R11P](../../docs/results.md#r11p) | 两条移动方程 | [11.11](geometric-transversals.pdf#page=271) | [11.13](geometric-transversals-expanded.pdf#page=420) |
-| [R11F](../../docs/results.md#r11f) | 有界片数覆盖 | [11.12](geometric-transversals.pdf#page=271) | [11.14](geometric-transversals-expanded.pdf#page=420) |
-| [R11D](../../docs/results.md#r11d) | 2 至 13 条方程逐点分档 | [11.13](geometric-transversals.pdf#page=271) | [11.15](geometric-transversals-expanded.pdf#page=420) |
-| [R11L](../../docs/results.md#r11l) | 四管覆盖 | [11.14](geometric-transversals.pdf#page=273) | [11.16](geometric-transversals-expanded.pdf#page=434) |
-| [R11N](../../docs/results.md#r11n) | 平均残差与数值秩 | [11.15](geometric-transversals.pdf#page=275) | [11.17](geometric-transversals-expanded.pdf#page=436) |
-| [R11J](../../docs/results.md#r11j) | 配对投影与第二奇异值 | [11.16](geometric-transversals.pdf#page=276) | [11.18](geometric-transversals-expanded.pdf#page=437) |
-| [R11V](../../docs/results.md#r11v) | 原始三维球的平方距离间隔 | [11.17](geometric-transversals.pdf#page=278) | [11.19](geometric-transversals-expanded.pdf#page=438) |
-| [R11G](../../docs/results.md#r11g) | 平均残差下的增长阶 | [11.18](geometric-transversals.pdf#page=278) | [11.20](geometric-transversals-expanded.pdf#page=439) |
-| [R11DG](../../docs/results.md#r11dg) | 四面体数位临界底数 | [11.23](geometric-transversals.pdf#page=282) | [11.28](geometric-transversals-expanded.pdf#page=456) |
-| [R11PC](../../docs/results.md#r11pc) | 私有块平方净空 | [11.29](geometric-transversals.pdf#page=287) | [11.34](geometric-transversals-expanded.pdf#page=468) |
-| [R11K](../../docs/results.md#r11k) | 半径表与双直径 | [11.30](geometric-transversals.pdf#page=288) | [11.35](geometric-transversals-expanded.pdf#page=469) |
-| [R11MC](../../docs/results.md#r11mc) | 无净空球冠内的半径窗口 | [11.35](geometric-transversals.pdf#page=293) | [11.40](geometric-transversals-expanded.pdf#page=479) |
-| [R12Z](../../docs/results.md#r12z) | 固定样本量与同时损失 | [12.4](geometric-transversals.pdf#page=313) | [12.4](geometric-transversals-expanded.pdf#page=523) |
-| [R12O](../../docs/results.md#r12o) | 临界曲线的逆向要求 | [12.7](geometric-transversals.pdf#page=317) | [12.7](geometric-transversals-expanded.pdf#page=527) |
-| [R12B2](../../docs/results.md#r12b2) | 分离块与分离前缀 | [12.8](geometric-transversals.pdf#page=317) | [12.8](geometric-transversals-expanded.pdf#page=528) |
-| [R12K](../../docs/results.md#r12k) | 球冠指定查询的存储紧阶 | [12.13](geometric-transversals.pdf#page=322) | [12.13](geometric-transversals-expanded.pdf#page=533) |
-| [R12J](../../docs/results.md#r12j) | 多主层对齐的临界联合保证 | [12.16](geometric-transversals.pdf#page=324) | [12.16](geometric-transversals-expanded.pdf#page=535) |
-| [R12N](../../docs/results.md#r12n) | 共同次序的全整数窗口 | [12.17](geometric-transversals.pdf#page=325) | [12.17](geometric-transversals-expanded.pdf#page=537) |
-| [R12Y](../../docs/results.md#r12y) | 双偏移的相位变化 | [12.19](geometric-transversals.pdf#page=326) | [12.19](geometric-transversals-expanded.pdf#page=539) |
-| [R12LP](../../docs/results.md#r12lp) | 多项式区间的联合近似 | [12.21](geometric-transversals.pdf#page=328) | [12.21](geometric-transversals-expanded.pdf#page=541) |
-| [R13F](../../docs/results.md#r13f) | 同面点对极值的有限修正 | [13.4](geometric-transversals.pdf#page=358) | [13.4](geometric-transversals-expanded.pdf#page=602) |
-| [R13I](../../docs/results.md#r13i) | 分叉模型的最优首项 | [13.6](geometric-transversals.pdf#page=363) | [13.7](geometric-transversals-expanded.pdf#page=617) |
-| [R14M](../../docs/results.md#r14m) | 模关联预测与算术结构 | [14.11](geometric-transversals.pdf#page=379) | [14.11](geometric-transversals-expanded.pdf#page=637) |
-| [R15F](../../docs/results.md#r15f) | 同一数据库的严格比较频率 | [15.14](geometric-transversals.pdf#page=396) | [15.14](geometric-transversals-expanded.pdf#page=658) |
-| [R15H](../../docs/results.md#r15h) | 首次计分的额外存储 | [15.18](geometric-transversals.pdf#page=401) | [15.18](geometric-transversals-expanded.pdf#page=663) |
-| [R15D](../../docs/results.md#r15d) | 电导变化下严格可达的参数窗口 | [15.19](geometric-transversals.pdf#page=402) | [15.19](geometric-transversals-expanded.pdf#page=664) |
-| [R15B](../../docs/results.md#r15b) | 整数电导的严格下降判定 | [15.20](geometric-transversals.pdf#page=404) | [15.20](geometric-transversals-expanded.pdf#page=666) |
-| [R16I](../../docs/results.md#r16i) | 近极值导航间隙 | [16.3](geometric-transversals.pdf#page=425) | [16.3](geometric-transversals-expanded.pdf#page=688) |
-| [R17K](../../docs/results.md#r17k) | 三点帽与加权线段深度 | [17.2](geometric-transversals.pdf#page=435) | [17.2](geometric-transversals-expanded.pdf#page=700) |
-| [R17Z](../../docs/results.md#r17z) | 手册第 7 问的任意固定维数切割 | [17.4](geometric-transversals.pdf#page=445) | [17.4](geometric-transversals-expanded.pdf#page=711) |
-| [R17A](../../docs/results.md#r17a) | 带权切割与指定标记 | [17.5](geometric-transversals.pdf#page=448) | [17.5](geometric-transversals-expanded.pdf#page=722) |
-| [R17P](../../docs/results.md#r17p) | 有序支撑族与保留标记 | [17.6](geometric-transversals.pdf#page=449) | [17.6](geometric-transversals-expanded.pdf#page=724) |
-| [R19C](../../docs/results.md#r19c) | 平面无向预算判定的强 NP 完全性 | [19.5](geometric-transversals.pdf#page=462) | [19.5](geometric-transversals-expanded.pdf#page=738) |
-| [R19CP](../../docs/results.md#r19cp) | 定理 19.5 的严格一般位置部分 | [印刷页 461](geometric-transversals.pdf#page=468) | [印刷页 737](geometric-transversals-expanded.pdf#page=744) |
-| [R19J](../../docs/results.md#r19j) | 欧氏平面联合交换 | [19.12](geometric-transversals.pdf#page=473) | [19.12](geometric-transversals-expanded.pdf#page=751) |
-| [R19O](../../docs/results.md#r19o) | 圆周上的两行判据 | [19.15](geometric-transversals.pdf#page=477) | [19.15](geometric-transversals-expanded.pdf#page=755) |
-| [R19K](../../docs/results.md#r19k) | 少量内点与带符号费用 | [19.17](geometric-transversals.pdf#page=478) | [19.17](geometric-transversals-expanded.pdf#page=756) |
-| [R19Z](../../docs/results.md#r19z) | 无交松弛的价格与强制分母 | [19.19](geometric-transversals.pdf#page=480) | [19.19](geometric-transversals-expanded.pdf#page=758) |
-| [R19U](../../docs/results.md#r19u) | 薄环的整数与分数单价 | [19.20](geometric-transversals.pdf#page=482) | [19.20](geometric-transversals-expanded.pdf#page=760) |
-| [R19W](../../docs/results.md#r19w) | 任意层的严格增强 | [19.21](geometric-transversals.pdf#page=483) | [19.21](geometric-transversals-expanded.pdf#page=761) |
-| [R19CL](../../docs/results.md#r19cl) | 按欧氏总长度计费的无交代价 | [19.22](geometric-transversals.pdf#page=484) | [19.22](geometric-transversals-expanded.pdf#page=762) |
-| [R19X](../../docs/results.md#r19x) | 同一分配下的双预算 | [19.28](geometric-transversals.pdf#page=494) | [19.28](geometric-transversals-expanded.pdf#page=774) |
-| [R19OV](../../docs/results.md#r19ov) | 按序访问的转向预算 | [19.29](geometric-transversals.pdf#page=495) | [19.29](geometric-transversals-expanded.pdf#page=775) |
-| [R19E](../../docs/results.md#r19e) | 高于最小树价格的参数 | [19.30](geometric-transversals.pdf#page=497) | [19.30](geometric-transversals-expanded.pdf#page=778) |
-| [R19D](../../docs/results.md#r19d) | 双曲圆盘的直接算法 | [19.32](geometric-transversals.pdf#page=501) | [19.32](geometric-transversals-expanded.pdf#page=786) |
-| [R19P](../../docs/results.md#r19p) | 有向预算的维数参数与形式化范围 | [19.34](geometric-transversals.pdf#page=504) | [19.34](geometric-transversals-expanded.pdf#page=789) |
-| [R19PD](../../docs/results.md#r19pd) | 三种预算的维数参数与近似间隙 | [19.34](geometric-transversals.pdf#page=504) | [19.34](geometric-transversals-expanded.pdf#page=789) |
-| [R19I](../../docs/results.md#r19i) | 单源首步表的实现维数 | [19.35](geometric-transversals.pdf#page=506) | [19.35](geometric-transversals-expanded.pdf#page=791) |
-| [R19V](../../docs/results.md#r19v) | 同一输入上的三种预算 | [19.37](geometric-transversals.pdf#page=508) | [19.37](geometric-transversals-expanded.pdf#page=793) |
-| [R19Q](../../docs/results.md#r19q) | 平方边价与全异距 | [19.38](geometric-transversals.pdf#page=509) | [19.38](geometric-transversals-expanded.pdf#page=794) |
-| [R19N](../../docs/results.md#r19n) | 解数与扩展复杂性 | [19.40](geometric-transversals.pdf#page=511) | [19.40](geometric-transversals-expanded.pdf#page=796) |
-| [R19F](../../docs/results.md#r19f) | 匹配面维数的最小下降 | [19.41](geometric-transversals.pdf#page=512) | [19.41](geometric-transversals-expanded.pdf#page=797) |
-| [R19Y](../../docs/results.md#r19y) | 匹配扩展与轮缘交替段 | [19.42](geometric-transversals.pdf#page=513) | [19.42](geometric-transversals-expanded.pdf#page=798) |
-| [R19YC](../../docs/results.md#r19yc) | 轮图的完美匹配计数 | [19.45](geometric-transversals.pdf#page=515) | [19.45](geometric-transversals-expanded.pdf#page=800) |
-| [R19FP](../../docs/results.md#r19fp) | 自由放置的最少新增匹配对数 | [19.47](geometric-transversals.pdf#page=517) | [19.47](geometric-transversals-expanded.pdf#page=802) |
-| [R19L](../../docs/results.md#r19l) | 单奇圈与两条三角形割的分母谱 | [19.48](geometric-transversals.pdf#page=519) | [19.48](geometric-transversals-expanded.pdf#page=804) |
-| [R19S](../../docs/results.md#r19s) | 所有合法切分的显式代表下界 | [19.49](geometric-transversals.pdf#page=521) | [19.49](geometric-transversals-expanded.pdf#page=807) |
-| [RA4](../../docs/results.md#ra4) | 对数围长的零残差判定 | [A.6](geometric-transversals.pdf#page=538) | [A.6](geometric-transversals-expanded.pdf#page=823) |
-| [RAL](../../docs/results.md#ral) | 固定重量的连通归约与随机间隙 | [A.7](geometric-transversals.pdf#page=538) | [A.7](geometric-transversals-expanded.pdf#page=823) |
-| [RAP](../../docs/results.md#rap) | 全表精准计数的局部延拓 | [A.13](geometric-transversals.pdf#page=545) | [A.13](geometric-transversals-expanded.pdf#page=832) |
-| [RAR](../../docs/results.md#rar) | 最小覆盖与两个计数预算 | [A.14](geometric-transversals.pdf#page=546) | [A.14](geometric-transversals-expanded.pdf#page=832) |
+| [R02Q](../../docs/results.md#r02q) | 三维单位球的有限查询预算 | [2.1](geometric-transversals.pdf#page=24) | [2.1](geometric-transversals-expanded.pdf#page=24) |
+| [R02M](../../docs/results.md#r02m) | 球的光滑运动与准解析边界 | [2.4](geometric-transversals.pdf#page=27) | [2.4](geometric-transversals-expanded.pdf#page=30) |
+| [R03N](../../docs/results.md#r03n) | 手册第 9 问的两种数量假设 | [3.3](geometric-transversals.pdf#page=41) | [3.3](geometric-transversals-expanded.pdf#page=47) |
+| [R03I](../../docs/results.md#r03i) | 相对近似的谱判据 | [3.6](geometric-transversals.pdf#page=44) | [3.6](geometric-transversals-expanded.pdf#page=51) |
+| [R04P](../../docs/results.md#r04p) | 七对等宽三次窗口 | [4.8](geometric-transversals.pdf#page=62) | [4.8](geometric-transversals-expanded.pdf#page=73) |
+| [R04A](../../docs/results.md#r04a) | 三次窗口的渐近配对下界 | [4.9](geometric-transversals.pdf#page=62) | [4.9](geometric-transversals-expanded.pdf#page=73) |
+| [R04D](../../docs/results.md#r04d) | 固定平移的数域次数 | [4.10](geometric-transversals.pdf#page=63) | [4.10](geometric-transversals-expanded.pdf#page=75) |
+| [R04Y](../../docs/results.md#r04y) | 三次负瓣辨识与四次反例 | [4.12](geometric-transversals.pdf#page=65) | [4.12](geometric-transversals-expanded.pdf#page=77) |
+| [R04M](../../docs/results.md#r04m) | 整轴三次词最大长度至 25 个字母 | [4.15](geometric-transversals.pdf#page=68) | [4.15](geometric-transversals-expanded.pdf#page=80) |
+| [R05T](../../docs/results.md#r05t) | 二点门槛的双比例临界商及其上下界 | [5.6](geometric-transversals.pdf#page=87) | [5.6](geometric-transversals-expanded.pdf#page=100) |
+| [R06B](../../docs/results.md#r06b) | 任意点对密度的矩形选择 | [6.1](geometric-transversals.pdf#page=99) | [6.1](geometric-transversals-expanded.pdf#page=140) |
+| [R06S](../../docs/results.md#r06s) | 拐角阶梯的弱网 | [6.2](geometric-transversals.pdf#page=100) | [6.2](geometric-transversals-expanded.pdf#page=141) |
+| [R06P](../../docs/results.md#r06p) | 手册第 2 问的平面一般界 | [6.3](geometric-transversals.pdf#page=101) | [6.3](geometric-transversals-expanded.pdf#page=142) |
+| [R06DP](../../docs/results.md#r06dp) | 半平面深度装填与刺点数的比较 | [6.4](geometric-transversals.pdf#page=102) | [6.4](geometric-transversals-expanded.pdf#page=143) |
+| [R06DX](../../docs/results.md#r06dx) | 主幂与稀疏凹链深度条件的等价性 | [6.8](geometric-transversals.pdf#page=116) | [6.8](geometric-transversals-expanded.pdf#page=177) |
+| [R06C](../../docs/results.md#r06c) | 排列耦合的递归分块类 | [6.11](geometric-transversals.pdf#page=118) | [6.11](geometric-transversals-expanded.pdf#page=187) |
+| [R06D](../../docs/results.md#r06d) | 方格点数上界与小面积部分 | [6.13](geometric-transversals.pdf#page=120) | [6.13](geometric-transversals-expanded.pdf#page=192) |
+| [R06W](../../docs/results.md#r06w) | 三维一般凸集弱网 | [6.15](geometric-transversals.pdf#page=123) | [6.15](geometric-transversals-expanded.pdf#page=196) |
+| [R06G](../../docs/results.md#r06g) | 取整行与一般凸集的维数下界 | [6.17](geometric-transversals.pdf#page=128) | [6.17](geometric-transversals-expanded.pdf#page=204) |
+| [R06U](../../docs/results.md#r06u) | 六维起的一般上界 | [6.18](geometric-transversals.pdf#page=129) | [6.18](geometric-transversals-expanded.pdf#page=211) |
+| [R06A](../../docs/results.md#r06a) | 五维的有条件近三次上界 | [6.19](geometric-transversals.pdf#page=130) | [6.19](geometric-transversals-expanded.pdf#page=231) |
+| [R06I](../../docs/results.md#r06i) | 可变三维支撑与原子逆推 | [6.25](geometric-transversals.pdf#page=135) | [6.25](geometric-transversals-expanded.pdf#page=241) |
+| [R06E](../../docs/results.md#r06e) | 平面单位距离与五维受限弱网 | [6.29](geometric-transversals.pdf#page=138) | [6.29](geometric-transversals-expanded.pdf#page=246) |
+| [R06Z](../../docs/results.md#r06z) | 加权零矩形与逐行覆盖 | [6.32](geometric-transversals.pdf#page=143) | [6.32](geometric-transversals-expanded.pdf#page=251) |
+| [R06AC](../../docs/results.md#r06ac) | 同一格点表在二次映射前后 | [6.33](geometric-transversals.pdf#page=145) | [6.33](geometric-transversals-expanded.pdf#page=261) |
+| [R07L](../../docs/results.md#r07l) | 五点遗漏的两个锐局部判据 | [7.2](geometric-transversals.pdf#page=155) | [7.11](geometric-transversals-expanded.pdf#page=285) |
+| [R07T](../../docs/results.md#r07t) | 十点最多十九条 | [7.5](geometric-transversals.pdf#page=157) | [7.15](geometric-transversals-expanded.pdf#page=289) |
+| [R07P](../../docs/results.md#r07p) | 整张切换前缀表 | [7.6](geometric-transversals.pdf#page=161) | [7.16](geometric-transversals-expanded.pdf#page=293) |
+| [X135](../../docs/results.md#x135) | 135 点上两种最优值 | [7.9](geometric-transversals.pdf#page=165) | [7.19](geometric-transversals-expanded.pdf#page=297) |
+| [R10C](../../docs/results.md#r10c) | 列与路径乘积的深度分界 | [10.7](geometric-transversals.pdf#page=200) | [10.9](geometric-transversals-expanded.pdf#page=342) |
+| [R10R](../../docs/results.md#r10r) | 半径谱及其端点 | [10.10](geometric-transversals.pdf#page=202) | [10.14](geometric-transversals-expanded.pdf#page=350) |
+| [R10P](../../docs/results.md#r10p) | 一条点列的全门槛增长律 | [10.15](geometric-transversals.pdf#page=206) | [10.19](geometric-transversals-expanded.pdf#page=355) |
+| [R10E](../../docs/results.md#r10e) | 凸体边界密度与期望代价 | [10.23](geometric-transversals.pdf#page=213) | [10.30](geometric-transversals-expanded.pdf#page=377) |
+| [R10G](../../docs/results.md#r10g) | 半径变化时的多面体与光滑凸体 | [10.24](geometric-transversals.pdf#page=213) | [10.31](geometric-transversals-expanded.pdf#page=379) |
+| [R10N](../../docs/results.md#r10n) | 高斯样本 | [10.25](geometric-transversals.pdf#page=214) | [10.32](geometric-transversals-expanded.pdf#page=382) |
+| [R10K](../../docs/results.md#r10k) | 全格点上的任意半径表 | [10.26](geometric-transversals.pdf#page=214) | [10.33](geometric-transversals-expanded.pdf#page=383) |
+| [R10J](../../docs/results.md#r10j) | 格内扰动与确定性实现 | [10.27](geometric-transversals.pdf#page=215) | [10.34](geometric-transversals-expanded.pdf#page=384) |
+| [R10B](../../docs/results.md#r10b) | 手册第 8 问的球频率紧阶 | [10.28](geometric-transversals.pdf#page=216) | [10.35](geometric-transversals-expanded.pdf#page=385) |
+| [R10F](../../docs/results.md#r10f) | 从近似代价反推支撑平直性 | [10.34](geometric-transversals.pdf#page=222) | [10.41](geometric-transversals-expanded.pdf#page=393) |
+| [R11U](../../docs/results.md#r11u) | 直纹面 | [11.7](geometric-transversals.pdf#page=230) | [11.9](geometric-transversals-expanded.pdf#page=411) |
+| [R11P](../../docs/results.md#r11p) | 两条移动方程 | [11.11](geometric-transversals.pdf#page=232) | [11.13](geometric-transversals-expanded.pdf#page=416) |
+| [R11F](../../docs/results.md#r11f) | 有界片数覆盖 | [11.12](geometric-transversals.pdf#page=232) | [11.14](geometric-transversals-expanded.pdf#page=416) |
+| [R11D](../../docs/results.md#r11d) | 2 至 13 条方程逐点分档 | [11.13](geometric-transversals.pdf#page=232) | [11.15](geometric-transversals-expanded.pdf#page=416) |
+| [R11L](../../docs/results.md#r11l) | 四管覆盖 | [11.14](geometric-transversals.pdf#page=234) | [11.16](geometric-transversals-expanded.pdf#page=429) |
+| [R11N](../../docs/results.md#r11n) | 平均残差与数值秩 | [11.15](geometric-transversals.pdf#page=236) | [11.17](geometric-transversals-expanded.pdf#page=431) |
+| [R11J](../../docs/results.md#r11j) | 配对投影与第二奇异值 | [11.16](geometric-transversals.pdf#page=237) | [11.18](geometric-transversals-expanded.pdf#page=432) |
+| [R11V](../../docs/results.md#r11v) | 原始三维球的平方距离间隔 | [11.17](geometric-transversals.pdf#page=238) | [11.19](geometric-transversals-expanded.pdf#page=433) |
+| [R11G](../../docs/results.md#r11g) | 平均残差下的增长阶 | [11.18](geometric-transversals.pdf#page=239) | [11.20](geometric-transversals-expanded.pdf#page=434) |
+| [R11DG](../../docs/results.md#r11dg) | 四面体数位临界底数 | [11.23](geometric-transversals.pdf#page=243) | [11.28](geometric-transversals-expanded.pdf#page=452) |
+| [R11PC](../../docs/results.md#r11pc) | 私有块平方净空 | [11.29](geometric-transversals.pdf#page=248) | [11.34](geometric-transversals-expanded.pdf#page=463) |
+| [R11K](../../docs/results.md#r11k) | 半径表与双直径 | [11.30](geometric-transversals.pdf#page=249) | [11.35](geometric-transversals-expanded.pdf#page=464) |
+| [R11MC](../../docs/results.md#r11mc) | 无净空球冠内的半径窗口 | [11.35](geometric-transversals.pdf#page=253) | [11.40](geometric-transversals-expanded.pdf#page=473) |
+| [R12Z](../../docs/results.md#r12z) | 固定样本量与同时损失 | [12.4](geometric-transversals.pdf#page=273) | [12.4](geometric-transversals-expanded.pdf#page=518) |
+| [R12O](../../docs/results.md#r12o) | 临界曲线的逆向要求 | [12.7](geometric-transversals.pdf#page=277) | [12.7](geometric-transversals-expanded.pdf#page=522) |
+| [R12B2](../../docs/results.md#r12b2) | 分离块与分离前缀 | [12.8](geometric-transversals.pdf#page=277) | [12.8](geometric-transversals-expanded.pdf#page=523) |
+| [R12K](../../docs/results.md#r12k) | 球冠指定查询的存储紧阶 | [12.13](geometric-transversals.pdf#page=282) | [12.13](geometric-transversals-expanded.pdf#page=528) |
+| [R12J](../../docs/results.md#r12j) | 多主层对齐的临界联合保证 | [12.16](geometric-transversals.pdf#page=284) | [12.16](geometric-transversals-expanded.pdf#page=530) |
+| [R12N](../../docs/results.md#r12n) | 共同次序的全整数窗口 | [12.17](geometric-transversals.pdf#page=285) | [12.17](geometric-transversals-expanded.pdf#page=531) |
+| [R12Y](../../docs/results.md#r12y) | 双偏移的相位变化 | [12.19](geometric-transversals.pdf#page=286) | [12.19](geometric-transversals-expanded.pdf#page=534) |
+| [R12LP](../../docs/results.md#r12lp) | 多项式区间的联合近似 | [12.21](geometric-transversals.pdf#page=288) | [12.21](geometric-transversals-expanded.pdf#page=536) |
+| [R13F](../../docs/results.md#r13f) | 同面点对极值的有限修正 | [13.4](geometric-transversals.pdf#page=317) | [13.4](geometric-transversals-expanded.pdf#page=596) |
+| [R13I](../../docs/results.md#r13i) | 分叉模型的最优首项 | [13.6](geometric-transversals.pdf#page=322) | [13.7](geometric-transversals-expanded.pdf#page=611) |
+| [R14M](../../docs/results.md#r14m) | 模关联预测与算术结构 | [14.11](geometric-transversals.pdf#page=337) | [14.11](geometric-transversals-expanded.pdf#page=630) |
+| [R15F](../../docs/results.md#r15f) | 同一数据库的严格比较频率 | [15.14](geometric-transversals.pdf#page=354) | [15.14](geometric-transversals-expanded.pdf#page=652) |
+| [R15H](../../docs/results.md#r15h) | 首次计分的额外存储 | [15.18](geometric-transversals.pdf#page=359) | [15.18](geometric-transversals-expanded.pdf#page=657) |
+| [R15D](../../docs/results.md#r15d) | 电导变化下严格可达的参数窗口 | [15.19](geometric-transversals.pdf#page=360) | [15.19](geometric-transversals-expanded.pdf#page=658) |
+| [R15B](../../docs/results.md#r15b) | 整数电导的严格下降判定 | [15.20](geometric-transversals.pdf#page=362) | [15.20](geometric-transversals-expanded.pdf#page=660) |
+| [R16I](../../docs/results.md#r16i) | 近极值导航间隙 | [16.3](geometric-transversals.pdf#page=383) | [16.3](geometric-transversals-expanded.pdf#page=682) |
+| [R17K](../../docs/results.md#r17k) | 三点帽与加权线段深度 | [17.2](geometric-transversals.pdf#page=392) | [17.2](geometric-transversals-expanded.pdf#page=693) |
+| [R17Z](../../docs/results.md#r17z) | 手册第 7 问的任意固定维数切割 | [17.4](geometric-transversals.pdf#page=402) | [17.4](geometric-transversals-expanded.pdf#page=704) |
+| [R17A](../../docs/results.md#r17a) | 带权切割与指定标记 | [17.5](geometric-transversals.pdf#page=405) | [17.5](geometric-transversals-expanded.pdf#page=715) |
+| [R17P](../../docs/results.md#r17p) | 有序支撑族与保留标记 | [17.6](geometric-transversals.pdf#page=406) | [17.6](geometric-transversals-expanded.pdf#page=717) |
+| [R19C](../../docs/results.md#r19c) | 平面无向预算判定的强 NP 完全性 | [19.5](geometric-transversals.pdf#page=419) | [19.5](geometric-transversals-expanded.pdf#page=731) |
+| [R19CP](../../docs/results.md#r19cp) | 定理 19.5 的严格一般位置部分 | [印刷页 416](geometric-transversals.pdf#page=423) | [印刷页 728](geometric-transversals-expanded.pdf#page=735) |
+| [R19J](../../docs/results.md#r19j) | 欧氏平面联合交换 | [19.12](geometric-transversals.pdf#page=428) | [19.12](geometric-transversals-expanded.pdf#page=740) |
+| [R19O](../../docs/results.md#r19o) | 圆周上的两行判据 | [19.15](geometric-transversals.pdf#page=431) | [19.15](geometric-transversals-expanded.pdf#page=744) |
+| [R19K](../../docs/results.md#r19k) | 少量内点与带符号费用 | [19.17](geometric-transversals.pdf#page=432) | [19.17](geometric-transversals-expanded.pdf#page=745) |
+| [R19Z](../../docs/results.md#r19z) | 无交松弛的价格与强制分母 | [19.19](geometric-transversals.pdf#page=435) | [19.19](geometric-transversals-expanded.pdf#page=748) |
+| [R19U](../../docs/results.md#r19u) | 薄环的整数与分数单价 | [19.20](geometric-transversals.pdf#page=437) | [19.20](geometric-transversals-expanded.pdf#page=750) |
+| [R19W](../../docs/results.md#r19w) | 任意层的严格增强 | [19.21](geometric-transversals.pdf#page=437) | [19.21](geometric-transversals-expanded.pdf#page=751) |
+| [R19CL](../../docs/results.md#r19cl) | 按欧氏总长度计费的无交代价 | [19.22](geometric-transversals.pdf#page=438) | [19.22](geometric-transversals-expanded.pdf#page=752) |
+| [R19X](../../docs/results.md#r19x) | 同一分配下的双预算 | [19.28](geometric-transversals.pdf#page=448) | [19.28](geometric-transversals-expanded.pdf#page=764) |
+| [R19OV](../../docs/results.md#r19ov) | 按序访问的转向预算 | [19.29](geometric-transversals.pdf#page=449) | [19.29](geometric-transversals-expanded.pdf#page=765) |
+| [R19E](../../docs/results.md#r19e) | 高于最小树价格的参数 | [19.30](geometric-transversals.pdf#page=451) | [19.30](geometric-transversals-expanded.pdf#page=768) |
+| [R19D](../../docs/results.md#r19d) | 双曲圆盘的直接算法 | [19.32](geometric-transversals.pdf#page=455) | [19.32](geometric-transversals-expanded.pdf#page=775) |
+| [R19P](../../docs/results.md#r19p) | 有向预算的维数参数与形式化范围 | [19.34](geometric-transversals.pdf#page=458) | [19.34](geometric-transversals-expanded.pdf#page=778) |
+| [R19PD](../../docs/results.md#r19pd) | 三种预算的维数参数与近似间隙 | [19.34](geometric-transversals.pdf#page=458) | [19.34](geometric-transversals-expanded.pdf#page=778) |
+| [R19I](../../docs/results.md#r19i) | 单源首步表的实现维数 | [19.35](geometric-transversals.pdf#page=460) | [19.35](geometric-transversals-expanded.pdf#page=781) |
+| [R19V](../../docs/results.md#r19v) | 同一输入上的三种预算 | [19.37](geometric-transversals.pdf#page=462) | [19.37](geometric-transversals-expanded.pdf#page=782) |
+| [R19Q](../../docs/results.md#r19q) | 平方边价与全异距 | [19.38](geometric-transversals.pdf#page=463) | [19.38](geometric-transversals-expanded.pdf#page=784) |
+| [R19N](../../docs/results.md#r19n) | 解数与扩展复杂性 | [19.40](geometric-transversals.pdf#page=465) | [19.40](geometric-transversals-expanded.pdf#page=786) |
+| [R19F](../../docs/results.md#r19f) | 匹配面维数的最小下降 | [19.41](geometric-transversals.pdf#page=466) | [19.41](geometric-transversals-expanded.pdf#page=787) |
+| [R19Y](../../docs/results.md#r19y) | 匹配扩展与轮缘交替段 | [19.42](geometric-transversals.pdf#page=467) | [19.42](geometric-transversals-expanded.pdf#page=788) |
+| [R19YC](../../docs/results.md#r19yc) | 轮图的完美匹配计数 | [19.45](geometric-transversals.pdf#page=469) | [19.45](geometric-transversals-expanded.pdf#page=789) |
+| [R19FP](../../docs/results.md#r19fp) | 自由放置的最少新增匹配对数 | [19.47](geometric-transversals.pdf#page=470) | [19.47](geometric-transversals-expanded.pdf#page=791) |
+| [R19L](../../docs/results.md#r19l) | 单奇圈与两条三角形割的分母谱 | [19.48](geometric-transversals.pdf#page=471) | [19.48](geometric-transversals-expanded.pdf#page=793) |
+| [R19S](../../docs/results.md#r19s) | 所有合法切分的显式代表下界 | [19.49](geometric-transversals.pdf#page=474) | [19.49](geometric-transversals-expanded.pdf#page=796) |
+| [RA4](../../docs/results.md#ra4) | 对数围长的零残差判定 | [A.6](geometric-transversals.pdf#page=488) | [A.6](geometric-transversals-expanded.pdf#page=811) |
+| [RAL](../../docs/results.md#ral) | 固定重量的连通归约与随机间隙 | [A.7](geometric-transversals.pdf#page=489) | [A.7](geometric-transversals-expanded.pdf#page=812) |
+| [RAP](../../docs/results.md#rap) | 全表精准计数的局部延拓 | [A.13](geometric-transversals.pdf#page=496) | [A.13](geometric-transversals-expanded.pdf#page=820) |
+| [RAR](../../docs/results.md#rar) | 最小覆盖与两个计数预算 | [A.14](geometric-transversals.pdf#page=497) | [A.14](geometric-transversals-expanded.pdf#page=821) |
 
 定理 19.5 对两种整数输入分别计价。[原装配](../../notes/137_planar_undirected_half_charges.md)允许平局，利用非指定跨界边的半价分摊同时求得整数费用 B₀ − α(G) 与分数费用 B₀ − n/2。[端口构造](chapters/19-distinct.tex)消去平局、三点共线和四点共圆，整数费用变成 I₀ + c_turn + B₀ − α(G)。两者均允许交叉。后一构造保留的距离全序还能转到双曲圆盘与指定球冠。[两种价格能否在同一无平局构造上同时算出](../../notes/132_research_frontiers.md#a2)仍是独立问题。
 
@@ -144,7 +170,7 @@ Xu Cao · Wenxuan Xiao · Wenrui Zhao
 
 [复核清单](checks/replay.tsv) 按快照中相对路径记录本次执行的 Python、C++ 程序及其源文件的 SHA-256。C++ 使用 C++20。清单中的核验对象限于给出的算法及证书。附录 B 给出关键数据与复算公式。
 
-第 7 章先给出六点仿射相关证明与十点坐标，得到 6 至 10 点时 H(N,3) = N−3。在本目录执行 [`python -B checks/verify_small_traces.py`](checks/verify_small_traces.py)，可直接从正文读取十点与十五点坐标，用整数行列式核验两组下界和十五点分数最优值所用的分划。十点表另有 [54 个球的 Lean 证书](../../lean/critical/HuaKongLean/Campaigns/Ball3DEpsNet/Lemmas/FrontierBreakthroughs.lean)。
+第 7 章先给出六点仿射相关证明，结合附录 B 的十点坐标，得到 6 至 10 点时 H(N,3) = N−3。在本目录执行 [`python -B checks/verify_small_traces.py`](checks/verify_small_traces.py)，可直接从[附录 B](chapters/appendix-sites.tex)读取十点与十五点坐标，用整数行列式核验两组下界和十五点分数最优值所用的分划。十点表另有 [54 个球的 Lean 证书](../../lean/critical/HuaKongLean/Campaigns/Ball3DEpsNet/Lemmas/FrontierBreakthroughs.lean)。
 
 [十一点定理](../../lean/analysis/EpsNetsAnalysis/Transversals/Remaining/ElevenTheorem.lean)从四维凸独立出发，证明任意三维实点集上 H(N,3) ≤ N−4（N ≥ 11）及 11 至 15 点的五个等式。七个分支的几何赋值与归结均由 Lean 内核检查。首次构建需要 Python 和 Lean 所带的 CaDiCaL，工作区会生成数 GB 的证明缓存。[复算说明](../../lean/analysis/checks/Eleven.md)列出分支规模、命令和证明范围。
 

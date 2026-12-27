@@ -1,0 +1,31 @@
+# B2 研究支线（dot 分支）
+
+[首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
+
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `1b4781f91c26686df7cd78dc18b6e5b34c2d28fc4d3bb6f14d127231d331b478`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 61 批次、781 个批次文件（另有两份历史索引/说明），约 9.95 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+
+## 研究问题与当前状态
+
+B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶判定，固定有理围长系数和固定正比例间隙应分别表述。对原始关联矩阵 A，合法补集的精确零残差等价于二值逐行恰好一个选中（重量 N/3）。全 1 向量给出奇校验仿射原点。若 GF(2) 核维数 d，完全枚举的时间为 2^d poly(N)。因而 d=O(log N) 时是确定性多项式，d=O(log² N) 时是确定性准多项式；条件必须对输入保证。一般高围长输入目前的已证确定性精确上界仍是 2^{O(N/log N)} poly(N)，不等于准多项式。
+
+**尚未证明** NP⊆BPTIME(n^{O(log n)}) 或 NP⊆BPP；以下不计入 main 的正式断言表，也不作为专著新定理或发布版声明。
+
+## 按研究方向读
+
+| 方向 | 目前已有的限定结论 | 证据入口 |
+| --- | --- | --- |
+| 随机高围长模型 | 单一植入精确解族、无植入固定间隙 NO 族，分别经修复保持 O(log N) GF(2) 核；有独立审计。输入模型高概率成立，求解器确定性；不是任意 NP 归约。 | [单一植入](../dot-research/np-bpp/2026-12-27T1440Z/proofs/graph-audit-native-random-single-planted-exact-cover-uniqueness-near-target-entropy-rank-light-loggirth-blind-poly-20261227-proof.md) · [固定间隙 NO](../dot-research/np-bpp/2026-12-27T1440Z/proofs/graph-audit-native-random-unplanted-fixedgap-NO-rank-light-loggirth-paired-unique-planted-blind-poly-distinction-20261227-proof.md) |
+| 归约与核压缩的边界 | Petrank 有界 3DM 间隙的线性规模 B2 底座；三套对偶覆盖两种结果均可能。逐子句私有辅助变量的仿射包络会保留线性维数，阻碍直接核压缩。 | [归约底座](../dot-research/np-bpp/2026-12-27T1420Z/proofs/graph-audit-native-Petrank-exact-once-gap3DM-tripartite-subdivision-three-port-zero-cubic-connected-base-compiler-loggirth-composition-20261227-proof.md) · [秩障碍](../dot-research/np-bpp/2026-12-27T1440Z/proofs/graph-audit-native-local-clause-gadget-affine-hull-parity-rank-obstruction-canonical-codewords-shared-coupling-20261227-proof.md) |
+| 原生秩分解与奇偶改进 | 固定 N1836 真实控制：所有者环约束矩阵秩 298、零度 219，146 个列 matroid 分块，最大 min(秩,零度)=6，合法误差 285→110；必须合并后 89 块、38/66 物理域兼容，仍非全局精确。 | [分块证明与记录](../dot-research/np-bpp/2026-12-27T1432Z/proofs/c4-benign-native-primal-owner-syndrome-actual-fundamental-matroid-components-min-rank-nullity-factor-character-CE-nonbasis-witness-modulator-N1836-control-20261227-proof.md) · [必要合并](../dot-research/np-bpp/2026-12-27T1444Z/proofs/c4-benign-native-primal-owner-block-phase-gauge-forced-fusion-and-radius1-constant-witness-15ary-coarsening-exact-acquisition-N1836-proof-20261227.md) · [原生环路回收](../dot-research/np-bpp/2026-12-27T1516Z/proofs/c4-benign-native-primal-actual-odd-kernel-circuit-pair-XOR-component-closure-boundary-rank-random-exposure-global-minimum-certificate-N9-proof-20261227.md) |
+| 全局存在性约束 | 最近多数的真目标可选出满足真实专属子句条件与全变量真匹配的代表（仅存在性），旧 NAE 伪点被排除；仍未证明低残差普适。 | [联合规范化](../dot-research/np-bpp/2026-12-27T1500Z/proofs/B2-native-source-actual-joint-nearest-majority-canonical-unique-minority-match-provider-flow-phase-profile-and-local-optimal-chart-NAE-universal-exclusion-proof-20261227.md) · [原目标矩约束](../dot-research/np-bpp/2026-12-27T1440Z/proofs/B2-native-source-actual-global-quadratic-signed-hybrid-action-LP-conditional-matching-provider-pair-chart-NAE-feasible-prefix-barrier-proof-20261227.md) |
+| 局部菜单与非局部组合 | 真实分区的行覆盖 matroid 联合/收缩、实际匹配、门电路回收与割证书在可验证条件下精确保持存在性或目标值。 | [matroid 模块](../dot-research/np-bpp/2026-12-27T1452Z/proofs/c3-source-actual-row-coverage-matroid-union-contraction-exact-compositional-module-circuit-projected-clauses-20261227-proof.md) · [真实电路回收](../dot-research/np-bpp/2026-12-27T1500Z/proofs/B2-ordinary-source-actual-global-acyclic-functional-gate-consistency-retraction-reachable-exterior-loss-charge-unweighted-exact5-fanoutone-highwidth-20261227-proof.md) |
+| 整数重建 | 饱和有符号行格、偶数类配对时可精确重建，非任意源。 | [整数格精确条件](../dot-research/np-bpp/2026-12-27T1516Z/proofs/b2_native_actual_source_saturated_signed_row_count_lattice_dual_normal_pairing_exact_NAE_raw_connected_balanced_cubic_macrograph_fullrank_linear_lean_family_20261227-proof.md) |
+| 难源对照 | 固定 SATLIB ID0 编译后 7194 三元组，颜色变动秩 873，固定局部替代库仅去 21、余 852；未作任意解/NO 断言。 | [固定证据与范围](../dot-research/np-bpp/2026-12-27T1500Z/proofs/graph-audit-source-Petrank-3DM-fixed-ID0-actual-projection-local-recourse-stabilizer-bank-measured-residual-rank-20261227-proof.md) |
+
+## 证据与核验
+
+- [所有证明记录](../notes/dot-b2/proof-index.tsv)按主题标签、批次和原始路径列出。标签用于查阅，并不表示已完成或经过最终审定。
+- [实验、输入与结果索引](../experiments/b2_dot_20261227/replay-index.tsv)保持脚本和相应实际行数据的名字；[61 批次目录](../experiments/b2_dot_20261227/batches.md)分别列出原始批次 README、校验文件。
+- [仓库完整文件清单](b2-dot-manifest.tsv)为本次 Git 快照（路径、大小、Git blob SHA-256）；每个原始批次另有内容 SHA256SUMS。研究证明的独立审查、失败/UNKNOWN、构造假设和有限对照在相应原件中说明。
+
+后续新增的原始研究批次继续保存在 dot 分支原档案路径；整理时只更新支线索引，不影响 main 的正式编号与出版边界。

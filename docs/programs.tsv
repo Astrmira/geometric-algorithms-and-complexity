@@ -33,7 +33,7 @@ E31	二元网格有限深度的关联及候选网	Finite depths of the binary gr
 N43	补充核查 51 点和 115 点两个样本的局部球、块间球与局部网	Additional local nets and within-block and between-block balls on the two samples of 51 and 115 sites
 N114	直接读取附录 B 的两轮帐篷、斜坡和深度权重，对 K=6 至 12 复算全部 Bernstein 系数上界	Both rounds of tent, ramp and depth weights from Appendix B, with exact Bernstein bounds for K from 6 to 12
 N135	笔记 135 的原始归约图在源图 K₄ 上的 1,022 个变量划分、256 个抽取的切分与 3,700 个条件最优值	Formula reduction on K4 with 1,022 variable assignments to sides, 256 sampled splits and 3,700 conditional optima
-N07	读取第 7 章十点与十五点坐标，核对球迹覆盖与十五点分划	Exact ball traces on the ten and fifteen sites in Chapter 7, coverage of the relevant subsets and the partition of the fifteen sites
+N07	从附录 B 读取第 7 章十点与十五点坐标，核对球迹覆盖与十五点分划	Exact ball traces on the ten and fifteen sites of Chapter 7 using the coordinates in Appendix B, coverage of the relevant subsets and the partition of the fifteen sites
 F00	对照固定提交与离线源包，核对 2,428 份原文件和 1,360 项增量	Check 2,428 original files and the 1,360-file change list against the pinned Git objects
 F07	复算外部证书、符号对照、七缺口、有限分组与图同构类。完整重放参数见复核说明	Recompute sign controls, seven holes, partitions, and graph catalogues with the indicated options
 F07A	独立重算四组有理应力和坐标误差 51 的上界，逐个整数核对形式证书	Recompute the four rational stresses for coordinate errors up to 51 and compare all integers with the formal certificates
@@ -95,4 +95,14 @@ H2S	双向割线切分、低度修剪与七点标架	Two secant cuts, degree pru
 H2T	方向与截距秩、变分条件、抽样和跨段横距	Slope and intercept ranks, variational inequalities, sampling and horizontal separation
 H2U	高度前缀与退化梯形、两种坐标下的单侧方向	Height prefixes, degenerate trapezoids and one-sided directions in two charts
 H2V	秩块阈值、参数树标记与对偶切分的两侧规模	Rank thresholds, marks on parameter trees and side counts in a dual cut
+H2LC	三角形抽样、共同邻居和重格计数	Triangle sampling, common neighbors and dense cells
+H2CB	压缩后的关联重数、代表点与秩块	Incidence multiplicities, representatives and rank blocks
+H2LK	局部核、稠密集分割与种子费用	Local kernels, dense subgraphs and seed costs
+H2MW	边权下限和短行矩阵的核	Weight floors and kernels of short-row matrices
+H2GS	高斯参数的有理区间与低秩碰撞	Rational bounds for Gaussian parameters and low-rank collisions
+H2SG	五项斜率编码、固定前缀和小素数亏秩	Five-term slope codes, fixed prefixes and rank losses at small primes
+H2PF	三种增长因子、前缀费用与下界指数	Three growth factors, prefix costs and the lower-bound exponents
+H2DP	半平面深度、最少删除、极点和抽样截断	Halfplane depths, deletions, extreme points and sampling truncation
+H2IC	整数时刻模型的熵与深度限制	Entropy and depth constraints for integer times
+H2FH	形式形变的卷积系数及局部弧的分离	Series coefficients of formal deformations and separation of local arcs
 H7C	单纯形细分的面偶、标记与放大估计	Facets, marks and amplification in simplex cuttings
