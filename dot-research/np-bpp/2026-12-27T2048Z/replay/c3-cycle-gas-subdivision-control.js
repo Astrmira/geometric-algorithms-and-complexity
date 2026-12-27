@@ -1,0 +1,5 @@
+// Independent subdivision of bidirected triangle, actual two-option functional policy counts.
+function run(){const out=[];for(let L of [2,3]){let adj=[[],[],[]],term=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(i!==j){let prev=i;for(let d=1;d<L;d++){let v=adj.length;adj.push([]);adj[prev].push(v);adj[v].push(-1);term++;prev=v}adj[prev].push(j)}
+const n=adj.length;let noc=0n,even=0n,odd=0n,tilt=0n;let hist={};for(let w=0;w<1<<n;w++){let s=adj.map((a,i)=>a[(w>>i)&1]),seen=new Set(),c=0,ok=true;for(let i=0;i<n;i++){let p=new Map(),v=i;while(v>=0&&!seen.has(v)&&!p.has(v)){p.set(v,p.size);v=s[v]}if(v>=0&&p.has(v)){c++;if((p.size-p.get(v))%2)ok=false}for(const k of p.keys())seen.add(k)}if(c===0)noc++;else if(ok)even++;else odd++;if(ok)tilt+=2n**BigInt(c);hist[c]=(hist[c]||0)+1}
+out.push({L,n,term,policies:1<<n,noc:String(noc),even:String(even),odd:String(odd),tilt:String(tilt),trueZ:String(tilt*2n**BigInt(term)),hist})}return {out,scope:"actual semantic subdivision options, no physical compiler replay"}}
+run()
