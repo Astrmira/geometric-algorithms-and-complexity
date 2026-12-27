@@ -1,0 +1,4 @@
+// Finite odd-cycle binary alternating pencil with no binary nonsingular scalar combination but GF4 reference.
+function run(){const out=[];for(let m of [3,5,7,9]){let binNonsing=0;for(let a=0;a<1<<m;a++){let c=Array.from({length:m},(_,i)=>((a>>i)^(a>>((i+m-1)%m)))&1);if(c.every(Boolean))binNonsing++}let edge=Array.from({length:m},(_,i)=>i%2);edge[m-1]=2;const coeff=edge.map((v,i)=>v^edge[(i+m-1)%m]);if(binNonsing||coeff.some(c=>c===0))throw Error("reference");let inv=c=>c===1?1:c===2?3:2;let relative=[];for(let j=0;j<m;j++)relative.push(coeff.map((c,i)=>(i===j||i===(j+1)%m)?inv(c):0));let distinct=new Set(coeff.map((c,i)=>relative.map(v=>v[i]).join(","))).size;if(distinct!==m)throw Error("blocks");out.push({m,binaryChoices:1<<m,binNonsing,edge,coeff,relativeJointBlocks:distinct,BnewFullRank:2*m})}return {out,scope:"finite scalar-block alternating pencil control; no raw D4 compiler replay or full field descent implementation"}
+}
+run()
