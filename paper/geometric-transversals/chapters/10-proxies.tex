@@ -25,35 +25,15 @@ Write $v=\max(1,\operatorname{VC}(\mathcal T))=O_d(\log(2A))$
 by the growth bound with $j=m$. In a layer $u\le|S|<2u$,
 $u=r,2r,\ldots$, retain a maximal family of representatives
 among the $T$ of size at most $2bu$ at pairwise symmetric
-difference greater than $\eta=au/2$. The packing argument
-of \cite{EzraShallow} gives the following estimate, for which
-we record the dependence on $v$:
+difference greater than $\eta=au/2$. By the
+\hyperref[eq:direct-pack]{sampling calculation for separated traces}
+(see also \cite{EzraShallow}), some restriction to
+$m=\min(N,\ceil{4vN/\eta})$ labels preserves at least a quarter
+of these representatives as distinct traces of size at most
+$8bum/N=O(vb/a)$. The shallow count bounds their original number by
 \[
-         M_u=O_d\left(A\,\frac{vN}{au}
-                           (1+vb/a)^d\right).
+         M_u=O_d\left(A\,\frac{vN}{au}(1+vb/a)^d\right).
 \]
-
-Indeed take a uniform sample of
-$m=\min(N,\lceil8vN/\eta\rceil)$ distinct labels. In expectation
-at least half of the $M_u$ traces remain distinct. To see this
-when $m<N$, weight each projected trace by its multiplicity.
-Join traces at distance one by edges of weight the smaller of
-the two multiplicities. Total edge weight is at most $v M_u$.
-For the unweighted estimate split by the last bit, passing to
-the union and intersection of the two projected families.
-Their dimensions are at most $v$ and $v-1$ respectively, and
-the edges in the last bit number exactly the size of the
-intersection. Induction gives the bound, then sum over integer
-multiplicity levels.
-Expose $m-1$ positions first. A class of size $l$ split into
-$l_0,l_1$ by the last position contributes at least $l_0l_1/l$
-in that coordinate. Its conditional expectation is at least
-$(l-1)\eta/(2N)$ by counting separated pairs. Symmetry bounds
-the expected contribution in this coordinate by $v M_u/m$,
-proving the assertion. At most $M_u/4$ representatives in
-expectation have sample size above $8bum/N$. Counting the
-remaining shallow projections proves the estimate, also when
-$m=N$.
 
 Take one Bernoulli sample at rate
 $\min(1,C\log(2Ab/a)/(ar))$. If this is one we are done.

@@ -29,7 +29,7 @@ Fix one coarse entry, omit its index, and take $N=\floor{cB}$ labels with $R=\fl
 \ifproofdetails
 \input{chapters/03-coarse}
 \else
-For $\delta\le1/2$, two disjoint count intervals on the other labels give failure probability at least $c_1 e^{-C_1\delta^2Np}$ for each fixed sparse prediction rule. A feasible system of real weights has a vertex in a basis of its image, determined by the support and as many tight rows with their sides. Expose only those rows before testing against the others. This permits a union bound without a discretization of weights. For $1/2<\delta<1$ the support must hit every row of mass at least $p$. At $\delta=1$ one instead tests unweighted samples for overestimation. The \derivation{03-coarse}{binomial estimates} prove all three bounds uniformly.
+For $\delta\le1/2$, two disjoint count intervals on the other labels give failure probability at least $c_1 e^{-C_1\delta^2Np}$ for each fixed sparse prediction rule. A feasible system of real weights has a vertex in a basis of its image, determined by the support and as many tight rows with their sides. Expose only those rows before testing against the others. This permits a union bound without a discretization of weights. For $1/2<\delta<1$ the support must hit every row of mass at least $p$. At $\delta=1$ one instead tests unweighted samples for overestimation. The binomial estimates prove all three bounds uniformly.
 \fi
 
 If $b=0$ and $L<1$, put $v=L^{-1/(a+1)}$, $p'=p/v$, $\delta'=\delta v$. Then $(\delta')^2=(p')^{a-1}$ and $\delta\max(p,x)\le\delta'\max(p',x)$. The coarse lower bound gives $\Omega((p')^{-a})=\Omega(B)$ for all accuracies. A maximum needs just its largest entry. At bounded prices a full-set query suffices for the signed assertion when all $\delta_i<1$. At $\delta_i=1$ for every entry, zero weights meet all requirements.
@@ -57,7 +57,7 @@ Take independent Bernoulli-$s$ entries with $s=1/u$. Apply the single-mass estim
 
 Let $Z=H-s\mathbf1\mathbf1^\top$. With high probability all row means $\rho_i$ lie in $[s/2,2s]$, giving the trace by $\sum \rho_i(1-\rho_i)$ as $u\to\infty$. Also $GG^\top\preceq ZZ^\top$. Entries of $ZZ^\top$ have second moments at most $qs^2$ off the diagonal and $qs+q^2s^2$ on it. Hence $\mathbb E_H\operatorname{tr}(Q^2)=O(qs^2)$. For a fixed column of $G$ the entries are independent over rows and bounded in magnitude by one, with second moment $s(1-s)(1-1/q)$. The expected fourth power of its norm is at most $qs+q^2s^2$. Markov's inequality fixes both upper estimates along with the trace and count conditions. For the finitely many remaining $u$ use the identity matrix, enlarging constants.
 \else
-Independent Bernoulli-$1/u$ entries work for large $u$. The \derivation{03-masks}{moment calculation} uses row centering, the single-mass mask estimate at exponent $D$, and the fact that a trace with at most $k$ clones uses at most $k$ distinct sources.
+Independent Bernoulli-$1/u$ entries work for large $u$. The moment calculation uses row centering, the single-mass mask estimate at exponent $D$, and the fact that a trace with at most $k$ clones uses at most $k$ distinct sources.
 \fi
 
 \lead{Combining the masks}
@@ -83,4 +83,4 @@ By Lemma~\ref{lem:random-restriction} and the support count in its application, 
 \]
 Taking $c$ small contradicts the norm lower bound. This proves the joint lower bound in the second regime of Theorem~\ref{thm:common-price}.
 
-\sources{The \frontierdir{relative-crossover}{one-threshold argument} includes halfspace patches for integral $D$ with $\floor{D/2}\le a$. The \frontierdir{relative-real-exponents}{complement construction} gives real exponents and signed weights. The \frontierdir{relative-many-scales}{common ground set} supplies the sum across fine scales.}
+The one-threshold argument includes halfspace patches for integral $D$ with $\floor{D/2}\le a$. The complement construction gives real exponents and signed weights. The common ground set supplies the sum across fine scales.

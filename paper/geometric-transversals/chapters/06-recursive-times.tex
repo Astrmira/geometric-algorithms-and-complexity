@@ -1,24 +1,21 @@
-\heading{The lower bound. Directions sharing the same positions}
+\section{A lower bound from directions sharing positions}\label{sec:plane-lower}
 
-Following the idea of controlling row times in short intervals
-\cite{KellerWeak}, we arrange a product of $N$ labels into rows of $q$
-points in each of $\Theta(q)$ directions. In one direction the rows
-cover a fixed fraction of the labels and their full lines are disjoint.
-The tests will be hulls of all half-rows after projection and a small
-quadratic change. At any point of the plane we mark a few positions
-in each row so that every half-row through that point contains a
-marked position. It suffices to spend $O(q)$ marks in total per point.
-Indeed there are $\Omega(N)$ rows and every row must end with more
-than $q/2$ marks.
+Arrange $N$ labels in rows of $q$ points in each of $\Theta(q)$
+directions, with $\Omega(N/q)$ disjoint rows per direction.
+After projection and a small quadratic change we test the hulls
+of all half-rows. For each point of the plane we mark positions
+whose deletion makes every remaining row hull miss that point.
+This bounds the sum of the row depths there. A total of $O(q)$
+marks per point gives $\Omega(N)$ required points by the deletion
+argument of Proposition~\ref{prop:depth-packing}.
+The uniform fractional cost is at most $2N/q$.
 
-Two pieces of information must survive the projection. We need the
-height of a bent row above its tangent and the slope of that tangent.
-Two injective codes will specify the height and the height divided
-by the leading slope, respectively, up to common scales. A translation
-specifies a digit position at which the row can move. The gain comes
-from using the same translation in several coordinates. We count the
-possible positions first, turn them into times on the line, then
-construct the projection.
+Following the use of short time intervals in \cite{KellerWeak},
+we specify where a row can move by a list of digit positions.
+The same positions will work for several coordinates at once.
+Two codes distinguish the height above a tangent and its ratio
+to the leading slope. It is the cost of making both codes
+injective that determines the logarithms in $G$.
 
 \input{chapters/06-vector-entropy}
 \input{chapters/06-entropy-barrier}

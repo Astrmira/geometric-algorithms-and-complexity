@@ -121,18 +121,17 @@ For example, the interval-switch calculation checks 2356 signs, 8864 subsets and
 
 The exchange construction of Theorem~\ref{thm:polylog} can be checked on two rounds by \file{check_exchange_paths.py} in the three-point directory. The instance has 225 paths, 360 hits and 1620000 strict sign tests including empty positions. The file \file{lower.py} in the same directory checks the eleven-point example and the fifteen-point lower bound.
 
-The accompanying \file{checks/verify_small_traces.py} reads both coordinate tables directly from Chapter~\ref{ch:eleven}. It computes the signs of the affine interpolation residuals by Cramer's rule, with integer arithmetic. The ten-site check covers all 210 four-sets. The fifteen-site check covers all 3003 five-sets and verifies the five disjoint triples giving the fractional optimum. These calculations certify the lower witnesses.
+The accompanying \file{checks/verify_small_traces.py} reads both coordinate tables directly from Section~\ref{app:sites}. It computes the signs of the affine interpolation residuals by Cramer's rule, with integer arithmetic. The ten-site check covers all 210 four-sets. The fifteen-site check covers all 3003 five-sets and verifies the five disjoint triples giving the fractional optimum. These calculations certify the lower witnesses.
 
-For the eleven-site upper bound, compiling \file{upper.cpp} under C++20 and running the enumeration gives the final two rows below. Each row starts with all the survivors of the preceding size. The rightmost zero is the exclusion used in Chapter~\ref{ch:eleven}.
-\begin{center}\small
-\begin{tabular}{@{}rrrrrr@{}}\toprule
-Size & Parents & Regions & Tested & Candidates & Survivors\\\midrule
-10 & 697 & 485786 & 207672 & 45233 & 10069\\
-11 & 10069 & 16025965 & 5414021 & 657736 & 0\\\bottomrule
-\end{tabular}\end{center}
-The independently specified SAT formulation is an alternative verification route. Its search space is different, so the intermediate counts in the table are specific to the C++ enumeration.
+For the eleven-site upper bound, compiling \file{upper.cpp} under
+C++20 gives the \hyperref[app:survivors]{boundary counts} in
+Section~\ref{app:sites}. The rightmost zero is the exclusion
+used in Chapter~\ref{ch:eleven}.
+The independently specified SAT formulation is an alternative verification route. Its search space is different, so the intermediate counts are specific to the C++ enumeration.
 
 Two additional counts illustrate the boundary between existence and optimality. On the specified nineteen-site input \file{nineteen.py} checks 272 strict triples and all 27132 six-subsets. It gives integral cost 14 and fractional cost $19/3$ for that sample. In Chapter~\ref{ch:depth}, the orientation test checks 186820 assignments for a particular construction. The obstruction it finds does not bound all possible source covers.
+
+\input{chapters/calculations}
 
 \section{Sources, replays and independent checks}
 Together the five source collections in \file{checks/} cover 3,765 files in the research subtree. The first archive has three additional files outside this inventory. The program \file{verify_inventory.py} matches the 785 supporting documents to the entries in \file{docs/absorption.tsv}. Its comparison mode checks the archived bytes at the pinned revisions. This is a provenance check. A superseded estimate, an obstruction to a restricted construction and a proof of a theorem have separate entries.
@@ -140,6 +139,14 @@ Together the five source collections in \file{checks/} cover 3,765 files in the 
 For Chapter~\ref{ch:cubic}, \file{verify_cut_counts.py} checks the finite word counts used by Theorem~\ref{thm:cubic-max}. For Chapter~\ref{ch:eleven}, \file{verify_pair_local.py} checks the local restrictions in the pair argument. The calculations for prescribed coordinates remain distinct from the bound over all configurations. In Chapters~\ref{ch:precision} and~\ref{ch:samples}, \file{verify_aperture.py} checks the radius and diameter calculations, and \file{verify_inverse.py} checks selected exact identities and finite examples. For the prediction tests in Chapter~\ref{ch:nonsimplex}, \file{verify_modular.py} checks small finite fields. These computations do not establish asymptotic bounds by extrapolation.
 
 For the approximation problems the programs \file{experiments/verify_relative_approximations.py} and \file{experiments/verify_ball_approximation.py} test finite identities in the two proofs. For the navigation transfer, \file{experiments/verify_navigation_fibers.py} compares costs and multiplicities on small graphs. The hypotheses for arbitrary sizes appear in the respective chapters.
+
+\lead{Weak nets and simplex cuttings}
+The \href{https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/2652dad464b6483223b39a9642621218526e737761a2c296598b64d643577726/experiments/handbook_20261223}{Handbook calculations}
+include the position budgets of Section~\ref{sec:plane-lower},
+incidence estimates in Section~\ref{sec:plane-upper} and the
+recurrences of Chapter~\ref{ch:depth}. The recorded outputs check
+finite inequalities and examples. The choices of scales and the
+uniform estimates are proved in the respective chapters.
 
 \lead{Checks on geometry and integer budgets}
 The \geomcheck{README.md}{independent calculations} keep certificates

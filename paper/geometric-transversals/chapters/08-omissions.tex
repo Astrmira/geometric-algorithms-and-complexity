@@ -47,7 +47,7 @@ Use the same identity at $j$. If the first difference is at $D$, then $s_{ih}\le
 \heading{Selecting slots}
 At each leaf $w$ use the score $x_\ell(s_{w\ell}-\sigma_w)-\theta_w$, with score $-\theta_w$ at $-1$. To select ordinary slot $a\ge0$ take $(\sigma,\theta)=(2s_{wa},-3x_as_{wa}/4)$. For $-1$ take $(1/2,1/4)$. The growth of $x$ and the ordinary slopes gives exactly the requested negative scores, including $h$ on the first side since $a<h$. For the second triple take $(-1,1/2)$ at $i$ and $(s_{j0},1/2)$ at $j$. Every absolute score is at least $1/4$.
 
-As in Section~\ref{S8} use $F_0+\delta H^\flat+\delta^2 J^\flat$ with cubic $H$ and linear $J$ satisfying $H(w)=0$, $H'(w)=-\sigma_w$, $J(w)=-\theta_w$. The scores are the quadratic coefficients. Since $\norm v\le4T$ and $\abs{i-j}\ge1/(2T)$, the higher terms are at most $4096\delta^3 T^6$. Elsewhere $Q\ge 1/(16T^4)$ and the change is at most $4000\delta T^3$. Rounding costs at most $300T^{-24}$, preserving all signs. Note 60 details these bounds.
+As in Section~\ref{S8} use $F_0+\delta H^\flat+\delta^2 J^\flat$ with cubic $H$ and linear $J$ satisfying $H(w)=0$, $H'(w)=-\sigma_w$, $J(w)=-\theta_w$. The scores are the quadratic coefficients. Since $\norm v\le4T$ and $\abs{i-j}\ge1/(2T)$, the higher terms are at most $4096\delta^3 T^6$. Elsewhere $Q\ge 1/(16T^4)$ and the change is at most $4000\delta T^3$. Rounding costs at most $300T^{-24}$, preserving all signs.
 
 For arbitrary $N$, take $k=\floor{\log_5 N-2\log_5\log_5 N}$ for large $N$. Fill with separated copies of size $n_0=(2k+2)5^k=o(N)$, trimming the last one. Surviving triples keep their witnesses, so at most $\ceil{N/n_0}(B_k+1)$ sites can be omitted. This gives the claimed coefficient.
 
@@ -190,4 +190,4 @@ Use the single-slot choices of section~\ref{S18}. For a base triple choose $(-8T
  \sigma=(Y_{a+1}-Y_a)/(x_{a+1}-x_a),\qquad
  \theta=Y_a-x_a\sigma+1/4 .
 \]
-Both scores are $-1/4$ and growth makes every other score at least $1/4$. Since $\norm v\le4T$, $\abs{\sigma}\le8T$ and $\abs{\theta}\le3T^2$, the error bounds of section~\ref{S18} apply. Now $\log T=O(\log m)$ for fixed shifted parameters. Note 70 and \file{interval_triples.py} give the estimates and rational checks.
+Both scores are $-1/4$ and growth makes every other score at least $1/4$. Since $\norm v\le4T$, $\abs{\sigma}\le8T$ and $\abs{\theta}\le3T^2$, the error bounds of section~\ref{S18} apply. Now $\log T=O(\log m)$ for fixed shifted parameters.

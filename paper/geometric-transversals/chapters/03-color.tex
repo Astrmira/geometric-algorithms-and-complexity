@@ -1,12 +1,35 @@
 \subsection{Changing the constraints as the sample shrinks}\label{sec:joint-colors}
 
-We first record the packing calculation, used again in the inverse direction. A family on $m$ labels of traces of size at most $K$, mutually at symmetric difference greater than $t$, has size
-\begin{equation}\label{eq:direct-pack}
-                  O(m^a K^b/t^D),\qquad 0<t<K\le m.
-\end{equation}
-Indeed \eqref{eq:direct-pi} bounds VC dimension by a constant $v\ge1$. A unit-distance graph of traces has at most $v$ edges per vertex. Split on the last coordinate, project, and take the union and intersection of the two layers. Their edge totals dominate the within-layer edges. The intersection has dimension at most $v-1$ and one cross edge per vertex, proving the assertion by induction. With integer multiplicities, summing over all superlevels bounds the sum of smaller endpoint weights by $v$ times total weight.
+We use the following sampling calculation here and again in
+Chapters~\ref{ch:bucket} and~\ref{ch:sequence}. On $m$ labels let
+$B$ traces of size at most $K$ have pairwise symmetric differences
+greater than $t$, $0<t\le m$, and VC dimension at most $v\ge1$.
+For $s=\min(m,\ceil{4vm/t})$ some restriction to $s$ labels
+has at least $B/4$ distinct traces of size at most $4Ks/m$.
 
-For $B$ traces draw $s=\ceil{4vm/t}$ labels without replacement. If $s\ge m$, \eqref{eq:direct-pi} suffices. Otherwise expose all but a marked random label, leaving $B'$ distinct traces. In a class of $l$ preimages let $l_x$ contain an unexposed label $x$. Its total splitting weight is at least $\sum_x l_x(l-l_x)/l\ge(l-1)t/2$. Marking the coordinate of a unit edge therefore gives $vB\ge st(B-\mathbb E B')/(2m)$. At most $B/4$ preimages in expectation have restricted size above $4Ks/m$. Apply \eqref{eq:direct-pi} to the remaining distinct traces, numbering at least $B/4$ for some restriction, to get \eqref{eq:direct-pack}.
+Join traces differing in one coordinate. The number of edges
+is at most $v$ times the number of traces. Indeed split on the
+last bit and project. The union and intersection of the two
+layers have dimensions at most $v,v-1$ and together dominate
+the within-layer edges. The intersection counts the cross edges.
+Induct and sum over multiplicity levels to bound the total of
+the smaller endpoint weights by $v$ times total weight.
+
+For $s<m$ expose a uniform $s$-subset except for one marked
+random label, leaving $B'$ distinct projections. In a class of
+$l$ preimages let $l_x$ contain unexposed label $x$. The sum of
+splitting weights over possible last labels is at least
+$\sum_x l_x(l-l_x)/l\ge(l-1)t/2$ by counting pairs.
+Each unit edge is counted for just one marked coordinate, so
+$vB\ge st(B-\mathbb E B')/(2m)$. Thus at least $B/2$ projections
+survive in expectation. At most $B/4$ originals in expectation
+exceed $4Ks/m$ by Markov. The claim follows, trivially if $s=m$.
+
+Under \eqref{eq:direct-pi}, $v$ is bounded. Counting the shallow
+projections on this restriction gives
+\begin{equation}\label{eq:direct-pack}
+                  B=O(m^a K^b/t^D),\qquad 0<t<K\le m.
+\end{equation}
 
 \begin{lemma}[A simultaneous balanced coloring]\label{lem:common-color}
 On $n$ labels let $k_i=np_i\ge1$, $z_i=p_i^{-a}/n$, with boundedly many entries per dyadic mass bin. To the indices with $z_i\le1$ assign $w_i>0$ with $\sum w_i\le1$. Fix any pairing, leaving one label aside if necessary. Opposite signs can be assigned in each pair so that, for all $i$ and integers $l\ge0$, every $|F|\le2^l k_i$ has
@@ -25,7 +48,7 @@ The quantity $z_i$ is recomputed at each sample size. For small $z_i$ the proof 
 \input{chapters/03-walk}
 \else
 \lead{Proof outline}
-A sub-isotropic walk \cite{Bansal19} allows an adaptive choice of at most a quarter of the live dimension in linear constraints. A fixed link of length $t$ reaches discrepancy $u$ with probability at most $2\exp(-c u^2/t)$ over the whole walk. Protect a link once it reaches its barrier. For $z_i>1$, at packing radii $2^{l-j}k_i$, allocate barriers of order $\sqrt{2^{l-j}k_i(\ln(2+z_i)+j)}$. Keep them until the live dimension is about $n z_i^{-3/(a-1)}$. By \eqref{eq:direct-pack} the expected total number of hits, divided by the dimension at each switch, is summable over the masses. On the live labels use initial squared error budgets proportional to $(m^{a-1}k_i^b2^{(b+1)l}/\beta_i)^{1/D}$ for $m$ live pairs, with $\beta_i$ proportional to $w_i$ or $1/z_i$ after a switch. These errors sum geometrically. The \derivation{03-walk}{full proof} handles overloads by restarting local chains at the current point, preserving the cumulative estimates.
+A sub-isotropic walk \cite{Bansal19} allows an adaptive choice of at most a quarter of the live dimension in linear constraints. A fixed link of length $t$ reaches discrepancy $u$ with probability at most $2\exp(-c u^2/t)$ over the whole walk. Protect a link once it reaches its barrier. For $z_i>1$, at packing radii $2^{l-j}k_i$, allocate barriers of order $\sqrt{2^{l-j}k_i(\ln(2+z_i)+j)}$. Keep them until the live dimension is about $n z_i^{-3/(a-1)}$. By \eqref{eq:direct-pack} the expected total number of hits, divided by the dimension at each switch, is summable over the masses. On the live labels use initial squared error budgets proportional to $(m^{a-1}k_i^b2^{(b+1)l}/\beta_i)^{1/D}$ for $m$ live pairs, with $\beta_i$ proportional to $w_i$ or $1/z_i$ after a switch. These errors sum geometrically. The full proof handles overloads by restarting local chains at the current point, preserving the cumulative estimates.
 \fi
 
 \begin{proof}[Upper bound in Theorem~\ref{thm:common-price}]

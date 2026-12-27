@@ -59,15 +59,12 @@ Independently of span, on one vertical center line $X$ the union at height $y$ i
 
 For clarity suppose the hereditary estimate is $O(n\Phi(n))$ with nondecreasing $\Phi\ge1$. On $u$ sampled ellipses the number of types of any fixed maximum depth $K$ is $O_K(u\Phi(u))$. At an intersection incident to a shallow face, retaining the two defining curves and omitting all other covering ellipses under independent half-sampling exposes the vertex with probability at least $2^{-K-2}$. At most four faces meet a vertex. Faces without vertices charge to entire uncut curves and the exterior. Strict witnesses suffice and repeated sample entries may be collapsed without increasing depth or identifying distinct types.
 
-For the layer of types of size $[k,2k)$ put $r=n/k$. Take a maximal family of $p$ representatives with pair intersections below $k/4$. Their symmetric differences exceed $k$. In $l=\ceil{8(v+1)r}$ draws with replacement, let $P_j$ count distinct projections on the first $j$ entries, where $v$ bounds the VC dimension. Weight each unit Hamming distance edge between projections by the smaller endpoint multiplicity. Its total weight is at most $vp$ by applying the unit-distance graph bound at each multiplicity level. For completeness this bound on a family of binary words follows by deleting one coordinate and inducting on the union and intersection of the two sections. Their dimensions are at most $v,v-1$, and the deleted edges are counted by the size of the intersection.
-
-In one prefix class of size $a$, let the last draw split it into $a_0,a_1$. Then
-\[
- \mathbb E\min(a_0,a_1)\ge\mathbb E(a_0a_1)/a
-      =\frac1{an}\sum_{\{T,V\}\text{ in class}}|T\triangle V|
-      \ge(a-1)/(2r).
-\]
-Treating each coordinate in turn as last counts each unit edge once. Thus $l(p-\mathbb E P_{l-1})/(2r)\le vp$. The expected projection loss is below $p/4$. By Markov, the expected number of original representatives with projected depth above $100(v+1)$ is also below $p/4$, since the mean depth is at most $2l/r$. Some sample gives at least $p/2$ distinct shallow types. Hence $p=O(r\Phi(Cr))$.
+For the layer of types of size $[k,2k)$ put $r=n/k$. Take a maximal family of $p$ representatives with pair intersections below $k/4$. Their symmetric differences exceed $k$. Apply the
+\hyperref[eq:direct-pack]{sampling calculation for separated traces}
+with $m=n$, $t=k$, $K=2k$ and constant VC bound $v$.
+On $l=\min(n,\ceil{4vr})$ labels at least $p/4$ projections
+remain distinct at depth at most $8l/r=O(1)$. Thus
+$p=O(r\Phi(Cr))$.
 
 Each neighbor contains at least one eighth of a representative. A round of $O(r)$ draws has probability at least $1/2$ of hitting all neighbors of any given representative by a constant-threshold VC net inside it. Thus $O(1+\ln\Phi(Cr))$ rounds leave $O(r)$ constant-cost repairs in expectation. Doubling $k$ from $\ceil{n/R}$ gives $\sum r\le2R$. This is also the union-to-shallow-cell mechanism of~\cite{MV17}. The two union estimates therefore give respectively
 \[
@@ -159,4 +156,3 @@ Within a group take the common rows $Y$ satisfying $|(x-h)/a|\le7/8$ and $(y-t)/
 For two columns take $E$ with smaller horizontal center. Every alternating row lies to its right. Set $u=(x-h_E)/a_E$, $v=\sqrt{1-u^2}$, and evaluate the other ellipse's power on $(x,t_E+b_Ev)$. At $B_E\setminus C_F$ the power is positive, and at $B_F\setminus C_E$ it is negative. Indeed $v>1/4$, the vertical centers differ by at most $b_E/16$, and the common window excludes the lower arcs. This power has form $Au^2+Bu+C+Dv$. Five strict alternating signs would force four zeros. If $D\ne0$, its third derivative $-3Du(1-u^2)^{-5/2}$ has constant nonzero sign in the open interval between the outermost zeros, contradicting Rolle's theorem. A quadratic cannot alternate five times either.
 
 All hypotheses of Sections~\ref{sec:guards}--\ref{sec:ends} hold on every multiset. The five features $1,x,y,x^2,y^2$ give bounded VC dimension. Taking $k=\ceil{\eps n}$ proves the primal upper bound for a single factor-two interval without a cap on the alphabet. Uniting the nets on $\max(1,\ceil{\log_2(h/l)})$ intervals gives $O((1+\log(h/l))R\alpha(R))$. To recover the sharper additive dependence in Theorem~\ref{thm:bucket} we next count which scales need a separate repair.
-\sources{Notes 32, 37, 38e, 38jo--38jv and 38jx--38ka. For the quadrant test the formal proof replaces the derivative argument by a four-point secant comparison and proves the required word bound internally.}

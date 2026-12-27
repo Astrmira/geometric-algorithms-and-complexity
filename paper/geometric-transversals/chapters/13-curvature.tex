@@ -49,7 +49,7 @@ For $z=9,11$ extend $A_0=0$ by
 \[
     H_z(17u+c)=u+\min(zc,A_c)\qquad(0\le c<17,\ u\in\mathbb Z).
 \]
-Both functions are subadditive by direct substitution on the $17^2$ residue pairs. Also $H_9(s)\le A_s-p_s$ and $H_{11}(s)\le A_s$. The following short checks are included in \texttt{bounds()} in the cap-23 certificate.
+Both functions are subadditive by direct substitution on the $17^2$ residue pairs. Also $H_9(s)\le A_s-p_s$ and $H_{11}(s)\le A_s$. We record the comparisons needed at cap 23.
 \begin{itemize}[leftmargin=1.7em]
 \item For $D\ge2$, $15D+H_9(b-D)\ge T_{23}(b)$. Check $2\le D\le18$ since adding 17 increases the expression by 254. For $D=1,D_1=0$, $15+H_{11}(b-1)\ge T_{23}(b)$.
 \item For $D=D_1=1$, even $15+H_9(b-1)$ suffices except at $b=2,3,4,5$. With fewer than $m$ full parts the list is majorized by $m-1$ full parts, 16 and $b$. By~\eqref{eq:polar-odd}, $\mathcal L\ge m+15+f(b)+17$, as required. Otherwise partition $b-1$. With the improved 17 in~\eqref{eq:curvature-all} only two, three or four ones can still fall short. For $v$ such ones the refined penalty gives at least $17+11v-2-(v-1)/2$ beyond $24+m$, sufficient on rounding up.

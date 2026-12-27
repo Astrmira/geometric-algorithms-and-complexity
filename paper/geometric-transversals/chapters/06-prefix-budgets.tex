@@ -1,0 +1,116 @@
+\lead{Choosing the cuts}
+Index the positive slots in order of most recent use as the special
+slot, starting at zero. Use the cycle $c,b,z$, so at phase $l$ the
+position of $c$ is $l$. Use the exact cuts in Appendix~\ref{app:proper-cuts}. Each factor $\tau_l$ lies between $2.2821$ and $2.2823$.
+Let $C=\prod_l\tau_l$, $\bar\tau=C^{1/3}$. End at phase zero
+with $x_g=0.16(1-C^{-1})n$, going backwards by
+$x_{i+1}=\tau_l x_i$, $l=(i-g)\bmod 3$, keeping the terms at
+least $A$. Thus $g=\ln n/\ln\bar\tau+O(1)$.
+Take $s=g+1$, $h_s=n$ and, at each earlier step,
+\[
+ h_i=\floor{\kappa_l x_i},\quad m_i=\ceil{e^{x_i}},\quad
+ R_i=(i+1)^2m_i^2,\qquad T_i=\floor{e^{t_l' x_i}} .
+\]
+The sum of $x$ through step $i$ when slot $j$ in the current order
+was special is $d_{lj}x_i+O_A(1)$ by summing every third term, where
+\[
+ d_{lj}=(1-C^{-1})^{-1}\prod_{k=1}^j\tau_{l-k}^{-1},
+ \qquad D_l=\sum_{j=0}^2 d_{lj}.
+\]
+Write $H_l,P_l,\mu_{lj},y_{lj},u_l$ for the rates of this row.
+With $\delta=10^{-10}$, the following inequalities explain the
+three choices of regression.
+\[
+ \begin{aligned}
+ D_l-\kappa_l(P_l+3\lambda)&>\delta,\\
+ D_l-d_{lj}-t_l'-\kappa_l(\tfrac12\ln y_{lj}+3\lambda)&>\delta,\\
+ L_l:=t_l'+\kappa_l(H_l-3\lambda)&>\tau_l+\delta,\\
+ 3u_l-4\mu_{ll}&>\delta,\qquad H_l>0.16.
+ \end{aligned}                                                       \tag{T5}
+\]
+The last radius test is needed only for $c$. Applying it to the
+most recent slot at every step would fail in phases one and two.
+All comparisons follow by interval substitution as in (T2),
+using the stated bracket for $\beta$ and 42 bisections for $t_0$.
+Also $1.4<\tau_l\kappa_{l+1}/\kappa_l<3$,
+$0.69<\kappa_0 x_g/n<0.70$ and $A\le x_1<2.29A$, so the cuts
+are admissible after rounding.
+
+\lead{Using the four budgets}
+In the column block take $a=t=0$, $b=2B$, $z=2C$, $c=2Z+D'$,
+with $D'$ an arbitrary binary word. Here $C$ in $2C$ denotes the
+second column. Each code reads $2(B+C+Z)+D'$, recovering this
+part of the record. At step $i<s$ add a word block of size $m_i$
+and at every step add a separate interval coordinate with
+$a=-j$, $0\le j<R_i$, other entries zero. Set $R_s=\ceil{e^n}$.
+The translations for group $i$ use the specified word shifts
+through step $i$, the shift $2U_{h_i}$ and the choices $2j$,
+$0\le j<T_i$, on the current interval alone. Unused coordinates
+of a translation are zero. Both codes distinguish the full records.
+
+Measure each image relative to its original budget. Through step $i$
+the word blocks save $D_l x_i+O_A(1)$ in the logarithm for group $-$
+and at least $(D_l-d_{lj})x_i-O_A(1)$ for positive slot $j$.
+The interval costs a bounded factor in group $-$ as $T_i\le R_i$,
+and at most $e^{t_l'x_i}$ in every positive group. The square for
+$c$ uses $2(2Z+D'-U_{h_i})$. By (T4) and (T5) the resulting costs
+are $O_A(e^{-\delta x_i})$ in all groups and sum to a constant.
+Trim the shifts of each record to counts $M_i$ with
+\[
+ \ln M_i=L_l x_i+O(1),\qquad
+ M_i\gtrsim m_{i+1}e^{\delta x_i}\ (i<g),\qquad
+ e^{0.33n}<M_g<e^{0.34n}.
+\]
+Here $0.33<L_0 x_g/n<0.34$ by substitution.
+
+Let $P=nP_*+\tfrac14\ln n$ and let $U(j)$ sum the previous $x_i$
+for which slot $j$ was special. At the last step add a word block
+for each positive slot with
+\[
+ m_{s,j}=\ceil{\exp(P/3-U(j))},\qquad
+ T_s=\ceil{\exp(2P/3-(n/2)\ln y+g\chi/3)} .
+\]
+Since $U(j)=d_{0j}x_g+O_A(1)$ in the final order, all three log
+sizes exceed $0.10n$ and the largest size $m_+$ satisfies
+$0.24n<\ln m_+<0.25n$. Also $T_s=o(R_s)$. The full shift count is
+\[
+              M=M_*T_s\asymp n^{-13/12} e^{nD+g\chi/3}.             \tag{T6}
+\]
+Let $m$ be the product of all word sizes, $m(j)$ the product over
+those special at $j$, $A(j)$ the corresponding product of word
+counts $A_{m_i}$, and $R_*=\prod_i R_i$. Rounding errors sum to
+$O(1)$ in logarithms as the reciprocals of the sizes are summable.
+Thus $m\asymp e^P$, $m(j)\asymp e^{P/3}$. Take
+\[
+ J_-=mR_*,\qquad J_j=A(j)E_j' m/m(j),\qquad
+ (E_b',E_z',E_c')=(E_1,E_2,2^nE_3),\qquad J=\ceil{\max_j J_j},
+\]
+where the maximum includes $-$. These cover the original images
+up to constant factors. For full shifts, $m$ pays for the shift
+image in group $-$. Each positive slot is special $g/3+O(1)$
+times, so its word count changes by $e^{-g\chi/3+O(1)}$ and
+$T_s y^{n/2}e^{-g\chi/3}\asymp m/m(j)$ pays for the remaining
+factors. In the last step pad each slot with a private coordinate
+ranging from zero to $\floor{J/J_j}-1$, all other entries and
+translations zero there. Both codes remain injective.
+
+Before padding the record count is comparable to
+$2^n S_* R_*m r^g\prod_j A(j)$ with product over positive slots.
+After padding, (T2) and (T3) give
+\[
+ \frac{J^4}{S}\ll r^{-g}\frac{m^2 E_b'E_z'E_c'}{2^n S_*}
+       \ll n e^{n\beta D} r^{-g}.
+\]
+In particular $\ln J\asymp m_+$, $\ln J_-=O_A(n)$,
+$\ln S=4\ln J+O_A(n)$. Put $\pi=2^{-44}$ and choose the first
+large $n$ with
+$n^{-13/12+\chi/(3\ln\bar\tau)}e^{nD}\ge C_1 X$.
+Successive ratios and (T6) give $M\asymp X$ and $M\ge24X/\pi$
+for large fixed $C_1$. Thus $n\asymp\ln X$ and
+$\ln S=o(X)$. Since $-\ln r-\beta\chi/3=\mathcal E$,
+\[
+ J^4/S\ll X^\beta(\ln X)^\xi,\qquad
+       \xi=1+13\beta/12+\mathcal E/\ln\bar\tau .
+\]
+The same log bounds as for (T2) give the interval in
+Theorem~\ref{thm:weak-plane}.

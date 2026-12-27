@@ -35,7 +35,6 @@ With $b\le B$ and $0<\eta<1/2$, truncate to a bounded density on a bounded box l
 
 For a proposed positive rate $u(N)\to0$, choose $w_i=2^{-i-1}$ and $N_i$ with $T\ge4^i$ and $u(N_i)\le w_i^2$. Use the preceding boxes with $m=\floor{w_iN_i/2}$. Even on prefixes the probability of fewer than $m$ visits is $e^{-\Omega(w_iN_i)}$, and conditional on enough visits the first $m$ give failure $e^{-\Omega(k)}$ by the same witness bound. Thus $g\gtrsim w_iT$ eventually on this subsequence. Finally, when $\min(T,b)$ is unbounded use $T\ge2^i$, $b\ge8i$, mass $e^{-b/4}$ and $m=N$. The cost $e^{-Nb/4}$ of forcing a whole block into the stage is absorbed by the disjoint trials. This construction needs no moment condition.
 \end{proof}
-\sources{The \recent{c1-iid-log-moments}{logarithmic moment and truncation arguments} and the \recent{c1-iid-precision-bridge}{maximal density estimate}.}
 \else
 Here is the common estimate. For $k\le n\le N$ take the coarsest dyadic grid with $M\ge n/k$ congruent cells as in Section~\ref{S24}. Write $p$ for its cell probabilities, $q$ for the proportions on any $n$ retained observations and $D(q\Vert p)=\sum_{q_i>0}q_i\ln(q_i/p_i)$. Almost surely eventually
 \begin{equation}\label{eq:block-type}
@@ -57,6 +56,4 @@ When fewer than $k$ remain, the initial payment suffices.
 For $V=C_dT$ choose the tilt $t=\ln(e+bV)/V$. Convexity bounds the log moment generating function by $(e^{tV}-1)\mathbb E Z/V$. For the stronger moment take $a=\min(1,\delta)/2$ and $t=a\ln V/V$. The part $Z>1/t$ contributes at most $V^at^{1+2a}\mathbb E Z^{1+2a}=o(t)$. In either case exponential Markov bounds are summable over all starts and thresholds. For an arbitrary density first restrict to a bounded region of bounded density and use the binomial tail on its complement, making its frequency arbitrarily small when $b=O(1)$.
 
 For the lower bounds place thickened copies of the local hard tables in disjoint subcubes at successive scales. For instance under the stronger moment give a stage of depth $\asymp T$ mass $w=T^{-4-2\delta}$ along $T\ge2^i$. Log density there is $O_d(i+T^2)$, so the charges are summable. Force $m=\floor{N\min(1/4,b/(8\ln(1/w)))}$ observations into this stage at probability at least $e^{-Nb/8}$, and choose the number of copies to make each witness have conditional mean at least $64k$. A binomial tail keeps at least half the copies good with probability tending to one. The disjoint trials among the allowed offsets give the assertion.
-
-\sources{The \derivation{11-random-blocks}{truncation, determinant rounding and extraction argument} and \derivation{11-log-moments}{moment and tail bounds}.}
 \fi

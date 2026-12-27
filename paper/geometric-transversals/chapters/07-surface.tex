@@ -25,7 +25,7 @@ Every triple has total coefficient four.
 
 Write $X,Y,Z$ for layers $01,2,34$. Use twice the bipartite edge budget $266+2\gamma$ at each of the cuts $X\mid YZ$ and $XY\mid Z$. In each of the three consecutive layer triples starting at $j=0,1,2$, fix the digits other than digit $j+1$. The six off-diagonal edges between the extreme layers and the three matching paths via the middle form a subdivision of $K_{3,3}$. Give its edge count weight $4,2,4$ according to $j$. Each family contains nine vertex-disjoint blocks. At most $\min(\gamma,9)$ can be complete in a family, or $\min(g,9)$ in the orientable case. Indeed cap disjoint regular neighborhoods and the complementary pieces. For $v$ pieces and $e$ seams the ambient Euler genus is the sum of the capped Euler genera plus $2(e-v+1)$ by additivity of Euler characteristic. A complete block contributes positive genus. Thus each family has at most $99+\min(\gamma,9)$ edges counted with multiplicity before applying its weight.
 
-Subtract the edge demands from these budgets. Each edge has nonnegative residual coefficient. Furthermore, if $xy,yz,xz$ are possible edges with $x\in X,y\in Y,z\in Z$, the edge $xz$ occurs in just the one prescribed triple $xyz$ and has residual two. Both identities follow by listing the triples from their endpoint words. There are $243$ such $xz$ pairs. The short integer calculation in \file{verify\_prefix\_profile.py} checks all coefficients.
+Subtract the edge demands from these budgets. Each edge has nonnegative residual coefficient. Furthermore, if $xy,yz,xz$ are possible edges with $x\in X,y\in Y,z\in Z$, the edge $xz$ occurs in just the one prescribed triple $xyz$ and has residual two. Both identities follow by listing the triples from their endpoint words. There are $243$ such $xz$ pairs.
 
 \lead{The additional cost of sharing a surface}
 Let $D_A,D_B$ be the deficits from the two bipartite bounds, $R_*$ the sum of residuals on retained edges, and $K_L,K_R$ the two outer families' weighted deficits from their bounds. Then
@@ -49,7 +49,7 @@ This saves $96$ in the numerator. On an orientable surface the smaller family al
 \ifproofdetails
 \input{chapters/07-outliers}
 \else
-For sites off one plane or sphere, project the certificate onto the inliers. A triple with one outlier forces its remaining edge. A triple with two or more outliers costs at most four units. If $e,m,c$ outliers are on the two outer, two inner and central layers respectively, the opposite-edge demand $144$ decreases by at most $2e+m+6c$. The \derivation{07-outliers}{projected coefficients and finite maximization} give the following upper bounds on the number of realizable triples,
+For sites off one plane or sphere, project the certificate onto the inliers. A triple with one outlier forces its remaining edge. A triple with two or more outliers costs at most four units. If $e,m,c$ outliers are on the two outer, two inner and central layers respectively, the opposite-edge demand $144$ decreases by at most $2e+m+6c$. The projected coefficients and finite maximization give the following upper bounds on the number of realizable triples,
 \[
 \begin{array}{c|rrrrrr}
 \text{at most this many outliers}&0&9&12&13&24&25\\ \hline
@@ -58,4 +58,5 @@ For sites off one plane or sphere, project the certificate onto the inliers. A t
 \]
 \fi
 \end{proof}
-\sources{The \frontierdir{c7-global-planar-cosphere}{planar certificate}, \frontierdir{c7-surface-genus}{surface budget}, \frontierdir{c7-plane-sphere-outliers}{projected coefficients} and \frontierdir{c7-face-coupled}{face count}. Using the Euler characteristics of the individual faces permits both cuts to be charged on the same surface.}
+
+Using the Euler characteristics of the individual faces permits both cuts to be charged on the same surface.

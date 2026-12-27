@@ -57,5 +57,3 @@ For $I=[N^a,N^b]\cap\Z$, $0<a<b<1$, let $R_k$ be the largest possible minimum ov
 Assign every threshold to a maximizing sample. The resulting sets have logarithmic lengths summing to $\Theta_{a,b}(\ln N)$. Apply \eqref{eq:rect-local} separately and sum, using $\Phi''(x)=-2\ln(1+x)/(1+x)^2\le0$ and \eqref{eq:rect-pointwise}. This proves the upper bound.
 
 For the lower bound distribute the occupied dyadic threshold bins as evenly as possible among the $k$ samples. Each sample has at most $t=O_{a,b}(1+(\ln N)/k)$ bins. Give each assigned bin $m=\floor{N/t}$ rectangles and use the parity example at the bin's largest threshold $r$ with $m$ in place of $N$. Uniformly, $r\gg\ln m$ and $\ln(m/r)=\Omega_b(\ln N)$. Place the components far apart and fill the sample to size $N$ away from all witness points. Monotonicity preserves the lower bound throughout a bin, where $H(N,\cdot)$ varies by only a bounded factor. This proves \eqref{eq:rect-efficiency}. The dependence on a vanishing fraction $\eta$ and the optimal full integral remain open.
-
-\sources{Note~98 and the \recent{c3-dual-rectangle-menu}{localized rectangle argument}.}

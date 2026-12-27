@@ -32,8 +32,6 @@ In particular when $m_j\ge2$ and $\prod_jm_j\le N^C$, at every $r\ge N^\alpha$ t
 \begin{proof}
 All small digits together give fewer than $r/2$ labels. Thus $J=0$ leaves no heavy tests. Otherwise one interval on a large digit takes at least $r/(2J)$ labels. Mark every $\ceil{r/(2J)}$th label on each of its possible lines, at all $J$ digits. The product bound gives $D\le C\log_2 N$ and $J\ln(r/(2D))\le C\ln N$, proving the last assertion. No disjointness across digits is used. In particular this applies to the unreplicated switch model, where the other input and output digits fix the line and the prefix transformation is bijective.
 \end{proof}
-\sources{The \recent{c1-matched-windows}{exact windows}, \recent{c1-window-tilings}{nested partitions} and \recent{c1-exchange-depth-budget}{digit capacity bound}.}
 \else
 Group retained labels by their first positive middle digit and its line. Rounding the counts down to multiples of the largest power of two below or equal to $D_i^4$ costs $o(2^{d_i}/D_i^7)$ additional labels. Consecutive segments on such a line give exact traces by stationary continuation. Cutting the last contributing interval at the $h$th report keeps the lower bound. The nested partitions give fractional cost $1/e$. Odd strides visit all residues and the independent assertion follows by the summable tail $2\exp(-Ne/8)$ per trace over at most $6\cdot2^{5S_i}$ traces.
-\sources{The \derivation{10-sphere-template}{sphere comparison}, \derivation{10-parent}{local estimates for all balls} and \derivation{10-tilings}{exact partitions and the converse for digit lines}.}
 \fi

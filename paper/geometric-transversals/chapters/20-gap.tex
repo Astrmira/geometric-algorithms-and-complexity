@@ -58,7 +58,7 @@ The global score is thus at most $(40r-2)k+n'+2\alpha(G')$. Take $W=40rk+n'+2K'$
  a_g=\frac{2}{60r+5},\qquad b_g=a_g+\frac{1}{285(60r+5)F},\qquad
  \lambda_g=\frac{40r+2+4(C+3/8)/F}{60r+5}.
 \]
-The construction has linear size for each fixed girth. The \followup{parity-regular-gap-and-saturation}{finite controls} check the port and padding calculations separately.
+The construction has linear size for each fixed girth. The finite controls check the port and padding calculations separately.
 \end{proof}
 
 \subsection{An alternative using odd paths of triples}\label{sec:odd-path-gap}
@@ -66,7 +66,7 @@ The construction has linear size for each fixed girth. The \followup{parity-regu
 Here is a second construction for Theorem~\ref{thm:fixed-girth}. It is the one used in the formal proof. The paths and their degree corrections are made of parity triples. A single weight identity takes care of all internal path vertices. This construction needs no separate cubic graph of large girth.
 
 \paragraph{Normalization.}
-Let the input cubic graph have $n_0$ vertices and integer threshold $1\le H\le n_0$. Use the promise $\alpha\ge H$ or $95\alpha\le94H$. For the strict gap underlying this choice, see the reduction in Section~4 and Corollary~18 of the \href{https://pure.port.ac.uk/ws/portalfiles/portal/1887750/3DM_JOURNAL_revision_old.pdf}{journal manuscript} of~\cite{CC06}. Its two thresholds have ratio strictly larger than $95/94$, so rounding the higher threshold up gives this promise.
+Let the input cubic graph have $n_0$ vertices and integer threshold $1\le H\le n_0$. Use the promise $\alpha\ge H$ or $95\alpha\le94H$. For the strict gap underlying this choice, see the reduction in Section~4 and Corollary~18 of the journal manuscript of~\cite{CC06}. Its two thresholds have ratio strictly larger than $95/94$, so rounding the higher threshold up gives this promise.
 Set $h=\max\{H,\ceil{n_0/4}\}$. A maximal independent set meets or neighbors every vertex, so it has size at least $\ceil{n_0/4}$. Thus the new threshold preserves both implications. Take six copies of the input, $3(4h-n_0)$ copies of $K_4$ and $n_0$ copies of $K_{3,3}$. The resulting graph $G$ has $48h$ vertices and $72h$ edges. The new threshold is $18h$. In the second case
 \[
                  95\alpha(G)+6h\le95\cdot18h .

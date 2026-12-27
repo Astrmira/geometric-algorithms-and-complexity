@@ -8,7 +8,7 @@ The two assignments are independent. Thus the number of edges between clusters c
 
 \begin{proof}[Proof of Theorem~\ref{thm:2d-undirected-np} for $P^*$]
 Write the new points as $s+\eta p$ for $p\in K_s$, before a common rotation of the offsets and a final perturbation.
-The 24 rational lists in the \geomcheck{certificates/candidate_profiles.json}{coordinate certificate}
+The 24 rational lists in Appendix~\ref{app:ports}
 consist of three or four points on a translated unit circle, with at most one additional point in the interior of a polygon side.
 Join consecutive points in their boundary order. The resulting cycle meets every internal demand.
 No other cluster can help an internal demand for sufficiently small $\eta$.
@@ -21,7 +21,7 @@ The sole three-point list occurs once per turn. Its only possible two-edge tree 
 Charge two there and the size of the list everywhere else to obtain $I_0$.
 
 For an original demand with source $s$ and target $t$ put $H_s(t)=\max_{p\in K_s}\ip{t-s}{p}$.
-For each required row the certificate supplies $w\in K_t$ satisfying
+For each required row there is a point $w\in K_t$ satisfying
 \[
  H_s(t)-H_u(t)+\ip{s-u}{w}>0
  \quad\text{whenever }u\ne s,\quad \norm{u-t}=\norm{s-t}.
@@ -38,7 +38,7 @@ Row 41, towards $(-300,300)$, must be paid for at port 1.
 If the internal edge $02$ is missing, the demands from $0$ towards $(-100,-100)$ and from $2$ towards $(100,0)$ each need another external edge.
 The available internal step fails in both cases. The respective obligatory neighbors are farther by $13450$ and $450$ in squared distance.
 Both new edges have full local cost because their possible other ends lie within maximum norm 461 of the center.
-Neither gets row 41. At their other ends the two certificates $D_0,D_1$ have disjoint positive lists, with all positive charges equal to one.
+Neither gets row 41. At their other ends the two row sums $D_0,D_1$ have disjoint positive lists, with all positive charges equal to one.
 Hence at least two units in total are unused across the two bounds. For integral unused amounts $u_0+u_1\ge2$,
 \[
  \max(18-d_0+u_0,18-d_1+u_1)\ \ge\ 19-\min(d_0,d_1).
@@ -60,9 +60,9 @@ This pays $I_0+c_{\rm turn}$ internally and exactly $B_0-\alpha(G)$ externally.
 \ifproofdetails
 \input{chapters/19-distinct-check}
 \else
-The \geomcheck{verify_ports.py}{exact verification} covers 32,793 source positions, testing the assigned neighbors on every near target and the entire normal cone for far targets.
+For near targets the assigned neighbors give strict descent, and for far targets the inequalities hold on the entire normal cone, as detailed in Appendix~\ref{app:ports}.
 A rational rotation separates the projections. Successive choices on a polynomial grid avoid all forbidden equalities while retaining the strict comparisons.
-The \derivation{19-distinct-check}{local checks and denominator bounds} justify these operations uniformly over the drawings.
+The strict margins and the denominator bounds are uniform over the drawings.
 \fi
 \end{proof}
 

@@ -56,7 +56,6 @@ with bits indexed from the least significant end. For the level-$i$ label starti
 In the primal construction use $d=\min(\floor{b/5},\floor{\log_2 R})$. In either orientation the $M=(d+3)2^d/4$ labels are the selectable objects. For $d\ge1$, fewer than $M/2$ purchases leave a cell with strictly more than $M/2^d$ missed incidences by Lemma~\ref{lem:paths}. Use $\floor{R/2^d}$ far-separated translates of the whole incidence table, horizontally for the common tangent. The global threshold is at most $M/2^d$, forcing at least $R(d+3)/16$ selections. For $d=0$ use $\ceil R-1$ disjoint singleton tests of one shape. This proves Theorem~\ref{thm:binary-palette}.
 
 If $H\le C\log_2 m$ and $|S|\le m^C$, the ratio upper bound gives $P(S,R)\asymp_C R(1+\ln\min\{|S|,R\})$. If $m\ge R^\delta$ and $H\le C\log_2 m$ the full logarithmic order already follows for fixed $\delta>0$. A bounded profile alone gives no converse for the primal problem.
-\sources{The \recent{c4-prescribed-binary-profiles}{synchronized profile construction} and the grid of Pach and Tardos~\cite{PT13}.}
 
 \lead{Equal area without a bound on the span}\label{sec:balanced-ratios}
 Suppose $S$ contains $L$ ratios separated successively by factors of at least five. Even requiring area $\pi$ the primal cost is
@@ -81,4 +80,5 @@ Put $c=59/100$. Use horizontal bits $u_i$ and the low-first bits $v_j$ of the in
 with distinct offsets. At level $i$ retain the terms through $i$ horizontally and those from $i$ vertically. Center each axis at that retained start plus half the span allowed for the remaining terms. Both spans are strictly below $0.82$ of the corresponding weight $a_i/c$ or $b_i/c$. Horizontally use $1/(\sqrt5-1)<0.82$. Vertically start with at most half a weight and use $(1+0.82)/\sqrt5<0.82$ at each merge. Distinct starts are separated by at least one weight, since digit weights more than double when read towards the largest. Thus an included record has squared normalized distance below $2(41/59)^2<1$, whereas an incorrect prefix or bucket exceeds $(1-0.41)/c=1$ in one coordinate. Distinct offsets separate the records within each group.
 
 Use $\floor{R/2^{T+1}}$ far-separated copies. The global threshold is at most $r$ and the cost is $\Omega(Rr)$. Bounded cases use $\ceil R-1$ separated singleton tests. This also gives the construction with one prescribed scale at each aspect used below.
-\sources{The \frontierdir{c4-prescribed-spacing}{factor-five construction}. Centering both suffix intervals symmetrically permits the additional common-area constraint.}
+
+Centering both suffix intervals symmetrically permits the additional common-area constraint.

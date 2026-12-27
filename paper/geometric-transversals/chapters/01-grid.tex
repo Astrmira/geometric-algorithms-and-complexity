@@ -122,7 +122,7 @@ Section~\ref{sec:grid} gives the combinatorial lower bound, including the choice
 Section~\ref{sec:encoding} proves the common separation inequalities and treats the triangles.
 Sections~\ref{sec:ellipses} and~\ref{sec:balls} give the two quadratic realizations.
 Section~\ref{sec:end} completes the estimates.
-Sections~\ref{app:bits} and~\ref{app:lean} detail the coordinate bounds and the Lean formalization.
+Section~\ref{app:bits} gives the coordinate bounds. The last section gives an explicit upper constant.
 
 \section{A dyadic incidence system}\label{sec:grid}
 
@@ -633,18 +633,10 @@ Since $2^d\le4/(3\eps)$ at the depth in Proposition~\ref{prop:transfer}, we have
 This proves the asserted bit bound.
 \end{proof}
 
-\section{Formalization and an explicit upper bound}\label{app:lean}
-
-The Lean~4 project uses Mathlib~\cite{MU21,Mathlib20}. In \file{TightBounds.lean} the statement
-\file{primal_tight_logarithmic} gives the following two bounds for the extremal cardinality.
-\[
-    \frac{\lgTwo(1/\eps)}{9\eps}
-       \quad\text{and}\quad \frac{24576\,\lgTwo(1/\eps)}{\eps}.
-\]
-We include the elementary estimate giving the second constant to make the correspondence with the formal statement explicit.
-No optimization of the upper constant is intended.
-
-\subsection{The finite sampling estimate}
+\section{A finite sampling bound}
+For $0<\eps\le1/2$ the lower estimate
+$\lgTwo(1/\eps)/(9\eps)$ has a counterpart with an explicit
+upper constant. We give one calculation for all six families.
 
 For any of our six families the number of different traces on a word of $m\ge1$ sample points is at most $(m+1)^{25}$, counting positions even if sample points repeat.
 Indeed, linear sign tests on $k$ features have VC dimension at most $k$, by linear dependence. In a nontrivial dependence choose the sign so some coefficient is positive. Requiring a strictly negative test exactly on the positive coefficients contradicts the dependence.
@@ -680,44 +672,3 @@ Its cardinality is at most
                \le 24576\,\frac{\lgTwo(1/\eps)}{\eps}
                \qquad (0<\eps\le1/2).
 \]
-
-\subsection{Proof correspondence}
-
-The proof uses two heaviness predicates, with the strict threshold in the finite lower bound and the inclusive threshold in the extremal function.
-For each nonempty input the entire input is a net, so the minimum is over a nonempty set of integers.
-The upper bound uses the inclusive threshold as well.
-The modules below are in the \texttt{EpsNetsAnalysis} library.
-
-\begin{center}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}p{.42\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}@{}}
-\toprule
-Mathematical statement & Modules\\
-\midrule
-Grid, transfer and VC dimension &
-\texttt{BinaryGrid}, \texttt{BinaryVC}\\
-Encoding and margins &
-\texttt{BinaryScales}, \texttt{BinaryMargins}\\
-Planar and spatial realizations &
-\texttt{BinaryPlanar}, \texttt{BinaryBalls}\\
-Finite witnesses at real thresholds &
-\texttt{BinaryPrimal}\\
-Dyadic witnesses and bit bounds &
-\texttt{BinaryBits}, \texttt{RationalWitness}\\
-Finite sampling and trace growth &
-\texttt{SamplePairs}, \texttt{SampleSwaps}, \texttt{SampleUpper}, \texttt{TraceDimension}, \texttt{GrowthGeometry}\\
-Strong nets and extremal bounds &
-\texttt{NetDefinitions}, \texttt{TightBounds}\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The finite witness theorem uses existence of a common positive scale for the lift.
-The theorem \texttt{rational\_grid} additionally verifies the explicit scale of Lemma~\ref{lem:scale}, the signs on every entry and the dyadic bounds.
-The VC dimension check applies to the selected family of distinct traces.
-The file \texttt{analysis/checks/Axioms.lean} lists the declarations for the axiom audit.
-The archive instructions describe the build and the correspondence between notation and declaration names.
-
-An independent check in \texttt{verify\_grid.py} evaluates the defining inequalities directly in rational arithmetic at depths one through three.
-It checks both signs of the incidence table, the VC dimension of the finite traces and the inequality~\eqref{eq:miss} for every candidate subset.
-The proof for arbitrary depth uses no output from this computation.

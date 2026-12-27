@@ -20,51 +20,41 @@ neighborhood, retaining the entire class if smaller.
 \end{theorem}
 
 \begin{proof}
-As in Theorem~\ref{thm:rim-runs}, a comparison between signed
-poles $a,b$ gives the two directed arcs $a\to\bar b$ and
-$b\to\bar a$. At an old variable the positive literal is a pure
-source and its formal negative a pure sink. The interval extension
-argument there shows that old reaches specify the exact projection,
-using smaller closed symmetric endpoints containing the prescribed
-values if necessary. Thus we need exactly the ordered reaches
-$i\to\bar j$ of the demand graph and no self-reach. A missing
-demand can be violated by making its two variables positive and
-all others equally negative. A self-reach would forbid a single
-positive variable.
+By Theorem~\ref{thm:rim-runs} a wire gives arcs
+$a\to\bar b$, $b\to\bar a$. Old positives are sources, their
+negatives sinks. The interval extension there makes the projection
+exactly the old reaches $i\to\bar j$ (restrict to smaller closed
+symmetric intervals containing all prescribed values if needed).
+Every edge of $H$ is necessary by testing two equal positive
+values against equal negatives elsewhere. The one-positive test
+excludes self-reach.
 
-\lead{A quadratic bound in the number of individual old sites}
-Temporarily allow direct old wires. Contract each matching edge
-for the purpose of keeping a plane rotation, remembering the
-signs of the wire ends. The two literal signs need not have a
-planar directed graph. Remove wires and vertices off all old
-source-to-sink paths. A remaining sign cannot reach its opposite,
-by adjoining an old prefix and its reversed complement. Collapse
-strong components in complementary pairs. Their projections to
-the plane graph are connected and disjoint for different pairs
-of components, so these are physical edge contractions. A cyclic
-order with many sign changes is allowed at this intermediate
-stage.
+\lead{Reducing a plane realization}
+First allow old wires. Contract matched edges in the drawing,
+recording end signs. Keep only old source-to-sink paths.
+No productive sign reaches its opposite, by adjoining an old
+prefix and its reversed complement. Thus complementary strong
+components contract together in the plane, their physical images
+connected and disjoint across pairs. Allow any rotation of signs
+temporarily.
 
-For a literal $u$ write $A(u),B(u)$ for its old predecessors
-and old successors. Delete comparisons implied by alternative
-paths. Contract a hidden-to-hidden arc $u\to v$ if the two
-$A$ sets or the two $B$ sets coincide. Also contract the sole
-incoming arc of a hidden sign of indegree one, and dually the
-sole outgoing arc for outdegree one. Each operation also acts
-on the reversed complementary arc. For clarity, the sets
-$\{u,v\}$ and $\{\bar u,\bar v\}$ have no reach in either
-direction, as a reach would give a path from a productive sign
-to its opposite. Hence the two alternative paths survive a
-deletion. For equal $A$ sets, any old source entering either
-end already reaches both. Contracting that branch creates no
-new old reach and cannot change reach to or from the other
-branch. There the $B$ sets agree, so the dual argument applies.
-The degree-one rule has the required equality and keeps any
-merged old source or sink pure. Removing alternative paths before
-contracting ensures acyclicity after contraction. Each reduction
-decreases graph size. Remove duplicates and tautologies throughout.
-Parallel comparisons with one differing sign force a self-reach,
-and with both signs different force a component identification.
+\ifproofdetails
+Write $A(u),B(u)$ for the old predecessors and successors of a
+literal. Remove redundant arcs, then contract a hidden arc
+$u\to v$ with equal $A$ or equal $B$ sets. Contract also the
+unique incoming or outgoing arc of a hidden sign when applicable.
+In each operation include the reversed complementary arc.
+The two branches $\{u,v\}$ and $\{\bar u,\bar v\}$ have no reach
+between them, since otherwise a productive literal reaches its
+opposite. Hence alternative paths survive the paired deletion.
+When the $A$ sets agree, sources reaching either endpoint
+already reach both. The complementary contraction has equal
+$B$ sets, and the two cannot interact. Degree one gives the
+same equality and preserves purity at merged old terminals.
+Deleting alternative paths first preserves acyclicity. Repeat
+to exhaustion, dropping duplicates and tautologies. Parallel
+comparisons differing at one sign force self-reach, and at both
+signs force component identification.
 
 In a remaining connected physical component with $l$ old sites
 and at least three vertices, every hidden sign has both degrees
@@ -104,6 +94,21 @@ pair suffices. The extra cost in a component is at most $l-2$
 by the corner count. Smaller components need no hidden sites.
 Summation gives at most twice the square of the number of old
 sites.
+\else
+Contract hidden arcs whose ends have the same old predecessors
+or successors, together with their reversed complements. Remove
+redundant arcs and suppress degree-one signs. The resulting
+acyclic routes strictly gain old predecessors at each hidden
+step. With $l$ old terminals, Euler's formula bounds the total
+degree excess over four at hidden vertices plus old degrees by
+$6l-12$ in each nonsmall component. Indeed each face has at least
+two same-sign corners and each triangle three. Matching incoming
+to outgoing arcs leaves at most $6l-12$ paths of at most $l$
+hidden steps, counting each hidden vertex at least four times.
+Splitting alternating sign blocks into copies joined by cyclic
+inequalities costs at most $l-2$ extra pairs. Thus $2l^2$ pairs
+suffice in total.
+\fi
 
 \lead{Multiplicity and exact optimization}
 Equal open neighborhoods form independent classes, with complete
@@ -142,5 +147,15 @@ planarity on actual poles and reachability on literals. This
 costs a function of $k$ times polynomial input size.
 
 \lead{Necessity of a quadratic cost}
+\ifproofdetails
 \input{chapters/19-prism}
+\else
+On an $m$ by $m$ grid demand $L_iR_j,T_iB_j$ exactly for $j\ge i$
+and every $L_iB_j,T_iR_j$. A rightward and downward grid suffices.
+A subdivided prism with $O(m)$ old labels forces the four terminal
+lists around one face. A meeting of two routes forces both
+switched demands, so different diagonal row routes are disjoint,
+as are the column routes. Alternation forces all $m^2$ row--column
+meetings at distinct hidden vertices.
+\fi
 \end{proof}

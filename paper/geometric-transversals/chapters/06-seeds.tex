@@ -1,0 +1,180 @@
+\lead{Generating a subgraph before the whole graph}
+We now choose an initial set of $S$ vertices, called seeds, in a
+subgraph $P$ of $H$. Two known neighbors suffice for an update.
+The seeds generate $P$ internally in $h_0$ rounds and all of $H$
+in $h$ rounds overall, with
+\[
+             S(1+h_0)\ll M,\qquad h\ll Z^4.                      \tag{W6}
+\]
+The choice of $P$ will also give a rank bound for its equations.
+
+We first need a slightly weaker seed estimate with no expansion
+assumption. A two-sided secant graph on $v$ vertices with minimum
+degree $D$ can be generated with $O(v/D^{2.99})$ seeds in
+$O(\log^2(2D))$ rounds. Take the integer part of $D$. Keep the
+union of $D$ incident edges per vertex and split each vertex into
+copies of degrees in $[D,2D)$ by grouping incident edges.
+There are at most $2v$ copies. Edges project injectively and
+no neighborhood repeats an original label. Both representations
+persist, perturbing copies slightly after enlarging intervals
+if needed. The schedule projects back.
+
+Fix a large constant $r$, $D'=\floor{c_0D/r}$ and
+$K=\floor{c_1r^3}$ for sufficiently small absolute $c_0,c_1$,
+with $8\le K\le D/10000$. Every set $W$ spanning at least
+$D|W|/32$ edges contains more than $K$ disjoint subgraphs of
+minimum degree $D'$. Indeed $|W|\gtrsim D^3$ by (WN1).
+While at least $D|W|/64$ edges remain, cut at capacity $|W|$
+with the fixed $r$. One block has $\gtrsim D|W|/r^4$ edges on
+$O(|W|/r^3)$ vertices. Peeling below $D'$ leaves a nonempty
+subgraph. Removing it costs $O(D|W|/r^3)$ edges by the degree cap,
+allowing the required number of choices.
+
+If the unknown set $U$ of size $u$ cannot be halved in one round,
+it spans at least $Du/8$ edges. In $U$ take a maximum-cardinality
+family of disjoint subgraphs $P_i$ of minimum degree $D'$.
+Any subset meeting at most $K$ of them spans at most $D/32$
+times its size in edges, by replacement. Within $U$ propagate
+separately from each $P_i$, recording all indices that reach
+a vertex. In one of the first $10000K$ rounds at most $u/10000$
+vertices with fewer than $K$ indices gain any, since each can
+count at most $K$ times. Call vertices with at least $K$ indices
+large and other vertices gaining none stable.
+
+If fewer than $u/10000$ vertices are large, group stable vertices
+by equality of their index sets. Each group meets only subgraphs
+in its set, so internal edges total at most $Du/32$. At least
+$Du/16$ edges join different stable groups by the degree cap.
+Direct each toward an endpoint missing some index present at
+the other and assign that index. Incoming indices are distinct
+by stability. At least $u/10000$ vertices then have at least
+$K$ incoming indices. Select each $P_i$ independently with
+probability $4/K$. Each large vertex, or vertex with $K$ such
+incoming indices, is reached with probability at least half
+within one extra round. In the latter case two selected incoming
+indices suffice. Thus some choice reaches a fixed fraction of
+$U$ with total selected size $O(u/K)$, by expectation and
+Markov's inequality.
+
+After $O(\log(2D))$ batches add the remaining $O(v/D^3)$ vertices
+as seeds. The selected graphs have total size $O(v/K)$, counting
+all batches. Generate them simultaneously from the start, then
+run the batches as planned. For the inductive seed bound the
+multiplier is $O(D^{2.99}/(K(D')^{2.99}))=O(r^{-0.01})<1/2$
+for large fixed $r$ and then large $D$. Each recursion level
+adds $O_r(\log(2D))$ rounds and there are $O(\log(2D))$ levels.
+Take every vertex at bounded degree. This proves the weaker bound.
+
+\lead{Where to stop descending}
+Take scales $t_0,t_1,\ldots$ below $d$, starting at a sufficiently
+large absolute constant with $t_{j+1}=t_j^{11/10}$, then append
+the root $H$ at $d$. The bounded case uses all vertices. At a
+nonroot scale $t=t_j$ set
+\[
+ a=t^{.99},\qquad b=t^{.95},\qquad \beta'=t^{-1/4},\qquad
+ \lambda=(\log_2 t)^{-3}.
+\]
+Pad the two sides to $n$ and use the simultaneous cuts with
+parameter $n^{1/3}t/d$ and truncation $K_0+10j$. This parameter
+is at least one by (WN1). Grouping by names at this and coarser
+scales, the size of one block and the sum of sizes at this level
+are at most
+\[
+                    C(j+1)Mt^3,\qquad C(j+1)nd/t .             \tag{W7}
+\]
+The cuts cost at most $nd/8$ by summation. Keep the original
+edges for use at the root.
+
+Work downwards within the surviving parent blocks. Peel below
+degree $a$ and call the result $Q$ with $v$ vertices. Repeatedly
+extract disjoint nonempty subgraphs of size at most $\beta'v$
+and minimum degree at least $b$. Stop if the edges of $Q$
+incident to their union reach $vt^{3/4}$. In that case retain
+$Q$ as a terminal block, together with its list of subgraphs.
+Before the last choice the incident count was at least $a/2$
+times the union size. Thus the final union has size at most
+$3vt^{-.24}$.
+
+Otherwise remove the union, peel below $a$ and split every cut
+with fewer than $\lambda$ times the smaller volume in crossing
+edges, peeling again before each split. Volume means sum of
+current degrees. Each final nonempty ordinary block of size $w$
+has minimum degree at least $a$ and satisfies
+\[
+              e(U)\le b|U|\quad (|U|\le\beta'w),               \tag{W8}
+\]
+since otherwise peeling below $b$ would give another eligible
+subgraph. Averaging over subsets of size $\floor{\beta'w}$ bounds
+its volume by $Ct^{6/5}w$.
+
+Additional splits never duplicate a vertex. By (W7), peeling
+and removing the unions cost
+$O(nd\sum_j(j+1)(t_j^{-.01}+t_j^{-1/4}))$.
+For a split charge $\lambda$ per edge end on the side smaller
+by vertex count. Its size at least halves on each such charge.
+Before a split the piece has size greater than $\beta'v$, or
+it would have been eligible. Each end pays at most
+$1+\log_2(1/\beta')$ times within $Q$. Thus all splits cost
+$O(nd\sum_j(\log t_j)^{-2})$. For large $t_0$ the terminal
+blocks and ordinary bottom blocks retain at least $nd/2$ edges.
+
+Declare these leaves usable. Moving upwards, a parent at level
+$j$ is usable if its usable children retain at least a fraction
+$\rho_j=1/(20(j+1)^2)$ of its edges. Otherwise the usable
+children's contribution there is less than this fraction.
+Charging surviving leaf edges at their first unusable ancestor
+shows the root is usable, since $nd\sum_j\rho_j<nd/2$.
+
+\lead{Passing known vertices up the chain}
+At the root the induced edge fraction bound gives minimum degree
+at least $d$. A set of fraction $x\le1/2$ has at least
+$nd(x-x^{11/10})$ crossing edges and volume at most $2ndx$
+plus that boundary. Thus the same cut bound holds with $t=d$.
+
+In an ordinary block or the root, volume $k=8w/\lambda$ of known
+vertices suffices to leave at most $wt^{-4}$ unknown vertices
+in $O((\log t)^4)$ rounds. When the known volume is smaller,
+the boundary has at least $8w$ edges. Otherwise it has at least
+$\lambda a\ge8$ times as many edges as unknown vertices.
+At most one edge per unknown vertex fails to contribute to
+an update. Each round transfers at least $\lambda/2$ times
+the smaller volume. Use the total volume bound to reach half,
+then push unknown volume below $wt^{-4}$. The known volume now
+exceeds $wt^{3/4}$. At the root another $O(Z/\lambda)$ rounds
+give completion.
+
+A usable child of scale $u$ need only return known volume equal
+to its size times $u^{3/4}$ or more. A terminal child does so by
+generating its listed graphs. For an ordinary parent or the root
+at scale $u\le t\le u^{11/10}$ descend into one usable child of
+size at least $k/u^{3/4}$ if possible. The volume returned cannot
+decrease in the parent.
+
+Otherwise stop. Collect disjoint subgraphs from usable children
+until their union has parent volume at least $k$. Before then
+fewer than $k<\rho_j|E(\text{parent})|/4$ parent edges meet
+the union, since $\rho_j\lambda a$ is large. Some usable child
+retains half its edges off the union. Peel there to minimum
+degree $u^{.99}/4$ using the original child minimum degree.
+The total size collected is at most $k/a+k/u^{3/4}\le2k/u^{3/4}$
+by the last choice.
+
+Generate the selected graphs in parallel using the weaker bound.
+At a terminal child and in the small-child alternative respectively
+the seed costs are at most
+\[
+ CM(j+1)u^{3-.24-.95(2.99)},\qquad
+ CM(j+1)(\log t)^3 u^{3.3-.75-.99(2.99)} .
+\]
+Both exponents are below $-.07$. If the descent reaches an ordinary
+bottom block, take it as $P$ and seed it entirely. Otherwise take
+the parent of the chosen terminal child, or the parent using the
+small children, as $P$. After its growth step add any remaining
+$wt^{-4}$ vertices to the initial seeds by monotonicity, at cost
+$O(M(j+1)t^{-1})$. Thus, for its scale $t$,
+\[
+                 S\ll Mt^{-1/20},\qquad h_0\ll(\log t)^4 .
+\]
+At later levels return just the required volume. The fourth powers
+of the logarithms sum to $O(Z^4)$, proving (W6). If $P=H$ take
+$h=h_0$.

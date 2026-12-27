@@ -1,6 +1,9 @@
 \lead{How much can a different table save?}
-For the tables of \eqref{eq:T1} let $\gamma$ be the infimum of
-$(4\log K-\log S)/\log M$. Split the six expressions into the
+For \eqref{eq:T1} let $K$ bound each of the twelve image sizes,
+six before translation and six after. Over finite tables with
+$S$ records and $M\ge2$ distinct translations per record let
+$\gamma$ be the infimum of $(4\log K-\log S)/\log M$.
+Split the six expressions into the
 four columns $\{a,2a-t\},\{b\},\{c,2c-t\},\{z\}$. For any finite
 integer law on the record $X=(a,b,c,z,t)$ and translation $v$, put
 \[
@@ -14,7 +17,7 @@ One has
 \[
   \gamma=\inf_{h_0>0}\frac{\sum_i C_i-J_0}{h_0},
   \qquad
-  \frac{13}{8}\le\gamma<\frac{3192733087}{1622942994}.
+  \frac{13}{8}\le\gamma\le\beta.
 \]
 Rational probabilities suffice.
 \end{proposition}
@@ -40,7 +43,10 @@ nonzero coefficient on each private axis. This multiplies the
 record count by $2^{4k_*-\sum k_i}$ with $K=2^{k_*}$.
 Taking limits proves the equality.
 
-The strict upper bound follows from the preceding explicit law.
+For the upper bound take the final group of translations in the
+preceding construction before integer compression. With $K=O(J)$
+we have $4\ln K-\ln S\le\beta\ln X+O(\ln\ln X)$ and
+$\ln M=\ln X+O(1)$.
 For the lower bound write $(A,B,C,Z,V)=(a,b,c,z,v)$,
 $P=B-V,Q=C-V,R'=Z-V,D=V-A$ and $h=H(V\mid A,B,C,Z)$.
 We use
@@ -57,16 +63,13 @@ records proportionally to $m_s^{13/8}$ and choose a translation
 uniformly given the record. Then
 $\sum_s m_s^{13/8}\le K^4$. No restriction on the second code
 is needed for this inequality.
-\ifproofdetails
-\input{chapters/06-entropy-certificate}
-\else
-The certificate for \eqref{eq:second-translation} draws a second
-conditionally independent translation, adds conditional entropy
-and mutual information inequalities and groups terms by their
-integer row lattices.
-\sources{The \derivation{06-entropy-certificate}{complete entropy sum}
-specifies all the coefficients for this step.}
-\fi
+For \eqref{eq:second-translation} take an independent copy of $V$
+conditional on $(A,B,C,Z)$. Its joint conditional entropy with $V$
+is $2h$. Add the conditional entropy and mutual information
+inequalities in Appendix~\ref{app:translation}, identifying lists
+that determine one another by integral linear maps. The sum is
+nonnegative and is bounded above by $2/3$ times the difference
+between the right and left sides of \eqref{eq:second-translation}.
 \end{proof}
 
 This price limits the position table. It does not bound the size

@@ -1,4 +1,4 @@
-"""从第 7 章读取十点和十五点坐标，使用整数行列式复算三点球迹。"""
+"""从附录 B 读取十点和十五点坐标，使用整数行列式复算三点球迹。"""
 
 from collections import Counter
 from itertools import combinations, permutations
@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 
-CHAPTER = Path(__file__).resolve().parents[1] / "chapters" / "07-eleven.tex"
+CHAPTER = Path(__file__).resolve().parents[1] / "chapters" / "appendix-sites.tex"
 
 
 def require(condition, message):

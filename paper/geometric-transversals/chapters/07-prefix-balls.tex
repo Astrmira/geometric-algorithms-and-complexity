@@ -68,7 +68,7 @@ Indeed choose the two outer layers at distance $s$, the inner hit layers and the
 For $q=3,d=4$ this gives 621 triples and 216 quadruples in the same configuration. The following comparison uses a second, small integer realization for the triples.
 
 \begin{proposition}[Computer-assisted]\label{prop:prefix-optima}
-For the prescribed table at threshold three the minimum is 61. For the \followup{c7-int32-621}{specified 135 integer sites} realizing its triples, the minimum over all bounded open balls at that threshold is 87. In particular $H(135,3)\ge87$.
+For the prescribed table at threshold three the minimum is 61. For the 135 integer sites of Appendix~\ref{app:three-points} realizing its triples, the minimum over all bounded open balls at that threshold is 87. In particular $H(135,3)\ge87$.
 \end{proposition}
 
 \begin{proof}
@@ -99,23 +99,27 @@ At equality $v$ has type $001$ if and only if $w$ has type $112$. Second, for an
 \[
                2\sum_j E(u_j)\le 4+\sum_i p(v_i).
 \]
-At equality exactly one row has type $001$ and an even number have type $112$. Both checks are small. For the first, run over $27^2$ pairs of rows, skipping those with an off-diagonal sum above two. For the second, run over $27^3$ ordered triples of rows and read the six entries of $E$ and $p$ from the table. The accompanying Lean proof checks the inequalities and the equality conditions by integer evaluation.
+At equality exactly one row has type $001$ and an even number have type $112$. Both checks are small. For the first, run over $27^2$ pairs of rows, skipping those with an off-diagonal sum above two. For the second, run over $27^3$ ordered triples of rows and read the six entries of $E$ and $p$ from the table.
 
-Apply the matrix inequality to each of the three slices of $f$ with $z$ fixed and each of the three slices of $g$ with $x$ fixed. The rows in both applications are $y$-lines. Adding the nine middle inequalities cancels all weights. If $U$ sites are free, then $2U\le6\cdot4+9\cdot14=150$. Equality would give exactly three $001$ rows on the forward side and an even number of $112$ rows on the backward side. The middle equalities identify these two counts. Hence $U\le74$. For attainment, the \followup{c7-q3-d4-r3-tau61}{61 selected sites} pass the same path test for every pair of internal words, with both endpoint hits taken whenever free.
+Apply the matrix inequality to each of the three slices of $f$ with $z$ fixed and each of the three slices of $g$ with $x$ fixed. The rows in both applications are $y$-lines. Adding the nine middle inequalities cancels all weights. If $U$ sites are free, then $2U\le6\cdot4+9\cdot14=150$. Equality would give exactly three $001$ rows on the forward side and an even number of $112$ rows on the backward side. The middle equalities identify these two counts. Hence $U\le74$. For attainment, the 61 selected sites pass the same path test for every pair of internal words, with both endpoint hits taken whenever free.
 
-For the lower bound over all balls, use rational witnesses from the \followup{c7-grid-strong-net-compatibility}{triple tests}. The certificate in \file{Witnesses.lean} under \file{Transversals/Remaining} keeps only the tests used in the following computation. For each witness the verifier compares all 135 squared distances with its threshold. The resulting triple cannot be entirely free. A separate check in \file{Centres.lean} realizes all 621 prescribed triples on the same integer sample.
+For the all-ball lower bound use rational witnesses to the triple
+tests. Comparing the 135 squared distances with each threshold
+realizes all 621 prescribed triples on the same integer sample.
+No such triple can be entirely free.
 
 Order the sites with third coordinate below $400\,000$ by increasing first coordinate, followed by the others by increasing second coordinate. Number the positions from zero. We bound the size of a free set by branching on a pair $i,j$. In one branch both sites are free. In the other branch they cannot both be free. A repeated index gives a single-site test. When a site is fixed free, any forbidden triple containing it gives a forbidden pair, and any forbidden pair containing it excludes its other endpoint. No fixed free site is counted separately.
 
 At a leaf, scan positions in order. Keep the number of free sites already encountered and six bits recording the last six choices. Initially all seven entries are zero. One can always skip the next site. One may count it as free unless it is excluded or completes a recorded pair or triple whose other sites lie in the window. Overwrite the oldest bit in either case. The scan may ignore longer constraints, including the requirement to count a site previously fixed free. Every actual free set nevertheless supplies a path in its branch by induction on the scan position.
 
-The binary certificate in \file{Run.lean} has 5,742 leaves. On each leaf the final set of reachable states has no entry of count 49 or larger. The checker stores a state with count $a$ and six-bit word $b$ at bit $64a+b$, so the terminal test is a single comparison with $2^{64\cdot49}$. This proves that at most 48 sites are free.
+The branching has $5{,}742$ leaves. No final state of any leaf
+has count 49 or larger. Thus at most 48 sites are free.
 
-Conversely, the \followup{c7-grid-strong-net-exact-87}{upper certificate} leaves 48 sites free. A ball with center $c$ containing a free triple but no selected site would satisfy
+Conversely, the proposed net leaves 48 sites free. A ball with center $c$ containing a free triple but no selected site would satisfy
 \[
           2(p_j-p_i)\cdot c<\|p_j\|^2-\|p_i\|^2
 \]
-for each of its three indices $i$ and every selected $j$. Each of 1,006 certificates gives a positive combination of at most four such inequalities whose left side vanishes and whose right side is nonpositive. For each of the $\binom{48}{3}=17,296$ possible triples there is a certificate using only free indices in that triple. This excludes all centers and radii.
+for each of its three indices $i$ and every selected $j$. Each of 1,006 linear dependences gives a positive combination of at most four such inequalities whose left side vanishes and whose right side is nonpositive. For each of the $\binom{48}{3}=17,296$ possible triples there is a certificate using only free indices in that triple. This excludes all centers and radii.
 \end{proof}
 
 The table uses a restricted family of balls. Its lower bounds carry over to arbitrary balls on a realization. Its upper bounds need not carry over, even on precisely the same sites. Also, a query of \eqref{eq:prefix-criterion} has at most $d+1$ hits. The construction by itself gives no guarantee across polynomially growing thresholds.
@@ -129,29 +133,8 @@ The table uses a restricted family of balls. Its lower bounds carry over to arbi
 There are 15 distinct integer sites $p_{x,y}$ in $\R^3$, indexed by $x\in\{0,1,2\}$ and $y\in\F_5$, with a bounded open ball for every $(c,j)\in\F_5^2$ containing exactly the sites with $y=c+jx$. All squared distance comparisons have absolute margin at least 12.
 \end{proposition}
 \begin{proof}
-Use the following sites for $y=0,1,2$ and obtain negative labels by applying $U(a,b,e)=(-a,-b,e)$.
-\[
-\begin{array}{c|rrr}
- x & p_{x,0}&p_{x,1}&p_{x,2}\\\hline
- 0&(0,0,-62)&(-35,-58,26)&(-6,-36,14)\\
- 1&(0,0,21)&(-46,19,-66)&(110,6,-19)\\
- 2&(0,0,-42)&(18,-39,-16)&(-141,-200,104)
-\end{array}
-\]
-The following rows specify the center and squared radius. The ball for $(-c,-j)$ is the image under $U$.
-\[
-\begin{array}{cc|rr@{\qquad}cc|rr}
- c&j&\text{center}&r^2&c&j&\text{center}&r^2\\\hline
- 0&0&(0,0,-21)&1817&4&1&(58,-8,33)&4981\\
- 1&0&(-56,-65,-51)&7401&0&2&(86,191,-158)&54134\\
- 2&0&(255,-272,272)&190396&1&2&(-53,-31,-28)&3981\\
- 0&1&(-125,-302,-271)&151326&2&2&(32,-33,-19)&2621\\
- 1&1&(220,-149,416)&225427&3&2&(-189,109,362)&164479\\
- 2&1&(-51,-11,-10)&3654&4&2&(101,282,-217)&113596\\
- 3&1&(36,12,-23)&2935&&&&
-\end{array}
-\]
-For each row with center $a$, take $r^2-\|p_{x,y}-a\|^2$ on the three prescribed sites and its negative on the other twelve. The minimum over the table is 12. The \followup{c6-complete-three-columns-p5}{integer data} include the reflected rows. This is a strict incidence statement. It imposes no common boundary condition on the three sites of a trace.
+Take the \hyperref[cert:three-columns]{nine initial sites and thirteen balls in Appendix~\ref{app:sites}}. Reflection by $U(a,b,e)=(-a,-b,e)$ supplies the remaining sites and sends $(c,j)$ to $(-c,-j)$.
+For each row with center $a$, take $r^2-\|p_{x,y}-a\|^2$ on the three prescribed sites and its negative on the other twelve. The minimum over all 375 comparisons is 12. Reflection preserves this minimum. This is a strict incidence statement. It imposes no common boundary condition on the three sites of a trace.
 \end{proof}
 
 \input{chapters/07-rosters}

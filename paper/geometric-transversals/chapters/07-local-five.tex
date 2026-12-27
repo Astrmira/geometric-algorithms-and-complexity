@@ -17,9 +17,7 @@ On a sphere, ball tests are halfspace tests. On a plane lift to
 $(x,y,x^2+y^2)$ and again use halfspaces. In both cases all sites
 are extreme. For the cubic argument order the sites by their real
 parameters. In both arguments we assume for contradiction that every
-candidate five contains a strict triple. The finite checks and
-the sharp examples are reproduced by
-\texttt{verify\_local\_five.py}.
+candidate five contains a strict triple.
 \ifproofdetails
 
 For ten extreme sites perturb into general position preserving all
@@ -88,12 +86,9 @@ Hence as the deleted parameter increases the $H$ bits are nondecreasing
 if $Z$ is true and nonincreasing otherwise. Replacing an index by
 the next unoccupied index one step up cannot decrease $Z$.
 
-Require a triple in each of the eight five-sets of zero-based
-lexicographic ranks $111,115,160,189,285,287,356,385$ among the
-$\binom{11}5$ choices. With the preceding implications for consecutive
+Require a triple in each of the eight five-sets in Appendix~\ref{app:core-census}. With the preceding implications for consecutive
 deletions and unit index steps this gives 9,122 clauses on
-$165+462+462$ variables. The certificate derives the empty clause
-in 86 steps. At each step negate the proposed clause and use only
+$165+462+462$ variables. The empty clause follows in 86 steps. At each step negate the proposed clause and use only
 unit propagation on earlier clauses to reach a contradiction.
 
 For the perturbation assertion the original four-site determinants

@@ -1,0 +1,41 @@
+For (W2) pair the site sample with an independent copy. Given a
+violating range with mean $\mu=\pi n_U$, the second count $X'$
+is within $\mu/4+L^2/2$ of its mean with probability at least
+one half by the variance bound. Thus
+$|X_U-X'|\ge(X_U+X'+L^2)/20$. With high probability the union
+has at most $4\pi n$ sites. Conditional on union and intersection
+the symmetric difference splits by independent fair signs. Each
+trace costs $O(e^{-cL^2})$ by the sign tail, and only $m^{O(1)}$
+traces occur on the union.
+
+The row and bin caps follow from binomial tails summed over the
+at most $2B$ bins per selected row. In a prescribed trapezoid $A$
+each row site passing the prefix test contributes at least $d/8$
+shift weight there, since the whole downward segment is included.
+At most $16Tt/d$ such sites occur. Conditional on sampling the
+defining sites, their additional sampled count has mean at most
+$16Tu/d$, giving the asserted bound except with probability
+$m^{-30}$ for a sufficiently large constant.
+
+For $q$ in the row let $M_A(q)$ be the total original weight of
+rows whose shift at $q$ belongs to $A$. At most $8Tt/a$ sites
+have $M_A(q)\ge a/4$. Conditional on sampling the endpoints,
+$O(Tu/a+L)$ of these are sampled except with probability $m^{-30}$.
+Otherwise the expected number of other contributing selected rows
+at that site is at most $ca/4$. For integer $a\ge C_2 L$ the
+chance of reaching $a$ even including the given row is at most
+$m^{-30}$. Sum only over sampled endpoints and sampled triples,
+multiplying by the sampling probability of the distinct sites,
+allowing repetitions and baseline ends. Including the row choices
+and $a\le\ceil{3W}$ the failure probability is
+$O(W(1+u)^3(1+W)m^{-30})=o(1)$.
+
+For (WN2) take $A$ on the two extremes of the counted entries.
+The earlier shifts drop by at least $8v$ and at most $1.005H_i/2$.
+The chord differs from an entry by at most $2v$, so these shifts
+lie in $A$. Use the preceding bounds for large $a$ and the row
+cap otherwise. Finally the initial flag count has second moment
+$O(W^2u^2)$ by conditioning on the rows and applying Cauchy--Schwarz
+to their individual second moments $O(u^2)$. Exceptional events
+therefore cost $o(Wu)$ in expectation, permitting the simultaneous
+choice.

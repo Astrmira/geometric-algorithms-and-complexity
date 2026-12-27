@@ -120,6 +120,16 @@ def programs(root=ROOT, *, current=False):
         rows["H2T"] = "experiments/handbook_20261223/angular_rows_and_scale_transfer.py"
         rows["H2U"] = "experiments/handbook_20261223/one_sided_angular_windows.py"
         rows["H2V"] = "experiments/handbook_20261223/floored_rank_cuts.py"
+        rows["H2LC"] = "experiments/handbook_20261223/local_triangle_and_cluster_counts.py"
+        rows["H2CB"] = "experiments/handbook_20261223/compressed_witnesses_and_rank_blocks.py"
+        rows["H2LK"] = "experiments/handbook_20261223/small_dense_sets_and_local_rank.py"
+        rows["H2MW"] = "experiments/handbook_20261223/floored_edge_weights.py"
+        rows["H2GS"] = "experiments/handbook_20261223/optimal_gaussian_and_gram_shells.py"
+        rows["H2SG"] = "experiments/handbook_20261223/private_slope_digits_and_fixed_gaussian_prefixes.py"
+        rows["H2PF"] = "experiments/handbook_20261223/three_growth_factors_for_the_prefix_table.py"
+        rows["H2DP"] = "experiments/handbook_20261223/depth_packing_and_ordered_sampling.py"
+        rows["H2IC"] = "experiments/handbook_20261223/direction_entropy_and_depth_limit.py"
+        rows["H2FH"] = "experiments/handbook_20261223/local_arcs_and_moving_horizontal_coordinates.py"
         rows["H7C"] = "experiments/handbook_20261223/alternating_cuttings.py"
     return rows
 

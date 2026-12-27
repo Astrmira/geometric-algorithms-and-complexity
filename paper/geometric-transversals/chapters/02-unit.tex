@@ -108,22 +108,6 @@ Divide by $R$ to obtain unit balls. With $q=(0,1,0)$ we have
 \]
 Alternatively, multiply the original coordinates and radius by $L=512RD^2H$. As $Dh=8^{k-i}$, all data, centers and the common radius $LR$ are integers. The bit bound follows from $\log_2(LR)=O(k(k+\log(2K)))$. In these coordinates every signed squared-distance margin has magnitude greater than $(L\theta h)^2/3$.
 
-\heading{Exact checks}
-The script \file{experiments/verify_congruent_balls.py} builds integer directions by complex multiplication. It compares original three-dimensional squared distances with the same squared radius at every cell. This includes all blocks before parity filtering. The recorded runs check 2,074,832 comparisons.
-\begin{center}
-\small
-\begin{tabular}{@{}rrrrr@{}}
-\toprule
-Depth & $K$ & Blocks & Centers & Radius bits\\
-\midrule
-4 &1&80&256&406\\
-5 &1&192&1,024&580\\
-6 &1&448&4,096&784\\
-4 &1,000&80&256&685\\
-\bottomrule
-\end{tabular}
-\end{center}
-
 \input{chapters/02-centers}
 \input{chapters/02-motions}
 \input{chapters/02-center-paths}
@@ -193,11 +177,6 @@ The grid realization works before any parity filtering. Thus the deletion and re
 \]
 When replicating a site, keep all centers and the radius unchanged and place distinct copies in a neighborhood preserving the strict comparisons. One $n$-site instance simultaneously needs $(1-o(1))n$ selections for every $s=o(\log n)$. The general estimate above allows the sample to depend on $s$.
 
-\heading{A separate geometric certificate}
-{\small
-
-A separate Lean proof in \file{CongruentBalls.lean} certifies $\eps\abs S\ge\ln(1/\eps)/48$ for $0<\eps\le1/3$ with the project's quaternary tree, for both threshold conventions. Notes 45 and 49--51 give proofs, program names and the exact scope of the formal checks.}
-
 \section{How many radii are needed?}\label{U8}
 
 Chapter~\ref{ch:grid} uses a parabolic cylinder and radii in an arbitrarily small interval. The unit balls in Sections~\ref{U3}--\ref{U4} use unrestricted sites. We now impose both the cylinder and the common tangent line and vary the number of available radii.
@@ -216,7 +195,7 @@ For $R\ge8$ and $m\ge2$ take the largest power of two $D=2^d\le\min(m,R/4)$ and 
  (2\tau^2\lambda X,2\tau\lambda Y,2\tau^2\lambda^2Y^2),\qquad
  (2\tau^2\lambda a,2\tau^3\lambda v,1-\tau^2 v^2).
 \]
-The squared radius is the sum of the squares of the last two center coordinates. Only $D$ values of $v$ are used. Translate copy $j$ along the axis by $j/(4q)$, $0\le j<q$. As $\lambda$ decreases to zero, powers at other copies tend to the squared separation of the translations. At the common point they tend to $(j/(4q))^2+2\tau^2v^2-1<0$. Decreasing $\lambda$ preserves the strict local comparisons in \cite{Archive}.
+The squared radius is the sum of the squares of the last two center coordinates. Only $D$ values of $v$ are used. Translate copy $j$ along the axis by $j/(4q)$, $0\le j<q$. As $\lambda$ decreases to zero, powers at other copies tend to the squared separation of the translations. At the common point they tend to $(j/(4q))^2+2\tau^2v^2-1<0$. Decreasing $\lambda$ preserves the strict comparisons within each copy.
 
 Trim or distribute $N$ sites evenly among the $qM$ labels, perturbing duplicates horizontally. A net of size less than $N/(2V)$ with $V=\ceil{N/(qM)}$ leaves more than $N/2$ sites on unselected labels. The $qD/2$ avoiding queries from section~\ref{U2} cover them, forcing a missed range of size above $N/R$. Thus the minimum is at least $\min(N,qM)/4$, and $qD\ge R/8$.
 
@@ -355,8 +334,3 @@ Here $t'_1=2(a-x_1)/f_t(y_1,t_1)$. The bound holds on the entire relevant interv
 
 \heading{Strict signs}
 For any finite restriction choose one query per distinct trace. In a graph diagram move each query slightly towards exclusion, then perturb the sites generically. This preserves the finite incidences. For pseudo-disks multiply all widths by the same factor just below one. Positive-width boundary ties are now strictly excluded. The open cutoff $c\rho y$ may be shifted slightly inwards since equality is handled by the intermediate strip. Move the $x$ coordinates slightly to avoid any zero-width tip coincidences before perturbing heights. All width-order and convexity arguments still apply. Generic shifts avoid triple crossings. The estimates therefore apply to the original open balls.
-
-\heading{Arithmetic checks}
-{\small
-
-Note 71 gives the complete estimates. The program \file{verify_cylinder_radii.py} checks the derivative identities by polynomial interpolation, the continuation with rational bounds on radicals and replicated tables by exact distances. The radius theorem is separate from the Lean checks in Section~\ref{U7}.}

@@ -451,12 +451,18 @@ $$
 
 ### 2　从矩形的外部刺点走向一般凸集
 
-当前基准是[定理 6.3](results.md#r06p)。记 $R=1/\varepsilon$。由[按横距档分组与有序凹行](../notes/1674_balancing_the_two_costs_below_the_square_root_of_a_logarithm.md#main)，存在绝对常数 $\delta>0$ 使
+**v5 的[定理 6.3](results.md#r06p)。** 取 $R=1/\varepsilon$，$X=\log_2\log_2 R$。对充分大的 $R$，
 $$
- R\frac{(\log R)^4}{(\log\log R)^{7869/4000}}
- \ll f_2(R) \ll R^{3/2}(\log R)^{1/2-\delta}.
+ G(R)=\frac{(\log_2 R)^4}{X^\beta(\ln X)^\xi},\qquad
+ R G(R)\ll f_2(R)\ll\frac{R^{3/2}}{\sqrt{\ln R}}.
 $$
-[三维](results.md#r06w)和[六维起](results.md#r06u)给出一般上界，[五维](results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](results.md#r06e)的等价性只用于指定五维测试。[排列耦合](results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。平面上界已可独立改进。平方根对数的证明可绕过代数高度界。要进一步降低对数指数，可单独研究从带权梯形到实际刺点的代价，以及同等密度下有序凹行的数量上限。要降低 $3/2$，还需把低密度下有序表的损失从对数幂推进为主参数的正幂，或另找构造。后面的研究路径记录中，早期较弱参数以这里的定理为准。
+其中 $\beta\approx1.94007526$，$\xi\approx3.88886508$。[下界](../notes/1811_three_growth_factors_for_the_planar_weak_net_lower_bound.md#main)来自多组方向共用数位的构造，[上界](../notes/1707_a_square_root_logarithmic_saving_for_planar_weak_epsilon_nets.md#main)适用于任意平面有限支撑概率。
+
+[命题 6.4](results.md#r06dp)用半平面深度比较装填和刺点数。[定理 6.8](results.md#r06dx)给出主幂的双向判据。对 $1<q\le3/2$，记 $h=q/(q-1)$。上极限指数至少为 $q$，当且仅当沿某个 $m\to\infty$ 的序列，能在 $m^{h+o(1)}$ 个点上排出同量级的严格凹链，每行长度和每点度数均为 $m^{1+o(1)}$，任一位置对各行的闭半平面深度之和至多为 $m^{1+o(1)}$。[带次序条件的加强版](../notes/1818_every_power_threshold_is_equivalent_to_a_sparse_table_of_concave_chains.md#main)另给出共点处的斜率分离。
+
+在 $q=3/2$ 处，要判定的是约 $m^3$ 个点与约 $m^3$ 行能否同时满足这些条件。构造出相应的表可抬高下界。在某个 $q<3/2$ 就排除这样的表可降低上界的主幂。[整数时刻受限的方向族](../notes/1826_the_sharp_depth_packing_limit_for_popular_directions_with_polynomial_clocks.md#main)和[首次弯曲前的系数秩](../notes/1830_horizontal_coefficients_must_span_almost_all_row_functions_before_first_bending.md#main)给出两类构造所受的限制，均未排除一般表。
+
+[三维](results.md#r06w)和[六维起](results.md#r06u)给出一般上界，[五维](results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](results.md#r06e)的等价性只用于指定五维测试。[排列耦合](results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。下文按研究顺序保留早期参数。
 
 **12 月 23 日研究进度。** 以 [12 月 23 日原件与复算](../experiments/handbook_20261223/README.md)中的 Q4480 为基准，[929](../notes/929_multiscale_binary_clocks_for_planar_weak_nets.md)、[931](../notes/931_variable_digit_widths_and_a_dense_low_coordinate.md) 先后改进平面构造。写 $X=\log_2\log_2 R$，$T=\log_2 X$，$G=(\log_2 R)^4\log_2\log_2 T/(X^2T\log_2 T)$。所得下界为 $\Omega(RG)$，允许输入集外的任意刺点。[934](../notes/934_integer_positions_with_span_proportional_to_the_number_of_records.md) 还在每轴 $b\ge C\log R$ 位的整点集上给出 $\Omega(R\min\{b,G\})$。原题仍隔着主幂差。
 
@@ -474,7 +480,7 @@ $$
 
 **三投影与刚性。** [968](../notes/968_parabolic_flag_boxes_force_atomic_conditional_motions.md)、[969](../notes/969_exact_local_correction_of_a_four_term_polynomial_test.md)、[970](../notes/970_projective_agreement_on_a_positive_measure_set_of_real_flags.md)、[971](../notes/971_eight_tangent_directions_under_an_absolutely_continuous_flag_limit.md) 从有密度的实关联极限推出八维刚性。[972](../notes/972_entropy_of_two_separated_draws_from_the_same_real_line.md)、[973](../notes/973_pairwise_absolute_continuity_for_additive_triples_on_the_real_line.md)、[974](../notes/974_diffuse_real_flags_at_the_critical_rectangle_exponent_have_density.md) 由两侧无原子推出密度。[975](../notes/975_eliminating_the_extra_real_parameter_in_all_diffuse_limits.md)、[976](../notes/976_one_diffuse_projection_suffices_for_the_real_flag_limit.md)、[977](../notes/977_rank_intervals_and_multiplicative_scales_in_an_incidence_table.md)、[978](../notes/978_three_distinct_limiting_directions_over_a_common_point_law.md)、[979](../notes/979_finite_separated_partitions_and_a_three_projection_entropy_loss.md)、[980](../notes/980_a_diffuse_affine_chart_for_critical_finite_incidence_tables.md) 用三组方向的投影熵损失证明可以选到所需的图。由 [981](../notes/981_no_ninth_negligible_motion_and_an_integer_system_without_parameters.md)，在弱网反设下可以去掉最后的实参数。下一步要利用方基外的关联约束，单靠正则代数根仍无合用的次数界。[982](../notes/982_eight_dimensional_rigidity_in_real_extremal_point_line_arrangements.md) 单独给出真实近极值点线表上恰为八维的刚性子构型，含两侧规模不平衡的情形。
 
-**书中现有界。** [第 6 章](results.md#r06p)给出平面下界 $R(\log R)^{4-o(1)}$ 与上界 $O(R^{3/2}\log^2(2R))$，精确的迭代对数因子见定理。只要每个 $1/R$ 方格至多含 $Dr/R$ 个点，[局部点数条件](results.md#r06d)已足以推出 $O_D(R\log(2R))$。线性结论覆盖面积 $a_D/(R\log(2R))$ 以下的部分。带代表点面积间隔的微扰格点可扩至 $a/R$，一般输入仍需研究。下面保留从低次下界到目前结论的逐步构造。
+**局部密度。** 只要每个 $1/R$ 方格至多含 $Dr/R$ 个点，[局部点数条件](results.md#r06d)已足以推出 $O_D(R\log(2R))$。线性结论覆盖面积 $a_D/(R\log(2R))$ 以下的部分。带代表点面积间隔的微扰格点可扩至 $a/R$，一般输入仍需研究。下面保留从低次下界到目前结论的逐步构造。
 
 [笔记 263](../notes/263_planar_weak_nets_by_separated_bending.md) 给出 $\Omega(R(\log R/\log\log R)^2)$ 的平面下界。每条线同时使用许多子集的凸包。一个外部点即使落入多条弯曲线的整凸包，也只能在至多两条线上绕开共同格点。[笔记 264](../notes/264_dyadic_directions_in_a_planar_weak_net.md) 以同一坐标对上的二进斜率将下界提高到 $\Omega(R(\log R)^2/\log\log R)$。[笔记 266](../notes/266_limits_of_quadratic_grid_replacement.md) 在固定坐标步长、一个坐标保持线性的二次型格线模型中得到匹配上界，并给出从替换下界反推尺度数的必要条件。
 
@@ -581,11 +587,11 @@ $$
 
 **树分割与树上矩形。** [二分区间的边界副本](../notes/1501_boundary_copies_and_the_limit_of_binary_interval_potentials.md#main)和[任意加权区间的稀疏子表](../notes/1502_a_sparse_trace_obstruction_for_every_fixed_interval_potential.md#main)证明，只按固定区间势逐次下降计费的系数至少为 $\Omega((\log s/\log\log s)^2)$，这不限制树分割本身。对向上路径乘区间，[逐点匹配约束](../notes/1503_a_sharp_local_matching_bound_for_upward_paths_times_intervals.md#main)在上限为二时已经允许 $\Theta(n\log n/\log\log n)$ 条边。另用[逐轮平分起点](../notes/1504_equivalence_of_tree_rectangle_density_and_one_coordinate_entropy.md#main)证明，树上加权密度的单对数界与平面单端坐标熵界等价。两条等价命题均待证明，一般平面的弱网界保持不变。
 
-**平面下界跨过二重对数的平方。** [四列平移的熵判据](../notes/1505_an_entropy_criterion_for_translating_four_position_tables.md#main)配合[十一行五列整数表](../notes/1506_a_five_column_integer_witness_below_the_second_power.md#main)，经[公用线性形式压缩](../notes/1507_turning_a_fixed_vector_table_into_short_integer_clocks.md#main)与[省去一个平方项的投影](../notes/1508_an_exponent_below_two_in_the_planar_weak_net_lower_bound.md#main)，将平面一般凸集弱网下界提高到 $\Omega(R(\log R)^4/(\log\log R)^{1.96725})$。写 $G=(\log_2 R)^4/(\log_2\log_2 R)^{1.96725}$，输入限 $m\ge C\log R$ 位时有 $\Omega(R\min\{m,G\})$。对于 $M\ge R$ 个以内的测试和 $L=1+\log_2(M/R)\le G$，[有限族紧阶](../notes/1509_the_size_of_a_test_family_and_empty_convex_polygons.md#main)为 $\Theta(RL)$。第 2 问的主幂差仍在。
+**早期平面下界首次把二重对数的指数降到 2 以下。** [四列平移的熵判据](../notes/1505_an_entropy_criterion_for_translating_four_position_tables.md#main)配合[十一行五列整数表](../notes/1506_a_five_column_integer_witness_below_the_second_power.md#main)，经[公用线性形式压缩](../notes/1507_turning_a_fixed_vector_table_into_short_integer_clocks.md#main)与[省去一个平方项的投影](../notes/1508_an_exponent_below_two_in_the_planar_weak_net_lower_bound.md#main)，将平面一般凸集弱网下界提高到 $\Omega(R(\log R)^4/(\log\log R)^{1.96725})$。写 $G=(\log_2 R)^4/(\log_2\log_2 R)^{1.96725}$，输入限 $m\ge C\log R$ 位时有 $\Omega(R\min\{m,G\})$。对于 $M\ge R$ 个以内的测试和 $L=1+\log_2(M/R)\le G$，[有限族紧阶](../notes/1509_the_size_of_a_test_family_and_empty_convex_polygons.md#main)为 $\Theta(RL)$。第 2 问的主幂差仍在。
 
 **有序仿射提升的平均重数。** [四列位置的熵公式](../notes/1510_the_exact_entropy_problem_for_a_common_translation_in_four_position_tables.md#main)表明当前时钟法只能调整对数因子。对精确有序仿射提升，写 $Z=\log_2(2N)$、$X=\log_2 Z$。[一次关系](../notes/1511_linear_relations_and_counting_exceptional_steps_in_ordered_affine_lifts.md#main)在行长 $q\ge C Z^2$、本层共线数 $B\le q/4$ 时给出 $I/D_*=O(Z^2)$。[同行共用的未处理层表](../notes/1512_a_shared_list_of_unresolved_layers_by_splitting_failed_intervals.md#main)把[平均重数的紧阶](../notes/1513_the_order_of_average_multiplicity_for_rows_longer_than_a_cubed_logarithm.md#main)延伸到 $q=Z^{\alpha+o(1)}$ 的每个固定 $\alpha>3$，此时 $B=o(q)$ 下最坏为 $\Theta((Z/X)^2)$。这排除了将上述弱网下界中的所有行原样改为层内不交的有序仿射提升，不排除其他几何构造。
 
-**平移表能达到的指数。** 令 $m_s$ 是记录 $s$ 可用的平移数，原有四列与移后四列的值数都不超过 $K$。只要一个带符号的和能区分记录，[单列条件熵](../notes/1514_a_four_thirds_bound_for_translated_position_tables.md#main)与[两列计数](../notes/1515_a_product_bound_for_the_three_halves_obstruction.md#main)分别给出 $4/3$ 和 $3/2$ 的指数下限。[两次条件独立抽取](../notes/1516_two_conditional_translations_give_a_thirteen_eighths_moment_bound.md#main)进一步给出 $\sum_s m_s^{13/8}\le K^4$，对含挠元的交换群也成立。这将四列表的指数限制为 $13/8\le\gamma<1.967249065$。平面一般下界中已实现的分母幂仍取 $1.96725$。
+**平移表能达到的指数。** 令 $m_s$ 是记录 $s$ 可用的平移数，原有四列与移后四列的值数都不超过 $K$。只要一个带符号的和能区分记录，[单列条件熵](../notes/1514_a_four_thirds_bound_for_translated_position_tables.md#main)与[两列计数](../notes/1515_a_product_bound_for_the_three_halves_obstruction.md#main)分别给出 $4/3$ 和 $3/2$ 的指数下限。[两次条件独立抽取](../notes/1516_two_conditional_translations_give_a_thirteen_eighths_moment_bound.md#main)进一步给出 $\sum_s m_s^{13/8}\le K^4$，对含挠元的交换群也成立。结合后来的[构造](results.md#r06t)，四列表的指数满足 $13/8\le\gamma\le\beta$，其中 $\beta\approx1.94007526$。这一限制只适用于位置表。
 
 **由关联图寻找下界。** 若半空间与点在 $D$ 维有 $E$ 个关联，$c_t$ 为 $t$ 行的最大公共列数，则[按刺点高度排序](../notes/1517_projecting_halfspace_incidences_and_the_profile_of_common_neighbors.md#main)在 $D-1$ 维给出 $\Omega_D(E/\sum_t c_t)$ 的弱网下界，逆密度取 $2mn/E$。[非负仿射损失](../notes/1520_a_rectangle_bound_for_nonnegative_affine_losses_and_a_sharp_profile_gap.md#main)可以改用稍宽门槛下的最大完整矩形。两份证书在取整超平面上相差一个对数。[八点三十四带](../notes/1518_a_sign_rank_six_witness_for_rounded_lines_and_positive_error_density.md#main)证明取整直线的符号秩恰为六，秩五在近线区域至少错固定正比例。[增添独立方向](../notes/1519_lifting_strip_witnesses_to_rounded_hyperplanes_and_counting_errors.md#main)得到 $s$ 个横变量时的符号秩下限 $2s+4$。这限制用该图作符号表示再投影的维数，一般弱网的上下界未变。
 
@@ -635,7 +641,7 @@ $$
 
 **平面一般凸集的对数幂改进。** [斜率和截距的秩分块](../notes/1662_locating_horizontal_scales_from_slope_and_intercept_ranks.md#main)定位共同横距档，[对方向与内接四边形同时配权](../notes/1663_one_distribution_controlling_angular_overlap_and_all_inscribed_quadrilaterals.md#main)后可[抽取严格凹行](../notes/1664_extracting_ordered_concave_rows_with_sublogarithmic_losses.md#main)。用[辅助行段传递横向间距](../notes/1665_transferring_horizontal_separation_between_disjoint_intervals_of_rows.md#main)，再以[七点行列式排除高密度有序表](../notes/1666_a_logarithmic_gap_for_ordered_concave_incidence_tables.md#main)。由此[先得到的上界](../notes/1667_saving_a_fixed_power_of_the_logarithm_in_planar_convex_weak_nets.md#main)为 $O(R^{3/2}(\log R)^{1-\delta})$，$\delta>0$ 是绝对常数。此法不要求任意排列的耦合猜想。手册第 2 问仍有主幂差距。
 
-**平面上界的两步证明。** 用[设定质量下限的秩块估计](../notes/1671_rank_blocks_from_two_mass_distributions_with_a_floor.md#main)，每行只需预选 $O(\log r)$ 个横距档，就能控制跨越 $r$ 个秩块的例外关联。[多尺度方向配权](../notes/1672_angular_packing_for_rows_spread_over_many_horizontal_scales.md#main)与按每档点数选择的竖条共同给出[$O(R^{3/2}\sqrt{\log R})$](../notes/1673_a_square_root_of_a_logarithm_in_the_planar_weak_net_bound.md#main)，这一步可只用三角形网和割线计数。再用[竖段高度前缀](../notes/1668_an_angular_packing_bound_without_a_preliminary_triangle_net.md#main)替代三角形网，允许梯形负载增大一个对数，在寻找共同横距前先对偶切分，得到[$O(R^{3/2}(\log R)^{1/2-\delta})$](../notes/1674_balancing_the_two_costs_below_the_square_root_of_a_logarithm.md#main)，其中 $\delta>0$ 为未显式计算的绝对常数。另有[单侧方向区间](../notes/1669_recovering_a_common_horizontal_scale_from_disjoint_one_sided_intervals.md#main)和[整带上的有限权重版本](../notes/1670_a_weighted_bound_for_all_lines_through_a_site_above_the_base_on_the_slab.md#main)。这些推导没有消去上下界间 $R$ 的幂次差。
+**早期平面上界的两步证明。** 用[设定质量下限的秩块估计](../notes/1671_rank_blocks_from_two_mass_distributions_with_a_floor.md#main)，每行只需预选 $O(\log r)$ 个横距档，就能控制跨越 $r$ 个秩块的例外关联。[多尺度方向配权](../notes/1672_angular_packing_for_rows_spread_over_many_horizontal_scales.md#main)与按每档点数选择的竖条共同给出[$O(R^{3/2}\sqrt{\log R})$](../notes/1673_a_square_root_of_a_logarithm_in_the_planar_weak_net_bound.md#main)，这一步可只用三角形网和割线计数。再用[竖段高度前缀](../notes/1668_an_angular_packing_bound_without_a_preliminary_triangle_net.md#main)替代三角形网，允许梯形负载增大一个对数，在寻找共同横距前先对偶切分，得到[$O(R^{3/2}(\log R)^{1/2-\delta})$](../notes/1674_balancing_the_two_costs_below_the_square_root_of_a_logarithm.md#main)，其中 $\delta>0$ 为未显式计算的绝对常数。另有[单侧方向区间](../notes/1669_recovering_a_common_horizontal_scale_from_disjoint_one_sided_intervals.md#main)和[整带上的有限权重版本](../notes/1670_a_weighted_bound_for_all_lines_through_a_site_above_the_base_on_the_slab.md#main)。这些推导没有消去上下界间 $R$ 的幂次差。
 
 **两种局部限制。** [祖先路径与区间的乘积](../notes/1503_a_sharp_local_matching_bound_for_upward_paths_times_intervals.md#main)在每点匹配数为二时已经允许 $\Theta(N\log N/\log\log N)$ 条边。[分别固定两侧标号数](../notes/1643_the_sharp_matching_bound_for_ancestor_paths_times_intervals.md#unbalanced)可确定不平衡时的紧阶，单向高度且局部匹配数为一时恰为森林的边数上界。[带分隔位的逆序表](../notes/1648_a_joint_price_and_coordinate_information_bound_fails.md#main)表明，同一终点的价格乘以横坐标信息可能少算一个对数因子。两者都未排除一般排列的耦合界。
 
@@ -705,7 +711,7 @@ $$
 
 [条件重抽逆定理](../notes/305_fractional_weights_and_local_inverse_theorems_for_sections.md#main)给出更强的必要条件。若费用大于 $C R^{d-1}T\log(2R)$，在某批子表中能以正接受率选出单形。分别固定两组位置重抽时，两种体积比同时回到原档的概率至多为 $O_d(1/T)$，相应条件熵之和至少为 $\log_2 T-O_d(1)$。[指数间距的抛物线](../notes/306_lacunary_parabolas_and_the_cost_of_volume_records.md#main)即使满足极低回档率，实际费用仍可远小于位移规划的预算。后续需要能辨别这类点集与[四指标下界](../notes/293_four_direction_indices_in_planar_weak_nets.md#main)的几何条件。
 
-下一步检验第 276 篇式 (8) 的同格点对能否少付一次方向分型费用，以及同一凸集中许多三角形造成的例外能否一起处理。即使去掉全部对数，上下界仍有幂次差距。在没有横向结构的输入上，要越过 $3/2$，可尝试改变短点对与三角形两笔费用的平衡，或建立直接适用的尺度计数。
+早期路线检验第 276 篇式 (8) 的同格点对能否少付一次方向分型费用，以及同一凸集中许多三角形造成的例外能否一起处理。即使去掉全部对数，上下界仍有幂次差距。在没有横向结构的输入上，要越过 $3/2$，可尝试改变短点对与三角形两笔费用的平衡，或建立直接适用的尺度计数。
 
 <a id="ours"></a>
 
@@ -755,7 +761,7 @@ $$
 
 ## 七　研究按证据推进
 
-当前集中攻手册第 2 问。先查[任意排列的延迟标记](results.md#r06c)能否突破已有的递归分块条件，同时保留一条直接改变主幂的路线。前者要求对所有前缀、下门槛同时成立，后者要求任意样本的几何论证。两者的成功标准不同。对切割定理的任何调用都须追踪弱网递归的点质量和接缝开销。
+第 2 问的下一步是判定[深度条件](results.md#r06dx)在哪些主幂上可实现。构造和排除都能缩小区间。[延迟标记](results.md#r06c)与整数时刻受限的模型各有独立假设，相关进展单列。
 
 | 次序 | 先交付什么 | 什么会改变下一步 |
 |---|---|---|
@@ -765,7 +771,7 @@ $$
 | 第二轮 | 第 8 问已有完整对数下界、实权加强及平直性逆定理的书面推导 | 已入第 10 章，连续体积到离散子集的传递见仿射词估计。固定无限半径表的精确速率另列 |
 | 第三轮 | [统一切割定理](results.md#r17z)已覆盖题设所有固定维数，并有[加权和指定标记推论](results.md#r17a) | 构造时间与限制公共面的加强版另问 |
 | 第四轮 | 已对照十七组并得到共同球面、六种压缩判据、分块信息与排名决策的推导 | 已验证[全轴包络](../notes/248_width_normalized_switches_on_polynomial_envelopes.md#proof)到[严格导航](../notes/249_margin_certificates_for_adaptive_navigation.md#sharp)的传递。先核对不同章节的共同假设，优先保留可被独立实例检验的结论。当时暂缓第 2 问 |
-| 当前 | 先更新[第 6 章的弱网界](results.md#r06p)，再追踪统一原理在普通球、格点与映射后凸包上的效力 | 去掉低阶因子、改变主幂和证明紧阶分别登记。分块结论不得外推到任意排列 |
+| 当前 | v5 已合并[平面上下界](results.md#r06p)与[主幂判据](results.md#r06dx)，下一步在同一条件下比较构造和排除 | 区分对数改进、主幂变化和紧阶。分块结论只在相应假设下使用 |
 | 每轮结束 | 给出可复用引理、适用边界、一个失败例和一个未用于设计的预测 | 有实质新结论才改书。某个方向受阻时切换到能区分剩余解释的自列问题 |
 
 对“统一”的验收分三次。先让同一条带参数的命题在两种模型上给出可比较的非平凡界。再让逆向结论排除一整族此前无法排除的候选，并经受近极值扰动。最后把参数冻结，用另一个领域的独立实例检验预测。若发现两个实例在所有已选参数上相同而答案异阶，就保留这个分离，补入最小的可验证假设。这本身也值得成为书中的定理。

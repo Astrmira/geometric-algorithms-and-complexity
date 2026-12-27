@@ -29,7 +29,7 @@ Scale so that $\norm w=1$, and put $h=(a,\sqrt{l^2-a^2},0)$, $l\le1$. We have $a
 \]
 In particular $X+\sqrt3Y\le1$ whenever $Y>0$. This time it suffices to exclude seven later points. The next section gives a finite covering of the continuous parameter space in both cases.
 
-\section{A finite certificate and a sharp example}\label{G20}
+\section{Six greedy choices and a sharp example}\label{G20}
 
 Write $p=u/(2s)$ with $s>0$, where $u=(x,y,z)$ lies on the surface of $[-16,16]^3$. Similarly write $q=v/(2t)$. In both cases $s<x$. In the mutual case $2s\le\norm u$ and $2s\ge x+\sqrt3y$. In the one-way case the latter is required only for $y>0$. Equation (G5) implies
 \[
@@ -42,24 +42,7 @@ Divide each cube face into closed squares of side 8. One square cannot contain t
 
 Discard impossibilities. On a pair of squares $A,B$, test the first inequality of (G6) by sign and squaring. In the second replace $s,t$ by $L_A,H_B$ respectively, and similarly in the third. Each inequality must pass on some pair of corners. Indeed the left side minus the right is separately concave in each argument. If all corner pairs fail, the relaxed inequality fails over the whole product, and the dot product is positive. Outward bounds then preserve the contradiction.
 
-Choose all pairwise compatible initial squares, one per desired point. Repeatedly replace each by one of its four children, testing compatibility at each step. Any actual tuple has a surviving refinement. The verification counts are
-\begin{center}
-\small
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-Case & Required & Side 8 & Side 4 & Side 2 & Side 1\\
-\midrule
-Mutual & 6 &127,594&400,357&18,586&\textbf{0}\\
-One-way &7&427,976&275,262&7,754&\textbf{0}\\
-\bottomrule
-\end{tabular}
-\end{center}
-Thus each candidate covers at most six greedy choices.
-
-\heading{An independent certificate by adaptive subdivision}
-For the Lean verification, double the cube coordinates and $s$ together. The condition $x>0$ and the bound $y\le x$ leave four faces to cover, with ties on their common edges allowed. Indeed, for $y\ge0$ the inequality $x+\sqrt3y\le2s$ follows in both cases, including $y=0$ by the one-way estimate above with its positive coefficient $l/\sqrt{4-l^2}$. Cut each face by a binary tree of axis-parallel splits. Use $1.732<\sqrt3<1.733$ for the outward bounds. For each pair of remaining rectangles, include an edge unless one inequality fails on all corner pairs. Testing a rectangle against itself handles repetitions. A tuple of admissible directions would give a clique in this graph.
-
-The mutual case leaves 281 rectangles and the one-way case leaves 291. The graph certificate branches on the presence of a vertex. If present, the remaining clique lies in its neighborhood. If absent, delete it. At a terminal node a proper coloring bounds the size of any remaining clique. This gives upper bounds five and six, respectively. The files \file{BothCover.lean} and \file{OneCover.lean} join these bounds to the continuous input.
+Choose all pairwise compatible initial squares, one per desired point. Repeatedly replace each by one of its four children, testing compatibility at each step. Any actual tuple has a surviving refinement. At side one there are no surviving tuples of size six in the mutual case or seven in the one-way case. This bounds the total, including the initial choice when necessary, by six. Appendix~\ref{app:greedy} gives the intermediate counts and a second subdivision.
 
 \lead{Sharpness} Take $w=(11,18,0)$ and the six points
 \[
@@ -98,16 +81,16 @@ We have proved $0\notin\conv V$. Strict separation and scaling provide a point c
 
 \input{chapters/17-shells}
 
-\section{A certificate for every cluster size}\label{G22}
+\section{A disk construction for every cluster size}\label{G22}
 
 The lower endpoint $33/14$ uses the planar construction of Edelsbrunner, Garber, Saghafian and Welzl \cite{EGSW26}. A single auxiliary disk suffices for the mixed pairs.
 
 \claim{For each $m\ge1$, there are $82m+1$ distinct non-source sites in $\R^3$ with integer coordinates of $O(\log(2m))$ bits, $\OPT=3$ and $W=28m/(22m-1)$. The resulting ratios tend to $33/14$.}
 
 \heading{Finite input to the construction}
-Translate the 28 sites in Table 3 of \cite{EGSW26} horizontally by $42\cdot10^{12}$, writing them as $p_i$ in order from zero. Use the 54 tangent disks of \file{verify_egsw28_all_m.py} and disk 333 (zero-based) of its 380 ordinary disks. This last disk has positive horizontal center coordinate and contains precisely labels $4,5,6,17$. The resulting table is given in \file{Cluster/Data.lean}. Each row stores the integer coefficients of $A(x^2+y^2)+Bx+Cy+E$, with $A>0$ and $B\ne0$. Write $J_e$ for the strict interior labels and $T_e$ for all labels in the closed disk.
+Translate the 28 sites in Table 3 of \cite{EGSW26} horizontally by $42\cdot10^{12}$, writing them as $p_i$ in order from zero. Use the 54 tangent disks and the additional disk specified in Appendix~\ref{ch:check}. This last disk has positive horizontal center coordinate and contains precisely labels $4,5,6,17$. Write each disk by the integer coefficients of $A(x^2+y^2)+Bx+Cy+E$, with $A>0$ and $B\ne0$. Write $J_e$ for the strict interior labels and $T_e$ for all labels in the closed disk.
 
-The following finite tests are included in \file{Cluster/Certificate.lean}. They use the signs of the displayed polynomial, and at a tangency the scalar product of its gradient with the direction $w_i$ of displacement.
+For the following comparisons use the signs of the displayed polynomial, and at a tangency the scalar product of its gradient with the direction $w_i$ of displacement.
 \begin{itemize}
 \setlength{\itemsep}{2pt}
 \item Each tangent disk $e$ has a single boundary label $i$, called its pivot, with nonzero tangent vector $w_i$ independent of $e$. It contains six labels strictly inside. The ordinary row has no boundary label.
@@ -140,7 +123,7 @@ Thus $u_p$ covers $t_D$ exactly when $p$ is outside the disk.
 Two $u$ sites miss a disk containing their two planar points. Two $t$ sites miss all $u$. For the mixed pair $u_p,t_D$, use a disk containing $p$ on the side opposite to $D$. Three $u$ sites from clusters $0,1,4$ cover everything. This proves $\OPT=3$.
 
 \heading{An exact fractional value}
-Each disk contains at most $6m+1$ sites. Weight $1/(22m-1)$ on every $u$ is feasible. For the reverse inequality write $y=m-1$. Give each translated disk from $e=(i,j)$ multiplicity $a_e+b_e y$, and all others zero. The two lists of integers from 0 to 6 appear in the certificate as \file{A} and \file{B}. Summation over the 54 pairs gives
+Each disk contains at most $6m+1$ sites. Weight $1/(22m-1)$ on every $u$ is feasible. For the reverse inequality write $y=m-1$. Give each translated disk from $e=(i,j)$ multiplicity $a_e+b_e y$, and all others zero. Both $a_e$ and $b_e$ are integers between 0 and 6. Summation over the 54 pairs gives
 \[
  \begin{aligned}
  \sum_e (a_e+b_e y)&=56+84y,\\
@@ -161,7 +144,7 @@ Fix the horizontal stretch and then $\delta$ using the strict tests at zero disp
 We give a finite obstruction to improving $33/14$ by varying the tangent assignments in the preceding construction. The hypotheses concern this particular family of instances.
 
 \heading{What is fixed}
-Keep the 54 unordered pairs. For a pair $e=\{i,j\}$ let $T_e$ consist of its two endpoints and the five strict interior labels in \cite{EGSW26} as reconstructed in Note 47. Assign the pair to one endpoint $i$ and put $J=T_e\setminus\{i\}$. A center is admissible if the circle through $p_i$ has exactly $J$ strictly inside and all other sites except $p_i$ strictly outside. Use the same vertical axis as before.
+Keep the 54 unordered pairs. For a pair $e=\{i,j\}$ let $T_e$ consist of its two endpoints and the five strict interior labels in \cite{EGSW26}. Assign the pair to one endpoint $i$ and put $J=T_e\setminus\{i\}$. A center is admissible if the circle through $p_i$ has exactly $J$ strictly inside and all other sites except $p_i$ strictly outside. Use the same vertical axis as before.
 
 For every assigned pair require a target missed by all candidates of the six clusters in $J$. Its side must be attainable by an admissible center. Every non-label candidate belongs to a side and misses all such targets on the opposite side. All candidates, including targets, may carry fractional weight. Each unit of weight has unit cost.
 
@@ -173,9 +156,9 @@ Use only the restriction of at most two assignments per endpoint. Across the 108
 
 \claim{For each of the 186,820 assignments, there is a probability measure on its six-sets giving every label marginal $3/14$ and each forced side total mass at least $3/14$.}
 
-The verifier in Note 58 checks 189 integer rows and confirms at least one compatible row for each assignment. It branches on the unresolved edges of a vertex, discarding choices that exhaust more than its two available positions or waste more positions than the total slack. Initially there are $56-54=2$ spare positions.
+Each assignment admits at least one of 189 integer rows. To see this, branch on the unresolved edges of a vertex, discarding choices that exhaust more than its two available positions or waste more positions than the total slack. Initially there are $56-54=2$ spare positions.
 
-For each six-set carrying mass, put that mass on one of its witness targets. Every candidate misses at least $3/14$ of the measure, so $W\ge14/11$. If three sites still cover, the gap is at most $33/14$. The sequence of Note 47 attains this supremum in the limit.
+For each six-set carrying mass, put that mass on one of its witness targets. Every candidate misses at least $3/14$ of the measure, so $W\ge14/11$. If three sites still cover, the gap is at most $33/14$. The clustered sequence attains this supremum in the limit.
 
 \section{Counting repeated pairs at one level}\label{G25}
 
@@ -253,7 +236,7 @@ An open halfspace containing a pair can be shallower than a plane through it. Fo
 \ifproofdetails
 \input{chapters/17-deepest}
 \else
-The \derivation{17-deepest}{finite construction} uses almost antipodal projections of a rational cubic and has integer optimum three. Its comparison measure need not be fractionally optimal.
+The finite construction uses almost antipodal projections of a rational cubic and has integer optimum three. Its comparison measure need not be fractionally optimal.
 \fi
 
 \input{chapters/17-segment}
@@ -310,39 +293,23 @@ Both have nonnegative expectation. For $U$ this follows from the upper bound in 
 \]
 Now (G7) gives $(r+1)(r+2)+e_r/2\ge\sum_p(r+1-d_p)_+=\sum_{j=0}^r v_j$. Combining the inequalities and taking expectations proves the claim for $D$.
 
-\section{Seven exact polynomial certificates}\label{G29}
+\section{Seven polynomials of negative sign}\label{G29}
 
 Set $J_{k,s}=P_{k,s}/q^s-1$. The separation inequality gives $\mathbb E J_{k,s}(X)\ge0$. At $K=12$ use the additional polynomial
 \[
  B=2725J_{11,6}+100L+173D_{38,5}+40D_{55,10}
                               +830U_{55,21}/M_{55,21}.
 \]
-All coefficients in this combination are positive. Thus the corresponding row in the table must have nonnegative expectation for each possible $K$. In fact each polynomial is strictly negative everywhere on $[0,1]$.
-
-\begin{center}
-\begin{tabular}{@{}clrrr@{}}
-\toprule
-$K$ & Polynomial & Degree used & Pieces & Upper bound\\
-\midrule
-6 & $J_{5,9}$ & 11 & 1 & $-0.826216$\\
-7 & $J_{6,10}$ & 13 & 1 & $-0.666122$\\
-8 & $J_{7,11}$ & 15 & 1 & $-0.335509$\\
-9 & $J_{8,5}$ & 10 & 2 & $-0.208450$\\
-10 & $J_{9,5}$ & 11 & 2 & $-0.057857$\\
-11 & $9J_{10,3}+16J_{10,7}$ & 14 & 4 & $-0.837110$\\
-12 & $B$ & 52 & 8 & $-12.292487$\\
-\bottomrule
-\end{tabular}
-\end{center}
+All coefficients in this combination are positive. For $K=6,7,8$ use $J_{K-1,K+3}$, for $K=9,10$ use $J_{K-1,5}$, for $K=11$ use $9J_{10,3}+16J_{10,7}$, and for $K=12$ use $B$. Each polynomial must have nonnegative expectation. Yet all seven are strictly negative throughout $[0,1]$.
 
 \heading{Checking a whole interval with integer arithmetic}
 Use the Bernstein basis $b_{d,i}$. To raise the common degree to $D\ge d$, multiply by $(x+(1-x))^{D-d}$. The contribution of $b_{d,i}$ to the coefficient at $i+j$ becomes
 \[
                     \binom di\binom{D-d}j\bigg/\binom{D}{i+j}.
 \]
-Clear denominators. To halve an interval, repeatedly average adjacent coefficients. Reading the first entries in order and the last entries in reverse order gives the two coefficient lists. This is also obtained by substituting $x/2$ and $(1+x)/2$. The Bernstein basis is nonnegative and sums to one on each rescaled interval, so the largest coefficient bounds the entire polynomial. The last column rounds these bounds upward.
+Clear denominators. To halve an interval, repeatedly average adjacent coefficients. Reading the first entries in order and the last entries in reverse order gives the two coefficient lists. This is also obtained by substituting $x/2$ and $(1+x)/2$. The Bernstein basis is nonnegative and sums to one on each rescaled interval, so the largest coefficient bounds the entire polynomial. The upper bounds in Appendix~\ref{app:bernstein-bounds} are all below $-0.057$.
 
-This proves the halfspace statement and hence the navigation bound. Sections~\ref{G25}--\ref{G29} are detailed in Notes 61 and 63. Run \file{verify_plane_depth.py} for the local counts and \file{verify_halfspace_gap.py} for the polynomial certificate.
+This proves the halfspace statement and hence the navigation bound.
 
 \section{Fixing a positive sample point}\label{G30}
 
@@ -431,49 +398,13 @@ For $0\le u\le1/2$, $\Pr(X\le u)\le6u^2-4u^3$. For $u<w<1/2$, a triple of side m
  T_j(x)=n\big[B((j+1)/n)-B(j/n)\big]-\min(1,\max(0,j+1-nx)).
 \]
 
-\section{Rational certificates on sixty intervals}\label{G33}
+\section{The strengthened bound on sixty intervals}\label{G33}
 
 For $k=5,6,7$ use $J_{k,k+4}$ from section~\ref{G29} with the new $q$. For $k=8$ use $22J_{8,2}+6J_{8,3}+23J_{8,4}+49J_{8,6}$. Each has nonnegative expectation. For $9\le k\le11$ take
 \[
             R_k-1+\left(AZ+CD_{28,5}+\sum_j\lambda_j T_j\right)/10000.
 \]
-This also has nonnegative expectation by (G9), (G10), the cumulative bound and the depth inequality in Section~\ref{G28}. In each $R_t$, the notation $j[w_0,w_1,\ldots]$ means an average of $R_{t,n,j+l}$ with weights proportional to $w_l$. A lone index selects just one tent. For $\lambda$ use the indicated coefficients directly, zero elsewhere.
-
-{\small
-\lead{$k=9$} $n=12$, $(A,C)=(3170,0)$. Take $R_9$ through $R_{14}$ in order as
-\[
-            4[53,47],\quad 5,\quad 5[7,93],\quad 6,\quad 6,\quad 6 .
-\]
-Use $\lambda=0[54136,34376,20780]$.
-
-\lead{$k=10$} $n=20$, $(A,C)=(3092,0)$. Take $R_{10}$ through $R_{16}$ as
-\[
-           5[49,294,421,237],\quad 8,\quad 9,\quad 9,\quad 9,\quad 9,\quad 9 .
-\]
-Use $\lambda=0[55972,40828,29263,20564,12038]$ and $9[8324]$.
-
-\lead{$k=11$} $n=80$, $(A,C)=(2209,6716)$. Take $R_{11}$ through $R_{18}$ as
-\[
-\begin{gathered}
- 19[178,339,493,636,774,901,1021,1126,1218,1288,1333,692],\\
- 30[424,576],\quad31[436,564],\quad32,\quad32[13,987],\quad33,\quad33,\quad33 .
-\end{gathered}
-\]
-Use $\lambda=5[352,516,507,486,496,574,747,980,1280,1587,1906,2180,2420]$ and\\
-$33[12585,3083,2431,1834,1279,755,250]$.}
+This also has nonnegative expectation by (G9), (G10), the cumulative bound and the depth inequality in Section~\ref{G28}. The weights in Appendix~\ref{app:bernstein-bounds} use convex combinations for $R_t$ and nonnegative coefficients for the other terms. The three choices have $n=12,20,80$ respectively.
 
 \heading{Verification}
-On each equal subinterval of $[0,1/2]$, recover the polynomial by forward differences on the grid $i/d$ after rescaling to $[0,1]$. A power $x^j$ has degree-$d$ Bernstein coefficient $\binom ij/\binom dj$ at index $i$. The largest coefficients, rounded upwards, give
-\begin{center}
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrrrr@{}}
-\toprule
-$K$ & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
-Degree & 11 & 13 & 15 & 11 & 15 & 17 & 25\\
-Pieces & 1 & 1 & 1 & 1 & 6 & 10 & 40\\
-$10^6$ times bound & $-842944$ & $-706973$ & $-413458$ & $-2989546$ & $-253212$ & $-94641$ & $-9632$\\
-\bottomrule
-\end{tabular}
-\end{center}
-This contradicts nonnegative expectation in every case. Note 69 and \file{verify_anchor_moments.py} give the integral formulas and exact arithmetic.
+On each equal subinterval of $[0,1/2]$, recover the polynomial by forward differences on the grid $i/d$ after rescaling to $[0,1]$. A power $x^j$ has degree-$d$ Bernstein coefficient $\binom ij/\binom dj$ at index $i$. The seven subdivisions have $1,1,1,1,6,10,40$ pieces, respectively. The largest Bernstein coefficient on any of these sixty intervals is at most $-9632\cdot10^{-6}$ by the bounds in Appendix~\ref{app:bernstein-bounds}. This contradicts nonnegative expectation in every case.

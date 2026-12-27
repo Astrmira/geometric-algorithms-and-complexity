@@ -78,7 +78,6 @@ For each large $L$ choose $S_i/L\in[c,d']$, possible since consecutive ratios te
 
 To control the entire polynomial band, for each $e=k/N$ stop at the first generation with $2^{-S_i}\le e/K$. The local estimate applies there. Indeed throughout this band the possible stopping depths $S_i$ are between $(1-b)L+O(1)$ and $(\lambda+o(1))(1-a)L+O(1)$. We may require $\lambda(1-a)<1$. Thus $N/2^{S_i}$ remains polynomially large, and only a bounded number of generations can occur. The same residue and iid estimates hold for all these levels together. For each level, the second term of \eqref{eq:parent-local} is $O(D_i/M)$ everywhere and vanishes outside a single interval of width $Mw+O(\log D_i)=O(L^\gamma)$. This proves the two upper estimates, whose sum on dyadic scales is $O(L\log L)$. The consecutive scales in \eqref{eq:parent-band} already give a matching lower bound.
 \end{proof}
-\sources{The \recent{c1-matched-windows}{finite exchange table}, \recent{c1-matched-stretched-windows}{longer windows}, \recent{c1-allball-stretched-windows}{separated realization}, \recent{c1-allball-matched}{all-ball stopping argument} and \recent{c1-parent-spectrum}{distribution of starts among parents}.}
 \else
 \begin{proof}[Construction and estimates]
 The finite exchange construction with $s=\ceil{6\log_2 v}$, $H=2^s$, $q=\floor{v/(8s)}$ rounds gives $2^d$ labels for $d=s(8q-1)$ and cost $\Omega(2^d\min(1,v/l))$ at thresholds $l\le v^4$. Retain with probability $(1+v^{-7})/H$, then delete the surplus of at most $2^{d+1}/v^7$ labels. A net after deletion, augmented by the deleted labels, hits every original heavy trace.
@@ -139,7 +138,6 @@ eventually almost surely. Indeed the base-two exponential moment of its count is
 
 The smallest dyadic thresholds through $32K\ln N$ cost $O(L)$ together by $g(k)\le k$. The remaining ones below $L^{24}$ cost $O(L\log L)$ by the coarse bound. Above these, summing the exceptional costs gives $O(\sum_i D_i\log(2D_i))=O(L\log L)$, and the other dyadics have the same total upper bound. Compare $\tau_k$ on each dyadic interval with its endpoint values to obtain the mean estimate.
 \end{proof}
-\sources{The \recent{c1-allball-matched}{all-scale estimate} with the one-start specialization of \eqref{eq:parent-local}.}
 \else
 Here take $D_i=\ceil{2^{\sqrt i}}$ with one start per generation. Then $S_i\sim(2/\ln2)\sqrt i\,2^{\sqrt i}$. There are $\Theta(\log L)$ interior generations, each contributing $\Theta(\log L)$ dyadics with gain $\Theta(L/\log L)$. At both ends of the full range use the empirical upper bound $2m+16\ln N/N$ on the mass of a nominal cell of mass $m$ and the cost cap $N$. Summation gives the whole-sample assertion.
 \fi

@@ -33,7 +33,7 @@ These are central slabs with normal $(-t-jh_i,-s,1)/z$. The tested intervals sta
 \ifproofdetails
 \input{chapters/03-slab-spectrum}
 \else
-For a random column $V$ the two boundaries contribute disjoint translates of a finite difference of a step function. Vanishing moments through order $\ell-2$ give $\|\mathbb E VV^\top\|_{\rm op}=O_D(1)$, including interactions between widths, because $\eta$ varies independently. The diagonal is constant and positive. At most $O_D(1)$ intercepts per slope and width contribute at a point, so $\|V\|^2=O_D(N)$. By \eqref{eq:column-fourth}, with positive probability the matrix has $\Omega(N)$ singular values of order at least $\sqrt N$. The \derivation{03-slab-spectrum}{off-scale estimate} gives the summable bounds.
+For a random column $V$ the two boundaries contribute disjoint translates of a finite difference of a step function. Vanishing moments through order $\ell-2$ give $\|\mathbb E VV^\top\|_{\rm op}=O_D(1)$, including interactions between widths, because $\eta$ varies independently. The diagonal is constant and positive. At most $O_D(1)$ intercepts per slope and width contribute at a point, so $\|V\|^2=O_D(N)$. By \eqref{eq:column-fourth}, with positive probability the matrix has $\Omega(N)$ singular values of order at least $\sqrt N$. The off-scale estimate gives the summable bounds.
 \fi
 
 Each slab has probability $O(p_i)$ and hence sampled count $O(Np_i)$ simultaneously with high probability, since $p_i\ge M^{-1/a}$. Identify equal normals. Two different tests have symmetric difference probability $\gtrsim\min_i h_i$. For unequal widths compare conditional lengths. At equal width the centres differ by $\Delta t+\Delta s\cdot w$. Either the displacement is constant of magnitude at least $h_i$, or a coefficient has magnitude at least $h_i$, and bounded density gives displacement at least $c h_i$ with constant probability. By \eqref{eq:price-grid} we have $N\min h_i\gg\ln N$. Thus all pairs differ on $\Omega(N\min h_i)$ labels with high probability, and still differ after a uniformly random half restriction $Z$ with high probability.
@@ -58,9 +58,9 @@ on points $(w,\eta,y)$ with $w,\eta$ in the unit cube. Here $P\in(p/2,p]$ is com
 \ifproofdetails
 \input{chapters/03-tilted}
 \else
-The \derivation{03-tilted}{proof} eliminates the $a$ free coordinates by largest pivots among the defining equations. On the remaining line a slab has at most one endpoint in the allowed $z$ interval. The same finite differences work, with the two boundary contributions now displaced by a constant width.
+The proof eliminates the $a$ free coordinates by largest pivots among the defining equations. On the remaining line a slab has at most one endpoint in the allowed $z$ interval. The same finite differences work, with the two boundary contributions now displaced by a constant width.
 \fi
 
 Together with the mask construction for the coarse term this finishes Theorem~\ref{thm:common-price}. For central slabs themselves the result is sharp when $H=O(M)$ and $M$ grows. A coarse logarithmic lower bound for these slabs does not follow. For instance, take $p_i=2^{-i}$ for $1\le i\le J$ and set all single fine charges equal to $B=2^{J^2}$. Each $\delta_i$ is then smaller than $p_i^K$ for every fixed $K$ once $J$ is large, yet the joint cost for central slabs is $\Theta(BJ^{1/(D+1)})$. For general real $a,b$ with $b>0$, the argument with abstract masks still needs its mass cutoff unless another realization is available.
 
-\sources{The \frontierdir{relative-tilted-slabs}{fixed-width construction} and the \frontierdir{relative-central-slabs}{central slab construction} use different counts. In both proofs the hard distribution is chosen after finding the spectral block.}
+In both proofs the hard distribution is chosen after finding the spectral block.

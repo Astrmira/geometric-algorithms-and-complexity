@@ -46,7 +46,6 @@ Set $J=\ceil{D/M}$ and $B=k/(4J)$. At every unflagged node $y$ of weight $w_y$ a
 
 Along a query path in a block, positivity of the indicated pooled prefixes holds on a suffix because the lengths decrease. Within this suffix and the allowed interval the assigned intervals concatenate. If unflagged mass reaches $2B$ then ignored mass is below $B$ and clipping leaves total length at least $B$. Some block qualifies on any remaining heavy test. For $k\le4Jv_y$ the integrated expected cost at $y$ is at most $8Jm_yv_y$. For $4Jv_y<k\le4JMv_y$ each threshold costs at most $4Jm_yv_y$, and above this the node is ignored. Use $m_yv_y=2Cw_y$ and sum over the $D$ shifts.
 \end{proof}
-\sources{The \recent{c1-horizontal-widening-thinning}{count of holes}, \recent{c1-sparse-conditional-entropy}{conditional distributions} and \recent{c1-allshift-clock}{two truncations}.}
 
 \lead{Exceptional probabilities and two prefix orders}
 \fi
@@ -121,7 +120,6 @@ At fixed $z$ activate a node if some moderate cell remains. By \eqref{eq:forecas
 As before some block of a missed test has at least $(1-x)xL/2$ moderate hits. The first may now itself skip, costing one additional step. The net rise still exceeds $xL/8$ by the choice of $L$. This gives $I_1=O(xWD^2)+O_x(WD)$. Take $D$ to infinity and then $x$ to zero.
 \end{proof}
 The theorem makes no assertion about $I_*$ with entirely unrestricted weights and no rank hypothesis.
-\sources{The \recent{c1-allshift-typical}{exceptional probabilities} and the \recent{c1-unconditional-horizontal-widening}{unrestricted single-shift estimate}.}
 
 \lead{Independent refinements with arbitrary biases}
 \fi
@@ -151,8 +149,6 @@ Fix a maximizing shift at each relevant threshold. Among expensive levels take r
 
 In each inexpensive piece, at the finer conditioning of length $l_h$, buy unflagged nonpreferred cells of mass at least $k/(8D)$, costing $O(WD/(Bk))$. Every preferred prefix occurs at each unflagged node there and its cell has weight at most $4w/m$. Give this node length $4w/m$ along the vertical path, using zero for flagged nodes. As in Theorem~\ref{thm:pool-balanced} take all preferred representatives at lattice crossings with period $k/(8G\ceil{L/B})$. Expected cost is $O(WG\ceil{L/B}/k)$. Preferred membership persists under shortening prefixes, so preferred hits within the allowed levels form one segment apart from zero lengths. Their unhit mass totals less than $k/8$ over the pieces on any missed path. Together with the flagged, expensive, deep and nonpreferred remainders this excludes any missed heavy test. Sum over the $O(D)$ relevant thresholds.
 \end{proof}
-\sources{The \recent{c1-skew-independent-pools}{independent refinements}.}
 \else
 The estimates use entropy of horizontal refinement conditional on the vertical word. Summed over shifts, the weight where conditioning changes the distribution in total variation by more than $\eta$ is at most $M^2 W/(2\eta^2)$, by the information chain rule. Within regular pools charge each prefix by its probability. In the unrestricted single-shift sum split the probability scales before choosing the maximizing shift at each threshold. The distinction between $I_1$ and $I_*$ is essential.
-\sources{The \derivation{12-shifts}{two-shift argument and common forest repairs} and \derivation{12-pools}{information bounds and unrestricted weighted estimate}.}
 \fi

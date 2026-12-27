@@ -42,7 +42,38 @@ The same bound holds for all sublists of mass at least $1/R$ for
 a finitely supported probability.
 \end{theorem}
 
+\ifproofdetails
 \input{chapters/06-critical-marks}
+\else
+\lead{Two uses of the ordered groups}
+Both conditions are hereditary. For the spread, complete each
+basis of a restricted image by fixed columns of the full image.
+The resulting determinants differ from the restricted ones by
+a common factor. For variable supports a generic projection to
+dimension $2u+1$ is injective on every joint span of two target
+flats. Any projected piercing point therefore has a common
+preimage in the hulls it meets. When many entries occupy a proper
+flat, repeat the extraction there. Otherwise simultaneous ordered
+groups in the original and projected spans allow the same positive
+sums as before. At smaller ranks there is at most one missing row.
+
+In dimension five and full rank, pair the six rows consecutively
+and place one mark in each pair. At a cut between rows $U,V$
+with neighboring marks $A,B$, a coefficient ratio comparable to
+$U(A)s/V(B)$ is needed, with $s$ between the well-separated
+values of $S=V/U$ on the two blocks. At most one cut has a missing
+reading. Suppose $V$ is known there. Reserve $l+2$ intermediate
+columns, $l>2/\delta$. Their successive log increments $w_i$
+of $S$ lie between one and $L_*=\max(2,2\log(2\Delta))$.
+Some $w_{i+1}\ge L_*^{-1/l}w_i$. Put the left block in the
+preceding gap. A progression of ratio $1+L_*^{-1/l}$ hits
+the interval of admissible values for $\log(s/S(A))$.
+Multiplying the known ratio $V(A)/V(B)$ by the exponential of
+this choice recovers the required coefficient. Reverse the order
+if $U$ is known. Pooling the progression costs
+$O_\delta((1+\log\Delta)^\delta)$, with the same multiplier
+in every recursive call.
+\fi
 
 \heading{A projective criterion}
 We can work directly with logarithms of ratios at the two cuts.
@@ -70,7 +101,21 @@ In particular $P=R^{o(1)}$ and $L=R^{O(1)}$ give $R^{3+o(1)}$.
 \end{theorem}
 
 \begin{proof}
+\ifproofdetails
 \input{chapters/06-cross-ratios}
+\else
+In rank six the ordered coordinates are determinants against
+five anchors. Consecutive anchor lists share four columns, so
+the log increments at the two cuts are exactly among the
+prescribed cross-ratios. Color pairs of sampled columns by
+their two covering intervals. Ramsey's theorem gives an ordered
+subsequence using one interval per cut since there are at most
+$Q^2$ colors. Retaining the sampled ratio extrema when enlarging
+the groups preserves these intervals. Divide the logarithms by
+the relevant left endpoint $a$ and use the preceding progression
+on $[1,L]$. Pool the choices over all $P$ intervals.
+Lower rank uses Theorem~\ref{thm:variable-support} with $u=4$.
+\fi
 \end{proof}
 
 Fix a positive integer $q$, $A>0$ and $0<\eta\le1$. Prescribe
@@ -98,7 +143,30 @@ The equations and roots may vary with the coordinate.
 \end{corollary}
 
 \begin{proof}
+\ifproofdetails
 \input{chapters/06-algebraic-inputs}
+\else
+A determinant involves at most 36 admissible numbers. Use their
+companion matrices on a tensor product and take the characteristic
+polynomial after clearing denominators. Degrees and logarithmic
+coefficient norms remain polynomial in $R$. Comparing the largest
+two terms at a nonzero root reduces the logarithmic cross-ratio,
+up to polynomial factors and additive error, to
+$\log_2|P(z)/Q(z)|$ for integer polynomials of the same complexity.
+
+There are at most $q$ widely separated scales above polynomial
+size among these logarithms. Otherwise digit sums from $q+1$
+separated values, with a large polynomial base $B$, give
+$B^{q+1}$ separated readings of products after clearing one
+denominator. Their coefficient rows have rank at most
+$\binom{q+O(B\deg P)}q$, with the degree understood as a common
+bound. Ordering the rows by absolute evaluation and adding a basis
+greedily bounds the total length of the corresponding logarithmic
+intervals by rank times the logarithmic row norm. This contradicts
+the separation for large enough $B$. Including the initial scale,
+each tuple costs $q+1$ intervals of polynomial width. Apply
+Theorem~\ref{thm:five-intervals} with sufficiently small $\delta$.
+\fi
 \end{proof}
 
 The two hypotheses differ. The spread criterion leaves one

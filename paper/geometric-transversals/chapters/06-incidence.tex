@@ -124,28 +124,11 @@ a large last atom. Any row still heavy has $b_i\ge1$ and pays
 at most $2b_i$ in the sum. This bounds $H(R)$ by
 $\max(D^2,3)$ times the original transversal size.
 
-A generic linear projection to $\mathbb R^d$ costs at most a
-further factor $d$. In fact let $a_i+U_i$ be finitely many
-affine flats of dimensions at most $k<d$. Take $P$ injective on
-each flat, with both coefficient and augmented ranks maximal
-for each subsystem of
-\[
-                 z=P(a_i+u_i),\qquad u_i\in U_i.
-\]
-These are finitely many nonvanishing minor conditions. Through
-any solution the system on the involved indices continues
-differentiably for nearby $P$ by fixing free variables and
-solving on a pivot minor. For velocity $L$, putting $x_i=a_i+u_i$,
-one has $\dot z=Lx_i+P\dot u_i$. Thus if $w_i\perp PU_i$ and
-$\sum_i w_i=0$, then $\sum_i w_ix_i^\top=0$ since $L$ is
-arbitrary. The same zero-sum relation holds after multiplying
-each $w_i$ by $\ell(x_i)$ for any linear form $\ell$. Iterate
-and interpolate on a form separating the distinct lifts. The
-normal vectors sum to zero separately at every lift. Hence
-the sums of normal spaces grouped by lift form a direct sum.
-Each has dimension at least $d-k$, giving at most
-$\lfloor d/(d-k)\rfloor$ lifts. Lift each piercing point this
-many ways to get the claim.
+By the \hyperref[sec:row-lifts]{lifting argument} for the affine
+row spans, with $k=d-1$, a generic projection to $\R^d$ costs a
+factor at most $d$. Each projected piercing point has at most
+$d$ lifts on those spans and the lift on each served row belongs
+to its original hull.
 
 There are countably many finite incidence tables. Choose one
 representative of each, avoiding the exceptional projection sets

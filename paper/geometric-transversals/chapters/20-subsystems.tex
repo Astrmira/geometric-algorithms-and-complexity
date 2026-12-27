@@ -8,88 +8,69 @@ theorem are imposed on the selected triples only.
 \end{proposition}
 
 \begin{proof}
-Here is a direct argument using disjoint exploration trees.
-Under the weighted law condition on typical labels as before.
-Use a Poisson prefix of mean $3.96n$ of the independent sequence,
-which fits in $4n$ slots with high probability. Counts on distinct
-triples are independent Poisson variables. Split the vertices into
-two halves $M,Q$, each with typical proportions in the weighted
-case, by rounding. Use separate families of triples with one,
-two or three vertices in $M$.
+Condition on typical labels in the weighted case. A Poisson
+prefix of mean $3.96n$ fits in $4n$ slots with high probability
+and makes distinct triple counts independent. Halve the vertices
+into $M,Q$ with typical proportions. Reveal triples meeting $M$
+in one or two vertices, suppressing the identities in $Q$.
+Their mean counts for a specified vertex or pair of $M$ are
+$2.97+o(1)$ and $(11.88+o(1))/n$ respectively, since the mean
+of $f$ over even one further typical label is $1+o(1)$.
+Hence the pair events dominate independent edges of probability
+$10/n$. Call a vertex with a pendant choice available.
 
-For $w\in M$ the number of triples incident to $w$ with two
-vertices in $Q$ has mean $2.97+o(1)$. Call $w$ available if it
-has at least one. For a pair in $M$ the number of triples on that
-pair with one vertex in $Q$ has mean $(11.88+o(1))/n$.
-Both calculations are uniform, since the average of $f$ over even
-one further typical label is $1+o(1)$. Reveal counts first,
-leaving identities in $Q$ unrevealed. The pair events are
-independent and dominate independent graph edges of probability
-$10/n$. The unused third family is independent of both.
+\ifproofdetails
+Reserve $.1n$ typical roots in $M$. With high probability
+$.35n$ or more other vertices are available and linearly many
+roots have two pendant choices, even restricting roots to high
+labels under the weighted law. On these roots each triple occurs
+independently with probability $\Theta(n^{-2})$. Count isolated
+copies of $(a,b,u),(u,c,v),(y,y',v)$. Their expectation is
+$\Theta(n^7 n^{-6})$ since excluding $O(n^2)$ incident triples
+costs a constant factor. Disjoint copies share $O(n)$ exclusions,
+so their joint probability is at most $1+O(1/n)$ times the
+product. Overlaps have bounded multiplicity by isolation.
+Variance $O(n)$ thus gives linear supplies of centers and, using
+only a small fraction of them, of separate old roots.
 
-Reserve a block of $.1n$ vertices of $M$ for roots, with typical
-proportions, rounding sizes. Among the others at least $.35n$
-vertices are available with high probability by independent
-concentration. Among the roots a positive fraction have at least
-two pendant choices, also when restricted to high roots in the
-weighted case. On those roots there are linearly many disjoint
-copies of the three center triples
-$(a,b,u),(u,c,v),(y,y',v)$ with high probability.
-Indeed, conditional on the root list, any specified triple there
-has occurrence probability $\Theta(n^{-2})$ independently.
-Count isolated copies of this seven-vertex pattern within the
-root list. The expectation is $\Theta(n^7 n^{-6})$, since
-avoiding the $O(n^2)$ other incident triples costs only a constant
-factor. Disjoint copies have joint probability at most
-$1+O(1/n)$ times the product, since $O(n)$ excluded triples are
-shared. Overlapping isolated copies are identical up to bounded
-multiplicity. The variance is $O(n)$. Reserve other available
-roots for old vertices, using only a sufficiently small fraction
-of the copies.
+Grow three private branches at each old root, one at each of
+$a,b,c$ and two at each of $u,y,y'$. Use disjoint fresh layers
+doubling to $L=2^{\lceil\log_2\sqrt{n\ln n}\rceil}$ or $2L$
+to prescribe either parity. Retain one parent per child and
+retire used vertices even on failure. In $O(k+\log n)$ trials
+of each kind this uses $o(n)$ vertices, leaving $.3n$ fresh
+available nonroots. Obtain distinct first children at a
+shared root in one exposure with probability bounded below.
+From a layer of size $l\le L$, each fresh vertex independently
+has a neighbor with probability at least $1-(1-10/n)^l$.
+Thus the mean is at least $2.9l$ and failure to double costs
+at most $e^{-cl}$. Success over all doublings has probability
+bounded below since the failures are summable. Each exposed
+edge has an endpoint in a used layer, so the bound holds
+conditionally. Binomial domination gives $k$ successes of each
+kind with high probability for sufficiently many trials.
 
-At each old root require three private branches. At each center
-require one at each of $a,b,c$ and two at each of $u,y,y'$.
-Their final depths can be prescribed separately to have either
-parity. For a branch start at its root and successively retain
-a fresh layer twice the size of its predecessor up to size
-$L=2^{\lceil\log_2\sqrt{n\ln n}\rceil}$. For the other parity take
-one more doubling. Retain a single parent per child. Keep all
-retained vertices out of future explorations, even on failure.
-Use $O(k+\log n)$ trials with fresh roots for each of the two
-kinds of demand, so the total expense is $o(n)$. At least $.3n$
-fresh available vertices outside the root block remain throughout.
-For a layer of size $l\le L$ their independent probabilities of
-a neighbor in that layer are at least $1-(1-10/n)^l$.
-For separate branches at the same root first reserve all the
-distinct first children in one exposure. The probability of
-obtaining the required constant number is bounded below.
-Thereafter each layer has expected offspring at least $2.9l$
-for large $n$, with failure probability at most $\exp(-c_0l)$
-by a binomial tail. The product of the success bounds over
-doubling sizes is positive. All exposed edges have an endpoint
-in an already used layer. Therefore each complete trial has
-conditional success probability bounded below uniformly, and
-by binomial domination sufficiently many trials give $k$
-successes of each kind with high probability.
+Each of the $6k$ required joins fails with probability at most
+$\exp(-10L^2/n)$ since final layers are unexposed. Use even arms
+and parities odd, even, odd along $u,y,y',u$. The resulting paths
+have disjoint interiors and length $O(\log n)$.
+\else
+Among $.1n$ reserved roots with typical proportions, linearly many
+have two pendant choices. Using only high roots in the weighted
+case, the remaining independent triples supply linearly many
+isolated seven-vertex centers by a second moment count. Grow
+disjoint doubling trees from all required ports through available
+nonroots. At least $.3n$ fresh candidates remain, so each trial
+has success probability bounded below up to layers of size
+$\sqrt{n\ln n}$. One extra doubling fixes parity. Unexposed edges
+join all $6k$ required pairs of final layers with high probability.
+\fi
 
-Pair the branches as required by the source, for a total of
-$6k$ connections. Between two final layers the edges are
-unexposed, and the probability of no edge is at most
-$\exp(-10L^2/n)$. With high probability one edge joins each
-pair. Choose the depth parities so each arm has even length and
-the three segments $u$ to $y$, $y$ to $y'$ and $y'$ to $u$ have
-parities odd, even and odd. The trees give simple paths with
-disjoint interiors, of length $O(\log n)$.
-
-Use only the selected paths and centers. At the vertices requiring
-one or two pendant triples use that many reserved occurrences.
-Reveal the corresponding vertices in $Q$ for these and the
-selected links. Conditional on the counts and selections these
-choices are independent between occurrences, with each individual
-vertex probability $O(1/n)$, by bounded weights and the means
-computed above. Within a pendant pair the vertices are distinct
-by definition. Collision probability is $O((k\log n)^2/n)=o(1)$.
-This proves the assertion for actual triples with private leaves.
+Reveal the vertices in $Q$ only for the chosen links and pendants.
+Conditional on all choices their identities are independent across
+occurrences, with individual probabilities $O(1/n)$ by bounded
+weights and the means above. Pendant leaves in one triple are
+distinct. Collisions cost $O((k\log n)^2/n)=o(1)$.
 \end{proof}
 
 \begin{proposition}[An obstruction for disjoint linear constraints]\label{prop:local-triples}
@@ -133,9 +114,6 @@ and $2^k$ choices of retained triples. Each specified triple costs
 at most $cA/n^2$ after choosing its slot. This proves the claim.
 \end{proof}
 
-The two propositions concern different constraints on the same
-kind of support. Neither supplies a reduction preserving the law
-of the full sample. In particular the minimum cover size in
-Theorem~\ref{thm:profile-reduction} counts only the selected
-vertices. Theorem~\ref{thm:profile-extension} explains why
-counting all slots instead matters even for a small selected set.
+The selected system counts only its own vertices and slots.
+Neither proposition transfers the full sampling law. Theorem~\ref{thm:profile-extension}
+shows why the distinction matters for small restrictions.

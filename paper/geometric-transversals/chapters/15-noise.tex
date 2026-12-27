@@ -30,7 +30,7 @@ since for $R-h-2\delta<r\le R-h$ all minimizers are already visible.
 If all edges have length at most $R$, a walk returning a minimizer
 from its last list needs at least $(r_0-h)/R-1$ moves.
 
-The \frontierdir{robust-knn-trajectory}{line example} separates this
+The line example separates this
 statement from trajectory preservation. Take sites $j,j+a$ for
 $0\le j\le M$, $M\ge8$ integral, $0<a\le1/50$, and all edges of
 length at most $5/2$. Use $h=1/2$, entry zero and
@@ -54,14 +54,14 @@ must be included separately.
 Take a maximal $h$-separated subset of hubs and assign every site
 within $h$ to one such hub, each hub to itself. Hubs cover to $2h$.
 Store linked cluster lists and the assignment pointers. The
-\frontierdir{a1-linear-degree-exact-retrieval}{additive construction}
+additive construction
 uses hub radius $12h$ and $\delta\le h$. The previous proof with
 covering radius $2h$ reaches $10h$ in steps of progress at least
 $8h-2\delta$, with at most one exact hub call. Every minimizer has
 its hub visible at termination. Packing gives constant out-degree
 even for unbounded cluster counts.
 
-A \frontierdir{a1-relative-vector-navigation}{directional variant}
+A directional variant
 only requires a vector $z$ with $\|z-(q-x)\|\le\|q-x\|/128$ at the
 current hub $x$. At construction, for each direction of a fixed
 $1/64$-net on the unit sphere, store a neighbor within $16h$ of
@@ -158,7 +158,7 @@ a point at distance $t$ forces the other points to avoid the ball of
 radius $t/(2\rho^2)$. Its volume within the cube is at least
 $c_{d,\varepsilon}t^d$ by an inward orthant. Integrating
 $n\exp(-c_{d,\varepsilon}(n-1)t^d)$ gives $O_{d,\varepsilon}(1)$.
-The \frontierdir{a1-multiscale-relative-scalar}{scalar hierarchy}
+The scalar hierarchy
 does not assume that a given pruned graph stores these lists.
 
 \subsection{The sharp number of exact calls}
@@ -171,8 +171,8 @@ for $d\ge3$. With separation and $0<\varepsilon\le1/100$ the caps
 in dimensions one and two are one and two, respectively.
 \end{theorem}
 \begin{proof}
-For the \frontierdir{a1-affine-rank-exact-budget}{unrestricted lower
-bound} take regular unit simplex directions $u_i$ scaled by
+For the unrestricted lower
+bound take regular unit simplex directions $u_i$ scaled by
 $\gamma=\varepsilon/16$, the radius-two ball as region and $h=3$.
 For each omitted $j$, the queries
 \[
@@ -189,7 +189,7 @@ to the other $d$ squared distances has nonsingular derivative,
 since $q$ is off their facet. Intersect the finitely many inverse
 neighborhoods and preserve the slack.
 
-For the \frontierdir{a1-separated-exact-budget}{separated lower bound}
+For the separated lower bound
 in $d\ge3$ use two orthogonal groups in $\R^{d-1}$, the pair
 $\pm e_1$ and the $d-1$ unit vertices of a centered regular simplex
 in its orthogonal complement. Scale by $\sqrt{1-\tau^2}$ and append

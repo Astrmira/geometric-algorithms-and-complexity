@@ -59,10 +59,10 @@ Here is the entire exclusion algorithm. Canonically name letters by first appear
 \item Skip a repeat of $x$ if an unfinished earlier-named letter $y$ occurred after the latest $x$. The first $y$, first $x$, recent $y$, proposed $x$ and a future $y$ would alternate.
 \item At a required first or last flank force the next symbol to equal the preceding one. At each cut the shared letters are exactly the started but unfinished labels. Reject if either count exceeds Lemma~\ref{lem:word-cut}.
 \end{enumerate}
-Every candidate follows a surviving path. No path reaches its target. The fixed-multiplicity implementation \file{cut_counts.cpp} visits $337\,887$ and $38\,771\,440$ nodes. The independent \file{verify_cut_counts.py} chooses the final label only when its penultimate copy is written. Before that it underestimates the remaining shared count if necessary. It visits $22\,509$ and $2\,539\,350$ nodes. The deepest prefixes reached in both searches have lengths 45 and 53. The cut argument is what permits these exclusions without generating all 23-letter maxima.
+Every candidate follows a surviving path. No path reaches its target. The deepest surviving prefixes have lengths 45 and 53. The cut argument is what permits these exclusions without generating all 23-letter maxima.
 
 \lead{Geometric witnesses}
-At one through four letters use Theorem~\ref{thm:cubic-small} with $A$, $ABAB$, $ABACACBC$ and $ABACACBDBDCD$ respectively. Through eleven use the fan below. For 12 through 25 the integer tables indexed in the sources give strict probes $q/T$. With common positive coefficient scale, evaluate a cubic with coefficient tuple $(a,b,c,d)$ by comparing
+At one through four letters use Theorem~\ref{thm:cubic-small} with $A$, $ABAB$, $ABACACBC$ and $ABACACBDBDCD$ respectively. Through eleven use the fan below. For 12 through 25 the integer witnesses in Appendix~\ref{ch:check} give strict probes $q/T$. With common positive coefficient scale, evaluate a cubic with coefficient tuple $(a,b,c,d)$ by comparing
 \[
                   ((a q+bT)q+cT^2)q+dT^3 .
 \]
@@ -103,4 +103,3 @@ The entries have degree at most three, so checking $m=0,\ldots,12$ proves the id
 
 At 16 labels all 29 canonical words attaining 75 are realized. At each witness the switch rows have rank 59 after normalization. Every unit schedule instead has rank 60 after removing only translations, by reduction modulo $1\,000\,003$. This excludes equal spacing for all 29. For 17 labels the two maximizers are reflections. From 17 through 22 the indicated witnesses have rank $4n-5$. A rational bracket for each switch supplies a matrix $\widehat A$ approximating the actual square minor $A$. For a proposed rational inverse $B$ the integer tests give $\|B\widehat A-I\|_\infty+\|B\|_\infty\|A-\widehat A\|_\infty<10^{-7}$ using row derivative bound 12 on $[-1,1]$. This certifies the actual minors.
 \fi
-\sources{The \frontierdir{cubic-fan-small-extrema}{fan}, \frontierdir{cubic-catalan-extrema}{Catalan recurrence}, integer witnesses for \frontierdir{cubic-exact-twelve-to-fifteen}{12--15}, \frontierdir{cubic-extrema-sixteen-seventeen}{16--17}, \frontierdir{cubic-extrema-eighteen-twenty-two}{18--22} and \frontierdir{cubic-extrema-twenty-three-twenty-four}{23--25}, and the \frontierdir{cubic-exact-twenty-two}{exact insertion search}. The cut lemma and the two exclusions use the additional checkers in Appendix~\ref{ch:check}.}

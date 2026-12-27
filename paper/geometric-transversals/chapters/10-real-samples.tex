@@ -1,11 +1,37 @@
-\subsection{A density near the boundary fixes the exponent}\label{sec:sample-body}
-A distribution can force a difficult family in its support even
-when the samples drawn from it are easy to hit. We now require
-every selected point to be one of the $N$ observations. A ball is
-heavy if it contains at least $r$ observations, and $R=N/r$.
-Write $\tau_{M,r}$ for the minimum size of such a net for the
-given set of radii $M$, with no restriction on centers.
+\section{What changes when the observations are prescribed?}\label{sec:sample-body}
+The preceding laws were chosen to force large nets. For familiar
+sampling laws, small caps near the boundary often decide the cost.
+Among $N$ observations let $\tau_{M,r}$ be the fewest observations
+hitting every ball of radius in $M$ containing at least $r$ labels.
+Write $R=N/r$, $\mu$ for the average law and $n_A$ for the count in $A$.
+For measurability one can keep a countable dense subset of $M$ and
+all right-isolated radii of $M$. Slight enlargement preserves every finite
+trace, and at fixed radius feasibility is semialgebraic.
 
+\lead{Two estimates used throughout}
+Suppose $U\subseteq B\cap K\subseteq V$ for a group of tests on the
+support $K$, with $\mu(U)\ge c\mu(V)$. When $n_V\ge r$ buy one
+observation in $U$ if possible, otherwise all of $V$. Even under
+pairwise independence the expected cost is
+\begin{equation}\label{eq:common-subset}
+                     O_c(\min(1,R\mu(V))).
+\end{equation}
+Indeed put $\lambda=N\mu(V)$. Activation costs at most
+$\min(1,\lambda/r)$ in expectation. On an event of probability $z$
+the expected count in $V$ restricted to that event is at most
+$\lambda z+\sqrt{\lambda z}$ by the variance bound. For empty $U$
+use $z\le1/(c\lambda)$. When $\lambda\le r/2$, use instead
+$z=\Pr(n_V\ge r)\le4\lambda/r^2$.
+
+Conversely, disjoint traces of mean count at least $8r$ are heavy
+with probability bounded below, each requiring its own site.
+Under full independence the variance of their heavy count is at
+most its mean. Indeed, given the independent membership bits of
+one trace, its indicator of heaviness increases in the bits while
+the conditional probability for another decreases. Conditioning
+on one bit at a time gives nonpositive covariance.
+
+\subsection{A density near the boundary fixes the exponent}
 \begin{theorem}[Independent points in a convex body]\label{thm:boundary-law}
 Fix a compact convex body $K\subset\mathbb R^d$ with interior,
 $d\ge2$, and $\alpha>-1$. Let the observations be independent,
@@ -37,30 +63,7 @@ it to large $R$ because a given small radius may admit no heavy
 ball for $r$ near $N$.
 
 \begin{proof}
-For measurability, any fixed set of radii can be reduced to a
-countable dense subset together with its right-isolated members,
-also countable. A ball containing specified sites and avoiding
-other specified sites can be enlarged slightly without losing
-these properties. For each remaining radius feasibility of these
-finite comparisons is semialgebraic.
-
-\lead{A common subset and a common containing set}
-Write $n_V$ for the number observed in $V$. For a group of balls
-suppose $U\subseteq B\cap K\subseteq V$ and $\mu(U)\ge c\mu(V)$.
-If $n_V<r$ do nothing. Otherwise take one observation in $U$
-when possible and all observations in $V$ when $U$ is empty.
-The expected cost is
-\begin{equation}\label{eq:common-subset}
-                       O_c(\min(1,R\mu(V))).
-\end{equation}
-Indeed the activation probability is at most $\min(1,R\mu(V))$.
-Writing $\lambda=N\mu(V)$, the mean charge for an empty $U$
-is at most $\lambda\exp(1-c\lambda)$ by singling out each point
-in $V$ and requiring all others to miss $U$. For $\lambda<r/16$
-and $r\ge4$ the same conditioning and a binomial upper tail on
-the other points in $V$ give $O(\lambda\exp(-c' r))$. For $r<4$
-use $\lambda$ itself.
-
+\ifproofdetails
 \lead{One surface for all normal directions}
 For a center outside $K$ write it as $p_0+D n$, with nearest point
 $p_0$, outward unit normal $n$ and $D>0$. With radius $q=D+h$
@@ -143,4 +146,35 @@ heavy caps require different observed sites. This proves the
 expectation lower bound.
 
 \input{chapters/10-simultaneous-sample}
+\else
+At height $H\le h<2H$, a ball of radius $q=D+h$ centered at
+$p_0+Dn$ outside $K$ cuts out
+\[
+   \|x-p_0\|^2+2D\langle n,p_0-x\rangle\le h(2D+h),
+\]
+where $p_0$ is its nearest point and $n$ the outward unit normal.
+Mesh $p_0+n$ on $\partial(K+B(0,1))$ at spacing $\delta\sqrt H$.
+Projection moves the foot and the normal by $O(\delta\sqrt H)$,
+the support depth at the foot by $O(\delta^2H)$. Thus each of
+$O(H^{-\kappa})$ groups fits in a patch of width $C\sqrt H$ and
+depth $CH$, and contains a common contraction. Integration over
+the inner parallel surfaces bounds its mass by $O(H^s)$.
+Concavity of depth makes the contraction retain a fixed fraction,
+also for negative $\alpha$ by integrating its sublevel volumes.
+Equation~\eqref{eq:common-subset} gives
+$\sum_H O(H^{-\kappa})\min(1,RH^s)=O(R^p)$.
+Deep balls need only a fixed mesh. Conversely, where the boundary
+admits uniform interior tangent balls \cite{SWFloating}, pack
+$\gg H^{-\kappa}$ disjoint caps of mass $\gg H^s$ at one radius,
+taking $H=(C/R)^{1/s}$.
+
+For large $r$ exponential tails control the groups. For
+$r=O(\log R)$ truncate to the scales near $R^{-1/s}$ and charge
+each purchase once per physical cube of side $\sqrt H$ at its
+level. Deleting a label affects only boundedly many nearby cubes
+per level. The third moments of their counts bound the variance
+by $o(R^{2p})$ with a power saving. Sum the failures over dyadic
+thresholds and append the successful nets in order of increasing
+cost, omitting repeated labels.
+\fi
 \end{proof}

@@ -1,9 +1,14 @@
 \chapter*{What is being selected?}\label{ch:intro}
 \phantomsection\addcontentsline{toc}{chapter}{What is being selected?}
 \chaptermark{What is being selected?}
-Take a finite sample of points in the plane. Draw all axis-parallel ellipses containing at least a fraction $1/R$ of the points. How many points must we mark so that each of these ellipses contains a mark? This question has two answers, depending on whether we can put the marks anywhere or must mark sample points. Even an arbitrarily small amount of variation in the shapes of the ellipses separates the answers.
-
-Fix two constants $0<l<h<\infty$ and allow horizontal to vertical semiaxis ratios in $(l,h)$. In a third experiment the input itself consists of ellipses. Select some of them so that their union contains every point lying in at least a fraction $1/R$ of the input ellipses. The three orders, in increasing order of growth, are as follows.
+Draw the axis-parallel ellipses containing at least a fraction
+$1/R$ of a finite planar sample. How many points must we mark to
+hit them all? We can mark sample points or place marks anywhere.
+Reversing the roles gives a third problem. Given ellipses, select
+some of them to cover each point in at least a fraction $1/R$ of
+the inputs. Fix $0<l<h<\infty$ and allow horizontal to vertical
+semiaxis ratios in $(l,h)$. Even with both endpoints arbitrarily
+close to one the three answers have different orders.
 \begin{center}\small
 \begin{tabular}{@{}lll l@{}}
 \toprule
@@ -13,7 +18,12 @@ Dual strong net & ellipses & input ellipses & $\Theta_{l,h}(R\ln(2+\alpha(R)))$\
 Primal strong net & points & input points & $\Theta_{l,h}(R\alpha(R))$\\\bottomrule
 \end{tabular}
 \end{center}
-Here $\alpha$ is the inverse Ackermann function, normalized in Chapter~\ref{ch:cubic}. Fixing a single ratio gives linear nets in all three problems. A fixed interval of positive width gives the table even when both endpoints are arbitrarily close to one. Removing the ratio restriction raises the first term in the primal problem to $R\ln R$. Theorem~\ref{thm:bucket} describes the transition when the number $s$ of available ratios, their span and the number of lines carrying centers vary together. In particular, without the span and line constraints, the two strong orders are $\Theta(R[1+\ln\min\{s,R\}])$ and $\Theta(R\min\{s,1+\ln R\})$.
+Here $\alpha$ is the inverse Ackermann function of Chapter~\ref{ch:cubic}.
+A single ratio gives linear nets throughout. With only the number
+$s$ of ratios bounded, the primal and dual strong orders are
+$\Theta(R[1+\ln\min\{s,R\}])$ and $\Theta(R\min\{s,1+\ln R\})$,
+respectively. Theorem~\ref{thm:bucket} also varies the span and
+the lines carrying the centers.
 
 \section*{The two parameters}
 For a nonempty finite sample $P$, let $\tau_r(P)$ be the least size of $S\subseteq P$ with $S\cap A\ne\varnothing$ whenever $A$ is an allowed range and $|P\cap A|\ge r$. The set $P\cap A$ is a trace. Write
@@ -23,41 +33,69 @@ For a nonempty finite sample $P$, let $\tau_r(P)$ be the least size of $S\subset
 \]
 Subscripts will be omitted when the range family is clear. All logarithms in leading terms are natural. The notation $\log_2$ is used for binary logarithms. Unless specified otherwise, thresholds are inclusive and balls and ellipses are open. On a finite input a free radius permits strictification. Where a radius, contact point or support is prescribed, preservation of the restriction requires its own argument.
 
-Here is an example where the distinction between $N$ and $R$ is already visible. Put $H_N=H(N,3)$ for balls in $\R^3$. The exact values change at eleven points.
-\begin{center}
-\begin{tabular}{@{}lrrrrrrrrrr@{}}
-\toprule
-$N$&6&7&8&9&10&11&12&13&14&15\\
-$H_N$&3&4&5&6&7&7&8&9&10&11\\\bottomrule
-\end{tabular}
-\end{center}
-The upper bound at eleven is a computer-assisted statement proved in Chapter~\ref{ch:eleven}. To see its consequence for all larger $N$, choose seven points meeting every three-point-or-larger trace on an arbitrary eleven of the sites. Select the other $N-11$ sites as well. Any missed heavy ball is confined, on the sample, to the chosen eleven and contradicts the seven-point guarantee. Thus $H_N\le N-4$ for every $N\ge11$. There is no analogous inference of equality. In fact $N-H_N=\Theta(\sqrt N)$.
+For balls in $\R^3$ the cost at $r=3$ stays at seven as $N$
+passes from ten to eleven. Select seven hits on any eleven sites
+and all $N-11$ others. A missed ball would contradict the
+eleven-site bound, so $H(N,3)\le N-4$ for $N\ge11$.
+This argument propagates only the upper bound. Eventually
+$N-H(N,3)=\Theta(\sqrt N)$ (Chapters~\ref{ch:eleven}--\ref{ch:omit}).
 
 \section*{What survives a change of model?}
-Write the incidence table with one row per demand $F$. Let $A_F$ be its set of valid witnesses. A net asks for one selected column in each row. A frequency estimate uses the number selected in that row and the total selected. An undirected edge can count at both ends, so two demands at different sources can share one column. In each problem the permissible columns are part of the input specification.
+Place two sites at distance two with a disk at each. Radii $1/2$
+and $3/2$ give the same singleton traces. The cost with arbitrary
+piercing points changes from two to one. Strong selection depends
+only on the traces, while weak selection can depend on intersections
+outside the sample.
 
-For example, place two sites at distance two and center one disk at each site. Radii $1/2$ and $3/2$ give the same two singleton traces. The cost with arbitrary piercing points changes from two to one. Thus a theorem about traces transfers directly to strong selection, whereas the weak problem can require the arrangement outside the sample.
+In the weak problem for convex sets we may shrink each test to
+the hull of the labels it contains. At a proposed mark $z$, how
+many labels must be deleted before the hull misses $z$? The
+answer is its closed halfplane depth. Proposition~\ref{prop:depth-packing}
+uses these deletion counts to price a point across many hulls.
+Sections~\ref{sec:plane-lower} and~\ref{sec:plane-upper} give
+the bounds for Handbook Problem~2, and
+Theorem~\ref{thm:depth-exponent} relates either change of power
+to the same question about concave chains. For Problem~7,
+Theorem~\ref{thm:exact-cutting} counts the actual simplices meeting
+each cell interior by tracing their boundaries through a subdivision.
 
+Now write a table with one row per demand $F$ and one column
+per permitted choice. Let $A_F$ be the valid witnesses in row $F$.
 Here is a transfer that tolerates errors. Give each row a substitute $G_F$ on the same columns, with incidence matrix $B$. If $0\le x\le1$ and
 \[
       x(G_F)>|G_F\setminus A_F|\qquad\text{for every }F,
 \]
 then $\tau\le\sum_i x_i+\operatorname{rank} B$. Indeed the cube slice $By=Bx$ has a vertex of cost at most $\sum_i x_i$, by minimizing the coordinate sum. The columns at its fractional coordinates are independent, since a dependence would allow movement in both directions. Select its positive support. Each row has more selected substitutes than there are invalid ones. Only the fractional coordinates can add to the cost. This argument protects the event of a hit. For estimation one also needs control of the denominator and of errors in both directions.
 
-Theorem~\ref{thm:integer-moments} keeps an integer sample size exactly. It assigns each possible failure a cost, the least relative entropy needed to produce it subject to the prescribed statistics and their rounding tolerances. Expensive failures can be avoided together when the sum of their probability bounds is small. If every choice incurs a large loss, many failures must remain cheap even after the statistics have been chosen. This reversal yields distinct tests for estimation (Theorem~\ref{thm:relative-inverse}), hitting at the critical threshold (Theorem~\ref{thm:critical-inverse}) and sharing edges (Theorem~\ref{thm:gap-inverse}). Each test specifies its own hypotheses.
+For exact sample size Theorem~\ref{thm:integer-moments} prices a
+failure by the least relative entropy consistent with the prescribed
+statistics and tolerances. If every choice fails, many failures
+must remain cheap. The inverse tests for estimation, hitting and
+sharing edges use different constraints
+(Theorems~\ref{thm:relative-inverse}, \ref{thm:critical-inverse}
+and~\ref{thm:gap-inverse}).
 
 \section*{From a finite table to an asymptotic curve}
-The $\eps$-net theorem~\cite{HW87} gives $O(R\ln R)$ for every family of fixed finite VC dimension. In three dimensions halfspaces admit linear nets~\cite{MSW90,PR08}. Does replacing a plane by a sphere already force the logarithm? Chapters~\ref{ch:grid} and~\ref{ch:unit} encode paths in a dyadic grid as ball traces. The construction works even if the balls have the same radius and contain the origin. The origin serves as a weak net of size one. On a suitable sample, any strong net must select $\Omega(R\ln R)$ points.
+The $\eps$-net theorem~\cite{HW87} gives $O(R\ln R)$ for fixed VC
+dimension. In three dimensions halfspaces admit linear nets
+\cite{MSW90,PR08}. Replacing a plane by a sphere already forces
+the logarithm. Chapters~\ref{ch:grid} and~\ref{ch:unit} realize
+paths in a dyadic grid by unit balls containing the origin.
+One point there hits them all, while a strong net can need
+$\Omega(R\ln R)$ points.
 
-To find the coefficient one must recover more than a constant fraction of what a path can collect. We use a second construction with an interval of choices at each digit. For $d\ge4$ put $b=\floor{d/2}-1$. For halfspaces in dimension $d$, and balls in dimension $d-1$, the outcome of Chapters~\ref{ch:shallow} and~\ref{ch:profile} is
+Recovering the coefficient requires an interval of choices at
+each digit. For halfspaces in fixed dimension $d\ge4$ and balls
+in dimension $d-1$, put $b=\floor{d/2}-1$. Chapters~\ref{ch:shallow}
+and~\ref{ch:profile} give
 \[
  F(1/R)\sim bR\ln R,\qquad
- \frac{H(N,r)}{N}\sim 1-\exp\!\left(-\frac{b\ln R}{r}\right),
- \qquad R=N/r\longrightarrow\infty
+ H(N,r)/N\sim 1-\exp(-b\ln R/r),\qquad R=N/r\longrightarrow\infty .
 \]
-with the relation $R=N/r$ in the second formula. Axis-parallel ellipses have the same profile for $b=1$. At $r\sim cb\ln R$, a proportion $e^{-1/c}$ can be omitted in the extremal problem. At fixed $r$ the formula loses that information, which is why Theorem~\ref{thm:omissions} is separate.
-
-A finite sample can also be restricted by its distance from a lower-dimensional model. On the spherical lift of three-dimensional balls, the evaluation of all quadratics has fourteen independent columns before sampling. Chapter~\ref{ch:precision} measures approximate dependencies relative to a score margin $\gamma$. The distinction between two kinds of approximation is important. A bounded list of neighborhoods of three-flats and curves requires residual $O(\gamma^4)$ for two moving equations. For a linear strong net, residual $O(\gamma^3)$ suffices. At the other end of the rank range, two sites at a time determine a useful projection even when one projection for the whole sample is too inaccurate. Theorems~\ref{thm:paired-projections} and~\ref{thm:power-margin} apply this observation to numerical rank and to the variance of the original three-dimensional sites.
+Planar axis-parallel ellipses have the same profile with $b=1$.
+At $r\sim cb\ln R$ a fraction $e^{-1/c}$ can be omitted. At fixed
+$r$ the profile loses this information, motivating
+Theorem~\ref{thm:omissions}.
 
 \section*{One input before the threshold is known}
 Changing the order of the quantifiers gives a different problem. In all four experiments below the net may be chosen last.
@@ -71,37 +109,66 @@ A finite list of samples & After learning $r$, choose a sample on the list & Cha
 An infinite sequence & Use its prescribed prefix for each $N$ & Chapter~\ref{ch:sequence}\\\bottomrule
 \end{tabular}
 \end{center}
-For $0<\eta<1$ let $K_\eta(I)$ be the smallest number of size-$N$ samples needed to obtain a fraction $\eta$ of the threshold-wise optimum for each $r\in I$. Two facts about this number help interpret the pointwise results. For any fixed $0<a<b<1$ and $I=[N^a,N^b]\cap\Z$, planar axis-parallel ellipses require
-$K_\eta(I)=\Omega((\ln\ln N)^{1/64})$ when the sample coordinates have at most $N^C$ bits per numerator and denominator, for any fixed $C>0$. All query parameters remain free. The same lower bound holds for balls on the parabolic cylinder $2z=y^2$ and on the unit circular cylinder. Without the bit budget, $O(\ln N/\ln\ln N)$ samples already attain a fixed positive fraction of the unrestricted three-dimensional optimum for all thresholds, even on one cylinder. Whether a bounded number suffices remains open. In dimension four a single sequence works for unit balls simultaneously for every $N$ and $1\le r\le N$.
+Let $K_\eta(I)$ count the fewest size-$N$ samples attaining a
+fraction $0<\eta<1$ of the pointwise optimum for each $r\in I$.
+On $[N^a,N^b]\cap\Z$, $0<a<b<1$, polynomial bit precision forces
+$K_\eta=\Omega((\ln\ln N)^{1/64})$ for planar axis-parallel ellipses
+and for balls on the parabolic or unit circular cylinder. Query
+parameters remain free. For dual rectangles the answer on $[u,v]$
+is of order $1+\ln_+(v/\max\{u,\ceil{\log_2(2N)}\})$, where
+$\ln_+ x=\max(0,\ln x)$.
 
-The comparison can also be read in the dual direction. How many input families of rectangles are needed to attain a fixed fraction $\eta$ of the largest minimum cover at every depth $r$ in $[u,v]$? The answer is of order $1+\ln_+(v/\max\{u,\ceil{\log_2(2N)}\})$, where $\ln_+ x=\max(0,\ln x)$. The proof integrates the cover cost only over the depths where the family is useful.
+Chapter~\ref{ch:precision} also measures deviations from
+lower-dimensional models relative to a score margin $\gamma$.
+For two moving equations on the spherical lift, covering by
+boundedly many neighborhoods of three-flats and curves calls for
+residual $O(\gamma^4)$. Linear strong nets follow already at
+$O(\gamma^3)$. Theorems~\ref{thm:paired-projections}
+and~\ref{thm:power-margin} choose projections two sites at a time.
 
-\section*{Estimating the rows}
-Even for a single input the cost of estimating all frequencies to additive error $\eta$ can detect curvature. On a fixed definable support of dimension $d\ge2$, a halfspace sample of order $\eta^{-2d/(d+1)}$ always suffices precisely when the top-dimensional part lies in finitely many affine $d$-planes, up to a lower-dimensional exception. Otherwise one pays the extra factor $(\ln(1/\eta))^{d/(d+1)}$. Ambient balls always require it in the worst case (Theorems~\ref{thm:ball-approx} and~\ref{thm:frequency-flat}). In the relative problem the allowed error itself varies with the row. Chapter~\ref{ch:shallow} shows why a single extra factor in the count of shallow traces can invalidate a proposed estimate.
+For estimation, curvature has a different effect. On a definable
+support of dimension $d\ge2$ a halfspace sample of order
+$\eta^{-2d/(d+1)}$ suffices for additive error $\eta$ precisely
+when the support lies in finitely many affine $d$-planes up to
+a lower-dimensional exception. Otherwise the worst case costs
+an extra $(\ln(1/\eta))^{d/(d+1)}$ as for unrestricted balls
+(Theorems~\ref{thm:frequency-flat} and~\ref{thm:ball-approx}).
+Section~\ref{sec:relative} treats errors varying with the row.
 
-\section*{Supporting hyperplanes and navigation}
-The same incidence question can be asked with a different set of columns. A facet of a polytope comprises all vertices at equality in one supporting inequality. Write $\rho$ for the least fraction of vertices meeting every facet. Chapter~\ref{ch:tetra} constructs inscribed simplicial four-polytopes with $\rho\to1$. The starting object is an empty sphere through four sites. A ball whose interior contains exactly four sites does not give that contact condition. In Chapter~\ref{ch:nonsimplex} we obtain $\rho\to1$ while forbidding simplex facets in every fixed dimension at least six.
+\section*{Supporting faces and navigation}
+An empty sphere through four specified sites encodes a supporting
+face after lifting. Merely enclosing the four would lose the
+equalities. Chapters~\ref{ch:tetra} and~\ref{ch:nonsimplex} exploit
+these contacts to force almost every vertex into a facet transversal.
 
-In navigation the input sites themselves generate both rows and columns. At the source zero, candidate $x$ helps target $y$ precisely when
-\[
-                    2\langle x/\|x\|^2,y\rangle>1 .
-\]
-Selecting a target always meets its own demand. Any lower-bound construction must therefore control that option. If $g_1$ is the worst ratio of integral to fractional cover cost, Chapters~\ref{ch:nav}--\ref{ch:depth} give
-\[
- g_1(\R^2)=2,\qquad 33/14\le g_1(\R^3)\le4.88,\qquad
- g_1(\R^d)\sim(d/2)\ln\kappa(d),
-\]
-where $\kappa(d)$ denotes the kissing number. For an integral optimum of three, segment depth gives an upper bound of $3(1-\beta)<2.737482979943$ (Theorem~\ref{thm:segment}) on the source gap in dimension three. This argument needs the minimum mass of a halfspace containing both points of a pair. The corresponding plane-depth estimate alone does not give that mass. Theorem~\ref{thm:navlimit} treats the number of sites and the cost of sharing edges. Its lower bounds use integer coordinates with $O(\log N)$ bits on exactly $N$ sites. At one source, if the site count is unrestricted, Corollary~\ref{cor:navprecision} retains the leading term with $O_\delta(d)$ bits per coordinate for any fixed relative loss $\delta>0$.
+In navigation the sites generate both demands and choices.
+At source zero, candidate $x$ helps target $y$ exactly when
+$2\langle x/\|x\|^2,y\rangle>1$. A target therefore always
+serves itself. Lower constructions must control this option.
+Chapters~\ref{ch:nav}--\ref{ch:depth} study the cost at one
+source, first visits during a search and edges shared between
+sources. Theorem~\ref{thm:navlimit} uses the switch estimate of
+Chapter~\ref{ch:profile} to handle sharing.
 
-For a fixed Euclidean dimension $d\ge2$, the worst sum-of-squares degree for exact unbudgeted unit-cost source optimization is $\Theta_d(\sqrt n)$, with $n$ nonsource sites. Adding a budget inequality changes the system. An infeasible integer budget $K$ admits refutation at level $K+1$. Chapter~\ref{ch:hard} treats computational complexity separately, including a directed budget reduction in hyperbolic three-space and approximation factors $408/263$ in the Euclidean plane and $5/3$ in the hyperbolic plane (Theorem~\ref{thm:disk-direct}) for undirected graphs. On planar integer sites the undirected budget is strongly $\mathsf{NP}$-complete. Theorem~\ref{thm:2d-undirected-np} gives an exact fractional optimum on the first family of outputs. A second construction replaces sites by clusters and removes all ties, preserving the integer optimum up to a known additive term. The same strict distance order can be realized in a rational hyperbolic disk or a small spherical cap. With dimension as parameter all three budgets are $\mathsf{W}[1]$-hard even with distinct distances (Theorem~\ref{thm:directed-dimension}). Theorem~\ref{thm:conditional-rows} isolates an exponential cost of storing conditional optima on graphs obtained from formulas.
+The budget changes both the relaxation (Chapter~\ref{ch:rank})
+and the algorithmic question (Chapter~\ref{ch:hard}). On planar
+integer sites Theorem~\ref{thm:2d-undirected-np} gives one
+reduction with an exact fractional optimum and another with
+all ties removed. Storing enough choices to answer many budget
+queries at once has its own cost (Theorem~\ref{thm:conditional-rows}).
 
 \section*{Using the proofs}
-The six parts share definitions and can be read along several routes. For Handbook Problem~2, Chapter~\ref{ch:weak} moves from rectangles to unrestricted convex hulls. Theorem~\ref{thm:weak-plane} counts the information needed to reuse a point at several scales. Theorems~\ref{thm:spatial-weak} and~\ref{thm:two-hidden} ask how much of a hull can be recovered after projection. For Problem~7 the task is different. Theorem~\ref{thm:exact-cutting} controls the number of actual simplices meeting each open cell by keeping track of where their boundaries pass through the subdivision. For the order of three-dimensional nets read Chapters~\ref{ch:grid} and~\ref{ch:unit}. For the coefficient add Chapters~\ref{ch:shallow} and~\ref{ch:profile}. The shape classification uses Chapters~\ref{ch:cubic} and~\ref{ch:bucket}. For relative and absolute frequency estimates start with Sections~\ref{sec:relative} and~\ref{sec:ball-approx}. The fixed-sequence and fixed-sample questions meet in Chapter~\ref{ch:samples}. The supporting-face arguments start afresh in Chapter~\ref{ch:tetra}. For navigation start with Chapter~\ref{ch:nav}. Its first-visit bound concerns which scores a search actually pays for. Chapter~\ref{ch:hard} asks which edges one must buy in advance. The leading term for sharing edges uses the switch estimate of Chapter~\ref{ch:profile}.
-
-Appendix~\ref{ch:cuts} treats parity constraints. With a lower weight threshold, the minimum residual has a positive hardness gap even for simple cubic triple systems of any fixed minimum Berge girth (Theorem~\ref{thm:fixed-girth}). Theorem~\ref{thm:fixed-weight-lifts} fixes the weight threshold at two thirds of the sites and allows logarithmic girth. The exact decision reduction is deterministic for a smaller range of girth coefficients. The positive-gap reduction uses randomness. Appendices~\ref{ch:check} and~\ref{ch:lean} separate finite certificates, formal declarations and written arguments. Appendix~\ref{ch:index} identifies the corresponding proofs and computational materials in the research archive~\cite{Archive}. The numbered links there identify the exact files used for individual arguments.
+Appendix~\ref{ch:cuts} studies parity at fixed and logarithmic
+girth. At weight threshold two thirds of the sites,
+Theorem~\ref{thm:fixed-weight-lifts} distinguishes deterministic
+exact decisions from a randomized gap reduction.
 
 \ifproofdetails
-Detailed derivations follow the results they support. In particular, the finite enumerations describe the exact scope of each exclusion, and the geometric reductions specify which traces must share a common realization.
+The long derivations follow the results they support. The finite
+enumerations specify which cases they exclude, and the geometric
+reductions identify the traces that must share a realization.
 \else
-The main arguments give the estimates and their hypotheses where they enter the proofs. For the longer reductions, the proof sources following each argument identify the full derivation. Compiling \file{geometric-transversals-expanded.tex} inserts the derivations at those same locations. The two readings have the same chapter structure. Refer to the results by subject and chapter when comparing them, since intermediate lemmas affect the numbering.
+This edition gives the main estimates and the ideas of the proofs.
+The expanded edition develops the longer arguments in the same
+chapters. Intermediate lemmas can change the numbering.
 \fi

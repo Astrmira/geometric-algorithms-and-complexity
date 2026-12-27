@@ -53,22 +53,52 @@ single sphere. The two sequences for $t\ge2$ start at
 $4,8,13,19$ and $7,12,18,25$, respectively.
 \end{corollary}
 
+\ifproofdetails
 \input{chapters/06-widths}
 
 \heading{Why the logarithm occurs in just one dimension}
-The upper bound is for the specified row tests. Arbitrary heavy
-subsets of the same sample need not come from rows. The proof
-has two parts. We count exceptional linear factors, then use a
-limit of the rescaled parameter sets to detect the dimensions in
-which those factors can be charged at many different scales.
-
+The upper bound concerns the specified row tests. Other heavy
+subsets of the same sample can have different structure.
 \input{chapters/06-factors}
-\ifproofdetails
 \input{chapters/06-rounding}
 \input{chapters/06-moving}
 \input{chapters/06-finish-rounding}
 \else
-\emph{Completion of the upper bound.}
+\lead{The two complementary counts}
+For the lower bound use integer units and keep the moments
+$X,Y,XX^\top,XY$ on $t-1$ horizontal coordinates $X$ and
+the height $Y$. At a piercing point every representation gives
+the same horizontal covariance with eigenvalues $\sigma_i^2$.
+Rounding error at most one limits each slope in the eigenbasis
+to an interval of length $O(M/(1+\sigma_i))$. The intercept
+has boundedly many choices. Conversely, on each participating
+row a box about the common mean with widths $O(1+\sigma_i)$
+contains a member of every represented support, by the expectation
+of the standardized squared distance. The two products cancel.
+A point marks $O(M^{t-1})$ entries over all $M^t$ rows, while
+each row needs a positive fraction of its entries marked.
+
+For the extra logarithm add a coordinate $Z$ with slope $c/M$
+for dyadic $c$, retaining its mixed moments and omitting $Z^2$.
+Subtract its regression on $X$ to get a centered residual of
+standard deviation $s$. Its covariance $J$ with $Y$ is fixed,
+and $|J-cs^2/M|\le s$. From the least participating $c_0$ one
+gets $s\le M\sqrt{(c_0+2)/c}$. Thus the extra marking widths
+sum to $O(M)$ while the row count gains a logarithm.
+A small perturbation separates repeated images. The retained
+squares also allow approximation by an affine image of a sphere.
+
+\lead{Why the upper bound has at most one logarithm}
+For a space $V$ of homogeneous forms, call a projective linear
+factor exceptional if its square divides a nonzero member or it
+divides $t+1$ independent members. An exceptional locus of
+dimension $t+1$ forces $\dim V\ge d_{t+1}+1$. In dimension $t$,
+if some regular factor divides exactly $t$ independent members,
+one still needs $\dim V\ge d_{t+1}$. The first count comes from
+differentiating a family of multiples. For the second restrict
+to the regular hyperplane, losing $t$ dimensions and preserving
+a $t$-dimensional family of exceptional factors.
+
 For $d\ge d_k$ take all positions. Otherwise clear denominators on
 one piece, homogenize and put the resulting forms into a space $V$
 of dimension $n=d+1$. On a dense part of a row with a fixed denominator
@@ -100,8 +130,4 @@ scales over the same open set of $t$ base coordinates. The limit at
 the larger scale has a regular direction with exactly $t$ independent
 multiples. The smaller scale gives a $t$-dimensional exceptional locus
 in the same space. The regular direction estimate rules this out.
-\sources{The \derivation{06-rounding}{cone and rounding argument},
-the \derivation{06-moving}{moving graph lemma} and the
-\derivation{06-finish-rounding}{summation over scales} give the
-uniform bounds, including parameters on cell boundaries.}
 \fi

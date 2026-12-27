@@ -18,7 +18,7 @@ More generally for any $n$ distinct sites in the affine plane and all lines of $
 \ifproofdetails
 \input{chapters/14-cutting}
 \else
-Center the incidence matrix at $1/p$. Fourier transformation in the two vertical labels gives the nontrivial character blocks above. For arbitrary sites the norm is at most $\sqrt p$ by orthogonality of parallel classes on the full plane. Approximate predicted columns at dyadic scales $t$ by representatives from affine cuttings in dimension $r-1$. Each representative has one parent at half the scale. Their differences have $O_r(t^{r-1})$ types with support at most $2n/t$. Sum the operator norm estimates and use both upper and lower brackets at the last scale. The \derivation{14-cutting}{cutting argument} gives the stated powers.
+Center the incidence matrix at $1/p$. Fourier transformation in the two vertical labels gives the nontrivial character blocks above. For arbitrary sites the norm is at most $\sqrt p$ by orthogonality of parallel classes on the full plane. Approximate predicted columns at dyadic scales $t$ by representatives from affine cuttings in dimension $r-1$. Each representative has one parent at half the scale. Their differences have $O_r(t^{r-1})$ types with support at most $2n/t$. Sum the operator norm estimates and use both upper and lower brackets at the last scale. The cutting argument gives the stated powers.
 \fi
 \end{proof}
 
@@ -56,7 +56,7 @@ In the discrepancy of a fixed test, the rectangles consisting of the first remai
 \ifproofdetails
 \input{chapters/14-alignment}
 \else
-Complete such a product to its two progressions. Each two-digit submatrix, with other digits fixed, has the same norm up to row and column phases. Cauchy--Schwarz forces each digit pair to retain a constant fraction of its maximal norm. A large absolute Gram row sum and the geometric series bound give a bounded multiple of the phase within $O(1/(L_iN_j))$ of an integer for each pair of long digits. Take a common multiple, then split off bounded digits. See the \derivation{14-alignment}{simultaneous estimate}.
+Complete such a product to its two progressions. Each two-digit submatrix, with other digits fixed, has the same norm up to row and column phases. Cauchy--Schwarz forces each digit pair to retain a constant fraction of its maximal norm. A large absolute Gram row sum and the geometric series bound give a bounded multiple of the phase within $O(1/(L_iN_j))$ of an integer for each pair of long digits. Take a common multiple, then split off bounded digits.
 \fi
 Hence the retained products split into boundedly many disjoint aligned rectangles. Take $\tau$ sufficiently small before fixing $K$. This proves the first bound. The same decomposition detects a single rectangle if the initial norm is $\ge\delta\sqrt{qb}$. Use $\tau<\delta/4$ and the triangle inequality after extending each block by zero for a maximizing character. The two remainder blocks cost at most $2\tau\sqrt{qb}$. Of the boundedly many remaining blocks one has norm $\gg_\delta\sqrt{qb}$, hence positive relative area. The alignment argument and a largest subrectangle give the third property.
 
@@ -84,9 +84,8 @@ For the last claim take $t=y-c-xj$ using standard representatives. Since $-2p<t<
 \input{chapters/14-transition}
 \input{chapters/14-orbits}
 \else
-Exact recovery in bounded rank forces both sides to admit almost-covers by progressions of the same bounded dimension. In particular if a fixed positive fraction of one side is in a proper progression of dimension $f$ and comparable size, the other side can be covered up to any fixed loss by boundedly many progressions of dimension at most $f$. For the translation bound, restrict to a product of progressions on which a positive density of triples $(x,j,c)$ accept the correct label and very few others. A fixed square array of such triples can have algebraically independent limiting phases. Their maxima would impose more independent equations than allowed by the ranks of the Fourier coefficients. The proofs use the \derivation{14-transition}{dimension estimate} and the \derivation{14-orbits}{limiting phase argument}.
+Exact recovery in bounded rank forces both sides to admit almost-covers by progressions of the same bounded dimension. In particular if a fixed positive fraction of one side is in a proper progression of dimension $f$ and comparable size, the other side can be covered up to any fixed loss by boundedly many progressions of dimension at most $f$. For the translation bound, restrict to a product of progressions on which a positive density of triples $(x,j,c)$ accept the correct label and very few others. A fixed square array of such triples can have algebraically independent limiting phases. Their maxima would impose more independent equations than allowed by the ranks of the Fourier coefficients. The proofs use the dimension estimate and the limiting phase argument.
 \fi
-\sources{The \frontierdir{c6-modular-menu-spectral-mixing}{cutting estimate}, \frontierdir{c6-modular-transition}{field extensions}, \frontierdir{c6-modular-inverse}{progression constraints} and \frontierdir{c6-vertical-orbit-rank-gap}{translation obstruction}. The two-remainder decomposition and the return construction give Theorem~\ref{thm:modular-inverse}.}
 
 \ifproofdetails
 \input{chapters/14-sieves}

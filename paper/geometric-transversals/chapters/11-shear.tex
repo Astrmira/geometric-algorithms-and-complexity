@@ -56,7 +56,6 @@ Finally take all levels, hence $a_j=B^j$. For fixed $t$ use the level-zero rows 
 \end{proof}
 
 The circle center also has an intrinsic description. For a pole $p$ consider the vectors $(c-p,\|c-p\|^2-1)$ of the unit-ball centers in a fibre. Their differences span dimension two. To have span at most two the spatial vectors force $p$ into the circle plane. There a linear combination of the spatial coordinates cancels the variable part of the last coordinate and leaves the constant $-\|p-o\|^2$, with $o$ the scaled circle center. Thus only $p=o$ works.
-\sources{The \recent{c2-shear}{sheared construction} and the \recent{c2-bent}{normal-curve hypothesis}.}
 \else
 For this construction use $K=8^k$, $D=K8^k$, $B=4096D^2$, $L=K/64$ and $a_0=1$. The successive ratios $a_j/a_{j-1}$ are $B$ at the requested levels and $8$ elsewhere. Use $R=Da_k$ before scaling to unit radius. Read the digits $t_j$ from the least significant, starting at zero. With $e=(0,1)$ put
 \[
@@ -69,5 +68,4 @@ For the horizontal address read bits from the most significant, starting at one,
  v_s=\frac{(1-z_s^2,2z_s)}{1+z_s^2}.
 \]
 Use the query center $(A_t,Rv_s+W_te)$. Normalize by $R$. The quadratic shift $W_t$ preserves the strict tests and separates successive chord slopes.
-\sources{The \derivation{11-clouds}{choice of representatives and depth estimates} and \derivation{11-shear}{rational shear and spacing proof}.}
 \fi

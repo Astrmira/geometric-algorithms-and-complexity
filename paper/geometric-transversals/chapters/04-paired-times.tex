@@ -22,11 +22,9 @@ The two words, in order, are
 \[
      52054353021262064131,\qquad52054353421262064631 .
 \]
-Mark runs $1,4,7,9,13,16,18$, starting with run zero. The data in
-\texttt{cubic\_seven\_windows.json} specify the three common
-nonconstant coefficients and the two constants for each label,
-then the fourteen marked endpoints of each word. The following
-checks in \texttt{verify\_cubic\_seven.py} use rational arithmetic.
+Mark runs $1,4,7,9,13,16,18$, starting with run zero. Use the
+rational coefficients and marked endpoints in Appendix~\ref{ch:check}.
+The following steps recover both words from the coefficients.
 Isolate the real roots of all 21 differences in each list. There are
 59 disjoint simple root intervals per list. Evaluate at a rational
 point in every complementary interval, including both tails, and
@@ -166,5 +164,3 @@ It is uniformly negative by strict increase in positive $t$.
 This persists at small contrast. The ratio of the two nonzero
 contrasts now determines $b$, and the first determines $a$.
 At $a=0$ all these even profiles have identical widths.
-\sources{The envelope and quartic interval certificates are
-checked in \file{verify_cubic_seven.py}.}

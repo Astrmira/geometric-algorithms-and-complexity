@@ -1,0 +1,69 @@
+Use $H_i=\ceil{e^{C_2m_i}}$ for $i<s$ and $H_s=C_3 S$,
+where $S$ here is the record count before deletion. Put $D_1=1$,
+$D_{i+1}=2^{\ceil{\log_2(64H_i)}}$. For sufficiently large fixed
+integer constants $H_{i+1}\ge100H_i$ and $D_iR_i\le H_i/100$.
+Indeed $m_{i-1}=O(m_i^{1/2.28})$, $x_g<0.15n$ and
+$\ln S\asymp m_+>e^{0.24n}$ up to a constant factor.
+
+Multiply each interval digit by $D_i$. In the remaining coordinates
+of each step $i<s$ use a common linear form with independent
+uniform integer coefficients of magnitude at most
+$\floor{H_i/m_i^2}$. Include the column coordinates $(h_{i-1},h_i]$
+in this step. The vectors for slots and shifts have $\ell_1$ norm
+$O(m_i)$ there, since the $O(h_i)$ column entries have size
+$O(h_i^{9/2})$. All images have magnitude at most $H_i$. A fixed
+nonzero difference hits a specified integer with probability
+$O(m_i^2/H_i)$ by exposing one coefficient last.
+
+At the last step use an independent uniform linear form modulo a
+prime $p_*\in[H_s,2H_s]$, taking representatives in $[0,p_*)$
+separately for each slot and shift. A nonzero vector code difference
+there remains nonzero modulo $p_*$ since entries are $O(J+n^{9/2})$.
+Evaluate both codes on the five representatives and call the floors
+after division by $p_*$ the two carries. There are boundedly many
+carry pairs.
+
+Delete a record if it collides in either integer code with another
+record having both carries equal. Fix a record and one code. If the
+last differing vector code outside the intervals occurs at $s$, the
+expected loss is at most $S/p_*$. If it occurs at $i<s$, the
+higher noninterval code contributions agree, by equality of carries.
+Differences through $i$ have magnitude below $32H_i$, so the higher
+intervals must agree in total by divisibility by $D_{i+1}$ and
+then individually by separation. If no such $i$ exists, equality
+would contradict full vector injectivity. Thus for a given $i<s$
+there are at most $e^{C_4m_i}$ candidates by counting vector
+prefixes. The words have $O(m_i)$ bounded entries, the column part
+costs $O(h_i\ln h_i)$ log units and the intervals
+$O_A(x_i+\ln^2(i+1))$. Requiring only the prefix equality without
+conditioning on carries, the expected deletion fraction is at most
+\[
+          O(1/C_3)+O\left(\sum_{i<s}m_i^2e^{-(C_2-C_4)m_i}\right).
+\]
+
+We must separate shifts even at a bounded first scale. Set
+$H_0=0$. Exclude every nonzero difference of column shifts in
+step $i$ whose image is within $8H_{i-1}+2D_iR_i$ of zero, using
+circular distance at the last step. There are at most
+$\exp(O(h_i\ln h_i))$ differences there, including the factor two.
+At an early step each costs
+$O((1+H_{i-1}+D_iR_i)m_i^2/H_i)$, whose union over differences
+and steps can be made arbitrarily small. At $s$ the total is
+$\exp(O(n\ln n))(1+H_g+D_s R_s)/p_*=o(1)$.
+Also exclude a zero coefficient $\alpha_*$ for the last private
+coordinate of $a$ at cost $1/p_*$. Its interval length
+$\floor{J/J_-}$ exceeds $\ceil{p_*^{1/5}}$ by the estimates on $J$.
+
+For two shifts of one record in the same group the word parts agree.
+At the last differing column step $i$ all lower differences together
+are below $8H_{i-1}$ in magnitude for $i>1$, and vanish for $i=1$.
+The excluded events prevent cancellation by an interval at $i$.
+A nonzero interval difference higher up dominates by separation.
+When the column parts agree only the interval can differ. Make the
+global failure probability below $1/4$ and the expected deletion
+fraction below $1/8$. Keep at least half the records for suitable
+choices, then a largest carry class. Add $5H_i$ to each shift in
+group $i$, putting its positions in $[2H_i,8H_i]$. Set $B=256H_s$.
+Only the last step uses representatives, so bounded carries and
+the fixed offset per group preserve the summed $O(J)$ image bounds.
+The total number of positions is $M+\sum_{i<s}M_i=M+o(X)$.

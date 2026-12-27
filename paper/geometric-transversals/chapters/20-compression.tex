@@ -22,7 +22,7 @@ $\varphi(z)=1-\sum_{j\ge1}a_jz^j$ by substituting $(1-\tau)z+\tau z^2$ into $1-\
    2F(\mu,\nu)-F(\mu)-F(\nu)
                 =\sum_j a_j\left(\int x^j\,d(\mu-\nu)\right)^2.
 \end{equation}
-Hold one child's channel at a current partition. The mixed affinity is the sum over new bins of their mass times a concave function of their mean. Each term is concave in the bin's mass and first moment by the perspective operation. Moving a cut inside an atom until it hits an endpoint or the neighboring cut can therefore be done without increasing the mixed affinity. Drop empty bins and repeat. By~\eqref{eq:factor-tangent} the resulting deterministic bins have no larger actual factor affinity. More generally minimizing the mixed sum by ordinary interval partitioning, including the old cuts among the permitted choices, is a monotone improvement rule. For example the \frontierdir{b3-factor-tangent}{eight-atom comparison} moves the best ordinary affinity cuts $(5,7)$ to $(4,6)$ and strictly lowers the factor affinity.
+Hold one child's channel at a current partition. The mixed affinity is the sum over new bins of their mass times a concave function of their mean. Each term is concave in the bin's mass and first moment by the perspective operation. Moving a cut inside an atom until it hits an endpoint or the neighboring cut can therefore be done without increasing the mixed affinity. Drop empty bins and repeat. By~\eqref{eq:factor-tangent} the resulting deterministic bins have no larger actual factor affinity. More generally minimizing the mixed sum by ordinary interval partitioning, including the old cuts among the permitted choices, is a monotone improvement rule. For example the eight-atom comparison moves the best ordinary affinity cuts $(5,7)$ to $(4,6)$ and strictly lowers the factor affinity.
 
 For the terminal problem normalize total mass to one. Let $A(t)$ be the first moment of the lowest $t$ quantiles. For cuts $0=t_0\le\cdots\le t_m=1$,
 \[
@@ -125,5 +125,3 @@ For sharpness put masses $b/2,b/2$ at $u,3u$ and $1-b$ at $(p-2bu)/(1-b)$, where
 \]
 All other conditional Jensen gaps are nonnegative. These rows are strictly positive and have the required uniform tail bound. For $\alpha\ge1/2$ one can also use any fixed nonconstant interior channel and randomly merge a vanishing tagged fraction, giving linear loss. The proof concerns one factor. Accumulation under repeated updates requires a further stability estimate such as the contraction proved above.
 \end{proof}
-
-\sources{\frontierdir{b3-terminal-quantile-channels}{Ordered terminal reports}, \frontierdir{b3-factor-tangent}{tangent identity}, \frontierdir{b3-factor-optimal-coarsening}{optimal interior spacing} and \frontierdir{b3-conditional-entropy-factor-safety}{entropy estimates}. The single-split optimization, stability test, two-point converse and sharp tail orders extend these calculations.}

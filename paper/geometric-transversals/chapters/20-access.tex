@@ -36,5 +36,3 @@ $\mathbb E(n^{-1}\sum_i a_i t(\sigma_i))^2=o(1)$.
 \begin{proof}
 Explore from two fixed roots, including boundary stars, capped at $n^{1-\epsilon/2}$ queries. At each star the expected new population under the null is at most $k(k-1)m/(n-n^{1-\epsilon/2})=b+o(1)$. Summing the generations gives $O(n^{1-\epsilon+o(1)})$ expected discoveries. Reaching the cap has vanishing probability under both laws by Markov and Theorem~\ref{thm:stars}. Apply the same theorem with the two labels supplied. Each off-diagonal expectation differs by $o(1)$ uniformly from its null value zero. Diagonal terms cost $O(1/n)$.
 \end{proof}
-
-\sources{\frontierdir{b3-adaptive-stars}{Exact adaptive likelihood and exposure order} and \frontierdir{b3-linear-star-barrier}{unordered expansion and two-root argument}. Integrating one coordinate at a time extends the linear bound to all the kernels above.}

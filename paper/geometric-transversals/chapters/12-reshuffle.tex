@@ -45,7 +45,6 @@ For one matrix respecting the size cap choose in each set the intended hits that
 \end{proof}
 
 One may union bound over subcollections of lists. The same obstruction applies when recall is known only in aggregate over copies. Suppose a block of $b$ leaves has a disjoint family covering $cm$ identities, each row $R$ admitting at least $\theta b|R|$ of its intended sites and at most $bm^{\eta_0}$ sites, where $0<\eta_0<\eta$. On a uniform leaf each row retains fraction $\theta/2$ with probability at least $\theta/2$ and exceeds the size cap with probability at most $m^{\eta_0-\eta}$. Passing rows therefore cover expected intended mass at least $\theta cm/3$ for large $m$. With probability at least $\theta c/6$ they cover at least $\theta cm/6$. If good blocks cover an $\alpha$ fraction of the leaves at each of $t$ depths, some leaf has this property at $\alpha\theta ct/6$ or more depths. For polynomially many leaves and at most $d^2$ depths the union bound still applies, requiring independence only along a fixed chain.
-\sources{The \recent{c1-reshuffled-pools}{pair estimate} and \recent{c1-reshuffled-rank}{random permutations}.}
 
 \lead{Correlated changes without repeated pairs}
 \else
@@ -99,7 +98,6 @@ The ten coordinates needed in the linear expansion are
 \]
 With $y$ denoting the last seven, write $P/256=-x^2+A\cdot(x,y)+E$. Use sites $(x,\epsilon y)$, centers $(A_1,A_{\rm rest}/\epsilon)/2$ and squared radii equal to the squared center norm plus $E$. Their powers are $P/256-\epsilon^2\|y\|^2$. A common positive dyadic $\epsilon$ of $O(d^3)$ bits suffices, since $\ln H=O(d^2)$ and there are $3d$ leaf digits. Nonempty traces give positive squared radii, and empty traces may use any disjoint ball. The features recover the leaf, level, index and both label words. Distinct rational copies in sufficiently small neighborhoods preserve all signs with $O(d^3)$ bits, by the rational separation and margin bounds. The sign representation may repeat rows for the copies.
 \end{proof}
-\sources{The \recent{c1-deterministic-shear}{correlated assignment}.}
 \else
 Keep only internal levels $1\le h<d$ of the preceding binary table. Put $a=d-1$, $b=\ceil{a/64}$ and assume $d\ge65$. Repeatedly remove a label if fewer than half of its $2^d$ indexed incident tests still have at least $b$ labels. Charge each deletion to its more than $2^{d-1}$ small incidences. Each test receives fewer than $b$ charges from the time it first becomes small. The remaining size $m$ satisfies
 \[

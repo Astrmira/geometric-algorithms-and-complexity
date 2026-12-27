@@ -4,7 +4,7 @@ table of depth $d$ put $n=2^d(d+3)/4$, $k=\floor{(d+3)/4}+1$.
 Keep the $k$ largest hit levels of every address having at least $k$
 hits. The path partition still forces at least $n/2$ marks, since
 $2^{d-1}(k-1)\le n/2$ and trimming only makes hitting harder.
-The \frontierdir{c2-comb-sharpness}{two unit-ball realizations} use
+The two unit-ball realizations use
 $O(\log^2 n)$ bits in three dimensions and $O(\log n)$ in four. Within
 each patch of radius $r$ a single ball of radius $r/n$ loses at most
 one hit in the first. At radius $rn^{-\delta}$ it loses at most
@@ -16,7 +16,7 @@ $k-1\le l(1+\floor{\ln(4S)/(\delta\ln n)})$ on a trace of spread $S$.
 
 The distinction between public and private directions can also be
 tested on actual unit balls. The
-\frontierdir{c2-private-comb}{private-apex construction} has two
+private-apex construction has two
 versions. In dimension three the paths have transversal two. In dimension
 five the trimmed table keeps its linear transversal. Both have
 $O(\log n)$-bit coordinates and a private apex at which every cone of
@@ -113,5 +113,3 @@ pairwise comparisons of the five vector magnitudes lose at most
 $10(8m+12)$ further levels. On the others a single oriented term
 dominates to angle $8^{-m}$. Pigeonholing among ten directions proves
 the assertion. This test uses numerical calibration beyond the signs.
-\sources{The \frontierdir{c2-private-projective}{suffix calculation}
-and \frontierdir{c2-private-score-corruption}{five-column argument}.}

@@ -1,4 +1,4 @@
-\subsection{The limit of a certificate from exposed rows}
+\section{The limit of a certificate from exposed rows}
 \label{sec:zero-rectangles}
 An exposed face of a point configuration gives a row of zeros
 of a nonnegative matrix. If one point pierces hulls in many
@@ -70,8 +70,8 @@ can be missing inside the rectangle.
 \input{chapters/06-pair-selection}
 \input{chapters/06-six-incidences}
 \else
-The \derivation{06-selected-incidences}{argument through
-dimension five} restricts to degrees of order $t$. The mean
+The argument through
+dimension five restricts to degrees of order $t$. The mean
 common mass of two rows is then at least $t^2$. At each
 dyadic level of this mass either a lower-dimensional flat
 holds most of it, or Lemma~\ref{lem:flat-moment} bounds the
@@ -82,13 +82,13 @@ $\delta t^{(d+3)/2}$, for small $\delta$.
 In dimension six use two point labels and three hyperplane
 labels. The probability of all six selected incidences is at
 least $t^6$. Orient the table to maximize this probability.
-The \derivation{06-incident-sections}{section count} and
-\derivation{06-incident-tails}{conditional estimates} control
+The section count and
+conditional estimates control
 triples in heavy dual flats. If the common mass concentrates
 on a primal plane, different third labels can choose different
-parts of that plane. The \derivation{06-pair-selection}{selection
-of pairs} controls their union within each plane. The
-\derivation{06-six-incidences}{two orders of counting} now
+parts of that plane. The selection
+of pairs controls their union within each plane. The
+two orders of counting now
 bound the probability by less than itself if all rectangles
 have mass below $\delta t^{9/2}$.
 \fi
@@ -97,7 +97,7 @@ have mass below $\delta t^{9/2}$.
 \ifproofdetails
 \input{chapters/06-rectangle-lattice}
 \else
-The \derivation{06-rectangle-lattice}{balanced lattice construction}
+The balanced lattice construction
 in dimension $d=p-1$ gives both cardinalities of order $R^{p/2}$
 and density of order $1/R$. Every complete rectangle has product
 mass $O_p(R^{-1-p/2})$, even with coefficient one on every
@@ -162,19 +162,4 @@ $\gg_d L^d$ marks. This gives the lower bound $\Omega_d(n)$,
 and $n\asymp_d R^{(d+1)/2}$. All image labels suffice.
 \end{proof}
 
-\sources{\handnote{1622_linear_affine_transversals_and_maximal_quadratic_cost_on_the_same_lattice_table}{Joint residues on separated slices} and
-\handnote{1594_exposed_rows_after_projection_and_the_cost_of_removing_heavy_labels}{projection of exposed rows}.
-A related question asks how many projective drawings a dense
-incidence graph admits. The estimates use
-\handnote{1631_an_entropy_variation_that_bounds_all_centered_cubic_moments}{entropy variation},
-\handnote{1632_sharp_square_root_entropy_for_partitions_controlling_cubic_moments}{partitions for cubic moments},
-\handnote{1633_a_power_weight_with_explicit_tail_and_a_quantitative_spectral_cut}{a spectral bound after truncation} and a
-\handnote{1634_a_logarithmic_quantile_correction_for_the_singular_value_count}{quantile estimate}.
-The conclusions on the
-\handnote{1635_polynomially_many_complex_projective_drawings_at_an_explicit_density}{whole graph under expansion} and on a
-\handnote{1636_a_subpower_field_degree_up_to_the_logarithmic_density_threshold}{large induced subgraph under two secant representations}
-use different hypotheses. For the near-incidence bound in
-Theorem~\ref{thm:weak-plane} we use
-\handnote{1652_simultaneous_secant_partitions_with_additive_cost_on_common_refinements}{simultaneous cuts},
-\handnote{1655_a_regular_complex_incidence_basis_from_one_balanced_comparison}{a regular basis} and
-\handnote{1660_removing_local_multiplicity_by_clustering_points_and_lines_at_the_same_scales}{clustering in both parameter planes}.}
+The early incidence graph in Theorem~\ref{thm:weak-plane} uses different information, including both gap bounds and the multiplicity of the original labels.

@@ -36,7 +36,7 @@ Exactly one starting column occurs in each pair of consecutive columns beginning
 
 \section{Integer balls with short coordinates}\label{S11}
 
-The construction in \cite{Archive} goes through planar ellipses and uses $O(D^3)$ bits per coordinate. Here we realize the whole table directly with $O(\log^2 D)$ bits. A horizontal offset supplies a term needed by the vertical test when distances are squared.
+A direct realization of the whole table uses $O(\log^2 D)$ bits per coordinate. A horizontal offset supplies a term needed by the vertical test when distances are squared.
 
 \heading{Coordinates}
 For $D=2^a$ let $[s]_b$ read the binary digits of $s$ in base $b$. Set
@@ -121,7 +121,8 @@ On either side group distances in bands $[2d,4d)$ for dyadic $d$. At index $i$ l
 For class masses $Z=Z_{d,q,\pm}$ put $S=\sum\sqrt{qZ}$ and use thresholds $h\sqrt{qZ}/(8qS)$ on positive classes. This costs $O((W+S^2)/h)$. For $d\ge2G$ one has $q\le2$. At each smaller scale the sum on a side is at most $\sqrt{2dW}$, giving $S=O((L+\sqrt G)\sqrt W)$. Also $\sum_d qZ_{d,q,\pm}\le8V$ for $q\ge4$. Indeed $g<2b$ assigns at most $2b$ source indices to the first occupied index after a gap of length at least $d/2$ (counting distance to the predecessor or end sentinel). Summing over dyadic $d$ charges at most eight times that length times the column maximum. Scales $d\le V/W$ cost $O(\sqrt V)$ in the sum $S$. Each of at most $J$ larger scales costs $O(\sqrt V)$ for $q\le\max(2,V/W)$. Each of at most $J$ larger ratios costs $O(\sqrt{JV})$ by Cauchy--Schwarz. Hence $S^2=O(VJ^3)$. On $n$ exact rays $V=mn$, forcing $N/n=O((1+\log_2(N/n))^3)$ under the claimed lower bound.
 \end{proof}
 \fi
-\sources{The \recent{c1-sharp-data-shells}{shell construction} and \recent{c1-angular-reuse}{gap budget}. The \derivation{03-shells}{angular estimates} also treat unrestricted centers under a strip occupancy bound.}
+
+The angular estimates also cover unrestricted centers under the strip occupancy bound.
 
 \heading{One sample for all low thresholds}
 For $N\ge64$ put $L=\log_2 N$, $Q=2\ceil{2N/(L-\log_2 L-3)}$, and $a=\ceil{\log_2 Q}$. Even excluding level zero, the prefix contains at least $(a-4)Q/4$ labels. Indeed at level $i\ge1$ there are at least $(Q/2^i-1)/2$ horizontal choices and $2^{i-1}$ vertical ones. Sum and use $2^a<2Q$. Since $a\ge L-\log_2 L+2$, there are at least $N$ labels. Keep any $N$ of them once and for all. Equation (S2) gives, simultaneously,

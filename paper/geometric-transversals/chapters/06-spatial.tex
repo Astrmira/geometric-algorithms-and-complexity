@@ -51,9 +51,13 @@ We use three estimates. First, fix a nonconstant affine coordinate
 $x$ on $N$ planar labels. At cost $(N/K)E^{O(1)}$ for $N/K\le R^2$,
 in each missed convex set and about \emph{every} origin $c$,
 all but fewer than $2K$ labels occupy $O(E^{30})$ signed dyadic
-bins of $x-c$. Zero has its own bin. The estimate follows by
-bounding disjoint intervals of slopes at a label and decomposing
-the suffix $x>c$ into canonical pieces in rank order.
+bins of $x-c$. Zero has its own bin. Use the horizontal concentration argument of
+Section~\ref{sec:plane-upper} with longer lists. For $M\le R^{10}$
+lines the binary tree bound with $\alpha=1/\ln E$ permits
+$E^3$ exceptional bins per line and $E^{O(1)}$ separated
+incidences per label. Decompose $x>c$ by rank, applying this
+fixed-origin estimate at the minimum of each piece. Reflect
+for the other side.
 
 Second, if every segment joining two opposite lists crosses a
 plane inside a fixed convex section, one can keep a constant
@@ -72,8 +76,6 @@ about the coordinate of $z$ and subdivide each occupied bin into
 a constant number of narrow strips. In a strip the allowable
 segments give a quadrilateral covering the selected labels. A
 triangle net suffices.
-\sources{The \derivation{06-spatial-slices}{three planar estimates}
-include the uniformity argument for the moving origin.}
 \fi
 
 \input{chapters/06-spatial-recur}
@@ -114,8 +116,5 @@ and use the oblique estimates. Subdivision of the retained distance
 bins costs $O(E^{100})$ test lines for each opposite label, hence
 only $o(1)$ of the blocks by weight. These choices certify the
 partitions after the nets have been fixed.
-\sources{See the \derivation{06-spatial-center}{middle and oblique
-sections} and the \derivation{06-spatial-proof}{two partition
-estimates} for the constants and all exceptional fractions.}
 \fi
 \input{chapters/06-spatial-pairs}

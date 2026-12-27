@@ -14,6 +14,7 @@ A single ordering gives all the indicated prefixes for this sample.
 \end{theorem}
 
 \begin{proof}
+\ifproofdetails
 Put $\kappa=(d-1)/2$, $L=(m-1+\delta)/m$.
 The average law $\mu$ is the product of the equally weighted
 one-dimensional mixtures. An interval of length $u\le L$
@@ -49,15 +50,7 @@ length at least $4/m$. Thus
  \mu(U)\gg_d\mu(V),\qquad \mu(V)\ll_d\Phi(H)
   =H^\kappa\big[H+m^{-1}\min(1,mH/\delta)\big].
 \]
-Equation~\eqref{eq:common-subset} still holds. Indeed
-$\operatorname{Var} n_A\le\mathbb E n_A$ for every fixed $A$.
-If $\lambda=\mathbb E n_V$, then
-$\Pr(n_U=0)\le\min(1,C/\lambda)$.
-Write $n_V=\lambda+(n_V-\lambda)$ and apply Cauchy--Schwarz
-to the centered part on this event for an $O(1)$ expected charge.
-For $\lambda\le r/2$ use the same argument on $n_V\ge r$,
-of probability at most $4\lambda/r^2$, for $O(\lambda/r)$.
-
+Thus \eqref{eq:common-subset} applies without full independence.
 For $H\ge1/m$ the geometric sum costs $O(R^p)$. Below $1/m$
 each ball meets only $O_d((m\sqrt H)^{d-1})$ cells for
 $H\ge C_d/m^2$, by the narrow normal direction. Summing over
@@ -121,4 +114,27 @@ $O_d(H_*)$. Their total count is
 $O(1+NF(H_*))=O(H_*^{-\kappa})$. The preceding disjoint boxes
 all reach threshold by the lower box count after increasing
 $C'_d$. Finally group by dyadic cost as for the complete grid.
+\else
+An end interval of length $u$ has average marginal mass
+$F(u)\asymp u+m^{-1}\min(1,mu/\delta)$.
+At height $H$ use the clamped coordinates above. Meshing the
+tangential position and normal direction at spacing $c\sqrt H$
+gives $O(H^{-(d-1)/2})$ groups. With $\kappa=(d-1)/2$,
+each has outer mass $O(\Phi(H))$, $\Phi(H)=H^\kappa F(H)$,
+and a comparable inner mass for $H\ge C_d/m^2$. One normal
+width is $O(H)$, so below $1/m$ only
+$O((m\sqrt H)^{d-1})$ cells can contribute. This cuts off the
+flat part of $F$ in the sum of \eqref{eq:common-subset}.
+The cost is of order $H_*^{-\kappa}$ where
+$R\Phi(H_*)\asymp1$. Disjoint face caps at a sufficiently large
+multiple of $H_*$ give the reverse bound.
+
+For the deterministic sample use the first $dl$ coefficients of
+$f(T+\alpha_j)$ as base-$b$ digits in coordinate $j$, for all
+$\deg f<dl$ over $\mathbb F_b$ and distinct $\alpha_j$.
+The Chinese remainder theorem fixes the counts for all prefix
+boxes. Compress each grid cell to its smaller cell. Inverse
+images of boxes remain boxes, so these counts bound both the
+inner and outer tests at every threshold.
+\fi
 \end{proof}

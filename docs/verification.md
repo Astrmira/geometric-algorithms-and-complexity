@@ -6,9 +6,11 @@
 
 [本批协作核验](../experiments/geometry_20261224/README.md)附单独的输入摘要和脚本输出。完整运行需要 SymPy 和 Z3 的 Python 接口。可在根目录执行 `python -B -X utf8 experiments/geometry_20261224/replay.py`。第 2、7 问的整组脚本从[手册专题](../experiments/handbook_20261223/README.md)进入。
 
-工作区的[双版页码](pages.tsv)按证据编号查询。`main` 与 `expanded` 分别表示主稿和详版，`n` 是标签编号，无编号段落填 `-`。`print` 是印刷页，`pdf` 是从 1 开始的 PDF 引用目标页。TeX 将命题标题与编号标签分到相邻页时两者可能差一页。复核推导应以同名标签为准。查证已发布的定理请对照[第四版页表](../publications/zenodo/v4/pages.tsv)或[第三版页表](../publications/zenodo/v3/pages.tsv)。
+v5 的[双版页码](pages.tsv)覆盖 234 项断言，按证据编号查询。`main` 与 `expanded` 分别表示主稿和详版，`n` 是标签编号，无编号段落填 `-`。`print` 是印刷页，`pdf` 是从 1 开始的 PDF 引用目标页。TeX 将命题标题与编号标签分到相邻页时两者可能差一页。复核推导应以同名标签为准。查证已发布的定理请对照[第四版页表](../publications/zenodo/v4/pages.tsv)或[第三版页表](../publications/zenodo/v3/pages.tsv)。
 
-本次新增核验列在[程序表](programs.tsv)的 `V4` 编号下。`V4C1` 需要 Rust 编译器，`V4C7` 依赖 SymPy 并读取同目录的 `cubic_seven_windows.json`。这些计算的适用范围见[附录 B](../paper/geometric-transversals/chapters/checks.tex)及[复算说明](proof-sources.md)。一般推导与 Lean 形式化分别按断言核对。
+[程序表](programs.tsv)中，v5 的平面弱网复核包括位置表和前缀参数 `H2GS`、`H2SG`、`H2PF`，上界中的关联和精度估计 `H2LC`、`H2CB`、`H2LK`、`H2MW`，以及深度装填与模型限制 `H2DP`、`H2IC`、`H2FH`。各项的检查范围见[手册专题](../experiments/handbook_20261223/README.md)与[全量复算](../experiments/handbook_20261223/全量复算.txt)。
+
+第四版核验沿用 `V4` 编号。`V4C1` 需要 Rust 编译器，`V4C7` 依赖 SymPy 并读取同目录的 `cubic_seven_windows.json`。这些计算的适用范围见[附录 B](../paper/geometric-transversals/chapters/checks.tex)及[复算说明](proof-sources.md)。一般推导与 Lean 形式化分别按断言核对。
 
 ## 三个例子
 
@@ -31,7 +33,7 @@ python -B -X utf8 paper/geometric-transversals/checks/verify_inverse.py
 python -B -X utf8 paper/geometric-transversals/checks/verify_modular.py
 ```
 
-总稿工作区的编译命令见[排版说明](../paper/geometric-transversals/README.md)。[复算清单](../paper/geometric-transversals/checks/replay.tsv)锁定当时执行的 31 个程序。N43 是额外列出的程序。N07、N114、N135、N137 和 N137G 是新增复算。可在总仓根目录直接复算第 7 章的十点与十五点球迹、两轮 Bernstein 系数和原始归约图。
+总稿工作区的编译命令见[排版说明](../paper/geometric-transversals/README.md)。[复算清单](../paper/geometric-transversals/checks/replay.tsv)锁定当时执行的 31 个程序。N43 是额外列出的程序。N07、N114、N135、N137 和 N137G 是新增复算。[附录 B 坐标表](../paper/geometric-transversals/chapters/appendix-sites.tex)和[形式化范围](../paper/geometric-transversals/chapters/formal.tex)分列计算输入和 Lean 对应。可在总仓根目录直接复算第 7 章的十点与十五点球迹、两轮 Bernstein 系数和原始归约图。
 
 ```powershell
 python -X utf8 -B paper/geometric-transversals/checks/verify_small_traces.py
@@ -54,7 +56,7 @@ python -X utf8 -B reproduce.py --run N43 E11
 python -X utf8 -B reproduce.py --run all --jobs 2 --logs ../../gac-logs
 ```
 
-附录 D 末节区分 `36a22b9`、`26239bc` 和 `df63b3b`。第 11 章的 [F11D](../paper/geometric-transversals/checks/verify_darboux.py) 单列 110 份原件和 27 组精确复算。工作区的 [F 系列复算](proof-sources.md)包括原始文件校验、独立有限计算、图分类和分段穷举。这些程序在总稿目录运行，与历史 32 项分别记录。
+附录 D 的资料说明区分 `36a22b9`、`26239bc` 和 `df63b3b`。第 11 章的 [F11D](../paper/geometric-transversals/checks/verify_darboux.py) 单列 110 份原件和 27 组精确复算。工作区的 [F 系列复算](proof-sources.md)包括原始文件校验、独立有限计算、图分类和分段穷举。这些程序在总稿目录运行，与历史 32 项分别记录。
 
 第一条只检查清单内的字节和程序版本。最后一条会重放全部 32 项，输出目录要在解包目录外。E14 枚举末行应为 `11 10069 16025965 5414021 657736 0`。排除步骤依赖第 7 章给出的有限化论证。其他用作对照的脚本不计入这 32 项。
 

@@ -42,7 +42,7 @@ Finally sample with probability $q=(2r(r+2)^2N)^{-1/(r-1)}$ and remove one point
 \section{The square-root transition}
 For triples choose two radices whose sum is $\ceil{2\sqrt N}$, as equal as possible. Their product is at least $N$. The surviving initial segment gives $N-H(N,3)\le\ceil{2\sqrt N}-1$. In this case a forbidden path is a corner of a rectangular grid. Every point of a corner-free set is extreme in its row or column in the relevant direction. The two counts overlap at least once. In particular 937 sites can be necessary at $N=1000$.
 
-For growing thresholds the factor $k$ from the digit product matters. The randomized digit permutations of \noteid{99} give the uniform comparison
+For growing thresholds the factor $k$ from the digit product matters. Randomized digit permutations give the uniform comparison
 \[
  cN^{1-1/k}\le N-H(N,k+1)\le C N^{1-1/k}(1+\ln N/k)^6 .
 \]
@@ -50,4 +50,3 @@ This is a separate input when $k$ grows. Taking logarithms gives $\ln(N/(N-H(N,r
 
 \heading{Why retain a second construction?}
 The direct geometric encoding above can use $O(L\ln D)$ bits. The following tree and interval constructions give much shorter coordinates. Their larger omission bounds have a different use when we prescribe the bit budget.
-\sources{Notes 60, 70, 77--78 and 99. The formal theorem for equal radices is in \file{DigitPaths.lean}.}

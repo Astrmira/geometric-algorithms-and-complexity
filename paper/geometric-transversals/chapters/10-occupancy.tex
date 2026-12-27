@@ -75,8 +75,6 @@ Suppose a projected net has fewer than $U/2$ positions. Among traces it misses r
 
 Choose $a$ smaller than all the resulting positive constants. The errors summed over thresholds, starts and lengths are finite. Borel--Cantelli and Fubini fix a single realization of the permutations with the claimed almost sure property. No independence of overlapping blocks is required.
 \end{proof}
-\sources{The \recent{c1-iid-occupancy}{occupancy construction}, \recent{c1-iid-long-starts}{sequential conditioning} and \recent{c1-iid-erasure}{erasure estimate}.}
 \else
 Here occupancy replaces independent thinning. In a Poissonized block the labels are independently occupied. Choose table sizes so occupancy is between $H^{-3/4}$ and $H^{-1/4}$. The two exposures now charge to the bad positions both the projected net and the projections of all erased observations. At small $k$ use $d$ with $d^2\le k\le2d^4$ from two lists of scales, weighted by $1/(8(j+1)^2)$ at index $j$. The lists start at opposite ends, giving the smaller of the two logarithmic losses. For $k\ge L$ extract disjoint sets of fresh positions from missed traces of the mass construction. If every remaining missed trace overlaps their union in half its required positions, sampling that union completes the net. Otherwise another fresh piece can be taken. The pieces therefore have enough joint mass for an exponential lower tail even after summing over their ordered lists. The failure probabilities are $e^{-\Omega(Q)}$ and conditioning on block size costs $O(\sqrt N)$. Summability over offsets and lengths fixes the law by Fubini.
-\sources{The \derivation{10-clocks}{slot allocations and finite clocks} and \derivation{10-occupancy}{occupancy and disjoint-piece estimates}.}
 \fi

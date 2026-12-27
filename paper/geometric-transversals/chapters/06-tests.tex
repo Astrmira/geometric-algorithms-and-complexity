@@ -6,7 +6,7 @@ the restriction to closed convex polygons with at most $b$ vertices
 whose intersection with the sample is exactly their vertex set.
 
 \begin{theorem}[Exact polygon traces]\label{thm:polygon-traces}
-For large $R$, integers $M\ge R$ and $b\ge3$, put $L=1+\log(M/R)$.
+For large $R$, integers $M\ge R$ and $b\ge3$, put $L=1+\log_2(M/R)$.
 Then
 \[
  cR\min\{b,L,G(R)\}\le T_b(R,M)\le C R\min\{b,L\}.
@@ -22,14 +22,8 @@ points leaves at most $R$ misses in expectation. Add a point for each
 miss. In the restricted problem, one test already forces the input
 size to be at most $Rb$.
 
-For the lower bound we check the trace of each half-row. On a lifted
-line only free digits can vary in the product. Multiplying the clock
-difference by $4^{U_j}$ gives an integer from the first $j$ digits
-and a remainder of absolute value at most $1/3$. The final coordinate
-difference is integral, hence the suffix is fixed. Every choice of
-the earlier free digits occurs on the row.
-
-In the generic linear projection also keep the image of each off-line
+For the lower bound recall that every product point on the
+lifted line already belongs to the row. In the generic linear projection also keep the image of each off-line
 point off the projected line. This requires only polynomially many
 additional nonzero determinant conditions. Small bending keeps these
 points outside the full row hull. At a row point with time $\tau_0$

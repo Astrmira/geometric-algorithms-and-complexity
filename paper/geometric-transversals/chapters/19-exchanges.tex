@@ -78,7 +78,8 @@ Strictness at the meeting point comes from the second construction. The singleto
 \end{proof}
 
 \input{chapters/19-weighted}
-\sources{The \frontierdir{a3-paid-pairs-and-cherries}{paid-pair exchange analysis}. The strict inequality is per instance. It gives no fixed improvement below $408/263$ for the supremum.}
+
+The strict inequality is per instance. It gives no fixed improvement below $408/263$ for the supremum.
 
 \subsection{Separating the stars and matchings}\label{sec:exchange-witnesses}
 A simpler search using separate comparison families gives the following weaker guarantee. It provides the finite search analyzed in Appendix~\ref{ch:lean}. For every fixed $\delta>0$ there is a deterministic polynomial-time $(68/43+\delta)$-approximation for minimum-edge undirected strict navigation on Euclidean planar sites, allowing ties. A fixed choice of the parameters below gives factor $19899/12569$.
@@ -167,9 +168,8 @@ On the sites outside $V(B)$ run the object search on matchings of individually f
              |T|\le 4(1+1/m)(|B|+W).
 \]
 Installing the two disjoint choices together saves $|B|+W$ edges. The two estimates give precisely $a=4+1/(4r)$ and $H$ in the preceding cost calculation. In particular $r=1$ gives the same fixed factor.
-
 \else
-In the \derivation{19-exchanges}{two separate searches}, a private neighbor of a selected object is removed together with the object it witnesses. Lifting small improvements through several such removals compensates for the loss at each level. This works also when the comparison objects have no common score beyond their cardinality.
+In the two separate searches, a private neighbor of a selected object is removed together with the object it witnesses. Lifting small improvements through several such removals compensates for the loss at each level. This works also when the comparison objects have no common score beyond their cardinality.
 \fi
 
 \section{Choosing centers in the hyperbolic plane}\label{sec:degree-split}

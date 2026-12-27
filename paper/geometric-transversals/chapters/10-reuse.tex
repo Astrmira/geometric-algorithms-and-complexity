@@ -112,8 +112,6 @@ Each total in this region exceeds $L$. By scaling down, the admissible fraction 
 
 In either application take $L$ sufficiently large and fixed before the limit in $d$. The incomplete tail costs $O(dL)=o(B)$ by meeting aligned blocks, or buying both ends and keeping gaps below $K$. Let rational $x$ approach the respective boundary from above. This proves Theorem~\ref{thm:reuse}.
 \hfill$\square$
-\sources{The \recent{c1-random-reuse-matching}{independent order model}, \recent{c1-random-reuse-transition}{transition bounds} and \recent{c1-reuse-critical}{entropy calculation and second moment}.}
 \else
 The aligned rate follows from the surjection count $m!B^{-m}[z^m](e^z-1)^B$ for $m=\floor{xB}$ independent purchases before conditioning away collisions. For intervals use the uniform composition of unmarked gaps and an exponential tilt on $[0,t]$. At a finite positive limit $c$ the logarithm of the number of proposals is $(x/c+o(1))Bd$, explaining both thresholds. For sufficiency group $L$ consecutive blocks, prescribe a distribution on bin counts and compare it with independent Poisson counts. An entropy cost below $1/c$ per selected label permits simultaneous realization up to $o(B)$ repairs, by a second moment estimate on overlapping selections and, for $B>d^3$, Talagrand's convex distance inequality~\cite{Talagrand94} applied to whole labels. Positive Poisson counts conditioned on their sum realize the aligned rate. Bounded spacings with shorter endpoint gaps realize the interval rate. Outside this regime intersect the unions of remaining blocks in batches of orders, or sample globally and pay individually for the gaps left over.
-\sources{The \derivation{10-reuse}{entropy comparison, overlap estimate and transfer to uniform orders}.}
 \fi

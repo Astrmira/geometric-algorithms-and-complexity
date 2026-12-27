@@ -124,7 +124,7 @@ For a probability density $f$ on the cube, convexity of $x\ln x$ gives $D_\eps(\
 Truncate to a bounded density on a bounded box leaving mass $\alpha$ arbitrarily small. Apply the linear bound to the normalized truncated part at absolute mass threshold $\eps/2$ and the usual sampling bound to the tail at the same absolute threshold. The tail costs $O_d(\alpha r(1+\ln(2\alpha r)))$ when $\alpha r\ge1/2$ and zero otherwise. Divide by $r\ln r$ and then let $\alpha$ tend to zero.
 
 \heading{The rate can be arbitrarily slow}
-For any $g(\eps)>0$ tending to zero and $d\ge3$, take disjoint small boxes converging to a single external accumulation point. Give box $i$ mass $p_i=2^{-i}$, $i\ge1$. Choose $K_i\ge\max(4,2^i)$ with $g(p_i/K_i)\le p_i^2$. Thicken every site of the local sample to a small closed ball of uniform density, preserving all strict signs. At $\eps_i=p_i/K_i$ the net still needs at least $(K_i/8)\log_2 K_i$ sites. Hence $\tau_\mu(\eps_i)/(g(\eps_i)\eps_i^{-1}\ln(1/\eps_i))$ is unbounded. See Note 67.
+For any $g(\eps)>0$ tending to zero and $d\ge3$, take disjoint small boxes converging to a single external accumulation point. Give box $i$ mass $p_i=2^{-i}$, $i\ge1$. Choose $K_i\ge\max(4,2^i)$ with $g(p_i/K_i)\le p_i^2$. Thicken every site of the local sample to a small closed ball of uniform density, preserving all strict signs. At $\eps_i=p_i/K_i$ the net still needs at least $(K_i/8)\log_2 K_i$ sites. Hence $\tau_\mu(\eps_i)/(g(\eps_i)\eps_i^{-1}\ln(1/\eps_i))$ is unbounded.
 
 \input{chapters/11-random-blocks}
 \input{chapters/11-log-moments}
@@ -178,7 +178,7 @@ In fixed dimension $d\ge4$ restrict the sample to the integer box $[0,A]^d$ with
 \[
             \Theta_d\big(\min\{n,r(1+\ln\min\{r,A/n^{1/d}\})\}\big).
 \]
-For the upper bound use separation at least one. For the lower bound the scaled construction spans $O_d(B_t n^{1/d})$ per axis. Use $S=A/n^{1/d}$ and increase $C$ to allow translation into the box. Note 68 gives the details.
+For the upper bound use separation at least one. For the lower bound the scaled construction spans $O_d(B_t n^{1/d})$ per axis. Use $S=A/n^{1/d}$ and increase $C$ to allow translation into the box.
 
 \input{chapters/11-product-precision}
 \input{chapters/11-product-collapse}

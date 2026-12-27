@@ -42,7 +42,6 @@ Suppose every distinct pair admits a cap of mass at most $b<\beta$. For a repeat
 Normalize the fractional cover. The pair misses some open test, so its closed complement carries mass at least $\beta$ and $1/W\le 1-\beta$. On six generic labels there are at most twelve two-point traces. Indeed $a_p\le3$ by insisting on a fifth other label outside $A_p$, so $3h-6+\sum a_p\le12$. Strict traces persist under perturbation. A pair among the six heavy labels which cannot be isolated therefore forces at least $3W/9$ in a missed complement before normalization.
 \end{proof}
 The sharp count concerns the finite trace problem. Neither optimality of the weighted constant nor a change to the all-$K$ bound in Theorem~\ref{thm:records} follows.
-\sources{The \frontierdir{a4-three-cap-pairs}{two-deletion argument}, extending the hull count of \cite[Section~6.2]{EGSW26}. The sampling proof above uses independent draws directly.}
 
 \ifproofdetails
 \heading{A separate proof via the density of good triples}
@@ -79,6 +78,4 @@ For $j\le\beta N$ with any fixed $\beta<3841/50000$ the left side has lower limi
 There is a direct weighted proof using the same obstruction. Suppose each distinct pair admits a closed cap of mass at most $\beta<3841/50000$. Fix one cap for each unordered pair. For two copies of the same point use a cap for that point and any other support point. Draw $N$ independent labels with replacement. Mark a triple good by the same rule as above. For each pair of positions, conditioning on the pair leaves probability at most $\beta$ that the third position spoils the triple. Thus the expected good fraction is at least $1-3\beta$. A complete five-set would leave an original support point outside all ten chosen caps, since $10\beta<1$. The six-label obstruction applies even if the sixth point was never drawn. Consequently the expected fraction is at most $\operatorname{ex}(N,K_5^{(3)})/\binom N3$, again impossible. Finiteness lets us choose a common $\beta$ whenever all depths are strictly below the claimed bound. A singleton support has depth one with the pair repeated.
 
 Normalize the optimal fractional cover to a probability distribution. The guaranteed pair misses some open test because $K=3$. Its closed complement has mass at least the segment depth, whereas the test has mass at least $1/W$. Thus $1/W\le1-3841/50000$, giving the stated bound. For six specified labels of weight at least $W/9$ each, take a pair among them which no halfspace can isolate on the six. The complement of a test missed by this pair contains a third such label, so $W\ge 1+3W/9$. This last conclusion uses no density theorem.
-
-\sources{The \recent{a4-segment-depth-small-caps}{finite two-set bound}, the \recent{a4-segment-depth-good-triples}{good-triple construction} and the external density theorem~\cite{Baber11}.}
 \fi

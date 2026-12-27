@@ -106,12 +106,14 @@ where $\kappa(d)$ is the kissing number. A single integer configuration witnesse
 \lead{Optimization and refutation} With $n$ candidate neighbors in fixed Euclidean dimension $d\ge2$, exact unit-cost optimization at one source requires sum-of-squares degree $\Theta_d(\sqrt n)$ in the worst case. If the system explicitly imposes an infeasible integer budget $K$, level $K+1$ suffices to refute it (Sections~\ref{G12} and~\ref{G15}).
 
 \section*{What these answers leave open}
-\lead{Handbook Problem 2} How many points suffice to meet every convex set containing a fraction $1/R$ of a sample? For the planar worst case, Theorem~\ref{thm:weak-plane} gives, for an absolute $\delta>0$,
+\lead{Handbook Problem 2} How many points suffice to meet every convex set containing a fraction $1/R$ of a sample? For planar samples write $X=\log_2\log_2 R$. Theorem~\ref{thm:weak-plane} gives
 \[
-  \frac{R(\log R)^4}{(\log\log R)^{7869/4000}}
-    \ll f_2(R)\ll R^{3/2}(\log R)^{1/2-\delta} .
+   \frac{R(\log_2 R)^4}{X^\beta(\ln X)^\xi}
+   \ll f_2(R)\ll\frac{R^{3/2}}{\sqrt{\ln R}},
+   \qquad \beta\simeq1.94007526,\quad \xi\simeq3.88886508 .
 \]
-Counting how many horizontal scales a hull occupies gives the upper bound with exponent $1/2$ on the logarithm. A restriction on near-incidences between points and lines gives the further saving $\delta$. The powers of $R$ still differ. In space $f_3(R)\le R^2\exp(O(\sqrt{\log(2R)}))$ and in every fixed dimension $d\ge6$ we obtain $f_d(R)\le R^{d-2+o(1)}$ (Theorems~\ref{thm:spatial-weak} and~\ref{thm:two-hidden}).
+The gap is in the power of $R$. Theorem~\ref{thm:depth-exponent} gives a test at every $1<q\le3/2$. The upper endpoint, for example, is attained as a limiting exponent exactly when $m^{3+o(1)}$ concave chains of length $m^{1+o(1)}$ on $m^{3+o(1)}$ sites can have total halfplane depth at most $m^{1+o(1)}$ everywhere.
+In space $f_3(R)\le R^2\exp(O(\sqrt{\log(2R)}))$ and in every fixed dimension $d\ge6$ we obtain $f_d(R)\le R^{d-2+o(1)}$ (Theorems~\ref{thm:spatial-weak} and~\ref{thm:two-hidden}).
 
 \lead{How many samples suffice in three dimensions} For balls in $\R^3$, can we prepare a bounded list of $N$-point samples so that, for every $r$, some sample requires at least a fixed positive fraction of $H(N,r)$ hits? Theorem~\ref{thm:cylinder-menu} gives $O(\ln N/\ln\ln N)$ samples with unrestricted precision. Corollary~\ref{cor:precision} rules out a bounded list for sites on $2z=y^2$ with polynomially many bits per coordinate. The question for unrestricted sites remains open.
 

@@ -1,0 +1,29 @@
+\lead{Secants with a separate interval at each flag}
+On any restriction to $n_0$ points and $j$ rows the flag count satisfies
+\[
+                    A\ll(n_0j)^{2/3}+n_0+j.                    \tag{WN1}
+\]
+It suffices that each flag interval contain the secant slopes
+through that point in that row, with intervals disjoint at a
+shared point. Two points then occur together at most once.
+Intervals in one row meet pairwise. Enlarge slightly preserving
+disjointness and choose one common interior parameter per row.
+For the proof below, perturb for grouping only, keeping the
+secants inside. Use distinct parameters avoiding all dual crossings.
+
+\ifproofdetails
+\input{chapters/06-secant-cut}
+\else
+Dualize $p$ to $\ell_p(z)=y_p-x_pz$. Sample the lines at rate
+$r/n_0$ and use their vertical decomposition. Drop a flag when
+its line is sampled or when a sampled line crosses its segment on
+the flag interval. Each ordered pair is charged at most once.
+Remaining segments in a row meet pairwise, so at the common
+parameter they occupy one gap. For $1\le r\le n_0$, discarding
+also high-conflict cells leaves $O(r^2)$ groups with at most
+$O(n_0/r)$ points each at a loss of at most $A/2+O(r n_0)$.
+Use the second moment bound $O(n'+j'\sqrt{n'})$ for a group
+on $n'$ points and $j'$ rows. Each row contributes once, so
+$r=(j^2/n_0)^{1/3}$ gives (WN1) when in range. Outside the range
+use pair uniqueness on the appropriate side.
+\fi

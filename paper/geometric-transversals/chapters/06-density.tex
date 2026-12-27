@@ -1,6 +1,8 @@
-There is a more local test for a much smaller transversal. It uses
-an upper count in squares, so it also applies when the point density
-has no prescribed lower bound.
+\section{Local density and complete lattice samples}\label{sec:plane-density}
+The construction in Section~\ref{sec:plane-lower} chooses its
+lattice sites freely and clusters many of them in small regions.
+How far can the piercing cost drop if we bound the local density
+or insist on keeping every site inside the hull?
 
 \begin{theorem}[A local density bound for weak nets]\label{thm:guide-area}
 Let $P\subset[0,1]^2$ have $n$ points, $1\le r\le n$ be integral,
@@ -29,45 +31,35 @@ grids of spacing at least a fixed multiple of $1/R$, after
 displacements of at most $a/R$ per label.
 \end{theorem}
 \begin{proof}
-We first prove the estimate on one vertical line $x=x_0$, called
-the guide. Use a scale $S\ge1$, $h=1/S$, and original labels
-in $[0,1]\times[-2,2]$, with at most $D r/S$ in an $h$-square.
-Here $r$ stays fixed when $S$ changes. Consider $k$ hulls with
-pairwise disjoint closed guide sections, each with at least
-$\eta r$ defining labels strictly on each side. They lie in strips
+\lead{Packing along a guide}
+Fix a vertical line $x=x_0$. Work in $[0,1]\times[-2,2]$ at
+scale $S\ge1$ with at most $Dr/S$ labels per square of side
+$h=1/S$. Take $k$ hulls with disjoint sections on the line, each
+with $\eta r$ or more defining labels strictly on either side, in
+strips
 \[
- |y-m_i(x-x_0)-c_i|\le w_i,\qquad
- |m_i|\le3,\qquad \delta_i=Sw_i\le1 .
+ |y-m_i(x-x_0)-c_i|\le w_i,\quad |m_i|\le3,\quad\delta_i=Sw_i\le1 .
 \]
-Allow each hull to retain a union $J_i$ of at most $\kappa S$
-closed subintervals of its horizontal extent, with at least
-$\eta r/2$ labels per side still retained. Here $\kappa>0$ is
-sufficiently small in terms of $D,\eta$. Use the full extent
-if no restriction is needed. We work at sufficiently large $S$.
-For bounded $S$, the $O_D(rS)$ labels in the box give
-$k=O_{D,\eta}(S^2)$ by counting opposite-side pairs. A given pair
-cannot occur twice since its segment meets the guide.
-
-For a pair write $\theta=|m_i-m_j|$ and
-$\delta=\max(\delta_i,\delta_j)$. Include it in a sum $E_J$
-with weight $\delta/\theta$ precisely when
+In each hull retain labels in a union $J_i$ of at most $\kappa S$
+closed horizontal intervals, keeping at least $\eta r/2$ per side,
+for sufficiently small $\kappa=\kappa(D,\eta)>0$. The full span
+will suffice below. For $\theta=|m_i-m_j|$ and
+$\delta=\max(\delta_i,\delta_j)$ sum $\delta/\theta$ over pairs
+with $h\le\theta\le4\delta$ whose strips meet above $J_i\cap J_j$.
+Call the sum $E_J$. We claim
 \[
- h\le\theta\le4\delta,\qquad
- \exists x\in J_i\cap J_j:
- |(m_i-m_j)(x-x_0)+c_i-c_j|\le w_i+w_j .
+                k\ll_{D,\eta} S+\sqrt{E_J}.                       \tag{W10}
 \]
-We claim, with constants depending only on $D,\eta$, that
-\[
-                  k\ll S+\sqrt{E_J}.                         \tag{W10}
-\]
-The restriction to common support is useful. If the central lines
-are chords through the two extreme labels in horizontal order,
-the windows stay at distance $d_0$ from the chord ends, and
-$\delta_i\le d_0/4$, each counted intersection of central lines is
-inside both actual chords. Indeed its abscissa is within
-$(w_i+w_j)/\theta\le d_0/2$ of the common window. An enclosing
-strip can be recentered on this chord at a cost of at most twice
-its half-width, by linear interpolation.
+For bounded $S$ count opposite-side pairs among the $O_D(rS)$
+labels. Each pair belongs to at most one hull since its segment
+meets the guide.
+\ifproofdetails
+If the center lines are chords between extreme labels and the
+windows stay at distance $d_0\ge4\delta$ from their ends, each
+counted intersection of center lines is inside both chords.
+Its abscissa lies within $(w_i+w_j)/\theta\le d_0/2$ of the
+common window. Recentering a strip on such a chord costs at most
+twice its half-width by interpolation.
 
 First, every $h$-square in $(m,c)$ contains $O(1)$ members.
 Their strips together lie in a strip of width $O(h)$ covered by
@@ -124,7 +116,6 @@ For example, an average of at most $b$ contributing partners
 per member gives $E_J\le k b S/2$, hence $k=O((1+b)S)$.
 The distinction persists under the transport assumption in
 the theorem.
-\ifproofdetails
 Take $M$ a large multiple of $64$, $r=M/8$, $R=8M$, $S=R$.
 Work on the integer grid $\{0,\ldots,M-1\}^2$ before adding
 $(1/2,1/2)$ and dividing by $M$. In the $r$ columns starting
@@ -164,45 +155,56 @@ summing $q^2/t$ therefore forces a total
 $\Omega_u(M^2\log M)$, with constants depending on the retained
 fraction. The actual hulls are pairwise disjoint and cost
 exactly one hit each.
+\else
+Every $h$-square of slope and intercept parameters accounts for
+$O(1)$ strips by the same pair count, since their union uses only
+$O_D(r)$ labels. Draw a label in each occupied physical grid square
+of a random color, coloring by both indices modulo eight. Averaging
+leaves $\Omega(k)$ hulls with $\Omega(S)$ labels each, horizontally
+separated by $h$ in each strip. Join consecutive labels in each
+retained interval. Two chains meet in at most $O(1+\delta/\theta)$
+edge pairs for $\theta>0$ by the length of the common projection
+of the overlapping strips. Gaps below $h$ cost $O(kS)$ by the
+parameter count. Repeated edges have bounded multiplicity after
+$O(E_J)$ removals, since two owners sharing an edge must have
+$\theta\le4\delta$. For $E_J<c kS$ with $c$ small the crossing
+bound on $O(S^2)$ vertices and $\Omega(kS)$ edges gives
+$k^3/S\ll k^2+kS$ unless $k=O(S)$ already. Otherwise sample
+hulls at rate $ckS/(2E_J)$. The expected retained count minus
+the induced sum divided by $cS$ is at least $ck^2 S/(4E_J)$,
+giving (W10) from the small-sum case.
 \fi
 
-Now take the original scale $R$, slopes at most one and
-$w_i\le\gamma/R$ with $\gamma\log(2R)$ small. We show that the
-packing has size $O(R)$ without assuming any bound on its angular
-interactions. Cover the bounded parameter region by a constant
-number of unit squares. In every dyadic descendant of side
-$\ell\ge1/R$ we claim a bound $A R\ell$ with the same $A$.
-Normalize directly from the original coordinates at the tile
-center $(m_0,c_0)$ by
+\lead{Closing the estimate across scales}
+At scale $R$ take $|m_i|\le1$ and $w_i\le\gamma/R$ with
+$\gamma\log(2R)$ sufficiently small. Tile the bounded parameter
+region by unit squares. We claim that each dyadic descendant
+of side $\ell\ge1/R$ contains at most $AR\ell$ members.
+At its center $(m_0,c_0)$ put
 \[
-       x'=x,\qquad y'=(y-m_0(x-x_0)-c_0)/\ell,\qquad S=R\ell .
+        x'=x,\qquad y'=(y-m_0(x-x_0)-c_0)/\ell,\qquad S=R\ell.
 \]
-All relevant labels are in the stated box. The inverse of an
-$h$-square has horizontal span $1/(R\ell)$ and vertical thickness
-$1/R$ about a line of bounded slope. It is covered by at most
-$8/\ell$ original squares. Thus the normalized count uses $8D$
-at every depth. The guide order and the strict side counts persist.
-Use full windows in (W10).
+All relevant labels lie in the required box. The inverse of an
+$h$-square has horizontal span $1/(R\ell)$ and thickness $1/R$
+along a line of bounded slope. At most $8/\ell$ original squares
+cover it. Thus (W10) applies with $8D$ at every level.
 
-Induct from smaller tiles. At slope gap
-$T/S\le\theta<2T/S$, $T=1,2,4,\ldots$, a contributing partner
-has intercept difference $O(T/S)$. In original parameter coordinates
-it lies within $O(T/R)$ of the given member. Since
-$T/S\le4\gamma<1/8$, the part in the parent is covered by a
-bounded number of its strict descendants of dyadic side in
-$[T/R,2T/R)$. These give $O(AT)$ partners. Each costs at most
-$\gamma S/T$, so $E_J\ll A\gamma kS\log(2R)$. Consequently
+Induct from smaller tiles. For $T/S\le\theta<2T/S$ with $T$ dyadic,
+a contributing partner differs by $O(T/R)$ in both original
+parameters. Since $T/S\le4\gamma<1/8$, boundedly many strict
+descendants of side in $[T/R,2T/R)$ cover the possibilities.
+There are $O(AT)$ partners at cost at most $\gamma S/T$ each.
+With full windows (W10) now gives
 \[
-             k^2\le C_0(S^2+A\gamma kS\log(2R))
+             k^2\le C_0(S^2+A\gamma kS\log(2R)).
 \]
-with $C_0$ independent of $A$ and the depth. First take $A$
-large enough for bounded $S$ and $A^2>2C_0$, then take
-$C_0\gamma\log(2R)<1/2$. This forces $k\le AS$ and closes the
-induction. For closed intervals the maximum disjoint count equals
-the number of points needed, by choosing successive least right
-endpoints. We pay only once on the guide.
+Take $A$ large enough for bounded $S$ and $A^2>2C_0$, then
+$C_0\gamma\log(2R)<1/2$. This proves $k\le AS$. Choosing successive
+least right endpoints hits all closed guide sections at the
+packing cost $O(R)$.
 
-It remains to choose the guides. Write $h=1/R$. The grid squares
+\lead{Choosing the guides}
+Write $h=1/R$. The grid squares
 containing the $r$ sites of a hull $K$ have union of area at least
 $h/D$ inside $K+[-h,h]^2$. Expanding first horizontally and then
 vertically gives
@@ -237,7 +239,7 @@ Bounded $R$ follows from a bounded weak net. Finally the inverse
 mass of a square under the stated coupling lies in its enlargement
 by $C/R$ on each side, giving the asserted local count.
 
-For the last assertion take $0<a\le1/4$ and first assume $R$
+\lead{From a small area to a line} Take $0<a\le1/4$ and first assume $R$
 large. No representative carries more than $Dr/R$ labels of its
 list, by the square bound. The specified labels therefore have
 at least $\eta R/D$ distinct representatives. Their convex hull
