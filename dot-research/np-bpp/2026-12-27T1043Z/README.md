@@ -1,0 +1,7 @@
+# Native logarithmic-girth affine-width structural theorem
+
+Using the independently established growing-base cubic rank-light lift and exact-target-bijection results, the new proof transfers both low- and high-width examples to genuine connected native logarithmic-girth YES families. The low chain has raw width O(log N). For the high grid, every actual leaf layout of every all-target necessary affine bank inside the odd chart has width at least m/3−O(log N), with N=9m²(9m²+1)^K, fixed K≥64; the maximal exact-target affine hull itself has lower bound m/3. Arbitrary physical fiber splitting is included.
+
+The core rank-restriction identity is λ_C(S)−λ_W(S)=δ_S+δ_T−e ∈ [−e,e], where W is the repeated base tangent, C the final lift tangent, e their dimension difference, and δ side-restriction kernels' dimensions. The physical low/high base families and their exact controls are in batch 2026-12-27T1027Z. The previously archived separated-repair companion is included; the low-excess lift proof was backfilled in 2026-12-27T1037Z.
+
+This is an asymptotic theorem relying on the stated proven lift law, not a simulated growing family. It shows absence of a universal logarithmic all-target affine width guarantee even on genuine logarithmic-girth YES inputs. It does not establish general solver hardness: existence-only or nonlinear methods may bypass the obstruction. NP ⊆ BPP and the requested quasipolynomial inclusion remain open.
