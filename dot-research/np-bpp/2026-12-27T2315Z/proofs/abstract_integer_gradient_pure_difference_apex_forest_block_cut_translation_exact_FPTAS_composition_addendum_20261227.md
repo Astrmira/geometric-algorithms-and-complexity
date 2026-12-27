@@ -1,0 +1,38 @@
+# Pure-difference gradient optimization: apex-to-forest and block-cut exact/FPTAS composition
+
+Formal cyclic structural extension of the tree quasiconvex interval-sublevel solver. It handles arbitrarily many cycles on the specified graph class without absolute unary coupling. No generic small graph modulator claim.
+
+## 1. Pure-difference scope and graph structure
+
+Actual potentials integer, all constraints and costs depend ONLY on endpoint differences (plus independent constants); each relevant original edge pair has finite integral hard difference interval, cost nonnegative integer/rational finite piecewise-affine. Aggregate parallel actual pair costs and intersect hard intervals first in common orientation; self-loops fixed coordinate constants. Interaction graph contains EVERY pair with meaningful hard difference constraint or cost. Underlying simple graph used for block decomposition/forest test after aggregation. No cross-block absolute unary costs or absolute vertex boxes (apart from anchors chosen purely to eliminate translation gauge); such terms can break independent local translation composition and are explicitly excluded here.
+
+For a connected graph, suppose there exists one vertex v_a whose deletion gives a forest, and every remaining pair edge (not incident to v_a) has interval-valued nested integer sublevels of its actual aggregate cost (quasiconvex), as required by tree solver. Edges incident to v_a may have arbitrary finite piecewise-affine nonnegative costs, including genuinely nonconvex Boolean windows/aggregates. This structural hypothesis can be tested by trying every actual vertex, DFS forest test, and actual segment-sublevel test on remaining edges. No generic apex.
+
+## 2. Exact apex reduction to forest with unary costs
+
+Set φ_{v_a}=0 without loss by translating all original connected potentials: all actual differences, costs and constraints unchanged and integrality maintained. Every edge incident to apex now imposes unary finite interval on its other endpoint and contributes arbitrary unary piecewise-affine cost. Aggregate these unary bounds/costs per neighbor with their true orientation/offsets. Remaining interaction graph is a forest whose edge costs still quasiconvex, hard intervals unchanged. Finite boxes for remaining potentials obtained by summing original finite difference ranges along any spanning tree path from apex (ordinary anchoring theorem); each forest component has original path to apex because original graph connected. All actual original feasible gradients have anchored representation within these boxes, no additional restriction to true solutions.
+
+Thus prior exact tree interval DP with arbitrary unary costs solves actual anchored problem in time polynomial in input/endpoint bits and total numeric weights/variation. For unit or polynomial-numeric weights this is deterministic true polynomial despite arbitrary numeric potential widths. For binary large nonnegative costs use prior capped monotone scaling FPTAS. Unary costs from apex are allowed arbitrary finite pieces by that scheme; their normalized numerical variation controlled as stated in earlier solver (weighted Boolean windows O(weights)). Infeasible hard bounds recognized exactly. Actual original solution restored by assigning apex0 and exact found forest potentials; no approximate graph relation or extra physical words.
+
+This gives a non-tree class even with linear number of cycles: deleting a single actual apex can meet every such cycle. No small global cycle rank needed. Test for qualifying apex polynomial; if no candidate, method not applicable, not original infeasibility.
+
+## 3. Block-cut independent optimization under translation
+
+More generally take each connected component of interaction graph and decompose into its biconnected edge blocks (bridges separate two-vertex blocks; isolated vertices irrelevant). Actual edges partition into blocks, distinct blocks share at most one articulation vertex, and bipartite block-cut incidence is tree for each connected component. Standard elementary block decomposition verified from graph; no reinterpretation of physical labels.
+
+Suppose EVERY nontrivial block independently satisfies apex-to-forest property and corresponding remaining-edge quasiconvexity. In a bridge block choose either endpoint apex, remaining single vertex no pair cost. For each block solve its actual internal edge bounds and costs using §2 with its chosen local anchor; no need align anchors initially. All edge objectives partition exactly among blocks, constants handled once. Any global feasible potential restricts to feasible potential difference assignment within each block, so sum of block OPT values is lower bound on global OPT.
+
+Conversely assemble arbitrary feasible block solutions by translations:
+- root the block-cut tree at any block, take its found integral potential gauge unchanged.
+- For each next child block, exactly one parent articulation vertex v already has global potential φ_v. If child found local potentials ψ, translate every vertex of this entire child block by integer c=φ_v−ψ_v. At shared v value matches, all actual differences within block unchanged.
+- Assign its other vertices, recurse to children at newly reached articulations. Tree structure ensures no second conflicting independently assigned articulation value; if two blocks shared two vertices or prior paths rejoined, block-cut graph would cycle, impossible. Thus one global integral potential assignment respecting all original edges and hard intervals.
+
+Its actual objective exactly sum of chosen independent block costs. Hence global OPT equals sum of block OPT values, and hard feasibility iff all blocks feasible. With exact local DP get exact global optimum. With each block (1+ε)-approximate nonnegative objective (FPTAS), assembled cost≤Σ(1+ε)OPT_block=(1+ε)OPT_global, including nonnegative constants. Exact zero optimum handled by local schemes. Translation sums along block-cut tree involve polynomially many binary integers, increase bit length polynomially, no numeric width iteration. Recognition: block decomposition then try every candidate apex per block, check remaining forest and actual edge-cost sublevels; polynomial input operations. 
+
+In particular every cactus graph (nontrivial blocks simple cycles or bridges) is covered by anchoring any vertex of each cycle, provided remaining unaries/arcs satisfy stated cost class (single Boolean-window edge costs always quasiconvex). Number or length of cycles unrestricted. More generally biconnected blocks with feedback vertex number at most1 and qualifying costs. No global small feedback vertex set or generic representation guarantee.
+
+## 4. Translation caveat
+
+Absolute vertex boxes/unary costs at articulation vertices across different blocks can make independently optimal block translations incompatible; this theorem is PURE DIFFERENCE only. Finite potential boxes used by local solvers are derived from each block's finite edge bounds after its local anchor, not extra absolute restrictions on the eventual assembled potentials. No claim independent alignment if an application has prescribed absolute unary costs or multiple fixed anchors; those require a separate parametric articulation solver. All mathematics abstract, no external application.
+
+Uses exact tree nested-sublevel/coarea variation DP and capped scaling FPTAS in prior abstract proofs. New part exact structural cyclic decomposition by additive potential gauge and the local apex-to-forest reduction, not known general block decomposition itself.

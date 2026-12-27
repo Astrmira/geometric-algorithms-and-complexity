@@ -1,0 +1,56 @@
+# Joint all-context frozen-support upper optimization remains independent-set hard on explicit actual SAT chart (method boundary)
+
+2026-12-27. Prior arbitrary graph independent-set actual balanced exact-five SAT carrier encoded exact physical defect h-|X|+2|E(G[X])| on a specified AND closure chart; unrestricted source trivially SAT. New exact limitation for the stronger JOINT owner rematching + seed conservative OLD-support upper optimization: even allowing every all-context retraction matching from that chart (not just fixed ownership), its original bad roots and all graph-edge critical penalties are forced by FULL old reachable-region ownership restrictions. Thus joint frozen upper optimum still h-alpha(G), original chart attains it. Disjoint triangle graph gives linear penalty-row deletion needed for the new joint signed-balanced LP, via actual duplicate loss rows and seed-column forbidden squares. Not NP hardness of raw source, nor exact true defect of all retracted charts, no raw rerun, no generic complexity lower. This is a sharp limitation of the fixed conservative retraction upper method, motivates richer chart/closure acquisition.
+
+Credit: preceding C3 explicit arbitrary-G actual proper balanced exact-five AND closure embedding (all signs/owners padded and verified analytically), all-context support retraction, joint old-support exact upper mixed signed-balanced LP. Elementary graph independent set. No new source construction beyond that exact analytic family.
+
+## 1. Recall actual physical carrier and initial owner chart (scope)
+
+Let G=(V,E) simple graph, h=|V|. Prior analytic embedding constructs:
+- one seed a_v per graph vertex, actual initially bad row r_v=(a_v,p_v,q_v) with distinct private old heads p_v,q_v, owner +a_v;
+- for each vertex binary unary-copy fanout on seed to incident-edge ports, each row (not parent,copy,private f) owner+copy;
+- for each graph edge uv, binary AND output c_e with row (not u',not v',c_e) owner+c_e, actual ports from respective seeds;
+- two distinct unary penalty copies b_{e,1},b_{e,2} of c_e, each row (not c_e,b_{e,j},private f) owner+b_{e,j};
+- for each penalty copy one DISTINCT actual initially good uniquely true critical row
+      p_{e,j}=(not b_{e,j},private r_{e,j},private s_{e,j}), owner -b_{e,j}.
+All root IDs distinct as constructed except intended connections. Fix allzero incumbent (actual row truth). Structural roots majority positive, core sign counts within3+/2-, private old majority negative. Exact standard pad completion for missing signed occurrences with fresh neg pair, then four filler rows per fresh triple, verified ownership all row IDs distinct sign tokens and every majority saturated in prior independent-set note. Private old roots own first negative pad (true at incumbent), fresh pad/filler ownership as prescribed, no outside-root activation from seeds. Raw proper full source exact degree5 sign balanced, size O(h+|E|), no highgirth claim. We rely only on that verified actual construction, not new test data.
+
+In original chart M0 every seed subset X of actual bad row IDs has least AND closure:
+- a_v flips iff r_v∈X, its fanout copies exactly same;
+- c_e and two penalty copies flip iff r_u,r_v both in X;
+- all private old roots and fresh pad/filler0 unchanged.
+Full old reachable region R0=C_M0(B) therefore consists exactly all seeds + source fanout copies + edge AND and penalty copies (every structural root activated when all seeds chosen), and EXCLUDES every private old and every fresh padding/filler root. Actual old-support monomials:
+    A0(a_v)={r_v},
+    A0(edge AND and penalty copies for e=uv)={r_u,r_v},
+    all private outside reachable.
+All original actual good owed rows true on closure, ownertrue critical p_{e,j} loses iff both endpoint seeds selected (two unit losses per edge), pads/filler always true, bad row repairs iff its own seed. In unit row cost exact physical D_M0(X)=h−|X|+2|E(G[X])|. Previous proof established restricted fixed-chart min h-alpha(G); raw source every G SAT by leaving seeds/structural roots0 and flipping one private head p_v of each bad row, fresh0.
+
+## 2. All-context rematching cannot remove these OLD-support upper penalties
+
+Fix Mcal = ALL feasible full-majority sign-token rematchings allowed by original M0 context restrictions from full B and all B minus singleton. This can be largest retraction family in preceding theorem, no additional protected false-owner bank/cost cap needed. M0 feasible. For every M∈Mcal, least new closure C_M(X)⊆C_M0(X) for ALL actual seed-label subsets X, by h+1 support theorem. In particular full region new contained in R0. Bad seed labels actual row IDs fixed; verify constraints from old FULL context R0 alone force following:
+
+Bad row r_v=(a_v,p_v,q_v): selected in full context B, owner root REQUIRED inside R0. Its two private heads p_v,q_v outside R0, so only actual candidate inside is a_v. Thus every M assigns exactly +a_v as owner for this bad row, unchanged actual seed label/root. Even if sign-token mandatory constraints could otherwise permit different ownership, full-context edge restrictions delete both private choices. No other actual literal in row.
+
+Critical penalty good row p_{e,j}=(not b_{e,j},private r,private s): at allzero its UNIQUE oldtrue literal root b_{e,j} lies in OLD R0 (edge copies active when all seeds). BOTH oldfalse roots r,s private outside R0. For any good row candidate OLD-FALSE owner outside context region, all-context restriction forbids it iff ALL actual oldtrue roots inside region. Here sole oldtrue b_{e,j} inside full old R0; thus both false owner candidates r,s forbidden. Every feasible rematching must assign actual oldTRUE token -b_{e,j} to this row. This is independent of what NEW full reach or new support for b_{e,j} becomes (could shrink away!), because restrictions refer to original region R0 fixed. Distinct physical row IDs for each e and j, and each unique penalty root token only once; M0 feasible. Neither possible owner's nearby row duplicate nor sign rechart can remove these actual mandatory ownertrue rows within given containment face.
+
+In fixed original-support conservative upper theorem, potential loss row s charges when all its oldtrue literal roots activate under ORIGINAL closure; support union L_s. For each mandatory p_{e,j}, sole oldtrue b_{e,j} old reachable and A0(b_{e,j})={r_u,r_v}. Thus fixed L={r_u,r_v}, positive unit weight, included as penalty in EVERY M∈Mcal. Two DISTINCT rows per graph edge, exact duplicate support but physical cost double. New actual support may enlarge, so actual new penalty may not occur for some X; the FROZEN upper still charges, conservative. We do NOT assert true physical new defect equals this upper for arbitrary M.
+
+Consequently for any M,X:
+    U0(M,X)=sum_(r∈B not selected)1
+                + sum_(physical good ownertrue s) old-support charge
+           >= h-|X|+2|E(G[X])|.
+Other good ownertrue penalties all nonnegative (ignore for lower bound on U0 only). Original feasible M0 attains equality for EVERY X: all original core good owed rows protected, critical penalties only potential ownertrue loss, and each ownertrue padding/filler has actual oldtrue fresh/private root outside R0 (pads -f,-g fresh0, fillers negative fresh0), hence zero potential charge. So min over M∈Mcal exactly equals lower expression pointwise X. Therefore
+
+    min_(M∈Mcal, X⊆B) U0(M,X) = min_X [h-|X|+2|E(G[X])|] = h-alpha(G).
+
+Last equality elementary: if X contains edge, choose endpoint with internal degree d≥1 and remove, objective change1−2d≤−1; any optimum independent, then minimize h−|X| => maximum independent set. This is classical NP-hard for general graphs; transformation source and provided chart polynomial actual size. Thus exact optimization of THIS joint frozen conservative upper on all such retraction faces is NP-hard (unless P=NP in standard sense), stronger than previous fixed-chart boundary; rematching under old full-region rules cannot escape mandatory owner-true loss charge. No claim unconditionally exponential, no reduction to raw SAT. Unrestricted source D*=0 for ALL graphs by explicit private-head word outside original reach; even actual best retracted chart defect may be smaller than U0. This is a limitation of frozen OLD support upper objective and allowed containment method, not physical problem hardness. If start elsewhere/recompute supports/change restrictions, this proof no guarantee. It does not contradict conditional balanced LP solver: these joint matrices may have many forbidden witnesses.
+
+## 3. Linear obstruction to joint signed-balanced penalty-row modulator
+
+Take G disjoint union of t triangles, h=3t. Prescribed raw balanced exact-five construction same analytic size O(h), no new replay. Each edge uv has TWO mandatory actual p_{e,1},p_{e,2} unit penalty rows in joint OLD-support upper LP. Its penalty covering inequality is
+
+    b_u + b_v + u_{e,j} - z_{e,j} >= 0,
+
+where b indicates bad seed row r_u/r_v not selected; z ownertrue proxy linkage, u pay, all box, actual owner matching variables elsewhere. For these rows ownertrue mandatory, could simplify z=1 giving b_u+b_v+u>=1, same seed coefficient submatrix. In full unsimplified mixed signed matrix, each row has +1 on two seed columns, +1 on its private pay, −1 on ownertrue flag. Select ONLY three seed columns of one triangle, and one physical penalty row for each of its three edges. Coefficients selected are 3×3 ordinary edge-vertex cycle incidence (two +1 per row/col), total6≡2 mod4. This is actual forbidden signed-balanced square (auxiliary z,u not selected) independent of any linkage/matching rows, actual duplicate penalty IDs distinct. Each edge has TWO choices of such row; to remove ALL forbidden witnesses for this triangle by PENALTY ROW DELETION ONLY, must remove BOTH copies of at least one of its edges, otherwise one remaining row per edge forms square. Thus ≥2 penalty row deletions per triangle, 2t=2h/3 in joint signed mixed matrix. Distinct triangles disjoint physical penalty rows/seed columns, count additive. Same lower if building only selected loss family (mandatory included all retractions), not removed by matching choices. If allow mixed syntactic penalty-row/seed-column deletion, need at least one such triangle-supported modifier per triangle (column b of its vertex or ≥2 edge-copy rows), hence ≥t, linear; deleting unrelated aux columns/rows outside this forbidden square cannot affect it. Scope fixed matrix (with standard optional removal of fixed variables but seed columns not forced, witnesses persist), not arbitrary reformulation. If pre-aggregate two identical loss rows into one weighted penalty (different formulation), row-deletion lower one per triangle still linear, not our exact2 count; state distinction.
+
+Thus no generic small deletion modulator guarantee even on these easy raw SAT carriers, consistent with conditional solver. NP-hardness above concerns arbitrary G, this triangle family only explicit method-param obstruction with trivial independent-set solve. No raw replay, analytic old construction and support ownership proof. No hardness or lower bound for original source/native highgirth promise, no NP inclusion.
