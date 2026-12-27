@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	663403bd6039f748de89bd15f1b2d772d30199f80a4a1c3f8aea4042393abdf1	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	ac76c6e6784f49abf28e29759efcedac60729f8f882765f48d937afeb59b9a8e	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -864,6 +864,9 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	66
 1839	笔记	notes/1839_one_short_list_of_cross_ratios_generates_each_coordinate_field.md	共用少量同行四点就能区分全部复画法并生成各自的坐标域	1635,1838,1633	-	9e7b933448df7932a9c0cc591371ff35befb14721b64154f3c0da22118ab2ba4	-	-
 1840	笔记	notes/1840_weighting_the_stopping_terms_in_the_ordered_expansion_of_quadratic_identities.md	提前给停止展开的项加权，局部二次关系有少数例外时仍保留 $3/7$	1560,1561,1562,1841	-	043d0733be0da097e69a8b572f9d5ade38e5efddd1ec13f3adbc09c04be6eb3e	-	-
 1841	笔记	notes/1841_a_conditional_three_eighths_exponent_for_all_complex_drawings.md	临界谱空间上按方向剔除四阶矩，全部复画法的条件计数指数降到 $3/8$	1834,1837,1840,1563,1633,1635,1835,1632,1562,1560,1839	-	e9520114034c2af03aff333a82b0971117e1f991597b5d2886aeba28f859501d	-	-
+1842	笔记	notes/1842_quadratic_variance_at_sharp_pairing_and_a_finite_spectral_window.md	尖锐配对的二次型方差，及临界谱上接近一次幂的误差项	1834,1633,1634,1843,1831	-	a22c603643a44b031c70a59ebd51cef606c1c862d5e4e8b22dda9eda9b3924e4	-	-
+1843	笔记	notes/1843_mixed_quadratic_and_cubic_expansions_for_a_fourth_order_tensor.md	二次与三次关系混合展开，四阶张量与单个输入固定后的计数估计	1840,1561,1842,1844,1560	-	4ec4d0bacb1a010fa15024b65dd565e98d689044838a396520fe7a6b739fec0d	-	-
+1844	笔记	notes/1844_a_positive_spectral_band_test_for_complex_drawings_at_vanishing_accuracy.md	用正谱中的二次读数绕过逆幂投影精度，只须检验一段特征值	1835,1837,1841,1842,1843,1834,1634,1635,1562,1839	-	25a69dc1f6a8517861ee34279aa2e05d800506702b1b207a25e7ba390b161e9e	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1198,4 +1201,5 @@ flag_polynomial_transfer.py	复算	experiments/handbook_20261223/flag_polynomial
 critical_cubic_orbits.py	复算	experiments/handbook_20261223/critical_cubic_orbits.py	1834–1835 复矩阵反射与三阶迹恒等式、实复均匀模型的法向谱和轨道维数	1834,1835	-	6aba9c5a280d62f2a6ed3e04c8207d3d6967500e287bbc357acf423b33813dda	experiments/handbook_20261223/全量复算.txt#L1294-L1296	a031ff3dcb288daac43b0c31534ff31ab82b6c2ebd1b82232c2bde9c87d95e41
 complex_flags_and_radial_constants.py	复算	experiments/handbook_20261223/complex_flags_and_radial_constants.py	1836–1839 复三角形和换元行列式、径向积分与等号、交比换基、共轭变量评价矩阵	1836,1837,1838,1839	-	afdc8324b7e467da57b2aa8fac4d0df97c247960d4009224e6e80120c3729e51	experiments/handbook_20261223/全量复算.txt#L1298-L1301	3c16a77b1f402772fda479abc43bbf3038a96518c0c09c19315252d9d2c014bb
 weighted_stops_and_flag_tests.py	复算	experiments/handbook_20261223/weighted_stops_and_flag_tests.py	1840–1841 有序展开的权矩阵恒等式、轴向三阶中心矩、点线两端交换子检验的系数	1840,1841	-	b1c1a55c574ed0c8f84dcad39c2faa66d50fc907e7c7e5a50400ca3ef16d4bdf	experiments/handbook_20261223/全量复算.txt#L1303-L1306	27720b59cc7bad3ee40089314dbffed9d676443997fb20667e8e0cf17ce3d00f
+quadratic_variance_and_mixed_slots.py	复算	experiments/handbook_20261223/quadratic_variance_and_mixed_slots.py	1842–1844 高斯参考式、符号模型方差、二三位置混合展开与大特征值辅助方程	1842,1843,1844	-	18346db4ca10622ef2a4beae844fa1757866f9e9e96862a4efb79ab434fe3ce7	experiments/handbook_20261223/全量复算.txt#L1308-L1311	7d398737243f513d6fa24c852cac99ee04b87d0497fe5e3ed383b00c5c3b9da5
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
