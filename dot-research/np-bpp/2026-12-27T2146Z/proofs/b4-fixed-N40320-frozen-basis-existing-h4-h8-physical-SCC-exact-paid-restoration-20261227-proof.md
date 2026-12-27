@@ -1,0 +1,38 @@
+# Actual physical paid SCC restoration on the immutable N40320 h4/h8 coordinate flag
+
+The precursor b4-fixed-N40320-frozen-basis-j1-and-greedy-coordinate-prefix-h2-h4-h8-20261227-proof.md found 16/16 and256/256 infeasible sign branches at h4/h8 using all mechanically coordinate-supported rows, despite structural paid counts1512/648. The actual contradiction supports were surprisingly small. This is one predeclared follow-on, using the identical frozen basis and the two existing pin lists without selecting any new pins, changing signs after physical trim, reoptimizing the basis, or retuning the stock. All source-free physical raw and chart manifests and nongiant selected lists are the same as the precursor.
+
+## Exact physical paid-row restoration identity
+
+Fix a sign branch and pay all rows whose remaining literal support is >2 (outer paid rows). For each other actual row, every false table state is blocked by a clause of length equal to the number of remaining support variables, with distinct variables, including an empty clause when necessary. A row with zero support and false constant is directly paid once. True constants cost0. These payments remove its entire actual clause group.
+
+In the remaining implication graph, every SCC containing a literal and its negation is self-dual: reversing a path and negating all literals gives a path because each 2CNF implication has its contraposed mate. Thus such SCC contains both signs of each of its variables. Other SCCs do not contain a contradictory variable. A binary clause has an internal arc in a self-dual bad SCC iff both of its variables are in this SCC; an analogous unit is internal iff its variable is there. Both arcs of a binary clause then internal, and EVERY blocking clause from that same physical row uses exactly the same support variables. Hence internal actual rows have unique bad-SCC ownership, and no duplicate physical cost is counted. It is crucial to optimize actual rows, not the number of their blocking clauses.
+
+For each contradictory SCC C with variable set X_C, enumerate its actual assignments and compute minimum number of internal physical rows failing their actual local truth tables. A minimizing assignment tells which physical rows to pay; smallest integer assignment mask tie on sorted coordinate indices. The per-core minimum is a lower bound on the number of failures of any global word, independent of other SCCs, and distinct cores have disjoint actual row ownership. Remove exactly these paid rows and keep EVERY other clause, including external clauses. The resulting smaller implication graph has no contradictory SCC: deleting arcs can only split original SCCs. Any surviving contradiction would need both literal paths in an original self-dual bad SCC, whose retained internal clauses are all satisfied by its chosen core assignment. Impossible. Thus one global exact 2SAT solve yields a witness satisfying all remaining rows. We do not glue the locally chosen minimizing assignments as pins; they certify consistency of retained internal clauses only. The additive minima prove global minimum physical paid count among originally coordinate-supported rows, including the constant rows, and actual recount verifies that the global backfill has exactly this number of failures.
+
+Complexity polynomial except enumeration per actual bad SCC; 2^k poly for largest bad-core variable count k, or sum of such enumeration sizes. Cap k≤12 was fixed for this control, otherwise UNKNOWN. The outer (support>2) rows are not optimized, so the combined total paid is a certified upper bound on actual pretrim errors, not a globally exact defect optimum. To choose among mask branches, minimize outer paid + minimum inner paid, fixed smallest mask tie, BEFORE any physical trim. Only that chosen sign word at each h is trimmed. Failed original all-retained branches no longer imply a global physical obstruction. No claim every other input has small SCCs.
+
+## h4 exhaustive actual control
+
+Pin list [2,1,0,3], outer paid1512, retained11160. All 16 signs repaired under cap, no UNKNOWN. The actually enumerated SCC count by variable size: size1 two cores, size2 fourteen. Total certified paid count histogram:1584 on12 masks,1656 on4. Fixed chosen mask0 has one contradictory core variables[14,16],288 internal physical rows, optimum72 paid (local mask1), zero constant failures. Remaining clauses6048, original6120, actual retained failures72 exactly.
+
+Selected giant W4464, combined odd W13680, count histogram [0,39960,0,360]. Original deterministic max-current-count3/smallest actual ID trim removes240 giant selections. Score counts [55,85,25,75]. Final exact legal W13440, true all40320 row histogram [325,39670,325,0]; parity D=integer Q=650.
+Whole compact sorted selected IDs SHA-256 992dc189a71def3c92aa5edd76cbfd5b1e49d9deeee30a9ea08b7cdf972872c9, exact removal list SHA-256 a89847b8de0296a400c2e113af9d0f8773755c8fa6a863366bf97dfba6d748e7.
+
+## h8 exhaustive actual control
+
+Pin list [2,1,0,3,4,5,7,8], outer paid648, retained12024. All256 masks repaired, no UNKNOWN. Actual core size histogram:160 cores size1,96 size2. Total certified paid count720:52 masks,792:108,864:76,936:20. Fixed minimum then smallest tie chooses mask36. One bad core actual variables[10,17],288 internal physical rows, minimum72 paid, local mask1, zero constants. Remaining clauses5976 vs original6048; every one of the72 extra paid physical rows verified false after global backfill. 
+
+Selected giant W4320, combined odd W13536, count histogram [0,40176,0,144]. Original deterministic greedy trim removes96 (score counts [0,70,8,18]). Final legal W13440, true all40320 row histogram [140,40044,132,4]. Parity D=272; integer count defect Q=276. q3=4 is retained explicitly: legal here means W≤N/3, not necessarily disjoint packing. No fixed positive gap below these measured values is inferred. 
+Whole compact sorted selected IDs SHA-256 f2ed9e27ce8f2eb75d3164830aa4602348af6aee732e6e3894d06298b3e80b07, exact removal order SHA-256 e0bf3c49b80f25ae9d194ad5792f9043137e2c5f92ca1d122894bb7e5d548d17.
+
+Root independently checked all40320 physical rows, exact weights, all manifests/parts/whole IDs hashes, and every240 and96 greedy trim decision, with exact score counts. These are actual legal word improvements from the initially unpinned fixed basis D3734 to predeclared h2 D1210, to restored h4 D650, to restored h8 D272. The structural paid proxy was not confused with actual output defect. 
+
+## Frozen evidence
+
+Common stem b4-fixed-N40320-frozen-basis-existing-h4-h8-physical-SCC-exact-paid-restoration-20261227:
+- -proof.md, -replay.js (standalone raw/chart manifest SHA reconstruction; all masks, exact core enumeration and tie rules; final word/removed replay);
+- -h{4,8}-result.json, -h{4,8}-all-sign-metrics-part{1..K}.json (K=1,4 respectively, complete actual sign metrics, checksummed);
+- -h{4,8}-best-giant-selected.json, -h{4,8}-best-trim-removed.json, -h{4,8}-best-extra-paid-physical-row-IDs.json, -h{4,8}-best-outer-paid-physical-row-IDs.json;
+- -h{4,8}-best-final-legal-manifest.json, -h{4,8}-best-final-legal-part{1,2,3}.json.
+Every checksum uses literal ASCII bytes of compact JSON, and actual selected arrays are sorted. This is a scoped finite control of a genuine conditional exact restoration theorem (standard implication/SCC semantics with actual physical row ownership), not generic tractability or a uniform B2 gap solution.
