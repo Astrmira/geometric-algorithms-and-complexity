@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `1b4781f91c26686df7cd78dc18b6e5b34c2d28fc4d3bb6f14d127231d331b478`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 65 批次、817 个批次文件（另有两份历史索引/说明），约 10.37 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `a4afca497f34006e50f29b72931d7358321b470e99b0145734ac4844a749d957`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 68 批次、853 个批次文件（另有两份历史索引/说明），约 10.74 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 ## 研究问题与当前状态
 
@@ -28,6 +28,8 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - [同一真实高围长局部陷阱的全局秩轻量解法](../dot-research/np-bpp/2026-12-27T1540Z/proofs/graph-audit-native-same-linear-packing-trap-five-bucket-entropy-rank-light-repair-blind-poly-exact-escape-proof-20261227.md)：局部交换障碍可以与特定随机族的盲多项式解法同时成立；不是通用复杂性下界。
 
 - [整数图循环格的饱和 TU 结构](../dot-research/np-bpp/2026-12-27T1544Z/README.md)：局部真实转移和精确 NAE 条件，独立核验；[全局带奇偶约束的最小割与有向颜色修复](../dot-research/np-bpp/2026-12-27T1555Z/README.md)：条件解法及边界对照，C4 已独立核对相关两个证明。实际删边二分化集合、剩余奇偶秩、颜色计数与可交换性仍须在输入上获取，未证明普适小界。
+
+- [全局整数转移与低秩精确求解](../dot-research/np-bpp/2026-12-27T1559Z/README.md)、[两组原始输入独立复算](../dot-research/np-bpp/2026-12-27T1608Z/README.md)：剩余违约 7→3 和 11→7，仍为近解/UNKNOWN。真实有向转移的 [主可达集精确判据与条件算法](../dot-research/np-bpp/2026-12-27T1615Z/README.md) 已独立核验，前提是每步转移在实际输入上已获得全态证书；同批保留低秩、宽度、matroid 条件及方法边界。一般输入的结构参数仍未给出所需上界。
 
 ## 证据与核验
 
