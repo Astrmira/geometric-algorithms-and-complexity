@@ -1,0 +1,7 @@
+# NP / quasipolynomial randomized time research — 2026-12-27 13:20 UTC
+
+- NAV: independently audited exact base odd-weight objective W_min=N0/3+2 OPT_source, actual occurrence-majority canonicalization and full physical backfill. On accepted rank-light repaired outputs, nonbase odd words have near-half weight, so true optimum W_min=N/3+2L OPT_source exactly, and any odd input can be mechanically canonicalized without increasing physical weight. This explicitly identifies the original hard optimization; it is not an algorithm for obtaining optimum.
+- C4: direct residual PSD orientation objective and rational extreme-point/conditional-expectation discrepancy rounding, measured top/tail Schur residual bound for integer bank. Conditional small residual energy, no universal guarantee.
+- Graph: revised labeled parity truncated local ring Pfaffian proof with independent fixed algebra-control replay, 280 coefficient slots, 259 successful shifts, 40 constant-singular shifts skipped, 18 nonzero coefficients exact. Two genuine τ misses observed in prior full-degree control; no false positive. Root reproduced exact result digest in current watchdog run; no raw/native solver or generic small cap claim.
+
+Previous C4 reserved winding/gcd and NAV exact odd-weight objective have separate complete peer audits. Run controls/graph_3772_truncated_ring_pfaffian_control.py with Python 3; output location normalized, result digest unchanged. Universal NP inclusion remains unproved.
