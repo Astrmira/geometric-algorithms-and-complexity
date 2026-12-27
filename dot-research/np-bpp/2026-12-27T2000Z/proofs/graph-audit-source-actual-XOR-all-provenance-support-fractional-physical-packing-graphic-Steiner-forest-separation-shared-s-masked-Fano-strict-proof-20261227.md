@@ -1,0 +1,99 @@
+# Optimizing all actual XOR proof supports for physical bad-sink lower packing via verified graphic Steiner forest
+
+## 1. Actual support family, not one frozen Gaussian provenance
+
+Use the preceding exact ordinary XOR/graphic NAE source parser with a nonempty hard affine system. Its C3 owner solver identifies actual bad sinks in the latent graph triangles (or mixed signed NAE regions). For each such sink C, let B_C be the ACTUAL original semantic row owners of its included factors, disjoint across sinks. Fix the actual affine chart and the latent vertex potentials as original free-variable linear expressions (spanning-tree construction). To justify their true source semantics outside the hard chart, collect all necessary original affine identity row vectors s_{C,j} on actual full original variables: each expresses an original literal/difference in terms of its latent signed vertex readout, and includes any constant-false/duplicate literal identities used in that row's parser. Each is an augmented GF(2) vector (coefficient normal together with RHS), logically implied by the actual consistent hard XOR equations.
+
+Let E index the actual original hard-XOR equation blocks, each owning its original physical four rows (or a separately verified group whose full truth implies that equation, with disjoint actual ownership). Write a_e for its augmented GF(2) row vector. A subset J⊆E is a VALID support for C iff
+
+    span{s_{C,j}: all j} ⊆ span{a_e: e∈J}.
+
+This is checked by exact binary elimination. Indeed if every actual physical row of those hard blocks is true, each equation a_e holds, so each supported identity holds as its actual affine XOR consequence. Conversely we only use these proven linear supports; semantic implications by other nonlinear proofs are outside this support family. All target identities lie in span of the complete hard system, so at least one support exists. An augmented target zero vector is automatic and needs no equation.
+
+For every valid J define W(C,J)=B_C union all actual row owners of J. This is one genuinely contradictory physical subformula: if all its actual rows held, all needed identities would hold on the physical word, giving every included signed NAE of closed bad sink C true on the explicit extended latent potentials. C3's true opposite-witness necessity would imply an even-label simple cycle in C, impossible. Rows outside W(C,J) need not be true. Thus any actual full physical word must violate at least one original row of EVERY such support, even if it deliberately violates some hard XOR equations. This is the same valid contradiction argument as before, now for all possible linear proof supports, not one choice of Gaussian row provenance. Strategic W-only parity choices without actual row support are not licensed.
+
+## 2. Actual fractional physical contradiction packing LP
+
+Let w_q>=0 be the true original physical row weight (unit for the exact count version). The strongest fractional packing in this defined proof family is
+
+    maximize sum_{C,J} theta_{C,J}
+    theta>=0;
+    sum_{C,J:q∈W(C,J)} theta_{C,J} <= w_q   (every actual original row q),
+
+with a variable for every valid proof support J of each computed bad sink. This is finite, possibly exponentially many variables. Any feasible packing gives a true lower bound on original physical MinSAT cost: every W(C,J) contains an actual violated row for any full word, so
+    sum theta <= sum_{q false} sum_{C,J:q∈W} theta <= sum_{q false} w_q.
+For unit weights one may round this bound up to the next integer. This packing is over actual row IDs, not abstract affine equation count or shared variable sets. Distinct supports for the same sink are allowed; its own fixed core rows naturally limit their total weight. The earlier fixed-certificate packing is the restriction choosing one J per C; the all-support optimum cannot be smaller.
+
+The dual has one nonnegative price z_q per actual row, minimizes sum w_q z_q, and requires
+
+    sum_{q∈W(C,J)} z_q >= 1    for every valid support J.
+
+Can cap z_q at one without changing optimum (nonnegative costs; any constraint containing a previously larger entry still has sum>=1). Thus bounded rational dual in physical row dimension with 0/1 constraint normals and unit RHS. Separation for a sink C requires minimizing price of its valid support: core price sum_{q∈B_C} z_q is fixed, each actual hard equation e has price p_e=sum z_q over its original hard block's row owners (nonnegative). Actual hard blocks and semantic factor rows were verified disjoint. Need find min sum_{e∈J} p_e subject to all targets being spanned. This is not generally tractable, and greedily choosing a Gaussian support need not minimize it. The following graphic condition supplies a complete exact oracle.
+
+## 3. Verified graphic support problem is bounded-terminal Steiner forest
+
+For a fixed sink form the matrix with all actual augmented hard-equation columns a_e and its required nonzero target columns s_{C,j} as virtual labelled edges. Use standard binary graphic matroid realization and exact verification of the full labelled column rank representation (equivalently rowspace equality after actual basis choice, as before). This is a NEW recognition step on augmented hard-equation vectors, not automatically implied by the earlier graph of source NAE difference normals. It may be done independently for each sink; graph vertex IDs need not coincide between sinks, only actual hard equation owner IDs do. Loops correspond to zero targets and can be ignored, repeated target/actual vectors give parallel labelled edges; hard costs retained individually.
+
+In this verified graphic representation a target column lies in span of selected HARD columns iff either its endpoints coincide (loop) or its two actual graph endpoints are connected by selected hard edges: the incidence column of an edge is dependent after adding it to a subgraph exactly when its endpoints already connected. This follows from binary incidence rank of components, and exact matroid rank equality transfers it to actual augmented equation vectors. Thus the minimum price valid J is exactly the minimum-price subgraph of actual hard edges connecting every virtual target edge's endpoints. Virtual target edges themselves are NOT selectable hard equations. This is ordinary undirected Steiner forest with specified terminal-pair connectivity.
+
+Parameter q_C = number of distinct endpoints of nonloop target edges in the verified support graph. Use exact nonnegative weighted shortest paths on the actual hard graph (parallel edge labels retained as witness pointers). The bounded-terminal Steiner tree subset DP computes minimum cost c(S) of one connected actual subgraph containing each terminal subset S. One standard recurrence: DP[S,v] = minimum cost connected subgraph containing all S and v; singleton case shortest distance. For larger S, merge DP[A,u]+DP[S\A,u] over nonempty proper A then shortest-path closure from u to v. This is the classical Dreyfus--Wagner subset merge and metric closure, exact because an optimum nonnegative tree can be split at a branching vertex after following its path from v, or directly at v, into disjoint terminal subtrees; conversely merged witnesses are feasible after union (overlap only reduces cost). Compute c(S) from these exact values with actual witness edges. Primary classical reference: S. E. Dreyfus and R. A. Wagner, *The Steiner Problem in Graphs*, Networks 1 (1971), 195–207, https://onlinelibrary.wiley.com/doi/abs/10.1002/net.3230010302 .
+
+To obtain forest rather than tree, compute connected components T_1,...,T_h of the graph consisting of all terminals and their virtual target-pair edges. Each T_g must lie in a single connected component of any valid selected hard subgraph. For any nonempty set of these groups take c of their union of terminals. Use an ordinary subset partition DP on the h groups: scan a nonempty subset of currently unpartitioned groups containing a fixed first group, add its Steiner tree cost and recurse on the complement. This enumerates all possible partitions of groups into actual connected components. Exactness: an optimal hard forest induces one such partition and costs at least the sum of the corresponding minimum tree costs; conversely the union of chosen trees for any partition connects every target pair, even if trees overlap or connect groups further, and costs no more than their sum. Thus the minimum partition sum equals the true minimum support price. Recover the actual union of hard-edge labels and verify target span in the original augmented matrix. If q=0, empty support suffices.
+
+Runtime is 2^{O(q_C)}poly in actual graph size and rational price bit length (subset tree merges O(3^q) up to polynomial graph factors, group partition DP O(3^h) with h<=q). This is polynomial for q=O(log N) and quasipolynomial for O(log²N), with no general such bound. More general exact Steiner forest routines may be substituted only with their own verified conditions.
+
+Thus for each sink with this graphic support recognition and terminal bound, exact dual separation is available: compute min support price, add fixed core row price, and return an actual violating valid support iff the sum is below one. Use standard exact rational LP separation/optimization with dual recovery to compute the all-support optimum and a sparse rational feasible primal packing. The finite dual coefficient rows are 0/1, feasible cube explicit, polynomial rational vertex bit-size bounds as usual. One may always present the independently verified actual supports and their packing weights instead of relying on an abstract value. If some sink lacks the support-graph/terminal certificate, retain only a single or any explicitly enumerated family of its valid Gaussian supports; the resulting smaller packing remains sound but no all-support optimality for that sink is claimed. This conditional lower acquisition is separate from source assignment/backfill and no generic separation theorem for arbitrary binary supports is asserted.
+
+## 4. Strict actual connected shared-s physical carrier: fixed proof packing one, all-support packing two
+
+Use two monotone Fano masked-phase source modules of the preceding actual 35-variable/98-row kind: seven original x_u, seven t_i masks, and 21 actual p_{i,u} occurrence bits; each p equals x_u+t_i by a four-row proper XOR block; each Fano line has its own complementary NAE pair on its three masked p bits. We now insert one special mask occurrence in each module and a shared actual bit s with two independent physical proof paths.
+
+### Shared s=0 support paths
+
+For each of two separate paths introduce four fresh private bits a,b,c,d (different path IDs), and three actual XOR equations, each implemented by its four proper OR3 rows as before:
+
+    s+a+b=0,
+    a+c+d=0,
+    b+c+d=0.
+
+Their sum is s=0. Indeed s=0 has a true full extension (choose a=b=c+d), whereas making all three equations true when s=1 impossible. The two paths share the actual variable s but no physical row or private variable ID. Thus either path independently supplies a valid real proof of s=0. There are 9 actual variables total across the two paths (s plus eight private), 6 XOR blocks =24 proper physical rows.
+
+### Two masked modules with one marked occurrence
+
+In each masked Fano module replace one selected equation p=x+t by two actual XOR-block equations with fresh h:
+
+    h+x+t=0,
+    p+h+s=0.
+
+All other local mask equations unchanged. Hence if shared s=0 the module is the genuine monotone Fano NAE core under local common masks, with no true solution and unit optimal defect one. If s=1 this marked actual literal is flipped relative to the other two on its line (not needed for upper proof but confirms shared proof matters). Each module now has 36 variables, 22 XOR blocks (88 rows) +14 true complementary NAE rows =102 physical rows. The marked h/p equations are proper triples and all local groups disjoint in row ownership. Total actual source with shared paths:
+
+    2*36+9=81 variables,
+    2*102+24=228 proper signed OR3 rows.
+
+All original scopes/row signs explicit, no identical signed rows. Occurrence bounded (s participates in four actual XOR blocks; other private/local degrees bounded). Incidence connected via shared s and local mask equations. This is a bounded-occurrence ordinary source, not a balanced exact-five or native logarithmic-girth claim.
+
+The actual hard system is consistent, forces s=0, and leaves original x,t free (and some private path coordinates). The masked NAE difference normals recover the two disjoint K7 latent graph components exactly as before. Both have full owner SDR and L=2 bad sinks. Each bad sink must contain all seven of its module's NAE factors: any proper subset of these monotone Fano NAE factors is satisfiable by colouring an omitted line red and its complement blue, whereas a bad sink is intrinsically unsatisfiable. So the marked line is necessarily in its bad-sink factor set. The ordinary one-monochrome-line colouring per module, all hard mask equations consistent with s=0, and both shared paths extended truly, yield exactly two false original NAE rows total. This is a real upper, not assuming hard equality of arbitrary optimizers.
+
+### Exact graphic support representation
+
+Write S for the augmented vector of equation s=0, and denote by E_{path,j} the six actual shared-path augmented equation vectors. Within either path the three equations are independent and sum S. Across both paths the only nontrivial dependence is their total sum zero: cancelling that path's private variable coefficients forces all three selected coefficients for that path equal (a joins first/second, b first/third, c,d second/third), leaving its common selected coefficient times s; cancellation of shared s requires the two path coefficients equal. Therefore their column matroid is precisely that of a simple six-edge cycle, represented as two length-three actual hard-edge paths from vertices A to B. The target S is represented by the virtual A-B connection, which either path spans.
+
+All local equation vectors of both modules are independent modulo the shared equation span. In any combination cancelling all local p variables, every final p-equation coefficient is zero because that p occurs in exactly one hard equation; then each marked private h forces its remaining first-equation coefficient zero. All other local equations already contain their unique p, and shared-path columns contain no local p,h. This proves independence. Attach each unmarked line's three actual mask equation edges as a local three-edge star in the graphic support representation (separate components if desired). For each marked line, attach its two unmarked occurrence equation edges as leaves at A; attach the two marked equations E_h,E_p as a length-two path from B to a third leaf. Local edges are private bridges in this artificial PROOF graph; they are not original source graph edges. Distinct module marked branches are edge-disjoint apart from sharing A,B vertices and the two shared routes.
+
+In an unmarked line the required target identity between p_u,p_v and actual latent x_u+x_v is exactly sum of those two true mask equations; its virtual edge connects their two star leaves. In a marked line the identity between marked p and another p is
+    E_h + E_p + E_other + S
+as augmented vectors (the marked mask sum includes s; adding S removes it). Its virtual target edge is between the marked leaf at the end of the B path and the appropriate unmarked leaf at A. This is exactly the path sum with E_h,E_p,E_other and either shared A-B path. The difference between the two unmarked ports is their own pair of local edges. Tree potentials used here may be chosen y_u=x_u+x_root in each recovered K7 module, so its edge evaluation is x_u+x_v; these are the precise original-variable identity targets. Therefore the combined hard columns and the required targets have a fully verified labelled graphic representation: independent local columns are graphic bridges, the only hard cycle is the shared six-edge one, each target is the displayed true path sum (spanning-path XOR independent of route by the one cycle relation). Compare rank/rowspace directly or use the full verified graph recognition. No hidden source graph claim.
+
+The support-separation theorem can choose either shared A-B route to support a marked module's identities. Using all its own local hard blocks plus either ONE of the shared paths certainly spans every required target in that module. These are two alternative valid actual supports for each bad sink.
+
+### Strict chosen-basis packing versus all-support packing
+
+Choose a hard-equation Gaussian column basis consisting of all local equations and five of six shared-path edges, omitting one edge of path two. This is a valid maximum independent basis by the preceding dependence proof. S has unique coordinate representation in that basis as the complete path one XOR; hence at least one required marked-factor difference identity per module (two independent differences cannot both avoid its marked port) has that unique support including all path-one blocks. In fact any Gaussian provenance expressing this identity via that fixed chosen basis includes those path-one true row owners. Thus the two fixed W_C certificate row sets intersect on shared path-one physical rows; for unit weights their two-variable fractional packing has total <=1. Each individual sink alone contributes one, so this fixed-support certificate packing optimum is exactly one. This is expressly a limitation of that one fixed chosen basis, not every Gaussian algorithm (another support selection strategy can do better).
+
+The all-support packing instead chooses path one for the first module and path two for the second, plus each module's own local masks and semantic rows. These two W_C are disjoint ACTUAL physical row sets; each is intrinsically unsatisfiable because its selected path alone forces s=0 and its own local equations then enforce the true bad Fano NAE core. Any physical word, including one choosing s=1 or deliberately breaking equations/guards, must therefore falsify at least one original row from EACH W_C. This proves physical lower two, matching the earlier actual upper two exactly. In particular cheating by setting s=1 may make both semantic marked modules colourable, but each of the two separate actual proof paths then has at least one false original XOR-block row; the lower cannot be evaded. Our all-support packing is feasible with unit weight on these two supports and no overlap, so its optimum lower equals two. The support family and intrinsic contradiction proof do not rely on truth of any rows outside the counted support.
+
+This is a strict genuine connected proper source example where changing proof support while retaining the same actual latent bad sinks and free chart improves the physical lower. It is not a lower bound for arbitrary proof choice, an arbitrary fixed-gap reduction, or a claim that all-support graphic recognition/terminal bounds hold for generic sources.
+
+## 5. Conclusion
+
+Actual bad-sink support optimization can be a different graphic problem from recognition of the latent NAE normal code itself. When the actual augmented equation/target matroids are graphic and terminal sets measured small, exact Steiner forest minimization of row prices provides all-support LP separation and a true stronger fractional physical lower. Combined with the existing consistent source upper it can close physical cost despite potential cheating on shared hard rows. Both graphic tests, owner SDR and support parameters remain conditional; W-only strategic choices without true original equation supports cannot supply this lower. No new generic NP claim or fixed-stock tuning.
