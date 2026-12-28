@@ -1,0 +1,3 @@
+# Exact cross-field symmetry closures and sharp affine bad-plane density
+
+Graph GF2 transvection fixed-direction linear banks and complete echelon lex pin acquisition; existence-preserving cross-field iteration, fixed-f orbit counts. GF3 affine reflection A1/A2 action, characteristic-three order-six nilpotent cancellation, rank pins, exact one-pass orbit weights and Latin9 Booleanity cross-field synergy. C4 actual affine bad-plane support disjoint-union criterion, sharp rank-count and weighted entropy/spectral necessary bounds for full affine target span, robust sublevel rank-loss certificate. Conditional structure only; no universal small rank or NP/QP/BPP containment.
