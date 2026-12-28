@@ -1,0 +1,101 @@
+{
+  "algebra": {
+    "allS": 4165,
+    "caseCount": {
+      "1:blocked": 1,
+      "2:blocked": 2,
+      "2:3": 2,
+      "3:blocked": 2,
+      "3:3": 56,
+      "3:4": 6,
+      "4:blocked": 2,
+      "4:3": 4032,
+      "4:4": 62
+    },
+    "allPerms": 394385,
+    "blockedPerms": 237,
+    "dropDepthChecks": 237,
+    "actualChecks": 1169,
+    "singularChecks": 1169,
+    "outside": [
+      {
+        "rank": 2,
+        "newrank": 3,
+        "A": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "i": 0,
+        "j": 2
+      },
+      {
+        "rank": 2,
+        "newrank": 2,
+        "A": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "i": 0,
+        "j": 2
+      }
+    ]
+  },
+  "geometry": [
+    {
+      "k": 2,
+      "rows": 25,
+      "old4Cycles": 6,
+      "new4Cycles": 4,
+      "destroyed": 2,
+      "targetShortCyclesDestroyed": 2,
+      "pairDistances": "infinite across disjoint original components",
+      "donorClean": true
+    },
+    {
+      "k": 3,
+      "rows": 25,
+      "old4Cycles": 6,
+      "new4Cycles": 4,
+      "destroyed": 2,
+      "targetShortCyclesDestroyed": 2,
+      "pairDistances": "infinite across disjoint original components",
+      "donorClean": true
+    },
+    {
+      "k": 4,
+      "rows": 25,
+      "old4Cycles": 6,
+      "new4Cycles": 4,
+      "destroyed": 2,
+      "targetShortCyclesDestroyed": 2,
+      "pairDistances": "infinite across disjoint original components",
+      "donorClean": true
+    }
+  ]
+}
