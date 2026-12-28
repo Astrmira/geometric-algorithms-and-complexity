@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 220 批次、3140 个批次文件（另有两份历史索引/说明），约 32.13 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 222 批次、3164 个批次文件（另有两份历史索引/说明），约 32.38 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -286,7 +286,13 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - B4 rare-departure low-temperature nonnegative residual 真实条件 Gibbs corridor，固定 K33/K4 profile exact rational replay 严格但很小 mean gain；已显式排除 generic fixedgap。C7 certified Q quarantine 若全部错误 row endpoints 已认证则 active neighbor 精确，仍缺普遍小 Q。见 [0420Z](../dot-research/np-bpp/2026-12-28T0420Z/README.md)、[0425Z](../dot-research/np-bpp/2026-12-28T0425Z/README.md)。
 
 ### 04:30–04:35 UTC: 已验证 A/B 基底的单指数参数优化
-- Graph 行列式颜色编码、排列函数图 pseudoforest DP，随机 2^{O(k0 log(k0+1))} poly(N) 对整个验证 mixed A/B BASE 精确合法目标，初始单项匹配缺口 k0；无需中间秩或分隔。B4/C4 独立通过，根验证 dense determinant sum。更强 GF2 directed-tree/cycle component subset DP 已冻证并根独立验证五组 GF256 控制，复杂度 2^{O(k0)}poly(N)（或 pair-budget pmax），新单指数 proof peer 审计进行中。不是任意 lift/任意 B2；一般 k0 未证小。
+- Graph 行列式颜色编码、排列函数图 pseudoforest DP，随机 2^{O(k0 log(k0+1))} poly(N) 对整个验证 mixed A/B BASE 精确合法目标，初始单项匹配缺口 k0；无需中间秩或分隔。B4/C4 独立通过，根验证 dense determinant sum。更强 GF2 directed-tree/cycle component subset DP 已冻证并根独立验证五组 GF256 控制，复杂度 2^{O(k0)}poly(N)（或 pair-budget pmax），单指数 proof C4 与 B4 独立均通过。不是任意 lift/任意 B2；一般 k0 未证小。
 - NAV 未知共用 idempotent fractional polymorphism strong backdoor, Helly core 和 actual source BLP；异质 forbidden cap、directed owner SCC 的目标取得证书均条件化。C3 mincut alpha expansion v2 exact fixed P10→4→0，NAV 审计通过，mask/overwrite premise 必需。
 - C4 closed parity region pin exponent、测量分量递归/linked wire SFM，以及 doubled 独立 high labels 最小 sum-pin exponent=允许的 hub FVS，deg3 graphic parity、weighted FVS近似/9^k 条件后端。不保证小 κ。
 - C7 实际全局 hard-real center 与 coordinate interval exact role/Q certificate，完整 ext pins 时 singleton，噪声下全体 L1 tube、Auerbach width 的 d 参数、typed role-star LP；不能从总 L1 推通用小 Q。B4 real-stable support、负相关局限与 true legal covariance bound 方法反例，不是一般随机算法下界。见 [0430Z](../dot-research/np-bpp/2026-12-28T0430Z/README.md)、[0435Z](../dot-research/np-bpp/2026-12-28T0435Z/README.md)。
+
+### 04:40–04:45 UTC: 更一般参数算法、全局源约化及几何证书
+- Graph 任意显式选项 arity 的 unit-owner/resource packing 以 singleton resource deficiency 为参数随机 2^{O(k)}poly，根独立 GF256 ordered-port subset convolution 四组控制。直接 MaxSAT copy 映射仍线性缺口，非一般 native B2 归约。
+- C3 commuting idempotent gate 最大安全同步支撑、盲 duplicate fiber 精确 Potts 保值、permutation holonomy 的 orbit/SCC 最小 equivariant image；NAV 独立后者证明通过。另有 alpha arbitrary-table hull 真实 repair ξ/η 测量证书，NAV 审核通过；无 generic 小误差。
+- NAV 有界 connected variable-packet forall-context recourse cert 和有向 SCC 严格下降重启；analytic singleton trap 可由六变量 packet 走出，expander 反例说明一般可能需要线性 packet，即使该源 EQ/BLP 易解。
+- C4 hub articulation whole-region packet tree 和二标签 adhesion 的虚 parity3 非线性子问题响应，局部 residual rank，非统一小参数；B4 rational planar rainbow/anchored direct exact-one Gram 条件 rounding，固定 N9 两组 replay 完全 match，K4 grouped YES 阻碍 uniform rainbow SDP，不是 exact-one anchored general low rank；C7 typed-star oriented ext incidence 守恒，给定独立 prior forecast 下 guard membership error O(u) 无 depth 扩张，未解决普遍小 Q/terminal roles。见 [0440Z](../dot-research/np-bpp/2026-12-28T0440Z/README.md)、[0445Z](../dot-research/np-bpp/2026-12-28T0445Z/README.md)。
