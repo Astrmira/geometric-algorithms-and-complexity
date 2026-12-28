@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 11:35 UTC
+
+Conditional B2 mathematical developments: characteristic-3 first seam and GF4 joint rank tradeoff, exact fixed-RHS augmentation and corank-one least nullity, rank-stable switch-family second seam; exact verified parent-bank local odd recombination; real sign-triplet arrangement and rainbow-list backend; true real anchor TU exact solver and strict dense anchor chart; sharp all-phase semantic EO guard rank with root replay; actual GF3 two-sparse binary-domain 2SAT signed gradient chart with blind verified star parser and simultaneous exact lift; joint local spectral-budget mark acquisition with actual width certificate. No universal structure, no general NP inclusion, no new sampled raw high-girth stock.
