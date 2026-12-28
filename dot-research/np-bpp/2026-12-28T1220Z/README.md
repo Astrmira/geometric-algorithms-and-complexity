@@ -1,0 +1,3 @@
+# Research batch 2026-12-28 1220 UTC
+
+Strict native high-girth YES counterexample with legal D=2 yet minimum Hamming N/3 and two nonexact projection-threshold fixed points; exact seed-local residual signed-prefix diagnostic; measured sparse anchor grouping and expander obstruction; actual nonnegative arithmetic local-support sampler, independently rerun DP; cross-field cheap-visible expensive adhesion tree DP; measured signed degree-r dense multilinear backend with exact penalty LP; and fixed logical inferred-axis rank control independently rerun (full proof separate). These are scoped method boundaries or conditional mechanisms, no universal NP inclusion. No new sampled raw high-girth stock.
