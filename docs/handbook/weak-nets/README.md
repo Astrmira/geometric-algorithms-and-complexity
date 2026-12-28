@@ -94,6 +94,8 @@ $$
 
 ### 平面之外与特殊输入
 
+**矩阵束与仿射锚点。** [1992](../../../notes/1992_pivot_rows_of_a_matrix_pencil_without_a_singular_value_bound.md#main) 对行向量任意接近相关的矩阵也能选预设的核。[1994](../../../notes/1994_affine_anchor_equations_for_adjacent_unread_rows.md#main) 给出末两维方程为仿射式时的用法。
+
 **先核对编码能否随目标选取。** 若参数数目加上编码维数低于预期指数，可用 [1990](../../../notes/1990_weak_nets_with_codes_moving_independently_for_each_target.md#main)。[1991](../../../notes/1991_two_differential_estimates_for_well_conditioned_projection_directions.md#code) 允许先用锚点方程给线性系数选中心，再把修正后的一个量放入编码。
 
 若从多维相邻缺口接手，先看 [1987](../../../notes/1987_at_most_two_chains_of_projection_rows_after_omitting_three_coordinates.md#main) 的两条链。只要能再分开三个梯度列，少投影三维时就能读回一行的绝对量级。论证用 [1984](../../../notes/1984_a_finite_list_from_a_small_logarithmic_differential.md#values) 的对数微分估计。
