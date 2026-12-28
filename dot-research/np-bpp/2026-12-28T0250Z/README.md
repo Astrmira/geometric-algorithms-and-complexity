@@ -1,0 +1,8 @@
+# Abstract B2 / NP–QP research, 2026-12-28 02:50 UTC
+
+- NAV actual all-cross triplicated 54-row arithmetic macroregion highgirth construction, true physical two-sided gap, mode-frequency graph with bounded damaged equality components, multiplicity collapse and exact degree markers, blind local GF3 table and contradictory-key count. Independently Graph §§1–5 and C7 §§4–6 PASS. Structured constructed pair YES< b/4, NO>3b/4 observed contradiction keys; no supplied region partition/table, no new raw stock numerical run, no arbitrary B2/source solver.
+- C4 same-size paired bases for arbitrary verified connected simple 3-edge-connected cubic bipartite Γ, greedy disjoint 2-stars all-word NO, analytic ranklight loggirth good-event extension e≤floor(log2L/16) with measured Fourier multicharacter bounds and inherited moment expectation. Independent Graph & NAV PASS. Independently rerun same N150 base controls and synthetic e3/e4 arithmetic stress (not real lift), exact mask/UP. No unconditional acceptance/NP inclusion.
+- C7 true J1 guard finite-radius Boolean unit propagation and box LP L1 robust recovery by small-set layer cake, no observed consistency or rank premise under supplied predicted guard chart with stated local corruption. J small may be incompatible with earlier large-J raw semantic parser, no simultaneous theorem. Proof peer pending.
+- Graph true all-word overfull quadratic provider/density and right-inverse gauge certificate using exact rational orientation/LP and actual Fano finite table. Improved overlap/disjoint bounds honestly no superiority to best local known charge, no new stock or generic gap.
+
+No universal B2 QP or NP containment proof.

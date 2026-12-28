@@ -1,0 +1,101 @@
+{
+  "yes": {
+    "t": 10,
+    "no": false,
+    "greedyGroups": 0,
+    "allWordNonexactLower": 0,
+    "N": 150,
+    "d": 31,
+    "activeRank": 11,
+    "distinctActive": 30,
+    "privateAxes": 20,
+    "hist": {
+      "1": 20,
+      "2": 40,
+      "5": 10
+    },
+    "heavy": 10,
+    "heavyWeight": 50,
+    "exactYES": true,
+    "UPContradiction": false,
+    "UPRounds": 0,
+    "cutChecks": 465,
+    "synthetic": [
+      {
+        "e": 3,
+        "L": 1024,
+        "Q": 8,
+        "heavy": 80,
+        "stabilizer": 8,
+        "maxCharacterBiasNumerator": 8,
+        "checks": 1050,
+        "branches": 7,
+        "minWrongAliasWeightLower": 76712,
+        "total": 153600
+      },
+      {
+        "e": 4,
+        "L": 4096,
+        "Q": 16,
+        "heavy": 160,
+        "stabilizer": 16,
+        "maxCharacterBiasNumerator": 16,
+        "checks": 2250,
+        "branches": 15,
+        "minWrongAliasWeightLower": 307120,
+        "total": 614400
+      }
+    ]
+  },
+  "no": {
+    "t": 10,
+    "no": true,
+    "greedyGroups": 5,
+    "allWordNonexactLower": 5,
+    "N": 150,
+    "d": 21,
+    "activeRank": 11,
+    "distinctActive": 30,
+    "privateAxes": 10,
+    "hist": {
+      "1": 20,
+      "2": 5,
+      "3": 5,
+      "4": 15,
+      "5": 5,
+      "20": 1
+    },
+    "heavy": 1,
+    "heavyWeight": 20,
+    "exactYES": false,
+    "UPContradiction": true,
+    "UPRounds": 1,
+    "cutChecks": 465,
+    "synthetic": [
+      {
+        "e": 3,
+        "L": 1024,
+        "Q": 8,
+        "heavy": 8,
+        "stabilizer": 8,
+        "maxCharacterBiasNumerator": 8,
+        "checks": 1050,
+        "branches": 7,
+        "minWrongAliasWeightLower": 76712,
+        "total": 153600
+      },
+      {
+        "e": 4,
+        "L": 4096,
+        "Q": 16,
+        "heavy": 16,
+        "stabilizer": 16,
+        "maxCharacterBiasNumerator": 16,
+        "checks": 2250,
+        "branches": 15,
+        "minWrongAliasWeightLower": 307120,
+        "total": 614400
+      }
+    ]
+  }
+}
