@@ -1,0 +1,7 @@
+# NP/B2 research batch 1600 — December 28, 2026 UTC
+
+- B4: rigorous restricted correlated owner-row equality-forest low-degree squared-law barrier, via independent switch cubes of linear dimension through every tuple and real-nullity physical near-tuple minority/majority injection. Includes bounded product weights. Root reproduced all abstract controls, including 602-row caterpillar dimension 150. A method boundary only, not an algorithm lower bound.
+- C4/NAV: mechanically classify tags for single-forbidden affine rank-one/two events, exact ordinary 2SAT acquisition. Independent conceptual audit; root reran literal JS (4369 small direct, 282692 signs, 4473924 permutation-expanded, 7200 larger checks). Conditional local algebraic recognition does not guarantee universal tags on general B2.
+- C7: self-contained root-policy full quadratic expectation via binary Gauss and exact syndrome DP or Fourier rank damping (4^b exceptional-group FPT). Conditional expectation given verified quadratic activations and sign law. Uniform nonzero projective modes of dimension >=3 have additive polynomial quadratic oracle independent of polar rank. Root newly reproduced 320 projective-mode controls (133 rank >=8, max rank 12); rank-one ternary controls in previous batch. There is no generic low initial mean and no universal quadratic closure claim.
+
+No raw inventory in this batch. No general NP containment; exact NO is not fixed-gap NO.
