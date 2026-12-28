@@ -1,0 +1,23 @@
+# Global iterative Moore charge for explicit twin bit pins (scope correction)
+
+Scope: refinement of the earlier direct twin-pair elimination/high-girth boundary. This extends the one-pass twin count to a bound on iterated EXPLICIT BIT PIN EVENTS (and their direct rank drops in the recognizing chart) on one unchanged original actual physical incidence. It does NOT bound total rank reduction of combined methods, cross-field transfer, or elimination after changing the inventory. Independent C3 and B4 conceptual FULL PASS. No raw data.
+
+Let the fixed original proper cubic physical inventory have N actual material IDs and Berge girth g>=3. At any stage take a verified affine or normalized real chart satisfying its actual row equations, and group exact identical material readout functions. A pair profile of distinct labels u,w means precisely identical occurrence multiplicity vectors across the ORIGINAL row owners; both occur exactly once in every row touching either. The actual material classes A_u,A_w form the vertex shores of a cubic bipartite graph with each such original row an edge. Every vertex has degree3, giving |A_u|=|A_w|; parallel edges would be physical Berge2, and ordinary cycles supply actual Berge cycles. Therefore the graph has girth at least g and
+
+    |A_u|=|A_w| >= m_g/2,
+
+where m_(2s)=2(2^s−1), m_(2s+1)=3·2^s−2 is the elementary cubic Moore count from the earlier note. Crucially this argument remains valid AFTER ANY recharting: it uses exact current alias labels but the same original actual row incidences. No assumption that alias memberships persist across charts.
+
+Suppose one now explicitly pins a NONCONSTANT current twin label u to one binary value (or its normalized real value). Every actual material in A_u is thereby fixed to the corresponding bit within the current chart. Retain those fixed physical IDs as explicit pins in every subsequent chart, even across different fields if using a cross-field pipeline. A later nonconstant label cannot contain any of those fixed physical IDs: its actual readout would then be constant by the retained pin, contradiction. Thus the sets of actual IDs newly fixed by distinct nonconstant twin-label pin events are pairwise disjoint, including events across arbitrary many rounds. Every such set has cardinal at least m_g/2 independently of when it arose.
+
+Consequently the TOTAL NUMBER of nonconstant twin-label bit pin events across all rounds satisfies
+
+    number of such events <= 2N/m_g.
+
+This includes existence-preserving lex partner pins from descending pair swaps, and all-target zero pins on a verified non-descending pair when their premise holds. If both labels of a twin pair are pinned, charge each nonconstant chosen label separately; they have disjoint material classes. Simultaneous equations may be dependent or force other labels constant, which only decreases future event counts. Already constant labels supply no strict pin rank (a contradictory requested pin is an immediate rejection, not a successful rank-drop event).
+
+Each event is a single affine readout equation in the CURRENT recognizing chart, so the sum of its direct rank contributions in that chart is at most one, and the sum of all such direct label-pin rank contributions across arbitrary rounds is at most 2N/m_g. This sharpens the previous one-pass statement for the narrow case of iterated explicit pins. However if pins for all actual IDs of this label are transferred into a DIFFERENT field chart which did not share that alias relation, they can yield many independent equations there; this extra cross-field rank drop is not bounded by the one-per-label rank count. Similarly any additional Booleanity/Macaulay/other necessary closure rank changes, indirect symmetry deductions, or explicit projection/deletion algorithms are outside this direct accounting. If one changes the actual inventory or pays/deletes rows for future twin-profile recognition, the cubic bipartite Moore argument need no longer apply.
+
+For g=Theta(log N), m_g grows as a polynomial power of N, so this is a sublinear power bound on the number of direct twin bit-pin events even over all iterations on the fixed highgirth physical inventory. It does not prove that the overall remaining rank is large or small: other structural methods may dominate. The boundary is merely that this particular explicit twin pin mechanism cannot alone make arbitrarily many independent direct reductions on such a fixed inventory.
+
+Independent C3 and B4 conceptual FULL PASS including recharted alias class size, disjoint newly-fixed original physical IDs, and cross-field rank-transfer caveat. Parent approved. No raw data accessed.
