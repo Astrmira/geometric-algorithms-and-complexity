@@ -153,7 +153,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "paired_strips_and_frequency_bands",
          "transverse_line_matrices_and_real_frames",
          "long_rows_covers_and_local_real_readouts",
-         "short_relations_and_projective_parameters")
+         "short_relations_and_projective_parameters",
+         "angular_blocks_and_six_step_walks")
 
 
 def main():

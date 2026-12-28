@@ -37,6 +37,8 @@ $$
 
 **固定个参数时可以同时精确化。** [1893](../../notes/1893_constant_seeds_for_interpolation_of_arbitrary_fixed_arity_on_long_rows.md#main) 用重复组交点与整行插值从常数个起点读出大量标号。[1894](../../notes/1894_simultaneous_elimination_of_private_real_variables_with_fixed_common_parameters.md#main) 的消元精度与子句数无关。[1895](../../notes/1895_few_common_real_parameters_cannot_recover_superquadratically_many_early_labels.md#main) 据此排除以固定个实参数将早段任一侧 $m^{2+\epsilon}$ 个标号读到 $e^{-m^\delta}$ 精度的低复杂度公式。[1896](../../notes/1896_iterated_interpolation_from_small_polynomial_values_with_multiple_roots_and_degree_drops.md#root)–[1898](../../notes/1898_power_losses_for_row_specific_real_parameters_normalized_residuals_and_cross_ratios.md#main) 推出在 $3/2$ 假设下，同行横坐标或共点斜率的任意定长元组，满足短整数关系的比例至多为 $m^{-\sigma}$。可逐元组换方程，逐行换实参数。这里 $\delta>0$ 任意固定，精度与实际后段最小宽度无关。一般构型中是否必有足够多这样的关系仍未知。
 
+**从六步闭游走到多项式精度。** [1899](../../notes/1899_a_sixth_singular_moment_bound_for_strip_incidences_with_spaced_stars.md#split) 按斜率差选分段长度，归一化关联矩阵的六次奇异值矩至多 $O(|E|m^{-4}\log^3(2m))$，这里使用早段的间距和共度界。[1900](../../notes/1900_three_rounds_from_any_superquadratic_set_of_known_labels_reach_the_full_exponent.md#main) 选出一张子图，从任意 $m^{2+\epsilon}$ 个同侧标号经三轮两邻居运算到达对侧 $m^{3-o(1)}$ 个标号。[1901](../../notes/1901_polynomial_precision_for_fixed_degree_and_polynomially_bounded_coefficients.md#main) 因而可在固定次数、系数为多项式大小时，将上段所有检验的精度放宽到 $m^{-C}$。仍需强迫关系出现。
+
 ## 其他维数和受限模型
 
 [三维](../results.md#r06w)和[六维起](../results.md#r06u)给出一般上界，[五维](../results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](../results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](../results.md#r06e)的等价性只用于指定五维测试。[排列耦合](../results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。
