@@ -1,0 +1,7 @@
+# Abstract B2 / NP–QP research, 2026-12-28 02:55 UTC
+
+- C3 deterministic digitwise cyclic 3-power rank-preserving girth amplifier for **exact** native YES/NO, analytic polynomial size from lowgirth to logarithmic girth, and transfer of graphic column/readout and augmented regular structural classes. Full NAV mathematical audit PASS; second review requested. Root independent fixed NO N6→N162 rank162, girth≥8 and YES N9→N729 rank728, girth≥12 all true rows. Controls doubling, stronger tripling argument analytic. Explicit NOT fixedgap transfer, NOT actual highwidth cover-minor guarantee, NOT NP hardness or NP QP from this alone. See separate jittered exact-vs-gap counter.
+- B4 arbitrary binary path optional/required matching gadget, surviving line hubs h yield 2^h poly conditional exact weighted factor kernel; even triple plane ports and actual arbitrary mixed-parity binary path controls. Independent local table and 4 actual cubic replay controls rerun exact; soft true count-one Q3,W142 not legal D. Known matching/tree elimination credited; not existing giant N40320 solver rerun or generic highgirth. C4 local gadget scope review PASS, full C3 requested.
+- Graph actual overfull quadratic Witt row-space compression with characteristic-two radical/forest rank method boundaries, strict Fano local actual parity subset minimum support4 instead of full row rank5, author finite256×128 controls. No improvement claimed over local global defect charge, no generic highgirth.
+
+Universal fixedgap B2 QP and both NP containment targets remain unproved.
