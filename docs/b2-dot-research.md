@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 323 批次、4417 个批次文件（另有两份历史索引/说明），约 42.58 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 327 批次、4488 个批次文件（另有两份历史索引/说明），约 43.11 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -353,3 +353,5 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 **12:55–13:10 UTC：** 通用实际秩二三态分支 3^{⌊d_R/2⌋} 的精确算法（仍非准多项式）；盲局部因子预测的实际三模式障碍；目标无关部分种子与连续近整数能量间隙；真实 affine 相位势函数的整体漂移、零余项单位字典精确直和分类；语义支撑单边骨架、正则线态实数 TU、加权稀疏端口拟阵配对以及子模全局抵消与局部 LP。均为有明确假设或实际验证的结论，无普适 NP 准多项式/BPP 证明。见 [1255Z](../dot-research/np-bpp/2026-12-28T1255Z/README.md) · [1300Z](../dot-research/np-bpp/2026-12-28T1300Z/README.md) · [1305Z](../dot-research/np-bpp/2026-12-28T1305Z/README.md) · [1310Z](../dot-research/np-bpp/2026-12-28T1310Z/README.md)。
 
 - 1315–1330 UTC：真实线态拟阵分支宽度的二值接口、测量格/紧框架割线 LP、单位均匀 Fourier 律严格分类、非 Fano 膨胀器反例与正指标面板逃逸、限定 SOS 迁移、双拟阵簇交及固定间隙保重量舍入（D≤3E）。均为具有限定前提或有限核验的证据；未取得普适准多项式/BPP 证明。见 [1315Z](../dot-research/np-bpp/2026-12-28T1315Z/README.md) · [1320Z](../dot-research/np-bpp/2026-12-28T1320Z/README.md) · [1325Z](../dot-research/np-bpp/2026-12-28T1325Z/README.md) · [1330Z](../dot-research/np-bpp/2026-12-28T1330Z/README.md)。
+
+- 1335–1350 UTC：固定间隙分数能量界、测量有效宽度的条件多项式算法、单侧高斯支撑宽度求解、局部宽度和跨行付费补偿、加权超边树分解、真实 N40320 重复商空间的负对照（原始 LP 超时，16 个半整数支撑点径向停滞，付费分解和投影排序未超过此前 D72）。条件与范围分别记录，不构成普适 NP 准多项式/BPP 证明。见 [1335Z](../dot-research/np-bpp/2026-12-28T1335Z/README.md) · [1340Z](../dot-research/np-bpp/2026-12-28T1340Z/README.md) · [1345Z](../dot-research/np-bpp/2026-12-28T1345Z/README.md) · [1350Z](../dot-research/np-bpp/2026-12-28T1350Z/README.md)。
