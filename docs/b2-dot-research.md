@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 208 批次、2955 个批次文件（另有两份历史索引/说明），约 30.56 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 210 批次、2985 个批次文件（另有两份历史索引/说明），约 30.81 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -252,3 +252,8 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - C3 奇宽精确秩 lift 的局部化直和，实仿射与 2-primary、SOS/SA exact-one 次数保持投影/提升以及给定 mod4 行计数的零和解与真实纤维可选位。C7独立审核通过，条件输入是已知行计数轮廓，非无约束轮廓搜索。独立补充真环形短围长 N21/63/105 全实秩、GF2 核3/7/11，旧 K7 det576，后续饱和核安全混域图表定理正在整理，非本批声明。[证明](../dot-research/np-bpp/2026-12-28T0325Z/proofs/c3-native-actual-odd-width-full-iid-exact-rank-localization-two-primary-true-real-affine-weighted-LP-degree-preserving-SOS-SA-prescribed-mod4-row-count-zero-sum-pin-decoder-proof-20261228.md)。
 - Graph 实际已测 raw 商常值物理词的精确合法重量上限奇偶优化，带两个整数资源的匹配/Pfaffian 插值和同一随机标记回填；N45 完整商词262144 对照，W15 D4；任意合法真最优2，严格不能等同。[证明](../dot-research/np-bpp/2026-12-28T0330Z/proofs/graph-audit-raw-actual-quotient-constant-legal-capped-parity-two-resource-perfect-matching-bivariate-Pfaffian-exact-one-sided-backfill-proof-20261228.md)。
 - B4 实际加权三标签以上表示容量 pin，严格真立方短围长载体，密度/成对折叠未固定中心而容量能固定，根实际控制均精确，C3/C7独立审计通过。C4 E相位仿射族横跨限制；真实 Fano/AB 配对 YES／NO 基底任意词 Q charge 及继承 ranklight 高围长分析，待审。NAV 精确构造逆解析的 blind legal near 源译码及非严格改进回填 Hamming 界独立C3审计通过，非初始近词获取。状态专属标记F5构造（C3后两节审计）限定既有高围长非局部可解源像。C7稀种子实局部响应参数归一化的 guard LP 误差深度无关，NAV 独立审计；绝对端口规模和最终 source gap 耦合未闭合。
+
+### 03:35–03:45 UTC: 跨域核、类型反演与局部近似
+- C3 整数饱和核/实际 Bockstein 半行，将二元精确合法候选安全限制在真实可提升的空间；K7 核维数6→0，旧固定 NO 控制。不能作为通用小核保证。
+- NAV 九倍 simple-cloud 的完整类型还原，N2709 固定复算所有细纤维。双向硬 SOS/SA 指标约束证书给出定量次数转移，C7 独立通过；不含软间隙或一般算法。
+- B4 保护重法向近词控制 N3171/8253/20391；C4 终端缺陷权重修补 N3540；均复算原矩阵，仍缺通用误差界。Graph 完整混合 A/B 细纤维和两 N45 真物理 packing；独立验证不存在精确覆盖，限制为特定结构的基底重复词。全部证据见 [0335Z](../dot-research/np-bpp/2026-12-28T0335Z/README.md) 与 [0345Z](../dot-research/np-bpp/2026-12-28T0345Z/README.md)。
