@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 08:20 UTC
+
+Nine evidence files. C3 polynomial iterative full integer lattice saturation target intersection, strict same-cone rank6→4→NO, and growing Fano fan invariant canonical fixedpoint NO; root independent 32768 phase witnesses and 1,048,576 exact logical target checks. B4 direct expected owner risk LP with uniform bare-box obstruction (root replay exact); NAV graphic matroid parity forest and occurrence-excess Euler bound; C7 blind full-real private slack bipartite parser; Graph partial rounded Gram column recovery plus no-metric-search BC sparse integer basis criterion. These are individually scoped. No universal NP inclusion.

@@ -1,0 +1,33 @@
+# Any actual integral normal basis gives a mechanical BC-shaped partial near solver (no metric search)
+
+Companion to actual real-normal integer evaluation character, verified Cartan partial coroot descent and actual real pair-patch compiler. New: choose ANY integral lattice basis by HNF, exact characterization of good roots under orthogonal metric as BC-shaped sparse integer coordinates, direct centered character rounding (even no descent). Native pair-patch ALL connected positive source graphs pass after blind anchor recovery, even those excluded from unit metrics by OCT≥2. No generic HNF/other basis sparsity or arbitrary NP inclusion.
+
+## 1. Actual integral basis, exact good shape classification
+
+Actual full real affine chart x_i=1/3+φ(n_i) over rational normals spanning dimension d. L=Σ_i Z n_i, obtain any integral lattice basis B (integer HNF after common denominator, previous proof), with normal coordinates c_i=B^{-1} n_i∈Z^d. They generate ALL Z^d integrally (definition of basis, not merely rationals). Equip this basis with orthogonal metric2I (actual normal-space matrix 2B^{-T}B^{-1}). For a nonzero normal with coordinate c, Cartan coroot pairs integrally with every actual generator iff 2 c·c_i /||c||² integer for every actual i, equivalent to vector 2c/||c||²∈Z^d because actual c_i generate full coordinate lattice. This equivalence uses integral basis, not arbitrary real free coordinates.
+
+Write c=g u, g=positive gcd of integer coordinates, u primitive gcd1. Condition 2c/||c||²=(2/(g||u||²))u integral iff positive integer g||u||² divides2 (Bezout gcd1). Thus exact good shapes are precisely
+
+    ±e_j,
+    ±e_j±e_k (j≠k, signs arbitrary),
+    ±2 e_j.
+
+These are nonreduced BC_d root shapes (unit coordinate short, two-coordinate, and doubled coordinate long). No actual metric candidate search needed, any chosen lattice basis produces this exact measured good set. Bad shapes are all others. Basis change unimodular can alter measured support; no general sparsity guarantee for HNF or reduction method. Zero normal implies integer/Boolean infeasibility as earlier.
+
+Basis-invariant quick necessary divisibility: actual exact word has integral dual evaluation ψ(n_i)=3x_i−1∈{-1,2}. If g_i=gcd coordinates in ANY L basis (max integer divisor of n_i in L) exceeds2, impossible, true exact NO; if g_i=2, that actual bit forced1 (only divisible allowed value2). These are genuine affine lattice necessary tests, not generic small rank or sufficient Boolean. Integer character consistency alone may not notice g_i=4 requiring impossible exact value. No claim reach full closure by these tests.
+
+## 2. Direct centered character rounding (even no metric descent)
+
+Solve exact GF3 system c_i·z=−1 for every actual normal, equivalently integer affine feasibility by prior normal lattice character theorem. Inconsistent ⇒ exact NO on original stock. If feasible, choose centered representative p_j∈{-1,0,1} of each coordinate z_j. Define all actual integer readouts y_i=(1+c_i·p)/3; integral by residues, actual A y=1 by full real chart (p additive on L). For any good BC shape, c_i·p lies in [-2,2]; residue−1 implies exactly −1 or2, hence y_i true Boolean. This is direct proof, no coroot descent, root classification, or graph representation needed. It holds also when other coordinates dense/large and bad.
+
+Keep every already Boolean readout (including bad if happens Boolean), clamp remaining to 0/1. Actual rows not touching changed readouts remain exact onehot, so Q≤R where R=#actual touched rows, measured and no more than rows touching bad shapes initially. Legal trim as preceding: if W≤N/3 D≤Q, else remove Δ=W−N/3 with 3Δ=−q0+q2+2q3, D_after≤q0+q2+3Δ=2(q2+q3)≤2Q. Thus verified legal D≤2R. If all shapes good, exact Boolean construction. If original promise exact YES vs all-legal D≥εN NO and measured R<εN/2, verified near word distinguishes promised YES. If R large, no conclusion; integer feasible alone not sufficient on arbitrary coordinate shapes. All arithmetic polynomial, no generic good coverage or NP inclusion.
+
+Optional near improvement when measured small support: uniform actual GF3 affine character law on solution space of C^T z=−1. For each actual row, event that at least one of its centered evaluations nonboolean depends only on union of their nonzero lattice-coordinate supports. If measured union ≤s, enumerate all 3^s residue patterns, compute probability under partial character evidence by exact GF3 rank consistency, so exact conditional expectation of total marked rows; choose character parameters by usual deterministic CE. This obtains R≤initial expected marked rows, not necessarily all bad rows, then physical clamp/trim. Standard CE credited; no arbitrary small support or expectation assumed. Direct any-character construction remains valid without this optional work.
+
+## 3. All connected positive pair-patch source graphs pass via actual anchors
+
+Previous native proper cubic pair-patch compiler produces full REAL chart of ANY connected simple positive pair-source H: independent input normals and mates −e_i−e_j, actual physical copies determined, no extra real private axes. Actual input normal basis is an INTEGRAL basis of L (every actual mate integer combo, input normals themselves actual). Hence all normal shapes ±single or ±two, orthogonal metric passes full Cartan (unequal lengths), direct centered χ rounding exact. This works even n≥9 and H with OCT≥2, which previous theorem proved admits NO integral UNIT root metric: unequal-length BC metric bypasses precisely that method obstruction. No contradiction with unit ADE classification.
+
+Blind acquisition on these actual pair-patch chart families: exact signed normal triple dictionary parser identifies anchor classes up to leaf-mate swaps, sign orientation gauge along recovered H checked (true chart passes); chosen anchors independent integral basis because every remaining mate is exact ± sum of its two anchors and all labels copies. Thus all shapes good in this basis, candidate mechanically verified and direct residue rounding returns exact. No need bipartite H or D/E embedding. Includes strict C5 D and exclusive E8 M8 as alternative unequal metric (unit type exclusions remain valid in their own scope). Pair-source exact YES is easy; new point full native actual real chart and general no-metric-search criterion. No highgirth repeat claim (GF2 may extra); no new physical stock.
+
+No universal existence of a sparse integral normal basis, generic root metric or arbitrary NP inclusion. This is a fully mechanical measured partial solver and additional exact lattice divisibility filter.
