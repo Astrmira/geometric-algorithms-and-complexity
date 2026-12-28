@@ -1,0 +1,221 @@
+{
+  "stats": [
+    {
+      "n": 1,
+      "caseCount": 3,
+      "subsetTests": 4,
+      "strongCount": 4,
+      "unbalanced": 0,
+      "acqTests": 4
+    },
+    {
+      "n": 2,
+      "caseCount": 45,
+      "subsetTests": 108,
+      "strongCount": 108,
+      "unbalanced": 0,
+      "acqTests": 93
+    },
+    {
+      "n": 3,
+      "caseCount": 4455,
+      "subsetTests": 23112,
+      "strongCount": 22604,
+      "unbalanced": 508,
+      "acqTests": 14040
+    }
+  ],
+  "bad": [],
+  "examples": [
+    {
+      "m": 1,
+      "strong": true,
+      "n": 4,
+      "feasible": 8,
+      "pin0Balanced": true,
+      "pin1Balanced": true,
+      "bothHitVarsPerDisjointTriangle": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "m": 2,
+      "strong": true,
+      "n": 7,
+      "feasible": 32,
+      "pin0Balanced": true,
+      "pin1Balanced": true,
+      "bothHitVarsPerDisjointTriangle": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          4,
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "m": 3,
+      "strong": true,
+      "n": 10,
+      "feasible": 128,
+      "pin0Balanced": true,
+      "pin1Balanced": true,
+      "bothHitVarsPerDisjointTriangle": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          4,
+          5,
+          6
+        ],
+        [
+          0,
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    {
+      "m": 4,
+      "strong": true,
+      "n": 13,
+      "feasible": 512,
+      "pin0Balanced": true,
+      "pin1Balanced": true,
+      "bothHitVarsPerDisjointTriangle": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          4,
+          5,
+          6
+        ],
+        [
+          0,
+          7,
+          8,
+          9
+        ],
+        [
+          0,
+          10,
+          11,
+          12
+        ]
+      ]
+    },
+    {
+      "m": 1,
+      "strong": false,
+      "n": 4,
+      "feasible": 12,
+      "pin0Balanced": false,
+      "pin1Balanced": true,
+      "bothHitVarsPerDisjointTriangle": [
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "m": 2,
+      "strong": false,
+      "n": 7,
+      "feasible": 80,
+      "pin0Balanced": false,
+      "pin1Balanced": true,
+      "bothHitVarsPerDisjointTriangle": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "m": 3,
+      "strong": false,
+      "n": 10,
+      "feasible": 576,
+      "pin0Balanced": false,
+      "pin1Balanced": true,
+      "bothHitVarsPerDisjointTriangle": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    {
+      "m": 4,
+      "strong": false,
+      "n": 13,
+      "feasible": 4352,
+      "pin0Balanced": false,
+      "pin1Balanced": true,
+      "bothHitVarsPerDisjointTriangle": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          7,
+          8,
+          9
+        ],
+        [
+          10,
+          11,
+          12
+        ]
+      ]
+    }
+  ]
+}
