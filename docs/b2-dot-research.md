@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 303 批次、4169 个批次文件（另有两份历史索引/说明），约 40.65 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 307 批次、4217 个批次文件（另有两份历史索引/说明），约 40.98 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -343,3 +343,5 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 **11:10–11:30 UTC 新增：** 固定奇素域射影字典及付费行获取，GF2/GF3 同时确定性五幂高围长精确提升与实数重复核、受保护素数幂局部化 Smith 因子及重复右端整数可解性；特征整除宽度时的幂零链环指数／仿射一致性权衡及实际第一接缝拟阵交最优取向；正锥／严格符号区域／多数所有者 DAG 及可验证区间、网络路径三相合法舍入；核投影等价分区、有效平均谱秩网格和局部标记联合尾部／因子DP；GF8、GF128 三块最低二次语义秩和其他受限构造边界；真实双／三不交精确词和供给奇字的最优不交 MaxCut 响应。见 [1110Z](../dot-research/np-bpp/2026-12-28T1110Z/README.md) · [1115Z](../dot-research/np-bpp/2026-12-28T1115Z/README.md) · [1120Z](../dot-research/np-bpp/2026-12-28T1120Z/README.md) · [1125Z](../dot-research/np-bpp/2026-12-28T1125Z/README.md) · [1130Z](../dot-research/np-bpp/2026-12-28T1130Z/README.md)。均为经过验证的精确结构/方法边界或条件算法；无对一般 NP 的已证明准多项式或 BPP 上界。
 
 **11:35–11:50 UTC：** 实际双域秩差与全仿射饱和 Fourier 标签（逻辑有限复算）、受测实际锚点整数格和 TU/双模结构、零风险支持两仿射片分解（固定短围长物理复算）、正交核投影三组锚点盲获取与部分第三组的有理 Krylov 唯一性、带权近图拟阵抽取和稠密二次近似。均为条件结构或有限复算；不构成普适准多项式或 BPP 上界。见 [1135Z](../dot-research/np-bpp/2026-12-28T1135Z/README.md) · [1140Z](../dot-research/np-bpp/2026-12-28T1140Z/README.md) · [1145Z](../dot-research/np-bpp/2026-12-28T1145Z/README.md) · [1150Z](../dot-research/np-bpp/2026-12-28T1150Z/README.md)。
+
+**11:55–12:10 UTC：** TU 三相整数分解、付费材料回填及真实固定间隙 base 对照；普通仿射计数和二次特征计数下的支持集最细分解与对数 guard；最优秩密度抽样、跨域桥接、局部锚点子模切分及层次分区；非正交秩二平面提取、近似正交局部性障碍的逃逸；带权稠密/低宽/条件分隔混合后端。条件与适用范围见各批次。仍无普适 NP 准多项式或 BPP 证明。见 [1155Z](../dot-research/np-bpp/2026-12-28T1155Z/README.md) · [1200Z](../dot-research/np-bpp/2026-12-28T1200Z/README.md) · [1205Z](../dot-research/np-bpp/2026-12-28T1205Z/README.md) · [1210Z](../dot-research/np-bpp/2026-12-28T1210Z/README.md)。
