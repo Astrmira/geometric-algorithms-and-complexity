@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 269 批次、3783 个批次文件（另有两份历史索引/说明），约 37.79 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 277 批次、3852 个批次文件（另有两份历史索引/说明），约 38.33 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -328,3 +328,6 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 
 ### 08:55 UTC 更新
 联合根度量与熵查询的任意子空间条件 QP 完全取得及实际初始任意 SPD 失败族；同一剪切族由可验证二值等价安全重参数化并机械取得 type-A 度量。进一步六模式 simplex 的真实核心31条投影根线超 rank5 有限根系最大25，真实目标张满原始仿射空间（必要 force pins 后），从而排除任意后续全目标仿射收缩与初始联合比较器，非求解器下界。实核未知非坐标平面打击可由实际随机二元查询机械取得，真实 pair-plane 族的最优打击数等价坐标顶点覆盖。原生全局锚点图拟阵奇偶匹配、残余一元权重DP和固定间隙常数宽度矛盾分支（仍为亚指数）；真实三坏边 odd 输入的 GF2 激活 2SAT 参数化。离散 q-bank、局部 Lyapunov LP、加权核投影/Cartan 高围长 Moore 支持界。实际整数风险联合格证书、非坐标 real plane bank 整数 residue tree-cut 交集DP、树源尖锐三分之一近恢复/反馈行调制。参阅 [0830Z](../dot-research/np-bpp/2026-12-28T0830Z/README.md)、[0835Z](../dot-research/np-bpp/2026-12-28T0835Z/README.md)、[0840Z](../dot-research/np-bpp/2026-12-28T0840Z/README.md)、[0845Z](../dot-research/np-bpp/2026-12-28T0845Z/README.md)、[0850Z](../dot-research/np-bpp/2026-12-28T0850Z/README.md)、[0855Z](../dot-research/np-bpp/2026-12-28T0855Z/README.md)。全称 NP 准多项式或 BPP 尚未证明。
+
+### 09:35 UTC 更新
+实际二次布尔系统的低混合控制秩收缩：给定足够大共同各向同性低控制子空间后，固定 guard、左核投影使剩余系统仍为二次、准确非线性回填；加权 shrunk-subspace 矩阵单位张量及 ITCS2017 Cor8(2) 在 GF2 原域的确定性取证，精确低控制结构的多项式条件取得，需各递归节点均保证比较器。全实际低控制与全有效二次关系空间的反例；存在保持型仿射/多项式开关收缩（非全目标保留）和独立 guard 导数空间压缩，原生实际秩1方向全局最大银行多项式拟阵交取得，K333 真实 YES 链秩1银行为零且全目标仿射张满。GF2 局部秩连通修正采用单选行秩增长种子闭包（不依赖实际支持大小）和坏类型分解；原始合法近字常数缺陷仍可线性远。伴随 *-代数正交最佳框架含特征2自伴幂等提升（有效商分解 Las Vegas），加权 shrunk filtration 分离；真实整数解 residue/Gram 能量最优 DP 及严格条件支持秩缩减。参阅 [0900Z](../dot-research/np-bpp/2026-12-28T0900Z/README.md)、[0905Z](../dot-research/np-bpp/2026-12-28T0905Z/README.md)、[0910Z](../dot-research/np-bpp/2026-12-28T0910Z/README.md)、[0915Z](../dot-research/np-bpp/2026-12-28T0915Z/README.md)、[0920Z](../dot-research/np-bpp/2026-12-28T0920Z/README.md)、[0925Z](../dot-research/np-bpp/2026-12-28T0925Z/README.md)、[0930Z](../dot-research/np-bpp/2026-12-28T0930Z/README.md)、[0935Z](../dot-research/np-bpp/2026-12-28T0935Z/README.md)。均为限定证明；全称 NP 准多项式或 BPP 仍未证明。
