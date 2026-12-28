@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 08:25 UTC
+
+Five evidence files. C3 shifted-character target lattice saturation, quadratic Fano modulo3 contradiction recovering its previous fixed point (root exhaustive independent control); C4–Graph–C3 unified submodular paid metric vs entropy query dichotomy (C3 and Graph independent PASS); C7 blind arbitrary-conflict private-slack class majority repair without nearest optimum; Graph full Cartan lattice equivalence/partial modulo2 motif budget and actual real-lattice GF3 ternary-Fourier exact conditional expectation. All conditions and root-vs-global-gap scopes explicit; no universal NP inclusion.
