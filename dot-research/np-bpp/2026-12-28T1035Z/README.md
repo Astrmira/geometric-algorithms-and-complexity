@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 10:35 UTC
+
+Conditional B2 mathematics: native constant-full-rank shared-bank anchor tuple cancellation (independent audit PASS), abstract bounded-generator derivative alphabet extension and strict unrestricted counterexample, degree-independent existence version; actual bipartite three-edge-cut relative Rado support criterion; quadratic-character nonlinear control and strict native finite uniform-CE failure (root replay); exact discrepancy convex minimal-face rank restoration with rational optimization oracle and actual AND control. No universal favorable bank, no general solver lower or NP inclusion, no new sampled high-girth stock.
