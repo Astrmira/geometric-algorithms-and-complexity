@@ -1,0 +1,171 @@
+{
+  "rows": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8
+    ],
+    [
+      0,
+      3,
+      6
+    ],
+    [
+      1,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      8
+    ],
+    [
+      0,
+      4,
+      8
+    ],
+    [
+      1,
+      5,
+      6
+    ],
+    [
+      2,
+      3,
+      7
+    ]
+  ],
+  "controls": [
+    {
+      "name": "rank1 exact anchor Gram",
+      "R": "0",
+      "Lbest": "0",
+      "positiveCenteredDiagonals": 0,
+      "e1": "0",
+      "e2": "0",
+      "weightedLeakSum": "0",
+      "anchorPartner": null,
+      "selectedLeak": "0",
+      "fallbackZeroProjections": [],
+      "events": 1,
+      "states": [
+        0
+      ],
+      "B": 0,
+      "preW": 3,
+      "trim": 0,
+      "W": 3,
+      "D": 0,
+      "selected": [
+        0,
+        5,
+        7
+      ],
+      "rank1": true
+    },
+    {
+      "name": "rank2 exact two-true-word Gram",
+      "R": "0",
+      "Lbest": "0",
+      "positiveCenteredDiagonals": 6,
+      "e1": "6",
+      "e2": "0",
+      "weightedLeakSum": "0",
+      "anchorPartner": 0,
+      "selectedLeak": "0",
+      "fallbackZeroProjections": [],
+      "events": 2,
+      "states": [
+        0,
+        0
+      ],
+      "B": 0,
+      "preW": 3,
+      "trim": 0,
+      "W": 3,
+      "D": 0,
+      "selected": [
+        0,
+        5,
+        7
+      ],
+      "rank1": false
+    },
+    {
+      "name": "synthetic eps1/100 identity perturbation",
+      "R": "9/25",
+      "Lbest": "1097/10000",
+      "positiveCenteredDiagonals": 9,
+      "e1": "60597/10000",
+      "e2": "328797/500000",
+      "weightedLeakSum": "328797/250000",
+      "anchorPartner": 0,
+      "selectedLeak": "199/1250",
+      "fallbackZeroProjections": [],
+      "events": 2,
+      "states": [
+        0,
+        0
+      ],
+      "B": 0,
+      "preW": 3,
+      "trim": 0,
+      "W": 3,
+      "D": 0,
+      "selected": [
+        0,
+        5,
+        7
+      ],
+      "rank1": false
+    },
+    {
+      "name": "synthetic identity zero-projection fallback",
+      "R": "36",
+      "Lbest": "8",
+      "positiveCenteredDiagonals": 9,
+      "e1": "9",
+      "e2": "36",
+      "weightedLeakSum": "72",
+      "anchorPartner": 0,
+      "selectedLeak": "8",
+      "fallbackZeroProjections": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "events": 2,
+      "states": [
+        9,
+        9
+      ],
+      "B": 9,
+      "preW": 9,
+      "trim": 6,
+      "W": 3,
+      "D": 2,
+      "selected": [
+        6,
+        7,
+        8
+      ],
+      "rank1": false
+    }
+  ]
+}
