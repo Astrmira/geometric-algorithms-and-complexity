@@ -1,0 +1,156 @@
+{
+  "stat": {
+    "cases": 512,
+    "blocks": 1414,
+    "cutFactorTests": 7516,
+    "zeroFreeBlocks": 618,
+    "projectedFiberEmpty": 57,
+    "projectedFiberExact2CNF": 1326,
+    "projectedFiberNon2CNF": 31,
+    "activeProjectionPinTests": 2160,
+    "unionWordsChecked": 2356,
+    "allBlocksAbsorbed": 428,
+    "globalLocalWordsChecked": 3741,
+    "uniformConditionTests": 5801,
+    "conditionFibers": 12799,
+    "strongConditionTrue": 5685,
+    "strongConditionFalse": 116
+  },
+  "menuStats": {
+    "cases": 256,
+    "closureNo": 45,
+    "feasible": 150,
+    "blocks": 1053,
+    "menus": 1053,
+    "menuStates": 1701,
+    "observedWords": 1711,
+    "globalOriginalWords": 319,
+    "replacementChecks": 319,
+    "globalComparisons": 211,
+    "cutRankChecks": 1053,
+    "strictCompression": 8
+  },
+  "strict": {
+    "connected": [
+      {
+        "h": 1,
+        "privateRank": 2,
+        "affineNullity": 3,
+        "activeStates": 4,
+        "chainWords": 4,
+        "uniformPinRank": 1
+      },
+      {
+        "h": 2,
+        "privateRank": 3,
+        "affineNullity": 4,
+        "activeStates": 4,
+        "chainWords": 8,
+        "uniformPinRank": 1
+      },
+      {
+        "h": 3,
+        "privateRank": 4,
+        "affineNullity": 5,
+        "activeStates": 4,
+        "chainWords": 16,
+        "uniformPinRank": 1
+      },
+      {
+        "h": 4,
+        "privateRank": 5,
+        "affineNullity": 6,
+        "activeStates": 4,
+        "chainWords": 32,
+        "uniformPinRank": 1
+      },
+      {
+        "h": 5,
+        "privateRank": 6,
+        "affineNullity": 7,
+        "activeStates": 4,
+        "chainWords": 64,
+        "uniformPinRank": 1
+      },
+      {
+        "h": 6,
+        "privateRank": 7,
+        "affineNullity": 8,
+        "activeStates": 4,
+        "chainWords": 128,
+        "uniformPinRank": 1
+      }
+    ],
+    "cross": {
+      "eachOddFiber": 4,
+      "allNineCrossConflicts": 0,
+      "eightCrossConflicts": 1,
+      "uniqueWord": 9
+    },
+    "menuPath": [
+      {
+        "m": 2,
+        "h": 1,
+        "rawWords": 32,
+        "menuWords": 2,
+        "maxMenu": 2
+      },
+      {
+        "m": 2,
+        "h": 2,
+        "rawWords": 128,
+        "menuWords": 2,
+        "maxMenu": 2
+      },
+      {
+        "m": 2,
+        "h": 3,
+        "rawWords": 512,
+        "menuWords": 2,
+        "maxMenu": 2
+      },
+      {
+        "m": 3,
+        "h": 1,
+        "rawWords": 128,
+        "menuWords": 4,
+        "maxMenu": 4
+      },
+      {
+        "m": 3,
+        "h": 2,
+        "rawWords": 1024,
+        "menuWords": 4,
+        "maxMenu": 4
+      },
+      {
+        "m": 3,
+        "h": 3,
+        "rawWords": 8192,
+        "menuWords": 4,
+        "maxMenu": 4
+      },
+      {
+        "m": 4,
+        "h": 1,
+        "rawWords": 512,
+        "menuWords": 8,
+        "maxMenu": 4
+      },
+      {
+        "m": 4,
+        "h": 2,
+        "rawWords": 8192,
+        "menuWords": 8,
+        "maxMenu": 4
+      },
+      {
+        "m": 4,
+        "h": 3,
+        "rawWords": 131072,
+        "menuWords": 8,
+        "maxMenu": 4
+      }
+    ]
+  }
+}
