@@ -1,0 +1,226 @@
+{
+  "high": [
+    {
+      "k": 2,
+      "n": 14,
+      "m": 3,
+      "minPolarRank": 8,
+      "maxPolarRank": 12,
+      "ranks": [
+        8,
+        8,
+        12
+      ],
+      "full": true,
+      "rank": 2,
+      "rounds": [
+        {
+          "orthogonalDim": 14,
+          "increment": 1
+        },
+        {
+          "orthogonalDim": 13,
+          "increment": 2
+        }
+      ],
+      "tests": 79,
+      "V": [
+        "3",
+        "192"
+      ],
+      "increments": [
+        1,
+        2
+      ]
+    },
+    {
+      "k": 3,
+      "n": 44,
+      "m": 7,
+      "minPolarRank": 16,
+      "maxPolarRank": 44,
+      "ranks": [
+        16,
+        16,
+        28,
+        16,
+        28,
+        28,
+        44
+      ],
+      "full": true,
+      "rank": 3,
+      "rounds": [
+        {
+          "orthogonalDim": 44,
+          "increment": 1
+        },
+        {
+          "orthogonalDim": 43,
+          "increment": 2
+        },
+        {
+          "orthogonalDim": 42,
+          "increment": 4
+        }
+      ],
+      "tests": 1341,
+      "V": [
+        "3",
+        "49152",
+        "805306368"
+      ],
+      "increments": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "k": 4,
+      "n": 106,
+      "m": 13,
+      "minPolarRank": 28,
+      "maxPolarRank": 104,
+      "ranks": [
+        28,
+        28,
+        52,
+        28,
+        52,
+        52,
+        80,
+        28,
+        52,
+        52,
+        80,
+        52,
+        80,
+        80,
+        104
+      ],
+      "full": true,
+      "rank": 4,
+      "rounds": [
+        {
+          "orthogonalDim": 106,
+          "increment": 1
+        },
+        {
+          "orthogonalDim": 105,
+          "increment": 2
+        },
+        {
+          "orthogonalDim": 104,
+          "increment": 4
+        },
+        {
+          "orthogonalDim": 103,
+          "increment": 8
+        }
+      ],
+      "tests": 11522,
+      "V": [
+        "3",
+        "201326592",
+        "13510798882111488",
+        "906694364710971881029632"
+      ],
+      "increments": [
+        1,
+        2,
+        4,
+        8
+      ]
+    }
+  ],
+  "lowRankAllTargets": {
+    "k": 8,
+    "minimumRank": 2,
+    "full": true,
+    "rank": 8,
+    "rounds": [
+      {
+        "orthogonalDim": 16,
+        "increment": 1
+      },
+      {
+        "orthogonalDim": 15,
+        "increment": 2
+      },
+      {
+        "orthogonalDim": 14,
+        "increment": 4
+      },
+      {
+        "orthogonalDim": 13,
+        "increment": 8
+      },
+      {
+        "orthogonalDim": 12,
+        "increment": 16
+      },
+      {
+        "orthogonalDim": 11,
+        "increment": 32
+      },
+      {
+        "orthogonalDim": 10,
+        "increment": 64
+      },
+      {
+        "orthogonalDim": 9,
+        "increment": 128
+      }
+    ],
+    "tests": 332,
+    "V": [
+      "3",
+      "12",
+      "48",
+      "192",
+      "768",
+      "3072",
+      "12288",
+      "49152"
+    ],
+    "increments": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "strictStall": {
+    "full": false,
+    "rank": 1,
+    "lambda": 2,
+    "polarRank": 2,
+    "orthogonalCodim": 2,
+    "rounds": [
+      {
+        "orthogonalDim": 3,
+        "increment": 1
+      }
+    ],
+    "tests": 5,
+    "V": [
+      "3"
+    ],
+    "increments": [
+      1
+    ],
+    "actualImage": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "targetOutsideSlice": 2,
+    "witness": 5
+  }
+}
