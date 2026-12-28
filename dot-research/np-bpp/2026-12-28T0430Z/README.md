@@ -1,0 +1,11 @@
+# B2/NP research — 0430Z
+
+**New exact randomized FPT for verified mixed A/B BASE.** Color-coded determinant partition sums use a functional pseudoforest per permutation; full legal base parity optimum in 2^{O(k0 log(k0+1))}poly(N), solely singleton matching deficiency, no middle rank/separator condition. Three-role colors give best gain with ≤p merges in 2^{O(p log(p+1))}poly(N). B4 independently reviewed §§1–5, root independently reviewed all and checked four fixed dense field determinant-sum vs pseudoforest DP cases (384 unicyclic terms in last case), separate from author actual N45 and analytic logical N135 controls, three-role replay. No universal small k0/p, no arbitrary lifted legal optimum. Generic NP/QP/BPP remains unproved.
+
+- Prior Graph middle-rank tensor linkage algorithm and fixed controls archived as separate earlier approach (now subsumed under stronger determinant-sum parameter algorithm).
+- NAV strong common idempotent fractional-polymorphism backdoor via Helly witness/core, fixed finite actual language and measured backdoor; weighted pay vs exact branch distinguished. NAV heterogeneous forbidden-slice capacity transport weighted sink/paid retained-source exact, near bound through actual STAR canonical energy, conditional only.
+- C4 true closed parity coordinate pin components, balanced measured recursive separator, linked wire rank density/SFM conditional acquisition, no universal small rank. C7 actual semantic real center LP certifies fourvalue guard roles and all uncertain row endpoints; root reviewed proof. Small Q under noisy pins not proved. True exact complete pins gives LP singleton.
+- C3 exact α-expansion v2 only (corrected fixed local row); root replay matches all 436 finite properties and six exact mincut/brute checks, energy10→4→0; NAV independently proof §§1–4 PASS. Actual finite overwrite/lattice premise, not arbitrary language.
+- B4 real-stable/negative correlation affine support and legal near-method boundaries; root exact finite control rerun matches 307 affine4 charts,4913 row grid, fixed N9 actual. No generic randomized algorithm lower.
+
+Author proofs and fixed replay evidence, separate abstract and independent controls. No new sampled raw inventory.
