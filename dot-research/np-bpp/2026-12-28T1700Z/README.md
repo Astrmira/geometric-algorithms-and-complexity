@@ -1,0 +1,9 @@
+# 2026-12-28 research batch 1700
+
+**Primary actual source diagnostic.** Two fixed n120/m200 ordinary degree-five signed sources. Unique degree≤2 literal activation fits rigorously refuted for all240 GF3 and239/240 GF2 activations, independently verified original clause counts, one exact pure seed survivor. Going directly to bad-owner indicators does not rescue the approach: all83 negative row Boolean indicators refuted in both fields; last3 apparently constant-zero fits disproved by directed proof actual witnesses (2/9/2 nodes), independently verified signed rows. This is a strong boundary for literal quadratic charts on these two inputs, not a lower bound on alternate state features or general algorithms. Explicit source provenance, acquisition and independent certificate scripts, samples/actual witnesses retained. Synchronized-support-bank subspace conditional acquisition exact pure strict controls included.
+
+- Any-field raw row schedule: deterministic exact bound 3^{d_R/2} poly on a solvable real affine chart with terminal independent signed classes, improves prior 2^{d_R} constant exponent only, not QP. Exact finite GF2/3/5/7/Q, cheap rejection and cross-field mode pruning, balanced actual matroid component recursion, typed-lift scope conditional.
+- Connected nonsymmetric parallel odd-chain private/external affine dominance and far-core support collapse, strict actual objective preserving controls. Surface full rank-three span modulator with all-anchor criterion gap and paid homology ordinary-cycle support union (near D2 on growing chain, not exact in selected coset). No generic favorable raw face.
+- Coupled shared packet global overlap-syndrome adaptive risk: exact physical D0 strict canonical fixed N840 controls beyond reference residual fills, genuine coupled moment checks and honest cap failure. No raw high-girth or universal mean/rank guarantee.
+
+No generic NP containment. Add-only evidence; no existing index modification.

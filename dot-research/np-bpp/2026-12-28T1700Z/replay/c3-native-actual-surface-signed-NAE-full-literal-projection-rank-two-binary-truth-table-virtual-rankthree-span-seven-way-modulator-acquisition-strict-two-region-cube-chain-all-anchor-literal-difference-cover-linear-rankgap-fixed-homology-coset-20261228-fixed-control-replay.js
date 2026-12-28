@@ -1,0 +1,38 @@
+// Predeclared complete 56 unlabeled cube U-matching partitions and strict mixed-surface chains m=1..4.
+const result=(function(){
+const ok=(b,m)=>{if(!b)throw Error(m)},bit=i=>1n<<BigInt(i),mask=a=>a.reduce((x,i)=>x^bit(i),0n),bv=(x,i)=>Number((x>>BigInt(i))&1n),par=x=>{let b=0;while(x){b^=1;x&=x-1n}return b};
+function rank(vs){let P=new Map;for(let x of vs)while(x){let k=x.toString(2).length-1;if(P.has(k))x^=P.get(k);else{P.set(k,x);break}}return P.size}
+function rawKernel(rows,n){let A=rows.slice(),piv=[],k=0;for(let j=0;j<n;j++){let z=k;while(z<A.length&&!(A[z]&bit(j)))z++;if(z===A.length)continue;[A[k],A[z]]=[A[z],A[k]];for(let i=0;i<A.length;i++)if(i!==k&&(A[i]&bit(j)))A[i]^=A[k];piv.push(j);k++}
+ let P=new Set(piv),V=[];for(let j=0;j<n;j++)if(!P.has(j)){let v=bit(j);for(let i=0;i<k;i++)if(A[i]&bit(j))v^=bit(piv[i]);V.push(v)}return {V,A,piv}}
+function finish(W,E){let a=Array.from({length:2*W},()=>[]),U=Array.from({length:W},()=>[]);for(let e of E){a[e.l].push(e.id);a[W+e.r].push(e.id);U[e.u].push(e.id)}ok(a.concat(U).every(x=>x.length===3),'degree');ok(a.every(q=>new Set(q.map(i=>E[i].c)).size===3),'factor');ok(U.every(q=>new Set(q.map(i=>E[i].l)).size===3&&new Set(q.map(i=>E[i].r)).size===3),'proper U');ok(new Set(E.map(e=>e.l+','+e.r)).size===E.length,'simple');let seen=new Set([0]),Q=[0];for(let v of Q)for(let i of a[v]){let e=E[i],w=v===e.l?W+e.r:e.l;if(!seen.has(w)){seen.add(w);Q.push(w)}}ok(seen.size===2*W,'connected');return {W,E,a,U,rows:a.concat(U).map(mask)}}
+function surface(G){const types=[[0,1],[0,2],[1,2]],nodes=[],corners=Array.from({length:2*G.W},()=>Array(3));for(let [ti,[p,q]]of types.entries()){let seen=new Set;for(let v=0;v<2*G.W;v++)if(!seen.has(v)){let vs=[v],es=new Set;seen.add(v);let j=nodes.length;for(let x of vs){corners[x][ti]=j;for(let i of G.a[x])if(G.E[i].c===p||G.E[i].c===q){es.add(i);let e=G.E[i],y=x===e.l?G.W+e.r:e.l;if(!seen.has(y)){seen.add(y);vs.push(y)}}}ok(es.size===vs.length,'pair link cycle');nodes.push({ti,vs,es:[...es],col:mask([...es])})}}
+ let ends=[];for(let e of G.E){let ts=types.flatMap((q,j)=>q.includes(e.c)?[j]:[]),u=corners[e.l][ts[0]],v=corners[e.l][ts[1]];ok(u===corners[G.W+e.r][ts[0]]&&v===corners[G.W+e.r][ts[1]]&&u!==v,'side gluing');ends.push([u,v]);}
+ for(let v=0;v<corners.length;v++){let C=corners[v];ok(new Set(C).size===3,'triangle corners');for(let e of G.a[v])ok(ends[e].every(x=>C.includes(x)),'triangle boundary');for(let node of nodes)ok(!par(node.col&mask(G.a[v])),'coboundary even')}
+ let n=nodes.length,cols=nodes.map(x=>x.col);ok(rank(cols)===n-1,'connected coboundary rank');for(let j=0;j<n;j++)ok(cols[j]===mask(ends.flatMap((e,i)=>e.includes(j)?[i]:[])),'edge incidence coboundary');return {nodes,cols,types,corners,ends,genus:(G.W-n+2)/2}}
+function turnNormal(G,t){let L=G.a.slice(0,G.W),ref=L.map(q=>q.find(e=>G.E[e].c===t)),inv=[];for(let i of ref)inv[G.E[i].r]=G.E[i].l;let c=(t+1)%3,arc=L.map(q=>q.find(e=>G.E[e].c===c)),pred=[];for(let v=0;v<G.W;v++)pred[inv[G.E[arc[v]].r]]=v;return Array.from({length:G.W},(_,v)=>bit(arc[v])^bit(arc[pred[v]]))}
+
+let E0=[],U0=[[0,3,7],[1,6,9],[2,5,10],[4,8,11]],u0=[];U0.forEach((q,j)=>q.forEach(i=>u0[i]=j));for(let l=0;l<4;l++)for(let c=0;c<3;c++)E0.push({id:E0.length,l,r:(l+c+1)%4,c,u:u0[E0.length]});
+function stock(m){let p=2*m,E=[];for(let h=0;h<p;h++)for(let e of E0)E.push({id:E.length,l:e.l+4*h,r:e.r+4*h,c:e.c,u:e.u+4*h,local:e.id});for(let h=0;h+1<p;h++){let q=h%m,a,b;if(h===m-1){a=E[12*h+10];b=E[12*(h+1)+1]}else if(q%2===0){a=E[12*h+9];b=E[12*(h+1)+3]}else{a=E[12*h+11];b=E[12*(h+1)+5]}ok(a.c===b.c,'connector color');[a.r,b.r]=[b.r,a.r]}return finish(4*p,E)}
+function quot(vs){let P=new Map;for(let x of vs)while(x){let k=x.toString(2).length-1;if(P.has(k))x^=P.get(k);else{P.set(k,x);break}}return x=>{for(let k of [...P.keys()].sort((a,b)=>b-a))if(x&bit(k))x^=P.get(k);return x}}
+function span(a){let s=[0n];for(let x of a){if(!s.includes(x))s=s.concat(s.map(y=>x^y))}return s}
+function boundary(G,S,es){let x=0n;for(let i of es){let [a,b]=S.ends[i];x^=bit(a)^bit(b)}return x}
+function zWord(S,z,N){return S.cols.reduce((x,v,i)=>x^(bv(z,i)?v:0n),(1n<<BigInt(N))-1n)}
+function exact(G,x){return G.a.concat(G.U).every(q=>q.reduce((s,i)=>s+bv(x,i),0)===1)}
+let controls=[],checks={anchors:0,rank3Triangles:0,allTriangleRankTests:0,strictIndependentPlanes:0,pinnedTruthChecks:0,exactPhaseWords:0,physicalTargetChecks:0};
+for(let m=1;m<=6;m++){let G=stock(m),S=surface(G),p=2*m,N=G.E.length,q=S.nodes.length, A=[],B=[],C=[],D=[];for(let h=0;h<p;h++){let [a,b,d]=S.corners[4*h],c=S.corners[4*h+1][1];A.push(a);B.push(b);C.push(c);D.push(d);ok(new Set([a,b,c,d]).size===4,'local nodes')}
+ ok(C.slice(0,m).every(c=>c===C[0])&&C.slice(m).every(c=>c===C[m])&&C[0]!==C[m],'two global C');ok(new Set(B).size===p,'local B');ok(new Set(A.concat(D)).size===p,'A/D group count');ok(q===2*p+2,'surface vertices');let U=G.U.map(es=>boundary(G,S,es));for(let h=0;h<p;h++)for(let i=0;i<4;i++)ok(U[4*h+i]===(bit(A[h])^bit(B[h])^bit(C[h])^bit(D[h])),'U all4');
+ let K=rawKernel(G.rows,N),hDim=rank(S.cols.concat(K.V))-rank(S.cols),minLower=Infinity,maxRank=0,minRank3=Infinity,phaseD=null,exactCount=0,coverTrial=null;
+ let zTarget=[...new Set(A.concat(B))].reduce((x,i)=>x|bit(i),0n);ok(exact(G,zWord(S,zTarget,N)),'explicit physical target');checks.physicalTargetChecks++;
+ for(let anchor=0;anchor<q;anchor++){checks.anchors++;let F=rawKernel(U.concat([bit(anchor)]),q),d=F.V.length;phaseD=d;ok(d===p+1,'phase rank');let normals=Array.from({length:q},(_,v)=>F.V.reduce((x,z,i)=>x^(bv(z,v)?bit(i):0n),0n)),H=[normals[C[0]],normals[C[m]]],hr=rank(H),R=quot(H),rank3=0;maxRank=Math.max(maxRank,hr);
+ let chosen=[];for(let tri of S.corners){let ns=tri.map(v=>normals[v]),rd=rank(ns);checks.allTriangleRankTests++;if(rd===3){rank3++;checks.rank3Triangles++;ok(hr+3-rank(H.concat(ns))>=1,'whole literal cover')}let rs=ns.map(R);ok(rank(rs)<=2,'binary after virtual pins');let inds=[],cur=[];for(let j=0;j<3;j++)if(rank(cur.concat(rs[j]))>cur.length){cur.push(rs[j]);inds.push(j)}chosen.push({tri,inds,table:new Map})}
+ minRank3=Math.min(minRank3,rank3);
+ let best=0;for(let reg=0;reg<2;reg++){let c=normals[C[reg*m]];if(!c)continue;let qc=quot([c]),spanUsed=[],cnt=0;for(let h=reg*m;h<(reg+1)*m;h++){let a=normals[A[h]],b=normals[B[h]],d=normals[D[h]],ns=[a,b,d];if(rank(ns)!==3||a^b^d^c)continue;let allowed=ns.concat([a^b,b^d,d^a]);ok(!allowed.includes(c),'virtual not literal/pair');let ps=[qc(a),qc(d)];ok(allowed.every(x=>qc(x)!==0n),'nonzero quotient hits');if(rank(spanUsed.concat(ps))===spanUsed.length+2){spanUsed.push(...ps);cnt++}}
+ best=Math.max(best,cnt)}
+ minLower=Math.min(minLower,best);checks.strictIndependentPlanes+=best;
+ for(let x=0n;x<(1n<<BigInt(d));x++){let z=F.V.reduce((s,v,i)=>s^(bv(x,i)?v:0n),0n),pin=bv(z,C[0])+2*bv(z,C[m]);let all=true;for(let {tri,inds,table}of chosen){let vals=tri.map(v=>bv(z,v)),good=!(vals[0]===vals[1]&&vals[1]===vals[2]);all&&=good;let key=pin+4*inds.reduce((s,j,i)=>s+(vals[j]<<i),0);if(table.has(key))ok(table.get(key)===good,'truth table exact');else table.set(key,good);checks.pinnedTruthChecks++}
+ if(anchor===0){ok(all===exact(G,zWord(S,z,N)),'actual NAE target');exactCount+=+all;checks.exactPhaseWords++}}
+ }
+ controls.push({m,blocks:p,N,genus:S.genus,rawDim:K.V.length,rawHomologyDimension:hDim,fixedCosetPhaseDimension:phaseD,anchors:q,minimumRestrictedRankCoverLower:minLower,maximumWholeSpanCoverRank:maxRank,minimumActiveRank3Triangles:minRank3,exactInZeroCoset:exactCount})
+}
+return {checks,controls};
+})();text(result);store("surface_virtual_result",result);

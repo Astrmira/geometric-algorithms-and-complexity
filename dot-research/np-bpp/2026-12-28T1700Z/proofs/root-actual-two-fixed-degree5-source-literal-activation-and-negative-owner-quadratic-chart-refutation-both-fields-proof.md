@@ -1,0 +1,46 @@
+# Mechanical activation-chart boundary on two fixed ordinary degree-five source controls
+
+Root independent actual source diagnostic, motivated by C7's verified mixed quadratic fixed-profile and proposed acyclic/limited-block universal derivation ranking. These are two ordinary n120,m200 signed OR3 controls with fixed provenance, not arbitrary input lower bounds or high-girth B2 raw stocks. The result falsifies **literal activation function degree≤2** for almost all variables on these actual legal least-policy charts. It does not falsify alternative nonlinear reparameterizations, proof-directed separation, support certificates, low-degree derived witnesses, or all algorithms.
+
+## Exact chart semantics and unique fitting
+
+Gauge for each material uses minority sign (tie sign1). A three-positive source row contributes a legal one-of-three primitive policy seed. A two-positive source row contributes a legal binary child choice: if its negative tail selected, the chosen positive head activates. A one-positive row contributes binary Horn rule if both negative tails selected. All-negative rows are actual bad-owner predicates. Positive occurrence count≤2 in these fixed degree-five sources, hence ≤2 activation triggers per variable, but entire least closure may have cycles and high degree.
+
+For every policy set all root choices then repeatedly apply all selected child/Horn triggers until least fixedpoint. Every sampled word is checked on every original signed OR3 clause; all violated original clauses are exactly the negative-row violations. On the full legal product, reduced GF2 polynomial degree≤2 uses constant, singleton local indicators (two if ternary), and pair products across distinct groups. Values at base all-zero modes, all single nonzero group edits, and all two-group edits uniquely determine all coefficients by finite differences; pair edits naturally cover all local option values. GF3 **total** degree≤2 uses binary exponents≤1 and ternary exponents≤2; singleton values uniquely fix linear/square terms, then pair residual for modes a,c must equal ac times residual at (1,1) (mod3). If violated, exact degree≤2 GF3 representation impossible. A sample differing from the uniquely fitted function likewise proves no degree≤2 representation for that variable over that field. This is a certificate of nonexistence of a low-degree *literal* chart, not merely a failed model fit. Surviving samples alone do not prove exactness.
+
+## Fixed inputs and independent diagnostics
+
+The input JSON preserves exact previously archived normalized source path/blob hash. Re-generate gauge and actual legal mode chart from original clauses, no hidden source decomposition.
+
+| seed | roots / child groups | potential actual negative rows | variables topological from activation dependency graph (upper closure enables all options) | base + all single/pair edits | actual additional policies | GF2 refuted | GF3 refuted |
+|---|---|---:|---:|---:|---:|---:|---:|
+|20261228|12 / 64|48|0|3905|512|120/120|120/120|
+|20261227|10 / 55|35|1|2841|512|119/120|120/120|
+
+All 120 variables upper-reachable on both, so the topological lack is not a trivial unreachable seed issue. First stage exact measured support truth tables on DAG portion has 0 and1 variables, no all-known bad row. Main fit acquisition never assumes acyclic; it samples original least closure directly, fits all 120 activation candidates shared samples. GF3 pair test refutes87 and99 outright; all remaining33 and21 disagree with independent legal sampled policies. GF2 all base/single/pair edit coefficients uniquely fixed, 120 and119 disagree with at least one recorded real legal policy. The sole remaining GF2 survivor in second seed is variable76 with exactly two primitive seed triggers, group2 mode1 and group7 mode0; no child/Horn head. Its OR is exactly quadratic in indicator coordinates; measured upper-model/ranked-derivation and direct 9 local modes prove exactness, not just surviving sample. It is not sufficient to provide even one fully charted actual negative owner in either source.
+
+Independent second implementation uses BigInt synchronous Horn propagation, independently reconstructs all actual finite-difference and reduced GF3 pair identities, verifies each recorded per-variable refuting witness, verifies every evaluated original signed row. Seed28: 3923 distinct actual policies /784600 signed original clause checks. Seed27: 2844 policies /568800 original clause checks. Total 1,353,400 independent original clause checks. Exact counts and all refutation sample and pair identities retained, not selected ex post. Sole surviving pure seed truth table [1,1,1,0,1,0,0,1,0] for the recorded group enumeration, verified from actual primitive triggers. No other degree2 chart survives. Acquisition code uses asynchronous least closure; verifier synchronous and directly checks finite-difference witness algebra rather than fitting again.
+
+## Consequence and limitation
+
+C7's deterministic exact few mixed quadratic profile oracle is valid for verified explicit degree2 profiles. These fixed ordinary controls show that using that oracle on all literal activation functions directly is not generally justified by source degree5 or by arbitrary Horn least policy. The vast majority of actual activation functions here have higher degree in BOTH fields, well before end-to-end satisfaction. An acyclic exact chart recognition routine cannot help when dependency is cyclic except for certified constants/seeds or structural block ranking. Even a higher-degree perfect-closure candidate is not automatically a proof of least: a Horn self-justifying fixed point can exceed least. Future methods need reparameterization, safe symbolic proof-directed boxes, actual profile separation for high-degree Horn under measured search cap, or a different certificate/summarization; this negative result is not a general NP algorithm lower bound.
+
+Replay:
+```
+node replay/root-actual-activation-dependency-diagnostic.js data/actual-degree5-sources.json
+node replay/root-actual-quadratic-fit-acquisition.js data/actual-degree5-sources.json
+node replay/root-actual-quadratic-fit-independent-refutation-verify.js data/actual-degree5-sources.json data/actual-quadratic-fit-results.json
+```
+
+## Direct fitting of actual bad-owner indicators, followed by proof-directed refutation
+
+A potentially easier chart than every literal activation is the actual negative-owner violation function q_r(policy)=AND of its three least-closure active material values. Reuse the same legal base/single/pair edits and 512 policies, fitting q_r directly over GF2 and reduced total degree2 GF3. Verify all original signed rows at every evaluated policy. Seed20261228 has48 negative owners:45 refuted in both fields by pair/sample witnesses, three survivors (original zero-indexed rows97,137,149) all have uniquely fitted constant zero function in both fields; no sample violation. Seed20261227 has35 negative owners: all35 refuted in both fields by exact pair/sample witness. Fit replay checked 883400+670600=1,554,000 original clauses. Independent BigInt synchronous witness verifier checked 883400+570000=1,453,400 original signed clauses and independently verified all refuting algebra, plus that the three surviving candidates' complete degree2 coefficient supports are empty (constant zero), not just an approximately small fitted coefficient.
+
+For the remaining three use proof-directed actual upper Horn boxes, not assuming a quadratic owner. Each policy box gives set of allowed modes for each group. Upper least closure allows all those options; store actual first derivation of each reached material, with earlier predecessor activations. Recursively collect a DAG proof of all three materials of target owner and its policy-demand map. If no conflicting demanded modes, choose policy satisfying demands and verify original least closure/negative owner. If conflict, branch on singleton choices of one conflicting group, covering the box exactly. Unreachable owner is safely excluded; capped exhaustion otherwise UNKNOWN (never say NO solely due to cap). This ordinary mathematical proof search finds actual independent legal bad witnesses in 2,9,2 visited boxes for owners97,137,149 respectively. Verified independently by synchronous original signed clause evaluation (200 each, all600): owner97 policy violates rows79,97; owner137 violates1,60,79,137,188; owner149 violates52,149,178,188. Thus each constant-zero fit is false in both fields. No solution reconstruction beyond current exact user-authorized synthetic input. Every one of the 83 actual bad-owner Boolean functions is now rigorously refuted as degree≤2 in both coefficient fields on these two actual full legal policy charts. This stronger negative refutes the direct owner-indicator bypass on these cases, but says nothing universal about derived quadratic features, piecewise charts, proof-directed verification, or the full NP target.
+
+Additional replay scripts:
+```
+node replay/root-actual-bad-owner-quadratic-fit.js data/actual-degree5-sources.json
+node replay/root-actual-bad-owner-quadratic-independent-verify.js data/actual-degree5-sources.json data/actual-bad-owner-fit-results.json
+node replay/root-actual-constant-owner-proof-search.js data/actual-degree5-sources.json
+```
