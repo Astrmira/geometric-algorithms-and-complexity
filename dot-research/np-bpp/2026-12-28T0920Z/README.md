@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 09:20 UTC
+
+Ten evidence files. B4 complete pair-core joint energy width-one bypass; Graph–C7 exact seeded GF2 singleton rank-growth FPT correction-bank acquisition and deterministic bad-type covering, overlap/near corollaries; NAV direct actual arbitrary anchor-bit shallow branch and strict joint minimum ambiguity vs balancing barrier (both peer audits); C4 reference-free polar adjoint *-algebra center and exact decomposition on measured singular bank; C3 derivative-image direct sum commuting switch banks; C7 actual supplied legal affine correction including two-rail strict; root independent NC-rank tensor-padding small exact control from actual watchdog. Scoped results, no universal NP inclusion.
