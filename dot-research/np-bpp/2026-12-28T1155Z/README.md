@@ -1,0 +1,3 @@
+# Research batch 2026-12-28 1155 UTC
+
+Sharp measured TU fractional-offset D≤p via constructive three-way integral decomposition; exact graphic-deletion characterization of minimum high-support objective mass and sparse/hybrid quadratic backend; hidden orthogonal core from two full and a separating partial third cross anchor (root exact abstract ten-coordinate replay); and exact projector locality obstruction quantified over arbitrary small cores on an analytically constructed native log-girth YES family. The TU bound supersedes the earlier general 10p/7 estimate for this chart class. No approximate-locality lower bound, no solver lower bound and no universal NP containment. No new sampled raw high-girth stock.
