@@ -1,0 +1,7 @@
+# NP/B2 research batch 1610 — December 28, 2026 UTC
+
+- NAV/C4/Graph: exact implicit rank-r syndrome-factor P4/P5 and wildcard preserving tag projection FPT 2^{O(r²)} poly(actual arity) via homogenizing equal column/list types with a commutative idempotent tag term, truncation and existing conservative NU4. Supports arbitrary allowed syndrome tables; includes active X. Conditional on favorable labels and rank, not a general structural guarantee. Root literal S/S5 replay passed.
+- C4/NAV: complete exact implicit factor semantic backend from discovered P4 tags via Gaussian extension oracle, guard least projection, majority 2CNF and XOR projections. Root reran literal 702 closure cases, 600 tagged banks (164 SAT 436 NO), 20,975 direct local checks, 108,960 queries, 49,696 product checks.
+- C4/NAV: arbitrary affine Boolean factor tag classification by actual column-matroid components modulo gauge; connected component kernel dimension >1 forces X. Together with the single-forbidden event classification this handles every rank<=2 allowed syndrome factor and global exact ordinary 2SAT tag acquisition. Root reran 1,130,768 small table/tag checks, 2,604 component checks, 1,600 general-affine controls, plus strict global incompatibility and forced-X controls.
+
+All are verified conditional tractable representations; no proof every B2 chart admits the required tags, low-rank factors, or a uniform solver. No raw inventory here. Exact NO is not fixed-gap NO.

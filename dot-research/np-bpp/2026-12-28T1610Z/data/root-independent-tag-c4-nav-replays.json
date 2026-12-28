@@ -1,0 +1,109 @@
+{
+  "nav": [
+    {
+      "P4": [
+        [
+          "A",
+          "M",
+          "A",
+          "A"
+        ],
+        [
+          "M",
+          "O",
+          "O",
+          "O"
+        ],
+        [
+          "A",
+          "O",
+          "M",
+          "X"
+        ],
+        [
+          "A",
+          "O",
+          "X",
+          "X"
+        ]
+      ],
+      "P5": [
+        [
+          "A",
+          "M",
+          "A",
+          "A",
+          "A"
+        ],
+        [
+          "M",
+          "O",
+          "O",
+          "O",
+          "O"
+        ],
+        [
+          "A",
+          "O",
+          "M",
+          "X",
+          "M"
+        ],
+        [
+          "A",
+          "O",
+          "X",
+          "X",
+          "X"
+        ],
+        [
+          "A",
+          "O",
+          "M",
+          "X",
+          "P"
+        ]
+      ],
+      "checks": "PASS"
+    }
+  ],
+  "c4": [
+    {
+      "file": "c4-synthetic-implicit-low-rank-affine-allowed-table-mixed-P4-closure-cancellation-Gaussian-oracle-guard-majority-XOR-semantic-backend-replay-20261228.js",
+      "result": [
+        {
+          "compressionCases": 702,
+          "violations": 520,
+          "compressionReductions": 17,
+          "taggedBanks": 600,
+          "sat": 164,
+          "unsat": 436,
+          "strictMixed": 150,
+          "oracleChecks": 20975,
+          "localQueries": 108960,
+          "guardRaises": 455,
+          "sparseClauses": 574,
+          "linearEqs": 6756,
+          "productChecks": 49696
+        }
+      ]
+    },
+    {
+      "file": "c4-synthetic-affine-factor-kernel-components-P4-tags-all-rank2-allowed-tables-exhaustive-closure-tag-CNF-strict-XOR-acquisition-replay-20261228.js",
+      "result": [
+        {
+          "banks": 176,
+          "tagChecks": 70673,
+          "tableChecks": 1130768,
+          "affineTables": 933264,
+          "forbiddenTables": 197504,
+          "componentChecks": 2604,
+          "largeGeneral": 1600,
+          "largePreserved": 1026,
+          "strictPass": 256,
+          "globalConflict": 16384
+        }
+      ]
+    }
+  ]
+}
