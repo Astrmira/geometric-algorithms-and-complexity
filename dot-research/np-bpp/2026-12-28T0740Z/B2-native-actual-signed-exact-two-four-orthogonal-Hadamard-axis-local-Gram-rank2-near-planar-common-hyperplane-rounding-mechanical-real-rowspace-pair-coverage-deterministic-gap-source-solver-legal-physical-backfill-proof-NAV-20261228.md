@@ -1,0 +1,94 @@
+# Constructive signed exact-two-of-four backend: local Gram rank-two rounding, exact rowspace pair coverage and a deterministic measured gap solver
+
+2026-12-28 NAV. Companion to the nonpermutation profile feature PSD/Hadamard equality-wire lower, actual physical positive tuple/wire compiler and 21-fold cubic occurrence cloud. Credit standard random-hyperplane rounding (Goemans–Williamson angle identity), rational weak SDP, earlier actual GF2/real profile certificates, C4/C7 local menu recourse. New specific structure: local signed exact-two-of-four Gram has three orthogonal Hadamard axes, and the smallest local axis controls true common-hyperplane repair. Actual real rowspace pair-cover acquisition guarantees this on a verified subset; in fact it gives a stronger deterministic source solver without SDP on that subset. Strict actual connected growing-rank control, no new raw stock, no generic small-coverage or NP claim.
+
+## 1. Actual source/physical cost correspondence (no parity-chart assumption)
+
+Use source vertices v whose four incident bits are x_vj, j=1..4, required to have exactly two of signed literals b_vj be 1 (sign h_vj=+1 for x, -1 for complement). Each bit may be wired by equality edges to bits of other vertices, at most d wire edges incident per bit. Wire owners are actual distinct constraints, may be parallel between tuples but no loop on identical readout. Let n tuple owners, m wire owners. Source chart/actual physical compiler is verified as in prior exact-two positive gadget: force F=0 via three exact-one rows, two 4-way onehot trees y,z, plus complement and y_j+z_j=b_j rows, optional sign complements; at most 21 logical payload rows per tuple. Each wire equality gadget own force3 and (x,c,F),(x',c,F), hence 5 logical rows, proper/fresh owners, all good if endpoints equal. Full connected proper 21-fold cubic occurrence-cloud completion with 3 payload copies and positive internal equality clouds gives actual N=21R, R exact total logical rows. This theorem is for this verified source image or actual locally verified equivalent packet system with same cost realization, not arbitrary B2 parser.
+
+For ANY true tuple-menu choice, suppose b equality wires have unequal endpoints. Set every tuple gadget to a true witness. On equal wire endpoints set c=1-x; on unequal endpoints set c=0 (one endpoint0, other1) with its true F=0,P=1. The mismatched wire then has EXACTLY ONE zero-count logical row and all other wire rows onehot, never an overfull row. Expand all clone fibers coherently, and choose each cloud pair with sum 1-minus-logical value, so every actual cloud row exact. Each zero logical row contributes three actual zero payload rows. Therefore final physical counts are exactly
+
+    q0=3b, q1=N-3b, q2=q3=0, W=N/3-b, D=3b.
+
+In particular legal WITHOUT any trim (cubic count identity). Verify final actual physical rows. If desired on a separately verified uniform typed lift with known actual deck, repeat this legal base word and multiply N,W,D by sheet count; no generic raw inverse claimed.
+
+Conversely for ANY physical word, use fixed representative clone per source bit and count actual bad rows U=q0+q2+q3. As prior physical local proof: tuple module includes its own payload and full clouds of its involved labels (row-disjoint across tuples); each wire module includes own payload and full clouds (physical row belongs to at most d wire modules for d>=1). All-good tuple forces true source menu; otherwise nearest signed exact-two pattern differs in at most2 bits. All-good wire forces its representatives equal. Hence choose true tuple states with b wire disagreements <=dU+2dU=3dU. For legal physical word U<=(3/2)D. This allword lower charge is independent of the constructive decoder and uses original physical row IDs, not an assumed global odd chart.
+
+## 2. Exact local orthogonal axes and common hyperplane rounding
+
+Consider any rational PSD Gram G of unit vectors v_vj, one per source bit. Impose linear vector equation sum_j h_vj v_vj=0 at each tuple (equivalently G times its signed row normal is zero). A true tuple assignment gives rank-one vectors (spin=2x-1) and satisfies these relations. Equality wires incur squared vector discrepancy
+
+    E(G)=sum_wire uv ||v_u-v_v||^2.
+
+For one tuple abbreviate w_i=h_i v_i, so all four w_i unit and sum zero. Define
+
+    A=(w_1+w_2)/2, B=(w_1+w_3)/2, C=(w_1+w_4)/2.
+
+Complement pair sums are negatives. Thus inner products of complementary pairs are equal, e.g. <w_1,w_2>=<w_3,w_4>, and similarly. Using sum w=0, compute <A,B> = (1+<w_1,w_2>+<w_1,w_3>+<w_2,w_3>)/4=0; cyclic analogues. So A,B,C are pairwise orthogonal and
+
+    w_1=A+B+C, w_2=A-B-C, w_3=-A+B-C, w_4=-A-B+C,
+    ||A||^2+||B||^2+||C||^2=1.
+
+The signed local 4x4 Gram eigenvalues (including zeros) are 4||A||^2,4||B||^2,4||C||^2,0: the three Hadamard coefficient columns are orthogonal of norm2. Signing individual rows/columns preserves eigenvalues. Hence its third-largest eigenvalue lambda_v is exactly 4 min(||A||^2,||B||^2,||C||^2), mechanically read from the three actual pair sums' squared norms (all rational) without numerical eigenvalues. Select corresponding pairing of complementary pairs; each desired opposite pair has squared sum lambda_v.
+
+One common isotropic normal vector g in the actual Gram representation space yields signs s_vj=sign(<g,v_vj>). Unit vectors mean zero ties probability0. For unit u,w, mismatch sign probability equals angle(u,w)/pi by rotational symmetry (including u=+/-w, endpoints exact); chord inequality angle/pi<=||u-w||/2 follows from concavity of sin on [0,pi/2]. Thus wire mismatch probability <=||v_u-v_v||/2. Opposite-pair failure probability <=||w_i+w_j||/2. If both chosen pairs opposite in signs then true exact-two signed tuple. Consequently local failure probability <=min(1,sqrt(lambda_v)). In fact if lambda_v=0, every generic hyperplane satisfies that tuple exactly, irrespective of global Gram rank. This is local rank<=2 sufficiency.
+
+Because sum signed vector projections is zero, with all projections nonzero the four signed scalar values cannot have all same sign. Thus a failed tuple sign pattern (one or three positives) repairs to a true six-state pattern by changing ONE bit, selected deterministically (e.g. smallest incident index). Each changed bit affects <=d wire equalities. For the resulting true menu choice, using linearity of expectation and Cauchy--Schwarz,
+
+    E[b] <= B(G) := (1/2) sum_wire ||v_u-v_v|| + d sum_v min(1,sqrt(lambda_v))
+                  <= (1/2) sqrt(m E(G)) + d sum_v min(1,sqrt(lambda_v)).
+
+Then actual legal physical output D=3b by Section 1. Correlations among all signs, tuple failures and repair choices need no independence. This is a conditional constructive certificate of actual near feasibility, not simply a pseudo solution or approximate local convex feasibility. On arbitrary Gram the displayed local eigenvalues can be large. For example all-plus tuple and uniform six true states Gram has diagonal1, offdiag -1/3, rank3 on its signed plane, lambda_v=4/3. Its three axes are orthogonal equal norm, and projected values with all three axis coordinates near +1 give signs (+,-,-,-), an open positive Gaussian probability. Even a connected two-identical-menu source with corresponding four bits tied by zero-cost wires admits this optimum zero-wire-energy Gram (and true exact solutions); an arbitrary optimal SDP is NOT guaranteed rank2 or exact hyperplane rounding. This is a method limitation, not source hardness.
+
+## 3. Exact mechanical pair-cover from the actual real source rows
+
+Let spin variable vector X in R^{4n}; K actual n signed tuple sum rows, W the actual m equality-wire difference rows. Compute real/rational kernel L=ker[K;W] by exact Gaussian elimination on integer entries (all +/-1). Every exact source sign word is an element of L with each coordinate +/-1.
+
+For tuple v the three possible unsigned axis-line functionals on X are a_v^{(j)} = h_v1 e_v1 + h_vj e_vj, j=2,3,4 (twice A,B,C in Section 2). For each test exact row-span membership
+
+    a_v = alpha_v K + beta_v W.
+
+Record one verified rational representation for any successful axis. Call this tuple covered, count k and u=n-k uncovered. This is entirely mechanical from actual rows, no target. A covered tuple has at least one universal sign-scaled opposite pair on L; complementary signed pair opposite follows K. Such a proof need not be a direct wire alias in this tuple. For any unit Gram satisfying K G=0 (whether or not wires vector-exact), multiply the representation by actual vectors to obtain
+
+    ||w_1+w_j||^2 <= ||beta_v||^2 E(G),
+    sum_covered lambda_v <= ||B_beta||_op^2 E(G),
+
+where B_beta contains recorded beta_v rows and the last inequality is squared Frobenius norm of B_beta applied to matrix of wire residual vectors. Exact rational upper norm bound can use Frobenius or any verified PSD bound. Therefore discovery of these rowspace certificates guarantees local small third eigenvalue mass at small wire energy, not an assumption that a supplied global Gram is planar:
+
+    B(G) <= (1/2) sqrt(m E(G))
+             + d (u + sqrt(k) ||B_beta||_op sqrt(E(G))).
+
+If exact coefficient magnitudes huge, request correspondingly tighter rational objective tolerance; finite Gaussian elimination gives polynomial BIT size of these recorded witnesses, not necessarily small absolute loads. No generic small uncovered count or norm bound.
+
+**Stronger deterministic source algorithm when this coverage is available.** Check whether any coordinate functional is identically zero on L. If so exact NO (no +/-1 source word), with Gaussian proof. Otherwise choose ONE rational vector X in L simultaneously nonzero in every coordinate, without knowing target. For basis b_0,...,b_{r-1} let X(t)=sum_i t^i b_i, each actual coordinate is a nonzero rational polynomial degree<=r-1; at most 4n(r-1) total distinct integer roots, try t=0,...,4n(r-1) and select first all-nonzero. For r=1 t=0 suffices; if r=0 zero-readout NO. Polynomial bit length/time (powers exponent<=4n, t polynomial, exact rational basis). This is elementary hyperplane avoidance, no exponential search.
+
+Take signs of X. All original equality-wire signs agree exactly (W X=0). Every covered tuple signs already valid because its two signed opposite pairs and no zeros. Every uncovered tuple signed nonzero values sum0, hence repair at most one bit to true local state (same simple rule as §2). Therefore b<=d u, and output genuine legal D=3b<=3d u. If u=0, exact YES. For given exact YES vs fixed positive-gap NO promise on this verified physical source image, if 3d u < epsilon N, this algorithm decides: coordinate-zero gives exact NO, otherwise physical output D<epsilon N hence promised YES. Outside measured condition return honest UNKNOWN or verified near value; do not assert exact YES unless D=0 or using the supplied promise. With a separately supplied exact-rank typed deck, the repeated legal word has same ratio; no source recovery assumption silently added. This direct linear kernel algorithm is stronger than the SDP in this exact-coverage case, and precise scope is important.
+
+## 4. Rational weak SDP acquisition/dual lower and measurable near certificate
+
+One can acquire a measured Gram without assuming a supplied feasible pseudo. The SDP minimizes E subject to G PSD, diag1, K G=0. It is always feasible: independent local uniform true six-state signed menus (zero mean), local Gram G_v=(4/3) I-(1/3) h_v h_v^T, block diagonal across tuples. It is PSD with kernel exactly local signed row, eigenvalue4/3 on that plane. Eliminate K by choosing three free coordinates of each tuple (fourth from signed sum); integer matrix P maps free coordinates to full and contains free coordinate identity rows. All feasible G=P H P^T with H PSD and linear diag constraints. H is its free coordinate principal submatrix, diagonals1 and entries in [-1,1]. The displayed uniform Gram corresponds to block diagonal free-coordinate H_0 with smallest eigenvalue1/3 (3x3 principal submatrix), exact rational. Thus feasible region has a known solid relative interior in the affine space of diag constraints and bounded polynomial radius.
+
+For arbitrary rational target tolerance tau>0, mix an optimizing H_* (exists by compactness) with small rational eta H_0. Objective increases by <=4m eta and PSD margin >=eta/3. A sufficiently small relative ball (e.g. Frobenius rho<=eta/6 and rho times exact rational upper objective-coefficient Frobenius norm <=tau/4) stays PSD and within objective slack. Rational elimination has polynomial bit affine coordinate transforms and radii, so standard rational ellipsoid weak optimization using exact PSD separating negative vector on failure, bisection of objective to additive tau, gives rational exactly feasible H with E<=E_*+tau in time polynomial in input and log(1/tau). This is a standard interior/slack weak SDP argument, not exact boundary SDP solving. One may independently verify returned rational PSD and exact linear constraints. Any rational dual/lower matrix certificate that E>=ell on this feasible body is exact if verified; use mathematical certificate or standard weak SDP safely rounded lower, not numerical solver precision alone.
+
+On exact YES, E_*=0 from the rank-one true spin word (tuple and equality exact). Recorded beta bank of §3 permits choosing polynomial-bit tau so its sqrt(E) term is as small as desired, when such cover exists. Direct rational kernel solver then stronger as emphasized. More generally a measured returned G itself has actual rational lambda_v via 3 pair sums; use §2 to compute a conservative rational upper bound B(G) using rational square-root upper approximations. If 3 B(G)<promised gap threshold by fixed slack, randomized legal candidate generation yields promised YES with constant probability, independently verified physical D. If no such quality and no lower, UNKNOWN. No general guarantee optimizer has small local lambda. Finite precision rounding is detailed below.
+
+For any arbitrary physical legal word, §1 produces true local tuples with b<=3dU wire disagreements. Rank-one Gram using those spin signs feasible in this SDP, E=4b<=12dU<=18dD. Therefore any exact certified ell<=E_* gives direct allword physical lower
+
+    D >= ell/(18d).
+
+This is a measured two-sided source certificate: a sufficiently large SDP lower proves physical gap; a sufficiently low measured wire energy AND local planar leakage gives actual near legal output. It does not close the possible relaxation/rounding gap of arbitrary exact-two problems.
+
+Finite precision common Gaussian: an exactly rational PSD Gram admits rational LDL^T elimination (zero pivots separate support, PSD cert checked) and its representation factor M=L sqrt(D_diag) approximated entrywise to arbitrary poly-bit tolerance. All true row norms1, rank r<=4n. Couple ideal independent standard normal vector g with rational sampled grid on [-T,T]^r: tail event <=r/T^2 by Chebyshev; round each coordinate to mesh h, giving norm error <=sqrt(r) h. Approximate each one-dimensional interval mass to total variation rho/r using elementary density integration (on bounded interval e^{-z^2/2} Taylor/rational Riemann sums to stated tolerance and normalize; T,1/h,1/rho polynomial for inverse-polynomial desired total error; no exact transcendental comparisons needed), sample rational grid masses by exact finite random draws. On bounded event, the factor/root approximation error can be made <=a in every row and the mesh error <=a. For any unit row the ideal scalar Gaussian has bounded density, hence P(|projection|<=2a)<=4a; union over 4n row signs. Choose a,rho and tail target so probability of ANY changed sign <=zeta for desired inverse-polynomial zeta. All bit/run costs polynomial (normal grid sampling expected polynomial, can cap rejection with small error). Exact sign of rational sampled projection chosen deterministically including zero. On exceptional sign event, repair nearest true tuple state (<=2 even in all-same case), so always output some legal word with b<=m. Thus expected b <=B(G)+zeta m. Take zeta small enough to absorb chosen slack. Markov on b and actual physical verification give constant success whenever 3(B+zeta m) <= one quarter promised gap threshold, polynomial independent repeats. No false YES on a promised NO (explicit actual output verification), failures/weak bound are UNKNOWN, not generic promise solution. Exact deterministic §3 does not need sampling.
+
+## 5. Strict actual connected growing-rank pair-cover control
+
+For each i=1,...,t make two tuple owners L_i,R_i with signs ++++ and ++-- on four bits respectively. Connect corresponding four bits of L_i,R_i by individually distinct true equality wire owners (a_i,b_i,c_i,d_i phases). These four wires do NOT identify any pair of distinct coordinates within either tuple. Add chain wires equating a-bit of L_i to a-bit of L_{i+1} for i<t. Connected; source bit degree in wires <=3. After equality collapse, the actual linear signed equations in each motif are
+
+    a_i+b_i+c_i+d_i=0,
+    a_i+b_i-c_i-d_i=0.
+
+Adding/subtracting yields a_i+b_i=0 and c_i+d_i=0, true rowspace axis proofs using its two tuple rows and four corresponding wire rows (in pre-collapse coordinates, correct by their verified difference rows). Thus every tuple covered despite its opposite pairs not direct wire aliases. Global real spin kernel dimension exactly t+1: one common a across chain, t independent c_i, others their negatives and R copies equal. Every coordinate nonzero as readout, generic kernel sign method gives actual exact source state for arbitrary growing t. There are 2^{t+1} true phase assignments, all explicitly backfillable. This invalidates requiring a tiny global Gram/real rank for this structural rounding success.
+
+Counts: t first tuples with 17 logical rows, t second with 19, m=4t+(t-1)=5t-1 wire owners, each 5 logical rows. R=36t+25t-5=61t-5, N=21R actual proper connected cubic. Each logical x bit at least one wire occurrence and one local tuple row, private gadget counts as prior; wires between same tuple pair are distinct owners with separate labels/rows. Full exact solver uses actual linear source chart/rowspace proofs, not stored satisfying word. This strict source family is not high-girth owner graph and no raw sample made. The earlier nonpermutation highgirth Hadamard NO calibration uses a different structural arrangement with positive PSD lower, already proved separately.
+
+Scope: conditional exact/gap solver on actual signed exact-two packet image with mechanically checked pair coverage (or measured Gram small local leakage); a real polynomial-time promise algorithm when uncovered fraction and physical backfill charges meet threshold. No general coverage theorem, no arbitrary source chart acquisition or NP inclusion. 

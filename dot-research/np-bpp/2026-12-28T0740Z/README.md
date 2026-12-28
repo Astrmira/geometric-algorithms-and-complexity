@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 07:40 UTC
+
+Nine evidence files. B4 arbitrary actual basis half-integral localization obstruction for both partition certificates, independent exact JS replay (K4/K33 all 210/5005 candidates, 141/1792 independent, 17/9 full actual banks); C4 paid row menu quotient phase CE; C7 sparse mismatch-profile adaptive cographic expectation optimization; NAV exact-two-four local Gram/real rowspace solver and dynamic coloop closure; Graph verified unit integral root metric ADE classification and near-integral rounding exact recovery (root independent proof review). Measured conditions and method obstructions, not a universal NP theorem.
