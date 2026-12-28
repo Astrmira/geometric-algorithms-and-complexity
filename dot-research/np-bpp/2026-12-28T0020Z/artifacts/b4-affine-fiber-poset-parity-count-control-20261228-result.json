@@ -1,0 +1,73 @@
+{
+  "posetStats": [
+    {
+      "n": 1,
+      "posets": 1,
+      "parityFibers": 4,
+      "safeParity": 4,
+      "countCells": 4,
+      "safeCounts": 4,
+      "cutTests": 3
+    },
+    {
+      "n": 2,
+      "posets": 3,
+      "parityFibers": 24,
+      "safeParity": 23,
+      "countCells": 39,
+      "safeCounts": 36,
+      "cutTests": 24
+    },
+    {
+      "n": 3,
+      "posets": 19,
+      "parityFibers": 304,
+      "safeParity": 263,
+      "countCells": 722,
+      "safeCounts": 586,
+      "cutTests": 380
+    },
+    {
+      "n": 4,
+      "posets": 219,
+      "parityFibers": 7008,
+      "safeParity": 5154,
+      "countCells": 22776,
+      "safeCounts": 15720,
+      "cutTests": 10512
+    }
+  ],
+  "hardStats": [
+    {
+      "n": 1,
+      "domains": 3,
+      "rankTests": 3,
+      "affineTests": 6,
+      "assumptionQueries": 18,
+      "fibers": 12,
+      "empty": 5,
+      "nonemptyBijunctive": 7
+    },
+    {
+      "n": 2,
+      "domains": 15,
+      "rankTests": 15,
+      "affineTests": 60,
+      "assumptionQueries": 540,
+      "fibers": 120,
+      "empty": 33,
+      "nonemptyBijunctive": 87
+    },
+    {
+      "n": 3,
+      "domains": 165,
+      "rankTests": 165,
+      "affineTests": 1320,
+      "assumptionQueries": 25080,
+      "fibers": 2640,
+      "empty": 365,
+      "nonemptyBijunctive": 2217
+    }
+  ],
+  "bad": []
+}
