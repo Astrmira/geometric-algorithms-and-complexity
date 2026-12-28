@@ -1,0 +1,3 @@
+# Research batch 2026-12-28 1210 UTC
+
+Nonorthogonal rank-two rich-flat basis recognition and strict escape of orthogonal locality; conditioned GH separator hybrid; hidden-core comparator local terminal SFM bicriteria; cross-field intrinsic cut correction, cheap-component greedy and pre-saturation partition ladder; quadratic-feature lifted support atoms with single quadratic counts and independently rerun finite controls; TU residue shift legal recourse with the essential high-girth nonzero stopping-set obstruction. Root replayed exact rational rich-flat controls, four logical ladder configurations, and the lifted feature short-girth physical control N3087. No generic low paid/rank/oracle assumptions, no universal NP inclusion, no new sampled raw high-girth stock.

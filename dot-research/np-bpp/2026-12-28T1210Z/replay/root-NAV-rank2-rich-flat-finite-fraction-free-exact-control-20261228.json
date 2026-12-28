@@ -1,0 +1,71 @@
+{
+  "scope": "Independent finite rational line configuration, not native raw stock.",
+  "method": "Fraction-free exact integer Gaussian elimination on all line pairs and all membership tests.",
+  "controls": [
+    "K3,3 with axes and pair sums",
+    "K3,3 plus leaf, isolated edge and isolated coordinate",
+    "signed triangle with mixed cancellation plane"
+  ],
+  "results": [
+    {
+      "n": 6,
+      "edges": 9,
+      "lines": 15,
+      "richPlanes": 9,
+      "mixed": 0,
+      "counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "mixedIds": []
+    },
+    {
+      "n": 10,
+      "edges": 11,
+      "lines": 21,
+      "richPlanes": 11,
+      "mixed": 0,
+      "counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "mixedIds": []
+    },
+    {
+      "n": 3,
+      "edges": 3,
+      "lines": 6,
+      "richPlanes": 4,
+      "mixed": 1,
+      "counts": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "mixedIds": [
+        [
+          3,
+          4,
+          5
+        ]
+      ]
+    }
+  ]
+}

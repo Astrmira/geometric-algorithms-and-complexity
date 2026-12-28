@@ -1,0 +1,79 @@
+{
+  "scope": "Independent literal finite replay, including short-girth physical control N3087; no new raw high-girth stock.",
+  "result": {
+    "exhaustive": {
+      "supports": 274,
+      "counts": 12958,
+      "xorPairs": 1810,
+      "partitions": 21202,
+      "direct": 17063,
+      "allAffine": 274,
+      "multiAtoms": 258
+    },
+    "geometry": [
+      {
+        "m": 3,
+        "d": 10,
+        "support": 24,
+        "featureRank": 21,
+        "atoms": 3,
+        "atomSizes": [
+          8,
+          8,
+          8
+        ],
+        "atomAffineDims": [
+          3,
+          3,
+          3
+        ],
+        "allAffine": true,
+        "guardRank": 2,
+        "nonlinearRank": 1,
+        "countCalls": 867,
+        "xorPairs": 210,
+        "edges": 63,
+        "multipliers": null,
+        "partitions": 0,
+        "direct": 0,
+        "linearWholePieceSeparator": false
+      },
+      {
+        "m": 4,
+        "d": 13,
+        "support": 48,
+        "featureRank": 33,
+        "atoms": 3,
+        "atomSizes": [
+          16,
+          16,
+          16
+        ],
+        "atomAffineDims": [
+          4,
+          4,
+          4
+        ],
+        "allAffine": true,
+        "guardRank": 2,
+        "nonlinearRank": 1,
+        "countCalls": 2020,
+        "xorPairs": 528,
+        "edges": 165,
+        "multipliers": null,
+        "partitions": 0,
+        "direct": 0,
+        "linearWholePieceSeparator": false
+      }
+    ],
+    "physical": {
+      "m": 3,
+      "d": 10,
+      "M": 147,
+      "N": 3087,
+      "targets": 24,
+      "physicalRowChecks": 3161088,
+      "maxLogicalDegree": 7
+    }
+  }
+}
