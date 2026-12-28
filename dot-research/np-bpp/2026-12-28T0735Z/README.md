@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 07:35 UTC
+
+Nine evidence files. C3 exact deterministic signed graphic metric rounding and native baseline (conditional); C7 exact constructive sparse law support/selected moments and adaptive cographic recourse (Graph independent audit PASS); Graph signed two-sparse full real chart solver (also varying scale + UTVPI addendum) and strict K4 incomplete-chart obstruction, root independent exact rational rank18 and W8, all 24 physical rows count1, all degree3; B4 joint actual signed hyperedge primary/block acquisition, exact JS replay independently reproduced (120 orders and relocation checks, final cost0). No universal NP inclusion or unverified chart recognition.

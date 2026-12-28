@@ -1,0 +1,43 @@
+# Joint actual primary readout and free-coordinate block acquisition by a signed ternary hyperedge metric LP
+
+2026-12-28. Pure abstract mathematical addendum to the B4 actual real-affine row-payment framework. Credits the two existing B4 primary-label LP and coefficient-overlap graph spreading proofs. This combines their decisions in a single relaxation that optimizes the exact row-cancellation payment instead of an unsigned upper surrogate. Standard metric partition/first-cover rounding; no general small LP value, no generic decision theorem, no raw inventory rerun.
+
+## 1. Actual hyperedge identity
+
+The verified real chart is x_i=a_i+∑_{j=1}^d n_ij y_j, with free coordinates y_j actual Boolean material values. Assume all considered actual proper ternary rows satisfy the real sum identity identically; preserve all physical row multiplicities. For any partition of axes into blocks, choose one primary block b_i per readout (free coordinate readout compelled to its own block). Approximate each readout by replacing outside-primary bits by 1/2, and use equal local tolerance δ_i=ε_i=(1/2)∑_{j outside b_i}|n_ij|. A true exact solution induces Boolean choices satisfying every local interval condition, independently of how blocks and primary labels were chosen. Under exact local interval solve/backfill, the real row-cancellation payment is
+
+β_r=∑_{i∈r} ε_i + (1/2) ∑_j |∑_{i∈r:b_i≠block(j)} n_ij|.
+
+For actual row r and coordinate j, signed sum zero. Let total positive/negative mass both T. Retained same-primary positive/negative masses P,M respectively. Contribution equals T−min(P,M). Because at most three incidences, at least one sign side is singleton if T>0. Thus min(P,M)=sum of min(|n_ij|,|n_lj|) over opposing sign incidence pairs i,l whose primary blocks BOTH contain j. This was proved in the prior pair-reward note; repeated projected signatures carry actual incidence multiplicities, agreeing signs on repeated readouts.
+
+Create a set of vertices of two kinds: actual axes j and distinct logical/physical readouts i. Identify the readout vertex representing y_j with that axis j, as an enforced primary label, whenever this is the same actual readout. Keep any other distinct/readout aliases separate unless actual chart relation justifies merging. For each actual (r,j,i,l) opposing sign pair create a hyperedge on the set {i,l,j} with nonnegative weight min(|n_ij|,|n_lj|). Repeated hyperedges aggregate weights, cardinality≤3; there is always an actual axis endpoint. Constants have no sign rewards. The exact sum of β_r is the sum of weights of hyperedges not wholly inside one cluster. Each integral axis partition plus primary choices corresponds to a partition of these vertices in which every cluster contains at least one axis, and conversely. Free-coordinate readout identity is preserved by its shared vertex. This formulation uses δ=ε, no arbitrary unary tolerance extras or allowed-label lists.
+
+## 2. Joint LP and rounding
+
+Define a semimetric ρ on all M vertices, bounded [0,1], diagonal zero and satisfying all triangle inequalities. For EVERY vertex u, not just axes, enforce
+
+∑_{j an actual axis}(1−ρ_uj)≤k.
+
+Use hyperedge z_e∈[0,1] with z_e≥ρ_uv for all endpoint pairs u,v of e, and minimize Λ=∑_e w_e z_e. Exact rational LP, polynomial number of variables and inequalities. Every integral partition with ≤k axes per block plus any primary labels fits: set ρ=0 in a cluster,1 across; z_e=its cut indicator. Thus minimum LP lower bounds best weighted row-payment objective for such a partition/label pair, not the true physical defect. No large LP implies any true NO.
+
+Take radius R uniform [0,1/2], process every vertex as a center in uniformly random order, assigning currently unassigned vertices in its closed radius ball to one cluster. Centers themselves may have been assigned already, but are still processed. Every vertex obtains a cluster; each cluster has at most 2k axes by the spread constraint for its center. Readout-only clusters may arise; postpone their removal.
+
+For hyperedge e, center c has a_c=min_{v∈e}ρ_cv and b_c=max_{v∈e}ρ_cv. First center covering any e endpoint determines cut versus uncut exactly: it cuts if a_c≤R<b_c. If it covers a proper subset then later clusters are disjoint and cut unavoidable; if it covers all, e remains uncut. For fixed radius probability is number of proper covering centers divided by number of covering centers. Triangle inequality gives b_c−a_c ≤ diam_ρ(e)≤z_e. Sort centers by a_c (ties fixed). At radius R≥a_c for j-th center, denominator≥j. Integrating each center's interval over length1/2 and adding yields Pr[e cut]≤2H_M z_e. No independence across hyperedges.
+
+If d>0, remove every axis-free cluster by moving all of its readout vertices to any one existing axis-bearing cluster. No uncut hyperedge could have been wholly inside an axis-free cluster, since every hyperedge has an axis endpoint. Moving readouts cannot turn any previously uncut hyperedge into a cut one and changes no axis count. Thus actual primary labels plus axis blocks obtained with sum β≤2H_MΛ in expectation before derandomization. If d=0 simply check the constant real chart directly.
+
+Deterministic exact finite implementation: take one rational midpoint of each nonempty radius interval between actual LP distances in [0,1/2], compute the hyperedge first-cover expectation and choose the smallest. Conditional permutation order fixing uses the exact conditional probability for each e: all endpoints assigned means known cut state; some but not all assigned means cut is irreversible; no endpoints assigned means the first remaining covering center is uniform among the remaining eligible centers and determines cut as above. At each step choose next center minimizing the exact weighted rational conditional expectation. All probabilities are ratios of integers ≤M, arithmetic bitlength polynomial. Axis-free moves do not increase cost. The rounding algorithm need not know any exact source target.
+
+Now solve local interval menus using at most 2k actual free Boolean bits each. If a local exact solver proves infeasibility, every true exact target would have projected to a feasible local state, so exact YES ruled out. If all feasible, combine free bits and round readouts. By real row identities, every β_r<1 gives actual exact-one row; count possible bad rows R_bad≤sum β_r. As before, only actual row IDs including multiplicities are charged. Exact verified private low-pair backfill, if a projected chart is used, leaves untouched private rows exact. On full physical inventory after legal trim, D≤2R_bad. Therefore
+
+**D≤4 H_M Λ.**
+
+P for k=O(log input), QP for k=O(log² input), under supplied verified real chart and small measured LP/actual output. On promise exact YES versus all legal D≥εN, if 4H_MΛ<εN then this is a deterministic distinguisher. A large LP or bad returned bound permits UNKNOWN; no converse. Comparison on the same projected chart with unsigned overlap approach is not always domination in harmonic constant (M may be larger than d); this relaxation's comparator objective is EXACT row-cancellation, and primary and axis-block choices are joint, not sequential. It can represent signed cancellations absent from the unsigned coefficient graph.
+
+## 3. Fixed finite control
+
+Logical actual proper rows (x,y,u), (u,z,v), with real chart u=1−x−y, v=x+y−z. Use ordinary 21× clone/private-pair cloud completion, giving N=42, all proper cubic; its canonical physical backfill from logical exact allzero free state is W=14,D=0. Projected payload row multiplicity is 3; all low private rows exact. Axis vertices x,y,z, readout vertices u,v. Five actual nonzero signed reward hyperedges, each weight 3:
+
+{x,u}, {y,u}, {x,u,v}, {y,u,v}, {z,v}.
+
+The middle two are true three-vertex hyperedges. For k=2, take a fixed feasible fractional semimetric (not asserted optimum), average the integral metric of partitions (xyuv|z), (xzv|yu), (x|yzuv). Distances 0,1/3,2/3, axis-spread and triangle checks exact. LP objective6. Exhaust all 120 center orders at both rational radius midpoints 1/6 and 5/12: exact expected cuts 12 and 153/20 respectively; integrated expectation =3798/360=211/20. This is below 2H_5·6. Deterministic choice radius5/12 then center v covers all, block has three axes≤2k; final exact payment0, local allzero free state and actual physical W=14,D=0. This enlargement beyond integral comparator size k is explicit. At radius1/6 an axis-free cluster occurs; all 120 axis-free relocations checked nonincreasing, not merely a favorable selected order. Replay also verifies actual hyperedge objective equals row β, all physical degrees and proper rows. This is a small exact control, no optimizer comparison claim.
