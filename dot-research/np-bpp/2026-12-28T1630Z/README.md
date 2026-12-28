@@ -1,0 +1,8 @@
+# NP/B2 research batch 1630 — December 28, 2026 UTC
+
+- C3/C7/NAV: supplied dual exact row cover yields colored cubic perfect matching model. For bipartite case exact SCC label variation rank and one alternating cycle per SCC Rado condition; rank0/1 always YES by decomposition of cubic bipartite graph into 3 perfect matchings, rank2 counterexamples. Root reran complete K3,3 224 proper color partitions (12 NO), 1120 alternating cycle checks, and four rank0 ring families. Supplied dual acquisition and general small-rank are unresolved.
+- C3/B4/C7: supplied near-dual legal row word yields paid-row required/optional partial matching and color parity plus actual cardinality. Conditional projected affine rank RP via truncated group algebra. Root reran exact 36 near-U controls, 568 projected coverings, 324 target-cost matches, all 612 true-target restrictions; exact first parity/cost verified W3,D3. Explicit finite measurements, not universal.
+- B4/C3/C4/C7: mechanically merge nonclosed finite packet menus with complete degree-two evaluation signature and exact cross-product relation kernel. Prior compiler plus new fixed short-girth canonical N651/N1092 carriers: independent root replay exact, mechanically chosen first covering pair, menus3×3→6,4×4→8; full Q not pairclosed, actual product quotient6/8, all 3906/8736 original row checks and GF2/GF3 phase counts matched. No supplied final block, no universal small domain excess or menu.
+- NAV: connected logical rank-two chart with single active normal-matroid component and linear minimum non-X axis parameter on easy YES; strict conditional-method boundary, no physical high-girth claim.
+
+No arbitrary-input QP/P solver, no proof of NP containment. Exact NO is not fixed-gap NO.
