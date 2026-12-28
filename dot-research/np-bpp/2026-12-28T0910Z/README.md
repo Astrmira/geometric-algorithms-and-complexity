@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 09:10 UTC
+
+Three evidence files. C4–C3 exact common-isotropic quadratic elimination after small mixed-control phases, polynomial arbitrary-subspace bicriteria acquisition by matrix-unit tensor reduction to deterministic noncommutative rank over GF2 (root independent proof review); C7 arbitrary positive onehot inactive gate with constant supplied odd Q3=9, an exact-feasibility-vs-near-promise method boundary, explicitly no fixed-gap NO transfer; Graph exact unicycle integer layer gluing by pair-marginal overlap interval DP. No universal NP inclusion.
