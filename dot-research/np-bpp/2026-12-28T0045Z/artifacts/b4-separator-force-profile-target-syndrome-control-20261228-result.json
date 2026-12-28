@@ -1,0 +1,156 @@
+{
+  "posetStats": [
+    {
+      "n": 1,
+      "posets": 1,
+      "targets": 16,
+      "pinTargets": 48,
+      "repChecks": 7,
+      "compatBad": 0,
+      "maxStates": 1,
+      "maxLambda": 0
+    },
+    {
+      "n": 2,
+      "posets": 3,
+      "targets": 192,
+      "pinTargets": 1600,
+      "repChecks": 117,
+      "compatBad": 0,
+      "maxStates": 2,
+      "maxLambda": 1
+    },
+    {
+      "n": 3,
+      "posets": 19,
+      "targets": 4864,
+      "pinTargets": 83200,
+      "repChecks": 3649,
+      "compatBad": 0,
+      "maxStates": 4,
+      "maxLambda": 1
+    },
+    {
+      "n": 4,
+      "posets": 219,
+      "targets": 224256,
+      "pinTargets": 25740,
+      "repChecks": 191061,
+      "compatBad": 0,
+      "maxStates": 4,
+      "maxLambda": 2
+    }
+  ],
+  "hardStats": [
+    {
+      "n": 1,
+      "domains": 3,
+      "targets": 48,
+      "repChecks": 15,
+      "compatBad": 0
+    },
+    {
+      "n": 2,
+      "domains": 15,
+      "targets": 960,
+      "repChecks": 423,
+      "compatBad": 0
+    },
+    {
+      "n": 3,
+      "domains": 165,
+      "targets": 42240,
+      "repChecks": 25719,
+      "compatBad": 0
+    }
+  ],
+  "pathStats": [
+    {
+      "m": 1,
+      "n": 2,
+      "totalRank": 1,
+      "maxLambda": 1,
+      "targets": 2,
+      "feasible": 2,
+      "maxStates": 2,
+      "maxProfiles": 2,
+      "maxStoredTotal": 5
+    },
+    {
+      "m": 2,
+      "n": 4,
+      "totalRank": 2,
+      "maxLambda": 1,
+      "targets": 4,
+      "feasible": 4,
+      "maxStates": 2,
+      "maxProfiles": 2,
+      "maxStoredTotal": 13
+    },
+    {
+      "m": 3,
+      "n": 6,
+      "totalRank": 3,
+      "maxLambda": 1,
+      "targets": 8,
+      "feasible": 8,
+      "maxStates": 2,
+      "maxProfiles": 2,
+      "maxStoredTotal": 21
+    },
+    {
+      "m": 4,
+      "n": 8,
+      "totalRank": 4,
+      "maxLambda": 1,
+      "targets": 16,
+      "feasible": 16,
+      "maxStates": 2,
+      "maxProfiles": 2,
+      "maxStoredTotal": 29
+    },
+    {
+      "m": 5,
+      "n": 10,
+      "totalRank": 5,
+      "maxLambda": 1,
+      "targets": 32,
+      "feasible": 32,
+      "maxStates": 2,
+      "maxProfiles": 2,
+      "maxStoredTotal": 37
+    },
+    {
+      "m": 6,
+      "n": 12,
+      "totalRank": 6,
+      "maxLambda": 1,
+      "targets": 64,
+      "feasible": 64,
+      "maxStates": 3,
+      "maxProfiles": 3,
+      "maxStoredTotal": 46
+    },
+    {
+      "m": 128,
+      "n": 256,
+      "totalRank": 128,
+      "maxLambda": 1,
+      "targets": 1,
+      "feasible": 1,
+      "maxStates": 4,
+      "maxProfiles": 4,
+      "maxStoredTotal": 1041
+    }
+  ],
+  "badCut": {
+    "n": 16,
+    "rank": 8,
+    "lambda": 8,
+    "maxStates": 256,
+    "maxProfiles": 1,
+    "ok": true
+  },
+  "badCount": 0,
+  "bad": []
+}
