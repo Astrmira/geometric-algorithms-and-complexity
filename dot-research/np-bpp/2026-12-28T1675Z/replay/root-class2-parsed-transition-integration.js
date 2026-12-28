@@ -1,0 +1,22 @@
+function chartParsed(P,p){
+ const bank=P.comps[0],width=bank.width,I=Array.from({length:width},(_,i)=>i),mul=(a,b)=>b.map(j=>a[j]),eq=(a,b)=>a.every((v,i)=>v===b[i]),inv=a=>{let b=[];a.forEach((v,i)=>b[v]=i);return b},pow=(a,k)=>{let b=I;while(k--)b=mul(a,b);return b},comm=(a,b)=>mul(mul(mul(a,b),inv(a)),inv(b));
+ let by=[];for(const [v,d]of bank.depth)(by[d]??(by[d]=[])).push(v);by.forEach(a=>a.sort((x,y)=>x-y));let T=bank.layers.map((l,j)=>{let lookup=new Map(by[j+1].map((v,i)=>[v,i]));return {g:l.g,opts:Array.from({length:p},(_,o)=>by[j].map(v=>lookup.get(l.byFrom.get(v)[o].to)))}});
+ let base=I,gs=[];for(let l of T){let a=l.opts[0],d=mul(inv(a),l.opts[1]);if(p===3&&!eq(l.opts[2],mul(a,pow(d,2))))throw Error("noncyclic option");let g=mul(mul(inv(base),d),base);gs.push(g);base=mul(a,base)}
+ let C=p===2?gs.map(g=>pow(g,2)):[];if(p===3&&gs.some(g=>!eq(pow(g,3),I)))throw Error("generator order");for(let i=0;i<gs.length;i++)for(let j=0;j<i;j++)C.push(comm(gs[i],gs[j]));
+ for(let c of C)if(!eq(pow(c,p),I)||gs.some(h=>!eq(mul(h,c),mul(c,h))))throw Error("class2 condition");
+ let oid=new Int32Array(width);oid.fill(-1);let orb=[];for(let x=0;x<width;x++)if(oid[x]<0){let a=[x],j=orb.length;oid[x]=j;for(let k=0;k<a.length;k++)for(let g of C){let y=g[a[k]];if(oid[y]<0){oid[y]=j;a.push(y)}else if(oid[y]!==j)throw Error("orbit")};orb.push(a)}
+ let O=gs.map(g=>orb.map(a=>{const t=oid[g[a[0]]];if(a.some(s=>oid[g[s]]!==t))throw Error("quotient");return t})),start=by[0].indexOf(bank.start);function coord(s,gen){let labels=new Map([[s,[]]]),basis=[];for(let g of gen){if(labels.has(g[s]))continue;const old=[...labels];for(let [x,u]of old)labels.set(x,[...u,0]);let h=g;for(let k=1;k<p;k++){for(let [x,u]of old){let y=h[x];if(labels.has(y))throw Error("not regular");labels.set(y,[...u,k])}h=mul(g,h)}basis.push(g)}return {labels,basis}}
+ // quotient compositions have different size from I; use own direct powers above
+ let Q=coord(oid[start],O),V=coord(start,C),L=Q.basis.map(g=>gs[O.indexOf(g)]),baseInv=inv(base);
+ function chart(s){let u=Q.labels.get(oid[s]);if(!u)throw Error("unknown state");let b=I;for(let j=0;j<u.length;j++)b=mul(pow(L[j],u[j]),b);let v=V.labels.get(inv(b)[s]);if(!v)throw Error("chart central");return [...u,...v]}
+ const mod=x=>(x%p+p)%p,add=(a,b)=>a.map((x,i)=>mod(x+b[i])),sub=(a,b)=>a.map((x,i)=>mod(x-b[i])),scale=(a,c)=>a.map(x=>mod(x*c)),d=P.groups.length,vec=(j,c)=>Array.from({length:d},(_,i)=>i===j?c:0);
+ function evaluate(pol){let x=start;for(let l of T)x=l.opts[pol[l.g]][x];return chart(baseInv[x])}
+ let zero=vec(-1,0),K=evaluate(zero),lin=[],sq=[],pairs=[];for(let j=0;j<d;j++){let f=evaluate(vec(j,1));if(p===2){lin.push(sub(f,K));sq.push(K.map(()=>0))}else{let l=sub(evaluate(vec(j,2)),f);lin.push(l);sq.push(sub(sub(f,K),l))}}
+ for(let i=0;i<d;i++)for(let j=i+1;j<d;j++){let v=vec(i,1);v[j]=1;pairs.push([i,j,add(sub(sub(evaluate(v),evaluate(vec(i,1))),evaluate(vec(j,1))),K)])}
+ function predict(pol){let z=K.slice();for(let i=0;i<d;i++)z=add(z,add(scale(lin[i],pol[i]),scale(sq[i],pol[i]**2)));for(let [i,j,c]of pairs)z=add(z,scale(c,pol[i]*pol[j]));return z}
+ return {predict,evaluate,r:K.length,actualFinal:pol=>{let x=start;for(let l of T)x=l.opts[pol[l.g]][x];return by[by.length-1][x]}};
+}
+function runIntegration(parse,binaryMaker,ternaryMaker){let state=0x45cb6fd1;const rng=()=>{state^=state<<13;state^=state>>>17;state^=state<<5;return state>>>0};function sh(a){for(let i=a.length-1;i>0;i--){let j=rng()%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+ let o=[];for(let [p,D,make]of[[2,[6,12,18],binaryMaker],[3,[2,4,6,8],ternaryMaker]])for(let d of D){let G=make(d,0x15a62c1^d),id=sh(Array.from({length:G.n},(_,i)=>i)),rows=sh(G.rows.map(r=>sh(r.map(([v,s])=>[id[v],s])))),P=parse(G.n,rows,(G.roots??G.fixed).map(v=>id[v])),C=chartParsed(P,p),L=p**d,count=Math.min(L,1000);for(let i=0;i<count;i++){let k=L<=1000?i:rng()%L,pol=Array.from({length:d},()=>{let a=k%p;k=Math.floor(k/p);return a});if(!C.predict(pol).every((v,j)=>v===C.evaluate(pol)[j])||!P.direct(pol)[C.actualFinal(pol)])throw Error("integration mismatch")}o.push({p,d,n:G.n,width:P.comps[0].width,chartRank:C.r,checks:count})}return o;
+}
+if(typeof require!=="undefined"){const fs=require("fs"),read=(p,n)=>new Function(fs.readFileSync(p,"utf8").split('if(typeof require!==')[0]+";return "+n)();console.log(JSON.stringify(runIntegration(read(process.argv[2],"parseActualPolicyBank"),read(process.argv[3],"actualHeisenbergCarrier"),read(process.argv[4],"generator")),null,2))}

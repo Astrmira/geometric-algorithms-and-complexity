@@ -1,0 +1,784 @@
+{
+  "n": 4,
+  "N": 840,
+  "scopes": 571,
+  "virtualClasses": 414,
+  "singletonFamilies": 392,
+  "rank1Families": 22,
+  "maxRank1": 4,
+  "rank1Paid": 9,
+  "rank1TwoSeedNeeded": 3,
+  "firstRank1Paid": {
+    "r": 1,
+    "k": 3,
+    "weights": [
+      342,
+      393,
+      342
+    ],
+    "ids": [
+      10,
+      13,
+      15
+    ],
+    "brute": 735,
+    "bruteMask": [
+      1,
+      2
+    ],
+    "seed": [
+      1
+    ],
+    "retained": [
+      1,
+      2
+    ],
+    "pay": 342,
+    "oneBest": 735,
+    "feasible": 6,
+    "masks": 8,
+    "seedTests": 7,
+    "modelCount": 2,
+    "productChecks": 18
+  },
+  "firstRank1TwoSeed": {
+    "r": 1,
+    "k": 3,
+    "weights": [
+      282,
+      363,
+      282
+    ],
+    "ids": [
+      20,
+      24,
+      26
+    ],
+    "brute": 645,
+    "bruteMask": [
+      1,
+      2
+    ],
+    "seed": [
+      1,
+      2
+    ],
+    "retained": [
+      1,
+      2
+    ],
+    "pay": 282,
+    "oneBest": 363,
+    "feasible": 5,
+    "masks": 8,
+    "seedTests": 7,
+    "modelCount": 2,
+    "productChecks": 18
+  },
+  "totalBruteSubsets": 2184,
+  "totalSeedTests": 1146,
+  "verifiedProductChecks": 864,
+  "crossFamilies": [
+    {
+      "r": 1,
+      "k": 7,
+      "weights": [
+        177,
+        294,
+        294,
+        117,
+        204,
+        204,
+        204
+      ],
+      "ids": [
+        0,
+        2,
+        5,
+        8,
+        12,
+        276,
+        499
+      ],
+      "brute": 882,
+      "bruteMask": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "seed": [
+        0
+      ],
+      "retained": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pay": 612,
+      "oneBest": 882,
+      "feasible": 19,
+      "masks": 128,
+      "seedTests": 29,
+      "modelCount": 5,
+      "productChecks": 36
+    },
+    {
+      "r": 2,
+      "k": 7,
+      "weights": [
+        177,
+        294,
+        294,
+        117,
+        204,
+        204,
+        204
+      ],
+      "ids": [
+        0,
+        2,
+        5,
+        8,
+        12,
+        276,
+        499
+      ],
+      "brute": 1086,
+      "bruteMask": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "seed": [
+        0,
+        4
+      ],
+      "retained": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pay": 408,
+      "oneBest": 882,
+      "feasible": 67,
+      "masks": 128,
+      "seedTests": 99,
+      "modelCount": 11,
+      "productChecks": 45
+    },
+    {
+      "r": 1,
+      "k": 7,
+      "weights": [
+        198,
+        294,
+        294,
+        117,
+        183,
+        204,
+        204
+      ],
+      "ids": [
+        1,
+        2,
+        5,
+        8,
+        10,
+        276,
+        499
+      ],
+      "brute": 705,
+      "bruteMask": [
+        1,
+        2,
+        3
+      ],
+      "seed": [
+        1
+      ],
+      "retained": [
+        1,
+        2,
+        3
+      ],
+      "pay": 789,
+      "oneBest": 705,
+      "feasible": 12,
+      "masks": 128,
+      "seedTests": 29,
+      "modelCount": 5,
+      "productChecks": 27
+    },
+    {
+      "r": 2,
+      "k": 7,
+      "weights": [
+        198,
+        294,
+        294,
+        117,
+        183,
+        204,
+        204
+      ],
+      "ids": [
+        1,
+        2,
+        5,
+        8,
+        10,
+        276,
+        499
+      ],
+      "brute": 909,
+      "bruteMask": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "seed": [
+        1,
+        5
+      ],
+      "retained": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "pay": 585,
+      "oneBest": 705,
+      "feasible": 39,
+      "masks": 128,
+      "seedTests": 99,
+      "modelCount": 11,
+      "productChecks": 36
+    },
+    {
+      "r": 1,
+      "k": 7,
+      "weights": [
+        288,
+        294,
+        117,
+        147,
+        198,
+        204,
+        204
+      ],
+      "ids": [
+        2,
+        5,
+        8,
+        10,
+        14,
+        276,
+        499
+      ],
+      "brute": 699,
+      "bruteMask": [
+        0,
+        1,
+        2
+      ],
+      "seed": [
+        0
+      ],
+      "retained": [
+        0,
+        1,
+        2
+      ],
+      "pay": 753,
+      "oneBest": 699,
+      "feasible": 13,
+      "masks": 128,
+      "seedTests": 29,
+      "modelCount": 5,
+      "productChecks": 27
+    },
+    {
+      "r": 2,
+      "k": 7,
+      "weights": [
+        288,
+        294,
+        117,
+        147,
+        198,
+        204,
+        204
+      ],
+      "ids": [
+        2,
+        5,
+        8,
+        10,
+        14,
+        276,
+        499
+      ],
+      "brute": 1044,
+      "bruteMask": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "seed": [
+        0,
+        4
+      ],
+      "retained": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pay": 408,
+      "oneBest": 699,
+      "feasible": 55,
+      "masks": 128,
+      "seedTests": 99,
+      "modelCount": 11,
+      "productChecks": 45
+    },
+    {
+      "r": 1,
+      "k": 7,
+      "weights": [
+        318,
+        294,
+        117,
+        147,
+        303,
+        204,
+        204
+      ],
+      "ids": [
+        3,
+        5,
+        8,
+        10,
+        13,
+        276,
+        499
+      ],
+      "brute": 411,
+      "bruteMask": [
+        1,
+        2
+      ],
+      "seed": [
+        1
+      ],
+      "retained": [
+        1,
+        2
+      ],
+      "pay": 1176,
+      "oneBest": 411,
+      "feasible": 9,
+      "masks": 128,
+      "seedTests": 29,
+      "modelCount": 5,
+      "productChecks": 18
+    },
+    {
+      "r": 2,
+      "k": 7,
+      "weights": [
+        318,
+        294,
+        117,
+        147,
+        303,
+        204,
+        204
+      ],
+      "ids": [
+        3,
+        5,
+        8,
+        10,
+        13,
+        276,
+        499
+      ],
+      "brute": 714,
+      "bruteMask": [
+        1,
+        2,
+        4
+      ],
+      "seed": [
+        1,
+        4
+      ],
+      "retained": [
+        1,
+        2,
+        4
+      ],
+      "pay": 873,
+      "oneBest": 411,
+      "feasible": 30,
+      "masks": 128,
+      "seedTests": 99,
+      "modelCount": 11,
+      "productChecks": 27
+    },
+    {
+      "r": 1,
+      "k": 7,
+      "weights": [
+        288,
+        324,
+        117,
+        132,
+        288,
+        276,
+        204
+      ],
+      "ids": [
+        4,
+        5,
+        8,
+        10,
+        13,
+        131,
+        499
+      ],
+      "brute": 441,
+      "bruteMask": [
+        1,
+        2
+      ],
+      "seed": [
+        1
+      ],
+      "retained": [
+        1,
+        2
+      ],
+      "pay": 1188,
+      "oneBest": 441,
+      "feasible": 9,
+      "masks": 128,
+      "seedTests": 29,
+      "modelCount": 5,
+      "productChecks": 18
+    },
+    {
+      "r": 2,
+      "k": 7,
+      "weights": [
+        288,
+        324,
+        117,
+        132,
+        288,
+        276,
+        204
+      ],
+      "ids": [
+        4,
+        5,
+        8,
+        10,
+        13,
+        131,
+        499
+      ],
+      "brute": 729,
+      "bruteMask": [
+        1,
+        2,
+        4
+      ],
+      "seed": [
+        1,
+        4
+      ],
+      "retained": [
+        1,
+        2,
+        4
+      ],
+      "pay": 900,
+      "oneBest": 441,
+      "feasible": 30,
+      "masks": 128,
+      "seedTests": 99,
+      "modelCount": 11,
+      "productChecks": 27
+    },
+    {
+      "r": 1,
+      "k": 7,
+      "weights": [
+        294,
+        117,
+        318,
+        222,
+        318,
+        204,
+        204
+      ],
+      "ids": [
+        5,
+        8,
+        10,
+        13,
+        15,
+        276,
+        499
+      ],
+      "brute": 636,
+      "bruteMask": [
+        2,
+        4
+      ],
+      "seed": [
+        4
+      ],
+      "retained": [
+        2,
+        4
+      ],
+      "pay": 1041,
+      "oneBest": 636,
+      "feasible": 11,
+      "masks": 128,
+      "seedTests": 29,
+      "modelCount": 5,
+      "productChecks": 18
+    },
+    {
+      "r": 2,
+      "k": 7,
+      "weights": [
+        294,
+        117,
+        318,
+        222,
+        318,
+        204,
+        204
+      ],
+      "ids": [
+        5,
+        8,
+        10,
+        13,
+        15,
+        276,
+        499
+      ],
+      "brute": 1047,
+      "bruteMask": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "seed": [
+        0,
+        4
+      ],
+      "retained": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "pay": 630,
+      "oneBest": 636,
+      "feasible": 43,
+      "masks": 128,
+      "seedTests": 99,
+      "modelCount": 11,
+      "productChecks": 36
+    },
+    {
+      "r": 1,
+      "k": 7,
+      "weights": [
+        294,
+        117,
+        378,
+        222,
+        378,
+        324,
+        204
+      ],
+      "ids": [
+        6,
+        8,
+        10,
+        13,
+        15,
+        276,
+        499
+      ],
+      "brute": 756,
+      "bruteMask": [
+        2,
+        4
+      ],
+      "seed": [
+        4
+      ],
+      "retained": [
+        2,
+        4
+      ],
+      "pay": 1161,
+      "oneBest": 756,
+      "feasible": 10,
+      "masks": 128,
+      "seedTests": 29,
+      "modelCount": 5,
+      "productChecks": 18
+    },
+    {
+      "r": 2,
+      "k": 7,
+      "weights": [
+        294,
+        117,
+        378,
+        222,
+        378,
+        324,
+        204
+      ],
+      "ids": [
+        6,
+        8,
+        10,
+        13,
+        15,
+        276,
+        499
+      ],
+      "brute": 1080,
+      "bruteMask": [
+        2,
+        4,
+        5
+      ],
+      "seed": [
+        4,
+        5
+      ],
+      "retained": [
+        2,
+        4,
+        5
+      ],
+      "pay": 837,
+      "oneBest": 756,
+      "feasible": 35,
+      "masks": 128,
+      "seedTests": 99,
+      "modelCount": 11,
+      "productChecks": 27
+    },
+    {
+      "r": 1,
+      "k": 7,
+      "weights": [
+        252,
+        147,
+        363,
+        222,
+        363,
+        324,
+        294
+      ],
+      "ids": [
+        7,
+        8,
+        10,
+        13,
+        15,
+        276,
+        434
+      ],
+      "brute": 726,
+      "bruteMask": [
+        2,
+        4
+      ],
+      "seed": [
+        4
+      ],
+      "retained": [
+        2,
+        4
+      ],
+      "pay": 1239,
+      "oneBest": 726,
+      "feasible": 10,
+      "masks": 128,
+      "seedTests": 29,
+      "modelCount": 5,
+      "productChecks": 18
+    },
+    {
+      "r": 2,
+      "k": 7,
+      "weights": [
+        252,
+        147,
+        363,
+        222,
+        363,
+        324,
+        294
+      ],
+      "ids": [
+        7,
+        8,
+        10,
+        13,
+        15,
+        276,
+        434
+      ],
+      "brute": 1050,
+      "bruteMask": [
+        2,
+        4,
+        5
+      ],
+      "seed": [
+        4,
+        5
+      ],
+      "retained": [
+        2,
+        4,
+        5
+      ],
+      "pay": 915,
+      "oneBest": 726,
+      "feasible": 35,
+      "masks": 128,
+      "seedTests": 99,
+      "modelCount": 11,
+      "productChecks": 27
+    }
+  ],
+  "crossNeedMoreThanOne": 8
+}

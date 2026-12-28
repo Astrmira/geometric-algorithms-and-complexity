@@ -1,0 +1,217 @@
+{
+  "n": 4,
+  "N": 840,
+  "labels": 39,
+  "pairFreq": 587,
+  "quotientDim": 64,
+  "Qdim": 15,
+  "candidatePairs": 571,
+  "virtualClasses": 414,
+  "checked": 790,
+  "direct": 436,
+  "conflict": 118,
+  "consistent": 318,
+  "first": {
+    "pairs": [
+      [
+        1,
+        6
+      ],
+      [
+        12,
+        13
+      ]
+    ],
+    "frequencies": [
+      9984,
+      2548
+    ],
+    "combinedRank": 5,
+    "diffWithRank": 6,
+    "rankLocal": 3
+  },
+  "scopeBasis": [
+    [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    ]
+  ],
+  "actualDifferenceInBasis": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "scalarConflictCoordinate": 5,
+  "scalarRHS": [
+    0,
+    1
+  ],
+  "individualSections": [
+    true,
+    true
+  ],
+  "rowWeights": [
+    306,
+    378
+  ],
+  "union": 435,
+  "subsets": [
+    {
+      "retained": [],
+      "paid": [
+        0,
+        1
+      ],
+      "feasible": true,
+      "weight": 684,
+      "paidActual": 435
+    },
+    {
+      "retained": [
+        0
+      ],
+      "paid": [
+        1
+      ],
+      "feasible": true,
+      "weight": 378,
+      "paidActual": 378
+    },
+    {
+      "retained": [
+        1
+      ],
+      "paid": [
+        0
+      ],
+      "feasible": true,
+      "weight": 306,
+      "paidActual": 306
+    },
+    {
+      "retained": [
+        0,
+        1
+      ],
+      "paid": [],
+      "feasible": false,
+      "weight": 0,
+      "paidActual": 0
+    }
+  ],
+  "optimum": 306
+}
