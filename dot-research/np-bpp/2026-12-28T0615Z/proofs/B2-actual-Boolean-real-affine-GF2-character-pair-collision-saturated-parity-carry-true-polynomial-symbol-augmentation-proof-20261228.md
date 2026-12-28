@@ -1,0 +1,71 @@
+# Actual Boolean real-affine parity-character collisions and quadratic carry constraints
+
+2026-12-28, C7. Nonlocal target-safe mixed-field symbolic acquisition. All constraints below are necessary for genuine Boolean exact solutions; no claim they hold in an arbitrary pre-existing moment relaxation. The finite algebra backend is our previous Veronese/prolongation proof, and the character equal-product organization is closely related to C4's actual affine GF2 character symmetric-square ambient quotient. This note supplies the direct rational real-chart acquisition and its precise limitations. No general solver or generic rank drop is inferred.
+
+## 1. Mandatory linear cross-field saturation first
+
+Let A be an actual positive cubic incidence matrix, Ax=1 over Q, x Boolean. Every true exact word also solves A_2 x=1 mod 2. Each row has exactly three distinct variables, so the all-one word is a particular *odd parity* solution, not necessarily exact. Obtain a genuine complete GF2 parameterization
+x_i = a_i + ell_i z (mod 2), z in GF2^k.
+Here a_i=1 for the all-one origin, and ell_i are actual coordinate readout normals. More generally arbitrary signed Boolean affine systems use their verified GF2 affine chart and actual offsets.
+
+First impose every parity-forced unary and signed alias as a *rational affine* equality: ell_i=0 means x_i=a_i; ell_i=ell_j means x_i=x_j if offsets equal and x_i=1-x_j otherwise. All are mandatory on every exact Boolean word. Compute a real affine chart x_i=b_i+n_i t for the resulting rational equalities; inconsistency is exact NO. Recomputing GF2 constraints after rational affine elimination is useful when justified via integer equations or the earlier integral local hull saturation, but no arbitrary rational denominator may be reduced mod 2. A complete verified GF2 chart containing every true word suffices throughout. No claim initial direct pins saturate all consequences.
+
+For proof of necessity introduce chi_i=1-2x_i. On every genuine Boolean parity word,
+chi_i = (-1)^a_i (-1)^(ell_i z).
+Add distinguished index * with x_*=0, chi_*=1, a_*=ell_*=n_*=b_*=0. Both diagonal pairs (i,i) and (*,*) are allowed. For each pair (i,j), i<=j, its GF2 character normal is q_ij=ell_i+ell_j and its sign epsilon_ij=(-1)^(a_i+a_j). Every equality q_ij=q_kl yields the exact polynomial
+chi_i chi_j - epsilon_ij epsilon_kl chi_k chi_l = 0.
+Thus on the real chart its leading quadratic identity is
+(n_i t)(n_j t) - epsilon_ij epsilon_kl (n_k t)(n_l t)=0
+as a leading symbol constraint. The lower-degree affine and constant terms must be retained for the actual finite-algebra reduction. Not every nonzero leading symbol is linearly new. If the quadratic leading term is zero, the polynomial may still give a new affine relation or a constant contradiction, which must be handled with exact arithmetic.
+
+Use one canonical pair representative per GF2 XOR bucket, giving at most O(N^2) actual pair identities instead of potentially quartic all-pairs comparisons. Hashing is only a grouping implementation; exact equality of bit vectors is always checked. Signed offsets must not be erased after chart changes. This entire bank is target-safe regardless of satisfiability, since every true Boolean word is in the odd chart and satisfies the real equations. In particular, the unconditioned uniform odd law need not satisfy Ax=1 over Q; no exact solution is obtained merely by deriving the collision bank.
+
+The all-ones origin has epsilon_ij=+1 for two ordinary physical indices and epsilon_i*=-1. Repeated physical variables are allowed in the pair enumeration but not silently treated as distinct source coordinates or as separate signatures. All constraints are derived from actual physical readouts.
+
+## 2. Completeness of the degree-two character relation bank
+
+Let D1 be the Q-vector space with basis the distinct characters whose normals occur among 0,ell_i. D2 has basis the distinct normals in the pair sumset S+S, S={0,ell_i}. Map the formal reference constant and material chi_i to their signed characters. Map a formal quadratic pair monomial to epsilon_ij times the basis indexed by q_ij. On the full GF2 parameter cube, distinct characters are orthogonal: E_z (-1)^((q+q')z)=0 for q≠q'. Consequently a degree<=2 polynomial in the chi_i vanishes identically on that cube iff the signed coefficients in every bucket sum to zero (using constant via * and linear via a pair with *). Group-wise representative differences span exactly this kernel. This statement concerns the full parity cube, not only true exact solutions. Extra valid exact-one constraints that do not hold on the entire parity cube need not lie in this bank.
+
+The Q-leading relation span on the real chart is obtained by exact substitution and elimination together with original Boolean equations (and any other verified necessary polynomials). Its orthogonal stress space is the residual symmetric bilinear symbol space. When the measured rank reaches full d(d+1)/2, our finite real-affine commutative algebra solver applies directly, with affine product rewrites, residual/associativity invariant closure, and greedy true idempotents. More generally low measured deficiency or zero symbolic third prolongation suffices by that prior proof. For any measured cutoff s with homogeneous degree-s span full, the Macaulay backend is N^{O(s)}. No assertion that the pair bank forces any of these outcomes on arbitrary input.
+
+One simple sufficient condition: choose d independent real material normals. If for each pair of distinct basis indices i,j, ell_i+ell_j is in S, then chi_i chi_j equals a signed single material chi_k or a signed constant, so the top product (n_i t)(n_j t) is zero in the symbol. Diagonal squares already vanish. Thus full symbol rank and deterministic polynomial solution follow, even if original GF2 rank is large. This is an observable condition, not a guarantee or a claimed typical structure. Higher-degree character sumset relations similarly produce actual polynomial constraints; explicitly enumerating all products of degree s costs N^{O(s)} and is meaningful only when a measured low cutoff is obtained. A small number of character buckets can be useful, but small doubling alone is not a real-symbol rank theorem.
+
+## 3. Distinct actual parity triples and bounded-level carries
+
+For distinct physical i,j,k with ell_i+ell_j+ell_k=0 and a_i+a_j+a_k odd, every genuine Boolean parity word has x_i+x_j+x_k in {1,3}. Equivalently chi_i chi_j=-chi_k, whence
+x_i x_j=(x_i+x_j+x_k-1)/2.
+There are three analogous pair identities. Their quadratic leading products individually vanish. The virtual Boolean carry y=(x_i+x_j+x_k-1)/2 is a genuine necessity, carrying the polynomial (x_i+x_j+x_k-1)(x_i+x_j+x_k-3)=0. Its leading symbol is the square of n_i+n_j+n_k, and is implied by the three pair-character identities together with individual Boolean squares. Carry constraints give a useful smaller bank but cannot be claimed stronger than the complete pair-collision bank. For an even triple, complement one specified literal first, respecting signed affine offsets. For an actual four-term implied binary parity, complement one literal if needed to make the total odd; its count again lies in {1,3}, giving a degree-two virtual carry; the pair collisions additionally supply the equal (or opposite) pair-products directly.
+
+More generally let L(x) be a genuine integer affine expression for actual Boolean variables, and let a verified affine modular relation require L(x)=r modulo q with q>=2. Exact integer equations, Smith membership, or verified row combinations can certify the congruence. If the true attainable integers for L are known to be in some finite range, enumerate a containing list lambda_1,...,lambda_t of levels within the range with that residue. The polynomial product of (L-lambda_j) is necessary. If t=0, NO. If t=1, a true affine pin. If t=2, (L-lambda_1)/(lambda_2-lambda_1) is a virtual Boolean affine readout and gives a quadratic leading square. The whole verified list must contain every true attainable level. A combinatorial upper bound from actual source conflicts may shrink it, but no heuristic count bound suffices. This is a basic congruence-to-polynomial conversion, not a new general degree bound.
+
+## 4. Strict small initial-symbol gain without GF2 unary/alias gain; UP caveat
+
+Use nine actual logical Boolean variables u,v,w,s,t,a,h,b,c, five positive distinct proper exact-one rows:
+(u,v,w), (u,s,t), (v,s,a), (w,h,b), (t,h,c).
+This is the triangular prism matching chart with one node structure removed. It is a bounded-degree logical stock (not itself proper square cubic). Real free coordinates (u,v,s,h) give
+w=1-u-v, t=1-u-s, a=1-v-s, b=u+v-h, c=u+s-h.
+Indeed substitution is exact equivalence with all five rows.
+
+In the all-one-origin GF2 chart, the four free normals are independent, and w=u+v, t=u+s, a=v+s, b=u+v+h, c=u+s+h in normal notation. All nine normals are distinct nonzero, so mandatory unary/equal-signature relations give no gain. The initial leading square span consists of the four diagonal squares, uv,us,vs, (uh+vh),(uh+sh), rank9 in ten degree-two monomials. All coefficients nonzero as written can be rescaled; this follows directly by subtracting the first squares from each of w,t,a,b,c.
+
+XOR all five actual rows: u,v,w,s,t,h occur twice, leaving the true odd triple a,b,c. Its sum a+b+c=1+2u-2h. The carry (a+b+c-1)/2=u-h is Boolean. Its square leading term adds uh modulo diagonal terms, independent of the initial span since uh, vh, sh coefficient subspace was the span of (1,1,0),(1,0,1). Thus rank grows to ten/full. The same quadratic can be derived by unit propagation under u=0,h=1: u=0 implies w=1-v,t=1-s; h=1 forces w=t=b=c=0, so v=s=1 contradict (v,s,a). Hence this is NOT a strict gain over a bank already saturated by all literal-pair UP. It is a strict gain only over the native square bank plus GF2 unary/aliases. One can transparently regularize a bounded-degree positive logical stock by the previously verified pair+singleton cloud compiler when its explicit hypotheses/counts hold; this section alone does not assert a native square cubic control.
+
+## 5. Fixed one-shot negative Möbius control (no retuning)
+
+The exact indexed data accompany this note:
+c7-logical-mobius-ladder8-minus-vertex0-fixed-GF2-real-symbol-UP-pair-collision-negative-control-result-20261228.json.
+It is the fixed 7-row positive logical matching stock from the Möbius ladder on vertices 0,...,7 (cycle and opposite chords), deleting vertex0 and keeping three exposed stubs a1,a4,a7. Its actual rows and label order are listed in the data. Exhaustive enumeration of all 4096 Boolean words gives eight exact words (listed). GF2 rank7 on 12 variables; all 12 actual normals distinct nonzero. No single pin unit-propagation contradiction. Real nullity5 with explicit particular and normal dictionary; native quadratic rank12/15. All 264 literal pair assignments were tested by exact-one unit propagation (12 choose2 times4), of which30 are inconsistent. The UP forbidden-product symbol bank reaches rank13/15. There are eight distinct actual odd triples (seven original and the boundary triple a1,a4,a7); their carry bank also reaches rank13. Full representative pair-collision bank has 59 differences (including constant/diagonal and tautological rows as specified). It reaches rank13; combining UP, odd triples, and collisions still rank13. Thus NO observed incremental parity quadratic gain after UP. The test was predeclared once and executed without selecting a favorable outcome. This is a method-specific negative control, not an impossibility theorem about all parity augmentation.
+
+## 6. Independent fixed N585 actual proper cubic control and critical caveat
+
+Root independently computed the exact GF2 kernel of our previously frozen fixed N585 rank-safe three-module actual proper cubic carrier. Rank580/nullity5, 16 actual GF2 normal classes, 3,347,265 distinct physical odd triples including all585 rows, and 43 distinct nonzero real sum normals. In the ORIGINAL unpinned actual real chart, three true virtual carry polynomials suffice for exact quadratic rank12→13→14→15 (full):
+actual material IDs [0,1,203], sum normal (2,-2,0,0,0);
+[0,1,395], sum normal (2,0,-2,0,0);
+[2,203,395], sum normal (-2,-2,-2,0,0).
+These were computed from exact GF2 odd relations and actual real normals, not from a target. Root previously obtained no quadratic gain from 612 actual literal-pair UP tests on 18 distinct actual readouts (nine contradictions already in span). Root then independently used exact rational finite multiplication algebra with these three virtual polynomials, reducing old degree<=3 dimension56 to degree<=1 dimension6, quotient dimension3 and extracting a true weight195 physical word with all585 actual rows exact. The three count levels were 1,1,3. This is an exact positive original-chart solver control.
+
+BUT the same GF2 chart has a zero normal class of144 physical materials x=1, whose real normals are the three directions -2e0,-2e1,-2e2. These *mandatory direct GF2 pins* already reduce the real chart d=5 to d=2, with surviving real normals ±e0,±e1,±(e0+e1) and constants0/1. The native quadratic rank is then already full 3/3. Therefore the carry route here is independently valid but is NOT incremental evidence over linear GF2 saturation. This is precisely why section1 is mandatory. Root archives its independent exact code/results separately.
+
+## 7. Scope
+
+An actual nonlocal parity relation may be useful even where no native proper triple expresses it, but neither a parity dimension nor a large number of collisions is by itself a bound on symbolic regularity, a SAT algorithm, or an NP complexity implication. Above rank tests are fully explicit and target-safe, and all recovered exact words must be backfilled and verified against every original row. The next substantive issue is whether structural pair-character quotient conditions after mandatory GF2 and UP saturation can force small real prolongation, or whether a strict residual control exists. The fixed data here establish only the stated initial-symbol gains, the positive independent original-chart solver route, and honest negative residual caveats.

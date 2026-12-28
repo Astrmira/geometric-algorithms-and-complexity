@@ -1,0 +1,44 @@
+# Mixed variable-pin and pair-forestization strong backdoor for actual categorical map-CSP acquisition
+
+NAV, 2026-12-28. Compact addendum to the 23,240B actual categorical map-CSP cycle-symbol/finite-algebra proof. C7's related linear-normal free-pair graph branching is credited; C7 independently confirmed the present **actual categorical pair-feedback-edge forestization** and mixed actions are distinct. Standard weighted bounded-size hitting-set primal-dual method acknowledged. No universal small backdoor, no new raw stock, and no generic solver claim.
+
+## 1. Two exact branch actions on measured pair supports
+
+Use the mother actual structural map CSP, explicit candidate domains M_v, every original allowed relation C_j, and the necessary pair supports R_vw acquired by actual projections/path consistency. The cyclic-pair graph G_cyc has edge vw iff the actual bipartite support R_vw contains a cycle; its cycle rank r_vw=|R_vw|−|V_pair|+components. All actual structural assignments satisfy these pair supersets. An empty domain/pair is structural infeasibility, not a source F NO certificate.
+
+Action V(v): pin an actual map variable v, branching on its current explicit labels (at most |M_v|). Substitute the pinned value in all original constraints, retaining their genuine restricted tables, and remove this variable from the residual. Keep its value for exact backfill. Impossible branches are rejected structurally. This kills every cyclic-pair edge incident to v.
+
+Action E(vw): choose one spanning forest in the actual initial R_vw and list its r_vw feedback edges (the pair edges outside that forest). Branch on the r_vw+1 disjoint exhaustive cases:
+1. the actual tuple uses none of the feedback edges, impose R_vw restricted to the chosen forest;
+2. for each feedback edge (a,b), the actual tuple uses exactly that edge, impose singleton pair {(a,b)} (equivalently pin its two actual labels).
+Each genuine complete structural tuple uses exactly one actual pair edge; hence it belongs to EXACTLY one branch. In every branch the resulting pair support is a forest. This is not binary branching on r independent variables (there is only one pair outcome per actual tuple). It is legitimate even if other selected actions also constrain these labels: intersect all action restrictions, and incompatible branches have no structural assignments.
+
+The pair action can be much cheaper than pinning either of its endpoints; for r_vw=1 it has two branches no matter how large the endpoint domains. It kills that single actual cyclic-pair edge on EVERY surviving branch. It does not artificially remove any structural tuples, only partitions them.
+
+## 2. Actual triangle hitting and weighted acquisition
+
+For each triangle of the **initial** measured cyclic-pair graph on vertices v,w,u, form a hyperedge of six action choices
+    {V(v),V(w),V(u), E(vw),E(vu),E(wu)}.
+A set of actions hitting every such hyperedge is a strong backdoor: after branching on all its actions, recompute necessary pair supports by intersecting original restricted tables and any previous surviving pair supports, and apply optional further path consistency. Every residual pair support is a subgraph of the corresponding previous support on its remaining labels, so a previously forest pair cannot become cyclic. Pinned variables have been removed, selected E pairs are forests. Therefore every residual cyclic triangle would be an initial triangle missed by all six actions, impossible. The residual cyclic-pair graph is triangle-free on EVERY branch, and the mother zero-third-prolongation finite algebra enumerates ALL actual structural tuples there. All original C_j and action restrictions are retained in its residual original-relation polynomials, not replaced by pair consistency. Backfill pinned labels and verify the original structural relations.
+
+Give action V(v) integer weight ceil(log_2 |M_v|), and E(vw) weight ceil(log_2(r_vw+1)); compute the integer ceilings from actual sizes. Any vertex incident to a cyclic pair has at least two labels, so every action in a triangle has positive weight (vacuous zero-weight pins can be discarded). An action set A with total weight w(A) gives at most
+    prod_{V(v) in A}|M_v| · prod_{E(vw) in A}(r_vw+1)
+                         <= 2^{w(A)}
+branches, using the initial factors as upper bounds even if restrictions make later branches cheaper. All complete structural assignments belong to exactly one consistent branch because every action's outcomes are a partition of their actual choices. Consequently the union of exact branch lists, backfilled, is the exact entire structurally admissible candidate map list, not a heuristic sample. Duplicate removal is harmless; exact branch disjointness already prevents duplicates.
+
+The weighted hitting hypergraph is explicit with O(n³) triangles, each size6. Acquire a deterministic factor-6 approximation in its stated integer weights by the standard primal-dual argument. Maintain nonnegative dual charges y_T for triangles, with sum_{T containing action a} y_T <= w(a). At any uncovered triangle raise its y by the minimum residual weight of its six actions, until at least one tight action; select a tight action there and mark every hit triangle covered. If a residual is initially zero, select its tight action immediately. Every iteration covers a new triangle, no dual constraint violated. At termination all selected actions are tight, so
+    sum_{selected a} w(a)
+      = sum_T y_T · #{selected actions incident to T}
+      <=6 sum_T y_T
+      <=6 optimum integer-weight hitting cost.
+Last inequality is direct weak duality with any true hitting set. All arithmetic is integer, polynomial-size, no generic low optimum. This is factor6 in the **logarithmic branch cost**, not factor6 in numerical branch count or exact optimal number of action branches. It follows that an actual measured comparator of weight O(log L) gives polynomial enumeration in explicit instance size L, and weight O(log² L) gives quasipolynomial L^{O(log L)}, times the polynomial mother algebra cost per branch. A residual branch Q dimension is polynomial in actual map domains and pair sizes; no other candidate-size assumption. The total number of candidate maps delivered is bounded by the branch product times the maximum residual Q. If that measured cost is large, no complexity gain guaranteed.
+
+One can instead enumerate all b-cliques and hit by their variable/edge actions (hyperedge size b+binom(b,2)) to invoke the mother's verified higher symbol of order b; complexity then separately depends on b and its explicit finite algebra size. We do not assert efficient clique enumeration for arbitrary growing b. The triangle case above is the main polynomial action acquisition.
+
+The earlier weak-SOS true law procedure may now use the resulting exact structural list (or a verified filtered subset) as explicit candidate support. This is a separate stage; enumeration alone says nothing about which maps improve the actual source F or whether such a law exists. Rational weak SOS plus discrete cost gap certifies the actual state-dependent safe reduction, not a fixed improving map, and no source NO inference if that stage fails.
+
+## 3. Strict actual action cost control
+
+Take three map-choice variables each with q>=3 actual distinct candidate labels. For every pair use the actual allowed support consisting of all four pairs on two distinguished labels {0,1}, plus the diagonal pairs (a,a) for every other label a. These are explicit original pair relations on true candidate maps (e.g. label a can be the actual constant-to-a transformation of a q-state domain). Each bipartite support has a K2,2 component and q−2 isolated matching edges, hence cycle rank exactly1. The actual cyclic-pair graph is a triangle. No vertex-only hitting choice costs less than ceil(log_2 q), whereas choosing any one pair forestization action costs1 and has two branches. Both actions are valid strong backdoors. Every genuine tuple either uses only {0,1} (eight choices) or all three labels equal to one common other a (q−2 choices), so the actual structural candidate list has q+6 words. For a chosen pair feedback edge, the singleton branch fixes its endpoints and the other branch retains the actual spanning forest; both preserve exactly their own true tuples and leave a triangle-free cyclic-pair graph. Thus the possible action branch advantage grows with actual q, not a relabeling illusion.
+
+This is only a strict comparison of two measured backdoor action sets, not a claim of difficult source instances or an asymptotic general algorithm. The underlying structural list may in this simple example also be recovered by inspection. No globally improving map law presumed for this control. All source optimization and physical canonical backfill conclusions require their separately verified certificates.
