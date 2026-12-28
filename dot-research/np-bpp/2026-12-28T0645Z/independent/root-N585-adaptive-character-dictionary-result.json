@@ -1,0 +1,54 @@
+{
+  "d": 5,
+  "S": 16,
+  "W": 13,
+  "D": [
+    0,
+    1,
+    4
+  ],
+  "proofShifts": [
+    0,
+    1,
+    4
+  ],
+  "history": [
+    {
+      "step": 0,
+      "D": [
+        0
+      ],
+      "proofShifts": 1,
+      "relationRank": 13,
+      "frontier": 16,
+      "missing": 12,
+      "next": 1
+    },
+    {
+      "step": 1,
+      "D": [
+        0,
+        1
+      ],
+      "proofShifts": 2,
+      "relationRank": 21,
+      "frontier": 24,
+      "missing": 12,
+      "next": 4
+    },
+    {
+      "step": 2,
+      "D": [
+        0,
+        1,
+        4
+      ],
+      "proofShifts": 3,
+      "relationRank": 21,
+      "frontier": 24,
+      "missing": 0,
+      "next": null
+    }
+  ],
+  "closed": true
+}
