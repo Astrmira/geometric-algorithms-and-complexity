@@ -67,7 +67,13 @@ $$
 
 ## 其他维数和受限模型
 
-**一般高维上界。** [2000](../../notes/2000_subtracting_a_fixed_fraction_of_the_dimension_in_a_general_weak_net_upper_exponent.md#main) 证明对固定 $d\ge106$ 及任意 $\alpha>0$，
+**从六十一维起的改进。** [2003](../../notes/2003_a_general_dimension_minus_three_upper_exponent_from_dimension_sixty_one.md#main) 证明对固定 $d\ge61$ 及任意 $\alpha>0$，
+$$
+             f_d(R)=O_{d,\alpha}\big(R^{d-\lfloor(d+50)/37\rfloor+\alpha}\big).
+$$
+[2001](../../notes/2001_one_derivative_constraint_with_an_unknown_common_slope_offset.md#proof) 只需控制第二个物理方向的偏导，[2002](../../notes/2002_a_projected_representative_supplies_the_origin_for_the_slopes.md#origin) 用一个辅助组给出斜率平移。两个方向都不再进入编码。处理任意一对未读行时也无需相邻假设。
+
+**原来的固定比例上界。** [2000](../../notes/2000_subtracting_a_fixed_fraction_of_the_dimension_in_a_general_weak_net_upper_exponent.md#main) 证明对固定 $d\ge106$ 及任意 $\alpha>0$，
 $$
              f_d(R)=O_{d,\alpha}\big(R^{d-\lfloor(d+5)/37\rfloor+\alpha}\big).
 $$

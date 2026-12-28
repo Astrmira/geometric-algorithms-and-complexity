@@ -94,7 +94,9 @@ $$
 
 ### 平面之外与特殊输入
 
-**一般高维上界从 [2000](../../../notes/2000_subtracting_a_fixed_fraction_of_the_dimension_in_a_general_weak_net_upper_exponent.md#main) 开始。** 每个 $k\ge3$ 在 $d\ge37k-5$ 维均给出 $f_d(R)\le R^{d-k+o(1)}$。参看 [1996](../../../notes/1996_a_dimension_bound_for_products_from_the_curvature.md#rank) 的乘积秩计数、[1997](../../../notes/1997_placing_anchors_when_curvature_and_coordinate_orders_disagree.md#one-sided) 的单侧插值和 [1999](../../../notes/1999_removing_code_coordinates_paid_for_by_anchor_values.md#code) 的编码维数。仍须缩小与下界的差距。
+**适用维数更新。** [2003](../../../notes/2003_a_general_dimension_minus_three_upper_exponent_from_dimension_sixty_one.md#main) 使 $k\ge3$ 所需的维数降为 $d\ge37k-50$，例如第 61 维的上界主幂至多 58。[2001](../../../notes/2001_one_derivative_constraint_with_an_unknown_common_slope_offset.md#main) 和 [2002](../../../notes/2002_a_projected_representative_supplies_the_origin_for_the_slopes.md#main) 说明怎样去掉方向参数。
+
+**固定比例上界的推导从 [2000](../../../notes/2000_subtracting_a_fixed_fraction_of_the_dimension_in_a_general_weak_net_upper_exponent.md#main) 开始。** 每个 $k\ge3$ 在 $d\ge37k-5$ 维均给出 $f_d(R)\le R^{d-k+o(1)}$。参看 [1996](../../../notes/1996_a_dimension_bound_for_products_from_the_curvature.md#rank) 的乘积秩计数、[1997](../../../notes/1997_placing_anchors_when_curvature_and_coordinate_orders_disagree.md#one-sided) 的单侧插值和 [1999](../../../notes/1999_removing_code_coordinates_paid_for_by_anchor_values.md#code) 的编码维数。仍须缩小与下界的差距。
 
 **矩阵束与仿射锚点。** [1992](../../../notes/1992_pivot_rows_of_a_matrix_pencil_without_a_singular_value_bound.md#main) 对行向量任意接近相关的矩阵也能选预设的核。[1994](../../../notes/1994_affine_anchor_equations_for_adjacent_unread_rows.md#main) 给出末两维方程为仿射式时的用法。
 

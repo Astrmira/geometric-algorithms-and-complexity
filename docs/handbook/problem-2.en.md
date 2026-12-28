@@ -111,7 +111,13 @@ On a table extracted at the endpoint, [Note 1833](../../notes/1833_normalized_la
 
 ## Higher dimensions
 
-**General high-dimensional bound.** For every fixed $d\ge106$ and every $\alpha>0$, [2000](../../notes/2000_subtracting_a_fixed_fraction_of_the_dimension_in_a_general_weak_net_upper_exponent.md#english) gives
+**Improvement from dimension 61.** For fixed $d\ge61$ and every $\alpha>0$, [2003](../../notes/2003_a_general_dimension_minus_three_upper_exponent_from_dimension_sixty_one.md#english) gives
+$$
+             f_d(R)=O_{d,\alpha}\big(R^{d-\lfloor(d+50)/37\rfloor+\alpha}\big).
+$$
+[2001](../../notes/2001_one_derivative_constraint_with_an_unknown_common_slope_offset.md#english) needs a derivative bound on variations in just the second physical component. [2002](../../notes/2002_a_projected_representative_supplies_the_origin_for_the_slopes.md#english) obtains a slope shift from an auxiliary group. The two directions no longer enter the code, and the argument works for nonadjacent pairs as well.
+
+**Earlier fixed-fraction bound.** For every fixed $d\ge106$ and every $\alpha>0$, [2000](../../notes/2000_subtracting_a_fixed_fraction_of_the_dimension_in_a_general_weak_net_upper_exponent.md#english) gives
 $$
              f_d(R)=O_{d,\alpha}\big(R^{d-\lfloor(d+5)/37\rfloor+\alpha}\big).
 $$
