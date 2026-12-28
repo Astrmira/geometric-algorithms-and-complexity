@@ -1,0 +1,46 @@
+# Actual N40320 YES rank296 derived normal matroid: complete exact regularity recognition
+
+Scope: one fixed root-authorized DERIVED type dictionary only, no raw generation, no new chart, no target values, no tuning. Source root-actual-YES-N40320-reduced-rank296-types-20261228.json (44,706 bytes when read), explicitly scoped by root to actual positive full raw odd chart restricted solely by certified necessary unary pins from exact rank2 and measured rank3 coupling LP, all row identities verified. The stored homogeneous chart has measured rank296 and pins_rank153. We used the type list (normal mask, affine offset, actual multiplicity); total multiplicity40320. Normal matroid concerns homogeneous mask vectors only; offset and multiplicity irrelevant to regularity, both kept by the source. This is an actual reduced chart diagnostic, not a raw regularity result nor universal regularity.
+
+**Positive exact outcome: the represented simplified normal matroid is REGULAR.** This is a complete forbidden-minor recognition on observed small direct-sum components, not absence of a few Fano restrictions. Primary Tutte criterion for binary matroids: regular iff no Fano F7 or dual F7* minor (stated explicitly in P. D. Seymour, Decomposition of Regular Matroids, JCTB 28 (1980) §1, primary PDF https://web.math.princeton.edu/~pds/papers/regular/paper.pdf). We use duality and exact linear minors. Deleting zero columns and duplicate nonzero masks preserves regularity equivalence: they are loops and parallel extensions of the simplification, both preserve regularity, and deletion minors preserve it. No numerical optimizer or external CMR implementation used.
+
+## 1. Verified complete direct sum decomposition of homogeneous type bank
+
+Observed 582 distinct (mask,offset) records; after ignoring zero mask and deduplicating nonzero masks there are 444 distinct nonzero actual normal labels. Exactly 296 are singleton-coordinate mask powers of two; their bit positions are sparse in the original chart (we retain original hex labels, merely index those actual singleton axes compactly for representation). They are independent and every other mask is exactly xor of its listed actual singleton axes, checked by reconstructing each full hex mask. Thus rank296 complete actual basis, with 128 support-two and 20 support-three additional labels. No change of chart or pinning.
+
+Construct graph on those singleton axes, joining all axes occurring in each nonbasis support. Components give an exact direct sum of matroid restrictions: every actual column lies wholly in one coordinate summand, spans of different summands are independent, so any dependence or circuit is confined to one summand (a circuit in more than one would decompose by projections). Conversely a circuit from a single nonbasis label plus its supporting singleton axes connects precisely those axes, so these are intrinsic matroid components as well (singleton coloops isolated). It is enough here to use exact direct sum. Fano and dual Fano are connected, so no forbidden minor can span distinct direct-sum components: contractions/deletions act per component and direct sum of nonempty components disconnected. Equivalently each component regular iff whole regular, using regular direct sum closure/minor inheritance.
+
+Measured components (rank / distinct nonzero label count):
+
+    94 × (1 / 1)
+    48 × (3 / 5)
+     2 × (7 / 13)
+     4 × (11 / 21)
+
+Total 148 components, rank sum296, label sum444. Maximum rank11; maximum label count21. This observation enables exact exhaustive excluded-minor tests even though total rank296. Does not imply these components were already available before necessary pins.
+
+## 2. Why the contraction test is COMPLETE for each component
+
+For component matroid on n columns spanning GF2^r, any F7 minor exists iff some independent contraction set S of rank r−3 leaves all seven distinct nonzero quotient vectors in GF2^r/span(S) (then restrict to one column per type). Easy direction: contract represented independent columns and delete all other labels, F7 represented by all seven nonzero 3-dimensional vectors.
+
+Other direction: suppose arbitrary contraction C and deletion D has F7 restriction on seven surviving labels. Write W=span(C), choose actual independent subset spanning W (replacement does not change projection). Their seven images span a three-dimensional subspace U in ambient quotient V/W and are all seven nonzero elements of U. Extend a basis of U to a basis of V/W using projected actual column labels outside those seven and C basis (all columns span ambient; deletion candidates allowed to be contracted instead). Let W' be span of C basis plus these complementary actual labels, total dimension r−3, whose quotient modulo W is disjoint from U. Thus quotient by W' preserves all seven Fano images distinctly and now has dimension3. The combined independent contraction set exists among actual labels. Enumerating ALL independent subsets of original labels of cardinality r−3, regardless of any starting basis, is therefore complete. If ambient r<3 or residual n−(r−3)<7, impossible; skips based only on those size/rank necessities.
+
+For F7* minor, use exact binary dual matrix. In ordered actual singleton basis and extra labels, component is [I_r | R]; dual is [R^T | I_(n−r)] in SAME column order (binary signs same). Complete primal-style test on the dual is equivalent to F7* minor absence in original by minor duality. All compact local ranks ≤11 for primal, ≤10 for dual, represented as small exact integer bit masks. Gaussian echelon insertion with independent candidates and reduction of every remaining actual column gives quotient types; a 3D quotient has ≤7 nonzero types. This is exhaustive; no heuristic basis-choice dependence.
+
+Replay enumerates all subsets by deterministic recursive combinations, pruning only if an already selected prefix is linearly dependent (all supersets then dependent). At each leaf of size r−3, reduce all labelled columns by triangular basis, count distinct nonzero quotient types. Independent subsets tested explicitly; total subsets computed by binomial coefficient, difference dependent. If any quotient has all7 types, record actual contraction/retained labels as F7 certificate. No such witness occurred. All independent leaves visited, no early stop. Exact counts:
+
+    component group    primal total    primal indep    dual total   dual indep   max quotient types P/D
+    4 × (11,21)         813,960         383,040        465,120      139,392                5 / 5
+    2 × (7,13)            1,430           1,280            572          440                5 / 4
+    48 × (3,5)          skipped by residual n<7; dual rank<3
+    94 × (1,1)          skipped by rank; dual rank0
+
+No F7 on either side of any component. Tutte's binary forbidden-minor criterion therefore certifies all 148 components and whole simplified actual normal matroid regular. Parallel/loop reinsertion preserves regularity of full rank296 type-column matroid. The check is on actual derived masks, not target assignment, not supplied generic solver.
+
+An earlier fixed necessary scan on the same dictionary (retained optional companion) checked direct Fano restriction primal and dual, then projection onto triples of original actual singleton basis, and all one actual basis exchanges, both primal/dual. None found. Counts: primal 148 direct rank2 planes, 65,268 extension tests; dual 48 planes, 9,744 tests; fixed basis candidate triples20/304; all 316 basis exchanges each side with 6,856/96,064 projected triple candidates, zero witnesses. These were merely necessary until the subsequent COMPLETE component scan above. No interpretation based solely on negative partial scan.
+
+## 3. What this establishes and what it does not
+
+The actual reduced YES normal matroid meets the regularity prerequisite of our preceding GOOD decomposition/geometry-free weighted partition theorem (dual regularity as well). Its small direct-sum components already give an exact local finite-state objective/count backend regardless of graph recognition; no uniform complexity gain from this measured instance itself. It is a genuine actual positive instance of the new matroid structural premise after root-certified pins, not a synthetic carrier alone. We have not asserted regularity of original full raw chart, nor of the paired NO chart, nor all high-girth instances. Regularity does not imply graphic or cographic (both proper subclasses); separate exact labelled graph recognition is needed before such claims. No minimum genus or generic branch depth follows from this test.
+
+Full companion complete replay is deterministic on externally provided parsed INPUT equal to the fixed derived JSON source. It returns the exact complete results (including component-by-component rank/size/subset counts) as JSON; optional preliminary replay likewise. The replay contains no saved-stock discovery, no other inputs, no random choices, no raw generation, no target search. All actual hex normal labels or compact basis indices are retained as appropriate; no undocumented basis rechart. Primary criterion and complete contraction extension argument above give sufficient recognition distinct from merely searching witnesses. No claim generic NP inclusion.

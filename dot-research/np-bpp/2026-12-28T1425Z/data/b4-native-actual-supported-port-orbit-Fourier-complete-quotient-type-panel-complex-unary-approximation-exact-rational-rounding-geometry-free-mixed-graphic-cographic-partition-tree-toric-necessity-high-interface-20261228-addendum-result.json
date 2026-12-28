@@ -1,0 +1,110 @@
+{
+  "tests": [
+    {
+      "tag": "negative square",
+      "r": 2,
+      "types": 3,
+      "zeros": 0,
+      "A": "4",
+      "positive": true,
+      "errorExceeds2neg30": false
+    },
+    {
+      "tag": "two nonzero",
+      "r": 2,
+      "types": 3,
+      "zeros": 1,
+      "A": "4",
+      "positive": true,
+      "errorExceeds2neg30": false
+    },
+    {
+      "tag": "irrational root",
+      "r": 2,
+      "types": 3,
+      "zeros": 0,
+      "A": "5",
+      "positive": true,
+      "errorExceeds2neg30": false
+    },
+    {
+      "tag": "signed zero constant",
+      "r": 2,
+      "types": 3,
+      "zeros": 1,
+      "A": "0",
+      "positive": false,
+      "errorExceeds2neg30": false
+    },
+    {
+      "tag": "full 7 types",
+      "r": 3,
+      "types": 7,
+      "zeros": 2,
+      "A": "100",
+      "positive": true,
+      "errorExceeds2neg30": false
+    },
+    {
+      "tag": "full 15 types",
+      "r": 4,
+      "types": 15,
+      "zeros": 7,
+      "A": "100",
+      "positive": true,
+      "errorExceeds2neg30": false
+    }
+  ],
+  "ports": [
+    {
+      "r": 3,
+      "reps": 1,
+      "portBits": 7,
+      "quotientPhases": 8,
+      "projectedWords": 32,
+      "multiplicity": "16",
+      "tuplePartition": "838080",
+      "projectedPartition": "52380",
+      "unary": {
+        "absoluteErrorBelowQuarter": true,
+        "roundedTuplePartition": "838080",
+        "imaginaryPartExactlyZero": true
+      }
+    },
+    {
+      "r": 3,
+      "reps": 2,
+      "portBits": 14,
+      "quotientPhases": 8,
+      "projectedWords": 32,
+      "multiplicity": "2048",
+      "tuplePartition": "107274240",
+      "projectedPartition": "52380",
+      "unary": null
+    },
+    {
+      "r": 4,
+      "reps": 1,
+      "portBits": 15,
+      "quotientPhases": 16,
+      "projectedWords": 64,
+      "multiplicity": "2048",
+      "tuplePartition": "212889600",
+      "projectedPartition": "103950",
+      "unary": null
+    }
+  ],
+  "incomplete": {
+    "types": [
+      1,
+      2
+    ],
+    "targetNormalized": [
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    "requiredThird": "1/16",
+    "strictlyPositive": true
+  }
+}
