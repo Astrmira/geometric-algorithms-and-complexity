@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 10:10 UTC
+
+Native B2 conditional structural algorithms: near-coordinate rank-two packet gluing and coordinate-pin parameter monotonicity; finite response factor incidence edge relaxation with actual original-row weights and explicit finite-menu variable DP; complete fixed-cube SCC block-affine quadratic recognition with independent 512-map exhaustive replay; sharp zero-private derivative stabilizer gain bound; designed odd three-sheet Fourier rank-excess-two method obstruction over earlier fixed-gap NO bases. No general favorable structure or NP inclusion, no new sampled raw stock.

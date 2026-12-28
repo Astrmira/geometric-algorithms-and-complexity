@@ -1,0 +1,111 @@
+{
+  "maps": 512,
+  "partitions": 13,
+  "scalar": 4,
+  "block": 13,
+  "bij": 24,
+  "bijectiveOutside": 11,
+  "mismatch": 0,
+  "groups": {
+    "ok": 13,
+    "singular-matrix": 60,
+    "own-quadratic": 439
+  },
+  "strict": {
+    "mask": 22,
+    "outputs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      5
+    ],
+    "scc": {
+      "lab": [
+        0,
+        0,
+        1
+      ],
+      "ok": true,
+      "mat": [
+        {
+          "block": [
+            0,
+            1
+          ],
+          "matrices": [
+            "1,2",
+            "2,3"
+          ]
+        },
+        {
+          "block": [
+            2
+          ],
+          "matrices": [
+            "1"
+          ]
+        }
+      ]
+    },
+    "scalar": false
+  },
+  "singular": {
+    "mask": 20,
+    "outputs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      7,
+      4
+    ],
+    "scc": {
+      "lab": [
+        0,
+        0,
+        1
+      ],
+      "ok": false,
+      "why": "singular-matrix",
+      "block": [
+        0,
+        1
+      ],
+      "rows": [
+        3,
+        3
+      ],
+      "z": 1
+    },
+    "scalar": false
+  },
+  "outside": {
+    "mask": 94,
+    "outputs": [
+      0,
+      1,
+      2,
+      5,
+      4,
+      6,
+      7,
+      3
+    ],
+    "scc": {
+      "lab": [
+        0,
+        0,
+        0
+      ],
+      "ok": false,
+      "why": "own-quadratic"
+    },
+    "scalar": false
+  }
+}
