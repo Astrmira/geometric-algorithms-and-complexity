@@ -1,0 +1,8 @@
+(()=>{
+const r=11,Q=new Set([1,3,4,5,9]),edges=[],idx=new Map;for(let i=0;i<r;i++)for(let j=i+1;j<r;j++){idx.set(i+','+j,edges.length);edges.push([i,j])}
+const e=(i,j)=>idx.get(Math.min(i,j)+','+Math.max(i,j)),out=(i,j)=>Q.has((j-i+r)%r),cycle=(i,j,k)=>out(i,j)&&out(j,k)&&out(k,i)||out(i,k)&&out(k,j)&&out(j,i);
+let tri=[],deg=Array(edges.length).fill(0),B=new Map;for(let i=0;i<r;i++)for(let j=i+1;j<r;j++)for(let k=j+1;k<r;k++)if(cycle(i,j,k)){let row=[e(i,j),e(i,k),e(j,k)];tri.push([i,j,k]);for(let x of row)deg[x]++;let v=row.reduce((a,i)=>a^(1n<<BigInt(i)),0n);for(let [p,b] of [...B].sort((a,b)=>a[0]-b[0]))if(v&(1n<<BigInt(p)))v^=b;if(v){let p=0;while(!(v&(1n<<BigInt(p))))p++;B.set(p,v)}}
+let tetra=0;for(let i=0;i<r;i++)for(let j=i+1;j<r;j++)for(let k=j+1;k<r;k++)for(let l=k+1;l<r;l++)tetra+=cycle(i,j,k)&&cycle(i,j,l)&&cycle(i,k,l)&&cycle(j,k,l);
+let minQ=tri.length,states=0,exact=0,minWitness=null;for(let h=0;h<1<<(r-1);h++){let p=i=>i===0?0:(h>>(i-1)&1),bad=tri.filter(([i,j,k])=>p(i)===p(j)&&p(j)===p(k)).length;exact+=bad===0;if(bad<minQ){minQ=bad;minWitness=h}states++}
+return {r,edges:edges.length,cyclicTriangles:tri.length,degreeHistogram:Object.fromEntries([...new Set(deg)].map(v=>[v,deg.filter(x=>x===v).length])),rank:B.size,required:edges.length-r+1,rankPass:B.size===edges.length-r+1,fullTetra:tetra,gradientPhases:states,minGradientQ:minQ,gradientExact:exact,minWitness,triangles:tri}
+})()
