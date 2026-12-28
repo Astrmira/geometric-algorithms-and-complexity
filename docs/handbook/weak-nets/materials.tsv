@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	9b1bda7b45f62f7c691a9834d18e7edae3d77d03702983e95baf10e5e0c5d372	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c71ed72cfa495728885806b24d87eed2aeea9a7c7c2abd0e35c537f8bef5dd91	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -978,6 +978,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	9b
 1953	笔记	notes/1953_reading_the_opposite_mark_along_a_three_step_path.md	从一个固定起点沿三步路读出对端标记	1899,1952,1954,1951,1949,1944	-	68a529c984d95fef14d6f8649335f33ea33a3e59d2f6923de3ac400d3dc54cda	-	-
 1954	笔记	notes/1954_reading_reversible_marks_from_the_endpoint_coordinates_alone.md	可逆传递的标记能由各自的端点坐标读出	1950,1951,1952,1953,1955,1901,1949	-	5263f0565862e4dc3ab47e142001065d101c506bda92df08cb422d1c71f6bfc9	-	-
 1955	笔记	notes/1955_changing_the_polynomial_on_every_flag_with_arbitrary_vertex_potentials.md	两端各给任意势，连多项式本身也可以逐旗改变	1939,1941,1954,1901,1953,1950	-	20f027f2490304c05da067a4eed2120fd1da6756266c6a9cb90f06f18e537660	-	-
+1956	笔记	notes/1956_stable_inverse_branches_from_two_approximate_readings.md	有两个方向的近似读数，何时能选到稳定的互逆分支	1950,1954,1957,1949,1951,1952,1896	-	306d3754d45b1dd2c668f2181f6ee85fe55eb3d55ae0d17d280c719e5527fa0d	-	-
+1957	笔记	notes/1957_a_joint_test_for_one_extra_real_at_each_end_of_a_flag.md	点与行各附一个实数，两个端点分别避开短方程就可以合起来检验	1956,1954,1958,1901	-	c5e6037ff0a014f74aad2fd2be94c5c46e892d6e9e336da48fbdf550d5f9cc07	-	-
+1958	笔记	notes/1958_five_free_coordinates_of_a_seven_step_walk_with_fixed_ends.md	七步游走在固定两端后的五个自由坐标	1937,1900,1942,1957,1959,1901,1956	-	a1f08241535870df9ecfbc95b33696ce0f4e61467b3ee7e130ae466a5b43cef4	-	-
+1959	笔记	notes/1959_all_point_coordinates_on_closed_walks_from_eight_steps.md	八步起的闭游走，全部点坐标联合避开逐路短方程	1938,1958,1960,1901,1942	-	316f107149f2c991dfd231ed21a336e8744cbf1c70fa3a51b0fe3cf6677c78a5	-	-
+1960	笔记	notes/1960_shortest_even_lengths_for_joint_polynomial_weights_through_degree_twelve.md	闭路多项式权的联合检验，二至十二次的最短偶数长度	1939,1947,1959	-	f60e7a02c7cfd27c3c8d392499aecc3053cb0a2a054b70a8a1b4b76fb0c0e321	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1339,4 +1344,6 @@ contact_derivatives_and_closed_walk_sums.py	复算	experiments/handbook_20261223
 charts_projection_and_joint_walk_readings.py	复算	experiments/handbook_20261223/charts_projection_and_joint_walk_readings.py	1944–1947 小梯度值、条件化、自由坐标、逐列取向与多段求和	1944,1945,1946,1947	-	7bd5b3a1539f0218ad77bd3374e8746f82ef97820b7a5b9370556931bd9632a1	experiments/handbook_20261223/全量复算.txt#L1437-L1442	ac7d876160090870f2ec8e7f16b0f8061fa3cd9c2725b86c2b4b331d3d60208f
 boxes_and_short_flag_tests.py	复算	experiments/handbook_20261223/boxes_and_short_flag_tests.py	1948–1950 两侧度数、窄格计数、层间扩张与逐行插值	1948,1949,1950	-	81924378f7fd2409518097103041b6c849794157d96ddc1d4911778c0cc9d011	experiments/handbook_20261223/全量复算.txt#L1444-L1447	fa79da95da55dc6cfc4becf0b1d7c955df7b689eb5bb0377f182c9d42fe04031
 reversible_marks_and_changing_polynomial_weights.py	复算	experiments/handbook_20261223/reversible_marks_and_changing_polynomial_weights.py	1951–1955 两点反解、混合偏导、三步传递和逐旗多项式	1951,1952,1953,1954,1955	-	7c7740d41dbb106cfc89a0fc3ad7da15a712e7980104b6922e87a3c359351af3	experiments/handbook_20261223/全量复算.txt#L1449-L1453	6c9c727fbb56b0223b73f0f2d8f07a8fa678ffc34b581caf1ac39016db86b7ed
+inverse_branches_seven_steps_and_polygon_coordinates.py	复算	experiments/handbook_20261223/inverse_branches_seven_steps_and_polygon_coordinates.py	1956–1959 逆分支、匹配、两端抽样和闭路有理坐标	1956,1957,1958,1959	-	9a5d7789f5c68ee7b3b1ee4aa7e47eec29a9191492bc0fd14840481c36f17a7e	experiments/handbook_20261223/全量复算.txt#L1455-L1459	d6872158090ef149a01cf95f1aa2f4d57a01f3ee20daa135dfefa051a3a6236c
+polygon_jacobian_certificates.py	复算	experiments/handbook_20261223/polygon_jacobian_certificates.py	1960 二至十二次多边形雅可比的十一张满秩子式证书	1960	-	7a1c4259ab4a3b92ed74620810281fadb0fff19bf2f6ee518e1cea4a9d1cedb7	experiments/handbook_20261223/全量复算.txt#L1461-L1474	422c204cc84352fa27ab5603b319b8d09804477933d755b2151d21e5dc6e7660
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
