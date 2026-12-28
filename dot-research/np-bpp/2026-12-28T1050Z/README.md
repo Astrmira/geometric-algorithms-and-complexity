@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 10:50 UTC
+
+Conditional B2 structural algorithms: full odd cyclic deck extraction and favorable odd regular deck QP subnormal-chain acquisition (independent group-theory audit PASS); actual discrepancy nonlinear zero-implication SCC restoration; 3-sparse integer real-kernel mod3 centered exact solver and blind structured frequency acquisition (independent audit PASS); approximate pair-balance count conditional expectation with mechanical weighted-twin metric bound and strict exact-classification obstruction; inherited exact-repeat high-girth comparator method boundary; semantic zero-risk quadratic profile hull acquisition, with exact finite root replay. No universal favorable graph/basis/control/quotient assumption, no general NP inclusion.
