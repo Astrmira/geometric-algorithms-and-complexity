@@ -1,0 +1,482 @@
+{
+  "fullTrace": [
+    {
+      "anchor": 4,
+      "size": 27,
+      "bank": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        21,
+        26,
+        31,
+        32,
+        37,
+        42,
+        47,
+        48,
+        53,
+        58,
+        63
+      ],
+      "witness": {
+        "ri": 0,
+        "type": "balanced pinned",
+        "u": 5,
+        "anchors": [
+          16,
+          21
+        ]
+      },
+      "children": [
+        {
+          "anchor": 16,
+          "size": 63,
+          "next": null
+        },
+        {
+          "anchor": 21,
+          "size": 63,
+          "next": null
+        }
+      ]
+    },
+    {
+      "anchor": 16,
+      "size": 27,
+      "bank": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        12,
+        16,
+        17,
+        18,
+        19,
+        21,
+        25,
+        29,
+        32,
+        33,
+        34,
+        35,
+        38,
+        42,
+        46,
+        48,
+        49,
+        50,
+        51,
+        55,
+        59,
+        63
+      ],
+      "witness": {
+        "ri": 0,
+        "type": "balanced pinned",
+        "u": 17,
+        "anchors": [
+          4,
+          21
+        ]
+      },
+      "children": [
+        {
+          "anchor": 4,
+          "size": 63,
+          "next": null
+        },
+        {
+          "anchor": 21,
+          "size": 63,
+          "next": null
+        }
+      ]
+    },
+    {
+      "anchor": 21,
+      "size": 27,
+      "bank": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        12,
+        16,
+        20,
+        21,
+        22,
+        23,
+        24,
+        28,
+        32,
+        36,
+        40,
+        41,
+        42,
+        43,
+        44,
+        48,
+        52,
+        56,
+        60,
+        61,
+        62,
+        63
+      ],
+      "witness": {
+        "ri": 0,
+        "type": "balanced pinned",
+        "u": 20,
+        "anchors": [
+          4,
+          16
+        ]
+      },
+      "children": [
+        {
+          "anchor": 4,
+          "size": 63,
+          "next": null
+        },
+        {
+          "anchor": 16,
+          "size": 63,
+          "next": null
+        }
+      ]
+    }
+  ],
+  "physical": {
+    "M": 622,
+    "N": 13062,
+    "profiles": 64,
+    "targets": 21,
+    "physicalChecks": 835968,
+    "driftChecks": 192,
+    "coupledTransitions": 1404,
+    "logicalLabels": 750,
+    "maxLogicalDegree": 32
+  },
+  "rows": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      0,
+      4,
+      8,
+      12
+    ],
+    [
+      0,
+      16,
+      32,
+      48
+    ],
+    [
+      0,
+      21,
+      42,
+      63
+    ]
+  ],
+  "required": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    12,
+    16,
+    32,
+    48,
+    21,
+    42,
+    63
+  ],
+  "strict": {
+    "initialSize": 12,
+    "initialForced": 0,
+    "first": {
+      "ri": 0,
+      "type": "P intersection",
+      "u": 1,
+      "anchors": [
+        4,
+        16,
+        21
+      ]
+    },
+    "nodes": 3,
+    "branches": 2,
+    "missing": 0,
+    "prunes": 0,
+    "success": true,
+    "size": 63,
+    "path": [
+      {
+        "row": 0,
+        "anchor": 4,
+        "newSize": 27,
+        "forced": 12
+      },
+      {
+        "row": 0,
+        "anchor": 16,
+        "newSize": 63,
+        "forced": 33
+      }
+    ],
+    "potential": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ]
+  },
+  "budgetTests": [
+    {
+      "b": 0,
+      "success": false,
+      "nodes": 4,
+      "branches": 3,
+      "prunes": 3
+    },
+    {
+      "b": 3,
+      "success": false,
+      "nodes": 4,
+      "branches": 3,
+      "prunes": 3
+    },
+    {
+      "b": 6,
+      "success": false,
+      "nodes": 4,
+      "branches": 3,
+      "prunes": 3
+    },
+    {
+      "b": 9,
+      "success": false,
+      "nodes": 4,
+      "branches": 3,
+      "prunes": 3
+    },
+    {
+      "b": 12,
+      "success": false,
+      "nodes": 4,
+      "branches": 3,
+      "prunes": 3
+    },
+    {
+      "b": 15,
+      "success": false,
+      "nodes": 5,
+      "branches": 9,
+      "prunes": 1
+    },
+    {
+      "b": 18,
+      "success": false,
+      "nodes": 5,
+      "branches": 9,
+      "prunes": 1
+    },
+    {
+      "b": 21,
+      "success": false,
+      "nodes": 5,
+      "branches": 9,
+      "prunes": 1
+    },
+    {
+      "b": 24,
+      "success": false,
+      "nodes": 5,
+      "branches": 9,
+      "prunes": 1
+    },
+    {
+      "b": 27,
+      "success": false,
+      "nodes": 5,
+      "branches": 9,
+      "prunes": 1
+    },
+    {
+      "b": 30,
+      "success": false,
+      "nodes": 5,
+      "branches": 9,
+      "prunes": 1
+    },
+    {
+      "b": 33,
+      "success": false,
+      "nodes": 5,
+      "branches": 9,
+      "prunes": 1
+    },
+    {
+      "b": 36,
+      "success": false,
+      "nodes": 5,
+      "branches": 9,
+      "prunes": 1
+    },
+    {
+      "b": 39,
+      "success": false,
+      "nodes": 5,
+      "branches": 9,
+      "prunes": 1
+    },
+    {
+      "b": 42,
+      "success": false,
+      "nodes": 5,
+      "branches": 9,
+      "prunes": 1
+    },
+    {
+      "b": 45,
+      "success": false,
+      "nodes": 5,
+      "branches": 9,
+      "prunes": 1
+    },
+    {
+      "b": 48,
+      "success": false,
+      "nodes": 5,
+      "branches": 9,
+      "prunes": 1
+    },
+    {
+      "b": 49,
+      "success": false,
+      "nodes": 5,
+      "branches": 9,
+      "prunes": 1
+    },
+    {
+      "b": 50,
+      "success": false,
+      "nodes": 5,
+      "branches": 9,
+      "prunes": 1
+    },
+    {
+      "b": 51,
+      "success": true,
+      "nodes": 3,
+      "branches": 2,
+      "prunes": 0
+    }
+  ],
+  "firstSuccessfulTestBudget": 51,
+  "missingUniverse": {
+    "initialSize": 12,
+    "initialForced": 0,
+    "first": {
+      "ri": 0,
+      "type": "P intersection",
+      "u": 1,
+      "anchors": [
+        4,
+        16,
+        21
+      ]
+    },
+    "nodes": 1,
+    "branches": 3,
+    "missing": 3,
+    "prunes": 0,
+    "success": false,
+    "path": null,
+    "potential": null
+  },
+  "trueTargetCount": 21,
+  "firstTarget": 21
+}

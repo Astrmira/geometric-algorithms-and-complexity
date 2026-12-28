@@ -1,0 +1,3 @@
+# Research batch 2026-12-28 1250 UTC
+
+Complete measured unit-potential bank closure/promotion acquisition, coupled four-plane canonical physical control independently rerun; disjoint-private quadratic semantic cut rank composition with mechanical coefficient-span decomposition; direct actual rich-plane safe hull closure and residual row rank-one independent-line exact/near solver, no hidden axes; mixed independent error/erasure affine LP and standard pure-erasure peeling threshold; cross-field actual planar pair-menu paid fixed-gap solver, and low omitted-normal-rank signed dominance gauge search with exact measured NSZ backend. No generic favorable rank/seed/bank, no general NP inclusion, no new sampled raw high-girth stock.
