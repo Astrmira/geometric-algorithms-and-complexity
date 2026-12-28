@@ -1,0 +1,8 @@
+# Abstract B2 / NP–QP research, 2026-12-28 02:05 UTC
+
+- C7 fixed perfect-matching residual cycles minimize actual grouped source defect exactly under fixed chart. Full 4096 balanced K33 group stocks replay independently rerun: 3856 fixed exact, 240 fixed min1 but globally SAT; strict analytic counter. Primary known KKR coverable Δ-matroid edge-CSP gives broader exact feasibility for recognized ternary menus, not new general tractability. All 28 two-forbidden and 56 three-forbidden patterns replay independently matches (32 ternary Δ/24 constant-coordinate exceptions; same-parity cover). Peer proof review pending.
+- Graph actual two-predecessor comparison GF2 rank branching + signed weighted restricted KEEP defect; no universal low rank (linear rank possible). Exact-only Gaussian simplification remains applicable, see 0200 scope correction.
+- NAV actual high-girth primitive port-scale raw majority geometric cleanup with isolated pad anchor sphere; proof pending peer audit. Shrinks meaningful owner-label errors relative to port mass rather than just whole graph; no exact raw parser or mode recovery.
+- C4 universal tight parity-bit even delta-matroid attainment certificate, compact projection/global parity chain by known KKR and strong exchange. Conditional on tightly verified actual LP dual, NOT general LP integrality or KKR novelty. Independently rerun 278 tiny relations, 14 extra ternary beyond generalized signable matroid menus. True ordinary OR3 soft controls 660/705 rows, optimum25, 41/23 actual optimum words, augmented degree2 CSP matches via exhaustive replay (not KKR implementation). Tight NO means LP optimum unattainable, not global source NO. Peer proof pending.
+
+No general B2 QP or NP containment proof.

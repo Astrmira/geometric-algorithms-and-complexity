@@ -1,0 +1,102 @@
+{
+  "tiny": [
+    {
+      "a": 0,
+      "relations": 2,
+      "generalized": 1,
+      "liftEvenDelta": 1,
+      "strictExtra": 0
+    },
+    {
+      "a": 1,
+      "relations": 4,
+      "generalized": 3,
+      "liftEvenDelta": 3,
+      "strictExtra": 0
+    },
+    {
+      "a": 2,
+      "relations": 16,
+      "generalized": 15,
+      "liftEvenDelta": 15,
+      "strictExtra": 0
+    },
+    {
+      "a": 3,
+      "relations": 256,
+      "generalized": 133,
+      "liftEvenDelta": 147,
+      "strictExtra": 14
+    }
+  ],
+  "cases": [
+    {
+      "parityVertex": -1,
+      "rows": 660,
+      "vars": 446,
+      "copies": 220,
+      "assigns": 7040,
+      "best": 25,
+      "dual": 25,
+      "minSlack": 5,
+      "price": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "tightSizes": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "generalizedMenus": 4,
+      "compatibleComplementGauge": false,
+      "liftedVariables": 21,
+      "factors": 16,
+      "allDegree2": true,
+      "optimalWords": 41,
+      "liftCount": 41,
+      "selectedVisible": "000000",
+      "actualBad": 25,
+      "checks": 660
+    },
+    {
+      "parityVertex": 0,
+      "rows": 705,
+      "vars": 476,
+      "copies": 235,
+      "assigns": 7520,
+      "best": 25,
+      "dual": 25,
+      "minSlack": 5,
+      "price": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "tightSizes": [
+        4,
+        7,
+        7,
+        7
+      ],
+      "generalizedMenus": 3,
+      "compatibleComplementGauge": null,
+      "liftedVariables": 21,
+      "factors": 16,
+      "allDegree2": true,
+      "optimalWords": 23,
+      "liftCount": 23,
+      "selectedVisible": "000000",
+      "actualBad": 25,
+      "checks": 705
+    }
+  ]
+}

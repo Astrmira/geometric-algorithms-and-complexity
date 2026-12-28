@@ -1,0 +1,10 @@
+// Fixed all 4^6 balanced K33 grouped signed stocks; no tuning, diagonal perfect matching.
+let av=[[0,1,2],[3,4,5],[6,7,8]],bv=[[0,3,6],[1,4,7],[2,5,8]],vs=av.concat(bv),M=(1<<0)|(1<<4)|(1<<8),X=[1,2,3,5,6,7],Ecycle=[1,7,6,3,5,2],Vcycle=[4,2,3,1,5,0];
+function Aforbid(type){return [type===0?0:1<<(type-1),7^(type===0?0:1<<(type-1))]}
+function Bforbid(type){return type===0?[6,5,3]:[1<<(type-1),7^(1<<(type-1)),7]}
+let cost=Array.from({length:6},(_,v)=>Array.from({length:4},(_,t)=>Array.from({length:8},(_,p)=>(v<3?Aforbid(t):Bforbid(t)).filter(q=>q===p).length)));
+function val(types,w){let c=0;for(let v=0;v<6;v++){let p=vs[v].reduce((z,e,i)=>z|((w>>e&1)<<i),0);c+=cost[v][types[v]][p]}return c}
+function dp(types){let best=Infinity;for(let anchor=0;anchor<2;anchor++){let D=[Infinity,Infinity];D[anchor]=0;for(let j=0;j<6;j++){let T=[Infinity,Infinity],v=Vcycle[j],a=Ecycle[j],b=Ecycle[(j+1)%6];for(let x=0;x<2;x++)for(let y=0;y<2;y++){if(j===5&&y!==anchor)continue;let w=M|(x<<a)|(y<<b),p=vs[v].reduce((z,e,i)=>z|((w>>e&1)<<i),0);T[y]=Math.min(T[y],D[x]+cost[v][types[v]][p])}D=T;}best=Math.min(best,D[anchor])}return best}
+let hist={},globalHist={},mismatch=0,firstFail=null,firstGap=null,failedTypes=0;
+for(let c=0;c<4096;c++){let t=Array.from({length:6},(_,i)=>c>>(2*i)&3),mb=Infinity,mw=0;for(let x=0;x<64;x++){let w=M;X.forEach((e,i)=>{if(x>>i&1)w|=1<<e});let y=val(t,w);if(y<mb){mb=y;mw=w}}let d=dp(t);if(d!==mb)mismatch++;hist[mb]=(hist[mb]||0)+1;if(mb>0){failedTypes++;let gb=Infinity,gw=0;for(let w=0;w<512;w++){let y=val(t,w);if(y<gb){gb=y;gw=w;if(y===0)break}}globalHist[gb]=(globalHist[gb]||0)+1;if(!firstFail)firstFail={code:c,types:t,fixedDefect:mb,fixedWord:mw,globalDefect:gb,globalWord:gw};if(gb<mb&&!firstGap)firstGap={code:c,types:t,fixedDefect:mb,fixedWord:mw,globalDefect:gb,globalWord:gw};}}
+let result={stocks:4096,fixedChartHistogram:hist,dpMismatches:mismatch,failedTypes,globalHistogramForFixedFail:globalHist,firstFail,firstGap};console.log(JSON.stringify(result,null,2));
