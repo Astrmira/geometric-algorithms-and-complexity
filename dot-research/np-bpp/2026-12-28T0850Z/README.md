@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 08:50 UTC
+
+Six evidence files. NAV direct actual native global-anchor graphic matroid parity forest, unary residual exact DP and target-neutral clause cores, with fixed-owner branch size balancing (Graph independently audited) and constant shallow proof branching for fixed gap, still only subexponential with measured highgirth nullity. C3 exact asymmetric polar rank-shrink QP conditional lemma and strict full true quadratic-space bounded-degree obstruction. Graph exact integer q-bank gcd/Bezout/small support and two sign-compatible uniform layer DSU; local-profile Lyapunov robust LP/TU special case. No universal NP inclusion.

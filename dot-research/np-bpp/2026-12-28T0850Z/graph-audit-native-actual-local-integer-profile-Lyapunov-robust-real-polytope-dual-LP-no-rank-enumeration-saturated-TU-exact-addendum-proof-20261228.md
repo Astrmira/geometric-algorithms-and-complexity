@@ -1,0 +1,22 @@
+# Robust dual LP for physical Lyapunov descent: no profile enumeration, exact saturated TU case
+
+2026-12-28. Addendum to local integer-profile weighted physical Lyapunov LP. Same actual A, centered residue k0, homogeneous integer lattice Λ, fixed supplied q_i∈Λ with q_i(i)=2, support S_i, physical diagonal weights w_j≥1 and cap Σw_jk0(j)^2≤E. Let M=floor sqrt(E). This addendum is a sufficient polynomial-size LP over continuous local affine polytopes, and exactly matches the preceding integer-profile LP in a verified saturated/TU case. No generic favorable feasible margin, shift bank, or TU assumption.
+
+Write x=(1+k)/3, x0=(1+k0)/3 actual integer. On S_i the exact integer affine projection is x0[S_i]+π_{S_i}Λ. Its real affine hull has rational equations H_i u=h_i (find by Gaussian elimination). All actual energy-bounded words have integer x_j in
+ L=ceil((1−M)/3) ≤ x_j ≤ U=floor((1+M)/3).
+For sign σ=+1 consider the real local polytope with these boxes, H_i u=h_i and u_i≥2; for σ=−1 use u_i≤−1. These are the precise two possible integer violations of a Boolean coordinate. Write its inequalities F_{iσ} u≤f_{iσ}; if empty, check by rational LP and skip that sign. A true nonboolean local projection cannot be skipped because it would furnish an actual point in the real polytope.
+
+For u in a nonempty sign polytope, the exact energy drop expression in x coordinates is
+ a_{iσ}(w)^T u+b_{iσ}(w),
+ a_j(w)=18 σ w_j q_i(j),
+ b(w)=Σ_{j∈S_i} w_j[−6σ q_i(j)−9 q_i(j)^2].
+Indeed the shift k←k−3σ q_i changes only S_i, and k_j=3u_j−1. Require the minimum of this expression on the entire real polytope to be ≥gamma. The domain is compact and nonempty; exact rational LP strong duality makes this equivalent to existence of dual λ_{iσ}≥0 and unrestricted μ_{iσ} satisfying
+ −F_{iσ}^T λ_{iσ}+H_i^T μ_{iσ}=a_{iσ}(w),
+ b_{iσ}(w)−f_{iσ}^T λ_{iσ}+h_i^T μ_{iσ}≥gamma.
+All unknown coefficients w, λ, μ enter linearly because q_i and the polytope are fixed. Together with w≥1 and initial energy cap this is one rational LP of polynomial size, using at most two sign domains per actual selected material, not enumerating any projected rank or local integer profiles. Feasibility gives the same exact step-by-step physical descent (every true bounded residue word lies in an enforced sign domain when it violates a selected bit) in ≤floor(E/gamma) steps. Partial legal output still D≤2R for R rows touching unselected labels. LP infeasibility is merely failure of this sufficient relaxation; it does not imply the integer-profile LP infeasible or exact NO. Complexity depends on measured E/gamma and specified actual shifts, not on local rank for this acquisition.
+
+## Exact equivalence in a measured saturated integral projection
+
+Suppose for each selected support the projected homogeneous lattice πΛ is saturated in its real span. This can be checked from the nonzero Smith invariants of the integral projected basis, all of which must be one. Suppose moreover its real affine hull can be defined by a VERIFIED totally unimodular integer matrix H_i, with integer right-hand side h_i=H_i x0[S_i]. These are hypotheses on actual projected supports; arbitrary HNF/Gaussian matrices need not be TU. With integer boxes L,U and the sign threshold 2 or −1, the additional inequalities are signed unit rows, preserving total unimodularity (as does including both signs of equality rows). Every vertex of the resulting nonempty bounded real polytope is integral: choose independent active equations, their square coefficient determinant is ±1 by TU, and Cramer's rule gives integer vertex. By saturation each such integer point is in x0[S_i]+πΛ. Conversely every actual local integer profile in the corresponding box/sign domain is in this polytope. Thus its minimum linear drop is attained at an actual lattice profile. In this verified case the robust dual LP exactly enforces all the local integer-profile inequalities of the previous theorem, with no loss in replacing that finite set by the continuous relaxation, and no rank enumeration. The local projection still ignores possible energy outside its support, as in the preceding theorem; no exact global-domain characterization asserted.
+
+This uses classical TU integrality and LP duality, not a new general result about integer programs. Its application is to actual homogeneous shifts and projected physical integer residue profiles, and remains fully conditional. No new raw stock or general NP conclusion.
