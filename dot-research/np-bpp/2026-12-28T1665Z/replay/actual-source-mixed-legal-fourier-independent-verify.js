@@ -1,0 +1,12 @@
+function checkFourier(input,record){
+ const {n,rows,seed}=input,counts=Array.from({length:n},()=>[0,0]);for(const row of rows)for(const [v,s]of row)counts[v][s]++;
+ const gauge=counts.map(p=>p[0]<p[1]?0:1),R=[],C=[],H=[],F=[];for(let ri=0;ri<rows.length;ri++){let p=[],m=[];for(const[v,s]of rows[ri]){(s===gauge[v]?p:m).push(1n<<BigInt(v))}if(p.length===3)R.push(p);else if(p.length===2)C.push([m[0],p]);else if(p.length===1)H.push([m[0]|m[1],p[0]]);else F.push({ri,mask:m[0]|m[1]|m[2]});}
+ const reports=[];for(const r of record.result){const {a,b,L,binaryHash,ternaryHash}=r,ds=[...Array(a).fill(2),...Array(b).fill(3)];const tables=Array.from({length:F.length+1},()=>new Uint8Array(L));let good=0,qsum=0;
+ for(let k=0;k<L;k++){let l=k,coords=[];for(const d of ds){coords.push(l%d);l=Math.floor(l/d)}let x=0n;for(let i=0;i<R.length;i++){let mode=0;for(let j=0;j<b;j++)mode+=coords[a+j]*ternaryHash[i][j];x|=R[i][mode%3]}for(;;){let y=x;for(let i=0;i<C.length;i++){const [guard,choices]=C[i];if((x&guard)===guard){let mode=0;for(let j=0;j<a;j++)mode+=coords[j]*binaryHash[i][j];y|=choices[mode%2]}}for(const [guard,bit]of H)if((x&guard)===guard)y|=bit;if(x===y)break;x=y;}
+ let q=0;for(let i=0;i<F.length;i++)if((x&F[i].mask)===F[i].mask){q++;tables[i][k]=1}let dc=0;for(const row of rows){let ok=false;for(const[v,s]of row){const bit=Number((x>>BigInt(v))&1n);if(bit===Number(s===gauge[v]))ok=true;}if(!ok)dc++;}if(q!==dc)throw Error("clause mismatch");qsum+=q;if(!q){good++;tables[F.length][k]=1}}
+ const shape=ds.map((d,i)=>ds.slice(0,i).reduce((x,y)=>x*y,1));const rem=[1,4,2],out=tables.map(table=>{let A=table;for(let h=ds.length-1;h>=0;h--){const d=ds[h],stride=shape[h],B=new Uint8Array(L);for(let k=0;k<L;k++){let target=Math.floor(k/stride)%d,base=k-target*stride,s=0;for(let v=0;v<d;v++)s+=A[base+v*stride]*(d===2?((v*target)%2?6:1):rem[(target*v)%3]);B[k]=s%7}A=B;}return A.filter(x=>x!==0).length;});
+ if(good!==r.good||qsum!==r.qsum||out[F.length]!==r.globalGoodSupportLower||r.rowSupportLower.some((p,i)=>p.row!==F[i].ri||p.s!==out[i]))throw Error("support mismatch seed "+seed);
+ reports.push({a,b,L,good,qsum,bucketsVerified:out.length,originalClauseChecks:L*rows.length,globalGoodSupportLower:out[F.length],pass:true});}
+ return {seed,reports};
+}
+if(typeof require!=="undefined"){const fs=require("fs"),s=JSON.parse(fs.readFileSync(process.argv[2],"utf8")).sources,r=JSON.parse(fs.readFileSync(process.argv[3],"utf8"));console.log(JSON.stringify(s.map((u,i)=>checkFourier(u,r[i])),null,2))}
