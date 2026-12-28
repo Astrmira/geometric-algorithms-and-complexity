@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 200 批次、2841 个批次文件（另有两份历史索引/说明），约 29.51 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 202 批次、2871 个批次文件（另有两份历史索引/说明），约 29.78 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -225,3 +225,9 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - C3 循环覆盖的 Fourier 秩保持/既有围长翻倍精确 YES/NO 保持，已独立审计；有意小抖动训练分布同时保持秩与围长却压低合法间隙（N2406 固定控制 D78，基础 Dmin2/6）。不把秩保持当间隙保持，也不说全均匀随机失败。B4 真行平面因子核、给定巨型剩余结构 K3,8 核维19，只是结构复查而非新优化，对有限新载体验证。Graph Fano 合法 D=10N/63（m可整除9）和任意词 q-star 密度/右逆系数校正限定证书，不能推成普适下界。C7 J1 真守卫的有限深度传播+盒LP鲁棒修复以提供守卫近似标签为前提，不能直接组合大 J 几何识别。
 
 一般 NP⊆BPTIME(n^{O(log n)}) 与 NP⊆BPP 仍未证明。
+
+### 2026-12-28 03:00 UTC 增量
+
+- C3 确定性逐位 3 幂循环覆盖，对每个实际边的最后约化电压约束分组，利用每次至少两种秩安全选择进行半衰；解析证明多项式规模从低围长到对数围长的 **精确** YES/NO 保持（不保持固定正间隙）。NAV 审计通过，另一审计待；固定 NO N6→162,g≥8，YES N9→729,g≥12 全物理验算。另有三倍围长解析加强未做同类三倍数值测试。图列拟阵、图读数、增广正则条件在纤维常数核下保留；不能据此推出主承诺或普适 NP 结论。[证明](../dot-research/np-bpp/2026-12-28T0255Z/proofs/c3-native-actual-deterministic-digitwise-3power-cyclic-rank-preserving-edge-local-voltage-halving-polynomial-loggirth-exact-lift-structural-matroid-transfer-proof-20261228.md)。
+- NAV 原始构造高围长三状态全跨置换包和鲁棒近似源图：已知 Unique Games SDP 舍入用于结构化源固定间隙，Graph/C7 独立全审核，根 972 实际模板行检查；随机置换高源围长 NO 不靠局部小矛盾。无一般 NP 难源或通用 B2 求解器。[证明](../dot-research/np-bpp/2026-12-28T0300Z/proofs/B2-native-actual-all-cross-3state-permutation-packet-degree-marked-blind-noisy-source-chart-fixedgap-unique-games-Gaussian-Gram-rounding-growing-source-girth-control-proof-NAV-C7-20261228.md)。
+- C4 任意混合 A/B 实际法向支撑稳定子、真假局部平面识别、全 odd 字上的带权 T-join 最优独立审计通过，N45/60/150 复算 Q0/3/3，合法修剪 D0/2/2；不是所有合法字最优。测量基底扩张时将正的线性 odd 最优转为所有字固定间隙的证书（待审）。C3 全均匀循环固定基底谐波反例仅 p→∞，不是多项式增长基底或全独立置换间隙否定。B4 任意二端口压缩匹配、Graph Witt 线性物理证书子集与森林秩下界，C7 稀种子 guard funnel 独立审计（参数耦合未闭合）。
