@@ -1,0 +1,52 @@
+# Actual A/B local full resource signatures: exact four-terminal Plücker barriers and Bgood formal factorization
+
+2026-12-28. Same fixed verified A/B local masks as previous native legal/capped parity papers, no new stock and no search over templates. Positive formal algebraic chart distinguished from ordinary positive weighted matching and physical witness extraction.
+
+## 1 True local data and necessary four-terminal identities
+
+A has six materials and four local rows, Bgood/Bforced nine materials and eight local rows. For type use the explicit local arrays in replay (same mother). For actual binary mask x let w=|x|, d=#even local rows, l∈{0,...,7} its three shared port parities in stated order. Define T_l(X,Y)=Σ_{actual x with port l} X^w Y^d. This counts actual masks including multiplicity; define f_l(w)=min local d at weight w, ∞ if absent. Clean mask means all actual local rows exactly one, not simply local d=0. The fourth external bit is parity of l, so available states are precisely even four-bit states, and complement all four corresponds to l↔7−l. Four complementary products C_i=T_i T_{7−i}, i=0..3. Actual shared rows involve only parity; true legal optimization also requires global W≤N0/3. Local signatures do not include shared row costs or count any material twice.
+
+For a four-terminal signed Pfaffian/matchgate signature in its even basis, the classical four-term quadratic identity is a signed sum of the four complementary products equal zero (e.g. a_∅a_1234−a_12a_34+a_13a_24−a_14a_23=0 for the principal Pfaffians). This follows at once on the chart normalized by nonzero anchor from the Pfaffian of a 4×4 skew matrix; general planar matchgate identity follows by switching alternating paths with the standard planar boundary order. Terminal permutation, even symmetric difference translation, or diagonal terminal gauge can permute/sign/scale the products but does not remove a coefficient at which no choice of signs gives zero. We test all 8 choices of relative ± signs, which is a weaker necessary condition than the specified ordering. We work over characteristic zero (or generic sufficiently large odd field), not characteristic two coefficient collapse. Counts obstruction is for representing exact polynomial signatures, not just their minima.
+
+There is also a sign-free necessary condition for *any* ordinary weighted graph perfect matching realization, not necessarily planar, exact attainable resource pairs and/or exact f_l: for fixed total W, min over the four complementary products' min-plus convolutions must be attained at least twice if finite. To prove: any two matching realizations on complementary external exposure states (delete the terminals specified by bits), overlay the two matchings. Every nonterminal has degree2 in union counting multiplicity, each of four terminals degree1. The union comprises alternating cycles and exactly two alternating paths pairing the four terminals. Flip ownership of the edges on one path. Both resulting matchings valid on new complementary terminal states (both terminal bits along path toggle), different complementary pair. Sum of both edge resource vectors preserved exactly. Thus a pair of globally minimum aggregate D at fixed aggregate W has another pair with ≤D and same weight. Additive state-independent resource offsets and terminal labels (same total across complements) harmless. Also valid with a third resource counting dirty owners, when exact local resource realization claimed. This is stronger than scalar Lagrangian Plücker tie and holds for arbitrary graph size, parallel edges and signed integer additive costs. No claim on arbitrary nonlinear resource encodings.
+
+## 2 Exact local signature diagnostics
+
+Enumerate all 64 A, 512 Bg, 512 Bf masks. For each of four complement products compute exact count coefficients and min-plus convolution by total W. The following strict failures suffice.
+
+- Bforced: total W6, min aggregate D across i=0..3 is [5,1,3,5], unique; also W7 [4,2,4,4], W10 [3,3,3,1]. Hence no ordinary matching gadget with exact two-resource f_l, regardless of added internal vertices or planar topology. For counting, coefficient (W4,D7) is [0,4,5,0], no ± sum zero.
+- A: coefficient (W3,D2) [0,2,4,4], no ± sum zero, so exact counting matchgate impossible in physical port basis. Min-plus fixed total resource ties pass in all nonempty weights (W3,5,7,9 respectively [6,2,2,2],[4,2,2,2],[2,2,2,2],[2,2,4,4]); this does not prove a positive representation. A simple four-terminal K4 with no internal choice (plus fixed additive baseline, translated exposure set) fails: its empty leftover state must have a singleton attainable weight. Only l=7 does; complement pair0 must then equal min of other three products coefficientwise, but W3 pair0=6 versus min2. Added internal vertices or more general resource gadgets not excluded by that argument.
+- Bgood: every fixed-weight min-plus minimum ties, and exact counting signed identities exist (two signs with first coefficient positive): (+,-,-,+),(+,-,+,-). Positive formal factorization below. This cannot solve mixed A/B whole legal optimization since A counting and Bf min-plus fail.
+
+These finite diagnostics are complete for this fixed carrier dictionary; no global complexity separation, no arbitrary other basis transforms excluded. Scalar weighted min-plus matching at fixed λ on some A/B types from prior work remains valid; exact weight-cap frontier is a different object.
+
+## 3 Exact Bgood factorization and formal representation
+
+Write l=b+2u+4v, p=u xor v, dummy d4=b xor p. Direct equality as integer polynomials (checked coefficientwise from actual masks):
+T_6=X²T_0, T_7=X²T_1, T_4=T_2, T_5=T_3.
+Thus the entire four-terminal signature factors through a single shared binary p:
+G(u,v,p) = 0 if u xor v xor p≠0; otherwise X² if u=v=1, and 1 otherwise;
+H(b,p,d4)=0 unless d4=b xor p; on allowed inputs H = T_{b+2p}.
+Then Σ_p G H equals original T_l on its even completion (unique p). This is exact with multiplicities and resources, no cancellation. G is positive weighted triangle: toggle the connector p (or a chosen terminal) to get odd exposure states, whose size3 leaves no terminal and whose size1 leaves one edge. Choose the toggle so size3 state has weight1 (toggle u or v rather than p: even state (u,v,p)=(0,1,1) or (1,0,1)); label the opposite edge for each size1 state by its unique monomial 1 or X². A complement on the internal wire implemented by one extra degree-two wire vertex when matching deletions are used; here just formal bit convention is sufficient.
+
+H is an arbitrary 3-terminal even signature with positive polynomial values T0,T1,T2,T3, all nonzero and no singleton-weight anchor. Over the field Q(X,Y), normalize by any one nonzero value T_a; toggle a terminal to put that state at odd exposure111, so triangle remaining pair weights are the other three signature values divided by T_a. Multiply global signature by T_a. This gives an exact *formal rational* ternary matchgate factorization in its port basis (and hence the four-terminal relation, after consistent signs/orientation). No numerical inverse, approximate root, or equality only at sampled X,Y used: direct polynomial equalities prove it. Multiplying a common denominator can yield polynomial identities, but does not yield ordinary disjoint matching choices of nonnegative physical weight: rational triangle edge entries need not be positive Laurent polynomials, and clearing denominator alters resource support unless a separate exact algebraic extraction is proved. We do not claim legal-weight witness extraction, simple scalar multiplicative resource gadget, or arbitrary nonplanar global Pfaffian evaluation. The formal positive result concerns Bg alone.
+
+## 4 First-order dirty-profile matchgate deformation also obstructed
+
+Consider the clean local signature L and dirty response M as the actual polynomial counts (dirty iff at least one physical local row fails). Mark each dirty owner by Z, so local F_l=L_l+Z M_l. Exact global dirty-count truncation around clean base via four-terminal Gaussian perturbations requires the same matchgate identity at least modulo Z². Its linear coefficient is signed sum of four products B_i=L_i M_{7−i}+M_i L_{7−i}. This necessary tangent test is basis-specific and weaker than a full gadget; it remains necessary for any formal curve of four-terminal signatures with these constant and linear coefficients.
+
+Actual clean mask counts:
+A: l3,5,6 multiplicities 2,2,1 at (W2,D0);
+Bg: l1,2,4 multiplicities 1,2,2 at (W3,D0);
+Bf: l1 multiplicity1 at (W3,D0).
+All others zero. No clean complement pairs, so constant Plücker identically zero. For an individual monomial dirty response in state l, tangent equation has exactly one nonzero term iff L_{7−l}≠0, hence is not tangent then (in characteristic zero). Thus dirty port states A1/2/4, Bg3/5/6, Bf6 cannot individually be inserted as first-order deformations of the exact clean signature. Opposite case gives zero derivative, only necessary; no arbitrary higher-order perturbation assertion.
+
+Even full summed dirty menu fails every sign choice to first order:
+A at total (W3,D2) has B=[0,2,4,4];
+Bg at (W5,D8) has B=[0,1,0,0];
+Bf at (W5,D4) has B=[0,1,0,0].
+For min-plus/exact resources with total dirty-count exactly1, alternating-path switch must preserve this extra additive resource. Bg at total W10 gives [∞,1,3,3], unique; Bf at W5 gives [∞,4,∞,∞], unique (also every W6..11 has unique only finite pair). A passes all tested first-order min-plus ties. Therefore direct exact dirty-marked local signatures cannot be represented by one uniform four-terminal ordinary matching gadget on Bg/Bf, or exact polynomial first-order matchgate on any of the three. This does not rule out branchwise fixed dirty profiles, additional explicit ports/constraints, alternative coordinated basis or non-Gaussian algebra. In particular earlier exact dirty set enumeration and allforced patch FPT remain valid. No general mixed FPT obstruction claimed.
+
+## 5 Replay
+
+Portable script reconstructs same actual local rows/port masks and all 1088 binary masks. Output includes entire local count tables, all fixed-resource convolution minima, all exact signed identity tests, coefficient obstruction vectors and first-order clean/dirty diagnostics. Infinity sentinel 100 exceeds every physical aggregate local D. Actual fixed finite evidence only; root independently verified key full-signature failures. No new raw generation.

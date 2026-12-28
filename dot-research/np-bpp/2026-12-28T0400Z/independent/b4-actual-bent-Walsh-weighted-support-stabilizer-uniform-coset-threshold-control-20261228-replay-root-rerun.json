@@ -1,0 +1,1573 @@
+[
+  {
+    "k": 4,
+    "q": 5,
+    "n": 16,
+    "N": 7224,
+    "logicalRows": 344,
+    "logicalLabels": 354,
+    "chartRank": 9,
+    "actualWeightOneLabels": 80,
+    "stabilizerCount": 16,
+    "globalComponents": 1,
+    "initialWeightClasses": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12,
+      30
+    ],
+    "unpinnedSweep": [
+      {
+        "threshold": 1,
+        "accepted": false,
+        "heavy": 145,
+        "rank": 9,
+        "ranks": [
+          9
+        ],
+        "max": 9
+      },
+      {
+        "threshold": 2,
+        "accepted": false,
+        "heavy": 65,
+        "rank": 9,
+        "ranks": [
+          9
+        ],
+        "max": 9
+      },
+      {
+        "threshold": 4,
+        "accepted": false,
+        "heavy": 20,
+        "rank": 9,
+        "ranks": [
+          4,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "max": 4
+      },
+      {
+        "threshold": 5,
+        "accepted": false,
+        "heavy": 13,
+        "rank": 9,
+        "ranks": [
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "max": 3
+      },
+      {
+        "threshold": 6,
+        "accepted": false,
+        "heavy": 10,
+        "rank": 9,
+        "ranks": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "max": 2
+      },
+      {
+        "threshold": 8,
+        "accepted": true,
+        "heavy": 9,
+        "rank": 9,
+        "ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "max": 1,
+        "retained": 9,
+        "discarded": 136,
+        "delta": 219,
+        "local": 0,
+        "full": 120
+      },
+      {
+        "threshold": 9,
+        "accepted": true,
+        "heavy": 7,
+        "rank": 7,
+        "ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "max": 1,
+        "retained": 7,
+        "discarded": 138,
+        "delta": 235,
+        "local": 0,
+        "full": 120
+      },
+      {
+        "threshold": 12,
+        "accepted": true,
+        "heavy": 6,
+        "rank": 6,
+        "ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "max": 1,
+        "retained": 6,
+        "discarded": 139,
+        "delta": 244,
+        "local": 0,
+        "full": 120
+      },
+      {
+        "threshold": 30,
+        "accepted": true,
+        "heavy": 5,
+        "rank": 5,
+        "ranks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "max": 1,
+        "retained": 5,
+        "discarded": 140,
+        "delta": 256,
+        "local": 0,
+        "full": 120
+      }
+    ],
+    "unpinnedMinDelta": 219,
+    "trueBudget": 120,
+    "walshHistogram": {
+      "4": 10,
+      "-4": 6
+    },
+    "maxDelta": 20,
+    "minDelta": 20,
+    "branches": [
+      {
+        "branch": 0,
+        "actualControl": 0,
+        "walsh": 4,
+        "localWeight": 12,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 12,
+        "localLower": 344,
+        "logicalCost": 344,
+        "rawOdd": {
+          "hist": [
+            0,
+            7224,
+            0,
+            0
+          ],
+          "W": 2408,
+          "Q": 0,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            0,
+            7224,
+            0,
+            0
+          ],
+          "W": 2408,
+          "Q": 0,
+          "D": 0
+        },
+        "removed": 0
+      },
+      {
+        "branch": 1,
+        "actualControl": 1,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 28,
+        "localLower": 344,
+        "logicalCost": 344,
+        "rawOdd": {
+          "hist": [
+            0,
+            7224,
+            0,
+            0
+          ],
+          "W": 2408,
+          "Q": 0,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            0,
+            7224,
+            0,
+            0
+          ],
+          "W": 2408,
+          "Q": 0,
+          "D": 0
+        },
+        "removed": 0
+      },
+      {
+        "branch": 2,
+        "actualControl": 2,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 28,
+        "localLower": 344,
+        "logicalCost": 344,
+        "rawOdd": {
+          "hist": [
+            0,
+            7224,
+            0,
+            0
+          ],
+          "W": 2408,
+          "Q": 0,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            0,
+            7224,
+            0,
+            0
+          ],
+          "W": 2408,
+          "Q": 0,
+          "D": 0
+        },
+        "removed": 0
+      },
+      {
+        "branch": 3,
+        "actualControl": 3,
+        "walsh": -4,
+        "localWeight": 36,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 36,
+        "localLower": 332,
+        "logicalCost": 352,
+        "rawOdd": {
+          "hist": [
+            0,
+            7212,
+            0,
+            12
+          ],
+          "W": 2416,
+          "Q": 12,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            24,
+            7188,
+            0,
+            12
+          ],
+          "W": 2408,
+          "Q": 36,
+          "D": 24
+        },
+        "removed": 8
+      },
+      {
+        "branch": 4,
+        "actualControl": 4,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 28,
+        "localLower": 344,
+        "logicalCost": 344,
+        "rawOdd": {
+          "hist": [
+            0,
+            7224,
+            0,
+            0
+          ],
+          "W": 2408,
+          "Q": 0,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            0,
+            7224,
+            0,
+            0
+          ],
+          "W": 2408,
+          "Q": 0,
+          "D": 0
+        },
+        "removed": 0
+      },
+      {
+        "branch": 5,
+        "actualControl": 5,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 28,
+        "localLower": 352,
+        "logicalCost": 352,
+        "rawOdd": {
+          "hist": [
+            0,
+            7212,
+            0,
+            12
+          ],
+          "W": 2416,
+          "Q": 12,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            24,
+            7188,
+            0,
+            12
+          ],
+          "W": 2408,
+          "Q": 36,
+          "D": 24
+        },
+        "removed": 8
+      },
+      {
+        "branch": 6,
+        "actualControl": 6,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 28,
+        "localLower": 348,
+        "logicalCost": 348,
+        "rawOdd": {
+          "hist": [
+            0,
+            7218,
+            0,
+            6
+          ],
+          "W": 2412,
+          "Q": 6,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            12,
+            7206,
+            0,
+            6
+          ],
+          "W": 2408,
+          "Q": 18,
+          "D": 12
+        },
+        "removed": 4
+      },
+      {
+        "branch": 7,
+        "actualControl": 7,
+        "walsh": -4,
+        "localWeight": 36,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 36,
+        "localLower": 336,
+        "logicalCost": 356,
+        "rawOdd": {
+          "hist": [
+            0,
+            7206,
+            0,
+            18
+          ],
+          "W": 2420,
+          "Q": 18,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            36,
+            7170,
+            0,
+            18
+          ],
+          "W": 2408,
+          "Q": 54,
+          "D": 36
+        },
+        "removed": 12
+      },
+      {
+        "branch": 8,
+        "actualControl": 8,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 28,
+        "localLower": 344,
+        "logicalCost": 344,
+        "rawOdd": {
+          "hist": [
+            0,
+            7224,
+            0,
+            0
+          ],
+          "W": 2408,
+          "Q": 0,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            0,
+            7224,
+            0,
+            0
+          ],
+          "W": 2408,
+          "Q": 0,
+          "D": 0
+        },
+        "removed": 0
+      },
+      {
+        "branch": 9,
+        "actualControl": 9,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 28,
+        "localLower": 352,
+        "logicalCost": 352,
+        "rawOdd": {
+          "hist": [
+            0,
+            7212,
+            0,
+            12
+          ],
+          "W": 2416,
+          "Q": 12,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            24,
+            7188,
+            0,
+            12
+          ],
+          "W": 2408,
+          "Q": 36,
+          "D": 24
+        },
+        "removed": 8
+      },
+      {
+        "branch": 10,
+        "actualControl": 10,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 28,
+        "localLower": 348,
+        "logicalCost": 348,
+        "rawOdd": {
+          "hist": [
+            0,
+            7218,
+            0,
+            6
+          ],
+          "W": 2412,
+          "Q": 6,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            12,
+            7206,
+            0,
+            6
+          ],
+          "W": 2408,
+          "Q": 18,
+          "D": 12
+        },
+        "removed": 4
+      },
+      {
+        "branch": 11,
+        "actualControl": 11,
+        "walsh": -4,
+        "localWeight": 36,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 36,
+        "localLower": 336,
+        "logicalCost": 356,
+        "rawOdd": {
+          "hist": [
+            0,
+            7206,
+            0,
+            18
+          ],
+          "W": 2420,
+          "Q": 18,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            36,
+            7170,
+            0,
+            18
+          ],
+          "W": 2408,
+          "Q": 54,
+          "D": 36
+        },
+        "removed": 12
+      },
+      {
+        "branch": 12,
+        "actualControl": 12,
+        "walsh": -4,
+        "localWeight": 36,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 36,
+        "localLower": 326,
+        "logicalCost": 346,
+        "rawOdd": {
+          "hist": [
+            0,
+            7221,
+            0,
+            3
+          ],
+          "W": 2410,
+          "Q": 3,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            6,
+            7215,
+            0,
+            3
+          ],
+          "W": 2408,
+          "Q": 9,
+          "D": 6
+        },
+        "removed": 2
+      },
+      {
+        "branch": 13,
+        "actualControl": 13,
+        "walsh": -4,
+        "localWeight": 36,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 36,
+        "localLower": 334,
+        "logicalCost": 354,
+        "rawOdd": {
+          "hist": [
+            0,
+            7209,
+            0,
+            15
+          ],
+          "W": 2418,
+          "Q": 15,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            30,
+            7179,
+            0,
+            15
+          ],
+          "W": 2408,
+          "Q": 45,
+          "D": 30
+        },
+        "removed": 10
+      },
+      {
+        "branch": 14,
+        "actualControl": 14,
+        "walsh": -4,
+        "localWeight": 36,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 36,
+        "localLower": 330,
+        "logicalCost": 350,
+        "rawOdd": {
+          "hist": [
+            0,
+            7215,
+            0,
+            9
+          ],
+          "W": 2414,
+          "Q": 9,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            18,
+            7197,
+            0,
+            9
+          ],
+          "W": 2408,
+          "Q": 27,
+          "D": 18
+        },
+        "removed": 6
+      },
+      {
+        "branch": 15,
+        "actualControl": 15,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 20,
+        "threshold": 28,
+        "localLower": 358,
+        "logicalCost": 358,
+        "rawOdd": {
+          "hist": [
+            0,
+            7203,
+            0,
+            21
+          ],
+          "W": 2422,
+          "Q": 21,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            42,
+            7161,
+            0,
+            21
+          ],
+          "W": 2408,
+          "Q": 63,
+          "D": 42
+        },
+        "removed": 14
+      }
+    ],
+    "best": {
+      "branch": 0,
+      "actualControl": 0,
+      "walsh": 4,
+      "localWeight": 12,
+      "crossWeight": 4,
+      "delta": 20,
+      "threshold": 12,
+      "localLower": 344,
+      "logicalCost": 344,
+      "rawOdd": {
+        "hist": [
+          0,
+          7224,
+          0,
+          0
+        ],
+        "W": 2408,
+        "Q": 0,
+        "D": 0
+      },
+      "legal": {
+        "hist": [
+          0,
+          7224,
+          0,
+          0
+        ],
+        "W": 2408,
+        "Q": 0,
+        "D": 0
+      },
+      "removed": 0
+    },
+    "independentExact": {
+      "hist": [
+        0,
+        7224,
+        0,
+        0
+      ],
+      "W": 2408,
+      "Q": 0,
+      "D": 0
+    }
+  },
+  {
+    "k": 4,
+    "q": 8,
+    "n": 16,
+    "N": 11193,
+    "logicalRows": 533,
+    "logicalLabels": 546,
+    "chartRank": 12,
+    "actualWeightOneLabels": 128,
+    "stabilizerCount": 16,
+    "globalComponents": 1,
+    "initialWeightClasses": [
+      1,
+      2,
+      7,
+      8,
+      9,
+      11,
+      12,
+      15,
+      30
+    ],
+    "unpinnedSweep": [
+      {
+        "threshold": 1,
+        "accepted": false,
+        "heavy": 223,
+        "rank": 12,
+        "ranks": [
+          12
+        ],
+        "max": 12
+      },
+      {
+        "threshold": 2,
+        "accepted": false,
+        "heavy": 95,
+        "rank": 12,
+        "ranks": [
+          12
+        ],
+        "max": 12
+      },
+      {
+        "threshold": 7,
+        "accepted": false,
+        "heavy": 23,
+        "rank": 12,
+        "ranks": [
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "max": 4
+      },
+      {
+        "threshold": 8,
+        "accepted": false,
+        "heavy": 16,
+        "rank": 12,
+        "ranks": [
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "max": 3
+      },
+      {
+        "threshold": 9,
+        "accepted": false,
+        "heavy": 13,
+        "rank": 12,
+        "ranks": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "max": 2
+      },
+      {
+        "threshold": 11,
+        "accepted": true,
+        "heavy": 12,
+        "rank": 12,
+        "ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "max": 1,
+        "retained": 12,
+        "discarded": 211,
+        "delta": 354,
+        "local": 0,
+        "full": 192
+      },
+      {
+        "threshold": 12,
+        "accepted": true,
+        "heavy": 10,
+        "rank": 10,
+        "ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "max": 1,
+        "retained": 10,
+        "discarded": 213,
+        "delta": 376,
+        "local": 0,
+        "full": 192
+      },
+      {
+        "threshold": 15,
+        "accepted": true,
+        "heavy": 9,
+        "rank": 9,
+        "ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "max": 1,
+        "retained": 9,
+        "discarded": 214,
+        "delta": 388,
+        "local": 0,
+        "full": 192
+      },
+      {
+        "threshold": 30,
+        "accepted": true,
+        "heavy": 8,
+        "rank": 8,
+        "ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "max": 1,
+        "retained": 8,
+        "discarded": 215,
+        "delta": 403,
+        "local": 0,
+        "full": 192
+      }
+    ],
+    "unpinnedMinDelta": 354,
+    "trueBudget": 192,
+    "walshHistogram": {
+      "4": 10,
+      "-4": 6
+    },
+    "maxDelta": 32,
+    "minDelta": 32,
+    "branches": [
+      {
+        "branch": 0,
+        "actualControl": 0,
+        "walsh": 4,
+        "localWeight": 12,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 12,
+        "localLower": 533,
+        "logicalCost": 533,
+        "rawOdd": {
+          "hist": [
+            0,
+            11193,
+            0,
+            0
+          ],
+          "W": 3731,
+          "Q": 0,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            0,
+            11193,
+            0,
+            0
+          ],
+          "W": 3731,
+          "Q": 0,
+          "D": 0
+        },
+        "removed": 0
+      },
+      {
+        "branch": 1,
+        "actualControl": 1,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 28,
+        "localLower": 533,
+        "logicalCost": 533,
+        "rawOdd": {
+          "hist": [
+            0,
+            11193,
+            0,
+            0
+          ],
+          "W": 3731,
+          "Q": 0,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            0,
+            11193,
+            0,
+            0
+          ],
+          "W": 3731,
+          "Q": 0,
+          "D": 0
+        },
+        "removed": 0
+      },
+      {
+        "branch": 2,
+        "actualControl": 2,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 28,
+        "localLower": 533,
+        "logicalCost": 533,
+        "rawOdd": {
+          "hist": [
+            0,
+            11193,
+            0,
+            0
+          ],
+          "W": 3731,
+          "Q": 0,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            0,
+            11193,
+            0,
+            0
+          ],
+          "W": 3731,
+          "Q": 0,
+          "D": 0
+        },
+        "removed": 0
+      },
+      {
+        "branch": 3,
+        "actualControl": 3,
+        "walsh": -4,
+        "localWeight": 36,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 36,
+        "localLower": 509,
+        "logicalCost": 541,
+        "rawOdd": {
+          "hist": [
+            0,
+            11181,
+            0,
+            12
+          ],
+          "W": 3739,
+          "Q": 12,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            24,
+            11157,
+            0,
+            12
+          ],
+          "W": 3731,
+          "Q": 36,
+          "D": 24
+        },
+        "removed": 8
+      },
+      {
+        "branch": 4,
+        "actualControl": 4,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 28,
+        "localLower": 533,
+        "logicalCost": 533,
+        "rawOdd": {
+          "hist": [
+            0,
+            11193,
+            0,
+            0
+          ],
+          "W": 3731,
+          "Q": 0,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            0,
+            11193,
+            0,
+            0
+          ],
+          "W": 3731,
+          "Q": 0,
+          "D": 0
+        },
+        "removed": 0
+      },
+      {
+        "branch": 5,
+        "actualControl": 5,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 28,
+        "localLower": 541,
+        "logicalCost": 541,
+        "rawOdd": {
+          "hist": [
+            0,
+            11181,
+            0,
+            12
+          ],
+          "W": 3739,
+          "Q": 12,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            24,
+            11157,
+            0,
+            12
+          ],
+          "W": 3731,
+          "Q": 36,
+          "D": 24
+        },
+        "removed": 8
+      },
+      {
+        "branch": 6,
+        "actualControl": 6,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 28,
+        "localLower": 537,
+        "logicalCost": 537,
+        "rawOdd": {
+          "hist": [
+            0,
+            11187,
+            0,
+            6
+          ],
+          "W": 3735,
+          "Q": 6,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            12,
+            11175,
+            0,
+            6
+          ],
+          "W": 3731,
+          "Q": 18,
+          "D": 12
+        },
+        "removed": 4
+      },
+      {
+        "branch": 7,
+        "actualControl": 7,
+        "walsh": -4,
+        "localWeight": 36,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 36,
+        "localLower": 513,
+        "logicalCost": 545,
+        "rawOdd": {
+          "hist": [
+            0,
+            11175,
+            0,
+            18
+          ],
+          "W": 3743,
+          "Q": 18,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            36,
+            11139,
+            0,
+            18
+          ],
+          "W": 3731,
+          "Q": 54,
+          "D": 36
+        },
+        "removed": 12
+      },
+      {
+        "branch": 8,
+        "actualControl": 8,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 28,
+        "localLower": 533,
+        "logicalCost": 533,
+        "rawOdd": {
+          "hist": [
+            0,
+            11193,
+            0,
+            0
+          ],
+          "W": 3731,
+          "Q": 0,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            0,
+            11193,
+            0,
+            0
+          ],
+          "W": 3731,
+          "Q": 0,
+          "D": 0
+        },
+        "removed": 0
+      },
+      {
+        "branch": 9,
+        "actualControl": 9,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 28,
+        "localLower": 541,
+        "logicalCost": 541,
+        "rawOdd": {
+          "hist": [
+            0,
+            11181,
+            0,
+            12
+          ],
+          "W": 3739,
+          "Q": 12,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            24,
+            11157,
+            0,
+            12
+          ],
+          "W": 3731,
+          "Q": 36,
+          "D": 24
+        },
+        "removed": 8
+      },
+      {
+        "branch": 10,
+        "actualControl": 10,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 28,
+        "localLower": 537,
+        "logicalCost": 537,
+        "rawOdd": {
+          "hist": [
+            0,
+            11187,
+            0,
+            6
+          ],
+          "W": 3735,
+          "Q": 6,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            12,
+            11175,
+            0,
+            6
+          ],
+          "W": 3731,
+          "Q": 18,
+          "D": 12
+        },
+        "removed": 4
+      },
+      {
+        "branch": 11,
+        "actualControl": 11,
+        "walsh": -4,
+        "localWeight": 36,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 36,
+        "localLower": 513,
+        "logicalCost": 545,
+        "rawOdd": {
+          "hist": [
+            0,
+            11175,
+            0,
+            18
+          ],
+          "W": 3743,
+          "Q": 18,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            36,
+            11139,
+            0,
+            18
+          ],
+          "W": 3731,
+          "Q": 54,
+          "D": 36
+        },
+        "removed": 12
+      },
+      {
+        "branch": 12,
+        "actualControl": 12,
+        "walsh": -4,
+        "localWeight": 36,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 36,
+        "localLower": 503,
+        "logicalCost": 535,
+        "rawOdd": {
+          "hist": [
+            0,
+            11190,
+            0,
+            3
+          ],
+          "W": 3733,
+          "Q": 3,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            6,
+            11184,
+            0,
+            3
+          ],
+          "W": 3731,
+          "Q": 9,
+          "D": 6
+        },
+        "removed": 2
+      },
+      {
+        "branch": 13,
+        "actualControl": 13,
+        "walsh": -4,
+        "localWeight": 36,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 36,
+        "localLower": 511,
+        "logicalCost": 543,
+        "rawOdd": {
+          "hist": [
+            0,
+            11178,
+            0,
+            15
+          ],
+          "W": 3741,
+          "Q": 15,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            30,
+            11148,
+            0,
+            15
+          ],
+          "W": 3731,
+          "Q": 45,
+          "D": 30
+        },
+        "removed": 10
+      },
+      {
+        "branch": 14,
+        "actualControl": 14,
+        "walsh": -4,
+        "localWeight": 36,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 36,
+        "localLower": 507,
+        "logicalCost": 539,
+        "rawOdd": {
+          "hist": [
+            0,
+            11184,
+            0,
+            9
+          ],
+          "W": 3737,
+          "Q": 9,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            18,
+            11166,
+            0,
+            9
+          ],
+          "W": 3731,
+          "Q": 27,
+          "D": 18
+        },
+        "removed": 6
+      },
+      {
+        "branch": 15,
+        "actualControl": 15,
+        "walsh": 4,
+        "localWeight": 28,
+        "crossWeight": 4,
+        "delta": 32,
+        "threshold": 28,
+        "localLower": 547,
+        "logicalCost": 547,
+        "rawOdd": {
+          "hist": [
+            0,
+            11172,
+            0,
+            21
+          ],
+          "W": 3745,
+          "Q": 21,
+          "D": 0
+        },
+        "legal": {
+          "hist": [
+            42,
+            11130,
+            0,
+            21
+          ],
+          "W": 3731,
+          "Q": 63,
+          "D": 42
+        },
+        "removed": 14
+      }
+    ],
+    "best": {
+      "branch": 0,
+      "actualControl": 0,
+      "walsh": 4,
+      "localWeight": 12,
+      "crossWeight": 4,
+      "delta": 32,
+      "threshold": 12,
+      "localLower": 533,
+      "logicalCost": 533,
+      "rawOdd": {
+        "hist": [
+          0,
+          11193,
+          0,
+          0
+        ],
+        "W": 3731,
+        "Q": 0,
+        "D": 0
+      },
+      "legal": {
+        "hist": [
+          0,
+          11193,
+          0,
+          0
+        ],
+        "W": 3731,
+        "Q": 0,
+        "D": 0
+      },
+      "removed": 0
+    },
+    "independentExact": {
+      "hist": [
+        0,
+        11193,
+        0,
+        0
+      ],
+      "W": 3731,
+      "Q": 0,
+      "D": 0
+    }
+  }
+]
