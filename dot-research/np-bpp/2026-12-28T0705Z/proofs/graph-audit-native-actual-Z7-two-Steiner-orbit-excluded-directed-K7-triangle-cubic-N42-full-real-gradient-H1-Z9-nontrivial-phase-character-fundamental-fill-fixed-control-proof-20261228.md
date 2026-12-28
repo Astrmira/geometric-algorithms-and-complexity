@@ -1,0 +1,31 @@
+# Fixed analytic N42 actual directed-triangle cubic stock: full real gradient chart, H1=Z/9, true specific 3-character NO
+
+One predeclared analytic control, parent approved; no random generation/tuning or lift. Tests preceding oriented graphic triangle chart topological and measured filling criterion. Exact replay scripts graph_z7_oriented_triangle_topology_fixed_20261228.py (4,130B) and graph_z7_oriented_triangle_topology_fixed_result_20261228.json (12,983B). Small structural NO example, not asymptotic fixedgap claim.
+
+## 1. Actual physical inventory
+
+Graph vertices Z7. Actual materials all 42 ordered pairs i→j, i≠j, retaining opposite directions as distinct edge IDs. Exclude two cyclic Steiner triple orbits from the 35 unordered triples:
+ F1={{i,i+1,i+3}:i∈Z7};
+ F2={{i,i+2,i+3}:i∈Z7}.
+Each base triple has oriented difference multiset ±1,±2,±3, which includes every nonzero mod7 value exactly once. Thus translates cover every ordered pair exactly once, and hence every unordered pair belongs to one triple in each orbit. The seven translates in each orbit distinct (nonempty proper subset cannot be invariant under nonzero translation in prime-order group). Orbits disjoint, e.g. explicit sorted orbits below (also exact replay):
+ F1: 013,026,045,124,156,235,346.
+ F2: 015,023,046,126,134,245,356.
+Therefore 21 unordered triples remain, and each unordered pair belongs to (7−2)−2=3 remaining triples. For each remaining triple sorted a<b<c take two distinct actual rows (a→b,b→c,c→a) and (a→c,c→b,b→a). Rows proper: three distinct actual material labels; each material i→j occurs in exactly one orientation for each of its three remaining triples, hence degree3. Total 42 rows/materials, N divisible3. Exact incidence BFS reaches all84 row/material vertices, no hidden source. Replay lists all 42 actual rows and edges with stable order.
+
+## 2. Full exact real gradient chart
+
+Let A actual 42×42 positive incidence. Oriented graph incidence B (7×42) with −1 at tail +1 at head has rank6 (connected graph); each actual row is directed triangle, B A^T=0. Need actual full kernel equality not just gradient subspace.
+
+Split directed-label real cochain into symmetric s_ij=s_ji and antisymmetric t_ij=−t_ji parts e.g. y_ij=s_ij+t_ij,y_ji=s_ij−t_ij for i<j. Two opposite triangle constraints equivalent over Q/R to independent symmetric triangle sum condition and antisymmetric triangle directed sum condition (sum/difference and divide by2). In all 21 remaining unordered triples, symmetric equation sums its three unordered pair coordinates. Fixed exact 21×21 matrix S has determinant −576, rank21 in stated natural lexicographic triple and pair order. Antisymmetric triangle equation on same 21 unordered pairs has coefficients + for forward and − for reverse along each a→b→c→a; exact rational rank15. Thus full actual A rank21+15=36 and nullity6. Direct exact rank A also 36. Combined rank and B A^T=0 proves ker_R A=im_R B^T, actual real chart x=1/3+gradient. All 42 actual coordinate normals projectively and unit-oriented graphic, including opposite physical material labels. This is not a guess based on diagram: matrix ranks are finite exact, replay uses SymPy rational elimination and exact determinant, reconstructible from explicit triple list.
+
+## 3. H1 and specific GF3 cosystolic norm
+
+Fix spanning forest of six actual edges 0→i for i=1..6. Other36 edge IDs are chords; cycle c_e has +1 chord u→v, −1 tree 0→v if v≠0, +1 tree 0→u if u≠0. Exact B C=0 and chord submatrix identity. Triangle-boundary coordinate matrix H=A^T restricted to chord rows has 36 rows,42 columns. Exact Smith normal form diagonal 35 entries1 and final9; thus integral H1≅Z/9, finite of order9 (not just unspecified mod3 rank). Specific h(c_e)=sum edge coefficients mod3 nonzero for all36 chords (for opposite root chord u→0 value2; nonroot chord u→v value1). Verify h^T H=0 mod3 on every actual oriented triangle; nontrivial character descends H1→GF3. Hence exact GF3 phase impossible, true exact NO by proven chart theorem. Simpler contradiction: opposite edge pair requires p_j−p_i=−1 and p_i−p_j=−1 simultaneously, impossible mod3. Equivalently actual real chart would force x_ij+x_ji=2/3, impossible Boolean.
+
+For any phase assignment, each unordered vertex pair with different phase has exactly one good oriented edge among the two actual directions; same phase pair has zero good. Thus max good edges achieved by balanced partition of7 vertices into phase sizes3,2,2: #cross pairs=21−(3+1+1)=16. Therefore exact B*=42−16=26, specific cosystolic support norm not merely nonzero. Fixed root phase0 leaves all729 assignments, exhaustively verify bad-count histogram {26:210,27:140,28:210,30:70,31:42,32:42,36:14,42:1}, sum729. First optimum vertex phases [0,0,0,1,1,2,2]. Three transition-type actual AMO packings W=(6,6,4), D=(24,24,30), verified each actual row count≤1; average D26 true, best24. No arbitrary legal optimum upper stronger than these words claimed.
+
+## 4. Exact rational fill certificate, quantitative lower but weak
+
+Use same fixed forest and lexicographically first independent actual triangle boundary columns (pivot basis of A^T), no LP tuning. Basis row IDs [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,26,27,28,29,30,32,33,34,36,38,40]. For all36 fundamental cycles solve in this actual independent triangle basis, other coefficients zero; verify full rational A^T W=C. Portable result gives all 42×36 rational coefficients and rowwise absolute loads. Exact max load Γ=55/3. Prior quantitative theorem gives true arbitrary legal D*≥B*/(6Γ)=13/55. Integer D>0 already known, and actually D≥2: if legal W<14, signed incidence gives q0≥3 hence D≥3; if W=14, q0=q2+2q3 and D even, nonzero implies≥2. Thus chosen fill certificate alone gives only weak positive lower (does not improve elementary integral exact-NO lower), honest result. No optimization of Γ or stock retuning done (selection fixed before run). Nonzero class and exact B*26 far from zero, but no asymptotic constant Γ claim or general highgirth transfer here.
+
+All actual row, degree, connectivity, rank, Smith, phase and rational fill checks exact on this single analytic N42 inventory. No new raw lift, asymptotic fixedgap NO, arbitrary legal optimum or NP inclusion inferred.
