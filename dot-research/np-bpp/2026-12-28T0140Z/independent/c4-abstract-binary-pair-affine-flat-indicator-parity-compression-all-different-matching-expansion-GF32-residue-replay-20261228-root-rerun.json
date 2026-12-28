@@ -1,0 +1,195 @@
+{
+  "P": [
+    [
+      21,
+      13,
+      22,
+      11
+    ],
+    [
+      15,
+      23,
+      23,
+      22
+    ],
+    [
+      6,
+      24,
+      6,
+      24
+    ],
+    [
+      29,
+      30,
+      23,
+      20
+    ]
+  ],
+  "t": [
+    11,
+    20,
+    11,
+    8
+  ],
+  "out": [
+    {
+      "name": "central triple",
+      "tests": [
+        {
+          "p": 3,
+          "r": 2,
+          "flats": 4,
+          "maxIntermediate": 4,
+          "maxCodim": 1,
+          "states": 10,
+          "full": 9,
+          "profileChecks": 9,
+          "special": null,
+          "got": 8,
+          "whole": 8,
+          "direct": 8,
+          "witnesses": 1
+        },
+        {
+          "p": 5,
+          "r": 2,
+          "flats": 4,
+          "maxIntermediate": 4,
+          "maxCodim": 1,
+          "states": 16,
+          "full": 25,
+          "profileChecks": 25,
+          "special": null,
+          "got": 8,
+          "whole": 8,
+          "direct": 8,
+          "witnesses": 1
+        },
+        {
+          "p": 7,
+          "r": 2,
+          "flats": 4,
+          "maxIntermediate": 4,
+          "maxCodim": 1,
+          "states": 22,
+          "full": 49,
+          "profileChecks": 49,
+          "special": null,
+          "got": 8,
+          "whole": 8,
+          "direct": 8,
+          "witnesses": 1
+        }
+      ]
+    },
+    {
+      "name": "four all-different",
+      "tests": [
+        {
+          "p": 3,
+          "r": 3,
+          "flats": 10,
+          "maxIntermediate": 10,
+          "maxCodim": 2,
+          "states": 46,
+          "full": 27,
+          "profileChecks": 27,
+          "special": {
+            "matchings": 10,
+            "distinct": 10
+          },
+          "got": 0,
+          "whole": 0,
+          "direct": 0,
+          "witnesses": 0
+        },
+        {
+          "p": 5,
+          "r": 3,
+          "flats": 10,
+          "maxIntermediate": 10,
+          "maxCodim": 2,
+          "states": 106,
+          "full": 125,
+          "profileChecks": 125,
+          "special": {
+            "matchings": 10,
+            "distinct": 10
+          },
+          "got": 8,
+          "whole": 8,
+          "direct": 8,
+          "witnesses": 1
+        },
+        {
+          "p": 7,
+          "r": 3,
+          "flats": 10,
+          "maxIntermediate": 10,
+          "maxCodim": 2,
+          "states": 190,
+          "full": 343,
+          "profileChecks": 343,
+          "special": {
+            "matchings": 10,
+            "distinct": 10
+          },
+          "got": 8,
+          "whole": 8,
+          "direct": 8,
+          "witnesses": 1
+        }
+      ]
+    },
+    {
+      "name": "duplicate affine + empty/whole alternatives",
+      "tests": [
+        {
+          "p": 3,
+          "r": 1,
+          "flats": 0,
+          "maxIntermediate": 1,
+          "maxCodim": 0,
+          "states": 0,
+          "full": 3,
+          "profileChecks": 3,
+          "special": null,
+          "got": 0,
+          "whole": 0,
+          "direct": 0,
+          "witnesses": 0
+        },
+        {
+          "p": 5,
+          "r": 1,
+          "flats": 2,
+          "maxIntermediate": 2,
+          "maxCodim": 1,
+          "states": 6,
+          "full": 5,
+          "profileChecks": 5,
+          "special": null,
+          "got": 17,
+          "whole": 17,
+          "direct": 17,
+          "witnesses": 1
+        },
+        {
+          "p": 7,
+          "r": 1,
+          "flats": 3,
+          "maxIntermediate": 3,
+          "maxCodim": 1,
+          "states": 15,
+          "full": 7,
+          "profileChecks": 7,
+          "special": null,
+          "got": 0,
+          "whole": 0,
+          "direct": 0,
+          "witnesses": 0
+        }
+      ]
+    }
+  ]
+}
