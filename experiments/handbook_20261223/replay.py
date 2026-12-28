@@ -175,7 +175,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "block_resampling_and_subword_recovery",
          "logarithmic_differentials_and_ordered_columns",
          "moving_codes_and_two_differentials",
-         "row_pivots_and_affine_anchors")
+         "row_pivots_and_affine_anchors",
+         "curvature_products_and_anchor_budgets")
 
 
 def main():

@@ -111,6 +111,12 @@ On a table extracted at the endpoint, [Note 1833](../../notes/1833_normalized_la
 
 ## Higher dimensions
 
+**General high-dimensional bound.** For every fixed $d\ge106$ and every $\alpha>0$, [2000](../../notes/2000_subtracting_a_fixed_fraction_of_the_dimension_in_a_general_weak_net_upper_exponent.md#english) gives
+$$
+             f_d(R)=O_{d,\alpha}\big(R^{d-\lfloor(d+5)/37\rfloor+\alpha}\big).
+$$
+[1995](../../notes/1995_two_basis_choices_for_second_variations_of_anchor_equations.md#english) selects two differential bases. The product bound of [1996](../../notes/1996_a_dimension_bound_for_products_from_the_curvature.md#english) limits the number of directions at the chosen curvature scale by $3s\le2m+1$. [1997](../../notes/1997_placing_anchors_when_curvature_and_coordinate_orders_disagree.md#english) chooses between two placements of anchors. [1998](../../notes/1998_estimating_slope_and_intercept_with_the_same_variation_body.md#english) estimates the tangent slope and intercept, then [1999](../../notes/1999_removing_code_coordinates_paid_for_by_anchor_values.md#english) uses moving codes to recover a scale at adjacent gaps. A power gap to the rounded hyperplane lower bound remains.
+
 **Anchor equations affine in the last two variables.** Under this additional assumption [1992](../../notes/1992_pivot_rows_of_a_matrix_pencil_without_a_singular_value_bound.md#english) through [1994](../../notes/1994_affine_anchor_equations_for_adjacent_unread_rows.md#english) handle adjacent gaps using maximum minors and row directions with no quantitative conditioning requirement. For projection dimension $t=d-k$, the method applies when $t+1\ge4k$. The equations qualify if the antidiagonal reaches the top degree.
 
 **Codes moving with the target.** For $r$ code coordinates varying algebraically with $c$ common real parameters, under the local affine reading hypothesis [1990](../../notes/1990_weak_nets_with_codes_moving_independently_for_each_target.md#english) gives $O(R^P)$ nets for each $P>\max\{\lceil(d+1)/2\rceil,r+c\}$. [1988](../../notes/1988_partitioning_moving_algebraic_codes_and_counting_crossings_on_a_slice.md#english) and [1989](../../notes/1989_sample_representatives_for_codes_moving_with_common_parameters.md#english) separate the ambient partition from the crossing count on one slice. [1991](../../notes/1991_two_differential_estimates_for_well_conditioned_projection_directions.md#english) gives a sufficient condition using two differential estimates. It leaves open the case of nearly dependent normalized directions.

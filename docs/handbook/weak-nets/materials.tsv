@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	0a245cff1e0c96df38bdfff2be38b239c41a09aaade0eb741b3bbdd84c38d16a	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	245541852ea366c25da337fec490c3715362d84b0865f53fe89e7bfa99a4fb6a	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1017,6 +1017,12 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	0a
 1992	笔记	notes/1992_pivot_rows_of_a_matrix_pencil_without_a_singular_value_bound.md	从两个矩阵的行中抽主元，允许任意小的非零奇异值	1991,1993	-	784e85b74bafa546a0d67ba94db057227ff6d8b4916077c8b579898eb3e2e3d2	-	-
 1993	笔记	notes/1993_moving_codes_from_the_row_directions_of_two_linear_maps.md	余量有共同线性表示时，按行方向给出降维的编码	1992,1990,1991,1989,1984,1976	-	68e8b1688979734dbf8b1f9b21ff547142a627d23f2a9a0a58602bbeda98b261	-	-
 1994	笔记	notes/1994_affine_anchor_equations_for_adjacent_unread_rows.md	仿射锚点方程完全消去相邻缺口，不要求任何角度或条件数下界	1986,1993,1976,1987,1978,1989	-	c158a23f9ce5ef80ee112344a69bf4985d80b7953e433ff39162f342dc6728ad	-	-
+1995	笔记	notes/1995_two_basis_choices_for_second_variations_of_anchor_equations.md	用两次选基控制锚点方程的二阶变化	1976,1994,1996,1978	-	b9e251d14eb296d91eae7d0b393b64b4adc91d0fb2e88ae1ecd7f7d8d0dced3d	-	-
+1996	笔记	notes/1996_a_dimension_bound_for_products_from_the_curvature.md	曲率乘积在同一线性空间中的维数限制	1995,1978,1997	-	34bc9b7af4eec88ec9233812f95725f5a0f348e77770245dcb4c1c0d240e36a7	-	-
+1997	笔记	notes/1997_placing_anchors_when_curvature_and_coordinate_orders_disagree.md	曲率权重和原坐标顺序不一致时如何布置锚点	1996,1987,1985,1995,1986	-	174d0c020feb6bc2a5956b64a4e22e535736f6ef00a6c9a309215764df5822fb	-	-
+1998	笔记	notes/1998_estimating_slope_and_intercept_with_the_same_variation_body.md	先估切线方向，再估截距，两个误差用同一变化体	1984,1995,1997	-	26fcf9a9ca2d68d1f95894e596e2bed466cf034677716f351a3bad01f010ee4c	-	-
+1999	笔记	notes/1999_removing_code_coordinates_paid_for_by_anchor_values.md	给锚点付一个实参数，同时从编码删去一个坐标	1998,1992,1989,1995,1997,1978,1984,1976,1994,1993,1990	-	e7e91a731e57db11f8eacf622a9e80387ef931dd96bde7107a1122b898bd936e	-	-
+2000	笔记	notes/2000_subtracting_a_fixed_fraction_of_the_dimension_in_a_general_weak_net_upper_exponent.md	一般凸集弱网在充分高维中可从指数减去维数的固定比例	1978,1996,1999,1379,1274,1987,1976,1975,1977,1986,1995,1997,1998,1989	-	0d90b50019c970c321b4ce26269f4ec1ebf05e4f1692753cf96f813a5c12c29c	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1388,4 +1394,5 @@ block_resampling_and_subword_recovery.py	复算	experiments/handbook_20261223/bl
 logarithmic_differentials_and_ordered_columns.py	复算	experiments/handbook_20261223/logarithmic_differentials_and_ordered_columns.py	1984–1987 对数微分、物理偏导、替换行的估计与递增下标链	1984,1985,1986,1987	-	334bebc6a5576a729a81fdca93aff6d3b96954f9ca8e09b6128810cf8df2e237	experiments/handbook_20261223/全量复算.txt#L1500-L1504	24e5758e31a1ddf396989485e644b64a088f41e1489136d57f372b4b669c080f
 moving_codes_and_two_differentials.py	复算	experiments/handbook_20261223/moving_codes_and_two_differentials.py	1988–1991 单根续取、各切片的小片并集、同号代表和二次估值的微分误差	1988,1989,1990,1991	-	3e2b47c50cd6fa19c54fa095392d0f31e98db04a1d04e9af85c48cbadf830927	experiments/handbook_20261223/全量复算.txt#L1506-L1510	34d621b4692f7282692b06bf185aa55a09e68591008af98bef0bc2caa72293f6
 row_pivots_and_affine_anchors.py	复算	experiments/handbook_20261223/row_pivots_and_affine_anchors.py	1992–1994 两类矩阵主元、比例微分、带权行基与仿射中心	1992,1993,1994	-	6a6d2eb0436b272e25caa9750f384cb437ab8b2568a54a233d8088748ec99244	experiments/handbook_20261223/全量复算.txt#L1512-L1514	0443571fb2a1c5d16c671bb981c7f245f1d6e4875c4d123cc7e61aacb140d0b7
+curvature_products_and_anchor_budgets.py	复算	experiments/handbook_20261223/curvature_products_and_anchor_budgets.py	1995–2000 混合二阶变化、曲率乘积、单侧插值和一般弱网的指数条件	1995,1996,1997,1998,1999,2000	-	89352ddbf2babc80a882433042325f6806b1db86ac9afeef819aa2c299a1d990	experiments/handbook_20261223/全量复算.txt#L1516-L1521	2a05e755b46be130586454dbfbe5a69b08b946229ae2ba8322bac2d78657b1bb
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
