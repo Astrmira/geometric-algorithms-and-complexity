@@ -1,0 +1,106 @@
+# Exact one-step GF3 translation on actual homogeneous GF2 complementary chart.
+# Use symmetric-square quotient of linear relations, then collisions of frequencies.
+import json,sys,hashlib,collections,itertools
+raw=open(sys.argv[1],'rb').read();R=json.loads(raw)['rows'];n=len(R)
+G={}
+for r in R:
+ z=sum(1<<i for i in r)
+ while z:
+  k=z.bit_length()-1
+  if k in G:z^=G[k]
+  else:G[k]=z;break
+A=[];d=0
+for i in range(n):
+ if i not in G:A.append(1<<d);d+=1;continue
+ z=G[i]^(1<<i);w=0
+ while z:
+  b=z&-z;w^=A[b.bit_length()-1];z^=b
+ A.append(w)
+assert all(A[i]^A[j]^A[k]==0 for i,j,k in R)
+T=sorted(set(A)|{0});idx={t:i for i,t in enumerate(T)};m=len(T)
+def add(v,k,c):
+ z=(v.get(k,0)+c)%3
+ if z:v[k]=z
+ elif k in v:del v[k]
+def sub(v,w,a=1):
+ for k,c in w.items():add(v,k,-a*c)
+def reduce(v,B):
+ v=dict(v)
+ # eliminate high pivot entries individually; keep free ones
+ for k in sorted(v,reverse=True):
+  if k in B and k in v:sub(v,B[k],v[k])
+ # new bits may be smaller and absent in original set: repeat until no pivot
+ while True:
+  z=[k for k in v if k in B]
+  if not z:return v
+  k=max(z);sub(v,B[k],v[k])
+def insert(v,B):
+ v=reduce(v,B)
+ if not v:return False
+ k=max(v);a=v[k];B[k]={j:c*a%3 for j,c in v.items()};return True
+# x=(1+chi)/2, hence exact row equation chi_a+chi_b+chi_c+1=0 in F3.
+L={}
+for r in R:
+ v={idx[0]:1}
+ for i in r:add(v,idx[A[i]],1)
+ insert(v,L)
+free=[i for i in range(m)if i not in L];fidx={i:j for j,i in enumerate(free)};q=len(free)
+V=[{fidx[k]:c for k,c in reduce({i:1},L).items()}for i in range(m)]
+def prod(a,b):
+ v={}
+ for i,c in a.items():
+  for j,e in b.items():add(v,(min(i,j),max(i,j)),c*e)
+ return v
+P={};H={};nc=0;zero0=None
+for i in range(m):
+ for j in range(i,m):
+  f=T[i]^T[j];v=prod(V[i],V[j])
+  if f in P:
+   nc+=1;sub(v,P[f]);insert(v,H)
+  else:P[f]=v
+print('gf2 dim',d,'actual labels',m,'linear rank',len(L),'quotient',q,'frequency count',len(P),'collision count',nc,'collision rank',len(H),flush=True)
+# canonical quotient signatures after eliminating collisions
+sig={};pins=[];zero=[]
+for f,p in P.items():
+ z=reduce(p,H)
+ if not z:zero.append(f);continue
+ k=max(z);a=z[k];key=tuple(sorted((i,c*a%3)for i,c in z.items()))
+ if key in sig:
+  f0,a0=sig[key];pins.append((f^f0,0 if a==a0 else 1))
+ else:sig[key]=(f,a)
+# Compare actual frequencies: reduced symmetric-square representatives; track linear relations.
+J={};actualrels=[]
+for j,t in enumerate(T):
+ v=reduce(P[t],H);a={j:1}
+ # elimination in product coordinates, carry combination in actual labels
+ while v:
+  k=max(v);c=v[k]
+  if k in J:
+   z,zr=J[k];sub(v,z,c);sub(a,zr,c)
+  else:J[k]=({i:e*c%3 for i,e in v.items()},{i:e*c%3 for i,e in a.items()});break
+ if not v:actualrels.append(a)
+# Closed character multipliers: membership of χ_(s+t) in image of singleton quotient.
+JR={k:v for k,(v,a)in J.items()};closed=[];failed={}
+for s in T:
+ for t in T:
+  if reduce(reduce(P[s^t],H),JR):
+   failed[s]=t;break
+ else:closed.append(s)
+CG={}
+for s in closed:
+ z=s
+ while z:
+  j=z.bit_length()-1
+  if j in CG:z^=CG[j]
+  else:CG[j]=z;break
+# GF2 affine pins rank/consistency; chi_f=±1 => phase functional f dot phi = 0/1.
+E={};contr=False
+for f,b in pins:
+ while f:
+  k=f.bit_length()-1
+  if k in E:g,c=E[k];f^=g;b^=c
+  else:E[k]=(f,b);break
+ else:
+  if b:contr=True;break
+out={'scope':'exact one-step cross-field symmetric-square frequency-quotient over actual raw odd chart; zero quotient or contradictory binomial implies exact NO only','N':n,'raw_sha256':hashlib.sha256(raw).hexdigest(),'GF2_dimension':d,'actual_characters_including_constant':m,'F3_linear_relation_rank':len(L),'F3_linear_quotient_dimension':q,'frequency_count':len(P),'pair_collision_count':nc,'symmetric_square_dim':q*(q+1)//2,'collision_relation_rank':len(H),'zero_frequency_count':len(zero),'proportional_signature_pins':len(pins),'GF2_pin_rank':len(E),'GF2_pin_contradiction':contr,'actual_frequency_relation_rank':m-len(J),'zero_example':hex(zero[0])if zero else None,'closed_character_count':len(closed),'closed_character_rank':len(CG),'closed_character_labels_hex':[hex(s)for s in closed]}
+print(out,flush=True);open(sys.argv[2],'w').write(json.dumps(out,indent=2)+'\n')
