@@ -1,0 +1,121 @@
+{
+  "sourceJSONSHA256": "6df0298459654b98593094cddc8931561bdf34696095eedf288952b0f665b408",
+  "sourceZlibSHA256Prefix": "ede74a87",
+  "n": 243,
+  "m": 128,
+  "cl": 640,
+  "clauseTypesEachPlane": {
+    "5": 128
+  },
+  "rank": 115,
+  "triangleRelationRank": 128,
+  "relationComplete": true,
+  "incidComp": [
+    {
+      "lines": 243,
+      "planes": 128,
+      "rank": 115
+    }
+  ],
+  "lineDegree": {
+    "1": 192,
+    "3": 48,
+    "16": 3
+  },
+  "planePrivateCount": {
+    "0": 32,
+    "2": 96
+  },
+  "planeNeighborDegree": {
+    "1,1,3": 72,
+    "1,1,16": 24,
+    "3,3,16": 24,
+    "3,3,3": 8
+  },
+  "blockCut": {
+    "artLines": 51,
+    "artPlanes": 120,
+    "bridges": 312,
+    "blockSizeHistogram": {
+      "1": 312,
+      "72": 1
+    },
+    "blocks": [
+      {
+        "lines": 27,
+        "planes": 32,
+        "edges": 72,
+        "cycleRank": 14,
+        "lineRank": 19,
+        "complementRank": 115,
+        "lambda": 19
+      }
+    ],
+    "bridgeBlockRankHist": {
+      "1,115,1": 312
+    }
+  },
+  "core": {
+    "lineCount": 27,
+    "planeCount": 32,
+    "edges": 72,
+    "components": [
+      {
+        "lines": 27,
+        "planes": 32,
+        "edges": 72,
+        "cycleRank": 14,
+        "lineRank": 19,
+        "lineDegree": {
+          "2": 24,
+          "8": 3
+        },
+        "planeDegree": {
+          "2": 24,
+          "3": 8
+        }
+      }
+    ],
+    "branchLineCount": 3,
+    "branchPlaneCount": 8,
+    "paths": 24,
+    "pathLengthHistogram": {
+      "3": 24
+    },
+    "pathEndpoints": {
+      "line-plane": 24
+    },
+    "pathLoops": 0,
+    "parallelMultiplicity": {
+      "1": 24
+    },
+    "cycleOnly": []
+  },
+  "linearPeel": {
+    "events": 128,
+    "privateOptionHist": {
+      "1": 21,
+      "2": 99,
+      "3": 8
+    },
+    "leftRelations": 0,
+    "remainingActiveLines": 0,
+    "remainingDegree": {},
+    "remainingRelationRank": 0,
+    "nonpivotCount": 115,
+    "nonpivotRank": 115
+  },
+  "matroidComponents": [
+    {
+      "size": 243,
+      "rank": 115
+    }
+  ],
+  "fundamentalCircuitSize": {
+    "3": 63,
+    "4": 38,
+    "5": 17,
+    "6": 8,
+    "7": 2
+  }
+}
