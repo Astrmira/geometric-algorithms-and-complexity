@@ -1,0 +1,246 @@
+{
+  "c4-synthetic-cross-field-anchor-coverage-maximal-mask-majority-pairwise-2SAT-placement-indicator-deletion-replay-20261228.js": {
+    "familyChecks": [
+      {
+        "n": 3,
+        "down": 19,
+        "bij": 18,
+        "pairs": 152,
+        "trips": 134
+      },
+      {
+        "n": 4,
+        "down": 167,
+        "bij": 113,
+        "pairs": 2672,
+        "trips": 4750
+      }
+    ],
+    "menus": [
+      [
+        42,
+        9,
+        24
+      ],
+      [
+        33,
+        42,
+        36
+      ],
+      [
+        18,
+        6,
+        42
+      ]
+    ],
+    "placements": 64,
+    "pass": 1,
+    "pairProofs": 64,
+    "menuComb": 27,
+    "bankCompatible": 1,
+    "non": [
+      3,
+      5,
+      6
+    ],
+    "paidOpt": 2,
+    "indicatorOpt": 2,
+    "delChecks": 64,
+    "indChecks": 13,
+    "pairCtr": 36
+  },
+  "c4-synthetic-anchor-bank-owner-Helly-clauses-variable-cover-indicator-gate-many-placement-paid-replay-20261228.js": {
+    "clauses": [
+      6,
+      6,
+      6
+    ],
+    "cover": 3,
+    "controls": [
+      {
+        "menus": [
+          [
+            42,
+            9,
+            24
+          ],
+          [
+            33,
+            42,
+            36
+          ],
+          [
+            18,
+            6,
+            42
+          ]
+        ],
+        "bankComb": 27,
+        "heliChecks": 81,
+        "gateChecks": 648,
+        "paidOpt": 0,
+        "gateOpt": 0,
+        "gateActualPaid": 0,
+        "sol": {
+          "B": [
+            42,
+            42,
+            42
+          ],
+          "choices": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "menus": [
+          [
+            9,
+            24
+          ],
+          [
+            33,
+            42,
+            36
+          ],
+          [
+            18,
+            6,
+            42
+          ]
+        ],
+        "bankComb": 18,
+        "heliChecks": 54,
+        "gateChecks": 432,
+        "paidOpt": 2,
+        "gateOpt": 2,
+        "gateActualPaid": 2,
+        "sol": {
+          "B": [
+            24,
+            42,
+            42
+          ],
+          "choices": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "menus": [
+          [
+            9
+          ],
+          [
+            33,
+            36
+          ],
+          [
+            18,
+            6
+          ]
+        ],
+        "bankComb": 4,
+        "heliChecks": 12,
+        "gateChecks": 96,
+        "paidOpt": 10,
+        "gateOpt": 10,
+        "gateActualPaid": 10,
+        "sol": {
+          "B": [
+            9,
+            36,
+            18
+          ],
+          "choices": [
+            2,
+            4,
+            1
+          ]
+        }
+      }
+    ],
+    "phaseChecks": 648
+  },
+  "B4": {
+    "eq": true,
+    "z": [
+      {
+        "g": 2,
+        "N": 126,
+        "logicalRows": 6,
+        "logicalLabels": 9,
+        "rawNullity": 40,
+        "privatePins": 36,
+        "pinnedDimension": 4,
+        "rank3Candidates": 14,
+        "sixPanels": 2,
+        "fivePanels": 3,
+        "fullPanels": 0,
+        "rank2ActualPlanes": 7,
+        "dualCharacterLabels": 15,
+        "dualPhaseChecks": 192,
+        "minimumDualNumerator": 0,
+        "minUnaryProbability": "1/4",
+        "dualQExpectation": 0,
+        "rank4VirtualPins": 1,
+        "pinRank": 1,
+        "residualPhaseChecks": 16,
+        "actualRowsChecked": 2016,
+        "exactTargets": 4
+      },
+      {
+        "g": 3,
+        "N": 189,
+        "logicalRows": 9,
+        "logicalLabels": 12,
+        "rawNullity": 59,
+        "privatePins": 54,
+        "pinnedDimension": 5,
+        "rank3Candidates": 66,
+        "sixPanels": 3,
+        "fivePanels": 9,
+        "fullPanels": 0,
+        "rank2ActualPlanes": 10,
+        "dualCharacterLabels": 27,
+        "dualPhaseChecks": 704,
+        "minimumDualNumerator": 0,
+        "minUnaryProbability": "1/4",
+        "dualQExpectation": 0,
+        "rank4VirtualPins": 2,
+        "pinRank": 2,
+        "residualPhaseChecks": 64,
+        "actualRowsChecked": 6048,
+        "exactTargets": 4
+      },
+      {
+        "g": 5,
+        "N": 315,
+        "logicalRows": 15,
+        "logicalLabels": 18,
+        "rawNullity": 97,
+        "privatePins": 90,
+        "pinnedDimension": 7,
+        "rank3Candidates": 395,
+        "sixPanels": 5,
+        "fivePanels": 30,
+        "fullPanels": 0,
+        "rank2ActualPlanes": 16,
+        "dualCharacterLabels": 63,
+        "dualPhaseChecks": 6528,
+        "minimumDualNumerator": 0,
+        "minUnaryProbability": "1/4",
+        "dualQExpectation": 0,
+        "rank4VirtualPins": 4,
+        "pinRank": 4,
+        "residualPhaseChecks": 512,
+        "actualRowsChecked": 40320,
+        "exactTargets": 4
+      }
+    ]
+  }
+}
