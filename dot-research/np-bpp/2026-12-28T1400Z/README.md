@@ -1,0 +1,3 @@
+# 2026-12-28 raw-only exact odd optimization and period structure
+
+Actual paired N40320 raw-only chart extraction and weighted solver, one full translation hub on YES (both phases), direct NO, exact min Q3 0 and72. Independent NO positive Fourier slack certificate 1088 atoms, rank≤8, exact raw coefficient identity β4Q=288. Includes full generated witnesses, actual pin cycle trace, measured Gaussian witness charge failure and larger legacy timeouts/width boundary. New full/approximate period and structural split-height theory, exact bag moment and robust transport method boundaries. These do not establish all-legal fixed gap or universal NP inclusion.
