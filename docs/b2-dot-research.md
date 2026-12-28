@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 368 批次、5587 个批次文件（另有两份历史索引/说明），约 56.30 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 374 批次、5637 个批次文件（另有两份历史索引/说明），约 56.73 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -390,3 +390,13 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - 精确 TT 根策略条件后端、各方法的严格表示边界均留档。不声称普适 NP 准多项式或多项式算法。
 
 批次：[1520Z](../dot-research/np-bpp/2026-12-28T1520Z/README.md) · [1525Z](../dot-research/np-bpp/2026-12-28T1525Z/README.md) · [1530Z](../dot-research/np-bpp/2026-12-28T1530Z/README.md) · [1535Z](../dot-research/np-bpp/2026-12-28T1535Z/README.md) · [1540Z](../dot-research/np-bpp/2026-12-28T1540Z/README.md) · [1545Z](../dot-research/np-bpp/2026-12-28T1545Z/README.md) · [1550Z](../dot-research/np-bpp/2026-12-28T1550Z/README.md) · [1555Z](../dot-research/np-bpp/2026-12-28T1555Z/README.md)。
+
+### 2026-12-28T1600Z–1625Z：可机械获取条件多项式/准多项式结构与方法边界
+
+- 完整策略二次符号的 Gauss/Walsh 阻尼：根组例外参数与 projective product modes 具有严格条件多项式加法估计；没有普适低缺陷法则。
+- 任意隐式 rank≤2 allowed-syndrome 局部因子的 P4 混合标签判定可归约普通 2SAT，标签齐全后直接 Gaussian/guard/majority/XOR 精确后端。根复算 113 万余小表标签。任意低 rank 因子条件 FPT 扩展，同列/2-group 对称性，固定 k 非 XOR 轴可机械寻找联合 basis/标签（k=O(logN) 给 QP）。共同标签不存在时是 UNKNOWN，不是 NO。
+- 机械 owner-relay acquisition：衍生 N756 实际产品商和所有者行缺陷 150→0（候选状态15、局部 excess2），独立三次中继 rank+5，实际全756行 W252/D0；所有中间兼容性重新检查，advertised deficiency 不单调。N588 已零缺陷。短围长 canonical controls，非新独立 raw。
+- Hall incidence cycle 模型普适转化，但任何真 YES 有线性维删除 cube 和固定重量交换 cube，低度精确隔离、平方律、低秩有限域必要预过滤受严格方法边界；并非所有算法下界。抽象 quadratic adjoint/algebra 非线性 shear 拆分存在严格控制，原始 rank2 active 共同正交拆分不能优于 normal matroid，少数 shear 有 width 变化界。
+- Horn 上层语义盒、证明命中、熵条件与 affine policy cylinder 搜索；对显式子空间族共同坐标基的纯线性代数增量 P 判定，86,160 独立有限检验。没有一般小预算或普适 NP 包含证明。
+
+批次：[1600Z](../dot-research/np-bpp/2026-12-28T1600Z/README.md) · [1605Z](../dot-research/np-bpp/2026-12-28T1605Z/README.md) · [1610Z](../dot-research/np-bpp/2026-12-28T1610Z/README.md) · [1615Z](../dot-research/np-bpp/2026-12-28T1615Z/README.md) · [1620Z](../dot-research/np-bpp/2026-12-28T1620Z/README.md) · [1625Z](../dot-research/np-bpp/2026-12-28T1625Z/README.md)。
