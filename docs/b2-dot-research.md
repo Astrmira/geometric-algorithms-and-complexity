@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 231 批次、3306 个批次文件（另有两份历史索引/说明），约 34.00 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 233 批次、3331 个批次文件（另有两份历史索引/说明），约 34.22 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -307,3 +307,5 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - 0525Z / 0530Z：固定 N585 真三正则矩阵，独立秩 580、整数核 5 维、三个 144 行守卫组件；1024 局部菜单真实状态仅三种。S3 张量秩拼接与奇宽度秩安全 lift 只在已证明模块条件下成立。原始高围长 3-partite AB 颜色仿射秩下界及特定环状机械商逃逸并存；另一条半正定布尔矩路径的 rank-jump 2 抽象反例（非原生立方一热 NO）。见 [0525Z](../dot-research/np-bpp/2026-12-28T0525Z/README.md)、[0530Z](../dot-research/np-bpp/2026-12-28T0530Z/README.md)。
 
 - 0535Z–0545Z：任意阶精确布尔矩秩增量≤1 可交换投影完成及完整截断概率律，满活性缺陷秩的推广精确 iff；均限定给定精确 PSD 矩，不能代替一般 SDP 可行性取得。固定 N24 真三正则秩缺陷 RS/SK 独立复算 192 行；固定 N45 count-marginal LP 四个原始/对偶精确等值 1、2，coherent cover 保留量；N40320 6235 仅 ambient ideal quotient；全局 SOS improving map 与实际 normal 群取得、对称轨道约简仍有明确输入条件。见 [0535Z](../dot-research/np-bpp/2026-12-28T0535Z/README.md)、[0540Z](../dot-research/np-bpp/2026-12-28T0540Z/README.md)、[0545Z](../dot-research/np-bpp/2026-12-28T0545Z/README.md)。
+
+- 0550Z / 0555Z：给定精确布尔矩的 collective leakage 核与饱和指示约束，泄漏核维1的强制有理扩展、精确表示 iff，均独立复算；真实 affine Veronese 二次缺陷≤1或零三阶 prolongation 的确定性多项式有限商代数 YES/NO 求解器，不需 SDP，条件本身未普遍成立。实际传递/运输、对称块 mincut、count-parity Tjoin 仍明确限定；未证明通用 NP 准多项式或 BPP。见 [0550Z](../dot-research/np-bpp/2026-12-28T0550Z/README.md)、[0555Z](../dot-research/np-bpp/2026-12-28T0555Z/README.md)。
