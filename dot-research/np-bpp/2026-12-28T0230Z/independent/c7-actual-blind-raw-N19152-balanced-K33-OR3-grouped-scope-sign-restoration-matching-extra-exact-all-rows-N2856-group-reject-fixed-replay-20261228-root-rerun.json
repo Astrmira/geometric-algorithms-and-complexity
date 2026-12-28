@@ -1,0 +1,154 @@
+{
+  "K33Composition": {
+    "N": 19152,
+    "rows": 19152,
+    "proper": true,
+    "distinct": true,
+    "cubic": true,
+    "connected": true,
+    "rankGF2": 13443,
+    "nullity": 5709,
+    "classes": 11044,
+    "min": 1,
+    "max": 594,
+    "heavy": 1,
+    "zeroClassSize": 594,
+    "aliasedParityDim": 5709,
+    "pairs": 5472,
+    "exterior": 2736,
+    "simplifySteps": 297,
+    "residualRows": 60,
+    "heads": 15,
+    "sourceN": 9,
+    "sourceM": 15,
+    "formula": [
+      [
+        "-0",
+        "-1",
+        "-2"
+      ],
+      [
+        "+0",
+        "+1",
+        "+2"
+      ],
+      [
+        "-3",
+        "-4",
+        "-5"
+      ],
+      [
+        "+3",
+        "+4",
+        "+5"
+      ],
+      [
+        "-6",
+        "-7",
+        "-8"
+      ],
+      [
+        "+6",
+        "+7",
+        "+8"
+      ],
+      [
+        "-3",
+        "-6",
+        "+0"
+      ],
+      [
+        "+3",
+        "+6",
+        "-0"
+      ],
+      [
+        "+3",
+        "+6",
+        "+0"
+      ],
+      [
+        "-7",
+        "-1",
+        "+4"
+      ],
+      [
+        "+7",
+        "+1",
+        "-4"
+      ],
+      [
+        "+7",
+        "+1",
+        "+4"
+      ],
+      [
+        "-2",
+        "-5",
+        "+8"
+      ],
+      [
+        "+2",
+        "+5",
+        "-8"
+      ],
+      [
+        "+2",
+        "+5",
+        "+8"
+      ]
+    ],
+    "grouped": {
+      "A": 3,
+      "B": 3,
+      "rootEdges": 9,
+      "canonicalFlipCount": 9,
+      "preferredAllBadMatching": true,
+      "initialMatching": 3,
+      "initialBad": 3,
+      "badMatchedB": 3,
+      "extraMatching": 3,
+      "finalSourceBad": 0
+    },
+    "weight": 6384,
+    "rawBad": 0,
+    "status": "PARSED_AND_VERIFIED_YES"
+  },
+  "N2856GroupedReject": {
+    "N": 2856,
+    "rows": 2856,
+    "proper": true,
+    "distinct": true,
+    "cubic": true,
+    "connected": true,
+    "rankGF2": 2003,
+    "nullity": 853,
+    "classes": 1648,
+    "min": 1,
+    "max": 90,
+    "heavy": 1,
+    "zeroClassSize": 90,
+    "aliasedParityDim": 853,
+    "pairs": 816,
+    "exterior": 408,
+    "simplifySteps": 45,
+    "residualRows": 8,
+    "heads": 2,
+    "sourceN": 3,
+    "sourceM": 2,
+    "formula": [
+      [
+        "-0",
+        "-1",
+        "-2"
+      ],
+      [
+        "-0",
+        "+1",
+        "+2"
+      ]
+    ],
+    "status": "PARSED_OR3_GROUPED_UNKNOWN",
+    "groupedReason": "root exact5/sign balance"
+  }
+}

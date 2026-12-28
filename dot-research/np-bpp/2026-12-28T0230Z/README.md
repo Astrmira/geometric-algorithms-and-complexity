@@ -1,0 +1,7 @@
+# Abstract B2 / NP–QP research, 2026-12-28 02:30 UTC
+
+- C7 end-to-end actual RAW N19152 fixed grouped ranklight OR3 construction: recover parity alias chart and selector roles, mechanically restore exact-five signs and group actual scope graph, ordinary perfect matching plus extra Hall matching from deliberately all-bad initial matching, actual source then physical exact. Independent rerun raw rank13443/nullity5709, 11044 classes, root grouping3+3, initial source3 fails/extra matching3, all19152 real rows true and W6384. N2856 parse valid OR3 but grouped recognition correctly UNKNOWN. No source exhaustive shortcut, no fresh huge stock/tuning; ranklight exact acceptance only, proof peer audit pending.
+- C4 actual colored bipartite perfect matching all-simple-cycle root transfer sufficient condition, complete O(q²) augmented incidence TU recognition, known M-convex saturation and convex matching count cost. True proper connected lowgirth native N135 with high active rank26, independent fixed unit-cycle/minor controls and all135 physical rows exact; negative forced variant correctly rejects U. No blind partition, logarithmic girth, or generic unit transfer.
+- NAV actual true isolated guard chart external pinned GF2 owner/pad unique solve and robust parity-residual Hamming transport, iid entropy+separated repair; known chart, not a solver for arbitrary noisy recovered graph. Peer proof audit pending.
+
+No general B2 QP or NP containment result.
