@@ -1,0 +1,35 @@
+// Fixed K33 chains k=1..4 and cube (K44 minus diagonal), direct PM DFS and turn reconstruction.
+const result=(function(){
+const ok=(b,m)=>{if(!b)throw Error(m)},mod=(x,p)=>(x%p+p)%p;
+function stock(k){let W=3*k,E=[];for(let h=0;h<k;h++)for(let i=0;i<3;i++)for(let j=0;j<3;j++)E.push({id:E.length,l:3*h+i,r:3*h+j,u:3*h+mod(i+j,3),c:i===0?mod(j+h,2):0,raw:mod(i+j,3),h});let maps=[];for(let h=0;h<k;h++){let p=h%2?[1,0,2]:[0,1,2];maps.push(p);for(let e of E.filter(e=>e.h===h))e.c=p[e.raw]}
+ // Right connector color p_h(1) equals next left p_{h+1}(0).
+ for(let h=0;h+1<k;h++){let a=E[9*h+1],b=E[9*(h+1)];[a.r,b.r]=[b.r,a.r]}
+ return finish(W,E,'chain'+k)}
+function same(k){let W=3*k,E=[];for(let h=0;h<k;h++)for(let i=0;i<3;i++)for(let j=0;j<3;j++){let c=mod(i+j,3);E.push({id:E.length,l:3*h+i,r:3*h+j,u:3*h+c,c})}for(let h=0;h+1<k;h++){let a=E[9*h+5],b=E[9*(h+1)];[a.r,b.r]=[b.r,a.r]}return finish(W,E,'same'+k)}
+function cube(){let W=4,E=[];let d=[0,2,1];for(let l=0;l<W;l++)for(let c=0;c<3;c++){let shift=c+1;E.push({id:E.length,l,r:mod(l+shift,W),u:mod(l+d[c],W),c})}return finish(W,E,'cube')}
+function finish(W,E,name){let L=Array.from({length:W},()=>[]),R=Array.from({length:W},()=>[]),U=Array.from({length:W},()=>[]);for(let e of E){L[e.l].push(e.id);R[e.r].push(e.id);U[e.u].push(e.id)}ok(L.concat(R).every(q=>q.length===3&&new Set(q.map(i=>E[i].c)).size===3),'proper factors');ok(U.every(q=>q.length===3&&new Set(q.map(i=>E[i].l)).size===3&&new Set(q.map(i=>E[i].r)).size===3),'proper U');return {W,E,L,R,U,name}}
+function allPM(G){let P=[];function dfs(l,used,es){if(l===G.W){P.push([...es]);return}for(let i of G.L[l]){let r=G.E[i].r;if(used.has(r))continue;used.add(r);es.push(i);dfs(l+1,used,es);es.pop();used.delete(r)}}dfs(0,new Set,[]);return P}
+function exact(G,p){let c=Array(G.W).fill(0);for(let i of p)c[G.E[i].u]++;return c.every(x=>x===1)}
+function sy(G,p){let s=(1n<<BigInt(G.W))-1n;for(let i of p)s^=1n<<BigInt(G.E[i].u);return s}
+function setup(G,t){let ref=G.L.map(q=>q.find(i=>G.E[i].c===t)),inv=Array(G.W);for(let i of ref){let e=G.E[i];inv[e.r]=e.l}let cols=[0,1,2].filter(x=>x!==t),arc=cols.map(c=>G.L.map(q=>q.find(i=>G.E[i].c===c))),next=arc.map(a=>a.map(i=>inv[G.E[i].r]));ok(next.every(p=>new Set(p).size===G.W),'permutation');return {ref,inv,cols,arc,next}}
+function profile(G,S,p){let out=Array(G.W).fill(-1),inc=Array(G.W).fill(-1);for(let l=0;l<G.W;l++){let i=p[l],e=G.E[i],c=S.cols.indexOf(e.c);if(i===S.ref[l])continue;out[l]=c;inc[S.inv[e.r]]=c}
+ let T=new Map;for(let v=0;v<G.W;v++){ok((out[v]<0)===(inc[v]<0),'balance');if(out[v]>=0&&out[v]!==inc[v])T.set(v,out[v])}return T}
+const key=T=>[...T].sort((a,b)=>a[0]-b[0]).map(([v,c])=>v+':'+c).join(',');
+function forced(G,S,T){let out=new Map,inc=new Map,used=new Set;for(let [v,c]of T){let w=v;for(let steps=0;;steps++){if(steps>=G.W||out.has(w))return null;let z=S.next[c][w];if(inc.has(z))return null;out.set(w,c);inc.set(z,c);used.add(w);used.add(z);w=z;if(T.has(w)){if(T.get(w)===c)return null;break}}}
+ for(let v of used){if(!out.has(v)||!inc.has(v)||((out.get(v)!==inc.get(v))!==T.has(v)))return null}
+ let base=S.ref.slice();for(let [v,c] of out)base[v]=S.arc[c][v];
+ ok(new Set(base.map(i=>G.E[i].r)).size===G.W,'forced PM');let cs=[];for(let c=0;c<2;c++){let seen=new Set;for(let v=0;v<G.W;v++)if(!seen.has(v)){let vs=[],w=v;do{vs.push(w);seen.add(w);w=S.next[c][w]}while(w!==v);if(!vs.some(v=>used.has(v)))cs.push({c,vs})}}
+ return {base,cs,used}}
+function enumSel(G,S,F,cb){let used=new Set,p=F.base.slice(),sel=[];function dfs(j){if(j===F.cs.length){cb(p,sel);return}dfs(j+1);let C=F.cs[j];if(C.vs.some(v=>used.has(v)))return;for(let v of C.vs){used.add(v);p[v]=S.arc[C.c][v]}sel.push(j);dfs(j+1);sel.pop();for(let v of C.vs){used.delete(v);p[v]=F.base[v]}}dfs(0)}
+function minRot(G,S,p,t){let target=new Set(p),inc=G.L.concat(G.R),seen=new Set,best=0;for(let v=0;v<2*G.W;v++)if(!seen.has(v)){let q=[v],es=new Set;seen.add(v);for(let x of q)for(let i of inc[x])if(!target.has(i)){es.add(i);let e=G.E[i],y=x===e.l?G.W+e.r:e.l;if(!seen.has(y)){seen.add(y);q.push(y)}}let adj=Array.from({length:2*G.W},()=>[]);for(let i of es){let e=G.E[i];adj[e.l].push(i);adj[G.W+e.r].push(i)}let nc=new Map,w=v,prev=-1,C=0;do{let i=adj[w].find(i=>i!==prev);nc.set(i,S.cols[C]);C^=1;let e=G.E[i];w=w===e.l?G.W+e.r:e.l;prev=i}while(w!==v);let rot=0,mis=0;for(let x of q){let pi=Array(3);for(let i of inc[x])pi[G.E[i].c]=target.has(i)?t:nc.get(i);if(pi[t]!==t)mis++;if(pi.every((y,i)=>y!==i))rot++}best+=Math.min(rot,mis-rot)}return best}
+let checks={pmProjection:0,profiles:0,selectorChecks:0,arbitraryBranches:0,arbitraryReject:0,rotTurnChecks:0,strictComparators:0,strictRainbowComparators:0},controls=[],strict=null;
+for(let G of [stock(1),stock(2),stock(3),stock(4),cube(),same(2),same(3),same(4),same(5)]){let P=allPM(G),minTurn=Infinity,minRotation=Infinity,maxGap=0,strictN=0,strictR=0;
+ for(let t=0;t<3;t++){let S=setup(G,t),cat=new Map;for(let p of P){let T=profile(G,S,p),s=key(T);if(!cat.has(s))cat.set(s,{T,ps:[]});cat.get(s).ps.push(p);let b=minRot(G,S,p,t),tau=T.size;ok(b>=tau&&(b-tau)%2===0,'rotation turn relation');checks.rotTurnChecks++;maxGap=Math.max(maxGap,b-tau);if(b>tau){strictN++;checks.strictComparators++;if(exact(G,p)){strictR++;checks.strictRainbowComparators++;if(!strict)strict={name:G.name,t,p:[...p],tau,b}}}if(exact(G,p)){minTurn=Math.min(minTurn,tau);minRotation=Math.min(minRotation,b)}}
+ for(let {T,ps}of cat.values()){checks.profiles++;let F=forced(G,S,T);ok(F!==null,'true branch');let got=new Set,b0=sy(G,F.base),vs=F.cs.map(C=>C.vs.reduce((s,v)=>s^(1n<<BigInt(G.E[S.ref[v]].u))^(1n<<BigInt(G.E[S.arc[C.c][v]].u)),0n));enumSel(G,S,F,(p,sel)=>{ok(key(profile(G,S,p))===key(T),'profile reconstructed');ok(new Set(p.map(i=>G.E[i].r)).size===G.W,'PM');let s=sel.reduce((s,j)=>s^vs[j],b0);ok(s===sy(G,p)&&(s===0n)===exact(G,p),'syndrome target');got.add(p.join(','));checks.selectorChecks++});ok(got.size===ps.length&&ps.every(p=>got.has(p.join(','))),'all PM reconstruction');checks.pmProjection+=ps.length}
+ if(G.W<=6){let T=new Map;function scan(v){if(v===G.W){checks.arbitraryBranches++;let F=forced(G,S,T);if(!F)checks.arbitraryReject++;ok(!!F===cat.has(key(T)),'arbitrary branch exact');return}scan(v+1);for(let c=0;c<2;c++){T.set(v,c);scan(v+1);T.delete(v)}}scan(0)}
+ }
+ let special=null;if(G.name.startsWith('same')){let p=Array.from({length:G.W},(_,l)=>9*(l/3|0)+3*(l%3)+mod(l%3+2,3)),S=setup(G,0),T=profile(G,S,p),F=forced(G,S,T);ok(exact(G,p)&&T.size===2&&F.base.join(',')===p.join(',')&&F.cs.length===0,'strict same-color chain direct branch');special={turns:T.size,forced:F.used.size,q:F.cs.length,comparisonRotations:minRot(G,S,p,0)};ok(minTurn===2&&minRotation>=2*(G.W/3),'strict growing separation')}
+ controls.push({name:G.name,N:G.E.length,special,PMs:P.length,rainbow:P.filter(p=>exact(G,p)).length,minTurn,minRotation,maxRotationMinusTurn:maxGap,strictComparators:strictN,strictRainbowComparators:strictR})
+}
+return {checks,controls,strict};
+})();text(result);store("direct_turn_result",result);

@@ -1,0 +1,156 @@
+{
+  "checks": {
+    "pmProjection": 4257,
+    "profiles": 2455,
+    "selectorChecks": 4257,
+    "arbitraryBranches": 4698,
+    "arbitraryReject": 4585,
+    "rotTurnChecks": 4257,
+    "strictComparators": 987,
+    "strictRainbowComparators": 55
+  },
+  "controls": [
+    {
+      "name": "chain1",
+      "N": 9,
+      "special": null,
+      "PMs": 6,
+      "rainbow": 3,
+      "minTurn": 2,
+      "minRotation": 2,
+      "maxRotationMinusTurn": 0,
+      "strictComparators": 0,
+      "strictRainbowComparators": 0
+    },
+    {
+      "name": "chain2",
+      "N": 18,
+      "special": null,
+      "PMs": 20,
+      "rainbow": 5,
+      "minTurn": 2,
+      "minRotation": 4,
+      "maxRotationMinusTurn": 4,
+      "strictComparators": 4,
+      "strictRainbowComparators": 2
+    },
+    {
+      "name": "chain3",
+      "N": 27,
+      "special": null,
+      "PMs": 64,
+      "rainbow": 8,
+      "minTurn": 4,
+      "minRotation": 6,
+      "maxRotationMinusTurn": 6,
+      "strictComparators": 26,
+      "strictRainbowComparators": 6
+    },
+    {
+      "name": "chain4",
+      "N": 36,
+      "special": null,
+      "PMs": 208,
+      "rainbow": 13,
+      "minTurn": 4,
+      "minRotation": 8,
+      "maxRotationMinusTurn": 8,
+      "strictComparators": 116,
+      "strictRainbowComparators": 12
+    },
+    {
+      "name": "cube",
+      "N": 12,
+      "special": null,
+      "PMs": 9,
+      "rainbow": 3,
+      "minTurn": 0,
+      "minRotation": 0,
+      "maxRotationMinusTurn": 0,
+      "strictComparators": 0,
+      "strictRainbowComparators": 0
+    },
+    {
+      "name": "same2",
+      "N": 18,
+      "special": {
+        "turns": 2,
+        "forced": 4,
+        "q": 0,
+        "comparisonRotations": 4
+      },
+      "PMs": 20,
+      "rainbow": 5,
+      "minTurn": 2,
+      "minRotation": 4,
+      "maxRotationMinusTurn": 4,
+      "strictComparators": 4,
+      "strictRainbowComparators": 2
+    },
+    {
+      "name": "same3",
+      "N": 27,
+      "special": {
+        "turns": 2,
+        "forced": 6,
+        "q": 0,
+        "comparisonRotations": 6
+      },
+      "PMs": 68,
+      "rainbow": 8,
+      "minTurn": 2,
+      "minRotation": 6,
+      "maxRotationMinusTurn": 6,
+      "strictComparators": 29,
+      "strictRainbowComparators": 5
+    },
+    {
+      "name": "same4",
+      "N": 36,
+      "special": {
+        "turns": 2,
+        "forced": 8,
+        "q": 0,
+        "comparisonRotations": 8
+      },
+      "PMs": 232,
+      "rainbow": 13,
+      "minTurn": 2,
+      "minRotation": 8,
+      "maxRotationMinusTurn": 10,
+      "strictComparators": 149,
+      "strictRainbowComparators": 10
+    },
+    {
+      "name": "same5",
+      "N": 45,
+      "special": {
+        "turns": 2,
+        "forced": 10,
+        "q": 0,
+        "comparisonRotations": 10
+      },
+      "PMs": 792,
+      "rainbow": 21,
+      "minTurn": 2,
+      "minRotation": 10,
+      "maxRotationMinusTurn": 12,
+      "strictComparators": 659,
+      "strictRainbowComparators": 18
+    }
+  ],
+  "strict": {
+    "name": "chain2",
+    "t": 1,
+    "p": [
+      0,
+      4,
+      8,
+      11,
+      12,
+      16
+    ],
+    "tau": 2,
+    "b": 4
+  }
+}
