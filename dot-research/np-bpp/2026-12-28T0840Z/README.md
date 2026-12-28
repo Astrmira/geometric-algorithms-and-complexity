@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 08:40 UTC
+
+Four evidence files. Graph local bad-incidence component Moore bound for partial Cartan (fragmented bad count alone cannot evade support bound); C7 pinned row-private bipartite slack modulator with linear true projection and exact weighted branch; C4–Graph–C3–C7 target-safe binary alias real rechart and shifted-interior norm descent, exact shear comparator obstruction bypass; C3 divided Möbius nonlinear profile projection and strict nonorientable barycentric surface quadratic identity in a measured cut subchart. Scoped proofs only; no universal NP inclusion.
