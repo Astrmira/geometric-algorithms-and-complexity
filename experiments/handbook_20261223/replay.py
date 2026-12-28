@@ -173,7 +173,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "fiber_edges_and_augmented_orders",
          "endpoint_steps_and_pure_derivatives",
          "block_resampling_and_subword_recovery",
-         "logarithmic_differentials_and_ordered_columns")
+         "logarithmic_differentials_and_ordered_columns",
+         "moving_codes_and_two_differentials")
 
 
 def main():

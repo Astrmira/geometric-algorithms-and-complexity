@@ -94,6 +94,8 @@ $$
 
 ### 平面之外与特殊输入
 
+**先核对编码能否随目标选取。** 若参数数目加上编码维数低于预期指数，可用 [1990](../../../notes/1990_weak_nets_with_codes_moving_independently_for_each_target.md#main)。[1991](../../../notes/1991_two_differential_estimates_for_well_conditioned_projection_directions.md#code) 允许先用锚点方程给线性系数选中心，再把修正后的一个量放入编码。
+
 若从多维相邻缺口接手，先看 [1987](../../../notes/1987_at_most_two_chains_of_projection_rows_after_omitting_three_coordinates.md#main) 的两条链。只要能再分开三个梯度列，少投影三维时就能读回一行的绝对量级。论证用 [1984](../../../notes/1984_a_finite_list_from_a_small_logarithmic_differential.md#values) 的对数微分估计。
 
 - [三维与维数传递](dimension.md)中，[1256](../../../notes/1256_nearly_quadratic_weak_epsilon_nets_for_convex_sets_in_three_dimensions_full_proof.md#main) 给出任意三维输入的独立证明。[279](../../../notes/279_planar_transfer_for_weak_nets_in_every_dimension.md#main) 给出到平面的传递。四维可用[支撑维数界](../../results.md#r06v)。五维的近三次结论要检查[投影](../../results.md#r06a)或[交比](../../results.md#r06j)条件。六维起的[一般界](../../results.md#r06u)与[取整超平面下界](../../results.md#r06g)分列。
