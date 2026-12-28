@@ -1,0 +1,33 @@
+# Actual real projectively graphic normal chart: directed triangles, exact GF3 phases and three legal packings
+
+Special explicit unit-oriented graphic subclass of earlier actual network/gradient difference-constraint solvers (credit B4 and prior signed real potential backend). New point: actual ternary row normal identity forces directed triangles and exact state suffices GF3 graph phase; three disjoint exact words and stronger near AMO averaging. Given/verified actual real graphic representation, not arbitrary graphic recognition or generic low-rank claim.
+
+## 1. Actual chart and distinct-edge triangle condition
+
+Actual proper ternary cubic inventory A with N rows/materials, N divisible3. The raw real affine chart A x=1 has particular x^0=(1/3)1; all actual solutions x_v=1/3+φ(n_v), where n_v are true homogeneous coordinate normals spanning the parameter dual, obtained by exact Gaussian. A verified oriented graphic realization of all nonzero normals means linear isomorphism of their span to a graph incidence-column span, sending each actual n_v to λ_v(e_head−e_tail), with λ_v>0 after orienting and graph edge nonloop. Graph may have multiple actual material labels on same edge line; retain actual IDs. Verify actual matrix/span equality, not merely perceived graph shape.
+
+Any zero normal means that actual bit is always 1/3, so exact NO; separate immediately. Assume all nonzero. For the projectively graphic variant assume every actual row uses THREE DISTINCT underlying unoriented projective edge lines (check actual label incidences). Since n_a+n_b+n_c=0 on actual homogeneous chart, their three oriented scaled edge columns have zero sum. At every graph vertex touched by those three edges the sum of signed incidence coefficients is zero, implying incident degree≥2 (nonzero coefficients). With three simple distinct nonloop edges the only such graph is triangle: no separate components (each simple component with min degree2 needs≥3 edges), exactly three vertices. At each vertex one edge enters and one leaves and magnitudes equal (else cannot cancel). Thus actual row directed 3-cycle and λ_a=λ_b=λ_c. Connected actual source row/material incidence propagates common λ across all material IDs; if disconnected apply separately on each row-connected component (or start directly with common unit scale). Normalize parameter potentials by λ. For a supplied already common-scale oriented unit realization, distinct-edge condition follows from cancellation of three nonzero unit incidence columns: total graph indegrees=outdegrees, a directed closed cycle decomposition of three edges without loops cannot contain a 2-cycle plus an extra nonloop, hence directed triangle. If arbitrary nonunit proportional triple rows allowed, e.g. n,n,−2n, this shortcut does not follow; retain general network/other solver. No claim every projectively graphic representation has distinct-edge condition.
+
+Choose graph vertex potentials q (one arbitrary root gauge per connected graph component) so actual x_v=1/3+(q_head−q_tail)/3; factor 3λ absorbed in q. Since actual verified graphic span equality, every true homogeneous φ is some potential evaluation and every such evaluation gives a point in original real chart.
+
+## 2. Exact graph phase solver and three disjoint exact words
+
+Any exact Boolean word in actual chart has q_head−q_tail=3x_v−1∈{−1,2} for every actual material edge ID. Fix each graph component root potential to0; along paths all differences integer, so all q_v integer. Therefore graph vertex phase p_v=q_v mod3 satisfies
+
+ p_head−p_tail = −1 in GF3
+
+on every actual oriented material edge. This is an exact affine consistency system, solvable by signed propagation on each component or Gaussian over GF3, not a general graph 3-coloring oracle (orientation fixes difference). Failure certifies exact NO under verified representation.
+
+Conversely any such phase assigns all three distinct phases around every actual directed triangle since each step subtracts1 mod3. For each c∈GF3 independently set actual material bit selected iff its tail phase is c and head phase is c−1. Exactly one of the row's triangle edges satisfies this, so every row true onehot; every output weight N/3. Every actual material edge meets phase relation and belongs to exactly one transition type; the three produced true exact words are pairwise disjoint and partition ALL actual material labels. This is stronger structure than mere existence, but restricted to verified unit-oriented graphic chart. The exact solver is deterministic polynomial; no generic graphic recognition or claim arbitrary B2 admits representation.
+
+Equivalently choose one of three phase classes and real graph potential indicator of this vertex shore. Actual homogeneous differences have entries0,±1 (after scale) and every actual directed triangle crosses cut in two edges. The resulting actual uniform support graph owns ALL rows, so its anatomical exterior third-label boundary is zero. The prior pair-region construction gives the same existence mechanism; phase labels here acquired algebraically, not from known targets.
+
+## 3. Near graph phase: exact AMO and averaging stronger than trim
+
+Take ANY GF3 vertex labeling p, not necessarily a consistent phase. Let b=#actual material IDs with failed oriented difference p_head−p_tail=−1 (include multiplicity of repeated graphic labels, not unique abstract edges). Construct three transition-type words x^(c) as above, selecting only edges satisfying the designated good transition. In any directed triangle, no two edges can have the same transition type: each two share a vertex along cyclic order, and this vertex would have to be both head phase c−1 and tail phase c, impossible. This remains true even if other edges badly violate the desired phase. Thus every output has row counts0 or1, automatically legal, and cubic actual incidence gives D_c=N−3W_c. Good actual labels partition among the three words and each bad label is omitted, so Σ W_c=N−b. Consequently
+
+ Σ_{c∈GF3} D_c=3b, hence min_c D_c≤b.
+
+Choose actual best of three checked full words. This needs no trim and strictly improves the loose Q≤3b, D≤6b estimate from touched rows. If b<εN, verified legal output is below a known fixedgap-NO promise, hence promised YES. For arbitrary labeling or graph phase approximation with large b no conclusion; graph optimizer for minimum b not assumed and no generic small error guarantee. Exact b=0 already complete exact decision. All conditions use actual rows and actual material multiplicities.
+
+No new raw stock. No generic NP inclusion, near phase lower bound, or claim any real graphic chart with nonunit parallel triples meets this scope.
