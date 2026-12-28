@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 07:30 UTC
+
+Six evidence files. C7 sparse exact interface laws and low-rank couplings (NAV independently audited); C4 measured ranklight raw phase exclusion and paired high-girth family (joint-good assumptions, no new universal gap transfer); NAV genuine nonpermutation spectral obstruction, proof-only short-girth physical base with logarithmic-girth projected owner network (root independently reviewed §§2–4); B4 tighter harmonic metric partition and anchor maxvol basis acquisition, with exact JS replay reproduced by root and gauge ratios separately checked. All are scoped results, not a universal NP inclusion.
