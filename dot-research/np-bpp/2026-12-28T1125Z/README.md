@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 11:25 UTC
+
+Conditional structural B2 mathematics: precise characteristic-three nonsemisimple three-sheet nilpotent seam ranks, corrected actual finite controls and independent root replay; exact GF128 three-block AMO minimum rank ten and dimension-dependent restricted Frobenius-twist image (finite exhaustive root replay, no higher-d optimum extrapolation); fixed GF8/symmetric-field-product construction limits; measured simplicial positive cone source rechart with strict growing noninterval carrier; exact odd-chart two-generator GF4 nowherezero / disjoint-three-target equivalence and true near count. No general solver or universal favorable structure claim, no newly sampled raw high-girth stock.
