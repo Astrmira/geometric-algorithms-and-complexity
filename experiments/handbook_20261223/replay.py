@@ -162,7 +162,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "projected_velocities_and_slopes_on_stopped_rows",
          "layer_readings_interpolation_masks_and_address_sampling",
          "grouped_closures_and_coordinate_assignments",
-         "contact_derivatives_and_closed_walk_sums")
+         "contact_derivatives_and_closed_walk_sums",
+         "charts_projection_and_joint_walk_readings")
 
 
 def main():

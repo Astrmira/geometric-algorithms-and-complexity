@@ -22,6 +22,8 @@
 
 **闭路和与接触方向。** [1939](../../../notes/1939_two_contact_derivatives_and_polynomial_sums_on_closed_walks.md#main) 在精确旗上用 $X=\partial_x,\ Y=\partial_s-x\partial_b$ 检验多项式。非平凡组合在一个方向上可用 [1940](../../../notes/1940_recovering_two_coordinates_and_one_unknown_from_three_references.md#gradient) 的梯度，[1941](../../../notes/1941_short_flag_corrections_and_arbitrary_vertex_potentials.md#cut) 再在点侧长星中同时选参照点。[1942](../../../notes/1942_fixed_end_walks_and_signed_areas_of_closed_walks_from_eight_steps.md#split) 从两头各走至少三步，以遗传关联界去重，再按中间边选择两端的势。[1943](../../../notes/1943_an_eighth_moment_saving_for_polynomial_phases_on_incidence_matrices.md#six) 解释为何从八阶矩起能省幂。
 
+**同一条路的多个读数。** [1944](../../../notes/1944_controlled_charts_and_values_at_small_gradients.md#critical) 把投影梯度小的情况化为可读取的标量。[1945](../../../notes/1945_simultaneous_free_coordinates_for_separately_chosen_approximations.md#joint) 在自由坐标的邻域内保持短公式的真值，[1946](../../../notes/1946_from_scalar_projections_to_joint_polynomial_tests_for_independent_sums.md#ball) 用满秩子式让和的像含一个球。[1947](../../../notes/1947_joint_polynomial_tests_for_all_readings_of_a_long_closed_walk.md#parts) 固定每段的两端，得到所有基权交错和对逐路换式的多元检验。
+
 **精确表还剩哪项算术损失。** [1853](../../../notes/1853_subpower_absolute_heights_for_all_complex_drawings_of_a_large_incidence_subgraph.md#main) 先选同一张临界图，再对其每个精确复画法取任意四点标架，绝对对数高度均为 $m^{o(1)}$。证明按以下次序使用各部分。
 
 1. [1846](../../../notes/1846_uniform_flag_mass_exponents_and_a_sharp_limit_law.md#main) 和 [1847](../../../notes/1847_uniform_spread_of_incidence_drawings_without_local_degree_bounds.md#main) 使旗有统一质量幂次，并在全部赋值的相应尺度排除原子。
