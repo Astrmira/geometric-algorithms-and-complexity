@@ -1,0 +1,3247 @@
+{
+  "raw_sha256": "e898ae4ca6294a4ad8c278a12c4d0b4648d5d5be63681aa7d91234080e3f196a",
+  "status": "exact_NO",
+  "initial_vars": 168,
+  "initial_clauses": 280,
+  "pair_units": 32,
+  "pair_removed_vars": 64,
+  "pair_removed_clauses": 160,
+  "first_core_vars": 72,
+  "first_core_width": {
+    "3": 88,
+    "2": 32
+  },
+  "triple_removed_vars": 48,
+  "triple_groups": 16,
+  "final_core_vars": 24,
+  "final_core_width": {
+    "2": 48,
+    "3": 8
+  },
+  "binary_cluster_sizes": [
+    8,
+    8,
+    8
+  ],
+  "binary_cluster_states": [
+    2,
+    2,
+    2
+  ],
+  "joint_trials": 8,
+  "core_solutions": 0,
+  "pair_records": [
+    {
+      "owned_clause_ids": [
+        6,
+        7,
+        215,
+        219,
+        220
+      ],
+      "private": [
+        4,
+        165
+      ],
+      "boundary": [
+        46,
+        80
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        80,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        8,
+        9,
+        191,
+        226,
+        253
+      ],
+      "private": [
+        39,
+        164
+      ],
+      "boundary": [
+        10,
+        77
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        77,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        10,
+        11,
+        59,
+        273,
+        279
+      ],
+      "private": [
+        138,
+        163
+      ],
+      "boundary": [
+        92,
+        161
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        161,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        12,
+        13,
+        14,
+        127,
+        275
+      ],
+      "private": [
+        96,
+        162
+      ],
+      "boundary": [
+        109,
+        120
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        120,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        18,
+        19,
+        20,
+        28,
+        278
+      ],
+      "private": [
+        155,
+        159
+      ],
+      "boundary": [
+        30,
+        119
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        119,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        21,
+        22,
+        23,
+        24,
+        235
+      ],
+      "private": [
+        18,
+        90
+      ],
+      "boundary": [
+        40,
+        158
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        158,
+        0
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        30,
+        31,
+        173,
+        249,
+        254
+      ],
+      "private": [
+        57,
+        153
+      ],
+      "boundary": [
+        32,
+        41
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        41,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        32,
+        33,
+        208,
+        231,
+        232
+      ],
+      "private": [
+        15,
+        152
+      ],
+      "boundary": [
+        128,
+        145
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        128,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        37,
+        104,
+        105,
+        178,
+        261
+      ],
+      "private": [
+        53,
+        111
+      ],
+      "boundary": [
+        150,
+        154
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        154,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        44,
+        114,
+        115,
+        216,
+        218
+      ],
+      "private": [
+        3,
+        105
+      ],
+      "boundary": [
+        100,
+        147
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        100,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        46,
+        47,
+        155,
+        156,
+        258
+      ],
+      "private": [
+        48,
+        146
+      ],
+      "boundary": [
+        73,
+        82
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        73,
+        0
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        56,
+        57,
+        58,
+        213,
+        224
+      ],
+      "private": [
+        7,
+        139
+      ],
+      "boundary": [
+        36,
+        76
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        36,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        63,
+        64,
+        65,
+        201,
+        241
+      ],
+      "private": [
+        26,
+        135
+      ],
+      "boundary": [
+        93,
+        130
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        130,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        66,
+        67,
+        68,
+        179,
+        260
+      ],
+      "private": [
+        52,
+        134
+      ],
+      "boundary": [
+        62,
+        86
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        86,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        71,
+        121,
+        122,
+        209,
+        230
+      ],
+      "private": [
+        14,
+        101
+      ],
+      "boundary": [
+        45,
+        132
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        45,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        72,
+        116,
+        117,
+        167,
+        233
+      ],
+      "private": [
+        63,
+        104
+      ],
+      "boundary": [
+        16,
+        131
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        16,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        75,
+        76,
+        176,
+        177,
+        262
+      ],
+      "private": [
+        55,
+        129
+      ],
+      "boundary": [
+        60,
+        124
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        60,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        79,
+        80,
+        147,
+        242,
+        267
+      ],
+      "private": [
+        79,
+        126
+      ],
+      "boundary": [
+        27,
+        141
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        27,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        81,
+        82,
+        133,
+        134,
+        158
+      ],
+      "private": [
+        71,
+        125
+      ],
+      "boundary": [
+        13,
+        91
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        91,
+        0
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        88,
+        89,
+        181,
+        182,
+        257
+      ],
+      "private": [
+        47,
+        118
+      ],
+      "boundary": [
+        123,
+        144
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        144,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        90,
+        91,
+        159,
+        160,
+        265
+      ],
+      "private": [
+        70,
+        117
+      ],
+      "boundary": [
+        37,
+        143
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        143,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        93,
+        94,
+        214,
+        222,
+        223
+      ],
+      "private": [
+        6,
+        115
+      ],
+      "boundary": [
+        133,
+        148
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        133,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        95,
+        96,
+        97,
+        165,
+        221
+      ],
+      "private": [
+        65,
+        114
+      ],
+      "boundary": [
+        5,
+        149
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        5,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        98,
+        99,
+        100,
+        174,
+        175
+      ],
+      "private": [
+        24,
+        113
+      ],
+      "boundary": [
+        56,
+        166
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        56,
+        0
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        110,
+        163,
+        164,
+        195,
+        250
+      ],
+      "private": [
+        34,
+        66
+      ],
+      "boundary": [
+        35,
+        108
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        35,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        112,
+        113,
+        169,
+        170,
+        263
+      ],
+      "private": [
+        61,
+        107
+      ],
+      "boundary": [
+        69,
+        121
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        121,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        119,
+        120,
+        135,
+        270,
+        271
+      ],
+      "private": [
+        89,
+        102
+      ],
+      "boundary": [
+        156,
+        157
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        156,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        124,
+        125,
+        200,
+        243,
+        244
+      ],
+      "private": [
+        28,
+        99
+      ],
+      "boundary": [
+        85,
+        116
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        116,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        136,
+        137,
+        138,
+        204,
+        236
+      ],
+      "private": [
+        20,
+        88
+      ],
+      "boundary": [
+        17,
+        136
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        136,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        148,
+        149,
+        188,
+        255,
+        256
+      ],
+      "private": [
+        42,
+        78
+      ],
+      "boundary": [
+        97,
+        168
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        97,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        152,
+        153,
+        154,
+        172,
+        238
+      ],
+      "private": [
+        58,
+        75
+      ],
+      "boundary": [
+        22,
+        84
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        22,
+        1
+      ]
+    },
+    {
+      "owned_clause_ids": [
+        186,
+        187,
+        198,
+        237,
+        247
+      ],
+      "private": [
+        31,
+        43
+      ],
+      "boundary": [
+        21,
+        72
+      ],
+      "allowed": [
+        {
+          "boundary": [
+            1,
+            0
+          ],
+          "private_witnesses": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "boundary": [
+            1,
+            1
+          ],
+          "private_witnesses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "pin": [
+        21,
+        1
+      ]
+    }
+  ],
+  "triple_records": [
+    {
+      "private": [
+        10,
+        40,
+        140
+      ],
+      "internal_clause_ids": [
+        82,
+        83,
+        96,
+        100
+      ],
+      "external_clause_id": 30,
+      "connector_literal": -140,
+      "local_allowed": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        11,
+        62,
+        132
+      ],
+      "internal_clause_ids": [
+        34,
+        35,
+        76,
+        101
+      ],
+      "external_clause_id": 78,
+      "connector_literal": -11,
+      "local_allowed": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        13,
+        51,
+        85
+      ],
+      "internal_clause_ids": [
+        64,
+        65,
+        95,
+        102
+      ],
+      "external_clause_id": 74,
+      "connector_literal": -51,
+      "local_allowed": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        17,
+        19,
+        148
+      ],
+      "internal_clause_ids": [
+        19,
+        20,
+        93,
+        103
+      ],
+      "external_clause_id": 92,
+      "connector_literal": -19,
+      "local_allowed": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        23,
+        72,
+        123
+      ],
+      "internal_clause_ids": [
+        41,
+        42,
+        72,
+        104
+      ],
+      "external_clause_id": 90,
+      "connector_literal": -23,
+      "local_allowed": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        25,
+        82,
+        157
+      ],
+      "internal_clause_ids": [
+        9,
+        10,
+        68,
+        105
+      ],
+      "external_clause_id": 31,
+      "connector_literal": -25,
+      "local_allowed": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        30,
+        68,
+        109
+      ],
+      "internal_clause_ids": [
+        51,
+        52,
+        89,
+        107
+      ],
+      "external_clause_id": 14,
+      "connector_literal": -68,
+      "local_allowed": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        32,
+        33,
+        93
+      ],
+      "internal_clause_ids": [
+        59,
+        60,
+        88,
+        108
+      ],
+      "external_clause_id": 87,
+      "connector_literal": -33,
+      "local_allowed": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        37,
+        46,
+        74
+      ],
+      "internal_clause_ids": [
+        79,
+        80,
+        84,
+        109
+      ],
+      "external_clause_id": 39,
+      "connector_literal": -74,
+      "local_allowed": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        38,
+        76,
+        147
+      ],
+      "internal_clause_ids": [
+        21,
+        22,
+        71,
+        110
+      ],
+      "external_clause_id": 75,
+      "connector_literal": -38,
+      "local_allowed": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        69,
+        87,
+        166
+      ],
+      "internal_clause_ids": [
+        4,
+        5,
+        73,
+        112
+      ],
+      "external_clause_id": 62,
+      "connector_literal": -87,
+      "local_allowed": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        83,
+        108,
+        149
+      ],
+      "internal_clause_ids": [
+        17,
+        18,
+        53,
+        114
+      ],
+      "external_clause_id": 67,
+      "connector_literal": -83,
+      "local_allowed": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        84,
+        95,
+        168
+      ],
+      "internal_clause_ids": [
+        0,
+        1,
+        66,
+        115
+      ],
+      "external_clause_id": 57,
+      "connector_literal": -95,
+      "local_allowed": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        92,
+        122,
+        150
+      ],
+      "internal_clause_ids": [
+        15,
+        16,
+        61,
+        116
+      ],
+      "external_clause_id": 43,
+      "connector_literal": -122,
+      "local_allowed": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        94,
+        131,
+        141
+      ],
+      "internal_clause_ids": [
+        28,
+        29,
+        36,
+        117
+      ],
+      "external_clause_id": 58,
+      "connector_literal": -94,
+      "local_allowed": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "private": [
+        106,
+        124,
+        145
+      ],
+      "internal_clause_ids": [
+        23,
+        24,
+        40,
+        119
+      ],
+      "external_clause_id": 46,
+      "connector_literal": -106,
+      "local_allowed": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "variables": [
+        1,
+        2,
+        8,
+        9,
+        50,
+        59,
+        112,
+        167
+      ],
+      "binary_clause_ids": [
+        0,
+        1,
+        12,
+        16,
+        17,
+        22,
+        23,
+        33,
+        36,
+        39,
+        40,
+        44,
+        45,
+        46,
+        50,
+        51
+      ],
+      "allowed": [
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "variables": [
+        12,
+        29,
+        49,
+        67,
+        81,
+        98,
+        110,
+        137
+      ],
+      "binary_clause_ids": [
+        5,
+        6,
+        13,
+        19,
+        20,
+        21,
+        25,
+        26,
+        31,
+        32,
+        34,
+        37,
+        43,
+        48,
+        52,
+        54
+      ],
+      "allowed": [
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "variables": [
+        44,
+        54,
+        64,
+        103,
+        127,
+        142,
+        151,
+        160
+      ],
+      "binary_clause_ids": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        15,
+        18,
+        27,
+        28,
+        29,
+        30,
+        38,
+        42,
+        47
+      ],
+      "allowed": [
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "joint_records": [
+    {
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "bad_cross_clauses": [
+        1
+      ]
+    },
+    {
+      "slots": [
+        0,
+        0,
+        1
+      ],
+      "bad_cross_clauses": [
+        2
+      ]
+    },
+    {
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "bad_cross_clauses": [
+        6
+      ]
+    },
+    {
+      "slots": [
+        0,
+        1,
+        1
+      ],
+      "bad_cross_clauses": [
+        0
+      ]
+    },
+    {
+      "slots": [
+        1,
+        0,
+        0
+      ],
+      "bad_cross_clauses": [
+        3
+      ]
+    },
+    {
+      "slots": [
+        1,
+        0,
+        1
+      ],
+      "bad_cross_clauses": [
+        7
+      ]
+    },
+    {
+      "slots": [
+        1,
+        1,
+        0
+      ],
+      "bad_cross_clauses": [
+        5
+      ]
+    },
+    {
+      "slots": [
+        1,
+        1,
+        1
+      ],
+      "bad_cross_clauses": [
+        4
+      ]
+    }
+  ],
+  "core_clauses": [
+    [
+      -167,
+      8
+    ],
+    [
+      -167,
+      -59
+    ],
+    [
+      -54,
+      44
+    ],
+    [
+      -160,
+      -127
+    ],
+    [
+      -160,
+      -54
+    ],
+    [
+      -137,
+      -29
+    ],
+    [
+      67,
+      98
+    ],
+    [
+      -151,
+      -103
+    ],
+    [
+      -151,
+      142
+    ],
+    [
+      -142,
+      151
+    ],
+    [
+      -142,
+      127
+    ],
+    [
+      -142,
+      -29,
+      -2
+    ],
+    [
+      -9,
+      1
+    ],
+    [
+      -137,
+      -98
+    ],
+    [
+      -137,
+      50,
+      127
+    ],
+    [
+      127,
+      160
+    ],
+    [
+      2,
+      59
+    ],
+    [
+      50,
+      112
+    ],
+    [
+      -127,
+      142
+    ],
+    [
+      -98,
+      -67
+    ],
+    [
+      -49,
+      -29
+    ],
+    [
+      12,
+      67
+    ],
+    [
+      -112,
+      -50
+    ],
+    [
+      -112,
+      -9
+    ],
+    [
+      -112,
+      98,
+      160
+    ],
+    [
+      -110,
+      -81
+    ],
+    [
+      -110,
+      -49
+    ],
+    [
+      -103,
+      64
+    ],
+    [
+      -44,
+      54
+    ],
+    [
+      103,
+      151
+    ],
+    [
+      -64,
+      103
+    ],
+    [
+      49,
+      110
+    ],
+    [
+      29,
+      49
+    ],
+    [
+      2,
+      50
+    ],
+    [
+      -81,
+      -12
+    ],
+    [
+      -81,
+      -64,
+      8
+    ],
+    [
+      -1,
+      9
+    ],
+    [
+      -67,
+      -12
+    ],
+    [
+      -64,
+      -44
+    ],
+    [
+      -59,
+      -2
+    ],
+    [
+      -50,
+      -2
+    ],
+    [
+      -44,
+      -12,
+      -1
+    ],
+    [
+      44,
+      64
+    ],
+    [
+      12,
+      81
+    ],
+    [
+      59,
+      167
+    ],
+    [
+      -8,
+      167
+    ],
+    [
+      -8,
+      -1
+    ],
+    [
+      54,
+      160
+    ],
+    [
+      81,
+      110
+    ],
+    [
+      -9,
+      54,
+      67
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      9,
+      112
+    ],
+    [
+      29,
+      137
+    ],
+    [
+      49,
+      59,
+      151
+    ],
+    [
+      98,
+      137
+    ],
+    [
+      103,
+      110,
+      167
+    ]
+  ]
+}
