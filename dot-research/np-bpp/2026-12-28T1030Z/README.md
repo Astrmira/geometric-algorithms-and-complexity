@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 10:30 UTC
+
+Conditional B2 structural proofs: deterministic native rank-two shared-dual cancellation via common guard and short binary dependence packing (independent audit PASS), randomized measured affine-fiber rank approximation; hard exact-menu signed incidence objective yields true legal backfill without trimming; exact actual discrepancy affine-hull and coordinate reattachment; relative GF(4) column Rado cover construction, strict carrier beyond first-order matching; physical weighted paid rank method lower. These are scoped structural/conditional claims only, no general NP containment or new raw high-girth stock.
