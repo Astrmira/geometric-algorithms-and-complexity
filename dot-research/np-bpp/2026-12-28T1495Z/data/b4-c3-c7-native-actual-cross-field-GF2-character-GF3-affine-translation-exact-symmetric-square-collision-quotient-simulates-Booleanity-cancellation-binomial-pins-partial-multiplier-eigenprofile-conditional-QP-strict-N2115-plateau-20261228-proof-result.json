@@ -1,0 +1,247 @@
+{
+  "exhaustiveD3": {
+    "dictionaries": 16,
+    "profiles": 10360,
+    "stageCounts": {
+      "zero": 448,
+      "binomial": 7712,
+      "const": 16,
+      "closed": 224,
+      "newAffine": 1960
+    },
+    "strict": 0,
+    "compressedCrossChecks": 10360
+  },
+  "analyticNoncharacter": {
+    "T": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      5,
+      9,
+      6,
+      10,
+      17,
+      18,
+      20,
+      24
+    ],
+    "F0": [
+      [
+        1,
+        2,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1
+      ]
+    ],
+    "strictAnalytic": {
+      "q": 6,
+      "quotDim": 8,
+      "actualRank": 6,
+      "zero": false,
+      "binomial": false,
+      "collRank": 13,
+      "closed": [
+        0
+      ],
+      "B": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        17
+      ],
+      "multBasis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "multDim": 2,
+      "stage": "strict"
+    },
+    "direct": {
+      "q": 6,
+      "quotDim": 8,
+      "actualRank": 6,
+      "zero": false,
+      "binomial": false,
+      "collRank": null,
+      "closed": [
+        0
+      ],
+      "B": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        17
+      ],
+      "multBasis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "multDim": 2,
+      "stage": "strict"
+    },
+    "S": [
+      0,
+      1,
+      2,
+      3,
+      16,
+      20,
+      24,
+      28
+    ],
+    "virtualEValues": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "strictTranslation": {
+    "q": 4,
+    "quotDim": 3,
+    "actualRank": 3,
+    "zero": false,
+    "binomial": true,
+    "collRank": 7,
+    "stage": "binomial"
+  },
+  "status": "PASS"
+}
