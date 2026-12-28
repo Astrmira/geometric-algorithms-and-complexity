@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 284 批次、3942 个批次文件（另有两份历史索引/说明），约 39.00 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 289 批次、4002 个批次文件（另有两份历史索引/说明），约 39.45 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -335,3 +335,5 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 **09:40–09:55 UTC 新增：** 二次跨切口秩与实际图树宽的任意线性坐标下界（保留指定极化边张成的条件）；独立空间与私有/共享方程的稀疏校正；秩二导数银行的 matroid parity；实际近坐标字典的完整有限取得与低秩 2SAT 一致性；局部谱网格、全平衡最大森林的强反例；整数格正交与判别群粘合；仿射和非仿射陪集菜单计数，完整复算；短围长共享行对的精确折半与高围长直接适用障碍。[0940Z](../dot-research/np-bpp/2026-12-28T0940Z/README.md) · [0945Z](../dot-research/np-bpp/2026-12-28T0945Z/README.md) · [0955Z](../dot-research/np-bpp/2026-12-28T0955Z/README.md)。均为条件结构或严格方法边界；没有全称 NP 准多项式或 BPP 的证明。
 
 **10:00–10:15 UTC 新增：** 近坐标字典 4^{b-a} 的 FPT 取得与稀疏三角关系求解，原始实际 pin bank 秩≤b−a；不要求完整公共各向同性的私有/共享二次稀疏校正、指定 Z 的低秩私有导数全局取得及稳态秩边界；四选项非仿射菜单的条件精确计数、公共各向同性及三角/块式逆判据；固定宽度的有限域/有限幺半群因子及实际边付费；秩预算稠密平坦获取；二层反对称核筛选、多层行相干多数、设计三层覆盖精确反例和多重扭曲的可识别条件。有限脚本按原件复算，[1000Z](../dot-research/np-bpp/2026-12-28T1000Z/README.md) · [1005Z](../dot-research/np-bpp/2026-12-28T1005Z/README.md) · [1010Z](../dot-research/np-bpp/2026-12-28T1010Z/README.md) · [1015Z](../dot-research/np-bpp/2026-12-28T1015Z/README.md)。条件性或严格方法边界；全称 NP 准多项式或 BPP 尚未证明。
+
+**10:20–10:40 UTC 新增：** 真物理横截逆映射与自适应二次测试树，精确字符边际、非线性重控制及特定舍入反例；有界生成元导数字母表下共享秩短依赖的消去（独立审计全固定秩版本），任意函数空间的存在性推广及高极化秩反例；实际未知字典与锚点的 LP 双对偶物理质量随机 FPT 取得（条件 RP），无通用比较器保证；差异仿射包、暴露最小面与部分重接线、精确法定重量和有符号物理代价界；三部 Latin 的完整真目标族、原图高导数秩边界；实际奇素数 deck 的 Sylow 共轭检测和三边连通私有对图相对 Rado 条件。详见 [1020Z](../dot-research/np-bpp/2026-12-28T1020Z/README.md) · [1025Z](../dot-research/np-bpp/2026-12-28T1025Z/README.md) · [1030Z](../dot-research/np-bpp/2026-12-28T1030Z/README.md) · [1035Z](../dot-research/np-bpp/2026-12-28T1035Z/README.md) · [1040Z](../dot-research/np-bpp/2026-12-28T1040Z/README.md)。全称 NP 准多项式和 BPP 仍未证明；不将结构例子或有限复算作为普适保证。
