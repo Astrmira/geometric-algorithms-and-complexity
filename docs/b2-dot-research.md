@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 256 批次、3634 个批次文件（另有两份历史索引/说明），约 36.68 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 263 批次、3724 个批次文件（另有两份历史索引/说明），约 37.33 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -322,3 +322,6 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 
 ### 07:50 UTC 更新
 实根图与 ADE：可验证整数根度量下反射闭包、分类和完整实核精确多项式求解；近整数 Gram 可用三行零和/锚点 SPD 复原。独立复算固定 E8 轨道失败（236/240 互异行，实核维数24），证明反对称三分区必有偶核额外维数；非反对称四行六材料补丁则构造真实 N84，实核维数8、GF2 核维数15、W28、逐行精确。KS 几何给固定间隙的真实短围长正三次底座，真实局部轴独立、零线能量 Gram；排除普适局部低秩/闭包。另有原生 GF2 高阶行 motif 非枚举取得、条件 entropy Tjoin 近修复、weighted TV entropy 低秩条件及稠密真 YES 反例、实际基下分块 LP 证书限制。参阅 [0725Z](../dot-research/np-bpp/2026-12-28T0725Z/README.md)、[0730Z](../dot-research/np-bpp/2026-12-28T0730Z/README.md)、[0735Z](../dot-research/np-bpp/2026-12-28T0735Z/README.md)、[0740Z](../dot-research/np-bpp/2026-12-28T0740Z/README.md)、[0745Z](../dot-research/np-bpp/2026-12-28T0745Z/README.md)、[0750Z](../dot-research/np-bpp/2026-12-28T0750Z/README.md)。普适 NP 包含关系仍未证明。
+
+### 08:25 UTC 更新
+整数求值格完整多项式 HNF/对角 Möbius 闭包（实际仿射格而非布尔像），同一 Z7 模9精确缺陷下界和模2诚实失败；进一步实际整数目标求交并模2投影反复降秩收紧，K6 cone 两轮判 NO，Fano fan 真固定点反例、随后一阶字符平移模3排除。根度量扩展为分类无关的 Cartan 整数可行→布尔范数下降，以及局部好根/BC 稀疏整数基、坏行付费；真正独占 E8 的 M8 原生 N144 独立复算，单位根式秩8，W48 全行精确；D5 N60 制造严格非普通图式。三条合流：固定实际 bad pins、整数格可行、正交根下降和有条件熵查询进展（实际近字不必留在辅助GF2分支）；已独立审计。另有实际 graphic matroid parity 获取 opposite pair forest、度2 Euler 条件、匹配树与私有余量的高围长联合条件近修复，层级实核基序与实际奇偶菜单及直接风险 LP 失效边界。参阅 [0755Z](../dot-research/np-bpp/2026-12-28T0755Z/README.md)、[0800Z](../dot-research/np-bpp/2026-12-28T0800Z/README.md)、[0805Z](../dot-research/np-bpp/2026-12-28T0805Z/README.md)、[0810Z](../dot-research/np-bpp/2026-12-28T0810Z/README.md)、[0815Z](../dot-research/np-bpp/2026-12-28T0815Z/README.md)、[0820Z](../dot-research/np-bpp/2026-12-28T0820Z/README.md)、[0825Z](../dot-research/np-bpp/2026-12-28T0825Z/README.md)。均为限定算法和方法边界；一般 NP 包含关系未证。
