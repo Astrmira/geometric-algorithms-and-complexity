@@ -27,6 +27,8 @@ $$
 
 [1870](../../notes/1870_subpower_counts_of_complex_drawings_throughout_the_previous_polynomial_range.md#main) 把临界图的复画法数和共同域次数压到 $m^{o(1)}$，适用于对数损失 $F\le c L\log\log L/\log L$，$L=\log m$。[1872](../../notes/1872_exact_incidences_of_complex_perturbations_of_the_early_points_with_arbitrary_complex_lines.md#main) 说明实际早段点微移后，任意重选复直线所能实现的精确关联数，在 $N,J=m^{3+o(1)}$ 时至多为 $(NJ)^{2/3}\exp(-cL\log\log L/\log L)$。原早段只保证 $F=o(L)$ 且允许非零误差。
 
+[1875](../../notes/1875_low_degree_relations_varying_from_line_to_line_force_one_plane_projectivity.md#main) 至 [1876](../../notes/1876_algebraic_nonconcentration_up_to_square_root_degree_for_two_inequivalent_drawings.md#main) 给出逐行逆定理。若两份精确复画法在各条长线上分别满足次数均值至多 $c\Delta^2\sqrt M$ 的代数关系，则有一个射影变换同时匹配大块对应。固定密度下次数指数最优。[1878](../../notes/1878_common_heights_field_degrees_and_drawing_counts_for_unbalanced_complex_incidence_graphs.md#main) 把统一高度和域次数推广到无实表示假设的不平衡复图。
+
 ## 其他维数和受限模型
 
 [三维](../results.md#r06w)和[六维起](../results.md#r06u)给出一般上界，[五维](../results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](../results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](../results.md#r06e)的等价性只用于指定五维测试。[排列耦合](../results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。

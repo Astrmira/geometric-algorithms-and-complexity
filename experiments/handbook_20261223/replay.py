@@ -146,7 +146,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "flag_information_checks",
          "real_flag_frames_and_entropy",
          "complex_projection_and_frame_checks",
-         "paired_fourth_moments_and_exact_drawings")
+         "paired_fourth_moments_and_exact_drawings",
+         "complex_curves_jets_and_nested_cuts")
 
 
 def main():

@@ -67,6 +67,8 @@ On a table extracted at the endpoint, [Note 1833](../../notes/1833_normalized_la
 
 [Note 1870](../../notes/1870_subpower_counts_of_complex_drawings_throughout_the_previous_polynomial_range.md#english) bounds both the complex drawing count and the common field degree by $m^{o(1)}$ for critical graphs with logarithmic loss $F\le c L\log\log L/\log L$, $L=\log m$. By [Note 1872](../../notes/1872_exact_incidences_of_complex_perturbations_of_the_early_points_with_arbitrary_complex_lines.md#english), small perturbations of the early points and arbitrary new complex lines give at most $(NJ)^{2/3}\exp(-cL\log\log L/\log L)$ exact incidences when $N,J=m^{3+o(1)}$. The actual early stage guarantees only $F=o(L)$ and allows nonzero errors.
 
+[Notes 1875](../../notes/1875_low_degree_relations_varying_from_line_to_line_force_one_plane_projectivity.md#english) and [1876](../../notes/1876_algebraic_nonconcentration_up_to_square_root_degree_for_two_inequivalent_drawings.md#english) give an inverse theorem for line-specific algebraic relations. At average degree at most $c\Delta^2\sqrt M$ on the long lines, one projectivity matches a large subgraph of the two exact complex drawings. The degree exponent is optimal at fixed density. [Note 1878](../../notes/1878_common_heights_field_degrees_and_drawing_counts_for_unbalanced_complex_incidence_graphs.md#english) extends simultaneous height and field degree estimates to unbalanced complex graphs without a real representation hypothesis.
+
 <a id="part-4"></a>
 
 ## Higher dimensions

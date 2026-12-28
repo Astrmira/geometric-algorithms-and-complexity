@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	434248308fcaa429be7b82191286bb3c4da9f32011d2736f5559bbbccc903c1f	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	0655097f7a9b3ebcf35fcc5a1da27e700265b77e0013c7d5695dcdabbfeb71aa	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -895,6 +895,12 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	43
 1870	笔记	notes/1870_subpower_counts_of_complex_drawings_throughout_the_previous_polynomial_range.md	在原多项式计数的整个密度范围内，复画法数和坐标域次数都是次幂	1635,1835,1868,1869,1854,1844,1837,1841,1834,1762	-	6e4fd425f5fb8a355d7dae45f1c42262eef5909a3bbbe532b2aea7863f7c2e84	-	-
 1871	笔记	notes/1871_passing_a_common_field_from_a_balanced_block_to_an_unbalanced_table.md	从平衡块把同一数域带回整张不平衡表，及任意重选实直线的关联损失	1657,1853,1870,1763,1872,1652,1653,1333	-	3d7873ca7e61b0e8e24914ff241160980e692469743c6c7f75c11cb37e945b00	-	-
 1872	笔记	notes/1872_exact_incidences_of_complex_perturbations_of_the_early_points_with_arbitrary_complex_lines.md	靠近实际早段的复点与任意复直线，精确关联损失超过所有固定对数幂	1728,1854,1333,1871,1550,1818,1846	-	c3924f43177d44e202269ac3cc77d961ca02ffa45cda1c504a84c3135a77d648	-	-
+1873	笔记	notes/1873_absolute_heights_for_balanced_complex_incidence_graphs_without_secant_orders.md	复点线图的绝对高度界不需要实割线顺序	1853,1856,1870,1846,1653	-	9f68b9fda2ca0acfece9f6a91d0d5a5c9abce6df51a6700c6fa613e0a9336c7e	-	-
+1874	笔记	notes/1874_diagonal_scaling_on_plane_curves_and_three_independent_tangents_on_a_threefold.md	曲线求值的对角缩放与三维超曲面上的三条独立切线	1313,1875	-	e82b77a186da7ce2946cc30703890e4d0471877371192fde6761416c082c9b81	-	-
+1875	笔记	notes/1875_low_degree_relations_varying_from_line_to_line_force_one_plane_projectivity.md	不同直线上各自有低次关系，便有一个射影变换同时解释大块对应	1874,1315,1876,1314	-	b860081546b9610c8b609ea0899f41d6a57a0d5c0a372e9810054ad8283dd159	-	-
+1876	笔记	notes/1876_algebraic_nonconcentration_up_to_square_root_degree_for_two_inequivalent_drawings.md	两份不同复画法在平方根次数以下的代数不集中性，及同阶的格点例子	1875,1853,1873	-	faeee0061b8470e089219e23f0f440c3f426fb8ac7b7cdf77260ed408aa8b65e	-	-
+1877	笔记	notes/1877_simultaneous_cuts_of_complex_incidence_graphs_and_generation_from_one_balanced_block.md	复点线图在全部尺度上的共同切分，及从一张平衡子图的生成	1657,1876,1873	-	6b32da5a1ecb14e539c31080cf29fe7df1b94239dcd4d774a213c9015db7f7da	-	-
+1878	笔记	notes/1878_common_heights_field_degrees_and_drawing_counts_for_unbalanced_complex_incidence_graphs.md	不平衡复点线图的共同高度、域次数与画法数	1877,1873,1870,1871,1853,1872	-	ea92a300e5256328dd18be7773193558cd05703b2b0ece20dee433ab3d55c064	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1237,4 +1243,5 @@ flag_information_checks.py	复算	experiments/handbook_20261223/flag_information
 real_flag_frames_and_entropy.py	复算	experiments/handbook_20261223/real_flag_frames_and_entropy.py	1859–1863 实球面变分、平衡矩阵漂移、方向误差与联合熵指数	1859,1860,1861,1862,1863	-	77ad7cff14e0d239d77ba2d5c2cec8881a41d9ada46a56d2f7899373fd66286b	experiments/handbook_20261223/全量复算.txt#L1332-L1334	58cf146fa7c86485609a6ad587984001f85ea0564de8fdc42110e7d680e70ab9
 complex_projection_and_frame_checks.py	复算	experiments/handbook_20261223/complex_projection_and_frame_checks.py	1864–1867 复投影的碰撞幂次、星上计数、单纯形积分与实复标架伸缩	1864,1865,1866,1867	-	8f1d1203bcbdbb01a4a5db0e5cef72f9db665f72175908917a0b9dd991b62c69	experiments/handbook_20261223/全量复算.txt#L1336-L1339	72235dc6084143ad6b90bc939bfec79a8b28d86db565a8882cb3406297e6d673
 paired_fourth_moments_and_exact_drawings.py	复算	experiments/handbook_20261223/paired_fourth_moments_and_exact_drawings.py	1868–1872 四阶亏损的平方和、三次矩权重、增长递推及共轭标架	1868,1869,1870,1871,1872	-	79f65cc92e53a5daec5eeddb50cae24960a096eecae42383c822ab70cc5b09b4	experiments/handbook_20261223/全量复算.txt#L1341-L1344	10380ba3ca5184a2553e2a1ae97e601c96287d0e14b520e540b2279bd02ef008
+complex_curves_jets_and_nested_cuts.py	复算	experiments/handbook_20261223/complex_curves_jets_and_nested_cuts.py	1873–1878 曲线求值、切向消失阶、重因子、共轭格点与多层生成	1873,1874,1875,1876,1877,1878	-	8f5dde3ff1c47f7b65a6e9daf1dc5ded83418605e0cacac2b7a36819c00efb70	experiments/handbook_20261223/全量复算.txt#L1346-L1352	dc531ed4bc233e3bfa2c8c8615ea67a8222d87ec702fa6894e76e8ce8bd2955c
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

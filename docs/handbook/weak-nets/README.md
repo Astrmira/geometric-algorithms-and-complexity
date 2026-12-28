@@ -71,6 +71,7 @@ $$
 | 自适应观测与实射影坐标 | [1862](../../../notes/1862_joint_flag_entropy_at_arbitrarily_split_polynomial_resolutions.md#main) 给出多项式精度下的联合熵。[1863](../../../notes/1863_separate_lists_on_each_early_line_for_actual_and_low_degree_real_drawings.md#main) 允许沿每条线另选一份方向名单，适用于实际早段与低次数精确实画法。 | 允许画法数任意固定，尚不能用这个结论计算全部画法数。 |
 | 复画法和全部嵌入类型 | [1866](../../../notes/1866_a_single_scale_gain_for_complex_flag_laws_and_posterior_strip_bounds.md#strips) 给出实型、复型共同的带界，[1867](../../../notes/1867_joint_entropy_at_polynomial_resolution_for_real_and_complex_embeddings.md#fields) 把实处和非实共轭对同时放入联合熵。 | 可从大次数的域里任取固定多处。联合读取的处数还不能按域次数增长。 |
 | 复画法数和任意复直线 | [1870](../../../notes/1870_subpower_counts_of_complex_drawings_throughout_the_previous_polynomial_range.md#main) 在 $F\le cL\log\log L/\log L$ 时把域次数压到次幂。[1872](../../../notes/1872_exact_incidences_of_complex_perturbations_of_the_early_points_with_arbitrary_complex_lines.md#main) 对微移早段点和任意复直线给出超对数幂的精确关联损失。 | 适用于精确关联。一般的近似关联仍有精确化与损失范围两项限制。 |
+| 复画法的逐行逆定理 | [1875](../../../notes/1875_low_degree_relations_varying_from_line_to_line_force_one_plane_projectivity.md#main) 与 [1876](../../../notes/1876_algebraic_nonconcentration_up_to_square_root_degree_for_two_inequivalent_drawings.md#example) 给出逐行低次关系的平方根门槛和同阶例子。[1878](../../../notes/1878_common_heights_field_degrees_and_drawing_counts_for_unbalanced_complex_incidence_graphs.md#main) 在不平衡复点线图上同时控制大子图所有画法的高度和数域。 | 只给代数零点计数。近似零点还需要距离控制。 |
 
 ### 平面之外与特殊输入
 
