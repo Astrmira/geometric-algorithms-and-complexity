@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 08:00 UTC
+
+Nine evidence files. NAV terminal-free actual basis incidence conductance and paid giant acquisition (C7 peer PASS); C4 true all-phase Shannon entropy query budget with actual row and strict low-rank support boundary; Graph growing-class seed D5 strict nonprojectively-graphic C5 full real patch, root independent N60 rank55, W20 all rows exact; B4 owner parity row covariance spectral stability and ill-scaled actual expander bypass, root finite replay exact; C7 typed jointly-good highgirth paired expander one-log exact Hamming repair, root literal fractional proof review and NAV independent §§2–4 PASS. All scoped, no universal NP inclusion.
