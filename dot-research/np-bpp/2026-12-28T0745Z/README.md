@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 07:45 UTC
+
+Nine evidence files. C3 exact graphic metric baseline barrier and actual rank-row motif packing (strict K7 sector lower); C4 additive-combinatorial concentration criterion and strict heavy-support method boundaries; C7 actual cographic residual expander terminal Tjoin entropy bound; Graph predeclared E8 construction failure and universal antipodal even-kernel obstruction (root independent V8 exact rank216, 236 distinct of 240 rows, overlaps2/0/2); B4 exact real minority-owner transport, rank/coverage barrier, forced partner disjunction and strict cyclic family (root exact JS equality all 9/81/2187 phase states). Measured conditions and negative controls, not general NP results.
