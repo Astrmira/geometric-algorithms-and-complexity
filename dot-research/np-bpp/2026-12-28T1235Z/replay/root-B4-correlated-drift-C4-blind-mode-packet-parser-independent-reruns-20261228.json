@@ -1,0 +1,118 @@
+{
+  "scope": "Independent literal fixed finite reruns; actual short-girth B4 carrier and C4 logical parser only, no sampled native high-girth.",
+  "B4": {
+    "local": {
+      "supports": 273,
+      "absentTests": 1046,
+      "feasibleMenus": 183,
+      "majorityMenus": 183,
+      "nonbijunctive": 90,
+      "lpAbsentSuccess": 918
+    },
+    "physical": [
+      {
+        "m": 2,
+        "t": 2,
+        "d": 8,
+        "M": 176,
+        "N": 3696,
+        "selectedNormals": 22,
+        "rank": 8,
+        "canonicalTargets": 144,
+        "physicalRowChecks": 946176,
+        "motionChecks": 12,
+        "driftChecks": 384,
+        "driftNumerator": -4,
+        "driftDenominator": 6,
+        "rawOutsideFlip": 4,
+        "maxLogicalDegree": 5
+      },
+      {
+        "m": 2,
+        "t": 3,
+        "d": 10,
+        "M": 236,
+        "N": 4956,
+        "selectedNormals": 30,
+        "rank": 10,
+        "canonicalTargets": 576,
+        "physicalRowChecks": 5074944,
+        "motionChecks": 12,
+        "driftChecks": 1536,
+        "driftNumerator": -4,
+        "driftDenominator": 6,
+        "rawOutsideFlip": 6,
+        "maxLogicalDegree": 5
+      }
+    ]
+  },
+  "C4": {
+    "stocks": 4,
+    "logicalRows": 513,
+    "properChecks": 513,
+    "homogeneousRowChecks": 11440,
+    "blockSupportChecks": 601,
+    "cutChecks": 30,
+    "localChecks": 416,
+    "modeChecks": 5696,
+    "trueWordRowChecks": 60156,
+    "bankChecks": 34,
+    "blindGroupingRows": 232,
+    "blindRetainedLines": 237,
+    "blindMixedLabels": 53,
+    "blindGroupingLabels": 601,
+    "blindAnchorChecks": 15,
+    "blindCutBankChecks": 11,
+    "blindPacketChecks": 15,
+    "cases": [
+      {
+        "q": 4,
+        "m": 3,
+        "logicalRows": 42,
+        "logicalLabels": 54,
+        "dim": 9,
+        "adhesion": [
+          2,
+          3
+        ],
+        "trueModeCount": 19
+      },
+      {
+        "q": 4,
+        "m": 5,
+        "logicalRows": 72,
+        "logicalLabels": 92,
+        "dim": 15,
+        "adhesion": [
+          2,
+          3
+        ],
+        "trueModeCount": 97
+      },
+      {
+        "q": 8,
+        "m": 3,
+        "logicalRows": 170,
+        "logicalLabels": 194,
+        "dim": 21,
+        "adhesion": [
+          3,
+          7
+        ],
+        "trueModeCount": 71
+      },
+      {
+        "q": 8,
+        "m": 4,
+        "logicalRows": 229,
+        "logicalLabels": 261,
+        "dim": 28,
+        "adhesion": [
+          3,
+          7
+        ],
+        "trueModeCount": 176
+      }
+    ]
+  }
+}

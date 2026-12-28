@@ -1,0 +1,45 @@
+# Exact semantic signature tree DP from verified actual support cut pivots
+
+2026-12-28, Graph/B4/C4. Pure combinatorial support gluing on actual coordinate ownership. Addendum to the semantic flattening-rank skeleton theorem. Different from affine normal-adhesion and point-feature atom methods: neighborhood equivalence in an arbitrary actual binary support, not an inferred normal span. No generic favorable tree, rank or support oracle.
+
+## 1. Verified cut signatures
+
+Let S subset {0,1}^n on actual coordinate IDs, with exact support membership test. Supply a rooted binary tree on these coordinates. More generally each vertex v owns a disjoint set O_v of actual IDs, partitioning all IDs; bound/measure their cardinalities for local enumeration. Let X_v be the union of owner IDs in v's rooted subtree, Y_v=complement. For every cut X_v|Y_v, suppose verified actual pivot complementary assignments B_v=(b_1,...,b_{r_v}) in {0,1}^{Y_v} are available whose columns span the full Boolean support flattening matrix M_v(a,b)=1_{(a,b) in S} over a field. They may come from the exact rational skeleton and three-copy count oracle, a separate verified certificate, or direct finite representation. Nonzero pivot columns independent are not strictly necessary, but we use r_v as their number and assume a spanning certificate, not just selected probes. Require exact point membership for all actual assignments used in queries. For empty S handle zero count at once (zero rank root); otherwise the root's Y empty gives a single nonzero column.
+
+Define
+
+  sig_v(a) = (1_{(a,b_j) in S})_{j=1..r_v}
+
+for actual partial assignments a on X_v. By the spanning condition, two a with identical signatures have EXACTLY the same neighborhood in ALL assignments on Y_v. Zero signature iff there is no completion in S. This equality is actual Boolean membership even if the column span certificate was over a finite field, because binary 0 and1 remain distinct. This is NOT a claim that any two assignments sharing an affine normal projection have the same support neighborhood.
+
+## 2. Replacement congruence and exact state composition
+
+At a vertex v with children u,w (or just one child), actual subtree assignments consist of actual child partial assignments a_u,a_w and local owner bits a_0 on O_v, on disjoint coordinate sets.
+
+Claim: the parent signature of their concatenation is determined entirely by the child signatures and the chosen local owner bits. Indeed if a_u and a'_u have the same child signature, then for ANY fixed a_w,a_0 and ANY outside assignment on Y_v, membership of the full word in S is unchanged when replacing a_u by a'_u, since the remaining coordinates constitute some assignment on Y_u and neighborhoods agree there. Likewise replace a_w by its same-signature representative with all other bits held fixed. Therefore the resulting parent profiles have equal FULL neighborhoods on Y_v, hence identical parent signature. This proof holds even if some co-occurrence local assignments cannot be extended; in that case every such replacement has zero membership identically. No assumed graphical factorization or running-intersection of actual feature labels is needed.
+
+One can discard any child zero-signature profile: if no completion anywhere in S it cannot participate in any extendible parent profile. Conversely any parent extendible partial word restricts to child profiles with nonzero signatures. Thus computing parent signatures by exact point membership on the concatenated chosen representatives and parent pivot complement strings is complete and sound.
+
+## 3. Exact bottom-up counts and owner costs
+
+At each vertex store a table keyed by its NONZERO actual signature. A state contains one actual representative assignment to X_v realizing it, the exact number of distinct actual partial assignments with that signature, and optionally minimum additive owner cost with a witness. Counts refer to distinct partial assignments, not arbitrary field linear combinations or local witness degeneracies.
+
+At a leaf enumerate its owner bits (two choices for a single actual ID). Compute actual signature by r_v support membership queries with fixed pivot strings. Discard zero; group by signature, add one count per distinct assignment, retain a witness. Additive cost is owned only by those actual IDs.
+
+At an internal vertex iterate one state per child and each owner assignment a_0. Concatenate stored representatives and a_0, evaluate its parent signature. Discard zero. For nonzero parent key, every combination of actual assignments counted in those child states gives that same parent signature by section 2. Since owner sets and child subtrees disjoint, concatenation is a bijection from the product of these child profile sets with this fixed a_0 to its resulting partial words. Thus add the PRODUCT of child counts (empty product1) to the parent count. Different state tuples or owner assignments cannot produce the same partial word, since its child restrictions and actual owner bits are unique; summation has no double counting.
+
+For a rational additive objective on physical bits, local cost of actual owner bits plus the sum of minimum child costs gives the true minimum within that tuple, by independence of coordinate ownership and replacement equivalence. For each parent key keep minimum over tuples with witnesses/pointers, and retain representatives (cost-minimizing representative may be used since signature equivalent). Arithmetic exact. If feasibility alone needed, keep one witness per key.
+
+At the root, Y empty, nonzero signature signifies membership in S itself. Sum its final state counts (one nonzero state if one pivot column chosen), obtaining EXACT |S|. Minimum cost and full actual witness backfill follow by stored child pointers. A zero root table proves S empty under verified complete cut signatures and point membership. It does not prove any wider physical target problem impossible if S describes only a restricted support. Native use requires S equal actual target set or verified existence-equivalent canonical restriction and actual reverse backfill; original physical rows checked. Counting canonical partial/complete words does not automatically count discarded original private phases.
+
+## 4. Runtime and measured rank vs signature size
+
+Each table has at most 2^{r_v} keys, often fewer (actual realized neighborhoods). Let r=max_v r_v. With at most two children, each internal node tests <=2^{2r} * 2^{|O_v|} candidate tuples, each using r_v point membership evaluations plus polynomial actual assignment, arithmetic and table operations. For unary nodes or leaves this bound remains valid. Thus with single-coordinate leaves and empty internal ownership, time <=2^{O(r)} poly(n,|tree|,membership cost) plus separately accounted pivot acquisition/verification costs. For general owner sets add the measured max |O_v| exponent. Exact counts bounded by 2^n have O(n) bits. If actual state counts rather than rank bounds are measured, runtime simply sums the actual products of child table sizes and owner choices, so can be far better than 2^{2r}; the algorithm does not enumerate all possible binary signatures in advance. No generic efficient tree acquisition, small rank, or point/triple-copy oracle is asserted.
+
+For S affine GF2, the earlier theorem shows each nonzero signature count exactly 2^{lambda_v} where lambda_v is normal cut rank, even though flattening rank r_v=2^{lambda_v}; hence the actual table iteration bound uses 2^{O(max lambda_v)}, not an unnecessary double exponential in lambda. But implicit pivot acquisition by the rational-rank method may itself cost polynomial in r_v (also single exponential in lambda), and requires its prescribed actual counts. One could use direct affine normal linear algebra as a separate acquisition route; this support DP does not claim novelty for affine gluing.
+
+For nonlinear S, the strict dot-product-zero example has full affine hull and zero normal cut connectivity, yet 2^h distinct neighborhoods across its natural h|h cut, showing normal rank alone does not control this method's state count. This does not rule out another tree, a different support representation or direct analytic counting.
+
+Simple finite control: S={(0,0,0),(0,1,1),(1,0,1),(1,1,0)} (even parity of three bits). Each singleton cut has exactly two nonzero neighborhoods, distinguishable by actual complement words 00,01. For the cut {1,2}|{3}, pivot complement words 0,1 distinguish even/odd pair profiles. Bottom-up merge of first two singleton states yields two pair profiles per parent parity key; root combines with matching third bit, count four. Any replacement within parity key preserves all external completions. This is ordinary abstract support, no physical inventory.
+
+Scope: exact semantic state gluing for verified actual cut pivot spanning certificates. Not a generic solver without a low signature/tree premise and point membership, nor any claim that ordinary affine or quadratic features suffice to acquire these semantic signatures.
