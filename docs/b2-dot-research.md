@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 377 批次、5690 个批次文件（另有两份历史索引/说明），约 57.65 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 382 批次、5774 个批次文件（另有两份历史索引/说明），约 58.72 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -409,3 +409,5 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - **真实固定源反例**：[1640Z 证书](../dot-research/np-bpp/2026-12-28T1640Z/README.md)。既有两份 N120,m200 proper degree5 带符号 OR3 源，实际 Horn least-policy negative row 约束矩阵 D1/D2 满秩89/3905、76/2841。独立相反 pivot 验证全部6911个真实冲突策略与1382200实际原始行；5000采样秩未满、预先重复同类proof box失败，后用实际 witness 定向分支获取全秩。严格排除这些策略表述的非零度≤2好解支持多项式；不是整个 SAT 源无解（有大量真 SAT policy）、不是 NP 下界、不排除更高阶或 rechart。
 
 批次：[1630Z](../dot-research/np-bpp/2026-12-28T1630Z/README.md) · [1635Z](../dot-research/np-bpp/2026-12-28T1635Z/README.md) · [1640Z](../dot-research/np-bpp/2026-12-28T1640Z/README.md)。
+
+**最新 1645–1665Z：** 两份固定 n120 源的混合策略语义周期商下界 15552/31104，独立验证原始行；GF7 压缩 Fourier 支持下界 8928/8897，独立反序 DFT 及同步闭包复算。新归约端以 21× 编译器提供三组精确对偶覆盖，固定合法缺陷 δ/189，继承既有高围长 IID 归约的间隙保证，得到有明确三颜色的三正则二分图彩虹匹配目标；这是归约结构而非通用求解器。K4 实际短围长固定控制 N840/N1596 的共享虚拟字符局部 rank2 可机械取得，仍无通用参数界。[1665Z](../dot-research/np-bpp/2026-12-28T1665Z/README.md)。
