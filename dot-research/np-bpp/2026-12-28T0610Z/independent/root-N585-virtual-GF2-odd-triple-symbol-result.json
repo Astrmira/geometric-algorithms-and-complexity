@@ -1,0 +1,65 @@
+{
+  "result": {
+    "n": 585,
+    "d": 5,
+    "GF2Rank": 580,
+    "GF2Nullity": 5,
+    "GF2NormalClasses": 16,
+    "actualOddTriples": 3347265,
+    "originalRowsPresent": 585,
+    "distinctNonzeroRealSumNormals": 43,
+    "quadraticRankBefore": 12,
+    "quadraticRankAfter": 15,
+    "gains": [
+      {
+        "v": [
+          2,
+          -2,
+          0,
+          0,
+          0
+        ],
+        "ids": [
+          0,
+          1,
+          203
+        ],
+        "before": 12,
+        "after": 13
+      },
+      {
+        "v": [
+          2,
+          0,
+          -2,
+          0,
+          0
+        ],
+        "ids": [
+          0,
+          1,
+          395
+        ],
+        "before": 13,
+        "after": 14
+      },
+      {
+        "v": [
+          -2,
+          -2,
+          -2,
+          0,
+          0
+        ],
+        "ids": [
+          2,
+          203,
+          395
+        ],
+        "before": 14,
+        "after": 15
+      }
+    ]
+  },
+  "caveat": "On same actual chart GF2 zero signatures force 144 materials x=1, real normals −2e0,−2e1,−2e2, hence reduce d5→d2 (full quadratic rank3). Virtual triples add full rank on ORIGINAL unpinned chart only, not incremental gain after those affine pins."
+}
