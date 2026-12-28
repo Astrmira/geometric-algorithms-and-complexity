@@ -44,6 +44,10 @@
 
 ## 六维及以上的主幂和多项式像
 
+**一次省掉三个坐标。** [1969](../../../notes/1969_box_edges_and_two_directions_in_a_three_dimensional_fiber.md#main) 在三维盒中依次取坐标最大值，找到棱上的路径、两个同时取零的多项式，或一个零值和一个消失的方向导数。[1970](../../../notes/1970_space_curves_for_projected_anchors_with_three_omitted_coordinates.md#partition) 留下一条预选空间曲线，各组共用一个方向参数。[1971](../../../notes/1971_one_common_direction_for_a_product_of_space_curves.md#reduce) 控制曲线乘积上的多项式函数维数，[1973](../../../notes/1973_omitting_two_space_curve_anchors_at_every_weight_ratio.md#labels) 使测试同时省掉两个曲线点，未知数据的增长指数降至投影维数。测试值仍可能相消。[1972](../../../notes/1972_inserting_a_nonlinear_reading_between_consecutive_unread_rows.md#proof) 允许插入正的非线性读数，最后再同步删除相应行列。
+
+**哪些位置还须补绝对量级。** [1974](../../../notes/1974_two_endpoint_taylor_tables_give_a_length_or_a_direction.md#proof) 从有效的最高阶向下比较一步，[1975](../../../notes/1975_eliminating_free_variables_along_a_flat_with_degree_independent_of_depth.md#translate) 把两个仿射函数的共同零集消到只剩两个位移量。[1976](../../../notes/1976_reading_one_of_two_affine_forms_or_their_quotient.md#common) 在全部路径共用同一批单位，[1977](../../../notes/1977_two_coordinate_lines_at_the_second_endpoint_save_three_parameters.md#corner) 经矩形的另两个角比较，只须末端两条坐标线。写 $d=t+k$，则 [1978](../../../notes/1978_one_common_unknown_scale_at_each_label_in_the_remaining_rows.md#main) 给出 $p>\max\{d/2,t,2k-3,k+\lfloor(t+2)/2\rfloor\}$ 下的递归费用与局部二分。若有相邻未读行，每对未读行都有同阶纯系数给出的比值，绝对值还差逐标号的一份公因子。下列一般界仍以已经闭合的证明为准。
+
 **七维起的一般凸集弱网上界。** 令 $R=1/\varepsilon$。对任意固定 $d\ge7$ 及全部有限点表，[1379 的完整证明](../../../notes/1379_weak_nets_in_dimensions_seven_and_higher_with_upper_exponent_dimension_minus_two.md#english)给出
 $$
            f_d(R)\le R^{d-2}\exp(C_d\log^{a_d}(2R)),\qquad

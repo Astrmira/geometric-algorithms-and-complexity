@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 241 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 243 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -244,7 +244,7 @@
 | 209 | [complex_flags_and_radial_constants.py](complex_flags_and_radial_constants.py) | 1836–1839　复三角形和换元行列式、径向积分与等号、交比换基、共轭变量评价矩阵 | [记录](全量复算.txt#L1298-L1301) |
 | 210 | [weighted_stops_and_flag_tests.py](weighted_stops_and_flag_tests.py) | 1840–1841　有序展开的权矩阵恒等式、轴向三阶中心矩、点线两端交换子检验的系数 | [记录](全量复算.txt#L1303-L1306) |
 
-## 第 211 至 241 组
+## 第 211 至 243 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -279,3 +279,5 @@
 | 239 | [polygon_jacobian_certificates.py](polygon_jacobian_certificates.py) | 1960　二至十二次多边形雅可比的十一张满秩子式证书 | [记录](全量复算.txt#L1461-L1474) |
 | 240 | [fixed_end_paths_and_cycle_selections.py](fixed_end_paths_and_cycle_selections.py) | 1961–1964　九步路重建、长路内部位置及八环与十环的全部坐标选择 | [记录](全量复算.txt#L1476-L1480) |
 | 241 | [open_chain_ranks_dual_boundaries_and_variable_weights.py](open_chain_ranks_dual_boundaries_and_variable_weights.py) | 1965–1968　开链导数秩、相遇极限、对偶边界项和按维数计长度 | [记录](全量复算.txt#L1482-L1486) |
+| 242 | [fiber_edges_and_augmented_orders.py](fiber_edges_and_augmented_orders.py) | 1969–1973　三维盒、曲线约化、加权和的方程及插入读数后的原坐标正组合 | [记录](全量复算.txt#L1488-L1489) |
+| 243 | [endpoint_steps_and_pure_derivatives.py](endpoint_steps_and_pure_derivatives.py) | 1974–1978　两端平移、矩形角点的匹配、两个纯方向及递归指数 | [记录](全量复算.txt#L1491-L1492) |

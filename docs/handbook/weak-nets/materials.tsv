@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	3f501b97fc469ae5e912f5ac4828b9f456b7d4100704699765f9dad618374cf1	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	2f8659a5bc7b5468e99b47c86e2da458dfc5df6762925092bccb5d4d40764be0	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -991,6 +991,16 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	3f
 1966	笔记	notes/1966_maximum_differential_rank_on_open_chains_and_a_six_step_margin.md	多项式交错和在开链上的最大导数秩，及闭路长度的六步余量	1965,1960,1967	-	e632c72a0775962a68c565ebdeb3a0ca81e1f531ccef5c1bbedec32cd5f1ce4e	-	-
 1967	笔记	notes/1967_joint_polynomial_tests_for_fixed_ends_within_fourteen_steps_of_dimension.md	任意指定起止标号时，多项式权的联合检验只需维数再加十四步	1947,1961,1966,1901,1942,1960,1959	-	f17a2a10007e5cf8feda5f57d68aa713c0e674622e337045184b7f3a2982e26f	-	-
 1968	笔记	notes/1968_fresh_polynomial_weights_of_growing_degree_on_each_walk.md	逐路重选一组多项式权，权的次数也可增长	1894,1955,1966,1967,1901,1939,1959,1965,1961	-	2906debffddf0c0bd4685639de396dfc3ef4d0acffe30f75e68204cdf839214d	-	-
+1969	笔记	notes/1969_box_edges_and_two_directions_in_a_three_dimensional_fiber.md	三维纤维中的盒棱、曲面相交与两个方向的偏导	1370,1379	-	0f1ffba571dfe2017e5b6f02c21f06c0f05a36d59d2cc87eea89842b8fd1155e	-	-
+1970	笔记	notes/1970_space_curves_for_projected_anchors_with_three_omitted_coordinates.md	少投影三维时，每个锚点可以放在一条空间曲线上	1969,1379	-	d13fb54564256e78e079efd71873971c8dd4c12b49ca21e1a9447afd57bf284c	-	-
+1971	笔记	notes/1971_one_common_direction_for_a_product_of_space_curves.md	带共同方向的空间曲线乘积，参数只多算一次	1970,1379	-	30e158b0d3d31f84f783de769dcaf212c12f4145b7e1f9f7fd355285c68a7047	-	-
+1972	笔记	notes/1972_inserting_a_nonlinear_reading_between_consecutive_unread_rows.md	在相邻的未读行之间插入一份非线性读数	1375,1379	-	1b39fab4b0072e943ab73f981dbe823aa4069002b4a925fe976dc25ecfd9fdcc	-	-
+1973	笔记	notes/1973_omitting_two_space_curve_anchors_at_every_weight_ratio.md	同时省掉两个空间曲线锚点，所有权重都留下非零方程	1970,1971,1371,1379,1969	-	d4ce95f5532968938d611742472baef65c50da17bd872a1ee750c5125599aff1	-	-
+1974	笔记	notes/1974_two_endpoint_taylor_tables_give_a_length_or_a_direction.md	用两端的偏导量出一步的长度，或同时量出它的方向	1372	-	93e96b279f2ea4f9a0f53fd5676f2366cfb6f8d7334e8d983cc3a73073506e81	-	-
+1975	笔记	notes/1975_eliminating_free_variables_along_a_flat_with_degree_independent_of_depth.md	消掉平坦子空间内的自由变量，次数不随分割树深度增长	1974,1894	-	d80c1548f5a2501b1defd1b3f65107f68f7b2da7e96468d105d6d5f1c5b765ed	-	-
+1976	笔记	notes/1976_reading_one_of_two_affine_forms_or_their_quotient.md	两个仿射读数，至少能读到其中一个或它们的比值	1974,1975,1591,1379	-	4738e3f256eb01bdf27e67d6885225888e725484c6e3cd49a0f7dabbae655e3e	-	-
+1977	笔记	notes/1977_two_coordinate_lines_at_the_second_endpoint_save_three_parameters.md	另一端只取两条坐标线，省去三个实参数	1974,1976,1975	-	3b8a9b12e5b71719653fc259d11d09f420fb4c80698f40235b7883cf0f801525	-	-
+1978	笔记	notes/1978_one_common_unknown_scale_at_each_label_in_the_remaining_rows.md	任意固定维数的局部二分，余下未读行共用一个未知比例	1972,1976,1977,1975,1379	-	8136cf40287a7daec8f2e7aba683c104e618f3ee5bc09b1f306eb0c748900d50	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1356,4 +1366,6 @@ inverse_branches_seven_steps_and_polygon_coordinates.py	复算	experiments/handb
 polygon_jacobian_certificates.py	复算	experiments/handbook_20261223/polygon_jacobian_certificates.py	1960 二至十二次多边形雅可比的十一张满秩子式证书	1960	-	7a1c4259ab4a3b92ed74620810281fadb0fff19bf2f6ee518e1cea4a9d1cedb7	experiments/handbook_20261223/全量复算.txt#L1461-L1474	422c204cc84352fa27ab5603b319b8d09804477933d755b2151d21e5dc6e7660
 fixed_end_paths_and_cycle_selections.py	复算	experiments/handbook_20261223/fixed_end_paths_and_cycle_selections.py	1961–1964 九步路重建、长路内部位置及八环与十环的全部坐标选择	1961,1962,1963,1964	-	62a597c08521d3e827f50f06877b4fa5cdea47591ff16d7c89d550e25ebbc1ec	experiments/handbook_20261223/全量复算.txt#L1476-L1480	55bf2269dd3d164effc6d5f1f34c61c72eccc50d021d4c7f462a608f450d92a6
 open_chain_ranks_dual_boundaries_and_variable_weights.py	复算	experiments/handbook_20261223/open_chain_ranks_dual_boundaries_and_variable_weights.py	1965–1968 开链导数秩、相遇极限、对偶边界项和按维数计长度	1965,1966,1967,1968	polygon_jacobian_certificates.py	716993ee86fa243981e211e7815e10832ba7f9876fea99e33d369f4116786b6e	experiments/handbook_20261223/全量复算.txt#L1482-L1486	5080a6c04f515337b9f0816f935fb491e3220432adb9720e2abb572aeb68114e
+fiber_edges_and_augmented_orders.py	复算	experiments/handbook_20261223/fiber_edges_and_augmented_orders.py	1969–1973 三维盒、曲线约化、加权和的方程及插入读数后的原坐标正组合	1969,1970,1971,1972,1973	-	969f29451bdcd5bfe9d01a3dd57b13790b7066d779bccd24ab3f7dd19233dffc	experiments/handbook_20261223/全量复算.txt#L1488-L1489	16b18a254ff05ff44036f351656cf1a8716b7105eae1006d93da2049277c9f04
+endpoint_steps_and_pure_derivatives.py	复算	experiments/handbook_20261223/endpoint_steps_and_pure_derivatives.py	1974–1978 两端平移、矩形角点的匹配、两个纯方向及递归指数	1974,1975,1976,1977,1978	-	79fdcc98c33c5091965dcb2fcf1b3bedf91f0cc7bdb97655b2b74a67403ed331	experiments/handbook_20261223/全量复算.txt#L1491-L1492	53a5cc474c96d6a45ce9366386bb1354b09e3f934aabf4319dddc8a6da58e8a2
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

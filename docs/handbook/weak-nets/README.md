@@ -94,6 +94,7 @@ $$
 ### 平面之外与特殊输入
 
 - [三维与维数传递](dimension.md)中，[1256](../../../notes/1256_nearly_quadratic_weak_epsilon_nets_for_convex_sets_in_three_dimensions_full_proof.md#main) 给出任意三维输入的独立证明。[279](../../../notes/279_planar_transfer_for_weak_nets_in_every_dimension.md#main) 给出到平面的传递。四维可用[支撑维数界](../../results.md#r06v)。五维的近三次结论要检查[投影](../../results.md#r06a)或[交比](../../results.md#r06j)条件。六维起的[一般界](../../results.md#r06u)与[取整超平面下界](../../results.md#r06g)分列。
+- [1978](../../../notes/1978_one_common_unknown_scale_at_each_label_in_the_remaining_rows.md#main) 给出多维读数的新二分。先用 [1977](../../../notes/1977_two_coordinate_lines_at_the_second_endpoint_save_three_parameters.md#corner) 的匹配检验两个真实位移分量。余下相邻两行的比值可从两端各读一次，仍须处理两行的共同尺度。
 - [特殊输入和矩形选择](upper.md)、[近极值关联表](incidences.md)、[平移与位置表](lower.md)保留早期推导。第 6 章开头的 [R06](../../results.md#r06) 是手册第 3 问。它的形式证明不覆盖一般凸集。
 - [早期 696 篇](../../../notes/index/weak-nets.md)与[后续进展](../../../notes/index/depth.md)保留原文件和中文分组。[材料表](materials.tsv)给出逐篇题名、文件、显式引用和校验值。另有[原件及复算](checks.md)和[双版页码](../../pages.tsv)。
 

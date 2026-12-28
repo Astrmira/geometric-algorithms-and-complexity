@@ -67,6 +67,8 @@ $$
 
 ## 其他维数和受限模型
 
+**尚缺一个尺度的局部二分。** 在 $d=t+k$ 维，$t\ge1,k\ge2$，[1974](../../notes/1974_two_endpoint_taylor_tables_give_a_length_or_a_direction.md#main) 用两端的偏导读出长度或方向。[1975](../../notes/1975_eliminating_free_variables_along_a_flat_with_degree_independent_of_depth.md#translate)、[1976](../../notes/1976_reading_one_of_two_affine_forms_or_their_quotient.md#common) 处理各个标号使用不同符号路径的情形，[1977](../../notes/1977_two_coordinate_lines_at_the_second_endpoint_save_three_parameters.md#corner) 用大系数的一份匹配把末端所需参数减到 $2k-3$ 个。[1978](../../notes/1978_one_common_unknown_scale_at_each_label_in_the_remaining_rows.md#main) 在指数 $p>\max\{d/2,t,2k-3,k+\lfloor(t+2)/2\rfloor\}$ 下控制递归子表和孤立缺口。余下至多 $k$ 行只有一份随标号变化的未知公因子，其中必有相邻未读行。这个指数尚不能作为一般弱网的上界。另见[三维纤维的空间曲线](../../notes/1970_space_curves_for_projected_anchors_with_three_omitted_coordinates.md#main)及[可插入的非线性读数](../../notes/1972_inserting_a_nonlinear_reading_between_consecutive_unread_rows.md#main)。
+
 [三维](../results.md#r06w)和[六维起](../results.md#r06u)给出一般上界，[五维](../results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](../results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](../results.md#r06e)的等价性只用于指定五维测试。[排列耦合](../results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。
 
 [任意三维点表](../../notes/1255_a_nearly_quadratic_upper_bound_for_unrestricted_spatial_weak_epsilon_nets.md#main)有 $R^2\exp(O(\sqrt{\log(2R)}))$ 的上界，见[独立证明](../../notes/1256_nearly_quadratic_weak_epsilon_nets_for_convex_sets_in_three_dimensions_full_proof.md#english)。三维[下界](https://arxiv.org/abs/2610.40982)为 $\Omega(R^{3/2})$。
