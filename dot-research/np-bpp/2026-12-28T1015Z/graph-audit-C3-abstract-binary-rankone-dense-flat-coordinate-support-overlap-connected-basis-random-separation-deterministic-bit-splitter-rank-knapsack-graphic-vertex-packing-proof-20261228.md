@@ -1,0 +1,56 @@
+# Exact bounded-overlap dense-flat acquisition in a measured binary vector bank
+
+Pure finite-dimensional mathematics. We continue the rank-one dense-flat formula (Graph, preceding note). C3 confirms this is distinct from its supplied-Z/unknown-Z guard bank, native rank-one physical gain bound, and anchored motif density method. Standard ingredients are vector-matroid flats, random separation, color coding, and finite knapsack. No claim of universally favorable parameters or physical primal-direction independence.
+
+## 1. Exact coordinate-overlap graph and connected basis lemma
+
+Let a_i, i=1,...,m, be nonzero binary vectors in a supplied exact coordinate basis of their span, of dimension D. Labeled duplicates are allowed. Build a graph G on these indices with an edge when the coordinate supports of two distinct vectors intersect. Let Delta be its measured maximum degree. For a rank budget r, maximize flat nullity |F|-rank(F), subject to rank(F)<=r, where a flat F contains exactly the bank vectors in its span. The corresponding original rank-one selection maximum is D plus this nullity.
+
+Fix any flat F and partition its induced overlap graph into connected components C_j. Different components have disjoint unions of coordinate supports, because an overlapping coordinate would be an edge. Their spans therefore form a direct sum, and sum_j rank(C_j)=rank(F). Their nullities add.
+
+Each nonempty connected set C of rank t has a connected basis S contained in C, of cardinality t. Start with one vector. If its current connected independent set S does not span C, connectivity gives an edge from some u in C ∩ span(S) to a v in C outside span(S), e.g. the first crossing on a path from S. These two vectors share a nonzero coordinate. Because u is a combination of vectors of S, at least one vector of S has that coordinate nonzero. Thus v is adjacent to S and increases rank by one. Induction gives the basis.
+
+For the component C_j of a flat, the bank closure of its connected basis S_j equals C_j. Inclusion C_j⊂closure(S_j) follows from spanning; the reverse first uses closure(S_j)⊂F. Every nonzero vector in span(S_j) has a coordinate shared with some basis vector, so belongs to the same induced component of F. Distinct components of F have no graph edges between their bases.
+
+A useful alternative acquisition is to enumerate connected vertex sets of size at most r by depth-first tree walks of length at most 2(r−1), with at most m(r+1)(max(1,Delta))^{2r} walks, and take their closures. But the following algorithm avoids enumerating those bases and combines components exactly.
+
+## 2. Random separation and rank-budget knapsack
+
+For one trial, independently color every index red or blue with probability 1/2 each. For each red-induced connected component C, compute its vector span, rank t_C, and bank closure F_C. Discard components of rank above r. Distinct surviving red components have disjoint coordinate support unions. Their closures retain that disjointness, as a vector in their spans has no nonzero coordinates outside the corresponding union. In particular the closures are disjoint as labeled sets, have direct spans, and their ranks add.
+
+Use integer 0/1 knapsack over these components with costs t_C and values |F_C|−t_C, rank budget r. If the chosen family gives union J of the closures, then rank(J) is exactly the sum of their costs, and its nullity exactly the sum of their values. Taking the full bank closure F=closure(J) preserves rank and only increases cardinality. It may add vectors that mix component coordinates, but this is harmless and the resulting flat is always a genuine witness. Retain the best flat nullity among trials. Every reported lower bound is exact for an explicitly verified feasible flat; there is no false higher value. Backfill of the rank-one selected family is the earlier flat plus independent quotient basis construction.
+
+Let F* be a fixed optimal flat. For each induced component choose the connected basis S_j proved in §1 and let S be their union. Then |S|=rank(F*)<=r. Impose red on S and blue on every vertex in the external graph neighborhood N(S) minus S. There are at most rDelta external neighbors, and these prescribed colors are consistent. Thus the event has probability at least 2^{−r(Delta+1)}. On this event each S_j is exactly one red-induced connected component: S_j is connected, and no red vertex outside S is adjacent to it; other S_j are not adjacent either. The computed closures of these components are exactly the corresponding C_j of F*. Knapsack can choose all of them within the rank budget, so attains at least the optimum value, and soundness gives equality.
+
+Consequently independent ceil(2^{r(Delta+1)} ln(1/delta)) trials give success probability at least 1−delta, with total time 2^{O(r(Delta+1))} poly(m,D,log(1/delta)). For r=0 return the empty flat directly. A smaller verified comparator boundary |N(S) minus S| gives the sharper success probability 2^{−|S|−|N(S) minus S|}; it is a comparator condition, not an automatic small-boundary theorem. Failure to obtain a desired optimum value under random trials does not certify its nonexistence.
+
+## 3. Explicit deterministic bit-separation family
+
+The random separation can be fully derandomized with a simple, though slower, measured family. Let K=min(m,r(Delta+1)); handle m<=1 directly. Give all labeled indices distinct binary IDs of length L=ceil(log_2 m). Any set T of at most K IDs is distinguished by some set of at most K−1 bit positions. Indeed if two currently indistinguished IDs remain, select a position on which they differ, increasing the number of equivalence classes on T by at least one. Repeat until all are distinct.
+
+Enumerate all subsets of at most K−1 bit positions (at most (L+1)^K). For each projection, pick any set of at most r distinct projected patterns, and color exactly those patterns red, all other patterns blue. There are at most (2^K+1)^r such choices. For the optimal comparator T=S ∪ (N(S) minus S), the separating projection exists and the red patterns of S are distinct from all prescribed blue patterns. Thus a deterministic enumerated trial realizes the exact optimum event of §2. The time is
+
+(L+1)^K (2^K+1)^r poly(m,D)
+<= 2^{O(K(r+log(K+1)))} poly(m,D).
+
+For the inequality, (1+log m)^K <= (C K)^K m^O(1), by maximizing x^K exp(−x) over x>=0, after a constant shift of x=ln m. This is an explicit finite family, not an invocation of a black-box perfect hash with unknown parameter cost. It proves deterministic fixed-parameter tractability in r and the measured coordinate graph degree Delta, with a slower exponent than independent separation.
+
+The coordinate system is part of the measured premise, or can simply be obtained by ordinary elimination; its overlap graph and Delta are checked exactly. We do not assert that some low-overlap basis can always be found. For example the full nonzero dictionary in GF(2)^D contains the vector with every coordinate 1 in every choice of basis coordinates. It is adjacent to all other vectors, so Delta=m−1 in every basis. This exhibits a failure of the parameter premise, even though that particular dense-flat optimization is elementary. It is not an algorithmic lower bound.
+
+## 4. Separate verified graphic specialization without a coordinate-overlap bound
+
+Suppose the supplied line family is verified to be represented by binary vertex-incidence vectors of a loopless graph H (parallel edges can remain labeled). For example one may check a supplied linear isomorphism from the span of these incidence columns to the actual normals, column by column. Let degree bound Delta_H refer to distinct graph neighbors. This is a different measured structural premise; no chordality required.
+
+For an edge set, its incidence-column span is the direct sum of the even-sum vertex spaces on its nontrivial connected vertex groups. To prove this, a spanning tree on a group provides all endpoint pair vectors by summing its paths, and each edge vector has even coordinate sum within that group. The rank is therefore sum of |S|-1 over groups S. Closure consists of every bank edge internal to a group; no cross-group edge has the required even sums separately. Hence a flat is exactly a partition into connected vertex groups of size at least two, with all internal edges included, discarding isolated vertices. Its nullity is sum_S (e_H(S)-|S|+1), with labeled multiplicity in e_H(S).
+
+A rank-r flat uses at most 2r vertices (since |S|<=2(|S|-1) per group), and each group has at most r+1 vertices. Enumerate all connected vertex subsets S of size 2 through r+1 using depth-first walks, at most |V(H)|(r+1)(max(1,Delta_H))^{2r} walks, and compute each exact rank cost and value above.
+
+Use colors 1,...,2r on vertices (plus a forbidden color). For each coloring retain candidate groups whose vertices have pairwise distinct nonforbidden colors, and use DP over used color mask and total rank budget to select groups with disjoint masks, maximizing sum values. Such groups are vertex-disjoint even if the original graph has cross edges between them; the resulting flat includes only the internal edges and is always valid, with additive rank and nullity. If the vertices of an optimal flat receive distinct colors, its groups survive and their values are attained. Unlike §2, this argument does not require absence of cross edges between groups.
+
+Deterministically realize all required injective colorings as follows. Use K=min(2r,|V(H)|) in the bit-position separation argument of §3. For each projection enumerate up to K image patterns and map them injectively, in a fixed ordering, to the K nonforbidden colors, mapping all other patterns to forbidden. Every set of at most K vertices is injectively nonforbidden in at least one coloring. The number of trials is 2^{O(K^2+K log(K+1))} poly(|V(H)|). For each trial the subset DP costs 2^{O(r)} times the candidate enumeration and polynomial overhead. This gives deterministic 2^{O(r^2)} (max(1,Delta_H))^{O(r)} poly(input size), or randomized color coding with a faster 2^{O(r)} trial count when independent K-coloring and constant success amplification are used. Color coding here is classical; the structural connection is the exact graphic-flat rank and nullity reduction.
+
+All graphic results are conditional on an exact verified incidence representation and bounded measured degree, not graph recognition from arbitrary normals. The graphic argument includes chordal graphs but does not require chordality or a hereditary triangle-circuit condition. It is stronger for this verified class than merely using a triple adjacency graph.
+
+## 5. Scope
+
+This note addresses exact rank-one bank dense-flat acquisition only. It uses no underlying quadratic derivative, Boolean primal system, or physical constraints. In such applications one must still verify that selected primal directions satisfy the needed hypotheses. The parameter bound is genuine fixed-parameter acquisition on the specified bounded-overlap or verified bounded-degree representation, rather than an unrestricted rank-r enumeration. No general low Delta, favorable basis, small r, or complexity consequence for arbitrary input families is claimed.

@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 10:15 UTC
+
+Conditional B2 structural developments: rank-one shared derivative bank sharp gain and dense-flat exact selection; coordinate overlap and verified graphic bounded-degree dense-flat acquisition; productive phase-independent actual pin bank (finite root replay); finite-monoid private incidence factor solver with actual owner relaxation and parity-chain example; multi-twist left/right matroid intersection, circulation connectivity and verified blind refinement on a structured odd-sheet cover; independently enumerated two small three-sheet exact controls. No universal favorable parameter, new raw high-girth sample, or NP inclusion claim.
