@@ -159,7 +159,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "first_differences_and_block_decoding",
          "projection_growth_and_stopped_readouts",
          "thin_cells_terminal_projections_and_path_information",
-         "projected_velocities_and_slopes_on_stopped_rows")
+         "projected_velocities_and_slopes_on_stopped_rows",
+         "layer_readings_interpolation_masks_and_address_sampling")
 
 
 def main():

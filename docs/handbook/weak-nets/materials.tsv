@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	450630b9eead62d06162dc5c94e3875d1648097f91ab3bc8f6f3b7f04391fefe	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	951f39bbfc8adfad92ccb5f5f42aa69913af4974749f3659b757290f2d400a35	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -948,6 +948,13 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	45
 1923	笔记	notes/1923_feeding_slopes_back_to_the_sites_over_many_rounds.md	把相邻行的斜率传回点上，再读下一轮，多少轮以后才可能出现大量弯曲	1922,1819,1924,1907	-	29bab6c2992be18fcffcb69cdecd93946f2ae8fd80fbdea46a0c619ee06fcb83	-	-
 1924	笔记	notes/1924_multiplying_by_the_row_dilation_to_preserve_the_first_bend.md	先乘上行的伸缩因子，保留第一次弯曲而不展开倒数	1820,1830,1923,1925	-	9c3f2988027eed92097f9004ef2df60417f983cb53cc9f43e2bda6327e4291bc	-	-
 1925	笔记	notes/1925_how_early_the_horizontal_coordinates_must_depart_from_affine_motion.md	若靠逐阶变形获得超线性幂次，横坐标必须在每行很早就散开	1818,1819,1830,1924	-	80cb8ab1703afbfefd54b1d467ac34365b075b67dd28eb84ca27875ac1047c7f	-	-
+1926	笔记	notes/1926_layerwise_recovery_from_actual_readings_by_counting_integer_sums.md	分层的线性读数，用本层少数实测值同时恢复其余各项	1435,443,1930	-	2c3914b0be4a6aed02230d00e86a0f6d677978fa5dcbdc4504d291e5879511ad	-	-
+1927	笔记	notes/1927_a_gain_for_incomplete_masks_at_the_fourth_power_threshold.md	用两点激活整行，恢复树在四次方门槛处的余量	423,424,430,1928,1929	-	0ca347951357736483314936fc2d991fd45366b077980ad99a5ffc1632654473	-	-
+1928	笔记	notes/1928_a_fourth_power_seed_bound_and_sparse_closures_near_equality.md	用行长的四次方计算插值种子，并找出等号附近的稀疏性	426,1927,1709,1929,424	-	62c9e53abb21d2142d523786f790a5e579cc66ce5638c76d2d6dbd4b5a5addfc	-	-
+1929	笔记	notes/1929_the_early_seed_exponent_at_five_quarters_for_short_abscissae.md	短横坐标达到 $5/4$ 时，生成早段所需种子数的主幂恰为一	431,1818,1928,1930,427,1816,397,1927,423,373,1435	-	c0812004375337d785e9a70f031553de7d00ab9e7656affadfb54510cf9d9d0d	-	-
+1930	笔记	notes/1930_subpower_many_measured_chord_gaps_recover_a_whole_layer.md	每一层的全部弦高只要亚幂个公共实数，逐项重建误差远小于层下端	1926,1928,1929,1931,1435	-	cbaf2ce459e958a0aabe62fb3be42597f9add83dbeb6012d77b95a055d458c94	-	-
+1931	笔记	notes/1931_a_power_cost_for_using_only_a_few_addresses_per_point.md	每点只读几个输入时，所需的公共表有一个额外幂次	1435,373,1929,1932	-	0e622b6afdce81ce280f329580446ffe30efb83ee8c1c950676c87af3374bdef	-	-
+1932	笔记	notes/1932_the_number_of_interpolation_rounds_up_to_an_additive_constant.md	种子预算为行长的略高一次幂时，所需轮数精确到加法常数	1929,1931,424,1928	-	25b2a625ea361d4a8331a448471f215399284d3b1a7cbbdae2d371c4b7559a02	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1303,4 +1310,5 @@ first_differences_and_block_decoding.py	复算	experiments/handbook_20261223/fir
 projection_growth_and_stopped_readouts.py	复算	experiments/handbook_20261223/projection_growth_and_stopped_readouts.py	1911–1915 前缀投影、删除已截止端点、平方根次数紧例、行相位和频率	1911,1912,1913,1914,1915	-	3eb0aed95961f4d92f408d20d4c865abf19bbc597da937e04ff2a53362162fd0	experiments/handbook_20261223/全量复算.txt#L1401-L1405	82779e380aa76c3f6f8cbae2572cee30cf8faee67e3c7ed55277c8b0736c444f
 thin_cells_terminal_projections_and_path_information.py	复算	experiments/handbook_20261223/thin_cells_terminal_projections_and_path_information.py	1916–1920 细长格、拆点谱投影、删边后的候选和联合消息的截断信息量	1916,1917,1918,1919,1920	-	3ed45b30b338098f26ea12314fc0ec4912dd22813e63872355a4c88e058892b6	experiments/handbook_20261223/全量复算.txt#L1407-L1410	e0bfcfa9b162f124990194a97eae597adbe5c3f69058844a24fb54e96679c701
 projected_velocities_and_slopes_on_stopped_rows.py	复算	experiments/handbook_20261223/projected_velocities_and_slopes_on_stopped_rows.py	1921–1925 投影参数求导、跨段斜率、伸缩因子的逐轮乘法和横向分档合并	1921,1922,1923,1924,1925	-	319b6999c7a4b114a4faf617b175f6ac64cca79ad024b21cab585ec3aed0a0a9	experiments/handbook_20261223/全量复算.txt#L1412-L1416	42b28fdae9ba54327c61cf3bac3496cc6539c2bc541a65a8ddc6477c5336abed
+layer_readings_interpolation_masks_and_address_sampling.py	复算	experiments/handbook_20261223/layer_readings_interpolation_masks_and_address_sampling.py	1926–1932 整数和与体积、部分指定的树、弦高恢复、保留地址和轮数	1926,1927,1928,1929,1930,1931,1932	-	ba46fd7a88d56f396ce37cb51473144641b51310e090f3a771b248f65db626cf	experiments/handbook_20261223/全量复算.txt#L1418-L1421	8a4ee5d4a06f1f2c3901f0a08110a329800b06f44f395a373dbf188f5634a7e5
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
