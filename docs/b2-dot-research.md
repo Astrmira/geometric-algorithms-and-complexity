@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 216 批次、3072 个批次文件（另有两份历史索引/说明），约 31.53 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 218 批次、3104 个批次文件（另有两份历史索引/说明），约 31.79 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -275,3 +275,12 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - C7 兼容缺失/多余 sink 的 chip-firing 条件恢复，固定 toy 逐一复算；正二项式 NB 球滤波指数压低 near−3 频段，T,t=O(log(1/η))，Graph 审计通过。原始 guard rows 与终端 partition 获取尚未证。
 - C4 connector span 条件 FPT 和动态 parity-region 拓扑，doubled ports 的 H cycle rank β 可确定性 2^β 匹配，森林不需分支；根独立 reduced topological rank 对照。C3 growing-rank local trap 的 unique heavy normal 易解全局对照；未知有利 signed phase span 的短和候选完备搜索，需 k,r 小，稳定子非必需。
 - B4 true block-Gibbs 分区函数解析条件算法，每个 prefix 及 q,qr 都须有 zero-free corridor 证明；真 rational Taylor replay 和 mean CE 验收。粗 direct high-temp/entropy 仅 trivial mass，实际低温零点与条件化障碍，不是通用 FPTAS。见 [0410Z](../dot-research/np-bpp/2026-12-28T0410Z/README.md)、[0415Z](../dot-research/np-bpp/2026-12-28T0415Z/README.md)。
+
+### 固定构造快速复算：YES 与 UNKNOWN 区别
+- [自包含 Node/BigInt 脚本](../dot-research/np-bpp/2026-12-28T0230Z/artifacts/c7-actual-blind-raw-N19152-balanced-K33-OR3-grouped-scope-sign-restoration-matching-extra-exact-all-rows-N2856-group-reject-fixed-replay-20261228.js) · [独立复算 JSON](../dot-research/np-bpp/2026-12-28T0230Z/independent/c7-actual-blind-raw-N19152-balanced-K33-OR3-grouped-scope-sign-restoration-matching-extra-exact-all-rows-N2856-group-reject-fixed-replay-20261228-root-rerun.json)。脚本构造两个固定样本、执行盲识别和结构验证；N19152 实际 W6384、19152 行全部满足，`PARSED_AND_VERIFIED_YES`；N2856 OR3 识别通过但分组/根符号平衡条件未满足，`PARSED_OR3_GROUPED_UNKNOWN`。04:22 UTC 独立重跑 JSON 完全一致。此脚本不是任意输入矩阵 CLI，UNKNOWN 不是 NO。
+
+### 04:20–04:25 UTC: 结构参数优化与实际源取得
+- C4 利用 Lovász complete splitting-off 最小化 closed parity region 的 direct terminal wiring 残余秩，偶 hub 可直接、奇 hub 借必要虚拟 reservoir 后删去恢复原自由端口；根独立穷举五个 reduced incidence topology 109 maximal pairings，公式完全一致，不声称任意小 rank。
+- Graph 一次 merge 双 gammoid/exterior FPT，带界 corridor cut 多 merge，重叠 c 允许零 segment 的严格条件算法。旧 N45 实际 path linkability 独立验证；一般 middle linkage 未知。C3 未知有利 span 短和完备性主兜底实际独立 abstract 251886 relation checks；近周期 deficit/密度采样仍条件。
+- NAV STAR Hamming menu k-submodular，真实有限值 BLP 对满足条件的语言精确优化；主论文依据核对，root 独立 256/128/512 local checks 及两组576 order pairs。C3 3-state degree≤3 每 slice 仅一 forbidden 进行 target-free defect route 真下降，固定 N9 logical 19683 starts 达≤1、all19683 RHS exact test；仅该类，不是一般源。
+- B4 rare-departure low-temperature nonnegative residual 真实条件 Gibbs corridor，固定 K33/K4 profile exact rational replay 严格但很小 mean gain；已显式排除 generic fixedgap。C7 certified Q quarantine 若全部错误 row endpoints 已认证则 active neighbor 精确，仍缺普遍小 Q。见 [0420Z](../dot-research/np-bpp/2026-12-28T0420Z/README.md)、[0425Z](../dot-research/np-bpp/2026-12-28T0425Z/README.md)。
