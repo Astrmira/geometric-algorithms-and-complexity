@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 226 批次、3231 个批次文件（另有两份历史索引/说明），约 33.32 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 228 批次、3264 个批次文件（另有两份历史索引/说明），约 33.62 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -303,3 +303,5 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - C7 chronological immutable height and all equal-height orientations 的 premature+blocked true coverage joint entropy（不把 F logP 当常数），NAV 独立 §§1–6 PASS；每 good primitive 可吸收 poly(t) 误差，集中坏 primitive 未证。C3 partial deterministic context state automata/min image向量及 directed cone 2SAT oracle，NAV 两证明独立审核通过；NAV 局部 transformation monoid AC zero 和 affine sublevel map Gaussian oracle，限定结构源。C4 verified higher-adhesion Walsh child cost 虚 XOR exact，NAV 审核通过，measured gate/width，非普遍低界。见 [0450Z](../dot-research/np-bpp/2026-12-28T0450Z/README.md)、[0455Z](../dot-research/np-bpp/2026-12-28T0455Z/README.md)。
 
 - 0500Z / 0505Z：固定 rank-3 KS 强制零构造说明给定低秩证书不自动简化一般 B2；实际高秩 N27 投影不变量闭包、3-partite 匹配菜单与仿射颜色秩、全局 LP 支持作用域修正、条件 Walsh 消息和物理回填、真实核幅值解析及对称轨道约简。见 [0500Z](../dot-research/np-bpp/2026-12-28T0500Z/README.md)、[0505Z](../dot-research/np-bpp/2026-12-28T0505Z/README.md)。所有正结论保留原假设；未证明普遍 NP 准多项式或 BPP。
+
+- 0525Z / 0530Z：固定 N585 真三正则矩阵，独立秩 580、整数核 5 维、三个 144 行守卫组件；1024 局部菜单真实状态仅三种。S3 张量秩拼接与奇宽度秩安全 lift 只在已证明模块条件下成立。原始高围长 3-partite AB 颜色仿射秩下界及特定环状机械商逃逸并存；另一条半正定布尔矩路径的 rank-jump 2 抽象反例（非原生立方一热 NO）。见 [0525Z](../dot-research/np-bpp/2026-12-28T0525Z/README.md)、[0530Z](../dot-research/np-bpp/2026-12-28T0530Z/README.md)。
