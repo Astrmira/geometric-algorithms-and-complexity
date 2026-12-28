@@ -1,0 +1,3 @@
+# 2026-12-28 actual legal-defect screening
+
+Unrestricted physical N40320 NO inventory: all D=0,1,2 ruled out for legal W by full odd certificate, left kernel, exhaustive 546624 two-syndrome fibers (only one survives independent-label screening, exact certified W13494). True legal witness D72 in alias reconstruction, so measured original legal min lies in [3,72], not fixed proportional gap. Independent reversed packing histogram audit and remaining fiber Fourier certificate complete. New nonlinear even-delta region, multi-profile Pfaffian, paid bicircular matroid, signed collision density, weighted additive-energy conditional acquisition, adaptive branchwidth and highgirth row-basis barriers. Universal NP quasi-polynomial/BPP remain open.
