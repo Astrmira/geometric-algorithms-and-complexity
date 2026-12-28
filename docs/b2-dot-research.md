@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 192 批次、2721 个批次文件（另有两份历史索引/说明），约 28.42 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 194 批次、2746 个批次文件（另有两份历史索引/说明），约 28.61 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -197,3 +197,9 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - 实际原生核读数图拟阵（不同于上一节 A 列图拟阵）可表示奇重量的 signed Ising，核验曲面嵌入及同调标签再经 Pfaffian 随机精确后端。两个 genus1 实际短围长反/正例独立脚本复算，K7 全198440合法词最小缺陷3，K333 真精确重量9。图性/亏格前提不能推广。[证明](../dot-research/np-bpp/2026-12-28T0210Z/proofs/c3-native-actual-graphic-readout-matroid-Ising-verified-genus-homology-labeled-Tjoin-port-matching-Walsh-Pfaffian-randomized-exact-K7-K333-proof-20261228.md)。
 - NAV 真实高围长原始物理端口尺度多数平滑与反射守卫双球面谱识别，目标是实际边界/子类型而非精确区域和模式ID；语义识别要求原共享材料至少接入两个原区域。C7 固定匹配环 DP 4096 全控（240 个固定失败仍全局可满足）与 KKR 已知 coverable Δ-matroid 专门判别。C4 通用紧双对偶 parity-bit even Δ 数学证书，经已有 KKR 约束精确求解可达 LP 最优检测；紧系统 NO 不等于原问题 NO。普通 OR3 660/705 行复算最优25，非 KKR 实装声称。
 - B4 已知 STP 理论内的可验证 SCC 传输及精确支持闭包，五态短围长真实立方载体，六组原始行验证。Graph 受限 KEEP 两前驱比较秩与实际别名商对奇偶缺陷优化，真实高围长非零受限值仍可能全局 YES；该别名图法在高围长只能接受独立小因子，诚实边界记录。
+
+### 2026-12-28 02:20 UTC 增量
+
+- 在实际原生矩阵 A 的增广目标列 [A|1] 可核验为正则拟阵时，符号化 TU 的根回路最小 L1 验证给出奇校验最小重量精确 LP。严格非图拟阵 A 但增广正则的 N27/N81 短围长真载体，以及 A 正则但增广非正则的 K7 Fano 反例，均独立审计通过。未运行一般 TU 签名/LP 后端；有限控制验证给出的证书。[证明](../dot-research/np-bpp/2026-12-28T0220Z/proofs/c3-native-actual-augmented-target-regular-matroid-TU-rooted-circuit-LP-exact-odd-weight-split-apex-monodromy-highwidth-N27-N81-Fano-negative-proof-20261228.md)。
+- C7 已知 KKR 后端结合真 2SAT 区域的实际边界精确投影；满足 bijunctive Δ 的隐式成对关系恰可分解为强制位、隔离符号别名对、符号 AMO 团。完整审计、65808 个至4元非空关系全复算；实际 N108 巨区边界18、九个真蕴涵。无固定边界大小前提仅限已验分解，不是普适分解。[证明](../dot-research/np-bpp/2026-12-28T0220Z/proofs/B2-source-actual-bijunctive-delta-matroid-complete-signed-alias-isolation-AMO-clique-classification-implicit-pair-projection-no-boundary-cap-hybrid-KKR-giant-balanced-zone-proof-20261228.md)。
+- C4 已知 KKR 最小不一致标记，两辅助奇偶目标精确得到实际紧菜单不一致数，真局部松弛代价和斜率给物理修复上下界。独立66个控制/2750464 因子侧实际枚举零差，奇环 J=(2,1)；完整局部软代价域与可核验紧菜单为前提。Graph 实际低重量像空间的图商和线性余维受限界；无别名时余维线性，非普适压缩。NAV 阈值舍入对原始语义型端口恢复改进，尚无完整模式划分。C3 图读数亏格同调后端已独立审计通过。
