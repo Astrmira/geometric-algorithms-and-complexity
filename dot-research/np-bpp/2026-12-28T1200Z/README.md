@@ -1,0 +1,3 @@
+# Research batch 2026-12-28 1200 UTC
+
+Peeled affine-independent-phase multiflat zero-risk supports with exact residual counts and independent fixed logical/short-girth physical replay; measured expensive matroid arboricity and exclusive rank/dual cut submodular acquisition; measured hereditary sparse quadratic core deletion; minimum orthogonal core for a given partition; and quantitative approximate residual projector locality obstruction on the same analytic high-girth easy YES family. This obstruction applies to sufficiently small offblock operator norm, not arbitrary approximation algorithms or general NP solving. No universal NP inclusion or new sampled native log-girth inventory.

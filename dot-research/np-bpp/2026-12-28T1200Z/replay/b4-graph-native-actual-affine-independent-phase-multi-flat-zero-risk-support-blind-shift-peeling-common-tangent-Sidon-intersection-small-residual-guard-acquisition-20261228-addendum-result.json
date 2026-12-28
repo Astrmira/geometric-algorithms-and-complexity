@@ -1,0 +1,106 @@
+{
+  "controls": [
+    {
+      "dims": [
+        2,
+        2,
+        2
+      ],
+      "w": 0,
+      "d": 8,
+      "support": 12,
+      "quadraticValidRank": 25,
+      "stabilizer": 0,
+      "section": 12,
+      "largeFound": 2,
+      "remaining": 4,
+      "partitions": 1,
+      "outputPieces": [
+        4,
+        4,
+        4
+      ],
+      "crossPairs": 128,
+      "samePairs": 60,
+      "intersectionQueries": 1343
+    },
+    {
+      "dims": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "w": 1,
+      "d": 10,
+      "support": 30,
+      "quadraticValidRank": 32,
+      "stabilizer": 1,
+      "section": 15,
+      "largeFound": 1,
+      "remaining": 7,
+      "partitions": 122,
+      "outputPieces": [
+        8,
+        2,
+        1,
+        4
+      ],
+      "crossPairs": 140,
+      "samePairs": 70,
+      "intersectionQueries": 1701
+    },
+    {
+      "dims": [
+        0,
+        1,
+        1
+      ],
+      "w": 1,
+      "d": 5,
+      "support": 10,
+      "quadraticValidRank": 6,
+      "stabilizer": 1,
+      "section": 5,
+      "largeFound": 0,
+      "remaining": 5,
+      "partitions": 11,
+      "outputPieces": [
+        2,
+        2,
+        1
+      ],
+      "crossPairs": 0,
+      "samePairs": 0,
+      "intersectionQueries": 0
+    }
+  ],
+  "negative": {
+    "support": 7,
+    "validQuadraticRank": 0,
+    "quadraticStabilizerDimension": 3,
+    "liftCardinality8Rejected": true
+  },
+  "physical": [
+    {
+      "r": 3,
+      "m": 2,
+      "d": 9,
+      "M": 178,
+      "N": 3738,
+      "targets": 12,
+      "physicalRowChecks": 1913856,
+      "maxLogicalDegree": 6
+    },
+    {
+      "r": 4,
+      "m": 1,
+      "d": 8,
+      "M": 215,
+      "N": 4515,
+      "targets": 8,
+      "physicalRowChecks": 1155840,
+      "maxLogicalDegree": 8
+    }
+  ]
+}
