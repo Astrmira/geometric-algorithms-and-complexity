@@ -1,0 +1,278 @@
+{
+  "direct": {
+    "subtypeChecks": 64,
+    "pureEqualities": 2,
+    "controls": [
+      {
+        "baseYES": false,
+        "L": 6,
+        "N": 54,
+        "initialComponents": 1,
+        "initialGirth": 4,
+        "randomLegalDecode": {
+          "badMaterials": 8,
+          "baseBadRows": 3,
+          "physicalBadRows": 24
+        },
+        "finitePrimal": {
+          "result": "NO",
+          "nodes": 10
+        }
+      },
+      {
+        "baseYES": false,
+        "L": 12,
+        "N": 108,
+        "initialComponents": 1,
+        "initialGirth": 4,
+        "randomLegalDecode": {
+          "badMaterials": 9,
+          "baseBadRows": 6,
+          "physicalBadRows": 65
+        },
+        "finitePrimal": {
+          "result": "NO",
+          "nodes": 14
+        }
+      },
+      {
+        "baseYES": true,
+        "L": 6,
+        "N": 54,
+        "initialComponents": 1,
+        "initialGirth": 6,
+        "repeatedDecode": {
+          "badMaterials": 0,
+          "baseBadRows": 0,
+          "physicalBadRows": 0
+        },
+        "randomLegalDecode": {
+          "badMaterials": 8,
+          "baseBadRows": 4,
+          "physicalBadRows": 25
+        },
+        "finitePrimal": {
+          "result": "YES",
+          "nodes": 3
+        }
+      },
+      {
+        "baseYES": true,
+        "L": 12,
+        "N": 108,
+        "initialComponents": 2,
+        "initialGirth": 6,
+        "repeatedDecode": {
+          "badMaterials": 0,
+          "baseBadRows": 0,
+          "physicalBadRows": 0
+        },
+        "randomLegalDecode": {
+          "badMaterials": 9,
+          "baseBadRows": 5,
+          "physicalBadRows": 60
+        },
+        "join": {
+          "initialComponents": 2,
+          "swaps": 1,
+          "girthBefore": 6,
+          "girthAfter": 6
+        }
+      }
+    ]
+  },
+  "transpose": {
+    "localEntropy": {
+      "integerProfileChecks": 6544,
+      "pureEqualities": 96,
+      "maxDenominator": 32
+    },
+    "localType": {
+      "arrays": 37448,
+      "typeChecks": 1286,
+      "marginalChecks": 440,
+      "maxSheets": 5
+    },
+    "base": {
+      "N": 9,
+      "legalWords": 130,
+      "exactTargets": 0,
+      "minimumLegalD": 2,
+      "dualExact": true,
+      "legalDefectHistogram": {
+        "2": 21,
+        "3": 12,
+        "4": 39,
+        "5": 21,
+        "6": 33,
+        "7": 3,
+        "9": 1
+      }
+    }
+  },
+  "rankCover": {
+    "totals": {
+      "instances": 28,
+      "skippedZeroOpt": 8,
+      "optChecks": 1296,
+      "updates": 232446,
+      "coverUpdates": 143310,
+      "rankUpdates": 88646,
+      "paidUpdates": 490,
+      "distanceChecks": 232446,
+      "heavyOwners": 33,
+      "maxGridBits": 610,
+      "maxSteps": 169996,
+      "maxRank": 5,
+      "rankExceededK": 26,
+      "maxMissRatio": 1
+    },
+    "examples": [
+      {
+        "name": "r20",
+        "d": 5,
+        "k": 1,
+        "m": 8,
+        "eta": "30",
+        "miss": "0",
+        "rank": 5,
+        "updates": 2538,
+        "gridBits": 15,
+        "heavy": 0
+      },
+      {
+        "name": "r22",
+        "d": 4,
+        "k": 1,
+        "m": 13,
+        "eta": "57",
+        "miss": "0",
+        "rank": 4,
+        "updates": 3175,
+        "gridBits": 16,
+        "heavy": 0
+      },
+      {
+        "name": "r23",
+        "d": 5,
+        "k": 2,
+        "m": 9,
+        "eta": "20",
+        "miss": "0",
+        "rank": 5,
+        "updates": 1026,
+        "gridBits": 14,
+        "heavy": 0
+      },
+      {
+        "name": "r24",
+        "d": 3,
+        "k": 1,
+        "m": 7,
+        "eta": "14",
+        "miss": "0",
+        "rank": 3,
+        "updates": 361,
+        "gridBits": 13,
+        "heavy": 0
+      },
+      {
+        "name": "r26",
+        "d": 5,
+        "k": 1,
+        "m": 6,
+        "eta": "36",
+        "miss": "0",
+        "rank": 5,
+        "updates": 1646,
+        "gridBits": 15,
+        "heavy": 0
+      },
+      {
+        "name": "r28",
+        "d": 4,
+        "k": 1,
+        "m": 13,
+        "eta": "67",
+        "miss": "0",
+        "rank": 4,
+        "updates": 2940,
+        "gridBits": 16,
+        "heavy": 0
+      },
+      {
+        "name": "r29",
+        "d": 5,
+        "k": 2,
+        "m": 5,
+        "eta": "5",
+        "miss": "0",
+        "rank": 5,
+        "updates": 459,
+        "gridBits": 16,
+        "heavy": 3
+      },
+      {
+        "name": "r30",
+        "d": 3,
+        "k": 1,
+        "m": 7,
+        "eta": "13",
+        "miss": "0",
+        "rank": 3,
+        "updates": 362,
+        "gridBits": 13,
+        "heavy": 0
+      },
+      {
+        "name": "r31",
+        "d": 4,
+        "k": 2,
+        "m": 11,
+        "eta": "16",
+        "miss": "0",
+        "rank": 4,
+        "updates": 757,
+        "gridBits": 14,
+        "heavy": 0
+      },
+      {
+        "name": "r32",
+        "d": 5,
+        "k": 1,
+        "m": 7,
+        "eta": "27",
+        "miss": "0",
+        "rank": 5,
+        "updates": 2066,
+        "gridBits": 14,
+        "heavy": 0
+      },
+      {
+        "name": "huge-heavy-star",
+        "d": 4,
+        "k": 1,
+        "m": 35,
+        "eta": "28",
+        "miss": "28",
+        "rank": 1,
+        "updates": 169996,
+        "gridBits": 610,
+        "heavy": 7
+      },
+      {
+        "name": "rank1-star-plus-noise",
+        "d": 23,
+        "k": 1,
+        "m": 18,
+        "eta": "4",
+        "miss": "4",
+        "rank": 1,
+        "updates": 22010,
+        "gridBits": 15,
+        "heavy": 14
+      }
+    ]
+  },
+  "b4Repeat": true
+}

@@ -1,0 +1,9 @@
+# 2026-12-28 research batch 1670
+
+**Direct colored reduction.** In contrast to batch1665's transparent preliminary occurrence compiler, a self-contained six-subtype permutation lift produces supplied three exact dual covers directly on arbitrary connected fixed-gap cubic bases; uniform entropy and same-type/color repair proofs, including component joining. Graph and C7 subsequently completed literal peer review, root read the proof and exactly repeated all four fixed finite controls. No new large high-girth draw, no rank preservation assertion. Separately, fixed N9 dual-exact/primal-NO transpose argument gives high-girth YES families with no close legal dual; local controls repeated, no new raw stock.
+
+**Method boundary.** The full parity affine rank on every size 1≤s<C submatching slice is exactly C−1 in the simple supplied cubic bipartite graph, and the full PM slice remains linear on high-girth sequences via elementary 5/32 nullity bound. Full-support rank compression and discovering the dual are different obstacles. General exact algorithms still open.
+
+**Conditional solvability.** Actual canonical K2,2/K3,3 coupled width-free 2SAT projection has independently repeated physical D0 backfills and paid owner-row bound; distinct GF2/GF3 dimensions and measured common virtual offset. C4 elementary normalized-grid rank-cover approximation is a bicriteria algorithm, not exact rank; root reran all 28 fixed controls (232,446 strict distance decreases), with rank exceeding original budget in 26 of them. Exact rank-density branching has a strategy-specific quadratic exponent barrier.
+
+Evidence scripts repeated in JS function contexts as necessary; the transpose replay contains a top-level return (evaluate as a function). No claim of a universal quasipolynomial solver or NP containment.

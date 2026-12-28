@@ -1,0 +1,277 @@
+[
+  {
+    "n": 4,
+    "N": 1176,
+    "logical": 56,
+    "dGF2": 17,
+    "dGF3": 16,
+    "Qdim": 17,
+    "actualLabels": 53,
+    "pairFreq": 1075,
+    "degreeOneRank": 36,
+    "translatedRows": 1908,
+    "translatedRank": 1005,
+    "productExcess": 53,
+    "missingGroups": 1022,
+    "tested": 3,
+    "fails": {
+      "not-direct": 2
+    },
+    "sharedFrequency": "96256",
+    "sharedOffset": 1,
+    "scopeCount": 4,
+    "commonLinearRank": 1,
+    "sharedVirtualRank": 1,
+    "residualComponents": 4,
+    "componentRanks": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "actualRowSupport": {
+      "0,0": 180,
+      "1,1": 180,
+      "2,1": 540,
+      "2,0": 36,
+      "1,0": 144,
+      "0,1": 96
+    },
+    "acquiredDegrees": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "eta": [
+      {
+        "eta": 0,
+        "modes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "feasible": false
+      },
+      {
+        "eta": 1,
+        "modes": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "feasible": true,
+        "projectedBoundaryCount": 7,
+        "clauses": 4,
+        "activePairTables": 4
+      },
+      {
+        "eta": 2,
+        "modes": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "feasible": true,
+        "projectedBoundaryCount": 7,
+        "clauses": 4,
+        "activePairTables": 4
+      }
+    ],
+    "backfills": [
+      {
+        "eta": 1,
+        "W": 392,
+        "D": 0,
+        "rows": 1176,
+        "paid": 0,
+        "clamped": 0,
+        "failedBeforeTrim": 0,
+        "drop": 0,
+        "clauses": 4
+      },
+      {
+        "eta": 2,
+        "W": 392,
+        "D": 0,
+        "rows": 1176,
+        "paid": 0,
+        "clamped": 0,
+        "failedBeforeTrim": 0,
+        "drop": 0,
+        "clauses": 4
+      }
+    ],
+    "paidControls": [
+      {
+        "eta": 1,
+        "W": 360,
+        "D": 108,
+        "rows": 1176,
+        "paid": 204,
+        "clamped": 70,
+        "failedBeforeTrim": 108,
+        "drop": 0,
+        "clauses": 4
+      },
+      {
+        "eta": 2,
+        "W": 360,
+        "D": 108,
+        "rows": 1176,
+        "paid": 204,
+        "clamped": 70,
+        "failedBeforeTrim": 108,
+        "drop": 0,
+        "clauses": 4
+      }
+    ],
+    "rowChecks": 109296
+  },
+  {
+    "n": 6,
+    "N": 2541,
+    "logical": 121,
+    "dGF2": 34,
+    "dGF3": 30,
+    "Qdim": 31,
+    "actualLabels": 112,
+    "pairFreq": 5390,
+    "degreeOneRank": 81,
+    "translatedRows": 9072,
+    "translatedRank": 5094,
+    "productExcess": 265,
+    "missingGroups": 5278,
+    "tested": 1,
+    "fails": {},
+    "sharedFrequency": "12616466432",
+    "sharedOffset": 1,
+    "scopeCount": 6,
+    "commonLinearRank": 1,
+    "sharedVirtualRank": 1,
+    "residualComponents": 9,
+    "componentRanks": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "actualRowSupport": {
+      "0,0": 300,
+      "1,1": 405,
+      "2,1": 1215,
+      "2,0": 81,
+      "1,0": 324,
+      "0,1": 216
+    },
+    "acquiredDegrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "eta": [
+      {
+        "eta": 0,
+        "modes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "feasible": false
+      },
+      {
+        "eta": 1,
+        "modes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "feasible": true,
+        "projectedBoundaryCount": 15,
+        "clauses": 9,
+        "activePairTables": 9
+      },
+      {
+        "eta": 2,
+        "modes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "feasible": true,
+        "projectedBoundaryCount": 15,
+        "clauses": 9,
+        "activePairTables": 9
+      }
+    ],
+    "backfills": [
+      {
+        "eta": 1,
+        "W": 847,
+        "D": 0,
+        "rows": 2541,
+        "paid": 0,
+        "clamped": 0,
+        "failedBeforeTrim": 0,
+        "drop": 0,
+        "clauses": 9
+      },
+      {
+        "eta": 2,
+        "W": 847,
+        "D": 0,
+        "rows": 2541,
+        "paid": 0,
+        "clamped": 0,
+        "failedBeforeTrim": 0,
+        "drop": 0,
+        "clauses": 9
+      }
+    ],
+    "paidControls": [
+      {
+        "eta": 1,
+        "W": 815,
+        "D": 108,
+        "rows": 2541,
+        "paid": 204,
+        "clamped": 70,
+        "failedBeforeTrim": 108,
+        "drop": 0,
+        "clauses": 9
+      },
+      {
+        "eta": 2,
+        "W": 815,
+        "D": 108,
+        "rows": 2541,
+        "paid": 204,
+        "clamped": 70,
+        "failedBeforeTrim": 108,
+        "drop": 0,
+        "clauses": 9
+      }
+    ],
+    "rowChecks": 264576
+  }
+]

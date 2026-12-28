@@ -1,0 +1,82 @@
+{
+  "subtypeChecks": 64,
+  "pureEqualities": 2,
+  "controls": [
+    {
+      "baseYES": false,
+      "L": 6,
+      "N": 54,
+      "initialComponents": 1,
+      "initialGirth": 4,
+      "randomLegalDecode": {
+        "badMaterials": 8,
+        "baseBadRows": 3,
+        "physicalBadRows": 24
+      },
+      "finitePrimal": {
+        "result": "NO",
+        "nodes": 10
+      }
+    },
+    {
+      "baseYES": false,
+      "L": 12,
+      "N": 108,
+      "initialComponents": 1,
+      "initialGirth": 4,
+      "randomLegalDecode": {
+        "badMaterials": 9,
+        "baseBadRows": 6,
+        "physicalBadRows": 65
+      },
+      "finitePrimal": {
+        "result": "NO",
+        "nodes": 14
+      }
+    },
+    {
+      "baseYES": true,
+      "L": 6,
+      "N": 54,
+      "initialComponents": 1,
+      "initialGirth": 6,
+      "repeatedDecode": {
+        "badMaterials": 0,
+        "baseBadRows": 0,
+        "physicalBadRows": 0
+      },
+      "randomLegalDecode": {
+        "badMaterials": 8,
+        "baseBadRows": 4,
+        "physicalBadRows": 25
+      },
+      "finitePrimal": {
+        "result": "YES",
+        "nodes": 3
+      }
+    },
+    {
+      "baseYES": true,
+      "L": 12,
+      "N": 108,
+      "initialComponents": 2,
+      "initialGirth": 6,
+      "repeatedDecode": {
+        "badMaterials": 0,
+        "baseBadRows": 0,
+        "physicalBadRows": 0
+      },
+      "randomLegalDecode": {
+        "badMaterials": 9,
+        "baseBadRows": 5,
+        "physicalBadRows": 60
+      },
+      "join": {
+        "initialComponents": 2,
+        "swaps": 1,
+        "girthBefore": 6,
+        "girthAfter": 6
+      }
+    }
+  ]
+}
