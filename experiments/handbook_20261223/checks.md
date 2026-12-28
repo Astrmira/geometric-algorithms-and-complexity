@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 223 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 225 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -244,7 +244,7 @@
 | 209 | [complex_flags_and_radial_constants.py](complex_flags_and_radial_constants.py) | 1836–1839　复三角形和换元行列式、径向积分与等号、交比换基、共轭变量评价矩阵 | [记录](全量复算.txt#L1298-L1301) |
 | 210 | [weighted_stops_and_flag_tests.py](weighted_stops_and_flag_tests.py) | 1840–1841　有序展开的权矩阵恒等式、轴向三阶中心矩、点线两端交换子检验的系数 | [记录](全量复算.txt#L1303-L1306) |
 
-## 第 211 至 223 组
+## 第 211 至 225 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -261,3 +261,5 @@
 | 221 | [alternating_degrees_and_arithmetic_matrices.py](alternating_degrees_and_arithmetic_matrices.py) | 1883–1886　交错增长、原始行列式、不交换矩阵与共同分母 | [记录](全量复算.txt#L1360-L1364) |
 | 222 | [paired_strips_and_frequency_bands.py](paired_strips_and_frequency_bands.py) | 1887–1889　成对窄带、斜率频率换元与首个最大尺度 | [记录](全量复算.txt#L1366-L1370) |
 | 223 | [transverse_line_matrices_and_real_frames.py](transverse_line_matrices_and_real_frames.py) | 1890–1892　线副本矩阵、横向配对、复标架及不平衡指数 | [记录](全量复算.txt#L1372-L1375) |
+| 224 | [long_rows_covers_and_local_real_readouts.py](long_rows_covers_and_local_real_readouts.py) | 1893–1895　覆盖间剩余点、重复组交点、截次秩与共同误差 | [记录](全量复算.txt#L1377-L1379) |
+| 225 | [short_relations_and_projective_parameters.py](short_relations_and_projective_parameters.py) | 1896–1898　整数核消元、近重根、交比与逆射影分式 | [记录](全量复算.txt#L1381-L1383) |

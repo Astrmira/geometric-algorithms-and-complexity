@@ -151,7 +151,9 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "grid_products_orders_and_local_generation",
          "alternating_degrees_and_arithmetic_matrices",
          "paired_strips_and_frequency_bands",
-         "transverse_line_matrices_and_real_frames")
+         "transverse_line_matrices_and_real_frames",
+         "long_rows_covers_and_local_real_readouts",
+         "short_relations_and_projective_parameters")
 
 
 def main():
