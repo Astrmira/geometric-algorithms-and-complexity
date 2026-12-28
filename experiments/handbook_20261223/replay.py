@@ -149,7 +149,9 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "paired_fourth_moments_and_exact_drawings",
          "complex_curves_jets_and_nested_cuts",
          "grid_products_orders_and_local_generation",
-         "alternating_degrees_and_arithmetic_matrices")
+         "alternating_degrees_and_arithmetic_matrices",
+         "paired_strips_and_frequency_bands",
+         "transverse_line_matrices_and_real_frames")
 
 
 def main():
