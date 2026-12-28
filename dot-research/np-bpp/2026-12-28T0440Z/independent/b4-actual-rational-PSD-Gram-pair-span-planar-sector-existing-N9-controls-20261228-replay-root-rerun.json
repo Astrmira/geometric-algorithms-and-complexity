@@ -1,0 +1,232 @@
+{
+  "rows": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8
+    ],
+    [
+      0,
+      3,
+      6
+    ],
+    [
+      1,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      8
+    ],
+    [
+      0,
+      4,
+      8
+    ],
+    [
+      1,
+      5,
+      6
+    ],
+    [
+      2,
+      3,
+      7
+    ]
+  ],
+  "knownRainbow": [
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    2,
+    0,
+    1
+  ],
+  "controls": [
+    {
+      "name": "exact rainbow Gram",
+      "R": "0",
+      "Lbest": "0",
+      "positivePairs": 27,
+      "e2": "81/4",
+      "e3": "0",
+      "weightedLeakSum": "0",
+      "bestPair": [
+        0,
+        1
+      ],
+      "pairLeak": "0",
+      "states": [
+        0
+      ],
+      "bad": 0,
+      "classes": [
+        2,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        2,
+        0
+      ],
+      "trim": 0,
+      "W": [
+        3,
+        3,
+        3
+      ],
+      "D": [
+        0,
+        0,
+        0
+      ],
+      "legal": [
+        [
+          1,
+          3,
+          8
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          5,
+          7
+        ]
+      ],
+      "rankOne": false
+    },
+    {
+      "name": "synthetic rational Gram perturbation",
+      "R": "27/100",
+      "Lbest": "7/100",
+      "positivePairs": 36,
+      "e2": "822537/40000",
+      "e3": "1131459/800000",
+      "weightedLeakSum": "3394377/800000",
+      "bestPair": [
+        0,
+        1
+      ],
+      "pairLeak": "101639/603980",
+      "states": [
+        0,
+        3,
+        7,
+        7,
+        3
+      ],
+      "bad": 0,
+      "classes": [
+        2,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        2,
+        0
+      ],
+      "trim": 0,
+      "W": [
+        3,
+        3,
+        3
+      ],
+      "D": [
+        0,
+        0,
+        0
+      ],
+      "legal": [
+        [
+          1,
+          3,
+          8
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          5,
+          7
+        ]
+      ],
+      "rankOne": false
+    },
+    {
+      "name": "rank1 allsame synthetic Gram fallback",
+      "R": "81",
+      "Lbest": "0",
+      "positivePairs": 0,
+      "e2": "0",
+      "e3": "0",
+      "weightedLeakSum": "0",
+      "bestPair": [
+        0,
+        null
+      ],
+      "pairLeak": "0",
+      "states": [
+        9
+      ],
+      "bad": 9,
+      "classes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "trim": 6,
+      "W": [
+        0,
+        0,
+        3
+      ],
+      "D": [
+        9,
+        9,
+        2
+      ],
+      "legal": [
+        [],
+        [],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "rankOne": true
+    }
+  ]
+}
