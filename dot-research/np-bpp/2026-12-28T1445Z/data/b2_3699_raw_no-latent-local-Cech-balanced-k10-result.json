@@ -1,0 +1,703 @@
+{
+  "raw_sha256": "e898ae4ca6294a4ad8c278a12c4d0b4648d5d5be63681aa7d91234080e3f196a",
+  "scope": "conditional one-sided GF2 local Cech source-only cert using connected measured subsets, no generic",
+  "source_core_vars": 24,
+  "clauses": 56,
+  "layers": [
+    {
+      "size": 1,
+      "balanced_connected_subsets": 0,
+      "balanced_deficiency1": 0
+    },
+    {
+      "size": 2,
+      "balanced_connected_subsets": 24,
+      "balanced_deficiency1": 0
+    },
+    {
+      "size": 3,
+      "balanced_connected_subsets": 0,
+      "balanced_deficiency1": 0
+    },
+    {
+      "size": 4,
+      "balanced_connected_subsets": 24,
+      "balanced_deficiency1": 24
+    },
+    {
+      "size": 5,
+      "balanced_connected_subsets": 50,
+      "balanced_deficiency1": 48
+    },
+    {
+      "size": 6,
+      "balanced_connected_subsets": 80,
+      "balanced_deficiency1": 48
+    },
+    {
+      "size": 7,
+      "balanced_connected_subsets": 238,
+      "balanced_deficiency1": 126
+    },
+    {
+      "size": 8,
+      "balanced_connected_subsets": 578,
+      "balanced_deficiency1": 312
+    },
+    {
+      "size": 9,
+      "balanced_connected_subsets": 1596,
+      "balanced_deficiency1": 716
+    },
+    {
+      "size": 10,
+      "balanced_connected_subsets": 4524,
+      "balanced_deficiency1": 1256
+    }
+  ],
+  "closure_visits": 13010,
+  "rooted_closures": 2343,
+  "acquisition_capped": false,
+  "generators": 2530,
+  "targets": 1206,
+  "rank": 1175,
+  "status": "exact_UNSAT_topological_cycle",
+  "cycle": [
+    {
+      "clauses": [
+        17,
+        22,
+        33,
+        40
+      ],
+      "boundary": [
+        [
+          17,
+          22
+        ],
+        [
+          33,
+          40
+        ]
+      ],
+      "facet_zero_eval": 1
+    },
+    {
+      "clauses": [
+        16,
+        33,
+        39,
+        40
+      ],
+      "boundary": [
+        [
+          16,
+          39
+        ],
+        [
+          33,
+          40
+        ]
+      ],
+      "facet_zero_eval": 0
+    },
+    {
+      "clauses": [
+        1,
+        16,
+        39,
+        44
+      ],
+      "boundary": [
+        [
+          16,
+          39
+        ],
+        [
+          1,
+          44
+        ]
+      ],
+      "facet_zero_eval": 1
+    },
+    {
+      "clauses": [
+        0,
+        1,
+        44,
+        45
+      ],
+      "boundary": [
+        [
+          1,
+          44
+        ],
+        [
+          0,
+          45
+        ]
+      ],
+      "facet_zero_eval": 0
+    },
+    {
+      "clauses": [
+        8,
+        9,
+        11,
+        20,
+        32,
+        33,
+        40
+      ],
+      "boundary": [
+        [
+          20,
+          32,
+          33,
+          40
+        ],
+        [
+          8,
+          9,
+          20,
+          32,
+          33,
+          40
+        ]
+      ],
+      "facet_zero_eval": 0
+    },
+    {
+      "clauses": [
+        2,
+        12,
+        28,
+        34,
+        36,
+        41,
+        43
+      ],
+      "boundary": [
+        [
+          34,
+          43
+        ],
+        [
+          2,
+          28,
+          34,
+          43
+        ],
+        [
+          12,
+          34,
+          36,
+          43
+        ],
+        [
+          2,
+          12,
+          28,
+          34,
+          36,
+          43
+        ]
+      ],
+      "facet_zero_eval": 0
+    },
+    {
+      "clauses": [
+        3,
+        5,
+        14,
+        15,
+        33,
+        40,
+        52
+      ],
+      "boundary": [
+        [
+          33,
+          40
+        ],
+        [
+          3,
+          15,
+          33,
+          40
+        ],
+        [
+          5,
+          33,
+          40,
+          52
+        ],
+        [
+          3,
+          5,
+          15,
+          33,
+          40,
+          52
+        ]
+      ],
+      "facet_zero_eval": 0
+    },
+    {
+      "clauses": [
+        5,
+        11,
+        14,
+        18,
+        33,
+        40,
+        52
+      ],
+      "boundary": [
+        [
+          5,
+          33,
+          40,
+          52
+        ],
+        [
+          11,
+          14,
+          18,
+          33,
+          40,
+          52
+        ]
+      ],
+      "facet_zero_eval": 0
+    },
+    {
+      "clauses": [
+        3,
+        11,
+        15,
+        18,
+        20,
+        32,
+        33,
+        40
+      ],
+      "boundary": [
+        [
+          3,
+          15,
+          20,
+          32,
+          33,
+          40
+        ]
+      ],
+      "facet_zero_eval": 1
+    },
+    {
+      "clauses": [
+        0,
+        7,
+        27,
+        29,
+        34,
+        35,
+        43,
+        45
+      ],
+      "boundary": [
+        [
+          0,
+          7,
+          29,
+          45
+        ],
+        [
+          0,
+          7,
+          29,
+          34,
+          43,
+          45
+        ]
+      ],
+      "facet_zero_eval": 0
+    },
+    {
+      "clauses": [
+        12,
+        34,
+        35,
+        36,
+        41,
+        42,
+        43,
+        46
+      ],
+      "boundary": [
+        [
+          34,
+          43
+        ],
+        [
+          12,
+          34,
+          36,
+          43
+        ],
+        [
+          12,
+          35,
+          36,
+          41,
+          42,
+          43,
+          46
+        ]
+      ],
+      "facet_zero_eval": 0
+    },
+    {
+      "clauses": [
+        2,
+        12,
+        28,
+        34,
+        36,
+        37,
+        43,
+        49
+      ],
+      "boundary": [
+        [
+          2,
+          28,
+          34,
+          43
+        ],
+        [
+          2,
+          12,
+          28,
+          34,
+          36,
+          43
+        ]
+      ],
+      "facet_zero_eval": 0
+    },
+    {
+      "clauses": [
+        0,
+        34,
+        35,
+        41,
+        42,
+        43,
+        45,
+        50
+      ],
+      "boundary": [
+        [
+          0,
+          34,
+          43,
+          45
+        ],
+        [
+          0,
+          35,
+          41,
+          42,
+          43,
+          45,
+          50
+        ]
+      ],
+      "facet_zero_eval": 0
+    },
+    {
+      "clauses": [
+        12,
+        35,
+        36,
+        41,
+        42,
+        43,
+        46,
+        50
+      ],
+      "boundary": [
+        [
+          12,
+          35,
+          36,
+          41,
+          42,
+          43,
+          46
+        ],
+        [
+          35,
+          41,
+          42,
+          43,
+          46,
+          50
+        ]
+      ],
+      "facet_zero_eval": 1
+    },
+    {
+      "clauses": [
+        0,
+        35,
+        41,
+        42,
+        43,
+        45,
+        46,
+        50
+      ],
+      "boundary": [
+        [
+          0,
+          35,
+          41,
+          42,
+          43,
+          45,
+          50
+        ],
+        [
+          35,
+          41,
+          42,
+          43,
+          46,
+          50
+        ]
+      ],
+      "facet_zero_eval": 0
+    },
+    {
+      "clauses": [
+        3,
+        5,
+        13,
+        14,
+        17,
+        22,
+        24,
+        52
+      ],
+      "boundary": [
+        [
+          17,
+          22
+        ],
+        [
+          5,
+          52
+        ],
+        [
+          5,
+          17,
+          22,
+          52
+        ]
+      ],
+      "facet_zero_eval": 0
+    },
+    {
+      "clauses": [
+        5,
+        11,
+        14,
+        17,
+        18,
+        22,
+        33,
+        52
+      ],
+      "boundary": [
+        [
+          5,
+          52
+        ],
+        [
+          5,
+          17,
+          22,
+          52
+        ],
+        [
+          11,
+          14,
+          17,
+          18,
+          22,
+          33,
+          52
+        ]
+      ],
+      "facet_zero_eval": 0
+    },
+    {
+      "clauses": [
+        3,
+        5,
+        11,
+        15,
+        18,
+        33,
+        40,
+        52
+      ],
+      "boundary": [
+        [
+          3,
+          5,
+          15,
+          33,
+          40,
+          52
+        ]
+      ],
+      "facet_zero_eval": 1
+    },
+    {
+      "clauses": [
+        11,
+        14,
+        17,
+        18,
+        22,
+        33,
+        40,
+        52
+      ],
+      "boundary": [
+        [
+          11,
+          14,
+          17,
+          18,
+          22,
+          33,
+          52
+        ],
+        [
+          11,
+          14,
+          18,
+          33,
+          40,
+          52
+        ]
+      ],
+      "facet_zero_eval": 1
+    },
+    {
+      "clauses": [
+        3,
+        14,
+        15,
+        20,
+        32,
+        33,
+        40,
+        52
+      ],
+      "boundary": [
+        [
+          33,
+          40
+        ],
+        [
+          3,
+          15,
+          33,
+          40
+        ],
+        [
+          20,
+          32,
+          33,
+          40
+        ],
+        [
+          3,
+          15,
+          20,
+          32,
+          33,
+          40
+        ]
+      ],
+      "facet_zero_eval": 0
+    },
+    {
+      "clauses": [
+        8,
+        9,
+        20,
+        32,
+        33,
+        39,
+        40,
+        53
+      ],
+      "boundary": [
+        [
+          8,
+          9,
+          20,
+          32,
+          33,
+          40
+        ]
+      ],
+      "facet_zero_eval": 1
+    },
+    {
+      "clauses": [
+        0,
+        7,
+        25,
+        29,
+        34,
+        43,
+        45,
+        55
+      ],
+      "boundary": [
+        [
+          0,
+          45
+        ],
+        [
+          0,
+          7,
+          29,
+          45
+        ],
+        [
+          0,
+          34,
+          43,
+          45
+        ],
+        [
+          0,
+          7,
+          29,
+          34,
+          43,
+          45
+        ]
+      ],
+      "facet_zero_eval": 0
+    }
+  ]
+}
