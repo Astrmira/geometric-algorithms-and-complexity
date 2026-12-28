@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 210 批次、2985 个批次文件（另有两份历史索引/说明），约 30.81 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 212 批次、3014 个批次文件（另有两份历史索引/说明），约 31.01 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -257,3 +257,9 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - C3 整数饱和核/实际 Bockstein 半行，将二元精确合法候选安全限制在真实可提升的空间；K7 核维数6→0，旧固定 NO 控制。不能作为通用小核保证。
 - NAV 九倍 simple-cloud 的完整类型还原，N2709 固定复算所有细纤维。双向硬 SOS/SA 指标约束证书给出定量次数转移，C7 独立通过；不含软间隙或一般算法。
 - B4 保护重法向近词控制 N3171/8253/20391；C4 终端缺陷权重修补 N3540；均复算原矩阵，仍缺通用误差界。Graph 完整混合 A/B 细纤维和两 N45 真物理 packing；独立验证不存在精确覆盖，限制为特定结构的基底重复词。全部证据见 [0335Z](../dot-research/np-bpp/2026-12-28T0335Z/README.md) 与 [0345Z](../dot-research/np-bpp/2026-12-28T0345Z/README.md)。
+
+### 03:50–03:55 UTC: 误差尺度与缺陷参数
+- C3 旧 K7 真物理合法词 D6→D4 半行/分量控制；NAV 中性标签底座整数像饱和（不是任意 raw 全素数结果）。C7 随机四倍 funnel 真角色漏识别累计误差的统一条件化估计，根审计通过；错误角色选择未解决。
+- Graph 混合 A/B all-clean 上界2k、付费 dirty block 的 N^{O(k)} 真基底精确算法；全强制型借助连通 patch 和颜色编码达到随机 2^{O(k)}poly(N)，只对验证图的基底/重复词。N45 两实际基底证明最小合法缺陷2；不等于任意 lifted 词最优。四端口完整局部签名资源条件的反例独立复算。
+- NAV/C3 固定 tiny δ 每纤维稀疏非零 syndrome 线性膨胀，隔离编辑后保留；实际合法 D≤cL/ln(en) 才能精确 class-majority，Hamming≤32D。无初始近词获取。
+- C4 真材料权重所有者保留不变量、span pin 与 SFM rank/mass 参数；原 N3540 同一固定控制 32768 枚举，W1163 物理修补后不变、D57。见 [0350Z](../dot-research/np-bpp/2026-12-28T0350Z/README.md)、[0355Z](../dot-research/np-bpp/2026-12-28T0355Z/README.md)。
