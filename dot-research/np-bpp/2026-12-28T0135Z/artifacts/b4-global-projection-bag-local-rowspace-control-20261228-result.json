@@ -1,0 +1,160 @@
+{
+  "randomStat": {
+    "cases": 384,
+    "hiddenProjectionWords": 2668,
+    "hardProjectionChecks": 771,
+    "projectedBlocks": 839,
+    "projectionFactorCutChecks": 4348,
+    "separatorTests": 384,
+    "separatorSuccess": 381,
+    "separatorFailure": 3,
+    "niceNodes": 3019,
+    "localRanks": 440,
+    "residualRanks": 58,
+    "optimalLocalRankChecks": 381,
+    "cutInvariantChecks": 3019,
+    "sideFilterChecks": 6074,
+    "strictNaiveRankReduction": 18,
+    "dpStates": 3539,
+    "partialOracleChecks": 7078,
+    "joinNodes": 301,
+    "joinPairs": 438,
+    "globalOptChecks": 381,
+    "complementChanges": 226
+  },
+  "strict": {
+    "hiddenBridge": [
+      {
+        "m": 2,
+        "rawRank": 3,
+        "rawNullity": 4,
+        "projectedRank": 2,
+        "blocks": 2,
+        "words": 8
+      },
+      {
+        "m": 3,
+        "rawRank": 5,
+        "rawNullity": 6,
+        "projectedRank": 3,
+        "blocks": 3,
+        "words": 21
+      },
+      {
+        "m": 4,
+        "rawRank": 7,
+        "rawNullity": 8,
+        "projectedRank": 4,
+        "blocks": 4,
+        "words": 55
+      },
+      {
+        "m": 5,
+        "rawRank": 9,
+        "rawNullity": 10,
+        "projectedRank": 5,
+        "blocks": 5,
+        "words": 144
+      }
+    ],
+    "invertibleHiddenBridge": [
+      {
+        "m": 2,
+        "rawRank": 5,
+        "rawNullity": 4,
+        "minHiddenColumnDegree": 2,
+        "projectedBlocks": 2
+      },
+      {
+        "m": 3,
+        "rawRank": 9,
+        "rawNullity": 6,
+        "minHiddenColumnDegree": 2,
+        "projectedBlocks": 3
+      },
+      {
+        "m": 4,
+        "rawRank": 13,
+        "rawNullity": 8,
+        "minHiddenColumnDegree": 2,
+        "projectedBlocks": 4
+      }
+    ],
+    "denseParityChain": [
+      {
+        "m": 2,
+        "privateRank": 2,
+        "nullity": 3,
+        "maxDenseRowWeight": 4,
+        "bagLocalRank": 2,
+        "residual": 0,
+        "words": 5
+      },
+      {
+        "m": 3,
+        "privateRank": 3,
+        "nullity": 4,
+        "maxDenseRowWeight": 5,
+        "bagLocalRank": 3,
+        "residual": 0,
+        "words": 8
+      },
+      {
+        "m": 4,
+        "privateRank": 4,
+        "nullity": 5,
+        "maxDenseRowWeight": 6,
+        "bagLocalRank": 4,
+        "residual": 0,
+        "words": 13
+      },
+      {
+        "m": 5,
+        "privateRank": 5,
+        "nullity": 6,
+        "maxDenseRowWeight": 7,
+        "bagLocalRank": 5,
+        "residual": 0,
+        "words": 21
+      },
+      {
+        "m": 6,
+        "privateRank": 6,
+        "nullity": 7,
+        "maxDenseRowWeight": 8,
+        "bagLocalRank": 6,
+        "residual": 0,
+        "words": 34
+      }
+    ],
+    "rankFilter": {
+      "rawComplement": 3,
+      "intrinsic": 0,
+      "fullOriginal": 0,
+      "alternateComplement": 0
+    }
+  },
+  "combinedStat": {
+    "cases": 384,
+    "hiddenProjectionWords": 2668,
+    "hardProjectionChecks": 771,
+    "projectedBlocks": 839,
+    "projectionFactorCutChecks": 4348,
+    "separatorTests": 384,
+    "separatorSuccess": 381,
+    "separatorFailure": 3,
+    "niceNodes": 3114,
+    "localRanks": 460,
+    "residualRanks": 58,
+    "optimalLocalRankChecks": 386,
+    "cutInvariantChecks": 3114,
+    "sideFilterChecks": 6454,
+    "strictNaiveRankReduction": 18,
+    "dpStates": 3779,
+    "partialOracleChecks": 7558,
+    "joinNodes": 301,
+    "joinPairs": 438,
+    "globalOptChecks": 386,
+    "complementChanges": 226
+  }
+}

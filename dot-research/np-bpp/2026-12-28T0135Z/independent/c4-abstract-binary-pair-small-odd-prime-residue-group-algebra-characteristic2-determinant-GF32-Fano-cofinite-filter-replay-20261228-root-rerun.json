@@ -1,0 +1,199 @@
+{
+  "P": [
+    [
+      21,
+      13,
+      22,
+      11
+    ],
+    [
+      15,
+      23,
+      23,
+      22
+    ],
+    [
+      6,
+      24,
+      6,
+      24
+    ],
+    [
+      29,
+      30,
+      23,
+      20
+    ]
+  ],
+  "t": [
+    11,
+    20,
+    11,
+    8
+  ],
+  "out": [
+    {
+      "name": "higher valuations, both accepted",
+      "tests": [
+        {
+          "p": 3,
+          "rank": 1,
+          "R": 3,
+          "got": 17,
+          "agg": 17,
+          "exact": 2,
+          "modular": 1,
+          "safe": true,
+          "coeffs": 3
+        },
+        {
+          "p": 5,
+          "rank": 1,
+          "R": 5,
+          "got": 8,
+          "agg": 8,
+          "exact": 2,
+          "modular": 1,
+          "safe": true,
+          "coeffs": 5
+        },
+        {
+          "p": 7,
+          "rank": 1,
+          "R": 7,
+          "got": 25,
+          "agg": 25,
+          "exact": 2,
+          "modular": 2,
+          "safe": true,
+          "coeffs": 7
+        }
+      ]
+    },
+    {
+      "name": "bad prime erases both",
+      "tests": [
+        {
+          "p": 3,
+          "rank": 1,
+          "R": 3,
+          "got": 0,
+          "agg": 0,
+          "exact": 2,
+          "modular": 0,
+          "safe": true,
+          "coeffs": 3
+        },
+        {
+          "p": 5,
+          "rank": 1,
+          "R": 5,
+          "got": 17,
+          "agg": 17,
+          "exact": 2,
+          "modular": 1,
+          "safe": true,
+          "coeffs": 5
+        },
+        {
+          "p": 7,
+          "rank": 1,
+          "R": 7,
+          "got": 8,
+          "agg": 8,
+          "exact": 2,
+          "modular": 1,
+          "safe": true,
+          "coeffs": 7
+        }
+      ]
+    },
+    {
+      "name": "signed huge count",
+      "tests": [
+        {
+          "p": 3,
+          "rank": 1,
+          "R": 3,
+          "got": 0,
+          "agg": 0,
+          "exact": 1,
+          "modular": 0,
+          "safe": true,
+          "coeffs": 3
+        },
+        {
+          "p": 5,
+          "rank": 1,
+          "R": 5,
+          "got": 17,
+          "agg": 17,
+          "exact": 1,
+          "modular": 1,
+          "safe": true,
+          "coeffs": 5
+        },
+        {
+          "p": 7,
+          "rank": 1,
+          "R": 7,
+          "got": 17,
+          "agg": 17,
+          "exact": 1,
+          "modular": 1,
+          "safe": true,
+          "coeffs": 7
+        },
+        {
+          "p": 31,
+          "rank": 1,
+          "R": 31,
+          "got": 17,
+          "agg": 17,
+          "exact": 1,
+          "modular": 1,
+          "safe": true,
+          "coeffs": 31
+        }
+      ]
+    },
+    {
+      "name": "actual mod-p rank drop",
+      "tests": [
+        {
+          "p": 3,
+          "rank": 1,
+          "R": 3,
+          "got": 0,
+          "agg": 0,
+          "exact": 0,
+          "modular": 0,
+          "safe": true,
+          "coeffs": 3
+        },
+        {
+          "p": 5,
+          "rank": 2,
+          "R": 25,
+          "got": 0,
+          "agg": 0,
+          "exact": 0,
+          "modular": 0,
+          "safe": true,
+          "coeffs": 25
+        },
+        {
+          "p": 7,
+          "rank": 2,
+          "R": 49,
+          "got": 0,
+          "agg": 0,
+          "exact": 0,
+          "modular": 0,
+          "safe": true,
+          "coeffs": 49
+        }
+      ]
+    }
+  ]
+}
