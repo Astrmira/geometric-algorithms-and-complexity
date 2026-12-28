@@ -1,0 +1,87 @@
+{
+  "scope": "raw full odd chart; actual collision-derived blocks; exact local tables/GAC/projection/elimination; no target/LP, width cap UNKNOWN; real collision enumeration must be full verified",
+  "raw_sha256": "4fe43b31732808951af773046bddbbf604181d31e68cf793bb85510c5aaf04c3",
+  "status": "gauge_profile_ONLY",
+  "stats": {
+    "raw_N": 58800,
+    "rank": 15680,
+    "high_rank": 2240,
+    "threshold": 7,
+    "initial_block_rank_hist": {
+      "10": 168,
+      "2": 280,
+      "1": 13440
+    },
+    "initial_factor_scope_hist": {
+      "2": 7560,
+      "1": 3808,
+      "3": 3360
+    },
+    "gac_updates": 3808,
+    "post_gac_domain_hist": {
+      "2": 10248,
+      "3": 280,
+      "1": 3360
+    },
+    "max_initial_table": 1024,
+    "trivial_removed": 3808,
+    "fixed_blocks": 3360,
+    "exact_ternary_pair_splits": 1680,
+    "active_factor_scope_hist": {
+      "2": 5880,
+      "3": 1680
+    },
+    "gauge_cache": 26,
+    "gauge_profile": [
+      {
+        "shape": [
+          2,
+          2
+        ],
+        "center_vars": 0,
+        "valid_centers": 1,
+        "factors": 4200
+      },
+      {
+        "shape": [
+          2,
+          3
+        ],
+        "center_vars": 1,
+        "valid_centers": 2,
+        "factors": 642
+      },
+      {
+        "shape": [
+          2,
+          3,
+          2
+        ],
+        "center_vars": 1,
+        "valid_centers": 0,
+        "factors": 1284
+      },
+      {
+        "shape": [
+          3,
+          2
+        ],
+        "center_vars": 1,
+        "valid_centers": 2,
+        "factors": 1038
+      },
+      {
+        "shape": [
+          3,
+          2,
+          2
+        ],
+        "center_vars": 1,
+        "valid_centers": 0,
+        "factors": 396
+      }
+    ],
+    "unconditionally_bad_factors": 1680,
+    "center_constraints": 1680
+  }
+}

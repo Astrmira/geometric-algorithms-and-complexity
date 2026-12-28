@@ -1,0 +1,109 @@
+{
+  "scope": "raw full odd chart; actual collision-derived blocks; exact local tables/GAC/projection/elimination; no target/LP, width cap UNKNOWN; real collision enumeration must be full verified",
+  "raw_sha256": "4fe43b31732808951af773046bddbbf604181d31e68cf793bb85510c5aaf04c3",
+  "status": "binary_component_profile_ONLY",
+  "stats": {
+    "raw_N": 58800,
+    "rank": 15680,
+    "high_rank": 2240,
+    "threshold": 7,
+    "initial_block_rank_hist": {
+      "10": 168,
+      "2": 280,
+      "1": 13440
+    },
+    "initial_factor_scope_hist": {
+      "2": 7560,
+      "1": 3808,
+      "3": 3360
+    },
+    "gac_updates": 3808,
+    "post_gac_domain_hist": {
+      "2": 10248,
+      "3": 280,
+      "1": 3360
+    },
+    "max_initial_table": 1024,
+    "trivial_removed": 3808,
+    "fixed_blocks": 3360,
+    "exact_ternary_pair_splits": 1680,
+    "active_factor_scope_hist": {
+      "2": 5880,
+      "3": 1680
+    },
+    "factor_patterns": [
+      {
+        "shape": [
+          2,
+          2
+        ],
+        "true": 3,
+        "factors": 4200
+      },
+      {
+        "shape": [
+          2,
+          3
+        ],
+        "true": 5,
+        "factors": 642
+      },
+      {
+        "shape": [
+          2,
+          3,
+          2
+        ],
+        "true": 9,
+        "factors": 1284
+      },
+      {
+        "shape": [
+          3,
+          2
+        ],
+        "true": 5,
+        "factors": 1038
+      },
+      {
+        "shape": [
+          3,
+          2,
+          2
+        ],
+        "true": 9,
+        "factors": 396
+      }
+    ],
+    "binary_components": 4368,
+    "component_profile": [
+      {
+        "binary_vars": 1,
+        "mode_boundary": 0,
+        "factors": 0,
+        "components": 1680
+      },
+      {
+        "binary_vars": 1,
+        "mode_boundary": 1,
+        "factors": 1,
+        "components": 840
+      },
+      {
+        "binary_vars": 3,
+        "mode_boundary": 0,
+        "factors": 2,
+        "components": 1680
+      },
+      {
+        "binary_vars": 16,
+        "mode_boundary": 5,
+        "factors": 20,
+        "components": 168
+      }
+    ],
+    "mode_component_degree_hist": {
+      "6": 280
+    }
+  }
+}
