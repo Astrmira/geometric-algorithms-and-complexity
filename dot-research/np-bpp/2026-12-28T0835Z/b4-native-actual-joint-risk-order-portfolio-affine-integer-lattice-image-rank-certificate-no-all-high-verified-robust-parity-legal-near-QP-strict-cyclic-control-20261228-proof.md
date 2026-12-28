@@ -1,0 +1,57 @@
+# Joint integer risk-image certificate for a portfolio of actual hierarchy orders
+
+2026-12-28. Pure native finite mathematics. Combines B4 ordered-basis actual physical owner menus/direct risk/near parity SDP with actual necessary integer affine lattice projection (C3 HNF or ordinary integer row solution lattice). New: low rank of a PORTFOLIO'S risk image, independent of physical material rank, can certify some good order per true target even if every scalar risk maximum large. Standard HNF membership and bounded integer coordinate enumeration credited. Exact measured parameter, no generic low rank or portfolio coverage, no saved-stock reruns. Strict actual cyclic growing-rank example plus same small existing controls.
+
+## 1. Actual order portfolio and integer risk objectives
+
+Choose a polynomial-size list of J deterministic ordered rational real-kernel bases (or different orders of one bank). For every order j compute each actual row's singleton/two-owner menu as previously proved by first active column. The direct exclusion risk on true Boolean exact target x is
+
+R_j(x)=∑_{actual counted rows r}∑_{i∈r excluded from menu under order j} x_i.
+
+Exactly the number of actual rows excluding that target's true owner, integer 0≤R_j≤N_cons≤N. For projected source retain actual counted physical multiplicities, canonical private backfill must leave omitted rows exact for any Boolean solution of projected parity constraints. Deterministic order ensures integer coefficients; rational priority expectations could be included after clearing denominators, but their naive bounded coordinate enumeration then depends on numerator range, so theorem below uses integer bounded risk only. Risk matrix R over actual material coordinates integer, each row linear.
+
+We want certify not necessarily one order good for ALL targets, but that for every true target at least ONE portfolio order has risk≤b0. If b0 small enough, any one true target and its good order suffice: run previous robust parity-menu SDP/rounding for every j, verify every returned actual legal word. Do not know target or which order. If all target risks high, no conclusion that solver cannot work. An order with high b(x) for a particular target may preserve a different target or produce near despite menu exclusions.
+
+## 2. Joint necessary affine lattice image and exact finite enumeration
+
+Obtain verified necessary affine integer lattice a+B Z^s containing all actual true Boolean exact words. Could be exact integer solutions of actual row/affine target equations or stronger C3 HNF actual eval-word lattice after necessary constraints. Empty lattice proved implies no exact YES. We do not equate affine integer hull with actual Boolean target set.
+
+Its joint risk image is affine integer lattice
+
+K_R = R a + (R B) Z^s ⊂ Z^J.
+
+Compute HNF integer basis C of the image subgroup (columns R B); its rational rank k exact measured. Projecting full lattice then clearing denominators unnecessary for deterministic integer risk, though input bit sizes from lattice preserved. k may be tiny despite original phase/material/real rank huge: risks can be correlated or depend on small number of aggregate physical readouts. No generic rank theorem.
+
+Choose k coordinate rows of C with nonsingular k×k submatrix C_I (actual indices in portfolio, Gaussian). Every vector in affine risk lattice is uniquely determined by those k coordinate values. True risk at each such coordinate an integer 0..N. Enumerate (N+1)^k integer tuples z_I; solve exact rational λ=C_I^{-1}(z_I−(R a)_I), recover z=R a+C λ. Check λ integral (equivalent exact membership for full HNF lattice basis C; can also use standard Smith/HNF membership), and all risk coordinates z_j in [0,N_cons]. If k=0 only constant z. Keep only candidates with all z_j>b0 for testing failure of coverage. For each such candidate optionally solve exact rational LP feasibility of original necessary real box+proved cuts AND R x=z (J linear equalities). Any true target with all-order risks>b0 would yield a lattice-member vector in this range and satisfy the LP. Therefore:
+
+**If this joint all-high necessary candidate set is empty, every true exact target has some portfolio order with b≤b0.**
+
+If nonempty, UNKNOWN (candidate need not be actual Boolean word). Empty ALL risk candidates, including low ones, certifies no exact YES from necessary lattice/relaxation. Mere no all-high candidate is a coverage proof, not actual satisfiability proof; vacuously true if no targets, but robust algorithm verifies true near result. Scalar risk LP maxima can all be large, because incompatible high risks may belong to different true targets. This joint affine lattice + LP filter preserves risk correlations without enumerating actual material variables beyond low image rank.
+
+Complexity polynomial in integer lattice/risk input bit sizes times (N+1)^k: HNF/Smith, exact rank solve and LP polynomial per tuple. P for fixed k, QP for k=O(log input) (N polynomial number of physical rows), even when material rank≫log. Additional inequalities/risk group bounds verified necessary can further filter. If each risk coefficients rational (random-rate probabilities), clearing denominators gives variable bounded integer range that may be exponentially large in bit length; do not infer same complexity without measured small ranges or alternate integer backend. Can choose portfolios mechanically by deterministic order bank (e.g. a few actual pivot orders, reversals, canonical module direction orders) and measure rank/coverage; no generic small bank exists or good choice guarantee.
+
+## 3. Actual legal near/gap consequence
+
+For any true target with one good deterministic order j, its parity menu graph has exactly2b violated constraint edges at that target, b≤b0 as prior proof. Unit signed-vector SDP objective≤8b0, rational weak approximation τ (identity Gram strict interior), common hyperplane anchor gauge and actual legal trim yield expected final D≤sqrt(3N(8b0+τ)) plus finite precision slack. Choose b0≤floor(ε²N/1536), τ≤ε²N/192, coupling additive expected loss≤εN/8. Then sqrt(24N b0)≤εN/8 and sqrt(3Nτ)≤εN/8, total≤3εN/8, so Markov probability actual D<εN≥5/8 on this good order. If b0=0, direct exact parity consistency may be used instead (no SDP necessary); good order would have an exact target. For all J orders try enough independent finite-precision rounds, verify actual W≤N/3 and D from original physical rows. A true exact YES has at least one good order by coverage, so at most log failure repeats per j suffice; total J·poly. On NO with promised fixedgap D_min≥εN, explicit verification forbids false YES. Under measured joint-rank/coverage this is conditional RP/BPP gap distinguisher; empirical failure UNKNOWN. No general small k, portfolio coverage, or NP inclusion. If no target but coverage vacuous, algorithm still rejects by verification under promise, not infer actual solution.
+
+## 4. Strict actual growing original rank, joint risk rank2, every individual max=N
+
+Use earlier B4 actual cyclic module raw carrier (no new stock): m≥2 modules length ℓ≥2, physical N=3mℓ. Per slot rows (A_j,B_j,C_j),(A_j,B_{j+1},C_j),(A_{j+1},B_j,C_j), with one cyclic cross-module A occurrence per module connecting A equality chains. Full raw homogeneous chart A global with each B_i independent, C_i=−A−B_i, rank m+1 in both Q/GF2. Real affine chart material values A=a global, B_i=b_i, C_i=1−a−b_i (all copies). True actual exact words a∈{0,1}, b_i∈{0,1}, a+b_i≤1. Explicit A-selected solution and all B/C choices when a=0. Actual proper distinct connected cubic already proved.
+
+Take two orders of SAME actual core kernel direction basis (A then B axes):
+- O1 global A direction FIRST ⇒ each row high A,C, low/excluded B_i. Actual integer risk R1=3ℓ∑_i b_i.
+- O2 ALL B_i directions before A ⇒ each row high B_i,C_i, low/excluded A. Actual risk R2=N a.
+
+Both scalar maxima over TRUE targets equal N: a=0 and all b_i=1 gives R1=N; a=1 all b_i=0 gives R2=N. Neither order has small worst true-target risk (not just fractional LP obstruction). However joint integer affine image rank2 independent of growing m, and because integer affine chart has all a,b_i arbitrary integers before box, R1∈3ℓ Z, R2∈N Z (joint image generated by those two coordinate axes). On box 0≤Rj≤N, R2 only0 orN. If R2=0, order2 already zero risk. If R2=N, a=1, nonnegative real rows enforce all b_i=0, so R1=0. LP filtering of the joint lattice thus eliminates ALL positive-positive candidates. Uniform real point risks (N/3,N/3) not in integer image. Portfolio covers every true target with b0=0, despite rank m+1→∞ and each individual scalar max large. Mechanical detection: Gaussian/readout alias identifies A global, B_i one independent direction each; two fixed canonical orders above. This is analytical strict benefit of portfolio criterion; carrier itself easy exact YES, no solver lower.
+
+Actual row multiplicities unchanged on an accepted typed exact-rank lift: exact GF2 rank plus base real=GF2 implies full real repeated chart, copied homogeneous basis types and affine readouts (prior proof); risk values scale by sheet width and normalized successive-order menus unchanged. Thus same joint rank2/coverage on such verified repeated raw representation, no new highgirth lift generated. Do not imply generic blind deck acquisition beyond prior verified chart. Base itself shortgirth.
+
+## 5. Same predeclared N12 controls: exact portfolio image check
+
+Re-use six earlier exact planted cube-row controls, no selection of new stock. For every one of their total20 permutations of actual free-coordinate basis, compute integer objective coefficient vector and true risks for all previously enumerated exact words (22 total). Every individual order has nonzero worst true-target risk (6..12), but all true words have SOME zero-risk order in its control's full portfolio. Joint lattice rank3 for seeds101/606, rank2 other four.
+
+Independent exact finite replay: actual free-coordinate chart has integral coefficient matrix in all these controls, and planted integer word gives affine integer offset; all integer row solutions are exactly integer free-coordinates because they are actual material bits. Joint risk coefficient matrix full column rank in each small control, choose independent risk-coordinate rows, enumerate all [0,12]^k integer tuples (2197 or169). Recover lattice coefficients by exact rational inverse; reject noninteger, out-of-range, then exact physical coordinate box. Because map injective here, LP fiber single real point; check actual word exactly. Surviving box members exactly5 or3 true words, and zero have all risks>0. This validates actual lattice-image criterion on fixed controls, not claim full-column-rank general (general uses HNF kernel quotient and optional LP fibers). Some pairs of orders cover all targets in each control (recorded exhaustive tiny subset diagnostic only); theorem uses entire predeclared portfolio, no outcome-based retuned stock. Original six actual N12 inventories and prior exact row checks preserved.
+
+## Scope
+
+Joint risk image can have small rank independent of original material rank and certify per-target good orders beyond scalar maxima, with exact HNF and LP filter and actual legal verification. No generic acquisition of low rank/coverage or general complexity inclusion. It is another target-safe mechanism for using necessary arithmetic to exclude full-box uniform and all-high menu risks.

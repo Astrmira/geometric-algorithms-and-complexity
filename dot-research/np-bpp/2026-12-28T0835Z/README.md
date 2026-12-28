@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 08:35 UTC
+
+Nine evidence files. C4 intrinsic any-SPD unit/Cartan partial metric and entropy arbitrary-span comparator obstruction on a growing true YES chart (Graph independent PASS); Graph canonical weighted projector and all-crystallographic highgirth Moore barriers; C7 pinned tree Steiner/row-feedback fractional repair; NAV activation-distance core branching and high-occurrence exact f-factor backdoor; B4 joint-risk order portfolio lattice rank certificate (root exact replay matches). No claims of universal favorable metric, comparator, feedback or backdoor; no general NP inclusion.
