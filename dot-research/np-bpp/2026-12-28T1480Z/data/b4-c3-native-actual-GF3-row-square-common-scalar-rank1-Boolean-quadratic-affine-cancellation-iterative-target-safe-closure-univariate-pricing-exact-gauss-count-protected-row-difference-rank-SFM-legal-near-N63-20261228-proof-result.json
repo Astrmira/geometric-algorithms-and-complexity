@@ -1,0 +1,55 @@
+{
+  "physical": {
+    "N": 63,
+    "rankF3": 44,
+    "initialD": 19,
+    "payloadRows": 9,
+    "cloudGroups": 18,
+    "rowsDistinct": true,
+    "cubic": true
+  },
+  "rowCancellation": [
+    {
+      "d": 19,
+      "homRank": 18,
+      "derivedAffineRank": 1,
+      "after": 18
+    },
+    {
+      "d": 18,
+      "homRank": 18,
+      "derivedAffineRank": 0,
+      "after": 18
+    }
+  ],
+  "materialCancellation": [
+    {
+      "d": 19,
+      "homRank": 37,
+      "derivedAffineRank": 1,
+      "after": 18
+    },
+    {
+      "d": 18,
+      "homRank": 18,
+      "derivedAffineRank": 6,
+      "after": 12
+    },
+    {
+      "d": 12,
+      "homRank": 12,
+      "derivedAffineRank": 0,
+      "after": 12
+    }
+  ],
+  "univariateRow": {
+    "d": 18,
+    "singletonRowEquations": 18,
+    "rank": 6,
+    "after": 12
+  },
+  "exactSolutionCount": 4096,
+  "actualRowChecks": 258048,
+  "allWeight": 21,
+  "status": "PASS"
+}
