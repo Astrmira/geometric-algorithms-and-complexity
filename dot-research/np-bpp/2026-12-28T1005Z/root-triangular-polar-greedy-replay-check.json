@@ -1,0 +1,113 @@
+{
+  "exactMatch": true,
+  "results": {
+    "common": {
+      "tri": false,
+      "V": [
+        3,
+        12
+      ],
+      "D": [
+        1,
+        2
+      ],
+      "steps": [
+        {
+          "v": 3,
+          "increment": 1,
+          "dim": 6
+        },
+        {
+          "v": 12,
+          "increment": 2,
+          "dim": 5
+        },
+        {
+          "stall": true,
+          "dim": 3
+        }
+      ],
+      "cross": [
+        {
+          "i": 0,
+          "j": 1,
+          "B": 0
+        }
+      ],
+      "output": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "triangular": {
+      "tri": true,
+      "V": [
+        3,
+        12,
+        48
+      ],
+      "D": [
+        1,
+        2,
+        4
+      ],
+      "steps": [
+        {
+          "v": 3,
+          "increment": 1,
+          "dim": 6
+        },
+        {
+          "v": 12,
+          "increment": 2,
+          "dim": 5
+        },
+        {
+          "v": 48,
+          "increment": 4,
+          "dim": 4
+        }
+      ],
+      "cross": [
+        {
+          "i": 0,
+          "j": 1,
+          "B": 0
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "B": 0
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "B": 1
+        }
+      ],
+      "output": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        6
+      ]
+    },
+    "fullImage": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "scope": "finite six-variable synthetic check"
+}
