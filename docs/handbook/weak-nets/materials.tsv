@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	e00a3094fca444fc6208623a43e24e00e38982b7b051f87ad9aef9cd519e32e0	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	9b1bda7b45f62f7c691a9834d18e7edae3d77d03702983e95baf10e5e0c5d372	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -970,6 +970,14 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	e0
 1945	笔记	notes/1945_simultaneous_free_coordinates_for_separately_chosen_approximations.md	允许逐项另选近似集合时，怎样同时取得自由坐标	1944,1901,1946,1894	-	025af40043a1ea23048a4a623f9a02275d2cbcf35074fa88c1e56a76d4a75650	-	-
 1946	笔记	notes/1946_from_scalar_projections_to_joint_polynomial_tests_for_independent_sums.md	每个方向都难读取时，独立向量之和同时避开逐次换式的多项式关系	1944,1945,1947	-	880113908bd8bce86c902e1b06c59305aa0eaaf6b5afbaf59b07c91cc23f7d00	-	-
 1947	笔记	notes/1947_joint_polynomial_tests_for_all_readings_of_a_long_closed_walk.md	同一条长闭路的全部多项式读数，联合检验也有幂次节省	1939,1942,1946	-	f96f2a64fde56282a14459516b2bcd054f9755330c51faceab1808b70308ae96	-	-
+1948	笔记	notes/1948_group_generation_and_two_inputs_in_either_orientation.md	两边度数不论大小，分组生成和双输入插值都可用	1893,1933,1949	-	a8e1f55c75f2701d9a6bced9fb3740afab2bd8750ca0a12a733eae9f3f09fcbb	-	-
+1949	笔记	notes/1949_expansion_from_narrow_intervals_and_balanced_boxes.md	从一个窄区间或一个小块恢复到全图	1726,1883,1901,1948	-	ae95fb05c4f8286f7b55d894582a5d7c8073543772e30960ad868958c56f9b8f	-	-
+1950	笔记	notes/1950_short_polynomial_tests_with_private_parameters_in_each_box.md	每个小块另给实参数，单面旗仍避开短方程	1949,1896,1944,1954,1894	-	5db5bdaed0466deddd0a4e1438bda2243398beacfda3261475e77109a79ada5c	-	-
+1951	笔记	notes/1951_three_nearby_references_detect_noncollinear_rates.md	用三个近邻检出同一行上不共线的变化率	1940,1949,1952,1944	-	a985a42cee069779e39fd2a0edd75c454919ec021ad802ee17cd7d4c8573262a	-	-
+1952	笔记	notes/1952_first_order_compatibility_from_two_discrete_affine_fits.md	从两组离散仿射关系得到完整的一阶相容性	1951,1949,1953	-	5f2adebaa0820a1621f6e846520b6996a07d7134be0904e470b56a2a7a5c7bf2	-	-
+1953	笔记	notes/1953_reading_the_opposite_mark_along_a_three_step_path.md	从一个固定起点沿三步路读出对端标记	1899,1952,1954,1951,1949,1944	-	68a529c984d95fef14d6f8649335f33ea33a3e59d2f6923de3ac400d3dc54cda	-	-
+1954	笔记	notes/1954_reading_reversible_marks_from_the_endpoint_coordinates_alone.md	可逆传递的标记能由各自的端点坐标读出	1950,1951,1952,1953,1955,1901,1949	-	5263f0565862e4dc3ab47e142001065d101c506bda92df08cb422d1c71f6bfc9	-	-
+1955	笔记	notes/1955_changing_the_polynomial_on_every_flag_with_arbitrary_vertex_potentials.md	两端各给任意势，连多项式本身也可以逐旗改变	1939,1941,1954,1901,1953,1950	-	20f027f2490304c05da067a4eed2120fd1da6756266c6a9cb90f06f18e537660	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1329,4 +1337,6 @@ layer_readings_interpolation_masks_and_address_sampling.py	复算	experiments/ha
 grouped_closures_and_coordinate_assignments.py	复算	experiments/handbook_20261223/grouped_closures_and_coordinate_assignments.py	1933–1938 组对重数、格点合并、参数组门槛及小树的整数雅可比秩	1933,1934,1935,1936,1937,1938	-	4ee27d9d36e8ffed9cd8da47dd5b957e9dd8182664b14fe4a6476c40c64bd69f	experiments/handbook_20261223/全量复算.txt#L1423-L1428	93ca0fe6bf7e426cb5dafd55ba8339bc109a5265c53528b25186bad71bd499d3
 contact_derivatives_and_closed_walk_sums.py	复算	experiments/handbook_20261223/contact_derivatives_and_closed_walk_sums.py	1939–1943 双向三阶微分、梯度、三点反解、有向面积和整数相位矩	1939,1940,1941,1942,1943	-	fb2e72e6f046dedc7baf47a59934d66239c1239673e96097c935ca380443282f	experiments/handbook_20261223/全量复算.txt#L1430-L1435	15d6fd8a2752dee4b9c96c2cd6cec3f1114072f25d65d82efde5746233ec6a22
 charts_projection_and_joint_walk_readings.py	复算	experiments/handbook_20261223/charts_projection_and_joint_walk_readings.py	1944–1947 小梯度值、条件化、自由坐标、逐列取向与多段求和	1944,1945,1946,1947	-	7bd5b3a1539f0218ad77bd3374e8746f82ef97820b7a5b9370556931bd9632a1	experiments/handbook_20261223/全量复算.txt#L1437-L1442	ac7d876160090870f2ec8e7f16b0f8061fa3cd9c2725b86c2b4b331d3d60208f
+boxes_and_short_flag_tests.py	复算	experiments/handbook_20261223/boxes_and_short_flag_tests.py	1948–1950 两侧度数、窄格计数、层间扩张与逐行插值	1948,1949,1950	-	81924378f7fd2409518097103041b6c849794157d96ddc1d4911778c0cc9d011	experiments/handbook_20261223/全量复算.txt#L1444-L1447	fa79da95da55dc6cfc4becf0b1d7c955df7b689eb5bb0377f182c9d42fe04031
+reversible_marks_and_changing_polynomial_weights.py	复算	experiments/handbook_20261223/reversible_marks_and_changing_polynomial_weights.py	1951–1955 两点反解、混合偏导、三步传递和逐旗多项式	1951,1952,1953,1954,1955	-	7c7740d41dbb106cfc89a0fc3ad7da15a712e7980104b6922e87a3c359351af3	experiments/handbook_20261223/全量复算.txt#L1449-L1453	6c9c727fbb56b0223b73f0f2d8f07a8fa678ffc34b581caf1ac39016db86b7ed
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
