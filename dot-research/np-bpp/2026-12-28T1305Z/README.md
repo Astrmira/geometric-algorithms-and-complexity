@@ -1,0 +1,3 @@
+# Research batch 2026-12-28 1305 UTC
+
+Whole-phase uniform-drift Plotkin quotient/density limitation; strict U=0 box-LP partial predictor with large residual but exact 2SAT (analytic high-girth repeat); sparse effective-port weighted greedy/shattering and actual owner-paid near solver; semantic cut translation-stabilizer Walsh block rank; actual regular contraction backdoor and non-Fano boundary; local row submodular minorant exact equality to ordinary unary BLP (explicit correction); strict global cancellation SFM NO vs singleton/equal-scope BLP zero with actual fixed-gap base. Root exact finite drift/port/non-Fano replay. All favorable parameters or chart scopes measured; no generic algorithm lower, universal NP inclusion or sampled native high-girth.
