@@ -167,7 +167,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "boxes_and_short_flag_tests",
          "reversible_marks_and_changing_polynomial_weights",
          "inverse_branches_seven_steps_and_polygon_coordinates",
-         "polygon_jacobian_certificates")
+         "polygon_jacobian_certificates",
+         "fixed_end_paths_and_cycle_selections")
 
 
 def main():

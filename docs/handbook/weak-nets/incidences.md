@@ -28,6 +28,8 @@
 
 **七步路与闭合。** [1956](../../../notes/1956_stable_inverse_branches_from_two_approximate_readings.md#inverse) 用反向近似读数选中局部逆。[1957](../../../notes/1957_a_joint_test_for_one_extra_real_at_each_end_of_a_flag.md#main) 把两个三元组的检验合并成一个五元组的检验。[1958](../../../notes/1958_five_free_coordinates_of_a_seven_step_walk_with_fixed_ends.md#sample) 在七步路中独立固定两侧三步路。[1959](../../../notes/1959_all_point_coordinates_on_closed_walks_from_eight_steps.md#forest) 可以在森林的任意异侧顶点对间加七步路，包含长度至少八的偶环。[1960](../../../notes/1960_shortest_even_lengths_for_joint_polynomial_weights_through_degree_twelve.md#slide) 通过开链连续平移给出所有固定次数的长度上界，[十一张子式证书](../../../notes/1960_shortest_even_lengths_for_joint_polynomial_weights_through_degree_twelve.md#certificate) 则把二至十二次的门槛降到维数与回退给出的必要值。全部检验仍以主幂 $3/2$ 为假设。
 
+**固定两端与重复接路。** [1961](../../../notes/1961_recovering_all_free_coordinates_of_long_walks_with_fixed_ends.md#induct) 控制少数坏端点。[1962](../../../notes/1962_one_private_real_per_end_and_a_new_formula_on_every_three_step_path.md#concatenate) 固定两端的查询下标后拼接三条成功路，六个实输入不足以读出七个自由坐标。[1963](../../../notes/1963_attaching_long_paths_repeatedly_at_old_internal_vertices.md#small) 使新路任一内部位置仍避开小集。[1964](../../../notes/1964_four_exceptions_to_the_coordinate_capacity_rule_on_even_cycles.md#cycle) 分别检查偶环的两种定向，得到四种额外的坐标例外。
+
 **精确表还剩哪项算术损失。** [1853](../../../notes/1853_subpower_absolute_heights_for_all_complex_drawings_of_a_large_incidence_subgraph.md#main) 先选同一张临界图，再对其每个精确复画法取任意四点标架，绝对对数高度均为 $m^{o(1)}$。证明按以下次序使用各部分。
 
 1. [1846](../../../notes/1846_uniform_flag_mass_exponents_and_a_sharp_limit_law.md#main) 和 [1847](../../../notes/1847_uniform_spread_of_incidence_drawings_without_local_degree_bounds.md#main) 使旗有统一质量幂次，并在全部赋值的相应尺度排除原子。

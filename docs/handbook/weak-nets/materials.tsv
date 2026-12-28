@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c71ed72cfa495728885806b24d87eed2aeea9a7c7c2abd0e35c537f8bef5dd91	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c94b4877a2f76b7d43633f2ca4d86c4025ac0248d3865b79701d69ca791db75c	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -983,6 +983,10 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c7
 1958	笔记	notes/1958_five_free_coordinates_of_a_seven_step_walk_with_fixed_ends.md	七步游走在固定两端后的五个自由坐标	1937,1900,1942,1957,1959,1901,1956	-	a1f08241535870df9ecfbc95b33696ce0f4e61467b3ee7e130ae466a5b43cef4	-	-
 1959	笔记	notes/1959_all_point_coordinates_on_closed_walks_from_eight_steps.md	八步起的闭游走，全部点坐标联合避开逐路短方程	1938,1958,1960,1901,1942	-	316f107149f2c991dfd231ed21a336e8744cbf1c70fa3a51b0fe3cf6677c78a5	-	-
 1960	笔记	notes/1960_shortest_even_lengths_for_joint_polynomial_weights_through_degree_twelve.md	闭路多项式权的联合检验，二至十二次的最短偶数长度	1939,1947,1959	-	f60e7a02c7cfd27c3c8d392499aecc3053cb0a2a054b70a8a1b4b76fb0c0e321	-	-
+1961	笔记	notes/1961_recovering_all_free_coordinates_of_long_walks_with_fixed_ends.md	固定两端的长游走，少一个实输入就不能短读全部自由坐标	1958,1894,1962,1901,1942	-	52921d3646ba9507de2600cd7235dfe425b765b05e20f124e0783351b57c9b52	-	-
+1962	笔记	notes/1962_one_private_real_per_end_and_a_new_formula_on_every_three_step_path.md	三步路两端各查一个私有实数，逐路换公式仍不能预测第一步	1918,1937,1961,1901,1949,1896,1900	-	6b9eccff0a61ad2445f5fc4d20db96797134312f2205274a542013b1f4a358f8	-	-
+1963	笔记	notes/1963_attaching_long_paths_repeatedly_at_old_internal_vertices.md	反复把长路接到旧图内部，逐次换式的坐标判据	1961,1959,1942,1964,1901,1958,1938	-	5ad698b9dacfc140722a48825f5e3927a4c6a4781b4e96fd402d6aa7165cb42c	-	-
+1964	笔记	notes/1964_four_exceptions_to_the_coordinate_capacity_rule_on_even_cycles.md	偶环上混选点和行的坐标，除容量条件外恰有四种例外	1937,1959,1963	-	081f03f3e3bf01bcd13a75fe4362070a3e141790d6b01df52d55a1f1d465356f	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1346,4 +1350,5 @@ boxes_and_short_flag_tests.py	复算	experiments/handbook_20261223/boxes_and_sho
 reversible_marks_and_changing_polynomial_weights.py	复算	experiments/handbook_20261223/reversible_marks_and_changing_polynomial_weights.py	1951–1955 两点反解、混合偏导、三步传递和逐旗多项式	1951,1952,1953,1954,1955	-	7c7740d41dbb106cfc89a0fc3ad7da15a712e7980104b6922e87a3c359351af3	experiments/handbook_20261223/全量复算.txt#L1449-L1453	6c9c727fbb56b0223b73f0f2d8f07a8fa678ffc34b581caf1ac39016db86b7ed
 inverse_branches_seven_steps_and_polygon_coordinates.py	复算	experiments/handbook_20261223/inverse_branches_seven_steps_and_polygon_coordinates.py	1956–1959 逆分支、匹配、两端抽样和闭路有理坐标	1956,1957,1958,1959	-	9a5d7789f5c68ee7b3b1ee4aa7e47eec29a9191492bc0fd14840481c36f17a7e	experiments/handbook_20261223/全量复算.txt#L1455-L1459	d6872158090ef149a01cf95f1aa2f4d57a01f3ee20daa135dfefa051a3a6236c
 polygon_jacobian_certificates.py	复算	experiments/handbook_20261223/polygon_jacobian_certificates.py	1960 二至十二次多边形雅可比的十一张满秩子式证书	1960	-	7a1c4259ab4a3b92ed74620810281fadb0fff19bf2f6ee518e1cea4a9d1cedb7	experiments/handbook_20261223/全量复算.txt#L1461-L1474	422c204cc84352fa27ab5603b319b8d09804477933d755b2151d21e5dc6e7660
+fixed_end_paths_and_cycle_selections.py	复算	experiments/handbook_20261223/fixed_end_paths_and_cycle_selections.py	1961–1964 九步路重建、长路内部位置及八环与十环的全部坐标选择	1961,1962,1963,1964	-	62a597c08521d3e827f50f06877b4fa5cdea47591ff16d7c89d550e25ebbc1ec	experiments/handbook_20261223/全量复算.txt#L1476-L1480	55bf2269dd3d164effc6d5f1f34c61c72eccc50d021d4c7f462a608f450d92a6
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
