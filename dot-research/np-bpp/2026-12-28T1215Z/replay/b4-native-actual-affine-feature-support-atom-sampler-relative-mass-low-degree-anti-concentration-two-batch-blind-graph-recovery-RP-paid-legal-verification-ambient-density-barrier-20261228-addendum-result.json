@@ -1,0 +1,103 @@
+{
+  "controls": [
+    {
+      "kind": "mode",
+      "r": 4,
+      "m": 3,
+      "d": 15,
+      "t": 1,
+      "featureDimension": 16,
+      "rank": 16,
+      "support": 32,
+      "rho": 0.125,
+      "basisSamples": 263,
+      "edgeSamples": 347,
+      "distinctBasisSamples": 32,
+      "edges": 24,
+      "atoms": 4,
+      "guard": 2
+    },
+    {
+      "kind": "mode",
+      "r": 8,
+      "m": 4,
+      "d": 39,
+      "t": 1,
+      "featureDimension": 40,
+      "rank": 40,
+      "support": 128,
+      "rho": 0.125,
+      "basisSamples": 529,
+      "edgeSamples": 406,
+      "distinctBasisSamples": 126,
+      "edges": 80,
+      "atoms": 8,
+      "guard": 3
+    },
+    {
+      "kind": "mode",
+      "r": 32,
+      "m": 2,
+      "d": 95,
+      "t": 1,
+      "featureDimension": 96,
+      "rank": 96,
+      "support": 128,
+      "rho": 0.03125,
+      "basisSamples": 4598,
+      "edgeSamples": 1847,
+      "distinctBasisSamples": 128,
+      "edges": 96,
+      "atoms": 32,
+      "guard": 5
+    },
+    {
+      "kind": "nonlinear",
+      "r": 3,
+      "m": 4,
+      "d": 13,
+      "t": 2,
+      "featureDimension": 92,
+      "rank": 33,
+      "support": 48,
+      "rho": 0.3333333333333333,
+      "basisSamples": 829,
+      "edgeSamples": 689,
+      "distinctBasisSamples": 48,
+      "edges": 165,
+      "atoms": 3,
+      "guard": 2
+    }
+  ],
+  "ambientBoundary": [
+    {
+      "L": 1,
+      "degree1MaxDimension": 1,
+      "degree2StrictUpper": 4
+    },
+    {
+      "L": 2,
+      "degree1MaxDimension": 3,
+      "degree2StrictUpper": 8
+    },
+    {
+      "L": 4,
+      "degree1MaxDimension": 7,
+      "degree2StrictUpper": 16
+    },
+    {
+      "L": 8,
+      "degree1MaxDimension": 15,
+      "degree2StrictUpper": 32
+    },
+    {
+      "L": 16,
+      "degree1MaxDimension": 31,
+      "degree2StrictUpper": 64
+    }
+  ],
+  "rareAtom": {
+    "d": 40,
+    "probabilityDenominator": "549755813889"
+  }
+}
