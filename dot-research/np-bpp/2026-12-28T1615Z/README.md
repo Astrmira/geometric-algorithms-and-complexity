@@ -1,0 +1,7 @@
+# NP/B2 research batch 1615 — December 28, 2026 UTC
+
+- C3/B4/C7: universally mechanically obtain a cycle-dimer owner model by a perfect matching of the cubic incidence graph, with physical XOR mismatch and legal weighted trim. The same representation has a strict all-YES low-degree isolation/squared-law obstruction, even at fixed weight W=N/3, via disjoint exchange cubes. A necessary finite-field low-rank syndrome prefilter preserves a bundled zero-sum cube. This limits the specific feature law, not algorithms in general. Root reran all literal controls, including N216 analytic slide/transfer, N12 full enumeration, and GF2/GF3 zero-sum lists.
+- Graph: abstract exact common-orthogonal quadratic decomposition with dimension/affine coupling rank parameters and mechanically acquired full semisimple normalized polar algebra. Peer audited; 168 exhaustive target fibers and 72 scrambled acquisition controls reported. Subsequent scope note: raw rank-two active cubic row polars cannot yield a finer such split than their active normal-matroid components; generic abstract quadratic results are not new universal raw B2 decomposition guarantees.
+- NAV/C4/Graph: exact single-exponential P4/P5/W local tag projection in a verified special complete-column upper-unitriangular symmetry carrier using 2-group homogenization and four-syndrome DP. Requires actual symmetry and measured few stabilizer orbits. No universal favorable rank or tag guarantee.
+
+No arbitrary-input QP/P solver, no NP containment claim, no new raw high-girth experiment. Exact NO is not fixed-gap NO.
