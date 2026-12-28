@@ -1,0 +1,158 @@
+{
+  "checks": {
+    "cutMasks": 512,
+    "allCuts": 32,
+    "bonds": 24,
+    "GHtrees": 3,
+    "oddCutChecks": 45,
+    "bondParts": 45,
+    "greedySteps": 12,
+    "greedyQueries": 30,
+    "multiBondParts": 2
+  },
+  "representation": {
+    "quotientRank": 4,
+    "threeBonds": 6,
+    "items": [
+      {
+        "id": 0,
+        "q": 15,
+        "gain": 1,
+        "actualMaterialSupport": 16,
+        "cost": 44
+      },
+      {
+        "id": 1,
+        "q": 5,
+        "gain": 2,
+        "actualMaterialSupport": 16,
+        "cost": 44
+      },
+      {
+        "id": 2,
+        "q": 10,
+        "gain": 4,
+        "actualMaterialSupport": 16,
+        "cost": 44
+      },
+      {
+        "id": 3,
+        "q": 3,
+        "gain": 8,
+        "actualMaterialSupport": 16,
+        "cost": 44
+      },
+      {
+        "id": 4,
+        "q": 1,
+        "gain": 0,
+        "actualMaterialSupport": 4,
+        "cost": 11
+      },
+      {
+        "id": 5,
+        "q": 2,
+        "gain": 0,
+        "actualMaterialSupport": 4,
+        "cost": 11
+      },
+      {
+        "id": 6,
+        "q": 12,
+        "gain": 0,
+        "actualMaterialSupport": 8,
+        "cost": 22
+      },
+      {
+        "id": 7,
+        "q": 4,
+        "gain": 0,
+        "actualMaterialSupport": 4,
+        "cost": 11
+      },
+      {
+        "id": 8,
+        "q": 8,
+        "gain": 0,
+        "actualMaterialSupport": 4,
+        "cost": 11
+      }
+    ]
+  },
+  "controls": [
+    {
+      "mode": 0,
+      "cutCount": 32,
+      "bondCount": 24,
+      "GHweights": [
+        66,
+        44,
+        88,
+        66,
+        66
+      ],
+      "greedyBondMasks": [
+        "92",
+        "124",
+        "38",
+        "71"
+      ],
+      "basisCost": 286,
+      "exhaustiveOpt": 286
+    },
+    {
+      "mode": 1,
+      "cutCount": 32,
+      "bondCount": 24,
+      "GHweights": [
+        22,
+        22,
+        0,
+        66,
+        66
+      ],
+      "greedyBondMasks": [
+        "49",
+        "38",
+        "92",
+        "124"
+      ],
+      "basisCost": 154,
+      "exhaustiveOpt": 154
+    },
+    {
+      "mode": 2,
+      "cutCount": 32,
+      "bondCount": 24,
+      "GHweights": [
+        11,
+        33,
+        55,
+        0,
+        55
+      ],
+      "greedyBondMasks": [
+        "aa",
+        "38",
+        "189",
+        "124"
+      ],
+      "basisCost": 121,
+      "exhaustiveOpt": 121
+    }
+  ],
+  "physical": {
+    "N": 96,
+    "rawHomologyDim": 4,
+    "paidItems": 9,
+    "sumOriginalItemCost": 242,
+    "actualSupport": 32,
+    "pay": [
+      16,
+      16,
+      24
+    ],
+    "legalDefect": 16,
+    "circuitBasisCost": 286
+  }
+}

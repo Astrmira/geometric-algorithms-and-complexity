@@ -1,0 +1,69 @@
+// Predeclared complete 56 unlabeled cube U-matching partitions and strict mixed-surface chains m=1..4.
+const result=(function(){
+const ok=(b,m)=>{if(!b)throw Error(m)},bit=i=>1n<<BigInt(i),mask=a=>a.reduce((x,i)=>x^bit(i),0n),bv=(x,i)=>Number((x>>BigInt(i))&1n),par=x=>{let b=0;while(x){b^=1;x&=x-1n}return b};
+function rank(vs){let P=new Map;for(let x of vs)while(x){let k=x.toString(2).length-1;if(P.has(k))x^=P.get(k);else{P.set(k,x);break}}return P.size}
+function rawKernel(rows,n){let A=rows.slice(),piv=[],k=0;for(let j=0;j<n;j++){let z=k;while(z<A.length&&!(A[z]&bit(j)))z++;if(z===A.length)continue;[A[k],A[z]]=[A[z],A[k]];for(let i=0;i<A.length;i++)if(i!==k&&(A[i]&bit(j)))A[i]^=A[k];piv.push(j);k++}
+ let P=new Set(piv),V=[];for(let j=0;j<n;j++)if(!P.has(j)){let v=bit(j);for(let i=0;i<k;i++)if(A[i]&bit(j))v^=bit(piv[i]);V.push(v)}return {V,A,piv}}
+function finish(W,E){let a=Array.from({length:2*W},()=>[]),U=Array.from({length:W},()=>[]);for(let e of E){a[e.l].push(e.id);a[W+e.r].push(e.id);U[e.u].push(e.id)}ok(a.concat(U).every(x=>x.length===3),'degree');ok(a.every(q=>new Set(q.map(i=>E[i].c)).size===3),'factor');ok(U.every(q=>new Set(q.map(i=>E[i].l)).size===3&&new Set(q.map(i=>E[i].r)).size===3),'proper U');ok(new Set(E.map(e=>e.l+','+e.r)).size===E.length,'simple');let seen=new Set([0]),Q=[0];for(let v of Q)for(let i of a[v]){let e=E[i],w=v===e.l?W+e.r:e.l;if(!seen.has(w)){seen.add(w);Q.push(w)}}ok(seen.size===2*W,'connected');return {W,E,a,U,rows:a.concat(U).map(mask)}}
+function surface(G){const types=[[0,1],[0,2],[1,2]],nodes=[],corners=Array.from({length:2*G.W},()=>Array(3));for(let [ti,[p,q]]of types.entries()){let seen=new Set;for(let v=0;v<2*G.W;v++)if(!seen.has(v)){let vs=[v],es=new Set;seen.add(v);let j=nodes.length;for(let x of vs){corners[x][ti]=j;for(let i of G.a[x])if(G.E[i].c===p||G.E[i].c===q){es.add(i);let e=G.E[i],y=x===e.l?G.W+e.r:e.l;if(!seen.has(y)){seen.add(y);vs.push(y)}}}ok(es.size===vs.length,'pair link cycle');nodes.push({ti,vs,es:[...es],col:mask([...es])})}}
+ let ends=[];for(let e of G.E){let ts=types.flatMap((q,j)=>q.includes(e.c)?[j]:[]),u=corners[e.l][ts[0]],v=corners[e.l][ts[1]];ok(u===corners[G.W+e.r][ts[0]]&&v===corners[G.W+e.r][ts[1]]&&u!==v,'side gluing');ends.push([u,v]);}
+ for(let v=0;v<corners.length;v++){let C=corners[v];ok(new Set(C).size===3,'triangle corners');for(let e of G.a[v])ok(ends[e].every(x=>C.includes(x)),'triangle boundary');for(let node of nodes)ok(!par(node.col&mask(G.a[v])),'coboundary even')}
+ let n=nodes.length,cols=nodes.map(x=>x.col);ok(rank(cols)===n-1,'connected coboundary rank');for(let j=0;j<n;j++)ok(cols[j]===mask(ends.flatMap((e,i)=>e.includes(j)?[i]:[])),'edge incidence coboundary');return {nodes,cols,types,corners,ends,genus:(G.W-n+2)/2}}
+function turnNormal(G,t){let L=G.a.slice(0,G.W),ref=L.map(q=>q.find(e=>G.E[e].c===t)),inv=[];for(let i of ref)inv[G.E[i].r]=G.E[i].l;let c=(t+1)%3,arc=L.map(q=>q.find(e=>G.E[e].c===c)),pred=[];for(let v=0;v<G.W;v++)pred[inv[G.E[arc[v]].r]]=v;return Array.from({length:G.W},(_,v)=>bit(arc[v])^bit(arc[pred[v]]))}
+
+const Uhard=[[0,3,6],[1,5,10],[2,8,9],[4,7,11]],uc=[];Uhard.forEach((q,c)=>q.forEach(i=>uc[i]=c));function stock(p){let E=[],W=8*p;for(let h=0;h<2*p;h++)for(let l=0;l<4;l++)for(let c=0;c<3;c++){let i=3*l+c;E.push({id:E.length,l:4*h+l,r:4*h+(l+c+1)%4,c,u:4*h+uc[i]})}for(let h=0;h<2*p-1;h++){let a,b;if(h%2===0){a=E[12*h+4];b=E[12*(h+1)+1]}else{a=E[12*h+3];b=E[12*(h+1)+3]}[a.r,b.r]=[b.r,a.r]}return finish(W,E)}
+function wt(x){let n=0;while(x){n++;x&=x-1n}return n}
+function cnt(es,x){return es.reduce((s,e)=>s+bv(x,e),0)}
+function exact(G,x){return G.a.concat(G.U).every(es=>cnt(es,x)===1)}
+function defect(G,x){return G.a.concat(G.U).filter(es=>cnt(es,x)%2===0).length}
+function allcycles4(G){let masks=new Set;for(let v=0;v<G.a.length;v++){let seen=new Set([v]);function dfs(w,path,edges){if(path===4){if(w===v)masks.add(mask(edges));return}for(let i of G.a[w])if(!edges.includes(i)){let e=G.E[i],z=w===e.l?G.W+e.r:e.l;if(z===v&&path===3){dfs(z,path+1,edges.concat(i));continue}if(seen.has(z)||path>=3)continue;seen.add(z);dfs(z,path+1,edges.concat(i));seen.delete(z)}}dfs(v,0,[])}
+ return [...masks]}
+
+function elimination(vs){let A=new Map;for(let x of vs)while(x){let k=x.toString(2).length-1;if(A.has(k))x^=A.get(k);else{A.set(k,x);break}}return x=>{for(let k of [...A.keys()].sort((a,b)=>b-a))if(x&bit(k))x^=A.get(k);return x}}
+function coordinates(vs){let A=new Map;for(let [i,v]of vs.entries()){let x=v,y=bit(i);while(x){let k=x.toString(2).length-1;if(A.has(k)){let a=A.get(k);x^=a.x;y^=a.y}else{A.set(k,{x,y});break}}ok(x!==0n,'ind basis')}return x=>{let y=0n;for(let k of [...A.keys()].sort((a,b)=>b-a))if(x&bit(k)){let a=A.get(k);x^=a.x;y^=a.y}ok(!x,'coordinate span');return y}}
+function independent(vs){let out=[];for(let x of vs)if(rank(out.concat(x))>out.length)out.push(x);return out}
+function cost(G,c){return G.U.filter(es=>es.some(e=>bv(c,e))).length+4*G.a.slice(0,G.W).filter(es=>es.some(e=>bv(c,e))).length}
+function shortestOdd(E,n,gamma,func){let adj=Array.from({length:n},()=>[]);for(let [i,e]of E.entries()){let lab=par(e.gain&func);adj[e.a].push({j:i,v:e.b,lab,cost:e.cost});adj[e.b].push({j:i,v:e.a,lab,cost:e.cost})}
+ let best=Infinity,bset=null;for(let root=0;root<n;root++){let d=Array(2*n).fill(Infinity),used=new Uint8Array(2*n),prev=Array(2*n),start=2*root,target=start+1;d[start]=0;for(let iter=0;iter<2*n;iter++){let z=-1,b=Infinity;for(let i=0;i<2*n;i++)if(!used[i]&&d[i]<b){z=i;b=d[i]}if(z<0||z===target)break;used[z]=1;let v=z>>1,s=z&1;for(let a of adj[v]){let w=2*a.v+(s^a.lab);if(d[w]>b+a.cost){d[w]=b+a.cost;prev[w]=[z,a.j]}}}if(d[target]<best){best=d[target];let z=target,M=0n;while(z!==start){let [w,j]=prev[z];M^=bit(j);z=w}bset=M}}
+ if(!bset)return null;let v=0n,g=0n,costSum=0,deg=Array(n).fill(0);for(let [i,e]of E.entries())if(bv(bset,i)){g^=e.gain;deg[e.a]++;deg[e.b]++;costSum+=e.cost}ok(deg.every(x=>!(x%2))&&par(g&func)&&costSum<=best,'actual quotient closed walk parity');
+ // Extract a simple odd circuit from parity subset by repeatedly taking a shortest return walk
+ let rem=new Set(E.flatMap((e,i)=>bv(bset,i)?[i]:[])),found=null;while(rem.size){let first=[...rem][0],e=E[first],root=e.a,w=e.b,path=[first],seen=new Map([[root,0]]);if(w!==root)seen.set(w,1);rem.delete(first);while(w!==root){let i=[...rem].find(j=>E[j].a===w||E[j].b===w);ok(i!==undefined,'even trail');let q=E[i];rem.delete(i);path.push(i);w=q.a===w?q.b:q.a;} // closed trail, may repeat vertices: split by vertex repeats
+ function split(path,root){let seen=new Map([[root,0]]),v=root;for(let j=0;j<path.length;j++){let e=E[path[j]],w=e.a===v?e.b:e.a;if(seen.has(w)){let k=seen.get(w);if(k===0&&j===path.length-1){let g=path.reduce((x,i)=>x^E[i].gain,0n),c=path.reduce((x,i)=>x+E[i].cost,0);if(par(g&func)&&(!found||c<found.cost))found={ids:path.slice(),gain:g,cost:c};return;}split(path.slice(k,j+1),w);let remp=path.slice(0,k).concat(path.slice(j+1));if(remp.length)split(remp,root);return}seen.set(w,j+1);v=w}}
+ split(path,root)}
+ ok(found&&found.cost===best,'odd simple circuit exact shortest');return found}
+
+const G=stock(4),S=surface(G),K=rawKernel(G.rows,G.E.length),redB=elimination(S.cols),J=independent(K.V.map(redB)),redJ=elimination(J),jcoord=coordinates(J),rL=[],rR=[],rQ=[],gains=[];
+for(let i=0;i<4;i++){rL.push(0x780n<<BigInt(24*i));rR.push(0x780n<<BigInt(24*i+12));rQ.push(redJ(redB(rL[i])));gains.push(redB(rL[i]^rR[i]));}
+ok(rank(rQ)===4&&rank(gains)===4&&rank(J.concat(gains))===4,'actual basis');let qc=coordinates(rQ),gc=coordinates(gains);
+let X=[];for(let l=0;l<3;l++)for(let j=0;j<3;j++)X.push({id:X.length,a:l,b:3+j});
+const Qrows=[[4,3,0,1],[5,3,0,2],[7,6,0,1],[8,6,0,2]].map(mask);
+for(let e of X){let q=Qrows.reduce((s,v,i)=>s^(bv(v,e.id)?bit(i):0n),0n),g=e.id<4?bit(e.id):0n,c=0n;for(let i=0;i<4;i++){if(bv(q,i))c^=rL[i];if(bv(g,i))c^=rL[i]^rR[i]}
+ let label=redB(c),v=label;for(let i=0;i<4;i++)if(bv(q,i))v^=redB(rL[i]);ok(qc(redJ(label))===q&&gc(v)===g&&G.a.every(es=>!par(mask(es)&c)),'actual quotient and gain');e.q=q;e.gain=g;e.c=c;e.cost=cost(G,c);e.actualMaterialSupport=wt(c)}
+function cuts(X){let out=[];for(let s=0;s<32;s++){let S=s<<1,M=0n,g=0n,w=0;for(let e of X)if(((S>>e.a)^(S>>e.b))&1){M|=bit(e.id);g^=e.gain;w+=e.cost}out.push({S,M,g,w})}return out}
+let C=cuts(X),cutset=new Set(C.map(c=>c.M));for(let a=0n;a<512n;a++){let q=0n;for(let e of X)if(bv(a,e.id))q^=e.q;ok((q===0n)===cutset.has(a),'exact cographic cut kernel')}
+let bonds=C.filter(c=>c.M!==0n&&!C.some(d=>d.M!==0n&&d.M!==c.M&&(d.M&c.M)===d.M));ok(bonds.filter(c=>wt(c.M)===3).length===6&&bonds.every(c=>wt(c.M)>=3)&&rank(X.map(e=>e.q))===4&&rank(bonds.map(b=>b.g))===4,'cographic non-graphic strict');
+function gh(X,C){ // Independent finite cut-tree oracle: exhaustive Prüfer codes for six vertices.
+ function mincut(a,b){return Math.min(...C.filter(q=>((q.S>>a)^(q.S>>b))&1).map(c=>c.w))}
+ const M=Array.from({length:6},(_,a)=>Array.from({length:6},(_,b)=>a===b?Infinity:mincut(a,b)));
+ let result=null;
+ for(let code=0;code<6**4;code++){let w=code,P=[];for(let j=0;j<4;j++){P.push(w%6);w=w/6|0}let d=Array(6).fill(1);for(let x of P)d[x]++;let T=[];for(let x of P){let y=d.findIndex(t=>t===1);T.push({a:x,b:y,w:M[x][y]});d[x]--;d[y]--}let rest=d.flatMap((x,i)=>x?[i]:[]);T.push({a:rest[0],b:rest[1],w:M[rest[0]][rest[1]]});
+ let adj=Array.from({length:6},()=>[]);for(let [i,e]of T.entries()){adj[e.a].push([e.b,i]);adj[e.b].push([e.a,i])}
+ let good=true;for(let [i,e]of T.entries()){let seen=new Set([e.a]),Q=[e.a];for(let a of Q)for(let [b,j]of adj[a])if(j!==i&&!seen.has(b)){seen.add(b);Q.push(b)}let S=Q.reduce((z,a)=>z|(1<<a),0);if(S&1)S^=63;let cut=C.find(q=>q.S===S);if(cut.w!==e.w){good=false;break}e.cut=cut;}
+ if(!good)continue;
+ for(let a=0;a<6;a++)for(let b=a+1;b<6;b++){let seen=new Set([a]),Q=[[a,Infinity]],v0=null;for(let [x,w]of Q){if(x===b){v0=w;break}for(let [y,i]of adj[x])if(!seen.has(y)){seen.add(y);Q.push([y,Math.min(w,T[i].w)])}}if(v0!==M[a][b])good=false}
+ if(good){result=T;break}}
+ ok(result,'finite GH tree exists');return result
+}
+function decomp(c,B){let rem=c.M,out=[];while(rem){let b=B.find(b=>(b.M&rem)===b.M);ok(!!b,'bond subset');out.push(b);rem^=b.M}return out}
+let controls=[],checks={cutMasks:512,allCuts:32,bonds:bonds.length,GHtrees:0,oddCutChecks:0,bondParts:0,greedySteps:0,greedyQueries:0};
+let chosen=null;
+for(let mode=0;mode<3;mode++){let E=X.map(e=>({...e,cost:mode===0?e.cost:mode===1?(e.id%3===0?0:e.cost):(e.id%2?0:e.cost)})),CS=cuts(E),B=CS.filter(c=>c.M!==0n&&!CS.some(d=>d.M!==0n&&d.M!==c.M&&(d.M&c.M)===d.M)),T=gh(E,CS);checks.GHtrees++;let oracle=new Map;
+ for(let f=1n;f<16n;f++){let terminals=0;for(let e of E)if(par(e.gain&f))terminals^=(1<<e.a)^(1<<e.b);for(let c of CS)ok(par(BigInt(c.S&terminals))===par(c.g&f),'odd cut parity');let marked=T.filter(e=>par(BigInt(e.cut.S&terminals))).sort((x,y)=>x.w-y.w),direct=CS.filter(c=>par(c.g&f)).sort((x,y)=>x.w-y.w);ok(marked.length&&direct.length&&marked[0].w===direct[0].w,'odd Tcut exact');let parts=decomp(marked[0].cut,B);checks.bondParts+=parts.length;let odd=parts.filter(c=>par(c.g&f)).sort((x,y)=>x.w-y.w);ok(odd.length&&odd[0].w===direct[0].w,'odd bond optimum');oracle.set(f,odd[0]);checks.oddCutChecks++}
+ let H=[],used=[];for(let i=0;i<4;i++){let ann=rawKernel(H,4).V,best=null;for(let f of ann){let c=oracle.get(f);checks.greedyQueries++;if(c&&(!best||c.w<best.w))best=c}ok(best&&rank(H.concat(best.g))===H.length+1,'basis gain');H.push(best.g);used.push(best);checks.greedySteps++}
+ let opt=Infinity;function dfs(i,v,w){if(v.length===4){opt=Math.min(opt,w);return}for(let j=i;j<B.length;j++)if(rank(v.concat(B[j].g))>v.length)dfs(j+1,v.concat(B[j].g),w+B[j].w)}dfs(0,[],0);let cw=used.reduce((s,x)=>s+x.w,0);ok(cw===opt,'min independent basis');if(mode===0)chosen=used;controls.push({mode,cutCount:CS.length,bondCount:B.length,GHweights:T.map(e=>e.w),greedyBondMasks:used.map(e=>e.M.toString(16)),basisCost:cw,exhaustiveOpt:opt})}
+let EZ=X.map(e=>({...e,cost:[3,4,5].includes(e.id)?0:e.cost})),CZ=cuts(EZ),BZ=CZ.filter(c=>c.M!==0n&&!CZ.some(d=>d.M!==0n&&d.M!==c.M&&(d.M&c.M)===d.M));let multi=CZ.find(c=>c.M===((1n<<6n)-1n)); // vertices L0 and L1, represented by complement because masks anchor root0
+ok(!!multi&&par(multi.g&1n),'multi cut odd');let partZ=decomp(multi,BZ),oddZ=partZ.filter(b=>par(b.g&1n));ok(partZ.length===2&&oddZ.length===1&&oddZ[0].w===multi.w,'nontrivial nonnegative bond decomposition');checks.multiBondParts=partZ.length;
+let paidItems=chosen.reduce((s,b)=>s|b.M,0n),paid=0n,pc=0;for(let e of X)if(bv(paidItems,e.id)){paid|=e.c;pc+=e.cost}let target=0n;for(let h=0;h<8;h++)target|=0x48cn<<BigInt(12*h);ok(exact(G,target),'actual target');let rep=0n,sum=0n;for(let i=0;i<4;i++){rep^=rL[i]^rR[i];sum^=gains[i]}let goal=gc(sum),got=null;for(let m=0;m<16;m++){let g=0n,maskB=0n;for(let i=0;i<4;i++)if(m>>i&1){g^=chosen[i].g;maskB^=chosen[i].M}if(g===goal){got=maskB;break}}ok(got!==null,'paid gain basis target');let a=0n;for(let e of X)if(bv(got,e.id))a^=e.c;ok(a===rep&&(a&paid)===a,'actual representative reconstruct');let y=target^a;ok(wt(y)===G.W&&defect(G,y)===16,'near actual');
+let P=[G.a.slice(0,G.W),G.a.slice(G.W),G.U].map(q=>q.filter(es=>es.some(e=>bv(paid,e))).length);
+return {checks,representation:{quotientRank:rank(X.map(e=>e.q)),threeBonds:bonds.filter(c=>wt(c.M)===3).length,items:X.map(e=>({id:e.id,q:Number(e.q),gain:Number(e.gain),actualMaterialSupport:e.actualMaterialSupport,cost:e.cost}))},controls,physical:{N:G.E.length,rawHomologyDim:J.length,paidItems:wt(paidItems),sumOriginalItemCost:pc,actualSupport:wt(paid),pay:P,legalDefect:defect(G,y),circuitBasisCost:controls[0].basisCost}};
+})();text(result);store("cographic_quotient_result",result);
