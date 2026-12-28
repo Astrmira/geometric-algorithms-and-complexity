@@ -1,0 +1,379 @@
+{
+  "nativeCut": {
+    "tests": 60,
+    "policies": 162432,
+    "fixedMarginals": 6078,
+    "boundChecks": 6198,
+    "strictNonzero": 60,
+    "positiveRank2": 60,
+    "positiveRank3": 54,
+    "maxRank2": 3,
+    "maxRank3": 2,
+    "completeControls": [
+      {
+        "d": 4,
+        "fullRank": 4,
+        "maxCutRank": 1
+      },
+      {
+        "d": 6,
+        "fullRank": 6,
+        "maxCutRank": 1
+      },
+      {
+        "d": 8,
+        "fullRank": 8,
+        "maxCutRank": 1
+      },
+      {
+        "d": 10,
+        "fullRank": 10,
+        "maxCutRank": 1
+      },
+      {
+        "d": 12,
+        "fullRank": 12,
+        "maxCutRank": 1
+      }
+    ]
+  },
+  "legalSchur": {
+    "tests": 80,
+    "policies": 9450,
+    "fullNormChecks": 160,
+    "rankAtomChecks": 3960,
+    "rankAtomDomainChecks": 566076,
+    "maxCut2": 4,
+    "maxCut3": 3,
+    "localChecks": 24
+  },
+  "completion": {
+    "tests": 18,
+    "policies": 384,
+    "ambientChecks": 1616,
+    "termPairs": 11252,
+    "completionCases": 36,
+    "maxCut2": 2,
+    "maxCut3": 2,
+    "largeLowRank": [
+      {
+        "p": 2,
+        "n": 128,
+        "originalRank": 88,
+        "greedyCut": 3,
+        "completionRank": 12
+      },
+      {
+        "p": 2,
+        "n": 256,
+        "originalRank": 174,
+        "greedyCut": 3,
+        "completionRank": 10
+      },
+      {
+        "p": 3,
+        "n": 64,
+        "originalRank": 43,
+        "greedyCut": 3,
+        "completionRank": 6
+      },
+      {
+        "p": 3,
+        "n": 128,
+        "originalRank": 89,
+        "greedyCut": 3,
+        "completionRank": 9
+      }
+    ],
+    "controls": [
+      {
+        "a": 1,
+        "b": 2,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          2,
+          3
+        ],
+        "termCounts": [
+          4,
+          27
+        ]
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          2,
+          2
+        ],
+        "termCounts": [
+          4,
+          9
+        ]
+      },
+      {
+        "a": 2,
+        "b": 2,
+        "cuts": [
+          2,
+          1
+        ],
+        "completed": [
+          6,
+          3
+        ],
+        "termCounts": [
+          64,
+          27
+        ]
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          4,
+          3
+        ],
+        "termCounts": [
+          16,
+          27
+        ]
+      },
+      {
+        "a": 2,
+        "b": 2,
+        "cuts": [
+          2,
+          2
+        ],
+        "completed": [
+          6,
+          2
+        ],
+        "termCounts": [
+          64,
+          9
+        ]
+      },
+      {
+        "a": 3,
+        "b": 1,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          4,
+          2
+        ],
+        "termCounts": [
+          16,
+          9
+        ]
+      },
+      {
+        "a": 3,
+        "b": 1,
+        "cuts": [
+          2,
+          2
+        ],
+        "completed": [
+          2,
+          3
+        ],
+        "termCounts": [
+          4,
+          27
+        ]
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          4,
+          1
+        ],
+        "termCounts": [
+          16,
+          3
+        ]
+      },
+      {
+        "a": 3,
+        "b": 1,
+        "cuts": [
+          2,
+          2
+        ],
+        "completed": [
+          4,
+          4
+        ],
+        "termCounts": [
+          16,
+          81
+        ]
+      },
+      {
+        "a": 3,
+        "b": 1,
+        "cuts": [
+          2,
+          2
+        ],
+        "completed": [
+          4,
+          3
+        ],
+        "termCounts": [
+          16,
+          27
+        ]
+      },
+      {
+        "a": 3,
+        "b": 2,
+        "cuts": [
+          2,
+          2
+        ],
+        "completed": [
+          6,
+          4
+        ],
+        "termCounts": [
+          64,
+          81
+        ]
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          3,
+          3
+        ],
+        "termCounts": [
+          8,
+          27
+        ]
+      },
+      {
+        "a": 3,
+        "b": 1,
+        "cuts": [
+          2,
+          1
+        ],
+        "completed": [
+          4,
+          3
+        ],
+        "termCounts": [
+          16,
+          27
+        ]
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          2,
+          2
+        ],
+        "termCounts": [
+          4,
+          9
+        ]
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          2,
+          2
+        ],
+        "termCounts": [
+          4,
+          9
+        ]
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          4,
+          3
+        ],
+        "termCounts": [
+          16,
+          27
+        ]
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "cuts": [
+          1,
+          0
+        ],
+        "completed": [
+          2,
+          0
+        ],
+        "termCounts": [
+          4,
+          1
+        ]
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "cuts": [
+          1,
+          0
+        ],
+        "completed": [
+          2,
+          0
+        ],
+        "termCounts": [
+          4,
+          1
+        ]
+      }
+    ]
+  }
+}

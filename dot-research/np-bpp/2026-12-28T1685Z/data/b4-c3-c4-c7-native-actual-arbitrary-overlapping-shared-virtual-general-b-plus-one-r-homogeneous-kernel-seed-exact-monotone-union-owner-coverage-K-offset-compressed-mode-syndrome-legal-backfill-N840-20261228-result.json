@@ -1,0 +1,2851 @@
+{
+  "n": 4,
+  "N": 840,
+  "pairs": 571,
+  "classes": 414,
+  "classBanks": 42,
+  "classMax": 12,
+  "truncatedClassSizes": [
+    17,
+    17,
+    17
+  ],
+  "allBanks": 58,
+  "legalBanks": 58,
+  "unknownBanks": 0,
+  "strictUnionVsDirect": 36,
+  "firstStrictUnion": {
+    "r": 1,
+    "k": 10,
+    "ids": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "weights": [
+      18,
+      33,
+      39,
+      39,
+      54,
+      18,
+      24,
+      24,
+      39,
+      24
+    ],
+    "brute": 114,
+    "bruteMask": [
+      0,
+      2,
+      5,
+      7,
+      8,
+      9
+    ],
+    "directBest": 78,
+    "seed": [
+      0,
+      5
+    ],
+    "retained": [
+      0,
+      2,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "oneBest": 96,
+    "seedTests": 176,
+    "exhaustive": 1024,
+    "feasibleCount": 225,
+    "nonDirectCompatible": 115,
+    "productChecks": 63,
+    "Krows": 156,
+    "covered": 270,
+    "paid": 570,
+    "delta": 8,
+    "maxEff": 8,
+    "maxStates": 960,
+    "branches": 2,
+    "skips": 0,
+    "retainedChecks": 456,
+    "allBackfillRows": 1680,
+    "status": "legal",
+    "backfill": {
+      "eta": [
+        0
+      ],
+      "status": "physical",
+      "eff": 0,
+      "W": 216,
+      "D": 216,
+      "clamped": 140,
+      "failed": 216,
+      "drop": 0,
+      "covered": 270,
+      "paid": 570,
+      "originalRows": 840
+    },
+    "records": [
+      {
+        "eta": [
+          0
+        ],
+        "status": "physical",
+        "eff": 0,
+        "W": 216,
+        "D": 216,
+        "clamped": 140,
+        "failed": 216,
+        "drop": 0,
+        "covered": 270,
+        "paid": 570,
+        "originalRows": 840
+      },
+      {
+        "eta": [
+          1
+        ],
+        "status": "physical",
+        "eff": 8,
+        "W": 216,
+        "D": 216,
+        "clamped": 140,
+        "failed": 216,
+        "drop": 0,
+        "covered": 270,
+        "paid": 570,
+        "originalRows": 840
+      },
+      {
+        "eta": [
+          2
+        ],
+        "status": "local-empty"
+      }
+    ]
+  },
+  "totalExhaustive": 36052,
+  "totalSeedTests": 10526,
+  "totalProductChecks": 1764,
+  "maxDelta": 8,
+  "maxEff": 8,
+  "maxDPStates": 960,
+  "minP": 516,
+  "maxP": 660,
+  "minD": 180,
+  "maxD": 312,
+  "totalRetainedChecks": 26436,
+  "actualAllBackfillRows": 126840,
+  "bestCoverage": {
+    "r": 2,
+    "k": 10,
+    "ids": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "weights": [
+      39,
+      12,
+      33,
+      18,
+      33,
+      39,
+      39,
+      54,
+      18,
+      24
+    ],
+    "brute": 168,
+    "bruteMask": [
+      0,
+      2,
+      6,
+      7,
+      8,
+      9
+    ],
+    "directBest": 144,
+    "seed": [
+      2,
+      7
+    ],
+    "retained": [
+      0,
+      2,
+      6,
+      7,
+      8,
+      9
+    ],
+    "oneBest": 96,
+    "seedTests": 848,
+    "exhaustive": 1024,
+    "feasibleCount": 312,
+    "nonDirectCompatible": 290,
+    "productChecks": 54,
+    "Krows": 156,
+    "covered": 324,
+    "paid": 516,
+    "delta": 3,
+    "maxEff": 3,
+    "maxStates": 21,
+    "branches": 4,
+    "skips": 0,
+    "retainedChecks": 2016,
+    "allBackfillRows": 3360,
+    "status": "legal",
+    "backfill": {
+      "eta": [
+        0,
+        1
+      ],
+      "status": "physical",
+      "eff": 3,
+      "W": 229,
+      "D": 189,
+      "clamped": 120,
+      "failed": 189,
+      "drop": 0,
+      "covered": 324,
+      "paid": 516,
+      "originalRows": 840
+    },
+    "records": [
+      {
+        "eta": [
+          0,
+          0
+        ],
+        "status": "local-empty"
+      },
+      {
+        "eta": [
+          0,
+          1
+        ],
+        "status": "physical",
+        "eff": 3,
+        "W": 229,
+        "D": 189,
+        "clamped": 120,
+        "failed": 189,
+        "drop": 0,
+        "covered": 324,
+        "paid": 516,
+        "originalRows": 840
+      },
+      {
+        "eta": [
+          0,
+          2
+        ],
+        "status": "physical",
+        "eff": 0,
+        "W": 221,
+        "D": 231,
+        "clamped": 145,
+        "failed": 231,
+        "drop": 0,
+        "covered": 324,
+        "paid": 516,
+        "originalRows": 840
+      },
+      {
+        "eta": [
+          1,
+          0
+        ],
+        "status": "local-empty"
+      },
+      {
+        "eta": [
+          1,
+          1
+        ],
+        "status": "local-empty"
+      },
+      {
+        "eta": [
+          1,
+          2
+        ],
+        "status": "local-empty"
+      },
+      {
+        "eta": [
+          2,
+          0
+        ],
+        "status": "local-empty"
+      },
+      {
+        "eta": [
+          2,
+          1
+        ],
+        "status": "physical",
+        "eff": 3,
+        "W": 205,
+        "D": 255,
+        "clamped": 165,
+        "failed": 255,
+        "drop": 0,
+        "covered": 324,
+        "paid": 516,
+        "originalRows": 840
+      },
+      {
+        "eta": [
+          2,
+          2
+        ],
+        "status": "physical",
+        "eff": 0,
+        "W": 195,
+        "D": 285,
+        "clamped": 185,
+        "failed": 285,
+        "drop": 0,
+        "covered": 324,
+        "paid": 516,
+        "originalRows": 840
+      }
+    ]
+  },
+  "bestD": {
+    "r": 1,
+    "k": 10,
+    "ids": [
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282
+    ],
+    "weights": [
+      24,
+      39,
+      24,
+      39,
+      39,
+      54,
+      24,
+      24,
+      39,
+      24
+    ],
+    "brute": 126,
+    "bruteMask": [
+      0,
+      2,
+      3,
+      7,
+      8,
+      9
+    ],
+    "directBest": 78,
+    "seed": [
+      0,
+      2
+    ],
+    "retained": [
+      0,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9
+    ],
+    "oneBest": 102,
+    "seedTests": 176,
+    "exhaustive": 1024,
+    "feasibleCount": 225,
+    "nonDirectCompatible": 115,
+    "productChecks": 63,
+    "Krows": 156,
+    "covered": 282,
+    "paid": 558,
+    "delta": 8,
+    "maxEff": 8,
+    "maxStates": 960,
+    "branches": 2,
+    "skips": 0,
+    "retainedChecks": 504,
+    "allBackfillRows": 1680,
+    "status": "legal",
+    "backfill": {
+      "eta": [
+        0
+      ],
+      "status": "physical",
+      "eff": 0,
+      "W": 230,
+      "D": 180,
+      "clamped": 115,
+      "failed": 180,
+      "drop": 0,
+      "covered": 282,
+      "paid": 558,
+      "originalRows": 840
+    },
+    "records": [
+      {
+        "eta": [
+          0
+        ],
+        "status": "physical",
+        "eff": 0,
+        "W": 230,
+        "D": 180,
+        "clamped": 115,
+        "failed": 180,
+        "drop": 0,
+        "covered": 282,
+        "paid": 558,
+        "originalRows": 840
+      },
+      {
+        "eta": [
+          1
+        ],
+        "status": "physical",
+        "eff": 8,
+        "W": 230,
+        "D": 180,
+        "clamped": 115,
+        "failed": 180,
+        "drop": 0,
+        "covered": 282,
+        "paid": 558,
+        "originalRows": 840
+      },
+      {
+        "eta": [
+          2
+        ],
+        "status": "local-empty"
+      }
+    ]
+  },
+  "crossBanks": [
+    {
+      "r": 1,
+      "k": 10,
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "weights": [
+        12,
+        33,
+        24,
+        39,
+        39,
+        24,
+        39,
+        39,
+        12,
+        33
+      ],
+      "brute": 78,
+      "bruteMask": [
+        2,
+        3,
+        4
+      ],
+      "directBest": 78,
+      "seed": [
+        3
+      ],
+      "retained": [
+        2,
+        3,
+        4
+      ],
+      "oneBest": 78,
+      "seedTests": 176,
+      "exhaustive": 1024,
+      "feasibleCount": 35,
+      "nonDirectCompatible": 12,
+      "productChecks": 27,
+      "Krows": 156,
+      "covered": 234,
+      "paid": 606,
+      "delta": 2,
+      "maxEff": 2,
+      "maxStates": 7,
+      "branches": 2,
+      "skips": 0,
+      "retainedChecks": 312,
+      "allBackfillRows": 1680,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          0
+        ],
+        "status": "physical",
+        "eff": 0,
+        "W": 201,
+        "D": 291,
+        "clamped": 185,
+        "failed": 291,
+        "drop": 0,
+        "covered": 234,
+        "paid": 606,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 201,
+          "D": 291,
+          "clamped": 185,
+          "failed": 291,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            2
+          ],
+          "status": "physical",
+          "eff": 2,
+          "W": 197,
+          "D": 297,
+          "clamped": 190,
+          "failed": 297,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 2,
+      "k": 10,
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "weights": [
+        12,
+        33,
+        24,
+        39,
+        39,
+        24,
+        39,
+        39,
+        12,
+        33
+      ],
+      "brute": 78,
+      "bruteMask": [
+        2,
+        3,
+        4
+      ],
+      "directBest": 78,
+      "seed": [
+        3
+      ],
+      "retained": [
+        2,
+        3,
+        4
+      ],
+      "oneBest": 78,
+      "seedTests": 848,
+      "exhaustive": 1024,
+      "feasibleCount": 35,
+      "nonDirectCompatible": 12,
+      "productChecks": 27,
+      "Krows": 156,
+      "covered": 234,
+      "paid": 606,
+      "delta": 2,
+      "maxEff": 2,
+      "maxStates": 7,
+      "branches": 2,
+      "skips": 0,
+      "retainedChecks": 312,
+      "allBackfillRows": 1680,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          0
+        ],
+        "status": "physical",
+        "eff": 0,
+        "W": 201,
+        "D": 291,
+        "clamped": 185,
+        "failed": 291,
+        "drop": 0,
+        "covered": 234,
+        "paid": 606,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 201,
+          "D": 291,
+          "clamped": 185,
+          "failed": 291,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            2
+          ],
+          "status": "physical",
+          "eff": 2,
+          "W": 197,
+          "D": 297,
+          "clamped": 190,
+          "failed": 297,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 1,
+      "k": 10,
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "weights": [
+        33,
+        24,
+        39,
+        39,
+        24,
+        39,
+        39,
+        12,
+        33,
+        18
+      ],
+      "brute": 78,
+      "bruteMask": [
+        1,
+        2,
+        3
+      ],
+      "directBest": 78,
+      "seed": [
+        1
+      ],
+      "retained": [
+        1,
+        2,
+        3
+      ],
+      "oneBest": 78,
+      "seedTests": 176,
+      "exhaustive": 1024,
+      "feasibleCount": 27,
+      "nonDirectCompatible": 13,
+      "productChecks": 27,
+      "Krows": 156,
+      "covered": 234,
+      "paid": 606,
+      "delta": 2,
+      "maxEff": 0,
+      "maxStates": 1,
+      "branches": 3,
+      "skips": 0,
+      "retainedChecks": 312,
+      "allBackfillRows": 2520,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          0
+        ],
+        "status": "physical",
+        "eff": 0,
+        "W": 222,
+        "D": 252,
+        "clamped": 155,
+        "failed": 252,
+        "drop": 0,
+        "covered": 234,
+        "paid": 606,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 222,
+          "D": 252,
+          "clamped": 155,
+          "failed": 252,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 201,
+          "D": 291,
+          "clamped": 185,
+          "failed": 291,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 197,
+          "D": 297,
+          "clamped": 190,
+          "failed": 297,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 2,
+      "k": 10,
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "weights": [
+        33,
+        24,
+        39,
+        39,
+        24,
+        39,
+        39,
+        12,
+        33,
+        18
+      ],
+      "brute": 96,
+      "bruteMask": [
+        1,
+        2,
+        3,
+        9
+      ],
+      "directBest": 96,
+      "seed": [
+        1,
+        9
+      ],
+      "retained": [
+        1,
+        2,
+        3,
+        9
+      ],
+      "oneBest": 78,
+      "seedTests": 848,
+      "exhaustive": 1024,
+      "feasibleCount": 52,
+      "nonDirectCompatible": 26,
+      "productChecks": 36,
+      "Krows": 156,
+      "covered": 252,
+      "paid": 588,
+      "delta": 2,
+      "maxEff": 0,
+      "maxStates": 1,
+      "branches": 6,
+      "skips": 0,
+      "retainedChecks": 1152,
+      "allBackfillRows": 5040,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          0,
+          1
+        ],
+        "status": "physical",
+        "eff": 0,
+        "W": 229,
+        "D": 219,
+        "clamped": 135,
+        "failed": 219,
+        "drop": 0,
+        "covered": 252,
+        "paid": 588,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            0,
+            1
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 229,
+          "D": 219,
+          "clamped": 135,
+          "failed": 219,
+          "drop": 0,
+          "covered": 252,
+          "paid": 588,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            0,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 229,
+          "D": 219,
+          "clamped": 135,
+          "failed": 219,
+          "drop": 0,
+          "covered": 252,
+          "paid": 588,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            1,
+            1
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 202,
+          "D": 282,
+          "clamped": 180,
+          "failed": 282,
+          "drop": 0,
+          "covered": 252,
+          "paid": 588,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 213,
+          "D": 243,
+          "clamped": 155,
+          "failed": 243,
+          "drop": 0,
+          "covered": 252,
+          "paid": 588,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            2,
+            1
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 197,
+          "D": 297,
+          "clamped": 190,
+          "failed": 297,
+          "drop": 0,
+          "covered": 252,
+          "paid": 588,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 221,
+          "D": 231,
+          "clamped": 145,
+          "failed": 231,
+          "drop": 0,
+          "covered": 252,
+          "paid": 588,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 1,
+      "k": 10,
+      "ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "weights": [
+        24,
+        39,
+        39,
+        24,
+        39,
+        39,
+        12,
+        33,
+        18,
+        33
+      ],
+      "brute": 78,
+      "bruteMask": [
+        0,
+        1,
+        2
+      ],
+      "directBest": 78,
+      "seed": [
+        1
+      ],
+      "retained": [
+        0,
+        1,
+        2
+      ],
+      "oneBest": 78,
+      "seedTests": 176,
+      "exhaustive": 1024,
+      "feasibleCount": 27,
+      "nonDirectCompatible": 12,
+      "productChecks": 27,
+      "Krows": 156,
+      "covered": 234,
+      "paid": 606,
+      "delta": 2,
+      "maxEff": 2,
+      "maxStates": 7,
+      "branches": 2,
+      "skips": 0,
+      "retainedChecks": 312,
+      "allBackfillRows": 1680,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          0
+        ],
+        "status": "physical",
+        "eff": 0,
+        "W": 201,
+        "D": 291,
+        "clamped": 185,
+        "failed": 291,
+        "drop": 0,
+        "covered": 234,
+        "paid": 606,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 201,
+          "D": 291,
+          "clamped": 185,
+          "failed": 291,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            2
+          ],
+          "status": "physical",
+          "eff": 2,
+          "W": 197,
+          "D": 297,
+          "clamped": 190,
+          "failed": 297,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 2,
+      "k": 10,
+      "ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "weights": [
+        24,
+        39,
+        39,
+        24,
+        39,
+        39,
+        12,
+        33,
+        18,
+        33
+      ],
+      "brute": 123,
+      "bruteMask": [
+        2,
+        4,
+        8,
+        9
+      ],
+      "directBest": 111,
+      "seed": [
+        2,
+        8,
+        9
+      ],
+      "retained": [
+        2,
+        4,
+        8,
+        9
+      ],
+      "oneBest": 78,
+      "seedTests": 848,
+      "exhaustive": 1024,
+      "feasibleCount": 96,
+      "nonDirectCompatible": 57,
+      "productChecks": 36,
+      "Krows": 156,
+      "covered": 279,
+      "paid": 561,
+      "delta": 1,
+      "maxEff": 0,
+      "maxStates": 1,
+      "branches": 6,
+      "skips": 0,
+      "retainedChecks": 1476,
+      "allBackfillRows": 5040,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          0,
+          0
+        ],
+        "status": "physical",
+        "eff": 0,
+        "W": 222,
+        "D": 222,
+        "clamped": 140,
+        "failed": 222,
+        "drop": 0,
+        "covered": 279,
+        "paid": 561,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0,
+            0
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 222,
+          "D": 222,
+          "clamped": 140,
+          "failed": 222,
+          "drop": 0,
+          "covered": 279,
+          "paid": 561,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            0,
+            1
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 194,
+          "D": 324,
+          "clamped": 205,
+          "failed": 324,
+          "drop": 0,
+          "covered": 279,
+          "paid": 561,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            0,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 215,
+          "D": 255,
+          "clamped": 160,
+          "failed": 255,
+          "drop": 0,
+          "covered": 279,
+          "paid": 561,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            1,
+            1
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            1,
+            2
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            2,
+            0
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 209,
+          "D": 279,
+          "clamped": 175,
+          "failed": 279,
+          "drop": 0,
+          "covered": 279,
+          "paid": 561,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2,
+            1
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 178,
+          "D": 318,
+          "clamped": 210,
+          "failed": 318,
+          "drop": 0,
+          "covered": 279,
+          "paid": 561,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 194,
+          "D": 294,
+          "clamped": 190,
+          "failed": 294,
+          "drop": 0,
+          "covered": 279,
+          "paid": 561,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 1,
+      "k": 10,
+      "ids": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weights": [
+        39,
+        39,
+        24,
+        39,
+        39,
+        12,
+        33,
+        18,
+        33,
+        39
+      ],
+      "brute": 78,
+      "bruteMask": [
+        1,
+        3
+      ],
+      "directBest": 78,
+      "seed": [
+        2
+      ],
+      "retained": [
+        2,
+        3,
+        4
+      ],
+      "oneBest": 78,
+      "seedTests": 176,
+      "exhaustive": 1024,
+      "feasibleCount": 24,
+      "nonDirectCompatible": 13,
+      "productChecks": 27,
+      "Krows": 156,
+      "covered": 234,
+      "paid": 606,
+      "delta": 2,
+      "maxEff": 0,
+      "maxStates": 1,
+      "branches": 3,
+      "skips": 0,
+      "retainedChecks": 312,
+      "allBackfillRows": 2520,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          0
+        ],
+        "status": "physical",
+        "eff": 0,
+        "W": 225,
+        "D": 255,
+        "clamped": 155,
+        "failed": 255,
+        "drop": 0,
+        "covered": 234,
+        "paid": 606,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 225,
+          "D": 255,
+          "clamped": 155,
+          "failed": 255,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 204,
+          "D": 294,
+          "clamped": 185,
+          "failed": 294,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 202,
+          "D": 282,
+          "clamped": 180,
+          "failed": 282,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 2,
+      "k": 10,
+      "ids": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weights": [
+        39,
+        39,
+        24,
+        39,
+        39,
+        12,
+        33,
+        18,
+        33,
+        39
+      ],
+      "brute": 150,
+      "bruteMask": [
+        1,
+        3,
+        8,
+        9
+      ],
+      "directBest": 150,
+      "seed": [
+        2,
+        7,
+        9
+      ],
+      "retained": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9
+      ],
+      "oneBest": 78,
+      "seedTests": 848,
+      "exhaustive": 1024,
+      "feasibleCount": 136,
+      "nonDirectCompatible": 105,
+      "productChecks": 54,
+      "Krows": 156,
+      "covered": 306,
+      "paid": 534,
+      "delta": 4,
+      "maxEff": 2,
+      "maxStates": 8,
+      "branches": 6,
+      "skips": 0,
+      "retainedChecks": 1800,
+      "allBackfillRows": 5040,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          0,
+          1
+        ],
+        "status": "physical",
+        "eff": 2,
+        "W": 233,
+        "D": 213,
+        "clamped": 130,
+        "failed": 213,
+        "drop": 0,
+        "covered": 306,
+        "paid": 534,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            0,
+            1
+          ],
+          "status": "physical",
+          "eff": 2,
+          "W": 233,
+          "D": 213,
+          "clamped": 130,
+          "failed": 213,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            0,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 228,
+          "D": 228,
+          "clamped": 140,
+          "failed": 228,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            1,
+            1
+          ],
+          "status": "physical",
+          "eff": 2,
+          "W": 212,
+          "D": 252,
+          "clamped": 160,
+          "failed": 252,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 219,
+          "D": 219,
+          "clamped": 140,
+          "failed": 219,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            2,
+            1
+          ],
+          "status": "physical",
+          "eff": 2,
+          "W": 210,
+          "D": 240,
+          "clamped": 155,
+          "failed": 240,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 203,
+          "D": 273,
+          "clamped": 175,
+          "failed": 273,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 1,
+      "k": 10,
+      "ids": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "weights": [
+        39,
+        24,
+        39,
+        39,
+        12,
+        33,
+        18,
+        33,
+        39,
+        39
+      ],
+      "brute": 78,
+      "bruteMask": [
+        0,
+        2
+      ],
+      "directBest": 78,
+      "seed": [
+        1
+      ],
+      "retained": [
+        1,
+        2,
+        3
+      ],
+      "oneBest": 78,
+      "seedTests": 176,
+      "exhaustive": 1024,
+      "feasibleCount": 24,
+      "nonDirectCompatible": 11,
+      "productChecks": 27,
+      "Krows": 156,
+      "covered": 234,
+      "paid": 606,
+      "delta": 2,
+      "maxEff": 0,
+      "maxStates": 1,
+      "branches": 3,
+      "skips": 0,
+      "retainedChecks": 312,
+      "allBackfillRows": 2520,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          0
+        ],
+        "status": "physical",
+        "eff": 0,
+        "W": 225,
+        "D": 255,
+        "clamped": 155,
+        "failed": 255,
+        "drop": 0,
+        "covered": 234,
+        "paid": 606,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 225,
+          "D": 255,
+          "clamped": 155,
+          "failed": 255,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 204,
+          "D": 294,
+          "clamped": 185,
+          "failed": 294,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 202,
+          "D": 282,
+          "clamped": 180,
+          "failed": 282,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 2,
+      "k": 10,
+      "ids": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "weights": [
+        39,
+        24,
+        39,
+        39,
+        12,
+        33,
+        18,
+        33,
+        39,
+        39
+      ],
+      "brute": 150,
+      "bruteMask": [
+        0,
+        2,
+        7,
+        8
+      ],
+      "directBest": 150,
+      "seed": [
+        1,
+        6,
+        8
+      ],
+      "retained": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8
+      ],
+      "oneBest": 78,
+      "seedTests": 848,
+      "exhaustive": 1024,
+      "feasibleCount": 150,
+      "nonDirectCompatible": 102,
+      "productChecks": 54,
+      "Krows": 156,
+      "covered": 306,
+      "paid": 534,
+      "delta": 4,
+      "maxEff": 2,
+      "maxStates": 8,
+      "branches": 6,
+      "skips": 0,
+      "retainedChecks": 1800,
+      "allBackfillRows": 5040,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          0,
+          1
+        ],
+        "status": "physical",
+        "eff": 2,
+        "W": 233,
+        "D": 213,
+        "clamped": 130,
+        "failed": 213,
+        "drop": 0,
+        "covered": 306,
+        "paid": 534,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            0,
+            1
+          ],
+          "status": "physical",
+          "eff": 2,
+          "W": 233,
+          "D": 213,
+          "clamped": 130,
+          "failed": 213,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            0,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 228,
+          "D": 228,
+          "clamped": 140,
+          "failed": 228,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            1,
+            1
+          ],
+          "status": "physical",
+          "eff": 2,
+          "W": 212,
+          "D": 252,
+          "clamped": 160,
+          "failed": 252,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 219,
+          "D": 219,
+          "clamped": 140,
+          "failed": 219,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            2,
+            1
+          ],
+          "status": "physical",
+          "eff": 2,
+          "W": 210,
+          "D": 240,
+          "clamped": 155,
+          "failed": 240,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 203,
+          "D": 273,
+          "clamped": 175,
+          "failed": 273,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 1,
+      "k": 10,
+      "ids": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "weights": [
+        24,
+        39,
+        39,
+        12,
+        33,
+        18,
+        33,
+        39,
+        39,
+        54
+      ],
+      "brute": 78,
+      "bruteMask": [
+        0,
+        1,
+        2
+      ],
+      "directBest": 72,
+      "seed": [
+        1
+      ],
+      "retained": [
+        0,
+        1,
+        2
+      ],
+      "oneBest": 78,
+      "seedTests": 176,
+      "exhaustive": 1024,
+      "feasibleCount": 32,
+      "nonDirectCompatible": 21,
+      "productChecks": 27,
+      "Krows": 156,
+      "covered": 234,
+      "paid": 606,
+      "delta": 2,
+      "maxEff": 2,
+      "maxStates": 7,
+      "branches": 2,
+      "skips": 0,
+      "retainedChecks": 312,
+      "allBackfillRows": 1680,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          2
+        ],
+        "status": "physical",
+        "eff": 2,
+        "W": 202,
+        "D": 282,
+        "clamped": 180,
+        "failed": 282,
+        "drop": 0,
+        "covered": 234,
+        "paid": 606,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 204,
+          "D": 294,
+          "clamped": 185,
+          "failed": 294,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            2
+          ],
+          "status": "physical",
+          "eff": 2,
+          "W": 202,
+          "D": 282,
+          "clamped": 180,
+          "failed": 282,
+          "drop": 0,
+          "covered": 234,
+          "paid": 606,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 2,
+      "k": 10,
+      "ids": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "weights": [
+        24,
+        39,
+        39,
+        12,
+        33,
+        18,
+        33,
+        39,
+        39,
+        54
+      ],
+      "brute": 150,
+      "bruteMask": [
+        0,
+        1,
+        2,
+        6,
+        7
+      ],
+      "directBest": 144,
+      "seed": [
+        1,
+        5,
+        7
+      ],
+      "retained": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7,
+        9
+      ],
+      "oneBest": 78,
+      "seedTests": 848,
+      "exhaustive": 1024,
+      "feasibleCount": 260,
+      "nonDirectCompatible": 231,
+      "productChecks": 63,
+      "Krows": 156,
+      "covered": 306,
+      "paid": 534,
+      "delta": 6,
+      "maxEff": 6,
+      "maxStates": 329,
+      "branches": 4,
+      "skips": 0,
+      "retainedChecks": 1800,
+      "allBackfillRows": 3360,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          0,
+          2
+        ],
+        "status": "physical",
+        "eff": 0,
+        "W": 219,
+        "D": 219,
+        "clamped": 140,
+        "failed": 219,
+        "drop": 0,
+        "covered": 306,
+        "paid": 534,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            0,
+            1
+          ],
+          "status": "physical",
+          "eff": 4,
+          "W": 212,
+          "D": 252,
+          "clamped": 160,
+          "failed": 252,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            0,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 219,
+          "D": 219,
+          "clamped": 140,
+          "failed": 219,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            1,
+            1
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            1,
+            2
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            2,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            2,
+            1
+          ],
+          "status": "physical",
+          "eff": 6,
+          "W": 210,
+          "D": 240,
+          "clamped": 155,
+          "failed": 240,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2,
+            2
+          ],
+          "status": "physical",
+          "eff": 2,
+          "W": 203,
+          "D": 273,
+          "clamped": 175,
+          "failed": 273,
+          "drop": 0,
+          "covered": 306,
+          "paid": 534,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 1,
+      "k": 10,
+      "ids": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "weights": [
+        39,
+        39,
+        12,
+        33,
+        18,
+        33,
+        39,
+        39,
+        54,
+        18
+      ],
+      "brute": 84,
+      "bruteMask": [
+        7,
+        8,
+        9
+      ],
+      "directBest": 72,
+      "seed": [
+        8
+      ],
+      "retained": [
+        7,
+        8,
+        9
+      ],
+      "oneBest": 84,
+      "seedTests": 176,
+      "exhaustive": 1024,
+      "feasibleCount": 34,
+      "nonDirectCompatible": 25,
+      "productChecks": 27,
+      "Krows": 156,
+      "covered": 240,
+      "paid": 600,
+      "delta": 1,
+      "maxEff": 1,
+      "maxStates": 3,
+      "branches": 2,
+      "skips": 0,
+      "retainedChecks": 336,
+      "allBackfillRows": 1680,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          1
+        ],
+        "status": "physical",
+        "eff": 1,
+        "W": 232,
+        "D": 192,
+        "clamped": 120,
+        "failed": 192,
+        "drop": 0,
+        "covered": 240,
+        "paid": 600,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            1
+          ],
+          "status": "physical",
+          "eff": 1,
+          "W": 232,
+          "D": 192,
+          "clamped": 120,
+          "failed": 192,
+          "drop": 0,
+          "covered": 240,
+          "paid": 600,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 218,
+          "D": 258,
+          "clamped": 160,
+          "failed": 258,
+          "drop": 0,
+          "covered": 240,
+          "paid": 600,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 2,
+      "k": 10,
+      "ids": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "weights": [
+        39,
+        39,
+        12,
+        33,
+        18,
+        33,
+        39,
+        39,
+        54,
+        18
+      ],
+      "brute": 156,
+      "bruteMask": [
+        1,
+        3,
+        7,
+        8,
+        9
+      ],
+      "directBest": 144,
+      "seed": [
+        3,
+        8
+      ],
+      "retained": [
+        1,
+        3,
+        7,
+        8,
+        9
+      ],
+      "oneBest": 84,
+      "seedTests": 848,
+      "exhaustive": 1024,
+      "feasibleCount": 216,
+      "nonDirectCompatible": 196,
+      "productChecks": 45,
+      "Krows": 156,
+      "covered": 312,
+      "paid": 528,
+      "delta": 1,
+      "maxEff": 1,
+      "maxStates": 3,
+      "branches": 4,
+      "skips": 0,
+      "retainedChecks": 1872,
+      "allBackfillRows": 3360,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          0,
+          1
+        ],
+        "status": "physical",
+        "eff": 1,
+        "W": 229,
+        "D": 189,
+        "clamped": 120,
+        "failed": 189,
+        "drop": 0,
+        "covered": 312,
+        "paid": 528,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            0,
+            1
+          ],
+          "status": "physical",
+          "eff": 1,
+          "W": 229,
+          "D": 189,
+          "clamped": 120,
+          "failed": 189,
+          "drop": 0,
+          "covered": 312,
+          "paid": 528,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            0,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 221,
+          "D": 231,
+          "clamped": 145,
+          "failed": 231,
+          "drop": 0,
+          "covered": 312,
+          "paid": 528,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            1,
+            1
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            1,
+            2
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            2,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            2,
+            1
+          ],
+          "status": "physical",
+          "eff": 1,
+          "W": 205,
+          "D": 255,
+          "clamped": 165,
+          "failed": 255,
+          "drop": 0,
+          "covered": 312,
+          "paid": 528,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 195,
+          "D": 285,
+          "clamped": 185,
+          "failed": 285,
+          "drop": 0,
+          "covered": 312,
+          "paid": 528,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 1,
+      "k": 10,
+      "ids": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "weights": [
+        39,
+        12,
+        33,
+        18,
+        33,
+        39,
+        39,
+        54,
+        18,
+        24
+      ],
+      "brute": 96,
+      "bruteMask": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "directBest": 72,
+      "seed": [
+        7
+      ],
+      "retained": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "oneBest": 96,
+      "seedTests": 176,
+      "exhaustive": 1024,
+      "feasibleCount": 57,
+      "nonDirectCompatible": 41,
+      "productChecks": 36,
+      "Krows": 156,
+      "covered": 252,
+      "paid": 588,
+      "delta": 3,
+      "maxEff": 3,
+      "maxStates": 21,
+      "branches": 2,
+      "skips": 0,
+      "retainedChecks": 384,
+      "allBackfillRows": 1680,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          1
+        ],
+        "status": "physical",
+        "eff": 3,
+        "W": 232,
+        "D": 192,
+        "clamped": 120,
+        "failed": 192,
+        "drop": 0,
+        "covered": 252,
+        "paid": 588,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            1
+          ],
+          "status": "physical",
+          "eff": 3,
+          "W": 232,
+          "D": 192,
+          "clamped": 120,
+          "failed": 192,
+          "drop": 0,
+          "covered": 252,
+          "paid": 588,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 218,
+          "D": 258,
+          "clamped": 160,
+          "failed": 258,
+          "drop": 0,
+          "covered": 252,
+          "paid": 588,
+          "originalRows": 840
+        }
+      ]
+    },
+    {
+      "r": 2,
+      "k": 10,
+      "ids": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "weights": [
+        39,
+        12,
+        33,
+        18,
+        33,
+        39,
+        39,
+        54,
+        18,
+        24
+      ],
+      "brute": 168,
+      "bruteMask": [
+        0,
+        2,
+        6,
+        7,
+        8,
+        9
+      ],
+      "directBest": 144,
+      "seed": [
+        2,
+        7
+      ],
+      "retained": [
+        0,
+        2,
+        6,
+        7,
+        8,
+        9
+      ],
+      "oneBest": 96,
+      "seedTests": 848,
+      "exhaustive": 1024,
+      "feasibleCount": 312,
+      "nonDirectCompatible": 290,
+      "productChecks": 54,
+      "Krows": 156,
+      "covered": 324,
+      "paid": 516,
+      "delta": 3,
+      "maxEff": 3,
+      "maxStates": 21,
+      "branches": 4,
+      "skips": 0,
+      "retainedChecks": 2016,
+      "allBackfillRows": 3360,
+      "status": "legal",
+      "backfill": {
+        "eta": [
+          0,
+          1
+        ],
+        "status": "physical",
+        "eff": 3,
+        "W": 229,
+        "D": 189,
+        "clamped": 120,
+        "failed": 189,
+        "drop": 0,
+        "covered": 324,
+        "paid": 516,
+        "originalRows": 840
+      },
+      "records": [
+        {
+          "eta": [
+            0,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            0,
+            1
+          ],
+          "status": "physical",
+          "eff": 3,
+          "W": 229,
+          "D": 189,
+          "clamped": 120,
+          "failed": 189,
+          "drop": 0,
+          "covered": 324,
+          "paid": 516,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            0,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 221,
+          "D": 231,
+          "clamped": 145,
+          "failed": 231,
+          "drop": 0,
+          "covered": 324,
+          "paid": 516,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            1,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            1,
+            1
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            1,
+            2
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            2,
+            0
+          ],
+          "status": "local-empty"
+        },
+        {
+          "eta": [
+            2,
+            1
+          ],
+          "status": "physical",
+          "eff": 3,
+          "W": 205,
+          "D": 255,
+          "clamped": 165,
+          "failed": 255,
+          "drop": 0,
+          "covered": 324,
+          "paid": 516,
+          "originalRows": 840
+        },
+        {
+          "eta": [
+            2,
+            2
+          ],
+          "status": "physical",
+          "eff": 0,
+          "W": 195,
+          "D": 285,
+          "clamped": 185,
+          "failed": 285,
+          "drop": 0,
+          "covered": 324,
+          "paid": 516,
+          "originalRows": 840
+        }
+      ]
+    }
+  ]
+}
