@@ -1,0 +1,3 @@
+# Research batch 2026-12-28 1245 UTC
+
+Skinny-tree stationary sign-flow l1 nullspace certificate, explicit 10 percent independent support corruption bound with arbitrary amplitudes and conditionally exact rational affine LP repair (Graph peer PASS, root exact finite level-marginal control); exact real semantic cut rank for affine system plus a single quadratic using symbolic Gauss; primary congruency-constrained submodular minimization for necessary single-parity pins and exact measured omitted-rank solver. The error guarantee is independent support noise around a true target fixed before the support, not general adversarial 10 percent or seed acquisition. No universal NP inclusion or new sampled native stock.
