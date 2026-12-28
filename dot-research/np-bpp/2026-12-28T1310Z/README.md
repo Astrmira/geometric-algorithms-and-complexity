@@ -1,0 +1,3 @@
+# Research batch 2026-12-28 1310 UTC
+
+Target-free near-integral exact affine circle-metric/variance rounding on high-girth native systems and continuous exact-NO energy gap; componentwise regular line-state contraction; global submodular pair-overlap/derivative-neighborhood LP exactness; exact low-reuse actual port weighted linear matroid parity (finite padding check independently rerun); measured grid-cell LP forced partial predictor; and rank-two uniform-annihilator zero-remainder unit-bank exact direct-sum classification, independently exhausted all 32,904 finite dictionaries. These are scoped exact or conditional structure/repair results, not a generic optimizer, favorable rank/bank, universal NP inclusion, or newly sampled native high-girth stock.

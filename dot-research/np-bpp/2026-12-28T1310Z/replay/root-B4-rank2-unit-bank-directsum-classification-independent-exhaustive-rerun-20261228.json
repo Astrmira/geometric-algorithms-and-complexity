@@ -1,0 +1,61 @@
+{
+  "scope": "Independent literal exhaustive finite normal dictionary replay, no physical raw.",
+  "result": {
+    "totals": [
+      {
+        "d": 2,
+        "planes": 1,
+        "dictionaries": 8,
+        "nonemptyValid": 1,
+        "validRows": 1,
+        "pairChecks": 0,
+        "activeEquality": 0,
+        "componentsChecks": 1,
+        "minBankChecks": 1,
+        "multi": 0,
+        "maxRank": 2
+      },
+      {
+        "d": 3,
+        "planes": 7,
+        "dictionaries": 128,
+        "nonemptyValid": 36,
+        "validRows": 42,
+        "pairChecks": 21,
+        "activeEquality": 21,
+        "componentsChecks": 36,
+        "minBankChecks": 36,
+        "multi": 0,
+        "maxRank": 3
+      },
+      {
+        "d": 4,
+        "planes": 35,
+        "dictionaries": 32768,
+        "nonemptyValid": 3076,
+        "validRows": 4200,
+        "pairChecks": 3710,
+        "activeEquality": 3430,
+        "componentsChecks": 3356,
+        "minBankChecks": 3076,
+        "multi": 280,
+        "maxRank": 4
+      }
+    ],
+    "coupled": {
+      "rowPlanes": 4,
+      "rank": 6,
+      "required": 12,
+      "minBank": 63
+    },
+    "independent": {
+      "rowPlanes": 3,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "minBank": 9
+    }
+  }
+}
