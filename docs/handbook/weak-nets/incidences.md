@@ -30,6 +30,8 @@
 
 **固定两端与重复接路。** [1961](../../../notes/1961_recovering_all_free_coordinates_of_long_walks_with_fixed_ends.md#induct) 控制少数坏端点。[1962](../../../notes/1962_one_private_real_per_end_and_a_new_formula_on_every_three_step_path.md#concatenate) 固定两端的查询下标后拼接三条成功路，六个实输入不足以读出七个自由坐标。[1963](../../../notes/1963_attaching_long_paths_repeatedly_at_old_internal_vertices.md#small) 使新路任一内部位置仍避开小集。[1964](../../../notes/1964_four_exceptions_to_the_coordinate_capacity_rule_on_even_cycles.md#cycle) 分别检查偶环的两种定向，得到四种额外的坐标例外。
 
+**按维数给出检验长度。** [1965](../../../notes/1965_rank_at_one_vertex_of_a_triangle_as_the_neighbor_varies.md#mixed) 把一个顶点的两列微分与另一顶点的混合偏导联系起来。[1966](../../../notes/1966_maximum_differential_rank_on_open_chains_and_a_six_step_margin.md#drop) 若首度秩亏过早，首尾两个内部点必须沿边动，用对偶链即可排除。[1967](../../../notes/1967_joint_polynomial_tests_for_fixed_ends_within_fourteen_steps_of_dimension.md#middle) 在任意指定的有界端点上一致控制系数损失。[1968](../../../notes/1968_fresh_polynomial_weights_of_growing_degree_on_each_walk.md#uniform) 再用固定维消元允许每条路选择自己的多项式权，包含次数增长的情形。
+
 **精确表还剩哪项算术损失。** [1853](../../../notes/1853_subpower_absolute_heights_for_all_complex_drawings_of_a_large_incidence_subgraph.md#main) 先选同一张临界图，再对其每个精确复画法取任意四点标架，绝对对数高度均为 $m^{o(1)}$。证明按以下次序使用各部分。
 
 1. [1846](../../../notes/1846_uniform_flag_mass_exponents_and_a_sharp_limit_law.md#main) 和 [1847](../../../notes/1847_uniform_spread_of_incidence_drawings_without_local_degree_bounds.md#main) 使旗有统一质量幂次，并在全部赋值的相应尺度排除原子。

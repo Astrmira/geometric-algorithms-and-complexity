@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c94b4877a2f76b7d43633f2ca4d86c4025ac0248d3865b79701d69ca791db75c	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	3f501b97fc469ae5e912f5ac4828b9f456b7d4100704699765f9dad618374cf1	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -987,6 +987,10 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c9
 1962	笔记	notes/1962_one_private_real_per_end_and_a_new_formula_on_every_three_step_path.md	三步路两端各查一个私有实数，逐路换公式仍不能预测第一步	1918,1937,1961,1901,1949,1896,1900	-	6b9eccff0a61ad2445f5fc4d20db96797134312f2205274a542013b1f4a358f8	-	-
 1963	笔记	notes/1963_attaching_long_paths_repeatedly_at_old_internal_vertices.md	反复把长路接到旧图内部，逐次换式的坐标判据	1961,1959,1942,1964,1901,1958,1938	-	5ad698b9dacfc140722a48825f5e3927a4c6a4781b4e96fd402d6aa7165cb42c	-	-
 1964	笔记	notes/1964_four_exceptions_to_the_coordinate_capacity_rule_on_even_cycles.md	偶环上混选点和行的坐标，除容量条件外恰有四种例外	1937,1959,1963	-	081f03f3e3bf01bcd13a75fe4362070a3e141790d6b01df52d55a1f1d465356f	-	-
+1965	笔记	notes/1965_rank_at_one_vertex_of_a_triangle_as_the_neighbor_varies.md	多项式交错和在三角形一个顶点上的秩，及其随邻点改变的方向	1939,1940,1966	-	8a614165d5f0d5fb626662da6703d5ccbe79e5534492f17c67712427879e98e3	-	-
+1966	笔记	notes/1966_maximum_differential_rank_on_open_chains_and_a_six_step_margin.md	多项式交错和在开链上的最大导数秩，及闭路长度的六步余量	1965,1960,1967	-	e632c72a0775962a68c565ebdeb3a0ca81e1f531ccef5c1bbedec32cd5f1ce4e	-	-
+1967	笔记	notes/1967_joint_polynomial_tests_for_fixed_ends_within_fourteen_steps_of_dimension.md	任意指定起止标号时，多项式权的联合检验只需维数再加十四步	1947,1961,1966,1901,1942,1960,1959	-	f17a2a10007e5cf8feda5f57d68aa713c0e674622e337045184b7f3a2982e26f	-	-
+1968	笔记	notes/1968_fresh_polynomial_weights_of_growing_degree_on_each_walk.md	逐路重选一组多项式权，权的次数也可增长	1894,1955,1966,1967,1901,1939,1959,1965,1961	-	2906debffddf0c0bd4685639de396dfc3ef4d0acffe30f75e68204cdf839214d	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1351,4 +1355,5 @@ reversible_marks_and_changing_polynomial_weights.py	复算	experiments/handbook_
 inverse_branches_seven_steps_and_polygon_coordinates.py	复算	experiments/handbook_20261223/inverse_branches_seven_steps_and_polygon_coordinates.py	1956–1959 逆分支、匹配、两端抽样和闭路有理坐标	1956,1957,1958,1959	-	9a5d7789f5c68ee7b3b1ee4aa7e47eec29a9191492bc0fd14840481c36f17a7e	experiments/handbook_20261223/全量复算.txt#L1455-L1459	d6872158090ef149a01cf95f1aa2f4d57a01f3ee20daa135dfefa051a3a6236c
 polygon_jacobian_certificates.py	复算	experiments/handbook_20261223/polygon_jacobian_certificates.py	1960 二至十二次多边形雅可比的十一张满秩子式证书	1960	-	7a1c4259ab4a3b92ed74620810281fadb0fff19bf2f6ee518e1cea4a9d1cedb7	experiments/handbook_20261223/全量复算.txt#L1461-L1474	422c204cc84352fa27ab5603b319b8d09804477933d755b2151d21e5dc6e7660
 fixed_end_paths_and_cycle_selections.py	复算	experiments/handbook_20261223/fixed_end_paths_and_cycle_selections.py	1961–1964 九步路重建、长路内部位置及八环与十环的全部坐标选择	1961,1962,1963,1964	-	62a597c08521d3e827f50f06877b4fa5cdea47591ff16d7c89d550e25ebbc1ec	experiments/handbook_20261223/全量复算.txt#L1476-L1480	55bf2269dd3d164effc6d5f1f34c61c72eccc50d021d4c7f462a608f450d92a6
+open_chain_ranks_dual_boundaries_and_variable_weights.py	复算	experiments/handbook_20261223/open_chain_ranks_dual_boundaries_and_variable_weights.py	1965–1968 开链导数秩、相遇极限、对偶边界项和按维数计长度	1965,1966,1967,1968	polygon_jacobian_certificates.py	716993ee86fa243981e211e7815e10832ba7f9876fea99e33d369f4116786b6e	experiments/handbook_20261223/全量复算.txt#L1482-L1486	5080a6c04f515337b9f0816f935fb491e3220432adb9720e2abb572aeb68114e
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
