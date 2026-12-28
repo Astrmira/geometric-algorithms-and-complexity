@@ -1,0 +1,12 @@
+"use strict";
+// Independent two rigorous finite controls: exact same-pool series pair and balanced joint profile donor lower.
+const A0=[[1,2,3],[0,2,3],[0,1,3],[0,1,2]],base=A0.flatMap((a,r)=>a.map(c=>[r,c])),n=4,L=2,N=n*L;
+// Base shortest cycle rows0,1 cols2,3; choose incidence (2,0) outside.
+const ty=base.findIndex(([r,c])=>r===2&&c===0),E=[];for(let t=0;t<base.length;t++){const[r,c]=base[t];for(let i=0;i<L;i++)E.push([r*L+i,c*L+(i^(t===ty?1:0))]);}
+function graph(E){const A=Array.from({length:2*N},()=>[]);E.forEach(([r,c],i)=>{A[r].push([N+c,i]);A[N+c].push([r,i]);});if(A.some(x=>x.length!==3))throw Error("degree");return A;}
+function components(A,skip=[]){const D=new Set(skip),seen=new Set(),cs=[];for(let st=0;st<A.length;st++)if(!seen.has(st)){let q=[st];seen.add(st);for(let i=0;i<q.length;i++)for(const[v,j]of A[q[i]])if(!D.has(j)&&!seen.has(v)){seen.add(v);q.push(v);}cs.push(q);}return cs;}
+const A=graph(E),a=ty*L,b=a+1;if(components(A).length!==1||components(A,[a]).length!==1||components(A,[b]).length!==1)throw Error("not clean series");const cs=components(A,[a,b]);if(cs.length!==2||cs.some(c=>c.length!==8))throw Error("series class");
+for(const c of cs){const S=new Set(c);for(let t=0;t<2*n;t++){let count=0;for(let i=0;i<L;i++)if(S.has(t<n?2*t+i:N+2*(t-n)+i))count++;if(count!==1)throw Error("not one sheet/type");}}
+const F=E.map(x=>x.slice());[F[a][1],F[b][1]]=[F[b][1],F[a][1]];if(components(graph(F)).length!==2)throw Error("series swap should split");
+let tables=0,exactHalf=0,minimumRatio=1,minSlack=1;for(let L=4;L<=100;L+=4){for(let a=0;a<=L;a++)for(let b=0;b<=L-a;b++)for(let c=0;c<=L-a-b;c++){const d=L-a-b-c;const eta=Math.max(Math.abs((a+b)/L-.5),Math.abs((a+c)/L-.5));if(eta>1/16)continue;const largest=Math.max(Math.min(a,d),Math.min(b,c));if(largest+1e-9<(1/4-eta)*L)throw Error("donor bound");tables++;if(eta===0)exactHalf++;minimumRatio=Math.min(minimumRatio,largest/L);minSlack=Math.min(minSlack,largest/L-(.25-eta));}}
+console.log(JSON.stringify({series:{baseN:n,L,N,type:base[ty],before:1,removeOne:1,removeBoth:cs.length,sheetCounts:cs.map(c=>c.length/(2*n)),afterSwap:components(graph(F)).length},balancedTables:{tables,exactHalf,minimumRatio,minSlack}}));

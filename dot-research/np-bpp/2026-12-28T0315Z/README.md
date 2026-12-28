@@ -1,0 +1,9 @@
+# Abstract B2 / NP–QP research, 2026-12-28 03:15 UTC
+
+- C3 full IID actual connected native logarithmic-girth fixedgap lift with exact GF2 rank restored by clean far nonseries same-type rank-up compensation, conditional on audited inherited IID gap/repair and both-shore uniform mode events. Mathematical proof independent NAV, B4 and C7 PASS. No high-exponent raw lift run claimed. Actual repeated odd kernel preserved, accepted construction constant probability as stated, original legal fixedgap via full-IID entropy and +2 switch row cost, not an arbitrary solver. Root independent finite controls: 36 connected toy lifts, 8190 actual same-type pair checks, 1339 rank increases agreeing with exact signature criterion, all8187 nonseries swaps retain connectivity; explicit actual 2-cover series pair removal/swap splits two sheet1 components; exhaustive 52979 nearhalf 2×2 joint tables confirm donor lower ≥(1/4−η)L. These are combinatorial checks, not fixedgap/girth experiment.
+- C3 uniform legal-only iid profile stability and actual majority trim addendum with improved ε log(1/ε) modulus; no arbitrary deterministic lift repair claim, no constant rank-gap general theorem. Peer proof review pending.
+- Graph actual mixed A/B exact maximum physical packing via true local active requests and singleton matching deficiency k, conditional XP N^{O(k)}, legal factor6 near and allword gap lower from measured k, no generic k bound. Author fixed N45 and analytic allforced family controls.
+- C4 full-support stabilizer varying affine chart amortization ≤N leaf branches under verified semantic-preserving rechart, no generic solver acceptance.
+- C7 sparse funnel exact nonbacktracking seed absorption, improved measured boundary/seed error relative seed mass in stated actual construction; final guard LP depth parameter coupling remains unresolved. Peer review pending.
+
+No universal fixedgap B2 QP or NP containment proof.
