@@ -1,0 +1,162 @@
+{
+  "scope": "Independent literal finite replays: abstract orientation/rank controls, normal-law dictionaries and fixed logical shared-petal controls, no new native raw.",
+  "C4": {
+    "graphs": 5,
+    "forwardCuts": 41,
+    "targetPathChecks": 56,
+    "converseOrientations": 3152,
+    "converseBags": 33472,
+    "cases": [
+      {
+        "n": 6,
+        "edges": 5,
+        "t": 1,
+        "forwardHeadWidth": 1,
+        "minOrientationWidthOnFixedTree": 1,
+        "maxOrientationWidthOnFixedTree": 5
+      },
+      {
+        "n": 5,
+        "edges": 4,
+        "t": 1,
+        "forwardHeadWidth": 2,
+        "minOrientationWidthOnFixedTree": 2,
+        "maxOrientationWidthOnFixedTree": 2
+      },
+      {
+        "n": 5,
+        "edges": 5,
+        "t": 2,
+        "forwardHeadWidth": 2,
+        "minOrientationWidthOnFixedTree": 2,
+        "maxOrientationWidthOnFixedTree": 2
+      },
+      {
+        "n": 5,
+        "edges": 10,
+        "t": 4,
+        "forwardHeadWidth": 4,
+        "minOrientationWidthOnFixedTree": 4,
+        "maxOrientationWidthOnFixedTree": 5
+      },
+      {
+        "n": 7,
+        "edges": 11,
+        "t": 2,
+        "forwardHeadWidth": 3,
+        "minOrientationWidthOnFixedTree": 3,
+        "maxOrientationWidthOnFixedTree": 7
+      }
+    ]
+  },
+  "B4": {
+    "tests": [
+      {
+        "d": 3,
+        "subspaces": 5,
+        "dictionaries": 81,
+        "accepted": 11,
+        "reasons": {
+          "mixed": 70
+        },
+        "lawChecks": 381
+      },
+      {
+        "d": 4,
+        "subspaces": 29,
+        "dictionaries": 4096,
+        "accepted": 120,
+        "reasons": {
+          "mixed": 3880,
+          "P intersection": 48,
+          "balanced pinned": 48
+        },
+        "lawChecks": 116972
+      }
+    ],
+    "carrier": [
+      {
+        "m": 2,
+        "t": 2,
+        "d": 8,
+        "normalLabels": 22,
+        "recognizedRows": 2,
+        "Udimension": 4,
+        "conditionalLawSizePerRow": 12,
+        "moves": 24,
+        "moveChecks": 24,
+        "driftChecks": 384
+      },
+      {
+        "m": 2,
+        "t": 3,
+        "d": 10,
+        "normalLabels": 30,
+        "recognizedRows": 2,
+        "Udimension": 5,
+        "conditionalLawSizePerRow": 24,
+        "moves": 48,
+        "moveChecks": 48,
+        "driftChecks": 1536
+      },
+      {
+        "m": 3,
+        "t": 2,
+        "d": 12,
+        "normalLabels": 33,
+        "recognizedRows": 3,
+        "Udimension": 8,
+        "conditionalLawSizePerRow": 12,
+        "moves": 36,
+        "moveChecks": 36,
+        "driftChecks": 9216
+      }
+    ],
+    "negative": {
+      "Pintersection": {
+        "ok": false,
+        "reason": "P intersection"
+      },
+      "balancedPinned": {
+        "ok": false,
+        "reason": "balanced pinned"
+      }
+    }
+  },
+  "NAV": [
+    {
+      "t": 2,
+      "labels": 32,
+      "rows": 26,
+      "unique": 26,
+      "exact": true,
+      "rankR": 26,
+      "rankGF2": 26,
+      "pinnedRankR": 27,
+      "pinnedRankGF2": 27,
+      "normalIdentities": true,
+      "trueFour": true,
+      "falseFour": true,
+      "degreeMin": 1,
+      "degreeMax": 9,
+      "N0": 546
+    },
+    {
+      "t": 5,
+      "labels": 71,
+      "rows": 59,
+      "unique": 59,
+      "exact": true,
+      "rankR": 59,
+      "rankGF2": 59,
+      "pinnedRankR": 60,
+      "pinnedRankGF2": 60,
+      "normalIdentities": true,
+      "trueFour": true,
+      "falseFour": true,
+      "degreeMin": 1,
+      "degreeMax": 18,
+      "N0": 1239
+    }
+  ]
+}

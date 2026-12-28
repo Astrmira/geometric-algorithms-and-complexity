@@ -1,0 +1,74 @@
+{
+  "tests": [
+    {
+      "d": 3,
+      "subspaces": 5,
+      "dictionaries": 81,
+      "accepted": 11,
+      "reasons": {
+        "mixed": 70
+      },
+      "lawChecks": 381
+    },
+    {
+      "d": 4,
+      "subspaces": 29,
+      "dictionaries": 4096,
+      "accepted": 120,
+      "reasons": {
+        "mixed": 3880,
+        "P intersection": 48,
+        "balanced pinned": 48
+      },
+      "lawChecks": 116972
+    }
+  ],
+  "carrier": [
+    {
+      "m": 2,
+      "t": 2,
+      "d": 8,
+      "normalLabels": 22,
+      "recognizedRows": 2,
+      "Udimension": 4,
+      "conditionalLawSizePerRow": 12,
+      "moves": 24,
+      "moveChecks": 24,
+      "driftChecks": 384
+    },
+    {
+      "m": 2,
+      "t": 3,
+      "d": 10,
+      "normalLabels": 30,
+      "recognizedRows": 2,
+      "Udimension": 5,
+      "conditionalLawSizePerRow": 24,
+      "moves": 48,
+      "moveChecks": 48,
+      "driftChecks": 1536
+    },
+    {
+      "m": 3,
+      "t": 2,
+      "d": 12,
+      "normalLabels": 33,
+      "recognizedRows": 3,
+      "Udimension": 8,
+      "conditionalLawSizePerRow": 12,
+      "moves": 36,
+      "moveChecks": 36,
+      "driftChecks": 9216
+    }
+  ],
+  "negative": {
+    "Pintersection": {
+      "ok": false,
+      "reason": "P intersection"
+    },
+    "balancedPinned": {
+      "ok": false,
+      "reason": "balanced pinned"
+    }
+  }
+}
