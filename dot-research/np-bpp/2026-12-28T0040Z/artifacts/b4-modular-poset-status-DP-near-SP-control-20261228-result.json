@@ -1,0 +1,141 @@
+{
+  "graphStats": [
+    {
+      "n": 1,
+      "graphs": 1,
+      "connectedP4Free": 0
+    },
+    {
+      "n": 2,
+      "graphs": 2,
+      "connectedP4Free": 1
+    },
+    {
+      "n": 3,
+      "graphs": 8,
+      "connectedP4Free": 4
+    },
+    {
+      "n": 4,
+      "graphs": 64,
+      "connectedP4Free": 26
+    },
+    {
+      "n": 5,
+      "graphs": 1024,
+      "connectedP4Free": 236
+    }
+  ],
+  "posetStats": [
+    {
+      "n": 1,
+      "posets": 1,
+      "spCount": 1,
+      "widthTests": 1,
+      "deleTests": 1,
+      "syndromeTests": 4,
+      "statusOverlapCases": 1,
+      "pinTests": 12,
+      "nearTests": 4
+    },
+    {
+      "n": 2,
+      "posets": 3,
+      "spCount": 3,
+      "widthTests": 3,
+      "deleTests": 3,
+      "syndromeTests": 48,
+      "statusOverlapCases": 30,
+      "pinTests": 400,
+      "nearTests": 48
+    },
+    {
+      "n": 3,
+      "posets": 19,
+      "spCount": 19,
+      "widthTests": 19,
+      "deleTests": 19,
+      "syndromeTests": 1216,
+      "statusOverlapCases": 1144,
+      "pinTests": 20800,
+      "nearTests": 1216
+    },
+    {
+      "n": 4,
+      "posets": 219,
+      "spCount": 195,
+      "widthTests": 219,
+      "deleTests": 219,
+      "syndromeTests": 56064,
+      "statusOverlapCases": 55200,
+      "pinTests": 1647360,
+      "nearTests": 56064
+    },
+    {
+      "n": 5,
+      "posets": 4231,
+      "spCount": 2791,
+      "widthTests": 4231,
+      "deleTests": 4231,
+      "syndromeTests": 0,
+      "statusOverlapCases": 0,
+      "pinTests": 0,
+      "nearTests": 0
+    }
+  ],
+  "examples": [
+    {
+      "type": "ordinal N blocks",
+      "m": 1,
+      "n": 4,
+      "w": 4,
+      "deletion": 1
+    },
+    {
+      "type": "ordinal N blocks",
+      "m": 2,
+      "n": 8,
+      "w": 4,
+      "deletion": 2
+    },
+    {
+      "type": "ordinal N blocks",
+      "m": 3,
+      "n": 12,
+      "w": 4,
+      "deletion": 3
+    },
+    {
+      "type": "alternating path",
+      "n": 4,
+      "w": 4,
+      "deletion": 1
+    },
+    {
+      "type": "alternating path",
+      "n": 5,
+      "w": 5,
+      "deletion": 1
+    },
+    {
+      "type": "alternating path",
+      "n": 6,
+      "w": 6,
+      "deletion": 1
+    },
+    {
+      "type": "alternating path",
+      "n": 7,
+      "w": 7,
+      "deletion": 1
+    },
+    {
+      "type": "alternating path",
+      "n": 8,
+      "w": 8,
+      "deletion": 2
+    }
+  ],
+  "bad": [],
+  "badCount": 0
+}
