@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	951f39bbfc8adfad92ccb5f5f42aa69913af4974749f3659b757290f2d400a35	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	39d66e34dd6731e66fe9e6e2799ec1fd9d3a41e5b86cc507740325f602d277f2	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -955,6 +955,12 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	95
 1930	笔记	notes/1930_subpower_many_measured_chord_gaps_recover_a_whole_layer.md	每一层的全部弦高只要亚幂个公共实数，逐项重建误差远小于层下端	1926,1928,1929,1931,1435	-	cbaf2ce459e958a0aabe62fb3be42597f9add83dbeb6012d77b95a055d458c94	-	-
 1931	笔记	notes/1931_a_power_cost_for_using_only_a_few_addresses_per_point.md	每点只读几个输入时，所需的公共表有一个额外幂次	1435,373,1929,1932	-	0e622b6afdce81ce280f329580446ffe30efb83ee8c1c950676c87af3374bdef	-	-
 1932	笔记	notes/1932_the_number_of_interpolation_rounds_up_to_an_additive_constant.md	种子预算为行长的略高一次幂时，所需轮数精确到加法常数	1929,1931,424,1928	-	25b2a625ea361d4a8331a448471f215399284d3b1a7cbbdae2d371c4b7559a02	-	-
+1933	笔记	notes/1933_two_neighbor_generation_from_groups_below_two_thirds.md	给点分组再作连线求交，少于点数的三分之二次方组就能从常数组扩张	1893,1934,1935	-	dbbed9e9d4aa73f5bfeabb2bf0543fdb9f43226fe30fa40434067a57a29e5d06	-	-
+1934	笔记	notes/1934_a_sharp_group_threshold_on_an_integer_incidence_graph.md	三分之二的分组门槛在真实平面点线图上已经最优	1933,1709,397	-	7927c034e7c0337b4a5e1eb5a52db8498f72c4dfc3550229255f6eae05dce490	-	-
+1935	笔记	notes/1935_quadratically_many_common_groups_and_a_cube_root_per_center.md	一般实坐标的早段需要平方数量的公共参数组，逐行至少需要立方根数量	1894,1901,1933,1936,1897	-	fea136d9f323cd72b75cbd26affa93bc125538e41051d4a29d9a1ec41ca7ee4b	-	-
+1936	笔记	notes/1936_joint_short_relations_on_free_coordinates_along_a_tree.md	沿树逐边选自由坐标，整组读数也避开逐次改写的方程	1896,1901,1935,1937	-	43a491459e5ed48a358f5335cf8d12f25660fb3091ca70554488c2ee1575b0c3	-	-
+1937	笔记	notes/1937_a_matching_criterion_for_coordinate_choices_on_rooted_trees.md	树上任选坐标的完整判据，三步路允许同时给出两端坐标	1936,1919	-	957c9b722eb360e39a5d3f1ea26427533e3b5eab80723756779c4e0521440820	-	-
+1938	笔记	notes/1938_coordinate_selections_on_forests_and_both_ends_of_many_paths.md	无根森林的坐标条件，包含任意多条路径的两个端点	1936,1937,1919	-	5af466bac7d7b7bc3ee9ba6e0263519c14f384eb15ede57451c5e271eee874a4	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1311,4 +1317,5 @@ projection_growth_and_stopped_readouts.py	复算	experiments/handbook_20261223/p
 thin_cells_terminal_projections_and_path_information.py	复算	experiments/handbook_20261223/thin_cells_terminal_projections_and_path_information.py	1916–1920 细长格、拆点谱投影、删边后的候选和联合消息的截断信息量	1916,1917,1918,1919,1920	-	3ed45b30b338098f26ea12314fc0ec4912dd22813e63872355a4c88e058892b6	experiments/handbook_20261223/全量复算.txt#L1407-L1410	e0bfcfa9b162f124990194a97eae597adbe5c3f69058844a24fb54e96679c701
 projected_velocities_and_slopes_on_stopped_rows.py	复算	experiments/handbook_20261223/projected_velocities_and_slopes_on_stopped_rows.py	1921–1925 投影参数求导、跨段斜率、伸缩因子的逐轮乘法和横向分档合并	1921,1922,1923,1924,1925	-	319b6999c7a4b114a4faf617b175f6ac64cca79ad024b21cab585ec3aed0a0a9	experiments/handbook_20261223/全量复算.txt#L1412-L1416	42b28fdae9ba54327c61cf3bac3496cc6539c2bc541a65a8ddc6477c5336abed
 layer_readings_interpolation_masks_and_address_sampling.py	复算	experiments/handbook_20261223/layer_readings_interpolation_masks_and_address_sampling.py	1926–1932 整数和与体积、部分指定的树、弦高恢复、保留地址和轮数	1926,1927,1928,1929,1930,1931,1932	-	ba46fd7a88d56f396ce37cb51473144641b51310e090f3a771b248f65db626cf	experiments/handbook_20261223/全量复算.txt#L1418-L1421	8a4ee5d4a06f1f2c3901f0a08110a329800b06f44f395a373dbf188f5634a7e5
+grouped_closures_and_coordinate_assignments.py	复算	experiments/handbook_20261223/grouped_closures_and_coordinate_assignments.py	1933–1938 组对重数、格点合并、参数组门槛及小树的整数雅可比秩	1933,1934,1935,1936,1937,1938	-	4ee27d9d36e8ffed9cd8da47dd5b957e9dd8182664b14fe4a6476c40c64bd69f	experiments/handbook_20261223/全量复算.txt#L1423-L1428	93ca0fe6bf7e426cb5dafd55ba8339bc109a5265c53528b25186bad71bd499d3
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
