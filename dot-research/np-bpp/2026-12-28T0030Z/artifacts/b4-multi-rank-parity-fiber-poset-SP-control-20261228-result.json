@@ -1,0 +1,87 @@
+{
+  "posetStats": [
+    {
+      "n": 1,
+      "posets": 1,
+      "structured": 1,
+      "genericTests": 4,
+      "spTests": 4,
+      "pinTests": 12,
+      "nonstructuredTests": 0
+    },
+    {
+      "n": 2,
+      "posets": 3,
+      "structured": 3,
+      "genericTests": 48,
+      "spTests": 48,
+      "pinTests": 432,
+      "nonstructuredTests": 0
+    },
+    {
+      "n": 3,
+      "posets": 19,
+      "structured": 19,
+      "genericTests": 1216,
+      "spTests": 1216,
+      "pinTests": 23104,
+      "nonstructuredTests": 0
+    },
+    {
+      "n": 4,
+      "posets": 219,
+      "structured": 195,
+      "genericTests": 56064,
+      "spTests": 49920,
+      "pinTests": 1647360,
+      "nonstructuredTests": 6144
+    }
+  ],
+  "hardStats": [
+    {
+      "n": 1,
+      "domains": 3,
+      "labelsCount": 12,
+      "menuTests": 36,
+      "fibers": 48,
+      "nonempty": 15,
+      "bijunctive": 15
+    },
+    {
+      "n": 2,
+      "domains": 15,
+      "labelsCount": 240,
+      "menuTests": 2160,
+      "fibers": 960,
+      "nonempty": 423,
+      "bijunctive": 423
+    },
+    {
+      "n": 3,
+      "domains": 165,
+      "labelsCount": 10560,
+      "menuTests": 200640,
+      "fibers": 42240,
+      "nonempty": 25719,
+      "bijunctive": 25545
+    }
+  ],
+  "cliqueCases": 4096,
+  "cliqueYes": 2397,
+  "joint": {
+    "rows": [
+      15,
+      51,
+      63
+    ],
+    "individual2CNF": [
+      false,
+      false,
+      false
+    ],
+    "joint2CNF": true,
+    "jointCount": 8,
+    "allPairsEqual": true
+  },
+  "bad": []
+}
