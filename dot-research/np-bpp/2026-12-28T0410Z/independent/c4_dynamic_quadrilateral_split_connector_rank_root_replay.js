@@ -1,0 +1,5 @@
+function diag(H){
+let n=4*H,p=(i,s)=>1n<<BigInt(4*i+s),split=[p(0,0)^p(0,1),p(H-1,2)^p(H-1,3)],links=[],eq=[];for(let i=0;i<H-1;i++)split.push(p(i,2)^p(i,3)^p(i+1,0)^p(i+1,1));for(let i=0;i<H;i++){links.push(p(i,0)^p(i,2),p(i,1)^p(i,3));eq.push(p(i,0)^p(i,1),p(i,0)^p(i,2),p(i,0)^p(i,3))}
+function rank(a){let P=new Map;for(let x of a){while(x){let j=x.toString(2).length-1;if(P.has(j))x^=P.get(j);else{P.set(j,x);break}}}return P.size}
+let r0=rank(split),r1=rank(split.concat(links)),r2=rank(split.concat(eq)),r3=rank(split.concat(links,eq));let rmin=Infinity;for(let i=0;i<links.length;i++)rmin=Math.min(rmin,rank(split.concat(links.filter((_,j)=>j!==i))));if(r1!==r2||r2!==r3||r2-r0!==2*H-1||n-r0!==3*H-1||n-r1!==H)throw Error("rank");return {H,ports:n,splitDim:n-r0,restoredDim:n-r1,missingRank:r2-r0,linkCount:links.length,minRankAfterOneDropped:rmin-r0}}
+console.log(JSON.stringify([3,4,5,8,16].map(diag),null,2));
