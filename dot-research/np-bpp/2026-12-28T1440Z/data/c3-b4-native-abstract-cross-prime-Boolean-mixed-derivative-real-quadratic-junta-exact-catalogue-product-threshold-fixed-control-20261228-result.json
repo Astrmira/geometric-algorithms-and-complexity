@@ -1,0 +1,91 @@
+{
+  "scope": "fixed abstract Boolean cubes only",
+  "cases": 65814,
+  "tests": 263256,
+  "records": [
+    {
+      "d": 0,
+      "realQuad": 2,
+      "crossQuad": 2,
+      "fullRelevantQuad": 2,
+      "realDegreeHistogram": [
+        2
+      ]
+    },
+    {
+      "d": 1,
+      "realQuad": 4,
+      "crossQuad": 4,
+      "fullRelevantQuad": 2,
+      "realDegreeHistogram": [
+        2,
+        2
+      ]
+    },
+    {
+      "d": 2,
+      "realQuad": 16,
+      "crossQuad": 16,
+      "fullRelevantQuad": 10,
+      "realDegreeHistogram": [
+        2,
+        4,
+        10
+      ]
+    },
+    {
+      "d": 3,
+      "realQuad": 70,
+      "crossQuad": 70,
+      "fullRelevantQuad": 32,
+      "realDegreeHistogram": [
+        2,
+        6,
+        62,
+        186
+      ]
+    },
+    {
+      "d": 4,
+      "realQuad": 222,
+      "crossQuad": 222,
+      "fullRelevantQuad": 24,
+      "realDegreeHistogram": [
+        2,
+        8,
+        212,
+        12648,
+        52666
+      ]
+    }
+  ],
+  "exactRelevantQuadraticCounts": [
+    2,
+    2,
+    10,
+    32,
+    24
+  ],
+  "strictBelowProductThreshold": 240,
+  "firstStrict": {
+    "d": 4,
+    "t": 1641,
+    "fullCoefficient": 6
+  },
+  "explicitStrict": {
+    "truth": 1641,
+    "selected": [
+      0,
+      3,
+      5,
+      6,
+      9,
+      10
+    ],
+    "realDegree": 4,
+    "degree2": 3,
+    "degree3": 3,
+    "fullRealCoefficient": 6
+  },
+  "status": "all exact checks passed"
+}

@@ -1,0 +1,51 @@
+# Expander edge-slack carrier: strict boundary for actual conditional-component rank/pin/paid comparators
+
+NAV, 2026-12-28. Concise method-boundary addendum. This deliberately reuses the earlier actual positive expander edge-slack carrier of the normal locality/regularity and C3's paid Maurey component obstruction (same source family, not a new carrier or algorithm lower bound). The new check concerns the exact CONDITIONAL nonlinear interaction graph of the preceding mixed-log bucket, joint rank-spreading LP and recursive transfer comparators. In particular pinning a slack direction does not disconnect its two unpinned axes in the all-observed-fiber interaction graph, even for arbitrary virtual pin subspaces. Easy YES only.
+
+## 1. Actual logical and canonical chart counts
+
+Take any supplied sequence of connected simple Δ-regular graphs G on n vertices with fixed edge-expansion γ>0, i.e. every vertex set U with |U|≤n/2 has at least γ|U| crossing edges. This is a measured use of the earlier verified expander carrier family; one may take a standard bounded-degree expanding family under its actual verified assumptions. No graph sampling or raw stock is done here.
+
+For every vertex v introduce its distinct actual logical bit x_v, and for each original undirected edge e={u,v} one private distinct slack s_e. Take the positive row (x_u,x_v,s_e). All rows proper and distinct (simple graph and unique slack), logical incidence connected, all labels occur. Put m=|E(G)|=Δ n/2. Logical row count R=m, variable count V=n+m, and full logical matrix row rank m over both R and GF(2), since every row has its own private slack pivot. Its canonical odd chart is
+
+s_e = 1+x_u+x_v  over GF(2),
+
+with the independent n state/axis bits x_v. Thus actual linear normal labels of x_v are independent axes ell_v, and slack's normal is ell_u+ell_v (affine offset 1). All these nonzero normals distinct on this simple graph (unique unordered endpoints, pair sum not singleton). There are no extra logical odd constraints. True exact-one target all x_v=0, all s_e=1 exists.
+
+Apply the previously verified positive occurrence-cloud 21-fold proper connected cubic physical compiler and its canonical private split (1−logical bit,0), preserving exact existence/projecting logical targets as proved there. Physical N_0=21m, each nontrivial logical edge scope has exactly three original payload owner rows, and other canonical cloud rows are identically exact on the literal represented logical bits. The canonical physical odd chart after the stipulated canonical choices has the stated independent axis/edge-sum normal dictionary by the compiler proof. Thus the actual nontrivial hard factor bank is exactly the linked edge triples, proper distinct physical scopes with their measured grouped owner multiplicities. This is NOT arbitrary blind raw recognition; the earlier accepted exact-GF(2)-rank repeated high-girth cover theorem transfers the same verified canonical chart and grouped scope multiplicities only if its cover/type reconstruction conditions hold, scaling N and owner weights uniformly. No new raw lift or arbitrary highgirth existence claim.
+
+## 2. Exact conditional edge survival for arbitrary virtual pin span
+
+Let H be ANY binary subspace of the actual canonical normal phase space, rank k, possibly generated entirely by virtual directions rather than actual material readouts. In the preceding fixed-bank conditional graph comparator, pin all actual labels whose normals lie in H, keeping original label IDs otherwise. Let S be the set of original vertices v with ell_v∈H. Because these actual axis normals are independent, |S|≤k. Pay any p distinct whole original edge factors (physical count P=3p), ignoring them structurally as stipulated.
+
+Consider an unpaid original edge e={u,v} with both u,v outside S. Both actual endpoint label IDs remain in the original conditional graph.
+
+If the slack normal ell_u+ell_v is outside H, no label of this three-coordinate factor is pinned. Its actual hard relation is the count-one set {100,010,001} in actual selected-bit coordinates (offsets already known). The two endpoint labels have both values and they cannot both be selected. In particular the corresponding positive categorical support polynomial has mixed log numerator for their selected-category variables nonzero: at the all-ones point the mixed derivative P_ij=0, both first derivatives strictly positive, so P P_ij−P_iP_j<0. Thus the exact polynomial interaction graph has the DIRECT axis edge uv, not merely some possible path. The same argument works with any positive weighted witness coefficients if recording additive costs.
+
+If instead ell_u+ell_v∈H, the slack's actual label is conditioned. Its observed local fiber s_e=0 consists of the two endpoint states (1,0),(0,1), both coordinates varying and no (1,1); precisely the same mixed-derivative observation gives the direct uv interaction edge in that fiber. (The other observed s_e=1 fiber is the singleton endpoints both0.) The canonical all-observed-fiber union graph therefore RETAINS uv. In particular one cannot infer absence of axis coupling merely from pinning a virtual direction equal to their sum. This is the exact local fiber comparator; a globally impossible pin profile may be irrelevant to a branch-specific stronger simplification, which is a different comparator.
+
+Therefore, for arbitrary H, the union of conditional interaction graphs of retained original factors contains on its unpinned original axis IDs the actual original graph G after deleting S's vertices and p paid edges. All these statements use actual table coordinate IDs and observed conditional profiles, as in the bucket/separator/LP proofs. No inference about numerical coefficient smallness.
+
+A related observation if one also performs only honest quotient-normal alias identification in one fixed affine H phase branch: contract all unpinned axis vertices with the same nonzero quotient normal (offsets retained as signs). For any surviving original graph edge between DISTINCT such quotient classes, its two nonzero quotient endpoint normals differ, hence their sum is a third distinct nonzero normal. The row's quotient parity table has the four possible local affine phase patterns, of which its count-one table allows exactly three, all labels varying. It is irreducible across the three quotient label IDs (any split of three variables has a varying binary singleton, forcing even product support size, contradicting cardinality three). In particular it connects the two endpoint classes in the retained per-original-row interaction graph. Edges within one quotient class can be contracted/removed without losing connectivity of the contracted original axis graph. This verifies that rank of the giant span below is not an artifact of counting many duplicate quotient labels. However the fixed-bank comparator does NOT optimize arbitrary additional merging/intersection of DIFFERENT owner tables, deriving new target pins, or other dynamic global simplification: the fixed-ID proof suffices for that comparator, and the per-original-row quotient observation is scoped separately.
+
+## 3. Giant component and rank lower bound
+
+The residual original axis graph has at least n−k vertices. The removal of S can destroy at most Δ k original edge incidences as counted by distinct original edges (a conservative upper bound), and at most p additional edge factors were paid. Suppose k≤n/4 and
+
+Δ k+p < γ n/4.
+
+Then the residual axis graph has a connected component containing at least n/2 ORIGINAL axis vertices. For if every connected component had size<n/2, choose a union U of residual components with n/4≤|U|≤n/2: take any component already of that range, or else greedily accumulate components of sizes<n/4 until reaching n/4 (at least 3n/4 residual vertices exist, and the final sum then below n/2). No surviving edge crosses U to another residual component. All original crossing edges therefore went to S or were paid, count≤Δ k+p. But original expansion requires ≥γ|U|≥γ n/4, contradiction.
+
+The exact conditional active graph contains this original giant's axis vertices in one common component by Section 2. Their ORIGINAL axes are independent, so its ambient span rank is at least n/2. Its actual quotient normal rank modulo H is at least
+
+dim span of giant axes − dim H ≥ n/2−k.
+
+This bound remains true after merely identifying identical quotient normal labels: the span of their image vectors is unchanged, and the contracted original graph is connected in the separately scoped per-original-row observation of Section 2. It is actual GF(2) rank, not the number of surviving distinct physical material IDs. For the stronger neighborhood occurrence-rank comparator, the ambient neighborhood span also contains the giant's axes and hence has rank at least n/2.
+
+Consequently any proposed fixed-bank comparator with quotient component rank r<n/2−k cannot satisfy both k≤n/4 and Δ k+p<γ n/4; if k=o(n), it must pay p≥γ n/4−Δ k original edge groups. In actual physical rows this yields
+
+P/N_0 = 3p/(21m) ≥ γ/(14Δ) − 2k/(7n)
+
+using m=Δ n/2. Uniform width repeated physical scope multiplicity scales both numerator and denominator in the conditional accepted lift case. Thus for k,r polylogarithmic (as n grows, or a polynomial-size inherited lift scale) and any fixed sufficiently small paid fraction below this positive constant, these newly developed joint pin/paid low-rank and neighborhood recursive-comparator routes need not have a favorable comparator, even on a connected actual EASY YES family.
+
+This is an honest limitation of the precise conditional-interaction/owner-deletion rank comparators, overlapping the earlier expander method boundaries on the same source family. It is not a lower bound on all actual algorithms, not evidence against NP inclusions, not a claim that hard target functions require such a partition, and not a prohibition on different global affine/nonlinear simplification, matching, canonical solution or other methods. The family has the explicit exact all-zero-state target. No raw rerun or newly sampled stock.

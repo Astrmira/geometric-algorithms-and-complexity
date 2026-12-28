@@ -1,0 +1,284 @@
+{
+  "cases": [
+    {
+      "name": "four-cycle deficiency",
+      "n": 4,
+      "r": 3,
+      "initial": {
+        "status": "INCOMPLETE",
+        "n": 4,
+        "r": 3,
+        "triangles": 0,
+        "relationRank": 0,
+        "deficiency": 1
+      },
+      "expectedMinimum": 1,
+      "exactAllSpaces": {
+        "rank0Good": 0,
+        "rank1Total": 7,
+        "rank1Good": 7,
+        "rank2Total": 7,
+        "rank2Good": 7
+      },
+      "budgets": [
+        {
+          "budget": 0,
+          "success": false,
+          "visits": 1,
+          "byStatus": {
+            "INCOMPLETE": 1
+          },
+          "maxCandidates": 0,
+          "solution": null
+        },
+        {
+          "budget": 1,
+          "success": true,
+          "visits": 2,
+          "byStatus": {
+            "INCOMPLETE": 1,
+            "GOOD": 1
+          },
+          "maxCandidates": 7,
+          "solution": {
+            "W": [
+              1
+            ],
+            "steps": [
+              {
+                "status": "INCOMPLETE",
+                "n": 4,
+                "r": 3,
+                "triangles": 0,
+                "relationRank": 0,
+                "deficiency": 1,
+                "pin": 1,
+                "candidateCount": 7
+              },
+              {
+                "status": "GOOD",
+                "n": 3,
+                "r": 2,
+                "triangles": 1,
+                "relationRank": 1
+              }
+            ],
+            "final": [
+              2,
+              4,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "K4 cycle",
+      "n": 6,
+      "r": 3,
+      "initial": {
+        "status": "CYCLE",
+        "n": 6,
+        "r": 3,
+        "triangles": 4,
+        "relationRank": 3,
+        "S": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "cycleFactorCount": 3
+      },
+      "expectedMinimum": 1,
+      "exactAllSpaces": {
+        "rank0Good": 0,
+        "rank1Total": 7,
+        "rank1Good": 7,
+        "rank2Total": 7,
+        "rank2Good": 7
+      },
+      "budgets": [
+        {
+          "budget": 0,
+          "success": false,
+          "visits": 1,
+          "byStatus": {
+            "CYCLE": 1
+          },
+          "maxCandidates": 0,
+          "solution": null
+        },
+        {
+          "budget": 1,
+          "success": true,
+          "visits": 2,
+          "byStatus": {
+            "CYCLE": 1,
+            "GOOD": 1
+          },
+          "maxCandidates": 7,
+          "solution": {
+            "W": [
+              1
+            ],
+            "steps": [
+              {
+                "status": "CYCLE",
+                "n": 6,
+                "r": 3,
+                "triangles": 4,
+                "relationRank": 3,
+                "S": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "cycleFactorCount": 3,
+                "pin": 1,
+                "candidateCount": 7
+              },
+              {
+                "status": "GOOD",
+                "n": 3,
+                "r": 2,
+                "triangles": 1,
+                "relationRank": 1
+              }
+            ],
+            "final": [
+              2,
+              4,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "shared affine coset 2,2",
+      "n": 20,
+      "r": 6,
+      "initial": {
+        "status": "CYCLE",
+        "n": 20,
+        "r": 6,
+        "triangles": 24,
+        "relationRank": 14,
+        "S": [
+          1,
+          2,
+          8,
+          9,
+          10,
+          11
+        ],
+        "cycleFactorCount": 3
+      },
+      "expectedMinimum": 2,
+      "exactAllSpaces": {
+        "rank0Good": 0,
+        "rank1Total": 63,
+        "rank1Good": 0,
+        "rank2Total": 651,
+        "rank2Good": 1
+      },
+      "budgets": [
+        {
+          "budget": 0,
+          "success": false,
+          "visits": 1,
+          "byStatus": {
+            "CYCLE": 1
+          },
+          "maxCandidates": 0,
+          "solution": null
+        },
+        {
+          "budget": 1,
+          "success": false,
+          "visits": 4,
+          "byStatus": {
+            "CYCLE": 4
+          },
+          "maxCandidates": 7,
+          "solution": null
+        },
+        {
+          "budget": 2,
+          "success": true,
+          "visits": 3,
+          "byStatus": {
+            "CYCLE": 2,
+            "GOOD": 1
+          },
+          "maxCandidates": 7,
+          "solution": {
+            "W": [
+              1,
+              2
+            ],
+            "steps": [
+              {
+                "status": "CYCLE",
+                "n": 20,
+                "r": 6,
+                "triangles": 24,
+                "relationRank": 14,
+                "S": [
+                  1,
+                  2,
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "cycleFactorCount": 3,
+                "pin": 1,
+                "candidateCount": 7
+              },
+              {
+                "status": "CYCLE",
+                "n": 11,
+                "r": 5,
+                "triangles": 8,
+                "relationRank": 6,
+                "S": [
+                  2,
+                  4,
+                  8,
+                  10,
+                  12,
+                  14
+                ],
+                "cycleFactorCount": 3,
+                "pin": 2,
+                "candidateCount": 7
+              },
+              {
+                "status": "GOOD",
+                "n": 6,
+                "r": 4,
+                "triangles": 2,
+                "relationRank": 2
+              }
+            ],
+            "final": [
+              4,
+              8,
+              12,
+              16,
+              32,
+              48
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
