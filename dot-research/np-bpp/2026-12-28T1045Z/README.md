@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 10:45 UTC
+
+Conditional B2 structural mathematics: blind odd prime-power deck extraction without p-valuation saturation using Frobenius root counts and actual automorphism constraints; amplitude-independent grouped quadratic row-risk acquisition and root exact replay; joint unknown-dictionary paid mass method boundaries (full pair and canonical simplex); actual cyclic Latin exact discrepancy/nearest-six-cube formula and verified pair-balanced graphic chart aggregation with coarsest weighted twin partition; real-face GF2 discrepancy affine rank exact restoration and strict parity4 phase control. All are scoped measurable structures; no universal comparator, general solver lower bound or NP inclusion claimed.
