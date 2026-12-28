@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 07:55 UTC
+
+Fourteen evidence files. C3 weighted Ward integer arithmetic motif dual and strict high-rank PG chain; C4 monotone mass/TV potential conditional shrink; C7 true legal-to-odd and direct bipartite expander near-to-exact repair (C3 independent PASS); Graph robust real patch repair, relabel-invariant signed triple parser and exact root metric inference, with own fixed script/result and root independent raw row-only rational RREF: anchors 0,2,14,26,38,50,62,74, det1 E8 Gram, all norms and pairings verified; NAV mechanical basis-support mincut; B4 four-normal geometric inverse and smoothed Gaussian CE (C3 independent PASS, root finite grid replay exact N12/24 D0). Actual scoped criteria; no universal NP inclusion.
