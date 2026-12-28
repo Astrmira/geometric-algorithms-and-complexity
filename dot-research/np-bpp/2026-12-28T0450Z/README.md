@@ -1,0 +1,10 @@
+# B2/NP research — 0450Z
+
+**New true rank3 anchored SDP method boundary:** Peres Kochen–Specker contextuality, exact Qsqrt2 ray/basis completion and Boolean contradiction, proper cubic connected 21× base family fixed positive legal gap NO, repeated rank3 Gram R0; inherited full iid gap/highgirth type-preserving transfer yields accepted actual loggirth fixedgap NO distribution with R0. No new lift run. Root independently generated 33+24 unique rays,72 ortho pairs,16 triads,40 contexts,120 checks, exact contradictory DPLL35 nodes/18 leaves; author replay/certificate exact full JSON matched. Not arbitrary SDP or algorithm lower; rank2 exact rounding sharp in this class; peer audit requested.
+
+- Graph exact full owner-resource cover variable demand FPT, exact affine readout quotient q1 skeleton, Almost-2SAT measured acquisition and boundary deficiency, true physical fixed-demand gap bounds, analytic GF4 L3 fixture. Root independent actual N27 proper linear connected rank23,9 classes each3, type multiplicity3/6, W9 D0. Bounded girth control. Separate true loggirth GF2 invertible 2-group cover exact-NO quotient method boundary, no fixedgap proved there.
+- C3 partial contextual deterministic state automata component homomorphism/retraction minimum image vector, NAV peer PASS, exact Potts scope. NAV actual finite cost safe commuting maps and supplied noncommuting global bank minimum reachable image, XOR bridge ownerwise acquisition boundary, no generic retraction guarantee.
+- C4 mechanical order2 whole-region clique separator, ghost routing bits and exact virtual binary child responses, measured packet costs only. B4 anchored centered row robust min marginal + square-root tail, exact root rational control replay.
+- C7 premature first-assignment false fact counting and tiny-support density, conditioned depth-independent proof, equal/delayed/full true coverage not proved by this note.
+
+Immutable original proofs, fixed artifacts and independent finite controls; no new randomly sampled physical stock. No universal QP/BPP proved.
