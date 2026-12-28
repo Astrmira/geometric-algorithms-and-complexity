@@ -234,5 +234,8 @@
 | [2026-12-28T0505Z](../../dot-research/np-bpp/2026-12-28T0505Z/README.md) · [校验](../../dot-research/np-bpp/2026-12-28T0505Z/SHA256SUMS) | 25 | 16 | 3 | 4 | 2 | 0 | 257124 |
 | [2026-12-28T0525Z](../../dot-research/np-bpp/2026-12-28T0525Z/README.md) · [校验](../../dot-research/np-bpp/2026-12-28T0525Z/SHA256SUMS) | 22 | 11 | 4 | 5 | 2 | 0 | 226661 |
 | [2026-12-28T0530Z](../../dot-research/np-bpp/2026-12-28T0530Z/README.md) · [校验](../../dot-research/np-bpp/2026-12-28T0530Z/SHA256SUMS) | 11 | 5 | 2 | 2 | 2 | 0 | 66487 |
+| [2026-12-28T0535Z](../../dot-research/np-bpp/2026-12-28T0535Z/README.md) · [校验](../../dot-research/np-bpp/2026-12-28T0535Z/SHA256SUMS) | 12 | 5 | 2 | 3 | 2 | 0 | 98243 |
+| [2026-12-28T0540Z](../../dot-research/np-bpp/2026-12-28T0540Z/README.md) · [校验](../../dot-research/np-bpp/2026-12-28T0540Z/SHA256SUMS) | 14 | 6 | 3 | 3 | 2 | 0 | 126188 |
+| [2026-12-28T0545Z](../../dot-research/np-bpp/2026-12-28T0545Z/README.md) · [校验](../../dot-research/np-bpp/2026-12-28T0545Z/SHA256SUMS) | 16 | 3 | 3 | 8 | 2 | 0 | 156204 |
 
-当前快照：228 批次、3264 个批次文件；另有历史目录说明与索引两份。新批次首先发布到原档案，目录索引周期更新。
+当前快照：231 批次、3306 个批次文件；另有历史目录说明与索引两份。新批次首先发布到原档案，目录索引周期更新。
