@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 307 批次、4217 个批次文件（另有两份历史索引/说明），约 40.98 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 311 批次、4271 个批次文件（另有两份历史索引/说明），约 41.39 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -345,3 +345,5 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 **11:35–11:50 UTC：** 实际双域秩差与全仿射饱和 Fourier 标签（逻辑有限复算）、受测实际锚点整数格和 TU/双模结构、零风险支持两仿射片分解（固定短围长物理复算）、正交核投影三组锚点盲获取与部分第三组的有理 Krylov 唯一性、带权近图拟阵抽取和稠密二次近似。均为条件结构或有限复算；不构成普适准多项式或 BPP 上界。见 [1135Z](../dot-research/np-bpp/2026-12-28T1135Z/README.md) · [1140Z](../dot-research/np-bpp/2026-12-28T1140Z/README.md) · [1145Z](../dot-research/np-bpp/2026-12-28T1145Z/README.md) · [1150Z](../dot-research/np-bpp/2026-12-28T1150Z/README.md)。
 
 **11:55–12:10 UTC：** TU 三相整数分解、付费材料回填及真实固定间隙 base 对照；普通仿射计数和二次特征计数下的支持集最细分解与对数 guard；最优秩密度抽样、跨域桥接、局部锚点子模切分及层次分区；非正交秩二平面提取、近似正交局部性障碍的逃逸；带权稠密/低宽/条件分隔混合后端。条件与适用范围见各批次。仍无普适 NP 准多项式或 BPP 证明。见 [1155Z](../dot-research/np-bpp/2026-12-28T1155Z/README.md) · [1200Z](../dot-research/np-bpp/2026-12-28T1200Z/README.md) · [1205Z](../dot-research/np-bpp/2026-12-28T1205Z/README.md) · [1210Z](../dot-research/np-bpp/2026-12-28T1210Z/README.md)。
+
+**12:15–12:30 UTC：** 高围长真实关联图的谱非局域化与 ℓ₁ 零空间条件性精确修复、反例 D=2 且 Hamming 距离 N/3；非正交推断轴与局部双值域、分布式可二元化菜单、异构字段秩归属；低度支持回缩、局部算术采样与无任意仿射查询的条件提取；跨域树粘合与任意分组切口、带权高阶多项式和子模强后门。均按证明与条件保留，无普适 NP 准多项式或 BPP 证明。见 [1215Z](../dot-research/np-bpp/2026-12-28T1215Z/README.md) · [1220Z](../dot-research/np-bpp/2026-12-28T1220Z/README.md) · [1225Z](../dot-research/np-bpp/2026-12-28T1225Z/README.md) · [1230Z](../dot-research/np-bpp/2026-12-28T1230Z/README.md)。
