@@ -1,0 +1,13 @@
+let seed=314159265;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n}function perm(n){let a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+let cases=0,pairs=0,blocks=0,rowChecks=0,maxRatio=0;
+for(let g=0;g<180;g++){let k=5+g%25,n=3*k,rows=[],ok=false;for(let attempt=0;attempt<100&&!ok;attempt++){let a=perm(n),b=perm(n),c=perm(n);rows=Array.from({length:n},(_,i)=>[a[i],b[i],c[i]].sort((u,v)=>u-v));ok=rows.every(r=>new Set(r).size===3)&&new Set(rows.map(r=>r.join(","))).size===n}if(!ok)continue;
+let color=[];for(let r=0;r<n;r++){let used=new Set();for(let s=0;s<r;s++)if(rows[r].some(v=>rows[s].includes(v)))used.add(color[s]);let c=0;while(used.has(c))c++;if(c>6)throw Error("greedy color");color.push(c)}
+for(let rep=0;rep<1;rep++){const den=60;let x=Array(n).fill(20);const E=x.reduce((s,z)=>s+z*(den-z),0);function qrow(y,[a,b,c]){return y[a]*y[b]+y[a]*y[c]+y[b]*y[c]}function U(y){return rows.reduce((s,r)=>s+qrow(y,r),0)}
+let U0=U(x);if(2*U0!==3*E)throw Error("energy");let cw=Array(7).fill(0);for(let r=0;r<n;r++)cw[color[r]]+=qrow(x,rows[r]);let C=cw.indexOf(Math.max(...cw));let B=rows.filter((r,i)=>color[i]===C),owner=Array(n).fill(-1);for(let i=0;i<B.length;i++)for(let v of B[i]){if(owner[v]>=0)throw Error("overlap");owner[v]=i}
+function expected(y,start){let s=0;for(let r of rows)for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){let a=r[i],b=r[j];if(owner[a]>=start&&owner[a]===owner[b])continue;s+=y[a]*y[b]}return s}
+let initial=expected(x,0);if(7*initial>6*U0)throw Error("color reduction");
+for(let i=0;i<B.length;i++){let prior=expected(x,i),best=null,bv=Infinity;for(let a of B[i])if(x[a]>0){let y=x.slice();for(let b of B[i])y[b]=a===b?den:0;let ev=expected(y,i+1);if(ev<bv){bv=ev;best=y}}if(!best||bv>prior)throw Error("CE");x=best;blocks++}
+if(7*U(x)>6*U0)throw Error("block bound");
+for(;;){let a=x.findIndex(z=>z>0&&z<den);if(a<0)break;let b=x.findIndex((z,i)=>i!==a&&z>0&&z<den);if(b<0)throw Error("sum");let lo=Math.max(-x[a],x[b]-den),hi=Math.min(den-x[a],x[b]),A=x.slice(),D=x.slice();A[a]+=lo;A[b]-=lo;D[a]+=hi;D[b]-=hi;let old=U(x);x=U(A)<=U(D)?A:D;if(U(x)>old)throw Error("increase");pairs++}
+let cnt=[0,0,0,0];for(let r of rows){cnt[r.reduce((s,z)=>s+x[z]/den,0)]++;rowChecks++}let D=cnt[0]+cnt[2]+cnt[3];if(x.reduce((s,z)=>s+z,0)!==k*den||7*D*den*den>18*E)throw Error("bad");if(E)maxRatio=Math.max(maxRatio,D*den*den/E);cases++}}
+console.log({cases,pairs,blocks,rowChecks,maxRatio,scope:"exact rational random cubic logical uniform feasible controls, measured 7-color only"});
