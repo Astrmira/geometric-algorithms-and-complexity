@@ -179,7 +179,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "curvature_products_and_anchor_budgets",
          "slope_origins_and_physical_derivatives",
          "sumsets_and_inserted_rows",
-         "reassigned_anchor_columns")
+         "reassigned_anchor_columns",
+         "log_cones_and_ordered_derivatives")
 
 
 def main():

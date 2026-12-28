@@ -111,6 +111,8 @@ On a table extracted at the endpoint, [Note 1833](../../notes/1833_normalized_la
 
 ## Higher dimensions
 
+**Logarithmic differentials and a common center.** [2009](../../notes/2009_bounded_logarithmic_differentials_recover_one_scale_from_others.md#english) allows a bounded logarithmic contribution from previously read values. [2010](../../notes/2010_reading_cones_control_the_differentials_of_all_tests.md#english) and [2011](../../notes/2011_differentiating_both_endpoints_with_a_variable_elimination_matrix.md#english) allow the elimination matrix to vary. [2012](../../notes/2012_large_independent_variations_after_fixing_one_row_of_the_elimination_matrix.md#english) gives a necessary condition after fixing only one row. Joint affinity at both endpoints in [2013](../../notes/2013_a_common_center_when_both_endpoints_are_affine_in_the_unknowns.md#english) removes all moving parameters from the last code. [2014](../../notes/2014_a_common_vector_estimate_in_a_preselected_basis_by_ordered_derivatives.md#english) controls every linear form of a rational vector in a common preselected basis by ordered derivatives up to the output dimension. These local statements leave the general bound below unchanged.
+
 **Reassigning columns at fixed anchors.** For fixed $d\ge30$ and every $\alpha>0$, [2008](../../notes/2008_a_general_dimension_minus_three_upper_exponent_from_dimension_thirty.md#english) gives
 $$
               f_d(R)=O_{d,\alpha}\big(R^{d-\lfloor(d+21)/17\rfloor+\alpha}\big).
