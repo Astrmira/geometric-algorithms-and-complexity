@@ -94,6 +94,8 @@ $$
 
 ### 平面之外与特殊输入
 
+**从第 42 维起的改进。** [2006](../../../notes/2006_one_more_unit_off_the_upper_exponent_for_every_twenty_five_dimensions.md#main) 对固定 $k\ge3,\ d\ge25k-33$ 得到 $f_d(R)\le R^{d-k+o(1)}$。先看 [2004](../../../notes/2004_additive_relations_between_products_of_projected_rows.md#main) 的二和关系及 [2005](../../../notes/2005_the_unread_ratio_separates_a_gap_or_adds_independent_rows.md#count) 的共线情形。
+
 **适用维数更新。** [2003](../../../notes/2003_a_general_dimension_minus_three_upper_exponent_from_dimension_sixty_one.md#main) 使 $k\ge3$ 所需的维数降为 $d\ge37k-50$，例如第 61 维的上界主幂至多 58。[2001](../../../notes/2001_one_derivative_constraint_with_an_unknown_common_slope_offset.md#main) 和 [2002](../../../notes/2002_a_projected_representative_supplies_the_origin_for_the_slopes.md#main) 说明怎样去掉方向参数。
 
 **固定比例上界的推导从 [2000](../../../notes/2000_subtracting_a_fixed_fraction_of_the_dimension_in_a_general_weak_net_upper_exponent.md#main) 开始。** 每个 $k\ge3$ 在 $d\ge37k-5$ 维均给出 $f_d(R)\le R^{d-k+o(1)}$。参看 [1996](../../../notes/1996_a_dimension_bound_for_products_from_the_curvature.md#rank) 的乘积秩计数、[1997](../../../notes/1997_placing_anchors_when_curvature_and_coordinate_orders_disagree.md#one-sided) 的单侧插值和 [1999](../../../notes/1999_removing_code_coordinates_paid_for_by_anchor_values.md#code) 的编码维数。仍须缩小与下界的差距。

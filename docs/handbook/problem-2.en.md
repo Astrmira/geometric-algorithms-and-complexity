@@ -111,6 +111,12 @@ On a table extracted at the endpoint, [Note 1833](../../notes/1833_normalized_la
 
 ## Higher dimensions
 
+**One more unit per 25 dimensions.** For fixed $d\ge42$ and any $\alpha>0$, [2006](../../notes/2006_one_more_unit_off_the_upper_exponent_for_every_twenty_five_dimensions.md#english) gives
+$$
+              f_d(R)=O_{d,\alpha}\big(R^{d-\lfloor(d+33)/25\rfloor+\alpha}\big).
+$$
+[2004](../../notes/2004_additive_relations_between_products_of_projected_rows.md#english) turns product comparisons into additive relations among rational vectors and counts edge midpoints in a triangulation. For collinear vectors [2005](../../notes/2005_the_unread_ratio_separates_a_gap_or_adds_independent_rows.md#english) uses the unread ratio to insert a row or counts projected rows and products together. When the cuts disagree on the selected indices, at most half the homogeneous projection dimension rounded up can exceed the curvature threshold.
+
 **Improvement from dimension 61.** For fixed $d\ge61$ and every $\alpha>0$, [2003](../../notes/2003_a_general_dimension_minus_three_upper_exponent_from_dimension_sixty_one.md#english) gives
 $$
              f_d(R)=O_{d,\alpha}\big(R^{d-\lfloor(d+50)/37\rfloor+\alpha}\big).

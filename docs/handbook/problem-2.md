@@ -67,6 +67,12 @@ $$
 
 ## 其他维数和受限模型
 
+**每二十五维再省一。** [2006](../../notes/2006_one_more_unit_off_the_upper_exponent_for_every_twenty_five_dimensions.md#main) 对固定 $d\ge42$ 及任意 $\alpha>0$ 给出
+$$
+              f_d(R)=O_{d,\alpha}\big(R^{d-\lfloor(d+33)/25\rfloor+\alpha}\big).
+$$
+[2004](../../notes/2004_additive_relations_between_products_of_projected_rows.md#triangulate) 把曲率乘积的近似关系提升为有理向量的加法关系，数三角剖分的边中点。[2005](../../notes/2005_the_unread_ratio_separates_a_gap_or_adds_independent_rows.md#count) 在共线时用未读比值插入一行，或在同一空间中同时数投影行和乘积。发生错位时，超过曲率门槛的方向数可以限制到投影齐次维数的一半向上取整。
+
 **从六十一维起的改进。** [2003](../../notes/2003_a_general_dimension_minus_three_upper_exponent_from_dimension_sixty_one.md#main) 证明对固定 $d\ge61$ 及任意 $\alpha>0$，
 $$
              f_d(R)=O_{d,\alpha}\big(R^{d-\lfloor(d+50)/37\rfloor+\alpha}\big).

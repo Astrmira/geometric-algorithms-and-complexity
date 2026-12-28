@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 249 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 250 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -284,7 +284,7 @@
 | 244 | [block_resampling_and_subword_recovery.py](block_resampling_and_subword_recovery.py) | 1979–1983　重抽的条件熵差、三方向消去、扰动项分组与短和的抽样重写 | [记录](全量复算.txt#L1494-L1498) |
 | 245 | [logarithmic_differentials_and_ordered_columns.py](logarithmic_differentials_and_ordered_columns.py) | 1984–1987　对数微分、物理偏导、替换行的估计与递增下标链 | [记录](全量复算.txt#L1500-L1504) |
 
-## 第 246 至 249 组
+## 第 246 至 250 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -292,3 +292,4 @@
 | 247 | [row_pivots_and_affine_anchors.py](row_pivots_and_affine_anchors.py) | 1992–1994　两类矩阵主元、比例微分、带权行基与仿射中心 | [记录](全量复算.txt#L1512-L1514) |
 | 248 | [curvature_products_and_anchor_budgets.py](curvature_products_and_anchor_budgets.py) | 1995–2000　混合二阶变化、曲率乘积、单侧插值和一般弱网的指数条件 | [记录](全量复算.txt#L1516-L1521) |
 | 249 | [slope_origins_and_physical_derivatives.py](slope_origins_and_physical_derivatives.py) | 2001–2003　单方向偏导、任意斜率平移、奇数主元与一般上界的适用维数 | [记录](全量复算.txt#L1523-L1526) |
+| 250 | [sumsets_and_inserted_rows.py](sumsets_and_inserted_rows.py) | 2004–2006　投影乘积的有理商空间、比值插入、错位计数和一般上界的标记数 | [记录](全量复算.txt#L1528-L1532) |
