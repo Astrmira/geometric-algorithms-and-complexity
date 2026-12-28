@@ -171,7 +171,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "fixed_end_paths_and_cycle_selections",
          "open_chain_ranks_dual_boundaries_and_variable_weights",
          "fiber_edges_and_augmented_orders",
-         "endpoint_steps_and_pure_derivatives")
+         "endpoint_steps_and_pure_derivatives",
+         "block_resampling_and_subword_recovery")
 
 
 def main():
