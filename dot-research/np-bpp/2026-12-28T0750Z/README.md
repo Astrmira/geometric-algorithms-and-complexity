@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 07:50 UTC
+
+Nine evidence files. C7 original-expander small-interface deterministic pruning near bound (NAV peer PASS); NAV axis-matroid component propagation and paid owner selector; NAV exact Kochen–Specker Peres33/57-label source zero-wire Gram and fixedgap obstruction (root exact Q√2 control rerun, all checks); C3 GF2 biconnected and anchored rank-density exact motif acquisition; C4 weighted entropy inverse concentration with actual quantitative limitations; Graph genuine native full E8 metric patch compiler (root independent N84 unique/proper degree3, exact real rank76 and GF2 rank69, W28 all rows exact). No generic NP inclusion; distinct measured class results and method limits.
