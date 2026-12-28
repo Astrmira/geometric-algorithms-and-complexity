@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 10:20 UTC
+
+Conditional B2 structural results: exact common-mode three-sheet word classification and typed fiber pin; general frequency-gap coherent normal cover recognition; uniform quadratic-residue transversal inverse with verified low-degree Walsh marginal calculation, high-rank/high-width physical controls (root replay and independent algebra audit); shared-dual Z affine guard-image arrangement/fiber acquisition; bounded covector support dense-flat exact conditional algorithms; actual legal-weight resource cost sandwich, fractional owner relaxation, and complete primitive menu aggregate acquisition. No universal favorable structure, no new sampled high-girth stock, and no NP containment proof.
