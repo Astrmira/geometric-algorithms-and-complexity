@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 07:25 UTC
+
+Nine evidence artifacts, including exact graph partition replay, native GF(2) cloud and projectively graphic parser evidence, integral H1 fiber transfer, a measured varying-scale projectively graphic exact solver, incomplete-occupancy ranklight fallback (proof-only N18), and active mismatch cographic optimization. B4 finite replay independently reproduced by root, C3 peer audit; C4 parser Graph peer audit; Graph parser C3 peer audit; C7 NAV peer audit. These concern measured conditions and special typed families, not universal complexity bounds. The general NP inclusion remains open.
