@@ -1,0 +1,157 @@
+{
+  "scope": "Independent literal reruns of fixed finite controls. C4 logical only; B4 fixed physical short-girth, no new raw high-girth.",
+  "C4": {
+    "fourier": [
+      {
+        "s": 2,
+        "q": 4,
+        "r2": 2,
+        "r3": 3,
+        "orthChecks": 16,
+        "distinctProfiles": 4
+      },
+      {
+        "s": 3,
+        "q": 8,
+        "r2": 3,
+        "r3": 7,
+        "orthChecks": 64,
+        "distinctProfiles": 8
+      },
+      {
+        "s": 4,
+        "q": 16,
+        "r2": 4,
+        "r3": 15,
+        "orthChecks": 256,
+        "distinctProfiles": 16
+      },
+      {
+        "s": 5,
+        "q": 32,
+        "r2": 5,
+        "r3": 31,
+        "orthChecks": 1024,
+        "distinctProfiles": 32
+      },
+      {
+        "s": 6,
+        "q": 64,
+        "r2": 6,
+        "r3": 63,
+        "orthChecks": 4096,
+        "distinctProfiles": 64
+      }
+    ],
+    "logical": [
+      {
+        "s": 2,
+        "q": 4,
+        "logicalRows": 12,
+        "logicalMaterials": 16,
+        "coreRanks": [
+          3,
+          3
+        ],
+        "bankRanks": [
+          2,
+          3
+        ],
+        "trueModes": 4,
+        "rowChecks": 48,
+        "fullSpan": true,
+        "blindSpanScan": {
+          "spansVisited": 13,
+          "actualLabels": 12,
+          "cheapRank": 2,
+          "expensiveRank": 3,
+          "exactProfiles": 4
+        }
+      },
+      {
+        "s": 3,
+        "q": 8,
+        "logicalRows": 52,
+        "logicalMaterials": 60,
+        "coreRanks": [
+          7,
+          7
+        ],
+        "bankRanks": [
+          3,
+          7
+        ],
+        "trueModes": 8,
+        "rowChecks": 416,
+        "fullSpan": true,
+        "blindSpanScan": {
+          "spansVisited": 1343,
+          "actualLabels": 20,
+          "cheapRank": 3,
+          "expensiveRank": 7,
+          "exactProfiles": 8
+        }
+      },
+      {
+        "s": 4,
+        "q": 16,
+        "logicalRows": 228,
+        "logicalMaterials": 244,
+        "coreRanks": [
+          15,
+          15
+        ],
+        "bankRanks": [
+          4,
+          15
+        ],
+        "trueModes": 16,
+        "rowChecks": 3648,
+        "fullSpan": true,
+        "blindSpanScan": null
+      }
+    ]
+  },
+  "B4": [
+    {
+      "m": 2,
+      "d": 5,
+      "zeroSupport": 8,
+      "quadraticValidRank": 8,
+      "stabilizerDimension": 0,
+      "pairChoices": 56,
+      "success": 24,
+      "fail": 32,
+      "distinctShiftQueries": 22,
+      "separatorMasks": [
+        31
+      ],
+      "supportOracleCalls": 810,
+      "M": 119,
+      "N": 2499,
+      "physicalRowChecks": 79968,
+      "targets": 8,
+      "maxLogicalDegree": 6
+    },
+    {
+      "m": 4,
+      "d": 9,
+      "zeroSupport": 32,
+      "quadraticValidRank": 24,
+      "stabilizerDimension": 0,
+      "pairChoices": 992,
+      "success": 480,
+      "fail": 512,
+      "distinctShiftQueries": 286,
+      "separatorMasks": [
+        511
+      ],
+      "supportOracleCalls": 13553,
+      "M": 223,
+      "N": 4683,
+      "physicalRowChecks": 2397696,
+      "targets": 32,
+      "maxLogicalDegree": 6
+    }
+  ]
+}

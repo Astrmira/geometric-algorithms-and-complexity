@@ -1,0 +1,3 @@
+# Research batch 2026-12-28 1150 UTC
+
+Measured TU actual-pin backdoor and fractional-offset packing (the 10p/7 historical estimate has a subsequent sharper TU decomposition argument in progress); robust hidden projector completion; weighted near-graphic actual restriction acquisition; cross-field GF(2)/GF(3) rank discordance with full canonical true-target affine saturation; and conditional two-affine-semantic-support acquisition. Root replayed the finite Fourier and gated-support controls: C4 logical q4/8/16 and B4 physical short-girth N2499/4683. All positive conclusions require the stated actual chart, structural, or oracle assumptions. No universal NP containment or new sampled raw high-girth control.
