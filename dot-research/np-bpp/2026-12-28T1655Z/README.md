@@ -1,0 +1,8 @@
+# NP/B2 research batch 1655 — December 28, 2026 UTC
+
+- B4 exact GF3 full affine phase owner disagreement via unique quadratic row scalar, actual joint Gauss residues and rational squared Rayleigh conditional expectation. Root literal replay fixed canonical force N63 full d19 exact 7,807 joint requests/198,559 profile counts crosschecked; threshold21 h1 PSD (negative direction absent), but separate deterministic h0 and predeclared fixed tilt CE both reach actual W21,D0 all63 rows. Pinned/private mode separately existence-safe; no universal variance/certificate or raw highgirth claim.
+- C3 supplied legal near-dual exact bad material bit branch and ordinary residual colored PM on unmet rows. Root literal all36 fixed actual near U controls 1216 exact branches,612 raw targets verified; paid boundary distinct 2432 branches,568 projections,324 verified parity+cost. Conditional small near dual and residual syndrome rank only.
+- Graph: full-domain odd-field general degree2 Booleanity tester transformation preserves original normal matroid; GF3 common-affine visible rigidity via ternary unique representation. Does not prohibit invisible nonlinear maps, non-bijective quotient, or factorization of target set by other means. Independent finite controls reported.
+- Root extra actual source diagnostic: 5 individual negative rows admit NO nonzero affine support polynomial on all legal policy groups (independent verified local full-rank certificates), 419 actual row witness rechecks. Other sampled ranks partial; conservative Horn dependency masks all groups in both controls, not exact semantic support. Same fixed source inputs as batch1640.
+
+No universality, general NP containment, new independent raw inventory or solver lower bound.

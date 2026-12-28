@@ -1,0 +1,548 @@
+{
+  "gram": [
+    {
+      "name": "cyclic6-012",
+      "n": 6,
+      "d": 2,
+      "dict": 0,
+      "weight": 0,
+      "constCost": 0,
+      "calls": 1,
+      "bruteCalls": 1,
+      "profiles": 1,
+      "small": true,
+      "smallHist": {
+        "0": 9
+      },
+      "smallOriginalRows": 54,
+      "smallZero": 9,
+      "H00": "9",
+      "G00": "0"
+    },
+    {
+      "name": "cyclic6-013",
+      "n": 6,
+      "d": 1,
+      "dict": 0,
+      "weight": 0,
+      "constCost": 12,
+      "calls": 1,
+      "bruteCalls": 1,
+      "profiles": 1,
+      "small": true,
+      "smallHist": {
+        "12": 3
+      },
+      "smallOriginalRows": 18,
+      "smallZero": 0,
+      "H00": "3",
+      "G00": "36"
+    },
+    {
+      "name": "cyclic9-015",
+      "n": 9,
+      "d": 2,
+      "dict": 0,
+      "weight": 0,
+      "constCost": 0,
+      "calls": 1,
+      "bruteCalls": 1,
+      "profiles": 1,
+      "small": true,
+      "smallHist": {
+        "0": 9
+      },
+      "smallOriginalRows": 81,
+      "smallZero": 9,
+      "H00": "9",
+      "G00": "0"
+    },
+    {
+      "name": "force63-full",
+      "n": 63,
+      "d": 19,
+      "dict": 36,
+      "weight": 81,
+      "constCost": 0,
+      "calls": 7807,
+      "bruteCalls": 7807,
+      "profiles": 198559,
+      "small": false,
+      "smallHist": {},
+      "smallOriginalRows": 0,
+      "smallZero": 0,
+      "H00": "1162261467",
+      "G00": "41841412812"
+    },
+    {
+      "name": "force63-private-pins",
+      "n": 63,
+      "d": 1,
+      "dict": 2,
+      "weight": 54,
+      "constCost": 0,
+      "calls": 4,
+      "bruteCalls": 4,
+      "profiles": 16,
+      "small": true,
+      "smallHist": {
+        "0": 1,
+        "18": 1,
+        "54": 1
+      },
+      "smallOriginalRows": 189,
+      "smallZero": 1,
+      "H00": "3",
+      "G00": "72"
+    },
+    {
+      "name": "force63-all-canonical-pins",
+      "n": 63,
+      "d": 0,
+      "dict": 0,
+      "weight": 0,
+      "constCost": 0,
+      "calls": 1,
+      "bruteCalls": 1,
+      "profiles": 1,
+      "small": true,
+      "smallHist": {
+        "0": 1
+      },
+      "smallOriginalRows": 63,
+      "smallZero": 1,
+      "H00": "1",
+      "G00": "0"
+    }
+  ],
+  "threshold": [
+    {
+      "theta": "2",
+      "negative": true,
+      "ratio": "0/1",
+      "integerVector": [
+        "1"
+      ]
+    },
+    {
+      "theta": "2",
+      "negative": false,
+      "ratio": null,
+      "integerVector": null
+    },
+    {
+      "theta": "3",
+      "negative": true,
+      "ratio": "0/1",
+      "integerVector": [
+        "1"
+      ]
+    },
+    {
+      "theta": "21",
+      "negative": false,
+      "ratio": null,
+      "integerVector": null
+    },
+    {
+      "theta": "21",
+      "negative": true,
+      "ratio": "196/11",
+      "integerVector": [
+        "-10",
+        "3",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "theta": "21",
+      "negative": true,
+      "ratio": "0/1",
+      "integerVector": [
+        "1"
+      ]
+    }
+  ],
+  "ce": [
+    {
+      "name": "cyclic6-012",
+      "modes": [
+        {
+          "label": "h0",
+          "init": [
+            "0",
+            "9"
+          ],
+          "initRatio": 0,
+          "final": {
+            "q": 0,
+            "M": 0,
+            "W": 2,
+            "D": 0,
+            "del": 0,
+            "exactRows": 6
+          },
+          "phase": [
+            0,
+            0
+          ],
+          "conditionalBlocks": 2,
+          "maxComp": 1,
+          "calls": 3,
+          "profiles": 3,
+          "originalRows": 6
+        },
+        {
+          "label": "h1-fixed-tilt",
+          "init": [
+            "0",
+            "1521"
+          ],
+          "initRatio": 0,
+          "final": {
+            "q": 0,
+            "M": 0,
+            "W": 2,
+            "D": 0,
+            "del": 0,
+            "exactRows": 6
+          },
+          "phase": [
+            0,
+            0
+          ],
+          "conditionalBlocks": 2,
+          "maxComp": 1,
+          "calls": 3,
+          "profiles": 3,
+          "originalRows": 6
+        }
+      ]
+    },
+    {
+      "name": "cyclic6-013",
+      "modes": [
+        {
+          "label": "h0",
+          "init": [
+            "36",
+            "3"
+          ],
+          "initRatio": 12,
+          "final": {
+            "q": 12,
+            "M": 6,
+            "W": 0,
+            "D": 6,
+            "del": 0,
+            "exactRows": 0
+          },
+          "phase": [
+            0
+          ],
+          "conditionalBlocks": 1,
+          "maxComp": 0,
+          "calls": 0,
+          "profiles": 0,
+          "originalRows": 6
+        },
+        {
+          "label": "h1-fixed-tilt",
+          "init": [
+            "36",
+            "3"
+          ],
+          "initRatio": 12,
+          "final": {
+            "q": 12,
+            "M": 6,
+            "W": 0,
+            "D": 6,
+            "del": 0,
+            "exactRows": 0
+          },
+          "phase": [
+            0
+          ],
+          "conditionalBlocks": 1,
+          "maxComp": 0,
+          "calls": 0,
+          "profiles": 0,
+          "originalRows": 6
+        }
+      ]
+    },
+    {
+      "name": "cyclic9-015",
+      "modes": [
+        {
+          "label": "h0",
+          "init": [
+            "0",
+            "9"
+          ],
+          "initRatio": 0,
+          "final": {
+            "q": 0,
+            "M": 0,
+            "W": 3,
+            "D": 0,
+            "del": 0,
+            "exactRows": 9
+          },
+          "phase": [
+            0,
+            0
+          ],
+          "conditionalBlocks": 2,
+          "maxComp": 1,
+          "calls": 3,
+          "profiles": 3,
+          "originalRows": 9
+        },
+        {
+          "label": "h1-fixed-tilt",
+          "init": [
+            "0",
+            "3249"
+          ],
+          "initRatio": 0,
+          "final": {
+            "q": 0,
+            "M": 0,
+            "W": 3,
+            "D": 0,
+            "del": 0,
+            "exactRows": 9
+          },
+          "phase": [
+            0,
+            0
+          ],
+          "conditionalBlocks": 2,
+          "maxComp": 1,
+          "calls": 3,
+          "profiles": 3,
+          "originalRows": 9
+        }
+      ]
+    },
+    {
+      "name": "force63-full",
+      "modes": [
+        {
+          "label": "h0",
+          "init": [
+            "41841412812",
+            "1162261467"
+          ],
+          "initRatio": 36,
+          "final": {
+            "q": 0,
+            "M": 0,
+            "W": 21,
+            "D": 0,
+            "del": 0,
+            "exactRows": 63
+          },
+          "phase": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "conditionalBlocks": 18,
+          "maxComp": 6,
+          "calls": 14163,
+          "profiles": 274665,
+          "originalRows": 63
+        },
+        {
+          "label": "h1-fixed-tilt",
+          "init": [
+            "336711279475116",
+            "9690806971683"
+          ],
+          "initRatio": 34.74543249690169,
+          "final": {
+            "q": 0,
+            "M": 0,
+            "W": 21,
+            "D": 0,
+            "del": 0,
+            "exactRows": 63
+          },
+          "phase": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "conditionalBlocks": 18,
+          "maxComp": 6,
+          "calls": 14163,
+          "profiles": 274665,
+          "originalRows": 63
+        }
+      ]
+    },
+    {
+      "name": "force63-private-pins",
+      "modes": [
+        {
+          "label": "h0",
+          "init": [
+            "72",
+            "3"
+          ],
+          "initRatio": 24,
+          "final": {
+            "q": 0,
+            "M": 0,
+            "W": 21,
+            "D": 0,
+            "del": 0,
+            "exactRows": 63
+          },
+          "phase": [
+            1
+          ],
+          "conditionalBlocks": 1,
+          "maxComp": 0,
+          "calls": 0,
+          "profiles": 0,
+          "originalRows": 63
+        },
+        {
+          "label": "h1-fixed-tilt",
+          "init": [
+            "501624",
+            "33339"
+          ],
+          "initRatio": 15.046162152434086,
+          "final": {
+            "q": 0,
+            "M": 0,
+            "W": 21,
+            "D": 0,
+            "del": 0,
+            "exactRows": 63
+          },
+          "phase": [
+            1
+          ],
+          "conditionalBlocks": 1,
+          "maxComp": 0,
+          "calls": 0,
+          "profiles": 0,
+          "originalRows": 63
+        },
+        {
+          "label": "h1-threshold-negative",
+          "init": [
+            "3528",
+            "198"
+          ],
+          "initRatio": 17.818181818181817,
+          "final": {
+            "q": 0,
+            "M": 0,
+            "W": 21,
+            "D": 0,
+            "del": 0,
+            "exactRows": 63
+          },
+          "phase": [
+            1
+          ],
+          "conditionalBlocks": 1,
+          "maxComp": 0,
+          "calls": 0,
+          "profiles": 0,
+          "originalRows": 63
+        }
+      ]
+    },
+    {
+      "name": "force63-all-canonical-pins",
+      "modes": [
+        {
+          "label": "h0",
+          "init": [
+            "0",
+            "1"
+          ],
+          "initRatio": 0,
+          "final": {
+            "q": 0,
+            "M": 0,
+            "W": 21,
+            "D": 0,
+            "del": 0,
+            "exactRows": 63
+          },
+          "phase": [],
+          "conditionalBlocks": 0,
+          "maxComp": 0,
+          "calls": 0,
+          "profiles": 0,
+          "originalRows": 63
+        },
+        {
+          "label": "h1-fixed-tilt",
+          "init": [
+            "0",
+            "16129"
+          ],
+          "initRatio": 0,
+          "final": {
+            "q": 0,
+            "M": 0,
+            "W": 21,
+            "D": 0,
+            "del": 0,
+            "exactRows": 63
+          },
+          "phase": [],
+          "conditionalBlocks": 0,
+          "maxComp": 0,
+          "calls": 0,
+          "profiles": 0,
+          "originalRows": 63
+        }
+      ]
+    }
+  ]
+}
