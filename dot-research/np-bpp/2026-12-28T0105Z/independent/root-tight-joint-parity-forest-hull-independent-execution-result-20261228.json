@@ -1,0 +1,101 @@
+{
+  "sourceOut": [
+    {
+      "name": "single",
+      "n": 3,
+      "m": 1,
+      "rootParityWords": 4,
+      "actualParitySelectorMenu": 6,
+      "codeIndex": 2,
+      "root2eCertificates": 3,
+      "privateUnitCertificates": 2
+    },
+    {
+      "name": "pair_same",
+      "n": 5,
+      "m": 2,
+      "rootParityWords": 8,
+      "actualParitySelectorMenu": 20,
+      "codeIndex": 4,
+      "root2eCertificates": 5,
+      "privateUnitCertificates": 4
+    },
+    {
+      "name": "pair_opposite",
+      "n": 5,
+      "m": 2,
+      "rootParityWords": 8,
+      "actualParitySelectorMenu": 16,
+      "codeIndex": 4,
+      "root2eCertificates": 5,
+      "privateUnitCertificates": 4
+    },
+    {
+      "name": "disjoint_pair",
+      "n": 6,
+      "m": 2,
+      "rootParityWords": 16,
+      "actualParitySelectorMenu": 36,
+      "codeIndex": 4,
+      "root2eCertificates": 6,
+      "privateUnitCertificates": 4
+    },
+    {
+      "name": "chain3",
+      "n": 7,
+      "m": 3,
+      "rootParityWords": 16,
+      "actualParitySelectorMenu": 44,
+      "codeIndex": 8,
+      "root2eCertificates": 7,
+      "privateUnitCertificates": 6
+    },
+    {
+      "name": "star3",
+      "n": 7,
+      "m": 3,
+      "rootParityWords": 16,
+      "actualParitySelectorMenu": 48,
+      "codeIndex": 8,
+      "root2eCertificates": 7,
+      "privateUnitCertificates": 6
+    }
+  ],
+  "pairOut": [
+    {
+      "name": "independent_bits",
+      "rootParityWords": 4,
+      "fullParityPairMenu": 72,
+      "privateUnitCertificates": 6,
+      "failed": 0
+    },
+    {
+      "name": "one_clause_three_selector_gates",
+      "rootParityWords": 4,
+      "fullParityPairMenu": 40,
+      "privateUnitCertificates": 7,
+      "failed": 0
+    },
+    {
+      "name": "two_opposite_shared",
+      "rootParityWords": 8,
+      "fullParityPairMenu": 36,
+      "privateUnitCertificates": 7,
+      "failed": 0
+    },
+    {
+      "name": "three_chain_two_remote_pairs",
+      "rootParityWords": 16,
+      "fullParityPairMenu": 76,
+      "privateUnitCertificates": 8,
+      "failed": 0
+    },
+    {
+      "name": "three_star_three_shared_gates",
+      "rootParityWords": 16,
+      "fullParityPairMenu": 96,
+      "privateUnitCertificates": 9,
+      "failed": 0
+    }
+  ]
+}
