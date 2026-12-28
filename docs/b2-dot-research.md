@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 327 批次、4488 个批次文件（另有两份历史索引/说明），约 43.11 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 331 批次、4580 个批次文件（另有两份历史索引/说明），约 44.18 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -355,3 +355,5 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - 1315–1330 UTC：真实线态拟阵分支宽度的二值接口、测量格/紧框架割线 LP、单位均匀 Fourier 律严格分类、非 Fano 膨胀器反例与正指标面板逃逸、限定 SOS 迁移、双拟阵簇交及固定间隙保重量舍入（D≤3E）。均为具有限定前提或有限核验的证据；未取得普适准多项式/BPP 证明。见 [1315Z](../dot-research/np-bpp/2026-12-28T1315Z/README.md) · [1320Z](../dot-research/np-bpp/2026-12-28T1320Z/README.md) · [1325Z](../dot-research/np-bpp/2026-12-28T1325Z/README.md) · [1330Z](../dot-research/np-bpp/2026-12-28T1330Z/README.md)。
 
 - 1335–1350 UTC：固定间隙分数能量界、测量有效宽度的条件多项式算法、单侧高斯支撑宽度求解、局部宽度和跨行付费补偿、加权超边树分解、真实 N40320 重复商空间的负对照（原始 LP 超时，16 个半整数支撑点径向停滞，付费分解和投影排序未超过此前 D72）。条件与范围分别记录，不构成普适 NP 准多项式/BPP 证明。见 [1335Z](../dot-research/np-bpp/2026-12-28T1335Z/README.md) · [1340Z](../dot-research/np-bpp/2026-12-28T1340Z/README.md) · [1345Z](../dot-research/np-bpp/2026-12-28T1345Z/README.md) · [1350Z](../dot-research/np-bpp/2026-12-28T1350Z/README.md)。
+
+- 1355–1370 UTC：傅里叶混合位移/非材料虚拟约束、高斯投影排序、确定性两两独立 Maurey 候选枚举、秩 2/3 收缩获取、固定终端树 Lovász 全局付费 LP、精确重复质量不变性与全部近解投影输出障碍。旧 N40320 的 159 个真实奇环及原始正/负库存稀疏投影负对照完整复算。所有复杂度结论均限定测量条件或已证特定结构，无普适准多项式/BPP 证明。见 [1355Z](../dot-research/np-bpp/2026-12-28T1355Z/README.md) · [1360Z](../dot-research/np-bpp/2026-12-28T1360Z/README.md) · [1365Z](../dot-research/np-bpp/2026-12-28T1365Z/README.md) · [1370Z](../dot-research/np-bpp/2026-12-28T1370Z/README.md)。
