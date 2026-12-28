@@ -1,0 +1,776 @@
+{
+  "cuts": {
+    "stats": {
+      "rankPartitions": 36,
+      "phaseProducts": 5530,
+      "dualCuts": 22261,
+      "expansionCuts": 916,
+      "rankLiftChecks": 1272,
+      "ownerCutEqualities": 40,
+      "ORwidthChecks": 12
+    },
+    "out": [
+      {
+        "name": "NO6×1",
+        "mixed": false,
+        "fields": [
+          5
+        ],
+        "active": 6,
+        "pm": 20,
+        "k": 1,
+        "b": 6,
+        "ORW": 0,
+        "blocks": [
+          {
+            "edges": 17,
+            "rank": 6
+          }
+        ],
+        "zero": 1,
+        "w": 5,
+        "qW": 6,
+        "fW": 7,
+        "bound": 7
+      },
+      {
+        "name": "NO6×1",
+        "mixed": true,
+        "fields": [
+          5,
+          3
+        ],
+        "active": 6,
+        "pm": 20,
+        "k": 1,
+        "b": 6,
+        "ORW": 0,
+        "blocks": [
+          {
+            "edges": 17,
+            "rank": 6
+          }
+        ],
+        "zero": 1,
+        "w": 6,
+        "qW": 12,
+        "fW": 14,
+        "bound": 14
+      },
+      {
+        "name": "NO6×2",
+        "mixed": false,
+        "fields": [
+          5
+        ],
+        "active": 12,
+        "pm": 208,
+        "k": 1,
+        "b": 6,
+        "ORW": 0,
+        "blocks": [
+          {
+            "edges": 17,
+            "rank": 6
+          },
+          {
+            "edges": 17,
+            "rank": 6
+          }
+        ],
+        "zero": 2,
+        "w": 5,
+        "qW": 6,
+        "fW": 7,
+        "bound": 7
+      },
+      {
+        "name": "NO6×2",
+        "mixed": true,
+        "fields": [
+          5,
+          3
+        ],
+        "active": 12,
+        "pm": 208,
+        "k": 1,
+        "b": 6,
+        "ORW": 0,
+        "blocks": [
+          {
+            "edges": 17,
+            "rank": 6
+          },
+          {
+            "edges": 17,
+            "rank": 6
+          }
+        ],
+        "zero": 2,
+        "w": 6,
+        "qW": 12,
+        "fW": 14,
+        "bound": 14
+      },
+      {
+        "name": "NO6×3",
+        "mixed": false,
+        "fields": [
+          5
+        ],
+        "active": 18,
+        "pm": 2240,
+        "k": 1,
+        "b": 6,
+        "ORW": 0,
+        "blocks": [
+          {
+            "edges": 17,
+            "rank": 6
+          },
+          {
+            "edges": 17,
+            "rank": 6
+          },
+          {
+            "edges": 17,
+            "rank": 6
+          }
+        ],
+        "zero": 3,
+        "w": 5,
+        "qW": 6,
+        "fW": 7,
+        "bound": 7
+      },
+      {
+        "name": "NO6×3",
+        "mixed": true,
+        "fields": [
+          5,
+          3
+        ],
+        "active": 18,
+        "pm": 2240,
+        "k": 1,
+        "b": 6,
+        "ORW": 0,
+        "blocks": [
+          {
+            "edges": 17,
+            "rank": 6
+          },
+          {
+            "edges": 17,
+            "rank": 6
+          },
+          {
+            "edges": 17,
+            "rank": 6
+          }
+        ],
+        "zero": 3,
+        "w": 6,
+        "qW": 12,
+        "fW": 14,
+        "bound": 14
+      },
+      {
+        "name": "K33×3 disjoint",
+        "mixed": false,
+        "fields": [
+          5
+        ],
+        "active": 9,
+        "pm": 216,
+        "k": 0,
+        "b": 4,
+        "ORW": 8,
+        "blocks": [
+          {
+            "edges": 9,
+            "rank": 4
+          },
+          {
+            "edges": 9,
+            "rank": 4
+          },
+          {
+            "edges": 9,
+            "rank": 4
+          }
+        ],
+        "zero": 0,
+        "w": 7,
+        "qW": 7,
+        "fW": 7,
+        "bound": 7
+      },
+      {
+        "name": "K33×3 disjoint",
+        "mixed": true,
+        "fields": [
+          5
+        ],
+        "active": 9,
+        "pm": 216,
+        "k": 0,
+        "b": 4,
+        "ORW": 8,
+        "blocks": [
+          {
+            "edges": 9,
+            "rank": 4
+          },
+          {
+            "edges": 9,
+            "rank": 4
+          },
+          {
+            "edges": 9,
+            "rank": 4
+          }
+        ],
+        "zero": 0,
+        "w": 7,
+        "qW": 7,
+        "fW": 7,
+        "bound": 7
+      },
+      {
+        "name": "K33×3 seam",
+        "mixed": false,
+        "fields": [
+          5
+        ],
+        "active": 9,
+        "pm": 72,
+        "k": 1,
+        "b": 3,
+        "ORW": 6,
+        "blocks": [
+          {
+            "edges": 8,
+            "rank": 3
+          },
+          {
+            "edges": 8,
+            "rank": 3
+          },
+          {
+            "edges": 8,
+            "rank": 3
+          }
+        ],
+        "zero": 3,
+        "w": 5,
+        "qW": 5,
+        "fW": 6,
+        "bound": 6
+      },
+      {
+        "name": "K33×3 seam",
+        "mixed": true,
+        "fields": [
+          2,
+          5
+        ],
+        "active": 9,
+        "pm": 72,
+        "k": 1,
+        "b": 3,
+        "ORW": 6,
+        "blocks": [
+          {
+            "edges": 8,
+            "rank": 3
+          },
+          {
+            "edges": 8,
+            "rank": 3
+          },
+          {
+            "edges": 8,
+            "rank": 3
+          }
+        ],
+        "zero": 3,
+        "w": 5,
+        "qW": 6,
+        "fW": 8,
+        "bound": 8
+      },
+      {
+        "name": "K44 fixed",
+        "mixed": false,
+        "fields": [
+          5
+        ],
+        "active": 4,
+        "pm": 9,
+        "k": 1,
+        "b": 4,
+        "ORW": 0,
+        "blocks": [
+          {
+            "edges": 11,
+            "rank": 4
+          }
+        ],
+        "zero": 1,
+        "w": 3,
+        "qW": 4,
+        "fW": 5,
+        "bound": 5
+      },
+      {
+        "name": "K44 fixed",
+        "mixed": true,
+        "fields": [
+          3
+        ],
+        "active": 4,
+        "pm": 9,
+        "k": 1,
+        "b": 4,
+        "ORW": 0,
+        "blocks": [
+          {
+            "edges": 11,
+            "rank": 4
+          }
+        ],
+        "zero": 1,
+        "w": 3,
+        "qW": 4,
+        "fW": 5,
+        "bound": 5
+      }
+    ]
+  },
+  "dp": {
+    "stats": {
+      "nodes": 362,
+      "interfaceBases": 481,
+      "mergeComparisons": 885,
+      "compatiblePairs": 2006,
+      "rightInverseChecks": 2852,
+      "exactObjectives": 10
+    },
+    "out": [
+      {
+        "name": "K44-0",
+        "mixed": false,
+        "fields": [
+          5
+        ],
+        "pins": [],
+        "n": 4,
+        "PM": 9,
+        "weight": [
+          2,
+          1,
+          3,
+          5
+        ],
+        "opt": 0,
+        "maxW": 5,
+        "maxStates": 24,
+        "witness": [
+          2,
+          4,
+          7,
+          9
+        ]
+      },
+      {
+        "name": "K44-0",
+        "mixed": true,
+        "fields": [
+          5
+        ],
+        "pins": [],
+        "n": 4,
+        "PM": 9,
+        "weight": [
+          2,
+          1,
+          3,
+          5
+        ],
+        "opt": 0,
+        "maxW": 5,
+        "maxStates": 24,
+        "witness": [
+          2,
+          4,
+          7,
+          9
+        ]
+      },
+      {
+        "name": "K44-1",
+        "mixed": false,
+        "fields": [
+          5
+        ],
+        "pins": [],
+        "n": 4,
+        "PM": 9,
+        "weight": [
+          2,
+          1,
+          3,
+          5
+        ],
+        "opt": 1,
+        "maxW": 5,
+        "maxStates": 20,
+        "witness": [
+          1,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "name": "K44-1",
+        "mixed": true,
+        "fields": [
+          5,
+          3
+        ],
+        "pins": [],
+        "n": 4,
+        "PM": 9,
+        "weight": [
+          2,
+          1,
+          3,
+          5
+        ],
+        "opt": 1,
+        "maxW": 10,
+        "maxStates": 24,
+        "witness": [
+          1,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "name": "K44-2",
+        "mixed": false,
+        "fields": [
+          5
+        ],
+        "pins": [],
+        "n": 4,
+        "PM": 9,
+        "weight": [
+          2,
+          1,
+          3,
+          5
+        ],
+        "opt": 0,
+        "maxW": 5,
+        "maxStates": 15,
+        "witness": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "name": "K44-2",
+        "mixed": true,
+        "fields": [
+          3
+        ],
+        "pins": [],
+        "n": 4,
+        "PM": 9,
+        "weight": [
+          2,
+          1,
+          3,
+          5
+        ],
+        "opt": 0,
+        "maxW": 5,
+        "maxStates": 22,
+        "witness": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "name": "NO6",
+        "mixed": false,
+        "fields": [
+          5
+        ],
+        "pins": [],
+        "n": 6,
+        "PM": 20,
+        "weight": [
+          2,
+          4,
+          7,
+          7,
+          12,
+          15
+        ],
+        "opt": 9,
+        "maxW": 7,
+        "maxStates": 72,
+        "witness": [
+          2,
+          4,
+          12,
+          13,
+          15,
+          17
+        ]
+      },
+      {
+        "name": "NO6 face",
+        "mixed": false,
+        "fields": [
+          5
+        ],
+        "pins": [
+          [
+            1,
+            0
+          ],
+          [
+            11,
+            1
+          ]
+        ],
+        "n": 6,
+        "PM": 5,
+        "weight": [
+          2,
+          4,
+          7,
+          7,
+          12,
+          15
+        ],
+        "opt": 16,
+        "maxW": 7,
+        "maxStates": 32,
+        "witness": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "name": "NO6",
+        "mixed": true,
+        "fields": [
+          5,
+          3
+        ],
+        "pins": [],
+        "n": 6,
+        "PM": 20,
+        "weight": [
+          2,
+          4,
+          7,
+          7,
+          12,
+          15
+        ],
+        "opt": 9,
+        "maxW": 14,
+        "maxStates": 80,
+        "witness": [
+          2,
+          4,
+          12,
+          13,
+          15,
+          17
+        ]
+      },
+      {
+        "name": "NO6 face",
+        "mixed": true,
+        "fields": [
+          2,
+          3
+        ],
+        "pins": [
+          [
+            1,
+            0
+          ],
+          [
+            11,
+            1
+          ]
+        ],
+        "n": 6,
+        "PM": 5,
+        "weight": [
+          2,
+          4,
+          7,
+          7,
+          12,
+          15
+        ],
+        "opt": 16,
+        "maxW": 14,
+        "maxStates": 64,
+        "witness": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    ]
+  },
+  "greedy": {
+    "stats": {
+      "geometries": 8,
+      "hiddenIntersectionGains": 4,
+      "phaseProducts": 27300,
+      "weightedProfiles": 118
+    },
+    "out": [
+      {
+        "m": 1,
+        "b": 6,
+        "pins": [
+          0,
+          6,
+          4,
+          2,
+          10,
+          1,
+          7
+        ],
+        "rank": 7,
+        "steps": [
+          {
+            "r": 7,
+            "before": 0,
+            "after": 1,
+            "rank": 7
+          }
+        ],
+        "terminal": [],
+        "feasiblePhases": 20,
+        "PM": 20,
+        "opt": 4
+      },
+      {
+        "m": 2,
+        "b": 6,
+        "pins": [
+          0,
+          6,
+          24,
+          4,
+          2,
+          10,
+          1
+        ],
+        "rank": 7,
+        "steps": [
+          {
+            "r": 7,
+            "before": 0,
+            "after": 1,
+            "rank": 7
+          }
+        ],
+        "terminal": [
+          1,
+          5
+        ],
+        "feasiblePhases": 25,
+        "PM": 208,
+        "opt": 12
+      },
+      {
+        "m": 3,
+        "b": 6,
+        "pins": [
+          0,
+          6,
+          24,
+          42,
+          4,
+          2,
+          10
+        ],
+        "rank": 7,
+        "steps": [
+          {
+            "r": 7,
+            "before": 0,
+            "after": 1,
+            "rank": 7
+          }
+        ],
+        "terminal": [
+          2,
+          5,
+          5
+        ],
+        "feasiblePhases": 31,
+        "PM": 2240,
+        "opt": 18
+      },
+      {
+        "m": 4,
+        "b": 6,
+        "pins": [
+          0,
+          6,
+          24,
+          42,
+          60,
+          4,
+          2
+        ],
+        "rank": 7,
+        "steps": [
+          {
+            "r": 7,
+            "before": 0,
+            "after": 1,
+            "rank": 7
+          }
+        ],
+        "terminal": [
+          3,
+          5,
+          5,
+          5
+        ],
+        "feasiblePhases": 42,
+        "PM": 24832,
+        "opt": 28
+      }
+    ]
+  }
+}

@@ -1,0 +1,825 @@
+{
+  "stats": {
+    "banks": 59,
+    "PMs": 26388,
+    "targetPMs": 51,
+    "qPairChecks": 448,
+    "cupChecks": 1363,
+    "radicalChecks": 26,
+    "walshCoeffChecks": 161,
+    "correctedPMs": 26388,
+    "detMomentChecks": 7269,
+    "smallIsolationChecks": 59,
+    "squaredMomentChecks": 59,
+    "perturbedCountChecks": 112,
+    "nontrivTwists": 20
+  },
+  "census": {
+    "J1r0t3": 4,
+    "J2r2t0": 24,
+    "J1r0t1": 17,
+    "J2r2t1": 8,
+    "J2r2t3": 2,
+    "J0r0t3": 2,
+    "J2r0t1": 1,
+    "J3r0t1": 1
+  },
+  "controls": [
+    {
+      "name": "cube0",
+      "N": 12,
+      "W": 4,
+      "genus": 1,
+      "J": 1,
+      "r": 0,
+      "radical": 1,
+      "twistBits": 2,
+      "PMs": 9,
+      "targets": 3,
+      "negativeOriginalTargets": 2,
+      "correctedNegativePMs": 2,
+      "coeff": [
+        1
+      ],
+      "approxResidualBound": 22,
+      "approxSigned": 21
+    },
+    {
+      "name": "hardPair1",
+      "N": 24,
+      "W": 8,
+      "genus": 2,
+      "J": 1,
+      "r": 0,
+      "radical": 1,
+      "twistBits": 0,
+      "PMs": 45,
+      "targets": 1,
+      "negativeOriginalTargets": 0,
+      "correctedNegativePMs": 20,
+      "coeff": [
+        1
+      ],
+      "approxResidualBound": 420,
+      "approxSigned": 61
+    },
+    {
+      "name": "hardPair2",
+      "N": 48,
+      "W": 16,
+      "genus": 4,
+      "J": 2,
+      "r": 0,
+      "radical": 2,
+      "twistBits": 0,
+      "PMs": 1053,
+      "targets": 1,
+      "negativeOriginalTargets": 0,
+      "correctedNegativePMs": 520,
+      "coeff": [
+        1
+      ],
+      "approxResidualBound": 51740,
+      "approxSigned": 845
+    },
+    {
+      "name": "hardPair3",
+      "N": 72,
+      "W": 24,
+      "genus": 6,
+      "J": 3,
+      "r": 0,
+      "radical": 3,
+      "twistBits": 0,
+      "PMs": 24786,
+      "targets": 1,
+      "negativeOriginalTargets": 0,
+      "correctedNegativePMs": 12376,
+      "coeff": [
+        1
+      ],
+      "approxResidualBound": 3001697,
+      "approxSigned": 5106
+    }
+  ],
+  "cubeAll": [
+    {
+      "name": "cube0",
+      "J": 1,
+      "r": 0,
+      "targets": 3,
+      "negativeOriginalTargets": 2,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube1",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube2",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube3",
+      "J": 2,
+      "r": 2,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube4",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube5",
+      "J": 2,
+      "r": 2,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube6",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube7",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube8",
+      "J": 2,
+      "r": 2,
+      "targets": 3,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube9",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube10",
+      "J": 2,
+      "r": 2,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube11",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube12",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube13",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube14",
+      "J": 2,
+      "r": 2,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube15",
+      "J": 1,
+      "r": 0,
+      "targets": 3,
+      "negativeOriginalTargets": 2,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube16",
+      "J": 1,
+      "r": 0,
+      "targets": 3,
+      "negativeOriginalTargets": 2,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube17",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube18",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube19",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube20",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 0,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube21",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube22",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube23",
+      "J": 2,
+      "r": 2,
+      "targets": 3,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube24",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube25",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube26",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 0,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube27",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 0,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube28",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube29",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube30",
+      "J": 2,
+      "r": 2,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube31",
+      "J": 0,
+      "r": 0,
+      "targets": 3,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube32",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube33",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube34",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube35",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 0,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube36",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube37",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube38",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube39",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 0,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube40",
+      "J": 2,
+      "r": 2,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube41",
+      "J": 1,
+      "r": 0,
+      "targets": 3,
+      "negativeOriginalTargets": 2,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube42",
+      "J": 2,
+      "r": 2,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube43",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube44",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube45",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube46",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube47",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube48",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube49",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 0,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube50",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 0,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube51",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube52",
+      "J": 1,
+      "r": 0,
+      "targets": 1,
+      "negativeOriginalTargets": 0,
+      "twistBits": 2,
+      "coeff": [
+        1
+      ]
+    },
+    {
+      "name": "cube53",
+      "J": 2,
+      "r": 2,
+      "targets": 0,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube54",
+      "J": 2,
+      "r": 2,
+      "targets": 1,
+      "negativeOriginalTargets": 1,
+      "twistBits": 0,
+      "coeff": [
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cube55",
+      "J": 0,
+      "r": 0,
+      "targets": 3,
+      "negativeOriginalTargets": 0,
+      "twistBits": 0,
+      "coeff": [
+        1
+      ]
+    }
+  ]
+}
