@@ -1,0 +1,3 @@
+# Research batch 2026-12-28 1230 UTC
+
+Verified low-degree actual mask retraction support image and deterministic or randomized feature atom acquisition, independently rerun fixed controls; exact grouped cheap branchwidth tree acquisition with both-field cut spanning bank test (independent logical all-cut checks, no branchwidth program run); paid high-support real inferred scalar Boolean validity with exact physical owner recourse; mixed-field projected rank submodularity criterion; and bounded-degree opposite-sign context witness and measured strong gauge-submodular backdoor search. All are conditional on the stated exact verification or oracle premises, not a generic favorable structure, universal NP inclusion or new sampled raw stock.

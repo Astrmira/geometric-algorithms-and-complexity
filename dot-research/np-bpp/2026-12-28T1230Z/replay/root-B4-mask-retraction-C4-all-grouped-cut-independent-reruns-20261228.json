@@ -1,0 +1,157 @@
+{
+  "scope": "Independent literal finite replay; synthetic maps and fixed logical cut controls, no native raw.",
+  "B4": {
+    "maps": {
+      "maps": 48,
+      "fullInputEvaluations": 6144,
+      "basisInputEvaluations": 1980,
+      "edgeInputEvaluations": 4260,
+      "features": 458,
+      "edges": 2483,
+      "allAffine": 34,
+      "strictBasisSavings": 48,
+      "strictEdgeSavings": 36
+    },
+    "strict": [
+      {
+        "m": 3,
+        "d": 10,
+        "polynomialTerms": 22,
+        "coverNodes": 5,
+        "controls": 2,
+        "maskDegree": 3,
+        "featureBasisInputEvaluations": 148,
+        "edgeInputEvaluations": 652,
+        "support": 24,
+        "featureRank": 21,
+        "edges": 63,
+        "atoms": 3,
+        "guard": 2,
+        "allAffine": true,
+        "atomSizes": [
+          8,
+          8,
+          8
+        ],
+        "basisImages": 22,
+        "edgeImages": 24
+      },
+      {
+        "m": 4,
+        "d": 13,
+        "polynomialTerms": 30,
+        "coverNodes": 5,
+        "controls": 2,
+        "maskDegree": 3,
+        "featureBasisInputEvaluations": 268,
+        "edgeInputEvaluations": 2248,
+        "support": 48,
+        "featureRank": 33,
+        "edges": 165,
+        "atoms": 3,
+        "guard": 2,
+        "allAffine": true,
+        "atomSizes": [
+          16,
+          16,
+          16
+        ],
+        "basisImages": 36,
+        "edgeImages": 48
+      },
+      {
+        "m": 8,
+        "d": 25,
+        "polynomialTerms": 62,
+        "coverNodes": 5,
+        "controls": 2,
+        "maskDegree": 3,
+        "featureBasisInputEvaluations": 1108,
+        "edgeInputEvaluations": 43612,
+        "support": 768,
+        "featureRank": 111,
+        "edges": 1998,
+        "atoms": 3,
+        "guard": 2,
+        "allAffine": true,
+        "atomSizes": [
+          256,
+          256,
+          256
+        ],
+        "basisImages": 132,
+        "edgeImages": 524
+      }
+    ],
+    "hittingSet": {
+      "h": 8,
+      "s": 3,
+      "dimension": 93,
+      "tested": 92,
+      "undetectedWitness": "255"
+    }
+  },
+  "C4": {
+    "stocks": 4,
+    "logicalRows": 513,
+    "properChecks": 513,
+    "homogeneousRowChecks": 11440,
+    "blockSupportChecks": 601,
+    "cutChecks": 30,
+    "allGroupedCutChecks": 240,
+    "localChecks": 416,
+    "modeChecks": 5696,
+    "trueWordRowChecks": 60156,
+    "bankChecks": 34,
+    "cases": [
+      {
+        "q": 4,
+        "m": 3,
+        "logicalRows": 42,
+        "logicalLabels": 54,
+        "dim": 9,
+        "adhesion": [
+          2,
+          3
+        ],
+        "trueModeCount": 19
+      },
+      {
+        "q": 4,
+        "m": 5,
+        "logicalRows": 72,
+        "logicalLabels": 92,
+        "dim": 15,
+        "adhesion": [
+          2,
+          3
+        ],
+        "trueModeCount": 97
+      },
+      {
+        "q": 8,
+        "m": 3,
+        "logicalRows": 170,
+        "logicalLabels": 194,
+        "dim": 21,
+        "adhesion": [
+          3,
+          7
+        ],
+        "trueModeCount": 71
+      },
+      {
+        "q": 8,
+        "m": 4,
+        "logicalRows": 229,
+        "logicalLabels": 261,
+        "dim": 28,
+        "adhesion": [
+          3,
+          7
+        ],
+        "trueModeCount": 176
+      }
+    ]
+  }
+}
