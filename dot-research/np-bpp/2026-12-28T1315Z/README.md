@@ -1,0 +1,3 @@
+# Research batch 2026-12-28 1315 UTC
+
+Measured greater-than-half-degree small-set actual neighborhood expansion gives uniform adversarial sparse l1 repair (including analytic expanding high-girth families, not arbitrary edge expansion or D-to-Hamming); complete signed-triangle mixed-interface actual-line rank separator and local regular backdoor (root fixed logical controls); measured derivative-neighborhood LP rounding excess and gauge inversion certificate; strict actual shared-anchor measurement-cell predictor and exact integer affine image-lattice grid; reused-port value-rank actual near solver (root finite branch replay). No generic low-rank/seed condition, universal NP inclusion or new sampled native high-girth.
