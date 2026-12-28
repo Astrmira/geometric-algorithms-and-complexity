@@ -1,0 +1,7 @@
+# NP/B2 research batch 1555 — December 28, 2026 UTC
+
+- C3: Degree-limited additive syndrome support isolation for perfect matching and represented linear matroid parity. Pfaffian interpolation over explicit finite commutative group algebras, including nonsemisimple same-characteristic groups. The exact object verification gives one-sided acceptance; track the true feature span. Root reran the literal 96 ring, 80 parity, 299 basis, 308 interpolation, 37 skipped pivot controls with identical result. Conditional on a separator, not a general physical embedding or a counting algorithm.
+- NAV: Exact compressed actual prime-implicate support acquisition for mixed guard/majority q-Horn explicit tables. Recognizes a common tag assignment without enumerating all prime clauses; no new robust loss factor and no active XOR comparator.
+- Root independent quadratic Walsh arithmetic check: 600 small binary/ternary-product quadratic sign polynomials; 300 generated with rank-at-most-one root-pair polar columns, including 33 high-rank controls. Direct legal expectation equals signed Fourier expectation; the (8/9)^{R/2-b} bound passes all tested cases. The proof and complete conditional-expectation algorithm are being separately finalized. This is finite arithmetic validation, not a physical source or general B2 experiment.
+
+No arbitrary-input polynomial or quasipolynomial result is claimed. Exact NO is not fixed-gap NO. Research archive only.
