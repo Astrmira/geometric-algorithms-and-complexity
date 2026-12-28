@@ -1,0 +1,8 @@
+# Abstract B2 / NP–QP research, 2026-12-28 02:15 UTC
+
+- C7 actual balanced grouped-source hybrid: bijunctive connected component exact boundary projection with saved genuine 2SAT witness plus verified known KKR delta-cover edge-CSP. Actual N36/N108 controls true implication boundary and connected proper exact5; actual N9 SAT but non-Δ boundary honestly rejected. Root rerun passes. No generic solver; proof review pending.
+- C4 exact minimum actual shared mismatches among true soft tight menus via **two** parity targets with published KKR Theorem21; true physical reduced-slack lower/upper recourse conditional full-domain local witnesses and measured κ/M. Author odd cycle 20 actual OR3 rows OPT1, independently rerun 1,048,576 valid factor labels per target. Separate root direct factor-side enumeration 66 controls / 670 local-profile families / 2,750,464 valid factor-side labels, all min(J0,J1)=true physical mismatch; strict both odd cycles J=(2,1), B=1. No global small κ/M, no KKR implementation or native B2 generalization claimed.
+- NAV outlier-stable two-sphere threshold cleanup and minimum observed cross-label count, under stated actual primitive gluing geometry. Proof pending peer audit; globally small port-scale boundary/type error, not exact mode recovery.
+- Graph basis-independent low-weight image quotient via actual parity check signatures, exact coset optimization for measured codim k; no-alias/highgirth and alias-loss linear bound k≥max(0,(g−3 a_loss)/10). Actual lowgirth cactus k0 but original column support4, author finite exact comparison. Physical small boundary vs quotient class distinction explicit; no rich highgirth gain claimed.
+
+General B2 QP and NP⊆BPTIME(n^{O(log n)})/NP⊆BPP remain unproved.
