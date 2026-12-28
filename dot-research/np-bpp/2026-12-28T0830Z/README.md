@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 08:30 UTC
+
+Eight evidence files. C4–Graph–C3 arbitrary-span complete QP acquisition of measured unified metric-entropy comparators; C3 finite odd-energy Hankel/Walsh exact conditional counting; NAV maximum graphic pairing forest residual 2SAT with actual implication-core branching (C3 independently audited); C7 sharp cube-root legal nearest-exact repair for actual degree3 tree sources and blind typed parser; B4 integer objective congruence and strict no-rank-one actual arithmetic LP valid cuts, root exact replay N315/504/714; Graph measured arbitrary integer kernel basis BC good and matroid greedy congestion. The algorithmic claims remain conditioned on verified structure; no general NP inclusion.

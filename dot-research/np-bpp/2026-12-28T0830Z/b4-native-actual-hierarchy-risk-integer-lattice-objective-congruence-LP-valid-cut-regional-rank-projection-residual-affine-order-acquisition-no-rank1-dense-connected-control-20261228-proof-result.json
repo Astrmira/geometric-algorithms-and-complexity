@@ -1,0 +1,150 @@
+{
+  "rankOne": [
+    {
+      "m": 1,
+      "N": 6,
+      "ranks": [
+        5,
+        5
+      ],
+      "uniformRankOne": true,
+      "LP_max": 6,
+      "integerRiskStep": 12,
+      "rounded": 0,
+      "exactWeight": 2
+    },
+    {
+      "m": 3,
+      "N": 18,
+      "ranks": [
+        17,
+        17
+      ],
+      "uniformRankOne": true,
+      "LP_max": 18,
+      "integerRiskStep": 36,
+      "rounded": 0,
+      "exactWeight": 6
+    },
+    {
+      "m": 5,
+      "N": 30,
+      "ranks": [
+        29,
+        29
+      ],
+      "uniformRankOne": true,
+      "LP_max": 30,
+      "integerRiskStep": 60,
+      "rounded": 0,
+      "exactWeight": 10
+    }
+  ],
+  "noRankOne": [
+    {
+      "m": 2,
+      "M": 15,
+      "logicalLabels": 21,
+      "rank": 6,
+      "logicalRanks": [
+        15,
+        15
+      ],
+      "actualN": 315,
+      "actualRank": 96,
+      "allLogicalRowsRank2": true,
+      "cutLPupper": "2/3",
+      "LPWitnessCount": 2,
+      "LPwitnesses": [
+        630,
+        630
+      ],
+      "pair": 12,
+      "fixed": 3,
+      "residualRank": 2,
+      "projectedRisk": 0,
+      "exact": {
+        "N": 315,
+        "scaledW": 630,
+        "counts": [
+          0,
+          315,
+          0,
+          0
+        ],
+        "highCount": 135
+      }
+    },
+    {
+      "m": 3,
+      "M": 24,
+      "logicalLabels": 33,
+      "rank": 9,
+      "logicalRanks": [
+        24,
+        24
+      ],
+      "actualN": 504,
+      "actualRank": 153,
+      "allLogicalRowsRank2": true,
+      "cutLPupper": "2/3",
+      "LPWitnessCount": 3,
+      "LPwitnesses": [
+        1008,
+        1008,
+        1008
+      ],
+      "pair": 18,
+      "fixed": 6,
+      "residualRank": 3,
+      "projectedRisk": 0,
+      "exact": {
+        "N": 504,
+        "scaledW": 1008,
+        "counts": [
+          0,
+          504,
+          0,
+          0
+        ],
+        "highCount": 216
+      }
+    },
+    {
+      "m": 4,
+      "M": 34,
+      "logicalLabels": 46,
+      "rank": 12,
+      "logicalRanks": [
+        34,
+        34
+      ],
+      "actualN": 714,
+      "actualRank": 216,
+      "allLogicalRowsRank2": true,
+      "cutLPupper": "2/3",
+      "LPWitnessCount": 4,
+      "LPwitnesses": [
+        1428,
+        1428,
+        1428,
+        1428
+      ],
+      "pair": 24,
+      "fixed": 10,
+      "residualRank": 4,
+      "projectedRisk": 0,
+      "exact": {
+        "N": 714,
+        "scaledW": 1428,
+        "counts": [
+          0,
+          714,
+          0,
+          0
+        ],
+        "highCount": 306
+      }
+    }
+  ]
+}
