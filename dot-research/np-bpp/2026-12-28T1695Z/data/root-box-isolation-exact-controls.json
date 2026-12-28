@@ -1,0 +1,42 @@
+{
+  "tests": 100,
+  "policies": 37256,
+  "reachableTargets": 889,
+  "isolated": 889,
+  "nonSingletonMax": 11,
+  "nonSingletonTight": 108,
+  "zeroSubsetChecks": 16513,
+  "uniqueTargets": 103,
+  "cyclic": [
+    {
+      "e": 2,
+      "policies": 2,
+      "targets": 2,
+      "unique": 2
+    },
+    {
+      "e": 3,
+      "policies": 4,
+      "targets": 3,
+      "unique": 2
+    },
+    {
+      "e": 4,
+      "policies": 8,
+      "targets": 4,
+      "unique": 2
+    },
+    {
+      "e": 6,
+      "policies": 32,
+      "targets": 6,
+      "unique": 2
+    },
+    {
+      "e": 12,
+      "policies": 2048,
+      "targets": 12,
+      "unique": 2
+    }
+  ]
+}
