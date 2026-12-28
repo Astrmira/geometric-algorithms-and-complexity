@@ -1,0 +1,188 @@
+{
+  "b4-c3-c4-native-actual-spectral-shift-mixture-convolution-TV-Fourier-target-amplitude-essential-annihilator-verified-concatenated-code-short-dependency-free-actual-row-walk-measure-unique-affine-target-pin-20261228-proof": {
+    "eq": true,
+    "z": {
+      "radial": {
+        "r": 32768,
+        "m": "524288",
+        "L": 64,
+        "randomCodeDistanceLower": 0.25,
+        "usedConservativeDelta": 0.125,
+        "noShortDependencyBoundLog2": -23031,
+        "p0": 2.9e-8,
+        "bulkTV": 0.015522995,
+        "bulkPlusAuxUpper": 0.023335495,
+        "targetThreshold": 0.25,
+        "requiredTV": 0.03125,
+        "individualGlobalLower": 0.999511719,
+        "shiftChecks": [
+          {
+            "underlyingSubset": 0,
+            "external": 1,
+            "tv": 0.333333333
+          },
+          {
+            "underlyingSubset": 1,
+            "external": 0,
+            "tv": 0.999834734
+          },
+          {
+            "underlyingSubset": 1,
+            "external": 1,
+            "tv": 0.999888955
+          },
+          {
+            "underlyingSubset": 2,
+            "external": 0,
+            "tv": 0.999834714
+          },
+          {
+            "underlyingSubset": 2,
+            "external": 1,
+            "tv": 0.999917352
+          },
+          {
+            "underlyingSubset": 4,
+            "external": 0,
+            "tv": 0.999999944
+          },
+          {
+            "underlyingSubset": 4,
+            "external": 1,
+            "tv": 0.99999998
+          },
+          {
+            "underlyingSubset": 8,
+            "external": 0,
+            "tv": 0.999999999
+          },
+          {
+            "underlyingSubset": 8,
+            "external": 1,
+            "tv": 0.999999999
+          },
+          {
+            "underlyingSubset": 16,
+            "external": 0,
+            "tv": 0.999999999
+          },
+          {
+            "underlyingSubset": 16,
+            "external": 1,
+            "tv": 0.999999999
+          },
+          {
+            "underlyingSubset": 64,
+            "external": 0,
+            "tv": 0.999999999
+          },
+          {
+            "underlyingSubset": 64,
+            "external": 1,
+            "tv": 0.999999999
+          },
+          {
+            "underlyingSubset": 128,
+            "external": 0,
+            "tv": 0.999999999
+          },
+          {
+            "underlyingSubset": 128,
+            "external": 1,
+            "tv": 0.999999999
+          },
+          {
+            "underlyingSubset": 256,
+            "external": 0,
+            "tv": 0.999999999
+          },
+          {
+            "underlyingSubset": 256,
+            "external": 1,
+            "tv": 1
+          }
+        ],
+        "exactBigIntChecks": true
+      },
+      "small": [
+        {
+          "r": 3,
+          "generators": [
+            1,
+            2,
+            4
+          ],
+          "L": 2,
+          "logicalLabels": 14,
+          "logicalDim": 4,
+          "bulkRows": 270,
+          "auxRows": 0,
+          "M": 270,
+          "N": 5670,
+          "targets": 1,
+          "physicalChecks": 90720,
+          "exactGeneratorDelta": 0.3333333333333333,
+          "actualTV": 0.1506172839506173,
+          "nearPinThreshold": 0.08333333333333333,
+          "passesNearPin": false,
+          "individualPins": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "minIndividualTV": 0.18518518518518517
+        },
+        {
+          "r": 3,
+          "generators": [
+            1,
+            2,
+            4,
+            7
+          ],
+          "L": 2,
+          "logicalLabels": 15,
+          "logicalDim": 4,
+          "bulkRows": 896,
+          "auxRows": 3,
+          "M": 899,
+          "N": 18879,
+          "targets": 1,
+          "physicalChecks": 302064,
+          "exactGeneratorDelta": 0.5,
+          "actualTV": 0.04968483500185391,
+          "nearPinThreshold": 0.125,
+          "passesNearPin": true,
+          "individualPins": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "minIndividualTV": 0.04931405265109381
+        }
+      ]
+    }
+  },
+  "b4-native-actual-spectral-mixture-walk-radial-frequency-blind-generator-pair-prefix-candidate-one-sided-legal-phase-seed-20261228-addendum": {
+    "eq": true,
+    "z": {
+      "frequency": {
+        "top": 1.008938710869376e-8,
+        "highGenerator": 9.934165786779437e-9,
+        "lowGenerator": 9.934164602516662e-9,
+        "maxOther": 3.8488184423783e-14,
+        "highLowGap": 1.184262775001e-15,
+        "auxBound": 6.938893903e-18,
+        "gapOverAux": 170.6702525505307
+      }
+    }
+  }
+}
