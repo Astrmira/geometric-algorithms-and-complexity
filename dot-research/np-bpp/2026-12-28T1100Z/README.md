@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 11:00 UTC
+
+Conditional structural B2 developments: integer feasibility/SNF sign property-B split and exact/near graph shore repair (independent audit PASS, strict centered 4-sparse control and both-shore failure boundary); actual global odd-basis factor influence and local readout rank acquisition; exact paid multi-witness super-span monotone fixed-K solver; adjacent Hamming layer semantic quadratic hull obstruction and global guard bound (root finite replay); exact two-affine-subspace union minimum semantic quadratic rank. No universal integer one-shore, low influence, low support, or favorable comparator claim; no general NP inclusion.
