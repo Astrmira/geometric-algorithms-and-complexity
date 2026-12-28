@@ -1,0 +1,3 @@
+# B2 NP/QP/BPP research evidence — 2026-12-28 06:33 UTC
+
+Three evidence files. One fixed existing N40320 derived giant GF2 degree-three inhomogeneous bank (same chart, no raw/optimizer): 14,848 input rows, 14,280 rank, leading degree0/1/2/3 =0/0/320/13960; 192 new quadratic relations, no linear pin/constant NO. Previous real-character rank coincidence 6235 is only numerical; once-divided 2-adic bridge scoped, later refinement pending. Actual grid pair-source normal-subspace tree forces graphic treewidth and local true Boolean cube/regularity under all-target preservation, method boundary not algorithm lower. No general NP inclusion.
