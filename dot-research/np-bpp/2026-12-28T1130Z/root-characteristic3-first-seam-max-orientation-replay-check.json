@@ -1,0 +1,77 @@
+{
+  "results": [
+    {
+      "name": "A",
+      "d": 2,
+      "MImax": 1,
+      "I": [
+        0
+      ],
+      "designedSigns": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "actual": {
+        "r": 1,
+        "s": 0,
+        "excess": 2,
+        "gf4": 5,
+        "raw3": 14,
+        "raw2": 14,
+        "rawQ": 14,
+        "connected": true,
+        "proper": true,
+        "exactSheet0": true
+      },
+      "allOrientationPatternCounts_r_s_gf4": {
+        "0,0,4": 8,
+        "1,0,5": 54,
+        "0,1,5": 2
+      }
+    },
+    {
+      "name": "B",
+      "d": 2,
+      "MImax": 1,
+      "I": [
+        1
+      ],
+      "designedSigns": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "actual": {
+        "r": 1,
+        "s": 1,
+        "excess": 1,
+        "gf4": 8,
+        "raw3": 24,
+        "raw2": 24,
+        "rawQ": 24,
+        "connected": true,
+        "proper": true,
+        "exactSheet0": true
+      },
+      "allOrientationPatternCounts_r_s_gf4": {
+        "1,1,8": 318,
+        "0,1,7": 56,
+        "0,2,8": 24,
+        "1,0,8": 90,
+        "1,0,7": 6,
+        "1,1,7": 18
+      }
+    }
+  ],
+  "scope": "finite two fixed base supports and exhaustive orientations"
+}

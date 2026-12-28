@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 11:30 UTC
+
+Conditional B2 structural mathematics: characteristic-dividing-width cyclic prime-power chain-ring exact kernel exponents and affine consistency tradeoff; exact characteristic-three first-seam row orientation MI maximum with root exhaustive fixed supports (independent audit PASS); supplied odd actual word best legal disjoint response in cubic complement graph; exact negative quadratic Gauss subspace dual criterion for maximal odd-field twist kernel, fixed finite d=3,5,7 root replay. No generic rank-repeat, favorable odd word, negative subspace existence, general solver, or NP inclusion.
