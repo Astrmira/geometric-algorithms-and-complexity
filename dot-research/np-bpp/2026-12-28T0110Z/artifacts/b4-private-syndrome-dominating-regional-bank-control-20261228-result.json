@@ -1,0 +1,173 @@
+{
+  "random": {
+    "cases": 512,
+    "initialFeasible": 261,
+    "closureNo": 126,
+    "passes": 416,
+    "dimensionDrops": 1144,
+    "exhaustedRegions": 1396,
+    "stalledRegions": 18,
+    "dominationChecks": 3502,
+    "localBanks": 1414,
+    "strictCompressedRegions": 34,
+    "dpCases": 386,
+    "dpStates": 7780,
+    "dpJoinNodes": 215,
+    "joinPairs": 977,
+    "feasibleCostComparisons": 386,
+    "partialOracleComparisons": 15560,
+    "maxBank": 8,
+    "maxStates": 48,
+    "maxLambda": 3
+  },
+  "strict": {
+    "path": [
+      {
+        "m": 2,
+        "h": 1,
+        "initialGlobalRank": 3,
+        "finalGlobalRank": 1,
+        "dimDrops": 2,
+        "maxLocalRank": 1,
+        "maxBank": 2,
+        "pathLambda": 0,
+        "targets": 2,
+        "best": 1
+      },
+      {
+        "m": 2,
+        "h": 2,
+        "initialGlobalRank": 5,
+        "finalGlobalRank": 1,
+        "dimDrops": 4,
+        "maxLocalRank": 1,
+        "maxBank": 2,
+        "pathLambda": 0,
+        "targets": 2,
+        "best": 1
+      },
+      {
+        "m": 3,
+        "h": 1,
+        "initialGlobalRank": 5,
+        "finalGlobalRank": 2,
+        "dimDrops": 3,
+        "maxLocalRank": 2,
+        "maxBank": 3,
+        "pathLambda": 0,
+        "targets": 3,
+        "best": 2
+      },
+      {
+        "m": 3,
+        "h": 2,
+        "initialGlobalRank": 8,
+        "finalGlobalRank": 2,
+        "dimDrops": 6,
+        "maxLocalRank": 2,
+        "maxBank": 3,
+        "pathLambda": 0,
+        "targets": 3,
+        "best": 2
+      },
+      {
+        "m": 4,
+        "h": 1,
+        "initialGlobalRank": 7,
+        "finalGlobalRank": 3,
+        "dimDrops": 4,
+        "maxLocalRank": 2,
+        "maxBank": 3,
+        "pathLambda": 0,
+        "targets": 4,
+        "best": 3
+      },
+      {
+        "m": 4,
+        "h": 2,
+        "initialGlobalRank": 11,
+        "finalGlobalRank": 3,
+        "dimDrops": 8,
+        "maxLocalRank": 2,
+        "maxBank": 3,
+        "pathLambda": 0,
+        "targets": 4,
+        "best": 3
+      },
+      {
+        "m": 5,
+        "h": 1,
+        "initialGlobalRank": 9,
+        "finalGlobalRank": 4,
+        "dimDrops": 5,
+        "maxLocalRank": 2,
+        "maxBank": 3,
+        "pathLambda": 0,
+        "targets": 5,
+        "best": 6
+      },
+      {
+        "m": 5,
+        "h": 2,
+        "initialGlobalRank": 14,
+        "finalGlobalRank": 4,
+        "dimDrops": 10,
+        "maxLocalRank": 2,
+        "maxBank": 3,
+        "pathLambda": 0,
+        "targets": 5,
+        "best": 6
+      }
+    ],
+    "independentMin": {
+      "localEach": 1,
+      "locallyOptimalCombined": [
+        1,
+        1
+      ],
+      "trueTargets": [
+        "1,2",
+        "2,1",
+        "2,2"
+      ],
+      "globalOpt": 1
+    },
+    "exceptionOmission": {
+      "realTargets": 3,
+      "uncheckedMinimalOnlyTargets": 0
+    },
+    "stalls": {
+      "freeCubeOdd": [
+        "1",
+        "2",
+        "4",
+        "7"
+      ],
+      "chainOdd": [
+        "4",
+        "7"
+      ]
+    }
+  },
+  "combined": {
+    "cases": 512,
+    "initialFeasible": 261,
+    "closureNo": 126,
+    "passes": 416,
+    "dimensionDrops": 1144,
+    "exhaustedRegions": 1396,
+    "stalledRegions": 18,
+    "dominationChecks": 3570,
+    "localBanks": 1442,
+    "strictCompressedRegions": 34,
+    "dpCases": 386,
+    "dpStates": 7928,
+    "dpJoinNodes": 215,
+    "joinPairs": 977,
+    "feasibleCostComparisons": 386,
+    "partialOracleComparisons": 15856,
+    "maxBank": 8,
+    "maxStates": 48,
+    "maxLambda": 3
+  }
+}
