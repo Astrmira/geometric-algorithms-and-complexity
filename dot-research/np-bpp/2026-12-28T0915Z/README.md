@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 09:15 UTC
+
+Ten evidence files. B4 joint residue/cross-Gram cut-rank + exact/quantized minimum energy DP, root exact gate and K4 replays; Graph selected actual pseudoforest local hull residual-response-rank LP rounding; C4–C3 full valid quadratic low mixed-control bound/obstruction; C7 monotone paid high-rank bad-component near repair; C3–C4 derivative automatic switch and nonisotropic low equation-rank constant affine representative branching; Graph–C7 actual low local GF2 rank valid correction component matching/color coding. Measured and conditional only; no universal NP inclusion.
