@@ -1,0 +1,92 @@
+{
+  "ordinary": {
+    "rows": 900,
+    "variables": 606,
+    "gadgets": 300,
+    "visible": 6,
+    "visibleOccurrence": [
+      130,
+      138,
+      203,
+      154,
+      235,
+      340
+    ],
+    "localTruthAssignments": 9600
+  },
+  "certificate": {
+    "best": 25,
+    "optimalWords": [
+      21,
+      38,
+      45,
+      51
+    ],
+    "tightMenus": [
+      [
+        3,
+        5,
+        6
+      ],
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        5,
+        6
+      ],
+      [
+        3,
+        5,
+        6
+      ]
+    ],
+    "canonicalAllTightSupported": true,
+    "recoveredPrice": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "strictInterval": [
+      -1.5,
+      3.5
+    ],
+    "dual": 25,
+    "minSlack": 5,
+    "slacks": 32,
+    "duality": true
+  },
+  "round": {
+    "paths": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        4
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        5,
+        4,
+        7
+      ]
+    ],
+    "word": "110011",
+    "actualBad": 25,
+    "checks": 900
+  }
+}

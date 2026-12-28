@@ -1,0 +1,7 @@
+# Abstract B2 / NP–QP research, 2026-12-28 01:55 UTC
+
+- C3 planar signed Ising dual T-join actual guarded balanced exact-five source compiler, exact unrestricted physical defect by majority repair and private minimization, classical planar backend credited. Fixed N972/M1620 raw parser and exact OPT4; nonplanar K33 parser accepted but planar backend correctly rejects despite SAT. Independent rerun exact. Highwidth fixed-gap example not logarithmic girth.
+- C7 cographic Hall one-shore provider theorem on verified cubic bipartite support groups with prescribed uniform B-group desired parity. Exact structural SAT solver, including earlier active-rank negative; exception allows two independent readouts in one group, mixed-B negative outside criterion remains SAT. Fixed K33 replay independently rerun. Not general exact-five; peer proof audit pending.
+- C4 soft local-law LP universal-dual-tight-face complete compatible signable matroid certificate, classical weighted/valuated matroid literature credited. True ordinary unweighted OR3 control: 900 rows, positive OPT25 and nontrivial augmentation path length3, exact recovered dual and full physical backfill independently rerun. Replay checks an exact certificate, not a general LP implementation. Integral rounding only under verified compatible tight-menu hypotheses; peer proof audit pending.
+
+No universal B2 quasipolynomial algorithm or NP containment claim.
