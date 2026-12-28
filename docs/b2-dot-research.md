@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 184 批次、2582 个批次文件（另有两份历史索引/说明），约 27.06 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 186 批次、2617 个批次文件（另有两份历史索引/说明），约 27.41 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 ## 研究问题与当前状态
 
@@ -168,3 +168,9 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - 实际密端口非线性区域组合、光谱近似分块可核验条件，局部真实菜单和全局协调仍有区别。C4 整数值多项式固定因子归一化可低次数计算真二元配对拟阵 jet，并由 108 个整数网格检查独立复算；高估值严格例会正确地无当前层见证。Graph 局部切割收缩及 C3 混合救援掩码仅在各自可验证条件下成立。
 
 全局 B2 准多项式、NP⊆BPTIME(n^{O(log n)}) 和 NP⊆BPP 尚未证明。
+
+### 2026-12-28 01:40 UTC 增量
+
+- 在任意固定 a<1 情形，缩小实际类型覆盖的层数仍可保证原生固定间隙和对数围长，显式 SoS 次数下界 Ω(N^a)；系数依赖 a，非线性次数或一般算法下界。独立审计及有限类型换边检查通过。[证明](../dot-research/np-bpp/2026-12-28T0135Z/proofs/B2-native-actual-highRAWgirth-fixedgap-small-polynomial-sheet-iid-typed-lift-per-incidence-disjoint-cycle-donor-tail-nonseparated-repair-near-linear-SoS-degree-proof-20261228.md)。
+- 实际可验证行三着色的 3DM/B2 转为仅容量1/2的奇偶流。直接强健割收缩不能非平凡压缩，而保留原有偶值材料的限制修复恰等价于函数伪森林匹配模式和2SAT。独立有限检查 120 个小库存、1440 个基线；实际高围长三覆盖正例，仅限制求解，不把 KEEP NO 当成一般 NO。[证明](../dot-research/np-bpp/2026-12-28T0140Z/proofs/graph-audit-actual-row-colored-native-B2-cap-one-two-parity-flow-half-material-functional-exchange-pseudoforest-two-mode-2SAT-exact-KEEP-repair-highgirth-three-cover-proof-20261227.md)。
+- C3 真实缺陷下界的缺失类动态秩条件及其线性秩反例、C4 奇素数指纹与特征二群代数及全异匹配展开、B4 全局隐藏坐标消元和内在切口秩、NAV 共规范中值菜单的最小不一致优化，均按各自适用前提归档；多数封闭菜单的零不一致判定自身已是2SAT，不要求共规范。没有一般结构保证。
