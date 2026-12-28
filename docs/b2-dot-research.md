@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 250 批次、3571 个批次文件（另有两份历史索引/说明），约 36.14 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 256 批次、3634 个批次文件（另有两份历史索引/说明），约 36.68 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -319,3 +319,6 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - 0645Z–0655Z：真实 N585 从空字符字典逐步添加 {1,4}，D={0,1,4} 即闭合，精确有理解原始585行。转向 fixedgap promise 的物理预算：真实 readout clamp、paid pair/私有 phase、signed cross-tail min-plus、weighted 2SAT/VC half-core、robust partial profiles；真物理 N567 D12、N1995 D20、N2100 精确无解但近 D4（不属于固定间隙 NO）；实际取消校准 N3423/N14637均 D12，factor3 attenuation实际 D3。见 [0645Z](../dot-research/np-bpp/2026-12-28T0645Z/README.md)、[0650Z](../dot-research/np-bpp/2026-12-28T0650Z/README.md)、[0655Z](../dot-research/np-bpp/2026-12-28T0655Z/README.md)。所有预算、低符号、可分解条件须实测/证明，仍无一般 NP inclusion.
 
 - 0700Z–0720Z：真实 factor3 近误差 D3，初级标签 LP/阈值产品菜单实际行支付，signed nonlinear/spectral/numerical rank预算法；真实 6k 循环块 exact D*=N/6，N42s socket chain H1=(Z/9)^s 且真实 legal D/N≥1/63、root s2/3/4实际 gradient复算，N27 H1=0 整数填充/三组精确字；局部谱、拓扑/cochain方法限制、真 odd 检测/有限代数仍限定结构。见 [0700Z](../dot-research/np-bpp/2026-12-28T0700Z/README.md)、[0705Z](../dot-research/np-bpp/2026-12-28T0705Z/README.md)、[0715Z](../dot-research/np-bpp/2026-12-28T0715Z/README.md)、[0720Z](../dot-research/np-bpp/2026-12-28T0720Z/README.md)。无普适 NP inclusion.
+
+### 07:50 UTC 更新
+实根图与 ADE：可验证整数根度量下反射闭包、分类和完整实核精确多项式求解；近整数 Gram 可用三行零和/锚点 SPD 复原。独立复算固定 E8 轨道失败（236/240 互异行，实核维数24），证明反对称三分区必有偶核额外维数；非反对称四行六材料补丁则构造真实 N84，实核维数8、GF2 核维数15、W28、逐行精确。KS 几何给固定间隙的真实短围长正三次底座，真实局部轴独立、零线能量 Gram；排除普适局部低秩/闭包。另有原生 GF2 高阶行 motif 非枚举取得、条件 entropy Tjoin 近修复、weighted TV entropy 低秩条件及稠密真 YES 反例、实际基下分块 LP 证书限制。参阅 [0725Z](../dot-research/np-bpp/2026-12-28T0725Z/README.md)、[0730Z](../dot-research/np-bpp/2026-12-28T0730Z/README.md)、[0735Z](../dot-research/np-bpp/2026-12-28T0735Z/README.md)、[0740Z](../dot-research/np-bpp/2026-12-28T0740Z/README.md)、[0745Z](../dot-research/np-bpp/2026-12-28T0745Z/README.md)、[0750Z](../dot-research/np-bpp/2026-12-28T0750Z/README.md)。普适 NP 包含关系仍未证明。
