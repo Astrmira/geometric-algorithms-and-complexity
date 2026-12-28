@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	f04a7fb52b465eec7a32cfbd24a4ace4ee59021bdc17e24e7de2c5f2bfe3626a	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	450630b9eead62d06162dc5c94e3875d1648097f91ab3bc8f6f3b7f04391fefe	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -943,6 +943,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	f0
 1918	笔记	notes/1918_predicting_one_slope_from_any_fixed_number_of_reals_per_terminal.md	末端存任意固定个实数，起点单独设计半代数读法，仍猜不中三步路的第一个斜率	1906,1917,1902,1919,1916	-	142eb30a5194e21f0ef1113b9bc0c3893d81bc362231ee918905e25942004295	-	-
 1919	笔记	notes/1919_one_extra_path_coordinate_per_edge_of_every_fixed_simple_bipartite_graph.md	任意固定二部图上的三步路径，每条边都再贡献一个独立的代数检验坐标	1905,1902,1918,1916,1901	-	48b9fb327e2305d1667274fcb55f1b84c30565b9db0a13cff283c42c54d5723d	-	-
 1920	笔记	notes/1920_the_information_cost_of_predicting_a_fraction_of_first_steps_from_the_terminals.md	只看路径末端来编码，猜中多少比例就要付多少比例的完整编号	1916,1917	-	e3b204ab6ca0c87ca6ff730b88c6e324dc43902ed7eeb779564d7aff40dd2f77	-	-
+1921	笔记	notes/1921_recovering_the_velocities_of_neighboring_lines_from_common_projections.md	同时改变两侧的坐标，少数投影足以复原邻行的速度	1820,1922	-	6fa308c14097f015d2c465caba45c0e73b82fc42de9b2c47109ced1e40f7d666	-	-
+1922	笔记	notes/1922_recovering_all_prefix_slopes_with_a_different_stopping_time_on_each_row.md	行各自截止时，怎样一起读出前缀的全部斜率	1921,438,439,1923	-	d66b77d25073c19bead954dfbc9d3878ee4ce06dfbb0786da969a7307706b1c0	-	-
+1923	笔记	notes/1923_feeding_slopes_back_to_the_sites_over_many_rounds.md	把相邻行的斜率传回点上，再读下一轮，多少轮以后才可能出现大量弯曲	1922,1819,1924,1907	-	29bab6c2992be18fcffcb69cdecd93946f2ae8fd80fbdea46a0c619ee06fcb83	-	-
+1924	笔记	notes/1924_multiplying_by_the_row_dilation_to_preserve_the_first_bend.md	先乘上行的伸缩因子，保留第一次弯曲而不展开倒数	1820,1830,1923,1925	-	9c3f2988027eed92097f9004ef2df60417f983cb53cc9f43e2bda6327e4291bc	-	-
+1925	笔记	notes/1925_how_early_the_horizontal_coordinates_must_depart_from_affine_motion.md	若靠逐阶变形获得超线性幂次，横坐标必须在每行很早就散开	1818,1819,1830,1924	-	80cb8ab1703afbfefd54b1d467ac34365b075b67dd28eb84ca27875ac1047c7f	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1297,4 +1302,5 @@ paired_three_step_paths_and_algebraic_readouts.py	复算	experiments/handbook_20
 first_differences_and_block_decoding.py	复算	experiments/handbook_20261223/first_differences_and_block_decoding.py	1907–1910 首次分开、任意特征重根、分块解码、实数首项与两套错开网格	1907,1908,1909,1910	-	9f3e750072861ae795e7622a71ca1cbe8d2821fec07ce03914b901ea59252ded	experiments/handbook_20261223/全量复算.txt#L1395-L1399	59be7f52020572d3f7b4c63371d686369128bbb632dcecd66e1ec6d95243d223
 projection_growth_and_stopped_readouts.py	复算	experiments/handbook_20261223/projection_growth_and_stopped_readouts.py	1911–1915 前缀投影、删除已截止端点、平方根次数紧例、行相位和频率	1911,1912,1913,1914,1915	-	3eb0aed95961f4d92f408d20d4c865abf19bbc597da937e04ff2a53362162fd0	experiments/handbook_20261223/全量复算.txt#L1401-L1405	82779e380aa76c3f6f8cbae2572cee30cf8faee67e3c7ed55277c8b0736c444f
 thin_cells_terminal_projections_and_path_information.py	复算	experiments/handbook_20261223/thin_cells_terminal_projections_and_path_information.py	1916–1920 细长格、拆点谱投影、删边后的候选和联合消息的截断信息量	1916,1917,1918,1919,1920	-	3ed45b30b338098f26ea12314fc0ec4912dd22813e63872355a4c88e058892b6	experiments/handbook_20261223/全量复算.txt#L1407-L1410	e0bfcfa9b162f124990194a97eae597adbe5c3f69058844a24fb54e96679c701
+projected_velocities_and_slopes_on_stopped_rows.py	复算	experiments/handbook_20261223/projected_velocities_and_slopes_on_stopped_rows.py	1921–1925 投影参数求导、跨段斜率、伸缩因子的逐轮乘法和横向分档合并	1921,1922,1923,1924,1925	-	319b6999c7a4b114a4faf617b175f6ac64cca79ad024b21cab585ec3aed0a0a9	experiments/handbook_20261223/全量复算.txt#L1412-L1416	42b28fdae9ba54327c61cf3bac3496cc6539c2bc541a65a8ddc6477c5336abed
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

@@ -14,6 +14,8 @@
 
 **按当前目标选入口。** [主幂的双向判据](README.md#decision)适用于全部固定门槛，端点另有 [1821](../../../notes/1821_the_total_depth_of_rows_through_a_prescribed_site.md#main)、[1822](../../../notes/1822_an_endpoint_test_by_disjoint_triangles_and_the_cost_of_an_upper_power_saving.md#main) 的三角形检验。下文旧问题中的第九个自由度已有 [981](../../../notes/981_no_ninth_negligible_motion_and_an_integer_system_without_parameters.md#main)、[982](../../../notes/982_eight_dimensional_rigidity_in_real_extremal_point_line_arrangements.md#main) 的后续结果。精确级数构造先查 [1830](../../../notes/1830_horizontal_coefficients_must_span_almost_all_row_functions_before_first_bending.md#main) 的行内秩条件。
 
+**横向变化从哪一阶开始。** [1921](../../../notes/1921_recovering_the_velocities_of_neighboring_lines_from_common_projections.md#main) 对任意域中同时满足全部等式的速度给出共同投影公式。[1922](../../../notes/1922_recovering_all_prefix_slopes_with_a_different_stopping_time_on_each_row.md#main) 改用实数逐行仿射前缀，允许任意补尾后继续使用。[1923](../../../notes/1923_feeding_slopes_back_to_the_sites_over_many_rounds.md#main) 分配各轮的次数预算。[1924](../../../notes/1924_multiplying_by_the_row_dilation_to_preserve_the_first_bend.md#main) 保持首个非仿射读数，[1925](../../../notes/1925_how_early_the_horizontal_coordinates_must_depart_from_affine_motion.md#copy) 控制一个点在不同横向时间档出现的次数。这条限制针对精确级数，未把实误差直接视为零。
+
 **精确表还剩哪项算术损失。** [1853](../../../notes/1853_subpower_absolute_heights_for_all_complex_drawings_of_a_large_incidence_subgraph.md#main) 先选同一张临界图，再对其每个精确复画法取任意四点标架，绝对对数高度均为 $m^{o(1)}$。证明按以下次序使用各部分。
 
 1. [1846](../../../notes/1846_uniform_flag_mass_exponents_and_a_sharp_limit_law.md#main) 和 [1847](../../../notes/1847_uniform_spread_of_incidence_drawings_without_local_degree_bounds.md#main) 使旗有统一质量幂次，并在全部赋值的相应尺度排除原子。
