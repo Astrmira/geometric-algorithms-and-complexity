@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "fixed abstract exact integer and GF3 controls only",
+  "latin": {
+    "N": 9,
+    "affine": 27,
+    "liftable": 9,
+    "common": 9,
+    "decoded": 9
+  },
+  "forced21": [
+    {
+      "shift": 0,
+      "rowNorms": [
+        6
+      ],
+      "mod27": [
+        6
+      ],
+      "commonS": true
+    },
+    {
+      "shift": 1,
+      "rowNorms": [
+        6,
+        42
+      ],
+      "mod27": [
+        6,
+        15
+      ],
+      "commonS": false
+    },
+    {
+      "shift": 3,
+      "rowNorms": [
+        6,
+        222
+      ],
+      "mod27": [
+        6
+      ],
+      "commonS": true
+    }
+  ]
+}
