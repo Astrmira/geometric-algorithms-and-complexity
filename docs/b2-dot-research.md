@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 218 批次、3104 个批次文件（另有两份历史索引/说明），约 31.79 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 220 批次、3140 个批次文件（另有两份历史索引/说明），约 32.13 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -284,3 +284,9 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - Graph 一次 merge 双 gammoid/exterior FPT，带界 corridor cut 多 merge，重叠 c 允许零 segment 的严格条件算法。旧 N45 实际 path linkability 独立验证；一般 middle linkage 未知。C3 未知有利 span 短和完备性主兜底实际独立 abstract 251886 relation checks；近周期 deficit/密度采样仍条件。
 - NAV STAR Hamming menu k-submodular，真实有限值 BLP 对满足条件的语言精确优化；主论文依据核对，root 独立 256/128/512 local checks 及两组576 order pairs。C3 3-state degree≤3 每 slice 仅一 forbidden 进行 target-free defect route 真下降，固定 N9 logical 19683 starts 达≤1、all19683 RHS exact test；仅该类，不是一般源。
 - B4 rare-departure low-temperature nonnegative residual 真实条件 Gibbs corridor，固定 K33/K4 profile exact rational replay 严格但很小 mean gain；已显式排除 generic fixedgap。C7 certified Q quarantine 若全部错误 row endpoints 已认证则 active neighbor 精确，仍缺普遍小 Q。见 [0420Z](../dot-research/np-bpp/2026-12-28T0420Z/README.md)、[0425Z](../dot-research/np-bpp/2026-12-28T0425Z/README.md)。
+
+### 04:30–04:35 UTC: 已验证 A/B 基底的单指数参数优化
+- Graph 行列式颜色编码、排列函数图 pseudoforest DP，随机 2^{O(k0 log(k0+1))} poly(N) 对整个验证 mixed A/B BASE 精确合法目标，初始单项匹配缺口 k0；无需中间秩或分隔。B4/C4 独立通过，根验证 dense determinant sum。更强 GF2 directed-tree/cycle component subset DP 已冻证并根独立验证五组 GF256 控制，复杂度 2^{O(k0)}poly(N)（或 pair-budget pmax），新单指数 proof peer 审计进行中。不是任意 lift/任意 B2；一般 k0 未证小。
+- NAV 未知共用 idempotent fractional polymorphism strong backdoor, Helly core 和 actual source BLP；异质 forbidden cap、directed owner SCC 的目标取得证书均条件化。C3 mincut alpha expansion v2 exact fixed P10→4→0，NAV 审计通过，mask/overwrite premise 必需。
+- C4 closed parity region pin exponent、测量分量递归/linked wire SFM，以及 doubled 独立 high labels 最小 sum-pin exponent=允许的 hub FVS，deg3 graphic parity、weighted FVS近似/9^k 条件后端。不保证小 κ。
+- C7 实际全局 hard-real center 与 coordinate interval exact role/Q certificate，完整 ext pins 时 singleton，噪声下全体 L1 tube、Auerbach width 的 d 参数、typed role-star LP；不能从总 L1 推通用小 Q。B4 real-stable support、负相关局限与 true legal covariance bound 方法反例，不是一般随机算法下界。见 [0430Z](../dot-research/np-bpp/2026-12-28T0430Z/README.md)、[0435Z](../dot-research/np-bpp/2026-12-28T0435Z/README.md)。
