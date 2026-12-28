@@ -1,0 +1,182 @@
+[
+  {
+    "n": 8,
+    "N": 441,
+    "M": 21,
+    "dGF2": 9,
+    "dGF3": 9,
+    "Qdim": 10,
+    "labels": 18,
+    "pairFreq": 116,
+    "productExcess": 21,
+    "packets": 9,
+    "menuSizes": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3
+    ],
+    "syndrome": 2,
+    "eff": 2,
+    "uniformCount": "192",
+    "covered": 246,
+    "residual": {
+      "mass": 15,
+      "support": 8,
+      "profileRank": 1,
+      "orientations": 3
+    },
+    "maxFixedProfile": 2,
+    "maxFixedSupport": 8,
+    "groups": 24,
+    "analyticCanonicalTargets": 10,
+    "analyticTargetRowChecks": 4410,
+    "stat": {
+      "DPcalls": 552,
+      "maxStates": 48,
+      "profileCells": 881,
+      "independentTransferChecks": 552,
+      "n8BruteChecks": 24
+    },
+    "policy": [
+      {
+        "kind": "zero",
+        "mean": 76.953125,
+        "initial": [
+          "14775",
+          "192"
+        ],
+        "R": 9,
+        "W": 146,
+        "D": 9,
+        "clamp": 5,
+        "drop": 0
+      },
+      {
+        "kind": "min",
+        "mean": 66.9375,
+        "initial": [
+          "12852",
+          "192"
+        ],
+        "R": 0,
+        "W": 147,
+        "D": 0,
+        "clamp": 0,
+        "drop": 0
+      },
+      {
+        "kind": "H",
+        "mean": 66.3075,
+        "initial": [
+          "2864484",
+          "43200"
+        ],
+        "R": 0,
+        "W": 147,
+        "D": 0,
+        "clamp": 0,
+        "drop": 0
+      }
+    ]
+  },
+  {
+    "n": 16,
+    "N": 777,
+    "M": 37,
+    "dGF2": 17,
+    "dGF3": 17,
+    "Qdim": 18,
+    "labels": 34,
+    "pairFreq": 484,
+    "productExcess": 105,
+    "packets": 17,
+    "menuSizes": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3
+    ],
+    "syndrome": 2,
+    "eff": 2,
+    "uniformCount": "49152",
+    "covered": 342,
+    "residual": {
+      "mass": 15,
+      "support": 16,
+      "profileRank": 1,
+      "orientations": 3
+    },
+    "maxFixedProfile": 2,
+    "maxFixedSupport": 16,
+    "groups": 48,
+    "analyticCanonicalTargets": 18,
+    "analyticTargetRowChecks": 13986,
+    "stat": {
+      "DPcalls": 1872,
+      "maxStates": 48,
+      "profileCells": 3561,
+      "independentTransferChecks": 1872,
+      "n8BruteChecks": 0
+    },
+    "policy": [
+      {
+        "kind": "zero",
+        "mean": 160.9996337890625,
+        "initial": [
+          "7913454",
+          "49152"
+        ],
+        "R": 9,
+        "W": 258,
+        "D": 9,
+        "clamp": 5,
+        "drop": 0
+      },
+      {
+        "kind": "min",
+        "mean": 150.99981689453125,
+        "initial": [
+          "7421943",
+          "49152"
+        ],
+        "R": 0,
+        "W": 259,
+        "D": 0,
+        "clamp": 0,
+        "drop": 0
+      },
+      {
+        "kind": "H",
+        "mean": 150.35977783203126,
+        "initial": [
+          "1662858855",
+          "11059200"
+        ],
+        "R": 0,
+        "W": 259,
+        "D": 0,
+        "clamp": 0,
+        "drop": 0
+      }
+    ]
+  }
+]
