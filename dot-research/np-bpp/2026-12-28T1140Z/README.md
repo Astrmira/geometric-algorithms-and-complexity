@@ -1,0 +1,3 @@
+# Research batch 2026-12-28 1140 UTC
+
+Four scoped mathematical notes: dense verified cographic additive approximation; intrinsic row-lattice determinant ratios and common-field basis acquisition; certified bimodular actual-anchor charts; and exact/approximate residual projector locality. All structural parameters are measured or promised. No universal quasipolynomial or polynomial NP containment, no new sampled raw high-girth stock, and no general fixed-gap transfer is asserted. The cographic approximation adapts classical dense MaxCut; independent review of the new bimodular and projector notes is pending.
