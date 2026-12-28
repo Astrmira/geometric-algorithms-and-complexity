@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 09:45 UTC
+
+Native B2: rigorous conditional structural mathematics, not a proof of NP containment. Includes derivative rank/girth and rank-two matroid-parity acquisition, weighted spectral projector obstruction and local product nets, intrinsic quadratic cut width/treewidth under arbitrary coordinate changes, affine residue-menu exact counting and finite replay, and exact correction charge with measured graphic/regular optimization. Root reran both finite control scripts. The connected and lifted families are scoped in their proofs; no newly sampled raw lift or general quasipolynomial solver is claimed.
