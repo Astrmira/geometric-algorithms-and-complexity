@@ -1,0 +1,73 @@
+{
+  "scope": "independent fixed-prime 65521 controls; rational chart denominator2 invertible, true Boolean recovered or no finite-field Boolean root; not unrestricted prime-to-rational rank transfer",
+  "result": [
+    {
+      "name": "deficiency1 YES",
+      "d": 2,
+      "r": 1,
+      "prolongationRank": 2,
+      "dimension": 4,
+      "quotientRank": 4,
+      "accept": true,
+      "bits": [
+        1,
+        1
+      ],
+      "brute": 4
+    },
+    {
+      "name": "deficiency1 NO",
+      "d": 2,
+      "r": 1,
+      "prolongationRank": 2,
+      "dimension": 4,
+      "quotientRank": 0,
+      "accept": false,
+      "brute": 0
+    },
+    {
+      "name": "deficiency0 YES",
+      "d": 2,
+      "r": 0,
+      "prolongationRank": 0,
+      "dimension": 3,
+      "quotientRank": 3,
+      "accept": true,
+      "bits": [
+        1,
+        0,
+        1
+      ],
+      "brute": 3
+    },
+    {
+      "name": "deficiency0 NO",
+      "d": 2,
+      "r": 0,
+      "prolongationRank": 0,
+      "dimension": 3,
+      "quotientRank": 0,
+      "accept": false,
+      "brute": 0
+    },
+    {
+      "name": "larger deficiency zero prolongation",
+      "d": 4,
+      "r": 3,
+      "prolongationRank": 12,
+      "dimension": 8,
+      "quotientRank": 8,
+      "accept": true,
+      "bits": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "brute": 8
+    }
+  ]
+}
