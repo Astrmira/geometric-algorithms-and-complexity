@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 09:30 UTC
+
+Six evidence files. C4 characteristic-two adjoint *-algebra selfadjoint idempotent lifting/full orthogonal frame with optimal maximum block rank (Graph independent PASS; Las Vegas quotient decomposition scope); C3 complete global native rank-one derivative-direction bank acquisition via finite basis/pair-sum candidates and matroid intersection, commuting affine safe representative maps; C7 exact local correction component signed charge integer DP and actual proof support fractional packing; B4 true residue support pruning/profile merges, global covariance energy quotient and exact unary feature moment identity (root replay exact). Scoped acquisition, no universal NP inclusion.
