@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	99accbd4013669d8e2b9ffad6f45ecd40c93e56fb940b23725989f64f34ada9d	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	afce4ab66671a53d529e043e72154a7b9c5df8b006d55e2b52927c3658d07ea0	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -924,6 +924,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	99
 1899	笔记	notes/1899_a_sixth_singular_moment_bound_for_strip_incidences_with_spaced_stars.md	有星上间距的窄带关联矩阵，六次奇异值矩只损失三次对数	1890,1726,1900	-	777be3454fe7c95792270a0dfc6ed99eb91f1ad85a23dba5002f310a06b395f9	-	-
 1900	笔记	notes/1900_three_rounds_from_any_superquadratic_set_of_known_labels_reach_the_full_exponent.md	从任意超过平方个已知标号出发，三轮到达完整主幂	1337,1899,1901,1895	-	933ad3ef4ef7596e43fa53c092bc654fbbdc538168934d4879aab164d7bdc187	-	-
 1901	笔记	notes/1901_polynomial_precision_for_fixed_degree_and_polynomially_bounded_coefficients.md	定次多项式及多项式大小系数，只需检验到固定负幂	1895,1897,1898,1900,1894,1896,1893	-	eec635a632eebaaa6ad7f3b4fb183309a4568ddd0921b48195a791d58f886c67	-	-
+1902	笔记	notes/1902_slicing_neighborhoods_of_low_degree_zero_sets.md	低次零集的邻域，切片后仍可用低次零集覆盖	1894,1903,1904	-	adf6374d3a0157fe734a52b305a3366f3df552e5fdf2a1589667e9da537158d6	-	-
+1903	笔记	notes/1903_one_extra_coordinate_per_line_from_local_curves_to_a_common_surface.md	给每条线附一个实数，逐束贴近曲线迫使整体贴近曲面	1902,1904	-	07cbca6dd6d5a81cba060019866af7e0acfe3d8fdc97ca6ae800b1531ae1d3d7	-	-
+1904	笔记	notes/1904_four_coordinates_from_two_three_step_paths_ending_at_the_same_line.md	两条三步路共用末行，四个数远离任意低次超曲面	1900,1902,1903,1905,1901	-	d5bb863534ddc9b2e28cdb3c4f6bafa144bc968e97c26f3754e35374412a54f9	-	-
+1905	笔记	notes/1905_an_independent_real_coordinate_per_path_in_a_two_degenerate_bipartite_graph.md	任意固定的二退化二部图，每条三步路都增加一个可独立检验的实数	1902,1904,1906,1900	-	35480fa4b4fa051cbc617bd9d4c73cb93b4335335961b16c56d3fe5d7ce1f2ba	-	-
+1906	笔记	notes/1906_one_more_real_at_the_terminal_line_cannot_recover_the_intermediate_slope.md	从三步路的末行恢复中间斜率，再存一个任意实数仍不够	1900,1904,1905,1899,1902,1896	-	9ac2d988e11d778aae5d8b26b571eaf053ce2ba7105ed07665e40e45c905f6d0	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1274,4 +1279,5 @@ transverse_line_matrices_and_real_frames.py	复算	experiments/handbook_20261223
 long_rows_covers_and_local_real_readouts.py	复算	experiments/handbook_20261223/long_rows_covers_and_local_real_readouts.py	1893–1895 覆盖间剩余点、重复组交点、截次秩与共同误差	1893,1894,1895	-	0f88e130e9d254e0c2dbb26425672b35b59fed29671f6cd154e2a7b99d052825	experiments/handbook_20261223/全量复算.txt#L1377-L1379	c65106bbc030626c25efdadd52daa8a4e70bee3df9c74c433fc19dc070ae65e6
 short_relations_and_projective_parameters.py	复算	experiments/handbook_20261223/short_relations_and_projective_parameters.py	1896–1898 整数核消元、近重根、交比与逆射影分式	1896,1897,1898	-	e0a838f772c1dd3ac559820b2d1b444a92925cb636567d092b6b77f1646cc1e0	experiments/handbook_20261223/全量复算.txt#L1381-L1383	fbe4076f19dbafaf7d04cbb1d1cf18a422b735de0f0bf366c6b1bd5376d50f94
 angular_blocks_and_six_step_walks.py	复算	experiments/handbook_20261223/angular_blocks_and_six_step_walks.py	1899–1901 斜率分块、同格压缩、六步闭游走与固定轮数的精度预算	1899,1900,1901	-	bbf64f320f0f8dad0bae58db0136a1016562105ca34ec1b62a6de42df94992a9	experiments/handbook_20261223/全量复算.txt#L1385-L1388	24da70abfb4108fda88295f56f81061642a06a8241ab346ce693923bde335831
+paired_three_step_paths_and_algebraic_readouts.py	复算	experiments/handbook_20261223/paired_three_step_paths_and_algebraic_readouts.py	1902–1906 双路径、对偶换元、共同末行、符号类与有限输出消元	1902,1903,1904,1905,1906	-	6d645261f301b4d18fa3f8c0cd4fe8247d454abc0ed56e449a6c301b3fd3677e	experiments/handbook_20261223/全量复算.txt#L1390-L1393	e295e175fc088e006d00f44b4d02a89ed2d480c7d07995cff8cf74fca1136fc0
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

@@ -39,6 +39,8 @@ $$
 
 **从六步闭游走到多项式精度。** [1899](../../notes/1899_a_sixth_singular_moment_bound_for_strip_incidences_with_spaced_stars.md#split) 按斜率差选分段长度，归一化关联矩阵的六次奇异值矩至多 $O(|E|m^{-4}\log^3(2m))$，这里使用早段的间距和共度界。[1900](../../notes/1900_three_rounds_from_any_superquadratic_set_of_known_labels_reach_the_full_exponent.md#main) 选出一张子图，从任意 $m^{2+\epsilon}$ 个同侧标号经三轮两邻居运算到达对侧 $m^{3-o(1)}$ 个标号。[1901](../../notes/1901_polynomial_precision_for_fixed_degree_and_polynomially_bounded_coefficients.md#main) 因而可在固定次数、系数为多项式大小时，将上段所有检验的精度放宽到 $m^{-C}$。仍需强迫关系出现。
 
+**候选数与代数恢复。** 给每条末行 $j$ 的坐标加上一个任意实数，每个起点 $p$ 选择独立的有限输出实半代数公式，询问 $p\to i\to q\to j$ 的中间斜率。对任意固定 $\epsilon>0$，即使只求 $m^{-\epsilon}$ 精度，低复杂度读数至多命中 $m^{6-\sigma}$ 条路，[1906](../../notes/1906_one_more_real_at_the_terminal_line_cannot_recover_the_intermediate_slope.md#main) 还允许多张表。证明用[共用末行的两路检验](../../notes/1904_four_coordinates_from_two_three_step_paths_ending_at_the_same_line.md#main)，并可[同时检验二退化图](../../notes/1905_an_independent_real_coordinate_per_path_in_a_two_degenerate_bipartite_graph.md#main)。这个限制也适用于符合间距的精确例子。
+
 ## 其他维数和受限模型
 
 [三维](../results.md#r06w)和[六维起](../results.md#r06u)给出一般上界，[五维](../results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](../results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](../results.md#r06e)的等价性只用于指定五维测试。[排列耦合](../results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。
