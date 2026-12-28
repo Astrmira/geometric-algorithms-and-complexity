@@ -155,7 +155,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "long_rows_covers_and_local_real_readouts",
          "short_relations_and_projective_parameters",
          "angular_blocks_and_six_step_walks",
-         "paired_three_step_paths_and_algebraic_readouts")
+         "paired_three_step_paths_and_algebraic_readouts",
+         "first_differences_and_block_decoding")
 
 
 def main():
