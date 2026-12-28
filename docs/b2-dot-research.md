@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 204 批次、2903 个批次文件（另有两份历史索引/说明），约 30.07 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 206 批次、2929 个批次文件（另有两份历史索引/说明），约 30.31 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -237,3 +237,12 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - NAV 固定有限非空关系语言的正 onehot 有标记通用模板、全跨高围长物理实现和盲近似逆；可保留真实源 gap 到原生，以及与源最优的双向近似关系。固定发生次数三的条件可由带等式环的有界发生次数源完成（常数损失），但原始硬源问题仍然存在；C7 近似逆 §§4–6 独立审核通过。根四个显式有限模板的空/常量/相同支持和 1788 物理行复算。不是任意原始 B2 解析或一般 NP 求解器。[证明](../dot-research/np-bpp/2026-12-28T0305Z/proofs/B2-native-actual-universal-fixed-finite-relation-positive-onehot-selector-template-degree-marker-all-cross-highgirth-raw-approximate-inverse-noisy-source-optimum-two-way-robust-backend-transfer-proof-NAV-C7-20261228.md)。
 - C4 全支撑稳定子实际有符号阶段分解及加权匹配，真实 N88 非零阶段最优 odd Q4 对零阶段 Q10，全16384 odd words/1441792 行检查。B4 终端可选匹配的普遍有符号别名及跨枢纽容量树压缩，C3/C4独立审核，根65808支持集及真实新立方控制；别名类大小≤2 和初等 flip 图完整查询；联合可测条件阶段≤N、每阶段分支2^b，无普适小b。[B4证明](../dot-research/np-bpp/2026-12-28T0305Z/proofs/b4-matching-universal-terminal-signed-alias-capacity-tree-nonlocal-line-hub-equality-compression-growing-cubic-region-proof-20261228.md)。
 - C3 奇数纤维且秩保持的 coset-majority 修复充分条件可转移固定间隙；但所有单位综合征均小修复在大围长时受严格下界阻碍，单位综合征可能非法律词，不能推出法律专用修复不可能。Graph 真实混合 A/B 所有词 Lagrange 精确匹配条件及最大 packing 3倍法律奇偶近似，N45真实固定控制，非一般最优。C7 稀种子路径条件识别的误差耦合仍未闭合；Graph F4 supplied-chart 混合二次蕴涵，拟造 N24 实物违反法向重数守恒，明确未构造成功。
+
+### 2026-12-28 03:20 UTC 增量
+
+- C3 在既有全 IID 高围长固定间隙/秩轻/双侧均匀模式结论下，额外一维核可经清洁远距离同池非 series-class 秩提升精确补偿；实际短 base cycle 给 series-class 大小≤Lg0/G，从而保持连通性、围长、+2 行级真间隙误差和完整精确重复核。常数接受概率，NAV、B4、C7 独立证明审查通过；未运行高指数实际 lift，根独立36个小覆盖8190对实际 rank 条件和连接、52979平衡联合轮廓、显式 series 反例控制。[证明](../dot-research/np-bpp/2026-12-28T0315Z/proofs/c3-native-actual-full-iid-fixedgap-loggirth-exact-rank-both-shore-uniform-mode-same-pool-series-class-connectivity-rank-up-compensation-proof-20261228.md)。
+- C3 已接受 IID lift 的均匀法律词线性-对数稳定性，足够近的法律词可用无原始纤维标签的实际 GF2 读数类别多数投票纠正为真精确，阈值量级 L/log n。C7/NAV legal modulus审计通过；不保证找到近词。[近到精确](../dot-research/np-bpp/2026-12-28T0320Z/proofs/c3-native-actual-full-iid-exact-rank-blind-physical-readout-class-majority-near-word-legal-exact-correction-raw-source-dictionary-free-proof-20261228.md)。
+- NAV 真 forcedzero 标记中性逻辑和正三次 occurrence clouds，经精确秩、固定 gap 的 IID lift 构成任意固定有限语言的构造像精确原始逆解析；实际 N25284 固定基底原始矩阵恢复1204逻辑行、28中心、原3行，真词2个与50568物理检查，独立 Graph §§1–6/C3 §§4–6 审查通过。非新实际巨量 lift 或一般源算法。[证明](../dot-research/np-bpp/2026-12-28T0320Z/proofs/B2-native-actual-parity-neutral-forcedzero-sixrow-tag-unique-logical-normals-occurrence-cloud-cubic-exact-rank-fixedgap-lift-blind-exact-source-inverse-legal-backfill-proof-NAV-C3-B4-20261228.md)。
+- C4 两阶段稳定子实际 N90 两真精确分支和 target-safe 孤点选择性 pin；条件继承 ranklight 高围长，无超过完整UP保证。Graph actual allforced singleton deficiency FPT、混合只在测量组件度有限时有条件 FPT。C7稀种子 funnel 的精确吸收分析改善边界错误相对种子质量，独立 Graph PASS，最终端对端误差参数仍未闭合。
+
+一般 NP⊆BPTIME(n^{O(log n)}) 与 NP⊆BPP 尚未证明。
