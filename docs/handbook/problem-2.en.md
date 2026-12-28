@@ -111,6 +111,12 @@ On a table extracted at the endpoint, [Note 1833](../../notes/1833_normalized_la
 
 ## Higher dimensions
 
+**Reassigning columns at fixed anchors.** For fixed $d\ge30$ and every $\alpha>0$, [2008](../../notes/2008_a_general_dimension_minus_three_upper_exponent_from_dimension_thirty.md#english) gives
+$$
+              f_d(R)=O_{d,\alpha}\big(R^{d-\lfloor(d+21)/17\rfloor+\alpha}\big).
+$$
+[2007](../../notes/2007_using_different_columns_at_the_same_anchors_for_two_interpolations.md#english) chooses the interpolation columns independently for curvature control and for subtracting coordinates. In dimensions 30, 47 and 64 the resulting upper exponents are at most 27, 43 and 59.
+
 **One more unit per 25 dimensions.** For fixed $d\ge42$ and any $\alpha>0$, [2006](../../notes/2006_one_more_unit_off_the_upper_exponent_for_every_twenty_five_dimensions.md#english) gives
 $$
               f_d(R)=O_{d,\alpha}\big(R^{d-\lfloor(d+33)/25\rfloor+\alpha}\big).

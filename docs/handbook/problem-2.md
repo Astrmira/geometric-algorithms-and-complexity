@@ -67,6 +67,12 @@ $$
 
 ## 其他维数和受限模型
 
+**同一批锚点可以换列。** [2008](../../notes/2008_a_general_dimension_minus_three_upper_exponent_from_dimension_thirty.md#main) 证明对固定 $d\ge30$ 和任意 $\alpha>0$，
+$$
+              f_d(R)=O_{d,\alpha}\big(R^{d-\lfloor(d+21)/17\rfloor+\alpha}\big).
+$$
+[2007](../../notes/2007_using_different_columns_at_the_same_anchors_for_two_interpolations.md#main) 分别选控制曲率和消去坐标的插值列，使后一种插值可以用尽工作组两侧的可用位置。在第 30、47、64 维，上界主幂分别至多为 27、43、59。
+
 **每二十五维再省一。** [2006](../../notes/2006_one_more_unit_off_the_upper_exponent_for_every_twenty_five_dimensions.md#main) 对固定 $d\ge42$ 及任意 $\alpha>0$ 给出
 $$
               f_d(R)=O_{d,\alpha}\big(R^{d-\lfloor(d+33)/25\rfloor+\alpha}\big).

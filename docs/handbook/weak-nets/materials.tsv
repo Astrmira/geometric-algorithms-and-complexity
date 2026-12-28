@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	763f4dc5d2d38f563eb91381fc4b533f985d90c04a318924df70530baad435da	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	6530e8f913f92260751e1990824e2625edd18ffff88b13b4bcfafd4b352f011a	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1029,6 +1029,8 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	76
 2004	笔记	notes/2004_additive_relations_between_products_of_projected_rows.md	按投影行乘积的加法关系计数，超过半数时只能共用一个增长比	1996,1987,2001	-	561134ea192a647b4c060a053f9623f40e403232cdfedc3381a080a2aa9ea7c2	-	-
 2005	笔记	notes/2005_the_unread_ratio_separates_a_gap_or_adds_independent_rows.md	用未读行的比值分开缺口，或使投影行与曲率乘积同时独立	1972,2003,2004,1978,1987,2001,1995,1997,1996	-	5c8887f1790318d9bb5ae13cd71497640410dcf07edfcbb7614f914ec6f0853c	-	-
 2006	笔记	notes/2006_one_more_unit_off_the_upper_exponent_for_every_twenty_five_dimensions.md	一般高维弱网的指数每二十五维可再减一	2003,2004,2005,2000,1978,2001,1996,1997,2002,1972	-	269ec58b4adf169f7b6317fda6fc2ebc0725cacfd429015d8c607c84b2b1f68a	-	-
+2007	笔记	notes/2007_using_different_columns_at_the_same_anchors_for_two_interpolations.md	同一批锚点可以换一批坐标作第二次插值	1997,1999,2005,2002,2006,1996	-	82e6a759267de55a8259652fab8a9bad9f7ffab80bdff4f149855026052510dd	-	-
+2008	笔记	notes/2008_a_general_dimension_minus_three_upper_exponent_from_dimension_thirty.md	一般凸集弱网从第三十维起可在指数中减去三或更多	2006,2007,1274,1978,2005,2003,2001,1996,2004,1997,2002,1999,1989,2000	-	8c6e4b9d7c23289952aee9d8d0ad2fe2448f3a2a50d7d7af1d1efb73783b24b8	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1403,4 +1405,5 @@ row_pivots_and_affine_anchors.py	复算	experiments/handbook_20261223/row_pivots
 curvature_products_and_anchor_budgets.py	复算	experiments/handbook_20261223/curvature_products_and_anchor_budgets.py	1995–2000 混合二阶变化、曲率乘积、单侧插值和一般弱网的指数条件	1995,1996,1997,1998,1999,2000	-	89352ddbf2babc80a882433042325f6806b1db86ac9afeef819aa2c299a1d990	experiments/handbook_20261223/全量复算.txt#L1516-L1521	2a05e755b46be130586454dbfbe5a69b08b946229ae2ba8322bac2d78657b1bb
 slope_origins_and_physical_derivatives.py	复算	experiments/handbook_20261223/slope_origins_and_physical_derivatives.py	2001–2003 单方向偏导、任意斜率平移、奇数主元与一般上界的适用维数	2001,2002,2003	-	2d676b947128fcc9dbd89725ab702b1fc52ffd6f47c56a0e6b433a5172d22c06	experiments/handbook_20261223/全量复算.txt#L1523-L1526	b642990badc614c54671ce758c062e1c257f2f478e17d33628882467634f22bd
 sumsets_and_inserted_rows.py	复算	experiments/handbook_20261223/sumsets_and_inserted_rows.py	2004–2006 投影乘积的有理商空间、比值插入、错位计数和一般上界的标记数	2004,2005,2006	-	6780c6f58106897b49959dca9915f9581167891128d22544303f35f5b9d5878c	experiments/handbook_20261223/全量复算.txt#L1528-L1532	5d3014ca35ca25fa515378d40002203238b7e06e620cfb239813acd1a76710df
+reassigned_anchor_columns.py	复算	experiments/handbook_20261223/reassigned_anchor_columns.py	2007–2008 两次插值使用不同列、锚点重配和一般上界的指数	2007,2008	-	463cd757adf5a98fc6f049d8a8f05c77037a1532be58ca34f7e59a6ff93748c6	experiments/handbook_20261223/全量复算.txt#L1534-L1537	440527ec9e8d1426cde93e19cf770514198f8c779a27dcddc0be07c662b5fb01
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
