@@ -1,0 +1,53 @@
+# Mechanically acquiring the finest residue-atom direct sum via diagonal relation-preserving algebra
+
+2026-12-28. Pure finite arithmetic addendum to B4 disjoint real onehot residue cut intersection DP and exact physical norm moments. New: given actual integer residue shift columns, compute canonical finest decomposition into independent residue atom groups with zero subgroup overlap across groups, without enumerating global finite group or a supplied decomposition tree. Works with given prime-power factorization of denominator (in particular prime/prime power); no general factoring or guarantee small width inside indecomposable blocks. Ordinary modular linear solving/CRT and finite coordinate subalgebra idempotents credited. C4 overlap check clear (different from polar centroid/projector algebra). Strict previous parity gate bank now split mechanically.
+
+## 1. Residue relation module and multiplier algebra
+
+Actual atom bank from prior theorem, p atoms, each with zero baseline and two integer shift residues modulo Q in (Z/Q)^N. Form actual integer matrix A with two columns per atom; residue subgroup H_all=image over Z/Q. For a set of atoms S write H_S its generated subgroup. Need no enumeration of either group.
+
+Let relation module R_Q=ker(A:(Z/Q)^{2p}→(Z/Q)^N), or equivalently full integer relation lattice ℛ={z∈Z^(2p): Az≡0 modQ}, contains QI, computable basis via Smith/HNF. A multiplier λ∈(Z/Q)^p acts diagonally on generator coefficient tuples, multiplying BOTH columns belonging to atom i by λ_i. Let algebra
+
+ℰ_Q={λ : diag_atom(λ) R_Q ⊂ R_Q}.
+
+Exact condition on integer lattice basis r^(j): A diag_atom(λ) r^(j)≡0 modQ for every basis relation. Sufficient because all integer relations generated, and difference of representatives by Q multiples harmless. Necessary because basis relations are actual. These are LINEAR congruences in λ: each scalar equation has coefficient for atom i equal to its two column contributions A_col * r_col summed. Polynomial explicit system. Solve via integer Smith normal form of coefficient matrix L: U L V=D, independent diagonal congruences d_j λ'_j≡0 modQ, generator multiples Q/gcd(Q,d_j), zero diagonal unconstrained. Transform back to exact solution generators over Z/Q. Standard exact bit-polynomial integer algebra, no factorization required for this linear solving itself.
+
+ℰ_Q contains all constant coordinate vectors and is closed under addition, negatives, scalar multiplication, and coordinatewise multiplication (composition of relation-preserving diagonal maps). It is a unital subalgebra of coordinate ring (Z/Q)^p. All tests refer to actual modular relation lattice, NOT just real column relations or reduced generator support.
+
+For any atom set S, diagonal mask 1_S∈{0,1}^p lies in ℰ_Q iff H_S∩H_complement={0}. Proof: if mask preserves, any common residue z=A r_S=A r_O gives relation r_S−r_O; project to S yields r_S relation, so z=0. Conversely if intersection zero, any relation's S and complement contributions opposite and in intersection, hence both zero; projection preserves. Thus exact independent cuts are precisely the Boolean diagonal masks in this measured algebra. Valid cuts closed under complements/intersections/unions automatically (algebra idempotents). Need recover all finest independent blocks without exponential mask enumeration.
+
+## 2. Prime-power case: reduce ACTUAL solution algebra, then lift idempotents
+
+Let Q=ell^a for prime ell. Solve exact congruence system modulo ell^a first as above. Reduce its solution generators modulo ell to compute image
+
+ℰbar = image(ℰ_(ell^a)→F_ell^p).
+
+This image (span of reduced generators over field) is a coordinate subalgebra containing constants. IMPORTANT: it is NOT in general the algebra obtained by forming ker(A mod ell) and recomputing there. Information in higher ell-adic relations can force diagonal couplings invisible after reducing A. Strict control below. Compute Gaussian basis of ACTUAL image.
+
+Define i~j iff every vector of ℰbar takes same coordinates on i,j. Exact equivalence determined by signatures across a Gaussian basis. Denote classes C. The subalgebra is EXACTLY functions constant on these classes. Proof of reverse inclusion: pick target class C, for every other class D choose one element f of algebra distinguishing their values (a basis element suffices). Form normalized element (f−f(D))/(f(C)−f(D)) in field algebra, value1 on C and0 on D. Product over all D≠C gives indicator1_C. This uses at most p−1 separating factors, polynomial arithmetic in p and log ell, not enumeration of entire field or all functions. Thus every class mask lies in actual image, and all union masks too.
+
+Lift indicator of a class to any vector λ∈ℰ_(ell^a) reducing to it (linear solve with solution generators modulo ell suffices to find coefficients, use same coefficients on lifts). Each coordinate λ_i either divisible by ell or unit (≡1 mod ell on class). Choose integer exponent e≥a divisible by φ(ell^a)=ell^(a−1)(ell−1), e.g. e=aφ(ell^a). Coordinatewise modular powering (binary exponentiation, exponent bitlength O(a log ell+log a)) gives actual λ^e in algebra by closure, whose coords outside class zero modulo ell^a and inside1 by Euler. Hence the EXACT binary indicator 1_C lies in actual algebra. Conversely every exact binary mask in actual algebra reduces to binary mask constant on classes, so cannot split them. This proves canonical finest independent grouping of atoms, mechanically recovered by element signatures and exact congruence, polynomial bit cost. No need compute huge residue group elements.
+
+## 3. General known factorization and actual finest split
+
+Given prime-power factorization Q=∏ ell_j^a_j, Chinese remainder decomposes both actual modular relation kernel and its diagonal-preservation condition into primary conditions. A binary mask preserves R_Q iff preserves every primary relation kernel: forward can lift arbitrary one-primary relation with zero others via CRT, reverse componentwise. Compute each prime-power canonical partition by §2. A mask must be union of classes in EVERY partition, hence common coarsening obtained by joining atoms connected in any such class (ordinary DSU transitive closure). For each resulting block its binary indicator constant on every primary class, so lies in every primary algebra, hence original. Conversely no invariant exact mask can split resulting block. This is the canonical finest possible atom partition into independently generated residue subgroups.
+
+If these blocks B_j, all H_Bj form actual internal DIRECT SUM: for any global relation, each block projection relation because mask valid; thus residue sum zero implies every component zero. Conversely every independent atom decomposition has its block masks valid and must group these canonical blocks. No arbitrary real-basis or subgroup representation choices affect exact result.
+
+To acquire prior cut DP tree, make any tree within each block and combine whole blocks arbitrarily. Cuts between unions of complete blocks have intersection size1. Internal cuts' outside other blocks cannot increase intersection (direct decomposition), so compute measured h only within each block. Global |H| may exponential while max block subgroup size or internal cut h small. If t target residue not in H_all, exact no integral tuples. If t∈H_all, its component t_j unique: solve any modular representation A z=t using Smith, sum atom-column contributions within each block; relation-mask property proves different reps produce same components. Each block local tuples must sum t_j. Prior moment DP can combine blocks at single-residue cuts, including full vector norm cross moment between blocks (not simply minimize local energies independently if physical readout vectors overlap). Self-reduction and actual legal recourse unchanged. This is measured canonical decomposition, no guarantee each indecomposable block small/low width. Given Q factorization only, no generic factoring claim; Q prime uses direct field Gaussian.
+
+## 4. Fixed strict controls (same previous gate, plus abstract arithmetic)
+
+Previous actual shared parity gate carrier with m independent pairs of atoms has residue shifts modulo2 supported on private q,w,z gate readouts and their copied physical signatures, nonzero and identical within pair, disjoint between gates. Genuine relation module thus couples precisely two atoms of each gate; other shifts zero. Without giving the pair grouping to decomposition, reconstruct from actual residue matrix: reorder atom labels deterministically by rotation, compute relation nullspace mod2, linear multiplier-preservation constraints, Gaussian solution and class signatures. Replay recovers exactly m paired classes for m2,4,8, algebra dimensions2,4,8, while global residue order4,16,256 respectively. Above pairs any tree cut intersection1, within each pair cut2. This supplies actual automatic tree acquisition for prior exact conditional energy/count result, not new native stock. Replay uses distinct nonzero logical residue coordinates q,w,z; physical duplicate clone/private complement residue coordinates don't change relation kernel, as proved in prior gate note.
+
+**Why exact prime-power image matters.** Abstract modulus4, atom0 generator2 and atom1 generator1 on same coordinate (each another zero column). Exhaust actual modulo4 relation tuples (64) and multipliers: solution algebra precisely λ0≡λ1 mod2 (8 elements). Image modulo2 one shared class. Reducing A naively mod2 would have atom0 zero generator, atom1 nonzero and falsely two independent classes. Actual subgroups intersect order2, so correct class merge essential. Replay modular fourth powers lift 0/1 membership exactly.
+
+**CRT strict join.** Abstract modulus6 two residue coordinates, three atoms with generator columns
+atom0=(3,0),0; atom1=(3,0),(0,2); atom2=(0,2),0.
+Modulo2 classes {0,1},{2}; modulo3 classes {0},{1,2}. Canonical common partition joins all three. Even though atom0 and atom2 subgroups have zero pairwise intersection, shared middle prevents any independent cut separating them through that atom. This is purely arithmetic illustration, no native carrier assertion for this abstract control.
+
+Sibling exact small replay verifies these algebra controls. Prime-power general HNF/SNF proof analytic; no large modular optimization/stock generated.
+
+## Scope
+
+Measurable additive residue decomposition is acquired exactly from actual modular coefficient relations; no global exponential group enumeration, no supplied tree for independent blocks. Internal block width and physical energy remain measured, no generic favorability or complexity inclusion.
