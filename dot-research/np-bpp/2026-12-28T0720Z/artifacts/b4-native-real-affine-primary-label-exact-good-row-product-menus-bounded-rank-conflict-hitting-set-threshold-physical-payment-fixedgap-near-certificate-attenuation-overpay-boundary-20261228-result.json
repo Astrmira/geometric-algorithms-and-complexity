@@ -1,0 +1,129 @@
+[
+  {
+    "k": 2,
+    "m": 4,
+    "allProduct": false,
+    "d": 5,
+    "n": 25,
+    "rows": 19,
+    "rowTests": 1875,
+    "productRows": 18,
+    "nonproductOrEmpty": 1,
+    "crossProductRows": 4,
+    "allCrossConflictFree": true,
+    "paidRobust": 15,
+    "actualMeasuredPay": 1,
+    "totalBeta": "67/9",
+    "actualLogicalHist": [
+      1,
+      18,
+      0,
+      0
+    ],
+    "N": 399,
+    "physicalW": 132,
+    "physicalD_beforeTrim": 3,
+    "coarseLP_lower": "1/9"
+  },
+  {
+    "k": 2,
+    "m": 10,
+    "allProduct": false,
+    "d": 11,
+    "n": 37,
+    "rows": 25,
+    "rowTests": 19965,
+    "productRows": 24,
+    "nonproductOrEmpty": 1,
+    "crossProductRows": 10,
+    "allCrossConflictFree": true,
+    "paidRobust": 15,
+    "actualMeasuredPay": 1,
+    "totalBeta": "79/9",
+    "actualLogicalHist": [
+      1,
+      24,
+      0,
+      0
+    ],
+    "N": 525,
+    "physicalW": 174,
+    "physicalD_beforeTrim": 3,
+    "coarseLP_lower": "5/18"
+  },
+  {
+    "k": 2,
+    "m": 4,
+    "allProduct": true,
+    "d": 5,
+    "n": 25,
+    "rows": 19,
+    "rowTests": 1875,
+    "productRows": 18,
+    "nonproductOrEmpty": 1,
+    "crossProductRows": 4,
+    "allCrossConflictFree": true,
+    "paidRobust": 1,
+    "actualMeasuredPay": 1,
+    "totalBeta": "67/9",
+    "actualLogicalHist": [
+      0,
+      18,
+      1,
+      0
+    ],
+    "N": 399,
+    "physicalW": 134,
+    "physicalD_beforeTrim": 3,
+    "coarseLP_lower": "1/9"
+  },
+  {
+    "k": 2,
+    "m": 10,
+    "allProduct": true,
+    "d": 11,
+    "n": 37,
+    "rows": 25,
+    "rowTests": 19965,
+    "productRows": 24,
+    "nonproductOrEmpty": 1,
+    "crossProductRows": 10,
+    "allCrossConflictFree": true,
+    "paidRobust": 1,
+    "actualMeasuredPay": 1,
+    "totalBeta": "79/9",
+    "actualLogicalHist": [
+      0,
+      24,
+      1,
+      0
+    ],
+    "N": 525,
+    "physicalW": 176,
+    "physicalD_beforeTrim": 3,
+    "coarseLP_lower": "5/18"
+  },
+  {
+    "abstractRank3Conflict": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "emptyIntersectionSubsets": [
+      7
+    ],
+    "pairConflictCount": 0,
+    "vertexCoverMinimum": 1,
+    "rank3LPUniform": "1/3 each",
+    "thresholdSelection": 3
+  }
+]
