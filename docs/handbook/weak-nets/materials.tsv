@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	bc22d280e589c19a587ecdf203e8a67790efd90c467647b84a3802d2eaa9d18d	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	320f5c46d0265ac410983be885ed4236608adf09fd7e8fa7f9e38750dd80ff72	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1037,6 +1037,9 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	bc
 2012	笔记	notes/2012_large_independent_variations_after_fixing_one_row_of_the_elimination_matrix.md	只固定消元矩阵一行后仍须有许多独立的大变化方向	2011,2009,1997,1995,2010	-	193111b797afdf21e5a3cf029621119232733433620e5406156ae3ab9acc7357	-	-
 2013	笔记	notes/2013_a_common_center_when_both_endpoints_are_affine_in_the_unknowns.md	两个端点都关于未知系数仿射时，在整个矩阵上选共同中心	1994,2010,2003,1978,2002,1992,1999,1989	-	49eceaa674489b8a750cd959a65ad15632286b6b6a6271c5ee7f595e9e739062	-	-
 2014	笔记	notes/2014_a_common_vector_estimate_in_a_preselected_basis_by_ordered_derivatives.md	向量的共同估值中心与预选方向，误差由有序的高阶导数控制	1984,1998,2013	-	f1fb54967c8f0954fc49561afe86f2de76bb4f73eba956d78f1d405f6185220a	-	-
+2015	笔记	notes/2015_a_preselected_affine_frame_from_widths_of_relative_neighborhoods.md	由相对邻域的宽度预选同一个仿射坐标系	1984,2014,2010,1944	-	4c2096a6597f45f7f2a73b940b63d898c0333792a9008bec1046fa1b1e8b3012	-	-
+2016	笔记	notes/2016_bounding_normal_displacement_on_long_translations_by_two_endpoint_derivatives.md	平移距离很大时，用两端的偏导限制法向位移	2011,2015,2017	-	286f9df5d87d5091762803104ebb2805a3b51770bce60734e26d05b6f2fbf26f	-	-
+2017	笔记	notes/2017_a_projected_slope_at_one_endpoint_for_nonlinear_weak_net_tests.md	非线性端点方程只需一端斜率足够接近一份投影读数	2011,2015,2016,1978,2010,2013,2002,1992,1999,1989,1998	-	7711db3e0fb5d3798348d6e25ee32b738ca6e6ebc708c03769bbba196cfc03ca	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1413,4 +1416,5 @@ slope_origins_and_physical_derivatives.py	复算	experiments/handbook_20261223/s
 sumsets_and_inserted_rows.py	复算	experiments/handbook_20261223/sumsets_and_inserted_rows.py	2004–2006 投影乘积的有理商空间、比值插入、错位计数和一般上界的标记数	2004,2005,2006	-	6780c6f58106897b49959dca9915f9581167891128d22544303f35f5b9d5878c	experiments/handbook_20261223/全量复算.txt#L1528-L1532	5d3014ca35ca25fa515378d40002203238b7e06e620cfb239813acd1a76710df
 reassigned_anchor_columns.py	复算	experiments/handbook_20261223/reassigned_anchor_columns.py	2007–2008 两次插值使用不同列、锚点重配和一般上界的指数	2007,2008	-	463cd757adf5a98fc6f049d8a8f05c77037a1532be58ca34f7e59a6ff93748c6	experiments/handbook_20261223/全量复算.txt#L1534-L1537	440527ec9e8d1426cde93e19cf770514198f8c779a27dcddc0be07c662b5fb01
 log_cones_and_ordered_derivatives.py	复算	experiments/handbook_20261223/log_cones_and_ordered_derivatives.py	2009–2014 有限表同时避零、对数微分锥、双向平移、第一行插值与有序导数字	2009,2010,2011,2012,2013,2014	-	c82a7bc801c1d654d328cd26cc6817296902da41a034fbb766a14a4da6faf09c	experiments/handbook_20261223/全量复算.txt#L1539-L1545	cf6d3818f81efc10e4522c4fe62d789e56cc15fb8cd99e0315246585a41ef050
+relative_frames_and_long_translations.py	复算	experiments/handbook_20261223/relative_frames_and_long_translations.py	2015–2017 相对邻域中的仿射基、长距离平移的混合项与纯幂、两端斜率的坐标变换	2015,2016,2017	-	16847c061db0cc0b7a3a4143153f8c28c9e3c35c5e747d89de9ffe4ae1ff9b36	experiments/handbook_20261223/全量复算.txt#L1547-L1554	6b2cacf110679f45d05623913fb112c4eafbf2fd552b723bfbdc9a3d1f2cffd8
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

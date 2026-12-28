@@ -67,6 +67,8 @@ $$
 
 ## 其他维数和受限模型
 
+**非线性端点的斜率条件。** [2015](../../notes/2015_a_preselected_affine_frame_from_widths_of_relative_neighborhoods.md#main) 用外层邻域的实际宽度，同时控制内层像集在预选基中的各项。[2016](../../notes/2016_bounding_normal_displacement_on_long_translations_by_two_endpoint_derivatives.md#main) 将长距离平移的混合项和纯水平项分别缩放。[2017](../../notes/2017_a_projected_slope_at_one_endpoint_for_nonlinear_weak_net_tests.md#main) 据此给出一个充分条件。若预选的投影斜率在任一端点的误差乘整个横向范围足够小，最后的编码无需移动参数。[两个斜率检验](../../notes/2017_a_projected_slope_at_one_endpoint_for_nonlinear_weak_net_tests.md#slope) 同时失效的情形仍待处理。一般上界仍见 [2008](../../notes/2008_a_general_dimension_minus_three_upper_exponent_from_dimension_thirty.md#main)。
+
 **对数微分与共同中心。** [2009](../../notes/2009_bounded_logarithmic_differentials_recover_one_scale_from_others.md#main) 允许已有读数的微分贡献与新读数同阶。[2010](../../notes/2010_reading_cones_control_the_differentials_of_all_tests.md#main)、[2011](../../notes/2011_differentiating_both_endpoints_with_a_variable_elimination_matrix.md#main) 使消元矩阵也能变化。[2012](../../notes/2012_large_independent_variations_after_fixing_one_row_of_the_elimination_matrix.md#main) 给出只固定一行系数以后仍未读到尺度的必要条件。若两个端点都关于未知量仿射，[2013](../../notes/2013_a_common_center_when_both_endpoints_are_affine_in_the_unknowns.md#main) 的最后编码无需移动参数。[2014](../../notes/2014_a_common_vector_estimate_in_a_preselected_basis_by_ordered_derivatives.md#main) 对有理向量给出一套预选中心和基，每个线性形式上的误差由至多输出维数阶的有序导数控制。这些局部结果和下方的一般上界分开使用。
 
 **同一批锚点可以换列。** [2008](../../notes/2008_a_general_dimension_minus_three_upper_exponent_from_dimension_thirty.md#main) 证明对固定 $d\ge30$ 和任意 $\alpha>0$，

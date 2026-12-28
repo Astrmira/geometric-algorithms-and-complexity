@@ -180,7 +180,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "slope_origins_and_physical_derivatives",
          "sumsets_and_inserted_rows",
          "reassigned_anchor_columns",
-         "log_cones_and_ordered_derivatives")
+         "log_cones_and_ordered_derivatives",
+         "relative_frames_and_long_translations")
 
 
 def main():

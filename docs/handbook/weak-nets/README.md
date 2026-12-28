@@ -94,6 +94,8 @@ $$
 
 ### 平面之外与特殊输入
 
+**由实际宽度控制误差。** [2015](../../../notes/2015_a_preselected_affine_frame_from_widths_of_relative_neighborhoods.md#box) 用相对扰动和仿射单形选出共同中心与方向。[2016](../../../notes/2016_bounding_normal_displacement_on_long_translations_by_two_endpoint_derivatives.md#examples) 的直线与抛物线说明平移估计需要哪些条件。[2017](../../../notes/2017_a_projected_slope_at_one_endpoint_for_nonlinear_weak_net_tests.md#width) 在一端斜率足够准确时把这一估计用于非线性方程。
+
 **从标量到向量。** [2009](../../../notes/2009_bounded_logarithmic_differentials_recover_one_scale_from_others.md#main) 把已有的读数用于新的对数微分估计。[2011](../../../notes/2011_differentiating_both_endpoints_with_a_variable_elimination_matrix.md#translate) 在两份 Taylor 表上同时改变投影系数与消元矩阵。[2014](../../../notes/2014_a_common_vector_estimate_in_a_preselected_basis_by_ordered_derivatives.md#induction) 先对归一化方向取中心，再估向量扣除该方向后的余量。
 
 **新的适用范围。** [2008](../../../notes/2008_a_general_dimension_minus_three_upper_exponent_from_dimension_thirty.md#main) 对固定 $k\ge3,\ d\ge17k-21$ 给出 $f_d(R)\le R^{d-k+o(1)}$。关键是 [2007](../../../notes/2007_using_different_columns_at_the_same_anchors_for_two_interpolations.md#main) 把两次插值的列分开选，第一次改进移到第 30 维。
