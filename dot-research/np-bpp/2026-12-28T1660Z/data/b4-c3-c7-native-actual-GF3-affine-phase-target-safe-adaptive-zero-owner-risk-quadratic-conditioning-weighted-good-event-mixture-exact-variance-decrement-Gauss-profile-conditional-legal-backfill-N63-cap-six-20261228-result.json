@@ -1,0 +1,497 @@
+[
+  {
+    "name": "cyclic6-012",
+    "n": 6,
+    "d": 2,
+    "threshold": "2",
+    "cap": 6,
+    "status": "threshold",
+    "J": [],
+    "log": [
+      {
+        "k": 0,
+        "J": [],
+        "C": "9",
+        "q": "0",
+        "q2": "0",
+        "mean": 0,
+        "varNumerator": "0",
+        "variance": 0,
+        "mixC": "0",
+        "mixQ": "0"
+      }
+    ],
+    "oracle": {
+      "requests": 2,
+      "cacheHits": 1,
+      "localGauss": 0,
+      "localDirectCells": 0,
+      "maxComp": 1,
+      "maxLocalDegree": 0,
+      "splitCells": 1
+    },
+    "ceStats": {
+      "requests": 6,
+      "cacheHits": 0,
+      "localGauss": 0,
+      "localDirectCells": 0,
+      "maxComp": 1,
+      "maxLocalDegree": 0
+    },
+    "final": {
+      "phase": [
+        0,
+        0
+      ],
+      "q": 0,
+      "W": 2,
+      "D": 0,
+      "exactRows": 6,
+      "originalRows": 6,
+      "steps": 2
+    }
+  },
+  {
+    "name": "cyclic6-013",
+    "n": 6,
+    "d": 1,
+    "threshold": "2",
+    "cap": 6,
+    "status": "constant-positive-exact-only",
+    "J": [],
+    "log": [
+      {
+        "k": 0,
+        "J": [],
+        "C": "3",
+        "q": "36",
+        "q2": "432",
+        "mean": 12,
+        "varNumerator": "0",
+        "variance": 0,
+        "mixC": "0",
+        "mixQ": "0"
+      }
+    ],
+    "oracle": {
+      "requests": 2,
+      "cacheHits": 1,
+      "localGauss": 0,
+      "localDirectCells": 0,
+      "maxComp": 1,
+      "maxLocalDegree": 0,
+      "splitCells": 1
+    },
+    "ceStats": {
+      "requests": 3,
+      "cacheHits": 0,
+      "localGauss": 0,
+      "localDirectCells": 0,
+      "maxComp": 0,
+      "maxLocalDegree": 0
+    },
+    "final": {
+      "phase": [
+        0
+      ],
+      "q": 12,
+      "W": 0,
+      "D": 6,
+      "exactRows": 0,
+      "originalRows": 6,
+      "steps": 1
+    }
+  },
+  {
+    "name": "cyclic9-015",
+    "n": 9,
+    "d": 2,
+    "threshold": "3",
+    "cap": 6,
+    "status": "threshold",
+    "J": [],
+    "log": [
+      {
+        "k": 0,
+        "J": [],
+        "C": "9",
+        "q": "0",
+        "q2": "0",
+        "mean": 0,
+        "varNumerator": "0",
+        "variance": 0,
+        "mixC": "0",
+        "mixQ": "0"
+      }
+    ],
+    "oracle": {
+      "requests": 2,
+      "cacheHits": 1,
+      "localGauss": 0,
+      "localDirectCells": 0,
+      "maxComp": 1,
+      "maxLocalDegree": 0,
+      "splitCells": 1
+    },
+    "ceStats": {
+      "requests": 6,
+      "cacheHits": 0,
+      "localGauss": 0,
+      "localDirectCells": 0,
+      "maxComp": 1,
+      "maxLocalDegree": 0
+    },
+    "final": {
+      "phase": [
+        0,
+        0
+      ],
+      "q": 0,
+      "W": 3,
+      "D": 0,
+      "exactRows": 9,
+      "originalRows": 9,
+      "steps": 2
+    }
+  },
+  {
+    "name": "force63-full",
+    "n": 63,
+    "d": 19,
+    "threshold": "21",
+    "cap": 6,
+    "status": "cap-mean-not-below-threshold",
+    "J": [
+      12,
+      24,
+      5,
+      14,
+      34,
+      8
+    ],
+    "log": [
+      {
+        "k": 0,
+        "J": [],
+        "C": "1162261467",
+        "q": "41841412812",
+        "q2": "1572410624688",
+        "mean": 36,
+        "varNumerator": "76848453272063549952",
+        "variance": 56.8888888888889,
+        "mixC": "52301766015",
+        "mixQ": "1816743813084",
+        "chosen": {
+          "j": 12,
+          "w": 2,
+          "C": "645700815",
+          "q": "22097316780",
+          "mean": 34.22222222222222
+        }
+      },
+      {
+        "k": 1,
+        "J": [
+          12
+        ],
+        "C": "645700815",
+        "q": "22097316780",
+        "q2": "793003505616",
+        "mean": 34.22222222222222,
+        "varNumerator": "23751600998438708640",
+        "variance": 56.9679012345679,
+        "mixC": "30204449235",
+        "mixQ": "996879153564",
+        "chosen": {
+          "j": 24,
+          "w": 2,
+          "C": "358722675",
+          "q": "11613048732",
+          "mean": 32.373333333333335
+        }
+      },
+      {
+        "k": 2,
+        "J": [
+          12,
+          24
+        ],
+        "C": "358722675",
+        "q": "11613048732",
+        "q2": "396647721936",
+        "mean": 32.373333333333335,
+        "varNumerator": "7423630993731290976",
+        "variance": 57.68975802469136,
+        "mixC": "17443487943",
+        "mixQ": "544009225356",
+        "chosen": {
+          "j": 5,
+          "w": 1,
+          "C": "243931419",
+          "q": "7327508508",
+          "mean": 30.03921568627451
+        }
+      },
+      {
+        "k": 3,
+        "J": [
+          12,
+          24,
+          5
+        ],
+        "C": "243931419",
+        "q": "7327508508",
+        "q2": "231983208144",
+        "mean": 30.03921568627451,
+        "varNumerator": "2895612211925890272",
+        "variance": 48.6636763637917,
+        "mixC": "12430936431",
+        "mixQ": "361544981004",
+        "chosen": {
+          "j": 14,
+          "w": 2,
+          "C": "135517455",
+          "q": "3829918140",
+          "mean": 28.26143790849673
+        }
+      },
+      {
+        "k": 4,
+        "J": [
+          12,
+          24,
+          5,
+          14
+        ],
+        "C": "135517455",
+        "q": "3829918140",
+        "q2": "114844478832",
+        "mean": 28.26143790849673,
+        "varNumerator": "895158533012952960",
+        "variance": 48.74268870947072,
+        "mixC": "7146995715",
+        "mixQ": "195378890508",
+        "chosen": {
+          "j": 34,
+          "w": 2,
+          "C": "75287475",
+          "q": "1988534124",
+          "mean": 26.412549019607845
+        }
+      },
+      {
+        "k": 5,
+        "J": [
+          12,
+          24,
+          5,
+          14,
+          34
+        ],
+        "C": "75287475",
+        "q": "1988534124",
+        "q2": "56246315760",
+        "mean": 26.412549019607845,
+        "varNumerator": "280375129310658624",
+        "variance": 49.46454549959417,
+        "mixC": "4109751351",
+        "mixQ": "104824948284",
+        "chosen": {
+          "j": 8,
+          "w": 1,
+          "C": "51195483",
+          "q": "1232706924",
+          "mean": 24.07843137254902
+        }
+      },
+      {
+        "k": 6,
+        "J": [
+          12,
+          24,
+          5,
+          14,
+          34,
+          8
+        ],
+        "C": "51195483",
+        "q": "1232706924",
+        "q2": "31751915760",
+        "mean": 24.07843137254902,
+        "varNumerator": "105988303030970304",
+        "variance": 40.43846383869452,
+        "mixC": "2914127199",
+        "mixQ": "68097345084"
+      }
+    ],
+    "oracle": {
+      "requests": 4958,
+      "cacheHits": 1211,
+      "localGauss": 2430,
+      "localDirectCells": 638118,
+      "maxComp": 6,
+      "maxLocalDegree": 5,
+      "splitCells": 9
+    },
+    "ceStats": {
+      "requests": 2220,
+      "cacheHits": 360,
+      "localGauss": 988,
+      "localDirectCells": 129942,
+      "maxComp": 6,
+      "maxLocalDegree": 4
+    },
+    "final": {
+      "phase": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "q": 0,
+      "W": 21,
+      "D": 0,
+      "exactRows": 63,
+      "originalRows": 63,
+      "steps": 18
+    }
+  },
+  {
+    "name": "force63-private-pins",
+    "n": 63,
+    "d": 1,
+    "threshold": "21",
+    "cap": 6,
+    "status": "threshold",
+    "J": [
+      0
+    ],
+    "log": [
+      {
+        "k": 0,
+        "J": [],
+        "C": "3",
+        "q": "72",
+        "q2": "3240",
+        "mean": 24,
+        "varNumerator": "4536",
+        "variance": 504,
+        "mixC": "90",
+        "mixQ": "648",
+        "chosen": {
+          "j": 0,
+          "w": 18,
+          "C": "1",
+          "q": "0",
+          "mean": 0
+        }
+      },
+      {
+        "k": 1,
+        "J": [
+          0
+        ],
+        "C": "1",
+        "q": "0",
+        "q2": "0",
+        "mean": 0,
+        "varNumerator": "0",
+        "variance": 0,
+        "mixC": "54",
+        "mixQ": "0"
+      }
+    ],
+    "oracle": {
+      "requests": 15,
+      "cacheHits": 11,
+      "localGauss": 3,
+      "localDirectCells": 9,
+      "maxComp": 1,
+      "maxLocalDegree": 2,
+      "splitCells": 1
+    },
+    "ceStats": {
+      "requests": 9,
+      "cacheHits": 3,
+      "localGauss": 0,
+      "localDirectCells": 0,
+      "maxComp": 0,
+      "maxLocalDegree": 0
+    },
+    "final": {
+      "phase": [
+        1
+      ],
+      "q": 0,
+      "W": 21,
+      "D": 0,
+      "exactRows": 63,
+      "originalRows": 63,
+      "steps": 1
+    }
+  },
+  {
+    "name": "force63-all-canonical-pins",
+    "n": 63,
+    "d": 0,
+    "threshold": "21",
+    "cap": 6,
+    "status": "threshold",
+    "J": [],
+    "log": [
+      {
+        "k": 0,
+        "J": [],
+        "C": "1",
+        "q": "0",
+        "q2": "0",
+        "mean": 0,
+        "varNumerator": "0",
+        "variance": 0,
+        "mixC": "0",
+        "mixQ": "0"
+      }
+    ],
+    "oracle": {
+      "requests": 2,
+      "cacheHits": 1,
+      "localGauss": 0,
+      "localDirectCells": 0,
+      "maxComp": 0,
+      "maxLocalDegree": 0,
+      "splitCells": 1
+    },
+    "ceStats": {
+      "requests": 0,
+      "cacheHits": 0,
+      "localGauss": 0,
+      "localDirectCells": 0,
+      "maxComp": 0,
+      "maxLocalDegree": 0
+    },
+    "final": {
+      "phase": [],
+      "q": 0,
+      "W": 21,
+      "D": 0,
+      "exactRows": 63,
+      "originalRows": 63,
+      "steps": 0
+    }
+  }
+]
