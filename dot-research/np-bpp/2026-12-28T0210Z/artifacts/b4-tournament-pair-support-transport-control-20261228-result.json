@@ -1,0 +1,110 @@
+{
+  "stats": {
+    "majorityTournaments": 1098,
+    "majorityTriples": 132328,
+    "patternMasks": 18532,
+    "patternSTP": 196,
+    "patternIdentical": 4,
+    "patternDisjoint": 192,
+    "patternDisjointLarge": 186,
+    "costCycleChecks": 90,
+    "cases": 400,
+    "xorNo": 10,
+    "closureNo": 125,
+    "closurePairChecks": 19169,
+    "actualStatesDeleted": 1929,
+    "actualPairsDeleted": 201,
+    "closureRounds": 277,
+    "largeSCC": 0,
+    "transportSuccess": 265,
+    "cyclicSCCs": 0,
+    "identicalChecks": 0,
+    "transportLinks": 0,
+    "exactMinCuts": 265
+  },
+  "strict": [
+    {
+      "r": 2,
+      "bad": false,
+      "m": 4,
+      "words": 10,
+      "deleted": 0,
+      "pairDeleted": 36,
+      "cyclicCertified": 4,
+      "linksCertified": 12,
+      "opt": -6
+    },
+    {
+      "r": 2,
+      "bad": true,
+      "m": 4,
+      "words": 7,
+      "deleted": 12,
+      "pairDeleted": 54,
+      "cyclicCertified": 0,
+      "linksCertified": 0,
+      "opt": -6
+    },
+    {
+      "r": 3,
+      "bad": false,
+      "m": 6,
+      "words": 21,
+      "deleted": 0,
+      "pairDeleted": 162,
+      "cyclicCertified": 6,
+      "linksCertified": 30,
+      "opt": -4
+    },
+    {
+      "r": 3,
+      "bad": true,
+      "m": 6,
+      "words": 18,
+      "deleted": 18,
+      "pairDeleted": 195,
+      "cyclicCertified": 0,
+      "linksCertified": 0,
+      "opt": -4
+    },
+    {
+      "r": 4,
+      "bad": false,
+      "m": 8,
+      "words": 50,
+      "deleted": 0,
+      "pairDeleted": 360,
+      "cyclicCertified": 8,
+      "linksCertified": 56,
+      "opt": -6
+    },
+    {
+      "r": 4,
+      "bad": true,
+      "m": 8,
+      "words": 47,
+      "deleted": 24,
+      "pairDeleted": 396,
+      "cyclicCertified": 0,
+      "linksCertified": 0,
+      "opt": -6
+    }
+  ],
+  "extra": {
+    "identical": {
+      "cyclic": 3,
+      "identical": 6,
+      "opt": -5
+    },
+    "larger": {
+      "cyclic": 4,
+      "links": 12,
+      "opt": -4
+    },
+    "module": {
+      "words": 6,
+      "simpleTransport": false,
+      "chainGauge": true
+    }
+  }
+}

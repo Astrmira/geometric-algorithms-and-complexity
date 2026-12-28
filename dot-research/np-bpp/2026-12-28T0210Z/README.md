@@ -1,0 +1,8 @@
+# Abstract B2 / NP–QP research, 2026-12-28 02:10 UTC
+
+- C3 actual native **graphic kernel readout** (not the earlier A-column matroid) gives signed Ising objective. Verified genus embedding + homology-labeled T-join/Pfaffian exact conditional randomized algorithm. Fixed genus1 K7 and K333 native controls independently rerun, all source/physical ranks and words checked; K7 legal exhaustive 198440 words Dmin3, K333 true exact legal W9. No generic graphic recognition implementation, genus bound, or logarithmic girth; proof peer audit pending.
+- Graph actual distinct row-normal parity cost graph quotient exact conditional solver, with highgirth>8 genuine method limitation to independent small factors, lowgirth connected path example optimum2 weighted4, highgirth independent factor nonzero restricted D=N/6 despite global YES. Parity objective distinct from true weighted absolute; author finite replay.
+- B4 known broader STP theory credited: mechanical exact pair support closure and verifiable transport of tournament SCCs, elementary measured proof, separate actual short-girth five-state blind cubic carrier. Independent replay 1098 tournaments/132328 triples, 400 finite networks, and six physical controls (semantic counts, not all cloud assignments), 238 balanced region cut checks. C4 majority extension and NAV physical parser audited; no arbitrary highgirth solver.
+- NAV actual raw two-sphere nonbacktracking reflective-guard spectral correction, boundary and subtype acquisition: only semantic stage assumes each original shared label straddles ≥2 primitive regions. No exact parser, mode component IDs, or global raw source recovery. Proof pending peer audit.
+
+No universal B2 QP or NP containment result.
