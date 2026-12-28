@@ -1,0 +1,497 @@
+{
+  "scope": "Independent literal finite replays: pure categorical pair tables, fixed actual B4 short-girth control, and nine-line rational NAV normal configuration; no sampled high-girth stock or new LP optimizer.",
+  "C4": {
+    "stocks": 2,
+    "zeroSequences": 120,
+    "zeroStates": 604,
+    "medianSequences": 1512,
+    "lpChecks": 3024,
+    "ceSteps": 4536,
+    "cases": [
+      {
+        "q": 3,
+        "m": 3,
+        "Qstar": 0,
+        "zero": [
+          {
+            "r": 1,
+            "EmaxNumerators": [
+              12,
+              14,
+              10
+            ],
+            "denominator": 4
+          },
+          {
+            "r": 2,
+            "EmaxNumerators": [
+              32,
+              28,
+              28
+            ],
+            "denominator": 16
+          },
+          {
+            "r": 3,
+            "EmaxNumerators": [
+              84,
+              56,
+              76
+            ],
+            "denominator": 64
+          },
+          {
+            "r": 4,
+            "EmaxNumerators": [
+              224,
+              112,
+              208
+            ],
+            "denominator": 256
+          }
+        ],
+        "leverage": [
+          8,
+          16,
+          8
+        ],
+        "sigma2": [
+          48,
+          100,
+          34
+        ]
+      },
+      {
+        "q": 4,
+        "m": 3,
+        "Qstar": 3,
+        "zero": [],
+        "leverage": [
+          20,
+          10,
+          8
+        ],
+        "sigma2": [
+          104,
+          66,
+          18
+        ]
+      }
+    ]
+  },
+  "B4": {
+    "joint": {
+      "h0": 1,
+      "planes": [
+        [
+          0,
+          1,
+          3,
+          2
+        ],
+        [
+          0,
+          1,
+          5,
+          4
+        ],
+        [
+          0,
+          1,
+          7,
+          6
+        ],
+        [
+          0,
+          3,
+          5,
+          6
+        ],
+        [
+          0,
+          3,
+          7,
+          4
+        ],
+        [
+          0,
+          5,
+          7,
+          2
+        ]
+      ],
+      "uniqueBadStates": [
+        4,
+        2,
+        6,
+        7,
+        3,
+        5
+      ],
+      "weights": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "laws": [
+        [
+          [
+            5,
+            1
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            17
+          ]
+        ],
+        [
+          [
+            7,
+            1
+          ],
+          [
+            0,
+            17
+          ]
+        ],
+        [
+          [
+            6,
+            1
+          ],
+          [
+            0,
+            17
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            17
+          ]
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            0,
+            17
+          ]
+        ]
+      ],
+      "targetCount": 1,
+      "states": [
+        {
+          "z": 0,
+          "bad": 6,
+          "rows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "driftNumerators": [
+            -46,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "denominator": 18,
+          "jointSumNumerator": -36
+        },
+        {
+          "z": 1,
+          "bad": 0,
+          "rows": [],
+          "driftNumerators": [],
+          "denominator": 18,
+          "jointSumNumerator": 0
+        },
+        {
+          "z": 2,
+          "bad": 1,
+          "rows": [
+            1
+          ],
+          "driftNumerators": [
+            -6
+          ],
+          "denominator": 18,
+          "jointSumNumerator": -6
+        },
+        {
+          "z": 3,
+          "bad": 1,
+          "rows": [
+            4
+          ],
+          "driftNumerators": [
+            -6
+          ],
+          "denominator": 18,
+          "jointSumNumerator": -6
+        },
+        {
+          "z": 4,
+          "bad": 1,
+          "rows": [
+            0
+          ],
+          "driftNumerators": [
+            -6
+          ],
+          "denominator": 18,
+          "jointSumNumerator": -6
+        },
+        {
+          "z": 5,
+          "bad": 1,
+          "rows": [
+            5
+          ],
+          "driftNumerators": [
+            -6
+          ],
+          "denominator": 18,
+          "jointSumNumerator": -6
+        },
+        {
+          "z": 6,
+          "bad": 1,
+          "rows": [
+            2
+          ],
+          "driftNumerators": [
+            -6
+          ],
+          "denominator": 18,
+          "jointSumNumerator": -6
+        },
+        {
+          "z": 7,
+          "bad": 1,
+          "rows": [
+            3
+          ],
+          "driftNumerators": [
+            -6
+          ],
+          "denominator": 18,
+          "jointSumNumerator": -6
+        }
+      ],
+      "relationCount": 48,
+      "relationRank": 7,
+      "currentFrequencies": 8,
+      "Gscale": 72,
+      "G": [
+        [
+          36,
+          15,
+          0,
+          15,
+          0,
+          3,
+          0,
+          3
+        ],
+        [
+          18,
+          15,
+          4,
+          13,
+          4,
+          1,
+          4,
+          1
+        ],
+        [
+          12,
+          13,
+          8,
+          13,
+          4,
+          1,
+          4,
+          1
+        ],
+        [
+          18,
+          13,
+          4,
+          15,
+          4,
+          1,
+          4,
+          1
+        ],
+        [
+          12,
+          1,
+          4,
+          1,
+          8,
+          13,
+          4,
+          13
+        ],
+        [
+          18,
+          1,
+          4,
+          1,
+          4,
+          15,
+          4,
+          13
+        ],
+        [
+          12,
+          1,
+          4,
+          1,
+          4,
+          13,
+          8,
+          13
+        ],
+        [
+          18,
+          1,
+          4,
+          1,
+          4,
+          13,
+          4,
+          15
+        ]
+      ],
+      "coefficientSpanChecks": 8,
+      "directProductChecks": 64
+    },
+    "physical": [
+      {
+        "g": 1,
+        "k": 3,
+        "M": 10,
+        "N": 210,
+        "rawRankNullity": 64,
+        "rawSignatureClasses": 124,
+        "minFrequency": 1,
+        "lowClasses": 114,
+        "highClasses": 10,
+        "cloudRows": 180,
+        "pairPins": 60,
+        "forcePins": 1,
+        "pinnedDimension": 3,
+        "candidateNormals": 7,
+        "alwaysExactRows": 192,
+        "activeRows": 18,
+        "retainedPlanes": 6,
+        "targets": 1,
+        "weight": 70,
+        "physicalChecks": 1680,
+        "driftChecks": 36
+      }
+    ]
+  },
+  "NAV": {
+    "rank": 4,
+    "columns": 9,
+    "minors": 714,
+    "maxAbs": 1,
+    "dependentSubsets123": [
+      0,
+      0,
+      6
+    ],
+    "dependentTriples": [
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        0,
+        2,
+        6
+      ],
+      [
+        1,
+        3,
+        7
+      ],
+      [
+        2,
+        3,
+        5
+      ],
+      [
+        4,
+        5,
+        8
+      ],
+      [
+        6,
+        7,
+        8
+      ]
+    ],
+    "rowsNormalIdentity": true,
+    "cut3ShoreCounts": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "rhs": [
+      1,
+      1,
+      1,
+      1,
+      -1
+    ],
+    "N0": 126
+  }
+}
