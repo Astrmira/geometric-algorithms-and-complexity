@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 08:55 UTC
+
+Ten evidence files. B4 integer residue tree-cut subgroup intersection DP with exact moment energy and measured high-rank parity gate; C7 direct supplied odd-near exact correction via actual GF2 owner pair activation and bad classes, strict native cubic k3 family; Graph actual integer shifts compact forest layer and circular-interval cycle congruence gluing; root independent N6 native anchor unique YES and overweight-family failure; C4 fully affine-saturated six-mode simplex actual global Cartan/entropy comparator obstruction, synthetic exact small-root count replay root independently reproduces maxima1/6/9/24/25. No universal NP inclusion or method-specific obstruction promoted to solver lower.
