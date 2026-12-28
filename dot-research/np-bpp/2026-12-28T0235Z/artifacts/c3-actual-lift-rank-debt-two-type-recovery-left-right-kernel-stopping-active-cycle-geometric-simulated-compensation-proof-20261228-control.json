@@ -1,0 +1,171 @@
+{
+  "fixed": {
+    "base": {
+      "B": 4,
+      "L": 7,
+      "N": 28,
+      "types": 12
+    },
+    "seed": "0x7a202612",
+    "rank0": 27,
+    "short4": 5,
+    "allSwaps": 252,
+    "rankDrops": 22,
+    "algebraRecoveries": 22,
+    "activeTypesMin": 12,
+    "activeTypesMax": 12,
+    "geoPaid": 2,
+    "geoRecoveries": 2,
+    "allHypoGeo": 22,
+    "examples": [
+      {
+        "kind": "algebra",
+        "paid": [
+          0,
+          0,
+          2
+        ],
+        "comp": [
+          1,
+          0,
+          1
+        ],
+        "ranks": [
+          27,
+          26,
+          27
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "kind": "geometric",
+        "paid": [
+          0,
+          0,
+          3
+        ],
+        "comp": [
+          1,
+          1,
+          2
+        ],
+        "ranks": [
+          27,
+          26,
+          27
+        ],
+        "short": [
+          5,
+          4,
+          4
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "kind": "geometric",
+        "paid": [
+          7,
+          0,
+          1
+        ],
+        "comp": [
+          0,
+          2,
+          5
+        ],
+        "ranks": [
+          27,
+          26,
+          27
+        ],
+        "short": [
+          5,
+          4,
+          4
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    ]
+  },
+  "boundaryK4": {
+    "checked": 3968,
+    "loss": 0,
+    "failures": 0,
+    "geoPaidCount": 0,
+    "geoPaidFail": 0,
+    "example": null,
+    "examplePaid": null
+  },
+  "boundaryK33": {
+    "checked": 480,
+    "loss": 1152,
+    "failures": 1152,
+    "geoPaidCount": 0,
+    "geoPaidFail": 0,
+    "example": {
+      "mask": 10,
+      "paidType": 1,
+      "ranks": [
+        4,
+        3,
+        4
+      ],
+      "active": [
+        1,
+        2,
+        7,
+        8
+      ],
+      "candidates": [
+        2,
+        7,
+        8
+      ],
+      "actualShort": [
+        6,
+        10
+      ],
+      "paidGeo": false
+    },
+    "examplePaid": null
+  }
+}
