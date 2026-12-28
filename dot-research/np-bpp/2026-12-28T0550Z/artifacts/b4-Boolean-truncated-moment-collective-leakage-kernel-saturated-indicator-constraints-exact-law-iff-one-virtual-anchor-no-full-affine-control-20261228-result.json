@@ -1,0 +1,92 @@
+[
+  {
+    "name": "one full anchor and three deficient",
+    "n": 4,
+    "atoms": 8,
+    "H1": 5,
+    "H2": 8,
+    "k": 3,
+    "activeRanks": [
+      1,
+      1,
+      1,
+      3
+    ],
+    "bareRows": 50,
+    "bareKernel": 0,
+    "pins": 68,
+    "nonzeroPinRows": 24,
+    "pinnedKernel": 0,
+    "virt": []
+  },
+  {
+    "name": "disjoint sector collective no actual full anchor",
+    "n": 5,
+    "atoms": 8,
+    "H1": 6,
+    "H2": 8,
+    "k": 2,
+    "activeRanks": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "bareRows": 90,
+    "bareKernel": 0,
+    "pins": 184,
+    "nonzeroPinRows": 34,
+    "pinnedKernel": 0,
+    "virt": [
+      {
+        "S": [
+          1,
+          3
+        ],
+        "rank": 2
+      }
+    ]
+  },
+  {
+    "name": "weight at most two support n=4",
+    "n": 4,
+    "atoms": 11,
+    "H1": 5,
+    "H2": 11,
+    "k": 6,
+    "activeRanks": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "bareRows": 50,
+    "bareKernel": 4,
+    "pins": 68,
+    "nonzeroPinRows": 60,
+    "pinnedKernel": 0,
+    "virt": []
+  },
+  {
+    "name": "weight at most two support n=5",
+    "n": 5,
+    "atoms": 16,
+    "H1": 6,
+    "H2": 16,
+    "k": 10,
+    "activeRanks": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "bareRows": 90,
+    "bareKernel": 10,
+    "pins": 120,
+    "nonzeroPinRows": 110,
+    "pinnedKernel": 0,
+    "virt": []
+  }
+]
