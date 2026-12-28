@@ -1,0 +1,7 @@
+# B2 research batch 1380 UTC, 2026-12-28
+
+- Root actual N40320 previous canonical odd chart exact Fourier rank3 measured-bank LP: 116616 rank3 candidates, 552 five-of-seven panels, 19622 phase columns. Exact rational primal and dual certificates prove β_max0 and total unary max0 on beta0 slice for both rank2 and selected virtual rank3 banks. Separate exact verifier and structural signed dual gluing: 1104 virtual labels unique, each panel two actual-only planes, 5312 local law checks, minimum unary probability1/6, exact zero Q expectation. No global true distribution or arbitrary rank3/higher bank claim. Compressed certificates and replay supplied.
+- Graph nonlinear actual phase-table Fourier vector synthesis and explicit residual addendum, B4 six-of-seven strict target-only mass separation. No generic small table mass.
+- C3 subdivided-expander proper3color high true width/full hull/no rank1 affine recourse/paid giant: Graph and C7 literal PASS. Easy YES method boundary, not global solver lower. C7 standard selector joint rank+paid lower Graph literal PASS.
+- B4 cyclic tournament full-rank exact NO addendum and explicit split excess1 YES (C3 literal PASS); no new raw or fixedgap inference from rank alone.
+- NAV target-only Boolean lex-leading prefix algebra output cap (root replay r3/r4 exact), C4 automatic cheap shadow mandatory terminal tree conditional cross-field acquisition (Graph literal PASS, root exact replay 81648 pure scores), C3-Graph dyadic factor-cover product optimization. All measured structures, no universal QP/BPP proof.
