@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 360 批次、5508 个批次文件（另有两份历史索引/说明），约 55.62 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 368 批次、5587 个批次文件（另有两份历史索引/说明），约 56.30 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -381,3 +381,12 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 **最新实测：** 原生 N2115 真实法向量合并407个二元别名/235个不同方程，三模式CSP18节点与二元21节点独立精确NO；N40320 GF2别名817/512，15和21节点独立精确NO（非固定gap）；同规格YES1634/1904、222节点，W13440、40320行实际逐行D0。三例N58800更难控制：28561别名/17920方程，holdout 7454节点YES，另一YES和NO都在10万节点cap UNKNOWN，进一步符号关系压缩至18648变量仍未知。GF2/GF3 Sym² 在N2115实际无额外pins、仅常数乘子。任意仿射升维宽度、确定性同时坐标、稳定全仿射X/π精确最小割均有条件性定理。见 [1485Z](../dot-research/np-bpp/2026-12-28T1485Z/README.md) · [1490Z](../dot-research/np-bpp/2026-12-28T1490Z/README.md) · [1495Z](../dot-research/np-bpp/2026-12-28T1495Z/README.md)。不声称任意NP实例亚指数、QP或BPP普适上界。
 
 **最新：** 原生N2115 705条候选方向机械识别149个独立实对称反射，149/235行组二模式；NO搜索19节点未优于18。真正不变读出降维172→23、109读出张满23，两种独立顺序全枚举2^23 profile得严格NO（不是固定gap）。局部GF3闭合包235个、所有408实际字符覆盖，最大overlap树468、额外syndrome δ64，直接DP不利。原始多数规范3SAT-5的类型2均匀分支期待总copy≤2n/3，包含任意循环的严格leak telescope，16固定控制实际9.29–27.69；确定性implicit CE近构造不保证普适小缺陷。GF2 rank2 坐标quotient的共享anchor将有条件边界O(k²)改成O(k)，若隐藏k=O(logN)则确定性P（暂无普适k）。守卫/仿射残余rank SFM等条件性机制。见 [1500Z](../dot-research/np-bpp/2026-12-28T1500Z/README.md) · [1505Z](../dot-research/np-bpp/2026-12-28T1505Z/README.md) · [1510Z](../dot-research/np-bpp/2026-12-28T1510Z/README.md) · [1515Z](../dot-research/np-bpp/2026-12-28T1515Z/README.md)。普适目标仍开放。
+
+### 2026-12-28T1520Z–1555Z：坐标边界、直接对称消除及更广的条件后端
+
+- 原生行逐个核查的同型标签对称与直接 twin 材料删除，迭代显式 pin 数有高围长 Moore 型界；不能推成一般低秩。衍生 N40320 类型/行银行四个独立最小核心的坐标边界秩恰为 4；固定 16 相位中的首个合法全 40320 所有者回填 D=0；不等于原始输入的普适边界。
+- 固定基底 LP 给条件代价/秩四倍界；显式表的混合 guard-majority 压缩 prime implicate bank 无需全枚举；真实 owner disagreement Rayleigh 证书及低度独立行方法反例。
+- 有限群代数 Pfaffian 方法可抽取匹配或代表线性 matroid parity 的低度残余 syndrome support，条件于可隔离的 support 和可获得的对象族；随机 fingerprint 通过真实对象验证保持单侧正确。没有一般原生 B2 嵌入保证。
+- 精确 TT 根策略条件后端、各方法的严格表示边界均留档。不声称普适 NP 准多项式或多项式算法。
+
+批次：[1520Z](../dot-research/np-bpp/2026-12-28T1520Z/README.md) · [1525Z](../dot-research/np-bpp/2026-12-28T1525Z/README.md) · [1530Z](../dot-research/np-bpp/2026-12-28T1530Z/README.md) · [1535Z](../dot-research/np-bpp/2026-12-28T1535Z/README.md) · [1540Z](../dot-research/np-bpp/2026-12-28T1540Z/README.md) · [1545Z](../dot-research/np-bpp/2026-12-28T1545Z/README.md) · [1550Z](../dot-research/np-bpp/2026-12-28T1550Z/README.md) · [1555Z](../dot-research/np-bpp/2026-12-28T1555Z/README.md)。
