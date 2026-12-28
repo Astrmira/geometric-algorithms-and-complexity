@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 08:15 UTC
+
+Seventeen evidence files. Graph Cartan-coroot unequal-length and classification-free full/partial norm descent; C4 arbitrary profitable-span complete QP acquisition plus actual joint entropy/spectral barrier; C7 actual tree propagation lower and private-slack bipartite true hull weighted mincut; NAV acquired signed pair product family; B4 hierarchical basis owner XOR and actual parity-menu superset, random-priority LP measured certificate; root exact all four B4 cloud/cube/incidence/weighted standalone replays matched JSON. These are measured conditional algorithms or genuine method obstructions, not a universal NP inclusion.
