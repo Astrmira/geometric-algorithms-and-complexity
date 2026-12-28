@@ -70,6 +70,7 @@ $$
 | 精确画法的高度及实际早段 | [1853](../../../notes/1853_subpower_absolute_heights_for_all_complex_drawings_of_a_large_incidence_subgraph.md#main) 给出临界图上所有精确复画法的次幂绝对对数高度。[1854](../../../notes/1854_at_the_limiting_power_all_low_degree_drawings_are_independent_of_the_actual_flags.md#main) 允许只拟合部分旗及标号合并，给出坐标域次数下界和低次数画法的极限独立性。 | 主幂达到 $3/2$ 仍可能对应没有精确画法的图，或需要次数至少 $m^{1-o(1)}$ 的精确画法。 |
 | 自适应观测与实射影坐标 | [1862](../../../notes/1862_joint_flag_entropy_at_arbitrarily_split_polynomial_resolutions.md#main) 给出多项式精度下的联合熵。[1863](../../../notes/1863_separate_lists_on_each_early_line_for_actual_and_low_degree_real_drawings.md#main) 允许沿每条线另选一份方向名单，适用于实际早段与低次数精确实画法。 | 允许画法数任意固定，尚不能用这个结论计算全部画法数。 |
 | 复画法和全部嵌入类型 | [1866](../../../notes/1866_a_single_scale_gain_for_complex_flag_laws_and_posterior_strip_bounds.md#strips) 给出实型、复型共同的带界，[1867](../../../notes/1867_joint_entropy_at_polynomial_resolution_for_real_and_complex_embeddings.md#fields) 把实处和非实共轭对同时放入联合熵。 | 可从大次数的域里任取固定多处。联合读取的处数还不能按域次数增长。 |
+| 复画法数和任意复直线 | [1870](../../../notes/1870_subpower_counts_of_complex_drawings_throughout_the_previous_polynomial_range.md#main) 在 $F\le cL\log\log L/\log L$ 时把域次数压到次幂。[1872](../../../notes/1872_exact_incidences_of_complex_perturbations_of_the_early_points_with_arbitrary_complex_lines.md#main) 对微移早段点和任意复直线给出超对数幂的精确关联损失。 | 适用于精确关联。一般的近似关联仍有精确化与损失范围两项限制。 |
 
 ### 平面之外与特殊输入
 

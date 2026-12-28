@@ -65,6 +65,8 @@ On a table extracted at the endpoint, [Note 1833](../../notes/1833_normalized_la
 
 [Note 1862](../../notes/1862_joint_flag_entropy_at_arbitrarily_split_polynomial_resolutions.md#english) and [Note 1863](../../notes/1863_separate_lists_on_each_early_line_for_actual_and_low_degree_real_drawings.md#english) extend real independence to polynomial scales. On a selected early subgraph take the actual drawing and a fixed number of inequivalent low-degree exact real drawings. Read balanced flag cells of radii $m^{-a_j}$ and put $D=\min(1,\sum a_j)$. On any $m^{4-o(1)}$ retained flags the joint entropy is $(4D+o(1))\log m$, or $(D+o(1))\log m$ given either endpoint. [Note 1867](../../notes/1867_joint_entropy_at_polynomial_resolution_for_real_and_complex_embeddings.md#english) allows any fixed number of real embeddings and nonreal conjugate pairs together, counting $a_j$ per real place and $2a_j$ per complex place.
 
+[Note 1870](../../notes/1870_subpower_counts_of_complex_drawings_throughout_the_previous_polynomial_range.md#english) bounds both the complex drawing count and the common field degree by $m^{o(1)}$ for critical graphs with logarithmic loss $F\le c L\log\log L/\log L$, $L=\log m$. By [Note 1872](../../notes/1872_exact_incidences_of_complex_perturbations_of_the_early_points_with_arbitrary_complex_lines.md#english), small perturbations of the early points and arbitrary new complex lines give at most $(NJ)^{2/3}\exp(-cL\log\log L/\log L)$ exact incidences when $N,J=m^{3+o(1)}$. The actual early stage guarantees only $F=o(L)$ and allows nonzero errors.
+
 <a id="part-4"></a>
 
 ## Higher dimensions
