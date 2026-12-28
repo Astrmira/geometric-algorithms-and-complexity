@@ -1,0 +1,211 @@
+{
+  "cases": [
+    {
+      "k": 3,
+      "T": [
+        1,
+        2,
+        4,
+        3
+      ],
+      "circuitSizes": [
+        3
+      ],
+      "gridPoints": 256,
+      "feasibleCircuit": 96,
+      "rejected": 160,
+      "completed": 96,
+      "fullPlaneChecks": 672
+    },
+    {
+      "k": 4,
+      "T": [
+        1,
+        2,
+        4,
+        8,
+        15
+      ],
+      "circuitSizes": [
+        5
+      ],
+      "gridPoints": 1024,
+      "feasibleCircuit": 688,
+      "rejected": 336,
+      "completed": 688,
+      "fullPlaneChecks": 24080
+    },
+    {
+      "k": 4,
+      "T": [
+        1,
+        2,
+        4,
+        8,
+        3,
+        6,
+        12,
+        9
+      ],
+      "circuitSizes": [
+        3,
+        3,
+        4,
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        4,
+        5,
+        5,
+        4
+      ],
+      "gridPoints": 65536,
+      "feasibleCircuit": 1856,
+      "rejected": 63680,
+      "completed": 1856,
+      "fullPlaneChecks": 64960
+    }
+  ],
+  "pins": [
+    {
+      "k": 6,
+      "T": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "W": [
+        7,
+        56
+      ],
+      "xi": 0,
+      "normalCount": 63,
+      "planeChecks": 651,
+      "uniformActual": true
+    },
+    {
+      "k": 6,
+      "T": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "W": [
+        7,
+        56
+      ],
+      "xi": 1,
+      "normalCount": 63,
+      "planeChecks": 651,
+      "uniformActual": true
+    },
+    {
+      "k": 6,
+      "T": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "W": [
+        7,
+        56
+      ],
+      "xi": 2,
+      "normalCount": 63,
+      "planeChecks": 651,
+      "uniformActual": true
+    },
+    {
+      "k": 6,
+      "T": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "W": [
+        7,
+        56
+      ],
+      "xi": 3,
+      "normalCount": 63,
+      "planeChecks": 651,
+      "uniformActual": true
+    },
+    {
+      "k": 4,
+      "T": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "W": [
+        3
+      ],
+      "xi": 0,
+      "normalCount": 15,
+      "planeChecks": 35,
+      "uniformActual": true
+    }
+  ],
+  "fano": {
+    "actualMeans": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        2
+      ]
+    ],
+    "actualQByPhase": [
+      7,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "circuitCount": 14,
+    "uniformPseudoQ": 0
+  },
+  "status": "PASS"
+}
