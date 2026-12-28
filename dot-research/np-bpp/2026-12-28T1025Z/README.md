@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 10:25 UTC
+
+Conditional B2 mathematical tools: adaptive quadratic-test leaf Gauss marginal calculation with root exact symbolic replay, sharp affine decision-tree vs common linear control bound; exact deterministic rank attainment for separable rank-one affine coefficient matrices; arbitrary-anchor physical paid mass collision surrogate and rank-density polynomial bicriteria; actual factor incidence cut-syndrome state compression and strict method boundary with low outer width. All parameters are verified or measured hypotheses, no universal distribution/bank/structure guarantee and no general NP inclusion.

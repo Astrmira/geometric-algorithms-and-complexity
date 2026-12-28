@@ -1,0 +1,104 @@
+{
+  "exactMatch": true,
+  "results": {
+    "products": [
+      {
+        "m": 4,
+        "n": 8,
+        "anfMonomials": "16",
+        "degree": 4,
+        "leaves": 3,
+        "secondLeaves": 2,
+        "a": {
+          "sum": "224",
+          "maxPathRank": 0,
+          "checks": 3
+        },
+        "b": {
+          "sum": "192",
+          "maxPathRank": 0,
+          "checks": 2
+        },
+        "ab": {
+          "sum": "224",
+          "maxPathRank": 0,
+          "checks": 6
+        }
+      },
+      {
+        "m": 8,
+        "n": 16,
+        "anfMonomials": "256",
+        "degree": 8,
+        "leaves": 7,
+        "secondLeaves": 6,
+        "a": {
+          "sum": "65024",
+          "maxPathRank": 0,
+          "checks": 7
+        },
+        "b": {
+          "sum": "64512",
+          "maxPathRank": 0,
+          "checks": 6
+        },
+        "ab": {
+          "sum": "65024",
+          "maxPathRank": 0,
+          "checks": 42
+        }
+      },
+      {
+        "m": 32,
+        "n": 64,
+        "anfMonomials": "4294967296",
+        "degree": 32,
+        "leaves": 31,
+        "secondLeaves": 30,
+        "a": {
+          "sum": "18446744065119617024",
+          "maxPathRank": 0,
+          "checks": 31
+        },
+        "b": {
+          "sum": "18446744056529682432",
+          "maxPathRank": 0,
+          "checks": 30
+        },
+        "ab": {
+          "sum": "18446744065119617024",
+          "maxPathRank": 0,
+          "checks": 930
+        }
+      }
+    ],
+    "nonlinearGuard": {
+      "pins": 243,
+      "checks": 729,
+      "maxPathRank": 2,
+      "unconditional": [
+        {
+          "sum": "0",
+          "maxPathRank": 1,
+          "checks": 2
+        },
+        {
+          "sum": "0",
+          "maxPathRank": 1,
+          "checks": 2
+        },
+        {
+          "sum": "4",
+          "maxPathRank": 2,
+          "checks": 4
+        }
+      ],
+      "pinnedZ4": {
+        "sum": "14",
+        "maxPathRank": 1,
+        "checks": 2
+      }
+    }
+  },
+  "scope": "finite symbolic controls and rank-2 nonlinear guards only"
+}
