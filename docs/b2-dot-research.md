@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 182 批次、2554 个批次文件（另有两份历史索引/说明），约 26.72 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 184 批次、2582 个批次文件（另有两份历史索引/说明），约 27.06 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 ## 研究问题与当前状态
 
@@ -161,3 +161,10 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 ## 01:10–01:15 UTC 补充
 
 [01:10 批次](../dot-research/np-bpp/2026-12-28T0110Z/README.md)、[01:15 批次](../dot-research/np-bpp/2026-12-28T0115Z/README.md)。实际OR3高RAW围长固定间隙NO族的完整紧资源证书机制：指定局部森林全支持概率微扰保留PSD、实际每行等式和物理二值对角矩，若整个正权紧资源恒等式由秩t的真实联合下界等构成且g>192t²+2，各参与块在完整局部满足菜单上均紧；其真正联合最小整数格包及允许的菜单仿射新读数合成和后续迭代仍保留非空L_*。全证明独立审查PASS；独立四子句链控制16个微扰集/77个局部概率律/4624个配对矩比较零差。仅完整紧资源机制，不适用于孤立联合块或任意推理。NAV-C7实际高围长密边界相干区域的真Boolean非线性一致性/回填与大部分三元关系无真实线性见证为独立审核的局部结果，非全局求解器。Graph残余有向流薄森林、奇边trail配对、Walsh中性类及低slack真实割约束均限定可核验条件，B4私有syndrome耗尽后的区域组合在512固定对照精确重放，C4正规/图拟阵奇特征Pfaffian截断Taylor准确筛选，C3真实容量3全使用代理改进N150加权6→1但代理最小2，均非普适源优化。NP准多项式随机时间与NP⊆BPP尚未证明。
+
+### 2026-12-28 01:25 UTC 增量
+
+- 实际固定间隙、正三次、连通高原始围长的 OR3 像存在次数 Ω(N^{1/(C+1)}) 的 SoS 方法障碍。由短边界 XOR Fourier 伪期望沿三次实际选择器及物理成对云多项式映射转移，图线独立审计通过；不是一般求解器下界。[证明](../dot-research/np-bpp/2026-12-28T0125Z/proofs/B2-native-actual-highRAWgirth-fixedgap-OR3-XOR-short-boundary-Fourier-SoS-equivalence-pseudo-polydegree-positive-cubic-selector-pair-cloud-typed-lift-method-obstruction-proof-20261228.md)。
+- 实际密端口非线性区域组合、光谱近似分块可核验条件，局部真实菜单和全局协调仍有区别。C4 整数值多项式固定因子归一化可低次数计算真二元配对拟阵 jet，并由 108 个整数网格检查独立复算；高估值严格例会正确地无当前层见证。Graph 局部切割收缩及 C3 混合救援掩码仅在各自可验证条件下成立。
+
+全局 B2 准多项式、NP⊆BPTIME(n^{O(log n)}) 和 NP⊆BPP 尚未证明。
