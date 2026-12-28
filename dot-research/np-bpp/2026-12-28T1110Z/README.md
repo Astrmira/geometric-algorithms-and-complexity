@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 11:10 UTC
+
+Conditional structural mathematics: fixed odd-prime near-coordinate projective ratio-aware acquisition and paid LP-dual branch (independent exact dictionary audit and root finite replay); scalar/F4 actual positive target-support carrier (root physical replay); actual full-support sign majority DAG and three-phase interval source rounding with strict dyadic carrier; verified regular cycle-basis shared influence optimum; exact real sign tope preference budget and adjacent-region strict local-minimum counterexample; exact and quantized kernel-projector quotient refinement and measured imbalance. No universal small structure, general NP inclusion, or new sampled high-girth inventory claimed.
