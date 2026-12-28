@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 228 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 229 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -244,7 +244,7 @@
 | 209 | [complex_flags_and_radial_constants.py](complex_flags_and_radial_constants.py) | 1836–1839　复三角形和换元行列式、径向积分与等号、交比换基、共轭变量评价矩阵 | [记录](全量复算.txt#L1298-L1301) |
 | 210 | [weighted_stops_and_flag_tests.py](weighted_stops_and_flag_tests.py) | 1840–1841　有序展开的权矩阵恒等式、轴向三阶中心矩、点线两端交换子检验的系数 | [记录](全量复算.txt#L1303-L1306) |
 
-## 第 211 至 228 组
+## 第 211 至 229 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -266,3 +266,4 @@
 | 226 | [angular_blocks_and_six_step_walks.py](angular_blocks_and_six_step_walks.py) | 1899–1901　斜率分块、同格压缩、六步闭游走与固定轮数的精度预算 | [记录](全量复算.txt#L1385-L1388) |
 | 227 | [paired_three_step_paths_and_algebraic_readouts.py](paired_three_step_paths_and_algebraic_readouts.py) | 1902–1906　双路径、对偶换元、共同末行、符号类与有限输出消元 | [记录](全量复算.txt#L1390-L1393) |
 | 228 | [first_differences_and_block_decoding.py](first_differences_and_block_decoding.py) | 1907–1910　首次分开、任意特征重根、分块解码、实数首项与两套错开网格 | [记录](全量复算.txt#L1395-L1399) |
+| 229 | [projection_growth_and_stopped_readouts.py](projection_growth_and_stopped_readouts.py) | 1911–1915　前缀投影、删除已截止端点、平方根次数紧例、行相位和频率 | [记录](全量复算.txt#L1401-L1405) |

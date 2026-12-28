@@ -43,6 +43,8 @@ $$
 
 **所有超线性幂次的多尺度限制。** [1910](../../notes/1910_local_evaluation_ranks_from_real_chord_heights_with_two_shifted_grids.md#power) 在真实有序行中用两套错开的二进网格记录 $y_p-s_i x_p$ 或行外割线斜率，允许逐行扣掉任意公共向量。若 $q>1$ 可达，$a=q/(q-1)$，则在每个点任选一批次数 $O_a(\log^4 m)$ 求值秩至多 $m^{1-\sigma}$ 的读数，合计至多选到 $m^{a+1-\sigma/2+o(1)}$ 次出现。证明用[两端首次分开的秩界](../../notes/1907_first_differences_of_pairs_and_local_polynomial_evaluation_ranks.md#main)，还可用于[两次查询的分块解码](../../notes/1908_two_queries_to_vector_symbols_with_the_entire_suffix_known.md#main)和[只交换两个符号的构造](../../notes/1909_the_cost_of_two_symbol_switches_with_pair_dependent_directions.md#main)。目前没有一般输入的相反秩界。
 
+**普通矩阵秩和相位。** [1911](../../notes/1911_projection_growth_for_pairs_with_approximately_equal_prefixes.md#main) 用正交投影和逐点行列式把检验次数降到固定常数。若临界幂次可达，每点独立保留能在 $m^{-44}$ 误差内用 $m^{1/32}$ 维仿射空间表示的二进读数，合计至多有 $m^{4-2/15+o(1)}$ 次出现，见 [1912](../../notes/1912_a_power_lower_bound_on_ordinary_approximation_ranks_for_actual_rows.md#main)。[1913](../../notes/1913_removing_ends_after_the_first_difference_with_a_reverse_basis.md#main) 允许读到分开时就停止。[1914](../../notes/1914_the_sharp_square_root_polynomial_degree_for_stopped_pair_readouts.md#main) 的平方根紧主幂只针对抽象读数模型。[1915](../../notes/1915_the_cost_of_local_polynomials_for_several_frequencies_with_arbitrary_row_phases.md#main) 将相应的次数下界用于横坐标和斜率的振荡矩阵，允许每行在每个频率任选相位。
+
 ## 其他维数和受限模型
 
 [三维](../results.md#r06w)和[六维起](../results.md#r06u)给出一般上界，[五维](../results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](../results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](../results.md#r06e)的等价性只用于指定五维测试。[排列耦合](../results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。
