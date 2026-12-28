@@ -1,0 +1,238 @@
+{
+  "K33": {
+    "w": 3,
+    "matchings": 6,
+    "total": 280,
+    "proper": 224,
+    "no": 12,
+    "noGF3Hull": 0,
+    "checks": 672,
+    "hist": {
+      "Y2:2:true": 210,
+      "N2:1:false": 12,
+      "Y2:1:true": 2
+    },
+    "strict": null
+  },
+  "cube": {
+    "w": 4,
+    "matchings": 9,
+    "total": 15400,
+    "proper": 13314,
+    "no": 2624,
+    "noGF3Hull": 1952,
+    "checks": 39942,
+    "hist": {
+      "Y2:2:true": 960,
+      "Y3:3:true": 9176,
+      "N3:2:false": 672,
+      "N3:3:true": 1952,
+      "Y2:3:true": 444,
+      "Y1:1:true": 6,
+      "Y3:2:true": 96,
+      "Y1:2:true": 6,
+      "Y1:3:true": 2
+    },
+    "strict": {
+      "edgeColors": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        2,
+        2,
+        3,
+        1,
+        3,
+        2,
+        3
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "syndromes": [
+        [
+          1,
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          -1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          -1,
+          2,
+          -1
+        ],
+        [
+          0,
+          -1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1,
+          1
+        ],
+        [
+          -1,
+          1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          -1,
+          1
+        ]
+      ],
+      "r2": 3,
+      "r3": 3,
+      "d3": 2
+    }
+  },
+  "cost": [
+    {
+      "p": 2,
+      "B": 0,
+      "matchings": 1,
+      "rank": 0,
+      "inside": false,
+      "targets": 0
+    },
+    {
+      "p": 2,
+      "B": 2,
+      "matchings": 4,
+      "rank": 2,
+      "inside": true,
+      "targets": 0
+    },
+    {
+      "p": 2,
+      "B": 3,
+      "matchings": 6,
+      "rank": 2,
+      "inside": true,
+      "targets": 1
+    },
+    {
+      "p": 3,
+      "B": 0,
+      "matchings": 1,
+      "rank": 0,
+      "inside": false,
+      "targets": 0
+    },
+    {
+      "p": 3,
+      "B": 2,
+      "matchings": 4,
+      "rank": 1,
+      "inside": false,
+      "targets": 0
+    },
+    {
+      "p": 3,
+      "B": 3,
+      "matchings": 6,
+      "rank": 2,
+      "inside": true,
+      "targets": 1
+    },
+    {
+      "p": 5,
+      "B": 0,
+      "matchings": 1,
+      "rank": 0,
+      "inside": false,
+      "targets": 0
+    },
+    {
+      "p": 5,
+      "B": 2,
+      "matchings": 4,
+      "rank": 2,
+      "inside": true,
+      "targets": 0
+    },
+    {
+      "p": 5,
+      "B": 3,
+      "matchings": 6,
+      "rank": 2,
+      "inside": true,
+      "targets": 1
+    }
+  ],
+  "parityStateSearches": 32,
+  "cycleInnovations": 11
+}
