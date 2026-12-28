@@ -1,0 +1,81 @@
+{
+  "raw_sha256": "846224332772169c8ca0b51b55784bf4527fa0e7ae2356dc5977f3479dd951a4",
+  "N": 2115,
+  "scope": "finite nonconvex row-circle optimizer numeric energy only; all actual legal words verified, no global solver",
+  "records": [
+    {
+      "seed": "GF3_affine_seed",
+      "initial_energy_numeric": 2371.5,
+      "initial_rounded_D": 461,
+      "initial_rounded_C": 1054,
+      "LBFGS_status": 0,
+      "iterations": 428,
+      "energy_numeric": 40.85647487008281,
+      "C": 58,
+      "W": 704,
+      "D": 29,
+      "word_sha256": "c7c0e3876294456134d6d0741d6178571065ac9b6a8e44134bf13b077d7909a5",
+      "threshold_after_event": 1.0
+    },
+    {
+      "seed": "random0",
+      "initial_energy_numeric": 6318.744237774282,
+      "initial_rounded_D": 941,
+      "initial_rounded_C": 2746,
+      "LBFGS_status": 1,
+      "iterations": 700,
+      "energy_numeric": 8.032669277254284,
+      "C": 40,
+      "W": 705,
+      "D": 20,
+      "word_sha256": "1f014cc4c44427011b62809eb5b37e53ec997ab10510fabed2274db8064a5def",
+      "threshold_after_event": -1.1
+    },
+    {
+      "seed": "random1",
+      "initial_energy_numeric": 6345.961246802689,
+      "initial_rounded_D": 986,
+      "initial_rounded_C": 2796,
+      "LBFGS_status": 1,
+      "iterations": 700,
+      "energy_numeric": 42.679765736175845,
+      "C": 76,
+      "W": 705,
+      "D": 36,
+      "word_sha256": "47998dbcf49f0ad1a57118f81689a0c53f1e06d8af1388af3b53a8fc6cf7279f",
+      "threshold_after_event": 1.0
+    },
+    {
+      "seed": "random2",
+      "initial_energy_numeric": 6184.850178717879,
+      "initial_rounded_D": 974,
+      "initial_rounded_C": 2724,
+      "LBFGS_status": 0,
+      "iterations": 568,
+      "energy_numeric": 28.326200965613978,
+      "C": 82,
+      "W": 705,
+      "D": 38,
+      "word_sha256": "ddbc32ecd13cec6445a5e6335df7f4f9c9505241af10f6514c492c97a2694b22",
+      "threshold_after_event": 1.0
+    }
+  ],
+  "best": {
+    "C": 40,
+    "W": 705,
+    "D": 20,
+    "word_sha256": "1f014cc4c44427011b62809eb5b37e53ec997ab10510fabed2274db8064a5def",
+    "threshold_after_event": -1.1,
+    "energy_numeric": 8.032669277254284,
+    "seed": "random0",
+    "word_hex": "070e1cc0011c38701cc08103c78103380e1c070e1c3870e0c0011cc08103070e1c38701c38801f38700007701c380e1c38001c380e1cc08103078e0338701c3880e3000efcc08103070e00c771e000701c388003078e03070e1c3870e0c0011cf88103c081e3008e03380e1c38701c3870e0c0011c388003078e0338f0030790e1c0011cc78103077000078e0338701cc07100c701fc00701c38801f3870e0000e1c070e1c3870003870e03880e3c0810338f003078003078e030770e0c07100c781030770e03880e33870e0c001e03870e0000e1c380ee0c081e3000e1c070ee0c08103c78103c78103070e1c38704005701cc071003f001c38701c070e1c38001c0770e0070e0c02",
+    "word_packing": "LSB-first, zero padding, decode exactly N bits",
+    "actual_row_count_histogram": {
+      "0": 10,
+      "1": 2095,
+      "2": 10,
+      "3": 0
+    },
+    "scope": "Numeric search; exact word verification, no global min"
+  }
+}
