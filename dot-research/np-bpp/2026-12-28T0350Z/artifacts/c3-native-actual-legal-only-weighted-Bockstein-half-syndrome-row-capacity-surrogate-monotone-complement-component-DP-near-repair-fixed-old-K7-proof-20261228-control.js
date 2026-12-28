@@ -1,0 +1,17 @@
+// Fixed old K7 near control, no new sampling or tuning.
+const rows=[[0,1,6],[6,7,11],[11,12,15],[15,16,18],[18,19,20],[20,4,5],[5,10,0],[0,3,8],[6,9,13],[11,14,17],[15,2,3],[18,8,9],[20,13,14],[5,17,2],[1,3,12],[7,9,16],[12,14,19],[16,2,4],[19,8,10],[4,13,1],[10,17,7]],N=21;
+let E=[];for(let u=0;u<7;u++)for(let v=u+1;v<7;v++)E.push([u,v]);let plus=E.map(([u,v])=>Number((u<3)===(v<3))),rem=[E.findIndex(([u,v])=>u===0&&v===1),E.findIndex(([u,v])=>u===3&&v===4)],x=plus.slice();for(let i of rem)x[i]=0;
+let deg=Array(N).fill(0);for(let R of rows){if(R.length!==3||new Set(R).size!==3)throw Error('row');for(let v of R)deg[v]++}if(deg.some(i=>i!==3)||new Set(rows.map(R=>R.slice().sort((a,b)=>a-b).join(','))).size!==N)throw Error('cubic');
+function counts(x){let h=[0,0,0,0],s=[];rows.forEach((R,r)=>{let c=R.reduce((a,v)=>a+x[v],0);h[c]++;if(c%2===0)s.push(r)});return {W:x.reduce((a,b)=>a+b,0),hist:h,D:s.length,bad:s}}
+let x0=counts(x),g=x.map(v=>1-v),parent=Array.from({length:N},(_,i)=>i);
+function find(i){return parent[i]===i?i:(parent[i]=find(parent[i]))};function uni(i,j){i=find(i);j=find(j);if(i!==j)parent[Math.max(i,j)]=Math.min(i,j)}
+const badSet=new Set(x0.bad);for(let r=0;r<N;r++)if(!badSet.has(r)){let z=rows[r].filter(i=>g[i]);if(z.length===2)uni(z[0],z[1]);else if(z.length!==0)throw Error()}
+let groups=new Map;for(let i=0;i<N;i++)if(g[i]){let k=find(i);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)}
+let C=[...groups.values()],cm=C.map(L=>x0.bad.reduce((a,r,j)=>a|((rows[r].filter(i=>L.includes(i)).length%2)<<j),0)),states=1<<x0.D,dp=Array(states).fill(null);dp[0]={w:0,ids:[]};for(let i=0;i<C.length;i++){let nd=dp.slice();for(let s=0;s<states;s++)if(dp[s]){let to=s^cm[i],cand={w:dp[s].w+C[i].length,ids:dp[s].ids.concat(i)};if(!nd[to]||cand.w<nd[to].w)nd[to]=cand}dp=nd}
+let sol=dp[states-1],odd=x.slice();for(let i of sol.ids)for(let j of C[i])odd[j]=1;let odd0=counts(odd),trimRow=rows.findIndex(R=>R.every(i=>odd[i]));let trim=rows[trimRow].slice().sort((a,b)=>a-b).slice(0,2),fin=odd.slice();for(let j of trim)fin[j]=0;let fin0=counts(fin);
+function pop(a){let p=0;while(a){a&=a-1n;p++}return p}
+const left=["c88f","15991","27bad","47f55","87624","106447"].map(s=>BigInt("0x"+s));let T=Array(N).fill(0n);rows.forEach((R,i)=>R.forEach(v=>T[v]^=1n<<BigInt(i)));if(left.some(l=>T.some(t=>pop(l&t)%2)))throw Error('left');
+let supports=[],best;let sMask=x0.bad.reduce((a,r)=>a|(1n<<BigInt(r)),0n);for(let m=1;m<64;m++){let l=0n;for(let i=0;i<6;i++)if(m>>i&1)l^=left[i];if(l&sMask)continue;let z=0;for(let r=0;r<N;r++)if((l>>BigInt(r))&1n){let k=rows[r].reduce((a,v)=>a+x[v],0);if(k===3)z^=1}if(!z)continue;supports.push({mask:l.toString(16),size:pop(l),rowIds:Array.from({length:N},(_,r)=>r).filter(r=>(l>>BigInt(r))&1n)});if(!best||pop(l)<best.size)best=supports.at(-1)}
+let l=BigInt("0x"+best.mask),halfSupport=T.map((t,v)=>pop(l&t)===2?v:-1).filter(v=>v>=0),lRowCounts=best.rowIds.map(r=>rows[r].reduce((a,v)=>a+x[v],0)),halfViolation=halfSupport.reduce((a,v)=>a+(x[v]+1),0)%2;
+if(odd0.D!==0||x0.W>N/3||fin0.W>N/3||fin0.D>=x0.D||halfViolation!==1||lRowCounts.some(v=>v%2===0))throw Error('verification');
+console.log(JSON.stringify({N,oldOdd:counts(plus),removed:rem,x,near:x0,components:C,componentMasks:cm,dpMin:sol,oddRepair:odd0,trimRow,trim,final:fin0,finalWord:fin,halfRowLocalCandidateCount:supports.length,halfRowBest:best,halfSupport,lRowCounts,halfViolation},null,2));
