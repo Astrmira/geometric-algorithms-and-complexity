@@ -1,0 +1,105 @@
+{
+  "filterStats": [
+    {
+      "n": 1,
+      "posets": 1,
+      "costMaps": 15,
+      "latticeFamilies": 15,
+      "thresholdTests": 21,
+      "safeThresholds": 21,
+      "allSafe": 15,
+      "allSubmod": 15,
+      "gadgetTests": 27
+    },
+    {
+      "n": 2,
+      "posets": 3,
+      "costMaps": 381,
+      "latticeFamilies": 345,
+      "thresholdTests": 747,
+      "safeThresholds": 685,
+      "allSafe": 325,
+      "allSubmod": 326,
+      "gadgetTests": 1081
+    },
+    {
+      "n": 3,
+      "posets": 19,
+      "costMaps": 97773,
+      "latticeFamilies": 76929,
+      "thresholdTests": 254739,
+      "safeThresholds": 190323,
+      "allSafe": 54929,
+      "allSubmod": 55471,
+      "gadgetTests": 377401
+    }
+  ],
+  "dnfStats": [
+    {
+      "n": 1,
+      "domains": 3,
+      "banks": 8,
+      "cases": 24,
+      "empty": 5,
+      "bijunctive": 19,
+      "pinChecks": 38
+    },
+    {
+      "n": 2,
+      "domains": 15,
+      "banks": 512,
+      "cases": 7680,
+      "empty": 177,
+      "bijunctive": 7503,
+      "pinChecks": 60024
+    },
+    {
+      "n": 3,
+      "domains": 165,
+      "banks": 16,
+      "cases": 2640,
+      "empty": 196,
+      "bijunctive": 2428,
+      "pinChecks": 43992
+    }
+  ],
+  "cnfCases": 256,
+  "unsat": 1,
+  "width3Witnesses": 15360,
+  "positive": [
+    {
+      "x": 0,
+      "cost": 999
+    },
+    {
+      "x": 1,
+      "cost": 999
+    },
+    {
+      "x": 2,
+      "cost": 999
+    },
+    {
+      "x": 3,
+      "cost": 999
+    },
+    {
+      "x": 4,
+      "cost": 5
+    },
+    {
+      "x": 5,
+      "cost": 5
+    },
+    {
+      "x": 6,
+      "cost": 3
+    },
+    {
+      "x": 7,
+      "cost": 1
+    }
+  ],
+  "badCount": 0,
+  "bad": []
+}
