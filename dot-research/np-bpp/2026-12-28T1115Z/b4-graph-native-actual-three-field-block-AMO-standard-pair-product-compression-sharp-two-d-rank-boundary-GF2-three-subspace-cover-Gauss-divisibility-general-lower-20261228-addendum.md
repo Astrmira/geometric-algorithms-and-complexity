@@ -1,0 +1,43 @@
+# Sharp obstruction for standard field pair-product-only compression, and general quadratic count divisibility
+
+This is a compact method-boundary companion to the B4–Graph exact scalar and F4 block semantic rank theorems. It explains why the twisted F4 trace gate genuinely escapes the obvious field product compression. No arbitrary quadratic lower of 2d is claimed; that number is optimal only within the specified bank. We also record a separate elementary stronger general parity/divisibility lower valid for ALL degree-two equation systems, not an upper construction for higher dimensions.
+
+## 1. Exact image of the ordinary product bank
+
+Let K=GF(2^d), d≥1, and three independent blocks A,B,C∈K, each represented by d GF2 coordinates. The standard pair-product bank is the map
+```
+T(A,B,C)=(AB,AC,BC) in K³.
+```
+A restricted semantic reconstruction chooses only scalar equations which are GF2-LINEAR combinations of the three standard field product coordinate vectors, i.e. imposes Lmap(T(A,B,C))=0 for a fixed GF2-linear map on K³. These are degree-two equations on block bits. Every equation vanishes on the true AMO support (at most one block nonzero). No nonzero affine constant is allowed here because the all-zero support point belongs. We seek the minimum rank r of Lmap such that no other input is accepted.
+
+The exact image of T consists of zero, all THREE single-coordinate nonzero axes, and ALL tuples with three nonzero coordinates; no tuple with exactly two nonzero. Proof: if at most one active block, all products zero. If exactly two active, only their corresponding product nonzero, arbitrary field nonzero. If A,B,C all nonzero, all products nonzero. Conversely any prescribed u,v,w∈K* is attained: solve A²=uv/w, possible uniquely because squaring is bijective in characteristic-two finite field, and set B=u/A,C=v/A; then BC=uv/A²=w. This proves exact classification with no independence assumption on product values.
+
+Consequently kernel S=ker Lmap must avoid every nonzero point on a coordinate axis and every tuple with all three coordinates nonzero. Equivalently it is a GF2 subspace of K³ covered by the three coordinate-zero subspaces, with no nonzero point having two coordinates zero. Min rank r is 3d minus maximum possible dimS; independent scalar equations in this bank have exactly the rank of Lmap, since the full product image includes axes spanning K³, so no nontrivial linear combination vanishes identically on all inputs.
+
+## 2. Three proper subspace covering lemma and exact rank
+
+If S is contained in one coordinate-zero subspace (say first coordinate zero), its projection onto either of the remaining coordinates is injective: kernel consists of points on a coordinate axis, forbidden except zero. Hence dimS≤d.
+
+Otherwise S is the union of THREE PROPER linear subspaces S_i=S∩{coordinate i zero}. We prove in this exact F2 setting that their common intersection has codimension two in S and each is a hyperplane. Let h=dimS. If none is a hyperplane, all contain at most 2^{h−2} points, and the union cannot cover S. (Dimensions h≤1 cannot be covered by three proper subspaces unless empty/zero case, already contained.) Choose one hyperplane S_1. Its complement has size 2^{h−1}. A proper subspace S_j contributes no outside points if contained in S_1, and otherwise exactly half of its points lie outside (the restricted nonzero linear defining functional is surjective). Thus each of S_2,S_3 contributes at most 2^{h−2} outside points. To cover the complement both must be distinct hyperplanes not contained in S_1, each reaching that bound, and their outside parts disjoint. Therefore S_2∩S_3 is a codimension-two subspace contained in S_1. It is exactly the common intersection of all three. But here the common coordinate-zero intersection consists of zero only. Hence h=2. This proves dimS≤max(d,2) in all cases.
+
+For d≥2 the bound dimS≤d is attained by S={(0,w,w):w∈K}, which avoids all forbidden nonzero outputs (has exactly two coordinates nonzero if w≠0). Explicit equations AB=0 and AC+BC=0 are 2d independent scalar coordinates and give that kernel. They accept iff at most one block nonzero: if A,B both nonzero first rejects, if just one nonzero second forces C zero. Therefore the sharp minimum restricted bank rank is 2d for EVERY d≥2. For d=1, max allowed kernel dimension two attained by even parity subspace of F2³, equation AB+AC+BC=0, rank one. These are exact results for the standard product compression.
+
+Contrast the earlier twisted F4 gate gamma A² B² + AC + BC², gamma trace one, which has TWO scalar equations for d=2. The ordinary pair bank must use rank four in d=2. The twist introduces a different Frobenius in one product and no longer has the unrestricted all-nonzero image classification above. The trace proof already gives exact arbitrary quadratic optimum two for those F4 triple blocks, strictly outside the restricted standard bank. This proves why merely projecting standard field products cannot get that optimum. It does NOT prove arbitrary quadratic rank2d for d≥3, nor a general solver lower.
+
+## 3. Elementary general quadratic count divisibility (separate lower, not restricted to product bank)
+
+For any r independent actual scalar quadratic equations in an affine domain of n free binary coordinates, the number C of common zeros is
+```
+C = 2^(−r) sum_{lambda in GF(2)^r} sum_x (−1)^(sum lambda_j f_j(x)).
+```
+A scalar quadratic polynomial with alternating polar rank 2s has exact Gauss sign sum either zero or ±2^(n−s). This follows by symplectic pair elimination: each hyperbolic pair contributes magnitude two and reduces dimension by two, and the remaining radical gives either zero if there is a nonzero linear term or magnitude 2^(n−2s). Constants determine sign. Since 2s≤n, every summand divisible by 2^ceil(n/2). Therefore if ceil(n/2)−r>0, the integer count is divisible by 2^(ceil(n/2)−r). For a POSITIVE exact solution count C this proves
+```
+r >= ceil(n/2) − v2(C)
+```
+if useful (negative lower trivial). C=0 has no finite v2 and gives no lower by this formula. This works after enforcing the full valid affine hull, using its independent free dimension n; it is a special quadratic Gauss version of stronger parity counting, no generic algebraic geometry assertion needed. When minimizing nonlinear coefficient rank of valid equations on a support spanning its affine domain, compress their independent bank to that rank as before; thus r is the relevant number.
+
+For AMO union of m independent d-dimensional blocks, full affine domain n=md, C=1+m(2^d−1). Hence arbitrary quadratic minimum rank lower at least ceil(md/2)−v2(C), and also fixing any one block to a particular nonzero value leaves d(m−1) variables with a unique feasible point, giving ceil(d(m−1)/2). When m=3 and d≥2, C=3·2^d−2 has v2=1, so the stronger general Gauss lower is ceil(3d/2)−1. In d=2 it is2 attained by the twisted trace; d=3 lower4 versus known ordinary product rank6; d=4 lower5 versus known rank8. These are explicit GAP bounds, not solved general optimum. For EO union of exactly one active block, d≥2 implies full affine hull as earlier (three nonzero points in a 2D subspace have affine sum zero), C=m(2^d−1), v2(C)=v2(m); the same general lower with that count and fixed-block lower applies. Pure scalar EO instead uses its odd-parity affine hull, as in prior exact theorem. No inappropriate full-domain rank assumption.
+
+## 4. Fixed finite algebraic controls
+
+Replay d=1,2,3,4 with explicit standard irreducible binary field polynomial encodings 3,7,11,19, checks multiplicative inverses, exhausts all q³ input triples and every possible output triple; exact product image sizes 5,37,365,3421 respectively, equal 1+3(q−1)+(q−1)³. Verifies chosen projection has exactly AMO preimage. For d1 and d2 independently enumerates every GF2 subspace of the entire three-product output space (dimension3 or6), tests forbidden image intersections, and finds maximal kernel dimension2 in both cases. Counts16/2825 candidate subspaces; optimal allowed kernels 1/45 respectively. Therefore actual finite restricted ranks1 and4, confirming the analytically proved distinction with F4 trace rank2. No search among arbitrary quadratic banks. Separate computed table d1...8 of exact support counts and Gauss lower; no arbitrary upper evaluation asserted. These are abstract finite mathematical controls, no raw physical stock. The predecessor actual independent-block carrier supplies the legitimate semantic union support if needed, but this note claims only the exact restricted equation-bank boundary and general lower.

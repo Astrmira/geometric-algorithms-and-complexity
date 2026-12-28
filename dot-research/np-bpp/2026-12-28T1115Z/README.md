@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 11:15 UTC
+
+Conditional B2 structural mathematics: forest-path integer difference constraints and exact TU soft overflow, common-floor third-grid rounding with integer path residual preservation; mixed independent scalar and GF4 block exact semantic rank (root finite replay); effective weighted quotient average spectral net with deterministic actual threshold/physical legal trim; verified simple cographic triangle-bank degree≤6 transport diameter and finite actual YES/NO controls (root exact K7 enumeration); sharp limitation of standard field pair-product compression and quadratic Gauss count divisibility lower (root replay). No general favorable representation, NP inclusion, or universal hardness/lower asserted.

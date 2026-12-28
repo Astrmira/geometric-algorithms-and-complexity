@@ -1,0 +1,122 @@
+{
+  "rows": [
+    {
+      "d": 1,
+      "q": 2,
+      "inputTriples": 8,
+      "imageSize": 5,
+      "fullOutputSize": 8,
+      "axisValues": 3,
+      "allNonzeroValues": 1,
+      "standardRank": 1,
+      "allspaces": 16,
+      "maxKernel": 2,
+      "optimalSpaces": 1
+    },
+    {
+      "d": 2,
+      "q": 4,
+      "inputTriples": 64,
+      "imageSize": 37,
+      "fullOutputSize": 64,
+      "axisValues": 9,
+      "allNonzeroValues": 27,
+      "standardRank": 4,
+      "allspaces": 2825,
+      "maxKernel": 2,
+      "optimalSpaces": 45
+    },
+    {
+      "d": 3,
+      "q": 8,
+      "inputTriples": 512,
+      "imageSize": 365,
+      "fullOutputSize": 512,
+      "axisValues": 21,
+      "allNonzeroValues": 343,
+      "standardRank": 6,
+      "allspaces": null,
+      "maxKernel": null,
+      "optimalSpaces": null
+    },
+    {
+      "d": 4,
+      "q": 16,
+      "inputTriples": 4096,
+      "imageSize": 3421,
+      "fullOutputSize": 4096,
+      "axisValues": 45,
+      "allNonzeroValues": 3375,
+      "standardRank": 8,
+      "allspaces": null,
+      "maxKernel": null,
+      "optimalSpaces": null
+    }
+  ],
+  "lower": [
+    {
+      "d": 1,
+      "supportCount": "4",
+      "v2": 2,
+      "gaussLower": 0,
+      "fixedBlockLower": 1,
+      "standardRank": 1
+    },
+    {
+      "d": 2,
+      "supportCount": "10",
+      "v2": 1,
+      "gaussLower": 2,
+      "fixedBlockLower": 2,
+      "standardRank": 4
+    },
+    {
+      "d": 3,
+      "supportCount": "22",
+      "v2": 1,
+      "gaussLower": 4,
+      "fixedBlockLower": 3,
+      "standardRank": 6
+    },
+    {
+      "d": 4,
+      "supportCount": "46",
+      "v2": 1,
+      "gaussLower": 5,
+      "fixedBlockLower": 4,
+      "standardRank": 8
+    },
+    {
+      "d": 5,
+      "supportCount": "94",
+      "v2": 1,
+      "gaussLower": 7,
+      "fixedBlockLower": 5,
+      "standardRank": 10
+    },
+    {
+      "d": 6,
+      "supportCount": "190",
+      "v2": 1,
+      "gaussLower": 8,
+      "fixedBlockLower": 6,
+      "standardRank": 12
+    },
+    {
+      "d": 7,
+      "supportCount": "382",
+      "v2": 1,
+      "gaussLower": 10,
+      "fixedBlockLower": 7,
+      "standardRank": 14
+    },
+    {
+      "d": 8,
+      "supportCount": "766",
+      "v2": 1,
+      "gaussLower": 11,
+      "fixedBlockLower": 8,
+      "standardRank": 16
+    }
+  ]
+}
