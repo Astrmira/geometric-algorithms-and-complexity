@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "scope": "fixed proper short-girth analytic bases, no raw highgirth lift",
+  "cases": [
+    {
+      "m": 1,
+      "N": 21,
+      "initial": 7,
+      "finalDimension": 5,
+      "ambiguous": 6,
+      "forced": 13,
+      "hist": {
+        "3:4": 6,
+        "1:1": 7,
+        "2:3": 8
+      },
+      "trueSpanRank": 5,
+      "controls": 5
+    },
+    {
+      "m": 2,
+      "N": 42,
+      "initial": 13,
+      "finalDimension": 9,
+      "ambiguous": 12,
+      "forced": 26,
+      "hist": {
+        "3:4": 12,
+        "1:1": 14,
+        "2:3": 16
+      },
+      "trueSpanRank": 9,
+      "controls": 9
+    },
+    {
+      "m": 4,
+      "N": 84,
+      "initial": 25,
+      "finalDimension": 17,
+      "ambiguous": 24,
+      "forced": 52,
+      "hist": {
+        "3:4": 24,
+        "1:1": 28,
+        "2:3": 32
+      },
+      "trueSpanRank": 17,
+      "controls": 17
+    }
+  ]
+}
