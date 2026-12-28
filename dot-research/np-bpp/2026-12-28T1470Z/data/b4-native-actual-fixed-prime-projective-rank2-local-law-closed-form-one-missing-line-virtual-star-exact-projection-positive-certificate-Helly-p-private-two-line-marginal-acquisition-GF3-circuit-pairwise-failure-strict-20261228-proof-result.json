@@ -1,0 +1,328 @@
+{
+  "gf3Circuit": {
+    "normalVectors": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        2
+      ]
+    ],
+    "circuits": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        4,
+        5
+      ],
+      [
+        2,
+        3,
+        4,
+        5
+      ]
+    ],
+    "sumMargins": [
+      [
+        [
+          2,
+          10,
+          0
+        ],
+        [
+          3,
+          8,
+          1
+        ],
+        [
+          4,
+          6,
+          2
+        ],
+        [
+          5,
+          4,
+          3
+        ],
+        [
+          6,
+          2,
+          4
+        ],
+        [
+          7,
+          0,
+          5
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          10
+        ],
+        [
+          1,
+          3,
+          8
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          3,
+          5,
+          4
+        ],
+        [
+          4,
+          6,
+          2
+        ],
+        [
+          5,
+          7,
+          0
+        ]
+      ],
+      [
+        [
+          10,
+          0,
+          2
+        ],
+        [
+          8,
+          1,
+          3
+        ],
+        [
+          6,
+          2,
+          4
+        ],
+        [
+          4,
+          3,
+          5
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          5,
+          7
+        ]
+      ]
+    ],
+    "pairIntersections": [
+      {
+        "pair": [
+          0,
+          1
+        ],
+        "sumMarginCounts": [
+          [
+            4,
+            6,
+            2
+          ]
+        ]
+      },
+      {
+        "pair": [
+          0,
+          2
+        ],
+        "sumMarginCounts": [
+          [
+            6,
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "sumMarginCounts": [
+          [
+            2,
+            4,
+            6
+          ]
+        ]
+      }
+    ],
+    "privateProjectionChecks": 273,
+    "positiveAtomTable": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3
+      ],
+      [
+        0,
+        3,
+        3
+      ]
+    ],
+    "certificatePhaseChecks": 81,
+    "binaryValidPhases": 6,
+    "pseudoSlack": [
+      -1,
+      2
+    ]
+  },
+  "sharpStars": [
+    {
+      "p": 2,
+      "den": 6,
+      "actualMatchNumerator": 1,
+      "otherNumerator": 5,
+      "forcedMissingNumerator": 4,
+      "lowerBounds": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "properSubstars": 2,
+      "localMassChecks": 8,
+      "fullLowerSum": 8,
+      "actualCertificateSlackNumerator": -2,
+      "lawReconstructionChecks": 4
+    },
+    {
+      "p": 3,
+      "den": 30,
+      "actualMatchNumerator": 6,
+      "otherNumerator": 12,
+      "forcedMissingNumerator": 12,
+      "lowerBounds": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          12
+        ]
+      ],
+      "properSubstars": 3,
+      "localMassChecks": 54,
+      "fullLowerSum": 36,
+      "actualCertificateSlackNumerator": -6,
+      "lawReconstructionChecks": 9
+    },
+    {
+      "p": 5,
+      "den": 180,
+      "actualMatchNumerator": 28,
+      "otherNumerator": 38,
+      "forcedMissingNumerator": 40,
+      "lowerBounds": [
+        [
+          40,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          40,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          40,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          40
+        ]
+      ],
+      "properSubstars": 5,
+      "localMassChecks": 500,
+      "fullLowerSum": 200,
+      "actualCertificateSlackNumerator": -20,
+      "lawReconstructionChecks": 25
+    }
+  ],
+  "status": "PASS"
+}
