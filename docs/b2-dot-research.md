@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 239 批次、3424 个批次文件（另有两份历史索引/说明），约 34.99 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 243 批次、3461 个批次文件（另有两份历史索引/说明），约 35.31 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -313,3 +313,5 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - 0600Z–0610Z：固定真实 N585 不用目标字，两套独立 finite algebra 实现（有理精确与固定素数校验），Macaulay degree4 满秩70/70，V56→3，W195 原始585行通过。真实 GF2 odd triples 在原始未固定 chart 加三条虚拟布尔约束到二次 full rank15，V6→3；同实例 GF2 zero pins 已可 d5→d2/full rank，所以不是已有 affine saturation 后的新增优势。实际 pair UP 固定612测试无秩增益。结构条件下的 QP（free-pair graph、small nonzero third symbol、pin/rank cover）、精确计数与严格路径高正则性方法边界都保留原假设。见 [0600Z](../dot-research/np-bpp/2026-12-28T0600Z/README.md)、[0605Z](../dot-research/np-bpp/2026-12-28T0605Z/README.md)、[0610Z](../dot-research/np-bpp/2026-12-28T0610Z/README.md)。无一般 NP inclusion.
 
 - 0615Z–0625Z：实源 N585 直接 GF2 odd chart 有限代数求解 V26→3，非齐次三阶 leading bank K=3，所有物理行通过；测量三阶自由符号熵界条件 P s=O(log³ input)、QP log⁶；RP²/球面同调符号收缩 60/23 精确秩，Vandermonde 多查询；严格短围长 native cubic GF2/UP 后线性奇偶 rank gain 三重审计，但非一般算法；N40320 巨型 GF2 三阶符号232945 是方法边界。见 [0615Z](../dot-research/np-bpp/2026-12-28T0615Z/README.md)、[0620Z](../dot-research/np-bpp/2026-12-28T0620Z/README.md)、[0625Z](../dot-research/np-bpp/2026-12-28T0625Z/README.md)。仍无普适 NP 准多项式/BPP 证明。
+
+- 0630Z–0640Z：确定性小整数 query slice-rank cover、实际 Lorentzian disjoint stress、私有相位精确投影；实际 N585 sparse character operator D16/S+S28、W·D rank25、V3精确解；既有 N40320 giant 非齐次一遍增加192二次但无 unary，真实 chart 大残余方法边界。部分字符 H profile cover、局部 normal-space 稀疏菜单计数、verified loggirth lift与完整 Walsh port结构有限条件；任何全真解 cube 保留法本身可有巨大符号/ring。见 [0630Z](../dot-research/np-bpp/2026-12-28T0630Z/README.md)、[0633Z](../dot-research/np-bpp/2026-12-28T0633Z/README.md)、[0635Z](../dot-research/np-bpp/2026-12-28T0635Z/README.md)、[0640Z](../dot-research/np-bpp/2026-12-28T0640Z/README.md)。仍无普适 NP inclusion.
