@@ -1,0 +1,3 @@
+# B2 / NP quasipolynomial research — 2026-12-28 09:05 UTC
+
+Four evidence files. B4 arbitrary-Q target-free residue cut-tree acquisition via valuation symmetric submodular oracle and primary branchwidth algorithm; C7 actual potential-support component factorization of odd correction, scalable many-cluster dynamic exact solver; C3 degree-bounded nonlinear Boolean switch retraction synthesis (root literal proof PASS), genuine nonlinear coset representative, abstract quadratic affine obstruction bypass; Graph/NAV/C7 selected actual owner-row incidence pseudoforest, exact weighted selected-bank DP and highgirth selected-bank-only fractional repair. These are scoped results, not universal NP inclusion.
