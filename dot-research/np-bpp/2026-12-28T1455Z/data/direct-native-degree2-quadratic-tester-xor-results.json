@@ -1,0 +1,831 @@
+{
+  "scope": "pure fixed direct native controls, quadratic testers allword; no general rank existence",
+  "records": [
+    {
+      "seed": 989009,
+      "N": 9,
+      "actual_allword_min_bad": 0,
+      "degree2_bank_cols": 117,
+      "rank": 43,
+      "status": "UNKNOWN"
+    },
+    {
+      "seed": 989010,
+      "N": 9,
+      "actual_allword_min_bad": 2,
+      "degree2_bank_cols": 117,
+      "rank": 46,
+      "status": "exact_GF2_quadratic_xor_NO_and_positive_prefix_cert",
+      "testers": 17,
+      "max_owner_load": 4,
+      "physical_Q_lower": "1/4",
+      "allword_checks": 512,
+      "selected": [
+        {
+          "row": 0,
+          "type": "parity",
+          "monomials": [
+            0,
+            2,
+            32,
+            64
+          ]
+        },
+        {
+          "row": 0,
+          "type": "parity_times_1",
+          "monomials": [
+            34,
+            66
+          ]
+        },
+        {
+          "row": 0,
+          "type": "parity_times_2",
+          "monomials": [
+            4,
+            6,
+            36,
+            68
+          ]
+        },
+        {
+          "row": 1,
+          "type": "parity",
+          "monomials": [
+            0,
+            1,
+            8,
+            128
+          ]
+        },
+        {
+          "row": 1,
+          "type": "parity_times_5",
+          "monomials": [
+            32,
+            33,
+            40,
+            160
+          ]
+        },
+        {
+          "row": 2,
+          "type": "parity_times_2",
+          "monomials": [
+            12,
+            20
+          ]
+        },
+        {
+          "row": 2,
+          "type": "parity_times_5",
+          "monomials": [
+            32,
+            36,
+            40,
+            48
+          ]
+        },
+        {
+          "row": 2,
+          "type": "pair_2_3",
+          "monomials": [
+            12
+          ]
+        },
+        {
+          "row": 4,
+          "type": "parity",
+          "monomials": [
+            0,
+            1,
+            2,
+            16
+          ]
+        },
+        {
+          "row": 4,
+          "type": "parity_times_1",
+          "monomials": [
+            3,
+            18
+          ]
+        },
+        {
+          "row": 4,
+          "type": "parity_times_5",
+          "monomials": [
+            32,
+            33,
+            34,
+            48
+          ]
+        },
+        {
+          "row": 4,
+          "type": "pair_0_1",
+          "monomials": [
+            3
+          ]
+        },
+        {
+          "row": 5,
+          "type": "parity",
+          "monomials": [
+            0,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "row": 5,
+          "type": "parity_times_1",
+          "monomials": [
+            2,
+            6,
+            18,
+            66
+          ]
+        },
+        {
+          "row": 5,
+          "type": "parity_times_2",
+          "monomials": [
+            20,
+            68
+          ]
+        },
+        {
+          "row": 6,
+          "type": "parity",
+          "monomials": [
+            0,
+            2,
+            8,
+            128
+          ]
+        },
+        {
+          "row": 7,
+          "type": "pair_5_7",
+          "monomials": [
+            160
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 989011,
+      "N": 9,
+      "actual_allword_min_bad": 0,
+      "degree2_bank_cols": 117,
+      "rank": 44,
+      "status": "UNKNOWN"
+    },
+    {
+      "seed": 989012,
+      "N": 12,
+      "actual_allword_min_bad": 2,
+      "degree2_bank_cols": 192,
+      "rank": 79,
+      "status": "exact_GF2_quadratic_xor_NO_and_positive_prefix_cert",
+      "testers": 19,
+      "max_owner_load": 4,
+      "physical_Q_lower": "1/4",
+      "allword_checks": 4096,
+      "selected": [
+        {
+          "row": 0,
+          "type": "parity_times_3",
+          "monomials": [
+            8,
+            12,
+            40,
+            264
+          ]
+        },
+        {
+          "row": 0,
+          "type": "pair_2_5",
+          "monomials": [
+            36
+          ]
+        },
+        {
+          "row": 1,
+          "type": "parity_times_1",
+          "monomials": [
+            2,
+            18,
+            66,
+            130
+          ]
+        },
+        {
+          "row": 1,
+          "type": "parity_times_2",
+          "monomials": [
+            4,
+            20,
+            68,
+            132
+          ]
+        },
+        {
+          "row": 1,
+          "type": "pair_4_6",
+          "monomials": [
+            80
+          ]
+        },
+        {
+          "row": 2,
+          "type": "pair_3_10",
+          "monomials": [
+            1032
+          ]
+        },
+        {
+          "row": 3,
+          "type": "parity_times_1",
+          "monomials": [
+            6,
+            66
+          ]
+        },
+        {
+          "row": 3,
+          "type": "parity_times_2",
+          "monomials": [
+            6,
+            68
+          ]
+        },
+        {
+          "row": 3,
+          "type": "parity_times_4",
+          "monomials": [
+            16,
+            18,
+            20,
+            80
+          ]
+        },
+        {
+          "row": 3,
+          "type": "pair_1_2",
+          "monomials": [
+            6
+          ]
+        },
+        {
+          "row": 4,
+          "type": "parity_times_1",
+          "monomials": [
+            34,
+            130
+          ]
+        },
+        {
+          "row": 4,
+          "type": "parity_times_2",
+          "monomials": [
+            4,
+            6,
+            36,
+            132
+          ]
+        },
+        {
+          "row": 4,
+          "type": "parity_times_3",
+          "monomials": [
+            8,
+            10,
+            40,
+            136
+          ]
+        },
+        {
+          "row": 4,
+          "type": "pair_1_5",
+          "monomials": [
+            34
+          ]
+        },
+        {
+          "row": 6,
+          "type": "parity_times_3",
+          "monomials": [
+            8,
+            12,
+            264,
+            1032
+          ]
+        },
+        {
+          "row": 7,
+          "type": "parity_times_3",
+          "monomials": [
+            9,
+            136
+          ]
+        },
+        {
+          "row": 7,
+          "type": "pair_0_3",
+          "monomials": [
+            9
+          ]
+        },
+        {
+          "row": 8,
+          "type": "parity",
+          "monomials": [
+            0,
+            2,
+            8,
+            16
+          ]
+        },
+        {
+          "row": 8,
+          "type": "pair_1_3",
+          "monomials": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 989013,
+      "N": 12,
+      "actual_allword_min_bad": 2,
+      "degree2_bank_cols": 192,
+      "rank": 79,
+      "status": "exact_GF2_quadratic_xor_NO_and_positive_prefix_cert",
+      "testers": 25,
+      "max_owner_load": 5,
+      "physical_Q_lower": "1/5",
+      "allword_checks": 4096,
+      "selected": [
+        {
+          "row": 0,
+          "type": "parity",
+          "monomials": [
+            0,
+            2,
+            256,
+            2048
+          ]
+        },
+        {
+          "row": 0,
+          "type": "pair_1_8",
+          "monomials": [
+            258
+          ]
+        },
+        {
+          "row": 1,
+          "type": "parity_times_1",
+          "monomials": [
+            2,
+            18,
+            130,
+            258
+          ]
+        },
+        {
+          "row": 1,
+          "type": "parity_times_2",
+          "monomials": [
+            4,
+            20,
+            132,
+            260
+          ]
+        },
+        {
+          "row": 1,
+          "type": "pair_4_7",
+          "monomials": [
+            144
+          ]
+        },
+        {
+          "row": 2,
+          "type": "parity_times_2",
+          "monomials": [
+            68,
+            1028
+          ]
+        },
+        {
+          "row": 2,
+          "type": "parity_times_3",
+          "monomials": [
+            8,
+            12,
+            72,
+            1032
+          ]
+        },
+        {
+          "row": 2,
+          "type": "pair_2_6",
+          "monomials": [
+            68
+          ]
+        },
+        {
+          "row": 3,
+          "type": "parity",
+          "monomials": [
+            0,
+            2,
+            4,
+            16
+          ]
+        },
+        {
+          "row": 3,
+          "type": "parity_times_1",
+          "monomials": [
+            6,
+            18
+          ]
+        },
+        {
+          "row": 3,
+          "type": "parity_times_2",
+          "monomials": [
+            6,
+            20
+          ]
+        },
+        {
+          "row": 3,
+          "type": "parity_times_7",
+          "monomials": [
+            128,
+            130,
+            132,
+            144
+          ]
+        },
+        {
+          "row": 3,
+          "type": "pair_1_2",
+          "monomials": [
+            6
+          ]
+        },
+        {
+          "row": 4,
+          "type": "parity",
+          "monomials": [
+            0,
+            1,
+            8,
+            1024
+          ]
+        },
+        {
+          "row": 4,
+          "type": "parity_times_2",
+          "monomials": [
+            4,
+            5,
+            12,
+            1028
+          ]
+        },
+        {
+          "row": 4,
+          "type": "parity_times_3",
+          "monomials": [
+            9,
+            1032
+          ]
+        },
+        {
+          "row": 4,
+          "type": "pair_0_3",
+          "monomials": [
+            9
+          ]
+        },
+        {
+          "row": 5,
+          "type": "parity",
+          "monomials": [
+            0,
+            2,
+            32,
+            512
+          ]
+        },
+        {
+          "row": 5,
+          "type": "parity_times_2",
+          "monomials": [
+            4,
+            6,
+            36,
+            516
+          ]
+        },
+        {
+          "row": 6,
+          "type": "parity",
+          "monomials": [
+            0,
+            1,
+            32,
+            256
+          ]
+        },
+        {
+          "row": 6,
+          "type": "parity_times_2",
+          "monomials": [
+            4,
+            5,
+            36,
+            260
+          ]
+        },
+        {
+          "row": 7,
+          "type": "parity",
+          "monomials": [
+            0,
+            4,
+            512,
+            2048
+          ]
+        },
+        {
+          "row": 7,
+          "type": "pair_2_9",
+          "monomials": [
+            516
+          ]
+        },
+        {
+          "row": 8,
+          "type": "pair_3_6",
+          "monomials": [
+            72
+          ]
+        },
+        {
+          "row": 9,
+          "type": "parity",
+          "monomials": [
+            0,
+            16,
+            128,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 989014,
+      "N": 12,
+      "actual_allword_min_bad": 2,
+      "degree2_bank_cols": 192,
+      "rank": 79,
+      "status": "exact_GF2_quadratic_xor_NO_and_positive_prefix_cert",
+      "testers": 24,
+      "max_owner_load": 5,
+      "physical_Q_lower": "1/5",
+      "allword_checks": 4096,
+      "selected": [
+        {
+          "row": 1,
+          "type": "parity",
+          "monomials": [
+            0,
+            16,
+            32,
+            64
+          ]
+        },
+        {
+          "row": 1,
+          "type": "parity_times_2",
+          "monomials": [
+            4,
+            20,
+            36,
+            68
+          ]
+        },
+        {
+          "row": 1,
+          "type": "parity_times_3",
+          "monomials": [
+            8,
+            24,
+            40,
+            72
+          ]
+        },
+        {
+          "row": 1,
+          "type": "parity_times_4",
+          "monomials": [
+            48,
+            80
+          ]
+        },
+        {
+          "row": 2,
+          "type": "parity",
+          "monomials": [
+            0,
+            4,
+            16,
+            1024
+          ]
+        },
+        {
+          "row": 2,
+          "type": "pair_2_4",
+          "monomials": [
+            20
+          ]
+        },
+        {
+          "row": 3,
+          "type": "parity",
+          "monomials": [
+            0,
+            2,
+            16,
+            128
+          ]
+        },
+        {
+          "row": 3,
+          "type": "parity_times_3",
+          "monomials": [
+            8,
+            10,
+            24,
+            136
+          ]
+        },
+        {
+          "row": 3,
+          "type": "parity_times_4",
+          "monomials": [
+            18,
+            144
+          ]
+        },
+        {
+          "row": 3,
+          "type": "pair_1_4",
+          "monomials": [
+            18
+          ]
+        },
+        {
+          "row": 4,
+          "type": "parity",
+          "monomials": [
+            0,
+            1,
+            4,
+            32
+          ]
+        },
+        {
+          "row": 4,
+          "type": "parity_times_2",
+          "monomials": [
+            5,
+            36
+          ]
+        },
+        {
+          "row": 4,
+          "type": "parity_times_3",
+          "monomials": [
+            8,
+            9,
+            12,
+            40
+          ]
+        },
+        {
+          "row": 4,
+          "type": "parity_times_4",
+          "monomials": [
+            16,
+            17,
+            20,
+            48
+          ]
+        },
+        {
+          "row": 4,
+          "type": "pair_0_2",
+          "monomials": [
+            5
+          ]
+        },
+        {
+          "row": 5,
+          "type": "parity",
+          "monomials": [
+            0,
+            4,
+            64,
+            256
+          ]
+        },
+        {
+          "row": 5,
+          "type": "parity_times_3",
+          "monomials": [
+            8,
+            12,
+            72,
+            264
+          ]
+        },
+        {
+          "row": 5,
+          "type": "parity_times_4",
+          "monomials": [
+            16,
+            20,
+            80,
+            272
+          ]
+        },
+        {
+          "row": 5,
+          "type": "pair_2_6",
+          "monomials": [
+            68
+          ]
+        },
+        {
+          "row": 6,
+          "type": "parity",
+          "monomials": [
+            0,
+            1,
+            128,
+            256
+          ]
+        },
+        {
+          "row": 6,
+          "type": "parity_times_3",
+          "monomials": [
+            8,
+            9,
+            136,
+            264
+          ]
+        },
+        {
+          "row": 6,
+          "type": "parity_times_4",
+          "monomials": [
+            16,
+            17,
+            144,
+            272
+          ]
+        },
+        {
+          "row": 10,
+          "type": "parity",
+          "monomials": [
+            0,
+            2,
+            8,
+            1024
+          ]
+        },
+        {
+          "row": 10,
+          "type": "pair_1_3",
+          "monomials": [
+            10
+          ]
+        }
+      ]
+    }
+  ]
+}

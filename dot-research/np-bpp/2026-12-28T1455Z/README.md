@@ -1,0 +1,3 @@
+# 2026-12-28 actual N2115 degree-three raw allword owner-grouped certificate
+
+Direct 2115-row contextual raw-only chart degree2 UNKNOWN; sparse degree3 Macaulay exact contradiction109 multipliers, lifted to full cube38,476 degree≤3 supported testers and independent packed proof; group1147 actual owners yields exact XOR1, Q_fail≥1 and integer≥2/legal D≥2. No fixed proportional gap. Six small direct controls degree2 already refutable, random rank1 owner tensor trial no rank2. Additional sharp GF3 quadratic square-or-four-variable-junta theorem, nonlinear virtual Gauss Gram proof, cographic laminar/Moore method boundary, mixed operation tag acquisition arbitrary explicit arity and guard projection. Scoped conditional and measured results only, no universal containment.
