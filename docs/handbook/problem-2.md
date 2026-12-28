@@ -31,6 +31,8 @@ $$
 
 **只检查一个小块的次序。** 在主幂达到 $3/2$ 的假设下，[1882](../../notes/1882_superpolynomial_realization_degree_from_orders_in_one_subpower_block.md#main) 给出大小 $m^{o(1)}$ 的早段子表。仅要求在子表上有保序的精确单射实画法，若存在就要求数域次数至少 $m^{1-o(1)}$。子表之外只通过连线、求交生成近似点，无需其余旗精确关联。是否一定能在这样的子表上保序精确实现仍未解决。
 
+**实际小块的算术障碍。** 在同一主幂假设下，[1883](../../notes/1883_alternating_unbalanced_cuts_and_the_degree_of_binary_generation.md#main)–[1884](../../notes/1884_division_free_determinants_of_subpower_seeds_with_many_doubling_values.md#main) 只作连线、求交和行列式，用小块的真实坐标产生 $m^{1-o(1)}$ 个逐项翻倍的低次整多项式读数。[1885](../../notes/1885_common_approximate_eigenvectors_over_number_fields_and_the_cost_of_multiplication.md#matrix)–[1886](../../notes/1886_rank_and_flatness_obstructions_for_approximate_integer_relations.md#flat) 据此排除低成本的共同近似特征向量和低次消元的过早稳定。还需判定足够简单的表示是否必然存在。
+
 ## 其他维数和受限模型
 
 [三维](../results.md#r06w)和[六维起](../results.md#r06u)给出一般上界，[五维](../results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](../results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](../results.md#r06e)的等价性只用于指定五维测试。[排列耦合](../results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。

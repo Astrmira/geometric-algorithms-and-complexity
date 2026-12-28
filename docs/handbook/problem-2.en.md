@@ -71,6 +71,8 @@ On a table extracted at the endpoint, [Note 1833](../../notes/1833_normalized_la
 
 **Orders in a single small block.** Under the exponent-$3/2$ hypothesis, [Note 1882](../../notes/1882_superpolynomial_realization_degree_from_orders_in_one_subpower_block.md#english) gives an early subtable of size $m^{o(1)}$ whose order-preserving exact injective real drawings, if any, require field degree at least $m^{1-o(1)}$. Beyond the block only joins and intersections of approximate labels are needed. The remaining flags need not be exact. Existence of order-preserving exact realizations of such blocks is open.
 
+**Arithmetic of actual coordinates.** Under the same exponent hypothesis, [Notes 1883](../../notes/1883_alternating_unbalanced_cuts_and_the_degree_of_binary_generation.md#english)–[1884](../../notes/1884_division_free_determinants_of_subpower_seeds_with_many_doubling_values.md#english) use joins, intersections and determinants to obtain $m^{1-o(1)}$ successively doubling values of low-degree integer polynomials in a small block. [Notes 1885](../../notes/1885_common_approximate_eigenvectors_over_number_fields_and_the_cost_of_multiplication.md#english)–[1886](../../notes/1886_rank_and_flatness_obstructions_for_approximate_integer_relations.md#english) exclude cheap common approximate eigenvectors and early stabilization of low-degree elimination. Whether a sufficiently simple representation must exist remains open.
+
 <a id="part-4"></a>
 
 ## Higher dimensions
