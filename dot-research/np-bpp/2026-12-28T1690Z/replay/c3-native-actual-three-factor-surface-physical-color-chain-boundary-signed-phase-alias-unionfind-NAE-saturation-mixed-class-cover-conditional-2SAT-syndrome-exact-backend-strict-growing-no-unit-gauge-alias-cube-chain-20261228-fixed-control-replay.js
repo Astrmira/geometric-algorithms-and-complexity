@@ -1,0 +1,48 @@
+// Predeclared complete 56 unlabeled cube U-matching partitions and strict mixed-surface chains m=1..4.
+const result=(function(){
+const ok=(b,m)=>{if(!b)throw Error(m)},bit=i=>1n<<BigInt(i),mask=a=>a.reduce((x,i)=>x^bit(i),0n),bv=(x,i)=>Number((x>>BigInt(i))&1n),par=x=>{let b=0;while(x){b^=1;x&=x-1n}return b};
+function rank(vs){let P=new Map;for(let x of vs)while(x){let k=x.toString(2).length-1;if(P.has(k))x^=P.get(k);else{P.set(k,x);break}}return P.size}
+function rawKernel(rows,n){let A=rows.slice(),piv=[],k=0;for(let j=0;j<n;j++){let z=k;while(z<A.length&&!(A[z]&bit(j)))z++;if(z===A.length)continue;[A[k],A[z]]=[A[z],A[k]];for(let i=0;i<A.length;i++)if(i!==k&&(A[i]&bit(j)))A[i]^=A[k];piv.push(j);k++}
+ let P=new Set(piv),V=[];for(let j=0;j<n;j++)if(!P.has(j)){let v=bit(j);for(let i=0;i<k;i++)if(A[i]&bit(j))v^=bit(piv[i]);V.push(v)}return {V,A,piv}}
+function finish(W,E){let a=Array.from({length:2*W},()=>[]),U=Array.from({length:W},()=>[]);for(let e of E){a[e.l].push(e.id);a[W+e.r].push(e.id);U[e.u].push(e.id)}ok(a.concat(U).every(x=>x.length===3),'degree');ok(a.every(q=>new Set(q.map(i=>E[i].c)).size===3),'factor');ok(U.every(q=>new Set(q.map(i=>E[i].l)).size===3&&new Set(q.map(i=>E[i].r)).size===3),'proper U');ok(new Set(E.map(e=>e.l+','+e.r)).size===E.length,'simple');let seen=new Set([0]),Q=[0];for(let v of Q)for(let i of a[v]){let e=E[i],w=v===e.l?W+e.r:e.l;if(!seen.has(w)){seen.add(w);Q.push(w)}}ok(seen.size===2*W,'connected');return {W,E,a,U,rows:a.concat(U).map(mask)}}
+function surface(G){const types=[[0,1],[0,2],[1,2]],nodes=[],corners=Array.from({length:2*G.W},()=>Array(3));for(let [ti,[p,q]]of types.entries()){let seen=new Set;for(let v=0;v<2*G.W;v++)if(!seen.has(v)){let vs=[v],es=new Set;seen.add(v);let j=nodes.length;for(let x of vs){corners[x][ti]=j;for(let i of G.a[x])if(G.E[i].c===p||G.E[i].c===q){es.add(i);let e=G.E[i],y=x===e.l?G.W+e.r:e.l;if(!seen.has(y)){seen.add(y);vs.push(y)}}}ok(es.size===vs.length,'pair link cycle');nodes.push({ti,vs,es:[...es],col:mask([...es])})}}
+ let ends=[];for(let e of G.E){let ts=types.flatMap((q,j)=>q.includes(e.c)?[j]:[]),u=corners[e.l][ts[0]],v=corners[e.l][ts[1]];ok(u===corners[G.W+e.r][ts[0]]&&v===corners[G.W+e.r][ts[1]]&&u!==v,'side gluing');ends.push([u,v]);}
+ for(let v=0;v<corners.length;v++){let C=corners[v];ok(new Set(C).size===3,'triangle corners');for(let e of G.a[v])ok(ends[e].every(x=>C.includes(x)),'triangle boundary');for(let node of nodes)ok(!par(node.col&mask(G.a[v])),'coboundary even')}
+ let n=nodes.length,cols=nodes.map(x=>x.col);ok(rank(cols)===n-1,'connected coboundary rank');for(let j=0;j<n;j++)ok(cols[j]===mask(ends.flatMap((e,i)=>e.includes(j)?[i]:[])),'edge incidence coboundary');return {nodes,cols,types,corners,ends,genus:(G.W-n+2)/2}}
+function turnNormal(G,t){let L=G.a.slice(0,G.W),ref=L.map(q=>q.find(e=>G.E[e].c===t)),inv=[];for(let i of ref)inv[G.E[i].r]=G.E[i].l;let c=(t+1)%3,arc=L.map(q=>q.find(e=>G.E[e].c===c)),pred=[];for(let v=0;v<G.W;v++)pred[inv[G.E[arc[v]].r]]=v;return Array.from({length:G.W},(_,v)=>bit(arc[v])^bit(arc[pred[v]]))}
+
+let E0=[];for(let l=0;l<4;l++)for(let c=0;c<3;c++)E0.push({id:E0.length,l,r:(l+c+1)%4,c});
+function eqData(G,S,x){let U=G.U.map(es=>({vs:es.reduce((z,e)=>z^bit(S.ends[e][0])^bit(S.ends[e][1]),0n),b:1^par(mask(es)&x)}));let nae=G.a.map((es,v)=>{let C=S.corners[v],a=Array(3);a[0]=0;for(let j=1;j<3;j++){let e=es.find(i=>S.ends[i].includes(C[0])&&S.ends[i].includes(C[j]));a[j]=1^bv(x,e)}for(let e of es){let [u,w]=S.ends[e];ok((a[C.indexOf(u)]^a[C.indexOf(w)])===(1^bv(x,e)),'signed NAE offsets')}return C.map((u,j)=>[u,a[j]])});return {U,nae}}
+function dsf(q){let p=Array.from({length:q},(_,i)=>i),off=Array(q).fill(0);function get(i){if(p[i]===i)return [i,0];let [r,a]=get(p[i]);off[i]^=a;p[i]=r;return [r,off[i]]}function add(i,j,b){let [r,a]=get(i),[s,c]=get(j),d=a^c^b;if(r===s)return d?-1:0;if(r<s){p[s]=r;off[s]=d}else{p[r]=s;off[r]=d}return 1}
+ return {get,add}}
+function saturate(G,S,data){let q=S.nodes.length,F=dsf(q),steps=0,eqMerges=0,naeMerges=0;function lt(i,a){let [r,b]=F.get(i),[s,c]=F.get(0);return r===s?[-1,a^b^c]:[r,a^b]}
+ function neq(a,b){if(a[0]===-1&&b[0]===-1)return a[1]===b[1]?-1:0;if(a[0]===-1)return F.add(b[0],0,1^a[1]^b[1]^F.get(0)[1]);if(b[0]===-1)return F.add(a[0],0,1^a[1]^b[1]^F.get(0)[1]);return F.add(a[0],b[0],1^a[1]^b[1])}
+ for(;;){steps++;let change=0,restU=[],rest2=[],rest3=[];for(let eq of data.U){let b=eq.b,v=0n;for(let i=0;i<q;i++)if(bv(eq.vs,i)){let [r,a]=lt(i,0);b^=a;if(r>=0)v^=bit(r)}
+ let vs=[];for(let i=0;i<q;i++)if(bv(v,i))vs.push(i);if(vs.length===0){if(b)return {NO:true,F,eqMerges,naeMerges,steps}}else if(vs.length<=2){let z=F.add(vs[0],vs[1]??0,b^(vs.length===1?F.get(0)[1]:0));if(z<0)return {NO:true,F,eqMerges,naeMerges,steps};change+=z;eqMerges+=z;}else restU.push({v,b})}
+ for(let C of data.nae){let ls=C.map(([i,a])=>lt(i,a)),paired=false;for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)if(ls[i][0]===ls[j][0]&&ls[i][1]!==ls[j][1])paired=true;if(paired)continue;
+ outer:for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)if(ls[i][0]===ls[j][0]&&ls[i][1]===ls[j][1]){let z=neq(ls[i],ls[3-i-j]);if(z<0)return {NO:true,F,eqMerges,naeMerges,steps};change+=z;naeMerges+=z;paired=true;break outer}if(paired)continue;
+ let fix=ls.find(a=>a[0]===-1);if(fix)rest2.push({ls:ls.filter(a=>a[0]>=0),c:fix[1]});else rest3.push(ls)}
+ ok(steps<=q+2,'merge termination');if(!change)return {NO:false,F,eqMerges,naeMerges,steps,restU,rest2,rest3}
+ }}
+function phases(S,z){return S.cols.reduce((s,v,i)=>s^(bv(z,i)?v:0n),0n)}
+function satisfiesRep(res,z,q){if(res.NO)return false;for(let i=0;i<q;i++){let [r,a]=res.F.get(i);if((bv(z,i)^bv(z,r))!==a)return false}
+ for(let e of res.restU)if(par(e.v&z)!==e.b)return false;
+ for(let c of res.rest2)if(c.ls.every(([i,a])=>(bv(z,i)^a)===c.c))return false;
+ for(let c of res.rest3){let a=c.map(([i,b])=>bv(z,i)^b);if(a.every(x=>x===a[0]))return false}return true}
+function rawFamily(G){let K=rawKernel(G.rows,G.E.length),base=(1n<<BigInt(G.E.length))-1n,raw=[];for(let x=0n;x<(1n<<BigInt(K.V.length));x++){let v=base;for(let i=0;i<K.V.length;i++)if(bv(x,i))v^=K.V[i];raw.push(v)}return {K,raw}}
+function exact(G,x){return G.a.concat(G.U).every(q=>q.reduce((s,i)=>s+bv(x,i),0)===1)}
+let triples=[];for(let i=0;i<12;i++)for(let j=i+1;j<12;j++)for(let k=j+1;k<12;k++){let a=[i,j,k];if(new Set(a.map(i=>E0[i].l)).size===3&&new Set(a.map(i=>E0[i].r)).size===3)triples.push(a)}
+let checks={census:0,branches:0,phaseWords:0,rawPhases:0,exactPhases:0,eqMerges:0,naeMerges:0,NO:0,noFaceCoverNeeded:0,strictAliasBanks:0},first=null,aliasBlocks=0,chain=[];
+function scan(used,U){if(used===4095){checks.census++;let u=[];U.forEach((q,c)=>q.forEach(e=>u[e]=c));let G=finish(4,E0.map(e=>({...e,u:u[e.id]}))),S=surface(G),{K,raw}=rawFamily(G);let dimB=K.V.length-(rank(S.cols.concat(K.V))-rank(S.cols)),unit=rank(S.cols.filter(c=>G.U.every(q=>!par(mask(q)&c))));if(dimB>0&&!unit)aliasBlocks++;if(!first&&dimB>0&&!unit){first={U,u,basis:K.V.map(x=>x.toString(16)),dimB,cols:S.cols.map(x=>x.toString(16))}}
+ let unseen=new Set(raw);for(let x of raw)if(unseen.has(x)){let data=eqData(G,S,x),res=saturate(G,S,data),actual=0;checks.branches++;checks.eqMerges+=res.eqMerges;checks.naeMerges+=res.naeMerges;checks.NO+=+res.NO;if(!res.NO&&!res.rest3.length)checks.noFaceCoverNeeded++;
+ for(let z=0n;z<(1n<<BigInt(S.nodes.length));z+=2n){let w=x^phases(S,z),r=G.U.every(q=>par(mask(q)&w)===1);checks.phaseWords++;if(r){checks.rawPhases++;unseen.delete(w)}let yes=exact(G,w);if(yes){checks.exactPhases++;actual++}ok(satisfiesRep(res,z,S.nodes.length)===yes,'alias exact')}
+ if(dimB>unit&&res.naeMerges>0)checks.strictAliasBanks++;ok(!res.NO||actual===0,'NO sound')}
+ ok(!unseen.size,'homology partition');return}
+ let i=0;while(used>>i&1)i++;for(let q of triples)if(q.includes(i)&&q.every(j=>!(used>>j&1)))scan(used|Number(mask(q)),U.concat([q]))}
+scan(0,[]);ok(first.U.join()==='0,3,6,1,4,9,2,7,10,5,8,11','first strict alias');
+function stock(m){let E=[],W=4*m;for(let h=0;h<m;h++)for(let e of E0)E.push({id:E.length,l:4*h+e.l,r:4*h+e.r,u:4*h+first.u[e.id],c:e.c});for(let h=0;h+1<m;h++){let a=E[12*h+9],b=E[12*(h+1)+3];[a.r,b.r]=[b.r,a.r]}return finish(W,E)}
+for(let m=1;m<=6;m++){let G=stock(m),S=surface(G),{K,raw}=rawFamily(G),base=(1n<<BigInt(G.E.length))-1n,h=Array.from({length:m},(_,i)=>0x76en<<BigInt(12*i)).reduce((s,x)=>s^x,0n),gs=Array.from({length:m},(_,i)=>0xcf3n<<BigInt(12*i));ok(K.V.length===m+1&&rank(S.cols.concat(K.V))-rank(S.cols)===1&&rank(S.cols.filter(c=>G.U.every(q=>!par(mask(q)&c))))===0,'alias chain dims');ok(G.rows.every(a=>!par(a&h))&&gs.every(g=>G.rows.every(a=>!par(a&g))),'chain kernel');let counts=[],merges=[],classes=[];
+ for(let y=0;y<2;y++){let x=y?base^h:base,res=saturate(G,S,eqData(G,S,x));ok(!res.NO&&!res.restU.length&&!res.rest2.length&&!res.rest3.length,'chain no residual');let count=0;for(let z=0n;z<(1n<<BigInt(S.nodes.length));z+=2n){let yes=exact(G,x^phases(S,z));ok(satisfiesRep(res,z,S.nodes.length)===yes,'chain exact residual');count+=+yes}counts.push(count);merges.push([res.eqMerges,res.naeMerges]);let root=new Set;for(let i=0;i<S.nodes.length;i++)root.add(res.F.get(i)[0]);classes.push(root.size-1)}
+ ok(counts[0]===1&&counts[1]===2**m,'target counts');chain.push({m,N:G.E.length,rawDim:K.V.length,homologyDim:1,genus:S.genus,phaseUnitNeutral:0,aliasGaugeDim:m,targetCounts:counts,merges,freeClasses:classes})}
+return {checks,aliasBlocks,first,chain};
+})();text(result);store("surface_alias_result",result);
