@@ -29,6 +29,8 @@ $$
 
 [1875](../../notes/1875_low_degree_relations_varying_from_line_to_line_force_one_plane_projectivity.md#main) 至 [1876](../../notes/1876_algebraic_nonconcentration_up_to_square_root_degree_for_two_inequivalent_drawings.md#main) 给出逐行逆定理。若两份精确复画法在各条长线上分别满足次数均值至多 $c\Delta^2\sqrt M$ 的代数关系，则有一个射影变换同时匹配大块对应。固定密度下次数指数最优。[1878](../../notes/1878_common_heights_field_degrees_and_drawing_counts_for_unbalanced_complex_incidence_graphs.md#main) 把统一高度和域次数推广到无实表示假设的不平衡复图。
 
+**只检查一个小块的次序。** 在主幂达到 $3/2$ 的假设下，[1882](../../notes/1882_superpolynomial_realization_degree_from_orders_in_one_subpower_block.md#main) 给出大小 $m^{o(1)}$ 的早段子表。仅要求在子表上有保序的精确单射实画法，若存在就要求数域次数至少 $m^{1-o(1)}$。子表之外只通过连线、求交生成近似点，无需其余旗精确关联。是否一定能在这样的子表上保序精确实现仍未解决。
+
 ## 其他维数和受限模型
 
 [三维](../results.md#r06w)和[六维起](../results.md#r06u)给出一般上界，[五维](../results.md#r06a)的近三次结论仍有条件。[同一格点表换坐标](../results.md#r06ac)分离了组合关联与实际凸包代价，[单位距离指数](../results.md#r06e)的等价性只用于指定五维测试。[排列耦合](../results.md#r06c)在分块类成立，若能推广到任意排列，参数树的分割费用将达到紧阶。

@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 219 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 220 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -244,7 +244,7 @@
 | 209 | [complex_flags_and_radial_constants.py](complex_flags_and_radial_constants.py) | 1836–1839　复三角形和换元行列式、径向积分与等号、交比换基、共轭变量评价矩阵 | [记录](全量复算.txt#L1298-L1301) |
 | 210 | [weighted_stops_and_flag_tests.py](weighted_stops_and_flag_tests.py) | 1840–1841　有序展开的权矩阵恒等式、轴向三阶中心矩、点线两端交换子检验的系数 | [记录](全量复算.txt#L1303-L1306) |
 
-## 第 211 至 219 组
+## 第 211 至 220 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -257,3 +257,4 @@
 | 217 | [complex_projection_and_frame_checks.py](complex_projection_and_frame_checks.py) | 1864–1867　复投影的碰撞幂次、星上计数、单纯形积分与实复标架伸缩 | [记录](全量复算.txt#L1336-L1339) |
 | 218 | [paired_fourth_moments_and_exact_drawings.py](paired_fourth_moments_and_exact_drawings.py) | 1868–1872　四阶亏损的平方和、三次矩权重、增长递推及共轭标架 | [记录](全量复算.txt#L1341-L1344) |
 | 219 | [complex_curves_jets_and_nested_cuts.py](complex_curves_jets_and_nested_cuts.py) | 1873–1878　曲线求值、切向消失阶、重因子、共轭格点与多层生成 | [记录](全量复算.txt#L1346-L1352) |
+| 220 | [grid_products_orders_and_local_generation.py](grid_products_orders_and_local_generation.py) | 1879–1882　多轴次数、单轴归一、名次排列与生成后的外部变换 | [记录](全量复算.txt#L1354-L1358) |

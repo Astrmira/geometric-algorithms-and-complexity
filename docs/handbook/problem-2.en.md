@@ -69,6 +69,8 @@ On a table extracted at the endpoint, [Note 1833](../../notes/1833_normalized_la
 
 [Notes 1875](../../notes/1875_low_degree_relations_varying_from_line_to_line_force_one_plane_projectivity.md#english) and [1876](../../notes/1876_algebraic_nonconcentration_up_to_square_root_degree_for_two_inequivalent_drawings.md#english) give an inverse theorem for line-specific algebraic relations. At average degree at most $c\Delta^2\sqrt M$ on the long lines, one projectivity matches a large subgraph of the two exact complex drawings. The degree exponent is optimal at fixed density. [Note 1878](../../notes/1878_common_heights_field_degrees_and_drawing_counts_for_unbalanced_complex_incidence_graphs.md#english) extends simultaneous height and field degree estimates to unbalanced complex graphs without a real representation hypothesis.
 
+**Orders in a single small block.** Under the exponent-$3/2$ hypothesis, [Note 1882](../../notes/1882_superpolynomial_realization_degree_from_orders_in_one_subpower_block.md#english) gives an early subtable of size $m^{o(1)}$ whose order-preserving exact injective real drawings, if any, require field degree at least $m^{1-o(1)}$. Beyond the block only joins and intersections of approximate labels are needed. The remaining flags need not be exact. Existence of order-preserving exact realizations of such blocks is open.
+
 <a id="part-4"></a>
 
 ## Higher dimensions

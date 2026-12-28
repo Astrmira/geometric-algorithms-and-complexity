@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	0655097f7a9b3ebcf35fcc5a1da27e700265b77e0013c7d5695dcdabbfeb71aa	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	e384c4f78c953554dcd73d7c80313655f18e46b5efa6557c09018741a67ca023	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -901,6 +901,10 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	06
 1876	笔记	notes/1876_algebraic_nonconcentration_up_to_square_root_degree_for_two_inequivalent_drawings.md	两份不同复画法在平方根次数以下的代数不集中性，及同阶的格点例子	1875,1853,1873	-	faeee0061b8470e089219e23f0f440c3f426fb8ac7b7cdf77260ed408aa8b65e	-	-
 1877	笔记	notes/1877_simultaneous_cuts_of_complex_incidence_graphs_and_generation_from_one_balanced_block.md	复点线图在全部尺度上的共同切分，及从一张平衡子图的生成	1657,1876,1873	-	6b32da5a1ecb14e539c31080cf29fe7df1b94239dcd4d774a213c9015db7f7da	-	-
 1878	笔记	notes/1878_common_heights_field_degrees_and_drawing_counts_for_unbalanced_complex_incidence_graphs.md	不平衡复点线图的共同高度、域次数与画法数	1877,1873,1870,1871,1853,1872	-	ea92a300e5256328dd18be7773193558cd05703b2b0ece20dee433ab3d55c064	-	-
+1879	笔记	notes/1879_counting_anisotropic_grid_boxes_meeting_polynomial_small_value_bands.md	各轴用不同次数和不同网格，计入多项式小值带	1863,1867,1880	-	9852dfe405451ef1432253ff4bb4a730d7d4c54ccf98f1f27e2eb4264fd4ff2a	-	-
+1880	笔记	notes/1880_predicting_abscissas_from_several_drawings_requires_large_products_of_degrees.md	用多份画法的行内坐标预测另一份，次数的乘积要达到行长的主幂	1879,1867,1858,1881,1862,1846,1855,1863,1856,1875	-	f5765d05ae2b812aa1dc7bc557459a87834b175a7530f9ce5ab7eb6b1223532d	-	-
+1881	笔记	notes/1881_comparing_real_drawings_using_only_relative_orders_on_individual_lines.md	仅凭逐行的相对次序就能比较两份实画法	1880,1862,1863,1882,1846	-	33bf1fb1194872dcba2fe43ef2447a508b168440e91e30e7d6b8ac9daaecde7d	-	-
+1882	笔记	notes/1882_superpolynomial_realization_degree_from_orders_in_one_subpower_block.md	主幂若达 $3/2$，一个次幂小块仅凭次序就要求超多项式的实现域次数	1653,1872,1873,1880,1881,1854,1858,1863	-	865fa6dbb42a4ae777cc6ecf5c6151f2a01b6d22616d9bad509217697130e32d	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1244,4 +1248,5 @@ real_flag_frames_and_entropy.py	复算	experiments/handbook_20261223/real_flag_f
 complex_projection_and_frame_checks.py	复算	experiments/handbook_20261223/complex_projection_and_frame_checks.py	1864–1867 复投影的碰撞幂次、星上计数、单纯形积分与实复标架伸缩	1864,1865,1866,1867	-	8f1d1203bcbdbb01a4a5db0e5cef72f9db665f72175908917a0b9dd991b62c69	experiments/handbook_20261223/全量复算.txt#L1336-L1339	72235dc6084143ad6b90bc939bfec79a8b28d86db565a8882cb3406297e6d673
 paired_fourth_moments_and_exact_drawings.py	复算	experiments/handbook_20261223/paired_fourth_moments_and_exact_drawings.py	1868–1872 四阶亏损的平方和、三次矩权重、增长递推及共轭标架	1868,1869,1870,1871,1872	-	79f65cc92e53a5daec5eeddb50cae24960a096eecae42383c822ab70cc5b09b4	experiments/handbook_20261223/全量复算.txt#L1341-L1344	10380ba3ca5184a2553e2a1ae97e601c96287d0e14b520e540b2279bd02ef008
 complex_curves_jets_and_nested_cuts.py	复算	experiments/handbook_20261223/complex_curves_jets_and_nested_cuts.py	1873–1878 曲线求值、切向消失阶、重因子、共轭格点与多层生成	1873,1874,1875,1876,1877,1878	-	8f5dde3ff1c47f7b65a6e9daf1dc5ded83418605e0cacac2b7a36819c00efb70	experiments/handbook_20261223/全量复算.txt#L1346-L1352	dc531ed4bc233e3bfa2c8c8615ea67a8222d87ec702fa6894e76e8ce8bd2955c
+grid_products_orders_and_local_generation.py	复算	experiments/handbook_20261223/grid_products_orders_and_local_generation.py	1879–1882 多轴次数、单轴归一、名次排列与生成后的外部变换	1879,1880,1881,1882	-	cd23e7abfebe62adfa68dfb20d0cd659fca35436e45929d6c6e90d486b3184e4	experiments/handbook_20261223/全量复算.txt#L1354-L1358	a9d437567eb9097f3bf189acc4fa0b1190512d875e15d05b54153e40b1c712f9
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
