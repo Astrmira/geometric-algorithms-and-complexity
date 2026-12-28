@@ -1,0 +1,308 @@
+{
+  "N": 90,
+  "d": 11,
+  "rank": 79,
+  "connected": 90,
+  "swaps": [
+    [
+      0,
+      2,
+      45,
+      45
+    ],
+    [
+      4,
+      8,
+      60,
+      60
+    ],
+    [
+      8,
+      14,
+      75,
+      75
+    ],
+    [
+      50,
+      57,
+      63,
+      71
+    ],
+    [
+      65,
+      72,
+      78,
+      86
+    ]
+  ],
+  "full": 2048,
+  "check": 184320,
+  "exactWords": 2,
+  "nodes": [
+    {
+      "depth": 0,
+      "trace": [],
+      "dim": 11,
+      "support": 28,
+      "stab": 2,
+      "pins": [],
+      "snapshots": [],
+      "branch": {
+        "e": "600",
+        "material": 2,
+        "support": 28,
+        "dim": 11
+      }
+    },
+    {
+      "depth": 1,
+      "trace": [
+        0
+      ],
+      "dim": 10,
+      "support": 14,
+      "stab": 1,
+      "pins": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          4,
+          6,
+          0
+        ],
+        [
+          5,
+          10,
+          0
+        ],
+        [
+          8,
+          12,
+          0
+        ],
+        [
+          9,
+          16,
+          0
+        ]
+      ],
+      "snapshots": [
+        [
+          9,
+          13,
+          1
+        ],
+        [
+          8,
+          12,
+          1
+        ],
+        [
+          7,
+          11,
+          1
+        ],
+        [
+          6,
+          10,
+          1
+        ],
+        [
+          5,
+          9,
+          1
+        ],
+        [
+          4,
+          8,
+          2
+        ]
+      ],
+      "branch": {
+        "e": "8",
+        "material": 56,
+        "support": 8,
+        "dim": 4
+      }
+    },
+    {
+      "depth": 2,
+      "trace": [
+        0,
+        0
+      ],
+      "dim": 3,
+      "support": 4,
+      "stab": 1,
+      "pins": [
+        [
+          45,
+          46,
+          0
+        ],
+        [
+          60,
+          61,
+          0
+        ]
+      ],
+      "snapshots": [
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "branch": {
+        "e": "1",
+        "material": 76,
+        "support": 2,
+        "dim": 1
+      }
+    },
+    {
+      "depth": 3,
+      "trace": [
+        0,
+        0,
+        0
+      ],
+      "dim": 0,
+      "support": 1,
+      "stab": 1,
+      "pins": [],
+      "snapshots": [],
+      "outcome": "row contradiction",
+      "conflict": 75
+    },
+    {
+      "depth": 3,
+      "trace": [
+        0,
+        0,
+        1
+      ],
+      "dim": 0,
+      "support": 1,
+      "stab": 1,
+      "pins": [],
+      "snapshots": [],
+      "outcome": "exact",
+      "W": 30,
+      "gPhysical": 1
+    },
+    {
+      "depth": 2,
+      "trace": [
+        0,
+        1
+      ],
+      "dim": 3,
+      "support": 4,
+      "stab": 1,
+      "pins": [
+        [
+          45,
+          46,
+          0
+        ],
+        [
+          60,
+          61,
+          0
+        ]
+      ],
+      "snapshots": [
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "branch": {
+        "e": "1",
+        "material": 76,
+        "support": 2,
+        "dim": 1
+      }
+    },
+    {
+      "depth": 3,
+      "trace": [
+        0,
+        1,
+        0
+      ],
+      "dim": 0,
+      "support": 1,
+      "stab": 1,
+      "pins": [],
+      "snapshots": [],
+      "outcome": "exact",
+      "W": 30,
+      "gPhysical": 0
+    },
+    {
+      "depth": 3,
+      "trace": [
+        0,
+        1,
+        1
+      ],
+      "dim": 0,
+      "support": 1,
+      "stab": 1,
+      "pins": [],
+      "snapshots": [],
+      "outcome": "row contradiction",
+      "conflict": 75
+    },
+    {
+      "depth": 1,
+      "trace": [
+        1
+      ],
+      "dim": 10,
+      "support": 14,
+      "stab": 1,
+      "pins": [
+        [
+          12,
+          18,
+          0
+        ]
+      ],
+      "snapshots": [
+        [
+          9,
+          13,
+          1
+        ]
+      ],
+      "outcome": "row contradiction",
+      "conflict": 14
+    }
+  ],
+  "exactWordsG": [
+    1,
+    0
+  ]
+}

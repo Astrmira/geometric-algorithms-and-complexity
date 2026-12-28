@@ -1,0 +1,8 @@
+# Abstract B2 / NP–QP research, 2026-12-28 03:20 UTC
+
+- NAV actual parity-neutral nonzero distinct GF2 tag normals, occurrence cubic clone completion and exact raw inverse on constructed exact-rank fixedgap lift image. Graph §§1–3 independent PASS and C3 §§4–6 independent PASS (full inverse/backfill). Root independently reran fixed actual base N25284 rank17361/nullity7923, exact raw normal parser restores 1204 logical rows then28 centers and original3 rows, both true source words verified across50568 actual row checks. No new actual lift run or arbitrary source solver. Conditional construction-specific exact inverse uses C3 audited joint rank/gap preservation.
+- C3 blind physical class-majority exact correction of any sufficiently near legal word on accepted IID exact-rank lift, based on uniform legal-only entropy modulus (independent C7 PASS). Threshold L/[2000 ln(en)] sufficient asymptotically, no guarantee finding such word, no NP QP result. Proof review pending.
+- C4 strict actual N90 successive full support stabilizer emergence and target-safe orphan-span selective pin to expose symmetry independent of raw row order; exact-only safe pins, not odd optimum or superiority over complete UP. Graph independent N90 proof PASS, fixed root rerun all2048 odd words/184320 row checks exactly2 exact. Measured highgirth transfer only under inherited acceptance.
+- Graph actual allforced singleton deficiency exact FPT by selected-pair localization, conditional mixed extension measured contracted incidence degree. Author actual finite mixed/allforced profiles, no arbitrary mixed FPT. Classical source hardness limits credited.
+
+No universal fixedgap B2 QP or NP containment proof.
