@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 233 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 234 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -244,7 +244,7 @@
 | 209 | [complex_flags_and_radial_constants.py](complex_flags_and_radial_constants.py) | 1836–1839　复三角形和换元行列式、径向积分与等号、交比换基、共轭变量评价矩阵 | [记录](全量复算.txt#L1298-L1301) |
 | 210 | [weighted_stops_and_flag_tests.py](weighted_stops_and_flag_tests.py) | 1840–1841　有序展开的权矩阵恒等式、轴向三阶中心矩、点线两端交换子检验的系数 | [记录](全量复算.txt#L1303-L1306) |
 
-## 第 211 至 233 组
+## 第 211 至 234 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -271,3 +271,4 @@
 | 231 | [projected_velocities_and_slopes_on_stopped_rows.py](projected_velocities_and_slopes_on_stopped_rows.py) | 1921–1925　投影参数求导、跨段斜率、伸缩因子的逐轮乘法和横向分档合并 | [记录](全量复算.txt#L1412-L1416) |
 | 232 | [layer_readings_interpolation_masks_and_address_sampling.py](layer_readings_interpolation_masks_and_address_sampling.py) | 1926–1932　整数和与体积、部分指定的树、弦高恢复、保留地址和轮数 | [记录](全量复算.txt#L1418-L1421) |
 | 233 | [grouped_closures_and_coordinate_assignments.py](grouped_closures_and_coordinate_assignments.py) | 1933–1938　组对重数、格点合并、参数组门槛及小树的整数雅可比秩 | [记录](全量复算.txt#L1423-L1428) |
+| 234 | [contact_derivatives_and_closed_walk_sums.py](contact_derivatives_and_closed_walk_sums.py) | 1939–1943　双向三阶微分、梯度、三点反解、有向面积和整数相位矩 | [记录](全量复算.txt#L1430-L1435) |

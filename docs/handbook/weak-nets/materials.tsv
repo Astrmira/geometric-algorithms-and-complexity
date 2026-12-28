@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	39d66e34dd6731e66fe9e6e2799ec1fd9d3a41e5b86cc507740325f602d277f2	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	3049e540019a79f209ff7a38115c73a99be2d7cfe47cc54d5854ec2500ca3385	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -961,6 +961,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	39
 1936	笔记	notes/1936_joint_short_relations_on_free_coordinates_along_a_tree.md	沿树逐边选自由坐标，整组读数也避开逐次改写的方程	1896,1901,1935,1937	-	43a491459e5ed48a358f5335cf8d12f25660fb3091ca70554488c2ee1575b0c3	-	-
 1937	笔记	notes/1937_a_matching_criterion_for_coordinate_choices_on_rooted_trees.md	树上任选坐标的完整判据，三步路允许同时给出两端坐标	1936,1919	-	957c9b722eb360e39a5d3f1ea26427533e3b5eab80723756779c4e0521440820	-	-
 1938	笔记	notes/1938_coordinate_selections_on_forests_and_both_ends_of_many_paths.md	无根森林的坐标条件，包含任意多条路径的两个端点	1936,1937,1919	-	5af466bac7d7b7bc3ee9ba6e0263519c14f384eb15ede57451c5e271eee874a4	-	-
+1939	笔记	notes/1939_two_contact_derivatives_and_polynomial_sums_on_closed_walks.md	点线关联上的多项式，何时沿每条闭路抵消	1917,1940,1942	-	7415dfce4c796d2b14e503f9d85f3d9c1533e28f3273c9cb8f677227f4c5eb03	-	-
+1940	笔记	notes/1940_recovering_two_coordinates_and_one_unknown_from_three_references.md	用三个参照点反解一个点的两坐标与一个未知量	1939,1894,1941	-	af47bd6c0795383fcb76d4316e7900d7a18aba41eca29704e834da0a92f36269	-	-
+1941	笔记	notes/1941_short_flag_corrections_and_arbitrary_vertex_potentials.md	即使在两端各给任意实数，仍不能用短公式逐边修正非平凡的多项式读数	1900,1935,1940,1942,1901,1939,1938,1897,1854	-	30c6f7503c610eb85f60af1d2779c7ccf43ab5d7430f1cfa4166add22d043aad	-	-
+1942	笔记	notes/1942_fixed_end_walks_and_signed_areas_of_closed_walks_from_eight_steps.md	固定两个端点的长路与八步起的闭路，面积逐次避开短方程	1916,1900,1939,1941,1896,1901	-	d01beed1a11c96fbb8a1f53c210d73a73f0c2cd5669f911ed9261e6e069b03eb	-	-
+1943	笔记	notes/1943_an_eighth_moment_saving_for_polynomial_phases_on_incidence_matrices.md	用面积给关联矩阵加相位，第八次矩在长频段上有幂次节省	1916,1939,1942	-	358ba582dc0e696d0ededce15ddb7cd3053983826e7f33c1721932e3242fbdc2	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1318,4 +1323,5 @@ thin_cells_terminal_projections_and_path_information.py	复算	experiments/handb
 projected_velocities_and_slopes_on_stopped_rows.py	复算	experiments/handbook_20261223/projected_velocities_and_slopes_on_stopped_rows.py	1921–1925 投影参数求导、跨段斜率、伸缩因子的逐轮乘法和横向分档合并	1921,1922,1923,1924,1925	-	319b6999c7a4b114a4faf617b175f6ac64cca79ad024b21cab585ec3aed0a0a9	experiments/handbook_20261223/全量复算.txt#L1412-L1416	42b28fdae9ba54327c61cf3bac3496cc6539c2bc541a65a8ddc6477c5336abed
 layer_readings_interpolation_masks_and_address_sampling.py	复算	experiments/handbook_20261223/layer_readings_interpolation_masks_and_address_sampling.py	1926–1932 整数和与体积、部分指定的树、弦高恢复、保留地址和轮数	1926,1927,1928,1929,1930,1931,1932	-	ba46fd7a88d56f396ce37cb51473144641b51310e090f3a771b248f65db626cf	experiments/handbook_20261223/全量复算.txt#L1418-L1421	8a4ee5d4a06f1f2c3901f0a08110a329800b06f44f395a373dbf188f5634a7e5
 grouped_closures_and_coordinate_assignments.py	复算	experiments/handbook_20261223/grouped_closures_and_coordinate_assignments.py	1933–1938 组对重数、格点合并、参数组门槛及小树的整数雅可比秩	1933,1934,1935,1936,1937,1938	-	4ee27d9d36e8ffed9cd8da47dd5b957e9dd8182664b14fe4a6476c40c64bd69f	experiments/handbook_20261223/全量复算.txt#L1423-L1428	93ca0fe6bf7e426cb5dafd55ba8339bc109a5265c53528b25186bad71bd499d3
+contact_derivatives_and_closed_walk_sums.py	复算	experiments/handbook_20261223/contact_derivatives_and_closed_walk_sums.py	1939–1943 双向三阶微分、梯度、三点反解、有向面积和整数相位矩	1939,1940,1941,1942,1943	-	fb2e72e6f046dedc7baf47a59934d66239c1239673e96097c935ca380443282f	experiments/handbook_20261223/全量复算.txt#L1430-L1435	15d6fd8a2752dee4b9c96c2cd6cec3f1114072f25d65d82efde5746233ec6a22
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

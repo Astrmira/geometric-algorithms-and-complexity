@@ -20,6 +20,8 @@
 
 **一般坐标的参数组与树。** [1933](../../../notes/1933_two_neighbor_generation_from_groups_below_two_thirds.md#main)、[1934](../../../notes/1934_a_sharp_group_threshold_on_an_integer_incidence_graph.md#main) 在平衡图上定出两邻居激活的最优分组指数。[1935](../../../notes/1935_quadratically_many_common_groups_and_a_cube_root_per_center.md#transfer) 通过整行切分转入私表。[1936](../../../notes/1936_joint_short_relations_on_free_coordinates_along_a_tree.md#main) 检验每条树边的自由变量，[1937](../../../notes/1937_a_matching_criterion_for_coordinate_choices_on_rooted_trees.md#jacobian) 将任意所选坐标转为容量匹配，[1938](../../../notes/1938_coordinate_selections_on_forests_and_both_ends_of_many_paths.md#extension) 同时处理任意固定森林。主幂 $3/2$ 的假设用于排除可分配时的短关系。
 
+**闭路和与接触方向。** [1939](../../../notes/1939_two_contact_derivatives_and_polynomial_sums_on_closed_walks.md#main) 在精确旗上用 $X=\partial_x,\ Y=\partial_s-x\partial_b$ 检验多项式。非平凡组合在一个方向上可用 [1940](../../../notes/1940_recovering_two_coordinates_and_one_unknown_from_three_references.md#gradient) 的梯度，[1941](../../../notes/1941_short_flag_corrections_and_arbitrary_vertex_potentials.md#cut) 再在点侧长星中同时选参照点。[1942](../../../notes/1942_fixed_end_walks_and_signed_areas_of_closed_walks_from_eight_steps.md#split) 从两头各走至少三步，以遗传关联界去重，再按中间边选择两端的势。[1943](../../../notes/1943_an_eighth_moment_saving_for_polynomial_phases_on_incidence_matrices.md#six) 解释为何从八阶矩起能省幂。
+
 **精确表还剩哪项算术损失。** [1853](../../../notes/1853_subpower_absolute_heights_for_all_complex_drawings_of_a_large_incidence_subgraph.md#main) 先选同一张临界图，再对其每个精确复画法取任意四点标架，绝对对数高度均为 $m^{o(1)}$。证明按以下次序使用各部分。
 
 1. [1846](../../../notes/1846_uniform_flag_mass_exponents_and_a_sharp_limit_law.md#main) 和 [1847](../../../notes/1847_uniform_spread_of_incidence_drawings_without_local_degree_bounds.md#main) 使旗有统一质量幂次，并在全部赋值的相应尺度排除原子。
