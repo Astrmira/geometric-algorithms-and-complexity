@@ -2,7 +2,9 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 188 批次、2660 个批次文件（另有两份历史索引/说明），约 27.85 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 190 批次、2690 个批次文件（另有两份历史索引/说明），约 28.10 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+
+**KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
 ## 研究问题与当前状态
 
@@ -181,3 +183,11 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - 实际 ranklight OR3 角色盲解析的固定真实库存 N2856 精确 W952 D0；N2268 非目标2CNF 明确 UNKNOWN。近回填独立复算真实缺陷6→合法奇偶缺陷12/真实缺陷18。一般度数/秩与解析完整性无保证。[证明](../dot-research/np-bpp/2026-12-28T0150Z/proofs/B2-native-actual-ranklight-OR3-selector-role-blind-raw-parser-heavy-zero-branch-exact-alias-parity-equivalence-private-pair-menu-source-projection-weighted-odd-near-backfill-legal-trim-proof-20261228.md)。
 - 三态硬洞有序次模识别的本地穷举 262144 表/8640108 order tests 与实际短围长三次载体验证通过；有限代价无洞识别及阈值最小割为已有技术。C4 可符号化拟阵菜单与二元混合符号配对后端明确限定在可认证菜单，已有 KKR even Δ-matroid edge-CSP 可处理更广的显式可行性类；不宣称新的普适易解性。
 - 真实行着色 KEEP 受限加权缺陷精确化为未匹配半材料证书、仿射约束及条件冲突搜索，作者固定复算340基线/19207子集。C3 聚合 LP 动态秩和组宽折衷、C7 活动综合征提供者拟阵交真控制（图线审计通过）、NAV 统一 J 光谱近似分块（非精确解析，不能保证端口质量）。普适准多项式随机时间仍未证明。
+
+### 2026-12-28 02:00 UTC 增量
+
+- 原生 A 列拟阵若可验证为图拟阵，奇校验最小重量直接转化为图上的 T-join，非一般算法；有真连通高宽 Berge3（非对数围长）固定间隙正反族，两项有限正反控制全复算。[证明](../dot-research/np-bpp/2026-12-28T0200Z/proofs/c3-native-actual-graphic-parity-column-matroid-Tjoin-exact-odd-weight-backfill-cubic-pair-connected-highwidth-true-legal-gap-YES-NO-proof-20261228.md)。
+- C4 正代价局部律 LP 通用紧支持交，配合已核验的符号化拟阵或广义拟阵虚拟基，保证达到实物最优值。900/660 行普通 OR3 真缺陷均精确25，包含可变基大小与非平凡增广；只对可核验紧面结构，不是一般积分性。
+- C7 活动支撑一侧均匀奇偶下的 cographic Hall 真源求解器已审计通过，后续全同号互补 A、平衡 B 的匹配及额外注入为另一限定正结果；任意混号 A 不可直接重定向。C3 平面守卫源 T-join 已独立固定脚本复算；Graph 受限 KEEP 加权路径/环缺陷预算算法、正的受限缺陷且全局 YES 的高围长控制，非全局 NO。NAV 实际光谱结构获取及 C7 原始秩轻角色解析已独立证明审查通过。
+
+一般 NP⊆BPTIME(n^{O(log n)}) 与 NP⊆BPP 尚未证明。
