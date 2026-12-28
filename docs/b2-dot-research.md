@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 374 批次、5637 个批次文件（另有两份历史索引/说明），约 56.73 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 377 批次、5690 个批次文件（另有两份历史索引/说明），约 57.65 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -400,3 +400,12 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - Horn 上层语义盒、证明命中、熵条件与 affine policy cylinder 搜索；对显式子空间族共同坐标基的纯线性代数增量 P 判定，86,160 独立有限检验。没有一般小预算或普适 NP 包含证明。
 
 批次：[1600Z](../dot-research/np-bpp/2026-12-28T1600Z/README.md) · [1605Z](../dot-research/np-bpp/2026-12-28T1605Z/README.md) · [1610Z](../dot-research/np-bpp/2026-12-28T1610Z/README.md) · [1615Z](../dot-research/np-bpp/2026-12-28T1615Z/README.md) · [1620Z](../dot-research/np-bpp/2026-12-28T1620Z/README.md) · [1625Z](../dot-research/np-bpp/2026-12-28T1625Z/README.md)。
+
+### 2026-12-28T1630Z–1640Z：小虚拟乘积超额、双侧匹配与真实低阶支持证书反例
+
+- 已给定 dual exact/near-legal 时，彩色完美匹配、付费行与成本门槛精确转移；二分成本限制仿射 syndrome 通过最小成本匹配和奇偶双图最短路确定性取得。N12 固定36近dual控制 rank0四组、rank1三十二组，真实合法 D3/6。没有普适 dual 获取或小 rank 定理。
+- 非闭合有限代数包机械匹配：N651/N1092 的原始物理标签和完整乘积关系产生精确 menu6/8。全 Q 不闭合，但 W/Q 虚拟超额恰为1，枚举 GF3 三个值加公共规范左本征支持即完全恢复原始解。逐一验证3906/8736行。不证明一般小超额。
+- 二次实际策略 Gauss 低组合谱阈值、可达合法仿射 syndrome 概率与有限组编辑、验证度数的高阶平移周期取得，以及低度支持多项式机械稀疏/随机约束与任意外部赋值的局部响应，均为条件结构算法。
+- **真实固定源反例**：[1640Z 证书](../dot-research/np-bpp/2026-12-28T1640Z/README.md)。既有两份 N120,m200 proper degree5 带符号 OR3 源，实际 Horn least-policy negative row 约束矩阵 D1/D2 满秩89/3905、76/2841。独立相反 pivot 验证全部6911个真实冲突策略与1382200实际原始行；5000采样秩未满、预先重复同类proof box失败，后用实际 witness 定向分支获取全秩。严格排除这些策略表述的非零度≤2好解支持多项式；不是整个 SAT 源无解（有大量真 SAT policy）、不是 NP 下界、不排除更高阶或 rechart。
+
+批次：[1630Z](../dot-research/np-bpp/2026-12-28T1630Z/README.md) · [1635Z](../dot-research/np-bpp/2026-12-28T1635Z/README.md) · [1640Z](../dot-research/np-bpp/2026-12-28T1640Z/README.md)。
