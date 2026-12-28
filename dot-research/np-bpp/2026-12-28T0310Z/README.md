@@ -1,0 +1,11 @@
+# Abstract B2 / NP–QP research, 2026-12-28 03:10 UTC
+
+- C4 full support stabilizer branching on actual native odd chart (including genuine base symmetries) with exact signed row offsets and weighted matching leaf/core. Fixed actual AB-ring/Fano K4 N88 strict nonzero phase: root independent all16,384 odd words and1,441,792 physical row evaluations, λ0 Q10 vs λ1 Q4, matching table/word exact. No generic small core or highgirth/legal fixedgap claim. Proof audit pending.
+- Graph actual mixed A/B allword Lagrangian D+λW via even four-port response matching/branching. At λ=3−ε exact maximum physical packing; legal parity factor3 guarantee, no generic small failing-B count or all legal optimum. Strict author N45 exhaustive8^6 port finite matching control, packing D3 versus true legal optimum D2. Proof peer pending.
+- B4 optional-stub elementary flip graph and unforced universal alias classes size≤2: exact signed alias acquisition through pinned matching support, capacity tree iff ≤2 singleton classes for that certificate. Root independent 1152 graphs/12,672 matching covers/11,440 elementary tests exact; prior nonlocal full proof independently C3/C4 PASS. No arbitrary relation or solver guarantee.
+- NAV arbitrary bounded-occurrence finite source completion exactly3 occurrences via actual clone/equality cycle and full bridge, constant gap loss; universal finite relation constructed-image inverse, not a source solver or asserted hardness. Independent root universal marker construction four finite templates with empty and constant fibers, uniform Dz=77,1788 physical row checks.
+- C7 actual sparse funnel seed local boundary-path re-inference under observed boundary markers, missing/corrupt charges and fixed radius coverage; circular seed error and depth parameter coupling unresolved, not raw solver. Graph supplied-chart F4 spread strict mixed polynomial implication, intended native N24 multiplicity impossible (no physical chart, no tune); no generic solver rule.
+
+- C4/B4 cross-credit corollary: actual affine phase relation completeness then terminal alias capacity tree restoration yields ≤N·2^max b matching calls, conditional deficient component counts; no generic bound.
+
+No universal fixedgap B2 QP or NP containment proof.
