@@ -1,0 +1,323 @@
+{
+  "controls": [
+    {
+      "rows": [
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          5
+        ]
+      ],
+      "shifts": [
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "rows": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          4,
+          7
+        ],
+        [
+          3,
+          6,
+          8
+        ],
+        [
+          1,
+          2,
+          7
+        ],
+        [
+          2,
+          4,
+          5
+        ],
+        [
+          1,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          8
+        ],
+        [
+          1,
+          3,
+          7
+        ],
+        [
+          0,
+          6,
+          8
+        ]
+      ],
+      "shifts": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          0
+        ]
+      ]
+    }
+  ],
+  "results": [
+    {
+      "n": 6,
+      "rankBase": [
+        4,
+        4,
+        4
+      ],
+      "rankCover": [
+        14,
+        13,
+        14
+      ],
+      "triangularGF3": 13,
+      "primitiveGF4": 5,
+      "allCubic": true,
+      "connected": true
+    },
+    {
+      "n": 9,
+      "rankBase": [
+        8,
+        7,
+        8
+      ],
+      "rankCover": [
+        24,
+        24,
+        24
+      ],
+      "triangularGF3": 24,
+      "primitiveGF4": 8,
+      "allCubic": true,
+      "connected": true
+    }
+  ],
+  "fieldOrder": [
+    2,
+    3,
+    101
+  ],
+  "scope": "small exact direct and triangular incidence rank controls, mod101 not a proof of real rank alone",
+  "originalSecondControl": {
+    "input": {
+      "rows": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          4,
+          7
+        ],
+        [
+          3,
+          6,
+          8
+        ],
+        [
+          1,
+          2,
+          7
+        ],
+        [
+          2,
+          4,
+          5
+        ],
+        [
+          1,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          8
+        ],
+        [
+          1,
+          3,
+          7
+        ],
+        [
+          0,
+          6,
+          8
+        ]
+      ],
+      "shifts": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          0
+        ]
+      ]
+    },
+    "result": {
+      "n": 9,
+      "rankBase": [
+        8,
+        7,
+        8
+      ],
+      "rankCover": [
+        22,
+        22,
+        22
+      ],
+      "triangularGF3": 22,
+      "allCubic": true
+    },
+    "note": "supplied shift list yielded different ranks, so not used for intended +1 example"
+  },
+  "correction": "deterministic single-row permutation search found row index 1 shift [0,2,1] instead of [2,0,1] for second control; independent direct/triangular/GF4 ranks verified"
+}

@@ -1,0 +1,3 @@
+# Research batch — 2026-12-28 11:20 UTC
+
+Conditional structural B2 mathematics: protected prime-power Smith and localized lattice repeat, global repeated-RHS integral transfer; exact fixed GF(8) three-block minimum semantic quadratic rank four and normalized finite root replay; cross-field strict K4/paired/simplex dictionary comparisons and exact characteristic-three regression controls (3-sheet, not q5); simple marked-triangle cographic even-degree transport and exact three-disjoint targets/proper 4-color equivalence with actual single-YES counterexample; approximate marked-group signed XOR/unary residual backend with measured effective mean rank. No generic favorable rank, representation, or NP inclusion, no sampled high-girth stock.
