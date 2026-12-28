@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 190 批次、2690 个批次文件（另有两份历史索引/说明），约 28.10 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 192 批次、2721 个批次文件（另有两份历史索引/说明），约 28.42 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -191,3 +191,9 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - C7 活动支撑一侧均匀奇偶下的 cographic Hall 真源求解器已审计通过，后续全同号互补 A、平衡 B 的匹配及额外注入为另一限定正结果；任意混号 A 不可直接重定向。C3 平面守卫源 T-join 已独立固定脚本复算；Graph 受限 KEEP 加权路径/环缺陷预算算法、正的受限缺陷且全局 YES 的高围长控制，非全局 NO。NAV 实际光谱结构获取及 C7 原始秩轻角色解析已独立证明审查通过。
 
 一般 NP⊆BPTIME(n^{O(log n)}) 与 NP⊆BPP 尚未证明。
+
+### 2026-12-28 02:10 UTC 增量
+
+- 实际原生核读数图拟阵（不同于上一节 A 列图拟阵）可表示奇重量的 signed Ising，核验曲面嵌入及同调标签再经 Pfaffian 随机精确后端。两个 genus1 实际短围长反/正例独立脚本复算，K7 全198440合法词最小缺陷3，K333 真精确重量9。图性/亏格前提不能推广。[证明](../dot-research/np-bpp/2026-12-28T0210Z/proofs/c3-native-actual-graphic-readout-matroid-Ising-verified-genus-homology-labeled-Tjoin-port-matching-Walsh-Pfaffian-randomized-exact-K7-K333-proof-20261228.md)。
+- NAV 真实高围长原始物理端口尺度多数平滑与反射守卫双球面谱识别，目标是实际边界/子类型而非精确区域和模式ID；语义识别要求原共享材料至少接入两个原区域。C7 固定匹配环 DP 4096 全控（240 个固定失败仍全局可满足）与 KKR 已知 coverable Δ-matroid 专门判别。C4 通用紧双对偶 parity-bit even Δ 数学证书，经已有 KKR 约束精确求解可达 LP 最优检测；紧系统 NO 不等于原问题 NO。普通 OR3 660/705 行复算最优25，非 KKR 实装声称。
+- B4 已知 STP 理论内的可验证 SCC 传输及精确支持闭包，五态短围长真实立方载体，六组原始行验证。Graph 受限 KEEP 两前驱比较秩与实际别名商对奇偶缺陷优化，真实高围长非零受限值仍可能全局 YES；该别名图法在高围长只能接受独立小因子，诚实边界记录。
