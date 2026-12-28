@@ -1,0 +1,87 @@
+{
+  "scope": "Independent direct rerun of fixed analytic controls, not sampled raw log-girth stock.",
+  "result": {
+    "native": {
+      "rows": 60,
+      "distinct": 60,
+      "degree3": true,
+      "AM": true,
+      "idempotent": true,
+      "trace": 17160,
+      "GF2rank": 49,
+      "cross": [
+        [
+          244,
+          4,
+          4
+        ],
+        [
+          4,
+          244,
+          4
+        ],
+        [
+          4,
+          4,
+          244
+        ]
+      ],
+      "majorityRecovery": true,
+      "components": [
+        {
+          "size": 11,
+          "trace": 2
+        },
+        {
+          "size": 1,
+          "trace": 0
+        },
+        {
+          "size": 11,
+          "trace": 2
+        },
+        {
+          "size": 1,
+          "trace": 0
+        },
+        {
+          "size": 11,
+          "trace": 2
+        },
+        {
+          "size": 1,
+          "trace": 0
+        },
+        {
+          "size": 11,
+          "trace": 2
+        },
+        {
+          "size": 1,
+          "trace": 0
+        },
+        {
+          "size": 11,
+          "trace": 2
+        },
+        {
+          "size": 1,
+          "trace": 0
+        }
+      ]
+    },
+    "abstract": {
+      "cross": [
+        [
+          4,
+          -2
+        ],
+        [
+          -2,
+          4
+        ]
+      ],
+      "rank2rec": true
+    }
+  }
+}

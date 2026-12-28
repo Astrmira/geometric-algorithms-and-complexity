@@ -1,0 +1,3 @@
+# Research batch 2026-12-28 1145 UTC
+
+Weighted signed quadratic approximation after verified odd-chart coordinates, blind hidden projector core acquisition from three disjoint full-rank anchor sets, and abstract partial-third exact rational Krylov completion. Actual N60 and abstract rank-two finite controls independently rerun, plus independent punctured Fourier matrix rank control (the full native Fourier carrier proof is separate and pending). Core quotient readout forms span the entire core: vanishing of every eliminated readout on a core vector would place that vector in the orthogonal residual space, so it is zero. All positive claims are measured/conditional, not a generic B2 fixed-gap or NP inclusion theorem. No new sampled raw high-girth stock.
