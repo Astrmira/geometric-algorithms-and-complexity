@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [主仓研究导读](README.md) · [B2 原有问题](frontiers.md#b2) · [证明笔记](../notes/dot-b2/README.md) · [复算](../experiments/b2_dot_20261227/README.md) · [批次目录](../experiments/b2_dot_20261227/batches.md) · [全量文件清单](b2-dot-manifest.tsv)
 
-本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 194 批次、2746 个批次文件（另有两份历史索引/说明），约 28.61 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
+本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 196 批次、2773 个批次文件（另有两份历史索引/说明），约 28.87 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
 **KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
@@ -203,3 +203,11 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - 在实际原生矩阵 A 的增广目标列 [A|1] 可核验为正则拟阵时，符号化 TU 的根回路最小 L1 验证给出奇校验最小重量精确 LP。严格非图拟阵 A 但增广正则的 N27/N81 短围长真载体，以及 A 正则但增广非正则的 K7 Fano 反例，均独立审计通过。未运行一般 TU 签名/LP 后端；有限控制验证给出的证书。[证明](../dot-research/np-bpp/2026-12-28T0220Z/proofs/c3-native-actual-augmented-target-regular-matroid-TU-rooted-circuit-LP-exact-odd-weight-split-apex-monodromy-highwidth-N27-N81-Fano-negative-proof-20261228.md)。
 - C7 已知 KKR 后端结合真 2SAT 区域的实际边界精确投影；满足 bijunctive Δ 的隐式成对关系恰可分解为强制位、隔离符号别名对、符号 AMO 团。完整审计、65808 个至4元非空关系全复算；实际 N108 巨区边界18、九个真蕴涵。无固定边界大小前提仅限已验分解，不是普适分解。[证明](../dot-research/np-bpp/2026-12-28T0220Z/proofs/B2-source-actual-bijunctive-delta-matroid-complete-signed-alias-isolation-AMO-clique-classification-implicit-pair-projection-no-boundary-cap-hybrid-KKR-giant-balanced-zone-proof-20261228.md)。
 - C4 已知 KKR 最小不一致标记，两辅助奇偶目标精确得到实际紧菜单不一致数，真局部松弛代价和斜率给物理修复上下界。独立66个控制/2750464 因子侧实际枚举零差，奇环 J=(2,1)；完整局部软代价域与可核验紧菜单为前提。Graph 实际低重量像空间的图商和线性余维受限界；无别名时余维线性，非普适压缩。NAV 阈值舍入对原始语义型端口恢复改进，尚无完整模式划分。C3 图读数亏格同调后端已独立审计通过。
+
+### 2026-12-28 02:30 UTC 增量
+
+- 原生 ranklight OR3 盲解析再接实际 grouped exact5 角色符号恢复、普通匹配+额外 Hall 匹配：固定实际 N19152 源9/15，全19152真物理行满足，W6384；原初匹配源缺陷3、额外匹配3纠正，独立复算。另一 N2856 原始 OR3 有效但不满足 grouped exact5，明确 UNKNOWN。仅实测结构类。[证明](../dot-research/np-bpp/2026-12-28T0230Z/proofs/B2-native-actual-ranklight-blind-OR3-to-grouped-exact5-scope-recognition-canonical-sign-restoration-matching-nonlinear-extra-backfill-N19152-exact-composition-proof-20261228.md)。
+- NAV 实际构造高围长 raw 的抗编辑 Gram SDP 模式聚类和物理重复频次解析、双向近似源 gap 保持，两部分独立证明审查 PASS；根另以72个有限投票控制、112128 forward 与15520 reverse赋值复算误差界。不是实际 raw SDP 实验或已解源。此前双球面守卫语义校正也经独立审计通过。[证明](../dot-research/np-bpp/2026-12-28T0225Z/proofs/B2-native-actual-raw-robust-adversarial-mode-cloud-SDP-unit-Gram-spreading-expander-Poincare-healthy-center-ball-clustering-frequency-source-incidence-parser-two-way-approximate-gap-decoding-proof-NAV-C7-20261228.md)。
+- C4 实际着色二部匹配的全简单环单色根转移强条件可经多项式 TU 认证，并利用已知 M-convex 性饱和，N135 高色秩26 真实正例；非一般低秩。C7 真成对投影结构删除 FPT 在 N117 边界21 区域一个根使两分支可分解。C3 实际同类型秩安全2/3/4 换边局部完备二分，阻塞常矩阵精确损失1，独立有限4165 S/394385 置换，非普适安全换边。Graph 全局付费第三选项奇偶商与实际合法修剪，非错误商不可达才是真精确 NO；受限带权 KEEP 原问题全局 YES 的 NP-hard 方法边界。NAV 真隔离守卫 pinned GF2 鲁棒定理不保证在任意噪声恢复图上求解。
+
+一般 NP⊆BPTIME(n^{O(log n)}) 与 NP⊆BPP 尚未证明。
