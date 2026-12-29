@@ -1,0 +1,3 @@
+# C6 local cap-ten eventual exact; C2 fat anchor triple conditional endpoint
+
+W10(k)=(36k−120−D[k mod14])/4 for every k≥522, D=(12,28,24,28,0,20,24,32,12,8,20,32,20,20). Fourteen even residues with exact pump closure and an operation producing every odd residue, not small k or 4D global. Root exact full semantic output equality. C2 all three paired-line products on same four anchors yield mean squared nearest-anchor radius ≤9B(D/g)^2(2r+1)M, g min triangle altitude; under M=Oγ fat anchor triangles give linear nets even with highly flattened tetrahedron. Full bare endpoint remains open. Root proofs reviewed, actual JS exact semantic equality.

@@ -1,0 +1,1060 @@
+[
+  {
+    "kind": "joined",
+    "d": 4,
+    "k": 252,
+    "left": {
+      "m": 3,
+      "p": 3,
+      "r": 4,
+      "cap": 0,
+      "path": [
+        {
+          "m": 3,
+          "n": 6,
+          "word": 273,
+          "mask": 238
+        },
+        {
+          "m": 6,
+          "n": 5,
+          "word": 1365,
+          "mask": 2015
+        },
+        {
+          "m": 5,
+          "n": 4,
+          "word": 341,
+          "mask": 180
+        }
+      ],
+      "pump": {
+        "i": 3,
+        "width": 4,
+        "state": 317,
+        "masks": [
+          87,
+          254,
+          169
+        ],
+        "step": 56
+      }
+    },
+    "right": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 7,
+      "cap": 31,
+      "bands": [
+        1023,
+        169,
+        983,
+        189,
+        1003,
+        686
+      ],
+      "transitionWord": 171,
+      "transitionMask": 219,
+      "pump": {
+        "i": 1,
+        "state": 781,
+        "masks": [
+          169,
+          983,
+          189,
+          1003,
+          149,
+          1023
+        ],
+        "step": 140
+      }
+    },
+    "perm": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "steps": [
+      56,
+      140
+    ]
+  },
+  {
+    "kind": "bridge",
+    "d": 7,
+    "k": 254,
+    "left": {
+      "width": 4,
+      "pole": 7,
+      "ring0": 10,
+      "rings": 1,
+      "cap": 7,
+      "bands": [],
+      "transitionWord": 149,
+      "transitionMask": 895,
+      "pump": null
+    },
+    "right": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 6,
+      "cap": 31,
+      "bands": [
+        1023,
+        682,
+        443,
+        747,
+        406
+      ],
+      "transitionWord": 341,
+      "transitionMask": 1790,
+      "pump": {
+        "i": 1,
+        "state": 781,
+        "masks": [
+          169,
+          983,
+          189,
+          1003,
+          149,
+          1023
+        ],
+        "step": 140
+      }
+    },
+    "centralWidth": 6,
+    "centralBands": [
+      1906,
+      3415
+    ],
+    "centralPump": {
+      "i": 1,
+      "state": 7818,
+      "masks": [
+        3415,
+        3070,
+        1705
+      ],
+      "step": 84
+    },
+    "perm": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "steps": [
+      140,
+      84
+    ]
+  },
+  {
+    "kind": "bridge",
+    "d": 0,
+    "k": 256,
+    "left": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 4,
+      "cap": 31,
+      "bands": [
+        1023,
+        682,
+        878
+      ],
+      "transitionWord": 171,
+      "transitionMask": 219,
+      "pump": null
+    },
+    "right": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 4,
+      "cap": 31,
+      "bands": [
+        1023,
+        682,
+        878
+      ],
+      "transitionWord": 171,
+      "transitionMask": 219,
+      "pump": {
+        "i": 1,
+        "state": 781,
+        "masks": [
+          169,
+          983,
+          189,
+          1003,
+          149,
+          1023
+        ],
+        "step": 140
+      }
+    },
+    "centralWidth": 4,
+    "centralBands": [
+      59,
+      115
+    ],
+    "centralPump": {
+      "i": 1,
+      "state": 412,
+      "masks": [
+        115,
+        183,
+        59
+      ],
+      "step": 56
+    },
+    "perm": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "steps": [
+      140,
+      56
+    ]
+  },
+  {
+    "kind": "joined",
+    "d": 6,
+    "k": 230,
+    "left": {
+      "m": 3,
+      "p": 3,
+      "r": 6,
+      "cap": 0,
+      "path": [
+        {
+          "m": 3,
+          "n": 4,
+          "word": 73,
+          "mask": 127
+        },
+        {
+          "m": 4,
+          "n": 5,
+          "word": 297,
+          "mask": 204
+        },
+        {
+          "m": 5,
+          "n": 6,
+          "word": 1362,
+          "mask": 2030
+        }
+      ],
+      "pump": {
+        "i": 3,
+        "width": 6,
+        "state": 4087,
+        "masks": [
+          2653,
+          1531,
+          4006
+        ],
+        "step": 84
+      }
+    },
+    "right": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 6,
+      "cap": 31,
+      "bands": [
+        1023,
+        682,
+        731,
+        750,
+        940
+      ],
+      "transitionWord": 341,
+      "transitionMask": 1646,
+      "pump": {
+        "i": 1,
+        "state": 781,
+        "masks": [
+          169,
+          983,
+          189,
+          1003,
+          149,
+          1023
+        ],
+        "step": 140
+      }
+    },
+    "perm": [
+      3,
+      2,
+      1,
+      0,
+      5,
+      4
+    ],
+    "steps": [
+      84,
+      140
+    ]
+  },
+  {
+    "kind": "bridge",
+    "d": 9,
+    "k": 232,
+    "left": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 9,
+      "rings": 3,
+      "cap": 31,
+      "bands": [
+        511,
+        938
+      ],
+      "transitionWord": 426,
+      "transitionMask": 438,
+      "pump": null
+    },
+    "right": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 4,
+      "cap": 31,
+      "bands": [
+        1023,
+        682,
+        878
+      ],
+      "transitionWord": 171,
+      "transitionMask": 219,
+      "pump": {
+        "i": 1,
+        "state": 781,
+        "masks": [
+          169,
+          983,
+          189,
+          1003,
+          149,
+          1023
+        ],
+        "step": 140
+      }
+    },
+    "centralWidth": 4,
+    "centralBands": [
+      59,
+      115
+    ],
+    "centralPump": {
+      "i": 1,
+      "state": 412,
+      "masks": [
+        115,
+        183,
+        59
+      ],
+      "step": 56
+    },
+    "perm": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "steps": [
+      140,
+      56
+    ]
+  },
+  {
+    "kind": "joined",
+    "d": 5,
+    "k": 262,
+    "left": {
+      "m": 3,
+      "p": 5,
+      "r": 10,
+      "cap": 3,
+      "path": [
+        {
+          "m": 3,
+          "n": 5,
+          "word": 148,
+          "mask": 127
+        },
+        {
+          "m": 5,
+          "n": 6,
+          "word": 1194,
+          "mask": 847
+        }
+      ],
+      "pump": {
+        "i": 2,
+        "width": 6,
+        "state": 11057,
+        "masks": [
+          1913,
+          3815,
+          2462
+        ],
+        "step": 84
+      }
+    },
+    "right": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 8,
+      "cap": 31,
+      "bands": [
+        1023,
+        169,
+        983,
+        189,
+        1003,
+        686,
+        876
+      ],
+      "transitionWord": 341,
+      "transitionMask": 1774,
+      "pump": {
+        "i": 1,
+        "state": 781,
+        "masks": [
+          169,
+          983,
+          189,
+          1003,
+          149,
+          1023
+        ],
+        "step": 140
+      }
+    },
+    "perm": [
+      2,
+      3,
+      4,
+      5,
+      0,
+      1
+    ],
+    "steps": [
+      84,
+      140
+    ]
+  },
+  {
+    "kind": "bridge",
+    "d": 8,
+    "k": 180,
+    "left": {
+      "width": 4,
+      "pole": 8,
+      "ring0": 10,
+      "rings": 1,
+      "cap": 15,
+      "bands": [],
+      "transitionWord": 85,
+      "transitionMask": 255,
+      "pump": null
+    },
+    "right": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 4,
+      "cap": 31,
+      "bands": [
+        1023,
+        682,
+        878
+      ],
+      "transitionWord": 171,
+      "transitionMask": 219,
+      "pump": {
+        "i": 1,
+        "state": 781,
+        "masks": [
+          169,
+          983,
+          189,
+          1003,
+          149,
+          1023
+        ],
+        "step": 140
+      }
+    },
+    "centralWidth": 4,
+    "centralBands": [
+      170,
+      91
+    ],
+    "centralPump": {
+      "i": 1,
+      "state": 312,
+      "masks": [
+        85,
+        255,
+        170
+      ],
+      "step": 56
+    },
+    "perm": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "steps": [
+      140,
+      56
+    ]
+  },
+  {
+    "kind": "joined",
+    "d": 4,
+    "k": 182,
+    "left": {
+      "m": 3,
+      "p": 3,
+      "r": 4,
+      "cap": 0,
+      "path": [
+        {
+          "m": 3,
+          "n": 6,
+          "word": 273,
+          "mask": 238
+        },
+        {
+          "m": 6,
+          "n": 5,
+          "word": 1365,
+          "mask": 2015
+        },
+        {
+          "m": 5,
+          "n": 4,
+          "word": 341,
+          "mask": 180
+        }
+      ],
+      "pump": {
+        "i": 3,
+        "width": 4,
+        "state": 317,
+        "masks": [
+          87,
+          254,
+          169
+        ],
+        "step": 56
+      }
+    },
+    "right": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 4,
+      "cap": 31,
+      "bands": [
+        1023,
+        682,
+        878
+      ],
+      "transitionWord": 171,
+      "transitionMask": 219,
+      "pump": {
+        "i": 1,
+        "state": 781,
+        "masks": [
+          169,
+          983,
+          189,
+          1003,
+          149,
+          1023
+        ],
+        "step": 140
+      }
+    },
+    "perm": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "steps": [
+      56,
+      140
+    ]
+  },
+  {
+    "kind": "bridge",
+    "d": 7,
+    "k": 324,
+    "left": {
+      "width": 4,
+      "pole": 7,
+      "ring0": 10,
+      "rings": 1,
+      "cap": 7,
+      "bands": [],
+      "transitionWord": 149,
+      "transitionMask": 895,
+      "pump": null
+    },
+    "right": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 9,
+      "cap": 31,
+      "bands": [
+        1023,
+        169,
+        983,
+        606,
+        1018,
+        683,
+        750,
+        844
+      ],
+      "transitionWord": 341,
+      "transitionMask": 1790,
+      "pump": {
+        "i": 1,
+        "state": 781,
+        "masks": [
+          169,
+          983,
+          189,
+          1003,
+          149,
+          1023
+        ],
+        "step": 140
+      }
+    },
+    "centralWidth": 6,
+    "centralBands": [
+      1906,
+      3415
+    ],
+    "centralPump": {
+      "i": 1,
+      "state": 7818,
+      "masks": [
+        3415,
+        3070,
+        1705
+      ],
+      "step": 84
+    },
+    "perm": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "steps": [
+      140,
+      84
+    ]
+  },
+  {
+    "kind": "bridge",
+    "d": 0,
+    "k": 298,
+    "left": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 4,
+      "cap": 31,
+      "bands": [
+        1023,
+        682,
+        878
+      ],
+      "transitionWord": 171,
+      "transitionMask": 219,
+      "pump": null
+    },
+    "right": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 5,
+      "cap": 31,
+      "bands": [
+        1023,
+        169,
+        983,
+        606
+      ],
+      "transitionWord": 171,
+      "transitionMask": 251,
+      "pump": {
+        "i": 1,
+        "state": 781,
+        "masks": [
+          169,
+          983,
+          189,
+          1003,
+          149,
+          1023
+        ],
+        "step": 140
+      }
+    },
+    "centralWidth": 4,
+    "centralBands": [
+      182,
+      187,
+      51
+    ],
+    "centralPump": {
+      "i": 1,
+      "state": 312,
+      "masks": [
+        85,
+        255,
+        170
+      ],
+      "step": 56
+    },
+    "perm": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "steps": [
+      140,
+      56
+    ]
+  },
+  {
+    "kind": "joined",
+    "d": 6,
+    "k": 300,
+    "left": {
+      "m": 3,
+      "p": 6,
+      "r": 10,
+      "cap": 7,
+      "path": [
+        {
+          "m": 3,
+          "n": 6,
+          "word": 292,
+          "mask": 219
+        },
+        {
+          "m": 6,
+          "n": 7,
+          "word": 4778,
+          "mask": 3567
+        },
+        {
+          "m": 7,
+          "n": 6,
+          "word": 5462,
+          "mask": 7478
+        }
+      ],
+      "pump": {
+        "i": 0,
+        "width": 3,
+        "state": 93,
+        "masks": [
+          63,
+          36
+        ],
+        "step": 28
+      }
+    },
+    "right": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 8,
+      "cap": 31,
+      "bands": [
+        1023,
+        682,
+        878,
+        954,
+        691,
+        239,
+        972
+      ],
+      "transitionWord": 341,
+      "transitionMask": 1726,
+      "pump": {
+        "i": 1,
+        "state": 781,
+        "masks": [
+          169,
+          983,
+          189,
+          1003,
+          149,
+          1023
+        ],
+        "step": 140
+      }
+    },
+    "perm": [
+      2,
+      3,
+      4,
+      5,
+      0,
+      1
+    ],
+    "steps": [
+      28,
+      140
+    ]
+  },
+  {
+    "kind": "bridge",
+    "d": 9,
+    "k": 246,
+    "left": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 9,
+      "rings": 2,
+      "cap": 31,
+      "bands": [
+        511
+      ],
+      "transitionWord": 171,
+      "transitionMask": 211,
+      "pump": null
+    },
+    "right": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 4,
+      "cap": 31,
+      "bands": [
+        1023,
+        682,
+        878
+      ],
+      "transitionWord": 171,
+      "transitionMask": 219,
+      "pump": {
+        "i": 1,
+        "state": 781,
+        "masks": [
+          169,
+          983,
+          189,
+          1003,
+          149,
+          1023
+        ],
+        "step": 140
+      }
+    },
+    "centralWidth": 4,
+    "centralBands": [
+      55,
+      117,
+      239,
+      154
+    ],
+    "centralPump": {
+      "i": 1,
+      "state": 437,
+      "masks": [
+        117,
+        239,
+        154
+      ],
+      "step": 56
+    },
+    "perm": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "steps": [
+      140,
+      56
+    ]
+  },
+  {
+    "kind": "joined",
+    "d": 5,
+    "k": 192,
+    "left": {
+      "m": 3,
+      "p": 5,
+      "r": 10,
+      "cap": 3,
+      "path": [
+        {
+          "m": 3,
+          "n": 5,
+          "word": 148,
+          "mask": 127
+        },
+        {
+          "m": 5,
+          "n": 6,
+          "word": 1194,
+          "mask": 847
+        }
+      ],
+      "pump": {
+        "i": 2,
+        "width": 6,
+        "state": 11057,
+        "masks": [
+          1913,
+          3815,
+          2462
+        ],
+        "step": 84
+      }
+    },
+    "right": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 5,
+      "cap": 31,
+      "bands": [
+        1023,
+        169,
+        1007,
+        684
+      ],
+      "transitionWord": 341,
+      "transitionMask": 1774,
+      "pump": {
+        "i": 1,
+        "state": 781,
+        "masks": [
+          169,
+          983,
+          189,
+          1003,
+          149,
+          1023
+        ],
+        "step": 140
+      }
+    },
+    "perm": [
+      2,
+      3,
+      4,
+      5,
+      0,
+      1
+    ],
+    "steps": [
+      84,
+      140
+    ]
+  },
+  {
+    "kind": "bridge",
+    "d": 8,
+    "k": 222,
+    "left": {
+      "width": 4,
+      "pole": 8,
+      "ring0": 10,
+      "rings": 2,
+      "cap": 15,
+      "bands": [
+        255
+      ],
+      "transitionWord": 85,
+      "transitionMask": 170,
+      "pump": null
+    },
+    "right": {
+      "width": 5,
+      "pole": 10,
+      "ring0": 10,
+      "rings": 5,
+      "cap": 31,
+      "bands": [
+        1023,
+        169,
+        983,
+        606
+      ],
+      "transitionWord": 171,
+      "transitionMask": 251,
+      "pump": {
+        "i": 1,
+        "state": 781,
+        "masks": [
+          169,
+          983,
+          189,
+          1003,
+          149,
+          1023
+        ],
+        "step": 140
+      }
+    },
+    "centralWidth": 4,
+    "centralBands": [
+      187,
+      51
+    ],
+    "centralPump": {
+      "i": 1,
+      "state": 286,
+      "masks": [
+        51,
+        119,
+        187
+      ],
+      "step": 56
+    },
+    "perm": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "steps": [
+      140,
+      56
+    ]
+  }
+]
