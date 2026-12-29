@@ -1,0 +1,3 @@
+# Independent root review
+
+Checked deletion recurrence from verified T1640Z and T1605Z: candidate L146 has single deletion >=7, pair >=13, total excess4, so prior guarded xyxy/prefix-cut argument remains necessary. Full independently executed Native Node search for n24..28 (same full controls and exact counts) matched n28 498,104,832 prefixes, deepest78, zero full words. Separately exact witness143 input full-axis Sturm rechecked 378 squarefree pairs,952 globally separated roots,3861 probe comparisons,25731 root-sector comparisons; exact integer margin 25085758450811134178463286314. Therefore 143<=M(28)<=lambda3(28)<=145; no 144 or 145 geometric attainment asserted.
