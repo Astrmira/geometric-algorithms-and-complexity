@@ -1,0 +1,9 @@
+python3 c4-robust-congruent-rotated-ellipses-aspect-phase-replay.py
+
+grid 6 x 6 line inventory 9 K 216 shrink_factor 2/3 angle_tan_cap 1 true per orientation 18 false per orientation 306 primal exact 324 dual exact 324
+grid 20 x 20 line inventory 100 K 3200 shrink_factor 1/2 angle_tan_cap 1/2 true per orientation 400 false per orientation 39600 primal exact 40000 dual exact 40000
+grid 14 x 14 line inventory 147 K 25088 shrink_factor 1/4 angle_tan_cap 1/8 true per orientation 294 false per orientation 28518 primal exact 28812 dual exact 28812
+grid 22 x 22 line inventory 605 K 185856 shrink_factor 1/3 angle_tan_cap 1/32 true per orientation 1210 false per orientation 291610 primal exact 292820 dual exact 292820
+Total actual strict primal/dual signs 361956 361956
+All exact angle-window congruent ellipse transfers passed.
+exit 0
