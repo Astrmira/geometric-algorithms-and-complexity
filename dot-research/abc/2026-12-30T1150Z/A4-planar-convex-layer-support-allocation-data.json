@@ -1,0 +1,955 @@
+{
+  "cycle": {
+    "banks": 810,
+    "quota": 8880,
+    "total": 2903160,
+    "maxMiss": 586
+  },
+  "allocation": {
+    "uniform": 410,
+    "weighted": 900,
+    "brute": 43380,
+    "two": [
+      {
+        "K": 3,
+        "upper": "9/4"
+      },
+      {
+        "K": 4,
+        "upper": "8/3"
+      },
+      {
+        "K": 5,
+        "upper": "5/2"
+      },
+      {
+        "K": 6,
+        "upper": "5/2"
+      },
+      {
+        "K": 7,
+        "upper": "7/3"
+      },
+      {
+        "K": 8,
+        "upper": "7/3"
+      },
+      {
+        "K": 9,
+        "upper": "9/4"
+      },
+      {
+        "K": 10,
+        "upper": "9/4"
+      },
+      {
+        "K": 11,
+        "upper": "11/5"
+      },
+      {
+        "K": 12,
+        "upper": "11/5"
+      },
+      {
+        "K": 13,
+        "upper": "13/6"
+      },
+      {
+        "K": 14,
+        "upper": "13/6"
+      },
+      {
+        "K": 15,
+        "upper": "15/7"
+      },
+      {
+        "K": 16,
+        "upper": "15/7"
+      },
+      {
+        "K": 17,
+        "upper": "17/8"
+      },
+      {
+        "K": 18,
+        "upper": "17/8"
+      },
+      {
+        "K": 19,
+        "upper": "19/9"
+      },
+      {
+        "K": 20,
+        "upper": "19/9"
+      },
+      {
+        "K": 21,
+        "upper": "21/10"
+      },
+      {
+        "K": 22,
+        "upper": "21/10"
+      },
+      {
+        "K": 23,
+        "upper": "23/11"
+      },
+      {
+        "K": 24,
+        "upper": "23/11"
+      },
+      {
+        "K": 25,
+        "upper": "25/12"
+      },
+      {
+        "K": 26,
+        "upper": "25/12"
+      },
+      {
+        "K": 27,
+        "upper": "27/13"
+      },
+      {
+        "K": 28,
+        "upper": "27/13"
+      },
+      {
+        "K": 29,
+        "upper": "29/14"
+      },
+      {
+        "K": 30,
+        "upper": "29/14"
+      }
+    ]
+  },
+  "geometry": {
+    "cases": [
+      {
+        "bank": 0,
+        "m": 2,
+        "K": 13,
+        "weights": [
+          172,
+          186
+        ],
+        "quotas": [
+          6,
+          6
+        ],
+        "upper": "179/3",
+        "actualRanges": 2372,
+        "misses": 223
+      },
+      {
+        "bank": 1,
+        "m": 3,
+        "K": 12,
+        "weights": [
+          216,
+          261,
+          164
+        ],
+        "quotas": [
+          4,
+          4,
+          3
+        ],
+        "upper": "2087/12",
+        "actualRanges": 3373,
+        "misses": 344
+      },
+      {
+        "bank": 2,
+        "m": 4,
+        "K": 8,
+        "weights": [
+          268,
+          149,
+          220,
+          142
+        ],
+        "quotas": [
+          3,
+          2,
+          2,
+          0
+        ],
+        "upper": "2495/6",
+        "actualRanges": 3246,
+        "misses": 522
+      },
+      {
+        "bank": 3,
+        "m": 5,
+        "K": 14,
+        "weights": [
+          125,
+          186,
+          212,
+          155,
+          212
+        ],
+        "quotas": [
+          2,
+          3,
+          3,
+          2,
+          3
+        ],
+        "upper": "1030/3",
+        "actualRanges": 4223,
+        "misses": 678
+      },
+      {
+        "bank": 4,
+        "m": 2,
+        "K": 11,
+        "weights": [
+          113,
+          258
+        ],
+        "quotas": [
+          4,
+          6
+        ],
+        "upper": "285/4",
+        "actualRanges": 1789,
+        "misses": 204
+      },
+      {
+        "bank": 5,
+        "m": 3,
+        "K": 12,
+        "weights": [
+          329,
+          172,
+          89
+        ],
+        "quotas": [
+          5,
+          3,
+          3
+        ],
+        "upper": "764/5",
+        "actualRanges": 2483,
+        "misses": 249
+      },
+      {
+        "bank": 6,
+        "m": 4,
+        "K": 12,
+        "weights": [
+          199,
+          135,
+          255,
+          100
+        ],
+        "quotas": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "upper": "739/3",
+        "actualRanges": 3243,
+        "misses": 299
+      },
+      {
+        "bank": 7,
+        "m": 5,
+        "K": 4,
+        "weights": [
+          290,
+          238,
+          90,
+          180,
+          91
+        ],
+        "quotas": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "upper": "2087/3",
+        "actualRanges": 4719,
+        "misses": 1761
+      },
+      {
+        "bank": 8,
+        "m": 2,
+        "K": 8,
+        "weights": [
+          210,
+          138
+        ],
+        "quotas": [
+          4,
+          3
+        ],
+        "upper": "197/2",
+        "actualRanges": 1780,
+        "misses": 214
+      },
+      {
+        "bank": 9,
+        "m": 3,
+        "K": 5,
+        "weights": [
+          174,
+          200,
+          109
+        ],
+        "quotas": [
+          2,
+          2,
+          0
+        ],
+        "upper": "296/1",
+        "actualRanges": 2575,
+        "misses": 678
+      },
+      {
+        "bank": 10,
+        "m": 4,
+        "K": 11,
+        "weights": [
+          44,
+          270,
+          188,
+          151
+        ],
+        "quotas": [
+          0,
+          4,
+          3,
+          3
+        ],
+        "upper": "449/2",
+        "actualRanges": 3246,
+        "misses": 556
+      },
+      {
+        "bank": 11,
+        "m": 5,
+        "K": 3,
+        "weights": [
+          210,
+          358,
+          265,
+          165,
+          93
+        ],
+        "quotas": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "upper": "912/1",
+        "actualRanges": 5130,
+        "misses": 1445
+      },
+      {
+        "bank": 12,
+        "m": 2,
+        "K": 12,
+        "weights": [
+          242,
+          183
+        ],
+        "quotas": [
+          6,
+          5
+        ],
+        "upper": "1154/15",
+        "actualRanges": 2081,
+        "misses": 155
+      },
+      {
+        "bank": 13,
+        "m": 3,
+        "K": 3,
+        "weights": [
+          334,
+          132,
+          121
+        ],
+        "quotas": [
+          2,
+          0,
+          0
+        ],
+        "upper": "420/1",
+        "actualRanges": 3072,
+        "misses": 863
+      },
+      {
+        "bank": 14,
+        "m": 4,
+        "K": 11,
+        "weights": [
+          262,
+          214,
+          141,
+          140
+        ],
+        "quotas": [
+          3,
+          3,
+          2,
+          2
+        ],
+        "upper": "1795/6",
+        "actualRanges": 3636,
+        "misses": 372
+      },
+      {
+        "bank": 15,
+        "m": 5,
+        "K": 6,
+        "weights": [
+          147,
+          246,
+          201,
+          144,
+          246
+        ],
+        "quotas": [
+          0,
+          2,
+          0,
+          0,
+          3
+        ],
+        "upper": "697/1",
+        "actualRanges": 4925,
+        "misses": 594
+      },
+      {
+        "bank": 16,
+        "m": 2,
+        "K": 3,
+        "weights": [
+          163,
+          369
+        ],
+        "quotas": [
+          0,
+          2
+        ],
+        "upper": "695/2",
+        "actualRanges": 2662,
+        "misses": 909
+      },
+      {
+        "bank": 17,
+        "m": 3,
+        "K": 4,
+        "weights": [
+          105,
+          201,
+          109
+        ],
+        "quotas": [
+          0,
+          3,
+          0
+        ],
+        "upper": "281/1",
+        "actualRanges": 2285,
+        "misses": 505
+      },
+      {
+        "bank": 18,
+        "m": 4,
+        "K": 3,
+        "weights": [
+          239,
+          224,
+          133,
+          140
+        ],
+        "quotas": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "upper": "1233/2",
+        "actualRanges": 3852,
+        "misses": 1229
+      },
+      {
+        "bank": 19,
+        "m": 5,
+        "K": 10,
+        "weights": [
+          299,
+          85,
+          173,
+          217,
+          148
+        ],
+        "quotas": [
+          3,
+          0,
+          2,
+          2,
+          2
+        ],
+        "upper": "1361/3",
+        "actualRanges": 4803,
+        "misses": 604
+      },
+      {
+        "bank": 20,
+        "m": 2,
+        "K": 7,
+        "weights": [
+          266,
+          172
+        ],
+        "quotas": [
+          3,
+          3
+        ],
+        "upper": "146/1",
+        "actualRanges": 2081,
+        "misses": 324
+      },
+      {
+        "bank": 21,
+        "m": 3,
+        "K": 9,
+        "weights": [
+          207,
+          261,
+          183
+        ],
+        "quotas": [
+          3,
+          3,
+          2
+        ],
+        "upper": "495/2",
+        "actualRanges": 2877,
+        "misses": 369
+      },
+      {
+        "bank": 22,
+        "m": 4,
+        "K": 14,
+        "weights": [
+          246,
+          140,
+          233,
+          247
+        ],
+        "quotas": [
+          3,
+          3,
+          3,
+          4
+        ],
+        "upper": "3217/12",
+        "actualRanges": 3954,
+        "misses": 293
+      },
+      {
+        "bank": 23,
+        "m": 5,
+        "K": 7,
+        "weights": [
+          294,
+          317,
+          146,
+          119,
+          185
+        ],
+        "quotas": [
+          3,
+          3,
+          0,
+          0,
+          0
+        ],
+        "upper": "1961/3",
+        "actualRanges": 4434,
+        "misses": 579
+      },
+      {
+        "bank": 24,
+        "m": 2,
+        "K": 10,
+        "weights": [
+          111,
+          190
+        ],
+        "quotas": [
+          4,
+          5
+        ],
+        "upper": "263/4",
+        "actualRanges": 1583,
+        "misses": 166
+      },
+      {
+        "bank": 25,
+        "m": 3,
+        "K": 4,
+        "weights": [
+          148,
+          250,
+          140
+        ],
+        "quotas": [
+          0,
+          3,
+          0
+        ],
+        "upper": "1114/3",
+        "actualRanges": 2882,
+        "misses": 599
+      },
+      {
+        "bank": 26,
+        "m": 4,
+        "K": 8,
+        "weights": [
+          186,
+          165,
+          139,
+          253
+        ],
+        "quotas": [
+          2,
+          2,
+          0,
+          3
+        ],
+        "upper": "2393/6",
+        "actualRanges": 3333,
+        "misses": 410
+      },
+      {
+        "bank": 27,
+        "m": 5,
+        "K": 4,
+        "weights": [
+          71,
+          193,
+          310,
+          145,
+          222
+        ],
+        "quotas": [
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        "upper": "2203/3",
+        "actualRanges": 4535,
+        "misses": 718
+      },
+      {
+        "bank": 28,
+        "m": 2,
+        "K": 10,
+        "weights": [
+          116,
+          100
+        ],
+        "quotas": [
+          5,
+          4
+        ],
+        "upper": "241/5",
+        "actualRanges": 1590,
+        "misses": 163
+      },
+      {
+        "bank": 29,
+        "m": 3,
+        "K": 13,
+        "weights": [
+          254,
+          172,
+          175
+        ],
+        "quotas": [
+          4,
+          4,
+          4
+        ],
+        "upper": "601/4",
+        "actualRanges": 2868,
+        "misses": 354
+      },
+      {
+        "bank": 30,
+        "m": 4,
+        "K": 5,
+        "weights": [
+          175,
+          218,
+          119,
+          143
+        ],
+        "quotas": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "upper": "917/2",
+        "actualRanges": 3657,
+        "misses": 695
+      },
+      {
+        "bank": 31,
+        "m": 5,
+        "K": 4,
+        "weights": [
+          140,
+          195,
+          209,
+          135,
+          66
+        ],
+        "quotas": [
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        "upper": "1817/3",
+        "actualRanges": 4035,
+        "misses": 928
+      },
+      {
+        "bank": 32,
+        "m": 2,
+        "K": 3,
+        "weights": [
+          158,
+          134
+        ],
+        "quotas": [
+          2,
+          0
+        ],
+        "upper": "213/1",
+        "actualRanges": 1494,
+        "misses": 559
+      },
+      {
+        "bank": 33,
+        "m": 3,
+        "K": 6,
+        "weights": [
+          81,
+          173,
+          204
+        ],
+        "quotas": [
+          0,
+          2,
+          3
+        ],
+        "upper": "471/2",
+        "actualRanges": 3077,
+        "misses": 610
+      },
+      {
+        "bank": 34,
+        "m": 4,
+        "K": 5,
+        "weights": [
+          189,
+          262,
+          141,
+          212
+        ],
+        "quotas": [
+          0,
+          2,
+          0,
+          2
+        ],
+        "upper": "567/1",
+        "actualRanges": 3748,
+        "misses": 735
+      },
+      {
+        "bank": 35,
+        "m": 5,
+        "K": 6,
+        "weights": [
+          156,
+          167,
+          156,
+          191,
+          143
+        ],
+        "quotas": [
+          0,
+          2,
+          0,
+          3,
+          0
+        ],
+        "upper": "3613/6",
+        "actualRanges": 4224,
+        "misses": 894
+      },
+      {
+        "bank": 36,
+        "m": 2,
+        "K": 15,
+        "weights": [
+          163,
+          127
+        ],
+        "quotas": [
+          7,
+          7
+        ],
+        "upper": "290/7",
+        "actualRanges": 1572,
+        "misses": 102
+      },
+      {
+        "bank": 37,
+        "m": 3,
+        "K": 6,
+        "weights": [
+          238,
+          237,
+          250
+        ],
+        "quotas": [
+          2,
+          0,
+          3
+        ],
+        "upper": "1318/3",
+        "actualRanges": 3765,
+        "misses": 537
+      },
+      {
+        "bank": 38,
+        "m": 4,
+        "K": 10,
+        "weights": [
+          172,
+          107,
+          151,
+          175
+        ],
+        "quotas": [
+          3,
+          0,
+          3,
+          3
+        ],
+        "upper": "273/1",
+        "actualRanges": 2866,
+        "misses": 225
+      },
+      {
+        "bank": 39,
+        "m": 5,
+        "K": 7,
+        "weights": [
+          136,
+          128,
+          205,
+          196,
+          111
+        ],
+        "quotas": [
+          2,
+          0,
+          2,
+          2,
+          0
+        ],
+        "upper": "1015/2",
+        "actualRanges": 4443,
+        "misses": 604
+      }
+    ],
+    "rangeChecks": 128513,
+    "missChecks": 22268,
+    "intervalChecks": 492258,
+    "robustChecks": 128513,
+    "robustMissChecks": 20410,
+    "containmentChecks": 4299500,
+    "interiorControl": {
+      "outerLayer": [
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          -6,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          -6,
+          0
+        ]
+      ],
+      "innerLayer": [
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          -3
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "globalInner": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}
