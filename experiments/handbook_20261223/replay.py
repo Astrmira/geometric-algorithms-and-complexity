@@ -190,7 +190,9 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "cramer_seeds_lagrange_isolation_and_tail_manifold",
          "rank_four_triple_interpolation_and_color_covers",
          "local_groups_transversals_and_two_sided_growth",
-         "ordered_piece_cuts_and_rational_resets")
+         "ordered_piece_cuts_and_rational_resets",
+         "dense_shifts_and_conditional_block_sums",
+         "four_position_moments_and_stability")
 
 
 def main():
