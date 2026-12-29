@@ -1,0 +1,54 @@
+{
+  "smallExhaustion": {
+    "4": {
+      "demandGraphs": 64,
+      "withRect": 10,
+      "threeOrMoreIncludedAsInfinity": {
+        "0": 1,
+        "1": 25,
+        "2": 38
+      },
+      "rawExactLabelledBanksOne": 81,
+      "rawExactLabelledBanksTwo": 33956
+    },
+    "5": {
+      "demandGraphs": 918,
+      "withRect": 370,
+      "threeOrMoreIncludedAsInfinity": {
+        "0": 1,
+        "1": 80,
+        "2": 660,
+        "Infinity": 177
+      },
+      "rawExactLabelledBanksOne": 243,
+      "rawExactLabelledBanksTwo": 258936
+    },
+    "6": {
+      "demandGraphs": 21856,
+      "withRect": 13872,
+      "threeOrMoreIncludedAsInfinity": {
+        "0": 1,
+        "1": 216,
+        "2": 6395,
+        "Infinity": 15244
+      },
+      "rawExactLabelledBanksOne": 729,
+      "rawExactLabelledBanksTwo": 2018324
+    }
+  },
+  "K4NoDirect": 2,
+  "partialSubdivisionK33": {
+    "old": 11,
+    "edges": 14,
+    "K22Rectangles": 1,
+    "allowDirect": 1,
+    "forbidDirect": 6,
+    "inputPlanar": false
+  },
+  "planarityControls": {
+    "K5": false,
+    "octahedron": true,
+    "onceSubdividedK33": false
+  },
+  "scope": "Exhaustion compares both algorithms at no-direct budget 0,1,2; Infinity in a histogram means not reached within that test budget, not nonrealizability."
+}
