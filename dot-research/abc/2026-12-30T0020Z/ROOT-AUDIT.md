@@ -1,0 +1,1 @@
+Root read exhaustive facet determination and independent primitive integer normal bound; native JS and Python oracle both exit0: 60879 full-dimensional,1321 no-simplex,12128 facets,3448832 submask tests,11819 literal two-vertex tests, max transversal exactly2 each qualifying n, ratio2/9. Fixed 16 cube vertices only.
