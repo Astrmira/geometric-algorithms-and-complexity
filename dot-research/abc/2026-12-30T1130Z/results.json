@@ -1,0 +1,88 @@
+{
+  "control": {
+    "nonIsolatedMixedZeroEquatorialSamples": 22,
+    "interpolationDetAbs": "236544/21125"
+  },
+  "banks": [
+    {
+      "H": 20,
+      "uniqueLabels": 10,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 120,
+      "anchorCopies": "2280513615",
+      "meanFloor1e6": "1142857",
+      "maxVolumeMinAltitude2OverS2Floor1e6": "444444",
+      "maxTiltResidualOverEGammaFloor1e6": "0",
+      "tests": 33,
+      "checks": {
+        "cramer": 70,
+        "reconstruct": 10,
+        "anchorTiltResidual": 10,
+        "pureResidual": 20,
+        "circleProjectionClass": 10,
+        "outerNear": 2,
+        "outsideLineDistance": 7,
+        "product": 14,
+        "doubleFlat": 14,
+        "largeBudget": 1,
+        "margin": 330
+      }
+    },
+    {
+      "H": 40,
+      "uniqueLabels": 10,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 120,
+      "anchorCopies": "2448682841642860841",
+      "meanFloor1e6": "1142857",
+      "maxVolumeMinAltitude2OverS2Floor1e6": "444444",
+      "maxTiltResidualOverEGammaFloor1e6": "0",
+      "tests": 33,
+      "checks": {
+        "cramer": 70,
+        "reconstruct": 10,
+        "anchorTiltResidual": 10,
+        "pureResidual": 20,
+        "circleProjectionClass": 10,
+        "outerNear": 2,
+        "outsideLineDistance": 7,
+        "product": 14,
+        "doubleFlat": 14,
+        "largeBudget": 1,
+        "margin": 330
+      }
+    }
+  ],
+  "totals": {
+    "uniqueLabels": 20,
+    "volumeChecks": 240,
+    "tests": 66,
+    "cramer": 140,
+    "reconstruct": 20,
+    "anchorTiltResidual": 20,
+    "pureResidual": 40,
+    "circleProjectionClass": 20,
+    "outerNear": 4,
+    "outsideLineDistance": 14,
+    "product": 28,
+    "doubleFlat": 28,
+    "largeBudget": 2,
+    "margin": 660
+  }
+}
