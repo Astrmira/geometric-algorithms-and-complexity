@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	69046a903933554c600db45bfba61e927d33276ca3af81835d56d12fbf4dc029	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	e577a7c26f60f6417dce25a075d5667cb550bc79eee1f2e06fa3dc0996478056	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1084,6 +1084,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	69
 2059	笔记	notes/2059_information_from_repeated_shifts_near_thirteen_eighths.md	逼近 $13/8$ 时反复抽平移能再读出多少记录信息	2058,1743	-	0deb294b6ab2835a9f185be1652ed4f726d22cf56f09d59f925262a694b38071	-	-
 2060	笔记	notes/2060_sharp_dense_shift_counts_with_reused_alphabets.md	原位与移后位共用值集时，接近全数平移的精确计数	690,2054,1743	-	4eb052937bb8afd1b2958cf5be1c5102fb9bbbfbe94758bfaa7182b6709a668a	-	-
 2061	笔记	notes/2061_choosing_the_length_of_mixed_resampling_blocks_by_entropy_growth.md	混合各列的重抽和，按熵增量选择长度	689,690,1710,2055,2056,2060	-	80c6bd92cbe7c59ada79daebead116915451422288ac2a33cefe384c0375d070	-	-
+2062	笔记	notes/2062_locally_rescaled_stars_and_short_ordered_readings.md	随观察区间重新定标，一块很短的邻接表也不能用少数实数读出	1652,1653,1892,1901,1854,1872,1894,2052,1882,1899,1900,1935,1933	-	911ad7736a6c313ad4d624753fea4e5f498e2451e919b88bad66db8b311238ff	-	-
+2063	笔记	notes/2063_short_rank_windows_and_polynomial_tests_at_local_precision.md	按邻居次序开的短窗口，任意固定元关系与交比只需局部精度	2062,1896,1901,1894	-	9a75655cf54c828201e25a3fdabeffd5f879c74946d602753d77d7a93fdf66f1	-	-
+2064	笔记	notes/2064_reconstructing_a_chain_from_consecutive_cross_ratios.md	从连续交比还原点列，误差的逐步放大只剩两端间距	2062,2063,1324,1894	-	531809ba5c6ae840ed322ca1276a877764664d231253fa8edf0e0694a37b502c	-	-
+2065	笔记	notes/2065_a_weighted_hardy_bound_for_the_feasibility_radius_of_cross_ratios.md	连续交比的可行半径等价于一维加权 Hardy 常数	2064,2063	-	192e30b8e6c12e047363a8a0d8408b670afb27a0e54f28c044b255fe4d9003f1	-	-
+2066	笔记	notes/2066_suffix_projectivities_and_the_condition_number_of_individual_gaps.md	改变一个交比时只移动后缀，逐间距稳定与有限可行的尺度不同	2064,2065	-	8821628d40e08a0630bd8c68c1388fa6ee39a6930b4c7f38b91db1ca150c44fc	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1473,4 +1478,6 @@ ordered_piece_cuts_and_rational_resets.py	复算	experiments/handbook_20261223/o
 dense_shifts_and_conditional_block_sums.py	复算	experiments/handbook_20261223/dense_shifts_and_conditional_block_sums.py	2054–2056 整数近似周期、满平移率的分位构造、条件卷积与任意固定系数	2054,2055,2056	-	b8e773801d2137e1e46d0f813ddf8ac8716db84399fd15990943265b3a38b53f	experiments/handbook_20261223/全量复算.txt#L1630-L1634	0f3fc88a3f5a92346e067feb4f5a66db46f310e6883f036572b3c1948f2f3efc
 four_position_moments_and_stability.py	复算	experiments/handbook_20261223/four_position_moments_and_stability.py	2057–2059 四列的十五组矩界与近等号关系，单次和多次抽样的信息差	2057,2058,2059	translation_moments_and_entropy_certificate.py	c61fd7a4be082ab9c843c721e06bedd44d648631aa1f3d8e2586c01c332a23f9	experiments/handbook_20261223/全量复算.txt#L1636-L1653	97d05b00ab3292bc6b8ca36ee48ae7d78d28ddc3e66c0de9cde7fbb254f01e00
 reused_alphabets_and_mixed_resampling.py	复算	experiments/handbook_20261223/reused_alphabets_and_mixed_resampling.py	2060–2061 共用值集时的稠密计数、混合重抽和长度选择	2060,2061	dense_shifts_and_conditional_block_sums.py	ec8c11c8e8a04f13b3d8c7d00e7fc7f7a88df55127ee999c384c66c5c58ef190	experiments/handbook_20261223/全量复算.txt#L1655-L1658	242921ae62682c1d2ef8a9ba6d7f14f704ba8e3a639d98accd0c3029d10fc3e2
+rescaled_stars_and_local_windows.py	复算	experiments/handbook_20261223/rescaled_stars_and_local_windows.py	2062–2063 局部横向和斜率格、连续分界、短窗口及交比的系数变换	2062,2063	-	bab6e953fc4a36e8bd483e911d2180bda7c1a8cbb157150ee10ae35910acec34	experiments/handbook_20261223/全量复算.txt#L1660-L1663	9d8d41a984db03aba5b2a423679d0ff4a132355955a2df19d0ba7fd72d29b8f9
+ordered_cross_ratios_hardy_and_gap_sensitivity.py	复算	experiments/handbook_20261223/ordered_cross_ratios_hardy_and_gap_sensitivity.py	2064–2066 交比的齐次还原、三对角矩阵的逆、可行半径和逐间距灵敏度	2064,2065,2066	-	29aabb6878cb8d9d43d4ee962ec6e5deb0eaa85cfd43ebfc86e80d88a18c0fed	experiments/handbook_20261223/全量复算.txt#L1665-L1667	bf4c98d2baa6b4896e6c59e203aa63ecbb29684cabc6f930ac02e73f58ec4cbe
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
