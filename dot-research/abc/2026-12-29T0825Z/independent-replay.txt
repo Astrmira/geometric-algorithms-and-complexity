@@ -1,0 +1,7 @@
+n 1 t=2^(-4) mass-before/ramp<=3*2^(-1) barycenter-gap<=3*2^(-1)+2^(-2)
+n 2 t=2^(-16) mass-before/ramp<=3*2^(-4) barycenter-gap<=3*2^(-4)+2^(-8)
+n 3 t=2^(-64) mass-before/ramp<=3*2^(-16) barycenter-gap<=3*2^(-16)+2^(-32)
+n 4 t=2^(-256) mass-before/ramp<=3*2^(-64) barycenter-gap<=3*2^(-64)+2^(-128)
+n 5 t=2^(-1024) mass-before/ramp<=3*2^(-256) barycenter-gap<=3*2^(-256)+2^(-512)
+n 6 t=2^(-4096) mass-before/ramp<=3*2^(-1024) barycenter-gap<=3*2^(-1024)+2^(-2048)
+verified good model at 16 squared dyadic pairs; bad model at 6 nested scales
