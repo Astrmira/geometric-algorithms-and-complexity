@@ -1,0 +1,75 @@
+{
+  "banks": [
+    {
+      "name": "three-dimensional anchor shape",
+      "exp": 6,
+      "points": 8,
+      "basis": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "volumeChecks": 70,
+      "cramer": 32,
+      "reconstruction": 8,
+      "quadratic": 8,
+      "affineFactorChecks": 32,
+      "planeChecks": 8,
+      "testCount": 1408,
+      "scoreChecks": 11264,
+      "marginChecks": 11264,
+      "gridChecks": 11264,
+      "meanFloor1e6": "1048721",
+      "maxPlaneErrorRatioFloor1e6": "3206",
+      "partSizes": [
+        4,
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "two nearly aligned coalescing pairs",
+      "exp": 12,
+      "points": 8,
+      "basis": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "volumeChecks": 70,
+      "cramer": 32,
+      "reconstruction": 8,
+      "quadratic": 8,
+      "affineFactorChecks": 32,
+      "planeChecks": 8,
+      "testCount": 1394,
+      "scoreChecks": 11152,
+      "marginChecks": 11152,
+      "gridChecks": 11152,
+      "meanFloor1e6": "1224433",
+      "maxPlaneErrorRatioFloor1e6": "18",
+      "partSizes": [
+        4,
+        0,
+        0,
+        4
+      ]
+    }
+  ],
+  "totals": {
+    "points": 16,
+    "volumeChecks": 140,
+    "cramer": 64,
+    "reconstruction": 16,
+    "quadratic": 16,
+    "affineFactorChecks": 64,
+    "planeChecks": 16,
+    "testCount": 2802,
+    "scoreChecks": 22416,
+    "marginChecks": 22416,
+    "gridChecks": 22416
+  }
+}
