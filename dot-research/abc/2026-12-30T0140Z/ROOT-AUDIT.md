@@ -1,0 +1,1 @@
+Root reviewed corrected w=S+O−2M on all three quadrangle types, long sum lower bounds and exact equations. Earlier T2155Z general upper17, T2245Z five-halves/28-11, T2350Z pure profile, T0125Z general m10 necessary profile, T0005Z pure16 unchanged; exact zero-old contribution is negative and strengthens capacity inequalities. Add-only correction; historical files unchanged.
