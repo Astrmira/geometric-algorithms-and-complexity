@@ -1,0 +1,164 @@
+{
+  "stocks": [
+    {
+      "H": 3,
+      "N": 70,
+      "B": 10,
+      "levels": 7,
+      "L": "8/1",
+      "s": "1/17592186044416",
+      "meanW": "1/64",
+      "gamma": "1/19807040628566084398385987584",
+      "physicalTenMeanRatioFloor20": 1,
+      "pureTLowerRatio": 1024,
+      "withinFiberGapOverEta": 16,
+      "uniqueQueries": 73,
+      "types": {
+        "parabolic": 48,
+        "direct": 25
+      },
+      "nets": [
+        {
+          "R": 2,
+          "heavy": 39,
+          "baseCost": 2,
+          "liftCost": 4
+        },
+        {
+          "R": 4,
+          "heavy": 56,
+          "baseCost": 3,
+          "liftCost": 6
+        },
+        {
+          "R": 8,
+          "heavy": 68,
+          "baseCost": 5,
+          "liftCost": 10
+        },
+        {
+          "R": 12,
+          "heavy": 68,
+          "baseCost": 5,
+          "liftCost": 10
+        },
+        {
+          "R": 24,
+          "heavy": 73,
+          "baseCost": 7,
+          "liftCost": 14
+        }
+      ]
+    },
+    {
+      "H": 5,
+      "N": 110,
+      "B": 10,
+      "levels": 11,
+      "L": "32/1",
+      "s": "1/1152921504606846976",
+      "meanW": "1/64",
+      "gamma": "1/85070591730234615865843651857942052864",
+      "physicalTenMeanRatioFloor20": 1,
+      "pureTLowerRatio": 16384,
+      "withinFiberGapOverEta": 64,
+      "uniqueQueries": 75,
+      "types": {
+        "parabolic": 48,
+        "direct": 27
+      },
+      "nets": [
+        {
+          "R": 2,
+          "heavy": 40,
+          "baseCost": 2,
+          "liftCost": 4
+        },
+        {
+          "R": 4,
+          "heavy": 57,
+          "baseCost": 3,
+          "liftCost": 6
+        },
+        {
+          "R": 8,
+          "heavy": 69,
+          "baseCost": 5,
+          "liftCost": 10
+        },
+        {
+          "R": 12,
+          "heavy": 69,
+          "baseCost": 5,
+          "liftCost": 10
+        },
+        {
+          "R": 24,
+          "heavy": 74,
+          "baseCost": 7,
+          "liftCost": 14
+        }
+      ]
+    },
+    {
+      "H": 8,
+      "N": 170,
+      "B": 10,
+      "levels": 17,
+      "L": "256/1",
+      "s": "1/19342813113834066795298816",
+      "meanW": "1/64",
+      "gamma": "1/23945242826029513411849172299223580994042798784118784",
+      "physicalTenMeanRatioFloor20": 1,
+      "pureTLowerRatio": 1048576,
+      "withinFiberGapOverEta": 512,
+      "uniqueQueries": 81,
+      "types": {
+        "parabolic": 48,
+        "direct": 33
+      },
+      "nets": [
+        {
+          "R": 2,
+          "heavy": 43,
+          "baseCost": 2,
+          "liftCost": 4
+        },
+        {
+          "R": 4,
+          "heavy": 60,
+          "baseCost": 3,
+          "liftCost": 6
+        },
+        {
+          "R": 8,
+          "heavy": 72,
+          "baseCost": 5,
+          "liftCost": 10
+        },
+        {
+          "R": 12,
+          "heavy": 72,
+          "baseCost": 5,
+          "liftCost": 10
+        },
+        {
+          "R": 24,
+          "heavy": 77,
+          "baseCost": 7,
+          "liftCost": 14
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "physicalLower": 26990,
+    "physicalUpper": 27130,
+    "marginLower": 26990,
+    "marginUpper": 27130,
+    "extreme": 13215,
+    "pureResidual": 1029,
+    "net": 937,
+    "mean": 350
+  }
+}
