@@ -1,0 +1,1 @@
+Root reviewed five-wall simplex localization, invertible actual feature transfer and primitive-direction energy bound; native Fraction replay exit0 on K1..5 n15..71, separated interval counts1/8/26/54/104; actual sign/center checks all pass. Omega(n²) complete trace palette, not hitting/net size, nor arbitrary metric rotation.
