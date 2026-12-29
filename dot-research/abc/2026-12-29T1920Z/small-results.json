@@ -1,0 +1,337 @@
+{
+  "sphere": [
+    {
+      "key": "event-inside-0",
+      "n": 8,
+      "inside": [],
+      "circuitDiff": [
+        {
+          "Q": 31,
+          "forbid": 3,
+          "block": 28
+        }
+      ],
+      "added": [
+        3
+      ],
+      "removed": [
+        28
+      ],
+      "exactTracesBefore": 163,
+      "exactTracesAfter": 163,
+      "safe5Before": 0,
+      "safe5After": 0,
+      "newSafe5": [],
+      "removedSafe5": [],
+      "powers": 560
+    },
+    {
+      "key": "event-inside-1",
+      "n": 9,
+      "inside": [
+        5
+      ],
+      "circuitDiff": [
+        {
+          "Q": 31,
+          "forbid": 3,
+          "block": 28
+        }
+      ],
+      "added": [
+        35
+      ],
+      "removed": [
+        60
+      ],
+      "exactTracesBefore": 256,
+      "exactTracesAfter": 256,
+      "safe5Before": 0,
+      "safe5After": 0,
+      "newSafe5": [],
+      "removedSafe5": [],
+      "powers": 1260
+    },
+    {
+      "key": "event-inside-2",
+      "n": 10,
+      "inside": [
+        5,
+        6
+      ],
+      "circuitDiff": [
+        {
+          "Q": 31,
+          "forbid": 3,
+          "block": 28
+        }
+      ],
+      "added": [
+        99
+      ],
+      "removed": [
+        124
+      ],
+      "exactTracesBefore": 386,
+      "exactTracesAfter": 386,
+      "safe5Before": 0,
+      "safe5After": 0,
+      "newSafe5": [],
+      "removedSafe5": [],
+      "powers": 2520
+    },
+    {
+      "key": "event-inside-3",
+      "n": 11,
+      "inside": [
+        5,
+        6,
+        7
+      ],
+      "circuitDiff": [
+        {
+          "Q": 31,
+          "forbid": 3,
+          "block": 28
+        }
+      ],
+      "added": [
+        227
+      ],
+      "removed": [
+        252
+      ],
+      "exactTracesBefore": 562,
+      "exactTracesAfter": 562,
+      "safe5Before": 0,
+      "safe5After": 0,
+      "newSafe5": [],
+      "removedSafe5": [],
+      "powers": 4620
+    }
+  ],
+  "sphereIsolation": [
+    {
+      "key": "event-inside-0",
+      "orientPolynomials": 70,
+      "liftPolynomials": 56,
+      "eventCoeff": [
+        "2560000000000",
+        "51200000000000000",
+        "0"
+      ],
+      "inside": []
+    },
+    {
+      "key": "event-inside-1",
+      "orientPolynomials": 126,
+      "liftPolynomials": 126,
+      "eventCoeff": [
+        "2560000000000",
+        "51200000000000000",
+        "0"
+      ],
+      "inside": [
+        5
+      ]
+    },
+    {
+      "key": "event-inside-2",
+      "orientPolynomials": 210,
+      "liftPolynomials": 252,
+      "eventCoeff": [
+        "2560000000000",
+        "51200000000000000",
+        "0"
+      ],
+      "inside": [
+        5,
+        6
+      ]
+    },
+    {
+      "key": "event-inside-3",
+      "orientPolynomials": 330,
+      "liftPolynomials": 462,
+      "eventCoeff": [
+        "2560000000000",
+        "51200000000000000",
+        "0"
+      ],
+      "inside": [
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "plane": [
+    {
+      "key": "pair-empty-side",
+      "n": 7,
+      "S": 5,
+      "positive": 112,
+      "negative": 0,
+      "changedCircuits": 3,
+      "added": [
+        5
+      ],
+      "removed": [
+        117
+      ],
+      "traceCount": 99,
+      "safe5Before": 0,
+      "safe5After": 0,
+      "newSafe5": [],
+      "removedSafe5": [],
+      "power": 210
+    },
+    {
+      "key": "pair-singleton-side",
+      "n": 8,
+      "S": 5,
+      "positive": 16,
+      "negative": 224,
+      "changedCircuits": 4,
+      "added": [
+        229
+      ],
+      "removed": [
+        21
+      ],
+      "traceCount": 163,
+      "safe5Before": 0,
+      "safe5After": 0,
+      "newSafe5": [],
+      "removedSafe5": [],
+      "power": 560
+    },
+    {
+      "key": "pair-two-each",
+      "n": 8,
+      "S": 5,
+      "positive": 48,
+      "negative": 192,
+      "changedCircuits": 4,
+      "added": [
+        197
+      ],
+      "removed": [
+        53
+      ],
+      "traceCount": 163,
+      "safe5Before": 0,
+      "safe5After": 0,
+      "newSafe5": [],
+      "removedSafe5": [],
+      "power": 560
+    },
+    {
+      "key": "triple-empty-side",
+      "n": 7,
+      "S": 14,
+      "positive": 112,
+      "negative": 0,
+      "changedCircuits": 3,
+      "added": [
+        126
+      ],
+      "removed": [
+        14
+      ],
+      "traceCount": 99,
+      "safe5Before": 0,
+      "safe5After": 0,
+      "newSafe5": [],
+      "removedSafe5": [],
+      "power": 210
+    },
+    {
+      "key": "triple-both-sides",
+      "n": 8,
+      "S": 14,
+      "positive": 16,
+      "negative": 224,
+      "changedCircuits": 4,
+      "added": [
+        30
+      ],
+      "removed": [
+        238
+      ],
+      "traceCount": 163,
+      "safe5Before": 0,
+      "safe5After": 0,
+      "newSafe5": [],
+      "removedSafe5": [],
+      "power": 560
+    }
+  ],
+  "planeIsolation": [
+    {
+      "key": "pair-empty-side",
+      "orientPolynomials": 35,
+      "liftPolynomials": 21,
+      "eventSlope": "-200000000",
+      "planeCircuit": [
+        "200000000",
+        "-240000000",
+        "200000000",
+        "-160000000"
+      ],
+      "planeMoment": "1600000000000000"
+    },
+    {
+      "key": "pair-singleton-side",
+      "orientPolynomials": 70,
+      "liftPolynomials": 56,
+      "eventSlope": "-200000000",
+      "planeCircuit": [
+        "200000000",
+        "-240000000",
+        "200000000",
+        "-160000000"
+      ],
+      "planeMoment": "1600000000000000"
+    },
+    {
+      "key": "pair-two-each",
+      "orientPolynomials": 70,
+      "liftPolynomials": 56,
+      "eventSlope": "-200000000",
+      "planeCircuit": [
+        "200000000",
+        "-240000000",
+        "200000000",
+        "-160000000"
+      ],
+      "planeMoment": "1600000000000000"
+    },
+    {
+      "key": "triple-empty-side",
+      "orientPolynomials": 35,
+      "liftPolynomials": 21,
+      "eventSlope": "-256000000",
+      "planeCircuit": [
+        "256000000",
+        "-96048000",
+        "-80088000",
+        "-79864000"
+      ],
+      "planeMoment": "-25599985152000000"
+    },
+    {
+      "key": "triple-both-sides",
+      "orientPolynomials": 70,
+      "liftPolynomials": 56,
+      "eventSlope": "-256000000",
+      "planeCircuit": [
+        "256000000",
+        "-96048000",
+        "-80088000",
+        "-79864000"
+      ],
+      "planeMoment": "-25599985152000000"
+    }
+  ]
+}
