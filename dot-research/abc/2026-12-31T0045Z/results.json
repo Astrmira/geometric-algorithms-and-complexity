@@ -1,0 +1,68 @@
+{
+  "negative": {
+    "n": 15,
+    "n1": 14,
+    "piece1Edges": 18,
+    "piece2Edges": 2,
+    "squares": 0,
+    "piece1PlaneChecks": 153,
+    "combinedK5Edges": 10
+  },
+  "positive": {
+    "n": 22,
+    "n1": 20,
+    "piece1PlaneChecks": 276,
+    "globalDemandEdges": 27,
+    "squares": 1,
+    "globalPairOpt": 1,
+    "globalDrawChecks": 378,
+    "combinedK5Edges": 10
+  },
+  "crossed": [
+    {
+      "r": 2,
+      "n": 4,
+      "crossedSquares": 1,
+      "localSharedCopyOpt": 2,
+      "actualGlobalOpt": 1
+    },
+    {
+      "r": 3,
+      "n": 5,
+      "crossedSquares": 3,
+      "localSharedCopyOpt": 2,
+      "actualGlobalOpt": 1
+    },
+    {
+      "r": 4,
+      "n": 6,
+      "crossedSquares": 6,
+      "localSharedCopyOpt": 2,
+      "actualGlobalOpt": 1
+    },
+    {
+      "r": 5,
+      "n": 7,
+      "crossedSquares": 10,
+      "localSharedCopyOpt": 2,
+      "actualGlobalOpt": 1
+    },
+    {
+      "r": 8,
+      "n": 10,
+      "crossedSquares": 28,
+      "localSharedCopyOpt": 2,
+      "actualGlobalOpt": 1
+    }
+  ],
+  "random": {
+    "stocks": 160,
+    "localChoices": 17104,
+    "masks": 1241856,
+    "old": 1714,
+    "demand": 2034,
+    "physical": 3176,
+    "cores": 51,
+    "copies": 575
+  }
+}
