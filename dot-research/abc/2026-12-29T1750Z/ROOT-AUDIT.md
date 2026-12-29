@@ -1,0 +1,3 @@
+# Root exact replay
+
+Pinned seven-point source, original projection cases and row templates validated. Recomputed outward rational h and hpair via alternating arctangent and certified Machin lower bound. Native Python replay exit 0: all 4 class 3/4 cases, 156 positive integer terms; each exact combined row has only nonnegative coefficients and strictly positive constant. Independent full eight-deletion atlas replay exit 0: 149520 signed labeled seven codes, 6720 fixed-six patterns, 140 extensions, 124 bipartite, 7 relabel/reflection classes; class3/4 hit every deck (including reflections). These are necessary orientation types only. Combined results prove no strict K8 for g<=19/5; actual g=40 witness gives g8*<40. Larger ratio not yet certified by this packet.
