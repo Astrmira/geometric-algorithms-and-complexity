@@ -1,0 +1,1 @@
+Root read convex edge feasibility and crossing matching and DAG proof. Native Python reproduced all seven class counts and actual rational g<40 path, 30 walls, 11 flips, 19 internal unmatched roots and 6 common edges. No generic geometric topological order assumed metric realizable.
