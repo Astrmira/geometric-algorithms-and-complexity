@@ -1,0 +1,7 @@
+# Eight-site two-metric clique improved strict upper bound
+
+The same eight-site clique regime from the earlier strict g<40 witness can be realized at G=19901/500=39.802. Integer stock:
+[[-113282224,2000000000],[-604399195,518132519],[-147215600,421865435],[1955653045,606165410],[-272433342,-193925224],[-845566823,158284493],[-80646699,-2000000000],[-1715762869,552216277]].
+Take Q_low=diag(1,500/19901), Q_high=diag(1,19901/500). Their horizontal-to-vertical axis-ratio quotient is G, since ratios are sqrt(rho).
+For each pair, parameterize the metric-center coordinate z=Q c on its perpendicular equal-power line: z0=Q(p_i+p_j)/2, z=z0+t v with v perpendicular to p_j−p_i. Strict exclusion of all other points is a finite interval of rational inequalities in t. When nonempty, choose its midpoint or an arbitrary rational point in an unbounded interval. This constructs actual positive-radius strict empty ellipses, with both endpoints on the boundary and all six other sites strictly outside. A sufficiently tiny radius increase gives the strict pair trace. The independent Fraction replay returns 17 edges in each endpoint metric and union 28; all triple determinants nonzero and power margins positive. Strictness of the finitely many witnesses implies the same pair family survives a small decrease of G, so g_8<19901/500. This is a verified incremental upper bound, not an assertion of optimality. Existing global lower 17/2 remains.
+
