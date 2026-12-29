@@ -1,0 +1,3 @@
+# Independent verification
+
+Reviewed exact finite positive radial physicalization and actual convex/noncyclic check, true pair/triple and blocker catalogue and independent Helly/Cramer contact methods. Native BigInt Node replay exited 0 and complete JSON matched. Literal n15 stock 97 pairs/177 triples/8 missing all strong, n12 stock 54 pairs/108 triples/12 missing 9 strong; net excess 8 above (n−2)^2 both. All stated figures for chosen actual integer coordinates, not abstract weight-only geometry; no claim of superlinear excess or exceeding cyclic upper generally, no global H16 closure, source search event inventory not independently re-enumerated by this certificate.
