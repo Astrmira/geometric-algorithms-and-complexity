@@ -1,0 +1,619 @@
+[
+  {
+    "residue": 0,
+    "k": 128,
+    "pole": 5,
+    "ring0": 7,
+    "delete": false,
+    "rings4": 5,
+    "rings5": 5,
+    "leftCap": 1,
+    "rightCap": 6,
+    "leftBands": [
+      84,
+      128,
+      4,
+      72
+    ],
+    "rightBands": [
+      324,
+      520,
+      32,
+      642
+    ],
+    "transition": 0,
+    "pump4": {
+      "i": 1,
+      "state": 1,
+      "masks": [
+        128,
+        4,
+        72
+      ]
+    },
+    "pump5": {
+      "i": 1,
+      "state": 17,
+      "masks": [
+        520,
+        32,
+        258,
+        16,
+        65,
+        132
+      ]
+    },
+    "loss": 8
+  },
+  {
+    "residue": 1,
+    "k": 81,
+    "pole": 8,
+    "ring0": 7,
+    "delete": true,
+    "rings4": 3,
+    "rings5": 3,
+    "leftCap": 15,
+    "rightCap": 12,
+    "leftBands": [
+      0,
+      68
+    ],
+    "rightBands": [
+      320,
+      522
+    ],
+    "transition": 8,
+    "pump4": {
+      "i": 1,
+      "state": 85,
+      "masks": [
+        17,
+        34,
+        0
+      ]
+    },
+    "pump5": {
+      "i": 1,
+      "state": 21,
+      "masks": [
+        9,
+        64,
+        137,
+        0,
+        73,
+        128
+      ]
+    },
+    "loss": 11
+  },
+  {
+    "residue": 2,
+    "k": 130,
+    "pole": 4,
+    "ring0": 7,
+    "delete": false,
+    "rings4": 4,
+    "rings5": 6,
+    "leftCap": 0,
+    "rightCap": 9,
+    "leftBands": [
+      85,
+      0,
+      68
+    ],
+    "rightBands": [
+      320,
+      9,
+      64,
+      260,
+      552
+    ],
+    "transition": 8,
+    "pump4": {
+      "i": 1,
+      "state": 0,
+      "masks": [
+        0,
+        17,
+        34
+      ]
+    },
+    "pump5": {
+      "i": 1,
+      "state": 21,
+      "masks": [
+        9,
+        64,
+        137,
+        0,
+        73,
+        128
+      ]
+    },
+    "loss": 6
+  },
+  {
+    "residue": 3,
+    "k": 131,
+    "pole": 6,
+    "ring0": 8,
+    "delete": true,
+    "rings4": 4,
+    "rings5": 6,
+    "leftCap": 10,
+    "rightCap": 9,
+    "leftBands": [
+      73,
+      0,
+      68
+    ],
+    "rightBands": [
+      320,
+      9,
+      64,
+      260,
+      552
+    ],
+    "transition": 8,
+    "pump4": {
+      "i": 1,
+      "state": 0,
+      "masks": [
+        0,
+        17,
+        34
+      ]
+    },
+    "pump5": {
+      "i": 1,
+      "state": 21,
+      "masks": [
+        9,
+        64,
+        137,
+        0,
+        73,
+        128
+      ]
+    },
+    "loss": 13
+  },
+  {
+    "residue": 4,
+    "k": 116,
+    "pole": 7,
+    "ring0": 7,
+    "delete": false,
+    "rings4": 5,
+    "rings5": 4,
+    "leftCap": 7,
+    "rightCap": 24,
+    "leftBands": [
+      64,
+      132,
+      8,
+      64
+    ],
+    "rightBands": [
+      328,
+      512,
+      42
+    ],
+    "transition": 4,
+    "pump4": {
+      "i": 1,
+      "state": 21,
+      "masks": [
+        132,
+        8,
+        64
+      ]
+    },
+    "pump5": {
+      "i": 1,
+      "state": 1,
+      "masks": [
+        512,
+        18,
+        64,
+        137,
+        0,
+        292
+      ]
+    },
+    "loss": 0
+  },
+  {
+    "residue": 6,
+    "k": 102,
+    "pole": 6,
+    "ring0": 7,
+    "delete": false,
+    "rings4": 5,
+    "rings5": 3,
+    "leftCap": 10,
+    "rightCap": 12,
+    "leftBands": [
+      17,
+      34,
+      0,
+      68
+    ],
+    "rightBands": [
+      320,
+      522
+    ],
+    "transition": 8,
+    "pump4": {
+      "i": 1,
+      "state": 68,
+      "masks": [
+        34,
+        0,
+        17
+      ]
+    },
+    "pump5": {
+      "i": 1,
+      "state": 21,
+      "masks": [
+        9,
+        64,
+        137,
+        0,
+        73,
+        128
+      ]
+    },
+    "loss": 6
+  },
+  {
+    "residue": 7,
+    "k": 119,
+    "pole": 8,
+    "ring0": 8,
+    "delete": true,
+    "rings4": 4,
+    "rings5": 5,
+    "leftCap": 15,
+    "rightCap": 6,
+    "leftBands": [
+      128,
+      4,
+      72
+    ],
+    "rightBands": [
+      324,
+      520,
+      32,
+      642
+    ],
+    "transition": 0,
+    "pump4": {
+      "i": 1,
+      "state": 20,
+      "masks": [
+        4,
+        72,
+        128
+      ]
+    },
+    "pump5": {
+      "i": 1,
+      "state": 17,
+      "masks": [
+        520,
+        32,
+        258,
+        16,
+        65,
+        132
+      ]
+    },
+    "loss": 5
+  },
+  {
+    "residue": 8,
+    "k": 104,
+    "pole": 5,
+    "ring0": 7,
+    "delete": false,
+    "rings4": 4,
+    "rings5": 4,
+    "leftCap": 4,
+    "rightCap": 24,
+    "leftBands": [
+      69,
+      8,
+      64
+    ],
+    "rightBands": [
+      328,
+      512,
+      42
+    ],
+    "transition": 4,
+    "pump4": {
+      "i": 1,
+      "state": 16,
+      "masks": [
+        8,
+        64,
+        132
+      ]
+    },
+    "pump5": {
+      "i": 1,
+      "state": 1,
+      "masks": [
+        512,
+        18,
+        64,
+        137,
+        0,
+        292
+      ]
+    },
+    "loss": 8
+  },
+  {
+    "residue": 9,
+    "k": 89,
+    "pole": 4,
+    "ring0": 7,
+    "delete": true,
+    "rings4": 4,
+    "rings5": 3,
+    "leftCap": 0,
+    "rightCap": 12,
+    "leftBands": [
+      85,
+      0,
+      68
+    ],
+    "rightBands": [
+      320,
+      522
+    ],
+    "transition": 8,
+    "pump4": {
+      "i": 1,
+      "state": 0,
+      "masks": [
+        0,
+        17,
+        34
+      ]
+    },
+    "pump5": {
+      "i": 1,
+      "state": 21,
+      "masks": [
+        9,
+        64,
+        137,
+        0,
+        73,
+        128
+      ]
+    },
+    "loss": 11
+  },
+  {
+    "residue": 10,
+    "k": 90,
+    "pole": 4,
+    "ring0": 7,
+    "delete": false,
+    "rings4": 4,
+    "rings5": 3,
+    "leftCap": 0,
+    "rightCap": 12,
+    "leftBands": [
+      85,
+      0,
+      68
+    ],
+    "rightBands": [
+      320,
+      522
+    ],
+    "transition": 8,
+    "pump4": {
+      "i": 1,
+      "state": 0,
+      "masks": [
+        0,
+        17,
+        34
+      ]
+    },
+    "pump5": {
+      "i": 1,
+      "state": 21,
+      "masks": [
+        9,
+        64,
+        137,
+        0,
+        73,
+        128
+      ]
+    },
+    "loss": 6
+  },
+  {
+    "residue": 11,
+    "k": 91,
+    "pole": 6,
+    "ring0": 8,
+    "delete": true,
+    "rings4": 4,
+    "rings5": 3,
+    "leftCap": 10,
+    "rightCap": 12,
+    "leftBands": [
+      73,
+      0,
+      68
+    ],
+    "rightBands": [
+      320,
+      522
+    ],
+    "transition": 8,
+    "pump4": {
+      "i": 1,
+      "state": 0,
+      "masks": [
+        0,
+        17,
+        34
+      ]
+    },
+    "pump5": {
+      "i": 1,
+      "state": 21,
+      "masks": [
+        9,
+        64,
+        137,
+        0,
+        73,
+        128
+      ]
+    },
+    "loss": 13
+  },
+  {
+    "residue": 12,
+    "k": 108,
+    "pole": 7,
+    "ring0": 7,
+    "delete": false,
+    "rings4": 3,
+    "rings5": 5,
+    "leftCap": 13,
+    "rightCap": 6,
+    "leftBands": [
+      4,
+      72
+    ],
+    "rightBands": [
+      324,
+      520,
+      32,
+      642
+    ],
+    "transition": 0,
+    "pump4": {
+      "i": 1,
+      "state": 81,
+      "masks": [
+        72,
+        128,
+        4
+      ]
+    },
+    "pump5": {
+      "i": 1,
+      "state": 17,
+      "masks": [
+        520,
+        32,
+        258,
+        16,
+        65,
+        132
+      ]
+    },
+    "loss": 0
+  },
+  {
+    "residue": 14,
+    "k": 94,
+    "pole": 6,
+    "ring0": 7,
+    "delete": false,
+    "rings4": 3,
+    "rings5": 4,
+    "leftCap": 9,
+    "rightCap": 24,
+    "leftBands": [
+      20,
+      64
+    ],
+    "rightBands": [
+      328,
+      512,
+      42
+    ],
+    "transition": 4,
+    "pump4": {
+      "i": 1,
+      "state": 65,
+      "masks": [
+        64,
+        132,
+        8
+      ]
+    },
+    "pump5": {
+      "i": 1,
+      "state": 1,
+      "masks": [
+        512,
+        18,
+        64,
+        137,
+        0,
+        292
+      ]
+    },
+    "loss": 6
+  },
+  {
+    "residue": 15,
+    "k": 95,
+    "pole": 8,
+    "ring0": 8,
+    "delete": true,
+    "rings4": 3,
+    "rings5": 4,
+    "leftCap": 15,
+    "rightCap": 3,
+    "leftBands": [
+      128,
+      4
+    ],
+    "rightBands": [
+      322,
+      8,
+      672
+    ],
+    "transition": 16,
+    "pump4": {
+      "i": 1,
+      "state": 20,
+      "masks": [
+        4,
+        72,
+        128
+      ]
+    },
+    "pump5": {
+      "i": 1,
+      "state": 16,
+      "masks": [
+        8,
+        288,
+        1,
+        146,
+        0,
+        580
+      ]
+    },
+    "loss": 5
+  }
+]
