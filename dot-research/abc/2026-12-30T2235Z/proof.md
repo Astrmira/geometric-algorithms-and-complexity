@@ -1,0 +1,99 @@
+# C7: sharp linear bound along every infinitesimal straight offset ray
+
+## Statement
+
+Fix an arbitrary list of N real polynomials p_i of degree at most three, with arbitrary original coefficient degeneracies, and pairwise distinct real rates λ_i. Consider the offset list p_i+λη, where the ith offset is λ_iη. For each individual η>0 use the monograph's actual strict finite runs (a,b),(a+h,b+h), 0<h<b−a, and disjoint closed spans [a,b+h].
+
+There exists η_0>0, depending on this fixed bank and this fixed direction, such that for EVERY 0<η<η_0 the maximum number of such pairs is at most N−1. No general-position assumption on the original bank, rationality assumption, shared shift size across marks, or a priori continuity of the selection of marked runs is required. The bound is attained for every odd N≥3 by explicit rational cubics and rational rates, and N−2 pairs are attained for every even N≥4. In particular this is a sharp asymptotic linear bound on the entire infinitesimal straight-ray regime, including nongeneric banks. It is not a uniform neighborhood radius over all directions or all banks, nor a bound for a single arbitrary finite offset or nonlinear offset paths.
+
+The only input from the envelope language is that a fixed finite list has finitely many strict runs, and that strict two-function switches between distinct polynomials persist locally.
+
+## 1. Proportional contact profiles in the regular case
+
+First suppose the original old switch points of each selected run are simple changes between two strict winning labels, with every third label strictly below at each endpoint. Let i be an old run owner, (a,b) its run, and H,R its immediate old left and right neighbors. For any sequence of actual matching new runs with η→0, the matching displacement h tends to zero. A full proof valid even with degeneracies appears in section 3. In the present regular setting the actual new endpoint neighbors necessarily remain H,R for sufficiently small η, by the strict gaps at the two endpoints, compact continuity and simple switches.
+
+At the new start a+h the old i is strictly better than H, so λ_H>λ_i. At the old end b the new i is strictly better than R, so λ_i>λ_R. Introduce
+\[
+ F(s)=\frac{p_i(a+s)-p_H(a+s)}{\lambda_H-\lambda_i},\qquad
+ G(s)=\frac{p_R(b+s)-p_i(b+s)}{\lambda_i-\lambda_R}.
+\]
+Then F(0)=G(0)=0, and the two new endpoint equalities are exactly
+\[
+ F(h)=G(h)=\eta.
+\]
+If F−G is not the zero polynomial, it has degree at most three and already has root zero. It has at most two distinct positive roots. Thus any fixed old run with fixed endpoint donors can be paired for at most two different positive η in this stable-neighbor regime, unless F=G. There are finitely many old runs, and all feasible shifts tend to zero. Consequently after decreasing η_0 all possible marks obey F=G=g. In particular three different positive parameter values with the same actual old/new endpoint donors already force proportional translated profiles.
+
+The old strict run entails
+\[
+ p_i(t)>p_H(t)\Longrightarrow g(t-a)>0,\quad
+ p_i(t)>p_R(t)\Longrightarrow g(t-b)<0.
+\]
+Both hold throughout (a,b). Near zero g is an upward crossing (in the regular case g'(0)>0). There are precisely three exhaustive useful cases, even allowing a repeated root away from zero:
+* If g(s)≤0 for all s<0, then i cannot have any earlier strict winning run, and R cannot have any strict winning run before b (since p_R−p_i=(λ_i−λ_R)g(t−b)). Thus the marked run and its immediate successor are both first occurrences of their labels.
+* If the preceding case does not hold but g(s)≥0 for all s>0, the marked run and its immediate predecessor are both last occurrences of their labels, by the symmetric comparison to H.
+* Otherwise g takes both a strictly positive value on the negative half-axis and a strictly negative value on the positive half-axis. The upward crossing at 0 then forces exactly three distinct real roots r_-<0<r_+, with negative cubic leading coefficient. Its positive set is (-∞,r_-)∪(0,r_+), negative set (r_-,0)∪(r_+,∞). Intersecting the translated positive and negative sets in the preceding display leaves only
+\[
+ (a,a+r_+)\cap(b+r_-,b)\subset(a,b);
+\]
+the other three intersections are empty because b>a. The owner i has no strict winning run anywhere else. Its marked run is both its first and its last occurrence.
+
+This argument explicitly treats linear/quadratic differences and cubic repeated roots: either one of the two half-axis sign conditions holds, or the three distinct roots conclusion follows from the intermediate value theorem and degree at most three.
+
+## 2. First-and-last token count
+
+Give every label which has a strict old winning run two tokens, its first and its last strict occurrence; if they coincide, the tokens are still different. The first case above consumes the two first-occurrence tokens at the marked run and its immediate successor. The second consumes two last-occurrence tokens at its immediate predecessor and itself. The third consumes both tokens of its single occurrence.
+
+Two different marks cannot share a token. In the first-token case every token consumed is on the marked run or its immediate successor; in the last-token case it is on the marked run or its immediate predecessor. A same-token conflict thus either uses the very same marked position, or forces two marked old runs to be adjacent. The same reasoning applies to a third-case token at its marked run itself. Adjacent old strict runs share an endpoint and so their closed marked spans cannot be disjoint. First and last tokens are distinct even on a singleton run.
+
+If there is at least one strict run, the left tail's first token and the right tail's last token cannot be consumed: a mark is finite; a first token consumed as a successor must occur after a finite mark; a last token consumed as a predecessor must occur before a finite mark. In a regular bank at η>0 the tails have strict winners, since no two of the remaining polynomials are identical. In the regular setting more generally one can discard labels without strict runs provided the marked donors really are adjacent strict runs. Thus with N' active labels the total count obeys 2m≤2N'−2. When there are no marks the result is immediate. This proves m≤N−1 in the regular case.
+
+## 3. Removing all original-bank degeneracies
+
+For any η>0, first remove labels which are permanently redundant on the positive ray:
+1. If two original polynomials are identical, the one with the smaller distinct rate is strictly dominated for every positive η.
+2. If three distinct rates are ordered λ_u<λ_v<λ_w and the normalized pair-tie polynomials agree identically, then
+\[
+ p_v=\frac{\lambda_w-\lambda_v}{\lambda_w-\lambda_u}p_u+
+       \frac{\lambda_v-\lambda_u}{\lambda_w-\lambda_u}p_w.
+\]
+Exactly this strict convex combination holds also for the offset scores at every η. The middle label can never be a strict winner; if it ties at the maximum then both extremes tie as well.
+
+Remove one such redundant label at a time until neither situation remains. At each removal for every η>0 all strict winning runs (not merely maxima) of retained labels are unchanged, because a convex-combination label can only tie when a tie among retained extremes already exists, and the identical-original dominated label is strictly below its retained partner. No marked owner with a strict new run is removed. The remaining nonempty bank has no identical pair at every generic positive η. Pair equalities with constant differences can occur only at one η each. For every nonconstant pair difference, a multiple root requires its derivative to vanish at one of finitely many t, hence at one of finitely many η (rates distinct). For a triple tie, equality of the two normalized pair-tie polynomials has finitely many real t unless they are identical; the latter has been ruled out by removal. Thus there are finitely many exceptional η, and some entire interval (0,ε_0) has only simple two-label maximum switches and strict tails. On this interval the finite actual winner word is locally constant, hence constant by connectedness: simple pair crossings persist, no third-label maximum tie can create or merge a switch, and no switch escapes to infinity because the nonconstant coefficients of each difference are fixed (constant differences have no ties). Each finite endpoint is locally analytic by the implicit function theorem and its label neighbors are fixed. For all positive η these properties refer to the reduced bank, but the strict runs exactly coincide with those of the original full bank.
+
+Next consider any original strict finite run (a,b) of i, before any removal at η=0. Given matches (a+h,b+h) on a sequence η_k→0, pass to a subsequence to fix the new left tying neighbor H and right tying neighbor R in the reduced regular bank; h has a limit in [0,b−a] on a further subsequence. At the new left endpoint a+h old i is strictly higher than H, so λ_H>λ_i. The new tie equality shows in the limit that H ties i at a+lim h. If this time is interior to (a,b), this contradicts old strictness. If lim h=b−a, H ties i at b, but then H+λ_Hη>i+λ_iη at b for every positive η, contradicting that b lies strictly inside the marked new run. Therefore every such h tends to zero, including original isolated maximum ties; no assumption about the original right-side winner or its possible tangency was used.
+
+It now follows from the limiting new endpoint equalities that p_H(a)=p_i(a), p_R(b)=p_i(b). Since b lies strictly inside the new mark, λ_i>λ_R. Define F,G as in section 1 using these two fixed actual new donors; both have zero constant term. For each triple (original run,H,R) either F and G are identical or the finite set of positive roots of their difference is bounded away from zero. There are finitely many triples. The h→0 result just proved is uniform over the finite list of possible runs/donors (otherwise choose a fixed triple subsequence). Shrink ε_0 so that every actual match requires F=G=g. For such an eligible triple, old strictness gives g(s)>0 for small s>0 (at old left) and g(s)<0 for small s<0 (at old right). Thus zero is an upward root of odd multiplicity, and g is strictly increasing on some neighborhood to its right. The small positive solution h of g(h)=η is unique and strictly increases with η. The two new endpoint equality branches are exactly a+h(η), b+h(η).
+
+A triple that occurs as a match at arbitrarily small positive η therefore matches throughout some sufficiently small positive interval: the reduced regular bank has a fixed word and fixed simple switch branches on (0,ε_0). For completeness, shrink the interval so that the roots near a and b in the respective pair differences are the unique positive displacements there, that no other original pair root can approach those branches except roots with limit a or b, and that the branch indices are fixed. The two explicit branches a+h(η), b+h(η) then coincide with the actual interval of i whenever the match occurs. Their coincidence persists on the connected small positive interval, since equality at one point and simplicity give local identity, and continuous branches cannot split without a multiple root. Hence they are that same actual run for every sufficiently small positive η. The positive shift and overlap inequalities persist because h→0. A triple that does not occur arbitrarily close to zero is absent from some positive neighborhood by definition. Finiteness permits a common neighborhood for all triples; thus any match at any sufficiently small positive η has its actual matching new run throughout this neighborhood, with analytic strictly increasing h(η) there. No assumption of fixed matched-run selection across η was made.
+
+Finally, fix any valid finite set of m disjoint marked pairs at any η in that neighborhood. Their original old closed intervals [a,b] are mutually disjoint, with positive gap since there are finitely many. Their corresponding actual shifted runs are now available throughout the neighborhood. Select a small ε>0 inside it and take the reduced regular bank at offsets λ_iε as the new reference old bank. Each selected run is (a+h(ε),b+h(ε)). At offsets λ_i(ε+ζ), for all sufficiently small ζ>0, its matching run translates by the positive difference h(ε+ζ)−h(ε), preserving width. By choosing ε and subsequently ζ sufficiently small, all closed spans are disjoint (the original finite gaps were positive). Distinct runs remain strict, with simple two-label endpoints in the reduced reference bank. Applying sections 1–2 to this reference bank yields m≤N_reduced−1≤N−1. This proves the statement even for nongeneric original banks and isolated or multiple old ties.
+
+## 4. Sharp odd-N construction
+
+Let N≥3, U=10N,V=20N, g(t)=t(t−U)(t−V), and a_j=2j for j=0,...,N−2. Set p_0=0,
+\[
+ p_{j+1}-p_j=g(t-a_j), \qquad \lambda_j=-j .
+\]
+The stocks and rates are rational. Around the cluster of first roots a_j, all adjacent differences have the sign of t−a_j, since the other two roots of every adjacent difference are far to the right. Around the cluster of last roots V+a_j the same is true, since both other roots are far to the left. In each cluster, summing adjacent differences shows that every intermediate label j=1,...,N−2 is the strict unique winner precisely between a_{j-1}+r and a_j+r for r=0,V, with these actual adjacent endpoint ties and no hidden switch inside. The same argument works after a sufficiently small η>0: the first and last increasing roots of g(t)−η move by h_0(η)>0,h_V(η)>0 respectively, both tending to zero, and are identical translates for all adjacent comparisons. Thus every such interval is translated exactly, width two. Select j=1,3,5,...<N−1 in each cluster. Consecutive selected intervals in a cluster have an intervening interval of width two, so closed union spans remain disjoint whenever the shifts are less than two; the two clusters are separated by a much larger gap. For odd N this gives N−1 pairs; for even N gives N−2. The whole-axis banks can include other runs outside the two clusters, but none can change these direct global strict dominance certificates. A common cubic may be added to make even p_0 a cubic.
+
+## 5. An additional quadratic-path result (regular reference bank)
+
+Suppose instead offsets are polynomials d_i(η) of degree ≤2, initially zero, distinct for sufficiently small positive η, and the original reference bank has simple two-label switches at all selected run endpoints. The following argument more generally applies when every relevant offset difference is a rational function of η of rational-map degree ≤2, tends to zero at zero, and distinct offsets are maintained.
+
+For any marked run as above write unnormalized F(h)=p_i(a+h)−p_H(a+h), G(h)=p_R(b+h)−p_i(b+h). The actual two endpoint equalities are F(h)=d_H−d_i, G(h)=d_i−d_R. Both differences must be strictly positive for an actual overlap. A mark can recur arbitrarily close to zero only if the identities below hold as analytic germs: simple switches make h(η) the unique local analytic inverse of F applied to d_H−d_i, and infinitely many zeroes of the remaining analytic equation accumulating at zero imply it vanishes identically. Finite old runs permit one small interval excluding all nonidentical germs.
+
+If at least one of F,G is cubic and they are not proportional, then K=C(F(h),G(h))=C(h). Indeed [C(h):K] divides both polynomial degrees (by extension multiplicativity and [C(h):C(F(h))]=deg F). If one degree is 1 or 2, its gcd with 3 is 1. If both are cubic and the extension degree is 3, then K=C(F)=C(G); G is a rational function of F of map degree one, necessarily affine because a finite pole of that rational function would have a finite preimage under the polynomial F and make G nonpolynomial. Since F(0)=G(0)=0 the affine relation is proportionality, excluded. Thus the extension degree is 1.
+
+Consequently h is a rational expression in F(h),G(h), so after substituting the offset differences it is a rational function of η. There is no issue evaluating the field identity on the analytic germ: rational expressions have only finitely many zeros of their denominators along the nonconstant parameter, and the identity extends wherever defined. The germ is nonconstant because h>0 tends to zero; composing this nonconstant rational map h(η) with the cubic polynomial gives rational-map degree at least 3 (degree multiplies under composition), contradicting the assumed degree ≤2 of the corresponding offset difference.
+
+It follows that every recurring mark with at least one cubic donor difference must have F,G positively proportional (both are positive for h>0). Their common translated profile yields exactly the token argument of sections 1–2, independent of all other offset functions. Hence these marks number at most N−1.
+
+All other marks have both donor differences degree ≤2, so the owner and both donors share the same cubic leading coefficient. Partition the N labels into groups by that coefficient, say b groups of sizes n_1,...,n_b. In a group subtract the common cubic term to get a quadratic bank. Every such marked old interval is still an actual maximal finite strict winning run of this restricted bank: its two real donors belong to the group and strictly beat the owner immediately outside the corresponding endpoint, and all inside comparisons remain strict. For each group, the chosen runs have pairwise disjoint closed intervals and cannot be adjacent. A quadratic envelope of n_j labels has at most 2n_j−1 strict-word positions (with isolated ties encoded if needed, by standard no-ABAB quadratic argument). Thus at most n_j−1 of these finite runs can be selected. Summing gives a uniform bound (N−1)+(N−b) on all sufficiently small positive η. This weaker bound accommodates genuinely nonproportional quadratic donor profiles.
+
+One explicit such nongeneric mechanism is H=0, i=t(1+t), R=i+(t−2)(3−t), offsets d_H=η+η²,d_i=0,d_R=−η+η². Old i strictly wins (0,2), and also has strict wins earlier and later (e.g. at −2 and 4). For 0<η<1/2 its new interval is exactly (η,2+η): the differences to H and from i to R factor as (t−η)(t+1+η) and (t−2−η)(3−η−t). Thus the translated first/last token classification cannot be applied to general quadratic paths without separating these quadratic-only donors. No degeneracy elimination for general nonlinear paths is asserted here.
+
+## 6. Exact controls and limitation
+
+The independent replay tests rational-root profile signs, plus single-root cubics with irreducible quadratic factor, at all exact sign cells; actual whole-axis chain stocks N=3..13, both original and shifted lists, are checked using exact rational root isolations of every pair difference, strict rational owner probes and exact polynomial gcd endpoint matches. Every marked chain interval is tested against every competing label, not just its adjacent donor. The duplicate/convex-combination and original triple-root controls exercise the positive-ray regularization explicitly, with exact rational cubic-root shifts at η=10^-3,10^-6,10^-12. The quadratic-path example is independently factored and checked at three rational positive shifts.
+
+An isolated finite-ray equality is also checked: F=t, G=t+t²−4t³, p_H=0,p_i=F(t),p_R=F(t)+G(t−1/3), rates (1,0,−1). At η=1/4 the actual old interval (0,1/3) translates by h=1/4 to (1/4,7/12); F−G is nonzero and this equality does not persist arbitrarily near zero. This confirms the need for the infinitesimal quantifier. Although the new theorem handles every degeneracy in a fixed bank along every fixed infinitesimal straight ray, it does not answer the main arbitrary finite-offset C7 linear-pair question. In particular the monograph's (3/2−o(1)) construction employs nonlinear analytic offset curves, consistent with the sharper ray bound here.
