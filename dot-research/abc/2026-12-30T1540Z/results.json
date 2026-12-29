@@ -1,0 +1,114 @@
+{
+  "centerVolumes": 5,
+  "minVolume": "2/15",
+  "circleControls": 81,
+  "minCircleMinor": "49/205",
+  "banks": [
+    {
+      "H": 20,
+      "kind": "distinct",
+      "referenceRank": 7,
+      "thetaFloor1e6": null,
+      "planeAligned": null,
+      "minorChecks": 5,
+      "minActualCircleMinorFloor1e6": "399655",
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 35,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 28,
+        "physicalRows": 36,
+        "margin": 315
+      }
+    },
+    {
+      "H": 20,
+      "kind": "single",
+      "referenceRank": 7,
+      "thetaFloor1e6": null,
+      "planeAligned": null,
+      "minorChecks": 5,
+      "minActualCircleMinorFloor1e6": "399724",
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 31,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 28,
+        "physicalRows": 36,
+        "margin": 279
+      }
+    },
+    {
+      "H": 20,
+      "kind": "two",
+      "referenceRank": 7,
+      "thetaFloor1e6": null,
+      "planeAligned": null,
+      "minorChecks": 5,
+      "minActualCircleMinorFloor1e6": "394387",
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 30,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 28,
+        "physicalRows": 36,
+        "margin": 270
+      }
+    },
+    {
+      "H": 20,
+      "kind": "adaptive",
+      "referenceRank": 7,
+      "thetaFloor1e6": "1000000",
+      "planeAligned": true,
+      "minorChecks": 5,
+      "minActualCircleMinorFloor1e6": "399998",
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 25,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 28,
+        "physicalRows": 36,
+        "margin": 225
+      }
+    },
+    {
+      "H": 40,
+      "kind": "adaptive",
+      "referenceRank": 7,
+      "thetaFloor1e6": "1000000",
+      "planeAligned": true,
+      "minorChecks": 5,
+      "minActualCircleMinorFloor1e6": "399999",
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 25,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 28,
+        "physicalRows": 36,
+        "margin": 225
+      }
+    }
+  ],
+  "totals": {
+    "points": 45,
+    "minorChecks": 25,
+    "volumeChecks": 180,
+    "tests": 146,
+    "cramer": 315,
+    "recon": 45,
+    "actualExactRows": 140,
+    "physicalRows": 180,
+    "margin": 1314
+  }
+}
