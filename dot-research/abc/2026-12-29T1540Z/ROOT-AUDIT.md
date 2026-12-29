@@ -1,0 +1,3 @@
+# Independent root review
+
+Checked fixed cutoff key and weak cell chain with single-partial runs ordered by their variable axis, leaving only double-partial corner cells; private common-domain dominance and bounded external intervals. Checked synchronized dyadic endpoint path tree (opposite direction incomparability), shifted angular root, two macrolevel partitions spanning any K offset, stock occurrence O(N L^4 2^(4K)). Three exact JS replays matched (18,058 pairs; 564,779 shared domain checks; 68,563 offset memberships). The inexpensive O(R(1+J+K)) bound applies when a fixed depth proportion lies in an offset window, not when arbitrary offsets remain dispersed. No general near-integral conclusion.
