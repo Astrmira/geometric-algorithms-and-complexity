@@ -94,3 +94,5 @@
 ## 四列模型的进一步限制
 
 位置表的熵指数只约束这一类构造。三正列的高斯优化见[1766](../../../notes/1766_the_optimal_gaussian_for_the_three_positive_columns.md#main)。参看[1682](../../../notes/1682_a_factorization_test_for_the_two_output_translation_exponent.md#main) 和 [1683](../../../notes/1683_a_half_integer_center_for_the_planar_weak_net_lower_bound.md#main)。
+
+[2022](../../../notes/2022_unbalanced_slot_compensation_and_period_three_uniqueness_for_planar_lower_bounds.md#main) 用有理候选值核验 [1811](../../../notes/1811_three_growth_factors_for_the_planar_weak_net_lower_bound.md#main) 的三种倍率计算，得到 $3.8888650793441<\xi<3.8888650793443$。这是一个可行表的数值，未证明整体最优或唯一。

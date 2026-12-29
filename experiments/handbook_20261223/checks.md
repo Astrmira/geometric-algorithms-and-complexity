@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 253 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 260 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -284,7 +284,7 @@
 | 244 | [block_resampling_and_subword_recovery.py](block_resampling_and_subword_recovery.py) | 1979–1983　重抽的条件熵差、三方向消去、扰动项分组与短和的抽样重写 | [记录](全量复算.txt#L1494-L1498) |
 | 245 | [logarithmic_differentials_and_ordered_columns.py](logarithmic_differentials_and_ordered_columns.py) | 1984–1987　对数微分、物理偏导、替换行的估计与递增下标链 | [记录](全量复算.txt#L1500-L1504) |
 
-## 第 246 至 253 组
+## 第 246 至 260 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -296,3 +296,10 @@
 | 251 | [reassigned_anchor_columns.py](reassigned_anchor_columns.py) | 2007–2008　两次插值使用不同列、锚点重配和一般上界的指数 | [记录](全量复算.txt#L1534-L1537) |
 | 252 | [log_cones_and_ordered_derivatives.py](log_cones_and_ordered_derivatives.py) | 2009–2014　有限表同时避零、对数微分锥、双向平移、第一行插值与有序导数字 | [记录](全量复算.txt#L1539-L1545) |
 | 253 | [relative_frames_and_long_translations.py](relative_frames_and_long_translations.py) | 2015–2017　相对邻域中的仿射基、长距离平移的混合项与纯幂、两端斜率的坐标变换 | [记录](全量复算.txt#L1547-L1554) |
+| 254 | [short_abscissa_gap_and_bohr_torsion.py](short_abscissa_gap_and_bohr_torsion.py) | 2018–2019　修剪、单点传播、整数核与有理插值 | [记录](全量复算.txt#L1556-L1562) |
+| 255 | [bent_stiffness_banana_depth_and_schedule_uniqueness.py](bent_stiffness_banana_depth_and_schedule_uniqueness.py) | 2020–2022　近关联残差、凹链积分、投影平方链和三个相位的有理可行表 | [记录](全量复算.txt#L1564-L1570) |
+| 256 | [codimension_two_single_log_and_dimension_twenty_six.py](codimension_two_single_log_and_dimension_twenty_six.py) | 2023–2028　四、五维链数、三维递归、消元反例与第 26 维起的整数余量 | [记录](全量复算.txt#L1572-L1578) |
+| 257 | [five_dimensional_rapid_chains_and_polar_reduction.py](five_dimensional_rapid_chains_and_polar_reduction.py) | 2029–2035　相邻位置的 Plücker 比较、射影比、Cramer 展开和有序跨度 | [记录](全量复算.txt#L1580-L1586) |
+| 258 | [five_parallel_lines_and_paired_microclone_trees.py](five_parallel_lines_and_paired_microclone_trees.py) | 2036–2038　有限域投影颜色、一维差图、五线覆盖与成对仿射插值 | [记录](全量复算.txt#L1588-L1593) |
+| 259 | [cramer_seeds_lagrange_isolation_and_tail_manifold.py](cramer_seeds_lagrange_isolation_and_tail_manifold.py) | 2039–2044　交点、四圈、粘合反例、全表传播与局部权重的平方和 | [记录](全量复算.txt#L1595-L1601) |
+| 260 | [rank_four_triple_interpolation_and_color_covers.py](rank_four_triple_interpolation_and_color_covers.py) | 2045–2047　两种枢轴的三列插值、稀疏整数多项式与两份覆盖的共同标号 | [记录](全量复算.txt#L1603-L1615) |

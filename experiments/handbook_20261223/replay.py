@@ -181,7 +181,14 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "sumsets_and_inserted_rows",
          "reassigned_anchor_columns",
          "log_cones_and_ordered_derivatives",
-         "relative_frames_and_long_translations")
+         "relative_frames_and_long_translations",
+         "short_abscissa_gap_and_bohr_torsion",
+         "bent_stiffness_banana_depth_and_schedule_uniqueness",
+         "codimension_two_single_log_and_dimension_twenty_six",
+         "five_dimensional_rapid_chains_and_polar_reduction",
+         "five_parallel_lines_and_paired_microclone_trees",
+         "cramer_seeds_lagrange_isolation_and_tail_manifold",
+         "rank_four_triple_interpolation_and_color_covers")
 
 
 def main():
