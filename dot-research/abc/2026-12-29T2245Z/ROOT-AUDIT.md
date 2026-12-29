@@ -1,0 +1,1 @@
+Root read the occurrence-circle proof, route constraints A-D, inherited saturation and compensation, and Euler step. Independently reran exact bounded local nine-system checker: 1498 clauses /113 nodes /0 models. Statement max(2t,floor((5t-4)/2)), not general 2t and not a new bound for t=8 relative to separately verified 17. Earlier source lemmas remain dependencies.
