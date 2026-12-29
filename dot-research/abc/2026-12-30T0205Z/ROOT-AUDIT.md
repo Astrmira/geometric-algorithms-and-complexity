@@ -1,0 +1,1 @@
+Root read signed cap/affine lift exact alternative and independent inner/exterior center catalogue, verified native Node exit0 on all four actual stocks, 17472 five determinants/32032 circuits/160160 residual equalities and exact safe masks unchanged 32/22/16/14. Actual14-hole stock no conformal chart improvement; no arbitrary affine or H16 global claim.
