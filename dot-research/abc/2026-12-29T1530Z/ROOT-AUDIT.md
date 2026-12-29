@@ -1,0 +1,3 @@
+# Independent root review
+
+Checked common-hub cutout disk, saturated directed matching-dart sector lemma, strict descent in distinct-old boundary arcs, and three-main-hub map classification with bundle lenses/exterior hexagons, including subfamily inheritance. The proof uses earlier primary actual-witness map classification and physical coordinate-disjoint conflict trees, not arbitrary post-hoc representative colors. Exact JS replay identical: 10,550 saturated atom trials/22,414 gap choices/60,665 outsider positions/16,398 strict descents/52,164 three-hub budgets. Full Hall proven for atomized route-tree hubs and stated wider subcases; arbitrary nonatomized multicontact remains open.
