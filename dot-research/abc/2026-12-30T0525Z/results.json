@@ -1,0 +1,65 @@
+{
+  "exact": {
+    "antipodal_nonedges": 48,
+    "dense_deterministic_actual_facets": 186,
+    "dense_deterministic_banks": 2,
+    "exact_gnomonic_ray_face_tests": 2772,
+    "exact_limit_pair_tests": 1386,
+    "exact_random_split_banks": 36,
+    "exact_random_stabilized_facets": 301,
+    "exact_rational_bisector_radial_maps": 400,
+    "literal_refined_fourpoint_tests": 1386,
+    "stabilization_scale_retries": 0
+  },
+  "monte_carlo": {
+    "simplex5": {
+      "samples": 10000,
+      "mean": 5.0128,
+      "stderr": 0.012359566816405376,
+      "target": 5,
+      "vertex_means": [
+        1.9985,
+        2.0132,
+        2.0055,
+        1.9933,
+        2.0151
+      ]
+    },
+    "cross8": {
+      "samples": 10000,
+      "mean": 8.0012,
+      "stderr": 0.017867618229023077,
+      "target": 8,
+      "vertex_means": [
+        1.997,
+        2.003,
+        1.9981,
+        2.0133,
+        2.0023,
+        2.0056,
+        2,
+        1.9831
+      ]
+    },
+    "trig12": {
+      "samples": 10000,
+      "mean": 11.9984,
+      "stderr": 0.018528736476283014,
+      "target": 12,
+      "vertex_means": [
+        2.0169,
+        1.9918,
+        1.9999,
+        2.0051,
+        2.0078,
+        2.0003,
+        2.0026,
+        1.9949,
+        1.9989,
+        1.9901,
+        1.9937,
+        1.9948
+      ]
+    }
+  }
+}
