@@ -1,0 +1,3 @@
+# C1 physical dilation and C4 local upper degeneration
+
+C1: an exact support criterion for midpoint marks and an unrestricted rank-position obstruction to preserving every coarse 4-net optimum under specified parallel segment dilation. Both seed stocks force at least 12 marks at depth 4ℓ; seed 12 has exactly six at depth 8ℓ for odd ℓ. This does not prove a 12-mark optimum or non-nesting, and the chosen parallel segments are not general position. The earlier dyadic optimal-mask lists are prerequisites. C4: local weak determinant and finite physical same-chart split perturbations cannot improve the known upper degeneration. Other configurations are not covered; global lower bound remains 2.14. See attached separate proof and replay files.
