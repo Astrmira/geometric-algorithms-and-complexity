@@ -1,0 +1,58 @@
+{
+  "actual": [
+    {
+      "seed": 20261228,
+      "rounds": 6,
+      "updates": 428,
+      "fullA": 120,
+      "fullB": 56,
+      "empty": 0,
+      "possibleOwners": 48,
+      "fullOwners": 3,
+      "originalBad": 83,
+      "predictedBad": 3593,
+      "literalChecks": 15360,
+      "originalClauseChecks": 25600,
+      "cross": {
+        "toA": 801,
+        "toB": 299,
+        "hitA": 1726,
+        "hitB": 2228,
+        "iterations": 2527
+      }
+    },
+    {
+      "seed": 20261227,
+      "rounds": 5,
+      "updates": 411,
+      "fullA": 120,
+      "fullB": 72,
+      "empty": 0,
+      "possibleOwners": 35,
+      "fullOwners": 6,
+      "originalBad": 44,
+      "predictedBad": 3101,
+      "literalChecks": 15360,
+      "originalClauseChecks": 25600,
+      "cross": {
+        "toA": 677,
+        "toB": 268,
+        "hitA": 1385,
+        "hitB": 1794,
+        "iterations": 2062
+      }
+    }
+  ],
+  "finite": {
+    "cases": 1200,
+    "sat": 1036,
+    "unsat": 164,
+    "totalModels": 21400,
+    "closures": 3828,
+    "independentChecks": 42800,
+    "ranks": {
+      "2": 1844,
+      "3": 1131
+    }
+  }
+}
