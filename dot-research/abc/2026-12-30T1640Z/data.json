@@ -1,0 +1,53 @@
+{
+  "stats": {
+    "parameterBanks": 141,
+    "fourCountMatrices": 36480,
+    "closedFormulaChecks": 106,
+    "alignedRegimeChecks": 70,
+    "evenMixedRegimeChecks": 36,
+    "oddMixedFiniteBanks": 35,
+    "endpointCubeBanks": 94,
+    "endpointCubeVertices": 3721,
+    "threeRadiusBanks": 108,
+    "threeRadiusCubeVertices": 5400,
+    "schurChordChecks": 175,
+    "localMarginChecks": 12,
+    "beyondCapHardChecks": 9
+  },
+  "examples": {
+    "unaligned": {
+      "n": 4,
+      "e": "1/8",
+      "R": "23/20",
+      "mixedEigen": "-709/58880",
+      "alignedLower": "197/14720",
+      "gram": [
+        [
+          "1/1",
+          "16607/58880",
+          "79/128",
+          "2491/3680"
+        ],
+        [
+          "16607/58880",
+          "1/1",
+          "2491/3680",
+          "79/128"
+        ],
+        [
+          "79/128",
+          "2491/3680",
+          "1/1",
+          "16607/58880"
+        ],
+        [
+          "2491/3680",
+          "79/128",
+          "16607/58880",
+          "1/1"
+        ]
+      ],
+      "negativeQuadratic": "-709/14720"
+    }
+  }
+}
