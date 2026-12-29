@@ -1,0 +1,79 @@
+{
+  "checks": {
+    "gridShellChecks": 333632,
+    "gridCases": 32,
+    "treeBanks": 3,
+    "treeNodes": 94,
+    "cloudChecks": 230,
+    "frontierChecks": 35230,
+    "powerSigns": 35230,
+    "shellTests": 61841,
+    "partialImpliesShell": 29272,
+    "maxPartial": 4,
+    "maxShell": 6,
+    "netChecks": 17360,
+    "ghostMasks": 22,
+    "ghostLinearSigns": 1800,
+    "ghostAssignments": 4096,
+    "ghostEvents": 64,
+    "ghostAMGM": 75
+  },
+  "gridCases": [
+    {
+      "M": 16,
+      "total": 125,
+      "maxScaledShellFraction": 7.04
+    },
+    {
+      "M": 32,
+      "total": 729,
+      "maxScaledShellFraction": 8.07681755829904
+    },
+    {
+      "M": 64,
+      "total": 4913,
+      "maxScaledShellFraction": 8.454304905353144
+    },
+    {
+      "M": 128,
+      "total": 35937,
+      "maxScaledShellFraction": 9.086122937362607
+    }
+  ],
+  "treeResults": [
+    {
+      "N": 13,
+      "K": 5,
+      "totalNodes": 22,
+      "queries": 286,
+      "localMaxPartial": 3,
+      "localMaxShell": 6,
+      "meanDepth": 2.8461538461538463
+    },
+    {
+      "N": 16,
+      "K": 7,
+      "totalNodes": 31,
+      "queries": 468,
+      "localMaxPartial": 4,
+      "localMaxShell": 4,
+      "meanDepth": 4
+    },
+    {
+      "N": 24,
+      "K": 6,
+      "totalNodes": 41,
+      "queries": 1001,
+      "localMaxPartial": 4,
+      "localMaxShell": 6,
+      "meanDepth": 3.1666666666666665
+    }
+  ],
+  "ghost": {
+    "t": 6,
+    "m": 4,
+    "B": 2,
+    "masks": 22,
+    "unionCount": 64
+  }
+}

@@ -1,0 +1,5 @@
+# Independent root review
+
+C4 explicit strict real K8 at g²=428000: replay does not rely only on crossing ownership, independently chooses rational bisector/sphere center for every feasible pair, strict outside gap and positive radius; 18+18−8=28, all output lines match. Thus larger-ratio K8 exists while <=2.37 excluded; optimum not established.
+
+C1 random adaptive free3D hierarchy: verified uniform sphere-shell cap volume for arbitrary center/radius, independent dyadic child increments conditioned on all others in frontier antichain, ghost samples Markov and within-pool exchangeability + AM-GM, six-dimensional affine lifted mask count and union over N^{t+1}. For A=4,t=12 failure O(N^-11); an additional absolute grid exponent constant can cover the finitely small sizes, retaining O((D+1)log N) bits. Strict small rational leaf perturb keeps every enclosing cloud, so sphere-meeting bound holds unchanged. Exact replay all finite controls matches incl 333632 shell checks, 1755 actual spheres and 4096 ghost assignments. This is a constructible low-cost hierarchy subclass, not an estimate for arbitrary free3D stocks or global C1 lower closure.
