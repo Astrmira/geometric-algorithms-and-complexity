@@ -1,0 +1,253 @@
+{
+  "banks": [
+    {
+      "name": "four separated anchors",
+      "points": 14,
+      "rank": 4,
+      "gamma": "1/16",
+      "basis": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "anchorDiameterSquared": "2/1",
+      "volumeChecks": 1001,
+      "cramer": 56,
+      "reconstruct": 14,
+      "distChecks": 84,
+      "productChecks": 14,
+      "parts": [
+        {
+          "anchors": [
+            0
+          ],
+          "labels": 4,
+          "meanWeight": "348439724112/30065688583",
+          "maxLocalDistanceSquared": "1/1"
+        },
+        {
+          "anchors": [
+            1
+          ],
+          "labels": 4,
+          "meanWeight": "374210314326/30065688583",
+          "maxLocalDistanceSquared": "1/1"
+        },
+        {
+          "anchors": [
+            2
+          ],
+          "labels": 3,
+          "meanWeight": "109524484117/90197065749",
+          "maxLocalDistanceSquared": "4/65537"
+        },
+        {
+          "anchors": [
+            3
+          ],
+          "labels": 3,
+          "meanWeight": "109524484117/90197065749",
+          "maxLocalDistanceSquared": "4/65537"
+        }
+      ],
+      "meanWeight": "1554824560993/210459820081",
+      "outsideChecks": 42,
+      "localChecks": 0
+    },
+    {
+      "name": "tight triple and distant fourth",
+      "points": 12,
+      "rank": 4,
+      "gamma": "1/1024",
+      "basis": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "anchorDiameterSquared": "2/1",
+      "volumeChecks": 495,
+      "cramer": 48,
+      "reconstruct": 12,
+      "distChecks": 72,
+      "productChecks": 12,
+      "parts": [
+        {
+          "anchors": [
+            0,
+            1,
+            2
+          ],
+          "labels": 9,
+          "meanWeight": "5149728130134801024747856459486883627017/5112215109346830911139338886722007220233",
+          "maxLocalDistanceSquared": "541073408/147646011283762841601"
+        },
+        {
+          "anchors": [
+            3
+          ],
+          "labels": 3,
+          "meanWeight": "12749284951112034096849472367/10619722969252076820477365103",
+          "maxLocalDistanceSquared": "4/268435457"
+        }
+      ],
+      "meanWeight": "5396636667245767042912941870283365695497/5112215109346830911139338886722007220233",
+      "outsideChecks": 18,
+      "localChecks": 9
+    },
+    {
+      "name": "two pairs",
+      "points": 12,
+      "rank": 4,
+      "gamma": "1/1024",
+      "basis": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "anchorDiameterSquared": "4/1",
+      "volumeChecks": 495,
+      "cramer": 48,
+      "reconstruct": 12,
+      "distChecks": 72,
+      "productChecks": 12,
+      "parts": [
+        {
+          "anchors": [
+            0,
+            1
+          ],
+          "labels": 6,
+          "meanWeight": "53490001691727177585038719363687/49011285186175459165217964534375",
+          "maxLocalDistanceSquared": "1100585373696/73859034439168820225"
+        },
+        {
+          "anchors": [
+            2,
+            3
+          ],
+          "labels": 6,
+          "meanWeight": "57304358980505601958954148473447/49011285186175459165217964534375",
+          "maxLocalDistanceSquared": "1100585373696/73859034439168820225"
+        }
+      ],
+      "meanWeight": "55397180336116389771996433918567/49011285186175459165217964534375",
+      "outsideChecks": 24,
+      "localChecks": 12
+    },
+    {
+      "name": "four collapsed anchors",
+      "points": 12,
+      "rank": 4,
+      "gamma": "1/68719476736",
+      "basis": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "anchorDiameterSquared": "549755813888/4722366483007084167169",
+      "volumeChecks": 495,
+      "cramer": 48,
+      "reconstruct": 12,
+      "distChecks": 72,
+      "productChecks": 12,
+      "parts": [
+        {
+          "anchors": [
+            0
+          ],
+          "labels": 3,
+          "meanWeight": "5599540032918222537907834918409128438691873636846130076076285348499124209587540475453484712951588668970241357287341168294009/5599532912676022688927781249859858945724026002014914952868502470827701771953169807558209788145761713134652076679933623564409",
+          "maxLocalDistanceSquared": "4/1208925819614629174706177"
+        },
+        {
+          "anchors": [
+            1
+          ],
+          "labels": 3,
+          "meanWeight": "384797705677349977554106076305682441387897988951749895765357320108877136268482028490835504256348777301591681615284225688343416384551033/384796971730705793589456851072769361330783550467447063230680506964071273052909531643907164309848370410901990731995438839238519296653433",
+          "maxLocalDistanceSquared": "4/1208925819614629174706177"
+        },
+        {
+          "anchors": [
+            2
+          ],
+          "labels": 3,
+          "meanWeight": "384797705677349977554106076305682441387897988951749895765357320108877136268482028490835504256348777301591681615284225688343416384551033/384796971730705793589456851072769361330783550467447063230680506964071273052909531643907164309848370410901990731995438839238519296653433",
+          "maxLocalDistanceSquared": "4/1208925819614629174706177"
+        },
+        {
+          "anchors": [
+            3
+          ],
+          "labels": 3,
+          "meanWeight": "384797705677349977554106076305682441387897988951749895765357320108877136268482028490835504256348777301591681615284225688343416384551033/384796971730705793589456851072769361330783550467447063230680506964071273052909531643907164309848370410901990731995438839238519296653433",
+          "maxLocalDistanceSquared": "4/1208925819614629174706177"
+        }
+      ],
+      "meanWeight": "384797644515518485144866197810674929738706326988360227276868072892547728197767646385119543756577038012317084885808855976048200651405433/384796971730705793589456851072769361330783550467447063230680506964071273052909531643907164309848370410901990731995438839238519296653433",
+      "outsideChecks": 36,
+      "localChecks": 0
+    },
+    {
+      "name": "rank three affine span",
+      "points": 9,
+      "rank": 3,
+      "gamma": "1/256",
+      "basis": [
+        0,
+        3,
+        6
+      ],
+      "anchorDiameterSquared": "2/1",
+      "volumeChecks": 84,
+      "cramer": 27,
+      "reconstruct": 9,
+      "distChecks": 27,
+      "productChecks": 9,
+      "parts": [
+        {
+          "anchors": [
+            0
+          ],
+          "labels": 3,
+          "meanWeight": "5136918840868879/4222125153976335",
+          "maxLocalDistanceSquared": "4/16777217"
+        },
+        {
+          "anchors": [
+            1
+          ],
+          "labels": 3,
+          "meanWeight": "5136918840868879/4222125153976335",
+          "maxLocalDistanceSquared": "4/16777217"
+        },
+        {
+          "anchors": [
+            2
+          ],
+          "labels": 3,
+          "meanWeight": "5136918840868879/4222125153976335",
+          "maxLocalDistanceSquared": "4/16777217"
+        }
+      ],
+      "meanWeight": "5136918840868879/4222125153976335",
+      "outsideChecks": 18,
+      "localChecks": 0
+    }
+  ],
+  "totals": {
+    "banks": 5,
+    "points": 59,
+    "volumeChecks": 2570,
+    "cramer": 227,
+    "reconstruct": 59,
+    "distChecks": 327,
+    "productChecks": 59,
+    "outsideChecks": 138,
+    "localChecks": 21
+  }
+}
