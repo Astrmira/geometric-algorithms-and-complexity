@@ -1,0 +1,3 @@
+# Exact arbitrary-size chain-bank capacity and large-cap cofacial coefficient
+
+B5: for the subclass of productive sign banks that factor into independent monotone threshold chains, the physical planar old clique capacity is exactly 2t over all such products, with a physical spherical certificate for any two positive chain lengths. The upper extends to every number of factors and is not a theorem for arbitrary implication banks. C6: for every fixed cap q≥24, the local cofacial W_q(k) has exact asymptotic leading coefficient q/2+4+9/(q−6), using high induced triangular disks, sharper leaf charges and the previous explicit rooted-chain lower bound. This is not a finite-k formula or global four-dimensional problem solution.
