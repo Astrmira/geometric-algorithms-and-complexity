@@ -1,0 +1,3 @@
+# Independent root review
+
+Verified auxiliary fixed-radius oracle domination without conditioning on the bad event, Poisson stopped-revelation, fixed subcritical lens, weighted radial contraction/far entry and moving critical-window Chernoff estimate. Exact JS replay identical, including 164,385 lens slices, 7,269 contraction tests and 8,991 finite adaptive DP states. Read the related primary spherical preprint (arXiv:2611.07603v1); novelty is restricted to the present spatial PPP expansion model, approximate target-radius tradeoff and moderate-deviation regime, not the known spherical exact-query exponent or arbitrary ANN.
