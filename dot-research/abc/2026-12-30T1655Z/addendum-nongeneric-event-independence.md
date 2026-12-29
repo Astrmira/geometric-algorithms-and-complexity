@@ -1,0 +1,15 @@
+# Nongeneric strict-simple event independence
+
+
+## 5. Nongeneric reciprocal-system consequence
+
+The sharp event bound has a useful geometric consequence beyond the attaining example: it removes the generic-time assumption from the earlier one-sided independence guarantee for multiple simple flat blocks. In an equal-k bank with m macros, apply the previously proved one-sided quadratic kinetic theorem (c6-kinetic-one-side polynomial theorem, dot archive 2026-12-30T0240Z) in each bank. It yields \(\Omega(k^\theta)\) labels whose forbidden side (left or right) contains no strict pair exposure, where \(6^{-2\theta}+3^{-2\theta}=1\). Keep at least m/2 banks choosing one common direction, and trim each selected group to \(r=\Theta(k^\theta)\) labels. This removes the stipulated 2+2 reciprocal facets: for each pair of distinct macros, one source lies on the forbidden side of the other. A source edge from a simple isolated flat triple is strictly exposed on one neighboring side of its event; the distinct target macro lies strictly in the forbidden half-line, so a sufficiently close shifted parameter is still in it. Thus such edge pairs are also excluded, and the stipulated local cyclic-neighbor forbidden sets can be avoided by the same constant-factor trimming.
+
+Now every wholly selected strict simple lower triple in an original source is still a strict simple lower triple at the same target parameter upon restricting to the r selected labels. This is because its supporting line was strict against every outsider and its secant residual and derivative are unchanged. At a time with several flat blocks on different supporting lines each individual block remains strict against all other labels, so simultaneous events also obey the bound in §1 (no global distinct-time hypothesis). For **arbitrary** target times and arbitrary nongeneric coefficients, there are consequently at most \((r-1)(r-2)\) such events per retained source. Each has at most one transferred singleton in that target by the geometric slope-transfer hypotheses; a single triple can yield distinct events at two different target times, and both are already counted. Across all retained groups these are at most \(m' (r-1)(r-2)\) remaining 3+1 forbidden four-sets, where \(m'\ge m/2\).
+
+Sample the \(m'r\) remaining labels independently with probability \(p=(4r)^{-1/3}\) for r≥2. Deleting one selected label per wholly selected 3+1 four-set leaves in expectation at least
+\[
+m'rp-m' r^2p^4\ =\ \tfrac34 m' r(4r)^{-1/3}
+=\Omega(mk^{2\theta/3}).
+\]
+For small r choose constants separately. No event genericity or one-flat-block-per-target assumption is used in this bound; only actual strict simple lower blocks, unique slope-transfer singletons, stipulated reciprocal 2+2 and local restrictions. The guarantee does not extend to non-simple, >3 collinear, tangent events or arbitrary undesignated facets. It upgrades the previously generic multiple-flat-block conclusion in addendum-generic-event-rank.md to the full strict simple event architecture.
