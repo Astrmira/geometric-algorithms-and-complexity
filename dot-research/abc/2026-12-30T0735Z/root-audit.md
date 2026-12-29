@@ -1,0 +1,3 @@
+# Independent root audit
+
+Both native Python controls completed successfully, matching all nonblank output lines. Checked the four-point lower bound by covering the unit circle of admissible centers with fewer than two semicircle-length arcs for at most two outsiders; the three-outsider construction covers the circle strictly and the center disk by radial convexity. Checked the opening support branches, their C¹ junction and nonnegative curvature, cone inequality giving the converse, and the maximum convex support-gap at the long-axis tip. The exact gap is (B−A²)²/[A²(B−1+y0)] and has the stated near-critical order. These are strict singleton and normalized clearance theorems, not point-net size bounds.
