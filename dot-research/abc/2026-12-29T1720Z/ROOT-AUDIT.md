@@ -1,0 +1,5 @@
+# Independent root review
+
+C5 strict GP 68 true pairs equality with eight degree-six low labels/eight degree-seven high, exactly one low H-edge: checked omission-mask normalization by triple intersection, high J degree equations, common-five matching and high-edge capacity. Re-executed both exhaustive independent orders and targeted residual replay; all counts and residual payload identical, only 24 joint candidates before final common-six contradiction. Combined with earlier independent-low exclusion at least two H-low edges in stated profile; not all equality profiles eliminated.
+
+A5 ordinary designated two-sided physical radius geometry: checked combined spread <=2 makes all theta<=1; rank-one nonextremal baseline, explicit two-dimensional strict-norm baseline at equality block, incidence feature lift and private axes. Exact 24-bank rational replay matched, including 241 theta=1 negative pairs. With T1710Z exact m counterfamily at every combined spread cap>2, uniform dimension-overhead property has sharp length threshold 2 (squared price 4); constants +3/+4 are only proved upper bounds. No full navigation graph or broader complexity implication.
