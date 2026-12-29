@@ -1,0 +1,37 @@
+{
+  "exact": {
+    "complete_true_refinements": 18,
+    "epsilon_retries": 0,
+    "exact_crosscopy_sign_regions": 964,
+    "exact_refined_edge_matches": 1084,
+    "exact_refined_facet_matches": 844,
+    "generic_face_rank_controls": 4866,
+    "literal_support_tests": 20019,
+    "type_1plus1plus1plus1": 220,
+    "type_2plus1plus1": 507,
+    "type_2plus2": 117
+  },
+  "monte_carlo": {
+    "simplex5": {
+      "samples": 10000,
+      "expected21": 18.245203439081777,
+      "mean21": 18.2554,
+      "stderr21": 0.010701800636046506,
+      "expected_total_facets": 28.245203439081777
+    },
+    "cross8": {
+      "samples": 10000,
+      "expected21": 37.61534899493833,
+      "mean21": 37.608,
+      "stderr21": 0.027058211594291816,
+      "expected_total_facets": 61.61534899493833
+    },
+    "trig8": {
+      "samples": 10000,
+      "expected21": 37.005963336620255,
+      "mean21": 36.9619,
+      "stderr21": 0.02834687272909217,
+      "expected_total_facets": 65.00596333662025
+    }
+  }
+}
