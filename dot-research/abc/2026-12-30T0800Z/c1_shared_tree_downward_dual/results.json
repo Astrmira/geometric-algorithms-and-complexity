@@ -1,0 +1,135 @@
+{
+  "banks": [
+    {
+      "name": "balanced exit-only 9 x 4",
+      "n": 820,
+      "objective": "400/1",
+      "maxActiveBudget": "1/1",
+      "activeChecks": 820,
+      "downwardChecks": 820,
+      "monotonicityChecks": 819,
+      "cauchyChecks": 820,
+      "aTotal": "400/1"
+    },
+    {
+      "name": "spine pooled masses",
+      "n": 4,
+      "objective": "169/49",
+      "maxActiveBudget": "1/1",
+      "activeChecks": 4,
+      "downwardChecks": 4,
+      "monotonicityChecks": 3,
+      "cauchyChecks": 4,
+      "aTotal": "4/1"
+    },
+    {
+      "name": "branch partial downward transport",
+      "n": 4,
+      "objective": "50/17",
+      "maxActiveBudget": "1/1",
+      "activeChecks": 4,
+      "downwardChecks": 4,
+      "monotonicityChecks": 3,
+      "cauchyChecks": 4,
+      "aTotal": "4/1"
+    }
+  ],
+  "pool": [
+    {
+      "blocks": [
+        {
+          "n": 3,
+          "mean": "16/49"
+        },
+        {
+          "n": 1,
+          "mean": "1/49"
+        }
+      ],
+      "prefixChecks": 4
+    },
+    {
+      "blocks": [
+        {
+          "n": 10,
+          "mean": "1/10"
+        }
+      ],
+      "prefixChecks": 10
+    },
+    {
+      "blocks": [
+        {
+          "n": 1,
+          "mean": "2/11"
+        },
+        {
+          "n": 1,
+          "mean": "9/55"
+        },
+        {
+          "n": 1,
+          "mean": "8/55"
+        },
+        {
+          "n": 1,
+          "mean": "7/55"
+        },
+        {
+          "n": 1,
+          "mean": "6/55"
+        },
+        {
+          "n": 1,
+          "mean": "1/11"
+        },
+        {
+          "n": 1,
+          "mean": "4/55"
+        },
+        {
+          "n": 1,
+          "mean": "3/55"
+        },
+        {
+          "n": 1,
+          "mean": "2/55"
+        },
+        {
+          "n": 1,
+          "mean": "1/55"
+        }
+      ],
+      "prefixChecks": 10
+    },
+    {
+      "blocks": [
+        {
+          "n": 3,
+          "mean": "7/69"
+        },
+        {
+          "n": 7,
+          "mean": "29/322"
+        },
+        {
+          "n": 1,
+          "mean": "1/23"
+        },
+        {
+          "n": 1,
+          "mean": "1/46"
+        }
+      ],
+      "prefixChecks": 12
+    }
+  ],
+  "totals": {
+    "nodes": 828,
+    "activeChecks": 828,
+    "downwardChecks": 828,
+    "monotonicityChecks": 825,
+    "cauchyChecks": 828,
+    "poolPrefixChecks": 36
+  }
+}

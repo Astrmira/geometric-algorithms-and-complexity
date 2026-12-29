@@ -1,0 +1,98 @@
+{
+  "banks": [
+    {
+      "n": 10,
+      "splitChecks": 949,
+      "prefixLists": 8,
+      "tripleChecks": 120,
+      "possibleTraces": 56,
+      "records": 266,
+      "recordsObserved": 9218,
+      "recordCap": 1024,
+      "prefixWindowChecks": 105221,
+      "hitCoverage": 175022,
+      "eventChecks": 272384,
+      "probabilityChecks": 266,
+      "ratioChecks": 266
+    },
+    {
+      "n": 8,
+      "splitChecks": 173,
+      "prefixLists": 6,
+      "tripleChecks": 56,
+      "possibleTraces": 40,
+      "records": 149,
+      "recordsObserved": 1794,
+      "recordCap": 256,
+      "prefixWindowChecks": 17599,
+      "hitCoverage": 27466,
+      "eventChecks": 38144,
+      "probabilityChecks": 149,
+      "ratioChecks": 149
+    },
+    {
+      "n": 7,
+      "splitChecks": 27,
+      "prefixLists": 2,
+      "tripleChecks": 35,
+      "possibleTraces": 32,
+      "records": 106,
+      "recordsObserved": 770,
+      "recordCap": 128,
+      "prefixWindowChecks": 6611,
+      "hitCoverage": 9907,
+      "eventChecks": 13568,
+      "probabilityChecks": 106,
+      "ratioChecks": 106
+    }
+  ],
+  "spines": [
+    {
+      "m": 3,
+      "NBits": 82,
+      "depth": 27,
+      "maxLeafHitBits": 25,
+      "kBits": 28,
+      "activeToThresholdFloor1e6": "169643",
+      "uniformProfileBudget": "1",
+      "sharedObjective": 27,
+      "independentObjectiveLower": "H^2/8"
+    },
+    {
+      "m": 6,
+      "NBits": 1297,
+      "depth": 216,
+      "maxLeafHitBits": 430,
+      "kBits": 433,
+      "activeToThresholdFloor1e6": "169642",
+      "uniformProfileBudget": "1",
+      "sharedObjective": 216,
+      "independentObjectiveLower": "H^2/8"
+    },
+    {
+      "m": 9,
+      "NBits": 6562,
+      "depth": 729,
+      "maxLeafHitBits": 2185,
+      "kBits": 2188,
+      "activeToThresholdFloor1e6": "169642",
+      "uniformProfileBudget": "1",
+      "sharedObjective": 729,
+      "independentObjectiveLower": "H^2/8"
+    }
+  ],
+  "totals": {
+    "splitChecks": 1149,
+    "prefixLists": 16,
+    "tripleChecks": 211,
+    "possibleTraces": 128,
+    "records": 521,
+    "recordsObserved": 11782,
+    "recordCap": 1408,
+    "prefixWindowChecks": 129431,
+    "hitCoverage": 212395,
+    "eventChecks": 324096,
+    "probabilityChecks": 521,
+    "ratioChecks": 521
+  }
+}
