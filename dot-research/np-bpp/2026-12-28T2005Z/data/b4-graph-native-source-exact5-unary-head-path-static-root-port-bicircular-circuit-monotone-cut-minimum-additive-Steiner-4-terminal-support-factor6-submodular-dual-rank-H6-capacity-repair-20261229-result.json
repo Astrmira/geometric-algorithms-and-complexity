@@ -1,0 +1,126 @@
+{
+  "fixedCases": [
+    {
+      "kind": "dense",
+      "n": 270,
+      "m": 450,
+      "edges": 54,
+      "active": 54,
+      "rank": 36,
+      "nu": 18,
+      "maxMult": 1,
+      "minCircuit": {
+        "weights": 15,
+        "union": 15,
+        "edges": 5
+      },
+      "baseRepair": 2,
+      "repair": 18,
+      "fixed": "0",
+      "actualU": 162
+    },
+    {
+      "kind": "shared",
+      "n": 162,
+      "m": 270,
+      "edges": 54,
+      "active": 54,
+      "rank": 36,
+      "nu": 18,
+      "maxMult": 4,
+      "minCircuit": {
+        "weights": 15,
+        "union": 12,
+        "edges": 5
+      },
+      "baseRepair": 1,
+      "repair": 9,
+      "fixed": "0",
+      "actualU": 114
+    },
+    {
+      "kind": "parallel",
+      "n": 135,
+      "m": 225,
+      "edges": 27,
+      "active": 27,
+      "rank": 18,
+      "nu": 9,
+      "maxMult": 1,
+      "minCircuit": {
+        "weights": 9,
+        "union": 9,
+        "edges": 3
+      },
+      "baseRepair": 1,
+      "repair": 9,
+      "fixed": "0",
+      "actualU": 81
+    },
+    {
+      "kind": "handcuff",
+      "n": 135,
+      "m": 225,
+      "edges": 27,
+      "active": 27,
+      "rank": 18,
+      "nu": 9,
+      "maxMult": 1,
+      "minCircuit": {
+        "weights": 9,
+        "union": 9,
+        "edges": 3
+      },
+      "baseRepair": 1,
+      "repair": 9,
+      "fixed": "0",
+      "actualU": 81
+    },
+    {
+      "kind": "loop",
+      "n": 54,
+      "m": 90,
+      "edges": 9,
+      "active": 9,
+      "rank": 9,
+      "nu": 0,
+      "maxMult": 1,
+      "minCircuit": null,
+      "baseRepair": 0,
+      "repair": 0,
+      "fixed": "512",
+      "actualU": 27
+    },
+    {
+      "kind": "long",
+      "n": 225,
+      "m": 375,
+      "edges": 9,
+      "active": 9,
+      "rank": 9,
+      "nu": 0,
+      "maxMult": 1,
+      "minCircuit": null,
+      "baseRepair": 0,
+      "repair": 0,
+      "fixed": "10077696",
+      "actualU": 99
+    }
+  ],
+  "abstract": {
+    "count": 64,
+    "dependent": 46,
+    "circuits": 455,
+    "pairs": 647,
+    "augmentation": 62621,
+    "repairChecks": 562,
+    "maxRepairRatio": 1.25
+  },
+  "random": {
+    "graphs": 64,
+    "edges": 5,
+    "randomChecks": 68608,
+    "positive": 431,
+    "dependent": 0
+  }
+}
