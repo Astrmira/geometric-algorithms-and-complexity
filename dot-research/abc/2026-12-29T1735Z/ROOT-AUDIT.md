@@ -1,0 +1,3 @@
+# Independent root review
+
+Greedy open interval stabbing at the midpoint of largest eligible left and minimum right endpoint proves equality with disjoint packing even for touching endpoints. The positive row/column levels ensure x<=y, so the min/max kernel has exactly the target threshold on all positives, never above on negatives. A small lift of original strict incidence witness preserves signs; two private norm-completing coordinates preserve cross dot. Dimension d0+kappa+2. Reviewed the sharp linear family and margin/spread corollaries. Independently reran the entire exact replay, 56 banks, 58,368 rational signs and 3,080 physical comparisons, byte-equivalent JSON. Scope only finite single-source geometric incidence table.
