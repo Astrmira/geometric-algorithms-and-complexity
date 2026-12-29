@@ -1,0 +1,3 @@
+# C5 sharp ordinary radial triples and H16 full-row exclusion
+
+Tetrahedral hull k interior points: ordinary true two-hull triples ≤5k+1 and sharp all k by explicit strict physical ball centers on axial inner stock and generic rational perturbation. Distinct from previous clique 4k+2. Any full six-edge row partitions tetrahedral hull by actual ball-trace separators; with k12 the sector-safe-set count plus opposite hull vertex where necessary gives safe five using existing H6=3 and H11=7. Thus tetrahedral-hull H16=12 candidate must have every interior row≤5, total≤60, independent of general position and not full solution. Root reviewed proof and reran actual independent integer sphere controls, all semantic JSON match.

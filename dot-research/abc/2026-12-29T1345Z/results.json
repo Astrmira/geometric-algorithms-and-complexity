@@ -1,0 +1,382 @@
+{
+  "axis": [
+    {
+      "k": 1,
+      "targetCount": 6,
+      "tests": 30,
+      "minGap": "40000",
+      "barycentric": 1
+    },
+    {
+      "k": 2,
+      "targetCount": 11,
+      "tests": 66,
+      "minGap": "4",
+      "barycentric": 2
+    },
+    {
+      "k": 3,
+      "targetCount": 16,
+      "tests": 112,
+      "minGap": "4",
+      "barycentric": 3
+    },
+    {
+      "k": 4,
+      "targetCount": 21,
+      "tests": 168,
+      "minGap": "4",
+      "barycentric": 4
+    },
+    {
+      "k": 6,
+      "targetCount": 31,
+      "tests": 310,
+      "minGap": "4",
+      "barycentric": 6
+    },
+    {
+      "k": 8,
+      "targetCount": 41,
+      "tests": 492,
+      "minGap": "4",
+      "barycentric": 8
+    },
+    {
+      "k": 12,
+      "targetCount": 61,
+      "tests": 976,
+      "minGap": "4",
+      "barycentric": 12
+    },
+    {
+      "k": 24,
+      "targetCount": 121,
+      "tests": 3388,
+      "minGap": "4",
+      "barycentric": 24
+    },
+    {
+      "k": 64,
+      "targetCount": 321,
+      "tests": 21828,
+      "minGap": "4",
+      "barycentric": 64
+    },
+    {
+      "k": 100,
+      "targetCount": 501,
+      "tests": 52104,
+      "minGap": "4",
+      "barycentric": 100
+    }
+  ],
+  "generic": [
+    {
+      "k": 1,
+      "seed": 43,
+      "stats": {
+        "orient": 5,
+        "pow": 5,
+        "zeroD": 0,
+        "zeroP": 0
+      },
+      "pairs": 10,
+      "triples": 10,
+      "twoHull": 6,
+      "clique": 6,
+      "witnessTests": 30,
+      "minWitnessGap": "40000000002648199999991660017",
+      "sector": {
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tests": 0,
+        "safeForm": 0,
+        "firstSafe": null
+      }
+    },
+    {
+      "k": 2,
+      "seed": 44,
+      "stats": {
+        "orient": 15,
+        "pow": 30,
+        "zeroD": 0,
+        "zeroP": 0
+      },
+      "pairs": 14,
+      "triples": 19,
+      "twoHull": 11,
+      "clique": 9,
+      "witnessTests": 66,
+      "minWitnessGap": "3999687566736000018117513",
+      "sector": {
+        "counts": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "tests": 2,
+        "safeForm": 0,
+        "firstSafe": null
+      }
+    },
+    {
+      "k": 3,
+      "seed": 45,
+      "stats": {
+        "orient": 35,
+        "pow": 105,
+        "zeroD": 0,
+        "zeroP": 0
+      },
+      "pairs": 18,
+      "triples": 29,
+      "twoHull": 16,
+      "clique": 12,
+      "witnessTests": 112,
+      "minWitnessGap": "3999609272476000004044026",
+      "sector": {
+        "counts": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "tests": 6,
+        "safeForm": 0,
+        "firstSafe": null
+      }
+    },
+    {
+      "k": 4,
+      "seed": 46,
+      "stats": {
+        "orient": 70,
+        "pow": 280,
+        "zeroD": 0,
+        "zeroP": 0
+      },
+      "pairs": 22,
+      "triples": 40,
+      "twoHull": 21,
+      "clique": 15,
+      "witnessTests": 168,
+      "minWitnessGap": "3999306651715999994038565",
+      "sector": {
+        "counts": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "tests": 12,
+        "safeForm": 0,
+        "firstSafe": null
+      }
+    },
+    {
+      "k": 6,
+      "seed": 48,
+      "stats": {
+        "orient": 210,
+        "pow": 1260,
+        "zeroD": 0,
+        "zeroP": 0
+      },
+      "pairs": 30,
+      "triples": 60,
+      "twoHull": 31,
+      "clique": 21,
+      "witnessTests": 310,
+      "minWitnessGap": "3997856688395999996596677",
+      "sector": {
+        "counts": [
+          0,
+          5,
+          0,
+          0
+        ],
+        "tests": 30,
+        "safeForm": 1,
+        "firstSafe": 434
+      }
+    },
+    {
+      "k": 8,
+      "seed": 50,
+      "stats": {
+        "orient": 495,
+        "pow": 3960,
+        "zeroD": 0,
+        "zeroP": 0
+      },
+      "pairs": 38,
+      "triples": 84,
+      "twoHull": 41,
+      "clique": 27,
+      "witnessTests": 492,
+      "minWitnessGap": "3998776792539999981158468",
+      "sector": {
+        "counts": [
+          0,
+          7,
+          0,
+          0
+        ],
+        "tests": 56,
+        "safeForm": 22,
+        "firstSafe": 434
+      }
+    },
+    {
+      "k": 12,
+      "seed": 54,
+      "stats": {
+        "orient": 1820,
+        "pow": 21840,
+        "zeroD": 0,
+        "zeroP": 0
+      },
+      "pairs": 54,
+      "triples": 129,
+      "twoHull": 61,
+      "clique": 39,
+      "witnessTests": 976,
+      "minWitnessGap": "3997198014515999991453433",
+      "sector": {
+        "counts": [
+          0,
+          11,
+          0,
+          0
+        ],
+        "tests": 132,
+        "safeForm": 532,
+        "firstSafe": 434
+      }
+    }
+  ],
+  "clones": [
+    {
+      "key": "clone-2sector-1",
+      "stats": {
+        "orient": 1820,
+        "pow": 21840,
+        "zeroD": 0,
+        "zeroP": 0
+      },
+      "pairs": 65,
+      "triples": 147,
+      "safe": 378,
+      "sector": {
+        "counts": [
+          10,
+          1,
+          0,
+          0
+        ],
+        "tests": 322,
+        "safeForm": 103,
+        "firstSafe": 2273
+      }
+    },
+    {
+      "key": "clone-2sector-2",
+      "stats": {
+        "orient": 1820,
+        "pow": 21840,
+        "zeroD": 0,
+        "zeroP": 0
+      },
+      "pairs": 73,
+      "triples": 150,
+      "safe": 414,
+      "sector": {
+        "counts": [
+          9,
+          2,
+          0,
+          0
+        ],
+        "tests": 481,
+        "safeForm": 132,
+        "firstSafe": 12385
+      }
+    },
+    {
+      "key": "clone-2sector-3",
+      "stats": {
+        "orient": 1820,
+        "pow": 21840,
+        "zeroD": 0,
+        "zeroP": 0
+      },
+      "pairs": 64,
+      "triples": 142,
+      "safe": 432,
+      "sector": {
+        "counts": [
+          8,
+          3,
+          0,
+          0
+        ],
+        "tests": 602,
+        "safeForm": 150,
+        "firstSafe": 8865
+      }
+    },
+    {
+      "key": "clone-2sector-4",
+      "stats": {
+        "orient": 1820,
+        "pow": 21840,
+        "zeroD": 0,
+        "zeroP": 0
+      },
+      "pairs": 61,
+      "triples": 136,
+      "safe": 450,
+      "sector": {
+        "counts": [
+          7,
+          4,
+          0,
+          0
+        ],
+        "tests": 681,
+        "safeForm": 90,
+        "firstSafe": 4705
+      }
+    },
+    {
+      "key": "clone-2sector-5",
+      "stats": {
+        "orient": 1820,
+        "pow": 21840,
+        "zeroD": 0,
+        "zeroP": 0
+      },
+      "pairs": 64,
+      "triples": 140,
+      "safe": 463,
+      "sector": {
+        "counts": [
+          6,
+          5,
+          0,
+          0
+        ],
+        "tests": 722,
+        "safeForm": 66,
+        "firstSafe": 2273
+      }
+    }
+  ]
+}
