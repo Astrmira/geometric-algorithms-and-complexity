@@ -1,0 +1,307 @@
+{
+  "four": {
+    "fourPairPureSignDP": [
+      {
+        "forbiddenCoordinateEdges": [],
+        "allowedSignVectors": 16,
+        "minimumTotalFixedContactsForNine": 29,
+        "layerSizes": [
+          1,
+          81,
+          1821,
+          14549,
+          42777,
+          58525,
+          58065,
+          50617,
+          39203,
+          26333
+        ],
+        "minima": [
+          0,
+          2,
+          5,
+          8,
+          12,
+          16,
+          20,
+          24,
+          29
+        ]
+      },
+      {
+        "forbiddenCoordinateEdges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "allowedSignVectors": 12,
+        "minimumTotalFixedContactsForNine": 26,
+        "layerSizes": [
+          1,
+          54,
+          671,
+          2497,
+          3567,
+          3284,
+          2510,
+          1586,
+          794,
+          299
+        ],
+        "minima": [
+          0,
+          2,
+          4,
+          7,
+          10,
+          14,
+          18,
+          22,
+          26
+        ]
+      },
+      {
+        "forbiddenCoordinateEdges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "allowedSignVectors": 10,
+        "minimumTotalFixedContactsForNine": 25,
+        "layerSizes": [
+          1,
+          42,
+          347,
+          790,
+          832,
+          638,
+          386,
+          176,
+          56,
+          11
+        ],
+        "minima": [
+          0,
+          2,
+          4,
+          7,
+          10,
+          13,
+          17,
+          21,
+          25
+        ]
+      },
+      {
+        "forbiddenCoordinateEdges": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "allowedSignVectors": 9,
+        "minimumTotalFixedContactsForNine": 24,
+        "layerSizes": [
+          1,
+          36,
+          225,
+          424,
+          381,
+          256,
+          130,
+          46,
+          10,
+          1
+        ],
+        "minima": [
+          0,
+          2,
+          4,
+          7,
+          10,
+          13,
+          16,
+          20,
+          24
+        ]
+      },
+      {
+        "forbiddenCoordinateEdges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "allowedSignVectors": 9,
+        "minimumTotalFixedContactsForNine": 26,
+        "layerSizes": [
+          1,
+          36,
+          237,
+          411,
+          378,
+          256,
+          130,
+          46,
+          10,
+          1
+        ],
+        "minima": [
+          0,
+          2,
+          4,
+          7,
+          10,
+          14,
+          18,
+          22,
+          26
+        ]
+      }
+    ],
+    "unlabeledClasses": 5,
+    "labeledNormalizedBanksWithNineAllowedCorners": 26,
+    "planarCliqueFamily": {
+      "budgets": [
+        1,
+        32
+      ],
+      "budgetCount": 32,
+      "physicalEdges": 4033,
+      "unitTruths": 1056,
+      "projectedComparisons": 45760
+    }
+  },
+  "depth": {
+    "cyclicOrderChecks": 120,
+    "diagonals": 600,
+    "types": [
+      {
+        "l": 1,
+        "r": 2,
+        "incidenceExcess": 1,
+        "demandGain": 1
+      },
+      {
+        "l": 1,
+        "r": 3,
+        "incidenceExcess": 2,
+        "demandGain": 1
+      },
+      {
+        "l": 1,
+        "r": 4,
+        "incidenceExcess": 3,
+        "demandGain": 1
+      },
+      {
+        "l": 2,
+        "r": 2,
+        "incidenceExcess": 2,
+        "demandGain": 2
+      },
+      {
+        "l": 2,
+        "r": 3,
+        "incidenceExcess": 3,
+        "demandGain": 3
+      },
+      {
+        "l": 2,
+        "r": 4,
+        "incidenceExcess": 4,
+        "demandGain": 4
+      },
+      {
+        "l": 3,
+        "r": 3,
+        "incidenceExcess": 4,
+        "demandGain": 5
+      },
+      {
+        "l": 3,
+        "r": 4,
+        "incidenceExcess": 5,
+        "demandGain": 7
+      },
+      {
+        "l": 4,
+        "r": 4,
+        "incidenceExcess": 6,
+        "demandGain": 10
+      }
+    ],
+    "allArityFamiliesRemainingAtN11": [
+      {
+        "S": 18,
+        "g": 30,
+        "c44": 3,
+        "multiplicity": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "S": 18,
+        "g": 28,
+        "c44": 2,
+        "multiplicity": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "pairedEightSiteSplits": {
+      "5": {
+        "minimumSharedCrossEdges": 1,
+        "validJointTables": 36
+      },
+      "6": {
+        "minimumSharedCrossEdges": 4,
+        "validJointTables": 28
+      },
+      "7": {
+        "minimumSharedCrossEdges": 6,
+        "validJointTables": 16
+      },
+      "8": {
+        "minimumSharedCrossEdges": 8,
+        "validJointTables": 5
+      }
+    },
+    "scope": "The exact maximum for unbounded-budget depth one is not determined; this proves at most ten. Explicit K5 witness included in proof."
+  }
+}

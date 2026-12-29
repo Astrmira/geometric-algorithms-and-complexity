@@ -1,0 +1,113 @@
+{
+  "cyclicOrderChecks": 120,
+  "diagonals": 600,
+  "types": [
+    {
+      "l": 1,
+      "r": 2,
+      "incidenceExcess": 1,
+      "demandGain": 1
+    },
+    {
+      "l": 1,
+      "r": 3,
+      "incidenceExcess": 2,
+      "demandGain": 1
+    },
+    {
+      "l": 1,
+      "r": 4,
+      "incidenceExcess": 3,
+      "demandGain": 1
+    },
+    {
+      "l": 2,
+      "r": 2,
+      "incidenceExcess": 2,
+      "demandGain": 2
+    },
+    {
+      "l": 2,
+      "r": 3,
+      "incidenceExcess": 3,
+      "demandGain": 3
+    },
+    {
+      "l": 2,
+      "r": 4,
+      "incidenceExcess": 4,
+      "demandGain": 4
+    },
+    {
+      "l": 3,
+      "r": 3,
+      "incidenceExcess": 4,
+      "demandGain": 5
+    },
+    {
+      "l": 3,
+      "r": 4,
+      "incidenceExcess": 5,
+      "demandGain": 7
+    },
+    {
+      "l": 4,
+      "r": 4,
+      "incidenceExcess": 6,
+      "demandGain": 10
+    }
+  ],
+  "allArityFamiliesRemainingAtN11": [
+    {
+      "S": 18,
+      "g": 30,
+      "c44": 3,
+      "multiplicity": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "S": 18,
+      "g": 28,
+      "c44": 2,
+      "multiplicity": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "pairedEightSiteSplits": {
+    "5": {
+      "minimumSharedCrossEdges": 1,
+      "validJointTables": 36
+    },
+    "6": {
+      "minimumSharedCrossEdges": 4,
+      "validJointTables": 28
+    },
+    "7": {
+      "minimumSharedCrossEdges": 6,
+      "validJointTables": 16
+    },
+    "8": {
+      "minimumSharedCrossEdges": 8,
+      "validJointTables": 5
+    }
+  },
+  "scope": "The exact maximum for unbounded-budget depth one is not determined; this proves at most ten. Explicit K5 witness included in proof."
+}
