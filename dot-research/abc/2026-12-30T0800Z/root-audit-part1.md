@@ -1,0 +1,3 @@
+# Root audit — grouped radial and tree functional
+
+Checked strict group magnitude gaps in both C-sign cases, three independent direction spans, at most seven exceptional children/eight disjoint windows and exact common depth allocation. Verified the active-subtree uniform matroid marginal convex hull and Cauchy/concave directional derivative optimum, including zero weights and water filling; logarithmic-depth spine mass criterion does not imply generic 3D representation. Native Node root regenerated all three result files exactly. Physical replay covers 48 actual radial sites/708 balls, 36 actual hierarchical sites/432 balls, and exact allocation witnesses. Scope is all thresholds in explicitly restricted grouped/local similarity models; no general C1 or C3 closure.

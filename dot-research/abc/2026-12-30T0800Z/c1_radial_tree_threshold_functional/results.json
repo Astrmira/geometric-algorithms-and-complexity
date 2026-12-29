@@ -1,0 +1,87 @@
+{
+  "banks": [
+    {
+      "name": "balanced 4-ary depth3",
+      "nodes": 85,
+      "B": "15/1",
+      "objective": "225/1",
+      "maxBudget": "1/1",
+      "capacity": 85,
+      "waterChecks": 0,
+      "profileChecks": 85
+    },
+    {
+      "name": "actual saturated and fractional children",
+      "nodes": 11,
+      "B": "18/5",
+      "objective": "324/25",
+      "maxBudget": "1/1",
+      "capacity": 11,
+      "waterChecks": 10,
+      "profileChecks": 11
+    },
+    {
+      "name": "saturated children with internal subtrees",
+      "nodes": 35,
+      "B": "42/5",
+      "objective": "1764/25",
+      "maxBudget": "1/1",
+      "capacity": 35,
+      "waterChecks": 10,
+      "profileChecks": 35
+    }
+  ],
+  "spines": [
+    {
+      "m": 12,
+      "N": "16777216",
+      "kMin": "256",
+      "Rmax": "65536",
+      "depth": 10,
+      "terminalSpineSize": "16",
+      "maxActiveLeafMassNumerator": "94",
+      "maxActiveLeafMassDenominator": "16777216",
+      "B": "1023/512",
+      "Phi": "1046529/262144",
+      "minChildren": "48",
+      "maxChildren": "3670016",
+      "virtualLeafCount": "7864304"
+    },
+    {
+      "m": 24,
+      "N": "281474976710656",
+      "kMin": "65536",
+      "Rmax": "4294967296",
+      "depth": 18,
+      "terminalSpineSize": "4096",
+      "maxActiveLeafMassNumerator": "11200",
+      "maxActiveLeafMassDenominator": "281474976710656",
+      "B": "262143/131072",
+      "Phi": "68718952449/17179869184",
+      "minChildren": "12288",
+      "maxChildren": "240518168576",
+      "virtualLeafCount": "1477468745728"
+    },
+    {
+      "m": 48,
+      "N": "79228162514264337593543950336",
+      "kMin": "4294967296",
+      "Rmax": "18446744073709551616",
+      "depth": 34,
+      "terminalSpineSize": "268435456",
+      "maxActiveLeafMassNumerator": "728610670",
+      "maxActiveLeafMassDenominator": "79228162514264337593543950336",
+      "B": "17179869183/8589934592",
+      "Phi": "295147905144993087489/73786976294838206464",
+      "minChildren": "805306368",
+      "maxChildren": "1033017668127734890496",
+      "virtualLeafCount": "14609821306377696444416"
+    }
+  ],
+  "totals": {
+    "explicitNodes": 131,
+    "capacityChecks": 131,
+    "waterFillChecks": 20,
+    "profileDP": 131
+  }
+}
