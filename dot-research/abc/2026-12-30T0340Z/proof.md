@@ -1,0 +1,37 @@
+# Eight-pair K17 F4 forcing-region budget, with sharper degree-four S-star restriction
+
+## Results
+
+For a hypothetical normalized actual plane B5 clique of 17 olds on eight pairs:
+
+* Any four pairwise incompatible actual required-negative literals have total disjoint forcing region paid-pair count T<=6.
+* If T=6, its four region sizes cannot be 3,1,1,1 (only 2,2,1,1 remains).
+* For four incompatible neighbors of any actual degree-four S star, the stronger T<=5 holds.
+
+These are general signed necessity theorems, not a general F K4 exclusion for K17. They use exact c(7)=14, the known actual forcing-region lemma, and planar contractions.
+
+## 1. Force T<=6 and exclude sizes 3,1,1,1
+
+Let q_i, i=1..4, be the mutually incompatible actual required-negative poles, G_i the groups of old traces forcing them negative, and R_i their pairwise coordinate-disjoint forcing regions. Every group has at least three old traces by conditioning on the opposite sign and deleting fixed pairs (17−c(7)>=3). Use the validity of group-internal clique preservation after deleting all other regions and the existence of a direct forcing contact per old from the original forcing-region theorem.
+
+Write t_i for the number of pairs in R_i, T=sum t_i, and k=8−T for the outside pairs. For any i delete the other three regions and fix q_i negative, removing its now known coordinate. The entire G_i clique survives on at most t_i−1+k remaining pairs. If this count is at most one, the bank has at most two states, impossible. For T>=7 there is some i with this small count: if T=7 some t_i=1 and k=1, and if T=8 some t_i<=2 and k=0. Thus T<=6. If T=6, the positive integer region-size tuples are 3,1,1,1 or 2,2,1,1.
+
+The two outside pairs at T=6 have a useful property for each singleton group. Every old in such a group directly contacts its q_i. Choose real witnesses of the at least three group olds; after deleting the other regions and conditioning on q_i negative, they are pairwise distinct on the two outside coordinates that the surviving words use. Otherwise two projected original witnesses would satisfy both of their identical-coordinate reduced-word conditions, contrary to the retained clique. Thus both outside pairs are directly contacted by some group olds and each has both signs compatible with q_i-negative (at least three distinct assignments of two bits use both values of each bit). As in b5-t8-k17-no-F-K5, a conflict path from q_i negative to another required-negative literal cannot visit either of these outside coordinate pairs: visiting a paid coordinate along the route would force a definite sign of that coordinate from q_i-negative, contradicting the two compatible possibilities.
+
+For sizes 3,1,1,1, contract the three singleton groups' old vertices onto their respective q_i via the direct contact edges, contract the two outside matching pairs and the connected physical size-three forcing region into single vertices. All these branch sets are disjoint. The three singleton q_i have actual contacts across their groups to both outside pairs, giving K3,2. A conflict route from each singleton q_i to the literal of the size-three region avoids the other two forcing regions and the two outside coordinates by the preceding property; it must connect that singleton's pair directly into the size-three region after contractions. These three edges complete a K3,3 between the three singleton q_i and the two outside-pair vertices plus the size-three region vertex. Nonplanar, contradiction.
+
+## 2. Degree-four S star
+
+Let p be the actual center pole of a degree-four S star with neighbor poles q_1,...,q_4. The old word U_i={p,q_i} belongs to group G_i forcing q_i negative. Any other trace in that group must force p positive, otherwise it would overlap U_i. Thus for every i there are individual witnesses with q_i-negative and p-negative (U_i), and q_i-negative and p-positive (its other >=2 group olds). Neither sign of p can force any of the four q_i negative: choose any other group witness with that p sign, whose q_j-negative conflicts with q_i-negative. This also shows p's coordinate is not one of the four q_i coordinates. Moreover every genuine defining route of R_i avoids the p coordinate: its endpoint requirements are r-negative (implies q_i-negative) and bar(q_i)-negative. Both requirements individually feasible, and q_i-negative is compatible with both p signs by the witnesses just described. One must be careful here: the r endpoint may force a p sign. But if the defining route visited the p coordinate, then the other endpoint bar(q_i)-negative would force the opposite p sign, i.e. that p sign's opposite would force q_i-negative by contrapositive. We have just shown neither p sign forces q_i-negative. Thus no such route visits p. Consequently the p coordinate is wholly outside the four regions.
+
+Assume for contradiction the remaining T=6 case, sizes 2,2,1,1. Its two outside pairs are p and another z. For the two singleton groups i, all other at least two olds besides U_i force p positive; after deletion of other regions and fixing q_i negative and p positive, their traces remain two distinct nonempty conditions on just the z outside pair. Hence z has both signs compatible with q_i-negative, and its coordinate is actually directly contacted by some group old. This is also a consequence of the earlier general singleton two-outside-pair property. Each singleton q_i's group directly connects to both p and z.
+
+Contract each connected physical region R_i to one vertex (including its matching edges), and contract each U_i old onto its q_i vertex along its original direct q_i contact. For the two singleton groups, also contract all their other old sites onto q_i as they directly contact it. Contract the two outside matching pairs p,z. These are actual disjoint plane branch sets; in particular p is outside all regions. The graph on the six retained vertices consists at minimum of the following distinct simple edges:
+
+* p to all four region vertices, from the four S star words U_i;
+* z to the two singleton region vertices from actual group contacts;
+* all five group-group edges involving at least one singleton, from their genuine conflict paths. Such paths avoid every other forcing region and both outside coordinates (each singleton q_i has both signs compatible with both outside coordinates), so after the endpoint-region contractions a direct connecting edge must exist.
+
+These are eleven distinct edges so far. Consider the required conflict route between the two double-region q literals. It avoids the other two singleton regions (forcing-region route disjointness) and also p's coordinate, because both signs of p are compatible with either endpoint. Thus it is confined to the two endpoint regions and possibly z. If a direct connecting edge between the two contracted double regions already exists, all four region vertices form K4 and the p vertex adjacent to every one gives an actual K5 minor, nonplanar. Otherwise the conflict route has to pass through z. In the contracted graph this requires both z-to-double-region edges (the only remaining intermediate vertex available). These are two distinct additional edges, not among the eleven counted, so the simple planar graph on six vertices has at least thirteen edges, exceeding 3*6−6=12. Either case is impossible.
+
+Combined with Section 1 this forces T<=5 for the degree-four S-star neighbor clique. There is no claim about the remaining T=4,5 cases or existence of a degree-four star in the actual K17 frontier.
