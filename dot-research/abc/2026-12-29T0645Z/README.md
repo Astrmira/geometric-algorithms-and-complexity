@@ -1,0 +1,9 @@
+# A/B/C geometry: improved generic C7 coefficient, C4 residual-bound strengthening and geometric obstruction families
+
+Baseline v5 main `80dc46c57f45624e42d1a6f0185a42f80b76d8f61edd7e2cd0a96cb76f49648e`. Five additional proof packages independently reviewed and exact controls rerun.
+
+- C7 strengthens the [Zariski-generic linear upper bound](../2026-12-29T0640Z/C7/generic-linear/proof.md) to **<14.166(N−1)**. Under stated noncolliding signatures and field rank, arithmetic defect b or omitted color count t gives m≤3(t+b)+3log₃179(N−1); offsets/displacements are arbitrary reals. Multiquadratic discriminant base, cubic character pivots, weighted-degree18 Hermite rows and multihomogeneous Bézout KKT bound. No unconditional all-list result.
+- C4 final reflected direction types21/30 excluded through **2.12** via true color-split energy inequalities, positive E<C and p/t lower bounds, independently replicated Bernstein coefficient minima. Still a restricted statement until every other class independently verified at same threshold; global lower bound from preceding batch is 2.022.
+- C5 whole-space obstruction to extending the fixed TIGHT 11-point template by any additional distinct site: two disjoint safe four-sets, mirror cap 2m−8 for all its m≥12 extensions; sharp 16 for m=12 restricted family. Exact 626-box and 16 inversion-chart certificates verified, not a bound for arbitrary templates.
+- A3 single nonforced optimal chord construction limiting ratio 2/√3, strict nearby two-extra-edge ratio 3/(1+√3); not a general sharp constant. Symbolic quadratic field sign control and independent 6-site full graph masks.
+- B5 K8 with unrestricted hidden comparisons requires four pairs; strict depth one requires six. Full physical sphere and 64 binary corners checked. Arbitrary-budget depth-one clique capacity lies 8..10, exact value unknown.
