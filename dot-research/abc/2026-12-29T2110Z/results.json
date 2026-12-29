@@ -1,0 +1,939 @@
+{
+  "cases": [
+    {
+      "radices": [
+        2,
+        2
+      ],
+      "n": 4,
+      "queries": 16,
+      "switchCount": {
+        "identity": 0,
+        "suffix": 4
+      },
+      "mixed": 12,
+      "adjInventory": 4,
+      "aTotal": 0,
+      "totalHits": 8,
+      "maxHit": 2,
+      "maxA": 0,
+      "plans": [
+        {
+          "B": 2,
+          "large": 0,
+          "blocks": 2,
+          "blockProducts": [
+            2,
+            2
+          ],
+          "Pairs": 4,
+          "bins": 4,
+          "hitLarge": 0,
+          "blockPairs": 0,
+          "pairWitnesses": 8,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 0,
+          "heavyK": 0
+        },
+        {
+          "B": 3,
+          "large": 0,
+          "blocks": 1,
+          "blockProducts": [
+            4
+          ],
+          "Pairs": 6,
+          "bins": 1,
+          "hitLarge": 0,
+          "blockPairs": 1,
+          "pairWitnesses": 8,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 0,
+          "heavyK": 0
+        }
+      ],
+      "packs": [
+        {
+          "cap": 1,
+          "queries": 1,
+          "totalHitCount": 2,
+          "pairIncidences": 1,
+          "distinctPairs": 1,
+          "maxCodegree": 1
+        },
+        {
+          "cap": 2,
+          "queries": 1,
+          "totalHitCount": 2,
+          "pairIncidences": 1,
+          "distinctPairs": 1,
+          "maxCodegree": 1
+        },
+        {
+          "cap": 3,
+          "queries": 1,
+          "totalHitCount": 2,
+          "pairIncidences": 1,
+          "distinctPairs": 1,
+          "maxCodegree": 1
+        }
+      ],
+      "geometry": {
+        "radices": [
+          2,
+          2
+        ],
+        "exponentChecks": 64,
+        "physicalChecks": 64,
+        "hits": 8,
+        "maxPowerBits": 65569
+      }
+    },
+    {
+      "radices": [
+        2,
+        3
+      ],
+      "n": 6,
+      "queries": 36,
+      "switchCount": {
+        "identity": 1,
+        "suffix": 4
+      },
+      "mixed": 18,
+      "adjInventory": 7,
+      "aTotal": 2,
+      "totalHits": 23,
+      "maxHit": 3,
+      "maxA": 1,
+      "plans": [
+        {
+          "B": 2,
+          "large": 1,
+          "blocks": 1,
+          "blockProducts": [
+            2
+          ],
+          "Pairs": 3,
+          "bins": 3,
+          "hitLarge": 14,
+          "blockPairs": 0,
+          "pairWitnesses": 9,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 2,
+          "heavyK": 5
+        },
+        {
+          "B": 3,
+          "large": 0,
+          "blocks": 1,
+          "blockProducts": [
+            6
+          ],
+          "Pairs": 15,
+          "bins": 1,
+          "hitLarge": 0,
+          "blockPairs": 6,
+          "pairWitnesses": 23,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 2,
+          "heavyK": 5
+        }
+      ],
+      "packs": [
+        {
+          "cap": 1,
+          "queries": 1,
+          "totalHitCount": 3,
+          "pairIncidences": 3,
+          "distinctPairs": 3,
+          "maxCodegree": 1
+        },
+        {
+          "cap": 2,
+          "queries": 3,
+          "totalHitCount": 7,
+          "pairIncidences": 5,
+          "distinctPairs": 3,
+          "maxCodegree": 2
+        },
+        {
+          "cap": 3,
+          "queries": 4,
+          "totalHitCount": 9,
+          "pairIncidences": 6,
+          "distinctPairs": 3,
+          "maxCodegree": 3
+        }
+      ],
+      "geometry": {
+        "radices": [
+          2,
+          3
+        ],
+        "exponentChecks": 216,
+        "physicalChecks": 216,
+        "hits": 23,
+        "maxPowerBits": 194593
+      }
+    },
+    {
+      "radices": [
+        3,
+        4,
+        2
+      ],
+      "n": 24,
+      "queries": 576,
+      "switchCount": {
+        "identity": 3,
+        "suffix": 23
+      },
+      "mixed": 96,
+      "adjInventory": 46,
+      "aTotal": 132,
+      "totalHits": 696,
+      "maxHit": 6,
+      "maxA": 3,
+      "plans": [
+        {
+          "B": 2,
+          "large": 2,
+          "blocks": 1,
+          "blockProducts": [
+            2
+          ],
+          "Pairs": 12,
+          "bins": 12,
+          "hitLarge": 552,
+          "blockPairs": 0,
+          "pairWitnesses": 144,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 132,
+          "heavyK": 308
+        },
+        {
+          "B": 3,
+          "large": 1,
+          "blocks": 2,
+          "blockProducts": [
+            3,
+            2
+          ],
+          "Pairs": 36,
+          "bins": 20,
+          "hitLarge": 312,
+          "blockPairs": 48,
+          "pairWitnesses": 384,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 132,
+          "heavyK": 308
+        },
+        {
+          "B": 4,
+          "large": 0,
+          "blocks": 2,
+          "blockProducts": [
+            12,
+            2
+          ],
+          "Pairs": 144,
+          "bins": 14,
+          "hitLarge": 0,
+          "blockPairs": 310,
+          "pairWitnesses": 696,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 132,
+          "heavyK": 308
+        }
+      ],
+      "packs": [
+        {
+          "cap": 1,
+          "queries": 30,
+          "totalHitCount": 75,
+          "pairIncidences": 71,
+          "distinctPairs": 71,
+          "maxCodegree": 1
+        },
+        {
+          "cap": 2,
+          "queries": 51,
+          "totalHitCount": 131,
+          "pairIncidences": 128,
+          "distinctPairs": 78,
+          "maxCodegree": 2
+        },
+        {
+          "cap": 3,
+          "queries": 65,
+          "totalHitCount": 173,
+          "pairIncidences": 176,
+          "distinctPairs": 85,
+          "maxCodegree": 3
+        }
+      ],
+      "geometry": {
+        "radices": [
+          3,
+          4,
+          2
+        ],
+        "exponentChecks": 13824,
+        "physicalChecks": 0,
+        "hits": 0,
+        "maxPowerBits": 0
+      }
+    },
+    {
+      "radices": [
+        2,
+        3,
+        5
+      ],
+      "n": 30,
+      "queries": 900,
+      "switchCount": {
+        "identity": 5,
+        "suffix": 26
+      },
+      "mixed": 120,
+      "adjInventory": 59,
+      "aTotal": 350,
+      "totalHits": 1271,
+      "maxHit": 6,
+      "maxA": 4,
+      "plans": [
+        {
+          "B": 2,
+          "large": 2,
+          "blocks": 1,
+          "blockProducts": [
+            2
+          ],
+          "Pairs": 15,
+          "bins": 15,
+          "hitLarge": 1046,
+          "blockPairs": 0,
+          "pairWitnesses": 225,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 347,
+          "heavyK": 732
+        },
+        {
+          "B": 3,
+          "large": 1,
+          "blocks": 1,
+          "blockProducts": [
+            6
+          ],
+          "Pairs": 75,
+          "bins": 5,
+          "hitLarge": 666,
+          "blockPairs": 180,
+          "pairWitnesses": 605,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 347,
+          "heavyK": 732
+        },
+        {
+          "B": 5,
+          "large": 0,
+          "blocks": 2,
+          "blockProducts": [
+            6,
+            5
+          ],
+          "Pairs": 135,
+          "bins": 11,
+          "hitLarge": 0,
+          "blockPairs": 612,
+          "pairWitnesses": 1271,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 347,
+          "heavyK": 732
+        }
+      ],
+      "packs": [
+        {
+          "cap": 1,
+          "queries": 30,
+          "totalHitCount": 84,
+          "pairIncidences": 100,
+          "distinctPairs": 100,
+          "maxCodegree": 1
+        },
+        {
+          "cap": 2,
+          "queries": 46,
+          "totalHitCount": 139,
+          "pairIncidences": 183,
+          "distinctPairs": 112,
+          "maxCodegree": 2
+        },
+        {
+          "cap": 3,
+          "queries": 66,
+          "totalHitCount": 200,
+          "pairIncidences": 257,
+          "distinctPairs": 121,
+          "maxCodegree": 3
+        }
+      ],
+      "geometry": {
+        "radices": [
+          2,
+          3,
+          5
+        ],
+        "exponentChecks": 27000,
+        "physicalChecks": 0,
+        "hits": 0,
+        "maxPowerBits": 0
+      }
+    },
+    {
+      "radices": [
+        2,
+        2,
+        6,
+        3
+      ],
+      "n": 72,
+      "queries": 5184,
+      "switchCount": {
+        "identity": 44,
+        "suffix": 64
+      },
+      "mixed": 360,
+      "adjInventory": 180,
+      "aTotal": 2040,
+      "totalHits": 8712,
+      "maxHit": 8,
+      "maxA": 5,
+      "plans": [
+        {
+          "B": 2,
+          "large": 2,
+          "blocks": 2,
+          "blockProducts": [
+            2,
+            2
+          ],
+          "Pairs": 72,
+          "bins": 72,
+          "hitLarge": 6120,
+          "blockPairs": 0,
+          "pairWitnesses": 2592,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 2019,
+          "heavyK": 4271
+        },
+        {
+          "B": 3,
+          "large": 1,
+          "blocks": 2,
+          "blockProducts": [
+            4,
+            3
+          ],
+          "Pairs": 180,
+          "bins": 42,
+          "hitLarge": 3960,
+          "blockPairs": 756,
+          "pairWitnesses": 4752,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 2019,
+          "heavyK": 4271
+        },
+        {
+          "B": 4,
+          "large": 1,
+          "blocks": 2,
+          "blockProducts": [
+            4,
+            3
+          ],
+          "Pairs": 180,
+          "bins": 42,
+          "hitLarge": 3960,
+          "blockPairs": 756,
+          "pairWitnesses": 4752,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 2019,
+          "heavyK": 4271
+        },
+        {
+          "B": 6,
+          "large": 0,
+          "blocks": 2,
+          "blockProducts": [
+            24,
+            3
+          ],
+          "Pairs": 900,
+          "bins": 27,
+          "hitLarge": 0,
+          "blockPairs": 5664,
+          "pairWitnesses": 8712,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 2019,
+          "heavyK": 4271
+        }
+      ],
+      "packs": [
+        {
+          "cap": 1,
+          "queries": 241,
+          "totalHitCount": 558,
+          "pairIncidences": 475,
+          "distinctPairs": 475,
+          "maxCodegree": 1
+        },
+        {
+          "cap": 2,
+          "queries": 411,
+          "totalHitCount": 973,
+          "pairIncidences": 876,
+          "distinctPairs": 534,
+          "maxCodegree": 2
+        },
+        {
+          "cap": 3,
+          "queries": 522,
+          "totalHitCount": 1268,
+          "pairIncidences": 1199,
+          "distinctPairs": 586,
+          "maxCodegree": 3
+        }
+      ],
+      "geometry": {
+        "radices": [
+          2,
+          2,
+          6,
+          3
+        ],
+        "exponentChecks": 373248,
+        "physicalChecks": 0,
+        "hits": 0,
+        "maxPowerBits": 0
+      }
+    },
+    {
+      "radices": [
+        3,
+        2,
+        4,
+        2
+      ],
+      "n": 48,
+      "queries": 2304,
+      "switchCount": {
+        "identity": 30,
+        "suffix": 46
+      },
+      "mixed": 240,
+      "adjInventory": 116,
+      "aTotal": 552,
+      "totalHits": 3360,
+      "maxHit": 6,
+      "maxA": 3,
+      "plans": [
+        {
+          "B": 2,
+          "large": 2,
+          "blocks": 2,
+          "blockProducts": [
+            2,
+            2
+          ],
+          "Pairs": 48,
+          "bins": 48,
+          "hitLarge": 2208,
+          "blockPairs": 0,
+          "pairWitnesses": 1152,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 546,
+          "heavyK": 1315
+        },
+        {
+          "B": 3,
+          "large": 1,
+          "blocks": 3,
+          "blockProducts": [
+            3,
+            2,
+            2
+          ],
+          "Pairs": 96,
+          "bins": 64,
+          "hitLarge": 1248,
+          "blockPairs": 192,
+          "pairWitnesses": 2112,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 546,
+          "heavyK": 1315
+        },
+        {
+          "B": 4,
+          "large": 0,
+          "blocks": 3,
+          "blockProducts": [
+            6,
+            4,
+            2
+          ],
+          "Pairs": 216,
+          "bins": 44,
+          "hitLarge": 0,
+          "blockPairs": 884,
+          "pairWitnesses": 3360,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 546,
+          "heavyK": 1315
+        }
+      ],
+      "packs": [
+        {
+          "cap": 1,
+          "queries": 108,
+          "totalHitCount": 267,
+          "pairIncidences": 243,
+          "distinctPairs": 243,
+          "maxCodegree": 1
+        },
+        {
+          "cap": 2,
+          "queries": 181,
+          "totalHitCount": 464,
+          "pairIncidences": 445,
+          "distinctPairs": 282,
+          "maxCodegree": 2
+        },
+        {
+          "cap": 3,
+          "queries": 248,
+          "totalHitCount": 642,
+          "pairIncidences": 621,
+          "distinctPairs": 305,
+          "maxCodegree": 3
+        }
+      ],
+      "geometry": {
+        "radices": [
+          3,
+          2,
+          4,
+          2
+        ],
+        "exponentChecks": 110592,
+        "physicalChecks": 0,
+        "hits": 0,
+        "maxPowerBits": 0
+      }
+    },
+    {
+      "radices": [
+        2,
+        7,
+        2,
+        3
+      ],
+      "n": 84,
+      "queries": 7056,
+      "switchCount": {
+        "identity": 51,
+        "suffix": 73
+      },
+      "mixed": 420,
+      "adjInventory": 212,
+      "aTotal": 3684,
+      "totalHits": 12948,
+      "maxHit": 10,
+      "maxA": 6,
+      "plans": [
+        {
+          "B": 2,
+          "large": 2,
+          "blocks": 2,
+          "blockProducts": [
+            2,
+            2
+          ],
+          "Pairs": 84,
+          "bins": 84,
+          "hitLarge": 9420,
+          "blockPairs": 0,
+          "pairWitnesses": 3528,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 3656,
+          "heavyK": 7302
+        },
+        {
+          "B": 3,
+          "large": 1,
+          "blocks": 2,
+          "blockProducts": [
+            2,
+            6
+          ],
+          "Pairs": 252,
+          "bins": 56,
+          "hitLarge": 6480,
+          "blockPairs": 1316,
+          "pairWitnesses": 6468,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 3656,
+          "heavyK": 7302
+        },
+        {
+          "B": 4,
+          "large": 1,
+          "blocks": 2,
+          "blockProducts": [
+            2,
+            6
+          ],
+          "Pairs": 252,
+          "bins": 56,
+          "hitLarge": 6480,
+          "blockPairs": 1316,
+          "pairWitnesses": 6468,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 3656,
+          "heavyK": 7302
+        },
+        {
+          "B": 7,
+          "large": 0,
+          "blocks": 2,
+          "blockProducts": [
+            14,
+            6
+          ],
+          "Pairs": 756,
+          "bins": 20,
+          "hitLarge": 0,
+          "blockPairs": 9482,
+          "pairWitnesses": 12948,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 3656,
+          "heavyK": 7302
+        }
+      ],
+      "packs": [
+        {
+          "cap": 1,
+          "queries": 303,
+          "totalHitCount": 696,
+          "pairIncidences": 609,
+          "distinctPairs": 609,
+          "maxCodegree": 1
+        },
+        {
+          "cap": 2,
+          "queries": 457,
+          "totalHitCount": 1096,
+          "pairIncidences": 1069,
+          "distinctPairs": 679,
+          "maxCodegree": 2
+        },
+        {
+          "cap": 3,
+          "queries": 573,
+          "totalHitCount": 1418,
+          "pairIncidences": 1478,
+          "distinctPairs": 736,
+          "maxCodegree": 3
+        }
+      ],
+      "geometry": {
+        "radices": [
+          2,
+          7,
+          2,
+          3
+        ],
+        "exponentChecks": 592704,
+        "physicalChecks": 0,
+        "hits": 0,
+        "maxPowerBits": 0
+      }
+    },
+    {
+      "radices": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "n": 64,
+      "queries": 4096,
+      "switchCount": {
+        "identity": 64,
+        "suffix": 128
+      },
+      "mixed": 448,
+      "adjInventory": 192,
+      "aTotal": 0,
+      "totalHits": 6144,
+      "maxHit": 6,
+      "maxA": 0,
+      "plans": [
+        {
+          "B": 2,
+          "large": 0,
+          "blocks": 6,
+          "blockProducts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "Pairs": 192,
+          "bins": 192,
+          "hitLarge": 0,
+          "blockPairs": 0,
+          "pairWitnesses": 6144,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 0,
+          "heavyK": 0
+        },
+        {
+          "B": 4,
+          "large": 0,
+          "blocks": 3,
+          "blockProducts": [
+            4,
+            4,
+            4
+          ],
+          "Pairs": 288,
+          "bins": 48,
+          "hitLarge": 0,
+          "blockPairs": 768,
+          "pairWitnesses": 6144,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 0,
+          "heavyK": 0
+        },
+        {
+          "B": 8,
+          "large": 0,
+          "blocks": 2,
+          "blockProducts": [
+            8,
+            8
+          ],
+          "Pairs": 448,
+          "bins": 16,
+          "hitLarge": 0,
+          "blockPairs": 1536,
+          "pairWitnesses": 6144,
+          "strictLight": 0,
+          "lightPairs": 0,
+          "heavyA": 0,
+          "heavyK": 0
+        },
+        {
+          "B": 64,
+          "large": 0,
+          "blocks": 1,
+          "blockProducts": [
+            64
+          ],
+          "Pairs": 2016,
+          "bins": 1,
+          "hitLarge": 0,
+          "blockPairs": 3840,
+          "pairWitnesses": 6144,
+          "strictLight": 154,
+          "lightPairs": 1005,
+          "heavyA": 0,
+          "heavyK": 0
+        }
+      ],
+      "packs": [
+        {
+          "cap": 1,
+          "queries": 220,
+          "totalHitCount": 521,
+          "pairIncidences": 421,
+          "distinctPairs": 421,
+          "maxCodegree": 1
+        },
+        {
+          "cap": 2,
+          "queries": 387,
+          "totalHitCount": 934,
+          "pairIncidences": 777,
+          "distinctPairs": 454,
+          "maxCodegree": 2
+        },
+        {
+          "cap": 3,
+          "queries": 510,
+          "totalHitCount": 1255,
+          "pairIncidences": 1074,
+          "distinctPairs": 499,
+          "maxCodegree": 3
+        }
+      ],
+      "geometry": {
+        "radices": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "exponentChecks": 262144,
+        "physicalChecks": 0,
+        "hits": 0,
+        "maxPowerBits": 0
+      }
+    }
+  ],
+  "totals": {
+    "banks": 8,
+    "queries": 20168,
+    "hits": 33162,
+    "mixedAddressChecks": 1714,
+    "exponentChecks": 1379792,
+    "literalPowerChecks": 280,
+    "literalHits": 31,
+    "blockFiberChecks": 898,
+    "blockHitAddressChecks": 84793,
+    "actualCodegreePacks": 24,
+    "selectedPairIncidences": 10219
+  }
+}
