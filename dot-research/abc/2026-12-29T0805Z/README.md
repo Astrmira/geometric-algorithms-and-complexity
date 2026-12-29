@@ -1,0 +1,3 @@
+# A3: strict linear residual premium with unique tie-free residual-plane optimum
+
+For n=2m+4 with exactly one interior site, the unique unrestricted optimal residual edges themselves do not cross, yet a planar feasible optimum must replace the short fan by long edges crossing no forced barrier. Ratio approaches 1+m/(2+√793/10). All nearest neighbors unique and generic all-distinct distance perturbations allowed. This excludes an absolute constant even in the stronger residual-plane restriction; the O(n²) upper bound and Ω(n) lower still leave a gap. Two actual independent exact replays exit0 and semantic equality.
