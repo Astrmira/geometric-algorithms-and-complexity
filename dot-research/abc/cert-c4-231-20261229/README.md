@@ -1,0 +1,3 @@
+# C4 exact global lower bound g*≥231/100
+
+All direct 54 cases and78 colorings verified at G=231/100,499 leaves140 splits14881 positive terms. Mirror A=L excluded at19/8 in [2.275 archive](../cert-c4-2275-20261229/); A=H 2.31 physical proof uses same independently checked six-variable refined PSD/relative contrast/02-15 system as [2.3](../cert-c4-230-20261229/), with newly checked κ lower bound and exact full tree. Root independently ran all replays, entire211535-node prefix and each 7 decoded SHA256 parts match; 105768 leaves. Static original direct checker footer references old9/4; use new residual. Main pinned 80dc46c57f45624e42d1a6f0185a42f80b76d8f61edd7e2cd0a96cb76f49648e. Upper unchanged <2.365500839.
