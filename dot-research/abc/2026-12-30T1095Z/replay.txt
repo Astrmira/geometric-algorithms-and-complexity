@@ -1,0 +1,14 @@
+python3 c4-robust-prescribed-shape-center-lines-anchored-replay.py
+anchored_samples 4096 candidate_rectangles 224 exact_defining_killing_checks 917504
+center_lines 15 actual_rectangle_split_controls 1000
+All exact anchored hierarchy and empty-cell event controls passed.
+
+python3 c4-robust-prescribed-shape-center-lines-physical-replay.py
+primal 0 4 sites 64 label_ellipses 64 strict_robust_signs 4096 horizontal_center_lines 15
+dual 0 4 finite_witnesses 256 input_ellipses 28 strict_robust_signs 7168 horizontal_center_lines 16
+primal 1/2 4 sites 64 label_ellipses 64 strict_robust_signs 4096 horizontal_center_lines 15
+dual 1/2 4 finite_witnesses 256 input_ellipses 28 strict_robust_signs 7168 horizontal_center_lines 16
+primal 4/5 4 sites 64 label_ellipses 64 strict_robust_signs 4096 horizontal_center_lines 15
+dual 4/5 4 finite_witnesses 256 input_ellipses 28 strict_robust_signs 7168 horizontal_center_lines 16
+All actual robust ellipse incidences and rectangle-cover tests passed.
+Both exit 0
