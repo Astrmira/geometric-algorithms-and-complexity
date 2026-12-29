@@ -1,0 +1,749 @@
+[
+  {
+    "label": "latest13-hole-209",
+    "n": 16,
+    "e": 88,
+    "r": 32,
+    "dim": 10,
+    "F": [
+      72,
+      193,
+      261,
+      322,
+      367,
+      400,
+      410,
+      400,
+      367,
+      322,
+      261,
+      193,
+      72
+    ],
+    "estF": [
+      72,
+      193,
+      261,
+      322,
+      367,
+      400,
+      410,
+      400,
+      367,
+      322,
+      261,
+      193,
+      72
+    ],
+    "sumH": [
+      32,
+      63,
+      97,
+      129,
+      154,
+      163,
+      154,
+      129,
+      97,
+      63,
+      32,
+      0,
+      0
+    ],
+    "caps": [
+      1,
+      16,
+      88,
+      209,
+      277,
+      338,
+      383,
+      416,
+      426
+    ],
+    "higher": [
+      {
+        "k": 4,
+        "s": 277,
+        "t": 515,
+        "o": 261,
+        "edges": 1575,
+        "ridges": 2074,
+        "facets": 776,
+        "facetBound": 906.5,
+        "triangulatedLBT": 523,
+        "directLBT": 436,
+        "improvedLBTBound": 512.6666666666666,
+        "leadingLBTCoeff": 3.6666666666666665,
+        "uniformRange": true,
+        "improvedBound": 988,
+        "leadingCoeff": 6.5
+      },
+      {
+        "k": 5,
+        "s": 338,
+        "t": 628,
+        "o": 322,
+        "edges": 1932,
+        "ridges": 2544,
+        "facets": 950,
+        "facetBound": 1111,
+        "triangulatedLBT": 642,
+        "directLBT": 534.6666666666666,
+        "improvedLBTBound": 691.3333333333334,
+        "leadingLBTCoeff": 5.833333333333333,
+        "uniformRange": true,
+        "improvedBound": 1296,
+        "leadingCoeff": 10
+      },
+      {
+        "k": 6,
+        "s": 383,
+        "t": 722,
+        "o": 367,
+        "edges": 2206,
+        "ridges": 2912,
+        "facets": 1089,
+        "facetBound": 1272.5,
+        "triangulatedLBT": 733.3333333333334,
+        "directLBT": 611,
+        "improvedLBTBound": 875.3333333333334,
+        "leadingLBTCoeff": 8.5,
+        "uniformRange": true,
+        "improvedBound": 1596,
+        "leadingCoeff": 14.25
+      },
+      {
+        "k": 7,
+        "s": 416,
+        "t": 777,
+        "o": 400,
+        "edges": 2393,
+        "ridges": 3154,
+        "facets": 1177,
+        "facetBound": 1377,
+        "triangulatedLBT": 795.6666666666666,
+        "directLBT": 662.3333333333334,
+        "improvedLBTBound": 1064.6666666666665,
+        "leadingLBTCoeff": 11.666666666666666,
+        "uniformRange": false,
+        "improvedBound": 1888,
+        "leadingCoeff": 19.25
+      },
+      {
+        "k": 8,
+        "s": 426,
+        "t": 800,
+        "o": 410,
+        "edges": 2456,
+        "ridges": 3240,
+        "facets": 1210,
+        "facetBound": 1415,
+        "triangulatedLBT": 816.6666666666666,
+        "directLBT": 680,
+        "improvedLBTBound": 1259.3333333333333,
+        "leadingLBTCoeff": 15.333333333333334,
+        "uniformRange": false,
+        "improvedBound": 2172,
+        "leadingCoeff": 25
+      }
+    ],
+    "stats": {
+      "hyperplanes": 1820,
+      "sideTests": 21840,
+      "fiveDet": 4368,
+      "sixCircuits": 8008,
+      "circuitResiduals": 40040,
+      "blockerSupports": 1113,
+      "dualFacetSubsets": 1139712,
+      "dualFaces": 125482,
+      "hSymmetry": 352,
+      "gBounds": 192,
+      "planeCoefficientChecks": 13,
+      "capBoundChecks": 5,
+      "facetGeometryChecks": 5202,
+      "ridgeIncidences": 27848,
+      "edgeIncidences": 41772,
+      "capSumChecks": 1840,
+      "minimalDeletionChecks": 3324,
+      "sharpMinimalDeletionRecords": 64
+    },
+    "profile": {
+      "1:2": {
+        "min": 0,
+        "max": 3,
+        "instances": 6
+      },
+      "1:3": {
+        "min": 0,
+        "max": 4,
+        "instances": 6
+      },
+      "1:4": {
+        "min": 0,
+        "max": 2,
+        "instances": 6
+      },
+      "1:5": {
+        "min": 0,
+        "max": 3,
+        "instances": 6
+      },
+      "2:2": {
+        "min": 0,
+        "max": 1,
+        "instances": 10
+      },
+      "2:3": {
+        "min": 0,
+        "max": 1,
+        "instances": 10
+      },
+      "2:4": {
+        "min": 0,
+        "max": 1,
+        "instances": 10
+      },
+      "2:5": {
+        "min": 0,
+        "max": 0,
+        "instances": 10
+      },
+      "3:2": {
+        "min": 0,
+        "max": 0,
+        "instances": 13
+      },
+      "3:3": {
+        "min": 0,
+        "max": 0,
+        "instances": 13
+      },
+      "3:4": {
+        "min": 0,
+        "max": 0,
+        "instances": 13
+      },
+      "3:5": {
+        "min": 0,
+        "max": 0,
+        "instances": 13
+      },
+      "0:2": {
+        "min": 0,
+        "max": 1,
+        "instances": 3
+      },
+      "0:3": {
+        "min": 1,
+        "max": 2,
+        "instances": 3
+      },
+      "0:4": {
+        "min": 0,
+        "max": 5,
+        "instances": 3
+      },
+      "0:5": {
+        "min": 2,
+        "max": 5,
+        "instances": 3
+      }
+    }
+  },
+  {
+    "label": "D-lex-10",
+    "n": 10,
+    "e": 45,
+    "r": 0,
+    "dim": 4,
+    "F": [
+      35,
+      60,
+      75,
+      80,
+      75,
+      60,
+      35
+    ],
+    "estF": [
+      35,
+      60,
+      75,
+      80,
+      75,
+      60,
+      35
+    ],
+    "sumH": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "caps": [
+      1,
+      10,
+      45,
+      70,
+      85,
+      90
+    ],
+    "higher": [
+      {
+        "k": 4,
+        "s": 85,
+        "t": 140,
+        "o": 75,
+        "edges": 450,
+        "ridges": 580,
+        "facets": 215,
+        "facetBound": 252.5,
+        "triangulatedLBT": 150,
+        "directLBT": 125,
+        "improvedLBTBound": 124.99999999999999,
+        "leadingLBTCoeff": 3.6666666666666665,
+        "uniformRange": false,
+        "improvedBound": 252.5,
+        "leadingCoeff": 6.5
+      },
+      {
+        "k": 5,
+        "s": 90,
+        "t": 150,
+        "o": 80,
+        "edges": 480,
+        "ridges": 620,
+        "facets": 230,
+        "facetBound": 270,
+        "triangulatedLBT": 160,
+        "directLBT": 133.33333333333334,
+        "improvedLBTBound": 133.33333333333334,
+        "leadingLBTCoeff": 5.833333333333333,
+        "uniformRange": false,
+        "improvedBound": 270,
+        "leadingCoeff": 10
+      }
+    ],
+    "stats": {
+      "hyperplanes": 210,
+      "sideTests": 1260,
+      "fiveDet": 252,
+      "sixCircuits": 210,
+      "circuitResiduals": 1050,
+      "blockerSupports": 0,
+      "dualFacetSubsets": 0,
+      "dualFaces": 0,
+      "hSymmetry": 0,
+      "gBounds": 0,
+      "planeCoefficientChecks": 7,
+      "capBoundChecks": 2,
+      "facetGeometryChecks": 445,
+      "ridgeIncidences": 2400,
+      "edgeIncidences": 3600,
+      "capSumChecks": 175,
+      "minimalDeletionChecks": 0,
+      "sharpMinimalDeletionRecords": 0
+    },
+    "profile": {}
+  },
+  {
+    "label": "D-lex-13",
+    "n": 13,
+    "e": 78,
+    "r": 0,
+    "dim": 7,
+    "F": [
+      65,
+      117,
+      156,
+      182,
+      195,
+      195,
+      182,
+      156,
+      117,
+      65
+    ],
+    "estF": [
+      65,
+      117,
+      156,
+      182,
+      195,
+      195,
+      182,
+      156,
+      117,
+      65
+    ],
+    "sumH": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "caps": [
+      1,
+      13,
+      78,
+      130,
+      169,
+      195,
+      208
+    ],
+    "higher": [
+      {
+        "k": 4,
+        "s": 169,
+        "t": 299,
+        "o": 156,
+        "edges": 936,
+        "ridges": 1222,
+        "facets": 455,
+        "facetBound": 533,
+        "triangulatedLBT": 311,
+        "directLBT": 259,
+        "improvedLBTBound": 259,
+        "leadingLBTCoeff": 3.6666666666666665,
+        "uniformRange": true,
+        "improvedBound": 533,
+        "leadingCoeff": 6.5
+      },
+      {
+        "k": 5,
+        "s": 195,
+        "t": 351,
+        "o": 182,
+        "edges": 1092,
+        "ridges": 1430,
+        "facets": 533,
+        "facetBound": 624,
+        "triangulatedLBT": 363,
+        "directLBT": 302.3333333333333,
+        "improvedLBTBound": 302.3333333333333,
+        "leadingLBTCoeff": 5.833333333333333,
+        "uniformRange": false,
+        "improvedBound": 624,
+        "leadingCoeff": 10
+      },
+      {
+        "k": 6,
+        "s": 208,
+        "t": 377,
+        "o": 195,
+        "edges": 1170,
+        "ridges": 1534,
+        "facets": 572,
+        "facetBound": 669.5,
+        "triangulatedLBT": 389,
+        "directLBT": 324,
+        "improvedLBTBound": 324,
+        "leadingLBTCoeff": 8.5,
+        "uniformRange": false,
+        "improvedBound": 669.5,
+        "leadingCoeff": 14.25
+      }
+    ],
+    "stats": {
+      "hyperplanes": 715,
+      "sideTests": 6435,
+      "fiveDet": 1287,
+      "sixCircuits": 1716,
+      "circuitResiduals": 8580,
+      "blockerSupports": 0,
+      "dualFacetSubsets": 0,
+      "dualFaces": 0,
+      "hSymmetry": 0,
+      "gBounds": 0,
+      "planeCoefficientChecks": 10,
+      "capBoundChecks": 3,
+      "facetGeometryChecks": 1560,
+      "ridgeIncidences": 8372,
+      "edgeIncidences": 12558,
+      "capSumChecks": 572,
+      "minimalDeletionChecks": 0,
+      "sharpMinimalDeletionRecords": 0
+    },
+    "profile": {}
+  },
+  {
+    "label": "D-lex-15",
+    "n": 15,
+    "e": 105,
+    "r": 0,
+    "dim": 9,
+    "F": [
+      90,
+      165,
+      225,
+      270,
+      300,
+      315,
+      315,
+      300,
+      270,
+      225,
+      165,
+      90
+    ],
+    "estF": [
+      90,
+      165,
+      225,
+      270,
+      300,
+      315,
+      315,
+      300,
+      270,
+      225,
+      165,
+      90
+    ],
+    "sumH": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "caps": [
+      1,
+      15,
+      105,
+      180,
+      240,
+      285,
+      315,
+      330
+    ],
+    "higher": [
+      {
+        "k": 4,
+        "s": 240,
+        "t": 435,
+        "o": 225,
+        "edges": 1350,
+        "ridges": 1770,
+        "facets": 660,
+        "facetBound": 772.5,
+        "triangulatedLBT": 448.3333333333333,
+        "directLBT": 373.3333333333333,
+        "improvedLBTBound": 373.3333333333333,
+        "leadingLBTCoeff": 3.6666666666666665,
+        "uniformRange": true,
+        "improvedBound": 772.5,
+        "leadingCoeff": 6.5
+      },
+      {
+        "k": 5,
+        "s": 285,
+        "t": 525,
+        "o": 270,
+        "edges": 1620,
+        "ridges": 2130,
+        "facets": 795,
+        "facetBound": 930,
+        "triangulatedLBT": 538.3333333333334,
+        "directLBT": 448.3333333333333,
+        "improvedLBTBound": 448.3333333333333,
+        "leadingLBTCoeff": 5.833333333333333,
+        "uniformRange": true,
+        "improvedBound": 930,
+        "leadingCoeff": 10
+      },
+      {
+        "k": 6,
+        "s": 315,
+        "t": 585,
+        "o": 300,
+        "edges": 1800,
+        "ridges": 2370,
+        "facets": 885,
+        "facetBound": 1035,
+        "triangulatedLBT": 598.3333333333334,
+        "directLBT": 498.3333333333333,
+        "improvedLBTBound": 498.3333333333334,
+        "leadingLBTCoeff": 8.5,
+        "uniformRange": false,
+        "improvedBound": 1035,
+        "leadingCoeff": 14.25
+      },
+      {
+        "k": 7,
+        "s": 330,
+        "t": 615,
+        "o": 315,
+        "edges": 1890,
+        "ridges": 2490,
+        "facets": 930,
+        "facetBound": 1087.5,
+        "triangulatedLBT": 628.3333333333334,
+        "directLBT": 523.3333333333334,
+        "improvedLBTBound": 523.3333333333334,
+        "leadingLBTCoeff": 11.666666666666666,
+        "uniformRange": false,
+        "improvedBound": 1087.5,
+        "leadingCoeff": 19.25
+      }
+    ],
+    "stats": {
+      "hyperplanes": 1365,
+      "sideTests": 15015,
+      "fiveDet": 3003,
+      "sixCircuits": 5005,
+      "circuitResiduals": 25025,
+      "blockerSupports": 0,
+      "dualFacetSubsets": 0,
+      "dualFaces": 0,
+      "hSymmetry": 0,
+      "gBounds": 0,
+      "planeCoefficientChecks": 12,
+      "capBoundChecks": 4,
+      "facetGeometryChecks": 3270,
+      "ridgeIncidences": 17520,
+      "edgeIncidences": 26280,
+      "capSumChecks": 1170,
+      "minimalDeletionChecks": 0,
+      "sharpMinimalDeletionRecords": 0
+    },
+    "profile": {}
+  },
+  {
+    "label": "sharp-k2-n10",
+    "n": 10,
+    "e": 36,
+    "r": 9,
+    "dim": 4,
+    "F": [
+      26,
+      56,
+      80,
+      96,
+      80,
+      56,
+      26
+    ],
+    "estF": [
+      26,
+      56,
+      80,
+      96,
+      80,
+      56,
+      26
+    ],
+    "sumH": [
+      9,
+      22,
+      30,
+      22,
+      9,
+      0,
+      0
+    ],
+    "caps": [
+      1,
+      10,
+      36,
+      66,
+      90,
+      106
+    ],
+    "higher": [
+      {
+        "k": 4,
+        "s": 90,
+        "t": 152,
+        "o": 80,
+        "edges": 482,
+        "ridges": 624,
+        "facets": 232,
+        "facetBound": 272,
+        "triangulatedLBT": 160.66666666666666,
+        "directLBT": 134,
+        "improvedLBTBound": 146,
+        "leadingLBTCoeff": 3.6666666666666665,
+        "uniformRange": false,
+        "improvedBound": 275,
+        "leadingCoeff": 6.5
+      },
+      {
+        "k": 5,
+        "s": 106,
+        "t": 160,
+        "o": 96,
+        "edges": 554,
+        "ridges": 704,
+        "facets": 256,
+        "facetBound": 304,
+        "triangulatedLBT": 184.66666666666666,
+        "directLBT": 152.66666666666666,
+        "improvedLBTBound": 178.33333333333334,
+        "leadingLBTCoeff": 5.833333333333333,
+        "uniformRange": false,
+        "improvedBound": 324,
+        "leadingCoeff": 10
+      }
+    ],
+    "stats": {
+      "hyperplanes": 210,
+      "sideTests": 1260,
+      "fiveDet": 252,
+      "sixCircuits": 210,
+      "circuitResiduals": 1050,
+      "blockerSupports": 92,
+      "dualFacetSubsets": 1472,
+      "dualFaces": 493,
+      "hSymmetry": 45,
+      "gBounds": 27,
+      "planeCoefficientChecks": 7,
+      "capBoundChecks": 2,
+      "facetGeometryChecks": 488,
+      "ridgeIncidences": 2656,
+      "edgeIncidences": 3984,
+      "capSumChecks": 196,
+      "minimalDeletionChecks": 12,
+      "sharpMinimalDeletionRecords": 4
+    },
+    "profile": {
+      "3:2": {
+        "min": 0,
+        "max": 0,
+        "instances": 1
+      },
+      "0:2": {
+        "min": 2,
+        "max": 5,
+        "instances": 2
+      },
+      "2:2": {
+        "min": 0,
+        "max": 1,
+        "instances": 5
+      },
+      "1:2": {
+        "min": 3,
+        "max": 3,
+        "instances": 1
+      }
+    }
+  }
+]
