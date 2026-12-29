@@ -1,0 +1,101 @@
+{
+  "referencePureRank": 7,
+  "piv": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "fiveChecks": 21,
+  "fourDetChecks": 105,
+  "basisSplitChecks": 140,
+  "tangentRankDeterminants": [
+    "0/1",
+    "-192/5125",
+    "-768/5125",
+    "81933/128125",
+    "1251767088/116364278125",
+    "-129536/640625",
+    "206336/640625"
+  ],
+  "referenceEliminationSecond": "-6/41",
+  "banks": [
+    {
+      "H": 20,
+      "moveChecks": 21,
+      "minFiveVolumeFloor1e6": "169624",
+      "points": 9,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 36,
+      "anchorCopies": "223",
+      "meanFloor1e6": "1141277",
+      "driftOverH": "1024/1",
+      "actualEliminationFirstOverDriftFloor1e6": "-120984",
+      "actualEliminationFirstOverHFloor1e6": "-123887473",
+      "actualEliminationSecondFloor1e6": "-146360",
+      "localBranchRootRadiusOverHFloor1e6": "4799999",
+      "localBranchPerturbedResidualOverH3Floor1e6": "175609",
+      "tests": 36,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 324
+      }
+    },
+    {
+      "H": 40,
+      "moveChecks": 21,
+      "minFiveVolumeFloor1e6": "169633",
+      "points": 9,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 36,
+      "anchorCopies": "223",
+      "meanFloor1e6": "1141264",
+      "driftOverH": "1048576/1",
+      "actualEliminationFirstOverDriftFloor1e6": "-121649",
+      "actualEliminationFirstOverHFloor1e6": "-127557215532",
+      "actualEliminationSecondFloor1e6": "-146342",
+      "localBranchRootRadiusOverHFloor1e6": "4799999",
+      "localBranchPerturbedResidualOverH3Floor1e6": "175609",
+      "tests": 36,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 324
+      }
+    }
+  ],
+  "totals": {
+    "points": 18,
+    "volumeChecks": 72,
+    "tests": 72,
+    "cramer": 126,
+    "recon": 18,
+    "actualExactRows": 28,
+    "physicalRows": 36,
+    "margin": 648
+  }
+}
