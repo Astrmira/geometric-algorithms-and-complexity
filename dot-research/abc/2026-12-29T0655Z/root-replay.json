@@ -1,0 +1,966 @@
+{
+  "A3": {
+    "banks": 12,
+    "all": 3974,
+    "zero": 302,
+    "one": 720,
+    "two": 2952,
+    "twoFeasible": 2224,
+    "twoImpossible": 728,
+    "requiresNewShared": 1876,
+    "separateBeatsShared": 10
+  },
+  "A1anisotropic": {
+    "bank": 96,
+    "cases": 3534,
+    "weakMaps": 1201536,
+    "zero": 357,
+    "infinity": 2456,
+    "attainedPositive": 275,
+    "unattainedPositive": 446,
+    "weightedDraws": 2601,
+    "maxDraws": 8,
+    "rangeCountPairs": 96713,
+    "dominationControls": 3322,
+    "endpointOracles": 10390,
+    "detEndpointOracles": 11221,
+    "detCases": 3534
+  },
+  "A1physical": {
+    "banks": 64,
+    "weakMaps": 71595,
+    "weakFeasible": 4172,
+    "cases": 3832,
+    "infinity": 3022,
+    "positiveAttained": 265,
+    "positiveUnattained": 354,
+    "zero": 191,
+    "originalEdges": 835,
+    "atomicEdges": 1304,
+    "vertices": 867,
+    "faces": 501,
+    "transitionChecks": 4588,
+    "updatedSuccessors": 3321
+  },
+  "B5cap": {
+    "threeCenter": {
+      "cases": [
+        {
+          "d": 0,
+          "sizes": [
+            2,
+            2,
+            5
+          ],
+          "faces": [
+            6,
+            4,
+            6,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 262144,
+          "noncofacialPairConstraints": 24,
+          "accepted": 0
+        },
+        {
+          "d": 0,
+          "sizes": [
+            2,
+            3,
+            4
+          ],
+          "faces": [
+            6,
+            4,
+            6,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 262144,
+          "noncofacialPairConstraints": 24,
+          "accepted": 0
+        },
+        {
+          "d": 0,
+          "sizes": [
+            2,
+            4,
+            3
+          ],
+          "faces": [
+            6,
+            4,
+            6,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 262144,
+          "noncofacialPairConstraints": 24,
+          "accepted": 0
+        },
+        {
+          "d": 0,
+          "sizes": [
+            2,
+            5,
+            2
+          ],
+          "faces": [
+            6,
+            4,
+            6,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 262144,
+          "noncofacialPairConstraints": 24,
+          "accepted": 0
+        },
+        {
+          "d": 0,
+          "sizes": [
+            3,
+            2,
+            4
+          ],
+          "faces": [
+            6,
+            4,
+            4,
+            6,
+            4,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 262144,
+          "noncofacialPairConstraints": 24,
+          "accepted": 0
+        },
+        {
+          "d": 0,
+          "sizes": [
+            3,
+            3,
+            3
+          ],
+          "faces": [
+            6,
+            4,
+            4,
+            6,
+            4,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 262144,
+          "noncofacialPairConstraints": 24,
+          "accepted": 0
+        },
+        {
+          "d": 0,
+          "sizes": [
+            3,
+            4,
+            2
+          ],
+          "faces": [
+            6,
+            4,
+            4,
+            6,
+            4,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 262144,
+          "noncofacialPairConstraints": 24,
+          "accepted": 0
+        },
+        {
+          "d": 0,
+          "sizes": [
+            4,
+            2,
+            3
+          ],
+          "faces": [
+            6,
+            4,
+            4,
+            4,
+            6,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 262144,
+          "noncofacialPairConstraints": 24,
+          "accepted": 0
+        },
+        {
+          "d": 0,
+          "sizes": [
+            4,
+            3,
+            2
+          ],
+          "faces": [
+            6,
+            4,
+            4,
+            4,
+            6,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 262144,
+          "noncofacialPairConstraints": 24,
+          "accepted": 0
+        },
+        {
+          "d": 0,
+          "sizes": [
+            5,
+            2,
+            2
+          ],
+          "faces": [
+            6,
+            4,
+            4,
+            4,
+            4,
+            6,
+            4,
+            4
+          ],
+          "signAssignments": 262144,
+          "noncofacialPairConstraints": 24,
+          "accepted": 0
+        },
+        {
+          "d": 1,
+          "sizes": [
+            2,
+            2,
+            4
+          ],
+          "faces": [
+            6,
+            4,
+            6,
+            4,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 65536,
+          "noncofacialPairConstraints": 17,
+          "accepted": 0
+        },
+        {
+          "d": 1,
+          "sizes": [
+            2,
+            3,
+            3
+          ],
+          "faces": [
+            6,
+            4,
+            6,
+            4,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 65536,
+          "noncofacialPairConstraints": 17,
+          "accepted": 0
+        },
+        {
+          "d": 1,
+          "sizes": [
+            2,
+            4,
+            2
+          ],
+          "faces": [
+            6,
+            4,
+            6,
+            4,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 65536,
+          "noncofacialPairConstraints": 17,
+          "accepted": 0
+        },
+        {
+          "d": 1,
+          "sizes": [
+            3,
+            2,
+            3
+          ],
+          "faces": [
+            6,
+            4,
+            4,
+            6,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 65536,
+          "noncofacialPairConstraints": 17,
+          "accepted": 0
+        },
+        {
+          "d": 1,
+          "sizes": [
+            3,
+            3,
+            2
+          ],
+          "faces": [
+            6,
+            4,
+            4,
+            6,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 65536,
+          "noncofacialPairConstraints": 17,
+          "accepted": 0
+        },
+        {
+          "d": 1,
+          "sizes": [
+            4,
+            2,
+            2
+          ],
+          "faces": [
+            6,
+            4,
+            4,
+            4,
+            6,
+            4,
+            4
+          ],
+          "signAssignments": 65536,
+          "noncofacialPairConstraints": 17,
+          "accepted": 0
+        },
+        {
+          "d": 2,
+          "sizes": [
+            2,
+            2,
+            3
+          ],
+          "faces": [
+            6,
+            4,
+            6,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 16384,
+          "noncofacialPairConstraints": 11,
+          "accepted": 0
+        },
+        {
+          "d": 2,
+          "sizes": [
+            2,
+            3,
+            2
+          ],
+          "faces": [
+            6,
+            4,
+            6,
+            4,
+            4,
+            4
+          ],
+          "signAssignments": 16384,
+          "noncofacialPairConstraints": 11,
+          "accepted": 0
+        },
+        {
+          "d": 2,
+          "sizes": [
+            3,
+            2,
+            2
+          ],
+          "faces": [
+            6,
+            4,
+            4,
+            6,
+            4,
+            4
+          ],
+          "signAssignments": 16384,
+          "noncofacialPairConstraints": 11,
+          "accepted": 0
+        }
+      ],
+      "totalAssignments": 3063808,
+      "noncofacialConstraints": 375,
+      "survived": 0
+    },
+    "wideHub": {
+      "splitPatterns": 4,
+      "otherLensCandidates": 6,
+      "externalCandidates": 2,
+      "externalForced": 2
+    },
+    "positive": {
+      "old": 8,
+      "pairs": 6,
+      "edges": 30,
+      "faces": 12,
+      "covered": 28
+    }
+  },
+  "B5five": {
+    "forbiddenUnionCounts": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      40,
+      0,
+      0,
+      0,
+      240,
+      0,
+      560,
+      160,
+      1310,
+      960,
+      5040,
+      4800,
+      10640,
+      16064
+    ],
+    "totalBanks": 39815,
+    "orbitCount": 39,
+    "cases": [
+      {
+        "bad": 0,
+        "orbit": 1,
+        "allowed": 32,
+        "minCost11": 39,
+        "minCostNodes": 0,
+        "patternCount": 243,
+        "maxTracesCost28": 9,
+        "maxTracesNodes": 0
+      },
+      {
+        "bad": 286331153,
+        "orbit": 40,
+        "allowed": 24,
+        "minCost11": 35,
+        "minCostNodes": 77393,
+        "patternCount": 162,
+        "maxTracesCost28": 9,
+        "maxTracesNodes": 283885
+      },
+      {
+        "bad": 353703189,
+        "orbit": 240,
+        "allowed": 20,
+        "minCost11": 33,
+        "minCostNodes": 12000,
+        "patternCount": 126,
+        "maxTracesCost28": 9,
+        "maxTracesNodes": 57472
+      },
+      {
+        "bad": 287248671,
+        "orbit": 240,
+        "allowed": 18,
+        "minCost11": 32,
+        "minCostNodes": 4721,
+        "patternCount": 108,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 23930
+      },
+      {
+        "bad": 357897557,
+        "orbit": 320,
+        "allowed": 18,
+        "minCost11": 34,
+        "minCostNodes": 4018,
+        "patternCount": 108,
+        "maxTracesCost28": 9,
+        "maxTracesNodes": 22030
+      },
+      {
+        "bad": 357913941,
+        "orbit": 160,
+        "allowed": 17,
+        "minCost11": 36,
+        "minCostNodes": 2469,
+        "patternCount": 98,
+        "maxTracesCost28": 9,
+        "maxTracesNodes": 11354
+      },
+      {
+        "bad": 1431655765,
+        "orbit": 10,
+        "allowed": 16,
+        "minCost11": 39,
+        "minCostNodes": 1723,
+        "patternCount": 81,
+        "maxTracesCost28": 8,
+        "maxTracesNodes": 8512
+      },
+      {
+        "bad": 2576980377,
+        "orbit": 20,
+        "allowed": 16,
+        "minCost11": 39,
+        "minCostNodes": 1723,
+        "patternCount": 81,
+        "maxTracesCost28": 8,
+        "maxTracesNodes": 8512
+      },
+      {
+        "bad": 454761243,
+        "orbit": 240,
+        "allowed": 16,
+        "minCost11": 32,
+        "minCostNodes": 1622,
+        "patternCount": 90,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 9856
+      },
+      {
+        "bad": 387389207,
+        "orbit": 80,
+        "allowed": 16,
+        "minCost11": 31,
+        "minCostNodes": 1778,
+        "patternCount": 99,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 9977
+      },
+      {
+        "bad": 355931447,
+        "orbit": 960,
+        "allowed": 16,
+        "minCost11": 32,
+        "minCostNodes": 1594,
+        "patternCount": 93,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 9692
+      },
+      {
+        "bad": 353703423,
+        "orbit": 960,
+        "allowed": 15,
+        "minCost11": 31,
+        "minCostNodes": 777,
+        "patternCount": 84,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 7155
+      },
+      {
+        "bad": 366810589,
+        "orbit": 1920,
+        "allowed": 14,
+        "minCost11": 31,
+        "minCostNodes": 336,
+        "patternCount": 75,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 3969
+      },
+      {
+        "bad": 391583575,
+        "orbit": 960,
+        "allowed": 14,
+        "minCost11": 31,
+        "minCostNodes": 382,
+        "patternCount": 81,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 3996
+      },
+      {
+        "bad": 357906295,
+        "orbit": 1920,
+        "allowed": 14,
+        "minCost11": 32,
+        "minCostNodes": 468,
+        "patternCount": 77,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 4501
+      },
+      {
+        "bad": 356455743,
+        "orbit": 240,
+        "allowed": 14,
+        "minCost11": 32,
+        "minCostNodes": 390,
+        "patternCount": 78,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 3611
+      },
+      {
+        "bad": 357948893,
+        "orbit": 1920,
+        "allowed": 13,
+        "minCost11": 32,
+        "minCostNodes": 142,
+        "patternCount": 67,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 1954
+      },
+      {
+        "bad": 391599959,
+        "orbit": 960,
+        "allowed": 13,
+        "minCost11": 32,
+        "minCostNodes": 162,
+        "patternCount": 71,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 2104
+      },
+      {
+        "bad": 355934015,
+        "orbit": 1920,
+        "allowed": 13,
+        "minCost11": 31,
+        "minCostNodes": 147,
+        "patternCount": 70,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 2637
+      },
+      {
+        "bad": 926365495,
+        "orbit": 240,
+        "allowed": 12,
+        "minCost11": 35,
+        "minCostNodes": 54,
+        "patternCount": 54,
+        "maxTracesCost28": 9,
+        "maxTracesNodes": 1510
+      },
+      {
+        "bad": 2644352413,
+        "orbit": 240,
+        "allowed": 12,
+        "minCost11": 35,
+        "minCostNodes": 52,
+        "patternCount": 54,
+        "maxTracesCost28": 9,
+        "maxTracesNodes": 1493
+      },
+      {
+        "bad": 364844479,
+        "orbit": 960,
+        "allowed": 12,
+        "minCost11": 31,
+        "minCostNodes": 53,
+        "patternCount": 60,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 1524
+      },
+      {
+        "bad": 2577373599,
+        "orbit": 240,
+        "allowed": 12,
+        "minCost11": 35,
+        "minCostNodes": 57,
+        "patternCount": 54,
+        "maxTracesCost28": 9,
+        "maxTracesNodes": 1527
+      },
+      {
+        "bad": 287292351,
+        "orbit": 960,
+        "allowed": 12,
+        "minCost11": 30,
+        "minCostNodes": 54,
+        "patternCount": 60,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 1498
+      },
+      {
+        "bad": 387389439,
+        "orbit": 320,
+        "allowed": 12,
+        "minCost11": 29,
+        "minCostNodes": 58,
+        "patternCount": 66,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 1615
+      },
+      {
+        "bad": 523706167,
+        "orbit": 960,
+        "allowed": 12,
+        "minCost11": 31,
+        "minCostNodes": 54,
+        "patternCount": 63,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 1557
+      },
+      {
+        "bad": 366810623,
+        "orbit": 1920,
+        "allowed": 12,
+        "minCost11": 31,
+        "minCostNodes": 56,
+        "patternCount": 61,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 1726
+      },
+      {
+        "bad": 368907773,
+        "orbit": 480,
+        "allowed": 12,
+        "minCost11": 31,
+        "minCostNodes": 50,
+        "patternCount": 60,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 1505
+      },
+      {
+        "bad": 393680759,
+        "orbit": 480,
+        "allowed": 12,
+        "minCost11": 30,
+        "minCostNodes": 51,
+        "patternCount": 69,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 1528
+      },
+      {
+        "bad": 391591799,
+        "orbit": 1920,
+        "allowed": 12,
+        "minCost11": 31,
+        "minCostNodes": 57,
+        "patternCount": 65,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 1486
+      },
+      {
+        "bad": 357908351,
+        "orbit": 1920,
+        "allowed": 12,
+        "minCost11": 31,
+        "minCostNodes": 62,
+        "patternCount": 63,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 1807
+      },
+      {
+        "bad": 355988983,
+        "orbit": 3840,
+        "allowed": 11,
+        "minCost11": 30,
+        "minCostNodes": 11,
+        "patternCount": 54,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 787
+      },
+      {
+        "bad": 364844543,
+        "orbit": 1920,
+        "allowed": 11,
+        "minCost11": 32,
+        "minCostNodes": 11,
+        "patternCount": 53,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 991
+      },
+      {
+        "bad": 391583743,
+        "orbit": 1920,
+        "allowed": 11,
+        "minCost11": 30,
+        "minCostNodes": 11,
+        "patternCount": 59,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 954
+      },
+      {
+        "bad": 357955575,
+        "orbit": 3840,
+        "allowed": 11,
+        "minCost11": 32,
+        "minCostNodes": 11,
+        "patternCount": 55,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 852
+      },
+      {
+        "bad": 357957117,
+        "orbit": 1920,
+        "allowed": 11,
+        "minCost11": 32,
+        "minCostNodes": 11,
+        "patternCount": 53,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 752
+      },
+      {
+        "bad": 393697143,
+        "orbit": 1920,
+        "allowed": 11,
+        "minCost11": 32,
+        "minCostNodes": 11,
+        "patternCount": 59,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 838
+      },
+      {
+        "bad": 355934207,
+        "orbit": 384,
+        "allowed": 11,
+        "minCost11": 30,
+        "minCostNodes": 11,
+        "patternCount": 57,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 1046
+      },
+      {
+        "bad": 357908479,
+        "orbit": 320,
+        "allowed": 11,
+        "minCost11": 32,
+        "minCostNodes": 11,
+        "patternCount": 56,
+        "maxTracesCost28": 10,
+        "maxTracesNodes": 1168
+      }
+    ],
+    "totalMinCostNodes": 112591,
+    "totalMaxTracesNodes": 501311,
+    "minCost11": 29,
+    "maxTracesAtCost28": 10,
+    "sixPairMethodLimit": {
+      "allowed": [
+        27,
+        29,
+        30,
+        31,
+        43,
+        45,
+        46,
+        47,
+        51,
+        53,
+        54,
+        55,
+        59,
+        61,
+        62,
+        63
+      ],
+      "labels": [
+        "0**0**",
+        "0***0*",
+        "0****0",
+        "*0*0**",
+        "*0**0*",
+        "*0***0",
+        "**00**",
+        "**0*0*",
+        "**0**0",
+        "1110**",
+        "111*0*",
+        "111**0",
+        "0**111"
+      ],
+      "traces": [
+        [
+          54
+        ],
+        [
+          46
+        ],
+        [
+          30
+        ],
+        [
+          53
+        ],
+        [
+          45
+        ],
+        [
+          29
+        ],
+        [
+          51
+        ],
+        [
+          43
+        ],
+        [
+          27
+        ],
+        [
+          55
+        ],
+        [
+          47
+        ],
+        [
+          31
+        ],
+        [
+          62
+        ]
+      ],
+      "contactCost": 34,
+      "K33": [
+        "0,3",
+        "0,4",
+        "0,5",
+        "1,3",
+        "1,4",
+        "1,5",
+        "2,3",
+        "2,4",
+        "2,5"
+      ]
+    }
+  }
+}

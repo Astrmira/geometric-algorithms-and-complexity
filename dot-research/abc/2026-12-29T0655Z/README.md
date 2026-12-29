@@ -1,0 +1,9 @@
+# A/B geometry: exact depth-one cap, five-pair threshold, and planar-query robustness
+
+Baseline v5 main `80dc46c57f45624e42d1a6f0185a42f80b76d8f61edd7e2cd0a96cb76f49648e`. Proofs independently reviewed and exact controls re-executed.
+
+- **B5 depth one:** K8 is the exact largest old clique at any finite paid-pair budget, not merely an 8..10 interval; K9 impossible. Uses actual-witness unsigned [map graph clique structure](https://arxiv.org/abs/cs/9910013) (preprint Theorem 2.7; [JACM](https://doi.org/10.1145/506147.506148) Theorem 3.1), additional signed-lens and three-bundle topological obstruction, plus finite exact checks. K8 positive and cost6 previously verified, general with inter-pair wires unbounded.
+- B5 c(t)=2t through t=5 for unrestricted hidden comparisons; c(5)=10 from exact 39 orbit sign-bank calculation and two independently generated trace extrema. Cost-only inequality at t=6 demonstrably insufficient, actual nonplane K3,3 subdivision.
+- A3 exact planar repair for at most two unpaid sources using two arc separators and weighted interval covers, O(n³ log n) comparison/arithmetic time, scoped bit approximation for Euclidean lengths. 3,974 banks/conditions, including infeasible preloads; not general many-source algorithm.
+- A1 anisotropic expanding static interval-score boxes, exact adversarial radius/attainment expected O((m+n)log²n) Las Vegas and deterministic O((m+n)log⁴n), implicit crossing selection and parametric sorting. Distinct from actual correlated scores.
+- A1 actual planar Euclidean query radius/minimum and first divergence/reunion/terminal tuples using local Voronoi overlay with edge/point ties, O((m+n)²log(m+n)) operations, exact rational squared radii. 64 independent rational weak-order control banks; no claim arbitrary higher-dimensional vector search.
