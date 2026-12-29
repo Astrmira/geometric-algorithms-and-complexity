@@ -1,0 +1,62 @@
+function sphereCatalog(P){
+const n=P.length, all=(1<<n)-1, norm=p=>p.reduce((a,x)=>a+x*x,0n), choose=(n,k)=>{let A=[];function f(i,a){if(a.length===k){A.push(a.slice());return}for(let j=i;j<=n-(k-a.length);j++){a.push(j);f(j+1,a);a.pop()}}f(0,[]);return A}, bit=a=>a.reduce((m,i)=>m|(1<<i),0),pc=m=>{let r=0;while(m){m&=m-1;r++}return r},det3=(a,b,c)=>a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]); P=P.map(x=>x.map(BigInt));
+const norms=P.map(norm), tr=new Set(),pa=new Set(),tets=[], hull=new Set(), stats={orient:0,pow:0,zeroD:0,zeroP:0};
+for(const Q of choose(n,4)){
+ let [i,j,k,l]=Q, U=Q.slice(1).map(q=>P[q].map((x,t)=>x-P[i][t])), rhs=Q.slice(1).map(q=>norms[q]-norms[i]), D=det3(...U);stats.orient++;if(!D){stats.zeroD++;continue}
+ let C=[0,1,2].map(t=>det3(...U.map((u,j)=>u.map((x,s)=>s===t?rhs[j]:x)))), neg=0, M=bit(Q);
+ for(let q=0;q<n;q++)if(!(M&(1<<q))){const power=(norms[q]-norms[i])*D-C.reduce((a,x,t)=>a+x*(P[q][t]-P[i][t]),0n);stats.pow++;if(!power)stats.zeroP++;else if(power*D<0n)neg|=1<<q;}
+ if(neg===0)tets.push(M);for(let x=M; ; x=(x-1)&M){let r=pc(neg|x);if(r===3)tr.add(neg|x);if(r===2)pa.add(neg|x);if(!x)break;}
+}
+for (const Q of choose(n,3)){let [i,j,k]=Q,U=P[j].map((x,t)=>x-P[i][t]),V=P[k].map((x,t)=>x-P[i][t]),s=0,ok=true;for(let l=0;l<n;l++)if(!Q.includes(l)){let D=det3(U,V,P[l].map((x,t)=>x-P[i][t]));if(!D){ok=false;break;}let z=D>0n?1:-1;if(s&&s!==z){ok=false;break} s=z}if(ok)Q.forEach(i=>hull.add(i));}
+let triples=[...tr].sort((a,b)=>a-b),pairs=[...pa].sort((a,b)=>a-b),safe=[],h=[0,0,0,0,0];let H=bit([...hull]);for(let Q of choose(n,5)){let M=bit(Q);if(!triples.some(t=>(M&t)===t)){safe.push(M);h[pc(M&H)]++}}
+return {stats,pairs,triples,safe,h,tets,hull:[...hull].sort((a,b)=>a-b)};
+}
+
+
+function signedQuadCatalog(P){
+const n=P.length, all=(1<<n)-1, norm=p=>p.reduce((a,x)=>a+x*x,0n), choose=(n,k)=>{let A=[];function f(i,a){if(a.length===k){A.push(a.slice());return}for(let j=i;j<=n-(k-a.length);j++){a.push(j);f(j+1,a);a.pop()}}f(0,[]);return A}, bit=a=>a.reduce((m,i)=>m|(1<<i),0),pc=m=>{let r=0;while(m){m&=m-1;r++}return r},det3=(a,b,c)=>a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]); P=P.map(x=>x.map(BigInt));
+const norms=P.map(norm), tr=new Set(),pa=new Set(),qu=new Set(),tets=[], hull=new Set(), stats={orient:0,pow:0,zeroD:0,zeroP:0};
+for(const Q of choose(n,4)){
+ let [i,j,k,l]=Q, U=Q.slice(1).map(q=>P[q].map((x,t)=>x-P[i][t])), rhs=Q.slice(1).map(q=>norms[q]-norms[i]), D=det3(...U);stats.orient++;if(!D){stats.zeroD++;continue}
+ let C=[0,1,2].map(t=>det3(...U.map((u,j)=>u.map((x,s)=>s===t?rhs[j]:x)))), neg=0, M=bit(Q);
+ for(let q=0;q<n;q++)if(!(M&(1<<q))){const power=(norms[q]-norms[i])*D-C.reduce((a,x,t)=>a+x*(P[q][t]-P[i][t]),0n);stats.pow++;if(!power)stats.zeroP++;else if(power*D<0n)neg|=1<<q;}
+ if(neg===0)tets.push(M);for(let x=M; ; x=(x-1)&M){let r=pc(neg|x);if(r===3)tr.add(neg|x);if(r===n-3)tr.add(all^(neg|x));if(r===4)qu.add(neg|x);if(r===n-4)qu.add(all^(neg|x));if(r===2)pa.add(neg|x);if(!x)break;}
+}
+for (const Q of choose(n,3)){let [i,j,k]=Q,U=P[j].map((x,t)=>x-P[i][t]),V=P[k].map((x,t)=>x-P[i][t]),s=0,ok=true;for(let l=0;l<n;l++)if(!Q.includes(l)){let D=det3(U,V,P[l].map((x,t)=>x-P[i][t]));if(!D){ok=false;break;}let z=D>0n?1:-1;if(s&&s!==z){ok=false;break} s=z}if(ok)Q.forEach(i=>hull.add(i));}
+let triples=[...tr].sort((a,b)=>a-b),pairs=[...pa].sort((a,b)=>a-b),safe=[],h=[0,0,0,0,0];let H=bit([...hull]);for(let Q of choose(n,5)){let M=bit(Q);if(!triples.some(t=>(M&t)===t)){safe.push(M);h[pc(M&H)]++}}
+return {stats,pairs,quadruples:[...qu],triples,safe,h,tets,hull:[...hull].sort((a,b)=>a-b)};
+}
+function signedCapStructure(Praw){
+const P=Praw.map(p=>p.map(BigInt)),n=P.length,V=Array.from({length:n},(_,i)=>i),ch=(V,k)=>{let r=[];function f(i,S){if(S.length===k){r.push(S.slice());return}for(let j=i;j<=V.length-(k-S.length);j++){S.push(V[j]);f(j+1,S);S.pop()}}f(0,[]);return r},bit=q=>q.reduce((s,i)=>s|1<<i,0),pc=m=>{let n=0;for(;m;m&=m-1)n++;return n},sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0n),d=(a,b,c)=>a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]),normal=(a,b,c,d0)=>{let u=sub(b,a),v=sub(c,a),w=sub(d0,a);return[0,1,2,3].map(i=>(i%2?-1n:1n)*d(u.filter((_,j)=>i!==j),v.filter((_,j)=>i!==j),w.filter((_,j)=>i!==j)))},facets=[],edges=new Set(),faces=new Set(),pairs=new Set(),triples=new Set(),sing=new Set(),stats={hyp:0,side:0,zero:0};
+for(let Q of ch(V,4)){let a=P[Q[0]],v=normal(a,...Q.slice(1).map(i=>P[i])),M=bit(Q),p=0,m=0;stats.hyp++;if(v.every(x=>!x))throw Error("aff rank");for(let i of V)if(!(M&1<<i)){let s=dot(v,sub(P[i],a));stats.side++;if(!s){stats.zero++;throw Error("nongp")}if(s>0n)p|=1<<i;else m|=1<<i;}
+ if(!p||!m){facets.push(M);for(let q of ch(Q,2))edges.add(bit(q));for(let q of ch(Q,3))faces.add(bit(q))}
+ for(let a of [p,m])if(pc(a)<=3)for(let s=M;;s=(s-1)&M){let t=a|s,k=pc(t);if(k===1)sing.add(t);if(k===2)pairs.add(t);if(k===3)triples.add(t);if(!s)break}
+}
+if(sing.size!==n||pairs.size!==edges.size||[...pairs].some(t=>!edges.has(t))||[...faces].some(t=>!triples.has(t)))throw Error("pair/face");if(faces.size!==2*edges.size-2*n||facets.length!==edges.size-n)throw Error("Euler");
+let M=ch(V,2).map(bit).filter(t=>!edges.has(t)),unlock=new Map(M.map(m=>[m,[]])),W=[];
+for(let t of triples)if(!faces.has(t)){let a=M.filter(m=>(m&t)===m);if(a.length!==1)throw Error("nonface nonedge count");W.push(t);unlock.get(a[0]).push(t^a[0])}
+let hist={};for(let [m,a]of unlock){if(a.length>4)throw Error("nonedge unlock overflow");hist[a.length]=(hist[a.length]||0)+1}
+if(triples.size!==n*(n-3)-2*M.length+W.length)throw Error("count");let safe=ch(V,5).filter(q=>ch(q,3).map(bit).every(t=>!triples.has(t))).map(bit);return{stats,n,facets:facets.length,faces:faces.size,edges:edges.size,missing:M.length,triples:triples.size,wedges:W.length,hist,safe,facetMasks:facets,edgeMasks:[...edges],faceMasks:[...faces],wedgeMasks:W,unlock:[...unlock]}
+}
+function exactGeneralSatPath(Praw,j,k,T,E,W,tnum,tden,snum,sden){
+const abs=x=>x<0n?-x:x,gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){let t=a%b;a=b;b=t}return a},R=(x,y=1n)=>{x=BigInt(x);y=BigInt(y);if(y<0n){x=-x;y=-y}if(!y)throw Error("zero");let g=gcd(x,y);return[x/g,y/g]},add=(a,b)=>R(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>R(a[0]*b[0],a[1]*b[1]),div=(a,b)=>R(a[0]*b[1],a[1]*b[0]),dot=(a,b)=>a.reduce((s,x,i)=>add(s,mul(x,b[i])),R(0n)),D=10000000000n,P=Praw.map(p=>p.map(BigInt)),sphere=p=>{let n=p.reduce((s,x)=>s+x*x,0n),z=n+D*D;return p.map(x=>R(2n*D*x,z)).concat([R(n-D*D,z)])},U=P.map(sphere),a=U[j],b=U[k],bar=Array.from({length:4},(_,i)=>div(E.reduce((s,e,t)=>add(s,mul(R(W[t]),U[e][i])),R(0n)),R(W.reduce((s,x)=>s+x,0)))),onSphere=y=>{let v=y.map((x,i)=>sub(x,b[i])),L=div(mul(R(-2n),dot(b,v)),dot(v,v));return {u:b.map((x,i)=>add(x,mul(L,v[i]))),L}};
+let other=T.filter(i=>i!==j&&i!==k),v0=bar;if(other.length){let t0=R(tnum,tden),c=Array.from({length:4},(_,i)=>div(other.reduce((s,j)=>add(s,U[j][i]),R(0n)),R(other.length)));v0=bar.map((x,i)=>sub(mul(add(R(1n),t0),x),mul(t0,c[i])));if(sub(dot(v0,v0),R(1n))[0]>=0n)throw Error("wall precursor outside")}let x=onSphere(v0).u,s=R(snum,sden),w=a.map((u,i)=>add(mul(sub(R(1n),s),u),mul(s,x[i]))),r=onSphere(w),u=r.u;if(sub(dot(u,u),R(1n))[0])throw Error("not on sphere");let p=u.slice(0,3).map(x=>div(x,sub(R(1n),u[3]))),Scale=p.reduce((s,x)=>s/gcd(s,x[1])*x[1],D),Q=P.map((v,i)=>i===j?p.map(x=>String(x[0]*(Scale/x[1]))):v.map(x=>String(x*(Scale/D)))),round=(x,y)=>x<0n?-round(-x,y):(x+y/2n)/y,Pr=P.map((v,i)=>i===j?p.map(x=>String(round(x[0]*D,x[1]))):v.map(String));return{Q,Pr,p:p.map(x=>x.map(String)),sphere:u.map(x=>x.map(String)),wall:x.map(x=>x.map(String)),scaleBits:Scale.toString(2).length,L:r.L.map(String)}
+}
+function generalSatWallAudit(Praw,pathArgs,exactSatPath,sphereCatalog){
+const {j,k,A:T,E,W,tNum,tDen}=pathArgs,n=Praw.length,V=Array.from({length:n},(_,i)=>i),O=V.filter(i=>i!==j),ch=(V,k)=>{let r=[];function f(i,S){if(S.length===k){r.push(S.slice());return}for(let j=i;j<=V.length-(k-S.length);j++){S.push(V[j]);f(j+1,S);S.pop()}}f(0,[]);return r},sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0n),det3=(a,b,c)=>a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]),ord=(a,b,c,d)=>det3(sub(b,a),sub(c,a),sub(d,a)),gcd=(a,b)=>{if(a<0n)a=-a;if(b<0n)b=-b;while(b){let t=a%b;a=b;b=t}return a},lcm=(a,b)=>a/gcd(a,b)*b;
+let wall=exactSatPath(Praw,j,k,T,E,W,tNum,tDen,1,1),P=wall.Q.map(p=>p.map(BigInt)),N=P.map(p=>dot(p,p)),zeroSphere=[],zeroPlane=[],planeChecks=0,sphereChecks=0;
+for(let Q of ch(O,3)){planeChecks++;if(!ord(...Q.map(i=>P[i]),P[j]))zeroPlane.push(Q)}
+for(let Q of ch(O,4)){let a=Q[0],U=Q.slice(1).map(i=>sub(P[i],P[a])),D=det3(...U),rhs=Q.slice(1).map(i=>N[i]-N[a]);if(!D)throw Error("old nongp");let C=[0,1,2].map(t=>det3(...U.map((u,i)=>u.map((x,l)=>l===t?rhs[i]:x)))),f=(N[j]-N[a])*D-dot(C,sub(P[j],P[a]));sphereChecks++;if(!f)zeroSphere.push(Q)}
+let target=[...T.filter(i=>i!==j),...E].sort((a,b)=>a-b);if(zeroSphere.length!==1||zeroSphere[0].join()!==target.join()||zeroPlane.length)throw Error("wall not isolated");
+let D=10000000000n,sph=p=>{p=p.map(BigInt);let r=dot(p,p),d=r+D*D;return p.map(x=>[2n*D*x,d]).concat([[r-D*D,d]])},points=[sph(Praw[j]),sph(Praw[k]),wall.wall.map(x=>x.map(BigInt)),[[0n,1n],[0n,1n],[0n,1n],[1n,1n]]],scale=points.flat().reduce((s,x)=>lcm(s,x[1]),1n),A=points.map(p=>p.map(x=>x[0]*(scale/x[1]))),U=A.slice(1).map(p=>sub(p,A[0])),poleMinors=ch([0,1,2,3],3).map(Q=>det3(...U.map(p=>Q.map(i=>p[i]))));if(poleMinors.every(x=>!x))throw Error("projection pole lies in path plane");
+function det(A){A=A.map(r=>r.slice());let s=1n,b=1n;for(let k=0;k<A.length-1;k++){let i=k;while(i<A.length&&!A[i][k])i++;if(i===A.length)return 0n;if(i!==k){[A[i],A[k]]=[A[k],A[i]];s=-s}let p=A[k][k];for(let i=k+1;i<A.length;i++)for(let j=k+1;j<A.length;j++){let q=p*A[i][j]-A[i][k]*A[k][j];if(q%b)throw Error("bad div");A[i][j]=q/b}for(let i=k+1;i<A.length;i++)A[i][k]=0n;b=p}return s*A[A.length-1][A.length-1]}
+let samples=[],core=[...T,...E],coreSet=new Set(core);
+for(let [s,t]of [[0,1],[709,1000],[999999,1000000],[1000001,1000000]]){
+ let R=exactSatPath(Praw,j,k,T,E,W,tNum,tDen,s,t),X=R.Q.map(p=>p.map(BigInt)).map(p=>p.concat([dot(p,p),1n])),rows=core.map(i=>X[i]),D=det(rows);if(!D)throw Error("sample nongp");let signChecks=0,sg=s<t;
+ for(let y of V)if(!coreSet.has(y))for(let i=0;i<5;i++){let A=rows.slice();A[i]=X[y];let d=det(A),want=sg?i<T.length:i>=T.length;if(!d||(d*D>0n)!==want)throw Error("core sign check");signChecks++}
+ let C=sphereCatalog(R.Q);if(C.stats.zeroD||C.stats.zeroP)throw Error("nongp sample");samples.push({s:[s,t],scaleBits:R.scaleBits,pairs:C.pairs.length,triples:C.triples.length,safe:C.safe,stats:C.stats,signChecks,positiveSide:sg?T:E})
+}
+return{wall:{p:wall.p,sphere:wall.wall,scaleBits:wall.scaleBits,zeroSphere,zeroPlane,planeChecks,sphereChecks},poleNonzeroMinors:poleMinors.map(x=>!!x),samples}
+}
+const fs=require('fs'),I=JSON.parse(fs.readFileSync(process.argv[2]||'input.json','utf8')),p=I.path,P=I.P,T=p.A.reduce((s,i)=>s|1<<i,0),C=signedQuadCatalog(P),L=signedCapStructure(P.map(p=>{let q=p.map(BigInt);return p.concat([String(q.reduce((s,x)=>s+x*x,0n))])})),V=Array.from({length:P.length},(_,i)=>i),E=V.filter(i=>!(T&1<<i)&&C.quadruples.includes(T|1<<i));if(C.triples.includes(T)||L.faceMasks.includes(T)||p.A.some(i=>p.A.some(j=>i<j&&!L.edgeMasks.includes((1<<i)|(1<<j))))||E.join()!==p.E.join())throw Error("triangle core cap");
+let R=exactGeneralSatPath(P,p.j,p.k,p.A,p.E,p.W,p.tNum,p.tDen,I.s[0],I.s[1]),a=sphereCatalog(R.Q),b=sphereCatalog(R.Pr),w=generalSatWallAudit(P,p,exactGeneralSatPath,sphereCatalog),Q=[999999,1000001].map(s=>sphereCatalog(exactGeneralSatPath(P,p.j,p.k,p.A,p.E,p.W,p.tNum,p.tDen,s,1000000).Q)),diff=(a,b)=>a.filter(t=>!new Set(b).has(t)),d={pairGain:diff(Q[1].pairs,Q[0].pairs),pairLoss:diff(Q[0].pairs,Q[1].pairs),tripleGain:diff(Q[1].triples,Q[0].triples),tripleLoss:diff(Q[0].triples,Q[1].triples)};if(a.safe.length!==13||b.safe.length!==13||a.pairs.length!==88||a.triples.length!==209||b.pairs.length!==88||b.triples.length!==209||a.stats.zeroD||a.stats.zeroP||b.stats.zeroD||b.stats.zeroP||d.pairGain.length||d.pairLoss.join()!=="8224"||d.tripleGain.join()!=="36880"||d.tripleLoss.length)throw Error("replay mismatch");console.log(JSON.stringify({R,a,b,w,d},null,2));
