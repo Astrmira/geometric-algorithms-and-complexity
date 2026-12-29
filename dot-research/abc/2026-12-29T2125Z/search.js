@@ -1,0 +1,19 @@
+function fastNewInsertion(Pseed){
+ const n=16,V=Array.from({length:n},(_,i)=>i),O=V.slice(0,15),choose=(A,k)=>{let R=[];function f(i,S){if(S.length===k){R.push(S.slice());return}for(let j=i;j<=A.length-(k-S.length);j++){S.push(A[j]);f(j+1,S);S.pop()}}f(0,[]);return R},bit=A=>A.reduce((m,i)=>m|(1<<i),0),pc=m=>{let n=0;for(;m;m&=m-1)n++;return n},ori=(a,b,c,d)=>{let ax=b[0]-a[0],ay=b[1]-a[1],az=b[2]-a[2],bx=c[0]-a[0],by=c[1]-a[1],bz=c[2]-a[2],cx=d[0]-a[0],cy=d[1]-a[1],cz=d[2]-a[2];return ax*(by*cz-bz*cy)-ay*(bx*cz-bz*cx)+az*(bx*cy-by*cx)},norm=p=>p.reduce((s,x)=>s+x*x,0),P=Pseed.slice(0,15),N=P.map(norm),tri=choose(V,3).map(bit),five=choose(V,5).map(Q=>{let M=bit(Q),T=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)T.push(M^(1<<Q[i])^(1<<Q[j]));return T});
+ function affected(M,T){let k=pc(T);return k===3?[T]:k===2?V.filter(i=>!(M&(1<<i))).map(i=>T|(1<<i)):[]}
+ let staticBlocked=new Uint8Array(65536);for(let Q of choose(O,5)){let L=Q.map((_,i)=>(i%2?-1:1)*ori(...Q.filter((_,j)=>i!==j).map(j=>P[j]))),D=L.reduce((s,x,i)=>s+x*N[Q[i]],0);if(Math.abs(D)<1e-15)throw Error("base near sphere");let S=bit(Q.filter((_,i)=>L[i]*D>0));for(let t of affected(bit(Q),S))staticBlocked[t]=1}
+ let dynamic=choose(O,4).map(Q=>{let A=Q.map(i=>P[i]),D=ori(...A),co=Q.map((_,i)=>{let f=x=>{let R=A.slice();R[i]=x;return ori(...R)/D},c=f([0,0,0]);return [f([1,0,0])-c,f([0,1,0])-c,f([0,0,1])-c,c]});let M=bit(Q)|(1<<15),map=new Map(),sco=[0,1,2,3].map(k=>co.reduce((s,a,i)=>s+a[k]*N[Q[i]],0));for(let m=M;m;m=(m-1)&M)if(pc(m)===2||pc(m)===3)map.set(m,affected(M,m));return {Q,co,M,map,sco,D}});
+ let B=new Uint8Array(65536),calls=0,degenerate=0;
+ function evalZ(z){calls++;B.set(staticBlocked);let r=norm(z);for(let c of dynamic){let vals=c.co.map(a=>a[0]*z[0]+a[1]*z[1]+a[2]*z[2]+a[3]),power=r-(c.sco[0]*z[0]+c.sco[1]*z[1]+c.sco[2]*z[2]+c.sco[3]);if(vals.some(x=>Math.abs(x)<1e-11)||Math.abs(power)<1e-12){degenerate++;return {holes:1e9,triples:0}}let S=1<<15;for(let i=0;i<4;i++)if(vals[i]<0)S|=1<<c.Q[i];if(power<0)S=c.M^S;for(let t of c.map.get(S)||[])B[t]=1}
+ let H=0,T=0;for(let t of tri)if(!B[t])T++;for(let x of five)if(x.every(t=>B[t]))H++;return {holes:H,triples:T}
+ }
+ let seed=172635,rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return (seed>>>0)/4294967296},better=(a,b)=>a.holes<b.holes||a.holes===b.holes&&a.triples>b.triples,base=evalZ(Pseed[15]),best={...base,z:Pseed[15].slice()},history=[{i:-1,...best}],R=Math.max(...P.map(p=>Math.sqrt(norm(p)))),bank=[best];
+ function record(z,r,i){if(better(r,best)){best={...r,z:z.slice()};history.push({i,...best});notify({i,holes:best.holes,triples:best.triples});}
+ if(r.holes<=best.holes+12&&bank.every(x=>norm(x.z.map((a,i)=>a-z[i]))>.04**2)){bank.push({...r,z:z.slice()});bank.sort((a,b)=>a.holes-b.holes||b.triples-a.triples);if(bank.length>15)bank.pop()}}
+ for(let i=0;i<22000&&best.holes;i++){let z;if(i<7000)z=Array.from({length:3},()=>R*2.6*(rand()-.5));else if(i<14000){let p=P[Math.floor(rand()*15)],s=[.03,.1,.25,.5][i%4]*R;z=p.map(x=>x+s*(2*rand()-1));}else if(i<18000){let s=[1,1.5,2,4,8][i%5]*R;let v=Array.from({length:3},()=>2*rand()-1),a=Math.sqrt(norm(v));z=v.map(x=>s*x/a)}else{let q=bank[Math.floor(rand()*bank.length)],s=[.02,.05,.1,.25][i%4]*R;z=q.z.map(x=>x+s*(2*rand()-1))}
+ let r=evalZ(z);record(z,r,i)}
+ for(let j=0;j<bank.length&&best.holes;j++){let q=bank[j],r=q;for(let k=0;k<9;k++){let st=R*.2**0*.5**k;for(let it=0;it<5;it++){let next=r;let dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],...Array.from({length:12},()=>Array.from({length:3},()=>2*rand()-1))];for(let d of dirs){let z=r.z.map((x,i)=>x+st*d[i]),E=evalZ(z);if(better(E,next))next={...E,z};}
+ if(next===r)break;r=next;record(r.z,r,"local-"+j+"-"+k+"-"+it);}}}
+ return {base,best,history,calls,degenerate,bank};
+}
+const notify=()=>{};const fs=require('fs');let I=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));console.log(JSON.stringify(fastNewInsertion(I.map(p=>p.map(x=>Number(x)/1e10))),null,2));
