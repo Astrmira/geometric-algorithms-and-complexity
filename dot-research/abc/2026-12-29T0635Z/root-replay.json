@@ -1,0 +1,371 @@
+{
+  "A1": {
+    "banks": 100,
+    "permutationChecks": 118200,
+    "realizableRankings": 7014,
+    "actualGreedyTrajectories": 47157,
+    "avoidanceComparisons": 20900,
+    "certifiedReachableTriples": 5333,
+    "certifiedImpossibleTriples": 15567,
+    "diamondCases": 12,
+    "diamondPolicies": 8190,
+    "fastPrefixAgreements": 6734,
+    "prefixBanks": 40,
+    "prefixAvoidanceComparisons": 6734,
+    "prefixPositive": 150,
+    "weakBanks": 48,
+    "weakOrderMaps": 54528,
+    "weakRealizable": 1026,
+    "weakUncondChecks": 1600,
+    "weakPrefixChecks": 2574,
+    "radiusBanks": 40,
+    "radiusChecks": 2178,
+    "radiusPositiveUnattained": 318,
+    "radiusPositiveAttained": 192,
+    "radiusZero": 146,
+    "radiusImpossible": 1522,
+    "radiusWeakMaps": 500640
+  },
+  "B5width": {
+    "exactPricesTested": [
+      2,
+      32
+    ],
+    "arith": {
+      "bankCount": 31,
+      "fullProjectionComparisons": 255471,
+      "orderedNoncontainmentChecks": 253022,
+      "independentlyCheckedDarts": 10850
+    },
+    "samples": [
+      {
+        "paid": 3,
+        "old": 9,
+        "actualVertices": 15,
+        "actualWiresAndMatches": 21,
+        "sphericalFaces": 8
+      },
+      {
+        "paid": 4,
+        "old": 14,
+        "actualVertices": 22,
+        "actualWiresAndMatches": 32,
+        "sphericalFaces": 12
+      },
+      {
+        "paid": 5,
+        "old": 19,
+        "actualVertices": 29,
+        "actualWiresAndMatches": 43,
+        "sphericalFaces": 16
+      },
+      {
+        "paid": 6,
+        "old": 24,
+        "actualVertices": 36,
+        "actualWiresAndMatches": 54,
+        "sphericalFaces": 20
+      },
+      {
+        "paid": 32,
+        "old": 154,
+        "actualVertices": 218,
+        "actualWiresAndMatches": 340,
+        "sphericalFaces": 124
+      },
+      {
+        "paid": 2,
+        "old": 4,
+        "actualVertices": 8,
+        "actualWiresAndMatches": 10,
+        "sphericalFaces": 4
+      }
+    ]
+  },
+  "B5clique": {
+    "classified": {
+      "6": {
+        "stats": {
+          "signBanks": 4096,
+          "loopFreeBanksWithAtLeastNCandidateTypes": 2397,
+          "completeFamilies": 334,
+          "planar": 12,
+          "byWireCount": {
+            "0": 142,
+            "1": 192
+          }
+        },
+        "first": [
+          {
+            "W": [
+              [
+                2,
+                0
+              ]
+            ],
+            "oldContacts": [
+              [
+                1,
+                4
+              ],
+              [
+                0,
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                0,
+                2,
+                5
+              ],
+              [
+                3,
+                5
+              ]
+            ]
+          }
+        ]
+      },
+      "7": {
+        "stats": {
+          "signBanks": 4096,
+          "loopFreeBanksWithAtLeastNCandidateTypes": 2397,
+          "completeFamilies": 20,
+          "planar": 0,
+          "byWireCount": {
+            "0": 20
+          }
+        },
+        "first": []
+      },
+      "8": {
+        "stats": {
+          "signBanks": 4096,
+          "loopFreeBanksWithAtLeastNCandidateTypes": 1101,
+          "completeFamilies": 1,
+          "planar": 0,
+          "byWireCount": {
+            "0": 1
+          }
+        },
+        "first": []
+      }
+    },
+    "independentCertification": {
+      "nonplanarMinorCounts": {
+        "K33": 343
+      },
+      "planarRotationChecks": 12,
+      "allBanks": 355
+    },
+    "explicitSphericalWitness": {
+      "old": "0..5",
+      "hidden": "6..11",
+      "edges": [
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          11
+        ]
+      ],
+      "orientedFaces": [
+        [
+          7,
+          3,
+          11,
+          10,
+          0
+        ],
+        [
+          7,
+          0,
+          10,
+          1,
+          6
+        ],
+        [
+          1,
+          10,
+          2,
+          9,
+          8
+        ],
+        [
+          1,
+          8,
+          6
+        ],
+        [
+          6,
+          8,
+          4
+        ],
+        [
+          4,
+          11,
+          3,
+          7,
+          6
+        ],
+        [
+          9,
+          2,
+          10,
+          11,
+          5
+        ],
+        [
+          9,
+          5,
+          11,
+          4,
+          8
+        ]
+      ]
+    }
+  },
+  "C5": {
+    "a": {
+      "source": "repository main experiments/three_point_balls/lower.py TIGHT",
+      "height": 10000,
+      "pureUpperFullSourceWitnesses": 92,
+      "strictFullSiteChecks": 4048,
+      "uniqueSafeFour": 840,
+      "dualControls": [
+        [
+          328,
+          328,
+          "297926"
+        ],
+        [
+          584,
+          584,
+          "11420"
+        ],
+        [
+          776,
+          768,
+          "146"
+        ],
+        [
+          832,
+          832,
+          "604844"
+        ]
+      ],
+      "midplaneDoubledIndices": [
+        3,
+        8
+      ],
+      "midplaneRadiusSquaredTimesTwo": "199600432",
+      "counts": {
+        "7": {
+          "omissionSize": 7,
+          "covered": 3432
+        },
+        "8": {
+          "omissionSize": 7,
+          "covered": 11440
+        },
+        "9": {
+          "omissionSize": 7,
+          "covered": 31824
+        },
+        "10": {
+          "omissionSize": 7,
+          "covered": 77520
+        },
+        "11": {
+          "omissionSize": 8,
+          "covered": 319770
+        }
+      }
+    },
+    "b": {
+      "sevenSiteGeneralPositionControls": 180,
+      "attempts": 191,
+      "balancedDeletionCounts": {
+        "1": 8,
+        "3": 70,
+        "5": 75,
+        "7": 27
+      },
+      "exactCoordinateNullTests": 6350
+    }
+  }
+}

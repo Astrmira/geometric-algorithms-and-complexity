@@ -1,0 +1,69 @@
+{
+  "lower": {
+    "source": "repository main experiments/three_point_balls/lower.py TIGHT",
+    "height": 10000,
+    "pureUpperFullSourceWitnesses": 92,
+    "strictFullSiteChecks": 4048,
+    "uniqueSafeFour": 840,
+    "dualControls": [
+      [
+        328,
+        328,
+        "297926"
+      ],
+      [
+        584,
+        584,
+        "11420"
+      ],
+      [
+        776,
+        768,
+        "146"
+      ],
+      [
+        832,
+        832,
+        "604844"
+      ]
+    ],
+    "midplaneDoubledIndices": [
+      3,
+      8
+    ],
+    "midplaneRadiusSquaredTimesTwo": "199600432",
+    "counts": {
+      "7": {
+        "omissionSize": 7,
+        "covered": 3432
+      },
+      "8": {
+        "omissionSize": 7,
+        "covered": 11440
+      },
+      "9": {
+        "omissionSize": 7,
+        "covered": 31824
+      },
+      "10": {
+        "omissionSize": 7,
+        "covered": 77520
+      },
+      "11": {
+        "omissionSize": 8,
+        "covered": 319770
+      }
+    }
+  },
+  "radon": {
+    "sevenSiteGeneralPositionControls": 180,
+    "attempts": 191,
+    "balancedDeletionCounts": {
+      "1": 8,
+      "3": 70,
+      "5": 75,
+      "7": 27
+    },
+    "exactCoordinateNullTests": 6350
+  }
+}

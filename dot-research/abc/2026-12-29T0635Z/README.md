@@ -1,0 +1,8 @@
+# A/B/C geometry continuation: exact navigation robustness, planar pole structure, mirror extrema and displacement bounds
+
+Baseline main `80dc46c57f45624e42d1a6f0185a42f80b76d8f61edd7e2cd0a96cb76f49648e` (v5). Proofs reviewed and supplied exact controls independently replayed; C7 is a purely analytic supplement.
+
+- A1 improves the earlier prefix-conditioned shared-score interval oracle to O((m+n)log n); critical uniform error radius exact O((m+n)log² n) comparison time, linear space; static lexical or strict-scalar stopping, minimum vs unattained infimum distinguished. Not a full quantizer model or Beam Search.
+- B5 sharp width of pairwise incomparable projected old neighborhoods W(t)=5t−6 (t≥2), W(0)=1,W(1)=2 under no direct old-old wire. Actual plane bipyramid realization, Euler face counts. Three pairs' clique maximum exactly six, K6 needs hidden inter-pair comparison; separate exact minor/rotation controls. Not universal optimization.
+- C5 reflected pairs extremum M(m,3)=2m−6 for 7≤m≤10, M(11,3)=15, M(15,3)=22. The full mirror-symmetric sixteen-site case exactly 10; unrestricted H(16,3) remains open. Affine van Kampen–Flores balanced Radon lemma, source TIGHT sample and exact physical controls. Only bounds for m=12–14 at this point.
+- C7 on the [jointly independent CRT rational banks](../../2026-12-29T0632Z/C7/dense-rational-obstruction/proof.md), individually rational forward displacements permit at most floor(3(N−1)/4) disjoint pairs even with arbitrary real label offsets; one common arbitrary real displacement permits at most floor(3N/2). Distinct-displacement unrestricted general inputs not settled. Cycle telescope and degree-two extension proof; private prime ramification establishes joint field independence. 
