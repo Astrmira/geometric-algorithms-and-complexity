@@ -198,7 +198,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "ordered_cross_ratios_hardy_and_gap_sensitivity",
          "symbolic_chains_and_dyadic_ranks",
          "matching_gradients_cuts_and_leverages",
-         "paired_cuts_slope_only_and_real_units")
+         "paired_cuts_slope_only_and_real_units",
+         "sum_preserving_exchanges_and_direction_compression")
 
 
 def main():

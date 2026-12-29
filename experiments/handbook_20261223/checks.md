@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 270 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 271 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -284,7 +284,7 @@
 | 244 | [block_resampling_and_subword_recovery.py](block_resampling_and_subword_recovery.py) | 1979–1983　重抽的条件熵差、三方向消去、扰动项分组与短和的抽样重写 | [记录](全量复算.txt#L1494-L1498) |
 | 245 | [logarithmic_differentials_and_ordered_columns.py](logarithmic_differentials_and_ordered_columns.py) | 1984–1987　对数微分、物理偏导、替换行的估计与递增下标链 | [记录](全量复算.txt#L1500-L1504) |
 
-## 第 246 至 270 组
+## 第 246 至 271 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -313,3 +313,4 @@
 | 268 | [symbolic_chains_and_dyadic_ranks.py](symbolic_chains_and_dyadic_ranks.py) | 2067–2070　二元式的结式和单端退化、球分组及二的幂排名差 | [记录](全量复算.txt#L1669-L1671) |
 | 269 | [matching_gradients_cuts_and_leverages.py](matching_gradients_cuts_and_leverages.py) | 2071–2072　配对梯度、六步闭路、同步杠杆删减与有理差分恢复 | [记录](全量复算.txt#L1673-L1676) |
 | 270 | [paired_cuts_slope_only_and_real_units.py](paired_cuts_slope_only_and_real_units.py) | 2073–2074　保留配对的局部定标、只用斜率的生成与数域换基 | [记录](全量复算.txt#L1678-L1681) |
+| 271 | [sum_preserving_exchanges_and_direction_compression.py](sum_preserving_exchanges_and_direction_compression.py) | 2075–2077　后验次序与带符号表示、两批和的条件熵、任意缺项的配对交换 | [记录](全量复算.txt#L1683-L1686) |

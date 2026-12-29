@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	1200212a0a3a8327eae1583c5ef08f64981e8e055a6ce0babc525faa54cb03ec	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	40267cad56bbebed8fa797141464fde645f4810c933f618672f4f05efd136a30	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1097,6 +1097,9 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	12
 2072	笔记	notes/2072_simultaneous_trimming_of_sparse_cuts_and_large_pair_leverages.md	同时剪掉高杠杆配对和小割，再把所有差写成少数差的有理组合	2071,1899,2018	-	a58ad2a93fa8675c801977be2bd6e1628c750681b7ccfe8ea688020bee7b7968	-	-
 2073	笔记	notes/2073_preserving_matchings_in_cuts_and_propagating_slope_only_readings.md	保留成对的旗切小块，只有斜率可读时也能把限制传回后段	2062,1893,1900,1884,1901,1652,1899,1653,1818,1435	-	b67edb9a64d17978c3ab0398d31de24926cb4b3636363fe2c4c7385c6fa81d46	-	-
 2074	笔记	notes/2074_a_power_saving_for_isolated_short_multiples_among_consecutive_gaps.md	相邻间距不能普遍是少数逐行实数的短倍数，允许只选孤立的配对	2071,2072,2073,1885	-	1f6ef373ebf3f13e5152733fcfe5ebcaf4dc2e413e50ba3e623ed5e6e31f731f	-	-
+2075	笔记	notes/2075_signed_sums_from_posterior_ranks_of_translated_probability_laws.md	平移后的分布难区分时，短整数和能同时表示多少个平移	296,1825,1983	-	ba8a0e3eba8b3172ce11982b374418b4c25b861d7bdebdb9132eaa64c4ba4f01	-	-
+2076	笔记	notes/2076_subpower_integer_representations_from_sum_preserving_exchanges.md	保持总和的配对交换给出次幂大小的共同整数表示	2075,1825,1983	-	bc8defebc5ca6c3d0a9538604feacf2b332fcec8f9eaffacf3f32002aba0a9e6	-	-
+2077	笔记	notes/2077_arbitrary_real_clocks_and_a_two_sample_criterion_for_rich_directions.md	任意实数时刻表下的方向压缩，只须检查两个样本的和	2076,1983,1823,1981,1824	-	3a0828869c0c2f648e7983abb426fb7e5d6e9729b088682c13ef45a0d43f68c6	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1491,4 +1494,5 @@ ordered_cross_ratios_hardy_and_gap_sensitivity.py	复算	experiments/handbook_20
 symbolic_chains_and_dyadic_ranks.py	复算	experiments/handbook_20261223/symbolic_chains_and_dyadic_ranks.py	2067–2070 二元式的结式和单端退化、球分组及二的幂排名差	2067,2068,2069,2070	-	dc35bdacf8d13d9d2702e489b5681b5026cbed0e85f4fa76707b9feba5a5abfd	experiments/handbook_20261223/全量复算.txt#L1669-L1671	48b3cf6e3d5589a917ace433088de43332f7d229807eeb8aa36fc42e439f64aa
 matching_gradients_cuts_and_leverages.py	复算	experiments/handbook_20261223/matching_gradients_cuts_and_leverages.py	2071–2072 配对梯度、六步闭路、同步杠杆删减与有理差分恢复	2071,2072	-	c517baa810c957ccdd9191565596899cb36f523e309407b3114dacc6a60f7d66	experiments/handbook_20261223/全量复算.txt#L1673-L1676	f60a0321dee0b28076d0f2c1f19abf4568f174a37bbb8dd4b47dbb6d6f5c3ff9
 paired_cuts_slope_only_and_real_units.py	复算	experiments/handbook_20261223/paired_cuts_slope_only_and_real_units.py	2073–2074 保留配对的局部定标、只用斜率的生成与数域换基	2073,2074	-	0f41f9d1844f079bb62c400380ce91cbb2b8fcc18c61ed7fbed878c3e182681e	experiments/handbook_20261223/全量复算.txt#L1678-L1681	634fa6e4e1cfbc1cdaec5225073e0e568a5622c8ef757adcefcee64e98bddf36
+sum_preserving_exchanges_and_direction_compression.py	复算	experiments/handbook_20261223/sum_preserving_exchanges_and_direction_compression.py	2075–2077 后验次序与带符号表示、两批和的条件熵、任意缺项的配对交换	2075,2076,2077	-	97990c6f03cedfd2ce87070105ce296b1d98d7cb95a0a57613ca387c4936dc2d	experiments/handbook_20261223/全量复算.txt#L1683-L1686	3bd05cb6cfc9878446c5ed815395222cb29a72af358a7cdb5f325f3787ecfbd6
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
