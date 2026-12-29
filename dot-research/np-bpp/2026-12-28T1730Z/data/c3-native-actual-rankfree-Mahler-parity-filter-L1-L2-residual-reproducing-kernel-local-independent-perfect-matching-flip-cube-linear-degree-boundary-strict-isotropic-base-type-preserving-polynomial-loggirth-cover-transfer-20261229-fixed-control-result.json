@@ -1,0 +1,392 @@
+{
+  "stats": {
+    "banks": 6,
+    "PMProfiles": 5460,
+    "targetProfiles": 6,
+    "syndromeChecks": 5460,
+    "occupiedTrimChecks": 5460,
+    "fourthMomentControls": 18,
+    "secondMomentControls": 18,
+    "ballControls": 18
+  },
+  "controls": [
+    {
+      "p": 1,
+      "N": 24,
+      "m": 2,
+      "profiles": 4,
+      "targets": 1,
+      "controls": [
+        {
+          "h": 0,
+          "D": "1",
+          "secondSum": [
+            "4",
+            "1"
+          ],
+          "fourthSum": [
+            "4",
+            "1"
+          ],
+          "tau": 1,
+          "A": "1",
+          "outsideFourth": [
+            "3",
+            "1"
+          ]
+        },
+        {
+          "h": 1,
+          "D": "3",
+          "secondSum": [
+            "12",
+            "9"
+          ],
+          "fourthSum": [
+            "84",
+            "81"
+          ],
+          "tau": 1,
+          "A": "1",
+          "outsideFourth": [
+            "3",
+            "81"
+          ]
+        },
+        {
+          "h": 2,
+          "D": "4",
+          "secondSum": [
+            "16",
+            "16"
+          ],
+          "fourthSum": [
+            "256",
+            "256"
+          ],
+          "tau": 1,
+          "A": "1",
+          "outsideFourth": [
+            "0",
+            "256"
+          ]
+        }
+      ]
+    },
+    {
+      "p": 2,
+      "N": 48,
+      "m": 4,
+      "profiles": 16,
+      "targets": 1,
+      "controls": [
+        {
+          "h": 0,
+          "D": "1",
+          "secondSum": [
+            "16",
+            "1"
+          ],
+          "fourthSum": [
+            "16",
+            "1"
+          ],
+          "tau": 2,
+          "A": "5",
+          "outsideFourth": [
+            "11",
+            "1"
+          ]
+        },
+        {
+          "h": 1,
+          "D": "5",
+          "secondSum": [
+            "80",
+            "25"
+          ],
+          "fourthSum": [
+            "1040",
+            "625"
+          ],
+          "tau": 2,
+          "A": "5",
+          "outsideFourth": [
+            "91",
+            "625"
+          ]
+        },
+        {
+          "h": 2,
+          "D": "11",
+          "secondSum": [
+            "176",
+            "121"
+          ],
+          "fourthSum": [
+            "15056",
+            "14641"
+          ],
+          "tau": 2,
+          "A": "5",
+          "outsideFourth": [
+            "91",
+            "14641"
+          ]
+        }
+      ]
+    },
+    {
+      "p": 3,
+      "N": 72,
+      "m": 6,
+      "profiles": 64,
+      "targets": 1,
+      "controls": [
+        {
+          "h": 0,
+          "D": "1",
+          "secondSum": [
+            "64",
+            "1"
+          ],
+          "fourthSum": [
+            "64",
+            "1"
+          ],
+          "tau": 3,
+          "A": "7",
+          "outsideFourth": [
+            "57",
+            "1"
+          ]
+        },
+        {
+          "h": 1,
+          "D": "7",
+          "secondSum": [
+            "448",
+            "49"
+          ],
+          "fourthSum": [
+            "8512",
+            "2401"
+          ],
+          "tau": 3,
+          "A": "7",
+          "outsideFourth": [
+            "2361",
+            "2401"
+          ]
+        },
+        {
+          "h": 2,
+          "D": "22",
+          "secondSum": [
+            "1408",
+            "484"
+          ],
+          "fourthSum": [
+            "305152",
+            "234256"
+          ],
+          "tau": 3,
+          "A": "7",
+          "outsideFourth": [
+            "10896",
+            "234256"
+          ]
+        }
+      ]
+    },
+    {
+      "p": 4,
+      "N": 96,
+      "m": 8,
+      "profiles": 256,
+      "targets": 1,
+      "controls": [
+        {
+          "h": 0,
+          "D": "1",
+          "secondSum": [
+            "256",
+            "1"
+          ],
+          "fourthSum": [
+            "256",
+            "1"
+          ],
+          "tau": 4,
+          "A": "37",
+          "outsideFourth": [
+            "219",
+            "1"
+          ]
+        },
+        {
+          "h": 1,
+          "D": "9",
+          "secondSum": [
+            "2304",
+            "81"
+          ],
+          "fourthSum": [
+            "57600",
+            "6561"
+          ],
+          "tau": 4,
+          "A": "37",
+          "outsideFourth": [
+            "14331",
+            "6561"
+          ]
+        },
+        {
+          "h": 2,
+          "D": "37",
+          "secondSum": [
+            "9472",
+            "1369"
+          ],
+          "fourthSum": [
+            "3870976",
+            "1874161"
+          ],
+          "tau": 4,
+          "A": "37",
+          "outsideFourth": [
+            "257259",
+            "1874161"
+          ]
+        }
+      ]
+    },
+    {
+      "p": 5,
+      "N": 120,
+      "m": 10,
+      "profiles": 1024,
+      "targets": 1,
+      "controls": [
+        {
+          "h": 0,
+          "D": "1",
+          "secondSum": [
+            "1024",
+            "1"
+          ],
+          "fourthSum": [
+            "1024",
+            "1"
+          ],
+          "tau": 5,
+          "A": "56",
+          "outsideFourth": [
+            "968",
+            "1"
+          ]
+        },
+        {
+          "h": 1,
+          "D": "11",
+          "secondSum": [
+            "11264",
+            "121"
+          ],
+          "fourthSum": [
+            "349184",
+            "14641"
+          ],
+          "tau": 5,
+          "A": "56",
+          "outsideFourth": [
+            "160888",
+            "14641"
+          ]
+        },
+        {
+          "h": 2,
+          "D": "56",
+          "secondSum": [
+            "57344",
+            "3136"
+          ],
+          "fourthSum": [
+            "37904384",
+            "9834496"
+          ],
+          "tau": 5,
+          "A": "56",
+          "outsideFourth": [
+            "4073728",
+            "9834496"
+          ]
+        }
+      ]
+    },
+    {
+      "p": 6,
+      "N": 144,
+      "m": 12,
+      "profiles": 4096,
+      "targets": 1,
+      "controls": [
+        {
+          "h": 0,
+          "D": "1",
+          "secondSum": [
+            "4096",
+            "1"
+          ],
+          "fourthSum": [
+            "4096",
+            "1"
+          ],
+          "tau": 6,
+          "A": "299",
+          "outsideFourth": [
+            "3797",
+            "1"
+          ]
+        },
+        {
+          "h": 1,
+          "D": "13",
+          "secondSum": [
+            "53248",
+            "169"
+          ],
+          "fourthSum": [
+            "1970176",
+            "28561"
+          ],
+          "tau": 6,
+          "A": "299",
+          "outsideFourth": [
+            "804677",
+            "28561"
+          ]
+        },
+        {
+          "h": 2,
+          "D": "79",
+          "secondSum": [
+            "323584",
+            "6241"
+          ],
+          "fourthSum": [
+            "315019264",
+            "38950081"
+          ],
+          "tau": 6,
+          "A": "299",
+          "outsideFourth": [
+            "38549813",
+            "38950081"
+          ]
+        }
+      ]
+    }
+  ]
+}
