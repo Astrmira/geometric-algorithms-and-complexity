@@ -1,0 +1,1 @@
+Root verified affine in time third divided difference, gap-weight algebra and sign reversal contradiction with arbitrary spacing and strict named edges. Native Python exit0 240 rational gap banks,98 equality cases,480 identities,4800 actual hull/sign checks,142 opposite-case witnesses. Individual triple inequalities insufficient; no asymptotic bound claimed.
