@@ -1,0 +1,1 @@
+Root native Python exit 0: 210 rational transformed stocks, 3570 independently rescaled and antiparallel controls, 2940 independent ray failures, 29 anisotropy checks. Theorem is exact necessary and sufficient for the stated ray realization, not a new global threshold.
