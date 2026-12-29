@@ -1,0 +1,1 @@
+Root reviewed local block probability, size-bin union and expected repeated edge correction; native Python exit0 14880 literal refinements,137685 preservation checks,74400 transfer pairs. Independence O(N^(8/9)log²N) abstract, no kinetic realization.
