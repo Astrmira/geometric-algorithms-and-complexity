@@ -1,0 +1,8 @@
+full patch [1, 19, 405] stages [0, 3, 6] basis_shift 3 margin 5 n 196 each 557 union 1401 repeated 194 all-interior 16 physical_checks 48560
+full patch [2, 40, 800] stages [1, 4, 7] basis_shift 4 margin 5 n 324 each 933 union 2441 repeated 258 all-interior 64 physical_checks 101793
+full patch [1, 19, 400, 8000] stages [0, 3, 6, 9] basis_shift 4 margin 8 n 400 each 1157 union 3684 repeated 720 all-interior 16 physical_checks 294470
+local stars [1, 19, 400, 8000] stages [0, 3, 6, 9] basis_shift 4 margin 8 stock 100 centers 4 physical_checks 1584
+local stars [2, 45, 2000, 100000] stages [1, 4, 8, 12] basis_shift 6 margin 13 stock 100 centers 4 physical_checks 1584
+local stars [2, 40, 900, 20000, 500000] stages [1, 4, 7, 10, 14] basis_shift 7 margin 21 stock 124 centers 4 physical_checks 2460
+totals full pair checks, union, repeated (444823, 7526, 1172) local checks 5628
+PASS: arbitrary separated prescribed aspects, pairwise disjoint lattice interior stars
