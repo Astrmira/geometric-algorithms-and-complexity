@@ -1,0 +1,3 @@
+# Independent review
+
+Direct corollary of the existing full-cell crossing lemma, not a claimed new general theorem. A true triple with missing pair pq must meet every crossed true triangular trace in a shared label, otherwise their convex hulls intersect despite strict separation by affine difference of ball powers. Thus intersection of crossed face vertices bounds possible completions. The upper hypergraph test certifies safe five sets without assuming equivalence. Root reran exact geometry and all 12 banks; the JSON exactly matches. All 12 have certified safe five sets even in both upper hypergraphs; 109/125 samples show path filtering is stronger than scalar cap alone. No H16 lower witness or global closure.
