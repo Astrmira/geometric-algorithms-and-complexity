@@ -1,0 +1,342 @@
+{
+  "cases": [
+    {
+      "r": 1,
+      "physicalNormals": 1,
+      "extraSlack": 3,
+      "literalWinners": 4,
+      "corners": 2,
+      "coordinateChecks": 2,
+      "directBoxVsEllipsoidVolumeRatioSquared": "1"
+    },
+    {
+      "r": 2,
+      "physicalNormals": 2,
+      "extraSlack": 10,
+      "literalWinners": 12,
+      "corners": 4,
+      "coordinateChecks": 8,
+      "directBoxVsEllipsoidVolumeRatioSquared": "4"
+    },
+    {
+      "r": 3,
+      "physicalNormals": 3,
+      "extraSlack": 21,
+      "literalWinners": 24,
+      "corners": 8,
+      "coordinateChecks": 24,
+      "directBoxVsEllipsoidVolumeRatioSquared": "27"
+    },
+    {
+      "r": 4,
+      "physicalNormals": 4,
+      "extraSlack": 36,
+      "literalWinners": 40,
+      "corners": 16,
+      "coordinateChecks": 64,
+      "directBoxVsEllipsoidVolumeRatioSquared": "256"
+    },
+    {
+      "r": 5,
+      "physicalNormals": 5,
+      "extraSlack": 55,
+      "literalWinners": 60,
+      "corners": 32,
+      "coordinateChecks": 160,
+      "directBoxVsEllipsoidVolumeRatioSquared": "3125"
+    },
+    {
+      "r": 6,
+      "physicalNormals": 6,
+      "extraSlack": 78,
+      "literalWinners": 84,
+      "corners": 64,
+      "coordinateChecks": 384,
+      "directBoxVsEllipsoidVolumeRatioSquared": "46656"
+    },
+    {
+      "r": 7,
+      "physicalNormals": 7,
+      "extraSlack": 105,
+      "literalWinners": 112,
+      "corners": 128,
+      "coordinateChecks": 896,
+      "directBoxVsEllipsoidVolumeRatioSquared": "823543"
+    },
+    {
+      "r": 8,
+      "physicalNormals": 8,
+      "extraSlack": 136,
+      "literalWinners": 144,
+      "corners": 256,
+      "coordinateChecks": 2048,
+      "directBoxVsEllipsoidVolumeRatioSquared": "16777216"
+    },
+    {
+      "r": 10,
+      "physicalNormals": 10,
+      "extraSlack": 210,
+      "literalWinners": 220,
+      "corners": 1024,
+      "coordinateChecks": 10240,
+      "directBoxVsEllipsoidVolumeRatioSquared": "10000000000"
+    },
+    {
+      "r": 12,
+      "physicalNormals": 12,
+      "extraSlack": 300,
+      "literalWinners": 312,
+      "corners": 4096,
+      "coordinateChecks": 49152,
+      "directBoxVsEllipsoidVolumeRatioSquared": "8916100448256"
+    }
+  ],
+  "shearedBanks": [
+    {
+      "r": 1,
+      "banks": 5,
+      "PDChecks": 55,
+      "orthogonality": 5,
+      "contactChecks": 60,
+      "kktChecks": 5,
+      "rotationChecks": 0,
+      "volumeChecks": 0,
+      "feasibleCompetitors": 50
+    },
+    {
+      "r": 2,
+      "banks": 5,
+      "PDChecks": 55,
+      "orthogonality": 5,
+      "contactChecks": 130,
+      "kktChecks": 20,
+      "rotationChecks": 240,
+      "volumeChecks": 60,
+      "feasibleCompetitors": 50
+    },
+    {
+      "r": 3,
+      "banks": 5,
+      "PDChecks": 55,
+      "orthogonality": 5,
+      "contactChecks": 210,
+      "kktChecks": 45,
+      "rotationChecks": 360,
+      "volumeChecks": 60,
+      "feasibleCompetitors": 50
+    },
+    {
+      "r": 4,
+      "banks": 5,
+      "PDChecks": 55,
+      "orthogonality": 5,
+      "contactChecks": 300,
+      "kktChecks": 80,
+      "rotationChecks": 480,
+      "volumeChecks": 60,
+      "feasibleCompetitors": 50
+    },
+    {
+      "r": 5,
+      "banks": 5,
+      "PDChecks": 55,
+      "orthogonality": 5,
+      "contactChecks": 400,
+      "kktChecks": 125,
+      "rotationChecks": 600,
+      "volumeChecks": 60,
+      "feasibleCompetitors": 50
+    },
+    {
+      "r": 6,
+      "banks": 5,
+      "PDChecks": 55,
+      "orthogonality": 5,
+      "contactChecks": 510,
+      "kktChecks": 180,
+      "rotationChecks": 720,
+      "volumeChecks": 60,
+      "feasibleCompetitors": 50
+    },
+    {
+      "r": 7,
+      "banks": 5,
+      "PDChecks": 55,
+      "orthogonality": 5,
+      "contactChecks": 630,
+      "kktChecks": 245,
+      "rotationChecks": 840,
+      "volumeChecks": 60,
+      "feasibleCompetitors": 50
+    },
+    {
+      "r": 8,
+      "banks": 5,
+      "PDChecks": 55,
+      "orthogonality": 5,
+      "contactChecks": 760,
+      "kktChecks": 320,
+      "rotationChecks": 960,
+      "volumeChecks": 60,
+      "feasibleCompetitors": 50
+    },
+    {
+      "r": 10,
+      "banks": 5,
+      "PDChecks": 55,
+      "orthogonality": 5,
+      "contactChecks": 1050,
+      "kktChecks": 500,
+      "rotationChecks": 1200,
+      "volumeChecks": 60,
+      "feasibleCompetitors": 50
+    },
+    {
+      "r": 12,
+      "banks": 5,
+      "PDChecks": 55,
+      "orthogonality": 5,
+      "contactChecks": 1380,
+      "kktChecks": 720,
+      "rotationChecks": 1440,
+      "volumeChecks": 60,
+      "feasibleCompetitors": 50
+    }
+  ],
+  "riskCases": [
+    {
+      "N": 3,
+      "seq": 64,
+      "loo": 625,
+      "exactRisk": "27/64"
+    },
+    {
+      "N": 4,
+      "seq": 625,
+      "loo": 3125,
+      "exactRisk": "1024/3125"
+    },
+    {
+      "N": 5,
+      "seq": 3125,
+      "loo": 15625,
+      "exactRisk": "3125/11664"
+    },
+    {
+      "N": 6,
+      "seq": 15625,
+      "loo": 78125,
+      "exactRisk": "186624/823543"
+    },
+    {
+      "N": 7,
+      "seq": 78125,
+      "loo": 390625,
+      "exactRisk": "823543/4194304"
+    },
+    {
+      "N": 8,
+      "seq": 390625,
+      "loo": 1953125,
+      "exactRisk": "67108864/387420489"
+    }
+  ],
+  "sharpHadamard": [
+    {
+      "r": 1,
+      "p": 1,
+      "masks": 2,
+      "positiveKKT": 2,
+      "signChecks": 2,
+      "normalValues": 2,
+      "missing": 1,
+      "physicalContact": 1,
+      "physicalExtraSlack": 3,
+      "physicalWinner": 4,
+      "pdChecks": 4,
+      "traceGuard": 2
+    },
+    {
+      "r": 2,
+      "p": 3,
+      "masks": 8,
+      "positiveKKT": 24,
+      "signChecks": 48,
+      "normalValues": 24,
+      "missing": 12,
+      "physicalContact": 3,
+      "physicalExtraSlack": 21,
+      "physicalWinner": 24,
+      "pdChecks": 16,
+      "traceGuard": 8
+    },
+    {
+      "r": 4,
+      "p": 10,
+      "masks": 1024,
+      "positiveKKT": 10240,
+      "signChecks": 40960,
+      "normalValues": 10240,
+      "missing": 5120,
+      "physicalContact": 10,
+      "physicalExtraSlack": 210,
+      "physicalWinner": 220,
+      "pdChecks": 2048,
+      "traceGuard": 1024
+    },
+    {
+      "r": 8,
+      "p": 36,
+      "masks": 91,
+      "positiveKKT": 3276,
+      "signChecks": 26208,
+      "normalValues": 3276,
+      "missing": 1615,
+      "physicalContact": 36,
+      "physicalExtraSlack": 2628,
+      "physicalWinner": 2664,
+      "pdChecks": 182,
+      "traceGuard": 91
+    },
+    {
+      "r": 16,
+      "p": 136,
+      "masks": 155,
+      "positiveKKT": 21080,
+      "signChecks": 337280,
+      "normalValues": 21080,
+      "missing": 1442,
+      "physicalContact": 136,
+      "physicalExtraSlack": 37128,
+      "physicalWinner": 37264,
+      "pdChecks": 310,
+      "traceGuard": 155
+    }
+  ],
+  "stats": {
+    "sharpMasks": 1280,
+    "sharpKKT": 34622,
+    "sharpSignChecks": 404498,
+    "sharpContactValues": 34622,
+    "sharpMissing": 8190,
+    "sharpPDChecks": 2560,
+    "sharpPhysicalContact": 186,
+    "sharpPhysicalExtraSlack": 39990,
+    "sharpPhysicalWinner": 40176,
+    "axisCorners": 5630,
+    "axisChecks": 62978,
+    "literalWinners": 1012,
+    "physicalNormals": 58,
+    "extraSlack": 954,
+    "shearedBanks": 50,
+    "positiveDefiniteChecks": 550,
+    "orthogonalChecks": 50,
+    "contactChecks": 5430,
+    "exactKKTCoordinates": 2240,
+    "rotationShrinkChecks": 6840,
+    "volumeIdentities": 540,
+    "feasibleCompetitors": 500,
+    "riskSequences": 488189,
+    "looSequences": 2441250
+  }
+}
