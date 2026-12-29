@@ -1,0 +1,3 @@
+# Pure-poset path core and boundary-edge collision caps
+
+B5: in the pure implication bank, unsigned augmented plane reductions yield a core whose incomparable mixed two-contact words form directed paths; far path comparability and near-singleton cut boxes give the exact upper 2t when one path covers all coordinates. Multi-path closure bounds need cross-path propagation and do not imply generic 2t. C4: if a collision center is in the relative interior of an edge of the exterior two-dimensional limiting hull, a full-dimensional leading cluster has exactly three physical labels forming an inward triangle cap with horizontal base, no nested duplicate labels. This pure analytic classification does not exclude the cap itself, boundary vertices or collinear outer hulls.
