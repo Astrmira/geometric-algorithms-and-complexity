@@ -1,0 +1,272 @@
+[
+  {
+    "h": 0,
+    "other": {
+      "G": [
+        "M",
+        "S"
+      ],
+      "vars": 36,
+      "clauses": 151,
+      "nodes": 1,
+      "surv": false,
+      "lim": false,
+      "model": null
+    },
+    "base": {
+      "G": [
+        "MS",
+        ""
+      ],
+      "vars": 35,
+      "clauses": 154,
+      "nodes": 2,
+      "surv": true,
+      "lim": false,
+      "model": {
+        "F": [
+          [
+            0,
+            1
+          ]
+        ],
+        "E": [
+          [
+            0,
+            1
+          ]
+        ],
+        "I": [
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "K": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "T": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "D": [],
+        "O": [
+          {
+            "p": 0,
+            "pair": [
+              3,
+              0
+            ]
+          },
+          {
+            "p": 4,
+            "pair": [
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    "queries": [
+      {
+        "q": [
+          2,
+          0
+        ],
+        "result": {
+          "G": [
+            "MS",
+            ""
+          ],
+          "vars": 35,
+          "clauses": 155,
+          "nodes": 1,
+          "surv": false,
+          "lim": false,
+          "model": null
+        }
+      },
+      {
+        "q": [
+          0,
+          1
+        ],
+        "result": {
+          "G": [
+            "MS",
+            ""
+          ],
+          "vars": 35,
+          "clauses": 155,
+          "nodes": 1,
+          "surv": false,
+          "lim": false,
+          "model": null
+        }
+      },
+      {
+        "q": [
+          0,
+          3,
+          "I"
+        ],
+        "result": {
+          "G": [
+            "MS",
+            ""
+          ],
+          "vars": 35,
+          "clauses": 155,
+          "nodes": 1,
+          "surv": false,
+          "lim": false,
+          "model": null
+        }
+      }
+    ]
+  },
+  {
+    "h": 1,
+    "other": {
+      "G": [
+        "M",
+        "S"
+      ],
+      "vars": 36,
+      "clauses": 151,
+      "nodes": 1,
+      "surv": false,
+      "lim": false,
+      "model": null
+    },
+    "base": {
+      "G": [
+        "MS",
+        ""
+      ],
+      "vars": 35,
+      "clauses": 155,
+      "nodes": 2,
+      "surv": true,
+      "lim": false,
+      "model": {
+        "F": [
+          [
+            0,
+            1
+          ]
+        ],
+        "E": [
+          [
+            0,
+            1
+          ]
+        ],
+        "I": [
+          [
+            0,
+            3
+          ]
+        ],
+        "K": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "T": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "D": [
+          [
+            0,
+            1
+          ]
+        ],
+        "O": [
+          {
+            "p": 0,
+            "pair": [
+              3,
+              0
+            ]
+          },
+          {
+            "p": 4,
+            "pair": [
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    "queries": [
+      {
+        "q": [
+          2,
+          0
+        ],
+        "result": {
+          "G": [
+            "MS",
+            ""
+          ],
+          "vars": 35,
+          "clauses": 156,
+          "nodes": 1,
+          "surv": false,
+          "lim": false,
+          "model": null
+        }
+      },
+      {
+        "q": [
+          0,
+          1
+        ],
+        "result": {
+          "G": [
+            "MS",
+            ""
+          ],
+          "vars": 35,
+          "clauses": 156,
+          "nodes": 1,
+          "surv": false,
+          "lim": false,
+          "model": null
+        }
+      }
+    ]
+  }
+]
