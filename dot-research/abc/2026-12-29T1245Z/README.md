@@ -1,0 +1,3 @@
+# C5 safe-five for all real thirteen-site orders with at most two opposite four-volume signs
+
+Two-flip classification and actual orientation realization in T1230Z. All 48 reversal representatives (91 total) excluded as counterexamples by valid actual affine intersection conflicts and covering necessary conditions. 31 exact old proofs replayed on new bases, 15 new separated and 2 new full, 1761 new RUP additions. Two weak SAT models explicitly checked abstract only; full necessary geometric formula is refuted. Actual coordinate stocks independently recomputed (not projectively transferring ball traces). Free H(16,3) remains open.
