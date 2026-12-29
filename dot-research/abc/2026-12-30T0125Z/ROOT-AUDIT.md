@@ -1,0 +1,1 @@
+Root read max-m normalization, S−M face excess and exact Euler/corner counts, semantic redundant contact deletion, exceptional long face. Independently ran bounded local 3-system exact V8 replay, clauses652/652/659 nodes9/9/7 zero model/limit. Necessary two profiles for m10, not proof against remaining m8..10 or general K17.
