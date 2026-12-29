@@ -1,0 +1,78 @@
+# A1 | Subcritical greedy total path: fresh improving lenses and sharp typical log d length
+
+This closes the **typical total-to-terminal** path length, not merely time to hit the subcritical thin trapping layer, in the exact homogeneous-PPP A1 model. It follows the subcritical-approach theorem and uses the earlier adaptive exact-ball exploration. New key fact: in the subcritical near-stagnation region, previously explored balls cover an exponentially small fraction of a new improving lens, uniformly over geometrically possible earlier centers. This lets one retain actual fresh Poisson opportunities under adaptive search instead of assuming independent steps.
+
+Same model: homogeneous PPP intensity λ_d in R^d, fixed external query, exact directed kNN, strict scalar greedy. R=(k/(λv_d))^(1/d), m_d=k^(-1/d); ln k/d→α∈(0,ln2/2). Write u_d=sqrt(1−m_d²), c_d=1/(2u_d), ρ_d=2m_d²−1→ρ∈(0,1). Let total moves to terminal be L(x), not conditional on success. For any constants C>c_*=(lim c_d), ε_a>0 with c_*+ε_a<C, a Palm start at a deterministic radius in [(c_d+ε_a)R, C R] has, uniformly over that radius,
+L(x)/ln d → 1/|ln ρ| in probability.
+Consequently with high probability the fraction of actual original-data starts in that fixed-margin annulus violating the limit tends to zero (in the usual every-fixed-tolerance sense). The previous sharp approach result gives the matching lower. We do **not claim the worst total path among exponentially many starts**, since rare slow post-layer trajectories may require separate controls.
+
+All lengths in proof below normalized by R=1 unless stated. Source radius caps s_-=2^(-1/d), s_+=2^(1/d) and corresponding global good events in B(q,C) are from the earlier proofs (Gamma tails plus Campbell). They remain high probability under one fixed Palm start; we do not condition the fresh Poisson law on a global event.
+
+## 1. The near-stagnation lens and its true prefactor
+
+Let current x=c e₁ relative to q=0. A candidate within source radius s∈[s_-,s_+] and query radius z has form
+y=(c−t)e₁+w,  w∈R^{d−1}, 
+||w||²≤min(s²−t², z²−(c−t)²).
+For c,z in a sufficiently small fixed neighborhood of c_d, the maximal transverse radius M is at the interior kink
+t₀=(s²+c²−z²)/(2c),   M²=s²−t₀².
+Both t₀ and c−t₀ stay uniformly positive because at c=z=c_d,s=1 they equal u_d and c_d−u_d=ρ_d c_d. The maximum is M=m_d there. To the left of kink at t=t₀−h, h≥0, the minimum section square equals M²−2(c−t₀)h−h² (until support vanishes); to the right it equals M²−2t₀h−h². Hence the integral of section volumes along axis is comparable to M^(d−1)/d, constants uniform over this fixed neighborhood and large d. Upper: (1−constant·h)^((d−1)/2)≤exp(−c d h). Lower: integrate h over [0,1/d] with relative section square loss O(1/d). Multiplying v_{d−1}/v_d ≍sqrt(d) and expected intensity k gives true Poisson lens mean
+μ_s(c,z) ≍ k M^d / sqrt(d).
+The constants only depend on fixed limiting α and neighborhood. This is the correct hinge prefactor (not a poly(d) unspecified error at the shifted layer center).
+
+Set B_d=u_d/m_d², G_d=B_d(1−ρ_d)>0, both tending finite positive constants. At c=z=c_d,s=1, derivatives of t₀ are ∂_c t₀=ρ_d, ∂_z t₀=−1. Hence
+∂_c log M=−B_d ρ_d,  ∂_z log M=B_d.
+For |c−c_d|,|z−c_d|≤w_d=(ln d)²/d and s=s_±, Taylor gives
+ln μ_s(c,z)=−(1/2)ln d + B_d[d(z−c_d)−ρ_d d(c−c_d)] + O(1)
+uniformly: k m_d^d=1, d times squared layer width→0, d|s−1|=O(1), and the prefactor comparisons contribute O(1). 
+
+Define the shifted thin-layer coordinate
+A_d=ln d/[2 B_d(1−ρ_d)],   X=d(c−c_d)−A_d,  Y=d(z−c_d)−A_d.
+The logarithms cancel exactly:
+there exist constants a_0,a_1>0 independent of d so
+a_0 exp[B_d(Y−ρ_d X)] ≤ μ_s(c,z) ≤ a_1 exp[B_d(Y−ρ_d X)]
+for the same ± radii and layer. In particular the full improving lens z=c has mean comparable to exp(G_d X). The shift A_d locates the original order-one closer-neighbor intensity, including the previously ignored d^(−1/2) prefactor.
+
+## 2. Fresh-lens geometric separation from all old explored centers
+
+We need a relative-volume statement rather than falsely treating adaptive neighborhoods as independent. Fix the limiting α subcritical so ρ>0. Choose a small positive ε_s (edge slack), and a sufficiently small fixed neighborhood of c_d for c,z. Suppose an old explored center p satisfies ||p||≥c, ||p−x||≥1−ε_s, ||p||≤C. The corresponding old explored ball radius is at most s_+ (global event). Then uniformly for any such p and current lens as in Section 1 (in particular for z in the thin layer), its fraction of lens volume is at most exp(−γ d) for some constant γ>0 depending on α,C and chosen tolerances. 
+
+Proof: for a fixed small tolerance η, exponential concentration of uniform lens volume forces |t−t₀|≤η and ||w||≥M−η except on relative exp(−γ_1 d). Axial part follows from the explicit hinge slopes bounded away zero: outside η the cross radius is uniformly below M, compare its bounded integration range times smaller power to lower integral ≥c M^(d−1)/d. Transverse part follows similarly from volume power in each section or its crude max ≤M−η. No distributional statement about a conditionally selected actual point is assumed; this is a uniform **geometric volume ratio**. On that typical lens part, c,z near c_d and s near1 give t near u_d, ||w|| near m_d, and therefore ||y||² near c_d² and c−t near ρ_d c_d. 
+
+Write p_1=(||p||²+c²−||p−x||²)/(2c). Ignoring the transverse orientation, squared distance from y to p has deterministic term D_0=||y||²+||p||²−2(c−t)p_1. At ideal values c=z=c_d,s=1,t=u_d,||w||=m_d, this term becomes
+(1−ρ_d)(c_d²+||p||²)+ρ_d||p−x||²
+≥ 1+ρ_d(1−ε_s)²,
+because 2(1−ρ_d)c_d²=1 and ||p||≥c_d. This margin strictly exceeds one in the subcritical regime, where ρ_d→ρ>0. For nearby values, putting ρ'= (c−t)/c near ρ_d gives exact expression ||y||²−ρ' c²+(1−ρ')||p||²+ρ'||p−x||². Use ||p||≥c, bounded ||p||≤C, fixed small ε_s and η, and shrink the fixed neighborhood so this deterministic term stays ≥1+ρ/4 for all sufficiently large d. Thus actual ||y−p||²≤s_+² can occur only if 2 wᵀp_⊥≥ρ/8, say. Given t and ||w|| the transverse direction is uniform on a sphere of dimension d−2. All its length factors are uniformly bounded, so this positive angular projection has probability exp(−γ_2 d) (or impossible if denominator small). Add the atypical-volume fraction. This proves uniform exponential overlap bound without a stochastic assumption on old center directions.
+
+Consequently, for a history with at most (ln d)² physically explored balls whose previous centers satisfy the above separation from current, the remaining fresh volume of every such near-layer lens is at least [1−(ln d)² exp(−γd)] times its full volume. The complement is the unknown PPP domain in the deferred-exploration theorem. Thus conditional on that history the count of unseen labels in a desired fresh lens has Poisson mean at least (1−o(1))μ_s(c,z), uniformly over the lens parameter choices. This is a geometric justification for fresh opportunities under adaptive search, not an assumption of independent full neighborhoods.
+
+## 3. Why the separation holds during the near-layer trajectory
+
+Use actual greedy deferred exploration: previously revealed points have query distances ≥current, exact kth balls revealed and stopped, an improvement must be a newly revealed label. Thus the current vertex, if reached by a move, was previously unseen **before its immediate predecessor's exact-ball exploration**. In particular its distance to every earlier explored center (other than immediate predecessor) exceeds that center's kth radius, hence ≥s_-≥1−ε_s on the global event. Their q-distances are farther by strict descent, all within C. The only possible close old center is the immediate predecessor.
+
+A very short improving step from a source near c_d is itself a uniformly rare event. At c=z=c_d, a source ball radius 1−ε_s (<1, >m_d for small ε_s) has lens maximal transverse radius strictly less than m_d: the inverse section radius m_d would require target radius sqrt(m_d²+(c_d−sqrt((1−ε_s)²−m_d²))²)>c_d. This is a constant margin for fixed α,ε_s. By continuity it persists uniformly for c in a small fixed neighborhood of c_d with z=c. Lens Poisson mean ≤exp(−γ' d) from the section exponent. Any improving point must be unseen, so conditional probability of a short improvement is at most this mean, independent of history. Thus with high probability no such short step among any prescribed (ln d)² visits while near c_d.
+
+The previous sharp approach theorem gives first entrance into c≤c_d+w_d in O(ln d) moves whp, from the fixed-margin far annulus. Its adaptive too-fast bound also ensures the immediately previous source at this entrance lies in the small neighborhood of c_d: a leap into the layer from outside a positive constant margin would be an excessively fast target (ρ−η)e, already ruled out with negligible probability for O((ln d)²) visits. More directly e of that predecessor must be O(w_d) on the previous no-fast event, unless path stopped, since the lower contraction factor is fixed positive. The first entrance is therefore after a non-short improvement from a near source, except negligible failure. For all subsequent moves while in the thin layer, immediate predecessors are also in that near region. Thus separation from **every** previously explored center holds with high probability throughout the maintained layer trajectory up to the chosen visit cap. This argument uses Palm starts; the global radius and approach events were previously proved to continue under one added fixed start with negligible failure.
+
+If the path descends below c_d−w_d, the full improving-lens mean under s_+ is already ≤a_1 exp(−γ ln²d) by the shifted mean formula at c=z=c_d−w_d. For smaller c it is nonincreasing: relative to source, the improving condition within fixed radius s_+ is y·u<−||y||²/(2c), which tightens when c decreases, with u orientation irrelevant by isotropy. Conditional on history, previously exposed labels do not improve. Thus after such an exit, probability of even one further move is negligible on the radius-upper event. Treat it as a terminal proxy in the following analysis.
+
+## 4. Conditional drift and stopping inside the thin layer
+
+Start counting residual moves at first hitting c≤c_d+w_d. Use the exact stopped-ball exploration policy. Stop the analysis process (kill it, assigning value zero thereafter) when the actual search stops, exits below c_d−w_d, fails a radius/separation guard, or reaches visit cap (ln d)² including prior moves. Guard failures before this cap have negligible probability by Section 3 and the global radius event. Killing on failure avoids illegally conditioning on a future good event. We will show survival past any fixed ε ln d extra moves has probability tending to zero, so cap cannot be the limiting issue. Exiting below lower layer causes no further actual move with high probability as above.
+
+While alive define X=d(c−c_d)−A_d, W=max(X,0). At entrance W≤(ln d)² (as A_d>0 for large d). Conditional on history, for any t≥0 set target Y=ρ_d W+t. If Y≥X, an increase in W beyond Y is impossible since greedy descends (or analysis kills it). If Y<X then X>0 and Y≥0, so the target query radius z=c_d+(A_d+Y)/d is within the same layer and strictly closer. Consider the **lower radius** s_- lens from this point to z. By Section 1 its full mean ≥a_0 exp[B_d(Y−ρ_d X)]≥a_0 exp(B_min t), and by the fresh-lens result at least half remains unexplored for all large d (given guarded history). Conditional probability no such unknown label is ≤exp(−(a_0/2) exp(B_min t)). If any such label exists and radius guard holds, it is outgoing and greedy reaches at most z distance; if guard fails or lower exit occurs, W_next=0 by definition. Thus
+Pr(W_next>ρ_d W+t | history) ≤ exp(−a exp(b t))
+for some fixed a,b>0. This is an honest conditional overshoot tail for the actual adaptive search, not an iid-step approximation. Integrating positive overshoot over t shows E[W_next | history]≤ρ_d W+K, with K finite uniform, on alive histories (zero otherwise). Hence for fixed \barρ in (ρ,1), after n₀=O(ln ln d) extra steps,
+E W_t ≤ \barρ^t (ln d)²+K/(1−\barρ) ≤ K'
+for all t≥n₀ up to guard cap. 
+
+Now on an alive history with W≤M fixed, full **upper radius** s_+ improving lens has mean ≤a_1 exp(G_d X)≤a_1 exp(G_max M). Remaining unseen count is Poisson with mean at most this full measure. Probability no unseen improving label in the s_+ lens is at least p_M=exp[−a_1 exp(G_max M)]>0 constant for fixed M. Previously exposed labels cannot improve. If this event holds, either actual radius guard fails and we kill, or search strictly stops (no outgoing improvement). Thus conditional survival next on W≤M has probability at most 1−p_M. Let S_t be survival probability after t post-layer visits. For t≥n₀,
+S_{t+1} ≤ (1−p_M)S_t+p_M Pr(W_t>M) ≤(1−p_M)S_t+p_M K'/M.
+For any fixed ε>0, at t=ceil(ε ln d) the early n₀=o(ln d), so for fixed M iteration gives limsup S_t≤K'/M. Let M→∞ to obtain S_t→0. Therefore extra visits before kill are o_p(ln d). Guard failures including cap are negligible (cap much larger than previous hitting and ε ln d; survival bound itself implies reaching it unlikely). A lower-layer exit stops within one actual step with overwhelming probability as established. Hence true residual path length after hitting the layer is o_p(ln d).
+
+Combine with previous sharp hitting-time limit from every deterministic Palm far-annulus start, whose upper/lower convergence was uniform over the given fixed initial radii. All constants and conditioning estimates here uniform over that initial annulus. Total L/ln d→1/|lnρ| in probability. Campbell transfers to the fraction of actual data starts in the annulus as before: expected count of bad lengths is o(annulus mean), Markov and Poisson concentration make bad fraction vanish. It does NOT yield a union bound over exponentially many starts for residual duration. The earlier uniform hitting time still gives a lower bound on worst total length; we leave its upper open.
+
+## 5. Independent exact geometry/covariance mechanism checks
+
+Companion replay uses BigInt rational arithmetic. Five rational subcritical Pythagorean pairs (m,u) and nearly three thousand prior-center positions satisfying ||p||≥c and separation≥7/8 confirm the exact ideal non-azimuth squared-distance identity and positive margin. 2,948 exact identity/margin checks, and 2,948 nearby rational perturbed transverse configurations verify persistent margin. Independent polynomial shell integration in odd dimensions 3,5,9,17,33,65 checks the exact hinge integrals bounded by constants×M^(d−1)/d (60 exact inequalities). 45 shift-cancellation identities check the coordinate adjustment algebra; 40 drift recurrence identities compare closed geometric sums with iterative recursions. This independently verifies the new geometric/prefactor mechanisms without claiming these finite configurations are a stochastic PPP validation. The fresh-volume angular large-deviation bound, conditional PPP exploration and residual stopping law are analytical.
+
+New result: actual typical subcritical greedy total search length to its possibly wrong terminal has leading ln d / |ln(2e^(−2α)−1)|. Combined with critical sharp log₂ ln d, supercritical O(1) exact retrieval, and the critical-window local-minimum distribution, the fixed-degree-entropy synthetic model now has a rigorous actual path-length trichotomy for far typical starts. Worst subcritical total length, simultaneous approach α→boundaries, non-Poisson actual embedding data, and perturbations of adaptive search remain distinct.

@@ -1,0 +1,3 @@
+# A1 subcritical typical runtime and C7 generalized peeling
+
+A1: homogeneous isotropic PPP exact strict greedy at fixed alpha∈(0,ln2/2); sharp uniform worst approach to finite-d trapping layer and typical far-entry *total* path time ln d/|ln(2exp(−2alpha)−1)|. New fresh-lens overlap exponential, hinge prefactor and killed conditional drift/stopping bound. Not upper on worst total or true recall. C7: generic five-profile arbitrary-time deletion (uniform hidden-root choices regardless old bank coefficient continuity), 96/268 residual words, all ≥6 labels with ≤12 runs universal; five-label 4149 universal and one impossible,171 unresolved timing at time of this snapshot. Root independently reviewed all proofs and exact replays.
