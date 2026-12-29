@@ -1,0 +1,3 @@
+# Independent audit
+
+Reviewed normalized power subsequence, first-order pair support implies tangent-plane necessity, first/last contact radius inequalities including mixed normal signs and zero/infinite radius plane cases, sparse directed color argument, and same-tangent geometric surface class intersection. Independent native Python exact replay exited 0 and complete parsed result exactly matched all supplied counts. Scope: fixed finite actual macro/first-order banks, noncollinear planar direction geometry, strict two-contact or bounded macro contact-size cases; excludes arbitrary four-singleton facets and unbounded common support degeneracy. Not a universal C6 omitted fraction or closure.
