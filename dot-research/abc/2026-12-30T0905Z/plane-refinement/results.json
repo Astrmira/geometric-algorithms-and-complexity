@@ -1,0 +1,73 @@
+{
+  "banks": [
+    {
+      "nx": 6,
+      "ny": 3,
+      "directions": 18,
+      "N": 30,
+      "W": 2,
+      "t": 8,
+      "lines": 75,
+      "richLines": 3,
+      "richMass": 30,
+      "freeDirections": 6,
+      "enumeratedMasks": 64,
+      "expectedSampleInc": "15/1",
+      "momentChecks": 3,
+      "paleyChecks": 3
+    },
+    {
+      "nx": 6,
+      "ny": 4,
+      "directions": 24,
+      "N": 60,
+      "W": 3,
+      "t": 12,
+      "lines": 136,
+      "richLines": 7,
+      "richMass": 96,
+      "freeDirections": 6,
+      "enumeratedMasks": 64,
+      "expectedSampleInc": "32/1",
+      "momentChecks": 3,
+      "paleyChecks": 7
+    },
+    {
+      "nx": 8,
+      "ny": 3,
+      "directions": 24,
+      "N": 40,
+      "W": 2,
+      "t": 8,
+      "lines": 131,
+      "richLines": 3,
+      "richMass": 40,
+      "freeDirections": 8,
+      "enumeratedMasks": 256,
+      "expectedSampleInc": "20/1",
+      "momentChecks": 3,
+      "paleyChecks": 3
+    }
+  ],
+  "geometry": {
+    "labels": 60,
+    "groups": 10,
+    "stats": {
+      "balls": 290,
+      "nonempty": 204,
+      "lowLabels": 7600,
+      "planes": 290,
+      "planeRankTwo": 260,
+      "planeHits": 1666,
+      "planeDiskChecks": 8380,
+      "lowMembershipChecks": 7600,
+      "windows": 189,
+      "exceptions": 290,
+      "physicalChecks": 17400,
+      "unionChecks": 17400,
+      "maxLow": 30,
+      "maxException": 1,
+      "maxWindows": 1
+    }
+  }
+}
