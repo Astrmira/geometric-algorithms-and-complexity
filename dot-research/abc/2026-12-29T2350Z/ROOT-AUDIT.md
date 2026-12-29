@@ -1,0 +1,1 @@
+Root read maximal-m and one-edge deletion plus resaturation proof. Independently inspected prior 27 actual finite profiles: 9->6, 9->2, 9->4; all eighteen m8 lack forbidden merged long-face, unique H6 count at most one. The reduction is for a hypothetical pure K17; no K17 exclusion yet.
