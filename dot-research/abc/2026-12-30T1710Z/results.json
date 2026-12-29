@@ -1,0 +1,225 @@
+{
+  "banks": [
+    {
+      "H": 20,
+      "kind": "MM",
+      "baseRank": 5,
+      "augmentedRank": 7,
+      "exceptionGradientRanks": [
+        1,
+        1
+      ],
+      "productMixedHessianIndependent": [
+        1,
+        1
+      ],
+      "hessInfo": [
+        {
+          "ref": "-1/1",
+          "actual": "-1000010"
+        },
+        {
+          "ref": "-1/1",
+          "actual": "-1000020"
+        }
+      ],
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 30,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 270
+      }
+    },
+    {
+      "H": 20,
+      "kind": "LL",
+      "baseRank": 5,
+      "augmentedRank": 7,
+      "exceptionGradientRanks": [
+        1,
+        1
+      ],
+      "productMixedHessianIndependent": [
+        1,
+        1
+      ],
+      "hessInfo": [
+        {
+          "ref": "-1/1",
+          "actual": "-1000026"
+        },
+        {
+          "ref": "-1/1",
+          "actual": "-1000047"
+        }
+      ],
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 28,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 252
+      }
+    },
+    {
+      "H": 20,
+      "kind": "ML",
+      "baseRank": 5,
+      "augmentedRank": 7,
+      "exceptionGradientRanks": [
+        1,
+        1
+      ],
+      "productMixedHessianIndependent": [
+        1,
+        1
+      ],
+      "hessInfo": [
+        {
+          "ref": "-1/1",
+          "actual": "-1000000"
+        },
+        {
+          "ref": "-1/1",
+          "actual": "-999992"
+        }
+      ],
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 29,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 28,
+        "physicalRows": 36,
+        "margin": 261
+      }
+    },
+    {
+      "H": 20,
+      "kind": "rankzero",
+      "baseRank": 5,
+      "augmentedRank": 7,
+      "exceptionGradientRanks": [
+        0,
+        2
+      ],
+      "productMixedHessianIndependent": [
+        1,
+        1
+      ],
+      "hessInfo": [],
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 28,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 0,
+        "physicalRows": 0,
+        "margin": 252
+      }
+    },
+    {
+      "H": 20,
+      "kind": "mixedHessianObstruction",
+      "baseRank": 5,
+      "augmentedRank": 7,
+      "exceptionGradientRanks": [
+        1,
+        2
+      ],
+      "productMixedHessianIndependent": [
+        0,
+        0
+      ],
+      "hessInfo": [],
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 24,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 0,
+        "physicalRows": 0,
+        "margin": 216
+      }
+    },
+    {
+      "H": 40,
+      "kind": "MM",
+      "baseRank": 5,
+      "augmentedRank": 7,
+      "exceptionGradientRanks": [
+        1,
+        1
+      ],
+      "productMixedHessianIndependent": [
+        1,
+        1
+      ],
+      "hessInfo": [
+        {
+          "ref": "-1/1",
+          "actual": "-1000001"
+        },
+        {
+          "ref": "-1/1",
+          "actual": "-1000001"
+        }
+      ],
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 30,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 270
+      }
+    },
+    {
+      "H": 40,
+      "kind": "mixedHessianObstruction",
+      "baseRank": 5,
+      "augmentedRank": 7,
+      "exceptionGradientRanks": [
+        1,
+        2
+      ],
+      "productMixedHessianIndependent": [
+        0,
+        0
+      ],
+      "hessInfo": [],
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 24,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 0,
+        "physicalRows": 0,
+        "margin": 216
+      }
+    }
+  ],
+  "totals": {
+    "points": 63,
+    "volumeChecks": 252,
+    "tests": 193,
+    "cramer": 441,
+    "recon": 63,
+    "actualExactRows": 70,
+    "physicalRows": 90,
+    "margin": 1737
+  }
+}
