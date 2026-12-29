@@ -1,0 +1,1 @@
+Root reviewed corrected negative quadrangle weight, max-m/min-D choice, bridge splitting, nonpure charge and shared H0 corners. Replayed exact integer generator independently: 83 profiles with m7/8/9 only, no auxiliary joining bridge, exact counts1/10,1/15/23,5/28. Necessity only; general c8 not closed.
