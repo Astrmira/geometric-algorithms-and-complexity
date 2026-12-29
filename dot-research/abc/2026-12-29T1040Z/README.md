@@ -1,0 +1,3 @@
+# Pure implication physical clique bound and correlated-fiber quantile transfer
+
+B5: for the actual pure implication physical planar network (all-zero and all-one assignments feasible after relabeling), n≤3t−2 for t≥2 via physical bipartite pole graph, suppressed mixed two-contact old vertices, exact triangle/digon cancellation. No hidden pole fusion, general 2t remains open. C2: dyadic conditional quantile transfer permits different bounded-degree (even polynomially growing degree) transverse graph slices with arbitrary correlations and fixed positive p-moment, yielding O(R log(2+M_p/η)) for the specified class. This does not give general uncontrolled quantile graph endpoint.

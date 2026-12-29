@@ -1,0 +1,140 @@
+{
+  "stocks": [
+    {
+      "H": 5,
+      "sites": 110,
+      "base": 10,
+      "s": "1/36028797018963968",
+      "meanResidualOverEta": 1.038671875,
+      "tenMeanUpperRatio": 1.038671875000002,
+      "conditionalWeightVariation": true,
+      "distinctQuantileBranches": [
+        6,
+        6
+      ],
+      "queries": 30,
+      "types": {
+        "lift": 6,
+        "direct": 24
+      },
+      "nets": [
+        {
+          "R": 2,
+          "heavy": 16,
+          "active": 6,
+          "sliceCosts": 10,
+          "distinctPhysicalMarks": 4
+        },
+        {
+          "R": 4,
+          "heavy": 23,
+          "active": 10,
+          "sliceCosts": 18,
+          "distinctPhysicalMarks": 11
+        },
+        {
+          "R": 8,
+          "heavy": 28,
+          "active": 15,
+          "sliceCosts": 27,
+          "distinctPhysicalMarks": 18
+        },
+        {
+          "R": 16,
+          "heavy": 28,
+          "active": 20,
+          "sliceCosts": 36,
+          "distinctPhysicalMarks": 22
+        },
+        {
+          "R": 32,
+          "heavy": 28,
+          "active": 24,
+          "sliceCosts": 44,
+          "distinctPhysicalMarks": 25
+        },
+        {
+          "R": 64,
+          "heavy": 28,
+          "active": 28,
+          "sliceCosts": 52,
+          "distinctPhysicalMarks": 24
+        }
+      ]
+    },
+    {
+      "H": 9,
+      "sites": 190,
+      "base": 10,
+      "s": "1/37778931862957161709568",
+      "meanResidualOverEta": 1.036797417534754,
+      "tenMeanUpperRatio": 1.036797417534754,
+      "conditionalWeightVariation": true,
+      "distinctQuantileBranches": [
+        10,
+        10
+      ],
+      "queries": 43,
+      "types": {
+        "lift": 19,
+        "direct": 24
+      },
+      "nets": [
+        {
+          "R": 2,
+          "heavy": 30,
+          "active": 10,
+          "sliceCosts": 14,
+          "distinctPhysicalMarks": 6
+        },
+        {
+          "R": 4,
+          "heavy": 35,
+          "active": 14,
+          "sliceCosts": 22,
+          "distinctPhysicalMarks": 11
+        },
+        {
+          "R": 8,
+          "heavy": 40,
+          "active": 18,
+          "sliceCosts": 30,
+          "distinctPhysicalMarks": 18
+        },
+        {
+          "R": 16,
+          "heavy": 40,
+          "active": 22,
+          "sliceCosts": 38,
+          "distinctPhysicalMarks": 26
+        },
+        {
+          "R": 32,
+          "heavy": 40,
+          "active": 26,
+          "sliceCosts": 45,
+          "distinctPhysicalMarks": 31
+        },
+        {
+          "R": 64,
+          "heavy": 40,
+          "active": 30,
+          "sliceCosts": 53,
+          "distinctPhysicalMarks": 36
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "qBound": 660,
+    "qGraph": 660,
+    "physicalSigns": 4870,
+    "physicalMargin": 4870,
+    "mappedSigns": 11470,
+    "mappedMargin": 11470,
+    "qTrace": 12240,
+    "decompose": 730,
+    "net": 376,
+    "mean": 300
+  }
+}
