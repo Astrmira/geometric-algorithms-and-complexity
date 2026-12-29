@@ -1,0 +1,107 @@
+{
+  "rows": [
+    {
+      "h": 2,
+      "patterns": 5,
+      "matchings": 12,
+      "adjacentPairs": 25,
+      "allAdjacentAtLeafBearing": 10,
+      "leaflessAdjacent": 2
+    },
+    {
+      "h": 3,
+      "patterns": 13,
+      "matchings": 83,
+      "adjacentPairs": 216,
+      "allAdjacentAtLeafBearing": 65,
+      "leaflessAdjacent": 18
+    },
+    {
+      "h": 4,
+      "patterns": 41,
+      "matchings": 870,
+      "adjacentPairs": 2788,
+      "allAdjacentAtLeafBearing": 654,
+      "leaflessAdjacent": 216
+    },
+    {
+      "h": 5,
+      "patterns": 116,
+      "matchings": 6547,
+      "adjacentPairs": 23520,
+      "allAdjacentAtLeafBearing": 4307,
+      "leaflessAdjacent": 2240
+    },
+    {
+      "h": 6,
+      "patterns": 253,
+      "matchings": 22691,
+      "adjacentPairs": 84516,
+      "allAdjacentAtLeafBearing": 9365,
+      "leaflessAdjacent": 13326
+    }
+  ],
+  "total": {
+    "patterns": 428,
+    "matchings": 30203,
+    "adjacentPairs": 111065,
+    "allAdjacentAtLeafBearing": 14401,
+    "leaflessAdjacent": 15802
+  },
+  "example": {
+    "cycle": [
+      "A0",
+      "B0",
+      "A1",
+      "B1",
+      "A2",
+      "B2",
+      "A3",
+      "B3"
+    ],
+    "insideLeaves": {
+      "B0": [
+        "L0"
+      ],
+      "B2": [
+        "L2"
+      ]
+    },
+    "insideOrder": [
+      "A0",
+      "L0",
+      "A1",
+      "A2",
+      "L2",
+      "A3"
+    ],
+    "insideM": [
+      [
+        "A0",
+        "A3"
+      ],
+      [
+        "L0",
+        "L2"
+      ],
+      [
+        "A1",
+        "A2"
+      ]
+    ],
+    "outsideM": [
+      [
+        "B0",
+        "B1"
+      ],
+      [
+        "B2",
+        "B3"
+      ]
+    ],
+    "doubleFibres": [
+      "B1",
+      "B3"
+    ]
+  }
+}
