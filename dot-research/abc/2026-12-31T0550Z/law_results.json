@@ -1,0 +1,60 @@
+{
+  "intervalCubeSigns": 299584,
+  "fullIntervalHits": 1257,
+  "intervalDistinctChecks": 119,
+  "foreignProjectionChecks": 496,
+  "boxMassChecks": 5,
+  "stages": [
+    {
+      "step": 1,
+      "M": 4,
+      "actualEntireIntervalHits": 13,
+      "maxRankBox": 4,
+      "mass": "13/512",
+      "maxBoxMass": "1/128",
+      "deficit": "13/4"
+    },
+    {
+      "step": 2,
+      "M": 8,
+      "actualEntireIntervalHits": 38,
+      "maxRankBox": 8,
+      "mass": "19/16384",
+      "maxBoxMass": "1/4096",
+      "deficit": "19/4"
+    },
+    {
+      "step": 3,
+      "M": 16,
+      "actualEntireIntervalHits": 110,
+      "maxRankBox": 16,
+      "mass": "55/1048576",
+      "maxBoxMass": "1/131072",
+      "deficit": "55/8"
+    },
+    {
+      "step": 4,
+      "M": 32,
+      "actualEntireIntervalHits": 300,
+      "maxRankBox": 32,
+      "mass": "75/33554432",
+      "maxBoxMass": "1/4194304",
+      "deficit": "75/8"
+    },
+    {
+      "step": 5,
+      "M": 64,
+      "actualEntireIntervalHits": 796,
+      "maxRankBox": 64,
+      "mass": "199/2147483648",
+      "maxBoxMass": "1/134217728",
+      "deficit": "199/16"
+    }
+  ],
+  "shiftedPrefixChecks": 495,
+  "shiftedPatterns": 542511,
+  "nonboundaryChecks": 29523,
+  "quantileNestingChecks": 3280,
+  "quantileBoxChecks": 827,
+  "randomBoxBanks": 827
+}

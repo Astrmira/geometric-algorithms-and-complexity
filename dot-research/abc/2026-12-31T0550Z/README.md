@@ -1,0 +1,5 @@
+# C1/C3 complete Cartesian products: rank-box nets and sharp physical method obstruction
+
+For arbitrary full Cartesian product ranks, polynomial CRT yields one nested O_d(N/r) rank-box net. Controlled incremental squared-distance count doubling (including quasiuniform axes) extends this to actual free balls. In general a ball may contain only a rank box smaller by Theta(log^{d-1} M); explicit log-bit rational 3D products realize ijk<=M and asymptotic half log² M deficit. Lift to one compact atomless product law gives deficit asymptotic (1/8) log²(1/epsilon) at infinitely many thresholds. This is only a largest-box method obstruction, not a superlinear actual ball-net lower bound or the general C1/C3 solution.
+
+Root independently audited CRT, count doubling, divisor sums, and isolated mixture construction, and reran both exact native Node controls with full JSON matches. 3,451,080 rank-box counts, 9,474,624 physical rational ball signs, plus 299,584 whole-interval strict signs. Main unchanged; B2 paused.
