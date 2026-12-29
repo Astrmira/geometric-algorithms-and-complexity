@@ -1,0 +1,3 @@
+# Independent audit
+
+Checked actual near-parallel unit rational direction and weighted diagonal mean in common range; independently executed Node exact replay and complete JSON matched. All 63 original strict old-empty tets verified, fourteen scalar-overlap diagonal cells have strictly positive actual powers (min positive integer after scaling), nine negative off-diagonal cells including self. This refutes a specific diagonal-cell O(L) hitting shortcut even under common-coordinate-range hypothesis. It does not refute another linear upper, nor alter the verified angle-uniform logarithmic upper.
