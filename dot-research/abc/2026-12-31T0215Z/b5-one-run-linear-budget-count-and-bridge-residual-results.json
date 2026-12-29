@@ -1,0 +1,98 @@
+{
+  "small": {
+    "stocks": 151178,
+    "closed": 9209,
+    "controls": 9181,
+    "isolated": 19500,
+    "forced": 4442,
+    "pointerAdvances": 21313,
+    "demand": 46825,
+    "bridges": 25065,
+    "forbiddenBridges": 16704,
+    "copies": 11282,
+    "bruteCovers": 9181
+  },
+  "random": {
+    "stocks": 3000,
+    "closed": 3000,
+    "controls": 3000,
+    "isolated": 10054,
+    "forced": 14593,
+    "pointerAdvances": 24017,
+    "demand": 85114,
+    "bridges": 23243,
+    "forbiddenBridges": 11727,
+    "copies": 5795,
+    "bruteCovers": 1044
+  },
+  "large": [
+    {
+      "m": 1000,
+      "old": 3000,
+      "F": 499500,
+      "exactBudget": 499502,
+      "residual": [
+        [
+          0,
+          0
+        ],
+        [
+          999,
+          1999
+        ]
+      ],
+      "pointerAdvances": 2000
+    },
+    {
+      "m": 10000,
+      "old": 30000,
+      "F": 49995000,
+      "exactBudget": 49995002,
+      "residual": [
+        [
+          0,
+          0
+        ],
+        [
+          9999,
+          19999
+        ]
+      ],
+      "pointerAdvances": 20000
+    },
+    {
+      "m": 100000,
+      "old": 300000,
+      "F": 4999950000,
+      "exactBudget": 4999950002,
+      "residual": [
+        [
+          0,
+          0
+        ],
+        [
+          99999,
+          199999
+        ]
+      ],
+      "pointerAdvances": 200000
+    },
+    {
+      "m": 1000000,
+      "old": 3000000,
+      "F": 499999500000,
+      "exactBudget": 499999500002,
+      "residual": [
+        [
+          0,
+          0
+        ],
+        [
+          999999,
+          1999999
+        ]
+      ],
+      "pointerAdvances": 2000000
+    }
+  ]
+}
