@@ -1,0 +1,1 @@
+Root reviewed fixed-class conditional information, sign-preserving projective plane transfer and line intervals; native Node exact control exit 0 with 592 cone points, 14 balls, 4144 power comparisons, 3576 exact separators and chart identities, 397296 child crossing checks. Applies to o(log N) prescribed classes for bounded pair codegree, not free 3D.
