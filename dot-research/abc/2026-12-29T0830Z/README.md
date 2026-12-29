@@ -1,0 +1,3 @@
+# C6 local cap-eight eventual exact formula; C1/C3 weighted common-order obstruction
+
+W8(k)=(30k−96−D[k mod 10])/4 for every k≥206, D=(8,6,12,18,0,14,12,14,8,18). Explicit width3/4 or 4/5 tube blocks, 14 seeds plus derived residues, repeatable pump invariant, edge deletions retaining 3-connectivity, proof for all large k; small k and global inscribed issues remain open. C1/C3 weighted common-order menu with capacity product ≤n^C: constant-number full-price central scales for fixed price c, even arbitrary weights; if all actual coarse traces meet representation, transfers to actual microsegments. Not general C1/C3 restriction. Root audited proofs and exact replays exit0 and semantic equality.
