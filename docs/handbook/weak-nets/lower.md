@@ -33,6 +33,10 @@
 
 ## 多层时刻表与位数预算
 
+**四次对数在哪种情况下达到紧阶。** 若弦高由三份速度相乘再除以一份速度给出，所有速度来自四份全表坐标，且每行的实数时刻足够分散，[2081](../../../notes/2081_two_local_counts_for_product_chord_heights_without_shared_directions.md#main) 用两个邻域的人数限制每个坐标上的可能跨度。[2082](../../../notes/2082_sharp_packing_with_four_projections_and_spread_real_times.md#main) 证明深度装填费用的最优量级为 $R\log^4(2R)/(\log\log(4R))^3$。允许每一行用不同方向，点距比至多行长的固定幂就够，还可有部分聚集。实际横截集上界多一个对数。多层稀疏时刻可能逃出条件。
+
+**没有共同表也没有分散假设时。** [2078](../../../notes/2078_charging_reciprocal_mass_in_coordinate_boxes_up_to_three_projections.md#main) 用两端张成的坐标盒的质量倒数计费，至多三坐标有对数界，四坐标有反例。[2079](../../../notes/2079_simultaneous_speed_bins_by_binary_splitting_and_fractional_covers.md#main) 把没有共同尺度的项逐级二分。若每个方向有不交的至少 $2^p$ 项的行覆盖固定比例的点，[2080](../../../notes/2080_dyadic_ratio_transitions_and_reflection_orbits_on_a_hyperbola.md#main) 对两份投影速度比给出 $O(N^{1/p}\log^2(2N))$ 个二进档。双曲线的反射轨道达到 $N^{1/p}$ 主幂，并且配对交换率可以很低。
+
 **固定比例的样本对能够交换。** 取两个独立均匀源点。若概率至少 $\eta$ 可以保持总和并沿给定方向移动两个点，[2077](../../../notes/2077_arbitrary_real_clocks_and_a_two_sample_criterion_for_rich_directions.md#main) 只用 $O((1+\log N)^3\eta^{-1}2^{2\sqrt{(\log_2 N)/\eta}})$ 个共用向量的带符号和就能给所有这些方向各选一个代表。若每个方向有不交的至少 $q$ 项的行覆盖至少 $\delta N$ 点，同行时刻可各从该方向至多 $Aq$ 个任意实数中选，便有 $\eta\ge\delta^2/(4A^2)$。[2077 第 3 节](../../../notes/2077_arbitrary_real_clocks_and_a_two_sample_criterion_for_rich_directions.md#net) 对逐点两阶导数兼容的有界复杂度半代数平面像给出大小 $R\exp(O_D(\sqrt{\ln(2R)/\eta}))$ 的网。没有得到任意平面凸集的近线性上界。
 
 **为何能把整数坐标数降至次幂。** [2075](../../../notes/2075_signed_sums_from_posterior_ranks_of_translated_probability_laws.md#main) 从平移下标的条件排名得到分布重叠量，按互异子集和选生成元。[2076](../../../notes/2076_subpower_integer_representations_from_sum_preserving_exchanges.md#exchange) 每对样本独立选一种保和操作，总和确定时第一批之和的条件熵限制这些选择透露的信息。按二的幂改变批量，这些熵除以批量后的和至多是单样本熵的两倍。最后只对成功的移动再作一次条件化。
