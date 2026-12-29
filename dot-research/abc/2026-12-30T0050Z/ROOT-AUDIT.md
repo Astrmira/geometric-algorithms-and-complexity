@@ -1,0 +1,1 @@
+Root read determinant specialization (forest merge to 3+3 tree), rich facet contact components, cyclic neighbor graph and Brooks coloring; native Python replay exit0: 147312 determinants, 132599 support signs, 35 subgrids, 484 full facets, 311 rich, 16 both-normal rectangles and 295 one-axis rich, exact nongeneric exception. Generic product family only.
