@@ -1,0 +1,1 @@
+Root reviewed true forcing-region dependency, singleton witness projections, route avoidance of both-compatible outside coords, planar contraction and edge counts. Independent finite arithmetic minima0,1,3,6,9, totals19 or20 >18; T6 gives14>12. Scoped to hypothetical normalized arbitrary-signed K17 at eight pairs; not a general exclusion of K17.
