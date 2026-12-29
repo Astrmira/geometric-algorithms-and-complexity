@@ -1,0 +1,1 @@
+Root exact V8 enumeration replayed 2042 records / 279156 candidate pairs -> 10 acyclic -> 4 equal-tail -> 2 grid candidates; both excluded by the strict root-order contradiction in proof. Arbitrary real cubic coefficients and isolated maximum ties; upper bound only.

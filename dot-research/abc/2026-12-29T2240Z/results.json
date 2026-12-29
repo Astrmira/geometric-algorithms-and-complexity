@@ -1,0 +1,89 @@
+{
+  "n": 4,
+  "m": 4,
+  "Lmax": 12,
+  "visits": 557,
+  "words": 296,
+  "records": 2042,
+  "groups": 15,
+  "directed": 3620,
+  "pairs": 279156,
+  "possible": 10,
+  "tail": 4,
+  "gridN": 2,
+  "example": {
+    "old": "CABCBDADBD",
+    "oldpos": [
+      1,
+      4,
+      6,
+      8
+    ],
+    "new": "CACBCADABD",
+    "newpos": [
+      1,
+      3,
+      5,
+      8
+    ],
+    "rank": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "pattern": "0,1,0,1",
+    "oldmask": "138",
+    "newmask": "770"
+  },
+  "allExamples": [
+    {
+      "old": "CABCBDADBD",
+      "oldpos": [
+        1,
+        4,
+        6,
+        8
+      ],
+      "new": "CACBCADABD",
+      "newpos": [
+        1,
+        3,
+        5,
+        8
+      ],
+      "rank": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "blocked": 1,
+      "partner": "C"
+    },
+    {
+      "old": "DABDBCACBC",
+      "oldpos": [
+        1,
+        4,
+        6,
+        8
+      ],
+      "new": "DADBDACABC",
+      "newpos": [
+        1,
+        3,
+        5,
+        8
+      ],
+      "rank": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "blocked": 1,
+      "partner": "D"
+    }
+  ]
+}
