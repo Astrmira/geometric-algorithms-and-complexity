@@ -1,0 +1,114 @@
+{
+  "stats": {
+    "actualBanks": 5,
+    "states": 8232,
+    "words": 150,
+    "projected": 874,
+    "repeatRejected": 543,
+    "exactDirectedCycles": 114,
+    "exactCompleteness": 12,
+    "protectedFound": 20,
+    "abstractBanks": 4
+  },
+  "controls": [
+    {
+      "p": 0,
+      "N": 12,
+      "counts": [
+        2,
+        6,
+        6,
+        6
+      ],
+      "states": 392,
+      "projected": 70,
+      "reject": 48
+    },
+    {
+      "p": 1,
+      "N": 24,
+      "counts": [
+        2,
+        8,
+        8,
+        10
+      ],
+      "states": 784,
+      "projected": 106,
+      "reject": 64
+    },
+    {
+      "p": 2,
+      "N": 48,
+      "counts": [
+        3,
+        14,
+        14,
+        16
+      ],
+      "states": 1568,
+      "projected": 171,
+      "reject": 108
+    },
+    {
+      "p": 3,
+      "N": 72,
+      "counts": [
+        4,
+        20,
+        20,
+        23
+      ],
+      "states": 2352,
+      "projected": 232,
+      "reject": 141
+    },
+    {
+      "p": 4,
+      "N": 96,
+      "counts": [
+        5,
+        26,
+        26,
+        30
+      ],
+      "states": 3136,
+      "projected": 295,
+      "reject": 182
+    }
+  ],
+  "abstract": [
+    {
+      "n": 4,
+      "W": 8,
+      "actualAlternatingLength": 16,
+      "candidates": 8,
+      "states": 80,
+      "rejected": 0
+    },
+    {
+      "n": 16,
+      "W": 32,
+      "actualAlternatingLength": 64,
+      "candidates": 20,
+      "states": 320,
+      "rejected": 0
+    },
+    {
+      "n": 64,
+      "W": 128,
+      "actualAlternatingLength": 256,
+      "candidates": 68,
+      "states": 1280,
+      "rejected": 0
+    },
+    {
+      "n": 256,
+      "W": 512,
+      "actualAlternatingLength": 1024,
+      "candidates": 260,
+      "states": 5120,
+      "rejected": 0
+    }
+  ]
+}

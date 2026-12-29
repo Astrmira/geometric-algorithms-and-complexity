@@ -1,0 +1,134 @@
+{
+  "tests": 200,
+  "blocks": 560,
+  "attempts": 2697,
+  "coeffChecks": 13079,
+  "unionChecks": 1440,
+  "results": [
+    {
+      "p": 2,
+      "ds": [
+        2
+      ],
+      "other": 2,
+      "k": 3,
+      "K": 11,
+      "n": 12,
+      "trials": 40,
+      "blocks": 120,
+      "attempts": 288,
+      "coeffChecks": 721,
+      "unionChecks": 320,
+      "maxStage": 5
+    },
+    {
+      "p": 3,
+      "ds": [
+        2
+      ],
+      "other": 1,
+      "k": 2,
+      "K": 11,
+      "n": 12,
+      "trials": 40,
+      "blocks": 80,
+      "attempts": 304,
+      "coeffChecks": 475,
+      "unionChecks": 160,
+      "maxStage": 7
+    },
+    {
+      "p": 2,
+      "ds": [
+        2,
+        2
+      ],
+      "other": 2,
+      "k": 3,
+      "K": 20,
+      "n": 21,
+      "trials": 40,
+      "blocks": 120,
+      "attempts": 963,
+      "coeffChecks": 5766,
+      "unionChecks": 320,
+      "maxStage": 9
+    },
+    {
+      "p": 2,
+      "ds": [
+        3
+      ],
+      "other": 2,
+      "k": 3,
+      "K": 18,
+      "n": 19,
+      "trials": 40,
+      "blocks": 120,
+      "attempts": 419,
+      "coeffChecks": 1203,
+      "unionChecks": 320,
+      "maxStage": 9
+    },
+    {
+      "p": 2,
+      "ds": [
+        1,
+        1,
+        1
+      ],
+      "other": 2,
+      "k": 3,
+      "K": 11,
+      "n": 12,
+      "trials": 40,
+      "blocks": 120,
+      "attempts": 723,
+      "coeffChecks": 4914,
+      "unionChecks": 320,
+      "maxStage": 4
+    }
+  ],
+  "compare": [
+    {
+      "m": 2,
+      "other": 4,
+      "degree1": 14,
+      "degree2": 44,
+      "consolidatedBF2": 4,
+      "oldCap": 128
+    },
+    {
+      "m": 4,
+      "other": 8,
+      "degree1": 44,
+      "degree2": 224,
+      "consolidatedBF2": 8,
+      "oldCap": 4096
+    },
+    {
+      "m": 8,
+      "other": 16,
+      "degree1": 152,
+      "degree2": 1376,
+      "consolidatedBF2": 16,
+      "oldCap": 2097152
+    },
+    {
+      "m": 16,
+      "other": 32,
+      "degree1": 560,
+      "degree2": 9536,
+      "consolidatedBF2": 32,
+      "oldCap": 274877906944
+    },
+    {
+      "m": 32,
+      "other": 64,
+      "degree1": 2144,
+      "degree2": 70784,
+      "consolidatedBF2": 64,
+      "oldCap": 2.3611832414348226e+21
+    }
+  ]
+}
