@@ -1,0 +1,9 @@
+function verify(){
+function mul(a,b){let c=Array(a.length+b.length-1).fill(0n);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]+=a[i]*b[j];return c}
+function bin(n,k){if(k<0||k>n)return 0n;let b=1n;for(let j=1;j<=k;j++)b=b*BigInt(n-j+1)/BigInt(j);return b}
+let summary={tables:0,inequalities:0,bernsteinCount:0,zeroPolynomials:0,minNonzero:null,allFullDomainCoefficients:null,allFullDomainBernstein:null};for(let d0=1;d0<=7;d0++)for(let d1=1;d1<=7;d1++)for(let d2=1;d2<=7;d2++){let domains=[d0,d1,d2],C=Array.from({length:8},()=>Array(4).fill(0n));for(let mask=0;mask<128;mask++){let v=mask&1,poly=[1n];for(let i=0;i<3;i++){let lit=[+(v===(i===2?0:1)),(mask>>(1+i))&1,(mask>>(4+i))&1];let c=0,k=0;for(let j=0;j<3;j++)if(domains[i]>>j&1){c+=lit[j];k++}poly=mul(poly,[2n*BigInt(c),2n*BigInt(k-c)])}let h=(mask>>4)&7;for(let S=0;S<8;S++){// Spin +1 represented bit1; character=(-1)^popcount(S & ~h).
+let cpar=0;for(let x=(~h)&S;x;x&=x-1)cpar^=1;let sign=cpar?-1n:1n;
+for(let i=0;i<4;i++)C[S][i]+=sign*poly[i]}}
+let pairs=[];for(let j=0;j<4;j++)pairs.push(mul(C[j],C[7^j]));let total=Array(7).fill(0n);for(let p of pairs)for(let i=0;i<7;i++)total[i]+=p[i];let Bfull=[];for(let j=0;j<4;j++){let P=total.map((v,i)=>v-2n*pairs[j][i]);if(P.every(x=>x===0n))summary.zeroPolynomials++;let B=[];for(let k=0;k<=6;k++){let q=0n;for(let i=0;i<=k;i++)q+=P[i]*bin(k,i)*(60n/bin(6,i));if(q<0n)return {domains,j,k,q:String(q),C:C.map(a=>a.map(String)),poly:P.map(String)};summary.bernsteinCount++;if(q>0n&&(summary.minNonzero===null||q<BigInt(summary.minNonzero)))summary.minNonzero=q.toString();B.push(q.toString())}summary.inequalities++;Bfull.push(B)}if(d0===7&&d1===7&&d2===7){summary.allFullDomainCoefficients=C.map(a=>a.map(String));summary.allFullDomainBernstein=Bfull}summary.tables++}
+return summary}
+console.log(JSON.stringify(verify(),null,2));
