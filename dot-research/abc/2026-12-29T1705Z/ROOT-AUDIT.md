@@ -1,0 +1,5 @@
+# Independent root review
+
+C7: checked all five literal DS3 extremal words directly (lengths 133 and139, correct active alphabets, every two-label projection <=4). Native Node recreated insertion chain counts 275/76/42/10/4/1, exact word lists and nearmax searches 77110/2544330/42213821 with zero solutions. Combined with prior complete upper exclusions proves abstract lambda3(26)=133 and lambda3(27)=139. Geometric M26 remains 132..133, M27 138..139; a DS3 word is not automatically a cubic witness.
+
+C4 quantized centers: checked global nested caustic vertical exclusion, aligned horizontal upper difference, strictly shrinking that difference under both open/closed incidence-preserving perturbations, continuity at cone boundary, true pseudodisks after excluding inner tangent endpoints. Exact replay matched all 45 original/open/closed pair gaps,3375 actual lattice quartics, independent horizontal/vertical failure controls. Theta(R) primal and dual in the stated common-grid/nested palette model, not free-center general affine law.
