@@ -1,0 +1,7 @@
+# A/B/C geometry continuation: rational offsets, reflected samples, and navigation prefix reunion
+
+Baseline main `80dc46c57f45624e42d1a6f0185a42f80b76d8f61edd7e2cd0a96cb76f49648e`, v5. Independent proof review and exact replay of every result.
+
+- C7: extends the three-cubic example to a dense family in coefficient space, for each N≥3 rational lists exist with Ω(N) real equal-width pairs but zero under all rational offsets. Disjoint S3 splitting fields, pair trace and variance signatures, CRT density and translated ordered central switches. The arithmetic theorem is the fixed-bank comparison, not a result about maximizing over all banks or universal pair-count upper bound.
+- C5: exact reflected-pair-restricted twelve-site τ3 maximum is **7**. Upper bound via six-pair packing and small known universal τ3; explicit integer points, 82 actual balls covering all 924 six-subsets, and safe five affine-dependence witness. Independent squared-distance audit of all 984 signs. Not H(16,3).
+- A1: exact fixed directed graph, shared interval score, conditioned arbitrary first-divergence prefix and suffix-avoidance terminal oracle. The result is under independent interval box uncertainty and a specified greedy tie rule, not an arbitrary real quantizer or Beam Search. Existing potential downstream method in the 2013 JoCG paper is credited. The conservative O(n²(m+n)log(2+n)) conditional bound is valid; a further simplification is subject to separate verification. Exponentially many different histories but unique terminal in bounded-degree strict navigation example.
