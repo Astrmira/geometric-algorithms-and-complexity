@@ -1,0 +1,3 @@
+# Root check of power-closure residual bound
+
+Apply T1830 sparse linear product-character near-ball squared residual inequality to G^ell. It has at most K^ell product terms and the slopes remain in the same q-root group. Normalized reference G(0)=1 gives Σ_{b outside radius r}|G(b)|^{2ell}≥max(0,(q/(q−1))^m/K^ell−A_r). This removes the Jensen dilution at q=6. Exact independent norm-power arithmetic on prior 215 banks: 1342 ell=2,3 radius bounds, 81 positive, 0 positive q6 ell=2. No general higher-degree phase lower. Graph/C3 full peer of algebraic proof, independent merged-slope replay.
