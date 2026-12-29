@@ -1,0 +1,432 @@
+[
+  {
+    "n": 4,
+    "N": 88410,
+    "M": 4210,
+    "sourceRows": 2394,
+    "padPerSign": 2048,
+    "padFailureRows": 30720,
+    "nonzeroLGuaranteedLegalDefectLower": 30720,
+    "zeroLGuaranteedLegalDefectUpper": 4788,
+    "canonicalGF3Dim": 16,
+    "scopes": 28,
+    "pool": 24,
+    "groups": 4,
+    "spaces": 1792,
+    "supportTests": 28,
+    "syndromeRank": 12,
+    "fiberChecks": 108,
+    "residueRankSum": 12,
+    "combinedResidueRank": 4,
+    "kappa": 8,
+    "afterDensePinKappa": 5,
+    "rowExpressionGroups": 76,
+    "externalExpressionGroups": 16,
+    "exteriorPhaseDiagnostics": 81,
+    "localOracleChecks": 768,
+    "supportCount": "3492",
+    "tau": 0.05,
+    "eps": 0.05,
+    "rootMean": 0.2361258781686335,
+    "rootMeanFraction": [
+      20291364,
+      85934520
+    ],
+    "denseMeans": [
+      0.0035993917229071625,
+      0.3503952544332592,
+      0.3543829883497342
+    ],
+    "denseMeanFractions": [
+      [
+        103104,
+        28644840
+      ],
+      [
+        10037016,
+        28644840
+      ],
+      [
+        10151244,
+        28644840
+      ]
+    ],
+    "coordinateMeanRange": [
+      0.23527881461373149,
+      0.23737259485478013
+    ],
+    "bestCoordinate": {
+      "j": 0,
+      "v": 1,
+      "mean": 0.23527881461373149
+    },
+    "knownAnalyticHeavyLower": 0.08874561701165026,
+    "denseFourierAmplitude": 0.11626894208334838,
+    "exactGenericKM": [
+      {
+        "queried": 3,
+        "kept": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3
+      }
+    ],
+    "exactGenericLeaves": 3,
+    "empiricalThreshold": "1/15",
+    "samplesPerPrefix": 32768,
+    "sampleKM": [
+      {
+        "queried": 3,
+        "kept": 3,
+        "exactAtSameThreshold": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3,
+        "exactAtSameThreshold": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3,
+        "exactAtSameThreshold": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3,
+        "exactAtSameThreshold": 3
+      }
+    ],
+    "sampleCalls": 1966080,
+    "accuratePrefixes": 30,
+    "totalPrefix": 30,
+    "maxDeviation": 0.0009269243599178099,
+    "empiricalNormals": [
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "empiricalSuccess": true,
+    "chosen": {
+      "h": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "v": 0,
+      "mean": 0.0035993917229071625,
+      "num": 103104
+    },
+    "exactChosen": {
+      "h": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "v": 0,
+      "mean": 0.0035993917229071625,
+      "num": 103104
+    },
+    "rootSample": {
+      "z": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "L": 2,
+      "R": 31338,
+      "W": 19058,
+      "D": 31338,
+      "drop": 0,
+      "originalRowsChecked": 88410
+    },
+    "coordSample": {
+      "z": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "L": 0,
+      "R": 360,
+      "W": 29370,
+      "D": 360,
+      "drop": 0,
+      "originalRowsChecked": 88410
+    },
+    "denseSample": {
+      "z": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "L": 0,
+      "R": 417,
+      "W": 29347,
+      "D": 417,
+      "drop": 0,
+      "originalRowsChecked": 88410
+    },
+    "empiricalSample": {
+      "z": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "L": 0,
+      "R": 417,
+      "W": 29347,
+      "D": 417,
+      "drop": 0,
+      "originalRowsChecked": 88410
+    },
+    "knownTargetRows": 88410
+  },
+  {
+    "n": 6,
+    "N": 89502,
+    "M": 4262,
+    "sourceRows": 3486,
+    "padPerSign": 2048,
+    "padFailureRows": 30720,
+    "nonzeroLGuaranteedLegalDefectLower": 30720,
+    "zeroLGuaranteedLegalDefectUpper": 6972,
+    "canonicalGF3Dim": 24,
+    "scopes": 42,
+    "pool": 36,
+    "groups": 6,
+    "spaces": 6576,
+    "supportTests": 42,
+    "syndromeRank": 18,
+    "fiberChecks": 162,
+    "residueRankSum": 18,
+    "combinedResidueRank": 6,
+    "kappa": 12,
+    "afterDensePinKappa": 7,
+    "rowExpressionGroups": 112,
+    "externalExpressionGroups": 22,
+    "exteriorPhaseDiagnostics": 729,
+    "localOracleChecks": 10368,
+    "supportCount": "228178",
+    "tau": 0.05,
+    "eps": 0.05,
+    "rootMean": 0.2353280746054092,
+    "rootMeanFraction": [
+      184253292,
+      782963496
+    ],
+    "denseMeans": [
+      0.0053890788287785,
+      0.3475751007426277,
+      0.35302004424482136
+    ],
+    "denseMeanFractions": [
+      [
+        1406484,
+        260987832
+      ],
+      [
+        90712872,
+        260987832
+      ],
+      [
+        92133936,
+        260987832
+      ]
+    ],
+    "coordinateMeanRange": [
+      0.23449134594136942,
+      0.2365595802949158
+    ],
+    "bestCoordinate": {
+      "j": 0,
+      "v": 1,
+      "mean": 0.23449134594136942
+    },
+    "knownAnalyticHeavyLower": 0.07546200084914303,
+    "denseFourierAmplitude": 0.11498024205127529,
+    "exactGenericKM": [
+      {
+        "queried": 3,
+        "kept": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3
+      }
+    ],
+    "exactGenericLeaves": 3,
+    "empiricalThreshold": "1/15",
+    "samplesPerPrefix": 32768,
+    "sampleKM": [
+      {
+        "queried": 3,
+        "kept": 3,
+        "exactAtSameThreshold": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3,
+        "exactAtSameThreshold": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3,
+        "exactAtSameThreshold": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3,
+        "exactAtSameThreshold": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3,
+        "exactAtSameThreshold": 3
+      },
+      {
+        "queried": 9,
+        "kept": 3,
+        "exactAtSameThreshold": 3
+      }
+    ],
+    "sampleCalls": 3145728,
+    "accuratePrefixes": 48,
+    "totalPrefix": 48,
+    "maxDeviation": 0.0010123570001603459,
+    "empiricalNormals": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "empiricalSuccess": true,
+    "chosen": {
+      "h": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "v": 0,
+      "mean": 0.0053890788287785,
+      "num": 1406484
+    },
+    "exactChosen": {
+      "h": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "v": 0,
+      "mean": 0.0053890788287785,
+      "num": 1406484
+    },
+    "rootSample": {
+      "z": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "L": 0,
+      "R": 93,
+      "W": 29807,
+      "D": 93,
+      "drop": 0,
+      "originalRowsChecked": 89502
+    },
+    "coordSample": {
+      "z": [
+        1,
+        1,
+        1,
+        2,
+        0,
+        2
+      ],
+      "L": 1,
+      "R": 31209,
+      "W": 19453,
+      "D": 31209,
+      "drop": 0,
+      "originalRowsChecked": 89502
+    },
+    "denseSample": {
+      "z": [
+        0,
+        2,
+        2,
+        0,
+        2,
+        0
+      ],
+      "L": 0,
+      "R": 774,
+      "W": 29638,
+      "D": 774,
+      "drop": 0,
+      "originalRowsChecked": 89502
+    },
+    "empiricalSample": {
+      "z": [
+        0,
+        2,
+        2,
+        0,
+        2,
+        0
+      ],
+      "L": 0,
+      "R": 774,
+      "W": 29638,
+      "D": 774,
+      "drop": 0,
+      "originalRowsChecked": 89502
+    },
+    "knownTargetRows": 89502
+  }
+]

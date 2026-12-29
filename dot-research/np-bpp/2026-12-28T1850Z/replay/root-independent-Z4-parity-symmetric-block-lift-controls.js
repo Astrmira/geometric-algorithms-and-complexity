@@ -1,0 +1,12 @@
+// Independent symmetric GF2 congruence decomposition and Z4 cross phase lift.
+let st=9612206;function rnd(n){st=(Math.imul(st,1664525)+1013904223)>>>0;return st%n}
+function rank(A){let B=A.map(r=>r.slice()),n=B.length,m=B[0].length,r=0;for(let j=0;j<m&&r<n;j++){let i=r;while(i<n&&!B[i][j])i++;if(i===n)continue;[B[i],B[r]]=[B[r],B[i]];for(let k=0;k<n;k++)if(k!==r&&B[k][j])for(let z=j;z<m;z++)B[k][z]^=B[r][z];r++}return r}
+function decomp(A){let B=A.map(r=>r.slice()),n=B.length,L=[],H=[];for(;;){let i=B.findIndex((r,i)=>r[i]);if(i>=0){let v=B.map(row=>row[i]);L.push(v);for(let j=0;j<n;j++)for(let k=0;k<n;k++)B[j][k]^=v[j]&v[k];continue}let pair=null;for(let j=0;j<n&&!pair;j++)for(let k=j+1;k<n;k++)if(B[j][k]){pair=[j,k];break}if(!pair)break;let [a,b]=pair,u=B.map(row=>row[a]),v=B.map(row=>row[b]);H.push([u,v]);for(let j=0;j<n;j++)for(let k=0;k<n;k++)B[j][k]^=(u[j]&v[k])^(v[j]&u[k]);}return {L,H}}
+let out={banks:0,coefficients:0,policies:0,symmetricRank:0,rankOneBlocks:0,hyperbolicBlocks:0,localGroupControls:0};
+for(let t=0;t<240;t++){let g=2+rnd(7),w=Array.from({length:g},()=>1+rnd(2)),group=w.flatMap((k,i)=>Array(k).fill(i)),n=group.length,A=Array.from({length:n},()=>Array(n).fill(0));for(let i=0;i<n;i++)for(let j=i;j<n;j++)A[i][j]=A[j][i]=rnd(2);
+if(t%2===0)for(let i=0;i<n;i++)A[i][i]=0;let {L,H}=decomp(A),r=rank(A);if(L.length+2*H.length!==r)throw Error('rank');out.symmetricRank+=r;out.rankOneBlocks+=L.length;out.hyperbolicBlocks+=H.length;
+let lift=(i,j)=>L.reduce((a,v)=>a+v[i]*v[j],0)+H.reduce((a,[u,v])=>a+u[i]*v[j]+v[i]*u[j],0),Z=Array.from({length:n},()=>Array(n).fill(0));for(let i=0;i<n;i++)for(let j=i;j<n;j++){if((lift(i,j)%2)!==A[i][j])throw Error('coeff');out.coefficients++;Z[i][j]=A[i][j]+2*rnd(2)}
+for(let a=0;a<64;a++){let x=w.flatMap(k=>{let j=rnd(k+1);return Array.from({length:k},(_,i)=>j===i+1?1:0)}),direct=0,res=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(group[i]!==group[j]){direct+=Z[i][j]*x[i]*x[j];let v=(Z[i][j]-lift(i,j))%4;if(v%2!==0)throw Error('residue');res+=v*x[i]*x[j];}else if(x[i]*x[j]!==0)throw Error('legal');
+let val=res;for(let v of L){let k=v.reduce((a,b,i)=>a+b*x[i],0);val+=k*(k-1)/2}for(let [u,v] of H){let a=u.reduce((a,b,i)=>a+b*x[i],0),b=v.reduce((a,b,i)=>a+b*x[i],0),c=u.reduce((a,b,i)=>a+b*v[i]*x[i],0);val+=a*b-c}if(((val-direct)%4+4)%4!==0)throw Error('phase');out.policies++;}out.banks++;out.localGroupControls+=w.filter(x=>x===2).length;}
+
+console.log(JSON.stringify(out,null,2));
