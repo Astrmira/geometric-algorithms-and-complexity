@@ -1,0 +1,69 @@
+{
+  "exactDividedDifferenceControls": [
+    {
+      "H": 40,
+      "E": "1024/1",
+      "gapOverH": "262144/1",
+      "lowErrorBounds": [
+        "1/35184372088832",
+        "5/316659348799488"
+      ],
+      "highWeightedMOverWFloor1e6": "233766",
+      "highLowerOverEH": "32/1"
+    },
+    {
+      "H": 80,
+      "E": "1048576/1",
+      "gapOverH": "268435456/1",
+      "lowErrorBounds": [
+        "1/36893488147419103232",
+        "5/332041393326771929088"
+      ],
+      "highWeightedMOverWFloor1e6": "233766",
+      "highLowerOverEH": "32/1"
+    },
+    {
+      "H": 80,
+      "E": "1099511627776/1",
+      "gapOverH": "281474976710656/1",
+      "lowErrorBounds": [
+        "1/40564819207303340847894502572032",
+        "5/365083372865730067631050523148288"
+      ],
+      "highWeightedMOverWFloor1e6": "233766",
+      "highLowerOverEH": "32/1"
+    }
+  ],
+  "physicalBanks": [
+    {
+      "H": 40,
+      "E": "1024/1",
+      "points": 27,
+      "tiles": 9,
+      "physicalCandidateWitnesses": 10064,
+      "distinctMasks": 88,
+      "distinctMaskSlopeWitnesses": 832,
+      "pairs": 305088,
+      "high": 305088,
+      "low": 0,
+      "maxRuns": 3,
+      "maxTileDiameterOverH2Floor": "10995116277",
+      "exactPhysicalMarginSigns": 271728
+    },
+    {
+      "H": 80,
+      "E": "1048576/1",
+      "points": 27,
+      "tiles": 9,
+      "physicalCandidateWitnesses": 10040,
+      "distinctMasks": 88,
+      "distinctMaskSlopeWitnesses": 832,
+      "pairs": 305088,
+      "high": 305088,
+      "low": 0,
+      "maxRuns": 3,
+      "maxTileDiameterOverH2Floor": "11529215046068469",
+      "exactPhysicalMarginSigns": 271080
+    }
+  ]
+}
