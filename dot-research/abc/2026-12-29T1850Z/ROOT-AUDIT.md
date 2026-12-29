@@ -1,0 +1,3 @@
+# Root review
+
+Actual h6 residual near-candidates, not H16 lower witnesses. Root repeated the complete exact 5005 nine-subset catalog, TIGHT eleven-site unique safe four and four ten-stock restrictions, all five actual 16-site rational stocks. Original 109-hole stock passes old pair restrictions but misses 15 mandatory triples; 125-hole has nine missing mandatory triples and new common-five violation; octa B10 277→136 actual residual after guided search still has violations/safe fives. Exact JSON including bank and stock tables matches. Numerical trial counts are discovery provenance rather than exhaustive bounds. No feasibility or infeasibility claim for untested configurations.
