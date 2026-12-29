@@ -1,0 +1,319 @@
+{
+  "uniformBanks": 168,
+  "independentExactMeans": 168,
+  "varianceMomentChecks": 504,
+  "polynomialPieces": 7393,
+  "maxDimension": 7,
+  "ditherGridCodes": 165534,
+  "ditherGridMultisets": 7909,
+  "strictStationRows": 20,
+  "terminalMarginChecks": 900,
+  "bitAllocationExamples": [
+    {
+      "k": "2",
+      "totalResolutionBits": 8,
+      "Fwidths": [
+        "1/16",
+        "1"
+      ],
+      "traceWidths": [
+        "1/8",
+        "1/2"
+      ],
+      "ratio": "5/4",
+      "gaussianInfiniteRatioLower": "3835/3072"
+    },
+    {
+      "k": "4",
+      "totalResolutionBits": 16,
+      "Fwidths": [
+        "1/512",
+        "1/2"
+      ],
+      "traceWidths": [
+        "1/128",
+        "1/8"
+      ],
+      "ratio": "17/8",
+      "gaussianInfiniteRatioLower": "835567/393216"
+    },
+    {
+      "k": "8",
+      "totalResolutionBits": 24,
+      "Fwidths": [
+        "1/16384",
+        "1/4"
+      ],
+      "traceWidths": [
+        "1/2048",
+        "1/32"
+      ],
+      "ratio": "65/16",
+      "gaussianInfiniteRatioLower": "204472255/50331648"
+    },
+    {
+      "k": "16",
+      "totalResolutionBits": 32,
+      "Fwidths": [
+        "1/524288",
+        "1/8"
+      ],
+      "traceWidths": [
+        "1/32768",
+        "1/128"
+      ],
+      "ratio": "257/32",
+      "gaussianInfiniteRatioLower": "51740933887/6442450944"
+    },
+    {
+      "k": "32",
+      "totalResolutionBits": 40,
+      "Fwidths": [
+        "1/16777216",
+        "1/16"
+      ],
+      "traceWidths": [
+        "1/524288",
+        "1/512"
+      ],
+      "ratio": "1025/64",
+      "gaussianInfiniteRatioLower": "13207024434175/824633720832"
+    },
+    {
+      "k": "64",
+      "totalResolutionBits": 48,
+      "Fwidths": [
+        "1/536870912",
+        "1/32"
+      ],
+      "traceWidths": [
+        "1/8388608",
+        "1/2048"
+      ],
+      "ratio": "4097/128",
+      "gaussianInfiniteRatioLower": "3378524354244607/105553116266496"
+    },
+    {
+      "k": "128",
+      "totalResolutionBits": 56,
+      "Fwidths": [
+        "1/17179869184",
+        "1/64"
+      ],
+      "traceWidths": [
+        "1/134217728",
+        "1/8192"
+      ],
+      "ratio": "16385/256",
+      "gaussianInfiniteRatioLower": "864743905013252095/13510798882111488"
+    },
+    {
+      "k": "256",
+      "totalResolutionBits": 64,
+      "Fwidths": [
+        "1/549755813888",
+        "1/128"
+      ],
+      "traceWidths": [
+        "1/2147483648",
+        "1/32768"
+      ],
+      "ratio": "65537/512",
+      "gaussianInfiniteRatioLower": "221364306584235081727/1729382256910270464"
+    },
+    {
+      "k": "512",
+      "totalResolutionBits": 72,
+      "Fwidths": [
+        "1/17592186044416",
+        "1/256"
+      ],
+      "traceWidths": [
+        "1/34359738368",
+        "1/131072"
+      ],
+      "ratio": "262145/1024",
+      "gaussianInfiniteRatioLower": "56668613967217856086015/221360928884514619392"
+    },
+    {
+      "k": "1024",
+      "totalResolutionBits": 80,
+      "Fwidths": [
+        "1/562949953421312",
+        "1/512"
+      ],
+      "traceWidths": [
+        "1/549755813888",
+        "1/524288"
+      ],
+      "ratio": "1048577/2048",
+      "gaussianInfiniteRatioLower": "14507123670433605377589247/28334198897217871282176"
+    },
+    {
+      "k": "2048",
+      "totalResolutionBits": 88,
+      "Fwidths": [
+        "1/18014398509481984",
+        "1/1024"
+      ],
+      "traceWidths": [
+        "1/8796093022208",
+        "1/2097152"
+      ],
+      "ratio": "4194305/4096",
+      "gaussianInfiniteRatioLower": "3713821003299856362751655935/3626777458843887524118528"
+    },
+    {
+      "k": "4096",
+      "totalResolutionBits": 96,
+      "Fwidths": [
+        "1/576460752303423488",
+        "1/2048"
+      ],
+      "traceWidths": [
+        "1/140737488355328",
+        "1/8388608"
+      ],
+      "ratio": "16777217/8192",
+      "gaussianInfiniteRatioLower": "950738006839569845558253191167/464227514732017603087171584"
+    },
+    {
+      "k": "8192",
+      "totalResolutionBits": 104,
+      "Fwidths": [
+        "1/18446744073709551616",
+        "1/4096"
+      ],
+      "traceWidths": [
+        "1/2251799813685248",
+        "1/33554432"
+      ],
+      "ratio": "67108865/16384",
+      "gaussianInfiniteRatioLower": "243388918870597503931254472441855/59421121885698253195157962752"
+    },
+    {
+      "k": "16384",
+      "totalResolutionBits": 112,
+      "Fwidths": [
+        "1/590295810358705651712",
+        "1/8192"
+      ],
+      "traceWidths": [
+        "1/36028797018963968",
+        "1/134217728"
+      ],
+      "ratio": "268435457/32768",
+      "gaussianInfiniteRatioLower": "62307562534531688908374757225791487/7605903601369376408980219232256"
+    },
+    {
+      "k": "32768",
+      "totalResolutionBits": 120,
+      "Fwidths": [
+        "1/18889465931478580854784",
+        "1/16384"
+      ],
+      "traceWidths": [
+        "1/576460752303423488",
+        "1/536870912"
+      ],
+      "ratio": "1073741825/65536",
+      "gaussianInfiniteRatioLower": "15950735964274270946270248021079883775/973555660975280180349468061728768"
+    },
+    {
+      "k": "65536",
+      "totalResolutionBits": 128,
+      "Fwidths": [
+        "1/604462909807314587353088",
+        "1/32768"
+      ],
+      "traceWidths": [
+        "1/9223372036854775808",
+        "1/2147483648"
+      ],
+      "ratio": "4294967297/131072",
+      "gaussianInfiniteRatioLower": "4083388404001999511731667340299450974207/124615124604835863084731911901282304"
+    }
+  ],
+  "orientationExamples": [
+    {
+      "u1": [
+        "4/5",
+        "3/5"
+      ],
+      "u2": [
+        "4/5",
+        "-3/5"
+      ],
+      "cos": "7/25",
+      "sin": "24/25",
+      "det": "12",
+      "reviewAtRiskBasis": "48/5",
+      "reviewAtOptimalBasis": "192/25",
+      "ratio": "5/4"
+    },
+    {
+      "u1": [
+        "12/13",
+        "5/13"
+      ],
+      "u2": [
+        "12/13",
+        "-5/13"
+      ],
+      "cos": "119/169",
+      "sin": "120/169",
+      "det": "60",
+      "reviewAtRiskBasis": "240/13",
+      "reviewAtOptimalBasis": "2880/169",
+      "ratio": "13/12"
+    },
+    {
+      "u1": [
+        "15/17",
+        "8/17"
+      ],
+      "u2": [
+        "15/17",
+        "-8/17"
+      ],
+      "cos": "161/289",
+      "sin": "240/289",
+      "det": "120",
+      "reviewAtRiskBasis": "480/17",
+      "reviewAtOptimalBasis": "7200/289",
+      "ratio": "17/15"
+    },
+    {
+      "u1": [
+        "24/25",
+        "7/25"
+      ],
+      "u2": [
+        "24/25",
+        "-7/25"
+      ],
+      "cos": "527/625",
+      "sin": "336/625",
+      "det": "168",
+      "reviewAtRiskBasis": "672/25",
+      "reviewAtOptimalBasis": "16128/625",
+      "ratio": "25/24"
+    },
+    {
+      "u1": [
+        "35/37",
+        "12/37"
+      ],
+      "u2": [
+        "35/37",
+        "-12/37"
+      ],
+      "cos": "1081/1369",
+      "sin": "840/1369",
+      "det": "420",
+      "reviewAtRiskBasis": "1680/37",
+      "reviewAtOptimalBasis": "58800/1369",
+      "ratio": "37/35"
+    }
+  ]
+}
