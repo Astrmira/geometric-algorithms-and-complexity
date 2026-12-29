@@ -1,0 +1,3 @@
+# A3: tight order of one-interior tie-free residual comparison
+
+A feasible graph of residual price B can be made plane keeping all compulsory edges and using a residual edge length at most 10B, for unique-nearest no-three-collinear stocks with at most one interior point. Thus C−W0≤10(3n−6)B; earlier explicit one-interior lower is Ω(n) even uniquely optimal residual itself noncrossing, giving tight Θ(n) worst case. The proof uses actual bounded-diameter hull merging, Delaunay visibility, first-contact separation and one local convex cavity, with no artificial purchased vertex. Independent end-to-end exact replay exit0 and semantic equality. Not an arbitrary-interior linear theorem.
