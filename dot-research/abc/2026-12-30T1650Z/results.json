@@ -1,0 +1,71 @@
+{
+  "banks": [
+    {
+      "H": 20,
+      "sOverGamma": "1024/1",
+      "tetOverSFloor1e6": "1023999",
+      "simplexChecks": 21,
+      "maxSimplexMinAlt2OverGammaFloor1e9": "17225",
+      "points": 9,
+      "volumeChecks": 36,
+      "groups": [
+        4,
+        2,
+        3
+      ],
+      "tests": 25,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "products": 126,
+        "productBounds": 18,
+        "farSlab": 6,
+        "nearLine": 3,
+        "nearDiameter": 3,
+        "rounding": 150,
+        "margin": 225
+      }
+    },
+    {
+      "H": 40,
+      "sOverGamma": "1048576/1",
+      "tetOverSFloor1e6": "1023999",
+      "simplexChecks": 21,
+      "maxSimplexMinAlt2OverGammaFloor1e9": "0",
+      "points": 9,
+      "volumeChecks": 36,
+      "groups": [
+        4,
+        2,
+        3
+      ],
+      "tests": 25,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "products": 126,
+        "productBounds": 18,
+        "farSlab": 6,
+        "nearLine": 3,
+        "nearDiameter": 3,
+        "rounding": 150,
+        "margin": 225
+      }
+    }
+  ],
+  "totals": {
+    "points": 18,
+    "simplexChecks": 42,
+    "volumeChecks": 72,
+    "tests": 50,
+    "cramer": 126,
+    "recon": 18,
+    "products": 252,
+    "productBounds": 36,
+    "farSlab": 12,
+    "nearLine": 6,
+    "nearDiameter": 6,
+    "rounding": 300,
+    "margin": 450
+  }
+}
