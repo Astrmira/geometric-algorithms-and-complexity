@@ -1,0 +1,153 @@
+{
+  "fourPartial": {
+    "m": 8,
+    "fiveCenterDeterminants": 56,
+    "minimumAbsLiftDeterminant": "40608",
+    "fourSplitSigns": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "centerNumerators": [
+      "36720",
+      "-21996",
+      "4320"
+    ],
+    "centerDenominator": "24",
+    "radialPerturbation": "2^-140",
+    "maxDispNumerator": "36696",
+    "dispDenominator": "33451117797795934712303577408972542258970624"
+  },
+  "guarded": {
+    "L": "1099511627776",
+    "fixtures": [
+      {
+        "seed": 9,
+        "checkedTetraFaces": 96,
+        "checkedDistances": 96,
+        "minimumFaceSlack": "1099511627699",
+        "largestGuardDistanceSquared": "3626777459013212314798029",
+        "witnessSizes": [
+          [
+            12,
+            5
+          ],
+          [
+            11,
+            6
+          ]
+        ],
+        "mandatoryGuardNetSizes": [
+          15,
+          9
+        ],
+        "allocationCases": 100,
+        "selectedAllocationControls": [
+          {
+            "m": 1,
+            "excess": [
+              1,
+              15
+            ],
+            "extraAt4Blocks": 1
+          },
+          {
+            "m": 24,
+            "excess": [
+              15,
+              360
+            ],
+            "extraAt4Blocks": 15
+          },
+          {
+            "m": 100,
+            "excess": [
+              63,
+              1500
+            ],
+            "extraAt4Blocks": 63
+          }
+        ],
+        "limitExcess": [
+          1,
+          24
+        ]
+      },
+      {
+        "seed": 12,
+        "checkedTetraFaces": 96,
+        "checkedDistances": 96,
+        "minimumFaceSlack": "1099511627710",
+        "largestGuardDistanceSquared": "3626777458989023058986474",
+        "witnessSizes": [
+          [
+            12,
+            6
+          ],
+          [
+            11,
+            7
+          ]
+        ],
+        "mandatoryGuardNetSizes": [
+          15,
+          10
+        ],
+        "allocationCases": 100,
+        "selectedAllocationControls": [
+          {
+            "m": 1,
+            "excess": [
+              1,
+              15
+            ],
+            "extraAt4Blocks": 1
+          },
+          {
+            "m": 25,
+            "excess": [
+              15,
+              375
+            ],
+            "extraAt4Blocks": 15
+          },
+          {
+            "m": 100,
+            "excess": [
+              60,
+              1500
+            ],
+            "extraAt4Blocks": 60
+          }
+        ],
+        "limitExcess": [
+          1,
+          25
+        ]
+      }
+    ],
+    "explicitMixedBall": {
+      "cores": [
+        24,
+        24
+      ],
+      "guards": [
+        2,
+        2
+      ]
+    }
+  }
+}
