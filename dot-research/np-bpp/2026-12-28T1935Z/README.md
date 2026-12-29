@@ -1,0 +1,5 @@
+# Native source signed-contraction bridge and structured recognition
+
+Research goal remains a uniform randomized algorithm in exp((log n)^O(1)); no general NP containment proved. The bounded-uniform signed multilinear estimator provably estimates a global soft partition log to O(n) **conditional on** an efficient exponentially accurate contraction evaluator. This is not yet such an evaluator. The full-cube maximum-occurrence-five Eulerian-copy moment construction is fixed-gap YES/NO with exact equality of linearly many initial moments (not exact-five regular source). The included blind force-quartet/SCC/affine-table recognizer solves that construction exactly, and declines unrecognized cases. Thus the moment barrier is not hardness of the source. Additional scoped monotone guard paid-certificate and latent Gibbs results include primary references, finite controls, and scope boundaries. No generic approximation or algorithm lower bound claimed.
+
+All files are add-only; main is untouched.
