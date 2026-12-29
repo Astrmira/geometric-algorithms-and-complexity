@@ -1,0 +1,3 @@
+# A3 – quadratic residual comparison without nearest ties
+
+The final quadratic theorem supersedes the exponential coefficient. Its proof uses the constrained lifted-triangulation lemma in the first note and a stronger quotient-tree separation valid without a scale gap. Arbitrary planar stocks with no three collinear and unique nearest neighbor; nonnearest ties allowed. If B=U−W0, then C−W0≤n(3n−6)B, more precisely (3k−6−f)(B+S_F). This contrasts with the actual six-site nearest-tie divergence in the earlier batch and does not settle a uniform constant. Both exact replay programs were executed independently; outputs checked against the archived controls.
