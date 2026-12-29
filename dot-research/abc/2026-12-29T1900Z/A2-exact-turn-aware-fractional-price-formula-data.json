@@ -1,0 +1,81 @@
+{
+  "wireChecks": 5000,
+  "wireCases": 200,
+  "graphs": 832,
+  "halfIntegralEnumerations": 2058048,
+  "summary": {
+    "4": {
+      "cases": 64,
+      "quarterMin": -8,
+      "quarterMax": 0
+    },
+    "6": {
+      "cases": 512,
+      "quarterMin": -12,
+      "quarterMax": 0
+    },
+    "8": {
+      "cases": 256,
+      "quarterMin": -16,
+      "quarterMax": 0
+    }
+  },
+  "allTurn": [
+    {
+      "n": 4,
+      "E": 6,
+      "H": 0,
+      "b": 0,
+      "quarterMu": 0,
+      "quarterF": 0,
+      "enum": 81
+    },
+    {
+      "n": 6,
+      "E": 9,
+      "H": 0,
+      "b": 0,
+      "quarterMu": 0,
+      "quarterF": 0,
+      "enum": 729
+    },
+    {
+      "n": 8,
+      "E": 12,
+      "H": 0,
+      "b": 0,
+      "quarterMu": 0,
+      "quarterF": 0,
+      "enum": 6561
+    }
+  ],
+  "noTurn": [
+    {
+      "n": 4,
+      "E": 6,
+      "H": 6,
+      "b": 8,
+      "quarterMu": 8,
+      "quarterF": -8,
+      "enum": 81
+    },
+    {
+      "n": 6,
+      "E": 9,
+      "H": 9,
+      "b": 12,
+      "quarterMu": 12,
+      "quarterF": -12,
+      "enum": 729
+    },
+    {
+      "n": 8,
+      "E": 12,
+      "H": 12,
+      "b": 16,
+      "quarterMu": 16,
+      "quarterF": -16,
+      "enum": 6561
+    }
+  ]
+}
