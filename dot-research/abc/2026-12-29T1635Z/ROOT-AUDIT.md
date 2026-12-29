@@ -1,0 +1,3 @@
+# Independent root review
+
+Checked pure sign mixed-word support indegree/outdegree<=1, enlarged monotone path/cycle bank, disjointness cross-preorder and fixed parity chain count. Reused archived pure and general planar face inequalities for t=8; checked tight X=2,D=b=0, m>=8 and exact four long-face cases, mixed old/type-corner budgets. Independent JS replays match all 8,727 support families/19,645,724 state candidates and integer face profiles; zero K18 pure profiles, 27 K17 necessary profiles remain, not geometry witnesses. Therefore 16<=c_pure(8)<=17 and general signed c(8) still <=18. No claim of arbitrary signed K18 exclusion, or complete K17 exclusion.
