@@ -1,0 +1,22 @@
+// Run: node audit.js
+function shapeAudit(){
+ const n=8,pc=m=>{let p=0;for(;m;m&=m-1)p++;return p},ids=M=>Array.from({length:n},(_,i)=>i).filter(i=>M&(1<<i)),all=(1<<n)-1,lists=[];function dl(i,left,A,min){if(i===n){if(!left)lists.push(A.slice());return}for(let d=min;d<=Math.min(7,left-(n-i-1)*min);d++){A.push(d);dl(i+1,left-d,A,d);A.pop()}}dl(0,16,[],1);
+ function graphs(degs,emit){let G=Array(n).fill(0),d=degs.slice();function rec(i){while(i<n&&!d[i])i++;if(i===n){emit(G.slice());return}let cand=[];for(let j=i+1;j<n;j++)if(d[j]>0)cand.push(j);let need=d[i];if(need>cand.length)return;function pick(k,left,M){if(!left){let saved=d[i];d[i]=0;G[i]|=M;for(let j of ids(M)){d[j]--;G[j]|=1<<i}let ok=true;for(let j=i+1;j<n;j++)if(d[j]<0||d[j]>Array.from({length:n-j-1},(_,t)=>t+j+1).filter(k=>d[k]>0).length+Array.from({length:j-i-1},(_,t)=>t+i+1).filter(k=>d[k]>0).length){ok=false;break}if(ok)rec(i+1);for(let j of ids(M)){d[j]++;G[j]^=1<<i}G[i]^=M;d[i]=saved;return}for(let j=k;j<=cand.length-left;j++)pick(j+1,left-1,M|(1<<cand[j]))}pick(0,need,0)}rec(0)}
+ const eo=G=>{let es=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(G[i]&(1<<j))es.push([i,j]);return es},stats=[],survivors=[];
+ for(let d of lists){let st={d,Dgraphs:0,Jgraphs:0,wedgePass:0,edgePass:0,pairLocal:0};let Jlist=[];graphs(d.map(x=>x-1),J=>Jlist.push(J));st.Jgraphs=Jlist.length;if(!Jlist.length){stats.push(st);continue;}
+ graphs(d,D=>{st.Dgraphs++;let E=eo(D),wedges=[];for(let v=0;v<n;v++){let A=ids(D[v]);for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++)wedges.push(all^((1<<v)|(1<<A[i])|(1<<A[j])))}
+ for(let J of Jlist){let JE=eo(J);if(wedges.some(M=>JE.filter(([u,v])=>(M&(1<<u))&&(M&(1<<v))).length!==1))continue;st.wedgePass++;if(JE.some(([u,v])=>{let W=E.filter(([a,b])=>a!==u&&a!==v&&b!==u&&b!==v);if(W.length>3)return true;if(W.length===3){let V=new Set(W.flat());if(V.size!==3)return true;}return false}))continue;st.edgePass++;
+ let H=Array(16).fill(0),add=(u,v)=>{H[u]|=1<<v;H[v]|=1<<u};E.forEach(([a,b],i)=>{for(let j=0;j<n;j++)if(j!==a&&j!==b)add(i,8+j)});for(let [u,v] of JE)add(8+u,8+v);
+ let ok=true;for(let u=0;u<16&&ok;u++)for(let v=u+1;v<16;v++){let S=H[u]&H[v],q=pc(S);if(q>5){ok=false;break}let e=0;for(let j=0;j<16;j++)if(S&(1<<j)){let d=pc(H[j]&S);if(d>1){ok=false;break}e+=d;}if(!ok||q===5&&e!==2){ok=false;break}}if(!ok)continue;st.pairLocal++;survivors.push({D:E,J:JE,H})}
+ });stats.push(st)}
+ return {stats,survivors};}
+function flatAudit(){
+ const n=8,pc=m=>{let p=0;for(;m;m&=m-1)p++;return p},E=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)E.push([i,j]);const all=(1<<n)-1;
+ let JM=new Map();function enumEdges(k,callback){const d=Array(n).fill(0),A=[];function rec(i,left){if(!left){callback(A,d);return}for(let j=i;j<=E.length-left;j++){let [u,v]=E[j];d[u]++;d[v]++;A.push(j);rec(j+1,left-1);A.pop();d[u]--;d[v]--;}}rec(0,k)}
+ let Jtotal=0;enumEdges(4,(A,d)=>{Jtotal++;if(d.some((v,i)=>i&&v<d[i-1]))return;let key=d.join(",");if(!JM.has(key))JM.set(key,[]);JM.get(key).push(A.map(i=>E[i]));});
+ let stats=new Map(),dtotal=0;enumEdges(8,(A,d)=>{dtotal++;if(d.some((v,i)=>!v||i&&v<d[i-1]))return;let key=d.join(","),jd=d.map(v=>v-1),JS=JM.get(jd.join(","));if(!JS?.length)return;let s=stats.get(key)||{d:d.slice(),Dgraphs:0,Jgraphs:JS.length,wedgePass:0,edgePass:0};stats.set(key,s);s.Dgraphs++;
+ let DE=A.map(i=>E[i]),adj=Array(n).fill(0);for(let [u,v] of DE){adj[u]|=1<<v;adj[v]|=1<<u}let masks=[];for(let u=0;u<n;u++)for(let i=0;i<n;i++)if(adj[u]&(1<<i))for(let j=i+1;j<n;j++)if(adj[u]&(1<<j))masks.push(all^((1<<u)|(1<<i)|(1<<j)));
+ for(let JE of JS){if(masks.some(m=>JE.filter(([u,v])=>(m&(1<<u))&&(m&(1<<v))).length!==1))continue;s.wedgePass++;if(JE.some(([u,v])=>{let W=DE.filter(([a,b])=>a!==u&&a!==v&&b!==u&&b!==v);if(W.length>3)return true;if(W.length===3&&new Set(W.flat()).size!==3)return true;return false}))continue;s.edgePass++}});
+ return {Dsubsets:dtotal,Jsubsets:Jtotal,rows:[...stats.values()].sort((a,b)=>a.d.join(",").localeCompare(b.d.join(",")))};
+}
+const a=shapeAudit(),b=flatAudit();let old=a.stats.filter(x=>x.Jgraphs&&x.Dgraphs).map(({pairLocal,...x})=>x);if(JSON.stringify(b.rows)!==JSON.stringify(old))throw Error("generator mismatch");if(a.survivors.length)throw Error("shape not excluded");console.log(JSON.stringify({recursive:a,flat:b}));
