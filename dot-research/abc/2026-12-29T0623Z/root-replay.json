@@ -1,0 +1,201 @@
+{
+  "B5": {
+    "enumerated": {
+      "4/1/true/true": 16384,
+      "3/2/false/true": 65536,
+      "4/2/false/false": 104976
+    },
+    "randomSeed": "0x1cc779ac",
+    "randomNetworks": 5000,
+    "stats": {
+      "networks": 191896,
+      "loopFree": 47061,
+      "withSquares": 8174,
+      "withThickAndRigid": 1765,
+      "thickSites": 7736,
+      "starCells": 34344,
+      "checkedRigidEdges": 72676
+    },
+    "subdivisionGraphs": 1024,
+    "independentProjectionComparisons": 104960,
+    "subdivisionPriceHistogram": {
+      "0": 1,
+      "1": 10,
+      "2": 45,
+      "3": 120,
+      "4": 245,
+      "5": 603
+    }
+  },
+  "C4": {
+    "distinctAxisRationals": 64,
+    "axisPairs": 2080,
+    "classification": [
+      594,
+      5,
+      1481
+    ],
+    "affineCovariance": 8320,
+    "fourCrossingWitnesses": 1481,
+    "straddling": 782,
+    "nested": 699,
+    "roleSwaps": 406,
+    "angleTrials": 2043,
+    "angleClass": [
+      1226,
+      7,
+      810
+    ],
+    "thresholdRow": [
+      [
+        14,
+        -1
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        12,
+        1
+      ]
+    ]
+  },
+  "C3": {
+    "generic": {
+      "seed": 20261229,
+      "permutations": 6,
+      "groups": 12,
+      "labelsPerGroup": 4,
+      "legalBalls": 71858,
+      "discardNonpositiveRadius": 142,
+      "exactLabelTests": 3449184,
+      "nonexceptionalProxyTests": 2819856,
+      "maxExceptions": 4,
+      "maxPartiallyCutGroups": 3,
+      "exceptionHistogram": [
+        616,
+        17110,
+        27295,
+        21716,
+        5121
+      ],
+      "angleAxialCompetitionGroupMarks": [
+        55717,
+        62671,
+        63827
+      ],
+      "distinctTracesSummedAcrossPermutations": 4422,
+      "distinctPartialTracesSummed": 3473,
+      "nonmonotoneAtLeastFourCompleteRuns": 3162,
+      "lowAndHighNonempty": 4409,
+      "threeSidedNetHeavyTests": 43056,
+      "example": {
+        "permutation": [
+          3,
+          8,
+          1,
+          6,
+          11,
+          4,
+          9,
+          2,
+          7,
+          0,
+          5,
+          10
+        ],
+        "rep": 6,
+        "complete": [
+          3,
+          6,
+          8,
+          10
+        ],
+        "runs": 4,
+        "exc": [
+          2,
+          5,
+          11
+        ],
+        "low": [
+          3,
+          6,
+          8,
+          10
+        ],
+        "high": []
+      },
+      "partialEx": {
+        "pidx": 0,
+        "rep": 2,
+        "partials": [
+          11
+        ],
+        "exc": [
+          7,
+          10,
+          11
+        ]
+      },
+      "bothEx": {
+        "permutation": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "rep": 19,
+        "low": [
+          11
+        ],
+        "high": [
+          7,
+          8
+        ],
+        "exc": [
+          6,
+          9,
+          10
+        ]
+      }
+    },
+    "sharp": {
+      "q": "2^-30",
+      "rotationParameter": "2^-18",
+      "angularCenters": [
+        "0",
+        "pi",
+        "pi/2",
+        "3pi/2"
+      ],
+      "strictPowerSigns": [
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "partialGroups": 4
+    }
+  }
+}

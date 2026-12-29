@@ -1,0 +1,43 @@
+# Square-free edges in free-placement planar projection networks
+
+**Scope.** This is an independent B5 geometric result in the free-location model of R19FP (main snapshot 80dc46c57f45624e42d1a6f0185a42f80b76d8f61edd7e2cd0a96cb76f49648e, chapter 19-free-pairs). It is not a statement about a general-purpose complexity-class solver, a cryptographic problem, the handbook questions, or an arbitrary geometric embedding with fixed sites. Here "square" means a four-cycle as a subgraph, not necessarily induced.
+
+## Model
+
+Let H be the prescribed finite simple graph on the old terminals V. Old terminal v has a single physical pole of value y_v. A paid site has two physical poles joined by a matching edge, of respective values z and -z. A comparison wire between poles of values u,v enforces u+v <= 0. All values range in a common nontrivial symmetric interval. Wires and matched edges must form a planar graph on the actual poles. Locations and rotations are free. An exact realization projects to the assignments satisfying precisely the edge inequalities for H. There are separate conventions allowing or forbidding old-to-old direct wires.
+
+The existing sign-reachability equivalence gives an implicit negative literal at each old terminal. A wire p,q installs two directed arcs p -> -q and q -> -p. The implicit old positive literal is a source and its negative is a sink. There is reach i -> -j exactly when ij belongs to H, with no self-reach. The equivalence here is used as in the R19FP proof; none of our contractions purports to be a legal modification to this signed realization. They only certify an *ordinary undirected planar minor*.
+
+Let H0=(V,E0), where E0 consists of edges contained in no square of H. For any particular realization with t paid sites let D be the subset of E0 with a direct old wire. A productive paid pair h has at least one old predecessor on each of its two complementary literals. Call h thick when each of these predecessor sets has size at least two; let b be the number of such sites.
+
+**Theorem.** H0 is a minor of the underlying physical graph of every exact realization (so it must be planar). Moreover t >= b + tau_vertex(V,E0 minus D), where tau_vertex denotes the minimum vertex-cover size. In particular, if H contains no square, then either H is nonplanar and has no planar realization, or H is planar and its exact optimum equals 0 if old direct wires are allowed, and equals tau_vertex(H) if they are forbidden.
+
+### Proof
+
+Contract the matching edge of every paid pair only in the *underlying undirected drawing*, retaining the signed digraph independently for tracing reach. A sign-to-sign directed arc becomes one physical adjacency between sites. A path in the signed graph projects to a walk in the contracted underlying graph.
+
+For a hidden literal p let A(p) be the set of old sources reaching p and B(p) the set of labels of old negative sinks reachable from p. Complement reversal gives A(-p)=B(p), B(-p)=A(p). Productivity means both are nonempty. The sets A,B are disjoint because any common label gives a self-reach. Every edge in A x B lies in H. Along a directed path the A sets only grow and the B sets only shrink. A thick site cannot occur on *any* route of a rigid edge uv in E0: if u is on the A side and v the B side, a second member on each side supplies an actual four-cycle through uv.
+
+A productive non-thick site is either (i) a forced star site with one singleton side {v} and its other side of size >=2, or (ii) an edge site with two singleton sides {u},{v}. These categories and identities do not depend on choosing one literal rather than its complement.
+
+For each terminal v form its cell from v and all forced star sites with singleton side {v}. The cells are disjoint. They are also connected: orient such a site's literal p so A(p)={v}, and follow some directed path from old v to p. At every earlier hidden literal q on this path the nonempty predecessor set lies in {v}, and its successor set contains B(p), which has size at least two. Thus every earlier site is also a forced star site in this cell. This argument remains valid in the presence of directed cycles.
+
+For every uv in E0 choose a directed witness path from u to -v. Every hidden site on it is either in the cell of u or v, or is a site with singleton sides {u},{v}. No thick site occurs. Project physically; trim initial/final returns to the two cells and delete closed subwalks to obtain a connector with interior consisting only of edge sites for {u,v}. If the cells are already adjacent, the connector can be one edge. Connectors of distinct rigid edges have disjoint interiors, since a two-singleton site has a unique unordered pair. Contract all cells and internal connector segments, deleting extras. This yields H0 as a minor, including isolated old labels. Pull back through the original physical matching-edge contractions. Planarity follows.
+
+For the price bound, assign each forced star site to its singleton owner. For each two-singleton site choose either old endpoint as its owner. Only productive non-thick sites are charged. Every edge uv of E0 without a direct wire has a witness path containing a paid site, and every paid site on that path is assigned to u or v. The distinct owners are a vertex cover of (V,E0 minus D), of size at most t-b. This is a lower bound even if some paid sites are unused.
+
+If H itself is square-free, H=H0. The minor is a necessary condition for feasibility. If H is planar one may draw H directly at zero price under the permissive convention. Otherwise choose any minimum vertex cover C of H. In a planar drawing replace the old endpoint of all incident old edges at each v in C by the positive pole z_v of a new pair. Put the negative pole -z_v and the original terminal as a short pendant two-edge chain in a free sector at the positive pole; the wire from the old terminal to the negative pole imposes y_v <= z_v. The original drawing's edges are now comparison wires between either positive cover poles or uncovered old poles, never two old poles. Each admissible old assignment lifts by z_v=y_v. Conversely the lifted inequalities and y_v<=z_v imply every demanded edge. The drawing remains planar on actual poles and costs |C|. This upper bound applies to any planar H, but only the square-free conclusion guarantees equality.
+
+### One-subdivision corollary and strict separation
+
+For a finite simple G, subdivide every edge exactly once to obtain I(G). It is bipartite and contains no square, since a square would require the same pair of original vertices to have two distinct edges. I(G) is planar iff G is planar. For planar G the no-old-wire optimum is
+
+    sum over connected components K of min(|V(K)|,|E(K)|).
+
+Indeed the smaller of the two side classes of each component of the incidence graph is a cover. For a tree, match every subdivision vertex to the child of its edge after rooting. If a connected component has a cycle, choose a spanning unicyclic subgraph, orient its cycle consistently and the attached tree edges away from the cycle. Match each original vertex to its distinct incoming edge. Isolates cost zero. These matchings give the reverse cover lower bounds directly (no general matching theorem is needed).
+
+Feasibility can be destroyed by one-subdivision: K3,3 itself is realized by one hidden pair with three terminals attached to each pole, yielding a planar double star. It cannot cost zero even with direct wires allowed because K3,3 is nonplanar (9>2*6-4). But I(K3,3) is nonplanar and square-free, so **no number of paid sites suffices** even when direct wires are allowed. Thus the minor obstruction distinguishes non-realizability, not just a small paid budget.
+
+### Verification, novelty and limits
+
+The accompanying standalone JavaScript checks signed transitive closures and physically connected branch-set/connector certificates, independently solves the small residual vertex covers, and separately constructs and replays one-subdivision upper witnesses by BFS. Finite replay counts are reported as controls, not a proof. R19FP already uses a specially protected frame in a quadratic construction: the present isolated-square-edge minor and exact price criterion specify a whole input class and a residual inequality for mixed inputs. Novelty means an extension relative to the checked chapter, not a literature priority claim. No sufficiency of H0 planarity for arbitrary H is asserted; the lower bound need not be tight when squares overlap.

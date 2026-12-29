@@ -1,0 +1,137 @@
+{
+  "generic": {
+    "seed": 20261229,
+    "permutations": 6,
+    "groups": 12,
+    "labelsPerGroup": 4,
+    "legalBalls": 71858,
+    "discardNonpositiveRadius": 142,
+    "exactLabelTests": 3449184,
+    "nonexceptionalProxyTests": 2819856,
+    "maxExceptions": 4,
+    "maxPartiallyCutGroups": 3,
+    "exceptionHistogram": [
+      616,
+      17110,
+      27295,
+      21716,
+      5121
+    ],
+    "angleAxialCompetitionGroupMarks": [
+      55717,
+      62671,
+      63827
+    ],
+    "distinctTracesSummedAcrossPermutations": 4422,
+    "distinctPartialTracesSummed": 3473,
+    "nonmonotoneAtLeastFourCompleteRuns": 3162,
+    "lowAndHighNonempty": 4409,
+    "threeSidedNetHeavyTests": 43056,
+    "example": {
+      "permutation": [
+        3,
+        8,
+        1,
+        6,
+        11,
+        4,
+        9,
+        2,
+        7,
+        0,
+        5,
+        10
+      ],
+      "rep": 6,
+      "complete": [
+        3,
+        6,
+        8,
+        10
+      ],
+      "runs": 4,
+      "exc": [
+        2,
+        5,
+        11
+      ],
+      "low": [
+        3,
+        6,
+        8,
+        10
+      ],
+      "high": []
+    },
+    "partialEx": {
+      "pidx": 0,
+      "rep": 2,
+      "partials": [
+        11
+      ],
+      "exc": [
+        7,
+        10,
+        11
+      ]
+    },
+    "bothEx": {
+      "permutation": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "rep": 19,
+      "low": [
+        11
+      ],
+      "high": [
+        7,
+        8
+      ],
+      "exc": [
+        6,
+        9,
+        10
+      ]
+    }
+  },
+  "sharp": {
+    "q": "2^-30",
+    "rotationParameter": "2^-18",
+    "angularCenters": [
+      "0",
+      "pi",
+      "pi/2",
+      "3pi/2"
+    ],
+    "strictPowerSigns": [
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "partialGroups": 4
+  }
+}
