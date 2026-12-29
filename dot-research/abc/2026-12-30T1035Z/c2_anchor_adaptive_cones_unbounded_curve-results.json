@@ -1,0 +1,122 @@
+{
+  "banks": [
+    {
+      "dexp": 20,
+      "bexp": 10,
+      "rexp": 1,
+      "points": 11,
+      "basis": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "volumeChecks": 330,
+      "M_floor": "1023",
+      "rho": "4/5",
+      "minLambdaOverDiameterSquaredFloor": "262144",
+      "meanWeightFloor1e6": "1247042",
+      "maxScaledErrorRatioSquaredFloor1e6": "0",
+      "tests": 35,
+      "checks": {
+        "cramer": 44,
+        "reconstruct": 11,
+        "radius": 11,
+        "polynomial": 11,
+        "normalizedChart": 11,
+        "chartResidual": 11,
+        "contraction": 11,
+        "bisections": 715,
+        "brackets": 11,
+        "actualCurve": 11,
+        "queryMargin": 385,
+        "score": 385,
+        "residualCoefficient": 385
+      }
+    },
+    {
+      "dexp": 30,
+      "bexp": 14,
+      "rexp": 8,
+      "points": 11,
+      "basis": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "volumeChecks": 330,
+      "M_floor": "16383",
+      "rho": "512/65537",
+      "minLambdaOverDiameterSquaredFloor": "1073741824",
+      "meanWeightFloor1e6": "1002238",
+      "maxScaledErrorRatioSquaredFloor1e6": "0",
+      "tests": 35,
+      "checks": {
+        "cramer": 44,
+        "reconstruct": 11,
+        "radius": 11,
+        "polynomial": 11,
+        "normalizedChart": 11,
+        "chartResidual": 11,
+        "contraction": 11,
+        "bisections": 990,
+        "brackets": 11,
+        "actualCurve": 11,
+        "queryMargin": 385,
+        "score": 385,
+        "residualCoefficient": 385
+      }
+    }
+  ],
+  "gridControls": [
+    {
+      "E": "1/1",
+      "dictionaryUpperSlotCount": "42875",
+      "directions": 58,
+      "axisChecks": 58
+    },
+    {
+      "E": "4/1",
+      "dictionaryUpperSlotCount": "300763",
+      "directions": 58,
+      "axisChecks": 58
+    },
+    {
+      "E": "16/1",
+      "dictionaryUpperSlotCount": "2248091",
+      "directions": 58,
+      "axisChecks": 58
+    },
+    {
+      "E": "256/1",
+      "dictionaryUpperSlotCount": "136590875",
+      "directions": 58,
+      "axisChecks": 58
+    },
+    {
+      "E": "4194304/1",
+      "dictionaryUpperSlotCount": "4400462872603",
+      "directions": 58,
+      "axisChecks": 58
+    }
+  ],
+  "totals": {
+    "points": 22,
+    "volumeChecks": 660,
+    "tests": 70,
+    "cramer": 88,
+    "reconstruct": 22,
+    "radius": 22,
+    "polynomial": 22,
+    "normalizedChart": 22,
+    "chartResidual": 22,
+    "contraction": 22,
+    "bisections": 1705,
+    "brackets": 22,
+    "actualCurve": 22,
+    "queryMargin": 770,
+    "score": 770,
+    "residualCoefficient": 770
+  }
+}
