@@ -1,0 +1,3 @@
+# C5 rank-four two-flip classification and realization
+
+Real nondegenerate four-volume sign patterns with two exceptions: three-term sign relations classify exactly n(n+1)/2 cases for n≥7. For n≥9 each classified pattern is realized by explicit rational cubic-moment-curve height perturbation and projective recut. Root reviewed proof and replayed classification n=7,8,9,10,13,16,20, exact predicted counts 28,36,45,55,91,136,210, and independent Bareiss verification of all 65065 determinants at n=13 across 91 stocks (1183 sites). No preservation of Euclidean ball traces asserted by the projective construction; unrestricted C5 remains open.
