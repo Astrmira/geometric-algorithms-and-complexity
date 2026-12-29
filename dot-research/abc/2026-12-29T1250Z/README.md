@@ -1,0 +1,3 @@
+# C7 complete language through twelve runs and local sharp timing classification
+
+All admissible whole-axis DS3 cubic-envelope words of at most twelve runs, any alphabet size, are realizable at equally spaced times EXCEPT canonical ABCDBDAEACED (impossible at every schedule by T1235Z/c7). Exactly five labels: 4321 12-run words; 4053 deletion cases, residual268 = one forbidden +267 exact integer cubic coefficient banks. Larger alphabets reduced analytically, hidden-switch openness from exact rank and strict tails. In the forbidden word's four-word tail-gap profile, three others have constructive arbitrary-time realization. Root reviewed both proofs and independently replayed every exact control. Does not assert all positive length12 words time-universal.
