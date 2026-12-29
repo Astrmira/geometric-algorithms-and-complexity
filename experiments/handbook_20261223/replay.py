@@ -192,7 +192,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "local_groups_transversals_and_two_sided_growth",
          "ordered_piece_cuts_and_rational_resets",
          "dense_shifts_and_conditional_block_sums",
-         "four_position_moments_and_stability")
+         "four_position_moments_and_stability",
+         "reused_alphabets_and_mixed_resampling")
 
 
 def main():

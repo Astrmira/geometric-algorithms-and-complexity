@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	d3cece7db49447f69266a0886d7f9e7f5000c414133e9d327869f113b6048c08	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	69046a903933554c600db45bfba61e927d33276ca3af81835d56d12fbf4dc029	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1077,11 +1077,13 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	d3
 2052	笔记	notes/2052_fresh_parameters_on_each_ordered_piece_of_a_critical_table.md	按序分段后再读邻居，允许每一小段更换参数表	1652,1653,1935,2051,1854,2048,2050,1897,1933,1901	-	cfa552ecf4d1470889b065b8b177c28df8e84769f5bc5584f5b6da52e8f7c0f4	-	-
 2053	笔记	notes/2053_a_uniform_degree_allowance_for_matrix_products_with_repeated_resets.md	短段上的有理次数可以统一选择，初始状态允许逐段重置	2052,1901,2021,1933	-	fa03d6eab52e58ee882a826dee9db1bd42299ce179836ba4d36b3a2136738c2e	-	-
 2054	笔记	notes/2054_the_sharp_order_for_four_columns_with_few_extra_values.md	四列整数平移表在取值数接近平移数时的精确阶	1742,1743,2056	-	580e8ca3dce428bb99107a967d1cd2f28769aeaf7083939649d16a68420ba2ea	-	-
-2055	笔记	notes/2055_resampling_in_blocks_to_control_dependent_increments.md	固定一个读数后分组重抽，控制相关增量的和	2054,2056	-	41d763bdafbeb7cdce0b0eb4792716c2679dbbd6f3a26bb0c6745b778469a178	-	-
-2056	笔记	notes/2056_sharp_exponents_at_full_shift_rate_in_arbitrary_fixed_arity.md	平移数与取值数同幂时，四列的最优指数为 $9/4$	1742,2054,2055	-	12004dfba6651db62283ba53c36c7bc096062b86bbc0cdd783e8e438d0665a86	-	-
+2055	笔记	notes/2055_resampling_in_blocks_to_control_dependent_increments.md	固定一个读数后分组重抽，控制相关增量的和	2054,2056,689,1710,2061	-	1edb7388025c752000b75d2dc6ca64a1ca2e33b75e96fffd526673807759357e	-	-
+2056	笔记	notes/2056_sharp_exponents_at_full_shift_rate_in_arbitrary_fixed_arity.md	平移数与取值数同幂时，四列的最优指数为 $9/4$	1742,2054,2055,690,2060,2061	-	c907829f0ae5fd0eaebaf7b7877058ed803cdbd365c140b4c22a510002d0b065	-	-
 2057	笔记	notes/2057_moment_bounds_for_four_positions_and_the_entropy_of_the_shift.md	四列平移的分段矩界与全部平移的熵	1516,1742,2056,2058	-	a8b849383128b623c60cf69e9461a764f21e4369ebed435aacce5606d816cd3a	-	-
 2058	笔记	notes/2058_entropy_and_conditional_independence_near_thirteen_eighths.md	四列表逼近 $13/8$ 时被迫出现的熵与条件独立关系	1516,2057,2059	-	7bcb3f2a2b6aef5cf1772ab7ad909f6a0d2186fbec7b1f1b22edf570943271b7	-	-
 2059	笔记	notes/2059_information_from_repeated_shifts_near_thirteen_eighths.md	逼近 $13/8$ 时反复抽平移能再读出多少记录信息	2058,1743	-	0deb294b6ab2835a9f185be1652ed4f726d22cf56f09d59f925262a694b38071	-	-
+2060	笔记	notes/2060_sharp_dense_shift_counts_with_reused_alphabets.md	原位与移后位共用值集时，接近全数平移的精确计数	690,2054,1743	-	4eb052937bb8afd1b2958cf5be1c5102fb9bbbfbe94758bfaa7182b6709a668a	-	-
+2061	笔记	notes/2061_choosing_the_length_of_mixed_resampling_blocks_by_entropy_growth.md	混合各列的重抽和，按熵增量选择长度	689,690,1710,2055,2056,2060	-	80c6bd92cbe7c59ada79daebead116915451422288ac2a33cefe384c0375d070	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1470,4 +1472,5 @@ local_groups_transversals_and_two_sided_growth.py	复算	experiments/handbook_20
 ordered_piece_cuts_and_rational_resets.py	复算	experiments/handbook_20261223/ordered_piece_cuts_and_rational_resets.py	2052–2053 连续段的共同细分与删点，矩阵递推和相邻间距比的分段重置	2052,2053	-	0fadb7898dca3c4f4715581f0b42a328b187994abb7ee23ab80d117af881a226	experiments/handbook_20261223/全量复算.txt#L1624-L1628	666ec374805da29f4d7245ba795044fb7180fd10fc748ea7c6fbf1504d625739
 dense_shifts_and_conditional_block_sums.py	复算	experiments/handbook_20261223/dense_shifts_and_conditional_block_sums.py	2054–2056 整数近似周期、满平移率的分位构造、条件卷积与任意固定系数	2054,2055,2056	-	b8e773801d2137e1e46d0f813ddf8ac8716db84399fd15990943265b3a38b53f	experiments/handbook_20261223/全量复算.txt#L1630-L1634	0f3fc88a3f5a92346e067feb4f5a66db46f310e6883f036572b3c1948f2f3efc
 four_position_moments_and_stability.py	复算	experiments/handbook_20261223/four_position_moments_and_stability.py	2057–2059 四列的十五组矩界与近等号关系，单次和多次抽样的信息差	2057,2058,2059	translation_moments_and_entropy_certificate.py	c61fd7a4be082ab9c843c721e06bedd44d648631aa1f3d8e2586c01c332a23f9	experiments/handbook_20261223/全量复算.txt#L1636-L1653	97d05b00ab3292bc6b8ca36ee48ae7d78d28ddc3e66c0de9cde7fbb254f01e00
+reused_alphabets_and_mixed_resampling.py	复算	experiments/handbook_20261223/reused_alphabets_and_mixed_resampling.py	2060–2061 共用值集时的稠密计数、混合重抽和长度选择	2060,2061	dense_shifts_and_conditional_block_sums.py	ec8c11c8e8a04f13b3d8c7d00e7fc7f7a88df55127ee999c384c66c5c58ef190	experiments/handbook_20261223/全量复算.txt#L1655-L1658	242921ae62682c1d2ef8a9ba6d7f14f704ba8e3a639d98accd0c3029d10fc3e2
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
