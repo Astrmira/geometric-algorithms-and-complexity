@@ -1,0 +1,1 @@
+Root reviewed simultaneous fixed physical fourth field for both extreme markings and convex combination argument; native Python exit0 all 8 endpoint banks+8 four-period interfaces value36, 140 periodic rows, 440 patch rows, 1433 local and8560 exterior candidates,7111 capacities. A2 integer-price global proof still pending.
