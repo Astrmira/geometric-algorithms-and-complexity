@@ -1,0 +1,11 @@
+# C7 hidden-port chain: exact new banks at 22 and 23 labels
+
+These are independent witnesses for two already known extremal lengths, 109 on 22 labels and 115 on 23 labels, chosen on the abstract insertion family leading to the 139-run 27-label word. They do not improve the old numeric maxima. They demonstrate that the analytic hidden-port conditions can generate actual rational interior witnesses on that branch, rather than only toy banks.
+
+Discovery used LP with exact prescribed equations at two smooth contacts and one corner for the 22-label extension, followed by constant lift. For the 23-label extension, the fixed macro ports were one smooth, one corner, and a triple-order contact; the contact equations are homogeneous linear in the coefficients for fixed rational times. After floating LP discovery, the equality subspace was projected exactly by rational elimination, then the explicit Hermite perturbation and lowering of one old label were applied, and literal strict probe inequalities were verified. All claims of realizability rely solely on the saved rational coefficient banks and independent exact Sturm replay, not the floating solver's status.
+
+The 22-label bank has 231 squarefree pair differences, 591 globally separated real pair roots, 2,289 strict witness-point comparisons and 12,432 strict root-sector comparisons. The 23-label bank has 253 squarefree pair differences, 645 globally separated real pair roots, 2,530 strict witness-point comparisons and 14,212 strict root-sector comparisons. Full upper-envelope words match the exact target, with no additional maximum ties or hidden switches.
+
+Additional fixed schedule LP attempts for the next 24-label extension (2+1+1+2 port pattern) returned zero or nonpositive margin; this is not an impossibility certificate for a free word. The 24–27 step remains open. In particular no claim of strict 133/139/144 geometry is made.
+
+Files: witness109.json, witness115.json (the latter uses decimal strings for potentially large integers), verify.py (self-contained literal certificate replay).
