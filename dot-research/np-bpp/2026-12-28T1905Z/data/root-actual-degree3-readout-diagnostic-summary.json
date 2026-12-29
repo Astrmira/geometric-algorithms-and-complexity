@@ -1,0 +1,952 @@
+{
+  "uniform": [
+    {
+      "seed": 20261228,
+      "groups": 76,
+      "W": 912,
+      "roots": 12,
+      "queries": 40000,
+      "actualSignedClauseChecks": 8000000,
+      "samples": 2500,
+      "checkpoints": [
+        {
+          "sample": 128,
+          "gf2": {
+            "literal": 0,
+            "triggerOverlap": 0,
+            "ownerPairs": 0,
+            "firstCause": 0,
+            "all": 0
+          },
+          "gf3": {
+            "literal": 0,
+            "triggerOverlap": 0,
+            "ownerPairs": 0,
+            "firstCause": 0,
+            "all": 0
+          }
+        },
+        {
+          "sample": 256,
+          "gf2": {
+            "literal": 0,
+            "triggerOverlap": 0,
+            "ownerPairs": 1,
+            "firstCause": 0,
+            "all": 1
+          },
+          "gf3": {
+            "literal": 0,
+            "triggerOverlap": 0,
+            "ownerPairs": 1,
+            "firstCause": 0,
+            "all": 1
+          }
+        },
+        {
+          "sample": 512,
+          "gf2": {
+            "literal": 2,
+            "triggerOverlap": 2,
+            "ownerPairs": 4,
+            "firstCause": 2,
+            "all": 4
+          },
+          "gf3": {
+            "literal": 2,
+            "triggerOverlap": 2,
+            "ownerPairs": 4,
+            "firstCause": 2,
+            "all": 4
+          }
+        },
+        {
+          "sample": 1024,
+          "gf2": {
+            "literal": 7,
+            "triggerOverlap": 7,
+            "ownerPairs": 11,
+            "firstCause": 7,
+            "all": 11
+          },
+          "gf3": {
+            "literal": 7,
+            "triggerOverlap": 7,
+            "ownerPairs": 11,
+            "firstCause": 7,
+            "all": 11
+          }
+        },
+        {
+          "sample": 1536,
+          "gf2": {
+            "literal": 14,
+            "triggerOverlap": 14,
+            "ownerPairs": 18,
+            "firstCause": 15,
+            "all": 19
+          },
+          "gf3": {
+            "literal": 14,
+            "triggerOverlap": 14,
+            "ownerPairs": 18,
+            "firstCause": 15,
+            "all": 19
+          }
+        },
+        {
+          "sample": 2048,
+          "gf2": {
+            "literal": 20,
+            "triggerOverlap": 20,
+            "ownerPairs": 25,
+            "firstCause": 21,
+            "all": 26
+          },
+          "gf3": {
+            "literal": 20,
+            "triggerOverlap": 20,
+            "ownerPairs": 25,
+            "firstCause": 21,
+            "all": 26
+          }
+        },
+        {
+          "sample": 2500,
+          "gf2": {
+            "literal": 22,
+            "triggerOverlap": 22,
+            "ownerPairs": 28,
+            "firstCause": 23,
+            "all": 29
+          },
+          "gf3": {
+            "literal": 22,
+            "triggerOverlap": 22,
+            "ownerPairs": 28,
+            "firstCause": 23,
+            "all": 29
+          }
+        }
+      ],
+      "gf2": {
+        "literal": 22,
+        "triggerOverlap": 22,
+        "ownerPairs": 28,
+        "firstCause": 23,
+        "all": 29
+      },
+      "gf3": {
+        "literal": 22,
+        "triggerOverlap": 22,
+        "ownerPairs": 28,
+        "firstCause": 23,
+        "all": 29
+      },
+      "witnesses": 29
+    },
+    {
+      "seed": 20261227,
+      "groups": 65,
+      "W": 860,
+      "roots": 10,
+      "queries": 40000,
+      "actualSignedClauseChecks": 8000000,
+      "samples": 2500,
+      "checkpoints": [
+        {
+          "sample": 128,
+          "gf2": {
+            "literal": 1,
+            "triggerOverlap": 1,
+            "ownerPairs": 1,
+            "firstCause": 1,
+            "all": 1
+          },
+          "gf3": {
+            "literal": 1,
+            "triggerOverlap": 1,
+            "ownerPairs": 1,
+            "firstCause": 1,
+            "all": 1
+          }
+        },
+        {
+          "sample": 256,
+          "gf2": {
+            "literal": 2,
+            "triggerOverlap": 2,
+            "ownerPairs": 2,
+            "firstCause": 2,
+            "all": 2
+          },
+          "gf3": {
+            "literal": 2,
+            "triggerOverlap": 2,
+            "ownerPairs": 2,
+            "firstCause": 2,
+            "all": 2
+          }
+        },
+        {
+          "sample": 512,
+          "gf2": {
+            "literal": 4,
+            "triggerOverlap": 4,
+            "ownerPairs": 4,
+            "firstCause": 4,
+            "all": 4
+          },
+          "gf3": {
+            "literal": 4,
+            "triggerOverlap": 4,
+            "ownerPairs": 4,
+            "firstCause": 4,
+            "all": 4
+          }
+        },
+        {
+          "sample": 1024,
+          "gf2": {
+            "literal": 10,
+            "triggerOverlap": 10,
+            "ownerPairs": 10,
+            "firstCause": 10,
+            "all": 10
+          },
+          "gf3": {
+            "literal": 10,
+            "triggerOverlap": 10,
+            "ownerPairs": 10,
+            "firstCause": 10,
+            "all": 10
+          }
+        },
+        {
+          "sample": 1536,
+          "gf2": {
+            "literal": 16,
+            "triggerOverlap": 16,
+            "ownerPairs": 17,
+            "firstCause": 16,
+            "all": 17
+          },
+          "gf3": {
+            "literal": 16,
+            "triggerOverlap": 16,
+            "ownerPairs": 17,
+            "firstCause": 16,
+            "all": 17
+          }
+        },
+        {
+          "sample": 2048,
+          "gf2": {
+            "literal": 24,
+            "triggerOverlap": 25,
+            "ownerPairs": 26,
+            "firstCause": 24,
+            "all": 26
+          },
+          "gf3": {
+            "literal": 24,
+            "triggerOverlap": 25,
+            "ownerPairs": 26,
+            "firstCause": 24,
+            "all": 26
+          }
+        },
+        {
+          "sample": 2500,
+          "gf2": {
+            "literal": 27,
+            "triggerOverlap": 28,
+            "ownerPairs": 30,
+            "firstCause": 27,
+            "all": 30
+          },
+          "gf3": {
+            "literal": 27,
+            "triggerOverlap": 28,
+            "ownerPairs": 30,
+            "firstCause": 27,
+            "all": 30
+          }
+        }
+      ],
+      "gf2": {
+        "literal": 27,
+        "triggerOverlap": 28,
+        "ownerPairs": 30,
+        "firstCause": 27,
+        "all": 30
+      },
+      "gf3": {
+        "literal": 27,
+        "triggerOverlap": 28,
+        "ownerPairs": 30,
+        "firstCause": 27,
+        "all": 30
+      },
+      "witnesses": 30
+    }
+  ],
+  "target": [
+    {
+      "seed": 20261228,
+      "groups": 76,
+      "W": 912,
+      "roots": 12,
+      "queries": 40000,
+      "actualSignedClauseChecks": 7871800,
+      "samples": 5000,
+      "coneBanks": 672,
+      "checkpoints": [
+        {
+          "sample": 128,
+          "gf2": {
+            "literal": 23,
+            "triggerOverlap": 23,
+            "ownerPairs": 29,
+            "firstCause": 24,
+            "all": 30
+          },
+          "gf3": {
+            "literal": 23,
+            "triggerOverlap": 23,
+            "ownerPairs": 29,
+            "firstCause": 24,
+            "all": 30
+          }
+        },
+        {
+          "sample": 256,
+          "gf2": {
+            "literal": 23,
+            "triggerOverlap": 23,
+            "ownerPairs": 30,
+            "firstCause": 24,
+            "all": 31
+          },
+          "gf3": {
+            "literal": 23,
+            "triggerOverlap": 23,
+            "ownerPairs": 30,
+            "firstCause": 24,
+            "all": 31
+          }
+        },
+        {
+          "sample": 512,
+          "gf2": {
+            "literal": 26,
+            "triggerOverlap": 27,
+            "ownerPairs": 34,
+            "firstCause": 28,
+            "all": 36
+          },
+          "gf3": {
+            "literal": 26,
+            "triggerOverlap": 27,
+            "ownerPairs": 34,
+            "firstCause": 28,
+            "all": 36
+          }
+        },
+        {
+          "sample": 1024,
+          "gf2": {
+            "literal": 33,
+            "triggerOverlap": 34,
+            "ownerPairs": 42,
+            "firstCause": 35,
+            "all": 44
+          },
+          "gf3": {
+            "literal": 33,
+            "triggerOverlap": 34,
+            "ownerPairs": 42,
+            "firstCause": 35,
+            "all": 44
+          }
+        },
+        {
+          "sample": 1536,
+          "gf2": {
+            "literal": 40,
+            "triggerOverlap": 43,
+            "ownerPairs": 51,
+            "firstCause": 42,
+            "all": 54
+          },
+          "gf3": {
+            "literal": 40,
+            "triggerOverlap": 43,
+            "ownerPairs": 51,
+            "firstCause": 42,
+            "all": 54
+          }
+        },
+        {
+          "sample": 2048,
+          "gf2": {
+            "literal": 54,
+            "triggerOverlap": 61,
+            "ownerPairs": 68,
+            "firstCause": 56,
+            "all": 74
+          },
+          "gf3": {
+            "literal": 54,
+            "triggerOverlap": 61,
+            "ownerPairs": 68,
+            "firstCause": 56,
+            "all": 74
+          }
+        },
+        {
+          "sample": 2500,
+          "gf2": {
+            "literal": 64,
+            "triggerOverlap": 72,
+            "ownerPairs": 78,
+            "firstCause": 66,
+            "all": 85
+          },
+          "gf3": {
+            "literal": 64,
+            "triggerOverlap": 72,
+            "ownerPairs": 78,
+            "firstCause": 66,
+            "all": 85
+          }
+        }
+      ],
+      "gf2": {
+        "literal": 64,
+        "triggerOverlap": 72,
+        "ownerPairs": 78,
+        "firstCause": 66,
+        "all": 85
+      },
+      "gf3": {
+        "literal": 64,
+        "triggerOverlap": 72,
+        "ownerPairs": 78,
+        "firstCause": 66,
+        "all": 85
+      },
+      "witnesses": 85
+    },
+    {
+      "seed": 20261227,
+      "groups": 65,
+      "W": 860,
+      "roots": 10,
+      "queries": 40000,
+      "actualSignedClauseChecks": 7860400,
+      "samples": 5000,
+      "coneBanks": 616,
+      "checkpoints": [
+        {
+          "sample": 128,
+          "gf2": {
+            "literal": 29,
+            "triggerOverlap": 31,
+            "ownerPairs": 32,
+            "firstCause": 29,
+            "all": 33
+          },
+          "gf3": {
+            "literal": 29,
+            "triggerOverlap": 31,
+            "ownerPairs": 32,
+            "firstCause": 29,
+            "all": 33
+          }
+        },
+        {
+          "sample": 256,
+          "gf2": {
+            "literal": 31,
+            "triggerOverlap": 34,
+            "ownerPairs": 34,
+            "firstCause": 31,
+            "all": 36
+          },
+          "gf3": {
+            "literal": 31,
+            "triggerOverlap": 34,
+            "ownerPairs": 34,
+            "firstCause": 31,
+            "all": 36
+          }
+        },
+        {
+          "sample": 512,
+          "gf2": {
+            "literal": 34,
+            "triggerOverlap": 37,
+            "ownerPairs": 39,
+            "firstCause": 34,
+            "all": 41
+          },
+          "gf3": {
+            "literal": 34,
+            "triggerOverlap": 37,
+            "ownerPairs": 39,
+            "firstCause": 34,
+            "all": 41
+          }
+        },
+        {
+          "sample": 1024,
+          "gf2": {
+            "literal": 44,
+            "triggerOverlap": 49,
+            "ownerPairs": 52,
+            "firstCause": 46,
+            "all": 55
+          },
+          "gf3": {
+            "literal": 44,
+            "triggerOverlap": 49,
+            "ownerPairs": 52,
+            "firstCause": 46,
+            "all": 55
+          }
+        },
+        {
+          "sample": 1536,
+          "gf2": {
+            "literal": 54,
+            "triggerOverlap": 61,
+            "ownerPairs": 62,
+            "firstCause": 56,
+            "all": 67
+          },
+          "gf3": {
+            "literal": 54,
+            "triggerOverlap": 61,
+            "ownerPairs": 62,
+            "firstCause": 56,
+            "all": 67
+          }
+        },
+        {
+          "sample": 2048,
+          "gf2": {
+            "literal": 70,
+            "triggerOverlap": 77,
+            "ownerPairs": 79,
+            "firstCause": 72,
+            "all": 84
+          },
+          "gf3": {
+            "literal": 70,
+            "triggerOverlap": 77,
+            "ownerPairs": 79,
+            "firstCause": 72,
+            "all": 84
+          }
+        },
+        {
+          "sample": 2500,
+          "gf2": {
+            "literal": 84,
+            "triggerOverlap": 93,
+            "ownerPairs": 94,
+            "firstCause": 87,
+            "all": 100
+          },
+          "gf3": {
+            "literal": 84,
+            "triggerOverlap": 93,
+            "ownerPairs": 94,
+            "firstCause": 87,
+            "all": 100
+          }
+        }
+      ],
+      "gf2": {
+        "literal": 84,
+        "triggerOverlap": 93,
+        "ownerPairs": 94,
+        "firstCause": 87,
+        "all": 100
+      },
+      "gf3": {
+        "literal": 84,
+        "triggerOverlap": 93,
+        "ownerPairs": 94,
+        "firstCause": 87,
+        "all": 100
+      },
+      "witnesses": 100
+    }
+  ],
+  "determining": [
+    {
+      "seed": 20261228,
+      "groups": 76,
+      "roots": 12,
+      "W": 912,
+      "items": 88,
+      "edits": 112609,
+      "editChecks": 22521800,
+      "samples": 1800,
+      "actualSignedClauseChecks": 22812600,
+      "preRanks": {
+        "all": [
+          85,
+          85
+        ],
+        "literal": [
+          64,
+          64
+        ]
+      },
+      "checkpoints": [
+        {
+          "sample": 128,
+          "rank": {
+            "all": [
+              213,
+              213
+            ],
+            "literal": [
+              158,
+              158
+            ]
+          }
+        },
+        {
+          "sample": 256,
+          "rank": {
+            "all": [
+              341,
+              341
+            ],
+            "literal": [
+              162,
+              162
+            ]
+          }
+        },
+        {
+          "sample": 512,
+          "rank": {
+            "all": [
+              505,
+              505
+            ],
+            "literal": [
+              168,
+              168
+            ]
+          }
+        },
+        {
+          "sample": 768,
+          "rank": {
+            "all": [
+              507,
+              507
+            ],
+            "literal": [
+              168,
+              168
+            ]
+          }
+        },
+        {
+          "sample": 1024,
+          "rank": {
+            "all": [
+              510,
+              510
+            ],
+            "literal": [
+              168,
+              168
+            ]
+          }
+        },
+        {
+          "sample": 1280,
+          "rank": {
+            "all": [
+              512,
+              512
+            ],
+            "literal": [
+              168,
+              168
+            ]
+          }
+        },
+        {
+          "sample": 1536,
+          "rank": {
+            "all": [
+              514,
+              514
+            ],
+            "literal": [
+              168,
+              168
+            ]
+          }
+        },
+        {
+          "sample": 1800,
+          "rank": {
+            "all": [
+              516,
+              516
+            ],
+            "literal": [
+              168,
+              168
+            ]
+          }
+        }
+      ],
+      "residualRanks": {
+        "all": [
+          516,
+          516
+        ],
+        "literal": [
+          168,
+          168
+        ]
+      },
+      "childCount": 110560,
+      "totalCoeff": 112608,
+      "afterChild": {
+        "all": [
+          516,
+          516
+        ],
+        "literal": [
+          168,
+          168
+        ]
+      },
+      "remainingChildFitDim": {
+        "all": [
+          0,
+          0
+        ],
+        "literal": [
+          0,
+          0
+        ]
+      },
+      "witnesses": 433,
+      "childGains": 0
+    },
+    {
+      "seed": 20261227,
+      "groups": 65,
+      "roots": 10,
+      "W": 860,
+      "items": 75,
+      "edits": 69636,
+      "editChecks": 13927200,
+      "samples": 1800,
+      "actualSignedClauseChecks": 14215800,
+      "preRanks": {
+        "all": [
+          100,
+          100
+        ],
+        "literal": [
+          84,
+          84
+        ]
+      },
+      "checkpoints": [
+        {
+          "sample": 128,
+          "rank": {
+            "all": [
+              228,
+              228
+            ],
+            "literal": [
+              153,
+              153
+            ]
+          }
+        },
+        {
+          "sample": 256,
+          "rank": {
+            "all": [
+              356,
+              356
+            ],
+            "literal": [
+              153,
+              153
+            ]
+          }
+        },
+        {
+          "sample": 512,
+          "rank": {
+            "all": [
+              481,
+              481
+            ],
+            "literal": [
+              154,
+              154
+            ]
+          }
+        },
+        {
+          "sample": 768,
+          "rank": {
+            "all": [
+              484,
+              484
+            ],
+            "literal": [
+              154,
+              154
+            ]
+          }
+        },
+        {
+          "sample": 1024,
+          "rank": {
+            "all": [
+              484,
+              484
+            ],
+            "literal": [
+              154,
+              154
+            ]
+          }
+        },
+        {
+          "sample": 1280,
+          "rank": {
+            "all": [
+              486,
+              486
+            ],
+            "literal": [
+              154,
+              154
+            ]
+          }
+        },
+        {
+          "sample": 1536,
+          "rank": {
+            "all": [
+              488,
+              488
+            ],
+            "literal": [
+              154,
+              154
+            ]
+          }
+        },
+        {
+          "sample": 1800,
+          "rank": {
+            "all": [
+              488,
+              488
+            ],
+            "literal": [
+              154,
+              154
+            ]
+          }
+        }
+      ],
+      "residualRanks": {
+        "all": [
+          488,
+          488
+        ],
+        "literal": [
+          154,
+          154
+        ]
+      },
+      "childCount": 68475,
+      "totalCoeff": 69635,
+      "afterChild": {
+        "all": [
+          488,
+          488
+        ],
+        "literal": [
+          154,
+          154
+        ]
+      },
+      "remainingChildFitDim": {
+        "all": [
+          0,
+          0
+        ],
+        "literal": [
+          0,
+          0
+        ]
+      },
+      "witnesses": 389,
+      "childGains": 0
+    }
+  ],
+  "literalKernels": [
+    {
+      "seed": 20261228,
+      "GF2": {
+        "rank": 168,
+        "kernel": []
+      },
+      "GF3": {
+        "rank": 168,
+        "kernel": []
+      },
+      "witnessCount": 518
+    },
+    {
+      "seed": 20261227,
+      "GF2": {
+        "rank": 154,
+        "kernel": [
+          [
+            [
+              "activation:76",
+              1
+            ]
+          ]
+        ]
+      },
+      "GF3": {
+        "rank": 154,
+        "kernel": [
+          [
+            [
+              "activation:76",
+              1
+            ]
+          ]
+        ]
+      },
+      "witnessCount": 489
+    }
+  ]
+}
