@@ -1,0 +1,7 @@
+function run(){let out=[];for(let k=1;k<=6;k++){let full=(1<<k)-1,code=Array.from({length:1<<k},(_,z)=>Array.from({length:k},(_,i)=>(z>>i&1)*4**i).reduce((a,b)=>a+b,0)),caps=Array(k).fill(3),C=[],count=0,max=0,examples=[],hist={},nodes=0,prune=0;
+function row(i,S){if(i===k){if(caps.some(x=>x!==0))throw Error('cap');count++;let d=C.length;hist[d]=(hist[d]??0)+1;if(d>max){max=d;examples=[]}if(d===max&&examples.length<4)examples.push(C.slice());return}
+let need=caps[i];if(!need){row(i+1,S);return}let cand=[];for(let z=1;z<=full;z++)if((z&-z)===(1<<i)&&Array.from({length:k},(_,j)=>j).every(j=>!(z>>j&1)||caps[j]>0))cand.push(z);
+function choose(p,h,U){nodes++;if(!h){row(i+1,U);return}for(let a=p;a<=cand.length-h;a++){let z=cand[a],bs=Array.from({length:k},(_,j)=>j).filter(j=>z>>j&1);if(bs.some(j=>caps[j]===0))continue;let l=code[z],V=new Set(U),good=true;for(let u of U){if(U.has(u+l)){good=false;break}V.add(u+l)}if(!good){prune++;continue}for(let j of bs)caps[j]--;C.push(z);choose(a+1,h-1,V);C.pop();for(let j of bs)caps[j]++}}
+choose(0,need,S)}
+row(0,new Set([0]));out.push({k,max,count,hist,examples,nodes,prune});}
+let col=[7,8,17,32,66,97,12,50,68,24],rows=Array.from({length:7},(_,i)=>col.flatMap((x,j)=>x>>i&1?[j]:[]));if(!rows.every(A=>A.length===3))throw Error('actual key row triples');let vals=new Set;for(let z=0;z<1024;z++){let a=rows.map(A=>A.reduce((s,j)=>s+(z>>j&1),0)).join(',');if(vals.has(a))throw Error('collision');vals.add(a)}return {out,actualK7:{k:7,d:10,rows,col,profiles:vals.size}}};console.log(JSON.stringify(run()));

@@ -1,0 +1,381 @@
+{
+  "abstract": {
+    "groups": 3,
+    "frequencyAmbient": 8,
+    "localSupport": [
+      25,
+      25,
+      25
+    ],
+    "deficiency": 1,
+    "fullTupleCount": 15625,
+    "distinctOutputFrequencies": 6545,
+    "maxCollisionMultiplicity": 3,
+    "threshold": "1/50",
+    "rawCandidates": 399,
+    "heavyCount": 45,
+    "stats": {
+      "productTests": 8275,
+      "maxLive": 421,
+      "freqSolutions": 2394
+    }
+  },
+  "actual": [
+    {
+      "n": 4,
+      "N": 88410,
+      "M": 4210,
+      "canonicalGF3Dim": 16,
+      "groups": 4,
+      "syndromeRank": 12,
+      "residueRankSum": 12,
+      "globalKappa": 8,
+      "groupFiberChecks": 108,
+      "expressionGroups": 76,
+      "mergedFactors": 87,
+      "theta": "1/120",
+      "gamma": "1/360",
+      "heavy": [
+        {
+          "u": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "a": [
+            "-275942",
+            "3173",
+            "2387070"
+          ]
+        },
+        {
+          "u": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "a": [
+            "-279115",
+            "-3173",
+            "2387070"
+          ]
+        }
+      ],
+      "rootMean": [
+        "187883",
+        "0",
+        "795690"
+      ],
+      "rootMeanDecimal": 0.2361258781686335,
+      "chosen": {
+        "h": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": 0,
+        "mean": [
+          "1432",
+          "0",
+          "397845"
+        ],
+        "decimal": 0.0035993917229071625
+      },
+      "bestCoordinate": {
+        "j": 0,
+        "v": 1,
+        "mean": [
+          "20801",
+          "0",
+          "88410"
+        ],
+        "decimal": 0.23527881461373149
+      },
+      "dense": {
+        "initial": [
+          "1432",
+          "0",
+          "397845"
+        ],
+        "afterExt": [
+          "11",
+          "0",
+          "17682"
+        ],
+        "z": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "L": 0,
+        "R": 33,
+        "W": 29463,
+        "D": 33,
+        "drop": 0,
+        "queryContexts": 17,
+        "independentProfileRows": 1292,
+        "originalRowsChecked": 88410
+      },
+      "rootCE": {
+        "initial": [
+          "187883",
+          "0",
+          "795690"
+        ],
+        "afterExt": [
+          "11",
+          "0",
+          "17682"
+        ],
+        "z": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "L": 0,
+        "R": 33,
+        "W": 29463,
+        "D": 33,
+        "drop": 0,
+        "queryContexts": 20,
+        "independentProfileRows": 1520,
+        "originalRowsChecked": 88410
+      },
+      "coordCE": {
+        "initial": [
+          "20801",
+          "0",
+          "88410"
+        ],
+        "afterExt": [
+          "11",
+          "0",
+          "17682"
+        ],
+        "z": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "L": 0,
+        "R": 33,
+        "W": 29463,
+        "D": 33,
+        "drop": 0,
+        "queryContexts": 17,
+        "independentProfileRows": 1292,
+        "originalRowsChecked": 88410
+      },
+      "stats": {
+        "contexts": 70,
+        "termsCompiled": 6090,
+        "tables": 3360,
+        "maxKappa": 0,
+        "rootTermMaxKappa": 0,
+        "maxTableRank": 3,
+        "productTests": 1800,
+        "maxLive": 25,
+        "rawCandidates": 63,
+        "heavyVerified": 2,
+        "freqSolutions": 7687,
+        "coefficientChecks": 133,
+        "directProfileRows": 10108,
+        "meanChecks": 69,
+        "cePartitions": 22,
+        "externalScan": 0,
+        "maxJointRank": 4
+      },
+      "knownTargetRows": 88410
+    },
+    {
+      "n": 6,
+      "N": 89502,
+      "M": 4262,
+      "canonicalGF3Dim": 24,
+      "groups": 6,
+      "syndromeRank": 18,
+      "residueRankSum": 18,
+      "globalKappa": 12,
+      "groupFiberChecks": 162,
+      "expressionGroups": 112,
+      "mergedFactors": 131,
+      "theta": "1/120",
+      "gamma": "1/360",
+      "heavy": [
+        {
+          "u": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "a": [
+            "-91879",
+            "1462",
+            "805518"
+          ]
+        },
+        {
+          "u": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "a": [
+            "-93341",
+            "-1462",
+            "805518"
+          ]
+        }
+      ],
+      "rootMean": [
+        "63187",
+        "0",
+        "268506"
+      ],
+      "rootMeanDecimal": 0.2353280746054092,
+      "chosen": {
+        "h": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": 0,
+        "mean": [
+          "1447",
+          "0",
+          "268506"
+        ],
+        "decimal": 0.0053890788287785
+      },
+      "bestCoordinate": {
+        "j": 0,
+        "v": 1,
+        "mean": [
+          "188887",
+          "0",
+          "805518"
+        ],
+        "decimal": 0.23449134594136942
+      },
+      "dense": {
+        "initial": [
+          "1447",
+          "0",
+          "268506"
+        ],
+        "afterExt": [
+          "187",
+          "0",
+          "179004"
+        ],
+        "z": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "L": 0,
+        "R": 33,
+        "W": 29827,
+        "D": 33,
+        "drop": 0,
+        "queryContexts": 24,
+        "independentProfileRows": 2688,
+        "originalRowsChecked": 89502
+      },
+      "rootCE": {
+        "initial": [
+          "63187",
+          "0",
+          "268506"
+        ],
+        "afterExt": [
+          "235",
+          "0",
+          "89502"
+        ],
+        "z": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          2
+        ],
+        "L": 0,
+        "R": 210,
+        "W": 29774,
+        "D": 210,
+        "drop": 0,
+        "queryContexts": 30,
+        "independentProfileRows": 3360,
+        "originalRowsChecked": 89502
+      },
+      "coordCE": {
+        "initial": [
+          "188887",
+          "0",
+          "805518"
+        ],
+        "afterExt": [
+          "235",
+          "0",
+          "89502"
+        ],
+        "z": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          2
+        ],
+        "L": 0,
+        "R": 210,
+        "W": 29774,
+        "D": 210,
+        "drop": 0,
+        "queryContexts": 27,
+        "independentProfileRows": 3024,
+        "originalRowsChecked": 89502
+      },
+      "stats": {
+        "contexts": 103,
+        "termsCompiled": 13493,
+        "tables": 7416,
+        "maxKappa": 0,
+        "rootTermMaxKappa": 0,
+        "maxTableRank": 3,
+        "productTests": 2700,
+        "maxLive": 25,
+        "rawCandidates": 113,
+        "heavyVerified": 2,
+        "freqSolutions": 15534,
+        "coefficientChecks": 216,
+        "directProfileRows": 24192,
+        "meanChecks": 102,
+        "cePartitions": 34,
+        "externalScan": 0,
+        "maxJointRank": 4
+      },
+      "knownTargetRows": 89502
+    }
+  ]
+}
