@@ -1,0 +1,1 @@
+Root read VC sample, relative descent, repeated marks, terminal block injection and Bernoulli thinning steps; native Node replay exit 0, 11980 true points, 71880 exact powers, overlap 4, 12006000 child-union checks, exact thinned overlap <=1; terminal 121 labels and 6 charged blocks. Fixed number of prescribed classes; does not settle free 3D.
