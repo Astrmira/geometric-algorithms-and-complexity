@@ -1,0 +1,84 @@
+{
+  "banks": [
+    {
+      "name": "double pair transverse",
+      "points": 12,
+      "basis": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "D": "31178701596392595588348577604718798766726291914752/510839641630695384268346096194510537394581881827797675",
+      "gamma": "1/1180591620717411303424",
+      "volumeChecks": 495,
+      "cramer": 48,
+      "reconstruct": 12,
+      "triangleProductChecks": 36,
+      "coalescingChecks": 12,
+      "tripleClusterChecks": 0
+    },
+    {
+      "name": "triple cluster and transverse fourth",
+      "points": 12,
+      "basis": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "D": "990352031428304219919351808/16226175270929193415212780866765",
+      "gamma": "1/1180591620717411303424",
+      "volumeChecks": 495,
+      "cramer": 48,
+      "reconstruct": 12,
+      "triangleProductChecks": 36,
+      "coalescingChecks": 0,
+      "tripleClusterChecks": 12
+    }
+  ],
+  "geom": [
+    {
+      "triple": false,
+      "clusterExponent": -20,
+      "points": 784,
+      "pairedProducts": 2352,
+      "factorChecks": 0
+    },
+    {
+      "triple": true,
+      "clusterExponent": -20,
+      "points": 784,
+      "pairedProducts": 2352,
+      "factorChecks": 784
+    },
+    {
+      "triple": false,
+      "clusterExponent": -100,
+      "points": 784,
+      "pairedProducts": 2352,
+      "factorChecks": 0
+    },
+    {
+      "triple": true,
+      "clusterExponent": -100,
+      "points": 784,
+      "pairedProducts": 2352,
+      "factorChecks": 784
+    },
+    {
+      "triple": false,
+      "clusterExponent": -300,
+      "points": 784,
+      "pairedProducts": 2352,
+      "factorChecks": 0
+    },
+    {
+      "triple": true,
+      "clusterExponent": -300,
+      "points": 784,
+      "pairedProducts": 2352,
+      "factorChecks": 784
+    }
+  ]
+}
