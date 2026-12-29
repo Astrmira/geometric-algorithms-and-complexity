@@ -1,0 +1,256 @@
+{
+  "banks": [
+    {
+      "kind": "double",
+      "H": 20,
+      "lowScale": false,
+      "uniqueLabels": 10,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 120,
+      "anchorCopies": "54538476036281",
+      "meanFloor1e6": "1142857",
+      "normalizedRank": 7,
+      "piv": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        10,
+        12
+      ],
+      "tests": 36,
+      "controls": [
+        {
+          "branch": "near_double_root",
+          "t": "1/128",
+          "zOverHFloor1e6": "4081243729",
+          "eTimesHFloor1e6": "52011939340217",
+          "distance2OverBudget2Floor1e6": "0"
+        },
+        {
+          "branch": "fixed_angle",
+          "t": "1/2",
+          "zOverT2Floor1e6": "4",
+          "eTimesHFloor1e6": "4511519",
+          "physicalCurveError2OverBudget2Floor1e6": "0",
+          "expand": 0
+        }
+      ],
+      "checks": {
+        "cramer": 70,
+        "recon": 10,
+        "exactRows": 7,
+        "trueRow": 10,
+        "heightMoment": 10,
+        "tiltResidual": 10,
+        "nearPole": 1,
+        "regularBracket": 1,
+        "bisections": 18,
+        "curveNear": 1,
+        "margin": 360
+      }
+    },
+    {
+      "kind": "simple",
+      "H": 24,
+      "lowScale": false,
+      "uniqueLabels": 10,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 120,
+      "anchorCopies": "54893701006029",
+      "meanFloor1e6": "1142857",
+      "normalizedRank": 7,
+      "piv": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        10,
+        12
+      ],
+      "tests": 48,
+      "controls": [
+        {
+          "branch": "near_double_root",
+          "t": "1/2048",
+          "zOverHFloor1e6": "1023941405",
+          "eTimesHFloor1e6": "3271079644167",
+          "distance2OverBudget2Floor1e6": "0"
+        },
+        {
+          "branch": "fixed_angle",
+          "t": "1/32",
+          "zOverT2Floor1e6": "976",
+          "eTimesHFloor1e6": "839904703",
+          "physicalCurveError2OverBudget2Floor1e6": "0",
+          "expand": 0
+        }
+      ],
+      "checks": {
+        "cramer": 70,
+        "recon": 10,
+        "exactRows": 7,
+        "trueRow": 10,
+        "heightMoment": 10,
+        "tiltResidual": 10,
+        "nearPole": 1,
+        "regularBracket": 1,
+        "bisections": 36,
+        "curveNear": 1,
+        "margin": 480
+      }
+    },
+    {
+      "kind": "double",
+      "H": 32,
+      "lowScale": true,
+      "uniqueLabels": 10,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 120,
+      "anchorCopies": "3509327376815331",
+      "meanFloor1e6": "1142857",
+      "normalizedRank": 7,
+      "piv": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        10,
+        12
+      ],
+      "tests": 42,
+      "controls": [
+        {
+          "branch": "near_double_root",
+          "t": "1/512",
+          "zOverHFloor1e6": "512001895",
+          "eTimesHFloor1e6": "817078906664",
+          "distance2OverBudget2Floor1e6": "0"
+        },
+        {
+          "branch": "fixed_angle",
+          "t": "1/8",
+          "zOverT2Floor1e6": "0",
+          "eTimesHFloor1e6": "45271",
+          "physicalCurveError2OverBudget2Floor1e6": "0",
+          "expand": 0
+        }
+      ],
+      "checks": {
+        "cramer": 70,
+        "recon": 10,
+        "exactRows": 7,
+        "trueRow": 10,
+        "heightMoment": 10,
+        "tiltResidual": 10,
+        "nearPole": 1,
+        "regularBracket": 1,
+        "bisections": 17,
+        "curveNear": 1,
+        "margin": 420
+      }
+    },
+    {
+      "kind": "simple",
+      "H": 32,
+      "lowScale": true,
+      "uniqueLabels": 10,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 120,
+      "anchorCopies": "13711713439490",
+      "meanFloor1e6": "1142857",
+      "normalizedRank": 7,
+      "piv": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        10,
+        12
+      ],
+      "tests": 48,
+      "controls": [
+        {
+          "branch": "near_double_root",
+          "t": "1/8192",
+          "zOverHFloor1e6": "31999999",
+          "eTimesHFloor1e6": "3192503609",
+          "distance2OverBudget2Floor1e6": "0"
+        },
+        {
+          "branch": "fixed_angle",
+          "t": "1/8",
+          "zOverT2Floor1e6": "0",
+          "eTimesHFloor1e6": "3456",
+          "physicalCurveError2OverBudget2Floor1e6": "0",
+          "expand": 0
+        }
+      ],
+      "checks": {
+        "cramer": 70,
+        "recon": 10,
+        "exactRows": 7,
+        "trueRow": 10,
+        "heightMoment": 10,
+        "tiltResidual": 10,
+        "nearPole": 1,
+        "regularBracket": 1,
+        "bisections": 14,
+        "curveNear": 1,
+        "margin": 480
+      }
+    }
+  ],
+  "totals": {
+    "uniqueLabels": 40,
+    "volumeChecks": 480,
+    "tests": 174,
+    "cramer": 280,
+    "recon": 40,
+    "exactRows": 28,
+    "trueRow": 40,
+    "heightMoment": 40,
+    "tiltResidual": 40,
+    "nearPole": 4,
+    "regularBracket": 4,
+    "bisections": 85,
+    "curveNear": 4,
+    "margin": 1740
+  }
+}
