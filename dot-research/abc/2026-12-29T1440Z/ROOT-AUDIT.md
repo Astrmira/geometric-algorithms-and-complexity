@@ -1,0 +1,3 @@
+# Independent root review
+
+Reviewed relative circular double-support rank, second-order sphere chart and finite strict side signs; explicit permuted quadratic pair exposure and star/background obstruction; normalized support limits for cross-leaf facet multiplicities; local lift cone normal correspondence and common transverse scaling; and exact opposite-sign quadratic chord obstruction. All five independent Python runs completed exit 0 with identical JSON. This includes 294 prescribed true tetrahedra, 205 exact 2+2 facets, all 66 lower facets under scaling, and 861 observed common-sign-side edges. Same-bank and designated-hypergraph obstructions are scoped; no general small independence construction or bound on arbitrary inscribed polytopes is asserted.
