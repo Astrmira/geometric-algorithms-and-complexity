@@ -1,0 +1,3 @@
+# Independent verification
+
+Reviewed homogeneous translation and inversion, positive projective scaling, exact signed six-site circuit local catalogue and Helly in R^5. The re-north ball trace catalogue equals the global signed catalogue induced off the selected infinity label; double counting is exact. Initial supplied standalone script had a duplicate variable declaration; author corrected it and the revised native Node script independently exited 0. Entire 6 orbit and 12 actual finite-pivot inversion controls match the complete supplied JSON exactly. No improvement found; negative evidence is only for the six actual 17-label discrete re-north orbits. It is not a bound on arbitrary continuous inversion or global H16.
