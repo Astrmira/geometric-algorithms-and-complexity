@@ -1,0 +1,1 @@
+Root read local redundant contact and occurrence-indexed proof, replayed all 20 four-gap patterns in V8; 15 excluded; only 0001, 0002, 0101, 0102, 0202 survive the necessary relation. Not a geometric realization of surviving patterns; no simultaneous saturation/irredundance asserted.
