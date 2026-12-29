@@ -1,0 +1,328 @@
+{
+  "hardFar": {
+    "checks": {
+      "literal": 598,
+      "trace": 5833,
+      "triangle": 5833,
+      "strict": 5833,
+      "hit": 420,
+      "rootHits": 220,
+      "farHits": 200,
+      "exponentGap": 194,
+      "lacunarGap": 43,
+      "singleOrientation": 5833,
+      "polylogPerm": 6,
+      "regimeChecks": 200
+    },
+    "stocks": [
+      {
+        "name": "minimal d2 binary",
+        "rad": [
+          2,
+          2
+        ],
+        "types": [
+          "I",
+          "S"
+        ],
+        "n": 4,
+        "queries": 16,
+        "traces": 4,
+        "traceChecks": 64,
+        "hits": 8,
+        "far": 2,
+        "root": 6,
+        "miss": 56,
+        "minPositiveExponentGap": 140,
+        "maxH": 148,
+        "tau": {
+          "1": 3,
+          "2": 1,
+          "3": 0,
+          "4": 0
+        }
+      },
+      {
+        "name": "binary depth3",
+        "rad": [
+          2,
+          2,
+          2
+        ],
+        "types": [
+          "S",
+          "I",
+          "S"
+        ],
+        "n": 8,
+        "queries": 64,
+        "traces": 14,
+        "traceChecks": 512,
+        "hits": 48,
+        "far": 20,
+        "root": 28,
+        "miss": 464,
+        "minPositiveExponentGap": 140,
+        "maxH": 7060,
+        "tau": {
+          "1": 7,
+          "2": 3,
+          "3": 1,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0
+        }
+      },
+      {
+        "name": "early permutation-digit control",
+        "rad": [
+          3,
+          2
+        ],
+        "types": [
+          "P",
+          "I"
+        ],
+        "n": 6,
+        "queries": 36,
+        "traces": 7,
+        "traceChecks": 216,
+        "hits": 21,
+        "far": 6,
+        "root": 15,
+        "miss": 195,
+        "minPositiveExponentGap": 416,
+        "maxH": 442,
+        "tau": {
+          "1": 5,
+          "2": 2,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        }
+      },
+      {
+        "name": "late permutation-digit control",
+        "rad": [
+          2,
+          3
+        ],
+        "types": [
+          "I",
+          "P"
+        ],
+        "n": 6,
+        "queries": 36,
+        "traces": 8,
+        "traceChecks": 216,
+        "hits": 21,
+        "far": 6,
+        "root": 15,
+        "miss": 195,
+        "minPositiveExponentGap": null,
+        "maxH": 436,
+        "tau": {
+          "1": 5,
+          "2": 2,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        }
+      },
+      {
+        "name": "ternary d2",
+        "rad": [
+          3,
+          3
+        ],
+        "types": [
+          "S",
+          "S"
+        ],
+        "n": 9,
+        "queries": 81,
+        "traces": 17,
+        "traceChecks": 729,
+        "hits": 66,
+        "far": 30,
+        "root": 36,
+        "miss": 663,
+        "minPositiveExponentGap": 5,
+        "maxH": 1306,
+        "tau": {
+          "1": 8,
+          "2": 3,
+          "3": 1,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0
+        }
+      },
+      {
+        "name": "four-digit mini round",
+        "rad": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "types": [
+          "P",
+          "I",
+          "I",
+          "I"
+        ],
+        "n": 16,
+        "queries": 256,
+        "traces": 50,
+        "traceChecks": 4096,
+        "hits": 256,
+        "far": 136,
+        "root": 120,
+        "miss": 3840,
+        "minPositiveExponentGap": 140,
+        "maxH": 338836,
+        "tau": {}
+      }
+    ]
+  },
+  "nearBoundary": {
+    "checks": {
+      "literal": 24864,
+      "dominant": 24864,
+      "factor": 38068,
+      "strict": 24864,
+      "hit": 11849,
+      "far": 10723,
+      "uncertain": 480,
+      "constantRows": 49,
+      "rootColumn": 1376,
+      "exceptionX": 0,
+      "exceptionY": 0,
+      "high": 42,
+      "low": 389,
+      "lowCell": 389,
+      "highTel": 35,
+      "lowTel": 149,
+      "commonPair": 180,
+      "commonMark": 843,
+      "privatePair": 1,
+      "privateSwitch": 1,
+      "rootDistances": 843,
+      "triangleChecks": 10723
+    },
+    "stocks": [
+      {
+        "name": "centered-mixed-lacunarity",
+        "labels": 64,
+        "queries": 112,
+        "groups": 9,
+        "pairs": 36,
+        "maxSwitch": 1,
+        "highEvents": 4,
+        "lowEvents": 52
+      },
+      {
+        "name": "no-root-mass-high-loss",
+        "labels": 54,
+        "queries": 112,
+        "groups": 13,
+        "pairs": 89,
+        "maxSwitch": 0,
+        "highEvents": 12,
+        "lowEvents": 49
+      },
+      {
+        "name": "scrambled-dense-angular-order",
+        "labels": 48,
+        "queries": 112,
+        "groups": 8,
+        "pairs": 4,
+        "maxSwitch": 0,
+        "highEvents": 3,
+        "lowEvents": 9
+      },
+      {
+        "name": "two-root-and-conjugate-control",
+        "labels": 56,
+        "queries": 112,
+        "groups": 12,
+        "pairs": 51,
+        "maxSwitch": 0,
+        "highEvents": 16,
+        "lowEvents": 39
+      }
+    ]
+  },
+  "rationalRadial": {
+    "checks": {
+      "literal": 4452,
+      "ratio": 4293,
+      "denDominant": 4293,
+      "shiftCancellation": 4293,
+      "resDominant": 4293,
+      "positiveExp": 408,
+      "negativeExp": 3885,
+      "denException": 159,
+      "numException": 0,
+      "identicalZero": 0,
+      "angularSign": 4293
+    },
+    "stocks": [
+      {
+        "name": "cone",
+        "sites": 21,
+        "tests": 53,
+        "positive": 357,
+        "negative": 756,
+        "denDegree": [
+          1
+        ],
+        "shifts": 756,
+        "identicalZero": 0
+      },
+      {
+        "name": "parabolic revolution",
+        "sites": 21,
+        "tests": 53,
+        "positive": 0,
+        "negative": 1113,
+        "denDegree": [
+          1
+        ],
+        "shifts": 0,
+        "identicalZero": 0
+      },
+      {
+        "name": "rational changing denominator",
+        "sites": 21,
+        "tests": 53,
+        "positive": 51,
+        "negative": 1062,
+        "denDegree": [
+          1,
+          3
+        ],
+        "shifts": 1113,
+        "identicalZero": 0
+      },
+      {
+        "name": "second rational meridian",
+        "sites": 21,
+        "tests": 53,
+        "positive": 0,
+        "negative": 954,
+        "denDegree": [
+          1,
+          5
+        ],
+        "shifts": 903,
+        "identicalZero": 0
+      }
+    ]
+  }
+}
