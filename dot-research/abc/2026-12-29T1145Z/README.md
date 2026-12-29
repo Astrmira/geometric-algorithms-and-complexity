@@ -1,0 +1,3 @@
+# Sharp synthetic Poisson kNN jitter laws across dimensions and scales
+
+A1 rebuilt adjacency, homogeneous Palm PPP, independent isotropic uniform-ball displacement of source and other labels. Fixed k,d exact infinitesimal replacement derivative incorporates shared source jitter; first-order c1=11/24, sqrt(d)c_d→sqrt(2/π). Dimension-uniform all-scale: y=sqrt(d) kδ/R, Pr(D>0)=Θ(min(1,y)), E D=Θ(min(k,y)) with absolute constants. Bulk joint k,d→∞ at δ=aR/sqrt(d), replacement fraction L1→2Φ(a/sqrt(2))−1 (fixed source 2Φ(a/2)−1); finite coupling 3/sqrt(k). Ordered infinitesimal and bulk slopes differ by sqrt(2), not interchangeable. Strictly a synthetic PPP model, not a retrieval/real-corpus claim; simulations are separately labeled finite approximate controls.
