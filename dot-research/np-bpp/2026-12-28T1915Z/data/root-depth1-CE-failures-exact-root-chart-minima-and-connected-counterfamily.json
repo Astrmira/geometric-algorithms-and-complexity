@@ -1,0 +1,160 @@
+{
+  "fail": [
+    {
+      "seed": 20266039,
+      "n": 48,
+      "roots": 4,
+      "m": 81,
+      "CE": 1,
+      "best": 1,
+      "good": 0,
+      "witness": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "actualClauseChecks": 6480
+    },
+    {
+      "seed": 20266040,
+      "n": 48,
+      "roots": 7,
+      "m": 2187,
+      "CE": 1,
+      "best": 0,
+      "good": 44,
+      "witness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "actualClauseChecks": 174960
+    },
+    {
+      "seed": 20270849,
+      "n": 96,
+      "roots": 11,
+      "m": 177147,
+      "CE": 1,
+      "best": 1,
+      "good": 0,
+      "witness": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "actualClauseChecks": 28343520
+    }
+  ],
+  "connect": {
+    "seed": 20266039,
+    "n": 48,
+    "m": 80,
+    "roots": [
+      9,
+      31,
+      32,
+      49
+    ],
+    "policyCount": 81,
+    "cover": [
+      73,
+      17,
+      72
+    ],
+    "coverCounts": [
+      45,
+      27,
+      27
+    ],
+    "connectors": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "connectorsSafe": true,
+    "checks": [
+      {
+        "t": 2,
+        "N": 96,
+        "rows": 160,
+        "proper": true,
+        "distinct": true,
+        "deg": true,
+        "connected": true,
+        "plantedBad": 0,
+        "depth1BadLower": 2,
+        "lowerFraction": 0.0125
+      },
+      {
+        "t": 3,
+        "N": 144,
+        "rows": 240,
+        "proper": true,
+        "distinct": true,
+        "deg": true,
+        "connected": true,
+        "plantedBad": 0,
+        "depth1BadLower": 3,
+        "lowerFraction": 0.0125
+      },
+      {
+        "t": 8,
+        "N": 384,
+        "rows": 640,
+        "proper": true,
+        "distinct": true,
+        "deg": true,
+        "connected": true,
+        "plantedBad": 0,
+        "depth1BadLower": 8,
+        "lowerFraction": 0.0125
+      }
+    ]
+  },
+  "ind": {
+    "baseSeed": 20266039,
+    "cover": [
+      73,
+      17,
+      72
+    ],
+    "coverPolicies": 81,
+    "baseBest": 1,
+    "baseHistogram": {
+      "1": 9,
+      "2": 19,
+      "3": 25,
+      "4": 18,
+      "5": 8,
+      "6": 2
+    },
+    "independentConnected2": {
+      "t": 2,
+      "N": 96,
+      "roots": 8,
+      "policies": 6561,
+      "min": 2,
+      "good": 0,
+      "rowChecks": 1049760
+    }
+  }
+}
