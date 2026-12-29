@@ -1,0 +1,108 @@
+{
+  "combin": [
+    {
+      "d": 1,
+      "N": 2,
+      "A": 1,
+      "N_over_A": 2,
+      "selectionCases": 4
+    },
+    {
+      "d": 2,
+      "N": 5,
+      "A": 2,
+      "N_over_A": 2.5,
+      "selectionCases": 32
+    },
+    {
+      "d": 3,
+      "N": 12,
+      "A": 4,
+      "N_over_A": 3,
+      "selectionCases": 4096
+    },
+    {
+      "d": 4,
+      "N": 28,
+      "A": 8,
+      "N_over_A": 3.5,
+      "selectionCases": 128
+    },
+    {
+      "d": 5,
+      "N": 64,
+      "A": 16,
+      "N_over_A": 4,
+      "selectionCases": 128
+    },
+    {
+      "d": 6,
+      "N": 144,
+      "A": 32,
+      "N_over_A": 4.5,
+      "selectionCases": 128
+    },
+    {
+      "d": 7,
+      "N": 320,
+      "A": 64,
+      "N_over_A": 5,
+      "selectionCases": 128
+    }
+  ],
+  "physical": [
+    {
+      "d": 1,
+      "N": 2,
+      "strictChecks": 8,
+      "fullRank": false,
+      "nonzeroCofactors": 0,
+      "bestSupport": null,
+      "log2Gamma2": -325,
+      "log2Psi2": null,
+      "log2Psi_over_Gamma": null
+    },
+    {
+      "d": 2,
+      "N": 5,
+      "strictChecks": 80,
+      "fullRank": true,
+      "nonzeroCofactors": 5,
+      "bestSupport": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "log2Gamma2": -2693,
+      "log2Psi2": -263,
+      "log2Psi_over_Gamma": 1214
+    },
+    {
+      "d": 3,
+      "N": 12,
+      "strictChecks": 768,
+      "fullRank": true,
+      "nonzeroCofactors": 493,
+      "bestSupport": [
+        1,
+        8,
+        9,
+        10
+      ],
+      "log2Gamma2": -21637,
+      "log2Psi2": -94,
+      "log2Psi_over_Gamma": 10771
+    }
+  ],
+  "checks": {
+    "pathSelections": 4644,
+    "missedPaths": 31812,
+    "coveredRows": 64819,
+    "restrictedQueries": 31812,
+    "physicalSigns": 856,
+    "baseSigns": 856,
+    "cofactorCandidates": 498,
+    "cofactorIdentity": 1992
+  }
+}

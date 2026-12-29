@@ -1,0 +1,61 @@
+{
+  "stats": [
+    {
+      "n": 1,
+      "banks": 1,
+      "unforced": 1,
+      "traces": 3,
+      "impRedundant": 0,
+      "pairChecks": 3,
+      "cover": 0,
+      "internal": 0,
+      "singleton": 1,
+      "wireLower": 0
+    },
+    {
+      "n": 2,
+      "banks": 5,
+      "unforced": 5,
+      "traces": 41,
+      "impRedundant": 8,
+      "pairChecks": 148,
+      "cover": 8,
+      "internal": 0,
+      "singleton": 5,
+      "wireLower": 4
+    },
+    {
+      "n": 3,
+      "banks": 125,
+      "unforced": 101,
+      "traces": 2083,
+      "impRedundant": 1104,
+      "pairChecks": 20687,
+      "cover": 360,
+      "internal": 24,
+      "singleton": 93,
+      "wireLower": 204
+    },
+    {
+      "n": 4,
+      "banks": 15625,
+      "unforced": 6873,
+      "traces": 334689,
+      "impRedundant": 317136,
+      "pairChecks": 621237,
+      "cover": 37168,
+      "internal": 4896,
+      "singleton": 5417,
+      "wireLower": 23480
+    }
+  ],
+  "multi": {
+    "banks": 1000,
+    "unforced": 1000,
+    "traces": 39434,
+    "pairChecks": 796431,
+    "cover": 2056,
+    "internal": 2793,
+    "singleton": 135
+  }
+}
