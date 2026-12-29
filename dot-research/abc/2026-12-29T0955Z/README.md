@@ -1,0 +1,3 @@
+# Four independent ordinary geometry refinements
+
+A1: exact active comparison rank, metric-optimal physical lift, full-stratum dynamic navigation and near-cubic rank-three exhaustive event table, with matching cubic output lower bound under strict all-ordered navigability. C2: first-moment linear branch for fixed-degree transverse polynomial graph offsets; this does not close the arbitrary ten-equation endpoint. C4: nondegenerate weak seven-site feasibility has a strict increase direction; collinear and collision limits remain open. C6: at cap q≥42 the leading coefficient lies between q/2+4+9/(q−6) and q/2+4+18/(q−6), not an exact fixed-cap result in this packet. All four proofs reviewed; independent root execution notes below. No changes to prior archives.
