@@ -1,0 +1,532 @@
+{
+  "initial": 39,
+  "counts": [
+    {
+      "name": "D0-O2M1-S3-or-S4",
+      "removed": 1,
+      "remaining": 38
+    },
+    {
+      "name": "D0-O4M0-S1-or-S2",
+      "removed": 3,
+      "remaining": 35
+    },
+    {
+      "name": "D0-O2M1-S2",
+      "removed": 3,
+      "remaining": 32
+    },
+    {
+      "name": "D0-O3M1-S2-or-S3",
+      "removed": 1,
+      "remaining": 31
+    },
+    {
+      "name": "D0-disjoint-H0",
+      "removed": 2,
+      "remaining": 29
+    },
+    {
+      "name": "original-D2-sole-H",
+      "removed": 1,
+      "remaining": 28
+    },
+    {
+      "name": "D1-one-H-zero-deficit",
+      "removed": 5,
+      "remaining": 23
+    },
+    {
+      "name": "D1-two-H-low-deficit",
+      "removed": 2,
+      "remaining": 21
+    },
+    {
+      "name": "D1-no-H-heptagon",
+      "removed": 1,
+      "remaining": 20
+    },
+    {
+      "name": "D1-no-H-two-MS",
+      "removed": 1,
+      "remaining": 19
+    },
+    {
+      "name": "D1-P-and-H",
+      "removed": 1,
+      "remaining": 18
+    },
+    {
+      "name": "D1-sole-octagon-zero-deficit",
+      "removed": 1,
+      "remaining": 17
+    },
+    {
+      "name": "D1-sole-octagon-deficit-two",
+      "removed": 1,
+      "remaining": 16
+    },
+    {
+      "name": "D0-MS-deficit-one-or-H-deficit-three",
+      "removed": 4,
+      "remaining": 12
+    },
+    {
+      "name": "D0-sole-decagon-deficit-one",
+      "removed": 1,
+      "remaining": 11
+    },
+    {
+      "name": "D0-octagon-deficit-one",
+      "removed": 2,
+      "remaining": 9
+    },
+    {
+      "name": "D0-H-plus-octagon-deficit-three",
+      "removed": 1,
+      "remaining": 8
+    }
+  ],
+  "dropped": [
+    {
+      "inputIndex": 28,
+      "rule": "D0-O2M1-S3-or-S4",
+      "dependency": "b5-two-old-octagon-exclusion / nonagon-semantic-fiber"
+    },
+    {
+      "inputIndex": 31,
+      "rule": "D0-O4M0-S1-or-S2",
+      "dependency": "b5-four-old-opposite-singletons-exclusion"
+    },
+    {
+      "inputIndex": 33,
+      "rule": "D0-O4M0-S1-or-S2",
+      "dependency": "b5-four-old-opposite-singletons-exclusion"
+    },
+    {
+      "inputIndex": 34,
+      "rule": "D0-O4M0-S1-or-S2",
+      "dependency": "b5-four-old-opposite-singletons-exclusion"
+    },
+    {
+      "inputIndex": 29,
+      "rule": "D0-O2M1-S2",
+      "dependency": "b5-exact-interior-entry-face-exclusions"
+    },
+    {
+      "inputIndex": 30,
+      "rule": "D0-O2M1-S2",
+      "dependency": "b5-exact-interior-entry-face-exclusions"
+    },
+    {
+      "inputIndex": 46,
+      "rule": "D0-O2M1-S2",
+      "dependency": "b5-exact-interior-entry-face-exclusions"
+    },
+    {
+      "inputIndex": 32,
+      "rule": "D0-O3M1-S2-or-S3",
+      "dependency": "b5-exact-interior-entry-face-exclusions"
+    },
+    {
+      "inputIndex": 37,
+      "rule": "D0-disjoint-H0",
+      "dependency": "b5-saturated-hexagons-old-disjoint"
+    },
+    {
+      "inputIndex": 38,
+      "rule": "D0-disjoint-H0",
+      "dependency": "b5-saturated-hexagons-old-disjoint"
+    },
+    {
+      "inputIndex": 11,
+      "rule": "original-D2-sole-H",
+      "dependency": "b5-degree4-compatible-hexagon-three-quad-obstruction sec4"
+    },
+    {
+      "inputIndex": 12,
+      "rule": "D1-one-H-zero-deficit",
+      "dependency": "integrated reduction sec2 + local compatible H"
+    },
+    {
+      "inputIndex": 13,
+      "rule": "D1-one-H-zero-deficit",
+      "dependency": "integrated reduction sec2 + local compatible H"
+    },
+    {
+      "inputIndex": 15,
+      "rule": "D1-one-H-zero-deficit",
+      "dependency": "integrated reduction sec2 + local compatible H"
+    },
+    {
+      "inputIndex": 17,
+      "rule": "D1-one-H-zero-deficit",
+      "dependency": "integrated reduction sec2 + local compatible H"
+    },
+    {
+      "inputIndex": 20,
+      "rule": "D1-one-H-zero-deficit",
+      "dependency": "integrated reduction sec2 + local compatible H"
+    },
+    {
+      "inputIndex": 22,
+      "rule": "D1-two-H-low-deficit",
+      "dependency": "integrated reduction sec2 + low-old disjointness"
+    },
+    {
+      "inputIndex": 23,
+      "rule": "D1-two-H-low-deficit",
+      "dependency": "integrated reduction sec2 + low-old disjointness"
+    },
+    {
+      "inputIndex": 16,
+      "rule": "D1-no-H-heptagon",
+      "dependency": "integrated reduction sec2 + no-sat exact entry"
+    },
+    {
+      "inputIndex": 18,
+      "rule": "D1-no-H-two-MS",
+      "dependency": "b5-MS-six-face-irredundant-general-deficit"
+    },
+    {
+      "inputIndex": 14,
+      "rule": "D1-P-and-H",
+      "dependency": "integrated reduction sec2 redundant pentagon"
+    },
+    {
+      "inputIndex": 26,
+      "rule": "D1-sole-octagon-zero-deficit",
+      "dependency": "b5-one-degree4-all-C-octagon-saturation weak"
+    },
+    {
+      "inputIndex": 25,
+      "rule": "D1-sole-octagon-deficit-two",
+      "dependency": "integrated reduction sec3 (augmented D2 checked)"
+    },
+    {
+      "inputIndex": 35,
+      "rule": "D0-MS-deficit-one-or-H-deficit-three",
+      "dependency": "b5-MS-six-face-irredundant-general-deficit"
+    },
+    {
+      "inputIndex": 36,
+      "rule": "D0-MS-deficit-one-or-H-deficit-three",
+      "dependency": "b5-MS-six-face-irredundant-general-deficit"
+    },
+    {
+      "inputIndex": 40,
+      "rule": "D0-MS-deficit-one-or-H-deficit-three",
+      "dependency": "b5-MS-six-face-irredundant-general-deficit"
+    },
+    {
+      "inputIndex": 42,
+      "rule": "D0-MS-deficit-one-or-H-deficit-three",
+      "dependency": "b5-MS-six-face-irredundant-general-deficit"
+    },
+    {
+      "inputIndex": 49,
+      "rule": "D0-sole-decagon-deficit-one",
+      "dependency": "b5-all-C-decagon-pure-deficit"
+    },
+    {
+      "inputIndex": 27,
+      "rule": "D0-octagon-deficit-one",
+      "dependency": "integrated reduction sec4 (augmented D1 checked)"
+    },
+    {
+      "inputIndex": 39,
+      "rule": "D0-octagon-deficit-one",
+      "dependency": "integrated reduction sec4 (augmented D1 checked)"
+    },
+    {
+      "inputIndex": 45,
+      "rule": "D0-H-plus-octagon-deficit-three",
+      "dependency": "integrated reduction sec4 (augmented D1 checked)"
+    }
+  ],
+  "survivors": [
+    {
+      "m": 8,
+      "r": 9,
+      "D": 1,
+      "b": 0,
+      "X": 2,
+      "a": 4,
+      "q": 15,
+      "c": 0,
+      "H": 1,
+      "pen": 0,
+      "delta": 2,
+      "h0": [
+        0
+      ],
+      "faces": [
+        {
+          "ell": 6,
+          "O": 2,
+          "M": 1,
+          "B": 0,
+          "S": 1,
+          "H": 0,
+          "P": 0,
+          "w": 1
+        },
+        {
+          "ell": 6,
+          "O": 3,
+          "M": 0,
+          "B": 0,
+          "S": 0,
+          "H": 1,
+          "P": 0,
+          "w": 3
+        }
+      ],
+      "inputIndex": 19
+    },
+    {
+      "m": 8,
+      "r": 9,
+      "D": 1,
+      "b": 0,
+      "X": 2,
+      "a": 3,
+      "q": 16,
+      "c": 0,
+      "H": 2,
+      "pen": 0,
+      "delta": 4,
+      "h0": [
+        0,
+        1
+      ],
+      "faces": [
+        {
+          "ell": 6,
+          "O": 3,
+          "M": 0,
+          "B": 0,
+          "S": 0,
+          "H": 1,
+          "P": 0,
+          "w": 3
+        },
+        {
+          "ell": 6,
+          "O": 3,
+          "M": 0,
+          "B": 0,
+          "S": 0,
+          "H": 1,
+          "P": 0,
+          "w": 3
+        }
+      ],
+      "inputIndex": 21
+    },
+    {
+      "m": 8,
+      "r": 9,
+      "D": 1,
+      "b": 0,
+      "X": 2,
+      "a": 5,
+      "q": 15,
+      "c": 0,
+      "H": 0,
+      "pen": 0,
+      "delta": 0,
+      "h0": [
+        0
+      ],
+      "faces": [
+        {
+          "ell": 8,
+          "O": 3,
+          "M": 1,
+          "B": 0,
+          "S": 1,
+          "H": 0,
+          "P": 0,
+          "w": 2
+        }
+      ],
+      "inputIndex": 24
+    },
+    {
+      "m": 8,
+      "r": 9,
+      "D": 0,
+      "b": 0,
+      "X": 3,
+      "a": 3,
+      "q": 15,
+      "c": 0,
+      "H": 0,
+      "pen": 0,
+      "delta": 3,
+      "h0": [
+        0
+      ],
+      "faces": [
+        {
+          "ell": 6,
+          "O": 2,
+          "M": 1,
+          "B": 0,
+          "S": 1,
+          "H": 0,
+          "P": 0,
+          "w": 1
+        },
+        {
+          "ell": 8,
+          "O": 4,
+          "M": 0,
+          "B": 0,
+          "S": 0,
+          "H": 0,
+          "P": 0,
+          "w": 4
+        }
+      ],
+      "inputIndex": 41
+    },
+    {
+      "m": 8,
+      "r": 9,
+      "D": 0,
+      "b": 0,
+      "X": 3,
+      "a": 3,
+      "q": 15,
+      "c": 0,
+      "H": 1,
+      "pen": 0,
+      "delta": 3,
+      "h0": [
+        1
+      ],
+      "faces": [
+        {
+          "ell": 6,
+          "O": 3,
+          "M": 0,
+          "B": 0,
+          "S": 0,
+          "H": 1,
+          "P": 0,
+          "w": 3
+        },
+        {
+          "ell": 8,
+          "O": 3,
+          "M": 1,
+          "B": 0,
+          "S": 1,
+          "H": 0,
+          "P": 0,
+          "w": 2
+        }
+      ],
+      "inputIndex": 43
+    },
+    {
+      "m": 8,
+      "r": 9,
+      "D": 0,
+      "b": 0,
+      "X": 3,
+      "a": 2,
+      "q": 16,
+      "c": 0,
+      "H": 1,
+      "pen": 0,
+      "delta": 5,
+      "h0": [
+        1
+      ],
+      "faces": [
+        {
+          "ell": 6,
+          "O": 3,
+          "M": 0,
+          "B": 0,
+          "S": 0,
+          "H": 1,
+          "P": 0,
+          "w": 3
+        },
+        {
+          "ell": 8,
+          "O": 4,
+          "M": 0,
+          "B": 0,
+          "S": 0,
+          "H": 0,
+          "P": 0,
+          "w": 4
+        }
+      ],
+      "inputIndex": 44
+    },
+    {
+      "m": 8,
+      "r": 9,
+      "D": 0,
+      "b": 0,
+      "X": 3,
+      "a": 4,
+      "q": 15,
+      "c": 0,
+      "H": 0,
+      "pen": 0,
+      "delta": 1,
+      "h0": [
+        0
+      ],
+      "faces": [
+        {
+          "ell": 10,
+          "O": 4,
+          "M": 1,
+          "B": 0,
+          "S": 1,
+          "H": 0,
+          "P": 0,
+          "w": 3
+        }
+      ],
+      "inputIndex": 47
+    },
+    {
+      "m": 8,
+      "r": 9,
+      "D": 0,
+      "b": 0,
+      "X": 3,
+      "a": 3,
+      "q": 16,
+      "c": 0,
+      "H": 0,
+      "pen": 0,
+      "delta": 3,
+      "h0": [
+        0
+      ],
+      "faces": [
+        {
+          "ell": 10,
+          "O": 5,
+          "M": 0,
+          "B": 0,
+          "S": 0,
+          "H": 0,
+          "P": 0,
+          "w": 5
+        }
+      ],
+      "inputIndex": 48
+    }
+  ]
+}
