@@ -1,0 +1,44 @@
+{
+  "tests": 103,
+  "branches": 430,
+  "bruteNodes": 4804,
+  "jointFails": 1,
+  "successes": 26,
+  "details": [
+    {
+      "name": "two-hyperplanes-k1",
+      "n": 4,
+      "k": 1,
+      "ownerCount": 2,
+      "pool": 2,
+      "result": null
+    },
+    {
+      "name": "two-hyperplanes-k2",
+      "n": 4,
+      "k": 2,
+      "ownerCount": 2,
+      "pool": 2,
+      "result": {
+        "L": [
+          "1000",
+          "0100"
+        ],
+        "w": [
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "cover-but-joint-nonzero-impossible",
+      "n": 3,
+      "k": 4,
+      "ownerCount": 4,
+      "pool": 4,
+      "result": null
+    }
+  ]
+}
