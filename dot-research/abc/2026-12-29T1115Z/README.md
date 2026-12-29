@@ -1,0 +1,3 @@
+# Exterior vertex triangular survivors and interior double tangent screen
+
+C4: extreme-center three-leading-vertex collision with four exterior physical labels in common open halfplane spanning plane, exact 336-word atlas leaves a unique cyclic type H=(0,0,1,1) with all exterior triples negative. Its forced owner graph implies four exact limiting tangent support contacts, including finite/recession-normal argument. Not proved impossible. Interior double collisions are known genuine and not excluded: same-owner spokes require tangent minimum, split owner radial edges uncrossed, all middle angular spokes split-owned. Remaining configurations still open; numerical global bound unchanged.
