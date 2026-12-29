@@ -1,0 +1,3 @@
+# Independent root audit
+
+Reviewed the actual Jordan separator: the H2 exterior route between the two extra negative literals avoids its three boundary poles and old contact edges. The b-sector contains B, but the connected c-positive forcing region stays outside it by pair consistency and the interior b–c comparator. Therefore the old shared corner cannot occur, under the stated saturated degree-three hypotheses. Verified all 23 embedded m=8,D=0 rows literally against the original 83-profile inventory, then independently reran Node and obtained exactly the 13 surviving rows, dropping 37 and 38 under the new deficit 3H0. With unchanged D1=15 and D2=1, 29 necessary profiles remain; no general K17 exclusion yet. No B2 change.
