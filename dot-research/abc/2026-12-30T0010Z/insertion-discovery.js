@@ -1,0 +1,18 @@
+function genericInsertion(Praw,seedRaw,label){
+ let P=Praw.map(p=>p.map(x=>Number(x)/1e10)),S0=seedRaw.map(p=>p.map(x=>Number(x)/1e10)),m=P.length,n=m+1,O=Array.from({length:m},(_,i)=>i),V=O.concat([m]),choose=(A,k)=>{let R=[];function f(i,S){if(S.length===k){R.push(S.slice());return}for(let j=i;j<=A.length-(k-S.length);j++){S.push(A[j]);f(j+1,S);S.pop()}}f(0,[]);return R},bit=A=>A.reduce((m,i)=>m|(1<<i),0),pc=m=>{let n=0;for(;m;m&=m-1)n++;return n},ori=(a,b,c,d)=>{let ax=b[0]-a[0],ay=b[1]-a[1],az=b[2]-a[2],bx=c[0]-a[0],by=c[1]-a[1],bz=c[2]-a[2],cx=d[0]-a[0],cy=d[1]-a[1],cz=d[2]-a[2];return ax*(by*cz-bz*cy)-ay*(bx*cz-bz*cx)+az*(bx*cy-by*cx)},norm=p=>p.reduce((s,x)=>s+x*x,0),N=P.map(norm),tri=choose(V,3).map(bit),five=choose(V,5).map(Q=>choose(Q,3).map(bit)),newBit=1<<m;
+ function affect(M,T){return pc(T)===3?[T]:pc(T)===2?V.filter(i=>!(M&(1<<i))).map(i=>T|(1<<i)):[]}
+ let statB=new Uint8Array(1<<n);for(let Q of choose(O,5)){let L=Q.map((_,i)=>(i%2?-1:1)*ori(...Q.filter((j,k)=>i!==k).map(j=>P[j]))),D=L.reduce((s,x,i)=>s+x*N[Q[i]],0),S=bit(Q.filter((_,i)=>L[i]*D>0));for(let t of affect(bit(Q),S))statB[t]=1}
+ let dyn=choose(O,4).map(Q=>{let A=Q.map(i=>P[i]),D=ori(...A),co=Q.map((_,i)=>{let f=x=>{let R=A.slice();R[i]=x;return ori(...R)/D},b=f([0,0,0]);return[f([1,0,0])-b,f([0,1,0])-b,f([0,0,1])-b,b]});let M=bit(Q)|newBit,mp=new Map(),C=[0,1,2,3].map(k=>co.reduce((s,a,i)=>s+a[k]*N[Q[i]],0));for(let q=M;q;q=(q-1)&M)if(pc(q)===2||pc(q)===3)mp.set(q,affect(M,q));return{Q,co,M,mp,C}});
+ let B=new Uint8Array(1<<n),calls=0;
+ function ev(z){calls++;B.set(statB);let r=norm(z);for(let c of dyn){let L=c.co.map(a=>a[0]*z[0]+a[1]*z[1]+a[2]*z[2]+a[3]),f=r-(c.C[0]*z[0]+c.C[1]*z[1]+c.C[2]*z[2]+c.C[3]);if(Math.abs(f)<1e-12||L.some(x=>Math.abs(x)<1e-10))return{holes:1e9,triples:0};let S=newBit;for(let i=0;i<4;i++)if(L[i]<0)S|=1<<c.Q[i];if(f<0)S=c.M^S;for(let t of c.mp.get(S)||[])B[t]=1}let H=0,T=0;for(let F of five)if(F.every(t=>B[t]))H++;for(let t of tri)if(!B[t])T++;return{holes:H,triples:T}}
+ let seed=7136289,rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return(seed>>>0)/4294967296},better=(a,b)=>a.holes<b.holes||a.holes===b.holes&&a.triples>b.triples,best={holes:1e9},bank=[],history=[],R=Math.max(...P.map(p=>Math.sqrt(norm(p))));
+ function record(z,r,i){if(better(r,best)){best={...r,z:z.slice()};history.push({i,...best});notify({label,i,holes:r.holes,triples:r.triples})}if(r.holes<=best.holes+8&&bank.every(p=>norm(p.z.map((x,j)=>x-z[j]))>.04**2)){bank.push({...r,z:z.slice()});bank.sort((a,b)=>a.holes-b.holes||b.triples-a.triples);if(bank.length>20)bank.pop()}}
+ for(let i=0;i<S0.length;i++)record(S0[i],ev(S0[i]),i);
+ for(let i=0;i<18000;i++){let z;
+ if(i<4500)z=Array.from({length:3},()=>R*3*(rand()-.5));else if(i<10000){let p=S0[Math.floor(rand()*S0.length)],s=[.015,.05,.15,.4][i%4]*R;z=p.map(x=>x+s*(2*rand()-1))}
+ else if(i<14000){let p=bank[Math.floor(rand()*bank.length)],s=[.01,.04,.08,.2][i%4]*R;z=p.z.map(x=>x+s*(2*rand()-1))}else{let v=Array.from({length:3},()=>2*rand()-1),s=[1.3,2,4][i%3]*R/Math.sqrt(norm(v));z=v.map(x=>s*x)}
+ record(z,ev(z),S0.length+i);}
+ for(let j=0;j<bank.length;j++){let r=bank[j];for(let k=0;k<10;k++){let st=R*.5**k;for(let it=0;it<6;it++){let next=r;for(let d of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],...Array.from({length:12},()=>Array.from({length:3},()=>2*rand()-1))]){let z=r.z.map((x,i)=>x+st*d[i]),E=ev(z);if(better(E,next))next={...E,z}}
+ if(next===r)break;r=next;record(r.z,r,"local-"+j+"-"+k+"-"+it)}}}
+ return {label,best,history,calls,bank}
+}
