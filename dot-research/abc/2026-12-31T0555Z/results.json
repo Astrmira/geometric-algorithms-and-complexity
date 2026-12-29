@@ -1,0 +1,121 @@
+{
+  "geometry": [
+    {
+      "n": 5,
+      "stocks": 1024,
+      "actual": 542,
+      "covers": 1161,
+      "gaps": 2760,
+      "groups": 2215,
+      "maxCompression": 5,
+      "expanded": 265,
+      "expandedOlds": 305,
+      "agg": 265,
+      "physicalEdges": 2305,
+      "bankChecks": 1190
+    },
+    {
+      "n": 6,
+      "stocks": 32768,
+      "actual": 6737,
+      "covers": 16048,
+      "gaps": 47836,
+      "groups": 37408,
+      "maxCompression": 6,
+      "expanded": 3555,
+      "expandedOlds": 4053,
+      "agg": 3633,
+      "physicalEdges": 49293,
+      "bankChecks": 46120
+    },
+    {
+      "n": 7,
+      "stocks": 200000,
+      "actual": 9280,
+      "covers": 24792,
+      "gaps": 88935,
+      "groups": 67641,
+      "maxCompression": 7,
+      "expanded": 5532,
+      "expandedOlds": 6236,
+      "agg": 5740,
+      "physicalEdges": 116511,
+      "bankChecks": 144584
+    }
+  ],
+  "bankChains": {
+    "chains": [
+      {
+        "m": 1,
+        "r": 2,
+        "states": 0,
+        "max": 0,
+        "comparisons": 0
+      },
+      {
+        "m": 1,
+        "r": 3,
+        "states": 0,
+        "max": 0,
+        "comparisons": 0
+      },
+      {
+        "m": 2,
+        "r": 2,
+        "states": 2,
+        "max": 1,
+        "comparisons": 1
+      },
+      {
+        "m": 2,
+        "r": 3,
+        "states": 8,
+        "max": 1,
+        "comparisons": 28
+      },
+      {
+        "m": 3,
+        "r": 2,
+        "states": 26,
+        "max": 2,
+        "comparisons": 325
+      },
+      {
+        "m": 3,
+        "r": 3,
+        "states": 74,
+        "max": 2,
+        "comparisons": 2701
+      },
+      {
+        "m": 4,
+        "r": 2,
+        "states": 160,
+        "max": 3,
+        "comparisons": 12720
+      },
+      {
+        "m": 4,
+        "r": 3,
+        "states": 402,
+        "max": 3,
+        "comparisons": 80601
+      },
+      {
+        "m": 5,
+        "r": 2,
+        "states": 732,
+        "max": 4,
+        "comparisons": 267546
+      },
+      {
+        "m": 5,
+        "r": 3,
+        "states": 1728,
+        "max": 4,
+        "comparisons": 1492128
+      }
+    ],
+    "arithmetic": 568815
+  }
+}
