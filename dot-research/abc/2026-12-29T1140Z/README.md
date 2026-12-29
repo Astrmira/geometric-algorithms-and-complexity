@@ -1,0 +1,3 @@
+# Stronger general signed B5 clique bounds and quadrangulation 2t theorem
+
+For arbitrary signed actual physical planar networks without direct old-old wires, c(t)≤max{2t, floor((8t−8)/3)} and then c(t)≤max{2t,floor((13t−12)/5)}. The latter uses arbitrary-degree pure-C corner restriction with repeated-neighbor Jordan sectors, 5/6/7-face exclusions and weighted face excess. In normalized quadrangulations n≤2t for arbitrary sign banks. Does not settle general 2t or c(8)=16. Root identified and agent explicitly corrected bridge-endpoint convention: auxiliary bridges join actual hidden poles only, so old corner/degree counting stays exact. Earlier generic 3t−4 packet's theorem unchanged; revised source archived separately without overwriting previous proof.
