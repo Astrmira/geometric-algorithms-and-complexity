@@ -1,0 +1,90 @@
+{
+  "banks": [
+    {
+      "E": 1,
+      "kind": "slow",
+      "points": 36,
+      "tileWidthExponentRatio": "1048576/1",
+      "tube": 36,
+      "sphere": 36,
+      "tests": 102,
+      "signChecks": 3672,
+      "marginChecks": 3672,
+      "identityChecks": 3672,
+      "pairs": 4841,
+      "smallU": 4841,
+      "largeU": 0,
+      "alternationChecks": 19364,
+      "maxAlt": 2,
+      "sharedSignTiles": 28776,
+      "privateRows": 43374
+    },
+    {
+      "E": 64,
+      "kind": "slow",
+      "points": 36,
+      "tileWidthExponentRatio": "67108864/1",
+      "tube": 36,
+      "sphere": 36,
+      "tests": 111,
+      "signChecks": 3996,
+      "marginChecks": 3996,
+      "identityChecks": 3996,
+      "pairs": 5726,
+      "smallU": 5726,
+      "largeU": 0,
+      "alternationChecks": 22904,
+      "maxAlt": 2,
+      "sharedSignTiles": 32844,
+      "privateRows": 49052
+    },
+    {
+      "E": 4096,
+      "kind": "fast",
+      "points": 36,
+      "tileWidthExponentRatio": "4294967296/1",
+      "tube": 36,
+      "sphere": 36,
+      "tests": 112,
+      "signChecks": 4032,
+      "marginChecks": 4032,
+      "identityChecks": 4032,
+      "pairs": 5831,
+      "smallU": 0,
+      "largeU": 5831,
+      "alternationChecks": 23324,
+      "maxAlt": 2,
+      "sharedSignTiles": 32928,
+      "privateRows": 50938
+    }
+  ],
+  "narrowCounter": {
+    "E": 1024,
+    "actualPoints": 5,
+    "privateAlteration": [
+      -1,
+      1,
+      -1,
+      1,
+      -1
+    ],
+    "distinctOldEvenTiles": 5,
+    "distinctWideTiles": 1,
+    "physicalMargins": 10
+  },
+  "totals": {
+    "points": 108,
+    "tube": 108,
+    "sphere": 108,
+    "tests": 325,
+    "signChecks": 11700,
+    "marginChecks": 11700,
+    "identityChecks": 11700,
+    "pairs": 16398,
+    "smallU": 10567,
+    "largeU": 5831,
+    "alternationChecks": 65592,
+    "sharedSignTiles": 94548,
+    "privateRows": 143364
+  }
+}
