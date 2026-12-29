@@ -1,0 +1,3 @@
+# Independent root review
+
+Checked the signed-route coordinate-disjointness uses against the cited established path lemmas, then the plane parallel bundle, odd-cycle side alternation, opposite square sides and extra-neighbor rule. For two squares sharing only one vertex, the two Jordan dart pairs cannot alternate, and the matching dart is forced into two disjoint sectors. Normalization is necessary only for distance-two matching exclusion. Replayed all 46,230 bundle orders, 32 five-cycle assignments, 8 theta and 8 shared-square side checks, and 1,215 positional counts; exact JSON matches. These controls are combinatorial bookkeeping, not an exhaustive physical stock census. General low-matching eight-pair problem remains open.
