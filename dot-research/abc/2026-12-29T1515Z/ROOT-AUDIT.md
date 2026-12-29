@@ -1,0 +1,3 @@
+# Independent root review
+
+Verified endpoint factoring gives equivalence to strict simple switches and no extra max ties; compact evaluation set, Carathéodory finite-vs-infinity certificate, forced leading-zero pruning and rational-open final subspace. Checked normalization F>=1 and elementary half-axis/interval cubic SOS representation giving 2x2 PSD blocks. CABABC finite-truncation family and three-vector infinity relation checked. Exact Python replay identical (109 Sturm,45 switches,90 factors,28 PSD,8 truncations up to 10^80). This is arbitrary alphabet fixed times, not free-schedule language classification or a polynomial bit-time exact decision claim.
