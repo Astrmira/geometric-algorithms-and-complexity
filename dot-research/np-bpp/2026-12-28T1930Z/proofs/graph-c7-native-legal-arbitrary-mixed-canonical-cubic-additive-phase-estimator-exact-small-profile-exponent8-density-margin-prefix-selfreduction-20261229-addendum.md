@@ -1,0 +1,16 @@
+# Improved exact arbitrary mixed cubic profile solver using the deterministic additive phase oracle
+
+**Date:** 2026-12-29. Explicit verified small profile bank on the actual native legal product; no generic profile count, raw acquisition, favorable-basin or NP containment.
+
+The latest C7 arbitrary mixed canonical cubic additive phase estimator, independently conceptually audited by Graph, has time exp(O(log²(1/eta))) poly(N) for additive error eta, independent of coefficient rank. Its constructive O(s²) essential slice completion versus high disjoint cut dichotomy uses actual coordinate-type blocks, greedy disjoint matrix/flattened minors, and an exact symmetric low-completion reduction; high cuts damp via the prior weighted box analytic-rank argument. This is distinct from the earlier universal cubic PRG seed proof, and avoids its precision loglog overhead for explicit phase estimates.
+
+Let there be m verified canonical cubic readouts across GF2/GF3. The established mixed isolated-cube coefficient-block theorem gives minimum nonzero individual profile mass gamma>=3^{-C(m+1)^4} with an absolute constant C for degree three. This is a bound on the uniform actual independent binary/ternary legal product, and persists after concrete group pins: local readout restrictions preserve canonical degree, and the remaining groups are the same legal product type.
+
+For any fixed profile b, expand its indicator as the average of all 2^{m_2}3^{m_3} field characters of the readout vector minus b, with coefficient absolute sum one. Estimate every mixed cubic phase to error eta=gamma/4. The resulting estimate is within gamma/4 of true profile mass. Threshold gamma/2 decides exact emptiness under the verified model: every positive mass>=gamma, zero mass exactly zero. For an arbitrary supplied predicate on profile values enumerate accepted values, at most 3^m, and use this exact test. If one is positive, selfreduce actual group modes one by one, rerunning the exact profile test under each concrete prefix; at least one child remains positive. End with literal verification of the original readouts and predicate. No high-rank mean is misreported as exact zero; the finite density gap is why an additive approximation suffices here.
+
+The total time is exp(O((m+1)^8)) poly(N), because log(1/eta)=O((m+1)^4), the new phase estimator exponent is quadratic in that quantity, and the explicit profile/character/prefix enumeration factors are smaller. Thus:
+* m=O(log^{1/8}N) gives deterministic polynomial time under the verified readout premise;
+* m=O(log^{1/4}N) gives exp(O(log²N)) target time;
+* any fixed-polylog m gives fixed-exponent quasipolynomial time, now acceptable as the first research target.
+
+The earlier exponent-180 **universal PRG seed** exact-profile corollary remains valid but weaker for this explicit feasibility task. The present exponent eight comes from additive estimation and the mixed profile density, not a stronger sampler. For one-field-only readouts or separately structured quadratic/bounded-rank/rainbow classes, other prior stronger bounds may apply. No generic small profile count or acquisition is asserted. Any further source policy legality, target preservation or physical backfill must be validated independently. This is a direct corollary of the audited components, no new finite raw replay claimed.

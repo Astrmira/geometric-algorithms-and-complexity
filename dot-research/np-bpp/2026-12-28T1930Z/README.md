@@ -1,0 +1,5 @@
+# Native source soft partition: scope and obstructions (2026-12-29 UTC)
+
+Goal: uniform randomized time exp((log n)^O(1)) for all instances; later optimize exponent or seek polynomial time. No general NP containment proved. This batch collects scoped positive conditional exact/near algorithms, source model barriers, replay and independent checks. The physical source bad-variable soft partition does not have a universal simple analytic zero-free corridor; explicit hard-core and soft-core compiler families establish a method obstruction, not an algorithm lower bound. The arbitrary weighted cubic additive expectation oracle remains valid, but its normalized additive precision is insufficient for generic exponentially rare basins. Related native matching, hidden component, pairwise law, and low-degree mode results are conditional. The exact fixed-gap promise, exact NO, near legal policies and average distributions are not interchangeable.
+
+All files are add-only. See each proof for assumptions and boundary. Research by B4/C3/C4/C7/Graph/NAV and independent root checks. No change to main.
