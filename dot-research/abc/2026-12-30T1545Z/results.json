@@ -1,0 +1,86 @@
+{
+  "banks": [
+    {
+      "H": 20,
+      "kind": "single",
+      "referenceRank": 7,
+      "refHessianDet": "-1/1",
+      "actualHessianDetFloor1e6": "-1000000",
+      "actualHeightDerivativeFloor1e6": "999998",
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 30,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 28,
+        "physicalRows": 36,
+        "margin": 270
+      }
+    },
+    {
+      "H": 20,
+      "kind": "two",
+      "referenceRank": 7,
+      "refHessianDet": "-1/1",
+      "actualHessianDetFloor1e6": "-1000000",
+      "actualHeightDerivativeFloor1e6": "1000344",
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 30,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 28,
+        "physicalRows": 36,
+        "margin": 270
+      }
+    },
+    {
+      "H": 20,
+      "kind": "triple",
+      "referenceRank": 7,
+      "refHessianDet": "-1/1",
+      "actualHessianDetFloor1e6": "-1000000",
+      "actualHeightDerivativeFloor1e6": "1000425",
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 30,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 28,
+        "physicalRows": 36,
+        "margin": 270
+      }
+    },
+    {
+      "H": 40,
+      "kind": "triple",
+      "referenceRank": 7,
+      "refHessianDet": "-1/1",
+      "actualHessianDetFloor1e6": "-1000000",
+      "actualHeightDerivativeFloor1e6": "1000000",
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 30,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 28,
+        "physicalRows": 36,
+        "margin": 270
+      }
+    }
+  ],
+  "totals": {
+    "points": 36,
+    "volumeChecks": 144,
+    "tests": 120,
+    "cramer": 252,
+    "recon": 36,
+    "actualExactRows": 112,
+    "physicalRows": 144,
+    "margin": 1080
+  }
+}
