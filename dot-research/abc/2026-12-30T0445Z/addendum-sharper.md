@@ -1,0 +1,15 @@
+# Addendum: sharper marked count (L−6N)/2, and the ordinary-block structure
+
+The pairwise genuine cubic construction in proof.md can be improved without changing any polynomial argument. The original conflict-degree selection was valid but unnecessary.
+
+For adjacent ordinary occurrences a→b, the proof in section 2 gives first(b)<first(a). Since the current a is not its last occurrence, some a occurs after the current b. Thus the two-letter projection contains b a b a: first b, first a, current b, later a. The current adjacent a→b is necessarily exactly the **middle** transition of that contracted four-run projection (the first a and current a belong to its second run; otherwise a fifth alternation would occur). There is only one such middle transition. Consequently an unordered pair of labels cannot occur as an ordinary adjacent boundary at two distinct positions anywhere in W.
+
+After discarding at most 6N positions whose occurrence or one of its immediate neighbors is a first/last occurrence, selecting the larger parity of the remaining candidate positions gives at least (L−6N)/2 nonadjacent marks. Their boundary pairs are automatically distinct: each ordinary boundary's pair occurs at most once, and no two chosen marks share a boundary because they are nonadjacent. The rest of the proof of independently scaled pair polynomials is unchanged. Thus the superlinear pairwise-relaxed count improves to
+\[
+m\ge (L-6N)/2.
+\]
+
+There is also a useful structural observation for actual strict cubic envelopes. A pair having contracted projection b a b a has three distinct real roots of p_a−p_b and positive cubic leading coefficient (it is negative before the first and positive after the third root). Thus every ordinary adjacency a→b strictly decreases the leading coefficient in addition to decreasing first-occurrence rank. A maximal contiguous block of ordinary occurrences therefore has pairwise distinct labels, listed in strictly decreasing first-occurrence (and for genuine cubics, leading-coefficient) order. Every pair a,b occurring in such a block has its middle projected crossing between their two positions. Consequently a given unordered pair can occur together in at most one ordinary block: two such blocks would exhibit two high→low middle crossings, equivalently the same five-alternation contradiction. Also the first and third pair-crossing roots for a genuine cubic pair are strictly before and after that whole ordinary block, respectively. Indeed each label has an occurrence before and after the block; for projection b a b a the first high occurrence precedes the block and the last low occurrence follows it, placing the first root before the former and third root after the latter. This last observation is about actual strict probe intervals and need not locate switch times of nonparticipants.
+
+Thus ordinary blocks form a family of distinct decreasing label sets with pairwise co-occurrence at most once. This is a structural necessary condition, not an independent proof of a linear equal-width bound.
+
