@@ -1,0 +1,1 @@
+Root read conditional construction, fixed-module compression, shared endpoint and offset identities, local width inverse, count. Native Python exactly verified 10 periodic banks, 2928 strict probes, 184 width identities, 92 compressed marks, 8 full-axis sweeps. Conditional only; dependent on prior old-run construction; no improved finite module or coefficient asserted.
