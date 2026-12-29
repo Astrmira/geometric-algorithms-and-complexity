@@ -1,0 +1,3 @@
+# C6: all-size component incidence upper and sharp even-cap leading coefficients
+
+Wq(k)≤(q/2+4.5)(k−2)−6 for q≥6. Rooted branches on triangular cylindrical core attain leading q/2+4.5 for every even q=12,14,...,24, all sufficiently large k; odd q=13..23 within1/[2(q−6)], q≥24 lower q/2+4+9/(q−6). This is stronger than prior q≤12 threshold and high-cap incidence bound; no fixed-size formula or general >24 exact coefficient. Root reviewed topological component upper, cap-respecting branches, matching parity, padding, and actual Node replay semantic equality (78 chains63 padded141 maps8068389 pairs).
