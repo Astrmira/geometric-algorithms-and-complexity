@@ -1,0 +1,3 @@
+# C1 augmented physical rank bounds; B5 exact local splitting obstruction
+
+C1 seed12 parallel microsegment stock at scale 2^-256, multiplicity ℓ≥65: every arbitrary mark set of size ≤12 at depth 4ℓ is excluded by true supporting sphere rank inequalities, SCC proofs and integer Farkas sums. For odd ℓ high-depth τ8ℓ=6; low τ4ℓ lies in [13,22], not proved exact and not a general-position or central-window example. B5: an abstract K15 sign inventory with seven paid pairs has a plane contracted contact graph, but the seventh physical signed split alone yields a K3,3 minor. Exactly 64/128 partial splits plane, exactly 64 nonplane; this is a method obstruction, not a resolution of c(7). Root actual full exact replays passed.
