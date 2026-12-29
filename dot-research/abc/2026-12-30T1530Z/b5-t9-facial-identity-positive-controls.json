@@ -1,0 +1,357 @@
+[
+  {
+    "label": "degree-three single-old contact star; three retained matching reversals",
+    "s": "AMMAMMAMM",
+    "lab": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      1,
+      4,
+      5,
+      4,
+      1,
+      0,
+      6
+    ],
+    "cap": 3,
+    "physical": {
+      "pairs": [
+        [
+          0,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "oldWords": [
+        [
+          0,
+          2,
+          4
+        ]
+      ],
+      "comparators": [],
+      "feasibleStates": [
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          6
+        ],
+        [
+          0,
+          2,
+          5
+        ],
+        [
+          2,
+          5,
+          6
+        ],
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          3,
+          5,
+          6
+        ]
+      ],
+      "traces": [
+        [
+          0
+        ]
+      ]
+    },
+    "result": {
+      "s": "AMMAMMAMM",
+      "lab": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        1,
+        4,
+        5,
+        4,
+        1,
+        0,
+        6
+      ],
+      "nh": 6,
+      "nt": 1,
+      "maxElig": 3,
+      "vars": 687,
+      "clauses": 3153,
+      "nodes": 6,
+      "surv": true,
+      "lim": false,
+      "model": [
+        "F:0:5",
+        "E:0:5",
+        "F:1:2",
+        "E:1:2",
+        "F:2:6",
+        "E:2:6",
+        "F:3:4",
+        "E:3:4",
+        "F:4:6",
+        "E:4:6",
+        "F:5:6",
+        "E:5:6"
+      ]
+    }
+  },
+  {
+    "label": "two suppressed old words on a hidden path; repeated S and three M reversals",
+    "s": "SMMSMMSSMM",
+    "lab": [
+      0,
+      1,
+      2,
+      1,
+      3,
+      4,
+      3,
+      1,
+      0,
+      5
+    ],
+    "cap": 0,
+    "physical": {
+      "pairs": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "oldWords": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "comparators": [
+        [
+          5,
+          4
+        ]
+      ],
+      "feasibleStates": [
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          2,
+          3,
+          5
+        ],
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          1,
+          4,
+          5
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          2,
+          4,
+          5
+        ]
+      ],
+      "traces": [
+        [
+          2
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    "result": {
+      "s": "SMMSMMSSMM",
+      "lab": [
+        0,
+        1,
+        2,
+        1,
+        3,
+        4,
+        3,
+        1,
+        0,
+        5
+      ],
+      "nh": 6,
+      "nt": 2,
+      "maxElig": 0,
+      "vars": 1366,
+      "clauses": 6883,
+      "nodes": 2,
+      "surv": true,
+      "lim": false,
+      "model": [
+        "F:0:3",
+        "F:0:5",
+        "E:0:5",
+        "F:0:7",
+        "F:1:2",
+        "E:1:2",
+        "F:2:6",
+        "E:2:6",
+        "F:2:7",
+        "E:2:7",
+        "F:3:4",
+        "E:3:4",
+        "F:3:6",
+        "F:4:7",
+        "E:4:7",
+        "F:5:6",
+        "E:5:6",
+        "F:6:7",
+        "I:13:7"
+      ]
+    }
+  },
+  {
+    "label": "simple all-C three-old local positive control",
+    "s": "AAA",
+    "cap": 3,
+    "lab": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "result": {
+      "s": "AAA",
+      "lab": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "nh": 3,
+      "nt": 3,
+      "maxElig": 3,
+      "vars": 24,
+      "clauses": 93,
+      "nodes": 1,
+      "surv": true,
+      "lim": false,
+      "model": [
+        "F:3:4",
+        "E:3:4",
+        "F:3:5",
+        "E:3:5",
+        "F:4:5",
+        "E:4:5",
+        "Y:0",
+        "Y:1",
+        "Y:2"
+      ]
+    }
+  },
+  {
+    "label": "simple O2 M1 S1 local positive control",
+    "s": "AASM",
+    "cap": 2,
+    "lab": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "result": {
+      "s": "AASM",
+      "lab": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "nh": 4,
+      "nt": 3,
+      "maxElig": 2,
+      "vars": 77,
+      "clauses": 422,
+      "nodes": 1,
+      "surv": true,
+      "lim": false,
+      "model": [
+        "F:0:3",
+        "E:0:3",
+        "F:0:6",
+        "E:0:6",
+        "F:3:4",
+        "E:3:4",
+        "F:3:5",
+        "E:3:5",
+        "F:4:5",
+        "E:4:5",
+        "F:4:6",
+        "E:4:6",
+        "F:5:6",
+        "E:5:6",
+        "Y:0",
+        "Y:1"
+      ]
+    }
+  }
+]
