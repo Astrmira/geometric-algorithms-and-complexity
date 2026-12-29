@@ -1,0 +1,836 @@
+{
+  "geometry": [
+    {
+      "N": 8,
+      "traceCount": 163,
+      "support": 70,
+      "checks": 280,
+      "query": 163,
+      "interpolationSigns": 1304
+    },
+    {
+      "N": 11,
+      "traceCount": 562,
+      "support": 330,
+      "checks": 2310,
+      "query": 562,
+      "interpolationSigns": 6182
+    },
+    {
+      "N": 14,
+      "traceCount": 1471,
+      "support": 1001,
+      "checks": 10010,
+      "query": 1471,
+      "interpolationSigns": 20594
+    }
+  ],
+  "exactNesting": [
+    {
+      "N": 8,
+      "tau": [
+        null,
+        7,
+        3,
+        2,
+        1
+      ],
+      "rows": [
+        {
+          "u": 1,
+          "v": 1,
+          "tauLow": 7,
+          "tauHigh": 7,
+          "ratioNumerator": 7,
+          "ratioDenominator": 7,
+          "lowCount": 7,
+          "highCount": 7
+        },
+        {
+          "u": 1,
+          "v": 2,
+          "tauLow": 7,
+          "tauHigh": 3,
+          "ratioNumerator": 7,
+          "ratioDenominator": 7,
+          "lowCount": 7,
+          "highCount": 3
+        },
+        {
+          "u": 2,
+          "v": 2,
+          "tauLow": 3,
+          "tauHigh": 3,
+          "ratioNumerator": 3,
+          "ratioDenominator": 3,
+          "lowCount": 3,
+          "highCount": 3
+        },
+        {
+          "u": 1,
+          "v": 3,
+          "tauLow": 7,
+          "tauHigh": 2,
+          "ratioNumerator": 7,
+          "ratioDenominator": 7,
+          "lowCount": 7,
+          "highCount": 2
+        },
+        {
+          "u": 2,
+          "v": 3,
+          "tauLow": 3,
+          "tauHigh": 2,
+          "ratioNumerator": 3,
+          "ratioDenominator": 3,
+          "lowCount": 3,
+          "highCount": 2
+        },
+        {
+          "u": 3,
+          "v": 3,
+          "tauLow": 2,
+          "tauHigh": 2,
+          "ratioNumerator": 2,
+          "ratioDenominator": 2,
+          "lowCount": 2,
+          "highCount": 2
+        },
+        {
+          "u": 1,
+          "v": 4,
+          "tauLow": 7,
+          "tauHigh": 1,
+          "ratioNumerator": 7,
+          "ratioDenominator": 7,
+          "lowCount": 7,
+          "highCount": 1
+        },
+        {
+          "u": 2,
+          "v": 4,
+          "tauLow": 3,
+          "tauHigh": 1,
+          "ratioNumerator": 3,
+          "ratioDenominator": 3,
+          "lowCount": 3,
+          "highCount": 1
+        },
+        {
+          "u": 3,
+          "v": 4,
+          "tauLow": 2,
+          "tauHigh": 1,
+          "ratioNumerator": 2,
+          "ratioDenominator": 2,
+          "lowCount": 2,
+          "highCount": 1
+        },
+        {
+          "u": 4,
+          "v": 4,
+          "tauLow": 1,
+          "tauHigh": 1,
+          "ratioNumerator": 1,
+          "ratioDenominator": 1,
+          "lowCount": 1,
+          "highCount": 1
+        }
+      ]
+    },
+    {
+      "N": 11,
+      "tau": [
+        null,
+        10,
+        5,
+        3,
+        2,
+        2
+      ],
+      "rows": [
+        {
+          "u": 1,
+          "v": 1,
+          "tauLow": 10,
+          "tauHigh": 10,
+          "ratioNumerator": 10,
+          "ratioDenominator": 10,
+          "lowCount": 10,
+          "highCount": 10
+        },
+        {
+          "u": 1,
+          "v": 2,
+          "tauLow": 10,
+          "tauHigh": 5,
+          "ratioNumerator": 10,
+          "ratioDenominator": 10,
+          "lowCount": 10,
+          "highCount": 5
+        },
+        {
+          "u": 2,
+          "v": 2,
+          "tauLow": 5,
+          "tauHigh": 5,
+          "ratioNumerator": 5,
+          "ratioDenominator": 5,
+          "lowCount": 5,
+          "highCount": 5
+        },
+        {
+          "u": 1,
+          "v": 3,
+          "tauLow": 10,
+          "tauHigh": 3,
+          "ratioNumerator": 10,
+          "ratioDenominator": 10,
+          "lowCount": 10,
+          "highCount": 3
+        },
+        {
+          "u": 2,
+          "v": 3,
+          "tauLow": 5,
+          "tauHigh": 3,
+          "ratioNumerator": 5,
+          "ratioDenominator": 5,
+          "lowCount": 5,
+          "highCount": 3
+        },
+        {
+          "u": 3,
+          "v": 3,
+          "tauLow": 3,
+          "tauHigh": 3,
+          "ratioNumerator": 3,
+          "ratioDenominator": 3,
+          "lowCount": 3,
+          "highCount": 3
+        },
+        {
+          "u": 1,
+          "v": 4,
+          "tauLow": 10,
+          "tauHigh": 2,
+          "ratioNumerator": 10,
+          "ratioDenominator": 10,
+          "lowCount": 10,
+          "highCount": 2
+        },
+        {
+          "u": 2,
+          "v": 4,
+          "tauLow": 5,
+          "tauHigh": 2,
+          "ratioNumerator": 5,
+          "ratioDenominator": 5,
+          "lowCount": 5,
+          "highCount": 2
+        },
+        {
+          "u": 3,
+          "v": 4,
+          "tauLow": 3,
+          "tauHigh": 2,
+          "ratioNumerator": 3,
+          "ratioDenominator": 3,
+          "lowCount": 3,
+          "highCount": 2
+        },
+        {
+          "u": 4,
+          "v": 4,
+          "tauLow": 2,
+          "tauHigh": 2,
+          "ratioNumerator": 2,
+          "ratioDenominator": 2,
+          "lowCount": 2,
+          "highCount": 2
+        },
+        {
+          "u": 1,
+          "v": 5,
+          "tauLow": 10,
+          "tauHigh": 2,
+          "ratioNumerator": 10,
+          "ratioDenominator": 10,
+          "lowCount": 10,
+          "highCount": 2
+        },
+        {
+          "u": 2,
+          "v": 5,
+          "tauLow": 5,
+          "tauHigh": 2,
+          "ratioNumerator": 5,
+          "ratioDenominator": 5,
+          "lowCount": 5,
+          "highCount": 2
+        },
+        {
+          "u": 3,
+          "v": 5,
+          "tauLow": 3,
+          "tauHigh": 2,
+          "ratioNumerator": 3,
+          "ratioDenominator": 3,
+          "lowCount": 3,
+          "highCount": 2
+        },
+        {
+          "u": 4,
+          "v": 5,
+          "tauLow": 2,
+          "tauHigh": 2,
+          "ratioNumerator": 2,
+          "ratioDenominator": 2,
+          "lowCount": 2,
+          "highCount": 2
+        },
+        {
+          "u": 5,
+          "v": 5,
+          "tauLow": 2,
+          "tauHigh": 2,
+          "ratioNumerator": 2,
+          "ratioDenominator": 2,
+          "lowCount": 2,
+          "highCount": 2
+        }
+      ]
+    },
+    {
+      "N": 14,
+      "tau": [
+        null,
+        13,
+        6,
+        4,
+        3,
+        2,
+        2,
+        1
+      ],
+      "rows": [
+        {
+          "u": 1,
+          "v": 1,
+          "tauLow": 13,
+          "tauHigh": 13,
+          "ratioNumerator": 13,
+          "ratioDenominator": 13,
+          "lowCount": 13,
+          "highCount": 13
+        },
+        {
+          "u": 1,
+          "v": 2,
+          "tauLow": 13,
+          "tauHigh": 6,
+          "ratioNumerator": 13,
+          "ratioDenominator": 13,
+          "lowCount": 13,
+          "highCount": 6
+        },
+        {
+          "u": 2,
+          "v": 2,
+          "tauLow": 6,
+          "tauHigh": 6,
+          "ratioNumerator": 6,
+          "ratioDenominator": 6,
+          "lowCount": 6,
+          "highCount": 6
+        },
+        {
+          "u": 1,
+          "v": 3,
+          "tauLow": 13,
+          "tauHigh": 4,
+          "ratioNumerator": 13,
+          "ratioDenominator": 13,
+          "lowCount": 13,
+          "highCount": 4
+        },
+        {
+          "u": 2,
+          "v": 3,
+          "tauLow": 6,
+          "tauHigh": 4,
+          "ratioNumerator": 7,
+          "ratioDenominator": 6,
+          "lowCount": 7,
+          "highCount": 4
+        },
+        {
+          "u": 3,
+          "v": 3,
+          "tauLow": 4,
+          "tauHigh": 4,
+          "ratioNumerator": 4,
+          "ratioDenominator": 4,
+          "lowCount": 4,
+          "highCount": 4
+        },
+        {
+          "u": 1,
+          "v": 4,
+          "tauLow": 13,
+          "tauHigh": 3,
+          "ratioNumerator": 13,
+          "ratioDenominator": 13,
+          "lowCount": 13,
+          "highCount": 3
+        },
+        {
+          "u": 2,
+          "v": 4,
+          "tauLow": 6,
+          "tauHigh": 3,
+          "ratioNumerator": 6,
+          "ratioDenominator": 6,
+          "lowCount": 6,
+          "highCount": 3
+        },
+        {
+          "u": 3,
+          "v": 4,
+          "tauLow": 4,
+          "tauHigh": 3,
+          "ratioNumerator": 4,
+          "ratioDenominator": 4,
+          "lowCount": 4,
+          "highCount": 3
+        },
+        {
+          "u": 4,
+          "v": 4,
+          "tauLow": 3,
+          "tauHigh": 3,
+          "ratioNumerator": 3,
+          "ratioDenominator": 3,
+          "lowCount": 3,
+          "highCount": 3
+        },
+        {
+          "u": 1,
+          "v": 5,
+          "tauLow": 13,
+          "tauHigh": 2,
+          "ratioNumerator": 13,
+          "ratioDenominator": 13,
+          "lowCount": 13,
+          "highCount": 2
+        },
+        {
+          "u": 2,
+          "v": 5,
+          "tauLow": 6,
+          "tauHigh": 2,
+          "ratioNumerator": 6,
+          "ratioDenominator": 6,
+          "lowCount": 6,
+          "highCount": 2
+        },
+        {
+          "u": 3,
+          "v": 5,
+          "tauLow": 4,
+          "tauHigh": 2,
+          "ratioNumerator": 4,
+          "ratioDenominator": 4,
+          "lowCount": 4,
+          "highCount": 2
+        },
+        {
+          "u": 4,
+          "v": 5,
+          "tauLow": 3,
+          "tauHigh": 2,
+          "ratioNumerator": 3,
+          "ratioDenominator": 3,
+          "lowCount": 3,
+          "highCount": 2
+        },
+        {
+          "u": 5,
+          "v": 5,
+          "tauLow": 2,
+          "tauHigh": 2,
+          "ratioNumerator": 2,
+          "ratioDenominator": 2,
+          "lowCount": 2,
+          "highCount": 2
+        },
+        {
+          "u": 1,
+          "v": 6,
+          "tauLow": 13,
+          "tauHigh": 2,
+          "ratioNumerator": 13,
+          "ratioDenominator": 13,
+          "lowCount": 13,
+          "highCount": 2
+        },
+        {
+          "u": 2,
+          "v": 6,
+          "tauLow": 6,
+          "tauHigh": 2,
+          "ratioNumerator": 6,
+          "ratioDenominator": 6,
+          "lowCount": 6,
+          "highCount": 2
+        },
+        {
+          "u": 3,
+          "v": 6,
+          "tauLow": 4,
+          "tauHigh": 2,
+          "ratioNumerator": 4,
+          "ratioDenominator": 4,
+          "lowCount": 4,
+          "highCount": 2
+        },
+        {
+          "u": 4,
+          "v": 6,
+          "tauLow": 3,
+          "tauHigh": 2,
+          "ratioNumerator": 3,
+          "ratioDenominator": 3,
+          "lowCount": 3,
+          "highCount": 2
+        },
+        {
+          "u": 5,
+          "v": 6,
+          "tauLow": 2,
+          "tauHigh": 2,
+          "ratioNumerator": 2,
+          "ratioDenominator": 2,
+          "lowCount": 2,
+          "highCount": 2
+        },
+        {
+          "u": 6,
+          "v": 6,
+          "tauLow": 2,
+          "tauHigh": 2,
+          "ratioNumerator": 2,
+          "ratioDenominator": 2,
+          "lowCount": 2,
+          "highCount": 2
+        },
+        {
+          "u": 1,
+          "v": 7,
+          "tauLow": 13,
+          "tauHigh": 1,
+          "ratioNumerator": 13,
+          "ratioDenominator": 13,
+          "lowCount": 13,
+          "highCount": 1
+        },
+        {
+          "u": 2,
+          "v": 7,
+          "tauLow": 6,
+          "tauHigh": 1,
+          "ratioNumerator": 6,
+          "ratioDenominator": 6,
+          "lowCount": 6,
+          "highCount": 1
+        },
+        {
+          "u": 3,
+          "v": 7,
+          "tauLow": 4,
+          "tauHigh": 1,
+          "ratioNumerator": 4,
+          "ratioDenominator": 4,
+          "lowCount": 4,
+          "highCount": 1
+        },
+        {
+          "u": 4,
+          "v": 7,
+          "tauLow": 3,
+          "tauHigh": 1,
+          "ratioNumerator": 3,
+          "ratioDenominator": 3,
+          "lowCount": 3,
+          "highCount": 1
+        },
+        {
+          "u": 5,
+          "v": 7,
+          "tauLow": 2,
+          "tauHigh": 1,
+          "ratioNumerator": 2,
+          "ratioDenominator": 2,
+          "lowCount": 2,
+          "highCount": 1
+        },
+        {
+          "u": 6,
+          "v": 7,
+          "tauLow": 2,
+          "tauHigh": 1,
+          "ratioNumerator": 2,
+          "ratioDenominator": 2,
+          "lowCount": 2,
+          "highCount": 1
+        },
+        {
+          "u": 7,
+          "v": 7,
+          "tauLow": 1,
+          "tauHigh": 1,
+          "ratioNumerator": 1,
+          "ratioDenominator": 1,
+          "lowCount": 1,
+          "highCount": 1
+        }
+      ]
+    }
+  ],
+  "large": [
+    {
+      "N": "10000",
+      "u": "100",
+      "v": "120",
+      "tauLow": "99",
+      "tauHigh": "83",
+      "high": "96",
+      "low": "116",
+      "capacity": "10099",
+      "ratio": 1.1717171717171717,
+      "lim": 1.1538461538461537,
+      "checkedConcreteGaps": 97
+    },
+    {
+      "N": "10000",
+      "u": "100",
+      "v": "141",
+      "tauLow": "99",
+      "tauHigh": "70",
+      "high": "85",
+      "low": "121",
+      "capacity": "10075",
+      "ratio": 1.2222222222222223,
+      "lim": 1.2070884342094,
+      "checkedConcreteGaps": 86
+    },
+    {
+      "N": "10000",
+      "u": "100",
+      "v": "150",
+      "tauLow": "99",
+      "tauHigh": "66",
+      "high": "80",
+      "low": "121",
+      "capacity": "10149",
+      "ratio": 1.2222222222222223,
+      "lim": 1.2,
+      "checkedConcreteGaps": 81
+    },
+    {
+      "N": "10000",
+      "u": "100",
+      "v": "200",
+      "tauLow": "99",
+      "tauHigh": "49",
+      "high": "50",
+      "low": "101",
+      "capacity": "10199",
+      "ratio": 1.0204081632653061,
+      "lim": 1,
+      "checkedConcreteGaps": 51
+    },
+    {
+      "N": "10000",
+      "u": "100",
+      "v": "240",
+      "tauLow": "99",
+      "tauHigh": "41",
+      "high": "46",
+      "low": "112",
+      "capacity": "10159",
+      "ratio": 1.1313131313131313,
+      "lim": 1.111111111111111,
+      "checkedConcreteGaps": 47
+    },
+    {
+      "N": "10000",
+      "u": "100",
+      "v": "350",
+      "tauLow": "99",
+      "tauHigh": "28",
+      "high": "30",
+      "low": "108",
+      "capacity": "10099",
+      "ratio": 1.0909090909090908,
+      "lim": 1.0769230769230769,
+      "checkedConcreteGaps": 31
+    },
+    {
+      "N": "1000000",
+      "u": "1000",
+      "v": "1200",
+      "tauLow": "999",
+      "tauHigh": "833",
+      "high": "961",
+      "low": "1154",
+      "capacity": "1000599",
+      "ratio": 1.155155155155155,
+      "lim": 1.1538461538461537,
+      "checkedConcreteGaps": 962
+    },
+    {
+      "N": "1000000",
+      "u": "1000",
+      "v": "1414",
+      "tauLow": "999",
+      "tauHigh": "707",
+      "high": "853",
+      "low": "1207",
+      "capacity": "1000555",
+      "ratio": 1.2082082082082082,
+      "lim": 1.207106734187243,
+      "checkedConcreteGaps": 854
+    },
+    {
+      "N": "1000000",
+      "u": "1000",
+      "v": "1500",
+      "tauLow": "999",
+      "tauHigh": "666",
+      "high": "800",
+      "low": "1201",
+      "capacity": "1001499",
+      "ratio": 1.2022022022022023,
+      "lim": 1.2,
+      "checkedConcreteGaps": 801
+    },
+    {
+      "N": "1000000",
+      "u": "1000",
+      "v": "2000",
+      "tauLow": "999",
+      "tauHigh": "499",
+      "high": "500",
+      "low": "1001",
+      "capacity": "1001999",
+      "ratio": 1.002004008016032,
+      "lim": 1,
+      "checkedConcreteGaps": 501
+    },
+    {
+      "N": "1000000",
+      "u": "1000",
+      "v": "2400",
+      "tauLow": "999",
+      "tauHigh": "416",
+      "high": "462",
+      "low": "1111",
+      "capacity": "1000399",
+      "ratio": 1.112112112112112,
+      "lim": 1.111111111111111,
+      "checkedConcreteGaps": 463
+    },
+    {
+      "N": "1000000",
+      "u": "1000",
+      "v": "3500",
+      "tauLow": "999",
+      "tauHigh": "285",
+      "high": "307",
+      "low": "1077",
+      "capacity": "1000999",
+      "ratio": 1.078078078078078,
+      "lim": 1.0769230769230769,
+      "checkedConcreteGaps": 308
+    },
+    {
+      "N": "1000000000",
+      "u": "31622",
+      "v": "37946",
+      "tauLow": "31623",
+      "tauHigh": "26353",
+      "high": "30407",
+      "low": "36489",
+      "capacity": "1000024343",
+      "ratio": 1.153875343895266,
+      "lim": 1.1538396043801826,
+      "checkedConcreteGaps": 30408
+    },
+    {
+      "N": "1000000000",
+      "u": "31622",
+      "v": "44720",
+      "tauLow": "31623",
+      "tauHigh": "22361",
+      "high": "26992",
+      "low": "38173",
+      "capacity": "1000021383",
+      "ratio": 1.2071277234923947,
+      "lim": 1.2071067811162117,
+      "checkedConcreteGaps": 26993
+    },
+    {
+      "N": "1000000000",
+      "u": "31622",
+      "v": "47433",
+      "tauLow": "31623",
+      "tauHigh": "21082",
+      "high": "25298",
+      "low": "37948",
+      "capacity": "1000014127",
+      "ratio": 1.200012649021282,
+      "lim": 1.2,
+      "checkedConcreteGaps": 25299
+    },
+    {
+      "N": "1000000000",
+      "u": "31622",
+      "v": "63244",
+      "tauLow": "31623",
+      "tauHigh": "15811",
+      "high": "15811",
+      "low": "31623",
+      "capacity": "1000014127",
+      "ratio": 1,
+      "lim": 1,
+      "checkedConcreteGaps": 15812
+    },
+    {
+      "N": "1000000000",
+      "u": "31622",
+      "v": "75892",
+      "tauLow": "31623",
+      "tauHigh": "13176",
+      "high": "14640",
+      "low": "35138",
+      "capacity": "1000034739",
+      "ratio": 1.1111532745153845,
+      "lim": 1.1111098093888891,
+      "checkedConcreteGaps": 14641
+    },
+    {
+      "N": "1000000000",
+      "u": "31622",
+      "v": "110677",
+      "tauLow": "31623",
+      "tauHigh": "9035",
+      "high": "9730",
+      "low": "34058",
+      "capacity": "1000077371",
+      "ratio": 1.0770009170540429,
+      "lim": 1.0769230769230769,
+      "checkedConcreteGaps": 9731
+    }
+  ]
+}
