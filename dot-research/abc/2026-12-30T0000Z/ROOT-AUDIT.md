@@ -1,0 +1,1 @@
+Root read physical weak-order and core-boundary proof and native Python replay all ten cases exited0, A306, B304, H1999/6, no C/global integer closure. Collect the data files in this same folder, and interface data.json from T2355Z renamed A2-balanced-shear-interface-data.json. All three parts pushed add-only.
