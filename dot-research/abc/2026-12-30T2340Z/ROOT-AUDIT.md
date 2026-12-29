@@ -1,0 +1,7 @@
+# Independent root audit
+
+In any ordinary metric, u misses v but reverse covered implies d(s,v)≤d(u,v)<d(s,u), hence asymmetric missing arcs decrease radius strictly and are acyclic. Conversely reverse topological strict source order r_i in (1,2); assign each unordered intersite distance 1, 2, or midpoint of source distances according to two-sided coverage, two-sided missing, or asymmetric missing. All nonzero distances in [1,2] ensure every triangle inequality incl source, and strict directed incidence exactly matches. Scaling by 2(N+1) gives integer metric. This is an arbitrary metric theorem, not fixed-dimensional Euclidean realization.
+
+If K>1, each candidate misses a target so its weight≤W−1. Sum over all N for even case. For odd N with no row receiving two misses, outdegree≥1/indegree≤1 forces permutation cycles all length≥2; cycles≥3 imply asymmetric directed cycle in metric, impossible, and odd total cannot be 2-cycles only. Thus a common missed-target pair gives combined weight≤W−1, yielding W≤(N−1)(W−1). Both give W≥2floor(N/2)/(2floor(N/2)−1). Existing actual rational S² sharp K=2 construction attains for all N, while abstract nonmetric 3-cycle W=3/2 refutes parity bound outside metrics. No K≥3 exact gap or fixed plane lower claim.
+
+Standalone Node complete JSON exact match: 59,808 order-compatible tables,594,948 pair distances,12,847,518 triangle checks,1,488,144 comparisons,40,628 no-universal including40,212 odd and nonmetric 3-cycle. No external priority claim.
