@@ -1,0 +1,5 @@
+# Independent root audit
+
+For a residual station S, subtract the P-nonservice and B-service inequalities: (v_B-v_P)·v_S > 2γ, while P→B gives ||v_B-v_P||<sqrt(2(1−γ)). Thus axial projection is strictly above h. Two such unit vectors have dot >2h²−1; three mutually neither vectors would violate the squared sum bound. At γ≥γ0 the resulting neither-pair radius ratio is below 1.22; any one-way service requires ratio 2γ+sqrt(1+4γ²)>2. Two incident neither edges or an intermediate-radius station would force a forbidden triple, proving matching and adjacency, including ties. The two-member top block covers lower blocks, not vice versa; the explicit 3D external shared descendant proves the reverse inclusion false. This is a scoped local statement in the reduced angular-margin bank, not an unrestricted A4 algorithm or a new global margin threshold.
+
+Ran the complete standalone Node replay and compared entire JSON output by Python equality; exact match for 15 induced banks and all 293 angular/original comparisons. Both the two-block 4D geometry and the external 3D example are literal rational geometries.
