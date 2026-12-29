@@ -1,0 +1,129 @@
+{
+  "centerVolumes": 5,
+  "minVolume": "1050912/3056473",
+  "referenceRanks": {
+    "values": 5,
+    "pureTangent": 6,
+    "mixedHermite": 7
+  },
+  "banks": [
+    {
+      "H": 20,
+      "triple": false,
+      "tAOverH": "1024/1",
+      "tBOverH": "1/2",
+      "mixedHeightOverHFloor1e6": "1499998",
+      "points": 9,
+      "volumeChecks": 36,
+      "anchorCopies": "280",
+      "meanFloor1e6": "1141536",
+      "jinfo": {
+        "ref": {
+          "refMinor0": "-12755347867666/2005905752361",
+          "refTangentMinor1": "-7083559215868/2005905752361"
+        },
+        "actualMinor0Floor1e6": "-6317008",
+        "actualMinor1Floor1e6": "-3502974"
+      },
+      "tests": 34,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 28,
+        "physicalRows": 36,
+        "margin": 306
+      }
+    },
+    {
+      "H": 40,
+      "triple": false,
+      "tAOverH": "1048576/1",
+      "tBOverH": "1/2",
+      "mixedHeightOverHFloor1e6": "1499999",
+      "points": 9,
+      "volumeChecks": 36,
+      "anchorCopies": "280",
+      "meanFloor1e6": "1141535",
+      "jinfo": {
+        "ref": {
+          "refMinor0": "-12755347867666/2005905752361",
+          "refTangentMinor1": "-7083559215868/2005905752361"
+        },
+        "actualMinor0Floor1e6": "-6358856",
+        "actualMinor1Floor1e6": "-3531325"
+      },
+      "tests": 34,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 28,
+        "physicalRows": 36,
+        "margin": 306
+      }
+    },
+    {
+      "H": 20,
+      "triple": true,
+      "tAOverH": "1024/1",
+      "tBOverH": "1/2",
+      "mixedHeightOverHFloor1e6": "1499998",
+      "points": 9,
+      "volumeChecks": 36,
+      "anchorCopies": "293",
+      "meanFloor1e6": "1141433",
+      "jinfo": {
+        "ref": {
+          "refDet": "-1/1"
+        },
+        "actualDetFloor1e6": "-999994",
+        "actualFirstDerivativeYFloor1e6": "-1193915",
+        "actualGradientFloor1e6": "0"
+      },
+      "tests": 33,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 297
+      }
+    },
+    {
+      "H": 40,
+      "triple": true,
+      "tAOverH": "1048576/1",
+      "tBOverH": "1/2",
+      "mixedHeightOverHFloor1e6": "1499999",
+      "points": 9,
+      "volumeChecks": 36,
+      "anchorCopies": "293",
+      "meanFloor1e6": "1141433",
+      "jinfo": {
+        "ref": {
+          "refDet": "-1/1"
+        },
+        "actualDetFloor1e6": "-1000000",
+        "actualFirstDerivativeYFloor1e6": "-1192794",
+        "actualGradientFloor1e6": "0"
+      },
+      "tests": 33,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 297
+      }
+    }
+  ],
+  "totals": {
+    "points": 36,
+    "volumeChecks": 144,
+    "tests": 134,
+    "cramer": 252,
+    "recon": 36,
+    "actualExactRows": 84,
+    "physicalRows": 108,
+    "margin": 1206
+  }
+}
