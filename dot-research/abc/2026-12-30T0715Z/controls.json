@@ -1,0 +1,401 @@
+{
+  "base": [
+    {
+      "G": [
+        "M",
+        "",
+        ""
+      ],
+      "vars": 44,
+      "clauses": 254,
+      "nodes": 4,
+      "surv": true,
+      "lim": false,
+      "model": {
+        "F": [
+          [
+            0,
+            1
+          ]
+        ],
+        "E": [
+          [
+            0,
+            1
+          ]
+        ],
+        "I": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "K": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "T": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "D": [],
+        "O": [
+          {
+            "p": 0,
+            "pair": [
+              3,
+              0
+            ]
+          },
+          {
+            "p": 3,
+            "pair": [
+              1,
+              2
+            ]
+          },
+          {
+            "p": 5,
+            "pair": [
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "G": [
+        "M",
+        "",
+        "",
+        ""
+      ],
+      "vars": 144,
+      "clauses": 913,
+      "nodes": 22,
+      "surv": true,
+      "lim": false,
+      "model": {
+        "F": [
+          [
+            0,
+            1
+          ]
+        ],
+        "E": [
+          [
+            0,
+            1
+          ]
+        ],
+        "I": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "K": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "T": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "D": [],
+        "O": [
+          {
+            "p": 0,
+            "pair": [
+              4,
+              0
+            ]
+          },
+          {
+            "p": 3,
+            "pair": [
+              1,
+              2
+            ]
+          },
+          {
+            "p": 5,
+            "pair": [
+              2,
+              3
+            ]
+          },
+          {
+            "p": 7,
+            "pair": [
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "query": [
+        "I",
+        2,
+        3,
+        -1
+      ],
+      "result": {
+        "G": [
+          "M",
+          "",
+          ""
+        ],
+        "vars": 44,
+        "clauses": 255,
+        "nodes": 7,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    },
+    {
+      "query": [
+        "K",
+        2,
+        0,
+        1
+      ],
+      "result": {
+        "G": [
+          "M",
+          "",
+          ""
+        ],
+        "vars": 44,
+        "clauses": 255,
+        "nodes": 1,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    },
+    {
+      "query": [
+        "K",
+        3,
+        1,
+        1
+      ],
+      "result": {
+        "G": [
+          "M",
+          "",
+          ""
+        ],
+        "vars": 44,
+        "clauses": 255,
+        "nodes": 1,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    },
+    {
+      "query": [
+        "K",
+        0,
+        2,
+        1
+      ],
+      "result": {
+        "G": [
+          "M",
+          "",
+          ""
+        ],
+        "vars": 44,
+        "clauses": 255,
+        "nodes": 1,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    },
+    {
+      "query": [
+        "K",
+        1,
+        2,
+        1
+      ],
+      "result": {
+        "G": [
+          "M",
+          "",
+          ""
+        ],
+        "vars": 44,
+        "clauses": 255,
+        "nodes": 1,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    },
+    {
+      "query": [
+        "I",
+        2,
+        3,
+        -1
+      ],
+      "result": {
+        "G": [
+          "M",
+          "",
+          "",
+          ""
+        ],
+        "vars": 144,
+        "clauses": 914,
+        "nodes": 35,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    },
+    {
+      "query": [
+        "K",
+        3,
+        1,
+        1
+      ],
+      "result": {
+        "G": [
+          "M",
+          "",
+          "",
+          ""
+        ],
+        "vars": 144,
+        "clauses": 914,
+        "nodes": 3,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    },
+    {
+      "query": [
+        "K",
+        4,
+        1,
+        1
+      ],
+      "result": {
+        "G": [
+          "M",
+          "",
+          "",
+          ""
+        ],
+        "vars": 144,
+        "clauses": 914,
+        "nodes": 3,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    },
+    {
+      "query": [
+        "K",
+        2,
+        3,
+        1
+      ],
+      "result": {
+        "G": [
+          "M",
+          "",
+          "",
+          ""
+        ],
+        "vars": 144,
+        "clauses": 914,
+        "nodes": 3,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    },
+    {
+      "query": [
+        "K",
+        4,
+        2,
+        1
+      ],
+      "result": {
+        "G": [
+          "M",
+          "",
+          "",
+          ""
+        ],
+        "vars": 144,
+        "clauses": 914,
+        "nodes": 3,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    }
+  ]
+}
