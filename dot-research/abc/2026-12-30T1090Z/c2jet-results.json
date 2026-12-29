@@ -1,0 +1,113 @@
+{
+  "control": {
+    "interpolationDeterminantAbs": "236544/21125",
+    "complexRootCoefficientChecks": 12,
+    "rankChecks": 7,
+    "minNonzeroJacobianMinorFloor1e6": "841846",
+    "referenceRows": [
+      [
+        "0/1",
+        "0/1",
+        "0/1",
+        "1/1",
+        "0/1",
+        "0/1",
+        "0/1"
+      ],
+      [
+        "774/1625",
+        "-1111/1625",
+        "492/1625",
+        "1962/1625",
+        "-18/125",
+        "0/1",
+        "-774/1625"
+      ],
+      [
+        "-243/1625",
+        "-48/1625",
+        "-419/1625",
+        "291/1625",
+        "26/125",
+        "0/1",
+        "243/1625"
+      ]
+    ]
+  },
+  "banks": [
+    {
+      "H": 20,
+      "uniqueLabels": 10,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 120,
+      "anchorCopies": "878516764",
+      "meanFloor1e6": "1142857",
+      "maxVolumeMinAltitude2OverS2Floor1e6": "554452",
+      "maxActualNearRatioSquaredFloor1e6": "0",
+      "tests": 32,
+      "checks": {
+        "cramer": 70,
+        "reconstruct": 10,
+        "anchorRefRows": 35,
+        "actualRows": 50,
+        "projectedRows": 50,
+        "compactRows": 50,
+        "projection": 10,
+        "physicalNear": 10,
+        "margin": 320
+      }
+    },
+    {
+      "H": 40,
+      "uniqueLabels": 10,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 120,
+      "anchorCopies": "943300185965936523",
+      "meanFloor1e6": "1142857",
+      "maxVolumeMinAltitude2OverS2Floor1e6": "554452",
+      "maxActualNearRatioSquaredFloor1e6": "0",
+      "tests": 32,
+      "checks": {
+        "cramer": 70,
+        "reconstruct": 10,
+        "anchorRefRows": 35,
+        "actualRows": 50,
+        "projectedRows": 50,
+        "compactRows": 50,
+        "projection": 10,
+        "physicalNear": 10,
+        "margin": 320
+      }
+    }
+  ],
+  "totals": {
+    "uniqueLabels": 20,
+    "volumeChecks": 240,
+    "tests": 64,
+    "cramer": 140,
+    "reconstruct": 20,
+    "anchorRefRows": 70,
+    "actualRows": 100,
+    "projectedRows": 100,
+    "compactRows": 100,
+    "projection": 20,
+    "physicalNear": 20,
+    "margin": 640
+  }
+}

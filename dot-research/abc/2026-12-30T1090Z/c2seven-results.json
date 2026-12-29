@@ -1,0 +1,189 @@
+{
+  "banks": [
+    {
+      "kind": "flat",
+      "H": 20,
+      "points": 9,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 36,
+      "tests": 27,
+      "actualMeanFloor1e6": "1072321",
+      "rhoSigmaOverGamma": "0/1",
+      "maxVolumeSimplexMinAltitudeSquaredOverGamma": null,
+      "minAltitudeSquaredOverGamma": null,
+      "checks": {
+        "cramer": 63,
+        "reconstruct": 9,
+        "slab": 9,
+        "simplexVolumeChecks": 21,
+        "maxVolumeBarycentric": 0,
+        "altitude": 0,
+        "lambda": 0,
+        "complementProduct": 0,
+        "complementDistance": 0,
+        "diameterRadius": 0,
+        "queryMargins": 243,
+        "roundedSigns": 243
+      }
+    },
+    {
+      "kind": "nearflat",
+      "H": 30,
+      "points": 9,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 36,
+      "tests": 27,
+      "actualMeanFloor1e6": "1072321",
+      "rhoSigmaOverGamma": "1/240",
+      "maxVolumeSimplexMinAltitudeSquaredOverGamma": "218004420522063680045880933600701846102851881559683873659361985928965381635454747826840988856739371273486179672629909155818920533396922908626303729211740021318233368557445945539789882449659445876803282698415701610460456880497213897088134807431667833733207458803993465838050325705195787463579497999156798727924009433198455050797596187725719690130620962163322299420698675122417348058110127531376043360256/20074099897803310239382452218104341094841334324808898672323656411416030854317010147444357155013154741125933647282087529225013070571891254257303563057818505497544006354202331091084246704873603087187642438458428073049562598860763841018736678658760167749041046724846029991090911646208159580258385454406984601595148700521231360535103598808612897995269903475533409464423564134689449629244531844771761938383311302897119346556932225",
+      "minAltitudeSquaredOverGamma": null,
+      "checks": {
+        "cramer": 63,
+        "reconstruct": 9,
+        "slab": 9,
+        "simplexVolumeChecks": 21,
+        "maxVolumeBarycentric": 35,
+        "altitude": 0,
+        "lambda": 0,
+        "complementProduct": 0,
+        "complementDistance": 0,
+        "diameterRadius": 0,
+        "queryMargins": 243,
+        "roundedSigns": 243
+      }
+    },
+    {
+      "kind": "simplex",
+      "H": 20,
+      "points": 9,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 36,
+      "tests": 30,
+      "actualMeanFloor1e6": "1000163",
+      "rhoSigmaOverGamma": "0/1",
+      "maxVolumeSimplexMinAltitudeSquaredOverGamma": "309485009821345068724781056/14809500681950722942304265",
+      "minAltitudeSquaredOverGamma": "4398046511104/2473917677569",
+      "checks": {
+        "cramer": 63,
+        "reconstruct": 9,
+        "slab": 0,
+        "simplexVolumeChecks": 21,
+        "maxVolumeBarycentric": 35,
+        "altitude": 5,
+        "lambda": 9,
+        "complementProduct": 9,
+        "complementDistance": 9,
+        "diameterRadius": 0,
+        "queryMargins": 270,
+        "roundedSigns": 0
+      }
+    },
+    {
+      "kind": "radius",
+      "H": 20,
+      "points": 9,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 36,
+      "tests": 20,
+      "actualMeanFloor1e6": "1000000",
+      "rhoSigmaOverGamma": "0/1",
+      "maxVolumeSimplexMinAltitudeSquaredOverGamma": "340282366920938463463374607431768211456/17903395057487326518412704540501047600736796409865",
+      "minAltitudeSquaredOverGamma": null,
+      "checks": {
+        "cramer": 63,
+        "reconstruct": 9,
+        "slab": 0,
+        "simplexVolumeChecks": 21,
+        "maxVolumeBarycentric": 35,
+        "altitude": 0,
+        "lambda": 0,
+        "complementProduct": 0,
+        "complementDistance": 0,
+        "diameterRadius": 9,
+        "queryMargins": 180,
+        "roundedSigns": 0
+      }
+    }
+  ],
+  "layerControls": [
+    {
+      "H": 10,
+      "J": 38,
+      "B0": 6,
+      "A": "1/4",
+      "lowLayers": 3,
+      "middleLayers": 2,
+      "tailLayers": 34,
+      "exactSumBoundFloor1e6": "3843749"
+    },
+    {
+      "H": 100,
+      "J": 308,
+      "B0": 9,
+      "A": "1/5",
+      "lowLayers": 3,
+      "middleLayers": 3,
+      "tailLayers": 303,
+      "exactSumBoundFloor1e6": "3606249"
+    },
+    {
+      "H": 1000,
+      "J": 3008,
+      "B0": 12,
+      "A": "1/5",
+      "lowLayers": 3,
+      "middleLayers": 3,
+      "tailLayers": 3003,
+      "exactSumBoundFloor1e6": "3665624"
+    }
+  ],
+  "totals": {
+    "points": 36,
+    "volumeChecks": 144,
+    "tests": 104,
+    "cramer": 252,
+    "reconstruct": 36,
+    "slab": 18,
+    "simplexVolumeChecks": 84,
+    "maxVolumeBarycentric": 105,
+    "altitude": 5,
+    "lambda": 9,
+    "complementProduct": 9,
+    "complementDistance": 9,
+    "diameterRadius": 9,
+    "queryMargins": 936,
+    "roundedSigns": 486
+  }
+}
