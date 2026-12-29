@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 264 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 265 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -284,7 +284,7 @@
 | 244 | [block_resampling_and_subword_recovery.py](block_resampling_and_subword_recovery.py) | 1979–1983　重抽的条件熵差、三方向消去、扰动项分组与短和的抽样重写 | [记录](全量复算.txt#L1494-L1498) |
 | 245 | [logarithmic_differentials_and_ordered_columns.py](logarithmic_differentials_and_ordered_columns.py) | 1984–1987　对数微分、物理偏导、替换行的估计与递增下标链 | [记录](全量复算.txt#L1500-L1504) |
 
-## 第 246 至 264 组
+## 第 246 至 265 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -307,3 +307,4 @@
 | 262 | [ordered_piece_cuts_and_rational_resets.py](ordered_piece_cuts_and_rational_resets.py) | 2052–2053　连续段的共同细分与删点，矩阵递推和相邻间距比的分段重置 | [记录](全量复算.txt#L1624-L1628) |
 | 263 | [dense_shifts_and_conditional_block_sums.py](dense_shifts_and_conditional_block_sums.py) | 2054–2056　整数近似周期、满平移率的分位构造、条件卷积与任意固定系数 | [记录](全量复算.txt#L1630-L1634) |
 | 264 | [four_position_moments_and_stability.py](four_position_moments_and_stability.py) | 2057–2059　四列的十五组矩界与近等号关系，单次和多次抽样的信息差 | [记录](全量复算.txt#L1636-L1653) |
+| 265 | [reused_alphabets_and_mixed_resampling.py](reused_alphabets_and_mixed_resampling.py) | 2060–2061　共用值集时的稠密计数、混合重抽和长度选择 | [记录](全量复算.txt#L1655-L1658) |

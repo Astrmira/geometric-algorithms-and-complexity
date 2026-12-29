@@ -6,6 +6,8 @@
 
 ## 1　一个给全部线性式共用的随机量
 
+[689](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#main) 与 [1710](1710_an_entropy_bound_for_the_opposite_translation_from_seven_pairs_of_sums.md#main) 分别在二倍锚点和反向差中使用了条件重抽。这里让各组重抽之和同时处理多组非负整数系数。[2061](2061_choosing_the_length_of_mixed_resampling_blocks_by_entropy_growth.md#main) 再把各类混合起来选择长度。
+
 设 $U,X$ 是有限支撑随机变量，$U$ 和 $T_i=T_i(X)$ 取值在同一交换群，$1\le i\le p$。只要求
 $$
                   H(U)=u\le k,\quad H(U+T_i)\le k,\quad
@@ -73,6 +75,8 @@ $$
 # Resampling in blocks after one reading bounds sums of dependent increments
 
 ## 1　One random variable for all the linear forms
+
+Conditional resampling appears in [689](689_an_entropy_bound_for_correlated_increments_on_the_same_anchor.md#english) for twice the anchor and in [1710](1710_an_entropy_bound_for_the_opposite_translation_from_seven_pairs_of_sums.md#english) for a reverse difference. Here the same sum handles several lists of nonnegative integer coefficients. [2061](2061_choosing_the_length_of_mixed_resampling_blocks_by_entropy_growth.md#english) mixes the types to select a length.
 
 Let $U,X$ have finite support. Take $U$ and $T_i=T_i(X)$ in the same abelian group, $1\le i\le p$. Assume only
 $$

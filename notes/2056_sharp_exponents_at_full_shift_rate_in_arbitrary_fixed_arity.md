@@ -6,6 +6,8 @@
 
 ## 1　四列
 
+[690](690_the_seven_fourths_exponent_for_four_translated_positions.md#main) 已得到固定正比例时的 $7/4$ 主幂。这里允许 $K/M$ 以次幂增长，并对任意固定整数系数给出两种精确主幂。共用取值集的常数倍结果见 [2060](2060_sharp_dense_shift_counts_with_reused_alphabets.md#main)，定量误差的进一步改进见 [2061](2061_choosing_the_length_of_mixed_resampling_blocks_by_entropy_growth.md#main)。
+
 沿用 [2054](2054_the_sharp_order_for_four_columns_with_few_extra_values.md#main) 的记号，取 $M\to\infty$。在所有满足
 $\log K/\log M\to1$ 的表中，
 $$
@@ -88,6 +90,8 @@ $c\ne0$ 时令 $0\le t<\lfloor M/d\rfloor$，$c=0$ 时只取 $t=0$。各原位�
 # Sharp exponents at full shift rate and the value nine quarters for four positions
 
 ## 1　Four positions
+
+[690](690_the_seven_fourths_exponent_for_four_translated_positions.md#english) already gives the exponent $7/4$ for fixed positive ratios. Here $K/M$ may grow at a subpower rate, and we determine both exponents for arbitrary fixed integer coefficients. See [2060](2060_sharp_dense_shift_counts_with_reused_alphabets.md#english) for constant factors with reused alphabets and [2061](2061_choosing_the_length_of_mixed_resampling_blocks_by_entropy_growth.md#english) for a smaller error.
 
 Use the notation of [2054](2054_the_sharp_order_for_four_columns_with_few_extra_values.md#english) with $M\to\infty$. For every sequence of tables satisfying $\log K/\log M\to1$,
 $$
