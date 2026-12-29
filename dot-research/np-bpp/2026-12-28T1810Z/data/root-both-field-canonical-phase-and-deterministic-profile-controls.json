@@ -1,0 +1,224 @@
+{
+  "schur": {
+    "tests": 120,
+    "policies": 11370,
+    "fullNormChecks": 240,
+    "rankAtomChecks": 6416,
+    "rankAtomDomainChecks": 696684,
+    "maxCut2": 5,
+    "maxCut3": 5,
+    "localChecks": 66
+  },
+  "completion": {
+    "tests": 10,
+    "policies": 138,
+    "ambientChecks": 1736,
+    "termPairs": 4356,
+    "completionCases": 20,
+    "maxCut2": 1,
+    "maxCut3": 1,
+    "largeLowRank": [
+      {
+        "p": 2,
+        "n": 128,
+        "originalRank": 86,
+        "greedyCut": 3,
+        "completionRank": 9
+      },
+      {
+        "p": 2,
+        "n": 256,
+        "originalRank": 176,
+        "greedyCut": 3,
+        "completionRank": 13
+      },
+      {
+        "p": 3,
+        "n": 128,
+        "originalRank": 105,
+        "greedyCut": 3,
+        "completionRank": 12
+      },
+      {
+        "p": 3,
+        "n": 256,
+        "originalRank": 216,
+        "greedyCut": 3,
+        "completionRank": 12
+      }
+    ],
+    "controls": [
+      {
+        "a": 1,
+        "b": 2,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          2,
+          5
+        ],
+        "termCounts": [
+          4,
+          243
+        ]
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          3,
+          4
+        ],
+        "termCounts": [
+          8,
+          81
+        ]
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          3,
+          3
+        ],
+        "termCounts": [
+          8,
+          27
+        ]
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          4,
+          4
+        ],
+        "termCounts": [
+          16,
+          81
+        ]
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          2,
+          4
+        ],
+        "termCounts": [
+          4,
+          81
+        ]
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          2,
+          2
+        ],
+        "termCounts": [
+          4,
+          9
+        ]
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          2,
+          3
+        ],
+        "termCounts": [
+          4,
+          27
+        ]
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          2,
+          4
+        ],
+        "termCounts": [
+          4,
+          81
+        ]
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          2,
+          3
+        ],
+        "termCounts": [
+          4,
+          27
+        ]
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "cuts": [
+          1,
+          1
+        ],
+        "completed": [
+          2,
+          4
+        ],
+        "termCounts": [
+          4,
+          81
+        ]
+      }
+    ]
+  },
+  "threshold": {
+    "tests": 48,
+    "policies": 6197,
+    "profileCount": 864,
+    "fourierChecks": 864,
+    "positive": 790,
+    "negative": 74,
+    "ceChecks": 4071,
+    "actualGood": 790,
+    "noiseTests": 11143
+  }
+}
