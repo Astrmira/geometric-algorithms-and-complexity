@@ -1,0 +1,164 @@
+{
+  "comb": {
+    "labels": 18,
+    "candidates": 12005,
+    "distinctTraces": 760,
+    "combResults": [
+      {
+        "levels": [
+          -2,
+          -2
+        ],
+        "traces": 30,
+        "restrictions": 58,
+        "exactChecks": 188,
+        "edgeTotal": 188,
+        "maxEdges": 9
+      },
+      {
+        "levels": [
+          -2,
+          0
+        ],
+        "traces": 331,
+        "restrictions": 72,
+        "exactChecks": 777,
+        "edgeTotal": 777,
+        "maxEdges": 19
+      },
+      {
+        "levels": [
+          -2,
+          2
+        ],
+        "traces": 212,
+        "restrictions": 73,
+        "exactChecks": 604,
+        "edgeTotal": 604,
+        "maxEdges": 17
+      },
+      {
+        "levels": [
+          0,
+          0
+        ],
+        "traces": 47,
+        "restrictions": 68,
+        "exactChecks": 285,
+        "edgeTotal": 285,
+        "maxEdges": 11
+      },
+      {
+        "levels": [
+          0,
+          2
+        ],
+        "traces": 331,
+        "restrictions": 73,
+        "exactChecks": 739,
+        "edgeTotal": 739,
+        "maxEdges": 22
+      },
+      {
+        "levels": [
+          2,
+          2
+        ],
+        "traces": 30,
+        "restrictions": 67,
+        "exactChecks": 171,
+        "edgeTotal": 171,
+        "maxEdges": 9
+      }
+    ],
+    "criticalLevels": [
+      {
+        "z": -3,
+        "hitKeys": [
+          -4,
+          -3
+        ]
+      },
+      {
+        "z": -2,
+        "hitKeys": [
+          -4,
+          -3
+        ]
+      },
+      {
+        "z": -1,
+        "hitKeys": [
+          -4,
+          -3,
+          -2,
+          1
+        ]
+      },
+      {
+        "z": 1,
+        "hitKeys": [
+          -4,
+          -3,
+          -2,
+          0,
+          1
+        ]
+      },
+      {
+        "z": 2,
+        "hitKeys": [
+          -4,
+          -3,
+          -2,
+          0,
+          1
+        ]
+      },
+      {
+        "z": 3,
+        "hitKeys": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "sampling": {
+    "labels": 9,
+    "traces": 145,
+    "L": 5,
+    "witnessPairs": 36,
+    "eventChecks": 1392,
+    "probChecks": 36
+  },
+  "physical": [
+    {
+      "exp": 16,
+      "E": 4,
+      "labels": 26,
+      "candidateQueries": 405,
+      "nontrivial": 393,
+      "distinctTraces": 228,
+      "physChecks": 10530,
+      "exactPairChecks": 600,
+      "edgeTotal": 600
+    },
+    {
+      "exp": 22,
+      "E": 16,
+      "labels": 26,
+      "candidateQueries": 405,
+      "nontrivial": 393,
+      "distinctTraces": 166,
+      "physChecks": 10530,
+      "exactPairChecks": 471,
+      "edgeTotal": 471
+    }
+  ]
+}
