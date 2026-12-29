@@ -1,0 +1,1 @@
+Root reviewed colored matching small-neighborhood union bound, exact Γ identity, dispersed repair and prescribed alternating path sharpness. Independent V8 replay literal same,414 sets/50221 components, affine N816 genuine girth14/1632 BFS/816 specified path changes. Fixed epsilon, tiny theta and asymptotically large N; local slope tends to1 only, pure given-set geometry.
