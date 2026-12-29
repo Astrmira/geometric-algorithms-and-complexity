@@ -1,0 +1,3 @@
+# Independent root review
+
+Checked constant-degree Hermite trace identity for repeated and complex roots, tensor sign recovery, Thom root ordering and pairwise sweep including hidden maximum ties; rational-coefficient perturbation keeps tail degree equations and strict finite switches. Opened primary Basu survey arXiv:1409.1534, Theorems 2.16–17 verify singly exponential sign sampling/count. Thus coefficient-only n^{O(n)} arithmetic enumeration/decision is valid for the strict all-active free-time word problem; no bit-time bound, forbidden-list classification or rational switch coordinates asserted. Python replay matched 17,291 Hermite queries, 410 root unions, 120 independent Sturm comparisons, 29 complete envelopes.
