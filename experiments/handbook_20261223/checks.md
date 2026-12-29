@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 260 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 262 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -284,7 +284,7 @@
 | 244 | [block_resampling_and_subword_recovery.py](block_resampling_and_subword_recovery.py) | 1979–1983　重抽的条件熵差、三方向消去、扰动项分组与短和的抽样重写 | [记录](全量复算.txt#L1494-L1498) |
 | 245 | [logarithmic_differentials_and_ordered_columns.py](logarithmic_differentials_and_ordered_columns.py) | 1984–1987　对数微分、物理偏导、替换行的估计与递增下标链 | [记录](全量复算.txt#L1500-L1504) |
 
-## 第 246 至 260 组
+## 第 246 至 262 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -303,3 +303,5 @@
 | 258 | [five_parallel_lines_and_paired_microclone_trees.py](five_parallel_lines_and_paired_microclone_trees.py) | 2036–2038　有限域投影颜色、一维差图、五线覆盖与成对仿射插值 | [记录](全量复算.txt#L1588-L1593) |
 | 259 | [cramer_seeds_lagrange_isolation_and_tail_manifold.py](cramer_seeds_lagrange_isolation_and_tail_manifold.py) | 2039–2044　交点、四圈、粘合反例、全表传播与局部权重的平方和 | [记录](全量复算.txt#L1595-L1601) |
 | 260 | [rank_four_triple_interpolation_and_color_covers.py](rank_four_triple_interpolation_and_color_covers.py) | 2045–2047　两种枢轴的三列插值、稀疏整数多项式与两份覆盖的共同标号 | [记录](全量复算.txt#L1603-L1615) |
+| 261 | [local_groups_transversals_and_two_sided_growth.py](local_groups_transversals_and_two_sided_growth.py) | 2048–2051　行内分组的覆盖、整数割线、双向迭代和单参数消元 | [记录](全量复算.txt#L1617-L1622) |
+| 262 | [ordered_piece_cuts_and_rational_resets.py](ordered_piece_cuts_and_rational_resets.py) | 2052–2053　连续段的共同细分与删点，矩阵递推和相邻间距比的分段重置 | [记录](全量复算.txt#L1624-L1628) |

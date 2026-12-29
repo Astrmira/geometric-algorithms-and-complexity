@@ -188,7 +188,9 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "five_dimensional_rapid_chains_and_polar_reduction",
          "five_parallel_lines_and_paired_microclone_trees",
          "cramer_seeds_lagrange_isolation_and_tail_manifold",
-         "rank_four_triple_interpolation_and_color_covers")
+         "rank_four_triple_interpolation_and_color_covers",
+         "local_groups_transversals_and_two_sided_growth",
+         "ordered_piece_cuts_and_rational_resets")
 
 
 def main():
