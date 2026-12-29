@@ -1,0 +1,1 @@
+Root checked new shared-site rank statement distinct from T2030Z feasibility threshold/T2140Z near-critical N-1 examples, reviewed cut-norm proof and PSD boundary argument, independently generated 1269 rational controls /1418648 strict ordered signs /2350 exact null checks. Fixed narrow spread, distinct radii only. Not general minimum dimension.
