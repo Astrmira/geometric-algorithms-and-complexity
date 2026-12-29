@@ -1,0 +1,13 @@
+python3 c4-global-affine-robust-strong-net-phase-replay.py
+
+primal 0 4 sites 64 label_ellipses 64 strict_robust_signs 4096
+dual 0 4 finite_witnesses 256 input_ellipses 28 strict_robust_signs 7168
+primal 1/2 4 sites 64 label_ellipses 64 strict_robust_signs 4096
+dual 1/2 4 finite_witnesses 256 input_ellipses 28 strict_robust_signs 7168
+primal 4/5 4 sites 64 label_ellipses 64 strict_robust_signs 4096
+dual 4/5 4 finite_witnesses 256 input_ellipses 28 strict_robust_signs 7168
+rectangle_cover 1/10 templates 811 exact_inner_grid_tests 7955
+rectangle_cover 1/2 templates 251 exact_inner_grid_tests 7955
+rectangle_cover 9/10 templates 11 exact_inner_grid_tests 7955
+All actual robust ellipse incidences and rectangle-cover tests passed.
+exit 0
