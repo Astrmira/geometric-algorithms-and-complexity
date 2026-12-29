@@ -1,0 +1,3 @@
+# Independent audit
+
+Reviewed the scalar strict inequality for every gamma below (sqrt(97)-5)/12, existence of c,z with strict slack, all genuine directed comparison signs under finite positive radius ratios, and nondeletion by geometric dominance. The four-site construction gives greedy cost 3 versus LP=integer cost 2, regardless of the bottom tie. The above-threshold theorem T1805 supplies success including equality. The independent Node replay of the rational 0.4039 control exited 0 and exact JSON matched the supplied complete result. This closes the universal threshold of the stated dominance-reduced radial greedy algorithm only; the optimal directed LP integrality threshold remains between 1/3 and the displayed root.
