@@ -1,0 +1,15 @@
+python3 c4-affine-global-approximate-chain-width-phase-replay.py
+
+lambda 3/2 delta 1/100000000 incomparable_samples 31 all_gaps 30
+lambda 5/4 delta 1/200000000 incomparable_samples 41 all_gaps 40
+lambda 9/8 delta 1/400000000 incomparable_samples 51 all_gaps 50
+lambda 1 delta 1/100000000 incomparable_samples 31 all_gaps 30
+lambda 2/3 delta 1/100000000 incomparable_samples 31 all_gaps 30
+lambda 5/6 delta 1/200000000 incomparable_samples 41 all_gaps 40
+lambda 0 delta 1/100000000 incomparable_samples 31 all_gaps 30
+lambda1 retained_scale 3/4 far_gap_obstruction True
+lambda1 retained_scale 5/7 far_gap_obstruction True
+lambda1 retained_scale 7/10 far_gap_obstruction False
+lambda1 retained_scale 2/3 far_gap_obstruction False
+All exact full-slope small-clearance and lambda=1 phase controls passed.
+exit 0
