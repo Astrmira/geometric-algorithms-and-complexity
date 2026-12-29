@@ -1,0 +1,3 @@
+# C2 height-only Radon network and exact mean-height budget
+
+Farkas exact trace criterion by matching retained base convex combinations, support ≤5; generic parabolic base circuits 2v3 with ≥3 switches. Signed orientation graph and signed-load LP dual with affine residual invariant. Exact finite physical witnesses show n12 ratio2 mean≤0.8966998042 and n8 ratio1.875 mean≤0.3623609096, chosen banks globally orientation optimal, not global across coordinate stocks. Signed chain exact budget but not hard hitting family. General first moment endpoint open. Root independently reviewed proof and ran the three exact fast replay scripts. Search outputs included; no root rerun of slow heuristic search, not used to certify general statements.
