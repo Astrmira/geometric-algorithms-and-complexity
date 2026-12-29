@@ -201,7 +201,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "paired_cuts_slope_only_and_real_units",
          "sum_preserving_exchanges_and_direction_compression",
          "boxes_binary_depth_and_hyperbolic_orbits",
-         "local_counts_and_four_projection_chords")
+         "local_counts_and_four_projection_chords",
+         "ordered_rank_cuts_and_signed_brackets")
 
 
 def main():

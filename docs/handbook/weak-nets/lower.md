@@ -33,6 +33,10 @@
 
 ## 多层时刻表与位数预算
 
+**时刻任意稀疏的四指标投影。** 令 $L=\log_2(2R),\ X=\log_2 L$。在四份全表键沿行单调、弦高满足速度的三乘一除比较时，[2085](../../../notes/2085_four_projection_packing_for_arbitrary_real_gaps_by_rank_cuts.md#main) 对深度装填和实际横截分别给出 $O(RL^4X^4)$ 和 $O(RL^5X^5)$。无须共同方向或时刻间距比。[2086](../../../notes/2086_the_logarithmic_power_of_packing_on_quadratic_four_index_projections.md#lower) 检查 [2022](../../../notes/2022_unbalanced_slot_compensation_and_period_three_uniqueness_for_planar_lower_bounds.md#main) 的稀疏构造确在这一模型内，故深度装填的 $\log R$ 主幂恰为四。一般平面凸集的上界仍未由此改进。
+
+证明用 [2083](../../../notes/2083_shared_separators_and_many_rank_cuts_opposite_a_gap.md#main) 的行内秩分割。若一侧在指定距离内没有切口，多数项的另一侧便有多种切口可用。给每项四口各取一个读数，[2084](../../../notes/2084_two_choices_of_denominator_in_four_signed_rank_lists.md#main) 允许将分母夹在两个分子之间，也允许它只在这两个分子的外侧有选择。内弦和外弦于是给出可相加的深度保证。
+
 **四次对数在哪种情况下达到紧阶。** 若弦高由三份速度相乘再除以一份速度给出，所有速度来自四份全表坐标，且每行的实数时刻足够分散，[2081](../../../notes/2081_two_local_counts_for_product_chord_heights_without_shared_directions.md#main) 用两个邻域的人数限制每个坐标上的可能跨度。[2082](../../../notes/2082_sharp_packing_with_four_projections_and_spread_real_times.md#main) 证明深度装填费用的最优量级为 $R\log^4(2R)/(\log\log(4R))^3$。允许每一行用不同方向，点距比至多行长的固定幂就够，还可有部分聚集。实际横截集上界多一个对数。多层稀疏时刻可能逃出条件。
 
 **没有共同表也没有分散假设时。** [2078](../../../notes/2078_charging_reciprocal_mass_in_coordinate_boxes_up_to_three_projections.md#main) 用两端张成的坐标盒的质量倒数计费，至多三坐标有对数界，四坐标有反例。[2079](../../../notes/2079_simultaneous_speed_bins_by_binary_splitting_and_fractional_covers.md#main) 把没有共同尺度的项逐级二分。若每个方向有不交的至少 $2^p$ 项的行覆盖固定比例的点，[2080](../../../notes/2080_dyadic_ratio_transitions_and_reflection_orbits_on_a_hyperbola.md#main) 对两份投影速度比给出 $O(N^{1/p}\log^2(2N))$ 个二进档。双曲线的反射轨道达到 $N^{1/p}$ 主幂，并且配对交换率可以很低。

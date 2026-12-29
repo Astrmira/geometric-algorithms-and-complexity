@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 273 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 274 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -284,7 +284,7 @@
 | 244 | [block_resampling_and_subword_recovery.py](block_resampling_and_subword_recovery.py) | 1979–1983　重抽的条件熵差、三方向消去、扰动项分组与短和的抽样重写 | [记录](全量复算.txt#L1494-L1498) |
 | 245 | [logarithmic_differentials_and_ordered_columns.py](logarithmic_differentials_and_ordered_columns.py) | 1984–1987　对数微分、物理偏导、替换行的估计与递增下标链 | [记录](全量复算.txt#L1500-L1504) |
 
-## 第 246 至 273 组
+## 第 246 至 274 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -316,3 +316,4 @@
 | 271 | [sum_preserving_exchanges_and_direction_compression.py](sum_preserving_exchanges_and_direction_compression.py) | 2075–2077　后验次序与带符号表示、两批和的条件熵、任意缺项的配对交换 | [记录](全量复算.txt#L1683-L1686) |
 | 272 | [boxes_binary_depth_and_hyperbolic_orbits.py](boxes_binary_depth_and_hyperbolic_orbits.py) | 2078–2080　端点分组、共同尺度的两半树、双曲线轨道和配对交换 | [记录](全量复算.txt#L1688-L1691) |
 | 273 | [local_counts_and_four_projection_chords.py](local_counts_and_four_projection_chords.py) | 2081–2082　局部人数增长、四份投影的弦高与二进深度记录 | [记录](全量复算.txt#L1693-L1696) |
+| 274 | [ordered_rank_cuts_and_signed_brackets.py](ordered_rank_cuts_and_signed_brackets.py) | 2083–2086　单侧切口数量、分母两端、任意实数间距下的内外弦和二次投影 | [记录](全量复算.txt#L1698-L1702) |
