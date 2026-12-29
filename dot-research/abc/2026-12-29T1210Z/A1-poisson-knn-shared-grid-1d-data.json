@@ -1,0 +1,273 @@
+{
+  "phaseAreaChecks": 242,
+  "phasePolygons": 1194,
+  "exactSmallGapConstants": {
+    "sameIntegral": "1/4",
+    "oppositeIntegral": "1/3",
+    "average": "7/24",
+    "lambdaCoefficient": "7/12",
+    "iidScalarCoefficient": "11/24",
+    "ratio": "14/11"
+  },
+  "bulkPhaseChecks": 92,
+  "oscillationExamples": [
+    [
+      {
+        "a": "2/5",
+        "m": 2,
+        "tau": "1",
+        "loss": "1/20",
+        "slope": "1/8"
+      },
+      {
+        "a": "1/2",
+        "m": 2,
+        "tau": "1/2",
+        "loss": "1/8",
+        "slope": "1/4"
+      }
+    ],
+    [
+      {
+        "a": "2/11",
+        "m": 5,
+        "tau": "1",
+        "loss": "1/44",
+        "slope": "1/8"
+      },
+      {
+        "a": "1/5",
+        "m": 5,
+        "tau": "1/2",
+        "loss": "1/20",
+        "slope": "1/4"
+      }
+    ],
+    [
+      {
+        "a": "2/21",
+        "m": 10,
+        "tau": "1",
+        "loss": "1/84",
+        "slope": "1/8"
+      },
+      {
+        "a": "1/10",
+        "m": 10,
+        "tau": "1/2",
+        "loss": "1/40",
+        "slope": "1/4"
+      }
+    ],
+    [
+      {
+        "a": "2/101",
+        "m": 50,
+        "tau": "1",
+        "loss": "1/404",
+        "slope": "1/8"
+      },
+      {
+        "a": "1/50",
+        "m": 50,
+        "tau": "1/2",
+        "loss": "1/200",
+        "slope": "1/4"
+      }
+    ],
+    [
+      {
+        "a": "2/201",
+        "m": 100,
+        "tau": "1",
+        "loss": "1/804",
+        "slope": "1/8"
+      },
+      {
+        "a": "1/100",
+        "m": 100,
+        "tau": "1/2",
+        "loss": "1/400",
+        "slope": "1/4"
+      }
+    ],
+    [
+      {
+        "a": "2/1001",
+        "m": 500,
+        "tau": "1",
+        "loss": "1/4004",
+        "slope": "1/8"
+      },
+      {
+        "a": "1/500",
+        "m": 500,
+        "tau": "1/2",
+        "loss": "1/2000",
+        "slope": "1/4"
+      }
+    ]
+  ],
+  "simulation": [
+    {
+      "k": 1,
+      "h": 0.02,
+      "trials": 3000,
+      "probability": 0.005333333333333333,
+      "probabilityDivH": 0.26666666666666666,
+      "meanD": 0.005333333333333333,
+      "meanDivH": 0.26666666666666666,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 1,
+      "h": 0.05,
+      "trials": 3000,
+      "probability": 0.013666666666666667,
+      "probabilityDivH": 0.2733333333333333,
+      "meanD": 0.013666666666666667,
+      "meanDivH": 0.2733333333333333,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 1,
+      "h": 0.1,
+      "trials": 3000,
+      "probability": 0.025,
+      "probabilityDivH": 0.25,
+      "meanD": 0.025,
+      "meanDivH": 0.25,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 1,
+      "h": 0.2,
+      "trials": 3000,
+      "probability": 0.051666666666666666,
+      "probabilityDivH": 0.2583333333333333,
+      "meanD": 0.051666666666666666,
+      "meanDivH": 0.2583333333333333,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 4,
+      "h": 0.02,
+      "trials": 3000,
+      "probability": 0.0033333333333333335,
+      "probabilityDivH": 0.16666666666666669,
+      "meanD": 0.0033333333333333335,
+      "meanDivH": 0.16666666666666669,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 4,
+      "h": 0.05,
+      "trials": 3000,
+      "probability": 0.017666666666666667,
+      "probabilityDivH": 0.35333333333333333,
+      "meanD": 0.017666666666666667,
+      "meanDivH": 0.35333333333333333,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 4,
+      "h": 0.1,
+      "trials": 3000,
+      "probability": 0.025333333333333333,
+      "probabilityDivH": 0.2533333333333333,
+      "meanD": 0.025333333333333333,
+      "meanDivH": 0.2533333333333333,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 4,
+      "h": 0.2,
+      "trials": 3000,
+      "probability": 0.055,
+      "probabilityDivH": 0.27499999999999997,
+      "meanD": 0.055,
+      "meanDivH": 0.27499999999999997,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 16,
+      "h": 0.02,
+      "trials": 3000,
+      "probability": 0.006333333333333333,
+      "probabilityDivH": 0.31666666666666665,
+      "meanD": 0.006333333333333333,
+      "meanDivH": 0.31666666666666665,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 16,
+      "h": 0.05,
+      "trials": 3000,
+      "probability": 0.013666666666666667,
+      "probabilityDivH": 0.2733333333333333,
+      "meanD": 0.013666666666666667,
+      "meanDivH": 0.2733333333333333,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 16,
+      "h": 0.1,
+      "trials": 3000,
+      "probability": 0.028,
+      "probabilityDivH": 0.27999999999999997,
+      "meanD": 0.028,
+      "meanDivH": 0.27999999999999997,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 16,
+      "h": 0.2,
+      "trials": 3000,
+      "probability": 0.058333333333333334,
+      "probabilityDivH": 0.29166666666666663,
+      "meanD": 0.058333333333333334,
+      "meanDivH": 0.29166666666666663,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 64,
+      "h": 0.02,
+      "trials": 3000,
+      "probability": 0.004666666666666667,
+      "probabilityDivH": 0.23333333333333334,
+      "meanD": 0.004666666666666667,
+      "meanDivH": 0.23333333333333334,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 64,
+      "h": 0.05,
+      "trials": 3000,
+      "probability": 0.014333333333333333,
+      "probabilityDivH": 0.2866666666666666,
+      "meanD": 0.014333333333333333,
+      "meanDivH": 0.2866666666666666,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 64,
+      "h": 0.1,
+      "trials": 3000,
+      "probability": 0.02666666666666667,
+      "probabilityDivH": 0.26666666666666666,
+      "meanD": 0.02666666666666667,
+      "meanDivH": 0.26666666666666666,
+      "theoryInfinitesimal": 0.2916666666666667
+    },
+    {
+      "k": 64,
+      "h": 0.2,
+      "trials": 3000,
+      "probability": 0.051,
+      "probabilityDivH": 0.25499999999999995,
+      "meanD": 0.051333333333333335,
+      "meanDivH": 0.25666666666666665,
+      "theoryInfinitesimal": 0.2916666666666667
+    }
+  ]
+}
