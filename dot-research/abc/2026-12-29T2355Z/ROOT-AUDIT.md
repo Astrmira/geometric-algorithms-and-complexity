@@ -1,0 +1,1 @@
+Root read physical perturbation, matched reflection and finite support completeness. Native Python exact replay exit0, 12 balanced banks and all 8 same-marking interfaces value36, 507 supported rows, 2007 local/10600 exterior candidates, 8968 capacities. No global same-count or integer closure; C/core and physical gluing still open.
