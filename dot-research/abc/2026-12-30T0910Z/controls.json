@@ -1,0 +1,169 @@
+{
+  "certificate": {
+    "delta": "200000",
+    "active": 23,
+    "stats": {
+      "pair": 1,
+      "plucker": 617
+    },
+    "nodes": 5103,
+    "pruned": 1408,
+    "leaves": 1848,
+    "trace": {
+      "hist": {
+        "13": 2,
+        "14": 3,
+        "15": 13,
+        "16": 20,
+        "17": 44,
+        "18": 51,
+        "19": 89,
+        "20": 88,
+        "21": 140,
+        "22": 187,
+        "23": 241,
+        "24": 316,
+        "25": 275,
+        "26": 222,
+        "27": 118,
+        "28": 39
+      },
+      "best": 13,
+      "fixedTriples": 199,
+      "residualFives": 37,
+      "affected": 83
+    }
+  },
+  "taylor": {
+    "directions": 5,
+    "determinants": 185640,
+    "polynomialCoefficients": 185640,
+    "gradientChecks": 30940,
+    "remainderChecks": 247520
+  },
+  "lowerBoxes": [
+    {
+      "delta": "10000",
+      "active": 8,
+      "affected": 34,
+      "fixedTriples": 203,
+      "residualFives": 28,
+      "bad": 57,
+      "pair": {
+        "pairs": 28,
+        "signCases": 112,
+        "cancellationRatios": 214,
+        "certifiedBad": 57
+      },
+      "remainingAfterPair": 0,
+      "plucker": null
+    },
+    {
+      "delta": "30000",
+      "active": 15,
+      "affected": 55,
+      "fixedTriples": 200,
+      "residualFives": 33,
+      "bad": 7025,
+      "pair": {
+        "pairs": 105,
+        "signCases": 420,
+        "cancellationRatios": 1041,
+        "certifiedBad": 6973
+      },
+      "remainingAfterPair": 52,
+      "plucker": {
+        "relations": 9004,
+        "excluded": 52,
+        "used": 7
+      }
+    }
+  ],
+  "wideBoxes": [
+    {
+      "D": 100000,
+      "active": 21,
+      "pair": 62,
+      "plRelations": 11480,
+      "reduced": 104,
+      "nodes": 3523,
+      "pruned": 932,
+      "leaves": 1296,
+      "best": 13,
+      "bad": []
+    },
+    {
+      "D": 200000,
+      "active": 23,
+      "pair": 6,
+      "plRelations": 12271,
+      "reduced": 618,
+      "nodes": 5103,
+      "pruned": 1408,
+      "leaves": 1848,
+      "best": 13,
+      "bad": []
+    },
+    {
+      "D": 300000,
+      "active": 27,
+      "pair": 3,
+      "plRelations": 14604,
+      "reduced": 801,
+      "nodes": 35525,
+      "pruned": 3782,
+      "leaves": 15872,
+      "best": 12,
+      "bad": [
+        {
+          "m": 52494287,
+          "h": 12
+        },
+        {
+          "m": 52625359,
+          "h": 12
+        }
+      ]
+    },
+    {
+      "D": 400000,
+      "active": 28,
+      "pair": 3,
+      "plRelations": 15259,
+      "reduced": 801,
+      "nodes": 67269,
+      "pruned": 3782,
+      "leaves": 31744,
+      "best": 12,
+      "bad": [
+        {
+          "m": 104988571,
+          "h": 12
+        },
+        {
+          "m": 105250715,
+          "h": 12
+        },
+        {
+          "m": 104988575,
+          "h": 12
+        },
+        {
+          "m": 105250719,
+          "h": 12
+        }
+      ]
+    }
+  ],
+  "tight250000": {
+    "D": 250000,
+    "active": 25,
+    "leaves": 5952,
+    "bad": [
+      {
+        "m": 13172687,
+        "h": 12
+      }
+    ]
+  }
+}
