@@ -1,0 +1,115 @@
+{
+  "checks": {
+    "banks": 4,
+    "restrictions": 40,
+    "vertexCandidates": 222416,
+    "activeChecks": 889616,
+    "robustMasks": 7926,
+    "shallowMasks": 2195,
+    "shallowPairs": 1198,
+    "parallelPairs": 1234,
+    "nonparallelPairs": 2694,
+    "zeroKeyPairs": 460,
+    "zeroCPairs": 4,
+    "positiveCurvaturePairs": 1450,
+    "negativeCurvaturePairs": 780,
+    "deepEligibility": 4460,
+    "marginCrossChecks": 1748,
+    "intervalDistanceChecks": 2230,
+    "binParamChecks": 2230,
+    "physicalWitnesses": 410,
+    "actualSphere": 4468,
+    "actualMargin": 4468,
+    "normal": 410,
+    "largeEligibilityPairs": 8241,
+    "bothNegativePairs": 398,
+    "positiveQ": 2218,
+    "equalQ": 998,
+    "unboundedComponents": 4444,
+    "oppositeSidePairs": 944,
+    "negativeQ": 2138,
+    "bothPositivePairs": 888,
+    "zeroQ": 104,
+    "directWitnesses": 27,
+    "directPairs": 33,
+    "finiteComponents": 16,
+    "duplicateKeyHits": 4,
+    "zeroKeyDuplicateGroups": 2,
+    "shortIntervalCharges": 504
+  },
+  "stocks": [
+    {
+      "bank": 0,
+      "g": 2,
+      "slopes": [
+        -2,
+        1
+      ],
+      "mean": 0.4230769230769231,
+      "restrictions": 10,
+      "robustMasks": 1580,
+      "shallowPairs": 274
+    },
+    {
+      "bank": 1,
+      "g": 3,
+      "slopes": [
+        1,
+        -3,
+        0
+      ],
+      "mean": 0.4230769230769231,
+      "restrictions": 10,
+      "robustMasks": 2120,
+      "shallowPairs": 309
+    },
+    {
+      "bank": 2,
+      "g": 2,
+      "slopes": [
+        -2,
+        1
+      ],
+      "mean": 0.4230769230769231,
+      "restrictions": 10,
+      "robustMasks": 2028,
+      "shallowPairs": 303
+    },
+    {
+      "bank": 3,
+      "g": 3,
+      "slopes": [
+        1,
+        -3,
+        0
+      ],
+      "mean": 0.4230769230769231,
+      "restrictions": 10,
+      "robustMasks": 2198,
+      "shallowPairs": 312
+    }
+  ],
+  "large": [
+    {
+      "bank": 0,
+      "labels": 180,
+      "candidates": 5093,
+      "maxCharge": 41,
+      "minLenExp": 0
+    },
+    {
+      "bank": 1,
+      "labels": 180,
+      "candidates": 1412,
+      "maxCharge": 8,
+      "minLenExp": -82
+    },
+    {
+      "bank": 2,
+      "labels": 180,
+      "candidates": 1736,
+      "maxCharge": 10,
+      "minLenExp": -85
+    }
+  ]
+}
