@@ -1,0 +1,118 @@
+{
+  "checks": {
+    "physical": 40,
+    "hit": 202,
+    "expanded": 5002,
+    "shiftFar": 808,
+    "shiftElementary": 4194,
+    "intervalPair": 5941,
+    "overlap": 378,
+    "inversion": 378,
+    "contained": 378,
+    "rankMoves": 202,
+    "footrule": 464,
+    "residual": 4
+  },
+  "stocks": [
+    {
+      "name": "linear isolated intervals",
+      "n": 20,
+      "blocks": 20,
+      "blockSize": 1,
+      "overlapDepth": 1,
+      "expandedDepth": 1,
+      "edges": 0,
+      "inversions": 0,
+      "footrule": 0,
+      "buckets": [
+        {
+          "rankBuckets": 20,
+          "off": 0
+        },
+        {
+          "rankBuckets": 20,
+          "off": 0
+        },
+        {
+          "rankBuckets": 20,
+          "off": 0
+        }
+      ]
+    },
+    {
+      "name": "linear nested blocks",
+      "n": 72,
+      "blocks": 18,
+      "blockSize": 4,
+      "overlapDepth": 4,
+      "expandedDepth": 4,
+      "edges": 108,
+      "inversions": 108,
+      "footrule": 144,
+      "buckets": [
+        {
+          "rankBuckets": 18,
+          "off": 0
+        },
+        {
+          "rankBuckets": 36,
+          "off": 72
+        },
+        {
+          "rankBuckets": 54,
+          "off": 72
+        }
+      ]
+    },
+    {
+      "name": "linear nested larger blocks",
+      "n": 70,
+      "blocks": 10,
+      "blockSize": 7,
+      "overlapDepth": 7,
+      "expandedDepth": 7,
+      "edges": 210,
+      "inversions": 210,
+      "footrule": 240,
+      "buckets": [
+        {
+          "rankBuckets": 10,
+          "off": 0
+        },
+        {
+          "rankBuckets": 20,
+          "off": 60
+        },
+        {
+          "rankBuckets": 30,
+          "off": 60
+        }
+      ]
+    },
+    {
+      "name": "true circle-cylinder ball nested blocks",
+      "n": 40,
+      "blocks": 10,
+      "blockSize": 4,
+      "overlapDepth": 4,
+      "expandedDepth": 4,
+      "edges": 60,
+      "inversions": 60,
+      "footrule": 80,
+      "buckets": [
+        {
+          "rankBuckets": 10,
+          "off": 0
+        },
+        {
+          "rankBuckets": 20,
+          "off": 40
+        },
+        {
+          "rankBuckets": 30,
+          "off": 40
+        }
+      ]
+    }
+  ]
+}

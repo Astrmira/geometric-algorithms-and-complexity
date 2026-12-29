@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "tiePairs": 2926,
+    "tieInv": 1268,
+    "cellMonotone": 1275,
+    "queryCells": 2669,
+    "partialRemoved": 1189,
+    "pairs": 2850,
+    "privateBefore": 2493,
+    "privateAfter": 2305,
+    "removedMarks": 13423,
+    "commonMarks": 31090,
+    "domainChecks": 31090,
+    "robustBefore": 3908,
+    "disjointPairs": 609
+  },
+  "stock": {
+    "labels": 364,
+    "rankGrid": 26,
+    "blockSize": 14,
+    "chainCells": 51,
+    "queries": 76,
+    "maxBefore": 13,
+    "maxAfter": 3,
+    "removedBoundaryExample": {
+      "a": "random",
+      "b": "random",
+      "before": 13,
+      "after": 1,
+      "removedRows": [
+        13,
+        15
+      ],
+      "removedA": 12,
+      "removedB": 21,
+      "marksA": 78,
+      "marksB": 161
+    }
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "order": {
+    "checks": {
+      "tiePairs": 2926,
+      "tieInv": 1268,
+      "cellMonotone": 1275,
+      "queryCells": 2669,
+      "partialRemoved": 1189,
+      "pairs": 2850,
+      "privateBefore": 2337,
+      "privateAfter": 2305,
+      "removedMarks": 13423,
+      "commonMarks": 31090,
+      "domainChecks": 31090,
+      "robustBefore": 3908,
+      "disjointPairs": 609
+    },
+    "stock": {
+      "labels": 364,
+      "rankGrid": 26,
+      "blockSize": 14,
+      "chainCells": 51,
+      "queries": 76,
+      "maxBefore": 3,
+      "maxAfter": 3,
+      "removedBoundaryExample": {
+        "a": "random",
+        "b": "random",
+        "before": 2,
+        "after": 0,
+        "removedRows": [
+          8,
+          13
+        ],
+        "removedA": 27,
+        "removedB": 21,
+        "marksA": 164,
+        "marksB": 77
+      }
+    }
+  },
+  "oneEndpoint": {
+    "checks": {
+      "literal": 10880,
+      "trace": 10880,
+      "near": 134,
+      "intervalDisjoint": 130,
+      "levels": 134
+    },
+    "stocks": [
+      {
+        "L": 7,
+        "N": 128,
+        "prefix": 85,
+        "B": 2,
+        "hit": 6,
+        "levels": 3,
+        "maxLevelShare": 0.3333333333333333,
+        "levelProfile": [
+          {
+            "depth": 1,
+            "marks": 2,
+            "remaining": 4
+          },
+          {
+            "depth": 3,
+            "marks": 2,
+            "remaining": 2
+          },
+          {
+            "depth": 5,
+            "marks": 2,
+            "remaining": 0
+          }
+        ],
+        "rootOverlapDepth": 1
+      },
+      {
+        "L": 9,
+        "N": 512,
+        "prefix": 341,
+        "B": 4,
+        "hit": 16,
+        "levels": 4,
+        "maxLevelShare": 0.25,
+        "levelProfile": [
+          {
+            "depth": 1,
+            "marks": 4,
+            "remaining": 12
+          },
+          {
+            "depth": 3,
+            "marks": 4,
+            "remaining": 8
+          },
+          {
+            "depth": 5,
+            "marks": 4,
+            "remaining": 4
+          },
+          {
+            "depth": 7,
+            "marks": 4,
+            "remaining": 0
+          }
+        ],
+        "rootOverlapDepth": 1
+      },
+      {
+        "L": 11,
+        "N": 2048,
+        "prefix": 1365,
+        "B": 8,
+        "hit": 32,
+        "levels": 4,
+        "maxLevelShare": 0.25,
+        "levelProfile": [
+          {
+            "depth": 1,
+            "marks": 8,
+            "remaining": 24
+          },
+          {
+            "depth": 3,
+            "marks": 8,
+            "remaining": 16
+          },
+          {
+            "depth": 5,
+            "marks": 8,
+            "remaining": 8
+          },
+          {
+            "depth": 7,
+            "marks": 8,
+            "remaining": 0
+          }
+        ],
+        "rootOverlapDepth": 1
+      },
+      {
+        "L": 13,
+        "N": 8192,
+        "prefix": 5461,
+        "B": 16,
+        "hit": 80,
+        "levels": 5,
+        "maxLevelShare": 0.2,
+        "levelProfile": [
+          {
+            "depth": 1,
+            "marks": 16,
+            "remaining": 64
+          },
+          {
+            "depth": 3,
+            "marks": 16,
+            "remaining": 48
+          },
+          {
+            "depth": 5,
+            "marks": 16,
+            "remaining": 32
+          },
+          {
+            "depth": 7,
+            "marks": 16,
+            "remaining": 16
+          },
+          {
+            "depth": 9,
+            "marks": 16,
+            "remaining": 0
+          }
+        ],
+        "rootOverlapDepth": 1
+      }
+    ]
+  },
+  "twoEndpoint": {
+    "checks": {
+      "literal": 5376,
+      "trace": 5376,
+      "near": 50,
+      "intervalDisjoint": 47,
+      "axialDepth": 50,
+      "angularDepth": 50,
+      "jointDepth": 50,
+      "strictRanks": 5376,
+      "physicalOutside": 3585
+    },
+    "stocks": [
+      {
+        "L": 8,
+        "N": 256,
+        "prefixX": 85,
+        "suffixY": 170,
+        "B": 2,
+        "hit": 6,
+        "depthPairs": [
+          [
+            "2/7",
+            2
+          ],
+          [
+            "4/5",
+            2
+          ],
+          [
+            "6/3",
+            2
+          ]
+        ],
+        "jointLevels": [
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            2
+          ]
+        ],
+        "maxPairShare": 0.3333333333333333,
+        "maxJointShare": 0.3333333333333333
+      },
+      {
+        "L": 10,
+        "N": 1024,
+        "prefixX": 341,
+        "suffixY": 682,
+        "B": 4,
+        "hit": 12,
+        "depthPairs": [
+          [
+            "2/7",
+            4
+          ],
+          [
+            "4/5",
+            4
+          ],
+          [
+            "6/3",
+            4
+          ]
+        ],
+        "jointLevels": [
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        "maxPairShare": 0.3333333333333333,
+        "maxJointShare": 0.3333333333333333
+      },
+      {
+        "L": 12,
+        "N": 4096,
+        "prefixX": 1365,
+        "suffixY": 2730,
+        "B": 8,
+        "hit": 32,
+        "depthPairs": [
+          [
+            "2/9",
+            8
+          ],
+          [
+            "4/7",
+            8
+          ],
+          [
+            "6/5",
+            8
+          ],
+          [
+            "8/3",
+            8
+          ]
+        ],
+        "jointLevels": [
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            8
+          ]
+        ],
+        "maxPairShare": 0.25,
+        "maxJointShare": 0.25
+      }
+    ]
+  }
+}
