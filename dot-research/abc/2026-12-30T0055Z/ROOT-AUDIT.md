@@ -1,0 +1,1 @@
+Root read full coverage of canonical word records, common-tail extreme requirement, matched rank sequencing and two-threshold cubic necessary automaton. Native Node exit0, 830001 prefixes /514524 words /3806912 mark records /186522 pairs /5184 grid survivors all rejected. Does not rule out nonextreme tail or inactive-label cases, nor improve general Mpair(6) upper7.

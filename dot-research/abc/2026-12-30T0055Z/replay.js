@@ -1,0 +1,110 @@
+
+function cubicGrid(W,V,MO,MN,n){
+ const P=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)P.push([i,j])
+ const eo=new Map(),en=new Map();
+ for(let k=0;k<MO.length;k++){eo.set(MO[k],4*k);en.set(MN[k],4*k+1);eo.set(MO[k]+1,4*k+2);en.set(MN[k]+1,4*k+3)}
+ const state=[];for(let c=0;c<5;c++)for(let d=-1;d<=1;d++)for(let r=0;r<=2;r++)if(d!==0||r===0)state.push([c,d,r]);
+ const idx=new Map(state.map((s,i)=>[s.join(','),i])),tr=Array.from({length:32},()=>Array(state.length).fill(0n)),cache=Array.from({length:32},()=>new Map());
+ let init=0n;for(let c=0;c<5;c++)init|=1n<<BigInt(idx.get([c,0,0].join(',')));
+ for(let M=1;M<32;M++)for(let i=0;i<state.length;i++){
+     let [a,d,r]=state[i];for(let c=0;c<5;c++)if(M>>c&1){let nd=Math.sign(c-a),nr=r;if(nd===0)nd=d;else if(d&&d!==nd)nr++;if(nr<=2)tr[M][i]|=1n<<BigInt(idx.get([c,nd,nr].join(',')))}
+ }
+ function update(M,S){
+    if(!M||!S)return 0n;let z=cache[M].get(S);if(z!==undefined)return z;z=0n;
+    for(let i=0;i<state.length;i++)if(S>>BigInt(i)&1n)z|=tr[M][i];cache[M].set(S,z);return z;
+ }
+ function allowed(O,N,os=false,ns=false){
+    return P.map(([i,j])=>{let M=31;for(let a of O){if(a===i)M&=os?1:3;else if(a===j)M&=os?28:30}for(let b of N){if(b===i)M&=ns?7:15;else if(b===j)M&=ns?16:24}return M})
+ }
+ function apply(A,S){let z=[];for(let i=0;i<P.length;i++){let t=update(A[i],S[i]);if(!t)return null;z.push(t)}return z}
+ let seen=new Set(),visited=0,rejected=0,path=[];
+ function strict(z,i,M){return M.includes(i)||i===0||i===z.length-1||z[i-1]!==z[i+1]}
+ function stateAllowed(i,j){let a=strict(W,i,MO)&&strict(V,j,MN),os=a,ns=a;for(let k=0;k<MO.length;k++){if(i===MO[k]&&j===MN[k]-1)os=true;if(i===MO[k]+1&&j===MN[k])ns=true}return allowed([W[i]],[V[j]],os,ns)}
+ function dfs(i,j,S,k){
+    visited++;let key=i+','+j+':'+S.join(',');if(seen.has(key))return false;seen.add(key);
+    if(i===W.length-1&&j===V.length-1){if(k!==4*MO.length)throw Error('missing marks');return true}
+    for(let [a,b] of [[1,0],[0,1],[1,1]]){
+       let u=i+a,v=j+b;if(u>=W.length||v>=V.length||V[v]>W[u])continue;
+       let E=[];if(a&&eo.has(u))E.push(eo.get(u));if(b&&en.has(v))E.push(en.get(v));if(E.length>1||E.length&&E[0]!==k)continue;
+       let O=a?[W[i],W[u]]:[W[i]],N=b?[V[j],V[v]]:[V[j]];
+       let T=apply(allowed(O,N),S);if(!T){rejected++;continue}
+       T=apply(stateAllowed(u,v),T);if(!T){rejected++;continue}
+       path.push([u,v]);if(dfs(u,v,T,k+E.length))return true;path.pop()
+    }return false
+ }
+ let S=apply(stateAllowed(0,0),P.map(()=>init)),ok=!!S&&dfs(0,0,S,0);
+ return {ok,visited,rejected,states:seen.size,path:ok?path:null}
+}
+
+
+function search(n,m,Lmax){
+ const full=(1<<n)-1,W=[],memo=new Map(),groups=new Map(),cache=new Map();
+ let visits=0,words=0,markRecords=0,cyclePrunes=0,stored=0,pairTests=0,autoReject=0,found=null;
+ function standard(a){let b=a.slice().sort((x,y)=>x-y);return a.map(x=>b.indexOf(x))}
+ function move(a,i){let x=a[i];return a.slice(0,i).concat(a.slice(i+1).filter(y=>y>x),[x])}
+ function maxmore(sv,u){let a=standard(sv),key=u+":"+a.join(',');if(memo.has(key))return memo.get(key);let best=0;if(u)best=1+maxmore(a.concat(a.length),u-1);for(let i=0;i<a.length-1;i++)best=Math.max(best,1+maxmore(move(a,i),u));memo.set(key,best);return best}
+ function addEdge(R,x,y){if(x===y||(R[y]>>x&1))return null;if(R[x]>>y&1)return R;let T=R.slice(),d=R[y]|(1<<y);for(let j=0;j<n;j++)if(j===x||(R[j]>>x&1))T[j]|=d;return T}
+ function orders(R,left,right){
+    let key=R.join(',')+':'+left+':'+right,old=cache.get(key);if(old)return old
+    let pred=new Int16Array(n);for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(R[a]>>b&1)pred[b]|=1<<a;
+    let ans=[],rank=new Int8Array(n);
+    function dfs(done,pos){
+       if(pos===n){ans.push(Array.from(rank));return}
+       for(let a=0;a<n;a++)if(!(done>>a&1)&&!(pred[a]&~done)&&((pos===0)===(a===left))&&((pos===n-1)===(a===right))){
+          rank[a]=pos;dfs(done|(1<<a),pos+1)
+       }
+    }
+    dfs(0,0);cache.set(key,ans);return ans;
+ }
+ function forbidden(x,y){
+    for(let k=0;k<m;k++){let i=x.pos[k],j=y.pos[k],A=x.w[i],B=x.w[i-1];if(y.w[j-1]!==B||y.w[j+1]!==B)continue;
+       let seq=[B,A,B],r=0;for(let t=0;t<i;t++)if(x.w[t]===seq[r])r++;if(r===3)return true
+    }return false
+ }
+ function flip(z){return {w:z.w.slice().reverse(),pos:z.pos.map(i=>z.w.length-1-i).reverse()}}
+ function grid(o,q){
+    const W=o.w,V=q.w;function ok(i,j){return V[j]<=W[i]}
+    function reach(a,b,c,d){if(c<a||d<b||!ok(a,b)||!ok(c,d))return false;const R=Array.from({length:c-a+1},()=>new Uint8Array(d-b+1));R[0][0]=1;for(let i=a;i<=c;i++)for(let j=b;j<=d;j++){if(i===a&&j===b)continue;if(!ok(i,j))continue;R[i-a][j-b]=(i>a&&R[i-a-1][j-b])||(j>b&&R[i-a][j-b-1])||(i>a&&j>b&&R[i-a-1][j-b-1])?1:0}return !!R[c-a][d-b]}
+    let a=0,b=0;
+    for(let t=0;t<m;t++){let i=o.pos[t],j=q.pos[t],good=false;if(!t)good=reach(a,b,i,j-1);else for(let r=a;r<i;r++)if(reach(a,b,r,b+1)&&reach(r,b+1,i,j-1)){good=true;break}if(!good||!ok(i,j)||!ok(i+1,j))return false;a=i+1;b=j}
+    return reach(a,b,W.length-1,V.length-1)
+ }
+ function emit(side,R,marks){
+    markRecords++;
+    for(let rank of orders(R,W[0],W.at(-1))){
+       let w=W.map(a=>rank[a]),pattern=marks.map(i=>w[i]).join(','),key=w.join(',')+':'+marks.join(',');
+       let g=groups.get(pattern);if(!g){g=[new Map(),new Map()];groups.set(pattern,g)}
+       if(g[side].has(key))continue;let rec={w,pos:marks.slice()};
+       for(let z of g[1-side].values()){
+          pairTests++;let o=side===0?rec:z,q=side===1?rec:z;
+          if(forbidden(o,q)||forbidden(flip(q),flip(o)))continue;
+          if(grid(o,q)){if(!cubicGrid(o.w,q.w,o.pos,q.pos,n).ok){autoReject++;continue}found={pattern,old:o,new:q};return}
+       }
+       g[side].set(key,rec);stored++;
+    }
+ }
+ function marks(side,pos,R,M){
+    if(found)return;if(M.length===m){emit(side,R,M);return}
+    for(let i=pos;i<W.length-1;i++){
+       if(W.length-1-i<2*(m-M.length)-1)break;
+       let a=W[i];if(a===W[0]||a===W.at(-1))continue;let b=side===0?W[i+1]:W[i-1],T=addEdge(R,side===0?a:b,side===0?b:a);
+       if(!T){cyclePrunes++;continue}
+       M.push(i);marks(side,i+2,T,M);M.pop();if(found)return;
+    }
+ }
+ function dfs(sv,used){
+    if(found)return;visits++;if(W.length+maxmore(sv,n-used)<2*m+1)return;
+    // Explore long leaves first, then current prefixes. Need all n labels for a useful module (if fewer no improvement).
+    if(W.length<Lmax){
+       let z=[];for(let i=0;i<sv.length-1;i++)z.push([sv[i],move(sv,i),used]);if(used<n)z.push([used,sv.concat(used),used+1]);
+       z.sort((a,b)=>maxmore(b[1],n-b[2])-maxmore(a[1],n-a[2]));
+       for(let [a,x,u] of z){W.push(a);dfs(x,u);W.pop();if(found)return}
+    }
+    if(used===n&&W.length>=2*m+1&&W[0]!==W.at(-1)){
+       words++;for(let side=0;side<2;side++){marks(side,1,new Int16Array(n),[]);if(found)return}
+    }
+ }
+ if(maxmore([],n)!==Lmax)throw Error('lambda mismatch');dfs([],0)
+ return {n,m,visits,words,markRecords,cyclePrunes,stored,pairTests,autoReject,groups:groups.size,cache:cache.size,found}
+}
+for(const a of [[6,7,22]]){let z=search(...a);console.log(JSON.stringify(z));if(z.found)break}

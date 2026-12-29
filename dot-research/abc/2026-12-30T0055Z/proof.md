@@ -1,0 +1,16 @@
+# C7: six-label/seven-pair amplification module with two extreme tail offsets is excluded
+
+For the conditional finite-module amplification lemma, a six-label/seven-pair module would yield an asymptotic coefficient 8/5. This note eliminates one important natural subclass: both encoded words use all six original labels, their left tail is the same label in both, their right tail the same other label, and the left tail offset is strictly largest while the right tail offset is strictly smallest. No assumption of small offsets, rationality, or simple switches is needed for this exclusion.
+
+Use the exact weak-tie DS3 encoding, strict tail equality and marked endpoint order from c7-pair-two-word-cut and c7-four-label-pair-root. The abstract maximum λ3(6)=22. Enumerate every canonical DS3 word of length at most22 using all six labels, and every seven-subset of nonadjacent internal positions. Neither extreme offset label can own a mark (old right successor must have smaller offset; new left predecessor larger). Thus discard markings of either tail label. For each side separately accumulate the necessary directed inequalities by transitive closure and prune cycles. Enumerate all topological total orders with left tail at largest offset rank0 and right tail at smallest offset rank5. Map the entire word to those absolute ranks. Group records by ordered sequence of marked ranks. This covers every pair of compatible actual module words; no relative renaming is omitted.
+
+For each old/new record pair of matching marked-rank sequences, apply:
+1. the direct old entered-after-B,A,B / new B-bracketed root-order exclusion and its reflected old/new counterpart (c7-four-label-pair-root);
+2. the ordinal grid reachability test with pointwise new offset≥old offset, strict marked endpoint ordering and disjoint spans;
+3. the two-threshold cubic category automata of c7-two-threshold-grid (including the justified strict sample refinement, since both words use all six labels).
+
+All these are necessary conditions for a genuine module. The survivor-permutation DFS uses the exact recurrence from monograph 04-counts.tex; its suffix maximum prunes prefixes that cannot reach the necessary length 15. It explores longer continuations first only as an optimization, without removing any viable prefix.
+
+The complete native replay gives 830,001 visited prefixes, 514,524 long six-letter words, 3,806,912 marking records, 497,994 transitive-cycle prunes, 798,542 distinct ranked single-side records, 5,254 marked rank sequences, and 186,522 compatible-sequence old/new record pair tests. Of these, 5,184 survive the preceding root-order and ordinal-grid tests but all are rejected by the two-threshold cubic automata. There is no surviving candidate. This is a finite nonexistence result for the specified subclass.
+
+It is not a proof that M_pair(6)≤6: modules with some label unused in one encoded word, different tails, or same tails that are not the two extreme offsets are not covered. In particular the relaxed residue condition of the amplification lemma motivates searching same-tail positive-drop modules without the extremum requirement. Nor is it a proof that the known asymptotic coefficient 3/2 is optimal.
