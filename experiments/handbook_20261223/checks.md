@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 211 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 253 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -244,8 +244,55 @@
 | 209 | [complex_flags_and_radial_constants.py](complex_flags_and_radial_constants.py) | 1836–1839　复三角形和换元行列式、径向积分与等号、交比换基、共轭变量评价矩阵 | [记录](全量复算.txt#L1298-L1301) |
 | 210 | [weighted_stops_and_flag_tests.py](weighted_stops_and_flag_tests.py) | 1840–1841　有序展开的权矩阵恒等式、轴向三阶中心矩、点线两端交换子检验的系数 | [记录](全量复算.txt#L1303-L1306) |
 
-## 第 211 至 211 组
+## 第 211 至 245 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
 | 211 | [quadratic_variance_and_mixed_slots.py](quadratic_variance_and_mixed_slots.py) | 1842–1844　高斯参考式、符号模型方差、二三位置混合展开与大特征值辅助方程 | [记录](全量复算.txt#L1308-L1311) |
+| 212 | [local_incidence_and_frame_lifts.py](local_incidence_and_frame_lifts.py) | 1845–1848　剩余平面、点线首次位移与同线点对的乘积公式 | [记录](全量复算.txt#L1313-L1316) |
+| 213 | [veronese_and_hessian_costs.py](veronese_and_hessian_costs.py) | 1849–1852　逐层秩亏、Hessian 结式的换基与二元根的聚集 | [记录](全量复算.txt#L1318-L1321) |
+| 214 | [balanced_cuts_and_exact_fits.py](balanced_cuts_and_exact_fits.py) | 1851–1854　线球数的幂次比较、两次平衡切分和弓高误差 | [记录](全量复算.txt#L1323-L1326) |
+| 215 | [flag_information_checks.py](flag_information_checks.py) | 1855–1858　后验增益、两种附加问题的相对熵与逐步传播 | [记录](全量复算.txt#L1328-L1330) |
+| 216 | [real_flag_frames_and_entropy.py](real_flag_frames_and_entropy.py) | 1859–1863　实球面变分、平衡矩阵漂移、方向误差与联合熵指数 | [记录](全量复算.txt#L1332-L1334) |
+| 217 | [complex_projection_and_frame_checks.py](complex_projection_and_frame_checks.py) | 1864–1867　复投影的碰撞幂次、星上计数、单纯形积分与实复标架伸缩 | [记录](全量复算.txt#L1336-L1339) |
+| 218 | [paired_fourth_moments_and_exact_drawings.py](paired_fourth_moments_and_exact_drawings.py) | 1868–1872　四阶亏损的平方和、三次矩权重、增长递推及共轭标架 | [记录](全量复算.txt#L1341-L1344) |
+| 219 | [complex_curves_jets_and_nested_cuts.py](complex_curves_jets_and_nested_cuts.py) | 1873–1878　曲线求值、切向消失阶、重因子、共轭格点与多层生成 | [记录](全量复算.txt#L1346-L1352) |
+| 220 | [grid_products_orders_and_local_generation.py](grid_products_orders_and_local_generation.py) | 1879–1882　多轴次数、单轴归一、名次排列与生成后的外部变换 | [记录](全量复算.txt#L1354-L1358) |
+| 221 | [alternating_degrees_and_arithmetic_matrices.py](alternating_degrees_and_arithmetic_matrices.py) | 1883–1886　交错增长、原始行列式、不交换矩阵与共同分母 | [记录](全量复算.txt#L1360-L1364) |
+| 222 | [paired_strips_and_frequency_bands.py](paired_strips_and_frequency_bands.py) | 1887–1889　成对窄带、斜率频率换元与首个最大尺度 | [记录](全量复算.txt#L1366-L1370) |
+| 223 | [transverse_line_matrices_and_real_frames.py](transverse_line_matrices_and_real_frames.py) | 1890–1892　线副本矩阵、横向配对、复标架及不平衡指数 | [记录](全量复算.txt#L1372-L1375) |
+| 224 | [long_rows_covers_and_local_real_readouts.py](long_rows_covers_and_local_real_readouts.py) | 1893–1895　覆盖间剩余点、重复组交点、截次秩与共同误差 | [记录](全量复算.txt#L1377-L1379) |
+| 225 | [short_relations_and_projective_parameters.py](short_relations_and_projective_parameters.py) | 1896–1898　整数核消元、近重根、交比与逆射影分式 | [记录](全量复算.txt#L1381-L1383) |
+| 226 | [angular_blocks_and_six_step_walks.py](angular_blocks_and_six_step_walks.py) | 1899–1901　斜率分块、同格压缩、六步闭游走与固定轮数的精度预算 | [记录](全量复算.txt#L1385-L1388) |
+| 227 | [paired_three_step_paths_and_algebraic_readouts.py](paired_three_step_paths_and_algebraic_readouts.py) | 1902–1906　双路径、对偶换元、共同末行、符号类与有限输出消元 | [记录](全量复算.txt#L1390-L1393) |
+| 228 | [first_differences_and_block_decoding.py](first_differences_and_block_decoding.py) | 1907–1910　首次分开、任意特征重根、分块解码、实数首项与两套错开网格 | [记录](全量复算.txt#L1395-L1399) |
+| 229 | [projection_growth_and_stopped_readouts.py](projection_growth_and_stopped_readouts.py) | 1911–1915　前缀投影、删除已截止端点、平方根次数紧例、行相位和频率 | [记录](全量复算.txt#L1401-L1405) |
+| 230 | [thin_cells_terminal_projections_and_path_information.py](thin_cells_terminal_projections_and_path_information.py) | 1916–1920　细长格、拆点谱投影、删边后的候选和联合消息的截断信息量 | [记录](全量复算.txt#L1407-L1410) |
+| 231 | [projected_velocities_and_slopes_on_stopped_rows.py](projected_velocities_and_slopes_on_stopped_rows.py) | 1921–1925　投影参数求导、跨段斜率、伸缩因子的逐轮乘法和横向分档合并 | [记录](全量复算.txt#L1412-L1416) |
+| 232 | [layer_readings_interpolation_masks_and_address_sampling.py](layer_readings_interpolation_masks_and_address_sampling.py) | 1926–1932　整数和与体积、部分指定的树、弦高恢复、保留地址和轮数 | [记录](全量复算.txt#L1418-L1421) |
+| 233 | [grouped_closures_and_coordinate_assignments.py](grouped_closures_and_coordinate_assignments.py) | 1933–1938　组对重数、格点合并、参数组门槛及小树的整数雅可比秩 | [记录](全量复算.txt#L1423-L1428) |
+| 234 | [contact_derivatives_and_closed_walk_sums.py](contact_derivatives_and_closed_walk_sums.py) | 1939–1943　双向三阶微分、梯度、三点反解、有向面积和整数相位矩 | [记录](全量复算.txt#L1430-L1435) |
+| 235 | [charts_projection_and_joint_walk_readings.py](charts_projection_and_joint_walk_readings.py) | 1944–1947　小梯度值、条件化、自由坐标、逐列取向与多段求和 | [记录](全量复算.txt#L1437-L1442) |
+| 236 | [boxes_and_short_flag_tests.py](boxes_and_short_flag_tests.py) | 1948–1950　两侧度数、窄格计数、层间扩张与逐行插值 | [记录](全量复算.txt#L1444-L1447) |
+| 237 | [reversible_marks_and_changing_polynomial_weights.py](reversible_marks_and_changing_polynomial_weights.py) | 1951–1955　两点反解、混合偏导、三步传递和逐旗多项式 | [记录](全量复算.txt#L1449-L1453) |
+| 238 | [inverse_branches_seven_steps_and_polygon_coordinates.py](inverse_branches_seven_steps_and_polygon_coordinates.py) | 1956–1959　逆分支、匹配、两端抽样和闭路有理坐标 | [记录](全量复算.txt#L1455-L1459) |
+| 239 | [polygon_jacobian_certificates.py](polygon_jacobian_certificates.py) | 1960　二至十二次多边形雅可比的十一张满秩子式证书 | [记录](全量复算.txt#L1461-L1474) |
+| 240 | [fixed_end_paths_and_cycle_selections.py](fixed_end_paths_and_cycle_selections.py) | 1961–1964　九步路重建、长路内部位置及八环与十环的全部坐标选择 | [记录](全量复算.txt#L1476-L1480) |
+| 241 | [open_chain_ranks_dual_boundaries_and_variable_weights.py](open_chain_ranks_dual_boundaries_and_variable_weights.py) | 1965–1968　开链导数秩、相遇极限、对偶边界项和按维数计长度 | [记录](全量复算.txt#L1482-L1486) |
+| 242 | [fiber_edges_and_augmented_orders.py](fiber_edges_and_augmented_orders.py) | 1969–1973　三维盒、曲线约化、加权和的方程及插入读数后的原坐标正组合 | [记录](全量复算.txt#L1488-L1489) |
+| 243 | [endpoint_steps_and_pure_derivatives.py](endpoint_steps_and_pure_derivatives.py) | 1974–1978　两端平移、矩形角点的匹配、两个纯方向及递归指数 | [记录](全量复算.txt#L1491-L1492) |
+| 244 | [block_resampling_and_subword_recovery.py](block_resampling_and_subword_recovery.py) | 1979–1983　重抽的条件熵差、三方向消去、扰动项分组与短和的抽样重写 | [记录](全量复算.txt#L1494-L1498) |
+| 245 | [logarithmic_differentials_and_ordered_columns.py](logarithmic_differentials_and_ordered_columns.py) | 1984–1987　对数微分、物理偏导、替换行的估计与递增下标链 | [记录](全量复算.txt#L1500-L1504) |
+
+## 第 246 至 253 组
+
+| 顺序 | 复算脚本 | 核对范围 | 输出 |
+|---|---|---|---|
+| 246 | [moving_codes_and_two_differentials.py](moving_codes_and_two_differentials.py) | 1988–1991　单根续取、各切片的小片并集、同号代表和二次估值的微分误差 | [记录](全量复算.txt#L1506-L1510) |
+| 247 | [row_pivots_and_affine_anchors.py](row_pivots_and_affine_anchors.py) | 1992–1994　两类矩阵主元、比例微分、带权行基与仿射中心 | [记录](全量复算.txt#L1512-L1514) |
+| 248 | [curvature_products_and_anchor_budgets.py](curvature_products_and_anchor_budgets.py) | 1995–2000　混合二阶变化、曲率乘积、单侧插值和一般弱网的指数条件 | [记录](全量复算.txt#L1516-L1521) |
+| 249 | [slope_origins_and_physical_derivatives.py](slope_origins_and_physical_derivatives.py) | 2001–2003　单方向偏导、任意斜率平移、奇数主元与一般上界的适用维数 | [记录](全量复算.txt#L1523-L1526) |
+| 250 | [sumsets_and_inserted_rows.py](sumsets_and_inserted_rows.py) | 2004–2006　投影乘积的有理商空间、比值插入、错位计数和一般上界的标记数 | [记录](全量复算.txt#L1528-L1532) |
+| 251 | [reassigned_anchor_columns.py](reassigned_anchor_columns.py) | 2007–2008　两次插值使用不同列、锚点重配和一般上界的指数 | [记录](全量复算.txt#L1534-L1537) |
+| 252 | [log_cones_and_ordered_derivatives.py](log_cones_and_ordered_derivatives.py) | 2009–2014　有限表同时避零、对数微分锥、双向平移、第一行插值与有序导数字 | [记录](全量复算.txt#L1539-L1545) |
+| 253 | [relative_frames_and_long_translations.py](relative_frames_and_long_translations.py) | 2015–2017　相对邻域中的仿射基、长距离平移的混合项与纯幂、两端斜率的坐标变换 | [记录](全量复算.txt#L1547-L1554) |
