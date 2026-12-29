@@ -1,0 +1,520 @@
+{
+  "profiles": [
+    {
+      "r": 0,
+      "candidates": [
+        {
+          "loss": 0,
+          "profile": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "r": 1,
+      "candidates": [
+        {
+          "loss": 17,
+          "profile": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "r": 2,
+      "candidates": [
+        {
+          "loss": 18,
+          "profile": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "blocked": true
+        },
+        {
+          "loss": 26,
+          "profile": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "blocked": true
+        },
+        {
+          "loss": 26,
+          "profile": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "blocked": true
+        },
+        {
+          "loss": 30,
+          "profile": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "blocked": false
+        },
+        {
+          "loss": 30,
+          "profile": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": false
+        },
+        {
+          "loss": 30,
+          "profile": [
+            2,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "r": 3,
+      "candidates": [
+        {
+          "loss": 23,
+          "profile": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "blocked": true
+        },
+        {
+          "loss": 27,
+          "profile": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "blocked": false
+        }
+      ]
+    }
+  ],
+  "pumps": 3,
+  "transitions": 19,
+  "mapChecks": 20,
+  "cutChecks": 37265,
+  "pairChecks": 2182564,
+  "reps": [
+    0,
+    241,
+    72,
+    313,
+    144,
+    25,
+    216,
+    97,
+    288,
+    169
+  ],
+  "conductor": 304,
+  "coverageChecks": 4519,
+  "variants": [
+    {
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "records": [
+        {
+          "k": 268,
+          "vertices": 136,
+          "degreeHistogram": [
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            66
+          ],
+          "excess": 0,
+          "loss": 0,
+          "W": 2184
+        },
+        {
+          "k": 266,
+          "vertices": 135,
+          "degreeHistogram": [
+            69,
+            0,
+            0,
+            0,
+            0,
+            3,
+            63
+          ],
+          "excess": 0,
+          "loss": 30,
+          "W": 2160
+        },
+        {
+          "k": 267,
+          "vertices": 136,
+          "degreeHistogram": [
+            70,
+            0,
+            0,
+            0,
+            0,
+            2,
+            64
+          ],
+          "excess": 1,
+          "loss": 27,
+          "W": 2169
+        },
+        {
+          "k": 269,
+          "vertices": 137,
+          "degreeHistogram": [
+            70,
+            1,
+            0,
+            0,
+            0,
+            0,
+            66
+          ],
+          "excess": 1,
+          "loss": 17,
+          "W": 2188
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "records": [
+        {
+          "k": 308,
+          "vertices": 156,
+          "degreeHistogram": [
+            80,
+            0,
+            0,
+            0,
+            0,
+            0,
+            76
+          ],
+          "excess": 0,
+          "loss": 0,
+          "W": 2514
+        },
+        {
+          "k": 306,
+          "vertices": 155,
+          "degreeHistogram": [
+            79,
+            0,
+            0,
+            0,
+            0,
+            3,
+            73
+          ],
+          "excess": 0,
+          "loss": 30,
+          "W": 2490
+        },
+        {
+          "k": 307,
+          "vertices": 156,
+          "degreeHistogram": [
+            80,
+            0,
+            0,
+            0,
+            0,
+            2,
+            74
+          ],
+          "excess": 1,
+          "loss": 27,
+          "W": 2499
+        },
+        {
+          "k": 309,
+          "vertices": 157,
+          "degreeHistogram": [
+            80,
+            1,
+            0,
+            0,
+            0,
+            0,
+            76
+          ],
+          "excess": 1,
+          "loss": 17,
+          "W": 2518
+        }
+      ]
+    },
+    {
+      "a": 0,
+      "b": 1,
+      "c": 0,
+      "records": [
+        {
+          "k": 368,
+          "vertices": 186,
+          "degreeHistogram": [
+            95,
+            0,
+            0,
+            0,
+            0,
+            0,
+            91
+          ],
+          "excess": 0,
+          "loss": 0,
+          "W": 3009
+        },
+        {
+          "k": 366,
+          "vertices": 185,
+          "degreeHistogram": [
+            94,
+            0,
+            0,
+            0,
+            0,
+            3,
+            88
+          ],
+          "excess": 0,
+          "loss": 30,
+          "W": 2985
+        },
+        {
+          "k": 367,
+          "vertices": 186,
+          "degreeHistogram": [
+            95,
+            0,
+            0,
+            0,
+            0,
+            2,
+            89
+          ],
+          "excess": 1,
+          "loss": 27,
+          "W": 2994
+        },
+        {
+          "k": 369,
+          "vertices": 187,
+          "degreeHistogram": [
+            95,
+            1,
+            0,
+            0,
+            0,
+            0,
+            91
+          ],
+          "excess": 1,
+          "loss": 17,
+          "W": 3013
+        }
+      ]
+    },
+    {
+      "a": 0,
+      "b": 0,
+      "c": 1,
+      "records": [
+        {
+          "k": 556,
+          "vertices": 280,
+          "degreeHistogram": [
+            142,
+            0,
+            0,
+            0,
+            0,
+            0,
+            138
+          ],
+          "excess": 0,
+          "loss": 0,
+          "W": 4560
+        },
+        {
+          "k": 554,
+          "vertices": 279,
+          "degreeHistogram": [
+            141,
+            0,
+            0,
+            0,
+            0,
+            3,
+            135
+          ],
+          "excess": 0,
+          "loss": 30,
+          "W": 4536
+        },
+        {
+          "k": 555,
+          "vertices": 280,
+          "degreeHistogram": [
+            142,
+            0,
+            0,
+            0,
+            0,
+            2,
+            136
+          ],
+          "excess": 1,
+          "loss": 27,
+          "W": 4545
+        },
+        {
+          "k": 557,
+          "vertices": 281,
+          "degreeHistogram": [
+            142,
+            1,
+            0,
+            0,
+            0,
+            0,
+            138
+          ],
+          "excess": 1,
+          "loss": 17,
+          "W": 4564
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "records": [
+        {
+          "k": 696,
+          "vertices": 350,
+          "degreeHistogram": [
+            177,
+            0,
+            0,
+            0,
+            0,
+            0,
+            173
+          ],
+          "excess": 0,
+          "loss": 0,
+          "W": 5715
+        },
+        {
+          "k": 694,
+          "vertices": 349,
+          "degreeHistogram": [
+            176,
+            0,
+            0,
+            0,
+            0,
+            3,
+            170
+          ],
+          "excess": 0,
+          "loss": 30,
+          "W": 5691
+        },
+        {
+          "k": 695,
+          "vertices": 350,
+          "degreeHistogram": [
+            177,
+            0,
+            0,
+            0,
+            0,
+            2,
+            171
+          ],
+          "excess": 1,
+          "loss": 27,
+          "W": 5700
+        },
+        {
+          "k": 697,
+          "vertices": 351,
+          "degreeHistogram": [
+            177,
+            1,
+            0,
+            0,
+            0,
+            0,
+            173
+          ],
+          "excess": 1,
+          "loss": 17,
+          "W": 5719
+        }
+      ]
+    }
+  ]
+}

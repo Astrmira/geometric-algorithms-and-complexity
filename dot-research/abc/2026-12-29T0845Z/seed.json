@@ -1,0 +1,78 @@
+{
+  "leftRings": 4,
+  "midRings": 4,
+  "rightRings": 4,
+  "leftCap": 15,
+  "leftBands": [
+    981,
+    534,
+    249
+  ],
+  "rightCap": 15,
+  "rightBands": [
+    981,
+    534,
+    249
+  ],
+  "transitionWord": 301,
+  "transitionMask": 1094,
+  "midBands": [
+    2040,
+    3075,
+    510
+  ],
+  "rightBoundaryPermutation": [
+    0,
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "pumps": [
+    {
+      "width": 5,
+      "i": 1,
+      "state": 105,
+      "masks": [
+        45,
+        978
+      ],
+      "step": 40
+    },
+    {
+      "width": 5,
+      "i": 1,
+      "state": 105,
+      "masks": [
+        558,
+        432,
+        807,
+        108,
+        969
+      ],
+      "step": 100
+    },
+    {
+      "width": 6,
+      "i": 1,
+      "state": 1035,
+      "masks": [
+        3075,
+        510,
+        3840,
+        2175,
+        960,
+        3615,
+        240,
+        3975,
+        60,
+        4065,
+        15,
+        2040
+      ],
+      "step": 288
+    }
+  ],
+  "baseK": 268
+}
