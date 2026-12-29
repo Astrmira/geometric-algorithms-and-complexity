@@ -1,0 +1,11 @@
+# Independent audit: deterministic unweighted LP on the uniform random exact5 configuration ensemble
+
+Root read the companion full proof, including parity NBC property, configuration union bound, small even r union, simplicity, connectedness and proper-scope conditioning. All core steps hold in the stated input distribution. Independent exact symbolic check of the entropy monotonicity follows.
+
+Put A(u)=20u(1+u), B(u)=3(1+10u+5u²), alpha=A/B, kappa=21/25. The square of the derivative's logarithm ratio minus one has numerator
+(21B−25A)^2 (3A)^6 −625 A² (5B−3A)^6 u³.
+Expand with integer coefficients: exactly −182250000 u^5(1+u)^2 times P(u) from the companion proof. The quartic tail Q=327387879u^4+49083956u^3+273714u²−453564u+15625 has Q''>0 on u≥0, Q'(.045)<0,Q'(.046)>0; thus global minimum bracketed. Q(.045)−453564·.001=1130.597261824375>0 by exact integer arithmetic. This proves negative derivative throughout the relevant alpha interval. See replay, independent of any numerical optimizer.
+
+Small r bound ignores activation and only even r≥2 can yield zero XOR. Because each participating variable contributes at least two selected stubs, at most 3r/2 variables are touched: union choose row set and variable set, probability under uniform stubs ≤(1.5r/n)^{3r}. Correctly avoids extraneous factor m at r=2. Large r entropy conditioning K+1≤.84n gives exp-small union probability. Fixed-order Poisson factorial moments for repeated variable-row pairs: mean tends4; non-disjoint compatible event tuples have strict endpoint-count minus prescribed stub-edge-count gap ≤−1. Thus P(simple)→e^-4 via Bonferroni, allowing conditioning on simple connected distinct scopes. Connectivity and scope duplicates independently union bounded; no claim requiring exponentially rare conditioning.
+
+GF2-independent row subset has an odd determinant minor, which remains odd for every signed ±1 matrix since entries coincide mod2. Strict NBC property hence yields usual real arrangement chamber count bound for input row-global independent random flips. Deterministic ordinary LP and exact literal verification suffice. This strengthens the previous layered ensemble theorem by eliminating random weights in a separate uniform configuration distribution. No worst-case implication, no claim LP rejects arbitrary NO.

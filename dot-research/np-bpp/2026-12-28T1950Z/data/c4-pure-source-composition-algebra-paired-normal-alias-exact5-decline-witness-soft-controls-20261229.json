@@ -1,0 +1,348 @@
+{
+  "hard": {
+    "totalCalls": 227,
+    "partChecks": 16,
+    "controls": [
+      {
+        "name": "3sat-identical",
+        "n": 3,
+        "m": 2,
+        "D": 3,
+        "rankUnpaired": 0,
+        "pairs": [
+          [
+            0,
+            1
+          ]
+        ],
+        "unpaired": [],
+        "initial": [
+          "56",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "calls": 50,
+        "x": 1,
+        "chosen": [
+          [
+            [
+              0,
+              1
+            ],
+            1,
+            1
+          ]
+        ],
+        "distinctEndpointAlias": false
+      },
+      {
+        "name": "3sat-offset-cancel-SAT",
+        "n": 3,
+        "m": 2,
+        "D": 3,
+        "rankUnpaired": 0,
+        "pairs": [
+          [
+            0,
+            1
+          ]
+        ],
+        "unpaired": [],
+        "initial": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "calls": 1,
+        "x": null,
+        "chosen": [],
+        "distinctEndpointAlias": false
+      },
+      {
+        "name": "3sat-rank2-permuted-private",
+        "n": 4,
+        "m": 2,
+        "D": 2,
+        "rankUnpaired": 0,
+        "pairs": [
+          [
+            0,
+            1
+          ]
+        ],
+        "unpaired": [],
+        "initial": [
+          "28",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "calls": 50,
+        "x": 9,
+        "chosen": [
+          [
+            [
+              0,
+              1
+            ],
+            1,
+            2
+          ]
+        ],
+        "distinctEndpointAlias": false
+      },
+      {
+        "name": "3sat-pair-plus-residual",
+        "n": 7,
+        "m": 5,
+        "D": 8,
+        "rankUnpaired": 5,
+        "pairs": [
+          [
+            0,
+            1
+          ]
+        ],
+        "unpaired": [
+          2,
+          3,
+          4
+        ],
+        "initial": [
+          "1792",
+          "0",
+          "0",
+          "-1792",
+          "-3584",
+          "0",
+          "0",
+          "-7168"
+        ],
+        "calls": 71,
+        "x": 73,
+        "chosen": [
+          [
+            [
+              0,
+              1
+            ],
+            1,
+            1
+          ],
+          [
+            [
+              2
+            ],
+            1,
+            null
+          ],
+          [
+            [
+              3
+            ],
+            5,
+            null
+          ],
+          [
+            [
+              4
+            ],
+            4,
+            null
+          ]
+        ],
+        "distinctEndpointAlias": false
+      },
+      {
+        "name": "NAE-connected-theta-bridge-alias",
+        "n": 21,
+        "m": 14,
+        "D": 8,
+        "rankUnpaired": 5,
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "unpaired": [
+          2,
+          3,
+          4,
+          5,
+          8,
+          11
+        ],
+        "initial": [
+          "-20736",
+          "41472",
+          "-41472",
+          "0"
+        ],
+        "calls": 55,
+        "x": 214770,
+        "chosen": [
+          [
+            [
+              0,
+              1
+            ],
+            1,
+            1
+          ],
+          [
+            [
+              6,
+              7
+            ],
+            1,
+            1
+          ],
+          [
+            [
+              9,
+              10
+            ],
+            1,
+            1
+          ],
+          [
+            [
+              12,
+              13
+            ],
+            1,
+            1
+          ],
+          [
+            [
+              2
+            ],
+            1,
+            null
+          ],
+          [
+            [
+              3
+            ],
+            1,
+            null
+          ],
+          [
+            [
+              4
+            ],
+            1,
+            null
+          ],
+          [
+            [
+              5
+            ],
+            3,
+            null
+          ],
+          [
+            [
+              8
+            ],
+            3,
+            null
+          ],
+          [
+            [
+              11
+            ],
+            3,
+            null
+          ]
+        ],
+        "distinctEndpointAlias": true
+      },
+      {
+        "name": "exact5-all-positive-parser-only",
+        "n": 6,
+        "m": 10,
+        "D": 24,
+        "pairs": [],
+        "unpaired": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "distinctScopes": 10,
+        "knownSAT": true
+      }
+    ]
+  },
+  "soft": {
+    "n": 6,
+    "m": 6,
+    "D": 8,
+    "rankUnpaired": 6,
+    "pairs": [
+      [
+        0,
+        1
+      ]
+    ],
+    "unpaired": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "init": [
+      [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "-1536",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "calls": 33,
+    "subChecks": 5,
+    "x": 1,
+    "violations": 1,
+    "actualAlwaysAtLeastOne": true
+  }
+}

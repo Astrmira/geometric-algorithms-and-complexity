@@ -1,0 +1,21 @@
+// Literal cubic NAE majority-complement gadget, Gram spectrum, global norm and toroidal quotient controls.
+const result=(function(){
+const ok=(b,m)=>{if(!b)throw Error(m)},wt=x=>{let z=0;for(;x;x&=x-1)z++;return z},par=x=>wt(x)&1;
+function graph(g,ports){let A=[];for(let i=0;i<g;i++){let a=4*i;A.push([a,a+2,a+3],[a,a+1,a+3],[a,a+1,a+2]);}
+ for(let p of ports){A.push(p.map(([i,j])=>4*i+1+j))}let n=A.length,deg=Array(n).fill(0),adj=Array.from({length:2*n},()=>[]);for(let [i,r]of A.entries()){ok(new Set(r).size===3,'proper rows');for(let v of r){deg[v]++;adj[i].push(n+v);adj[n+v].push(i)}}ok(deg.every(x=>x===3)&&new Set(A.map(r=>r.slice().sort((a,b)=>a-b).join(','))).size===n,'cubic distinct rows');let Q=[0],seen=new Set(Q);for(let v of Q)for(let u of adj[v])if(!seen.has(u)){seen.add(u);Q.push(u)}ok(seen.size===2*n,'source connected');return {g,A,n,ports}}
+function circ(g){return graph(g,Array.from({length:g},(_,i)=>[[i,0],[(i+1)%g,1],[(i+2)%g,2]]))}
+function torus(L){let idx=(i,j,k)=>2*((i%L)*L+(j%L))+k,c=v=>((Math.floor(v/2/L)+Math.floor(v/2)%L+v%2)&1),E=[];for(let i=0;i<L;i++)for(let j=0;j<L;j++){E.push([idx(i,j,0),idx(i,j,1)],[idx(i,j,0),idx(i+1,j,0)],[idx(i,j,1),idx(i,j+1,1)])}
+ let a=Array.from({length:2*L*L},()=>[]),g=L*L;for(let [u,v]of E){ok(c(u)!==c(v),'quotient bipartite');a[u].push(v);a[v].push(u)}
+ ok(a.every(x=>x.length===3&&new Set(x).size===3),'quotient cubic');let left=a.map((_,i)=>i).filter(i=>!c(i)),right=a.map((_,i)=>i).filter(i=>c(i)),M=new Map(left.map((u,i)=>[u,i]));let ports=right.map(v=>a[v].map(u=>[M.get(u),a[u].indexOf(v)]));let G=graph(g,ports);return {L,g,n:G.n,cycleRank:E.length-a.length+1};}
+function hnum(z,n,d){return d**6n+(z===0||z===7?n**6n:n**2n*d**4n)}
+function gram(n,d){let G=Array.from({length:8},(_,y)=>Array.from({length:8},(_,yp)=>{let z=0n;for(let x=0;x<8;x++)z+=(par(x&(y^yp))?-1n:1n)*hnum(x,n,d);return z}));for(let x=0;x<8;x++)for(let xp=0;xp<8;xp++){let z=0n;for(let y=0;y<8;y++)for(let yp=0;yp<8;yp++)z+=(par(x&y)^par(xp&yp)?-1n:1n)*G[y][yp];ok(z===(x===xp?64n*hnum(x,n,d):0n),'Walsh Gram spectrum exact');}return G}
+function rownum(y,n,d){return y===0?6n*d+2n*n:wt(y)===2?-2n*(d-n):0n}
+function bad(A,x){return A.filter(r=>{let k=r.reduce((z,v)=>z+(x>>v&1),0);return k===0||k===3}).length}
+function outerWeight(G,Y,n,d){let z=1n;for(let i=0;i<G.g;i++)z*=hnum(Y>>(3*i)&7,n,d);for(let p of G.ports){let k=p.reduce((a,[i,j])=>a+(Y>>(3*i+j)&1),0);z*=k===0||k===3?n*n:d*d;}return z}
+function fullGramSum(G,n,d,B){let Q=[];for(let y=0;y<1<<(3*G.g);y++){let a=1n;for(let p of G.ports){let k=p.reduce((z,[i,j],j0)=>z|((y>>(3*i+j)&1)<<j0),0);a*=rownum(k,n,d);if(!a)break}if(a)Q.push([y,a])}let v=0n;for(let [y,a]of Q)for(let [yp,b]of Q){let z=a*b;for(let i=0;i<G.g;i++){z*=B[y>>(3*i)&7][yp>>(3*i)&7];if(!z)break}v+=z}return {v,terms:Q.length**2}}
+let reports=[],fullChecks=0,outerChecks=0,gramPairs=0,gramControl=0;for(let g of [3,4,6]){let G=circ(g);for(let [n,d]of [[0n,1n],[1n,2n],[1n,1n]]){let B=gram(n,d);gramControl+=64;let outer=0n;for(let y=0;y<1<<(3*g);y++){outer+=outerWeight(G,y,n,d);outerChecks++}
+ let den=d**BigInt(8*g),l=(d**6n+n**6n)*(6n*d*d+2n*n*n),u=(d**6n+n*n*d**4n)*(6n*d*d+2n*n*n),lo=l**BigInt(g),hi=u**BigInt(g);ok(lo<=outer&&outer<=hi,'coarse Gram flatten sandwich');
+ if(g<=4){let H=Array(G.n+1).fill(0n);for(let x=0;x<1<<G.n;x++){H[bad(G.A,x)]++;fullChecks++}let z=H.reduce((a,b,k)=>a+b*n**BigInt(2*k)*d**BigInt(2*(G.n-k)),0n);ok(z===outer,'literal full source norm');}
+ if(g===3){let S=fullGramSum(G,n,d,B);ok(S.v===outer*8n**BigInt(2*g),'double transformed norm exact');gramPairs+=S.terms}
+ if(!n)ok(outer===6n**BigInt(g),'hard exact count');if(n===d)ok(outer===16n**BigInt(g)*den,'all assignments at softness1');reports.push({g,n:G.n,tau:String(n)+'/'+String(d),normNum:String(outer),normDen:String(den),lo:String(lo),hi:String(hi),gramOffdiag:B.flatMap((r,i)=>r.filter((x,j)=>i!==j&&x!==0n)).length});}}
+return {reports,fullChecks,outerChecks,gramPairs,gramControl,torus:[torus(4),torus(6),torus(8)]};})();text(result);store("gram_flatten_result",result);
