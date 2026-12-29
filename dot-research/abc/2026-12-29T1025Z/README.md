@@ -1,0 +1,3 @@
+# C4 interior collision stratum: at most two physical labels
+
+In every bounded-ratio sequence of strict seven-point two-metric full-pair empty-ellipse covers, a cluster whose center is strictly interior to the convex hull of the other limiting centers has at most two actual labels. No nested repeats in a noncollinear leading hull; collinear pairs all align even at subscales; radial shielding excludes same-side external lines crossing the cluster even under arbitrarily small external-pair separation. The 1,360-word crossing atlas excludes all 3/4-site interior collinear cases. Together with prior T1005Z triangular exclusions, this closes the entire interior ≥3-site collision stratum. Boundary centers and interior pairs remain, so no numerical global threshold closure.
