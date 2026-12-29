@@ -1,0 +1,946 @@
+{
+  "affine": [
+    {
+      "t": 1,
+      "n": 6,
+      "m": 10,
+      "allAssignments": 64,
+      "threshold": 0,
+      "globalNear": 10,
+      "formulaBound": 0.9793821813312401,
+      "affineSlices": 126,
+      "sliceWords": 4032,
+      "marginalChecks": 1120,
+      "meanChecks": 126,
+      "nearBounds": 126,
+      "majorityU": 1,
+      "allOneU": 0
+    },
+    {
+      "t": 2,
+      "n": 12,
+      "m": 20,
+      "allAssignments": 4096,
+      "threshold": 1,
+      "globalNear": 710,
+      "formulaBound": 0.9851119396030626,
+      "affineSlices": 36,
+      "sliceWords": 43008,
+      "marginalChecks": 717,
+      "meanChecks": 36,
+      "nearBounds": 36,
+      "majorityU": 2,
+      "allOneU": 0
+    }
+  ],
+  "compiler": [
+    {
+      "t": 1,
+      "n": 6,
+      "m": 10,
+      "N": 2100,
+      "partialVars": 420,
+      "partialRows": 280,
+      "sourceSamples": [
+        {
+          "label": "majority",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 1,
+          "W": 700,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "allone",
+          "flips": 6,
+          "Aflips": 3,
+          "U": 0,
+          "W": 700,
+          "D": 0,
+          "B": 0
+        },
+        {
+          "label": "nonlinear-acquired-product",
+          "flips": 1,
+          "Aflips": 1,
+          "U": 0,
+          "W": 700,
+          "D": 0,
+          "B": 0
+        },
+        {
+          "label": "rare1/n",
+          "flips": 2,
+          "Aflips": 1,
+          "U": 0,
+          "W": 700,
+          "D": 0,
+          "B": 0
+        },
+        {
+          "label": "rare1/n",
+          "flips": 1,
+          "Aflips": 1,
+          "U": 0,
+          "W": 700,
+          "D": 0,
+          "B": 0
+        },
+        {
+          "label": "rare1/n",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 1,
+          "W": 700,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "rare1/n",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 1,
+          "W": 700,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "rare1/n",
+          "flips": 2,
+          "Aflips": 1,
+          "U": 0,
+          "W": 700,
+          "D": 0,
+          "B": 0
+        },
+        {
+          "label": "rare1/n",
+          "flips": 2,
+          "Aflips": 1,
+          "U": 1,
+          "W": 700,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "rare1/n",
+          "flips": 1,
+          "Aflips": 1,
+          "U": 0,
+          "W": 700,
+          "D": 0,
+          "B": 0
+        },
+        {
+          "label": "rare1/n",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 1,
+          "W": 700,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "bias1/12",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 1,
+          "W": 700,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "bias1/12",
+          "flips": 1,
+          "Aflips": 0,
+          "U": 1,
+          "W": 700,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "bias1/12",
+          "flips": 1,
+          "Aflips": 1,
+          "U": 0,
+          "W": 700,
+          "D": 0,
+          "B": 0
+        },
+        {
+          "label": "bias1/12",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 1,
+          "W": 700,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "bias1/12",
+          "flips": 2,
+          "Aflips": 2,
+          "U": 1,
+          "W": 700,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "bias1/12",
+          "flips": 1,
+          "Aflips": 1,
+          "U": 0,
+          "W": 700,
+          "D": 0,
+          "B": 0
+        },
+        {
+          "label": "bias1/12",
+          "flips": 1,
+          "Aflips": 0,
+          "U": 1,
+          "W": 700,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "bias1/12",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 1,
+          "W": 700,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "uniform",
+          "flips": 3,
+          "Aflips": 2,
+          "U": 1,
+          "W": 700,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "uniform",
+          "flips": 4,
+          "Aflips": 2,
+          "U": 2,
+          "W": 700,
+          "D": 8,
+          "B": 8
+        },
+        {
+          "label": "uniform",
+          "flips": 4,
+          "Aflips": 2,
+          "U": 2,
+          "W": 700,
+          "D": 8,
+          "B": 8
+        },
+        {
+          "label": "uniform",
+          "flips": 1,
+          "Aflips": 0,
+          "U": 1,
+          "W": 700,
+          "D": 4,
+          "B": 4
+        }
+      ],
+      "nonlinear": {
+        "groups": 1,
+        "count": "3",
+        "checks": 28,
+        "maxArity": 1
+      },
+      "physicalCanonicalChecks": 23,
+      "randomDecoderChecks": 24,
+      "legalChecks": 8,
+      "repeatLiftChecks": 4
+    },
+    {
+      "t": 2,
+      "n": 12,
+      "m": 20,
+      "N": 4200,
+      "partialVars": 840,
+      "partialRows": 560,
+      "sourceSamples": [
+        {
+          "label": "majority",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 2,
+          "W": 1400,
+          "D": 8,
+          "B": 8
+        },
+        {
+          "label": "allone",
+          "flips": 12,
+          "Aflips": 6,
+          "U": 0,
+          "W": 1400,
+          "D": 0,
+          "B": 0
+        },
+        {
+          "label": "nonlinear-acquired-product",
+          "flips": 2,
+          "Aflips": 2,
+          "U": 0,
+          "W": 1400,
+          "D": 0,
+          "B": 0
+        },
+        {
+          "label": "rare1/n",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 2,
+          "W": 1400,
+          "D": 8,
+          "B": 8
+        },
+        {
+          "label": "rare1/n",
+          "flips": 1,
+          "Aflips": 1,
+          "U": 1,
+          "W": 1400,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "rare1/n",
+          "flips": 4,
+          "Aflips": 1,
+          "U": 4,
+          "W": 1400,
+          "D": 16,
+          "B": 16
+        },
+        {
+          "label": "rare1/n",
+          "flips": 1,
+          "Aflips": 0,
+          "U": 2,
+          "W": 1400,
+          "D": 8,
+          "B": 8
+        },
+        {
+          "label": "rare1/n",
+          "flips": 3,
+          "Aflips": 1,
+          "U": 2,
+          "W": 1400,
+          "D": 8,
+          "B": 8
+        },
+        {
+          "label": "rare1/n",
+          "flips": 1,
+          "Aflips": 1,
+          "U": 1,
+          "W": 1400,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "rare1/n",
+          "flips": 2,
+          "Aflips": 1,
+          "U": 1,
+          "W": 1400,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "rare1/n",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 2,
+          "W": 1400,
+          "D": 8,
+          "B": 8
+        },
+        {
+          "label": "bias1/12",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 2,
+          "W": 1400,
+          "D": 8,
+          "B": 8
+        },
+        {
+          "label": "bias1/12",
+          "flips": 2,
+          "Aflips": 1,
+          "U": 1,
+          "W": 1400,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "bias1/12",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 2,
+          "W": 1400,
+          "D": 8,
+          "B": 8
+        },
+        {
+          "label": "bias1/12",
+          "flips": 1,
+          "Aflips": 0,
+          "U": 2,
+          "W": 1400,
+          "D": 8,
+          "B": 8
+        },
+        {
+          "label": "bias1/12",
+          "flips": 1,
+          "Aflips": 1,
+          "U": 1,
+          "W": 1400,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "bias1/12",
+          "flips": 2,
+          "Aflips": 1,
+          "U": 1,
+          "W": 1400,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "bias1/12",
+          "flips": 2,
+          "Aflips": 0,
+          "U": 2,
+          "W": 1400,
+          "D": 8,
+          "B": 8
+        },
+        {
+          "label": "bias1/12",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 2,
+          "W": 1400,
+          "D": 8,
+          "B": 8
+        },
+        {
+          "label": "uniform",
+          "flips": 5,
+          "Aflips": 3,
+          "U": 2,
+          "W": 1400,
+          "D": 8,
+          "B": 8
+        },
+        {
+          "label": "uniform",
+          "flips": 6,
+          "Aflips": 2,
+          "U": 1,
+          "W": 1400,
+          "D": 4,
+          "B": 4
+        },
+        {
+          "label": "uniform",
+          "flips": 7,
+          "Aflips": 3,
+          "U": 2,
+          "W": 1400,
+          "D": 8,
+          "B": 8
+        },
+        {
+          "label": "uniform",
+          "flips": 6,
+          "Aflips": 1,
+          "U": 4,
+          "W": 1400,
+          "D": 16,
+          "B": 16
+        }
+      ],
+      "nonlinear": {
+        "groups": 2,
+        "count": "9",
+        "checks": 56,
+        "maxArity": 1
+      },
+      "physicalCanonicalChecks": 23,
+      "randomDecoderChecks": 24,
+      "legalChecks": 8,
+      "repeatLiftChecks": 0
+    },
+    {
+      "t": 8,
+      "n": 48,
+      "m": 80,
+      "N": 16800,
+      "partialVars": 3360,
+      "partialRows": 2240,
+      "sourceSamples": [
+        {
+          "label": "majority",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 8,
+          "W": 5600,
+          "D": 32,
+          "B": 32
+        },
+        {
+          "label": "allone",
+          "flips": 48,
+          "Aflips": 24,
+          "U": 0,
+          "W": 5600,
+          "D": 0,
+          "B": 0
+        },
+        {
+          "label": "nonlinear-acquired-product",
+          "flips": 8,
+          "Aflips": 8,
+          "U": 0,
+          "W": 5600,
+          "D": 0,
+          "B": 0
+        },
+        {
+          "label": "rare1/n",
+          "flips": 2,
+          "Aflips": 2,
+          "U": 6,
+          "W": 5600,
+          "D": 24,
+          "B": 24
+        },
+        {
+          "label": "rare1/n",
+          "flips": 1,
+          "Aflips": 0,
+          "U": 8,
+          "W": 5600,
+          "D": 32,
+          "B": 32
+        },
+        {
+          "label": "rare1/n",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 8,
+          "W": 5600,
+          "D": 32,
+          "B": 32
+        },
+        {
+          "label": "rare1/n",
+          "flips": 1,
+          "Aflips": 0,
+          "U": 8,
+          "W": 5600,
+          "D": 32,
+          "B": 32
+        },
+        {
+          "label": "rare1/n",
+          "flips": 2,
+          "Aflips": 1,
+          "U": 7,
+          "W": 5600,
+          "D": 28,
+          "B": 28
+        },
+        {
+          "label": "rare1/n",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 8,
+          "W": 5600,
+          "D": 32,
+          "B": 32
+        },
+        {
+          "label": "rare1/n",
+          "flips": 1,
+          "Aflips": 0,
+          "U": 8,
+          "W": 5600,
+          "D": 32,
+          "B": 32
+        },
+        {
+          "label": "rare1/n",
+          "flips": 1,
+          "Aflips": 0,
+          "U": 8,
+          "W": 5600,
+          "D": 32,
+          "B": 32
+        },
+        {
+          "label": "bias1/12",
+          "flips": 3,
+          "Aflips": 2,
+          "U": 7,
+          "W": 5600,
+          "D": 28,
+          "B": 28
+        },
+        {
+          "label": "bias1/12",
+          "flips": 5,
+          "Aflips": 3,
+          "U": 6,
+          "W": 5600,
+          "D": 24,
+          "B": 24
+        },
+        {
+          "label": "bias1/12",
+          "flips": 3,
+          "Aflips": 3,
+          "U": 5,
+          "W": 5600,
+          "D": 20,
+          "B": 20
+        },
+        {
+          "label": "bias1/12",
+          "flips": 4,
+          "Aflips": 2,
+          "U": 7,
+          "W": 5600,
+          "D": 28,
+          "B": 28
+        },
+        {
+          "label": "bias1/12",
+          "flips": 3,
+          "Aflips": 1,
+          "U": 7,
+          "W": 5600,
+          "D": 28,
+          "B": 28
+        },
+        {
+          "label": "bias1/12",
+          "flips": 1,
+          "Aflips": 1,
+          "U": 7,
+          "W": 5600,
+          "D": 28,
+          "B": 28
+        },
+        {
+          "label": "bias1/12",
+          "flips": 4,
+          "Aflips": 0,
+          "U": 8,
+          "W": 5600,
+          "D": 32,
+          "B": 32
+        },
+        {
+          "label": "bias1/12",
+          "flips": 2,
+          "Aflips": 2,
+          "U": 6,
+          "W": 5600,
+          "D": 24,
+          "B": 24
+        },
+        {
+          "label": "uniform",
+          "flips": 25,
+          "Aflips": 15,
+          "U": 7,
+          "W": 5600,
+          "D": 28,
+          "B": 28
+        },
+        {
+          "label": "uniform",
+          "flips": 28,
+          "Aflips": 14,
+          "U": 14,
+          "W": 5600,
+          "D": 56,
+          "B": 56
+        },
+        {
+          "label": "uniform",
+          "flips": 28,
+          "Aflips": 15,
+          "U": 13,
+          "W": 5600,
+          "D": 52,
+          "B": 52
+        },
+        {
+          "label": "uniform",
+          "flips": 25,
+          "Aflips": 15,
+          "U": 14,
+          "W": 5600,
+          "D": 56,
+          "B": 56
+        }
+      ],
+      "nonlinear": {
+        "groups": 8,
+        "count": "6561",
+        "checks": 224,
+        "maxArity": 1
+      },
+      "physicalCanonicalChecks": 23,
+      "randomDecoderChecks": 24,
+      "legalChecks": 8,
+      "repeatLiftChecks": 0
+    },
+    {
+      "t": 32,
+      "n": 192,
+      "m": 320,
+      "N": 67200,
+      "partialVars": 13440,
+      "partialRows": 8960,
+      "sourceSamples": [
+        {
+          "label": "majority",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 32,
+          "W": 22400,
+          "D": 128,
+          "B": 128
+        },
+        {
+          "label": "allone",
+          "flips": 192,
+          "Aflips": 96,
+          "U": 0,
+          "W": 22400,
+          "D": 0,
+          "B": 0
+        },
+        {
+          "label": "nonlinear-acquired-product",
+          "flips": 32,
+          "Aflips": 32,
+          "U": 0,
+          "W": 22400,
+          "D": 0,
+          "B": 0
+        },
+        {
+          "label": "rare1/n",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 32,
+          "W": 22400,
+          "D": 128,
+          "B": 128
+        },
+        {
+          "label": "rare1/n",
+          "flips": 1,
+          "Aflips": 0,
+          "U": 32,
+          "W": 22400,
+          "D": 128,
+          "B": 128
+        },
+        {
+          "label": "rare1/n",
+          "flips": 3,
+          "Aflips": 1,
+          "U": 31,
+          "W": 22400,
+          "D": 124,
+          "B": 124
+        },
+        {
+          "label": "rare1/n",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 32,
+          "W": 22400,
+          "D": 128,
+          "B": 128
+        },
+        {
+          "label": "rare1/n",
+          "flips": 1,
+          "Aflips": 1,
+          "U": 31,
+          "W": 22400,
+          "D": 124,
+          "B": 124
+        },
+        {
+          "label": "rare1/n",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 32,
+          "W": 22400,
+          "D": 128,
+          "B": 128
+        },
+        {
+          "label": "rare1/n",
+          "flips": 1,
+          "Aflips": 0,
+          "U": 32,
+          "W": 22400,
+          "D": 128,
+          "B": 128
+        },
+        {
+          "label": "rare1/n",
+          "flips": 0,
+          "Aflips": 0,
+          "U": 32,
+          "W": 22400,
+          "D": 128,
+          "B": 128
+        },
+        {
+          "label": "bias1/12",
+          "flips": 15,
+          "Aflips": 10,
+          "U": 24,
+          "W": 22400,
+          "D": 96,
+          "B": 96
+        },
+        {
+          "label": "bias1/12",
+          "flips": 17,
+          "Aflips": 6,
+          "U": 26,
+          "W": 22400,
+          "D": 104,
+          "B": 104
+        },
+        {
+          "label": "bias1/12",
+          "flips": 17,
+          "Aflips": 9,
+          "U": 28,
+          "W": 22400,
+          "D": 112,
+          "B": 112
+        },
+        {
+          "label": "bias1/12",
+          "flips": 17,
+          "Aflips": 8,
+          "U": 26,
+          "W": 22400,
+          "D": 104,
+          "B": 104
+        },
+        {
+          "label": "bias1/12",
+          "flips": 23,
+          "Aflips": 14,
+          "U": 26,
+          "W": 22400,
+          "D": 104,
+          "B": 104
+        },
+        {
+          "label": "bias1/12",
+          "flips": 19,
+          "Aflips": 9,
+          "U": 23,
+          "W": 22400,
+          "D": 92,
+          "B": 92
+        },
+        {
+          "label": "bias1/12",
+          "flips": 11,
+          "Aflips": 4,
+          "U": 28,
+          "W": 22400,
+          "D": 112,
+          "B": 112
+        },
+        {
+          "label": "bias1/12",
+          "flips": 12,
+          "Aflips": 5,
+          "U": 27,
+          "W": 22400,
+          "D": 108,
+          "B": 108
+        },
+        {
+          "label": "uniform",
+          "flips": 99,
+          "Aflips": 49,
+          "U": 42,
+          "W": 22400,
+          "D": 168,
+          "B": 168
+        },
+        {
+          "label": "uniform",
+          "flips": 93,
+          "Aflips": 50,
+          "U": 38,
+          "W": 22400,
+          "D": 152,
+          "B": 152
+        },
+        {
+          "label": "uniform",
+          "flips": 97,
+          "Aflips": 49,
+          "U": 37,
+          "W": 22400,
+          "D": 148,
+          "B": 148
+        },
+        {
+          "label": "uniform",
+          "flips": 90,
+          "Aflips": 46,
+          "U": 33,
+          "W": 22400,
+          "D": 132,
+          "B": 132
+        }
+      ],
+      "nonlinear": {
+        "groups": 32,
+        "count": "1853020188851841",
+        "checks": 896,
+        "maxArity": 1
+      },
+      "physicalCanonicalChecks": 23,
+      "randomDecoderChecks": 24,
+      "legalChecks": 8,
+      "repeatLiftChecks": 0
+    }
+  ]
+}
