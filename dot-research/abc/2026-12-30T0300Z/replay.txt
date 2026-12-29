@@ -1,0 +1,14 @@
+exit 0
+m 4 sites 8 all disjoint trace t enclosures 1 exact full trace endpoint intervals 1 heavy>=n/2 1 heavy>=3n/4 0 all actual circles and strict convexity verified
+m 5 sites 10 all disjoint trace t enclosures 5 exact full trace endpoint intervals 5 heavy>=n/2 2 heavy>=3n/4 0 all actual circles and strict convexity verified
+m 6 sites 12 all disjoint trace t enclosures 15 exact full trace endpoint intervals 0 heavy>=n/2 9 heavy>=3n/4 0 all actual circles and strict convexity verified
+m 8 sites 16 all disjoint trace t enclosures 70 exact full trace endpoint intervals 0 heavy>=n/2 35 heavy>=3n/4 5 all actual circles and strict convexity verified
+m 10 sites 20 all disjoint trace t enclosures 210 exact full trace endpoint intervals 0 heavy>=n/2 95 heavy>=3n/4 7 all actual circles and strict convexity verified
+m 12 sites 24 all disjoint trace t enclosures 495 exact full trace endpoint intervals 0 heavy>=n/2 210 heavy>=3n/4 33 all actual circles and strict convexity verified
+m 16 sites 32 all disjoint trace t enclosures 1820 exact full trace endpoint intervals 0 heavy>=n/2 714 heavy>=3n/4 115 all actual circles and strict convexity verified
+heavy-window m 80 alpha 1/2 quadruple count 16 guaranteed negative duplicated sites 144
+heavy-window m 80 alpha 3/4 quadruple count 1 guaranteed negative duplicated sites 152
+heavy-window m 160 alpha 1/2 quadruple count 256 guaranteed negative duplicated sites 288
+heavy-window m 160 alpha 3/4 quadruple count 16 guaranteed negative duplicated sites 304
+heavy-window m 240 alpha 1/2 quadruple count 1296 guaranteed negative duplicated sites 432
+heavy-window m 240 alpha 3/4 quadruple count 81 guaranteed negative duplicated sites 456
