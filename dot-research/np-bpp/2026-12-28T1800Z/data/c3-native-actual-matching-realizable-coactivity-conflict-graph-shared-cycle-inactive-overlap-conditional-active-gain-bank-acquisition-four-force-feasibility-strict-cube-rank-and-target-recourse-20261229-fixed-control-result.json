@@ -1,0 +1,563 @@
+{
+  "stats": {
+    "banks": 56,
+    "PMs": 504,
+    "cycles": 1344,
+    "overlapPairs": 15288,
+    "forceFeasibility": 61152,
+    "coactivityEdges": 8904,
+    "removedConflicts": 6384,
+    "sameReferencePairs": 9576,
+    "strictRankBanks": 54,
+    "strictReachBanks": 6,
+    "bankSubsets": 9776,
+    "activationChanges": 0
+  },
+  "firstRank": {
+    "idx": 0,
+    "rank": [
+      2,
+      3
+    ],
+    "bank": [
+      "1e",
+      "1b5",
+      "62b"
+    ],
+    "gains": [
+      "5",
+      "3",
+      "c"
+    ]
+  },
+  "firstReach": {
+    "idx": 0,
+    "old": 3,
+    "reach": [
+      6,
+      7
+    ],
+    "bank": [
+      "1e",
+      "1b5",
+      "780"
+    ],
+    "gains": [
+      "5",
+      "3",
+      "a"
+    ],
+    "activated": [
+      "d8",
+      "102",
+      "d8"
+    ]
+  },
+  "firstChange": null,
+  "census": [
+    {
+      "idx": 0,
+      "n": 24,
+      "old": 3,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 6,
+      "dynamicMaxReach": 7
+    },
+    {
+      "idx": 1,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 2,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 3,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 4,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 5,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 6,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 7,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 8,
+      "n": 24,
+      "old": 3,
+      "staticMaxRank": 1,
+      "dynamicMaxRank": 1,
+      "staticMaxReach": 5,
+      "dynamicMaxReach": 5
+    },
+    {
+      "idx": 9,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 10,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 11,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 12,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 13,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 14,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 15,
+      "n": 24,
+      "old": 3,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 6,
+      "dynamicMaxReach": 7
+    },
+    {
+      "idx": 16,
+      "n": 24,
+      "old": 3,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 6,
+      "dynamicMaxReach": 7
+    },
+    {
+      "idx": 17,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 18,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 19,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 20,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 21,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 22,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 23,
+      "n": 24,
+      "old": 3,
+      "staticMaxRank": 1,
+      "dynamicMaxRank": 1,
+      "staticMaxReach": 5,
+      "dynamicMaxReach": 5
+    },
+    {
+      "idx": 24,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 25,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 26,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 27,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 28,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 29,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 30,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 31,
+      "n": 24,
+      "old": 3,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 6,
+      "dynamicMaxReach": 7
+    },
+    {
+      "idx": 32,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 33,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 34,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 35,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 36,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 37,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 38,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 39,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 40,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 41,
+      "n": 24,
+      "old": 3,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 6,
+      "dynamicMaxReach": 7
+    },
+    {
+      "idx": 42,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 43,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 44,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 45,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 46,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 47,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 48,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 49,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 50,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 51,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 52,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 53,
+      "n": 24,
+      "old": 0,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 0,
+      "dynamicMaxReach": 0
+    },
+    {
+      "idx": 54,
+      "n": 24,
+      "old": 1,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 4,
+      "dynamicMaxReach": 4
+    },
+    {
+      "idx": 55,
+      "n": 24,
+      "old": 3,
+      "staticMaxRank": 2,
+      "dynamicMaxRank": 3,
+      "staticMaxReach": 6,
+      "dynamicMaxReach": 7
+    }
+  ]
+}

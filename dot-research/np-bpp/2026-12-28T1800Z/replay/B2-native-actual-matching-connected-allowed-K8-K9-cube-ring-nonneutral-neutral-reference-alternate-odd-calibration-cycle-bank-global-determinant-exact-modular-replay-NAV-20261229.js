@@ -1,0 +1,206 @@
+function complete(C,t){
+ const keep=t.length;
+ function stats(){let d=Array.from({length:3},()=>new Int32Array(C)),p=new Map();for(let e of t)for(let a=0;a<3;a++){d[a][e[a]]++;for(let b=a+1;b<3;b++){let k=a+','+b+':'+e[a]+','+e[b];p.set(k,(p.get(k)||0)+1);}}return{d,p};}
+ let st=stats();if(st.d.some(a=>Array.from(a).some(x=>x>3))||[...st.p.values()].some(x=>x!==1))throw Error('partial');
+ const slots=st.d.map(a=>Array.from(a).flatMap((x,i)=>Array(3-x).fill(i))),M=slots[0].length;
+ if(M<=36||slots.some(a=>a.length!==M))throw Error('slots');
+ for(let i=0;i<M;i++)t.push(slots.map(a=>a[i]));
+ const pair=(a,b,x,y)=>a<b?a+','+b+':'+x+','+y:b+','+a+':'+y+','+x;
+ let swaps=0;
+ for(;;){
+  st=stats();let clash=null;
+  outer:for(let i=keep;i<t.length;i++)for(let a=0;a<3;a++)for(let b=a+1;b<3;b++)if(st.p.get(pair(a,b,t[i][a],t[i][b]))>1){clash=[i,b];break outer;}
+  if(!clash)break;const [i,b]=clash,e=t[i];let donor=-1;
+  outer:for(let j=keep;j<t.length;j++){if(i===j)continue;let f=t[j];for(let a=0;a<3;a++)if(a!==b&&(st.p.has(pair(a,b,e[a],f[b]))||st.p.has(pair(a,b,f[a],e[b]))))continue outer;donor=j;break;}
+  if(donor<0)throw Error('no donor');[t[i][b],t[donor][b]]=[t[donor][b],t[i][b]];if(++swaps>10*M)throw Error('cap');
+ }
+ const N=3*C;st=stats();if(t.length!==N||st.d.some(a=>Array.from(a).some(x=>x!==3))||[...st.p.values()].some(x=>x!==1))throw Error('completion');
+ return{C,N,keep,triples:t,swaps};
+}
+function nativeCheck(raw){
+ const {C,N,triples:t}=raw;
+ let d=Array.from({length:3},()=>new Int32Array(C)),pairs=new Set(),adj=Array.from({length:2*N},()=>[]);
+ t.forEach((e,id)=>{for(let a=0;a<3;a++){
+  d[a][e[a]]++;adj[a*C+e[a]].push(N+id);adj[N+id].push(a*C+e[a]);for(let b=a+1;b<3;b++){let k=a+','+b+':'+e[a]+','+e[b];if(pairs.has(k))throw Error('improper');pairs.add(k);}
+ }});
+ if(t.length!==N||d.some(a=>Array.from(a).some(x=>x!==3)))throw Error('degree');
+ let seen=new Set([0]),q=[0];for(let i=0;i<q.length;i++)for(let v of adj[q[i]])if(!seen.has(v)){seen.add(v);q.push(v);}if(q.length!==2*N)throw Error('disconn');
+}
+function affineControl(raw,name,supplied=null){
+  const {C,N,keep,triples}=raw;
+  const A=Array.from({length:C},()=>[]);
+  for(let e=0;e<keep;e++)A[triples[e][0]].push(e);
+  const mR=new Int32Array(C).fill(-1),mL=new Int32Array(C).fill(-1);
+  function aug(u,seen){for(let e of A[u]){let v=triples[e][1];if(seen[v])continue;seen[v]=1;let old=mR[v];if(old<0||aug(triples[old][0],seen)){mL[u]=e;mR[v]=e;return true;}}return false;}
+  if(supplied){for(let e of supplied){let[u,v]=triples[e];if(mL[u]>=0||mR[v]>=0)throw Error('bad supplied');mL[u]=mR[v]=e;}}else for(let u=0;u<C;u++)if(!aug(u,new Uint8Array(C)))throw Error('no PM');
+  const ref=[...mL],refSet=new Set(ref),refRight=new Int32Array(C);
+  for(let u=0;u<C;u++)refRight[triples[ref[u]][1]]=u;
+  const score=es=>{let q=new Uint8Array(C);for(let e of es)q[triples[e][2]]^=1;return Array.from(q).reduce((a,b)=>a+b,0);},Q0=score(ref);
+  function actualPM(es){let L=new Set(),R=new Set();for(let e of es){if(e<0||e>=keep)return false;L.add(triples[e][0]);R.add(triples[e][1]);}return es.length===C&&L.size===C&&R.size===C;}
+  if(!actualPM(ref))throw Error('bad ref');
+  const arcs=[];for(let e=0;e<keep;e++)if(!refSet.has(e))arcs.push({e,u:triples[e][0],v:refRight[triples[e][1]]});
+  const DA=Array.from({length:C},()=>[]);for(let i=0;i<arcs.length;i++)DA[arcs[i].u].push(i);
+  function path(u,v,allowed=null){
+    const Q=[u],prev=new Int32Array(C).fill(-2);prev[u]=-1;
+    for(let i=0;i<Q.length;i++){if(Q[i]===v)break;for(let e of DA[Q[i]])if(!allowed||allowed.has(e)){let w=arcs[e].v;if(prev[w]===-2){prev[w]=e;Q.push(w);}}}
+    if(prev[v]===-2)return null;const out=[];for(let w=v;w!==u;){let e=prev[w];out.push(e);w=arcs[e].u;}return out.reverse();
+  }
+  const allowedA=new Set();for(let i=0;i<arcs.length;i++)if(path(arcs[i].v,arcs[i].u)!==null)allowedA.add(i);
+  const allowedE=new Set(ref);for(let i of allowedA)allowedE.add(arcs[i].e);
+  const comp=new Int32Array(C).fill(-1),roots=[];
+  for(let i=0;i<C;i++)if(comp[i]<0){
+    let k=roots.length;roots.push(i);
+    for(let j=0;j<C;j++)if(path(i,j,allowedA)!==null&&path(j,i,allowedA)!==null)comp[j]=k;
+  }
+  const fw=Array.from({length:C},(_,v)=>path(roots[comp[v]],v,allowedA)),bw=Array.from({length:C},(_,v)=>path(v,roots[comp[v]],allowedA));
+  const cache=new Map(),cycles=[],coef=new Map(),w=new Int32Array(keep);
+  function decompose(W){
+    if(!W.length)return [];
+    let vs=[arcs[W[0]].u],es=[],out=[];
+    for(let e of W){
+      const a=arcs[e];if(vs.at(-1)!==a.u)throw Error('walk');
+      let j=vs.indexOf(a.v);
+      if(j<0){es.push(e);vs.push(a.v);}else{out.push([...es.slice(j),e]);es=es.slice(0,j);vs=vs.slice(0,j+1);}
+    }
+    if(es.length)throw Error('walk not closed');
+    return out;
+  }
+  function cycleID(es){
+    const key=[...es].sort((a,b)=>a-b).join(',');if(cache.has(key))return cache.get(key);
+    let M=[...ref];for(let i of es){let a=arcs[i];M[a.u]=a.e;}
+    if(!actualPM(M))throw Error('actual cycle switch');
+    const id=cycles.length;cycles.push({M,delta:score(M)-Q0,es});cache.set(key,id);return id;
+  }
+  let maxWeight=0;
+  for(let i of allowedA){
+    const a=arcs[i],W1=[...fw[a.u],i,...bw[a.v]],W2=[...fw[a.v],...bw[a.v]],map=new Map();
+    for(let C of decompose(W1)){let j=cycleID(C);map.set(j,(map.get(j)||0)+1);}
+    for(let C of decompose(W2)){let j=cycleID(C);map.set(j,(map.get(j)||0)-1);}
+    let z=0;for(let [j,m] of map)z+=m*cycles[j].delta;
+    w[a.e]=z;coef.set(a.e,map);maxWeight=Math.max(maxWeight,Math.abs(z));
+  }
+  if(maxWeight>4*C*C)throw Error('bounded integer potential');
+  const predicted=M=>Q0+M.reduce((a,e)=>a+w[e],0);
+ return {Q0,w:[...w],ref,cycles,coef,predicted,arcs};
+}const abs=a=>a<0n?-a:a,gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){let t=a%b;a=b;b=t;}return a;},
+rat=(a,b=1n)=>{if(!b)throw Error('div');if(b<0n){a=-a;b=-b;}let g=gcd(a,b);return[a/g,b/g];},
+add=(a,b)=>rat(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),neg=a=>[-a[0],a[1]],sub=(a,b)=>rat(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),mul=(a,b)=>rat(a[0]*b[0],a[1]*b[1]),div=(a,b)=>rat(a[0]*b[1],a[1]*b[0]),zero=a=>!a[0],eq=(a,b)=>a[0]===b[0]&&a[1]===b[1],R=a=>rat(BigInt(a));
+
+function make(t,neutral=false){
+ let E=[];for(let i=0;i<t;i++)for(let j=i+1;j<t;j++)E.push([i,j]);let C=2*E.length,N=3*C,inc=Array.from({length:t},()=>[]),tr=[],modes=[],chosen=[];
+ E.forEach((e,k)=>{inc[e[0]].push([k,0]);inc[e[1]].push([k,1]);});
+ let pos=0;
+ for(let i=0;i<t;i++){let a=pos,d=inc[i].length;pos+=d;let m=[[],[]];
+  for(let j=0;j<d;j++){let[e,b]=inc[i][j],diag=[a+j,a+j,2*e+b];m[0].push(tr.length);tr.push(diag);m[1].push(tr.length);tr.push([a+(j+1)%d,a+j,2*e+1-b]);
+   if(E[e].includes((i+1)%t))chosen[i]={vertex:a+j,color:diag[2],diag:m[0].at(-1)};
+  }modes.push(m);
+ }
+ if(chosen.some(x=>!x)||new Set(chosen.map(x=>x.color)).size!==t)throw Error('designated');
+ let ring=[];for(let i=0;i<t;i++){ring.push(tr.length);tr.push([chosen[i].vertex,chosen[(i+1)%t].vertex,chosen[(i+2)%t].color ^ (neutral||i===0?0:1)]);}
+ ring.push(...modes.flatMap(m=>m[0]).filter(e=>!chosen.some(x=>x.diag===e)));
+ let raw=complete(C,tr);nativeCheck(raw);
+ let sd=(0x5da1c8f2^t)>>>0;function rand(){sd^=sd<<13;sd^=sd>>>17;sd^=sd<<5;return sd>>>0;}
+ function shuffle(a){for(let i=a.length-1;i>0;i--){let j=rand()%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+ let p=Array.from({length:3},()=>shuffle(Array.from({length:C},(_,i)=>i))),order=[...shuffle(Array.from({length:raw.keep},(_,e)=>e)),...shuffle(Array.from({length:N-raw.keep},(_,i)=>raw.keep+i))],inv=new Int32Array(N);order.forEach((j,i)=>inv[j]=i);
+ raw.triples=order.map(e=>tr[e].map((v,j)=>p[j][v]));nativeCheck(raw);return{raw,modes:modes.map(m=>m.map(M=>M.map(e=>inv[e]))),ring:ring.map(e=>inv[e])};
+}
+function getPM(raw,ban=-1){
+ let {C,keep,triples}=raw,A=Array.from({length:C},()=>[]);for(let e=0;e<keep;e++)if(e!==ban)A[triples[e][0]].push(e);
+ let L=new Int32Array(C).fill(-1),R=new Int32Array(C).fill(-1);
+ function aug(u,S){for(let e of A[u]){let v=triples[e][1];if(S[v])continue;S[v]=1;let old=R[v];if(old<0||aug(triples[old][0],S)){L[u]=R[v]=e;return true;}}return false;}
+ for(let u=0;u<C;u++)if(!aug(u,new Uint8Array(C)))return null;return [...L];
+}
+function fitCycle(bank,u){
+ let n=bank.arcs.length,A=bank.cycles.map((cy,i)=>[...Array.from({length:n},(_,e)=>R(cy.es.includes(e)?1:0)),u[i]]),piv=[],k=0;
+ for(let col=0;col<n;col++){let i=k;while(i<A.length&&zero(A[i][col]))i++;if(i===A.length)continue;[A[i],A[k]]=[A[k],A[i]];let a=A[k][col];A[k]=A[k].map(x=>div(x,a));for(let j=0;j<A.length;j++)if(j!==k&&!zero(A[j][col])){let z=A[j][col];A[j]=A[j].map((x,b)=>sub(x,mul(z,A[k][b])));}piv.push(col);k++;}
+ for(let r of A)if(r.slice(0,n).every(zero)&&!zero(r[n]))return null;
+ let w=Array.from({length:n},()=>R(0));for(let i=0;i<k;i++)w[piv[i]]=A[i][n];return w;
+}
+function isqrt(x){if(x<0n)return null;let lo=0n,hi=1n;while(hi*hi<x)hi*=2n;while(lo+1n<hi){let m=(lo+hi)/2n;if(m*m<=x)lo=m;else hi=m;}if(lo*lo===x)return lo;if(hi*hi===x)return hi;return null;}
+function qroots(a,b,c){
+ let D=1n;for(let x of [a,b,c])D=D/gcd(D,x[1])*x[1];let [A,B,C]=[a,b,c].map(x=>x[0]*(D/x[1]));if(!A){if(!B)return[];return[rat(-C,B)];}
+ let s=isqrt(B*B-4n*A*C);if(s===null)return[];let r=[rat(-B+s,2n*A),rat(-B-s,2n*A)];return eq(r[0],r[1])?[r[0]]:r;
+}
+function calibrate(raw,bank){
+ let {C,triples}=raw,{cycles,arcs,ref,Q0}=bank,n=cycles.length,sets=cycles.map(c=>new Set(c.es.map(i=>arcs[i].u))),D=Array.from({length:n},()=>Array(n).fill(null)),adj=Array.from({length:n},()=>[]);
+ const score=M=>{let o=new Uint8Array(C);for(let e of M)o[triples[e][2]]^=1;return o.reduce((a,b)=>a+b,0);};
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(![...sets[i]].some(v=>sets[j].has(v))){
+  let M=[...ref];for(let e of [...cycles[i].es,...cycles[j].es])M[arcs[e].u]=arcs[e].e;
+  if(new Set(M.map(e=>triples[e][1])).size!==C)throw Error('not disjoint');
+  let d=score(M)-Q0-cycles[i].delta-cycles[j].delta;D[i][j]=D[j][i]=d;if(d){adj[i].push(j);adj[j].push(i);}
+ }
+ let col=new Int32Array(n).fill(-1),parent=new Int32Array(n).fill(-1),odd=null;
+ for(let u=0;u<n&&!odd;u++)if(col[u]<0){let Q=[u];col[u]=0;for(let i=0;i<Q.length&&!odd;i++)for(let v of adj[Q[i]]){if(col[v]<0){col[v]=1-col[Q[i]];parent[v]=Q[i];Q.push(v);}else if(col[v]===col[Q[i]]){
+   let a=[],b=[],x=Q[i],y=v;while(x>=0){a.push(x);x=parent[x];}while(y>=0){b.push(y);y=parent[y];}
+   let j=a.findIndex(z=>b.includes(z)),k=b.indexOf(a[j]);odd=[...a.slice(0,j+1),...b.slice(0,k).reverse()];if(odd.length%2!==1)throw Error('even');break;
+  }}}
+ if(!odd)return null;
+ let kap=R(1);for(let i=0;i<odd.length;i++){let d=R(D[odd[i]][odd[(i+1)%odd.length]]);kap=i%2?div(kap,d):mul(kap,d);}
+ let root=odd[0],u=Array(n).fill(null),Q=[root];u[root]=R(1);for(let i=0;i<Q.length;i++)for(let v of adj[Q[i]]){let z=div(R(D[Q[i]][v]),mul(kap,u[Q[i]]));if(u[v]===null){u[v]=z;Q.push(v);}else if(!eq(u[v],z))return null;}
+ let calibrated=Q.length,zeros=0,uncovered=[];
+ for(let i=0;i<n;i++)if(u[i]===null){if(Q.some(j=>D[i][j]!==null)){u[i]=R(0);zeros++;}else uncovered.push(i);}
+ let beta=div(kap,R(2)),alpha=sub(R(cycles[root].delta),beta);
+ for(let i=0;i<n;i++)if(u[i]&&!eq(add(mul(alpha,u[i]),mul(beta,mul(u[i],u[i]))),R(cycles[i].delta)))return null;
+ return{kap,beta,alpha,u,D,odd,calibrated,zeros,uncovered};
+}
+function fPoly(raw,Q0,alpha,beta,w){
+ let F=new Map();
+ function addT(T,c){if(zero(c))return;let key=[...new Set(T)].sort((a,b)=>a-b).join(','),z=add(F.get(key)||R(0),c);if(zero(z))F.delete(key);else F.set(key,z);}
+ addT([],R(-Q0));let U=Array.from({length:raw.C},()=>[]);for(let e=0;e<raw.keep;e++)U[raw.triples[e][2]].push(e);
+ for(let es of U)for(let mask=1;mask<(1<<es.length);mask++){let T=es.filter((_,i)=>(mask>>i)&1);addT(T,rat((-2n)**BigInt(T.length-1)));}
+ let es=w.map((a,e)=>[e,a]).filter(([e,a])=>!zero(a));
+ for(let[e,a] of es)addT([e],neg(mul(alpha,a)));
+ for(let[e,a] of es)for(let[f,b] of es)addT([e,f],neg(mul(beta,mul(a,b))));
+ let d=1n;for(let a of F.values())d=d/gcd(d,a[1])*a[1];
+ return{D:d,F:new Map([...F].map(([k,a])=>[k,a[0]*(d/a[1])]))};
+}
+function det(M){let n=M.length;if(!n)return 1n;let sg=1n,prev=1n;for(let k=0;k<n-1;k++){let i=k;while(i<n&&!M[i][k])i++;if(i===n)return 0n;if(i!==k){[M[k],M[i]]=[M[i],M[k]];sg=-sg;}let p=M[k][k];for(let a=k+1;a<n;a++){for(let b=k+1;b<n;b++){let z=M[a][b]*p-M[a][k]*M[k][b];if(z%prev)throw Error('det');M[a][b]=z/prev;}M[a][k]=0n;}prev=p;}return sg*M[n-1][n-1];}
+const sign=a=>{let z=1n;for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)if(a[i]>a[j])z=-z;return z;};
+function evalDet(raw,F,X){
+ let {C,keep,triples}=raw,mat=Array.from({length:C},()=>Array(C).fill(0n)),I=Array.from({length:C},(_,i)=>i);for(let e=0;e<keep;e++)mat[triples[e][0]][triples[e][1]]+=X[e];
+ let z=0n;
+ for(let[k,a] of F){let T=k?k.split(',').map(Number):[],P=T.map(e=>[triples[e][0],triples[e][1],e]).sort((a,b)=>a[0]-b[0]),l=P.map(x=>x[0]),r=P.map(x=>x[1]);if(new Set(l).size!==T.length||new Set(r).size!==T.length)continue;let ll=I.filter(i=>!l.includes(i)),rr=I.filter(i=>!r.includes(i));z+=a*sign([...l,...ll])*sign([...r,...rr])*T.reduce((z,e)=>z*X[e],1n)*det(ll.map(i=>rr.map(j=>mat[i][j])));}
+ return z;
+}
+function run(t,neutral=false){
+ let {raw,modes,ring}=make(t,neutral),{C,N,keep,triples}=raw,first=getPM(raw),refs=[first],tryLog=[],winner=null;
+ for(let i=0;i<first.length;i++){let M=getPM(raw,first[i]);if(M)refs.push(M);}
+ const score=M=>{let o=new Uint8Array(C);for(let e of M)o[triples[e][2]]^=1;return{Q:o.reduce((a,b)=>a+b,0),p:Array.from(o).join('')};};
+ let all=[];for(let mask=0;mask<2**t;mask++){let M=modes.flatMap((m,i)=>m[(mask>>i)&1]),s=score(M);all.push({M,Q:s.Q,p:s.p});}all.push({M:ring,...score(ring)});
+ let X=Array.from({length:keep},(_,e)=>BigInt((e*37+7)%17+1));
+ for(let q=0;q<refs.length&&!winner;q++){
+  let bank=affineControl(raw,'ref',refs[q]),cal=calibrate(raw,bank);tryLog.push({bank:bank.cycles.length,cal:cal?cal.calibrated:null,uncovered:cal?cal.uncovered.length:null});
+  if(!cal)continue;
+  function rec(k,u){
+   if(winner)return;
+   if(k<cal.uncovered.length){let i=cal.uncovered[k];for(let z of qroots(cal.beta,cal.alpha,R(-bank.cycles[i].delta))){let a=[...u];a[i]=z;rec(k+1,a);}return;}
+   for(let i=0;i<u.length;i++)for(let j=i+1;j<u.length;j++)if(cal.D[i][j]!==null&&!eq(mul(cal.kap,mul(u[i],u[j])),R(cal.D[i][j])))return;
+   let arcW=fitCycle(bank,u);if(!arcW)return;let w=Array.from({length:keep},()=>R(0));bank.arcs.forEach((a,i)=>w[a.e]=arcW[i]);
+   let h=M=>M.reduce((a,e)=>add(a,w[e]),R(0)),pred=M=>add(add(R(bank.Q0),mul(cal.alpha,h(M))),mul(cal.beta,mul(h(M),h(M))));
+   let F=fPoly(raw,bank.Q0,cal.alpha,cal.beta,w),value=evalDet(raw,F.F,X),wanted=all.reduce((a,z)=>{let f=mul(R(F.D),sub(R(z.Q),pred(z.M)));if(f[1]!==1n)throw Error('scaled');let M=[...z.M].sort((a,b)=>triples[a][0]-triples[b][0]);return a+f[0]*sign(M.map(e=>triples[e][1]))*M.reduce((z,e)=>z*X[e],1n);},0n);
+   if(value!==wanted)throw Error('whole determinant');if(value)return;if(all.some(z=>!eq(pred(z.M),R(z.Q))))throw Error('false zero');
+   winner={q,bank,cal,w,u,Fterms:F.F.size,h};
+  }
+  rec(0,cal.u);
+ }
+ if(!winner)throw Error('no acquisition');
+ let {bank,cal,w,h}=winner;
+ let D=1n;for(let a of w)D=D/gcd(D,a[1])*a[1];let W=w.map(a=>a[0]*(D/a[1])),alpha=div(cal.alpha,R(D)),beta=div(cal.beta,R(D*D)),T=[];
+ for(let q=0;q<=C;q++)for(let z of qroots(beta,alpha,R(bank.Q0-q)))if(z[1]===1n)T.push(z[0]);T=[...new Set(T)];
+ let hInt=M=>M.reduce((a,e)=>a+W[e],0n);if(all.some(z=>!T.includes(hInt(z.M))))throw Error('cost list');
+ function mod(a,p){return Number((a%BigInt(p)+BigInt(p))%BigInt(p));}
+ function prime(a){if(a<2)return false;for(let i=2;i*i<=a;i++)if(a%i===0)return false;return true;}
+ let p=2;while(!prime(p)||new Set(T.map(z=>mod(z,p))).size!==T.length)p++;
+ // Exact modular determinant coefficient specialization on the independently verified cube-or-ring face.
+ let LG=modes.flatMap(m=>m[0].map(e=>triples[e][0]).sort((a,b)=>a-b)),RG=modes.flatMap(m=>m[0].map(e=>triples[e][1]).sort((a,b)=>a-b)),li=new Map(LG.map((v,i)=>[v,i])),ri=new Map(RG.map((v,i)=>[v,i]));
+ function mweight(M){return sign([...M].sort((a,b)=>li.get(triples[a][0])-li.get(triples[b][0])).map(e=>ri.get(triples[e][1])))*M.reduce((a,e)=>a*X[e],1n);}
+ let mw=modes.map(m=>m.map(M=>mweight(M))),mc=modes.map(m=>m.map(M=>hInt(M))),wr=mweight(ring),cr=hInt(ring);
+ function coeff(target,fixed,includeRing){let a=Array(p).fill(0n);a[0]=1n;for(let i=0;i<t;i++){let b=Array(p).fill(0n);for(let k=0;k<p;k++)for(let z=0;z<2;z++)if(fixed[i]<0||fixed[i]===z)b[(k+mod(mc[i][z],p))%p]+=a[k]*mw[i][z];a=b;}return a[target]+(includeRing&&mod(cr,p)===target?wr:0n);}
+ let checks=0,targets=[];
+ for(let z of T){let k=mod(z,p),got=coeff(k,Array(t).fill(-1),true),want=all.filter(a=>hInt(a.M)===z).reduce((a,x)=>a+mweight(x.M),0n);if(got!==want)throw Error('cost');checks++;
+  let q=add(add(R(bank.Q0),mul(alpha,R(z))),mul(beta,R(z*z)));
+  if(got&&eq(q,R(C))){let M;if(cr===z)M=ring;else{let f=Array(t).fill(-1);for(let i=0;i<t;i++){f[i]=0;if(!coeff(k,f,false))f[i]=1;if(!coeff(k,f,false))throw Error('extract');}M=modes.flatMap((m,i)=>m[f[i]]);}if(hInt(M)!==z||score(M).Q!==C)throw Error('target');let ct=new Uint8Array(N);for(let e of M)for(let j=0;j<3;j++)ct[j*C+triples[e][j]]++;if(ct.some(x=>x!==1))throw Error('physical');targets.push(z.toString());}
+ }
+ text({t,neutral,N,C,keep,repair:raw.swaps,initialRing:first.every(e=>ring.includes(e)),initialQ:score(first).Q,PMs:all.length,parity:new Set(all.map(x=>x.p)).size,rainbow:all.filter(x=>x.Q===C).length,referencesTried:tryLog,bank:bank.cycles.length,calibrated:cal.calibrated,uncovered:cal.uncovered.length,oddCycleLength:cal.odd.length,kap:cal.kap.join('/'),alpha:cal.alpha.join('/'),beta:cal.beta.join('/'),uncoveredValues:cal.uncovered.map(i=>winner.u[i].join('/')),globalIdentityTerms:winner.Fterms,Tsize:T.length,p,checks,targets,allD0:true});
+}
+run(8,false);run(9,false);run(8,true);run(9,true);

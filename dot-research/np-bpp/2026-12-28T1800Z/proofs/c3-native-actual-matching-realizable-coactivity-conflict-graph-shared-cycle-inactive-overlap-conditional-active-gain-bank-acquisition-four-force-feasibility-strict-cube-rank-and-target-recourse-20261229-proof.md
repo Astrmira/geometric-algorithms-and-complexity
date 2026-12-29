@@ -1,0 +1,70 @@
+# Realizable co-activity conflict graph for conditional-active cycle banks
+
+Date: 2026-12-29 UTC. C3 constructive follow-up to measured periodic-cycle acquisition, combined conflict/gain cutrank bank selection, and both independent and dependent active cycle quotients. This note replaces the sufficient static condition that every selected cycle support be vertex-disjoint by a mechanically verifiable weaker condition: **on every allowed representative perfect matching, the simultaneously active cycles are vertex-disjoint**. It does not assert arbitrary overlapping cycle toggles are safe. No raw inventories accessed.
+
+## 1. Actual co-activity conflicts, exact polynomial acquisition
+
+Fix an actual cubic L/R graph from the supplied three-cover physical incidence formulation, and an explicit candidate bank of simple even alternating-eligible cycles C_i with actual material IDs. For each cycle record its two internally perfect alternating sets A_i,B_i. We do not require that all cycles are alternating relative to one common perfect matching (if they are, a caveat below applies). Its activation flag on an allowed perfect matching M is
+  a_i(M)=1[A_i subset M]+1[B_i subset M].
+These two events are disjoint, so it is a Boolean bit and its positive value means XOR of C_i toggles M to a legitimate perfect matching provided the cycle's other pattern is allowed in the graph where the final switch is performed.
+
+Define the STATIC conflict graph F_stat on candidate IDs by geometric shared L/R vertex. Define the REALIZABLE CO-ACTIVITY conflict graph F_act as follows:
+  i,j adjacent iff C_i,C_j share an actual L/R vertex AND there exists an allowed representative perfect matching M with a_i(M)=a_j(M)=1.
+It is a subgraph of F_stat. Only simultaneous activations matter, not whether the supports overlap in some unselected/inactive hypothetical state.
+
+Acquire this graph exactly in polynomial time in the explicit bank size and graph size. For each geometrically overlapping pair, test the four combinations of their alternating patterns (A_i or B_i, A_j or B_j) as forced material edge sets. A pair that forces two distinct edges at one physical vertex is immediately incompatible. Otherwise delete all competing edges at their endpoints, retain the forced edges, and solve ordinary bipartite perfect matching feasibility in the resulting graph (or remove the forced endpoints and test the rest). If at least one of the four tests succeeds, the two activations are jointly realizable; if none succeeds, no allowed perfect matching can activate both. This is just exact ordinary matching feasibility, not an oracle for the U parity target. Parallel original material IDs remain distinct in each forced pattern. The physical graph/allowed initial representative scope for these tests is fixed, and every subsequent representative restriction is a subset of that original tested scope.
+
+Select any stable subset of this co-activity conflict graph. For EVERY allowed representative M, the actually active members of the selected bank are pairwise geometrically vertex-disjoint. Otherwise an overlapping active pair in that M would witness a conflict edge, contradicting stability. Therefore the original active cycles may be toggled simultaneously and independently, even though the candidate bank's inactive supports need not be disjoint.
+
+### 1.1 Same-reference caveat and scope of toggles
+
+If every candidate cycle is alternating relative to ONE common reference matching M_ref, and M_ref is itself in the originally tested representative graph, then every candidate is active on M_ref. In that case every geometric overlap has the same coactivity witness M_ref, and F_act=F_stat. The weaker conflict graph buys nothing for that unconditional common-reference dictionary. To obtain a larger bank it is relevant to use multiple reference matchings / general even cycles, or test on an initial representative face excluding that common reference.
+
+The underlying physical graph for final recourse and the initial tested representative scope must be distinguished. During witness extraction one may force/delete edges to search within a smaller representative matching slice; final original-graph switch backfill may leave that artificial slice. The measured active set is always the one of the initial representative M. The exact backfill proofs below require only this ORIGINAL set to be pairwise vertex-disjoint, and never require that an initially inactive overlapping cycle remain inactive after a switch. Thus even when the tested representative scope is smaller than the allowed final physical graph, the single-step simultaneous recourse conclusion remains valid provided both full alternate material patterns lie in the final allowed graph and all final protected pins are respected.
+
+There is a useful stronger special case: if both alternates of every selected cycle are contained in the same original graph ON WHICH coactivity was tested, each active switch stays in that graph. A switched active cycle remains internally active and no previously inactive cycle overlapping it can become active there (otherwise the measured no-coactivity condition of that pair would be violated). Disjoint inactive cycles are unchanged by the switch. Thus in this closed initial-graph setting the activity vector is in fact preserved under sequential toggles of originally active cycles. We do not use this stronger statement for any case whose final recourse leaves the tested scope. In all cases the safe theorem uses only the original simultaneous active set.
+
+## 2. Nonlinear parity reachability and measured joint bank selection
+
+For actual U syndrome s(M)=1+A_U 1_M, let d_i=A_U 1_{C_i} be each measured physical cycle gain. On the selected bank, all originally active cycles in each M are vertex-disjoint by Section 1. Their toggles may therefore be used in any subset, and their effect on s is the corresponding binary sum of d_i. This is exactly the single-step premise needed for the two earlier nonlinear quotients:
+- If the bank gains are independent, use a linear coordinate split of s into (beta,alpha) along their span and complement, and define modified syndrome (beta,(1-a_i)alpha_i). Its zero profiles are exactly representatives whose original active cycles can toggle to a true physical target; weighted near reconstruction uses the same gain columns and outside complement.
+- If the gains are dependent, the complete cocircuit bank criterion of the preceding dependent theorem applies: complement zero and no inactive-cocircuit violation iff s is in the span of the originally active gains. Solve the Gaussian active system and toggle the selected originally active cycles. The physical weight-two gain-graph near variant likewise applies under its own premise.
+
+These statements do not require globally disjoint cycle masks once the exact measured coactivity restriction assures disjointness within each actual active set. No generic new target solution is assumed. The predicate detects existence of the specified simultaneous local recourse; where an additional sequence with newly activated overlapping cycles might exist, we make no claim of capturing all such sequences.
+
+The actual determinant moment expansion is unchanged. Each activation remains two disjoint edge-force monomials; parity characters and their products are evaluated using exact signed determinants with literal original forced material subsets. An incompatible force product is zero; a compatible product is represented by deleting competing edges of its forced endpoints. The Mahler L1/L2 rank-free detector on the modified syndrome therefore applies under its separate verified high-good residual/degree conditions. Original representative restrictions preserve the exact measured coactivity guarantee (they only delete matchings), and the eventual backfilled physical word is verified on original rows.
+
+In particular, the combined cutrank+gain matroid connectivity DP of the preceding theorem can select a maximum-cardinality independent-gain stable bank of F_act, with exact deterministic width acquisition under its measured small combined-width premise. This may be strictly larger than the corresponding static conflict stable bank; it uses the same binary adjacency and gain interface proof, not a special new selection algorithm. Neither coactivity graph is asserted to have universally favorable width. Actual candidate cycles with nonzero gains can be supplied or separately acquired (e.g. union of scanners from multiple reference matchings). Our four-force tests are polynomial in that explicit candidate count, not an enumeration of all even cycles on large graphs.
+
+## 3. Strict fixed actual cube census
+
+We choose a complete, small analytic bank without target-dependent tuning: the ordinary four-by-four cube L/R graph of the earlier controls, whose edge IDs are 3l+c, l=0,...,3, c=0,1,2, right endpoint l+c+1 modulo4. It has nine perfect matchings. Enumerate the symmetric difference of every pair of these perfect matchings, decompose each difference into its vertex-disjoint alternating cycles, and retain all distinct actual cycle masks. This is precisely the complete bank of even simple cycles that are active on at least one of the actual matchings: any active cycle at M can be toggled to another matching M' whose difference from M is exactly that cycle, and every component of the difference of two matchings is an actual active cycle in each. The complete bank has 24 actual cycle masks.
+
+Use every one of the 56 proper partitions of these 12 materials into four U triples, each with distinct L/R endpoints, as predeclared in our earlier controls. For each U partition, compute every measured cycle U gain, both geometric and realized coactivity conflict graphs. Verify every force-feasibility result independently against the exact activation sets from the nine literal perfect matchings. Exhaustively enumerate all stable subsets with independent gains (the maximum possible gain rank is small here), compute maximum rank and maximum number of original matching representatives that can toggle to a true target. The entire finite census is fixed, not tuned after observing one case.
+
+Results:
+- 56 actual banks, 504 exact L/R perfect matchings total, 1,344 cycle entries (24 per bank);
+- 15,288 geometrically overlapping pairs, 61,152 ordinary four-force matching tests; 8,904 actual coactivity conflict edges, 6,384 geometric conflicts removed;
+- 9,576 common-reference selected-pair comparisons, static and coactive exactly equal as predicted;
+- 9,776 exhaustive independent stable bank subsets tested across the two conflict graphs;
+- maximum independent gain rank strictly increases in 54 of 56 physical U partitions;
+- maximum number of representatives with actual target recourse strictly increases in 6 of the 56 partitions.
+Each accepted active subset is checked for vertex-disjointness and every zero syndrome backfill is verified to be an original literal exact-one word. No probabilistic or numeric tests are used.
+
+### 3.1 Explicit strict first cube partition
+
+The fixed first lexicographic U partition is {0,3,6},{1,4,9},{2,7,10},{5,8,11}. Its nine L/R perfect matchings, in the replay enumeration order, have local hexadecimal masks
+  [249,891,861,492,312,462,48c,30c,924],
+with U syndrome masks respectively
+  [c,0,f,f,5,0,a,0,3].
+Thus exactly three true original targets (indices 1,5,7).
+
+The exact maximum gain rank of a static geometrically independent cycle bank is two, whereas the coactivity graph admits independent gain rank three, for example actual cycle masks [0x1e,0x1b5,0x62b] with independent U gains [0x5,0x3,0xc]. Although some of these supports overlap, none of the overlapping pairs can be active together in an allowed perfect matching, as verified by the four literal force-pattern tests.
+
+The strict maximum target-recoursable representative count comparison is six (static bank) versus seven (coactivity bank). One attaining dynamic bank uses actual cycle masks [0x1e,0x1b5,0x780] of independent physical U gains [0x5,0x3,0xa]. Its activation-set masks on the nine enumerated matchings are [0xd8,0x102,0xd8] respectively. The first and last cycles are physically disjoint, may activate together, and have gain sum 0xf. The middle cycle is active on a disjoint set of representatives from those two; any overlaps are unrealizable together. Thus the three original targets remain reachable. The representative with syndrome 0xf at index3 toggles both first and last; the representatives at indices4 and6 toggle the first or last as needed to cancel 0x5 or 0xa; index8 toggles the middle to cancel 0x3. The resulting seven reachable representatives are all verified via literal original physical backfill. The exhaustive static-bank comparison establishes six as its best count on this fixed instance.
+
+This demonstrates real structural gain over geometric disjointness: not merely an abstract wider candidate set, but an actual strict increased independent gain rank and actual enlarged target-recoursable class on true physical incidence. Counts of those representative profiles are NOT counts of distinct original targets. The cube is a short-girth control; no extrapolation of its observed fraction or rank gain to all inputs is made.
+
+## 4. Limits
+
+The coactivity conflict graph is mechanically acquired exactly once an explicit cycle bank and tested original representative graph are supplied. It can be used in the previous combined conflict/gain rank solver even if the graph is dense, provided its measured connectivity width bound holds. It does not guarantee a disjoint active bank of large gain rank, a useful low-degree residual polynomial, favorable covariance or a generic near-target face. In particular the common-reference full-graph periodic bank has no dynamic overlap reduction by this test. No high-girth strict carrier for this additional coactivity advantage is asserted here, no target count identity, no universal B2 solver/NP inclusion or solver lower bound.
