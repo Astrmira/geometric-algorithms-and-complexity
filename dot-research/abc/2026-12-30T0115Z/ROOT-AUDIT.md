@@ -1,0 +1,1 @@
+Root checked exact linear normalization w=theta*y1 straightens affine normals, transformed restricted query norm<=sqrt2 and margin retained, complementary query bands O(log(1/theta)). Bound conditional on two mean-small normals, not general ten-equation closure.
