@@ -1,0 +1,144 @@
+{
+  "centerVolumes": 5,
+  "minVolume": "1050912/3056473",
+  "circleJetExclusions": [
+    [
+      "-2032/1617",
+      "-1472/4851"
+    ],
+    [
+      "-53856/22981",
+      "44096/22981"
+    ],
+    [
+      "-11472/6517",
+      "7936/6517"
+    ],
+    [
+      "-32288/15477",
+      "-157984/46431"
+    ],
+    [
+      "160/4389",
+      "-25120/13167"
+    ],
+    [
+      "2784/931",
+      "-14176/8911"
+    ]
+  ],
+  "referencePureFirstRank": 6,
+  "referencePureSecondRank": 7,
+  "banks": [
+    {
+      "H": 20,
+      "mixed": false,
+      "tOverH": "32768/1",
+      "actualHeightSecondFloor1e6": "244",
+      "referenceMinor": "-136202707182/22819215173",
+      "actualMinorFloor1e6": "-6603136",
+      "productSecond": "-1885696/501809",
+      "physicalZCoefficients": [
+        "0/1",
+        "1/1"
+      ],
+      "points": 9,
+      "volumeChecks": 36,
+      "anchorCopies": "290",
+      "meanFloor1e6": "1141589",
+      "tests": 36,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 324
+      }
+    },
+    {
+      "H": 40,
+      "mixed": false,
+      "tOverH": "1073741824/1",
+      "actualHeightSecondFloor1e6": "0",
+      "referenceMinor": "-136202707182/22819215173",
+      "actualMinorFloor1e6": "-5987063",
+      "productSecond": "-1885696/501809",
+      "physicalZCoefficients": [
+        "0/1",
+        "1/1"
+      ],
+      "points": 9,
+      "volumeChecks": 36,
+      "anchorCopies": "290",
+      "meanFloor1e6": "1141311",
+      "tests": 36,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 324
+      }
+    },
+    {
+      "H": 20,
+      "mixed": true,
+      "tOverH": "1024/1",
+      "actualHeightSecondFloor1e6": "999996",
+      "referenceMinor": "-5637365200053248/1257702906730347",
+      "actualMinorFloor1e6": "-4483152",
+      "productSecond": "-1885696/501809",
+      "physicalZCoefficients": [
+        "69819773717/15038027298",
+        "1885696/501809"
+      ],
+      "points": 9,
+      "volumeChecks": 36,
+      "anchorCopies": "310",
+      "meanFloor1e6": "1141437",
+      "tests": 35,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 315
+      }
+    },
+    {
+      "H": 40,
+      "mixed": true,
+      "tOverH": "1048576/1",
+      "actualHeightSecondFloor1e6": "999999",
+      "referenceMinor": "-5637365200053248/1257702906730347",
+      "actualMinorFloor1e6": "-4482272",
+      "productSecond": "-1885696/501809",
+      "physicalZCoefficients": [
+        "69819773717/15038027298",
+        "1885696/501809"
+      ],
+      "points": 9,
+      "volumeChecks": 36,
+      "anchorCopies": "310",
+      "meanFloor1e6": "1141404",
+      "tests": 35,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 315
+      }
+    }
+  ],
+  "totals": {
+    "points": 36,
+    "volumeChecks": 144,
+    "tests": 142,
+    "cramer": 252,
+    "recon": 36,
+    "actualExactRows": 56,
+    "physicalRows": 72,
+    "margin": 1278
+  }
+}
