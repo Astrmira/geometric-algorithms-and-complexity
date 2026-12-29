@@ -1,0 +1,3 @@
+# C4 verified intermediate global 117/50=2.34
+
+This earlier signed five-variable proof is retained in full even though the stronger [2.35](../cert-c4-235-20261229/) bound is already verified. Direct pinned physical checker:54 cases78 colorings541 leaves176 splits16114 positive terms. Residual mirror A=L through19/8 earlier; A=H signed compressed proof no N>0 assumption, root independently ran Python exact fixed 1e-12 integer interval checker full271119 nodes135560 leaves all eight decoded parts hash and entire tree equal. Original main baseline 80dc46c57f45624e42d1a6f0185a42f80b76d8f61edd7e2cd0a96cb76f49648e. Direct footer old9/4 not used. No claim above current 2.35.
