@@ -1,0 +1,99 @@
+{
+  "majorityBanks": 4169,
+  "unforcedMajorityBanks": 3129,
+  "triangleCandidates": 57024,
+  "threeSupportPathCandidates": 1601568,
+  "disjointThreeSupportPaths": 127200,
+  "diagonalIncompatibilities": 254400,
+  "sameOrOppositeSharedLiteralChecks": 350784,
+  "adjacentDoubleRestrictions": 89328,
+  "sharedFiberAssignments": 349056,
+  "oneMatchQuadCandidates": 311616,
+  "oldWithTwoSupportQuadCandidates": 1092864,
+  "controls": {
+    "squareFull": {
+      "vertices": 8,
+      "edges": 10,
+      "faces": 4,
+      "faceTypes": {
+        "5:HMMSS": 4
+      },
+      "signs": {
+        "pairs": 4,
+        "old": 4,
+        "bank": 9,
+        "traceSizes": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "orderedReachChecks": 16
+      }
+    },
+    "squareAfterComparatorDeletion": {
+      "vertices": 8,
+      "edges": 8,
+      "faces": 2,
+      "faceTypes": {
+        "8:MMMMSSSS": 2
+      }
+    },
+    "oppositeDoubleQuadrangle": {
+      "vertices": 4,
+      "edges": 4,
+      "faces": 2,
+      "faceTypes": {
+        "4:MMSS": 2
+      },
+      "signs": {
+        "pairs": 2,
+        "old": 2,
+        "bank": 4,
+        "traceSizes": [
+          1,
+          1
+        ],
+        "orderedReachChecks": 4
+      }
+    },
+    "oneMatchOneSupportQuadrangle": {
+      "vertices": 7,
+      "edges": 7,
+      "faces": 2,
+      "faceTypes": {
+        "4:CCMS": 1,
+        "10:CCCCMMMMMS": 1
+      },
+      "signs": {
+        "pairs": 3,
+        "old": 2,
+        "bank": 8,
+        "traceSizes": [
+          2,
+          1
+        ],
+        "orderedReachChecks": 4
+      }
+    },
+    "twoHighOldQuadrangle": {
+      "vertices": 8,
+      "edges": 9,
+      "faces": 3,
+      "faceTypes": {
+        "4:CCCC": 1,
+        "7:CCCCMMM": 2
+      },
+      "signs": {
+        "pairs": 3,
+        "old": 2,
+        "bank": 8,
+        "traceSizes": [
+          1,
+          1
+        ],
+        "orderedReachChecks": 4
+      }
+    }
+  }
+}
