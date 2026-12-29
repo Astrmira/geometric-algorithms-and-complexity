@@ -1,0 +1,1 @@
+Root checked bin cost, min with joint-shear bound, weighted threshold Cauchy-Schwarz and geometric series, plus two transverse mean-slabs. Derived direction/margin-conditional improvements only, not automatic for unrestricted ten-equation first-moment endpoint. Eleven-affine regime follows with original small residual hypotheses.
