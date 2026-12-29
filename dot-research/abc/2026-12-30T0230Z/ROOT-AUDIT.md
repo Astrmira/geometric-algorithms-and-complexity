@@ -1,0 +1,1 @@
+Root checked conditional nearest-neighbor repeat count bound and graph coloring transfer, individual triple residual signs. Native Python exit0 40 distributions,9568 repetition sequences,400 tails,41940 degree checks,11320 refinements,166489 preservation,28300 transfer pairs. Abstract upper O(N^(6/7)log³N), not joint kinetic realization.
