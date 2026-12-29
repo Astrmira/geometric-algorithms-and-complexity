@@ -1,0 +1,100 @@
+{
+  "points": 8,
+  "basis": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "volumeChecks": 70,
+  "cramer": 32,
+  "recon": 8,
+  "banks": [
+    {
+      "axis": 0,
+      "anchorCoordinatesMaxFloor": "256",
+      "quotient": 8,
+      "zeroFactor": 32,
+      "planeChecks": 8,
+      "scoreChecks": 5600,
+      "margin": 5600,
+      "grid": 5600,
+      "dummyChecks": 16800,
+      "testCount": 700,
+      "maxHeightRatioFloor1e6": "600",
+      "partSizes": [
+        4,
+        0,
+        0,
+        4
+      ]
+    },
+    {
+      "axis": 1,
+      "anchorCoordinatesMaxFloor": "256",
+      "quotient": 8,
+      "zeroFactor": 32,
+      "planeChecks": 8,
+      "scoreChecks": 5520,
+      "margin": 5520,
+      "grid": 5520,
+      "dummyChecks": 16560,
+      "testCount": 690,
+      "maxHeightRatioFloor1e6": "603",
+      "partSizes": [
+        4,
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "axis": 2,
+      "anchorCoordinatesMaxFloor": "256",
+      "quotient": 8,
+      "zeroFactor": 32,
+      "planeChecks": 8,
+      "scoreChecks": 5520,
+      "margin": 5520,
+      "grid": 5520,
+      "dummyChecks": 16560,
+      "testCount": 690,
+      "maxHeightRatioFloor1e6": "772",
+      "partSizes": [
+        4,
+        0,
+        0,
+        4
+      ]
+    },
+    {
+      "axis": 3,
+      "anchorCoordinatesMaxFloor": "1",
+      "quotient": 8,
+      "zeroFactor": 32,
+      "planeChecks": 8,
+      "scoreChecks": 5200,
+      "margin": 5200,
+      "grid": 5200,
+      "dummyChecks": 15600,
+      "testCount": 650,
+      "maxHeightRatioFloor1e6": "301",
+      "partSizes": [
+        4,
+        0,
+        0,
+        4
+      ]
+    }
+  ],
+  "totals": {
+    "quotient": 32,
+    "zeroFactor": 128,
+    "planeChecks": 32,
+    "scoreChecks": 21840,
+    "margin": 21840,
+    "grid": 21840,
+    "dummyChecks": 65520,
+    "testCount": 2730
+  }
+}
