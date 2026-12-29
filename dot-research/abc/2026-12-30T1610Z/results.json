@@ -1,0 +1,114 @@
+{
+  "banks": [
+    {
+      "H": 20,
+      "kind": "height",
+      "baseFullRank": 6,
+      "augmentedRank": 7,
+      "transformedAmbientPureCoefficientRank": 7,
+      "refHessianDet": "-1/1",
+      "actualHessianDetFloor1e6": "-1000000",
+      "actualFirstWFloor1e6": "999999",
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 25,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 225
+      }
+    },
+    {
+      "H": 20,
+      "kind": "mixed",
+      "baseFullRank": 6,
+      "augmentedRank": 7,
+      "transformedAmbientPureCoefficientRank": 7,
+      "refHessianDet": "-1/1",
+      "actualHessianDetFloor1e6": "-1000000",
+      "actualFirstWFloor1e6": "1000000",
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 26,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 234
+      }
+    },
+    {
+      "H": 20,
+      "kind": "distinct",
+      "baseFullRank": 6,
+      "augmentedRank": 7,
+      "transformedAmbientPureCoefficientRank": 7,
+      "refHessianDet": "-1/1",
+      "actualHessianDetFloor1e6": "-999999",
+      "actualFirstWFloor1e6": "999998",
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 25,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 225
+      }
+    },
+    {
+      "H": 40,
+      "kind": "mixed",
+      "baseFullRank": 6,
+      "augmentedRank": 7,
+      "transformedAmbientPureCoefficientRank": 7,
+      "refHessianDet": "-1/1",
+      "actualHessianDetFloor1e6": "-1000000",
+      "actualFirstWFloor1e6": "1000000",
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 26,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 234
+      }
+    },
+    {
+      "H": 40,
+      "kind": "distinct",
+      "baseFullRank": 6,
+      "augmentedRank": 7,
+      "transformedAmbientPureCoefficientRank": 7,
+      "refHessianDet": "-1/1",
+      "actualHessianDetFloor1e6": "-1000000",
+      "actualFirstWFloor1e6": "999999",
+      "points": 9,
+      "volumeChecks": 36,
+      "tests": 25,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "actualExactRows": 14,
+        "physicalRows": 18,
+        "margin": 225
+      }
+    }
+  ],
+  "totals": {
+    "points": 45,
+    "volumeChecks": 180,
+    "tests": 127,
+    "cramer": 315,
+    "recon": 45,
+    "actualExactRows": 70,
+    "physicalRows": 90,
+    "margin": 1143
+  }
+}
