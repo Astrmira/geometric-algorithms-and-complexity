@@ -1,0 +1,3 @@
+# Independent audit
+
+Checked affine-law slope symmetry, increasing T=a/b^2 for |lambda|<3, forward/backward scale selection preserving b condition, and all four true ellipse signs. Both Q_i and P_j lie strictly in arbitrarily thin relative tips; finite strict slack permits independent small generic perturbation and fixed even-size clones. Native Python Fraction replay exited 0, stdout exactly matches all 16 slope/depth banks and 5,400 strict signs, 936 true incidences/tip checks. This gives quadratic shallow trace complexity even after fixed core restriction; complete bipartite pair family has hitting number m, so no full-log primal lower claim.
