@@ -1,0 +1,1478 @@
+{
+  "exhaust": [
+    {
+      "n": 2,
+      "stocks": 2,
+      "localPass": 2,
+      "localFail": 0,
+      "assignments": 2,
+      "orderPairTests": 0,
+      "strictPrecedences": 0,
+      "alternatingReverseChecks": 0,
+      "binaryPass": 2,
+      "orderCycleFail": 0,
+      "orderAssignmentPass": 2,
+      "orderPass": 2,
+      "orderFail": 0,
+      "straightAssignmentPass": 2,
+      "straightPass": 2,
+      "straightFail": 0,
+      "selfAssignments": 0,
+      "extraAssignments": 0,
+      "five": 0,
+      "six": 0,
+      "both": 0,
+      "forbidden": 0,
+      "triangleExceptions": 0,
+      "trueFeasible": 2,
+      "physicalControls": 2,
+      "physicalEdges": 1,
+      "physicalFaces": 5,
+      "straightFailExamples": [],
+      "exceptions": []
+    },
+    {
+      "n": 3,
+      "stocks": 8,
+      "localPass": 8,
+      "localFail": 0,
+      "assignments": 8,
+      "orderPairTests": 0,
+      "strictPrecedences": 0,
+      "alternatingReverseChecks": 0,
+      "binaryPass": 8,
+      "orderCycleFail": 0,
+      "orderAssignmentPass": 8,
+      "orderPass": 8,
+      "orderFail": 0,
+      "straightAssignmentPass": 8,
+      "straightPass": 8,
+      "straightFail": 0,
+      "selfAssignments": 0,
+      "extraAssignments": 0,
+      "five": 0,
+      "six": 0,
+      "both": 0,
+      "forbidden": 0,
+      "triangleExceptions": 0,
+      "trueFeasible": 8,
+      "physicalControls": 8,
+      "physicalEdges": 12,
+      "physicalFaces": 28,
+      "straightFailExamples": [],
+      "exceptions": []
+    },
+    {
+      "n": 4,
+      "stocks": 64,
+      "localPass": 55,
+      "localFail": 9,
+      "assignments": 56,
+      "orderPairTests": 0,
+      "strictPrecedences": 0,
+      "alternatingReverseChecks": 0,
+      "binaryPass": 56,
+      "orderCycleFail": 0,
+      "orderAssignmentPass": 56,
+      "orderPass": 55,
+      "orderFail": 0,
+      "straightAssignmentPass": 56,
+      "straightPass": 55,
+      "straightFail": 0,
+      "selfAssignments": 0,
+      "extraAssignments": 0,
+      "five": 0,
+      "six": 0,
+      "both": 0,
+      "forbidden": 0,
+      "triangleExceptions": 0,
+      "trueFeasible": 55,
+      "physicalControls": 55,
+      "physicalEdges": 183,
+      "physicalFaces": 279,
+      "straightFailExamples": [],
+      "exceptions": []
+    },
+    {
+      "n": 5,
+      "stocks": 1024,
+      "localPass": 553,
+      "localFail": 471,
+      "assignments": 644,
+      "orderPairTests": 332,
+      "strictPrecedences": 51,
+      "alternatingReverseChecks": 41,
+      "binaryPass": 578,
+      "orderCycleFail": 0,
+      "orderAssignmentPass": 578,
+      "orderPass": 543,
+      "orderFail": 10,
+      "straightAssignmentPass": 572,
+      "straightPass": 543,
+      "straightFail": 10,
+      "selfAssignments": 72,
+      "extraAssignments": 0,
+      "five": 10,
+      "six": 0,
+      "both": 0,
+      "forbidden": 10,
+      "triangleExceptions": 0,
+      "trueFeasible": 543,
+      "physicalControls": 543,
+      "physicalEdges": 3520,
+      "physicalFaces": 3976,
+      "straightFailExamples": [
+        {
+          "H": 251,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "five": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 607,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            1,
+            0,
+            4,
+            3,
+            2
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 735,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            1,
+            0,
+            4,
+            3,
+            2
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 763,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 947,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            1,
+            2,
+            3,
+            4,
+            0
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 955,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            1,
+            2,
+            3,
+            4,
+            0
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 956,
+          "E": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            2,
+            3,
+            4,
+            0,
+            1
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 957,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            2,
+            3,
+            4,
+            0,
+            1
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 973,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            0,
+            4,
+            3,
+            2,
+            1
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 989,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            0,
+            4,
+            3,
+            2,
+            1
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "n": 6,
+      "stocks": 32768,
+      "localPass": 7195,
+      "localFail": 25573,
+      "assignments": 53191,
+      "orderPairTests": 260602,
+      "strictPrecedences": 57710,
+      "alternatingReverseChecks": 48043,
+      "binaryPass": 7833,
+      "orderCycleFail": 0,
+      "orderAssignmentPass": 7833,
+      "orderPass": 6742,
+      "orderFail": 453,
+      "straightAssignmentPass": 7389,
+      "straightPass": 6741,
+      "straightFail": 454,
+      "selfAssignments": 45444,
+      "extraAssignments": 358,
+      "five": 451,
+      "six": 8,
+      "both": 6,
+      "forbidden": 453,
+      "triangleExceptions": 1,
+      "trueFeasible": 6742,
+      "physicalControls": 6741,
+      "physicalEdges": 77460,
+      "physicalFaces": 69894,
+      "straightFailExamples": [
+        {
+          "H": 747,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "five": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 763,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "five": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 883,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "five": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 1019,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "five": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 1459,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "five": [
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 1971,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "five": [
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 2035,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "five": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 2043,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "five": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "six": null,
+          "flex": 1,
+          "order": false
+        },
+        {
+          "H": 4271,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            1,
+            0,
+            4,
+            3,
+            2
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 4287,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            1,
+            0,
+            4,
+            3,
+            2
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 4565,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            0,
+            1,
+            3,
+            4,
+            5
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 4597,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            0,
+            1,
+            3,
+            4,
+            5
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 4783,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            1,
+            0,
+            4,
+            3,
+            2
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 4799,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            1,
+            0,
+            4,
+            3,
+            2
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        },
+        {
+          "H": 4843,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "five": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "six": null,
+          "flex": 0,
+          "order": false
+        }
+      ],
+      "exceptions": [
+        {
+          "H": 28623,
+          "E": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "triangle": {
+    "n": 6,
+    "t": 3,
+    "rot": [
+      [
+        7
+      ],
+      [
+        9
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ],
+      [
+        7
+      ],
+      [
+        8,
+        11,
+        7
+      ],
+      [
+        6,
+        5,
+        0
+      ],
+      [
+        11,
+        6,
+        9
+      ],
+      [
+        8,
+        1,
+        2
+      ],
+      [
+        11,
+        3,
+        4
+      ],
+      [
+        6,
+        8,
+        10
+      ]
+    ],
+    "W": [
+      [
+        12,
+        14
+      ],
+      [
+        12,
+        17
+      ],
+      [
+        14,
+        17
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        2,
+        15
+      ],
+      [
+        4,
+        15
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        8,
+        16
+      ]
+    ],
+    "physicalEdges": 12,
+    "actualFaces": 8,
+    "E": [
+      "0,1",
+      "0,2",
+      "0,3",
+      "0,4",
+      "1,3",
+      "1,4",
+      "1,5",
+      "2,3",
+      "2,4",
+      "2,5",
+      "3,5",
+      "4,5"
+    ]
+  }
+}
