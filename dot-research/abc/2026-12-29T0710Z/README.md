@@ -1,0 +1,10 @@
+# A/B/C geometry: bounded interactions, dilation, and geometric exclusions
+
+Baseline v5 main `80dc46c57f45624e42d1a6f0185a42f80b76d8f61edd7e2cd0a96cb76f49648e`. All proofs reviewed, provided exact controls independently rerun (root-replay.json).
+
+- A3: a single interior station already destroys every residual length approximation factor with six sites and one nonforced edge in optimum; ratio tends 1/(2ε), total ratio remains finite. Deliberate distance ties; tie-free case not established.
+- B5: bounded maximum productive interaction-component size s yields finite clique ceiling floor(3Q min(2Q,2c(s)+1)/2), Q=2^(s−1)+1 independent of total number of pairs; hence growing clique demands s≥log₂n−log₂log₂n−O(1). Uses exact local sign state count, cofacial diagonal barrier, published map-graph witness structure. No claim sharp for s>1.
+- C1: genuine microcloud free-point dilation factor4 at all r>ℓ preserving coarse profile; central window N=24ℓ² r=4ℓ/8ℓ absolute projected nesting cost, not a multiplicative premium over free global optimum. Parallel segment variant gives free factor2 at exact multiples, no general-position guarantee after dilation. Sharp one interior-only selected-cloud mixed ball control. Still no unrestricted all-threshold logarithmic construction.
+- C4: four-site normalized phase cell fixed in one half-cycle, exact concave absolute phase bound, valid three-way near-end simultaneous ratio/complement branching. This is a tool to improve full atlas, not a new global bound.
+- C5: fifteen sites on at most four coaxial circles always have five safe omissions; sixteen sites on at most three arbitrary circles too. Thus H16 upper candidate cannot contain corresponding local configuration. Exact cyclic partition/union bound, not general H16.
+- C6: for any affine projection (even λ-dependent) of the full integer square-root quadratic grid retaining all labels as vertices, independent fraction ≥1/16−o(1); explicit λ and six-point midpoint interpolation, primitive lattice brackets, same-sign chart projective extension. Sparse subsets/inscribed polytopes not covered. Verified exact multiple rank-four projection controls.
