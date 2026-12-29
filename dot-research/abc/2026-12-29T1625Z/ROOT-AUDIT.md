@@ -1,0 +1,3 @@
+# Independent root review
+
+Ordinary designated single-source Euclidean first-step geometry: checked individual positive radius condition, shifted exponential/OU kernel unit-vector construction, strict norm slack, scaled incidence perturbation, orthogonal fillers, cross-rank dimension reduction and rational-sphere density. Checked identity-table d_inc=2, both-list price Gram trace/Frobenius lower ceil(m/2), and exact rational orthoplex attainment. JS replay matches 550 heterogeneous comparisons and 5,490 exact orthoplex comparisons. This theorem is about prescribed radial geometry, not arbitrary full navigation graphs or a complexity-class implication.
