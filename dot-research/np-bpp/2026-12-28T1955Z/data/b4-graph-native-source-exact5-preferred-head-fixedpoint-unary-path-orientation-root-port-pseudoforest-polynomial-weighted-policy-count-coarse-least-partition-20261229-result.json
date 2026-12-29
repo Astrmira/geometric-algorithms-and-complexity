@@ -1,0 +1,271 @@
+{
+  "summary": {
+    "controls": 138,
+    "assignments": 74240,
+    "policies": 1596,
+    "fixedpoints": 2651,
+    "positiveWords": 604,
+    "stats": {
+      "pairs": 0,
+      "pathPairs": 0,
+      "isoPairs": 0,
+      "loops": 82,
+      "tree": 604,
+      "cycle": 0,
+      "dense": 0,
+      "allCycles": 2,
+      "paths": 43200,
+      "rank1": 201
+    }
+  },
+  "scaffolds": [
+    {
+      "kind": "tree",
+      "n": 135,
+      "m": 225,
+      "baseCount": "4",
+      "fullCount": "262144",
+      "stats": {
+        "pairs": 18,
+        "pathPairs": 18,
+        "isoPairs": 0,
+        "loops": 0,
+        "tree": 27,
+        "cycle": 0,
+        "dense": 0,
+        "allCycles": 0,
+        "paths": 117,
+        "rank1": 0
+      },
+      "actualU": 54
+    },
+    {
+      "kind": "cycle",
+      "n": 162,
+      "m": 270,
+      "baseCount": "2",
+      "fullCount": "512",
+      "stats": {
+        "pairs": 27,
+        "pathPairs": 27,
+        "isoPairs": 0,
+        "loops": 0,
+        "tree": 27,
+        "cycle": 9,
+        "dense": 0,
+        "allCycles": 0,
+        "paths": 135,
+        "rank1": 0
+      },
+      "actualU": 81
+    },
+    {
+      "kind": "parallel",
+      "n": 108,
+      "m": 180,
+      "baseCount": "2",
+      "fullCount": "512",
+      "stats": {
+        "pairs": 18,
+        "pathPairs": 18,
+        "isoPairs": 0,
+        "loops": 0,
+        "tree": 18,
+        "cycle": 9,
+        "dense": 0,
+        "allCycles": 0,
+        "paths": 90,
+        "rank1": 0
+      },
+      "actualU": 54
+    },
+    {
+      "kind": "dense",
+      "n": 270,
+      "m": 450,
+      "baseCount": "0",
+      "fullCount": "0",
+      "stats": {
+        "pairs": 54,
+        "pathPairs": 54,
+        "isoPairs": 0,
+        "loops": 0,
+        "tree": 0,
+        "cycle": 0,
+        "dense": 1,
+        "allCycles": 0,
+        "paths": 216,
+        "rank1": 0
+      },
+      "actualU": 162
+    },
+    {
+      "kind": "loop",
+      "n": 54,
+      "m": 90,
+      "baseCount": "2",
+      "fullCount": "512",
+      "stats": {
+        "pairs": 0,
+        "pathPairs": 0,
+        "isoPairs": 0,
+        "loops": 9,
+        "tree": 18,
+        "cycle": 0,
+        "dense": 0,
+        "allCycles": 0,
+        "paths": 45,
+        "rank1": 0
+      },
+      "actualU": 27
+    },
+    {
+      "kind": "isolated",
+      "n": 45,
+      "m": 75,
+      "baseCount": "1",
+      "fullCount": "1",
+      "stats": {
+        "pairs": 9,
+        "pathPairs": 0,
+        "isoPairs": 9,
+        "loops": 0,
+        "tree": 9,
+        "cycle": 0,
+        "dense": 0,
+        "allCycles": 0,
+        "paths": 45,
+        "rank1": 0
+      },
+      "actualU": 9
+    },
+    {
+      "kind": "selfcycle",
+      "n": 27,
+      "m": 45,
+      "baseCount": "2",
+      "fullCount": "512",
+      "stats": {
+        "pairs": 0,
+        "pathPairs": 0,
+        "isoPairs": 0,
+        "loops": 0,
+        "tree": 0,
+        "cycle": 0,
+        "dense": 0,
+        "allCycles": 9,
+        "paths": 0,
+        "rank1": 0
+      },
+      "actualU": 18
+    },
+    {
+      "kind": "longpath",
+      "n": 225,
+      "m": 375,
+      "baseCount": "6",
+      "fullCount": "10077696",
+      "stats": {
+        "pairs": 9,
+        "pathPairs": 9,
+        "isoPairs": 0,
+        "loops": 0,
+        "tree": 54,
+        "cycle": 0,
+        "dense": 0,
+        "allCycles": 0,
+        "paths": 180,
+        "rank1": 0
+      },
+      "actualU": 99
+    },
+    {
+      "kind": "splitpath",
+      "n": 153,
+      "m": 255,
+      "baseCount": "2",
+      "fullCount": "512",
+      "stats": {
+        "pairs": 0,
+        "pathPairs": 0,
+        "isoPairs": 0,
+        "loops": 0,
+        "tree": 45,
+        "cycle": 0,
+        "dense": 0,
+        "allCycles": 0,
+        "paths": 126,
+        "rank1": 9
+      },
+      "actualU": 54
+    },
+    {
+      "kind": "isolatedChoices",
+      "n": 117,
+      "m": 195,
+      "baseCount": "3",
+      "fullCount": "19683",
+      "stats": {
+        "pairs": 9,
+        "pathPairs": 0,
+        "isoPairs": 9,
+        "loops": 0,
+        "tree": 27,
+        "cycle": 0,
+        "dense": 0,
+        "allCycles": 0,
+        "paths": 99,
+        "rank1": 0
+      },
+      "actualU": 45
+    }
+  ],
+  "fixedSmall": [
+    {
+      "n": 6,
+      "roots": 1,
+      "unary": 0,
+      "forced": 9,
+      "assignments": 64,
+      "policies": 3,
+      "fp": 6,
+      "positive": 4,
+      "max": "3",
+      "stats": {
+        "pairs": 0,
+        "pathPairs": 0,
+        "isoPairs": 0,
+        "loops": 0,
+        "tree": 5,
+        "cycle": 0,
+        "dense": 0,
+        "allCycles": 0,
+        "paths": 54,
+        "rank1": 0
+      }
+    },
+    {
+      "n": 12,
+      "roots": 2,
+      "unary": 0,
+      "forced": 18,
+      "assignments": 4096,
+      "policies": 9,
+      "fp": 18,
+      "positive": 10,
+      "max": "9",
+      "stats": {
+        "pairs": 0,
+        "pathPairs": 0,
+        "isoPairs": 0,
+        "loops": 0,
+        "tree": 30,
+        "cycle": 0,
+        "dense": 0,
+        "allCycles": 0,
+        "paths": 780,
+        "rank1": 0
+      }
+    }
+  ]
+}
