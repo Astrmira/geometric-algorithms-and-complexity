@@ -1,0 +1,68 @@
+{
+  "gaps": {
+    "checks": {
+      "gap": 20,
+      "proportional": 30,
+      "smallGap": 90,
+      "largeGap": 104,
+      "noRelevant": 14,
+      "rootSmall": 20,
+      "rootRelevant": 6,
+      "rootHugeNear": 17,
+      "rootHugeMid": 23,
+      "rootOutside": 30,
+      "rootExact": 72,
+      "distClose": 920,
+      "distFar": 1320,
+      "intDeep": 471,
+      "intSubset": 476,
+      "extDeep": 1757,
+      "extSubset": 1757,
+      "clip": 6720,
+      "literal": 164,
+      "ballDeep": 310,
+      "ballSubset": 315
+    },
+    "stocks": [
+      {
+        "tag": "giant-mixed-gaps",
+        "labels": 14,
+        "queries": 56,
+        "deep": 114,
+        "ball": 114,
+        "compressedLogSpread": 1350
+      },
+      {
+        "tag": "giant-reversed-and-repeated",
+        "labels": 14,
+        "queries": 56,
+        "deep": 105,
+        "ball": 105,
+        "compressedLogSpread": 1186
+      },
+      {
+        "tag": "no-relevant-scale-fixture",
+        "labels": 12,
+        "queries": 56,
+        "deep": 91,
+        "ball": 96,
+        "compressedLogSpread": 207
+      }
+    ]
+  },
+  "slopeBall": {
+    "labels": 21,
+    "checks": {
+      "literal": 1680,
+      "subset": 234,
+      "deep": 195,
+      "near": 52,
+      "cutoff": 39,
+      "largeRoot": 315,
+      "negativeRoot": 105,
+      "smallSlope": 672,
+      "largeSlope": 672,
+      "query": 80
+    }
+  }
+}
