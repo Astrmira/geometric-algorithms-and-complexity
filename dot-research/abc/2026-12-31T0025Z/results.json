@@ -1,0 +1,46 @@
+{
+  "shared": {
+    "n": 9,
+    "individually": 4,
+    "opt": 3,
+    "DP": {
+      "cost": 3,
+      "mask": 1,
+      "oldStates": 18,
+      "blockStates": 8,
+      "assignments": 40
+    },
+    "reconstruction": {
+      "cost": 3,
+      "E": 10,
+      "oldCopies": 1,
+      "corePairs": 2,
+      "skeleton": {
+        "V": 13,
+        "E": 12,
+        "F": 1,
+        "euler": 2
+      },
+      "actual": {
+        "V": 15,
+        "E": 14,
+        "F": 1,
+        "euler": 2
+      }
+    }
+  },
+  "random": {
+    "stocks": 200,
+    "totalN": 2221,
+    "totalE": 2959,
+    "totalBlocks": 659,
+    "bruteMasks": 2571220,
+    "oldStates": 4442,
+    "blockStates": 1318,
+    "choices": 17696,
+    "maxN": 15,
+    "actualEdges": 3532,
+    "oldCopies": 361,
+    "corePairs": 293
+  }
+}
