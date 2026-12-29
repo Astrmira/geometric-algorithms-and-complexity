@@ -1,0 +1,3 @@
+# C2: common-anchor mean-residual scaffold and conditional linear first-moment endpoint
+
+Residual-normalized maximum-volume affine basis controls all errors with common anchors, their affine hull, paired lines, quartic chord product. Mean squared line distance alone has a sharp exponent-2 threshold via physical separated stereographic lift of full-log tables. Four complementary fixed two-planes and anchor-radius bound give τ ≲ R min{log(2+M/(Dγ)), log(2+(D+M)²/γ)}. Under M=O(γ), noncollapsing mean pairwise spread or D≲√γ guarantee linear nets; intermediate collapse remains open. Not a full bare first-moment endpoint solution. Both exact root JS replays pass and match frozen outputs.
