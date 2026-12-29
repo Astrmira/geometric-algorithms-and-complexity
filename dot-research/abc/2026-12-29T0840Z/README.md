@@ -1,0 +1,3 @@
+# C1/C3 separated weighted conservation; C4 active four-row stress necessity
+
+C1/C3 true separated moment-curve macro blocks, weighted pointwise and integrated conservation; many global full-price scales force some constituent to already have many expensive polynomial-window scales. Not a general unrestricted geometry lower bound. Root exact actual trace replay exit0 semantic equality. C4 rigorous nondegenerate minimizing necessary stress with positive support, no degree-one site, degree-two antiparallel radial normals, at least four active signed determinant rows (same-face hinge construction excludes small single-face stress). No global threshold or exhaustive collision classification. Root reviewed analytic proof.
