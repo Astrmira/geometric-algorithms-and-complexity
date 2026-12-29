@@ -1,0 +1,3 @@
+# B5: Exact c(7)=14 under the planar physical polar model
+
+Complete proof for at most seven paid pairs and no direct old-to-old wires. This folder is the final full proof archive, including the 16 exact weight certificate shards, 306 physical control rows and separate literal minor examples. Full standalone `node b5-seven-pair-clique-replay.js` regenerates every orbit, verifies all weighted duals and every minor used for nonplanarity pruning. Root independently reran the complete script; no leaves survived, and all summary data plus 306 per-bank records matched exactly. See independent-replay.txt. 2m19.452s shell wall time on verification system. The manifest covers the original 24 files; the README and independent replay are additions. No general t≥8 claim.
