@@ -1,0 +1,3 @@
+# Independent root review
+
+Planar sharp integer cases p=0,1,2,3 attain 1,2,2,1. For collinear missing triples, translated orthogonal simplex U and two opposite blockers supply barycenter certificate with outside second moment h²+eps²/2+L²/8<L²/4. Moving center along +offset and chosen U simplex direction leaves poles fixed in relative powers and excludes both blockers and other U. d=2 with one U, no additional orthogonal move. Extremes cannot themselves form a true pair if middle is present. Exact native-like V8 replay of all 4 planar and 2 collinear controls matches both JSONs. Supplemental examples only, not H16 closure.
