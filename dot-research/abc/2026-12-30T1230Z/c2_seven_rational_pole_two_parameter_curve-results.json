@@ -1,0 +1,156 @@
+{
+  "banks": [
+    {
+      "H": 40,
+      "uniqueLabels": 10,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 120,
+      "anchorCopies": "3142810040",
+      "meanFloor1e6": "1142857",
+      "normRowsPivotColumns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+      ],
+      "tests": 45,
+      "controls": [
+        {
+          "branch": "fixed_angle",
+          "H": 40,
+          "absZetaFloor": "1",
+          "zOverHFloor1e6": "1",
+          "eTimesHFloor1e6": "0",
+          "rawFOverActualBudgetFloor1e6": "46710",
+          "distance2OverBudget2Floor1e6": "0",
+          "expansions": 0
+        },
+        {
+          "branch": "fixed_angle",
+          "H": 40,
+          "absZetaFloor": "1048",
+          "zOverHFloor1e6": "1000",
+          "eTimesHFloor1e6": "1",
+          "rawFOverActualBudgetFloor1e6": "0",
+          "distance2OverBudget2Floor1e6": "0",
+          "expansions": 0
+        },
+        {
+          "branch": "fixed_z_near_pole",
+          "H": 40,
+          "absZetaFloor": "52428",
+          "zOverHFloor1e6": "50000",
+          "eTimesHFloor1e6": "2857",
+          "rawFOverActualBudgetFloor1e6": "0",
+          "distance2OverBudget2Floor1e6": "0",
+          "expansions": 0
+        }
+      ],
+      "checks": {
+        "cramer": 70,
+        "recon": 10,
+        "exactRows": 14,
+        "actualResidual": 20,
+        "rootBrackets": 3,
+        "bisections": 2,
+        "scoreDerivative": 3,
+        "physicalCurve": 3,
+        "margin": 450
+      }
+    },
+    {
+      "H": 60,
+      "uniqueLabels": 10,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 120,
+      "anchorCopies": "3295379160186242",
+      "meanFloor1e6": "1142857",
+      "normRowsPivotColumns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+      ],
+      "tests": 45,
+      "controls": [
+        {
+          "branch": "fixed_angle",
+          "H": 60,
+          "absZetaFloor": "1",
+          "zOverHFloor1e6": "0",
+          "eTimesHFloor1e6": "0",
+          "rawFOverActualBudgetFloor1e6": "46710",
+          "distance2OverBudget2Floor1e6": "0",
+          "expansions": 0
+        },
+        {
+          "branch": "fixed_angle",
+          "H": 60,
+          "absZetaFloor": "1073741",
+          "zOverHFloor1e6": "1000",
+          "eTimesHFloor1e6": "1",
+          "rawFOverActualBudgetFloor1e6": "0",
+          "distance2OverBudget2Floor1e6": "0",
+          "expansions": 0
+        },
+        {
+          "branch": "fixed_z_near_pole",
+          "H": 60,
+          "absZetaFloor": "53687091",
+          "zOverHFloor1e6": "50000",
+          "eTimesHFloor1e6": "2857",
+          "rawFOverActualBudgetFloor1e6": "0",
+          "distance2OverBudget2Floor1e6": "0",
+          "expansions": 0
+        }
+      ],
+      "checks": {
+        "cramer": 70,
+        "recon": 10,
+        "exactRows": 14,
+        "actualResidual": 20,
+        "rootBrackets": 3,
+        "bisections": 0,
+        "scoreDerivative": 3,
+        "physicalCurve": 3,
+        "margin": 450
+      }
+    }
+  ],
+  "totals": {
+    "uniqueLabels": 20,
+    "volumeChecks": 240,
+    "tests": 90,
+    "cramer": 140,
+    "recon": 20,
+    "exactRows": 28,
+    "actualResidual": 40,
+    "rootBrackets": 6,
+    "bisections": 2,
+    "scoreDerivative": 6,
+    "physicalCurve": 6,
+    "margin": 900
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "banks": [
+    {
+      "H": 16,
+      "uniqueLabels": 10,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 120,
+      "anchorCopies": "17381",
+      "meanFloor1e6": "1142827",
+      "refHessianDet": "-2916/625",
+      "actualHessianDetFloor1e6": "-4665600",
+      "criticalStepOverSFloor1e6": "441666",
+      "tests": 43,
+      "controls": [
+        {
+          "branch": "near_saddle",
+          "errorTimesHFloor1e6": "88408",
+          "distance2OverH2Floor1e6": "100"
+        },
+        {
+          "branch": "solve_alpha",
+          "errorTimesHFloor1e6": "88407",
+          "distance2OverH2Floor1e6": "25000000",
+          "curveErrorOverEGammaSquaredFloor1e6": "0"
+        },
+        {
+          "branch": "solve_alpha",
+          "errorTimesHFloor1e6": "88394",
+          "distance2OverH2Floor1e6": "6400000000",
+          "curveErrorOverEGammaSquaredFloor1e6": "0"
+        }
+      ],
+      "checks": {
+        "cramer": 70,
+        "recon": 10,
+        "actualRows": 10,
+        "centreNear": 1,
+        "regularRoot": 2,
+        "bisections": 16,
+        "curves": 2,
+        "margin": 430
+      }
+    },
+    {
+      "H": 24,
+      "uniqueLabels": 10,
+      "basis": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "volumeChecks": 120,
+      "anchorCopies": "17382",
+      "meanFloor1e6": "1142826",
+      "refHessianDet": "-2916/625",
+      "actualHessianDetFloor1e6": "-4665600",
+      "criticalStepOverSFloor1e6": "441666",
+      "tests": 43,
+      "controls": [
+        {
+          "branch": "near_saddle",
+          "errorTimesHFloor1e6": "345",
+          "distance2OverH2Floor1e6": "100"
+        },
+        {
+          "branch": "solve_alpha",
+          "errorTimesHFloor1e6": "345",
+          "distance2OverH2Floor1e6": "25000000",
+          "curveErrorOverEGammaSquaredFloor1e6": "0"
+        },
+        {
+          "branch": "solve_alpha",
+          "errorTimesHFloor1e6": "345",
+          "distance2OverH2Floor1e6": "6400000000",
+          "curveErrorOverEGammaSquaredFloor1e6": "0"
+        }
+      ],
+      "checks": {
+        "cramer": 70,
+        "recon": 10,
+        "actualRows": 10,
+        "centreNear": 1,
+        "regularRoot": 2,
+        "bisections": 16,
+        "curves": 2,
+        "margin": 430
+      }
+    }
+  ],
+  "sevenCircleControl": {
+    "normalizedReferenceRank": 7,
+    "actualSimpleRootChecks": 2,
+    "hessianDeterminants": [
+      "-4/1",
+      "-4/1"
+    ],
+    "literalNodeMixedRows": 7
+  },
+  "totals": {
+    "uniqueLabels": 20,
+    "volumeChecks": 240,
+    "tests": 86,
+    "cramer": 140,
+    "recon": 20,
+    "actualRows": 20,
+    "centreNear": 2,
+    "regularRoot": 4,
+    "bisections": 32,
+    "curves": 4,
+    "margin": 860
+  }
+}
