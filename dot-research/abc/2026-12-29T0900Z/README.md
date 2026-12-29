@@ -1,0 +1,3 @@
+# A3: parameter-linear interior-site dependence, tight for every fixed positive count
+
+Earlier 10k·2^(k−1) local diameter bound (included as proof reference) is improved to 16k by globally shortening lost/deferred helpers before merging, clipping any unabsorbed long nearest-ray as two-high-artificial-endpoint constraint. For true interior count k of the short core, C−W0≤(3n−6) min(n,16k) B. Every fixed positive global count has Θ(n) via exact-k extension of earlier Ω(n) family. Not uniform-in-k linear. Both actual replays semantically equal to frozen controls; rare two-artificial-endpoint constraint separately tested in exact unit fragments, not misclaimed as end-to-end trigger.
