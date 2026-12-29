@@ -1,0 +1,351 @@
+{
+  "basic": [
+    {
+      "G": [
+        "M",
+        ""
+      ],
+      "vars": 6,
+      "clauses": 14,
+      "nodes": 1,
+      "surv": true,
+      "lim": false,
+      "model": {
+        "E": [
+          [
+            0,
+            1
+          ]
+        ],
+        "F": [
+          [
+            0,
+            1
+          ]
+        ],
+        "R": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "G": [
+        "M",
+        "S"
+      ],
+      "vars": 14,
+      "clauses": 55,
+      "nodes": 1,
+      "surv": false,
+      "lim": false,
+      "model": null
+    },
+    {
+      "G": [
+        "M",
+        "SS"
+      ],
+      "vars": 24,
+      "clauses": 127,
+      "nodes": 1,
+      "surv": false,
+      "lim": false,
+      "model": null
+    },
+    {
+      "G": [
+        "MS",
+        ""
+      ],
+      "vars": 14,
+      "clauses": 56,
+      "nodes": 2,
+      "surv": true,
+      "lim": false,
+      "model": {
+        "E": [
+          [
+            0,
+            1
+          ]
+        ],
+        "F": [
+          [
+            0,
+            1
+          ]
+        ],
+        "R": [
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "G": [
+        "MS",
+        "S"
+      ],
+      "vars": 24,
+      "clauses": 128,
+      "nodes": 1,
+      "surv": false,
+      "lim": false,
+      "model": null
+    },
+    {
+      "G": [
+        "MSS",
+        ""
+      ],
+      "vars": 24,
+      "clauses": 133,
+      "nodes": 1,
+      "surv": false,
+      "lim": false,
+      "model": null
+    },
+    {
+      "G": [
+        "SMS",
+        ""
+      ],
+      "vars": 24,
+      "clauses": 133,
+      "nodes": 1,
+      "surv": true,
+      "lim": false,
+      "model": {
+        "E": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "F": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "R": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "sat": {
+    "G": [
+      "MS",
+      ""
+    ],
+    "vars": 24,
+    "clauses": 123,
+    "nodes": 2,
+    "surv": true,
+    "lim": false,
+    "model": {
+      "F": [
+        [
+          0,
+          1
+        ]
+      ],
+      "E": [
+        [
+          0,
+          1
+        ]
+      ],
+      "I": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "K": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "T": [
+        [
+          1,
+          0
+        ]
+      ],
+      "D": [],
+      "O": [
+        {
+          "p": 0,
+          "pair": [
+            3,
+            0
+          ]
+        },
+        {
+          "p": 4,
+          "pair": [
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "query": [
+        "I",
+        0,
+        3,
+        -1
+      ],
+      "result": {
+        "G": [
+          "MS",
+          ""
+        ],
+        "vars": 24,
+        "clauses": 124,
+        "nodes": 1,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    },
+    {
+      "query": [
+        "I",
+        2,
+        3,
+        -1
+      ],
+      "result": {
+        "G": [
+          "MS",
+          ""
+        ],
+        "vars": 24,
+        "clauses": 124,
+        "nodes": 1,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    },
+    {
+      "query": [
+        "K",
+        2,
+        0,
+        1
+      ],
+      "result": {
+        "G": [
+          "MS",
+          ""
+        ],
+        "vars": 24,
+        "clauses": 124,
+        "nodes": 1,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    },
+    {
+      "query": [
+        "K",
+        0,
+        1,
+        1
+      ],
+      "result": {
+        "G": [
+          "MS",
+          ""
+        ],
+        "vars": 24,
+        "clauses": 124,
+        "nodes": 1,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    },
+    {
+      "query": [
+        "D",
+        2,
+        0,
+        1
+      ],
+      "result": {
+        "G": [
+          "MS",
+          ""
+        ],
+        "vars": 24,
+        "clauses": 124,
+        "nodes": 1,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    },
+    {
+      "query": [
+        "D",
+        0,
+        1,
+        1
+      ],
+      "result": {
+        "G": [
+          "MS",
+          ""
+        ],
+        "vars": 24,
+        "clauses": 124,
+        "nodes": 1,
+        "surv": false,
+        "lim": false,
+        "model": null
+      }
+    }
+  ]
+}
