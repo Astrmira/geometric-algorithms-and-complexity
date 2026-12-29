@@ -1,0 +1,1 @@
+Root reviewed light-edge count, fixed fraction retention, arbitrary cube/axis scale grouping and direction-dictionary restriction. Native exact replay exit0, 644 points and 2576 powers, 16004-bit scopes, 41991 skipped unary scales; independent two-axis examples up to ratio 2^14400; 21505-bit comb. Conditional dispersion and fixed dictionary only, no general 3D result.
