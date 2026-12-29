@@ -1,0 +1,7 @@
+# Independent root audit
+
+The genuine stereographic patch t=sT, y=s²Y, |z|≤s³ has ten normalized quadratic residuals O(s³) by keeping precisely four basis columns. On z=0, projected rectangle area 2s³ makes bounded-diameter covers lose O(s^1/2) area fraction; bounded-format semialgebraic curve images have boundedly many monotone arcs with total O(s) projected length and their s³ tubes lose O(s). For any affine two-plane its normal space contains a unit vector in z=0, hence the necessary polynomial strip with coefficient norm Ω(s²). Compactness of the normalized coefficient vector and measure-zero nonzero polynomial zero set prove uniform vanishing area; a finite s³-dense grid transfers the contradiction. The z=0 control has linear actual halfspace nets and is expressly not a lower bound for C2.
+
+For query-side slab projection, when projected normal is at least β, quantize shear c a/||a||² on a grid with mesh O(1/E), preserving each separated sign; each resulting three-dimensional stock has hereditary shallow-pair counts linear in n, so the main paired-projection argument gives O(R log(2+E/β)). When projected score amplitude is O(δ), a five-coefficient grid of O((1+E)^5) choices yields O(R log(2+E)). Intermediate thin near-normal regime remains open; this does not prove the bare ten-equation endpoint.
+
+Executed standalone BigInt replay and compared complete JSON output to supplied results exactly. No mathematical lower bound for the original net problem or external priority claim.
