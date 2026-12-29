@@ -1,0 +1,3 @@
+# Independent root review
+
+Previous necessary seven-class K8 atlas replayed in packet T1750Z. Checked pinned charts source's indexed dimension literals: 21,42 are chord offsets/count, 63,64,65,66,67 are angle chart shifts/margin/constant/size; replacements to 28,56,84,85,86,87,88 preserve row construction. Original general triangle angles, crossing owners, derivative and concave tangent inequalities apply to all site counts. Native Python replay exit0: all seven chosen chords, 14 complete projection exchange cases, exact outward R=23453/10000, h=16467/125000, hpair=7583/125000, 719 positive integer weights, exact nonnegative targets with positive constant. Thus no K8 g<=11/2, actual g=40 witness in T1730Z. No optimum or larger lower bound claimed.
