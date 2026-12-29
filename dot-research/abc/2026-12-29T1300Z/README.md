@@ -1,0 +1,3 @@
+# B5 local and structured global Hall theorems
+
+For every subset of a real signed planar old clique with at most six different contacted physical poles, its cardinality is at most pole count, regardless of hidden routing budget. Exact six-vertex literal graph classification plus real signed implication route avoidance and Jordan obstruction. Separately for cluster incompatibility graph and all old contact words of degree at most 2, global Hall holds no q bound; the suppressed two-cluster graph is theta-free and has at most one cycle by actual disjoint group conflict routes. This implies 2t for that subclass, not full B5.

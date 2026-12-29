@@ -1,0 +1,430 @@
+{
+  "graphs": 33867,
+  "byQ": [
+    {
+      "q": 1,
+      "max": 1,
+      "bad": 0,
+      "byMIS": {},
+      "classes": 0
+    },
+    {
+      "q": 2,
+      "max": 2,
+      "bad": 0,
+      "byMIS": {},
+      "classes": 0
+    },
+    {
+      "q": 3,
+      "max": 3,
+      "bad": 0,
+      "byMIS": {},
+      "classes": 0
+    },
+    {
+      "q": 4,
+      "max": 4,
+      "bad": 0,
+      "byMIS": {},
+      "classes": 0
+    },
+    {
+      "q": 5,
+      "max": 6,
+      "bad": 10,
+      "byMIS": {
+        "6": 10
+      },
+      "classes": 1
+    },
+    {
+      "q": 6,
+      "max": 9,
+      "bad": 850,
+      "byMIS": {
+        "7": 720,
+        "8": 120,
+        "9": 10
+      },
+      "classes": 9
+    }
+  ],
+  "badFamilies5": 1,
+  "badFamilies6": 91,
+  "matchingFamilies": 20,
+  "lensFamilies": 47,
+  "triangleThetaFamilies": 23,
+  "exceptionThetaFamilies": 1,
+  "unclassified": 0,
+  "lensFaceAlternations": 3,
+  "triangleThetaRouteAssignments": 16,
+  "triangleThetaSurvivors": 0,
+  "exceptionCrosscutChecks": 4,
+  "classes": {
+    "5:184": {
+      "edges": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "maximal": 6,
+      "orbit": 10,
+      "families": {
+        "lens": 1
+      }
+    },
+    "6:656": {
+      "edges": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "maximal": 8,
+      "orbit": 15,
+      "families": {
+        "matching": 20
+      }
+    },
+    "6:5872": {
+      "edges": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "maximal": 8,
+      "orbit": 15,
+      "families": {
+        "lens": 12
+      }
+    },
+    "6:5873": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "maximal": 7,
+      "orbit": 120,
+      "families": {
+        "lens": 2
+      }
+    },
+    "6:5905": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "maximal": 9,
+      "orbit": 10,
+      "families": {
+        "lens": 24,
+        "triangleTheta": 18
+      }
+    },
+    "6:5907": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "maximal": 8,
+      "orbit": 90,
+      "families": {
+        "lens": 6,
+        "triangleTheta": 4
+      }
+    },
+    "6:5911": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "maximal": 7,
+      "orbit": 180,
+      "families": {
+        "lens": 2
+      }
+    },
+    "6:5919": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "maximal": 7,
+      "orbit": 60,
+      "families": {
+        "lens": 1
+      }
+    },
+    "6:5941": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "maximal": 7,
+      "orbit": 180,
+      "families": {
+        "triangleTheta": 1
+      }
+    },
+    "6:5948": {
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "maximal": 7,
+      "orbit": 180,
+      "families": {
+        "exceptionTheta": 1
+      }
+    }
+  }
+}
