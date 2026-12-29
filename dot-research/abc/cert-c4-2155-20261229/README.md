@@ -1,0 +1,3 @@
+# Exact global seven-site lower bound g*≥431/200=2.155
+
+Independent full refined physical atlas replay of the new threshold, unchanged checker and identical pinned source. Command `python3 c4-seven-phase-check.py PINNED_REPO c4-seven-phase-2155-manifest.json`; exact 54 direct cases / 78 colorings / 1158 leaves / 467 splits / 26958 positive terms. Residual classes [21,30] independently excluded at 9/4 under the previous proof, as cited by checker. This improves 2.145; no exact critical ratio claim. See [previous 2.145 complete archive](../cert-c4-2145-20261229/) and [original 2.14 result](../2026-12-29T0715Z/) for formulation, dependencies and residual proof.
