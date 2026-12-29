@@ -13,6 +13,8 @@ $$
 $$
 其中 $\beta\approx1.94007526$，$\xi\approx3.88886508$。[下界](../../notes/1811_three_growth_factors_for_the_planar_weak_net_lower_bound.md#main)来自多组方向共用数位的构造，[上界](../../notes/1707_a_square_root_logarithmic_saving_for_planar_weak_epsilon_nets.md#main)适用于任意平面有限支撑概率。[2022](../../notes/2022_unbalanced_slot_compensation_and_period_three_uniqueness_for_planar_lower_bounds.md#main) 的一张有理可行表给出 $3.8888650793441<\xi<3.8888650793443$，其最优性未知。
 
+**下界构造的四个位置。** 在 [1742](../../notes/1742_four_ordinary_positions_suffice_for_the_planar_weak_net_lower_bound.md#main) 的表中，每条记录有 $M$ 个平移，每个原位和移后位有至多 $K$ 个值。若 $\log K/\log M\to1$，则[记录数至多](../../notes/2056_sharp_exponents_at_full_shift_rate_in_arbitrary_fixed_arity.md#main) $M^{7/4+o(1)}$，且[整数构造](../../notes/2054_the_sharp_order_for_four_columns_with_few_extra_values.md#main)能达到这一主幂。允许任意 $K$ 时，[分段矩界](../../notes/2057_moment_bounds_for_four_positions_and_the_entropy_of_the_shift.md#main)和[近等号条件](../../notes/2058_entropy_and_conditional_independence_near_thirteen_eighths.md#main)尚未把一般的 $13/8$ 提高。这些是对构造效率的限制。
+
 ## 判断主幂的共同条件
 
 [命题 6.4](../results.md#r06dp)用半平面深度比较装填和刺点数。[定理 6.8](../results.md#r06dx)给出主幂的双向判据。对 $1<q\le3/2$，记 $h=q/(q-1)$。上极限指数至少为 $q$，当且仅当沿某个 $m\to\infty$ 的序列，能在 $m^{h+o(1)}$ 个点上排出同量级的严格凹链，每行长度和每点度数均为 $m^{1+o(1)}$，任一位置对各行的闭半平面深度之和至多为 $m^{1+o(1)}$。[带次序条件的加强版](../../notes/1818_every_power_threshold_is_equivalent_to_a_sparse_table_of_concave_chains.md#main)另给出共点处的斜率分离。
