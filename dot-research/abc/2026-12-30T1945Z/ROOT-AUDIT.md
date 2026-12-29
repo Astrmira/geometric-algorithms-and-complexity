@@ -1,0 +1,3 @@
+# Independent audit
+
+Verified irreducibility (linear in g, coprime coefficients), critical derivative/curvature budgets, normalized moment asymptotics with epsilon=e^4,t=e^3 and strict positive defect. Reviewed actual exponential shape-law coordinates A,B,U, Fubini secant convex weight expression and uniform coefficient convergence as t tends to zero; theta/e tends to 1, not merely a proxy. Independent Python Fraction replay exited 0 and literal stdout matched all rational inequality groups (816). Fixed lambda in (0,3); a family of irreducible implicit cubics whose curvature defect concentrates at an endpoint. It obstructs the conic proof's uniform balanced secant condition; no claim of superlinear net size or resolution of implicit-cubic net order.
