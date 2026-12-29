@@ -1,0 +1,3 @@
+# Pure-poset signed physical clique capacity improved to 5/2
+
+For pure implication sign banks (after normalized sign flips both extremes feasible) the physical planar clique capacity upper bound improves from 13/5 general arbitrary signs to max{2t,floor((28t−15)/11)}, then max{2t,floor((5t−1)/2)}. New exterior truncated signed conflict routes exclude small faces, comparison-aware actual contact saturation of all-C hexagons, and shared homogeneous-sign budget. Auxiliary component-joining bridges restrict to hidden actual pole ends, preserving old degree/corners. General arbitrary signed bound remains 13/5 as previously archived. Neither pure nor general 2t conjecture is established; take min with finite exact c(t)=2t through7 and earlier bounds.
