@@ -1,0 +1,3 @@
+# Independent root audit
+
+The fixed 2p-block argument is sound: any ≤p supporting query batches touch ≤p regular blocks, retain remainder, pad to p blocks independently of test choice in the union bound. Feasibility and uniqueness guarantee the same optimum. Conditional holdout queries are iid for each fixed block subset, giving the stated risk bound and sample complexity O((p+ln1/δ)/ε). Verified the dimension lower via missing contacts and Markov, and the confidence lower via a single rare contact, using physical rational geometry from previous archive. Root native Node output exactly matches worker data, 13,001 block patterns and 156 tail checks. Matching order is specific to the max-volume certificate-risk estimator, not arbitrary quantizers. No B2 change.
