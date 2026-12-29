@@ -1,0 +1,75 @@
+{
+  "banks": [
+    {
+      "H": 20,
+      "DOverH": "32/1",
+      "angleGramDetFloor1e6": "999999",
+      "tetOverD5Floor1e6": "31999999",
+      "simplexChecks": 21,
+      "maxSimplexMinAlt2OverGammaFloor1e9": "6781",
+      "points": 9,
+      "volumeChecks": 36,
+      "groups": [
+        4,
+        1,
+        2,
+        2
+      ],
+      "tests": 20,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "products": 189,
+        "productBounds": 27,
+        "farSlab": 7,
+        "nearLine": 0,
+        "nearDiameter": 2,
+        "rounding": 140,
+        "margin": 180
+      }
+    },
+    {
+      "H": 40,
+      "DOverH": "1024/1",
+      "angleGramDetFloor1e6": "999999",
+      "tetOverD5Floor1e6": "31999999",
+      "simplexChecks": 21,
+      "maxSimplexMinAlt2OverGammaFloor1e9": "0",
+      "points": 9,
+      "volumeChecks": 36,
+      "groups": [
+        4,
+        1,
+        2,
+        2
+      ],
+      "tests": 20,
+      "checks": {
+        "cramer": 63,
+        "recon": 9,
+        "products": 189,
+        "productBounds": 27,
+        "farSlab": 7,
+        "nearLine": 0,
+        "nearDiameter": 2,
+        "rounding": 140,
+        "margin": 180
+      }
+    }
+  ],
+  "totals": {
+    "points": 18,
+    "simplexChecks": 42,
+    "volumeChecks": 72,
+    "tests": 40,
+    "cramer": 126,
+    "recon": 18,
+    "products": 378,
+    "productBounds": 54,
+    "farSlab": 14,
+    "nearLine": 0,
+    "nearDiameter": 4,
+    "rounding": 280,
+    "margin": 360
+  }
+}
