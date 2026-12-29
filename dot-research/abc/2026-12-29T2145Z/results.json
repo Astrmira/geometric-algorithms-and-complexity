@@ -1,0 +1,153 @@
+{
+  "strongest": [
+    {
+      "n": 4,
+      "m": 5,
+      "Lmax": 12,
+      "visits": 557,
+      "words": 41,
+      "records": 82,
+      "groups": 21,
+      "directed": 74,
+      "pairs": 67,
+      "possible": 0
+    },
+    {
+      "n": 5,
+      "m": 7,
+      "Lmax": 17,
+      "visits": 17978,
+      "words": 517,
+      "records": 1378,
+      "groups": 220,
+      "directed": 1108,
+      "pairs": 1589,
+      "possible": 0
+    },
+    {
+      "n": 6,
+      "m": 9,
+      "Lmax": 22,
+      "visits": 880641,
+      "words": 11418,
+      "records": 46047,
+      "groups": 3320,
+      "directed": 27514,
+      "pairs": 87431,
+      "possible": 0
+    },
+    {
+      "n": 7,
+      "m": 11,
+      "Lmax": 27,
+      "visits": 59509312,
+      "words": 399356,
+      "records": 2701519,
+      "groups": 66397,
+      "directed": 1075748,
+      "pairs": 10945697,
+      "possible": 0
+    }
+  ],
+  "additional": [
+    {
+      "n": 5,
+      "m": 8,
+      "Lmax": 17,
+      "visits": 17978,
+      "words": 1,
+      "records": 2,
+      "groups": 1,
+      "directed": 2,
+      "pairs": 1,
+      "possible": 0
+    },
+    {
+      "n": 6,
+      "m": 10,
+      "Lmax": 22,
+      "visits": 880641,
+      "words": 62,
+      "records": 140,
+      "groups": 58,
+      "directed": 212,
+      "pairs": 205,
+      "possible": 0
+    },
+    {
+      "n": 7,
+      "m": 12,
+      "Lmax": 27,
+      "visits": 59509312,
+      "words": 3887,
+      "records": 11356,
+      "groups": 2767,
+      "directed": 14460,
+      "pairs": 25010,
+      "possible": 0
+    },
+    {
+      "n": 7,
+      "m": 13,
+      "Lmax": 27,
+      "visits": 59509312,
+      "words": 1,
+      "records": 2,
+      "groups": 1,
+      "directed": 2,
+      "pairs": 1,
+      "possible": 0
+    }
+  ],
+  "control": {
+    "n": 4,
+    "m": 4,
+    "Lmax": 12,
+    "visits": 557,
+    "words": 296,
+    "records": 2042,
+    "groups": 15,
+    "directed": 292,
+    "pairs": 1734,
+    "possible": 4,
+    "example": {
+      "old": "ACABABCBDBD",
+      "oldpos": [
+        2,
+        4,
+        7,
+        9
+      ],
+      "new": "CACADABABD",
+      "newpos": [
+        1,
+        3,
+        6,
+        8
+      ],
+      "pattern": "0,0,1,1",
+      "oldmask": "130",
+      "newmask": "258"
+    }
+  },
+  "oracle": [
+    {
+      "n": 4,
+      "m": 4,
+      "visits": 557,
+      "possible": 4
+    },
+    {
+      "n": 4,
+      "m": 5,
+      "visits": 557,
+      "possible": 0
+    },
+    {
+      "n": 5,
+      "m": 7,
+      "visits": 17978,
+      "possible": 0
+    }
+  ]
+}
