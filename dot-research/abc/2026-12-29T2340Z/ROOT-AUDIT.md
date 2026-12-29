@@ -1,0 +1,1 @@
+Root V8 replay returned module6 false 15 states/2 reject, rank-normalized module4 false 9/2, true module3 and v5 seven positive physical controls. Read derivative and simultaneous weak event argument; full-active-label refinement necessary only, no sufficiency. No exhaustive finite-module claim in this packet.
