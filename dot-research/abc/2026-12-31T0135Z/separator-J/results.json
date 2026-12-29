@@ -1,0 +1,86 @@
+{
+  "all": [
+    {
+      "k": 3,
+      "total": 8,
+      "cycles": 1,
+      "feasible": 8,
+      "K33": 0,
+      "K5": 0,
+      "plans": 8,
+      "actualEdges": 122,
+      "demands": 108,
+      "paid": 7
+    },
+    {
+      "k": 4,
+      "total": 64,
+      "cycles": 3,
+      "feasible": 37,
+      "K33": 23,
+      "K5": 4,
+      "plans": 37,
+      "actualEdges": 762,
+      "demands": 676,
+      "paid": 43
+    },
+    {
+      "k": 5,
+      "total": 1024,
+      "cycles": 12,
+      "feasible": 218,
+      "K33": 771,
+      "K5": 35,
+      "plans": 218,
+      "actualEdges": 5672,
+      "demands": 5030,
+      "paid": 321
+    },
+    {
+      "k": 6,
+      "total": 32768,
+      "cycles": 60,
+      "feasible": 1546,
+      "K33": 30910,
+      "K5": 312,
+      "plans": 1546,
+      "actualEdges": 48846,
+      "demands": 43134,
+      "paid": 2856
+    }
+  ],
+  "targeted": {
+    "C4": {
+      "copies": 2,
+      "before": {
+        "V": 14,
+        "E": 20,
+        "F": 8
+      },
+      "after": {
+        "V": 18,
+        "E": 24,
+        "F": 8
+      },
+      "demandEdges": 20
+    },
+    "star": {
+      "feasible": false,
+      "deg": 0,
+      "neighbors": [
+        1,
+        2,
+        3
+      ]
+    },
+    "triangle": {
+      "feasible": false,
+      "cycle": [
+        0,
+        1,
+        2
+      ],
+      "extra": 3
+    }
+  }
+}

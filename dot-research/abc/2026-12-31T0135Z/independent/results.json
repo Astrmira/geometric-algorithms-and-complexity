@@ -1,0 +1,276 @@
+{
+  "wheelOrders": [
+    {
+      "k": 4,
+      "count": 24,
+      "compatible": 8,
+      "plane": 8,
+      "nonplane": 16,
+      "faceWalks": 48,
+      "maxGenus": 1
+    },
+    {
+      "k": 5,
+      "count": 120,
+      "compatible": 10,
+      "plane": 10,
+      "nonplane": 110,
+      "faceWalks": 240,
+      "maxGenus": 2
+    },
+    {
+      "k": 6,
+      "count": 720,
+      "compatible": 12,
+      "plane": 12,
+      "nonplane": 708,
+      "faceWalks": 1440,
+      "maxGenus": 2
+    },
+    {
+      "k": 7,
+      "count": 5040,
+      "compatible": 14,
+      "plane": 14,
+      "nonplane": 5026,
+      "faceWalks": 10080,
+      "maxGenus": 3
+    }
+  ],
+  "wheelCounter": {
+    "n": 30,
+    "edges": 40,
+    "squares": 0,
+    "orderA": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "orderB": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "minor": {
+      "groups": [
+        [
+          2,
+          3
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          7
+        ],
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          6
+        ],
+        [
+          8
+        ]
+      ],
+      "L": [
+        0,
+        1,
+        2
+      ],
+      "R": [
+        3,
+        4,
+        5
+      ],
+      "crossEdges": 9
+    },
+    "gluedEuler": [
+      0,
+      0
+    ]
+  },
+  "finiteSurcharge": {
+    "n": 12,
+    "demandEdges": 16,
+    "squares": 2,
+    "ordinaryLocalCosts": [
+      0,
+      0
+    ],
+    "globalOpt": 1,
+    "orderA": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "orderB": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "maskFound": 0,
+    "actual": {
+      "V": 14,
+      "E": 17,
+      "F": 5,
+      "euler": 2
+    },
+    "zeroPairMinor": {
+      "groups": [
+        [
+          1,
+          6
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          7
+        ]
+      ],
+      "L": [
+        0,
+        1,
+        2
+      ],
+      "R": [
+        3,
+        4,
+        5
+      ],
+      "crossEdges": 9
+    }
+  },
+  "multiplicity": [
+    {
+      "k": 3,
+      "r": 3,
+      "n": 15,
+      "edges": 18,
+      "minor": true
+    },
+    {
+      "k": 3,
+      "r": 4,
+      "n": 19,
+      "edges": 24,
+      "minor": true
+    },
+    {
+      "k": 3,
+      "r": 5,
+      "n": 23,
+      "edges": 30,
+      "minor": true
+    },
+    {
+      "k": 3,
+      "r": 6,
+      "n": 27,
+      "edges": 36,
+      "minor": true
+    },
+    {
+      "k": 4,
+      "r": 3,
+      "n": 19,
+      "edges": 24,
+      "minor": true
+    },
+    {
+      "k": 4,
+      "r": 4,
+      "n": 24,
+      "edges": 32,
+      "minor": true
+    },
+    {
+      "k": 4,
+      "r": 5,
+      "n": 29,
+      "edges": 40,
+      "minor": true
+    },
+    {
+      "k": 4,
+      "r": 6,
+      "n": 34,
+      "edges": 48,
+      "minor": true
+    },
+    {
+      "k": 5,
+      "r": 3,
+      "n": 23,
+      "edges": 30,
+      "minor": true
+    },
+    {
+      "k": 5,
+      "r": 4,
+      "n": 29,
+      "edges": 40,
+      "minor": true
+    },
+    {
+      "k": 5,
+      "r": 5,
+      "n": 35,
+      "edges": 50,
+      "minor": true
+    },
+    {
+      "k": 5,
+      "r": 6,
+      "n": 41,
+      "edges": 60,
+      "minor": true
+    },
+    {
+      "k": 6,
+      "r": 3,
+      "n": 27,
+      "edges": 36,
+      "minor": true
+    },
+    {
+      "k": 6,
+      "r": 4,
+      "n": 34,
+      "edges": 48,
+      "minor": true
+    },
+    {
+      "k": 6,
+      "r": 5,
+      "n": 41,
+      "edges": 60,
+      "minor": true
+    },
+    {
+      "k": 6,
+      "r": 6,
+      "n": 48,
+      "edges": 72,
+      "minor": true
+    }
+  ]
+}
