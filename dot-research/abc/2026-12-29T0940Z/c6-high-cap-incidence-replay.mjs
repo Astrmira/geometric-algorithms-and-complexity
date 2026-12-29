@@ -1,0 +1,38 @@
+// Node 18+. Exact cellular maps, duals, cofacial counts, connectivity and cyclic 3-cover color propagation.
+const ok=(x,s)=>{if(!x)throw Error(s)},mod=(x,m)=>(x%m+m)%m,ek=(a,b)=>a<b?a+","+b:b+","+a,tk=t=>[...t].sort((x,y)=>x-y).join(",");
+let cutChecks=0,pairChecks=0,mapChecks=0,coverFaces=0,coverEdges=0;
+function edgeMap(F){let E=new Map();F.forEach((t,i)=>{ok(t.length>=3&&new Set(t).size===t.length,"face simple");for(let j=0;j<t.length;j++){let a=t[j],b=t[(j+1)%t.length],k=ek(a,b);if(!E.has(k))E.set(k,[]);E.get(k).push({a,b,i});}});return E}
+function orient(F){let E=edgeMap(F),sign=Array(F.length).fill(0);sign[0]=1;let q=[0];for(let k=0;k<q.length;k++){let i=q[k],t=F[i];for(let j=0;j<t.length;j++){let a=t[j],b=t[(j+1)%t.length],e=E.get(ek(a,b));if(e.length===1)continue;ok(e.length===2,"edge manifold");let f=e.find(z=>z.i!==i),want=sign[i]*(f.a===a?-1:1);if(sign[f.i])ok(sign[f.i]===want,"orientation");else{sign[f.i]=want;q.push(f.i)}}}ok(q.length===F.length,"dual connected");return F.map((t,i)=>sign[i]>0?t.slice():t.slice().reverse())}
+function graph(F){let E=edgeMap(F),V=[...new Set(F.flat())].sort((a,b)=>a-b),adj=new Map(V.map(v=>[v,new Set()]));for(let e of E.values()){let {a,b}=e[0];adj.get(a).add(b);adj.get(b).add(a);}return{E,V,adj}}
+function connected(adj,omit){let V=[...adj.keys()].filter(x=>!omit.has(x));if(!V.length)return true;let q=[V[0]],S=new Set(q);for(let j=0;j<q.length;j++)for(let v of adj.get(q[j]))if(!omit.has(v)&&!S.has(v)){S.add(v);q.push(v)}return q.length===V.length}
+function cycle(A){let k=[...A.keys()][0],cur=k,prev=null,O=[];do{O.push(cur);let n=[...A.get(cur)].find(v=>v!==prev);ok(n!==undefined,"cycle");prev=cur;cur=n;ok(O.length<=A.size,"cycle termination");}while(cur!==k);ok(O.length===A.size,"cycle all");return O}
+function dual(F){let {E,V}=graph(F),D=[];for(let v of V){let S=new Map();for(let e of E.values()){if(e[0].a!==v&&e[0].b!==v)continue;ok(e.length===2,"dual closed");let[a,b]=e.map(x=>x.i);if(!S.has(a))S.set(a,new Set());if(!S.has(b))S.set(b,new Set());S.get(a).add(b);S.get(b).add(a);}ok([...S.values()].every(s=>s.size===2),"dual link");D.push(cycle(S))}return D}
+
+
+
+
+let neighborPairs=0,sectorChecks=0,sectorPaths=0,commonDegreeChecks=0,highSubsetChecks=0,contractedEdges=0,parallelChecks=0,positive=0,negative=0,nontri=0,maxMultiplicity=0,examples=[];
+function common(A,u,v){return [...A.get(u)].filter(w=>A.get(v).has(w))}
+function rotation(F,u){let N=new Map();for(let t of F){let j=t.indexOf(u);if(j<0)continue;let a=t[mod(j-1,t.length)],b=t[mod(j+1,t.length)];ok(!N.has(a),"rotation uniqueness");N.set(a,b);}let O=[],v=[...N.keys()][0];do{O.push(v);v=N.get(v);ok(v!==undefined&&O.length<=N.size,"rotation");}while(v!==O[0]);ok(O.length===N.size,"whole rotation");return O;}
+function analyzeSectors(F,A,u,v,S){let C=new Set(S),W=rotation(F,u).filter(x=>C.has(x)),s=W.length;ok(s===S.length,"rotation filter");let E=new Set();for(let i=0;i<s;i++){let a=W[i],Q=[a],V=new Set(Q);for(let j=0;j<Q.length;j++)for(let b of A.get(Q[j])){if(b===u||b===v||V.has(b))continue;V.add(b);if(C.has(b)){let p=W.indexOf(b);ok(p===mod(i-1,s)||p===mod(i+1,s),"only adjacent sectors");E.add(ek(a,b));sectorPaths++;}else Q.push(b);}}
+ ok(E.size>=s-1&&E.size<=s,"sector auxiliary connected count");for(let i=0;i<s;i++){let a=W[i];if(E.has(ek(a,W[mod(i-1,s)]))&&E.has(ek(a,W[mod(i+1,s)])))ok(A.get(a).size>=4,"both sides force degree four");}sectorChecks++;}
+function subset(F,G,H){let m=H.size,V=G.V,A=G.adj,n3=V.filter(v=>A.get(v).size===3).length,l=V.length-m-n3,S=0,b3=0,b4=0,eHH=0;let P=new Map();for(let x of V){let D=A.get(x),B=[...D].filter(v=>H.has(v)).sort((a,b)=>a-b);
+ if(H.has(x)){ok(D.size>=4,"high set");S+=D.size;eHH+=B.length;}else if(D.size===3){b3+=B.length;if(B.length>=2){for(let v of B.slice(1)){let key=ek(B[0],v);P.set(key,(P.get(key)||0)+1);contractedEdges++;}}}else b4+=B.length;}
+ eHH/=2;for(let c of P.values()){ok(c<=2,"parallel cap");maxMultiplicity=Math.max(maxMultiplicity,c);parallelChecks++;}ok(P.size<=3*m&&[...P.values()].reduce((a,b)=>a+b,0)<=6*m,"planar contraction");ok(b3<=n3+6*m&&eHH<=3*m&&b4<=2*(m+l),"incidence pieces");let k=F.length,e=F.reduce((a,t)=>a+t.length-3,0);ok(S<=k+e+4+12*m-n3&&S<=k-e-8+4*m+n3&&S<=k-2+8*m,"high sum");highSubsetChecks++;}
+let state=0x763168;function next(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state;}
+function check(F,name){F=orient(F);let G=graph(F),{V,E,adj:A}=G;ok(V.length-E.size+F.length===2&&[...E.values()].every(e=>e.length===2),"sphere map");dual(F);mapChecks++;if(F.some(t=>t.length>3))nontri++;
+ for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){let u=V[i],v=V[j];ok(connected(A,new Set([u,v])),"3-connected "+name);cutChecks++;let S=common(A,u,v);neighborPairs++;let count=S.filter(w=>A.get(w).size===3).length;ok(count<=2,"cubic common-neighbor lemma");commonDegreeChecks+=S.length;if(S.length>=3)analyzeSectors(F,A,u,v,S);}
+ let q=Math.max(8,...V.map(v=>A.get(v).size)),M=V.reduce((a,v)=>a+Math.max(A.get(v).size-8,0),0);for(let t=3;t<=q;t++)subset(F,G,new Set(V.filter(v=>A.get(v).size>t)));
+ for(let i=0;i<20;i++)subset(F,G,new Set(V.filter(v=>A.get(v).size>=4&&next()%2===0)));
+ let W=0,k=F.length;for(let i=0;i<k;i++){let S=new Set(F[i]);for(let j=i+1;j<k;j++){if(F[j].some(v=>S.has(v)))W++;pairChecks++;}}ok(2*W===V.reduce((a,v)=>{let d=A.get(v).size;return a+d*(d-2);},0),"objective identity");ok(M<=k-2&&2*W<=(q+12)*(k-2)-18,"cofacial bound");examples.push({name,k,q,W,M});}
+function polePath(s){let F=[];for(let i=0;i<s-1;i++)F.push([s,i,i+1],[s+1,i+1,i]);F.push([s,s-1,s+1,0]);return F}
+function poleMatching(s){let F=[];for(let i=0;i<s;i++){let j=mod(i+1,s);if(i%2===0)F.push([s,i,j],[s+1,j,i]);else F.push([s,i,s+1,j]);}return F}
+function bipyramid(m){let F=[];for(let i=0;i<m;i++)F.push([m,i,mod(i+1,m)],[m+1,mod(i+1,m),i]);return F}
+function stack(F,n){F=F.map(t=>t.slice());let v=1+Math.max(...F.flat());for(let j=0;j<n;j++){let i=next()%F.length,[a,b,c]=F[i];F[i]=[a,b,v];F.push([b,c,v],[c,a,v]);v++;}return F;}
+function eligible(F){let {V,adj}=graph(F);if(V.some(v=>adj.get(v).size<3))return false;for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){cutChecks++;if(!connected(adj,new Set([V[i],V[j]])))return false;}return true;}
+function remove(F){let E=[...edgeMap(F).values()],offset=next()%E.length;for(let i=0;i<E.length;i++){let e=E[(i+offset)%E.length];if(e.length!==2)continue;let[a,b]=e.map(x=>x.i);if(F[a].length!==3||F[b].length!==3)continue;let u=e[0].a,v=e[0].b,x=F[a].find(w=>w!==u&&w!==v),y=F[b].find(w=>w!==u&&w!==v);if(x===y)continue;let R=F.filter((_,j)=>j!==a&&j!==b).concat([[u,x,v,y]]);if(eligible(R))return R;}return null;}
+for(let s=3;s<=70;s++){let F=polePath(s),G=graph(F),C=common(G.adj,s,s+1);ok(C.length===s&&C.filter(v=>G.adj.get(v).size===3).length===2,"tight pair");positive++;check(F,"path-"+s);}
+for(let s=4;s<=70;s+=2){let F=poleMatching(s),G=graph(F),C=common(G.adj,s,s+1);ok(C.length===s&&C.every(v=>G.adj.get(v).size===3)&&!connected(G.adj,new Set([s,s+1])),"negative matching");negative++;}
+for(let m=4;m<=28;m++){let F=bipyramid(m);check(F,"bipyramid-"+m);let Q=stack(F,8);check(Q,"stacked-bipyramid-"+m);for(let j=0;j<3;j++){let R=remove(Q);if(!R)break;Q=R;check(Q,"deleted-"+m+"-"+j);}}
+for(let j=0;j<30;j++){let F=stack([[0,1,2],[0,3,1],[1,3,2],[0,2,3]],4+j%12);check(F,"stacked-tetra-"+j);}
+console.log(JSON.stringify({positive,negative,nontri,mapChecks,neighborPairs,commonDegreeChecks,sectorChecks,sectorPaths,highSubsetChecks,contractedEdges,parallelChecks,maxMultiplicity,cutChecks,pairChecks,examples},null,2));

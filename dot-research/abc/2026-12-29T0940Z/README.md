@@ -1,0 +1,3 @@
+# C6 3-connectivity high-cap incidence and C2 exact parabolic first-moment scaling
+
+C6 any pair of polar vertices has at most 2 common degree-three neighbors, contraction of degree-three stars bounds excess high incidence, hence Wq(k)≤(q/2+6)(k−2)−9 for q≥8. With earlier explicit lower q/2+1+16/q gives additive bounded coefficient gap, asymptotically half q; fixed-q exact and global polytope questions open. C2 exact ten-equation mean-max residual/s²→ψ/√10 in given 14 basis norm under specific parabolic stereographic table lift, normalized margin/s²→Γ, scale cannot reduce the intrinsic ratio; purely longitudinal quadratic relation yields linear nets. Transverse relation branch remains unsolved. Root exact JS replays semantic equality, all scope preserved.
