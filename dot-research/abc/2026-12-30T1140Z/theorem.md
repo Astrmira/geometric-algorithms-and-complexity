@@ -1,0 +1,57 @@
+# Exact universal translate pseudodisk criterion for smooth convex bodies and polygons
+
+The earlier Minkowski-chain pseudo-disc property has a converse. For two compact planar convex bodies K,L with nonempty interiors, assume either both have smooth support functions with everywhere positive curvature radii, or both are convex polygons. Then the following are equivalent:
+
+1. K and L are comparable under the Minkowski summand order (up to translation).
+2. No choice of relative translation can produce four or more transverse proper boundary crossings.
+3. All generic translated pairs constitute pseudo-discs (up to disjoint/nested pairs and tangency degeneracies).
+
+For the necessity, if neither is a summand of the other, some relative translation produces at least four proper crossings; in the ellipse case exactly four is attainable. The theorem is deliberately formulated in terms of transverse crossings: nongeneric nested shapes may share boundary arcs. No assertion about arbitrary mixed/nonsmooth nonpolygonal bodies is made here.
+
+This identifies the minimal translate-closed shape partition into pseudo-disc groups with the actual Minkowski-poset chain cover, for smooth ellipses or the stated convex classes. A merely larger ordinary-containment chain does not suffice for the zero-margin universal pseudo-disc method.
+
+## Sufficiency
+
+Write L=K+M. Compare K+t with L. If t∈M then K+t⊆L. Otherwise let N={unit n: h_(M−t)(n)<0}; the normals N form a connected open arc since their nonzero strict separating cone is convex and has no antipodal rays. Every support point of K+t at a normal in N lies strictly outside L, because h_(K+t)>h_L at that normal. Any external boundary point of K+t is strictly separated from L by such a normal, and the corresponding open halfplane cuts a connected outer cap arc of the boundary, containing a support point of K+t in direction n.
+
+For a smooth strictly convex body the support-point path over N is connected by continuity. For a polygon the union of support *faces* over N is likewise a connected boundary arc: as the normal traverses an interval, successive supported vertices are joined by their entire edge faces; the ordered angular endpoints of their normal cones guarantee none of those intermediate faces is skipped. Every such support face lies strictly outside L. The cap argument therefore shows in both cases that the entire portion of ∂(K+t) strictly outside L is connected. Four proper crossings would force two disconnected outside arcs, contradiction. The reverse comparison is symmetric. Genericity means there are no tangencies and no boundary coincidence; for smooth bodies with positive curvature the possible tangent relative translations are the images of the same/opposite-normal support point difference curves. For polygons the bad translations lie on finitely many lines determined by vertices and edge directions. Thus the bad set has empty interior in either case.
+
+## Smooth necessity: a locally inscribed contact that fails globally
+
+Write h_D=h_L−h_K, an even or noneven signed support difference, and d(θ)=h_D+h_D''=r_L−r_K, where r denotes the positive curvature radius of the original bodies. The support-function criterion for a smooth positively homogeneous function to be a convex support is precisely nonnegative curvature radius. Thus failure of either summand relation means the continuous function d has both a positive and a negative value.
+
+Choose a positive and a negative direction with angular distance <π (possible since the sign neighborhoods are open). Traverse their shorter arc in its oriented direction; the argument is identical if this is clockwise. Let m be the selected negative interior direction and n0 the supremum of the positive directions before m on this arc. Then after n0 and before m, d≤0 and d<0 on an interval near m. There are positive directions n arbitrarily close to n0 from before it. For each such n put
+    t(n)=p_L(n)−p_K(n)=h_D(n)n+h_D'(n)n',
+where p denotes the actual unique support point at the indicated outward normal, and n' the tangent vector under the chosen orientation. The support difference at m has the exact variation-of-constants formula
+    h_D(m)−t(n)·m = integral_n^m d(u) sin(m−u) du.
+As n approaches n0, the integral converges to a strictly negative number, because all angular lengths here are less than π and the negative interval near m has positive length. Thus choose a positive d(n)>0 for which the integral is negative. This means h_(K+t(n))(m)>h_L(m), proving K+t(n) is not contained in L.
+
+At n the two bodies share the same support point, same tangent, and same outward normal by the chosen translation. Since d(n)>0, L has strictly larger curvature radius there, so the translated K lies strictly inside L along both immediately adjacent boundary arcs. Explicitly orient the tangent as horizontal: the two upper boundary graphs have identical value/slope at contact and second derivatives −1/r_K and −1/r_L respectively, with the former strictly smaller. Choose a pair of nearby K-boundary points on either side that lie strictly inside L; these serve as two bracketing points. There is also a boundary point of K+t(n) strictly outside L elsewhere by the violated support inequality.
+
+Translate the smaller-contact body by a further tiny positive amount in direction n. Its former common contact moves strictly outside L, but both bracketing points remain inside, and the prior strictly exterior boundary point persists. Hence the four cyclic boundary locations alternate exterior/interior/exterior/interior. This persists on an open neighborhood of relative translations. Choose a generic shift there to remove tangencies: the same/opposite-normal support-point difference curves for smooth positive-radius bodies have empty interior (bounded smooth curves), so they cannot cover that open set. The resulting boundaries meet transversely at least four times by continuity along each intervening boundary arc. Thus incomparable smooth shapes cannot be universal translated pseudo-discs.
+
+## Polygon necessity by signed edge-length measures
+
+For a convex polygon, the distribution h+h'' is a nonnegative atomic measure with an atom equal to each edge length at that edge's outward normal. Thus K≼L iff h_L−h_K has nonnegative such measure; this is also the elementary edge-vector summand criterion. Incomparability gives signed curvature measure μ with both positive and negative atoms. Choose a positive and negative atom lying within an oriented angular arc shorter than π (if a pair were antipodal, choose a different pair; see clarification below). Let n be the last positive atom before a selected negative atom on that arc, and m a direction just after that negative atom, still less than π from n and before any next positive atom. Then μ has no positive atoms between n and m, and at least one negative atom strictly between.
+
+At n, L's supporting edge is strictly longer than K's supporting edge (the latter may be just a vertex). Let k0,k1 and l0,l1 be their supporting face endpoints in increasing order along tangent n'. The permitted aligned translations for which K's face lies on L's face form the segment [l0−k0,l1−k1], of strictly positive length. Its terminal point t=l1−k1 is the right-hand support-point difference h_D(n)n+h_D'(n+)n'. The exact signed-measure variation-of-constants formula
+    h_D(m)−t·m=integral_(n,m) sin(m−u) dμ(u)
+has no endpoint atom at n because the right derivative was chosen. The integral is negative by the sign inventory. Therefore t violates containment K+t⊆L. Move slightly into the interior of the permitted translation segment; the violation persists and now the entire supporting face of K lies strictly within the relative interior of L's longer edge.
+
+The boundary of K immediately adjacent to its supporting face lies strictly inside L: its adjacent edges extend into the supporting halfplane, and a short neighborhood of the relative interior of L's edge has no other L-side obstruction. Thus there are two bracketing strict inside boundary points, one at each end of the aligned K face, and a strictly outside boundary point elsewhere. Shift outward by an arbitrarily small positive amount; near the old supporting face a new outside arc appears while the bracketing inside points and old outside point survive. Finally choose a slight generic perturbation in this open placement neighborhood, avoiding vertex-on-edge and collinear-support-line events. This gives at least four proper crossings exactly as in the smooth case.
+
+Clarification of the angular choice: the signed measure μ has zero first vector moment (each polygon's oriented normal edge-length vector sum is zero). If the only positive/negative pairs of atom directions were antipodal, each sign support would be a singleton and their two nonzero signed first moments would point in the same direction, contradiction. Thus some positive/negative pair has angular distance strictly less than π and can be oriented counterclockwise or clockwise along that arc. The signed measure formula and right-hand endpoint selection apply with respect to that chosen orientation. This handles all possible polygon degeneracies of edge direction inventory.
+
+## Particularly explicit sharp ellipse witnesses
+
+Any pair of ellipses can be normalized by an invertible affine map so the first is the unit disk and the second has aligned semiaxes A≤B. Then Minkowski comparability holds iff B≤A² (unit disk summand of ellipse) or B²≤A (ellipse summand of unit disk), by the exact minimum/maximum curvature radii. In the incomparable case:
+
+- If A<1<B, centered bodies already have exactly four proper crossings, by substituting x²=1−y² into ellipse membership and seeing the sign changes between y=0 and y=±1.
+- If A≥1 and B>A² (the larger contains the disk at the common center but is not its Minkowski superbody), translate the disk along the long axis near its far tip. Write its center coordinate d=B−1−ε. On its boundary, y=d+t, x²=1−t², for −1≤t≤1. The power test in the ellipse is the quadratic
+      P(t)=(1−t²)/A²+(d+t)²/B²−1.
+  Put D=1/A²−1/B>0, C=1/A²−1/B²>0, η=min(1/2,D/C), and ε=min(B ηD/4,(B−1)/2). At ε=0, P(1−η)=2ηD−η²C≥ηD. The inward displacement decreases this value by at most 2ε/B≤ηD/2. Both endpoint values at t=±1 become strictly negative (since |d±1|<B). Therefore P has two distinct roots strictly inside (−1,1), each producing a symmetric pair of proper circle-ellipse crossings. No other roots are possible.
+- If B≤1 with B²>A, normalize the smaller ellipse to the unit disk and exchange roles (new semiaxes 1/B,1/A). The previous nested case applies. Equality cases A=1<B or A<1=B are included in these nested/reversed cases.
+
+Thus the witness displacement is rational for rational normalized semiaxes, even at arbitrarily tiny nonzero curvature failure. The companion exact controls verify all these sign conditions for nine actual ellipse pairs, including a nested ratio just 10^(-8) beyond its curvature threshold. A separate exact rational polygon replay constructs supporting alignment segments, violated support inequalities, small inward-in-segment perturbations and generic outward translations, then counts actual segment-segment proper crossings; all four independently chosen incomparable polygon pairs give four true crossings.
+
+No general nonsmooth nonpolygonal necessity is assumed; all original ellipse shape applications are covered.

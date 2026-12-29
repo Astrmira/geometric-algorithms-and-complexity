@@ -1,0 +1,19 @@
+python3 c4-universal-pseudodisk-minkowski-order-converse-ellipse-replay.py
+nested_axes 1 2 inward_offset 1/8 exact_four_contacts
+nested_axes 2 5 inward_offset 5/336 exact_four_contacts
+nested_axes 11/10 1211/1000 inward_offset 1211/1241561640 exact_four_contacts
+nested_axes 3/2 225000001/100000000 inward_offset 225000001/25312500405000000900000000 exact_four_contacts
+nested_axes 3 100 inward_offset 91/72 exact_four_contacts
+crossed_axes 4/5 6/5 four_proper_contacts
+reversed_normalization 2 5 inward_offset 5/336 exact_four_contacts
+reversed_normalization 10/9 10/7 inward_offset 121/8960 exact_four_contacts
+reversed_normalization 1 2 inward_offset 1/8 exact_four_contacts
+All rational four-proper-crossing constructions passed.
+
+python3 c4-universal-pseudodisk-minkowski-order-converse-polygon-replay.py
+polygon_vertex_counts 3 4 exact_violating_normal (0, 1) alignment_normal (1, 0) outward_shift 1/2 proper_crossings 4
+polygon_vertex_counts 6 5 exact_violating_normal (3, -4) alignment_normal (4, 1) outward_shift 1/4 proper_crossings 4
+polygon_vertex_counts 4 4 exact_violating_normal (-1, 0) alignment_normal (1, 0) outward_shift 1/2 proper_crossings 4
+polygon_vertex_counts 4 4 exact_violating_normal (0, -1) alignment_normal (4, 1) outward_shift 1/32 proper_crossings 4
+All exact actual non-summand polygon crossing controls passed.
+Both exit 0
