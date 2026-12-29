@@ -1,0 +1,1 @@
+Root read standalone necessary proof, ran full native Node 4096 MiB heap allowance exit0. Counts exactly matched: 113574912 prefixes/35466047 prunes/20301320 words/92053124 marked records/980699 patterns/242610 unique ranks, found=null. M_pair(8)<=12; not attainability. Shard mode not independently full-replayed; full monolithic proof is sufficient.
