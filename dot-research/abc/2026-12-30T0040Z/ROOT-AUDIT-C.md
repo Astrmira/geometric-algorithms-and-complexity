@@ -1,0 +1,1 @@
+Root native Python exact all four C cases exit0, each297 with 156 sources and explicit primary correction 74 sites; real lex field and reflection verify. Copy T2355Z/data.json as A2-balanced-shear-interface-data.json for reproduction.
