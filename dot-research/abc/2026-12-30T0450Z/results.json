@@ -1,0 +1,52 @@
+{
+  "banks": [
+    {
+      "name": "two near-double keys",
+      "hExp": 120,
+      "rough": false,
+      "points": 4,
+      "positiveControl": true,
+      "coefficientComparisons": 8,
+      "numeratorChecks": 8,
+      "productChecks": 8,
+      "normalizedDDDetSign": 1,
+      "normalizedDeterminantFloor1e6": "1000034",
+      "transverseDDMaxFloor1e6": "1001953",
+      "interpolationCoeffMaxFloor1e6": "1000017"
+    },
+    {
+      "name": "three almost coincident keys",
+      "hExp": 200,
+      "rough": false,
+      "points": 4,
+      "positiveControl": true,
+      "coefficientComparisons": 8,
+      "numeratorChecks": 8,
+      "productChecks": 8,
+      "normalizedDDDetSign": 1,
+      "normalizedDeterminantFloor1e6": "1000017",
+      "transverseDDMaxFloor1e6": "1000000",
+      "interpolationCoeffMaxFloor1e6": "1000000"
+    },
+    {
+      "name": "rough triple control",
+      "hExp": 80,
+      "rough": true,
+      "points": 4,
+      "positiveControl": false,
+      "coefficientComparisons": 8,
+      "numeratorChecks": 8,
+      "productChecks": 8,
+      "normalizedDDDetSign": -1,
+      "normalizedDeterminantFloor1e6": "-1",
+      "transverseDDMaxFloor1e6": "309485009821345068724846592500000",
+      "interpolationCoeffMaxFloor1e6": "727907430265974994280433275293831982853967118740399578"
+    }
+  ],
+  "totals": {
+    "points": 12,
+    "coefficientComparisons": 24,
+    "numeratorChecks": 24,
+    "productChecks": 24
+  }
+}
