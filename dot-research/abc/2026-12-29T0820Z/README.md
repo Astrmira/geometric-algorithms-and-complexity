@@ -1,0 +1,3 @@
+# C1: weighted shallow-family dyadic charging limit
+
+For any weighted true trace family, shallow unweighted cardinality≤L contribution at each dyadic threshold is hit by labels w≥r/L, hence total normalized budget ≤2L. via weighted-to-distinct transfer, an expanded broad central logarithmic window requires many deep coarse rows even after dropping all shallow ≤Ω(log² W) traces. This rules out the specific shallow table reweighting strategy, not arbitrary deep geometry or C1. Independent true-geometry control with eight weight profiles, eight cutoff depths and exact dyadic sums passed; semantic equality.
