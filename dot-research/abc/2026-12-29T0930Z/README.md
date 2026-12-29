@@ -1,0 +1,3 @@
+# C6: sharp asymptotic coefficient transition at cap 12
+
+For each fixed 6≤q≤12 and all sufficiently large k, Wq(k)=3(q+2)k/4−O_q(1) (naive exact integer profile impossible for q=11,12). Explicit width-6 stacked six-label strip with O(1) endpoint defects, primal triangular padding. For q>12 stripping proves strictly lower leading coefficient; uniform explicit bipyramid chain gives Wq(k)≥(q/2+1+16/q)k−O_q(1) for all q≥8. Exact leading value for q>12 remains open. Local three-polytope only. Root proof reviewed and actual Node replay semantically equal: 35 strips,48 modular chains, 221 maps and 5,902,684 pair counts.
