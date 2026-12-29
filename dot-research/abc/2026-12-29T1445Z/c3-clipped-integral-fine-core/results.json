@@ -1,0 +1,54 @@
+{
+  "checks": {
+    "queries": 5,
+    "rectTrim": 2,
+    "angularBadIfNoTrim": 1,
+    "axialBadIfCoarse": 1,
+    "core": 150,
+    "coreWitness": 3420,
+    "aboveWitness": 2070,
+    "sameWitness": 3420,
+    "specialWitness": 300,
+    "lowerCellCross": 30,
+    "coarseHorizontalCross": 150,
+    "endpointWindows": 70,
+    "rankWitness": 5490
+  },
+  "fixtures": [
+    {
+      "name": "affine right cap angular cut active",
+      "above": 414,
+      "same": 684,
+      "cross": 0,
+      "core": 30
+    },
+    {
+      "name": "quadratic axial lower clip active",
+      "above": 414,
+      "same": 684,
+      "cross": 0,
+      "core": 30
+    },
+    {
+      "name": "quadratic angle trim upper active",
+      "above": 414,
+      "same": 684,
+      "cross": 0,
+      "core": 30
+    },
+    {
+      "name": "affine both arbitrary trim",
+      "above": 414,
+      "same": 684,
+      "cross": 0,
+      "core": 30
+    },
+    {
+      "name": "shifted fine cell crossing actual lower angular clip",
+      "above": 414,
+      "same": 684,
+      "cross": 30,
+      "core": 30
+    }
+  ]
+}
