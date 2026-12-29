@@ -1,0 +1,5 @@
+# Independent root review
+
+B5 arbitrary signed contact matching: two-color M∪S0 only, monotone support cuts/cycles, threshold parity encoding, pairwise feasibility and majority imply no shattered pair, elementary VC-one cardinality. JS replay exact 9027 matching families including 528 globally nonpure banks, 56238 threshold pairs,2514 near-full matching ceiling controls. New plane lens Jordan argument: nonatomized hub must be the only common hub; this reduces remaining conflict-forest class rather than solving it. 
+
+C4 joint near-equal shape degeneration: verified uniform radial first variation, compactness scaled support p=O(delta), limiting caustic branch analysis with simple cusp loops, exact Green integral and dominant convergence from actual conics. Python Fraction/Sturm replay all output control lines identical:8200 limiting caustic memberships,16400 actual near-shape quartics; coefficient 8/105. Fixed limiting beta,gamma scope only, no uniform simultaneous finer regime claimed here.
