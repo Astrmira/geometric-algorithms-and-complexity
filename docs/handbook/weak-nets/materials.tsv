@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	69d2f5b1188e05cbb099442399bf1ae5236ec9cc4ff8631342bfcab39ddd663b	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	423b25b6d4d96c9a4d33b3656d0b45ec6f83799918d58b7d53ebab71091f8d37	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1070,6 +1070,12 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	69
 2045	笔记	notes/2045_interpolation_in_triples_for_both_pivots_of_rapid_rank_four_tables.md	六标号秩四急降表有二次下界，任意长度可按三列一组插值	1590,2035,2038	-	62d93bbc8574d985f624a3d7cc2042f7a1a3af59a098c1b848329206873b42a2	-	-
 2046	笔记	notes/2046_induced_color_counts_on_h_slots_and_two_overlapping_covers.md	每次用 h 个位置读数时，长度 2h−1 的线性颜色数判据	1586,1590,2045	-	53947c1a0f8eea5c1b5e2d7a245c7c62d4ffa88b78d7a1c018952b10270b0431	-	-
 2047	笔记	notes/2047_a_seven_slot_power_saving_for_fixed_projected_columns.md	固定投影列的七标号降幂，以及按标号给定短整系数的扩展	1435,2045,2046,1590	-	610c8412c09039da17ab9ffe82e12a878b7f169972c76fd38cf7200e37f4f3c6	-	-
+2048	笔记	notes/2048_recovering_one_group_of_a_known_point_on_a_known_line.md	一行分成少于平方根那么多组，知道直线和一点后只读出所在组	1933,1893,2049	-	5315502264fa35c261201711899d7e1bce82df07a9d80367239d51bf6eb3c2c7	-	-
+2049	笔记	notes/2049_integer_transversals_and_random_groups_at_the_square_root.md	平方根分组的整数例子，固定轮内只能得到平方根量级的点	2048,1934	-	f089f9641f23814a3e5ae723baf6550ddb44854b4026fdfe453f8100937bb65a	-	-
+2050	笔记	notes/2050_a_joint_threshold_for_local_recovery_at_points_and_lines.md	点和行都能再读一组时，两边的组大小满足一个联合门槛	2048,1933,2051	-	42a8376811f6d67c1a2a3304209a8a7d7540b70c101873733077fd3b39c53cea	-	-
+2051	笔记	notes/2051_square_root_and_joint_two_thirds_bounds_for_single_parameter_readings.md	临界早段逐行需要平方根个单参数组，两边同时读取的门槛升至三分之二	1901,1938,1935,2048,2050,1894,1896	-	c8c201e4088221a7ba4f149643530ff3428e7ebbb093494d9efe8a2194d10fbd	-	-
+2052	笔记	notes/2052_fresh_parameters_on_each_ordered_piece_of_a_critical_table.md	按序分段后再读邻居，允许每一小段更换参数表	1652,1653,1935,2051,1854,2048,2050,1897,1933,1901	-	cfa552ecf4d1470889b065b8b177c28df8e84769f5bc5584f5b6da52e8f7c0f4	-	-
+2053	笔记	notes/2053_a_uniform_degree_allowance_for_matrix_products_with_repeated_resets.md	短段上的有理次数可以统一选择，初始状态允许逐段重置	2052,1901,2021,1933	-	fa03d6eab52e58ee882a826dee9db1bd42299ce179836ba4d36b3a2136738c2e	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1454,4 +1460,6 @@ five_dimensional_rapid_chains_and_polar_reduction.py	复算	experiments/handbook
 five_parallel_lines_and_paired_microclone_trees.py	复算	experiments/handbook_20261223/five_parallel_lines_and_paired_microclone_trees.py	2036–2038 有限域投影颜色、一维差图、五线覆盖与成对仿射插值	2036,2037,2038	-	894c2abb9edc4f782f74f1ab39dab85b274c59d27f79dffa4831f05df3c7709a	experiments/handbook_20261223/全量复算.txt#L1588-L1593	7130dea449567335d8ad12f6128a1be069394f0b63d557b39dd79ce14f5b5e44
 cramer_seeds_lagrange_isolation_and_tail_manifold.py	复算	experiments/handbook_20261223/cramer_seeds_lagrange_isolation_and_tail_manifold.py	2039–2044 交点、四圈、粘合反例、全表传播与局部权重的平方和	2039,2040,2041,2042,2043,2044	-	acca72e558dc43612af112713319247f4ebd0aab1a7e6acdef6b14a3b55cf377	experiments/handbook_20261223/全量复算.txt#L1595-L1601	b8a013917c8ce97c6a6fa1bce003d3ad055e31928d1886a38fbf7d1cb8128395
 rank_four_triple_interpolation_and_color_covers.py	复算	experiments/handbook_20261223/rank_four_triple_interpolation_and_color_covers.py	2045–2047 两种枢轴的三列插值、稀疏整数多项式与两份覆盖的共同标号	2045,2046,2047	-	957403773f30b2219b2adb1ae93ea769c43fc89e6c345378198683a6f227ed68	experiments/handbook_20261223/全量复算.txt#L1603-L1615	74fe89df9e1c28f6e5ef34c41936da0e35d0edb0e7746bc3d4ad02c45a6146d7
+local_groups_transversals_and_two_sided_growth.py	复算	experiments/handbook_20261223/local_groups_transversals_and_two_sided_growth.py	2048–2051 行内分组的覆盖、整数割线、双向迭代和单参数消元	2048,2049,2050,2051	-	f38a955d7ab9367284a1e8017456b68fa7a2e0bc5920a5d90670e4d86d35c3b9	experiments/handbook_20261223/全量复算.txt#L1617-L1622	5baa3498bbac2466d3f6d35474cbad4e2b3bb37536d4c52f14790fefa4fa52b6
+ordered_piece_cuts_and_rational_resets.py	复算	experiments/handbook_20261223/ordered_piece_cuts_and_rational_resets.py	2052–2053 连续段的共同细分与删点，矩阵递推和相邻间距比的分段重置	2052,2053	-	0fadb7898dca3c4f4715581f0b42a328b187994abb7ee23ab80d117af881a226	experiments/handbook_20261223/全量复算.txt#L1624-L1628	666ec374805da29f4d7245ba795044fb7180fd10fc748ea7c6fbf1504d625739
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
