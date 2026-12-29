@@ -1,0 +1,3 @@
+# A1 actual critical-window greedy runtime: sharp log2 ln d
+
+Fixed finite beta, homogeneous isotropic PPP, exact directed kNN and strict greedy. Growing entry rank ln(j)/sqrt(d)->b admits geometric-hop then independent ER descent limit, convergence of length and terminal mean; uniform O(loglog d) all-entry upper via real quadratic lens witness and rank cutoffs; sharp leading constant worst and typical fixed-margin far starts log2 ln d via adaptive exact stopped-ball Poisson exploration (improving labels always previously unseen) and fast-lens upper. Terminal may be wrong; success separate T1240Z. Root reviewed deferred exploration and all bounds, independent exact controls all semantic JSON equal. Not real corpus/beam/other workflows.
