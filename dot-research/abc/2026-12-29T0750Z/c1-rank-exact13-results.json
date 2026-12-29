@@ -1,0 +1,275 @@
+{
+  "seed": 12,
+  "refinedVertexPatterns": 33947,
+  "derivativesChecked": 42504,
+  "configurations": [
+    {
+      "configuration": {
+        "k": 4,
+        "S": 6101582,
+        "D": 2,
+        "X": 1048644,
+        "H": 858632
+      },
+      "counts": {
+        "all": 852,
+        "m0": 14,
+        "m1": 227,
+        "m2": 401,
+        "m3": 210,
+        "threeSite": 645,
+        "fourSite": 207,
+        "tangentDouble": 9,
+        "tangentSingle": 139,
+        "tight": 55
+      },
+      "minimumDoubleScaledSlack": 0,
+      "tightExample": {
+        "I": 16384,
+        "B": 264225,
+        "pos": 262144,
+        "tan": 0,
+        "m": 3,
+        "P2": 2,
+        "lim": 1
+      }
+    },
+    {
+      "configuration": {
+        "k": 8,
+        "S": 1378880,
+        "D": 0,
+        "X": 1048640,
+        "H": 330240
+      },
+      "counts": {
+        "all": 2323,
+        "m0": 0,
+        "m1": 24,
+        "m2": 272,
+        "m3": 566,
+        "threeSite": 1700,
+        "fourSite": 623,
+        "tangentDouble": 0,
+        "tangentSingle": 236,
+        "tight": 25,
+        "m4": 604,
+        "m5": 541,
+        "m6": 304,
+        "m7": 12
+      },
+      "minimumDoubleScaledSlack": 0,
+      "tightExample": {
+        "I": 8429832,
+        "B": 2626,
+        "pos": 2626,
+        "tan": 0,
+        "m": 6,
+        "P2": 4,
+        "lim": 2
+      }
+    }
+  ],
+  "rankPair": [
+    {
+      "label": 1,
+      "low": [
+        0,
+        2
+      ],
+      "high": []
+    },
+    {
+      "label": 2,
+      "low": [
+        2
+      ],
+      "high": []
+    },
+    {
+      "label": 3,
+      "low": [
+        1
+      ],
+      "high": []
+    },
+    {
+      "label": 6,
+      "low": [
+        2
+      ],
+      "high": [
+        2
+      ]
+    },
+    {
+      "label": 9,
+      "low": [
+        1
+      ],
+      "high": [
+        1
+      ]
+    },
+    {
+      "label": 11,
+      "low": [
+        1
+      ],
+      "high": [
+        1
+      ]
+    },
+    {
+      "label": 12,
+      "low": [
+        1
+      ],
+      "high": []
+    },
+    {
+      "label": 16,
+      "low": [
+        1
+      ],
+      "high": [
+        1
+      ]
+    },
+    {
+      "label": 18,
+      "low": [
+        1
+      ],
+      "high": [
+        1
+      ]
+    },
+    {
+      "label": 19,
+      "low": [
+        1
+      ],
+      "high": []
+    },
+    {
+      "label": 20,
+      "low": [
+        2
+      ],
+      "high": [
+        2
+      ]
+    },
+    {
+      "label": 22,
+      "low": [
+        0
+      ],
+      "high": []
+    }
+  ],
+  "controls": [
+    {
+      "ell": 65,
+      "sites": 1560,
+      "selectedLow": [
+        "1:0",
+        "1:64",
+        "2:64",
+        "3:32",
+        "6:64",
+        "9:32",
+        "11:32",
+        "12:32",
+        "16:32",
+        "18:32",
+        "19:32",
+        "20:64",
+        "22:0"
+      ],
+      "selectedHigh": [
+        "6:64",
+        "9:32",
+        "11:32",
+        "16:32",
+        "18:32",
+        "20:64"
+      ],
+      "completeRepresentativeSigns": {
+        "supports": 10626,
+        "offSupportSides": 212520,
+        "allVertexOrthantsUnchanged": 170016
+      },
+      "distinctProjectionIntervals": 24
+    },
+    {
+      "ell": 129,
+      "sites": 3096,
+      "selectedLow": [
+        "1:0",
+        "1:128",
+        "2:128",
+        "3:64",
+        "6:128",
+        "9:64",
+        "11:64",
+        "12:64",
+        "16:64",
+        "18:64",
+        "19:64",
+        "20:128",
+        "22:0"
+      ],
+      "selectedHigh": [
+        "6:128",
+        "9:64",
+        "11:64",
+        "16:64",
+        "18:64",
+        "20:128"
+      ],
+      "completeRepresentativeSigns": {
+        "supports": 10626,
+        "offSupportSides": 212520,
+        "allVertexOrthantsUnchanged": 170016
+      },
+      "distinctProjectionIntervals": 24
+    },
+    {
+      "ell": 257,
+      "sites": 6168,
+      "selectedLow": [
+        "1:0",
+        "1:256",
+        "2:256",
+        "3:128",
+        "6:256",
+        "9:128",
+        "11:128",
+        "12:128",
+        "16:128",
+        "18:128",
+        "19:128",
+        "20:256",
+        "22:0"
+      ],
+      "selectedHigh": [
+        "6:256",
+        "9:128",
+        "11:128",
+        "16:128",
+        "18:128",
+        "20:256"
+      ],
+      "completeRepresentativeSigns": {
+        "supports": 10626,
+        "offSupportSides": 212520,
+        "allVertexOrthantsUnchanged": 170016
+      },
+      "distinctProjectionIntervals": 24
+    }
+  ],
+  "LPdeterminantBound": "61250826045768923423407429337718278062080",
+  "projectionSlackNumerator": "536903682"
+}
