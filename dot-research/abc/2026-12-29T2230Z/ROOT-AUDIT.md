@@ -1,0 +1,1 @@
+Root native exact checker exit 0, seven representatives (48 leaves, 17 length-order splits, 2289 positive weights). Full cross-packet reproduction requires both T2230Z/T2235Z in one directory and pinned source; strict K8 excluded at G=8, so infimum g8>=8; neither exact critical value nor attainment proven.
