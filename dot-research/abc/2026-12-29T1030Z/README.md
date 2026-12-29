@@ -1,0 +1,3 @@
+# Exact inverse essential-point conditions and upper Delaunay correction
+
+C5: inversion about either endpoint of a missing pair yields a convex-hull essential-point criterion for its possible exact triple completions. Quotient positive circuits give complete local determinant sign tests for one, two, or three centers. Synthetic origin is essential iff the pair's complement is a true ball trace; those missing pairs are exactly interior edges of the upper Delaunay triangulation. New aggregate bound on path triples subtracts c⁺=T⁺−h+3 from the older three-center capacity. The known physical cap of three centers is not claimed as new. Unrestricted H(16,3) remains open.
