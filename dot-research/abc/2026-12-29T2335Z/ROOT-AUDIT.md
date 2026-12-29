@@ -1,0 +1,1 @@
+Root native complete replay exit0. N4m4 necessary positive control as expected; N5m6 and N6m8 zero common codes; N7m10 19522226 prefixes /3724711 suffix prunes /5885234 words /58474306 acyclic marks /31885 patterns /120452 stored codes, no common rank code. Hence Mpair(5)<=5, (6)<=7, (7)<=9; not equality. N8 not part of this packet.
