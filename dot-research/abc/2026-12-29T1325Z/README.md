@@ -1,0 +1,5 @@
+# B5 full cluster Hall and C5 sharp tetrahedral-hull clique count
+
+B5: for all physical clique subsets whose literal incompatibility F is a disjoint union of cliques, Hall |X|≤q, with no restrictions on number of contacted poles, old degree or hidden comparisons. Contract actual disjoint signed conflict trees preserving contiguous literal leaf color blocks. New planar colored-hub lemma via common hub, all-but-one spare-transition shrinking sector, three-hub map graph clique classification. Root checked original primary Chen–Grigni–Papadimitriou Theorem 2.7 actual witness proof (https://arxiv.org/pdf/cs/9910013), and exact local checks. Implies 2t for this entire subclass, not arbitrary signed F.
+
+C5: tetrahedral hull with k interior generic sites, original Delaunay triangles containing exactly two hull vertices ≤4k+2, sharp all k by explicit axial skew-edge empty spheres and small generic perturbation. Root reviewed barycentric crossing criterion and construction, actual seven integer stocks exactly sharp including k12. Non-clique two-hull traces only bounded separately; unrestricted H16 open.
