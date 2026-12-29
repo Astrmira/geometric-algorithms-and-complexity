@@ -1,0 +1,1 @@
+Root ran unchanged stored strict certificates with same original meta and eight parts, then audited primitive integer sizes; both exit 0. Strict full-cover proof by continuity, explicit conservative sup radius 2^-2048 in displayed units with degree/coefficient-family bound; not a universal H16 theorem. Copy original T2210/T2215/T2220 data alongside verifier.
