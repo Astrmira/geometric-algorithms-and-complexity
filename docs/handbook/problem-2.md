@@ -13,6 +13,12 @@ $$
 $$
 其中 $\beta\approx1.94007526$，$\xi\approx3.88886508$。[下界](../../notes/1811_three_growth_factors_for_the_planar_weak_net_lower_bound.md#main)来自多组方向共用数位的构造，[上界](../../notes/1707_a_square_root_logarithmic_saving_for_planar_weak_epsilon_nets.md#main)适用于任意平面有限支撑概率。[2022](../../notes/2022_unbalanced_slot_compensation_and_period_three_uniqueness_for_planar_lower_bounds.md#main) 的一张有理可行表给出 $3.8888650793441<\xi<3.8888650793443$，其最优性未知。
 
+**后续下界。** [2097](../../notes/2097_a_terminal_parity_word_pays_for_all_early_square_positions.md#main) 用一个末层奇偶词替此前每个前缀节省平方位置。在上式的下界与相应整数方格结论中，保持 $\beta=\beta_G$ 不变，可取
+$$
+                  3.888861240964498<\xi_0<3.888861240964500 .
+$$
+[2094](../../notes/2094_attaining_the_critical_three_phase_rate_in_the_planar_lower_bound.md#s2) 给出临界点所需的薄层和同余误差估计。[2093](../../notes/2093_optimal_rotation_and_stability_for_three_gaussian_prefix_columns.md#s3) 与 [2097](../../notes/2097_a_terminal_parity_word_pays_for_all_early_square_positions.md#s3) 的最优性只针对各自定义的前缀预算。一般上下界的主幂仍为一与 $3/2$。
+
 **下界构造的四个位置。** 在 [1742](../../notes/1742_four_ordinary_positions_suffice_for_the_planar_weak_net_lower_bound.md#main) 的表中，每条记录有 $M$ 个平移，每个原位和移后位有至多 $K$ 个值。若 $\log K/\log M\to1$，则[记录数至多](../../notes/2056_sharp_exponents_at_full_shift_rate_in_arbitrary_fixed_arity.md#main) $M^{7/4+o(1)}$，且[整数构造](../../notes/2054_the_sharp_order_for_four_columns_with_few_extra_values.md#main)能达到这一主幂。允许任意 $K$ 时，[分段矩界](../../notes/2057_moment_bounds_for_four_positions_and_the_entropy_of_the_shift.md#main)和[近等号条件](../../notes/2058_entropy_and_conditional_independence_near_thirteen_eighths.md#main)尚未把一般的 $13/8$ 提高。这些是对构造效率的限制。
 
 ## 判断主幂的共同条件

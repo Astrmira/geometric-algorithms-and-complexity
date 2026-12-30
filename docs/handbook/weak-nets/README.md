@@ -14,6 +14,8 @@
 
 这里 $G(R)=(\log_2R)^4/(X^\beta(\ln X)^\xi)$，$X=\log_2\log_2 R$，$\beta\approx1.94007526$，$\xi\approx3.88886508$。一张有理可行表及 $\xi$ 的区间核验见 [2022](../../../notes/2022_unbalanced_slot_compensation_and_period_three_uniqueness_for_planar_lower_bounds.md#main)。整数方框 $[-2^b,2^b]^2$ 的保证为 $\Omega(R\min\{b,G(R)\})$，要求 $b\ge C\log R$。
 
+**12 月 30 日续记。** [2097](../../../notes/2097_a_terminal_parity_word_pays_for_all_early_square_positions.md#main) 把平面及整数方格下界的 $\xi$ 降至 $(3.888861240964498,3.888861240964500)$。详见[下界](lower.md)。[2092](../../../notes/2092_cubic_moments_and_the_number_of_two_by_two_blocks_in_a_local_obstruction.md#s3) 和 [2102](../../../notes/2102_geometric_reports_on_arbitrary_fixed_stars_with_unequal_precisions.md#s5) 分别从局部矩、几何读数限制临界表，假设和结论见[关联表](incidences.md)。一般平面上界未变。
+
 <a id="decision"></a>
 
 ## 继续研究时先作哪一步判断

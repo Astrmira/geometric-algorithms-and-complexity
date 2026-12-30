@@ -202,7 +202,14 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "sum_preserving_exchanges_and_direction_compression",
          "boxes_binary_depth_and_hyperbolic_orbits",
          "local_counts_and_four_projection_chords",
-         "ordered_rank_cuts_and_signed_brackets")
+         "ordered_rank_cuts_and_signed_brackets",
+         "cubic_moments_and_local_cones",
+         "critical_rotation_and_support_weights",
+         "mixed_covariances_in_four_positions",
+         "terminal_parity_and_ordinary_positions",
+         "four_step_counts_and_geometric_reports",
+         "two_projections_for_sixteen_paths",
+         "fixed_stars_and_unequal_report_precisions")
 
 
 def main():

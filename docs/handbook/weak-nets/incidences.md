@@ -4,6 +4,13 @@
 
 这一组问题研究大弱网所强迫的结构。分别追踪横距、共同恢复、实坐标以及弯曲条件，区分必要条件与双向刻画。
 
+**母表的七点与重画后的相交。** [2087](../../../notes/2087_a_parent_seven_point_test_after_propagation_from_either_side.md#main) 在任一侧够大时将模型传播回母表，只在最后检验七点。由 [2088](../../../notes/2088_intersecting_strings_for_flags_with_fragmented_rows.md#main) 的平面曲线分隔，[2089](../../../notes/2089_a_logarithmic_gain_for_intersecting_pairs_in_row_paths.md#main) 对分段连路给出 $\Omega((A^3/N^2)\ln m)$ 对不共端点的相交边，$A$ 为选取的旗数，$N$ 为点数，段数须满足该文式 (2)。[2090](../../../notes/2090_sampling_individual_segments_in_two_successive_cuts.md#power) 允许两次切分中的编号分段换标号，由此 [2091](../../../notes/2091_counting_prescribed_projection_ranks_at_both_ends_of_a_flag.md#main) 能按两端指定的名次数估计关联。各结论均保留母表的精度与分离假设。
+
+**临界表需要同时满足什么。** [2092](../../../notes/2092_cubic_moments_and_the_number_of_two_by_two_blocks_in_a_local_obstruction.md#s3) 用局部三次矩和二阶正半定块描述精确画法的障碍。任取少于 $(1-\epsilon)\ln m/\ln16$ 个所列块仍可行，需保留原文的系数和间距条件。
+
+从已知点出发，以预先选定的三步路到达同一末行。[2098](../../../notes/2098_third_moments_of_four_step_counts_and_three_hidden_incidence_paths.md#main) 先控制四步重数。[2099](../../../notes/2099_geometric_cell_reports_for_five_paths_with_a_common_target.md#main) 至 [2101](../../../notes/2101_two_spectral_projections_for_sixteen_paths_and_fixed_graphs.md#main) 逐步处理给定宽度的格号。[2102](../../../notes/2102_geometric_reports_on_arbitrary_fixed_stars_with_unequal_precisions.md#s5) 对任意固定条数给出剩余熵主项 $(3-\alpha-\gamma-\sum_a\epsilon_a)_+\ln m$。末行报两个线性无关的坐标，精度为 $\alpha,\gamma\in(0,1]$，每条路报一个标量，$\epsilon_a\le\min(\alpha,\gamma)$。以 $m^{-\epsilon_a}$ 为格宽，总精度严格超过三时，除了比例趋零的记录都能在保留表内唯一恢复。须有短表及满指数的记录数。这个性质也可能出现在精确关联表上。
+
+
 记录中的界和待解问题按当时的假设理解。现行上下界及主幂判据见[第 2 问](../problem-2.md)。
 
 [反设、密度和种子](#part-1) · [实坐标与近似关联](#part-2) · [分块、早期行与局部刚性](#part-3) · [横坐标、斜率和二阶项](#part-4) · [当主幂逼近 3/2](#part-5)
