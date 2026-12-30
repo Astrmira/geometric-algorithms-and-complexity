@@ -1,0 +1,75 @@
+{
+  "banks": [
+    {
+      "kind": "two-planes",
+      "sites": 59,
+      "queries": 364,
+      "maxOwner": {
+        "in:1": 1,
+        "out:1": 1,
+        "aff:1": 1,
+        "in:2": 2,
+        "out:2": 1,
+        "aff:2": 1,
+        "in:3": 2,
+        "out:3": 2,
+        "aff:3": 2
+      }
+    },
+    {
+      "kind": "star3",
+      "sites": 73,
+      "queries": 589,
+      "maxOwner": {
+        "in:1": 1,
+        "out:1": 0,
+        "aff:1": 1,
+        "in:2": 1,
+        "out:2": 0,
+        "aff:2": 1,
+        "in:3": 3,
+        "out:3": 3,
+        "aff:3": 3
+      }
+    },
+    {
+      "kind": "skew3",
+      "sites": 69,
+      "queries": 578,
+      "maxOwner": {
+        "in:1": 1,
+        "out:1": 0,
+        "aff:1": 1,
+        "in:2": 1,
+        "out:2": 0,
+        "aff:2": 1,
+        "in:3": 1,
+        "out:3": 1,
+        "aff:3": 1
+      }
+    }
+  ],
+  "actualCandidateQueries": 2309,
+  "actualPowerChecks": 155871,
+  "closedBoundaryPowers": 7715,
+  "validBankChecks": 3146,
+  "deepFlagChecks": 31019,
+  "insideFixedVarianceChecks": 10390,
+  "insideCrossOrderChecks": 84,
+  "exteriorExclusiveBankChecks": 24414,
+  "maxOwnerByS": {
+    "1": 1,
+    "2": 2,
+    "3": 3
+  },
+  "integerNetChecks": 1809,
+  "integerTraceHits": 58191,
+  "weightedNetChecks": 9099,
+  "weightedTraceHits": 293546,
+  "nestedChecks": 1782,
+  "planarFlagChecks": 1834,
+  "planarMinLineChecks": 90,
+  "planarTwoKeyLabels": 1,
+  "planarOwnerThresholdChecks": 101,
+  "similitudePowerChecks": 16230
+}
