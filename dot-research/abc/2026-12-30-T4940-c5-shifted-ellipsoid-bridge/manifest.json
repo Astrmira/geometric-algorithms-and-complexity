@@ -1,0 +1,33 @@
+{
+  "title": "Shifted ellipsoid convex ray feasibility, strict strengthening of centered metric model",
+  "entries": [
+    {
+      "file": "proof.md",
+      "path": "/agent_notes/abc-c5-shifted-ellipsoid-bridge/proof.md",
+      "sha256": "ad236860c003261ca97eacee1698088ae0a2e196f12062397b9e976817ed73fc",
+      "bytes": 4926
+    },
+    {
+      "file": "verify.py",
+      "path": "/agent_notes/abc-c5-shifted-ellipsoid-bridge/verify.py",
+      "sha256": "55867f76022d8aaf11959716bc53e564fd52dd67e415e218d3552ff75a872c80",
+      "bytes": 2021
+    },
+    {
+      "file": "replay.txt",
+      "path": "/agent_notes/abc-c5-shifted-ellipsoid-bridge/replay.txt",
+      "sha256": "f44c8c966bb0611f181d2b4ba95687a4fe8fa54e686f74712f532c4e2596b26c",
+      "bytes": 335
+    }
+  ],
+  "run": "python3 verify.py",
+  "summary": {
+    "labels": 6,
+    "strictTripleWitnesses": 4,
+    "strictScoreChecks": 24,
+    "endpointChecks": 8,
+    "centeredInfeasible": true,
+    "shiftedFeasible": true
+  },
+  "scope": "Fixed ray origin and fixed affine cap witnesses, moving ellipsoid center, exact strict linear constraints and SPD; R4 14 variables/Helly15 labels. Actual six-label cap stock with common excluded pole proves strict strengthening. Not free H16."
+}
