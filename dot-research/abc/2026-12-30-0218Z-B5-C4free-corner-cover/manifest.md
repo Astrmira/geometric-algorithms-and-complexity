@@ -1,0 +1,5 @@
+# Manifest
+Proof: /agent_notes/geometry_campaign/abc-resume-20261229/b5-c4free-scaffold-embedding-corner-cover-proof.md
+Actual owner/corner contraction replay: /agent_notes/geometry_campaign/abc-resume-20261229/b5-c4free-scaffold-embedding-corner-cover-owner-replay.js (12192 bytes, SHA256 787105768aae32d0954b5b4d760cbfce6286d50e517af50770032a0b8dbe5762); output /agent_notes/geometry_campaign/abc-resume-20261229/b5-c4free-scaffold-embedding-corner-cover-owner-native.json. Node 24.24.0 native 8.183s exit0.
+Fixed scaffold elementary criterion + sharp controls: /agent_notes/geometry_campaign/abc-resume-20261229/b5-c4free-scaffold-embedding-corner-cover-face-replay.js (17503 bytes, SHA256 9b0fdc9ff1a331da70e1c625a6704ae3d3f5fbd7c870b2c9f7e15805c715d24d); output /agent_notes/geometry_campaign/abc-resume-20261229/b5-c4free-scaffold-embedding-corner-cover-face-native.json. Node 24.24.0 native 9.329s exit0.
+Each source standalone, no dependencies. All-size proof independent of finite controls.
