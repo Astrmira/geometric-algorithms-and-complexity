@@ -1,0 +1,1 @@
+Node reproduction: node -e 'global.text=console.log; require("./replay.js")'. Independent full native replay matched frozen JSON. Large-threshold improvement only; arbitrary heavy weights retain the prior bound.
