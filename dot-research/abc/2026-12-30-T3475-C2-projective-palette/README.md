@@ -1,0 +1,1 @@
+Independent root native JSON replay matched. Arbitrary-overlap linear mean endpoint for fixed directional separation and fixed bounded threshold-chart menus; remaining arbitrary near-axis far threshold open.
