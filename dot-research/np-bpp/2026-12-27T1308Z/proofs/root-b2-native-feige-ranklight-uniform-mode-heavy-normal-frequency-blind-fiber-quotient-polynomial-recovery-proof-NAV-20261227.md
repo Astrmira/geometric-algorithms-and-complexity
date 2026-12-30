@@ -3,7 +3,7 @@
 Frozen 2026-12-27. Actual compiler-specific algebraic recovery, no raw stock run. This improves the earlier generic rank-light N^{O(r)} difference-span enumeration to a **polynomial frequency readout** on the jointly rank-controlled random lift distribution. It does not solve the extracted ordinary Feige source formula.
 
 Mother proofs:
- root-b2-native-feige-triple-deficit-compiler-exact-base-GF2-real-chart-zero-pin-gradient-raw-ranklight-source-reconstruction-NAV-20261227-proof.md
+ root-b2-native-feige-triple-def--be71ce3bc66eb6--n-NAV-20261227-proof.md
  root-b2-native-iid-cubic-lift-robust-entropy-separated-cycle-ranklight-switch-repair-joint-distribution-proof-NAV-20261227.md
 
 ## 1. Actual setup and uniform-mode condition

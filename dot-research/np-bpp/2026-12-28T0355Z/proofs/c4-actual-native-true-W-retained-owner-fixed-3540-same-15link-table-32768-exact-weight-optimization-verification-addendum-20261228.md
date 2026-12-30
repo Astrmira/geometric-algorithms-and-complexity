@@ -2,7 +2,7 @@
 
 2026-12-28 C4, immutable addendum (prior theorem and prior count3 optimization notes unchanged). Parent explicitly approved reusing same fixed stock and exactly same 15-link table, optimizing true physical W separately; no parameter or stock retuning.
 
-Mother true-weight theorem c4-b4-native-true-physical-weight-objective-retained-terminal-owner-split-matching-exact-weight-preserving-parity-near-repair-shared-invariant-proof-20261228.md (18,743B) froze mathematical proof before this run; its previous N3540 count3 control explicitly not claimed weight optimization. New standalone pure JS same-stock replay c4-actual-native-weighted-terminal-deficiency-true-W-retained-owner-same-fixed-3540-15link-table-optimization-replay-20261228.js (7,545B).
+Mother true-weight theorem c4-b4-native-true-physical-weig--7b87b1335627b8--riant-proof-20261228.md (18,743B) froze mathematical proof before this run; its previous N3540 count3 control explicitly not claimed weight optimization. New standalone pure JS same-stock replay c4-actual-native-weighted-terminal-deficiency-true-W-retained-owner-same-fixed-3540-15link-table-optimization-replay-20261228.js (7,545B).
 
 Unchanged actual m=M=1 partial-projective/K3,3 packet cubic clone inventory: 118 logical rows, N3540 actual, rank2429/d1111, full support2259/stabilizer trivial, 15 high hubs and same chosen maximum-mass retained alias subset (one packet pair and two lowest-owner-ID singleton ports per hub), same 15 actual links and R_row162. Exact raw Gaussian normal dictionary and actual row scopes reconstructed identically. No hidden exact target passed.
 

@@ -3,7 +3,7 @@
 Frozen 2026-12-27. Ordinary proper OR3 sources on actual labels, **each label total occurrence degree at most five**, no balanced-sign assumption and no source girth requirement. This is a substantive extension of the old1 functional-chunk theorem for the reduction setting where the source need not be high-girth (even if its eventual native compiler output is). It assigns a distinct true tail to an old2 repair as well as an old1 repair, not a stronger chosen false-head requirement.
 
 Mother proofs:
- B2-native-source-actual-functional-comparator-chunk-partition-highgirth-multiowner-surplus-conditioned-no-matching-progress-proof-20261227.md
+ B2-native-source-actual-functio--7053952e670b66--gress-proof-20261227.md
  B2-native-source-actual-paid-boundary-arbitrary-region-fractional-representative-maxclosure-functional-gain-proof-20261227.md
 
 ## Theorem (global and local)

@@ -1,6 +1,6 @@
 # Clarification to pure-good special case of rich-four closure
 
-2026-12-28 NAV/Graph. This addendum corrects imprecise iterative wording in §4 of `B2-native-actual-rich-four-affine-menu-hull-iterative-safe-closure-no-hidden-axis-residual-row-rank-one-independent-line-legal-near-exact-active-row-normal-rank-branch-loggirth-proof-NAV-C4-20261228.md`. Sections1–3 direct solver and actual physical owner/rank branch, section5 controls, and the general rank bound r'<=alpha(G) are unchanged.
+2026-12-28 NAV/Graph. This addendum corrects imprecise iterative wording in §4 of `B2-native-actual-rich-four-affi--33f888ef1e2702--roof-NAV-C4-20261228.md`. Sections1–3 direct solver and actual physical owner/rank branch, section5 controls, and the general rank bound r'<=alpha(G) are unchanged.
 
 The argument that nonconstant components of the ORIGINAL hidden genuine rich pair graph G yield independent remaining axes applies to ONE initial simultaneous round of true rich-plane affine hull restrictions. Later rounds can reveal newly rich planes and tie different original components. Do not claim final components necessarily equal original G[V] components.
 

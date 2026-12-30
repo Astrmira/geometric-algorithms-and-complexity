@@ -3,7 +3,7 @@
 Frozen 2026-12-27. This extends the root-reachable surplus Hall result by allowing a region to stop before downstream owners, explicitly paying their unrepresented old1 obligations. Thus a zero full-reach Hall deficiency is not automatically the end of the geometric gain approach. Genuine actual source counts and deterministic acquisition; no hidden target or raw fixture run.
 
 Mother proofs:
- B2-native-source-actual-functional-comparator-chunk-partition-highgirth-multiowner-surplus-conditioned-no-matching-progress-proof-20261227.md
+ B2-native-source-actual-functio--7053952e670b66--gress-proof-20261227.md
  B2-native-source-actual-bad-root-old1-reachable-surplus-Hall-maxclosure-volume-localized-functional-gain-proof-20261227.md
 
 ## 1. Actual region charge, with no reach-closure requirement

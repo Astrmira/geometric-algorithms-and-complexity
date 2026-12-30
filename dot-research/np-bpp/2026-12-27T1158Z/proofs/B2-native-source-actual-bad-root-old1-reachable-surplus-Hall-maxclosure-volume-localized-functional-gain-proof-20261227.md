@@ -3,7 +3,7 @@
 Frozen 2026-12-27. This is a mechanical localization of the functional comparator chunk theorem, removing the need for the global inequality h>a whenever some actual root region has a favorable surplus ratio. The closure/Hall tools are standard; the specific surplus weights and transfer to genuine physical progress are the new mechanism.
 
 Mother:
- B2-native-source-actual-functional-comparator-chunk-partition-highgirth-multiowner-surplus-conditioned-no-matching-progress-proof-20261227.md
+ B2-native-source-actual-functio--7053952e670b66--gress-proof-20261227.md
 
 ## 1. Actual reach graph and local comparator proof
 

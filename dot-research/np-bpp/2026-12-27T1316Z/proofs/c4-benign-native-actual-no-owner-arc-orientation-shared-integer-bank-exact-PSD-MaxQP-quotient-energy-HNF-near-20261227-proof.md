@@ -83,8 +83,8 @@ Here D is the verified legal native parity defect with W<=N/3. Specifically, the
 One may choose orthonormal REAL h_i spanning ker A, in which case C=3d_R/4, small O(N/g) at highgirth, and every orientation has E<=C. But this is NOT a lattice bank: its images generally are not integer cohomology lattice vectors, and rescaling real directions does not shrink primitive lattice Gram-Schmidt lengths. That tempting formal substitution would falsely turn the known real-nullity bound into a universal near algorithm. The integrality/saturation step above is essential. Even a short real quotient direction need not have any short nonzero lattice point. The explicit integer bank may have large lengths (indeed a highgirth nonzero integer homogeneous vector has many nonzero coordinates), and a constant-factor PSD energy optimization may leave too much residual. Thus verification of the actual integer-bank energy is the substantive measured condition, not an automatic consequence of rank.
 
 References to earlier C4 exact foundations:
-- c4-benign-native-actual-directed-ternary-row-arc-no-owner-successor-DSU-exact-cohomology-rank-orientation-graphic-recognition-20261227-proof.md
-- c4-benign-native-actual-directed-row-arc-saturated-real-kernel-binary-cuts-shared-XOR-complete-rank0-affine-minrank-partial-bank-20261227-proof.md
+- c4-benign-native-actual-directe--9de985a8ddb692--ition-20261227-proof.md
+- c4-benign-native-actual-directe--e75dee14a8c509--bank-20261227-proof.md
 - c4-benign-native-actual-owner-cohomology-sparse-integer-edge-capture-saturated-HNF-flag-mixed-exact-residual-near-20261227-proof.md
 - c4-benign-native-actual-no-owner-arc-cohomology-quotient-norm-sparse-integer-split-capture-successor-expansion-near-20261227-proof.md
 

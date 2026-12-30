@@ -1,0 +1,121 @@
+# Optimal paid actual factor acquisition for bounded cycle excess, deterministically via a Vandermonde kernel condenser and weighted linear matroid parity
+
+NAV, with C7's prior complete relation/cycle-rank and weighted parity algorithms and Graph's earlier paid structural acquisition credited. Frozen 2026-12-28. C7 and Graph confirm exact weighted owner retention to a cycle-excess cap via elongation is distinct from their supplied-bank/width/cycle DP. The initial randomized elongated-matroid representation idea is strengthened here to a fully deterministic polynomial optimizer: we need one representation that preserves an unknown OPTIMAL retained subset, not a single representation that preserves every independent subset simultaneously. Primary weighted parity theorem: S. Iwata and Y. Kobayashi, A Weighted Linear Matroid Parity Algorithm, SIAM J. Comput. (2021), https://arxiv.org/pdf/1905.13371, §2 and Theorems 11.1, 11.3 (exact rational matrix polynomial-time theorem verified). No new raw inventory or universal favorable paid/cycle parameter.
+
+## 1. Actual factor ownership and exact graphic encoding of cycle excess
+
+Use a verified target-covering actual label chart, for example a full or necessarily restricted affine odd chart of a proper square cubic inventory. Every true exact target in the stated scope assigns its actual label bits, and every actual material selected bit is reconstructed from its label bit and actual affine offset (zero/assigned labels give constants). We will permit PAID factor rows to be ignored for optimization and explicitly check the resulting actual physical word. A paid model assignment need not extend to one globally consistent odd phase, so its physical legality/defect must not be inferred from oddness.
+
+For each original actual physical row, compute the exact local table on its distinct remaining actual label indices by enumerating the actual row-count-one condition, with already assigned branch values and offsets included. Every scope has size at most three. Rows with the same scope may be grouped into a factor with intersected table and actual owner weight equal to the number of original physical row IDs (or their stated grouped multiplicity). Each original row must be counted exactly once. We optimize whole declared factor groups; we do not pretend to optimize a different arbitrary representation of their local owner scopes. When multiple rows share a genuine nontrivial scope, retaining all of them rather than a nonempty subset has the same structural scope and only gains nonnegative owner weight, as far as this purely structural cap is concerned. Identically satisfied rows can be retained without structural charge. Unary and noncontradictory constant conditions are retained free; they cannot create incidence cycles. A currently contradictory actual table excludes a true target in that branch and may be rejected, or paid only if an explicitly near-only branch procedure so specifies.
+
+Fix the nontrivial factor bank of scopes two or three after the chosen chart/branch representation. Each factor \(f\) has nonnegative exact owner weight \(w_f\) (usually a positive integer physical row count). For any selected retained group set \(J\), form its usual factor incidence graph with actual label vertices and one fresh factor vertex for each \(f\in J\), joined to its distinct labels. Isolated labels may be included everywhere. Define the cycle excess
+\[
+\beta(J)=|E_{\rm inc}(J)|-|V_{\rm inc}(J)|+c_{\rm inc}(J),
+\]
+the ordinary graph cycle rank including components. Unary factors, if included as leaves, do not change it. We want to maximize the retained actual owner weight subject to the measured cap \(\beta(J)\le b\), paying every unselected factor's actual owners. This is a structural objective; the retained tables may still be infeasible, to be checked later. In particular we do not optimize true physical \(D\) directly.
+
+Create one ordinary multigraph on the actual LABEL vertices as follows. For each ternary factor on distinct labels \(\{a,b,c\}\), choose an arbitrary fixed root label \(a\) according to actual IDs and create two labeled edge-elements \(ab,ac\), belonging to one pair (one matroid parity line). For a binary factor create its one label edge \(ab\), and an additional independent dummy edge on two entirely fresh private vertices used by no other edge. These two edge-elements again form one pair. Parallel edges from different factor owners are distinct columns, not deduplicated. All factor pairs have two distinct column IDs and are disjoint from one another.
+
+For any selected factors \(J\), the chosen ordinary graph edges other than the private dummy edges arise from their factor incidence graph by contracting ONE original factor-to-root incidence edge at each selected factor. Each such edge is nonloop (fresh factor node), so contracting it reduces edge and vertex number equally, preserving components and cycle rank. The other two or one incidence edges become exactly the two or one label edges above. Private binary dummy edges are independent edges on otherwise isolated fresh vertices; including one increases rank and edge count equally, hence contributes zero cycle rank. This holds whether all unused dummy vertices are included or omitted, as extra isolates change neither cycle rank nor graphic rank.
+
+Let \(A\) be the ordinary oriented vertex-edge incidence matrix of the full constructed multigraph over \(\mathbb Q\), with one column per edge-element (an arbitrary fixed orientation; ±1 entries). Its column matroid is the graphic matroid: on each subgraph the transpose kernel is exactly the vectors constant on each connected component, so rank equals number of vertex rows minus component count. Consequently, writing \(E(J)\) for the union of the TWO column IDs of each selected factor, including private dummy edges,
+\[
+\boxed{\ \beta(J)=|E(J)|-\operatorname{rank}_{\mathbb Q}A[:,E(J)]\ } . \tag{1}
+\]
+In particular both factors' edges are selected or neither: matroid parity enforces whole actual owner-group acquisition. No dummy edge alters the measured cycle budget. The factor scope-star encoding uses arbitrary table values only through their actual scope; feasibility is separate. Higher-arity factors, if present in a different verified model, are outside this two-column encoding unless separately transformed/paid with justified owner counts.
+
+## 2. Deterministic polynomial list representing every needed elongation optimum
+
+Let \(m\) be the number of graphic columns (twice the number of nonunary factor groups considered). For a subset \(F\) of columns define its deficiency \(s(F)=|F|-\operatorname{rank}A[:,F]\). The usual \(b\)-elongation of a matroid allows subsets of deficiency at most \(b\). We need maximum-weight parity subsets subject to that deficiency cap, not necessarily a single exact linear representation of the full elongated matroid. This distinction allows the following simple deterministic candidate list.
+
+If \(m=0\), there are no nontrivial factors to choose. For \(b=0\), use the graphic matrix itself. Cap \(b\) at \(m\) (larger budgets allow every set automatically). For positive \(b\), for each integer
+\[
+u=1,2,\ldots,b(m-1)+1
+\]
+append \(b\) rows \(R(u)\) to \(A\), with column indices \(j=0,\ldots,m-1\) and appended row indices \(i=0,\ldots,b-1\):
+\[
+R(u)_{ij}=(2^i u)^j,\qquad A_u=\begin{bmatrix}A\\R(u)\end{bmatrix}
+\]
+over the rational field. These are explicit integer matrices. The number of appended rows is exactly \(b\), so for EVERY choice of \(u\), any independent column subset of \(A_u\) necessarily has actual graphic deficiency at most \(b\): adding \(b\) rows raises rank by at most \(b\). Thus no candidate matrix can falsely permit an over-budget graph.
+
+Conversely fix ANY actual column subset \(F\) with \(s=s(F)\le b\). Consider its original graphic nullspace as a subspace of \(\mathbb Q^m\), padding all coordinates outside \(F\) by zero:
+\[
+K_F=\{v\in\mathbb Q^m: Av=0,\ v_j=0\text{ for }j\notin F\},\qquad\dim K_F=s.
+\]
+Identify each vector \(v\) with the polynomial \(p_v(z)=\sum_{j=0}^{m-1}v_j z^j\). This is an injective linear identification with polynomials of degree at most \(m-1\). Choose a basis \(p_1,\ldots,p_s\) of the image of \(K_F\) having pairwise distinct degrees \(d_1,\ldots,d_s\), by ordinary elimination on the highest coefficient columns. If \(s=0\) the conclusion is automatic. Otherwise consider the determinant polynomial
+\[
+D_F(u)=\det\big[p_j(2^i u)\big]_{i=0,\ldots,s-1;\ j=1,\ldots,s}.
+\]
+It has degree at most \(\sum_j d_j\le s(m-1)\le b(m-1)\). Write \(\gamma_j\ne0\) for the leading coefficient of \(p_j\). The coefficient of the highest possible degree \(\sum_j d_j\) in this determinant is
+\[
+\left(\prod_j\gamma_j\right)\det\big[(2^{d_j})^i\big]_{i,j}.
+\]
+The latter is an ordinary Vandermonde determinant on the distinct rational numbers \(2^{d_j}\), hence nonzero. Thus \(D_F\) is a nonzero polynomial, not merely a formal possible generic rank. Among the \(b(m-1)+1\) distinct integer values \(u\) in our explicit list, at least one has \(D_F(u)\ne0\).
+
+At such a value, the first \(s\) appended rows \(R(u)\) restricted to \(K_F\) form an invertible evaluation matrix in its basis. Therefore \(R(u)|_{K_F}\) is injective. Consequently \(A_u[:,F]\) has independent columns: any vector in its kernel would lie in \(K_F\) and also be killed by \(R(u)\), so is zero.
+
+We have proved the exact finite-list property:
+
+* Every independent subset of every candidate \(A_u\) has actual graphic deficiency at most \(b\).
+* Every actual subset of deficiency at most \(b\) is independent in AT LEAST ONE candidate \(A_u\) in the polynomial-size list.
+
+The good value of \(u\) may depend on \(F\); we do NOT claim any candidate represents all independent sets of the elongation simultaneously. This is a deterministic polynomial kernel-condenser list argument, avoiding the random large-field union bound or exponential generic symbolic powers. For the maximum-weight subset problem it suffices exactly as stated.
+
+All sizes are polynomial in the actual bank encoding. For \(b\le m\) and \(u\le b(m-1)+1\), the bit length of \(R(u)_{ij}\) is \(O(m(b+\log(bm+2)))\), since the largest exponent \(j\) is at most \(m-1\) and \(2^i u\) has bit length \(O(i+\log u)\). There are polynomially many entries and \(O(bm+1)\) candidate matrices. Standard exact rational row elimination to remove dependent row coordinates has polynomial bit complexity (entries of an exact row basis representation are bounded by the usual minors/fraction-free elimination bounds); no exponential exponents or real arithmetic oracle is used.
+
+## 3. Exact weighted independent parity optimization and actual owner acquisition
+
+For each candidate rational matrix \(A_u\) retain the actual disjoint column pairs representing original factors. Optimize maximum total \(w_f\) over independent unions of complete pairs in that matrix. This is the weighted linear matroid parity problem, not arbitrary independence-oracle matroid parity. The primary Iwata--Kobayashi theorem cited above gives deterministic polynomial-bit-time minimum-weight PARITY BASE optimization over the rationals (Theorem 11.3), after the usual row-full-rank representation. Their §2 notes the reduction from maximum-weight independent parity to minimum-weight parity base. For clarity the exact reduction needed here is explicit.
+
+Given one candidate's column matroid, replace its row coordinates by a rational independent row basis, yielding rank \(r\) with unchanged column independence. If \(r=0\), only the empty independent original subset is possible and its optimum is known. Otherwise, if \(r\) is odd, append one extra coordinate zero on all original columns, making the row dimension \(r'=r+1\) even; if \(r\) is even put \(r'=r\). View all original columns in this dimension. Add zero-reward dummy parity pairs for **every unordered pair** \(\{i,j\}\) of distinct standard coordinate indices in \(\{1,\ldots,r'\}\). Each such pair consists of fresh column COPIES of the two unit vectors \(e_i,e_j\). Copies from different pairs are distinct column IDs, even if parallel as vectors. These dummy parity pairs are disjoint and the enlarged representation is row-full rank, since \(r'\ge2\) and all unit-coordinate vectors occur.
+
+Any independent original parity set has even cardinality \(2k\). Extend its columns to a basis in the enlarged \(r'\)-dimensional row space by a subset of the standard unit vectors, since the latter span. Exactly \(r'-2k\) independent distinct units are needed, an even number. Group these used unit indices into unordered pairs; a separate zero-reward dummy pair with those two exact coordinate vectors is available for every such group. Therefore the original independent parity set extends to a full parity BASE with the same original reward. Conversely the original columns of any full parity base form an independent union of original complete pairs. The dummy reward zero means the maximum independent original reward equals the maximum parity-base reward of this explicit enlarged matrix. Assign the original line cost \(-w_f\), dummy line cost zero, and apply minimum-weight parity-base optimization.
+
+This construction has \(O((r')^2)\) dummy lines and polynomial rational/integer encoding size, including actual integer owner weights. The row dimension parity and every dummy copy are explicitly accounted for. It does not assume the original representation admits a parity base of full rank without filler. The cited theorem gives deterministic polynomial rational matrix/weighted computation on the enlarged representation; the weights here are exact polynomial-bit integers. Thus each candidate optimization is exact and polynomial time.
+
+Take the best retained original factor reward across all \(u\). Every returned independent pair set satisfies the actual deficiency bound by Section 2, so cannot exceed the true structural optimum under (1). In the reverse direction, choose an actual optimum retained factor set \(J_*\) with \(\beta(J_*)\le b\). Its column subset has deficiency at most \(b\), and hence is independent in some matrix in our deterministic list. That candidate's exact weighted parity optimum is at least the reward of \(J_*\). The two inequalities prove equality:
+\[
+\max_{u}\ \text{optimal independent parity reward in }A_u
+=\max_{J:\beta(J)\le b}\sum_{f\in J}w_f.
+\]
+This is an EXACT deterministic acquisition of the minimum total paid original weight for the fixed factor-bank cycle-excess comparator. Reconstruct the selected whole factors, verify their actual owner IDs and incidence cycle rank directly, and pay all others. If any implementation/oracle fails to produce a verified independent weighted solution, that run is UNKNOWN rather than claiming the optimum. The theoretical algorithm above is deterministic given the established exact parity algorithm; no random acceptance or false positive graph representation is needed.
+
+The optimum is structural: it does NOT choose a satisfying labeling, minimize true physical residual globally, or optimize over arbitrary different factor scope representations. All such truth/weight conditions are handled separately.
+
+## 4. Exact retained truth and minimum true physical weight by a small cycle-rank branch
+
+For the acquired retained factor incidence graph, compute an actual spanning forest. There are exactly \(\beta\le b\) non-tree incidence edges. Each such edge has an actual LABEL endpoint (and factor endpoint). Choose that label endpoint for every non-tree incidence edge and deduplicate; let \(F\) be this set of at most \(b\) actual label bits. Every non-tree incidence edge meets \(F\).
+
+Enumerate both bit values of each label in \(F\), at most \(2^b\) assignments. Substitute into all retained actual local tables. Remove the pinned label vertices and their incidences from the graph. Every non-tree incidence edge is now gone, so the remaining incidence graph is a subgraph of the chosen actual spanning forest. Its truth constraints are an ordinary factor forest. No global alias merge is assumed to preserve width, nor is one needed here.
+
+For each branch, compute the exact minimum TRUE physical selected weight among retained-table assignments by standard tree dynamic programming with actual backpointers. In the original physical material map \(x_i=s_i+(1-2s_i)y_{a(i)}\), the integer total physical weight is an explicit constant plus a signed unary cost \(\omega_a y_a\) for each actual unassigned label, where \(\omega_a\) sums contributions of its actual material occurrences. Every original material is counted once, including paid row occurrences and offsets. Fixed label contributions are incorporated as constants; isolated free labels choose the weight-minimizing bit.
+
+For completeness the exact tree messages are immediate: root each remaining bipartite factor/label tree. A label-to-parent-factor message for each of its two bit values is its weighted unary cost plus all child-factor messages for that value. A factor-to-parent-label message is the minimum sum of child-label costs over its actual allowed table restricted to that parent bit (empty possibilities give \(+\infty\)). Every table has at most three distinct variables, so finite enumeration is constant in arity. At a root label or factor minimize analogously and combine independent components. This realizes exactly the true min weight objective conditional on that branch of the feedback labels; back-substitution recovers the actual label word. All original unary/constant necessary conditions are enforced.
+
+If all branches are infeasible or have minimum physical weight greater than \(N/3\), there is no true exact target in the original target-covering chart. Any such true target would satisfy every retained actual owner, choose one feedback label branch, and have physical weight \(N/3\) by cubicity. Thus these are sound exact-NO certificates even though some owners were paid.
+
+If some branch has a retained-table assignment of weight at most \(N/3\), recover the actual physical Boolean material word directly from its actual label bits and offsets (this need not be a global odd-chart phase after paying factors). It is already legal by the computed exact weight, with NO trim required. Every retained original row is count one, so its true complement-parity residual obeys \(D\le P\), where \(P\) is the total actual paid owner weight. Verify all original physical rows and the actual total weight directly. Conversely on true YES, at least one branch necessarily has such a legal matching/forest optimum. A positive \(D\) outside the promise is only a near witness, not an exact YES.
+
+Thus the deterministic acquisition plus optimization is polynomial times \(2^b\), and on a true fixedgap NO \(D\ge\epsilon N\) the measured condition \(P<\epsilon N\) yields a genuine two-sided promise algorithm on that verified target-covering chart. For \(b=O(\log^2 N)\) this is within the desired deterministic quasipolynomial scale, conditional on that actual paid optimum being small. No universal favorable \(P,b\) is proved.
+
+If this backend follows \(h\) prior actual affine pin directions, multiply by their \(2^h\) phase branches as applicable; complete structural charts and actual row reconstruction remain necessary. For instance score every actual candidate pair-difference pin direction by computing the OPTIMAL paid owner cost for a chosen residual \(b\) separately on its two real chart restrictions. There are polynomially many actual pair differences. If one direction has both branch structural costs below a prescribed cap, exact acquisition will detect such a direction by comparing the measured costs, without merely using raw collision multiplicity as the score. Empty/contradictory branches can be certified directly. This is a way to target cycle excess itself, complementary to the root measured high-collision hub on N40320; no claim is made that arbitrary charts admit such a good branch. We do not rerun those raw stocks.
+
+## 5. Fixed actual Fano-scope arithmetic control and distinction from a single guessed matrix
+
+The separate fixed replay
+B2-native-actual-paid-factor-cy--a02465ab7bc260--AV-C7-Graph-20261228.js
+checks a predetermined seven-label full binary Fano panel's seven actual triple scopes, with owner weights 1 through 7 in the lex enumerated triple order. These can be realized by the ordinary positive signed character panel source (one complemented literal per XOR triple, forcezero) with the stated logical owner repetitions, then actual distinct occurrence clones by the prior compiler; physical multiplicity scales all those weights by 3. The replay is an exact structural algebra check of those factor scopes, not a generated raw inventory or a call to an external weighted parity implementation.
+
+It tests both the original seven ternary scopes, and after one fixed label pin (keep all other label IDs distinct rather than merge aliases), the three affected scopes become binary and the other four remain ternary. Thus it explicitly checks the binary private-dummy edge encoding as well. Exhaustively over all 128 whole factor subsets it verifies incidence cycle excess equals paired graphic nullity. For budgets \(b=0,1,2,3,4\), it checks every candidate evaluation matrix from the prescribed list, confirms NO independent subset exceeds the true deficiency cap, and compares the best independent parity reward against the true exhaustive optimum. These are fixed small arithmetic controls, not sampling or tuning.
+
+Before the pin, full incidence cycle rank is 8; true optimum retained rewards at those five budgets are respectively 14,18,21,22,25, from total owner weight 28. Using ONLY the first candidate value \(u=1\) instead yields 14,14,18,21,22; for positive budgets some true independent subsets are missed. The polynomial candidate list achieves the exact optimum in every case (values \(u=2\) already witness the improvements here, without asserting a universal best parameter).
+
+After the fixed pin, the scope sizes are 2,2,2,3,3,3,3 and full cycle rank is 6. Optimum retained rewards are 14,18,21,23,25; first value \(u=1\) gives 14,17,21,23,25. The full list again achieves the exact optimum. These strict controls emphasize why the deterministic list proof, not a single presumed generic matrix, is the correct certificate. A physical compiler would multiply the actual owner rewards by three but incidence structure is on the verified canonical normal-label scopes.
+
+## 6. Scope and one simple method boundary
+
+This optimization can replace an ad hoc paid cycle-cut heuristic by an exact measured owner-cost tradeoff for a fixed actual binary/ternary factor bank. It is not a new general weighted parity algorithm; the external primary deterministic rational theorem is used on explicit finite matrices. The new mathematics here is the elementary polynomial-size integer Vandermonde condenser list guaranteeing preservation of AT LEAST ONE optimal subset, combined with exact owner-pair acquisition and actual legal minimum-weight factor backfill.
+
+As an honest limitation, take the earlier true YES split-torus cubic edge-factor carrier without the extra high-incidence core: one factor per cubic graph vertex, edge labels read twice. Its full incidence graph has \(2L^2\) factor vertices, \(3L^2\) label vertices and \(6L^2\) incidences, connected, hence cycle excess \(L^2+1\). Deleting one ternary factor of degree three lowers cycle excess by at most two: delete its degree-three star and factor vertex; components cannot decrease. Thus achieving \(b=o(L^2)\) on that unchanged factor bank requires paying linearly many such factors. The separate read-two matching backend solves this easy wide carrier exactly; no algorithm lower bound or universal cycle approach follows. This obstruction is for the fixed-bank paid-cycle model without other favorable quotient simplifications.
+
+No claim that every required high-girth promise input has small paid optimum at polylogarithmic cycle rank, no raw rerun, and no NP inclusion. The exact deterministic optimization and the measured conditional promise solver are distinct from such a universal acquisition theorem.

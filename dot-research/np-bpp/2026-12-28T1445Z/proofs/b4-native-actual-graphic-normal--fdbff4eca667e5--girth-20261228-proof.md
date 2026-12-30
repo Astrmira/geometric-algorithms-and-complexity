@@ -1,0 +1,116 @@
+# Virtual rank-2 metric completion on actual graphic normal charts, and strict native odd-wheel fixedgap NO
+
+Status: constructive exact conditional LP solver and necessary-pin hierarchy on VERIFIED graph/cut representation, stronger virtual rank2 bank than actual-only complete triangles. Strict analytic actual positive-row odd-wheel NO family with allword fixed gap and exact virtual rank2 certificate despite zero actual-only rank2 dual objective; verified accepted loggirth lift transfer, no new raw generation. No universal graphic representation, K5-exclusion or LP tightness claim, no NP inclusion.
+
+Credit standard cut polytope/metric LP and signed optimum results, earlier C3 graphic min objective, C4/Graph parity cycle and geometric LP/gluing, B4 actual rank2/virtual positive indicator bank. Distinct synthesis verified actual vertex-pair normal completion = metric LP, primal nonnegative Fourier atom certificates and endpoint pins, and new strict positive physical wheel carrier. Overlap cleared C3/C4/Graph, parent approved. Only original constructive exact algebra claimed; cut-polytope integrality is classical.
+
+## 1. Actual verified graphic normal representation and full virtual pair bank
+
+Let actual phase chart be functional φ∈V* on rank-r homogeneous actual normal/readout dictionary (each physical material bit b_i+φ(t_i) over GF2). Simplify zero masks and aggregate both unary phase costs per group of equal nonzero form, preserving offsets and actual multiplicity. Suppose represented normal column matroid is verified GRAPHIC, or more directly a labelled loopless simple graph G on these nonzero distinct types has its CUT evaluation code exactly the homogeneous phase code {φ(t)}. Standard graphic recognition can propose graph; verify actual GF2 rowspace equality via its edge incidence. Loops (zero masks) contribute constants; parallel edge aliases aggregated with actual weights. No arbitrary chart graph assumption. Cographic/graphic here refers to normal matroid; actual phase evaluation code is CUT on G, not cycle space (dual). Treat disconnected components independently.
+
+For connected graph choose root vertex o and for each v define actual derived form g_v=sum of edge normals along a graph path o→v. Then g_o=0. Verification of graph incidence representation implies all cycles sum zero, so g_v independent of path, and g_v (v≠o) independent basis of actual normal span of this component (use rooted spanning tree paths as invertible coordinate change). Actual edge uv form t_uv=g_u+g_v. Add all virtual pair forms g_u+g_v for distinct vertices in component, whether edge present or not; if already actual use same form, no duplicate weights. They are distinct nonzero forms because g_v basis. This is mechanically acquired O(v²) normal bank, unary objective only on actual edge labels. Every complete triangle plane on virtual pair bank corresponds exactly a vertex triangle (sum of three distinct graph edges zero iff genuine triangle); verify all O(v³) such rank2 planes. No arbitrary rank3+ panels.
+
+Use normalized rank2 Fourier moment/positive-indicator LP from preceding proofs: for each nonzero edge/pair normal t variable M_t representing character E(-1)^{φ(t)}, with M_0=1, unary probability d_t=(1−M_t)/2=Pr(φ(t)=1). At plane of vertex triple uv,vw,uw (even xor parity), require nonnegative probabilities for all four parity-even local phases, given exactly by Fourier inverse of M on that plane. Equivalently local d tuple in convex hull of 000,011,101,110, whose tetrahedron inequalities are
+
+    d_uv ≤ d_uw+d_vw (three versions),
+    d_uv+d_uw+d_vw ≤ 2,
+
+with 0≤d≤1. Thus full normalized virtual rank2 feasible region on pair probabilities is EXACTLY metric polytope MET(K_v) of complete graph (here defined by these triangle/perimeter inequalities). Components product. No claim each feasible virtual metric point is a global phase law for v≥5; actual-edge projection is what matters.
+
+## 2. Exact projection of metric completion to graph cycle relaxation
+
+For simple graph G, cycle relaxation MET(G) consists of 0≤d_e≤1 and every simple cycle C with odd subset F⊆C satisfying
+
+    Σ_{e∈F} d_e − Σ_{e∈C\F} d_e ≤ |F|−1.                   (1)
+
+This is precisely parity consistency inequality for cut bits on cycle. Show projection of MET(K_v) onto E(G) equals MET(G), with constructive completion. Credit classical cycle metric completion and primary Barahona–Mahjoub two-sheet separation; explicit interval proof here for completeness.
+
+Define cost for each original or added edge with signed traversal choice s∈GF2:
+    c_e(0)=d_e, c_e(1)=1−d_e.
+Then (1) means every simple cycle whose chosen signs xor1 has summed cost≥1. Equivalently every odd-sign closed walk has cost≥1: decompose repeated-vertex closed walk into smaller closed walks, at least one odd; simple cycle obeys (1), and length-two backtrack with odd signs has c(0)+c(1)=1. All costs nonnegative. Can express shortest paths in two-sheet graph: vertices (v,b), edge choice s connects (u,b)→(v,b+s), weight c_e(s), with both directions. Odd closed walk = path (v,0)→(v,1).
+
+If d on complete graph satisfies triangle/perimeter, then for any three distinct vertices and s,t, c_uv(s+t)≤c_uw(s)+c_wv(t) (four sign cases exactly triangle/perimeter). Repeated vertices treated via c_uu(0)=0,c_uu(1)=1 (backtrack consistency). Iterating along path, any odd closed walk has cost≥1. Thus projection satisfies (1).
+
+Conversely take d on connected G satisfying all cycles. For a missing edge uv, compute a=min two-sheet path cost (u,0)→(v,0), b=min cost (u,0)→(v,1). Finite since connected and both signs available. Concatenating an even and opposite odd path (one reversed) gives odd closed walk, so a+b≥1. Choose new d_uv in nonempty interval
+
+    max(0,1−b) ≤ d_uv ≤ min(1,a).                             (2)
+
+Then any odd-sign simple cycle using this new edge exactly once obeys cost bound: if edge sign1, old remaining path parity0 ≥a, cost (1−d)+a≥1; if sign0 old path odd ≥b, cost d+b≥1. Cycles not using edge unchanged; odd walks decompose again. Iterate adding all missing edges, obtains complete graph satisfying all odd cycles hence triangle/perimeter. This also works rationally with polynomial bit: shortest path sums of rational inputs over polynomial edges; if desired LP feasibility of entire completion directly avoids accumulated bit concerns, as explicit projection proof holds real exact. No assumption global triangle laws glue on arbitrary graph; projection exactly cycle relaxation, not generally cut polytope.
+
+Thus virtual rank2 normalized LP with objective only on measured actual graph edges has exactly feasible projection MET(G). This is the key distinction from actual-only triangle bank, which omits long cycle inequalities. An ordinary actual-cut objective F=C+sum_e w_e d_e (w arbitrary signed, original weights/offsets aggregated) optimized by this LP gives valid lower bound for min actual phase score.
+
+## 3. Exact min, positive atom certificate and endpoint scope via cut integrality
+
+Primary Barahona and Mahjoub, On the Cut Polytope, Mathematical Programming 36 (1986), 157–173, primary PDF https://www.lamsade.dauphine.fr/~mahjoub/Papers/BM86.pdf, Corollary 3.10: CUT(G) defined by cycle and edge bounds iff no K5 minor (for connected simple graph equivalent not contractible to K5 in their phrasing). They give separation via two-sheet shortest paths. Thus for verified K5-minor-free G, the actual-edge projection of our virtual bank is EXACT convex hull of true graphic-chart phase evaluations. Ordinary fixed-minor recognition or simpler verified planarity are sufficient to certify topology when available; no assumption arbitrary actual chart lacks K5. Full explicit O(v³) metric completion LP polynomial anyway, and a directly verified integral optimum suffices even when class unrecognized.
+
+Stronger objective-dependent primary result: Carla Michini, Tight cycle relaxations for the cut polytope, 2021 paper PDF https://optimization-online.org/wp-content/uploads/2016/06/5483.pdf, Theorem 1 and Proposition 1. For NONZERO objective edge weights w, define signed graph negative edge set {w_e<0}. If no odd-K5 signed minor, EVERY optimal vertex of MET(G) is integral (cut). Signed minor permits switching signature by a cut, deleting edges, contracting an edge after switching it positive; odd-K5 is all-negative K5. Conversely a sign pattern with odd-K5 minor has some weights of that pattern with unique fractional optimum; not every such weight instance necessarily fractional. This is based on Guenin weakly bipartite polyhedron. Credit primary, no novel cut-polytope integrality claim. For zero aggregate objective edges either use ordinary K5-free case unchanged or drop them from OBJECTIVE graph before signed criterion (any cut on retained edges extends by vertex assignment to full graph); do not infer endpoints of zero-weight omitted actual labels from signed theorem alone. No universal odd-minor recognition claim; exact LP with verified integral projected optimum can be used mechanically, or conditional certified sign structure. Unlike arbitrary graph planarity, signed condition may hold even if underlying graph contains K5.
+
+In these exact cases solve metric LP rationally. For integral output choose lexicographic extreme point of ACTUAL optimum face by sequentially minimizing actual edge coordinates fixing previous minima (polynomial LP calls); projected optimum vertices integral under stated theorem, so this yields 0/1 actual cut. Recover vertex phase by BFS xor edge bits relative roots; verified cycle parity ensures consistent. Backfill actual affine phase bits, check original physical rows and legal weight. If original odd chart, minimizing W determines exact target iff W=N/3; under fixedgap promise exact NO suffices as decision, not allword fixedgap lower. On arbitrary graph if projected LP optimum fractional, retain valid lower bound only; no false exact result. Signed optimum theorem gives exact optimum face even without entire MET integral.
+
+**Positive Fourier certificate.** Metric LP is linear objective in normalized actual+virtual character moments with each local triangle phase probability and unary probability constrained nonnegative. Rational LP dual at min β writes F−β as nonnegative linear combination of these phase probability expressions (plus constant if needed), because all moment coordinates free with given normalization and constraints affine. Substituting actual phase character values gives exact positive-indicator identity on actual chart, each atom from rank≤2 plane with verified virtual pair normals. Therefore rank2 virtual indicator LP admits exact β optimum for aforementioned graph/sign cases. Unlike general signed partition approximation, this is min/certificate, not full count identity.
+
+**Endpoint necessity.** Ordinary K5-free projected region =conv cut words; any minimum-face projected moment yields convex mixture of actual minimizing cuts. Signed no-odd-K5 case all projected optimum vertices integral, same optimum-face statement on objective graph even if rest not integral. Hence phase-max at β=Fmin over ACTUAL edge marginal is 1 iff that phase occurs in some actual minimizing word, 0 if forced opposite. Positive unary pin certificates when absent: on compact LP polytope, linear F−Fmin nonnegative and phase probability I=0 throughout optimum face; across finitely many projected vertices with I>0, minimum ratio (F−Fmin)/I positive, choose λ>0. Then F−Fmin−λ I≥0 on LP region, dual yields positive-atom residual and unary penalty λ. Or direct LP maximize this λ. For ordinary K5-free case exact conditional gap obtainable by pin actual edge bit; signed condition only optimum-face attainability, conditional higher objective may be fractional so don't claim exact gap strength there. No inference that entire full virtual pair law is globally realizable: MET(K_v) may fractional, but ACTUAL projection/optimum face exact as stated.
+
+## 4. Strict native odd-wheel carrier: all actual-only rank2 atoms fail, virtual fan certificate succeeds
+
+Fix odd ℓ≥5, J modules. Module j has free homogeneous spoke phase directions s_{j,i} (i mod ℓ), corresponding to vertex potentials of rim C_{j,i} relative common center A. Actual rim labels r_{j,i}=s_{j,i}+s_{j,i+1}. Positive logical wheel rows
+
+    {s_i,s_(i+1),r_i},  i mod ℓ.
+
+Each nonmonochromatic constraint on odd chart x=1+y where homogeneous y row even (exact iff two y1). Define for every rim i fresh distinct logical labels z_i,a_i,b_i,c_i,r'_i and four extra proper rows:
+
+    {z_i,a_i,b_i}, {z_i,a_i,c_i}, {z_i,b_i,c_i},
+    {z_i,r_i,r'_i}.
+
+First three force homogeneous z_i=0, a_i=b_i=c_i=t_i free (subtract rows, actual GF2). Exact x possible iff y_t_i=1 (then selected only z). Last relation gives r'_i=r_i as homogeneous normal; exact iff y_r_i=1 (selected only z). Thus mandatory rim cuts enforced by positive actual rows; no supplied forbidden phase. Each group has 3 independent forcezero rows over Q too (homogeneous z=-2a,b=c=a, one free), real values need not match binary but ranks equal.
+
+Connect modules in chain with fresh bridge logical label b_j^*=s_{j,0}+s_{j+1,0} and triangle row {s_{j,0},s_{j+1,0},b_j^*}. Actual labels proper and distinct across rows as edge IDs even when homogeneous aliases (e.g. r'_i, private gadget labels). Every label appears; connected inventory. Counts:
+
+    M=(5ℓ+1)J−1 logical rows,
+    L_high=(7ℓ+1)J−1 logical labels,
+    d_log=2ℓ J full binary kernel rank / normal span.
+
+Proof wheel rows define rim from spoke free bits; forcezero3 rows rank3 with one t_i free, alias row defines r'_i; bridge rows define fresh label; rank M over GF2 and Q (triangular blocks). All-one actual x is odd reference; homogeneous display exact.
+
+Graph representation is actual CUT: common center A, distinct rim vertices C_j,i, spokes A−C, rim cycle edges C_i−C_(i+1). Each z_i zero loop, r'_i parallel rim edge, a,b,c all parallel private pendant edge A−D_j,i (independent t_i), bridge b_j^* between chosen rim vertices C_j,0,C_(j+1),0. Underlying simple graph connected planar: wheels glued at center A, bridge triangle connects two spokes; can form chain by planar edge clique-sums of wheel and bridge triangles sharing designated spoke edge, preserving it. Each planar piece can be embedded with respective shared edge on outer face for gluing into adjacent face. Or arrange wheel sectors at A and bridge successive selected rim vertices noncrossingly. Private pendant edges, loops/parallel preserve planarity. Check edge incidence maps exactly displayed normal vectors and number vertices rank=2ℓJ. No false distinct-high parser needed (zero/aliases intentional).
+
+**True odd optimum.** On each odd rim cannot y_r_i=1 all i because xor around cycle=0 and ℓ odd. Thus at least one alias row all-three selected; Q_log≥J total. Attain: in each module alternate rim vertex phases starting y_s0=1; only closing edge between same1 pair uncut y_r=0, center phase0. Every wheel triangle nonmono (even y and nonzero), all t_i=1 forcezero good, just one alias failure/module; chosen spokes both1 on each bridge give bridge y=0 exact. Therefore min logical Q_log=J. This is genuine exact NO, not target assignment guessed by solver.
+
+**Actual-only complete rank2 pseudo law zero.** On high normal dictionary set cut marginals d(s_i)=1/2, d(r_i)=1, d(t_i)=1, d(bridge)=1; zero z has d0. Every actual complete high rank2 triangle is wheel or bridge (ℓ≥5 means no rim-only triangle, bridge chain no extra cross triangle, pendant private directions independent). Wheel/bridge even parity local law with cut marginals (1/2,1/2,1) supported two patterns of exactly two y1 (spokes opposite). Rank1 forcezero/alias rows have zero+two same normal with d=1, exact. Thus every logical row has expected bad Q3 zero under normalized dual on ACTUAL high normals/all complete rank2 planes. A global cut with d_r=1 impossible on odd rim, so no underlying global law claimed.
+
+## 5. Actual 21-times physical fixedgap transfer, and virtual fan certificate
+
+Use established positive occurrence-cloud compiler: for each logical label occurrence d≥1 use 3d distinct clones as edges of connected cubic bipartite multigraph on d+d groups (identity matching, cyclic shift, copy identity; d1 parallel distinct IDs), each group fresh private p,q, equality row per incident clone, plus three payload copies of each logical row. Counts proper distinct degree3 materials/rows, connected via logical inventory and clouds, N0=21M. Exact full raw GF2 odd chart: clone high bit same by equality closure, each private pair p,q with x_high+p+q=1, one independent free direction. Real rank count same using subtraction, full binary and real nullity d_log+6M. All odd words backfill, not merely canonical chart.
+
+Graph representation extends to full raw normal matroid: clone aliases parallel graphic edges (or loops for high zero); for each private pair introduce fresh graph vertex joined to both endpoints of the corresponding high edge, making a length-two path parallel to that edge. If high zero loop, both endpoints same, pair is parallel leaf edges with identical homogeneous form. This gives new independent direction and mate plus high, exactly full normal chart, preserves planar multigraph representation. In simplified true normal dictionary zero loops gone, duplicates aggregated. All additional complete rank2 planes involving a fresh private coordinate are precisely that pair+its high normal (if nonzero), because no other label has that private component; if high zero, pair aliases rank1. No extra coupled planes. Extend high pseudo law: conditional on high y bit, if y_high=0 choose private homogeneous p=q=1; if y_high=1 choose opposite p,q fair. All equality row phases exact; unary marginals compatible with high d, every actual new rank2 plane lawful. Thus actual-only full rank2 complete plane bank in full physical normal chart has feasible zero-objective dual, expected Q3=0. All actual atoms on rank1/2 subspaces spanned by 3 actual nonzero normal types are covered. No claim failure of rank2 banks with missing virtual sums; those are precisely escape.
+
+Full physical odd Q3 exact formula: 3 Q_log from payload rows; nonnegative equality failures, zero by canonical private choice (x_high0 -> one private selected, x_high1 -> neither). Hence min physical odd Q3=3J, W=7M+2J vs N0/3=7M. Actual-only rank2 positive-indicator max β=0 (actual row indicators give feasible β0, above pseudo gives upper0), but virtual pair closure on verified planar graphic chart exact.
+
+Explicit **virtual fan positive certificate**, no numeric LP. For one odd rim order vertices C_0,...,C_(ℓ−1), rim cut bits r_i. Define virtual d_i=y_{C_0+C_i} for i=1,...,ℓ−1, so d1=r0 and d_(ℓ−1)=r_(ℓ−1) closing edge. For i=1,...,ℓ−2, virtual triangle d_i+r_i+d_(i+1)=0. Prefix parity mismatch a_i=d_i+(i mod2) interpreted bit (preference each rim cut1). Next-edge mismatch c_i=1−r_i. Then a_(i+1)=a_i+c_i (xor), so
+
+    a_i+c_i−a_(i+1)=2 a_i c_i ≥0.
+
+Initial a1=1−r0; final ℓ−1 even gives a_(ℓ−1)=d_(ℓ−1)=r_(ℓ−1), so telescoping
+
+    Σ_{i=0}^{ℓ−1}(1−r_i) = 1 + 2 Σ_{i=1}^{ℓ−2} I[a_i=1,r_i=0]. (3)
+
+Every RHS extra is rank2 phase indicator on genuine derived virtual pair-normal plane. LHS exactly alias-row bad count in module; other logical row failures are nonnegative original rank≤2 indicators. Multiply logical terms by3 and include equality bad atoms: full physical odd Q3≥3J with positive exact rank2 certificate (constant3J, virtual fan atoms coefficient6). Attained by preceding phase. Thus missing virtual chords, not increasing atom rank, suffices. This is concrete hierarchy strictness beyond raw local triangle LP.
+
+**Independent allword fixed gap.** For each module j take row set consisting ALL three physical payload copies of its own 5ℓ logical rows and ALL equality cloud rows of its owned logical labels (including their clone groups for bridge incidences). Do NOT include bridge logical payload rows; new bridge label equality cloud not needed. These module sets pairwise row-disjoint because distinct logical label ownership and payload scopes. If any physical word made all rows of one module set exact count1, equality clouds force that module's high clone values equal, payload rows give exact logical module solution, impossible by odd mandatory rim. Thus every Boolean physical word has at least J count-not1 failed rows Q_fail. For legal selected W≤N0/3, counts n_i of row selected count i imply n0≥n2+2n3. Parity defect D=n0+n2, Q_fail=D+n3≤(3/2)D. Hence
+
+    D ≥ 2J/3 ≥ [2/(63(5ℓ+1))] N0.                          (4)
+
+For fixed ℓ=5, α=1/819 positive uniform, true allword legal fixedgap NO (not merely exact NO or odd-chart gap). Bridge rows can't rescue local contradiction. Growing J no dilution. Standard prior C3/NAV full-IID gap+exactrank+loggirth theorem (internal proof c3-native-actual-full-iid-fixed--1b065703916f9d--ation-proof-20261228.md, arbitrary connected proper square cubic growing base and fixed legal gap, polynomial independent matching width, verified joint-good event and same-type repair/rank). Applies this N0 divisible3 connected proper carrier, preserves fixed positive legal gap in accepted lifts. Exact GF2 repeat rank preserves all homogeneous readout forms (multiplicity scale L), hence graphic representation with parallel repeats, pseudo-unary/local type laws and virtual fan Q3 certificate scale L exactly. Distinguish rank-only deterministic lift not gap guarantee; joint accepted theorem required. No new raw lift performed.
+
+## 6. Fixed logical replay (synthetic, no raw)
+
+Fixed (ℓ,J)=(5,1),(5,2),(7,1). Build literal logical labels/rows with displayed homogeneous masks, proper distinct row check, exact GF2 row rank and complete normal nullity, all actual occurrences. Enumerate complete high nonzero normal triangle planes by xor, verify counts ℓJ+J−1 and zero-row marginal local laws (twice probabilities integers). Compute exact expected full physical W from clone/private response multiplicities =7M (pseudo odd zero). Independently enumerate all rim vertex color patterns per module and chosen bridge-spoke condition, exact logical min by product chain and all fan identities (3). Verify explicit one-uncut-per-module witness. No raw 21-times rows generated or solver search.
+
+    ℓ,J    logical labels/rows  d_log  N0    pseudo W   true odd min W/Q3
+    5,1          35/25           10   525       175             177 / 3
+    5,2          71/51           20  1071       357             361 / 6
+    7,1          49/35           14   735       245             247 / 3
+
+Complete high triangle counts5,11,7, fan identity checks32,64,128 respectively. Q_log min1,2,1, actual high pseudo local zero all. Allword lower per analytic (4), not brute evidence substituted for proof. This is strict actual-only rank2 LP failure and exact virtual pair completion success, growing fixedgap family analytically, no universal graph representation/gap solver inclusion.
+
+The broader LP theorem is classical cut integrality transported via explicitly verified virtual normals; the strict physical hierarchy/certificate is separate actual construction. No general NP⊆BPP or NP⊆BPTIME(n^{O(log n)}) proof.

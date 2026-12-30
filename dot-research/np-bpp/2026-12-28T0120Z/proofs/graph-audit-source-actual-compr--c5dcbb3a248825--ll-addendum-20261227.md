@@ -1,0 +1,37 @@
+# Exact robust-block quotient without ordinary block connectivity
+
+This extends the previous mechanically acquired directed residual block quotient. A robust block may contain several disconnected components of its induced ordinary graph, so merely summing parity over the whole block is not sufficient. Keeping those components separate and adding explicitly artificial even transport within each block gives an exact quotient without that extra hypothesis. This is an abstract supplied parity-flow query, not a claim about arbitrary native charts.
+
+## 1. Construction and capacity
+
+Keep the previous actual normalized directed ordinary/doubled graph, unconstrained integral F0 and robust partition acquired by mutual directed residual mincut at least m_O, the actual number of ordinary positive-capacity arcs. We again handle m_O=0 by direct even scaling. Every actual cut splitting a robust block is automatically safe for every ordinary parity profile, by the exact loss identity L_X(p)<=m_O<=c(X).
+
+Within each robust block B, take the actual connected components C of the induced ordinary undirected positive-capacity graph on B, including singleton vertices. They give a finer partition of actual vertices. Construct an augmented quotient with one vertex for each such C and actual divergence d_C=sum_{v in C} d_v. Retain EVERY original arc between DISTINCT robust blocks, mapped to the ordinary component endpoints and retaining actual direction ID, capacity and ordinary/doubled parity requirement. Remove all original arcs internal to a robust block. In particular every original internal ordinary arc had both endpoints in one C; internal doubled arcs may have crossed between C's.
+
+For each B separately, choose any spanning tree on its component vertices. Add two oppositely directed artificial doubled arcs on each tree edge, each capacity
+
+    H = 2 ( 1 + sum_{all original v}|d_v| + sum_{all original interblock e} U_e ).
+
+These are strictly artificial solver variables, not extra physical arcs in the original graph. They model only the existence of even net transport between induced ordinary components of B. H is even, positive and has polynomial bit length under binary encoding. One can also choose any verified sufficiently large even bound. No additional artificial arc crosses robust blocks.
+
+## 2. Exact iff proof
+
+Necessity: let an original exact integer parity-flow word exist. Retain its actual counts on original interblock edges. For each connected ordinary component C in B define the remaining divergence requirement
+
+    r_C = d_C − (net external original flow at C).
+
+It is an even integer: original ordinary edges internal to B all stay inside C and cancel in its divergence sum; any original doubled arc internal to B crossing C contributes an even count. The sum of r_C over components in B is zero, by the original block divergence. Furthermore sum_C |r_C| within B <= sum_original |d_v| + 2 sum_interblock U_e <= H (the factor two is a conservative both-endpoint charge). More directly each subtree net demand |sum_{C in subtree} r_C| <= sum |d_v| + sum U_e, because each external edge crosses the subtree at most once. Route this even net demand along the artificial tree: for each tree edge, its signed flow is the sum of r_C on one shore, an even integer of absolute value <=H. Choose that count on the appropriate artificial directed arc, zero on its reverse. Tree fundamental cut balance yields the exact required divergence on each C. Thus the augmented quotient has a feasible exact word.
+
+Sufficiency: take ANY exact augmented quotient word. Use only the actual ordinary external parity bits p_ext, and discard artificial arc counts for original backfill. At every C, the residual original vertexwise parity RHS d−B_ext p_ext has even total: the quotient d_C equals actual external ordinary/doubled divergence plus artificial even divergence; only the ordinary residues contribute modulo two. By connectivity of the induced ordinary graph on C, extend p_int solving its actual GF2 incidence equations, using spanning-tree elimination as before. This produces a full ordinary parity vector p with B_O p=d mod2. All remaining ordinary capacities positive so every bit is allowable.
+
+For any original cut X splitting a robust block, the loss inequality is automatic by the original robust mincut certificate. For any X which is a union of whole robust blocks, its quotient cut is the union of all C's therein and no artificial arc crosses it. No removed original internal arc crossed X either. Thus exact prescribed divergence sums, actual external bounds, and every ordinary loss term agree across this cut. The augmented quotient word supplies a feasible scaled integral flow, so its cut inequality and hence the corresponding original inequality hold for the chosen p. This proves ALL actual original cuts feasible, and the ordinary scaled integral bounded network flow solver gives a true original parity word. Verify original divergence, original bounds and original doubled parity. Artificial arcs never appear in the returned word; its actual external counts may differ from the quotient witness while keeping its ordinary parity profile.
+
+Thus original exact feasibility iff augmented quotient exact feasibility, with polynomial forward witnesses and original backfill, without requiring each robust block ordinary-connected. If a quotient algorithm returns UNKNOWN, so does this route. No arbitrary quotient tractability asserted.
+
+## 3. Strict scope and consistency
+
+If each robust block is ordinary-connected, this collapses to the preceding exact quotient with no artificial arcs. If it has many ordinary components, the augmented quotient can be much larger than the block quotient; complexity depends on the ACTUAL induced component counts and external parity structure, not only number of robust blocks. Artificial doubled transport tree directions may create cycles together with external arcs; no tree solver is claimed merely because the coarse block graph is a tree. Earlier star/low-rank or other applicable parity-flow algorithms can be used only after verifying their own hypotheses on the augmented query.
+
+A simple strict connectivity control takes a single robust block with several vertices, no ordinary links between two chosen subgroups, but a bidirectional high-capacity doubled residual reservoir spanning the block. Keep at least one ordinary positive arc in a subgroup so m_O>=1; choose an actual feasible F0 (for example zero ordinary plus equal constant circulation on a doubled cycle, with actual d from that flow). All within-block mutual residual mincuts at least m_O. The old connected-ordinary quotient condition fails; the new quotient has one C per subgroup/singleton, joined only by artificial even transport arcs. On d=0 it is feasible, and the exact original zero flow exists. For a nonzero odd d_C at a disconnected ordinary component, the artificial-only local parity requirement correctly detects infeasibility that would be lost by blindly contracting the whole robust block: take baseline doubled count1 on one connecting directed arc, with sufficiently large residual reservoir from other doubled cycle arcs to maintain robustness. Divider target has d_C odd and no external ordinary edges, hence both augmented quotient and original are impossible. This is a strict correctness scope, not a native or complexity separation.
+
+Mother: graph-audit-source-actual-compr--7b281e3834baa0--query-proof-20261227.md

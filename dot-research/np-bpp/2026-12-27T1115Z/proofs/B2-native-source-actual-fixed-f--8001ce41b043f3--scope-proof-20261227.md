@@ -1,0 +1,53 @@
+# Actual matched-head debt completion, with two-antecedent Horn repair
+
+Frozen 2026-12-27. Pure finite signed proper OR3 source. This extends actual root compensation after a maximum false-head matching. It is distinct from the fixed-successor tree heuristic because every proposed extension is allowed to combine additional rooted/suffix components and repair actual old2 interactions, while still retaining a rigorous completion comparator. It is not a general SAT solver.
+
+## 1. Actual flip obligations
+
+Fix any actual source F and incumbent w. Let x_v=1 mean flip variable v relative to w, and x_v=0 mean keep it. Classify each actual row by its true count at w. Write h for the number of old0 rows. The following are exact truth conditions on the actual original rows:
+- old0 with false labels a,b,c: x_a OR x_b OR x_c;
+- old1 with true owner a and false b,c: (not x_a) OR x_b OR x_c;
+- old2 with true a,b and false c: (not x_a) OR (not x_b) OR x_c;
+- old3: (not x_a) OR (not x_b) OR (not x_c).
+
+Every old0 is monotone in its flip labels. The last two types are ordinary Horn implications/negative Horn prohibitions.
+
+Construct the actual low-row false-head graph, left vertices old0 and old1 rows, right vertices labels, edges actual false literal incidences. Fix any genuine maximum matching M that saturates every old0 root if one is available. The designation-extra Hall theorem gives such a matching on balanced exact-five: first saturate a pruned left graph including every bad row, then augment without losing any matched left row. More generally the existence of this matching can be tested directly. Write delta for left deficiency. All delta unmatched rows are then old1.
+
+For each matched old1 with owner a and chosen actual false-head b, impose the stronger sufficient implication x_a -> x_b. It is important that these restrictions are additional constraints, not logical consequences of the original source. Each label can occur as chosen head at most once, so their actual digraph has indegree at most one. Matched old0 head vertices have no entering matched-owner arc. We may choose any nonempty subset of bad roots to repair; initialize the flip set with their chosen actual matched heads. Alternatively a particular actual false head of a bad row can be seeded directly without claiming that it is its M head. To solve exact in the full fixed matching-closed domain, choose every matched old0 head as a seed. For a strict improvement on a nonexact incumbent, at least one repaired bad row is enough.
+
+Define the conditional comparator domain to consist of actual flip sets containing the chosen seeds, satisfying every matched-old1 stronger implication, and preserving all previously good rows. Additional true pins x_v=1/0 may be imposed, if compatible. For the full exact variant, require a seed for each actual bad row; in the improvement variant other bad rows may be repaired or remain bad. The domain is defined by actual constraints, not an assumed unknown target.
+
+## 2. Deterministic exact conditional backend
+
+Maintain a set X of labels forced to flip. Insert the chosen seeds and any fixed true flip pins. Close repeatedly under every matched-old1 unary implication and every old2 two-antecedent Horn implication: when all antecedents belong to X, add its consequent. If X contains any forbidden pinned-0 label or contains all three labels of an old3 row, prune. This is ordinary least positive Horn closure with negative-Horn tests, computable by a queue of counted antecedents.
+
+After closure, inspect every unmatched old1 row. A debt is one whose owner belongs to X but neither actual false head does. If there is a debt, branch on adding each of its two actual false heads, closing and testing again. Choose a deterministic actual row order. If no debt remains, X itself is a genuine improving flip set when at least one bad root was seeded: matched old1 rows are protected by unary implications, unmatched old1 rows by absence of debt, old2 by closure, old3 by the prohibition checks. All previously bad rows are monotone in X, at least one is repaired, and other previously bad rows do not count as new losses. For full seeding this is an exact word. Verify all original rows before accepting.
+
+Every branch path is monotone in X. A debt row selected for branching has one false head inserted, and can never again be a debt on that path. There are only delta unmatched old1 rows, so the binary search has depth at most delta and at most 2^(delta+1)-1 visited nodes. The local work per node is polynomial in actual source size. Even if delta is large, a certified cap gives a useful one-sided procedure that returns UNKNOWN on capped unresolved branches.
+
+Conditional completeness: let T be any genuine comparator flip set in the specified domain. Begin with its seed subset. Least Horn closure stays inside T because T satisfies all its rules. No closure on this path can contain all the literals of an old3 row or a pinned-zero label. When a debt is present, its owner belongs to T, so one of its actual false heads belongs to T; take that child. At most delta such choices produce a debt-free closure inside T. Hence full finite search finds an improving/exact word if any comparator exists. If all nodes fail without a cap, only this conditional domain is empty. A genuine original exact target need not satisfy chosen matching stronger implications or seeded bad-head choices.
+
+This is a direct exact OR3 identity, independent of high source girth, rank, or matching decomposition assumptions. No false YES is possible. In particular, if delta=O(log^2 N) it is a deterministic conditional quasipolynomial backend, not a statement that delta is universally this small.
+
+## 3. Mechanical local dominance and connected small support certificate
+
+The two children of a selected debt may be compared by their actual Horn closures. If one has a verified contradiction it can be discarded. If the noncontradictory closure from adding head a is a subset of that from adding head b, then any comparator containing b also contains a. The debt requires a or b, so every comparator on the current branch contains a, and only the a-child is necessary. This test applies to the true closure including all current seeds and pins; never compare arbitrary surrogate support sets. It is an optional safe local simplification, not a universal shrinking property. The polynomial exponent remains as above.
+
+For a single bad seed and no other forced true pins, prior to any application of an old2 rule the selected flip labels lie in a connected actual graph of old1 owner/head links (start from the chosen label, add one false head of a debt row with owner already selected, add matched successor links). Each insertion uses a genuine old1 row. At the first time an old2 row contains two previously selected true labels, a shortest path between these labels in the connected old1-link graph uses at most |X|-1 distinct vertices' links. We may select one actual old1 row per link on that path; no repeated rows occur along a simple path since an old1 row has only one true owner and both its possible star edges share that owner. The old2 row is distinct from all these old1 rows, yielding an actual Berge cycle of length at most |X|. The same argument applies if an old3 row has at least two selected labels. Thus on a true source of Berge girth g, while this connected support has |X|<g, no old2 activation or old3 loss is possible. This is only a small-support safety certificate, not a claim that the debt completion stays small or that high girth alone yields an improvement.
+
+## 4. Genuine loggirth strict limitation for the fixed matching domain
+
+Use the actual growing connected balanced exact-five source from the designated-extra Hall theorem:
+  B2-native-source-balanced-exact--96a8accedef0c9--ction-proof-20261227.md
+It has t labels of each of A,B,C types, five layers of t distinct proper rows, one incidence of each type per row and one per layer per label. Layer 0 all positive, layers 1/2/3 respectively A/B/C negative, layer 4 all negative. Its prescribed layer-1 rows contain owner A_i, positive C_i; layer-2 owner B_i, positive A_i; layer-3 owner C_i, positive B_{i+1}; all remaining type-layer pools have been completed by the proved far-pool lemma to logarithmic actual source girth. Any two types 1 and other type 0 is an original exact target.
+
+At the all-minority incumbent w=0, the t layer-0 rows are old0, all layer-1/2/3 rows old1, and all layer-4 rows old3. Construct a true matching of the low graph: match every layer-0 row to its own C label (one occurrence of each C in this layer), match every layer-2 row to its prescribed A head, every layer-3 row to its prescribed B head. It matches all 3t labels and hence is maximum (4t left rows, 3t right). It saturates every bad row, and has delta=t unmatched layer-1 old1 rows. The stronger unary matched-owner arcs are C_i -> B_{i+1} -> A_{i+1}. Seeding all matched bad heads puts every C into X; therefore unary closure puts every label into X. This violates every layer-4 old3 prohibition. The full fixed-matching-and-fixed-bad-head comparator domain is empty, even though the original source has exact solutions. This counterexample uses the fully realized actual source graph, not a short cycle artifact or rank chart. The theorem remains valuable for a seeded subset of roots or another verified matching; neither their success nor a small branching bound is asserted universally.
+
+## 5. Proposed fixed terminal control, not executed in this proof
+
+On the already frozen single Q2003 B6->B1 trajectory, final bad row 6930, final actual maximum matching selected head 2917; the old successor-only root closure had six labels and transferred bad row 6930 to 6924 (no accepted change). The present theorem suggests a genuinely new continuation: retain that exact frozen iteration-5 actual matching, seed its head 2917, use full actual Horn closure including old2 rules and branch on smallest unpaid unmatched-old1 debt, ascending real false heads. A fixed depth/call cap and all-row validation must be predeclared; no rerun, neutral transition, or tuning is included in this note. Failure is UNKNOWN for the actual source, not an exact NO. All previous artifacts remain unchanged.
+
+## Scope
+
+This result keeps the complete raw OR3 semantics and verifies every genuine output. It is conditional on the comparator domain that follows a particular actual matching and seed choices. The false-head matching is mechanically obtained with no hidden solution, but a compatible comparator, small delta, and successful improvement do not follow merely from that fact. No NP inclusion or runtime lower bound is claimed.

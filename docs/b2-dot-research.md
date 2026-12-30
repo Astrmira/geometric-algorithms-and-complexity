@@ -4,7 +4,7 @@
 
 本页把 dot 的独立研究线接入 main 新版目录，不更改专著、主仓已有结论或结果编号。当前同步 main 快照 `b69b44cc8451970ee9d3cdbc9da36983d96c1a45f9e855bcbe3823baffb6cb34`。原始研究档案保留在 [dot-research/np-bpp](../dot-research/np-bpp/)，快照 382 批次、5774 个批次文件（另有两份历史索引/说明），约 58.72 MB。逐项证明、有限复算、条件算法、反例和失败尝试分别保留，不能把文件数当成定理数。旧档案索引是历史快照；本页及批次表是本次完整整理后的入口。
 
-**KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored-native-B2-KEEP-exact-feasibility-GF2-count-balance-scope-correction-fixed-paid-release-syndrome-hitting-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
+**KEEP 精确判定范围订正（02:00 UTC）：** 固定偶值材料后，真实 C 行恰选一固定总重量，A/B 奇校验的仿射系统就足以保证全物理精确解。故此前伪森林匹配不是新的精确可行性易解性；其真正作用是精确加权近缺陷、未匹配证书和条件优化。固定付费翻转后的精确判定同样可用 GF2 消元。[订正](../dot-research/np-bpp/2026-12-28T0200Z/proofs/graph-audit-actual-row-colored--ca52cbad557ae7--ng-addendum-20261227.md)。独立 480 基线、6980 固定翻转检查零差。
 
 ## 研究问题与当前状态
 
@@ -17,16 +17,16 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 | 方向 | 目前已有的限定结论 | 证据入口 |
 | --- | --- | --- |
 | 随机高围长模型 | 单一植入精确解族、无植入固定间隙 NO 族，分别经修复保持 O(log N) GF(2) 核；有独立审计。输入模型高概率成立，求解器确定性；不是任意 NP 归约。 | [单一植入](../dot-research/np-bpp/2026-12-27T1440Z/proofs/graph-audit-native-random-single-planted-exact-cover-uniqueness-near-target-entropy-rank-light-loggirth-blind-poly-20261227-proof.md) · [固定间隙 NO](../dot-research/np-bpp/2026-12-27T1440Z/proofs/graph-audit-native-random-unplanted-fixedgap-NO-rank-light-loggirth-paired-unique-planted-blind-poly-distinction-20261227-proof.md) |
-| 归约与核压缩的边界 | Petrank 有界 3DM 间隙的线性规模 B2 底座；三套对偶覆盖两种结果均可能。逐子句私有辅助变量的仿射包络会保留线性维数，阻碍直接核压缩。 | [归约底座](../dot-research/np-bpp/2026-12-27T1420Z/proofs/graph-audit-native-Petrank-exact-once-gap3DM-tripartite-subdivision-three-port-zero-cubic-connected-base-compiler-loggirth-composition-20261227-proof.md) · [秩障碍](../dot-research/np-bpp/2026-12-27T1440Z/proofs/graph-audit-native-local-clause-gadget-affine-hull-parity-rank-obstruction-canonical-codewords-shared-coupling-20261227-proof.md) |
-| 原生秩分解与奇偶改进 | 固定 N1836 真实控制：所有者环约束矩阵秩 298、零度 219，146 个列 matroid 分块，最大 min(秩,零度)=6，合法误差 285→110；必须合并后 89 块、38/66 物理域兼容，仍非全局精确。 | [分块证明与记录](../dot-research/np-bpp/2026-12-27T1432Z/proofs/c4-benign-native-primal-owner-syndrome-actual-fundamental-matroid-components-min-rank-nullity-factor-character-CE-nonbasis-witness-modulator-N1836-control-20261227-proof.md) · [必要合并](../dot-research/np-bpp/2026-12-27T1444Z/proofs/c4-benign-native-primal-owner-block-phase-gauge-forced-fusion-and-radius1-constant-witness-15ary-coarsening-exact-acquisition-N1836-proof-20261227.md) · [原生环路回收](../dot-research/np-bpp/2026-12-27T1516Z/proofs/c4-benign-native-primal-actual-odd-kernel-circuit-pair-XOR-component-closure-boundary-rank-random-exposure-global-minimum-certificate-N9-proof-20261227.md) |
-| 全局存在性约束 | 最近多数的真目标可选出满足真实专属子句条件与全变量真匹配的代表（仅存在性），旧 NAE 伪点被排除；仍未证明低残差普适。 | [联合规范化](../dot-research/np-bpp/2026-12-27T1500Z/proofs/B2-native-source-actual-joint-nearest-majority-canonical-unique-minority-match-provider-flow-phase-profile-and-local-optimal-chart-NAE-universal-exclusion-proof-20261227.md) · [原目标矩约束](../dot-research/np-bpp/2026-12-27T1440Z/proofs/B2-native-source-actual-global-quadratic-signed-hybrid-action-LP-conditional-matching-provider-pair-chart-NAE-feasible-prefix-barrier-proof-20261227.md) |
-| 局部菜单与非局部组合 | 真实分区的行覆盖 matroid 联合/收缩、实际匹配、门电路回收与割证书在可验证条件下精确保持存在性或目标值。 | [matroid 模块](../dot-research/np-bpp/2026-12-27T1452Z/proofs/c3-source-actual-row-coverage-matroid-union-contraction-exact-compositional-module-circuit-projected-clauses-20261227-proof.md) · [真实电路回收](../dot-research/np-bpp/2026-12-27T1500Z/proofs/B2-ordinary-source-actual-global-acyclic-functional-gate-consistency-retraction-reachable-exterior-loss-charge-unweighted-exact5-fanoutone-highwidth-20261227-proof.md) |
-| 整数重建 | 饱和有符号行格、偶数类配对时可精确重建，非任意源。 | [整数格精确条件](../dot-research/np-bpp/2026-12-27T1516Z/proofs/b2_native_actual_source_saturated_signed_row_count_lattice_dual_normal_pairing_exact_NAE_raw_connected_balanced_cubic_macrograph_fullrank_linear_lean_family_20261227-proof.md) |
+| 归约与核压缩的边界 | Petrank 有界 3DM 间隙的线性规模 B2 底座；三套对偶覆盖两种结果均可能。逐子句私有辅助变量的仿射包络会保留线性维数，阻碍直接核压缩。 | [归约底座](../dot-research/np-bpp/2026-12-27T1420Z/proofs/graph-audit-native-Petrank-exac--46588cfc30f61a--ition-20261227-proof.md) · [秩障碍](../dot-research/np-bpp/2026-12-27T1440Z/proofs/graph-audit-native-local-clause-gadget-affine-hull-parity-rank-obstruction-canonical-codewords-shared-coupling-20261227-proof.md) |
+| 原生秩分解与奇偶改进 | 固定 N1836 真实控制：所有者环约束矩阵秩 298、零度 219，146 个列 matroid 分块，最大 min(秩,零度)=6，合法误差 285→110；必须合并后 89 块、38/66 物理域兼容，仍非全局精确。 | [分块证明与记录](../dot-research/np-bpp/2026-12-27T1432Z/proofs/c4-benign-native-primal-owner-s--5e82ec82e73c51--ntrol-20261227-proof.md) · [必要合并](../dot-research/np-bpp/2026-12-27T1444Z/proofs/c4-benign-native-primal-owner-b--7e633317f5d023--N1836-proof-20261227.md) · [原生环路回收](../dot-research/np-bpp/2026-12-27T1516Z/proofs/c4-benign-native-primal-actual--cef51e016e8176--te-N9-proof-20261227.md) |
+| 全局存在性约束 | 最近多数的真目标可选出满足真实专属子句条件与全变量真匹配的代表（仅存在性），旧 NAE 伪点被排除；仍未证明低残差普适。 | [联合规范化](../dot-research/np-bpp/2026-12-27T1500Z/proofs/B2-native-source-actual-joint-n--8f7015e1e4c074--usion-proof-20261227.md) · [原目标矩约束](../dot-research/np-bpp/2026-12-27T1440Z/proofs/B2-native-source-actual-global--4038c75b6234be--rrier-proof-20261227.md) |
+| 局部菜单与非局部组合 | 真实分区的行覆盖 matroid 联合/收缩、实际匹配、门电路回收与割证书在可验证条件下精确保持存在性或目标值。 | [matroid 模块](../dot-research/np-bpp/2026-12-27T1452Z/proofs/c3-source-actual-row-coverage-matroid-union-contraction-exact-compositional-module-circuit-projected-clauses-20261227-proof.md) · [真实电路回收](../dot-research/np-bpp/2026-12-27T1500Z/proofs/B2-ordinary-source-actual-globa--984b51b8690935--width-20261227-proof.md) |
+| 整数重建 | 饱和有符号行格、偶数类配对时可精确重建，非任意源。 | [整数格精确条件](../dot-research/np-bpp/2026-12-27T1516Z/proofs/b2_native_actual_source_saturat--5dda6b53dcd539--amily_20261227-proof.md) |
 | 难源对照 | 固定 SATLIB ID0 编译后 7194 三元组，颜色变动秩 873，固定局部替代库仅去 21、余 852；未作任意解/NO 断言。 | [固定证据与范围](../dot-research/np-bpp/2026-12-27T1500Z/proofs/graph-audit-source-Petrank-3DM-fixed-ID0-actual-projection-local-recourse-stabilizer-bank-measured-residual-rank-20261227-proof.md) |
 
 ## 继续研究的新证据（未收入正式断言）
 
-- [真实整数行商类的全局转移与确定性期望界](../dot-research/np-bpp/2026-12-27T1540Z/proofs/b2_native_actual_source_integer_row_quotient_class_count_transfer_global_deterministic_CE_near_proportional_dual_ray_DP_primal_and_large_single_class_linear_lean_family_20261227-proof.md)，以及[压缩精确目标与总曲率检查](../dot-research/np-bpp/2026-12-27T1540Z/proofs/b2_native_actual_source_integer_quotient_transfer_compressed_exact_physical_deficit_bijunctive_and_total_context_submodular_gauge_DP_recognition_primal_20261227-proof.md)。已验证大单一商类实例；并非任意输入具备该结构。
+- [真实整数行商类的全局转移与确定性期望界](../dot-research/np-bpp/2026-12-27T1540Z/proofs/b2_native_actual_source_integer--72cd493bfbfb0f--amily_20261227-proof.md)，以及[压缩精确目标与总曲率检查](../dot-research/np-bpp/2026-12-27T1540Z/proofs/b2_native_actual_source_integer--63d4a62e35f912--rimal_20261227-proof.md)。已验证大单一商类实例；并非任意输入具备该结构。
 - [同一真实高围长局部陷阱的全局秩轻量解法](../dot-research/np-bpp/2026-12-27T1540Z/proofs/graph-audit-native-same-linear-packing-trap-five-bucket-entropy-rank-light-repair-blind-poly-exact-escape-proof-20261227.md)：局部交换障碍可以与特定随机族的盲多项式解法同时成立；不是通用复杂性下界。
 
 - [整数图循环格的饱和 TU 结构](../dot-research/np-bpp/2026-12-27T1544Z/README.md)：局部真实转移和精确 NAE 条件，独立核验；[全局带奇偶约束的最小割与有向颜色修复](../dot-research/np-bpp/2026-12-27T1555Z/README.md)：条件解法及边界对照，C4 已独立核对相关两个证明。实际删边二分化集合、剩余奇偶秩、颜色计数与可交换性仍须在输入上获取，未证明普适小界。
@@ -166,27 +166,27 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 
 ### 2026-12-28 01:25 UTC 增量
 
-- 实际固定间隙、正三次、连通高原始围长的 OR3 像存在次数 Ω(N^{1/(C+1)}) 的 SoS 方法障碍。由短边界 XOR Fourier 伪期望沿三次实际选择器及物理成对云多项式映射转移，图线独立审计通过；不是一般求解器下界。[证明](../dot-research/np-bpp/2026-12-28T0125Z/proofs/B2-native-actual-highRAWgirth-fixedgap-OR3-XOR-short-boundary-Fourier-SoS-equivalence-pseudo-polydegree-positive-cubic-selector-pair-cloud-typed-lift-method-obstruction-proof-20261228.md)。
+- 实际固定间隙、正三次、连通高原始围长的 OR3 像存在次数 Ω(N^{1/(C+1)}) 的 SoS 方法障碍。由短边界 XOR Fourier 伪期望沿三次实际选择器及物理成对云多项式映射转移，图线独立审计通过；不是一般求解器下界。[证明](../dot-research/np-bpp/2026-12-28T0125Z/proofs/B2-native-actual-highRAWgirth-f--a296a91b2e0717--ction-proof-20261228.md)。
 - 实际密端口非线性区域组合、光谱近似分块可核验条件，局部真实菜单和全局协调仍有区别。C4 整数值多项式固定因子归一化可低次数计算真二元配对拟阵 jet，并由 108 个整数网格检查独立复算；高估值严格例会正确地无当前层见证。Graph 局部切割收缩及 C3 混合救援掩码仅在各自可验证条件下成立。
 
 全局 B2 准多项式、NP⊆BPTIME(n^{O(log n)}) 和 NP⊆BPP 尚未证明。
 
 ### 2026-12-28 01:40 UTC 增量
 
-- 在任意固定 a<1 情形，缩小实际类型覆盖的层数仍可保证原生固定间隙和对数围长，显式 SoS 次数下界 Ω(N^a)；系数依赖 a，非线性次数或一般算法下界。独立审计及有限类型换边检查通过。[证明](../dot-research/np-bpp/2026-12-28T0135Z/proofs/B2-native-actual-highRAWgirth-fixedgap-small-polynomial-sheet-iid-typed-lift-per-incidence-disjoint-cycle-donor-tail-nonseparated-repair-near-linear-SoS-degree-proof-20261228.md)。
-- 实际可验证行三着色的 3DM/B2 转为仅容量1/2的奇偶流。直接强健割收缩不能非平凡压缩，而保留原有偶值材料的限制修复恰等价于函数伪森林匹配模式和2SAT。独立有限检查 120 个小库存、1440 个基线；实际高围长三覆盖正例，仅限制求解，不把 KEEP NO 当成一般 NO。[证明](../dot-research/np-bpp/2026-12-28T0140Z/proofs/graph-audit-actual-row-colored-native-B2-cap-one-two-parity-flow-half-material-functional-exchange-pseudoforest-two-mode-2SAT-exact-KEEP-repair-highgirth-three-cover-proof-20261227.md)。
+- 在任意固定 a<1 情形，缩小实际类型覆盖的层数仍可保证原生固定间隙和对数围长，显式 SoS 次数下界 Ω(N^a)；系数依赖 a，非线性次数或一般算法下界。独立审计及有限类型换边检查通过。[证明](../dot-research/np-bpp/2026-12-28T0135Z/proofs/B2-native-actual-highRAWgirth-f--dddc8aefb23b0f--egree-proof-20261228.md)。
+- 实际可验证行三着色的 3DM/B2 转为仅容量1/2的奇偶流。直接强健割收缩不能非平凡压缩，而保留原有偶值材料的限制修复恰等价于函数伪森林匹配模式和2SAT。独立有限检查 120 个小库存、1440 个基线；实际高围长三覆盖正例，仅限制求解，不把 KEEP NO 当成一般 NO。[证明](../dot-research/np-bpp/2026-12-28T0140Z/proofs/graph-audit-actual-row-colored--969a3db9b41b4b--cover-proof-20261227.md)。
 - C3 真实缺陷下界的缺失类动态秩条件及其线性秩反例、C4 奇素数指纹与特征二群代数及全异匹配展开、B4 全局隐藏坐标消元和内在切口秩、NAV 共规范中值菜单的最小不一致优化，均按各自适用前提归档；多数封闭菜单的零不一致判定自身已是2SAT，不要求共规范。没有一般结构保证。
 
 ### 2026-12-28 01:50 UTC 增量
 
-- 实际高围长正三次区域可实现九态 GF(3) 算术表；非多数封闭、非 GF2 仿射，实际两侧固定间隙控制已独立审查通过。完整区域表和可验证类别边界集合是算法前提，非任意原始库存解析。[证明](../dot-research/np-bpp/2026-12-28T0145Z/proofs/B2-native-actual-highgirth-robust-finite-positive-template-macroregion-dense-port-equality-link-retraction-nine-state-Z3-addition-packet-categorical-column-support-bundle-recognition-GF3-two-sided-fixedgap-control-proof-NAV-C7-20261228.md)。
-- 实际 ranklight OR3 角色盲解析的固定真实库存 N2856 精确 W952 D0；N2268 非目标2CNF 明确 UNKNOWN。近回填独立复算真实缺陷6→合法奇偶缺陷12/真实缺陷18。一般度数/秩与解析完整性无保证。[证明](../dot-research/np-bpp/2026-12-28T0150Z/proofs/B2-native-actual-ranklight-OR3-selector-role-blind-raw-parser-heavy-zero-branch-exact-alias-parity-equivalence-private-pair-menu-source-projection-weighted-odd-near-backfill-legal-trim-proof-20261228.md)。
+- 实际高围长正三次区域可实现九态 GF(3) 算术表；非多数封闭、非 GF2 仿射，实际两侧固定间隙控制已独立审查通过。完整区域表和可验证类别边界集合是算法前提，非任意原始库存解析。[证明](../dot-research/np-bpp/2026-12-28T0145Z/proofs/B2-native-actual-highgirth-robu--890121ca0158b8--roof-NAV-C7-20261228.md)。
+- 实际 ranklight OR3 角色盲解析的固定真实库存 N2856 精确 W952 D0；N2268 非目标2CNF 明确 UNKNOWN。近回填独立复算真实缺陷6→合法奇偶缺陷12/真实缺陷18。一般度数/秩与解析完整性无保证。[证明](../dot-research/np-bpp/2026-12-28T0150Z/proofs/B2-native-actual-ranklight-OR3--e69c2aab248e40--trim-proof-20261228.md)。
 - 三态硬洞有序次模识别的本地穷举 262144 表/8640108 order tests 与实际短围长三次载体验证通过；有限代价无洞识别及阈值最小割为已有技术。C4 可符号化拟阵菜单与二元混合符号配对后端明确限定在可认证菜单，已有 KKR even Δ-matroid edge-CSP 可处理更广的显式可行性类；不宣称新的普适易解性。
 - 真实行着色 KEEP 受限加权缺陷精确化为未匹配半材料证书、仿射约束及条件冲突搜索，作者固定复算340基线/19207子集。C3 聚合 LP 动态秩和组宽折衷、C7 活动综合征提供者拟阵交真控制（图线审计通过）、NAV 统一 J 光谱近似分块（非精确解析，不能保证端口质量）。普适准多项式随机时间仍未证明。
 
 ### 2026-12-28 02:00 UTC 增量
 
-- 原生 A 列拟阵若可验证为图拟阵，奇校验最小重量直接转化为图上的 T-join，非一般算法；有真连通高宽 Berge3（非对数围长）固定间隙正反族，两项有限正反控制全复算。[证明](../dot-research/np-bpp/2026-12-28T0200Z/proofs/c3-native-actual-graphic-parity-column-matroid-Tjoin-exact-odd-weight-backfill-cubic-pair-connected-highwidth-true-legal-gap-YES-NO-proof-20261228.md)。
+- 原生 A 列拟阵若可验证为图拟阵，奇校验最小重量直接转化为图上的 T-join，非一般算法；有真连通高宽 Berge3（非对数围长）固定间隙正反族，两项有限正反控制全复算。[证明](../dot-research/np-bpp/2026-12-28T0200Z/proofs/c3-native-actual-graphic-parity--c2dc8f9ebab56f--ES-NO-proof-20261228.md)。
 - C4 正代价局部律 LP 通用紧支持交，配合已核验的符号化拟阵或广义拟阵虚拟基，保证达到实物最优值。900/660 行普通 OR3 真缺陷均精确25，包含可变基大小与非平凡增广；只对可核验紧面结构，不是一般积分性。
 - C7 活动支撑一侧均匀奇偶下的 cographic Hall 真源求解器已审计通过，后续全同号互补 A、平衡 B 的匹配及额外注入为另一限定正结果；任意混号 A 不可直接重定向。C3 平面守卫源 T-join 已独立固定脚本复算；Graph 受限 KEEP 加权路径/环缺陷预算算法、正的受限缺陷且全局 YES 的高围长控制，非全局 NO。NAV 实际光谱结构获取及 C7 原始秩轻角色解析已独立证明审查通过。
 
@@ -194,63 +194,63 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 
 ### 2026-12-28 02:10 UTC 增量
 
-- 实际原生核读数图拟阵（不同于上一节 A 列图拟阵）可表示奇重量的 signed Ising，核验曲面嵌入及同调标签再经 Pfaffian 随机精确后端。两个 genus1 实际短围长反/正例独立脚本复算，K7 全198440合法词最小缺陷3，K333 真精确重量9。图性/亏格前提不能推广。[证明](../dot-research/np-bpp/2026-12-28T0210Z/proofs/c3-native-actual-graphic-readout-matroid-Ising-verified-genus-homology-labeled-Tjoin-port-matching-Walsh-Pfaffian-randomized-exact-K7-K333-proof-20261228.md)。
+- 实际原生核读数图拟阵（不同于上一节 A 列图拟阵）可表示奇重量的 signed Ising，核验曲面嵌入及同调标签再经 Pfaffian 随机精确后端。两个 genus1 实际短围长反/正例独立脚本复算，K7 全198440合法词最小缺陷3，K333 真精确重量9。图性/亏格前提不能推广。[证明](../dot-research/np-bpp/2026-12-28T0210Z/proofs/c3-native-actual-graphic-readou--24b98438eceafc--K333-proof-20261228.md)。
 - NAV 真实高围长原始物理端口尺度多数平滑与反射守卫双球面谱识别，目标是实际边界/子类型而非精确区域和模式ID；语义识别要求原共享材料至少接入两个原区域。C7 固定匹配环 DP 4096 全控（240 个固定失败仍全局可满足）与 KKR 已知 coverable Δ-matroid 专门判别。C4 通用紧双对偶 parity-bit even Δ 数学证书，经已有 KKR 约束精确求解可达 LP 最优检测；紧系统 NO 不等于原问题 NO。普通 OR3 660/705 行复算最优25，非 KKR 实装声称。
 - B4 已知 STP 理论内的可验证 SCC 传输及精确支持闭包，五态短围长真实立方载体，六组原始行验证。Graph 受限 KEEP 两前驱比较秩与实际别名商对奇偶缺陷优化，真实高围长非零受限值仍可能全局 YES；该别名图法在高围长只能接受独立小因子，诚实边界记录。
 
 ### 2026-12-28 02:20 UTC 增量
 
-- 在实际原生矩阵 A 的增广目标列 [A|1] 可核验为正则拟阵时，符号化 TU 的根回路最小 L1 验证给出奇校验最小重量精确 LP。严格非图拟阵 A 但增广正则的 N27/N81 短围长真载体，以及 A 正则但增广非正则的 K7 Fano 反例，均独立审计通过。未运行一般 TU 签名/LP 后端；有限控制验证给出的证书。[证明](../dot-research/np-bpp/2026-12-28T0220Z/proofs/c3-native-actual-augmented-target-regular-matroid-TU-rooted-circuit-LP-exact-odd-weight-split-apex-monodromy-highwidth-N27-N81-Fano-negative-proof-20261228.md)。
-- C7 已知 KKR 后端结合真 2SAT 区域的实际边界精确投影；满足 bijunctive Δ 的隐式成对关系恰可分解为强制位、隔离符号别名对、符号 AMO 团。完整审计、65808 个至4元非空关系全复算；实际 N108 巨区边界18、九个真蕴涵。无固定边界大小前提仅限已验分解，不是普适分解。[证明](../dot-research/np-bpp/2026-12-28T0220Z/proofs/B2-source-actual-bijunctive-delta-matroid-complete-signed-alias-isolation-AMO-clique-classification-implicit-pair-projection-no-boundary-cap-hybrid-KKR-giant-balanced-zone-proof-20261228.md)。
+- 在实际原生矩阵 A 的增广目标列 [A|1] 可核验为正则拟阵时，符号化 TU 的根回路最小 L1 验证给出奇校验最小重量精确 LP。严格非图拟阵 A 但增广正则的 N27/N81 短围长真载体，以及 A 正则但增广非正则的 K7 Fano 反例，均独立审计通过。未运行一般 TU 签名/LP 后端；有限控制验证给出的证书。[证明](../dot-research/np-bpp/2026-12-28T0220Z/proofs/c3-native-actual-augmented-targ--17c67097f12fe6--ative-proof-20261228.md)。
+- C7 已知 KKR 后端结合真 2SAT 区域的实际边界精确投影；满足 bijunctive Δ 的隐式成对关系恰可分解为强制位、隔离符号别名对、符号 AMO 团。完整审计、65808 个至4元非空关系全复算；实际 N108 巨区边界18、九个真蕴涵。无固定边界大小前提仅限已验分解，不是普适分解。[证明](../dot-research/np-bpp/2026-12-28T0220Z/proofs/B2-source-actual-bijunctive-del--38b09abae4168a--zone-proof-20261228.md)。
 - C4 已知 KKR 最小不一致标记，两辅助奇偶目标精确得到实际紧菜单不一致数，真局部松弛代价和斜率给物理修复上下界。独立66个控制/2750464 因子侧实际枚举零差，奇环 J=(2,1)；完整局部软代价域与可核验紧菜单为前提。Graph 实际低重量像空间的图商和线性余维受限界；无别名时余维线性，非普适压缩。NAV 阈值舍入对原始语义型端口恢复改进，尚无完整模式划分。C3 图读数亏格同调后端已独立审计通过。
 
 ### 2026-12-28 02:30 UTC 增量
 
-- 原生 ranklight OR3 盲解析再接实际 grouped exact5 角色符号恢复、普通匹配+额外 Hall 匹配：固定实际 N19152 源9/15，全19152真物理行满足，W6384；原初匹配源缺陷3、额外匹配3纠正，独立复算。另一 N2856 原始 OR3 有效但不满足 grouped exact5，明确 UNKNOWN。仅实测结构类。[证明](../dot-research/np-bpp/2026-12-28T0230Z/proofs/B2-native-actual-ranklight-blind-OR3-to-grouped-exact5-scope-recognition-canonical-sign-restoration-matching-nonlinear-extra-backfill-N19152-exact-composition-proof-20261228.md)。
-- NAV 实际构造高围长 raw 的抗编辑 Gram SDP 模式聚类和物理重复频次解析、双向近似源 gap 保持，两部分独立证明审查 PASS；根另以72个有限投票控制、112128 forward 与15520 reverse赋值复算误差界。不是实际 raw SDP 实验或已解源。此前双球面守卫语义校正也经独立审计通过。[证明](../dot-research/np-bpp/2026-12-28T0225Z/proofs/B2-native-actual-raw-robust-adversarial-mode-cloud-SDP-unit-Gram-spreading-expander-Poincare-healthy-center-ball-clustering-frequency-source-incidence-parser-two-way-approximate-gap-decoding-proof-NAV-C7-20261228.md)。
+- 原生 ranklight OR3 盲解析再接实际 grouped exact5 角色符号恢复、普通匹配+额外 Hall 匹配：固定实际 N19152 源9/15，全19152真物理行满足，W6384；原初匹配源缺陷3、额外匹配3纠正，独立复算。另一 N2856 原始 OR3 有效但不满足 grouped exact5，明确 UNKNOWN。仅实测结构类。[证明](../dot-research/np-bpp/2026-12-28T0230Z/proofs/B2-native-actual-ranklight-blin--4dec378dbf9931--ition-proof-20261228.md)。
+- NAV 实际构造高围长 raw 的抗编辑 Gram SDP 模式聚类和物理重复频次解析、双向近似源 gap 保持，两部分独立证明审查 PASS；根另以72个有限投票控制、112128 forward 与15520 reverse赋值复算误差界。不是实际 raw SDP 实验或已解源。此前双球面守卫语义校正也经独立审计通过。[证明](../dot-research/np-bpp/2026-12-28T0225Z/proofs/B2-native-actual-raw-robust-adv--1b570af03eac18--roof-NAV-C7-20261228.md)。
 - C4 实际着色二部匹配的全简单环单色根转移强条件可经多项式 TU 认证，并利用已知 M-convex 性饱和，N135 高色秩26 真实正例；非一般低秩。C7 真成对投影结构删除 FPT 在 N117 边界21 区域一个根使两分支可分解。C3 实际同类型秩安全2/3/4 换边局部完备二分，阻塞常矩阵精确损失1，独立有限4165 S/394385 置换，非普适安全换边。Graph 全局付费第三选项奇偶商与实际合法修剪，非错误商不可达才是真精确 NO；受限带权 KEEP 原问题全局 YES 的 NP-hard 方法边界。NAV 真隔离守卫 pinned GF2 鲁棒定理不保证在任意噪声恢复图上求解。
 
 一般 NP⊆BPTIME(n^{O(log n)}) 与 NP⊆BPP 尚未证明。
 
 ### 2026-12-28 02:40 UTC 增量
 
-- C7 真有理仿射等读数结构解析；可验证的完整实核重复图表不需 GF2 近半分布分支。固定 N1680 模素数秩1177+503独立整数核向量证书，845040 实际整积验证，1014 真等价类无零，W560 全精确。非任意 lift 接受、近词可离开实线性等式。[证明](../dot-research/np-bpp/2026-12-28T0240Z/proofs/B2-native-actual-real-affine-ranklight-OR3-selector-role-blind-alias-parser-no-GF2-nearhalf-required-exact-force-menu-source-projection-N1680-certified-rational-kernel-control-proof-20261228.md)。
+- C7 真有理仿射等读数结构解析；可验证的完整实核重复图表不需 GF2 近半分布分支。固定 N1680 模素数秩1177+503独立整数核向量证书，845040 实际整积验证，1014 真等价类无零，W560 全精确。非任意 lift 接受、近词可离开实线性等式。[证明](../dot-research/np-bpp/2026-12-28T0240Z/proofs/B2-native-actual-real-affine-ra--171cca6f4ed286--ntrol-proof-20261228.md)。
 - B4 完整与四个真实行平面的稀疏三阶射影识别、实测 H-coset 重数低重量完整性证书。小真实短围长立方对照与分析性的既有 ranklight 高围长转移；固定 N40320 巨核诚实阴性，243不同非零法向、128实际行平面，504相交平面三维跨度仅2行平面，零合格，未重新求解/调参。[负例](../dot-research/np-bpp/2026-12-28T0235Z/proofs/b4-fixed-N40320-projective-panel-structural-rejection-20261228.md)。
 - C4 实际 native 局部颜色匹配真菜单/加权槽位拟阵交：连通短围长强制 NO 构造任意物理字 Q≥t/2，法律重量 D≥2Q/3≥N/45，接受局部近词 D=N/10。C3 真实同类型换边付秩后不同类型补偿的代数恢复，几何安全需实测供体。Graph 最大自由对纯二元余综合征秩确算、全局枚举不强于原始核；实际小分量与合法近修剪可用。NAV 近似源词和观测守卫 GF2 一致时可实际回填真近词（已独立审计），非自动噪声一致性或源求解。C7 观测签名 exact5 修复仅有明确同类损伤对齐前提。Graph 真实零极化奇次仿射结果在前17库存无额外秩，连接 Fano21 行首轮严格常量矛盾，非任意迭代或高围长障碍。
 
 ### 2026-12-28 02:50 UTC 增量
 
-- C4 真原生 A/B 着色匹配构造可扩至同尺寸任意可核验三边连通三次二部图 Γ；在实测低额外核/Fourier 偏差条件成立的高围长 lift 中，实际法向重数、稳定子、常量传播给出盲两侧真精确区分。继承 IID 全词间隙和有条件接受保证，较大 e≤⌊log₂L/16⌋ 的傅里叶扩展在继承条件下以高概率通过，非一般输入性质；独立 Graph/NAV 审计通过，同尺寸 N150 真实基底与 e3/e4 合成频次算术复核（非新实际 lift）。[扩展](../dot-research/np-bpp/2026-12-28T0250Z/proofs/c4-benign-native-AB-arbitrary-3edgeconnected-Gamma-same-size-paired-greedy-disjoint-star-fixedgap-NO-and-Fourier-multidimensional-heavy-coset-highprob-ranklight-acceptance-addendum-20261228.md)。
-- NAV 实际全跨区域共享的三重算术模板、可编辑误差控制的盲模式/变量频次及私有度标记，精确 GF3 束和相反右端键值计数。特定构造族的高概率盲双侧区分，不要求输入语义分区；独立两线证明审计通过，未跑新 raw 库存。[证明](../dot-research/np-bpp/2026-12-28T0250Z/proofs/B2-native-actual-all-cross-highgirth-Z3-macroregion-triplicated-template-integral-port-allocation-raw-mode-frequency-equality-component-degree-marker-blind-arithmetic-contradiction-distinction-proof-NAV-C7-20261228.md)。
+- C4 真原生 A/B 着色匹配构造可扩至同尺寸任意可核验三边连通三次二部图 Γ；在实测低额外核/Fourier 偏差条件成立的高围长 lift 中，实际法向重数、稳定子、常量传播给出盲两侧真精确区分。继承 IID 全词间隙和有条件接受保证，较大 e≤⌊log₂L/16⌋ 的傅里叶扩展在继承条件下以高概率通过，非一般输入性质；独立 Graph/NAV 审计通过，同尺寸 N150 真实基底与 e3/e4 合成频次算术复核（非新实际 lift）。[扩展](../dot-research/np-bpp/2026-12-28T0250Z/proofs/c4-benign-native-AB-arbitrary-3--847c7fc20416ba--ce-addendum-20261228.md)。
+- NAV 实际全跨区域共享的三重算术模板、可编辑误差控制的盲模式/变量频次及私有度标记，精确 GF3 束和相反右端键值计数。特定构造族的高概率盲双侧区分，不要求输入语义分区；独立两线证明审计通过，未跑新 raw 库存。[证明](../dot-research/np-bpp/2026-12-28T0250Z/proofs/B2-native-actual-all-cross-high--9807b7a21ab314--roof-NAV-C7-20261228.md)。
 - C3 循环覆盖的 Fourier 秩保持/既有围长翻倍精确 YES/NO 保持，已独立审计；有意小抖动训练分布同时保持秩与围长却压低合法间隙（N2406 固定控制 D78，基础 Dmin2/6）。不把秩保持当间隙保持，也不说全均匀随机失败。B4 真行平面因子核、给定巨型剩余结构 K3,8 核维19，只是结构复查而非新优化，对有限新载体验证。Graph Fano 合法 D=10N/63（m可整除9）和任意词 q-star 密度/右逆系数校正限定证书，不能推成普适下界。C7 J1 真守卫的有限深度传播+盒LP鲁棒修复以提供守卫近似标签为前提，不能直接组合大 J 几何识别。
 
 一般 NP⊆BPTIME(n^{O(log n)}) 与 NP⊆BPP 仍未证明。
 
 ### 2026-12-28 03:00 UTC 增量
 
-- C3 确定性逐位 3 幂循环覆盖，对每个实际边的最后约化电压约束分组，利用每次至少两种秩安全选择进行半衰；解析证明多项式规模从低围长到对数围长的 **精确** YES/NO 保持（不保持固定正间隙）。NAV、C7 独立审查与根证明复核通过；固定 NO N6→162,g≥8，YES N9→729,g≥12 全物理验算。另有三倍围长解析加强未做同类三倍数值测试。图列拟阵、图读数、增广正则条件在纤维常数核下保留；不能据此推出主承诺或普适 NP 结论。[证明](../dot-research/np-bpp/2026-12-28T0255Z/proofs/c3-native-actual-deterministic-digitwise-3power-cyclic-rank-preserving-edge-local-voltage-halving-polynomial-loggirth-exact-lift-structural-matroid-transfer-proof-20261228.md)。
-- NAV 原始构造高围长三状态全跨置换包和鲁棒近似源图：已知 Unique Games SDP 舍入用于结构化源固定间隙，Graph/C7 独立全审核，根 972 实际模板行检查；随机置换高源围长 NO 不靠局部小矛盾。无一般 NP 难源或通用 B2 求解器。[证明](../dot-research/np-bpp/2026-12-28T0300Z/proofs/B2-native-actual-all-cross-3state-permutation-packet-degree-marked-blind-noisy-source-chart-fixedgap-unique-games-Gaussian-Gram-rounding-growing-source-girth-control-proof-NAV-C7-20261228.md)。
+- C3 确定性逐位 3 幂循环覆盖，对每个实际边的最后约化电压约束分组，利用每次至少两种秩安全选择进行半衰；解析证明多项式规模从低围长到对数围长的 **精确** YES/NO 保持（不保持固定正间隙）。NAV、C7 独立审查与根证明复核通过；固定 NO N6→162,g≥8，YES N9→729,g≥12 全物理验算。另有三倍围长解析加强未做同类三倍数值测试。图列拟阵、图读数、增广正则条件在纤维常数核下保留；不能据此推出主承诺或普适 NP 结论。[证明](../dot-research/np-bpp/2026-12-28T0255Z/proofs/c3-native-actual-deterministic--1c1d0f4e00753c--nsfer-proof-20261228.md)。
+- NAV 原始构造高围长三状态全跨置换包和鲁棒近似源图：已知 Unique Games SDP 舍入用于结构化源固定间隙，Graph/C7 独立全审核，根 972 实际模板行检查；随机置换高源围长 NO 不靠局部小矛盾。无一般 NP 难源或通用 B2 求解器。[证明](../dot-research/np-bpp/2026-12-28T0300Z/proofs/B2-native-actual-all-cross-3sta--3ac6210cb3d000--roof-NAV-C7-20261228.md)。
 - C4 任意混合 A/B 实际法向支撑稳定子、真假局部平面识别、全 odd 字上的带权 T-join 最优独立审计通过，N45/60/150 复算 Q0/3/3，合法修剪 D0/2/2；不是所有合法字最优。测量基底扩张时将正的线性 odd 最优转为所有字固定间隙的证书（待审）。C3 全均匀循环固定基底谐波反例仅 p→∞，不是多项式增长基底或全独立置换间隙否定。B4 任意二端口压缩匹配、Graph Witt 线性物理证书子集与森林秩下界，C7 稀种子 guard funnel 独立审计（参数耦合未闭合）。
 
 ### 2026-12-28 03:10 UTC 增量
 
-- NAV 固定有限非空关系语言的正 onehot 有标记通用模板、全跨高围长物理实现和盲近似逆；可保留真实源 gap 到原生，以及与源最优的双向近似关系。固定发生次数三的条件可由带等式环的有界发生次数源完成（常数损失），但原始硬源问题仍然存在；C7 近似逆 §§4–6 独立审核通过。根四个显式有限模板的空/常量/相同支持和 1788 物理行复算。不是任意原始 B2 解析或一般 NP 求解器。[证明](../dot-research/np-bpp/2026-12-28T0305Z/proofs/B2-native-actual-universal-fixed-finite-relation-positive-onehot-selector-template-degree-marker-all-cross-highgirth-raw-approximate-inverse-noisy-source-optimum-two-way-robust-backend-transfer-proof-NAV-C7-20261228.md)。
+- NAV 固定有限非空关系语言的正 onehot 有标记通用模板、全跨高围长物理实现和盲近似逆；可保留真实源 gap 到原生，以及与源最优的双向近似关系。固定发生次数三的条件可由带等式环的有界发生次数源完成（常数损失），但原始硬源问题仍然存在；C7 近似逆 §§4–6 独立审核通过。根四个显式有限模板的空/常量/相同支持和 1788 物理行复算。不是任意原始 B2 解析或一般 NP 求解器。[证明](../dot-research/np-bpp/2026-12-28T0305Z/proofs/B2-native-actual-universal-fixe--e6234590d1d53a--roof-NAV-C7-20261228.md)。
 - C4 全支撑稳定子实际有符号阶段分解及加权匹配，真实 N88 非零阶段最优 odd Q4 对零阶段 Q10，全16384 odd words/1441792 行检查。B4 终端可选匹配的普遍有符号别名及跨枢纽容量树压缩，C3/C4独立审核，根65808支持集及真实新立方控制；别名类大小≤2 和初等 flip 图完整查询；联合可测条件阶段≤N、每阶段分支2^b，无普适小b。[B4证明](../dot-research/np-bpp/2026-12-28T0305Z/proofs/b4-matching-universal-terminal-signed-alias-capacity-tree-nonlocal-line-hub-equality-compression-growing-cubic-region-proof-20261228.md)。
 - C3 奇数纤维且秩保持的 coset-majority 修复充分条件可转移固定间隙；但所有单位综合征均小修复在大围长时受严格下界阻碍，单位综合征可能非法律词，不能推出法律专用修复不可能。Graph 真实混合 A/B 所有词 Lagrange 精确匹配条件及最大 packing 3倍法律奇偶近似，N45真实固定控制，非一般最优。C7 稀种子路径条件识别的误差耦合仍未闭合；Graph F4 supplied-chart 混合二次蕴涵，拟造 N24 实物违反法向重数守恒，明确未构造成功。
 
 ### 2026-12-28 03:20 UTC 增量
 
-- C3 在既有全 IID 高围长固定间隙/秩轻/双侧均匀模式结论下，额外一维核可经清洁远距离同池非 series-class 秩提升精确补偿；实际短 base cycle 给 series-class 大小≤Lg0/G，从而保持连通性、围长、+2 行级真间隙误差和完整精确重复核。常数接受概率，NAV、B4、C7 独立证明审查通过；未运行高指数实际 lift，根独立36个小覆盖8190对实际 rank 条件和连接、52979平衡联合轮廓、显式 series 反例控制。[证明](../dot-research/np-bpp/2026-12-28T0315Z/proofs/c3-native-actual-full-iid-fixedgap-loggirth-exact-rank-both-shore-uniform-mode-same-pool-series-class-connectivity-rank-up-compensation-proof-20261228.md)。
-- C3 已接受 IID lift 的均匀法律词线性-对数稳定性，足够近的法律词可用无原始纤维标签的实际 GF2 读数类别多数投票纠正为真精确，阈值量级 L/log n。C7/NAV legal modulus审计通过；不保证找到近词。[近到精确](../dot-research/np-bpp/2026-12-28T0320Z/proofs/c3-native-actual-full-iid-exact-rank-blind-physical-readout-class-majority-near-word-legal-exact-correction-raw-source-dictionary-free-proof-20261228.md)。
-- NAV 真 forcedzero 标记中性逻辑和正三次 occurrence clouds，经精确秩、固定 gap 的 IID lift 构成任意固定有限语言的构造像精确原始逆解析；实际 N25284 固定基底原始矩阵恢复1204逻辑行、28中心、原3行，真词2个与50568物理检查，独立 Graph §§1–6/C3 §§4–6 审查通过。非新实际巨量 lift 或一般源算法。[证明](../dot-research/np-bpp/2026-12-28T0320Z/proofs/B2-native-actual-parity-neutral-forcedzero-sixrow-tag-unique-logical-normals-occurrence-cloud-cubic-exact-rank-fixedgap-lift-blind-exact-source-inverse-legal-backfill-proof-NAV-C3-B4-20261228.md)。
+- C3 在既有全 IID 高围长固定间隙/秩轻/双侧均匀模式结论下，额外一维核可经清洁远距离同池非 series-class 秩提升精确补偿；实际短 base cycle 给 series-class 大小≤Lg0/G，从而保持连通性、围长、+2 行级真间隙误差和完整精确重复核。常数接受概率，NAV、B4、C7 独立证明审查通过；未运行高指数实际 lift，根独立36个小覆盖8190对实际 rank 条件和连接、52979平衡联合轮廓、显式 series 反例控制。[证明](../dot-research/np-bpp/2026-12-28T0315Z/proofs/c3-native-actual-full-iid-fixed--1b065703916f9d--ation-proof-20261228.md)。
+- C3 已接受 IID lift 的均匀法律词线性-对数稳定性，足够近的法律词可用无原始纤维标签的实际 GF2 读数类别多数投票纠正为真精确，阈值量级 L/log n。C7/NAV legal modulus审计通过；不保证找到近词。[近到精确](../dot-research/np-bpp/2026-12-28T0320Z/proofs/c3-native-actual-full-iid-exact--011b1d4c73ebb9--free-proof-20261228.md)。
+- NAV 真 forcedzero 标记中性逻辑和正三次 occurrence clouds，经精确秩、固定 gap 的 IID lift 构成任意固定有限语言的构造像精确原始逆解析；实际 N25284 固定基底原始矩阵恢复1204逻辑行、28中心、原3行，真词2个与50568物理检查，独立 Graph §§1–6/C3 §§4–6 审查通过。非新实际巨量 lift 或一般源算法。[证明](../dot-research/np-bpp/2026-12-28T0320Z/proofs/B2-native-actual-parity-neutral--491b17fc6556a7--f-NAV-C3-B4-20261228.md)。
 - C4 两阶段稳定子实际 N90 两真精确分支和 target-safe 孤点选择性 pin；条件继承 ranklight 高围长，无超过完整UP保证。Graph actual allforced singleton deficiency FPT、混合只在测量组件度有限时有条件 FPT。C7稀种子 funnel 的精确吸收分析改善边界错误相对种子质量，独立 Graph PASS，最终端对端误差参数仍未闭合。
 
 一般 NP⊆BPTIME(n^{O(log n)}) 与 NP⊆BPP 尚未证明。
 
 ### 2026-12-28 03:30 UTC 增量
 
-- C3 奇宽精确秩 lift 的局部化直和，实仿射与 2-primary、SOS/SA exact-one 次数保持投影/提升以及给定 mod4 行计数的零和解与真实纤维可选位。C7独立审核通过，条件输入是已知行计数轮廓，非无约束轮廓搜索。独立补充真环形短围长 N21/63/105 全实秩、GF2 核3/7/11，旧 K7 det576，后续饱和核安全混域图表定理正在整理，非本批声明。[证明](../dot-research/np-bpp/2026-12-28T0325Z/proofs/c3-native-actual-odd-width-full-iid-exact-rank-localization-two-primary-true-real-affine-weighted-LP-degree-preserving-SOS-SA-prescribed-mod4-row-count-zero-sum-pin-decoder-proof-20261228.md)。
-- Graph 实际已测 raw 商常值物理词的精确合法重量上限奇偶优化，带两个整数资源的匹配/Pfaffian 插值和同一随机标记回填；N45 完整商词262144 对照，W15 D4；任意合法真最优2，严格不能等同。[证明](../dot-research/np-bpp/2026-12-28T0330Z/proofs/graph-audit-raw-actual-quotient-constant-legal-capped-parity-two-resource-perfect-matching-bivariate-Pfaffian-exact-one-sided-backfill-proof-20261228.md)。
+- C3 奇宽精确秩 lift 的局部化直和，实仿射与 2-primary、SOS/SA exact-one 次数保持投影/提升以及给定 mod4 行计数的零和解与真实纤维可选位。C7独立审核通过，条件输入是已知行计数轮廓，非无约束轮廓搜索。独立补充真环形短围长 N21/63/105 全实秩、GF2 核3/7/11，旧 K7 det576，后续饱和核安全混域图表定理正在整理，非本批声明。[证明](../dot-research/np-bpp/2026-12-28T0325Z/proofs/c3-native-actual-odd-width-full--8d2186a4767efb--coder-proof-20261228.md)。
+- Graph 实际已测 raw 商常值物理词的精确合法重量上限奇偶优化，带两个整数资源的匹配/Pfaffian 插值和同一随机标记回填；N45 完整商词262144 对照，W15 D4；任意合法真最优2，严格不能等同。[证明](../dot-research/np-bpp/2026-12-28T0330Z/proofs/graph-audit-raw-actual-quotient--2fa116140dd0ea--kfill-proof-20261228.md)。
 - B4 实际加权三标签以上表示容量 pin，严格真立方短围长载体，密度/成对折叠未固定中心而容量能固定，根实际控制均精确，C3/C7独立审计通过。C4 E相位仿射族横跨限制；真实 Fano/AB 配对 YES／NO 基底任意词 Q charge 及继承 ranklight 高围长分析，待审。NAV 精确构造逆解析的 blind legal near 源译码及非严格改进回填 Hamming 界独立C3审计通过，非初始近词获取。状态专属标记F5构造（C3后两节审计）限定既有高围长非局部可解源像。C7稀种子实局部响应参数归一化的 guard LP 误差深度无关，NAV 独立审计；绝对端口规模和最终 source gap 耦合未闭合。
 
 ### 03:35–03:45 UTC: 跨域核、类型反演与局部近似
@@ -277,7 +277,7 @@ B2 的原始问题是简单 3-均匀、3-正则超图上的带重量门槛奇偶
 - B4 true block-Gibbs 分区函数解析条件算法，每个 prefix 及 q,qr 都须有 zero-free corridor 证明；真 rational Taylor replay 和 mean CE 验收。粗 direct high-temp/entropy 仅 trivial mass，实际低温零点与条件化障碍，不是通用 FPTAS。见 [0410Z](../dot-research/np-bpp/2026-12-28T0410Z/README.md)、[0415Z](../dot-research/np-bpp/2026-12-28T0415Z/README.md)。
 
 ### 固定构造快速复算：YES 与 UNKNOWN 区别
-- [自包含 Node/BigInt 脚本](../dot-research/np-bpp/2026-12-28T0230Z/artifacts/c7-actual-blind-raw-N19152-balanced-K33-OR3-grouped-scope-sign-restoration-matching-extra-exact-all-rows-N2856-group-reject-fixed-replay-20261228.js) · [独立复算 JSON](../dot-research/np-bpp/2026-12-28T0230Z/independent/c7-actual-blind-raw-N19152-balanced-K33-OR3-grouped-scope-sign-restoration-matching-extra-exact-all-rows-N2856-group-reject-fixed-replay-20261228-root-rerun.json)。脚本构造两个固定样本、执行盲识别和结构验证；N19152 实际 W6384、19152 行全部满足，`PARSED_AND_VERIFIED_YES`；N2856 OR3 识别通过但分组/根符号平衡条件未满足，`PARSED_OR3_GROUPED_UNKNOWN`。04:22 UTC 独立重跑 JSON 完全一致。此脚本不是任意输入矩阵 CLI，UNKNOWN 不是 NO。
+- [自包含 Node/BigInt 脚本](../dot-research/np-bpp/2026-12-28T0230Z/artifacts/c7-actual-blind-raw-N19152-bala--fa317906785308--ixed-replay-20261228.js) · [独立复算 JSON](../dot-research/np-bpp/2026-12-28T0230Z/independent/c7-actual-blind-raw-N19152-bala--b8856188130d4a--20261228-root-rerun.json)。脚本构造两个固定样本、执行盲识别和结构验证；N19152 实际 W6384、19152 行全部满足，`PARSED_AND_VERIFIED_YES`；N2856 OR3 识别通过但分组/根符号平衡条件未满足，`PARSED_OR3_GROUPED_UNKNOWN`。04:22 UTC 独立重跑 JSON 完全一致。此脚本不是任意输入矩阵 CLI，UNKNOWN 不是 NO。
 
 ### 04:20–04:25 UTC: 结构参数优化与实际源取得
 - C4 利用 Lovász complete splitting-off 最小化 closed parity region 的 direct terminal wiring 残余秩，偶 hub 可直接、奇 hub 借必要虚拟 reservoir 后删去恢复原自由端口；根独立穷举五个 reduced incidence topology 109 maximal pairings，公式完全一致，不声称任意小 rank。

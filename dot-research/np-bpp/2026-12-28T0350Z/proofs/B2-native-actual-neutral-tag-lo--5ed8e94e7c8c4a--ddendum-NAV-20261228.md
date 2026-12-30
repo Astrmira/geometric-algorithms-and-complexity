@@ -1,0 +1,50 @@
+# Neutral-tag logical and cubic base integer images saturated; all original semantic integer coordinates free
+
+NAV, 2026-12-28. Short independent exact lattice refinement of the parity-neutral tag + cubic occurrence cloud compiler. Gives arbitrary integer RHS completion of the neutral LOGICAL matrix, and saturation of actual physical BASE image lattice by connected clone-difference offsets. Therefore all nonzero base integer Smith factors equal1, ranks over all fields agree with real rank, and projection of hard count-one INTEGER affine solutions to every original semantic label is all of Z^V (with explicit completion). After odd-width exact-rank IID lift, raw 2-primary remains trivial and hard integer affine solutions repeat base. This is a narrow method boundary: integer affine/lattice projection feasibility alone cannot distinguish arbitrary source relations encoded by these tags (hard raw integer solutions can have negative/nonBoolean coordinates). No claim about box-integral hull, nonlinear local integer closure involving auxiliary variables, or general solver hardness. No numeric raw trial.
+
+Mothers: neutral-tag exact inverse B2-native-actual-parity-neutral--491b17fc6556a7--f-NAV-C3-B4-20261228.md (38,478 bytes, independent PASS); ninefold full deck addendum B2-native-actual-ninefold-simpl--5d6fa7db9e9973--m-NAV-C3-B4-20261228.md (27,017 bytes, independent PASS); C3 odd-width localization/hierarchy theorem independently audited. Here either 3-copy or9-copy physical base works. All systems use original actual row/material IDs and integer 0/1 incidence entries.
+
+## 1. Neutral logical matrix split-surjective over integers, actual affine parameterization over any ring
+
+Recall each original logical (padded or pre-padding) positive row (x,y,z) replaced by one central row on three private tilde values and three occurrence copy gadgets (u,a,f),(tilde u,a,g), each f,g has six-row forced-zero tag gadget
+    (f,a1,b1),(f,a2,b2),(f,a3,b3),
+    (a1,a2,e),(b2,a3,g_tag),(e,g_tag,h).
+In the hard affine INTEGER system do NOT impose Boolean constraints; each actual row given an arbitrary integer right-hand side (possibly not1). The forcedzero name describes its Boolean property at RHS1, not current unconstrained integer solution. All actual private labels fresh as parent.
+
+Assign EVERY original padded logical variable any arbitrary integer value (including original semantic old labels and dummy padding labels). For each neutral row gadget:
+- Choose two tilde values arbitrary integers, third equals given central RHS minus first two.
+- For each of its 3 copy occurrences, choose tag f arbitrary integer; solve a= RHS of first copy row − original x − f; then g= RHS of second copy row − tilde x − a.
+- For each of its two tag gadgets with incoming fixed f (or g), choose a1,a2,a3 arbitrary integers; let the six actual row RHS be c1,...,c6. Solve
+    b_i = c_i − f − a_i  (i=1,2,3),
+    e = c4 − a1 − a2,
+    g_tag = c5 − b2 − a3,
+    h = c6 − e − g_tag.
+Every actual row holds, all variables assigned, no division. Conversely these formulae forced from given free values and actual RHS. No additional constraints between gadgets beyond shared original padded variables, which did not get restricted.
+
+Thus for ANY integer RHS vector on neutral logical actual rows there exists an integer solution with any prescribed original padded logical values; exact affine parameterization by all old padded coordinates plus 23 new free integer coordinates per padded row (two tilde, one first tag per occurrence, three A_i per each of six force gadgets). Valid algebra over ANY commutative ring with 1, not just GF2. The neutral logical incidence matrix M (43 rows per padded row,66 fresh labels) has an integer linear right inverse: set all free coords0 and solve above, linear in RHS. Therefore FULL ROW RANK over every field and im_Z M=Z^{R_n}; all Smith nonzero factors1. Homogeneous integer kernel free with explicit coordinates (subtract solutions with same RHS), not merely numeric real rank. This generalizes earlier unique GF2 normal calculation but does NOT imply all readouts distinct over every other prime (irrelevant).
+
+## 2. Actual square cubic physical base image primitive using arbitrary RHS, not merely exact count-one
+
+Base occurrence completion: either c=3 or c=9 actual payload copies per neutral logical row, each clone one payload and two equality-cloud rows, private cloud a,b shared across its own three rows. Every variable's clone/cloud group connected via two partitions as proved in those mothers. Let physical base square integer incidence matrix B. Suppose arbitrary actual INTEGER RHS vector w belongs to real/rational column span of B. Since B,w rational, real-solvability implies rational-solvability by ordinary elimination. We will explicitly show integer solution for this ANY w, proving image lattice saturated.
+
+Within one actual cloud C on three clone labels z_i, equations
+    z_i+a_C+b_C = w_{C,i}.
+Subtract two gives z_i−z_j = w_{C,i}−w_{C,j} actual known integers. For each logical variable v, choose one representative clone and let its value t_v. Using connected cloud group paths, derive fixed integer offsets delta_z for each clone z:
+    z = t_v + delta_z,   delta_rep=0.
+Offsets computed from actual RHS differences along path; given rational solution, all alternative paths/cycles consistent (any contradicted difference sum would exclude rational solution). Conversely these offsets ensure all actual within-cloud pair differences hold for any t_v. Exact true label offsets, not mod2 alias assumption.
+
+Substitute into every actual payload row. Each row is a copy of one neutral logical row involving three distinct logical v, so adjusted RHS
+    t_{v1}+t_{v2}+t_{v3} = w_payload − sum of its three integer offsets
+is integer. All c distinct payload copies of a given original neutral logical row have same left side. Given rational solution, their adjusted RHS identical; denote single common integer RHS gamma_r. Thus the remaining exact neutral logical row system M t=gamma has integral RHS and by §1 ALWAYS an integer solution (indeed arbitrary original padded logical values if desired). Choose such t, assign actual clones via integer offsets. For each cloud choose a_C=0 integer and solve b_C=w_{C,1}−z_first; all its three actual rows hold by consistent integer differences. This fills every physical base material, no missing coordinates. Therefore every integer vector in rational column span of B has integer preimage.
+
+Precisely
+    im_Z B = span_Q(im_Z B) ∩ Z^{n_0}.
+This is primitive/saturated embedded lattice, so coker_Z B torsion-free (possibly free part). By Smith normal form all NONZERO invariant factors1, number rank(B over Q); ranks mod every prime equal real rank, no torsion-hidden kernel increase. Proof does not rely on cubic positivity aside from connected clone row differences and primitive neutral logical pivots. It covers arbitrary actual integer RHS including inconsistent ones (saturation says rational feasible -> integer feasible, not any RHS feasible; equality-copy compatibility constraints remain). This integer image result belongs to actual physical BASE, not raw odd-prime Smith beyond next section.
+
+## 3. Original semantic variables free in hard affine INTEGER projection; raw scope
+
+For hard RHS w=all1 on physical base, all cloud difference offsets zero and repeated payload copies identical RHS1. Thus any arbitrary original padded logical variable assignment in Z (even arbitrary binary assignment violating intended source relations) extends to integer solution of every neutral logical hard row by §1. Copy to actual clone labels and choose cloud a=0,b=1−t_v (integer). All ACTUAL physical rows exactly sum1. Therefore the projection of hard affine INTEGER base solution family onto any choice of original semantic variable representative clones (including all old source category indicator labels at once) is exactly the entire product Z^V for those coordinates. Over Q and any modulus same statement. This is a stronger explicit old-label lattice projection obstruction than just integer consistency of whole base. The proper Boolean force-zero gadgets still force f0 under actual binary exact rows, and impose original nonlinear relations then; INTEGER assignments need not meet Boolean box, can use negatives or >1, so no contradiction with fixedgap Boolean NO. Likewise all actual real hard rows always admit uniform1/3, but full arbitrary old-integer projection stronger.
+
+On accepted odd-width full IID exact-rank raw lift, verified true cover (ninefold dictionary) and C3 zero-sum localization imply every hard affine REAL solution repeated from base; INTEGER solution common fiber values integer. Conversely every base integer solution repeats and preserves actual rows even after typed switches. Hence every old semantic label representative in a raw high normal class can also be arbitrary prescribed integer simultaneously, with actual hard raw count-one integer completion. In addition localized coker at2 equals base localized coker by invertible odddet zero-sum Q. Base Smith nonzero factors1, thus raw has no nontrivial 2-primary torsion and raw GF2 rank matches raw rational rank; real free nullity same as base. Raw may acquire ODD-prime torsion in Q and we make no claim raw full Smith saturated or arbitrary odd-prime rank preserved (odd width can itself have odd prime divisors). Use exact odd-rank theorem, not rank conjecture.
+
+This is a method-specific boundary for attempts using only original semantic-label integer affine projection, modular/rank inconsistency or 2-primary torsion to solve constructed exact-one source: these tests all have no contradiction even when source NO fixedgap, while actual Boolean/local auxiliary/nonlinear structure still carries full source. Stronger local integer projection or Boolean box/lattice hull on auxiliary coordinates may derive genuine constraints (e.g. tag forcedzero) and are not excluded. No general algorithm lower bound, no NP inclusion, no claim of small or large norm integer completion universally. 

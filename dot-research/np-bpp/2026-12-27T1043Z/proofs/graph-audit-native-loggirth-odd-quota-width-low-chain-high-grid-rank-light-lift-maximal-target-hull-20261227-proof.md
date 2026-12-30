@@ -7,12 +7,12 @@ For a proper connected cubic bipartite incidence inventory with equal numbers N 
 Here all material coordinates together span V*. Layout width means the maximum λ on edge cuts of a ternary/subcubic leaf tree on all actual material IDs; optimal width minimizes over all such trees. Scope includes zero or duplicate coordinate forms.
 
 For a true ordinary exact-one target, selected weight W=N/3. Conversely any odd Boolean word of weight ≤N/3 is exact: each row count is 1 or 3 and 3W=N+2n_3. The preceding native proof
-graph-audit-native-actual-cubic-odd-quota-kappa-equals-lambda-low-chain-high-grid-all-target-hull-multiple-true-bank-nonmonotone-four-controls-20261227-proof.md
+graph-audit-native-actual-cubic--e55f3351f0e1e3--trols-20261227-proof.md
 proved exact κ=λ on every cut, for any necessary affine chart contained in the raw odd chart. This is because each actual crossing triple has a one-coordinate side whose tangent evaluation is the sum of the two opposite evaluations. It therefore belongs to the shared span; every crossing co-row adjacency has at least one shared-span (zero residual) endpoint. The actual legal quota DP stores the exact physical count on each side, at most N+1 options, so no loss from affine quotient weights or offsets.
 
 The present theorem uses the independently established random-lift results:
-* B2-native-independent-lift-GF2-uniform-saddlepoint-low-excess-separated-rank-light-repair-full-coset-blind-stabilizer-source-quotient-20261227-proof.md, §§1–6 (archive B2_3705_20261227.zip).
-* B2-native-independent-lift-separated-repair-uniform-sparse-fiber-expansion-exact-target-bijection-and-raw-constant-connected-flip-ultranear-purification-20261227-proof.md, §§1–6,9 (archive B2_3700_20261227.zip).
+* B2-native-independent-lift-GF2--2ec288b879e94e--tient-20261227-proof.md, §§1–6 (archive B2_3705_20261227.zip).
+* B2-native-independent-lift-sepa--de126ff1f34322--ation-20261227-proof.md, §§1–6,9 (archive B2_3700_20261227.zip).
 
 Fix any integer K≥64. For any fixed sequence of growing proper connected cubic bases with n materials, the independent uniform incidence matching lift of size L=(n+1)^K, followed by the specified separated same-base-type rank-light repair, simultaneously has with probability 1−o(1):
 (i) connected proper simple linear cubic actual inventory of size N=nL, incidence girth ≥g=ceil(.01 log2 N);

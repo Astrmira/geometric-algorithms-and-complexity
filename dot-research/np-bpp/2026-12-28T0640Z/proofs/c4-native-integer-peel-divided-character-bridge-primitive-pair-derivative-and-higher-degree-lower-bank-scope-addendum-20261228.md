@@ -1,6 +1,6 @@
 # Scope addendum to integer-peel divided character bridge: primitive pair derivatives and general degree h
 
-Frozen C4 2026-12-28. Companion to `c4-native-actual-GF2-inhomogeneous-degree3-sparse-selected-lower-bank-saturation-N40320-192-gain-integer-2adic-parity-character-bridge-proof-20261228.md` (19,603B). No new raw or same-stock computation. Clarifies exactly why numerical equality of N40320 squarefree residual6235 does NOT follow from the once-divided bridge, and extends that bridge to higher degree. No generic equality or solver claim.
+Frozen C4 2026-12-28. Companion to `c4-native-actual-GF2-inhomogene--2f3e8f7f73c66e--ridge-proof-20261228.md` (19,603B). No new raw or same-stock computation. Clarifies exactly why numerical equality of N40320 squarefree residual6235 does NOT follow from the once-divided bridge, and extends that bridge to higher degree. No generic equality or solver claim.
 
 ## 1. Primitive signed pair identities often land in ORIGINAL quadratic span
 

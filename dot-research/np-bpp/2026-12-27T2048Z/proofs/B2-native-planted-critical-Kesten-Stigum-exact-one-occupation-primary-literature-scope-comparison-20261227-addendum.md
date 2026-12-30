@@ -1,6 +1,6 @@
 # Primary literature comparison for critical exact-one reconstruction (2026-12-27)
 
-Companion to `B2-native-planted-exact-one-cubic-tree-critical-Kesten-Stigum-uniform-rare-message-nonlinear-posterior-variance-kernel-loggirth-noisy-target-reconstruction-proof-20261227.md` (24,397 UTF-8 bytes). The mathematical proof, sections 2–6, received independent C4 PASS (exact kernels, singular-corner continuity, uniform truncated-tail estimate, fixed graph conditional tree law, constants). The root independently checked finite-support weak and hard-erasure variance recurrences. This note compares primary literature; it does not assert exhaustive novelty or independently certify the proofs in other papers.
+Companion to `B2-native-planted-exact-one-cub--fcd432e4fadb98--ction-proof-20261227.md` (24,397 UTF-8 bytes). The mathematical proof, sections 2–6, received independent C4 PASS (exact kernels, singular-corner continuity, uniform truncated-tail estimate, fixed graph conditional tree law, constants). The root independently checked finite-support weak and hard-erasure variance recurrences. This note compares primary literature; it does not assert exhaustive novelty or independently certify the proofs in other papers.
 
 ## 1. The precise overlap with locked occupation CSPs
 

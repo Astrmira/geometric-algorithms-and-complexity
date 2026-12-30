@@ -7,7 +7,7 @@ Credit: classical theorem every Euclidean lattice of dimension at most3 has an o
 ## 1. Setup and preceding rigorous E7 pseudo theorem
 
 Use already frozen:
-B2-native-actual-E7-Delaunay-orthogonality-HYP-scalar-dual-secant-all-prime-local-lattice-tight-refinement-obstruction-proper-cubic-N945-proof-20261227.md
+B2-native-actual-E7-Delaunay-or--abdb3128c4b4f5--N945-proof-20261227.md
 
 Λ=E8∩{x7+x8=0}, P1=−2e1−(e7−e8) primitive lattice anchor norm²6. Base 27 exact points p_i∈Λ with norm²=p_i·P1=2 and 45 triples each sum P1, degree5, no one-per-context Boolean solution (need9, pairwise compatible max6). Empty Delaunay sphere inequality ||q||²−q·P1≥0 for ALL q∈Λ, complete equality dictionary D={0,P1,p_i,P1−p_i}. Physical construction triplicates base exterior rows and uses 15 singleton/10 private pair-node clouds per old point (or growing K factor), actual proper distinct connected cubic N=945K; all physical pseudo vector labels in D, row vector sums P1, true integer evaluation lattice
 

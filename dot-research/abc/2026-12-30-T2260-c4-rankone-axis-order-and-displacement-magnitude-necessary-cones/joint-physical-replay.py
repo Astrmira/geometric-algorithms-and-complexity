@@ -56,7 +56,7 @@ for k in range(1,100):
  D0=[F(1 if rng.randrange(2) else -1,10) for i in range(C)];S=choose(w,e,bound,T0,D0)
  if S:selected=S[1];break
 assert selected and verify_cover(w,e,bound,selected)
-source=Path(__file__).with_name('c4-amplitude-partial-checker-memory-sinebox-sinelog-slopejoint-coupled-reciprocalbox-v2-axisjoint.py').read_text()
+source=Path(__file__).with_name('c4-amplitude-partial-checker-me--24ed8d8b8be97b--ocalbox-v2-axisjoint.py').read_text()
 node=ast.parse(source);f=next(n for n in node.body if isinstance(n,ast.FunctionDef) and n.name=='joint_axis_order_rows')
 # Independent literal rational row primitive, not the source normalizer.
 unit=lambda i:((i,F(1)),);times=lambda r,k=-1:tuple((i,k*v) for i,v in r)

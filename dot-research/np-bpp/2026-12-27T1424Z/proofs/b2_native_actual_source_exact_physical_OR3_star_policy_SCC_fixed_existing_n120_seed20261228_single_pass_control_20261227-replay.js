@@ -39,5 +39,5 @@ for(const r of A.cross)keep.push(...A.ext.get(r));const x=solve2(keep);assert(x,
 const fullRes=recSolve(pol0),starRes=recSolve(star),bestRes=choice?recSolve(bestpol):starRes;
 return{n,m,h0,autarky:U.size,live:live.length,livevars:lv.length,detected,full:brief(A0),star:brief(As),best:brief(best),scan:{scanned,strict,choice,hist:[...scanHist].sort((a,b)=>a[0].localeCompare(b[0]))},results:{full:fullRes,star:starRes,best:bestRes},sourceRawRowOnly:true};
 }
-// Input: ONLY rows from the earlier frozen raw JSON `b2_native_actual_source_dynamic_ALL_head_and_direct_owner_cap_fixed_n120_m200_seed20261228_majority_one_round_control_20261227-raw.json`.
+// Input: ONLY rows from the earlier frozen raw JSON `b2_native_actual_source_dynamic--f80186e2457214--control_20261227-raw.json`.
 // In a JS shell call replay(raw.rows); no generator/known solution used.

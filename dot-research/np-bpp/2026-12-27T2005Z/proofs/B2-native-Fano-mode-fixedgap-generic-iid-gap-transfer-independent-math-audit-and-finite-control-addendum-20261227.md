@@ -2,7 +2,7 @@
 
 2026-12-27. Immutable mother notes were not overwritten:
 - B2-native-seven-Fano-mode-hub-cubic-all-word-fixed-integer-gap-NO-raw-root-packing-proof-20261227.md (14,246B)
-- B2-native-generic-iid-typed-cubic-integer-defect-gap-entropy-transfer-seven-Fano-mode-highgirth-two-sided-raw-root-packing-proof-20261227.md (20,486B)
+- B2-native-generic-iid-typed-cub--7e74d10016ad9c--cking-proof-20261227.md (20,486B)
 
 Independent exact analytic reviews:
 1. C4 base §§1–4 PASS: proper cubic 49x/d0=14x+3, integer Fano obstruction and odd line Q=x, 3-matchings macro cut union entropy and connectivity bound; mixed-hub actual charge, minority rounding and physical central row loss, all-word gap rho/196, legal D>=2Q/3. No raw rerun.
