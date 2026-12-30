@@ -216,7 +216,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "variable_references_and_independent_leaf_counts",
          "changes_of_scalar_coordinates_and_two_private_reals",
          "thin_direction_blocks_and_stationary_elimination",
-         "terminal_parameters_and_three_private_entries")
+         "terminal_parameters_and_three_private_entries",
+         "overlapping_covectors_and_halving_on_a_path")
 
 
 def main():
