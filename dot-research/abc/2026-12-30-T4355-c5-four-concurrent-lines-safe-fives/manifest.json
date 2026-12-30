@@ -1,0 +1,72 @@
+{
+  "title": "Four concurrent lines in any Euclidean dimension, sixteen labels at least fifteen safe fives",
+  "rows": [
+    {
+      "alias": "proof.md",
+      "bytes": 14492,
+      "sha256": "84a9d21101cd840f0026324e828855c3d8302e3be06473d1de144af12fe96051"
+    },
+    {
+      "alias": "util.js",
+      "bytes": 1039,
+      "sha256": "17ef34e76f981f20eefc355b198549ecdfe2c8af882ad1ce9620b85af3570586"
+    },
+    {
+      "alias": "det.js",
+      "bytes": 397,
+      "sha256": "3b26c6cf83258e864257860023181ff04ad52a4bd199349692817f890aaf3fee"
+    },
+    {
+      "alias": "single.js",
+      "bytes": 2249,
+      "sha256": "7fb9fb041f98813ebf6e4b562c38a311cd16d468fa8eb25af5913a7303249533"
+    },
+    {
+      "alias": "full.js",
+      "bytes": 2116,
+      "sha256": "0457e6cea36b149438b715c15118d5afe7d37f5a909982056d03deff24843a1f"
+    },
+    {
+      "alias": "reverse.js",
+      "bytes": 3837,
+      "sha256": "e6467460cf0dbf026483a23d2a4f7632a64627789a026a72d95696a93650a402"
+    },
+    {
+      "alias": "physical.js",
+      "bytes": 4128,
+      "sha256": "5f35ddf0d765e77307e1e505bdcaaa2df44f1136b63fd3d459c5e516c765467d"
+    },
+    {
+      "alias": "input.json",
+      "bytes": 2046,
+      "sha256": "ef9c6b40591c9cae338e714278c39a2424ab4a3692db408d9b1fef8e49d10ee0"
+    },
+    {
+      "alias": "expected.json",
+      "bytes": 77623,
+      "sha256": "f911381f0a8f896c6867c619e228f7e2d45924308fb44b04c53ed20f70468693"
+    },
+    {
+      "alias": "driver.js",
+      "bytes": 1479,
+      "sha256": "69014b175f23cf2236a35b11e84963c2079d4bbb256349c6e8b2e43b9f3aa189"
+    },
+    {
+      "alias": "replay.js",
+      "bytes": 215,
+      "sha256": "ece2d6dec2ae0c71491da309bd44b380675914bc0034c3c53993dc534be0d38c"
+    },
+    {
+      "alias": "hash.js",
+      "bytes": 1209,
+      "sha256": "c7756a4f70cf68a77cca30d4d9fdf05e57f65b0c36d890144a62756d01c564d7"
+    },
+    {
+      "alias": "replay-results.json",
+      "bytes": 197,
+      "sha256": "b3933f952a5d0952434e7d0b75e015c1f42527f31b6de6d3d6be149103c36b2c"
+    }
+  ],
+  "sha256": "fd41b5d5612c83cbff99ab593f39dc7c8194fe2132fd222e8ea761fd698b31a2",
+  "run": "node replay.js"
+}
