@@ -1,0 +1,1 @@
+Run with Node.js: node -e 'global.text=console.log; require("./replay.js")'. Independent native replay matches all frozen results exactly. The WSPD linear-size theorem used in the proof is Callahan–Kosaraju (1995), theorem 4.3, verified in the primary paper linked in proof.md. No general C2 closure is asserted.
