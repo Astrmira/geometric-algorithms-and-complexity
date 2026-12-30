@@ -1,0 +1,132 @@
+{
+  "title": "Robust unsigned 24-cell omission, all 735471 16-label restrictions",
+  "proof": "proof.md",
+  "quantitativeAddendum": "radius.md",
+  "replay": "python3 verify.py",
+  "entries": [
+    {
+      "file": "proof.md",
+      "sha256": "f64d75c3282ae83f987832df4fe6fdc6b7120668a8192f17cebd2ed3ff176d70",
+      "bytes": 9844
+    },
+    {
+      "file": "verify.py",
+      "sha256": "429a06cded8e1040d393a9ab5c73bf44fbc55d7febd4fcf45065348b82b5ca50",
+      "bytes": 8745
+    },
+    {
+      "file": "replay.txt",
+      "sha256": "ebe5bd39962a358346dba6e2cf78bd1a28a5701b8746569f95c2eba09e1a611d",
+      "bytes": 2658
+    },
+    {
+      "file": "cert-00.b64",
+      "sha256": "f0a4b528cdabfda115cbb1c61009ddd9906fe83387b513d5598539b1d902377c",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-01.b64",
+      "sha256": "a9d38f164b5f17daee5c1ee2728f74f5c812c18b5efede59764aa8d368d1745a",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-02.b64",
+      "sha256": "a7262e6462f2589b523b3067d3f22a26a3dfca82ab58f330814a1d329b05b24a",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-03.b64",
+      "sha256": "721d079c7260c8fc50a730c3a1b3499c20d230f2d577ae3c212eefda5cb51036",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-04.b64",
+      "sha256": "d1b412d920db5d7f2c62302cf6d6077055e1171ad1fa5797445975fd74f9365b",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-05.b64",
+      "sha256": "1462febf5ba1607a696821226a6b1b129804cef9c85d3e72c14df6a5c633da17",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-06.b64",
+      "sha256": "ad9de5ee59235b2500a9b5ee9995f29089ae5a2b00437f3b4db6abbc203bea39",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-07.b64",
+      "sha256": "bb67f855b1d5dbddbe333a8d1dff476477d20dbaf0c9ebfaf5c0d25db8f3d911",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-08.b64",
+      "sha256": "176bcbb7337aca2bf30c4a53cbf8f315d6446a2fccbc2c49939066d083416873",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-09.b64",
+      "sha256": "88fc989c0258af9b08564c40843949cc761e4e49f1953a7040294c438b23ae95",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-10.b64",
+      "sha256": "c05d990aaef3ce7b72b8087f7b11bc2788811107977b8f6b0eaf30bd9b6c56e7",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-11.b64",
+      "sha256": "12f857963d543f829e29b9857d09084dd7a65e03e6cb460ba79073e404a39b0b",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-12.b64",
+      "sha256": "11fca0920f8d14f410548dc6374fe89456fd1151c31b6df2268aab720b856d7f",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-13.b64",
+      "sha256": "df12dc665ce9796c1d5a9fd1a56ac794c7f7c1825bd28500249ec01cc9ef3c9f",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-14.b64",
+      "sha256": "d6e07a1c0b3fbdd65009417251b674c1fed174e3281802815e94f8831fccb66d",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-15.b64",
+      "sha256": "5b993350208387866f57c0e7457eedc806180e542a254d30c46dfcd950986a89",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-16.b64",
+      "sha256": "2afc0bec62fa3c86698e9cb42b95a35c8b270ec0c24475fcaaaa5fa4886134d2",
+      "bytes": 14668
+    },
+    {
+      "file": "radius.md",
+      "sha256": "49eea8790826b80f5203025cf53746358fdd321dd9189d6473d8584e1f273f7c",
+      "bytes": 2564
+    }
+  ],
+  "binary": {
+    "file": "certificates.json.gz",
+    "bytes": 587000,
+    "sha256": "52c927baf7f85f1a9c14ce8817382588b4f31e23165715f89e5740a9cf9d49f4",
+    "encoding": "Concatenate cert-00.b64 through cert-16.b64 losslessly and standard base64 decode; gzip JSON input used by verifier."
+  },
+  "summary": {
+    "total16": 735471,
+    "group": 1152,
+    "orbits": 882,
+    "weakCovered": 731412,
+    "residualCovered": 4059,
+    "coreClauses": 3058,
+    "RUPAdditions": 7038,
+    "RUPHints": 278650,
+    "RUPliterals": 828639,
+    "epsilon": "1/400, strict physical R4 coordinate error per label"
+  },
+  "scope": "Fixed 24-cell mother stock (and nonsingular affine images), arbitrary sufficiently small R4 perturbation, all ordinary halfspace 3-caps; all defined stereographic poles of inscribed stocks. No unrestricted H16 result."
+}
