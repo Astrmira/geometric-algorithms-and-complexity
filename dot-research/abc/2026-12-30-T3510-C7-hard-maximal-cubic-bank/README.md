@@ -1,0 +1,1 @@
+All 19 source chunk SHA-256 hashes independently checked; root Python replay reproduced every per-file and aggregate strict gap/DS3 insertion result and 35,272 double-insert exclusions. This is a deliberate finite hard benchmark of 1,000 maximal words, not all DS3 words or a general realization theorem.
