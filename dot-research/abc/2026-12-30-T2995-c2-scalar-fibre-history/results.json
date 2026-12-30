@@ -1,0 +1,70 @@
+{
+  "banks": [
+    {
+      "m": 2,
+      "queries": 4,
+      "labels": 36,
+      "querySize": 10,
+      "shared": 4,
+      "private": 32,
+      "requiredEdges": 4,
+      "pairOverlapMax": 1
+    },
+    {
+      "m": 3,
+      "queries": 6,
+      "labels": 57,
+      "querySize": 11,
+      "shared": 9,
+      "private": 48,
+      "requiredEdges": 9,
+      "pairOverlapMax": 1
+    },
+    {
+      "m": 5,
+      "queries": 10,
+      "labels": 105,
+      "querySize": 13,
+      "shared": 25,
+      "private": 80,
+      "requiredEdges": 25,
+      "pairOverlapMax": 1
+    },
+    {
+      "m": 8,
+      "queries": 16,
+      "labels": 192,
+      "querySize": 16,
+      "shared": 64,
+      "private": 128,
+      "requiredEdges": 64,
+      "pairOverlapMax": 1
+    },
+    {
+      "m": 16,
+      "queries": 32,
+      "labels": 512,
+      "querySize": 24,
+      "shared": 256,
+      "private": 256,
+      "requiredEdges": 256,
+      "pairOverlapMax": 1
+    },
+    {
+      "m": 32,
+      "queries": 64,
+      "labels": 1536,
+      "querySize": 40,
+      "shared": 1024,
+      "private": 512,
+      "requiredEdges": 1024,
+      "pairOverlapMax": 1
+    }
+  ],
+  "powerChecks": 119296,
+  "exactPairWallChecks": 1382,
+  "strictWallGapChecks": 72308,
+  "robustEndpointChecks": 264,
+  "overlapChecks": 2698,
+  "privateSqrtBisectionChecks": 1056
+}
