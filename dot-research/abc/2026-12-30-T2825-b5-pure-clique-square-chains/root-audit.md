@@ -1,0 +1,1 @@
+All seven frozen SHA-256 records verified; main and complete original-bank oracle ran natively, deterministic JSON output exactly matched. Exact ordinary and singleton on feasible pure clique/square path chains, arbitrary complete-block sizes. The general mixed robust+pure higher clique case is not claimed.
