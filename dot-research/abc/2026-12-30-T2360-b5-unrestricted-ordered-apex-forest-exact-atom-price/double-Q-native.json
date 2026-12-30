@@ -1,0 +1,178 @@
+{
+  "mode": "Q",
+  "oracle": "global",
+  "prune": "minimal",
+  "sizes": [
+    0,
+    2,
+    2
+  ],
+  "S": {
+    "banks": 405,
+    "caseBanks": 810,
+    "nodes": 320410,
+    "capPrunes": 2828926,
+    "tracePrunes": 2644104,
+    "exactStocks": 8184,
+    "minimalStocks": 1256,
+    "distinct": 1256,
+    "oracleTests": 1256,
+    "oracleNodes": 23888,
+    "faceInsertions": 19384,
+    "successes": 56,
+    "crossWitnesses": 0,
+    "maxPath": 0
+  },
+  "witness": {
+    "sub": 0,
+    "D": [],
+    "W": [
+      25,
+      5,
+      2,
+      2,
+      18,
+      32,
+      32
+    ],
+    "edges": [
+      [
+        7,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        6,
+        12
+      ]
+    ],
+    "F": [
+      [
+        9,
+        10,
+        0,
+        1
+      ],
+      [
+        6,
+        0,
+        11,
+        12
+      ],
+      [
+        12,
+        5,
+        6
+      ],
+      [
+        11,
+        0,
+        7,
+        8,
+        4
+      ],
+      [
+        4,
+        5,
+        12,
+        11
+      ],
+      [
+        8,
+        3,
+        4
+      ],
+      [
+        8,
+        2,
+        3
+      ],
+      [
+        7,
+        0,
+        10,
+        9,
+        1
+      ],
+      [
+        1,
+        2,
+        8,
+        7
+      ]
+    ]
+  },
+  "complete": true,
+  "Audit": {
+    "stocks": 896,
+    "arrowsAcyclic": 1024,
+    "unmarkedRootChecks": 896,
+    "treeEdges": 10752,
+    "rootBranches": 1920,
+    "descendantIntervals": 2688,
+    "longClipChecks": 1792,
+    "oldXHits": 1664,
+    "oldZHits": 1024,
+    "bothInteriorHits": 0,
+    "longMarks": 1792,
+    "singleLongHits": 0,
+    "singleMarks": 0,
+    "priceChecks": 896,
+    "singletonChecks": 256,
+    "maxP": 2,
+    "unmarkedFirst": 896,
+    "markedFirst": 1024,
+    "twoCycles": 0,
+    "twoCycleUnmarkedCrossings": 0,
+    "maxN": 7,
+    "maxPairs": 3
+  },
+  "witnessSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
