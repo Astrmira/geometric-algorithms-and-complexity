@@ -4,6 +4,9 @@
 
 这一组问题研究大弱网所强迫的结构。分别追踪横距、共同恢复、实坐标以及弯曲条件，区分必要条件与双向刻画。
 
+**母表的七点与重画后的相交。** [2087](../../../notes/2087_a_parent_seven_point_test_after_propagation_from_either_side.md#main) 在任一侧够大时将模型传播回母表，只在最后检验七点。由 [2088](../../../notes/2088_intersecting_strings_for_flags_with_fragmented_rows.md#main) 的平面曲线分隔，[2089](../../../notes/2089_a_logarithmic_gain_for_intersecting_pairs_in_row_paths.md#main) 对分段连路给出 $\Omega((A^3/N^2)\ln m)$ 对不共端点的相交边，$A$ 为选取的旗数，$N$ 为点数，段数须满足该文式 (2)。[2090](../../../notes/2090_sampling_individual_segments_in_two_successive_cuts.md#power) 允许两次切分中的编号分段换标号，由此 [2091](../../../notes/2091_counting_prescribed_projection_ranks_at_both_ends_of_a_flag.md#main) 能按两端指定的名次数估计关联。各结论均保留母表的精度与分离假设。
+
+
 记录中的界和待解问题按当时的假设理解。现行上下界及主幂判据见[第 2 问](../problem-2.md)。
 
 [反设、密度和种子](#part-1) · [实坐标与近似关联](#part-2) · [分块、早期行与局部刚性](#part-3) · [横坐标、斜率和二阶项](#part-4) · [当主幂逼近 3/2](#part-5)

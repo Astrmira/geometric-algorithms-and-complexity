@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	01dda3c05ecc2d383a029588d9d7c283c40bc0fd04d633e708127ae42686bf88	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c324731da484345193874dea6e3e4b49ebf6c6c49b395edd232423bc9901fe5e	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1109,6 +1109,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	01
 2084	笔记	notes/2084_two_choices_of_denominator_in_four_signed_rank_lists.md	三项相乘再除一项，负号切口可以从两端任选	2083,495,2085	-	58a29f28edc44b67ece19da46ef4f9921ae748c348b6884eabf80bef27e2465b	-	-
 2085	笔记	notes/2085_four_projection_packing_for_arbitrary_real_gaps_by_rank_cuts.md	四份投影容许任意实数间距，深度装填至多损失四次对数和四次双对数	2084,2081,496,495,1816,489	-	24cc135df418f476d828fc5069ba3c8e547dc30d4637b9c89dc72eb88f419f22	-	-
 2086	笔记	notes/2086_the_logarithmic_power_of_packing_on_quadratic_four_index_projections.md	四指标投影的深度装填恰有四次对数主项，包括稀疏时刻	2085,496,1774,2022,1794,1778,1791,1816,2084	-	657728dce04e41d3f53b12ed497639ccfc54ef8bd76597ed4c67f80053f38069	-	-
+2087	笔记	notes/2087_a_parent_seven_point_test_after_propagation_from_either_side.md	只在母表检验七点，任一侧达到传播门槛就有三分之一次对数损失	1762,1763,1693,1707,1305,1688,1703	-	4556449dbcd890f40aab1a0d02535ac67c9afe9ea46499afa4c63e6c62dd6f3e	-	-
+2088	笔记	notes/2088_intersecting_strings_for_flags_with_fragmented_rows.md	按关联画任意平面曲线，同一行可断开的次数与相交对数	2087,1304	-	007bac5fb1b00ee6b3426ab3c7daa11e2e8a7044190933b8defcb564021dfaa8	-	-
+2089	笔记	notes/2089_a_logarithmic_gain_for_intersecting_pairs_in_row_paths.md	逐行任意连路，即使拆成短段也需要额外一个对数的相交边对	2088,2087,1707	-	5d1b45d8bb798efa598b35764872d301f2b2677988647588e9d973fa13ed3eff	-	-
+2090	笔记	notes/2090_sampling_individual_segments_in_two_successive_cuts.md	给标号分段后独立抽样，在两次切分中按换段前的数量付费	1302,1305,2087	-	971d9289dbde7f7870f8416b27fd2e41ff273786c4cf626ea9a3f67ef7def5e0	-	-
+2091	笔记	notes/2091_counting_prescribed_projection_ranks_at_both_ends_of_a_flag.md	同一旗两端的投影名次可按组任意指定，代价按指定的名次数计算	2090,2087	-	82e92987b64f519995830f1f6f5e07de232a267a6e7a75003192ca83b8b96c04	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
