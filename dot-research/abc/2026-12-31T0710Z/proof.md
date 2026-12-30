@@ -1,0 +1,41 @@
+# Sharp worst-case eight paid coordinates for circular old vertex cover three
+
+The previous complete finite representative certificate and unlimited-run reconstruction established, for any feasible actual signed disk demand with old vertex cover <=3, an upper bound of eight paid opposite pairs, even when no direct old-old comparison is permitted. See b5-circular-cover-three-unbounded-eight-paid-bound-proof.md. We now give a fully analytic sharp lower bound, and an explicit compact actual eight-pair physical certificate for a specific witness, independent of the global upper computation. Thus the maximal minimum price is exactly 8 in the old-cover-three, prescribed-boundary class with D empty. The old-cover-one and old-cover-two sharp maxima are respectively 1 and 4 (old-cover-two-exact-paid-classification-proof.md). Allowing direct old-old edges can lower individual minimum prices; the universal upper eight holds for every permission set.
+
+## 1. A reusable pair-specific counting lemma with arbitrary other cover labels
+
+Let S be an independent set of old labels, and let a,b be two distinct old labels outside S. A *pair-specific* S old means its entire old demand neighborhood is exactly {a,b}. In a no-direct actual disk realization, any productive private coordinate reached from one of these pair-specific olds has an unambiguous S-oriented literal q: two S sources cannot reach opposite literals of the same coordinate, since that gives a forbidden S-S conflict (or S self reach) by complemented reversal. Its old sink set B(q) is a nonempty subset of {a,b}, because every demand achievable by suffix would also be a demand of that source. Call it *shared for this pair* when B(q) equals {a,b} and it is reached by a pair-specific old.
+
+If there are at least two pair-specific olds in either one of the open arcs between a,b, at least one shared-for-pair private coordinate is required. Choose two such olds c,d in a-to-b order c<d. Their demanded paths d-a and c-b have four alternating endpoints, so must meet at a private coordinate. Both S-source orientations agree. The resulting oriented coordinate reaches both a,b and has no other old sink; it is shared for this pair.
+
+If there are at least two pair-specific olds in EACH open arc, at least two distinct such private coordinates are required. Suppose instead the only shared-for-pair coordinate is z. There are paths from its S-oriented output literal z+ to both bar a and bar b. These paths can share no other private coordinate: any common coordinate on these suffixes is reached by an original pair-specific old through z, has consistent S orientation and reaches a,b, making a second shared-for-pair coordinate. Thus the two physical expanded suffixes form a connected simple a-b crosscut through the actual output pole z+; they never use its matched input pole -z. For any pair-specific old x that reaches z+, truncate its physical incoming prefix just before the final matching traversal, at the actual input pole. This prefix is disjoint from the a-b output crosscut: meeting any other private coordinate of it with opposite literal direction would give an S-S conflict; agreeing directions would give that coordinate a path to z+ and hence both a,b sinks, a second shared-for-pair coordinate. It cannot visit the output pole before the final matching traversal (take a simple literal prefix and use the absence of opposite reach) nor traverse old a/b internally. Therefore if pair-specific roots on both arcs reached z+, their two incoming prefixes would join at the physical input pole and yield a connected network disjoint from the output a-b crosscut, despite their alternating boundary endpoints. Impossible. All pair-specific olds reaching z+ thus lie in at most one arc. The other arc has at least two pair-specific olds that do not reach it, and their required alternating a/b witnesses must then meet a different shared-for-pair coordinate, contradiction.
+
+This proof allows all other old types, anchor-anchor edges, arbitrary hidden comparison depth, and extra coordinates with larger old sink sets. The latter are inaccessible to the pair-specific sources, which is essential. Pair-specific counts for different two-element neighborhoods refer to disjoint physical coordinates since their consistent S-oriented sink sets differ. Likewise a singleton-neighbor S old with unique target a requires at least one coordinate whose S-oriented sink set is exactly {a} because direct comparison is forbidden; singleton target counts for distinct a's and any shared-for-pair counts are disjoint.
+
+## 2. The specific sharp nineteen-old boundary witness
+
+Use anchor labels A=0,B=5,C=10, with NO demands inside the cover. List old terminals in cyclic order by their type (all non-anchor olds are independent S labels, and the displayed type is their exact old neighbor set):
+
+    A, A, A, AB, AB, B, B, B, BC, BC,
+    C, C, C, BC, BC, ABC, ABC, AB, AB.
+
+The first A/B/C at positions 0,5,10 is the corresponding anchor itself; the subsequent A-only/B-only/C-only labels are ordinary S olds, not anchor copies. Equivalently:
+
+    A-only: 1,2
+    AB-specific: 3,4,17,18
+    B-only: 6,7
+    BC-specific: 8,9,13,14
+    C-only: 11,12
+    ABC-full: 15,16.
+
+There are precisely 28 old demand edges, every one incident with A, B or C, so this is a graph of old vertex cover size three. In fact it has three vertex-disjoint singleton-target edges proving minimum cover size >=3.
+
+The three singleton types force three distinct coordinates of S-oriented B sets {A},{B},{C}. The AB-specific olds 3,4 lie on one open arc between A=0 and B=5, while 17,18 lie on the other; by Section1 they force two more distinct coordinates with B={A,B}. Similarly BC-specific olds 8,9 and 13,14 lie on the two opposite arcs between B=5 and C=10, forcing two distinct coordinates with B={B,C}. All these seven coordinates are distinct by the exact singleton/pair-specific sink-set labels.
+
+Finally the two adjacent full olds 15,16 occur on the open arc C=10 toward A=0. Their demanded paths 15-A and 16-C have four alternating endpoints in order C,15,16,A. Actual physical Jordan separation forces a common private coordinate along these two paths. Both S-source orientations agree, so its oriented sink set contains both A and C. None of the seven already required coordinates (whose sink sets are precisely A, B, C, AB or BC) contains both A,C. The new coordinate is an eighth distinct private paid pair. This proves the lower bound for every finite actual realization obeying the no-direct restriction, independently of any search and of comparison depth.
+
+## 3. Explicit actual upper witness and verification
+
+The attached compact stock contains exactly eight paid pairs for this nineteen-old witness, with 29 comparison/contact wires and eight actual matching edges (37 physical edges in total). It is obtained by selective actual signed core restoration and physically doubling the eight independent old representatives of the smaller eleven-old stock with cover anchors 0,3,6 and cyclic gap type lists [A,AB], [B,BC], [C,BC,ABC,AB]. No original direct old-old wire remains. The attached literal edge inventory and actual cyclic rotation lists are complete. A short standalone native verifier checks all old-positive roots against every demanded/forbidden old pair and self reach, verifies every edge incidence and matching pair in the augmented sphere rotation, confirms Euler characteristic 2 and the specified all-old boundary face, and checks all demanded old pairs meet the stated three-cover set. It obtains exactly 19 old terminals, 8 paid pairs, 28 old demands, 37 physical edges and 23 augmented faces. Thus the lower is attained by a real plane disk network, not just an abstract bank graph.
+
+The global arbitrary-size upper bound for all feasible cover-three graphs is separately certified (10,296 cover-marked dihedral kernel representatives plus one independent SCC control, all actual restored/doubled realizations). Combining it with this one explicit witness proves the sharp maximum exactly eight. No assertion is made that identifying a cover-three graph's actual optimal price is as simple as the cover-two full formula.
