@@ -1,0 +1,3 @@
+# Root independent audit
+
+The same v5 main request convention as the prior verified 47 result is used, C index 4(i+j) mod 7. Root independently executed both literal standard-library check.py and stability-check.py on the provided exact integer certificates; full JSON outputs both match. There are 48 true ordinary open balls against all 21 labels (1008 exact comparisons), the one missing (3,6) has a positive rational four-comparison Farkas contradiction, and the complete exact count remains 48 throughout the certified independent coordinate perturbation box of radius 10^-5. This changes the free extremal interval to [48,49], not a global upper 48. Optimizer is discovery only. Continued search for 49.
