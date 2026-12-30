@@ -1,0 +1,1 @@
+Root reviewed full parameter-support necessity, strict score guard and exact robust box coverage; all 12 source hashes and native exact output matched. Two specific new genuine critical 15-site stocks and explicit positive 45D coordinate neighborhoods; no unrestricted H16 conclusion.
