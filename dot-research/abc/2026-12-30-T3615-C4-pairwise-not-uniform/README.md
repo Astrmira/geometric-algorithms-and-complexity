@@ -1,0 +1,1 @@
+Root proof and source hashes verified, exact scalar replay matched. One fixed C∞ positive-curvature body, each geometrically distinct pair finite, number of exposed proper crossings for two copies unbounded. This disproves uniform bound from pairwise finite alone, not linear strong-net theorem under tame assumptions or a strong-net lower.
