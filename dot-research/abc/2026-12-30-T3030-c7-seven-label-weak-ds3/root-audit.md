@@ -1,0 +1,3 @@
+# Root independent replay
+
+The complete independent pair-run enumeration matched all 58,628,671 canonical seven-letter words, the 51,155 maximal keys and SHA d028e5c8a353039147f301eb527e275e40134a984c2e32ea66fa18733d6472e6. The full positive generator ran independently to completion; all integer checks and exact witness stream digest ad74f1c8f243112c83ec93463e9ea8e7656591ecaa4cb071de52c2db9f71997d matched. All 27 positive/negative exception certificates and the lower-alphabet checks also passed. Observed runtime differs, not the result. The seven-letter scope is finite and not the unrestricted envelope problem.
