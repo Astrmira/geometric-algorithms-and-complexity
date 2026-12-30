@@ -1,0 +1,32 @@
+# Large-H limit of the missing-direction mixed-strip transition: an exact torus-phase model
+
+Let M_N(H), H>=1, be the actual mixed periodic strip minimum: all nonhorizontal axial directions require halfwidth one, the horizontal direction alone halfwidth H, with at most N distinct lattice cosets. Fix N. Define C_N by choosing n<=N distinct labels (alpha_i,beta_i) in the real two-dimensional torus, and positive scalars s,T. For a finite list of circle phases let g denote its largest circular gap. Require
+
+    T g(beta_i) <= 2,
+    s g(m beta_i - l alpha_i) <= 2|l| for every primitive integer pair (m,l), l != 0.
+
+Minimize n/(s T). Then lim_(H->infinity) H M_N(H)=C_N, and the minimum is attained. Rational phases approximate its infimum arbitrarily closely, so each rational candidate has a finite residue check for m. Every feasible tuple realizes a genuine mixed cover of density n/(s T H) for every H>=1 by a literal rectangular period. In particular H M_N(H)<=C_N for all H. Prior exact formulas give C_1=1/4 and C_2=3/16. Moreover C_N>=1/(4N), C_3<=1/6, and C_(2p)<=1/(4p) for every prime p. By the standard relative-prime-gap consequence of the prime number theorem, limsup N C_N<=1/2, and liminf>=1/4. The unrestricted N>=3 optimum is open. This is a secondary large-H mixed-strip asymptote, fixed N before H grows, not an interchange with the finite-ellipse growing-budget limit.
+
+## 1. Actual realization
+
+For any feasible phase tuple use rectangle e=(s,0), f=(0,TH), and genuine cosets alpha_i e+beta_i f. They are distinct mod the period and density is n/(s T H). Horizontal projection gap is TH g(beta_i)<=2H. A nonhorizontal primitive v=m e+l f has |v|>=|l|TH and actual phase list m beta_i-l alpha_i. Its row period D/|v|<=s/|l|; the phase constraint makes its physical gap <=2. Non-period directions have dense normal projections by irrational subgroup density. Hence this is an actual mixed cover for all H.
+
+## 2. Compactness lower
+
+Take actual near-minimizing mixed stocks as H_j->infinity, pass to fixed n. Their density is O(1/H_j) by the known one-Bravais construction, so determinant D>=c H_j. If a shortest primitive vector were nonhorizontal its row gap >=D/(n|v|) would be <=2; Gauss area D>=sqrt(3)|v|^2/2 would imply D<=8n^2/sqrt(3), impossible eventually. Choose shortest horizontal e=(s,0), Gauss f=(u,t) with t>0, |u|<=s/2, t>=sqrt(3)s/2. Thus D=st; horizontal gaps give t g(beta_i)<=2H, hence t/H<=2n. The nonhorizontal f gives st<=2n sqrt(t^2+s^2/4). Because D grows and s<=2t/sqrt(3), t->infinity, then s^2(t^2-n^2)<=4n^2 t^2, so limsup s<=2n. D/H bounded below and t/H,s bounded above make s and t/H bounded away from zero. Take a subsequence with s->s_*>0, t/H->T_*>0, coset phases convergent. For any fixed primitive pair (m,l), l!=0, |v|/t->|l|, so its true nonhorizontal row gap inequality passes to s_* g(m beta_i-l alpha_i)<=2|l|; horizontal inequality likewise T_* g(beta_i)<=2. Largest phase gap is continuous (twice maximum nearest circular phase distance), including collisions. Deleting duplicate limit labels only decreases the objective. Thus liminf H M_N(H)>=C_N, with §1 yielding equality. No formal interchange of lattice or angle limits is used.
+
+## 3. Attainment and rational phases
+
+Feasible s,T<=2n from l=1 and horizontal phase gaps >=1/n. Restrict objective <=1/4 via n=1,s=T=2, so s,T bounded below; compact scalar/torus domains and closed intersection of all integer gap constraints give a minimum. Duplicate labels can be deleted. Only 1<=|l|<n need checking (larger |l| automatic).
+
+Rational approximation needs care because naive rounding can alter the orbit over all m. Let G be the compact subgroup closure of integer multiples of beta in T^n, and G_l=lG. The coset r beta+G_l is precisely the closure for m congruent to r mod l. Set M=lcm(1,...,max(1,n-1)). Rational points are dense in beta+G_M. For completeness, the integer character relations k dot beta integer define G: geometric-series averages for characters agree with the subgroup invariant averages; trigonometric-polynomial approximation yields density. Smith normal form on the relation lattice gives, after an integral torus automorphism, a product of finite cyclic groups and full circles. Multiplication by M leaves full circles full, so beta+G_M fixes only rational finite-coordinate components, proving torsion density there.
+
+Choose rational beta' near beta in beta+G_M. Since G_M subset G_l, beta'-beta in G_l and l beta' in G_l. For each relevant l and residue r coprime to l, every m beta' for m congruent r mod l lies in r beta+G_l. The exact original m constraints therefore continue to hold for all new such m, by continuity of gaps on the old orbit closure. Horizontal gap changes continuously, so decrease T slightly. Approximate alpha rationally; the resulting gap change is at most twice |l| times max circular alpha error, independent of m. Decrease s slightly; the finitely many relevant l constraints all hold, higher |l| automatic. Distinct labels remain distinct under sufficiently small perturbations. Thus rational phases approximate the minimum, but no denominator bound or efficient algorithm is claimed.
+
+## 4. Explicit constructions and scope
+
+C_N>=1/(4N) from s,T<=2n. Exact C_1=1/4. Exact C_2=3/16 follows from prior M_2(H), or the direct beta=(0,1/2), alpha=(0,1/4), s=8/3,T=4 feasible tuple and that lower theorem. For n=3 choose beta=(0,1/3,2/3), alpha=(0,1/2,1/2): l=1 gap over m mod3 is 1/2,2/3,2/3, so s=3,T=6, objective 1/6; higher |l| automatic.
+
+For every prime p take n=2p genuine phases (alpha,beta)=(0,j/p) and (j/p,(j+1/2)/p), j=0,...,p-1. Vertical labels are complete 2p-grid, T=4p. For primitive (m,l) the projected increments m/p and (m-l)/p cannot both vanish mod p, since primitive pair not both zero. Thus at least one complete p-grid, gap<=1/p. s=2p meets every nonhorizontal condition and n/(sT)=1/(4p). For all large N choose prime p<=N/2 with p/(N/2)->1 (PNT relative gaps), giving limsup N C_N<=1/2. The lower 1/4 leaves unrestricted large-N coefficient open. This uses two full lines, not the separate sparse supplement from the full-direction strip-budget asymptote.
+
+Replay uses actual rational phase lists, true Euclidean mixed rows and actual reconstructed points. Original exact replay completed exit 0 before cloud transport disappeared; source and log are reconstructed verbatim in the sibling notes.
