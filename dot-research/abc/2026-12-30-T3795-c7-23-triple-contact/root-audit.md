@@ -1,0 +1,2 @@
+# Independent audit
+Reviewed exact cubic triple-contact splitting and simultaneous forest integration; only finite strict samples persist automatically, literal full word independently verified. Native Node integer-only 2×2,530 comparisons and SymPy all-axis exact root isolation matched both 23-label 115-run banks, 645 distinct simple pair roots, 646 cells, 114 switches each, six deletion chains. The 26/27 one-run gaps remain open; deletion chain does not establish physical reverse insertion.
