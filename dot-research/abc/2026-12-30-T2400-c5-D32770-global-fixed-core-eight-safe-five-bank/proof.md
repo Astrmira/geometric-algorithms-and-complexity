@@ -1,0 +1,58 @@
+# D32770: eighth fixed fourteen-site core has a direct complete two-position exclusion
+
+## The theorem
+Let S be the literal integer 16-site seed from the previous relocation analysis (seed.json), and remove original zero-based labels 1 and 15, i.e. deletion mask 32770. Let P be the remaining fourteen distinct sites in their preserved order. For every two distinct new points x,y in ordinary Euclidean three-space, neither in P, the sixteen-site set P∪{x,y} has a safe five (a five-site subset containing no strict exact three-site ball trace), so its strong ball hitting number at threshold three is at most 11.
+
+More specifically, a safe five can always be chosen as one of the two new sites together with one of the following four retained-index four-sets:
+\[
+\{0,2,4,6\},\quad \{0,1,2,6\},\quad\{0,2,4,9\},\quad\{0,2,4,7\}.
+\]
+Thus a compact bank of eight candidate five-sets suffices for the entire two-position space of this particular fixed stock. Each pair may use a different member of the bank. We do not claim a common single five-set.
+
+This is the eighth fixed-core exclusion among the original fourteen potentially relevant retained cores of the literal 13-hole seed: previous masks 8193, 8208, 12288, 49152, 32772, 32769, 32800. Six remain unexcluded. It is **not** a solution of the unrestricted H(16,3)∈{11,12}, nor does nonexclusion of a remaining core establish a physical example.
+
+This proof is notably simpler than the previous fixed-core proofs: after full individual position reasoning, all two-position products are excluded by independent necessary one-position In/Out conditions. No conditioned common-center bounds, direction product subdivision, SAT, or numerical geometry is used for the two-position part.
+
+## 1. Global single-position cover
+A safe five of a restriction stays safe under enlargement, since every exact three-trace on the enlarged stock contained in that five would also be a trace of the restriction. Hence a hypothetical no-safe-five 16-stock must have no safe five in both 15-stock restrictions P∪{x} and P∪{y}.
+
+Use the exact single-insertion elimination formula established in the earlier shared insertion proof. It expresses the necessary no-safe-five condition as a finite conjunction of disjunctions of strict bounded-ball and halfspace literals in the new position. The selected pure-positive bounded-ball clause for retained four-set (2,7,12,13) has 47 literals. Their exact squared endpoints enclose every admissible insertion in the closed root box with lower (-23,-11,-49) and upper (51,70,25), in units 10^9. The deterministic root generator merely selects this enclosure; root verification independently checks the complete pure bounded-ball clause and every coordinate endpoint inequality.
+
+Split the root by longest coordinate midpoint bisections with the fixed coordinate tie breaker. For each terminal direct exclusion box store a particular whole clause whose every strict literal is impossible on the box. The exact direct tree has 4655 nodes, 2036 direct exclusion leaves, and 292 retained closed fine boxes with maximal side width at most 100,000,000. The replay checks the complete binary prefix tree, exact rational endpoints, every direct leaf's literals and retained width, and regenerates the entire fine tree.
+
+The proven strict four-dimensional affine lift of a physical position admits an exact convex outer polytope; all ball/halfspace literals become affine with strict signs. Closed clipping followed by simultaneous strict positivity checks is exact for the lifted relaxation: if each strict literal is individually positive at some weak-polytope vertex, averaging those vertices gives a simultaneous strict witness. An impossible lifted branch is physically impossible. The complete exact LP classification at cap 400 excludes 225 of 292 fine boxes, leaves 65 possible, and leaves two unknown (241,244). Eight independent Cramer active-quadruple tests check the strict feasibility/vertex enumeration, including strictly infeasible branches; four additional controls choose literal branches from actual physical witnesses and compare the entire positive strict branch vertex set against independent Cramer enumeration. A positive LP classification alone is not a claim of physical feasibility.
+
+## 2. Complete near-old exclusions for boxes 241 and 244
+For a distinct new point z near old site p, write z=p+ρu with ρ=||z−p||∞>0 and ||u||∞=1. A strict original ball/halfspace literal has an increment of the form a·(z−p)+b||z−p||². If its initial value is zero and positive at some ρ≤L, it necessarily satisfies the weak inequality a·u+3|b|L≥0. A nonzero negative initial literal is discarded only when exact Lipschitz control guarantees it never becomes positive; uncertain nonzero literals cause conservative removal of their disjunctions. Therefore any possible physical insertion inside the old-point cube must satisfy a finite conjunction of disjunctions of weak affine inequalities on at least one of the six closed unit-infinity-cube maximal-coordinate faces. On each square face, any nonempty conjunction of selected weak halfplanes is a closed convex polygon, segment, or single point containing a vertex given by a pair of independent boundary equations (the square boundaries are included). Exhaustive integer line-intersection and sign checks prove that no direction passes the necessary weak relaxation. This is an exact necessary condition, including ties and lower-dimensional feasible polygons, not directional sampling.
+
+For fine box 241 use p=P[0] and L=10,000,000: the successful local cube certificate examines 30,584 candidate face intersections and 145,598 sign evaluations. The remaining portion of the original box is covered by a complete closed suffix tree of 19 nodes and ten leaves: five direct, four strict-relaxation LP (cap 100), and one wholly contained in that certified local cube. For fine box 244 use p=P[4] and L=30,000,000: 33,692 intersections and 196,444 sign evaluations; its complete 13-node, seven-leaf suffix tree has three direct, three exact LP, and one local leaf. Each stored suffix path has exact reconstructed endpoints; the union of all leaves equals the original closed fine box. Larger attempted cubes were not certified by this weak relaxation; those failed methods are not reported as physical feasible points.
+
+Thus all possible distinct generic new positions belong to the remaining 292−225−2=65 retained closed boxes. There are also actual rational distinct generic fifteen-stock no-safe-five witnesses in each of those 65 boxes, checked by both the exact single-insertion formula and an independently enumerated strict lifted-ball trace catalogue. This verifies the retained boxes are not merely artifacts, but does not say every position in them is feasible.
+
+## 3. All 2145 two-position products excluded without a common-center proof
+The unordered index products of the 65 retained boxes number 65·66/2=2145, allowing equal-box indices. Every pair of distinct physical new positions is covered by at least one such product up to exchanging the new labels; closed geometric overlaps do not cause missing pairs.
+
+For any candidate exact old trace T of size one, two or three, compute its ordinary single-position inclusion and exclusion possibilities by the previously proved exact insertion inventory. For a whole axis box B these are conservative upper sets In(B) and Out(B): a positive bounded-ball literal can be positive only if the minimum exact squared power permits it, a negative literal only if the maximum permits it, and a halfspace literal only if its maximum sign is positive. The extrema are evaluated on the entire closed box, with strict comparison to zero. The two independent positions need not admit the same old ball center in this relaxation, so the resulting triple catalogue is an upper bound on actual exact triples, not a claim of physical realizability.
+
+For a product B_i×B_j, every actual exact three-trace containing no new site must have its old triple T in both Out(B_i) and Out(B_j). A triple containing just the first new site must have its old pair T in In(B_i) and Out(B_j), and the analogous condition holds for the second new site. A triple containing both new sites must have its old singleton in both In sets. These conditions follow by restricting a single true witnessing ball to the old stock and then restricting it to each prospective fifteen-stock separately. They are only necessary; letting the two inclusion/exclusion witnesses use different old centers enlarges the catalogue, so a safe five of the upper catalogue is uniformly safe for every actual pair in the entire box product.
+
+All 2145 products admit such a safe five. The complete independent upper-catalogue search checks 814,482 candidate five-sets and 109,980 exact closed-box literal signs, storing one concrete five for each product. The entire stored atlas uses only these eight five-sets (14 and 15 denote the two new labels):
+| chosen safe five | products |
+|---|---:|
+|0,2,4,6,14|1301|
+|0,1,2,6,15|328|
+|0,2,4,6,15|260|
+|0,2,4,9,14|105|
+|0,2,4,7,14|91|
+|0,1,2,6,14|41|
+|0,2,4,7,15|18|
+|0,2,4,9,15|1|
+
+The chosen-family table thus certifies the stronger four-old-plus-one-new conclusion in the theorem, and the exact ledger is 2145→0. The independent atlas audit checks each of the ten necessary absent triples for all 2145 five-sets (21,450 checks), checks index uniqueness and exhaustively enumerates the entire unordered Cartesian index universe, and tests 20 distinct actual GP two-insertion control pairs with the independent full physical ordinary-ball catalogue (582,400 strict powers and 200 selected-safe-five triple checks). Numerical controls are not used to establish the full product proof.
+
+The direct upper-inventory test is mathematically an intentionally stronger required safe-five condition; if a product had failed it, that would only have meant the independent relaxation was insufficient, not that a physical counterexample existed. Here no such ambiguous product remains.
+
+## 4. Degenerate positions and complete replay
+If a distinct nongeneric augmented stock had no safe five, choose a strict exact ball witness for each of its finitely many five-subsets. Strict site-power margins persist under sufficiently small independent perturbations of x and y. With the fixed old generic stock, generic distinct new positions are dense; the defining finitely many bad determinants are nonidentically-zero polynomials. Hence a nearby generic no-safe-five stock would remain, contradicting the globally exhaustive closed position products above. For the stronger finite bank statement, the same reasoning applies if all eight five-sets had true contained exact triples: eight finitely many strict witnesses persist. This covers distinct degenerate inputs without replacing a point by a generic point within its particular closed box.
+
+Run python unpack.py to restore the exact sources and atlas, then run node global-replay.js in the replay directory. The complete replay recomputes the literal seed restriction, root enclosure, every direct fine leaf, exact LP classifications and independent Cramer controls, both local direction/suffix trees, all 65 actual single-position controls and strict-ball traces, all 2145 exact independent In/Out upper catalogues, the displayed safe-five atlas and actual two-position controls. The prefix-tree and index-partition completeness checks are exact. Shared elimination and lift lemmas are the preceding ordinary-geometry proofs; no general complexity-class algorithm, no new conjecture, and no unrestricted H16 conclusion is implicit.
