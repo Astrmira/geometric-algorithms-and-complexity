@@ -1,0 +1,36 @@
+{
+  "title": "C5 sharp six-label nonlinear metric parameter gap and exact small circuit fitting",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 15577,
+      "sha256": "c9ff15ee7c79fa766b4913e3d59b5c1c2f626f74f428e107e0344c3620363022"
+    },
+    {
+      "name": "input.json",
+      "bytes": 1234,
+      "sha256": "92adcea1411ba9327d183623d396d6073a8c9ee95f50974432c786e78fb1445a"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 5854,
+      "sha256": "a855abc59b4c4ed1f2854a4456a444e64c75dbddb336d26bd616c178bf0b9fe3"
+    },
+    {
+      "name": "gram.py",
+      "bytes": 3887,
+      "sha256": "d334e05692641e615698d86aee94d075f8ec8a96ccd8e4b0fe348238d0221399"
+    },
+    {
+      "name": "replay.txt",
+      "bytes": 1060,
+      "sha256": "63aaba7dd4226f33952275776943c5aacd09484a9fb543e37a0eb08f4e99eebe"
+    },
+    {
+      "name": "replay-2.txt",
+      "bytes": 1060,
+      "sha256": "63aaba7dd4226f33952275776943c5aacd09484a9fb543e37a0eb08f4e99eebe"
+    }
+  ],
+  "replay": "python3 verify.py && python3 gram.py"
+}
