@@ -1,0 +1,115 @@
+{
+  "banks": [
+    {
+      "m": 24,
+      "N": 13824,
+      "queries": 29,
+      "thresholds": [
+        {
+          "s": 8,
+          "r": 512,
+          "block": 1,
+          "coarse": 13824,
+          "shell": 13312,
+          "heavy": 22,
+          "missed": 0
+        },
+        {
+          "s": 16,
+          "r": 4096,
+          "block": 2,
+          "coarse": 1728,
+          "shell": 13824,
+          "heavy": 11,
+          "missed": 0
+        }
+      ]
+    },
+    {
+      "m": 40,
+      "N": 64000,
+      "queries": 30,
+      "thresholds": [
+        {
+          "s": 8,
+          "r": 512,
+          "block": 1,
+          "coarse": 64000,
+          "shell": 50176,
+          "heavy": 26,
+          "missed": 0
+        },
+        {
+          "s": 16,
+          "r": 4096,
+          "block": 2,
+          "coarse": 8000,
+          "shell": 63488,
+          "heavy": 18,
+          "missed": 0
+        },
+        {
+          "s": 24,
+          "r": 13824,
+          "block": 3,
+          "coarse": 2744,
+          "shell": 64000,
+          "heavy": 16,
+          "missed": 0
+        }
+      ]
+    },
+    {
+      "m": 64,
+      "N": 262144,
+      "queries": 31,
+      "thresholds": [
+        {
+          "s": 8,
+          "r": 512,
+          "block": 1,
+          "coarse": 262144,
+          "shell": 151552,
+          "heavy": 25,
+          "missed": 0
+        },
+        {
+          "s": 16,
+          "r": 4096,
+          "block": 2,
+          "coarse": 32768,
+          "shell": 229376,
+          "heavy": 21,
+          "missed": 3
+        },
+        {
+          "s": 24,
+          "r": 13824,
+          "block": 3,
+          "coarse": 10648,
+          "shell": 258048,
+          "heavy": 15,
+          "missed": 0
+        },
+        {
+          "s": 32,
+          "r": 32768,
+          "block": 4,
+          "coarse": 4096,
+          "shell": 262144,
+          "heavy": 11,
+          "missed": 0
+        }
+      ]
+    }
+  ],
+  "physicalSites": 339968,
+  "trueIntegerPowers": 11768153,
+  "heavyQueries": 165,
+  "deepHeavyQueries": 95,
+  "coarseTrueHits": 95,
+  "missedCoarseShellTraces": 3,
+  "boundaryPopulationChecks": 9,
+  "disjointHeavyBalls": 49,
+  "disjointPairChecks": 407
+}
