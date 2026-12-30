@@ -1,0 +1,1 @@
+Root independently reviewed local triple lemma, exterior-angle common margin, simple-root and previous guard interfaces. Original clarification SHA-256 60b1d4192af2a68074e05a48db80675b5116c5d15b5d7b20c1deb6d58dce9850 verified; internal path made relative here. Native exact replay matched. Fixed shape, fixed aspect: constants depend on kappa; no uniform bound at growing kappa.
