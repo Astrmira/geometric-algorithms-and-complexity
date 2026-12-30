@@ -1,0 +1,1 @@
+{let out=[];for(let i=0;i<D.length;i++){let R=lexPhysicalAudit(D[i]);assert(JSON.stringify(R)===JSON.stringify(E[i]),'all exact expected literal controls');out.push({...R,T:R.T.length});}assert(out.at(-1).n===16&&out.at(-1).f5===113&&out.at(-1).f6===0&&out.at(-1).actualPositive===3136,'sharp16 true stock');return out;}
