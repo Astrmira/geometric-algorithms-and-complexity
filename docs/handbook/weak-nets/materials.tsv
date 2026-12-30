@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	364ed9bf7ffe42d24670a266b9e9a43fa4a42d392271611c6a70f19eb8b5112a	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	da6a5a17f7e2160402dc9e699d13f6310690d1638bf740382ee1d32542e283fc	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1125,6 +1125,8 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	36
 2100	笔记	notes/2100_weighted_level_sets_for_eleven_geometric_path_reports.md	按权的大小分档，十一条三步路的几何信息量	2099,2102,2098	-	4ae4f1ef94f48a02414cb1d72c8345bd32bd64d0c88dc072930a688250e3de90	-	-
 2101	笔记	notes/2101_two_spectral_projections_for_sixteen_paths_and_fixed_graphs.md	兼用两种谱投影，几何格号的熵公式到十六条路	1916,1919,2099,2100,2102,2098	-	3160a34302ca6a7bc22f490e36552e40a228696be4f664cda864a13e6f88584f	-	-
 2102	笔记	notes/2102_geometric_reports_on_arbitrary_fixed_stars_with_unequal_precisions.md	固定星形的几何读数与不等精度的恢复门槛	1916,2098,2099,2101,2100	-	7b535e1d856515bcd96a5123112abb5a45a1b5b13c07fb967b8cc67a30b07ac7	-	-
+2103	笔记	notes/2103_weighted_tail_witnesses_for_overlapping_shift_labels.md	不按尾部标签的个数付费的两端交叠估计	1812,1813,2104	-	7a3a56129e141c7f8c965058535c2f91214132681a3e160373f343440e263b09	-	-
+2104	笔记	notes/2104_a_positive_cost_per_common_marker_without_a_designated_column.md	不预先指定特殊列时，每一层共同标记仍有固定成本	1779,1789,1813,2097,2103	-	4106aea91c5b8ace50993e5ba7cc5205e20b533eddbff00293a20247a568dd0f	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1530,4 +1532,5 @@ terminal_parity_and_ordinary_positions.py	复算	experiments/handbook_20261223/t
 four_step_counts_and_geometric_reports.py	复算	experiments/handbook_20261223/four_step_counts_and_geometric_reports.py	2098–2100 四步重数、几何重合及十一条路径的分档	2098,2099,2100	-	3e62548fadc094ddca33df53e0f616dbeeb71d4784bab1ffdc3bd2de315295b5	experiments/handbook_20261223/全量复算.txt#L1741-L1744	7fc823f6ca1dafe6c7c6950b7defb95c9c952371aa94792696a82e2d5990fdf8
 two_projections_for_sixteen_paths.py	复算	experiments/handbook_20261223/two_projections_for_sixteen_paths.py	2101 两端谱矩阵的路径数及十六条路的阈值	2101	four_step_counts_and_geometric_reports.py	849d6b2690f66f17550bcd75847cb0519c7fc77b812d8d377da524a4d5208844	experiments/handbook_20261223/全量复算.txt#L1746-L1748	c790761ac0f0f58feabeeef29bfdeac3e12554b8573ae3821451d5c8b1022625
 fixed_stars_and_unequal_report_precisions.py	复算	experiments/handbook_20261223/fixed_stars_and_unequal_report_precisions.py	2102 删除回退、分块内积、不同末行和不等精度的实阶估计	2102	four_step_counts_and_geometric_reports.py	8582d8041946dac61791f76e565a804e6510e14e8ca942eb9ffa894612626ca9	experiments/handbook_20261223/全量复算.txt#L1750-L1753	54adde7b41f64e1311466c7441f8f607f0adb821ac5fabf8d85dcfb240403444
+weighted_tail_witnesses_and_marker_costs.py	复算	experiments/handbook_20261223/weighted_tail_witnesses_and_marker_costs.py	2103–2104 尾部交叠见证、配对熵差和共同标记的成本区间	2103,2104	critical_rotation_and_support_weights.py	16840696ed2ae2d6dfb0363e34b0b7f1cf5239bd02bb9ce92ed8eb251b42f3d9	experiments/handbook_20261223/全量复算.txt#L1755-L1758	ba22304b6e6cbb133e1e4c67cbc95ffce7b2c3fc371b1eb7f37ee380b6b5bbfd
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
