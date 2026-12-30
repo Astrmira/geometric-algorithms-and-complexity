@@ -1,0 +1,241 @@
+{
+  "kernel": {
+    "chains": 52,
+    "lengths": {
+      "0": 1,
+      "1": 7,
+      "2": 16,
+      "3": 17,
+      "4": 9,
+      "5": 2
+    },
+    "triples": 140608,
+    "stocks": 99840,
+    "pass": 60224,
+    "byN": {
+      "3": 8,
+      "4": 141,
+      "5": 960,
+      "6": 3589,
+      "7": 8442,
+      "8": 13329,
+      "9": 14552,
+      "10": 11055,
+      "11": 5754,
+      "12": 1962,
+      "13": 396,
+      "14": 36
+    },
+    "irreducible": 0,
+    "canon": 0,
+    "examples": []
+  },
+  "core": {
+    "candidates": 10297,
+    "actual": 10297,
+    "failed": 0,
+    "T": 17,
+    "P": 5896,
+    "cores": 5913,
+    "maxCore": 2,
+    "maxPaid": 3,
+    "restored": 5947,
+    "alternating": 17,
+    "twoFull": 0,
+    "arcs": 0,
+    "byN": {
+      "3": {
+        "cand": 4,
+        "actual": 4
+      },
+      "4": {
+        "cand": 28,
+        "actual": 28
+      },
+      "5": {
+        "cand": 173,
+        "actual": 173
+      },
+      "6": {
+        "cand": 625,
+        "actual": 625
+      },
+      "7": {
+        "cand": 1437,
+        "actual": 1437
+      },
+      "8": {
+        "cand": 2272,
+        "actual": 2272
+      },
+      "9": {
+        "cand": 2460,
+        "actual": 2460
+      },
+      "10": {
+        "cand": 1892,
+        "actual": 1892
+      },
+      "11": {
+        "cand": 975,
+        "actual": 975
+      },
+      "12": {
+        "cand": 351,
+        "actual": 351
+      },
+      "13": {
+        "cand": 69,
+        "actual": 69
+      },
+      "14": {
+        "cand": 10,
+        "actual": 10
+      }
+    },
+    "expanded": 10297,
+    "doubledEdges": 255403,
+    "doubledOld": 149137,
+    "maxAll": 8,
+    "hist": {
+      "0": 1,
+      "1": 25,
+      "2": 245,
+      "3": 1116,
+      "4": 2551,
+      "5": 3284,
+      "6": 2280,
+      "7": 738,
+      "8": 57
+    },
+    "maxCopies": 7,
+    "worst": {
+      "n": 14,
+      "K": [
+        0,
+        4,
+        8
+      ],
+      "H": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "q": {
+        "core": 2,
+        "temporary": 2,
+        "copies": 6,
+        "total": 8,
+        "doubledEdges": 45,
+        "doubledOld": 25,
+        "copyS": 3
+      }
+    }
+  },
+  "legacy": {
+    "stocks": 0,
+    "productiveStocks": 0,
+    "physicalSegmentPairs": 0,
+    "initialPairs": 0,
+    "oldDemands": 0,
+    "matchedContractions": 13659,
+    "sccContractions": 34,
+    "equalContractions": 7712,
+    "starContractions": 0,
+    "redundantDeletes": 11366,
+    "productivityDeletes": 0,
+    "parallelDeletes": 11024,
+    "loopDeletes": 17,
+    "oldReachChecks": 50003,
+    "survivingCoreComponents": 5385,
+    "coreVertices": 5913,
+    "coreEdges": 26998,
+    "triangleFaces": 0,
+    "otherFaces": 5913,
+    "faceDartChecks": 53996,
+    "faceIdentityChecks": 5385,
+    "directedPaths": 30310,
+    "hiddenVisits": 30310,
+    "restoredPairs": 5947,
+    "restoredReachChecks": 10297,
+    "rotationChecks": 5385,
+    "boundaryChecks": 10297,
+    "fullCopyReachChecks": 10297,
+    "fullCopyRotationChecks": 10297,
+    "fullCopyBoundaryChecks": 10297,
+    "directResidualEdges": 75600
+  }
+}
