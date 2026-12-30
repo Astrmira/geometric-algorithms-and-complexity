@@ -1,0 +1,61 @@
+{
+  "banks": [
+    {
+      "type": "abstract-noisy",
+      "bits": 4,
+      "n": 20
+    },
+    {
+      "type": "abstract-noisy",
+      "bits": 20,
+      "n": 20
+    },
+    {
+      "type": "abstract-noisy",
+      "bits": 80,
+      "n": 20
+    },
+    {
+      "type": "abstract-noisy",
+      "bits": 200,
+      "n": 20
+    },
+    {
+      "type": "actual-sparse-quartic",
+      "bits": 12,
+      "sbits": 30,
+      "n": 8,
+      "allPairs": 28
+    },
+    {
+      "type": "actual-sparse-quartic",
+      "bits": 24,
+      "sbits": 60,
+      "n": 12,
+      "allPairs": 66
+    },
+    {
+      "type": "actual-sparse-quartic",
+      "bits": 40,
+      "sbits": 100,
+      "n": 16,
+      "allPairs": 120
+    }
+  ],
+  "shortClique": 111,
+  "conflictClique": 309,
+  "independentPairs": 101422,
+  "crossings": 108,
+  "gapBounds": 216,
+  "lambdaBounds": 108,
+  "sameColor": 4,
+  "actualSpaces": 3,
+  "actualSphere": 36,
+  "actualGram": 36,
+  "actualGraph": 72,
+  "actualSpacing": 33,
+  "actualPairs": 214,
+  "actualSigns": 2936,
+  "actualCrossings": 27,
+  "shallowExpected": 12
+}
