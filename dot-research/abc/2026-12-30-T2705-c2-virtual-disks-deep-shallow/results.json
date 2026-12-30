@@ -1,0 +1,49 @@
+{
+  "models": [
+    {
+      "name": "two-sided nonplanar",
+      "N": 15,
+      "queries": 5
+    },
+    {
+      "name": "one-sided nonplanar",
+      "N": 15,
+      "queries": 5
+    },
+    {
+      "name": "displaced virtual shallow actual deep",
+      "N": 16,
+      "queries": 8,
+      "centerScale": "2^120"
+    },
+    {
+      "name": "outside virtual deficit counterexample",
+      "N": 13,
+      "queries": 2
+    },
+    {
+      "name": "one-sided only, exceeds C=1 curvature compatibility",
+      "N": 11,
+      "queries": 1,
+      "centerScale": "2^80"
+    }
+  ],
+  "physicalQueries": 21,
+  "physicalPowerChecks": 315,
+  "virtualNearContactChecks": 18,
+  "curvatureCompatibilityChecks": 18,
+  "oneSidedChecks": 13,
+  "normalProjectionChecks": 18,
+  "virtualSignedMarginChecks": 18,
+  "nestingChecks": 24,
+  "hugeRadiusVirtualNestings": 6,
+  "distinctEqualSizeTraces": 4,
+  "graphCodeChecks": 17,
+  "virtualGraphOffsetChecks": 4,
+  "actualDeepCaptured": 4,
+  "halfspaceSubsetChecks": 64,
+  "shallowCurvatureProxyChecks": 4,
+  "negativeOutsideCondition": 1,
+  "nonplanarDeterminants": 2,
+  "oneSidedBeyondCurvatureCompatibility": 1
+}
