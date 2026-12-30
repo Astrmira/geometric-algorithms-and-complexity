@@ -1,0 +1,1 @@
+Independent root exact replays of both banks matched. Three-local side equations characterize geometric crossing orders, then full signed propagation is still required. No efficient search or B2 claim.
