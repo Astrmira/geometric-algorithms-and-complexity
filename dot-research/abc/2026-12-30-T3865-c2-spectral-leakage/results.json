@@ -1,0 +1,78 @@
+{
+  "banks": [
+    {
+      "type": "quartic-leakage",
+      "l": 4,
+      "P": 12,
+      "N": 12,
+      "leakageOverLongSpreadApprox": 0.056722122
+    },
+    {
+      "type": "quartic-leakage",
+      "l": 8,
+      "P": 24,
+      "N": 12,
+      "leakageOverLongSpreadApprox": 0.056438497
+    },
+    {
+      "type": "quartic-leakage",
+      "l": 12,
+      "P": 40,
+      "N": 12,
+      "leakageOverLongSpreadApprox": 0.056437394
+    },
+    {
+      "type": "quartic-leakage",
+      "l": 16,
+      "P": 60,
+      "N": 12,
+      "leakageOverLongSpreadApprox": 0.056437389
+    },
+    {
+      "type": "regular-leakage",
+      "l": 4,
+      "P": 12,
+      "N": 12,
+      "leakageOverRhoApprox": 0.009651568
+    },
+    {
+      "type": "regular-leakage",
+      "l": 12,
+      "P": 40,
+      "N": 12,
+      "leakageOverRhoApprox": 0.000038146
+    },
+    {
+      "type": "regular-leakage",
+      "l": 20,
+      "P": 72,
+      "N": 12,
+      "leakageOverRhoApprox": 1.49e-7
+    },
+    {
+      "type": "partition",
+      "B": 2,
+      "cost": "5/512",
+      "leakage": "5/128"
+    },
+    {
+      "type": "partition",
+      "B": 8,
+      "cost": "5/2097152",
+      "leakage": "5/524288"
+    },
+    {
+      "type": "partition",
+      "B": 20,
+      "cost": "5/35184372088832",
+      "leakage": "5/8796093022208"
+    }
+  ],
+  "actualSpaces": 7,
+  "actualSphere": 84,
+  "actualGram": 84,
+  "spacing": 44,
+  "leakageIdentities": 68,
+  "commutatorIdentities": 45,
+  "partition": 3
+}
