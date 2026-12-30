@@ -1,0 +1,12 @@
+unpruned exact active-state period True states 11 period steps 5 6 max alpha 18 21 vector (-1, 0, -1, 0, 0, -1, 0, -1, -1, 0, 0)
+unpruned exact active-state period False states 13 period steps 4 5 max alpha 23 28 vector (-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+explicit word graph True repetitions 1 labels 16 cross edges 27 path edges 11 alpha 6
+explicit word graph True repetitions 2 labels 27 cross edges 49 path edges 22 alpha 9
+explicit word graph False repetitions 1 labels 23 cross edges 37 path edges 18 alpha 8
+explicit word graph False repetitions 2 labels 41 cross edges 70 path edges 36 alpha 13
+real word cylinder q 5 p 1 events 22 labels 27 axis 2 cross 49 same-row adjacent 22
+real word cylinder q 5 p 2 events 11 labels 16 axis 1000000000001/1000000000000 cross 27 same-row adjacent 11
+real word cylinder q 6 p 1 events 18 labels 23 axis 3 cross 37 same-row adjacent 18
+real word cylinder q 7 p 2 events 18 labels 23 axis 2 cross 37 same-row adjacent 18
+actual rational-circle word banks 4 true strict cross ellipses 150 same-row ellipses 69 physical signs 5055
+PASS finite sweep words physical realization and exact unpruned periodic independence certificate
