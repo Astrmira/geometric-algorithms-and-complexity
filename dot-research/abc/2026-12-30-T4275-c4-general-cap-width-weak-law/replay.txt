@@ -1,0 +1,6 @@
+cap mode sqrt at a=2^40 min cap g 1/1048576 inverse 1048576
+cap mode log at a=2^40 min cap g 1/40 inverse 40
+cap mode log2 at a=2^40 min cap g 1/1600 inverse 1600
+cap mode mixed at a=2^40 min cap g 1/549755813888 inverse 549755813888
+actual rational convex cap-profile banks 20 exact triangle centroid erosion checks 960 true mesh point strict hits 480 radial cap aperture controls 480
+PASS general planar cap-width pure weak law, including non-power infinite-profile examples
