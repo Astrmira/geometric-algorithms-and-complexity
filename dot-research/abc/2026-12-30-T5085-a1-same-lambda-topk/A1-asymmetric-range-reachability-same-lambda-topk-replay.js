@@ -1,0 +1,60 @@
+'use strict';const result=(()=>{
+let stats={asserts:0,fmCalls:0,fmRows:0,stocks:0,actualSourceTraces:0,sourceRows:0,trueQueries:0,sinkChecks:0,endpointPairs:0,asymRadiusMembership:0,reachChecks:0,seedSearches:0,trueTies:0,bestFirstPops:0,rankChecks:0,prefixCacheChecks:0,nonmonotonePops:0,nonexactSeeds:0,sharpBanks:0,strictBelowFailures:0,sharpTop2:0,siteOnlyChecks:0,nonEuclidBanks:0,tieConverseChecks:0};const assert=(x,m)=>{stats.asserts++;if(!x)throw Error(m||"assert")},abs=x=>x<0n?-x:x,gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){let r=a%b;a=b;b=r}return a},R=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);assert(d!==0n);if(d<0n){n=-n;d=-d}let g=gcd(n,d);return [n/g,d/g]},add=(a,b)=>R(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>R(a[0]*b[0],a[1]*b[1]),div=(a,b)=>R(a[0]*b[1],a[1]*b[0]),sgn=a=>a[0]<0n?-1:a[0]>0n?1:0,cmp=(a,b)=>sgn(sub(a,b)),zero=R(0),one=R(1),two=R(2),V=(x,y)=>[R(x),R(y)],va=(a,b)=>a.map((x,i)=>add(x,b[i])),vs=(a,b)=>a.map((x,i)=>sub(x,b[i])),scale=(a,s)=>a.map(x=>mul(x,s)),dot=(a,b)=>add(mul(a[0],b[0]),mul(a[1],b[1])),norm=a=>dot(a,a),d2=(p,q)=>norm(vs(p,q)),cr=(a,b)=>sub(mul(a[0],b[1]),mul(a[1],b[0])),ori=(a,b,c)=>sgn(cr(vs(b,a),vs(c,a))),ser=a=>a.map(String),coord=p=>p.map(a=>a.map(String)),keyP=p=>p.map(a=>a.join("/")).join(",");
+
+const D=(a,b)=>a.reduce((s,x,i)=>add(s,mul(x,b[i])),zero),N=a=>D(a,a),zeroVec=d=>Array.from({length:d},()=>zero),sum=V=>V.reduce(add,zero),range=n=>Array.from({length:n},(_,i)=>i);
+function solveR(A,b){let n=A.length,M=A.map((v,i)=>[...v,b[i]]);for(let k=0;k<n;k++){let j=k;while(j<n&&!sgn(M[j][k]))j++;if(j===n)return null;[M[k],M[j]]=[M[j],M[k]];let f=M[k][k];M[k]=M[k].map(x=>div(x,f));for(let j=0;j<n;j++)if(j!==k){let g=M[j][k];if(sgn(g))M[j]=M[j].map((x,i)=>sub(x,mul(g,M[k][i])))}}return M.map(x=>x[n])}
+
+function combinations(n,k){let L=[];function f(A,j){if(A.length===k){L.push(A);return}for(let i=j;i<=n-k+A.length;i++)f([...A,i],i+1)}f([],0);return L}
+function rectangular(A,b){let n=A[0].length,m=A.length,M=A.map((v,i)=>[...v,b[i]]);for(let k=0;k<n;k++){let j=k;while(j<m&&!sgn(M[j][k]))j++;if(j===m)return null;[M[k],M[j]]=[M[j],M[k]];let f=M[k][k];M[k]=M[k].map(x=>div(x,f));for(let j=0;j<m;j++)if(j!==k){let g=M[j][k];if(sgn(g))M[j]=M[j].map((x,i)=>sub(x,mul(g,M[k][i])))}}for(let j=n;j<m;j++)if(sgn(M[j][n]))return null;return range(n).map(i=>M[i][n])}
+function canonical(a,b,s){let P=[...a,b],l=P.reduce((s,x)=>s*x[1]/gcd(s,x[1]),1n),v=P.map(x=>x[0]*(l/x[1])),g=v.reduce((s,x)=>gcd(s,x),0n);if(g===0n)g=1n;let c=v.map(x=>x/g);return {a:c.slice(0,-1).map(x=>R(x)),b:R(c.at(-1)),s,key:c.join(',')}}
+function fm(A,d){stats.fmCalls++;function rec(A,d){stats.fmRows+=A.length;if(d===0)return A.every(R=>sgn(R.b)>0||!R.s&&!sgn(R.b))?[]:null;let P=A.filter(r=>sgn(r.a[d-1])>0),N=A.filter(r=>sgn(r.a[d-1])<0),Z=A.filter(r=>!sgn(r.a[d-1])).map(r=>canonical(r.a.slice(0,-1),r.b,r.s)),L=[];
+for(let p of P)for(let n of N){let a=p.a.slice(0,-1).map((x,i)=>add(mul(neg(n.a[d-1]),x),mul(p.a[d-1],n.a[i]))),b=add(mul(neg(n.a[d-1]),p.b),mul(p.a[d-1],n.b));L.push(canonical(a,b,p.s||n.s))}
+let map=new Map();for(let r of [...Z,...L]){let t=map.get(r.key);if(!t||r.s&&!t.s)map.set(r.key,r)}let x=rec([...map.values()],d-1);if(x===null)return null;let lo=null,hi=null,sl=false,sh=false;for(let r of A){let a=r.a[d-1],b=sub(r.b,D(r.a.slice(0,-1),x));if(!sgn(a)){if(sgn(b)<0||!sgn(b)&&r.s)return null;continue}let q=div(b,a);if(sgn(a)>0){if(hi===null||cmp(q,hi)<0){hi=q;sh=r.s}else if(!cmp(q,hi))sh=sh||r.s}else{if(lo===null||cmp(q,lo)>0){lo=q;sl=r.s}else if(!cmp(q,lo))sl=sl||r.s}}
+let y=zero;if(lo!==null&&hi!==null){if(cmp(lo,hi)>0||!cmp(lo,hi)&&(sl||sh))return null;y=div(add(lo,hi),two)}else if(lo!==null)y=add(lo,one);else if(hi!==null)y=sub(hi,one);let v=[...x,y];assert(A.every(r=>cmp(D(r.a,v),r.b)<0||!r.s&&!cmp(D(r.a,v),r.b)),'exact FM reconstruction satisfies every original inequality');return v}return rec(A.map(r=>canonical(r.a,r.b,r.s)),d)}
+
+const sq=x=>mul(x,x),absR=x=>sgn(x)<0?neg(x):x,maxR=A=>A.reduce((a,b)=>cmp(a,b)>=0?a:b),minR=A=>A.reduce((a,b)=>cmp(a,b)<=0?a:b),met=(p,q,type)=>{let v=vs(p,q);if(type==='euclid')return N(v);if(type==='l1')return sq(sum(v.map(absR)));if(type==='linf')return sq(maxR(v.map(absR)));throw Error(type)},lambda2=l=>sq(l);
+let banks=[],sharp=[],counter=[];
+function localGraph(P){let n=P.length,d=P[0].length,G=[];for(let i=0;i<n;i++){let I=range(n).filter(j=>i!==j),m=I.length,u=I.map(j=>vs(P[j],P[i])),L=[];for(let s=1;s<(1<<m);s++){let q=fm(u.map((p,j)=>({a:scale(p,R(s&(1<<j)?-2:2)),b:mul(N(p),R(s&(1<<j)?-1:1)),s:true})),d);if(q!==null){L.push(s);stats.actualSourceTraces++}}
+let best=m+1,ans=0;for(let s=1;s<(1<<m);s++)if(pop(s)<best&&L.every(z=>s&z)){best=pop(s);ans=s}assert(ans);G.push(I.filter((j,k)=>ans&(1<<k)));stats.sourceRows++}return G}
+const pop=m=>{let n=0;while(m){m&=m-1;n++}return n};
+function radiusContains(Y,A,B,lambda){if(cmp(Y,A)<=0)return true;let u=div(sub(lambda,one),add(lambda,one)),v=div(mul(two,lambda),add(lambda,one)),z=sub(Y,add(mul(sq(u),A),mul(sq(v),B)));return sgn(z)<=0||cmp(sq(z),mul(R(4),mul(sq(u),mul(sq(v),mul(A,B)))))<=0}
+function reachable(G,I,p){let seen=new Set([p]),Q=[p];assert(I.has(p),'true source in induced radius');while(Q.length){let i=Q.pop();for(let j of G[i])if(I.has(j)&&!seen.has(j)){seen.add(j);Q.push(j)}}return seen}
+function verifyQuery(P,G,q,lambda,type,allSeeds=true){let n=P.length,A=P.map(p=>met(p,q,type)),ord=range(n).sort((i,j)=>cmp(A[i],A[j])||i-j),opt=A[ord[0]],b=Math.max(...G.map(g=>g.length)),L2=lambda2(lambda),graphAsym=G.some((v,i)=>v.some(j=>!G[j].includes(i)));
+stats.trueQueries++;if(new Set(A.map(a=>a.join('/'))).size<n)stats.trueTies++;
+for(let i=0;i<n;i++){if(G[i].every(j=>cmp(A[j],A[i])>=0))assert(cmp(A[i],mul(L2,opt))<=0,'actual lambda sink at physical query');stats.sinkChecks++}
+for(let p=0;p<n;p++)for(let s=0;s<n;s++){let I=new Set(range(n).filter(y=>{stats.asymRadiusMembership++;return radiusContains(A[y],A[p],A[s],lambda)}));assert(I.has(p)&&I.has(s)&&reachable(G,I,p).has(s),'every ordered physical endpoint in exact asymmetric expanded radius');stats.endpointPairs++}
+let checks=[];for(let seed of range(n).filter(i=>cmp(A[i],mul(L2,opt))<=0)){if(!allSeeds&&seed!==ord[0])continue;
+let heap=new Set([seed]),seen=new Set([seed]),output=[],cache=new Set([seed]),maxPrefix=0,dec=0;
+while(output.length<n){assert(heap.size,'nonempty directed frontier');let v=[...heap].reduce((i,j)=>cmp(A[i],A[j])<0||(!cmp(A[i],A[j])&&i<j)?i:j),k=output.length+1;heap.delete(v);if(output.length&&cmp(A[v],A[output.at(-1)])<0){stats.nonmonotonePops++;dec++}output.push(v);
+assert(cmp(A[v],mul(L2,A[ord[k-1]]))<=0,'exact same lambda rank factor at every pop');assert(radiusContains(A[v],A[seed],A[ord[k-1]],lambda),'sharper endpoint-sensitive pop radius');let sorted=output.slice().sort((i,j)=>cmp(A[i],A[j])||i-j);for(let j=0;j<k;j++)assert(cmp(A[sorted[j]],mul(L2,A[ord[j]]))<=0,'every returned sorted rank factor');stats.rankChecks+=k;
+for(let j of G[v]){cache.add(j);if(!seen.has(j)){seen.add(j);heap.add(j)}}assert(cache.size<=Math.min(n,1+k*b)&&seen.size===cache.size,'actual new distance evaluations plus preknown seed');stats.prefixCacheChecks++;maxPrefix=Math.max(maxPrefix,cache.size);stats.bestFirstPops++;
+let I=new Set(range(n).filter(i=>cmp(A[i],mul(L2,A[ord[k-1]]))<=0)),reached=reachable(G,I,seed);assert(ord.slice(0,k).every(i=>reached.has(i)),'all true top-k reachable within lambda radius (incl actual ties)');stats.reachChecks++}
+assert(new Set(output).size===n);if(cmp(A[seed],opt)>0)stats.nonexactSeeds++;stats.seedSearches++;checks.push({seed,output,dec,maxPrefix})}
+return checks}
+for(let [name,raw,l,kind,custom] of [
+['physical-2D',[[0,0],[1,0],[2,0],[0,1],[0,2],[2,2]],R(5,4),'euclid',null],
+['physical-3D',[[0,0,0],[1,0,0],[0,2,0],[0,0,3],[2,3,1],[-2,-1,6]],R(3,2),'euclid',null],
+['square-nonspanner',[[-1,-1],[1,-1],[1,1],[-1,1]],R(5,4),'euclid',[[1,3],[0,2],[1,3],[0,2]]],
+['exact-square',[[-1,-1],[1,-1],[1,1],[-1,1]],one,'euclid',[[1,3],[0,2],[1,3],[0,2]]],
+['physical-4D',[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1],[-1,-1,-1,-1],[1,1,0,0]],R(4,3),'euclid',null]
+]){let P=raw.map(p=>p.map(x=>R(x))),n=P.length,d=P[0].length,G=custom||localGraph(P),qs=[...P,...range(n).flatMap(i=>range(i).map(j=>scale(va(P[i],P[j]),R(1,2)))),...range(12).map(i=>range(d).map(h=>R(((i*(13+h*5)+h*11)%17)-8,2)))],records=[];
+for(let q of qs)records.push({q:coord(q),results:verifyQuery(P,G,q,l,kind)});
+if(name==='square-nonspanner'){assert(cmp(R(16),mul(sq(l),R(8)))>0,'true square diagonal path is not lambda-spanner');let q=[one,R(-1,10)],A=P.map(p=>met(p,q,'euclid')),F=1;assert(G[0].every(j=>j===F||cmp(A[j],A[0])>=0)&&cmp(A[0],mul(sq(l),A[2]))>0,'actual deletion-robust failure on same ordinary sink graph')}
+banks.push({name,P:raw,lambda:ser(l),G,records});stats.stocks++}
+for(let type of ['l1','linf']){let P=[];for(let x=-2;x<=2;x+=2)for(let y=-2;y<=2;y+=2)P.push([R(x),R(y)]);let G=range(P.length).map(i=>range(P.length).filter(j=>i!==j&&(type==='l1'?cmp(met(P[i],P[j],'l1'),R(4))<=0:cmp(met(P[i],P[j],'linf'),R(4))<=0))),qs=[...P,...range(15).map(i=>[R((i*13)%15-7,2),R((i*7)%11-5,2)])],records=[];
+for(let q of qs)records.push({q:coord(q),results:verifyQuery(P,G,q,R(3,2),type)});
+banks.push({name:'length-'+type,P:P.map(coord),lambda:ser(R(3,2)),G,records});stats.nonEuclidBanks++}
+for(let lambda of [R(5,4),R(3,2),R(2),R(5)])for(let [a0,b0] of [[R(0),R(1)],[R(1),R(1)],[R(1,2),R(2)],[R(6,5),R(1)]]){
+let a=a0,b=b0;if(cmp(mul(lambda,b),a)<=0)continue;let y=div(add(mul(sub(lambda,one),a),mul(mul(two,lambda),b)),add(lambda,one)),P=[[neg(a),zero],[b,zero],[y,zero]],G=[[2],[0,2],[0,1]],q=[zero,zero];assert(cmp(y,maxR([a,b]))>0,'sharp detour lies strictly farther');let rr=div(add(y,maxR([a,b])),two),W=new Set(range(3).filter(i=>cmp(met(P[i],q,'euclid'),sq(rr))<=0));assert(!reachable(G,W,0).has(1),'actual below exact asymmetric threshold fails');stats.strictBelowFailures++;
+for(let x=-16;x<=24;x++){let q=[R(x,4),R(x%3,3)];let A=P.map(p=>met(p,q,'euclid')),opt=minR(A);for(let i=0;i<3;i++)if(G[i].every(j=>cmp(A[j],A[i])>=0))assert(cmp(A[i],mul(sq(lambda),opt))<=0,'actual sharp lambda graph real query controls')}
+let qlist=[q,...P,[div(sub(y,a),two),zero],[R(1,3),R(2,3)]];let records=qlist.map(q=>({q:coord(q),results:verifyQuery(P,G,q,lambda,'euclid')}));
+if(cmp(a,b)<=0){let v=records[0].results.find(z=>z.seed===0);assert(v&&v.output[1]===2&&v.output[2]===1,'exact nearest seed true second pop at sharp threshold');stats.sharpTop2++}
+assert(G[0].filter(j=>j!==2).length===0&&cmp(met(P[0],P[1],'euclid'),zero)>0,'deleting actual detour destroys local lambda sink');stats.sharpBanks++;sharp.push({lambda:ser(lambda),a:ser(a),b:ser(b),y:ser(y),G,lowerRadius:ser(rr),records})}
+let P=[[zero],[one],[R(19,10)]],G=[[2],[0,2],[0,1]];for(let q of P)for(let i=0;i<3;i++)if(G[i].every(j=>cmp(met(P[j],q,'euclid'),met(P[i],q,'euclid'))>=0)){assert(!cmp(met(P[i],q,'euclid'),zero),'strict exact sinks at every SITE-only query');stats.siteOnlyChecks++}
+let reached=reachable(G,new Set([0,1]),0);assert(!reached.has(1));let q=[R(3,4)];assert(cmp(met(P[2],q,'euclid'),met(P[0],q,'euclid'))>0&&cmp(met(P[1],q,'euclid'),met(P[0],q,'euclid'))<0,'external point violates site-only graph promise');
+counter.push({P:P.map(coord),G,siteOnlyReached:[...reached],externalViolation:coord(q)});
+
+let TP=[[one,zero],[R(-1),zero],[zero,zero]],TG=[[1],[0,2],[0,1]],l=R(2),q0=[zero,zero],qp=[R(1,10),zero],A0=TP.map(p=>met(p,q0,'euclid')),AP=TP.map(p=>met(p,qp,'euclid'));assert(!cmp(A0[0],A0[1])&&cmp(A0[0],mul(sq(l),A0[2]))>0&&reachable(TG,new Set([0,1,2]),0).has(2),'tie may permit path at a strict bad sink');stats.tieConverseChecks++;
+assert(cmp(AP[1],AP[0])>0&&cmp(AP[0],mul(sq(l),AP[2]))>0&&!reachable(TG,new Set([0,2]),0).has(2),'actual movement toward source breaks every tie and reachability');stats.tieConverseChecks++;
+counter.push({kind:'tie-converse',P:TP.map(coord),G:TG,lambda:ser(l),q:coord(q0),perturbed:coord(qp)});return {stats,banks,sharp,counter};
+})();console.log(JSON.stringify(result));
