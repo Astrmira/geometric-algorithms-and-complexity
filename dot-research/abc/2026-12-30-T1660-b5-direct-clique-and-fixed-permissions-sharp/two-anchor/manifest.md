@@ -1,0 +1,5 @@
+# Native supplementary replay
+
+Source b5-circular-clique-two-anchor-refinement-replay.js, 15395 UTF-8 bytes, SHA-256 cd9c401a8236629af558202057e7266dcab3d37eaca7e4e4097d8c347cc5cb1d. Node.js standard library, standalone. Native exit 0, real 7.511 s (user 7.530 s, sys 0.195 s). Result b5-circular-clique-two-anchor-refinement-native.json.
+
+Retains the prior independently replayed actual-rotation, exact signed trace and chamber controls, with new assertions that every two-anchor group is exactly its anchors, plus 11 explicit sharp physical chain-branch constructions with one-anchor side 2 through 12 old roots. Across the replay: all 23 overloaded trees satisfy the two-anchor exactness; 67 nonanchor olds are verified to belong to the one-anchor chamber, 70 actual chambers inspected; all 13 planted graphs validate actual geometry. Maximum genuine planted clique has 14 old roots on 13 paid pairs. The original t=1..64 lower controls are repeated. The analytic proof is not inferred from the finite controls.
