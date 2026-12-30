@@ -1,0 +1,5 @@
+
+const A=liftedSigns(input.P,input.M),B=flipTraceBank(A),gp=gpIncidence(A),base=B.F5.filter((_,i)=>!B.cov[i]);assert(Array.from(A.signs).map(x=>x>0?'+':'-').join('')===signs,'physical lifted signs');let first=[],second=[];for(let H of base){let a=minimalHoleCertificates(A,{},H,12,{B,...gp}),b=lockedHoleCertificates(A,{},H,12,{B,...gp});assert(JSON.stringify(a.cert)===JSON.stringify(b.cert),'both complete certificate lists');first.push(a);second.push(b);}
+let combined=combineHoleCertificates(first,12),combinations=0,minUnion=Infinity,maxDestroyed=0,feasibleSubsets={};function full(i,X){if(i===first.length){combinations++;minUnion=Math.min(minUnion,X.size);return;}for(let C of first[i].cert)full(i+1,new Set([...X,...C]));}full(0,new Set);
+for(let m=1;m<128;m++){let L=first.filter((_,i)=>m>>i&1),ok=false;function rec(i,X){if(ok||X.size>12)return;if(i===L.length){ok=true;maxDestroyed=Math.max(maxDestroyed,L.length);return;}for(let C of L[i].cert)rec(i+1,new Set([...X,...C]));}rec(0,new Set);if(ok)feasibleSubsets[L.length]=(feasibleSubsets[L.length]||0)+1;}
+return {first,second,combined,unionAll:{combinations,minUnion,maxDestroyed,feasibleSubsets}};
