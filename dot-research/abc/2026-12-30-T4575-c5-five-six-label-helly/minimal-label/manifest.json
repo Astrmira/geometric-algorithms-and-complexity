@@ -1,0 +1,113 @@
+{
+  "title": "Six physical label bound for radial four-row certificates and all main-seven ordinary/two-sided minimal supports",
+  "rows": [
+    {
+      "alias": "proof.md",
+      "sha256": "43113e927edcebc100e4f3e0e35a32780cfcae696aeb70825ed5c7aa7643bf62",
+      "bytes": 8540
+    },
+    {
+      "alias": "util.js",
+      "sha256": "17ef34e76f981f20eefc355b198549ecdfe2c8af882ad1ce9620b85af3570586",
+      "bytes": 1039
+    },
+    {
+      "alias": "det.js",
+      "sha256": "3b26c6cf83258e864257860023181ff04ad52a4bd199349692817f890aaf3fee",
+      "bytes": 397
+    },
+    {
+      "alias": "cones.js",
+      "sha256": "101b2bc9fd8499c31bec01df6429d2d6463ea4f56ddfa5cd8375185710ff60c2",
+      "bytes": 635
+    },
+    {
+      "alias": "spheres.js",
+      "sha256": "cfe55ce43117f950755a16040ed4e367f59ad32717566b52d0cd49dce991fb91",
+      "bytes": 1357
+    },
+    {
+      "alias": "general.js",
+      "sha256": "50a439e4f61337cdce0279bd165a881426e4d28f425a54fd655c73dfca506906",
+      "bytes": 6155
+    },
+    {
+      "alias": "circumcenter.js",
+      "sha256": "f87f98ba4a526d70bf99cba0132e69875afd92c8c111d3d20cf6474483eae9e3",
+      "bytes": 424
+    },
+    {
+      "alias": "ordinary.js",
+      "sha256": "ca9117799b35ca777b43b3a1c2c20c0f5d767f4cdfd423264c3411f5ed1c1d5d",
+      "bytes": 3326
+    },
+    {
+      "alias": "unsigned.js",
+      "sha256": "8b605686009eac38431b6e4e2ca2c6005b962614b5dd995b6694a36bc143dd62",
+      "bytes": 1463
+    },
+    {
+      "alias": "hash.js",
+      "sha256": "c7756a4f70cf68a77cca30d4d9fdf05e57f65b0c36d890144a62756d01c564d7",
+      "bytes": 1209
+    },
+    {
+      "alias": "driver.js",
+      "sha256": "1ec764ec95bc2cb8ac92ca2f3efb9d0fa2c7587ab914909f17753b48e139ffe7",
+      "bytes": 1541
+    },
+    {
+      "alias": "replay.js",
+      "sha256": "c4799f24d93821f5b9a989d3c3ac370f015d5e6b8ac397f8b0111c1a03a3c251",
+      "bytes": 395
+    },
+    {
+      "alias": "input.json",
+      "sha256": "f18d81e6296969942c0038d40c6a4e8a1d93b8eb5cabd2cb32bf89a4bb407814",
+      "bytes": 4045
+    },
+    {
+      "alias": "expected.json",
+      "sha256": "8b1929dc541a02744583a03dc2ebcf6fade643eba4ae1fa478673610b6344420",
+      "bytes": 89690
+    },
+    {
+      "alias": "replay-results.json",
+      "sha256": "3bf545c36c1b6e781eb66f1b56ca651ef613024baffeae58b727e589fbf104d7",
+      "bytes": 772
+    }
+  ],
+  "parts": [
+    {
+      "alias": "expected-parts/part-00.json.txt",
+      "sha256": "7d519bb7331b48b7f32d24bbef731474c8b3be9df7d4c54bee8b41853eadee9a",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-01.json.txt",
+      "sha256": "007514dc5f235fa1815b6d5a3c6a4074b396015d8d2010132ec881f5036f10a0",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-02.json.txt",
+      "sha256": "49abd5474d5e98ac789902d333263d360517d6d0aa08002e641426b678742ffd",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-03.json.txt",
+      "sha256": "1f3e520ff3f1db51b6c1c7f16882f784ab241a8f0483736cde1e7748bb3a61c1",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-04.json.txt",
+      "sha256": "473f1755309ea1e4f5e15ea5d794949c62b86f78c3721ea44434a679e08c3a63",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-05.json.txt",
+      "sha256": "a670ad23b72b7f74dee060896920282a4d856bf9f85bec491f16aa1ddfa70c1a",
+      "bytes": 14690
+    }
+  ],
+  "run": "node rebuild-expected.js && node replay.js"
+}

@@ -1,0 +1,93 @@
+{
+  "title": "Sharp five-label ordinary Helly and exact local five/six circuit forbidden trace catalogues",
+  "rows": [
+    {
+      "alias": "proof.md",
+      "sha256": "4a0f88e34f11c6280e58298cfc8e19cb67ed38b35c96c7f37d645ea725d5f4a0",
+      "bytes": 12997
+    },
+    {
+      "alias": "util.js",
+      "sha256": "17ef34e76f981f20eefc355b198549ecdfe2c8af882ad1ce9620b85af3570586",
+      "bytes": 1039
+    },
+    {
+      "alias": "det.js",
+      "sha256": "3b26c6cf83258e864257860023181ff04ad52a4bd199349692817f890aaf3fee",
+      "bytes": 397
+    },
+    {
+      "alias": "cones.js",
+      "sha256": "101b2bc9fd8499c31bec01df6429d2d6463ea4f56ddfa5cd8375185710ff60c2",
+      "bytes": 635
+    },
+    {
+      "alias": "spheres.js",
+      "sha256": "cfe55ce43117f950755a16040ed4e367f59ad32717566b52d0cd49dce991fb91",
+      "bytes": 1357
+    },
+    {
+      "alias": "pairs.js",
+      "sha256": "beec0540a08bbc5da6d2374a737f480da423a4906f92daf24a901a143ee51007",
+      "bytes": 1353
+    },
+    {
+      "alias": "circuit.js",
+      "sha256": "d3e04bd49f8d36dad37f585dd6c427c0fb15077f5683f46f384c616c3f9da8f9",
+      "bytes": 2371
+    },
+    {
+      "alias": "unlockers.js",
+      "sha256": "963f2a68feeb8edb183a921f4743615f8e2654cfea3217c83e0459028b1cc034",
+      "bytes": 939
+    },
+    {
+      "alias": "hash.js",
+      "sha256": "c7756a4f70cf68a77cca30d4d9fdf05e57f65b0c36d890144a62756d01c564d7",
+      "bytes": 1209
+    },
+    {
+      "alias": "driver.js",
+      "sha256": "d3bd656bfeb38aa0ccd2f333cde865505d8e4f690732b34722ddffa740860dfc",
+      "bytes": 949
+    },
+    {
+      "alias": "replay.js",
+      "sha256": "f689c2484ebc4c42d6932fe3686abb9328a22efd72178fcd85e013cddfd5cef4",
+      "bytes": 375
+    },
+    {
+      "alias": "input.json",
+      "sha256": "b97ce72751d1321e8ef38ec6b258e017dd92f2135b3cc2bbd1381574bffb1520",
+      "bytes": 1538
+    },
+    {
+      "alias": "expected.json",
+      "sha256": "bffa40298851fbe128a3d78ad017bae2d9de2c5f3e7ebd7f95eff2796ca76a0c",
+      "bytes": 41951
+    },
+    {
+      "alias": "replay-results.json",
+      "sha256": "fd9d4f0a8180aec822becec5932c1c55dde43522074e8cadca62723e0b03f384",
+      "bytes": 602
+    }
+  ],
+  "parts": [
+    {
+      "alias": "expected-parts/part-00.json.txt",
+      "sha256": "6333f8918d9f1c5e5cfafaacdf9808b12320cab895b311e7ce2da233a674afce",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-01.json.txt",
+      "sha256": "2ee2854556d212dddac1d5d6da1b65b4e7b494077bb3ad4ad26eef83cecb6f23",
+      "bytes": 15000
+    },
+    {
+      "alias": "expected-parts/part-02.json.txt",
+      "sha256": "66f470e1fddce94c2437af94ef8a588ed30135c64c8ecea0fcab7cb454bd1b40",
+      "bytes": 11951
+    }
+  ],
+  "run": "node rebuild-expected.js && node replay.js"
+}
