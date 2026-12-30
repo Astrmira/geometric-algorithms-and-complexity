@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c79aba8fc9c70825798fb8dc37ede7fd05db722a1ffe5f038545f10cd426e4c3	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	35383055494db555f66e47be2704d495fed8c39350e40fe4500d34166e94d136	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1205,6 +1205,14 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c7
 2180	笔记	notes/2180_sharp_piercing_with_a_separate_arithmetic_table.md	共同短步长表上的实际横截紧阶	293,298,2177,2178,2179,1824,1826	-	489ca9fe1be13469b6db1cf13cfad401b6243644c4f71cc5b054c9e08d0dd623	-	-
 2181	笔记	notes/2181_discarding_crowded_positions_in_local_coordinate_boxes.md	在局部坐标盒内避开过密位置，仍能逐段取到标号	2081,2177	-	34a8c48d5110bc3dd30c3b1a0833f9da1c5943b94a0886e3930431888fd1a6e1	-	-
 2182	笔记	notes/2182_one_rational_step_for_sharp_four_projection_piercing.md	一个短有理步长足以给四投影半行查询的实际横截紧阶	293,2081,2082,2177,2179,2181	-	03f1d88c023a581e347344d34654fcb915348c73a81c915c5384e80a93d14111	-	-
+2183	笔记	notes/2183_counting_increasing_walks_from_their_last_error.md	依次走向更大的误差，固定两端以后从最后一条边倒数	1910,2164	-	f224907215e1c52173cfae955952ec30ebe9c15814785cbc71f03c721361d4f5	-	-
+2184	笔记	notes/2184_scales_of_short_formulas_at_two_fixed_endpoints.md	路的两端可以带任意真值，中间用的每份公式都可以重选	1435,2137,2183	-	f986d38ccb4348ae45e3b58acde5319559a76a081a6ae0d93b8e5bf696dd654b	-	-
+2185	笔记	notes/2185_extending_a_regular_projection_to_the_entire_axis.md	从平面曲线取一条分支，把读数延伸到整条实轴	1894,2137,2184	-	79fb1f6159a03a97ee54390da451383c1a999b7ecffc962b269f2037d379ce3a	-	-
+2186	笔记	notes/2186_pairs_admitting_transfer_in_both_directions_from_the_history_bound.md	从历史条件中配出两个方向都可以走的边	1818,1910,2183,2184	-	f5189e968d974ad87127b4d82013b70b8ba6dd1dcd84f15f137d7b24881c8a71	-	-
+2187	笔记	notes/2187_reading_a_direction_from_one_ordinate_with_short_abscissae.md	横坐标有短表示时，在每点用纵坐标预报方向的代价	1929,2184,2185,2186	-	7bd7ba4076abce564640d9a77e14933fc64383b76955ab76e71de7d93c1a33d1	-	-
+2188	笔记	notes/2188_a_separate_algebraic_curve_for_each_fitted_line.md	每条行的候选直线可以落在各自的代数曲线上	1818,1929,2185,2187,2184,1894	-	b733a1dad52aa86dd592c3db1a98625044861b7815ff3d45383e5ee28db80599	-	-
+2189	笔记	notes/2189_splitting_vertices_at_exceptional_scales_for_invertible_maps.md	沿路反向换元，每个顶点只在少数误差区间处分开	2183,2164	-	3d78990c8e40ec85600ff8d96f0f0d6b1b1c15a7e7ae939d2249cc6f53ec6a45	-	-
+2190	笔记	notes/2190_sharp_layered_matchings_for_affine_and_projective_changes.md	达到系数位长的间隔下，定维可逆仿射和射影配对都有一次对数紧阶	1885,2164,2165,2189	-	67a6271926f6bcf5967c62f9a3b8c0751c7e111c81dd4f43e8205978933e5f77	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1628,4 +1636,6 @@ marked_flags_minors_and_terminal_prefixes.py	复算	experiments/handbook_2026122
 ordered_gradient_spaces_and_stationary_walks.py	复算	experiments/handbook_20261223/ordered_gradient_spaces_and_stationary_walks.py	2173–2176 三个副本的横截、二维紧例、集合对的交及平稳三步路权重	2173,2174,2175,2176	-	4e12929550b55c3c92f9e170a530fe9bd1839baea6023a29d4a431d8c762f622	experiments/handbook_20261223/全量复算.txt#L1833-L1834	cf6416c82191b42157bd9dc15d287eb4ae664721db18f23190136d7719c3cd69
 inner_chords_and_colors_for_rational_steps.py	复算	experiments/handbook_20261223/inner_chords_and_colors_for_rational_steps.py	2177–2180 名次弦高、水平取点、不同分母的颜色与宽区间计数	2177,2178,2179,2180	-	c951ec74023feeb965799470c654c7266db7b1bcf1a42f9eecd79234708089b3	experiments/handbook_20261223/全量复算.txt#L1836-L1840	3582da9912f887d1751cc38d8e93ce7bcda192ec43263e8351db88c963b726c8
 avoiding_crowded_values_in_local_boxes.py	复算	experiments/handbook_20261223/avoiding_crowded_values_in_local_boxes.py	2181–2182 过密细区间、少量颜色同时避开禁表与水平格的原像	2181,2182	-	77df1438ddda6c3da0bb0523294624797bf14a1e9837867398ed6aed6840596b	experiments/handbook_20261223/全量复算.txt#L1842-L1845	a2ba4d58f6cba22ccc04532b6ad2abe7c83353705c0406274728068e3d9d2273
+ordered_walks_tangent_exceptions_and_dual_curves.py	复算	experiments/handbook_20261223/ordered_walks_tangent_exceptions_and_dual_curves.py	2183–2188 递增路、切向例外、常值转移与对偶曲线	2183,2184,2185,2186,2187,2188	-	b59c0bd4d7f9914e494dd4ad0e1e505ea6e082fa43243c362b2302e096d59aab	experiments/handbook_20261223/全量复算.txt#L1847-L1850	6f366f84c23cc3a8065dec57d0bd927d9b432355b5df1f1c289336918be45f10
+inverting_walks_and_counting_matrix_layers.py	复算	experiments/handbook_20261223/inverting_walks_and_counting_matrix_layers.py	2189–2190 非交换换元、按误差区间拆点和位串配对	2189,2190	-	33503fa904a6ed6ce670174df4eae86b81918a140d8a53dc1470347dbc7a36fe	experiments/handbook_20261223/全量复算.txt#L1852-L1855	2de0ef8d4de6f05477b1b73cb49f6701fdda376320639d1d5e697112d47ad702
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
