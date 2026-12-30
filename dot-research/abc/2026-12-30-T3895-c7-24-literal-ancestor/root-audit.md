@@ -1,0 +1,2 @@
+# Independent audit
+Native BigInt exact 2,783 strict sample comparisons match declared numerator. Independent SymPy exact all-axis replay matches 706 pair roots,707 cells,120 switches, pair-run histogram and five deletion operations. Search/seed discovery supplied but verification independent of floating optimization. Literal 24-label 121-run specified ancestor; 26/27 longer actual targets remain open, reverse deletion sequences not proof.
