@@ -1,0 +1,155 @@
+{
+  "banks": [
+    {
+      "kind": 0,
+      "n": 128,
+      "bits": 6,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "finalMarker": 85,
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          80,
+          81
+        ],
+        [
+          85,
+          86
+        ]
+      ],
+      "cuts": [
+        "120/1 digits",
+        "235/1 digits",
+        "1/619 digits"
+      ]
+    },
+    {
+      "kind": 1,
+      "n": 128,
+      "bits": 6,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "finalMarker": 85,
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          80,
+          81
+        ],
+        [
+          85,
+          86
+        ]
+      ],
+      "cuts": [
+        "120/1 digits",
+        "1/115 digits",
+        "386/1 digits"
+      ]
+    },
+    {
+      "kind": 2,
+      "n": 128,
+      "bits": 6,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "finalMarker": 85,
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          80,
+          81
+        ],
+        [
+          85,
+          86
+        ]
+      ],
+      "cuts": [
+        "60/1 digits",
+        "119/1 digits",
+        "308/1 digits"
+      ]
+    },
+    {
+      "kind": 3,
+      "n": 128,
+      "bits": 6,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "finalMarker": 85,
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          80,
+          81
+        ],
+        [
+          85,
+          86
+        ]
+      ],
+      "cuts": [
+        "121/1 digits",
+        "235/1 digits",
+        "308/1 digits"
+      ]
+    }
+  ],
+  "rank_split_steps": 12,
+  "recursive_rank_descents": 4,
+  "final_marker_common_node_checks": 12,
+  "ratio_buffer_checks": 1028,
+  "physical_form_checks": 512,
+  "dominant_magnitude_checks": 96,
+  "coefficient_cases": 2496,
+  "true_normalized_power_difference_checks": 4992,
+  "same_sign_dominance_checks": 4992,
+  "actual_tangent_ball_signs": 64,
+  "constant_band_classification_checks": 24
+}
