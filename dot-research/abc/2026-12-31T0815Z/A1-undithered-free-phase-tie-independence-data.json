@@ -1,0 +1,106 @@
+{
+  "nav": 20,
+  "pathChecks": 3321,
+  "cells": 148416,
+  "subcells": 151998,
+  "literalBanks": [
+    {
+      "N": 4,
+      "actual": "5/8",
+      "ord": "41/128",
+      "rightLimit": "39/128",
+      "free": "0/1",
+      "negativeSmallPhase": "9730999/32000000"
+    },
+    {
+      "N": 8,
+      "actual": "5/16",
+      "ord": "81/512",
+      "rightLimit": "79/512",
+      "free": "0/1",
+      "negativeSmallPhase": "19710999/128000000"
+    },
+    {
+      "N": 16,
+      "actual": "5/32",
+      "ord": "161/2048",
+      "rightLimit": "159/2048",
+      "free": "0/1",
+      "negativeSmallPhase": "39670999/512000000"
+    },
+    {
+      "N": 32,
+      "actual": "5/64",
+      "ord": "321/8192",
+      "rightLimit": "319/8192",
+      "free": "0/1",
+      "negativeSmallPhase": "79590999/2048000000"
+    },
+    {
+      "N": 64,
+      "actual": "5/128",
+      "ord": "641/32768",
+      "rightLimit": "639/32768",
+      "free": "0/1",
+      "negativeSmallPhase": "159430999/8192000000"
+    }
+  ],
+  "crossBanks": [
+    {
+      "N": 4,
+      "actual": "45/16",
+      "ordinary": "743/512",
+      "tieFreeDirectionalLimits": [
+        "759/512",
+        "93/64",
+        "93/64",
+        "729/512"
+      ]
+    },
+    {
+      "N": 8,
+      "actual": "93/64",
+      "ordinary": "3023/4096",
+      "tieFreeDirectionalLimits": [
+        "3055/4096",
+        "189/256",
+        "189/256",
+        "2993/4096"
+      ]
+    },
+    {
+      "N": 16,
+      "actual": "189/256",
+      "ordinary": "12191/32768",
+      "tieFreeDirectionalLimits": [
+        "12255/32768",
+        "381/1024",
+        "381/1024",
+        "12129/32768"
+      ]
+    },
+    {
+      "N": 32,
+      "actual": "381/1024",
+      "ordinary": "48959/262144",
+      "tieFreeDirectionalLimits": [
+        "49087/262144",
+        "765/4096",
+        "765/4096",
+        "48833/262144"
+      ]
+    },
+    {
+      "N": 64,
+      "actual": "765/4096",
+      "ordinary": "196223/2097152",
+      "tieFreeDirectionalLimits": [
+        "196479/2097152",
+        "1533/16384",
+        "1533/16384",
+        "195969/2097152"
+      ]
+    }
+  ],
+  "note": "Exact affine positive-density box integrations. Literal path prior graph; crossing axes is independent finite feature control. Gaussian theorem proof uses gradient envelope, not these compact densities."
+}
