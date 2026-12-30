@@ -1,0 +1,3 @@
+# B5: sharp worst-case leading coefficient for prescribed-circle paid price
+
+For feasible signed planar projections with minimum old cover size m, worst paid price is (1/2)m²+O(m), with arbitrary direct permissions. General no-direct upper binom(m,2)+8m−10; explicit minimum-cover-m exact family binom(m,2)+2m−1 for m>=2 (no-direct lower). Exact linear term remains open, not a universal feasibility theorem. Analytic topological lens and weighted-side-slot argument; independent native upper replay matches whole JSON (226 actual stocks, 4,760 covers, 202,546 ancestor tests, 30 mixed/pure positive controls); exact concatenation SHA 1b497d2c2f2e0829b0aad260645f1007435bfdfbe032f37619fe568a7e178a3c. Lower replay matched entire JSON (m=2..15).
