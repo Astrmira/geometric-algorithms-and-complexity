@@ -1,0 +1,46 @@
+{
+  "baseStocks": [
+    {
+      "kind": "two-planes",
+      "sites": 16,
+      "queries": 90,
+      "robust": 369,
+      "anchor": 495,
+      "anchorNotRobust": 126
+    },
+    {
+      "kind": "weak-anchor",
+      "sites": 7,
+      "queries": 1,
+      "robust": 0,
+      "anchor": 9,
+      "anchorNotRobust": 9
+    },
+    {
+      "kind": "triangle-negative",
+      "sites": 5,
+      "queries": 1,
+      "robust": 0,
+      "anchor": 0,
+      "anchorNotRobust": 0
+    }
+  ],
+  "physicalBanks": 27,
+  "actualBallPowers": 13068,
+  "actualPlanarBalls": 747,
+  "planeSectionPowers": 7542,
+  "convexWitnesses": 146,
+  "convexWitnessIdentities": 7227,
+  "robustDeletionTests": 17478,
+  "robustLabels": 369,
+  "robustOwnerChecks": 369,
+  "nonrobustLabels": 3942,
+  "firstAnchorChecks": 1377,
+  "secondAnchorChecks": 846,
+  "anchorInteriorLabels": 504,
+  "anchorNotRobust": 135,
+  "robustNotAnchor": 0,
+  "candidatePlaneChecks": 18,
+  "anchoredPlaneBudget": 4,
+  "closedBoundaryPowers": 1008
+}
