@@ -1,0 +1,1 @@
+Three independent native replays matched. Common-span retained-donor exact maximum 2 floor((N-1)/2); distinct unrestricted double-guard construction gives >=2N-8 marks, not a universal upper or linearity result.
