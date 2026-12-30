@@ -1,0 +1,1 @@
+Root reran every n=4..10 using the documented -e CLI. All seven output lines byte-identical, same full enumerator counters, full bank digests, and 22,305 direct sampled mask and independent route-oracle checks with 1,974,164 directed cells. Supplement to already proved K4-free Δ5 iff T5610; not a new theorem or proof of general Δ5.
