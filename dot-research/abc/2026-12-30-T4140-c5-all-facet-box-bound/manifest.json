@@ -1,0 +1,68 @@
+{
+  "schema": "C5 proof packet v1",
+  "title": "All eight near-rectangular-box facets, any pole, 16-226 safe fives",
+  "rows": [
+    {
+      "alias": "proof.md",
+      "sha256": "0b0c9795d953bc2e3e5e9e0f20fe6ab65187f2164948264ff2ddc5578c3da398",
+      "bytes": 7281
+    },
+    {
+      "alias": "util.js",
+      "sha256": "17ef34e76f981f20eefc355b198549ecdfe2c8af882ad1ce9620b85af3570586",
+      "bytes": 1039
+    },
+    {
+      "alias": "det.js",
+      "sha256": "3b26c6cf83258e864257860023181ff04ad52a4bd199349692817f890aaf3fee",
+      "bytes": 397
+    },
+    {
+      "alias": "cube.js",
+      "sha256": "efbf90199a41dc9aef70b8f9bf5a824e44ffdfc70d4caa0fcea752a6f75d22c2",
+      "bytes": 1602
+    },
+    {
+      "alias": "chambers.js",
+      "sha256": "ab639045a3c860f70cc17cf821237bbcfc9c4780551d3b6b7c1dafa78d02746b",
+      "bytes": 1799
+    },
+    {
+      "alias": "arrangement.js",
+      "sha256": "918193bdb91ba0bd914e3f262436902e8d78cd0c0fcd418889e5a484043a8f6c",
+      "bytes": 921
+    },
+    {
+      "alias": "bound.js",
+      "sha256": "d5c8f2ad412fd03837002aef6fbe9b25fb080dd77627d123e7593677158d013e",
+      "bytes": 2769
+    },
+    {
+      "alias": "driver.js",
+      "sha256": "4bd08c28ff4481efc734cad8065fd3e3ff8ba9239eaef9b0f262bcf536475f03",
+      "bytes": 502
+    },
+    {
+      "alias": "expected.json",
+      "sha256": "8df711eb06b5cfad375a7fc17bc7e8626084939c7aa938de6de20e6b951eab18",
+      "bytes": 507
+    },
+    {
+      "alias": "replay.js",
+      "sha256": "28b6d982532ea0214b9eaf850c23eaecdd6e85f650cd694667b3f95759cc621b",
+      "bytes": 204
+    },
+    {
+      "alias": "hash.js",
+      "sha256": "c7756a4f70cf68a77cca30d4d9fdf05e57f65b0c36d890144a62756d01c564d7",
+      "bytes": 1209
+    },
+    {
+      "alias": "replay-results.json",
+      "sha256": "9bde953fa80b15cbec47a871a4239f6146b0ffe9d4fb4dd00df0ea5e946f633c",
+      "bytes": 80
+    }
+  ],
+  "sha256": "f396865839f6e5c738401d11cca5cebb7a7196921afbb1717aa5d980f54c85a2",
+  "run": "node replay.js"
+}
