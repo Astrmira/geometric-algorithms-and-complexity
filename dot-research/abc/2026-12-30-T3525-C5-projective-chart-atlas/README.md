@@ -1,0 +1,1 @@
+All 17 source SHA checks and complete exact root replay matched. Finite affine-chart atlas and convex-hull conflict counts only: no universal exclusion of ordinary ball traces throughout a continuous projective chart, and no improvement below main seven-hole stock.
