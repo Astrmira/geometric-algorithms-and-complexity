@@ -1,0 +1,33 @@
+
+"use strict";
+const B=BigInt,sg=x=>x<0n?-1:x>0n?1:0,abs=x=>x<0n?-x:x,ids=n=>Array.from({length:n},(_,i)=>i);
+function setup(raw,W){const P=raw.map(p=>p.map(B)),n=P.length,area=(a,b,c)=>(P[b][0]-P[a][0])*(P[c][1]-P[a][1])-(P[b][1]-P[a][1])*(P[c][0]-P[a][0]),zsign=(a,b,c,p)=>{const A=area(a,b,c),s=B(sg(A));return s*(A*P[p][2]-P[a][2]*area(p,b,c)-P[b][2]*area(a,p,c)-P[c][2]*area(a,b,p))};
+for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)if(!area(a,b,c))return null;
+let low=new Set,oracle=Array.from({length:n},()=>Array(n).fill(null)),signs=0;
+for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++){const T=[a,b,c],L=[];for(let p=0;p<n;p++)if(!T.includes(p)){let z=zsign(a,b,c,p);signs++;if(!z)return null;if(z<0n)L.push(p)}if(!L.length)for(let p of T)low.add(p);let k=L.reduce((s,i)=>s+W[i],0);
+function put(i,j,m){let a=Math.min(i,j),b=Math.max(i,j),v=oracle[a][b];if(v===null||m<v)oracle[a][b]=m}
+for(let i of L)for(let j of L)if(i<j)put(i,j,k);
+for(let i of L)for(let j of T)put(i,j,k+W[j]);
+for(let i of T)for(let j of T)if(i<j)put(i,j,k+W[i]+W[j]);}
+return {P,W,n,area,zsign,low,oracle,signs}}
+function geometric(G,p,q){const {P,n,area,zsign}=G,L=ids(n).filter(i=>i!==p&&i!==q),triangles=[],crosses=[];let triChecks=0,crossChecks=0;
+for(let ia=0;ia<L.length;ia++)for(let ib=ia+1;ib<L.length;ib++)for(let ic=ib+1;ic<L.length;ic++){let a=L[ia],b=L[ib],c=L[ic],s=sg(area(a,b,c));for(let r of [p,q]){triChecks++;if(s*sg(area(r,b,c))>0&&s*sg(area(a,r,c))>0&&s*sg(area(a,b,r))>0&&zsign(a,b,c,r)>0n){triangles.push([a,b,c]);break}}}
+const d=[P[q][0]-P[p][0],P[q][1]-P[p][1]],cr=(u,v)=>u[0]*v[1]-u[1]*v[0];
+for(let a of L)for(let b of L)if(a<b){crossChecks++;if(sg(area(p,q,a))*sg(area(p,q,b))>=0||sg(area(a,b,p))*sg(area(a,b,q))>=0)continue;const e=[P[b][0]-P[a][0],P[b][1]-P[a][1]],g=[P[a][0]-P[p][0],P[a][1]-P[p][1]],D=cr(d,e),t=cr(g,e),s=cr(g,d),zp=P[p][2]*D+(P[q][2]-P[p][2])*t,za=P[a][2]*D+(P[b][2]-P[a][2])*s;if((zp-za)*D>=0n)crosses.push([a,b])}
+return {triangles,crosses,triChecks,crossChecks}}
+function minHit(G,p,q,Bs){const {W,n}=G,L=ids(n).filter(i=>i!==p&&i!==q),mask=I=>I.reduce((s,i)=>s|(1<<L.indexOf(i)),0),M=Bs.map(mask);let best=Infinity,chosen=[],checks=0;
+for(let z=0;z<(1<<L.length);z++){checks++;let w=0;for(let j=0;j<L.length;j++)if((z>>>j)&1)w+=W[L[j]];if(w>=best||M.some(m=>!(m&z)))continue;best=w;chosen=L.filter((p,j)=>(z>>>j)&1)}
+return {mass:W[p]+W[q]+best,chosen,checks}}
+function flow(G,p,q,crosses){const {W,n,area}=G,L=ids(n).filter(i=>i!==p&&i!==q&&area(p,q,i)>0n),R=ids(n).filter(i=>i!==p&&i!==q&&area(p,q,i)<0n),S=n,T=n+1,N=n+2,cap=Array.from({length:N},()=>Array(N).fill(0)),inf=W.reduce((s,x)=>s+x,0)+1;for(let i of L)cap[S][i]=W[i];for(let i of R)cap[i][T]=W[i];for(let [a,b] of crosses){if(area(p,q,a)>0n)cap[a][b]=inf;else cap[b][a]=inf}
+let max=0;while(true){let parent=Array(N).fill(-1),Q=[S];parent[S]=S;for(let i=0;i<Q.length;i++)for(let j=0;j<N;j++)if(parent[j]<0&&cap[Q[i]][j]>0){parent[j]=Q[i];Q.push(j)}if(parent[T]<0){let reached=new Set(Q),cover=L.filter(i=>!reached.has(i)).concat(R.filter(i=>reached.has(i)));if(cover.reduce((s,i)=>s+W[i],0)!==max||crosses.some(([a,b])=>!cover.includes(a)&&!cover.includes(b)))throw Error("bad cut");return {mass:W[p]+W[q]+max,flow:max,cover}}
+let v=T,z=Infinity;while(v!==S){z=Math.min(z,cap[parent[v]][v]);v=parent[v]}v=T;while(v!==S){cap[parent[v]][v]-=z;cap[v][parent[v]]+=z;v=parent[v]}max+=z}}
+function run(name,raw,W,exhaust){const G=setup(raw,W);if(!G)throw Error("nongeneric stock "+name);const n=G.n,rows=[];let tris=0,cross=0,triChecks=0,crossChecks=0,subsetChecks=0,flowPairs=0;
+for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){const B=geometric(G,p,q);tris+=B.triangles.length;cross+=B.crosses.length;triChecks+=B.triChecks;crossChecks+=B.crossChecks;let row={p,q,expected:G.oracle[p][q],triangleCount:B.triangles.length,crossingCount:B.crosses.length};if(exhaust){let d=minHit(G,p,q,B.triangles.concat(B.crosses));if(d.mass!==G.oracle[p][q])throw Error("blocker mismatch "+name+" "+p+","+q);subsetChecks+=d.checks;row.hit=d.chosen}
+if(G.low.has(p)&&G.low.has(q)){if(B.triangles.length)throw Error("exposed blocker triangle");const f=flow(G,p,q,B.crosses);if(f.mass!==G.oracle[p][q])throw Error("bipartite flow mismatch");flowPairs++;row.flow=f.flow;row.cover=f.cover}else if(!exhaust)throw Error("nonexposed large control");rows.push(row)}
+return {name,P:raw,W,low:[...G.low].sort((a,b)=>a-b),rows,signs:G.signs,tris,cross,triChecks,crossChecks,subsetChecks,flowPairs}}
+function rng(seed){let x=seed>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}}const R=rng(771);
+function main(){let banks=[];for(let n=5;n<=12;n++)for(let k=0;k<2;k++){let P,W;do{P=ids(n).map(i=>[Math.floor(R()*101)-50,Math.floor(R()*101)-50,k===0?Math.floor(R()*101)-50:Math.floor(R()*1000)]);W=ids(n).map(i=>1+Math.floor(R()*11))}while(!setup(P,W));banks.push(run("random-"+n+"-"+k,P,W,true))}
+for(let n=6;n<=11;n++){let P;do{P=[[0,0,0],[100,0,1],[0,100,2],...ids(n-3).map(i=>[10+Math.floor(R()*65),10+Math.floor(R()*65),10+Math.floor(R()*1000)])]}while(!setup(P,Array(n).fill(1)));banks.push(run("hidden-"+n,P,ids(n).map(i=>2+(i*5+n)%9),true))}
+const raw=[["-43541078421308","73755248213092"],["-5968358377008","23899163415198"],["-5968475847095","23898762358671"],["-5968096105183","23900058846718"],["-65455933408249","3234461616877"],["-65455275321073","3234009382199"],["-65455134472388","3233912600158"],["-5688953286781","24862766121693"],["-5689281680236","24861599126288"],["-5689543505350","24860668702641"],["126911682523964","-136385416994996"],["126911706262116","-136385445365977"],["126911817559414","-136385578384303"],["123542157536189","-132394276422612"],["123540861150661","-132392749470942"],["123542030042455","-132394126253617"],["-29741226526550","-14067115485000"],["-29741309229663","-14065846231360"],["-29741210829441","-14067356335637"],["-29534668687474","-16333863678967"],["-29534887171270","-16332037303774"],["-29534610561068","-16334349567602"],["-59168471584685","140738966607051"],["-59168144055706","140737946295714"],["-59168661005917","140739556636561"],["-11356070835532","32692337730257"],["-11355893082812","32692115314032"],["-11356540064489","32692924859856"]].map(([x,y])=>{const X=B(x),Y=B(y);return [X.toString(),Y.toString(),(X*X+Y*Y).toString()]});banks.push(run("EGSW28 exposed",raw,ids(28).map(i=>1+(i*17)%13),false));
+let totals={pairs:banks.reduce((s,b)=>s+b.rows.length,0)};for(let k of ["signs","tris","cross","triChecks","crossChecks","subsetChecks","flowPairs"])totals[k]=banks.reduce((s,b)=>s+b[k],0);return {banks,totals}}
+if(typeof module!=="undefined")console.log(JSON.stringify(main()));

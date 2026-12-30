@@ -1,0 +1,1 @@
+Run python unpack.py, then node replay.js > actual.json. Compare expected.json and actual.json as JSON objects. Independent root replay matched all 1,130 actual pair minima including 378 EGSW exposed-endpoint weighted matching controls. This is ordinary local geometry, not a general complexity-class algorithm.
