@@ -1,0 +1,2 @@
+# Independent audit
+Reviewed three-point circumradius identity, chord-to-tangent direction bound, central segment annulus and polar derivative, sampled radial fence with strict margins even at finite-table strictification limits. Native Python matched 33 real strict ray piercings in 11 bins and 44 exact identities. Uniform upper R+O(kappa log kappa), leading one when kappa=o(R/log R); intermediate transition not known.
