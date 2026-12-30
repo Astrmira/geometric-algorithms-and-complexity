@@ -1,0 +1,10 @@
+'use strict';const assert=require('node:assert/strict'),crypto=require('node:crypto');function verify(records){const n=8,t=4,C=[0,0,1,0,2,2,3,3],N=n+2*t,checks={records:0,bankRows:0,wordPairs:0,minimalWordLiterals:0,minimalClauses:0,witnessEdges:0,disjointAlternating:0},digest=crypto.createHash('sha256'),key=(a,b)=>a<b?a+','+b:b+','+a;
+const req=(r,a)=>((r>>(a>>1))&1)===(a&1);function bank(H){let B=0;for(let r=0;r<16;r++){checks.bankRows++;if(H.every(([a,b])=>!req(r,(a-n)^1)||!req(r,(b-n)^1)))B|=1<<r;}return B;}
+function trace(B,w){let a=0;for(let r=0;r<16;r++)if(B>>r&1){let ok=true;for(let j=0;j<8;j++)if(w>>j&1&&!req(r,j)){ok=false;break;}if(ok)a|=1<<r;}return a;}
+for(let R of records){let{B,words,H,crossWitness}=R;checks.records++;digest.update(JSON.stringify(R));assert.equal(words.length,n);assert.equal(bank(H),B);for(let i=0;i<H.length;i++){assert.notEqual(bank(H.filter((_,j)=>i!==j)),B);checks.minimalClauses++;}
+let T=words.map(w=>trace(B,w));assert(T.every(Boolean));for(let i=0;i<n;i++){for(let a=0;a<8;a++)if(words[i]>>a&1){assert.notEqual(trace(B,words[i]^(1<<a)),T[i]);checks.minimalWordLiterals++;}for(let j=i+1;j<n;j++){assert.equal(Boolean(T[i]&T[j]),C[i]===C[j]);checks.wordPairs++;}}
+for(let c=0;c<4;c++){let z=B;for(let i=0;i<n;i++)if(C[i]===c)z&=T[i];assert(z);}
+let E=new Set(H.map(e=>key(...e)));for(let i=0;i<t;i++)E.add(key(n+2*i,n+2*i+1));for(let i=0;i<n;i++)for(let j=0;j<8;j++)if(words[i]>>j&1)E.add(key(i,n+j));
+let[P,Q]=crossWitness,a=P[0],c=P.at(-1),b=Q[0],d=Q.at(-1);assert(0<=a&&a<b&&b<c&&c<d&&d<n);assert.equal(new Set([...P,...Q]).size,P.length+Q.length);for(let L of [P,Q]){assert(L.length>=3);for(let j=1;j<L.length-1;j++)assert(L[j]>=n&&L[j]<N);for(let j=0;j<L.length-1;j++){assert(E.has(key(L[j],L[j+1])));checks.witnessEdges++;}}checks.disjointAlternating++;}
+checks.digest=digest.digest('hex');assert.equal(checks.records,338);assert.equal(checks.digest,'735e2295b27ff494533c78c85b87428e804ede688ab47902c06328c3a2861ae9');console.log(JSON.stringify(checks));}
+if(process.argv.length>=4){const fs=require('node:fs');verify(process.argv.slice(2).flatMap(f=>JSON.parse(fs.readFileSync(f,'utf8'))));}
