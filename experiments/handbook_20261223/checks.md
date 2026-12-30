@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 294 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 295 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -324,7 +324,7 @@
 | 279 | [four_step_counts_and_geometric_reports.py](four_step_counts_and_geometric_reports.py) | 2098–2100　四步重数、几何重合及十一条路径的分档 | [记录](全量复算.txt#L1741-L1744) |
 | 280 | [two_projections_for_sixteen_paths.py](two_projections_for_sixteen_paths.py) | 2101　两端谱矩阵的路径数及十六条路的阈值 | [记录](全量复算.txt#L1746-L1748) |
 
-## 第 281 至 294 组
+## 第 281 至 295 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -342,3 +342,4 @@
 | 292 | [sampled_log_volume_and_direction_recovery.py](sampled_log_volume_and_direction_recovery.py) | 2148–2152　含重数的双样本行列式、逐轮换表项、微扰斜率投影与带权副本删除 | [记录](全量复算.txt#L1813-L1817) |
 | 293 | [rational_prefix_jets_directions_and_letters.py](rational_prefix_jets_directions_and_letters.py) | 2153–2156　嵌套段的首系数、非恒分母、齐次方向及字母相合限制 | [记录](全量复算.txt#L1819-L1821) |
 | 294 | [moving_prefix_charts_speed_and_first_order.py](moving_prefix_charts_speed_and_first_order.py) | 2157–2160　向量步的重根复原、两坐标的面积首阶及变长方向组 | [记录](全量复算.txt#L1823-L1825) |
+| 295 | [sheared_lattices_and_common_deductions.py](sheared_lattices_and_common_deductions.py) | 2161–2167　剪切格的投影、截断、子表比较、两级抽样及固定比例扣除 | [记录](全量复算.txt#L1827-L1828) |

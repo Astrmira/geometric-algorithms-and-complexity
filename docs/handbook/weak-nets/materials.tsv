@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	675d9deac0018336040ace3c3ffc5bdf06a0ad6408c94551cdc04bcb27f08e04	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	baaca99c8ac9c2b1107a469a3742091402331dc68d099951ff4da630e7793471	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1183,6 +1183,13 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	67
 2158	笔记	notes/2158_constant_multiplicity_from_a_horizontal_rank_saving.md	两坐标都能动，只查首次弯曲以前的横坐标，长行的重数可降到常数	1829,1830,2157	-	9fa043459117f72454fb5cd9af5715ca16b96b11701f68b24591f503af09ff0b	-	-
 2159	笔记	notes/2159_the_number_of_horizontal_speed_orders_and_the_first_bend.md	初始横向速度只有几种阶数时，前三次方以外的代价	1530,2153,2154,2155,2157,2158,2160	-	a2e4df6561b9da1fa711486db5e48a8f3498d9a391f04120fd39ddee0e957778	-	-
 2160	笔记	notes/2160_quadratic_examples_with_prescribed_speed_orders.md	指定初始横向速度阶数的种类，二次行已经足够	1530,2155,2159	-	99983b91f761ad8600e236cc80ae9cd8e79e4f0e0c3cd6e742fa68516a5ff563	-	-
+2161	笔记	notes/2161_changing_absolute_precision_by_shearing_integer_lattices.md	实数线性读数在相邻精度之间的秩交换	2143,2149	-	1dc0cdf8596a43be731e8be9c016f0da89c80d1c5b7ea3765abd8689f0e24826	-	-
+2162	笔记	notes/2162_projecting_observations_removes_the_old_covolume.md	在投影以后计观察费用，旧格的高度项可以完全消掉	2161,2143	-	c2039dd8a148a51eafc564964b72a97a9a2c5cd016c89437c8232dd15c94f17a	-	-
+2163	笔记	notes/2163_a_discount_on_lower_degrees_controls_every_subtable.md	给较低次的约束减半计费，控制任意子表的精度增量	2161,2162	-	2e293de9da72de1ad90ef0f8cb12ac9d2791d1dde4334f3cfe007cf1b24f8373	-	-
+2164	笔记	notes/2164_a_matching_count_across_disjoint_absolute_precision_intervals.md	实数表跨越多档绝对精度时的匹配计数	2149,2161,2163	-	0c0048bcbd949bf7aac7aa0c638391dff4792d32c094a05866755f8470935614	-	-
+2165	笔记	notes/2165_support_locality_and_repeated_charges_for_fixed_ratios.md	未抽样站点可以完全去掉，固定整数比例仍会被重复计费	2161,2164	-	4be33a067506cf05a307743e467fed1470a1dfac5e829ea8d530b5515aa9b880	-	-
+2166	笔记	notes/2166_deducting_integer_relations_common_to_all_scales.md	先扣除各档精度共用的整数关系	2162,2163,2164	-	4b67570ec8d2f6f0cd41a5040ebd1b054afa3ff1b98164c5c7e938b103a1be57	-	-
+2167	笔记	notes/2167_fixed_ratios_with_and_without_the_common_deduction.md	同一份扣除量把固定比例的重复费用从线性降到常数以下	2165,2166	-	b9b38701392f61faab7e194cbabc111d52b1c8bd5d8933cd3af95e6eabac6175	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1601,4 +1608,5 @@ sampled_ranks_first_bends_and_parallel_redrawings.py	复算	experiments/handbook
 sampled_log_volume_and_direction_recovery.py	复算	experiments/handbook_20261223/sampled_log_volume_and_direction_recovery.py	2148–2152 含重数的双样本行列式、逐轮换表项、微扰斜率投影与带权副本删除	2148,2149,2150,2151,2152	-	251c003e22e02ee8d69c95ca4604d54b16aa9b8fa28c5258bb4c711193364367	experiments/handbook_20261223/全量复算.txt#L1813-L1817	67e332420b5e1da3132870da2443d6876820a5b9cf934f8d9dfe532ea82e2829
 rational_prefix_jets_directions_and_letters.py	复算	experiments/handbook_20261223/rational_prefix_jets_directions_and_letters.py	2153–2156 嵌套段的首系数、非恒分母、齐次方向及字母相合限制	2153,2154,2155,2156	-	75a3975d248d528236db6b3ae413c81be1dbe9d7a7b6fb11a3b301cfb529392b	experiments/handbook_20261223/全量复算.txt#L1819-L1821	b367684290f2bea8689d39dcf3e5aa5bbb8e1be3ed5deae8be615738417fdaff
 moving_prefix_charts_speed_and_first_order.py	复算	experiments/handbook_20261223/moving_prefix_charts_speed_and_first_order.py	2157–2160 向量步的重根复原、两坐标的面积首阶及变长方向组	2157,2158,2159,2160	-	9937ea2278f3fee26448f0e8b7ebd7e22cfcc27cdb903e41eb5dd22c1f543397	experiments/handbook_20261223/全量复算.txt#L1823-L1825	5b98166f47d5cd600f08626972ff4b68ab2a333881435fdc1020e21e7344b498
+sheared_lattices_and_common_deductions.py	复算	experiments/handbook_20261223/sheared_lattices_and_common_deductions.py	2161–2167 剪切格的投影、截断、子表比较、两级抽样及固定比例扣除	2161,2162,2163,2164,2165,2166,2167	-	4ceedbf6b8a613599acc2aec3eadf82b70e6a2f9205469ea699478d7a5bcd3a7	experiments/handbook_20261223/全量复算.txt#L1827-L1828	758c1ce107cee53f06e739984baa22a8a21f8ac42350dcac4a99bb331ed52824
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
