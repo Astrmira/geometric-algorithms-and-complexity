@@ -1,0 +1,4 @@
+
+function ceilSqrt(a){assert(a>=0n,'sqrt');if(a<2n)return a;let b=1n<<BigInt((a.toString(2).length+1)>>1);while(true){let c=(b+a/b)>>1n;if(c>=b)return b*b===a?b:b+1n;b=c;}}
+function floorD(a,b){assert(b>0n,'denom');return a>=0n?a/b:-((-a+b-1n)/b);}
+function automaticRoot(raw){let Z=exactInsertionBank(raw),r=Z.pS.filter(a=>a.ids.length&&a.ids.every(i=>Z.fn[i].d>0n)).sort((a,b)=>a.ids.length-b.ids.length)[0];if(!r)return null;let box=Array.from({length:3},()=>[null,null]);for(let i of r.ids){let f=Z.fn[i],s=ceilSqrt(4n*f.d*f.k+dot(f.L,f.L)),d=2n*f.d;for(let j=0;j<3;j++){let a=floorD(f.L[j]-s,d)-1n,b=-floorD(-f.L[j]-s,d)+1n;if(box[j][0]===null||a<box[j][0])box[j][0]=a;if(box[j][1]===null||b>box[j][1])box[j][1]=b;}}return box.map(a=>a.map(Number));}

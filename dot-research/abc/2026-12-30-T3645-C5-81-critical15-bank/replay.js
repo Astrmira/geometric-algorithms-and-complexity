@@ -1,0 +1,1 @@
+const fs=require('fs'),code="const assert=(x,m)=>{if(!x)throw Error(m)};\n"+fs.readFileSync('driver.js','utf8');console.log(JSON.stringify(new Function('fs',code)(fs)));
