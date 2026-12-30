@@ -1,0 +1,3 @@
+# Sharp four-dimensional bounded-degree rational transfer for guarded rich strips
+
+The obstruction uses the six independent parameter jets of a moving double line; the shared three-dimensional true-ball score space has dimension at most five. A shared degree-two lift into four dimensions realizes every finite strict planar strip table by genuine unit-radius balls. Each fixed degree bound in dimension three is defeated by sufficiently fine and large members of the doubly guarded rich-strip family. No free-placement or original one-sided-table impossibility is claimed. Both independent native replay data sets matched exactly.

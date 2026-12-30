@@ -1,0 +1,190 @@
+{
+  "jets": [
+    {
+      "multiplicity": 2,
+      "degree": 4,
+      "parameters": [
+        "-2/1",
+        "1/3"
+      ],
+      "rank": 6
+    },
+    {
+      "multiplicity": 2,
+      "degree": 4,
+      "parameters": [
+        "1/1267650600228229401496703205376",
+        "1/1606938044258990275541962092341162602522202993782792835301376"
+      ],
+      "rank": 6
+    },
+    {
+      "multiplicity": 3,
+      "degree": 5,
+      "parameters": [
+        "-2/1",
+        "1/3"
+      ],
+      "rank": 6
+    },
+    {
+      "multiplicity": 3,
+      "degree": 5,
+      "parameters": [
+        "1/1267650600228229401496703205376",
+        "1/1606938044258990275541962092341162602522202993782792835301376"
+      ],
+      "rank": 6
+    },
+    {
+      "multiplicity": 4,
+      "degree": 6,
+      "parameters": [
+        "-2/1",
+        "1/3"
+      ],
+      "rank": 6
+    },
+    {
+      "multiplicity": 4,
+      "degree": 6,
+      "parameters": [
+        "1/1267650600228229401496703205376",
+        "1/1606938044258990275541962092341162602522202993782792835301376"
+      ],
+      "rank": 6
+    },
+    {
+      "multiplicity": 7,
+      "degree": 9,
+      "parameters": [
+        "-2/1",
+        "1/3"
+      ],
+      "rank": 6
+    },
+    {
+      "multiplicity": 7,
+      "degree": 9,
+      "parameters": [
+        "1/1267650600228229401496703205376",
+        "1/1606938044258990275541962092341162602522202993782792835301376"
+      ],
+      "rank": 6
+    }
+  ],
+  "jetIndependenceChecks": 48,
+  "linearSystemBanks": [
+    {
+      "name": "full-quadratic-6",
+      "degree": 2,
+      "dimension": 6,
+      "fullRank": 0,
+      "deficient": 24
+    },
+    {
+      "name": "missing-xy-5",
+      "degree": 2,
+      "dimension": 5,
+      "fullRank": 20,
+      "deficient": 4
+    },
+    {
+      "name": "fixed-two-pencils",
+      "degree": 3,
+      "dimension": 5,
+      "fullRank": 18,
+      "deficient": 6
+    },
+    {
+      "name": "nongraph-cubic-ball",
+      "degree": 4,
+      "dimension": 5,
+      "fullRank": 24,
+      "deficient": 0
+    },
+    {
+      "name": "arbitrary-noaffine-degree5",
+      "degree": 5,
+      "dimension": 5,
+      "fullRank": 21,
+      "deficient": 3
+    }
+  ],
+  "restrictionRankChecks": 120,
+  "doubleFactorChecks": 32,
+  "dualBanks": [
+    {
+      "degree": 1,
+      "stock": 8,
+      "requests": 7,
+      "highPoints": 1,
+      "incidenceMass": 14
+    },
+    {
+      "degree": 2,
+      "stock": 16,
+      "requests": 14,
+      "highPoints": 2,
+      "incidenceMass": 28
+    },
+    {
+      "degree": 3,
+      "stock": 23,
+      "requests": 20,
+      "highPoints": 3,
+      "incidenceMass": 41
+    },
+    {
+      "degree": 5,
+      "stock": 37,
+      "requests": 32,
+      "highPoints": 5,
+      "incidenceMass": 67
+    }
+  ],
+  "dualIncidenceChecks": 84,
+  "physicalGuardBanks": [
+    {
+      "distanceBits": 40,
+      "baseLabels": 25,
+      "guards": 50,
+      "queries": 5,
+      "powerChecks": 375
+    },
+    {
+      "distanceBits": 120,
+      "baseLabels": 25,
+      "guards": 50,
+      "queries": 5,
+      "powerChecks": 375
+    },
+    {
+      "distanceBits": 240,
+      "baseLabels": 25,
+      "guards": 50,
+      "queries": 5,
+      "powerChecks": 375
+    }
+  ],
+  "physicalPowerChecks": 1152,
+  "guardTaylorChecks": 1293,
+  "nongraphSpanChecks": 3,
+  "oneSidedControls": [
+    {
+      "distanceBits": 40,
+      "normalDerivative": "1",
+      "threeSites": true
+    },
+    {
+      "distanceBits": 120,
+      "normalDerivative": "1",
+      "threeSites": true
+    },
+    {
+      "distanceBits": 240,
+      "normalDerivative": "1",
+      "threeSites": true
+    }
+  ]
+}
