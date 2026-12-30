@@ -1,0 +1,2 @@
+# Independent audit of T3870 critical reductions
+Native independently verified all six attached SHA-256 entries, exact collar control and forcing-mate physical control matched. Root already checked analytic reduction; these are targeted actual positive controls on the outside-of-cut collar and the three-distinct-paid-pair deletion, not new proof by finite enumeration. Agent's separate rerun of the historical T2055 nine configurations is supplied as data; root independently ran current controls. Original all-r theorem is T3870.
