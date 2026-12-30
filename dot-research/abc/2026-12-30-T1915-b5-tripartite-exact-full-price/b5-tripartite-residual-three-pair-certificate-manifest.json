@@ -1,0 +1,131 @@
+{
+  "version": "1.0",
+  "claim": "Fixed eight roots A A B B A A C C, no direct, t=3 excluded; residual tripartite price exact4",
+  "fullCanonicalRecords": {
+    "format": "JSON.stringify(concatenate parsed arrays in records-00 through records-06 order)",
+    "bytes": 111004,
+    "sha256": "dc707ccf2c679c3cc38267b977a89095a3d1a9bf2604bf586569fb12e4b851e9",
+    "count": 638
+  },
+  "canonical": {
+    "runtime": "<1 s native (full SHA producing pipeline 0.6 s)",
+    "banks": 405,
+    "irredundantBanks": 207,
+    "canonicalBanks": 10,
+    "triples": 630,
+    "assignmentNodes": 111382,
+    "leaves": 6292,
+    "relativeMinimal": 638,
+    "canonicalWordStocks": 977,
+    "contactCapReject": 247302,
+    "starReject": 638,
+    "diamondReject": 0,
+    "pathPassed": 0,
+    "alternatingReject": 144,
+    "gapReject": 494,
+    "verifiedWitnesses": 638
+  },
+  "independent": {
+    "runtime": "1.749 s",
+    "rawBanks": 4096,
+    "bankAtLeast3": 405,
+    "nodes": 4743999,
+    "contactPrunes": 28498768,
+    "colorIntersectionPrunes": 12868080,
+    "crossOverlapPrunes": 7848124,
+    "exactStocks": 1799952,
+    "relativeMinimal": 47280,
+    "alternating": 2932,
+    "gap": 44348,
+    "surviving": 0
+  },
+  "files": [
+    {
+      "name": "b5-tripartite-residual-three-pair-canonical-certificate-replay.js",
+      "bytes": 6565,
+      "sha256": "c37b032e27c9adc4388c2c839da8159e924916851f842b9ca64e723f9728fa93",
+      "range": null
+    },
+    {
+      "name": "b5-tripartite-residual-three-pair-independent-full-bank-replay.js",
+      "bytes": 3203,
+      "sha256": "336fb964e883989cb4125a1594d7c5ec8e816d34e19705ff1e0d943f45704de9",
+      "range": null
+    },
+    {
+      "name": "b5-tripartite-residual-three-pair-certificate-records-00.json",
+      "bytes": 16768,
+      "sha256": "c0c29808cd003256d90ebb6aeee7cb3e7f1d4b5e3c490fa6cc6296a434dceff8",
+      "range": [
+        0,
+        99
+      ]
+    },
+    {
+      "name": "b5-tripartite-residual-three-pair-certificate-records-01.json",
+      "bytes": 17392,
+      "sha256": "483958ee2c7a2d9a6480c6a5b86bfb1ec1dd778ab1385bbe41baea9162c18df5",
+      "range": [
+        100,
+        199
+      ]
+    },
+    {
+      "name": "b5-tripartite-residual-three-pair-certificate-records-02.json",
+      "bytes": 17278,
+      "sha256": "dc2eaa403732931ddde2a004d6e3be034c03c8c14d114d0f59513ef0fc8f6da0",
+      "range": [
+        200,
+        299
+      ]
+    },
+    {
+      "name": "b5-tripartite-residual-three-pair-certificate-records-03.json",
+      "bytes": 17145,
+      "sha256": "cde50843c5038c731e96f9953f3609aa9e2dab35af004dbcc79f34bcd5afb4dd",
+      "range": [
+        300,
+        399
+      ]
+    },
+    {
+      "name": "b5-tripartite-residual-three-pair-certificate-records-04.json",
+      "bytes": 17732,
+      "sha256": "220580110b19b0c38e2395e54e5119552d2e4992dcfa0bb34f87887afbee27e9",
+      "range": [
+        400,
+        499
+      ]
+    },
+    {
+      "name": "b5-tripartite-residual-three-pair-certificate-records-05.json",
+      "bytes": 18391,
+      "sha256": "d1773a146ba0f458dcea6bf1b0a8677abe0f5f3eccc77f572fbcd2d6ee945c9c",
+      "range": [
+        500,
+        599
+      ]
+    },
+    {
+      "name": "b5-tripartite-residual-three-pair-certificate-records-06.json",
+      "bytes": 6956,
+      "sha256": "1762af440162b6eccb39201070303561bad3f1d73a076a521c18101bca808606",
+      "range": [
+        600,
+        637
+      ]
+    },
+    {
+      "name": "b5-tripartite-residual-three-pair-canonical-summary.json",
+      "bytes": 2379,
+      "sha256": "b6bb47a95866b81c717b366208cd5aad5153d51b587572c5b3a6772107af7a03",
+      "range": null
+    },
+    {
+      "name": "b5-tripartite-residual-three-pair-independent-full-bank-native.json",
+      "bytes": 27233,
+      "sha256": "bb5b3c5e9633c3cae358fcdfbc7637034306c6766410f27a24e9ee4de041c171",
+      "range": null
+    }
+  ]
+}
