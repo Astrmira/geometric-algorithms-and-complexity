@@ -1,0 +1,42 @@
+{
+  "models": [
+    {
+      "name": "mixed coplanar and line-degenerate stock",
+      "N": 14,
+      "Lpower2": 89,
+      "queries": 144,
+      "bLower": "1/2744"
+    },
+    {
+      "name": "entire planar stock",
+      "N": 12,
+      "Lpower2": 70,
+      "queries": 144,
+      "bLower": "1/196"
+    }
+  ],
+  "independentRowChecks": 1149,
+  "actualLargeBallQueries": 288,
+  "actualLargePowerChecks": 3744,
+  "nearzeroRankChecks": 1420,
+  "rankPlateauRepairs": 284,
+  "exactRepairNormChecks": 284,
+  "boundaryDiskPowerChecks": 2924,
+  "strictSideChecks": 768,
+  "noncollinearBoundaryReps": 220,
+  "collinearBoundaryReps": 64,
+  "closedExactBoundary": 136,
+  "robustPlaneCarriers": 6,
+  "planeLabelIncidences": 44,
+  "lineCarriers": 5,
+  "lineLabelIncidences": 18,
+  "throughQPartitionChecks": 44,
+  "allSampleSubsets": 16384,
+  "facetLabelIncidencesTotal": 106428,
+  "edgeLabelIncidencesTotal": 47424,
+  "expectedFacetIncidence": "457893961111755/2251799813685248",
+  "expectedFacetLower": "60464333886795/562949953421312",
+  "expectedEdgeIncidence": "755625555/4294967296",
+  "expectedEdgeLower": "755625555/4294967296",
+  "negativeAbsoluteRadius": 1
+}
