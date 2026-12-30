@@ -1,0 +1,44 @@
+{
+  "allHemisphereRays": 392,
+  "strictHemisphereSigns": 2968,
+  "reverseFixedRadiusQueries": 3320,
+  "reverseFixedRadiusPowers": 25328,
+  "unitDirectionChecks": 126,
+  "sampledPhysicalQueries": 1080,
+  "sampledPhysicalPowers": 8136,
+  "fixedRadiusSuffixChecks": 376,
+  "rankTreeSplitChecks": 12,
+  "rankTreeDecompositionChecks": 3891,
+  "copyLowerPhysicalQueries": 28,
+  "copyLowerPhysicalPowers": 1344,
+  "sharedRadiusChecks": 28,
+  "copyIsolationChecks": 28,
+  "copyTransversalChecks": 1,
+  "banks": [
+    {
+      "n": 7,
+      "mode": 0,
+      "hemispheres": 44,
+      "distinctRadii": 7,
+      "testedMultiHitSuffixes": 141
+    },
+    {
+      "n": 8,
+      "mode": 1,
+      "hemispheres": 58,
+      "distinctRadii": 8,
+      "testedMultiHitSuffixes": 235
+    }
+  ],
+  "copy": {
+    "n": 48,
+    "copies": 4,
+    "cloneWeight": 2,
+    "baseLabels": 6,
+    "baseWitnesses": 7,
+    "sharedRadii": 4,
+    "actualWitnesses": 28,
+    "exactBaseTau": 3,
+    "additiveTau": 12
+  }
+}
