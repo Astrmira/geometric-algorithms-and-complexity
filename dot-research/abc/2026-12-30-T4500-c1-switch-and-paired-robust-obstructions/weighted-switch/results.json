@@ -1,0 +1,626 @@
+{
+  "banks": [
+    {
+      "name": "large variable radix",
+      "rad": [
+        4096,
+        2
+      ],
+      "M": 8192,
+      "N": 18036,
+      "A": 13,
+      "thresholdInfo": [
+        {
+          "k": 1664,
+          "direct": 7368,
+          "active": 0,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 9012,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 0,
+              "repairs": 0,
+              "net": 7368,
+              "missMass": 0
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 7368,
+              "missMass": 0
+            }
+          ]
+        },
+        {
+          "k": 3328,
+          "direct": 5032,
+          "active": 2336,
+          "fullBlocks": 4,
+          "maxOriginalLayerUnion": 9012,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 71,
+              "repairs": 0,
+              "net": 5103,
+              "missMass": 9
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 4,
+              "net": 5036,
+              "missMass": 9
+            }
+          ]
+        },
+        {
+          "k": 6656,
+          "direct": 557,
+          "active": 6811,
+          "fullBlocks": 12,
+          "maxOriginalLayerUnion": 9012,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 195,
+              "repairs": 0,
+              "net": 752,
+              "missMass": 110
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 12,
+              "net": 569,
+              "missMass": 153
+            }
+          ]
+        },
+        {
+          "k": 13312,
+          "direct": 80,
+          "active": 7288,
+          "fullBlocks": 7,
+          "maxOriginalLayerUnion": 9012,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 99,
+              "repairs": 0,
+              "net": 179,
+              "missMass": 473
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 7,
+              "net": 87,
+              "missMass": 685
+            }
+          ]
+        },
+        {
+          "k": 4509,
+          "direct": 2839,
+          "active": 4529,
+          "fullBlocks": 9,
+          "maxOriginalLayerUnion": 9012,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 129,
+              "repairs": 0,
+              "net": 2968,
+              "missMass": 27
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 9,
+              "net": 2848,
+              "missMass": 27
+            }
+          ]
+        },
+        {
+          "k": 9018,
+          "direct": 80,
+          "active": 7288,
+          "fullBlocks": 10,
+          "maxOriginalLayerUnion": 9012,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 173,
+              "repairs": 0,
+              "net": 253,
+              "missMass": 293
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 10,
+              "net": 90,
+              "missMass": 623
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "three mixed levels",
+      "rad": [
+        512,
+        32,
+        4
+      ],
+      "M": 65536,
+      "N": 144411,
+      "A": 16,
+      "thresholdInfo": [
+        {
+          "k": 2048,
+          "direct": 58813,
+          "active": 0,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 1488,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 0,
+              "repairs": 0,
+              "net": 58813,
+              "missMass": 0
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 58813,
+              "missMass": 0
+            }
+          ]
+        },
+        {
+          "k": 4096,
+          "direct": 40708,
+          "active": 18105,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 1488,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 746,
+              "repairs": 0,
+              "net": 41454,
+              "missMass": 21
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 40708,
+              "missMass": 22
+            }
+          ]
+        },
+        {
+          "k": 8192,
+          "direct": 4455,
+          "active": 54358,
+          "fullBlocks": 57,
+          "maxOriginalLayerUnion": 1488,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 2185,
+              "repairs": 0,
+              "net": 6640,
+              "missMass": 255
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 57,
+              "net": 4512,
+              "missMass": 305
+            }
+          ]
+        },
+        {
+          "k": 16384,
+          "direct": 637,
+          "active": 40071,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 1488,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 1129,
+              "repairs": 0,
+              "net": 1766,
+              "missMass": 554
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 637,
+              "missMass": 1010
+            }
+          ]
+        },
+        {
+          "k": 36102,
+          "direct": 637,
+          "active": 21962,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 1488,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 326,
+              "repairs": 0,
+              "net": 963,
+              "missMass": 629
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 637,
+              "missMass": 1010
+            }
+          ]
+        },
+        {
+          "k": 72205,
+          "direct": 0,
+          "active": 637,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 1488,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 42,
+              "repairs": 0,
+              "net": 42,
+              "missMass": 1459
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 0,
+              "missMass": 1488
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "many independent lines",
+      "rad": [
+        128,
+        32,
+        16
+      ],
+      "M": 65536,
+      "N": 143948,
+      "A": 16,
+      "thresholdInfo": [
+        {
+          "k": 2048,
+          "direct": 58576,
+          "active": 0,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 700,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 0,
+              "repairs": 0,
+              "net": 58576,
+              "missMass": 0
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 58576,
+              "missMass": 0
+            }
+          ]
+        },
+        {
+          "k": 4096,
+          "direct": 40487,
+          "active": 18089,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 700,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 901,
+              "repairs": 0,
+              "net": 41388,
+              "missMass": 26
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 40487,
+              "missMass": 26
+            }
+          ]
+        },
+        {
+          "k": 8192,
+          "direct": 4455,
+          "active": 36032,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 700,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 2297,
+              "repairs": 0,
+              "net": 6752,
+              "missMass": 222
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 4455,
+              "missMass": 259
+            }
+          ]
+        },
+        {
+          "k": 16384,
+          "direct": 637,
+          "active": 3818,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 700,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 175,
+              "repairs": 0,
+              "net": 812,
+              "missMass": 402
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 637,
+              "missMass": 402
+            }
+          ]
+        },
+        {
+          "k": 35987,
+          "direct": 637,
+          "active": 0,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 700,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 0,
+              "repairs": 0,
+              "net": 637,
+              "missMass": 402
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 637,
+              "missMass": 402
+            }
+          ]
+        },
+        {
+          "k": 71974,
+          "direct": 0,
+          "active": 637,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 700,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 54,
+              "repairs": 0,
+              "net": 54,
+              "missMass": 671
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 0,
+              "missMass": 700
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two distinct large active radices",
+      "rad": [
+        256,
+        128,
+        2
+      ],
+      "M": 65536,
+      "N": 144057,
+      "A": 16,
+      "thresholdInfo": [
+        {
+          "k": 2048,
+          "direct": 58736,
+          "active": 0,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 1105,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 0,
+              "repairs": 0,
+              "net": 58736,
+              "missMass": 0
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 58736,
+              "missMass": 0
+            }
+          ]
+        },
+        {
+          "k": 4096,
+          "direct": 40632,
+          "active": 18104,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 1105,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 921,
+              "repairs": 0,
+              "net": 41553,
+              "missMass": 21
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 40632,
+              "missMass": 23
+            }
+          ]
+        },
+        {
+          "k": 8192,
+          "direct": 4455,
+          "active": 54281,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 1105,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 2663,
+              "repairs": 0,
+              "net": 7118,
+              "missMass": 263
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 4455,
+              "missMass": 339
+            }
+          ]
+        },
+        {
+          "k": 16384,
+          "direct": 637,
+          "active": 39995,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 1105,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 1217,
+              "repairs": 0,
+              "net": 1854,
+              "missMass": 610
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 637,
+              "missMass": 799
+            }
+          ]
+        },
+        {
+          "k": 36014,
+          "direct": 637,
+          "active": 0,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 1105,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 0,
+              "repairs": 0,
+              "net": 637,
+              "missMass": 799
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 637,
+              "missMass": 799
+            }
+          ]
+        },
+        {
+          "k": 72028,
+          "direct": 0,
+          "active": 637,
+          "fullBlocks": 0,
+          "maxOriginalLayerUnion": 1105,
+          "runs": [
+            {
+              "mode": 0,
+              "sample": 55,
+              "repairs": 0,
+              "net": 55,
+              "missMass": 1088
+            },
+            {
+              "mode": 1,
+              "sample": 0,
+              "repairs": 0,
+              "net": 0,
+              "missMass": 1105
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "thresholds": 24,
+  "layerLines": 62850,
+  "eligibilityChecks": 543358,
+  "directMarkChecks": 331095,
+  "activeRateChecks": 334978,
+  "heterogeneousRates": 58736,
+  "dyadicRateChecks": 334978,
+  "lightDiscardChecks": 377100,
+  "fullBlocks": 99,
+  "poissonSamples": 13378,
+  "repairs": 99,
+  "forcedRepairRuns": 24,
+  "retainedGapChecks": 531786,
+  "originalMissGapChecks": 4577328,
+  "jointUnionBounds": 48,
+  "actualHeavyUnions": 316,
+  "actualHeavyMarked": 316,
+  "dyadicHarmonicBands": 86,
+  "directMarkAggregateChecks": 20
+}
