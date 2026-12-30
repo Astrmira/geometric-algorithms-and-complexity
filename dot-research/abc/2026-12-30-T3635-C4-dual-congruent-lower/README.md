@@ -1,0 +1,1 @@
+Root evaluated actual affine-dual ellipse construction, strict incidence preserving aspect budget and heavy thresholds; source SHA/native integer replay MATCH. Dual strong lower Omega(R log min(R,kappa)); no weak lower, no complete aspect-sensitive matching upper claimed here.
