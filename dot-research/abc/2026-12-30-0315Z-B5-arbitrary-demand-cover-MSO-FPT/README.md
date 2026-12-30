@@ -1,0 +1,3 @@
+# Arbitrary H bounded cover via MSO2
+
+Root audited prior exact disk paid cap (arbitrary realizable H), repeated slot reduction, wheel frame, radial bounded-width host and full reachability/planarity formula. Both native finite controls independently matched exactly. The exact model-checking optimization is a theoretical bounded-treewidth MSO2 cardinality theorem, not a new implemented general MSO engine. Fixed connected scaffold FPT(k+b) exact, FPT(k) when K roots each occur at most once per face; prior specialized algorithm classes remain useful. Arbitrary repeated cover-corner b cannot silently be dropped.

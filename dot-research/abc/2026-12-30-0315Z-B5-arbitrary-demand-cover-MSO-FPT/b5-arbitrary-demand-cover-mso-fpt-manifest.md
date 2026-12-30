@@ -1,0 +1,5 @@
+# Manifest
+Proof /agent_notes/geometry_campaign/abc-resume-20261229/b5-arbitrary-demand-cover-mso-fpt-proof.md
+Circular/identity wheel reduction standalone source /agent_notes/geometry_campaign/abc-resume-20261229/b5-circular-cover-mso-wheel-fpt-replay.js, 8172 bytes SHA256 78e44882afc33e6c70382b7d958df9b428fdaef830d9f83b53dbf4fbf2a202b6, native.json. Node 24.24.0 13.600s exit0.
+Multiface structural host standalone source /agent_notes/geometry_campaign/abc-resume-20261229/b5-multiface-cover-mso-host-replay.js, 8967 bytes SHA256 7282c0e6e44d62480be8fe08521a1099eca0606357e83abf79b0dcf57859180b, native.json. Node 24.24.0 2.376s exit0.
+Theoretical proof uses standard fixed-formula bounded-treewidth MSO2/LinEMSO and previously established arbitrary circular price cap; finite controls do not execute an MSO solver.
