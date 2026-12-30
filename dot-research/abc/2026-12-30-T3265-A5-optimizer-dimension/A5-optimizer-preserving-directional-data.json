@@ -1,0 +1,273 @@
+{
+  "algebraicTableEnumeration": [
+    {
+      "m": 2,
+      "all": 9,
+      "radiusAcyclic": 3,
+      "mixedTypesRejected": 4,
+      "ownNonmatchingRejected": 2,
+      "perOwnCount": [
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "m": 3,
+      "all": 82,
+      "radiusAcyclic": 7,
+      "mixedTypesRejected": 45,
+      "ownNonmatchingRejected": 30,
+      "perOwnCount": [
+        [
+          1,
+          1
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          36,
+          0
+        ],
+        [
+          36,
+          6
+        ]
+      ]
+    },
+    {
+      "m": 4,
+      "all": 1313,
+      "radiusAcyclic": 25,
+      "mixedTypesRejected": 736,
+      "ownNonmatchingRejected": 552,
+      "perOwnCount": [
+        [
+          1,
+          1
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          144,
+          0
+        ],
+        [
+          576,
+          0
+        ],
+        [
+          576,
+          24
+        ]
+      ]
+    },
+    {
+      "m": 5,
+      "all": 32826,
+      "radiusAcyclic": 121,
+      "mixedTypesRejected": 18425,
+      "ownNonmatchingRejected": 14280,
+      "perOwnCount": [
+        [
+          1,
+          1
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          400,
+          0
+        ],
+        [
+          3600,
+          0
+        ],
+        [
+          14400,
+          0
+        ],
+        [
+          14400,
+          120
+        ]
+      ]
+    }
+  ],
+  "actualUnequalRadiusStocks": [
+    {
+      "m": 3,
+      "d": 3,
+      "Q": "9000",
+      "minDirectionalMargin": [
+        "2582280479",
+        "15550275600000"
+      ],
+      "guaranteed": [
+        "1",
+        "18000"
+      ]
+    },
+    {
+      "m": 3,
+      "d": 4,
+      "Q": "4000",
+      "minDirectionalMargin": [
+        "969067071",
+        "2132686400000"
+      ],
+      "guaranteed": [
+        "1",
+        "8000"
+      ]
+    },
+    {
+      "m": 3,
+      "d": 5,
+      "Q": "36000",
+      "minDirectionalMargin": [
+        "1443549666911",
+        "24882236481600000"
+      ],
+      "guaranteed": [
+        "1",
+        "72000"
+      ]
+    },
+    {
+      "m": 5,
+      "d": 3,
+      "Q": "25000",
+      "minDirectionalMargin": [
+        "11871979959",
+        "130200410000000"
+      ],
+      "guaranteed": [
+        "1",
+        "50000"
+      ]
+    },
+    {
+      "m": 5,
+      "d": 4,
+      "Q": "9000",
+      "minDirectionalMargin": [
+        "2582280479",
+        "15550275600000"
+      ],
+      "guaranteed": [
+        "1",
+        "18000"
+      ]
+    },
+    {
+      "m": 5,
+      "d": 5,
+      "Q": "36000",
+      "minDirectionalMargin": [
+        "1443549666911",
+        "24882236481600000"
+      ],
+      "guaranteed": [
+        "1",
+        "72000"
+      ]
+    },
+    {
+      "m": 12,
+      "d": 3,
+      "Q": "144000",
+      "minDirectionalMargin": [
+        "20641910639231",
+        "1592511020294400000"
+      ],
+      "guaranteed": [
+        "1",
+        "288000"
+      ]
+    },
+    {
+      "m": 12,
+      "d": 4,
+      "Q": "16000",
+      "minDirectionalMargin": [
+        "17761068519",
+        "136521478400000"
+      ],
+      "guaranteed": [
+        "1",
+        "32000"
+      ]
+    },
+    {
+      "m": 12,
+      "d": 5,
+      "Q": "81000",
+      "minDirectionalMargin": [
+        "533850011",
+        "24299643600000"
+      ],
+      "guaranteed": [
+        "1",
+        "162000"
+      ]
+    },
+    {
+      "m": 33,
+      "d": 3,
+      "Q": "1089000",
+      "minDirectionalMargin": [
+        "1184150941214711",
+        "688782126311888400000"
+      ],
+      "guaranteed": [
+        "1",
+        "2178000"
+      ]
+    },
+    {
+      "m": 33,
+      "d": 4,
+      "Q": "36000",
+      "minDirectionalMargin": [
+        "1443549666911",
+        "24882236481600000"
+      ],
+      "guaranteed": [
+        "1",
+        "72000"
+      ]
+    },
+    {
+      "m": 33,
+      "d": 5,
+      "Q": "144000",
+      "minDirectionalMargin": [
+        "20641910639231",
+        "1592511020294400000"
+      ],
+      "guaranteed": [
+        "1",
+        "288000"
+      ]
+    }
+  ],
+  "invertedDirectionalChecks": 14886,
+  "originalDistanceChecks": 14886,
+  "distinctSourceRadiusChecks": 306
+}
