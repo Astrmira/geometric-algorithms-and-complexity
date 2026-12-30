@@ -1,0 +1,2 @@
+# Root independent replay
+The native source and all actual/support crossing counts reproduce. The original replay line for A=7/3, B=3/2, tan(phi/2)=1/80 contains a copied trace from a different row. The exact independent Fraction expression 2+(14/9-9/14)^2*(2*(1/80)/(1+(1/80)^2))^2 equals 325326734338/162621047169, not 20898179735714/10449088575025. The author independently confirmed this correction; all other counts and numeric values match. Original frozen files are retained.
