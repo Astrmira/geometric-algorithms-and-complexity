@@ -1,0 +1,1 @@
+Root read proof, verified all manifest byte sizes and SHA-256, and native Python replay byte-identical. Near each fixed resonance λ, arbitrary-stock density gap Θ_λ(Δ²), not a claimed sharp coefficient or bound uniform in λ. The argument uses actual good patches, primitive shape singular-value margin linear in Δ, and true finite-window charge, not a restricted lattice lower.
