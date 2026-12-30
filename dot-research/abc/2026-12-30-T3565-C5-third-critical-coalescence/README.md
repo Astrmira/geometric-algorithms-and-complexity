@@ -1,0 +1,1 @@
+Root reviewed tangent divided-score local coverage, global insertion and real-coordinate interval robustness; all 17 source hashes and native exact replay matched. Third true fixed critical stock, its positive perturbation neighborhood, not all critical stocks.

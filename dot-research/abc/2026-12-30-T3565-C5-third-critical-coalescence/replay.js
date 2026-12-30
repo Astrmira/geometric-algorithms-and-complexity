@@ -1,0 +1,1 @@
+const fs=require('fs');let code=['physical.js','det.js','projection.js','insertion.js','robust.js','mixed.js','auto-root.js','direction.js','complete-local.js','robust-local.js','driver.js'].map(n=>fs.readFileSync(n,'utf8')).join('\n');let result=new Function('fs',code)(fs);console.log(JSON.stringify(result));
