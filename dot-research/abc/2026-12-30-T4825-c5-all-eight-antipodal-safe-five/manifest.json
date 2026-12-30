@@ -1,0 +1,74 @@
+{
+  "title": "All eight antipodal pairs in R4 admit an unsigned safe five",
+  "entries": [
+    {
+      "file": "proof.md",
+      "path": "/agent_notes/abc-c5-all8-antipodal-safe5/proof.md",
+      "sha256": "b0524bd9d6a85d2f5afb17957e2d6a42775a85721ba88d3c6e4f663735a84a7f",
+      "bytes": 14641
+    },
+    {
+      "file": "verify.py",
+      "path": "/agent_notes/abc-c5-all8-antipodal-safe5/verify.py",
+      "sha256": "684b68d1b39e4d4bbb2cf067d61be617902466c3104b11486fe9aa606e1bcb4f",
+      "bytes": 7847
+    },
+    {
+      "file": "replay.txt",
+      "path": "/agent_notes/abc-c5-all8-antipodal-safe5/replay.txt",
+      "sha256": "c81e889656f2a07513afaaa7a6ef1a0493d27781002187c528f12d4acbefdf01",
+      "bytes": 2806
+    },
+    {
+      "file": "cert-00.b64",
+      "path": "/agent_notes/abc-c5-all8-antipodal-safe5/cert-00.b64",
+      "sha256": "ebc0b529e7c91af34a1c1078b41a5a7d8a38f396991ca0f8e6930a6e378329ad",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-01.b64",
+      "path": "/agent_notes/abc-c5-all8-antipodal-safe5/cert-01.b64",
+      "sha256": "1859f4fb175c2433e4bcd3dde7c36923219c23a0e7b887621dd66ebf8d79212b",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-02.b64",
+      "path": "/agent_notes/abc-c5-all8-antipodal-safe5/cert-02.b64",
+      "sha256": "075419b7ce1980110bf3d4a5cef775cefbf480e6fbf882936f65ec0b940cec8d",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-03.b64",
+      "path": "/agent_notes/abc-c5-all8-antipodal-safe5/cert-03.b64",
+      "sha256": "6634e81788c2a0dc5b0b02ea13b8a9ce990a349965de61d39ca2db07fceb7229",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-04.b64",
+      "path": "/agent_notes/abc-c5-all8-antipodal-safe5/cert-04.b64",
+      "sha256": "d19683f6acdafb7b7aa1f6162e98a697633e1f9b611d864df028636a3ff35187",
+      "bytes": 47124
+    }
+  ],
+  "run": "python3 verify.py",
+  "binary": {
+    "filename": "cert.json.gz",
+    "bytes": 179341,
+    "sha256": "bc8b7035d1545de75f29d38ea83c13fd247a4ee9d1dee37f4b59b331903bd007",
+    "assembly": "Concatenate cert-00.b64 through cert-04.b64 in that order, standard base64 decode."
+  },
+  "summary": {
+    "prefixClasses": 11,
+    "coreClauses": 11226,
+    "GPClausesInCore": 0,
+    "RUPAdditions": 1532,
+    "RUPHints": 69450,
+    "RUPliterals": 225273,
+    "verifiedPrefixExtensions": [
+      16,
+      120,
+      908
+    ]
+  },
+  "scope": "All 16 distinct centrally symmetric R4 points, all unsigned strict affine 3-cap traces. Arbitrary compatible stereographic pole for exact inscribed antipodes. Also nonsymmetric-neighborhood robustness for generic no-half circuit bases. Free H16 still open."
+}
