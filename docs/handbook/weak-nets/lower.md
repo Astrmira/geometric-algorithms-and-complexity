@@ -8,6 +8,8 @@
 
 **末层的一次改动。** [2097](../../../notes/2097_a_terminal_parity_word_pays_for_all_early_square_positions.md#s1) 让普通读数认得一个标记，平方读数只认得包含标记的集合。记录数及预算都增加同阶的因子。所有短前缀都能使用这个尚未平移的词。配合 [2094](../../../notes/2094_attaining_the_critical_three_phase_rate_in_the_planar_lower_bound.md#s3) 在临界参数下留出的可和误差，得到 $\xi_0\approx3.888861240964499$ 附近的三重对数指数，严格包围见 [2097](../../../notes/2097_a_terminal_parity_word_pays_for_all_early_square_positions.md#main)。
 
+**共同标记的费用。** [2103](../../../notes/2103_weighted_tail_witnesses_for_overlapping_shift_labels.md#s1) 按两次独立尾部抽样给交叠见证加权。对每串只有一次位移、总码单射且删除单层时串数按比例缩小的模型，[2104](../../../notes/2104_a_positive_cost_per_common_marker_without_a_designated_column.md#s1) 不指定特殊列便能给出每层约 $0.311793$ 的自然对数成本。两列可读且满足[尾部差集条件](../../../notes/2104_a_positive_cost_per_common_marker_without_a_designated_column.md#s4)时，系数恢复到约 $0.649471$。这些限制不适用于任意多平移表。
+
 [2093](../../../notes/2093_optimal_rotation_and_stability_for_three_gaussian_prefix_columns.md#main) 对前缀各自支付平方位置的预算给出最优增长率及偏离代价，[2095](../../../notes/2095_a_uniform_integer_support_bound_before_congruence_selection.md#main) 处理取公共同余类之前的整数版本。[2096](../../../notes/2096_mixed_covariances_in_the_four_position_gaussian_test.md#main) 另给出四位置高斯检验的矩阵条件。这些比较均须保留模型假设。
 
 [从整数块到三层前缀](#part-1) · [多层时刻表与位数预算](#part-2) · [双二次投影和递归数位](#part-3) · [不同表之间的平移成本](#part-4) · [沿价格递推和列长分配](#part-5) · [四列模型的进一步限制](#part-6)

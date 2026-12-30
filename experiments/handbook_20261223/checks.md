@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 281 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 282 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -324,8 +324,9 @@
 | 279 | [four_step_counts_and_geometric_reports.py](four_step_counts_and_geometric_reports.py) | 2098–2100　四步重数、几何重合及十一条路径的分档 | [记录](全量复算.txt#L1741-L1744) |
 | 280 | [two_projections_for_sixteen_paths.py](two_projections_for_sixteen_paths.py) | 2101　两端谱矩阵的路径数及十六条路的阈值 | [记录](全量复算.txt#L1746-L1748) |
 
-## 第 281 至 281 组
+## 第 281 至 282 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
 | 281 | [fixed_stars_and_unequal_report_precisions.py](fixed_stars_and_unequal_report_precisions.py) | 2102　删除回退、分块内积、不同末行和不等精度的实阶估计 | [记录](全量复算.txt#L1750-L1753) |
+| 282 | [weighted_tail_witnesses_and_marker_costs.py](weighted_tail_witnesses_and_marker_costs.py) | 2103–2104　尾部交叠见证、配对熵差和共同标记的成本区间 | [记录](全量复算.txt#L1755-L1758) |
