@@ -1,0 +1,3 @@
+# B5: two available rim faces, minimal exact price with unique perfect matching
+
+For the spaced old-cycle scaffold with private matched leaves, complete cross-color join at r circular runs per color costs exactly r new pairs even when one requires a unique ordinary perfect matching; arbitrary allocation/depth in both old disk sides cannot improve price. New folded two monotone paths achieve the minimum, contrasting fixed single-face wheel uniqueness obstruction. This is the specified cycle subclass, not arbitrary old graph sharing. Native independent full JSON matched 240 actual stocks, 24,600 terminals, 148,178 edges and 6,613,560 old-pair reachability checks.
