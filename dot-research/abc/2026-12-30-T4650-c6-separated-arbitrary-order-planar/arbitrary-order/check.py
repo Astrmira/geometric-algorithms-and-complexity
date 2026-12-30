@@ -1,0 +1,306 @@
+from fractions import Fraction as F
+from itertools import combinations
+from math import gcd,lcm
+import random,json
+
+def dot(a,b):return sum(x*y for x,y in zip(a,b))
+def sub(a,b):return tuple(x-y for x,y in zip(a,b))
+def add(a,b):return tuple(x+y for x,y in zip(a,b))
+def sc(a,s):return tuple(x*s for x in a)
+def norm2(a):return dot(a,a)
+def sphere(u,v):
+    u,v=F(u),F(v);d=1+u*u+v*v
+    return (2*u/d,2*v/d,(u*u+v*v-1)/d)
+def inverse(p):
+    a=norm2(p);d=1+a
+    return tuple(2*x/d for x in p)+((a-1)/d,)
+def introw(x):
+    z=(F(1),)+tuple(map(F,x));d=lcm(*(a.denominator for a in z))
+    return tuple(int(a*d) for a in z)
+def det(M):
+    M=[list(x) for x in M];n=len(M);prev=1;sgn=1
+    if not n:return 1
+    for k in range(n-1):
+        i=next((i for i in range(k,n) if M[i][k]),None)
+        if i is None:return 0
+        if i!=k:M[i],M[k]=M[k],M[i];sgn=-sgn
+        p=M[k][k]
+        for i in range(k+1,n):
+            for j in range(k+1,n):
+                a=M[i][j]*p-M[i][k]*M[k][j];assert a%prev==0
+                M[i][j]=a//prev
+            M[i][k]=0
+        prev=p
+    return sgn*M[-1][-1]
+def cof(rows):
+    d=len(rows)
+    return tuple(((-1)**j)*det([[r[k] for k in range(d+1) if k!=j] for r in rows]) for j in range(d+1))
+def faces(P):
+    d=len(P[0]);R=[introw(x) for x in P];out={}
+    for ids in combinations(range(len(P)),d):
+        n=cof([R[i] for i in ids])
+        if not any(n):continue
+        V=[dot(n,r) for r in R]
+        if min(V)<0<max(V) or min(V)==max(V)==0:continue
+        if min(V)<0:n=tuple(-x for x in n);V=[-x for x in V]
+        z=tuple(i for i,v in enumerate(V) if v==0)
+        g=gcd(*n);n=tuple(x//g for x in n)
+        out[z]=n
+    return out
+def edgegraph(fs):
+    E=set()
+    for z in fs:
+        assert len(z)==3
+        E.update(combinations(z,2))
+    return E
+def planar_edges_general(P):
+    # For the controls all angular hulls are full-dimensional and simplicial.
+    return edgegraph(faces(P))
+def sample_dirs(n,rng):
+    A=[]
+    while len(A)<n:
+        u=F(rng.randrange(-20,21),rng.randrange(2,17));v=F(rng.randrange(-20,21),rng.randrange(2,17))
+        p=sphere(u,v)
+        if p not in A:A.append(p)
+    return A
+def margin2(A,E,Fc):
+    R=[]
+    non=0
+    for i,j in combinations(range(len(A)),2):
+        if (i,j) in E:continue
+        non+=1;m=sc(add(A[i],A[j]),F(1,2))
+        for z,q in Fc.items():
+            a=q[0]+dot(q[1:],m);assert a>0
+            R.append(a*a/F(norm2(q[1:])))
+    return min(R) if R else F(1),non
+def typecenter(q):
+    c=q[0];a=q[1:4];b=q[4];k=c+b
+    if not k:return 'plane',None
+    return ('empty_interior' if k>0 else 'empty_exterior'),tuple(F(-x,k) for x in a)
+def four_color(n,E):
+    N=[set() for _ in range(n)]
+    for a,b in E:N[a].add(b);N[b].add(a)
+    C=[-1]*n
+    def rec():
+        left=[i for i in range(n) if C[i]<0]
+        if not left:return True
+        i=max(left,key=lambda j:(len({C[x] for x in N[j] if C[x]>=0}),len(N[j])))
+        for c in range(4):
+            if any(C[x]==c for x in N[i]):continue
+            C[i]=c
+            if rec():return True
+        C[i]=-1;return False
+    assert rec()
+    return C
+import collections
+def circle(t):
+    t=F(t);d=1+t*t
+    return (F(4,5)*(1-t*t)/d,F(4,5)*2*t/d)
+def angular_stock():
+    top=[F(-3),F(-7,5),F(-2,3),F(0),F(3,5),F(8,5),F(4)]
+    bottom=[F(-5,2),F(-1),F(1,4),F(1),F(5,2)]
+    return [circle(t)+(F(3,5),) for t in top]+[circle(t)+(F(-3,5),) for t in bottom]
+def angular_graph(A):
+    F3=faces(A);count=collections.Counter()
+    for z in F3:
+        for e in combinations(z,2):count[e]+=1
+    E={e for e,m in count.items() if m>=2};co=set(count)
+    return E,co,F3
+def lift(A,z,theta=F(0),second=False):
+    return [(p[0],p[1],v*v-2*theta*v if second else v) for p,v in zip(A,z)]
+def supporting_candidate(R,ids):
+    n=cof([R[i] for i in ids])
+    if not any(n):return None
+    s=[dot(n,r) for r in R]
+    if min(s)<0<max(s) or min(s)==max(s)==0:return None
+    if min(s)<0:n=tuple(-q for q in n);s=[-q for q in s]
+    z=tuple(i for i,v in enumerate(s) if v==0)
+    if z!=tuple(ids):return None
+    g=gcd(*n);return tuple(q//g for q in n)
+def make_stock(A,z,theta,eps):
+    P=[sc(a,1+eps*v) for a,v in zip(A,z)]
+    P.append((F(0),F(0),F(3)+3*theta*eps))
+    return P
+
+def ref_stock():
+    top=[(F(t,2),F(t*t,6),F(1)) for t in (-3,-2,-1,0,1,2,4)]
+    bottom=[circle(t)+(F(-1),) for t in (F(-5,2),F(-1),F(1,4),F(1),F(5,2))]
+    return top+bottom
+def lift_branch(A,z,branch,side=1):
+    # sigma r: top nearest for +, farthest for -.
+    # bottom opposite finite branch because outward normal -z.
+    H=[]
+    for a,b in zip(A,z):
+        if branch=='infinite':h=side*b
+        elif branch=='nearest':h=side*b-side*norm2(a)/4
+        else:h=side*b+side*norm2(a)/4
+        H.append((a[0],a[1],h))
+    return H
+def slope(A,H,T):
+    i,j,k=T;a=sub(A[j],A[i]);b=sub(A[k],A[i])
+    d=a[0]*b[1]-a[1]*b[0];assert d
+    x=H[j][2]-H[i][2];y=H[k][2]-H[i][2]
+    return ((x*b[1]-y*a[1])/d,(a[0]*y-b[0]*x)/d)
+def upper(Fc):return [z for z,q in Fc.items() if q[-1]<0]
+def branch_stock(A,z,branch,eps,w):
+    P=[add(sc(a,eps),(F(0),F(0),eps*eps*h)) for a,h in zip(A,z)]
+    P.append(w);return P
+
+def orient2(a,b,c):
+    return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+def cross2(e,f,A):
+    a,b=(A[i] for i in e);c,d=(A[i] for i in f)
+    return orient2(a,b,c)*orient2(a,b,d)<0 and orient2(c,d,a)*orient2(c,d,b)<0
+def strict_no3(Fc,A):
+    for z in Fc:
+        for tri in combinations(z,3):
+            a,b,c=(A[i] for i in tri)
+            u=sub(b,a);v=sub(c,a)
+            assert any(u[j]*v[k]-u[k]*v[j] for j,k in combinations(range(3),2))
+def facexy(z,A):
+    # For top/bottom polygons use xy. All side facets already triangles.
+    q=z[0]
+    if len(z)>3:assert all(A[i][2]==A[q][2] for i in z)
+    return A
+def local_ref(with_interior):
+    A=ref_stock(); nt=7
+    if with_interior:
+        rng=random.Random(10937)
+        top=A[:nt]
+        for _ in range(4):
+            while True:
+                c=[F(rng.randrange(1,11)) for a in A[:nt]];s=sum(c)
+                a=tuple(sum(cj*p[k] for cj,p in zip(c,A[:nt]))/s for k in range(3))
+                if any(orient2(*[top[i] for i in pair],a)==0 for pair in combinations(range(len(top)),2)):continue
+                top=top+[a];break
+        A=top+A[nt:];nt=len(top)
+    return A,nt
+def spherical_top(a,eps):
+    r=F(2);u=eps*a[0]/(2*r);v=eps*a[1]/(2*r)
+    return add(sc(sphere(u,v),r),(F(0),F(0),r+eps))
+def exterior(eps):
+    r=F(2)
+    W=[(F(0),F(0),2*r+eps)]
+    W += [add(sc(sphere(u,v),r),(F(0),F(0),r+eps)) for u,v in [(1,0),(0,1),(-1,0),(0,-1),(F(1,2),F(2,3))]]
+    return W
+def full_graph(A,nt,P,allow_ns=False,added=()):
+    AE,AC,AF=angular_graph(A);strict_no3(AF,A)
+    FC=faces([inverse(p) for p in P]);na=len(A)
+    G={z:set() for z in AF if len(z)>3};E=set(AE);stats=collections.Counter()
+    for f,n in FC.items():
+        L=[i for i in f if i<na]
+        W=[i for i in f if i>=na]
+        if not W or not L:continue
+        stats['crossing']+=1
+        if len(f)!=4:
+            if not allow_ns:return None
+            stats['nonsimplex']+=1
+            continue
+        stats['local'+str(len(L))+'_ext'+str(len(W))]+=1
+        for e in combinations(L,2):
+            stats['pairs']+=1
+            if e in AE:continue
+            assert e in AC,('noncofacial',e,f)
+            z,=[z for z in AF if set(e)<=set(z)]
+            assert len(z)>3
+            G[z].add(e);E.add(e);stats['diagonal_or_interior']+=1
+    for e in added:
+        z,=[z for z in AF if set(e)<=set(z)];G[z].add(e);E.add(e)
+    for z,EE in G.items():
+        for e,f in combinations(sorted(EE),2):
+            if set(e)&set(f):continue
+            assert not cross2(e,f,A),('cross',e,f,z)
+            stats['disjoint_face_pair_tests']+=1
+    C=four_color(len(A),E)
+    assert all(C[i]!=C[j] for i,j in E)
+    stats['facets']=len(FC)
+    stats['distinct_supported_pairs']=len(E)
+    stats['true_nonedge_pairs']=sum(map(len,G.values()))
+    return stats,FC,G,C,AE
+def perturb_stock(A,nt,eps,k,rng):
+    P=[]
+    for a in A[:nt]:
+        z=spherical_top(a,eps);P.append(add(z,(F(0),F(0),eps**k*F(rng.randrange(-30,31),31))))
+    for a in A[nt:]:
+        # Bottom high-order jets not constrained to top sphere.
+        P.append(add(sc(a,eps),(F(0),F(0),eps*eps*F(rng.randrange(-20,21),23))))
+    for w in exterior(eps):
+        P.append(add(w,(F(0),F(0),eps**k*F(rng.randrange(-30,31),37))))
+    return P
+def solve2(a,b,c,d,x,y):
+    D=a*d-b*c
+    if not D:return None
+    return ((x*d-y*b)/D,(a*y-c*x)/D)
+def edge_witness(P,local,e,ext,tie,sgn=1):
+    # Top face z coefficient normalized to +1; choose outward direction of
+    # the selected tie polygon edge; exact pair+outside equations solve h,k.
+    i,j=e;u=sub(P[i],P[j]);d=(-u[1],u[0]);evec=u[:2]
+    if any(dot(d,sub(P[i][:2],P[l][:2]))<0 for l in tie if l not in e):d=sc(d,-1)
+    assert all(dot(d,sub(P[i][:2],P[l][:2]))>0 for l in tie if l not in e)
+    def row(x,y,delta):
+        a=sub(P[x],P[y]);b=norm2(P[x])-norm2(P[y])
+        return dot(a[:2],evec),b,-a[2]-delta*dot(a[:2],d)
+    for v in range(2,130):
+        delta=F(1,2**v)
+        for w in ext:
+            a,b,x=row(i,j,delta);c,d0,y=row(i,w,delta)
+            hk=solve2(a,b,c,d0,x,y)
+            if hk is None:continue
+            h,k=hk;t=add(sc(d,delta),sc(evec,h))
+            vals=[p[2]+dot(t,p[:2])+k*norm2(p) for p in P]
+            z=vals[i];contacts=tuple(l for l,x in enumerate(vals) if x==z)
+            if max(vals)!=z:continue
+            if set(contacts)&set(local)!=set(e):continue
+            if not set(contacts)&set(ext):continue
+            return {'pair':e,'witness':w,'t':list(map(str,t)),'k':str(k),'contacts':contacts,'delta_power':v}
+    raise ValueError(('no pair witness',e))
+def ns_stock():
+    A,nt=local_ref(True);n=len(A);eps=F(1,1024);power=5
+    tie=tuple(range(7,11))
+    assert nt==11
+    P=[]
+    for i,a in enumerate(A[:nt]):
+        p=spherical_top(a,eps)
+        if i not in tie:p=add(p,(F(0),F(0),-eps**power))
+        P.append(p)
+    P += [sc(a,eps) for a in A[nt:]]+exterior(eps)
+    ext=tuple(range(n,len(P)))
+    c=(F(0),F(0),F(2)+eps);k=-F(1)/(2*c[2]);scores=[p[2]+k*norm2(p) for p in P]
+    assert tuple(i for i,v in enumerate(scores) if v==max(scores))==tie+ext
+    old=faces([inverse(p) for p in P]);assert tie+ext in old
+    # Actual convex hull edges in projected selected tie stock (may include
+    # one interior label; at least three edges, all interior to reference F).
+    edges=[]
+    for i,j in combinations(tie,2):
+        signs=[orient2(P[i],P[j],P[l]) for l in tie if l not in (i,j)]
+        if min(signs)>0 or max(signs)<0:edges.append((i,j))
+    cert=[edge_witness(P,range(n),e,ext,tie) for e in edges]
+    G=full_graph(A,nt,P,True,edges);assert G
+    stats,FC,D,C,AE=G
+    assert all(e not in AE for e in edges)
+    assert all(len(x['contacts'])>=3 for x in cert)
+    return dict(reference=[list(map(str,a)) for a in A],eps=str(eps),tie=tie,exterior=ext,full_facet=tie+ext,normal=list(map(str,old[tie+ext])),pair_certificates=cert,stats=dict(stats),colors=C)
+def main():
+    rng=random.Random(981237);total=collections.Counter();wits=[]
+    for inside in (False,True):
+      A,nt=local_ref(inside);na=len(A)
+      for power in (3,5,8):
+        for rep in range(2):
+            for attempt in range(15):
+                eps=F(1,2**(6+attempt));P=perturb_stock(A,nt,eps,power,rng)
+                R=full_graph(A,nt,P)
+                if R is None:continue
+                z,FC,G,C,AE=R
+                if not z['local2_ext2'] or not z['true_nonedge_pairs']:continue
+                total.update(z);total['stocks']+=1;total['interior_stocks']+=int(inside);total['power_'+str(power)]+=1
+                total['max_eps_power']=max(total['max_eps_power'],6+attempt)
+                ext_used={w for f in FC if any(i<na for i in f) for w in f if w>=na}
+                total['external_labels_used']+=len(ext_used)
+                if rep==0:
+                    wits.append(dict(interior=inside,power=power,eps=str(eps),reference=[list(map(str,a)) for a in A],projected=[list(map(str,a)) for a in P],stats=dict(z),colors=C,face_pair_graphs=[dict(face=f,pairs=sorted(g)) for f,g in G.items()]))
+                break
+            else:raise ValueError(('fail',inside,power,rep))
+    print(json.dumps(dict(total),separators=(',',':')),flush=True)
+    print(json.dumps(dict(witnesses=wits),separators=(',',':')),flush=True)
+    print(json.dumps(dict(nonsimplex=ns_stock()),separators=(',',':')),flush=True)
+if __name__=='__main__':main()
