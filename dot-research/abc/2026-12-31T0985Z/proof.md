@@ -1,0 +1,24 @@
+# Further general old-cover bound from fully mixed doubled-pair flips
+
+This short refinement of b5-circular-sign-run-slot-exact-independent-cover-price-proof.md strengthens the general (nonbipartite K permitted) upper for m>=4 to
+
+    paid <= binom(m,2) + floor((5m-3)/2),
+
+even with all direct old-old comparisons forbidden and with arbitrarily many old labels and unrestricted comparison depth. The earlier exact independent-cover maximum binom(m,2)+2m-1 remains unchanged. In particular the general worst-case no-direct price is now confined within a gap floor((m-1)/2) of the independently proved lower. The exact general linear term remains open.
+
+Use the full actual sign-run weighted slot representation in the preceding theorem, on the original uncompressed old graph. Each mixed variable supplies one unit slot per output run in its K-only A orientation; each pure variable supplies one half-unit slot per output run in each orientation. Every unordered K pair has at most two occupied sides, and total weight equals R, the actual sign-port restored core price. Let D_MM consist of doubled pairs whose two slots are both mixed, and D_MP of doubled pairs with one mixed and one pure slot. These are precisely the positive excess pairs above baseline one per unordered pair (excess 1 and 1/2 respectively). Their union is the noncrossing set D_M from the proved weighted slot theorem, so |D_MM|+|D_MP|<=2m-3.
+
+**Stronger exclusion for D_MM.** Each of its pairs excludes alternating with ANY other assigned pair, even one at a pure variable. If its two slots come from distinct variables, both variables are mixed, each oriented with K-only A and B meeting S. The previous pair lens gives two a-c crosscuts with opposite-side chosen sinks and compatible prefix signs. For a putative alternating pair d,e of any third assigned variable w (pure or mixed), each of its two old prefixes cannot hit the corresponding cut facing its own old arc. Same-orientation hits violate that cut variable's extremal A bank. At an opposite-orientation hit between the two incoming prefixes, reversed complementation gives bar v_i->w, hence B(v_i)⊆A(w), contradicting B(v_i) meeting S while A(w) is contained in K. This argument now uses the original double's mixed bank, not the third variable being mixed. Thus both prefixes must place their common endpoint into two disjoint exterior sides of the lens, impossible. If the putative alternating slot belongs to one of the two original variables, its two sources already belong to that variable's extreme A bank, which cannot straddle the excluded arc. If the D_MM double's two slots belong to the same variable, its A bank is exactly {a,c}, and its incoming a-c crosscut separates the two alternating roots. Any incoming-prefix hit from w either makes that root belong to A(v) or (if opposite) puts B(v)⊆A(w), impossible for the same reasons. The same-variable alternate case is trivial since A(v) has only the one pair.
+
+Extend D_M to a triangulation of the convex m-gon on the K anchors. Each INTERIOR diagonal p in D_MM has an opposite flip diagonal in the quadrilateral of its two incident triangles, crossing p and no other triangulation edge. These flips are distinct and wholly unused by every slot assignment by the stronger exclusion just proved. Hence their deficit from baseline one exactly cancels the excess of every interior D_MM pair.
+
+Write b for the boundary pairs in D_MM, d for its interior pairs and z for the pairs D_MP. There are at most m polygon boundary pairs, so b<=m; and b+d+z<=2m-3. Summing baseline one over all binom(m,2) potential pairs, charging interior D_MM to the distinct empty flips, and remembering D_MP's half-unit excess, gives
+
+    R <= binom(m,2)+b+z/2
+      <= binom(m,2)+(3m-3)/2.
+
+The actual R is integral. Only the m exact local K old-root copies remain, no run kernel or extra sign restoration, so paid<=binom(m,2)+floor((5m-3)/2), as claimed. Combining with the previous exact independent-cover lower binom(m,2)+2m-1 gives gap floor((m-1)/2). This does not assume a mixed-pure pair excludes alternating pure assignments; that stronger assertion is not used.
+
+## Replay
+
+Standalone exact native replay is the previous actual sign-run slot and selective-copy verifier with the new complete D_MM versus all assigned pair tests, physical-order polygon triangulation extension and distinct unused flip checks. In 227 actual plane stocks, 4,767 covers and 2,785 cover cases m>=3, it performs 1,046 D_MM versus all assigned-pair nonalternation checks, constructs 2,785 exact convex-order triangulations, verifies 29 distinct required interior D_MM empty flips and 53 boundary D_MM charges, and verifies all refined weighted upper bounds. All earlier actual sign-run, old-demand, 389 selective-copy, and marked disk rotation checks remain unchanged and pass. Native exit 0, wall time 1.296 s.
