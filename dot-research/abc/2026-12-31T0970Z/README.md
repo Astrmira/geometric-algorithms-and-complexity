@@ -1,0 +1,3 @@
+# B5: exact worst paid price when the supplied old vertex cover is independent
+
+For the prescribed disk signed model with a supplied independent cover of size m, worst no-direct paid price is exactly binom(m,2)+2m−1 for every m>=2, with small values 0,1. General (possibly non-independent) old cover upper is now binom(m,2)+3m−3 for m>=4, while its linear term is open. The exact no-direct lower family is in T0940/lower. Full topological proof counts actual restored sign runs, not only temporary vertices; independent native replay of 227 actual stocks / 4,767 covers matches all JSON, concat SHA256 f116d1b43d7fe0f878c0ad5bc3b9755825025d0422b5efe1b06af4d74723bcd2. No universal feasibility criterion or arbitrary-cover exact price is asserted.
