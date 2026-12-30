@@ -1,0 +1,1 @@
+Node reproduction: node -e 'global.text=console.log; require("./replay.js")'. Root independently matched all frozen results. Radius compression centered local disk requires the exact geometric condition and distinct uniform-size or low-intersection traces; pair-codegree is used only for nearest-neighbor charges. A displaced ultraflat actual counterexample is explicitly preserved.

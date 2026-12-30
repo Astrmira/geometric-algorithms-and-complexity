@@ -1,0 +1,54 @@
+{
+  "stockModels": [
+    {
+      "name": "centered disk, arbitrary huge radii and sign",
+      "N": 41,
+      "queries": 60,
+      "unchargedAtP": 60
+    },
+    {
+      "name": "displaced disk, ultra-flat same sign failure",
+      "N": 13,
+      "queries": 2,
+      "unchargedAtP": 2
+    },
+    {
+      "name": "one-sided displaced disk",
+      "N": 15,
+      "queries": 4,
+      "unchargedAtP": 4
+    },
+    {
+      "name": "actual two fat uncharged labels",
+      "N": 14,
+      "queries": 1,
+      "unchargedAtP": 2
+    },
+    {
+      "name": "displaced small cutoff compression",
+      "N": 17,
+      "queries": 4,
+      "unchargedAtP": 4
+    }
+  ],
+  "actualBallQueries": 71,
+  "physicalPowerChecks": 2628,
+  "exactBoundaryPowers": 36,
+  "nearestBankChecks": 775,
+  "unchargedIncidences": 76,
+  "chargedIncidences": 729,
+  "pairCodegreeBoundChecks": 5,
+  "parabolicSupportChecks": 560,
+  "localDiskSupportChecks": 60,
+  "centeredDiskMarginChecks": 60,
+  "centeredDiskUnlimitedNestings": 720,
+  "oneSidedDisplacedNestings": 6,
+  "largeRadiusNestings": 72,
+  "equalCardinalityBandChecks": 16,
+  "oppositeNormalCounterexamples": 720,
+  "displacedUltraFlatCounterexamples": 1,
+  "localFatPackingChecks": 1,
+  "fatUnchargedLabels": 2,
+  "actualNearRadiusBandChecks": 6,
+  "displacedCutoffNestings": 3
+}
