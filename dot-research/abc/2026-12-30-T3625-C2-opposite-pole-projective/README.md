@@ -1,0 +1,1 @@
+Root inspected exact linked physical height coefficient and positive projective divisor, pivot relation, bounded residual coefficient under fixed opposite-pole threshold. Independent native JSON matched. All transverse scales in stated normalized rank-one subclass; not arbitrary moving poles or all large-transverse directions.
