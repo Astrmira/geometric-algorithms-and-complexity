@@ -1,0 +1,66 @@
+{
+  "hermitePatterns": [
+    {
+      "d": 2,
+      "count": 4
+    },
+    {
+      "d": 3,
+      "count": 6
+    },
+    {
+      "d": 4,
+      "count": 10
+    },
+    {
+      "d": 5,
+      "count": 14
+    }
+  ],
+  "banks": [
+    {
+      "leaves": 34,
+      "nodes": 63,
+      "internal": 28,
+      "mixedDepthSets": 28558,
+      "incomparableSets": 28868,
+      "patterns": {
+        "1+1+1+1+1": 3840,
+        "1+1+1+2": 16732,
+        "1+1+3": 2476,
+        "1+2+2": 5401,
+        "1+4": 60,
+        "2+3": 359
+      },
+      "tries": 1,
+      "epsilonBits": 512,
+      "M": "3999614477",
+      "maxDepth": 5
+    },
+    {
+      "leaves": 28,
+      "nodes": 52,
+      "internal": 23,
+      "mixedDepthSets": 7574,
+      "incomparableSets": 7882,
+      "patterns": {
+        "1+1+1+2": 4214,
+        "1+1+3": 935,
+        "1+2+2": 2530,
+        "2+3": 187,
+        "1+4": 16
+      },
+      "tries": 1,
+      "epsilonBits": 512,
+      "M": "3000835028",
+      "maxDepth": 5
+    }
+  ],
+  "limitingDetChecks": 36750,
+  "finiteContrastRowChecks": 183750,
+  "actualContainmentChecks": 548726,
+  "certifiedInverseChecks": 2,
+  "physicalWitnessPowers": 5414,
+  "physicalWitnessQueries": 173,
+  "physicalDistinctChecks": 939
+}
