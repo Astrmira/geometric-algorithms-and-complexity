@@ -1,0 +1,2 @@
+# Independent audit
+Verified support-bank geometric summation with no population assumption, true W_s mixed-product dyadic anisotropic boxes, H_jl=O(H0 U^(4/3) 2^-l), inner threshold split exponent 4/5 and outer convergence 2^-2j/15. Native Node exact match (48 far bands, 288 actual Gram residuals, 1728 annihilating identities, 1152 boxes and 12 center controls). Restricted exact physical horn family and conditional margin scale only; does not claim arbitrary moving horn or precision-free endpoint. Fixed display-only extra comma in proof.
