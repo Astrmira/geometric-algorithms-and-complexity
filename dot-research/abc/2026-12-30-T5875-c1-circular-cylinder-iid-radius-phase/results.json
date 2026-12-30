@@ -1,0 +1,65 @@
+{
+  "lower": [
+    {
+      "m": 4,
+      "L": 16,
+      "N": 1600,
+      "levels": 2,
+      "queries": 32,
+      "integerPowerSigns": 3200,
+      "independentPhysicalSphereChecks": 144,
+      "commonChecks": 32,
+      "radiusChecks": 2,
+      "innerCorners": 128,
+      "minActualHits": 29,
+      "maxActualHits": 55,
+      "maxRadialCenter": "1/64"
+    },
+    {
+      "m": 8,
+      "L": 256,
+      "N": 40960,
+      "levels": 4,
+      "queries": 1024,
+      "integerPowerSigns": 163840,
+      "independentPhysicalSphereChecks": 4128,
+      "commonChecks": 1024,
+      "radiusChecks": 4,
+      "innerCorners": 4096,
+      "minActualHits": 42,
+      "maxActualHits": 92,
+      "maxRadialCenter": "1/64"
+    },
+    {
+      "m": 10,
+      "L": 1024,
+      "N": 184320,
+      "levels": 4,
+      "queries": 4096,
+      "integerPowerSigns": 737280,
+      "independentPhysicalSphereChecks": 16416,
+      "commonChecks": 4096,
+      "radiusChecks": 4,
+      "innerCorners": 16384,
+      "minActualHits": 43,
+      "maxActualHits": 101,
+      "maxRadialCenter": "1/1024"
+    }
+  ],
+  "upper": {
+    "queries": 214,
+    "nonempty": 125,
+    "supportSigns": 47294,
+    "outerCoverChecks": 23499,
+    "innerCornerChecks": 1348,
+    "bisectionSteps": 112,
+    "pairedBoxMassChecks": 337,
+    "anchoredCase": 31,
+    "stripCase": 17,
+    "fatCase": 9,
+    "radiusPhaseQueries": 57,
+    "radiusPhaseInnerCorners": 104,
+    "zeroRhoCases": 14,
+    "branchPairsMax": 4
+  }
+}
