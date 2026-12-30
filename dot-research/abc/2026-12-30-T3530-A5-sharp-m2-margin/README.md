@@ -1,0 +1,1 @@
+Root exact native replay matched, and proof reviewed. Single pair-difference bound replaces earlier weaker list packing. Sharp fixed-d exponent for m=2 only; the full comparison margin problem with larger groups remains open.
