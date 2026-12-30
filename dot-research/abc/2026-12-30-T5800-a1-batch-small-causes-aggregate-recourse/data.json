@@ -1,0 +1,650 @@
+{
+  "stats": {
+    "asserts": 359620,
+    "banks": 7,
+    "selectors": 16518,
+    "representations": 7283,
+    "extremeChecks": 8467,
+    "physicalEmptyBalls": 2960,
+    "emptyBallComparisons": 5934,
+    "graphs": 441,
+    "strongEdges": 1480,
+    "weakNonStrong": 178,
+    "planarPairs": 896,
+    "transitions": 43008,
+    "changedSelectors": 8458,
+    "changedRows": 2566,
+    "nonNeighborRows": 624,
+    "nonNeighborSelectors": 7488,
+    "backwardIdentities": 441,
+    "vertices": 2960,
+    "energyOverShorterBasis": 54,
+    "batchCases": 4700,
+    "batchSelectorTests": 124428,
+    "batchChanges": 41010,
+    "batchExactCauses": 41010,
+    "batchValueLPositive": 7452,
+    "batchValueRSlater": 4960,
+    "batchZeroActivations": 27009,
+    "batchTwoCauseR": 1,
+    "batchHypergeomChecks": 935,
+    "batchCrossChecks": 935,
+    "batchTieCauses": 992
+  },
+  "banks": [
+    {
+      "P": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          -3,
+          -1
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          1,
+          -3
+        ]
+      ],
+      "maxFinalStrongDegree": 5,
+      "maxRows": 5,
+      "stats": {
+        "asserts": 152691,
+        "banks": 0,
+        "selectors": 5376,
+        "representations": 2538,
+        "extremeChecks": 3136,
+        "physicalEmptyBalls": 1116,
+        "emptyBallComparisons": 2628,
+        "graphs": 127,
+        "strongEdges": 558,
+        "weakNonStrong": 0,
+        "planarPairs": 460,
+        "transitions": 16128,
+        "changedSelectors": 3136,
+        "changedRows": 977,
+        "nonNeighborRows": 228,
+        "nonNeighborSelectors": 2736,
+        "backwardIdentities": 127,
+        "vertices": 1116,
+        "energyOverShorterBasis": 0,
+        "batchCases": 1932,
+        "batchSelectorTests": 55860,
+        "batchChanges": 19292,
+        "batchExactCauses": 19292,
+        "batchValueLPositive": 4286,
+        "batchValueRSlater": 2793,
+        "batchZeroActivations": 12036,
+        "batchTwoCauseR": 0,
+        "batchHypergeomChecks": 321,
+        "batchCrossChecks": 321,
+        "batchTieCauses": 0
+      }
+    },
+    {
+      "P": [
+        [
+          0,
+          0
+        ],
+        [
+          [
+            2,
+            5
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        [
+          [
+            2,
+            5
+          ],
+          [
+            -1,
+            5
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "maxFinalStrongDegree": 3,
+      "maxRows": 4,
+      "stats": {
+        "asserts": 46126,
+        "banks": 0,
+        "selectors": 2304,
+        "representations": 1039,
+        "extremeChecks": 1222,
+        "physicalEmptyBalls": 410,
+        "emptyBallComparisons": 766,
+        "graphs": 63,
+        "strongEdges": 205,
+        "weakNonStrong": 32,
+        "planarPairs": 105,
+        "transitions": 5760,
+        "changedSelectors": 1222,
+        "changedRows": 334,
+        "nonNeighborRows": 70,
+        "nonNeighborSelectors": 840,
+        "backwardIdentities": 63,
+        "vertices": 410,
+        "energyOverShorterBasis": 8,
+        "batchCases": 602,
+        "batchSelectorTests": 15192,
+        "batchChanges": 5214,
+        "batchExactCauses": 5214,
+        "batchValueLPositive": 757,
+        "batchValueRSlater": 525,
+        "batchZeroActivations": 3632,
+        "batchTwoCauseR": 0,
+        "batchHypergeomChecks": 129,
+        "batchCrossChecks": 129,
+        "batchTieCauses": 216
+      }
+    },
+    {
+      "P": [
+        [
+          0,
+          0
+        ],
+        [
+          [
+            4,
+            25
+          ],
+          [
+            3,
+            25
+          ]
+        ],
+        [
+          [
+            8,
+            100
+          ],
+          [
+            6,
+            100
+          ]
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "maxFinalStrongDegree": 5,
+      "maxRows": 4,
+      "stats": {
+        "asserts": 45491,
+        "banks": 0,
+        "selectors": 2304,
+        "representations": 960,
+        "extremeChecks": 1144,
+        "physicalEmptyBalls": 418,
+        "emptyBallComparisons": 798,
+        "graphs": 63,
+        "strongEdges": 209,
+        "weakNonStrong": 8,
+        "planarPairs": 114,
+        "transitions": 5760,
+        "changedSelectors": 1144,
+        "changedRows": 338,
+        "nonNeighborRows": 62,
+        "nonNeighborSelectors": 744,
+        "backwardIdentities": 63,
+        "vertices": 418,
+        "energyOverShorterBasis": 0,
+        "batchCases": 602,
+        "batchSelectorTests": 15192,
+        "batchChanges": 4972,
+        "batchExactCauses": 4972,
+        "batchValueLPositive": 782,
+        "batchValueRSlater": 542,
+        "batchZeroActivations": 3519,
+        "batchTwoCauseR": 0,
+        "batchHypergeomChecks": 129,
+        "batchCrossChecks": 129,
+        "batchTieCauses": 6
+      }
+    },
+    {
+      "P": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          -3,
+          2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "maxFinalStrongDegree": 4,
+      "maxRows": 4,
+      "stats": {
+        "asserts": 45990,
+        "banks": 0,
+        "selectors": 2304,
+        "representations": 1011,
+        "extremeChecks": 1201,
+        "physicalEmptyBalls": 434,
+        "emptyBallComparisons": 830,
+        "graphs": 63,
+        "strongEdges": 217,
+        "weakNonStrong": 0,
+        "planarPairs": 123,
+        "transitions": 5760,
+        "changedSelectors": 1201,
+        "changedRows": 376,
+        "nonNeighborRows": 46,
+        "nonNeighborSelectors": 552,
+        "backwardIdentities": 63,
+        "vertices": 434,
+        "energyOverShorterBasis": 0,
+        "batchCases": 602,
+        "batchSelectorTests": 15192,
+        "batchChanges": 5138,
+        "batchExactCauses": 5138,
+        "batchValueLPositive": 835,
+        "batchValueRSlater": 629,
+        "batchZeroActivations": 3650,
+        "batchTwoCauseR": 0,
+        "batchHypergeomChecks": 129,
+        "batchCrossChecks": 129,
+        "batchTieCauses": 0
+      }
+    },
+    {
+      "P": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          [
+            -3,
+            5
+          ],
+          [
+            -4,
+            5
+          ]
+        ]
+      ],
+      "maxFinalStrongDegree": 2,
+      "maxRows": 2,
+      "stats": {
+        "asserts": 44189,
+        "banks": 0,
+        "selectors": 2304,
+        "representations": 1102,
+        "extremeChecks": 1059,
+        "physicalEmptyBalls": 342,
+        "emptyBallComparisons": 588,
+        "graphs": 63,
+        "strongEdges": 171,
+        "weakNonStrong": 138,
+        "planarPairs": 69,
+        "transitions": 5760,
+        "changedSelectors": 1059,
+        "changedRows": 324,
+        "nonNeighborRows": 138,
+        "nonNeighborSelectors": 1656,
+        "backwardIdentities": 63,
+        "vertices": 342,
+        "energyOverShorterBasis": 45,
+        "batchCases": 602,
+        "batchSelectorTests": 15192,
+        "batchChanges": 4402,
+        "batchExactCauses": 4402,
+        "batchValueLPositive": 450,
+        "batchValueRSlater": 216,
+        "batchZeroActivations": 2858,
+        "batchTwoCauseR": 0,
+        "batchHypergeomChecks": 129,
+        "batchCrossChecks": 129,
+        "batchTieCauses": 770
+      }
+    },
+    {
+      "P": [
+        [
+          -3,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "maxFinalStrongDegree": 2,
+      "maxRows": 2,
+      "stats": {
+        "asserts": 12248,
+        "banks": 0,
+        "selectors": 960,
+        "representations": 294,
+        "extremeChecks": 294,
+        "physicalEmptyBalls": 98,
+        "emptyBallComparisons": 124,
+        "graphs": 31,
+        "strongEdges": 49,
+        "weakNonStrong": 0,
+        "planarPairs": 8,
+        "transitions": 1920,
+        "changedSelectors": 294,
+        "changedRows": 98,
+        "nonNeighborRows": 62,
+        "nonNeighborSelectors": 744,
+        "backwardIdentities": 31,
+        "vertices": 98,
+        "energyOverShorterBasis": 0,
+        "batchCases": 180,
+        "batchSelectorTests": 3900,
+        "batchChanges": 852,
+        "batchExactCauses": 852,
+        "batchValueLPositive": 156,
+        "batchValueRSlater": 104,
+        "batchZeroActivations": 540,
+        "batchTwoCauseR": 0,
+        "batchHypergeomChecks": 49,
+        "batchCrossChecks": 49,
+        "batchTieCauses": 0
+      }
+    },
+    {
+      "P": [
+        [
+          0,
+          0
+        ],
+        [
+          [
+            4,
+            25
+          ],
+          [
+            3,
+            25
+          ]
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          [
+            1,
+            12
+          ],
+          [
+            1,
+            12
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          0
+        ]
+      ],
+      "maxFinalStrongDegree": 4,
+      "maxRows": 4,
+      "stats": {
+        "asserts": 12866,
+        "banks": 0,
+        "selectors": 960,
+        "representations": 332,
+        "extremeChecks": 402,
+        "physicalEmptyBalls": 142,
+        "emptyBallComparisons": 200,
+        "graphs": 31,
+        "strongEdges": 71,
+        "weakNonStrong": 0,
+        "planarPairs": 17,
+        "transitions": 1920,
+        "changedSelectors": 402,
+        "changedRows": 119,
+        "nonNeighborRows": 18,
+        "nonNeighborSelectors": 216,
+        "backwardIdentities": 31,
+        "vertices": 142,
+        "energyOverShorterBasis": 0,
+        "batchCases": 180,
+        "batchSelectorTests": 3900,
+        "batchChanges": 1140,
+        "batchExactCauses": 1140,
+        "batchValueLPositive": 186,
+        "batchValueRSlater": 151,
+        "batchZeroActivations": 774,
+        "batchTwoCauseR": 1,
+        "batchHypergeomChecks": 49,
+        "batchCrossChecks": 49,
+        "batchTieCauses": 0
+      }
+    }
+  ],
+  "tie": {
+    "macroInverted": [
+      [
+        [
+          "2",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      [
+        [
+          "2",
+          "1"
+        ],
+        [
+          "-1",
+          "1"
+        ]
+      ],
+      [
+        [
+          "2",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    ],
+    "oldB": [
+      1,
+      2
+    ],
+    "newB": [
+      1,
+      2
+    ],
+    "oldEnergy": [
+      "5",
+      "1"
+    ],
+    "newEnergy": [
+      "5",
+      "1"
+    ],
+    "newNonExtreme": true
+  },
+  "batchSynergy": {
+    "physical": [
+      [
+        [
+          "4",
+          "25"
+        ],
+        [
+          "3",
+          "25"
+        ]
+      ],
+      [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      [
+        [
+          "1",
+          "12"
+        ],
+        [
+          "1",
+          "12"
+        ]
+      ],
+      [
+        [
+          "1",
+          "3"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    ],
+    "values": [
+      [
+        "4",
+        "1"
+      ],
+      [
+        "4",
+        "1"
+      ],
+      [
+        "4",
+        "1"
+      ],
+      [
+        "24",
+        "5"
+      ]
+    ],
+    "batchQ": [
+      [
+        "24",
+        "5"
+      ],
+      [
+        "18",
+        "5"
+      ]
+    ],
+    "oldB": [
+      1
+    ],
+    "batchB": [
+      3,
+      4
+    ]
+  }
+}
