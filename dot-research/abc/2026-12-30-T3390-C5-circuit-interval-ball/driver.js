@@ -1,0 +1,1 @@
+{let out=[];for(let i=0;i<D.length;i++){let R=projectionPhysicalAudit(D[i]);assert(JSON.stringify(R)===JSON.stringify(E[i]),'all exact projected-circuit control results');out.push({...R,triples:R.triples.length});}return out;}
