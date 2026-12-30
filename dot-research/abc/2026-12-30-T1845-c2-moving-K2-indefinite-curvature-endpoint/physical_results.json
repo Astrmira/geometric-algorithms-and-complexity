@@ -1,0 +1,52 @@
+{
+  "banks": [
+    {
+      "keyBits": 3,
+      "scaleBits": 20,
+      "sites": 60,
+      "pools": 2
+    },
+    {
+      "keyBits": 6,
+      "scaleBits": 32,
+      "sites": 60,
+      "pools": 2
+    },
+    {
+      "keyBits": 10,
+      "scaleBits": 64,
+      "sites": 60,
+      "pools": 2
+    },
+    {
+      "keyBits": 16,
+      "scaleBits": 120,
+      "sites": 60,
+      "pools": 2
+    },
+    {
+      "keyBits": 24,
+      "scaleBits": 240,
+      "sites": 60,
+      "pools": 2
+    },
+    {
+      "keyBits": 40,
+      "scaleBits": 400,
+      "sites": 60,
+      "pools": 2
+    }
+  ],
+  "actualRankChecks": 6,
+  "actualSphereChecks": 360,
+  "actualOffGraphChecks": 360,
+  "actualResidualUpperChecks": 360,
+  "hermiteIdentityChecks": 36,
+  "hermiteDenominatorChecks": 12,
+  "actualPlaneErrorChecks": 360,
+  "derivativeCancellationChecks": 360,
+  "smallCoefficientVectorChecks": 360,
+  "smallCoefficientScoreChecks": 720,
+  "dominantCoefficientCurvatureChecks": 720,
+  "dominantCoefficientPerturbationChecks": 720
+}
