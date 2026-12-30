@@ -1,0 +1,1 @@
+const fs=require('fs');const read=n=>JSON.parse(fs.readFileSync(n,'utf8')),D=read('data.json'),E={sharp:read('expected-sharp.json'),wall:read('expected-wall.json')};const code=['physical.js','det.js','projected.js','sharp.js','wall.js','gp.js','driver.js'].map(n=>fs.readFileSync(n,'utf8')).join('\n');console.log(JSON.stringify(new Function('D','E',code)(D,E)));
