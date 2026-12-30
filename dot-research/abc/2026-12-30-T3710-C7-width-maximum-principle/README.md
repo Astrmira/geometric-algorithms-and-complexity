@@ -1,0 +1,1 @@
+Root checked exact inverse branch and positive weights, fixed donor graph descent to nonowner, comparison uniqueness and Jacobian. Native rational interval/algebraic construction replay MATCH. Boundary parameterization not unrestricted mark-count upper.
