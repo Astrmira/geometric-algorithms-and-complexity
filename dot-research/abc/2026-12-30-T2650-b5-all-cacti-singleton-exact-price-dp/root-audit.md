@@ -1,0 +1,1 @@
+Independent root audit: all four frozen SHA-256 values and byte lengths match the manifest; ran node replay.js in a clean directory, verified the complete deterministic JSON line equals native.log first line byte exactly and matches parsed native.json. Runtime timing lines were excluded from comparison; native script exited 0.
