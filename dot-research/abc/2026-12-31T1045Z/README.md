@@ -1,0 +1,3 @@
+# C2: fixed nonlinear curve encodings cannot preserve arbitrarily fine dense three-carrier grids
+
+Compactness plus exact three-contact spherical cap envelope and semialgebraic finite-fiber dimension bounds exclude all sufficiently fine dense grids along any fixed semialgebraic three-carrier encoding with distinct sampled labels (or the stated regular nondegenerate limiting-arc condition). Does not exclude q-dependent degenerating maps or general finite 3D embeddings. Independent native full JSON matched true 4D grid controls, planar/spherical shared-support pair obstruction and fixed curved limit tests.

@@ -1,0 +1,86 @@
+{
+  "denseBanks": [
+    {
+      "q": 4,
+      "N": 24,
+      "denseTriples": 16,
+      "physicalR4Queries": 16,
+      "sourcePairCodegreesChecked": 48,
+      "fixedCocircleCrossPairAllowed": 2
+    },
+    {
+      "q": 8,
+      "N": 60,
+      "denseTriples": 64,
+      "physicalR4Queries": 64,
+      "sourcePairCodegreesChecked": 192,
+      "fixedCocircleCrossPairAllowed": 2
+    },
+    {
+      "q": 16,
+      "N": 132,
+      "denseTriples": 256,
+      "physicalR4Queries": 256,
+      "sourcePairCodegreesChecked": 768,
+      "fixedCocircleCrossPairAllowed": 2
+    },
+    {
+      "q": 32,
+      "N": 276,
+      "denseTriples": 1024,
+      "physicalR4Queries": 32,
+      "sourcePairCodegreesChecked": 3072,
+      "fixedCocircleCrossPairAllowed": 2
+    },
+    {
+      "q": 64,
+      "N": 564,
+      "denseTriples": 4096,
+      "physicalR4Queries": 32,
+      "sourcePairCodegreesChecked": 12288,
+      "fixedCocircleCrossPairAllowed": 2
+    }
+  ],
+  "sourceTargetChecks": 16368,
+  "sourceGapChecks": 1041,
+  "trueR4PowerChecks": 64896,
+  "trueR4TangentChecks": 1200,
+  "denseCodegreeChecks": 16368,
+  "denseQueryChecks": 400,
+  "cocircleArcChecks": 248,
+  "cocircleDistinctPairChecks": 5456,
+  "cocircleForbiddenPairChecks": 5446,
+  "noncosphericCoefficientChecks": 120,
+  "limitingBanks": [
+    {
+      "q": 8,
+      "N": 51,
+      "strictOpenHits": 3,
+      "inflationSquared": "38714494981/99052683264000"
+    },
+    {
+      "q": 32,
+      "N": 195,
+      "strictOpenHits": 3,
+      "inflationSquared": "158344975548421/6485579287599513600"
+    },
+    {
+      "q": 128,
+      "N": 771,
+      "strictOpenHits": 3,
+      "inflationSquared": "648522263356768261/425014604754133922611200"
+    },
+    {
+      "q": 512,
+      "N": 3075,
+      "strictOpenHits": 3,
+      "inflationSquared": "2656332149368863850501/27853657524748922720668876800"
+    }
+  ],
+  "limitPhysicalPowerChecks": 4092,
+  "limitCapPowerChecks": 4092,
+  "limitStrictHits": 12,
+  "limitContactChecks": 12,
+  "limitTangentChecks": 12,
+  "limitBoundaryChecks": 12
+}
