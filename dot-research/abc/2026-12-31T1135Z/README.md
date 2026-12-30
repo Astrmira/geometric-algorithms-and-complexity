@@ -1,0 +1,3 @@
+# C6: exact near-unit radial transfer of spherical regular tetrahedralizations
+
+Every generic strict regular tetrahedralization of a spherical direction stock transfers to actual unweighted physical Delaunay with arbitrarily small radial spread, hence to true inscribed-S3 facets with pole. Positive extreme weight case exact placing history and expected linear density/independence for random insertion. Adversarial monotone cyclic direction sequence quadratic true tetra but alternating linear independent set. No conclusion for all regular heights or general C6. Native independent full JSON matched 12 stocks, 215 tetrahedra, 387 actual facets, 46,800 permutations.
