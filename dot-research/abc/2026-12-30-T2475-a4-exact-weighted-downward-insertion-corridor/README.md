@@ -1,0 +1,1 @@
+Run python unpack.py, then node replay.js > actual.json. Compare expected.json and actual.json as JSON objects; root independently matched the complete original 1913 augmented controls and microstock data. The ten original bank parts are stored losslessly with individual SHA256.
