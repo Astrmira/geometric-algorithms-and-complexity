@@ -1,0 +1,3 @@
+# A5/A4: 28-site exact threshold attained by actual R13 unit vectors
+
+Fano point and flag incidence, Heawood cycle-space projection rank8, orthogonal 4D trigonometric moment curve and 1 axis give 28 literal unit sites, K=3, W=14/11, all strict, exactly the abstract size lower from T1035. Particular incidence requires at least dimension4, realized in dimension13 (not claimed minimal). R3 uniform exclusion and nonuniform N28 open status unchanged. Native independent rational and square-root interval replay matched whole JSON, all 378 pair failures and actual unit-product signs. This is a true geometric existence in higher dimension, not a claim of new unrestricted ratio bound.
