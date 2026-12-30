@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	2ab812398a42d85e9e3a4c643e98466f5e20ac3c6cadcdaa03cbb3dc8c5fcac9	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	d2fc3f27032cbfe04a91da0b1e710c6ad73407928149a29f95157b3bfd57585b	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1148,6 +1148,10 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	2a
 2123	笔记	notes/2123_affine_tangential_rates_with_many_private_parameters.md	一条行可以存任意固定个数，点上的切向读数在短斜率段内仍近于仿射	1951,2119,2121,2122,2124	-	e5153cb24eea1f464792f55cc3dd13ccc350fb934d97af233b87d30310fd6638	-	-
 2124	笔记	notes/2124_a_point_mark_readable_along_each_line_needs_only_point_coordinates.md	只在行上存实数，能读出的点标记也能从点的两坐标读出	1901,1950,2119,2121,2122,2123,2109,2113,1956	-	279b10b55f9594ecece93f5f2c0ababb0633422e6afffdecb81c914adf21740c	-	-
 2125	笔记	notes/2125_one_private_entry_against_any_fixed_number_on_a_three_step_path.md	三步路一端查一项，另一端查任意固定项数仍猜不中	1937,2114,2115,2124,1901,2109,2113,2122	-	204df8f869568b389564f6cf4e9d389c53e7622356226cf79d5a12a87d1b2f98	-	-
+2126	笔记	notes/2126_stationary_elimination_with_unknown_parameters_at_points.md	点还带有未知参数时，逐行读数只需要在这些方向上有相同的一阶导数	2119,2121,2122,2123,2124	-	6786e9e06847e7db8501df459a9bf4b36d6d2f474e0c8f9f2d99cf6dd25006ae	-	-
+2127	笔记	notes/2127_selecting_records_against_arbitrary_shared_real_parameters.md	每个点有许多份记录时，怎样只取一份又能抵抗任意公共实参数	1901,2113,2122,2126,2109,1896	-	7fd3df42d0fe29366e168db2774a770e859d1fe9d6c38d2e55511665c6abd697	-	-
+2128	笔记	notes/2128_one_independent_terminal_mark_for_each_step_of_a_path.md	走多少步，末端就能同时多保留多少个独立标记	1936,2125,2127,1901,2109	-	65c9223f46009cc5eb262bcf600df0eb9603e31c9f54ef45b05eed4241368729	-	-
+2129	笔记	notes/2129_three_private_entries_against_any_fixed_number_on_a_three_step_path.md	三步路两端可分别查三项和任意固定多项，仍有固定幂的损失	1919,2115,2116,2125,2128,1901,1900,2109,2121,2127,2113,1896	-	dc929eadf3ce733c1b20c692eb3d94e8d79da5e9607b1d084a1eda1acce2fc06	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1559,4 +1563,5 @@ shifted_lattice_gaussians_and_paired_observations.py	复算	experiments/handbook
 variable_references_and_independent_leaf_counts.py	复算	experiments/handbook_20261223/variable_references_and_independent_leaf_counts.py	2109–2115 正反方向的局部传递和参照微分、四步复合、双侧维数和树叶数递推	2109,2110,2111,2112,2113,2114,2115	-	00505f92f080efd0746841cf58d2729d78f635857278a0c9a8dee421faadda00	experiments/handbook_20261223/全量复算.txt#L1771-L1775	b22eca9d39f09db2727642dde0c24836b0c8291c6367786fae00e82af2c011dc
 changes_of_scalar_coordinates_and_two_private_reals.py	复算	experiments/handbook_20261223/changes_of_scalar_coordinates_and_two_private_reals.py	2116–2120 几何代换、参照换算及两阶导数、树的维数限制与三份参照的费用	2116,2117,2118,2119,2120	-	0f179c5294abce5336f4a765f7e2e14a3a2d6610c69e50dbe81313a284f73d3e	experiments/handbook_20261223/全量复算.txt#L1777-L1780	94e4b831995ac2d189863dfe157eec1325ee3ae88d851e4dd82e03cd549c3a4a
 thin_direction_blocks_and_stationary_elimination.py	复算	experiments/handbook_20261223/thin_direction_blocks_and_stationary_elimination.py	2121–2125 窄方向格的谱矩指数、交点微分、主列消元及两层传递	2121,2122,2123,2124,2125	-	f62c15c2eb89029a3165805f6968a8b04872a831c3765a00b2de18e0e273dfaa	experiments/handbook_20261223/全量复算.txt#L1782-L1785	250c2607006b94cdd642e5ad7820d190ef99951dea781e16694d39a866cae9f6
+terminal_parameters_and_three_private_entries.py	复算	experiments/handbook_20261223/terminal_parameters_and_three_private_entries.py	2126–2129 共同末点参数的微分、反向三步坐标代换及四退化图删边	2126,2127,2128,2129	-	ef6a2609b821b61a1d8baa9d30c99c856cd7198e76c725bcea048e214a80efe0	experiments/handbook_20261223/全量复算.txt#L1787-L1790	accbf03d00985307f9041f4b89caef6aa7382cb6ed1e2ea7767f852d107a6a28
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
