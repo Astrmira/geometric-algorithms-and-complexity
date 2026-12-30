@@ -1,0 +1,3 @@
+# Manifest
+Proof /agent_notes/geometry_campaign/abc-resume-20261229/b5-oneface-c4free-direct-permission-dp-proof.md
+Standalone replay /agent_notes/geometry_campaign/abc-resume-20261229/b5-oneface-c4free-direct-permission-dp-replay.js (18410 bytes SHA256 17b5e1d62061579e115846a1764052fe0fa68824ec07c855e9c8ff5819deb7ae), output /agent_notes/geometry_campaign/abc-resume-20261229/b5-oneface-c4free-direct-permission-dp-native.json. Node 24.24.0 native 20.676s exit0. No replay dependencies.
