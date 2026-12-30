@@ -1,0 +1,70 @@
+{
+  "stages": [
+    {
+      "stage": 0,
+      "log2N": "260",
+      "parentCountBits": 1,
+      "localInverseFloorLog2": "129",
+      "childCountBits": 132,
+      "totalStageLabelsBits": 132
+    },
+    {
+      "stage": 1,
+      "log2N": "804",
+      "parentCountBits": 132,
+      "localInverseFloorLog2": "269",
+      "childCountBits": 274,
+      "totalStageLabelsBits": 405
+    },
+    {
+      "stage": 2,
+      "log2N": "1916",
+      "parentCountBits": 405,
+      "localInverseFloorLog2": "552",
+      "childCountBits": 558,
+      "totalStageLabelsBits": 962
+    },
+    {
+      "stage": 3,
+      "log2N": "4164",
+      "parentCountBits": 962,
+      "localInverseFloorLog2": "1119",
+      "childCountBits": 1126,
+      "totalStageLabelsBits": 2087
+    },
+    {
+      "stage": 4,
+      "log2N": "8684",
+      "parentCountBits": 2087,
+      "localInverseFloorLog2": "2254",
+      "childCountBits": 2262,
+      "totalStageLabelsBits": 4348
+    },
+    {
+      "stage": 5,
+      "log2N": "17748",
+      "parentCountBits": 4348,
+      "localInverseFloorLog2": "4525",
+      "childCountBits": 4534,
+      "totalStageLabelsBits": 8881
+    },
+    {
+      "stage": 6,
+      "log2N": "35900",
+      "parentCountBits": 8881,
+      "localInverseFloorLog2": "9068",
+      "childCountBits": 9078,
+      "totalStageLabelsBits": 17958
+    }
+  ],
+  "stageMassAndCostChecks": 14,
+  "stageVolumeChecks": 7,
+  "scaleWindowChecks": 7,
+  "faceTypes": 27,
+  "orthogonalFaceProjections": 166375,
+  "actualSphereSectionSigns": 1996500,
+  "projectedHitPreservation": 357220,
+  "nonemptySectionChecks": 357220,
+  "sectionPowerIdentityChecks": 166375,
+  "weakPointFaceClipping": 33275
+}
