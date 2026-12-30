@@ -1,0 +1,75 @@
+{
+  "title": "C5 exact main7 fixed-pole 61-triple appearance radius and actual individual/joint negative repair controls",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 12153,
+      "sha256": "6e17b120843633417abf57213fc42d57914c0a4eb572c5f098d41cecd9fbad89"
+    },
+    {
+      "name": "points.json",
+      "bytes": 451,
+      "sha256": "415c0987b904e26cfd10129fbe2b504d641352e845532e7f43a758c3b732bcb4"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 6139,
+      "sha256": "e0e4a50bad54af6e7112de7fca74feed0ac778bcdb6f5a221c3b0492be3bfe23"
+    },
+    {
+      "name": "replay.txt",
+      "bytes": 39739,
+      "sha256": "41f6c739ca3b7940b9f2207c68ddead19f66311d266abda5b9e91ef54131e2b3"
+    },
+    {
+      "name": "replay-2.txt",
+      "bytes": 39739,
+      "sha256": "41f6c739ca3b7940b9f2207c68ddead19f66311d266abda5b9e91ef54131e2b3"
+    },
+    {
+      "name": "true-control.json",
+      "bytes": 619,
+      "sha256": "51efcfa3f422612e3f4450b3a9bcd63b7fa3177e5d038928a8a41830ed2516c3"
+    },
+    {
+      "name": "verify-sphere.py",
+      "bytes": 3576,
+      "sha256": "ff38a74aeb5536945e060284890d67acc77e4ab98134c9ecc8de0633f70303b4"
+    },
+    {
+      "name": "replay-sphere.txt",
+      "bytes": 1028,
+      "sha256": "4f3adf2a5b2dfa15c5b47b31205d0f539274cb8e6d179ed8ed763b58f2d1d1bc"
+    },
+    {
+      "name": "replay-sphere-2.txt",
+      "bytes": 1028,
+      "sha256": "4f3adf2a5b2dfa15c5b47b31205d0f539274cb8e6d179ed8ed763b58f2d1d1bc"
+    },
+    {
+      "name": "joint-control.json",
+      "bytes": 1396,
+      "sha256": "994745fbc16a19d02d773cacb5eb56947fc1b1ddde054a8766d1732e3deacc93"
+    },
+    {
+      "name": "verify-joint.py",
+      "bytes": 2948,
+      "sha256": "991fceb0ceaf1033ecc51e19e791056ce2a05a6d900013148ac4d046ebd33e49"
+    },
+    {
+      "name": "replay-joint.txt",
+      "bytes": 424,
+      "sha256": "b248ea70985e9d1ead55a4e91fc91ae6cc4e015980b19e4aabb10445f6eb73a1"
+    },
+    {
+      "name": "replay-joint-2.txt",
+      "bytes": 424,
+      "sha256": "b248ea70985e9d1ead55a4e91fc91ae6cc4e015980b19e4aabb10445f6eb73a1"
+    }
+  ],
+  "replay": [
+    "python3 verify.py",
+    "python3 verify-sphere.py",
+    "python3 verify-joint.py"
+  ]
+}
