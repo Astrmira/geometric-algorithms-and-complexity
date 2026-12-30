@@ -210,7 +210,9 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "four_step_counts_and_geometric_reports",
          "two_projections_for_sixteen_paths",
          "fixed_stars_and_unequal_report_precisions",
-         "weighted_tail_witnesses_and_marker_costs")
+         "weighted_tail_witnesses_and_marker_costs",
+         "marginal_updates_and_shared_partitions",
+         "shifted_lattice_gaussians_and_paired_observations")
 
 
 def main():

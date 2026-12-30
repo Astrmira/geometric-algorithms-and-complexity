@@ -10,6 +10,8 @@
 
 **共同标记的费用。** [2103](../../../notes/2103_weighted_tail_witnesses_for_overlapping_shift_labels.md#s1) 按两次独立尾部抽样给交叠见证加权。对每串只有一次位移、总码单射且删除单层时串数按比例缩小的模型，[2104](../../../notes/2104_a_positive_cost_per_common_marker_without_a_designated_column.md#s1) 不指定特殊列便能给出每层约 $0.311793$ 的自然对数成本。两列可读且满足[尾部差集条件](../../../notes/2104_a_positive_cost_per_common_marker_without_a_designated_column.md#s4)时，系数恢复到约 $0.649471$。这些限制不适用于任意多平移表。
 
+**离散化临界高斯能否改进双重对数幂。** [2105](../../../notes/2105_conditional_normalization_and_shared_partitions_for_entropy_searches.md#s1) 把两种熵检验都化为一维边缘的搜索。[2106](../../../notes/2106_a_sign_obstruction_for_shifted_lattice_samples_of_the_critical_gaussian.md#main) 计算三列检验中格点采样的负误差，实轴三等分偏移达到所列指数。[2107](../../../notes/2107_transferring_the_seven_projection_gap_to_moving_lattices.md#main) 比较离散与连续的条件期望。[2108](../../../notes/2108_strict_entropy_loss_for_reweighted_lattice_gaussians_and_finite_truncations.md#s5) 覆盖有限截断、逐点重赋权以及一定范围内增长的维数。需保留共同格、精度、相对密度和矩条件。一般整数分布仍可能有正余量。
+
 [2093](../../../notes/2093_optimal_rotation_and_stability_for_three_gaussian_prefix_columns.md#main) 对前缀各自支付平方位置的预算给出最优增长率及偏离代价，[2095](../../../notes/2095_a_uniform_integer_support_bound_before_congruence_selection.md#main) 处理取公共同余类之前的整数版本。[2096](../../../notes/2096_mixed_covariances_in_the_four_position_gaussian_test.md#main) 另给出四位置高斯检验的矩阵条件。这些比较均须保留模型假设。
 
 [从整数块到三层前缀](#part-1) · [多层时刻表与位数预算](#part-2) · [双二次投影和递归数位](#part-3) · [不同表之间的平移成本](#part-4) · [沿价格递推和列长分配](#part-5) · [四列模型的进一步限制](#part-6)
