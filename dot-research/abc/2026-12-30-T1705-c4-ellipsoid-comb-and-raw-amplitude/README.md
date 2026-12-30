@@ -1,0 +1,3 @@
+# C4 ellipsoidal radial comb and reciprocal raw-amplitude constraints
+
+Arbitrary SPD ellipsoids on sufficiently lacunary generic radial comb have at most d−1 trace exceptions, sharp via rational examples in every dimension. Fixed-axis nonzero-coordinate condition yields exact identity; 2D all ellipses linear nets on this subclass, 3D same ball doubly-log order. Separate exact reciprocal raw difference/phase-free quadratic identities and lower-amplitude cuts. All three v2/independent replay logs exactly matched. No unrestricted ellipse strong-net closure or new global eight-site contrast bound.
