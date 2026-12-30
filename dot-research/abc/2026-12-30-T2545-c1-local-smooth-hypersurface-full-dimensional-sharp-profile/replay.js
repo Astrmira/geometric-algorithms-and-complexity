@@ -1,0 +1,50 @@
+"use strict";
+const assert=(x,m)=>{if(!x)throw Error(m)},B=BigInt,abs=x=>x<0n?-x:x;
+const fastgcd=(a,b)=>{a=abs(a);b=abs(b);if(a===0n)return b;if(b===0n)return a;if((b&(b-1n))===0n){let t=a&(-a);return t<b?t:b}if((a&(a-1n))===0n){let t=b&(-b);return t<a?t:a}while(b){let x=a%b;a=b;b=x}return a};
+const gcd=(a,b)=>{let g=fastgcd(a,b);assert(g!==0n&&a%g===0n&&b%g===0n,'exact gcd divisor');return g};
+class Q{constructor(a,b=1n){a=B(a);b=B(b);assert(b!==0n);if(b<0n){a=-a;b=-b}let g=gcd(a,b);this.a=a/g;this.b=b/g} add(y){y=q(y);return q(this.a*y.b+y.a*this.b,this.b*y.b)}sub(y){return this.add(q(y).neg())}mul(y){y=q(y);return q(this.a*y.a,this.b*y.b)}div(y){y=q(y);return q(this.a*y.b,this.b*y.a)}neg(){return q(-this.a,this.b)}abs(){return q(abs(this.a),this.b)}pow(n){return q(this.a**B(n),this.b**B(n))}cmp(y){y=q(y);let z=this.a*y.b-y.a*this.b;return z<0n?-1:z>0n?1:0}eq(y){return this.cmp(y)===0}str(){return this.a+"/"+this.b}}
+const q=(a,b=1n)=>a instanceof Q?a:new Q(a,b),add=(a,b)=>a.map((v,i)=>v.add(b[i])),sub=(a,b)=>a.map((v,i)=>v.sub(b[i])),scale=(a,c)=>a.map(v=>v.mul(c)),dot=(a,b)=>a.reduce((s,v,i)=>s.add(v.mul(b[i])),q(0)),norm=a=>dot(a,a),v=(...a)=>a.map(x=>q(x)),dyad=b=>q(1n,1n<<B(b)),max=(a,b)=>a.cmp(b)>=0?a:b;
+
+
+const A=assert,range=n=>Array.from({length:n},(_,i)=>i),vecEq=(a,b)=>a.every((x,i)=>x.eq(b[i]));
+const cross=(a,b)=>[a[1].mul(b[2]).sub(a[2].mul(b[1])),a[2].mul(b[0]).sub(a[0].mul(b[2])),a[0].mul(b[1]).sub(a[1].mul(b[0]))];
+const d2=(a,b)=>norm(sub(a,b));
+
+
+const comb=(n,k)=>{let o=[];function f(s,a){if(a.length===k){o.push(a);return}for(let i=s;i<=n-(k-a.length);i++)f(i+1,[...a,i])}f(0,[]);return o};
+function tuples(n,k){if(k===0)return [[]];return range(n).flatMap(i=>tuples(n,k-1).map(a=>[i,...a]))}
+const min=(a,b)=>a.cmp(b)<=0?a:b;
+function pAdd(a,b){return range(Math.max(a.length,b.length)).map(i=>(a[i]??q(0)).add(b[i]??q(0)))}
+function pScale(a,c){return a.map(x=>x.mul(c))}
+function pMul(a,b){let c=range(a.length+b.length-1).map(()=>q(0));for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]=c[i+j].add(a[i].mul(b[j]));return c}
+function pEval(a,t){let s=q(0);for(let i=a.length-1;i>=0;i--)s=s.mul(t).add(a[i]);return s}
+function deriv(a){return a.slice(1).map((x,i)=>x.mul(i+1))}
+function divRem(a,p){assert(p[p.length-1].eq(1));let r=[...a],k=range(Math.max(1,a.length-p.length+1)).map(()=>q(0));for(let i=r.length-1;i>=p.length-1;i--){let j=i-p.length+1;k[j]=r[i];for(let l=0;l<p.length;l++)r[j+l]=r[j+l].sub(k[j].mul(p[l]));assert(r[i].eq(0))}return {rem:r.slice(0,p.length-1),quot:k}}
+function pNorm(a){return a.reduce((s,x,i)=>s.add(x.abs().mul(q(3).pow(i))),q(0))}
+function polyQ(scales,k,T){let a=range(2*scales.length+1).map(()=>q(0));for(let j=0;j<scales.length;j++)a[2*(j+1)]=scales[j].pow(2).mul(q(1).sub(T.mul(k[j])));return a}
+let result={models:[],stockLabels:0,queries:0,literalSwitchSigns:0,selectedGroupSigns:0,nonselectedGroupSigns:0,exactRootDerivativeChecks:0,quotientPositivityChecks:0,uniformSquaredDifferenceChecks:0,actualBallPowerChecks:0,strictHalfMarginChecks:0,commonInteriorChecks:0,exactFixedRadiusQueries:0,strictHits:0,strictMisses:0};
+function model(b,g,m,odd){let d=odd?2*b+1:2*b+2,nang=d-2,T0=q(1,2),eta=q(1,1024),Tlo=T0.sub(eta.div(4)),kx=odd?q(2):q(-1),kk=range(nang).map(j=>q((j%4)-1,2));if(odd)kk[b-1]=q(1,3);let curv=[kx,...kk],base=q(1024),pow=z=>base.pow(z),H=z=>1+3**z,W=z=>q(1).div(pow(4*H(z))),Y=z=>q(1).div(pow(3*3**z));let offsets=range(g).map(j=>q(1).add(q(j,g+1))),pi=(j,z)=>{let a=j%m;return z<a?z:z===a?m-1:z-1};
+ let stock=[];for(let group=0;group<g;group++)for(let h=0;h<m;h++)stock.push({group,h,vv:pi(group,h),w:W(h),t:offsets[group].add(Y(pi(group,h)))});
+ let queries=[];for(let groups of comb(g,b))for(let ts of tuples(m,b))for(let a=0;a<m;a++){let u=W(a).div(16),A=u.mul(2).div(q(1).add(u.pow(2).mul(b))),targets=groups.map((j,i)=>offsets[j].add(Y(ts[i]))),P=[q(1)];for(let s of targets)P=pMul(P,pMul([s.neg(),q(1)],[s.neg(),q(1)]));queries.push({groups,ts,a,A,targets,P})}
+ if(b===3)queries=queries.filter((_,i)=>i%8===3||i%8===4); let scales=range(nang).map(()=>q(1)),ax=q(1);
+ if(odd){ // bound all higher monomial quotients uniformly for the finite control target table over [0,3].
+ let bound=q(0);for(let j=b;j<nang;j++){let maxQ=q(0);for(let query of queries){let mon=range(2*(j+1)+1).map(()=>q(0));mon[mon.length-1]=q(1);let Q=divRem(mon,query.P).quot;maxQ=max(maxQ,pNorm(Q))}let Tbound=max(q(1).sub(T0.mul(kk[j])).abs(),q(1).sub(Tlo.mul(kk[j])).abs());bound=bound.add(maxQ.mul(Tbound))}
+ let bmin=min(q(1).sub(T0.mul(kk[b-1])),q(1).sub(Tlo.mul(kk[b-1]))),sm=q(1);while(bound.mul(sm.pow(2)).cmp(bmin.div(4))>=0)sm=sm.div(2);for(let j=b;j<nang;j++)scales[j]=sm;
+ let need=q(0);for(let Q of queries){let D0=divRem(polyQ(scales,kk,q(0)),Q.P),D1=divRem(polyQ(scales,kk,q(1)),Q.P);Q.C0=(D0.rem[0]??q(0)).neg();Q.Cs=(D1.rem[0]??q(0)).neg().sub(Q.C0).neg();let Clo=Q.C0.sub(Q.Cs.mul(Tlo));assert(Clo.cmp(0)>0);need=max(need,Clo.div(Q.A.pow(2).mul(q(1).sub(Tlo.mul(kx)))))}while(ax.pow(2).cmp(need.mul(2))<=0)ax=ax.mul(2);
+ }else{let Cmin=queries.reduce((s,Q)=>min(s,Q.A.pow(2).mul(q(1).sub(T0.mul(kx)))),queries[0].A.pow(2).mul(q(1).sub(T0.mul(kx)))),Pmax=queries.reduce((s,Q)=>max(s,Q.P[0]),q(0)),Kmax=q(0);for(let Q of queries)Kmax=max(Kmax,pNorm(divRem(polyQ(scales,kk,T0),Q.P).quot));let sm=q(1);while(Kmax.mul(sm.pow(2)).mul(Pmax).mul(8).cmp(Cmin)>=0)sm=sm.div(2);scales=scales.map(()=>sm)}
+ let margin=null,Lmax=q(0),dmax=q(0),Tmax=q(0),strict=0;
+ for(let Q of queries){let T=T0;if(odd){let a2=ax.pow(2).mul(Q.A.pow(2));T=a2.sub(Q.C0).div(a2.mul(kx).sub(Q.Cs));assert(T.cmp(Tlo)>0&&T.cmp(T0)<0,'normal focal solve')}
+ let qT=polyQ(scales,kk,T),D=divRem(qT,Q.P),C,U,corr,K=D.quot;if(odd){C=(D.rem[0]??q(0)).neg();corr=pScale(D.rem,q(-1));U=pAdd(qT,corr);assert(C.cmp(0)>0&&ax.pow(2).mul(q(1).sub(T.mul(kx))).mul(Q.A.pow(2)).eq(C),'horizontal exact ratio')}
+ else{C=Q.A.pow(2).mul(q(1).sub(T0.mul(kx)));let lambda=C.div(Q.P[0]).sub(K[0]??q(0));assert(lambda.cmp(0)>0);corr=pAdd(pScale(Q.P,lambda),pScale(D.rem,q(-1)));U=pAdd(qT,corr);K=pAdd(K,[lambda]);assert(U[0].eq(C))}
+ assert(corr[0].eq(C),'constant exact');for(let s of Q.targets){assert(pEval(U,s).eq(0)&&pEval(deriv(U),s).eq(0),'exact Hermite double-root');result.exactRootDerivativeChecks+=2}
+ let L=[C.mul(-2).div(Q.A.mul(ax)),...range(nang).map(j=>(corr[j+1]??q(0)).div(scales[j]))],dc=C.sub(norm(L).div(4)).div(T.mul(2));Q.T=T;Q.C=C;Q.L=L;Q.d=dc;Q.expected=[];Q.scores=[];Lmax=max(Lmax,L.reduce((s,z)=>s.add(z.abs()),q(0)));Tmax=max(Tmax,T.abs());dmax=max(dmax,dc.abs());
+ for(let z of stock){let u0=pEval(U,z.t),kval=pEval(K,z.t);assert(kval.cmp(0)>0&&u0.cmp(0)>=0,'positive quotient');assert(u0.eq(pEval(Q.P,z.t).mul(kval)),'literal polynomial factor');result.quotientPositivityChecks++;let x=z.w.div(Q.A),score=C.mul(x.pow(2).sub(x.mul(2))).add(u0),idx=Q.groups.indexOf(z.group),hit=idx>=0&&z.h>Q.a&&(z.vv===Q.ts[idx]||Math.min(z.vv,Q.ts[idx])>=z.h);assert(score.cmp(0)===(hit?-1:1),'literal collecting rule d='+d+' a='+Q.a+' target='+Q.ts+' groups='+Q.groups+' stock g='+z.group+' h='+z.h+' v='+z.vv+' sign='+score.cmp(0)+' expected='+hit+' x='+x.str()+' U/C='+u0.div(C).str());if(idx>=0){let diff=z.t.sub(Q.targets[idx]);if(diff.eq(0))assert(u0.eq(0));else{let rat=u0.div(C).div(diff.pow(2));assert(rat.cmp(dyad(30))>0&&rat.cmp(q(1n<<30n))<0,'uniform squared local difference');result.uniformSquaredDifferenceChecks++}result.selectedGroupSigns++}else{assert(u0.div(C).cmp(dyad(30))>0,'nonselected gap');result.nonselectedGroupSigns++}Q.expected.push(hit?-1:1);Q.scores.push(score);margin=margin===null?score.abs():min(margin,score.abs());result.literalSwitchSigns++;if(hit)result.strictHits++;else result.strictMisses++}
+ }
+ let Z=stock.map(z=>[ax.mul(z.w),...range(nang).map(j=>scales[j].mul(z.t.pow(j+1)))]),F2=Z.map(p=>p.reduce((s,z,j)=>s.add(curv[j].mul(z.pow(2))),q(0)).div(2)),F3=Z.map(p=>p[0].pow(3).div(17).add(p[0].mul(p[1].pow(2)).div(11)).add(p[p.length-1].pow(3).div(13))),B2=F2.reduce((s,x)=>max(s,x.abs()),q(0)),B3=F3.reduce((s,x)=>max(s,x.abs()),q(0)),Zmax=Z.reduce((s,z)=>max(s,z.reduce((a,x)=>a.add(x.abs()),q(0))),q(0)),eps=q(1),bits=0;
+ for(let attempt=0;attempt<400;attempt++,bits+=16,eps=eps.div(q(1n<<16n))){let bound=eps.pow(2).mul(B2.add(B3).pow(2)).add(eps.mul(2).mul(Tmax).mul(B3));if(!odd)bound=bound.add(eps.pow(2).mul(dmax.mul(2).mul(B2.add(B3)).add(dmax.pow(2))));if(bound.mul(2).cmp(margin)<0&&eps.mul(Lmax).cmp(eta.div(4))<0&&eps.pow(2).mul(dmax).cmp(eta.div(8))<0&&eps.mul(Zmax).cmp(eta.div(4))<0&&eps.pow(2).mul(B2.add(B3)).cmp(eta.div(4))<0)break}
+ assert(bits<6400,'epsilon convergence bound');let P=Z.map((p,i)=>[...scale(p,eps),eps.pow(2).mul(F2[i]).add(eps.pow(3).mul(F3[i]))]),c0=[...range(d-1).map(()=>q(0)),T0];
+ for(let Q of queries){let c=[...scale(Q.L,eps.div(-2)),odd?Q.T:T0.add(eps.pow(2).mul(Q.d))],r2=odd?norm(c).sub(eps.pow(2).mul(Q.C)):T0.pow(2);assert(r2.cmp(0)>0&&d2(c,c0).cmp(eta.pow(2))<0&&r2.cmp(T0.sub(eta).pow(2))>0&&r2.cmp(T0.add(eta).pow(2))<0&&d2(c,c0).cmp(r2)<0,'physical focal query tolerance');result.commonInteriorChecks++;if(!odd){assert(r2.eq(T0.pow(2)));result.exactFixedRadiusQueries++}
+ for(let i=0;i<P.length;i++){let z=Z[i],expected=z.reduce((s,x,j)=>s.add(q(1).sub(Q.T.mul(curv[j])).mul(x.pow(2))).add(Q.L[j].mul(x)),Q.C);assert(expected.eq(Q.scores[i]),'literal tangent quadratic');let power=d2(P[i],c).sub(r2),lim=expected;assert(power.cmp(0)===Q.expected[i],'actual ball power');assert(power.div(eps.pow(2)).sub(lim).abs().mul(2).cmp(lim.abs())<0,'half margin');result.actualBallPowerChecks++;result.strictHalfMarginChecks++}}
+ result.models.push({ambient:d,b,g,digitRadix:m,labels:P.length,queries:queries.length,epsilonPower2:bits,alphaXPower2:ax.a.toString(2).length-1,fixedRadius:!odd});result.stockLabels+=P.length;result.queries+=queries.length;
+}
+model(2,3,2,true);model(2,3,2,false);model(3,4,2,true);model(3,4,2,false);assert(result.strictHits>0&&result.strictMisses>0&&result.nonselectedGroupSigns>0&&result.exactFixedRadiusQueries>0);console.log(JSON.stringify(result,null,2));
