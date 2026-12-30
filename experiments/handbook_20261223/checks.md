@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 290 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 291 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -324,7 +324,7 @@
 | 279 | [four_step_counts_and_geometric_reports.py](four_step_counts_and_geometric_reports.py) | 2098–2100　四步重数、几何重合及十一条路径的分档 | [记录](全量复算.txt#L1741-L1744) |
 | 280 | [two_projections_for_sixteen_paths.py](two_projections_for_sixteen_paths.py) | 2101　两端谱矩阵的路径数及十六条路的阈值 | [记录](全量复算.txt#L1746-L1748) |
 
-## 第 281 至 290 组
+## 第 281 至 291 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -338,3 +338,4 @@
 | 288 | [terminal_parameters_and_three_private_entries.py](terminal_parameters_and_three_private_entries.py) | 2126–2129　共同末点参数的微分、反向三步坐标代换及四退化图删边 | [记录](全量复算.txt#L1787-L1790) |
 | 289 | [overlapping_covectors_and_halving_on_a_path.py](overlapping_covectors_and_halving_on_a_path.py) | 2130–2135　两级分格计数、纯目标方向、带符号子式传递及每步减半 | [记录](全量复算.txt#L1792-L1796) |
 | 290 | [penalty_roots_and_projective_returns.py](penalty_roots_and_projective_returns.py) | 2136–2141　罚函数最低项、重根的迹、随机树、分式回路与顶点覆盖 | [记录](全量复算.txt#L1798-L1803) |
+| 291 | [sampled_ranks_first_bends_and_parallel_redrawings.py](sampled_ranks_first_bends_and_parallel_redrawings.py) | 2142–2147　抽样秩与配对、分列代入、斜率恢复、重叠行及方向场 | [记录](全量复算.txt#L1805-L1811) |
