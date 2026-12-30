@@ -1,0 +1,3 @@
+# A5: cloned projective polarities give sharp fixed-K leading cardinality deficit
+
+For every fixed s≥3 along growing odd primes q, true shared-site unit-vector inventories with K=s and K/W=s−(s+o(1))N^{-1/(s−1)}, matching universal incidence cardinality bound to first order. Exact symmetric cloned polarity/absolute-point nonorthogonal matching, Gram realization, existential Gaussian dimension compression and rational sphere approximation. Not a finite exact every-N result or fixed R3 gap. Independent native full JSON matches both generalized 11 banks and plane-specific 7 banks; compression existence is analytical, not executed in those finite replays.
