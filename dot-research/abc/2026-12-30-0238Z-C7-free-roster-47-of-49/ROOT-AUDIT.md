@@ -1,0 +1,3 @@
+# Independent verification
+
+Current main chapter 07-rosters.tex explicitly uses middle label 4(i+j) mod 7 and previous free 46/49 with failures (2,5),(3,6),(4,3) and interval [46,49]. The submitted two new physical site stocks use the same model and labels. Root independently ran standard-library exact check.py with literal input files; both full result records exactly match. For each stock all 47 ordinary open-ball witnesses against all 21 sites, each 2 negative rows with exact positive rational Farkas combination, and all coordinate perturbation margin checks passed. The new global free lower is 47, so interval [47,49]; exact 47 is a property of each individual stock only. Further search for 48 or 49 remains open. Search code is auxiliary, not proof.
