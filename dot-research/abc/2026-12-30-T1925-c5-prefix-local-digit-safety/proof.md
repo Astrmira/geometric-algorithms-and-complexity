@@ -1,0 +1,15 @@
+# Prefix-local nonadjacent digit extension of the mixed-radix color safety theorem
+
+The preceding actual geometric threshold k+2 upper bound does not require a fixed global parity vector. For every low-digit prefix π=(i_0,...,i_{p-1}), let A_p(π) be any subset of {1,...,m_p−3} with no consecutive integer values. Consider the set S of labels whose p-th digit belongs to A_p of its own preceding low prefix, for every p. Any subset of this selection is also allowed. On the same literal mixed-radix cylinder stock (D≥10000 max(m_p)^3), every ordinary ball trace wholly contained in S has at most k+1 sites.
+
+The proof of the parity theorem applies exactly:
+
+1. Two selected labels with the same first p low digits and differing digit p see the same allowed set. Its spacing is ≥2, and the boundary guard gives their numeric separation at least 2M_p as before.
+2. For the earliest chosen a, u=a+1 is outside S because the first digit's allowed set contains a's low digit and excludes its successor. It is a singleton low digit relative to every selected label in F, and there is no carry.
+3. For k+2 selected labels, the identical gap-level argument gives a consecutive later pair b,c with first differing p and b−a>M_p.
+4. If u lies between their distinct low columns use q of reserved column0 and maximal high digits as before. Otherwise q has the common low prefix through p-1, p digit one above their smaller p digit and all higher digits maximal. That increment is not in A_p of the shared prefix, since the smaller digit is allowed and consecutive values are forbidden. Thus q lies outside S. All earlier angular conditions, far-tail bounds, and singleton u proof are exactly unchanged.
+5. The hierarchical earliest-pair circuit lemma therefore produces positive support {a,b,c}, negative support {u,q} outside S, and positive actual quadratic moment. No true ordinary ball can contain the original k+2 points while staying in S.
+
+This allows conditional parity per prefix, irregular spaced digit sets, and subsets without needing a single global parity class. The earlier sharp k+1 trace via a no-carry path applies to fixed global parity classes; it need not hold for an arbitrary prefix tree or subset, so here only the upper threshold is asserted. The prefix-tree property can be useful for designing adaptive lower-dimensional color patterns in multiscale stocks without equating their designated paths with all real traces.
+
+Independent exact controls generate conditional prefix parity and irregular gap-2/gap-3 digit sets on four unequal radix vectors, dimensions 3,4,5,6, sampling 40,000 admissible k+2 sets (including common-prefix sampling). All 960,000 strict literal integer cost comparisons and negative-label membership checks pass, and every first-difference level appears. These are symbolic-exact signs under the previously proved finite D; the independent literal-coordinate determinant checks of the parity theorem remain the physical scale controls. No claim about universal Euclidean H follows.
