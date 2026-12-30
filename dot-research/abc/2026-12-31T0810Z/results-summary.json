@@ -1,0 +1,189 @@
+{
+  "geometry": [
+    {
+      "cross": 25,
+      "inside_affine": 0,
+      "skew_pairs_first": 10,
+      "skew_pairs_second": 10,
+      "name": "regulus",
+      "labels": 10
+    },
+    {
+      "cross": 24,
+      "inside_affine": 11,
+      "skew_pairs_first": 0,
+      "skew_pairs_second": 0,
+      "name": "elliptic-plane",
+      "labels": 11
+    },
+    {
+      "cross": 12,
+      "inside_affine": 5,
+      "skew_pairs_first": 0,
+      "skew_pairs_second": 4,
+      "name": "mixed-plane-pencil",
+      "labels": 7
+    },
+    {
+      "cross": 9,
+      "inside_affine": 3,
+      "skew_pairs_first": 1,
+      "skew_pairs_second": 2,
+      "name": "double-pencil",
+      "labels": 6
+    },
+    {
+      "cross": 9,
+      "inside_affine": 6,
+      "skew_pairs_first": 0,
+      "skew_pairs_second": 0,
+      "name": "concurrent",
+      "labels": 6
+    }
+  ],
+  "regulus_geometric_coefficient_checks": 160,
+  "regulus_interpolation_coefficient_checks": 160,
+  "planar_elimination_factor": "-125*y**2*(-a**3 + 25*a + y**2)",
+  "elliptic_critical_resultant_checks": 27,
+  "elliptic_score_formula_checks": 1568,
+  "elliptic_branch_candidate_checks": 392,
+  "elliptic_interior_root_bracket_checks": 88,
+  "stocks": [
+    [
+      "regulus",
+      "-2",
+      10,
+      34,
+      8,
+      0
+    ],
+    [
+      "regulus",
+      "0",
+      11,
+      36,
+      7,
+      1
+    ],
+    [
+      "regulus",
+      "5/7",
+      10,
+      35,
+      8,
+      0
+    ],
+    [
+      "regulus",
+      "3",
+      11,
+      36,
+      7,
+      1
+    ],
+    [
+      "elliptic-plane",
+      "-1",
+      2,
+      63,
+      1,
+      0
+    ],
+    [
+      "elliptic-plane",
+      "0",
+      2,
+      77,
+      1,
+      0
+    ],
+    [
+      "elliptic-plane",
+      "2",
+      3,
+      53,
+      1,
+      0
+    ],
+    [
+      "mixed-plane-pencil",
+      "-1",
+      7,
+      30,
+      1,
+      0
+    ],
+    [
+      "mixed-plane-pencil",
+      "0",
+      7,
+      34,
+      3,
+      0
+    ],
+    [
+      "mixed-plane-pencil",
+      "2",
+      5,
+      20,
+      2,
+      0
+    ],
+    [
+      "double-pencil",
+      "-1",
+      4,
+      23,
+      0,
+      0
+    ],
+    [
+      "double-pencil",
+      "0",
+      6,
+      24,
+      1,
+      0
+    ],
+    [
+      "double-pencil",
+      "1",
+      2,
+      17,
+      1,
+      0
+    ],
+    [
+      "concurrent",
+      "-2",
+      2,
+      3,
+      1,
+      0
+    ],
+    [
+      "concurrent",
+      "0",
+      6,
+      22,
+      1,
+      0
+    ],
+    [
+      "concurrent",
+      "3",
+      2,
+      1,
+      1,
+      0
+    ]
+  ],
+  "aggregate": {
+    "stocks": 16,
+    "root_intervals": 508,
+    "signs": 4267,
+    "visible_affine": 44,
+    "tangency_splits": 2,
+    "cross_persistent_edges": 79
+  }
+}
