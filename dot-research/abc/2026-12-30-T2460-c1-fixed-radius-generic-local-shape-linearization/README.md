@@ -1,0 +1,1 @@
+Native reproduction: node -e 'global.text=console.log; require("./replay.js")'. Root independently matched all frozen results, including near-umbilic finite-scale negative controls. Quantifiers: fixed generic shape, sufficiently small common tangent scale; no uniformity in shape or N and no contradiction with fixed-radius constructions varying shape.

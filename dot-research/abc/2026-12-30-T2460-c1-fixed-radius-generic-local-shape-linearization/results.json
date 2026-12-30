@@ -1,0 +1,145 @@
+{
+  "models": [
+    {
+      "name": "nonumbilic_focal_graph",
+      "R": "1/2",
+      "fixedLiftMasks": 348,
+      "actualMasks": 192,
+      "containedChecks": 4440
+    },
+    {
+      "name": "nonfocal_saddle",
+      "R": "3/2",
+      "fixedLiftMasks": 348,
+      "actualMasks": 164,
+      "containedChecks": 4440
+    },
+    {
+      "name": "near_umbilic_graph",
+      "R": "1/1",
+      "fixedLiftMasks": 330,
+      "actualMasks": 181,
+      "containedChecks": 4428
+    },
+    {
+      "name": "true_circular_cylinder",
+      "R": "1/1",
+      "fixedLiftMasks": 350,
+      "actualMasks": 177,
+      "containedChecks": 4440
+    }
+  ],
+  "stockLabels": 40,
+  "genericDetChecks": 1680,
+  "halfspaceExtremeRays": 1920,
+  "halfspaceMasks": 2080,
+  "halfspaceBoundaryAssignments": 15360,
+  "physicalQueries": 17760,
+  "physicalPowerChecks": 177600,
+  "actualDistinctMasks": 714,
+  "containedMasks": 17748,
+  "closedExactBoundary": 240,
+  "limitingTripleZeros": 2880,
+  "limitingZeroLabels": 8640,
+  "actualSignsAtLimitingZeros": 17280,
+  "shrinkingRadiiQueries": 4320,
+  "normalQueries": 11760,
+  "largeTangentialQueries": 6000,
+  "actualNetProfiles": [
+    {
+      "name": "nonumbilic_focal_graph",
+      "profile": {
+        "2": 6,
+        "4": 3,
+        "6": 2,
+        "8": 1
+      }
+    },
+    {
+      "name": "nonfocal_saddle",
+      "profile": {
+        "2": 6,
+        "4": 3,
+        "6": 2,
+        "8": 1
+      }
+    },
+    {
+      "name": "near_umbilic_graph",
+      "profile": {
+        "2": 7,
+        "4": 3,
+        "6": 2,
+        "8": 1
+      }
+    },
+    {
+      "name": "true_circular_cylinder",
+      "profile": {
+        "2": 6,
+        "4": 3,
+        "6": 2,
+        "8": 1
+      }
+    }
+  ],
+  "finiteScaleOutside": [
+    {
+      "model": "near_umbilic_graph",
+      "bits": 48,
+      "tag": "normal",
+      "shrinking": false,
+      "closed": false,
+      "mask": 224,
+      "center": [
+        "-195/9348923176683191836038186139648",
+        "141/4674461588341595918019093069824",
+        "174804729127048285911299063857487094355618280493252359244100819/174804729127048285911299063857487094355618394417434433115127808"
+      ],
+      "radius": "1/1"
+    },
+    {
+      "model": "near_umbilic_graph",
+      "bits": 48,
+      "tag": "normal",
+      "shrinking": false,
+      "closed": true,
+      "mask": 224,
+      "center": [
+        "-195/9348923176683191836038186139648",
+        "141/4674461588341595918019093069824",
+        "174804729127048285911299063857487094355618280493252359244100819/174804729127048285911299063857487094355618394417434433115127808"
+      ],
+      "radius": "1/1"
+    },
+    {
+      "model": "near_umbilic_graph",
+      "bits": 48,
+      "tag": "normal",
+      "shrinking": true,
+      "closed": false,
+      "mask": 226,
+      "center": [
+        "-195/9348923176683191836038186139648",
+        "141/4674461588341595918019093069824",
+        "8565431727225374704089786170550179406108547371404667674486643811/8565431727225370356871720149782420341832078523435285752439635968"
+      ],
+      "radius": "1970324836974593/1970324836974592"
+    },
+    {
+      "model": "near_umbilic_graph",
+      "bits": 48,
+      "tag": "normal",
+      "shrinking": true,
+      "closed": true,
+      "mask": 226,
+      "center": [
+        "-195/9348923176683191836038186139648",
+        "141/4674461588341595918019093069824",
+        "8565431727225374704089786170550179406108547371404667674486643811/8565431727225370356871720149782420341832078523435285752439635968"
+      ],
+      "radius": "1970324836974593/1970324836974592"
+    }
+  ],
+  "finiteScaleOutsideCount": 12
+}
