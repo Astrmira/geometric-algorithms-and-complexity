@@ -1,0 +1,2 @@
+# Independent audit
+Checked local two alternating four-run cubic differences force three simple roots; compact collapse plus distant signs and preserved strict RWRW excludes narrow clone. Quantitative monic product telescoping and finite span estimate correct on stated e≤d/2, positive mu and finite coefficients. Native SymPy exact matched mappings, four-label literal 12-run control including shared rational root, rational projective example and local seven-run positive. Method obstruction only, no free 24-label impossibility.
