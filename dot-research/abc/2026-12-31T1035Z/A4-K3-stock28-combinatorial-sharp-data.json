@@ -1,0 +1,112 @@
+{
+  "fChecks": 96,
+  "capChecks": 95,
+  "small": [
+    {
+      "N": 24,
+      "lower": "101/2"
+    },
+    {
+      "N": 25,
+      "lower": "169/4"
+    },
+    {
+      "N": 26,
+      "lower": "34/1"
+    }
+  ],
+  "kval": [
+    12,
+    13,
+    14
+  ],
+  "kcases": [
+    {
+      "k": 12,
+      "noLarge": "48/1",
+      "withLarge": "224/5",
+      "need": "44/1"
+    },
+    {
+      "k": 13,
+      "noLarge": "224/5",
+      "withLarge": "213/5",
+      "need": "43/1"
+    },
+    {
+      "k": 14,
+      "noLarge": "208/5",
+      "withLarge": "202/5",
+      "need": "42/1"
+    }
+  ],
+  "baseline": [
+    {
+      "k": 12,
+      "j": 14,
+      "deficit": 12,
+      "slackMin": "24/5",
+      "slackMax": "0/1"
+    },
+    {
+      "k": 13,
+      "j": 14,
+      "deficit": 7,
+      "slackMin": "14/5",
+      "slackMax": "1/1"
+    }
+  ],
+  "distributions": [
+    [
+      16,
+      3,
+      0,
+      8
+    ]
+  ],
+  "sr": [
+    1
+  ],
+  "types": [
+    [
+      0,
+      3,
+      3
+    ],
+    [
+      4,
+      0,
+      2
+    ]
+  ],
+  "subsetCount": 32,
+  "abstract": {
+    "N": 28,
+    "T": [
+      1,
+      2,
+      5,
+      16,
+      21,
+      23
+    ],
+    "pairs": 378,
+    "intersections": {
+      "1": 336,
+      "2": 42
+    },
+    "triples": 2716,
+    "first": [
+      0,
+      1,
+      2
+    ],
+    "uniformChecks": 28,
+    "W": "14/11",
+    "gap": "33/14",
+    "asymmetricCycleArcs": 28
+  },
+  "uniformN28OnlySupport": [
+    28
+  ]
+}

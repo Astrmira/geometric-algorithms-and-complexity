@@ -1,0 +1,3 @@
+# A4: sharp abstract-incidence stock size 28; actual uniform Euclidean R3 needs ≥29
+
+For K=3, W<=14/11, at most N candidates on N targets, weight-overlap and tight degree constraints require N>=28. An explicit cyclic 28-label incidence attains equality, but its asymmetric miss cycle makes it impossible in actual Euclidean source geometry. Uniform supported actual R3 stock must have >=29 via row/column symmetry, radius monotonicity and unit-sphere-support gap bound. Nonuniform actual N28 and true gap extremum remain open. Independent native exact JSON matched all caps, N27 exclusions, 378 pair and exhaustive triple controls. This supersedes T0995 numerical stock bounds, preserving local structural assertions.
