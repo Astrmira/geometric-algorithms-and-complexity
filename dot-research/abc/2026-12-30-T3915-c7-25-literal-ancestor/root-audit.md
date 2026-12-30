@@ -1,0 +1,2 @@
+# Independent audit
+Native BigInt exact 3,048 strict sample comparisons match minimum numerator; independent SymPy whole-axis replay matches 764 individually simple disjoint pair roots,765 exact cells,126 switches and abstract target deletion chains. Real 25-label/127-run literal bank, direct parent of 26-label abstract target 0 and ancestor of 27 target 4; not a claim that either longer target is realized in this packet.
