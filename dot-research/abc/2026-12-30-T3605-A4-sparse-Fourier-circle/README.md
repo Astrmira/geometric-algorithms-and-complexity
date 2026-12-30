@@ -1,0 +1,1 @@
+Root inspected positive kernel, uniform far bound, near strict monotonicity and threshold exact calibration; native exact replay matched. Fixed true hyperbolic circle only: continuous embedding transfers all comparisons including exact ties, worst dimension Θ(log(pi/alpha)), not free radii or higher dimension.
