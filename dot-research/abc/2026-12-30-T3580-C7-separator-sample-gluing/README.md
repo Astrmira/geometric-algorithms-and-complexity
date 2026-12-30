@@ -1,0 +1,1 @@
+Root reviewed physical rational two-scale construction and all family scope claims; exact base/family/grammar replay matched. Run python check.py; python family-check.py; node family-grammar.js family-results.jsonl; node maximal-grammar.js. Strict sampled cubic realizability, not arbitrary fixed-time or literal nonmaximal lower-envelope equality.
