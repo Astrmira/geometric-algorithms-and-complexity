@@ -1,0 +1,73 @@
+{
+  "banks": [
+    {
+      "m": 8,
+      "b": 60,
+      "range": "0..63",
+      "queries": 16,
+      "minimumNormalizedArea": "1/8183",
+      "maxPhysicalAreaToD2": "442721857769029238784000/38111625095145107907897956032358039683072195223",
+      "minCharged": 7
+    },
+    {
+      "m": 8,
+      "b": 180,
+      "range": "64..127",
+      "queries": 16,
+      "minimumNormalizedArea": "1/8183",
+      "maxPhysicalAreaToD2": "588478287692501321609605258425718726509595822918503235584000/67337412933291346310047187671143871248915570042299347332919446735771497168086053290991177681688088253331639631872195223",
+      "minCharged": 7
+    },
+    {
+      "m": 8,
+      "b": 300,
+      "range": "128..191",
+      "queries": 16,
+      "minimumNormalizedArea": "1/8183",
+      "maxPhysicalAreaToD2": "782221814912442657127083144349201213843763863167719520244277932552082419109121295174424592384000/118974910390955830106467758267752972521828858370855150796675486956890397408830902373572400507411359989831209804919216227437633771634206421627732475243715566835418204667128081063107100672195223",
+      "minCharged": 7
+    },
+    {
+      "m": 12,
+      "b": 90,
+      "range": "192..335",
+      "queries": 24,
+      "minimumNormalizedArea": "1/30371",
+      "maxPhysicalAreaToD2": "2673950484856421393782108323840000/349556102889345785036105523504876923546699918813590921936896693011",
+      "minCharged": 10
+    }
+  ],
+  "paddedPairChecks": 166322,
+  "distinctChildChecks": 166322,
+  "pointwiseBudgetChecks": 1042,
+  "coincidentPairSkips": 3079,
+  "powerChecks": 24192,
+  "physicalTriangleChecks": 7968,
+  "normalizedAreaChecks": 7968,
+  "actualChargeMarkChecks": 672,
+  "actualOriginScaleChecks": 1248,
+  "canonicalNormalizedChecks": 672,
+  "extreme": {
+    "n": 34,
+    "codes": 3,
+    "budget": 15,
+    "levels": 115
+  },
+  "globalScaleCodes": [
+    {
+      "max": 8,
+      "budget": 24,
+      "levels": 125
+    },
+    {
+      "max": 4,
+      "budget": 24,
+      "levels": 51
+    },
+    {
+      "max": 4,
+      "budget": 24,
+      "levels": 51
+    }
+  ]
+}
