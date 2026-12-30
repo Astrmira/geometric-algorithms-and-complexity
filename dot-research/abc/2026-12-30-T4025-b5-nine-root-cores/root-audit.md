@@ -1,0 +1,1 @@
+Independent native replay matched all frozen counts (leaf2 4,009 and center-short 3,084 physical candidates excluded, 151 bank orbits); complete physical construction and rotation controls matched. Scope correction is included and limits the central extra singleton position; do not extend the two checked cases to arbitrary placements from this packet alone.

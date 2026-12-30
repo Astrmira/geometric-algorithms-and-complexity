@@ -1,0 +1,12 @@
+# Scope correction to the enlarged separated-family nine-root packet
+The two completed finite exact cores remain exactly
+    A A X Y A B B C C
+    A A X A Y B B C C
+(up to cyclic rotation, reversal, and color relabeling).
+They both have true paid price six, and the prior eight-root core retains exact price five.
+
+In the enlarged separated-family theorem, the additional allowance of a short color at the central original degree-three region v must currently include one further cyclic-placement hypothesis. After the true good-cut localization and reduction of the two nonmandatory incidences to contiguous double marker groups B,C, this central extra short root Y has to be immediately beside the singleton A run (on its exterior side), so the resulting retained nine-root order is A A X A Y B B C C up to the symmetries stated above. If both original A runs were long, one may select whichever is to be compressed to singleton; consequently Y adjacent to either A run suffices. A Y strictly between the two marker/cap groups has not yet been covered; nor has a Y exterior-adjacent to the long A run when the other run alone is singleton. The corresponding orders A A X A B B Y C C and A A X A B B C C Y are separate finite questions and are being tested independently.
+
+The earlier nine-root leaf-gap extra (two short roots in the eligible leaf, no central extra) remains unrestricted by this placement issue. The entire preceding no-extra mandatory unit-leaf theorem, all singleton-split exact price theorem, and asymmetric both-long upper bound also remain unchanged. In the enlarged separated-family proof, Section 5's lower argument is valid when the additional central placement condition ensures that each retained local core is one of the two actually proved nine-root words; no other step changes. The physical replay's 12 matching-priced construction stocks remain genuine upper controls; those whose central extra placement does not meet the additional hypothesis are not yet asserted exact solely by this packet. No native physical result is retracted, only an overbroad lower-bound transport interpretation.
+
+This is an add-only scope clarification, not a replacement of the two exact finite cores or a claim that the other two cyclic positions are feasible/infeasible.
