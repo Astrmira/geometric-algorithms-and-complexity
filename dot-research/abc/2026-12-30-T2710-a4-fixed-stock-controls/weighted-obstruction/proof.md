@@ -1,0 +1,35 @@
+# Fixed eleven-macro weighted escape: necessary 4/19 candidate, then exact two-tangent obstruction
+
+**Negative restricted result only.** These are eleven genuine integer-height macro points selected from the earlier actual eighteen-point X9 double-clone support. Their original indices are 0,2,3,4,5,6,8,10,12,15,17; the exact coordinates appear in the companion replay and JSON. We ask whether they support the single-isolated-endpoint microclone recipe with positive **integer** macro weights summing to 19, paid cap mass at most 4, and at most two tangent paid masks per site. An affirmative answer would have given a new global upper 4/19<3/14. The exact answer for this fixed inventory and weight family is negative, not an unrestricted lower bound.
+
+## 1. Genuine necessary candidate and why it fails
+
+The weight vector (2,1,1,1,1,2,2,2,3,2,2) sums to 19. Every macro has an ordinary full witness of paid mass <=4, and every distinct pair has a tangent witness at at least one endpoint of paid mass <=4. This finite necessary condition is genuine: the exact determinant inventory checks it. However it is **not** sufficient for a common microclone direction, and the two-tangent assignment fails.
+
+For example at the weight-3 macro 8, the missing ordinary pairs include 0,1,2,5,6,7,9,10. Five edges to 0,1,2,5,7 are forced toward macro 8: none of their other endpoints has any admissible tangent paid mask containing 8. Its admissible tangent masks intersect its missing-neighbor set in precisely
+ {}, {0,9}, {1,6}, {2,6}, {1,2,6}, {5,6}, {6}, {6,9}, {6,10}, {7,10}, {9}, {10}
+(up to duplicate occurrences). Two masks cannot cover its five forced partners: one must include 0, one must include 7, and neither covers 1,2,5. Therefore a pairwise necessary check cannot give a geometric construction.
+
+This failure also catches an initial temporary assignment-propagation mistake: an empty local option list must be rejected, never treated as a vacuously covering list. The independent replay below starts from required-neighbor masks, recomputes all viable local options at every propagation step, and checks every pair before accepting any positive leaf. It uses no earlier search state.
+
+## 2. Completeness of the finite mask inventory
+
+Every strict ordinary downward cap is represented near a vertex of its three-dimensional plane-parameter cell (s_x,s_y,c). Its closure is pointed because the projection coordinates span the affine plane; no three projected labels are collinear and no four lifted labels coplanar. At a vertex exactly three planes meet, giving a plane through a triple of original support labels. The labels strictly below it are fixed, and any subset of the three tied labels can enter after a sufficiently small affine perturbation, since their projections are noncollinear. The replay enumerates all such masks using integer orientation and height-residual tests.
+
+For a tangent paid mask of site i, restrict to affine planes through i, with every other old label strictly on one side. The corresponding slope cell in two parameters is again full-dimensional and has pointed closure: the projected differences from i span the plane. A vertex therefore arises at a plane through i and two other labels, with no fourth tie, and either sign can be assigned to the other two tied labels by a slope perturbation preserving passage through i. Enumerating every triple involving i and every subset of its two other tied labels gives exactly the attainable paid masks, excluding i itself.
+
+One microclone tangent line can replace all its chosen masks by at most two actual extreme masks: along an affine slope line every fixed other label's inclusion condition is a halfline. Over a finite selected set of tangent slopes, its union of included labels is therefore already the union at the two extreme selected slopes; these two actual masks individually satisfy the same mass bound. Conversely any two actual tangent slopes define a common affine line. This is the earlier two-tangent compression mechanism; the negative result is for that specific single-direction, single-isolated-endpoint recipe, not for arbitrary finite clone clouds or double isolation.
+
+## 3. Exhaustive integer weighting and fresh required-mask propagation
+
+In any candidate with all same-cluster full masks of weight <=4, every positive integer macro weight is at most 4. Enumerate all 32,802 positive integer vectors with eleven coordinates in [1,4] and sum 19. For each, test all same-cluster ordinary necessities and all distinct-pair tangent necessities. Ordinary full pair masks are subsumed by this latter necessary condition: tighten a strict cap to its higher-score endpoint after a generic slope, keeping the lower target and no extra labels; the tangent paid mass is no larger.
+
+Exactly 27 vectors pass those necessary conditions. For each, let F be the ordinary pair graph from all masks of mass <=4. For each site i, enumerate all unions of two eligible paid masks, restricted to missing neighbors of i in F; remove inclusion-dominated options. A missing edge ij must be covered from at least one endpoint. Maintain at each site a bitmask R_i of its required outgoing coverage. If the current options containing R_i form the empty list, reject immediately. For an unsatisfied edge ij, recompute the viable options at both endpoints from their requirements. If one endpoint cannot cover the other, require the reverse direction. If a direction is covered by every viable option at its endpoint, safely require it there. Otherwise branch on the two possible directions. This branching is complete because every actual assignment covers the edge from at least one endpoint. A positive leaf is accepted only after checking all missing edges against an explicitly chosen currently viable option at each endpoint.
+
+All 27 candidates already fail by forced propagation alone: 27 DFS calls, 27 actual negative leaves, no positive leaf. This certifies impossibility in the stated restricted family without relying on a numerical LP, floating-point point location, or an unverified assignment.
+
+## 4. Reproducibility
+
+A4-eleven-macro-integer-weighted-escape-obstruction-replay.js independently reconstructs the entire catalogue from the eleven actual integer coordinates: 165 noncollinear triple projections, 1,320 exact other-label residual signs, 232 ordinary full masks, and 56 genuine strict paid masks per macro. Its JSON gives all 27 surviving integer weight patterns, option counts, missing edge counts and forced propagation counts. The determinant and affine-perturbation proof makes the mask catalogue exhaustive for the stated strict-trace geometry.
+
+No claim is made that arbitrary real weights, other macro positions, repeated macro subclusters, or more general microscopic constructions also fail. In particular this is not a proof of a lower bound 3/14 for delta_down. It is a precisely scoped failure of a natural path toward beating the known upper bound.
