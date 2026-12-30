@@ -1,0 +1,3 @@
+# C4: generic proper collision multiplicities down to four
+
+First-order exact generic actual linear collision families: each offset extreme, cluster size>=5 impossible by outerplanar union, interior master size>=4 impossible by normal-fan/Caratheodory count, hull size4 cluster impossible. Interior complete-two-layer master graph common neighbor degree≤3 excludes triple plus five singletons. Thus only generic fixed-linear proper profiles 3+2+1+1+1, 2+2+2+1+1, 2+2+1+1+1+1, 2+1+1+1+1+1+1 remain in this proof chain. Not arbitrary non-generic/hierarchical limits. Both native replays reproduced all exact stated counts, 1,334 and 900 banks.
