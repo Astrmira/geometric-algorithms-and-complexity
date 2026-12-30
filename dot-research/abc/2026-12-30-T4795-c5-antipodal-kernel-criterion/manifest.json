@@ -1,0 +1,34 @@
+{
+  "title": "Central symmetry signed-kernel circuit exact cap criterion with complete fan counterexamples",
+  "entries": [
+    {
+      "file": "proof.md",
+      "sha256": "f90d956ae66e6bd8e4dc7e97aef28347c64cc2340e682ede24ac1dac15da6b50",
+      "bytes": 10393
+    },
+    {
+      "file": "verify.py",
+      "sha256": "eef2b6befee3537ba7b557e1b5b71b378adcb445d38e61c9b74b12fd2bada9fa",
+      "bytes": 6029
+    },
+    {
+      "file": "stocks.json",
+      "sha256": "63f8b093306499f37944b0d061e27d0a12af9f004613ce04d9cf70d0f2f41a72",
+      "bytes": 17057
+    },
+    {
+      "file": "replay.txt",
+      "sha256": "6bde3def9b9158833b0465dacbe6d700e3b08685bb9216539f1fa44db2ebade3",
+      "bytes": 1774
+    }
+  ],
+  "run": "python3 verify.py",
+  "summary": {
+    "stocks": 5,
+    "circuits": 280,
+    "unsignedTripleComparisons": 2800,
+    "physicalOrdinaryTripleComparisons": 2800,
+    "orderFanRays": 41328
+  },
+  "scope": "General paired-rank cap absence, exact five inscribed rational stocks; method obstructions only, no universal antipodal or free H16 result"
+}
