@@ -1,0 +1,1 @@
+const fs=require('fs');const files=['util.js','det.js','trace.js','cube.js','chambers.js','arrangement.js','coverage.js','physical.js','driver.js'];new Function('require','console',files.map(n=>fs.readFileSync(n,'utf8')).join('\n'))(require,console);
