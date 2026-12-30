@@ -1,0 +1,51 @@
+{
+  "title": "C5 pair-exact and three-way true-ball radial compatibility obstruction",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 11133,
+      "sha256": "4e1da1b0f8ba35209d04545600d5356a21c4f238731a3982f468339ab37b332d"
+    },
+    {
+      "name": "input.json",
+      "bytes": 1815,
+      "sha256": "81f555e55d56e0e71a92432ed0fe98f6d11fad4fa23a4e3544b3127131b654d9"
+    },
+    {
+      "name": "convex.json",
+      "bytes": 7499,
+      "sha256": "101b1018c6ca35d065b3628592ee7f33ec3624bce7b3a1455db95a08f6906b9c"
+    },
+    {
+      "name": "sphere.json",
+      "bytes": 1267,
+      "sha256": "e228d6bc93d217bba73e4f6ad47ecadb342f0a5a5212dc080dfd4079b3192e3b"
+    },
+    {
+      "name": "sphere-family.json",
+      "bytes": 4009,
+      "sha256": "8b484e01ca73bd5b12a36d49d00845257693922adfa35d028348edcf2dc6d5e3"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 3158,
+      "sha256": "cf659c0fad5e233a21cfdec6696f16f983174a02a1f1ff53146649360ea08b20"
+    },
+    {
+      "name": "balls.py",
+      "bytes": 3246,
+      "sha256": "400f9b29d3244ed840b62c760fa6e35ae7b590915c32f5eb368a7c769e4bb7fc"
+    },
+    {
+      "name": "replay.txt",
+      "bytes": 1948,
+      "sha256": "aa2868fc532e6d8c82748e5e907348d80b8981d3c6ada4f18adc7b0b2675e223"
+    },
+    {
+      "name": "replay-2.txt",
+      "bytes": 1948,
+      "sha256": "aa2868fc532e6d8c82748e5e907348d80b8981d3c6ada4f18adc7b0b2675e223"
+    }
+  ],
+  "replay": "python3 verify.py && python3 balls.py"
+}
