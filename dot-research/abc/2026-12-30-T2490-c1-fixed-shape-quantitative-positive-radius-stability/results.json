@@ -1,0 +1,48 @@
+{
+  "models": [
+    {
+      "name": "focal_nonumbilic",
+      "eta": "1/2127195680832000000",
+      "epsilonPower2": 64,
+      "bLower": "1/1473900",
+      "K": "85/1",
+      "nearZeroLabels": 1898,
+      "exactRepairs": 658,
+      "mixedQueries": 658
+    },
+    {
+      "name": "near_umbilic",
+      "eta": "822094670998632891489572718402909198556462055424/380084167772169043022325478633886679001317666613719243130907576668050954880883414849",
+      "epsilonPower2": 120,
+      "bLower": "54043195528445952/29418000868772420953708397853991",
+      "K": "30870077431/268435456",
+      "nearZeroLabels": 1920,
+      "exactRepairs": 668,
+      "mixedQueries": 668
+    },
+    {
+      "name": "nonfocal_saddle",
+      "eta": "25/5112729977631954120704",
+      "epsilonPower2": 72,
+      "bLower": "5/31522396",
+      "K": "199/1",
+      "nearZeroLabels": 2048,
+      "exactRepairs": 716,
+      "mixedQueries": 716
+    }
+  ],
+  "sites": 24,
+  "exactDetChecks": 420,
+  "mixedActualQueries": 2042,
+  "trivialActualQueries": 166,
+  "actualPowerChecks": 17664,
+  "normalizedErrorChecks": 16336,
+  "nearzeroIncidences": 5866,
+  "maxNearzero": 3,
+  "explicitRepairs": 2042,
+  "coefficientNormChecks": 2042,
+  "strictRepairedSigns": 16336,
+  "exactPhysicalZeroLabels": 160,
+  "fixedNonzeroRadiusOffsets": 768,
+  "repairsWithThreeLabels": 1882
+}
