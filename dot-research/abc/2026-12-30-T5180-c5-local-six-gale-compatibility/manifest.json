@@ -1,0 +1,51 @@
+{
+  "title": "C5 sharp local six-label and seven-common-label genuine compatibility obstructions",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 12467,
+      "sha256": "22e283278292de2aa02f34a91cf4bb6200fdfcdca30345175c94d96794b494f5"
+    },
+    {
+      "name": "input.json",
+      "bytes": 11852,
+      "sha256": "66c3e0360554d0405a1e77e0fc8600af21950f074da89feec88bf1a7b51163fe"
+    },
+    {
+      "name": "ballutil.py",
+      "bytes": 3246,
+      "sha256": "400f9b29d3244ed840b62c760fa6e35ae7b590915c32f5eb368a7c769e4bb7fc"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 4219,
+      "sha256": "c5e22fd08c40fa63f1879774c07dcfcce68073fb1540e8e2be78ed07811266f8"
+    },
+    {
+      "name": "gale64.py",
+      "bytes": 1962,
+      "sha256": "13ceeebef58ed50d7fbaa137994d66d527edd0f4f901b273f8aa076886049b20"
+    },
+    {
+      "name": "replay.txt",
+      "bytes": 3798,
+      "sha256": "886a10148e452a838015f1cdd4480e70645dfefde2460600912e61d432dc3232"
+    },
+    {
+      "name": "replay-2.txt",
+      "bytes": 3798,
+      "sha256": "886a10148e452a838015f1cdd4480e70645dfefde2460600912e61d432dc3232"
+    },
+    {
+      "name": "gale64.txt",
+      "bytes": 2725,
+      "sha256": "e7152278ad9c3ac5c2e41a8ab80c567a5a7b226119f66da09d6767c94a0dbd0d"
+    },
+    {
+      "name": "gale64-2.txt",
+      "bytes": 2725,
+      "sha256": "e7152278ad9c3ac5c2e41a8ab80c567a5a7b226119f66da09d6767c94a0dbd0d"
+    }
+  ],
+  "replay": "python3 verify.py && python3 gale64.py"
+}
