@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	318e5cfe53d7c3e696a3e10921cfc5d34fad8e8b37fa7ee4656a3d3921608734	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	715547703635658a7568e5e3203e9e82a722cd6ef72f29679fe3fab40ce1be68	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1138,6 +1138,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	31
 2113	笔记	notes/2113_dimension_inequality_for_marked_incidences_with_rooted_trees.md	在标号旁再取一棵树，三步计数仍限制两端能共用的标记数	1900,1936,1944,1956,2109,1901,1896	-	3c6fc30fc77cf43515a6d1edc74332438befe6727aeedf3a1757485efea4bea3	-	-
 2114	笔记	notes/2114_doubling_the_number_of_independent_leaf_marks.md	同一树根下重复取分支，叶标记所需的实数个数随深度翻倍	2110,2112,2113,2109,1936	-	e4472cfbcf46acec281c06fcd77a7c7917d342aae43abf3786245f699cf662fd	-	-
 2115	笔记	notes/2115_one_private_real_against_four_on_a_three_step_path.md	三步路逐条换公式，一端取一个实数、另一端取四个仍猜不中	1896,1900,1937,1962,2113,2114,1901,2109,1958	-	4deaf89b72292b7102165801dcced0c32ce8224805434ae03c800e7639f8ad0e	-	-
+2116	笔记	notes/2116_replacing_two_unbounded_private_reals_by_observed_path_coordinates.md	给定预测表时，用固定末行的真实斜率替换两个无界私数	1900,1937,2109,2113,2115,1901,1896	-	9c6388ae8eac0e660120c054bd8760f22d7a9c2f156b4610181e288a56a0025a	-	-
+2117	笔记	notes/2117_two_marked_coordinates_and_five_inputs_at_distance_two.md	两个独立标记沿两步传回时，根至少要存五项	1936,2113,2114,2115,2116	-	6e77b342ad0a9b68dfc1ed0bc2789bb7f4a16ad1a8bd16fa4510ca2244d6e69c	-	-
+2118	笔记	notes/2118_changing_scalar_coordinates_at_a_middle_flag.md	从两端各两项的预测得到能更换参照的标量传递	1937,1956,2116,2117,2113,1901	-	d91718a2d31474f24e91fc74da13536fbcfa7c83f4f5819495fee19f68a9fa25	-	-
+2119	笔记	notes/2119_implicit_recovery_with_unobserved_reference_coordinates.md	未知顶点的参照数也未知，恢复坐标时一起消去	1944,1948,1949,1951,1952,2118,1901,2111	-	e4b1e902cf26ee2021b3bc64f566a2825207a6eb5f3b528793e31faf8f5ee22b	-	-
+2120	笔记	notes/2120_two_private_reals_at_each_end_of_a_three_step_path.md	三步路两端各查两个私有实数，逐路换公式仍猜不中	1901,1950,1953,1954,2115,2116,2117,2118,2119,2113,2110	-	8487a9d8baf9f527fe11f2e4ca675d658a6b2b98545b8fcec216db2a2fc17e2f	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1547,4 +1552,5 @@ weighted_tail_witnesses_and_marker_costs.py	复算	experiments/handbook_20261223
 marginal_updates_and_shared_partitions.py	复算	experiments/handbook_20261223/marginal_updates_and_shared_partitions.py	2105 三列和四列的边缘更新、相对熵增量和分支分解	2105	-	d745f70007fd19ac0604d6a28b8fb97e88dab1fd88127bc907031d6ea3f7a924	experiments/handbook_20261223/全量复算.txt#L1760-L1762	b6fe1bc0ebea6d3844578acf2bb732054aa79a67a80f9db3ccb01c127cbda15f
 shifted_lattice_gaussians_and_paired_observations.py	复算	experiments/handbook_20261223/shifted_lattice_gaussians_and_paired_observations.py	2106–2108 格点频率包围、条件矩阵、154 对整数读数及六个有限格点样例	2106,2107,2108	critical_rotation_and_support_weights.py	9184bbc8fda592339ccc8a65c599916682842b85d59d1ffca39d55d0e1c29cad	experiments/handbook_20261223/全量复算.txt#L1764-L1769	04f0f29c0918cff0bbd7d609c86d6a03534a8ad620e8227f070b0781446e7b84
 variable_references_and_independent_leaf_counts.py	复算	experiments/handbook_20261223/variable_references_and_independent_leaf_counts.py	2109–2115 正反方向的局部传递和参照微分、四步复合、双侧维数和树叶数递推	2109,2110,2111,2112,2113,2114,2115	-	00505f92f080efd0746841cf58d2729d78f635857278a0c9a8dee421faadda00	experiments/handbook_20261223/全量复算.txt#L1771-L1775	b22eca9d39f09db2727642dde0c24836b0c8291c6367786fae00e82af2c011dc
+changes_of_scalar_coordinates_and_two_private_reals.py	复算	experiments/handbook_20261223/changes_of_scalar_coordinates_and_two_private_reals.py	2116–2120 几何代换、参照换算及两阶导数、树的维数限制与三份参照的费用	2116,2117,2118,2119,2120	-	0f179c5294abce5336f4a765f7e2e14a3a2d6610c69e50dbe81313a284f73d3e	experiments/handbook_20261223/全量复算.txt#L1777-L1780	94e4b831995ac2d189863dfe157eec1325ee3ae88d851e4dd82e03cd549c3a4a
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
