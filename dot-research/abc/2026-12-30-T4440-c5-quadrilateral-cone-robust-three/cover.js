@@ -1,0 +1,15 @@
+
+function weakConeCover(B,R){
+ let single=t=>Array.from({length:4},(_,i)=>t>>(4*i)&15).filter(x=>x).length===1,old=B.U.filter(([t])=>single(t)).map(([t])=>t),free=new Set(B.base.concat(old,...R.map(p=>p.free))),H=B.holes.filter(h=>h.ts.every(t=>!free.has(t))),U=new Map;
+ for(let[p,a]of R.entries())for(let t of a.patterns.flatMap(r=>r.T))if(!free.has(t)){if(!U.has(t))U.set(t,[]);if(!U.get(t).includes(p))U.get(t).push(p);}
+ let groups=new Map;for(let[i,h]of H.entries()){let m=0;for(let t of h.ts)for(let p of U.get(t)||[])m|=1<<p;groups.set(m,(groups.get(m)||0n)|1n<<BigInt(i));}
+ assert(groups.size===4&&[3,5,10,12].every(x=>groups.has(x)),'4-cycle group relation');let p16=[0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4],count=x=>{let n=0;for(let c of x.toString(16))n+=p16[parseInt(c,16)];return n;};
+ let A=R.map(p=>{let M=new Map;for(let r of p.patterns){let T=new Set(r.T),v=H.reduce((z,h,i)=>z|(h.ts.some(t=>T.has(t))?1n<<BigInt(i):0n),0n);if(!M.has(v))M.set(v,r);}let a=[...M].map(([v,r])=>({v,n:count(v),r})).sort((a,b)=>b.n-a.n),out=[];for(let r of a)if(!out.some(s=>(s.v&r.v)===r.v))out.push(r);return out;});
+ let edges=[],stats=[],cost=new Map;for(let[m,G]of groups){let[i,j]=Array.from({length:4},(_,i)=>i).filter(i=>m>>i&1),n=count(G),C=A[i].map(x=>A[j].map(y=>n-count((x.v|y.v)&G))),pairs=[];for(let a=0;a<A[i].length;a++)for(let b=0;b<A[j].length;b++)if(!C[a][b])pairs.push([a,b]);edges.push({i,j,pairs});stats.push({m,i,j,group:n,pairs:pairs.length});cost.set(m,C);}
+ let domains=A.map(a=>new Set(a.map((_,i)=>i))),rounds=[];for(;;){let change=0;for(let e of edges){let a=new Set,b=new Set;for(let[i,j]of e.pairs)if(domains[e.i].has(i)&&domains[e.j].has(j)){a.add(i);b.add(j);}for(let x of [...domains[e.i]])if(!a.has(x)){domains[e.i].delete(x);change++;}for(let x of [...domains[e.j]])if(!b.has(x)){domains[e.j].delete(x);change++;}}rounds.push(domains.map(a=>a.size));if(!change||domains.some(a=>!a.size))break;}
+ let min=Infinity,ctrl=null,ops=0;
+ for(let i=0;i<A[0].length;i++)for(let k=0;k<A[3].length;k++){let x=Infinity,y=Infinity,j0=-1,l0=-1;for(let j=0;j<A[1].length;j++){let z=cost.get(3)[i][j]+cost.get(10)[j][k];ops++;if(z<x){x=z;j0=j;}}for(let l=0;l<A[2].length;l++){let z=cost.get(5)[i][l]+cost.get(12)[l][k];ops++;if(z<y){y=z;l0=l;}}if(x+y<min){min=x+y;ctrl=[i,j0,l0,k];}}
+ let min2=Infinity,tests=0,optim=0;for(let i=0;i<A[0].length;i++)for(let j=0;j<A[1].length;j++)for(let l=0;l<A[2].length;l++)for(let k=0;k<A[3].length;k++){let s=cost.get(3)[i][j]+cost.get(5)[i][l]+cost.get(10)[j][k]+cost.get(12)[l][k];tests++;if(s<min2){min2=s;optim=0;}if(s===min2)optim++;}
+ assert(min===min2&&min===3,'independent entire four-way minimum');let U0=A.reduce((z,p,i)=>z|p[ctrl[i]].v,0n);assert(H.length-count(U0)===min,'actual weak catalogue joint control');
+ return {free:free.size,holes:H.length,domains:A.map(a=>a.length),stats,rounds,min,ops,tests,optim,ctrl,heights:ctrl.map((j,i)=>A[i][j].r.x),coverage:ctrl.map((j,i)=>count(A[i][j].v)),costs:[cost.get(3)[ctrl[0]][ctrl[1]],cost.get(5)[ctrl[0]][ctrl[2]],cost.get(10)[ctrl[1]][ctrl[3]],cost.get(12)[ctrl[2]][ctrl[3]]],safe:H.filter((h,i)=>!(U0>>BigInt(i)&1n)).map(h=>h.m)};
+}
