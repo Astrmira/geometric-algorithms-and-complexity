@@ -1,0 +1,118 @@
+{
+  "banks": [
+    {
+      "k": 4,
+      "a": 4,
+      "wordMultiplier": 8,
+      "wordLength": 128,
+      "baseLabels": 24,
+      "queries": 5,
+      "actualTests": 600,
+      "neighborMissChecks": 40
+    },
+    {
+      "k": 4,
+      "a": 6,
+      "wordMultiplier": 8,
+      "wordLength": 192,
+      "baseLabels": 24,
+      "queries": 5,
+      "actualTests": 600,
+      "neighborMissChecks": 40
+    },
+    {
+      "k": 5,
+      "a": 4,
+      "wordMultiplier": 20,
+      "wordLength": 400,
+      "baseLabels": 30,
+      "queries": 5,
+      "actualTests": 750,
+      "neighborMissChecks": 50
+    },
+    {
+      "k": 6,
+      "a": 6,
+      "wordMultiplier": 40,
+      "wordLength": 1440,
+      "baseLabels": 36,
+      "queries": 5,
+      "actualTests": 900,
+      "neighborMissChecks": 60
+    }
+  ],
+  "singletonAllTests": 2850,
+  "guardPairChecks": 190,
+  "powerIdentityChecks": 2850,
+  "physicalSigns": 2850,
+  "translationChecks": 570,
+  "scaleCoverageBanks": [
+    {
+      "multiplier": 8,
+      "intervals": 22,
+      "from": 32,
+      "to": 884369
+    },
+    {
+      "multiplier": 9,
+      "intervals": 22,
+      "from": 32,
+      "to": 982625
+    },
+    {
+      "multiplier": 15,
+      "intervals": 22,
+      "from": 32,
+      "to": 1572161
+    },
+    {
+      "multiplier": 40,
+      "intervals": 22,
+      "from": 32,
+      "to": 4028561
+    },
+    {
+      "multiplier": 100,
+      "intervals": 22,
+      "from": 32,
+      "to": 9923921
+    }
+  ],
+  "scaleIntervalChecks": 105,
+  "fixedSequenceGuardBanks": [
+    {
+      "J": 2,
+      "k": 4,
+      "guardWordBits": 16,
+      "actualSampledLabels": 48,
+      "fullBlockLogUpper": 257,
+      "largestCoordinateBits": 54
+    },
+    {
+      "J": 3,
+      "k": 8,
+      "guardWordBits": 64,
+      "actualSampledLabels": 96,
+      "fullBlockLogUpper": 1025,
+      "largestCoordinateBits": 120
+    },
+    {
+      "J": 4,
+      "k": 16,
+      "guardWordBits": 256,
+      "actualSampledLabels": 192,
+      "fullBlockLogUpper": 4097,
+      "largestCoordinateBits": 346
+    },
+    {
+      "J": 5,
+      "k": 32,
+      "guardWordBits": 1024,
+      "actualSampledLabels": 384,
+      "fullBlockLogUpper": 16385,
+      "largestCoordinateBits": 1180
+    }
+  ],
+  "fixedSequenceIsolationChecks": 18240,
+  "fixedSequenceIndexChecks": 724
+}
