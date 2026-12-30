@@ -1,0 +1,13 @@
+
+function buildExposedActual(input,B,h0,scale=1000000000,exponent=80){
+ let h=h0.map(a=>a.map(BigInt)),T=new Set(B.base),local=[],d0=input.d.map(r=>r.map(BigInt)),P0=input.t.flatMap((a,i)=>a.map(t=>d0[i].map(x=>x*BigInt(t)))),vel=[];
+ for(let [j,F]of B.planes.entries()){let E=F.rows.map(r=>r.J.reduce((s,i,k)=>s+BigInt(r.q[k])*(i===8?0n:h[j][i]),0n));assert(E.every(x=>x!==0n),'generic local ray height');let count=0;for(let t of F.targets)if(t.constraints.every(([i,z])=>BigInt(z)*E[i]>0n)){if(!T.has(t.actual))count++;T.add(t.actual);}local.push({j,count,heights:h[j].map(String),minResidual:String(E.reduce((s,x)=>abs(x)<s?abs(x):s,abs(E[0])))});}
+ for(let i=0;i<16;i++){let J=B.planes.map((p,k)=>p.lab.includes(i)?k:-1).filter(k=>k>=0);assert(J.length===2,'two adjacent exposed normals per ray');let n=J.map(j=>B.planes[j].n.map(BigInt)),y=J.map(j=>h[j][B.planes[j].lab.indexOf(i)]),I=[...C(3,2)].find(J=>determinant(n.map(x=>J.map(j=>x[j])))!==0n),D=determinant(n.map(x=>I.map(j=>x[j]))),v=Array.from({length:3},()=>Q(0));for(let[k,j]of I.entries())v[j]=Q(determinant(n.map((x,i)=>I.map((l,a)=>a===k?y[i]:x[l]))),D);assert(n.every((r,j)=>cmp(r.reduce((s,x,k)=>add(s,mul(Q(x),v[k])),Q(0)),Q(y[j]))===0),'exact velocity realizes adjacent heights');vel.push(v);}
+ let den=vel.flat().reduce((z,x)=>z*x[1]/gcd(z,x[1]),1n),E=1n<<BigInt(exponent),M=den*E,P=P0.map((r,i)=>r.map((x,k)=>String(x*M+vel[i][k][0]*(den/vel[i][k][1])))),A=liftedSigns(P,M),cap=independentFlipTrace(A,[]);assert([...T].every(t=>cap.T.includes(t)),'all constructed strict ray-plane triples in actual ordinary spherical catalogue');
+ // Physical direct sphere powers on common-scale integer coordinates.
+ let Qp=P.map(r=>r.map(BigInt)),eq=Qp.map(p=>({row:p.concat([1n]),rhs:dot(p,p)})),U=new Set,powers=0;
+ for(let F of C(16,4)){let D=determinant(F.map(i=>eq[i].row));assert(D!==0n,'physical affine GP');let c=Array.from({length:4},(_,k)=>determinant(F.map(i=>eq[i].row.map((x,j)=>j===k?eq[i].rhs:x))));let I=0,m=mask(F);for(let i=0;i<16;i++){let z=dot(eq[i].row,c)-eq[i].rhs*D;if(m>>i&1)assert(z===0n,'contact sphere');else{assert(z!==0n,'physical strict comparison');if(z*D>0n)I|=1<<i;powers++;}}let k=pc(I);if(k<=3)for(let J of C(4,3-k))U.add(I|mask(J.map(i=>F[i])));}
+ assert(JSON.stringify([...U].sort((a,b)=>a-b))===JSON.stringify(cap.T),'independent actual catalogue from sphere powers');
+ let safe=[];for(let J of C(16,5))if([...C(5,3)].every(K=>!T.has(mask(K.map(j=>J[j])))))safe.push(mask(J));
+ return {local,P,M:String(M),vel:vel.map(r=>r.map(x=>x.map(String))),predicted:[...T].sort((a,b)=>a-b),predictedSafe:safe,actual:cap.T,actualSafe:cap.safe,powers,minors:A.I.length};
+}
