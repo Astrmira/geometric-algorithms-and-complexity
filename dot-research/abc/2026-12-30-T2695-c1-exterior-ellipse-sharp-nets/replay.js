@@ -1,0 +1,25 @@
+"use strict";
+const assert=(x,m)=>{if(!x)throw Error(m)},B=BigInt,abs=x=>x<0n?-x:x;
+const fastgcd=(a,b)=>{a=abs(a);b=abs(b);if(a===0n)return b;if(b===0n)return a;if((b&(b-1n))===0n){let t=a&(-a);return t<b?t:b}if((a&(a-1n))===0n){let t=b&(-b);return t<a?t:a}while(b){let x=a%b;a=b;b=x}return a};
+const gcd=(a,b)=>{let g=fastgcd(a,b);assert(g!==0n&&a%g===0n&&b%g===0n,'exact gcd divisor');return g};
+class Q{constructor(a,b=1n){a=B(a);b=B(b);assert(b!==0n);if(b<0n){a=-a;b=-b}let g=gcd(a,b);this.a=a/g;this.b=b/g} add(y){y=q(y);return q(this.a*y.b+y.a*this.b,this.b*y.b)}sub(y){return this.add(q(y).neg())}mul(y){y=q(y);return q(this.a*y.a,this.b*y.b)}div(y){y=q(y);return q(this.a*y.b,this.b*y.a)}neg(){return q(-this.a,this.b)}abs(){return q(abs(this.a),this.b)}pow(n){return q(this.a**B(n),this.b**B(n))}cmp(y){y=q(y);let z=this.a*y.b-y.a*this.b;return z<0n?-1:z>0n?1:0}eq(y){return this.cmp(y)===0}str(){return this.a+"/"+this.b}}
+const q=(a,b=1n)=>a instanceof Q?a:new Q(a,b),add=(a,b)=>a.map((v,i)=>v.add(b[i])),sub=(a,b)=>a.map((v,i)=>v.sub(b[i])),scale=(a,c)=>a.map(v=>v.mul(c)),dot=(a,b)=>a.reduce((s,v,i)=>s.add(v.mul(b[i])),q(0)),norm=a=>dot(a,a),v=(...a)=>a.map(x=>q(x)),dyad=b=>q(1n,1n<<B(b)),max=(a,b)=>a.cmp(b)>=0?a:b;
+let result={banks:[],queries:0,labelChecks:0,heavyTransfers:0,patchTables:[],outsideChecks:0,strictExposures:0,pairAlternationChecks:0};
+function ori(a,b,c){let u=sub(b,a),w=sub(c,a);return u[0].mul(w[1]).sub(u[1].mul(w[0]))}
+function hull(P){let S=P.map((x,i)=>i).sort((i,j)=>P[i][0].cmp(P[j][0])||P[i][1].cmp(P[j][1]));let lower=[],upper=[];for(let j of S){while(lower.length>1&&ori(P[lower.at(-2)],P[lower.at(-1)],P[j]).cmp(0)<=0)lower.pop();lower.push(j)}for(let j of S.slice().reverse()){while(upper.length>1&&ori(P[upper.at(-2)],P[upper.at(-1)],P[j]).cmp(0)<=0)upper.pop();upper.push(j)}return lower.slice(0,-1).concat(upper.slice(0,-1))}
+function representation(P,H,i){if(H.includes(i))return[i];for(let j=1;j<H.length-1;j++){let I=[H[0],H[j],H[j+1]],U=I.map(t=>P[t]);if(ori(U[0],U[1],P[i]).cmp(0)>=0&&ori(U[1],U[2],P[i]).cmp(0)>=0&&ori(U[2],U[0],P[i]).cmp(0)>=0){return I}}throw Error("triangulation")}
+for(let seed=0;seed<7;seed++){
+ let P=[];for(let i=0;i<30;i++){let x=(i*47+i*i*13+seed*19)%59-29,y=(i*17+i*i*23+seed*31)%61-30;if(!P.some(z=>z[0].eq(x)&&z[1].eq(y)))P.push(v(x,y))}
+ let W=P.map((_,i)=>q(1+(i*3+seed)%9)),H=hull(P),S=P.map((_,i)=>representation(P,H,i)),V=P.map(()=>q(0));for(let i=0;i<P.length;i++)for(let j of S[i])V[j]=V[j].add(W[i].div(S[i].length));
+ let total=W.reduce((a,b)=>a.add(b),q(0));assert(V.reduce((a,b)=>a.add(b),q(0)).eq(total));let tr=0;
+ for(let j=0;j<95;j++){let a=q(1+(7*j+seed)%17),b=q(1+(11*j+seed)%31),C=v((j*11+seed*3)%37-18,(j*j*17+seed)%41-20),R=q((j*53+seed*257)%8000+100);let power=P.map(z=>a.mul(z[0].sub(C[0]).pow(2)).add(b.mul(z[1].sub(C[1]).pow(2))).sub(R));
+  for(let closed of [false,true]){let hit=power.map(x=>closed?x.cmp(0)>=0:x.cmp(0)>0),m=q(0),m2=q(0);for(let i=0;i<P.length;i++){if(hit[i]){m=m.add(W[i]);assert(S[i].some(t=>hit[t]),"representative");result.labelChecks++}if(hit[i])m2=m2.add(V[i])}assert(m2.mul(3).cmp(m)>=0,"mass");if(m.mul(3).cmp(total)>=0){result.heavyTransfers++;tr++}result.queries++}
+ }result.banks.push({seed,N:P.length,hull:H.length,total:total.str(),heavy:tr})
+}
+function patch(x,y,c,t,u){let s=t.mul(x),d=q(1).add(s.pow(2)),X=q(1).add(s.mul(2)).sub(s.pow(2)).div(d),Y=q(1).sub(s.mul(2)).sub(s.pow(2)).div(d),Z=X,W=Y.sub(u.mul(t.pow(3)).mul(y));let C=c.map(z=>z.neg()),H=t.pow(3).mul(C[0]).add(t.pow(2).mul(C[1]).mul(Z.sub(W)).div(4)).add(t.mul(C[2]).mul(q(2).sub(Z).sub(W)).div(4)).add(C[3].mul(Z.sub(W).sub(Z.pow(2)).add(1)).div(8));let val=Z.pow(2).add(W.pow(2)).sub(2).sub(u.mul(2).mul(H));let a=q(1).add(u.mul(C[3]).div(4));assert(a.cmp(0)>0);return{P:[Z,W],val}}
+for(let seed=0;seed<6;seed++){let X=Array.from({length:16},(_,i)=>q(i+2,17)),Y=X.map((x,i)=>q((i*i*37+i*11+seed*29)%101-50,71)),C=Array.from({length:20},(_,j)=>Array.from({length:4},(_,k)=>q((j*j*(k+3)*17+j*31+k*47+seed*7)%41-20,23)));let t=dyad(36+8*seed),u=dyad(128+8*seed);
+ let P=X.map((x,i)=>patch(x,Y[i],C[0],t,u).P),H=hull(P);assert(H.length===P.length);result.strictExposures+=H.length;
+ let T=[];for(let j=0;j<C.length;j++){let trace=[];for(let i=0;i<P.length;i++){let target=C[j].reduce((a,z,k)=>a.add(z.mul(X[i].pow(k))),q(0)).sub(Y[i]);assert(!target.eq(0),"strict control");let {val}=patch(X[i],Y[i],C[j],t,u);assert(val.cmp(0)===target.cmp(0),"outside cubic");trace.push(val.cmp(0)>0?1:0);result.outsideChecks++}T.push(trace)}
+ for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){let seq=[];for(let k=0;k<X.length;k++){if(T[i][k]===T[j][k])continue;let z=T[i][k];if(seq.at(-1)!==z)seq.push(z)}assert(seq.length<=4,"forbidden five terms");result.pairAlternationChecks++}result.patchTables.push({seed,rows:P.length,columns:C.length,t:t.str(),u:u.str(),hull:H.length})
+}
+console.log(JSON.stringify(result,null,2));
