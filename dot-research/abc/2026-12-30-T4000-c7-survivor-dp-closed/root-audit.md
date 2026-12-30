@@ -1,0 +1,2 @@
+# Independent audit
+Checked all transition cases of no-unused-label survivor permutation recurrence, exact monotone potential 2r−1−right-to-left maxima, and constructive unit-drop (nonfinal suffix minimum or penultimate when final global minimum). Native old recursive checker matches 23,713 312-avoiding and 46,233 unrestricted permutations. Exact continuation-length shortcut for stated DP, not enumeration of all near-maximal words; u>0 and 139/145 classification remain distinct.
