@@ -1,0 +1,2103 @@
+{
+  "stats": {
+    "asserts": 84879,
+    "banks": 80,
+    "abstractBanks": 40,
+    "physicalBanks": 40,
+    "queries": 322,
+    "prefixVectors": 26568,
+    "BFcalls": 50467,
+    "possibleChecks": 566,
+    "onlineRequests": 322,
+    "witnesses": 244,
+    "zeroCharges": 53,
+    "reads": 244,
+    "splitTests": 2032,
+    "rankReduction": 238,
+    "distinctTieCases": 53,
+    "disconnectedPairs": 161,
+    "offlineIntersections": 244,
+    "totalOnline": 783,
+    "totalOffline": 553,
+    "maxWitnessRank": 6,
+    "banksOptimized": 40
+  },
+  "banks": [
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 5,
+      "requests": 5,
+      "paid": 22,
+      "offline": 14,
+      "Z": 9,
+      "R": 5,
+      "RZ": 29,
+      "reads": 8,
+      "offlinePrefix": [
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        2,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 4,
+      "requests": 4,
+      "paid": 8,
+      "offline": 5,
+      "Z": 4,
+      "R": 3,
+      "RZ": 11,
+      "reads": 5,
+      "offlinePrefix": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 6,
+      "requests": 4,
+      "paid": 23,
+      "offline": 20,
+      "Z": 11,
+      "R": 5,
+      "RZ": 28,
+      "reads": 8,
+      "offlinePrefix": [
+        0,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 4,
+      "requests": 4,
+      "paid": 9,
+      "offline": 5,
+      "Z": 5,
+      "R": 2,
+      "RZ": 10,
+      "reads": 2,
+      "offlinePrefix": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 5,
+      "requests": 5,
+      "paid": 10,
+      "offline": 10,
+      "Z": 8,
+      "R": 3,
+      "RZ": 12,
+      "reads": 4,
+      "offlinePrefix": [
+        1,
+        1,
+        2,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 6,
+      "requests": 3,
+      "paid": 29,
+      "offline": 10,
+      "Z": 10,
+      "R": 5,
+      "RZ": 36,
+      "reads": 7,
+      "offlinePrefix": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        2,
+        2,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 4,
+      "requests": 4,
+      "paid": 31,
+      "offline": 16,
+      "Z": 11,
+      "R": 4,
+      "RZ": 36,
+      "reads": 6,
+      "offlinePrefix": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "onlinePrefix": [
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 6,
+      "requests": 5,
+      "paid": 16,
+      "offline": 9,
+      "Z": 8,
+      "R": 6,
+      "RZ": 21,
+      "reads": 6,
+      "offlinePrefix": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "onlinePrefix": [
+        2,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 4,
+      "requests": 5,
+      "paid": 1,
+      "offline": 1,
+      "Z": 1,
+      "R": 3,
+      "RZ": 3,
+      "reads": 1,
+      "offlinePrefix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 6,
+      "requests": 4,
+      "paid": 13,
+      "offline": 13,
+      "Z": 10,
+      "R": 3,
+      "RZ": 16,
+      "reads": 4,
+      "offlinePrefix": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "onlinePrefix": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 5,
+      "requests": 3,
+      "paid": 33,
+      "offline": 32,
+      "Z": 18,
+      "R": 3,
+      "RZ": 33,
+      "reads": 8,
+      "offlinePrefix": [
+        1,
+        2,
+        0,
+        2,
+        2
+      ],
+      "onlinePrefix": [
+        1,
+        2,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 5,
+      "requests": 3,
+      "paid": 4,
+      "offline": 2,
+      "Z": 2,
+      "R": 5,
+      "RZ": 10,
+      "reads": 2,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 5,
+      "requests": 5,
+      "paid": 13,
+      "offline": 12,
+      "Z": 5,
+      "R": 4,
+      "RZ": 15,
+      "reads": 6,
+      "offlinePrefix": [
+        1,
+        2,
+        0,
+        2,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        2,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 6,
+      "requests": 3,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 4,
+      "requests": 5,
+      "paid": 6,
+      "offline": 5,
+      "Z": 5,
+      "R": 3,
+      "RZ": 10,
+      "reads": 4,
+      "offlinePrefix": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 4,
+      "requests": 4,
+      "paid": 2,
+      "offline": 2,
+      "Z": 2,
+      "R": 2,
+      "RZ": 4,
+      "reads": 1,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 5,
+      "requests": 5,
+      "paid": 15,
+      "offline": 15,
+      "Z": 9,
+      "R": 3,
+      "RZ": 20,
+      "reads": 5,
+      "offlinePrefix": [
+        0,
+        2,
+        0,
+        2,
+        1
+      ],
+      "onlinePrefix": [
+        0,
+        2,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 5,
+      "requests": 4,
+      "paid": 16,
+      "offline": 11,
+      "Z": 9,
+      "R": 2,
+      "RZ": 18,
+      "reads": 6,
+      "offlinePrefix": [
+        1,
+        2,
+        0,
+        0,
+        2
+      ],
+      "onlinePrefix": [
+        1,
+        2,
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 4,
+      "requests": 3,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 6,
+      "requests": 4,
+      "paid": 36,
+      "offline": 29,
+      "Z": 16,
+      "R": 5,
+      "RZ": 36,
+      "reads": 10,
+      "offlinePrefix": [
+        0,
+        2,
+        0,
+        2,
+        2,
+        2
+      ],
+      "onlinePrefix": [
+        1,
+        2,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 5,
+      "requests": 3,
+      "paid": 3,
+      "offline": 3,
+      "Z": 3,
+      "R": 3,
+      "RZ": 9,
+      "reads": 1,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 6,
+      "requests": 4,
+      "paid": 22,
+      "offline": 12,
+      "Z": 11,
+      "R": 4,
+      "RZ": 29,
+      "reads": 6,
+      "offlinePrefix": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 4,
+      "requests": 3,
+      "paid": 12,
+      "offline": 5,
+      "Z": 5,
+      "R": 3,
+      "RZ": 13,
+      "reads": 3,
+      "offlinePrefix": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 5,
+      "requests": 3,
+      "paid": 22,
+      "offline": 12,
+      "Z": 9,
+      "R": 4,
+      "RZ": 26,
+      "reads": 6,
+      "offlinePrefix": [
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 6,
+      "requests": 3,
+      "paid": 4,
+      "offline": 4,
+      "Z": 4,
+      "R": 5,
+      "RZ": 20,
+      "reads": 1,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 5,
+      "requests": 3,
+      "paid": 24,
+      "offline": 15,
+      "Z": 10,
+      "R": 4,
+      "RZ": 34,
+      "reads": 6,
+      "offlinePrefix": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 4,
+      "requests": 3,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 5,
+      "requests": 3,
+      "paid": 30,
+      "offline": 18,
+      "Z": 11,
+      "R": 5,
+      "RZ": 34,
+      "reads": 8,
+      "offlinePrefix": [
+        1,
+        1,
+        2,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        2,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 4,
+      "requests": 5,
+      "paid": 28,
+      "offline": 23,
+      "Z": 18,
+      "R": 3,
+      "RZ": 31,
+      "reads": 7,
+      "offlinePrefix": [
+        2,
+        2,
+        2,
+        0
+      ],
+      "onlinePrefix": [
+        2,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 6,
+      "requests": 5,
+      "paid": 12,
+      "offline": 7,
+      "Z": 5,
+      "R": 5,
+      "RZ": 20,
+      "reads": 5,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 4,
+      "requests": 5,
+      "paid": 8,
+      "offline": 8,
+      "Z": 4,
+      "R": 3,
+      "RZ": 12,
+      "reads": 2,
+      "offlinePrefix": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 4,
+      "requests": 5,
+      "paid": 11,
+      "offline": 5,
+      "Z": 5,
+      "R": 4,
+      "RZ": 16,
+      "reads": 3,
+      "offlinePrefix": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 6,
+      "requests": 5,
+      "paid": 46,
+      "offline": 19,
+      "Z": 17,
+      "R": 4,
+      "RZ": 46,
+      "reads": 10,
+      "offlinePrefix": [
+        2,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        2,
+        2,
+        2,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 4,
+      "requests": 4,
+      "paid": 13,
+      "offline": 10,
+      "Z": 5,
+      "R": 4,
+      "RZ": 19,
+      "reads": 5,
+      "offlinePrefix": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 4,
+      "requests": 4,
+      "paid": 25,
+      "offline": 25,
+      "Z": 12,
+      "R": 3,
+      "RZ": 25,
+      "reads": 6,
+      "offlinePrefix": [
+        2,
+        2,
+        2,
+        0
+      ],
+      "onlinePrefix": [
+        2,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 4,
+      "requests": 3,
+      "paid": 11,
+      "offline": 7,
+      "Z": 5,
+      "R": 4,
+      "RZ": 16,
+      "reads": 3,
+      "offlinePrefix": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 5,
+      "requests": 3,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 6,
+      "requests": 4,
+      "paid": 7,
+      "offline": 6,
+      "Z": 3,
+      "R": 4,
+      "RZ": 12,
+      "reads": 3,
+      "offlinePrefix": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": true,
+      "n": 6,
+      "requests": 5,
+      "paid": 37,
+      "offline": 23,
+      "Z": 16,
+      "R": 6,
+      "RZ": 41,
+      "reads": 9,
+      "offlinePrefix": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        2,
+        0,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "kind": "abstract",
+      "optimize": false,
+      "n": 5,
+      "requests": 4,
+      "paid": 24,
+      "offline": 17,
+      "Z": 12,
+      "R": 3,
+      "RZ": 27,
+      "reads": 6,
+      "offlinePrefix": [
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "onlinePrefix": [
+        2,
+        1,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 6,
+      "requests": 4,
+      "paid": 4,
+      "offline": 2,
+      "Z": 2,
+      "R": 6,
+      "RZ": 12,
+      "reads": 2,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 4,
+      "requests": 3,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 5,
+      "requests": 5,
+      "paid": 4,
+      "offline": 3,
+      "Z": 3,
+      "R": 3,
+      "RZ": 7,
+      "reads": 2,
+      "offlinePrefix": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 4,
+      "requests": 4,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 6,
+      "requests": 3,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 6,
+      "requests": 5,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 5,
+      "requests": 4,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 4,
+      "requests": 4,
+      "paid": 5,
+      "offline": 3,
+      "Z": 2,
+      "R": 3,
+      "RZ": 5,
+      "reads": 3,
+      "offlinePrefix": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "onlinePrefix": [
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 4,
+      "requests": 4,
+      "paid": 1,
+      "offline": 1,
+      "Z": 1,
+      "R": 2,
+      "RZ": 2,
+      "reads": 1,
+      "offlinePrefix": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 5,
+      "requests": 5,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 5,
+      "requests": 4,
+      "paid": 7,
+      "offline": 5,
+      "Z": 4,
+      "R": 5,
+      "RZ": 15,
+      "reads": 3,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "onlinePrefix": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 5,
+      "requests": 3,
+      "paid": 8,
+      "offline": 7,
+      "Z": 4,
+      "R": 4,
+      "RZ": 10,
+      "reads": 3,
+      "offlinePrefix": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 4,
+      "requests": 4,
+      "paid": 12,
+      "offline": 11,
+      "Z": 7,
+      "R": 3,
+      "RZ": 15,
+      "reads": 4,
+      "offlinePrefix": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "onlinePrefix": [
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 6,
+      "requests": 5,
+      "paid": 2,
+      "offline": 2,
+      "Z": 2,
+      "R": 5,
+      "RZ": 10,
+      "reads": 1,
+      "offlinePrefix": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 5,
+      "requests": 3,
+      "paid": 13,
+      "offline": 13,
+      "Z": 7,
+      "R": 2,
+      "RZ": 13,
+      "reads": 4,
+      "offlinePrefix": [
+        2,
+        0,
+        0,
+        2,
+        0
+      ],
+      "onlinePrefix": [
+        2,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 5,
+      "requests": 4,
+      "paid": 8,
+      "offline": 3,
+      "Z": 3,
+      "R": 5,
+      "RZ": 15,
+      "reads": 4,
+      "offlinePrefix": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 4,
+      "requests": 4,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 6,
+      "requests": 4,
+      "paid": 17,
+      "offline": 10,
+      "Z": 9,
+      "R": 5,
+      "RZ": 25,
+      "reads": 7,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        0,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 5,
+      "requests": 3,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 6,
+      "requests": 5,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 5,
+      "requests": 4,
+      "paid": 7,
+      "offline": 6,
+      "Z": 4,
+      "R": 2,
+      "RZ": 8,
+      "reads": 3,
+      "offlinePrefix": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 4,
+      "requests": 4,
+      "paid": 4,
+      "offline": 4,
+      "Z": 4,
+      "R": 4,
+      "RZ": 16,
+      "reads": 1,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "onlinePrefix": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 5,
+      "requests": 5,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 5,
+      "requests": 5,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 5,
+      "requests": 5,
+      "paid": 6,
+      "offline": 3,
+      "Z": 3,
+      "R": 4,
+      "RZ": 10,
+      "reads": 3,
+      "offlinePrefix": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 6,
+      "requests": 5,
+      "paid": 16,
+      "offline": 14,
+      "Z": 10,
+      "R": 4,
+      "RZ": 17,
+      "reads": 6,
+      "offlinePrefix": [
+        0,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        2,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 4,
+      "requests": 5,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 5,
+      "requests": 5,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 6,
+      "requests": 5,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 4,
+      "requests": 5,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 5,
+      "requests": 3,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 5,
+      "requests": 3,
+      "paid": 7,
+      "offline": 7,
+      "Z": 4,
+      "R": 4,
+      "RZ": 13,
+      "reads": 2,
+      "offlinePrefix": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 5,
+      "requests": 4,
+      "paid": 22,
+      "offline": 19,
+      "Z": 12,
+      "R": 3,
+      "RZ": 26,
+      "reads": 6,
+      "offlinePrefix": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "onlinePrefix": [
+        2,
+        0,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 5,
+      "requests": 5,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 6,
+      "requests": 3,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 6,
+      "requests": 3,
+      "paid": 7,
+      "offline": 3,
+      "Z": 3,
+      "R": 5,
+      "RZ": 15,
+      "reads": 3,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 4,
+      "requests": 3,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 6,
+      "requests": 4,
+      "paid": 2,
+      "offline": 2,
+      "Z": 2,
+      "R": 4,
+      "RZ": 8,
+      "reads": 1,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": true,
+      "n": 5,
+      "requests": 4,
+      "paid": 5,
+      "offline": 5,
+      "Z": 3,
+      "R": 3,
+      "RZ": 9,
+      "reads": 2,
+      "offlinePrefix": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "physical",
+      "optimize": false,
+      "n": 5,
+      "requests": 3,
+      "paid": 0,
+      "offline": 0,
+      "Z": 0,
+      "R": 0,
+      "RZ": 0,
+      "reads": 0,
+      "offlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "onlinePrefix": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
