@@ -1,0 +1,2 @@
+# Independent audit
+Reviewed first/last insertion slots and endpoint split restrictions, exact two-label run count from internal gap alphabets/exterior indicators, pairwise disjoint iff cuts valid, O(L²) cut expiry sweep, scalar first/last maximum eliminates bitset factor for counting (integer arithmetic costs separate). Independent native bitset and scalar checkers both matched all 116 brute-force inventories and fixed 139 parent gain5 462/gain6 zero. Raw insertion count (canonical output dedup separate), single-parent result not global n28 upper.
