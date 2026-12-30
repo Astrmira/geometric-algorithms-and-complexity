@@ -1,0 +1,3 @@
+# B5: exact polyhedral multi-face independent-cover extreme price
+
+3-connected simple planar old scaffold, active terminals independent in scaffold, prescribed exact demand relation and induced old graph. Unique face ownership gives local additivity; independent old cover of size m gives sharp max F1+max(12m−24,C(m,2)+5m−6) for m>=3, small m exact, and arbitrary K general bound stated in proof. F1 singleton-face contribution is independent and unbounded. Both actual sharp-family replays matched full native JSON (30 each, 2.14M old-pair controls). Scope excludes non-3-connected scaffolds or active-active old adjacency.
