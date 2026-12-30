@@ -1,0 +1,1 @@
+Root reviewed necessity including escaping centers, generic finite/infinite cutoff transversal conditions, affine offset construction and catalogue bounds. All source SHA/native exact replays MATCH. Fixed finite near-cluster model with proper occupancy in each cluster; not free H(16,3).
