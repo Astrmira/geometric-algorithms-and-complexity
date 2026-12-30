@@ -1,0 +1,37 @@
+{
+  "title": "C5 direct two-five Radon conflict with exact closed radius 1/12",
+  "dependency": {
+    "packet": "abc-c5-24cell-weak-cover-unbounded-joint-gap",
+    "manifestSHA256": "19ad451f73db95e0902df94bada13d19cefd3d68ab64f5823c6bbd789b848cc4",
+    "file": "input.json",
+    "fileSHA256": "006fd78e58ba18c469a419fb4da303b3b0e1bea3b6320c4909e038b710ed92f7"
+  },
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 9548,
+      "sha256": "d2cc3aa842c69bebe83ddfbebb1d17b233568b48d0c1d87319a7dd7c86674357"
+    },
+    {
+      "name": "input.json",
+      "bytes": 399,
+      "sha256": "c64bbd3f3eef695bc9add4da039fe1953be7806e91cd44ece4aeab8ce0023a27"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 6148,
+      "sha256": "3a35620aa32845e446240fbea3f29da50deec863725f5c2bc5e0b0b08488261d"
+    },
+    {
+      "name": "replay.txt",
+      "bytes": 1384,
+      "sha256": "1ed779b0d1e2156480d2683cc15bd20aa6fca5492ed679e654df4a53c55cba98"
+    },
+    {
+      "name": "replay-2.txt",
+      "bytes": 1384,
+      "sha256": "1ed779b0d1e2156480d2683cc15bd20aa6fca5492ed679e654df4a53c55cba98"
+    }
+  ],
+  "replay": "python3 verify.py <prior-weak-cover-unbounded-gap-directory>"
+}
