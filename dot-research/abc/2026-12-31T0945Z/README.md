@@ -1,0 +1,3 @@
+# C5: sharp leading coefficient for two-plane exact-three ball traces
+
+Unconditional actual geometry: for partition m+l=n onto two arbitrary affine planes, b3<=2ml+38n; skew perpendicular lines realize exactly 2ml−4 when m,l>=2. Thus the maximum in the restricted two-plane class has leading coefficient 1/2. Not the unrestricted C5 coefficient, H(16,3), or an external packing hypothesis. Native independent replay reproduced all six complete stock JSON records plus every aggregate, including 88 substocks, 324 actual star tetrahedra, 44,715 exact trace-power signs, and 3,000 literal original/perturbed lower comparisons.

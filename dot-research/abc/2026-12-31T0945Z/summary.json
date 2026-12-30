@@ -1,0 +1,294 @@
+{
+  "summary": {
+    "stocks": 6,
+    "n": 76,
+    "close": 228,
+    "affines": 4505,
+    "spheres": 8943,
+    "hullTests": 24520,
+    "spherePowerChecks": 17039,
+    "tracePowerChecks": 44715,
+    "fullPairs": 295,
+    "b3": 536,
+    "strong": 6,
+    "high": 140,
+    "coreTriangles": 42,
+    "missingIntra": 3,
+    "lineTargets": 126,
+    "linePhysicalChecks": 3000,
+    "substocks": 88,
+    "starTets": 324
+  },
+  "stocks": [
+    {
+      "label": "skew-lines-5x5",
+      "salt": 1,
+      "n": 10,
+      "sizes": [
+        5,
+        5
+      ],
+      "h": 9,
+      "close": 30,
+      "affines": 210,
+      "spheres": 252,
+      "hullTests": 920,
+      "spherePowerChecks": 610,
+      "tracePowerChecks": 1260,
+      "fullPairs": 41,
+      "b3": 64,
+      "missing": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "strong": 1,
+      "high": 16,
+      "coreTriangles": 7,
+      "missingIntra": 0,
+      "lineTargets": 46,
+      "linePhysicalChecks": 920,
+      "product": 50,
+      "subgroupResults": [
+        {
+          "g": 5,
+          "full": 9,
+          "union": 10,
+          "unionHull": 10
+        },
+        {
+          "g": 5,
+          "full": 9,
+          "union": 10,
+          "unionHull": 10
+        }
+      ]
+    },
+    {
+      "label": "skew-lines-7x6",
+      "salt": 2,
+      "n": 13,
+      "sizes": [
+        7,
+        6
+      ],
+      "h": 11,
+      "close": 39,
+      "affines": 715,
+      "spheres": 1287,
+      "hullTests": 3600,
+      "spherePowerChecks": 2708,
+      "tracePowerChecks": 6435,
+      "fullPairs": 66,
+      "b3": 112,
+      "missing": [
+        3,
+        6,
+        2,
+        1
+      ],
+      "strong": 1,
+      "high": 24,
+      "coreTriangles": 7,
+      "missingIntra": 0,
+      "lineTargets": 80,
+      "linePhysicalChecks": 2080,
+      "product": 84,
+      "subgroupResults": [
+        {
+          "g": 7,
+          "full": 15,
+          "union": 21,
+          "unionHull": 21
+        },
+        {
+          "g": 6,
+          "full": 13,
+          "union": 15,
+          "unionHull": 15
+        }
+      ]
+    },
+    {
+      "label": "parallel-convex-interior",
+      "salt": 3,
+      "n": 16,
+      "sizes": [
+        8,
+        8
+      ],
+      "h": 14,
+      "close": 48,
+      "affines": 1820,
+      "spheres": 4368,
+      "hullTests": 10080,
+      "spherePowerChecks": 7203,
+      "tracePowerChecks": 21840,
+      "fullPairs": 62,
+      "b3": 126,
+      "missing": [
+        29,
+        15,
+        13,
+        1
+      ],
+      "strong": 1,
+      "high": 35,
+      "coreTriangles": 7,
+      "missingIntra": 2,
+      "lineTargets": 0,
+      "linePhysicalChecks": 0,
+      "product": 128,
+      "subgroupResults": [
+        {
+          "g": 8,
+          "full": 20,
+          "union": 27,
+          "unionHull": 26
+        },
+        {
+          "g": 8,
+          "full": 20,
+          "union": 27,
+          "unionHull": 26
+        }
+      ]
+    },
+    {
+      "label": "orthogonal-intersecting",
+      "salt": 4,
+      "n": 13,
+      "sizes": [
+        7,
+        6
+      ],
+      "h": 10,
+      "close": 39,
+      "affines": 715,
+      "spheres": 1287,
+      "hullTests": 3600,
+      "spherePowerChecks": 2621,
+      "tracePowerChecks": 6435,
+      "fullPairs": 45,
+      "b3": 83,
+      "missing": [
+        15,
+        11,
+        7,
+        0
+      ],
+      "strong": 0,
+      "high": 24,
+      "coreTriangles": 0,
+      "missingIntra": 0,
+      "lineTargets": 0,
+      "linePhysicalChecks": 0,
+      "product": 84,
+      "subgroupResults": [
+        {
+          "g": 7,
+          "full": 17,
+          "union": 21,
+          "unionHull": 20
+        },
+        {
+          "g": 6,
+          "full": 13,
+          "union": 15,
+          "unionHull": 15
+        }
+      ]
+    },
+    {
+      "label": "oblique",
+      "salt": 5,
+      "n": 13,
+      "sizes": [
+        7,
+        6
+      ],
+      "h": 11,
+      "close": 39,
+      "affines": 715,
+      "spheres": 1287,
+      "hullTests": 3600,
+      "spherePowerChecks": 2436,
+      "tracePowerChecks": 6435,
+      "fullPairs": 46,
+      "b3": 89,
+      "missing": [
+        12,
+        12,
+        6,
+        2
+      ],
+      "strong": 2,
+      "high": 23,
+      "coreTriangles": 14,
+      "missingIntra": 0,
+      "lineTargets": 0,
+      "linePhysicalChecks": 0,
+      "product": 84,
+      "subgroupResults": [
+        {
+          "g": 7,
+          "full": 18,
+          "union": 21,
+          "unionHull": 21
+        },
+        {
+          "g": 6,
+          "full": 13,
+          "union": 15,
+          "unionHull": 15
+        }
+      ]
+    },
+    {
+      "label": "unbalanced",
+      "salt": 6,
+      "n": 11,
+      "sizes": [
+        8,
+        3
+      ],
+      "h": 10,
+      "close": 33,
+      "affines": 330,
+      "spheres": 462,
+      "hullTests": 2720,
+      "spherePowerChecks": 1461,
+      "tracePowerChecks": 2310,
+      "fullPairs": 35,
+      "b3": 62,
+      "missing": [
+        7,
+        7,
+        5,
+        1
+      ],
+      "strong": 1,
+      "high": 18,
+      "coreTriangles": 7,
+      "missingIntra": 1,
+      "lineTargets": 0,
+      "linePhysicalChecks": 0,
+      "product": 48,
+      "subgroupResults": [
+        {
+          "g": 8,
+          "full": 21,
+          "union": 27,
+          "unionHull": 26
+        },
+        {
+          "g": 3,
+          "full": 3,
+          "union": 3,
+          "unionHull": 3
+        }
+      ]
+    }
+  ]
+}
