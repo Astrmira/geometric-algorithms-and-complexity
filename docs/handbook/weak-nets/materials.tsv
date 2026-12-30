@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	de4440c98d1c88b98a3a36092b4ff3710302ad11aa343ed5aafafda5f06eafe4	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	675d9deac0018336040ace3c3ffc5bdf06a0ad6408c94551cdc04bcb27f08e04	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1179,6 +1179,10 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	de
 2154	笔记	notes/2154_taylors_formula_on_rows_with_a_moving_denominator.md	把同一标号的各条行写在一张短表上，分母可以逐行改变	438,1511,1512,2153	-	ef9e809a7d5844561bac508b6b577c71eeacb5e2b8396d0e78e393f3d6018440	-	-
 2155	笔记	notes/2155_sharp_weighted_multiplicity_for_ordered_rational_prefixes.md	有序有理前缀的平均重数，两项都能达到	2146,2153,2154	-	6393e4439ac3229bff1ef791d24d6702d0031aa2f1c099447f6822a42da4e090	-	-
 2156	笔记	notes/2156_leading_terms_for_directions_or_letters_on_long_rows.md	方向数与字母数有一方占优时的首项	1513,2154,2155	-	14f78c9d54a4485fa938a1e572d8641fe4703ff683df9af6809ac25936bbf5c4	-	-
+2157	笔记	notes/2157_one_extra_coordinate_at_a_stopping_step.md	截止时把整段尾部压成一个数，各组的求值秩仍可相加	1830,2153,2154	-	a4aa8fe102772e377bb6d8a413cbf02b7f2f24296827ed15b3c41dd86ea372e8	-	-
+2158	笔记	notes/2158_constant_multiplicity_from_a_horizontal_rank_saving.md	两坐标都能动，只查首次弯曲以前的横坐标，长行的重数可降到常数	1829,1830,2157	-	9fa043459117f72454fb5cd9af5715ca16b96b11701f68b24591f503af09ff0b	-	-
+2159	笔记	notes/2159_the_number_of_horizontal_speed_orders_and_the_first_bend.md	初始横向速度只有几种阶数时，前三次方以外的代价	1530,2153,2154,2155,2157,2158,2160	-	a2e4df6561b9da1fa711486db5e48a8f3498d9a391f04120fd39ddee0e957778	-	-
+2160	笔记	notes/2160_quadratic_examples_with_prescribed_speed_orders.md	指定初始横向速度阶数的种类，二次行已经足够	1530,2155,2159	-	99983b91f761ad8600e236cc80ae9cd8e79e4f0e0c3cd6e742fa68516a5ff563	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1596,4 +1600,5 @@ penalty_roots_and_projective_returns.py	复算	experiments/handbook_20261223/pen
 sampled_ranks_first_bends_and_parallel_redrawings.py	复算	experiments/handbook_20261223/sampled_ranks_first_bends_and_parallel_redrawings.py	2142–2147 抽样秩与配对、分列代入、斜率恢复、重叠行及方向场	2142,2143,2144,2145,2146,2147	-	3369a9c795f39f9921724a589ee3f8ea7ab254815451496f1a05dd47d6065353	experiments/handbook_20261223/全量复算.txt#L1805-L1811	4ee396d9bfbd1ee72800cd04a8f1ef0be9bd63ab9b288593f0b4f60c601d2dc6
 sampled_log_volume_and_direction_recovery.py	复算	experiments/handbook_20261223/sampled_log_volume_and_direction_recovery.py	2148–2152 含重数的双样本行列式、逐轮换表项、微扰斜率投影与带权副本删除	2148,2149,2150,2151,2152	-	251c003e22e02ee8d69c95ca4604d54b16aa9b8fa28c5258bb4c711193364367	experiments/handbook_20261223/全量复算.txt#L1813-L1817	67e332420b5e1da3132870da2443d6876820a5b9cf934f8d9dfe532ea82e2829
 rational_prefix_jets_directions_and_letters.py	复算	experiments/handbook_20261223/rational_prefix_jets_directions_and_letters.py	2153–2156 嵌套段的首系数、非恒分母、齐次方向及字母相合限制	2153,2154,2155,2156	-	75a3975d248d528236db6b3ae413c81be1dbe9d7a7b6fb11a3b301cfb529392b	experiments/handbook_20261223/全量复算.txt#L1819-L1821	b367684290f2bea8689d39dcf3e5aa5bbb8e1be3ed5deae8be615738417fdaff
+moving_prefix_charts_speed_and_first_order.py	复算	experiments/handbook_20261223/moving_prefix_charts_speed_and_first_order.py	2157–2160 向量步的重根复原、两坐标的面积首阶及变长方向组	2157,2158,2159,2160	-	9937ea2278f3fee26448f0e8b7ebd7e22cfcc27cdb903e41eb5dd22c1f543397	experiments/handbook_20261223/全量复算.txt#L1823-L1825	5b98166f47d5cd600f08626972ff4b68ab2a333881435fdc1020e21e7344b498
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
