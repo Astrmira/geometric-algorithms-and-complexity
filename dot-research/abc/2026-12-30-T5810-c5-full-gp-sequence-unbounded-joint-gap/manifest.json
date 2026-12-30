@@ -1,0 +1,37 @@
+{
+  "title": "C5 full-GP genuine sphere sequence with signed-margin-to-zero but positive joint repair obstruction",
+  "dependency": {
+    "packet": "abc-c5-24cell-weak-cover-unbounded-joint-gap",
+    "manifestSHA256": "19ad451f73db95e0902df94bada13d19cefd3d68ab64f5823c6bbd789b848cc4",
+    "file": "input.json",
+    "fileSHA256": "006fd78e58ba18c469a419fb4da303b3b0e1bea3b6320c4909e038b710ed92f7"
+  },
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 6610,
+      "sha256": "252d76680d43fd71ddc0a15d8fd4207beff376d7637e27af346c1f6c52460151"
+    },
+    {
+      "name": "input.json",
+      "bytes": 14343,
+      "sha256": "9a427ccac1125693962a34a2b72e884de9f7cd124535c85cc1a61367943df2c0"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 3765,
+      "sha256": "81cae3fbdc3d221c13de64bebdba813a6f39f974da8e41f182d2cbdda76b6461"
+    },
+    {
+      "name": "replay.txt",
+      "bytes": 1274,
+      "sha256": "1c47c4fd9300d1fc222fc0134779ca8c0414859c21c970695c3797bf6f7d1aee"
+    },
+    {
+      "name": "replay-2.txt",
+      "bytes": 1274,
+      "sha256": "1c47c4fd9300d1fc222fc0134779ca8c0414859c21c970695c3797bf6f7d1aee"
+    }
+  ],
+  "replay": "python3 verify.py <prior-weak-cover-unbounded-gap-directory>"
+}
