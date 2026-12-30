@@ -1,0 +1,76 @@
+{
+  "title": "C5 exact gauge/norm/zonoid hierarchy and sharp two-request gaps",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 13780,
+      "sha256": "dc8fd6891c3d8c8614475af5ade21c85da0081a6d1f49446af52ebeed3087e4f"
+    },
+    {
+      "name": "input.json",
+      "bytes": 5008,
+      "sha256": "57718fe6ec01a6333020f21b476910cac017ae92f246e621d105404b1e4b1336"
+    },
+    {
+      "name": "symmetric.json",
+      "bytes": 7471,
+      "sha256": "7bdbc3e3513438d094084a634c9aedbcdca9ac9d97a09c0c28d22a4a760a93c5"
+    },
+    {
+      "name": "pair.json",
+      "bytes": 4330,
+      "sha256": "179c50b55917eb2cb8460a6e5ecec6c045d897b4904886ef902803caff66a3df"
+    },
+    {
+      "name": "input-deletions.json",
+      "bytes": 1746,
+      "sha256": "9dd5eebf473437ad2b4c62e7e15972e9a3bcd472a636203edc3ee938162d0573"
+    },
+    {
+      "name": "symmetric-deletions.json",
+      "bytes": 5114,
+      "sha256": "773c1bef6ac213c54fcb749686802ceaa26ebe0db9f95769ff5c89f28b963c66"
+    },
+    {
+      "name": "norm-duals.json",
+      "bytes": 6997,
+      "sha256": "30b9a7c5f4845c8ff8050e292b22b836d01d190224aae2b772ca6f25ac42142c"
+    },
+    {
+      "name": "radial-gap.json",
+      "bytes": 2611,
+      "sha256": "4a549176292191b5a8e7ed19f5930858a690a8d2ed4526d9e66d33788f011437"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 3312,
+      "sha256": "b5b499a29ef0d025133b616aa02225adeb79102175e07fbb893712319fa4c65f"
+    },
+    {
+      "name": "normcheck.py",
+      "bytes": 2622,
+      "sha256": "65858b11ff0695adb9a635602b62c1fe626ff26cb2e9207c9485775112818d0b"
+    },
+    {
+      "name": "starutil.py",
+      "bytes": 4444,
+      "sha256": "16524fa0f5bdfef461e7dfa9354f6f164b22d25feab66730ef6989959c292f1a"
+    },
+    {
+      "name": "ballutil.py",
+      "bytes": 3246,
+      "sha256": "400f9b29d3244ed840b62c760fa6e35ae7b590915c32f5eb368a7c769e4bb7fc"
+    },
+    {
+      "name": "replay.txt",
+      "bytes": 2256,
+      "sha256": "6fe9d0d1c9afe47b952df3d4d333e2e65eaf7e905edc1f46c753e727a400b6a8"
+    },
+    {
+      "name": "replay-2.txt",
+      "bytes": 2256,
+      "sha256": "6fe9d0d1c9afe47b952df3d4d333e2e65eaf7e905edc1f46c753e727a400b6a8"
+    }
+  ],
+  "replay": "python3 verify.py && python3 normcheck.py"
+}
