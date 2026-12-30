@@ -1,0 +1,1104 @@
+{
+  "stats": {
+    "asserts": 1112791,
+    "banks": 7,
+    "selectors": 16518,
+    "representations": 7283,
+    "extremeChecks": 8467,
+    "physicalEmptyBalls": 2960,
+    "emptyBallComparisons": 5934,
+    "graphs": 441,
+    "strongEdges": 1480,
+    "weakNonStrong": 178,
+    "planarPairs": 896,
+    "transitions": 43008,
+    "changedSelectors": 8458,
+    "changedRows": 2566,
+    "nonNeighborRows": 624,
+    "nonNeighborSelectors": 7488,
+    "backwardIdentities": 441,
+    "vertices": 2960,
+    "energyOverShorterBasis": 54,
+    "batchCases": 4700,
+    "batchSelectorTests": 124428,
+    "batchChanges": 41010,
+    "batchExactCauses": 41010,
+    "batchValueLPositive": 7452,
+    "batchValueRSlater": 4960,
+    "batchZeroActivations": 27009,
+    "batchTwoCauseR": 1,
+    "batchHypergeomChecks": 935,
+    "batchCrossChecks": 935,
+    "batchTieCauses": 992,
+    "zeroCerts": 9500,
+    "zeroBasisChecks": 9500,
+    "coneStatusChecks": 16512,
+    "zeroReports": 8180,
+    "zeroReportRemainZero": 3568,
+    "zeroReportActivate": 4612,
+    "zeroNoReportStable": 18648,
+    "zeroDeletionStable": 18572,
+    "zeroBatchReports": 42435,
+    "zeroBatchRemainZero": 15426,
+    "zeroBatchActivate": 27009,
+    "zeroBatchNoReport": 43078,
+    "hybridSingletonBounds": 400,
+    "hybridBatchBounds": 935,
+    "coneMembershipChecks": 3584,
+    "visibleChecks": 2623,
+    "rankRiseRows": 961,
+    "unchangedConeRows": 1202,
+    "insideHullInsertions": 119,
+    "dualParameterBall": 33167,
+    "dualParameterHalfspace": 54746,
+    "metadataBases": 4770,
+    "metadataOnlyReports": 3699,
+    "strictRouteReports": 11804,
+    "closedRouteReports": 12640,
+    "closedBoundaryReports": 836,
+    "closedFalsePositives": 483,
+    "strictChargeChecks": 55800,
+    "strictBatchRouteReports": 55800,
+    "closedBatchRouteReports": 57573,
+    "batchClosedSkipChecks": 66855,
+    "hybridDeletionDisjointChecks": 67370,
+    "hybridFullSingletonBounds": 400,
+    "hybridFullBatchBounds": 935,
+    "simplePositiveReports": 3624,
+    "wrapperQueries": 1312,
+    "wrapperPrimitiveEdits": 36828,
+    "wrapperRebuilds": 6737,
+    "wrapperStaleHits": 20,
+    "wrapperBufferScans": 2348,
+    "wrapperDirectChecks": 1312,
+    "wrapperRawOutputs": 11269,
+    "wrapperMaxBuffer": 8
+  },
+  "banks": [
+    {
+      "P": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          -3,
+          -1
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          1,
+          -3
+        ]
+      ],
+      "maxFinalStrongDegree": 5,
+      "maxRows": 5,
+      "stats": {
+        "asserts": 429389,
+        "banks": 0,
+        "selectors": 5376,
+        "representations": 2538,
+        "extremeChecks": 3136,
+        "physicalEmptyBalls": 1116,
+        "emptyBallComparisons": 2628,
+        "graphs": 127,
+        "strongEdges": 558,
+        "weakNonStrong": 0,
+        "planarPairs": 460,
+        "transitions": 16128,
+        "changedSelectors": 3136,
+        "changedRows": 977,
+        "nonNeighborRows": 228,
+        "nonNeighborSelectors": 2736,
+        "backwardIdentities": 127,
+        "vertices": 1116,
+        "energyOverShorterBasis": 0,
+        "batchCases": 1932,
+        "batchSelectorTests": 55860,
+        "batchChanges": 19292,
+        "batchExactCauses": 19292,
+        "batchValueLPositive": 4286,
+        "batchValueRSlater": 2793,
+        "batchZeroActivations": 12036,
+        "batchTwoCauseR": 0,
+        "batchHypergeomChecks": 321,
+        "batchCrossChecks": 321,
+        "batchTieCauses": 0,
+        "zeroCerts": 2838,
+        "zeroBasisChecks": 2838,
+        "coneStatusChecks": 5376,
+        "zeroReports": 2846,
+        "zeroReportRemainZero": 1290,
+        "zeroReportActivate": 1556,
+        "zeroNoReportStable": 6446,
+        "zeroDeletionStable": 6446,
+        "zeroBatchReports": 19035,
+        "zeroBatchRemainZero": 6999,
+        "zeroBatchActivate": 12036,
+        "zeroBatchNoReport": 17421,
+        "hybridSingletonBounds": 120,
+        "hybridBatchBounds": 321,
+        "coneMembershipChecks": 1344,
+        "visibleChecks": 1092,
+        "rankRiseRows": 252,
+        "unchangedConeRows": 498,
+        "insideHullInsertions": 36,
+        "dualParameterBall": 14061,
+        "dualParameterHalfspace": 18754,
+        "metadataBases": 1648,
+        "metadataOnlyReports": 1302,
+        "strictRouteReports": 4438,
+        "closedRouteReports": 4438,
+        "closedBoundaryReports": 0,
+        "closedFalsePositives": 0,
+        "strictChargeChecks": 26323,
+        "strictBatchRouteReports": 26323,
+        "closedBatchRouteReports": 26323,
+        "batchClosedSkipChecks": 29537,
+        "hybridDeletionDisjointChecks": 29537,
+        "hybridFullSingletonBounds": 120,
+        "hybridFullBatchBounds": 321,
+        "simplePositiveReports": 1592,
+        "wrapperQueries": 224,
+        "wrapperPrimitiveEdits": 7108,
+        "wrapperRebuilds": 1208,
+        "wrapperStaleHits": 0,
+        "wrapperBufferScans": 474,
+        "wrapperDirectChecks": 224,
+        "wrapperRawOutputs": 2146,
+        "wrapperMaxBuffer": 8
+      }
+    },
+    {
+      "P": [
+        [
+          0,
+          0
+        ],
+        [
+          [
+            2,
+            5
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        [
+          [
+            2,
+            5
+          ],
+          [
+            -1,
+            5
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "maxFinalStrongDegree": 3,
+      "maxRows": 4,
+      "stats": {
+        "asserts": 144753,
+        "banks": 0,
+        "selectors": 2304,
+        "representations": 1039,
+        "extremeChecks": 1222,
+        "physicalEmptyBalls": 410,
+        "emptyBallComparisons": 766,
+        "graphs": 63,
+        "strongEdges": 205,
+        "weakNonStrong": 32,
+        "planarPairs": 105,
+        "transitions": 5760,
+        "changedSelectors": 1222,
+        "changedRows": 334,
+        "nonNeighborRows": 70,
+        "nonNeighborSelectors": 840,
+        "backwardIdentities": 63,
+        "vertices": 410,
+        "energyOverShorterBasis": 8,
+        "batchCases": 602,
+        "batchSelectorTests": 15192,
+        "batchChanges": 5214,
+        "batchExactCauses": 5214,
+        "batchValueLPositive": 757,
+        "batchValueRSlater": 525,
+        "batchZeroActivations": 3632,
+        "batchTwoCauseR": 0,
+        "batchHypergeomChecks": 129,
+        "batchCrossChecks": 129,
+        "batchTieCauses": 216,
+        "zeroCerts": 1305,
+        "zeroBasisChecks": 1305,
+        "coneStatusChecks": 2304,
+        "zeroReports": 1156,
+        "zeroReportRemainZero": 445,
+        "zeroReportActivate": 711,
+        "zeroNoReportStable": 2462,
+        "zeroDeletionStable": 2458,
+        "zeroBatchReports": 5298,
+        "zeroBatchRemainZero": 1666,
+        "zeroBatchActivate": 3632,
+        "zeroBatchNoReport": 5317,
+        "hybridSingletonBounds": 57,
+        "hybridBatchBounds": 129,
+        "coneMembershipChecks": 480,
+        "visibleChecks": 327,
+        "rankRiseRows": 153,
+        "unchangedConeRows": 140,
+        "insideHullInsertions": 18,
+        "dualParameterBall": 4440,
+        "dualParameterHalfspace": 7352,
+        "metadataBases": 653,
+        "metadataOnlyReports": 459,
+        "strictRouteReports": 1605,
+        "closedRouteReports": 1777,
+        "closedBoundaryReports": 172,
+        "closedFalsePositives": 96,
+        "strictChargeChecks": 6703,
+        "strictBatchRouteReports": 6703,
+        "closedBatchRouteReports": 7141,
+        "batchClosedSkipChecks": 8051,
+        "hybridDeletionDisjointChecks": 8240,
+        "hybridFullSingletonBounds": 57,
+        "hybridFullBatchBounds": 129,
+        "simplePositiveReports": 449,
+        "wrapperQueries": 192,
+        "wrapperPrimitiveEdits": 5476,
+        "wrapperRebuilds": 1002,
+        "wrapperStaleHits": 0,
+        "wrapperBufferScans": 329,
+        "wrapperDirectChecks": 192,
+        "wrapperRawOutputs": 1797,
+        "wrapperMaxBuffer": 0
+      }
+    },
+    {
+      "P": [
+        [
+          0,
+          0
+        ],
+        [
+          [
+            4,
+            25
+          ],
+          [
+            3,
+            25
+          ]
+        ],
+        [
+          [
+            8,
+            100
+          ],
+          [
+            6,
+            100
+          ]
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "maxFinalStrongDegree": 5,
+      "maxRows": 4,
+      "stats": {
+        "asserts": 147732,
+        "banks": 0,
+        "selectors": 2304,
+        "representations": 960,
+        "extremeChecks": 1144,
+        "physicalEmptyBalls": 418,
+        "emptyBallComparisons": 798,
+        "graphs": 63,
+        "strongEdges": 209,
+        "weakNonStrong": 8,
+        "planarPairs": 114,
+        "transitions": 5760,
+        "changedSelectors": 1144,
+        "changedRows": 338,
+        "nonNeighborRows": 62,
+        "nonNeighborSelectors": 744,
+        "backwardIdentities": 63,
+        "vertices": 418,
+        "energyOverShorterBasis": 0,
+        "batchCases": 602,
+        "batchSelectorTests": 15192,
+        "batchChanges": 4972,
+        "batchExactCauses": 4972,
+        "batchValueLPositive": 782,
+        "batchValueRSlater": 542,
+        "batchZeroActivations": 3519,
+        "batchTwoCauseR": 0,
+        "batchHypergeomChecks": 129,
+        "batchCrossChecks": 129,
+        "batchTieCauses": 6,
+        "zeroCerts": 1348,
+        "zeroBasisChecks": 1348,
+        "coneStatusChecks": 2304,
+        "zeroReports": 1162,
+        "zeroReportRemainZero": 474,
+        "zeroReportActivate": 688,
+        "zeroNoReportStable": 2552,
+        "zeroDeletionStable": 2528,
+        "zeroBatchReports": 5275,
+        "zeroBatchRemainZero": 1756,
+        "zeroBatchActivate": 3519,
+        "zeroBatchNoReport": 5536,
+        "hybridSingletonBounds": 57,
+        "hybridBatchBounds": 129,
+        "coneMembershipChecks": 480,
+        "visibleChecks": 324,
+        "rankRiseRows": 156,
+        "unchangedConeRows": 148,
+        "insideHullInsertions": 22,
+        "dualParameterBall": 4182,
+        "dualParameterHalfspace": 7774,
+        "metadataBases": 738,
+        "metadataOnlyReports": 536,
+        "strictRouteReports": 1676,
+        "closedRouteReports": 1704,
+        "closedBoundaryReports": 28,
+        "closedFalsePositives": 24,
+        "strictChargeChecks": 6905,
+        "strictBatchRouteReports": 6905,
+        "closedBatchRouteReports": 6953,
+        "batchClosedSkipChecks": 8239,
+        "hybridDeletionDisjointChecks": 8230,
+        "hybridFullSingletonBounds": 57,
+        "hybridFullBatchBounds": 129,
+        "simplePositiveReports": 514,
+        "wrapperQueries": 192,
+        "wrapperPrimitiveEdits": 6062,
+        "wrapperRebuilds": 1066,
+        "wrapperStaleHits": 0,
+        "wrapperBufferScans": 365,
+        "wrapperDirectChecks": 192,
+        "wrapperRawOutputs": 1703,
+        "wrapperMaxBuffer": 0
+      }
+    },
+    {
+      "P": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          -3,
+          2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "maxFinalStrongDegree": 4,
+      "maxRows": 4,
+      "stats": {
+        "asserts": 144704,
+        "banks": 0,
+        "selectors": 2304,
+        "representations": 1011,
+        "extremeChecks": 1201,
+        "physicalEmptyBalls": 434,
+        "emptyBallComparisons": 830,
+        "graphs": 63,
+        "strongEdges": 217,
+        "weakNonStrong": 0,
+        "planarPairs": 123,
+        "transitions": 5760,
+        "changedSelectors": 1201,
+        "changedRows": 376,
+        "nonNeighborRows": 46,
+        "nonNeighborSelectors": 552,
+        "backwardIdentities": 63,
+        "vertices": 434,
+        "energyOverShorterBasis": 0,
+        "batchCases": 602,
+        "batchSelectorTests": 15192,
+        "batchChanges": 5138,
+        "batchExactCauses": 5138,
+        "batchValueLPositive": 835,
+        "batchValueRSlater": 629,
+        "batchZeroActivations": 3650,
+        "batchTwoCauseR": 0,
+        "batchHypergeomChecks": 129,
+        "batchCrossChecks": 129,
+        "batchTieCauses": 0,
+        "zeroCerts": 1293,
+        "zeroBasisChecks": 1293,
+        "coneStatusChecks": 2304,
+        "zeroReports": 1192,
+        "zeroReportRemainZero": 477,
+        "zeroReportActivate": 715,
+        "zeroNoReportStable": 2398,
+        "zeroDeletionStable": 2398,
+        "zeroBatchReports": 5385,
+        "zeroBatchRemainZero": 1735,
+        "zeroBatchActivate": 3650,
+        "zeroBatchNoReport": 5170,
+        "hybridSingletonBounds": 57,
+        "hybridBatchBounds": 129,
+        "coneMembershipChecks": 480,
+        "visibleChecks": 330,
+        "rankRiseRows": 150,
+        "unchangedConeRows": 132,
+        "insideHullInsertions": 16,
+        "dualParameterBall": 4451,
+        "dualParameterHalfspace": 7320,
+        "metadataBases": 636,
+        "metadataOnlyReports": 508,
+        "strictRouteReports": 1709,
+        "closedRouteReports": 1709,
+        "closedBoundaryReports": 0,
+        "closedFalsePositives": 0,
+        "strictChargeChecks": 6955,
+        "strictBatchRouteReports": 6955,
+        "closedBatchRouteReports": 6955,
+        "batchClosedSkipChecks": 8237,
+        "hybridDeletionDisjointChecks": 8237,
+        "hybridFullSingletonBounds": 57,
+        "hybridFullBatchBounds": 129,
+        "simplePositiveReports": 517,
+        "wrapperQueries": 192,
+        "wrapperPrimitiveEdits": 5442,
+        "wrapperRebuilds": 988,
+        "wrapperStaleHits": 1,
+        "wrapperBufferScans": 330,
+        "wrapperDirectChecks": 192,
+        "wrapperRawOutputs": 1473,
+        "wrapperMaxBuffer": 0
+      }
+    },
+    {
+      "P": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          [
+            -3,
+            5
+          ],
+          [
+            -4,
+            5
+          ]
+        ]
+      ],
+      "maxFinalStrongDegree": 2,
+      "maxRows": 2,
+      "stats": {
+        "asserts": 141788,
+        "banks": 0,
+        "selectors": 2304,
+        "representations": 1102,
+        "extremeChecks": 1059,
+        "physicalEmptyBalls": 342,
+        "emptyBallComparisons": 588,
+        "graphs": 63,
+        "strongEdges": 171,
+        "weakNonStrong": 138,
+        "planarPairs": 69,
+        "transitions": 5760,
+        "changedSelectors": 1059,
+        "changedRows": 324,
+        "nonNeighborRows": 138,
+        "nonNeighborSelectors": 1656,
+        "backwardIdentities": 63,
+        "vertices": 342,
+        "energyOverShorterBasis": 45,
+        "batchCases": 602,
+        "batchSelectorTests": 15192,
+        "batchChanges": 4402,
+        "batchExactCauses": 4402,
+        "batchValueLPositive": 450,
+        "batchValueRSlater": 216,
+        "batchZeroActivations": 2858,
+        "batchTwoCauseR": 0,
+        "batchHypergeomChecks": 129,
+        "batchCrossChecks": 129,
+        "batchTieCauses": 770,
+        "zeroCerts": 1422,
+        "zeroBasisChecks": 1422,
+        "coneStatusChecks": 2304,
+        "zeroReports": 1184,
+        "zeroReportRemainZero": 626,
+        "zeroReportActivate": 558,
+        "zeroNoReportStable": 2650,
+        "zeroDeletionStable": 2650,
+        "zeroBatchReports": 5394,
+        "zeroBatchRemainZero": 2536,
+        "zeroBatchActivate": 2858,
+        "zeroBatchNoReport": 5662,
+        "hybridSingletonBounds": 57,
+        "hybridBatchBounds": 129,
+        "coneMembershipChecks": 480,
+        "visibleChecks": 330,
+        "rankRiseRows": 150,
+        "unchangedConeRows": 138,
+        "insideHullInsertions": 0,
+        "dualParameterBall": 3970,
+        "dualParameterHalfspace": 7764,
+        "metadataBases": 713,
+        "metadataOnlyReports": 626,
+        "strictRouteReports": 1412,
+        "closedRouteReports": 1984,
+        "closedBoundaryReports": 572,
+        "closedFalsePositives": 299,
+        "strictChargeChecks": 6168,
+        "strictBatchRouteReports": 6168,
+        "closedBatchRouteReports": 7360,
+        "batchClosedSkipChecks": 7832,
+        "hybridDeletionDisjointChecks": 8178,
+        "hybridFullSingletonBounds": 57,
+        "hybridFullBatchBounds": 129,
+        "simplePositiveReports": 228,
+        "wrapperQueries": 192,
+        "wrapperPrimitiveEdits": 4992,
+        "wrapperRebuilds": 926,
+        "wrapperStaleHits": 0,
+        "wrapperBufferScans": 362,
+        "wrapperDirectChecks": 192,
+        "wrapperRawOutputs": 2159,
+        "wrapperMaxBuffer": 0
+      }
+    },
+    {
+      "P": [
+        [
+          -3,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "maxFinalStrongDegree": 2,
+      "maxRows": 2,
+      "stats": {
+        "asserts": 50912,
+        "banks": 0,
+        "selectors": 960,
+        "representations": 294,
+        "extremeChecks": 294,
+        "physicalEmptyBalls": 98,
+        "emptyBallComparisons": 124,
+        "graphs": 31,
+        "strongEdges": 49,
+        "weakNonStrong": 0,
+        "planarPairs": 8,
+        "transitions": 1920,
+        "changedSelectors": 294,
+        "changedRows": 98,
+        "nonNeighborRows": 62,
+        "nonNeighborSelectors": 744,
+        "backwardIdentities": 31,
+        "vertices": 98,
+        "energyOverShorterBasis": 0,
+        "batchCases": 180,
+        "batchSelectorTests": 3900,
+        "batchChanges": 852,
+        "batchExactCauses": 852,
+        "batchValueLPositive": 156,
+        "batchValueRSlater": 104,
+        "batchZeroActivations": 540,
+        "batchTwoCauseR": 0,
+        "batchHypergeomChecks": 49,
+        "batchCrossChecks": 49,
+        "batchTieCauses": 0,
+        "zeroCerts": 666,
+        "zeroBasisChecks": 666,
+        "coneStatusChecks": 960,
+        "zeroReports": 208,
+        "zeroReportRemainZero": 52,
+        "zeroReportActivate": 156,
+        "zeroNoReportStable": 1202,
+        "zeroDeletionStable": 1156,
+        "zeroBatchReports": 720,
+        "zeroBatchRemainZero": 180,
+        "zeroBatchActivate": 540,
+        "zeroBatchNoReport": 2310,
+        "hybridSingletonBounds": 26,
+        "hybridBatchBounds": 49,
+        "coneMembershipChecks": 160,
+        "visibleChecks": 140,
+        "rankRiseRows": 20,
+        "unchangedConeRows": 108,
+        "insideHullInsertions": 23,
+        "dualParameterBall": 935,
+        "dualParameterHalfspace": 2990,
+        "metadataBases": 98,
+        "metadataOnlyReports": 52,
+        "strictRouteReports": 346,
+        "closedRouteReports": 408,
+        "closedBoundaryReports": 62,
+        "closedFalsePositives": 62,
+        "strictChargeChecks": 1032,
+        "strictBatchRouteReports": 1032,
+        "closedBatchRouteReports": 1125,
+        "batchClosedSkipChecks": 2775,
+        "hybridDeletionDisjointChecks": 2764,
+        "hybridFullSingletonBounds": 26,
+        "hybridFullBatchBounds": 49,
+        "simplePositiveReports": 138,
+        "wrapperQueries": 160,
+        "wrapperPrimitiveEdits": 3272,
+        "wrapperRebuilds": 668,
+        "wrapperStaleHits": 19,
+        "wrapperBufferScans": 245,
+        "wrapperDirectChecks": 160,
+        "wrapperRawOutputs": 804,
+        "wrapperMaxBuffer": 0
+      }
+    },
+    {
+      "P": [
+        [
+          0,
+          0
+        ],
+        [
+          [
+            4,
+            25
+          ],
+          [
+            3,
+            25
+          ]
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          [
+            1,
+            12
+          ],
+          [
+            1,
+            12
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          0
+        ]
+      ],
+      "maxFinalStrongDegree": 4,
+      "maxRows": 4,
+      "stats": {
+        "asserts": 53486,
+        "banks": 0,
+        "selectors": 960,
+        "representations": 332,
+        "extremeChecks": 402,
+        "physicalEmptyBalls": 142,
+        "emptyBallComparisons": 200,
+        "graphs": 31,
+        "strongEdges": 71,
+        "weakNonStrong": 0,
+        "planarPairs": 17,
+        "transitions": 1920,
+        "changedSelectors": 402,
+        "changedRows": 119,
+        "nonNeighborRows": 18,
+        "nonNeighborSelectors": 216,
+        "backwardIdentities": 31,
+        "vertices": 142,
+        "energyOverShorterBasis": 0,
+        "batchCases": 180,
+        "batchSelectorTests": 3900,
+        "batchChanges": 1140,
+        "batchExactCauses": 1140,
+        "batchValueLPositive": 186,
+        "batchValueRSlater": 151,
+        "batchZeroActivations": 774,
+        "batchTwoCauseR": 1,
+        "batchHypergeomChecks": 49,
+        "batchCrossChecks": 49,
+        "batchTieCauses": 0,
+        "zeroCerts": 628,
+        "zeroBasisChecks": 628,
+        "coneStatusChecks": 960,
+        "zeroReports": 432,
+        "zeroReportRemainZero": 204,
+        "zeroReportActivate": 228,
+        "zeroNoReportStable": 938,
+        "zeroDeletionStable": 936,
+        "zeroBatchReports": 1328,
+        "zeroBatchRemainZero": 554,
+        "zeroBatchActivate": 774,
+        "zeroBatchNoReport": 1662,
+        "hybridSingletonBounds": 26,
+        "hybridBatchBounds": 49,
+        "coneMembershipChecks": 160,
+        "visibleChecks": 80,
+        "rankRiseRows": 80,
+        "unchangedConeRows": 38,
+        "insideHullInsertions": 4,
+        "dualParameterBall": 1128,
+        "dualParameterHalfspace": 2792,
+        "metadataBases": 284,
+        "metadataOnlyReports": 216,
+        "strictRouteReports": 618,
+        "closedRouteReports": 620,
+        "closedBoundaryReports": 2,
+        "closedFalsePositives": 2,
+        "strictChargeChecks": 1714,
+        "strictBatchRouteReports": 1714,
+        "closedBatchRouteReports": 1716,
+        "batchClosedSkipChecks": 2184,
+        "hybridDeletionDisjointChecks": 2184,
+        "hybridFullSingletonBounds": 26,
+        "hybridFullBatchBounds": 49,
+        "simplePositiveReports": 186,
+        "wrapperQueries": 160,
+        "wrapperPrimitiveEdits": 4476,
+        "wrapperRebuilds": 879,
+        "wrapperStaleHits": 0,
+        "wrapperBufferScans": 243,
+        "wrapperDirectChecks": 160,
+        "wrapperRawOutputs": 1187,
+        "wrapperMaxBuffer": 0
+      }
+    }
+  ],
+  "tie": {
+    "macroInverted": [
+      [
+        [
+          "2",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      [
+        [
+          "2",
+          "1"
+        ],
+        [
+          "-1",
+          "1"
+        ]
+      ],
+      [
+        [
+          "2",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    ],
+    "oldB": [
+      1,
+      2
+    ],
+    "newB": [
+      1,
+      2
+    ],
+    "oldEnergy": [
+      "5",
+      "1"
+    ],
+    "newEnergy": [
+      "5",
+      "1"
+    ],
+    "newNonExtreme": true
+  },
+  "batchSynergy": {
+    "physical": [
+      [
+        [
+          "4",
+          "25"
+        ],
+        [
+          "3",
+          "25"
+        ]
+      ],
+      [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      [
+        [
+          "1",
+          "12"
+        ],
+        [
+          "1",
+          "12"
+        ]
+      ],
+      [
+        [
+          "1",
+          "3"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    ],
+    "values": [
+      [
+        "4",
+        "1"
+      ],
+      [
+        "4",
+        "1"
+      ],
+      [
+        "4",
+        "1"
+      ],
+      [
+        "24",
+        "5"
+      ]
+    ],
+    "batchQ": [
+      [
+        "24",
+        "5"
+      ],
+      [
+        "18",
+        "5"
+      ]
+    ],
+    "oldB": [
+      1
+    ],
+    "batchB": [
+      3,
+      4
+    ]
+  },
+  "zero3D": {
+    "oldPhysical": [
+      [
+        [
+          "25",
+          "26"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "5",
+          "26"
+        ]
+      ],
+      [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "25",
+          "26"
+        ],
+        [
+          "5",
+          "26"
+        ]
+      ]
+    ],
+    "oldNormal": [
+      [
+        "-1",
+        "5"
+      ],
+      [
+        "-1",
+        "5"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "oldBasis": [
+      1,
+      2
+    ],
+    "changedPhysical": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ]
+    ],
+    "newNormal": [
+      [
+        "-1",
+        "2"
+      ],
+      [
+        "-1",
+        "5"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "newBasis": [
+      2,
+      3
+    ],
+    "activationPhysical": [
+      [
+        "-25",
+        "26"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "5",
+        "26"
+      ]
+    ],
+    "activationRay": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "2",
+        "5"
+      ]
+    ]
+  }
+}
