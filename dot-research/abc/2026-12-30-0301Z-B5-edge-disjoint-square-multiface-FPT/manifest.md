@@ -1,0 +1,3 @@
+# Manifest
+Proof /agent_notes/geometry_campaign/abc-resume-20261229/b5-edge-disjoint-square-multiface-unique-fpt-proof.md
+Standalone replay /agent_notes/geometry_campaign/abc-resume-20261229/b5-edge-disjoint-square-multiface-unique-fpt-replay.js (29873 bytes SHA256 c07d9481e0484d1f90cda0129a673fe58feba3e3546e6cbc204849efcd1371ed), output /agent_notes/geometry_campaign/abc-resume-20261229/b5-edge-disjoint-square-multiface-unique-fpt-native.json. Node 24.24.0 native 3.373s exit0. No replay dependencies. The all-size proof depends on the previously established exact edge-disjoint-square hybrid normal form and the standard constructive bounded-outerplanar-width algorithm.
