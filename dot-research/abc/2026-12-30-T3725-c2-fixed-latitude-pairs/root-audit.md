@@ -1,0 +1,2 @@
+# Independent audit
+Checked exact core-winner gap, unique angular guard, strict crossing and rational witness, common stereographic ball-power identity. Native Node replay matched all 5 banks (156 points, 1,701 exact pair traces, 87,690 margins and powers). This is a restricted obstruction to a shallow-pair-count proof, not a lower bound for strong nets or the ten-equation residual-to-margin model.
