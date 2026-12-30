@@ -1,0 +1,2 @@
+# Independent audit
+Reviewed compactification (finite sphere and escaping center), affine/lift GP strictification, joint boundary and recession transversality and first-order offset realization. Native verified all manifest hashes and independently ran replay.js; exact output matched 53 positives of 448 rainbow triples in each of two real 16-site expansions, and all 848 true ball powers per mechanism and stock. The macro nonface exclusion does not require direction genericity; exact catalogue does. This does not solve unrestricted H(16,3).
