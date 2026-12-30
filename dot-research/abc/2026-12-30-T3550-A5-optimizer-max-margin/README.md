@@ -1,0 +1,1 @@
+Root reviewed exact centered-mean upper and equality geometry, and full native replay matched. This preserves complete optimizer sets, not the full reference comparison table. Fixed threshold normalized angular margin; Euclidean and fixed true hyperbolic shell only as stated. Odd r>3 exact attaining dimension not claimed.
