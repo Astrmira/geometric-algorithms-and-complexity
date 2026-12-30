@@ -1,0 +1,1 @@
+Node reproduction: node -e 'global.text=console.log; require("./replay.js")'. Full native JSON independently matched. The natural radius may be arbitrarily larger than local diameter; no general C2 closure.
