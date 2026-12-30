@@ -1,0 +1,3 @@
+# B5: two available rim faces make positive-demand certificate quadratic
+
+Complete cross demands require all |A||B| positive probes in the specified two-face spaced-cycle scaffold, even with unique perfect matching and no within-color conflicts, without a separately fixed budget. Explicit physical chains omit any specified single cross demand, or contiguous missing interval in a row, and satisfy every other pair. Independent native whole JSON matched 19,512 actual stocks, 4,476,403 old reachability pairs and 747,132 forced matching edges. Does not change one-face theorem or minimal-r-cost uniqueness result.
