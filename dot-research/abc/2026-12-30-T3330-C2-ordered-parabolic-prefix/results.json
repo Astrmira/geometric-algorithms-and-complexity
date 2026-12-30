@@ -1,0 +1,144 @@
+{
+  "banks": [
+    {
+      "depth": 1,
+      "gridSide": 2,
+      "baseLabels": 4,
+      "queries": 4,
+      "strictTests": 16,
+      "parityRestrictedTests": 8,
+      "largestCoordinateBits": 31
+    },
+    {
+      "depth": 2,
+      "gridSide": 4,
+      "baseLabels": 12,
+      "queries": 16,
+      "strictTests": 192,
+      "parityRestrictedTests": 80,
+      "largestCoordinateBits": 67
+    },
+    {
+      "depth": 3,
+      "gridSide": 8,
+      "baseLabels": 32,
+      "queries": 64,
+      "strictTests": 2048,
+      "parityRestrictedTests": 768,
+      "largestCoordinateBits": 111
+    },
+    {
+      "depth": 4,
+      "gridSide": 16,
+      "baseLabels": 80,
+      "queries": 256,
+      "strictTests": 20480,
+      "parityRestrictedTests": 7168,
+      "largestCoordinateBits": 162
+    },
+    {
+      "depth": 5,
+      "gridSide": 32,
+      "baseLabels": 192,
+      "queries": 1024,
+      "strictTests": 196608,
+      "parityRestrictedTests": 65536,
+      "largestCoordinateBits": 221
+    },
+    {
+      "depth": 6,
+      "gridSide": 64,
+      "baseLabels": 448,
+      "queries": 4096,
+      "strictTests": 1835008,
+      "parityRestrictedTests": 589824,
+      "largestCoordinateBits": 289
+    }
+  ],
+  "strictBaseSignChecks": 2054352,
+  "prefixChecks": 36408,
+  "strictWholeTableChecks": 2054352,
+  "parityChecks": 663384,
+  "normalizedMarginChecks": 2054352,
+  "highDepthChecks": 2085,
+  "highDepthBanks": [
+    {
+      "depth": 12,
+      "tests": 685,
+      "largestNumeratorBits": 865,
+      "parityRestrictedTests": 280
+    },
+    {
+      "depth": 24,
+      "tests": 700,
+      "largestNumeratorBits": 2881,
+      "parityRestrictedTests": 45
+    },
+    {
+      "depth": 64,
+      "tests": 700,
+      "largestNumeratorBits": 17921,
+      "parityRestrictedTests": 260
+    }
+  ],
+  "pathBanks": [
+    {
+      "depth": 1,
+      "eligibleLabels": 2,
+      "selectedSubsets": 4,
+      "gridPaths": 4,
+      "partitionLabelChecks": 8,
+      "exhaustive": true
+    },
+    {
+      "depth": 2,
+      "eligibleLabels": 5,
+      "selectedSubsets": 32,
+      "gridPaths": 64,
+      "partitionLabelChecks": 160,
+      "exhaustive": true
+    },
+    {
+      "depth": 3,
+      "eligibleLabels": 12,
+      "selectedSubsets": 4096,
+      "gridPaths": 16384,
+      "partitionLabelChecks": 49152,
+      "exhaustive": true
+    },
+    {
+      "depth": 4,
+      "eligibleLabels": 28,
+      "selectedSubsets": 200,
+      "gridPaths": 1600,
+      "partitionLabelChecks": 5600,
+      "exhaustive": false
+    },
+    {
+      "depth": 5,
+      "eligibleLabels": 64,
+      "selectedSubsets": 200,
+      "gridPaths": 3200,
+      "partitionLabelChecks": 12800,
+      "exhaustive": false
+    },
+    {
+      "depth": 6,
+      "eligibleLabels": 144,
+      "selectedSubsets": 200,
+      "gridPaths": 6400,
+      "partitionLabelChecks": 28800,
+      "exhaustive": false
+    },
+    {
+      "depth": 7,
+      "eligibleLabels": 320,
+      "selectedSubsets": 200,
+      "gridPaths": 12800,
+      "partitionLabelChecks": 64000,
+      "exhaustive": false
+    }
+  ],
+  "pathPartitionChecks": 40452,
+  "pathLabelChecks": 160520
+}
