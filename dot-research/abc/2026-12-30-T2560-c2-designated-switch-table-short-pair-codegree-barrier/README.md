@@ -1,0 +1,1 @@
+Native reproduction: node -e 'global.text=console.log; require("./replay.js")'. Root independently matched full frozen results. Scope designated collecting traces of switch/digit tables including stated retention and clone rules, not arbitrary actual ball traces on those stocks.
