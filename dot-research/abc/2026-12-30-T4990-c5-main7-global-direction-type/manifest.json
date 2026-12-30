@@ -1,0 +1,53 @@
+{
+  "title": "Global main7 rank-four direction-type radial safe-five exclusion",
+  "entries": [
+    {
+      "file": "proof.md",
+      "path": "/agent_notes/abc-c5-main7-global-direction-type/proof.md",
+      "sha256": "c41055e3fbfdea869b538916fa0e2f4349f812dfd7b26885514dcf917a6cccec",
+      "bytes": 11524
+    },
+    {
+      "file": "verify.py",
+      "path": "/agent_notes/abc-c5-main7-global-direction-type/verify.py",
+      "sha256": "4d197ca9284e1acbcb17a342c5717e8ca7dcc6b9ea8367f72a662f43a5af9f3e",
+      "bytes": 6782
+    },
+    {
+      "file": "replay.txt",
+      "path": "/agent_notes/abc-c5-main7-global-direction-type/replay.txt",
+      "sha256": "b42ab9655c46fd1391af7671cb1bd78c95fc04b1b8971309593b2e6f89e11ae9",
+      "bytes": 1493
+    },
+    {
+      "file": "cert-00.b64",
+      "path": "/agent_notes/abc-c5-main7-global-direction-type/cert-00.b64",
+      "sha256": "57850f31f6169ae62ce1b1528dd3718e19a102ca241e22b20dc36b427010369b",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-01.b64",
+      "path": "/agent_notes/abc-c5-main7-global-direction-type/cert-01.b64",
+      "sha256": "daad52c3b04ac77c3f87d7bbc3d84ebc8fc823aa72edf574ce5d9c8d3cbc37f4",
+      "bytes": 18480
+    }
+  ],
+  "run": "Concatenate cert fragments, base64 decode to cert.json.gz; python3 verify.py",
+  "binary": {
+    "file": "cert.json.gz",
+    "bytes": 49858,
+    "sha256": "0291753b608400885dc8aaf102c95cfb6541ef9ed6e80351f50c1fa197e646a0"
+  },
+  "summary": {
+    "branches": 2,
+    "coreClauses": 3967,
+    "RUPAdditions": 264,
+    "RUPHints": 14153,
+    "RUPliterals": 39009,
+    "principal16DirectionMinors": 1820,
+    "principalCircuits": 4368,
+    "principalStrictCaps": 208,
+    "principalSafe5": 7
+  },
+  "scope": "Entire explicit main7 sixteen-direction linear chirotope class, arbitrary positive radial lengths, unsigned strict affine caps. Separate 17-direction pole control. Robust unit direction perturbation m/64 and arbitrary subsequent scaling. No free H16 result."
+}
