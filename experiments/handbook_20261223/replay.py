@@ -218,7 +218,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "thin_direction_blocks_and_stationary_elimination",
          "terminal_parameters_and_three_private_entries",
          "overlapping_covectors_and_halving_on_a_path",
-         "penalty_roots_and_projective_returns")
+         "penalty_roots_and_projective_returns",
+         "sampled_ranks_first_bends_and_parallel_redrawings")
 
 
 def main():
