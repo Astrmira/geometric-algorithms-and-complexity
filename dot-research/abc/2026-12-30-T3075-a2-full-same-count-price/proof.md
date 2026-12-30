@@ -1,0 +1,105 @@
+# A2 complete same-point-count general-position transfer of the original two geometric navigation prices
+
+## 1. Theorem and scope
+
+Let P be the precise finite integer lattice drawing with templates T,A,B,C,H in main chapter 19-hardness.tex (the original stock, not P* with added ports). Its old mandatory nearest-edge set has size M; write the original formal wire lengths as m_e=2k_e+1 and let
+           B_0=M+23n+sum_e(k_e+1)
+be the main chapter's original geometric price baseline for its given connected cubic indexing graph G on n vertices. Then there exists an arbitrarily close same-point-count planar realization P' in strict general position, with **all unordered pair lengths distinct, no three collinear and no four concyclic**, such that its actual all-ordered strict undirected navigation prices with crossings allowed satisfy exactly
+           OPT(P')=OPT(P)=B_0-alpha(G),
+           LP(P')=LP(P)=B_0-n/2.                                  (1)
+The LP is the ordinary covering LP on the actual perturbed point stock. No added ports, auxiliary vertices or modified graph-indexing geometry are needed. Rational perturbations followed by common denominator clearing also give integer coordinates of polynomial magnitude relative to the original coordinate bound and stock size. This answers the main A2 same-point-count joint geometric price question for this original template construction. It does not address plane/no-crossing prices, arbitrary unrelated tied stocks, or any general decision algorithm.
+
+The proof assembles the following independently checked local geometric results. They are part of this certificate, not conjectural assumptions:
+  A2-same-count-mandatory-mark-baseline;
+  A2-same-count-straight-ramp-residual-parity;
+  A2-same-count-wire-outward-seam;
+  A2-same-count-A-core-residual-parity;
+  A2-same-count-B-core-reverse-row-price;
+  A2-same-count-C-core-turn-price;
+  A2-same-count-H-core-three-port-price.
+The A package strengthens its two first-level site movements from the earlier baseline. The B package exchanges one marked baseline row for a true reverse row while retaining the baseline price. The C and H packages clear specified mutual-pair charges consistently with their restored core duals. These latest changes replace the corresponding earlier local prescriptions, rather than being added to them a second time.
+
+## 2. One global infinitesimal perturbation, not incompatible local realizations
+
+Apply the exact first-, second- and third-level displacement prescriptions of the core packages in their own translated/rotated/reflected local template coordinates. Use the A updated moves, B added X move and central upper-lattice third move, C two third moves, and H first/second moves exactly as in their latest certificates. Outside core modifications the original drawing agrees with straight T or pure lattice as established in the main chapter.
+
+For each straight segment between successive centers, in its common longitudinal and tooth-side coordinates, write D=100L with L even (indeed D is a multiple of 20000). At its ordinary live sites B_i=(100i,-100), T_i=(100i+50,65), use the second-level piecewise ramp from the seam certificate:
+    B_i: vertical coefficient -min(i,L-i),
+    T_i: vertical coefficient min(i,L-i-1)+1_{i=L/2}.
+At the beginning this agrees exactly with that core's outward ramp in its local indices; at the other end it agrees exactly with the other core's reversed-coordinate outward ramp. Near the original core-specific live sites, use the explicit core prescriptions rather than treating modified sites as ordinary. Unlisted sites have zero displacement at that level. At the middle seam choose the middle bottom row and outer-left tooth row; all other ordinary sites use the row in the direction away from their adjacent core. The actual geometry and dual capacities of this switch have been checked separately.
+
+The original spacing of at least 20000 between distinct centers and nonincident pieces is much larger than every local core realization neighborhood. A selected core source satisfies |s|_infty<=800 and its old target |t-s|_infty<=900. Every former strict or tied candidate u satisfies |u-t|_2<=|s-t|_2<=900 sqrt(2), and therefore |u|_infty<=800+900+900 sqrt(2)<2973, safely within the radius-3200 template patch. This uses the mixed maximum-norm/Euclidean estimate, not the looser triangle bound 800+1800 sqrt(2). In fact the explicit selected certificates give the even smaller exact coordinate halos (including ALL tied candidates, not just those later included): for A the maximum source, target, old strict helper and old tied-helper maximum norms are 800,850,1000,900; for each B,C,H they are 800,900,1100,1050. The respective candidate-list entry counts including every old tie are 289,448,483,828. These maxima are invariant under the reflected/rotated H and other core coordinate frames. This checks all actual row locations and their perturbation signs. A nearest co-target calculation uses nearest distances at most sqrt(12200)<111, hence much smaller neighborhoods. The piecewise ramp agrees with the outward core's ramp throughout these entire neighborhoods because its switch is at distance at least 10000 from either center. Thus the local displacements specify one consistent global field, with no hidden competing prescription on an overlapping region. The distant outer grid boundary has no core changes and retains the ordinary lattice marked certificate.
+
+Write the resulting field as p'=p+epsilon v_1+epsilon^2 v_2+epsilon^3 v_3, with only the prescribed nonzero displacements. Each actual local proof treated comparisons through all relevant polynomial coefficients of these same hierarchical levels; the selected strict signs therefore hold simultaneously for sufficiently small epsilon>0, and any still-unresolved comparisons were conservatively included in the local capacity checks. The old full graph has finitely many strictly improving comparisons; choose epsilon sufficiently small that every old strict comparison remains strict, whether or not it was used in a displayed local certificate. A final still smaller generic rational perturbation removes every remaining equality without changing any already resolved signs.
+
+### Polynomial coordinates if desired
+
+The field coefficients have magnitudes O(H+1) for original coordinate bound H, since the only growing displacement is the finite longitudinal ramp; mark and core special displacements are bounded constants. Every squared-distance comparison under this field is an integer polynomial of degree at most six with coefficients bounded by C(H+1)^2 for a universal constant C. For a nonzero polynomial its first nonzero coefficient has absolute value at least one. Taking epsilon=1/Q for polynomially bounded integer Q>20 C(H+1)^2 makes that first coefficient dominate the sum of all subsequent terms, and every resolved comparison has absolute gap at least Q^-6/2. A further coordinate perturbation of size eta sufficiently smaller than Q^-6/(H+1), for example a fixed sufficiently small rational multiple of Q^-8/(H+1), preserves all these signs.
+
+The prohibited equalities between distinct pair squared lengths, collinear triples and cocircular quadruples are finitely many nonzero coordinate polynomials of degrees at most four, numbering O(|P|^4). A rational grid of more points in each coordinate than the sum of these degrees, inside the eta-neighborhood, contains a choice avoiding all their zeros by the elementary polynomial grid root bound. The denominators and numerators are polynomially bounded in H and |P|. A common scaling yields integer coordinates, retaining all strict distance comparisons and general position. Existence of the price-preserving perturbation does not require any unproved real-envelope or first-order regularity assumption.
+
+## 3. The global mandatory baseline as a column-capacity budget
+
+For every old nearest-neighbor row use the prescribed dual weight in its actual neighborhood: ordinary lattice and T use the half/one rule; the local core modifications and seam reweightings are those in the certified packages. In each B move the specified unit nearest-row weight from X->t to the real reverse row t->X exactly as proved there. This exchange preserves total objective and the old forced-edge direct contributions. The reverse row is still paid by its old forced edge, and its sole other candidate was explicitly included in the joint local column checks. All other baseline contributions are ordinary true ordered rows of the perturbed stock.
+
+Thus the sum of baseline row weights is exactly M. Let q_f denote their total charge on the column (unordered edge) f in the actual perturbed full covering matrix. The baseline certificates give 0<=q_f<=1. To justify gluing these local marked checks, a column paid by any old nearest mark has endpoints at distance at most 2 sqrt(12200), and each common nearest target lies in that local neighborhood. No such column sees two distinct core modifications or a core and a seam. Outside the checked core neighborhoods the nearest neighborhoods agree with T or the ordinary lattice. Any tooth-chain mutual reweighting extending through the boundary of a core check affects only singleton common-nearest-target pairs, and so remains safe in the ordinary T region. Distinct core clearing sets and seam clearing sets are separated; their reciprocal weights do not conflict. The B reverse row is confined to its own small core neighborhood. This proves the global bound for every baseline column, including the generic final perturbation.
+
+For any feasible nonnegative edge assignment x (in particular an integral solution or an LP solution),
+       sum_f q_f x_f >= M.
+Define the residual column capacity rho_f=1-q_f. Then
+       total cost=sum_f x_f >= M + sum_f rho_f x_f.                (2)
+This inequality is the substitute for fixing the old forced edges to one. It avoids the invalid step of assuming that those edges remain individually mandatory after resolving nearest ties. They need not be bought in an arbitrary new solution.
+
+## 4. No double charging of the remaining capacities
+
+Distinguished edges are the original consecutive live-station edges in ordinary runs and the original core ports, counted on their wires. Each such edge pays an ordinary chosen row (including a boundary port's adjacent ordinary endpoint), and all chosen ordinary row columns have no baseline charge. Hence every distinguished edge has rho_f=1.
+
+A nondistinguished column can receive residual row charge from at most one of the following owners:
+* one core X, considering the union of its two or three explicitly chosen core certificates;
+* the ordinary rows of one wire.
+
+Here is the geometric verification of that ownership assertion.
+
+(1) Any selected core row has source within 800 of its center and its original strict or tied helper within 1800 sqrt(2) in Euclidean distance, so an edge cannot join two distinct cores that are separated by at least 20000. This excludes overlap between two core owners. Candidate helper sets after perturb contain only former strict or tied helpers, so the size bound persists.
+
+(2) Each chosen ordinary row has source-target distance at most sqrt(49725) (the outer tooth seam row), except the middle bottom seam row whose distance is 200, still smaller. Thus every chosen ordinary source-helper edge has old length at most 2 sqrt(49725)<447. Distinct ordinary runs on different arms of a single core are separated by more than 600 in maximum norm: their first ordinary stations have longitudinal coordinate at least 800 from the center and transverse offset at most 100, so perpendicular arms are at least 700 apart in one coordinate and opposite arms are farther still. Nonincident straight pieces elsewhere are at least 20000 apart by the original drawing. In particular an edge that can be paid at two ordinary sources cannot involve different runs separated by a core or unrelated wires. Within an actual run, the selected rows at any fixed alternating parity charge every nondistinguished column at most once by the seam theorem. It is immaterial whether an opposite-type edge can appear in both choices of parity: only one parity is used in each wire inequality.
+
+(3) A nondistinguished edge paid by a chosen core row and incident to an ordinary live site outside that core does not occur in that ordinary site's outward-selected row. This is the explicit actual external-incidence conclusion checked separately for A (8 controls), B (15), C (15), and H (21). Every such outside ordinary site is near the core's arm, not near a seam, by the local helper-length bound. Its real selected row remains exactly the old outward helper set in the corresponding local T neighborhood. Thus the local directional-interface check applies without a hidden seam candidate. The only overlap permitted is a distinguished port. Nonlive sites have no selected residual row of their own and cause no further owner conflict.
+
+Consequently assign each nondistinguished edge appearing in any core certificate its full remaining capacity rho_f x_f to that core's charge Q_X, and each nondistinguished edge appearing in any chosen ordinary row its full remaining capacity to that wire's ordinary charge Q_e^ord. Ignore any other nondistinguished capacities. By the preceding argument those assignments are disjoint. A column appearing in several different certificates of the same core is assigned only once to the same owner. This replaces the old symmetric half-column charging convention; it is precisely the outward interface and seam construction that permits this replacement.
+
+For every core X the checked combined capacity of its chosen port-i residual rows alongside the baseline dual yields
+                    Q_X >= c_X-d_i,                               (3)
+where (c_A,c_B,c_C,c_H)=(17,17,18,23). Indeed the selected rows have total dual weight c_X, charge only that port with weight one, and all their nondistinguished column weights fit into the assigned remaining capacities. Each core inequality is available independently on the same charge Q_X, as in the old proof.
+
+For any alternating parity of ordinary positions in one straight run, summing their chosen rows likewise charges each ordinary nondistinguished owner column at most its remaining capacity (in fact rho_f=1 on every chosen ordinary column), and each incident distinguished column exactly according to the selected ordinary endpoint. The seam theorem proves this for either parity of any full ordinary run, including its actual cut choices 800/750.
+
+## 5. Original wire inequalities follow unchanged
+
+For each original indexed graph edge e, use the original formal position chain: one position for each ordinary live station and 2c_X positions for each intermediate core X in A,B,C. Because our c_X and the site count are unchanged, its length is exactly the old odd m_e=2k_e+1. The optional original B insertion still has the same parity-adjustment role; no new position is introduced by the ordinary seam, which merely selects different rows at two existing stations.
+
+Let a,b be the wire's two end port variables at vertex cores. Define W_e as the sum of its full distinguished edge variables (including both H ports), its ordinary charge Q_e^ord and its intermediate core charges Q_X. Mark alternate formal positions starting with the first. Each chosen ordinary position contributes its selected-row inequality; within any even-length core block there are exactly c_X marked formal positions and exactly one block end marked, so use (3) corresponding to that port. Every internal distinguished edge has exactly one marked formal endpoint. Every nondistinguished assigned residual column fits the owner capacity as shown above. Thus summing these inequalities and including the actual distinguished costs gives the first bound W_e>=k_e+1. Taking the complementary parity gives W_e>=k_e+a+b. Equivalently,
+                  W_e >= k_e+1+(a+b-1)_+.                          (4)
+The argument works with fractional variables as well as binary ones. This is the original wire lower inequality, now proved on the same-count generic perturbed geometry and using the actual new baseline capacity budget.
+
+Every nondistinguished assigned capacity belongs to only one core or wire, and every distinguished cost belongs to exactly one wire. With the vertex-core charges Q_H separated, (2) consequently gives
+                total cost >= M + sum_e W_e + sum_{vertex H} Q_H.   (5)
+There is no missing charge or duplicated use of a baseline column in this sum.
+
+## 6. Deduce the two geometric price identities
+
+For a binary feasible assignment let S be the indexing vertices with all three H ports purchased. From (3), Q_H>=23 minus the indicator of vertex membership in S. From (4), each indexed edge with both endpoints in S pays an additional unit beyond k_e+1. Thus (5) yields cost>=B_0-|S|+|E(G[S])|>=B_0-alpha(G), by deleting one endpoint of each induced edge to obtain an independent set.
+
+For a fractional feasible assignment put z_v=min_i d_{v,i} and h_{uv}=(z_u+z_v-1)_+. Equations (3)-(5) give cost>=B_0-sum_v z_v+sum_{uv} h_{uv}. Since G is cubic, summing z_u+z_v<=1+h_{uv} over its edges gives 3 sum z_v<=3n/2+sum h, hence cost>=B_0-n/2.
+
+Conversely both previously constructed feasible original solutions of exactly these prices (the original integral upper solution and the original fractional upper solution) remain feasible on P'. They buy the old mandatory edges, and use only original strictly improving comparisons to pay each row. Every one of those comparisons has been preserved by our small perturbation, so the new helper sets only enlarge relative to the old ones. Thus both lower bounds are attained, completing (1). This is a direct same-count price preservation of the original complete geometric stock, not a claim that the original nearest edges individually remain mandatory or that each original optimal graph remains optimal uniquely.
+
+## 7. Independent actual interface assembly controls
+
+In addition to the separately replayable full local certificates, two independent tests assemble literal 20000-long original-coordinate lattice/tooth patches with two edited cores at their ends, under one global hierarchical displacement and the actual middle direction switch:
+* A on the left, B on the right reflected vertically so the shared tooth side is south. Both cuts are 800 and the ordinary run has 367 actual live positions (odd). The actual baseline includes B's reflected reverse row exchange and upper-chain weight changes and the seam mark adjustment. For each alternating parity, select the two core port certificates that charge each interface distinguished port exactly once. The actual candidate lists are recomputed from the assembled stock, including all tied candidate additions, not by merging precomputed row bitmaps. The combined baseline, both core duals and every chosen ordinary row column pass. Counts: 7,690 real sites, 5,703 nearest computations, 9,244 direct old-edge baseline checks, 17,793 baseline column checks, 68 actual core rows, 367 ordinary rows, 3,449 combined capacity checks and four actual port charges. The two parity lists have 218 and 217 unit residual rows.
+* C on the left and H on the right, both rotated by 180 degrees so the shared straight arm points east/west with tooth side south; the actual other perpendicular arms and all core edits are included. The connected cuts are 800 and 750 so the ordinary run has 368 actual positions (even). All original global displacements, C special mutual clearing, H special mark changes, the full outward ramps and the seam are tested in the same physical coordinates. The two corresponding parity choices and core port certificates both give 225 unit residual rows with each interface port charged exactly once. Counts: 7,679 real sites, 5,691 nearest computations, 9,219 direct old-edge baseline checks, 17,727 baseline column checks, 105 actual core rows, 368 ordinary rows, 3,737 combined capacity checks and four actual port charges. Nine evaluated tie additions are still unresolved and conservatively counted. These controls include actual rotated/reflected compatibility, not just bitwise composition.
+
+The two self-contained replay scripts and compact JSON outputs accompany this note. The arbitrarily large drawing argument above relies on the strict local geometry and separation inequalities, not on extrapolating sizes from these two samples. The other local package files are needed to audit every core port choice, and the seam package independently verifies all four 750/800 cut combinations and both parities.
+
+This concludes the same-point-count Euclidean unrestricted undirected geometric integer and LP price transfer for the specified original drawing. It does not assert any result about a separate general solver, other complexity research lines, planar no-crossing navigation, or unrelated geometric inputs.
