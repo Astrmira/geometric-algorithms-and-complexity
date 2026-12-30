@@ -1,0 +1,1 @@
+Node reproduction: node -e 'global.text=console.log; require("./replay.js")'. Complete independent native JSON matched including actual fixed-radius witnesses, unbounded centers, exact boundary tests and both finite trace directions. This is a fixed generic shape limit, not a bound uniform in changing shapes.
