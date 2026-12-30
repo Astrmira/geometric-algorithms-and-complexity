@@ -1,0 +1,8 @@
+const fs=require("fs"),S=JSON.parse(fs.readFileSync(process.argv[2],"utf8")),C=JSON.parse(fs.readFileSync(process.argv[3],"utf8")),P=S.P.map(p=>p.map(BigInt)),t=[[0,1,4,7,10],[0,1,4,7,13],[0,1,4,9,10]].map(x=>x.join(","));
+const det=([a,b,c])=>a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]),sg=x=>x<0n?-1n:1n,norm=x=>x.reduce((s,y)=>s+y*y,0n),dot=(a,b)=>a.reduce((s,x,j)=>s+x*b[j],0n);
+const out=[];
+for(const {pole,mover,sets,weights,sumB} of C){
+ const Q=P.map(p=>{const d=p.map((x,i)=>x-P[pole][i]);return[norm(d),...d]});Q.push([1n,0n,0n,0n]);
+ const V=sets.map(K=>{if(!K.includes(pole)||!K.includes(mover))throw Error("wrong basis");const A=K.filter(j=>j!==pole&&j!==mover).map(j=>Q[j]),c=[0,1,2,3].map(k=>(k%2?-1n:1n)*det(A.map(x=>x.filter((_,j)=>j!==k)))),z=dot(c,Q[mover]);if(!z)throw Error("seed degenerate");const s=sg(z)*(t.includes(K.join(","))?-1n:1n);return c.map(x=>x*s);});
+ const a=V.map(x=>x.slice(1));let w=a.map((_,i)=>(i%2?-1n:1n)*det(a.filter((_,j)=>j!==i)));if(w.every(x=>x<0n))w=w.map(x=>-x);if(w.some(x=>x<=0n))throw Error("weights not positive");const d=[0,1,2,3].map(j=>V.reduce((s,v,i)=>s+v[j]*w[i],0n));if(d[0]>=0n||d.slice(1).some(x=>x!==0n))throw Error("no Farkas contradiction");if(JSON.stringify(w.map(String))!==JSON.stringify(weights)||d[0].toString()!==sumB)throw Error("certificate mismatch");out.push({pole,mover,weightsPositive:4,normalSum:d.slice(1).map(String),constantSum:d[0].toString()});
+}console.log(JSON.stringify(out,null,2));
