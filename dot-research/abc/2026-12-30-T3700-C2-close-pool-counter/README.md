@@ -1,0 +1,1 @@
+Root checked actual moving 10-equation W_s and quartic graph rows, exact shared tangent midpoint, margin/residual and tail separation, native JSON MATCH. Obstruction to unmodified paired radial affine projection for some fine close boxes, not a strong-net lower bound and not all possible partitions.
