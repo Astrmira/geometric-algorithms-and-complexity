@@ -1,0 +1,60 @@
+{
+  "banks": [
+    {
+      "h": 4,
+      "rep": 4,
+      "changedLabels": 16,
+      "n": 256,
+      "activeCells": 64,
+      "actualTVNumerators": [
+        0,
+        16,
+        16,
+        16
+      ],
+      "denominator": 256,
+      "tailBits": 10
+    },
+    {
+      "h": 5,
+      "rep": 8,
+      "changedLabels": 31,
+      "n": 4096,
+      "activeCells": 512,
+      "actualTVNumerators": [
+        0,
+        31,
+        31,
+        31,
+        31
+      ],
+      "denominator": 4096,
+      "tailBits": 15
+    },
+    {
+      "h": 6,
+      "rep": 2,
+      "changedLabels": 23,
+      "n": 8192,
+      "activeCells": 4096,
+      "actualTVNumerators": [
+        0,
+        23,
+        23,
+        23,
+        23,
+        23
+      ],
+      "denominator": 8192,
+      "tailBits": 16
+    }
+  ],
+  "exactSupportLabels": 12544,
+  "forcedDigitChecks": 149760,
+  "exactPrefixCounts": 5531,
+  "dyadicMarginals": 855,
+  "entropyEqualities": 15,
+  "entropyContinuityProducts": 15,
+  "tvMonotonicity": 15,
+  "largePrefixDeficiencies": 7
+}
