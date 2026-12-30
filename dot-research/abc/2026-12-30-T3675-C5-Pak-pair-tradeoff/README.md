@@ -1,0 +1,1 @@
+Root checked signed circuit pair implication, interval graph recurrence and clique partition, exact far-pair multiplicity, and native replay/hash MATCH. U(m)=2m log_2 m+O(m); sharp graph relaxation only, no matching physical realization assumed. Applies to designated Pak literal lower traces with common lift, not arbitrary geometry.
