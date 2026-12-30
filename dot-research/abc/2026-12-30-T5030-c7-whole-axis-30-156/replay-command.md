@@ -1,0 +1,1 @@
+Run `node check-int.js` and `python3 check.py` without command-line arguments from this packet directory. Both load `data.json` by default; when an argument is provided, it must be the JSON string itself, not a filename. Root independently obtained exact equality to both corresponding entries of `results.json`.
