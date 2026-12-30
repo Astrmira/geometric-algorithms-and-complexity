@@ -1,0 +1,31 @@
+{
+  "title": "C5 exact nine-label three-way mixed-cardinality negative-intercept request gap",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 4936,
+      "sha256": "74cf10d1ee781d4bec3c33bcb0e25a2475b6dac74de6497ccc39132a0299bd39"
+    },
+    {
+      "name": "metric-minimal.json",
+      "bytes": 22557,
+      "sha256": "d6574964d4d0e80ab8e19f2e1ceb5b295943983f91b84ef44ed0311ae9747290"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 4493,
+      "sha256": "d691ee8ba6ff9b18acfd8aa8653d639e512250b9fad694e90a7ea3dd7f7ea6fa"
+    },
+    {
+      "name": "replay.txt",
+      "bytes": 627,
+      "sha256": "eb3cbff7c785d94193c3a07d8adf6982633ce1729b343f97e57e6e5d9fcd1d4f"
+    },
+    {
+      "name": "replay-2.txt",
+      "bytes": 627,
+      "sha256": "eb3cbff7c785d94193c3a07d8adf6982633ce1729b343f97e57e6e5d9fcd1d4f"
+    }
+  ],
+  "replay": "python3 verify.py metric-minimal.json"
+}
