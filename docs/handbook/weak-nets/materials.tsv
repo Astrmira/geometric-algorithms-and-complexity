@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c580c7032126eedd587fc850a476c141d5e9f208681d290aef316a910b8d8e09	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	3f01fe4c539786218cd0b56693acb0fa9f620ecc44083978a29cd9e55ebec3e8	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1158,6 +1158,12 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	c5
 2133	笔记	notes/2133_a_two_scale_sampling_argument_for_overlapping_flag_constraints.md	同一点的两面旗，不能在点记录上各给一批互相重叠的约束	2121,2122,2131,2132	-	de6e9e096df68226e5a33c49d21655195aa30e3c70500a99cc13313b91844877	-	-
 2134	笔记	notes/2134_halving_the_defect_of_terminal_marks_when_the_root_moves.md	多走一步，固定新根后仍可能损失的独立标记数至多减半	2127,2128,2133,1901,2109,2113,2122,1956,2131,1936	-	318ad5bbe45a5e2e3e2b2b459b86a58da6a371c3817d06020753efd42b730390	-	-
 2135	笔记	notes/2135_seven_private_entries_on_one_end_of_a_three_step_walk.md	三步路一端能同时查七项，另一端仍可查任意固定多项	2113,2129,2134	-	6d39705f61d36ad31eeb7c45de0dc9de57386b922cc8a4f07e7d72a6d578a5dc	-	-
+2136	笔记	notes/2136_a_single_exponential_gap_from_a_squared_penalty.md	未知实数的个数增加时，用平方罚函数把消元代价压到单指数	1894	-	bafd0cde4c7184abed2ffc12c0257249fe2d627dc43b662dec834e6dfb3812f5	-	-
+2137	笔记	notes/2137_eliminating_private_variables_and_a_common_linear_block.md	公共参数、逐式参数和线性输入分开计费	1894,2136	-	0897b2a8e0d1b6c9b172f6a6a7aec6332268f714b471fcb27ef3b9cc62e27da2	-	-
+2138	笔记	notes/2138_logarithmic_parameter_groups_and_growing_random_trees.md	允许每组实参数和受检树一起长到对数规模	1900,1901,1935,1936,2137,1895,1933,1896	-	76e4810eaeacdb46262651bf1c34f3d8c8bf0cd1ed0b6b980ae6f491bb95a0c6	-	-
+2139	笔记	notes/2139_projective_return_maps_for_vertices_with_one_given_neighbor.md	一端各有一个已知邻居时，长路用二阶矩阵传递，回路的二次根可逐式重读	2069,2138	-	e172f45fcce9993eac16e72bd3d088a6a19b8692df4740bd91d4bd12a56cf5f6	-	-
+2140	笔记	notes/2140_weighted_elimination_of_successive_root_choices.md	多次读根只按各步次数的乘积计费	2137,2138,2139	-	1e92290bcbb9342e81fc0eee1f56bf7970c7864e3665606b051691847be60c03	-	-
+2141	笔记	notes/2141_linear_elimination_outside_a_cover_of_first_coordinates.md	每条旗只须付一头的非线性参数，其他坐标一起线性消去	1882,1892,2137,1872	-	e92d107bc260209e7e832605dce12987b5cff3fda8f49736bdd1b2ad8d8ed8d5	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1571,4 +1577,5 @@ changes_of_scalar_coordinates_and_two_private_reals.py	复算	experiments/handbo
 thin_direction_blocks_and_stationary_elimination.py	复算	experiments/handbook_20261223/thin_direction_blocks_and_stationary_elimination.py	2121–2125 窄方向格的谱矩指数、交点微分、主列消元及两层传递	2121,2122,2123,2124,2125	-	f62c15c2eb89029a3165805f6968a8b04872a831c3765a00b2de18e0e273dfaa	experiments/handbook_20261223/全量复算.txt#L1782-L1785	250c2607006b94cdd642e5ad7820d190ef99951dea781e16694d39a866cae9f6
 terminal_parameters_and_three_private_entries.py	复算	experiments/handbook_20261223/terminal_parameters_and_three_private_entries.py	2126–2129 共同末点参数的微分、反向三步坐标代换及四退化图删边	2126,2127,2128,2129	-	ef6a2609b821b61a1d8baa9d30c99c856cd7198e76c725bcea048e214a80efe0	experiments/handbook_20261223/全量复算.txt#L1787-L1790	accbf03d00985307f9041f4b89caef6aa7382cb6ed1e2ea7767f852d107a6a28
 overlapping_covectors_and_halving_on_a_path.py	复算	experiments/handbook_20261223/overlapping_covectors_and_halving_on_a_path.py	2130–2135 两级分格计数、纯目标方向、带符号子式传递及每步减半	2130,2131,2132,2133,2134,2135	-	65709b45e9adfd333ead3f327a4014418ee749bd9904fe75838ad5fa88e32e92	experiments/handbook_20261223/全量复算.txt#L1792-L1796	d9a5e6c99e9677d91cf5b98bff019704a527165c5656c4a8eca85c0bce6c5766
+penalty_roots_and_projective_returns.py	复算	experiments/handbook_20261223/penalty_roots_and_projective_returns.py	2136–2141 罚函数最低项、重根的迹、随机树、分式回路与顶点覆盖	2136,2137,2138,2139,2140,2141	-	64996791b9a3346fc3eaae4215e00ac9972e5e678174e1eaa243b88a6ad63e53	experiments/handbook_20261223/全量复算.txt#L1798-L1803	696d42635308ac96e0484cc3d0c9aa4d8c70123971667f42a69a61d2cd13a980
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-

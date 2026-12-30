@@ -217,7 +217,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "changes_of_scalar_coordinates_and_two_private_reals",
          "thin_direction_blocks_and_stationary_elimination",
          "terminal_parameters_and_three_private_entries",
-         "overlapping_covectors_and_halving_on_a_path")
+         "overlapping_covectors_and_halving_on_a_path",
+         "penalty_roots_and_projective_returns")
 
 
 def main():
