@@ -1,0 +1,74 @@
+{
+  "title": "Seven antipodal pairs suffice for safe five, sharp six-pair actual ordinary-ball example",
+  "entries": [
+    {
+      "file": "proof.md",
+      "path": "/agent_notes/abc-c5-seven-pairs-sharp-safe5/proof.md",
+      "sha256": "20d042214243969930f9e28044bf4204b657d401ccc68235502cf27883b24318",
+      "bytes": 12018
+    },
+    {
+      "file": "verify.py",
+      "path": "/agent_notes/abc-c5-seven-pairs-sharp-safe5/verify.py",
+      "sha256": "bfeb4a7e4cde38f6327bab5d0ac890f37197cfabdf89bbb7c02fa9242cadacb9",
+      "bytes": 12488
+    },
+    {
+      "file": "replay.txt",
+      "path": "/agent_notes/abc-c5-seven-pairs-sharp-safe5/replay.txt",
+      "sha256": "e756fc1381270270e3e74fed104bf7d27cc8ca29a4d89c75b105bd898dc79ad5",
+      "bytes": 2926
+    },
+    {
+      "file": "cert-00.b64",
+      "path": "/agent_notes/abc-c5-seven-pairs-sharp-safe5/cert-00.b64",
+      "sha256": "8f44d6933ea3b9f454ba68a4d17d7c05c2df4999f14e90d512c2558d2b186866",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-01.b64",
+      "path": "/agent_notes/abc-c5-seven-pairs-sharp-safe5/cert-01.b64",
+      "sha256": "6678b24996348a1c4ea745f9867594422d46dbb809f82442ed95ff6283dc3828",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-02.b64",
+      "path": "/agent_notes/abc-c5-seven-pairs-sharp-safe5/cert-02.b64",
+      "sha256": "f4fbba27a2bebdf745fea2a7878ef3f9e9e10847c044c0527b125852545f2d8b",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-03.b64",
+      "path": "/agent_notes/abc-c5-seven-pairs-sharp-safe5/cert-03.b64",
+      "sha256": "0bc02d4c057037dde67975f3a5b1bb18ff57369fe7ac25610e70d1fd3b360fc3",
+      "bytes": 48000
+    },
+    {
+      "file": "cert-04.b64",
+      "path": "/agent_notes/abc-c5-seven-pairs-sharp-safe5/cert-04.b64",
+      "sha256": "c5979dcc6f44920b4aa89b3c89804dbf076e92181a38ad634b227637bb7aefa9",
+      "bytes": 41508
+    }
+  ],
+  "run": "python3 verify.py",
+  "binary": {
+    "filename": "cert.json.gz",
+    "bytes": 175131,
+    "sha256": "ad1188d252fe9251d0f3c210bbe44b85697d624298506e487f007aa9a3b39fc7",
+    "assembly": "Concatenate cert-00.b64 through cert-04.b64 in that order, standard base64 decode."
+  },
+  "summary": {
+    "classes": 11,
+    "coreClauses": 11358,
+    "commonWeightDuals": 3,
+    "weightCoreClauses": 1,
+    "RUPAdditions": 1570,
+    "RUPHints": 52967,
+    "RUPliterals": 162050,
+    "sharpUnsignedTriples": 94,
+    "sharpOrdinaryTriples": 88,
+    "sharpFiveSets": 792,
+    "sharpSafeFives": 0
+  },
+  "scope": "Universal arbitrary 14 distinct centrally symmetric R4 labels, and any larger stock containing them, affine strict 3-caps. Inscribed projection ordinary ball corollary. Literal sharp six-pair 12-point counterexample for both unsigned and a specified ordinary-ball pole; no general 16-label result."
+}
