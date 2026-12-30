@@ -1,0 +1,1 @@
+Native reproduction: node -e 'global.text=console.log; require("./replay.js")'. Root independently matched the entire frozen result. This is a counterexample to a constant exact direction-window decomposition from gaps alone, not a strong-net lower bound.
