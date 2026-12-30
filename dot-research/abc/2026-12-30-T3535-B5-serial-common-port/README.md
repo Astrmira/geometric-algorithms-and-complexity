@@ -1,0 +1,1 @@
+Proof and manifest audited; independent exact native replay MATCH. Connected common-port construction of size 4r+2 establishes template palette >=2^r. Actual paid costs are construction budgets, not claimed optimal.
