@@ -1,0 +1,1 @@
+Node reproduction: node -e 'global.text=console.log; require("./replay.js")'. Independent root native full JSON matched exactly. The separation threshold depends on the actual finite ray library; not an unconditional precision-free theorem.
