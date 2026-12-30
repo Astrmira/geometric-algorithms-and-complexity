@@ -1,0 +1,1 @@
+Both native exact replays and source manifests verified by root. The general position construction now covers the full congruent rotating class at every aspect ratio scale on one chosen stock. It does not prove weak O(R) on all stocks. Earlier dense-lattice and congruent-gap packets are prerequisites.
