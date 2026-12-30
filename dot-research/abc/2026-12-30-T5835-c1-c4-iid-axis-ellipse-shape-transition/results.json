@@ -1,0 +1,167 @@
+{
+  "allocationChecks": 657799,
+  "strictSmoothChecks": 634584,
+  "exhaustive": [
+    {
+      "m": 1,
+      "t": 2,
+      "lo": 0,
+      "hi": 1,
+      "orderedSamples": "16",
+      "covers": "4",
+      "balancedOneStepNumerator": "2",
+      "balancedOneStepDenom": "4"
+    },
+    {
+      "m": 1,
+      "t": 3,
+      "lo": 0,
+      "hi": 1,
+      "orderedSamples": "64",
+      "covers": "36",
+      "balancedOneStepNumerator": "6",
+      "balancedOneStepDenom": "8"
+    },
+    {
+      "m": 1,
+      "t": 5,
+      "lo": 0,
+      "hi": 1,
+      "orderedSamples": "1024",
+      "covers": "900",
+      "balancedOneStepNumerator": "30",
+      "balancedOneStepDenom": "32"
+    },
+    {
+      "m": 2,
+      "t": 4,
+      "lo": 0,
+      "hi": 2,
+      "orderedSamples": "65536",
+      "covers": "384",
+      "balancedOneStepNumerator": "4",
+      "balancedOneStepDenom": "16"
+    },
+    {
+      "m": 2,
+      "t": 5,
+      "lo": 0,
+      "hi": 2,
+      "orderedSamples": "1048576",
+      "covers": "34560",
+      "balancedOneStepNumerator": "12",
+      "balancedOneStepDenom": "32"
+    },
+    {
+      "m": 2,
+      "t": 4,
+      "lo": 1,
+      "hi": 2,
+      "orderedSamples": "65536",
+      "covers": "1536",
+      "balancedOneStepNumerator": "4",
+      "balancedOneStepDenom": "16"
+    }
+  ],
+  "banks": [
+    {
+      "d": 2,
+      "m": 2,
+      "transitions": 2,
+      "N": 320,
+      "L": 4,
+      "actualQueries": 12,
+      "conditionExponent": 4,
+      "ellipseSigns": 960,
+      "actualFullSigns": 3840,
+      "strictHits": 767,
+      "ties": 0,
+      "minEllipseHits": 51,
+      "maxEllipseHits": 75,
+      "minCanonicalBoxHits": 61,
+      "minBoxCover": 4,
+      "minEllipseCover": 4
+    },
+    {
+      "d": 2,
+      "m": 8,
+      "transitions": 8,
+      "N": 51200,
+      "L": 256,
+      "actualQueries": 2304,
+      "conditionExponent": 16,
+      "ellipseSigns": 460800,
+      "actualFullSigns": 0,
+      "strictHits": 362198,
+      "ties": 0,
+      "minEllipseHits": 112,
+      "maxEllipseHits": 200,
+      "minCanonicalBoxHits": 149,
+      "minBoxCover": null,
+      "minEllipseCover": null
+    },
+    {
+      "d": 3,
+      "m": 6,
+      "transitions": 4,
+      "N": 15360,
+      "L": 64,
+      "actualQueries": 320,
+      "conditionExponent": 8,
+      "ellipseSigns": 76800,
+      "actualFullSigns": 0,
+      "strictHits": 40353,
+      "ties": 0,
+      "minEllipseHits": 92,
+      "maxEllipseHits": 155,
+      "minCanonicalBoxHits": 195,
+      "minBoxCover": null,
+      "minEllipseCover": null
+    },
+    {
+      "d": 3,
+      "m": 9,
+      "transitions": 2,
+      "N": 81920,
+      "L": 512,
+      "actualQueries": 1536,
+      "conditionExponent": 4,
+      "ellipseSigns": 245760,
+      "actualFullSigns": 0,
+      "strictHits": 128683,
+      "ties": 0,
+      "minEllipseHits": 57,
+      "maxEllipseHits": 115,
+      "minCanonicalBoxHits": 122,
+      "minBoxCover": null,
+      "minEllipseCover": null
+    }
+  ],
+  "scaleChecks": [
+    {
+      "m": "2^20",
+      "h": "64 * 2^20",
+      "selectedPerL": 1
+    },
+    {
+      "m": "2^40",
+      "h": "64 * 2^40",
+      "selectedPerL": 9
+    },
+    {
+      "m": "2^60",
+      "h": "64 * 2^60",
+      "selectedPerL": 18
+    },
+    {
+      "m": "2^100",
+      "h": "64 * 2^100",
+      "selectedPerL": 36
+    },
+    {
+      "m": "2^200",
+      "h": "64 * 2^200",
+      "selectedPerL": 84
+    }
+  ]
+}
