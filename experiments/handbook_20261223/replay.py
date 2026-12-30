@@ -229,7 +229,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "inner_chords_and_colors_for_rational_steps",
          "avoiding_crowded_values_in_local_boxes",
          "ordered_walks_tangent_exceptions_and_dual_curves",
-         "inverting_walks_and_counting_matrix_layers")
+         "inverting_walks_and_counting_matrix_layers",
+         "sampling_paths_and_bracketing_crossings_on_contact_sheets")
 
 
 def main():

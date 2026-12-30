@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	35383055494db555f66e47be2704d495fed8c39350e40fe4500d34166e94d136	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	ab426dc6c854416533b0c3804a11d792741e4661fe1a909291c2deb27e108095	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1213,6 +1213,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	35
 2188	笔记	notes/2188_a_separate_algebraic_curve_for_each_fitted_line.md	每条行的候选直线可以落在各自的代数曲线上	1818,1929,2185,2187,2184,1894	-	b733a1dad52aa86dd592c3db1a98625044861b7815ff3d45383e5ee28db80599	-	-
 2189	笔记	notes/2189_splitting_vertices_at_exceptional_scales_for_invertible_maps.md	沿路反向换元，每个顶点只在少数误差区间处分开	2183,2164	-	3d78990c8e40ec85600ff8d96f0f0d6b1b1c15a7e7ae939d2249cc6f53ec6a45	-	-
 2190	笔记	notes/2190_sharp_layered_matchings_for_affine_and_projective_changes.md	达到系数位长的间隔下，定维可逆仿射和射影配对都有一次对数紧阶	1885,2164,2165,2189	-	67a6271926f6bcf5967c62f9a3b8c0751c7e111c81dd4f43e8205978933e5f77	-	-
+2191	笔记	notes/2191_eight_starts_covering_opposite_continuations_of_three_step_walks.md	三步路的末端各有一个区间，怎样让八个起点同时照顾很多棵树	1916	-	098d1647d3b84367fce155254f843b3fb172f618b84a5051b05954446da3b2fd	-	-
+2192	笔记	notes/2192_recovering_the_root_by_bracketing_two_crossings.md	在不知道内部坐标的情况下沿树反求交点	2184,2191,2137	-	4046834f780eeb722f0c987e981a774efb9140f04c304f9ed5f0e20f50111544	-	-
+2193	笔记	notes/2193_an_algebraic_sheet_with_bounded_slope_extended_to_the_whole_plane.md	曲面在一点能作斜率有界的图，就能选一份整个平面上的短式	2137,2184,2185	-	61f80413583b32e10d31b59d09afd2113bcd43edd2873fc98929b8e1d1b037d6	-	-
+2194	笔记	notes/2194_reading_from_a_subpower_table_above_the_least_late_height.md	读到后段最窄高度就够了，误差还可以再放大	1884,1900,1933,1935,2184,2190,1901,1854,1895,1897	-	95421005dcbca81ec7f35c6d3980d8b3da3728b79e0b0e00e6e3370fe378add7	-	-
+2195	笔记	notes/2195_excluding_algebraic_surfaces_in_the_three_free_flag_coordinates.md	把根的两个坐标也放进方程，早段的旗仍须避开曲面	1901,1916,1936,2192,2193,2194	-	1553f8252755e0acd5d4a1b0d69fd15ed113356a45fb0de7883da9c0792df36d	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1638,4 +1643,5 @@ inner_chords_and_colors_for_rational_steps.py	复算	experiments/handbook_202612
 avoiding_crowded_values_in_local_boxes.py	复算	experiments/handbook_20261223/avoiding_crowded_values_in_local_boxes.py	2181–2182 过密细区间、少量颜色同时避开禁表与水平格的原像	2181,2182	-	77df1438ddda6c3da0bb0523294624797bf14a1e9837867398ed6aed6840596b	experiments/handbook_20261223/全量复算.txt#L1842-L1845	a2ba4d58f6cba22ccc04532b6ad2abe7c83353705c0406274728068e3d9d2273
 ordered_walks_tangent_exceptions_and_dual_curves.py	复算	experiments/handbook_20261223/ordered_walks_tangent_exceptions_and_dual_curves.py	2183–2188 递增路、切向例外、常值转移与对偶曲线	2183,2184,2185,2186,2187,2188	-	b59c0bd4d7f9914e494dd4ad0e1e505ea6e082fa43243c362b2302e096d59aab	experiments/handbook_20261223/全量复算.txt#L1847-L1850	6f366f84c23cc3a8065dec57d0bd927d9b432355b5df1f1c289336918be45f10
 inverting_walks_and_counting_matrix_layers.py	复算	experiments/handbook_20261223/inverting_walks_and_counting_matrix_layers.py	2189–2190 非交换换元、按误差区间拆点和位串配对	2189,2190	-	33503fa904a6ed6ce670174df4eae86b81918a140d8a53dc1470347dbc7a36fe	experiments/handbook_20261223/全量复算.txt#L1852-L1855	2de0ef8d4de6f05477b1b73cb49f6701fdda376320639d1d5e697112d47ad702
+sampling_paths_and_bracketing_crossings_on_contact_sheets.py	复算	experiments/handbook_20261223/sampling_paths_and_bracketing_crossings_on_contact_sheets.py	2191–2195 三步区间抽样、双侧反求交点和接触曲面的两个坐标图	2191,2192,2193,2194,2195	-	88a9914a56a95c32e347e166928fa75f4a1498dda58818f0ddb0a4ca7842b055	experiments/handbook_20261223/全量复算.txt#L1857-L1861	ac445c6111c4dac3e2903ce632a5fddc2bcc398cc5df7aee80b7349db0ce883b
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
