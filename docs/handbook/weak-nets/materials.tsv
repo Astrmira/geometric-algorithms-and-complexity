@@ -1,6 +1,6 @@
 id	kind	path	title	refs	inputs	sha256	log	stdout_sha256
 index/weak-nets	目录	notes/index/weak-nets.md	平面弱网与高维传递	-	-	d8e27b8d1a0c5df02bfc2d3945e5ee4b6034b15a86cad60c6fa9dcef011d19ba	-	-
-index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	88b8b2f3fa10225e3f40d94b8ac8803b4d6f1ec3fcad07658bd4eb3bb8fd9001	-	-
+index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	2c7dbefe2ee8c30371ccdb0f9ac2391a42c54a22f4e54c8f9e97351b397b7ba5	-	-
 263	笔记	notes/263_planar_weak_nets_by_separated_bending.md	平面一般凸集弱网的方向分离下界	-	-	2b6d4d4a9f26076b035d1b3de4b65a6aa6a76c2c23474b06d9be42b923a8f472	-	-
 264	笔记	notes/264_dyadic_directions_in_a_planar_weak_net.md	平面弱网下界再提高一个双对数因子	263,265	-	94da814b84f5b40c916d5b7ea88d971f9925a518e51a47a2549b92f1e7f41174	-	-
 265	笔记	notes/265_projecting_flat_queries_and_quadratic_moments.md	低维查询的同时投影与一般凸集弱网的维数界	264,263	-	16c340f6f9a44fd4a158c89bbaf7dd029ee856c14dc768d42a3cdb9371a11c2e	-	-
@@ -1170,6 +1170,11 @@ index/depth	目录	notes/index/depth.md	弱网的深度判据与改进界	-	-	88
 2145	笔记	notes/2145_the_first_nonaffine_column_of_each_row.md	每条行只在第一次偏离一次函数前受约束	1530,2143,2144,2146	-	8e47c5a4e676d3d8648923f04a8125299e151d4227150547e87128411670b052	-	-
 2146	笔记	notes/2146_overlapping_rows_with_no_assumptions_after_the_first_bend.md	只读到首次弯曲，稀疏的各层和重叠的行也可一起计	1530,2145,2144	-	4afdf4930c543d60dbde0f08d90853a5561b8587e628cacfd2bab6a09edcf399	-	-
 2147	笔记	notes/2147_a_quadratic_logarithmic_list_for_parallel_redrawings.md	任意间距的常见方向只需二次对数个方向来确定	1824,1979,2080,2143	-	65ff721eb2446ef14f58dd07bf0d877b460a26bdb772b695ba779facf92dfe2e	-	-
+2148	笔记	notes/2148_sampled_log_volume_for_two_nearly_equal_rows.md	两点的旧读数只有近似相等时，抽样后的行列式差	2142	-	608b93fd8f1c4196955e5281c029d8c9d948aa3bbbe0d302823d23548a1bab84	-	-
+2149	笔记	notes/2149_first_separation_at_exponentially_small_gaps.md	分开处的差也可以指数小，匹配总数仍只付一次对数乘局部秩	1911,1914,2143,2148	-	201468727efa67ffc21d65b335d06498f169c9436329d58ad1e2c155f87f89d5	-	-
+2150	笔记	notes/2150_forcing_approximate_directions_from_a_few_batches.md	同时管住任意多批近似平行条件，只需对数平方批	2147,2149	-	e0026b12f7a96c3266b48e52d04d07e6f5529717b61c33f793aa306b7af3b5e3	-	-
+2151	笔记	notes/2151_a_common_projector_recovers_the_remaining_slopes.md	从选中的斜率中再挑一个共同子表，用有理式恢复其余斜率	2150	-	abf492059da12f75dcf17d265b28196bfcf4e82d3515549eb7162cfc0abf9a5d	-	-
+2152	笔记	notes/2152_the_parameter_cost_of_batched_slope_readings.md	逐批另给参数时，压低上端点所需的读取量	1892,2141,2150,2151,1882	-	6ccb63b50ecaced1fc4711197e3965be08d2894d161d21fecd04de973c9bccfa	-	-
 06-algebraic-inputs	正文	paper/geometric-transversals/chapters/06-algebraic-inputs.tex	Projection onto integer rows	-	-	05899e4d622c101ab0fb5ffb7fe69b6c7139fbc57ed6433da521492f382db5da	-	-
 06-angular-sample	正文	paper/geometric-transversals/chapters/06-angular-sample.tex	One preliminary choice for all bin populations	06-sample-transfer,06-secant-bound	-	5e664c80e7467243d297e4f247631f60ef9d71c22575507c9529f730d717ff49	-	-
 06-balance	正文	paper/geometric-transversals/chapters/06-balance.tex	Choosing the strip width from the number of sites per bin	06-angular-sample,06-row-intervals,06-seven-points	-	844451c0ccd7c9b14a9f658c0e001263591d26bc572180c6ce6a3659d837e04c	-	-
@@ -1585,4 +1590,5 @@ terminal_parameters_and_three_private_entries.py	复算	experiments/handbook_202
 overlapping_covectors_and_halving_on_a_path.py	复算	experiments/handbook_20261223/overlapping_covectors_and_halving_on_a_path.py	2130–2135 两级分格计数、纯目标方向、带符号子式传递及每步减半	2130,2131,2132,2133,2134,2135	-	65709b45e9adfd333ead3f327a4014418ee749bd9904fe75838ad5fa88e32e92	experiments/handbook_20261223/全量复算.txt#L1792-L1796	d9a5e6c99e9677d91cf5b98bff019704a527165c5656c4a8eca85c0bce6c5766
 penalty_roots_and_projective_returns.py	复算	experiments/handbook_20261223/penalty_roots_and_projective_returns.py	2136–2141 罚函数最低项、重根的迹、随机树、分式回路与顶点覆盖	2136,2137,2138,2139,2140,2141	-	64996791b9a3346fc3eaae4215e00ac9972e5e678174e1eaa243b88a6ad63e53	experiments/handbook_20261223/全量复算.txt#L1798-L1803	696d42635308ac96e0484cc3d0c9aa4d8c70123971667f42a69a61d2cd13a980
 sampled_ranks_first_bends_and_parallel_redrawings.py	复算	experiments/handbook_20261223/sampled_ranks_first_bends_and_parallel_redrawings.py	2142–2147 抽样秩与配对、分列代入、斜率恢复、重叠行及方向场	2142,2143,2144,2145,2146,2147	-	3369a9c795f39f9921724a589ee3f8ea7ab254815451496f1a05dd47d6065353	experiments/handbook_20261223/全量复算.txt#L1805-L1811	4ee396d9bfbd1ee72800cd04a8f1ef0be9bd63ab9b288593f0b4f60c601d2dc6
+sampled_log_volume_and_direction_recovery.py	复算	experiments/handbook_20261223/sampled_log_volume_and_direction_recovery.py	2148–2152 含重数的双样本行列式、逐轮换表项、微扰斜率投影与带权副本删除	2148,2149,2150,2151,2152	-	251c003e22e02ee8d69c95ca4604d54b16aa9b8fa28c5258bb4c711193364367	experiments/handbook_20261223/全量复算.txt#L1813-L1817	67e332420b5e1da3132870da2443d6876820a5b9cf934f8d9dfe532ea82e2829
 verify_local_cuttings.py	共用程序	experiments/verify_local_cuttings.py	只追踪导入，不单独运行	-	-	e4d8d4089e1a44ecb13e77510765ea85b25cd7c22b6f1cf0ac593b4d5123a5e1	-	-
