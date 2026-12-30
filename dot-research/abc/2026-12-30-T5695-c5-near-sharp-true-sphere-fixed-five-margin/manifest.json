@@ -1,0 +1,48 @@
+{
+  "title": "C5 main7 fixed-hard-five genuine sphere appearance radius within 0.06 percent",
+  "dependency": {
+    "packet": "abc-c5-main7-true-sphere-chord-radius",
+    "manifestSHA256": "a2a9e4b5178e1143d62be37393ba4e39d99427d5d9781739e115141add6601fd",
+    "files": [
+      "core.json",
+      "t00.json",
+      "t01.json",
+      "t02.json",
+      "t03.json",
+      "t04.json",
+      "t05.json",
+      "t06.json",
+      "t07.json",
+      "t08.json",
+      "t09.json"
+    ]
+  },
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 6156,
+      "sha256": "9d9b56e9101a172edb250d202136634425512a0fbcd65ceaf884c9048bdc2925"
+    },
+    {
+      "name": "input.json",
+      "bytes": 2977,
+      "sha256": "b6d4deaf03a638e4ad365479c3adaee76783915bb47c369c3dca47f2429f6815"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 6871,
+      "sha256": "19fdce844b097b3e4133d74848d97a95aa05f251c28fe1be00efebba0fda85d4"
+    },
+    {
+      "name": "replay.txt",
+      "bytes": 2823,
+      "sha256": "cc0a6557b3c828b3f5a2cb003bc700713854e5487b429d17105d2bbd963616b3"
+    },
+    {
+      "name": "replay-2.txt",
+      "bytes": 2823,
+      "sha256": "cc0a6557b3c828b3f5a2cb003bc700713854e5487b429d17105d2bbd963616b3"
+    }
+  ],
+  "replay": "python3 verify.py <prior-chord-radius-directory>"
+}
