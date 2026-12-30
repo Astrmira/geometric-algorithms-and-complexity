@@ -1,0 +1,28 @@
+% 绘制 F 的二阶主项除以正系数后的抛物线。截取靠近零的部分，底行列出六个判断。
+\plate{fig:cluster-intervals}{%
+\begin{tikzpicture}[x=9.8mm,y=8.2mm,line cap=round]
+ \foreach \k/\z/\d/\name in {0/2/.5/i,1/2.5/1/j}{
+   \begin{scope}[xshift=\k*68mm]
+     \node[font=\small] at (2.5,1.7) {Cluster $\name$\qquad $z_{\name}=\z,\ d_{\name}=\d$};
+     \draw[Graphite,-{Stealth[length=1.55mm]}] (-.35,0)--(5.42,0) node[right] {$a$};
+     \begin{scope}
+       \clip (-.2,-1.26) rectangle (5.15,1.28);
+       \fill[Wash] plot[domain=1.5:{\z+\d},samples=31] (\x,{\d*\d-(\x-\z)^2})--cycle;
+       \draw[Ink,line width=.76pt] plot[domain=.3:4.5,samples=67] (\x,{\d*\d-(\x-\z)^2});
+     \end{scope}
+     \foreach \a in {0,...,5}{
+       \draw[Graphite] (\a,-.065)--(\a,.065);
+       \node[font=\small] at (\a,-2.26) {$\a$};
+       \pgfmathtruncatemacro{\keep}{abs(\a-\z)>\d}
+       \ifnum\keep=1
+          \fill[Ochre] (\a,-1.77) circle[radius=2.2pt];
+       \else
+          \draw[Graphite,densely dashed] (\a,{\d*\d-(\a-\z)^2})--(\a,-1.77);
+          \draw[fill=white,draw=Ink,line width=.64pt] (\a,-1.77) circle[radius=2.05pt];
+       \fi}
+   \end{scope}}
+\end{tikzpicture}}{%
+Read the sign of $d_v^2-(a-z_v)^2$. The positive caps omit slot $2$
+in cluster $i$ and slots $2,3$ in cluster $j$. The other nine sites
+lie in the same ball. All roots fall halfway between slots, so a small
+perturbation preserves every decision.}

@@ -1,0 +1,28 @@
+% 在坐标 U=Y-ax-b 中画出原来的直线与根号扰动后的两个分支。
+\plate{fig:bent-line}{%
+\begin{tikzpicture}[x=10mm,y=10mm,line join=round,line cap=round]
+ \foreach \i in {1,...,7}{
+    \foreach \j in {0,2,4}
+      \node[text=Rubric] at ({.55*\j},{.44*(4-\i)}) {$\i$};
+    \node at (.55,{.44*(4-\i)}) {$2$};
+    \node at (1.65,{.44*(4-\i)}) {$5$};}
+ \node[font=\small\itshape] at (1.1,1.93) {Seven words};
+ \draw[Graphite,-{Stealth[length=2mm]}] (2.8,0)--(3.79,0);
+ \begin{scope}[shift={(4.5,0)}]
+  \draw[Graphite,-{Stealth[length=1.8mm]}] (0,-1.56)--(0,1.69) node[above] {$U$};
+  \draw[Graphite,-{Stealth[length=1.8mm]}] (0,0)--(6.21,0) node[right] {$x$};
+  \draw[Hairline,densely dashed] plot[domain=0:2.4,samples=42] ({\x*\x},{-.6*\x});
+  \draw[Ochre,line width=.89pt] plot[domain=0:2.4,samples=42] ({\x*\x},{.6*\x});
+  \foreach \p in {.43,.98,1.37,2.26,3.17,4.85,5.53}{
+    \draw[Hairline,densely dashed] (\p,0)--(\p,{.6*sqrt(\p)});
+    \fill[Ink] (\p,0) circle[radius=1.44pt];
+    \fill[Ochre] (\p,{.6*sqrt(\p)}) circle[radius=1.98pt];}
+  \node[anchor=west,text=Rubric] at (.93,1.49) {$U=t\sqrt{x}$};
+  \node[anchor=west,font=\small] at (.48,-1.61) {$U=Y-ax-b$};
+ \end{scope}
+\end{tikzpicture}}{%
+In a combinatorial line, all three red positions change together.
+After projection, subtract the line $y=ax+b$ to put the seven original
+points on the horizontal axis. The perturbation takes them to the upper
+branch of $U^2=t^2x$. In the five lifted coordinates this quadratic
+equation describes a supporting hyperplane. The abscissas are illustrative.}

@@ -1,10 +1,11 @@
 For a finite family of axis-parallel rectangles in the plane let $\nu$ be its maximum number of pairwise disjoint members. Let $\tau$ be the minimum number of points in the plane meeting every rectangle. Its fractional version $\tau^*$ asks for minimum total nonnegative point weight, with each rectangle receiving at least one unit.
 
-\claim{\textbf{Theorem.} For every finite family of nonempty axis-parallel rectangles,
+\namedtheorem{}{Fractional and integral piercing of rectangles}
+For every finite family of nonempty axis-parallel rectangles,
 \[
                  \tau^*\le8965\,\nu,\qquad \tau\le74\,\tau^* .
 \]
-In particular $\tau\le663410\,\nu$. For any finitely supported probability measure $\mu$ on the plane and $0<\eps\le1$, at most $74/\eps$ points meet every axis-parallel rectangle of mass at least $\eps$.}
+In particular $\tau\le663410\,\nu$. For any finitely supported probability measure $\mu$ on the plane and $0<\eps\le1$, at most $74/\eps$ points meet every axis-parallel rectangle of mass at least $\eps$.
 
 \heading{Proof outline}
 We first bound fractional piercing weight in terms of the packing number. A single random parameter couples both directions across all scales. We use open intervals to control interactions between signs and charge adjacent scales directly. Four successive cuts bound the mass of a random box. We then round the fractional solution by recursing on its remaining weight.
@@ -155,6 +156,9 @@ For any finitely supported probability measure $\lambda$ in the plane, let $B$ b
 \]
 To break ties attach two independent continuous uniform coordinates to each draw, one for each axis. Work on the enlarged probability space. Among the four draws take the leftmost, discard the mass strictly to its left, and remove this draw. Among the remaining three take the rightmost, discarding the mass to its right from the current measure. Then use the bottommost of the remaining two, and the last point for the upper cut. The final region projects into $B$.
 
+\input{chapters/figure-trimming}
+
+
 With $j$ draws left, their ranks in the current normalized measure are independent uniforms in the chosen order. Keeping the region from the minimum onward retains a fraction $Z_j$ of density $jz^{j-1}$ on $[0,1]$. Given the first point and its index, the other draws are independent from the normalized remaining measure. This follows by conditioning them separately to lie after that point. Reverse the order to take a maximum. The conditional law of the retained fraction is independent of the history. By induction,
 \[
   \Pr\left(\prod_{i=1}^{j} Z_i\ge\theta\right)
@@ -216,5 +220,6 @@ many hulls without first listing every hull.
 \input{chapters/06-charts}
 \input{chapters/06-incidence}
 \input{chapters/06-curved-supports}
+\input{chapters/06-ruled-degree}
 \input{chapters/06-spatial-inverse}
 \input{chapters/06-zero-rectangles}

@@ -1,0 +1,29 @@
+% 八片叶，七个内点。红色的分岔发生在第二层，每片红叶各标出第一、第三个点。
+\plate{fig:first-split}{%
+\begin{tikzpicture}[x=13mm,y=9.85mm,line cap=round,line join=round]
+ \foreach \i in {0,...,7}{
+   \coordinate (v\i) at (\i,0);
+   \draw[Hairline] (v\i)--({2*floor(\i/2)+.5},1);}
+ \foreach \i in {0,1,2,3}
+   \draw[Hairline] ({2*\i+.5},1)--({4*floor(\i/2)+1.5},2);
+ \draw[Graphite,line width=.6pt] (1.5,2)--(3.5,3)--(5.5,2);
+ \draw[Ochre,line width=1.17pt] (0,0)--(.5,1)--(1.5,2)--(2.5,1)--(3,0);
+ \foreach \i/\j in {3.5/3,5.5/2,.5/1,2.5/1,4.5/1,6.5/1}
+    \fill[Ink] (\i,\j) circle[radius=1.55pt];
+ \fill[Ochre] (1.5,2) circle[radius=2.48pt];
+ \node[anchor=south east,font=\small,text=Rubric] at (1.53,2.08) {First split};
+ \foreach \j/\pair in {2.5/{2,3},1.5/{1,3},.5/{1,2}}
+    \node[anchor=west] at (7.34,\j) {$(\pair)$};
+ \node[anchor=west,font=\small\itshape] at (7.34,3.12) {Pair at split};
+ \foreach \i/\word in {0/000,1/001,2/010,3/011,4/100,5/101,6/110,7/111}{
+   \node[font=\small] at (\i,-.28) {$\word$};
+   \foreach \k in {-.21,0,.21}
+     \draw[fill=white,draw=Graphite] ({\i+\k},-.7) circle[radius=1.6pt];}
+ \foreach \i in {0,3}{
+   \foreach \k in {-.21,.21}
+     \fill[Ochre] ({\i+\k},-.7) circle[radius=2.28pt];}
+\end{tikzpicture}}{%
+Read the tree with $k=3$ and two children per node. The leaves $000$ and
+$011$ agree at the first digit and split at the second, labeled $(1,3)$.
+The first and third sites at each leaf give the four red vertices of
+one prescribed tetrahedron. An independent set must omit at least one.}

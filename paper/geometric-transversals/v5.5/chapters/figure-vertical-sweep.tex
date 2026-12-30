@@ -1,0 +1,29 @@
+% 在各列内按 y 降序读取。图上方两点位于起始线之前。
+\plate{fig:vertical-sweep}{%
+\begin{tikzpicture}[x=12mm,y=3.55mm,line cap=round]
+ \fill[Wash] (.6,4.7)--(.6,10)--(3.25,10)--cycle;
+ \foreach \i in {1,...,4}{
+   \draw[Hairline] (\i,.3)--(\i,12.6);
+   \node[anchor=north,font=\small] at (\i,.25) {$\i$};}
+ \draw[Graphite,densely dashed] (.4,10)--(4.48,10)
+     node[anchor=west,font=\small] {$y=10$};
+ \draw[Graphite,-{Stealth[length=2mm]}] (.34,9.65)--(.34,5.4);
+ \draw[Ochre,line width=.73pt] (.6,4.7)--(4.35,12.2);
+ \foreach \i/\j in {1/12.1,2/11.3}
+   \draw[Ink,fill=white] (\i,\j) circle[radius=1.65pt];
+ \foreach \i/\j in {1/4,1/2.1,1/.7,2/7,2/4.9,2/2.4,3/8.7,3/6,3/3.6,3/1.25,4/9.2,4/7.15,4/5.8,4/3.2,4/.9}
+   \fill[Ink] (\i,\j) circle[radius=1.55pt];
+ \foreach \i/\j in {1/9,1/6.6,2/8.45}
+   \fill[Ochre] (\i,\j) circle[radius=2.33pt];
+ \node[anchor=west] at (6.1,6.15) {%
+   \begin{tabular}{@{}lcccc@{}}
+    Column $x$&$1$&$2$&$3$&$4$\\\midrule
+    Cutoff $q(x)$&$5.5$&$7.5$&$9.5$&$11.5$\\
+    Hits&{\color{Rubric}$2$}&{\color{Rubric}$1$}&$0$&$0$
+   \end{tabular}};
+\end{tikzpicture}}{%
+Start the sweep at $y=10$ and retain points with $y>2x+3.5$.
+The open circles have already gone by. Below the start, stop each
+column at its first failure. When $k=2$ the three hits lie in the
+band $[k,2k)$, so four positions per column would suffice even
+without knowing the slope.}

@@ -1,0 +1,49 @@
+\lead{Depth and the cost of a row}
+For a labelled planar sample $P$ let $\tau(P,k)$ be the minimum
+number of points meeting the hulls of all its $k$-subsets.
+For a row $T$ of labels, let $d_T(z)$ be the least number of its
+entries in a closed halfplane containing $z$. By strict separation
+this is the least number of entries whose deletion leaves a hull
+missing $z$. Figure~\ref{fig:depth-delete} compares two hits of one hull.
+
+\input{chapters/figure-depth}
+
+The following packing counts what each piercing point can remove. Put
+\[
+ D(P,k)=\max\left\{\sum_{|T|=k}\lambda_T:
+  \lambda_T\ge0,\quad\sum_{|T|=k}\lambda_T d_T(z)\le k
+                       \ \text{for every }z\in\R^2\right\}.
+\]
+A row counts its multiplicities. The constraints can be tested at
+sites and intersections of two nonparallel lines through pairs of
+sites. Indeed $\{z:d_T(z)\ge b\}$ for $b\ge1$ is the intersection
+of the hulls after at most $b-1$ deletions. At a $z$ with some positive depth impose
+all its positive depths as lower bounds. An extreme point of this
+nonempty compact intersection is a site or one of the stated
+intersections. Every depth there is at least as large. This also
+works for any subfamily or restriction of the rows.
+
+\begin{proposition}[Packing by halfplane depth]\label{prop:depth-packing}
+For $1\le k\le |P|$, writing $D=D(P,k)$, we have
+\[
+           D/2\le\tau(P,\ceil{k/2}),\qquad
+           \tau(P,k)\ll D\log^3(2D).
+\]
+\end{proposition}
+\begin{proof}
+For each piercing point make a minimum deletion in each row.
+If all half-row hulls are hit, the union of the deletions must
+leave fewer than $\ceil{k/2}$ entries. Sum with the row weights.
+
+For the converse, finite duality gives a probability $\mu$ with
+$\int d_T/k\,d\mu\ge1/D$ on every row. Put $s=\ceil{\log_2(2D)}$.
+The part below $2^{-s}$ contributes at most $1/(2D)$. Some dyadic
+bin gives $\mu\{d_T\ge k2^{-j}\}\ge2^j/(4D(s+1))$ for $0\le j\le s$.
+A strong halfplane $2^{-j}$-net on $T$ has $O(2^j(j+1))$ entries
+and its hull contains this depth region by separation.
+Triangulation, allowing degeneracies, gives a triangle in the row
+hull with $\mu$-mass $\gtrsim1/(D\log^2(2D))$. One strong triangle
+net for $\mu$ suffices. Both strong nets use bounded VC dimension.
+The upper bound also holds when both the packing and the piercing
+problem are restricted to the same nonempty family of $k$-rows.
+\end{proof}

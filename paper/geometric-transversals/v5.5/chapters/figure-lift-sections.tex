@@ -1,0 +1,31 @@
+% 左图取通过球心和 x 轴的平面，右图固定 x=c_x，取球面下半支与抛物柱比较。
+\plate{fig:lift-sections}{%
+\begin{tikzpicture}[line join=round,line cap=round]
+ \begin{scope}[x=24mm,y=24mm]
+    \draw[Graphite,-{Stealth[length=1.76mm]}] (-1.02,0)--(1.19,0) node[below] {$x$};
+    \draw[fill=Wash,draw=Ink,line width=.65pt] (0,.75259966) circle[radius=.75259966];
+    \draw[Ochre,line width=.9pt] (0,0)--(0,.75259966) node[midway,right] {$r$};
+    \draw[Graphite] (.12,0)--(.12,.12)--(0,.12);
+    \fill[Ink] (0,.75259966) circle[radius=1.75pt] node[above] {$c$};
+    \fill[Ochre] (0,0) circle[radius=2.11pt] node[below] {$(c_x,0,0)$};
+ \end{scope}
+ \begin{scope}[shift={(83mm,0mm)},x=53mm,y=85mm]
+    \fill[Wash] (-.45,.4)--(-.45,{.75-sqrt(145/256-(.45+.0625)^2)})
+       plot[domain=-.45:.65,samples=84] (\x,{.75-sqrt(145/256-(\x-.0625)^2)})
+       --(.65,.4)--cycle;
+    \draw[Hairline,-{Stealth[length=1.6mm]}] (-.5,0)--(.73,0) node[below,text=Ink] {$\eta$};
+    \draw[Hairline,-{Stealth[length=1.6mm]}] (0,-.04)--(0,.425) node[above,text=Ink] {$\zeta$};
+    \draw[Ink,line width=.68pt] plot[domain=-.45:.65,samples=84]
+       (\x,{.75-sqrt(145/256-(\x-.0625)^2)});
+    \draw[Ochre,line width=.95pt] plot[domain=-.45:.65,samples=64] (\x,{.5*\x*\x});
+    \draw[Ink,fill=white,line width=.83pt] (-.25,.03125) circle[radius=2.1pt] node[below=6pt] {$-1/4$};
+    \fill[Ochre] (.25,.03125) circle[radius=2.3pt] node[below=6pt] {$1/4$};
+    \node at (.28,.326) {Inside};
+    \node[text=Rubric] at (-.255,.313) {$2\zeta=\eta^2$};
+ \end{scope}
+\end{tikzpicture}}{%
+Two sections of one ball, with $\tau=1/2$, $\lambda=1/4$ and $a=v=1$.
+The plane through $c$ and the $x$-axis shows the tangency. In the
+transverse plane $x=c_x$, two sites on the parabolic cylinder have
+the same height $1/32$. At $\eta=-1/4$ the site is outside, at
+$\eta=1/4$ it is inside. The linear term $-2c_y\eta$ breaks the tie.}

@@ -1,0 +1,29 @@
+% 同一个标记作用于三条严格凹链。每幅图单独给出达到最小值的闭半平面。
+\plate{fig:chain-depth}{%
+\begin{tikzpicture}[x=8.8mm,y=8.8mm,line join=round,line cap=round]
+ \foreach \i/\c/\s/\d in {0/0/0/2,1/.75/-.5/1,2/-1.5/0/0}{
+   \begin{scope}[xshift=\i*50mm]
+    \ifnum\i=2
+       \fill[Wash] (-2.27,0) rectangle (2.27,1.99);
+    \else
+       \fill[Wash] (-2.27,{-2.27*\s})--(2.27,{2.27*\s})--(2.27,-2.75)--(-2.27,-2.75)--cycle;
+    \fi
+    \draw[Graphite,densely dashed] (-2.27,{-2.27*\s})--(2.27,{2.27*\s});
+    \draw[Hairline] (-2,{\c-1})--(2,{\c-1});
+    \draw[Ink,line width=.67pt] (-2,{\c-1})--(-1,{\c+.5})--(0,{\c+1})--(1,{\c+.5})--(2,{\c-1});
+    \ifnum\i=0
+       \draw[Rubric,line width=.55pt] (-2,-1)--(1,.5) (-1,.5)--(2,-1);
+    \fi
+    \foreach \x in {-2,-1,0,1,2}
+        \fill[Ink] (\x,{\c+1-.5*\x*\x}) circle[radius=1.75pt];
+    \draw[fill=white,draw=Ochre,line width=.87pt] (0,0) circle[radius=2.54pt]
+        node[above right=1.2pt] {$z$};
+    \node at (0,-3.14) {$d_T(z)={\color{Rubric}\d}$};
+   \end{scope}}
+\end{tikzpicture}}{%
+One mark, three charges. Take $z=0$ and the five integer abscissas
+from $-2$ to $2$ on $y=1-x^2/2+c$, with $c=0,3/4,-3/2$.
+In the first row the two disjoint pairs joined in red both span $z$.
+In the second row the hull contains $z$ but one deletion suffices.
+In the third it already misses $z$. The shaded halfplanes attain
+the three minima. The total depth at this mark is $2+1+0=3$.}

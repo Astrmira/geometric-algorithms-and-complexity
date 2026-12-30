@@ -1,0 +1,124 @@
+% 封面和部首页保留原来的大字形，长篇正文和数学记号共用 STIX Two。
+\usepackage{fontspec}
+\usepackage[math-style=TeX,bold-style=TeX]{unicode-math}
+\setmainfont{STIXTwoText-Regular.otf}[
+  Path=fonts/,BoldFont=STIXTwoText-SemiBold.otf,
+  ItalicFont=STIXTwoText-Italic.otf,BoldItalicFont=STIXTwoText-SemiBoldItalic.otf,
+  Ligatures=TeX]
+\setmathfont{STIXTwoMath-Regular.otf}[Path=fonts/,Scale=.975]
+\newfontfamily\BookTitle{LinLibertine_R.otf}[BoldFont=LinLibertine_RB.otf,
+  ItalicFont=LinLibertine_RI.otf,BoldItalicFont=LinLibertine_RBI.otf]
+\setsansfont{LinBiolinum_R.otf}[BoldFont=LinBiolinum_RB.otf,ItalicFont=LinBiolinum_RI.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.87]
+\definecolor{Ink}{HTML}{1B1714}
+\definecolor{Ochre}{HTML}{B2371C}
+\definecolor{Rubric}{HTML}{902B18}
+\definecolor{Graphite}{HTML}{48392C}
+\definecolor{Hairline}{HTML}{CDBFAE}
+\definecolor{Wash}{HTML}{FAF2E8}
+% 保留旧版图形命令的接口。
+\colorlet{Sea}{Rubric}
+\colorlet{Line}{Hairline}
+\colorlet{Slate}{Graphite}
+\colorlet{Ice}{Wash}
+\AtBeginDocument{\color{Ink}}
+\newcommand{\rubric}[1]{{\normalfont\scshape\addfontfeatures{LetterSpace=4}\color{Rubric}#1}}
+\newcommand{\smallcaps}[1]{{\normalfont\scshape\addfontfeatures{LetterSpace=3}#1}}
+\newcommand{\readhead}[1]{{\normalfont\bfseries\itshape #1}}
+\newcommand{\shortline}{\textcolor{Ochre}{\rule[.28em]{1.55em}{.62pt}}}
+
+% 定理单列题名，引理和推论采用随文题名。长陈述可分段、跨页。
+% 书签只标示定理开头，定理陈述及其证明仍可自然跨页。
+% 签名和数字作为普通文本留在 PDF 中，便于查找与引用。
+\newcommand{\GTrim}{%
+  \begin{tikzpicture}[x=1pt,y=1pt,baseline=-9pt]
+    \path[fill=Rubric] (0,0) -- (13.5,0) -- (13.5,-29)
+      -- (6.75,-24.8) -- (0,-29) -- cycle;
+    \path[fill=Ochre] (0,0) -- (2.1,0) -- (2.1,-27.69) -- (0,-29) -- cycle;
+  \end{tikzpicture}}
+\newcounter{GTentry}
+\makeatletter
+% 在当前章节下建立原生 PDF 书签，沿用定理的实际编号与英文题名。
+\newcommand{\GToutline}[3]{%
+  \stepcounter{GTentry}%
+  \begingroup
+  \def\Hy@bookmarksdepth{4}%
+  \@ifempty{#2}{\belowpdfbookmark{#1 \textendash\space #3}{GTentry.\arabic{GTentry}}}%
+               {\belowpdfbookmark{#1 #2 \textendash\space #3}{GTentry.\arabic{GTentry}}}%
+  \endgroup}
+\newcommand{\GTbookmark}[3]{%
+  \begingroup
+  \edef\GTline{\the\linewidth}\@parboxrestore\linewidth=\GTline\relax\@inlabelfalse\@newlistfalse\normalfont\everypar{}\parskip=0pt\parindent=0pt
+  \hbox to \linewidth{%
+    \GToutline{#1}{#2}{#3}\GTrim\hskip 9pt%
+    \vtop{%
+      \hsize=\dimexpr\linewidth-22.5pt\relax
+      \linewidth=\hsize
+      \hbox to \hsize{%
+        \normalfont\fontsize{10.6}{12.8}\selectfont\color{Rubric}%
+        {\scshape\addfontfeatures{LetterSpace=5.5}\MakeLowercase{#1}}%
+        \@ifnotempty{#2}{\hskip 6pt{\bfseries\fontsize{12.1}{13}\selectfont #2}}%
+        \hskip 9pt\leaders\hbox{\textcolor{Hairline}{\rule[.33em]{1pt}{.52pt}}}\hfill\kern0pt}%
+      \@ifnotempty{#3}{%
+        \vskip 2.3pt%
+        \normalfont\bfseries\fontsize{13.1}{15.7}\selectfont\color{Ink}%
+        \raggedright\noindent #3\strut\par}%
+      \vskip 3.3pt}%
+    \hss}%
+  \endgroup}
+% 在定理题头真正排入段落后记录交叉引用。前一页页末不能取得新定理的页码。
+\AtBeginDocument{%
+  \let\GToriginalhead\deferred@thm@head
+  \def\deferred@thm@head#1{\GToriginalhead{#1}\leavevmode\ignorespaces}}
+\makeatother
+\newtheoremstyle{major}{12pt plus 2pt minus 1pt}{5pt plus 1pt}{\normalfont}{}%
+  {\normalfont}{}{\newline}{\GTbookmark{#1}{#2}{#3}}
+\newtheoremstyle{minor}{6pt plus 2pt minus 1pt}{3pt plus 1pt}{\normalfont}{}%
+ {\normalfont}{.}{.58em}%
+ {\thmname{\smallcaps{#1}}\thmnumber{{\color{Rubric}\enspace #2}}%
+  \thmnote{\enspace{\normalfont\itshape #3}}}
+\theoremstyle{major}
+\newtheorem{theorem}{Theorem}[chapter]
+% 既有题名保持不变。尚无题名的旧定理按稳定标签取名，不依赖章内数字。
+\makeatletter
+\newcommand{\GTregister}[2]{\expandafter\def\csname GTtitle@#1\endcsname{#2}}
+\input{theorem-titles}
+\let\GTtheorem\theorem
+\def\theorem{\@ifnextchar\label{\GTwithlabel}{\GTtheorem}}
+\def\GTwithlabel\label#1{%
+  \ifcsname GTtitle@#1\endcsname
+    \def\GTbegin{\GTtheorem[\csname GTtitle@#1\endcsname]}%
+  \else
+    \let\GTbegin\GTtheorem
+  \fi
+  \GTbegin\label{#1}}
+\makeatother
+\theoremstyle{minor}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\renewcommand{\qedsymbol}{\textcolor{Rubric}{\rule{.48em}{.48em}}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}\normalfont\topsep4pt plus 1pt\relax
+  \trivlist\item[\hskip\labelsep\itshape #1\@addpunct{.}]\ignorespaces
+}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+\newcommand{\heading}[1]{\par\addvspace{8pt plus 1pt}%
+  {\normalfont\fontsize{12.2}{14.5}\selectfont\bfseries #1\par}%
+  \nobreak\vspace{-1pt}}
+\newcommand{\lead}[1]{\leavevmode\phantomsection\readhead{#1.}\enspace}
+\newcommand{\claim}[1]{\par\addvspace{6pt}%
+  \begingroup\setlength{\leftskip}{1.2em}\setlength{\rightskip}{.5em}%
+  \noindent\llap{\textcolor{Ochre}{\rule[.3em]{.76em}{.78pt}}\hspace{.44em}}%
+  \normalfont #1\par\endgroup\addvspace{5pt}}
+\newcommand{\term}[1]{\textit{#1}}
+\newcommand{\plate}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}%
+  \refstepcounter{figure}\label{#1}%
+  \centering #2\par\smallskip
+  \raggedright\small\hyperref[route:#1]{\rubric{Figure}\hspace{.4em}\textcolor{Rubric}{\thefigure}}%
+  \enspace #3\par\end{minipage}\par\medskip}
+\tikzset{pt/.style={circle,fill=Ink,inner sep=1.9pt},arc/.style={-{Stealth[length=2mm]},semithick,draw=Ochre},group/.style={draw=Hairline,fill=Wash},lab/.style={font=\normalfont\small,text=Ink}}

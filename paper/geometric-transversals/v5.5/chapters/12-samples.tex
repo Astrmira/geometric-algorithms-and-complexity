@@ -233,10 +233,7 @@ Given a proposed selection $S$ of labels, mark blocks on the full grid. In each 
 
 At a transition from level $i$ to level $i+1$, the two inputs $(2u+e,v)$ and two outputs $(u,2v+f)$, $e,f\in\{0,1\}$, have one marked block on each side. Join those two blocks. The result is $Q/2$ paths. Along each path horizontal intervals grow and vertical intervals shrink by inclusion. The first column and last row determine a cell belonging to exactly the blocks of this path, one per level. Its center avoids $S$. These cell centers partition the unselected labels by incidence.
 
-\begin{center}
-\includegraphics[width=.86\linewidth]{dyadic-cells.pdf}
-\end{center}
-{\small\color{Slate}For $Q=4$, select $A,D$ (orange). The two black dots denote the same two cell centers at all three levels. One meets $C$ alone and the other meets $B,E$. Together they miss every selected label and account for all three unselected labels.\par}
+\input{chapters/figure-avoid}
 
 \subsection{Reaching the prescribed sample size}
 Here $M\le N(d+3)/(8r)\le N$. Replace each label by either $t=\lfloor N/M\rfloor$ or $t+1$ rectangles, using $N$ in total. Small perturbations make them distinct without changing any cell-center incidences. Project the selected rectangles to their labels. If fewer than $M/2$ labels are used, some missed cell center has depth greater than

@@ -1,0 +1,25 @@
+% 保留全部六个点的原始比例。细虚线为凸包，粗黑线为必选边，红色表示附加费用。
+\plate{fig:length-six}{%
+\begin{tikzpicture}[x=1.29mm,y=1.29mm,line cap=round,line join=round]
+ \foreach \i in {0,1}{
+    \begin{scope}[xshift=\i*78mm]
+     \foreach \n/\x/\y in {0/-1/12,1/-23/0,2/-20/-6,3/8/-11,4/23/-2,5/23/0}
+        \coordinate (p\n) at (\x,\y);
+     \draw[Hairline,densely dashed] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--cycle;
+     \draw[Ink,line width=.9pt] (p0)--(p3)--(p4)--(p5) (p1)--(p2);
+     \draw[Ochre,line width=1pt] (p0)--(p1);
+     \ifnum\i=0
+        \draw[Ochre,line width=1pt] (p2)--(p5);
+        \node[font=\small\itshape] at (0,-17) {Allow a crossing};
+     \else
+        \draw[Ochre,line width=1pt] (p0)--(p2) (p3)--(p5);
+        \node[font=\small\itshape] at (0,-17) {Require a plane graph};
+     \fi
+     \foreach \k/\side in {0/above,1/above left,2/below left,3/below,4/below right,5/above right}
+        \fill[Ink] (p\k) circle[radius=1.62pt] node[\side,font=\small] {$\k$};
+    \end{scope}}
+\end{tikzpicture}}{%
+The six sites in their given coordinates. Black edges are forced.
+The red edge $25$ pays for both $2\to3$ and $5\to0$, but crosses $03$.
+The plane solution replaces it by $02$ and $35$. Their total length
+exceeds $|25|$, while the cost of $01$ stays the same.}

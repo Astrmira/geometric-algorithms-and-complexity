@@ -151,6 +151,8 @@ def later_notes(repo, tables):
     # 必读的早期笔记一并收录，读者可以在同一处追到每个引用的编号。
     notes = {int(k[5:]) for row in table(tables["proofs.tsv"])
              for k in row["packets"].split(",") if k.startswith("note-")}
+    for item in table(tables["illustrated.tsv"]):
+        notes.update(map(int, item["notes"].split(",")))
     notes.update(range(1831, 2087))
     files = {}
     by_id = {}

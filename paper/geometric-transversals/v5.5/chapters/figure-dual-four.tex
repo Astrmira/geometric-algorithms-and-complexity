@@ -1,0 +1,35 @@
+% p=4 的横截面与归一化的法向轨迹。用四个象限分别绘制，保留负号。
+\plate{fig:dual-four}{%
+\begin{tikzpicture}[x=17.1mm,y=17.1mm,line cap=round,line join=round]
+ \foreach \k in {0,1}{
+  \begin{scope}[xshift=\k*76mm]
+   \draw[Hairline] (-1.22,0)--(1.22,0) (0,-1.18)--(0,1.18);
+   \draw[Hairline,densely dashed] (0,0) circle[radius=1];
+   \foreach \a in {0,90,180,270}{
+    \begin{scope}[rotate=\a]
+      \ifnum\k=0
+        \draw[Ink,line width=.78pt] plot[domain=0:90,samples=49]
+         ({sqrt(abs(cos(\x)))},{sqrt(abs(sin(\x)))});
+      \else
+        \draw[Ink,line width=.78pt] plot[domain=0:90,samples=49]
+         ({cos(\x)*sqrt(abs(cos(\x)))},{sin(\x)*sqrt(abs(sin(\x)))});
+      \fi
+    \end{scope}}
+   \ifnum\k=0
+     \draw[Ochre,line width=1pt,-{Stealth[length=1.8mm]}] (0,0)--(.840896,.840896);
+     \fill[Ochre] (.840896,.840896) circle[radius=2.06pt] node[above right] {$b$};
+     \node at (0,-1.48) {$\|b\|_4=1$};
+   \else
+     \draw[Ochre,line width=1pt,-{Stealth[length=1.8mm]}] (0,0)--(-.594604,-.594604);
+     \fill[Ochre] (-.594604,-.594604) circle[radius=2.06pt] node[below left] {$q/4$};
+     \node at (0,-1.48) {$\|q/4\|_{4/3}=1$};
+   \fi
+  \end{scope}}
+ \node[text=Rubric] at (2.2,.23) {$b_i\mapsto-b_i^3$};
+ \draw[Graphite,-{Stealth[length=1.87mm]}] (1.59,0)--(2.83,0);
+\end{tikzpicture}}{%
+Take $p=4$. Cubing each coordinate and reversing the sign sends
+$b$ to $q/4$. Both coordinates of the marked point are $2^{-1/4}$,
+so both image coordinates are $-2^{-3/4}$. The dashed Euclidean
+circles show what changes at the diagonal and what stays fixed on
+the axes.}

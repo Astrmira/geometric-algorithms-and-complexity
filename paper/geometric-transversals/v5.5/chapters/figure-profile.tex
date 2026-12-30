@@ -1,0 +1,28 @@
+% 临界曲线的横坐标是 c，纵坐标是保留比例。右侧同时给出三个精确取值。
+\plate{fig:threshold-curve}{%
+\begin{tikzpicture}[x=19mm,y=34mm,line cap=round]
+  \draw[Ink,line width=.5pt] (0,1.06)--(0,0)--(4.2,0);
+  \node[anchor=east] at (0,0) {$0$};
+  \node[anchor=east] at (0,1) {$1$};
+  \draw[Hairline,line width=.32pt] (0,1)--(4,1);
+  \foreach \i in {1,2,3,4}{
+    \draw[Ink,line width=.5pt] (\i,0)--(\i,-.035) node[below] {$\i$};
+  }
+  \node[right] at (4.22,0) {$c$};
+  \draw[Rubric,densely dashed,line width=.45pt] (0,.63212056)--(1,.63212056)--(1,0);
+  \node[anchor=east,text=Rubric] at (0,.63212056) {$1-e^{-1}$};
+  \draw[Ink,line width=.92pt] (0,1)--(.05,1)
+    plot[domain=.05:4,samples=128,variable=\u] (\u,{1-exp(-1/\u)});
+  \fill[Ochre] (1,.63212056) circle[radius=2.3pt];
+  \node[anchor=west,align=left,inner sep=0pt] at (4.94,.52) {%
+   \renewcommand{\arraystretch}{1.38}%
+   \begin{tabular}{@{}r@{\qquad}l@{}}
+    $c$ & Fraction kept\\\midrule
+    $1/2$ & $1-e^{-2}$\\
+    {\color{Rubric}$1$} & {\color{Rubric}$1-e^{-1}$}\\
+    $2$ & $1-e^{-1/2}$
+   \end{tabular}};
+\end{tikzpicture}}{%
+When $r\sim cb\ln R$, the limiting fraction we must select is $1-e^{-1/c}$.
+At $c=1$ we can already omit a fraction $1/e$. Moving right raises the
+threshold and reduces the required fraction.}

@@ -1,0 +1,27 @@
+% 以二维截面表示两块不完全重合的旧面。只有两条采样壁之间的公共部分可消去。
+\plate{fig:erase-seam}{%
+\begin{tikzpicture}[x=11.2mm,y=8.4mm,line join=round,line cap=round]
+ \foreach \j in {0,1}{
+   \begin{scope}[xshift=\j*68mm]
+     \fill[Wash] (-.75,1.25)--(0,2)--(.75,1)--(.75,-1.25)--(0,-2)--(-.75,-1)--cycle;
+     \draw[Graphite,line width=.58pt] (-2,0)--(0,2)--(1.5,0)--(.75,0)
+        (-.75,0)--(-2,0) (-1.5,0)--(0,-2)--(2,0)--(.75,0);
+     \foreach \x in {-1.5,1.5}
+         \fill[Ink] (\x,0) circle[radius=1.58pt];
+     \draw[Ochre,line width=.95pt] (-.75,1.25)--(-.75,-1)
+        (.75,1)--(.75,-1.25);
+     \ifnum\j=0
+       \draw[Ink,line width=.83pt] (-.75,0)--(.75,0)
+          node[midway,above] {$D$};
+       \foreach \x in {-.75,.75}
+          \fill[Ink] (\x,0) circle[radius=1.75pt];
+     \else
+       \node[font=\small\itshape] at (0,0) {Joined};
+     \fi
+   \end{scope}}
+ \draw[Graphite,-{Stealth[length=2.3mm]}] (2.43,0)--(3.65,0);
+\end{tikzpicture}}{%
+A section through two old cells. Their horizontal facets have different
+endpoints. Both red walls continue across the old boundary, so they cut
+out exactly the same closed piece $D$ on either side. Erasing just $D$
+gives one convex cell. The pieces reaching old endpoints stay in place.}

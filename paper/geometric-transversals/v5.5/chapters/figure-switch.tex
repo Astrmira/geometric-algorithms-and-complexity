@@ -1,0 +1,23 @@
+% 相邻层合并左右两块，再平分为上下两块。标出的交集给出通过该开关的格子。
+\plate{fig:switch}{%
+\begin{tikzpicture}[x=7mm,y=7mm,line join=round]
+  \fill[Wash] (0,0) rectangle (3,4);
+  \draw[Ink,line width=.6pt] (0,0) rectangle (6,4) (3,0)--(3,4);
+  \draw[Ochre,line width=.94pt] (0,0) rectangle (3,4);
+  \node at (1.5,.83) {$(2a,b)$};
+  \node at (4.5,.83) {$(2a+1,b)$};
+  \fill[Ochre] (1.45,3) circle[radius=2.2pt];
+  \draw[Ink,-{Stealth[length=2mm]},line width=.56pt] (6.92,2)--(9.08,2);
+  \begin{scope}[shift={(10,0)}]
+    \fill[Wash] (0,2) rectangle (6,4);
+    \draw[Ink,line width=.6pt] (0,0) rectangle (6,4) (0,2)--(6,2);
+    \draw[Ochre,line width=.94pt] (0,2) rectangle (6,4);
+    \node at (4,1) {$(a,2b)$};
+    \node at (4,3) {$(a,2b+1)$};
+    \fill[Ochre] (1.45,3) circle[radius=2.2pt];
+  \end{scope}
+\end{tikzpicture}}{%
+At one switch, horizontal blocks merge and the vertical interval
+splits. There is one marked input and one marked output, since each
+pair has a common representative and opposite parities in the changing
+index. Join the two marked blocks. The dot shows a possible common cell.}

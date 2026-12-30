@@ -1,0 +1,138 @@
+\section{What would change the leading power?}\label{sec:plane-exponent}
+The preceding arguments give a common test for either direction
+of improvement. Let $F(R)$ allow all finitely supported planar
+probabilities in the definition of $f_2(R)$. Rational approximation,
+replication and the perturbation argument for slabs give
+$f_2(R)\le F(R)\le f_2(2R)$.
+
+\begin{theorem}[A depth criterion for the exponent]\label{thm:depth-exponent}
+Fix $1<q\le3/2$ and $h=q/(q-1)$. Then
+$\limsup_{R\to\infty}\log f_2(R)/\log R\ge q$ if and only if,
+along some sequence $m\to\infty$, there are $m^{h+o(1)}$
+distinct sites and $m^{h+o(1)}$ rows on them, each of length
+$m^{1+o(1)}$, with
+\[
+                      \sup_z\sum_i d_{T_i}(z)\le m^{1+o(1)} .
+\]
+One can additionally require that every site have degree
+$m^{1+o(1)}$ and that every row be a strictly concave chain
+in order of increasing abscissa.
+\end{theorem}
+
+\input{chapters/figure-chain-depth}
+
+\begin{proof}
+If the minimum row size is $l$, each piercing point costs
+at most $m^{1+o(1)}$ deletions over all rows. Thus piercing the
+hulls of all $\ceil{l/2}$-subsets requires $m^{h-o(1)}$ points,
+at $R=m^{h-1+o(1)}$.
+
+Conversely round a witnessing sequence of parameters up to integers.
+For each integer $t$ so obtained maximize $F(j)/j^b$ on $2\le j\le t$,
+where $b=(1+q)/2$. At a maximizer $R$ the ratio is at least
+$t^{q-b-o(1)}\ge R^{q-b-o(1)}$, so $R$ tends to infinity and
+\[
+ F(R)\ge R^{q-o(1)},\qquad
+ F(j)\le F(R)(j/R)^b\quad(2\le j\le R,\ j\text{ integral}).
+\]
+Fix $0<a<q-1$, $K=R^a$, $M=\ceil{RK}$, $L=\ln(2R)$.
+On a uniform sample of $n$ sites in general position with
+distinct abscissae we may require at least $F(R)$ points for
+the hulls of rows of length $k=\ceil{n/(2R)}$, taking $n$ as
+large as needed. First pierce all triangles containing at least
+$n/M$ sites at cost $O(ML)=o(F(R))$. Work with the missed hulls.
+
+There are row weights of sum $M$ with
+$\sum_i\lambda_i d_{T_i}(z)\le k$ everywhere and
+$\sum_{i:p\in T_i}\lambda_i\le32M/R$ at each site.
+Otherwise duality gives a measure $\nu$ and label weights $c_p$ with
+\[
+ k\|\nu\|+(32M/R)\sum_p c_p<M,\qquad
+       \int d_{T_i}\,d\nu+\sum_{p\in T_i}c_p\ge1 .
+\]
+Rows receiving at least half from labels are hit for at most
+$F(\ceil{R/16})$ points by normalizing the $c_p$. On the rest
+$2\nu$ certifies a depth packing optimum below $2M$, so
+Proposition~\ref{prop:depth-packing} costs $O(ML^3)$.
+This contradicts the choice of $R$.
+
+Draw $M$ rows independently in proportion to weight and,
+independently, $M$ uniform sites with replacement. Keep the
+sample positions belonging to each drawn row. With high
+probability all lengths are $\Theta(K)$ and every sampled
+position has degree $O(K)$ by binomial tails. The total depth
+is $O(KL)$ simultaneously at every point.
+\ifproofdetails
+Indeed fix up to four sampled positions and condition on their
+values to specify a site or a line intersection $z$. The original
+row depths at $z$ divided by $k$ are independent in $[0,1]$ with
+mean at most $1/M$. Their sum is $O(L)$ except with arbitrarily
+small polynomial failure probability. Fix the rows and minimizing
+halfplanes. Let $a_p$ count occurrences of an original label in
+its row's chosen halfplane. Then $\sum_p a_p=O(kL)$. On the
+remaining site draws sum $\min(a_p,C K)$, with $C K$ the degree
+cap. The expectation is $O(MkL/n)=O(KL)$ and the bounded summand
+tail gives $O(KL)$ except with arbitrarily small polynomial
+failure probability. Restore the four fixed positions and sum
+over $O(M^4)$ specifications. On the degree event the truncations
+are inactive. The chosen halfplanes bound the new depths from
+above, and the extreme point observation handles every other $z$.
+\else
+To verify the simultaneous bound one pins up to four draws to
+specify a site or line intersection, then uses the minimizing
+halfplanes on the original rows. Truncate the count on each
+remaining draw at the degree cap before applying a tail bound.
+On the degree event this changes nothing. The finite list of
+depth constraints permits a union bound.
+\fi
+
+Every triangle with vertices among the draws and contained in
+a missed hull contains $O(L)$ draws with high probability.
+Indeed, condition on its at most three defining positions.
+Its original population is below $n/M$ and the other draws
+are independent. Include degenerate triangles. Triangulating
+the hull of each sampled row now gives $\gtrsim K/L$ vertices.
+Choose the longer of the upper and lower chains and a common
+reflection for at least half the rows. Collapse repeated sites,
+keeping only the copy with most uses. Each used site had $O(L)$
+copies, so $I=R^{1+2a+o(1)}$ flags remain. All deletions decrease
+depth or preserve it.
+
+On the $V\le2M$ vertices repeatedly delete those of current degree
+below $I/(2V)$, losing at most half the flags. The maximum degree
+on either side is $O(K)$, hence both sides have size
+$R^{1+a+o(1)}$ and all degrees are $R^{a+o(1)}$. Letting
+$a$ increase to $q-1$ sufficiently slowly and putting
+$m=\floor{R^a}$ proves the converse.
+\end{proof}
+
+At $q=3/2$ the test asks for $m^{3+o(1)}$ rows on as many sites.
+The theorem leaves their existence open. A stronger version also separates slopes at shared sites and controls earlier occurrences as in (WN2). The two restrictions below explain why
+changing only the time grid or the order of bending can be costly.
+
+In the model with bounded integer times,
+$N$ distinct sites in a real vector space have fixed planar images.
+Rows $p_0+t v$ have even size $k\ge4$ and distinct integer times
+$|t|\le k^a$, with $k\le R^a$, $R=2N/k$ and $a\ge1$ fixed. For
+each $v$, disjoint rows cover a fixed positive fraction of the sites.
+On each $C^2$ image curve, $|x'(t)|$ and $|d^2y/dx^2|$ have positive
+minima and bounded ratios of maximum to minimum. At each site the
+velocity and acceleration must be common linear and homogeneous
+quadratic functions of $v$, respectively. For arbitrary row weights
+$\lambda_i\ge0$ of positive total the resulting lower bound satisfies
+\[
+ \frac{k\sum_i\lambda_i}{2\sup_z\sum_i\lambda_i d_{T_i}(z)}
+       \ll R\frac{(\ln R)^4}{(\ln\ln R)^3}.
+\]
+The construction of Section~\ref{sec:plane-lower} permits much
+longer time intervals after clearing denominators.
+
+For formal deformations write the coordinates of each site as series $X,Y$.
+On row $i$ of layer $\ell_i\ge1$ let $Y-s_i X-a_i$ vanish through order $\ell_i-1$,
+where slope and intercept are also series. Require distinct
+constant abscissae on the row, at most $m^{o(1)}$ points $(X_0,[T^{\ell_i}](Y-s_iX-a_i))$ on any
+one line, and at most $m^{o(1)}$ rows in each layer through each
+site. At the sizes of Theorem~\ref{thm:depth-exponent}, almost
+all incidences then lie on rows where polynomials of some degree
+$m^{o(1)}$ in $(X_0,\ldots,X_{\ell_i-1})$ have evaluation rank
+$m^{1-o(1)}$. These restrictions concern only the stated models.

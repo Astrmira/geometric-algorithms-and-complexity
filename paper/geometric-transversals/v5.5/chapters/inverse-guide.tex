@@ -1,0 +1,33 @@
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{A guide to the inverse theorems}
+\chaptermark{A guide to the inverse theorems}
+\label{sec:inverse-guide}
+\section*{A guide to the inverse theorems}
+
+Which inputs can be as expensive as the worst example? Consider $N$ points in three dimensions and all balls containing at least $r$ of them. Write $R=N/r$. At $r\sim\ln R$ the worst strong net needs a fraction $1-e^{-1}$ of the points to leading order (Theorem~\ref{thm:profile}). Suppose a particular sample comes close. What must its queries look like?
+
+\lead{Choose the queries first}
+Fix a small space of statistics, such as the counts in a partition. Even the nearly orthogonal rows of size close to $r$ still require a positive fraction of the points to hit them (Theorem~\ref{thm:critical-inverse}). We can reverse the order of choice. One probability law on the original queries tests every subspace and every fixed sampling fraction (Theorem~\ref{thm:common-query-law}). Under this law the best subset of at most half the points has root mean square relative error asymptotic to $1/\sqrt r$. Its worst relative error over all heavy balls is at least one (Theorem~\ref{thm:query-price}).
+
+\lead{Which restrictions permit equality}
+For finitely many label classes, Theorem~\ref{thm:quota-profile} computes the largest possible cost compatible with the permitted row proportions. With equally many red and blue labels and rows split $2:1$ in either direction, the unrestricted fraction survives precisely up to $H/r=\ln((1+\sqrt5)/2)$, where $H=(\lfloor D/2\rfloor-1)\ln R$ for halfspaces in dimension $D$. The examples use selected geometric queries in growing dimension. Theorem~\ref{thm:signed-threshold} gives the threshold for the existence of nearly extremal families admitting exact sparse signed estimates.
+
+\lead{Frequency estimates and geometry}
+Under the hypotheses of Theorem~\ref{thm:relative-inverse}, a large sample requirement on a restriction is equivalent to many large singular values of a normalized incidence matrix. Corollary~\ref{cor:law-restriction} applies the same projection argument to the common query law. For a fixed definable support of dimension at least two, Theorem~\ref{thm:frequency-flat} characterizes the disappearance of the logarithmic factor for halfspaces by flatness outside a lower-dimensional set.
+
+\lead{Dependence and prediction}
+A fixed positive advantage at bounded rank already gives positive advantage at rank one against an independent baseline (Theorem~\ref{thm:advantage-rank}). For modular incidence, Corollary~\ref{cor:vertical-advantage} detects this through a Fourier block. At the critical product size over a prime field, Theorem~\ref{thm:modular-inverse} identifies an aligned rectangle and gives a converse without false positives, allowing a change of rank.
+
+\lead{High degree forces a plane model}
+On a surface infinitely ruled by curves of degree at most $D$, the
+largest possible surface degree is $D^2$. Above $D^2/2$ a birational
+map from the plane sends general lines to ruling curves
+(Theorems~\ref{thm:ruled-degree} and~\ref{thm:ruled-model}).
+For the image hulls of Theorem~\ref{thm:surface-inverse}, a cost of
+$R^{3/2-o(1)}$ must persist on one surface below or at that cutoff.
+
+\lead{Shared edges}
+When an integral cover nearly reaches the sharp multiple of its fractional cost, an expensive subfamily has mass close to one per demand, spread across many edges. Theorems~\ref{thm:shared-tilt} and~\ref{thm:gap-inverse} allow global statistics even when an edge serves both endpoints. Proposition~\ref{prop:star-erasure} distinguishes clearing the entire row from preserving every statistic exactly.
+
+For planar weak nets the unresolved exponent has its own two-way test. Theorem~\ref{thm:depth-exponent} translates it into a question about the combined halfplane depths of concave chains.

@@ -1,0 +1,81 @@
+% 图目页使用书内逻辑页码。图名直达插图上端，图号返回对应条目。
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Illustrations}
+\chaptermark{Illustrations}
+\label{sec:illustrations}
+\begingroup
+\newcommand{\figuregroup}[2]{\par\addvspace{9pt}\noindent
+  \makebox[3.44em][l]{\color{Rubric}\bfseries #1}{\bfseries #2}\par\nobreak
+  \vspace{1.7pt}}
+\newcommand{\figentry}[3]{\par\noindent
+  \phantomsection\label{route:#1}%
+  \hyperref[#1]{\makebox[3.44em][l]{\color{Rubric}#2}#3\hfill
+    \makebox[2.5em][r]{\pageref*{#1}}}\par}
+\newcommand{\seeplate}[2]{\figentry{fig:#1}{\ref*{fig:#1}}{#2}}
+\setlength{\parskip}{2.45pt plus .28pt}
+{\BookTitle\fontsize{27}{30}\selectfont Illustrations\par}
+\vspace{8pt}
+The cover poses a small problem. Can eight points hit all twenty-eight
+black rectangles, with the same points at every scale? The first entry
+below gives the solution. In the PDF, choose a question to go to its
+figure. The figure number brings you back here.
+\par\medskip
+\figentry{sec:reading-cover}{\textit{Cover}}{Why do the same eight points work at all five levels?}
+\figentry{ch:intro}{\textit{Intro}}{Which marks can we buy when three disks overlap?}
+
+\figuregroup{I}{Who can use the same point?}
+\seeplate{ellipse-cap}{How wide is a thin slice of an ellipse?}
+\seeplate{lift-sections}{How can two sites at the same height lie on opposite sides of a sphere?}
+\seeplate{switch}{How does a path pass from a vertical block to a horizontal one?}
+\seeplate{dual-four}{What curve do the normals to a fourth-power ball trace?}
+\seeplate{tolerance}{How much mass can a sample miss altogether?}
+
+\figuregroup{II}{What changes when a shape can move?}
+\seeplate{freeze}{Where do the letters go when a row freezes?}
+\seeplate{cubic-disk}{Which two sites pass both the cubic and the ellipse test?}
+\seeplate{chords}{Why do two crossing chords force four boundary crossings?}
+\seeplate{six-pairs}{How do two axis ratios recover all fifteen pairs?}
+\seeplate{four-cuts}{What changes when each draw may be used only once?}
+\seeplate{depth-delete}{How many deletions are needed to remove a mark from a hull?}
+\seeplate{quadratic-mark}{How does a variance bound locate a time worth marking?}
+\seeplate{baseline}{What survives when we subtract a baseline?}
+\seeplate{chain-depth}{How much can one mark contribute to three concave chains?}
+\seeplate{erosion}{Which part of a convex set do the selected grid cells cover?}
+\seeplate{balance-chord}{How can two interpolations find a point on a line in space?}
+\seeplate{ruled}{How do lines in a plane become conics on a quartic?}
+
+\clearpage
+\phantomsection\label{sec:illustrations-next}
+{\BookTitle\fontsize{23}{26}\selectfont Illustrations\par}
+\figuregroup{III}{How many points can we leave out?}
+\seeplate{six-signs}{Why can no ball pick out the alternate vertices of a regular hexagon?}
+\seeplate{cluster-intervals}{How can a ball omit two independently chosen intervals?}
+\seeplate{digit-path}{Which addresses does a three-bit path visit?}
+\seeplate{empty-run}{Why can a run of seven empty clusters pay for seven charges?}
+\seeplate{threshold-curve}{What fraction of the sites can we leave out?}
+\seeplate{class-threshold}{Where does the optimal split between two classes change?}
+
+\figuregroup{IV}{Who announces the threshold first?}
+\seeplate{strip-prefix}{How does one sloping strip read a prefix in every column?}
+\seeplate{same-disk}{How can a sample hit a disk and still err by half?}
+\seeplate{vertical-sweep}{Where does the sweep stop in each column?}
+\seeplate{missed-ball}{How far inside a missed ball can a site lie?}
+\seeplate{query-pairs}{What does one query distribution tell us about every sample?}
+\seeplate{avoid-selected}{Which cells avoid both chosen strips?}
+
+\figuregroup{V}{When equality matters}
+\seeplate{first-split}{How does the first split select the four vertices of a tetrahedron?}
+\seeplate{bent-line}{How does a line of words become a supporting face?}
+
+\figuregroup{VI}{Paying once for two directions}
+\seeplate{strict-step}{Why does a tie at sixty degrees block a move?}
+\seeplate{group-repair}{How many times must we repair one missed query?}
+\seeplate{actual-triples}{When do three planes meet but their triangles fail to meet?}
+\seeplate{erase-seam}{Which part of an old boundary can we erase?}
+\seeplate{seven-cycle}{How can seven groups cost three choices or seven thirds?}
+\seeplate{exact-tie}{How do orthogonal coordinates preserve an exact tie?}
+\seeplate{exchanges}{Which shared edges save a purchase at both ends?}
+\seeplate{length-six}{Which edge makes the shorter solution cross itself?}
+\seeplate{ladder-five}{Why does a four-column ladder have five perfect matchings?}
+\endgroup

@@ -1,55 +1,52 @@
+% 封面的五个分块取自第一章。黑色矩形的两个块编号都为偶数。
 \thispagestyle{empty}
-{\color{Sea}\sffamily\bfseries RESEARCH MONOGRAPH \hfill v5.5\quad \editionname\par}
-\vspace{12pt}{\color{Sea}\hrule height 1pt}
-\vspace{18pt}
-{\color{Ink}\bfseries\fontsize{35}{38}\selectfont Geometric Transversals\\across Scales\par}
-\vspace{10pt}
-{\large\color{Slate}Strong $\varepsilon$-Nets, Polytope Facets, and Navigable Graphs\par}
-\vspace{20pt}
-\begin{center}
-\begin{tikzpicture}[x=.79cm,y=.79cm]
-  \foreach \k in {0,1,2}{
-    \begin{scope}[shift={(\k*6,0)}]
-      \foreach \t in {0,1,2}{
-       \pgfmathsetmacro{\ang}{90+120*\t}
-       \ifnum\k=0 \draw[trace,fill=Ice] (\ang:1.40) circle (.78);
-       \else \draw[trace,fill=Sea,fill opacity=.085] (\ang:1.40) circle (1.57);
-       \fi
-      }
-      \foreach \ang in {90,210,330} {
-        \ifnum\k=2 \node[site] at (\ang:1.40) {};
-        \else \node[marked] at (\ang:1.40) {}; \fi}
-      \ifnum\k=2 \node[marked] at (0,0) {};\fi
-    \end{scope}}
-\end{tikzpicture}
-\end{center}
-\vspace{12pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
-\textbf{Xu Cao} & \textbf{Wenxuan Xiao} & \textbf{Wenrui Zhao}\\
-Astrmira Tech. & Astrmira Tech. & Shandong University\\
-{\small\href{mailto:x.cao@astrmira.com}{x.cao@astrmira.com}}&
-{\small\href{mailto:w.xiao@astrmira.com}{w.xiao@astrmira.com}}&
-{\small\href{mailto:infinite-vector@outlook.com}{infinite-vector@outlook.com}}
-\end{tabular*}
-\vspace{12pt}{\color{Line}\hrule}\vspace{8pt}
-{\sffamily\bfseries\color{Sea}Abstract\par}
-Three disks can grow until a single point meets all of them, even while
-each disk still contains just one of the three marked sites. How expensive
-can it be to insist on choosing from the sites? For unit balls in three
-dimensions, a common point can coexist with a worst cost asymptotic to
-$R\ln R$ when each ball contains a fraction at least $1/R$ of the sites.
-We derive the cost at a finite threshold, then ask whether one set of
-coordinates can force it at many thresholds.
-
-The same question about the reuse of a choice links weak nets for convex
-sets, envelopes of cubic polynomials, facets of inscribed polytopes and
-graphs in which every step must shorten the distance to its destination.
-The proofs alternate between constructing a table of admissible choices
-and finding the extra geometric information needed to realize it.
-Finite examples expose the roles of exact contact, numerical precision
-and the order in which the data are fixed.
-
+\begingroup
+\definecolor{PrintBlack}{HTML}{171815}
+\definecolor{Graticule}{HTML}{D7D7D1}
+\BookTitle\color{PrintBlack}
+\setlength{\parskip}{0pt}
+\leftskip=4mm
+{\fontsize{15}{18}\selectfont
+ Xu Cao\hspace{1.4em}Wenxuan Xiao\hspace{1.4em}Wenrui Zhao\par}
+\vspace*{24mm}
+{\fontsize{45}{49}\selectfont
+ Geometric\\Transversals\\across Scales\par}
+\vspace{5mm}
+{\itshape\fontsize{16}{20}\selectfont
+ Strong ε-Nets, Polytope Facets, and Navigable Graphs\par}
 \vfill
-{\small\color{Slate}English working edition\quad\textbullet\quad December 2026\hfill
-\hyperref[ch:intro]{Start with three disks}\par}
+\noindent
+\begin{tikzpicture}[x=1.7mm,y=1.7mm]
+% 列宽依次加倍，行高依次减半。八个格心的编号为 (2i,2rev(i))。
+\foreach \k/\w/\h in {0/1/16,1/2/8,2/4/4,3/8/2,4/16/1}{
+  \begin{scope}[shift={(\k*18.4,0)}]
+    \draw[Graticule,line width=.28pt] (0,0) rectangle (16,16);
+    \foreach \i in {1,...,15}{
+      \ifnum\numexpr\i-\w*(\i/\w)\relax=0
+        \draw[Graticule,line width=.28pt] (\i,0)--(\i,16);
+      \fi
+      \ifnum\numexpr\i-\h*(\i/\h)\relax=0
+        \draw[Graticule,line width=.28pt] (0,\i)--(16,\i);
+      \fi
+    }
+    \foreach \a in {0,2,4,6,8,10,12,14}{
+      \ifnum\numexpr\a*\w\relax<16
+        \foreach \b in {0,2,4,6,8,10,12,14}{
+          \ifnum\numexpr\b*\h\relax<16
+            \draw[PrintBlack,line width=.47pt]
+              (\a*\w,\b*\h) rectangle ++(\w,\h);
+          \fi
+        }
+      \fi
+    }
+    \foreach \s/\t in {0/0,2/8,4/4,6/12,8/2,10/10,12/6,14/14}
+      \fill[Ochre] (\s+.5,\t+.5) circle[radius=1.47pt];
+  \end{scope}
+}
+\end{tikzpicture}\par
+\vfill
+{\fontsize{12}{15}\selectfont\textsc{Illustrated revision}\hspace{.68em}v5.5\hspace{1.2em}%
+ {\fontsize{9.4}{12}\selectfont
+ \ifproofdetails EXPANDED PROOFS\else MAIN TEXT\fi}\par}
+\endgroup
 \clearpage

@@ -1,0 +1,35 @@
+% 以 g 为纵向单位，作三个相邻的列，平移由母直线的斜率决定。
+\plate{fig:strip-prefix}{%
+\begin{tikzpicture}[x=9mm,y=2.05mm,line cap=round]
+ \fill[Wash] (-.35,3.79)--(5.35,7.21)--(5.35,11.21)--(-.35,7.79)--cycle;
+ \foreach \h in {4,8}
+  \draw[Ochre,line width=.7pt] (-.35,{\h-.21})--(5.35,{\h+3.21});
+ \draw[Rubric,densely dashed] (-.35,5.79)--(5.35,9.21);
+ \foreach \i in {0,2.5,5}{
+   \draw[Hairline] (\i,{.6*\i})--++(0,16);
+   \foreach \w in {0,1,4,5,6,7}
+     \fill[Ink] (\i,{2*\w+1+.6*\i}) circle[radius=1.48pt];
+   \foreach \w in {2,3}
+     \fill[Ochre] (\i,{2*\w+1+.6*\i}) circle[radius=2.22pt];}
+ \draw[Graphite,line width=.6pt] (-.35,-.21)--(5.35,3.21);
+ \node[anchor=north,font=\small] at (2.65,1.4) {$Y=\mu X+c/M$};
+ \draw[Graphite,-{Stealth[length=1.85mm]}] (5.8,10.5)--(7.08,10.5);
+ \begin{scope}[shift={(7.75,1.5)}]
+   \node[anchor=south west,font=\small] at (-.2,16.15) {Residual in units of $g$};
+   \fill[Wash] (-.27,4) rectangle (3.35,8);
+   \draw[Graphite] (0,0)--(0,16);
+   \foreach \w/\word in {0/000,1/001,4/100,5/101,6/110,7/111}{
+     \fill[Ink] (0,{2*\w+1}) circle[radius=1.48pt];
+     \node[font=\small] at (2.36,{2*\w+1}) {$\word$};}
+   \foreach \w/\word in {2/010,3/011}{
+     \fill[Ochre] (0,{2*\w+1}) circle[radius=2.22pt];
+     \node[font=\small,text=Rubric] at (2.36,{2*\w+1}) {$\word$};}
+   \foreach \j in {0,4,8,12,16}
+      \draw[Graphite] (-.1,\j)--(.16,\j) node[anchor=west,font=\small] {$\j$};
+   \foreach \j in {4,8}\draw[Ochre] (1.34,\j)--(3.35,\j);
+ \end{scope}
+\end{tikzpicture}}{%
+A three-bit version of the strip. Subtract the parent line in each column.
+The prefix $01$ gives $r=2$, $v=1$ and $W=2g$. Only $010$ and $011$
+have residuals strictly between $4g$ and $8g$. The nearest children
+on either side of a boundary are one unit $g$ away.}

@@ -1,0 +1,129 @@
+\section{Counting intersections in a simplex cutting}\label{sec:cutting-count}
+
+A sample used for coverage may miss a test if we can afford to
+repair it later. In a spatial partition every open cell must
+respect the conflict quota. Extending all input simplices to
+their supporting hyperplanes can create intersections that the
+original input never had. We count the actual intersections.
+
+\begin{theorem}[Simplex cuttings]\label{thm:exact-cutting}
+Fix $d\ge3$. Let $T_1,\ldots,T_n$ be labeled closed
+$(d-1)$-simplices in $\R^d$. Let $m$ count unordered sets of
+$d$ labels whose simplices share a point. For every real
+$1\le r\le n$ there is a $1/r$-cutting with
+\[
+    O_d\bigl(r^{d-1}+m(r/n)^d\bigr)\quad\text{cells},\qquad
+    w(\Delta)=\#\{i:T_i\cap\Delta^\circ\ne\varnothing\}\le n/r .
+    \tag{C1}\label{eq:cut-phase-1}
+\]
+The cells are closed full-dimensional simplices covering space
+with disjoint interiors. The usual unbounded simplices are allowed
+outside a bounded region. Additional vertices are permitted and
+neighboring cells need not meet face to face. A subdivision with
+zero interior conflicts has size $O_d(n^{d-1}+m)$.
+\end{theorem}
+
+This solves the existence question in
+\cite[Section~47.6, Problem~7]{MV17} in every fixed dimension
+asked there. The result gives no construction-time bound.
+Figure~\ref{fig:actual-triples} shows why $m$ must refer to the actual
+simplices. To control the error introduced by extending a simplex
+to its supporting hyperplane we keep track of its boundary.
+
+\input{chapters/figure-cut-triples}
+
+\begin{proof}
+Enclose the input strictly in a large $d$-simplex $W$. Call the
+$d$ facets of an input simplex its \emph{rims}, keeping their
+parent labels. In a simplicial partition $\mathcal P$ of $W$ with
+quota $1/q$, $nq\ge1$, put
+\[
+ \begin{split}
+  A_P&=\{i:T_i\cap P^\circ\ne\varnothing\},\quad
+  x_P=q\#\{E:E\text{ is a rim meeting }P^\circ\},\\
+  F&=|\mathcal P|,\qquad Y=\sum_P x_P .
+ \end{split}
+\]
+Thus $|A_P|\le1/q$, $x_P\le d$ and $Y\le dF$. The second cost
+measures how often an extension to a supporting hyperplane can
+introduce a false intersection. A step of factor $h$ changes
+$q$ to $p=hq$. Write
+\[
+          U(p)=(np)^{d-1}+mp^d,\qquad L_h=\log(2h).
+\]
+
+There are two operations with the following conditional estimates
+for the new costs $F',Y'$.
+\[
+\begin{aligned}
+ \mathrm A\quad t^{1-d}\mathbb E F'&\le t^C F,&
+ t^{1-d}\mathbb E Y'&\le t^{-\alpha}F+B_t U(p),\\
+ \mathrm B\quad s^{1-d}\mathbb E F'&\le s^{-\gamma}F+B_s(Y+U(p)),&
+ s^{1-d}\mathbb E Y'&\le s^\epsilon Y+B_s U(p).
+\end{aligned}
+\tag{C2}\label{eq:cut-phase-2}
+\]
+Use $h=t$ in A and $h=s$ in B. The positive constants
+$C,\alpha,\gamma$ depend only on $d$. For any $\epsilon>0$,
+$s$ can be taken sufficiently large with the same $\gamma$.
+The notation $B_h$ allows constants depending on the chosen
+factor and parameters fixed with it. All estimates apply at
+sufficiently small $p$, with $\lesssim$ suppressing only dimensional
+constants. The decisive feature is the absence of an $F$ term
+in the last inequality. Repeated applications of B can then
+absorb the excess number of cells created by A.
+
+\ifproofdetails
+\input{chapters/17-chambers}
+\input{chapters/17-seams}
+\else
+\input{chapters/17-two-costs}
+\fi
+\input{chapters/17-combine}
+
+Taking $r=n$ leaves at most one conflict per cell. Cutting along
+its support and triangulating at constant cost gives the last assertion.
+\end{proof}
+
+\input{chapters/17-weighted}
+
+\lead{A different use of an exact subdivision}
+In dimension three the two ends of vertical gaps also yield the
+zero-conflict bound. They give an independent way to see which
+moment a single sample would have to control.
+\ifproofdetails
+\input{chapters/17-boundary-alternative}
+\else
+The vertical construction
+uses synchronized subdivisions and interpolated heights.
+\fi
+
+For a Bernoulli sample $S$ at rate $p=r/n$ an exact subdivision
+$\mathcal D(S)$ of the sample has expected size $O(r^2+mp^3)$
+when chosen by the zero-conflict bound, by the second binomial
+moment and triple inclusion probability $p^3$. If in addition
+$\mathbb E\sum_{\Delta\in\mathcal D(S)}(p w(\Delta))^3$ has this
+order, then cutting the supports of conflicts in each overweight
+cell costs $O(1+(p w(\Delta))^3)$ by~\cite{ChazelleCut} and
+bounded-complexity triangulation. The two-operation proof avoids
+assuming this moment estimate.
+
+Here is a sufficient stability estimate which separates the two
+expectations. Choose the exact subdivision $\mathcal D(S)$ from
+$S$ alone and thin $S$ independently by half to $T$. Suppose each
+cell of $\mathcal D(T)$ specifies at most $b$ lists of original
+labels outside $T$, without access to $S\setminus T$. Suppose
+a cell $\Delta$ of $\mathcal D(S)$ can be assigned with conditional
+probability at least $a>0$ given $S$ to one such list, with
+simultaneous multiplicity at most $b$, so the list avoids $S$
+and has size at least $c\,w(\Delta)$, for fixed $b,c>0$.
+Given $T$ the remaining inclusion probability is $p/(2-p)$
+independently. Thus
+\[
+ a\,\mathbb E\#\{\Delta:w(\Delta)\ge u\}
+ \le b^2 e^{-cpu/2}\,\mathbb E|\mathcal D(T)|.
+\]
+Summing over dyadic values of $pu$ gives the required third
+moment. Containment of a fine cell in a coarse cell alone is
+insufficient, since a deleted label can meet the coarse cell.
+The sufficient condition concerns this particular sampling procedure.

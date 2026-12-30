@@ -2,6 +2,8 @@
 import argparse
 import io
 import shutil
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from zipfile import ZipFile
@@ -49,6 +51,7 @@ def verify_volume(path, original, archives, tables):
     with fitz.open(path) as doc, fitz.open(original) as base:
         require(len(doc) == len(base), "附件合入改变了正文页数")
         require(set(doc.embfile_names()) == set(archives), "书内附件名不一致")
+        require(doc.get_toc() == base.get_toc(), "附件合入改变了章节或定理书签")
         require(doc.resolve_names() == base.resolve_names(), "附件合入改变了书内定位")
         for name, raw in archives.items():
             require(doc.embfile_get(name) == raw, f"书内附件校验有误 {name}")
@@ -94,6 +97,10 @@ def build(repo, compiled, output):
         require(pdf.is_file() and all(p.stat().st_mtime_ns <= pdf.stat().st_mtime_ns for p in origins),
                 f"存在未编译的修改，请重新构建 {volume}")
     check_examples(compiled, repo / "experiments" / "frontiers_20261230")
+    subprocess.run([sys.executable, "-B", "-X", "utf8", str(compiled / "checks/verify_examples.py")],
+                   check=True)
+    degree_check = repo / "experiments/handbook_20261223/sharp_surface_degrees_and_multipoint_bounds.py"
+    subprocess.run([sys.executable, "-B", "-X", "utf8", str(degree_check)], check=True)
     source = english_source(base, compiled)
     archives = inherited(base)
     tables = build_tables(repo, compiled, archives["D-Research.zip"])

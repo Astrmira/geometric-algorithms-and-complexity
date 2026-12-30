@@ -1,0 +1,31 @@
+% 四列梯图的五个完美匹配依次对应 1111、112、121、211、22。
+\plate{fig:ladder-five}{%
+\begin{tikzpicture}[x=7.8mm,y=9.1mm,line cap=round]
+ \foreach \k in {0,...,4}{
+  \begin{scope}[xshift=\k*30.3mm]
+   \foreach \i in {0,...,3}
+      \draw[Hairline,line width=.65pt] (\i,0)--(\i,1);
+   \draw[Hairline,line width=.65pt] (0,0)--(3,0) (0,1)--(3,1);
+   \ifcase\k
+      \def\steps{0/1,1/1,2/1,3/1}
+   \or \def\steps{0/1,1/1,2/2}
+   \or \def\steps{0/1,1/2,3/1}
+   \or \def\steps{0/2,2/1,3/1}
+   \or \def\steps{0/2,2/2}
+   \fi
+   \foreach \i/\w in \steps{
+     \ifnum\w=1
+       \draw[Ochre,line width=1.35pt] (\i,0)--(\i,1);
+     \else
+       \draw[Ochre,line width=1.35pt] (\i,0)--++(1,0) (\i,1)--++(1,0);
+     \fi
+     \node[font=\small] at ({\i+(\w-1)/2},-.41) {$\w$};}
+   \foreach \i in {0,...,3}
+      \foreach \y in {0,1}
+         \fill[Ink] (\i,\y) circle[radius=1.49pt];
+  \end{scope}}
+\end{tikzpicture}}{%
+All five perfect matchings of the four-column ladder. Starting from
+the left, take one rung or both rails to the next column. Record a $1$
+or a $2$ and continue on the remaining ladder. The first three choices
+start with a rung, the other two with rails. Thus $F_5=F_4+F_3$.}

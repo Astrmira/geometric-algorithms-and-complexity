@@ -8,11 +8,36 @@ Let the disks grow. Stop when the center of the triangle lies
 inside all three. One mark now does the job. Here is the catch. If
 you have to put the marks on the pins, you still need three.
 
-For the drawing on the title page the pins lie at distance $1.40$
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.79cm]
+  \foreach \k in {0,1,2}{
+    \begin{scope}[shift={(\k*6,0)}]
+      \foreach \t in {0,1,2}{
+       \pgfmathsetmacro{\ang}{90+120*\t}
+       \ifnum\k=0 \draw[draw=Ink,line width=.48pt,fill=Wash] (\ang:1.40) circle (.78);
+       \else \draw[draw=Ink,line width=.48pt,fill=Ochre,fill opacity=.085] (\ang:1.40) circle (1.57);
+       \fi
+      }
+      \foreach \ang in {90,210,330} {
+        \ifnum\k=2 \node[site] at (\ang:1.40) {};
+        \else \node[marked] at (\ang:1.40) {}; \fi}
+      \ifnum\k=2 \node[marked] at (0,0) {};\fi
+      \ifcase\k
+       \node at (0,-3.03) {\itshape Three separate disks};
+      \or
+       \node at (0,-3.03) {\itshape Three pins};
+      \or
+       \node at (0,-3.03) {\itshape One free mark};
+      \fi
+    \end{scope}}
+\end{tikzpicture}
+\end{center}
+
+In all three drawings the pins lie at distance $1.40$
 from the center. The distance between two pins is $1.40\sqrt3$.
 The two radii are $0.78$ and $1.57$. Thus the larger disks reach the
 center before they reach a second pin. Write down which pins each
-disk contains. Both pictures give the same table.
+disk contains. Both radii give the same table.
 \[
 \begin{array}{c|ccc@{\qquad}l}
  &a&b&c\\ \cline{1-4}
@@ -28,8 +53,8 @@ disk contains. Both pictures give the same table.
 \end{array}
 \]
 Where did the saving go? We left the center out of the table. Add
-its column and the two pictures give $000$ and $111$, respectively.
-In the second picture the new column serves every row.
+its column and the two radii give $000$ and $111$, respectively.
+For the larger radius the new column serves every row.
 
 There is a third question we can ask of the very same drawing.
 Suppose someone has paid to lay down the three large disks and
@@ -92,6 +117,20 @@ from $P$. A \emph{weak $\eps$-net} can place marks anywhere. In the
 coverage when it belongs to at least an $\eps$ fraction of them.
 A dual strong net buys input ranges. The midpoint argument above
 solved this last question at $\eps=2/3$.
+
+\heading{Changing the sample without moving the disks}
+Go back to the large disks. Leave them in place and move the three pins from the
+vertices to the midpoints of the three sides. Each disk now
+contains two pins. A single pin misses the opposite disk, while
+any two hit all three. The cheapest strong net has dropped
+from three pins to two. The common center and the three
+private pair regions have survived the move.
+
+For the next drawing we take the circumradius as our unit
+and choose disk radius $1.1$. The same reasoning works because
+$\sqrt3/2<1.1<3/2$.
+
+\input{chapters/figure-selection}
 
 For a range family $\mathcal F$, let $\tau_r(P)$ be the smallest
 strong cost at the integer threshold $r$. Two maxima will recur.

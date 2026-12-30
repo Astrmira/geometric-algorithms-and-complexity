@@ -1,0 +1,31 @@
+% T(1,2) 的一个外部活跃行吸收两个字母。右侧的空心标记表示新的活跃行。
+\plate{fig:freeze}{%
+\begin{tikzpicture}[x=10.35mm,y=7.5mm,line cap=round,line join=round]
+  \node[font=\small\itshape] at (.85,3.79) {Inner copy};
+  \node[font=\small\itshape] at (4.37,3.79) {Outer row};
+  \node[font=\small\itshape] at (8.54,3.79) {After substitution};
+  \foreach \y/\a/\b in {3/x/a,1/y/b}{
+    \draw[Graphite,line width=.59pt,fill=white] (.21,\y) circle[radius=1.97pt];
+    \node at (1.07,\y) {$\a$};
+    \fill[Ink] (.21,{\y-1}) circle[radius=1.97pt];
+    \node at (1.07,{\y-1}) {$\a$};
+    \draw[Graphite,line width=.59pt,fill=white] (7.07,\y) circle[radius=1.97pt];
+    \node at (7.93,\y) {$\a$};
+    \node[text=Rubric] at (8.63,\y) {$\b$};
+    \node[anchor=west,font=\small\itshape] at (9.24,\y) {active};
+    \fill[Ink] (7.07,{\y-1}) circle[radius=1.97pt];
+    \node at (7.93,{\y-1}) {$\a$};
+    \node[anchor=west,font=\small\itshape] at (9.24,{\y-1}) {frozen};}
+  \draw[Graphite,line width=.59pt,fill=white] (3.36,2) circle[radius=1.97pt];
+  \node[text=Rubric] at (4.43,2) {$a\quad b$};
+  \foreach \y in {3,1}
+     \draw[Ochre,-{Stealth[length=1.8mm]}] (5.08,2) to[out=0,in=180] (6.63,\y);
+  \draw[Rubric,densely dashed] (4.38,1.54)--(4.38,-1)--(6.63,-1);
+  \fill[Ink] (7.07,-1) circle[radius=1.97pt];
+  \node[text=Rubric] at (8.28,-1) {$a\quad b$};
+  \node[anchor=west,font=\small\itshape] at (9.24,-1) {frozen};
+\end{tikzpicture}}{%
+Half of $T(1,2)$. The outer row $(a,b)$ distributes its letters
+between the two active rows of $T(1,1)$, then freezes as a pair.
+Each of $x,y,a,b$ occurs once in an active row and once in a frozen
+row. Repeat with fresh letters for the other outer row.}

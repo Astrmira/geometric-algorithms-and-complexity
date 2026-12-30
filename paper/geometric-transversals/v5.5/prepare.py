@@ -6,8 +6,10 @@ import shutil
 
 HERE = Path(__file__).resolve().parent
 NAME = "geometric-transversals-v5.5"
-BASE_ASSETS = ("style.tex", "references.tex", "dyadic-cells.pdf", "threshold-profile.pdf",
-               "checks/planar-assembly.tex")
+BASE_ASSETS = ("checks/planar-assembly.tex",)
+BOOK_ASSETS = ("checks/verify_examples.py", "fonts/OFL.txt", "fonts/STIXTwoMath-Regular.otf",
+               "fonts/STIXTwoText-Regular.otf", "fonts/STIXTwoText-Italic.otf",
+               "fonts/STIXTwoText-SemiBold.otf", "fonts/STIXTwoText-SemiBoldItalic.otf")
 
 
 def digest(path):
@@ -26,6 +28,7 @@ def sources(base):
         for sub in ("", "chapters", "results", "turns", "story")
         for p in (HERE / sub).glob("*.tex")
     }
+    revised.update({name: HERE / name for name in BOOK_ASSETS})
     return inherited | revised
 
 

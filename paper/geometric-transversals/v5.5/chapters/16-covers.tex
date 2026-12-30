@@ -1,0 +1,442 @@
+Given a finite set of sites in $\R^d$, a strictly navigable graph gives every source $s$ an outgoing neighbor strictly closer to each target $t\ne s$ than $s$ is. For a fixed source translated to zero, the remaining sites form a nonempty set $V$. Every site is both a candidate and a target. Selection of $u$ covers $v$ when
+\[
+                \Delta(u,v)=\norm v^2-\norm{u-v}^2
+                            =2u\cdot v-\norm u^2>0.
+\]
+Let $\OPT$ be the fewest candidates covering all targets, and $W$ the minimum of $\sum_u x_u$ subject to $0\le x_u\le1$ and $\sum_{u:\Delta(u,v)>0} x_u\ge1$ for each $v$. We study the supremum $g_1(\R^d)$ of $\OPT/W$.
+
+\claim{\textbf{Order of growth.} Theorem~\ref{thm:navlimit} below determines the leading term. We first show that the worst single-source gap is $\Theta(d^2)$. On exactly $n\ge2$ sites, including the source, the worst gap is
+\[
+                         \Theta\big(\min\{d^2,\ln n\}\big).
+\]
+The same joint order holds for the directed and undirected full-graph covering LPs. The three lower bounds hold on a common integer sample with $O(\log n)$ bits per coordinate.}
+
+For a direct proof of the joint order, one can go to Section~\ref{sec:navlimit}. Its construction gives the three bounds on the same set and keeps track of a fractional budget at a designated source. The intervening constructions isolate the roles of query replication, dimension and precision.
+
+\heading{What drives the lower bound}
+An omitted query forces a purchase in every copy of the query family. Sections~\ref{G8}--\ref{G10} place these copies in the coordinates of the queries. Sections~\ref{G34}--\ref{G37} give a binary construction starting from any kissing configuration. Theorem~\ref{thm:navlimit} determines the leading term using the actual kissing number $\kappa(d)$. Section~\ref{sec:navprecision} explains how to retain this term with $O_\delta(d)$ bits per coordinate when the number of sites is unrestricted.
+
+\heading{What happens in low dimension}
+In $\R^3$ the greedy algorithm processing targets by increasing distance has worst-case ratio exactly 6 against both the fractional and integer optima. The upper bound is a finite integer calculation on directions. Seven integer sites attain the ratio. The sampling bound in Sections~\ref{G25}--\ref{G29} gives 5.59. Sections~\ref{G30}--\ref{G33} use normalized separating directions to strengthen it to $33/14\le g_1(\R^3)\le5.30$. Section~\ref{sec:record} reduces the upper bound to $4.88$. For $W<3/2$, three neighbors always suffice.
+
+For the covering model with no explicit budget, the worst degree of sum of squares needed for exact optimization is $\Theta_d(\sqrt n)$ in fixed dimension $d\ge2$. Adding a budget restores a constant bound.
+
+\section{Copy every query in every group}\label{G2}
+
+A hitting problem has rows $i\in[M]$ and nonempty queries $e\in\mathcal E$, each a subset of the rows. Write $\tau,\tau^*$ for its integral and fractional optima. Assume that distinct integer row vectors $u_i$ and distinct integer column vectors $w_e$ in dimension $r$ satisfy
+\[
+               u_i\cdot w_e\ge1\quad(i\in e),\qquad
+               u_i\cdot w_e\le-1\quad(i\notin e).
+\]
+The family is nonempty. Different columns may induce identical subsets.
+
+\claim{Given $g\ge\tau$ and $1\le b$ with $g\le4^b$, one can realize an instance on $M+g|\mathcal E|$ non-source sites of $\Z^{r+1+16b}$ with $\OPT=\tau$ and $W=\tau^*$.}
+
+\heading{Coordinates and all four types of comparison}
+Choose $g$ sign vectors $z_j\in\{-1,1\}^{16b}$ with $\Delta(z_j,z_l)\le-1$ for $j\ne l$. The binary packing argument in Section~\ref{sec:navlimit}, with $p=8b$, supplies at least $(32/25)^{8b}\ge4^b$ such words. Fix an integer $H\ge\max\{4,r\}$ bounding the absolute values of all entries of $u_i,w_e$. Use
+\[
+       p_i=(u_i,H^3,0), \qquad q_{e,j}=(H^6 w_e,0,H^9z_j).
+\]
+All are nonzero and distinct. Direct comparison gives
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Selected site & Target $p_h$ & Target $q_{f,l}$\\
+\midrule
+$p_i$ & Always covered & Covered exactly when $i\in f$\\
+$q_{e,j}$ & Never covered & Covered exactly when $j=l$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed any two unscaled row or column vectors have inner product of absolute value at most $H^3$. Thus $\Delta(p_i,p_h)\ge H^6-3H^3>0$. The row-to-query margin is $2H^6u_i\cdot w_f-H^6-\norm{u_i}^2$, with the sign of $u_i\cdot w_f$. A query cannot cover a row since $2H^9<H^{18}$. Finally
+\[
+ \Delta(q_{e,j},q_{f,l})=H^{12}
+          \big(\Delta(w_e,w_f)+H^6\Delta(z_j,z_l)\big).
+\]
+The first term in parentheses has absolute value below $H^6$, and the second determines the sign. All margins are nonzero integers. Every coordinate has absolute value at most $H^9$.
+
+\section{The cost of a missed query}\label{G3}
+
+\input{chapters/figure-missed-group}
+
+\lead{Integral value} A hitting set using only row sites covers all targets, including the rows. If the row part of a solution misses $e$, each $q_{e,j}$ must be served from its own group. This costs at least $g\ge\tau$.
+
+\lead{Fractional value} The original fractional solution on row sites alone is feasible, since it has total weight at least one. Conversely take any feasible solution and let $y$ be the smallest total weight of a query group. If $y\ge1$, the total cost is at least $g$. Otherwise the constraints in a lightest group require at least $1-y$ from row sites on every original query. Divide the row weights by $1-y$, capping at one. The result is feasible for the original LP. The total cost is at least
+\[
+                        (1-y)\tau^*+gy\ge\tau^* .
+\]
+This proves exact preservation. One can always take $g=M$.
+
+\heading{A version using arbitrary spherical codes}
+If $g$ unit vectors in dimension $l$ have pairwise inner products strictly below $1/2$, they can replace the sign vectors in $l$ coordinates. First scale the vectors by a common factor until every diagonal margin is at least one and every off-diagonal margin is at most $-1$. This is possible since there are finitely many strict comparisons. The preceding proof now applies with the same factor $H^9$ on this block. All required comparisons of the resulting sites are strict. Scale once more to make their absolute margins at least one. Rounding on a sufficiently fine common grid preserves their signs and keeps the sites distinct. Clearing denominators gives integer coordinates in dimension $r+1+l$. Section~\ref{sec:navprecision} gives a quantitative rounding rule.
+
+\section{A large gap with a short sign factorization}\label{G4}
+
+Let $k\ge1$, $N=2^k$. In the integer grid $[0,N)^2$, labels are the aligned rectangles of width $2^i$ and height $2^{k-i}$ for $0\le i\le k$ whose two block numbers are even, counted from zero. There are $m=(k+3)N/4$ labels. Each grid cell queries all labels containing it. We use the dual rectangle construction of Pach and Tardos \cite{PT13} and the product idea of Kupavskii, Mustafa and Pach \cite{KMP16}.
+
+\heading{Routing around a chosen set}
+Given a set $S$ of labels, round the indices of each block down to even numbers to obtain its representative. Mark the block when its indices have equal parity if the representative is outside $S$, and opposite parity otherwise. At consecutive levels, exactly one input $(2a+e,b)$ and one output $(a,2b+f)$ are marked, where $e,f\in\{0,1\}$. Connect them. The $N/2$ resulting disjoint paths run through all levels. Horizontal blocks increase by inclusion and vertical ones decrease. The first column and last row specify a cell contained in exactly the blocks on that path. These cell queries partition the unselected labels, avoiding $S$.
+
+Take $h$ disjoint copies. A query chooses a cell independently in each and takes the union. With $M=hm$, retain queries containing at least $M/N$ labels. A choice of fewer than $M/2$ rows leaves a missed query of size greater than $M/N$, by choosing a largest avoiding cell in each copy. Giving each row weight $N/M$ is feasible. Thus
+\[
+                   \tau\ge M/2,\qquad \tau^*\le N,\qquad
+                   \tau/\tau^*\ge h(k+3)/8 .                     \tag{G1}
+\]
+
+\heading{An integer sign test}
+Read the binary digits of $s$ in base four to obtain $X_s$. Set $D=4^k$. For a label $(i,a,b)$ take $U=4^i$, $V=4^{k-i}$, $X=X_{a2^i}$, $Y=X_{b2^{k-i}}$. The score on its own cell $(s,t)$ is
+\[
+        3D^2-9(D/U)^2(X_s-X)^2-9(D/V)^2(X_t-Y)^2 .
+\]
+The horizontal distance is below $U/3$ for a match and above $2U/3$ otherwise. The vertical rule is identical. Hence scores exceed $D^2$ on incidence and are below $-D^2$ otherwise. Expand the squares using a common 1 and the four coordinates $(X_s,X_s^2,X_t,X_t^2)$ per copy. The sign dimension is $4h+1$. Nonzero quadratic coefficients identify the copy and level, linear coefficients recover block numbers, and distinct cells give distinct columns. Every coordinate uses $O(k)$ bits.
+
+\section{Dimension and prescribed LP value}\label{G5}
+
+\lead{An explicit bound} Take $h=k$ in (G1). Then $M=k(k+3)2^k/4\le4^k$, as follows by induction for $k\ge2$ with the first two cases checked directly. Apply the transfer with $g=M$ and $b=k$. The dimension is $20k+2$. With at most $N^{2k}$ queries, the core of non-source sites has size
+\[
+                    n_0\le M(1+N^{2k})\le 2^{2k^2+2k+1}.          \tag{G2}
+\]
+For example $H=4^{16k}$ bounds the sign dimension and all coefficients above. The sites therefore have coordinates of absolute value at most $2^{288k}$. In particular
+\[
+                 g_1(\R^{20k+2})\ \ge\ k(k+3)/8 .
+\]
+Allowing extra zero coordinates gives $\Omega(d^2)$ in every sufficiently large dimension.
+
+\lead{Prescribing a budget} Write $g_1(d;w)$ for the supremum over all finite instances with $W\le w$, with no restriction on the number of sites. For every $d\ge1$ and every real $w\ge2$, put $B=d\min\{d,\ln w\}$. Then
+\begin{equation}\label{eq:navbudget}
+              \frac{B}{20000}\le g_1(d;w)\le500B .
+\end{equation}
+This estimate also covers a fixed budget as the dimension grows.
+
+For $d\ge25$ take $h=\floor{d/25}$ and $k=\min\{h,\floor{\log_2 w}\}$. We have $1\le k\le h$ and $M\le4^h$. Taking $b=h$ gives dimension $20h+2\le d$ and $W\le2^k\le w$. Since $d\le50h$ and $\min\{d,\ln w\}\le50k$, (G1) gives $h(k+3)/8\ge B/20000$. For $d<25$, two distinct sites give a gap of one and $B<625$. Section~\ref{G7} proves the upper bound.
+
+\heading{Improving the asymptotic coefficient}
+Drop level zero and share one horizontal cell coordinate across all copies. Mark level zero with the unused representatives unselected. Every copy now has exactly the even starting columns. Combining paths with the same start gives $N/2$ queries partitioning all unselected labels. Thus with $M=h(k+1)N/4$ the argument of (G1) gives a gap of at least $h(k+1)/8$. Sharing the horizontal features lowers the sign dimension to $2h+3$.
+
+We can obtain the required strictly separated directions by comparing volumes. In dimension $l\ge1$, take a largest family $A$ of unit vectors at mutual distances strictly greater than one. Its size is finite by the packing bound in Section~\ref{G6}. Every unit direction $u$ has $u\cdot v\ge1/2$ for some $v\in A$, since otherwise $u$ could be added. For $0\le r<1$,
+\[
+                \norm{ru-v/2}^2\le r^2-r/2+1/4<3/4 .
+\]
+Thus the open unit ball is covered by balls of radius $\sqrt{3}/2$ centered at $v/2$. Comparing volumes gives
+\begin{equation}\label{eq:navcap}
+             \kappa(l)\ge |A|\ge (4/3)^{l/2}.
+\end{equation}
+Consequently the shared-column construction works in dimension $2h+4+l$ whenever $h(k+1)2^k/4\le(4/3)^{l/2}$. The resulting integer sites have $W\le2^k$ and gap at least $h(k+1)/8$.
+
+For example, put $a=\tfrac12\ln(4/3)$ and choose
+\[
+   l=\floor{d/2},\qquad h=\floor{(d-l-4)/2},\qquad
+   k=\floor{(al-3\ln d)/\ln 2}.
+\]
+For large $d$, we have $h(k+1)\le d^2$ and $2^k\le(4/3)^{l/2}/d^3$, so the size condition holds. Since $h/d\to1/4$ and $k/d\to a/(2\ln 2)$, this construction alone gives
+\[
+               \liminf_{d\to\infty}\frac{g_1(\R^d)}{d^2}
+                  \ge\frac{\log_2(4/3)}{128}=0.00324248\ldots .
+\]
+
+\section{Many sources sharing one hard core}\label{G6}
+
+In the directed LP each ordered pair has its own variable. In the undirected LP one variable is shared by the two orientations. At every source, for every other site considered as a target, the sum of the incident choices providing strict progress must be at least one.
+
+\heading{An elementary packing bound}
+Process potential neighbors by nondecreasing distance from a source and select every uncovered site. If $u$ is selected before $v$, then $2u\cdot v\le\norm u^2$ and $\norm u\le\norm v$. Their unit directions have inner product at most $1/2$. In dimension $D$ the open balls of radius $1/2$ about these directions are disjoint inside a ball of radius $3/2$. At most $3^D$ selections suffice. This argument works separately within an affine subspace containing the source.
+
+\heading{Preserving comparisons at exactly $n$ sites}
+Choose $k\ge1$ with $25k\le d$ and $48k^2\le\log_2 n$. Use the integer core from (G2) and remove the original source. With $D_0=20k+5$,
+\[
+ \log_2((1+3^{D_0})n_0)\le 2k^2+2k+2+1.6(20k+5)\le48k^2.
+\]
+Thus $s=n-n_0\ge3^{D_0}n_0$. Add $s$ distinct sources of equal norm in three new orthogonal coordinates. In the cube $\{1,\ldots,H\}^3$ with $H=3s$ there are at most $3H^2$ squared norms, so some value $\rho^2$ occurs at least $s$ times. Scale the core by $2H$. For any new source the core comparison becomes
+\[
+                  (2H)^2\Delta(u,v)+\rho^2 .
+\]
+The original margin is a nonzero integer, and $\rho^2\le3H^2$. Thus all signs persist. Other sources are tied in distance to each core target and cannot serve it. Every added source requires $\tau$ distinct edges to the core. These $s\tau$ edges are distinct even without orientations.
+
+Each new source can pay at most $N$ fractionally for the core and $27$ integrally for the other sources. Each core source can serve everything for at most $3^{D_0}$. Total fractional cost is at most $s(N+28)$. Taking the maximum of opposite directions gives an undirected solution of no greater cost. Both graphs therefore have gap at least
+\[
+                     \frac{k(k+3)}8\frac{N}{N+28}.
+\]
+The specified-source gap is at least as large. Take $k=\floor{\min(d/25,\sqrt{(\log_2 n)/48})}$. For $k=0$ the desired order is bounded by an absolute constant and a line sample suffices. Coordinates use $O(\log n)$ bits. This argument uses exact distance ties among the new sources.
+
+\section{Rounding by sampling halfspaces}\label{G7}
+
+Normalize an optimal fractional solution to a distribution. Each target is covered with probability at least $1/W$ per draw. With $\ceil{W\ln(2n)}$ independent draws the union bound gives a cover with positive probability. This proves $O(\ln n)$.
+
+\heading{An upper bound independent of $n$}
+Set $m=\ceil{128dW\log_2(2W)}$. If a first batch misses a target, choose one by a fixed order. In a second independent batch the number covering it has mean $\mu\ge m/W$ and variance at most $\mu$. Chebyshev's inequality gives probability at least $1/2$ of reaching $m/(2W)$.
+
+Condition instead on $2m$ draws and split them uniformly. Their coverage patterns as a function of a variable target $v$ are the cells cut by $2u\cdot v=\norm u^2$. Boundary patterns occur in full-dimensional cells, by moving the target slightly toward the origin. The number of patterns is at most $\sum_{i=0}^d\binom{2m}i\le(2em/d)^d$ by the hyperplane arrangement recursion. A fixed pattern of $l$ positions falls wholly in the second batch with probability at most $2^{-l}$. Hence the first failure probability is at most
+\[
+                 2(2em/d)^d\,2^{-m/(2W)}<1 .
+\]
+Indeed, for $a=\log_2(2W)\ge1$, one has $\log_2(2em/d)\le10+2a$ and $m/(2W)\ge64da$. Since $W\le3^d$, the gap is $O(d\log(2W))=O(d^2)$. This proves both joint orders by comparison with the lower bounds.
+
+The directed problem decomposes by source. An undirected fractional solution can be copied into both directions at twice the cost. Combine opposite orientations after rounding. The undirected upper bound loses at most a factor two.
+
+\heading{A more precise coefficient}
+Inverting only the candidates makes each target an affine halfspace. Section~\ref{S14} gives the following convenient bound for $d\ge4$,
+\[
+           \frac{\OPT}{W}
+           \le \frac d2\ln W+80d\big(1+\ln\ln(4W)\big)+8 .
+\]
+This estimate also gives the preceding bound of $\ceil{128dW\log_2(2W)}$ selections directly. Indeed $1+\ln\ln(4W)\le\ln(4W)\le 7/5+\ln W$ and $1+\ln W\le\log_2(2W)$. For~\eqref{eq:navbudget}, set $t=\min\{\kappa(d),w\}$ and $m=\min\{d,\ln w\}$. We have $W\le t$, $m\ge1/2$, $\ln t\le2m$ and $1+\ln\ln(4t)\le\ln(4t)\le6m$. Consequently the ratio is at most $dm+480dm+8\le500dm$. When $d<4$, the packing bound gives a ratio of at most $27$, sufficient for both estimates.
+
+Since $W\le\kappa(d)\le3^d$, the last two terms together are at most $336d\ln(2d)$. Indeed $\ln(4\kappa(d))\le(2d)^2$ and $\ln(2d)\ge1/2$. The estimate concerns the error from rounding.
+
+For a numerical upper limit, put $x=1/\sqrt3-1/2$ and $K=(1+x)\ln(1+x)-x\ln x$. The Kabatiansky--Levenshtein estimate at angle $\pi/3$ gives $\ln\kappa(d)\le(K+o(1))d$ \cite[Eq.~(2.6)]{CZ}. This separate asymptotic input contributes an $o(d^2)$ error. We obtain
+\[
+             \limsup_{d\to\infty}\frac{g_1(\R^d)}{d^2}
+             \le K/2=0.13911933\ldots .
+\]
+
+\section{Eight choices in each coordinate pair}\label{G8}
+
+In this construction, the same pair of coordinates tests a vertical interval and distinguishes groups of query sites. We count the fraction of the possible groups that one selected query can cover. We no longer need a separate block of coordinates for spherical codes.
+
+Let $a=101/99$, $C_j=(a^j+a^{-j})/2$ and
+\[
+    C=\frac{4a^{29}}{1+C_{40}+C_{42}+C_{58}},
+       \qquad \alpha=\log_2 C=0.38702124\ldots .
+\]
+\claim{For positive integers $b,k$, write $n=2^k$, $N=8n$. If $Nbk\le C^b$, there is an integer instance in dimension $2b+3$ with
+\[
+         W\le N,\qquad \OPT\ge b(k+1)N/8 .
+\]
+In particular $\liminf_{d\to\infty}g_1(\R^d)/d^2\ge\alpha/32=0.01209441\ldots$.}
+
+\heading{Average over choices after seeing the selected labels}
+Let $E$ comprise the four quarter-turns of each of $(1,0)$ and $(20/29,21/29)$. For each $e\in E$ and uniform $f\in E$ the multiset of $29e\cdot f$ is
+\[
+                         29,-29,20,-20,21,-21,0,0 .
+\]
+For each of $b$ components and each direction $e\in E$ take an $n\times n$ binary table from section~\ref{G4}, dropping level zero. Its labels are blocks $R$ at levels $i=1,\ldots,k$ with both block numbers even. The total number of labels is $M=2b(k+1)n=b(k+1)N/4$. A query chooses one shared even horizontal cell index $s$ and a direction $e_j$ and vertical index $t_j$ in each component. It takes the labels containing $(s,t_j)$ in the corresponding tables. Include a query as a site only when it takes at least $M/N$ labels. Its size is at most $bk$.
+
+Fix any $A$ selected labels. In each table separately use the path partition. Its starting columns are exactly the even $s$, since level zero has no selected representative. Thus we can choose $t_{j,e}(s)$ so that the corresponding queries partition the unselected labels in that table, missing all selected ones.
+
+For fixed $s$ choose the $e_j$ independently and uniformly, taking $t_j=t_{j,e_j}(s)$. Let $Z_s$ be the number of labels in this query. Each unselected label is counted for one start and one direction in its component. Hence
+\[
+                \frac2n\sum_{s\ {\rm even}}\mathbb E Z_s
+                  =\frac{2(M-A)}N .                                \tag{GS1}
+\]
+
+\section{The sites and their coverage tests}\label{G9}
+
+Read each binary index as an octal integer, without normalizing. Write $x$ for the resulting horizontal coordinate and $y_j$ for the vertical coordinate in component $j$. Put
+\[
+       D=8^k,\qquad R=bD,\qquad t=R^{-10},\qquad B=R^{40}.
+\]
+For $e\in E$ denote its counterclockwise quarter-turn by $e^\perp$, and put
+\[
+             z(e,y)=(1-t^2 y^2/2)e+ty e^\perp .
+\]
+A label in component $j$ has direction $e$ and a block at level $i$ whose lower left corner has octal coordinates $(u,w)$. Write $U=8^i$, $V=8^{k-i}$ and $F=(V/U)^2=(V^2/D)^2$. The label and query sites are
+\[
+\begin{aligned}
+ P={}&\big(-1+t^2(V^2/4-Fu^2),\,2t^2Fu,\,-t^2F,\,
+          0,\ldots,tz(e,w),\ldots,0\big),\\
+ Q={}&B Q_0,\qquad Q_0=\big(t,tx,tx^2,z(e_1,y_1),\ldots,z(e_b,y_b)\big).
+\end{aligned}
+\]
+The nonzero planar pair in $P$ occupies component $j$.
+
+\heading{Uniform error and distinctness}
+Replace $P$ by the negative first unit vector and $Q_0$ by the vector with three initial zeros and pairs $e_j$. Each coordinate changes by at most $R^{-4}$. Indeed all octal coordinates are below $D$, $F\le R^4$, and $R\ge8$. Each inner product of two such vectors changes by at most $3(2b+3)R^{-4}\le3R^{-3}<1/16$. In particular label sites cover one another, and no query site covers a label.
+
+Each perturbed pair $z(e,y)$ determines $e$ and $y$. For different directions the dot product is at most $21/29+1/16<4/5$, whereas $\norm{z(e,y)}^2=1+t^4y^4/4$. Projection on $e^\perp$ recovers $ty$. In a label, the third coordinate determines $F$ and therefore the level. The second coordinate then determines $u$. The first coordinate has opposite signs for labels and queries. Thus all sites are distinct and nonzero.
+
+The common factor $116D^2R^{30}$ clears every denominator. The term $F$ has denominator dividing $D^2$, and $tz(e,w)$ has denominator dividing $58R^{30}$. Since the unscaled coordinates have absolute value at most $2B$, all integer coordinates have absolute value at most $R^{80}$. This uses $O(k+\log(2b))$ bits per coordinate.
+
+\heading{A label testing a query}
+The exact inner product is
+\[
+ P\cdot Q_0=t\left[z(e,w)\cdot z(e_j,y_j)-1+
+                 t^2\big(V^2/4-F(x-u)^2\big)\right].
+\]
+Different directions give a negative inner product. For $e=e_j$, divide by $t^3$ to obtain
+\[
+     V^2/4-F(x-u)^2-(y_j-w)^2/2+t^2 y_j^2w^2/4 .
+\]
+The last term is at most $1/16$. In the horizontal block $|x-u|<U/7$, and outside it $|x-u|>6U/7$. The vertical estimates use $V$ in place of $U$. Both follow by summing the octal suffix. Thus the first three terms together exceed $V^2/5$ on incidence and are below $-V^2/9$ otherwise. Since $2Bt^3/5=2R^{10}/5>2>\norm P^2$, coverage is precisely incidence.
+
+\section{What one selected query can do}\label{G10}
+
+Fix a query site $Q'$ with directions $f_j$. Generate a query $Q$ as in Section~\ref{G8}, using its coordinates even if its size is below the threshold. The inner-product estimate gives
+\[
+ \left|Q'_0\cdot Q_0-\sum_j f_j\cdot e_j\right|\le1/16,
+ \qquad \left|\norm{Q'_0}^2-b\right|\le1/16.
+\]
+Even the weak comparison $2Q'\cdot Q\ge\norm{Q'}^2$ requires $\sum_j f_j\cdot e_j\ge b/2-1/8$. Only the independent directions remain in this condition. Taking $\lambda=58\ln a$ gives
+\[
+ \mathbb E e^{\lambda f_j\cdot e_j}=(1+C_{40}+C_{42}+C_{58})/4 .
+\]
+The exponential moment bound on the required event is $e^{\lambda/8} C^{-b}<2C^{-b}$, since $a^{58}<4$.
+
+\heading{Both kinds of selections}
+Suppose a solution takes $A$ labels and $J$ queries. Every query generated by the path partition misses the selected labels. When $Z_s\ge M/N$, one of the $J$ selected queries must cover it. Thus
+\[
+        \Pr[Z_s\ge M/N]\le 2J C^{-b},
+           \qquad \mathbb E Z_s\le M/N+2bkJ C^{-b}.
+\]
+Use (GS1) to obtain $A+Nbk C^{-b}J\ge M/2$. By hypothesis the second coefficient is at most one. Giving each label weight $N/M$ covers all sites. This proves the finite bounds, even allowing ties between queries.
+
+\heading{The joint coefficient}
+For the single-source limit take $b=\floor{(d-3)/2}$ and $k=\floor{\alpha b-4\log_2 b}$. Then $Nbk\le 8C^b k/b^3\le C^b$ for all large $b$. For exactly $m$ sites, use the same $k$ rule with
+\[
+ b=\left\lfloor\min\{(d-6)/2,\sqrt{\log_2 m/\alpha}\}\right\rfloor .
+\]
+There are at most $M+(n/2)N^b$ core sites. The base-two logarithm of this count is at most $\alpha b^2-4b\log_2 b+O(b)$. This leaves room for the three-coordinate source construction in Section~\ref{G6}, with at least $3^{2b+6}$ additional sources per core site. Its possible ties between queries have already been accounted for. The extra fractional cost of at most 28 per source is $o(N)$. All three gaps on the common sample are at least
+\[
+       (1-o(1))\min\{\alpha d^2/32,\,(\log_2 m)/8\},
+                           \qquad \min(d,m)\to\infty .
+\]
+
+\section{Which moment constraints survive?}\label{G11}
+
+Consider any finite feasible covering problem with variables $X_i\in\{0,1\}$, demands $\sum_{i\in A}X_i\ge1$ and objective $\sum_i X_i$. Write $W$ for its LP value. Level $\ell$ of Sherali--Adams tests each inequality against products of at most $\ell-1$ variables or complements, with multilinearization. Thus $\mathrm{SA}_1$ is the LP. Our $\mathrm{SDP}_1$ adds positive semidefiniteness of the moment matrix indexed by $1,X_1,\ldots,X_n$ to $\mathrm{SA}_2$. For $\mathrm{SoS}_{2t}$ we use the Boolean identities, box bounds and individual covering inequalities. The formulation has no additional clause identities or hard budget.
+
+\claim{For all integers $\ell,t\ge1$ the minimum values satisfy
+\[
+ \begin{aligned}
+  W&\le\mathrm{SA}_\ell\le \ell W,\\
+  W&\le\mathrm{SDP}_1\le 2W,\\
+  W&\le\mathrm{SoS}_{2t}\le 2t W .
+ \end{aligned}
+\]
+Each upper bound is witnessed by the moments of a product distribution.}
+
+The lower bounds follow by projecting onto the first moments. Take an optimal LP solution $x$. For a multiplier $K$ let $X_i$ be independent with $\Pr(X_i=1)=p_i=\min\{1,Kx_i\}$. The expected cost is at most $KW$. Each demand either contains a variable equal to one almost surely or satisfies $\sum_{i\in A}p_i\ge K$. We need the moment inequalities even though a sampled assignment can miss a demand.
+
+\lead{Conditioning} Take $K=\ell$. An assignment to at most $\ell-1$ variables removes at most $\ell-1$ from the sum of the means. On a positive-probability event the remaining variables keep their means, so the conditional expected coverage is at least one. A zero-probability event contributes zero on both sides. The box inequalities hold pointwise. For $\ell=2$ the actual second moments give a positive semidefinite matrix, since every squared affine function has nonnegative expectation.
+
+\lead{A degree bound on the energy} Take $K=2t$. Fix a polynomial $f$ of degree at most $t-1$ on the Boolean cube. Write it as a sum of multiples of
+\[
+             \chi_S=\prod_{i\in S}(X_i-p_i),\qquad |S|\le t-1.
+\]
+These products are orthogonal by independence. No normalization is needed, even at $p_i=0$ or $1$. Write $f=g_i+h_i$, where $h_i$ collects the terms with $i\in S$. Counting each squared term at most $t-1$ times gives
+\[
+          \sum_{i\in A}\mathbb E h_i^2\le(t-1)\mathbb E f^2.
+\]
+Independence gives $\mathbb E[X_i g_i^2]=p_i\mathbb E g_i^2$ and $\mathbb E[X_i h_i^2]=(1-p_i)\mathbb E h_i^2$. The second identity follows by factoring $X_i-p_i$ out of $h_i$. Using $g_i^2\le2f^2+2h_i^2$ we get
+\[
+ \begin{aligned}
+ p_i\mathbb E f^2
+ &=\mathbb E[X_i g_i^2]+p_i\mathbb E h_i^2\\
+ &\le 2\mathbb E[X_i f^2]+(2-p_i)\mathbb E h_i^2 .
+ \end{aligned}
+\]
+If the demand has no certain variable, summation yields
+\[
+  2t\,\mathbb E f^2\le 2\,\mathbb E\!\left[f^2\sum_{i\in A} X_i\right]
+                           +2(t-1)\mathbb E f^2 .
+\]
+This is precisely the required covering test after rearrangement. With a certain variable it holds pointwise. The remaining tests hold for actual moments.
+
+\lead{The row construction} In Section~\ref{G4}, after copying the queries, every demand has at least $a=\ceil{M/N}$ row choices. We can set all query variables to zero. For $\ell\le a$, taking each row with probability $1/(a-\ell+1)$ leaves at least $a-\ell+1$ free choices under conditioning, at cost $M/(a-\ell+1)$. For $2t\le a$, probability $2t/a$ gives the sum-of-squares tests at cost $2tM/a\le2tN$.
+
+\lead{All three navigation models} Apply the claim directly to each covering matrix, with one variable per unordered edge in the undirected case. Dividing the integral optimum by the three displayed values preserves at least $1/\ell$, $1/2$ and $1/(2t)$ of the LP gap, respectively, and never increases it. Thus the same integer sites in the joint lower bound work simultaneously for all levels. At every fixed level the worst gap has order $\Theta(\min\{d^2,\ln n\})$ in all three models. The comparison does not identify the leading constants for the stronger relaxations.
+
+\section{A bound from any kissing configuration}\label{G34}
+
+Write $\lambda_d=\log_2\kappa(d)$. The preceding upper bound holds in terms of the actual kissing number in every dimension $d\ge4$. For comparison we give an explicit construction using binary tables, starting from any family of separated directions.
+\claim{For all sufficiently large $d$,
+\[
+ \frac{d\lambda_d}{16}\ \le\ g_1(\R^d)
+       \le\ \frac{\ln 2}{2}d\lambda_d+336d\ln(2d).
+\]}
+For the lower bound as stated, take relative loss $1/4$ in Theorem~\ref{thm:navlimit} and use $\ln 2\ge1/2$. The direct construction in Sections~\ref{G34}--\ref{G37} gives the lower bound with an additive loss of $O(d^{3/2}\ln d)$. In conjunction with~\eqref{eq:navcap}, this construction gives $\liminf g_1(\R^d)/d^2\ge\log_2(4/3)/32$. The common leading term will improve this constant further.
+
+\heading{Six coordinates buy strict separation}
+Start with $L_0$ directions in dimension $D$, where $\log_2 L_0=\Theta(D)$ and all pairwise inner products are at most $1/2$. Keep at least $L_0/D$ directions with first coordinate of magnitude at least $1/\sqrt D$, after a permutation. Restrict the first six coordinates to one common cell of side $D^{-4}$, losing only another polynomial factor. For retained directions $(u,v),(u',v')$, with $u,u'\in\R^6$ and $a=\norm u^2\ge1/D$,
+\[
+  v\cdot v'\le 1/2-a+O(D^{-4}),\qquad
+  \norm v\norm{v'}=1-a+O(D^{-4}).
+\]
+Indeed $\norm{v-v'}^2\ge1-O(D^{-8})$ and the squared norms differ by $O(D^{-4})$, so both norms exceed $1/3$. Normalizing the tails gives pairwise inner products at most $1/2-1/(3D)$ for large $D$.
+
+\heading{Common lengths in short blocks}
+Take the least $t\ge\sqrt D$ of the same parity as $D$. Split the $D-6$ coordinates into $t$ blocks of nearly equal odd sizes $2r_\ell+1$, with $b=\sum r_\ell=(D-6-t)/2$. Round to a grid of step $D^{-5}$, replacing a zero block by one grid step. Total displacement is at most $2\sqrt D\,D^{-5}$. There are at most $2D^{10}$ choices per squared block length. Retain a common list of lengths and renormalize. The remaining $L$ words satisfy
+\[
+ \log_2 L\ge\log_2 L_0-O(\sqrt D\log D),\qquad
+ \text{pairwise inner products}\le 1/2-1/(4D).
+\]
+
+\section{Balancing the use of each table}\label{G35}
+
+In block $\ell$ all words have length $R_\ell>D^{-6}$, with $\sum R_\ell^2=1$. Distinct unit directions in the block have chordal distance at least $D^{-6}$ by the grid spacing. There are at most $q=D^{15\ceil{\sqrt D}}$ of them since $(3D^5)^{2r_\ell+1}\le q$.
+
+\heading{Split heavily used directions}
+Set $H=D^{40\ceil{\sqrt D}}$. In each block separately, split the $c$ occurrences of each direction as evenly as possible among $\ceil{Hc/L}$ nonempty parts. This gives
+\[
+    H\le H_\ell\le H+q\ \text{ parts},\qquad
+    \text{at most } L/H+1\ \text{words per part}.
+\]
+Give the parts of a direction distinct centers on a great circle, spaced evenly over an arc of length $D^{-8}$ starting at that direction. Keep an unsplit direction fixed. The new centers within each block are separated by at least $\zeta=D^{-10}/H$, since $c\le L$. A word $\nu$ now uses the list of centers $e_\ell(\nu)$ and is represented by $z_\nu=(R_\ell e_\ell(\nu))_\ell$. Its displacement is at most $D^{-8}$, so
+\[
+   \norm{z_\nu}=1,\qquad z_\nu\cdot z_\mu\le1/2-1/(5D)
+                  \quad(\nu\ne\mu).
+\]
+
+\heading{Active tables and the cost of omitting a word}
+Take $k=\floor{\log_2 L-\log_2 H-4\log_2 D}$ and $n=2^k$. Each block has $r_\ell$ components, each with one table per center. Each table has $m_0=(k+1)n/4$ labels as in Section~\ref{G8}. Word $\nu$ activates the table at $e_\ell(\nu)$ for each component in block $\ell$. Use one shared even column $s$ and arbitrary vertical indices $t_j$ in the $b$ active tables. Keep queries taking at least $a=bm_0/n$ labels.
+
+Every label covers all labels and precisely the queries taking it. Queries cannot cover queries of different words. We prove these requirements in Section~\ref{G36}. Weight $1/a$ on each label costs $F=m_0\sum_\ell r_\ell H_\ell/a\le n(H+q)$. Consider any solution with $A$ labels and $J$ queries. For each word with no selected query the $n/2$ paths from the even columns partition its unselected active labels as in Section~\ref{G8}. All paths take fewer than $a$ labels, forcing at least $bm_0/2$ selected active labels. Count across these words to obtain
+\[
+     (L/H+1)A\ge(L-J)bm_0/2,\qquad
+     A+J\ge\min\{L,bm_0H/(2+2H/L)\}.
+\]
+The second term is smaller since $Hn\le L/D^4$ and $bk=O(D^2)$. No independence of the block directions is required.
+
+\section{The tangent space holds the table}\label{G36}
+
+For each center $e$ choose a linear isometry $T_e:\R^{2r_\ell}\to e^\perp$ within its block. Write $C=8^k$ and use the binary digits of $s$ as octal digits to get $[s]_8$. Set
+\[
+ \begin{gathered}
+ X_s=[s]_8/C,\quad Y_t=[t]_8/C,\quad U_i=8^i/C,\quad
+ h_i=8^{-i},\quad \gamma_i=(h_i/U_i)^2,\\
+ \rho=D^{-12},\qquad \eta=D^{-40}H^{-4}C^{-2},\qquad B=D^{120}H^{12}C^{10}.
+ \end{gathered}
+\]
+Within each block let $V_\ell$ have pairs $(Y_{t_j},Y_{t_j}^2)$ for its components $j$. Let $u_{j,w}$ have just the pair $(2Y_w,-1)$ in position $j$, zero elsewhere. Use three common coordinates and the blocks, giving dimension $D-3$. A label in component $j$ with center $e$ and rectangle $(i,u,w)$ has common coordinates
+\[
+ \rho^{-1}\big(-1+\eta^2(-Y_w^2+h_i^2/4-\gamma_i X_u^2),\
+                       2\eta^2\gamma_i X_u,-\eta^2\gamma_i\big)
+\]
+and just one nonzero block $e/R_\ell+\eta T_e u_{j,w}$. Call the site $P$. Each query has site
+\[
+ Q=B\big((\rho,\rho X_s,\rho X_s^2),\
+         (R_\ell e_\ell(\nu)+\eta T_{e_\ell(\nu)}V_\ell)_\ell\big).
+\]
+
+\heading{Three kinds of separation}
+The scaled labels $\rho P$ lie within $4\eta^2 C^2+\rho(D^6+2\eta)<1/6$ of the negative first unit vector, so cover one another. Since $\norm Q\ge B>2\norm P$, queries cannot cover labels. For a matching center, orthogonality gives
+\[
+ P\cdot Q/B=\eta^2\big(h_i^2/4-\gamma_i(X_s-X_u)^2-(Y_{t_j}-Y_w)^2\big).
+\]
+The two normalized deviations are below $1/7$ for a match. At least one exceeds $6/7$ for a miss. In the former case $2P\cdot Q>2B\eta^2/(5C^2)>2/\rho^2>\norm P^2$. In the latter the dot product is negative.
+
+For a different center $f$ the main term in $P\cdot Q/B$ is $e\cdot f-1\le-\zeta^2/2$. The remaining terms have total magnitude at most
+\[
+        4\eta^2 C^2+\eta(D^6\sqrt D+2)+2\eta^2\sqrt D<\zeta^2/4.
+\]
+Finally $Q/B$ lies within $2\rho+\eta\sqrt D=o(1/D)$ of $(0,0,0,z_\nu)$. Scaled queries of different words have inner product at most $1/2-1/(6D)$ and norm at least one. Hence neither covers the other.
+
+\section{Bit complexity and joint parameters}\label{G37}
+
+All required comparisons have absolute margin greater than one and all sites have norm at most $2B=2^{O(D)}$. Distinct labels in different blocks are separated by their nonzero blocks. Within a block, distinct centers give separation at least $\zeta/R_\ell-4\eta$. At a common center, different components or different $w$ give tangent distance at least $\eta/C$. The remaining distinctions are detected by $\gamma_i$ or $\gamma_i X_u$, with separation in the common coordinates at least $\eta^2/(\rho C^3)$. Queries of the same word are separated by $B\min(\rho,\eta)/C$ and those of different words by their directions. Labels and queries have first coordinates of opposite sign.
+
+Thus the minimum separation is at least $2^{-O(D)}$. Moving each site by $\delta$ changes a comparison by at most $12B\delta+3\delta^2$. Rounding to step $2^{-cD}$ for a sufficiently large absolute $c$ and clearing denominators gives $O(D)$ bits per integer coordinate.
+
+\heading{From the word count to the gap}
+The count in Section~\ref{G35} gives
+\[
+  \frac{\OPT}{F}\ge\frac{b(k+1)}{8(1+H/L)(1+q/H)}
+             \ge \frac{D\log_2 L_0}{16}-O(D^{3/2}\log D).
+\]
+Use $D=d$ and $L_0=\kappa(d)$. To impose $W\le w$ with $\log_2 w\ge d/10$, use $L_0=\min(\kappa(d),\floor w)$, since $F\le(1+q/H)L/D^4$. For smaller budgets use section~\ref{G8} with $k=\floor{\log_2 w-3}$ and $b=\floor{(d-3)/2}$. Together these give $(1-o(1))d\min(\lambda_d,\log_2 w)/16$ as $\min(d,w)\to\infty$.
+
+\heading{Exactly $m$ sites}
+Put $T=\log_2 m$, $D=\min(d,\ceil{4\sqrt T})$ and $L_0=2^{\floor{\min(\lambda_D,2T/D)}}$. By~\eqref{eq:navcap}, $D\log_2 L_0=\min(d\lambda_d,2T)+O(D)$ and $\log_2 L_0=\Theta(D)$. There are at most $m_0\sum r_\ell H_\ell+L(n/2)n^b$ core sites. The base-two logarithm of this count is at most $bk+O(D)\le T-\Omega(D^{3/2}\log D)$. Use the three spare coordinates as in Section~\ref{G6}. All required signs persist, and the extra fractional cost per source is at most $28=o(F)$. On a common $m$-site sample with $O(\log m)$ bits per coordinate, all three gaps are at least
+\[
+          (1-o(1))\min\{d\lambda_d/16,(\log_2 m)/8\}
+                     \qquad(\min(d,m)\to\infty).
+\]

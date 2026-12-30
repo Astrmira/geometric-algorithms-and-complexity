@@ -30,6 +30,8 @@ Take all sites with $u_i>0$ and add sites with $u_i=0$ to obtain a triple $T$. I
 \]
 The strict inequality uses the positive entries of $u$, of which there is at least one. Thus omitting $T$ from the full sample leaves a net. Any ball missing the retained sites could contain at most two of the omitted ones.
 
+\input{chapters/figure-six-signs}
+
 \heading{Ten sites on which no four can be omitted}
 Take the \hyperref[cert:ten-sites]{ten points of Appendix~\ref{app:sites}}.
 Every four-set contains a triple cut out by an open ball on the full sample. This property passes to every subset of the sites. Consequently any net on any $N$ of these sites, $6\le N\le10$, must select at least $N-3$ of them.
@@ -252,20 +254,7 @@ Then $H(v)=0$, $H'(v)=2A_v z_v$ and $J(v)=A_v(d_v^2-z_v^2)$. Thus the function $
 \]
 The leading expression is positive exactly on the interval, and strictly negative elsewhere in the two clusters. The strict negative set of $F_\delta$ is a ball by completing squares. Finitely many choices allow one $\delta$ for the whole sample.
 
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm]
-\foreach \x/\label in {0/{Cluster $i$},6.6/{Cluster $j$}} {
- \node[lab,anchor=west] at (\x,.56) {\label};
- \foreach \a in {0,...,5}{
-  \node[pt,fill=Sea] at (\x+.25+.77*\a,0) {};
-  \node[lab] at (\x+.25+.77*\a,-.37) {\a};
- }
-}
-\foreach \x in {1.79,7.62,8.39}
- \node[circle,draw=Ink,thick,fill=white,inner sep=2.45pt] at (\x,0) {};
-\node[lab,text=Slate,anchor=west] at (0,-.92) {A ball takes the filled sites. The omitted intervals are chosen separately.};
-\end{tikzpicture}
-\end{center}
+\input{chapters/figure-cluster-intervals}
 
 \heading{Integral lower bound}
 If each of two clusters has at most one selection, omit the selected site in each, choosing an arbitrary singleton for an empty cluster. The resulting ball misses the selection and has $2t-2$ sites. Thus all but at most one cluster require two choices. For $r=t$ each cluster needs a choice, since a small ball can take the entire cluster in isolation.

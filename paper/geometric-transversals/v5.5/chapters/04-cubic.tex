@@ -9,7 +9,9 @@ The order of the quantifiers is important. First fix $0<l<h<\infty$, and only th
 \section{A finite table and its count}
 Our starting point is the block substitution of Nivasch~\cite{Niv}. A letter denotes a column. An active row is an ordered list of $m$ letters. Every letter has a single active occurrence and $r$ other occurrences in rows called frozen. Only frozen rows will become sample points. For $r=0$ use two disjoint active rows. For $m=1$ use two active rows, each followed by $r$ singleton copies of its letter.
 
-To build $T(r,m)$ take an inner $T(r,m-1)$ with $f$ active rows and an outer $T(r-1,f)$ with $g$ active rows. Replace each outer active row $(v_1,\ldots,v_f)$ by a fresh copy of the inner table, appending $v_i$ at the end of its $i$th active row. Just after the copy freeze $(v_1,\ldots,v_f)$. Preserve all previously frozen rows. We may cut any frozen list into consecutive pieces, read in reverse order of pieces. If cut every $M$ positions, write $n$ for the number of frozen rows, $s$ for the active count and $L$ for the number of letters. With $E_i$ the frozen rows of letter $i$ we have
+To build $T(r,m)$ take an inner $T(r,m-1)$ with $f$ active rows and an outer $T(r-1,f)$ with $g$ active rows. Replace each outer active row $(v_1,\ldots,v_f)$ by a fresh copy of the inner table, appending $v_i$ at the end of its $i$th active row. Just after the copy freeze $(v_1,\ldots,v_f)$. Preserve all previously frozen rows.
+
+\input{chapters/figure-freeze} We may cut any frozen list into consecutive pieces, read in reverse order of pieces. If cut every $M$ positions, write $n$ for the number of frozen rows, $s$ for the active count and $L$ for the number of letters. With $E_i$ the frozen rows of letter $i$ we have
 \begin{equation}\label{eq:counts}
 \begin{gathered}
  L=ms,\quad |E_i|=r,\quad |E_i\cap E_j|\le1\ (i\ne j),\qquad
@@ -135,6 +137,8 @@ At $s=tx$ this equals $t^3 B_t(x)$ with $B_t=c_0+(c_1x+c_2x^2)/D(s)+c_3x^3/D(s)^
  Y(tx)y+ut^3y^2/2-B_t(x)-uyL,\qquad L=-t^2c_1/4-tc_2/4-c_3/8.
 \]
 The limit is $y-c(x)$. Fix small $t$ and then small $u$ uniformly over the table. The diagonal quadratic coefficients are $1+uc_3/4$ and one. Completing squares gives ellipses converging to the radius-$\sqrt2$ disk. An axis scaling and translation place them in the prescribed neighborhood. In particular they may all contain zero with ratios strictly in $(l,h)$. At fixed $t$ the distinct circular sites are strictly exposed by their tangents before the $u$ perturbation, so strict convex position persists. The comparison margins also permit rational rounding and a common dilation to integer centers, semiaxes and sites.
+
+\input{chapters/figure-local-cubic}
 
 \section{Transposing and passing to envelopes}\label{sec:dual-lower}
 For the dual problem denote the active count in \eqref{eq:counts} by $s_0$ and take a new parameter $s\ge24000$. Cut at $M=s$, with $r=2^s$ and $m=4s^2$. Keep just the rows of full degree $s$, say $H$ of them. Summing $(s+1)d_x\le s^2+s\mathbf1_{d_x=s}$ and using $L=4s^2s_0$ gives

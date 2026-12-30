@@ -200,6 +200,18 @@ Every marked row occurs on a path, proving the covering assertion.
 Averaging gives~\eqref{eq:miss}.
 \end{proof}
 
+\lead{Reading the cover}\label{sec:reading-cover}
+Set $d=4$ and $S=\varnothing$. The red points mark the centers of
+the cells $(2i,2\operatorname{rev}_3(i))$, $0\le i<8$, where
+$\operatorname{rev}_3$ reverses three binary digits, including leading
+zeros. For example, $001$ becomes $100$, giving the cell $(2,8)$.
+At each interior level the low bits of the two block indices read the
+same bit of $i$. The two indices together recover all three bits.
+Thus every marked block occurs once, and each of the $28$ even-even
+blocks contains exactly one point. Eight disjoint vertical strips
+make this optimal. The proof above also routes around a prescribed
+set $S$. This extra freedom gives the lower bound in the dual problem.
+
 \subsection{Transfer to strong nets}
 
 A \emph{realization} in a family $\mathcal F$ on $X$ consists of a point $p_R\in X$ for each row and a range $F_Q\in\mathcal F$ for each cell, with
@@ -424,6 +436,8 @@ On the chosen point, $vY_R^2=h^2$, so
 In particular the horizontal half-width of the ellipse at this height, when defined, is $h\sqrt{2-h^2}$.
 The substitution $Y_R\mapsto Y_R^2$ makes this width comparable to $h$ throughout the incidence region.
 
+\input{chapters/figure-cap}
+
 \begin{proposition}\label{prop:ellipse}
 These points and ellipses realize~\eqref{eq:faithful} in $\E^*$.
 More precisely, if $D$ denotes the value in~\eqref{eq:Dmargin}, then
@@ -495,6 +509,8 @@ $(x-a)^2$, $v^2y^2$, $-2vy$, and $\lambda^2y^4$, respectively.
 
 The factor outside the parentheses in~\eqref{eq:power} is positive.
 Hence $\tau$ has no influence on the incidence decision.
+
+\input{chapters/figure-lift-sections}
 It remains to choose $\lambda$ independently of the row and the query, even though the positive margin $h^2/2$ available at an incidence may be very small.
 
 \begin{lemma}[One scale for all entries]\label{lem:scale}

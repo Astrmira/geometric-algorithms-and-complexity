@@ -1,0 +1,35 @@
+% A、B、C 的平方范数在参考度量下相同。轴比穿过参考值时三条对角线同时翻转。
+\plate{fig:six-pairs}{%
+\begin{tikzpicture}[x=2.03mm,y=2.03mm,line cap=round,line join=round]
+ \foreach \k in {0,1,2}{
+   \begin{scope}[shift={(\k*25,0)}]
+    \coordinate (A) at (-6,8);  \coordinate (a) at (-2.4,3.2);
+    \coordinate (B) at (-8,-6); \coordinate (b) at (-3.2,-2.4);
+    \coordinate (C) at (10,0);  \coordinate (c) at (4,0);
+    \draw[Graphite,line width=.5pt] (A)--(B)--(C)--cycle
+      (a)--(b)--(c)--cycle (A)--(a) (B)--(b) (C)--(c);
+    \ifnum\k>0
+      \draw[Ink,line width=.87pt,dash pattern=on 2.5pt off 1.55pt]
+        (B)--(a) (C)--(a) (C)--(b);
+    \fi
+    \ifnum\k=1\else
+      \draw[Ochre,line width=1.08pt] (A)--(b) (A)--(c) (B)--(c);
+    \fi
+    \foreach \v in {A,B,C,a,b,c}
+      \fill[Ink] (\v) circle[radius=1.85pt];
+    \ifnum\k=0
+      \node[above] at (A) {$A$};
+      \node[left] at (B) {$B$};
+      \node[right] at (C) {$C$};
+    \fi
+  \end{scope}
+ }
+ \node at (1,-9.8) {$\rho<1$};
+ \node at (26,-9.8) {$\rho>1$};
+ \node at (51,-9.8) {$K_6$};
+\end{tikzpicture}}{%
+Three diagonals change at once. The inner triangle is $2/5$ of
+the outer one about the origin. In each of the three intervening
+quadrilaterals, changing the sign of $\rho-1$ exchanges the diagonal
+certified by a lower face. Superimpose the two drawings. All fifteen
+pairs occur, so at most one of the six sites can be omitted.}
