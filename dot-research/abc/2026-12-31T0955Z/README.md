@@ -1,0 +1,3 @@
+# C4: adaptive exact tangent cuts and strict Voronoi splitting
+
+Six independent native Python replays exit 0. Adaptive rational cuts are valid global envelope supports, not an exclusion at G=10. Fixed-stock strict split gives a class-3 eight-point contrast strictly below 45.4717, independently verifies 36 actual ellipse witnesses / 288 signs and all pairs; overall upper unchanged (<39.8014715). Analytic obstruction excludes this specific K7 source-family strict-split mechanism in its fixed-parameter coalescence limit, independently verified source blobs and both ownership types; not all K7/K8 or higher-order collisions. 257 finite controls (181 actual K7) are supplementary. Full native logs included.
