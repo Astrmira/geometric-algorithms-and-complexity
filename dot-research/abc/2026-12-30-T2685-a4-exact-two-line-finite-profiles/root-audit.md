@@ -1,0 +1,1 @@
+Both native Node replays exited zero and matched the frozen complete split-control JSON plus meta exactly (305 and 328 actual stocks). Restricted to prescribed parallel or intersecting support lines, not unrestricted pair depth.
