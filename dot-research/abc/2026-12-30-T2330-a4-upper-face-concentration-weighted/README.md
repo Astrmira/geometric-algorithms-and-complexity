@@ -1,0 +1,1 @@
+Independent native replay of replay.js: combine the concentration array from data-1.json, data-2.json, data-3.json with data-meta.json; the complete output matched exactly, including all rational signs and counters. The theorem is general weighted finite support, not a new numerical global constant.
