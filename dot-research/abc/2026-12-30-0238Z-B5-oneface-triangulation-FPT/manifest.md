@@ -1,0 +1,3 @@
+# Manifest
+Proof /agent_notes/geometry_campaign/abc-resume-20261229/b5-oneface-triangulation-core-fpt-proof.md
+Standalone source /agent_notes/geometry_campaign/abc-resume-20261229/b5-oneface-triangulation-core-fpt-replay.js (16874 bytes SHA256 09608ee31176f04262f3d3f6c8af72abbb15d7b14388187851b8d046190bbae5), output /agent_notes/geometry_campaign/abc-resume-20261229/b5-oneface-triangulation-core-fpt-native.json. Native Node 24.24.0 wall 9.030s exit0. No external replay dependencies.
