@@ -1,0 +1,1 @@
+Root inspected exact convex graph chord interpolation bound and physical moving full-jet score identity, native JSON match. Rank-two cubic/quartic with one absolute small curvature derivative, other may be full size. Intermediate near-orthogonal but unbounded normalized derivative, secondary rank1/horn still open.
