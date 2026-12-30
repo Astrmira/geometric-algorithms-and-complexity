@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 301 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 302 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -324,7 +324,7 @@
 | 279 | [four_step_counts_and_geometric_reports.py](four_step_counts_and_geometric_reports.py) | 2098–2100　四步重数、几何重合及十一条路径的分档 | [记录](全量复算.txt#L1741-L1744) |
 | 280 | [two_projections_for_sixteen_paths.py](two_projections_for_sixteen_paths.py) | 2101　两端谱矩阵的路径数及十六条路的阈值 | [记录](全量复算.txt#L1746-L1748) |
 
-## 第 281 至 301 组
+## 第 281 至 302 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -349,3 +349,4 @@
 | 299 | [avoiding_crowded_values_in_local_boxes.py](avoiding_crowded_values_in_local_boxes.py) | 2181–2182　过密细区间、少量颜色同时避开禁表与水平格的原像 | [记录](全量复算.txt#L1842-L1845) |
 | 300 | [ordered_walks_tangent_exceptions_and_dual_curves.py](ordered_walks_tangent_exceptions_and_dual_curves.py) | 2183–2188　递增路、切向例外、常值转移与对偶曲线 | [记录](全量复算.txt#L1847-L1850) |
 | 301 | [inverting_walks_and_counting_matrix_layers.py](inverting_walks_and_counting_matrix_layers.py) | 2189–2190　非交换换元、按误差区间拆点和位串配对 | [记录](全量复算.txt#L1852-L1855) |
+| 302 | [sampling_paths_and_bracketing_crossings_on_contact_sheets.py](sampling_paths_and_bracketing_crossings_on_contact_sheets.py) | 2191–2195　三步区间抽样、双侧反求交点和接触曲面的两个坐标图 | [记录](全量复算.txt#L1857-L1861) |
