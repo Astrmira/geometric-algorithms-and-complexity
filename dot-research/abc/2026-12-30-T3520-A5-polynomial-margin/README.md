@@ -1,0 +1,1 @@
+Independent root proof review and exact native control match. Minimal uniform dimension with gamma >= c_(a,m) r^-6 and logarithmic bit parameters; upper packing not matching. Scope full unit-direction table, fixed threshold and group size.
