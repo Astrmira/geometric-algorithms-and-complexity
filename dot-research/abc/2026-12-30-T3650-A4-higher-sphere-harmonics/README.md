@@ -1,0 +1,1 @@
+Root reviewed zonal harmonic ODE/energy, local Bessel limit, odd parity and rotational finite-rank lower. Native exact rational Bernstein/energy replays matched. General fixed H^d shell, d>=3, exact comparisons including ties. Sharp order only among rotationally invariant dot kernels; unrestricted map lower remains logarithmic.
