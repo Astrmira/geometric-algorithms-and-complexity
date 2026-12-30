@@ -1,0 +1,69 @@
+{
+  "title": "Global sixteen-point convex-cap Tverberg normal form and exact generic direction matroid",
+  "entries": [
+    {
+      "file": "proof.md",
+      "path": "/agent_notes/abc-c5-tverberg-four-block-normal-form/proof.md",
+      "sha256": "b35371541297808338d72ef9dc98e223dbb078c83f8a4e0250fb3bbf3b5ec2d0",
+      "bytes": 15611
+    },
+    {
+      "file": "verify.py",
+      "path": "/agent_notes/abc-c5-tverberg-four-block-normal-form/verify.py",
+      "sha256": "4dcd93d6570ef9527da4483e6a6dcf2ad53c82187240544f84383ee57021e015",
+      "bytes": 6433
+    },
+    {
+      "file": "input.json",
+      "path": "/agent_notes/abc-c5-tverberg-four-block-normal-form/input.json",
+      "sha256": "dee7ff48039aa739d4ee93e37d2efb252f8c1d719828237407bd73232ab399ae",
+      "bytes": 688
+    },
+    {
+      "file": "replay.txt",
+      "path": "/agent_notes/abc-c5-tverberg-four-block-normal-form/replay.txt",
+      "sha256": "ddf398b26ded3b2cefd09420d177bfca8365df75b8c246380fd6a55fedd9902c",
+      "bytes": 2233
+    }
+  ],
+  "run": "python3 verify.py",
+  "summary": {
+    "profiles": [
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        5
+      ],
+      [
+        3,
+        3,
+        5,
+        5
+      ],
+      [
+        2,
+        4,
+        5,
+        5
+      ]
+    ],
+    "minimalCircuits": [
+      4324,
+      4269,
+      4214,
+      3994
+    ],
+    "actualMain7Partitions": 4,
+    "actualRank4Checks": 7280,
+    "actualMinimalCircuits": 16801,
+    "completeTripleCatalogComparisons": 2240
+  },
+  "scope": "Necessary global reduction for a convex sixteen-point strict affine cap counterexample, hence includes original physical ordinary balls via sphere lift. Strong genericity proof, complementary annihilators, four positive blocks, only negative score constant, exact Hall matroid skeleton. Four actual rational controls. Does not exclude all allowed oriented sign families or establish free H16."
+}
