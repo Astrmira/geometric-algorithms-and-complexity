@@ -1,0 +1,1 @@
+const fs=require('fs');const D=JSON.parse(fs.readFileSync('data.json','utf8')),code=['physical.js','interval.js','dp.js','extended.js','driver.js'].map(n=>fs.readFileSync(n,'utf8')).join('\n');console.log(JSON.stringify(new Function('D','report',code)(D,x=>console.error(JSON.stringify(x)))));
