@@ -1,0 +1,56 @@
+{
+  "title": "C5 optimal convex-conic zonoid metric relaxation and strict actual convex/symmetric-norm gaps",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 17747,
+      "sha256": "390193b009e69b44f2df2881ada6cd20bee8490ac7828ee60b3d49d0aeb41c3e"
+    },
+    {
+      "name": "input.json",
+      "bytes": 5582,
+      "sha256": "2f4da5991f94c7d2cea3fa81b94a67b5fd7e0861b1c777d568efcd3825f057ba"
+    },
+    {
+      "name": "symmetric.json",
+      "bytes": 7806,
+      "sha256": "0fc86d6836d78829f2a7bc1aed5bb99e9056700b34f588ef0d7397ac76ad6399"
+    },
+    {
+      "name": "positive.json",
+      "bytes": 10022,
+      "sha256": "51a046fa9d6968f492097bc2326f58aa0629c1821407f37d225099e83091777e"
+    },
+    {
+      "name": "profiles.json",
+      "bytes": 5233,
+      "sha256": "b8d0a987ff8acca70c4576ec61cf852a862c78a380fcd21d8b72a4e855e250b0"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 4739,
+      "sha256": "8054c0e4327d132f4642a879a8842a4a09fd1f281845c70a8974707f5869bd5e"
+    },
+    {
+      "name": "robust.py",
+      "bytes": 2795,
+      "sha256": "9a320e75b4769e75f31215caa4bb90d93dbe3864e6954b7941eabe063aaf8c0f"
+    },
+    {
+      "name": "ballutil.py",
+      "bytes": 3246,
+      "sha256": "400f9b29d3244ed840b62c760fa6e35ae7b590915c32f5eb368a7c769e4bb7fc"
+    },
+    {
+      "name": "replay.txt",
+      "bytes": 2220,
+      "sha256": "2d4ba46ebd9548d09a829e38aa0eb217b144b89cc6c1af0c16d05dd9d9491ebc"
+    },
+    {
+      "name": "replay-2.txt",
+      "bytes": 2220,
+      "sha256": "2d4ba46ebd9548d09a829e38aa0eb217b144b89cc6c1af0c16d05dd9d9491ebc"
+    }
+  ],
+  "replay": "python3 verify.py && python3 robust.py"
+}
