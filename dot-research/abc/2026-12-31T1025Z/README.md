@@ -1,0 +1,3 @@
+# C6: historical planar boundary graph controls all actual signed extreme-height D-lift facets
+
+For arbitrary GP planar projection and signed extreme heights, every actual four-dimensional inscribed facet contains a historical boundary edge. Thus tau<=floor(2h/3), weak chi<=3, surrounding initial triangle gives exact tau=2. For iid independent continuous coordinate product projection distribution E tau<=4/3(H_m²+H_m^(2)). This is an architecture-specific obstruction, not a universal C6 independence theorem. Native independent exact JSON matches 12 real stocks, 297 actual sphere facets, 17,280 insertion permutations, 46,233 Pareto rank permutations.
