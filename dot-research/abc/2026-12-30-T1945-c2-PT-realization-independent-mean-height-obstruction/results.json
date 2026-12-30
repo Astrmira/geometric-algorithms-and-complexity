@@ -1,0 +1,72 @@
+{
+  "banks": [
+    {
+      "depth": 1,
+      "n": 2,
+      "rows": 2,
+      "systems": 4
+    },
+    {
+      "depth": 2,
+      "n": 4,
+      "rows": 5,
+      "systems": 32
+    },
+    {
+      "depth": 3,
+      "n": 8,
+      "rows": 12,
+      "systems": 4096
+    },
+    {
+      "depth": 4,
+      "n": 16,
+      "rows": 28,
+      "systems": 200
+    },
+    {
+      "depth": 5,
+      "n": 32,
+      "rows": 64,
+      "systems": 200
+    },
+    {
+      "depth": 6,
+      "n": 64,
+      "rows": 144,
+      "systems": 200
+    },
+    {
+      "depth": 7,
+      "n": 128,
+      "rows": 320,
+      "systems": 100
+    },
+    {
+      "depth": 8,
+      "n": 256,
+      "rows": 704,
+      "systems": 100
+    },
+    {
+      "depth": 9,
+      "n": 512,
+      "rows": 1536,
+      "systems": 100
+    }
+  ],
+  "maskSystems": 5032,
+  "markedPaths": 72452,
+  "actualBlockCellChecks": 560136,
+  "actualQueryHitChecks": 206115,
+  "forbiddenHitChecks": 206115,
+  "uniqueCoverageChecks": 352520,
+  "weightedAveragingChecks": 5032,
+  "approxColumnErrorChecks": 72452,
+  "approxMissedQueryChecks": 5032,
+  "approxHeavyMissedChecks": 764,
+  "exactSmallSearchCases": 90,
+  "exactSmallCandidateNets": 222,
+  "exactSmallWeightNecessityChecks": 222,
+  "exactSmallOptimalityChecks": 90
+}
