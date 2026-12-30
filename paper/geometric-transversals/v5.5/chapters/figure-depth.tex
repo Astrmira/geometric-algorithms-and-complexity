@@ -1,0 +1,35 @@
+% 正六边形的三对对径点迫使中心深度至少为三。右图仅须删除最右顶点。
+\plate{fig:depth-delete}{%
+\begin{tikzpicture}[x=18mm,y=18mm,line join=round,line cap=round]
+  \foreach \d in {0,3.8}{
+    \begin{scope}[shift={(\d,0)}]
+      \draw[Hairline,line width=.68pt]
+       (0:1)--(60:1)--(120:1)--(180:1)--(240:1)--(300:1)--cycle;
+    \end{scope}
+  }
+  \draw[Ink,fill=Wash,line width=.72pt] (120:1)--(180:1)--(240:1)--cycle;
+  \foreach \a in {0,60,120}
+    \draw[Graphite,line width=.34pt,densely dotted] (\a:1)--({\a+180}:1);
+  \draw[Rubric,densely dashed,line width=.56pt] (0,-1.03)--(0,1.03);
+  \foreach \a in {120,180,240}
+    \fill[Ink] (\a:1) circle[radius=1.8pt];
+  \foreach \a in {0,60,300}
+    \draw[Ochre,line width=.9pt,fill=white] (\a:1) circle[radius=2.18pt];
+  \fill[Ochre] (0,0) circle[radius=1.92pt] node[above right=1pt] {$z$};
+  \node at (0,-1.32) {$d_T(z)=3$};
+  \begin{scope}[shift={(3.8,0)}]
+    \draw[Ink,fill=Wash,line width=.72pt]
+     (60:1)--(120:1)--(180:1)--(240:1)--(300:1)--cycle;
+    \draw[Rubric,densely dashed,line width=.56pt] (.72,-1.03)--(.72,1.03);
+    \foreach \a in {60,120,180,240,300}
+       \fill[Ink] (\a:1) circle[radius=1.8pt];
+    \draw[Ochre,line width=.9pt,fill=white] (1,0) circle[radius=2.18pt];
+    \fill[Ochre] (.72,0) circle[radius=1.92pt] node[above right=1pt] {$z'$};
+    \node at (0,-1.32) {$d_T(z')=1$};
+  \end{scope}
+\end{tikzpicture}}{%
+Delete the hollow vertices. The shaded hull no longer contains the
+marked point. At the center every closed halfplane meets each of
+the three antipodal pairs. The right halfplane attains three. At
+$z'=(0.72,0)$ the corresponding halfplane contains just the rightmost
+vertex. Both points hit the original hexagon, at different depths.}

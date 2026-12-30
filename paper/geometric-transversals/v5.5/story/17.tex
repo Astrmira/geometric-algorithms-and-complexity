@@ -1,0 +1,77 @@
+\scene{17}{The price of missing two candidates}
+Consider a cover that needs three neighbors. Whatever two
+candidates we choose, some target rejects both. This is the
+first fact we can use without knowing which three neighbors
+an optimal solution buys.
+
+Give the candidates optimal fractional weights of sum $W$,
+then divide by $W$ so they form a probability distribution.
+Every target accepts mass at least $1/W$. The candidates
+it rejects have mass at most $1-1/W$. If $W=4/3$, for
+instance, every pair of candidates must fit in some rejected
+region of mass at most $1/4$.
+
+\heading{From a fraction to a picture}
+Invert the sites about the source as in Chapter~\ref{ch:nav}.
+A rejection is a closed halfspace. So if we can find two
+points that cannot be enclosed together by a halfspace of
+mass below $\beta$, we have
+\[
+                   1-\frac1W\ge\beta,\qquad
+                   \frac3W\le 3(1-\beta).
+\]
+Here the direction of the optimization matters. For each pair,
+make its halfspace as light as possible. Then choose the pair
+for which this lightest mass is largest.
+
+For a one-dimensional picture, put equal weights on five
+points in order. Every halfline containing both extremes
+contains all five points. This pair has depth one.
+
+In the plane put equal weights on the vertices of
+a regular pentagon. An adjacent pair can be cut off by a
+halfplane of mass $2/5$. A diagonal needs at least three
+vertices, since a halfplane selects a cyclic interval.
+Three consecutive vertices suffice, so the maximum pair
+depth is $3/5$. In both examples the pair doing the work
+is one we would find hard to isolate.
+
+\heading{All the rejecting planes have an orientation}
+The step from geometry back to navigation is harder. The
+rejecting planes come from targets that are themselves
+candidates. They may also have to face the same way. At a
+fractional price $W<3/2$ in space, the inverted sites are all
+on one side of a plane through the origin. Make its normal
+vertical. Every rejected region now has the form
+$z\le ax+by+c$. We may therefore study downward halfspaces.
+But after doing so, can we turn an arbitrary collection of
+light downward halfspaces back into a real navigation instance?
+
+Section~\ref{v:downward} proves that we can in the regime
+needed for the extremal problem. The proof chooses a shear, then introduces
+a site for each plane. The shear lets us rule out cheap
+covers that use those new sites. It exists for an elementary
+reason. In a finite list of pairwise overlapping open
+intervals the greatest left endpoint is strictly below the
+least right endpoint. Here the intervals consist of slopes.
+
+\heading{A different use for a shallow cut}
+Later in the chapter the object to be controlled will be a
+cell of a partition. Suppose we replace a small triangle in
+space by its supporting plane. The plane may pass through
+a cell far from the triangle. Doing this with many triangles
+can create many spurious conflicts. A cutting for the triangles
+has to bound how many actual triangles meet the \emph{interior}
+of each cell. Theorem~\ref{thm:exact-cutting} charges the
+extra cells to genuine multiple intersections. When no $d$
+input simplices meet, the bound falls to $O_d(r^{d-1})$.
+This existence result leaves open how rapidly the partition
+can be found.
+
+\door{For the pair problem see Section~\ref{v:downward}. For the
+partition problem see Theorem~\ref{thm:exact-cutting}. Which
+certificates can prove a price is optimal?}{ch:rank}{What an exact budget changes}
+\deepstart{17}{Greedy choices, small fractional optima and deep pairs}
+We begin in Euclidean three-space. The preliminary greedy estimate
+will be a comparison with the fractional optimum. The sharper
+questions require using the geometry of rejected pairs.

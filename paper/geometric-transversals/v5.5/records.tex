@@ -1,0 +1,149 @@
+\section{Proof records for this edition}\label{v:records}
+Each heading below returns to the corresponding argument.
+These records distinguish a proof for every input from a
+finite certificate and from a calculation on one example.
+In particular, a check of every entry of a fixed incidence
+table can prove its realization. The general upper bounds
+require their separate arguments. Appendix~\ref{ch:lean}
+states which reductions and inequalities have formal proofs.
+The presence of a calculation here carries no implication
+of formal verification.
+
+The expanded volume includes the three original attachments
+\file{B-Computations.zip}, \file{C-Lean.zip} and
+\file{D-Research.zip}, unchanged. They preserve the proofs,
+code and reference tables of v5. The fourth attachment,
+\file{E-Supplement.zip}, supplies this edition's text,
+page tables, additional source material and checks.
+Start with \file{README.md} inside its \file{v5.5} folder.
+The two page tables distinguish the printed page number
+from the page in the PDF file, which counts the front matter.
+
+\lead{One example}
+To verify the $49$ triples, use the coordinates in
+Section~\ref{cert:roster49}. For a second copy of the data,
+open \file{research/abc.zip} and look under \file{A0886}.
+The directory name is a source identifier and never a
+theorem number. In the same way the identifiers beginning
+with O refer to \file{research/parity.zip}. Numbered notes
+are in \file{notes}. The table \file{proofs.tsv} connects
+these identifiers to the hypotheses used here. The sources
+include intermediate bounds, corrections and exploratory
+examples. The scope of each result is stated in the text.
+
+\begingroup\small\raggedright
+
+\heading{Chapter~2}
+\proofitem{pencil}{A common distance on every ray}{The unit-radius lower bound transfers to concurrent lines. The inversion used for circles generally changes the radii.
+\textcolor{Slate}{A0630, A0635.}}
+
+
+\heading{Chapter~4}
+\proofitem{clocks}{Cubic winners on a time grid}{The positive lists are in \file{words.xz}. The two signed sums use \file{obstructions.json}. The program \file{cubics.py} regenerates the list of words and evaluates the polynomials over the integers.
+\textcolor{Slate}{A0974, A0982.}}
+
+\proofitem{longwords}{Lengths on 26 and 27 letters}{The exclusions use the one- and two-letter deletion tests. The explicit words and the cubic root intervals serve different lower bounds. See \file{replay.py} and the two files \file{witness132.json} and \file{witness138.json}.
+\textcolor{Slate}{A0137, A0140, A0144, A0149.}}
+
+
+\heading{Chapter~5}
+\proofitem{seven}{The exact seven-site threshold}{The preliminary orientation and energy exclusions use the first six groups. The last group contains the complete exterior argument, the branch manifest, and both interval programs. The independent driver is \file{ellipses.py}. The limiting minimization is in the preceding proof.
+\textcolor{Slate}{A0093, A0099, A0108, A0109, A0112, A0116, A0135.}}
+
+\proofitem{eight}{Eight sites and the ninth obstruction}{The orientation test excludes a ninth site. The lower test uses all seven orientation classes and the upper test uses a single strict realization. The tests for an eighth site have different inputs.
+\textcolor{Slate}{A0192, A0697, A0927.}}
+
+\proofitem{shapecost}{Shrunken ellipses and finite coordinates}{Use the interior rectangle cover for positive clearance. The two arguments on finite coordinates distinguish a normalized scale from an arbitrary common scale.
+\textcolor{Slate}{A0370, A0520, A0524.}}
+
+
+\heading{Chapter~6}
+\proofitem{threecycle}{A refined exponent in the planar lower bound}{The earlier three growth factors still prove the displayed baseline in Theorem~\ref{thm:weak-plane}. Use Note 2022 for the replacement table, including its terminal checks.
+\textcolor{Slate}{Note 1766, Note 1794, Note 1811, Note 2022.}}
+
+\proofitem{fourkeys}{Four projections at arbitrary real times}{Notes 2083 and 2084 supply the rank estimate. Note 2085 turns it into a point list and a transversal. Note 2086 places the earlier construction inside the same class.
+\textcolor{Slate}{Note 496, Note 1774, Note 1778, Note 1791, Note 2022, Note 2083, Note 2084, Note 2085, Note 2086.}}
+
+\proofitem{lattice}{A lattice of marks for all rotations}{The density is per unit area in the whole plane. Neither a general point pattern nor a prescribed bounded set of centers is subject to the same optimality claim.
+\textcolor{Slate}{A0978.}}
+
+
+\heading{Chapter~7}
+\proofitem{roster}{All 49 cyclic requests}{The complete small certificate is printed in Appendix~\ref{ch:check}. Its smallest signed integer margin is $419126$. The original spherical construction is independent of the rounded certificate.
+\textcolor{Slate}{A0884, A0886.}}
+
+\proofitem{sixteen}{Two replacements on a fixed set}{The parent enumeration is in \file{finite.py}. The thirteen further exclusions are indexed by \file{cores.py}. In particular use the correction A0957 with the shortened lists, and retain the earlier subdivisions for the deletion $2,15$.
+\textcolor{Slate}{A0298, A0864, A0868, A0896, A0914, A0920, A0921, A0926, A0928, A0937, A0940, A0947, A0955, A0957, A0961, A0969, A0972, A0980, A0983.}}
+
+
+\heading{Chapter~8}
+\proofitem{cumulative}{The cumulative count of ball traces}{The signed count and the Euclidean restriction are separate identities. The final note takes a difference relative to the cyclic example and sums the full coefficient rows.
+\textcolor{Slate}{A0364, A0371, A0372.}}
+
+
+\heading{Chapter~10}
+\proofitem{local}{The local profile on a hypersurface}{The first notes treat surfaces in space and the scope of a diagonal quadratic model. The last proof uses the multi-group switch tables of Chapter~\ref{ch:profile} in fixed dimension, with a separate argument for each parity.
+\textcolor{Slate}{A0951, A0952, A0968, A0976.}}
+
+
+\heading{Chapter~11}
+\proofitem{sevenmean}{Seven equations under a first mean bound}{The complete proof uses the bounded cover and ordered counting of this chapter. Its auxiliary calculation checks scalar inequalities and representative finite cases. The ten-equation first-mean question is separate.
+\textcolor{Slate}{A0496.}}
+
+
+\heading{Chapter~12}
+\proofitem{window}{One sample, a bounded choice, and one sequence}{The full proof here uses free radii, stores a separate copy for the top end of the window and protects intermediate prefix lengths. The record also discusses rational height and other classes.
+\textcolor{Slate}{A0603.}}
+
+\proofitem{nested}{Keeping yesterday's marks}{A0567 separates the two-threshold problem from the full-window result. The sites stay fixed. Fresh independent hitting sets are allowed in Section~\ref{v:window}.
+\textcolor{Slate}{A0567.}}
+
+
+\heading{Chapter~13}
+\proofitem{manyedges}{Few missing neighbors in dimension four}{One construction gives an edge with all remaining vertices in its link. The other constructs every pair between different top-level blocks as an actual edge. These are separate existence statements.
+\textcolor{Slate}{A0578, A0623.}}
+
+
+\heading{Chapter~14}
+\proofitem{fiveblock}{Simplex facets in dimension five}{Read the first construction with the edge refinement. The examples and the segment-addition obstructions apply to specified constructions. They do not rule out eliminating all simplex facets by other means.
+\textcolor{Slate}{A0930, A0934, A0944, A0953, A0956, A0967.}}
+
+
+\heading{Chapter~15}
+\proofitem{probes}{How many exact distances must be read?}{The three-site constructions supply the sharp lower bounds. The proof for arbitrarily many sites uses the short-edge descent and the rational interval certificate for its exterior case.
+\textcolor{Slate}{A0388, A0407.}}
+
+\proofitem{beamsearch}{Path, return value and work on the same query}{The first proof gives comparability of prefixes. The line construction has separate bounds for the expansion record and the joint result. The affine-box argument counts lower-dimensional faces as well.
+\textcolor{Slate}{A0863, A0871, A0873, A0877.}}
+
+
+\heading{Chapter~17}
+\proofitem{downward}{Three neighbors and downward pair depth}{For the planar lower bound use the isolated point with the annulus family of Chapter~\ref{ch:nav}. The spatial realization in the second record verifies all four kinds of coverage on the same sites.
+\textcolor{Slate}{A0576, A0910.}}
+
+\proofitem{twolines}{Two projected lines}{The proof includes projection ties and singleton groups. The parallel-line examples have exactly $3m$ equally weighted sites and maximum pair depth $(m+1)/(3m)$.
+\textcolor{Slate}{A0984.}}
+
+
+\heading{Chapter~19}
+\proofitem{prices}{Two optima on one tie-free drawing}{Use the common local field and the marking-dependent states in A0270. The transition and exterior calculations in A0271 and A0275 are required to return to the original scale. The expanded port construction changes the number of sites.
+\textcolor{Slate}{A0244, A0263, A0270, A0271, A0275.}}
+
+\proofitem{interior}{A single exponential in the number of interior sites}{Use both manuscripts in A0565. The first establishes the region recurrence and the second bounds noncrossing path enumeration. A0726 gives an alternative argument with a different dependence on the parameter.
+\textcolor{Slate}{A0565, A0726.}}
+
+\proofitem{lengths}{The price of a plane graph and of a restricted edge set}{The cover by hexagons is \file{A3/hexagon} in A0002. The one-interior-site example and the general residual upper bound have separate hypotheses. The last three records study the price of a global triangulation.
+\textcolor{Slate}{A0002, A0026, A0125, A0792, A0794, A0885.}}
+
+\proofitem{cliques}{The capacity of a clique}{Read the continuous extension, the corner argument and the separate proof for a star in A0449 together. A0406 and A0411 document the reversal at a leaf in the earlier finite argument. The proof for all budgets counts occurrences directly.
+\textcolor{Slate}{A0406, A0411, A0449.}}
+
+\proofitem{bipartite}{A jump in the dimension of a prescribed relation}{The two endpoint constructions and the full rank estimate use the same threshold convention. No dimension claim for arbitrary prescribed tables or for the remaining part sizes follows.
+\textcolor{Slate}{A0892, A0895, A0899, A0905.}}
+
+
+\heading{Appendix A}
+\proofitem{changes}{Changing a given exact cover}{The two identities are proved in the text. For the existence assertions read O0005 through O0007 in order. These results begin with a specified cover or construct an example having one.
+\textcolor{Slate}{O0001, O0002, O0005, O0006, O0007.}}
+
+\endgroup

@@ -1,0 +1,92 @@
+\scene{04}{Four runs from two graphs}
+Take two functions, $A(x)=x^3-x$ and $B(x)=0$. Move a ruler from
+left to right and write the name of the lower graph whenever that
+name changes. The three crossings at $-1,0,1$ give the word $ABAB$.
+\begin{center}
+\begin{tikzpicture}[x=2.7cm,y=1.24cm]
+ \draw[quiet,-Stealth] (-1.55,0)--(1.61,0) node[right,txt] {$x$};
+ \draw[trace] (-1.47,0)--(1.47,0);
+ \draw[trace,domain=-1.39:1.39,samples=101] plot(\x,{\x*\x*\x-\x});
+ \draw[chosen,domain=-1.39:-1,samples=28] plot(\x,{\x*\x*\x-\x});
+ \draw[chosen,domain=0:1,samples=45] plot(\x,{\x*\x*\x-\x});
+ \draw[chosen] (-1,0)--(0,0) (1,0)--(1.47,0);
+ \foreach \x in {-1,0,1} {\node[site] at (\x,0) {};
+ \node[annot,below=4pt] at (\x,0) {$\x$};}
+ \foreach \x/\a in {-1.23/A,-.5/B,.5/A,1.24/B} {\node[txt] at (\x,-1.5) {$\a$};}
+ \node[txt] at (1.06,1.07) {$x^3-x$};
+\end{tikzpicture}
+\tcaption{The lower envelope follows the highlighted pieces.
+At a switching point the graphs tie. We record the open runs
+on either side.}
+\end{center}
+A fifth alternating winner would require a fourth zero of the
+difference, impossible for two distinct polynomials of degree at
+most three. This observation is resilient. Insert a hundred more
+graphs. Erase every name except $A,B$ from the new word and
+compress neighboring copies of the same letter. Five alternating
+appearances would still witness four changes of sign.
+
+A word with no equal neighbors and no alternating subsequence
+$ababa$ for $a\ne b$ is an order-three \emph{Davenport--Schinzel
+sequence}. The word is an economical necessary condition. Does
+it capture enough of the geometry to predict the maximum length?
+With $n$ graphs the easy crossing count gives at most
+$1+3\binom n2$ runs. The true order is $n\alpha(n)$, where
+$\alpha$ grows so slowly that this is an especially delicate
+distinction from linear growth. Reaching that order with
+polynomials defined on the \emph{whole} real line is the point
+of the construction~\cite{WS,Niv}.
+
+\heading{Why the curious function?}
+We shall use a hierarchy in which the first row doubles, the next
+row repeatedly doubles, and each new row iterates the row before it.
+The precise recursion is just below. The first three values of its
+third column are $6,8,16$. The next one is $A_4(3)=A_3(4)=2^{16}$.
+To evaluate $\alpha(n)$ ask how far down that column we must go
+before reaching $n$. The point of writing down the hierarchy is
+that the construction spends a rapidly growing number of labels
+to secure one more repeat per label.
+
+\heading{From a word to a table}
+Imagine two lists, one containing $a,b$ and the other $c,d$.
+Append $u$ to the first and $v$ to the second. Put $u,v$ together
+on a new list and seal that list. A later operation can extend the
+first two lists again. The new pair $u,v$ has had one common
+appearance on a sealed list. The pairs $a,u$ and $b,u$ met within
+the first list. No pair needs to meet twice. In the recursion
+the appended letters arrive together from a list at the next
+level. Lists still open to additions are called active. Sealed
+lists are called frozen. Only the latter finally supply sites.
+
+It might seem enough to realize each small list separately by
+cubics and move their pictures far apart. But a cubic has a
+left tail and a right tail. One tail can dip below a list that
+was already settled. The proof in Section~\ref{sec:cubic-real}
+keeps inequalities for the entire line while inserting the smaller
+pictures. Section~\ref{sec:dual-lower} uses the resulting table in
+two directions, once to force many choices and once to force
+many changes of winner.
+
+\heading{Where the ellipses enter}
+A cubic sign can be hidden on a small arc of a circle. To see
+the unexpected third power, put
+\[
+ X=\frac{1+2s-s^2}{1+s^2},\qquad
+ Y=\frac{1-2s-s^2}{1+s^2}.
+\]
+These coordinates satisfy $X^2+Y^2=2$. Along the circle we have
+\[
+ X-Y-X^2+1=\frac{8s^3}{(1+s^2)^2}.
+\]
+Check the cancellation by multiplying through by $(1+s^2)^2$.
+The expression on the left is quadratic and has no mixed term.
+Adding a small multiple to the equation of the circle therefore
+keeps an axis-parallel ellipse. The right side supplies precisely
+the term that appeared to require a third degree. By working on
+a short arc we can also supply the lower powers. The proof in
+Section~\ref{sec:patch} chooses one arc for the whole finite table.
+
+\door{For a question where the times of the observations matter,
+try \hyperref[v:clocks]{the seventeen comparisons}. With the table
+realized, what happens when we interchange points and ellipses?}{ch:bucket}{Three different prices}
+\deepstart{04}{The recursion and its realization}

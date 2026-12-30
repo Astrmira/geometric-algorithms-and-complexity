@@ -1,0 +1,21 @@
+% 六个单位向量按圆周交替分为两个正三角形。两组三点之和均为零。
+\plate{fig:six-signs}{%
+\begin{tikzpicture}[x=17mm,y=17mm,line join=round,line cap=round]
+  \draw[Hairline,line width=.56pt] (0,0) circle[radius=1];
+  \draw[Ochre,line width=.87pt] (90:1)--(210:1)--(330:1)--cycle;
+  \draw[Ink,densely dashed,line width=.68pt] (30:1)--(150:1)--(270:1)--cycle;
+  \foreach \a in {90,210,330}
+    \fill[Ochre] (\a:1) circle[radius=2.25pt];
+  \foreach \a in {30,150,270}
+    \draw[Ink,line width=.67pt,fill=white] (\a:1) circle[radius=2.2pt];
+  \fill[Ink] (0,0) circle[radius=1.3pt];
+  \node[anchor=west] at (1.75,0) {%
+   $\displaystyle
+    \sum_{p\in T}\|p-c\|^2=3+3\|c\|^2
+      =\sum_{p\notin T}\|p-c\|^2$};
+\end{tikzpicture}}{%
+For a regular hexagon of radius one centered at the origin, take
+the three filled sites as $T$. The two triangles have the same
+centroid and every site has norm one. For any center $c$ the two
+sums agree. A ball containing precisely the filled sites would make
+the first sum strictly smaller.}

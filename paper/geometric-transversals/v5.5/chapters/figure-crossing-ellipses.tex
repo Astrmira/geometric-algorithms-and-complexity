@@ -1,0 +1,22 @@
+% 交点满足 x² = 7/3, y² = 5/3。横弦与竖弦的端点均严格排斥另一椭圆。
+\plate{fig:chords}{%
+\begin{tikzpicture}[x=10.5mm,y=10.5mm,line join=round,line cap=round]
+ \filldraw[fill=Wash,draw=Graphite,line width=.72pt] (0,0) circle[radius=2];
+ \draw[Ochre,line width=.88pt] (0,0) ellipse[x radius=3,y radius=1.5];
+ \draw[Ochre,line width=1.1pt] (-2.5,0)--(2.5,0);
+ \draw[Ink,line width=.79pt] (0,-1.75)--(0,1.75);
+ \foreach \s in {-1,1}{
+    \fill[Ochre] ({2.5*\s},0) circle[radius=2.36pt];
+    \fill[Ink] (0,{1.75*\s}) circle[radius=2.15pt];
+    \foreach \t in {-1,1}
+       \draw[fill=white,draw=Ink,line width=.69pt] ({\s*sqrt(7/3)},{\t*sqrt(5/3)}) circle[radius=2pt];}
+ \node[anchor=west] at (3.82,.95) {$E\colon x^2+4y^2<9$};
+ \node[anchor=west] at (3.82,.22) {$F\colon x^2+y^2<4$};
+ \node[anchor=west,font=\small\itshape] at (3.82,-.7) {Four boundary crossings};
+ \node[anchor=west] at (3.82,-1.31) {$(\pm\sqrt{7/3},\pm\sqrt{5/3})$};
+\end{tikzpicture}}{%
+The horizontal chord ends at $(\pm5/2,0)$ in $E\setminus F$.
+The vertical one ends at $(0,\pm7/4)$ in $F\setminus E$.
+Turn a ray around the intersection of the chords. Between consecutive
+endpoints the farther boundary must change, accounting for the four
+open circles.}

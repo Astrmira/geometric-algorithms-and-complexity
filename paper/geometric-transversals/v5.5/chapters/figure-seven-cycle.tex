@@ -1,0 +1,30 @@
+% 按原有七个整数坐标摆放。扇形占整圆的三分之一，表示一组的总权重。
+\plate{fig:seven-cycle}{%
+\begin{tikzpicture}[x=1.93mm,y=1.93mm,line cap=round,line join=round]
+ \foreach \i in {0,1}{
+  \begin{scope}[xshift=\i*65mm]
+   \foreach \k/\x/\y in {0/10/0,1/6/8,2/-2/10,3/-9/4,4/-9/-4,5/-2/-10,6/6/-8}{
+     \coordinate (p\k) at (\x,\y);
+     \node[font=\small] at ({1.29*\x},{1.29*\y}) {$\k$};}
+   \draw[Graphite,line width=.62pt] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--cycle;
+   \ifnum\i=0
+     \foreach \a/\b in {0/1,0/6,2/1,2/3,4/3,4/5}
+       \draw[Ochre,line width=.82pt,-{Stealth[length=1.67mm]},shorten >=4.4pt] (p\a)--(p\b);
+     \foreach \k in {1,3,5,6}
+       \draw[fill=white,draw=Ink] (p\k) circle[radius=3.7pt];
+     \foreach \k in {0,2,4}
+       \fill[Ochre] (p\k) circle[radius=4.2pt];
+     \node at (0,0) {$\OPT=3$};
+   \else
+     \foreach \k in {0,...,6}{
+       \fill[white] (p\k) circle[radius=4.65pt];
+       \fill[Ochre] (p\k)--++(90:4.65pt) arc(90:-30:4.65pt)--cycle;
+       \draw[Graphite,line width=.48pt] (p\k) circle[radius=4.65pt];}
+     \node at (0,0) {$W=7/3$};
+   \fi
+  \end{scope}}
+\end{tikzpicture}}{%
+An integral choice serves its own group and both neighbors. Two
+choices reach at most six groups. On the right each group carries
+weight $1/3$, so each target receives exactly one unit. Adding all
+seven demands counts each unit of weight three times.}

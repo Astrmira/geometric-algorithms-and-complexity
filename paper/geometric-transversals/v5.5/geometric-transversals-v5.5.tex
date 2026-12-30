@@ -1,0 +1,165 @@
+\documentclass[a4paper,11pt,oneside,openany]{report}
+\input{style}
+\input{editions}
+\begin{document}
+\pagenumbering{roman}
+\input{cover}
+\beginreading
+\input{front}
+\setcounter{tocdepth}{0}
+\tableofcontents
+\input{illustrations}
+\clearpage
+\pagenumbering{arabic}
+\input{start}
+
+\division{Who can use the same point?}{I}{The pins on a line gave two proofs for the price of one drawing. In space the lower bound will come from many ways of reading a binary string. The upper bound has to control all possible drawings. We first separate these two jobs, then watch them meet in a counting argument.}
+\chapter{A table of paths and a family of balls}\label{ch:grid}
+\input{story/01}
+\input{chapters/01-grid}
+\input{turns/01}
+
+\chapter{How to keep every radius equal}\label{ch:unit}
+\input{story/02}
+\input{chapters/02-unit}
+\input{turns/02}
+
+\chapter{Counting small traces}\label{ch:shallow}
+\input{story/03}
+\input{chapters/03-shallow}
+\input{turns/03}
+
+\division{What changes when a shape can move?}{II}{Two graphs take turns being lower. The number of turns controls what we can hide in a family of ellipses. Restrict the shapes, change the places where a mark may go, or buy the ellipses themselves, and different parts of the argument survive. The last change of rules lets an adversary use every convex set in the plane.}
+\chapter{How often can the lowest curve change?}\label{ch:cubic}
+\input{story/04}
+\input{chapters/04-cubic}
+\input{turns/04}
+
+\chapter{Three ways to choose from ellipses}\label{ch:bucket}
+\input{story/05}
+\input{chapters/05-bucket}
+\input{chapters/05-ratios}
+\input{turns/05}
+
+\chapter{Piercing rectangles and convex sets}\label{ch:weak}
+\input{story/06}
+\input{chapters/06-rectangles}
+\input{turns/06}
+
+\division{How many points can we leave out?}{III}{With eleven sites, one more omission is a theorem. With a million sites it matters whether a bound predicts the number selected or the number left behind. We pass from exact small configurations to a formula with two parameters and find the scale at which a positive fraction of the sites becomes dispensable.}
+\chapter{The eleventh point}\label{ch:eleven}
+\input{story/07}
+\input{chapters/07-eleven}
+\input{chapters/07-prefix-balls}
+\input{turns/07}
+
+\chapter{Counting the points left behind}\label{ch:omit}
+\input{story/08}
+\input{chapters/08-fixed}
+\input{chapters/08-omissions}
+\input{turns/08}
+
+\chapter{The change of scale}\label{ch:profile}
+\input{story/09}
+\input{chapters/09-switch}
+\input{turns/09}
+
+\division{Who announces the threshold first?}{IV}{Imagine sealing the coordinates in an envelope. After you have sealed it, someone chooses how many points a ball must contain. You can still decide where to put the marks. We will see what another coordinate, a few more digits, or a choice of several envelopes can buy.}
+\chapter{One sequence, many thresholds}\label{ch:sequence}
+\input{story/10}
+\input{chapters/10-four}
+\input{chapters/10-prefix}
+\input{chapters/10-counting}
+\input{turns/10}
+
+\chapter{How much precision does a trace need?}\label{ch:precision}
+\input{story/11}
+\input{chapters/11-precision}
+\input{chapters/11-entropy}
+\input{turns/11}
+
+\chapter{How many samples must we keep?}\label{ch:samples}
+\input{story/12}
+\input{chapters/12-samples}
+\input{chapters/12-separation}
+\input{turns/12}
+
+\division{When equality matters}{V}{A sphere through four points has to miss all the others on the inside. Each of the four equalities is doing work. Lifting the points turns these equalities into a face of a polytope. We ask how few vertices can meet every such face and how much the answer tells us about the picture that produced it.}
+\chapter{From empty spheres to facets}\label{ch:tetra}
+\input{story/13}
+\input{chapters/13-facets}
+\input{turns/13}
+
+\chapter{What a face remembers}\label{ch:nonsimplex}
+\input{story/14}
+\input{chapters/14-polytopes}
+\input{turns/14}
+
+\division{Paying once for two directions}{VI}{From every site we want a step closer to every destination. A single edge can supply many first steps, and we can use it in either direction. Geometry decides when it helps. An optimization problem decides how often we can share the cost. We finish by asking what has to be certified when the price is exact.}
+\chapter{A step closer to the destination}\label{ch:nav}
+\input{story/15}
+\input{chapters/15-geometry}
+\input{turns/15}
+
+\chapter{Sharing the price of an edge}\label{ch:share}
+\input{story/16}
+\input{chapters/16-covers}
+\input{chapters/16-limit}
+\input{turns/16}
+
+\chapter{Depth and the cost of a first step}\label{ch:depth}
+\input{story/17}
+\input{chapters/17-depth}
+\input{chapters/17-record}
+\input{turns/17}
+
+\chapter{What an exact budget changes}\label{ch:rank}
+\input{story/18}
+\input{chapters/18-rank}
+\input{turns/18}
+
+\chapter{Buying a navigable graph}\label{ch:hard}
+\input{story/19}
+\input{chapters/19-hardness}
+\input{chapters/19-extensions}
+\input{chapters/19-exchanges}
+\input{chapters/19-dimension}
+\input{chapters/19-transfer}
+\input{chapters/19-split}
+\input{turns/19}
+
+\input{answers}
+\input{questions}
+\input{keys}
+\appendix
+\division{Proofs, checks and sources}{A}{An optimizer can satisfy each local condition and still fail one global test. Appendix A examines this distinction for parity constraints. The other appendices separate finite calculations, formal statements and the mathematical arguments that connect them. A claim about a small configuration can often be checked directly from its coordinates.}
+\chapter{Parity constraints and cuts}\label{ch:cuts}
+\input{story/parity}
+\input{chapters/20-parity}
+\input{results/parity}
+\chapter{Certificates and independent calculations}\label{ch:check}
+\input{chapters/checks}
+\input{results/coordinates}
+\input{chapters/audits}
+\chapter{Formal statements and proof correspondence}\label{ch:lean}
+\input{chapters/formal}
+\chapter{Result and source index}\label{ch:index}
+\input{records}
+\input{chapters/index}
+\enlargethispage{.7\baselineskip}
+\section*{Use of generative AI}
+\begingroup\small
+Generative AI systems autonomously identified many of the most fruitful connections across fields in this work and carried out a substantial part of the mathematical reasoning.
+This edition also used generative AI to reorganize the exposition, develop worked examples and compare claims with the accompanying research files. The authors take full responsibility for the proofs, the attribution of prior work, the verification code, and the fidelity of the Lean statements to the claims in the text.
+\par\endgroup
+
+\clearpage
+\chaptermark{References}
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\input{references}
+\end{thebibliography}
+\endgroup
+\end{document}

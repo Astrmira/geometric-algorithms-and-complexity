@@ -1,5 +1,7 @@
 # Geometric Transversals across Scales
 
+**[v5.5 · Illustrated English edition](v5.5/README.md)** · [Main text](v5.5/geometric-transversals-v5.5.pdf) · [Expanded proofs](v5.5/geometric-transversals-v5.5-expanded.pdf)
+
 **v5** · 2026-12-27 · [Zenodo DOI](https://doi.org/10.5281/zenodo.25692010)
 
 *Strong ε-Nets, Polytope Facets, and Navigable Graphs*

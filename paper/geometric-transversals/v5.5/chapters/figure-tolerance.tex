@@ -1,0 +1,34 @@
+% 横坐标是真频率，纵坐标是样本频率。取 p=1/4、δ=1/2，并截到单位正方形。
+\plate{fig:tolerance}{%
+\begin{tikzpicture}[x=44mm,y=36mm,line cap=round,line join=round]
+  \fill[Wash] (0,0)--(.125,0)--(.25,.125)--(1,.5)--(1,1)
+     --({2/3},1)--(.25,.375)--(0,.125)--cycle;
+  \draw[Ink,line width=.44pt] (0,1)--(0,0)--(1,0);
+  \draw[Hairline,line width=.4pt] (0,1)--(1,1)--(1,0);
+  \draw[Graphite,densely dashed] (0,0)--(1,1);
+  \draw[Ochre,line width=.92pt] (0,.125)--(.25,.375)--({2/3},1)
+    (.125,0)--(.25,.125)--(1,.5);
+  \draw[Graphite,densely dotted] (.25,0)--(.25,.45);
+  \node[below] at (.25,0) {$p$};
+  \node[below] at (1,0) {$1$};
+  \node[left] at (0,1) {$1$};
+  \node[below left] at (0,0) {$0$};
+  \node[above right] at (0,1) {$\mu_S(F)$};
+  \node[right] at (1,0) {$\mu_X(F)$};
+  \begin{scope}[shift={(80.52mm,0mm)},x=136mm,y=90mm]
+    \fill[Wash] (0,0)--(.125,0)--(.25,.125)--(.25,.375)--(0,.125)--cycle;
+    \draw[Ink,line width=.44pt] (0,.4)--(0,0)--(.27,0);
+    \draw[Hairline,line width=.36pt,densely dashed] (.25,0)--(.25,.38);
+    \draw[Graphite,densely dashed] (0,0)--(.25,.25);
+    \draw[Ochre,line width=.92pt] (0,.125)--(.25,.375) (.125,0)--(.25,.125);
+    \draw[Rubric,line width=1.3pt] (0,0)--(.125,0);
+    \node[left] at (0,.125) {$\delta p$};
+    \node[below=1pt] at (.125,0) {$\frac18$};
+    \node[below=1pt] at (.25,0) {$\frac14$};
+    \node[above] at (.125,.4) {$0\le\mu_X(F)\le p$};
+  \end{scope}
+\end{tikzpicture}}{%
+How much mass may be missed altogether? Shading marks the admissible
+frequency pairs for $p=1/4$ and $\delta=1/2$. Enlarge the left quarter
+of the plot. The band touches the horizontal axis up to $\delta p=1/8$.
+A range with greater mass must receive a positive sample count.}

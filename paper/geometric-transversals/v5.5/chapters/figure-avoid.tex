@@ -1,0 +1,27 @@
+% 深度二，先选择 A 和 D。标出的两个格心 (1,1) 和 (2,2) 的查询分别为 C 和 BE。
+\plate{fig:avoid-selected}{%
+\begin{tikzpicture}[x=8mm,y=8mm,line join=round,line cap=round]
+  \foreach \offset in {0,6,12}{
+    \begin{scope}[shift={(\offset,0)}]
+      \draw[Hairline,line width=.34pt,step=1] (0,0) grid (4,4);
+    \end{scope}
+  }
+  \draw[Ochre,line width=.95pt,fill=Wash] (0,0) rectangle (1,4);
+  \draw[Ink,line width=.6pt] (2,0) rectangle (3,4);
+  \node[above,text=Rubric] at (.5,4) {$A$};
+  \node[above] at (2.5,4) {$B$};
+  \draw[Ink,line width=.6pt] (6,0) rectangle (8,2);
+  \node[anchor=east] at (6,1) {$C$};
+  \draw[Ochre,line width=.95pt,fill=Wash] (12,0) rectangle (16,1);
+  \draw[Ink,line width=.6pt] (12,2) rectangle (16,3);
+  \node[right,text=Rubric] at (16,.5) {$D$};
+  \node[right] at (16,2.5) {$E$};
+  \foreach \offset in {0,6,12}{
+    \fill[Ink] (\offset+1.5,1.5) circle[radius=1.95pt];
+    \draw[Ink,line width=.78pt,fill=white] (\offset+2.5,2.5) circle[radius=2.15pt];
+  }
+\end{tikzpicture}}{%
+With $Q=4$, choose the strips $A,D$ shown in red. Follow the filled point
+$(1,1)$ and the hollow point $(2,2)$ across all three levels. The first
+meets $C$ alone. The second meets $B,E$. Both avoid the chosen strips,
+and together they account for every remaining label.}

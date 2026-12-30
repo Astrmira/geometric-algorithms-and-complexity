@@ -1,0 +1,86 @@
+\scene{08}{A corner in a grid}
+Fill a three-by-three board. Circle some squares, subject to a
+rule. You cannot start at a circled square, move strictly right
+to another circled square in the same row, and then move strictly
+up to a third in the new column. Either move may skip squares.
+What is the largest number of circles?
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \u in {0,5.6}{
+\begin{scope}[shift={(\u,0)}]
+ \draw[quiet] (0,0) grid (3,3);
+ \foreach \i in {.5,1.5,2.5}
+ \foreach \j in {.5,1.5,2.5} \node[site] at (\i,\j) {};
+\end{scope}}
+\draw[chosen,-Stealth] (.5,.5)--(2.5,.5)--(2.5,2.5);
+\foreach \x/\y in {.5/.5,2.5/.5,2.5/2.5,6.1/.5,6.1/1.5,6.1/2.5,7.1/.5,8.1/.5}
+ \draw[chosen] (\x,\y) circle[radius=.18cm];
+\node[annot] at (1.5,-.4) {a forbidden turn};
+\node[annot] at (7.1,-.4) {five safe circles};
+\end{tikzpicture}
+\tcaption{In the right-hand drawing a path that has made both
+moves must end away from the first row and first column.}
+\end{center}
+
+Every circle is either leftmost in its row or highest in its
+column. If it were neither, it could serve as the turn. This
+gives at most $3+3$ circles. We counted one twice. Take the
+leftmost circle in the highest occupied row. It is also highest
+in its column. Thus five is best. On an $m$-by-$m$ board the
+same proof gives $2m-1$.
+
+\heading{How this can force marks}
+Regard a circle as a proposed \emph{omission}. If every
+right-then-up corner is the exact trace of some ball on a sample
+of $m^2$ sites, at most $2m-1$ sites can be omitted. We do not
+have to forbid the appearance of other triples. Extra ball traces
+could only make omission harder. For $m=10$ this reasoning would
+force at least $100-19=81$ marks.
+
+The board is an address book for sites that will be placed in
+space. Write an address as $a=i+mj$. The horizontal move changes
+the low digit $i$ and the vertical move changes the high digit $j$.
+For $m=3$, going from $(0,0)$ through $(2,0)$ to $(2,2)$ reads
+$0,2,8$. Check the remainders of $8$ modulo $1,3,9$. They are
+exactly those three addresses. The formula $E(a,b)$ below
+starts at an arbitrary $a$ and reads successive remainders of
+$b-a$. The construction needs to realize only the increasing
+paths to give our lower bound on the number of marks.
+
+With $k$ digits there are $k+1$ sites in a full path. The
+corresponding exceptional set is a union of $k$ coordinate
+slices. It has size $m^k-(m-1)^k$ on the full board.
+At $k=3$, $m=10$, the sample has a thousand points and the
+construction forces at least $9^3=729$ marks at threshold four.
+
+\heading{A matching power from a random eraser}
+For the reverse direction take an arbitrary set of $N$ sites
+in space. Suppose there are at most $C N^2$ forbidden triples.
+Independently propose to omit each site with probability $p$.
+We propose $pN$ omissions on average. Every forbidden triple
+is completely omitted with probability $p^3$. Repair each such
+triple by restoring one of its sites to the marked set. The
+expected number of omissions that remain is at least
+\[
+                        pN-CN^2p^3.
+\]
+For $p=1/\sqrt{2CN}$ the second term is half the first. We can
+save a constant times $\sqrt N$ sites. The proof that follows
+gives the needed quadratic count by lifting the problem. For
+threshold $r$ the same balance is $pN$ against $O_r(N^2p^r)$.
+Solving for $p$ predicts $N^{1-1/(r-1)}$ omissions, exactly
+the power suggested by the grid.
+
+\heading{A warning about complements}
+The cost $H(N,3)$ divided by $N$ tends to one. The same would
+be true if the guaranteed number of omissions were one, or
+$\ln N$, or $N^{9/10}$. At a fixed threshold, approximating
+the selected fraction alone loses the entire problem. When the
+threshold grows, that fraction will start carrying information
+again.
+
+\door{The precise trace count has its own subtlety in
+Section~\ref{v:cumulative}. At what threshold can we first leave
+a positive fraction of the sites behind?}{ch:profile}{The transition curve}
+\deepstart{08}{Realizing paths and bounding their complements}

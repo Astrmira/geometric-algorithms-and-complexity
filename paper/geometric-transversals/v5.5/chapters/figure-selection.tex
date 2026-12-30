@@ -1,0 +1,31 @@
+% 三个圆盘的圆心组成外接半径为一的正三角形。三个样本点分别是三边中点。
+\partpicture{%
+\begin{tikzpicture}[x=8.5mm,y=8.5mm,line cap=round]
+  \foreach \k in {0,1,2}{
+    \begin{scope}[shift={(\k*6,0)}]
+      \foreach \a in {90,210,330}
+        \draw[Ink,line width=.48pt] (\a:1) circle[radius=1.1];
+      \ifcase\k
+        \draw[Ochre,line width=1pt] (0,0) circle[radius=2.45pt];
+      \or
+        \foreach \a in {150,30}
+          \draw[Ochre,line width=1pt] (\a:.5) circle[radius=3.42pt];
+      \or
+        \foreach \a in {210,330}
+          \draw[Ochre,line width=1.05pt] (\a:1) circle[radius=1.1];
+      \fi
+      \foreach \a in {150,30,270}
+        \fill[Ink] (\a:.5) circle[radius=1.65pt];
+    \end{scope}
+  }
+  \node at (0,-2.25) {\itshape Weak};
+  \node at (6,-2.25) {\itshape Primal strong};
+  \node at (12,-2.25) {\itshape Dual strong};
+\end{tikzpicture}}{%
+\readhead{Three choices on one drawing.}
+Use three disks of radius $1.1$ centered at the vertices of an
+equilateral triangle of circumradius one. The three side midpoints
+are the sample. Each belongs to exactly two disks. At threshold
+$2/3$ the center hits all three, whereas two sample points are
+necessary and sufficient. In the dual problem any two disks cover
+all points of depth at least two. One disk misses the opposite midpoint.}

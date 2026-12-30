@@ -1,0 +1,52 @@
+\newsection{roster}{Forty-nine balls on the same twenty-one sites}{The obstruction on the preceding fixed sites disappears when all the sites may move.}
+For $i,j$ modulo seven request
+$\{A_i,B_j,C_{4(i+j)\bmod 7}\}$. This is the preceding affine
+table on columns $0,2,1$ written in terms of the endpoint values.
+Indeed the value of an affine function at $1$ is half the sum
+of its values at $0$ and $2$.
+
+\vtheorem{The free placement problem}
+All 49 requests are strict traces of ordinary open balls on one
+set of 21 distinct rational points of $\R^3$.
+
+\begin{proof}
+Use the integers in Section~\ref{cert:roster49}. Put $D=100000$.
+A site row $P$ represents $P/D$. A ball row $(T,h)$ represents
+center $T/D$ and squared radius $h/D$. The sign to check is
+\[
+                       hD-\sum_{\nu=1}^3(P_\nu-T_\nu)^2 .
+\]
+For $(i,j)=(0,0)$ the center numerator is $(23889,-67783,69732)$
+and $h=100024$. For $A_0$ the test gives
+\[
+     100024\cdot100000-36410^2-84318^2-(-36672)^2=222351192>0.
+\]
+For $A_1$ it gives $-18703816780070$. These are respectively
+an intended member and an outsider.
+
+In the full table all 21 site rows differ and all $h$ are positive.
+For each row indexed by $i,j$ compute $k=4(i+j)\bmod7$.
+Multiply the displayed test by $+1$ on $A_i,B_j,C_k$ and
+$-1$ on every other site. The minimum of the $49\cdot21$ integers
+is $419126$, at $(i,j)=(0,3)$ on $C_5$. This proves every sign
+strictly and exhausts the requests.
+\end{proof}
+
+\heading{How a configuration can be found}
+One can search on the unit sphere in $\R^4$ with simultaneous
+rotations of frequencies one and three in two perpendicular
+planes. The important step on returning to ordinary space is
+to choose a \emph{common} projection pole. Rotate it to the
+fourth coordinate axis. A cap $w\cdot X>h$ under the inverse
+stereographic map $X=(2u,\|u\|^2-1)/(1+\|u\|^2)$ reads
+\[
+          (h-w_4)\|u\|^2-2w_{1:3}\cdot u+h+w_4<0 .
+\]
+A positive coefficient $h-w_4$ gives the interior of a ball
+when the cap has a witness. Choosing a bad pole could give
+an exterior instead. The rational calculation above makes
+existence independent of the search. It allows other triples
+on these sites as well.
+
+\evidence{roster}{The earlier 45- and 46-request configurations
+remain useful tests of what restrictions on the sites can cost.}

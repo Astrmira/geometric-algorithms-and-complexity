@@ -1,0 +1,27 @@
+% 单位圆上十二点。圆心 (1,0)、半径为根号二的圆盘恰取右半圆。
+\plate{fig:same-disk}{%
+\begin{tikzpicture}[x=12.4mm,y=12.4mm,line cap=round]
+ \foreach \i/\chosen/\err in {0/6/{1/2},1/3/0}{
+  \begin{scope}[xshift=\i*60mm]
+   \filldraw[fill=Wash,draw=Graphite,line width=.53pt] (1,0) circle[radius=1.414214];
+   \draw[Hairline,line width=.55pt] (0,0) circle[radius=1];
+   \draw[Graphite,thin] (.93,0)--(1.07,0) (1,-.07)--(1,.07);
+   \node[anchor=west] at (1.75,0) {$B$};
+   \foreach \k in {0,...,11}{
+      \draw[fill=white,draw=Ink,line width=.56pt]
+        ({15+30*\k}:1) circle[radius=1.9pt];}
+   \ifnum\i=0
+    \foreach \k in {-3,...,2}
+      \fill[Ochre] ({15+30*\k}:1) circle[radius=2.36pt];
+   \else
+    \foreach \k in {0,2,...,10}
+      \fill[Ochre] ({15+30*\k}:1) circle[radius=2.36pt];
+   \fi
+   \node at (.66,-1.71) {$\mu_S(B)=\chosen/6\qquad\text{error }{\color{Rubric}\err}$};
+  \end{scope}}
+\end{tikzpicture}}{%
+One disk, two samples of six. The disk $B$ centered at $(1,0)$
+with radius $\sqrt2$ contains just the six sites with $x>0$ on
+the unit circle. Both red samples hit it. Only the alternating sample
+gives its true frequency $6/12$. The approximation must work for
+\emph{every} disk with the same sample.}

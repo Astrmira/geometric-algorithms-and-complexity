@@ -1,0 +1,36 @@
+% 左图的直线为 y=x/4，右图经剪切 (x,y)↦(x,y-x/4)。顶点和高的横坐标保持不变。
+\plate{fig:baseline}{%
+\begin{tikzpicture}[x=6mm,y=6mm,line cap=round,line join=round]
+ \foreach \i/\s in {0/.25,1/0}{
+  \begin{scope}[shift={(\i*12,0)}]
+    \coordinate (L) at (-.8,{-.8*\s});
+    \coordinate (R) at (9,{9*\s});
+    \coordinate (P) at (1,{3.25+\s});
+    \coordinate (Q) at (3.5,{2.5+3.5*\s});
+    \coordinate (A) at (1,\s);
+    \coordinate (B) at (3.5,{3.5*\s});
+    \draw[Hairline,line width=.42pt] (L)--(P)--(Q)--(R)--cycle;
+    \draw[Ink,line width=.74pt,fill=Wash] (A)--(P)--(Q)--(B)--cycle;
+    \draw[Graphite,line width=.54pt] (L)--(R);
+    \foreach \a in {0,4,8}
+       \draw[Graphite,line width=.36pt,densely dashed] (\a,-.45)--(\a,4.27);
+    \foreach \pt in {L,R,P,Q} \fill[Ink] (\pt) circle[radius=1.62pt];
+    \fill[Ochre] (1,{1.625+\s}) circle[radius=2.05pt];
+    \node[above] at (P) {$p$};
+    \node[above left=1pt] at (Q) {$q$};
+    \ifnum\i=0
+      \node[below right] at (6,1.5) {$b_i$};
+    \else
+      \node[anchor=west] at (1.1,1.6) {$z_{ip}$};
+      \node[anchor=west] at (4.17,2.2) {$h_i(p)=y_p-b_i(x_p)$};
+      \node[below] at (0,-.45) {$0$};
+      \node[below] at (4,-.45) {$1/2$};
+      \node[below] at (8,-.45) {$1$};
+    \fi
+  \end{scope}
+ }
+\end{tikzpicture}}{%
+Subtract the baseline from every height. The two vertical segments
+keep their lengths, and their convex hull stays inside the transformed
+row hull. The highlighted midpoint is a candidate piercing point.
+The same affine change works for every pair in one row.}

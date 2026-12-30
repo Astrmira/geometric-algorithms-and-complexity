@@ -1,0 +1,176 @@
+\newsection{lengths}{How much do the gaps between disks cost?}{There are two different ways of using a Delaunay triangulation. In one we keep rebuilding it on small groups. In the other we must buy every edge from a single list.}
+
+Think of a short segment whose endpoints land in a gap in the
+disk packing. No matter how close these points are, they must
+wait for another trial. We can remove the gaps. We have to pay
+for this improvement by measuring overlap in more directions.
+
+\vtheorem{Length after the forced edges have been paid for}
+On a strictly convex planar set, with ties included in $W_0$,
+\[
+  C-W_0 < 40.979\,(U-W_0)\qquad (U>W_0).
+\]
+If $U=W_0$, then $C=W_0$. On rational input a deterministic
+polynomial bit algorithm achieves the non-strict bound with
+$40.986$ in place of $40.979$.
+
+\begin{proof}
+Keep the groups and insertion rule of
+Theorem~\ref{thm:plane-length}. Tile the plane with regular
+hexagons of diameter $L=\beta^{j+\theta}$, where $\beta=11/6$,
+$j$ is integral and the initial phase $\theta$ is uniform in
+$[0,1)$. At each level choose a fresh uniform translation
+modulo the lattice and one of $4096$ equally spaced rotations
+modulo $\pi/3$. A group based on a segment of length
+$\lambda$ is served the first time its endpoints share a tile.
+The tile is convex, so the separate triangulations do not
+cross. Translations that put a site on a boundary have measure
+zero. Inserting the new edges increases the previous maximum
+length by at most $2L$. Summing the geometric progression and
+then keeping two spokes bounds the cost of a group by
+\[
+    \frac{2\beta}{\beta-1}L+2\lambda.
+\]
+Thus a uniform upper bound $K$ on $\mathbb E L/\lambda$
+gives coefficient $4+4\beta K/(\beta-1)$. The $4$ comes from
+charging $2\lambda$ at each of the two ends of an optimal edge.
+
+\lead{The probability of staying together}
+Scale to unit diameter. Let $H$ have a vertex at $(1/2,0)$.
+A displacement $v$ of length $r$ succeeds with probability
+$|H\cap(H+v)|/|H|$, by reducing the first endpoint modulo the
+lattice. By reflection and rotation take its direction
+$\phi\in[0,\pi/6]$. In the coordinates $u=2X+2Y/\sqrt3$,
+$w=2X-2Y/\sqrt3$ the hexagon is given by
+$|u|,|w|,|u-w|\le1$. Center the intersection at $v/2$.
+Its three new half-widths are
+\[
+ a=1-r(x+y),\quad b=1-r(x-y),\quad c=1-2ry,\qquad
+ x=\cos\phi,\quad y=\sin\phi/\sqrt3 .
+\]
+If one is nonpositive the probability is zero. Otherwise put
+$z_+=\max(z,0)$. Cutting the two corners from the rectangle
+$[-a,a]\times[-b,b]$ and restoring any excess cut gives
+\[
+  P=\frac{4ab-(a+b-c)_+^2+(a-b-c)_+^2+(b-a-c)_+^2}{3}.
+\]
+For $r=0$ this gives $(4-1)/3=1$, precisely the check that
+the disks would fail.
+
+\lead{From a miss to an expected diameter}
+Let $q(r)$ bound the probability of a miss from above, uniformly
+in the direction of the original segment. The first eligible
+diameter divided by $\lambda$ has density $1/(t\log\beta)$
+on $[1,\beta)$. Each miss multiplies the next diameter by
+$\beta$. Summing the extra lengths and integrating gives the bound
+\[
+ K=\frac1{\log\beta}\int_1^\beta\left[
+ 1+(\beta-1)\sum_{k\ge1}\beta^{k-1}
+    \prod_{i=0}^{k-1} q\bigl(1/(t\beta^i)\bigr)\right]dt .
+\]
+Only the trials at different levels for one segment need to
+be independent.
+
+Here are the details of the numerical certificate. Average
+$P$ over continuous directions first. Rounding a direction to
+the nearest allowed one displaces an endpoint by at most
+$\pi r/(6\cdot4096)$. Slicing parallel to this displacement
+bounds the one-sided area lost by its length times the
+perpendicular width, at most its length. Divide by
+$3\sqrt3/8$ and allow $0.0002r$ extra miss probability.
+Round $r$ up on a grid of $8192$ intervals on $[0,1]$.
+With $z=\tan(\phi/2)$ integrate the capture probability over
+$512$ intervals on $[0,0.2679491]$, dropping the remaining
+positive contribution. Use
+\[
+ x=(1-z^2)/(1+z^2),\qquad y=2z/((1+z^2)\sqrt3),
+ \qquad \frac{12\,dz}{\pi(1+z^2)}
+\]
+for the two variables and the measure. Round the widths down
+using endpoint bounds, and bound the measure from below using
+the right endpoint and $\pi<355/113$. The integer table in the
+proof record gives a nondecreasing $q$.
+
+Use $2048$ left rectangles in $t$ and keep $25$ products.
+Since $q(\beta^{-4})<1/4$, the entire omitted sum inside
+the brackets is at most
+\[
+    (\beta-1)\beta^{25}4^{-22}/(1-\beta/4).
+\]
+The first six positive terms in the series for
+$2\operatorname{arctanh}((\beta-1)/(\beta+1))$ give a lower
+bound for the denominator. The resulting rational comparison
+gives $K<4.202157$, so $4+8.8K<40.979$.
+
+For the deterministic version use the separate interval covers
+of the preceding construction, rounding lengths up within a
+factor $1.00001$. Round the phase up to a grid of $4096$
+values, shifting the level index on wrapping around.
+Matched diameters grow by a factor below $1.00016$.
+The upper bound on a miss cannot grow. Stop with a single
+triangulation at the diameter of the set. For each phase work
+backwards with the table of upper bounds on future costs.
+At a level we need only minimize a weighted sum of misses.
+For each orientation reduce the sites modulo the lattice and
+enumerate the open cells cut by possible tile sides in one
+fundamental parallelogram. The objective is constant on each
+cell and some cell attains at most the average. Only constantly
+many translates per site are relevant. The rotations and
+the phase multiplier belong to fixed algebraic extensions.
+There are polynomially many levels and cells in the input
+bit length. Including the rounding allowance gives
+\[
+ 1.00001(4+8.8\cdot1.00016\cdot4.202157+0.00001)<40.986.
+\]
+If the residual is zero the forced edges alone suffice.
+\end{proof}
+
+One interior site can already cause a linear loss. For $n\ge3$
+planar sites with no three collinear and unique nearest neighbors
+the general residual bound is
+$C-W_0\le2(3n-6)(U-W_0)$. The proof record gives this estimate
+and the separate one-interior-site construction.
+
+\lead{What happens if we triangulate only once?}
+Return to strictly convex position. Take generic sites so that
+the global Delaunay triangulation is unique. Let $D$ be the
+least \emph{total} length of a navigating subset of its edges.
+The two suprema below run over sets of the same size $n\ge7$.
+\[
+  n-2\sqrt n-4\ \le\ \sup D/C\ \le\ \sup D/U\ \le\ n-1 .
+\]
+In particular the best subset can lose a factor asymptotic
+to $n$, even against the best plane graph. Here we subtract
+nothing.
+
+Any navigating graph connects the sites. Its length is at least
+their diameter and at least half their perimeter, by doubling
+a spanning tree and shortcutting a tour. The whole triangulation
+navigates and consists of the rim and $n-3$ diagonals. This
+proves the upper bound.
+
+For the other direction imagine two very short chains one
+unit apart. With a free choice of edges we can cross the gap
+once, from the anchor $a$ on the left to the anchor $b$ on
+the right. In the triangulation almost every left site $A_i$
+will have just three neighbors, its two companions on the
+chain and $b$. If $A_i$ beats both companions for even one
+right target, we must pay for $A_i b$.
+\ifproofdetails
+\input{results/fan}
+\else
+With $E+2$ left sites and $m+1$ right sites, make the successive
+distance differences along the left chain change sign at
+$E-\lceil E/(m+1)\rceil$ different sites, allowing the right
+target to change. Inverting about $b$ verifies that all the
+required fan triangles have empty circumcircles even with the
+right sites present. The expanded proof gives the coordinates.
+Take $m=\lfloor\sqrt n\rfloor$ and $E=n-m-3$. The cheap
+comparison graph has length tending to one, and each forced
+edge has length tending to one. This proves the stated bound.
+\fi
+
+\evidence{lengths}{The two estimates measure different losses.
+The overlap calculation uses local triangulations. The lower
+bound for one triangulation concerns even its cheapest
+navigating subset.}

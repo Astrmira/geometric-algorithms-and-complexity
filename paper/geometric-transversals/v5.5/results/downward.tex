@@ -1,0 +1,144 @@
+\newsection{downward}{Turning a depth bound back into a navigation instance}{An extra target can itself be bought. We must account for every such purchase.}
+Use unit prices at one Euclidean source. Write $K$ and $W$ for
+the integer and fractional optima. In the plane the small-value
+theorem of Section~\ref{G21} gives $K\le2$ when $W<2$.
+Consequently $3/W\le3/2$ at $K=3$. The value is sharp as a
+supremum. Take the first-quadrant configuration in
+Theorem~\ref{thm:hyperbola-2d} with $K=2$, $W=1+1/m$.
+Adjoin the negative of a core vector. Its dot product with
+every old vector is negative, hence there is no coverage in
+either direction between the two blocks. Both optima increase
+by one. Thus $K/W=3m/(2m+1)\to3/2$ even in an arbitrarily
+thin annulus of positive width.
+
+\heading{The three-dimensional question}
+For a finite support $P\subset\R^3$ of at least two distinct
+points with positive probability weights $\mu$, define
+\[
+ d_\downarrow(p,q)=\min_{C\supset\{p,q\}}\mu(C),\qquad
+ D_\downarrow(P,\mu)=\max_{p\ne q}d_\downarrow(p,q),\qquad
+ \delta_\downarrow=\inf_{P,\mu}D_\downarrow(P,\mu).
+\]
+Here $C$ ranges over closed downward halfspaces
+$z\le ax+by+d$ in one common coordinate frame. The minimum
+exists because the set of traces is finite. Neither a
+paraboloid restriction nor a convex position assumption is made.
+
+\vtheorem{The three-choice gap}
+In $\R^3$ with every nonsource site both a target and a
+candidate, the exact relation is
+\[
+             G_3:=\sup_{K=3}3/W=3(1-\delta_\downarrow).
+\]
+In particular
+$33/14\le G_3\le 3(1-\beta)<2.737482979943$
+with $\beta$ from Theorem~\ref{thm:segment}. The relation
+determines neither extremal constant numerically.
+
+\begin{proof}
+\lead{A cheap fractional cover gives light caps}
+Invert every site at the origin. In these coordinates a
+candidate $p$ serves target $v$ when $2p\cdot v>\|v\|^2$.
+Suppose $W<3/2$. The separation argument in Section~\ref{G21}
+puts zero strictly outside the convex hull of all inverted
+sites. Rotate so that all their last coordinates are positive.
+On the positive support of an optimum divide the weights by
+$W$. Every candidate pair misses a target, since $K=3$.
+The rejected region $2p\cdot v\le\|v\|^2$ is a downward
+halfspace of probability at most $1-1/W$. Hence
+$\delta_\downarrow\le1-1/W$.
+
+The family in Sections~\ref{G22}--\ref{G23} has $K=3$ and
+$W=28m/(22m-1)<3/2$. Letting $m$ grow gives
+$\delta_\downarrow\le3/14<1/4$. For $W\ge3/2$ we have
+$3/W\le2<3(1-\delta_\downarrow)$ directly. This proves
+the required upper bound, including the boundary case $W=3/2$.
+
+\lead{Choosing a common shear}
+Conversely assume that each pair of a finite weighted support
+is contained in a downward cap of mass at most $b<1/4$.
+Choose one cap per pair and raise each intercept slightly so
+that membership is strict on both sides, preserving its trace.
+For each cap take two variants with slightly increased and
+decreased $x$-slope, again preserving the trace.
+
+At each point $p$ form the open interval from the smallest
+to the largest slope of a retained cap containing $p$. Every
+two intervals overlap, since they contain between them the
+two distinct slopes of the common pair cap and the open
+interval between those slopes lies in both. Choose a number
+$s$ in their common intersection avoiding all slopes. The
+shear $z'=z-sx$ preserves every downward incidence. Every
+retained slope is now nonzero and \emph{each} point belongs
+to retained caps of both signs of slope. We shall use this
+last fact against a purchase of one candidate of each kind.
+
+\lead{Three points suffice against all the cap complements}
+There is a point $c_0$ for which every closed halfspace
+containing it has mass at least $1/4$. To see this, take the
+convex hulls of all subsets of mass greater than $3/4$. Any
+four subsets share a point by the union bound on their
+complements. Helly's theorem gives a common point of all
+the hulls. A halfspace through it of mass below $1/4$ would
+put one of the hulls strictly on the other side.
+
+If the hull of the support is three-dimensional, move up
+from $c_0$ to the top of its vertical fibre. The endpoint
+lies on a supporting plane and is a convex combination of
+at most three sites by planar Carathéodory. In dimension at
+most two use $c_0$ itself. Every downward cap containing
+the endpoint also contains $c_0$. Hence no retained cap
+contains all the sites in this combination. There must be
+exactly three, since any one or two sites lie in some retained
+cap. Call them $p_1,p_2,p_3$.
+
+\lead{Building the actual sites}
+In the sheared frame write a point as $p=(x,y,z)$ and a cap
+as $C=\{z\le a_C x+b_C y+d_C\}$. Choose
+\[
+       L\min_C |a_C|>8(1+\max_C|b_C|),\qquad L\ge1 .
+\]
+Take $\epsilon>0$ so small that
+$|\epsilon x/L|,|\epsilon y|,|\epsilon z|,|\epsilon d_C|\le1/32$
+throughout. Put
+\[
+ \widetilde u(p)=(1+\epsilon z,\epsilon x/L,\epsilon y),\qquad
+ u(p)=\frac{\widetilde u(p)}{\|\widetilde u(p)\|^2},\qquad
+ t(C)=\frac{(1,-La_C,-b_C)}{2(1+\epsilon d_C)} .
+\]
+Use \emph{all} the $u$'s and $t$'s as both candidates and targets,
+with source zero. Duplicate caps can be merged. The $u$'s are
+distinct by inversion, the $t$'s encode all three cap parameters,
+and their norms separate the two lists.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every $u(p)$ serves every $u(q)$. In inverted coordinates
+$2\widetilde u(p)\cdot\widetilde u(q)$ is at least
+$2(31^2-2)/32^2$, greater than the upper bound
+$(33^2+2)/32^2$ for $\|\widetilde u(q)\|^2$.
+\item The site $u(p)$ serves $t(C)$ precisely when $p$ is
+\emph{outside} $C$, since
+\[
+    2\widetilde u(p)\cdot t(C)-1
+       =\frac{\epsilon(z-a_Cx-b_Cy-d_C)}{1+\epsilon d_C}.
+\]
+\item No $t(C)$ serves any $u(p)$, since $\|t(C)\|>2\cdot32/31$
+whereas $\|u(p)\|\le32/31$.
+\item Sites $t(C),t(C')$ of opposite slope signs have negative
+dot product. Its sign is that of
+$1+L^2a_C a_{C'}+b_Cb_{C'}$. Thus neither serves the other.
+\end{enumerate}
+
+Two $u$'s miss a target for their common cap. Two $t$'s miss
+all $u$ targets. A mixed pair $u(p),t(C)$ misses $t(C')$
+for a cap $C'$ through $p$ of slope sign opposite to that of
+$C$. With three choices the sites $u(p_i)$ work by construction.
+Thus $K=3$ exactly. Give $u(p)$ weight $\mu(p)/(1-b)$ and
+the $t$ sites zero. Every target receives at least one, so
+$W\le1/(1-b)$. Taking $b\downarrow\delta_\downarrow$, possible
+since $\delta_\downarrow<1/4$, proves the reverse inequality.
+\end{proof}
+
+\evidence{downward}{The slope intervals are convex hull intervals
+of finitely many numbers. No convexity of the set of feasible
+cap slopes was assumed.}

@@ -1,0 +1,43 @@
+% 把单元的边长作为单位。三角形为 x,y≥1，x+y≤6。侵蚀采用边长为一的正方形。
+\plate{fig:erosion}{%
+\begin{tikzpicture}[x=5.3mm,y=5.3mm,line join=round,line cap=round]
+  \foreach \k in {0,1,2}{
+    \begin{scope}[shift={(\k*8.75,0)}]
+      \ifnum\k=0
+        \fill[Wash] (1,1)--(5,1)--(1,5)--cycle;
+      \else
+        \foreach \i in {1,...,4}{
+          \foreach \j in {1,...,4}{
+            \ifnum\numexpr\i+\j\relax<6
+              \fill[Wash] (\i,\j) rectangle ++(1,1);
+            \fi
+          }
+        }
+      \fi
+      \draw[Hairline,line width=.36pt] (0,0) grid (6,6);
+      \draw[Ink,line width=.66pt] (1,1)--(5,1)--(1,5)--cycle;
+      \ifnum\k>0
+        \draw[Graphite,line width=.52pt] (1,1)--(5,1)--(5,2)--(4,2)--(4,3)
+          --(3,3)--(3,4)--(2,4)--(2,5)--(1,5)--cycle;
+        \foreach \i in {1,...,4}{
+         \foreach \j in {1,...,4}{
+           \ifnum\numexpr\i+\j\relax<6
+             \fill[Ink] (\i+.5,\j+.5) circle[radius=1.22pt];
+           \fi
+         }
+        }
+      \fi
+      \ifnum\k=2
+         \draw[Rubric,line width=.92pt,fill=Ochre,fill opacity=.16]
+           (1.5,1.5)--(3.5,1.5)--(1.5,3.5)--cycle;
+      \fi
+    \end{scope}
+  }
+  \node[below=3pt] at (3,0) {$K$};
+  \node[below=3pt] at (11.75,0) {\itshape Ten centers};
+  \node[below=3pt] at (20.5,0) {$K_{-1/(2N)}$};
+\end{tikzpicture}}{%
+Keep every cell whose center belongs to $K$. Their union can extend
+past its boundary. In the other direction the inner triangle is
+certainly covered. Every point there can move half a cell in each
+coordinate and still lie in $K$, so its nearest center belongs to $K$.}

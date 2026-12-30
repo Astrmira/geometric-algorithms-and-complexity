@@ -1,0 +1,103 @@
+\scene{16}{An edge with two jobs}
+Put sites at $0,1,3,6$ on a line. Join consecutive sites. At
+source $1$, the edge $\{1,3\}$ helps reach both $3$ and $6$.
+At source $3$ the same edge helps reach both $1$ and $0$.
+It costs one edge and answers four ordered requests.
+\begin{center}
+\begin{tikzpicture}[x=1.75cm,y=1cm]
+\draw[quiet,line width=1pt] (0,0)--(6,0);
+\draw[chosen] (1,0)--(3,0);
+\foreach \x in {0,1,3,6}{\node[site] at (\x,0) {};
+ \node[txt,below=3pt] at (\x,0) {$\x$};}
+\draw[arrow] (1,.14) to[out=65,in=115] node[above,txt] {from $1$ to $3,6$} (3,.14);
+\draw[arrow] (3,-.48) to[out=-115,in=-65] node[below,txt] {from $3$ to $1,0$} (1,-.48);
+\end{tikzpicture}
+\tcaption{The arrows record the first steps. The edge between
+the middle sites is bought once, whichever way it is used.}
+\end{center}
+
+The three consecutive edges give a strictly navigable graph.
+No connected graph on four vertices uses fewer than three
+edges. If we pay for directed arcs, each end needs one outgoing
+arc and each interior site needs at least one in each direction.
+Six suffice and six are necessary. The two-to-one saving here
+comes from orientation alone. It says nothing yet about the
+difference between a whole purchase and a fractional one.
+
+\heading{A fractional purchase with a genuine geometry}
+Take the origin as source and the seven vertices of a regular
+heptagon on the unit circle as both candidates and destinations.
+A candidate serves another vertex when their angular distance
+is strictly less than $60^\circ$. Consecutive vertices are
+$360^\circ/7$ apart. A candidate therefore covers itself and
+its two immediate neighbors.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \u in {0,6.4}{
+ \begin{scope}[shift={(\u,0)}]
+ \draw[quiet] (90:1.45) \foreach \i in {1,...,6} {--({90-360*\i/7}:1.45)} -- cycle;
+ \foreach \i in {0,...,6} {
+  \node[site] at ({90-360*\i/7}:1.45) {};
+  \ifdim\u pt=0pt
+   \node[txt] at ({90-360*\i/7}:1.92) {$\frac13$};
+  \else
+   \node[txt] at ({90-360*\i/7}:1.83) {$\i$};
+  \fi}
+ \node[site] at (0,0) {};
+ \ifdim\u pt>0pt
+ \foreach \i in {0,3,5} {
+ \draw[chosen] (0,0)--({90-360*\i/7}:1.45);
+ \node[marked] at ({90-360*\i/7}:1.45) {};}
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+\tcaption{Buy one third of each of seven choices, or buy three
+whole choices. The source at the center stays fixed.}
+\end{center}
+
+Two choices can cover at most six targets. Choices $0,3,5$
+cover all seven, so the integer price is three. Now put a
+weight $x_i\ge0$ on each choice and ask for at least unit
+total weight covering every target. The seven inequalities
+are $x_{i-1}+x_i+x_{i+1}\ge1$ with cyclic indices.
+Add them. We get $3\sum_i x_i\ge7$. Equality is attained
+by the uniform weights $1/3$, so the linear programming
+optimum is $W=7/3$. Dividing the two prices gives $9/7$.
+This is an \emph{integrality gap} on an actual sample.
+We used one configuration in both calculations.
+
+\heading{Why copying a hard table can fail}
+A common way of forcing many purchases is to present many
+independent copies of a hard problem. For navigable graphs the
+copies live in the same space. A candidate from another copy
+may be closer to a target than the source is. A target may
+also act as a candidate. These additional purchases can erase
+the lower bound. The geometric constructions below count how
+many copies a single such purchase can rescue. They keep enough
+separate obligations to force the desired cost.
+
+In the opposite direction a rounding algorithm should respect
+sharing. For a collection of independent edge coins with
+probabilities $p_e$, the probability that a demand served by
+edges $D$ is missed is
+\[
+          \prod_{e\in D}(1-p_e)\le \exp\!\left(-\sum_{e\in D}p_e\right).
+\]
+The same coin can enter the estimates at both endpoints of an
+edge. Those miss events can be dependent, and we can still
+add their expectations. We encountered precisely this feature
+when repairing missed traces in Chapter~\ref{ch:shallow}.
+
+\heading{Which limit is being taken?}
+For growing dimension the three gap problems, one source,
+directed total cost and undirected total cost, can have the same
+leading term. With $d,N$ growing and the source budget unrestricted,
+it is the smaller of $(d/2)\ln\kappa(d)$ and $\ln N$, where
+$\kappa(d)$ is the kissing number. This concerns three ratios on
+worst instances. It does not force the prices themselves to agree
+on a line, a heptagon or any other fixed example.
+
+\door{Section~\ref{sec:navlimit} gives the joint limit and its
+budgeted form. What happens if the source needs exactly three
+neighbors in fixed dimension?}{ch:depth}{A pair that is hard to separate}
+\deepstart{16}{Replicating and sharing a geometric cover}

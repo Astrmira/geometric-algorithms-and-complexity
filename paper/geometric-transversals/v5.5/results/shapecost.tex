@@ -1,0 +1,68 @@
+\newsection{shapecost}{A little room inside an ellipse}{A gap in distance and a bound on the number of digits give different information.}
+Consider all translates of ellipses with semiaxes
+$e^{(\lambda+1)s}$ and $e^{(\lambda-1)s}$, for $s\in\R$.
+Fix $0<\delta<1$. Decide heaviness after shrinking each ellipse
+about its center by $1-\delta$, but require the chosen points
+to hit the original ellipse. In the dual problem count membership
+in the shrunken copies and buy original ellipses. The orders for
+these rules are
+\[
+\begin{array}{c|cc}
+ &\text{primal strong}&\text{dual strong}\\ \hline
+ |\lambda|<1& R\ln(2+\ln R)& R\ln R\\
+ |\lambda|\ge1& R&R
+\end{array}\qquad(R\ge2),
+\]
+with constants depending on $\delta$. Notice the endpoints.
+At $\lambda=1$ one semiaxis stays fixed while the other grows.
+
+\heading{Why a rectangle argument has become available}
+Write $r=1-\delta$, $r'=1-\delta/2$ and choose an integer
+$M>2/(r'^2-r^2)$. In the unit disk use centered rectangles with
+squared half-sides $j/M$ and $r'^2-j/M$, for
+$1\le j\le\ceil{Mr^2}+1$. Their corners have radius $r'<1$.
+For $x^2+y^2\le r^2$ choose $j=\max(1,\ceil{Mx^2})$. The
+corresponding rectangle contains $(x,y)$. Thus $C_\delta=O(1/\delta)$
+rectangles cover the inner disk while staying in the outer disk.
+
+Rescale this construction to each ellipse. Some rectangle of
+each heavy query contains at least a $1/(C_\delta R)$ fraction
+of the sites. For dual selection, give each rectangle its parent
+label and choose a net among the $C_\delta$ copies per parent.
+Replacing selected rectangles by their parents can only increase
+coverage. This proves both transfers. The ordinary rectangle
+bounds apply when the axes run in opposite directions. When they
+move together, for each fixed rectangle template both half-sides
+are nondecreasing after orienting the parameter. Successive
+rectangles then differ by Minkowski addition of rectangles,
+and the linear bound for such chains applies. The matching
+constructions and the chain argument are in the proof record.
+The number of templates need not stay bounded as $\delta$ tends
+to zero.
+
+\heading{At zero clearance}
+Take instead physical sites with rational coordinates whose
+numerators and denominators have at most $B$ bits. Allow the
+additional common scale $e^c$ for any real $c$. For fixed
+$|\lambda|<3$ the ordinary primal strong cost is
+\[
+                 O_\lambda\bigl(R[1+\ln(1+\min\{B,R\})]\bigr).
+\]
+For $|\lambda|<1$ at logarithmic bit length the worst order
+$R\ln(2+\ln R)$ is attained. The upper constant is uniform in
+$c$.
+
+The useful distinction is between a small error in the query
+and a small error \emph{on this set of sites}. On a finite rational
+sample there is a positive least nonzero area among noncollinear
+triangles, if any. A sufficiently thin strip about a line cannot
+hold three noncollinear sites. On the exceptional line an ellipse
+cuts an interval, which a circular arc can match while retaining
+strict signs at all the sites away from the line. The finite
+coordinate argument quantifies this reduction to disks in the
+extreme scales. The full zero-clearance question with unrestricted
+real sites remains open in the intermediate range of slopes.
+
+\evidence{shapecost}{The margin is imposed only when deciding
+heaviness. The bit bound belongs to the sites and leaves the real
+query parameters free.}

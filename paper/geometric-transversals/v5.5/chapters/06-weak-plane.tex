@@ -1,0 +1,144 @@
+\section{Weak nets for convex sets}\label{sec:weak-convex}
+
+The permission to pierce outside the sample is the same for
+rectangles and arbitrary convex sets. Its effect on the answer
+is different. Let $f_d(R)$ be the supremum, over finite nonempty
+samples in $\mathbb R^d$, of the least number of points meeting
+every convex set that contains at least a $1/R$ fraction of the
+sample. We also give upper bounds for finite probabilities.
+For context see \cite{BMNWeak,BBZWeak,KellerWeak,RubinPlane}.
+Problem~2 in \cite[Section~47.6]{MV17} asks for the order of growth.
+Already in the plane the powers of $R$ in the two estimates differ.
+
+\begin{theorem}[Planar convex sets]\label{thm:weak-plane}
+Write $X=\log_2\log_2 R$. There are constants $\beta,\xi$ with
+\[
+       1.9400752627<\beta<1.9400752628,\qquad
+       3.8888650821<\xi<3.8888650822
+\]
+such that, for all sufficiently large $R$,
+\[
+ G(R)=\frac{(\log_2 R)^4}{X^\beta(\ln X)^\xi},\qquad
+              R G(R)\ll f_2(R)\ll \frac{R^{3/2}}{\sqrt{\ln R}} .
+\]
+Restricting the sample to the integer square $[-2^{b_*},2^{b_*}]^2$
+still gives a lower bound $\Omega(R\min\{b_*,G(R)\})$ whenever
+$b_*\ge C\log R$ for a sufficiently large absolute $C$.
+The lower bounds use general position samples and finite families
+of convex polygons of fractional transversal number at most $R$.
+The upper bound holds for all finitely supported planar probabilities.
+\end{theorem}
+
+The displayed constants are those of the first construction.
+Section~\ref{v:threecycle} gives a slightly smaller admissible $\xi$
+for the two lower bounds. In particular, changing that parameter
+alone cannot close the gap between the powers of $R$.
+
+There are two ways in which a collection of heavy hulls can be
+expensive. It may have many different directions, or it may keep
+returning to the same sites at different scales. For the lower
+bound we construct many directions while limiting the number of
+rows that a single point can pierce deeply. For the upper bound
+we use the order along a convex chain to constrain repeated visits
+to pairs of sites. The gap between the powers of $R$ remains open.
+
+\heading{Three questions for the planar proof}
+The next proposition is useful in both directions. For the
+lower bound, try to pack as many rows as possible under a
+common limit on the depth charged at any point. For the
+upper bound, imagine that the preliminary marks have failed.
+What must a surviving hull look like? Finally, if there were
+a sequence of unusually costly samples, could we recover the
+rows that made them costly? On the square we can already see why a depth
+calculation need not reproduce the piercing number.
+\readmore{sec:plane-lower}{How to arrange the rows}
+\readmore{sec:plane-upper}{How to use a failed piercing attempt}
+\readmore{sec:plane-exponent}{The converse at the level of powers}
+
+\input{chapters/06-depth-packing}
+
+\heading{Putting numbers into the packing}
+On the square of four pins take $k=2$. A two-pin row
+charges one at every point of its segment and zero elsewhere.
+Give weight one to each side and zero to the two diagonals.
+The load at every corner is two. Conversely add up the four
+corner constraints. Each pair is counted at both ends,
+so twice the total weight is at most eight. Thus $D(P,2)=4$.
+
+For $k=4$ there is one row, the square itself. Its largest
+depth is two. Indeed away from a pin take a line through
+the proposed mark avoiding the pins and choose the less
+populated side. At a pin one can isolate that pin. The center
+attains two, so $D(P,4)=2$. Compare this with
+$\tau(P,2)=3$. To hit the four sides with two points, we
+would need opposite corners. Their other diagonal would
+still be missed. Three corners suffice. The packing and
+piercing problems can already have different values here.
+
+On a large set the comparison loses powers of a logarithm
+and changes a threshold by a factor of two. These losses
+matter for constants. They disappear from the exponent of
+$R$.
+\input{chapters/06-recursive-times}
+\input{results/threecycle}
+\section{How many tests and how many vertices?}\label{sec:plane-test-budget}
+On a finite sample it suffices to keep one convex hull per
+heavy trace. But that list might be enormous. Suppose we
+are allowed only $M=R^2$ tests, for an integer $R$. Take
+$\lceil R\ln R\rceil$ random pins. A fixed test is missed
+with probability at most $1/R$. We can therefore finish
+with at most $R$ further marks for some outcome, just as
+in Chapter~\ref{ch:shallow}.
+
+There is a different saving if every test is a triangle and
+its only sample points are its three vertices. Even one
+heavy triangle forces $N\le3R$. Mark the whole sample.
+The theorem below shows where the cheaper of these two
+arguments gives the correct order. It uses $G(R)$ as defined
+in Theorem~\ref{thm:weak-plane}.
+
+\input{chapters/06-tests}
+\heading{Turn the lower-bound argument around}
+The lower construction chose the rows first and then
+controlled how many a point could serve. To prove an upper
+bound we are handed the sites. If a small preliminary set
+misses a hull, fix two of its extreme sites, draw their
+line, and examine the selected sites on one side. The
+important observation is that a selected site brings with
+it a whole vertical segment down to the line. Two such
+segments bring the trapezoid between them. We have gained
+places to put marks, even though the original sample has
+not changed.
+
+A numerical target helps with the next few estimates.
+Write $m=\sqrt R$, $T=\lceil\log_2(2R)\rceil$. The quantity
+we can afford is of order $m^3/\sqrt T$. The elementary
+preliminary cost $R^{5/4}$ is smaller, since
+$R^{-1/4}\sqrt T\to0$. A cost of $m^3$ would already spend
+too much. The saving has to enter the count of directions,
+before the estimates for the different populations of
+strips are added together.
+
+\input{chapters/06-slab-count}
+\heading{Which power did we pay for?}
+A row of length $m$ on $m^h$ sites has relative weight
+$m^{1-h}$. Its half-rows have comparable weight, so
+$R$ is of order $m^{h-1}$. If we can force a number of
+marks comparable with the total population, then the
+power of $R$ is $h/(h-1)$. For example $h=4$ asks for
+power $4/3$, while $h=3$ asks for $3/2$. The hard step
+in the next theorem is to recover the row structure when
+we are given just a large piercing number.
+
+\input{chapters/06-depth-exponent}
+\input{results/fourkeys}
+\heading{Returning to arbitrary convex sets}
+The four lists made a very specific calculation possible.
+Return now to the arbitrary hulls of Section~\ref{sec:plane-upper}.
+When a direction has been assigned to a group of strips,
+how many of their boundaries do we actually have to mark?
+The following two refinements concern that cost. They can
+be read independently of the construction of the lower bound.
+
+\input{chapters/06-forests}
+\input{chapters/06-coupling}

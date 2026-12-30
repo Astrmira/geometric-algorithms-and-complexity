@@ -1,0 +1,36 @@
+% 两类比例互为 2:1 与 1:2。可行域三个顶点对应两种代价，在 log φ 处相交。
+\plate{fig:class-threshold}{%
+\begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round]
+ \begin{scope}[x=11mm,y=11mm]
+  \fill[Wash] (0,3)--(1,1)--(3,0)--(3.5,0)--(3.5,3.5)--(0,3.5)--cycle;
+  \draw[Ink,line width=.48pt] (0,3.65) node[above] {$z_2$} --(0,0)--(3.7,0) node[right] {$z_1$};
+  \draw[Graphite,densely dashed,line width=.44pt] (1,1)--(0,1.5) (1,1)--(1.5,0);
+  \draw[Ink,line width=.88pt] (0,3)--(1,1)--(3,0);
+  \foreach \x/\y in {0/3,1/1,3/0}
+    \fill[Ochre] (\x,\y) circle[radius=2.1pt];
+  \node[left] at (0,3) {$3$};
+  \node[below] at (3,0) {$3$};
+  \node[above right] at (1,1) {$(1,1)$};
+  \node at (2.52,2.71) {$C_K$};
+ \end{scope}
+ \begin{scope}[shift={(64mm,0mm)},x=43mm,y=47mm]
+   \draw[Ink,line width=.48pt] (0,.88)--(0,0)--(1.58,0) node[right] {$a$};
+   \draw[Graphite,densely dashed,line width=.6pt]
+      plot[domain=.481211825:1.5,samples=61,variable=\x] (\x,{1-exp(-\x)});
+   \draw[Graphite,densely dashed,line width=.6pt]
+      plot[domain=0:.481211825,samples=41,variable=\x] (\x,{(1-exp(-3*\x))/2});
+   \draw[Ochre,line width=1.1pt]
+      plot[domain=0:.481211825,samples=41,variable=\x] (\x,{1-exp(-\x)});
+   \draw[Ochre,line width=1.1pt]
+      plot[domain=.481211825:1.5,samples=61,variable=\x] (\x,{(1-exp(-3*\x))/2});
+   \draw[Ink,densely dotted] (.481211825,0)--(.481211825,.381966);
+   \fill[Ink] (.481211825,.381966) circle[radius=1.82pt];
+   \node[below=1pt] at (.481211825,0) {$\ln\varphi$};
+   \node at (.85,.78) {$1-e^{-a}$};
+   \node at (1.16,.32) {$(1-e^{-3a})/2$};
+ \end{scope}
+\end{tikzpicture}}{%
+Two classes of equal size and a $2:1$ split in either direction.
+The marked vertices on the left give the two different costs on the
+right. The lower curve is the optimum. Its switch occurs at
+$\varphi=(1+\sqrt5)/2$, $a=\ln\varphi$, where $2(1-e^{-a})=1-e^{-3a}$.}

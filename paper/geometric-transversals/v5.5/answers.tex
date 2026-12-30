@@ -1,0 +1,210 @@
+\editiontitle{The Handbook questions}{ch:resolutions}
+In the opening example the three disks could be pierced
+anywhere or only at the marked sites. Keeping that choice
+in view helps to separate the first four questions below.
+For the rest it helps to ask what the sample has to
+preserve. Meeting a set once, estimating its measure and
+bounding how many simplices a cell meets are different tests.
+
+We use the numbering of Mustafa and Varadarajan in the
+\emph{Handbook of Discrete and Computational Geometry}
+(2017), Section~47.6~\cite{MV17}. Fix $R=1/\eps$.
+A range is heavy if it contains a fraction at least $1/R$
+of a finite sample. A strong net uses sample points to meet
+every heavy range. A weak net may place its marks anywhere.
+Write $F(1/R)$ for the worst strong-net size over all samples
+for a specified family. Logarithms written $\ln$ are natural.
+
+\section*{Choosing points}
+\begingroup
+\newcommand{\asked}[3]{\par\addvspace{7pt}\phantomsection\label{problem:#1}%
+\rubric{#2}\quad{\bfseries\color{Ink}#3}\par\nobreak}
+\asked{2}{Problem 2}{How many points meet every heavy convex set?}
+The order remains open, even for the plane. With
+$X=\log_2\log_2 R$, the planar weak-net bounds are
+\[
+ \frac{R(\log_2 R)^4}{X^\beta(\ln X)^{\xi'}}
+ \ \ll\ f_2(R)\ \ll\ \frac{R^{3/2}}{\sqrt{\ln R}},
+ \qquad
+ \begin{aligned}
+  \beta&\simeq1.94007526,\\
+  \xi'&\simeq3.8888650793442 .
+ \end{aligned}
+\]
+For the lower construction in Theorem~\ref{thm:weak-plane}
+we have used the improved parameter of
+Section~\ref{v:threecycle}. The two powers of $R$ are
+still $1$ and $3/2$. For a class with four common
+projections the depth packing has logarithmic exponent four
+(Section~\ref{v:fourkeys}). That packing restricts the rows
+and measures a lower-bound certificate. It does not give an
+upper bound for arbitrary convex sets. The equivalence in
+Theorem~\ref{thm:depth-exponent} concerns the general planar
+exponent.
+
+In space $f_3(R)\le R^2\exp(O(\sqrt{\log(2R)}))$.
+In fixed dimension $d\ge6$ we obtain $f_d(R)\le R^{d-2+o(1)}$
+(Theorems~\ref{thm:spatial-weak} and~\ref{thm:two-hidden}).
+The planar argument can be read independently.
+\readmore{scene:06}{How to count a point that survives deletions}
+
+\asked{3}{Problem 3}{How small can weak nets for axis-parallel rectangles be?}
+The optimal order is linear in $R$. For any finitely supported probability measure in the plane, $74R$ points suffice to hit every axis-parallel rectangle of mass at least $1/R$. For the matching lower bound, place one point of equal weight in each of $\floor R$ disjoint rectangles. For any finite family of nonempty axis-parallel rectangles, Chapter~\ref{ch:weak} also bounds the piercing number by $663\,410$ times the maximum number of pairwise disjoint members.
+
+\asked{4}{Problem 4}{Can halfspaces in $\R^d$ force a leading coefficient of $d/2$?}
+No. For each fixed $d\ge4$, the sharp asymptotic with natural logarithms is
+\[
+    F(1/R)\sim \bigl(\floor{d/2}-1\bigr)R\ln R \qquad (R\to\infty).
+\]
+Chapter~\ref{ch:shallow} rules out the proposed coefficient. The construction in Theorem~\ref{thm:profile} matches the upper bound.
+
+\asked{5}{Problem 5}{Do strong nets for balls in three dimensions require a logarithmic factor?}
+Yes. Even for unit balls containing the origin, $F(1/R)\sim R\ln R$. Here a weak net needs only one point, the origin itself. Planar axis-parallel ellipses have the same leading term (Theorems~\ref{thm:main} and~\ref{thm:profile}).
+
+\asked{6}{Problem 6}{Can one sample force large nets at every threshold?}
+Yes. We construct a sequence of distinct rational points in $\R^4$. For unit balls containing a common point, every prefix of length $N$ requires at least $c\min\{N,R(1+\ln R)\}$ hits for every $R\ge1$, with an absolute constant $c>0$. The net may change with $R$. The same bound holds for the first $N$ terms along any arithmetic progression of indices with positive odd step (Theorem~\ref{thm:four}).
+
+In three dimensions it remains open whether even a bounded
+list suffices in the unrestricted problem. On any fixed
+window $[N^a,N^b]$ with $0<a<b<1$, the existence of a
+bounded list forcing a positive fraction of the optimum is
+equivalent to the existence of one rational sequence
+doing so on all sufficiently long prefixes
+(Section~\ref{v:window}). The equivalence does not provide
+either object. Requiring the successive nets themselves
+to be nested costs a factor $1/\ln2$ in the limit on the
+particular moment curve of Section~\ref{v:nested}.
+
+\section*{Cutting space and estimating frequencies}
+\asked{7}{Problem 7}{How many cells suffice for a cutting of simplices?}
+For $n$ labeled closed $(d-1)$-simplices in $\R^d$, let $m$ count the $d$-element sets of labels with nonempty common intersection. For every fixed $d\ge3$ and $1\le r\le n$, a cutting with $O_d(r^{d-1}+m(r/n)^d)$ cells exists. Each cell interior meets at most $n/r$ input simplices. We allow additional vertices and do not require face-to-face adjacency. The result concerns existence. Theorem~\ref{thm:exact-cutting} and Corollary~\ref{cor:weighted-cutting} also give weighted and prescribed-mark versions.
+
+\asked{8}{Problem 8}{Can one drop the logarithmic factor in absolute approximation for balls?}
+No. An $\eta$-approximation must reproduce the frequency of every ball to within $\eta$. For fixed $d\ge2$ the optimal worst-case sample size is
+\[
+  \Theta_d\!\left(\eta^{-2d/(d+1)}(\ln(1/\eta))^{d/(d+1)}\right).
+\]
+The lower bound even allows arbitrary real weights on the selected sites. Restricting the radii to a fixed finite list removes the growing logarithmic factor (Theorem~\ref{thm:ball-approx}).
+
+\asked{9}{Problem 9}{Does the stated shallow count guarantee the proposed relative error bound?}
+Under the definition in Section~47.1 of the \emph{Handbook}, the answer is no. It counts at most $O(m\phi(m,k))$ shallow traces on $m$ labels. Halfspaces in $\R^3$ already contradict the proposed rate for $(d,d_1)=(2,2)$. Even with additional restrictions on VC dimension and trace growth, affine planes on $\F_q^3$ require more than $8q^3/9$ labels at $p=1/q$, $\delta=1/(4q)$, even though the proposed estimate for $(d,d_1)=(3,2)$ is $O(q^{11/4})$. Under the direct count $O(m^{d_1}k^{d-d_1})$, the proposed rate holds (Theorem~\ref{thm:relative-nine}). The extra factor $m$ changes the answer.
+
+\section*{Cubic envelopes and polytope facets}
+\asked{cubics}{Wiernik and Sharir (1988)}{Can full cubics have a superlinear lower envelope?}
+Yes. As $x$ runs over the real line, the minimizer among $n$ cubic polynomials can change $\Theta(n\alpha(n))$ times, where $\alpha$ is the inverse Ackermann function. Corollary~\ref{cor:lattice-envelope} attains this sharp order with $O(\log n)$-bit integer coefficients and powers of two as leading coefficients. This answers the question in~\cite[p.~44]{WS}.
+
+The abstract maxima on $26$ and $27$ letters are $133$
+and $139$. For full cubics the corresponding intervals
+are $[132,133]$ and $[138,139]$ (Section~\ref{v:longwords}).
+A prescribed time for each observation is a further
+condition, already consequential on five letters
+(Section~\ref{v:clocks}).
+
+\asked{facets}{Dobbins and Lee (2026)}{Can meeting every facet require almost every vertex?}
+Yes. In a sequence of inscribed simplicial four-polytopes, every set of vertices meeting all facets contains a fraction $1-o(1)$ of the vertices. The boundaries are simplicial three-spheres, so both suprema in Conjecture~1.4 of~\cite{DL} equal one. If simplex facets are forbidden, the ratio can still tend to one in every fixed dimension $d\ge6$, answering Question~1.6 in those dimensions (Theorems~\ref{thm:tetra} and~\ref{thm:nosimplex}).
+In dimension four we may even require any prescribed
+divergent bound on the number of missing neighbors at
+each vertex (Section~\ref{v:manyedges}). In dimension five
+a vanishing fraction of the vertices can meet all the
+simplex facets while almost every vertex is needed to
+meet all the facets (Section~\ref{v:fiveblock}). Removing
+every simplex facet in that dimension remains open.
+\endgroup
+
+\clearpage
+\section*{Further sharp results}
+
+\lead{Axis ratios and centers of ellipses} For $c>1$, allow at most $s$ distinct horizontal-to-vertical semiaxis ratios in $[1/c,c]$ and require all centers to lie on at most $t$ axis-parallel lines. In the primal problem we choose sample points to hit heavy ellipses. In the dual problem we select ellipses to cover every point lying in at least a fraction $1/R$ of the input ellipses. With $U=\min\{s,t,R\}$, the two worst-case minima $P$ and $D$ satisfy
+\[
+ \begin{aligned}
+ P/R &\asymp 1+\alpha(U)+\min\{\ln U,\ln(1+\ln c)\},\\
+ D/R &\asymp \ln(2+\alpha(U))+\min\{s,\ln t,\ln R,\ln c\}.
+ \end{aligned}
+\]
+The implicit constants are absolute. A single ratio gives linear nets in both problems. Allowing every ratio in the interval and arbitrary centers raises the two orders to $R\alpha(R)$ and $R\ln(2+\alpha(R))$, respectively, for fixed $c>1$. Weak nets remain linear (Theorem~\ref{thm:bucket}). At threshold two, even an arbitrarily small change of ratio matters. On six sites the worst cost rises from four for a single ratio to five for any two distinct ratios (Theorem~\ref{thm:two-ratio-pairs}).
+
+For two fixed shapes the seven-site threshold is now exact.
+At $g=g_\circ$ five marks still suffice. Immediately above
+it six can be necessary. Eight sites have a second, still
+undetermined threshold $10\le g_8^*<39.80147061$.
+Nine cannot have all their pairs
+(Sections~\ref{v:seven} and~\ref{v:eight}). Shrinking before
+testing heaviness changes the orders in a different way
+(Section~\ref{v:shapecost}).
+
+\lead{What changes at eleven sites} Given $N$ sites in $\R^3$, select as few of them as possible to hit every ball containing at least $r$ sites. Let $H(N,r)$ be the maximum of this minimum over all such samples. At threshold three, ten sites can force us to select seven. With eleven sites, seven still suffice. Chapter~\ref{ch:eleven} proves
+\[
+  H(N,3)=N-3\quad(6\le N\le10),\qquad
+  H(N,3)\le N-4\quad(N\ge11).
+\]
+The second bound is sharp through $N=15$. For $16\le N\le19$ the remaining possibilities are $N-5$ and $N-4$. If sixteen sites require twelve hits, at least 68 distinct pairs must each occur as the intersection of a ball with the sample (Theorem~\ref{thm:pairs68}). No ten sites of such a witness are coplanar or cospherical, and no eleven lie on a polynomial curve of degree at most three (Theorem~\ref{thm:local-five}).
+
+Fixing fourteen sites from one specified sixteen-point list
+excludes twelve hits for $119$ of the $120$ possible
+deletion pairs (Section~\ref{v:sixteen}). The separate
+problem of finding all $49$ triples of a cyclic table on
+one sample of $21$ sites has a positive answer
+(Section~\ref{v:roster}).
+
+\lead{The threshold profile} For fixed $r\ge2$, the number of sites we can always omit is $N-H(N,r)=\Theta_r(N^{1-1/(r-1)})$. To see when we can omit a positive fraction, let $R=N/r\to\infty$. Then
+\[
+    \frac{H(N,r)}{N}\sim 1-\exp\!\left(-\frac{\ln R}{r}\right).
+\]
+In particular, at $r\sim\ln R$ the fraction we can omit tends to $1/e$ in the worst case. Both estimates hold for planar axis-parallel ellipses as well (Theorems~\ref{thm:omissions} and~\ref{thm:profile}). For balls in $\R^3$, restricting the sites to at most $m$ concentric spheres gives the sharp order $\min\{N,mR,R(1+\ln R)\}$ (Theorem~\ref{thm:data-shells}).
+
+\lead{Approximate quadratic constraints} Lift the sites to $S^3$. For each affine test, assume its linear part has norm at most one and its absolute value at every site is at least $\gamma$. How accurately must the sites satisfy two orthonormal quadratic equations that may vary with the sample? A uniform residual bound of order $\gamma^3$ is sharp for guaranteeing linear nets. At order $\gamma^2$ the worst cost is $\Theta(R(1+\alpha(R)))$. To guarantee that the sites lie within $O(\gamma)$ of a bounded number of three-flats and semialgebraic curves of bounded complexity, the sharp budget is $O(\gamma^4)$. Theorems~\ref{thm:uniform-pencils}--\ref{thm:residual-staircase} give the pointwise thresholds for any number of equations from two to thirteen. Corollary~\ref{cor:numerical-rank} and Theorem~\ref{thm:paired-projections} give the corresponding bounds for the singular values of the normalized evaluation matrix.
+
+At seven equations even a first mean of the maximum
+absolute residual of order $\gamma^{3/2}$ guarantees the
+inverse-Ackermann upper bound (Section~\ref{v:sevenmean}).
+This improves the hypothesis on how the error may be
+distributed over the sites.
+
+\lead{How many rectangle families are needed} A sample now consists of $N$ axis-parallel rectangles. Its cost at depth $r$ is the fewest of those rectangles needed to cover every point lying in at least $r$ of them. Fix $0<\eta<1$. How many samples must we prepare so that at each depth some sample attains at least $\eta$ times the worst-case cost? The answer is $\Theta_\eta(\ln N)$ over all depths. Proposition~\ref{prop:rectangle} gives the sharp order on every interval of depths.
+
+\clearpage
+\section*{Navigable graphs}
+
+A graph permits \emph{strict navigation} if, for every source $s$ and target $t\ne s$, some neighbor of $s$ is strictly closer to $t$ than $s$ is. Each ordered pair $(s,t)$ gives a covering constraint. An undirected edge can satisfy constraints at both endpoints.
+
+\lead{The edge budget in the plane} On integer sites, deciding whether at most $K$ undirected edges suffice is strongly $\mathsf{NP}$-complete even when all unordered pairs have different lengths, no three sites are collinear and no four are concyclic (Theorem~\ref{thm:2d-undirected-np}). Edges may cross. If we forbid crossings, pairs of rows determine the whole feasible hull on a circle. Arbitrarily close to a circle every level of this hierarchy can be necessary (Theorem~\ref{thm:circle-hull} and Corollary~\ref{cor:row-depth}).
+
+Take the original drawing of a simple connected cubic planar
+graph $G$ on $n$ vertices with its computable baseline $B_0$.
+Its two prices are
+\[
+ \OPT_{\rm undir}=B_0-\alpha(G),\qquad \LP_{\rm undir}=B_0-n/2,
+\]
+where $\alpha(G)$ is the independence number. Both identities
+hold on one perturbation with the same number of sites and
+all distances distinct (Section~\ref{v:prices}). The cluster
+construction in the theorem provides a separate proof of
+hardness. Theorems~\ref{thm:plane-exchanges} and~\ref{thm:disk-direct} give approximation factors $408/263$ and $5/3$ for the Euclidean and hyperbolic planes, respectively.
+
+\lead{Forbidding crossings} On rational sites with no three
+collinear and $k$ interior sites, the exact algorithm with
+signed rational prices uses $2^{O(k)}n^{O(1)}$ rational
+operations (Section~\ref{v:interior}). With Euclidean
+lengths, strict convexity gives residual coefficient below
+$40.979$ when the residual is positive. Restricting allowed
+edges to one global Delaunay triangulation can instead cost
+a factor asymptotic to $n$ in total length
+(Section~\ref{v:lengths}).
+
+\lead{The integrality gap in growing dimension} For $N$ Euclidean sites in dimension $d$, the worst ratio of integral to fractional cover cost has the same leading term for a single source, a directed graph and an undirected graph. As $\min\{N,d\}\to\infty$, that term is
+\[
+             \min\bigl\{(d/2)\ln\kappa(d),\ \ln N\bigr\},
+\]
+where $\kappa(d)$ is the kissing number. A single integer configuration witnesses all three lower bounds (Theorem~\ref{thm:navlimit}).
+
+\lead{Three neighbors} With unit prices and integer optimum
+three at one source, the largest ratio as a supremum is
+$3/2$ in the plane and $3(1-\delta_\downarrow)$ in space.
+The latter is an exact equivalence to weighted pair depth.
+The numerical value for unrestricted supports is unknown.
+For projections on two lines the infimum of the depth
+is $1/3$ (Sections~\ref{v:downward} and~\ref{v:twolines}).
+
+\lead{Optimization and refutation} With $n$ candidate neighbors in fixed Euclidean dimension $d\ge2$, exact unit-cost optimization at one source requires sum-of-squares degree $\Theta_d(\sqrt n)$ in the worst case. If the system explicitly imposes an infeasible integer budget $K$, level $K+1$ suffices to refute it (Sections~\ref{G12} and~\ref{G15}).
+
+\input{chapters/inverse-guide}

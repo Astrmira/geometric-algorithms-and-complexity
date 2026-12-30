@@ -1,0 +1,36 @@
+% 归一化高度 w=h^2。h=1/5 时半宽为 7/25，两个排除点距中心线均为 2/5。
+\plate{fig:ellipse-cap}{%
+\begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round]
+  \begin{scope}[x=17mm,y=17mm]
+    \draw[Graphite,line width=.4pt] (-1.27,0)--(1.27,0);
+    \draw[Ink,line width=.72pt] (0,1) circle[radius=1];
+    \draw[Hairline,line width=.42pt] (0,0)--(0,2);
+    \draw[Ochre,line width=.68pt] (-.52,0) rectangle (.52,.16);
+    \fill[Ink] (0,0) circle[radius=1.5pt];
+    \node[below=2pt] at (0,0) {$x=a$};
+  \end{scope}
+  \draw[Hairline,line width=.42pt] (8.84,2.72)--(38,30.4) (8.84,0)--(38,0);
+  \begin{scope}[shift={(77mm,0mm)},x=75mm,y=190mm]
+    \fill[Wash] (-.52,.16)--(-.52,{1-sqrt(1-.52*.52)})
+       plot[domain=-.52:.52,samples=71,variable=\x] (\x,{1-sqrt(1-\x*\x)})
+       --(.52,.16)--cycle;
+    \draw[Graphite,line width=.42pt] (-.52,0) rectangle (.52,.16);
+    \draw[Ink,line width=.82pt]
+       plot[domain=-.52:.52,samples=71,variable=\x] (\x,{1-sqrt(1-\x*\x)});
+    \draw[Hairline,densely dashed] (0,0)--(0,.16);
+    \draw[Graphite,line width=.4pt] (-.5,.04)--(.5,.04);
+    \draw[Ochre,line width=1.2pt] (-.28,.04)--(.28,.04);
+    \foreach \x in {-.4,.4}
+      \draw[Ink,fill=white,line width=.72pt] (\x,.04) circle[radius=2.1pt];
+    \fill[Ochre] (-.1,.04) circle[radius=2.5pt];
+    \node[above=1pt] at (-.1,.04) {$P$};
+    \node at (0,.122) {$y/V=h^2$};
+    \node[below=2pt] at (-.4,0) {$-2h$};
+    \node[below=2pt] at (0,0) {$0$};
+    \node[below=2pt] at (.4,0) {$2h$};
+  \end{scope}
+\end{tikzpicture}}{%
+Stretch the bottom of the ellipse vertically. At $h=1/5$ the slice
+$y/V=1/25$ has half-width $7/25$. The filled point $P$ at
+$x-a=-h/2$ is safely inside. Both hollow points at distance $2h$
+are outside. The gap leaves room for the error in the lift to a ball.}

@@ -1,0 +1,37 @@
+% 两图使用相同的起点和候选点，左图保留开半平面，右图限制到单位圆。
+\plate{fig:strict-step}{%
+\begin{tikzpicture}[x=16mm,y=16mm,line cap=round,line join=round]
+ \fill[Wash] (.5,-1.23) rectangle (2.24,1.23);
+ \draw[Graphite,densely dashed] (.5,-1.23)--(.5,1.23);
+ \draw[Graphite] (0,0)--(.5,.93)--(1,0);
+ \draw[Ochre,-{Stealth[length=2.1mm]},line width=1pt,shorten >=2.8pt] (0,0)--(1,0);
+ \draw[Graphite,densely dashed] (0,0)--(1.56,-.67);
+ \draw[Ochre,line width=.9pt] (1,0)--(1.56,-.67);
+ \fill[Ink] (0,0) circle[radius=1.9pt] node[left] {$s$};
+ \fill[Ochre] (1,0) circle[radius=2.33pt] node[right] {$u$};
+ \draw[Ink,fill=white,line width=.66pt] (.5,.93) circle[radius=2pt] node[above right] {tie};
+ \fill[Ink] (1.56,-.67) circle[radius=1.9pt] node[right] {$t$};
+ \node[text=Rubric] at (1.48,.59) {$x>1/2$};
+ \begin{scope}[shift={(4.8,0)}]
+   \begin{scope}
+    \clip (0,0) circle[radius=1];
+    \fill[Wash] (.5,-1) rectangle (1,1);
+   \end{scope}
+   \draw[Hairline] (0,0) circle[radius=1];
+   \draw[Ochre,line width=1.13pt] (-60:1) arc(-60:60:1);
+   \draw[Graphite,densely dashed] (.5,-1.23)--(.5,1.23);
+   \draw[Graphite,line width=.55pt] (1,0)--(60:1)--(0,0)--cycle;
+   \draw[Graphite] (0:.29) arc(0:60:.29);
+   \node[font=\small] at (30:.56) {$60^\circ$};
+   \foreach \i in {120,180,240}
+      \fill[Ink] (\i:1) circle[radius=1.85pt];
+   \foreach \i in {-60,60}
+      \draw[Ink,fill=white,line width=.66pt] (\i:1) circle[radius=2.05pt];
+   \fill[Ink] (0,0) circle[radius=1.9pt] node[below left] {$s$};
+   \fill[Ochre] (1,0) circle[radius=2.3pt] node[right] {$u$};
+ \end{scope}
+\end{tikzpicture}}{%
+A move from $s=(0,0)$ to $u=(1,0)$ helps exactly the targets to the
+right of the perpendicular bisector. A tie is useless. On a regular
+unit hexagon the two adjacent vertices give ties, so each of the six
+vertices covers only itself. The source needs all six outgoing edges.}

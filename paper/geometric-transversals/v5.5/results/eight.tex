@@ -1,0 +1,75 @@
+\newsection{eight}{Why the ninth site cannot be added}{Deleting a point preserves every strict pair witness whose endpoints survive.}
+Let $m(g)$ denote the largest size of a complete union of exact-pair
+graphs for the two ratios. The change of sign at a proper crossing
+is affine in the squared axis ratio. Hence a complete drawing
+survives moving the two parameters farther apart, after a common
+axis scaling. Strict witnesses also persist under small changes
+of $g$. As for seven, the feasible quotients for eight sites form
+an open ray. Denote its left endpoint by $g_8^*$.
+
+\vtheorem{The two-shape clique sizes (computer-assisted)}
+We have
+\[
+ 10\le g_8^*<39.80147061,\qquad
+ m(g)=\begin{cases}
+ 6 & 1<g\le g_\circ,\\
+ 7 & g_\circ<g\le g_8^*,\\
+ 8 & g>g_8^* .
+ \end{cases}
+\]
+In particular, for two prescribed distinct shapes and threshold two,
+\[
+ H_g(N,2)=\begin{cases}
+ N-1&2\le N\le m(g),\\
+ N-2&m(g)<N\le2m(g).
+ \end{cases}
+\]
+
+\begin{proof}
+The proof for nine uses only orientations. Every triple has a
+strict sign because the segment joining its outer points could
+never be an exact pair in a collinear triple. At eight vertices
+the requirements that each deletion have a permitted seven-site
+type and that the crossing graph be bipartite leave seven
+orientation classes up to relabeling and reflection. These are
+necessary tests. They may leave unrealizable signs, which can
+only enlarge the search below.
+
+Fix one class and propose a ninth point. We must fill in
+$\binom82=28$ new signs. Delete one old point. The resulting
+eight-set has 35 known signs and 21 unknown ones. Listing all
+labeled reflected copies of the seven allowed classes gives
+$564\,480$ codes. Group them by the 35 known signs. For the
+chosen deletion only the group with the required prefix can
+supply the 21 new signs. Use the deletion with the smallest
+such list, then enumerate the $2^7$ ways to complete each choice.
+A completion has to survive the other seven deletions as well.
+The seven initial classes leave respectively
+\[
+           256,\quad256,\quad256,\quad512,\quad256,\quad256,\quad256
+\]
+completions to test. All $2048$ fail. No value of the shape
+quotient occurs in this last check.
+
+For eight sites the quotient matters. The lower certificate
+excludes all seven classes through $g=10$. In addition to the
+angle inequalities, cycles of segment lengths give products of
+sines by the sine law. The product of successive length ratios
+around a cycle must be one. The certificate uses these identities
+and rational bounds in 229 pieces with $12\,509$ leaves. The
+upper certificate supplies a rational drawing with all 28 strict
+pairs at a quotient below $39.80147061$. The two certificates
+leave the exact endpoint undecided.
+
+Finally, a subset of a complete configuration is complete.
+For $N>m(g)$ some pair can always be omitted. To see sharpness
+up to twice $m(g)$, split $N$ into two positive sizes at most
+$m(g)$ and place complete configurations of those sizes far
+apart. Each has a finite list of bounded witnesses. Translate
+one drawing so far that every listed witness misses the other
+drawing. At most one site can be omitted from each group.
+\end{proof}
+
+\evidence{eight}{The impossibility of nine uses a finite extension
+test. The two numerical bounds for eight require additional
+geometry.}

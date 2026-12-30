@@ -1,0 +1,164 @@
+\lead{Choosing the strip width from the number of sites per bin}
+Recall $k=\lceil n/R\rceil$ and $T=\lceil\log_2(2R)\rceil$.
+Divide into a large constant $P$ of balanced vertical slabs.
+Recurse if one slab contains at least $k/100$ of the selected
+labels. Otherwise some slab contains at least $k/(3P)$ of the
+middle half in horizontal order, with selected exterior endpoints
+on both sides. Their joining line gives a baseline across this
+slab. Normalize its horizontal interval to $[0,1]$. Allowing both
+reflections, at least $\beta k$ selected labels are strictly above
+the baseline at $0<x\le1/2$, where $\beta=1/(12P)$.
+
+Apply horizontal concentration to the left half with threshold
+$\lceil\beta k/4\rceil$ at cost $O_\beta(R^{5/4})$. Each missed
+hull keeps at least $\beta k/2$ selected labels in at most $A T$
+dyadic abscissa bins for a constant $A$. Group these bins by
+their retained counts,
+\[
+          k/(2B)<m_{\rm bin}\le k/B,\qquad B=1,2,4,\ldots .
+\]
+Dropping groups with $B>C_3T$ costs at most $Ak/C_3$ labels.
+Take $C_3>4A/\beta$. Since $\sum_B B^{-1/4}<\infty$, some group
+contributes at least $2t$ labels for
+\[
+                t=\lfloor c_0 k B^{-1/4}\rfloor,\qquad
+                D=n/t\asymp R B^{1/4},
+\]
+with a fixed sufficiently small $c_0>0$. Keep that group as
+$S_Q$ for the hull $Q$. It occupies at most $2B$ bins.
+
+Pay separately for each dyadic $B\le C_3 T$. For this $B$
+split each slab into $s_B=\lceil M B^5\rceil$ balanced strips.
+Recurse if any one strip has at least $k/(C_4 B^2)$ selected
+labels. Choose $C_4$ before $M$. The different subdivisions
+require no common refinement.
+
+\lead{The direction budget}
+Set $m=\sqrt R$, $L=\ln(2m^2)$ and $z=\eta\sqrt T$ for a sufficiently
+small fixed $\eta>0$. Only large $R$ matter, so $1\le z\le\sqrt T$.
+For each slab and reflection we will first use $O(m^3/z)$ sites
+as piercing points, shared by all the groups $B$. Keep only
+missed hulls.
+For each $B$ use all tests
+$i=(Q_i,T_i)$ choosing $t$ labels of $S_{Q_i}$.
+The row has a baseline $b_i(x)=s_i x+c_i$ across $[0,1]$. Write
+\[
+ h_i(p)=y_p-b_i(x_p),\quad z_{ip}=(x_p,y_p-h_i(p)/2),\qquad
+ C_{ip}=[s_i-1000h_i(p)/x_p,s_i+1000h_i(p)/x_p].
+\]
+Each $p\in T_i$ has $0<x_p\le1/2$, $h_i(p)>0$.
+The hull of any two vertical segments down to the baseline is
+a trapezoid in $Q_i$. Allow repetitions and either baseline
+endpoint as a degenerate segment.
+
+\input{chapters/figure-baseline}
+
+\emph{Packing assertion.} After the shared preliminary choice,
+suppose nonnegative row weights $\lambda_i$ satisfy
+\[
+ \sum_{i:\,p\in T_i,\,a\in C_{ip}}\lambda_i\le1,\qquad
+ \sum_j\lambda_j\#\{p\in T_j:z_{jp}\in A\}\le2Tt                \tag{WP}
+\]
+for every label $p$ and slope $a$, and every prescribed trapezoid
+$A$ of every positive row. Then
+\[
+               \sum_i\lambda_i<W_*/2,\qquad W_*=\frac{m^3}{zB^7}.
+\]
+We first deduce the theorem from this assertion.
+
+\lead{Buying lines and trapezoids}
+A record $e=(p,a)$ serves $i$ if $p\in T_i$ and $a\in C_{ip}$.
+Keep one representative per service pattern.
+
+For a probability $\mu$ on the finite list of shifts $z_{ip}$,
+write $g_i(\mu)$ for the greatest mass of a prescribed trapezoid
+of test $i$. This is continuous as the maximum of finitely many
+linear functions. Minimize $\sum_e a_e+T b$ under nonnegativity
+and
+\[
+                  \sum_{e\text{ serving }i}a_e+b g_i(\mu)\ge t
+                            \qquad\text{for every }i .
+\]
+We claim this costs at most $tW_*$ for some $\mu$. Otherwise
+duality and scaling down give, for every $\mu$, a vector $\nu$
+of nonnegative row weights of sum $W_*$ satisfying the direction
+loads and $\nu\cdot g(\mu)\le T$. The program is feasible by
+records alone. Let $\mathcal P$ be the compact convex set given
+by the direction loads, nonnegativity and the specified sum.
+For $\nu\in\mathcal P$ put
+\[
+             \mu_\nu=(tW_*)^{-1}\sum_j\nu_j
+                                    \sum_{p\in T_j}\delta_{z_{jp}} .
+\]
+By Brouwer's theorem the continuous map
+$\nu\mapsto\operatorname{proj}_{\mathcal P}(\nu-g(\mu_\nu))$
+has a fixed point $\lambda$. The projection inequality gives
+$(\nu-\lambda)\cdot g(\mu_\lambda)\ge0$ for every $\nu\in\mathcal P$.
+Hence $\lambda\cdot g(\mu_\lambda)\le T$. Drop tests with
+$g_i(\mu_\lambda)>2T/W_*$. Weight at least $W_*/2$ remains,
+and each prescribed trapezoid of every remaining test has shift
+weight at most $2Tt$. This contradicts the choice of $W_*$.
+
+Use a bounded VC dimension net for quadrilaterals, allowing
+degeneracies, at threshold $T/(2W_*)$. This costs $O(W_*)$
+since $\log(2W_*)=O(T)$. Every test of any missed hull receives
+at least $t/2$ in record weight. Capping the compatible weight
+at one per start still gives at least $t/2$ over $S_Q$.
+Indeed either $t$ starts reach one or we can test $t$ below one.
+
+\lead{Charging each record once}
+Divide each dyadic bin $[Y,2Y)$ into $2^{18}$ equal short
+intervals with unique assignments. A record is used only in
+the interval of its start. Some interval of the hull receives
+at least $q=t/(2^{20}B)$ compatible weight since there are at
+most $2B$ bins. Put $D_0=7000^2$ and choose $C_4$ large enough that
+$k/(C_4B^2)\le q/(4D_0)$. Every compatible line dominates
+the baseline on the extended interval $I^+$, since the horizontal
+distance from its start is at most $101Y/2^{18}<x_p/1000$ and
+$I^+$ lies in the slab. The strip estimate
+with total record weight $tW_*$ costs $O(s_B B W_*)$.
+\ifproofdetails
+The intervals have disjoint record lists, so the estimate is
+summed with their actual weights.
+\else
+For the strip estimate, store each line by its height at the
+interval midpoint and its slope times the interval width.
+If the hull rises a distance $H$ above the baseline there, concavity
+makes that height comparable throughout the short interval.
+The eligible parameters lie in a square of side $3H$.
+A dyadic square of side comparable to $H/1000$ receives at least
+$q/D_0$ weight. Use the forest of nested
+squares and mark whenever accumulated weight reaches $q/(2D_0)$,
+passing zero upwards. Mark also the branch points joining marks.
+The strip cap forces a marked descendant separating two selected
+starts. Try all strip boundaries there, at heights slightly above
+and below a stored line. A chord between the starts or the baseline
+and upper boundary contain one of the two points.
+\fi
+Summing over dyadic $B$ costs $O(m^3/z)$ since $s_B B=O(B^6)$.
+This also covers the preliminary choices and horizontal concentration.
+
+\lead{The recurrence}
+Allowing for rounding there are $P$ calls at $200R/P$ and,
+for each dyadic $B$, at most $P s_B$ at $2C_4 B^2 R/(P s_B)$.
+All new parameters lie between $cR/T^3$ and $R/2$ once
+the constants are chosen, so the ratio of logarithmic factors
+tends uniformly to one. For $R^{3/2}T^{-1/2}$ the relative
+coefficient is at most $1+o(1)$ times
+\[
+           \frac{200^{3/2}}{\sqrt P}
+        +  \frac{(2C_4)^{3/2}}{\sqrt{PM}}
+                    \sum_{B=1,2,4,\ldots}B^{-1/2}.
+\]
+Take $P$ large first, then the constants of the slab argument
+and finally $M$ large, making each term less than a quarter and
+at least halving the parameters. Use the quadratic estimate for
+bounded parameters. Approximate any finite probability by rational
+weights within total variation $1/(2R)$ and apply the equal-weight
+result at $2R$. This proves the upper bound of
+Theorem~\ref{thm:weak-plane} assuming the packing assertion.
+
+\heading{Proof of the packing assertion}
+\input{chapters/06-angular-sample}
+\input{chapters/06-row-intervals}
+\input{chapters/06-seven-points}

@@ -1,0 +1,26 @@
+% 五种处方。空心圈为普通站点，实心圈是各付出一次额外边的中心。
+\plate{fig:exchanges}{%
+\begin{tikzpicture}[x=10.2mm,y=10.2mm,line cap=round,line join=round]
+ \draw[Graphite,line width=.73pt] (-.52,0)--(.52,0) (1.48,.27)--(2.19,-.29)--(2.9,.27);
+ \foreach \x/\y in {-.52/0,.52/0,1.48/.27,2.19/-.29,2.9/.27}
+    \draw[Graphite,line width=.65pt,fill=white] (\x,\y) circle[radius=1.92pt];
+ \foreach \x/\n in {4.47/4,6.94/5}{
+   \begin{scope}[shift={(\x,0)}]
+     \foreach \k in {1,...,\n}{
+      \draw[Graphite,line width=.73pt] (0,0)--({90+360*\k/\n}:.79);
+      \draw[Graphite,fill=white,line width=.65pt] ({90+360*\k/\n}:.79) circle[radius=1.92pt];}
+     \fill[Ochre] (0,0) circle[radius=2.5pt];
+   \end{scope}}
+ \draw[Graphite,line width=.73pt] (9.24,0)--(10.54,0);
+ \foreach \x/\s in {9.24/-1,10.54/1}{
+   \foreach \y in {-1,0,1}{
+       \draw[Graphite,line width=.73pt] (\x,0)--({\x+\s*(.76-.37*abs(\y))},{.71*\y});
+       \draw[Graphite,line width=.65pt,fill=white] ({\x+\s*(.76-.37*abs(\y))},{.71*\y}) circle[radius=1.92pt];}
+   \fill[Ochre] (\x,0) circle[radius=2.5pt];}
+ \foreach \x/\k/\w in {0/U/1,2.19/C/2,4.47/F/3,6.94/G/4,9.89/P/5}
+    \node at (\x,-1.24) {$\k\quad{\color{Rubric}\w}$};
+\end{tikzpicture}}{%
+Count the prescribed edges and subtract one per red center. The
+numbers below the five patterns are their guaranteed savings. The
+search gives the two-edge path $C$ a score of three, even though its
+saving is only two.}

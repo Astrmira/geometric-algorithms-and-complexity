@@ -1,0 +1,70 @@
+\usepackage[margin=24.5mm,top=25mm,bottom=25mm,headheight=23pt,headsep=12pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array,multirow,graphicx,xcolor,tikz,fancyhdr,enumitem}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\input{book-type}
+\usepackage[unicode,pdfencoding=auto,colorlinks=true,linkcolor=Ink,urlcolor=Rubric,citecolor=Rubric,bookmarksnumbered=true,bookmarksdepth=1]{hyperref}
+\urlstyle{same}
+% 使书内链接继续按章与定理编号寻址，两版的证据索引沿用同一规则。
+\providecommand{\theHtheorem}{}
+\renewcommand{\theHtheorem}{\theHchapter.\arabic{theorem}}
+\renewcommand{\Box}{\mdlgwhtsquare}
+\hypersetup{pdfauthor={Xu Cao, Wenxuan Xiao, Wenrui Zhao},
+  pdftitle={Geometric Transversals across Scales: Strong ε-Nets, Polytope Facets, and Navigable Graphs},
+  pdflang={en},
+  pdfsubject={Illustrated working revision of the fifth edition, geometric transversals, weak nets for convex sets, simplex cuttings, ball frequencies, facet transversals and strict navigation},
+  pdfkeywords={Strong epsilon-nets, weak epsilon-nets, convex sets, triangle cuttings, shallow-cell complexity, ball discrepancy, absolute and relative approximations, inverse theorems, geometric transversals, discrete geometry, Davenport–Schinzel sequences, axis-parallel ellipses, sign rank, numerical rank, quadratic residuals, power margin, Delaunay tetrahedra, convex polytopes, navigable graphs, strong NP-completeness, integrality gaps, sum of squares, Lean 4}}
+\pdfstringdefDisableCommands{\def\eps{epsilon}\def\varepsilon{epsilon}\def\R{R}\def\Hy{H}\def\Sph{S}\def\SA{SA}\def\SDP{SDP}\def\mathsf#1{#1}\def\mathrm#1{#1}\def\kappa{kappa}\def\ln{ln}\def\Omega{Omega}\def\le{ <= }\def\ge{ >= }\def\infty{infinity}\def\frac#1#2{#1/#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Z}{{\mathbb Z}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Hy}{\mathbb H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\LP}{\operatorname{LP}}
+\newcommand{\SA}{\operatorname{SA}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\SoS}{\operatorname{SoS}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\intset}{\operatorname{int}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\Rows}{\mathcal R}
+\newcommand{\cells}{\mathcal Q}
+\newcommand{\lgTwo}{\log_2}
+\newcommand{\powr}{\operatorname{pow}}
+\newcommand{\bits}{\mathcal D}
+\newcommand{\spans}[1]{\mathrel{\longrightarrow_{#1}}}
+\newcommand{\file}[1]{{\small\upshape\texttt{\detokenize{#1}}}}
+\input{book-pages}
+\input{part-plates}
+\newcommand{\sources}[1]{\par\smallskip{\small\color{Slate}\textsc{Proof sources.} #1\par}}
+\newcommand{\noteid}[1]{Note~#1}
+\renewcommand{\bibname}{References}
+
+\newcommand{\followup}[2]{\href{https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/36a22b972e96ab72e4144b2390c0296269662dea20df85afb251968dcda649fd/experiments/frontier_followup/#1}{#2}}
+\newcommand{\recent}[2]{\href{https://github.com/Astrmira/geometric-algorithms-and-complexity/tree/26239bc2dd8f32aeb2205a9d95952b3b7eb9ae8310c1f7cb4946c4638310ff6c/experiments/frontier_followup/#1}{#2}}
+\newcommand{\recentfile}[2]{\href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/26239bc2dd8f32aeb2205a9d95952b3b7eb9ae8310c1f7cb4946c4638310ff6c/experiments/frontier_followup/#1}{#2}}
+
+% 默认输出整合正文。同一源树可在各论证处展开全部技术推导。
+\newcommand{\pencilsrc}[2]{\href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/df63b3bda2252a170d7185625745438d8d31f3263243bf794e7e40c684f759c7/experiments/frontier_followup/c2-two-noisy-forms/#1.md}{#2}}
+\newcommand{\geomcheck}[2]{\href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/main/experiments/geometry_20261224/#1}{#2}}
+\newcommand{\handnote}[2]{\href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/2652dad464b6483223b39a9642621218526e737761a2c296598b64d643577726/notes/#1.md}{#2}}
+\newif\ifproofdetails
+\ifdefined\DetailedProofs\proofdetailstrue\fi
+\newcommand{\derivation}[2]{\href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/main/paper/geometric-transversals/chapters/#1.tex}{#2}}
+\newcommand{\frontiersrc}[2]{\href{https://github.com/Astrmira/geometric-algorithms-and-complexity/blob/bdcb7db20ae98fe25def9969ead6121b6e23984e866afcc2aad415e93ca4f60f/experiments/frontier_followup/#1.md}{#2}}
+\newcommand{\frontierdir}[2]{\frontiersrc{#1/README}{#2}}
+\newcommand{\aperturesrc}[2]{\frontiersrc{c2-two-noisy-forms/#1}{#2}}

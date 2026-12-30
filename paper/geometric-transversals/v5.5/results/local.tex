@@ -1,0 +1,142 @@
+\newsection{local}{How much can fit near one point of a surface?}{A surface looks flat under a microscope. A tangent ball cancels the first-order information that made it look flat.}
+Consider a regular $C^2$ surface in three-space. At a point
+where the two principal curvatures differ, the surface bends
+at different rates in the two principal directions. Such a
+point is called \emph{nonumbilic}. In tangent coordinates and
+a normal coordinate, the surface near the point has equation
+\[
+              Z=f(X)=\tfrac12\sum_i\kappa_i X_i^2+o(\|X\|^2).
+\]
+A ball centered on the normal at distance $T$ and tangent at
+the origin has power $\|X\|^2+f(X)^2-2Tf(X)$ at this point
+of the surface. Its first nonzero quadratic terms are
+$(1-T\kappa_i)X_i^2$. Taking $T=1/\kappa_i$ cancels one
+of them. If another survives, small changes in $T$ provide
+a large change of relative scale.
+
+\vtheorem{Local threshold profile}
+Fix the ambient dimension $d\ge3$, a regular embedded $C^2$
+hypersurface, an open relative neighborhood of a point $o$
+and any positive tolerance for the query parameters. Put
+$b=\floor{(d+1)/2}-1$. In odd $d$ take $o$ nonumbilic. There
+is a tangent focal ball such that we may restrict centers and
+radii to the given tolerance about its center and radius.
+In even $d$ take any regular point and any prescribed radius
+$T_0>0$. There is a tangent ball about whose center we can
+restrict the centers to the given tolerance while keeping
+the radius exactly $T_0$. In both cases require every ball
+to contain the center of the reference ball.
+
+For $N$ distinct sites chosen in the given neighborhood, let
+$H_{\rm loc}$ be the worst strong cost under these restrictions,
+and $F_{\rm loc}$ its density counterpart. For $R=N/r\to\infty$,
+\[
+ H_{\rm loc}(N,r)=(1+o(1))N(1-e^{-b\ln R/r}),\qquad
+ F_{\rm loc}(1/R)\sim bR\ln R .
+\]
+The simultaneous lower estimate on a fixed compact interval of
+$0<r/(b\ln R)<\infty$ is preserved. The neighborhood and the
+tolerance can be specified before the size of the table.
+
+\begin{proof}[Transfer of the switch table]
+We give the local calculation explicitly. Take a finite collection
+of sites $z$ in tangent space and strict tests of the form
+\[
+            Q_T(z)+L\cdot z+C<0,\qquad
+            Q_T(z)=\sum_i(1-T\kappa_i)z_i^2 .
+\]
+Put the sites at $(\epsilon z,f(\epsilon z))$, the centers at
+$c=(-\epsilon L/2,T)$ and the squared radii at
+$\|c\|^2-\epsilon^2 C$. Divide actual powers by $\epsilon^2$.
+The limits are the displayed tests. For $T$ bounded away from
+zero the radii are positive, and finiteness gives a common
+small $\epsilon$ retaining every sign. For the fixed radius
+$T_0$, replace the last coordinate of the center by
+\[
+              T_0+\epsilon^2(C-\|L/2\|^2)/(2T_0).
+\]
+Its square produces exactly the required constant to second
+order. All centers stay close enough to the common reference
+center that it is strictly inside every ball.
+
+It remains to put the correct tests in the tangent plane.
+Section~\ref{sec:intervalgeom} uses a positive horizontal digit
+coordinate $w_h$, a query scale $A>0$ and a scalar output in
+each group. Give the groups disjoint small intervals in $[1,3]$
+for their scalar outputs. For one selected scalar $s_i$ in
+each of $b$ chosen groups set
+\[
+                 P(t)=\prod_{i=1}^{b}(t-s_i)^2 .
+\]
+On the selected group this is comparable to $(t-s_i)^2$.
+It is bounded away from zero on all unselected groups. The
+digit gaps allow fixed positive comparison factors. Thus we
+need a tangent test
+\[
+       (w_h/A)^2-2w_h/A+U(t)/U(0)<0,\qquad U(t)\asymp P(t),
+\]
+with the zeros exact. Use the remaining tangent axes for
+coordinates $\alpha_j t^j$. If $q_T$ is the angular part of
+$Q_T$, subtract its remainder on division by $P$. The remainder
+matches both values and first derivatives at the targets.
+This is why $b$ targets require degree $2b$.
+\ifproofdetails
+\heading{Odd ambient dimension}
+There are $2b$ tangent axes. Use one axis $x$ for the horizontal
+coordinate and the others for powers $1,\ldots,2b-1$. Orient
+the normal and choose a principal curvature of maximum absolute
+value so $\kappa_x>0$ and assign a direction with
+$\kappa_b<\kappa_x$ to the power $b$. Let $T_* =1/\kappa_x$.
+In a sufficiently short interval ending at $T_*$ the coefficient
+$1-T\kappa_b$ stays positively bounded below. Set $\alpha_b=1$.
+The terms of degree below $2b$ have zero quotient on division
+by $P$. Choose all $\alpha_j$ for $j>b$ sufficiently small.
+Monic division is continuous on the compact range of targets,
+so the quotient of $q_T$ by $P$ is bounded between two positive
+constants. Write $U=q_T-\operatorname{rem}_{P}(q_T)$.
+
+Take one sufficiently large horizontal scale $\alpha_x$ for
+the finite table. For each query solve
+$\alpha_x^2(1-T\kappa_x)/U(0)=1/A^2$ in the interval by
+continuity, since the left side vanishes at $T_*$ and exceeds
+the required value at the other end. The remainder has degree
+at most $2b-1$, so its subtraction uses only linear terms in
+the available angular coordinates and a constant. The horizontal
+linear term supplies $-2w_h/A$ after normalization.
+
+\heading{Even ambient dimension}
+Here angular powers through $2b$ are available. Orient the
+normal with $\kappa_x\le0$ and put $C=(1-T_0\kappa_x)A^2>0$.
+Choose the angular scales so small that the quotient $K$ of
+$q_{T_0}$ by $P$ satisfies
+$|K|\le\min C/(8\max P(0))$ on the finite table and $[0,3]$.
+Use
+\[
+ U(t)=\left(C/P(0)-K(0)\right)P(t)+
+          q_{T_0}(t)-\operatorname{rem}_{P}(q_{T_0})(t).
+\]
+Then $U(0)=C$ and $U(t)/C$ is between $3/4$ and $5/4$ times
+$P(t)/P(0)$. The required correction has degree at most $2b$.
+We can keep $T_0$ unchanged.
+\else
+In odd dimension the power $t^b$ is an angular coordinate.
+Its square supplies the missing top degree. Adjust the normal
+distance near the reciprocal of a principal curvature to set
+the horizontal scale. Nonumbilicity keeps the coefficient of
+$t^{2b}$ positive in the chosen direction. In even dimension
+$t^{2b}$ itself is an angular coordinate, so a linear correction
+can supply that degree at fixed radius. The expanded proof
+gives the normalization in both cases.
+\fi
+
+The digit separation in Chapter~\ref{ch:profile} absorbs the
+bounded factors in the angular comparison. The equality at
+a selected target is exact before the final strict comparison.
+Now take the common small $\epsilon$ in the surface calculation.
+All queries in the finite table move together. This transfers
+the lower bound, and unrestricted balls give the upper bound.
+\end{proof}
+
+\evidence{local}{The dimension and the surface are fixed.
+The argument permits very small scales. It does not bound the
+bit length of the sites or realize every polynomial window.}

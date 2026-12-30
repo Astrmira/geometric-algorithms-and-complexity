@@ -1,0 +1,172 @@
+% 每个分部首页只讨论一个可直接读图核对的例子。
+\newcommand{\partpicture}[2]{%
+  \par\noindent\begin{minipage}{\linewidth}\centering #1\par
+  \vspace{12pt}\raggedright\begin{minipage}{.89\linewidth}%
+  \normalfont\fontsize{11.2}{14.2}\selectfont #2\end{minipage}\end{minipage}\par}
+\newcommand{\partillustrationI}{%
+\partpicture{%
+\begin{tikzpicture}[x=12mm,y=12mm,line width=.62pt]
+  \foreach \p in {-1,1}{
+    \draw[Ink] (\p,0) circle[radius=.5];
+    \draw[Rubric,line width=1.1pt] (\p,0) circle[radius=3.5pt];
+    \fill[Ink] (\p,0) circle[radius=1.45pt];
+    \draw[Ink] (5.7+\p,0) circle[radius=1.5];
+    \fill[Ink] (5.7+\p,0) circle[radius=1.45pt];
+  }
+  \draw[Rubric,line width=1.1pt] (5.7,0) circle[radius=3.5pt];
+  \node at (0,-2) {$r=\tfrac12$};
+  \node at (5.7,-2) {$r=\tfrac32$};
+\end{tikzpicture}}{%
+\readhead{What changes when the disks grow?}
+The two sites are two units apart. Each disk still contains just its
+own site, so a strong net needs both. For a weak net the rings mark
+optimal choices. Once the disks overlap, the midpoint alone suffices.}}
+
+\newcommand{\partillustrationII}{%
+\partpicture{%
+\begin{tikzpicture}[x=42mm,y=14mm,line cap=round]
+  \draw[Hairline,line width=.42pt] (-1.35,0)--(1.35,0);
+  \foreach \a in {1,2}
+    \draw[Ink,line width=.58pt] plot[domain=-1.25:1.25,samples=121,variable=\x]
+       (\x,{\a*(\x*\x*\x-\x)});
+  \foreach \a/\l/\r/\name in {2/-1.25/-1/B,1/-1/0/A,2/0/1/B,1/1/1.25/A}{
+    \draw[Ochre,line width=1.46pt] plot[domain=\l:\r,samples=51,variable=\x]
+        (\x,{\a*(\x*\x*\x-\x)});
+    \node[text=Rubric] at ({(\l+\r)/2},-1.76) {$\name$};
+  }
+  \foreach \p in {-1,0,1}{
+    \draw[Hairline,densely dashed,line width=.4pt] (\p,0)--(\p,-1.52);
+    \fill[Ink] (\p,0) circle[radius=1.65pt];
+  }
+  \node[anchor=west] at (1.26,.7) {$A$};
+  \node[anchor=west] at (1.26,1.4) {$B$};
+\end{tikzpicture}}{%
+\readhead{How many times can the minimum change hands?}
+Set $A(x)=x^3-x$ and $B(x)=2A(x)$. Follow the heavier arc from left to
+right. Its label changes at $-1,0,1$. With many cubics, the difficulty
+is to arrange repeated changes for many pairs on the same envelope.}}
+
+\newcommand{\partillustrationIII}{%
+\partpicture{%
+\begin{tikzpicture}[x=8.4mm,y=12mm]
+  \foreach \n/\m/\y in {9/6/3,10/7/2,11/7/1,12/8/0}{
+    \node[anchor=east] at (-.4,\y) {$N=\n$};
+    \foreach \k in {1,...,\n}{
+      \ifnum\k>\m
+        \draw[Ink,line width=.62pt] (\k,\y) circle[radius=2.48pt];
+      \else
+        \fill[Ochre] (\k,\y) circle[radius=2.6pt];
+      \fi
+    }
+    \node[anchor=west] at (12.85,\y) {$\m$};
+  }
+  \draw[Hairline,line width=.55pt] (-1.72,1.5)--(13.55,1.5);
+  \node[anchor=west] at (12.85,3.77) {$H(N,3)$};
+\end{tikzpicture}}{%
+\readhead{What does the eleventh point cost?}
+Count the filled marks. For balls in three dimensions the worst minimum
+stays at seven when $N$ increases from ten to eleven. The open marks
+count the sites one can always omit. The rows record counts, with no
+assumption about the positions of the sites.}}
+
+\newcommand{\partillustrationIV}{%
+\partpicture{%
+\begin{tikzpicture}[x=12mm,y=11mm]
+  \foreach \i/\j in {0/0,1/3,2/6,3/1,4/4,5/7,6/2,7/5}{
+    \draw[Graphite,line width=.55pt] (\i,2.75)--(\j,0);
+    \node[above] at (\i,2.9) {$\i$};
+    \node[below] at (\i,-.15) {$\i$};
+  }
+  \draw[Ochre,line width=1.25pt] (2,2.75)--(6,0);
+  \foreach \i in {0,...,7}{
+    \fill[Ink] (\i,2.75) circle[radius=1.65pt];
+    \fill[Ink] (\i,0) circle[radius=1.65pt];
+  }
+  \node[anchor=east] at (-.76,2.75) {$i$};
+  \node[anchor=east] at (-.76,0) {$3i\bmod 8$};
+\end{tikzpicture}}{%
+\readhead{Why does an odd step matter?}
+Reading every third term visits all eight residue classes before the
+first repeat. The same holds for any odd step modulo any power of two.
+In Chapter~\ref{ch:sequence} each residue identifies a block of sites.
+An odd step reaches every block.}}
+
+\newcommand{\partillustrationV}{%
+\partpicture{%
+\begin{tikzpicture}[x=15mm,y=15mm,line cap=round]
+  \draw[Ink,line width=.6pt] (-4.4,-1)--(4.4,-1);
+  \draw[Ink,line width=.64pt] (0,0) circle[radius=1];
+  \foreach \q in {-4,-2.5,2.5,4}{
+    \draw[Hairline,line width=.5pt] (0,1)--(\q,-1);
+    \fill[Ink] (\q,-1) circle[radius=1.75pt];
+    \fill[Ink] ({4*\q/(4+\q*\q)},{(\q*\q-4)/(4+\q*\q)})
+       circle[radius=1.75pt];
+  }
+  \foreach \q in {-1,1}{
+    \draw[Graphite,line width=.55pt] (0,1)--(\q,-1);
+    \fill[Ochre] (\q,-1) circle[radius=2.15pt];
+    \fill[Ochre] ({.8*\q},-.6) circle[radius=2.15pt];
+  }
+  \draw[Ochre,line width=1.15pt] (-1,-1)--(1,-1);
+  \draw[Ochre,line width=1.15pt] (-.8,-.6)--(.8,-.6);
+  \draw[Ink,line width=.6pt,fill=white] (0,1) circle[radius=1.95pt] node[above=3pt] {$N$};
+  \node[below] at (-1,-1) {$-1$};
+  \node[below] at (1,-1) {$1$};
+\end{tikzpicture}}{%
+\readhead{How does an empty interval become an edge?}
+Project the six sites from the north pole $N$ onto the circle.
+The endpoints of the empty interval $(-1,1)$ give a chord with
+all four other images strictly above it. In three dimensions the
+empty interval becomes an empty ball, and four boundary sites
+in general position give a supporting tetrahedron.}}
+
+\newcommand{\partillustrationVI}{%
+\partpicture{%
+\begin{tikzpicture}[x=18mm,y=18mm,line cap=round]
+  \draw[Hairline,line width=.45pt] (-.26,0)--(2.23,0);
+  \draw[Ink,densely dashed,line width=.66pt] (1,0) circle[radius=1];
+  \draw[Rubric,line width=.76pt] (0,0)--(1,.5)--(1,0);
+  \fill[Ink] (0,0) circle[radius=1.95pt] node[below left] {$s$};
+  \fill[Ink] (1,0) circle[radius=1.95pt] node[below right] {$t$};
+  \fill[Ochre] (1,.5) circle[radius=2.1pt] node[above right] {$u$};
+  \fill[Ink] (.5,-1.25) circle[radius=1.95pt] node[below left] {$w$};
+  \draw[Ink,-{Stealth[length=2.1mm]},line width=.6pt] (2.6,0)--(3.72,0)
+    node[midway,above=4pt] {$v\mapsto v/\|v\|^2$};
+  \begin{scope}[shift={(4.96,0)}]
+    \fill[Wash] (.5,-1.1) rectangle (1.79,1.1);
+    \draw[Ink,densely dashed,line width=.66pt] (.5,-1.1)--(.5,1.1);
+    \draw[Hairline,line width=.45pt] (-.33,0)--(1.92,0);
+    \fill[Ochre] (.8,.4) circle[radius=2.1pt] node[above right] {$\tilde u$};
+    \fill[Ink] ({8/29},{-20/29}) circle[radius=1.95pt] node[below left] {$\tilde w$};
+    \node[below] at (.5,-1.11) {$x=\tfrac12$};
+  \end{scope}
+\end{tikzpicture}}{%
+\readhead{Which neighbor brings us closer?}
+With $s=(0,0)$ and $t=(1,0)$, the open disk on the left gives exactly
+the improving moves. Inversion turns its boundary into the dashed line.
+Only points strictly to the right qualify. The move to $u$ succeeds,
+and the move to $w$ fails.}}
+
+\newcommand{\partillustrationA}{%
+\partpicture{%
+\begin{tikzpicture}[x=11mm,y=9mm]
+  \foreach \i in {1,...,6}
+    \node at (\i,4.7) {$x_{\i}$};
+  \node[text=Rubric] at (7.6,4.7) {$b$};
+  \foreach \i/\a/\b/\c/\d in {4/1/2/3/0,3/1/4/5/0,2/2/4/6/0,1/3/5/6/1}{
+    \draw[Hairline,line width=.4pt] (.65,\i)--(6.35,\i);
+    \foreach \j in {\a,\b,\c}
+      \fill[Ink] (\j,\i) circle[radius=2.2pt];
+    \node[text=Rubric] at (7.6,\i) {$\d$};
+  }
+  \draw[Graphite,line width=.45pt] (6.95,.64)--(6.95,5.05);
+  \draw[Graphite,line width=.6pt] (.65,.44)--(7.95,.44);
+  \foreach \i in {1,...,6}
+    \node at (\i,-.14) {$0$};
+  \node[text=Rubric] at (7.6,-.14) {$1$};
+\end{tikzpicture}}{%
+\readhead{Where is the contradiction?}
+Each row asks for the sum of its three marked variables modulo two.
+Add the four equations. Every variable occurs twice, and hence cancels.
+The right sides add to one. This is the odd dependency used at the
+start of Appendix~\ref{ch:cuts}.}}

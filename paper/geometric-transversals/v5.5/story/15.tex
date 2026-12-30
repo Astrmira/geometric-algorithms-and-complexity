@@ -1,0 +1,87 @@
+\scene{15}{How far is one step?}
+Stand at the origin. The destination is $t=(1/2,1)$ and the
+proposed first step is to $u=(1,0)$. The two squared distances
+to the destination are both $5/4$. If we want each step to bring
+us strictly closer, we must refuse this offer. Move the destination
+a hair to the right and the same step becomes legal.
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=2.6cm]
+ \fill[Ice] (.5,-.2) rectangle (1.55,1.32);
+ \draw[quiet] (-.5,0)--(1.55,0);
+ \draw[trace,dashed] (.5,-.26)--(.5,1.4);
+ \draw[quiet] (0,0)--(.5,1)--(1,0);
+ \draw[chosen,-Stealth] (.035,0)--(.96,0);
+ \node[site,label=below:$s$] at (0,0) {};
+ \node[site,label=below:$u$] at (1,0) {};
+ \node[marked,label=above left:$t$] at (.5,1) {};
+ \node[txt] at (1.07,.9) {$x>1/2$};
+ \node[annot,anchor=west] at (1.72,1.04) {The step from $s$ to $u$};
+ \node[annot,anchor=west] at (1.72,.80) {helps exactly the targets};
+ \node[annot,anchor=west] at (1.72,.56) {on the shaded side.};
+\end{tikzpicture}
+\tcaption{The perpendicular bisector is excluded. The destination
+at the red point is on the boundary.}
+\end{center}
+This is a local question with a global answer. Suppose from
+every site and for each other destination there is at least
+one available first step decreasing the distance. Follow any
+such step. The distance falls strictly, so no vertex can be
+visited twice. On a finite set the walk must end, and the only
+place where a further step need not exist is the destination.
+Conversely, if one pair has no legal first step, the routing
+rule already fails there.
+
+Allow equality and the argument breaks. Three vertices of an
+equilateral triangle suffice. With only the two directed arcs
+joining the first pair, a walk aimed at the third can shuttle
+between the first two forever. To make the failure a global
+example for the nonincrease condition, give the third vertex
+outgoing arcs to both others. Every pair now has a nonincreasing
+step. The third vertex remains unreachable from the first two.
+
+\heading{Which point plays which role?}
+At source zero fix a candidate $u\ne0$ and vary the target $t$.
+The allowed targets form a halfspace,
+\[
+               \|u-t\|^2<\|t\|^2
+                       \iff 2u\cdot t>\|u\|^2 .
+\]
+Instead fix $t$ and vary $u$. The candidates lie in the open
+ball about $t$ through the source. One more change makes this
+a halfspace also. Replace each candidate by
+$u'=u/\|u\|^2$. We need $2u'\cdot t>1$. A set of outgoing
+neighbors is therefore a transversal of halfspaces on the
+inverted sites.
+
+There is one permanent entry in each row. The candidate $u=t$
+itself qualifies, since its distance to the target is zero.
+Our cover problem creates a new offer whenever it creates a
+new destination. A lower bound designed for disjoint lists
+of offers and demands must survive these extra diagonal entries.
+
+\heading{One source on a line}
+Put the other sites at $-4,-1,2,5$. The candidate $2$ serves
+both positive sites because $2t>2$ for $t=2,5$. The candidate
+$-1$ serves both negative sites. No positive candidate serves
+a negative target or conversely, so the minimum is two. It
+is enough to buy the closest site on each occupied side.
+In a plane the two sides become many overlapping directions.
+Even there the closest sites tell us something. For a target
+$t$ whose unique nearest other site is $u$, the source $u$
+must buy the step to $t$. No third site is closer to $t$ than
+$u$ is. With undirected edges this observation forces the
+entire nearest-neighbor skeleton.
+
+\heading{The search problem behind the graph}
+So far every target has been a known site. In nearest-neighbor
+search an external query may arrive, the distances may be
+reported with error and a search may retain several candidates
+at once. A graph guaranteeing strict routes to its own sites
+does not specify the behavior of that search. At the end
+of this chapter we will fix the observations and the search
+rule before asking about exact distance calls or the work
+along a path.
+
+\door{The local covering problem follows. What changes when one
+edge can be bought by either of its two ends?}{ch:share}{Sharing a purchase}
+\deepstart{15}{The local covering problem in Euclidean and hyperbolic space}

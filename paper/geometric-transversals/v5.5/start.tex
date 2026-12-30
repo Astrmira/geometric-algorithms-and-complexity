@@ -1,0 +1,207 @@
+\editiontitle{Three disks and a choice}{ch:intro}
+Draw an equilateral triangle and put a pin at each vertex. Draw a small
+open disk about each pin. You want to mark as few points as possible
+so that every disk contains a mark. Three marks will do, and if the
+disks are disjoint you need all three.
+
+Let the disks grow. Stop when the center of the triangle lies
+inside all three. One mark now does the job. Here is the catch. If
+you have to put the marks on the pins, you still need three.
+
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.79cm]
+  \foreach \k in {0,1,2}{
+    \begin{scope}[shift={(\k*6,0)}]
+      \foreach \t in {0,1,2}{
+       \pgfmathsetmacro{\ang}{90+120*\t}
+       \ifnum\k=0 \draw[draw=Ink,line width=.48pt,fill=Wash] (\ang:1.40) circle (.78);
+       \else \draw[draw=Ink,line width=.48pt,fill=Ochre,fill opacity=.085] (\ang:1.40) circle (1.57);
+       \fi
+      }
+      \foreach \ang in {90,210,330} {
+        \ifnum\k=2 \node[site] at (\ang:1.40) {};
+        \else \node[marked] at (\ang:1.40) {}; \fi}
+      \ifnum\k=2 \node[marked] at (0,0) {};\fi
+      \ifcase\k
+       \node at (0,-3.03) {\itshape Three separate disks};
+      \or
+       \node at (0,-3.03) {\itshape Three pins};
+      \or
+       \node at (0,-3.03) {\itshape One free mark};
+      \fi
+    \end{scope}}
+\end{tikzpicture}
+\end{center}
+
+In all three drawings the pins lie at distance $1.40$
+from the center. The distance between two pins is $1.40\sqrt3$.
+The two radii are $0.78$ and $1.57$. Thus the larger disks reach the
+center before they reach a second pin. Write down which pins each
+disk contains. Both radii give the same table.
+\[
+\begin{array}{c|ccc@{\qquad}l}
+ &a&b&c\\ \cline{1-4}
+ D_a&1&0&0&\\
+ D_b&0&1&0&\\
+ D_c&0&0&1&
+\end{array}
+\qquad
+\begin{array}{l}
+ \text{A row asks for a mark.}\\
+ \text{A column offers a place to put it.}\\
+ \text{A one says that the offer works.}
+\end{array}
+\]
+Where did the saving go? We left the center out of the table. Add
+its column and the two radii give $000$ and $111$, respectively.
+For the larger radius the new column serves every row.
+
+There is a third question we can ask of the very same drawing.
+Suppose someone has paid to lay down the three large disks and
+wants to keep just enough of them to cover all places covered by at
+least two. Each pair has a private region. For example, the midpoint
+of the side $ab$ is at distance $0.70\sqrt3$ from $a,b$ and $2.10$
+from $c$. A single disk misses the opposite midpoint. Any two disks
+suffice, since any two of three indices meet every pair. We have now
+paid three, one and two, simply by changing what we can buy and
+what it has to cover.
+
+\section*{A threshold earns its keep}
+If a tiny disk can demand its own pin, one can force the cost to be
+the whole sample. A threshold rules out this easy way of making the
+problem expensive. Require a disk to contain at least $r$ of the $N$
+pins before it is entitled to a mark. Both kinds of marks are judged
+against the same $N$ pins. An extra mark placed in the plane has no
+vote in deciding which disks qualify.
+
+Start on a line. Put eleven distinct pins in order and take $r=3$.
+Mark positions $3,6,9$. Between marks, and at both ends, at most two
+unmarked pins remain in a row. Any interval containing three pins
+therefore contains a mark. Conversely, the three consecutive groups
+$1$--$3$, $4$--$6$, $7$--$9$ can be enclosed in disjoint intervals.
+Even marks placed anywhere cannot beat the cost three.
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=1cm]
+\draw[quiet] (.35,0)--(11.65,0);
+\foreach \i in {1,...,11} {\node[site] at (\i,0) {};
+ \node[annot,below=4pt] at (\i,0) {\i};}
+\foreach \i in {3,6,9} {\node[marked] at (\i,0) {};
+ \draw[trace] (\i-2.34,.13)--(\i-2.34,.39)--(\i+.34,.39)--(\i+.34,.13);}
+\end{tikzpicture}
+\tcaption{Read the same line twice. The brackets prove a lower bound.
+The spacing of the colored pins proves an upper bound.}
+\end{center}
+Nothing depended on eleven or three. For all intervals on $N$
+distinct points of a line the two costs are exactly $\floor{N/r}$,
+for $1\le r\le N$. Only one fact about intervals entered the upper
+bound. Every interval cuts out a consecutive block in a common
+order. Could we order points in space to do the same for balls?
+
+Even three noncollinear points defeat the most literal plan. The
+vertices of an equilateral triangle admit all three pairs as disk
+traces. In any order the first and last form a pair with a gap.
+We shall see how to exploit many incompatible orders at once.
+
+\section*{What the symbols record}\label{v:notation}
+A \emph{range} is any one of the sets allowed in a question.
+Its \emph{trace} on a finite nonempty sample $P$ is $P\cap A$.
+Fix $R\ge1$ and put $\eps=1/R$. Call $A$ \emph{heavy} if
+\[
+      |P\cap A|\ \ge\ |P|/R,\qquad
+      \text{or equivalently}\qquad |P\cap A|\ \ge\ r=\ceil{|P|/R}.
+\]
+A \emph{transversal} meets every set under consideration. A
+\emph{strong $\eps$-net} is a transversal of the heavy ranges chosen
+from $P$. A \emph{weak $\eps$-net} can place marks anywhere. In the
+\emph{dual} question the input consists of ranges. A point asks for
+coverage when it belongs to at least an $\eps$ fraction of them.
+A dual strong net buys input ranges. The midpoint argument above
+solved this last question at $\eps=2/3$.
+
+\heading{Changing the sample without moving the disks}
+Go back to the large disks. Leave them in place and move the three pins from the
+vertices to the midpoints of the three sides. Each disk now
+contains two pins. A single pin misses the opposite disk, while
+any two hit all three. The cheapest strong net has dropped
+from three pins to two. The common center and the three
+private pair regions have survived the move.
+
+For the next drawing we take the circumradius as our unit
+and choose disk radius $1.1$. The same reasoning works because
+$\sqrt3/2<1.1<3/2$.
+
+\input{chapters/figure-selection}
+
+For a range family $\mathcal F$, let $\tau_r(P)$ be the smallest
+strong cost at the integer threshold $r$. Two maxima will recur.
+\[
+\begin{aligned}
+ H_{\mathcal F}(N,r)&=\max_{|P|=N}\tau_r(P),\\
+ F_{\mathcal F}(1/R)&=\sup_{N\ge1}H_{\mathcal F}(N,\ceil{N/R}).
+\end{aligned}
+\]
+The first keeps track of how many sites one can leave out. The
+second lets an adversary choose the sample size as well. A subscript
+will often be clear from context. In limit laws $\ln$ denotes the
+natural logarithm. Digits are counted with $\log_2$. Balls and
+ellipses are open unless a statement says otherwise. A free radius
+can move a little on a finite sample. A fixed radius or a prescribed
+contact may give no such freedom.
+
+On the line the answer is of order $R$. In space even unit balls
+containing a common interior point can cost asymptotically $R\ln R$
+strong marks in the worst case. This is how far the three-disk
+example can go. To find where the logarithm comes from we will
+build the table before we draw the balls.
+
+\section*{Three questions to follow through the book}
+\emph{How much can a point do?} On the
+\hyperref[scene:01]{board of five rectangles}, one cell sees
+three layers of paper. Keeping the three pieces that cover it
+leaves another cell bare. Can we tell in advance whether a
+particular choice will miss something? Follow the
+\hyperref[scene:03]{lottery calculation} to see what can be
+guaranteed without knowing the picture. Then look at
+what happens when we vary the shape of the range around
+\hyperref[scene:05]{four points in a diamond}. On the very same
+four points, now drawn as a \hyperref[scene:06]{square}, let a
+mark leave the sample. Chapter~\ref{ch:weak} asks how much
+this freedom is worth for arbitrary convex sets.
+
+\emph{What if the threshold changes?} On our line of eleven
+pins we can simply count the gaps again. With balls, even the
+\hyperref[scene:09]{most expensive drawing} can change. We can
+keep the sites fixed and \hyperref[scene:12]{choose new marks},
+or ask to \hyperref[v:nested]{keep all the old marks} as well.
+On twenty-three pins there is a price for that last request.
+For a different way to count omissions, try leaving as many
+corners of a \hyperref[scene:13]{cube} unmarked as possible
+without leaving a whole face bare.
+
+\emph{When does a choice pay twice?} An edge from $a$ to $b$
+can also take us from $b$ to $a$. To see when we save by
+buying it once, work out the first steps among
+\hyperref[scene:16]{four sites on a line}. In the
+\hyperref[scene:19]{stretched square} two ways of buying four
+edges give different total lengths. The distinction matters
+even after we subtract the cost of the edges every solution
+must buy.
+
+Each chapter opens with an argument on a small example. The link
+at the end of that argument continues the story in the next chapter.
+Reading straight on gives the proofs and their variants. A question
+about a particular theorem can start instead with the
+\hyperref[ch:resolutions]{Handbook questions}, the
+\hyperref[ch:keys]{index of examples and notation}, or the
+\hyperref[ch:index]{proof records}. Only the last of these requires
+any acquaintance with the research archive.
+
+\begin{closework}
+\textit{About this edition.} The two lengths of v5.5 share the examples,
+statements and chapter sequence. Longer intermediate derivations in
+the expanded text can change theorem numbers. A reference to an
+archived calculation identifies its input and scope. Formal statements
+are listed separately in Appendix~\ref{ch:lean}. The
+\href{https://doi.org/10.5281/zenodo.25692010}{archived fifth edition}
+has its own pagination and predates the new results discussed here.
+\end{closework}

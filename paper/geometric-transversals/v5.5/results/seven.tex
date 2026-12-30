@@ -1,0 +1,103 @@
+\newsection{seven}{Why the seven-site limit is sharp}{A configuration with two collisions wins a minimization over drawings whose seven sites must all be distinct.}
+The last proof constructed feasible quotients approaching
+$g_\circ$. It did so inside a particular three-parameter family.
+Why should a completely different drawing obey the same bound?
+The key is to turn an alleged better drawing into a member of that
+family with an even smaller quotient. In the course of the reduction
+two pairs can coalesce. The resulting point of comparison need
+only be a legal parameter of the limiting family.
+
+\vtheorem{Seven sites and the sharp quotient for two shapes (computer-assisted)}
+The threshold in Theorem~\ref{thm:two-ratio-pairs} is exact.
+For two freely translatable and scalable axis-parallel shapes with
+quotient $g>1$, seven distinct sites admit all 21 strict exact pairs
+precisely for $g>g_\circ$, where
+\[
+         2.36550083843849<g_*=g_\circ<2.36550083843853 .
+\]
+Consequently $H_g(7,2)=5$ at and below $g_\circ$ and $6$ above
+it. Here $H_g$ takes the worst case over the positions of the sites.
+
+\begin{proof}
+Assume there is a strict configuration at $g\le g_\circ$.
+We give the reduction and the finite checks separately. The
+general crossing criterion and the algebraic minimization just
+proved will both be used.
+
+\lead{Keeping the same metric at both ends of a crossing}
+Small perturbations preserve the strict pair witnesses, so all
+chord directions can be made distinct. At each crossing exactly
+one diagonal must belong to each metric. The direction enumeration
+in the preceding proof now carries the two assignments along
+each crossing component. At quotient $237/100$ the rational
+angle inequalities exclude 29 orientation classes, covering 54
+projection cases and 78 colorings. The certificate has 745
+leaves. The two remaining classes are reflections. With the
+coordinates below, write $L$ for the metric supplying $24$ and
+$H$ for the metric supplying $35$. One of the two remaining
+assignments is eliminated by the same-metric energy comparison
+at $19/8$ in 388 interval leaves. Both cutoffs exceed $g_\circ$.
+Each cutoff is used only on its own classes.
+
+\lead{Five coordinates suffice for the remaining search}
+Place the intersection of the lines $25$ and $34$ at the origin.
+Scale along the two axes to put the sites in the order
+\[
+ (-a,-b),\ (-c,d),\ (0,\sigma),\ (t,0),\ (u,0),\ (0,v),\ (e,-f),
+ \qquad \sigma v=tu=1,\quad 0<\sigma,t<1.
+\]
+All lengths displayed with a positive sign convention are positive.
+Write the two positive forms and the enlarged search cutoff as
+\[
+ L=\begin{pmatrix}1&U\\U&C\end{pmatrix},\qquad
+ H=\begin{pmatrix}1&W\\W&D_H\end{pmatrix},\qquad
+ G_+=\frac{2365500838439}{10^{12}},\qquad K=G_+^2 .
+\]
+Here $C>1>D_H$. The number $G_+$ exceeds the upper end of the
+isolating interval by $47/10^{14}$. Its sole purpose is to allow
+outward rounding in a larger search domain. The final comparison
+will be with the algebraic number $g_\circ$.
+
+Set
+\[
+ \begin{aligned}
+ p&=(a+t)/b,& x&=(e-t)/f,& z&=(c+t)/d,\\
+ B&=b/t,& D&=d/t,& F_6&=f/t,\qquad
+ A=Bp-1,\quad L_c=Dz-1 .
+ \end{aligned}
+\]
+Thus $A=a/t>0$ and $L_c=c/t>0$. For $J=L,H$ let
+$q_{0,J},q_{6,J},q_{1,J}$ be its squared lengths on
+$(p,1),(x,-1),(z,-1)$ in that order. Put
+\[
+ E=x(C-1)-2C+2U,\qquad \ell=\frac{p+x}{z-x},\qquad
+ P(z)=z-2U+C/z.
+\]
+The interpolant comparisons for the remaining crossing assignment
+give $1<x<z<C$ and the necessary inequalities
+\[
+ 0<F_6q_{6,L}\le E,\qquad
+ Bq_{0,H}< F_6q_{6,H},\qquad
+ Bq_{0,L}\ge(1+\ell)F_6q_{6,L}+\ell Dq_{1,L}.
+\]
+The upper bound by $E$ relaxes the physical expression at $t$ to
+its value at one, using the derivative $2(Ct-x)/t^3>0$ on that
+interval. Dividing the last two inequalities shows that the ratio
+$q_{0,L}q_{6,H}/(q_{0,H}q_{6,L})$ exceeds $1+\ell$. The ratio is
+at most $K$ by the generalized eigenvalue bound. Thus
+\[
+ 0<p<(K-1)z-Kx,\qquad
+ \frac{K}{K-1}< C\le K,\qquad
+ U^2\le C-\frac{K(C-1)^2}{(K-1)^2}.
+\]
+The last estimate is the shear bound of the direction calculation.
+These are constraints on $(C,C-z,x,p,U)$. Both signs of $U$ have
+to be retained. Every physical counterexample gives such a tuple.
+The reduction never requires the converse.
+\input{results/descent}
+\end{proof}
+
+\evidence{seven}{The analytic argument uses the crossing reductions,
+a certified subdivision and the stationary calculation for the
+three-parameter family. Checking the subdivision alone verifies
+only the finite part.}

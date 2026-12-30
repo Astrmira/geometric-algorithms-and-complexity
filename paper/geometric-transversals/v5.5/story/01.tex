@@ -1,0 +1,104 @@
+\scene{01}{Five pieces of paper}
+Lay five transparent rectangles on a four-by-four board. Put $A$
+and $B$ over the first and third columns. Put $D$ and $E$ over
+the first and third rows, counting from the bottom. Finally put
+$C$ over the lower left two-by-two square. Each rectangle covers
+four cells. A cell with two or more layers of paper asks to keep
+at least one of its layers. How many pieces can you remove?
+
+\begin{center}
+\begin{tikzpicture}[x=.85cm,y=.85cm]
+\foreach \u in {0,5.7,11.4} {\begin{scope}[shift={(\u,0)}]
+\draw[quiet,step=.85cm] (0,0) grid (4,4);
+\end{scope}}
+\foreach \x/\a in {0/A,2/B} {
+ \filldraw[fill=Ice,trace] (\x,0) rectangle (\x+1,4);
+ \node[txt] at (\x+.5,2) {$\a$};}
+\filldraw[fill=Sand,chosen] (5.7,0) rectangle (7.7,2);
+\node[txt] at (6.7,1) {$C$};
+\foreach \y/\a in {0/D,2/E} {
+ \filldraw[fill=Ice,trace] (11.4,\y) rectangle (15.4,\y+1);
+ \node[txt] at (13.4,\y+.5) {$\a$};}
+\foreach \u in {0,5.7,11.4}{
+ \node[marked] at (\u+2.5,.5) {};
+ \node[marked] at (\u+.5,2.5) {};}
+\end{tikzpicture}
+\tcaption{Superimpose the three boards. At the two dots the surviving
+layers must include a member of $\{B,D\}$ and a member of $\{A,E\}$.
+Neither dot lies in the square.}
+\end{center}
+
+The square looks tempting. If you keep it, though, the two dots
+still require two different pieces. Can you do better by throwing it
+away? The requests of size two include $AC,CD,BD,BE,EA$. Follow those
+pairs around the cycle $A,C,D,B,E,A$. One piece pays for two of the
+five pairs. Two pieces cannot pay for all five. Keeping $A,B,C$
+works, since $D$ and $E$ are disjoint. So the answer is to remove
+two. This little lower bound used only five cells.
+
+\heading{The quantifier that makes a large board useful}
+The same five requests need not be the right ones after we decide
+which pieces to keep. Suppose we can do the following \emph{after}
+someone chooses a set $S$ of pieces. Point to at most $k$ cells
+that see no piece of $S$, yet between them see every piece outside
+$S$. If there are $M$ pieces, one of those cells has at least
+$(M-|S|)/k$ layers. It is a witness against $S$ whenever this
+number reaches the threshold. The witness is allowed to depend on
+$S$. The board has to be there before $S$ is chosen.
+
+On our board $k=2$ works for every $S$. For $S=\{C\}$ use the two
+dots. For $S=\{A,B\}$ use the second column, first and third rows.
+Here is a short check for all choices of $S$. Each rectangle
+has a cell of its own. With at most two pieces outside $S$,
+use those cells. Any three vertices of the five-cycle include
+an adjacent pair. Use its exact cell and the private cell of
+the third. Four vertices admit two disjoint cycle edges.
+With all five pieces outside $S$ use $ACD$ at the bottom left
+and $BE$ in column three, row three. This proves the claim
+without checking $32$ cases one by one.
+
+The general proof connects marked blocks into paths. At each step
+two narrow blocks give way to two wider, shorter blocks covering
+the same area. We want exactly one marked block on each side of this
+exchange. Either incoming block meets either outgoing block, so
+there is freedom to avoid a piece that has just been selected.
+
+\heading{Counting before drawing}
+With $d$ binary decisions on an axis put $n=2^d$. There will be
+\[
+                 M=\frac{(d+3)n}{4},\qquad k=\frac n2 .
+\]
+Take the fraction $\eps=1/n$. If $|S|<M/2$ the uncovered cell
+has more than $M/n$ layers. A strong net must therefore have at
+least $M/2=(n/8)(\log_2 n+3)$ pieces. The factor $\log_2 n$ counts
+the different shapes used in the construction. The number of
+paths we need to exhibit stays at $n/2$ across \emph{all} the
+shapes. This disparity is what the interval argument lacked.
+
+We have proved the counting implication, subject to the path
+construction. We still owe the geometry. Imagine sticking a label
+on each piece and placing one point bearing that label in space.
+For each cell draw a ball containing precisely the labels of the
+pieces above it. Then choosing points to hit the balls plays the
+paper game exactly. In the construction below the physical pieces
+are the rows of a rectangular array and the cells are its columns.
+This transposes the display in the introduction. Keep track of what
+is being bought and the transpose cannot change the answer.
+
+\heading{One sign worth checking}
+For each piece and cell the encoding produces two numbers
+$\Delta$ and $h>0$. On a match, $0<\Delta\le h/2$ and $h<1/4$.
+On a miss, $h\ge2$ or $|\Delta|\ge2h$. Check the sign of
+\[
+                   \Delta^2+h^4-2h^2.
+\]
+On a match, divide by $h^2$ to get at most $1/4+1/16-2<0$.
+Either way of missing makes the expression positive.
+The term $h^4$ seems a nuisance, yet this is the equation of an
+ellipse in $(\Delta,h^2)$. A small extra term will put us on a
+sphere. The slack in the sign pays for that change.
+
+\door{The path argument is Lemma~\ref{lem:paths}. The geometric encoding
+starts in Section~\ref{sec:encoding}. Once the radii are nearly equal,
+can we require exact equality?}{ch:unit}{Fixing the radius}
+\deepstart{01}{The strong-net bound and its geometric restrictions}

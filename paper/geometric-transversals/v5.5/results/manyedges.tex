@@ -1,0 +1,101 @@
+\newsection{manyedges}{Many edges and few safe omissions}{Touching each facet and touching each edge are different demands, even on nearly complete graphs.}
+Let $G(Q)$ be the actual vertex-edge graph of a polytope. We
+will count a missing neighbor only when the segment is absent
+as an edge of the hull. Merely failing to see the pair in a
+list of designated facets would be insufficient.
+
+\vtheorem{Inscribed four-polytopes with few missing neighbors}
+For any real function $g(n)\to\infty$ and all sufficiently
+large $n$ there exist rational inscribed simplicial four-polytopes
+$Q_n$ with exactly $n$ vertices, $O(\log n)$ coordinate bits and
+\[
+        \frac{\alpha(Q_n)}{n}\longrightarrow0,\qquad
+        \Delta(\overline{G(Q_n)})\le g(n).
+\]
+The divergence of $g$ can be arbitrarily slow. The statement
+leaves open the case of no missing edges.
+
+\begin{proof}[Construction and count]
+Use the blocks of Theorem~\ref{thm:tetra}, with
+$m=k^2\ceil{\ln(2k)}$, $H=\binom k2$ and $N_k=km^H$.
+Set $B=\ceil{n/N_k}$ and give the tree one additional root with
+$B$ children. The original block is repeated below each child.
+Use no prescribed pair at this new root. Instead we want
+\emph{every} pair across two of its children to be a true edge.
+The separation of the geometric scales keeps the original
+four-contact witnesses within each block.
+
+Here is the extra freedom in choosing a two-contact support.
+Write $M=k+m$ and take the new scale parameter
+$T_0=M^{-20}/(16k^2)$, much smaller than the original $T$'s.
+At the root normal $w=(p,q)$ we have $|p|\le2T_0$,
+$|q|\le2T_0^2$. With the notation $B_r$ and $[w,B_r]$ of the
+earlier construction,
+\[
+ |[w,B_r-B_b]|<1/4,\qquad
+ (r-b)^2-[w,B_r-B_b]>3/4\quad(r\ne b).
+\]
+Thus a chosen local label $b$ can be made a strict minimum
+by prescribing a linear slope $-2b$. The other leaf can request
+its own slope independently.
+\ifproofdetails
+
+For clarity take leaves $i,j$ in different root children and
+prescribe labels $b,c$. In the earlier coordinates
+$P_{ir}=(X_{ir},\lambda^2 Z_{ir})$, solve for
+$w_\lambda,\ell_\lambda,c_\lambda$ by the two equations
+$R_i(b)=R_j(c)=0$ with
+\[
+ R_i(r)=X_{ir}^2+\lambda^4\|Z_{ir}\|^2
+             -[w_\lambda,Z_{ir}]-\ell_\lambda X_{ir}-c_\lambda
+\]
+and the two slope equations
+\[
+   2x_i-[w_\lambda,V_i]-\ell_\lambda=-2\lambda b,\qquad
+   2x_j-[w_\lambda,V_j]-\ell_\lambda=-2\lambda c .
+\]
+At zero these are the two value and two tangent equations of
+the common support. Their matrix is invertible by the separated
+first-divergence estimate. At a third leaf the limit is strictly
+positive. On the first leaf, for $r\ne b$, the difference
+divided by $\lambda^2$ tends to
+$(r-b)^2-[w,B_r-B_b]>3/4$. The second leaf uses $c$ in place
+of $b$. This proves strict exposure of the requested pair.
+The quantitative construction uses top digits $1+d/(BM^{10})$,
+$0\le d<B$, followed by scales $(BM)^{-400}M^{-200j}$,
+$0\le j<H$, below each child. The precision estimates in
+the proof record allow one rational perturbation to general
+position retaining all prescribed two- and four-contact supports.
+\else
+The two value and two slope conditions form a nonsingular
+four-variable system at the limiting support. The preceding
+gap then survives at a sufficiently small positive scale.
+The proof record quantifies this choice and the rational
+general-position perturbation.
+\fi
+
+Only vertices in the same child can be nonneighbors. Discard
+surplus sites to reach exactly $n$. A retained contact set
+keeps its strict support. A subset avoiding all facets can
+use in each child at most the original bound, since any
+designated tetrahedron it contained would still be present.
+Consequently
+\[
+ \Delta(\overline{G(Q_n)})\le N_k-1,\qquad
+ \alpha(Q_n)\le B N_k\left(\frac1k+\frac{k-1}{2m}\right).
+\]
+Choose the largest $k$ with $N_k\le\min\{g(n),\sqrt n\}$.
+Then $k\to\infty$ and $B N_k/n\to1$. This proves both claims.
+\end{proof}
+
+A different construction retains the rate in
+Theorem~\ref{thm:tetra} and gives an edge $uv$ whose link
+contains all $n-2$ other vertices. In a simplicial four-polytope
+that link is a polygonal cycle. Its edges correspond to the
+tetrahedral facets containing $uv$. Thus the one edge sees
+$n-2$ facets. This is a separate example of local structure
+compatible with a high transversal ratio.
+
+\evidence{manyedges}{The two constructions specify different
+edges. Neither gives a polynomial improvement in the general
+bound on $\alpha$.}

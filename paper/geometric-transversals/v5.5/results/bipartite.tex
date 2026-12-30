@@ -1,0 +1,134 @@
+\newsection{bipartite}{When a little more margin costs many dimensions}{A table can have two identical rows. If the two sites that produce those rows must also stay far apart, copying the first site is no longer an option.}
+
+Put a source at the origin and all other sites on the unit
+sphere. A site $u$ helps towards $v$ precisely when
+$\|u-v\|^2=2-2u\cdot v<1$. Take two groups $U,V$ of sizes
+$2\le m\le n$. Every site plays both roles. Demand
+\[
+  u\cdot v\ge c=\tfrac12+\gamma\quad\text{across groups},
+  \qquad u\cdot u'\le s=\tfrac12-\gamma
+                   \quad\text{within either group}
+\]
+for distinct sites and $\gamma>0$. We want the complete
+bipartite relation, with a prescribed safety margin.
+
+\lead{Two ways to use the directions left over}
+Write $A_r=s+c/r$. The mean of $r$ unit vectors in a group
+has squared norm at most $A_r$. The two means have dot product
+at least $c$, so $c^2\le A_m A_n$. At equality, put the
+two means on the same axis with lengths $\sqrt{A_m},\sqrt{A_n}$
+and take regular simplex residuals in mutually orthogonal
+subspaces perpendicular to the axis. For a group of size $r$
+the inner product is $A_r-(1-A_r)/(r-1)=s$. This proves that
+the positive solution $\gamma_{\max}$ of $c^2=A_m A_n$ is
+attainable in dimension $m+n-1$.
+
+Try using both signs of a residual axis in the second group.
+Take $n$ distinct vectors among $\pm e_i$ on $\lceil n/2\rceil$
+fresh axes. Now the largest residual dot product is at most
+zero. Give these vectors length $\sqrt{1-s}$ and put their
+common axial component at $\sqrt s$. Keep the first group
+unchanged. The cross condition is tight at
+\[
+  c^2=s A_m,\qquad
+  \gamma_0=\sqrt{m^2+1/4}-m.
+\]
+This uses $m+\lceil n/2\rceil$ dimensions. For $m=2,n=8$ it
+gives margin $\sqrt{17}/2-2$ in dimension six. Adding one or
+two dimensions cannot improve that margin. A third can.
+
+\vtheorem{Dimension above the first margin}
+If $2\le m\le8$, every realization with $\gamma>\gamma_0$
+has dimension at least $m+n-1$. For $m>8$ this holds when
+$n\ge m+9m^2(m-8)/64$. In these ranges, if also $n\ge2m$,
+the maximum margin throughout
+\[
+       m+\lceil n/2\rceil\le d<m+n-1
+\]
+is $\gamma_0$. It rises to $\gamma_{\max}>\gamma_0$ at
+$d=m+n-1$. The displayed size condition for larger $m$ is
+sufficient. Its necessity is open.
+
+\begin{proof}
+We show that the vectors in $V$ are independent and that
+the $m-1$ contrasts in $U$ remain independent after orthogonal
+projection away from their span. A contrast is a linear
+combination whose coefficients add to zero.
+
+Let $G_V$ be the Gram matrix for $V$, let $J$ be the
+all-ones matrix of the indicated size, and put
+$B=G_V-sJ$. The mean bound gives $c\le A_m$ and hence
+$\gamma\le1/(4m-2)$, so $s>0$. For the mean $\mu$ of $U$
+write $e=\mu/\|\mu\|$. Every $v_j$ has
+\[
+ t_j=e\cdot v_j\ge a=c/\sqrt{A_m}>\sqrt s .
+\]
+The off-diagonal entries of $B$ are nonpositive. Replacing
+a vector of coefficients by its entrywise absolute value
+can only decrease its quadratic form. For nonzero
+nonnegative coefficients the projection onto $e$ alone
+gives strict positivity. Thus $B$ and $G_V$ are positive
+definite. Moreover $T=B^{-1}$ is entrywise nonnegative.
+For $b\ge0$ the unique minimizer of $z^\top Bz/2-b^\top z$
+is nonnegative by the same replacement. Apply this to the
+coordinate vectors. With $\mathbf1$ the vector of ones,
+\[
+ p=\mathbf1^\top T\mathbf1\ge
+       n^2/(\mathbf1^\top B\mathbf1)\ge n/c .
+\]
+
+\lead{Bounding the excess across groups}
+Let $S_{ij}=u_i\cdot v_j-c\ge0$ and $\eta_j=t_j-a$.
+The sum down column $j$ of $S$ is at most
+$m\sqrt{A_m}\eta_j$. Put $z=T\eta\ge0$,
+$P_0=\mathbf1^\top z$ and $Q_0=\eta^\top z$. Projecting
+$\sum z_jv_j$ on $e$ gives
+\[
+ Q_0=z^\top Bz\ge(aP_0+Q_0)^2-sP_0^2\ge2aP_0Q_0 .
+\]
+For $\eta\ne0$ divide by $Q_0>0$. For $\eta=0$ we have
+$P_0=0$. Thus in both cases
+\[
+      \mathbf1^\top T S^\top\mathbf1\le mA_m/(2c).
+\]
+
+\lead{A contrast that cannot disappear}
+Take nonzero $\alpha$ with $\sum\alpha_i=0$. Put
+$w_i=|\alpha_i|$, $P=\sum w_i$, $x=\sum\alpha_i u_i$,
+$y=\sum w_i u_i$, $H=S^\top w$, $q=\mathbf1^\top T H$,
+$r=H^\top T H$. Since $w_i\le P/2$, the preceding estimate
+gives $0\le q/P\le mA_m/(4c)$. The dot products of $x$
+with $V$ form the vector $S^\top\alpha$, bounded in
+absolute value by $H$. Using $G_V^{-1}\preceq T$ and
+entrywise nonnegativity of $T$ bounds its squared projection
+by $r$. In the other direction apply the sign replacement
+to $G_U-sJ$ and bound $\|y\|^2$ by its squared projection.
+This gives
+\begin{align*}
+ \|x\|^2 &\ge\|y\|^2-sP^2\\
+ &\ge(cP\mathbf1+H)^\top G_V^{-1}(cP\mathbf1+H)-sP^2\\
+ &=r+\frac{P^2(2\gamma p-s)+q(2cP-sq)}{1+sp}.
+\end{align*}
+The last line uses
+$G_V^{-1}=T-sT\mathbf1\mathbf1^\top T/(1+sp)$.
+
+Since $2m\gamma>sc$, the numerator of the fraction divided
+by $sP^2$ is strictly greater than
+\[
+   n/m-1+2(c/s)Q-Q^2,\qquad 0\le Q=q/P\le mA_m/(4c).
+\]
+Check the endpoints by concavity. For $m\le8$ the right
+endpoint is below $mc/(4s)\le2c/s$. For larger $m$ the
+last two terms at the right endpoint equal
+$mA_m/(2s)-m^2A_m^2/(16c^2)$. This increases with $\gamma$,
+and at $\gamma_0$ equals $(c_0/s_0)^2m(8-m)/16$, where
+$c_0,s_0$ are evaluated there. Since $c_0/s_0<3/2$, the
+assumed bound on $n$ suffices. The squared norm strictly
+exceeds the squared projection for every contrast. This
+proves the dimension bound and the constructions finish
+the proof.
+\end{proof}
+
+\evidence{bipartite}{The prescribed scalar products refer
+to the same sites on both sides of each comparison. The
+earlier table problem permits independent lists.}

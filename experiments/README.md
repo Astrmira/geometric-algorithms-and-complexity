@@ -9,6 +9,7 @@
 | 方向 | 常用入口 |
 |---|---|
 | 第 2、7 问 | [全量复算说明](handbook_20261223/README.md) · [各组脚本和输出](handbook_20261223/checks.md) · [原件审查](handbook_20261223/audit.md) |
+| 研究增补 | [固定快照与逐题复算](frontiers_20261230/README.md) · [结论与勘误](../docs/advances/README.md) |
 | 几何构造 | [精确复算](geometry_20261224/README.md) · [三点球迹](three_point_balls/) · [椭圆](ellipse_evidence/README.md) |
 | 导航与复杂性 | [算法与早期实验](../src/README.md) · [功能测试](../tests/test_exact_engine.py) · [奇偶](parity_weight/README.md) · [种植检测](noisy_detection_p052/README.md) |
 | 归档原件 | [初版复算清单](../paper/geometric-transversals/checks/replay.tsv) · [证明来源](../docs/proof-sources.md) · [发表版本](../publications/README.md) |

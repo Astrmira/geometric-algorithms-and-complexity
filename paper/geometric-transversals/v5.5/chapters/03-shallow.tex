@@ -1,0 +1,177 @@
+\section{Routing around chosen rectangles}\label{S10}
+
+We now allow an arbitrary subfamily of the rectangles from
+Section~\ref{U2}. The number of available paths will depend only on
+the width of the retained prefix.
+
+Let $D=2^a$. For $0\le i\le a$ partition the $D\times D$ integer grid into aligned blocks of width $2^i$ and height $2^{a-i}$. Number both axes from zero. At each level only the blocks whose two indices are even are eligible labels. The number of labels is
+\[
+                           m=(a+3)D/4 .
+\]
+The end levels have $D/2$ labels each, and the interior levels have $D/4$ each.
+
+\claim{\textbf{Routing lemma.} Fix any even $Q\le D$. Retain any subfamily $\mathcal A$ of the eligible labels whose entire horizontal blocks lie in the first $Q$ columns. For any $S\subseteq\mathcal A$, there are $Q/2$ cell queries disjoint from $S$ that partition $\mathcal A\setminus S$.}
+
+Apply Lemma~\ref{lem:paths} on the full grid, with unretained
+labels outside $S$. The switch in Figure~\ref{fig:switch} starts
+exactly one path in each consecutive pair of columns beginning at an
+even index. Keep just the $Q/2$ paths starting inside the prefix.
+A path through a retained label must start within that label's
+horizontal interval. Thus restricting each query to $\mathcal A$
+still partitions all the unselected labels. In particular a net for all cell queries of size at least $r$ has size at least
+\[
+                         |\mathcal A|-(r-1)Q/2 .                  \tag{S2}
+\]
+
+\section{Integer balls with short coordinates}\label{S11}
+
+A direct realization of the whole table uses $O(\log^2 D)$ bits per coordinate. A horizontal offset supplies a term needed by the vertical test when distances are squared.
+
+\heading{Coordinates}
+For $D=2^a$ let $[s]_b$ read the binary digits of $s$ in base $b$. Set
+\[
+ E=4^a,\quad B=4096E^2,\quad A_s=[s]_B,\quad T_t=E+[t]_4,\quad \lambda=B^{-a}.
+\]
+For a block starting at $(u,w)$ of width $2^i$ and height $2^{a-i}$ define
+\[
+  U=B^i,\quad V=4^{a-i},\quad \theta=\frac{U}{16E},\qquad
+  m=\frac{\floor{256E\sqrt{T_w^2-V^2/4}}}{256E}.
+\]
+Since $E\le T_w<4E/3$, rounding enlarges the squared difference by less than $1/64$. Thus $V^2/4\le T_w^2-m^2<17V^2/64$. Use the point, center and squared radius
+\[
+ \begin{aligned}
+ p_R&=(A_u+\theta m,\lambda\theta^2 T_w,\lambda\theta^2),\\
+ c&=(A_s,T_t/\lambda,-T_t^2/(2\lambda)),\qquad \rho^2=c_y^2+c_z^2 .
+ \end{aligned}
+\]
+Writing $x=(A_s-A_u)/\theta$, the signed test is
+\[
+ \begin{aligned}
+ F=\frac{\rho^2-\norm{p_R-c}^2}{\theta^2}
+ &=2T_tT_w-T_t^2-(m-x)^2-\lambda^2\theta^2(T_w^2+1)\\
+ &=T_w^2-m^2-(T_t-T_w)^2+2mx-x^2-\lambda^2\theta^2(T_w^2+1).
+ \end{aligned}
+\]
+
+\heading{Strict margins for all cells}
+Inside its horizontal block the digit sum differs from $A_u$ by less than $U/(B-1)$. Outside, the difference has magnitude at least $U(1-1/(B-1))$. In the latter case $\abs x>15E$ and the first expression gives $F\le T_w^2-(m-x)^2<-1/16$.
+
+Inside the horizontal block, $0\le x<1/(128E)$. Thus $\abs{2mx-x^2}<1/32$ and $\lambda^2\theta^2(T_w^2+1)<1/64$. The vertical difference $\abs{T_t-T_w}$ is below $V/3$ inside its block and above $2V/3$ outside it. Hence
+\[
+ \begin{array}{ll}
+ \text{both match} & F>(1/4-1/9)V^2-1/32-1/64>1/16,\\
+ \text{vertical mismatch} & F<(17/64-4/9)V^2+1/32<-1/16 .
+ \end{array}
+\]
+All labels are distinct because their cell sets differ. Scale points, centers and radii by $4096E^2B^a$. This gives integer points, centers and squared radii of $O(a^2)$ bits. The floor in $m$ uses only an integer square root.
+
+\section{When the threshold varies with sample size}\label{S12}
+
+\begin{theorem}[Joint estimate]\label{thm:data-shells}
+Let $1\le r\le N$ and $k=N/r$. Write $H^{(m)}(N,r)$ for the maximum strong net cost for $r$-heavy balls on $N$ sites lying on at most $m$ concentric spheres. Then
+\[
+ H^{(m)}(N,r)=\Theta\bigl(\min\{N,k\min(m,1+\ln k)\}\bigr),\qquad
+ H(N,r)=H^{(N)}(N,r)=\Theta\bigl(\min\{N,k(1+\ln k)\}\bigr).
+\]
+The constants are absolute. The sample may depend on $r$. Even for $0<\eta<1$ and all data radii in $(1-\eta,1]$, the lower bound holds with rational sites, shell radii, witness centers and squared radii using $O(\log^2(2k)+\log(2N)+\log(2/\eta))$ bits per scalar.
+\end{theorem}
+\begin{proof}
+Put $R=k$ and write $h=r$ for the heavy threshold. On one sphere each ball cuts a cap. Using the linear halfspace net theorem in dimension three~\cite{MSW90,HKSS} on every sphere at threshold $h/m$ gives $O(mR)$. Taking the whole sample or a VC net gives the other bounds.
+
+For $R\ge2$ take $a=\min(m-1,\floor{\log_2(R/2)})$, $D=2^a$ and $q=\floor{R/(2D)}$. Thus $R/4\le qD\le R/2$. Use the unscaled table of Section~\ref{S11} in $q$ copies, shifting both sites and centers of copy $j$ axially by $4jB^a$, $0\le j<q$. The horizontal miss estimate there excludes all other copies. Each level has a single positive third coordinate $z=\lambda\theta^2$, common across copies. The case $a=0$ uses a single site per copy with the same formulas. Write $E=4^a$. The unnormalized powers have magnitude greater than $1/(4096E^2)$.
+
+Set $W=64(q+1)B^a E^2$, larger than all site and center norms with room to spare. Take $\delta=(2^{18}WE^2)^{-1}$ and let $H$ be the smallest power of two at least $\max(8W^2/\delta,4W/\eta)$. For $o=(0,0,H)$ and a site $(v,z)$ put $d=H-z$, $b=|v|^2/(4d^2)$ and replace the site by
+\begin{equation}\label{eq:shell-projection}
+               o+\left(\frac{v}{1+b},-d\frac{1-b}{1+b}\right).
+\end{equation}
+The new distance to $o$ is $d$. The displacement is at most $Wb+2db\le W^2/d\le\delta/4$. For clones first move the axial coordinate by distinct integer multiples of $\delta/(8N)$ between zero and $\delta/8$. The total power change is at most $4W\delta+\delta^2<1/(4096E^2)$. Distinct labels have distinct full cell traces and clones on one plane remain distinct by the injectivity of~\eqref{eq:shell-projection}. Translate by $-o$ and divide all distances by $H$. The shell radii $1-z/H$ and the bit bounds follow immediately from $\log B^a=O((1+a)^2)$.
+
+Retain the even-index labels of Section~\ref{S10}, totaling $L=qD(a+3)/4$ for $a\ge1$ and $L=q$ otherwise. If $L>N$ take any $N$. Otherwise distribute $N$ sites evenly in clones, at most $V_0=\ceil{N/L}$ per label. A net smaller than $N/(2V_0)$ leaves more than half the sites on unselected labels. The routing lemma covers them by at most $qD$ cell queries disjoint from the net, using the sole cell in an unselected one-site copy for $a=0$. Some query contains more than $N/(2qD)\ge h$ sites. Thus the cost is at least $\min(N,L)/4$, and $L=\Theta(R\min(m,1+\ln R))$. For $R<2$ one sphere of $N$ rational circle sites and one covering ball suffice.
+\end{proof}
+
+\lead{Reusing angular directions}
+The construction uses many directions. To see the price of sharing them, place positive weights of total $W$ on $m\ge2$ shells with radii $r_1<\dots<r_m=R_0$ and minimum spacing $\Delta$. Partition the sites into columns $a$ of angular chord diameter at most $\delta$. Let $w_{ia}$ be the mass on shell $i$ in column $a$. For $G$ larger than every run of missing entries, including end runs, put
+\[
+ V=m\sum_a\max_i w_{ia},\quad L=1+\floor{\log_2 m},\quad J=1+\log_2(mW/V).
+\]
+\begin{corollary}\label{thm:angular}
+At mass threshold $0<h\le W$ the cost for centers satisfying $|c|\delta\le\Delta^2/R_0$ is $O(\min\{VJ^3,W(L^2+G)\}/h)$. In particular, on exact rays with unit weights and $m=\Theta(\ln N)$, cost $\Omega((N/h)\ln N)$ requires $\Omega(N)$ rays.
+\end{corollary}
+\ifproofdetails
+For the more general estimate write $k=h$. For $\delta>0$ let $\epsilon=R_0^3\delta/(r_1\Delta^2)\le1/100$. Choose one direction $v_a$ in each column. Suppose any strip $|n\cdot v_a|\le4\epsilon$ for a unit $n$ contains at most $B$ columns, and each column has at most $M$ distinct sites. For unrestricted balls add $O(BW\ln(2M)/k)$ to this bound. The logarithm here may be replaced by $\ln(2m)$ if the following condition holds in each column. Project direction differences of two distinct sites on the same shell to $v_a^\perp$. For any two such differences from different shells the absolute sine of the projected angle exceeds $40\epsilon\delta$.
+
+\input{chapters/03-shells}
+\else
+\begin{proof}
+The hit test at $r_i u$ is $c\cdot u>f_i=(r_i+(|c|^2-\rho^2)/r_i)/2$. These thresholds have a minimum at some $j$ and decrease by at least $\Delta^2/R_0$ on moving one step toward $j$ from distance at least two. That gain pays for any change of direction in a column. Buy cap nets at $h/6$ on every shell for the three central indices.
+
+On either side group distances in bands $[2d,4d)$ for dyadic $d$. At index $i$ let $g$ be the farthest occupied distance toward that side's interior up to $d$, or zero. Round $\max(1,g)$ down to a power $b$ of two and put $q=d/b$. Group the sites of this class in aligned blocks of $b$ indices. At most $4q$ blocks meet the band. Buy a cap net per block on its source directions, replacing each choice by a site $g$ steps inward. The threshold at the inner end of the block is at most that of every band hit in it. The replacement goes beyond that end toward $j$ without overshooting $j$, or stays put when $g=0$ and $b=1$. Thus a missed ball pays less than the cap threshold per block.
+
+For class masses $Z=Z_{d,q,\pm}$ put $S=\sum\sqrt{qZ}$ and use thresholds $h\sqrt{qZ}/(8qS)$ on positive classes. This costs $O((W+S^2)/h)$. For $d\ge2G$ one has $q\le2$. At each smaller scale the sum on a side is at most $\sqrt{2dW}$, giving $S=O((L+\sqrt G)\sqrt W)$. Also $\sum_d qZ_{d,q,\pm}\le8V$ for $q\ge4$. Indeed $g<2b$ assigns at most $2b$ source indices to the first occupied index after a gap of length at least $d/2$ (counting distance to the predecessor or end sentinel). Summing over dyadic $d$ charges at most eight times that length times the column maximum. Scales $d\le V/W$ cost $O(\sqrt V)$ in the sum $S$. Each of at most $J$ larger scales costs $O(\sqrt V)$ for $q\le\max(2,V/W)$. Each of at most $J$ larger ratios costs $O(\sqrt{JV})$ by Cauchy--Schwarz. Hence $S^2=O(VJ^3)$. On $n$ exact rays $V=mn$, forcing $N/n=O((1+\log_2(N/n))^3)$ under the claimed lower bound.
+\end{proof}
+\fi
+
+The angular estimates also cover unrestricted centers under the strip occupancy bound.
+
+\heading{One sample for all low thresholds}
+For $N\ge64$ put $L=\log_2 N$, $Q=2\ceil{2N/(L-\log_2 L-3)}$, and $a=\ceil{\log_2 Q}$. Even excluding level zero, the prefix contains at least $(a-4)Q/4$ labels. Indeed at level $i\ge1$ there are at least $(Q/2^i-1)/2$ horizontal choices and $2^{i-1}$ vertical ones. Sum and use $2^a<2Q$. Since $a\ge L-\log_2 L+2$, there are at least $N$ labels. Keep any $N$ of them once and for all. Equation (S2) gives, simultaneously,
+\[
+ \tau_r(P_N)\ge N-(r-1)\ceil{\frac{2N}{L-\log_2 L-3}} .
+\]
+In particular $H_N\ge N-(4+o(1))N/\log_2 N$. Sections~\ref{S17}--\ref{S18} improve the coefficient for triples.
+
+\heading{How many points can be omitted?}
+In a perturbed four-dimensional hull with $e$ edges there are $2(e-N)$ triangular faces. Each nonedge $ab$ meets the convex hull of at most four other vertices. Project along its line and apply Carathéodory in three dimensions. An intersection outside the segment would contradict extremality, and separation of the line would expose an edge. Thus a cuttable triple containing $ab$ must take its third member from these four vertices. The edge lemma gives fewer than $2N^2$ triple traces. Sample points with probability $1/\sqrt{6N}$ and discard one per surviving triple. The expected size left is at least $2\sqrt N/(3\sqrt6)$. Its complement is a net, so $N-H_N$ grows at least as fast as $\sqrt N$.
+
+\section{Counting shallow halfspace traces}\label{S13}
+
+Let $F_d(\eps)$ be the supremal minimum size of a strong net for affine halfspaces over all finite probability measures in $\R^d$. Put $t=1/\eps$ and $h=\floor{d/2}$. In contrast with the local variable $r$ for ball cardinality, $t$ is a real inverse probability.
+
+\claim{\textbf{Uniform upper bound.} For $t\ge1$, $d\ge4$,
+\[
+ F_d(1/t)\le t\big((h-1)\ln t+O(d(1+\ln\ln(4t)))\big) .          \tag{S3}
+\]
+The implicit constant is independent of $d$ and $t$.}
+
+\heading{Facets of a sample hull}
+On $n$ points in general position the number of oriented supporting planes through $d$ points is at most $2\sum_{i=0}^h\binom ni$. For $n\le d$ this is immediate. Otherwise take the polar of the simplicial hull with an interior point translated to zero. It is a simple polytope with at most $n$ facets. Orient edges by a generic linear functional. At a vertex of indegree $i$, the outgoing edges span a face of dimension $d-i$ specified by $i$ incident facets. The vertex uniquely minimizes the functional on that face. Thus there are at most $\binom ni$ such vertices. Reversing the orientation also gives $\binom n{d-i}$. Summing the smaller bounds proves the claim.
+
+\heading{Trace estimate}
+Take $m\ge d+1$ labeled positions and $d\le K\le m$. Perturb to general position while preserving one strict witness per trace, even for repeated positions. For each trace of size at most $K$, take the closed cone of affine forms with its weak signs. It is full dimensional and pointed since the sample affinely spans. A nonzero extreme ray has $d$ independent ties, giving an oriented plane through $d$ points with at most $K$ on its positive side. The $d$ ties account for at most $2^d$ traces per plane.
+
+Independently retain each position with probability $p=d/(2K)$. A given plane keeps all its boundary positions and loses its positive side with probability at least $p^d(1-p)^K\ge p^d e^{-d}$. It is then an oriented supporting plane. The expected number of such planes is at most
+\[
+           2\sum_{i=0}^h\binom mi p^i\le 2(emp/h)^h ,
+\]
+by comparison with $(1+h/m)^m$ and $h/(mp)\le1$. The number of traces of size at most $K$ is therefore bounded by
+\[
+     2^{d+1}e^d(2K/d)^d\left(\frac{emd}{2Kh}\right)^h
+                  \le 64^d(m/d)^h(K/d)^{d-h}.                     \tag{S4}
+\]
+This explicit dimension dependence will also be useful for the navigation problem.
+
+\section{Sampling and repairing missed traces}\label{S14}
+
+\heading{A relative sample}
+Set $L=\ln(4t)$, $\delta=1/L$ and $m=\ceil{1024(d+1)tL^3}$. There exists a sample of $m$ independent draws, allowing repetitions, on which every halfspace of mass at least $1/t$ hits at least $\beta=(1-\delta)m/t$ positions.
+
+Indeed, if the first batch fails, fix a failed trace. In a second independent batch its count has mean $\mu\ge m/t$ and variance at most $\mu$. With probability at least $1-4/(\delta^2\mu)\ge1/2$ the second count reaches $(1-\delta/2)m/t$. Equivalently pair $2m$ draws at random and flip a fair coin within each pair to choose the batches.
+
+For a fixed trace on the positions, write $a,b$ for the two counts and $u=a+b$. On the event in question, $u\ge m/(2t)$ and $b-a\ge\delta u/(4-3\delta)\ge\delta u/4$. The difference is a sum of at most $u$ independent fair signs. Its tail probability is at most $\exp(-\delta^2u/32)$ by $\cosh s\le\exp(s^2/2)$. There are at most $\sum_{i=0}^{d+1}\binom{2m}i$ traces by the hyperplane arrangement in parameter space. This bound follows by counting new regions in each inserted hyperplane. The first failure probability is at most
+\[
+            2(2em/(d+1))^{d+1}\exp(-\delta^2 m/(64t))<1,
+\]
+since $\ln(2em/(d+1))<11L$ and $\delta^2m/(64t)\ge16(d+1)L$.
+
+\heading{One extra point per missed trace}
+On such a sample, set $B=(h-1)\ln t+d\ln(2^{20}L^3)$ and draw $\ceil{tB/(1-\delta)}$ positions uniformly with replacement. Consider the traces of sizes in $[j\beta,(j+1)\beta)$ for $j\ge1$. In (S4) take $K=\min\{m,\ceil{(j+1)\beta}\}$. Since $m/d\le2048tL^3$, this class contains at most $(2^{18}L^3)^d t^h(j+1)^{d-h}$ traces. Each is missed with probability at most $e^{-jB}$. The expected number of missed traces is at most
+\[
+       (2^{18}L^3)^d t^h\sum_{j\ge1}(j+1)^{d-h}e^{-jB}
+       \le (2^{18}L^3)^d t^h\,2^{d+1} e^{-B}
+       =2^{1-d}t .
+\]
+Here $j+1\le2^j$. Add one sample point per missed trace. All original heavy halfspaces inducing that trace are hit at once. Removing repeated points proves (S3).
+
+For fixed $d$ the leading coefficient $h-1$ is below the $d/2$ proposed in \cite[Problem 4]{MV17}, whether its logarithm is natural or binary. For three-dimensional balls and planar axis-parallel ellipses, the respective lifts $(p,\norm p^2)$ and $(x,y,x^2,y^2)$ give coefficient at most one in natural logarithms.
+
+\input{chapters/03-relative}

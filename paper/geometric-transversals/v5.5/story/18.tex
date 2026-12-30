@@ -1,0 +1,90 @@
+\scene{18}{Four switches and an impossible bargain}
+Four switches are labeled $1,2,3,4$. Every group of three
+asks for at least one of its switches to be on. Two switches
+suffice. One cannot suffice because the other three form a
+group of their own. Write $x_i=1$ for an occupied switch,
+$S=\sum_i x_i$ and
+\[
+              g_j=\sum_{i\ne j}x_i-1\qquad(1\le j\le4).
+\]
+The rules are $x_i^2=x_i$ and $g_j\ge0$. The minimum of $S$
+is two.
+
+Add the four inequalities. This gives $3S\ge4$. If fractions
+are allowed, $x_i=1/3$ attains $S=4/3$. Now suppose we want
+to keep the Boolean equations but test a random proposal
+only through a few of its averages. Consider this distribution.
+\[
+ \begin{array}{c|c|c|c}
+ \text{switches on}&\text{probability}&S&g_j\ \text{for every }j\\\hline
+ \text{none}&2/3&0&-1\\
+ \text{all four}&1/3&4&2
+ \end{array}
+\]
+Every switch really is zero or one. The average of every
+$g_j$ is zero. The expected price is $4/3$. Even the mean
+square of every linear expression is nonnegative, since
+these are genuine probabilities. Yet the proposal violates
+all four requirements two thirds of the time. It never buys
+the two switches of an optimum.
+
+\heading{A polynomial that notices the failure}
+Multiply the first inequality by $(1-x_1)^2$. The multiplier
+vanishes when all switches are on and equals one when all
+are off. Therefore
+\[
+                  \mathbb E[g_1(1-x_1)^2]=-2/3 .
+\]
+This test detects the bad distribution. It involves a product
+of degree three. A scheme that sees only quantities of degree
+at most two could not have asked for it. Detecting this
+particular proposal also falls short of proving that \emph{every}
+proposal cheaper than two must fail. That universal statement
+is the subject of this chapter.
+
+A \emph{moment} is an expected monomial, such as
+$\mathbb E(x_1x_2)$. A truncated list of moments allows one
+to evaluate low-degree polynomials by linearity. We can demand
+that it assign value one to the constant one, respect all
+Boolean identities within the degree limit, and be nonnegative
+on the squares and weighted inequalities that fit. Such an
+evaluation is denoted by $\widetilde{\mathbb E}$. It need
+not come from a distribution on all assignments. Our example
+did come from a distribution, making its failure especially
+easy to locate.
+
+\heading{The same answer to two integer questions}
+For an actual assignment, proving $S\ge2$ and excluding
+$S\le1$ under the cover constraints give the same conclusion.
+In the example, adding the inequality $1-S\ge0$ makes the
+contradiction available by addition alone. Indeed
+\[
+                    \sum_{j=1}^4 g_j + 3(1-S)=-1 .
+\]
+Without that extra inequality the sum of the cover constraints
+gives only $S\ge4/3$. Rounding up uses the integrality of $S$.
+The issue is how to express that step inside a system where the
+objective being minimized is $\widetilde{\mathbb E}S$.
+
+\heading{Why interpolation enters}
+For a low-degree polynomial $F$, values at a few positive
+integers can determine $F(0)$. For instance if $F$ is linear
+then $F(0)=2F(1)-F(2)$. The construction below chooses entire
+batches of purchases at random. An averaged monomial involving
+$h$ distinct batches becomes a polynomial of degree at most
+$h$ in the number of batches taken. Interpolation bounds what
+a test can see at the empty choice using its values at large
+purchases. The size of the coefficients now matters, since
+those large purchases cost money. The simple two-line
+distribution above is the first case of this idea.
+
+The degree results below concern a specified family of
+certificates. An algorithm with other operations might solve
+the same problem quickly. The last chapter will make an
+actual algorithmic claim, with the geometric input and the
+permitted edges spelled out.
+
+\door{Section~\ref{G12} gives the optimization model. How hard
+is it to buy an optimal graph if we are free to use any
+algorithm?}{ch:hard}{Buying a navigable graph}
+\deepstart{18}{Two polynomial models of a cover}

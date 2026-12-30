@@ -1,0 +1,68 @@
+\section{Which class counts permit the full cost?}\label{sec:quota-profile}
+
+Colour the labels red and blue, half of each. Suppose each query has twice as many labels of one colour as of the other. Can the cost still reach the curve of Theorem~\ref{thm:profile}? The answer changes at $H/r=\ln((1+\sqrt5)/2)$. We first give a test for any fixed number of colours.
+
+Write $N$ for the number of labels and $F$ for a row of the incidence table. Assume $r\to\infty$, $r=o(N)$, $H\to\infty$ and $H/r$ bounded above and away from zero. We use the count
+\begin{equation}\label{eq:inverse-bands}
+ |F|\ge r,\qquad
+ \#\{F:jr\le |F|<(j+1)r\}\le N e^{H+o(H)}(j+1)^{o(H)}
+ \qquad(j\ge1)
+\end{equation}
+with both errors uniform in $j$. For halfspaces take $R=N/r$, $h=\floor{D/2}$ and $H=(h-1)\ln R$. Indeed (S4) bounds the count by
+$Ne^H(64r/D)^D(j+1)^{D-h}/r$, and $r/D=\Theta(\ln R)$.
+This also covers the lifted families of Theorem~\ref{thm:profile}.
+
+Let the $l$ classes have proportions tending to $\pi_i>0$. Fix a finite nonempty set $K$ of rational probability vectors on the classes. Put
+\begin{equation}\label{eq:quota-cost}
+ C_K=\{z\ge0:\theta\cdot z\ge1\ \ (\theta\in K)\},\qquad
+ \Phi_a=\min_{z\in C_K}\sum_i\pi_i(1-e^{-az_i}).
+\end{equation}
+
+\begin{theorem}[Prescribed class proportions]\label{thm:quota-profile}
+Suppose $H/r\to a>0$ in \eqref{eq:inverse-bands}. If the vector of class proportions in every row lies within $o(1)$ of $\conv K$, uniformly, then $\limsup\tau/N\le\Phi_a$. Equality in the limit is attainable with every row of size exactly $r$ and proportions in $K$. One can take a specified subfamily of halfspaces in growing dimension with the above $H$, or of unit balls containing the origin with the corresponding lifted dimension. Rational class proportions $\pi_i$ can be imposed exactly.
+\end{theorem}
+
+\begin{proof}
+For $z\in C_K$ omit each label of class $i$ independently with probability $e^{-az_i-\xi}$, for fixed $\xi>0$. A row is missed with probability at most $e^{-(a+\xi/2)|F|}$ eventually. Summing \eqref{eq:inverse-bands} costs $o(N)$ repairs, using $\ln(j+1)\le j$ in the tail. Let $\xi$ decrease. We can cap each $z_i$ at the reciprocal of the smallest positive entry in $K$. Equivalently,
+\begin{equation}\label{eq:quota-avoid}
+ 1-\Phi_a=\max\{\pi\cdot y: 0\le y_i\le1,
+           \ \prod_{\theta_i>0}y_i^{\theta_i}\le e^{-a}\ \ (\theta\in K)\}.
+\end{equation}
+Use $y_i=e^{-az_i}$, replacing zeros by sufficiently small positive numbers.
+
+Suppose the omitted fractions $y_i$ satisfy $\pi\cdot y\ge1-\Phi_a+\delta$, with $\delta>0$ fixed. By compactness a finite list of choices suffices to find $\theta\in K$ and $0<s_i<y_i$ on its positive entries such that
+\[
+             \sum_{\theta_i>0}\theta_i\ln(1/s_i)<a-\kappa
+\]
+for some fixed $\kappa>0$. Both strict inequalities can be given uniform slack. A loss of $\delta/2$ absorbs the errors in class sizes. Choose an integer $b$ sufficiently large and $\xi>0$ small. For each choice there are positive integers $b_i$ on the active classes with
+\[
+ \sum b_i\le b,\qquad b_i\big(1/\ln(1/s_i)-\xi\big)>\theta_i b/a .
+\]
+Indeed, before rounding, the required proportions of $b$ sum to less than one even after a small increase.
+
+Use the sparse switch table of Lemma~\ref{lem:switch} for this finite list. Write $n=m^d$ for its address count. Class $i$ has $g_i\asymp d$ copies of the table, with $g_i/\sum g_j\to\pi_i$, exactly for rational proportions. Set $N=|P|\sum g_i$ and take $r$ nearest $b\ln n/a$ among multiples of the common denominator of $K$. For fixed parameters and $d\to\infty$, $\ln(N/r)\sim\ln n$. In each active class a positive fraction of the copies have omission rate at least $s_i$. The averaging argument of Section~\ref{sec:switch-groups} supplies a start shared by $b_i$ such copies within the class. Their independent outputs collect more than $\theta_i r$ omitted labels altogether and no selected label. Different classes may need different starts.
+
+\lead{Sharing the coordinates}
+Use the same $2b$ trigonometric coordinates across all copies, with distinct offsets as above. Give class $i$ three additional coordinates $(w_h,w_h^2,1)$, zero outside the class, in the notation of Section~\ref{sec:intervalgeom}. Form $P(z)=\prod_g(1-\cos(z-s_g))$ over just the chosen copies, using their output angles. Its degree is at most $b$. On class $i$ with start $a_i$ use the affine score
+\[
+                   2x-x^2-P(z),\qquad x=8w_h/w_{a_i}.
+\]
+Set $x=0$ on inactive classes. The factor multiplying the squared local angle difference stays between positive constants on chosen copies, and $P$ stays bounded below on all other copies. When $h\le a_i$, $x\ge8$. Otherwise $2x-x^2$ has order $C^{-4(H_h-H_{a_i})}$. Thus the same strict exponent comparison as in Section~\ref{sec:intervalgeom} gives precisely the desired collections for sufficiently large $C$. Perturb the linear part slightly to break all ties within each class while keeping every sign. Lower the separate intercepts to retain exactly $\theta_i r$ positive labels per active class.
+
+Take all traces meeting one of the prescribed quotas. Every omission above the stated bound contains one of them. The dimension is $2b+3l$. Let $\delta$ decrease and $b$ grow with $l/b\to0$, choosing $d$ last. Then $(\floor{D/2}-1)\ln(N/r)/r\to a$. For balls map a site $x$ to the unit vector $(cx,c,\sqrt{1-c^2(1+\|x\|^2)})$ for a common small $c>0$. A strict test $u\cdot x+v>0$ is realized by a unit ball centred at $\lambda(u,v,0)$ for sufficiently small $\lambda>0$. It contains the origin. The extra dimensions do not affect the limit.
+\end{proof}
+
+\begin{corollary}[When the coefficient survives]\label{cor:quota-phase}
+Let $Z$ be the vertex set of the capped polytope in the proof. The unrestricted cost $1-e^{-a}$ is attainable precisely when
+\[
+             \sum_i\pi_i e^{a(1-z_i)}\le1\qquad(z\in Z).
+\]
+The positive values of $a$ passing this test form an initial interval, possibly empty. It is nonempty exactly when $\pi$ is interior to $\conv K$ in the hyperplane $\sum\theta_i=1$. In the sparse limit, $\lim_{a\downarrow0}\Phi_a/a=1$ exactly when $\pi\in\conv K$.
+\end{corollary}
+\begin{proof}
+Minimize the concave objective at a vertex and compare with $\mathbf1$. Each exponential sum is convex and starts at one. The limiting coefficient is $\min_{C_K}\pi\cdot z$ by uniform expansion on the capped box. Outside the hull, separation gives a direction $v$ with $\theta\cdot v\ge0$ for all $\theta\in K$ and $\pi\cdot v<0$. On the boundary one can take nonconstant $v$ with $\pi\cdot v=0$. Use $\mathbf1+tv$ for small positive $t$, applying strict concavity in the boundary case. In the interior every feasible $z\ne\mathbf1$ has $\pi\cdot z>1$ by testing nearby points of the hull. The corresponding exponential sums have strictly negative derivatives at zero.
+\end{proof}
+
+For the two colours only $(1,1),(3,0),(0,3)$ need comparison. The answer is $\min\{1-e^{-a},(1-e^{-3a})/2\}$. Above the transition one saves by buying from just one colour. This test decides what the prescribed counts allow. An individual table with these counts may cost much less.
+
+\input{chapters/figure-class-threshold}

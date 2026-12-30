@@ -1,0 +1,123 @@
+At threshold two the spacing question has a different exact
+formulation. Fix $N$ distinct sites, vary the sites when taking the
+worst case, and write $Q_\rho(x,y)=x^2+\rho y^2$, where $\sqrt\rho$
+is the horizontal to vertical ratio.
+
+\begin{theorem}[Two prescribed ratios at threshold two]\label{thm:two-ratio-pairs}
+For six sites the worst cost is four for a single ratio and five for
+any two distinct ratios. For seven sites and two ratios with quotient
+$g>1$ (larger divided by smaller), the worst cost is six precisely
+when $g>g_*$, and five otherwise. The endpoint is algebraic and
+\[
+    \frac{101}{50}\le g_*\le g_\circ<2.36550083843853 .
+\]
+The upper endpoint $g_\circ$ is the exact minimum in the
+three-parameter family below. Section~\ref{v:seven} proves that
+every strict realization has $g>g_\circ$, completing the equality
+$g_*=g_\circ$. We give the shorter preliminary exclusion first,
+since it explains the direction test used in the full proof.
+\end{theorem}
+
+\begin{proof}
+The required cost is the vertex cover number of the union of the
+exact-pair graphs. Perturb a center to break ties and shrink any heavy
+ellipse to two sites. Conversely an exact pair admits a strictly empty
+ellipse through both endpoints. Move the center toward the farther
+endpoint until equality. Differences from its score are affine along
+the motion and stay positive for every other site. In the lift by
+$Q_\rho$ this is a lower edge, so one graph is planar.
+
+Choose three vectors $A,B,C$ surrounding the origin with equal squared
+norm for a reference parameter strictly between the two given ones
+and with distinct squared vertical coordinates. For example take
+$(-6,8),(-8,-6),(10,0)$ in the reference Euclidean coordinates.
+Add $tA,tB,tC$, $0<t<1$. Under either metric write $n_A=Q_\rho(A)$
+and similarly for the other vertices. If $n_A>n_B$, the triangles
+$AB(tA)$ and $B(tA)(tB)$ are strict lower faces. Indeed the two
+interpolating planes have intercepts $-tn_A,-tn_B$, with residuals
+$t(1-t)(n_A-n_B)$ at $tB$ and $(1-t)(n_A-n_B)$ at $A$ respectively.
+Their linear parts are positive on $A,B$ and hence negative on $C$.
+The central triangle is also strict, since its plane has positive
+intercept $k$ and residual $(1-t)n_A+(1/t-1)k$ at $A$, and cyclically.
+Every side of such a triangle can be exposed by lowering the plane at
+its third vertex. Thus one ratio already gives two disjoint triangles
+and needs four sites, the planar maximum here. The other ratio reverses
+all comparisons and supplies the opposite three diagonals. The union
+is $K_6$, as in Figure~\ref{fig:six-pairs}. Adding a sufficiently remote
+site retains the lower bound five on seven sites.
+
+\input{chapters/figure-pairs}
+
+Here is a test for any larger example. A segment $e$ is an exact pair
+if and only if it has no site in its relative interior and at every
+proper crossing with a segment $f$ its linear interpolant of $Q_\rho$
+is strictly below that on $f$. For sufficiency translate and take
+linear coordinates with the endpoints $(0,0),(1,0)$, retaining the
+transformed positive form $Q$. A supporting plane through them has
+height $xQ(1,0)+sy$. Collinear sites impose exactly the stated
+condition. Each site above the line gives an upper bound on $s$,
+each below a lower bound. Compatibility for any such pair is the
+interpolation inequality where its segment meets the line. Outside
+the open unit interval this holds automatically by strict convexity
+and $x(x-1)\ge0$.
+
+A full $K_7$ has no collinear triple. Crossing edges must occur in
+opposite layers exclusively. Each comparison is affine in $\rho$,
+so moving the parameters farther apart preserves it. Scaling the
+vertical axis normalizes the smaller parameter to one. Feasibility is
+open by strictness, and semialgebraic over the rationals by projection
+of these finite inequalities. Hence the feasible quotients, if
+nonempty, form an open ray with algebraic endpoint.
+
+\lead{Why the endpoint stays away from one}
+If $g\le G=101/50$, every crossing must exchange its lower
+diagonal between two metrics this close. In a projection order of
+the sites there are 2,268 candidate sign sequences for the 35
+triangles, in 31 classes under relabeling. For each class rotate
+the projection until one designated chord becomes vertical. In
+the two metric coordinates and their geometric mean, the 21 chord
+directions must obey the triangle orders and the angle comparisons
+for the chosen diagonals. Moreover at the intermediate metric at
+which a given quadruple is cocircular, the corresponding directed
+angles must agree modulo $\pi$. Applying the necessary inequalities
+below excludes 27 classes directly and two by reflection. This leaves
+a single type up to reflection.
+
+In that type, put the intersection of the lines $25$ and $34$ at
+the origin and normalize the product of the two coordinates on
+each axis to one. The metric that supplies diagonal $24$ must
+favor the horizontal axis relative to the other metric. At the
+same time the winner between $03$ and $16$ reverses. Combining
+these two conditions with the comparisons at $14$ and $26$ forces
+one of two explicit polynomials on the unit four-cube to be
+negative, whereas both are strictly positive. The argument uses
+all seven distinct sites before passing to the infimum. Thus
+every feasible $g$ is strictly above $G$, giving $g_*\ge G$.
+\ifproofdetails
+\input{chapters/05-seven-lower}
+\else
+The angle inequalities and the remaining
+type give the reduction. The exact
+check constructs the orders, checks the positive integer
+combinations and recomputes all Bernstein coefficients.
+\fi
+
+\lead{Two pairs of nearby sites}
+For the upper bound the limiting configuration has five distinct
+locations. Two pairs must be separated in carefully chosen directions
+so that the nine crossings select opposite owners simultaneously.
+The exact family optimum is specified by the unique root $k\in(0,1)$
+of $116k^4-648k^3+360k^2-92k+9=0$. With this root,
+\[
+  (g_\circ+g_\circ^{-1})^2
+    =\frac{-54346k^3+298049k^2-115939k+33741}{2835},
+                   \qquad g_\circ>1.
+\]
+\input{chapters/05-seven-upper}
+
+For comparison, the finite exclusion interval around a positive
+rational $p/q$ on a grid $[-M,M]^2$, $M\ge1$, now follows without
+a separate subdivision argument. If both squared parameters lie
+within $1/(32qM^4)$ of $p/q$, their ratio is at most $33/31$,
+so the seven-site cost is at most five.
+\end{proof}

@@ -1,0 +1,143 @@
+\newsection{fourkeys}{Four projections and irregular spacing}{For a restricted class of rows we can locate the logarithm that the depth argument measures.}
+Consider the parabola $y=t^2$. At time $t$ between $a$ and $b$
+the chord sits above the parabola by
+\[
+                 (a+b)t-ab-t^2=(t-a)(b-t).
+\]
+A depth estimate on points of this arc should work even if the
+times are wildly uneven. Rounding their distances to powers of
+two would introduce a cost depending on the ratio of the largest
+gap to the smallest. Cutting the list by \emph{rank} avoids
+that dependence.
+
+\heading{The class of rows}
+Give each of $N$ labels a site $z_p$ in the plane, four real
+coordinates $Z_j(p)$, a number $B_p>0$ and a nonzero vector
+$e_p$ in the plane. These data are shared. A row of $q$ distinct
+labels may choose its own distinct real times and positive speeds
+$\lambda_j$. Each $Z_j$ must be strictly monotone along that
+row, in either direction, with
+\[
+ \lambda_j|\Delta t|\le|\Delta Z_j|\le C\lambda_j|\Delta t|
+                       \quad(1\le j\le4).
+\]
+For $t_i<t_p<t_l$, the chord $[z_i,z_l]$ must contain a point
+$z_p+E_{ipl}e_p$. All these displacements have the same sign
+at the given position in that row and satisfy
+\[
+ \frac1C\le \frac{|E_{ipl}|}{G_p(t_p-t_i)(t_l-t_p)}\le C,
+       \qquad G_p=B_p\frac{\lambda_1\lambda_2\lambda_3}{\lambda_4}.
+\]
+The constant $C$ is fixed. No bound on a gap ratio occurs here.
+
+Here is a source of exactly four factors. Map a line $P+tv$
+by a linear map plus $\rho(Q_1,Q_2)$, with homogeneous
+quadratics $Q_1,Q_2$ and $\rho\ne0$. Write the derivative of
+the image as $(s,w)$. Then $\Delta=sQ_2(v)-wQ_1(v)$ is constant
+along the line. Assume $|s|\asymp|A_4(v)|>0$ throughout the
+segment and $|\Delta|\asymp|A_1(v)A_2(v)A_3(v)|>0$ for four fixed
+linear forms. With $c=(a+b)/2$ the chord slope is $w(c)/s(c)$.
+Subtract this slope times the first coordinate from the second.
+The resulting quadratic has leading coefficient
+$\rho\Delta/s(c)$. The calculation for the parabola gives the
+signed vertical gap
+\[
+                   \rho\,\frac{\Delta}{s(c)}(t-a)(b-t).
+\]
+The four coordinates are the $A_j$ on the source labels.
+The speeds are $|A_j(v)|$, $B_p=|\rho|$ and $e_p=(0,1)$.
+
+\heading{The quantity with an exact exponent}
+Give the rows nonnegative weights of sum $J>0$ and put
+$B=\sup_z\sum_T\omega_T d_T(z)$. For a sufficiently large fixed
+$C$ let $P_4(R)$ be the supremum of $Jq/(2B)$ in the preceding
+class under $2N/q\le R$. With $L=\log_2(2R)$ and $X=\log_2 L$,
+for large $R$ we have
+\[
+ \frac{R L^4}{X^\beta(\ln X)^{\xi'}}\ \ll\
+ P_4(R)\ \ll\ R L^4 X^4,\qquad
+ \lim_{R\to\infty}\frac{\ln(P_4(R)/R)}{\ln\ln R}=4 .
+\]
+The limit follows by taking logarithms of both bounds. It holds
+even in the quadratic subclass above. For piercing the hulls
+of every half-row the lower bound persists, while the available
+upper bound is $O_C(RL^5X^5)$. One cannot replace this last
+exponent five by four just by reading the limit. Nor does the
+hypothesis on four shared coordinates follow from concavity alone.
+
+\heading{Where four powers come from}
+Split the labels in each of the four coordinate orders by balanced
+ranks to depth $L_*=\ceil{C_2 L}$ or until only one label remains.
+Use the midpoint of the adjacent values at a split. For $p$
+choose one split on its path in each tree, writing $w_j$ for
+the distance of its coordinate from that split. Ignore zero
+differences. List both points
+\[
+          z_p\ \pm C^2 B_p\frac{w_1 w_2 w_3}{w_4}e_p .
+\]
+There are $O(N L^4)$ entries, counted with multiplicities. These
+points have all been listed \emph{before} the row chooses its
+times. The four choices of a split explain the exponent four.
+
+The essential rank-cut estimate in the proof record gives, on
+each row, total depth $\gg_C q^2/(\log_2(2L))^4$ over this list
+in the large-$q$ case. Multiplying by the row weights and summing
+gives
+\[
+              Jq^2\ll_C NL^4(\log_2(2L))^4 B .
+\]
+If $q=O_C(L^4)$ use the sites themselves and $Jq\le NB$.
+This proves the upper packing estimate.
+
+\ifproofdetails
+\heading{How the rank estimate enters}
+Take the times $a,b$ at ranks $\ceil{q/4},\floor{3q/4}$. Split
+$[a,b]$ into $\ceil{100 C^6}$ equal parts with boundaries assigned
+once, and take a most populated part $[u,v]$ with $m\gg_C q$
+entries. For large $q$ the rank trees stop with at most
+$m/L_*^3$ labels in a leaf. Two positions separated by at least
+this many ranks have a common separating cut at their lowest
+common ancestor. In each coordinate $w_j/\lambda_j$ lies between
+the nearer time distance to the two adjacent entries and $C$
+times the farther distance.
+
+The four-list rank estimate gives $\gg m$ positions with $M_p$
+choices and $n_p\ge m/L_*^3$ for which
+$M_p n_p\gg m/(1+\ceil{\log_2 L_*})^4$. With the sign chosen
+for the row, each displacement lies between
+\[
+ C G_p(t_p-t_{p-n_p})(t_{p+n_p}-t_p)
+ \quad\text{and}\quad C^5 G_p(t_p-u)(v-t_p).
+\]
+Here ranks in the subscripts are local to the part. The shortness
+of the part makes the latter no larger than the lower estimate
+for the outer chord at $a,b$. After fewer than $n_p$ deletions
+there still exist an inner and an outer chord bracketing the
+chosen displacement. Their convex hull contains the listed
+point. Hence that entry contributes depth at least $n_p$.
+This proves the claimed depth sum using the rank estimate.
+
+For actual piercing, group the $n_p$ dyadically. A consecutive
+block in a populated group and two outside labels span a hull
+of at most four sites containing $\gg_C q/(\log_2(2L))^5$
+entries of the list. A strong net for these bounded-complexity
+hulls introduces at most one further logarithm. Apply the same
+argument to all half-size subrows, whose times and inequalities
+are inherited.
+\fi
+
+For the other direction take the construction of
+Section~\ref{sec:plane-lower} before the final general-position
+perturbation. In the quadratic projection the three numerator
+factors arise from $(2BC+B^2)Z$ with $B/C=o(1)$ in the source
+notation, and the fourth is the horizontal speed. The comparison
+survives a sufficiently small perturbation of the linear map
+on the finitely many segments. With unit row weights the row
+count is $\gg N$ and the total depth is $O(q)$ pointwise.
+The construction has $2N/q\asymp R$ from below and
+$q\asymp L^4 X^{-\beta}(\ln X)^{-\xi'}$. Thus the packing is
+$\gg N$, as required.
+
+\evidence{fourkeys}{The rank estimates allow arbitrary real gaps.
+The last specialization checks that the lower construction
+actually belongs to the upper-bound class.}

@@ -1,0 +1,106 @@
+\section{One query distribution for every sample}\label{sec:common-query-law}
+
+The space in Theorem~\ref{thm:critical-inverse} is chosen first. Can the queries be chosen first? For a critical sample we shall fix one probability distribution on its actual traces. It will test every subspace, every subset and every fixed sampling fraction. This also gives a sharp frequency estimate on the original input.
+
+Use \eqref{eq:inverse-bands}, writing $a=H/r$, $0<a_-\le a\le a_+<\infty$. Independent omissions at rate $e^{-a-\xi}$ cost $o(N)$ repairs for fixed $\xi>0$. We assume near equality in the resulting bound,
+\begin{equation}\label{eq:full-price}
+                 \tau\ge (1-e^{-a}-o(1))N .
+\end{equation}
+Put $u_F=\mathbf1_F/\sqrt{|F|}$, $\mu_X(F)=|F|/N$ and $\mu_S(F)=|S\cap F|/|S|$ for nonempty $S$.
+
+\input{chapters/figure-query-pairs}
+
+\begin{theorem}[A common distribution on short traces]\label{thm:common-query-law}
+Under \eqref{eq:inverse-bands} and \eqref{eq:full-price} there is a law $\nu$ on rows of size $(1+o(1))r$, with
+\[
+ \max_F\nu(F)\le N^{-1}e^{-H+o(H)},\qquad
+ p_i=\mathbb E_\nu\frac{\mathbf1_F(i)}{|F|},\qquad
+                     N\max_i p_i\le1+o(1).
+\]
+For every fixed $L\ge1$, uniformly over positive semidefinite matrices $A$ of trace at most $N$,
+\begin{equation}\label{eq:common-frame}
+ \mathbb E_\nu u_F^\top A u_F\ge D_L(A)-o(1),
+ \qquad D_L(A)=N^{-1}\sum_i\min(A_{ii},L).
+\end{equation}
+For each fixed $0<c<1/2$ and every $S$ of density $0<\lambda=|S|/N\le1-c$ put
+$b^S=\mathbf1_S/\lambda-\mathbf1$ and $s=\max(\lambda,c)$. Then
+\begin{equation}\label{eq:common-subset-price}
+             \mathbb E_\nu (u_F^\top b^S)^2
+                         \ge(1-o(1))(1-s)/s
+\end{equation}
+uniformly, including densities tending to zero.
+\end{theorem}
+
+\begin{proof}
+We use correlated omission probabilities. For a standard Gaussian vector $G$ and fixed vectors $v_i$ in the same space let $q_i=\min(e^{-b},e^{-a_i+\langle G,v_i\rangle})$, with $b>0$. Given $G$, omit labels independently with probabilities $q_i$. Removing the cap in the product and integrating, or using the cap alone, gives
+\begin{equation}\label{eq:gaussian-omission}
+ \tau\le\sum_i(1-\mathbb E q_i)+
+ \sum_F\min\left\{e^{-b|F|},
+     \exp\left(-\sum_{i\in F}a_i+\tfrac12\left\|\sum_{i\in F}v_i\right\|^2\right)\right\}.
+\end{equation}
+The second sum pays for one repair per missed row. The first sum responds to individual variances, the second to cancellation within a row.
+
+\lead{Restricting the rows}
+Fix $\Delta,\sigma,\epsilon,c\in(0,1/2)$ and $L\ge1$. Call a row short if $|F|\le(1+\Delta)r$. Take $K=\floor{N e^{(1-\sigma)H}}$, $b=(1-\zeta)a$ with $0<\zeta<\sigma$ and $(1-\zeta)(1+\Delta)>1$. The cap alone pays $o(N)$ for all longer rows and any fewer than $K$ exceptional short rows. Indeed $Ke^{-br}\le Ne^{-(\sigma-\zeta)H}$, and after the first band the sum in \eqref{eq:inverse-bands} decays geometrically. There are at least $K$ short rows, since otherwise the constant omission rate $e^{-b}$ would contradict \eqref{eq:full-price}.
+
+\lead{Mixing the tests}
+Seek a law on short rows of atom size at most $1/K$ making each of the following payoffs at least $-\epsilon$ in expectation.
+\[
+ u_F^\top A u_F-D_L(A),\qquad
+ (u_F^\top b^S)^2/g_S-1,\qquad
+ 1-N\mathbf1_F(i)/|F|,\qquad g_S=(1-s)/s .
+\]
+If this fails along a subsequence, convex minimax on the compact convex hull of payoff vectors gives a finite mixture with payoff below $-\epsilon$ on all but fewer than $K$ short rows. Otherwise put equal weight on $K$ exceptions.
+
+Let $B$ be the weighted sum of the matrices of the first kind and $s_B$ the corresponding sum of $D_L(A)$, so $D_L(B)\ge s_B$ by concavity. Write $\pi_S$ for the weights of the second kind, of total $\rho$, and $h_i/N$ for those of the third, of total $\bar h$. Put
+\[
+\begin{aligned}
+ m_i&=1-\rho+\sum_S\pi_S\mathbf1_S(i)/\lambda,
+ &U&=\sum_S\pi_S\frac{\lambda}{1-s}\,b^S(b^S)^\top,\\
+ C&=B+U,\qquad s_0=s_B+\rho\le1,
+ &h_F&=|F|^{-1}\sum_{i\in F}h_i .
+\end{aligned}
+\]
+Here $\lambda,s$ belong to the individual summands. The $m_i$ are nonnegative with mean one. On each ordinary short row,
+\begin{equation}\label{eq:mixture-row}
+ u_F^\top C u_F\le s_0-\epsilon+h_F-\bar h,\qquad
+ \left|\sum_{i\in F}(m_i-1)\right|
+                 \le\sqrt{|F|(1+h_F)/c}.
+\end{equation}
+Use $\lambda/(1-s)\le1/g_S$ for the first estimate and Cauchy--Schwarz with $\sum\pi_Sg_S\le1/c$ for the second. Also
+\[
+ \rho\le\operatorname{tr}U/N=\sum_S\pi_S(1-\lambda)/(1-s)\le1/c,
+ \qquad U_{ii}\le(m_i+1)/c .
+\]
+
+\lead{Preventing loss to small samples}
+In \eqref{eq:gaussian-omission} take $v_i=0$ and
+\[
+ a_i=(a+\delta_N)(1+\theta(m_i-1+h_i/\sqrt r)),\qquad 0<\theta<\zeta .
+\]
+Take $\delta_N\downarrow0$ so slowly that $\delta_N r$ dominates $\sqrt r$ and both errors in \eqref{eq:inverse-bands}. Then $a_i\ge b$ and the mean exponent on an ordinary short row is at least $a+\delta_N/2$, since $x-\sqrt{(1+x)/c}$ is bounded below for $x\ge0$. Thus repairs cost $o(N)$. Dropping the $h_i/\sqrt r$ term changes the mean omission rate by $O(1/\sqrt r)$. Consequently
+\[
+ N^{-1}\sum_i f(m_i)\le e^{-a}+o(1)=f(1)+o(1),\qquad
+ f(x)=e^{-(a+\delta_N)(1+\theta(x-1))}.
+\]
+Above its tangent at one, $f$ has excess at least a fixed positive multiple of $\min(|x-1|^2,|x-1|)$ on $x\ge0$, by its curvature on bounded intervals and the negative slope of the tangent for large $x$. Hence $\sum|m_i-1|=o(N)$. The indices $m_i>2$ carry $o(N)$ of the diagonal of $U$. Elsewhere $U_{ii}\le3/c$, so
+\begin{equation}\label{eq:mixture-trace}
+ \operatorname{tr}C/N\le1+1/c,\qquad D_{L+3/c}(C)\ge s_0-o(1).
+\end{equation}
+
+\lead{Recovering the individual variances}
+Take $v_i$ to be $t$ times Gram vectors of $C$ and set
+$a_i=a+t^2(s_0-\epsilon/2+h_i-\bar h)/2$. By \eqref{eq:mixture-row}, each ordinary short row costs at most $\exp(-(a+t^2\epsilon/4)|F|)$ to repair. For every fixed $t>0$ the total repairs are $o(N)$.
+
+Under a uniform label the pairs $(C_{ii},h_i)$ have bounded first moments. Take a weak limit $(X,Y)$ along a subsequence on which $(a,s_0,\bar h)\to(a_0,s',h)$. By truncation and \eqref{eq:mixture-trace}, $s'\le\mathbb E X\le1+1/c$ and $\mathbb E Y\le h$. For a standard normal $Z$ put
+\[
+ Q_t(x,y)=\mathbb E_Z\min\{e^{\zeta a_0},
+     \exp(t\sqrt x Z-t^2(s'-\epsilon/2+y-h)/2)\}.
+\]
+By bounded continuity, \eqref{eq:gaussian-omission} and \eqref{eq:full-price} imply $\mathbb E Q_t(X,Y)\le1$. For fixed $x,y$ the cap changes the expansion at zero by $o(t^2)$ by the Gaussian tail bound. The quotient $(Q_t-1)/t^2$ is bounded below by $-O(1+x+y)$. Indeed apply $\min(e^{\zeta a_0},e^u)\ge1+u-C_0u^2$ to $t\sqrt x Z$ with $C_0$ sufficiently large, then use the Lipschitz bound for the deterministic shift. Fatou's lemma now gives
+\[
+ 0\ge\liminf_{t\downarrow0}\frac{\mathbb E Q_t(X,Y)-1}{t^2}
+ \ge\tfrac12(\mathbb E X-s'+\epsilon/2-\mathbb E Y+h)\ge\epsilon/4 .
+\]
+This contradiction proves simultaneous feasibility. Take a diagonal sequence with $\Delta,\sigma,\epsilon,c$ decreasing to zero and $L$ increasing to infinity.
+\end{proof}

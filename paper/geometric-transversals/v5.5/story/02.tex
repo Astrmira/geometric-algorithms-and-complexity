@@ -1,0 +1,85 @@
+\scene{02}{A ball that keeps touching the floor}
+There is a tempting shortcut from almost equal radii to equal radii.
+Take a sequence of drawings with radii converging to one and pass
+to a limit. Try it on two pins. Put them at $1-\eta$ and $1+\eta$
+on a coordinate axis and draw the open unit ball about the origin.
+Its trace has one member. In the limit the pins coalesce on the
+boundary and the trace vanishes. Even the weaker demand that the
+pins stay distinct would leave us with the problem of preserving
+strict signs at the boundary.
+
+We can remove a variable in a safer way. Put the center of a ball
+at $(s,1)$ above the horizontal axis in the plane and give it
+radius one. A pin $(u,y)$ lies inside exactly when
+\[
+                       (s-u)^2 < 2y-y^2 .
+\]
+We have a sliding interval on the $s$-axis. Its width depends on
+the \emph{pin}. At height $y=1$ the half-width is one. At height
+$y=1/5$ it is $3/5$. Lower the pin towards the axis and the interval
+can be made as short as we please. All the circles remain congruent
+and tangent to the axis.
+\begin{center}
+\begin{tikzpicture}[x=1.8cm,y=1.8cm]
+\foreach \u/\y/\h in {0/1/1,3.6/0.2/0.6}{
+ \begin{scope}[shift={(\u,0)}]
+  \draw[quiet] (-1.37,0)--(1.37,0);
+  \draw[trace,fill=Ice,fill opacity=.55] (0,1) circle [radius=1.8cm];
+  \draw[chosen] (-\h,\y)--(\h,\y);
+  \draw[quiet,dashed] (-\h,\y)--(-\h,0) (\h,\y)--(\h,0);
+  \node[site] at (0,1) {};
+  \node[marked] at (0,\y) {};
+  \node[annot] at (0,-.23) {$y=\y$};
+ \end{scope}}
+\end{tikzpicture}
+\tcaption{Fix the circle and slide the pin, or fix the pin and
+slide the center. The same horizontal difference enters the test.
+The chord endpoints are excluded.}
+\end{center}
+
+\heading{The second coordinate is an angle}
+A ball in space tangent to a line can roll around the line.
+Replace height $y$ by the vector $yw$ in the perpendicular plane
+and put the center at $(s,v)$ with $v,w$ unit vectors. Subtract
+one from the squared distance. The condition becomes
+\[
+                  (s-u)^2+y^2 < 2y\,v\cdot w .
+\]
+The width we just measured now shrinks as the two directions
+separate. Fix $y=1/5$ and $|s-u|=1/2$. The dot product must exceed
+$29/40$. Parallel directions work, perpendicular directions fail.
+One axis can test a horizontal block while a turn through a small
+angle tests a vertical block.
+
+To see how an angle can test \emph{many} blocks, let the first
+binary digit turn a pointer by $1/8$ radians, the next by $1/64$,
+and so on. A zero digit leaves the pointer where it is. After
+digit $i$ the whole unresolved tail can rotate the pointer by
+at most $8^{-i}/7$. A first difference at digit $i$ makes a
+separation of at least $6\cdot8^{-i}/7$. A single comparison
+distinguishes the two cases. The proof replaces the turns with
+rational points of the unit circle. The gap between the two
+bounds is large enough to allow that replacement.
+
+\heading{Which freedom did we spend?}
+There is still only one point for each paper rectangle. It must
+pass both block tests, for all cells at once. We give a high,
+narrow block a different offset from a low, wide block. In
+Section~\ref{U3} the decisive quantity, with $v_t,v_w$ the two
+directions, takes the form
+\[
+             v_t\cdot v_w-(m-x)^2-\frac{\theta^2}{4R^2}.
+\]
+Here $R$ is a construction radius before rescaling, $x$ is the
+normalized horizontal displacement, and $m$ is an offset. The
+first term reads the angle. The middle term sets a threshold
+that flatly rejects a distant horizontal block. We can make the
+last term small for the entire table and then rescale to radius
+one. The price is in the placement of the sites. If we keep the
+parabolic cylinder used in Chapter~\ref{ch:grid} as well, the
+number of permitted radii matters again.
+
+\door{Theorem A below fixes the radius. The next issue is the opposite
+inequality. How can one estimate a cost without knowing how the points
+were placed?}{ch:shallow}{Counting the traces that are easy to miss}
+\deepstart{02}{Unit balls and translates of curved bodies}

@@ -1,0 +1,151 @@
+\newsection{cliques}{How many labels can a matching keep apart?}{A binary choice can double the number of assignments. Drawing all the wires that ask about these choices costs more.}
+
+Use the actual poles of Theorem~\ref{thm:free-pairs}, with free
+placement, arbitrary hidden comparison wires and no direct wire
+between old poles. For the clique every pair of old values must
+sum to at most zero. We can ask for this in two ways. How many
+different positive labels can the hidden signs distinguish?
+Can we draw their tests in the plane?
+
+\vtheorem{Clique capacity} With a budget of $t\ge1$ paid pairs
+the largest possible number of old labels is $2t$.
+
+\begin{proof}
+Keep only productive paths as in Theorem~\ref{thm:free-pairs}.
+At each pair choose one negative pole. A hidden wire needs at
+least one negative end. Call the set of these sign assignments
+$\mathcal B$. A label $i$ requires all poles touching it to be
+negative. Write $W_i\subseteq\mathcal B$ for the assignments
+satisfying its requirements.
+
+\lead{Why signs suffice for real values}
+The hidden constraints are clauses on two literals. In a
+satisfiable such system a list of single signs is feasible
+if every one or two of them are feasible. For instance, take
+a shortest failing list of length at least three. Satisfy the
+list with one entry dropped in each of three different ways.
+The coordinatewise majority satisfies the list and every
+two-literal clause, a contradiction. The productive paths
+exclude a hidden sign implying its opposite. Otherwise its old
+prefix and the reversed complementary prefix give an old
+self-reach. The implication criterion thus gives a satisfiable
+system with each single sign feasible.
+
+The sets $W_i$ must be nonempty by the one-positive test and
+the implication criterion. They must be disjoint, since
+two old labels could otherwise have value $a>0$, all other
+old values $-a$ and the hidden values the indicated signs
+times $a$. Conversely, disjoint nonempty sets suffice. With
+one positive value $a$ use its sign assignment at magnitude
+$a$. With no positive values take all hidden values zero.
+To see that no invalid vector slips through, two disjoint
+words have incompatible requirements at some poles $p,q$.
+Following the implication through alternating matching and
+comparison edges gives
+\[
+     y_i\le -\operatorname{val}(p)
+          \le\operatorname{val}(q)\le -y_j .
+\]
+Thus the sign test describes the full projection.
+
+\lead{Distinguishing the labels}
+For one pair attach two old leaves at opposite ends. For
+$t\ge2$ arrange $t-1$ pairs on a horizontal path
+\[
+ a_1,b_1,a_2,b_2,\ldots,a_{t-1},b_{t-1}
+\]
+with comparison edges $b_i a_{i+1}$. Writing $s_i=1$ for
+negative $a_i$ gives $s_1\le\cdots\le s_{t-1}$. There are
+$t$ words. Name one by its switch, using the negatives
+$b_i,a_{i+1}$, or by $a_1$ or $b_{t-1}$ at the two extremes.
+Duplicate each test above and below the path and require one
+of the two poles $p,q$ of the last pair on each respective
+side. Fan from $p$ above and from $q$ below, routing the
+matching edge $pq$ around the left end. Each test specifies
+a different single assignment. This gives $2t$ labels.
+
+\lead{Counting a corner every time we pass it}
+Suppose a counterexample uses the fewest pairs. Delete any
+redundant requirement on an old vertex. A word with no
+requirements would occupy the entire set of assignments.
+If one word specifies just one sign, all other words occupy
+the opposite fibre. Fix that sign and all signs it forces,
+delete those pairs and the one old word, and discard satisfied
+clauses. The other words remain nonempty and disjoint.
+This contradicts minimality, using also the elementary bounds
+one and two for budgets zero and one. Every remaining old
+vertex has degree at least two.
+
+Temporarily keep just the contacts and the matching in the
+given drawing. Follow the face boundaries of each connected
+component separately. We count successive occurrences even
+when a walk visits one edge twice. At a hidden pole a turn
+between two contacts is called ordinary. Any other turn
+uses a matching edge. We claim that at each old vertex of
+degree $d$ at most $d-2$ of its corners have ordinary turns
+at both adjacent poles.
+
+\lead{A local obstruction}
+Consider consecutive occurrences $A,b,O,c,B$ with both turns
+at $b,c$ ordinary. The word of $A$ requires $b$ and that
+of $B$ requires $c$, where a requirement always asks for
+the negative sign. Either the word of $A$ is compatible with
+$c$, or that of $B$ is compatible with $b$.
+
+Suppose both compatibilities fail. The labels $A,O,B$ are
+then distinct. Pair consistency gives a route of conflicting
+signs from $c$ to a requirement of $A$ and another from $b$
+to one of $B$. Use simple implication paths and append their
+final contacts. Each path starts through its matching edge.
+At a paid coordinate on a conflict path the two endpoint
+requirements force opposite signs, by following a prefix or
+the complementary reverse of a suffix. A sign compatible with
+both endpoints therefore cannot use that coordinate. This
+excludes $b$ from the first path and $c$ from the second.
+The paths cannot share a coordinate either, since $c$ is
+compatible with both requirements at the ends of the second
+path.
+
+The first path closes $A,b,O,c$ into a simple Jordan curve.
+At $b$ the matching edge leaves on the side away from the
+chosen face sector. At $c$ the contact to $B$ occurs before
+the matching edge when turning from $cO$ into that sector.
+Thus $B$ lies on the face side. The second path would have to
+cross the curve. This reasoning uses just the two specified
+turns. The rest of the facial walk may repeat vertices.
+For $d=2$ the compatibility just proved would make another
+word meet the word of $O$. This proves the claim in that case.
+
+\ifproofdetails
+\input{results/star}
+\else
+For $d\ge3$ choose at each such corner the compatible
+neighbor, joining it to $O$ close to the two contacts.
+Irredundancy prevents conflict paths from other contacts
+of $O$ from crossing this arc. If $d-1$ corners could be
+chosen, take a consecutive block, restricting to the inside
+of a shortest repetition if a chosen neighbor occurs twice.
+The contacts and distinct neighbors now alternate around
+a star. A shortest conflicting pair in this order forces
+a second pair with alternating ends. Their paths must be
+disjoint by the same sign argument, which is impossible.
+The expanded proof treats the repeated neighbors and the
+local arcs explicitly.
+\fi
+
+Finally at least two corner occurrences per old vertex
+abut a matching edge. Assign each such occurrence to an
+adjacent end of a directed traversal of a matching edge.
+Every edge has two traversals with two ends each. An end
+has room for at most one such occurrence, even if the edge
+is immediately traversed back. Thus $2n\le4t$.
+\end{proof}
+
+Fixing the cyclic order of the old labels on a disk imposes
+another constraint. The fan construction uses free placement.
+For general demand graphs the quadratic worst case in
+Theorem~\ref{thm:free-pairs} still applies.
+
+\evidence{cliques}{The drawings for small budgets check the
+construction. The bound for every budget uses the local
+separation and the count of matching ends.}

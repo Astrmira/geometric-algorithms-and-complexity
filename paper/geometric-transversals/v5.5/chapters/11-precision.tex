@@ -1,0 +1,174 @@
+A precision bound on one axis already controls the cost of hitting every heavy trace. Define the spread of a finite list as its diameter divided by its least positive gap, with spread one for a constant list. Bit length bounds the numerator and denominator separately.
+
+\begin{theorem}[Precision at one threshold]\label{thm:bits}\label{thm:one-projection}
+Let planar queries be $q(x)<p(y)$ for independent real polynomials of degrees at most $d$, where $d$ is fixed. Let $S$ be the spread of the $x$ coordinates of $N$ sites and $H=1+\ceil{\log_2 S}$. For real $R\ge2$ a strong $1/R$-net of size
+\[
+                     O_d\bigl(\min\{N,R[1+\ln\min(R,H)]\}\bigr)
+\]
+suffices, with no condition on $y$. Either projection may be used. The upper bound allows repeated positions and either boundary convention.
+
+For $d\ge2$ this order is sharp under a prescribed spread budget on one axis, already for axis-parallel ellipses. The ball problem on $(x,y,y^2/2)$ has the same sharp order for a restriction on either $x$ or $y$ (here $d=4$). Under a rational bit budget $B\ge1$ on that one coordinate the sharp order in each case is
+\[
+                         \Theta_d\bigl(\min\{N,R[1+\ln\min(R,B)]\}\bigr).
+\]
+For ellipses and the stated ball problem the same bit estimate holds when bounding the query parameters alone or every data and query parameter. In these versions the upper bound holds for $B\ge1$ and the matching construction for $B\ge C\log_2(2N)$. Query parameters are centers and semiaxes for ellipses, centers and squared radii for balls.
+\end{theorem}
+
+\section{Ordered packing}
+Let positive integral weights on at most $2^p$ ordered positions have sum $W$. A trace $C_i$ has a marked subset $B_i\subseteq C_i$ of weight at least $4^s l$, with $l>0$ and $s\ge1$. Suppose different full traces meet in weight less than $l$ and no two traces have an alternation of length $s$ between $B_i\setminus C_j$ and $B_j\setminus C_i$. Then there are at most $4\cdot2^s(p+1)^sW/l$ traces.
+
+Indeed, in a recursive interval retain at least $4^s l/4$ marks per member. The original universe for this call still has $4^s l$ marks per member. If $s=1$ or only one position remains, two members would violate the private-mark or intersection condition. Group separately members with at least $l$ marks to the left outside the interval, and then similarly to the right. Either member supplies an extra private term there against the other, so one may decrease $s$ by one and restart with this interval as universe. Every other member has at least $4^s l-2l\ge4^s l/2$ marks inside. Assign it to a half by position count retaining at least $4^s l/4$ marks and keep the same universe. The two halves have additive weights. The coefficient $c(s,p)=4\cdot2^s(p+1)^s$ satisfies $2c(s-1,p)+c(s,p-1)\le c(s,p)$ for $s\ge2$, $p\ge1$. This proves the bound. Using the full competitor throughout prevents discarding a mark from creating a new private term.
+
+\section{Slicing with a single bounded coordinate}\label{sec:one-projection}
+On $2z=y^2$, eliminating $z$ gives $(x-a)^2<p(y)$ with
+\[
+ p(y)=-y^4/4+(c_z-1)y^2+2c_y y+R_b^2-c_y^2-c_z^2
+\]
+for a ball of radius $R_b$. For an ellipse use a concave quadratic.
+\input{chapters/11-projection}
+
+\lead{Precision of the queries}
+For $B$-bit tests retain one query per realized trace. Write their powers as $(x-a_i)^2-p_i(y)$. On the site side, replace rows by representatives of equal membership. Subdivide heights at roots of $p_i$ and of
+\[
+ (p_i+p_j-(a_i-a_j)^2)^2-4p_ip_j.
+\]
+Merge coincident boundary components first. On each open subinterval all horizontal endpoints have fixed existence and order. Keep the cut heights and a short dyadic representative in each gap, and do the same for horizontal sections. The algebraic coordinates have bounded degree and height $2^{O(B+1)}$ by clearing denominators and taking resultants. Distinct values differ by at least $2^{-O(B+1)}$, by the constant-degree root separation bound applied to their product polynomial after removing repeated factors. This replacement gives at most $2^{O(B+1)}$ different positions and $O(B+1)$ dyadic distance scales per axis. Equal sites can carry their multiplicities.
+The one-projection estimate therefore applies. To match the bound with both sides restricted, use the same grid and control all translations and perturbations simultaneously.
+
+Let $r=\min(N,R)$, take the largest power $D$ of two below or equal to $\min(r/4,(B/C_1)^{1/3})$, and $q=\floor{r/(4D)}$. For bounded parameters use separated clusters. Otherwise use $q$ copies of the table of Chapter~\ref{ch:grid}, each with $(3+\log_2D)D/4$ labels. Separate ellipse copies by horizontal translations $3j$. For balls translate by $j/(4q)$ along the common axis and choose the lift scale $2^{-16D^3-4\ceil{\log_2(2N)}}$ with radius-window parameter $1/4$. Between copies the horizontal separation exceeds $1/(8q)$ while the vertical coordinate is at most $2^{-10D^3}(2N)^{-4}$. The horizontal square excludes every cross-copy incidence. The rational margins are at least $2^{-O(D^3+\log N)}$. Delete labels or distribute distinct close horizontal copies as in Section~\ref{S12}. The $qD/2$ avoiding paths partition all unused labels, so their average forces $\Omega(\min(N,r(1+\ln D)))$ selections. Every parameter still uses $O(D^3+\log N)$ bits. This proves the estimate.
+In particular, for $N=\Theta(R\ln R)$ and a sufficiently large logarithmic bit budget the order is $R\ln\ln R$. This restriction concerns the two-coordinate representation. General spatial samples have an extra coordinate.
+
+In the common-tangent cylinder family of Chapter~\ref{ch:unit}, a simultaneous restriction to $m$ radii replaces $\min(R,B)$ by $\min(R,B,m)$ by the same copies with $D\le m$.
+
+\lead{Mean precision and nearby distinct values}
+\begin{corollary}\label{cor:mean-projection}
+For each site let $b$ be the smaller of the two rational bit lengths, assigning infinity to irrational coordinates. Under either $\mathbb E b^\alpha\le B^\alpha$ or $\Pr(b>tB)\le t^{-\alpha}$ for $t\ge1$ on the uniform sample, $B\ge1$ and fixed $\alpha>0$, the same sharp bit order holds with constants depending on $d,\alpha$. The shorter axis can vary from site to site.
+\end{corollary}
+\begin{proof}
+The examples satisfy both assumptions. The moment bound implies the tail bound. For $B\le R$ use the layer $b\le B$ and the layers $2^{j-1}B<b\le2^j B$ for $j\ge1$, splitting each by cheaper axis. For a nonempty part $i$ of mass $\mu_i$ put $w_i=1+\ln(2^j B)$, taking $j=0$ on the first layer. Give it threshold $\lambda_i N/R$ with
+\[
+       Z=\sum_i\sqrt{\mu_i w_i},\qquad \lambda_i=\sqrt{\mu_i w_i}/Z .
+\]
+Every heavy query qualifies on some part. Ignore impossible thresholds and apply Theorem~\ref{thm:one-projection} at inverse fraction $\max(2,\mu_i R/\lambda_i)$ elsewhere. Total cost is $O_d(RZ^2)$, and $Z=O_\alpha(\sqrt{1+\ln B})$ by summing $2^{-\alpha(j-1)/2}\sqrt{1+\ln B+j\ln2}$ over $j\ge1$. For $B>R$ use the general VC bound.
+\end{proof}
+
+The same upper estimate holds if each coordinate is charged one plus the ceiling of the binary logarithm of the ratio of its full diameter to the distance from the site to the nearest distinct value, with charge one on a constant projection. A subset of charge at most $L$ on one axis has spread parameter $H\le L$. For either charge, let $\theta$ be the fraction with both costs above $B$. Giving threshold $N/(3R)$ to this tail and the two axis classes bounds the net size by
+\[
+                  O_d(R[1+\ln B+\theta(1+\ln R)]) .
+\]
+Thus cost at least $cR\ln R$ forces a positive fraction of sites with both costs above $R^\delta$ for some $\delta=\delta(c,d)>0$.
+
+For $L\ge1$ count the distinct projected values within the corresponding diameter times $2^{-L}$ of each coordinate, including its own value. If $\theta_K$ is the fraction with both counts above $K\ge1$, the bound becomes
+\[
+             O_d(R[K(1+\ln(1+L))+\theta_K(1+\ln R)]) .
+\]
+Indeed split off the tail, assigning every other site to an axis of count at most $K$. On that axis color the distinct values greedily using $K$ colors, separating those within the indicated distance. Each color has $H\le1+\ceil L$. Give the tail threshold $N/(2R)$ and each of the at most $2K$ colors threshold $N/(4KR)$. Summing proves the estimate. At every fixed $L=A\log_2 R$, $A>0$, a full logarithm therefore forces a positive fraction with $\Omega_{c,d,A}(\ln R/\ln\ln R)$ distinct nearby values on both axes. These need not be the same neighbors.
+
+\section{How close is a small residual?}\label{sec:residual-door}
+Take the equations $F=x^2=0$ and $G=x-y^2=0$. Both together
+say $x=y=0$. Suppose instead that $|F|,|G|\le\delta$.
+Then
+\[
+       |x|\le\sqrt\delta,\qquad
+       |y|\le\sqrt{\sqrt\delta+\delta}.
+\]
+The second loss of a square root is real. Put $x=t^2$
+and $y=t$. The two residuals are $t^4$ and zero. To keep
+the example on the unit sphere in four coordinates, append
+$\sqrt{1-t^2-t^4}$ and zero for small $t$. The distance to
+the simultaneous zero set is at least $|t|$.
+
+Why should this calculation matter to a question about
+hitting sets? If a normalized test separates the original
+points from its boundary by $\gamma$, moving a point by
+less than $\gamma$ preserves its answer. An error of order
+$\gamma^2$ in the equations above still allows displacements
+of order $\sqrt\gamma$. Moving everything onto the zero set
+can lose answers. The cost of hitting the original traces
+can sometimes be bounded without making that move.
+Throughout the argument keep the geometric covering claim
+separate from the claim about the number of marks.
+
+\heading{Why there are fourteen coefficients}
+Write $q=\|p\|^2$. The map
+\[
+ x(p)=\frac{(2p,1-q)}{1+q}
+\]
+takes $\R^3$ to $S^3$ because $4q+(1-q)^2=(1+q)^2$.
+If $c$ and $b$ are the center and radius of a ball, put
+$D=\|c\|^2-b^2$. At $x=(x',x_4)$ the test becomes
+\[
+ \frac{2}{1+q}\bigl(q-2c\cdot p+D\bigr)
+       =1-x_4-2c\cdot x'+D(1+x_4)<0.
+\]
+It is affine. A quadratic in four coordinates has
+$1+4+10=15$ coefficients. On the sphere we can subtract
+any multiple of $\|x\|^2-1$ without changing its values.
+This leaves fourteen independent coefficients. Indeed the
+odd part of a quadratic vanishing on the sphere is zero
+by testing $x$ and $-x$. The remaining quadratic form is
+constant on unit vectors, so its matrix is scalar.
+
+There are three choices ahead. First a single equation may
+constrain the sample. Next we may have two equations with
+fixed coefficients. Finally the equations themselves may
+change with the sample. The last case needs estimates that
+remain valid as their geometry becomes singular.
+\readmore{sec:uniform-pencils}{Go directly to moving equations}
+\readmore{v:sevenmean}{The first-mean question for seven equations}
+
+\input{chapters/11-sections}
+\input{chapters/11-darboux}
+\section{When two equations travel together}\label{sec:equations-together}
+A plane circle lies on infinitely many spheres. Knowing that
+each point is near a sphere is weak information if a different
+sphere is allowed at every point. Two equations valid
+simultaneously on the whole sample are much more useful.
+Every linear combination still has small values after
+allowing for the sizes of its coefficients. We can therefore
+choose a combination with particularly simple geometry.
+The estimates below say what this buys when the two
+equations are fixed.
+
+\input{chapters/11-pencils}
+\input{chapters/11-scroll}
+\section{Keeping the estimates uniform}\label{sec:normalization-door}
+For any fixed $t>0$, the two equations $x=0$ and
+$x+ty=0$ force $y=0$. With residuals at most $\delta$,
+subtraction gives only $|y|\le 2\delta/t$. A constant
+allowed to depend on the equations could conceal the
+whole loss as $t$ tends to zero. We remove this simple
+dependence by choosing an orthonormal basis of equations.
+The next estimates address the remaining dependence on
+where and how the zero sets touch.
+
+\input{chapters/11-uniform}
+\input{chapters/11-circle}
+\input{chapters/11-kernel}
+\input{chapters/11-image}
+\input{chapters/11-flat}
+
+\section{The price of writing down a sample}\label{sec:digits-return}
+Return to the ruler at the start of the chapter. We can now
+ask what a proof that uses many scales must spend. There
+are two distinct ways a short description can fail. The
+prescribed digit addresses may force a large base. Or the
+geometry of a ball isolating one group may leave only a
+very small range of choices for the other groups.
+We start with the address requirement.
+
+\input{chapters/11-digit-base}
+
+\input{chapters/11-profiles}
+\input{chapters/11-concentration}
+\input{chapters/11-contacts}
+\heading{Two units for a gap}
+Write $d=\|x-c\|$. A test of squared distances gives
+$|d^2-r^2|=|d-r|(d+r)$. With $d-r=1/100$ this product
+is $0.0201$ at $r=1$ and $2.0001$ at $r=100$, although
+the point in both cases is the same distance outside the
+ball. The next estimates use the physical distance to
+the boundary, then compare it with a condition on powers.
+
+\input{chapters/11-physical}
+\input{chapters/11-aperture}

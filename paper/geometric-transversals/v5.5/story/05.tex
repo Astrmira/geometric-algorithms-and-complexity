@@ -1,0 +1,107 @@
+\scene{05}{Which diagonal can we buy?}
+Put pins at $(-1,0),(1,0),(0,-1),(0,1)$. Can an open disk pick
+out just the horizontal pair? If its center is $(u,v)$, the
+squared distances to those two pins average $1+u^2+v^2$. The
+same average holds for the vertical pair. If both horizontal
+pins are strictly inside, at least one vertical pin must be
+inside as well. The answer is no.
+
+Allow ellipses of the form
+\[
+                         x^2+\rho y^2<s .
+\]
+At $\rho>1$, choose $1<s<\rho$ to get exactly the horizontal
+pair. At $\rho<1$, choose $\rho<s<1$ to get exactly the vertical
+pair. These choices can be as close to circles as we please.
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1.25cm]
+\foreach \u/\rx/\ry/\z in {0/1.06/1.06/0,3.65/1.24/.83/1,7.3/.83/1.24/2}{
+\begin{scope}[shift={(\u,0)}]
+ \draw[quiet] (-1,0)--(1,0) (0,-1)--(0,1);
+ \draw[trace,fill=Ice,fill opacity=.65] (0,0) ellipse[x radius=\rx,y radius=\ry];
+ \foreach \x/\y in {-1/0,1/0,0/-1,0/1} {\node[site] at (\x,\y) {};}
+ \ifnum\z=1 \draw[chosen] (-1,0)--(1,0); \fi
+ \ifnum\z=2 \draw[chosen] (0,-1)--(0,1); \fi
+\end{scope}}
+\end{tikzpicture}
+\tcaption{The disk on the left includes both pairs. The next two
+choices show why two different shapes, one per request, can do
+more than either shape alone.}
+\end{center}
+
+The four side pairs are easy. To isolate $(1,0),(0,1)$ put
+the center at $(1/2,1/2)$ and use a slightly enlarged ellipse
+through the two pins. Each opposite pin is strictly farther
+away for every $\rho>0$. Reflections handle the other sides.
+Thus for disks at threshold two we can omit an opposite pair
+and no larger set. With the two ellipse shapes every pair
+can be isolated, so we can omit just one. Our four-point
+cost has gone from two to three.
+
+\heading{From a crossing to a numerical constant}
+Draw an edge for every pair that can be isolated. With a free
+center and scale, a heavy ellipse can be shrunk to exactly two
+sites after breaking distance ties. Hence hitting all heavy
+ellipses at threshold two amounts to touching every edge of this
+graph. The complement of a transversal contains no edge.
+For any one ratio the graph is planar. Two ratios can supply
+opposite diagonals at a crossing. Can they do so at \emph{all}
+the crossings of a much larger drawing?
+
+For six sites, any two distinct ratios suffice in a suitable
+drawing. With seven, the quotient of the larger ratio by the
+smaller must exceed a specific algebraic number, about $2.3655$.
+It is the same number one gets by letting two pairs of sites
+approach collision. Section~\ref{v:seven} explains why this
+degenerate picture can govern all configurations of distinct
+sites. It also explains why equality fails. Eight sites need
+a quotient of at least ten. A ninth is impossible.
+
+\heading{From two shapes to an interval}
+Now fix an interval $(l,h)$ with $0<l<h<\infty$, however narrow.
+Drop the four-pin example and allow any finite input. Let $R$
+grow. The order of the worst minimum depends on the objects
+whose purchase the rules permit.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Input & What we buy & Worst minimum up to constant factors\\\midrule
+Points & Marks anywhere & $R$\\
+Ellipses & Input ellipses & $R\ln(2+\alpha(R))$\\
+Points & Marks on input points & $R\alpha(R)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The constants may depend on the interval. In the middle row
+a point covered by at least a $1/R$ fraction of the input
+ellipses asks to stay covered. The order of the three costs
+in the table is an asymptotic comparison over different worst
+inputs. The title-page drawing gave a small example of each
+rule, with the third rule costing the most.
+
+Why might the two strong problems differ? Swapping rows and
+columns of a fixed table is easy. But a heavy column of the
+original table is determined by the number of \emph{rows}
+meeting it. Its weight cannot be read off from the weight
+threshold on the original columns. In the proof below, depth
+is counted on different sides of the incidence relation.
+A long sequence of changes on an envelope can force repeated
+appearances on one side. It has a different effect on the
+number of choices needed on the other.
+
+\heading{How to read the general formula}
+Stretch the horizontal axis so that the extreme ratios become
+reciprocals. If they were $l,h$, multiply both ratios by
+$1/\sqrt{lh}$ to obtain $1/c,c$ with $c=\sqrt{h/l}$. The theorem
+also limits the number $s$ of shapes and the number $t$ of lines
+carrying the centers. For a first reading take $s=t=\infty$ and
+$c>1$ fixed. Then $U=R$ and every term involving only $c$ can
+be absorbed into a constant. This recovers the last two rows
+of the table. At $c=1$ all ellipses can be made disks by one
+stretch, so the factor involving $\alpha$ disappears. Even the
+smallest positive width is a real change in the asymptotic problem.
+
+\door{The full formula follows. For the seven-site proof, begin with
+Theorem~\ref{thm:two-ratio-pairs}. How powerful is the freedom to
+place a mark anywhere?}{ch:weak}{From rectangles to arbitrary convex sets}
+\deepstart{05}{Budgets on shapes and lines of centers}

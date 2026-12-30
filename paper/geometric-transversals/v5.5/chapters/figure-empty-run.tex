@@ -1,0 +1,26 @@
+% 从 5 号簇之后的七个无遗漏簇反推三种尺度允许的起点。
+\plate{fig:empty-run}{%
+\begin{tikzpicture}[x=7.15mm,y=7.9mm,line cap=round,line join=round]
+ \fill[Wash] (5.53,-3.13) rectangle (12.47,.32);
+ \foreach \i in {0,...,14}{
+    \node[font=\small,anchor=south] at (\i,.14) {$\i$};
+    \ifnum\i<6 \fill[Ink] (\i,0) circle[radius=1.6pt];
+    \else\ifnum\i>12 \fill[Ink] (\i,0) circle[radius=1.6pt];
+    \else\draw[Graphite,line width=.58pt,fill=white] (\i,0) circle[radius=1.78pt];\fi\fi}
+ \foreach \k/\t/\minsrc in {1/1/5,2/2/4,3/4/2}{
+    \node[anchor=east,font=\small] at (.75,{-.9*\k}) {$t=\t$};
+    \foreach \i in {2,3,4,5}{
+      \ifnum\i<\minsrc\else
+         \fill[Ochre] (\i,{-.9*\k}) circle[radius=1.98pt];
+      \fi}}
+ \draw[Ochre,thin] (3,-2.7) circle[radius=3.62pt];
+ \draw[Ochre,-{Stealth[length=1.9mm]}] (3.2,-2.49) to[bend left=19] (6.82,-1.02);
+ \draw[Ochre,line width=.84pt] (7,-.65)--(7,-.95)--(10,-.95)--(10,-.65);
+ \node[text=Rubric,font=\small] at (8.5,-1.4) {$7,\ldots,10$};
+ \node[font=\small\itshape] at (9,-2.7) {Seven empty clusters};
+ \node[font=\small] at (14,-1.83) {$1+2+4=7$};
+\end{tikzpicture}}{%
+The empty run $6,\ldots,12$ contains no omitted sites. The red dots
+give all sources whose entire target interval fits there. For example,
+$i=3$ at scale $t=4$ targets $7$ through $10$. The three scales together
+allow seven charges, exactly the length of the run.}

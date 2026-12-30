@@ -1,0 +1,191 @@
+\section{How large can an infinitely ruled surface be?}\label{sec:ruled-degree}
+
+A line in the parameter plane will become a curve of degree $D$ in space.
+Eliminating the parameters will cost a second factor of $D$. These two
+counts explain both the counterexample below and the degree cutoffs for
+the next piercing theorem.
+
+We work over $\mathbb C$ and take degrees of projective closures.
+An irreducible surface is \emph{infinitely ruled} if through each point
+of some dense open subset there pass infinitely many distinct irreducible
+curves of the specified family contained in the surface.
+For two curves through a general point Guth and Zahl give the bound
+$100D^2$~\cite[Proposition~3.5]{GuthZahlSurfaces}.
+For infinitely many, Sharir and Solomon conjectured a linear bound
+in $D$~\cite[pp.~6--7]{SharirSolomonCurves}.
+
+\begin{theorem}[Sharp degree of an infinitely ruled surface]\label{thm:ruled-degree}
+Let $X$ be an irreducible surface of degree $e$ in three-space.
+Fix $s\ge1$ distinct smooth points of $X$. If infinitely many
+irreducible curves on $X$ of degree at most $D$ pass through \emph{all}
+these points, then
+\[
+                          s e\le D^2 .
+\]
+Equality is possible whenever $s$ divides $D$. In particular, for each
+positive integer $D$ the maximum degree of a surface infinitely ruled
+by curves of degree exactly $D$ is $D^2$.
+\end{theorem}
+
+\begin{proof}
+\lead{Where the square comes from}
+Take the smooth affine graph and its parametrization
+\[
+  X_D\colon z=(y-x^D)^D,\qquad
+  \Phi_D(u,v)=(u,u^D+v,v^D).
+\]
+The equation is linear and monic in $z$, so it is irreducible, and its
+total degree is $D^2$. The inverse map reads off $(x,y-x^D)$.
+Each nonvertical line $v=au+b$ gives the curve
+\[
+                     (t,t^D+at+b,(at+b)^D).
+\]
+A general plane cuts it in $D$ points, since substitution gives a
+polynomial of degree $D$ and the first coordinate recovers $t$.
+Through any affine point we may choose $a$ freely and then determine
+$b$. Two distinct affine points lie on at most one of these curves.
+
+\input{chapters/figure-ruled}
+
+For $s\mid D$ replace the last coordinate $v^D$ by $v^{D/s}$.
+The surface now has degree $D^2/s$. Use graphs $v=f(u)$ of degree
+at most $s$. The image coordinates have degree at most $D$. Through
+$s$ prescribed points with distinct first coordinates there are infinitely
+many such graphs, by interpolation.
+
+\lead{Why the square suffices}
+Choose an affine chart containing the $s$ points. A polynomial of degree
+at most $h$ on $X$ is determined by its Taylor terms of degree below
+$k=\floor{Dh/s}+1$ in two local coordinates at each of the points.
+Indeed, if those terms vanish, the polynomial restricts to zero on
+every curve in the hypothesis. On the normalization of such a curve
+$C$ its homogenization would otherwise have a zero divisor of degree
+$h\deg C\le hD$. Each prescribed point contributes at least $k$,
+since the local maximal ideal pulls back into the maximal ideal at
+each point above it. But $sk>hD$. This argument allows $C$ to be
+singular. Infinitely many distinct curves are dense in an irreducible
+surface, which proves the assertion.
+
+Count coefficients on the surface by subtracting multiples of its
+defining equation. The local data give
+\[
+ \underbrace{\binom{h+3}{3}-\binom{h-e+3}{3}}_{(e/2)h^2+O_e(h)}
+ \ \le\ s\binom{k+1}{2}
+ \ =\ \frac{D^2}{2s}h^2+O_{D,s}(h).
+\]
+The second binomial is zero when $h<e$. Let $h$ tend to infinity.
+For the ruling question take $s=1$ at a smooth point in the ruling
+locus. A cone over a plane curve of arbitrarily high degree shows why
+a singular vertex alone would give no bound.
+\end{proof}
+
+\lead{A finite list above the cutoff}
+When $e>D^2/s$, all curves as above through the prescribed points have
+total degree at most $16s(D+1)^4 e$. To see this, set
+$h=16s(D+1)^4$ and $b=\floor{D^2/s}+1\le e$.
+The dimension on the left is at least
+$\sum_{i=0}^{b-1}\binom{h-i+2}{2}\ge b(h-b)^2/2$.
+After division by $h^2/2$ this is at least
+$b-2b^2/h\ge D^2/s+7/(8s)$, while the local data cost at most
+$D^2/s+4D/h+4s/h^2<D^2/s+1/(2s)$.
+A nonzero restriction with all the indicated Taylor terms zero now
+cuts $X$ properly and contains every such curve. B\'ezout gives the
+claim. Thus $D^2$ controls a single smooth point, and $D^2/2$ controls
+a pair, even in special position.
+
+\subsection{Above half the maximum, the curves come from lines}
+
+The example suggests an inverse question. Must some change of
+coordinates turn the curves back into lines? We now need infinitely
+many curves through a \emph{general} point, since a single point
+need not give a moving family of dimension two.
+
+\begin{theorem}[A plane model above half the maximum]\label{thm:ruled-model}
+Let $X\subset\mathbb P^3$ be an irreducible complex projective surface
+of degree $e>D^2/2$, infinitely ruled by curves of degree at most $D$.
+There is a birational parametrization $\mathbb P^2\dashrightarrow X$
+by forms of degree $d\le D$. A general line maps to a general member
+of a two-dimensional family of ruling curves. At $e=D^2$ the map is
+the normalization, given by forms of degree $D$ without base points.
+\end{theorem}
+
+\begin{proof}
+Bounded-degree integral curves occur in finitely many constructible
+families in the corresponding Chow varieties. Incidence with a point
+adds one dimension, so a family of dimension at most one gives only
+finitely many curves through a general point. Choose an irreducible
+family of dimension $h\ge2$ and general degree $d\le D$.
+
+On a smooth projective resolution $\pi:S\to X$ write $H$ for the
+hyperplane pullback and $C$ for the strict transform of a general
+member. Shrinking the parameter space gives a flat family of integral
+strict transforms, by taking the closure over the generic point and
+using generic flatness. Its dimension is still $h$, since the dense
+trace where $\pi$ is an isomorphism recovers the original curve.
+The Hilbert scheme tangent space formula~\cite[Theorem~10.2]{StrommeHilb}
+and the Hodge index theorem~\cite{BeauvilleSurfaces} give
+\[
+ h\le h^0(C,\mathcal O_C(C))\le C^2+1,
+ \qquad e C^2=H^2 C^2\le (H\cdot C)^2=d^2.
+\]
+For the middle bound pull the sections back to the normalization
+and impose successive zeros there. Hence $1\le h-1\le C^2<2$.
+The integer $C^2$ must be one and $h=2$.
+
+Two independent sections of degree one on the normalization give
+an isomorphism to $\mathbb P^1$. Both sections descend and have no
+common zero, so the isomorphism factors through $C$. This makes $C$
+itself a smooth rational curve. A holomorphic one-form on $S$
+restricts to zero in $\Omega^1_S|_C$, since the outer terms in
+the conormal sequence have degrees $-1$ and $-2$. The curves sweep
+a dense set. Thus $H^1(S,\mathcal O_S)=0$ by Hodge symmetry.
+Now the restriction sequence
+\[
+ 0\longrightarrow\mathcal O_S\longrightarrow\mathcal O_S(C)
+ \longrightarrow\mathcal O_C(C)\longrightarrow0
+\]
+gives three sections on $S$ and a base-point-free system $|C|$.
+The induced map $f:S\to\mathbb P^2$ is birational because $C^2=1$.
+At $C$ the Hilbert tangent space has dimension two. The closed
+two-dimensional system $|C|$ is therefore the unique component
+through this smooth Hilbert point, so the family is dense in it.
+
+Write $\pi\circ f^{-1}$ by forms with no common factor. A general
+line misses their finite base locus and maps birationally to a curve
+of degree $d$, so the forms have degree $d$. If $e=D^2$, then $d=D$.
+Two general hyperplanes pull back to plane curves already meeting in
+$D^2$ points in the isomorphism locus. They share no component,
+since the target line avoids the exceptional images and meets $X$
+only in that locus. B\'ezout leaves no base point. The morphism is
+finite because $\mathcal O_{\mathbb P^2}(D)$ is ample. Its source
+is normal, proving the last assertion.
+\end{proof}
+
+\ifproofdetails
+\lead{An obstruction at equality in the half bound}
+For $D=2a$ with $a\ge3$ take the double plane $w^2=F(x,y,z)$,
+where $w$ has weight $a$ and $F$ is a general form of degree $2a$.
+The branch curve is smooth. The map
+\[
+              [x:y:z:w]\longmapsto[x^a:y^a:z^a:w]
+\]
+is everywhere defined and birational onto its image. Indeed, in
+the chart $z=1$ another preimage would replace $x,y$ by
+$\xi x,\eta y$ for $a$th roots of unity. At a general point this
+forces the polynomial identity $F(\xi x,\eta y,1)=F(x,y,1)$.
+The terms $x^{2a-1}z$ and $x^{2a-1}y$ force $\xi=\eta=1$.
+
+The hyperplane class pulls back from the plane with multiplier $a$,
+so the image has degree $2a^2=D^2/2$. A general line lifts to an
+integral curve with image of degree $2a$. Such curves give an
+infinite ruling. Yet $dx\wedge dy/w$ on $z=1$ is a nonzero regular
+two-form. At a branch point use $dF=2w\,dw$ and a transverse
+coordinate. In the chart $x=1$, the factor at the line at infinity
+is $(z/x)^{a-3}$, and similarly for $y=1$. Thus the double plane
+is nonrational by birational invariance of the geometric genus.
+\fi
+
+The finite bound and the plane model play different roles below.
+The first bounds the number of curves through prescribed smooth
+points. The second explains why a moving two-dimensional family
+above the half threshold can be compared with lines in the plane.

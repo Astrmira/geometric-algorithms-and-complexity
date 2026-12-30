@@ -1,0 +1,205 @@
+\editiontitle{What remains open}{ch:questions}
+The following questions are arranged by what is fixed before
+we choose the marks. Many have a nearby version with a known
+answer. In each case we isolate the change that still matters.
+
+\section*{Convex sets and cuttings}
+Problem~2 of \cite[Section~47.6]{MV17} remains open even in the plane.
+The first unresolved issue is the power of $R$. Is it
+possible to force cost $R^{1+\delta}$ for some fixed
+$\delta>0$ along an unbounded sequence? Here is a formulation
+that asks about the locations of points, without referring to
+optimal nets.
+
+Fix $1<q\le3/2$ and $h=q/(q-1)$. Can one arrange $m^{h+o(1)}$
+strictly concave chains on as many sites, with row lengths and site
+degrees $m^{1+o(1)}$, while keeping the sum of their halfplane depths
+at most $m^{1+o(1)}$ everywhere? A construction along an unbounded
+sequence would give $\limsup\log f_2(R)/\log R\ge q$. Excluding every
+such sequence would put this exponent strictly below $q$
+(Theorem~\ref{thm:depth-exponent}).
+
+Within the four-projection class the depth calculation
+has exponent four in $\ln R$. Can the extra logarithm in
+the upper bound for piercing all half-rows be removed
+(Section~\ref{v:fourkeys})?
+
+Can both marginals in \eqref{eq:permutation-question} be met for
+arbitrary permutations? Proposition~\ref{prop:all-permutations}
+quantifies what this would save. Can the square count alone give
+area $a/R$ in Theorem~\ref{thm:guide-area}? In dimension five can
+one control the extra coefficient in Theorem~\ref{thm:five-spread}
+without a spread hypothesis?
+
+For Problem~7, Theorem~\ref{thm:exact-cutting} settles existence.
+What time suffices to construct a cutting of that size? What changes
+if adjacent cells must meet face to face? The
+\hyperref[sec:contact-cycle-price]{contact calculation} measures a
+related cost in one spatial construction.
+
+\section*{Prescribing the sample}
+For balls in three dimensions, can a bounded list of $N$-point
+samples attain a fixed fraction of the pointwise maximum at every
+threshold? Theorem~\ref{thm:cylinder-menu} uses $O(\ln N/\ln\ln N)$
+samples on one cylinder. In dimension four a single sequence suffices
+(Theorem~\ref{thm:four}). At polynomial bit precision, bounded lists
+fail on the parabolic and circular cylinders
+(Corollary~\ref{cor:precision} and the
+\hyperref[sec:circular-arms]{circular-cylinder bound}).
+
+Even on a single interval $[N^a,N^b]$, $0<a<b<1$, the
+unrestricted ball question is open. Section~\ref{v:window}
+shows that for a positive fraction on such an interval we can
+ask directly for one sequence with rational coordinates and
+allow the fraction to change. A negative answer for a specific
+cylinder would leave this formulation untouched.
+
+For planar axis-parallel ellipses at that precision, determine
+$K_\eta$ on polynomial windows between the known small power of
+$\ln\ln N$ and $O(\ln N)$. Does divergence persist over the reals?
+For dual rectangles Proposition~\ref{prop:rectangle} settles every interval.
+
+In three dimensions the same thresholds must survive thinning and
+a change of statistics (Theorems~\ref{thm:scale-blocks}
+and~\ref{thm:scale-messages}). Can the restrictions from motion,
+parallel paths, digit growth and separated blocks
+(Theorems~\ref{thm:movable-rank}, \ref{thm:column-path},
+\ref{thm:digit-base} and Proposition~\ref{prop:separated-menu})
+be combined without prescribing a surface or block structure?
+
+Even at one threshold, can arbitrarily large rational samples of $n$
+distinct sites in $\R^3$ with $O(\ln n)$ bits require $\Omega(n)$
+hits at some $k=\Theta(\ln n)$? Theorem~\ref{thm:precision-bridge}
+and Corollary~\ref{cor:slow-precision} give an equivalent question
+for independent blocks. Theorem~\ref{thm:product-cost} excludes
+full products. For $K$ blocks with private unit balls the optimal
+squared clearance in Theorem~\ref{thm:private-clearance} is of order
+$1/K$. Can Section~\ref{S28} recover the full logarithm of the spread?
+
+For separated affine tests on $S^3$ the pointwise thresholds for
+two through thirteen moving equations follow from
+Theorems~\ref{thm:uniform-pencils}, \ref{thm:residual-staircase}
+and~\ref{thm:paired-projections}. At seven equations the first-mean endpoint
+$M_1=O(\gamma^{3/2})$ now gives the middle estimate
+(Section~\ref{v:sevenmean}). For ten equations does
+$M_1=O(\gamma)$ suffice for linear cost? For the physical power margin, determine the
+dependence on fixed $V_q^2/\eta$ between the linear and full
+logarithmic regimes of Theorem~\ref{thm:power-margin}.
+
+How quickly does the ball frequency cost divided by the one-radius
+order diverge for a specified sparse infinite list
+(Theorem~\ref{thm:ball-approx})? Can the normalized incidence
+matrices alone replace the tail condition in
+Theorem~\ref{thm:relative-inverse}? The two trace counts in
+Theorem~\ref{thm:relative-nine} must still be distinguished.
+
+At a limiting critical fraction of one half, does a single
+query law still force the sharp mean square error for unrestricted
+real weights (Theorem~\ref{thm:query-signed})? Below one half,
+can the exact examples of Theorem~\ref{thm:signed-threshold}
+be realized in fixed dimension, or with every heavy halfspace?
+
+\section*{Prescribing the shape}
+For a finite list of ellipse ratios, do the spacings characterize
+both strong costs? Theorems~\ref{thm:bucket}, \ref{thm:binary-palette}
+and~\ref{thm:offsets} treat budgets, synchronized gaps and clustering.
+On seven sites
+$g_\circ$ is the exact infimum and equality is excluded.
+For eight, determine $g_8^*$ within
+$[10,39.80147061)$ (Sections~\ref{v:seven} and~\ref{v:eight}).
+For axes $e^{(\lambda+1)s},e^{(\lambda-1)s}$ over all real $s$, determine
+the primal order with no clearance or bit restriction at $|\lambda|<3$, $|\lambda|\ne1$. The dual order
+there is $R\ln R$. Section~\ref{v:shapecost} gives the separate
+classification when a shrunken copy must already be heavy.
+
+Which order-three Davenport--Schinzel sequences occur on envelopes
+of full cubics? The maximum lengths agree through 25 letters
+(Theorem~\ref{thm:cubic-max}). Can full cubics attain
+$133$ on $26$ letters or $139$ on $27$? Each known whole-axis
+lower bound falls short by just one (Section~\ref{v:longwords}).
+Prescribing switch times changes
+the problem (Theorem~\ref{thm:timed}). With constant offsets of
+$N$ cubics, Theorem~\ref{thm:many-pairs} gives at least
+$(3/2-o(1))N$ equal-width pairs of overlapping runs. Is the maximum
+linear? When do rational offsets attain it?
+
+\section*{Counting omitted points}
+In Chapter~\ref{ch:eleven} we asked two questions about
+triples. The $49$ requests in the
+\hyperref[sec:roster46]{seven-symbol table} can coexist on
+one new sample (Section~\ref{v:roster}). Other triples can
+occur as well. For the omission problem these extra triples
+matter. Each one rules out another set that might otherwise
+have been safe to omit.
+
+Is $H(16,3)$ eleven or twelve? Twelve requires at least 68 exact
+pairs (Theorem~\ref{thm:pairs68}) and excludes all configurations
+in Theorem~\ref{thm:local-five}. Section~\ref{sec:insertion15}
+rules out placing a sixteenth site anywhere, even after independent
+perturbations of size $2^{-19}$ per coordinate at the specified
+fifteen-site example. In the different experiment of
+Section~\ref{v:sixteen}, which fixes fourteen sites out of a
+list of sixteen, the only unexcluded deletion is
+$\{4,15\}$. Can this pair be excluded as well? That would
+finish the restricted experiment and still leave the
+unrestricted question.
+
+For the complement
+in Theorem~\ref{thm:omissions}, determine the leading constants at
+fixed thresholds and their transition as $r$ grows. For facets in
+dimension four, is a polynomial saving possible as in
+Theorem~\ref{thm:skinny-grid}? Can one require a complete graph of edges in
+the inscribed construction of Section~\ref{v:manyedges}?
+In dimension five can the transversal fraction approach one
+with no simplex facets at all? The exceptional set in
+Section~\ref{v:fiveblock} may have vanishing fraction while
+still being needed to meet the simplex facets.
+
+\section*{Self-induced covering}
+In the geometric regime of Theorem~\ref{thm:gap-inverse}, can one
+clear every label in a demand and preserve all prescribed global
+statistics with the same witness at cost $1+o(1)$?
+
+Determine the Euclidean three-dimensional source gap in
+$[33/14,4.88]$. At integer optimum three, determine
+$\delta_\downarrow$ for general supports. By
+Section~\ref{v:downward} this is equivalent to finding the
+source gap in that case. The infimum $1/3$ for projections
+on two lines in Section~\ref{v:twolines} is larger than the
+known general upper bound $3/14$ on the depth. A sharp
+configuration must use more of the projection plane.
+
+The same-size perturbation in Section~\ref{v:prices} preserves
+both prices for the specified drawing, with crossings allowed.
+For a plane graph, the exponent of $n$ in the algorithm
+of Section~\ref{v:interior} is independent of the number
+of interior sites. When every edge costs one, how large
+can the ratio between the plane and unrestricted optima be?
+For Euclidean lengths on strictly convex sets what is the
+least constant after the mandatory edges are subtracted
+(Section~\ref{v:lengths})?
+
+What is the best approximation at unit prices in the plane? The growing-dimension
+hardness in Theorem~\ref{thm:directed-dimension} leaves this open.
+
+Theorems~\ref{thm:three-costs} and~\ref{thm:nav-count} transfer a
+vertex-cover budget with known multiplicities. Which geometric
+restrictions on the outputs permit a smaller search while preserving
+every encoded instance? Section~\ref{sec:split-rows} bounds the
+cost of retaining answers to many restrictions. What suffices
+to find one extendible choice?
+
+For the unit-vector model of Section~\ref{v:bipartite}, how
+far can one reduce the size hypothesis when $m>8$?
+For a plane realization by pairs of opposite poles the
+free clique has capacity $2t$ without direct old wires
+(Section~\ref{v:cliques}). Which demand graphs exhibit
+the full quadratic price of Theorem~\ref{thm:free-pairs}
+when more of the embedding is prescribed?
+
+\heading{Return to the triangle}
+The two drawings at the beginning have exactly the same
+incidence table on the pins. The common point appears only
+in the second. In each of the questions above it is worth
+asking which information is similarly absent from the
+table, and whether the answer depends on it.

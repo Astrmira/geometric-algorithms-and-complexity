@@ -1,0 +1,84 @@
+\scene{13}{The four corners on a sphere}
+Take a cube. You want to color as few vertices as possible
+so that every square face has a colored vertex. One vertex
+sees three faces. Two opposite vertices see all six. Even a
+drawing with many edges can therefore admit a cheap transversal
+of its faces.
+
+In dimension $d$ a \emph{facet} is a face of dimension $d-1$.
+We ask for a minimum set of vertices meeting every facet.
+The complement can contain edges and even large lower-dimensional
+faces. It is forbidden to contain \emph{all} the vertices of
+a single facet. This differs from independence in the ordinary
+edge graph. In a simplex of dimension $d\ge2$, for example,
+a set of $d-1$ vertices avoids every whole facet, although
+every two vertices form an edge.
+
+\heading{A sphere becomes a plane}
+There is a way to manufacture facets using the balls we already
+know. Take in $\R^3$ the four points
+\[
+ (0,0,0),\quad (1,0,0),\quad (0,1,0),\quad (0,0,1).
+\]
+Their sphere has center $(1/2,1/2,1/2)$ and squared radius $3/4$.
+Its equation is
+\[
+                  x^2+y^2+z^2=x+y+z .
+\]
+Add $(2,2,2)$. There the left side is 12 and the right side
+is six, so the sphere is empty of other sites in its interior
+and on its boundary. Give each site a fourth coordinate
+$w=x^2+y^2+z^2$. Now $w=x+y+z$ is a plane in four-space.
+The first four lifted sites span a tetrahedron on it and
+the fifth lies strictly above. That tetrahedron is a facet.
+
+What would happen if the fifth site were $(1,1,1)$? Both sides
+would equal three. The four points would still have an empty
+open ball, but the supporting plane would take the fifth point
+along with it. A rule about absence in the interior alone has
+lost the membership of the face.
+
+\heading{Putting all the vertices on a sphere}
+The paraboloid is convenient for the algebra. For an inscribed
+polytope we want a common sphere. Write
+\[
+           X(p)=\left(\frac{2p}{1+\|p\|^2},
+                       \frac{\|p\|^2-1}{1+\|p\|^2}\right).
+\]
+Squaring and adding gives $\|X(p)\|=1$. To express the sign of
+$\|p\|^2-2c\cdot p+d$ in terms of $X=(y,z)$, divide by
+$1+\|p\|^2$ and obtain
+\[
+                (1+z)/2-c\cdot y+d(1-z)/2 .
+\]
+The divisor is positive. Equalities stay equalities and strict
+inequalities keep their direction. This is why a strict empty
+sphere through four affinely independent sites supplies a facet
+of a full-dimensional lifted hull. In general position the
+tetrahedra arising from such spheres are called Delaunay
+tetrahedra.
+
+\heading{How to force almost every vertex}
+Group sites in leaves of a tree. Give every leaf $k$ numbered
+positions. Assign a different pair of positions to each level.
+If two leaves part company at the level assigned $\{a,h\}$,
+require the four sites in those positions in the two leaves to
+lie on a strict empty sphere. The geometric work will be to
+meet all these requirements at once.
+
+Now put yourself in the position of someone trying to omit many
+vertices. If an omitted set includes both $a,h$ at one leaf, it
+cannot include both at a leaf below a different child of the
+same node at that level. Otherwise the omitted set contains a
+whole tetrahedron. Each extra omission in a leaf after its first
+one creates at least one such pair. A wide tree makes the total
+supply of these pairs small compared with the population.
+The proof of Theorem~\ref{thm:tetra} begins with the resulting
+two-line count. Everything after those two lines is about
+building the promised spheres.
+
+\door{The counting argument is at Theorem~\ref{thm:tetra}.
+Section~\ref{v:manyedges} asks for many actual edges as well.
+What happens when every facet must have more vertices than a
+simplex?}{ch:nonsimplex}{Forbidding small faces}
+\deepstart{13}{Supporting faces and the cost of avoiding them}

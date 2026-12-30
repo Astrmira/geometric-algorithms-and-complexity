@@ -1,0 +1,136 @@
+\scene{06}{How many pins must disappear?}
+Put pins at the four corners of a square. Every convex set
+containing three pins contains their triangle. Every such
+triangle contains the center, on one of its diagonals. At
+threshold three a single mark at the center is enough. If
+marks have to be pins, one mark fails on the triangle of the
+other three. Two suffice.
+
+Now try to make the square lose its center. Erasing one pin
+leaves a triangle that still contains it. Erasing two adjacent
+pins leaves a side that misses it. The minimum number of
+erasures is two. For a point at a corner the answer is one.
+For a point outside the square the answer is zero.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \u in {0,4.8,9.6}{
+ \begin{scope}[shift={(\u,0)}]
+ \draw[quiet] (0,0) rectangle (2.6,2.6);
+ \ifdim\u pt=0pt
+ \filldraw[fill=Ice,trace] (0,0) rectangle (2.6,2.6);
+ \draw[quiet,dashed] (0,0)--(2.6,2.6) (0,2.6)--(2.6,0);
+ \node[site] at (2.6,2.6) {};
+ \node[annot] at (1.3,-.35) {four pins};
+ \fi
+ \ifdim\u pt=4.8pt
+ \filldraw[fill=Ice,trace] (0,0)--(0,2.6)--(2.6,0)--cycle;
+ \node[annot] at (1.3,-.35) {one deletion};
+ \fi
+ \ifdim\u pt<9pt
+ \node[site] at (0,2.6) {};
+ \else
+ \draw[trace] (0,0)--(2.6,0);
+ \node[annot] at (1.3,-.35) {two deletions};
+ \fi
+ \node[site] at (0,0) {}; \node[site] at (2.6,0) {};
+ \node[marked] at (1.3,1.3) {};
+ \end{scope}}
+\end{tikzpicture}
+\tcaption{The middle triangle keeps the center because its
+boundary counts. The depth calculation uses closed halfplanes.}
+\end{center}
+
+For a finite list $T$ of pins let $d_T(z)$ be the least number
+of deletions needed to leave a convex hull missing $z$. Here
+and below the hull of the empty list is empty. Sweep a closed
+halfplane around $z$, with its boundary through $z$, and record
+the smallest number of pins it holds. This gives precisely
+$d_T(z)$.
+
+One inequality is immediate. Delete the pins in the halfplane.
+The survivors are strictly on the other side. Conversely, suppose
+some deletions leave a nonempty hull avoiding $z$. Take the
+closest point $y$ of that hull to $z$. Every surviving point
+lies on the $y$ side of the perpendicular bisector of $zy$,
+since otherwise the segment from $y$ towards that point would
+approach $z$. A parallel closed halfplane through $z$ facing
+away from $y$ contains only deleted pins. If the hull was
+empty the same conclusion is immediate. This proves both
+descriptions of depth.
+
+\heading{Why count deletions when we want to count marks?}
+Let each row contain $q$ pins. Suppose our marks hit the hull
+of every $\ceil{q/2}$-subset in each row. Fix one row. For
+each mark delete a smallest set that makes the remaining hull
+miss it. Take the union of these deletion sets. If half the
+row were still present, their hull would miss all the marks,
+which is impossible. Thus for each row $T$ and our set $S$
+of marks,
+\[
+                    \sum_{z\in S}d_T(z)\ \ge\ q/2 .
+\]
+Give row $T$ a weight $\omega_T\ge0$. If the weights sum to
+$J>0$ and the total weighted depth at any one point is at most
+$B$, summing in the two orders gives
+\[
+                Jq/2\ \le\ \sum_{z\in S}\sum_T
+                       \omega_T d_T(z)\ \le\ |S|B .
+\]
+For example, take the four triples of square vertices as rows
+of weight one. A mark at the center has depth one in every
+row. Asking it to hit \emph{every pair hull} in each triple
+would require more than this. The distinction between hitting
+one hull and surviving all half-row deletions is essential.
+It is exactly what lets us charge a deeply buried mark more
+than one near a corner.
+
+\heading{Why rectangles behave differently}
+A finite family of pairwise intersecting axis-parallel rectangles
+has a common point. Look along each coordinate. The largest
+left endpoint of the projected intervals cannot exceed the
+smallest right endpoint. The two one-dimensional choices combine
+into the desired point. For open intervals the corresponding
+inequality is strict. Three sides of a triangle already show
+why this argument fails for general convex sets.
+
+The rectangle proof goes beyond pairwise intersection. A
+fractional piercing assigns point masses so each rectangle
+receives at least one unit. If we multiply the input probability
+measure by $R$, each heavy rectangle receives one unit.
+Rounding a fractional piercing of mass $R$ at cost at most
+$74R$ therefore proves a linear weak-net bound. The rounding
+is where the work lies. A sequence of disjoint rectangles
+containing equal point masses gives the opposite order.
+
+\heading{The question still open in the plane}
+Write $f_2(R)$ for the worst weak cost when all planar convex
+sets are allowed. The input has ordinary distinct sites.
+A range can always be reduced to the hull of the sites it
+contains. Suppressing the smaller logarithmic factors
+in Theorem~\ref{thm:weak-plane} gives
+\[
+  R(\ln R)^{4-o(1)}\ \ll\ f_2(R)\
+         \ll\ \frac{R^{3/2}}{\sqrt{\ln R}} .
+\]
+The lower construction uses rows that point in many directions
+while keeping $B$ small. The upper proof has to work for every
+sample. The leading powers of $R$ are still one and three halves.
+In particular four powers of a logarithm do not give a fixed
+positive increase in the power of $R$.
+
+There is a useful way to decide what a new construction would
+have to achieve. Suppose $m^3$ rows on $m^3$ sites have length
+$m$ and total depth at most a constant times $m$ everywhere.
+The deletion argument would demand order $m^3$ marks at
+$R=2m^2$, the scale $R^{3/2}$. The logarithmic saving in the
+upper bound already rules out this literal example for large
+$m$. Allow factors $m^{o(1)}$ in all four counts and the question
+becomes subtle. Theorem~\ref{thm:depth-exponent} also proves the
+converse at the level of powers. Near-extremal behavior would
+force rows of this kind, even with a strict concavity condition.
+
+\door{For convex sets turn to Section~\ref{sec:weak-convex}.
+For a model in which the logarithmic exponent can be determined,
+see Section~\ref{v:fourkeys}. What if the sample is so small that
+one more mark changes the answer?}{ch:eleven}{The eleventh point}
+\deepstart{06}{Fractional piercing and a rounding argument for rectangles}

@@ -1,0 +1,178 @@
+\newsection{clocks}{Can a set of clocks tell the same story?}{Observing the winner at noon says nothing about the exact time of the previous switch.}
+There are three distinct data sets here. We may know the successive
+winners on the whole line. We may know in addition the exact
+switch times. Or we may specify only the winners at the ticks of
+a clock and allow arbitrary activity between ticks. This last
+version has a short obstruction that can be verified without
+isolating any roots.
+
+Write the word of observed winners with unequal neighbors. We
+use maxima in this section, so a recorded $X$ at time $t$
+requires $f_X(t)>f_Y(t)$ for every other letter $Y$. Negation
+converts everything back to minima. The degree is at most three.
+
+\vtheorem{Equally spaced observations}
+Every order-three word using at most five letters admits strict
+winners on a grid of consecutive integers. With six letters the
+order-three word
+\[
+                   \mathtt{ABCADACEBFBFECDE}
+\]
+fails on $0,1,\ldots,15$. Thus the least possible alphabet size
+of a failure on a uniform grid is six. The positive assertion is
+computer-assisted.
+
+\begin{proof}
+First consider a way to rule out a proposed schedule. A comparison
+$XY$ at $t$ contributes $f_X(t)-f_Y(t)>0$. Give it a positive
+weight $w$. In a ledger for $X$ add $w(1,t,t^2,t^3)$ and in the
+ledger for $Y$ subtract the same vector. If every ledger balances,
+the weighted sum is zero for \emph{every} choice of the polynomial
+coefficients. This contradicts strict positivity.
+
+Use the right half of the table for the six-letter word. The first
+letter of each comparison is the required winner at the printed
+time. Checking all fifteen pairs of letters in the word gives at
+most four runs in each projection. The comparisons themselves
+use only thirteen ticks. In particular the absence of $F$ in
+the ledgers is deliberate. Its appearances in the word create
+the spacing of the other observations.
+
+\begin{center}\small
+\begin{tabular}{@{}rcr@{\hspace{2.5em}}rcr@{}}
+\toprule
+\multicolumn{3}{c}{Five letters, irregular ticks}&\multicolumn{3}{c}{Six letters, uniform ticks}\\
+$t$&$XY$&$w$&$t$&$XY$&$w$\\\midrule
+0&AB&837312&0&AB&22208780\\
+1&BA&1122345&1&BA&32906280\\
+1&BC&22880&2&CA&90462680\\
+2&CA&2269680&3&AC&147500920\\
+3&AC&3222912&3&AD&99237000\\
+3&AD&736533&4&DA&201506580\\
+5&DA&1808247&5&AD&55928840\\
+7&AD&403515&6&CB&23200100\\
+8&CB&981936&6&CD&56011725\\
+8&CD&967792&7&EB&24667896\\
+9&EB&1253595&8&BE&41769090\\
+10&BE&2355472&12&EB&4598594\\
+13&EB&427854&12&EC&75917380\\
+13&EC&3185056&13&CE&55098120\\
+14&CE&2211440&14&DC&1354325\\
+15&DE&678888&14&DE&36311220\\
+17&ED&379295&15&ED&27994560\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance the constant entry at $A$ on the right reads
+\[
+ \begin{aligned}
+  &22208780+147500920+99237000+55928840\\
+  &\qquad{}-32906280-90462680-201506580=0 .
+ \end{aligned}
+\]
+For the next entry multiply each summand by its time, then by time
+again for each successive entry. In both halves, separately,
+the four sums at each letter are zero. This proves the failure.
+
+For the other direction name letters in order of first appearance.
+Following a prefix, append a new letter if the budget permits, or
+an old letter distinct from the last one. For a repeated letter
+$x$ exactly the projections onto $\{x,y\}$ with $y$ more recent
+than $x$ acquire another run. Reject a fifth run. This lists each
+canonical word exactly once by induction on prefix length. It
+terminates since each step after the first adds at least one run
+to a pair projection and all such counts are bounded.
+The nontrivial positive lists have the following sizes.
+\[
+ \begin{array}{c|rrrr}
+ \text{used letters}&2&3&4&5\\ \hline
+ \text{canonical words}&3&27&525&17\,421
+ \end{array}
+\]
+The accompanying integer certificate gives four coefficients for
+each letter other than the first, whose polynomial is zero by
+subtraction. For a word of length $m$, evaluate at $1-m,3-m,\ldots,m-1$
+and compare every recorded winner with all its competitors.
+The checker generates the words independently, reads one coefficient
+list per word and verifies every difference is strictly positive.
+An affine change of variable gives any uniform increasing grid.
+One letter is immediate.
+\end{proof}
+
+\heading{Why five can already fail on another clock}
+Take $\mathtt{ABCADACEBECDE}$. At times
+\[
+             0,1,2,3,5,7,8,9,10,13,14,15,17
+\]
+the left half of the table proves impossibility. In contrast, on
+$-6,-5,\ldots,6$ the rows below work. The four entries are the
+coefficients of $1,t,t^2,t^3$, in that order.
+\[
+\begin{array}{c|rrrr}
+ A&0&0&0&0\\
+ B&768&1528&485&42\\
+ C&775&1234&517&64\\
+ D&471&898&506&87\\
+ E&408&2289&0&133
+\end{array}
+\]
+For example at zero the seventh letter is $C$, which wins by
+seven over $B$. Varying times can matter even when every
+prescribed observation has positive slack on the original clock.
+The six-letter assertion concerns alphabet size. The length of
+a shortest failing word is a separate optimization.
+
+\evidence{clocks}{The two sums can be checked directly above.
+The finite positive part requires the full coefficient lists.}
+
+\newsection{longwords}{One run still in doubt}{Return now to the whole real line.}
+For $n\le25$ Theorem~\ref{thm:cubic-max} identifies the two
+maxima. Here is the next part of the table, with the two sorts
+of evidence kept apart.
+\[
+ \begin{array}{c|cc}
+ n&\lambda_3(n)&M(n)\\ \hline
+ 25&127&127\\
+ 26&133&132\ \text{or}\ 133\\
+ 27&139&138\ \text{or}\ 139
+ \end{array}
+\]
+The difference between the last two columns is a question about
+simultaneous geometric realization. Checking the projections of
+one long word gives a lower bound for the middle column. It
+supplies no coefficients for the last.
+
+\heading{How the finite exclusion is reduced}
+The deletion bound in the proof of Theorem~\ref{thm:cubic-max}
+first leaves $134$ at $n=26$, and once that is excluded leaves
+$140$ at $n=27$. In either candidate a single deletion must lose
+at least seven positions. With $m_x$ occurrences of $x$ and $e_x$
+global endpoints labeled $x$, the loss is at most $m_x+2-e_x$.
+Thus $u_x=m_x-5-e_x\ge0$. There are only two units of excess
+$\sum u_x$ at 26 and three at 27. At most $u_x$ internal first
+or last appearances of $x$ can fail to have equal neighbors.
+
+At 27 a second test is especially useful. Removing two letters
+must lose at least $140-127=13$ positions. Denote the single losses
+by $d_x,d_y$ and the joint loss by $d_{xy}$. If $c_{x,y}$ counts
+positions $yxy$ and $g_{xy}$ counts consecutive-occurrence gaps of
+a retained letter whose intervening alphabet is exactly $\{x,y\}$,
+then
+\[
+        d_{xy}=d_x+d_y-c_{x,y}-c_{y,x}+g_{xy}.
+\]
+Indeed every gap between consecutive copies of a surviving letter
+contributes one extra deletion just when its entire interior has
+been removed. The two subtractions remove gaps whose endpoints
+were themselves deleted. This is an exact count even if several
+successive gaps disappear.
+
+The finite searches enumerate canonical prefixes under these
+necessary conditions and the cut bound of Lemma~\ref{lem:word-cut}.
+Neither candidate has a completion. The lower certificates give
+abstract words of lengths 133 and 139. Separate polynomials and
+root intervals verify 132 and 138 geometric runs on the whole
+axis. The last step has to check both infinite tails as well.
+
+\evidence{longwords}{The two exhaustion programs, the abstract
+words and the geometric witnesses are listed separately.}

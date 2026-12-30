@@ -1,0 +1,138 @@
+\newsection{lattice}{A lattice of marks for every rotation}{Here the lattice supplies our marks. The adversary chooses an ellipse and puts its center in the largest hole.}
+
+For a circle of radius $b$ a triangular lattice with nearest
+neighbors at distance $\sqrt3 b$ seems ideal. The center of
+an elementary triangle is then at distance exactly $b$ from
+its three corners. This suffices for closed disks. The
+\emph{open} disk centered there misses the lattice. Even with
+no rotation to consider, a distinction between minimum and
+infimum is unavoidable.
+
+Now fix semiaxes $a\ge b>0$, allow every translation and
+rotation and insist on a single translated planar lattice
+of marks. Its density is the reciprocal of the area of a
+fundamental parallelogram. Put $\kappa=a/b$.
+
+\vtheorem{Optimal density among lattices}
+The infimal density for open ellipses is
+\[
+  ab\,\rho_{\inf}=
+  \begin{cases}
+   (\kappa^2+3)^2/(24\sqrt3\,\kappa),&1\le\kappa\le\sqrt3,\\
+   \sqrt3\,(\kappa+\kappa^{-1})/8,&\kappa\ge\sqrt3.
+  \end{cases}
+\]
+The critical shape is triangular, uniquely up to similarity.
+The critical spacing works for closed ellipses. For open
+ellipses take a slightly smaller spacing. This restriction
+to a single lattice is substantial, especially for thin
+ellipses.
+
+\begin{proof}
+Set $q=(b/a)^2$. Rotate a quadratic form $Q$ of eigenvalues
+$1,q$. The ellipse of a given orientation consists of points
+at $Q$-distance less than $b$ from its center. We must bound
+the farthest a point can be from its nearest lattice site,
+over all orientations. Call this distance $R_Q$ for one
+orientation and denote the Euclidean fundamental area by $d$.
+
+\lead{An empty circle determines the answer}
+Take a basis $e,f$ and write $E=\|e\|_Q^2$, $F=\|f\|_Q^2$,
+$C=\langle e,f\rangle_Q$. We can arrange
+$0\le C\le E/2$ and $E\le F$ by exchanging the vectors,
+subtracting a nearest integral multiple of the shorter
+from the longer and choosing signs. Each necessary subtraction
+strictly decreases the sum of squared lengths, so discreteness
+gives termination.
+
+In fact $0\le C\le\min(E,F)$ suffices. For the metric
+circumcenter $o$ of $0,e,f$ and integers $i,j$,
+\begin{align*}
+ &\|ie+jf-o\|_Q^2-\|o\|_Q^2\\
+ &\quad=(E-C)i(i-1)+(F-C)j(j-1)+C(i+j)(i+j-1)\ge0 .
+\end{align*}
+No lattice point is closer to $o$. Conversely the triangle
+and its reflection in the midpoint of $ef$ tile the plane
+by translation. At any point of the triangle the barycentric
+average of the squared distances to the vertices is the
+squared radius less the squared distance to $o$. Some vertex
+is within that radius. Hence the circumradius equals $R_Q$.
+
+With $x=F-C$, $y=E-C$, $z=C$, the circumradius formula and
+the trace of $Q$ in the original Euclidean axes give
+\begin{align*}
+ 4R_Q^2&=x+y+z-\frac{xyz}{xy+xz+yz},\\
+ d^2(1+q)&=\|e\|^2 x+\|f\|^2 y+\|e-f\|^2 z .
+\end{align*}
+In particular, for Euclidean shortest length $\lambda$,
+$R_Q^2\le d^2(1+q)/(4\lambda^2)$, even when the reduced
+basis changes with the rotation.
+
+\lead{Where the two formulas meet}
+Take the triangular lattice with $\lambda=1$, $d=\sqrt3/2$.
+Put $A=(1+q)/2$, $B=(1-q)/2$. Let the side nearest the
+high-norm axis make angle $\theta\in[0,\pi/6]$ with it.
+Its squared metric length is $A+B\cos2\theta$. The other
+two use angles $\theta\pm\pi/3$. The triangle is nonobtuse
+exactly when $B\cos2\theta\le A/2$. For $q\ge1/3$ this is
+automatic, and multiplying the three squared lengths gives
+\[
+ R_Q^2=\frac{A^3-3AB^2/4+(B^3/4)\cos6\theta}{3q}
+         \le\frac{(1+3q)^2}{48q}.
+\]
+Equality holds at zero. For $q\le1/3$ a rotation gives
+$\cos2\theta=A/(2B)$. The triangle becomes right and its
+squared radius $3(1+q)/16$ attains the general bound above.
+This first right angle accounts for the change at
+$\kappa=\sqrt3$.
+
+\lead{Why a different lattice cannot improve it}
+Take a Euclidean reduced basis triangle. At a vertex write
+$k,l$ for the squared lengths of its two sides and $\alpha$
+for their angle. Their metric inner product divided by
+$\sqrt{kl}$ oscillates about $A\cos\alpha$ with amplitude
+$B$. Suppose $\alpha\ge\pi/3$ can be made right. At that
+rotation the side squares satisfy
+\[
+     lE+kF=d^2(1+q),\qquad EF=d^2q .
+\]
+Both solutions correspond to actual rotations, since the
+diagonal form in that basis has the prescribed trace and
+determinant in Euclidean coordinates. Take the larger
+$E+F$, which is at least the average over the two solutions.
+Then
+\[
+ \max_Q R_Q^2\ge \frac{d^2(1+q)(k+l)}{8kl}
+                   \ge\frac{\sqrt3\,d(1+q)}8 .
+\]
+Here $kl=d^2/\sin^2\alpha\le4d^2/3$. Equality throughout
+requires equal sides and angle $\pi/3$.
+
+For $q\le1/3$ the reduced basis angle works, since
+$\cos\alpha\le1/2\le B/A$. For $q\ge1/3$ every angle that
+can become right has $\alpha\ge\pi/3$, and the bound divided
+by $d$ exceeds or equals the triangular value by
+$(3q-1)/(24\sqrt3\,q)$. It remains to consider a triangle
+that stays acute in every orientation.
+
+Use a longest side as horizontal base, of length $L$, and
+write the third vertex as $L(\xi,\eta)$ from its left end.
+Then $d=L^2\eta$, $0<\eta\le\sqrt3/2$ and
+$u=\xi(1-\xi)\in[0,1/4]$. Align the high-norm axis with
+the base. The same circumradius formula gives
+\[
+       4R_Q^2/d=q\eta+(1-2u)/\eta+u^2/(q\eta^3).
+\]
+For fixed $\eta$ minimize at $u=\min(q\eta^2,1/4)$.
+In the first branch the expression is $1/\eta$. In the
+second its derivative has the sign of
+$(q\eta^2-3/4)(q\eta^2+1/4)$. Thus the minimum occurs at
+$\eta=\sqrt3/2$, forcing the equilateral triangle. Scaling
+the lattice multiplies $R_Q^2$ and $d$ by the same factor.
+Setting the worst radius equal to $b$ gives the two critical
+densities, with the boundary convention seen for disks.
+\end{proof}
+
+\evidence{lattice}{The critical computation concerns every
+center in the plane. A finite set of possible centers poses
+another optimization problem.}

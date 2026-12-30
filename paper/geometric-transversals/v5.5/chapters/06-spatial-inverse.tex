@@ -1,0 +1,150 @@
+\subsection{When a single low-degree surface carries the cost}
+Return to the piercing problem. The cutoffs $D^2$ and $D^2/2$
+now separate three cases. Above the first, only boundedly many
+curves pass through a smooth point. Between them, a moving family
+with two parameters can be studied on the plane. If the full exponent is
+attained, it must persist on one surface of degree at most $D^2/2$.
+
+\begin{theorem}\label{thm:surface-inverse}
+Give a finite set of distinct points in $\R^3$ a probability
+$\mu$ and fixed images in the plane. On each of finitely many
+distinct irreducible complex curves $C_i$ of degree at most $D$,
+designate a subset $S_i$ of its sites. On this row the point-image
+pairs must satisfy a semialgebraic relation of format at most $A$
+with finite fibers over the curve. Relations may differ across rows.
+Suppose every $s$ distinct sites occur together in at most $L$
+rows, $s\ge2$. One may take $s=D^2+1$ and $L=1$ by B\'ezout.
+
+Let $\lambda$ be the maximum mass on an irreducible surface defined
+over the reals of degree at most $\floor{D^2/2}$, or zero for an
+empty class. For $R\ge2$ the image hulls of subsets of individual
+rows of mass at least $1/R$ have piercing number
+\[
+  \tau\ll_{D,A,s,L}R^{(3s-2)/(2s-1)}
+         +\frac{\sqrt\lambda\,R^{3/2}}{\sqrt{\ln(2R)}} .
+\]
+If each surface in the definition of $\lambda$ contains at most a fixed number of the
+given curves, the second term may be omitted, with constants depending also on this
+number. In that case, if every atom has mass $O(R^{-3/2})$, we have
+$\tau=O_\xi(R^{1+\xi})$ for every fixed $\xi>0$.
+
+Suppose along a sequence $R\to\infty$ we have $\tau\ge R^{3/2-o(1)}$. There is a surface
+as in the definition of $\lambda$, a subset of points on it of mass $M\ge R^{-o(1)}$, and
+rows supported on curves contained in it, with the following properties.
+
+\begin{itemize}
+\item The retained points have individual original mass at most $R^{-3/2+o(1)}$.
+\item At the absolute threshold $1/(4R)$, the hulls from the restricted rows and points
+require at least $R^{3/2-o(1)}$ piercing points.
+\item At least $R^{5/4+1/(4s-4)-o(1)}$ distinct curves support these rows with mass at
+least the new threshold.
+\end{itemize}
+
+Normalizing the retained mass gives parameter $4RM=R^{1+o(1)}$. In particular the exponent
+is preserved. For $s=2$ the number of curves is at least $R^{3/2-o(1)}$.
+\end{theorem}
+\begin{proof}
+Put $\delta=1/(4R)$ and buy the images of all atoms above
+$w\le c\delta$, where $c$ is sufficiently small. Remove the
+$O_D(1)$ singularities from each row, at a mass loss below
+$\delta$. For the singularity count use a generic finite
+birational projection to a plane curve, separating the
+singularities. Over a smooth point the target is normal and
+the finite birational map an isomorphism. In the plane intersect
+with a nonzero partial derivative. Curves distinct from their
+conjugates have at most $D^2$ real points and can be set aside.
+
+We use the weighted curve decomposition at threshold
+$\delta$. The bound on $s$-tuples and the smoothness just
+arranged give disjoint point blocks on irreducible surfaces
+of degree at most $D^2$, with at most one block assigned to
+each row. The assigned surface contains the whole curve.
+Apart from mass below $\delta$ in each row, its sites are
+in its block or in a private list $E_i$ satisfying
+\[
+ \sum_i(\mu(E_i)/\delta)^p
+       \ll R^p+w^{2s-2}R^{3s-2},\qquad 1\le p\le s.
+\]
+The private lists may overlap. A remaining test now has at least
+$\delta$ mass from one of the two parts.
+On each private list of mass $m\ge\delta$ use the
+single-curve estimate at cost
+$O_\xi((m/\delta)^{1+\xi})$, $0<\xi\le1/3$.
+Its applicability follows from bounded format and dimension
+at most one of the image of the relation on that curve.
+For a block of mass $m$ and degree above $D^2/2$, the
+two-parameter surface bound costs
+$O((m/\delta)^{4/3})$. Alternatively its reduction to
+independent algebraic rules on lines with
+atom cap $w/m$ costs
+$O_\xi((m/\delta)^{1+\xi}+w^2m^2/\delta^4)$.
+The reduction discards only boundedly many sites per row,
+absorbed by the choice of $c$. By disjointness the respective
+totals are $O(R^{4/3})$ or $O_\xi(R^{1+\xi}+w^2 R^4)$.
+On lower degree blocks use the single-curve bound if only
+boundedly many curves are present. Otherwise
+Theorem~\ref{thm:weak-plane} applied to the normalized images
+costs $O((Rm)^{3/2}/\sqrt{\ln(2+Rm)})$ for $m\ge\delta$.
+For $m\le R^{-1/3}$ this is $O(mR^{4/3})$. For larger $m$
+it is $O(m\sqrt\lambda\,R^{3/2}/\sqrt{\ln(2R)})$, since
+$m\le\lambda$. Sum using disjointness.
+Set $\beta=(3s-2)/(2s-1)$. Buying the initial $O(1/w)$ points
+at $w=c'R^{-\beta}$ gives the first bound since
+$w^{2s-2}R^{3s-2}\ll R^\beta$ and $\beta\ge4/3$. With the
+stated atom hypothesis no initial purchase is needed and the
+alternative estimate proves the small-atom assertion.
+
+\lead{One block carries the exponent}
+For $\tau\ge R^{3/2-\epsilon_R}$ with $\epsilon_R\downarrow0$ use
+$w=R^{-3/2+2\epsilon_R+1/\sqrt{\ln R}}$. The initial purchases,
+private lists with $\xi=1/4$ and higher degree blocks together cost
+$o(\tau)$. Among remaining positive-mass blocks choose one maximizing
+the actual cost $\tau_B$ per unit mass at threshold $\delta$, using
+only its assigned rows. By disjointness $\tau_B\ge m_B\tau/2$.
+Comparing with $O((Rm_B)^{3/2})$ gives $m_B\ge R^{-o(1)}$ and
+$\tau_B\ge R^{3/2-o(1)}$. Drop rows below threshold.
+
+\lead{How many curves remain}
+On $n$ unweighted sites and $q$ curves the count of designated
+incidences satisfies
+\[
+             I=O\left(n^{s/(2s-1)}q^{(2s-2)/(2s-1)}+n+q\right).      \tag{SI4}\label{eq:SI4}
+\]
+Use the generic projection of Theorem~\ref{thm:curve-net}, counting
+only designated incidences. Pairwise curve intersections suffice for
+$n>q^2$ and counting $s$-tuples suffices for $n^s\le q$. Otherwise
+use plane polynomial partitioning \cite{KMSPartition} at degree
+$t=\ceil{(n^s/q)^{1/(2s-1)}}\le q$.
+\ifproofdetails
+There are $O(t^2)$ cells, each with $n_U=O(n/t^2)$ sites, visited
+by $q_U$ curves with $\sum_U q_U=O_D(qt)$. Counting $s$-tuples gives
+$O(q_U+n_Uq_U^{1-1/s})$ incidences per cell. H\"older gives
+$O(qt+n(q/t)^{1-1/s})$ overall. On the zero set noncontained
+curves cost $O_D(qt)$ by B\'ezout. The at most $t$ contained
+curves cost $O_D(n+t^2)$ by pairwise intersection.
+\else
+Counting $s$-tuples in the cells and using $O_D(qt)$ curve visits
+gives $O(qt+n(q/t)^{1-1/s})$ incidences. B\'ezout and pairwise
+intersection give $O_D(qt+n+t^2)$ on the zero set.
+\fi
+
+Let the $q$ surviving rows have block masses $m_i$. Sample each
+site independently with probability $\mu_v/w$. By \eqref{eq:SI4}
+and concavity, since the mean sample size is at most $1/w$,
+\[
+           \sum_i m_i\le C\left(
+                 w^{(s-1)/(2s-1)}q^{(2s-2)/(2s-1)}
+                    +1+wq\right),                                    \tag{SI5}\label{eq:SI5}
+\]
+The single-curve bound gives
+$\tau_B\ll_\xi R^{1+\xi}\sum_i m_i$ for every fixed $\xi>0$,
+so $\sum_i m_i\ge R^{1/2-o(1)}$. In \eqref{eq:SI5} we have
+$w=R^{-3/2+o(1)}$. The last term then forces $q\ge R^{2-o(1)}$
+or the first forces
+$q\ge R^{3/4+(2s-1)/(4s-4)-o(1)}$, as claimed.
+\end{proof}
+
+For conics this locates any such obstruction on a single plane or quadric. For lines there
+is no lower degree block. A general heavy convex set is not assumed to contain any
+bounded-degree curve selection, so the unrestricted exponent of Problem~2 of
+\cite[Section~47.6]{MV17} is unchanged.
