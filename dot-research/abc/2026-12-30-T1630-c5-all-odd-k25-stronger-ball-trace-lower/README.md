@@ -1,0 +1,3 @@
+# C5 final stronger odd fixed-threshold lower
+
+For every fixed odd k≥25, actual ordinary ball traces on two fixed parallel planes have b_k≥(k+1/2)n²/4−O_k(n). Combines explicit period-four rank perturbations, fixed-gap catalog, variable-gap all-large coverage and 43 finite exact patches. Seven native scripts independently rerun; every profile, arithmetic, variable-gap, finite patch, seven full physical and three sampled physical JSON outputs match their split archives. 353,265 full-stock true ball traces and 42,268,368 signs, plus 588 literal sampled witnesses/105,696 signs. Scope: fixed-k lower only; not an unrestricted H/omission result.
