@@ -1,0 +1,1 @@
+Root reviewed repeated-node divided differences, fixed maximum label, bounded occupied-rank graph and one-wide/one-narrow candidate pools. Native exact replay MATCH. A combinatorial reduction for quartic large-transverse subfamily; missing physical radial affine interpolation and fixed tail net, not a full endpoint.
