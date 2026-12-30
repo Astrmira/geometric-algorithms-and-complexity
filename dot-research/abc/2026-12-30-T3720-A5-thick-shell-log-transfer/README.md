@@ -1,0 +1,1 @@
+Root independently reviewed candidate-specific normalized Lorentz expression, min/max chord thresholds, varying Euclidean norms, weighted asymmetric miss/tie leakage and injectivity. Native exact replay matched including genuine asymmetric ties and identical directions with distinct radii. Fixed thickness W, L0>=W+2, not arbitrary unbounded width.
