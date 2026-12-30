@@ -1,0 +1,8 @@
+proof.md	8896 bytes
+full-bank-replay.js	14271 bytes
+full-bank-native.txt	4094 bytes
+repair-witness-replay.js	15047 bytes
+repair-witness-native-summary.json	2811 bytes
+repair-witness-map-part1.json	27946 bytes
+repair-witness-map-part2.json	27839 bytes
+Both standalone Node, no arguments. Full-bank source emits stderr progress and stdout final JSON. For second source exact native JSON use summary object and append its final `map` field as concatenation of map-part1 and map-part2 arrays (2003+2003). Split storage only; same complete deterministic output. No external dependencies.
