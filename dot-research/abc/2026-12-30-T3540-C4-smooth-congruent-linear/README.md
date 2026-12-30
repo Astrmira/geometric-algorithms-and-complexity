@@ -1,0 +1,1 @@
+Root reviewed curvature differential relation, divided-difference mean and independent primal chart interfaces; source SHA and exact native replay matched. Fixed C4 regular boundary, everywhere positive curvature, nondegenerate curvature extrema, uniform finite bound on distinct intersections. Not an arbitrary convex-body theorem.
