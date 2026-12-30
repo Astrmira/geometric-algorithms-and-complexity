@@ -1,0 +1,2 @@
+# Independent audit
+Reviewed actual scale bound on local four roots, bin-interior independence and boundary labels, bounded neighbor reuse at small Z, adjacency product coloring, short-arc same-size clique via strict root interpolation and extra remote stock excluded. Native exact rational interval replay matches 155 actual ellipses,2,370 signs and independent 60 bin-color controls. Uniform extremal χ and ω both order min(n,1+kappa^(2/3) min(Z^(1/3),Z^(-1/6))) for positive Z. Worst-stock comparison only, not χ-boundedness relative to individual graph clique.
