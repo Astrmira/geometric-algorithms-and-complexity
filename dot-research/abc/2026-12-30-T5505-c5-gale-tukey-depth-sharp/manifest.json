@@ -1,0 +1,54 @@
+{
+  "title": "C5 Gale-Tukey depth and sharp symmetric norm zonoid quotient threshold",
+  "files": [
+    {
+      "name": "proof.md",
+      "bytes": 11862,
+      "sha256": "635e7322cec74c86c942bd9ab4f54e5f0f03cce2107f2492cafa2e806414f37c"
+    },
+    {
+      "name": "input.json",
+      "bytes": 9798,
+      "sha256": "0089addf67dea6a76a22c18d7a6e9feed44c480fba836a7145564df38bdcae4e"
+    },
+    {
+      "name": "norm-input.json",
+      "bytes": 1964,
+      "sha256": "6d12c6bb8d11186603a71a8093047e9b3aabe3bc2da3cfb7d297006b8fdfcd0b"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 4452,
+      "sha256": "5e9f2ed0eb66abf31e3d22ba5bd2c3bbbd56590dcda92198d7e8f6990adb3635"
+    },
+    {
+      "name": "verify-norm.py",
+      "bytes": 2797,
+      "sha256": "5fe898caf7ce3a3f0390b2117b71e3308d4b79e32dae75c9a396b706477c5139"
+    },
+    {
+      "name": "replay.txt",
+      "bytes": 450,
+      "sha256": "b8bf2336a562cead5ec6c7421b46b07f5d8704bf599b4b65fc5a8dc71b08987f"
+    },
+    {
+      "name": "replay-2.txt",
+      "bytes": 450,
+      "sha256": "b8bf2336a562cead5ec6c7421b46b07f5d8704bf599b4b65fc5a8dc71b08987f"
+    },
+    {
+      "name": "replay-norm.txt",
+      "bytes": 344,
+      "sha256": "62412511f8184fe324a0e5914426da52853ec335f5f0804405434af82e813e28"
+    },
+    {
+      "name": "replay-norm-2.txt",
+      "bytes": 344,
+      "sha256": "62412511f8184fe324a0e5914426da52853ec335f5f0804405434af82e813e28"
+    }
+  ],
+  "replay": [
+    "python3 verify.py",
+    "python3 verify-norm.py"
+  ]
+}
