@@ -1,0 +1,2 @@
+# Independent audit
+Checked fixed Gram normal derivatives, exterior derivative cross symmetry, finite difference negativity, contradiction at full normal dimension q=p using three commuting negative symmetric matrices. Exact rational compatible m3 q2 p3 first jets and direct sum refute stronger first-order dimension requirement; not by themselves integrability or discrete margin exponent results. Native exact replay matched all 307 matrix identities and twelve blocks.

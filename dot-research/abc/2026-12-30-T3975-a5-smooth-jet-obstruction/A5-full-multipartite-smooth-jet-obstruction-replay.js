@@ -1,0 +1,26 @@
+'use strict';
+const gcd=(a,b)=>b===0n?(a<0n?-a:a):gcd(b,a%b);
+const Q=(a,b=1n)=>{a=BigInt(a);b=BigInt(b);if(!b)throw Error('zero');if(b<0n){a=-a;b=-b}let g=gcd(a,b);return [a/g,b/g]};
+const add=(a,b)=>Q(a[0]*b[1]+a[1]*b[0],a[1]*b[1]);
+const neg=a=>Q(-a[0],a[1]);const sub=(a,b)=>add(a,neg(b));const mul=(a,b)=>Q(a[0]*b[0],a[1]*b[1]);const div=(a,b)=>Q(a[0]*b[1],a[1]*b[0]);
+const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+const tr=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+const mm=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,x,k)=>add(s,mul(x,B[k][j])),Q(0))));
+const ma=(A,B)=>A.map((r,i)=>r.map((x,j)=>add(x,B[i][j])));
+const mn=A=>A.map(r=>r.map(neg));
+const meq=(A,B)=>A.length===B.length&&A[0].length===B[0].length&&A.every((r,i)=>r.every((x,j)=>eq(x,B[i][j])));
+const mat=A=>A.map(r=>r.map(Q0=>Array.isArray(Q0)?Q(...Q0):Q(Q0)));
+const det=A=>{let B=A.map(r=>r.slice()),v=Q(1),n=B.length;for(let i=0;i<n;i++){let j=i;while(j<n&&B[j][i][0]===0n)j++;if(j===n)return Q(0);if(j!==i){[B[i],B[j]]=[B[j],B[i]];v=neg(v)}let p=B[i][i];v=mul(v,p);for(j=i+1;j<n;j++){let c=div(B[j][i],p);for(let k=i;k<n;k++) B[j][k]=sub(B[j][k],mul(c,B[i][k]))}}return v};
+let checks=0;const assert=x=>{if(!x)throw Error('failed '+checks);checks++};const fmt=x=>x[0]+'/'+x[1];
+const SPD=A=>{assert(meq(A,tr(A)));return A.map((_,k)=>det(A.slice(0,k+1).map(r=>r.slice(0,k+1)))).map(x=>{assert(x[0]>0n);return fmt(x)})};
+const A=mat([[16,0],[0,1]]),B=mat([[2,1],[1,1]]),C=mat([[14,3],[3,[15,23]]]);
+const baseSPD=[A,B,C].map(SPD),D=ma(mm(A,B),C);
+assert(meq(D,mm(mat([[46],[4]]),mat([[1,[19,46]]]))));assert(eq(det(D),Q(0)));assert(D[0][0][0]!==0n);
+const f=[mat([[1,0],[0,1],[0,0]]),mat([[-16,0],[0,-1],[46,4]]),mat([[-2,-1],[-1,-1],[-1,[-19,46]]])],pair=[[0,1],[0,2],[1,2]];
+pair.forEach(([i,j],k)=>assert(meq(mm(tr(f[i]),f[j]),mn([A,B,C][k]))));
+const single=[mat([[1],[0]]),mat([[-1],[1]]),mat([[-1],[-2]])];
+const direct=(X,Y)=>{let a=X.length,b=Y.length,c=X[0].length,d=Y[0].length;return [...X.map(r=>[...r,...Array(d).fill(Q(0))]),...Y.map(r=>[...Array(c).fill(Q(0)),...r])]};
+const banks=[];
+for(let q=1;q<=12;q++){let F=[];for(let k=0;k<3;k++){let X=null;for(let j=0;j<Math.floor(q/2);j++)X=X?direct(X,f[k]):f[k];if(q%2)X=X?direct(X,single[k]):single[k];F.push(X)}let p=Math.ceil(3*q/2);assert(F.every(X=>X.length===p&&X[0].length===q));let products=pair.map(([i,j])=>SPD(mn(mm(tr(F[i]),F[j]))));banks.push({q,p,products})}
+const S=mat([[3,1],[1,3]]),T=mat([[5,-2],[-2,5]]);SPD(S);SPD(T);assert(meq(mm(S,T),mm(T,S)));const control=SPD(mm(S,T));
+console.log(JSON.stringify({checks,baseSPD,banks,commutingControl:control},null,2));
