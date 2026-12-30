@@ -1,0 +1,3 @@
+# Reproduction
+
+Reuse `shared-verifier.js` from [T2025](../2026-12-30-T2025-c5-seven-global-fifteen-prefix-unextendability/shared-verifier.js). In this directory run `node ../2026-12-30-T2025-c5-seven-global-fifteen-prefix-unextendability/shared-verifier.js manifest.json` (or copy that source here). The verifier resolves the manifest and input paths from the current directory. The result's `id` is the archived numeric `D` and `oldN=15`; all other fields agree exactly. All nine literal input files contain their respective original 14-core, but this certifies only the specific fifteen-site prefixes, not arbitrary replacement of either source pair.
