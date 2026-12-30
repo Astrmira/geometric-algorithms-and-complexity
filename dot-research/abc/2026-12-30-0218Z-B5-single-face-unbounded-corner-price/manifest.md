@@ -1,0 +1,3 @@
+# Manifest
+Proof /agent_notes/geometry_campaign/abc-resume-20261229/b5-singleface-unbounded-corner-price-proof.md
+Standalone Node source /agent_notes/geometry_campaign/abc-resume-20261229/b5-singleface-unbounded-corner-price-replay.js (11277 bytes; SHA256 f0a1895980898e34f99631bfee8b746241c160a90d65d70a6f90d54dc277a51e), output /agent_notes/geometry_campaign/abc-resume-20261229/b5-singleface-unbounded-corner-price-native.json. Native 1.245s exit0. Depends mathematically on the already frozen general C4-free corner-cover equality; replay has no external dependencies.
