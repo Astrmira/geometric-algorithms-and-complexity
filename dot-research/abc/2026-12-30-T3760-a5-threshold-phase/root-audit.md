@@ -1,0 +1,2 @@
+# Independent audit
+Verified spherical packing, strict obtuse affine dependence, Gram trace rank bound, positive target sign-code scaling, actual PSD simplex negative off-diagonal baseline and exact signs/ties, uniform private-block metric. Native Node matched sixteen true rational/radical banks with 43,344 pairs including 64 ties. Sharp at fixed positive b and b=0 (also b=O(1/N)); negative feasible and impossible scales, not sharp cutoff constants; intermediate positive range remains open in this packet.
