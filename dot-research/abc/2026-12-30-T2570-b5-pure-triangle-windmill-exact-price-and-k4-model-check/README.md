@@ -1,0 +1,1 @@
+Independent root native reproduction passed for each subpacket: windmill actual graphs, hexagonal four-pair case, direct crosscut and theta obstructions; K4/two-pair cofacial lower is also proved directly and exhaustively checked. The freely positioned c(t)=2t is a different model. The general triangle-cactus paid-price problem remains open.
