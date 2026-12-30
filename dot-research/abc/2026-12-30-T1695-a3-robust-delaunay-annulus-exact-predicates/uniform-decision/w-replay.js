@@ -1,0 +1,26 @@
+/* Uniform annulus width exact decision via nearest/farthest cell boundary lines. */
+const assert=(x,m)=>{if(!x)throw Error(m||"assert")},abs=x=>x<0n?-x:x,gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){let r=a%b;a=b;b=r}return a},R=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);assert(d!==0n);if(d<0n){n=-n;d=-d}let g=gcd(n,d);return [n/g,d/g]},add=(a,b)=>R(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>R(a[0]*b[0],a[1]*b[1]),div=(a,b)=>R(a[0]*b[1],a[1]*b[0]),sgn=a=>a[0]<0n?-1:a[0]>0n?1:0,cmp=(a,b)=>sgn(sub(a,b)),rsq=a=>mul(a,a),z=R(0),one=R(1),two=R(2),V=(a,b)=>[a,b],va=(a,b)=>a.map((x,i)=>add(x,b[i])),vs=(a,b)=>a.map((x,i)=>sub(x,b[i])),scale=(a,c)=>a.map(x=>mul(x,c)),dot=(a,b)=>add(mul(a[0],b[0]),mul(a[1],b[1])),norm=a=>dot(a,a),d2=(a,b)=>norm(vs(a,b)),min=(a,b)=>cmp(a,b)<0?a:b,max=(a,b)=>cmp(a,b)>0?a:b,ser=a=>a.map(String);
+function widthOK(P,c,s){let D=P.map(p=>d2(p,c)),A=D.reduce(max),B=D.reduce(min),L=sub(sub(A,B),rsq(s));return sgn(L)<=0||cmp(rsq(L),mul(R(4),mul(rsq(s),B)))<=0}
+function val(P,t){return add(P[0],mul(t,add(P[1],mul(t,P[2]))))}
+function feasiblePoly(P,I){let {lo,hi}=I,a=sgn(P[2]),b=sgn(P[1]),x=null;
+function check(x){assert((lo===null||cmp(x,lo)>=0)&&(hi===null||cmp(x,hi)<=0));return sgn(val(P,x))<=0?x:null}
+if(a>0){x=div(neg(P[1]),mul(two,P[2]));if(lo!==null&&cmp(x,lo)<0)x=lo;if(hi!==null&&cmp(x,hi)>0)x=hi;return check(x)}
+if(a===0&&b===0){return check(lo??hi??z)}
+let candidates=[lo,hi].filter(x=>x!==null);for(let x of candidates){let p=check(x);if(p!==null)return p}
+let direction=a<0?(lo===null?-1:hi===null?1:0):(b>0&&lo===null?-1:b<0&&hi===null?1:0);
+if(!direction)return null;
+let t=direction>0?max(lo??z,one):min(hi??z,neg(one));while(sgn(val(P,t))>0)t=mul(t,two);return check(t)}
+function clip(rows,row){let v=row.v,o=scale(v,div(row.b,norm(v))),d=V(neg(v[1]),v[0]),lo=null,hi=null;for(let r of rows){let A=dot(r.v,d),B=sub(r.b,dot(r.v,o));if(!sgn(A)){if(sgn(B)<0)return null;continue}let q=div(B,A);if(sgn(A)>0)hi=hi===null?q:min(hi,q);else lo=lo===null?q:max(lo,q);if(lo!==null&&hi!==null&&cmp(lo,hi)>0)return null}return {o,d,lo,hi}}
+function decide(P,s){let T={cells:0,lines:0,nonempty:0,polytests:0},n=P.length;if(n<=1)return {yes:true,c:P[0]??V(z,z),T};for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j){T.cells++;let rows=[];for(let k=0;k<n;k++){if(k!==i)rows.push({v:scale(vs(P[i],P[k]),two),b:sub(norm(P[i]),norm(P[k]))});if(k!==j)rows.push({v:scale(vs(P[k],P[j]),two),b:sub(norm(P[k]),norm(P[j]))})}
+for(let row of rows){T.lines++;let I=clip(rows,row);if(!I)continue;T.nonempty++;let {o,d}=I,u=vs(o,P[i]),v=vs(o,P[j]),A=[norm(u),mul(two,dot(u,d)),norm(d)],B=[norm(v),mul(two,dot(v,d)),norm(d)],L=[sub(sub(A[0],B[0]),rsq(s)),sub(A[1],B[1]),z];
+let t=feasiblePoly(L,I);T.polytests++;if(t===null){let k=mul(R(4),rsq(s)),G=[sub(rsq(L[0]),mul(k,B[0])),sub(mul(two,mul(L[0],L[1])),mul(k,B[1])),sub(rsq(L[1]),mul(k,B[2]))];t=feasiblePoly(G,I);T.polytests++}
+if(t!==null){let c=va(o,scale(d,t));assert(widthOK(P,c,s));assert(rows.every(r=>cmp(dot(r.v,c),r.b)<=0));return {yes:true,c,i,j,T}}}
+}return {yes:false,c:null,T}}
+function run(raw,s,want,name){let P=raw.map(p=>p.map(x=>Array.isArray(x)?R(...x):R(x))),S=R(...s),A=decide(P,S);if(want!==null)assert(A.yes===want,name+" got "+A.yes);return {raw:raw.map(p=>p.map(x=>Array.isArray(x)?x.map(String):String(x))),s:ser(S),name,yes:A.yes,center:A.c?.map(ser)??null,T:A.T}}
+let seed=971;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n}
+let banks=[];for(let A of [[5,4],[3,2],[199,100],[1000001,1000000],[(1n<<128n)+1n,1n<<128n]]){let a=R(...A),b=one,w=sub(a,b),raw=[A.length?[A,[0,1]]:null,[[0,1],[1,1]],[ser(neg(a)),[0,1]],[[0,1],[-1,1]]];for(let [s,yes] of [[div(w,two),false],[w,true],[mul(w,R(3,2)),true]])banks.push(run(raw,ser(s),yes,"analytic diamond"))}
+for(let name of ["rectangle","collinear","three noncollinear","noncyclic four"]){let raw=name==="rectangle"?[[0,0],[2,0],[2,1],[0,1]]:name==="collinear"?[[0,0],[1,0],[3,0],[5,0]]:name==="three noncollinear"?[[0,0],[3,0],[1,2]]:[[0,0],[3,0],[2,3],[0,1]];banks.push(run(raw,[0,1],name==="rectangle"||name==="three noncollinear",name+" zero width"));banks.push(run(raw,[1,1000],name==="collinear"?true:null,name+" tiny width"))}
+let queries=0;for(let b=0;b<50;b++){let raw=[];while(raw.length<4){let p=[rnd(17)-8,rnd(19)-9];if(!raw.some(q=>p[0]===q[0]&&p[1]===q[1]))raw.push(p)}
+let P=raw.map(p=>p.map(x=>R(x))),s=R(1+rnd(37),10),A=decide(P,s),found=0;for(let t=0;t<120;t++){let c=V(R(rnd(121)-60,3),R(rnd(123)-61,3));if(widthOK(P,c,s)){assert(A.yes);found++;}queries++}
+banks.push({raw,s:ser(s),name:"random and independent centers",yes:A.yes,center:A.c?.map(ser)??null,T:A.T,found})}
+let result={banks,queries};if(typeof module!=="undefined"&&module.exports)console.log(JSON.stringify(result,null,2));else{store("A3UniformAnnulusData",result);let sum=k=>banks.reduce((s,r)=>s+r.T[k],0);text({banks:banks.length,yes:banks.filter(x=>x.yes).length,cells:sum("cells"),lines:sum("lines"),nonempty:sum("nonempty"),polytests:sum("polytests"),queries})}
