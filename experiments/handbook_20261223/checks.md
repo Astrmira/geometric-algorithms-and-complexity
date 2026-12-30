@@ -2,7 +2,7 @@
 
 [运行方式](README.md) · [重放程序](replay.py) · [原件清单](manifest.tsv) · [完整记录](全量复算.txt) · [说明源表](checks.tsv)
 
-共 286 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
+共 287 组，按 `replay.py` 的顺序编号。脚本链接打开源文件，记录链接定位到该次运行的输出。只想重放一项时，在本目录执行 `python -X utf8 -B` 并接脚本文件名。
 
 ## 第 1 至 35 组
 
@@ -324,7 +324,7 @@
 | 279 | [four_step_counts_and_geometric_reports.py](four_step_counts_and_geometric_reports.py) | 2098–2100　四步重数、几何重合及十一条路径的分档 | [记录](全量复算.txt#L1741-L1744) |
 | 280 | [two_projections_for_sixteen_paths.py](two_projections_for_sixteen_paths.py) | 2101　两端谱矩阵的路径数及十六条路的阈值 | [记录](全量复算.txt#L1746-L1748) |
 
-## 第 281 至 286 组
+## 第 281 至 287 组
 
 | 顺序 | 复算脚本 | 核对范围 | 输出 |
 |---|---|---|---|
@@ -334,3 +334,4 @@
 | 284 | [shifted_lattice_gaussians_and_paired_observations.py](shifted_lattice_gaussians_and_paired_observations.py) | 2106–2108　格点频率包围、条件矩阵、154 对整数读数及六个有限格点样例 | [记录](全量复算.txt#L1764-L1769) |
 | 285 | [variable_references_and_independent_leaf_counts.py](variable_references_and_independent_leaf_counts.py) | 2109–2115　正反方向的局部传递和参照微分、四步复合、双侧维数和树叶数递推 | [记录](全量复算.txt#L1771-L1775) |
 | 286 | [changes_of_scalar_coordinates_and_two_private_reals.py](changes_of_scalar_coordinates_and_two_private_reals.py) | 2116–2120　几何代换、参照换算及两阶导数、树的维数限制与三份参照的费用 | [记录](全量复算.txt#L1777-L1780) |
+| 287 | [thin_direction_blocks_and_stationary_elimination.py](thin_direction_blocks_and_stationary_elimination.py) | 2121–2125　窄方向格的谱矩指数、交点微分、主列消元及两层传递 | [记录](全量复算.txt#L1782-L1785) |
