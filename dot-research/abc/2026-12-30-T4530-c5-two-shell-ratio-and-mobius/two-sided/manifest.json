@@ -1,0 +1,67 @@
+{
+  "title": "Radius-independent two-sided shell traces and disjoint spherical support Möbius reduction",
+  "rows": [
+    {
+      "alias": "proof.md",
+      "bytes": 8478,
+      "sha256": "1c8669685db5cbeca155ab632204a0c267f15dab2c6ad4b025b47ff857a6652f"
+    },
+    {
+      "alias": "util.js",
+      "bytes": 1039,
+      "sha256": "17ef34e76f981f20eefc355b198549ecdfe2c8af882ad1ce9620b85af3570586"
+    },
+    {
+      "alias": "det.js",
+      "bytes": 397,
+      "sha256": "3b26c6cf83258e864257860023181ff04ad52a4bd199349692817f890aaf3fee"
+    },
+    {
+      "alias": "layers.js",
+      "bytes": 2407,
+      "sha256": "9e75111eeee5792a4b96f1a15165a05adb223f9e811eb921f501040653ffa192"
+    },
+    {
+      "alias": "cones.js",
+      "bytes": 635,
+      "sha256": "101b2bc9fd8499c31bec01df6429d2d6463ea4f56ddfa5cd8375185710ff60c2"
+    },
+    {
+      "alias": "two-sided.js",
+      "bytes": 3514,
+      "sha256": "29d36ba204bd8f9234203147aef8e3fe52372434fb9a8116d73bc72e50320292"
+    },
+    {
+      "alias": "driver.js",
+      "bytes": 259,
+      "sha256": "acde458168ace8b78a4f69e6a591f29069b0d3e1c540685748f884d5d75b978a"
+    },
+    {
+      "alias": "replay.js",
+      "bytes": 338,
+      "sha256": "81f8fa3d36820d20c6df8fa544dac57017850b3bbc89c45a28c0d1bf41c8b213"
+    },
+    {
+      "alias": "hash.js",
+      "bytes": 1209,
+      "sha256": "c7756a4f70cf68a77cca30d4d9fdf05e57f65b0c36d890144a62756d01c564d7"
+    },
+    {
+      "alias": "input.json",
+      "bytes": 2875,
+      "sha256": "d46f871b07c14ad9313975b1b4094d9a328813e535bb58c26b0874582403567d"
+    },
+    {
+      "alias": "expected.json",
+      "bytes": 22883,
+      "sha256": "cffc1d26c4d6e33770e546511a5d1681bc89fc84ceac9f0caa200beea0a634ac"
+    },
+    {
+      "alias": "replay-results.json",
+      "bytes": 220,
+      "sha256": "c6431cccda946d12ea7f0547ddaa7eeaa31fbc8b26bfe6f5ddea6ea8d9c4561e"
+    }
+  ],
+  "sha256": "77fbe0220694178d0a0aae62985885ed227303ac0ff7e83df27158b3c5e67105",
+  "run": "node replay.js"
+}
