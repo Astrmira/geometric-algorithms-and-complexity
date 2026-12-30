@@ -213,7 +213,8 @@ CASES = ("verify", "multiscale", "variable_width", "prefix_span", "section_flags
          "weighted_tail_witnesses_and_marker_costs",
          "marginal_updates_and_shared_partitions",
          "shifted_lattice_gaussians_and_paired_observations",
-         "variable_references_and_independent_leaf_counts")
+         "variable_references_and_independent_leaf_counts",
+         "changes_of_scalar_coordinates_and_two_private_reals")
 
 
 def main():
